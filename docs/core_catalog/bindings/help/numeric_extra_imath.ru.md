@@ -9,10 +9,10 @@
 
 ```lm2
 PositiveInteger:
-    integerValue :number\bigint\imath\mp_int
+    integerValue :number.bigint\imath\mp_int
     return: int
     run:
-        sign :int number\bigint\imath\mp_int_compare_zero(integerValue)
+        sign :int number.bigint\imath\mp_int_compare_zero(integerValue)
         return: sign > 0
 ```
 
@@ -60,10 +60,10 @@ static inline mp_size MP_ALLOC ( mp_int Z )
 **Форма вызова [`MP_ALLOC`](../number.lm2#L798):**
 
 ```lm2
-number\bigint\imath\MP_ALLOC(input_Z)
+number.bigint\imath\MP_ALLOC(input_Z)
 ```
 
-**Реализация в заголовке:** [imath.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=ru#line-67) · [Адаптер LMX: number.lm2:792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-792)
+**Реализация в заголовке:** [imath.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=ru#line-67) · [LMX adapter: number.lm2:792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-792)
 
 Источник: [imath.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=ru#line-67) · [LMX adapter: number.lm2:792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-792) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=ru#line-45) · [LMX adapter: number.lm2:792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-792)
 
@@ -92,10 +92,10 @@ static inline mp_int MP_DENOM_P ( mp_rat Q )
 **Форма вызова [`MP_DENOM_P`](../number.lm2#L1210):**
 
 ```lm2
-number\bigint\imath\MP_DENOM_P(input_Q)
+number.bigint\imath\MP_DENOM_P(input_Q)
 ```
 
-**Реализация в заголовке:** [imrat.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=ru#line-47) · [Адаптер LMX: number.lm2:1204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-1204)
+**Реализация в заголовке:** [imrat.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=ru#line-47) · [LMX adapter: number.lm2:1204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-1204)
 
 Источник: [imrat.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=ru#line-46) · [LMX adapter: number.lm2:1204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-1204) · [imrat.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=ru#line-47) · [LMX adapter: number.lm2:1204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-1204) · [imrat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=ru#line-39) · [LMX adapter: number.lm2:1204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-1204)
 
@@ -122,10 +122,10 @@ static inline mp_digit * MP_DIGITS ( mp_int Z )
 **Форма вызова [`MP_DIGITS`](../number.lm2#L814):**
 
 ```lm2
-number\bigint\imath\MP_DIGITS(input_Z)
+number.bigint\imath\MP_DIGITS(input_Z)
 ```
 
-**Реализация в заголовке:** [imath.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=ru#line-66) · [Адаптер LMX: number.lm2:808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-808)
+**Реализация в заголовке:** [imath.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=ru#line-66) · [LMX adapter: number.lm2:808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-808)
 
 Источник: [imath.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=ru#line-66) · [LMX adapter: number.lm2:808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-808) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=ru#line-45) · [LMX adapter: number.lm2:808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-808)
 
@@ -154,10 +154,10 @@ static inline mp_int MP_NUMER_P ( mp_rat Q )
 **Форма вызова [`MP_NUMER_P`](../number.lm2#L1216):**
 
 ```lm2
-number\bigint\imath\MP_NUMER_P(input_Q)
+number.bigint\imath\MP_NUMER_P(input_Q)
 ```
 
-**Реализация в заголовке:** [imrat.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=ru#line-44) · [Адаптер LMX: number.lm2:1204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-1204)
+**Реализация в заголовке:** [imrat.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=ru#line-44) · [LMX adapter: number.lm2:1204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-1204)
 
 Источник: [imrat.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=ru#line-43) · [LMX adapter: number.lm2:1204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-1204) · [imrat.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=ru#line-44) · [LMX adapter: number.lm2:1204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-1204) · [imrat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=ru#line-39) · [LMX adapter: number.lm2:1204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-1204)
 
@@ -184,10 +184,10 @@ static inline mp_sign MP_SIGN ( mp_int Z )
 **Форма вызова [`MP_SIGN`](../number.lm2#L788):**
 
 ```lm2
-number\bigint\imath\MP_SIGN(input_Z)
+number.bigint\imath\MP_SIGN(input_Z)
 ```
 
-**Реализация в заголовке:** [imath.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=ru#line-69) · [Адаптер LMX: number.lm2:782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-782)
+**Реализация в заголовке:** [imath.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=ru#line-69) · [LMX adapter: number.lm2:782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-782)
 
 Источник: [imath.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=ru#line-69) · [LMX adapter: number.lm2:782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-782) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=ru#line-45) · [LMX adapter: number.lm2:782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-782)
 
@@ -214,10 +214,10 @@ static inline mp_size MP_USED ( mp_int Z )
 **Форма вызова [`MP_USED`](../number.lm2#L804):**
 
 ```lm2
-number\bigint\imath\MP_USED(input_Z)
+number.bigint\imath\MP_USED(input_Z)
 ```
 
-**Реализация в заголовке:** [imath.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=ru#line-68) · [Адаптер LMX: number.lm2:792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-792)
+**Реализация в заголовке:** [imath.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=ru#line-68) · [LMX adapter: number.lm2:792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-792)
 
 Источник: [imath.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=ru#line-68) · [LMX adapter: number.lm2:792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-792) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=ru#line-45) · [LMX adapter: number.lm2:792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-792)
 
@@ -246,7 +246,7 @@ const char * mp_error_string ( mp_result res )
 **Форма вызова [`mp_error_string`](../number.lm2#L1412):**
 
 ```lm2
-number\bigint\imath\mp_error_string(input_res)
+number.bigint\imath\mp_error_string(input_res)
 ```
 
 **Реализация C:** [imath.c:1630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-1630)
@@ -279,7 +279,7 @@ mp_result mp_int_abs ( mp_int a , mp_int c )
 **Форма вызова [`mp_int_abs`](../number.lm2#L996):**
 
 ```lm2
-number\bigint\imath\mp_int_abs(input_a input_c)
+number.bigint\imath\mp_int_abs(input_a input_c)
 ```
 
 **Реализация C:** [imath.c:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-476)
@@ -313,7 +313,7 @@ mp_result mp_int_add ( mp_int a , mp_int b , mp_int c )
 **Форма вызова [`mp_int_add`](../number.lm2#L872):**
 
 ```lm2
-number\bigint\imath\mp_int_add(input_a input_b input_c)
+number.bigint\imath\mp_int_add(input_a input_b input_c)
 ```
 
 **Реализация C:** [imath.c:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-497)
@@ -347,7 +347,7 @@ mp_result mp_int_add_value ( mp_int a , mp_small value , mp_int c )
 **Форма вызова [`mp_int_add_value`](../number.lm2#L179):**
 
 ```lm2
-number\bigint\imath\mp_int_add_value(input_a input_value input_c)
+number.bigint\imath\mp_int_add_value(input_a input_value input_c)
 ```
 
 **Реализация C:** [imath.c:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-554)
@@ -377,7 +377,7 @@ mp_int mp_int_alloc ( void )
 **Форма вызова [`mp_int_alloc`](../number.lm2#L1442):**
 
 ```lm2
-number\bigint\imath\mp_int_alloc()
+number.bigint\imath\mp_int_alloc()
 ```
 
 **Реализация C:** [imath.c:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-338)
@@ -409,7 +409,7 @@ mp_size mp_int_binary_len ( mp_int z )
 **Форма вызова [`mp_int_binary_len`](../number.lm2#L1142):**
 
 ```lm2
-number\bigint\imath\mp_int_binary_len(input_z)
+number.bigint\imath\mp_int_binary_len(input_z)
 ```
 
 <a id="worked-capi_4d775b35e5bd191f"></a>
@@ -419,10 +419,10 @@ number\bigint\imath\mp_int_binary_len(input_z)
 
 ```lm2
 ReadMpIntBinaryLen:
-    z :number\bigint\imath\mp_int
-    return: number\bigint\imath\mp_size
+    z :number.bigint\imath\mp_int
+    return: number.bigint\imath\mp_size
     run:
-        return: number\bigint\imath\mp_int_binary_len(z)
+        return: number.bigint\imath\mp_int_binary_len(z)
 ```
 
 При вызове `run` получим значение типа `mp_size`. Его можно передать следующему методу с таким же типом входа.
@@ -454,7 +454,7 @@ void mp_int_clear ( mp_int z )
 **Форма вызова [`mp_int_clear`](../number.lm2#L1184):**
 
 ```lm2
-number\bigint\imath\mp_int_clear(input_z)
+number.bigint\imath\mp_int_clear(input_z)
 ```
 
 **Реализация C:** [imath.c:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-419)
@@ -487,7 +487,7 @@ int mp_int_compare ( mp_int a , mp_int b )
 **Форма вызова [`mp_int_compare`](../number.lm2#L847):**
 
 ```lm2
-number\bigint\imath\mp_int_compare(input_a input_b)
+number.bigint\imath\mp_int_compare(input_a input_b)
 ```
 
 **Реализация C:** [imath.c:939](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-939)
@@ -520,7 +520,7 @@ int mp_int_compare_unsigned ( mp_int a , mp_int b )
 **Форма вызова [`mp_int_compare_unsigned`](../number.lm2#L857):**
 
 ```lm2
-number\bigint\imath\mp_int_compare_unsigned(input_a input_b)
+number.bigint\imath\mp_int_compare_unsigned(input_a input_b)
 ```
 
 **Реализация C:** [imath.c:960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-960)
@@ -553,7 +553,7 @@ int mp_int_compare_uvalue ( mp_int z , mp_usmall uv )
 **Форма вызова [`mp_int_compare_uvalue`](../number.lm2#L316):**
 
 ```lm2
-number\bigint\imath\mp_int_compare_uvalue(input_z input_uv)
+number.bigint\imath\mp_int_compare_uvalue(input_z input_uv)
 ```
 
 **Реализация C:** [imath.c:991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-991)
@@ -586,7 +586,7 @@ int mp_int_compare_value ( mp_int z , mp_small v )
 **Форма вызова [`mp_int_compare_value`](../number.lm2#L146):**
 
 ```lm2
-number\bigint\imath\mp_int_compare_value(input_z input_v)
+number.bigint\imath\mp_int_compare_value(input_z input_v)
 ```
 
 **Реализация C:** [imath.c:978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-978)
@@ -618,7 +618,7 @@ int mp_int_compare_zero ( mp_int z )
 **Форма вызова [`mp_int_compare_zero`](../number.lm2#L1113):**
 
 ```lm2
-number\bigint\imath\mp_int_compare_zero(input_z)
+number.bigint\imath\mp_int_compare_zero(input_z)
 ```
 
 **Реализация C:** [imath.c:966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-966)
@@ -651,7 +651,7 @@ mp_result mp_int_copy ( mp_int a , mp_int c )
 **Форма вызова [`mp_int_copy`](../number.lm2#L1006):**
 
 ```lm2
-number\bigint\imath\mp_int_copy(input_a input_c)
+number.bigint\imath\mp_int_copy(input_a input_c)
 ```
 
 **Реализация C:** [imath.c:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-436)
@@ -683,7 +683,7 @@ mp_size mp_int_count_bits ( mp_int z )
 **Форма вызова [`mp_int_count_bits`](../number.lm2#L1149):**
 
 ```lm2
-number\bigint\imath\mp_int_count_bits(input_z)
+number.bigint\imath\mp_int_count_bits(input_z)
 ```
 
 <a id="worked-capi_4035b2b0b90684c3"></a>
@@ -693,10 +693,10 @@ number\bigint\imath\mp_int_count_bits(input_z)
 
 ```lm2
 ReadMpIntCountBits:
-    z :number\bigint\imath\mp_int
-    return: number\bigint\imath\mp_size
+    z :number.bigint\imath\mp_int
+    return: number.bigint\imath\mp_size
     run:
-        return: number\bigint\imath\mp_int_count_bits(z)
+        return: number.bigint\imath\mp_int_count_bits(z)
 ```
 
 При вызове `run` получим значение типа `mp_size`. Его можно передать следующему методу с таким же типом входа.
@@ -728,7 +728,7 @@ void mp_int_default_precision ( mp_size ndigits )
 **Форма вызова [`mp_int_default_precision`](../number.lm2#L1424):**
 
 ```lm2
-number\bigint\imath\mp_int_default_precision(input_ndigits)
+number.bigint\imath\mp_int_default_precision(input_ndigits)
 ```
 
 <a id="worked-capi_c4a5d88c5d657b33"></a>
@@ -738,7 +738,7 @@ number\bigint\imath\mp_int_default_precision(input_ndigits)
 
 ```lm2
 if: hasItem
-    number\bigint\imath\mp_int_default_precision(ndigits)
+    number.bigint\imath\mp_int_default_precision(ndigits)
     calls += 1
 ```
 
@@ -776,7 +776,7 @@ mp_result mp_int_div ( mp_int a , mp_int b , mp_int q , mp_int r )
 **Форма вызова [`mp_int_div`](../number.lm2#L983):**
 
 ```lm2
-number\bigint\imath\mp_int_div(input_a input_b input_q input_r)
+number.bigint\imath\mp_int_div(input_a input_b input_q input_r)
 ```
 
 <details>
@@ -818,7 +818,7 @@ mp_result mp_int_div_pow2 ( mp_int a , mp_small p2 , mp_int q , mp_int r )
 **Форма вызова [`mp_int_div_pow2`](../number.lm2#L247):**
 
 ```lm2
-number\bigint\imath\mp_int_div_pow2(input_a input_p2 input_q input_r)
+number.bigint\imath\mp_int_div_pow2(input_a input_p2 input_q input_r)
 ```
 
 **Реализация C:** [imath.c:850](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-850)
@@ -853,7 +853,7 @@ mp_result mp_int_div_value ( mp_int a , mp_small value , mp_int q , mp_small * r
 **Форма вызова [`mp_int_div_value`](../number.lm2#L286):**
 
 ```lm2
-number\bigint\imath\mp_int_div_value(input_a input_value input_q input_r)
+number.bigint\imath\mp_int_div_value(input_a input_value input_q input_r)
 ```
 
 **Реализация C:** [imath.c:836](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-836)
@@ -886,7 +886,7 @@ bool mp_int_divisible_value ( mp_int a , mp_small v )
 **Форма вызова [`mp_int_divisible_value`](../number.lm2#L112):**
 
 ```lm2
-number\bigint\imath\mp_int_divisible_value(input_a input_v)
+number.bigint\imath\mp_int_divisible_value(input_a input_v)
 ```
 
 <a id="worked-capi_931e35ff38e82c55"></a>
@@ -896,7 +896,7 @@ number\bigint\imath\mp_int_divisible_value(input_a input_v)
 
 ```lm2
 matches :int 0
-flag :native_bool number\bigint\imath\mp_int_divisible_value(a v)
+flag :native_bool number.bigint\imath\mp_int_divisible_value(a v)
 if: flag
     matches += 1
 ```
@@ -936,7 +936,7 @@ mp_result mp_int_egcd ( mp_int a , mp_int b , mp_int c , mp_int x , mp_int y )
 **Форма вызова [`mp_int_egcd`](../number.lm2#L947):**
 
 ```lm2
-number\bigint\imath\mp_int_egcd(input_a input_b input_c input_x input_y)
+number.bigint\imath\mp_int_egcd(input_a input_b input_c input_x input_y)
 ```
 
 <details>
@@ -979,7 +979,7 @@ mp_result mp_int_expt ( mp_int a , mp_small b , mp_int c )
 **Форма вызова [`mp_int_expt`](../number.lm2#L215):**
 
 ```lm2
-number\bigint\imath\mp_int_expt(input_a input_b input_c)
+number.bigint\imath\mp_int_expt(input_a input_b input_c)
 ```
 
 **Реализация C:** [imath.c:865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-865)
@@ -1013,7 +1013,7 @@ mp_result mp_int_expt_full ( mp_int a , mp_int b , mp_int c )
 **Форма вызова [`mp_int_expt_full`](../number.lm2#L883):**
 
 ```lm2
-number\bigint\imath\mp_int_expt_full(input_a input_b input_c)
+number.bigint\imath\mp_int_expt_full(input_a input_b input_c)
 ```
 
 **Реализация C:** [imath.c:913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-913)
@@ -1047,7 +1047,7 @@ mp_result mp_int_expt_value ( mp_small a , mp_small b , mp_int c )
 **Форма вызова [`mp_int_expt_value`](../number.lm2#L777):**
 
 ```lm2
-number\bigint\imath\mp_int_expt_value(input_a input_b input_c)
+number.bigint\imath\mp_int_expt_value(input_a input_b input_c)
 ```
 
 **Реализация C:** [imath.c:889](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-889)
@@ -1082,7 +1082,7 @@ mp_result mp_int_exptmod ( mp_int a , mp_int b , mp_int m , mp_int c )
 **Форма вызова [`mp_int_exptmod`](../number.lm2#L965):**
 
 ```lm2
-number\bigint\imath\mp_int_exptmod(input_a input_b input_m input_c)
+number.bigint\imath\mp_int_exptmod(input_a input_b input_m input_c)
 ```
 
 **Реализация C:** [imath.c:1001](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-1001)
@@ -1117,7 +1117,7 @@ mp_result mp_int_exptmod_bvalue ( mp_small value , mp_int b , mp_int m , mp_int 
 **Форма вызова [`mp_int_exptmod_bvalue`](../number.lm2#L762):**
 
 ```lm2
-number\bigint\imath\mp_int_exptmod_bvalue(input_value input_b input_m input_c)
+number.bigint\imath\mp_int_exptmod_bvalue(input_value input_b input_m input_c)
 ```
 
 **Реализация C:** [imath.c:1039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-1039)
@@ -1152,7 +1152,7 @@ mp_result mp_int_exptmod_evalue ( mp_int a , mp_small value , mp_int m , mp_int 
 **Форма вызова [`mp_int_exptmod_evalue`](../number.lm2#L266):**
 
 ```lm2
-number\bigint\imath\mp_int_exptmod_evalue(input_a input_value input_m input_c)
+number.bigint\imath\mp_int_exptmod_evalue(input_a input_value input_m input_c)
 ```
 
 **Реализация C:** [imath.c:1030](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-1030)
@@ -1188,7 +1188,7 @@ mp_result mp_int_exptmod_known ( mp_int a , mp_int b , mp_int m , mp_int mu , mp
 **Форма вызова [`mp_int_exptmod_known`](../number.lm2#L834):**
 
 ```lm2
-number\bigint\imath\mp_int_exptmod_known(input_a input_b input_m input_mu input_c)
+number.bigint\imath\mp_int_exptmod_known(input_a input_b input_m input_mu input_c)
 ```
 
 <details>
@@ -1225,7 +1225,7 @@ void mp_int_free ( mp_int z )
 **Форма вызова [`mp_int_free`](../number.lm2#L1192):**
 
 ```lm2
-number\bigint\imath\mp_int_free(input_z)
+number.bigint\imath\mp_int_free(input_z)
 ```
 
 **Реализация C:** [imath.c:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-429)
@@ -1259,7 +1259,7 @@ mp_result mp_int_gcd ( mp_int a , mp_int b , mp_int c )
 **Форма вызова [`mp_int_gcd`](../number.lm2#L894):**
 
 ```lm2
-number\bigint\imath\mp_int_gcd(input_a input_b input_c)
+number.bigint\imath\mp_int_gcd(input_a input_b input_c)
 ```
 
 <details>
@@ -1300,7 +1300,7 @@ mp_result mp_int_init ( mp_int z )
 **Форма вызова [`mp_int_init`](../number.lm2#L1131):**
 
 ```lm2
-number\bigint\imath\mp_int_init(input_z)
+number.bigint\imath\mp_int_init(input_z)
 ```
 
 **Реализация C:** [imath.c:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-326)
@@ -1333,7 +1333,7 @@ mp_result mp_int_init_copy ( mp_int z , mp_int old )
 **Форма вызова [`mp_int_init_copy`](../number.lm2#L1102):**
 
 ```lm2
-number\bigint\imath\mp_int_init_copy(input_z input_old)
+number.bigint\imath\mp_int_init_copy(input_z input_old)
 ```
 
 **Реализация C:** [imath.c:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-368)
@@ -1366,7 +1366,7 @@ mp_result mp_int_init_size ( mp_int z , mp_size prec )
 **Форма вызова [`mp_int_init_size`](../number.lm2#L27):**
 
 ```lm2
-number\bigint\imath\mp_int_init_size(input_z input_prec)
+number.bigint\imath\mp_int_init_size(input_z input_prec)
 ```
 
 **Реализация C:** [imath.c:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-346)
@@ -1399,7 +1399,7 @@ mp_result mp_int_init_uvalue ( mp_int z , mp_usmall uvalue )
 **Форма вызова [`mp_int_init_uvalue`](../number.lm2#L329):**
 
 ```lm2
-number\bigint\imath\mp_int_init_uvalue(input_z input_uvalue)
+number.bigint\imath\mp_int_init_uvalue(input_z input_uvalue)
 ```
 
 **Реализация C:** [imath.c:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-395)
@@ -1432,7 +1432,7 @@ mp_result mp_int_init_value ( mp_int z , mp_small value )
 **Форма вызова [`mp_int_init_value`](../number.lm2#L125):**
 
 ```lm2
-number\bigint\imath\mp_int_init_value(input_z input_value)
+number.bigint\imath\mp_int_init_value(input_z input_value)
 ```
 
 **Реализация C:** [imath.c:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-387)
@@ -1466,7 +1466,7 @@ mp_result mp_int_invmod ( mp_int a , mp_int m , mp_int c )
 **Форма вызова [`mp_int_invmod`](../number.lm2#L1062):**
 
 ```lm2
-number\bigint\imath\mp_int_invmod(input_a input_m input_c)
+number.bigint\imath\mp_int_invmod(input_a input_m input_c)
 ```
 
 <details>
@@ -1505,10 +1505,10 @@ static inline bool mp_int_is_even ( mp_int z )
 **Форма вызова [`mp_int_is_even`](../number.lm2#L1167):**
 
 ```lm2
-number\bigint\imath\mp_int_is_even(input_z)
+number.bigint\imath\mp_int_is_even(input_z)
 ```
 
-**Реализация в заголовке:** [imath.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=ru#line-111) · [Адаптер LMX: number.lm2:1160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-1160)
+**Реализация в заголовке:** [imath.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=ru#line-111) · [LMX adapter: number.lm2:1160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-1160)
 
 Источник: [imath.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=ru#line-110) · [LMX adapter: number.lm2:1160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-1160) · [imath.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=ru#line-111) · [LMX adapter: number.lm2:1160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-1160) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=ru#line-45) · [LMX adapter: number.lm2:1160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-1160)
 
@@ -1537,7 +1537,7 @@ static inline bool mp_int_is_odd ( mp_int z )
 **Форма вызова [`mp_int_is_odd`](../number.lm2#L1174):**
 
 ```lm2
-number\bigint\imath\mp_int_is_odd(input_z)
+number.bigint\imath\mp_int_is_odd(input_z)
 ```
 
 <a id="worked-capi_dfac7ebaa3ab30bf"></a>
@@ -1547,14 +1547,14 @@ number\bigint\imath\mp_int_is_odd(input_z)
 
 ```lm2
 matches :int 0
-flag :native_bool number\bigint\imath\mp_int_is_odd(z)
+flag :native_bool number.bigint\imath\mp_int_is_odd(z)
 if: flag
     matches += 1
 ```
 
 После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
-**Реализация в заголовке:** [imath.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=ru#line-108) · [Адаптер LMX: number.lm2:1160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-1160)
+**Реализация в заголовке:** [imath.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=ru#line-108) · [LMX adapter: number.lm2:1160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-1160)
 
 Источник: [imath.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=ru#line-107) · [LMX adapter: number.lm2:1160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-1160) · [imath.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=ru#line-108) · [LMX adapter: number.lm2:1160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-1160) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=ru#line-45) · [LMX adapter: number.lm2:1160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-1160)
 
@@ -1583,7 +1583,7 @@ int mp_int_is_pow2 ( mp_int z )
 **Форма вызова [`mp_int_is_pow2`](../number.lm2#L1120):**
 
 ```lm2
-number\bigint\imath\mp_int_is_pow2(input_z)
+number.bigint\imath\mp_int_is_pow2(input_z)
 ```
 
 **Реализация C:** [imath.c:1300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-1300)
@@ -1617,7 +1617,7 @@ mp_result mp_int_lcm ( mp_int a , mp_int b , mp_int c )
 **Форма вызова [`mp_int_lcm`](../number.lm2#L905):**
 
 ```lm2
-number\bigint\imath\mp_int_lcm(input_a input_b input_c)
+number.bigint\imath\mp_int_lcm(input_a input_b input_c)
 ```
 
 <details>
@@ -1658,7 +1658,7 @@ mp_result mp_int_mod ( mp_int a , mp_int m , mp_int c )
 **Форма вызова [`mp_int_mod`](../number.lm2#L1074):**
 
 ```lm2
-number\bigint\imath\mp_int_mod(input_a input_m input_c)
+number.bigint\imath\mp_int_mod(input_a input_m input_c)
 ```
 
 **Реализация C:** [imath.c:819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-819)
@@ -1692,10 +1692,10 @@ static inline mp_result mp_int_mod_value ( mp_int a , mp_small value , mp_small 
 **Форма вызова [`mp_int_mod_value`](../number.lm2#L302):**
 
 ```lm2
-number\bigint\imath\mp_int_mod_value(input_a input_value input_r)
+number.bigint\imath\mp_int_mod_value(input_a input_value input_r)
 ```
 
-**Реализация в заголовке:** [imath.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=ru#line-228) · [Адаптер LMX: number.lm2:291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-291)
+**Реализация в заголовке:** [imath.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=ru#line-228) · [LMX adapter: number.lm2:291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-291)
 
 Источник: [imath.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=ru#line-225) · [LMX adapter: number.lm2:291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-291) · [imath.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=ru#line-228) · [LMX adapter: number.lm2:291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-291) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=ru#line-45) · [LMX adapter: number.lm2:291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-291)
 
@@ -1726,7 +1726,7 @@ mp_result mp_int_mul ( mp_int a , mp_int b , mp_int c )
 **Форма вызова [`mp_int_mul`](../number.lm2#L916):**
 
 ```lm2
-number\bigint\imath\mp_int_mul(input_a input_b input_c)
+number.bigint\imath\mp_int_mul(input_a input_b input_c)
 ```
 
 **Реализация C:** [imath.c:625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-625)
@@ -1760,7 +1760,7 @@ mp_result mp_int_mul_pow2 ( mp_int a , mp_small p2 , mp_int c )
 **Форма вызова [`mp_int_mul_pow2`](../number.lm2#L163):**
 
 ```lm2
-number\bigint\imath\mp_int_mul_pow2(input_a input_p2 input_c)
+number.bigint\imath\mp_int_mul_pow2(input_a input_p2 input_c)
 ```
 
 **Реализация C:** [imath.c:684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-684)
@@ -1794,7 +1794,7 @@ mp_result mp_int_mul_value ( mp_int a , mp_small value , mp_int c )
 **Форма вызова [`mp_int_mul_value`](../number.lm2#L189):**
 
 ```lm2
-number\bigint\imath\mp_int_mul_value(input_a input_value input_c)
+number.bigint\imath\mp_int_mul_value(input_a input_value input_c)
 ```
 
 **Реализация C:** [imath.c:675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-675)
@@ -1824,7 +1824,7 @@ void mp_int_multiply_threshold ( mp_size ndigits )
 **Форма вызова [`mp_int_multiply_threshold`](../number.lm2#L1431):**
 
 ```lm2
-number\bigint\imath\mp_int_multiply_threshold(input_ndigits)
+number.bigint\imath\mp_int_multiply_threshold(input_ndigits)
 ```
 
 **Реализация C:** [imath.c:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-166)
@@ -1857,7 +1857,7 @@ mp_result mp_int_neg ( mp_int a , mp_int c )
 **Форма вызова [`mp_int_neg`](../number.lm2#L1015):**
 
 ```lm2
-number\bigint\imath\mp_int_neg(input_a input_c)
+number.bigint\imath\mp_int_neg(input_a input_c)
 ```
 
 **Реализация C:** [imath.c:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-486)
@@ -1891,7 +1891,7 @@ mp_result mp_int_read_binary ( mp_int z , unsigned char * buf , int len )
 **Форма вызова [`mp_int_read_binary`](../number.lm2#L384):**
 
 ```lm2
-number\bigint\imath\mp_int_read_binary(input_z input_buf input_len)
+number.bigint\imath\mp_int_read_binary(input_z input_buf input_len)
 ```
 
 **Реализация C:** [imath.c:1555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-1555)
@@ -1926,7 +1926,7 @@ mp_result mp_int_read_cstring ( mp_int z , mp_size radix , const char * str , ch
 **Форма вызова [`mp_int_read_cstring`](../number.lm2#L79):**
 
 ```lm2
-number\bigint\imath\mp_int_read_cstring(input_z input_radix input_str input_end)
+number.bigint\imath\mp_int_read_cstring(input_z input_radix input_str input_end)
 ```
 
 <details>
@@ -1971,7 +1971,7 @@ mp_result mp_int_read_string ( mp_int z , mp_size radix , const char * str )
 **Форма вызова [`mp_int_read_string`](../number.lm2#L59):**
 
 ```lm2
-number\bigint\imath\mp_int_read_string(input_z input_radix input_str)
+number.bigint\imath\mp_int_read_string(input_z input_radix input_str)
 ```
 
 <details>
@@ -2018,7 +2018,7 @@ mp_result mp_int_read_unsigned ( mp_int z , unsigned char * buf , int len )
 **Форма вызова [`mp_int_read_unsigned`](../number.lm2#L394):**
 
 ```lm2
-number\bigint\imath\mp_int_read_unsigned(input_z input_buf input_len)
+number.bigint\imath\mp_int_read_unsigned(input_z input_buf input_len)
 ```
 
 **Реализация C:** [imath.c:1606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-1606)
@@ -2051,7 +2051,7 @@ mp_result mp_int_redux_const ( mp_int m , mp_int c )
 **Форма вызова [`mp_int_redux_const`](../number.lm2#L1088):**
 
 ```lm2
-number\bigint\imath\mp_int_redux_const(input_m input_c)
+number.bigint\imath\mp_int_redux_const(input_m input_c)
 ```
 
 **Реализация C:** [imath.c:1076](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-1076)
@@ -2085,7 +2085,7 @@ mp_result mp_int_root ( mp_int a , mp_small b , mp_int c )
 **Форма вызова [`mp_int_root`](../number.lm2#L226):**
 
 ```lm2
-number\bigint\imath\mp_int_root(input_a input_b input_c)
+number.bigint\imath\mp_int_root(input_a input_b input_c)
 ```
 
 <details>
@@ -2125,7 +2125,7 @@ mp_result mp_int_set_uvalue ( mp_int z , mp_usmall uvalue )
 **Форма вызова [`mp_int_set_uvalue`](../number.lm2#L337):**
 
 ```lm2
-number\bigint\imath\mp_int_set_uvalue(input_z input_uvalue)
+number.bigint\imath\mp_int_set_uvalue(input_z input_uvalue)
 ```
 
 **Реализация C:** [imath.c:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-411)
@@ -2158,7 +2158,7 @@ mp_result mp_int_set_value ( mp_int z , mp_small value )
 **Форма вызова [`mp_int_set_value`](../number.lm2#L133):**
 
 ```lm2
-number\bigint\imath\mp_int_set_value(input_z input_value)
+number.bigint\imath\mp_int_set_value(input_z input_value)
 ```
 
 **Реализация C:** [imath.c:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-403)
@@ -2191,7 +2191,7 @@ mp_result mp_int_sqr ( mp_int a , mp_int c )
 **Форма вызова [`mp_int_sqr`](../number.lm2#L1024):**
 
 ```lm2
-number\bigint\imath\mp_int_sqr(input_a input_c)
+number.bigint\imath\mp_int_sqr(input_a input_c)
 ```
 
 **Реализация C:** [imath.c:697](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-697)
@@ -2224,7 +2224,7 @@ static inline mp_result mp_int_sqrt ( mp_int a , mp_int c )
 **Форма вызова [`mp_int_sqrt`](../number.lm2#L1034):**
 
 ```lm2
-number\bigint\imath\mp_int_sqrt(input_a input_c)
+number.bigint\imath\mp_int_sqrt(input_a input_c)
 ```
 
 <a id="worked-capi_329d8178587c8d73"></a>
@@ -2234,16 +2234,16 @@ number\bigint\imath\mp_int_sqrt(input_a input_c)
 
 ```lm2
 ReadMpIntSqrt:
-    a :number\bigint\imath\mp_int
-    c :number\bigint\imath\mp_int
-    return: number\bigint\imath\mp_result
+    a :number.bigint\imath\mp_int
+    c :number.bigint\imath\mp_int
+    return: number.bigint\imath\mp_result
     run:
-        return: number\bigint\imath\mp_int_sqrt(a c)
+        return: number.bigint\imath\mp_int_sqrt(a c)
 ```
 
 При вызове `run` получим значение типа `mp_result`. Его можно передать следующему методу с таким же типом входа.
 
-**Реализация в заголовке:** [imath.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=ru#line-312) · [Адаптер LMX: number.lm2:987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-987)
+**Реализация в заголовке:** [imath.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=ru#line-312) · [LMX adapter: number.lm2:987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-987)
 
 Источник: [imath.h:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=ru#line-309) · [LMX adapter: number.lm2:987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-987) · [imath.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=ru#line-312) · [LMX adapter: number.lm2:987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-987) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=ru#line-45) · [LMX adapter: number.lm2:987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-987)
 
@@ -2273,7 +2273,7 @@ mp_size mp_int_string_len ( mp_int z , mp_size radix )
 **Форма вызова [`mp_int_string_len`](../number.lm2#L41):**
 
 ```lm2
-number\bigint\imath\mp_int_string_len(input_z input_radix)
+number.bigint\imath\mp_int_string_len(input_z input_radix)
 ```
 
 **Реализация C:** [imath.c:1454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-1454)
@@ -2307,7 +2307,7 @@ mp_result mp_int_sub ( mp_int a , mp_int b , mp_int c )
 **Форма вызова [`mp_int_sub`](../number.lm2#L927):**
 
 ```lm2
-number\bigint\imath\mp_int_sub(input_a input_b input_c)
+number.bigint\imath\mp_int_sub(input_a input_b input_c)
 ```
 
 **Реализация C:** [imath.c:563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-563)
@@ -2341,7 +2341,7 @@ mp_result mp_int_sub_value ( mp_int a , mp_small value , mp_int c )
 **Форма вызова [`mp_int_sub_value`](../number.lm2#L199):**
 
 ```lm2
-number\bigint\imath\mp_int_sub_value(input_a input_value input_c)
+number.bigint\imath\mp_int_sub_value(input_a input_value input_c)
 ```
 
 **Реализация C:** [imath.c:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-616)
@@ -2372,7 +2372,7 @@ void mp_int_swap ( mp_int a , mp_int c )
 **Форма вызова [`mp_int_swap`](../number.lm2#L1046):**
 
 ```lm2
-number\bigint\imath\mp_int_swap(input_a input_c)
+number.bigint\imath\mp_int_swap(input_a input_c)
 ```
 
 **Реализация C:** [imath.c:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-456)
@@ -2406,7 +2406,7 @@ mp_result mp_int_to_binary ( mp_int z , unsigned char * buf , int limit )
 **Форма вызова [`mp_int_to_binary`](../number.lm2#L411):**
 
 ```lm2
-number\bigint\imath\mp_int_to_binary(input_z input_buf input_limit)
+number.bigint\imath\mp_int_to_binary(input_z input_buf input_limit)
 ```
 
 <details>
@@ -2448,7 +2448,7 @@ mp_result mp_int_to_int ( mp_int z , mp_small * out )
 **Форма вызова [`mp_int_to_int`](../number.lm2#L352):**
 
 ```lm2
-number\bigint\imath\mp_int_to_int(input_z input_out)
+number.bigint\imath\mp_int_to_int(input_z input_out)
 ```
 
 **Реализация C:** [imath.c:1357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-1357)
@@ -2483,7 +2483,7 @@ mp_result mp_int_to_string ( mp_int z , mp_size radix , char * str , int limit )
 **Форма вызова [`mp_int_to_string`](../number.lm2#L98):**
 
 ```lm2
-number\bigint\imath\mp_int_to_string(input_z input_radix input_str input_limit)
+number.bigint\imath\mp_int_to_string(input_z input_radix input_str input_limit)
 ```
 
 <details>
@@ -2524,7 +2524,7 @@ mp_result mp_int_to_uint ( mp_int z , mp_usmall * out )
 **Форма вызова [`mp_int_to_uint`](../number.lm2#L367):**
 
 ```lm2
-number\bigint\imath\mp_int_to_uint(input_z input_out)
+number.bigint\imath\mp_int_to_uint(input_z input_out)
 ```
 
 **Реализация C:** [imath.c:1381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-1381)
@@ -2558,7 +2558,7 @@ mp_result mp_int_to_unsigned ( mp_int z , unsigned char * buf , int limit )
 **Форма вызова [`mp_int_to_unsigned`](../number.lm2#L423):**
 
 ```lm2
-number\bigint\imath\mp_int_to_unsigned(input_z input_buf input_limit)
+number.bigint\imath\mp_int_to_unsigned(input_z input_buf input_limit)
 ```
 
 <details>
@@ -2597,7 +2597,7 @@ mp_size mp_int_unsigned_len ( mp_int z )
 **Форма вызова [`mp_int_unsigned_len`](../number.lm2#L1156):**
 
 ```lm2
-number\bigint\imath\mp_int_unsigned_len(input_z)
+number.bigint\imath\mp_int_unsigned_len(input_z)
 ```
 
 **Реализация C:** [imath.c:1624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-1624)
@@ -2627,7 +2627,7 @@ void mp_int_zero ( mp_int z )
 **Форма вызова [`mp_int_zero`](../number.lm2#L1199):**
 
 ```lm2
-number\bigint\imath\mp_int_zero(input_z)
+number.bigint\imath\mp_int_zero(input_z)
 ```
 
 **Реализация C:** [imath.c:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-468)
@@ -2660,7 +2660,7 @@ mp_result mp_rat_abs ( mp_rat a , mp_rat c )
 **Форма вызова [`mp_rat_abs`](../number.lm2#L1282):**
 
 ```lm2
-number\bigint\imath\mp_rat_abs(input_a input_c)
+number.bigint\imath\mp_rat_abs(input_a input_c)
 ```
 
 **Реализация C:** [imrat.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-197)
@@ -2694,7 +2694,7 @@ mp_result mp_rat_add ( mp_rat a , mp_rat b , mp_rat c )
 **Форма вызова [`mp_rat_add`](../number.lm2#L1247):**
 
 ```lm2
-number\bigint\imath\mp_rat_add(input_a input_b input_c)
+number.bigint\imath\mp_rat_add(input_a input_b input_c)
 ```
 
 **Реализация C:** [imrat.c:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-239)
@@ -2715,20 +2715,20 @@ include: "../bindings/extensions/numeric_extra_imath.lm2"
 ExactFractionSum:
     return: int
     run:
-        number\bigint\imath\mp_rat:
-            a := number\bigint\mp_rat_alloc()
-            b := number\bigint\mp_rat_alloc()
-            sum := number\bigint\mp_rat_alloc()
+        number.bigint\imath\mp_rat:
+            a := number.bigint\mp_rat_alloc()
+            b := number.bigint\mp_rat_alloc()
+            sum := number.bigint\mp_rat_alloc()
         Standard\assert(a != 0 && b != 0 && sum != 0)
         text :[32]char
-        Standard\assert(number\bigint\mp_rat_set_value(a 1 6) = ImathNative\okay())
-        Standard\assert(number\bigint\mp_rat_set_value(b 1 3) = ImathNative\okay())
-        Standard\assert(number\bigint\mp_rat_add(a b sum) = ImathNative\okay())
-        Standard\assert(number\bigint\mp_rat_to_string(sum 10 @text[0] 32) = ImathNative\okay())
+        Standard\assert(number.bigint\mp_rat_set_value(a 1 6) = ImathNative\okay())
+        Standard\assert(number.bigint\mp_rat_set_value(b 1 3) = ImathNative\okay())
+        Standard\assert(number.bigint\mp_rat_add(a b sum) = ImathNative\okay())
+        Standard\assert(number.bigint\mp_rat_to_string(sum 10 @text[0] 32) = ImathNative\okay())
         Standard\assert(Standard\strcmp(@text[0] "1/2") = 0)
-        number\bigint\mp_rat_free(sum)
-        number\bigint\mp_rat_free(b)
-        number\bigint\mp_rat_free(a)
+        number.bigint\mp_rat_free(sum)
+        number.bigint\mp_rat_free(b)
+        number.bigint\mp_rat_free(a)
         Standard\puts("1/6 + 1/3 = 1/2")
         return: 0
 ```
@@ -2762,7 +2762,7 @@ mp_result mp_rat_add_int ( mp_rat a , mp_int b , mp_rat c )
 **Форма вызова [`mp_rat_add_int`](../number.lm2#L478):**
 
 ```lm2
-number\bigint\imath\mp_rat_add_int(input_a input_b input_c)
+number.bigint\imath\mp_rat_add_int(input_a input_b input_c)
 ```
 
 **Реализация C:** [imrat.c:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-291)
@@ -2792,7 +2792,7 @@ mp_rat mp_rat_alloc ( void )
 **Форма вызова [`mp_rat_alloc`](../number.lm2#L1452):**
 
 ```lm2
-number\bigint\imath\mp_rat_alloc()
+number.bigint\imath\mp_rat_alloc()
 ```
 
 **Реализация C:** [imrat.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-61)
@@ -2822,7 +2822,7 @@ void mp_rat_clear ( mp_rat r )
 **Форма вызова [`mp_rat_clear`](../number.lm2#L1387):**
 
 ```lm2
-number\bigint\imath\mp_rat_clear(input_r)
+number.bigint\imath\mp_rat_clear(input_r)
 ```
 
 **Реализация C:** [imrat.c:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-154)
@@ -2855,7 +2855,7 @@ int mp_rat_compare ( mp_rat a , mp_rat b )
 **Форма вызова [`mp_rat_compare`](../number.lm2#L1227):**
 
 ```lm2
-number\bigint\imath\mp_rat_compare(input_a input_b)
+number.bigint\imath\mp_rat_compare(input_a input_b)
 ```
 
 **Реализация C:** [imrat.c:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-400)
@@ -2888,7 +2888,7 @@ int mp_rat_compare_unsigned ( mp_rat a , mp_rat b )
 **Форма вызова [`mp_rat_compare_unsigned`](../number.lm2#L1235):**
 
 ```lm2
-number\bigint\imath\mp_rat_compare_unsigned(input_a input_b)
+number.bigint\imath\mp_rat_compare_unsigned(input_a input_b)
 ```
 
 **Реализация C:** [imrat.c:422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-422)
@@ -2922,7 +2922,7 @@ int mp_rat_compare_value ( mp_rat r , mp_small n , mp_small d )
 **Форма вызова [`mp_rat_compare_value`](../number.lm2#L713):**
 
 ```lm2
-number\bigint\imath\mp_rat_compare_value(input_r input_n input_d)
+number.bigint\imath\mp_rat_compare_value(input_r input_n input_d)
 ```
 
 **Реализация C:** [imrat.c:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-454)
@@ -2954,7 +2954,7 @@ int mp_rat_compare_zero ( mp_rat r )
 **Форма вызова [`mp_rat_compare_zero`](../number.lm2#L1326):**
 
 ```lm2
-number\bigint\imath\mp_rat_compare_zero(input_r)
+number.bigint\imath\mp_rat_compare_zero(input_r)
 ```
 
 **Реализация C:** [imrat.c:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-452)
@@ -2987,7 +2987,7 @@ mp_result mp_rat_copy ( mp_rat a , mp_rat c )
 **Форма вызова [`mp_rat_copy`](../number.lm2#L1290):**
 
 ```lm2
-number\bigint\imath\mp_rat_copy(input_a input_c)
+number.bigint\imath\mp_rat_copy(input_a input_c)
 ```
 
 **Реализация C:** [imrat.c:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-181)
@@ -3021,7 +3021,7 @@ mp_size mp_rat_decimal_len ( mp_rat r , mp_size radix , mp_size prec )
 **Форма вызова [`mp_rat_decimal_len`](../number.lm2#L629):**
 
 ```lm2
-number\bigint\imath\mp_rat_decimal_len(input_r input_radix input_prec)
+number.bigint\imath\mp_rat_decimal_len(input_r input_radix input_prec)
 ```
 
 **Реализация C:** [imrat.c:642](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-642)
@@ -3055,7 +3055,7 @@ mp_result mp_rat_decompose ( mp_rat r , mp_int ipart , mp_rat fpart )
 **Форма вызова [`mp_rat_decompose`](../number.lm2#L521):**
 
 ```lm2
-number\bigint\imath\mp_rat_decompose(input_r input_ipart input_fpart)
+number.bigint\imath\mp_rat_decompose(input_r input_ipart input_fpart)
 ```
 
 <details>
@@ -3097,7 +3097,7 @@ mp_result mp_rat_denom ( mp_rat r , mp_int z )
 **Форма вызова [`mp_rat_denom`](../number.lm2#L437):**
 
 ```lm2
-number\bigint\imath\mp_rat_denom(input_r input_z)
+number.bigint\imath\mp_rat_denom(input_r input_z)
 ```
 
 **Реализация C:** [imrat.c:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-173)
@@ -3129,7 +3129,7 @@ mp_int mp_rat_denom_ref ( mp_rat r )
 **Форма вызова [`mp_rat_denom_ref`](../number.lm2#L1336):**
 
 ```lm2
-number\bigint\imath\mp_rat_denom_ref(input_r)
+number.bigint\imath\mp_rat_denom_ref(input_r)
 ```
 
 **Реализация C:** [imrat.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-177)
@@ -3163,7 +3163,7 @@ mp_result mp_rat_div ( mp_rat a , mp_rat b , mp_rat c )
 **Форма вызова [`mp_rat_div`](../number.lm2#L1255):**
 
 ```lm2
-number\bigint\imath\mp_rat_div(input_a input_b input_c)
+number.bigint\imath\mp_rat_div(input_a input_b input_c)
 ```
 
 **Реализация C:** [imrat.c:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-263)
@@ -3197,7 +3197,7 @@ mp_result mp_rat_div_int ( mp_rat a , mp_int b , mp_rat c )
 **Форма вызова [`mp_rat_div_int`](../number.lm2#L487):**
 
 ```lm2
-number\bigint\imath\mp_rat_div_int(input_a input_b input_c)
+number.bigint\imath\mp_rat_div_int(input_a input_b input_c)
 ```
 
 **Реализация C:** [imrat.c:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-324)
@@ -3231,7 +3231,7 @@ mp_result mp_rat_expt ( mp_rat a , mp_small b , mp_rat c )
 **Форма вызова [`mp_rat_expt`](../number.lm2#L685):**
 
 ```lm2
-number\bigint\imath\mp_rat_expt(input_a input_b input_c)
+number.bigint\imath\mp_rat_expt(input_a input_b input_c)
 ```
 
 **Реализация C:** [imrat.c:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-340)
@@ -3261,7 +3261,7 @@ void mp_rat_free ( mp_rat r )
 **Форма вызова [`mp_rat_free`](../number.lm2#L1394):**
 
 ```lm2
-number\bigint\imath\mp_rat_free(input_r)
+number.bigint\imath\mp_rat_free(input_r)
 ```
 
 **Реализация C:** [imrat.c:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-159)
@@ -3293,7 +3293,7 @@ mp_result mp_rat_init ( mp_rat r )
 **Форма вызова [`mp_rat_init`](../number.lm2#L1352):**
 
 ```lm2
-number\bigint\imath\mp_rat_init(input_r)
+number.bigint\imath\mp_rat_init(input_r)
 ```
 
 **Реализация C:** [imrat.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-49)
@@ -3326,7 +3326,7 @@ mp_result mp_rat_init_copy ( mp_rat r , mp_rat old )
 **Форма вызова [`mp_rat_init_copy`](../number.lm2#L1316):**
 
 ```lm2
-number\bigint\imath\mp_rat_init_copy(input_r input_old)
+number.bigint\imath\mp_rat_init_copy(input_r input_old)
 ```
 
 **Реализация C:** [imrat.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-90)
@@ -3360,7 +3360,7 @@ mp_result mp_rat_init_size ( mp_rat r , mp_size n_prec , mp_size d_prec )
 **Форма вызова [`mp_rat_init_size`](../number.lm2#L615):**
 
 ```lm2
-number\bigint\imath\mp_rat_init_size(input_r input_n_prec input_d_prec)
+number.bigint\imath\mp_rat_init_size(input_r input_n_prec input_d_prec)
 ```
 
 <a id="worked-capi_99022c396b0b89b3"></a>
@@ -3370,12 +3370,12 @@ number\bigint\imath\mp_rat_init_size(input_r input_n_prec input_d_prec)
 
 ```lm2
 ReadMpRatInitSize:
-    r :number\bigint\imath\mp_rat
-    n_prec :number\bigint\imath\mp_size
-    d_prec :number\bigint\imath\mp_size
-    return: number\bigint\imath\mp_result
+    r :number.bigint\imath\mp_rat
+    n_prec :number.bigint\imath\mp_size
+    d_prec :number.bigint\imath\mp_size
+    return: number.bigint\imath\mp_result
     run:
-        return: number\bigint\imath\mp_rat_init_size(r n_prec d_prec)
+        return: number.bigint\imath\mp_rat_init_size(r n_prec d_prec)
 ```
 
 При вызове `run` получим значение типа `mp_result`. Его можно передать следующему методу с таким же типом входа.
@@ -3416,7 +3416,7 @@ bool mp_rat_is_integer ( mp_rat r )
 **Форма вызова [`mp_rat_is_integer`](../number.lm2#L1378):**
 
 ```lm2
-number\bigint\imath\mp_rat_is_integer(input_r)
+number.bigint\imath\mp_rat_is_integer(input_r)
 ```
 
 **Реализация C:** [imrat.c:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-473)
@@ -3450,7 +3450,7 @@ mp_result mp_rat_mul ( mp_rat a , mp_rat b , mp_rat c )
 **Форма вызова [`mp_rat_mul`](../number.lm2#L1263):**
 
 ```lm2
-number\bigint\imath\mp_rat_mul(input_a input_b input_c)
+number.bigint\imath\mp_rat_mul(input_a input_b input_c)
 ```
 
 **Реализация C:** [imrat.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-247)
@@ -3484,7 +3484,7 @@ mp_result mp_rat_mul_int ( mp_rat a , mp_int b , mp_rat c )
 **Форма вызова [`mp_rat_mul_int`](../number.lm2#L496):**
 
 ```lm2
-number\bigint\imath\mp_rat_mul_int(input_a input_b input_c)
+number.bigint\imath\mp_rat_mul_int(input_a input_b input_c)
 ```
 
 **Реализация C:** [imrat.c:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-311)
@@ -3517,7 +3517,7 @@ mp_result mp_rat_neg ( mp_rat a , mp_rat c )
 **Форма вызова [`mp_rat_neg`](../number.lm2#L1297):**
 
 ```lm2
-number\bigint\imath\mp_rat_neg(input_a input_c)
+number.bigint\imath\mp_rat_neg(input_a input_c)
 ```
 
 **Реализация C:** [imrat.c:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-208)
@@ -3550,7 +3550,7 @@ mp_result mp_rat_numer ( mp_rat r , mp_int z )
 **Форма вызова [`mp_rat_numer`](../number.lm2#L445):**
 
 ```lm2
-number\bigint\imath\mp_rat_numer(input_r input_z)
+number.bigint\imath\mp_rat_numer(input_r input_z)
 ```
 
 **Реализация C:** [imrat.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-167)
@@ -3582,7 +3582,7 @@ mp_int mp_rat_numer_ref ( mp_rat r )
 **Форма вызова [`mp_rat_numer_ref`](../number.lm2#L1342):**
 
 ```lm2
-number\bigint\imath\mp_rat_numer_ref(input_r)
+number.bigint\imath\mp_rat_numer_ref(input_r)
 ```
 
 <a id="worked-capi_34578fcb3935d52c"></a>
@@ -3592,10 +3592,10 @@ number\bigint\imath\mp_rat_numer_ref(input_r)
 
 ```lm2
 ReadMpRatNumerRef:
-    r :number\bigint\imath\mp_rat
-    return: number\bigint\imath\mp_int
+    r :number.bigint\imath\mp_rat
+    return: number.bigint\imath\mp_int
     run:
-        return: number\bigint\imath\mp_rat_numer_ref(r)
+        return: number.bigint\imath\mp_rat_numer_ref(r)
 ```
 
 При вызове `run` получим значение типа `mp_int`. Его можно передать следующему методу с таким же типом входа.
@@ -3632,7 +3632,7 @@ mp_result mp_rat_read_cdecimal ( mp_rat r , mp_size radix , const char * str , c
 **Форма вызова [`mp_rat_read_cdecimal`](../number.lm2#L579):**
 
 ```lm2
-number\bigint\imath\mp_rat_read_cdecimal(input_r input_radix input_str input_end)
+number.bigint\imath\mp_rat_read_cdecimal(input_r input_radix input_str input_end)
 ```
 
 **Реализация C:** [imrat.c:721](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-721)
@@ -3667,7 +3667,7 @@ mp_result mp_rat_read_cstring ( mp_rat r , mp_size radix , const char * str , ch
 **Форма вызова [`mp_rat_read_cstring`](../number.lm2#L590):**
 
 ```lm2
-number\bigint\imath\mp_rat_read_cstring(input_r input_radix input_str input_end)
+number.bigint\imath\mp_rat_read_cstring(input_r input_radix input_str input_end)
 ```
 
 **Реализация C:** [imrat.c:659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-659)
@@ -3701,7 +3701,7 @@ mp_result mp_rat_read_decimal ( mp_rat r , mp_size radix , const char * str )
 **Форма вызова [`mp_rat_read_decimal`](../number.lm2#L551):**
 
 ```lm2
-number\bigint\imath\mp_rat_read_decimal(input_r input_radix input_str)
+number.bigint\imath\mp_rat_read_decimal(input_r input_radix input_str)
 ```
 
 **Реализация C:** [imrat.c:717](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-717)
@@ -3735,7 +3735,7 @@ mp_result mp_rat_read_string ( mp_rat r , mp_size radix , const char * str )
 **Форма вызова [`mp_rat_read_string`](../number.lm2#L560):**
 
 ```lm2
-number\bigint\imath\mp_rat_read_string(input_r input_radix input_str)
+number.bigint\imath\mp_rat_read_string(input_r input_radix input_str)
 ```
 
 **Реализация C:** [imrat.c:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-655)
@@ -3770,7 +3770,7 @@ mp_result mp_rat_read_ustring ( mp_rat r , mp_size radix , const char * str , ch
 **Форма вызова [`mp_rat_read_ustring`](../number.lm2#L600):**
 
 ```lm2
-number\bigint\imath\mp_rat_read_ustring(input_r input_radix input_str input_end)
+number.bigint\imath\mp_rat_read_ustring(input_r input_radix input_str input_end)
 ```
 
 <details>
@@ -3816,7 +3816,7 @@ mp_result mp_rat_recip ( mp_rat a , mp_rat c )
 **Форма вызова [`mp_rat_recip`](../number.lm2#L1304):**
 
 ```lm2
-number\bigint\imath\mp_rat_recip(input_a input_c)
+number.bigint\imath\mp_rat_recip(input_a input_c)
 ```
 
 **Реализация C:** [imrat.c:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-219)
@@ -3848,7 +3848,7 @@ mp_result mp_rat_reduce ( mp_rat r )
 **Форма вызова [`mp_rat_reduce`](../number.lm2#L1358):**
 
 ```lm2
-number\bigint\imath\mp_rat_reduce(input_r)
+number.bigint\imath\mp_rat_reduce(input_r)
 ```
 
 <a id="worked-capi_6729cd18774009a5"></a>
@@ -3858,10 +3858,10 @@ number\bigint\imath\mp_rat_reduce(input_r)
 
 ```lm2
 ReadMpRatReduce:
-    r :number\bigint\imath\mp_rat
-    return: number\bigint\imath\mp_result
+    r :number.bigint\imath\mp_rat
+    return: number.bigint\imath\mp_result
     run:
-        return: number\bigint\imath\mp_rat_reduce(r)
+        return: number.bigint\imath\mp_rat_reduce(r)
 ```
 
 При вызове `run` получим значение типа `mp_result`. Его можно передать следующему методу с таким же типом входа.
@@ -3904,7 +3904,7 @@ mp_result mp_rat_set ( mp_rat r , mp_int numer , mp_int denom )
 **Форма вызова [`mp_rat_set`](../number.lm2#L462):**
 
 ```lm2
-number\bigint\imath\mp_rat_set(input_r input_numer input_denom)
+number.bigint\imath\mp_rat_set(input_r input_numer input_denom)
 ```
 
 <details>
@@ -3947,7 +3947,7 @@ mp_result mp_rat_set_uvalue ( mp_rat r , mp_usmall numer , mp_usmall denom )
 **Форма вызова [`mp_rat_set_uvalue`](../number.lm2#L728):**
 
 ```lm2
-number\bigint\imath\mp_rat_set_uvalue(input_r input_numer input_denom)
+number.bigint\imath\mp_rat_set_uvalue(input_r input_numer input_denom)
 ```
 
 **Реализация C:** [imrat.c:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-139)
@@ -3981,7 +3981,7 @@ mp_result mp_rat_set_value ( mp_rat r , mp_small numer , mp_small denom )
 **Форма вызова [`mp_rat_set_value`](../number.lm2#L700):**
 
 ```lm2
-number\bigint\imath\mp_rat_set_value(input_r input_numer input_denom)
+number.bigint\imath\mp_rat_set_value(input_r input_numer input_denom)
 ```
 
 **Реализация C:** [imrat.c:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-124)
@@ -4013,7 +4013,7 @@ mp_sign mp_rat_sign ( mp_rat r )
 **Форма вызова [`mp_rat_sign`](../number.lm2#L1368):**
 
 ```lm2
-number\bigint\imath\mp_rat_sign(input_r)
+number.bigint\imath\mp_rat_sign(input_r)
 ```
 
 **Реализация C:** [imrat.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-179)
@@ -4046,7 +4046,7 @@ mp_size mp_rat_string_len ( mp_rat r , mp_size radix )
 **Форма вызова [`mp_rat_string_len`](../number.lm2#L535):**
 
 ```lm2
-number\bigint\imath\mp_rat_string_len(input_r input_radix)
+number.bigint\imath\mp_rat_string_len(input_r input_radix)
 ```
 
 **Реализация C:** [imrat.c:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-626)
@@ -4080,7 +4080,7 @@ mp_result mp_rat_sub ( mp_rat a , mp_rat b , mp_rat c )
 **Форма вызова [`mp_rat_sub`](../number.lm2#L1271):**
 
 ```lm2
-number\bigint\imath\mp_rat_sub(input_a input_b input_c)
+number.bigint\imath\mp_rat_sub(input_a input_b input_c)
 ```
 
 **Реализация C:** [imrat.c:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-243)
@@ -4114,7 +4114,7 @@ mp_result mp_rat_sub_int ( mp_rat a , mp_int b , mp_rat c )
 **Форма вызова [`mp_rat_sub_int`](../number.lm2#L505):**
 
 ```lm2
-number\bigint\imath\mp_rat_sub_int(input_a input_b input_c)
+number.bigint\imath\mp_rat_sub_int(input_a input_b input_c)
 ```
 
 **Реализация C:** [imrat.c:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-301)
@@ -4151,7 +4151,7 @@ mp_result mp_rat_to_decimal ( mp_rat r , mp_size radix , mp_size prec , mp_round
 **Форма вызова [`mp_rat_to_decimal`](../number.lm2#L651):**
 
 ```lm2
-number\bigint\imath\mp_rat_to_decimal(input_r input_radix input_prec input_round input_str input_limit)
+number.bigint\imath\mp_rat_to_decimal(input_r input_radix input_prec input_round input_str input_limit)
 ```
 
 <details>
@@ -4207,7 +4207,7 @@ mp_result mp_rat_to_ints ( mp_rat r , mp_small * num , mp_small * den )
 **Форма вызова [`mp_rat_to_ints`](../number.lm2#L743):**
 
 ```lm2
-number\bigint\imath\mp_rat_to_ints(input_r input_num input_den)
+number.bigint\imath\mp_rat_to_ints(input_r input_num input_den)
 ```
 
 **Реализация C:** [imrat.c:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-477)
@@ -4242,7 +4242,7 @@ mp_result mp_rat_to_string ( mp_rat r , mp_size radix , char * str , int limit )
 **Форма вызова [`mp_rat_to_string`](../number.lm2#L670):**
 
 ```lm2
-number\bigint\imath\mp_rat_to_string(input_r input_radix input_str input_limit)
+number.bigint\imath\mp_rat_to_string(input_r input_radix input_str input_limit)
 ```
 
 **Реализация C:** [imrat.c:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-488)
@@ -4272,7 +4272,7 @@ void mp_rat_zero ( mp_rat r )
 **Форма вызова [`mp_rat_zero`](../number.lm2#L1400):**
 
 ```lm2
-number\bigint\imath\mp_rat_zero(input_r)
+number.bigint\imath\mp_rat_zero(input_r)
 ```
 
 <a id="worked-capi_6b770423b24a6e73"></a>
@@ -4282,7 +4282,7 @@ number\bigint\imath\mp_rat_zero(input_r)
 
 ```lm2
 if: hasItem
-    number\bigint\imath\mp_rat_zero(r)
+    number.bigint\imath\mp_rat_zero(r)
     calls += 1
 ```
 

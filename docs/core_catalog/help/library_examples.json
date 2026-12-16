@@ -17,7 +17,7 @@
       "            major := 2",
       "            minor := 15",
       "            patch := 1",
-      "            order := document\\json\\jansson\\jansson_version_cmp(major minor patch)",
+      "            order := document.json\\jansson\\jansson_version_cmp(major minor patch)",
       "        return: order >= 0"
     ]
   },
@@ -35,7 +35,7 @@
       "LiquidMajorVersion:",
       "    return: int",
       "    run:",
-      "        version :int audio\\dsp\\liquid_dsp\\liquid_libversion_number()",
+      "        version :int audio.dsp\\liquid_dsp\\liquid_libversion_number()",
       "        return: version >> 16"
     ]
   },
@@ -51,10 +51,10 @@
     ],
     "code": [
       "FitsOneFrame:",
-      "    const: encoder :@audio\\modem\\quiet\\quiet_encoder",
+      "    const: encoder :@audio.modem\\quiet\\quiet_encoder",
       "    return: int",
       "    run:",
-      "        capacity :size_t audio\\modem\\quiet\\quiet_encoder_get_frame_len(encoder)",
+      "        capacity :size_t audio.modem\\quiet\\quiet_encoder_get_frame_len(encoder)",
       "        return: capacity >= 60"
     ]
   },
@@ -72,7 +72,7 @@
       "MessagePackRevision:",
       "    return: uint32_t",
       "    run:",
-      "        return: document\\binary\\cmp\\cmp_mp_version()"
+      "        return: document.binary\\cmp\\cmp_mp_version()"
     ]
   },
   "archives:kuba_zip": {
@@ -87,10 +87,10 @@
     ],
     "code": [
       "EntryFitsBuffer:",
-      "    archiveFile :@archive\\kuba_zip\\struct_zip_t",
+      "    archiveFile :@archive.kuba_zip\\struct_zip_t",
       "    return: int",
       "    run:",
-      "        size :ulonglong archive\\kuba_zip\\zip_entry_size(archiveFile)",
+      "        size :ulonglong archive.kuba_zip\\zip_entry_size(archiveFile)",
       "        return: size <= 4"
     ]
   },
@@ -107,10 +107,10 @@
     "code": [
       "BlockChecksum:",
       "    const: digits :@",
-      "    return: archive\\lzma_sdk\\UInt32_Z7_FASTCALL",
+      "    return: archive.lzma_sdk\\UInt32_Z7_FASTCALL",
       "    run:",
       "        byteCount :size_t 9",
-      "        return: archive\\lzma_sdk\\CrcCalc(digits byteCount)"
+      "        return: archive.lzma_sdk\\CrcCalc(digits byteCount)"
     ]
   },
   "archives:mpack": {
@@ -125,10 +125,10 @@
     ],
     "code": [
       "HasThreeItems:",
-      "    arrayTag :@document\\binary\\mpack\\mpack_tag_t",
+      "    arrayTag :@document.binary\\mpack\\mpack_tag_t",
       "    return: int",
       "    run:",
-      "        count :uint32_t document\\binary\\mpack\\mpack_tag_array_count(arrayTag)",
+      "        count :uint32_t document.binary\\mpack\\mpack_tag_array_count(arrayTag)",
       "        return: count = 3"
     ]
   },
@@ -144,11 +144,11 @@
     ],
     "code": [
       "WriteCounter:",
-      "    stream :@document\\binary\\nanopb\\pb_ostream_t",
+      "    stream :@document.binary\\nanopb\\pb_ostream_t",
       "    return: native_bool",
       "    run:",
       "        counter :uint64_t 150",
-      "        return: document\\binary\\nanopb\\pb_encode_varint(stream counter)"
+      "        return: document.binary\\nanopb\\pb_encode_varint(stream counter)"
     ]
   },
   "archives:zstd": {
@@ -165,7 +165,7 @@
       "HasZstd16:",
       "    return: int",
       "    run:",
-      "        version :uint archive\\zstd\\versionNumber()",
+      "        version :uint archive.zstd\\versionNumber()",
       "        return: version >= 10600"
     ]
   },
@@ -183,7 +183,7 @@
       "NormalMidpoint:",
       "    return: double",
       "    run:",
-      "        double: offset := 0.0, errorFunction := math\\cephes\\erf(offset)",
+      "        double: offset := 0.0, errorFunction := math.cephes\\erf(offset)",
       "        return: (errorFunction + 1.0) / 2.0"
     ]
   },
@@ -199,16 +199,16 @@
     ],
     "code": [
       "MissingResidualFunction:",
-      "    residual :math\\fit\\cmpfit\\mp_func",
+      "    residual :math.fit\\cmpfit\\mp_func",
       "    parameters :@double",
-      "    limits :@math\\fit\\cmpfit\\mp_par",
-      "    options :@math\\fit\\cmpfit\\mp_config",
+      "    limits :@math.fit\\cmpfit\\mp_par",
+      "    options :@math.fit\\cmpfit\\mp_config",
       "    userData :@",
-      "    report :@math\\fit\\cmpfit\\mp_result",
+      "    report :@math.fit\\cmpfit\\mp_result",
       "    return: int",
       "    run:",
       "        int: samples := 1, parameterCount := 1",
-      "        return: math\\fit\\cmpfit\\mpfit(residual samples parameterCount parameters limits options userData report)"
+      "        return: math.fit\\cmpfit\\mpfit(residual samples parameterCount parameters limits options userData report)"
     ]
   },
   "base:cquadpack": {
@@ -232,7 +232,7 @@
       "            unused3 := 0.0",
       "            unused4 := 0.0",
       "        rule :int 0",
-      "        weight :double math\\integrate\\cquadpack\\lmx_quadpack_dqwgtc(point centre unused2 unused3 unused4 rule)",
+      "        weight :double math.integrate\\cquadpack\\lmx_quadpack_dqwgtc(point centre unused2 unused3 unused4 rule)",
       "        return: weight * 8.0"
     ]
   },
@@ -252,7 +252,7 @@
       "    const: expected :@char",
       "    return: int",
       "    run:",
-      "        return: net\\curl\\curl_strequal(supplied expected)"
+      "        return: net.curl\\curl_strequal(supplied expected)"
     ]
   },
   "base:decnumber": {
@@ -270,7 +270,7 @@
       "    return: uint32_t",
       "    run:",
       "        uint32_t: status := 5, mask := 1",
-      "        return: number\\decimal\\decnumber\\decContextTestSavedStatus(status mask)"
+      "        return: number.decimal\\decnumber\\decContextTestSavedStatus(status mask)"
     ]
   },
   "base:kissfft": {
@@ -289,7 +289,7 @@
       "    run:",
       "        int:",
       "            samples := 17",
-      "            length := math\\transform\\kissfft\\kiss_fft_next_fast_size(samples)",
+      "            length := math.transform\\kissfft\\kiss_fft_next_fast_size(samples)",
       "        return: length - samples"
     ]
   },
@@ -307,7 +307,7 @@
       "UpperHalf:",
       "    return: double",
       "    run:",
-      "        double: offset := 0.0, tail := seq\\klib\\kf_erfc(offset)",
+      "        double: offset := 0.0, tail := seq.klib\\kf_erfc(offset)",
       "        return: tail / 2.0"
     ]
   },
@@ -325,7 +325,7 @@
       "TaggedSize:",
       "    return: size_t",
       "    run:",
-      "        tagLength :size_t crypto\\libsodium\\crypto_aead_aegis128l_abytes()",
+      "        tagLength :size_t crypto.libsodium\\crypto_aead_aegis128l_abytes()",
       "        return: tagLength + 100"
     ]
   },
@@ -344,7 +344,7 @@
       "    return: int",
       "    run:",
       "        bitCount :int 2048",
-      "        return: number\\bigint\\libtommath\\prime_rabin_miller_trials(bitCount)"
+      "        return: number.bigint\\libtommath\\prime_rabin_miller_trials(bitCount)"
     ]
   },
   "base:linmath": {
@@ -359,10 +359,10 @@
     ],
     "code": [
       "RoundTrip:",
-      "    const: displacement :math\\linear\\linmath\\vec2",
+      "    const: displacement :math.linear\\linmath\\vec2",
       "    return: float",
       "    run:",
-      "        distance :float math\\linear\\linmath\\vec2_len(displacement)",
+      "        distance :float math.linear\\linmath\\vec2_len(displacement)",
       "        return: distance * 2.0"
     ]
   },
@@ -380,7 +380,7 @@
       "MbedMajorVersion:",
       "    return: uint",
       "    run:",
-      "        version :uint crypto\\mbedtls\\mbedtls_version_get_number()",
+      "        version :uint crypto.mbedtls\\mbedtls_version_get_number()",
       "        return: version >> 24"
     ]
   },
@@ -398,7 +398,7 @@
       "HundredsPlace:",
       "    return: long",
       "    run:",
-      "        base :long number\\decimal\\mpdecimal\\radix()",
+      "        base :long number.decimal\\mpdecimal\\radix()",
       "        return: base * base"
     ]
   },
@@ -414,10 +414,10 @@
     ],
     "code": [
       "ReadyToCompile:",
-      "    compiler :@code\\jit\\sljit\\struct_sljit_compiler",
+      "    compiler :@code.jit\\sljit\\struct_sljit_compiler",
       "    return: int",
       "    run:",
-      "        status :code\\jit\\sljit\\sljit_s32 code\\jit\\sljit\\sljit_get_compiler_error(compiler)",
+      "        status :code.jit\\sljit\\sljit_s32 code.jit\\sljit\\sljit_get_compiler_error(compiler)",
       "        return: status = 0"
     ]
   },
@@ -436,7 +436,7 @@
       "    return: int",
       "    run:",
       "        number :int 1024",
-      "        return: random\\sobol\\lmx_sobol_i4_bit_hi1(number)"
+      "        return: random.sobol\\lmx_sobol_i4_bit_hi1(number)"
     ]
   },
   "base:sparse_grid_hw": {
@@ -455,7 +455,7 @@
       "    run:",
       "        int:",
       "            level := 3",
-      "            nodes := math\\integrate\\sparse_grid_hw\\lmx_sparse_cce_order(level)",
+      "            nodes := math.integrate\\sparse_grid_hw\\lmx_sparse_cce_order(level)",
       "        return: nodes * nodes"
     ]
   },
@@ -473,7 +473,7 @@
       "HasSqlite354:",
       "    return: int",
       "    run:",
-      "        version :int db\\sql\\sqlite3\\libversion_number()",
+      "        version :int db.sql\\sqlite3\\libversion_number()",
       "        return: version >= 3054000"
     ]
   },
@@ -494,7 +494,7 @@
       "        int:",
       "            dividend := -7",
       "            divisor := 3",
-      "            quotient := image\\stb\\stb_div_eucl(dividend divisor)",
+      "            quotient := image.stb\\stb_div_eucl(dividend divisor)",
       "        return: dividend - quotient * divisor"
     ]
   },
@@ -510,10 +510,10 @@
     ],
     "code": [
       "MatchSlots:",
-      "    const: expression :@seq\\stc\\cregex",
+      "    const: expression :@seq.stc\\cregex",
       "    return: int",
       "    run:",
-      "        captures :int seq\\stc\\cregex_captures(expression)",
+      "        captures :int seq.stc\\cregex_captures(expression)",
       "        return: captures + 1"
     ]
   },
@@ -531,7 +531,7 @@
       "BallOfRadiusTwo:",
       "    return: double",
       "    run:",
-      "        unitVolume :double math\\integrate\\stroud_rule\\lmx_stroud_ball_unit_volume_3d()",
+      "        unitVolume :double math.integrate\\stroud_rule\\lmx_stroud_ball_unit_volume_3d()",
       "        return: unitVolume * 8.0"
     ]
   },
@@ -547,10 +547,10 @@
     ],
     "code": [
       "SplineOrder:",
-      "    const: spline :@math\\spline\\tinyspline\\tsBSpline",
+      "    const: spline :@math.spline\\tinyspline\\tsBSpline",
       "    return: size_t",
       "    run:",
-      "        degree :size_t math\\spline\\tinyspline\\ts_bspline_degree(spline)",
+      "        degree :size_t math.spline\\tinyspline\\ts_bspline_degree(spline)",
       "        return: degree + 1"
     ]
   },
@@ -568,7 +568,7 @@
       "ScalePositions:",
       "    return: int",
       "    run:",
-      "        int: samples := 8, scales := math\\transform\\wavelib\\getCWTScaleLength(samples)",
+      "        int: samples := 8, scales := math.transform\\wavelib\\getCWTScaleLength(samples)",
       "        return: scales * samples"
     ]
   },
@@ -584,10 +584,10 @@
     ],
     "code": [
       "FirstDraw:",
-      "    generator :@random\\xoshiro\\lmx_rng",
+      "    generator :@random.xoshiro\\lmx_rng",
       "    return: uint64_t",
       "    run:",
-      "        return: random\\xoshiro\\lmx_rng_next(generator)"
+      "        return: random.xoshiro\\lmx_rng_next(generator)"
     ]
   },
   "base:zlib": {
@@ -602,10 +602,10 @@
     ],
     "code": [
       "CompressionMargin:",
-      "    return: archive\\zlib\\uLong",
+      "    return: archive.zlib\\uLong",
       "    run:",
-      "        sourceBytes :archive\\zlib\\uLong 100",
-      "        capacity :archive\\zlib\\uLong archive\\zlib\\compressBound(sourceBytes)",
+      "        sourceBytes :archive.zlib\\uLong 100",
+      "        capacity :archive.zlib\\uLong archive.zlib\\compressBound(sourceBytes)",
       "        return: capacity - sourceBytes"
     ]
   },
@@ -623,9 +623,9 @@
       "OpenMissingSprite:",
       "    const: filename :@char",
       "    allocator :@",
-      "    return: @image\\sprite\\cute_aseprite\\ase_t",
+      "    return: @image.sprite\\cute_aseprite\\ase_t",
       "    run:",
-      "        return: image\\sprite\\cute_aseprite\\cute_aseprite_load_from_file(filename allocator)"
+      "        return: image.sprite\\cute_aseprite\\cute_aseprite_load_from_file(filename allocator)"
     ]
   },
   "bundles_extra:cute_c2": {
@@ -640,11 +640,11 @@
     ],
     "code": [
       "OverlappingDiscs:",
-      "    first :geo\\collision\\cute_c2\\c2Circle",
-      "    second :geo\\collision\\cute_c2\\c2Circle",
+      "    first :geo.collision\\cute_c2\\c2Circle",
+      "    second :geo.collision\\cute_c2\\c2Circle",
       "    return: int",
       "    run:",
-      "        return: geo\\collision\\cute_c2\\c2CircletoCircle(first second)"
+      "        return: geo.collision\\cute_c2\\c2CircletoCircle(first second)"
     ]
   },
   "bundles_extra:cute_net": {
@@ -659,11 +659,11 @@
     ],
     "code": [
       "SameEndpoint:",
-      "    original :net\\cute_net\\cn_endpoint_t",
-      "    copyOfEndpoint :net\\cute_net\\cn_endpoint_t",
+      "    original :net.cute_net\\cn_endpoint_t",
+      "    copyOfEndpoint :net.cute_net\\cn_endpoint_t",
       "    return: int",
       "    run:",
-      "        return: net\\cute_net\\cn_endpoint_equals(original copyOfEndpoint)"
+      "        return: net.cute_net\\cn_endpoint_equals(original copyOfEndpoint)"
     ]
   },
   "bundles_extra:cute_png": {
@@ -682,7 +682,7 @@
       "    return: int",
       "    run:",
       "        int: packedBytes := 8, capacity := 3",
-      "        return: image\\cute_png\\cp_inflate(block packedBytes letters capacity)"
+      "        return: image.cute_png\\cp_inflate(block packedBytes letters capacity)"
     ]
   },
   "bundles_extra:cute_sound": {
@@ -697,10 +697,10 @@
     ],
     "code": [
       "MonoSource:",
-      "    const: recording :@audio\\cute_sound\\cs_audio_source_t",
+      "    const: recording :@audio.cute_sound\\cs_audio_source_t",
       "    return: int",
       "    run:",
-      "        channels :int audio\\cute_sound\\cs_get_channel_count(recording)",
+      "        channels :int audio.cute_sound\\cs_get_channel_count(recording)",
       "        return: channels = 1"
     ]
   },
@@ -716,10 +716,10 @@
     ],
     "code": [
       "FlushEmptyBatch:",
-      "    batch :@image\\sprite\\cute_spritebatch\\spritebatch_t",
+      "    batch :@image.sprite\\cute_spritebatch\\spritebatch_t",
       "    return: int",
       "    run:",
-      "        return: image\\sprite\\cute_spritebatch\\spritebatch_flush(batch)"
+      "        return: image.sprite\\cute_spritebatch\\spritebatch_flush(batch)"
     ]
   },
   "bundles_extra:cute_sync": {
@@ -734,10 +734,10 @@
     ],
     "code": [
       "JobsLeft:",
-      "    completed :@os\\thread\\cute_sync\\cute_atomic_int_t",
+      "    completed :@os.thread\\cute_sync\\cute_atomic_int_t",
       "    return: int",
       "    run:",
-      "        finished :int os\\thread\\cute_sync\\cute_atomic_get(completed)",
+      "        finished :int os.thread\\cute_sync\\cute_atomic_get(completed)",
       "        return: 50 - finished"
     ]
   },
@@ -756,7 +756,7 @@
       "    return: int",
       "    run:",
       "        encodedTile :int 0x40000007",
-      "        return: document\\map\\cute_tiled\\cute_tiled_unset_flags(encodedTile)"
+      "        return: document.map\\cute_tiled\\cute_tiled_unset_flags(encodedTile)"
     ]
   },
   "bundles_extra:ea_libc": {
@@ -774,7 +774,7 @@
       "    return: int",
       "    run:",
       "        coordinate :int -17",
-      "        return: math\\ea_libc\\lmx_ea_abs(coordinate)"
+      "        return: math.ea_libc\\lmx_ea_abs(coordinate)"
     ]
   },
   "bundles_extra:gb": {
@@ -792,7 +792,7 @@
       "    return: char",
       "    run:",
       "        code :char 65",
-      "        return: os\\gb\\char_to_lower(code)"
+      "        return: os.gb\\char_to_lower(code)"
     ]
   },
   "channel_codes:libcorrect": {
@@ -810,7 +810,7 @@
       "    return: int",
       "    run:",
       "        word :uint 7",
-      "        return: code\\channel\\libcorrect\\parity(word)"
+      "        return: code.channel\\libcorrect\\parity(word)"
     ]
   },
   "control_extra:coremqtt": {
@@ -825,10 +825,10 @@
     ],
     "code": [
       "PacketNumber:",
-      "    session :@net\\mqtt\\coremqtt\\MQTTContext_t",
+      "    session :@net.mqtt\\coremqtt\\MQTTContext_t",
       "    return: uint16_t",
       "    run:",
-      "        return: net\\mqtt\\coremqtt\\MQTT_GetPacketId(session)"
+      "        return: net.mqtt\\coremqtt\\MQTT_GetPacketId(session)"
     ]
   },
   "control_extra:fixkalman": {
@@ -843,10 +843,10 @@
     ],
     "code": [
       "CurrentEstimate:",
-      "    filter :@math\\filter\\fixkalman\\kalman16_t",
-      "    return: @math\\filter\\fixkalman\\LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16",
+      "    filter :@math.filter\\fixkalman\\kalman16_t",
+      "    return: @math.filter\\fixkalman\\LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16",
       "    run:",
-      "        return: math\\filter\\fixkalman\\kalman_get_state_vector(filter)"
+      "        return: math.filter\\fixkalman\\kalman_get_state_vector(filter)"
     ]
   },
   "control_extra:fusion": {
@@ -864,7 +864,7 @@
       "    return: float",
       "    run:",
       "        const: degrees :float 180.0",
-      "        halfTurn :float sensor\\fusion\\FusionDegreesToRadians(degrees)",
+      "        halfTurn :float sensor.fusion\\FusionDegreesToRadians(degrees)",
       "        return: halfTurn / 2.0"
     ]
   },
@@ -883,7 +883,7 @@
       "    return: uint16_t",
       "    run:",
       "        const: signature :uint64_t 0",
-      "        return: net\\can\\libcanard\\canard_v0_crc_seed_from_data_type_signature(signature)"
+      "        return: net.can\\libcanard\\canard_v0_crc_seed_from_data_type_signature(signature)"
     ]
   },
   "control_extra:lwip": {
@@ -898,10 +898,10 @@
     ],
     "code": [
       "SingleAddressMask:",
-      "    return: net\\lwip\\u8_t",
+      "    return: net.lwip\\u8_t",
       "    run:",
-      "        mask :net\\lwip\\u32_t 0xFFFFFFFF",
-      "        return: net\\lwip\\ip4_addr_netmask_valid(mask)"
+      "        mask :net.lwip\\u32_t 0xFFFFFFFF",
+      "        return: net.lwip\\ip4_addr_netmask_valid(mask)"
     ]
   },
   "control_extra:nanomodbus": {
@@ -921,7 +921,7 @@
       "    return: uint16_t",
       "    run:",
       "        length :uint32_t 9",
-      "        return: net\\modbus\\nanomodbus\\nmbs_crc_calc(digits length context)"
+      "        return: net.modbus\\nanomodbus\\nmbs_crc_calc(digits length context)"
     ]
   },
   "control_extra:pid": {
@@ -936,11 +936,11 @@
     ],
     "code": [
       "ProportionalResponse:",
-      "    controller :@control\\pid\\PIDController",
+      "    controller :@control.pid\\PIDController",
       "    return: float",
       "    run:",
       "        float: desired := 3.0, actual := 1.0",
-      "        return: control\\pid\\PIDController_Update(controller desired actual)"
+      "        return: control.pid\\PIDController_Update(controller desired actual)"
     ]
   },
   "core_helpers:ryu": {
@@ -959,7 +959,7 @@
       "    return: int",
       "    run:",
       "        value :double 1.0",
-      "        return: text\\ryu\\d2s_buffered_n(value buffer)"
+      "        return: text.ryu\\d2s_buffered_n(value buffer)"
     ]
   },
   "core_helpers:tlsf": {
@@ -976,7 +976,7 @@
       "PoolAlignment:",
       "    return: size_t",
       "    run:",
-      "        return: os\\memory\\tlsf\\tlsf_align_size()"
+      "        return: os.memory\\tlsf\\tlsf_align_size()"
     ]
   },
   "databases:hiredis": {
@@ -991,13 +991,13 @@
     ],
     "code": [
       "PingLength:",
-      "    command :@db\\redis\\hiredis\\sds",
+      "    command :@db.redis\\hiredis\\sds",
       "    const: words :@@char",
       "    const: lengths :@size_t",
       "    return: longlong",
       "    run:",
       "        count :int 1",
-      "        return: db\\redis\\hiredis\\redisFormatSdsCommandArgv(command count words lengths)"
+      "        return: db.redis\\hiredis\\redisFormatSdsCommandArgv(command count words lengths)"
     ]
   },
   "databases:mongo_c_driver": {
@@ -1014,7 +1014,7 @@
       "BsonSeriesTwo:",
       "    return: int",
       "    run:",
-      "        major :int document\\bson\\mongo_c_driver\\bson_get_major_version()",
+      "        major :int document.bson\\mongo_c_driver\\bson_get_major_version()",
       "        return: major = 2"
     ]
   },
@@ -1030,10 +1030,10 @@
     ],
     "code": [
       "TriangleCoordinates:",
-      "    vectorType :image\\scene\\cgltf\\cgltf_type",
-      "    return: image\\scene\\cgltf\\cgltf_size",
+      "    vectorType :image.scene\\cgltf\\cgltf_type",
+      "    return: image.scene\\cgltf\\cgltf_size",
       "    run:",
-      "        components :image\\scene\\cgltf\\cgltf_size image\\scene\\cgltf\\cgltf_num_components(vectorType)",
+      "        components :image.scene\\cgltf\\cgltf_size image.scene\\cgltf\\cgltf_num_components(vectorType)",
       "        return: components * 3"
     ]
   },
@@ -1049,11 +1049,11 @@
     ],
     "code": [
       "OptionalIdentifier:",
-      "    root :document\\markup\\ezxml\\ezxml_t",
+      "    root :document.markup\\ezxml\\ezxml_t",
       "    const: attribute :@char",
       "    return: const: @char",
       "    run:",
-      "        return: document\\markup\\ezxml\\ezxml_attr(root attribute)"
+      "        return: document.markup\\ezxml\\ezxml_attr(root attribute)"
     ]
   },
   "documents:fast_obj": {
@@ -1069,11 +1069,11 @@
     "code": [
       "MissingFileHandlers:",
       "    const: filename :@char",
-      "    const: handlers :@image\\scene\\fast_obj\\fastObjCallbacks",
+      "    const: handlers :@image.scene\\fast_obj\\fastObjCallbacks",
       "    context :@",
-      "    return: @image\\scene\\fast_obj\\fastObjMesh",
+      "    return: @image.scene\\fast_obj\\fastObjMesh",
       "    run:",
-      "        return: image\\scene\\fast_obj\\fast_obj_read_with_callbacks(filename handlers context)"
+      "        return: image.scene\\fast_obj\\fast_obj_read_with_callbacks(filename handlers context)"
     ]
   },
   "documents:gumbo": {
@@ -1088,11 +1088,11 @@
     ],
     "code": [
       "SameText:",
-      "    const: first :@document\\markup\\gumbo\\GumboStringPiece",
-      "    const: second :@document\\markup\\gumbo\\GumboStringPiece",
+      "    const: first :@document.markup\\gumbo\\GumboStringPiece",
+      "    const: second :@document.markup\\gumbo\\GumboStringPiece",
       "    return: native_bool",
       "    run:",
-      "        return: document\\markup\\gumbo\\gumbo_string_equals(first second)"
+      "        return: document.markup\\gumbo\\gumbo_string_equals(first second)"
     ]
   },
   "documents:libyaml": {
@@ -1109,7 +1109,7 @@
       "DepthWithinLimit:",
       "    return: int",
       "    run:",
-      "        limit :int document\\config\\libyaml\\yaml_get_max_nest_level()",
+      "        limit :int document.config\\libyaml\\yaml_get_max_nest_level()",
       "        return: limit >= 20"
     ]
   },
@@ -1125,13 +1125,13 @@
     ],
     "code": [
       "ReadHeading:",
-      "    const: markdown :@document\\markup\\md4c\\MD_CHAR",
-      "    const: parser :@document\\markup\\md4c\\MD_PARSER",
+      "    const: markdown :@document.markup\\md4c\\MD_CHAR",
+      "    const: parser :@document.markup\\md4c\\MD_PARSER",
       "    events :@",
       "    return: int",
       "    run:",
-      "        length :document\\markup\\md4c\\MD_SIZE 3",
-      "        return: document\\markup\\md4c\\md_parse(markdown length parser events)"
+      "        length :document.markup\\md4c\\MD_SIZE 3",
+      "        return: document.markup\\md4c\\md_parse(markdown length parser events)"
     ]
   },
   "documents:pdfgen": {
@@ -1146,10 +1146,10 @@
     ],
     "code": [
       "TextWidth:",
-      "    const: page :@document\\pdf\\pdfgen\\struct_pdf_doc",
+      "    const: page :@document.pdf\\pdfgen\\struct_pdf_doc",
       "    return: float",
       "    run:",
-      "        width :float document\\pdf\\pdfgen\\pdf_width(page)",
+      "        width :float document.pdf\\pdfgen\\pdf_width(page)",
       "        return: width - 40.0"
     ]
   },
@@ -1165,10 +1165,10 @@
     ],
     "code": [
       "ValuesCount:",
-      "    const: values :@document\\config\\tomlc99\\toml_array_t",
+      "    const: values :@document.config\\tomlc99\\toml_array_t",
       "    return: int",
       "    run:",
-      "        return: document\\config\\tomlc99\\toml_array_nelem(values)"
+      "        return: document.config\\tomlc99\\toml_array_nelem(values)"
     ]
   },
   "documents:yxml": {
@@ -1183,11 +1183,11 @@
     ],
     "code": [
       "RootNameLength:",
-      "    parser :@document\\markup\\yxml\\yxml_t",
+      "    parser :@document.markup\\yxml\\yxml_t",
       "    const: elementName :@char",
       "    return: size_t",
       "    run:",
-      "        return: document\\markup\\yxml\\yxml_symlen(parser elementName)"
+      "        return: document.markup\\yxml\\yxml_symlen(parser elementName)"
     ]
   },
   "embeddings:static_embeddings": {
@@ -1202,15 +1202,15 @@
     ],
     "code": [
       "MeanVector:",
-      "    const: table :@ml\\embedding\\static_embeddings\\lmx_embedding_table",
+      "    const: table :@ml.embedding\\static_embeddings\\lmx_embedding_table",
       "    const: ids :@uint32_t",
       "    output :@float",
-      "    return: ml\\embedding\\static_embeddings\\lmx_embedding_status",
+      "    return: ml.embedding\\static_embeddings\\lmx_embedding_status",
       "    run:",
       "        count :size_t 2",
       "        normalize :int 0",
       "        capacity :size_t 2",
-      "        return: ml\\embedding\\static_embeddings\\lmx_static_embeddings_encode_ids(table ids count normalize output capacity)"
+      "        return: ml.embedding\\static_embeddings\\lmx_static_embeddings_encode_ids(table ids count normalize output capacity)"
     ]
   },
   "extras:cglm": {
@@ -1227,7 +1227,7 @@
       "AnimatedPosition:",
       "    return: float",
       "    run:",
-      "        float: time := 0.5, progress := math\\linear\\cglm\\glmc_ease_quad_in(time)",
+      "        float: time := 0.5, progress := math.linear\\cglm\\glmc_ease_quad_in(time)",
       "        return: progress * 100.0"
     ]
   },
@@ -1246,7 +1246,7 @@
       "    const: text :@char",
       "    return: native_bool",
       "    run:",
-      "        return: image\\code\\qrcodegen\\qrcodegen_isNumeric(text)"
+      "        return: image.code\\qrcodegen\\qrcodegen_isNumeric(text)"
     ]
   },
   "extras:quirc": {
@@ -1261,10 +1261,10 @@
     ],
     "code": [
       "FoundQr:",
-      "    const: decoder :@image\\code\\quirc\\struct_quirc",
+      "    const: decoder :@image.code\\quirc\\struct_quirc",
       "    return: int",
       "    run:",
-      "        count :int image\\code\\quirc\\quirc_count(decoder)",
+      "        count :int image.code\\quirc\\quirc_count(decoder)",
       "        return: count > 0"
     ]
   },
@@ -1285,7 +1285,7 @@
       "    matchLength :@int",
       "    return: int",
       "    run:",
-      "        return: text\\tiny_regex_c\\re_match(pattern subject matchLength)"
+      "        return: text.tiny_regex_c\\re_match(pattern subject matchLength)"
     ]
   },
   "extras:tinyfiledialogs": {
@@ -1303,7 +1303,7 @@
       "    const: name :@char",
       "    return: int",
       "    run:",
-      "        option :int ui\\tinyfiledialogs\\tinyfd_getGlobalInt(name)",
+      "        option :int ui.tinyfiledialogs\\tinyfd_getGlobalInt(name)",
       "        return: option = -1"
     ]
   },
@@ -1325,7 +1325,7 @@
       "    run:",
       "        int:",
       "            capacity := 0",
-      "            length := os\\path\\whereami\\wai_getExecutablePath(destination capacity directoryLength)",
+      "            length := os.path\\whereami\\wai_getExecutablePath(destination capacity directoryLength)",
       "        if: length < 0",
       "            return: length",
       "        return: length + 1"
@@ -1343,11 +1343,11 @@
     ],
     "code": [
       "LinearOutput:",
-      "    const: network :@ml\\genann\\genann",
+      "    const: network :@ml.genann\\genann",
       "    return: double",
       "    run:",
       "        signal :double 3.25",
-      "        return: ml\\genann\\genann_act_linear(network signal)"
+      "        return: ml.genann\\genann_act_linear(network signal)"
     ]
   },
   "geospatial:geodesic": {
@@ -1362,16 +1362,16 @@
     ],
     "code": [
       "SamePlace:",
-      "    const: earth :@geo\\geodesic\\struct_geod_geodesic",
+      "    const: earth :@geo.geodesic\\struct_geod_geodesic",
       "    @double: distance azimuthA azimuthB reducedLength scaleA scaleB area",
-      "    return: geo\\geodesic\\double_GEOD_DLL",
+      "    return: geo.geodesic\\double_GEOD_DLL",
       "    run:",
       "        double:",
       "            latA := 0.0",
       "            lonA := 0.0",
       "            latB := 0.0",
       "            lonB := 0.0",
-      "        return: geo\\geodesic\\geod_geninverse(earth latA lonA latB lonB distance azimuthA azimuthB reducedLength scaleA scaleB area)"
+      "        return: geo.geodesic\\geod_geninverse(earth latA lonA latB lonB distance azimuthA azimuthB reducedLength scaleA scaleB area)"
     ]
   },
   "geospatial:h3": {
@@ -1389,7 +1389,7 @@
       "    return: double",
       "    run:",
       "        degrees :double 0.0",
-      "        return: geo\\h3\\degsToRads(degrees)"
+      "        return: geo.h3\\degsToRads(degrees)"
     ]
   },
   "geospatial:minmea": {
@@ -1404,10 +1404,10 @@
     ],
     "code": [
       "ReadDecimal:",
-      "    const: reading :@geo\\minmea\\struct_minmea_float",
+      "    const: reading :@geo.minmea\\struct_minmea_float",
       "    return: float",
       "    run:",
-      "        return: geo\\minmea\\minmea_tofloat(reading)"
+      "        return: geo.minmea\\minmea_tofloat(reading)"
     ]
   },
   "geospatial:rtree": {
@@ -1422,10 +1422,10 @@
     ],
     "code": [
       "IndexedObjects:",
-      "    const: tree :@geo\\rtree\\struct_rtree",
+      "    const: tree :@geo.rtree\\struct_rtree",
       "    return: size_t",
       "    run:",
-      "        return: geo\\rtree\\rtree_count(tree)"
+      "        return: geo.rtree\\rtree_count(tree)"
     ]
   },
   "geospatial:shapelib": {
@@ -1440,10 +1440,10 @@
     ],
     "code": [
       "ColumnCount:",
-      "    const: dbf :geo\\shapelib\\DBFHandle",
+      "    const: dbf :geo.shapelib\\DBFHandle",
       "    return: int",
       "    run:",
-      "        return: geo\\shapelib\\DBFGetFieldCount(dbf)"
+      "        return: geo.shapelib\\DBFGetFieldCount(dbf)"
     ]
   },
   "graphics:gifdec": {
@@ -1458,11 +1458,11 @@
     ],
     "code": [
       "IsBackground:",
-      "    gif :@image\\gifdec\\gd_GIF",
+      "    gif :@image.gifdec\\gd_GIF",
       "    rgb :@[]uint8_t",
       "    return: int",
       "    run:",
-      "        return: image\\gifdec\\gd_is_bgcolor(gif rgb)"
+      "        return: image.gifdec\\gd_is_bgcolor(gif rgb)"
     ]
   },
   "graphics:libspng": {
@@ -1477,12 +1477,12 @@
     ],
     "code": [
       "PixelStorage:",
-      "    decoder :@image\\libspng\\spng_ctx",
+      "    decoder :@image.libspng\\spng_ctx",
       "    byteCount :@size_t",
       "    return: int",
       "    run:",
       "        format :int 1",
-      "        return: image\\libspng\\spng_decoded_image_size(decoder format byteCount)"
+      "        return: image.libspng\\spng_decoded_image_size(decoder format byteCount)"
     ]
   },
   "graphics:lodepng": {
@@ -1497,10 +1497,10 @@
     ],
     "code": [
       "PixelBits:",
-      "    const: colorMode :@image\\lodepng\\LodePNGColorMode",
+      "    const: colorMode :@image.lodepng\\LodePNGColorMode",
       "    return: uint",
       "    run:",
-      "        return: image\\lodepng\\lodepng_get_bpp(colorMode)"
+      "        return: image.lodepng\\lodepng_get_bpp(colorMode)"
     ]
   },
   "graphics:microui": {
@@ -1515,11 +1515,11 @@
     ],
     "code": [
       "SkipRectangle:",
-      "    context :@ui\\microui\\mu_Context",
-      "    rectangle :ui\\microui\\mu_Rect",
+      "    context :@ui.microui\\mu_Context",
+      "    rectangle :ui.microui\\mu_Rect",
       "    return: int",
       "    run:",
-      "        clipping :int ui\\microui\\mu_check_clip(context rectangle)",
+      "        clipping :int ui.microui\\mu_check_clip(context rectangle)",
       "        return: clipping = 2"
     ]
   },
@@ -1535,11 +1535,11 @@
     ],
     "code": [
       "StartAnimation:",
-      "    encoder :@image\\msf_gif\\MsfGifState",
+      "    encoder :@image.msf_gif\\MsfGifState",
       "    return: int",
       "    run:",
       "        int: width := 16, height := 16",
-      "        return: image\\msf_gif\\msf_gif_begin(encoder width height)"
+      "        return: image.msf_gif\\msf_gif_begin(encoder width height)"
     ]
   },
   "graphics:nanojpeg": {
@@ -1556,7 +1556,7 @@
       "ImageCentre:",
       "    return: int",
       "    run:",
-      "        width :int image\\nanojpeg\\njGetWidth()",
+      "        width :int image.nanojpeg\\njGetWidth()",
       "        return: width / 2"
     ]
   },
@@ -1575,7 +1575,7 @@
       "    const: text :@char",
       "    return: int",
       "    run:",
-      "        length :int ui\\nuklear\\nk_strlen(text)",
+      "        length :int ui.nuklear\\nk_strlen(text)",
       "        return: length + 1"
     ]
   },
@@ -1591,11 +1591,11 @@
     ],
     "code": [
       "LastPixel:",
-      "    canvas :image\\olive\\Olivec_Canvas",
+      "    canvas :image.olive\\Olivec_Canvas",
       "    return: native_bool",
       "    run:",
       "        int: column := 1, row := 2",
-      "        return: image\\olive\\olivec_in_bounds(canvas column row)"
+      "        return: image.olive\\olivec_in_bounds(canvas column row)"
     ]
   },
   "graphics:qoi": {
@@ -1611,11 +1611,11 @@
     "code": [
       "DecodeInvalidHeader:",
       "    const: data :@",
-      "    descriptor :@image\\qoi\\qoi_desc",
+      "    descriptor :@image.qoi\\qoi_desc",
       "    return: @",
       "    run:",
       "        int: size := 22, channels := 4",
-      "        return: image\\qoi\\qoi_decode(data size descriptor channels)"
+      "        return: image.qoi\\qoi_decode(data size descriptor channels)"
     ]
   },
   "graphics:sokol": {
@@ -1632,7 +1632,7 @@
       "OptionCount:",
       "    return: int",
       "    run:",
-      "        return: image\\gpu\\sokol\\sargs_num_args()"
+      "        return: image.gpu\\sokol\\sargs_num_args()"
     ]
   },
   "graphics:tjpgdec": {
@@ -1647,13 +1647,13 @@
     ],
     "code": [
       "ReadJpegHeader:",
-      "    decoder :@image\\tjpgdec\\JDEC",
-      "    readBytes :image\\tjpgdec\\jd_prepare_infunc_callback",
+      "    decoder :@image.tjpgdec\\JDEC",
+      "    readBytes :image.tjpgdec\\jd_prepare_infunc_callback",
       "    @: pool source",
-      "    return: image\\tjpgdec\\JRESULT",
+      "    return: image.tjpgdec\\JRESULT",
       "    run:",
       "        capacity :size_t 4096",
-      "        return: image\\tjpgdec\\jd_prepare(decoder readBytes pool capacity source)"
+      "        return: image.tjpgdec\\jd_prepare(decoder readBytes pool capacity source)"
     ]
   },
   "graphics:tpng": {
@@ -1673,7 +1673,7 @@
       "    return: @uint8_t",
       "    run:",
       "        size :uint32_t 8",
-      "        return: image\\tpng\\tpng_get_rgba(signature size width height)"
+      "        return: image.tpng\\tpng_get_rgba(signature size width height)"
     ]
   },
   "http_parser:llhttp": {
@@ -1688,10 +1688,10 @@
     ],
     "code": [
       "HttpSeries:",
-      "    parser :@net\\http\\llhttp\\llhttp_t",
+      "    parser :@net.http\\llhttp\\llhttp_t",
       "    return: uint8_t",
       "    run:",
-      "        return: net\\http\\llhttp\\llhttp_get_http_major(parser)"
+      "        return: net.http\\llhttp\\llhttp_get_http_major(parser)"
     ]
   },
   "kann:kann": {
@@ -1706,10 +1706,10 @@
     ],
     "code": [
       "NodeElements:",
-      "    const: node :@ml\\kann\\kad_node_t",
+      "    const: node :@ml.kann\\kad_node_t",
       "    return: int",
       "    run:",
-      "        return: ml\\kann\\kad_len(node)"
+      "        return: ml.kann\\kad_len(node)"
     ]
   },
   "knowledge_extra:libdmtx": {
@@ -1724,10 +1724,10 @@
     ],
     "code": [
       "EdgeLength:",
-      "    const: edge :@image\\barcode\\libdmtx\\DmtxVector2",
+      "    const: edge :@image.barcode\\libdmtx\\DmtxVector2",
       "    return: double",
       "    run:",
-      "        return: image\\barcode\\libdmtx\\dmtxVector2Mag(edge)"
+      "        return: image.barcode\\libdmtx\\dmtxVector2Mag(edge)"
     ]
   },
   "knowledge_extra:liblbfgs": {
@@ -1742,16 +1742,16 @@
     ],
     "code": [
       "AtMinimum:",
-      "    point :@math\\optimize\\liblbfgs\\lbfgsfloatval_t",
-      "    value :@math\\optimize\\liblbfgs\\lbfgsfloatval_t",
-      "    evaluate :math\\optimize\\liblbfgs\\lbfgs_evaluate_t",
-      "    progress :math\\optimize\\liblbfgs\\lbfgs_progress_t",
+      "    point :@math.optimize\\liblbfgs\\lbfgsfloatval_t",
+      "    value :@math.optimize\\liblbfgs\\lbfgsfloatval_t",
+      "    evaluate :math.optimize\\liblbfgs\\lbfgs_evaluate_t",
+      "    progress :math.optimize\\liblbfgs\\lbfgs_progress_t",
       "    context :@",
-      "    options :@math\\optimize\\liblbfgs\\lbfgs_parameter_t",
+      "    options :@math.optimize\\liblbfgs\\lbfgs_parameter_t",
       "    return: int",
       "    run:",
       "        count :int 16",
-      "        return: math\\optimize\\liblbfgs\\lbfgs(count point value evaluate progress context options)"
+      "        return: math.optimize\\liblbfgs\\lbfgs(count point value evaluate progress context options)"
     ]
   },
   "knowledge_extra:libtiff": {
@@ -1769,7 +1769,7 @@
       "    return: double",
       "    run:",
       "        sample :int 0",
-      "        return: image\\tiff\\libtiff\\LogL10toY(sample)"
+      "        return: image.tiff\\libtiff\\LogL10toY(sample)"
     ]
   },
   "knowledge_extra:libxls": {
@@ -1784,11 +1784,11 @@
     ],
     "code": [
       "PaletteColour:",
-      "    return: document\\sheet\\libxls\\DWORD",
+      "    return: document.sheet\\libxls\\DWORD",
       "    run:",
-      "        const: index :document\\sheet\\libxls\\WORD 8",
-      "        fallback :document\\sheet\\libxls\\WORD 0",
-      "        return: document\\sheet\\libxls\\xls_getColor(index fallback)"
+      "        const: index :document.sheet\\libxls\\WORD 8",
+      "        fallback :document.sheet\\libxls\\WORD 0",
+      "        return: document.sheet\\libxls\\xls_getColor(index fallback)"
     ]
   },
   "knowledge_extra:matio": {
@@ -1805,10 +1805,10 @@
       "LastMatrixOffset:",
       "    const: dimensions :@int",
       "    const: indices :@int",
-      "    return: document\\matrix\\matio\\EXTERN_int",
+      "    return: document.matrix\\matio\\EXTERN_int",
       "    run:",
       "        rank :int 2",
-      "        return: document\\matrix\\matio\\Mat_CalcSingleSubscript(rank dimensions indices)"
+      "        return: document.matrix\\matio\\Mat_CalcSingleSubscript(rank dimensions indices)"
     ]
   },
   "knowledge_extra:pcre2": {
@@ -1823,10 +1823,10 @@
     ],
     "code": [
       "CaptureCapacity:",
-      "    matchData :@text\\regex\\pcre2\\pcre2_match_data_8",
+      "    matchData :@text.regex\\pcre2\\pcre2_match_data_8",
       "    return: uint32_t",
       "    run:",
-      "        pairs :uint32_t text\\regex\\pcre2\\pcre2_get_ovector_count_8(matchData)",
+      "        pairs :uint32_t text.regex\\pcre2\\pcre2_get_ovector_count_8(matchData)",
       "        return: pairs - 1"
     ]
   },
@@ -1843,10 +1843,10 @@
     "code": [
       "ReadMidiHeader:",
       "    const: data :@",
-      "    return: @audio\\TinySoundFont\\TMLDEF_tml_message",
+      "    return: @audio.TinySoundFont\\TMLDEF_tml_message",
       "    run:",
       "        length :int 14",
-      "        return: audio\\TinySoundFont\\tml_load_memory(data length)"
+      "        return: audio.TinySoundFont\\tml_load_memory(data length)"
     ]
   },
   "media:dr_flac": {
@@ -1861,11 +1861,11 @@
     ],
     "code": [
       "RestartFlac:",
-      "    decoder :@audio\\dr_flac\\drflac",
-      "    return: audio\\dr_flac\\drflac_bool32",
+      "    decoder :@audio.dr_flac\\drflac",
+      "    return: audio.dr_flac\\drflac_bool32",
       "    run:",
-      "        firstFrame :audio\\dr_flac\\drflac_uint64 0",
-      "        return: audio\\dr_flac\\drflac_seek_to_pcm_frame(decoder firstFrame)"
+      "        firstFrame :audio.dr_flac\\drflac_uint64 0",
+      "        return: audio.dr_flac\\drflac_seek_to_pcm_frame(decoder firstFrame)"
     ]
   },
   "media:dr_mp3": {
@@ -1880,14 +1880,14 @@
     ],
     "code": [
       "ReadMp3Frame:",
-      "    decoder :@audio\\dr_mp3\\drmp3dec",
-      "    const: data :@audio\\dr_mp3\\drmp3_uint8",
+      "    decoder :@audio.dr_mp3\\drmp3dec",
+      "    const: data :@audio.dr_mp3\\drmp3_uint8",
       "    samples :@",
-      "    information :@audio\\dr_mp3\\drmp3dec_frame_info",
+      "    information :@audio.dr_mp3\\drmp3dec_frame_info",
       "    return: int",
       "    run:",
       "        size :int 16",
-      "        return: audio\\dr_mp3\\drmp3dec_decode_frame(decoder data size samples information)"
+      "        return: audio.dr_mp3\\drmp3dec_decode_frame(decoder data size samples information)"
     ]
   },
   "media:dr_wav": {
@@ -1902,10 +1902,10 @@
     ],
     "code": [
       "WaveSample:",
-      "    const: bytes :@audio\\dr_wav\\drwav_uint8",
-      "    return: audio\\dr_wav\\drwav_int16",
+      "    const: bytes :@audio.dr_wav\\drwav_uint8",
+      "    return: audio.dr_wav\\drwav_int16",
       "    run:",
-      "        return: audio\\dr_wav\\drwav_bytes_to_s16(bytes)"
+      "        return: audio.dr_wav\\drwav_bytes_to_s16(bytes)"
     ]
   },
   "media:h264bsd": {
@@ -1920,11 +1920,11 @@
     ],
     "code": [
       "LeadingZeros:",
-      "    return: video\\h264bsd\\u32",
+      "    return: video.h264bsd\\u32",
       "    run:",
-      "        word :video\\h264bsd\\u32 1",
-      "        bitCount :video\\h264bsd\\u32 8",
-      "        return: video\\h264bsd\\h264bsdCountLeadingZeros(word bitCount)"
+      "        word :video.h264bsd\\u32 1",
+      "        bitCount :video.h264bsd\\u32 8",
+      "        return: video.h264bsd\\h264bsdCountLeadingZeros(word bitCount)"
     ]
   },
   "media:jo_gif": {
@@ -1940,14 +1940,14 @@
     "code": [
       "CreateSmallGif:",
       "    const: filename :@char",
-      "    return: image\\jo_gif\\jo_gif_t",
+      "    return: image.jo_gif\\jo_gif_t",
       "    run:",
       "        short:",
       "            width := 16",
       "            height := 16",
       "            repeat := 0",
       "        colors :int 32",
-      "        return: image\\jo_gif\\jo_gif_start(filename width height repeat colors)"
+      "        return: image.jo_gif\\jo_gif_start(filename width height repeat colors)"
     ]
   },
   "media:jo_mp1": {
@@ -1968,7 +1968,7 @@
       "    return: native_bool",
       "    run:",
       "        length :int 8",
-      "        return: audio\\jo_mp1\\jo_read_mp1(data length samples sampleCount rate channels)"
+      "        return: audio.jo_mp1\\jo_read_mp1(data length samples sampleCount rate channels)"
     ]
   },
   "media:jo_mpeg": {
@@ -1990,7 +1990,7 @@
       "            width := 16",
       "            height := 16",
       "            fps := 30",
-      "        video\\jo_mpeg\\jo_write_mpeg(file pixels width height fps)"
+      "        video.jo_mpeg\\jo_write_mpeg(file pixels width height fps)"
     ]
   },
   "media:libwebp": {
@@ -2007,7 +2007,7 @@
       "WebpMajorVersion:",
       "    return: int",
       "    run:",
-      "        version :int image\\libwebp\\WebPGetDecoderVersion()",
+      "        version :int image.libwebp\\WebPGetDecoderVersion()",
       "        return: version >> 16"
     ]
   },
@@ -2025,7 +2025,7 @@
       "UnchangedSample:",
       "    return: float",
       "    run:",
-      "        float: decibels := 0.0, gain := audio\\miniaudio\\ma_volume_db_to_linear(decibels)",
+      "        float: decibels := 0.0, gain := audio.miniaudio\\ma_volume_db_to_linear(decibels)",
       "        return: gain * 0.25"
     ]
   },
@@ -2041,11 +2041,11 @@
     ],
     "code": [
       "OddFrameWidth:",
-      "    const: options :@video\\minih264\\H264E_create_param_t",
+      "    const: options :@video.minih264\\H264E_create_param_t",
       "    @int: stateSize scratchSize",
       "    return: int",
       "    run:",
-      "        return: video\\minih264\\H264E_sizeof(options stateSize scratchSize)"
+      "        return: video.minih264\\H264E_sizeof(options stateSize scratchSize)"
     ]
   },
   "media:minimp3": {
@@ -2064,7 +2064,7 @@
       "    return: int",
       "    run:",
       "        length :size_t 16",
-      "        return: audio\\minimp3\\mp3dec_detect_buf(bytes length)"
+      "        return: audio.minimp3\\mp3dec_detect_buf(bytes length)"
     ]
   },
   "media:nestegg": {
@@ -2083,7 +2083,7 @@
       "    return: int",
       "    run:",
       "        length :size_t 4",
-      "        return: video\\nestegg\\nestegg_sniff_webm(header length)"
+      "        return: video.nestegg\\nestegg_sniff_webm(header length)"
     ]
   },
   "media:pl_mpeg": {
@@ -2098,10 +2098,10 @@
     ],
     "code": [
       "CanReadStartCode:",
-      "    buffer :@video\\pl_mpeg\\plm_buffer_t",
+      "    buffer :@video.pl_mpeg\\plm_buffer_t",
       "    return: int",
       "    run:",
-      "        remaining :size_t video\\pl_mpeg\\plm_buffer_get_remaining(buffer)",
+      "        remaining :size_t video.pl_mpeg\\plm_buffer_get_remaining(buffer)",
       "        return: remaining >= 4"
     ]
   },
@@ -2120,7 +2120,7 @@
       "    return: double",
       "    run:",
       "        double: prediction := 3.0, target := 1.0",
-      "        return: ml\\afan_neural_network\\compute_error(prediction target)"
+      "        return: ml.afan_neural_network\\compute_error(prediction target)"
     ]
   },
   "micro_mlp:tinn": {
@@ -2135,13 +2135,13 @@
     ],
     "code": [
       "FixedPrediction:",
-      "    network :ml\\tinn\\Tinn",
+      "    network :ml.tinn\\Tinn",
       "    const: inputValues :@float",
       "    const: target :@float",
       "    return: float",
       "    run:",
       "        rate :float 0.0",
-      "        return: ml\\tinn\\xttrain(network inputValues target rate)"
+      "        return: ml.tinn\\xttrain(network inputValues target rate)"
     ]
   },
   "netsurf_extra:libcss": {
@@ -2156,10 +2156,10 @@
     ],
     "code": [
       "FixedCssValue:",
-      "    return: document\\css\\libcss\\css_fixed",
+      "    return: document.css\\libcss\\css_fixed",
       "    run:",
       "        const: whole :int 2",
-      "        return: document\\css\\libcss\\css_int_to_fixed(whole)"
+      "        return: document.css\\libcss\\css_int_to_fixed(whole)"
     ]
   },
   "netsurf_extra:libdom": {
@@ -2174,10 +2174,10 @@
     ],
     "code": [
       "DomTextBytes:",
-      "    const: text :@document\\dom\\libdom\\dom_string",
+      "    const: text :@document.dom\\libdom\\dom_string",
       "    return: size_t",
       "    run:",
-      "        return: document\\dom\\libdom\\dom_string_byte_length(text)"
+      "        return: document.dom\\libdom\\dom_string_byte_length(text)"
     ]
   },
   "netsurf_extra:libhubbub": {
@@ -2192,10 +2192,10 @@
     ],
     "code": [
       "FinishParagraph:",
-      "    parser :@document\\html\\libhubbub\\hubbub_parser",
-      "    return: document\\html\\libhubbub\\hubbub_error",
+      "    parser :@document.html\\libhubbub\\hubbub_parser",
+      "    return: document.html\\libhubbub\\hubbub_error",
       "    run:",
-      "        return: document\\html\\libhubbub\\hubbub_parser_completed(parser)"
+      "        return: document.html\\libhubbub\\hubbub_parser_completed(parser)"
     ]
   },
   "netsurf_extra:libnsbmp": {
@@ -2210,11 +2210,11 @@
     ],
     "code": [
       "SelectIcon:",
-      "    icons :@image\\libnsbmp\\ico_collection",
-      "    return: @image\\libnsbmp\\bmp_image",
+      "    icons :@image.libnsbmp\\ico_collection",
+      "    return: @image.libnsbmp\\bmp_image",
       "    run:",
       "        uint16_t: width := 32, height := 32",
-      "        return: image\\libnsbmp\\ico_find(icons width height)"
+      "        return: image.libnsbmp\\ico_find(icons width height)"
     ]
   },
   "netsurf_extra:libnsgif": {
@@ -2229,13 +2229,13 @@
     ],
     "code": [
       "HasLocalPalette:",
-      "    const: gif :@image\\libnsgif\\nsgif_t",
+      "    const: gif :@image.libnsgif\\nsgif_t",
       "    palette :@[]uint32_t",
       "    entries :@size_t",
       "    return: native_bool",
       "    run:",
       "        frame :uint32_t 0",
-      "        return: image\\libnsgif\\nsgif_local_palette(gif frame palette entries)"
+      "        return: image.libnsgif\\nsgif_local_palette(gif frame palette entries)"
     ]
   },
   "netsurf_extra:libparserutils": {
@@ -2254,7 +2254,7 @@
       "    return: uint16_t",
       "    run:",
       "        length :size_t 5",
-      "        return: text\\unicode\\libparserutils\\parserutils_charset_mibenum_from_name(alias length)"
+      "        return: text.unicode\\libparserutils\\parserutils_charset_mibenum_from_name(alias length)"
     ]
   },
   "netsurf_extra:libsvgtiny": {
@@ -2269,14 +2269,14 @@
     ],
     "code": [
       "ReadRectangle:",
-      "    diagram :@image\\svg\\libsvgtiny\\struct_svgtiny_diagram",
+      "    diagram :@image.svg\\libsvgtiny\\struct_svgtiny_diagram",
       "    const: svg :@char",
       "    const: url :@char",
-      "    return: image\\svg\\libsvgtiny\\svgtiny_code",
+      "    return: image.svg\\libsvgtiny\\svgtiny_code",
       "    run:",
       "        length :size_t 108",
       "        int: width := 16, height := 8",
-      "        return: image\\svg\\libsvgtiny\\svgtiny_parse(diagram svg length url width height)"
+      "        return: image.svg\\libsvgtiny\\svgtiny_parse(diagram svg length url width height)"
     ]
   },
   "netsurf_extra:libwapcaplet": {
@@ -2292,11 +2292,11 @@
     "code": [
       "SharedName:",
       "    const: letters :@char",
-      "    result :@@text\\libwapcaplet\\lwc_string",
-      "    return: text\\libwapcaplet\\lwc_error",
+      "    result :@@text.libwapcaplet\\lwc_string",
+      "    return: text.libwapcaplet\\lwc_error",
       "    run:",
       "        length :size_t 3",
-      "        return: text\\libwapcaplet\\lwc_intern_string(letters length result)"
+      "        return: text.libwapcaplet\\lwc_intern_string(letters length result)"
     ]
   },
   "network_extra:cares": {
@@ -2316,7 +2316,7 @@
       "    bytes :@",
       "    return: int",
       "    run:",
-      "        return: net\\dns\\cares\\ares_inet_pton(family address bytes)"
+      "        return: net.dns\\cares\\ares_inet_pton(family address bytes)"
     ]
   },
   "network_extra:libevent": {
@@ -2331,10 +2331,10 @@
     ],
     "code": [
       "BytesQueued:",
-      "    const: queue :@net\\event\\libevent\\struct_evbuffer",
+      "    const: queue :@net.event\\libevent\\struct_evbuffer",
       "    return: size_t",
       "    run:",
-      "        return: net\\event\\libevent\\evbuffer_get_length(queue)"
+      "        return: net.event\\libevent\\evbuffer_get_length(queue)"
     ]
   },
   "network_extra:mdns": {
@@ -2352,7 +2352,7 @@
       "    const: bytes :@",
       "    return: uint16_t",
       "    run:",
-      "        return: net\\discovery\\mdns\\mdns_ntohs(bytes)"
+      "        return: net.discovery\\mdns\\mdns_ntohs(bytes)"
     ]
   },
   "nnabla_c_runtime:nnabla_c_runtime": {
@@ -2369,7 +2369,7 @@
       "MatchesModelVersion:",
       "    return: int",
       "    run:",
-      "        const: version :int ml\\nnabla\\nnabla_c_runtime\\rt_nnb_version()",
+      "        const: version :int ml.nnabla\\nnabla_c_runtime\\rt_nnb_version()",
       "        return: version = 3"
     ]
   },
@@ -2385,10 +2385,10 @@
     ],
     "code": [
       "ImageElements:",
-      "    shape :@ml\\nnom\\nnom_3d_shape_t",
+      "    shape :@ml.nnom\\nnom_3d_shape_t",
       "    return: size_t",
       "    run:",
-      "        return: ml\\nnom\\shape_size(shape)"
+      "        return: ml.nnom\\shape_size(shape)"
     ]
   },
   "numeric_extra:cminpack": {
@@ -2407,7 +2407,7 @@
       "    return: double",
       "    run:",
       "        count :int 2",
-      "        return: math\\fit\\cminpack\\enorm(count residuals)"
+      "        return: math.fit\\cminpack\\enorm(count residuals)"
     ]
   },
   "numeric_extra:fp16": {
@@ -2425,7 +2425,7 @@
       "    return: float",
       "    run:",
       "        bits :uint16_t 0x3E00",
-      "        return: number\\float\\fp16\\lmx_fp16_ieee_to_float(bits)"
+      "        return: number.float\\fp16\\lmx_fp16_ieee_to_float(bits)"
     ]
   },
   "numeric_extra:imath": {
@@ -2440,10 +2440,10 @@
     ],
     "code": [
       "PositiveInteger:",
-      "    integerValue :number\\bigint\\imath\\mp_int",
+      "    integerValue :number.bigint\\imath\\mp_int",
       "    return: int",
       "    run:",
-      "        sign :int number\\bigint\\imath\\mp_int_compare_zero(integerValue)",
+      "        sign :int number.bigint\\imath\\mp_int_compare_zero(integerValue)",
       "        return: sign > 0"
     ]
   },
@@ -2459,11 +2459,11 @@
     ],
     "code": [
       "AscendingPair:",
-      "    const: first :@number\\real\\libbf\\bf_t",
-      "    const: second :@number\\real\\libbf\\bf_t",
+      "    const: first :@number.real\\libbf\\bf_t",
+      "    const: second :@number.real\\libbf\\bf_t",
       "    return: int",
       "    run:",
-      "        order :int number\\real\\libbf\\cmp(first second)",
+      "        order :int number.real\\libbf\\cmp(first second)",
       "        return: order < 0"
     ]
   },
@@ -2481,8 +2481,8 @@
       "DecodeFixed:",
       "    return: float",
       "    run:",
-      "        encoded :number\\fixed\\libfixmath\\fix16_t 98304",
-      "        return: number\\fixed\\libfixmath\\fix16_to_float(encoded)"
+      "        encoded :number.fixed\\libfixmath\\fix16_t 98304",
+      "        return: number.fixed\\libfixmath\\fix16_to_float(encoded)"
     ]
   },
   "numeric_extra:libfixmatrix": {
@@ -2497,11 +2497,11 @@
     ],
     "code": [
       "DotProduct:",
-      "    const: first :@math\\linear\\libfixmatrix\\v2d",
-      "    const: second :@math\\linear\\libfixmatrix\\v2d",
-      "    return: math\\linear\\libfixmatrix\\fix16_t",
+      "    const: first :@math.linear\\libfixmatrix\\v2d",
+      "    const: second :@math.linear\\libfixmatrix\\v2d",
+      "    return: math.linear\\libfixmatrix\\fix16_t",
       "    run:",
-      "        return: math\\linear\\libfixmatrix\\v2d_dot(first second)"
+      "        return: math.linear\\libfixmatrix\\v2d_dot(first second)"
     ]
   },
   "numeric_extra:libtomfloat": {
@@ -2516,11 +2516,11 @@
     ],
     "code": [
       "ComparePrecise:",
-      "    first :@number\\real\\libtomfloat\\mp_float",
-      "    second :@number\\real\\libtomfloat\\mp_float",
+      "    first :@number.real\\libtomfloat\\mp_float",
+      "    second :@number.real\\libtomfloat\\mp_float",
       "    return: int",
       "    run:",
-      "        return: number\\real\\libtomfloat\\mpf_cmp(first second)"
+      "        return: number.real\\libtomfloat\\mpf_cmp(first second)"
     ]
   },
   "numeric_extra:pcg-c": {
@@ -2538,7 +2538,7 @@
       "    return: uint32_t",
       "    run:",
       "        state :uint32_t 42",
-      "        return: random\\pcg_c\\pcg_output_rxs_m_xs_32_32(state)"
+      "        return: random.pcg_c\\pcg_output_rxs_m_xs_32_32(state)"
     ]
   },
   "numeric_extra:pffft": {
@@ -2557,7 +2557,7 @@
       "    run:",
       "        int:",
       "            samples := 17",
-      "            length := math\\transform\\pffft\\pffft_next_power_of_two(samples)",
+      "            length := math.transform\\pffft\\pffft_next_power_of_two(samples)",
       "        return: length - samples"
     ]
   },
@@ -2573,11 +2573,11 @@
     ],
     "code": [
       "SignedZeros:",
-      "    positive :number\\float\\softfloat\\float32_t",
-      "    negative :number\\float\\softfloat\\float32_t",
+      "    positive :number.float\\softfloat\\float32_t",
+      "    negative :number.float\\softfloat\\float32_t",
       "    return: native_bool",
       "    run:",
-      "        return: number\\float\\softfloat\\f32_eq(positive negative)"
+      "        return: number.float\\softfloat\\f32_eq(positive negative)"
     ]
   },
   "orbits:sgp4": {
@@ -2595,7 +2595,7 @@
       "    return: double",
       "    run:",
       "        julianDate :double 2451545.0",
-      "        return: orbit\\sgp4\\gstime(julianDate)"
+      "        return: orbit.sgp4\\gstime(julianDate)"
     ]
   },
   "pdf_extra:pdfio": {
@@ -2610,10 +2610,10 @@
     ],
     "code": [
       "PdfArraySize:",
-      "    numbers :@document\\pdf\\pdfio\\pdfio_array_t",
+      "    numbers :@document.pdf\\pdfio\\pdfio_array_t",
       "    return: size_t",
       "    run:",
-      "        return: document\\pdf\\pdfio\\pdfioArrayGetSize(numbers)"
+      "        return: document.pdf\\pdfio\\pdfioArrayGetSize(numbers)"
     ]
   },
   "platform_extra:apr": {
@@ -2628,10 +2628,10 @@
     ],
     "code": [
       "DictionarySize:",
-      "    dictionary :@seq\\apr\\apr_hash_t",
+      "    dictionary :@seq.apr\\apr_hash_t",
       "    return: uint",
       "    run:",
-      "        return: seq\\apr\\hash_count(dictionary)"
+      "        return: seq.apr\\hash_count(dictionary)"
     ]
   },
   "platform_extra:apr_util": {
@@ -2649,7 +2649,7 @@
       "    return: int",
       "    run:",
       "        sourceBytes :int 3",
-      "        return: document\\binary\\apr_util\\base64_encode_len(sourceBytes)"
+      "        return: document.binary\\apr_util\\base64_encode_len(sourceBytes)"
     ]
   },
   "platform_extra:sdl3": {
@@ -2666,7 +2666,7 @@
       "SquarePerimeter:",
       "    return: double",
       "    run:",
-      "        double: area := 81.0, side := math\\sdl\\sqrt(area)",
+      "        double: area := 81.0, side := math.sdl\\sqrt(area)",
       "        return: side * 4.0"
     ]
   },
@@ -2686,7 +2686,7 @@
       "    return: int",
       "    run:",
       "        encoding :int 6",
-      "        return: db\\sql\\postgresql_libpq\\PQmblen(text encoding)"
+      "        return: db.sql\\postgresql_libpq\\PQmblen(text encoding)"
     ]
   },
   "science_extra:erfa": {
@@ -2704,7 +2704,7 @@
       "    return: double",
       "    run:",
       "        radians :double -0.1",
-      "        return: astro\\erfa\\eraAnp(radians)"
+      "        return: astro.erfa\\eraAnp(radians)"
     ]
   },
   "science_extra:liblsoda": {
@@ -2719,12 +2719,12 @@
     ],
     "code": [
       "ExponentialDecay:",
-      "    solver :@math\\ode\\liblsoda\\struct_lsoda_context_t",
+      "    solver :@math.ode\\liblsoda\\struct_lsoda_context_t",
       "    @double: value time",
       "    return: int",
       "    run:",
       "        finish :double 1.0",
-      "        return: math\\ode\\liblsoda\\lsoda(solver value time finish)"
+      "        return: math.ode\\liblsoda\\lsoda(solver value time finish)"
     ]
   },
   "scientific_formats:hdf5": {
@@ -2739,10 +2739,10 @@
     ],
     "code": [
       "DataPoints:",
-      "    space :document\\hdf5\\hdf5\\hid_t",
-      "    return: document\\hdf5\\hdf5\\hssize_t",
+      "    space :document.hdf5\\hdf5\\hid_t",
+      "    return: document.hdf5\\hdf5\\hssize_t",
       "    run:",
-      "        return: document\\hdf5\\hdf5\\H5Sget_simple_extent_npoints(space)"
+      "        return: document.hdf5\\hdf5\\H5Sget_simple_extent_npoints(space)"
     ]
   },
   "scientific_formats:libxml2": {
@@ -2757,10 +2757,10 @@
     ],
     "code": [
       "Utf8ByteCount:",
-      "    const: text :@document\\xml\\libxml2\\xmlChar",
+      "    const: text :@document.xml\\libxml2\\xmlChar",
       "    return: int",
       "    run:",
-      "        return: document\\xml\\libxml2\\xmlStrlen(text)"
+      "        return: document.xml\\libxml2\\xmlStrlen(text)"
     ]
   },
   "scientific_formats:netcdf": {
@@ -2780,7 +2780,7 @@
       "    variableId :@int",
       "    return: int",
       "    run:",
-      "        return: document\\netcdf\\netcdf\\nc_inq_varid(dataset name variableId)"
+      "        return: document.netcdf\\netcdf\\nc_inq_varid(dataset name variableId)"
     ]
   },
   "scientific_formats:pnetcdf": {
@@ -2800,7 +2800,7 @@
       "    variableId :@int",
       "    return: int",
       "    run:",
-      "        return: document\\netcdf\\pnetcdf\\ncmpi_inq_varid(dataset name variableId)"
+      "        return: document.netcdf\\pnetcdf\\ncmpi_inq_varid(dataset name variableId)"
     ]
   },
   "sqlite_vec:sqlite_vec": {
@@ -2815,12 +2815,12 @@
     ],
     "code": [
       "EnableVectors:",
-      "    database :@db\\sql\\vector\\sqlite_vec\\sqlite3",
+      "    database :@db.sql\\vector\\sqlite_vec\\sqlite3",
       "    errorMessage :@@char",
-      "    const: api :@db\\sql\\vector\\sqlite_vec\\sqlite3_api_routines",
+      "    const: api :@db.sql\\vector\\sqlite_vec\\sqlite3_api_routines",
       "    return: int",
       "    run:",
-      "        return: db\\sql\\vector\\sqlite_vec\\sqlite3_vec_init(database errorMessage api)"
+      "        return: db.sql\\vector\\sqlite_vec\\sqlite3_vec_init(database errorMessage api)"
     ]
   },
   "storage_extra:fatfs": {
@@ -2835,13 +2835,13 @@
     ],
     "code": [
       "ReadShortFile:",
-      "    file :@fs\\fatfs\\FIL",
+      "    file :@fs.fatfs\\FIL",
       "    buffer :@",
-      "    bytesRead :@fs\\fatfs\\UINT",
-      "    return: fs\\fatfs\\FRESULT",
+      "    bytesRead :@fs.fatfs\\UINT",
+      "    return: fs.fatfs\\FRESULT",
       "    run:",
-      "        capacity :fs\\fatfs\\UINT 4",
-      "        return: fs\\fatfs\\f_read(file buffer capacity bytesRead)"
+      "        capacity :fs.fatfs\\UINT 4",
+      "        return: fs.fatfs\\f_read(file buffer capacity bytesRead)"
     ]
   },
   "storage_extra:flashdb": {
@@ -2861,7 +2861,7 @@
       "    run:",
       "        initial :uint32_t 0",
       "        count :size_t 9",
-      "        return: db\\flash\\flashdb\\fdb_calc_crc32(initial bytes count)"
+      "        return: db.flash\\flashdb\\fdb_calc_crc32(initial bytes count)"
     ]
   },
   "storage_extra:heatshrink": {
@@ -2876,10 +2876,10 @@
     ],
     "code": [
       "PendingOutput:",
-      "    decoder :@archive\\heatshrink\\heatshrink_decoder",
-      "    return: archive\\heatshrink\\HSD_finish_res",
+      "    decoder :@archive.heatshrink\\heatshrink_decoder",
+      "    return: archive.heatshrink\\HSD_finish_res",
       "    run:",
-      "        return: archive\\heatshrink\\heatshrink_decoder_finish(decoder)"
+      "        return: archive.heatshrink\\heatshrink_decoder_finish(decoder)"
     ]
   },
   "storage_extra:littlefs": {
@@ -2899,7 +2899,7 @@
       "    run:",
       "        initial :uint32_t 0xFFFFFFFF",
       "        count :size_t 9",
-      "        return: fs\\littlefs\\lfs_crc(initial bytes count)"
+      "        return: fs.littlefs\\lfs_crc(initial bytes count)"
     ]
   },
   "storage_extra:qcbor": {
@@ -2914,12 +2914,12 @@
     ],
     "code": [
       "FirstTag:",
-      "    context :@document\\binary\\qcbor\\QCBORDecodeContext",
-      "    const: item :@document\\binary\\qcbor\\QCBORItem",
+      "    context :@document.binary\\qcbor\\QCBORDecodeContext",
+      "    const: item :@document.binary\\qcbor\\QCBORItem",
       "    return: uint64_t",
       "    run:",
       "        index :uint32_t 0",
-      "        return: document\\binary\\qcbor\\QCBORDecode_GetNthTag(context item index)"
+      "        return: document.binary\\qcbor\\QCBORDecode_GetNthTag(context item index)"
     ]
   },
   "storage_extra:spiffs": {
@@ -2934,13 +2934,13 @@
     ],
     "code": [
       "ReadThreeBytes:",
-      "    filesystem :@fs\\spiffs\\spiffs",
-      "    file :fs\\spiffs\\spiffs_file",
+      "    filesystem :@fs.spiffs\\spiffs",
+      "    file :fs.spiffs\\spiffs_file",
       "    buffer :@",
-      "    return: fs\\spiffs\\s32_t",
+      "    return: fs.spiffs\\s32_t",
       "    run:",
-      "        count :fs\\spiffs\\s32_t 3",
-      "        return: fs\\spiffs\\SPIFFS_read(filesystem file buffer count)"
+      "        count :fs.spiffs\\s32_t 3",
+      "        return: fs.spiffs\\SPIFFS_read(filesystem file buffer count)"
     ]
   },
   "storage_extra:tinycbor": {
@@ -2955,11 +2955,11 @@
     ],
     "code": [
       "EncodedBytes:",
-      "    const: encoder :@document\\binary\\tinycbor\\CborEncoder",
+      "    const: encoder :@document.binary\\tinycbor\\CborEncoder",
       "    const: buffer :@uint8_t",
       "    return: size_t",
       "    run:",
-      "        return: document\\binary\\tinycbor\\cbor_encoder_get_buffer_size(encoder buffer)"
+      "        return: document.binary\\tinycbor\\cbor_encoder_get_buffer_size(encoder buffer)"
     ]
   },
   "systems:cjson": {
@@ -2974,10 +2974,10 @@
     ],
     "code": [
       "LastItemIndex:",
-      "    const: items :@document\\json\\cjson\\cJSON",
+      "    const: items :@document.json\\cjson\\cJSON",
       "    return: int",
       "    run:",
-      "        length :int document\\json\\cjson\\GetArraySize(items)",
+      "        length :int document.json\\cjson\\GetArraySize(items)",
       "        return: length - 1"
     ]
   },
@@ -2993,10 +2993,10 @@
     ],
     "code": [
       "NewStreamBytes:",
-      "    stream :@net\\dyad\\dyad_Stream",
+      "    stream :@net.dyad\\dyad_Stream",
       "    return: int",
       "    run:",
-      "        return: net\\dyad\\dyad_getBytesSent(stream)"
+      "        return: net.dyad\\dyad_getBytesSent(stream)"
     ]
   },
   "systems:enet": {
@@ -3011,10 +3011,10 @@
     ],
     "code": [
       "QueuedItems:",
-      "    queue :@net\\enet\\ENetList",
+      "    queue :@net.enet\\ENetList",
       "    return: size_t",
       "    run:",
-      "        return: net\\enet\\enet_list_size(queue)"
+      "        return: net.enet\\enet_list_size(queue)"
     ]
   },
   "systems:jsmn": {
@@ -3029,14 +3029,14 @@
     ],
     "code": [
       "ReadJsonObject:",
-      "    parser :@document\\json\\jsmn\\jsmn_parser",
+      "    parser :@document.json\\jsmn\\jsmn_parser",
       "    const: json :@char",
-      "    tokens :@document\\json\\jsmn\\jsmntok_t",
+      "    tokens :@document.json\\jsmn\\jsmntok_t",
       "    return: int",
       "    run:",
       "        const: length :size_t 7",
       "        const: capacity :uint 3",
-      "        return: document\\json\\jsmn\\jsmn_parse(parser json length tokens capacity)"
+      "        return: document.json\\jsmn\\jsmn_parse(parser json length tokens capacity)"
     ]
   },
   "systems:libssh2": {
@@ -3051,10 +3051,10 @@
     ],
     "code": [
       "IsNonblocking:",
-      "    session :@net\\ssh\\libssh2\\LIBSSH2_SESSION",
+      "    session :@net.ssh\\libssh2\\LIBSSH2_SESSION",
       "    return: int",
       "    run:",
-      "        blocking :int net\\ssh\\libssh2\\session_get_blocking(session)",
+      "        blocking :int net.ssh\\libssh2\\session_get_blocking(session)",
       "        return: blocking = 0"
     ]
   },
@@ -3070,12 +3070,12 @@
     ],
     "code": [
       "WriteCaption:",
-      "    terminal :@ui\\terminal\\libvterm\\VTerm",
+      "    terminal :@ui.terminal\\libvterm\\VTerm",
       "    const: bytes :@char",
       "    return: size_t",
       "    run:",
       "        length :size_t 3",
-      "        return: ui\\terminal\\libvterm\\vterm_input_write(terminal bytes length)"
+      "        return: ui.terminal\\libvterm\\vterm_input_write(terminal bytes length)"
     ]
   },
   "systems:lz4": {
@@ -3092,7 +3092,7 @@
       "BlockWithHeader:",
       "    return: int",
       "    run:",
-      "        int: sourceBytes := 10, capacity := archive\\lz4\\compressBound(sourceBytes)",
+      "        int: sourceBytes := 10, capacity := archive.lz4\\compressBound(sourceBytes)",
       "        if: capacity = 0",
       "            return: 0",
       "        return: capacity + 4"
@@ -3110,11 +3110,11 @@
     ],
     "code": [
       "EndOfArchive:",
-      "    archiveFile :@archive\\microtar\\mtar_t",
-      "    header :@archive\\microtar\\mtar_header_t",
+      "    archiveFile :@archive.microtar\\mtar_t",
+      "    header :@archive.microtar\\mtar_header_t",
       "    return: int",
       "    run:",
-      "        return: archive\\microtar\\mtar_read_header(archiveFile header)"
+      "        return: archive.microtar\\mtar_read_header(archiveFile header)"
     ]
   },
   "systems:miniz": {
@@ -3130,11 +3130,11 @@
     "code": [
       "ZipChecksum:",
       "    const: bytes :@uchar",
-      "    return: archive\\miniz\\mz_ulong",
+      "    return: archive.miniz\\mz_ulong",
       "    run:",
-      "        initial :archive\\miniz\\mz_ulong 0",
+      "        initial :archive.miniz\\mz_ulong 0",
       "        count :size_t 9",
-      "        return: archive\\miniz\\mz_crc32(initial bytes count)"
+      "        return: archive.miniz\\mz_crc32(initial bytes count)"
     ]
   },
   "systems:monocypher": {
@@ -3153,7 +3153,7 @@
       "    const: second :@[]uint8_t",
       "    return: int",
       "    run:",
-      "        status :int crypto\\monocypher\\crypto_verify16(first second)",
+      "        status :int crypto.monocypher\\crypto_verify16(first second)",
       "        return: status = 0"
     ]
   },
@@ -3169,11 +3169,11 @@
     ],
     "code": [
       "SameThread:",
-      "    owner :os\\thread\\tinycthread\\thrd_t",
-      "    worker :os\\thread\\tinycthread\\thrd_t",
+      "    owner :os.thread\\tinycthread\\thrd_t",
+      "    worker :os.thread\\tinycthread\\thrd_t",
       "    return: int",
       "    run:",
-      "        return: os\\thread\\tinycthread\\thrd_equal(owner worker)"
+      "        return: os.thread\\tinycthread\\thrd_equal(owner worker)"
     ]
   },
   "systems:tinydir": {
@@ -3188,11 +3188,11 @@
     ],
     "code": [
       "EmptyDirectoryName:",
-      "    directory :@os\\path\\tinydir\\tinydir_dir",
+      "    directory :@os.path\\tinydir\\tinydir_dir",
       "    const: path :@char",
       "    return: int",
       "    run:",
-      "        return: os\\path\\tinydir\\tinydir_open(directory path)"
+      "        return: os.path\\tinydir\\tinydir_open(directory path)"
     ]
   },
   "tensors:mint": {
@@ -3207,10 +3207,10 @@
     ],
     "code": [
       "TensorElements:",
-      "    samples :@tensor\\mint\\mt_tensor",
+      "    samples :@tensor.mint\\mt_tensor",
       "    return: int",
       "    run:",
-      "        return: tensor\\mint\\mt_tensor_count_element(samples)"
+      "        return: tensor.mint\\mt_tensor_count_element(samples)"
     ]
   },
   "tensors:utensil": {
@@ -3225,12 +3225,12 @@
     ],
     "code": [
       "MeanSquareLoss:",
-      "    prediction :@tensor\\utensil\\ut_tensor",
-      "    target :@tensor\\utensil\\ut_tensor",
-      "    gradient :@tensor\\utensil\\ut_tensor",
+      "    prediction :@tensor.utensil\\ut_tensor",
+      "    target :@tensor.utensil\\ut_tensor",
+      "    gradient :@tensor.utensil\\ut_tensor",
       "    return: float",
       "    run:",
-      "        return: tensor\\utensil\\ut_mse(prediction target gradient)"
+      "        return: tensor.utensil\\ut_mse(prediction target gradient)"
     ]
   },
   "text_hash_extra:inih": {
@@ -3246,11 +3246,11 @@
     "code": [
       "ErrorLine:",
       "    const: text :@char",
-      "    handler :document\\config\\inih\\ini_handler",
+      "    handler :document.config\\inih\\ini_handler",
       "    context :@",
       "    return: int",
       "    run:",
-      "        return: document\\config\\inih\\ini_parse_string(text handler context)"
+      "        return: document.config\\inih\\ini_parse_string(text handler context)"
     ]
   },
   "text_hash_extra:isocline": {
@@ -3269,7 +3269,7 @@
       "    return: native_bool",
       "    run:",
       "        length :long 1",
-      "        return: ui\\terminal\\isocline\\ic_char_is_digit(text length)"
+      "        return: ui.terminal\\isocline\\ic_char_is_digit(text length)"
     ]
   },
   "text_hash_extra:libccd": {
@@ -3286,10 +3286,10 @@
       "IntersectingCubes:",
       "    const: first :@",
       "    const: second :@",
-      "    const: geometry :@geo\\collision\\libccd\\ccd_t",
+      "    const: geometry :@geo.collision\\libccd\\ccd_t",
       "    return: int",
       "    run:",
-      "        return: geo\\collision\\libccd\\ccdGJKIntersect(first second geometry)"
+      "        return: geo.collision\\libccd\\ccdGJKIntersect(first second geometry)"
     ]
   },
   "text_hash_extra:libdivsufsort": {
@@ -3304,16 +3304,16 @@
     ],
     "code": [
       "CountOccurrences:",
-      "    const: original :@text\\search\\libdivsufsort\\sauchar_t",
-      "    const: pattern :@text\\search\\libdivsufsort\\sauchar_t",
-      "    const: suffixes :@text\\search\\libdivsufsort\\saidx_t",
-      "    firstMatch :@text\\search\\libdivsufsort\\saidx_t",
-      "    return: text\\search\\libdivsufsort\\saidx_t",
+      "    const: original :@text.search\\libdivsufsort\\sauchar_t",
+      "    const: pattern :@text.search\\libdivsufsort\\sauchar_t",
+      "    const: suffixes :@text.search\\libdivsufsort\\saidx_t",
+      "    firstMatch :@text.search\\libdivsufsort\\saidx_t",
+      "    return: text.search\\libdivsufsort\\saidx_t",
       "    run:",
-      "        textSize :text\\search\\libdivsufsort\\saidx_t 6",
-      "        patternSize :text\\search\\libdivsufsort\\saidx_t 3",
-      "        count :text\\search\\libdivsufsort\\saidx_t 6",
-      "        return: text\\search\\libdivsufsort\\sa_search(original textSize pattern patternSize suffixes count firstMatch)"
+      "        textSize :text.search\\libdivsufsort\\saidx_t 6",
+      "        patternSize :text.search\\libdivsufsort\\saidx_t 3",
+      "        count :text.search\\libdivsufsort\\saidx_t 6",
+      "        return: text.search\\libdivsufsort\\sa_search(original textSize pattern patternSize suffixes count firstMatch)"
     ]
   },
   "text_hash_extra:libtess2": {
@@ -3328,10 +3328,10 @@
     ],
     "code": [
       "TriangleCount:",
-      "    mesh :@geo\\tessellation\\libtess2\\TESStesselator",
+      "    mesh :@geo.tessellation\\libtess2\\TESStesselator",
       "    return: int",
       "    run:",
-      "        return: geo\\tessellation\\libtess2\\tessGetElementCount(mesh)"
+      "        return: geo.tessellation\\libtess2\\tessGetElementCount(mesh)"
     ]
   },
   "text_hash_extra:libunibreak": {
@@ -3349,9 +3349,9 @@
       "    const: language :@char",
       "    return: int",
       "    run:",
-      "        left :text\\unicode\\libunibreak\\utf32_t 97",
-      "        right :text\\unicode\\libunibreak\\utf32_t 98",
-      "        return: text\\unicode\\libunibreak\\is_line_breakable(left right language)"
+      "        left :text.unicode\\libunibreak\\utf32_t 97",
+      "        right :text.unicode\\libunibreak\\utf32_t 98",
+      "        return: text.unicode\\libunibreak\\is_line_breakable(left right language)"
     ]
   },
   "text_hash_extra:xxhash_modern": {
@@ -3367,11 +3367,11 @@
     "code": [
       "TextHash:",
       "    const: bytes :@",
-      "    return: hash\\xxhash_modern\\XXH_PUREF_XXH32_hash_t",
+      "    return: hash.xxhash_modern\\XXH_PUREF_XXH32_hash_t",
       "    run:",
       "        length :size_t 3",
-      "        seed :hash\\xxhash_modern\\XXH32_hash_t 0",
-      "        return: hash\\xxhash_modern\\XXH32(bytes length seed)"
+      "        seed :hash.xxhash_modern\\XXH32_hash_t 0",
+      "        return: hash.xxhash_modern\\XXH32(bytes length seed)"
     ]
   },
   "text_paths:cwalk": {
@@ -3391,7 +3391,7 @@
       "    return: size_t",
       "    run:",
       "        capacity :size_t 8",
-      "        return: os\\path\\cwalk\\cwk_path_normalize(path buffer capacity)"
+      "        return: os.path\\cwalk\\cwk_path_normalize(path buffer capacity)"
     ]
   },
   "text_paths:utf8": {
@@ -3408,8 +3408,8 @@
       "EuroSignStorage:",
       "    return: size_t",
       "    run:",
-      "        codePoint :text\\utf8\\utf8_int32_t 0x20AC",
-      "        bytes :size_t text\\utf8\\utf8codepointsize(codePoint)",
+      "        codePoint :text.utf8\\utf8_int32_t 0x20AC",
+      "        bytes :size_t text.utf8\\utf8codepointsize(codePoint)",
       "        return: bytes + 1"
     ]
   },
@@ -3425,10 +3425,10 @@
     ],
     "code": [
       "XmlLine:",
-      "    parser :document\\markup\\expat\\XML_Parser",
+      "    parser :document.markup\\expat\\XML_Parser",
       "    return: uint64_t",
       "    run:",
-      "        return: document\\markup\\expat\\XML_GetCurrentLineNumber64(parser)"
+      "        return: document.markup\\expat\\XML_GetCurrentLineNumber64(parser)"
     ]
   },
   "xlsxio:minizip": {
@@ -3449,7 +3449,7 @@
       "    run:",
       "        int:",
       "            mode := 2",
-      "            order := archive\\minizip\\unzStringFileNameCompare(first second mode)",
+      "            order := archive.minizip\\unzStringFileNameCompare(first second mode)",
       "        return: order = 0"
     ]
   },
@@ -3465,10 +3465,10 @@
     ],
     "code": [
       "CurrentColumn:",
-      "    sheet :document\\sheet\\xlsxio\\xlsxioreadersheet",
-      "    return: document\\sheet\\xlsxio\\DLL_EXPORT_XLSXIO_size_t",
+      "    sheet :document.sheet\\xlsxio\\xlsxioreadersheet",
+      "    return: document.sheet\\xlsxio\\DLL_EXPORT_XLSXIO_size_t",
       "    run:",
-      "        return: document\\sheet\\xlsxio\\xlsxioread_sheet_last_column_index(sheet)"
+      "        return: document.sheet\\xlsxio\\xlsxioread_sheet_last_column_index(sheet)"
     ]
   }
 }

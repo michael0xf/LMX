@@ -12,7 +12,7 @@ QuarterTurn:
     return: float
     run:
         const: degrees :float 180.0
-        halfTurn :float sensor\fusion\FusionDegreesToRadians(degrees)
+        halfTurn :float sensor.fusion\FusionDegreesToRadians(degrees)
         return: halfTurn / 2.0
 ```
 
@@ -56,7 +56,7 @@ FusionVector FusionAhrsGetEarthAcceleration ( const FusionAhrs * const ahrs )
 **Форма вызова [`FusionAhrsGetEarthAcceleration`](../sensor.lm2#L202):**
 
 ```lm2
-sensor\fusion\FusionAhrsGetEarthAcceleration(input_ahrs)
+sensor.fusion\FusionAhrsGetEarthAcceleration(input_ahrs)
 ```
 
 **Реализация C:** [FusionAhrs.c:511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-511)
@@ -88,7 +88,7 @@ FusionAhrsFlags FusionAhrsGetFlags ( const FusionAhrs * const ahrs )
 **Форма вызова [`FusionAhrsGetFlags`](../sensor.lm2#L169):**
 
 ```lm2
-sensor\fusion\FusionAhrsGetFlags(input_ahrs)
+sensor.fusion\FusionAhrsGetFlags(input_ahrs)
 ```
 
 <a id="worked-capi_8e43735e0344f0a3"></a>
@@ -98,10 +98,10 @@ sensor\fusion\FusionAhrsGetFlags(input_ahrs)
 
 ```lm2
 ReadFusionAhrsGetFlags:
-    const: ahrs :@sensor\fusion\FusionAhrs
-    return: sensor\fusion\FusionAhrsFlags
+    const: ahrs :@sensor.fusion\FusionAhrs
+    return: sensor.fusion\FusionAhrsFlags
     run:
-        return: sensor\fusion\FusionAhrsGetFlags(ahrs)
+        return: sensor.fusion\FusionAhrsGetFlags(ahrs)
 ```
 
 При вызове `run` получим значение типа `FusionAhrsFlags`. Его можно передать следующему методу с таким же типом входа.
@@ -135,7 +135,7 @@ FusionVector FusionAhrsGetGravity ( const FusionAhrs * const ahrs )
 **Форма вызова [`FusionAhrsGetGravity`](../sensor.lm2#L209):**
 
 ```lm2
-sensor\fusion\FusionAhrsGetGravity(input_ahrs)
+sensor.fusion\FusionAhrsGetGravity(input_ahrs)
 ```
 
 **Реализация C:** [FusionAhrs.c:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-493)
@@ -167,7 +167,7 @@ FusionAhrsInternalStates FusionAhrsGetInternalStates ( const FusionAhrs * const 
 **Форма вызова [`FusionAhrsGetInternalStates`](../sensor.lm2#L180):**
 
 ```lm2
-sensor\fusion\FusionAhrsGetInternalStates(input_ahrs)
+sensor.fusion\FusionAhrsGetInternalStates(input_ahrs)
 ```
 
 **Реализация C:** [FusionAhrs.c:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-541)
@@ -199,7 +199,7 @@ FusionVector FusionAhrsGetLinearAcceleration ( const FusionAhrs * const ahrs )
 **Форма вызова [`FusionAhrsGetLinearAcceleration`](../sensor.lm2#L216):**
 
 ```lm2
-sensor\fusion\FusionAhrsGetLinearAcceleration(input_ahrs)
+sensor.fusion\FusionAhrsGetLinearAcceleration(input_ahrs)
 ```
 
 **Реализация C:** [FusionAhrs.c:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-502)
@@ -231,7 +231,7 @@ FusionQuaternion FusionAhrsGetQuaternion ( const FusionAhrs * const ahrs )
 **Форма вызова [`FusionAhrsGetQuaternion`](../sensor.lm2#L191):**
 
 ```lm2
-sensor\fusion\FusionAhrsGetQuaternion(input_ahrs)
+sensor.fusion\FusionAhrsGetQuaternion(input_ahrs)
 ```
 
 **Реализация C:** [FusionAhrs.c:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-475)
@@ -261,7 +261,7 @@ void FusionAhrsInitialise ( FusionAhrs * const ahrs )
 **Форма вызова [`FusionAhrsInitialise`](../sensor.lm2#L134):**
 
 ```lm2
-sensor\fusion\FusionAhrsInitialise(input_ahrs)
+sensor.fusion\FusionAhrsInitialise(input_ahrs)
 ```
 
 **Реализация C:** [FusionAhrs.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-69)
@@ -291,7 +291,7 @@ void FusionAhrsRestart ( FusionAhrs * const ahrs )
 **Форма вызова [`FusionAhrsRestart`](../sensor.lm2#L140):**
 
 ```lm2
-sensor\fusion\FusionAhrsRestart(input_ahrs)
+sensor.fusion\FusionAhrsRestart(input_ahrs)
 ```
 
 **Реализация C:** [FusionAhrs.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-117)
@@ -322,7 +322,7 @@ void FusionAhrsSetHeading ( FusionAhrs * const ahrs , const float heading )
 **Форма вызова [`FusionAhrsSetHeading`](../sensor.lm2#L571):**
 
 ```lm2
-sensor\fusion\FusionAhrsSetHeading(input_ahrs input_heading)
+sensor.fusion\FusionAhrsSetHeading(input_ahrs input_heading)
 ```
 
 **Реализация C:** [FusionAhrs.c:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-573)
@@ -353,7 +353,7 @@ void FusionAhrsSetQuaternion ( FusionAhrs * const ahrs , const FusionQuaternion 
 **Форма вызова [`FusionAhrsSetQuaternion`](../sensor.lm2#L517):**
 
 ```lm2
-sensor\fusion\FusionAhrsSetQuaternion(input_ahrs input_quaternion)
+sensor.fusion\FusionAhrsSetQuaternion(input_ahrs input_quaternion)
 ```
 
 **Реализация C:** [FusionAhrs.c:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-484)
@@ -384,7 +384,7 @@ void FusionAhrsSetSamplePeriod ( FusionAhrs * const ahrs , const float samplePer
 **Форма вызова [`FusionAhrsSetSamplePeriod`](../sensor.lm2#L583):**
 
 ```lm2
-sensor\fusion\FusionAhrsSetSamplePeriod(input_ahrs input_samplePeriod)
+sensor.fusion\FusionAhrsSetSamplePeriod(input_ahrs input_samplePeriod)
 ```
 
 **Реализация C:** [FusionAhrs.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-109)
@@ -415,7 +415,7 @@ void FusionAhrsSetSettings ( FusionAhrs * const ahrs , const FusionAhrsSettings 
 **Форма вызова [`FusionAhrsSetSettings`](../sensor.lm2#L505):**
 
 ```lm2
-sensor\fusion\FusionAhrsSetSettings(input_ahrs input_settings)
+sensor.fusion\FusionAhrsSetSettings(input_ahrs input_settings)
 ```
 
 **Реализация C:** [FusionAhrs.c:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-79)
@@ -445,7 +445,7 @@ void FusionAhrsSkipStartup ( FusionAhrs * const ahrs )
 **Форма вызова [`FusionAhrsSkipStartup`](../sensor.lm2#L147):**
 
 ```lm2
-sensor\fusion\FusionAhrsSkipStartup(input_ahrs)
+sensor.fusion\FusionAhrsSkipStartup(input_ahrs)
 ```
 
 **Реализация C:** [FusionAhrs.c:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-142)
@@ -478,7 +478,7 @@ void FusionAhrsUpdate ( FusionAhrs * const ahrs , const FusionVector gyroscope ,
 **Форма вызова [`FusionAhrsUpdate`](../sensor.lm2#L544):**
 
 ```lm2
-sensor\fusion\FusionAhrsUpdate(input_ahrs input_gyroscope input_accelerometer input_magnetometer)
+sensor.fusion\FusionAhrsUpdate(input_ahrs input_gyroscope input_accelerometer input_magnetometer)
 ```
 
 **Реализация C:** [FusionAhrs.c:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-155)
@@ -511,7 +511,7 @@ void FusionAhrsUpdateExternalHeading ( FusionAhrs * const ahrs , const FusionVec
 **Форма вызова [`FusionAhrsUpdateExternalHeading`](../sensor.lm2#L559):**
 
 ```lm2
-sensor\fusion\FusionAhrsUpdateExternalHeading(input_ahrs input_gyroscope input_accelerometer input_heading)
+sensor.fusion\FusionAhrsUpdateExternalHeading(input_ahrs input_gyroscope input_accelerometer input_heading)
 ```
 
 **Реализация C:** [FusionAhrs.c:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-450)
@@ -543,7 +543,7 @@ void FusionAhrsUpdateNoMagnetometer ( FusionAhrs * const ahrs , const FusionVect
 **Форма вызова [`FusionAhrsUpdateNoMagnetometer`](../sensor.lm2#L530):**
 
 ```lm2
-sensor\fusion\FusionAhrsUpdateNoMagnetometer(input_ahrs input_gyroscope input_accelerometer)
+sensor.fusion\FusionAhrsUpdateNoMagnetometer(input_ahrs input_gyroscope input_accelerometer)
 ```
 
 **Реализация C:** [FusionAhrs.c:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-433)
@@ -575,10 +575,10 @@ static FUSION_INLINE float FusionArcSin ( const float value )
 **Форма вызова [`FusionArcSin`](../sensor.lm2#L481):**
 
 ```lm2
-sensor\fusion\FusionArcSin(input_value)
+sensor.fusion\FusionArcSin(input_value)
 ```
 
-**Реализация в заголовке:** [FusionMath.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-145) · [Адаптер LMX: sensor.lm2:474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-474)
+**Реализация в заголовке:** [FusionMath.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-145) · [LMX adapter: sensor.lm2:474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-474)
 
 Источник: [FusionMath.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-139) · [LMX adapter: sensor.lm2:474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-474) · [FusionMath.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-145) · [LMX adapter: sensor.lm2:474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-474)
 
@@ -607,7 +607,7 @@ FusionVector FusionBiasGetOffset ( const FusionBias * const bias )
 **Форма вызова [`FusionBiasGetOffset`](../sensor.lm2#L228):**
 
 ```lm2
-sensor\fusion\FusionBiasGetOffset(input_bias)
+sensor.fusion\FusionBiasGetOffset(input_bias)
 ```
 
 **Реализация C:** [FusionBias.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.c&lang=ru#line-90)
@@ -637,7 +637,7 @@ void FusionBiasInitialise ( FusionBias * const bias )
 **Форма вызова [`FusionBiasInitialise`](../sensor.lm2#L157):**
 
 ```lm2
-sensor\fusion\FusionBiasInitialise(input_bias)
+sensor.fusion\FusionBiasInitialise(input_bias)
 ```
 
 **Реализация C:** [FusionBias.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.c&lang=ru#line-37)
@@ -668,7 +668,7 @@ void FusionBiasSetOffset ( FusionBias * const bias , const FusionVector offset )
 **Форма вызова [`FusionBiasSetOffset`](../sensor.lm2#L622):**
 
 ```lm2
-sensor\fusion\FusionBiasSetOffset(input_bias input_offset)
+sensor.fusion\FusionBiasSetOffset(input_bias input_offset)
 ```
 
 **Реализация C:** [FusionBias.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.c&lang=ru#line-99)
@@ -699,7 +699,7 @@ void FusionBiasSetSettings ( FusionBias * const bias , const FusionBiasSettings 
 **Форма вызова [`FusionBiasSetSettings`](../sensor.lm2#L610):**
 
 ```lm2
-sensor\fusion\FusionBiasSetSettings(input_bias input_settings)
+sensor.fusion\FusionBiasSetSettings(input_bias input_settings)
 ```
 
 **Реализация C:** [FusionBias.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.c&lang=ru#line-48)
@@ -732,7 +732,7 @@ FusionVector FusionBiasUpdate ( FusionBias * const bias , FusionVector gyroscope
 **Форма вызова [`FusionBiasUpdate`](../sensor.lm2#L598):**
 
 ```lm2
-sensor\fusion\FusionBiasUpdate(input_bias input_gyroscope)
+sensor.fusion\FusionBiasUpdate(input_bias input_gyroscope)
 ```
 
 **Реализация C:** [FusionBias.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.c&lang=ru#line-62)
@@ -766,7 +766,7 @@ float FusionCompass ( const FusionVector accelerometer , const FusionVector magn
 **Форма вызова [`FusionCompass`](../sensor.lm2#L740):**
 
 ```lm2
-sensor\fusion\FusionCompass(input_accelerometer input_magnetometer input_convention)
+sensor.fusion\FusionCompass(input_accelerometer input_magnetometer input_convention)
 ```
 
 **Реализация C:** [FusionCompass.c:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionCompass.c&lang=ru#line-23)
@@ -798,7 +798,7 @@ const char * FusionConventionToString ( const FusionConvention convention )
 **Форма вызова [`FusionConventionToString`](../sensor.lm2#L240):**
 
 ```lm2
-sensor\fusion\FusionConventionToString(input_convention)
+sensor.fusion\FusionConventionToString(input_convention)
 ```
 
 <a id="worked-capi_05764c99e17b0f39"></a>
@@ -807,7 +807,7 @@ sensor\fusion\FusionConventionToString(input_convention)
 Сохраним адрес, возвращённый `FusionConventionToString`, и проверим его перед обращением к данным.
 
 ```lm2
-const: address :@char sensor\fusion\FusionConventionToString(convention)
+const: address :@char sensor.fusion\FusionConventionToString(convention)
 hasAddress :int (address != 0)
 ```
 
@@ -842,7 +842,7 @@ static FUSION_INLINE float FusionDegreesToRadians ( const float degrees )
 **Пример LMX:**
 
 ```lm2
-sensor\fusion\FusionDegreesToRadians(180.0)
+sensor.fusion\FusionDegreesToRadians(180.0)
 ```
 
 Ожидаемый результат — `3.141592653589793`.
@@ -850,10 +850,10 @@ sensor\fusion\FusionDegreesToRadians(180.0)
 **Форма вызова [`FusionDegreesToRadians`](../sensor.lm2#L459):**
 
 ```lm2
-sensor\fusion\FusionDegreesToRadians(input_degrees)
+sensor.fusion\FusionDegreesToRadians(input_degrees)
 ```
 
-**Реализация в заголовке:** [FusionMath.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-123) · [Адаптер LMX: sensor.lm2:452](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-452)
+**Реализация в заголовке:** [FusionMath.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-123) · [LMX adapter: sensor.lm2:452](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-452)
 
 Источник: [FusionMath.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-118) · [LMX adapter: sensor.lm2:452](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-452) · [FusionMath.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-123) · [LMX adapter: sensor.lm2:452](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-452)
 
@@ -882,10 +882,10 @@ static FUSION_INLINE float FusionFastInverseSqrt ( const float x )
 **Форма вызова [`FusionFastInverseSqrt`](../sensor.lm2#L493):**
 
 ```lm2
-sensor\fusion\FusionFastInverseSqrt(input_x)
+sensor.fusion\FusionFastInverseSqrt(input_x)
 ```
 
-**Реализация в заголовке:** [FusionMath.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-166) · [Адаптер LMX: sensor.lm2:485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-485)
+**Реализация в заголовке:** [FusionMath.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-166) · [LMX adapter: sensor.lm2:485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-485)
 
 Источник: [FusionMath.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-160) · [LMX adapter: sensor.lm2:485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-485) · [FusionMath.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-166) · [LMX adapter: sensor.lm2:485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-485)
 
@@ -915,10 +915,10 @@ static FUSION_INLINE FusionVector FusionMatrixMultiply ( const FusionMatrix m , 
 **Форма вызова [`FusionMatrixMultiply`](../sensor.lm2#L636):**
 
 ```lm2
-sensor\fusion\FusionMatrixMultiply(input_m input_v)
+sensor.fusion\FusionMatrixMultiply(input_m input_v)
 ```
 
-**Реализация в заголовке:** [FusionMath.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-512) · [Адаптер LMX: sensor.lm2:627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-627)
+**Реализация в заголовке:** [FusionMath.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-512) · [LMX adapter: sensor.lm2:627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-627)
 
 Источник: [FusionMath.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-506) · [LMX adapter: sensor.lm2:627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-627) · [FusionMath.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-512) · [LMX adapter: sensor.lm2:627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-627)
 
@@ -948,10 +948,10 @@ static FUSION_INLINE FusionMatrix FusionMatrixScale ( const FusionMatrix m , con
 **Форма вызова [`FusionMatrixScale`](../sensor.lm2#L650):**
 
 ```lm2
-sensor\fusion\FusionMatrixScale(input_m input_s)
+sensor.fusion\FusionMatrixScale(input_m input_s)
 ```
 
-**Реализация в заголовке:** [FusionMath.h:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-489) · [Адаптер LMX: sensor.lm2:641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-641)
+**Реализация в заголовке:** [FusionMath.h:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-489) · [LMX adapter: sensor.lm2:641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-641)
 
 Источник: [FusionMath.h:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-483) · [LMX adapter: sensor.lm2:641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-641) · [FusionMath.h:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-489) · [LMX adapter: sensor.lm2:641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-641)
 
@@ -983,10 +983,10 @@ static FUSION_INLINE FusionVector FusionModelInertial ( const FusionVector uncal
 **Форма вызова [`FusionModelInertial`](../sensor.lm2#L711):**
 
 ```lm2
-sensor\fusion\FusionModelInertial(input_uncalibrated input_misalignment input_sensitivity input_offset)
+sensor.fusion\FusionModelInertial(input_uncalibrated input_misalignment input_sensitivity input_offset)
 ```
 
-**Реализация в заголовке:** [FusionModel.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionModel.h&lang=ru#line-27) · [Адаптер LMX: sensor.lm2:699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-699)
+**Реализация в заголовке:** [FusionModel.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionModel.h&lang=ru#line-27) · [LMX adapter: sensor.lm2:699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-699)
 
 Источник: [FusionModel.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionModel.h&lang=ru#line-19) · [LMX adapter: sensor.lm2:699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-699) · [FusionModel.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionModel.h&lang=ru#line-27) · [LMX adapter: sensor.lm2:699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-699)
 
@@ -1017,10 +1017,10 @@ static FUSION_INLINE FusionVector FusionModelMagnetic ( const FusionVector uncal
 **Форма вызова [`FusionModelMagnetic`](../sensor.lm2#L694):**
 
 ```lm2
-sensor\fusion\FusionModelMagnetic(input_uncalibrated input_softIronMatrix input_hardIronOffset)
+sensor.fusion\FusionModelMagnetic(input_uncalibrated input_softIronMatrix input_hardIronOffset)
 ```
 
-**Реализация в заголовке:** [FusionModel.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionModel.h&lang=ru#line-38) · [Адаптер LMX: sensor.lm2:683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-683)
+**Реализация в заголовке:** [FusionModel.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionModel.h&lang=ru#line-38) · [LMX adapter: sensor.lm2:683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-683)
 
 Источник: [FusionModel.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionModel.h&lang=ru#line-31) · [LMX adapter: sensor.lm2:683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-683) · [FusionModel.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionModel.h&lang=ru#line-38) · [LMX adapter: sensor.lm2:683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-683)
 
@@ -1050,10 +1050,10 @@ static FUSION_INLINE FusionQuaternion FusionQuaternionAdd ( const FusionQuaterni
 **Форма вызова [`FusionQuaternionAdd`](../sensor.lm2#L253):**
 
 ```lm2
-sensor\fusion\FusionQuaternionAdd(input_a input_b)
+sensor.fusion\FusionQuaternionAdd(input_a input_b)
 ```
 
-**Реализация в заголовке:** [FusionMath.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-347) · [Адаптер LMX: sensor.lm2:245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-245)
+**Реализация в заголовке:** [FusionMath.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-347) · [LMX adapter: sensor.lm2:245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-245)
 
 Источник: [FusionMath.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-341) · [LMX adapter: sensor.lm2:245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-245) · [FusionMath.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-347) · [LMX adapter: sensor.lm2:245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-245)
 
@@ -1083,10 +1083,10 @@ static FUSION_INLINE FusionQuaternion FusionQuaternionHadamard ( const FusionQua
 **Форма вызова [`FusionQuaternionHadamard`](../sensor.lm2#L261):**
 
 ```lm2
-sensor\fusion\FusionQuaternionHadamard(input_a input_b)
+sensor.fusion\FusionQuaternionHadamard(input_a input_b)
 ```
 
-**Реализация в заголовке:** [FusionMath.h:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-392) · [Адаптер LMX: sensor.lm2:245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-245)
+**Реализация в заголовке:** [FusionMath.h:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-392) · [LMX adapter: sensor.lm2:245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-245)
 
 Источник: [FusionMath.h:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-386) · [LMX adapter: sensor.lm2:245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-245) · [FusionMath.h:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-392) · [LMX adapter: sensor.lm2:245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-245)
 
@@ -1115,10 +1115,10 @@ static FUSION_INLINE float FusionQuaternionNorm ( const FusionQuaternion q )
 **Форма вызова [`FusionQuaternionNorm`](../sensor.lm2#L313):**
 
 ```lm2
-sensor\fusion\FusionQuaternionNorm(input_q)
+sensor.fusion\FusionQuaternionNorm(input_q)
 ```
 
-**Реализация в заголовке:** [FusionMath.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-463) · [Адаптер LMX: sensor.lm2:306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-306)
+**Реализация в заголовке:** [FusionMath.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-463) · [LMX adapter: sensor.lm2:306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-306)
 
 Источник: [FusionMath.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-458) · [LMX adapter: sensor.lm2:306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-306) · [FusionMath.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-463) · [LMX adapter: sensor.lm2:306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-306)
 
@@ -1147,10 +1147,10 @@ static FUSION_INLINE float FusionQuaternionNormSquared ( const FusionQuaternion 
 **Форма вызова [`FusionQuaternionNormSquared`](../sensor.lm2#L320):**
 
 ```lm2
-sensor\fusion\FusionQuaternionNormSquared(input_q)
+sensor.fusion\FusionQuaternionNormSquared(input_q)
 ```
 
-**Реализация в заголовке:** [FusionMath.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-454) · [Адаптер LMX: sensor.lm2:306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-306)
+**Реализация в заголовке:** [FusionMath.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-454) · [LMX adapter: sensor.lm2:306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-306)
 
 Источник: [FusionMath.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-449) · [LMX adapter: sensor.lm2:306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-306) · [FusionMath.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-454) · [LMX adapter: sensor.lm2:306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-306)
 
@@ -1179,10 +1179,10 @@ static FUSION_INLINE FusionQuaternion FusionQuaternionNormalise ( const FusionQu
 **Форма вызова [`FusionQuaternionNormalise`](../sensor.lm2#L302):**
 
 ```lm2
-sensor\fusion\FusionQuaternionNormalise(input_q)
+sensor.fusion\FusionQuaternionNormalise(input_q)
 ```
 
-**Реализация в заголовке:** [FusionMath.h:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-472) · [Адаптер LMX: sensor.lm2:295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-295)
+**Реализация в заголовке:** [FusionMath.h:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-472) · [LMX adapter: sensor.lm2:295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-295)
 
 Источник: [FusionMath.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-467) · [LMX adapter: sensor.lm2:295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-295) · [FusionMath.h:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-472) · [LMX adapter: sensor.lm2:295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-295)
 
@@ -1212,10 +1212,10 @@ static FUSION_INLINE FusionQuaternion FusionQuaternionProduct ( const FusionQuat
 **Форма вызова [`FusionQuaternionProduct`](../sensor.lm2#L269):**
 
 ```lm2
-sensor\fusion\FusionQuaternionProduct(input_a input_b)
+sensor.fusion\FusionQuaternionProduct(input_a input_b)
 ```
 
-**Реализация в заголовке:** [FusionMath.h:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-410) · [Адаптер LMX: sensor.lm2:245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-245)
+**Реализация в заголовке:** [FusionMath.h:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-410) · [LMX adapter: sensor.lm2:245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-245)
 
 Источник: [FusionMath.h:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-404) · [LMX adapter: sensor.lm2:245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-245) · [FusionMath.h:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-410) · [LMX adapter: sensor.lm2:245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-245)
 
@@ -1245,10 +1245,10 @@ static FUSION_INLINE FusionQuaternion FusionQuaternionScale ( const FusionQuater
 **Форма вызова [`FusionQuaternionScale`](../sensor.lm2#L678):**
 
 ```lm2
-sensor\fusion\FusionQuaternionScale(input_q input_s)
+sensor.fusion\FusionQuaternionScale(input_q input_s)
 ```
 
-**Реализация в заголовке:** [FusionMath.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-365) · [Адаптер LMX: sensor.lm2:669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-669)
+**Реализация в заголовке:** [FusionMath.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-365) · [LMX adapter: sensor.lm2:669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-669)
 
 Источник: [FusionMath.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-359) · [LMX adapter: sensor.lm2:669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-669) · [FusionMath.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-365) · [LMX adapter: sensor.lm2:669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-669)
 
@@ -1277,10 +1277,10 @@ static FUSION_INLINE float FusionQuaternionSum ( const FusionQuaternion q )
 **Форма вызова [`FusionQuaternionSum`](../sensor.lm2#L327):**
 
 ```lm2
-sensor\fusion\FusionQuaternionSum(input_q)
+sensor.fusion\FusionQuaternionSum(input_q)
 ```
 
-**Реализация в заголовке:** [FusionMath.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-382) · [Адаптер LMX: sensor.lm2:306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-306)
+**Реализация в заголовке:** [FusionMath.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-382) · [LMX adapter: sensor.lm2:306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-306)
 
 Источник: [FusionMath.h:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-377) · [LMX adapter: sensor.lm2:306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-306) · [FusionMath.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-382) · [LMX adapter: sensor.lm2:306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-306)
 
@@ -1309,7 +1309,7 @@ static FUSION_INLINE FusionEuler FusionQuaternionToEuler ( const FusionQuaternio
 **Форма вызова [`FusionQuaternionToEuler`](../sensor.lm2#L280):**
 
 ```lm2
-sensor\fusion\FusionQuaternionToEuler(input_q)
+sensor.fusion\FusionQuaternionToEuler(input_q)
 ```
 
 <details>
@@ -1320,7 +1320,7 @@ sensor\fusion\FusionQuaternionToEuler(input_q)
 
 </details>
 
-**Реализация в заголовке:** [FusionMath.h:571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-571) · [Адаптер LMX: sensor.lm2:273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-273)
+**Реализация в заголовке:** [FusionMath.h:571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-571) · [LMX adapter: sensor.lm2:273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-273)
 
 Источник: [FusionMath.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-562) · [LMX adapter: sensor.lm2:273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-273) · [FusionMath.h:571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-571) · [LMX adapter: sensor.lm2:273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-273)
 
@@ -1339,15 +1339,15 @@ include: "../bindings/math.lm2"
 QuaternionHeading:
     return: int
     run:
-        q :sensor\fusion\FusionQuaternion
+        q :sensor.fusion\FusionQuaternion
         q\element\w := 0.7071067811865475
         q\element\x := 0
         q\element\y := 0
         q\element\z := 0.7071067811865475
-        angles :sensor\fusion\FusionEuler sensor\FusionQuaternionToEuler(q)
-        Standard\assert(math\fabsf(angles\angle\roll) < 0.001)
-        Standard\assert(math\fabsf(angles\angle\pitch) < 0.001)
-        Standard\assert(math\fabsf(angles\angle\yaw - 90.0) < 0.001)
+        angles :sensor.fusion\FusionEuler sensor.FusionQuaternionToEuler(q)
+        Standard\assert(math.fabsf(angles\angle\roll) < 0.001)
+        Standard\assert(math.fabsf(angles\angle\pitch) < 0.001)
+        Standard\assert(math.fabsf(angles\angle\yaw - 90.0) < 0.001)
         Standard\puts("roll = 0 deg; pitch = 0 deg; yaw = 90 deg")
         return: 0
 ```
@@ -1379,7 +1379,7 @@ static FUSION_INLINE FusionMatrix FusionQuaternionToMatrix ( const FusionQuatern
 **Форма вызова [`FusionQuaternionToMatrix`](../sensor.lm2#L291):**
 
 ```lm2
-sensor\fusion\FusionQuaternionToMatrix(input_q)
+sensor.fusion\FusionQuaternionToMatrix(input_q)
 ```
 
 <details>
@@ -1390,7 +1390,7 @@ sensor\fusion\FusionQuaternionToMatrix(input_q)
 
 </details>
 
-**Реализация в заголовке:** [FusionMath.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-539) · [Адаптер LMX: sensor.lm2:284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-284)
+**Реализация в заголовке:** [FusionMath.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-539) · [LMX adapter: sensor.lm2:284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-284)
 
 Источник: [FusionMath.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-530) · [LMX adapter: sensor.lm2:284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-284) · [FusionMath.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-539) · [LMX adapter: sensor.lm2:284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-284)
 
@@ -1420,10 +1420,10 @@ static FUSION_INLINE FusionQuaternion FusionQuaternionVectorProduct ( const Fusi
 **Форма вызова [`FusionQuaternionVectorProduct`](../sensor.lm2#L664):**
 
 ```lm2
-sensor\fusion\FusionQuaternionVectorProduct(input_q input_v)
+sensor.fusion\FusionQuaternionVectorProduct(input_q input_v)
 ```
 
-**Реализация в заголовке:** [FusionMath.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-433) · [Адаптер LMX: sensor.lm2:655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-655)
+**Реализация в заголовке:** [FusionMath.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-433) · [LMX adapter: sensor.lm2:655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-655)
 
 Источник: [FusionMath.h:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-426) · [LMX adapter: sensor.lm2:655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-655) · [FusionMath.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-433) · [LMX adapter: sensor.lm2:655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-655)
 
@@ -1452,10 +1452,10 @@ static FUSION_INLINE float FusionRadiansToDegrees ( const float radians )
 **Форма вызова [`FusionRadiansToDegrees`](../sensor.lm2#L470):**
 
 ```lm2
-sensor\fusion\FusionRadiansToDegrees(input_radians)
+sensor.fusion\FusionRadiansToDegrees(input_radians)
 ```
 
-**Реализация в заголовке:** [FusionMath.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-132) · [Адаптер LMX: sensor.lm2:463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-463)
+**Реализация в заголовке:** [FusionMath.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-132) · [LMX adapter: sensor.lm2:463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-463)
 
 Источник: [FusionMath.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-127) · [LMX adapter: sensor.lm2:463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-463) · [FusionMath.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-132) · [LMX adapter: sensor.lm2:463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-463)
 
@@ -1485,10 +1485,10 @@ static FUSION_INLINE FusionVector FusionRemap ( const FusionVector sensor , cons
 **Форма вызова [`FusionRemap`](../sensor.lm2#L725):**
 
 ```lm2
-sensor\fusion\FusionRemap(input_sensor input_alignment)
+sensor.fusion\FusionRemap(input_sensor input_alignment)
 ```
 
-**Реализация в заголовке:** [FusionRemap.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionRemap.h&lang=ru#line-66) · [Адаптер LMX: sensor.lm2:716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-716)
+**Реализация в заголовке:** [FusionRemap.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionRemap.h&lang=ru#line-66) · [LMX adapter: sensor.lm2:716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-716)
 
 Источник: [FusionRemap.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionRemap.h&lang=ru#line-60) · [LMX adapter: sensor.lm2:716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-716) · [FusionRemap.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionRemap.h&lang=ru#line-66) · [LMX adapter: sensor.lm2:716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-716)
 
@@ -1517,7 +1517,7 @@ const char * FusionRemapAlignmentToString ( const FusionRemapAlignment alignment
 **Форма вызова [`FusionRemapAlignmentToString`](../sensor.lm2#L339):**
 
 ```lm2
-sensor\fusion\FusionRemapAlignmentToString(input_alignment)
+sensor.fusion\FusionRemapAlignmentToString(input_alignment)
 ```
 
 **Реализация C:** [FusionRemap.c:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionRemap.c&lang=ru#line-20)
@@ -1550,10 +1550,10 @@ static FUSION_INLINE FusionVector FusionVectorAdd ( const FusionVector a , const
 **Форма вызова [`FusionVectorAdd`](../sensor.lm2#L352):**
 
 ```lm2
-sensor\fusion\FusionVectorAdd(input_a input_b)
+sensor.fusion\FusionVectorAdd(input_a input_b)
 ```
 
-**Реализация в заголовке:** [FusionMath.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-209) · [Адаптер LMX: sensor.lm2:344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-344)
+**Реализация в заголовке:** [FusionMath.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-209) · [LMX adapter: sensor.lm2:344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-344)
 
 Источник: [FusionMath.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-203) · [LMX adapter: sensor.lm2:344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-344) · [FusionMath.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-209) · [LMX adapter: sensor.lm2:344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-344)
 
@@ -1583,10 +1583,10 @@ static FUSION_INLINE FusionVector FusionVectorCross ( const FusionVector a , con
 **Форма вызова [`FusionVectorCross`](../sensor.lm2#L360):**
 
 ```lm2
-sensor\fusion\FusionVectorCross(input_a input_b)
+sensor.fusion\FusionVectorCross(input_a input_b)
 ```
 
-**Реализация в заголовке:** [FusionMath.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-286) · [Адаптер LMX: sensor.lm2:344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-344)
+**Реализация в заголовке:** [FusionMath.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-286) · [LMX adapter: sensor.lm2:344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-344)
 
 Источник: [FusionMath.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-280) · [LMX adapter: sensor.lm2:344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-344) · [FusionMath.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-286) · [LMX adapter: sensor.lm2:344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-344)
 
@@ -1616,10 +1616,10 @@ static FUSION_INLINE float FusionVectorDot ( const FusionVector a , const Fusion
 **Форма вызова [`FusionVectorDot`](../sensor.lm2#L388):**
 
 ```lm2
-sensor\fusion\FusionVectorDot(input_a input_b)
+sensor.fusion\FusionVectorDot(input_a input_b)
 ```
 
-**Реализация в заголовке:** [FusionMath.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-303) · [Адаптер LMX: sensor.lm2:380](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-380)
+**Реализация в заголовке:** [FusionMath.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-303) · [LMX adapter: sensor.lm2:380](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-380)
 
 Источник: [FusionMath.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-297) · [LMX adapter: sensor.lm2:380](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-380) · [FusionMath.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-303) · [LMX adapter: sensor.lm2:380](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-380)
 
@@ -1649,10 +1649,10 @@ static FUSION_INLINE bool FusionVectorEqual ( const FusionVector a , const Fusio
 **Форма вызова [`FusionVectorEqual`](../sensor.lm2#L400):**
 
 ```lm2
-sensor\fusion\FusionVectorEqual(input_a input_b)
+sensor.fusion\FusionVectorEqual(input_a input_b)
 ```
 
-**Реализация в заголовке:** [FusionMath.h:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-197) · [Адаптер LMX: sensor.lm2:392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-392)
+**Реализация в заголовке:** [FusionMath.h:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-197) · [LMX adapter: sensor.lm2:392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-392)
 
 Источник: [FusionMath.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-191) · [LMX adapter: sensor.lm2:392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-392) · [FusionMath.h:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-197) · [LMX adapter: sensor.lm2:392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-392)
 
@@ -1682,10 +1682,10 @@ static FUSION_INLINE FusionVector FusionVectorHadamard ( const FusionVector a , 
 **Форма вызова [`FusionVectorHadamard`](../sensor.lm2#L368):**
 
 ```lm2
-sensor\fusion\FusionVectorHadamard(input_a input_b)
+sensor.fusion\FusionVectorHadamard(input_a input_b)
 ```
 
-**Реализация в заголовке:** [FusionMath.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-269) · [Адаптер LMX: sensor.lm2:344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-344)
+**Реализация в заголовке:** [FusionMath.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-269) · [LMX adapter: sensor.lm2:344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-344)
 
 Источник: [FusionMath.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-263) · [LMX adapter: sensor.lm2:344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-344) · [FusionMath.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-269) · [LMX adapter: sensor.lm2:344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-344)
 
@@ -1714,7 +1714,7 @@ static FUSION_INLINE bool FusionVectorIsZero ( const FusionVector v )
 **Форма вызова [`FusionVectorIsZero`](../sensor.lm2#L447):**
 
 ```lm2
-sensor\fusion\FusionVectorIsZero(input_v)
+sensor.fusion\FusionVectorIsZero(input_v)
 ```
 
 <a id="worked-capi_dae2363464d74ddf"></a>
@@ -1724,14 +1724,14 @@ sensor\fusion\FusionVectorIsZero(input_v)
 
 ```lm2
 matches :int 0
-flag :native_bool sensor\fusion\FusionVectorIsZero(v)
+flag :native_bool sensor.fusion\FusionVectorIsZero(v)
 if: flag
     matches += 1
 ```
 
 После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
-**Реализация в заголовке:** [FusionMath.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-187) · [Адаптер LMX: sensor.lm2:440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-440)
+**Реализация в заголовке:** [FusionMath.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-187) · [LMX adapter: sensor.lm2:440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-440)
 
 Источник: [FusionMath.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-182) · [LMX adapter: sensor.lm2:440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-440) · [FusionMath.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-187) · [LMX adapter: sensor.lm2:440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-440)
 
@@ -1760,10 +1760,10 @@ static FUSION_INLINE float FusionVectorNorm ( const FusionVector v )
 **Форма вызова [`FusionVectorNorm`](../sensor.lm2#L422):**
 
 ```lm2
-sensor\fusion\FusionVectorNorm(input_v)
+sensor.fusion\FusionVectorNorm(input_v)
 ```
 
-**Реализация в заголовке:** [FusionMath.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-321) · [Адаптер LMX: sensor.lm2:415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-415)
+**Реализация в заголовке:** [FusionMath.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-321) · [LMX adapter: sensor.lm2:415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-415)
 
 Источник: [FusionMath.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-316) · [LMX adapter: sensor.lm2:415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-415) · [FusionMath.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-321) · [LMX adapter: sensor.lm2:415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-415)
 
@@ -1792,10 +1792,10 @@ static FUSION_INLINE float FusionVectorNormSquared ( const FusionVector v )
 **Форма вызова [`FusionVectorNormSquared`](../sensor.lm2#L429):**
 
 ```lm2
-sensor\fusion\FusionVectorNormSquared(input_v)
+sensor.fusion\FusionVectorNormSquared(input_v)
 ```
 
-**Реализация в заголовке:** [FusionMath.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-312) · [Адаптер LMX: sensor.lm2:415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-415)
+**Реализация в заголовке:** [FusionMath.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-312) · [LMX adapter: sensor.lm2:415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-415)
 
 Источник: [FusionMath.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-307) · [LMX adapter: sensor.lm2:415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-415) · [FusionMath.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-312) · [LMX adapter: sensor.lm2:415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-415)
 
@@ -1824,10 +1824,10 @@ static FUSION_INLINE FusionVector FusionVectorNormalise ( const FusionVector v )
 **Форма вызова [`FusionVectorNormalise`](../sensor.lm2#L411):**
 
 ```lm2
-sensor\fusion\FusionVectorNormalise(input_v)
+sensor.fusion\FusionVectorNormalise(input_v)
 ```
 
-**Реализация в заголовке:** [FusionMath.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-330) · [Адаптер LMX: sensor.lm2:404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-404)
+**Реализация в заголовке:** [FusionMath.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-330) · [LMX adapter: sensor.lm2:404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-404)
 
 Источник: [FusionMath.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-325) · [LMX adapter: sensor.lm2:404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-404) · [FusionMath.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-330) · [LMX adapter: sensor.lm2:404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-404)
 
@@ -1857,10 +1857,10 @@ static FUSION_INLINE FusionVector FusionVectorScale ( const FusionVector v , con
 **Форма вызова [`FusionVectorScale`](../sensor.lm2#L754):**
 
 ```lm2
-sensor\fusion\FusionVectorScale(input_v input_s)
+sensor.fusion\FusionVectorScale(input_v input_s)
 ```
 
-**Реализация в заголовке:** [FusionMath.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-243) · [Адаптер LMX: sensor.lm2:745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-745)
+**Реализация в заголовке:** [FusionMath.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-243) · [LMX adapter: sensor.lm2:745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-745)
 
 Источник: [FusionMath.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-237) · [LMX adapter: sensor.lm2:745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-745) · [FusionMath.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-243) · [LMX adapter: sensor.lm2:745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-745)
 
@@ -1890,10 +1890,10 @@ static FUSION_INLINE FusionVector FusionVectorSubtract ( const FusionVector a , 
 **Форма вызова [`FusionVectorSubtract`](../sensor.lm2#L376):**
 
 ```lm2
-sensor\fusion\FusionVectorSubtract(input_a input_b)
+sensor.fusion\FusionVectorSubtract(input_a input_b)
 ```
 
-**Реализация в заголовке:** [FusionMath.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-226) · [Адаптер LMX: sensor.lm2:344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-344)
+**Реализация в заголовке:** [FusionMath.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-226) · [LMX adapter: sensor.lm2:344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-344)
 
 Источник: [FusionMath.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-220) · [LMX adapter: sensor.lm2:344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-344) · [FusionMath.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-226) · [LMX adapter: sensor.lm2:344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-344)
 
@@ -1922,10 +1922,10 @@ static FUSION_INLINE float FusionVectorSum ( const FusionVector v )
 **Форма вызова [`FusionVectorSum`](../sensor.lm2#L436):**
 
 ```lm2
-sensor\fusion\FusionVectorSum(input_v)
+sensor.fusion\FusionVectorSum(input_v)
 ```
 
-**Реализация в заголовке:** [FusionMath.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-259) · [Адаптер LMX: sensor.lm2:415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-415)
+**Реализация в заголовке:** [FusionMath.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-259) · [LMX adapter: sensor.lm2:415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-415)
 
 Источник: [FusionMath.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-254) · [LMX adapter: sensor.lm2:415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-415) · [FusionMath.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-259) · [LMX adapter: sensor.lm2:415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-415)
 

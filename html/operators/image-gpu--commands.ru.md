@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `image\gpu`.
+Группа: `image.gpu`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -29,12 +29,12 @@ Pipeline объединяет настройки прохода, а команд
 | `cb`, `command_buffer`, `desc` | Командный буфер либо описание его создания/отправки. |
 | `state`, `states`, `n`, `size`, `tokenID`, `mode` | Объект/массив состояний, количество записей, размер команды и код её вида. |
 
-- [`image\gpu\glCreateStatesNV`](../../docs/core_catalog/bindings/image.lm2#L29103)
+- [`image.gpu\glCreateStatesNV`](../../docs/core_catalog/bindings/image.lm2#L29103)
 
   **Форма вызова [`glCreateStatesNV`](../../docs/core_catalog/bindings/image.lm2#L29103):**
 
   ```lm2
-  image\gpu\sdl\glCreateStatesNV(input_n input_states)
+  image.gpu\sdl\glCreateStatesNV(input_n input_states)
   ```
 
   Источник: [SDL_opengl_glext.h:10036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10036) · [LMX adapter: image.lm2:29096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-29096) · [gl.xml:10522](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L10522)
@@ -45,12 +45,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glDeleteStatesNV`](../../docs/core_catalog/bindings/image.lm2#L29513)
+- [`image.gpu\glDeleteStatesNV`](../../docs/core_catalog/bindings/image.lm2#L29513)
 
   **Форма вызова [`glDeleteStatesNV`](../../docs/core_catalog/bindings/image.lm2#L29513):**
 
   ```lm2
-  image\gpu\sdl\glDeleteStatesNV(input_n input_states)
+  image.gpu\sdl\glDeleteStatesNV(input_n input_states)
   ```
 
   Источник: [SDL_opengl_glext.h:10037](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10037) · [LMX adapter: image.lm2:29506](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-29506) · [gl.xml:10892](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L10892)
@@ -61,12 +61,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetCommandHeaderNV`](../../docs/core_catalog/bindings/image.lm2#L22541)
+- [`image.gpu\glGetCommandHeaderNV`](../../docs/core_catalog/bindings/image.lm2#L22541)
 
   **Форма вызова [`glGetCommandHeaderNV`](../../docs/core_catalog/bindings/image.lm2#L22541):**
 
   ```lm2
-  image\gpu\sdl\glGetCommandHeaderNV(input_tokenID input_size)
+  image.gpu\sdl\glGetCommandHeaderNV(input_tokenID input_size)
   ```
 
   Источник: [SDL_opengl_glext.h:10040](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10040) · [LMX adapter: image.lm2:22534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-22534) · [gl.xml:13415](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L13415)
@@ -77,12 +77,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glIsStateNV`](../../docs/core_catalog/bindings/image.lm2#L9670)
+- [`image.gpu\glIsStateNV`](../../docs/core_catalog/bindings/image.lm2#L9670)
 
   **Форма вызова [`glIsStateNV`](../../docs/core_catalog/bindings/image.lm2#L9670):**
 
   ```lm2
-  image\gpu\sdl\glIsStateNV(input_state)
+  image.gpu\sdl\glIsStateNV(input_state)
   ```
 
   Источник: [SDL_opengl_glext.h:10038](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10038) · [LMX adapter: image.lm2:9665](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-9665) · [gl.xml:17065](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L17065)
@@ -93,12 +93,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glStateCaptureNV`](../../docs/core_catalog/bindings/image.lm2#L30663)
+- [`image.gpu\glStateCaptureNV`](../../docs/core_catalog/bindings/image.lm2#L30663)
 
   **Форма вызова [`glStateCaptureNV`](../../docs/core_catalog/bindings/image.lm2#L30663):**
 
   ```lm2
-  image\gpu\sdl\glStateCaptureNV(input_state input_mode)
+  image.gpu\sdl\glStateCaptureNV(input_state input_mode)
   ```
 
   Источник: [SDL_opengl_glext.h:10039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10039) · [LMX adapter: image.lm2:30656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-30656) · [gl.xml:23599](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23599)
@@ -109,14 +109,14 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\scb_destroy_cmdbuf`](../../docs/core_catalog/bindings/image.lm2#L56930)
+- [`image.gpu\scb_destroy_cmdbuf`](../../docs/core_catalog/bindings/image.lm2#L56930)
 
   уничтожить object cmdbuf
 
   **Форма вызова [`scb_destroy_cmdbuf`](../../docs/core_catalog/bindings/image.lm2#L56930):**
 
   ```lm2
-  image\gpu\sokol\scb_destroy_cmdbuf(input_cb)
+  image.gpu\sokol\scb_destroy_cmdbuf(input_cb)
   ```
 
   **Реализация в заголовке:** [sokol_cmdbuf.h:1284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-1284) · [LMX adapter: image.lm2:56925](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56925)
@@ -129,14 +129,14 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\scb_make_cmdbuf`](../../docs/core_catalog/bindings/image.lm2#L56480)
+- [`image.gpu\scb_make_cmdbuf`](../../docs/core_catalog/bindings/image.lm2#L56480)
 
   создать object cmdbuf
 
   **Форма вызова [`scb_make_cmdbuf`](../../docs/core_catalog/bindings/image.lm2#L56480):**
 
   ```lm2
-  image\gpu\sokol\scb_make_cmdbuf(input_desc)
+  image.gpu\sokol\scb_make_cmdbuf(input_desc)
   ```
 
   **Реализация в заголовке:** [sokol_cmdbuf.h:1270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-1270) · [LMX adapter: image.lm2:56474](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56474)
@@ -149,12 +149,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_commit`](../../docs/core_catalog/bindings/image.lm2#L56272)
+- [`image.gpu\sg_commit`](../../docs/core_catalog/bindings/image.lm2#L56272)
 
   **Форма вызова [`sg_commit`](../../docs/core_catalog/bindings/image.lm2#L56272):**
 
   ```lm2
-  image\gpu\sokol\sg_commit()
+  image.gpu\sokol\sg_commit()
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:29857](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29857) · [LMX adapter: image.lm2:56186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
@@ -167,14 +167,14 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_mtl_command_queue`](../../docs/core_catalog/bindings/image.lm2#L55675)
+- [`image.gpu\sg_mtl_command_queue`](../../docs/core_catalog/bindings/image.lm2#L55675)
 
   Металл: вернуть __bridge, преобразованный MTLCommandQueue
 
   **Форма вызова [`sg_mtl_command_queue`](../../docs/core_catalog/bindings/image.lm2#L55675):**
 
   ```lm2
-  image\gpu\sokol\sg_mtl_command_queue()
+  image.gpu\sokol\sg_mtl_command_queue()
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30696) · [LMX adapter: image.lm2:55597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
@@ -187,14 +187,14 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_mtl_compute_command_encoder`](../../docs/core_catalog/bindings/image.lm2#L55681)
+- [`image.gpu\sg_mtl_compute_command_encoder`](../../docs/core_catalog/bindings/image.lm2#L55681)
 
   Metal: возвращает MTLComputeCommandEncoder, преобразованный в __bridge, при выполнении внутри прохода вычислений (в противном случае — ноль).
 
   **Форма вызова [`sg_mtl_compute_command_encoder`](../../docs/core_catalog/bindings/image.lm2#L55681):**
 
   ```lm2
-  image\gpu\sokol\sg_mtl_compute_command_encoder()
+  image.gpu\sokol\sg_mtl_compute_command_encoder()
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30684) · [LMX adapter: image.lm2:55597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
@@ -207,12 +207,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_reset_state_cache`](../../docs/core_catalog/bindings/image.lm2#L56298)
+- [`image.gpu\sg_reset_state_cache`](../../docs/core_catalog/bindings/image.lm2#L56298)
 
   **Форма вызова [`sg_reset_state_cache`](../../docs/core_catalog/bindings/image.lm2#L56298):**
 
   ```lm2
-  image\gpu\sokol\sg_reset_state_cache()
+  image.gpu\sokol\sg_reset_state_cache()
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:29868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29868) · [LMX adapter: image.lm2:56186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
@@ -225,14 +225,14 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_wgpu_command_encoder`](../../docs/core_catalog/bindings/image.lm2#L55699)
+- [`image.gpu\sg_wgpu_command_encoder`](../../docs/core_catalog/bindings/image.lm2#L55699)
 
   WebGPU: вернуть WGPUCommandEncoder этого frame
 
   **Форма вызова [`sg_wgpu_command_encoder`](../../docs/core_catalog/bindings/image.lm2#L55699):**
 
   ```lm2
-  image\gpu\sokol\sg_wgpu_command_encoder()
+  image.gpu\sokol\sg_wgpu_command_encoder()
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30826) · [LMX adapter: image.lm2:55597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
@@ -245,12 +245,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sgl_end`](../../docs/core_catalog/bindings/image.lm2#L56361)
+- [`image.gpu\sgl_end`](../../docs/core_catalog/bindings/image.lm2#L56361)
 
   **Форма вызова [`sgl_end`](../../docs/core_catalog/bindings/image.lm2#L56361):**
 
   ```lm2
-  image\gpu\sokol\sgl_end()
+  image.gpu\sokol\sgl_end()
   ```
 
   **Реализация в заголовке:** [sokol_gl.h:4046](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4046) · [LMX adapter: image.lm2:56186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
@@ -263,12 +263,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sgl_num_commands`](../../docs/core_catalog/bindings/image.lm2#L55821)
+- [`image.gpu\sgl_num_commands`](../../docs/core_catalog/bindings/image.lm2#L55821)
 
   **Форма вызова [`sgl_num_commands`](../../docs/core_catalog/bindings/image.lm2#L55821):**
 
   ```lm2
-  image\gpu\sokol\sgl_num_commands()
+  image.gpu\sokol\sgl_num_commands()
   ```
 
   **Реализация в заголовке:** [sokol_gl.h:3786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-3786) · [LMX adapter: image.lm2:55762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762)
@@ -281,7 +281,7 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\AcquireGPUCommandBuffer`](../../docs/core_catalog/bindings/image.lm2#L46495)
+- [`image.gpu\AcquireGPUCommandBuffer`](../../docs/core_catalog/bindings/image.lm2#L46495)
 
   Получите командный buffer.
 
@@ -290,7 +290,7 @@ Pipeline объединяет настройки прохода, а команд
   **Форма вызова [`SDL_AcquireGPUCommandBuffer`](../../docs/core_catalog/bindings/image.lm2#L46495):**
 
   ```lm2
-  image\gpu\sdl\AcquireGPUCommandBuffer(input_device)
+  image.gpu\sdl\AcquireGPUCommandBuffer(input_device)
   ```
 
   <details>
@@ -320,7 +320,7 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\CancelGPUCommandBuffer`](../../docs/core_catalog/bindings/image.lm2#L46379)
+- [`image.gpu\CancelGPUCommandBuffer`](../../docs/core_catalog/bindings/image.lm2#L46379)
 
   Отменяет command buffer.
 
@@ -329,7 +329,7 @@ Pipeline объединяет настройки прохода, а команд
   **Форма вызова [`SDL_CancelGPUCommandBuffer`](../../docs/core_catalog/bindings/image.lm2#L46379):**
 
   ```lm2
-  image\gpu\sdl\CancelGPUCommandBuffer(input_command_buffer)
+  image.gpu\sdl\CancelGPUCommandBuffer(input_command_buffer)
   ```
 
   <a id="worked-capi_3164a13a9eee4575"></a>
@@ -339,7 +339,7 @@ Pipeline объединяет настройки прохода, а команд
 
   ```lm2
   matches :int 0
-  flag :native_bool image\gpu\sdl\CancelGPUCommandBuffer(command_buffer)
+  flag :native_bool image.gpu\sdl\CancelGPUCommandBuffer(command_buffer)
   if: flag
       matches += 1
   ```
@@ -375,7 +375,7 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\SubmitGPUCommandBuffer`](../../docs/core_catalog/bindings/image.lm2#L46386)
+- [`image.gpu\SubmitGPUCommandBuffer`](../../docs/core_catalog/bindings/image.lm2#L46386)
 
   Отправляет command buffer, чтобы его команды могли быть обработаны на GPU.
 
@@ -384,7 +384,7 @@ Pipeline объединяет настройки прохода, а команд
   **Форма вызова [`SDL_SubmitGPUCommandBuffer`](../../docs/core_catalog/bindings/image.lm2#L46386):**
 
   ```lm2
-  image\gpu\sdl\SubmitGPUCommandBuffer(input_command_buffer)
+  image.gpu\sdl\SubmitGPUCommandBuffer(input_command_buffer)
   ```
 
   <details>
@@ -424,12 +424,12 @@ Pipeline объединяет настройки прохода, а команд
 | --- | --- |
 | `cb`, `bindings` | Командный буфер и описание подключаемых vertex/index-буферов, изображений и sampler. |
 
-- [`image\gpu\glGetGraphicsResetStatus`](../../docs/core_catalog/bindings/image.lm2#L45952)
+- [`image.gpu\glGetGraphicsResetStatus`](../../docs/core_catalog/bindings/image.lm2#L45952)
 
   **Форма вызова [`glGetGraphicsResetStatus`](../../docs/core_catalog/bindings/image.lm2#L45952):**
 
   ```lm2
-  image\gpu\sdl\glGetGraphicsResetStatus()
+  image.gpu\sdl\glGetGraphicsResetStatus()
   ```
 
   Источник: [SDL_opengl_glext.h:3118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-3118) · [LMX adapter: image.lm2:45947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-45947)
@@ -440,12 +440,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetGraphicsResetStatusARB`](../../docs/core_catalog/bindings/image.lm2#L45957)
+- [`image.gpu\glGetGraphicsResetStatusARB`](../../docs/core_catalog/bindings/image.lm2#L45957)
 
   **Форма вызова [`glGetGraphicsResetStatusARB`](../../docs/core_catalog/bindings/image.lm2#L45957):**
 
   ```lm2
-  image\gpu\sdl\glGetGraphicsResetStatusARB()
+  image.gpu\sdl\glGetGraphicsResetStatusARB()
   ```
 
   Источник: [SDL_opengl_glext.h:4259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4259) · [LMX adapter: image.lm2:45947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-45947)
@@ -456,12 +456,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetGraphicsResetStatusEXT`](../../docs/core_catalog/bindings/image.lm2#L46254)
+- [`image.gpu\glGetGraphicsResetStatusEXT`](../../docs/core_catalog/bindings/image.lm2#L46254)
 
   **Форма вызова [`glGetGraphicsResetStatusEXT`](../../docs/core_catalog/bindings/image.lm2#L46254):**
 
   ```lm2
-  image\gpu\sdl\glGetGraphicsResetStatusEXT()
+  image.gpu\sdl\glGetGraphicsResetStatusEXT()
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:1776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-1776) · [LMX adapter: image.lm2:46249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-46249)
@@ -472,12 +472,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetGraphicsResetStatusKHR`](../../docs/core_catalog/bindings/image.lm2#L46259)
+- [`image.gpu\glGetGraphicsResetStatusKHR`](../../docs/core_catalog/bindings/image.lm2#L46259)
 
   **Форма вызова [`glGetGraphicsResetStatusKHR`](../../docs/core_catalog/bindings/image.lm2#L46259):**
 
   ```lm2
-  image\gpu\sdl\glGetGraphicsResetStatusKHR()
+  image.gpu\sdl\glGetGraphicsResetStatusKHR()
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-173) · [LMX adapter: image.lm2:46249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-46249)
@@ -488,14 +488,14 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\scb_apply_bindings`](../../docs/core_catalog/bindings/image.lm2#L55247)
+- [`image.gpu\scb_apply_bindings`](../../docs/core_catalog/bindings/image.lm2#L55247)
 
   записать команду применения привязок
 
   **Форма вызова [`scb_apply_bindings`](../../docs/core_catalog/bindings/image.lm2#L55247):**
 
   ```lm2
-  image\gpu\sokol\scb_apply_bindings(input_cb input_bindings)
+  image.gpu\sokol\scb_apply_bindings(input_cb input_bindings)
   ```
 
   **Реализация в заголовке:** [sokol_cmdbuf.h:1373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-1373) · [LMX adapter: image.lm2:55240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55240)
@@ -508,14 +508,14 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\scb_reset`](../../docs/core_catalog/bindings/image.lm2#L56936)
+- [`image.gpu\scb_reset`](../../docs/core_catalog/bindings/image.lm2#L56936)
 
   сбросить записанный command buffer, отбросив его содержимое
 
   **Форма вызова [`scb_reset`](../../docs/core_catalog/bindings/image.lm2#L56936):**
 
   ```lm2
-  image\gpu\sokol\scb_reset(input_cb)
+  image.gpu\sokol\scb_reset(input_cb)
   ```
 
   <a id="worked-capi_f70805c15cb5d53d"></a>
@@ -525,7 +525,7 @@ Pipeline объединяет настройки прохода, а команд
 
   ```lm2
   if: settingsChanged
-      image\gpu\sokol\scb_reset(cb)
+      image.gpu\sokol\scb_reset(cb)
       settingsChanged := 0
   ```
 
@@ -541,12 +541,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_apply_bindings`](../../docs/core_catalog/bindings/image.lm2#L56564)
+- [`image.gpu\sg_apply_bindings`](../../docs/core_catalog/bindings/image.lm2#L56564)
 
   **Форма вызова [`sg_apply_bindings`](../../docs/core_catalog/bindings/image.lm2#L56564):**
 
   ```lm2
-  image\gpu\sokol\sg_apply_bindings(input_bindings)
+  image.gpu\sokol\sg_apply_bindings(input_bindings)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:29628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29628) · [LMX adapter: image.lm2:56560](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56560)
@@ -572,12 +572,12 @@ Pipeline объединяет настройки прохода, а команд
 | `counterOffset`, `counterDataSize`, `counterTypeEnum`, `counterDataTypeEnum`, `rawCounterMaxValue` | Выходное описание счётчика: положение/размер в записи, вид, тип данных и максимальное исходное значение. |
 | `reset` | Разрешение обнулить накопленные данные после чтения. |
 
-- [`image\gpu\glGetBooleanIndexedvEXT`](../../docs/core_catalog/bindings/image.lm2#L23872)
+- [`image.gpu\glGetBooleanIndexedvEXT`](../../docs/core_catalog/bindings/image.lm2#L23872)
 
   **Форма вызова [`glGetBooleanIndexedvEXT`](../../docs/core_catalog/bindings/image.lm2#L23872):**
 
   ```lm2
-  image\gpu\sdl\glGetBooleanIndexedvEXT(input_target input_index input_data)
+  image.gpu\sdl\glGetBooleanIndexedvEXT(input_target input_index input_data)
   ```
 
   Источник: [SDL_opengl_glext.h:7438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7438) · [LMX adapter: image.lm2:23862](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-23862) · [glGet.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGet.xml)
@@ -588,12 +588,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetBooleani_v`](../../docs/core_catalog/bindings/image.lm2#L23880)
+- [`image.gpu\glGetBooleani_v`](../../docs/core_catalog/bindings/image.lm2#L23880)
 
   **Форма вызова [`glGetBooleani_v`](../../docs/core_catalog/bindings/image.lm2#L23880):**
 
   ```lm2
-  image\gpu\sdl\glGetBooleani_v(input_target input_index input_data)
+  image.gpu\sdl\glGetBooleani_v(input_target input_index input_data)
   ```
 
   Источник: [SDL_opengl_glext.h:1503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1503) · [LMX adapter: image.lm2:23862](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-23862) · [glGet.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGet.xml)
@@ -604,12 +604,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetBooleanv`](../../docs/core_catalog/bindings/image.lm2#L24604)
+- [`image.gpu\glGetBooleanv`](../../docs/core_catalog/bindings/image.lm2#L24604)
 
   **Форма вызова [`glGetBooleanv`](../../docs/core_catalog/bindings/image.lm2#L24604):**
 
   ```lm2
-  image\gpu\sdl\glGetBooleanv(input_pname input_params)
+  image.gpu\sdl\glGetBooleanv(input_pname input_params)
   ```
 
   Источник: [SDL_opengl.h:847](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-847) · [LMX adapter: image.lm2:24596](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-24596) · [glGet.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGet.xml)
@@ -620,12 +620,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetDoubleIndexedvEXT`](../../docs/core_catalog/bindings/image.lm2#L23909)
+- [`image.gpu\glGetDoubleIndexedvEXT`](../../docs/core_catalog/bindings/image.lm2#L23909)
 
   **Форма вызова [`glGetDoubleIndexedvEXT`](../../docs/core_catalog/bindings/image.lm2#L23909):**
 
   ```lm2
-  image\gpu\sdl\glGetDoubleIndexedvEXT(input_target input_index input_data)
+  image.gpu\sdl\glGetDoubleIndexedvEXT(input_target input_index input_data)
   ```
 
   Источник: [SDL_opengl_glext.h:7432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7432) · [LMX adapter: image.lm2:23899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-23899) · [glGet.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGet.xml)
@@ -636,12 +636,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetDoublei_v`](../../docs/core_catalog/bindings/image.lm2#L23917)
+- [`image.gpu\glGetDoublei_v`](../../docs/core_catalog/bindings/image.lm2#L23917)
 
   **Форма вызова [`glGetDoublei_v`](../../docs/core_catalog/bindings/image.lm2#L23917):**
 
   ```lm2
-  image\gpu\sdl\glGetDoublei_v(input_target input_index input_data)
+  image.gpu\sdl\glGetDoublei_v(input_target input_index input_data)
   ```
 
   Источник: [SDL_opengl_glext.h:2317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2317) · [LMX adapter: image.lm2:23899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-23899) · [glGet.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGet.xml)
@@ -652,12 +652,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetDoublei_vEXT`](../../docs/core_catalog/bindings/image.lm2#L23895)
+- [`image.gpu\glGetDoublei_vEXT`](../../docs/core_catalog/bindings/image.lm2#L23895)
 
   **Форма вызова [`glGetDoublei_vEXT`](../../docs/core_catalog/bindings/image.lm2#L23895):**
 
   ```lm2
-  image\gpu\sdl\glGetDoublei_vEXT(input_pname input_index input_params)
+  image.gpu\sdl\glGetDoublei_vEXT(input_pname input_index input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:7519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7519) · [LMX adapter: image.lm2:23885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-23885) · [glGet.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGet.xml)
@@ -668,12 +668,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetDoublev`](../../docs/core_catalog/bindings/image.lm2#L24642)
+- [`image.gpu\glGetDoublev`](../../docs/core_catalog/bindings/image.lm2#L24642)
 
   **Форма вызова [`glGetDoublev`](../../docs/core_catalog/bindings/image.lm2#L24642):**
 
   ```lm2
-  image\gpu\sdl\glGetDoublev(input_pname input_params)
+  image.gpu\sdl\glGetDoublev(input_pname input_params)
   ```
 
   Источник: [SDL_opengl.h:849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-849) · [LMX adapter: image.lm2:24634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-24634) · [glGet.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGet.xml)
@@ -684,12 +684,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetFixedvOES`](../../docs/core_catalog/bindings/image.lm2#L24665)
+- [`image.gpu\glGetFixedvOES`](../../docs/core_catalog/bindings/image.lm2#L24665)
 
   **Форма вызова [`glGetFixedvOES`](../../docs/core_catalog/bindings/image.lm2#L24665):**
 
   ```lm2
-  image\gpu\sdl\glGetFixedvOES(input_pname input_params)
+  image.gpu\sdl\glGetFixedvOES(input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:5535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5535) · [LMX adapter: image.lm2:24658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-24658) · [gl.xml:13650](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L13650)
@@ -700,12 +700,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetFloatIndexedvEXT`](../../docs/core_catalog/bindings/image.lm2#L23986)
+- [`image.gpu\glGetFloatIndexedvEXT`](../../docs/core_catalog/bindings/image.lm2#L23986)
 
   **Форма вызова [`glGetFloatIndexedvEXT`](../../docs/core_catalog/bindings/image.lm2#L23986):**
 
   ```lm2
-  image\gpu\sdl\glGetFloatIndexedvEXT(input_target input_index input_data)
+  image.gpu\sdl\glGetFloatIndexedvEXT(input_target input_index input_data)
   ```
 
   Источник: [SDL_opengl_glext.h:7431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7431) · [LMX adapter: image.lm2:23976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-23976) · [glGet.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGet.xml)
@@ -716,12 +716,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetFloati_v`](../../docs/core_catalog/bindings/image.lm2#L23994)
+- [`image.gpu\glGetFloati_v`](../../docs/core_catalog/bindings/image.lm2#L23994)
 
   **Форма вызова [`glGetFloati_v`](../../docs/core_catalog/bindings/image.lm2#L23994):**
 
   ```lm2
-  image\gpu\sdl\glGetFloati_v(input_target input_index input_data)
+  image.gpu\sdl\glGetFloati_v(input_target input_index input_data)
   ```
 
   Источник: [SDL_opengl_glext.h:2316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2316) · [LMX adapter: image.lm2:23976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-23976) · [glGet.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGet.xml)
@@ -732,12 +732,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetFloati_vEXT`](../../docs/core_catalog/bindings/image.lm2#L23952)
+- [`image.gpu\glGetFloati_vEXT`](../../docs/core_catalog/bindings/image.lm2#L23952)
 
   **Форма вызова [`glGetFloati_vEXT`](../../docs/core_catalog/bindings/image.lm2#L23952):**
 
   ```lm2
-  image\gpu\sdl\glGetFloati_vEXT(input_pname input_index input_params)
+  image.gpu\sdl\glGetFloati_vEXT(input_pname input_index input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:7518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7518) · [LMX adapter: image.lm2:23942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-23942) · [glGet.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGet.xml)
@@ -748,12 +748,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetFloati_vNV`](../../docs/core_catalog/bindings/image.lm2#L24008)
+- [`image.gpu\glGetFloati_vNV`](../../docs/core_catalog/bindings/image.lm2#L24008)
 
   **Форма вызова [`glGetFloati_vNV`](../../docs/core_catalog/bindings/image.lm2#L24008):**
 
   ```lm2
-  image\gpu\sdl\glGetFloati_vNV(input_target input_index input_data)
+  image.gpu\sdl\glGetFloati_vNV(input_target input_index input_data)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:3744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-3744) · [LMX adapter: image.lm2:23998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-23998) · [glGet.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGet.xml)
@@ -764,12 +764,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetFloati_vOES`](../../docs/core_catalog/bindings/image.lm2#L24016)
+- [`image.gpu\glGetFloati_vOES`](../../docs/core_catalog/bindings/image.lm2#L24016)
 
   **Форма вызова [`glGetFloati_vOES`](../../docs/core_catalog/bindings/image.lm2#L24016):**
 
   ```lm2
-  image\gpu\sdl\glGetFloati_vOES(input_target input_index input_data)
+  image.gpu\sdl\glGetFloati_vOES(input_target input_index input_data)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-784) · [LMX adapter: image.lm2:23998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-23998) · [glGet.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGet.xml)
@@ -780,12 +780,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetFloatv`](../../docs/core_catalog/bindings/image.lm2#L24730)
+- [`image.gpu\glGetFloatv`](../../docs/core_catalog/bindings/image.lm2#L24730)
 
   **Форма вызова [`glGetFloatv`](../../docs/core_catalog/bindings/image.lm2#L24730):**
 
   ```lm2
-  image\gpu\sdl\glGetFloatv(input_pname input_params)
+  image.gpu\sdl\glGetFloatv(input_pname input_params)
   ```
 
   Источник: [SDL_opengl.h:851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-851) · [LMX adapter: image.lm2:24722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-24722) · [glGet.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGet.xml)
@@ -796,12 +796,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetFragDataIndex`](../../docs/core_catalog/bindings/image.lm2#L42065)
+- [`image.gpu\glGetFragDataIndex`](../../docs/core_catalog/bindings/image.lm2#L42065)
 
   **Форма вызова [`glGetFragDataIndex`](../../docs/core_catalog/bindings/image.lm2#L42065):**
 
   ```lm2
-  image\gpu\sdl\glGetFragDataIndex(input_program input_name)
+  image.gpu\sdl\glGetFragDataIndex(input_program input_name)
   ```
 
   Источник: [SDL_opengl_glext.h:1869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1869) · [LMX adapter: image.lm2:42051](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42051) · [gl.xml:13699](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L13699)
@@ -812,12 +812,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetFragDataIndexEXT`](../../docs/core_catalog/bindings/image.lm2#L42112)
+- [`image.gpu\glGetFragDataIndexEXT`](../../docs/core_catalog/bindings/image.lm2#L42112)
 
   **Форма вызова [`glGetFragDataIndexEXT`](../../docs/core_catalog/bindings/image.lm2#L42112):**
 
   ```lm2
-  image\gpu\sdl\glGetFragDataIndexEXT(input_program input_name)
+  image.gpu\sdl\glGetFragDataIndexEXT(input_program input_name)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:1137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-1137) · [LMX adapter: image.lm2:42105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42105) · [gl.xml:13704](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L13704)
@@ -828,12 +828,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetHandleARB`](../../docs/core_catalog/bindings/image.lm2#L5938)
+- [`image.gpu\glGetHandleARB`](../../docs/core_catalog/bindings/image.lm2#L5938)
 
   **Форма вызова [`glGetHandleARB`](../../docs/core_catalog/bindings/image.lm2#L5938):**
 
   ```lm2
-  image\gpu\sdl\glGetHandleARB(input_pname)
+  image.gpu\sdl\glGetHandleARB(input_pname)
   ```
 
   <a id="worked-capi_cfa098b432ccc1ea"></a>
@@ -843,10 +843,10 @@ Pipeline объединяет настройки прохода, а команд
 
   ```lm2
   ReadGlGetHandleARB:
-      pname :image\gpu\sdl\GLenum
-      return: image\gpu\sdl\GLAPI_GLhandleARB_APIENTRY
+      pname :image.gpu\sdl\GLenum
+      return: image.gpu\sdl\GLAPI_GLhandleARB_APIENTRY
       run:
-          return: image\gpu\sdl\glGetHandleARB(pname)
+          return: image.gpu\sdl\glGetHandleARB(pname)
   ```
 
   При вызове `run` получим значение типа `GLAPI_GLhandleARB_APIENTRY`. Его можно передать следующему методу с таким же типом входа.
@@ -859,12 +859,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetInfoLogARB`](../../docs/core_catalog/bindings/image.lm2#L26166)
+- [`image.gpu\glGetInfoLogARB`](../../docs/core_catalog/bindings/image.lm2#L26166)
 
   **Форма вызова [`glGetInfoLogARB`](../../docs/core_catalog/bindings/image.lm2#L26166):**
 
   ```lm2
-  image\gpu\sdl\glGetInfoLogARB(input_obj input_maxLength input_length input_infoLog)
+  image.gpu\sdl\glGetInfoLogARB(input_obj input_maxLength input_length input_infoLog)
   ```
 
   Источник: [SDL_opengl_glext.h:4482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4482) · [LMX adapter: image.lm2:26155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-26155) · [gl.xml:13900](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L13900)
@@ -875,12 +875,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetInteger64i_v`](../../docs/core_catalog/bindings/image.lm2#L24107)
+- [`image.gpu\glGetInteger64i_v`](../../docs/core_catalog/bindings/image.lm2#L24107)
 
   **Форма вызова [`glGetInteger64i_v`](../../docs/core_catalog/bindings/image.lm2#L24107):**
 
   ```lm2
-  image\gpu\sdl\glGetInteger64i_v(input_target input_index input_data)
+  image.gpu\sdl\glGetInteger64i_v(input_target input_index input_data)
   ```
 
   Источник: [SDL_opengl_glext.h:1781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1781) · [LMX adapter: image.lm2:24097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-24097) · [glGet.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGet.xml)
@@ -891,12 +891,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetInteger64v`](../../docs/core_catalog/bindings/image.lm2#L24795)
+- [`image.gpu\glGetInteger64v`](../../docs/core_catalog/bindings/image.lm2#L24795)
 
   **Форма вызова [`glGetInteger64v`](../../docs/core_catalog/bindings/image.lm2#L24795):**
 
   ```lm2
-  image\gpu\sdl\glGetInteger64v(input_pname input_data)
+  image.gpu\sdl\glGetInteger64v(input_pname input_data)
   ```
 
   Источник: [SDL_opengl_glext.h:1779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1779) · [LMX adapter: image.lm2:24787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-24787) · [glGet.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGet.xml)
@@ -907,12 +907,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetInteger64vAPPLE`](../../docs/core_catalog/bindings/image.lm2#L24819)
+- [`image.gpu\glGetInteger64vAPPLE`](../../docs/core_catalog/bindings/image.lm2#L24819)
 
   **Форма вызова [`glGetInteger64vAPPLE`](../../docs/core_catalog/bindings/image.lm2#L24819):**
 
   ```lm2
-  image\gpu\sdl\glGetInteger64vAPPLE(input_pname input_params)
+  image.gpu\sdl\glGetInteger64vAPPLE(input_pname input_params)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:1017](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-1017) · [LMX adapter: image.lm2:24811](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-24811) · [glGet.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGet.xml)
@@ -923,12 +923,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetInteger64vEXT`](../../docs/core_catalog/bindings/image.lm2#L24807)
+- [`image.gpu\glGetInteger64vEXT`](../../docs/core_catalog/bindings/image.lm2#L24807)
 
   **Форма вызова [`glGetInteger64vEXT`](../../docs/core_catalog/bindings/image.lm2#L24807):**
 
   ```lm2
-  image\gpu\sdl\glGetInteger64vEXT(input_pname input_data)
+  image.gpu\sdl\glGetInteger64vEXT(input_pname input_data)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:1307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-1307) · [LMX adapter: image.lm2:24799](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-24799) · [glGet.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGet.xml)
@@ -939,12 +939,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetIntegerIndexedvEXT`](../../docs/core_catalog/bindings/image.lm2#L24051)
+- [`image.gpu\glGetIntegerIndexedvEXT`](../../docs/core_catalog/bindings/image.lm2#L24051)
 
   **Форма вызова [`glGetIntegerIndexedvEXT`](../../docs/core_catalog/bindings/image.lm2#L24051):**
 
   ```lm2
-  image\gpu\sdl\glGetIntegerIndexedvEXT(input_target input_index input_data)
+  image.gpu\sdl\glGetIntegerIndexedvEXT(input_target input_index input_data)
   ```
 
   Источник: [SDL_opengl_glext.h:7437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7437) · [LMX adapter: image.lm2:24041](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-24041) · [glGet.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGet.xml)
@@ -955,12 +955,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetIntegeri_v`](../../docs/core_catalog/bindings/image.lm2#L24059)
+- [`image.gpu\glGetIntegeri_v`](../../docs/core_catalog/bindings/image.lm2#L24059)
 
   **Форма вызова [`glGetIntegeri_v`](../../docs/core_catalog/bindings/image.lm2#L24059):**
 
   ```lm2
-  image\gpu\sdl\glGetIntegeri_v(input_target input_index input_data)
+  image.gpu\sdl\glGetIntegeri_v(input_target input_index input_data)
   ```
 
   Источник: [SDL_opengl_glext.h:1504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1504) · [LMX adapter: image.lm2:24041](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-24041) · [glGet.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGet.xml)
@@ -971,12 +971,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetIntegeri_vEXT`](../../docs/core_catalog/bindings/image.lm2#L24072)
+- [`image.gpu\glGetIntegeri_vEXT`](../../docs/core_catalog/bindings/image.lm2#L24072)
 
   **Форма вызова [`glGetIntegeri_vEXT`](../../docs/core_catalog/bindings/image.lm2#L24072):**
 
   ```lm2
-  image\gpu\sdl\glGetIntegeri_vEXT(input_target input_index input_data)
+  image.gpu\sdl\glGetIntegeri_vEXT(input_target input_index input_data)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:1672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-1672) · [LMX adapter: image.lm2:24063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-24063) · [gl.xml:13948](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L13948)
@@ -987,12 +987,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetIntegerui64i_vNV`](../../docs/core_catalog/bindings/image.lm2#L24182)
+- [`image.gpu\glGetIntegerui64i_vNV`](../../docs/core_catalog/bindings/image.lm2#L24182)
 
   **Форма вызова [`glGetIntegerui64i_vNV`](../../docs/core_catalog/bindings/image.lm2#L24182):**
 
   ```lm2
-  image\gpu\sdl\glGetIntegerui64i_vNV(input_value input_index input_result)
+  image.gpu\sdl\glGetIntegerui64i_vNV(input_value input_index input_result)
   ```
 
   Источник: [SDL_opengl_glext.h:11928](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-11928) · [LMX adapter: image.lm2:24173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-24173) · [gl.xml:13954](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L13954)
@@ -1003,12 +1003,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetIntegerui64vNV`](../../docs/core_catalog/bindings/image.lm2#L24857)
+- [`image.gpu\glGetIntegerui64vNV`](../../docs/core_catalog/bindings/image.lm2#L24857)
 
   **Форма вызова [`glGetIntegerui64vNV`](../../docs/core_catalog/bindings/image.lm2#L24857):**
 
   ```lm2
-  image\gpu\sdl\glGetIntegerui64vNV(input_value input_result)
+  image.gpu\sdl\glGetIntegerui64vNV(input_value input_result)
   ```
 
   Источник: [SDL_opengl_glext.h:11400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-11400) · [LMX adapter: image.lm2:24850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-24850) · [gl.xml:13960](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L13960)
@@ -1019,12 +1019,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetIntegerv`](../../docs/core_catalog/bindings/image.lm2#L24782)
+- [`image.gpu\glGetIntegerv`](../../docs/core_catalog/bindings/image.lm2#L24782)
 
   **Форма вызова [`glGetIntegerv`](../../docs/core_catalog/bindings/image.lm2#L24782):**
 
   ```lm2
-  image\gpu\sdl\glGetIntegerv(input_pname input_params)
+  image.gpu\sdl\glGetIntegerv(input_pname input_params)
   ```
 
   Источник: [SDL_opengl.h:853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-853) · [LMX adapter: image.lm2:24774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-24774) · [glGet.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGet.xml)
@@ -1035,12 +1035,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetInternalformati64v`](../../docs/core_catalog/bindings/image.lm2#L13078)
+- [`image.gpu\glGetInternalformati64v`](../../docs/core_catalog/bindings/image.lm2#L13078)
 
   **Форма вызова [`glGetInternalformati64v`](../../docs/core_catalog/bindings/image.lm2#L13078):**
 
   ```lm2
-  image\gpu\sdl\glGetInternalformati64v(input_target input_internalformat input_pname input_count input_params)
+  image.gpu\sdl\glGetInternalformati64v(input_target input_internalformat input_pname input_count input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:2776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2776) · [LMX adapter: image.lm2:13063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-13063) · [glGetInternalformat.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetInternalformat.xml)
@@ -1051,12 +1051,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetInternalformativ`](../../docs/core_catalog/bindings/image.lm2#L13058)
+- [`image.gpu\glGetInternalformativ`](../../docs/core_catalog/bindings/image.lm2#L13058)
 
   **Форма вызова [`glGetInternalformativ`](../../docs/core_catalog/bindings/image.lm2#L13058):**
 
   ```lm2
-  image\gpu\sdl\glGetInternalformativ(input_target input_internalformat input_pname input_count input_params)
+  image.gpu\sdl\glGetInternalformativ(input_target input_internalformat input_pname input_count input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:2451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2451) · [LMX adapter: image.lm2:13043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-13043) · [glGetInternalformat.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetInternalformat.xml)
@@ -1067,12 +1067,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetMapParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L16177)
+- [`image.gpu\glGetMapParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L16177)
 
   **Форма вызова [`glGetMapParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L16177):**
 
   ```lm2
-  image\gpu\sdl\glGetMapParameterfvNV(input_target input_pname input_params)
+  image.gpu\sdl\glGetMapParameterfvNV(input_target input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:10230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10230) · [LMX adapter: image.lm2:16129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-16129)
@@ -1083,12 +1083,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetMapParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L16480)
+- [`image.gpu\glGetMapParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L16480)
 
   **Форма вызова [`glGetMapParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L16480):**
 
   ```lm2
-  image\gpu\sdl\glGetMapParameterivNV(input_target input_pname input_params)
+  image.gpu\sdl\glGetMapParameterivNV(input_target input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:10229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10229) · [LMX adapter: image.lm2:16401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-16401)
@@ -1099,12 +1099,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetMapdv`](../../docs/core_catalog/bindings/image.lm2#L15939)
+- [`image.gpu\glGetMapdv`](../../docs/core_catalog/bindings/image.lm2#L15939)
 
   **Форма вызова [`glGetMapdv`](../../docs/core_catalog/bindings/image.lm2#L15939):**
 
   ```lm2
-  image\gpu\sdl\glGetMapdv(input_target input_query input_v)
+  image.gpu\sdl\glGetMapdv(input_target input_query input_v)
   ```
 
   Источник: [SDL_opengl.h:1420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1420) · [LMX adapter: image.lm2:15926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-15926) · [glGetMap.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glGetMap.xml)
@@ -1115,12 +1115,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetMapfv`](../../docs/core_catalog/bindings/image.lm2#L16281)
+- [`image.gpu\glGetMapfv`](../../docs/core_catalog/bindings/image.lm2#L16281)
 
   **Форма вызова [`glGetMapfv`](../../docs/core_catalog/bindings/image.lm2#L16281):**
 
   ```lm2
-  image\gpu\sdl\glGetMapfv(input_target input_query input_v)
+  image.gpu\sdl\glGetMapfv(input_target input_query input_v)
   ```
 
   Источник: [SDL_opengl.h:1421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1421) · [LMX adapter: image.lm2:16268](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-16268) · [glGetMap.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glGetMap.xml)
@@ -1131,12 +1131,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetMapiv`](../../docs/core_catalog/bindings/image.lm2#L16693)
+- [`image.gpu\glGetMapiv`](../../docs/core_catalog/bindings/image.lm2#L16693)
 
   **Форма вызова [`glGetMapiv`](../../docs/core_catalog/bindings/image.lm2#L16693):**
 
   ```lm2
-  image\gpu\sdl\glGetMapiv(input_target input_query input_v)
+  image.gpu\sdl\glGetMapiv(input_target input_query input_v)
   ```
 
   Источник: [SDL_opengl.h:1422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1422) · [LMX adapter: image.lm2:16680](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-16680) · [glGetMap.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glGetMap.xml)
@@ -1147,12 +1147,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetMapxvOES`](../../docs/core_catalog/bindings/image.lm2#L16009)
+- [`image.gpu\glGetMapxvOES`](../../docs/core_catalog/bindings/image.lm2#L16009)
 
   **Форма вызова [`glGetMapxvOES`](../../docs/core_catalog/bindings/image.lm2#L16009):**
 
   ```lm2
-  image\gpu\sdl\glGetMapxvOES(input_target input_query input_v)
+  image.gpu\sdl\glGetMapxvOES(input_target input_query input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:5577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5577) · [LMX adapter: image.lm2:16001](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-16001) · [gl.xml:14133](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14133)
@@ -1163,12 +1163,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetMinmax`](../../docs/core_catalog/bindings/image.lm2#L12311)
+- [`image.gpu\glGetMinmax`](../../docs/core_catalog/bindings/image.lm2#L12311)
 
   **Форма вызова [`glGetMinmax`](../../docs/core_catalog/bindings/image.lm2#L12311):**
 
   ```lm2
-  image\gpu\sdl\glGetMinmax(input_target input_reset input_format input_types input_values)
+  image.gpu\sdl\glGetMinmax(input_target input_reset input_format input_types input_values)
   ```
 
   Источник: [SDL_opengl.h:2429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-2429) · [LMX adapter: image.lm2:12292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-12292) · [glGetMinmax.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glGetMinmax.xml)
@@ -1179,12 +1179,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetMinmaxEXT`](../../docs/core_catalog/bindings/image.lm2#L12264)
+- [`image.gpu\glGetMinmaxEXT`](../../docs/core_catalog/bindings/image.lm2#L12264)
 
   **Форма вызова [`glGetMinmaxEXT`](../../docs/core_catalog/bindings/image.lm2#L12264):**
 
   ```lm2
-  image\gpu\sdl\glGetMinmaxEXT(input_target input_reset input_format input_type input_values)
+  image.gpu\sdl\glGetMinmaxEXT(input_target input_reset input_format input_type input_values)
   ```
 
   Источник: [SDL_opengl_glext.h:7972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7972) · [LMX adapter: image.lm2:12243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-12243) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1195,12 +1195,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetMinmaxParameterfv`](../../docs/core_catalog/bindings/image.lm2#L16234)
+- [`image.gpu\glGetMinmaxParameterfv`](../../docs/core_catalog/bindings/image.lm2#L16234)
 
   **Форма вызова [`glGetMinmaxParameterfv`](../../docs/core_catalog/bindings/image.lm2#L16234):**
 
   ```lm2
-  image\gpu\sdl\glGetMinmaxParameterfv(input_target input_pname input_params)
+  image.gpu\sdl\glGetMinmaxParameterfv(input_target input_pname input_params)
   ```
 
   Источник: [SDL_opengl.h:2433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-2433) · [LMX adapter: image.lm2:16195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-16195) · [glGetMinmaxParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glGetMinmaxParameter.xml)
@@ -1211,12 +1211,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetMinmaxParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L16184)
+- [`image.gpu\glGetMinmaxParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L16184)
 
   **Форма вызова [`glGetMinmaxParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L16184):**
 
   ```lm2
-  image\gpu\sdl\glGetMinmaxParameterfvEXT(input_target input_pname input_params)
+  image.gpu\sdl\glGetMinmaxParameterfvEXT(input_target input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:7973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7973) · [LMX adapter: image.lm2:16129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-16129)
@@ -1227,12 +1227,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetMinmaxParameteriv`](../../docs/core_catalog/bindings/image.lm2#L16616)
+- [`image.gpu\glGetMinmaxParameteriv`](../../docs/core_catalog/bindings/image.lm2#L16616)
 
   **Форма вызова [`glGetMinmaxParameteriv`](../../docs/core_catalog/bindings/image.lm2#L16616):**
 
   ```lm2
-  image\gpu\sdl\glGetMinmaxParameteriv(input_target input_pname input_params)
+  image.gpu\sdl\glGetMinmaxParameteriv(input_target input_pname input_params)
   ```
 
   Источник: [SDL_opengl.h:2436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-2436) · [LMX adapter: image.lm2:16577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-16577) · [glGetMinmaxParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glGetMinmaxParameter.xml)
@@ -1243,12 +1243,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetMinmaxParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L16487)
+- [`image.gpu\glGetMinmaxParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L16487)
 
   **Форма вызова [`glGetMinmaxParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L16487):**
 
   ```lm2
-  image\gpu\sdl\glGetMinmaxParameterivEXT(input_target input_pname input_params)
+  image.gpu\sdl\glGetMinmaxParameterivEXT(input_target input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:7974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7974) · [LMX adapter: image.lm2:16401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-16401)
@@ -1259,12 +1259,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetObjectParameterfvARB`](../../docs/core_catalog/bindings/image.lm2#L26108)
+- [`image.gpu\glGetObjectParameterfvARB`](../../docs/core_catalog/bindings/image.lm2#L26108)
 
   **Форма вызова [`glGetObjectParameterfvARB`](../../docs/core_catalog/bindings/image.lm2#L26108):**
 
   ```lm2
-  image\gpu\sdl\glGetObjectParameterfvARB(input_obj input_pname input_params)
+  image.gpu\sdl\glGetObjectParameterfvARB(input_obj input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:4480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4480) · [LMX adapter: image.lm2:26099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-26099) · [gl.xml:14529](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14529)
@@ -1275,12 +1275,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetObjectParameterivAPPLE`](../../docs/core_catalog/bindings/image.lm2#L22825)
+- [`image.gpu\glGetObjectParameterivAPPLE`](../../docs/core_catalog/bindings/image.lm2#L22825)
 
   **Форма вызова [`glGetObjectParameterivAPPLE`](../../docs/core_catalog/bindings/image.lm2#L22825):**
 
   ```lm2
-  image\gpu\sdl\glGetObjectParameterivAPPLE(input_objectType input_name input_pname input_params)
+  image.gpu\sdl\glGetObjectParameterivAPPLE(input_objectType input_name input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:6210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-6210) · [LMX adapter: image.lm2:22814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-22814) · [gl.xml:14535](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14535)
@@ -1291,12 +1291,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetObjectParameterivARB`](../../docs/core_catalog/bindings/image.lm2#L26122)
+- [`image.gpu\glGetObjectParameterivARB`](../../docs/core_catalog/bindings/image.lm2#L26122)
 
   **Форма вызова [`glGetObjectParameterivARB`](../../docs/core_catalog/bindings/image.lm2#L26122):**
 
   ```lm2
-  image\gpu\sdl\glGetObjectParameterivARB(input_obj input_pname input_params)
+  image.gpu\sdl\glGetObjectParameterivARB(input_obj input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:4481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4481) · [LMX adapter: image.lm2:26113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-26113) · [gl.xml:14542](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14542)
@@ -1307,12 +1307,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetPerfCounterInfoINTEL`](../../docs/core_catalog/bindings/image.lm2#L41722)
+- [`image.gpu\glGetPerfCounterInfoINTEL`](../../docs/core_catalog/bindings/image.lm2#L41722)
 
   **Форма вызова [`glGetPerfCounterInfoINTEL`](../../docs/core_catalog/bindings/image.lm2#L41722):**
 
   ```lm2
-  image\gpu\sdl\glGetPerfCounterInfoINTEL(input_queryId input_counterId input_counterNameLength input_counterName input_counterDescLength input_counterDesc input_counterOffset input_counterDataSize input_counterTypeEnum input_counterDataTypeEnum input_rawCounterMaxValue)
+  image.gpu\sdl\glGetPerfCounterInfoINTEL(input_queryId input_counterId input_counterNameLength input_counterName input_counterDescLength input_counterDesc input_counterOffset input_counterDataSize input_counterTypeEnum input_counterDataTypeEnum input_rawCounterMaxValue)
   ```
 
   Источник: [SDL_opengl_glext.h:9652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-9652) · [LMX adapter: image.lm2:41702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-41702) · [gl.xml:14662](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14662)
@@ -1323,12 +1323,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetStageIndexNV`](../../docs/core_catalog/bindings/image.lm2#L6055)
+- [`image.gpu\glGetStageIndexNV`](../../docs/core_catalog/bindings/image.lm2#L6055)
 
   **Форма вызова [`glGetStageIndexNV`](../../docs/core_catalog/bindings/image.lm2#L6055):**
 
   ```lm2
-  image\gpu\sdl\glGetStageIndexNV(input_shadertype)
+  image.gpu\sdl\glGetStageIndexNV(input_shadertype)
   ```
 
   Источник: [SDL_opengl_glext.h:10041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10041) · [LMX adapter: image.lm2:6050](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-6050) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1339,12 +1339,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetUnsignedBytei_vEXT`](../../docs/core_catalog/bindings/image.lm2#L24121)
+- [`image.gpu\glGetUnsignedBytei_vEXT`](../../docs/core_catalog/bindings/image.lm2#L24121)
 
   **Форма вызова [`glGetUnsignedBytei_vEXT`](../../docs/core_catalog/bindings/image.lm2#L24121):**
 
   ```lm2
-  image\gpu\sdl\glGetUnsignedBytei_vEXT(input_target input_index input_data)
+  image.gpu\sdl\glGetUnsignedBytei_vEXT(input_target input_index input_data)
   ```
 
   Источник: [SDL_opengl_glext.h:8075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-8075) · [LMX adapter: image.lm2:24112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-24112) · [gl.xml:15915](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L15915)
@@ -1355,12 +1355,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetUnsignedBytevEXT`](../../docs/core_catalog/bindings/image.lm2#L24831)
+- [`image.gpu\glGetUnsignedBytevEXT`](../../docs/core_catalog/bindings/image.lm2#L24831)
 
   **Форма вызова [`glGetUnsignedBytevEXT`](../../docs/core_catalog/bindings/image.lm2#L24831):**
 
   ```lm2
-  image\gpu\sdl\glGetUnsignedBytevEXT(input_pname input_data)
+  image.gpu\sdl\glGetUnsignedBytevEXT(input_pname input_data)
   ```
 
   Источник: [SDL_opengl_glext.h:8074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-8074) · [LMX adapter: image.lm2:24824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-24824) · [gl.xml:15910](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L15910)
@@ -1371,12 +1371,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetVideoi64vNV`](../../docs/core_catalog/bindings/image.lm2#L34280)
+- [`image.gpu\glGetVideoi64vNV`](../../docs/core_catalog/bindings/image.lm2#L34280)
 
   **Форма вызова [`glGetVideoi64vNV`](../../docs/core_catalog/bindings/image.lm2#L34280):**
 
   ```lm2
-  image\gpu\sdl\glGetVideoi64vNV(input_video_slot input_pname input_params)
+  image.gpu\sdl\glGetVideoi64vNV(input_video_slot input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:11166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-11166) · [LMX adapter: image.lm2:34271](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-34271) · [gl.xml:16194](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L16194)
@@ -1387,12 +1387,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetVideoivNV`](../../docs/core_catalog/bindings/image.lm2#L34194)
+- [`image.gpu\glGetVideoivNV`](../../docs/core_catalog/bindings/image.lm2#L34194)
 
   **Форма вызова [`glGetVideoivNV`](../../docs/core_catalog/bindings/image.lm2#L34194):**
 
   ```lm2
-  image\gpu\sdl\glGetVideoivNV(input_video_slot input_pname input_params)
+  image.gpu\sdl\glGetVideoivNV(input_video_slot input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:11164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-11164) · [LMX adapter: image.lm2:34185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-34185) · [gl.xml:16200](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L16200)
@@ -1403,12 +1403,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetVideoui64vNV`](../../docs/core_catalog/bindings/image.lm2#L34536)
+- [`image.gpu\glGetVideoui64vNV`](../../docs/core_catalog/bindings/image.lm2#L34536)
 
   **Форма вызова [`glGetVideoui64vNV`](../../docs/core_catalog/bindings/image.lm2#L34536):**
 
   ```lm2
-  image\gpu\sdl\glGetVideoui64vNV(input_video_slot input_pname input_params)
+  image.gpu\sdl\glGetVideoui64vNV(input_video_slot input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:11167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-11167) · [LMX adapter: image.lm2:34527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-34527) · [gl.xml:16206](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L16206)
@@ -1419,12 +1419,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetVideouivNV`](../../docs/core_catalog/bindings/image.lm2#L34447)
+- [`image.gpu\glGetVideouivNV`](../../docs/core_catalog/bindings/image.lm2#L34447)
 
   **Форма вызова [`glGetVideouivNV`](../../docs/core_catalog/bindings/image.lm2#L34447):**
 
   ```lm2
-  image\gpu\sdl\glGetVideouivNV(input_video_slot input_pname input_params)
+  image.gpu\sdl\glGetVideouivNV(input_video_slot input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:11165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-11165) · [LMX adapter: image.lm2:34438](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-34438) · [gl.xml:16212](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L16212)
@@ -1435,12 +1435,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetVkProcAddrNV`](../../docs/core_catalog/bindings/image.lm2#L46879)
+- [`image.gpu\glGetVkProcAddrNV`](../../docs/core_catalog/bindings/image.lm2#L46879)
 
   **Форма вызова [`glGetVkProcAddrNV`](../../docs/core_catalog/bindings/image.lm2#L46879):**
 
   ```lm2
-  image\gpu\sdl\glGetVkProcAddrNV(input_name)
+  image.gpu\sdl\glGetVkProcAddrNV(input_name)
   ```
 
   Источник: [SDL_opengl_glext.h:10182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10182) · [LMX adapter: image.lm2:46874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-46874) · [gl.xml:29710](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L29710)
@@ -1451,12 +1451,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetnMapdv`](../../docs/core_catalog/bindings/image.lm2#L15244)
+- [`image.gpu\glGetnMapdv`](../../docs/core_catalog/bindings/image.lm2#L15244)
 
   **Форма вызова [`glGetnMapdv`](../../docs/core_catalog/bindings/image.lm2#L15244):**
 
   ```lm2
-  image\gpu\sdl\glGetnMapdv(input_target input_query input_bufSize input_v)
+  image.gpu\sdl\glGetnMapdv(input_target input_query input_bufSize input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:3126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-3126) · [LMX adapter: image.lm2:15234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-15234) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1467,12 +1467,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetnMapdvARB`](../../docs/core_catalog/bindings/image.lm2#L15252)
+- [`image.gpu\glGetnMapdvARB`](../../docs/core_catalog/bindings/image.lm2#L15252)
 
   **Форма вызова [`glGetnMapdvARB`](../../docs/core_catalog/bindings/image.lm2#L15252):**
 
   ```lm2
-  image\gpu\sdl\glGetnMapdvARB(input_target input_query input_bufSize input_v)
+  image.gpu\sdl\glGetnMapdvARB(input_target input_query input_bufSize input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:4267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4267) · [LMX adapter: image.lm2:15234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-15234) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1483,12 +1483,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetnMapfv`](../../docs/core_catalog/bindings/image.lm2#L15267)
+- [`image.gpu\glGetnMapfv`](../../docs/core_catalog/bindings/image.lm2#L15267)
 
   **Форма вызова [`glGetnMapfv`](../../docs/core_catalog/bindings/image.lm2#L15267):**
 
   ```lm2
-  image\gpu\sdl\glGetnMapfv(input_target input_query input_bufSize input_v)
+  image.gpu\sdl\glGetnMapfv(input_target input_query input_bufSize input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:3127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-3127) · [LMX adapter: image.lm2:15257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-15257) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1499,12 +1499,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetnMapfvARB`](../../docs/core_catalog/bindings/image.lm2#L15275)
+- [`image.gpu\glGetnMapfvARB`](../../docs/core_catalog/bindings/image.lm2#L15275)
 
   **Форма вызова [`glGetnMapfvARB`](../../docs/core_catalog/bindings/image.lm2#L15275):**
 
   ```lm2
-  image\gpu\sdl\glGetnMapfvARB(input_target input_query input_bufSize input_v)
+  image.gpu\sdl\glGetnMapfvARB(input_target input_query input_bufSize input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:4268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4268) · [LMX adapter: image.lm2:15257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-15257) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1515,12 +1515,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetnMapiv`](../../docs/core_catalog/bindings/image.lm2#L15290)
+- [`image.gpu\glGetnMapiv`](../../docs/core_catalog/bindings/image.lm2#L15290)
 
   **Форма вызова [`glGetnMapiv`](../../docs/core_catalog/bindings/image.lm2#L15290):**
 
   ```lm2
-  image\gpu\sdl\glGetnMapiv(input_target input_query input_bufSize input_v)
+  image.gpu\sdl\glGetnMapiv(input_target input_query input_bufSize input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:3128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-3128) · [LMX adapter: image.lm2:15280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-15280) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1531,12 +1531,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetnMapivARB`](../../docs/core_catalog/bindings/image.lm2#L15298)
+- [`image.gpu\glGetnMapivARB`](../../docs/core_catalog/bindings/image.lm2#L15298)
 
   **Форма вызова [`glGetnMapivARB`](../../docs/core_catalog/bindings/image.lm2#L15298):**
 
   ```lm2
-  image\gpu\sdl\glGetnMapivARB(input_target input_query input_bufSize input_v)
+  image.gpu\sdl\glGetnMapivARB(input_target input_query input_bufSize input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:4269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4269) · [LMX adapter: image.lm2:15280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-15280) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1547,12 +1547,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetnMinmax`](../../docs/core_catalog/bindings/image.lm2#L12228)
+- [`image.gpu\glGetnMinmax`](../../docs/core_catalog/bindings/image.lm2#L12228)
 
   **Форма вызова [`glGetnMinmax`](../../docs/core_catalog/bindings/image.lm2#L12228):**
 
   ```lm2
-  image\gpu\sdl\glGetnMinmax(input_target input_reset input_format input_type input_bufSize input_values)
+  image.gpu\sdl\glGetnMinmax(input_target input_reset input_format input_type input_bufSize input_values)
   ```
 
   Источник: [SDL_opengl_glext.h:3137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-3137) · [LMX adapter: image.lm2:12194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-12194) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1563,12 +1563,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetnMinmaxARB`](../../docs/core_catalog/bindings/image.lm2#L12238)
+- [`image.gpu\glGetnMinmaxARB`](../../docs/core_catalog/bindings/image.lm2#L12238)
 
   **Форма вызова [`glGetnMinmaxARB`](../../docs/core_catalog/bindings/image.lm2#L12238):**
 
   ```lm2
-  image\gpu\sdl\glGetnMinmaxARB(input_target input_reset input_format input_type input_bufSize input_values)
+  image.gpu\sdl\glGetnMinmaxARB(input_target input_reset input_format input_type input_bufSize input_values)
   ```
 
   Источник: [SDL_opengl_glext.h:4278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4278) · [LMX adapter: image.lm2:12194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-12194) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1579,12 +1579,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glIsNameAMD`](../../docs/core_catalog/bindings/image.lm2#L22210)
+- [`image.gpu\glIsNameAMD`](../../docs/core_catalog/bindings/image.lm2#L22210)
 
   **Форма вызова [`glIsNameAMD`](../../docs/core_catalog/bindings/image.lm2#L22210):**
 
   ```lm2
-  image\gpu\sdl\glIsNameAMD(input_identifier input_name)
+  image.gpu\sdl\glIsNameAMD(input_identifier input_name)
   ```
 
   Источник: [SDL_opengl_glext.h:5935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5935) · [LMX adapter: image.lm2:22203](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-22203) · [gl.xml:16960](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L16960)
@@ -1595,12 +1595,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sgl_get_context`](../../docs/core_catalog/bindings/image.lm2#L56153)
+- [`image.gpu\sgl_get_context`](../../docs/core_catalog/bindings/image.lm2#L56153)
 
   **Форма вызова [`sgl_get_context`](../../docs/core_catalog/bindings/image.lm2#L56153):**
 
   ```lm2
-  image\gpu\sokol\sgl_get_context()
+  image.gpu\sokol\sgl_get_context()
   ```
 
   **Реализация в заголовке:** [sokol_gl.h:3767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-3767) · [LMX adapter: image.lm2:56143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56143)
@@ -1622,14 +1622,14 @@ Pipeline объединяет настройки прохода, а команд
 | --- | --- |
 | `ctx`, `desc`, `view` | Контекст графической подсистемы, его настройки или представление ресурса. Setup/Make получает описание; Destroy/Shutdown завершает соответствующее состояние. |
 
-- [`image\gpu\scb_setup`](../../docs/core_catalog/bindings/image.lm2#L56490)
+- [`image.gpu\scb_setup`](../../docs/core_catalog/bindings/image.lm2#L56490)
 
   настройка sokol-cmdbuf
 
   **Форма вызова [`scb_setup`](../../docs/core_catalog/bindings/image.lm2#L56490):**
 
   ```lm2
-  image\gpu\sokol\scb_setup(input_desc)
+  image.gpu\sokol\scb_setup(input_desc)
   ```
 
   **Реализация в заголовке:** [sokol_cmdbuf.h:1254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-1254) · [LMX adapter: image.lm2:56485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56485)
@@ -1642,14 +1642,14 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\scb_shutdown`](../../docs/core_catalog/bindings/image.lm2#L56227)
+- [`image.gpu\scb_shutdown`](../../docs/core_catalog/bindings/image.lm2#L56227)
 
   завершение работы sokol-cmdbuf
 
   **Форма вызова [`scb_shutdown`](../../docs/core_catalog/bindings/image.lm2#L56227):**
 
   ```lm2
-  image\gpu\sokol\scb_shutdown()
+  image.gpu\sokol\scb_shutdown()
   ```
 
   **Реализация в заголовке:** [sokol_cmdbuf.h:1263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-1263) · [LMX adapter: image.lm2:56186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
@@ -1662,12 +1662,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_alloc_view`](../../docs/core_catalog/bindings/image.lm2#L56140)
+- [`image.gpu\sg_alloc_view`](../../docs/core_catalog/bindings/image.lm2#L56140)
 
   **Форма вызова [`sg_alloc_view`](../../docs/core_catalog/bindings/image.lm2#L56140):**
 
   ```lm2
-  image\gpu\sokol\sg_alloc_view()
+  image.gpu\sokol\sg_alloc_view()
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:28950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-28950) · [LMX adapter: image.lm2:56135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56135)
@@ -1680,12 +1680,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_dealloc_view`](../../docs/core_catalog/bindings/image.lm2#L57706)
+- [`image.gpu\sg_dealloc_view`](../../docs/core_catalog/bindings/image.lm2#L57706)
 
   **Форма вызова [`sg_dealloc_view`](../../docs/core_catalog/bindings/image.lm2#L57706):**
 
   ```lm2
-  image\gpu\sokol\sg_dealloc_view(input_view)
+  image.gpu\sokol\sg_dealloc_view(input_view)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:29022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29022) · [LMX adapter: image.lm2:57702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57702)
@@ -1698,12 +1698,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_destroy_view`](../../docs/core_catalog/bindings/image.lm2#L57711)
+- [`image.gpu\sg_destroy_view`](../../docs/core_catalog/bindings/image.lm2#L57711)
 
   **Форма вызова [`sg_destroy_view`](../../docs/core_catalog/bindings/image.lm2#L57711):**
 
   ```lm2
-  image\gpu\sokol\sg_destroy_view(input_view)
+  image.gpu\sokol\sg_destroy_view(input_view)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:29505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29505) · [LMX adapter: image.lm2:57702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57702)
@@ -1716,12 +1716,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_fail_view`](../../docs/core_catalog/bindings/image.lm2#L57716)
+- [`image.gpu\sg_fail_view`](../../docs/core_catalog/bindings/image.lm2#L57716)
 
   **Форма вызова [`sg_fail_view`](../../docs/core_catalog/bindings/image.lm2#L57716):**
 
   ```lm2
-  image\gpu\sokol\sg_fail_view(input_view)
+  image.gpu\sokol\sg_fail_view(input_view)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:29280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29280) · [LMX adapter: image.lm2:57702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57702)
@@ -1734,12 +1734,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_init_view`](../../docs/core_catalog/bindings/image.lm2#L55453)
+- [`image.gpu\sg_init_view`](../../docs/core_catalog/bindings/image.lm2#L55453)
 
   **Форма вызова [`sg_init_view`](../../docs/core_catalog/bindings/image.lm2#L55453):**
 
   ```lm2
-  image\gpu\sokol\sg_init_view(input_view input_desc)
+  image.gpu\sokol\sg_init_view(input_view input_desc)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:29115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29115) · [LMX adapter: image.lm2:55447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55447)
@@ -1752,12 +1752,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_make_view`](../../docs/core_catalog/bindings/image.lm2#L56742)
+- [`image.gpu\sg_make_view`](../../docs/core_catalog/bindings/image.lm2#L56742)
 
   **Форма вызова [`sg_make_view`](../../docs/core_catalog/bindings/image.lm2#L56742):**
 
   ```lm2
-  image\gpu\sokol\sg_make_view(input_desc)
+  image.gpu\sokol\sg_make_view(input_desc)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:29410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29410) · [LMX adapter: image.lm2:56737](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56737)
@@ -1770,14 +1770,14 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_setup`](../../docs/core_catalog/bindings/image.lm2#L56626)
+- [`image.gpu\sg_setup`](../../docs/core_catalog/bindings/image.lm2#L56626)
 
   настройки и различные function
 
   **Форма вызова [`sg_setup`](../../docs/core_catalog/bindings/image.lm2#L56626):**
 
   ```lm2
-  image\gpu\sokol\sg_setup(input_desc)
+  image.gpu\sokol\sg_setup(input_desc)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:28793](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-28793) · [LMX adapter: image.lm2:56620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56620)
@@ -1790,12 +1790,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_shutdown`](../../docs/core_catalog/bindings/image.lm2#L56303)
+- [`image.gpu\sg_shutdown`](../../docs/core_catalog/bindings/image.lm2#L56303)
 
   **Форма вызова [`sg_shutdown`](../../docs/core_catalog/bindings/image.lm2#L56303):**
 
   ```lm2
-  image\gpu\sokol\sg_shutdown()
+  image.gpu\sokol\sg_shutdown()
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:28809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-28809) · [LMX adapter: image.lm2:56186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
@@ -1808,12 +1808,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_uninit_view`](../../docs/core_catalog/bindings/image.lm2#L57721)
+- [`image.gpu\sg_uninit_view`](../../docs/core_catalog/bindings/image.lm2#L57721)
 
   **Форма вызова [`sg_uninit_view`](../../docs/core_catalog/bindings/image.lm2#L57721):**
 
   ```lm2
-  image\gpu\sokol\sg_uninit_view(input_view)
+  image.gpu\sokol\sg_uninit_view(input_view)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:29201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29201) · [LMX adapter: image.lm2:57702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57702)
@@ -1826,12 +1826,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sgl_destroy_context`](../../docs/core_catalog/bindings/image.lm2#L57744)
+- [`image.gpu\sgl_destroy_context`](../../docs/core_catalog/bindings/image.lm2#L57744)
 
   **Форма вызова [`sgl_destroy_context`](../../docs/core_catalog/bindings/image.lm2#L57744):**
 
   ```lm2
-  image\gpu\sokol\sgl_destroy_context(input_ctx)
+  image.gpu\sokol\sgl_destroy_context(input_ctx)
   ```
 
   **Реализация в заголовке:** [sokol_gl.h:3744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-3744) · [LMX adapter: image.lm2:57735](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57735)
@@ -1844,14 +1844,14 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sgl_make_context`](../../docs/core_catalog/bindings/image.lm2#L56794)
+- [`image.gpu\sgl_make_context`](../../docs/core_catalog/bindings/image.lm2#L56794)
 
   контекстные function
 
   **Форма вызова [`sgl_make_context`](../../docs/core_catalog/bindings/image.lm2#L56794):**
 
   ```lm2
-  image\gpu\sokol\sgl_make_context(input_desc)
+  image.gpu\sokol\sgl_make_context(input_desc)
   ```
 
   <a id="worked-capi_2424232952d893dd"></a>
@@ -1861,10 +1861,10 @@ Pipeline объединяет настройки прохода, а команд
 
   ```lm2
   ReadSglMakeContext:
-      const: desc :@image\gpu\sokol\sgl_context_desc_t
-      return: image\gpu\sokol\sgl_context
+      const: desc :@image.gpu\sokol\sgl_context_desc_t
+      return: image.gpu\sokol\sgl_context
       run:
-          return: image\gpu\sokol\sgl_make_context(desc)
+          return: image.gpu\sokol\sgl_make_context(desc)
   ```
 
   При вызове `run` получим значение типа `sgl_context`. Его можно передать следующему методу с таким же типом входа.
@@ -1879,14 +1879,14 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sgl_setup`](../../docs/core_catalog/bindings/image.lm2#L56804)
+- [`image.gpu\sgl_setup`](../../docs/core_catalog/bindings/image.lm2#L56804)
 
   настройка/выключение/разное
 
   **Форма вызова [`sgl_setup`](../../docs/core_catalog/bindings/image.lm2#L56804):**
 
   ```lm2
-  image\gpu\sokol\sgl_setup(input_desc)
+  image.gpu\sokol\sgl_setup(input_desc)
   ```
 
   **Реализация в заголовке:** [sokol_gl.h:3676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-3676) · [LMX adapter: image.lm2:56799](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56799)
@@ -1899,12 +1899,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sgl_shutdown`](../../docs/core_catalog/bindings/image.lm2#L56413)
+- [`image.gpu\sgl_shutdown`](../../docs/core_catalog/bindings/image.lm2#L56413)
 
   **Форма вызова [`sgl_shutdown`](../../docs/core_catalog/bindings/image.lm2#L56413):**
 
   ```lm2
-  image\gpu\sokol\sgl_shutdown()
+  image.gpu\sokol\sgl_shutdown()
   ```
 
   **Реализация в заголовке:** [sokol_gl.h:3690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-3690) · [LMX adapter: image.lm2:56186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
@@ -1927,12 +1927,12 @@ Pipeline объединяет настройки прохода, а команд
 | `objectType`, `name` | Вид объекта и его идентификатор. |
 | `option` | Режим, разрешающий освобождение backing storage либо задающий требование восстановления его содержимого. Возвращаемое состояние сообщает, сохранились ли данные. |
 
-- [`image\gpu\glObjectPurgeableAPPLE`](../../docs/core_catalog/bindings/image.lm2#L22684)
+- [`image.gpu\glObjectPurgeableAPPLE`](../../docs/core_catalog/bindings/image.lm2#L22684)
 
   **Форма вызова [`glObjectPurgeableAPPLE`](../../docs/core_catalog/bindings/image.lm2#L22684):**
 
   ```lm2
-  image\gpu\sdl\glObjectPurgeableAPPLE(input_objectType input_name input_option)
+  image.gpu\sdl\glObjectPurgeableAPPLE(input_objectType input_name input_option)
   ```
 
   <a id="worked-capi_2e67777a98137c46"></a>
@@ -1942,12 +1942,12 @@ Pipeline объединяет настройки прохода, а команд
 
   ```lm2
   ReadGlObjectPurgeableAPPLE:
-      objectType :image\gpu\sdl\GLenum
-      name :image\gpu\sdl\GLuint
-      option :image\gpu\sdl\GLenum
-      return: image\gpu\sdl\GLAPI_GLenum_APIENTRY
+      objectType :image.gpu\sdl\GLenum
+      name :image.gpu\sdl\GLuint
+      option :image.gpu\sdl\GLenum
+      return: image.gpu\sdl\GLAPI_GLenum_APIENTRY
       run:
-          return: image\gpu\sdl\glObjectPurgeableAPPLE(objectType name option)
+          return: image.gpu\sdl\glObjectPurgeableAPPLE(objectType name option)
   ```
 
   При вызове `run` получим значение типа `GLAPI_GLenum_APIENTRY`. Его можно передать следующему методу с таким же типом входа.
@@ -1960,12 +1960,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glObjectUnpurgeableAPPLE`](../../docs/core_catalog/bindings/image.lm2#L22691)
+- [`image.gpu\glObjectUnpurgeableAPPLE`](../../docs/core_catalog/bindings/image.lm2#L22691)
 
   **Форма вызова [`glObjectUnpurgeableAPPLE`](../../docs/core_catalog/bindings/image.lm2#L22691):**
 
   ```lm2
-  image\gpu\sdl\glObjectUnpurgeableAPPLE(input_objectType input_name input_option)
+  image.gpu\sdl\glObjectUnpurgeableAPPLE(input_objectType input_name input_option)
   ```
 
   Источник: [SDL_opengl_glext.h:6209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-6209) · [LMX adapter: image.lm2:22675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-22675) · [gl.xml:19934](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L19934)
@@ -1985,14 +1985,14 @@ Pipeline объединяет настройки прохода, а команд
 | --- | --- |
 | `cb` | Командный буфер с ранее записанными командами для отправки GPU. |
 
-- [`image\gpu\scb_submit`](../../docs/core_catalog/bindings/image.lm2#L56942)
+- [`image.gpu\scb_submit`](../../docs/core_catalog/bindings/image.lm2#L56942)
 
   отправить командный buffer в sokol-gfx и перемотать командный buffer (вызов внутри прохода sokol-gfx)
 
   **Форма вызова [`scb_submit`](../../docs/core_catalog/bindings/image.lm2#L56942):**
 
   ```lm2
-  image\gpu\sokol\scb_submit(input_cb)
+  image.gpu\sokol\scb_submit(input_cb)
   ```
 
   <a id="worked-capi_9473501d55c3ffb2"></a>
@@ -2002,7 +2002,7 @@ Pipeline объединяет настройки прохода, а команд
 
   ```lm2
   if: hasItem
-      image\gpu\sokol\scb_submit(cb)
+      image.gpu\sokol\scb_submit(cb)
       calls += 1
   ```
 
@@ -2027,12 +2027,12 @@ Pipeline объединяет настройки прохода, а команд
 | --- | --- |
 | `trace_hooks` | Структура обработчиков трассировки вызовов Sokol. Установка возвращает предыдущий набор обработчиков. |
 
-- [`image\gpu\sg_install_trace_hooks`](../../docs/core_catalog/bindings/image.lm2#L56732)
+- [`image.gpu\sg_install_trace_hooks`](../../docs/core_catalog/bindings/image.lm2#L56732)
 
   **Форма вызова [`sg_install_trace_hooks`](../../docs/core_catalog/bindings/image.lm2#L56732):**
 
   ```lm2
-  image\gpu\sokol\sg_install_trace_hooks(input_trace_hooks)
+  image.gpu\sokol\sg_install_trace_hooks(input_trace_hooks)
   ```
 
   <a id="worked-capi_fc707a7d40365aa3"></a>
@@ -2042,10 +2042,10 @@ Pipeline объединяет настройки прохода, а команд
 
   ```lm2
   ReadSgInstallTraceHooks:
-      const: trace_hooks :@image\gpu\sokol\sg_trace_hooks
-      return: image\gpu\sokol\sg_trace_hooks
+      const: trace_hooks :@image.gpu\sokol\sg_trace_hooks
+      return: image.gpu\sokol\sg_trace_hooks
       run:
-          return: image\gpu\sokol\sg_install_trace_hooks(trace_hooks)
+          return: image.gpu\sokol\sg_install_trace_hooks(trace_hooks)
   ```
 
   При вызове `run` получим значение типа `sg_trace_hooks`. Его можно передать следующему методу с таким же типом входа.
@@ -2067,14 +2067,14 @@ Pipeline объединяет настройки прохода, а команд
 
 Аргументов нет: методы возвращают очередь WebGPU или кодировщик текущего compute-pass из активного контекста Sokol.
 
-- [`image\gpu\sg_wgpu_compute_pass_encoder`](../../docs/core_catalog/bindings/image.lm2#L55705)
+- [`image.gpu\sg_wgpu_compute_pass_encoder`](../../docs/core_catalog/bindings/image.lm2#L55705)
 
   WebGPU: возвращает WGPUComputePassEncoder текущего прохода (возвращает 0 при внешнем проходе или в проходе рендеринга)
 
   **Форма вызова [`sg_wgpu_compute_pass_encoder`](../../docs/core_catalog/bindings/image.lm2#L55705):**
 
   ```lm2
-  image\gpu\sokol\sg_wgpu_compute_pass_encoder()
+  image.gpu\sokol\sg_wgpu_compute_pass_encoder()
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30842) · [LMX adapter: image.lm2:55597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
@@ -2087,14 +2087,14 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_wgpu_queue`](../../docs/core_catalog/bindings/image.lm2#L55717)
+- [`image.gpu\sg_wgpu_queue`](../../docs/core_catalog/bindings/image.lm2#L55717)
 
   WebGPU: вернуть object WGPUQueue
 
   **Форма вызова [`sg_wgpu_queue`](../../docs/core_catalog/bindings/image.lm2#L55717):**
 
   ```lm2
-  image\gpu\sokol\sg_wgpu_queue()
+  image.gpu\sokol\sg_wgpu_queue()
   ```
 
   <a id="worked-capi_c0bac260a452ffbb"></a>
@@ -2103,7 +2103,7 @@ Pipeline объединяет настройки прохода, а команд
   Сохраним адрес, возвращённый `sg_wgpu_queue`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: address :@ image\gpu\sokol\sg_wgpu_queue()
+  const: address :@ image.gpu\sokol\sg_wgpu_queue()
   hasAddress :int (address != 0)
   ```
 
@@ -2128,12 +2128,12 @@ Pipeline объединяет настройки прохода, а команд
 | --- | --- |
 | `ctx`, `layer_id` | Контекст или номер слоя, для которого запрашивается состояние очереди либо выполняется рисование. |
 
-- [`image\gpu\sgl_default_context`](../../docs/core_catalog/bindings/image.lm2#L56148)
+- [`image.gpu\sgl_default_context`](../../docs/core_catalog/bindings/image.lm2#L56148)
 
   **Форма вызова [`sgl_default_context`](../../docs/core_catalog/bindings/image.lm2#L56148):**
 
   ```lm2
-  image\gpu\sokol\sgl_default_context()
+  image.gpu\sokol\sgl_default_context()
   ```
 
   **Реализация в заголовке:** [sokol_gl.h:3772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-3772) · [LMX adapter: image.lm2:56143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56143)
@@ -2146,14 +2146,14 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sgl_defaults`](../../docs/core_catalog/bindings/image.lm2#L56340)
+- [`image.gpu\sgl_defaults`](../../docs/core_catalog/bindings/image.lm2#L56340)
 
   рендеринг function состояния
 
   **Форма вызова [`sgl_defaults`](../../docs/core_catalog/bindings/image.lm2#L56340):**
 
   ```lm2
-  image\gpu\sokol\sgl_defaults()
+  image.gpu\sokol\sgl_defaults()
   ```
 
   **Реализация в заголовке:** [sokol_gl.h:3870](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-3870) · [LMX adapter: image.lm2:56186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
@@ -2166,12 +2166,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sgl_layer`](../../docs/core_catalog/bindings/image.lm2#L54650)
+- [`image.gpu\sgl_layer`](../../docs/core_catalog/bindings/image.lm2#L54650)
 
   **Форма вызова [`sgl_layer`](../../docs/core_catalog/bindings/image.lm2#L54650):**
 
   ```lm2
-  image\gpu\sokol\sgl_layer(input_layer_id)
+  image.gpu\sokol\sgl_layer(input_layer_id)
   ```
 
   **Реализация в заголовке:** [sokol_gl.h:3891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-3891) · [LMX adapter: image.lm2:54630](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54630)
@@ -2184,14 +2184,14 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sgl_num_vertices`](../../docs/core_catalog/bindings/image.lm2#L55827)
+- [`image.gpu\sgl_num_vertices`](../../docs/core_catalog/bindings/image.lm2#L55827)
 
   получить информацию о записанных vertex и командах в текущем context
 
   **Форма вызова [`sgl_num_vertices`](../../docs/core_catalog/bindings/image.lm2#L55827):**
 
   ```lm2
-  image\gpu\sokol\sgl_num_vertices()
+  image.gpu\sokol\sgl_num_vertices()
   ```
 
   <a id="worked-capi_1f329286b6de9c34"></a>
@@ -2200,7 +2200,7 @@ Pipeline объединяет настройки прохода, а команд
   Сравним результат `sgl_num_vertices` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured := image\gpu\sokol\sgl_num_vertices(), atLeast16 := measured >= 16
+  int: measured := image.gpu\sokol\sgl_num_vertices(), atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -2215,12 +2215,12 @@ Pipeline объединяет настройки прохода, а команд
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sgl_set_context`](../../docs/core_catalog/bindings/image.lm2#L57749)
+- [`image.gpu\sgl_set_context`](../../docs/core_catalog/bindings/image.lm2#L57749)
 
   **Форма вызова [`sgl_set_context`](../../docs/core_catalog/bindings/image.lm2#L57749):**
 
   ```lm2
-  image\gpu\sokol\sgl_set_context(input_ctx)
+  image.gpu\sokol\sgl_set_context(input_ctx)
   ```
 
   **Реализация в заголовке:** [sokol_gl.h:3756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-3756) · [LMX adapter: image.lm2:57735](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57735)

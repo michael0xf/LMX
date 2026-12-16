@@ -21,13 +21,14 @@ function rejects(action, message, source, line, column) {
   });
 }
 
-test('foreign doors are atoms; native record fields use backslash paths', () => {
+test('dotted names are atoms; structural continuations use backslash paths', () => {
   const tokens = lex('c.item->length c.item.length py.a.b c.sizeof(@)');
   assert.deepEqual(spellings(tokens).slice(0, 4), [
     'c.item->length', 'c.item.length', 'py.a.b', 'c.sizeof',
   ]);
   assert.ok(tokens.slice(0, 4).every((token) => token.kind === 'name'));
-  for (const text of ['item.length', 'item . length', 'item. length']) {
+  assert.deepEqual(spellings(lex('item.length custom_package.item')), ['item.length', 'custom_package.item']);
+  for (const text of ['item.length.extra', 'item . length', 'item. length']) {
     rejects(() => lex(text), /unexpected dot/);
   }
   const tree = expression(String.raw`item\parent\length`);

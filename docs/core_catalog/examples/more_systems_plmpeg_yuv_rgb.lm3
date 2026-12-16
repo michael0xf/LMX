@@ -9,7 +9,7 @@ MoreSystemsPlmpegYuvRgb:
             cb := [128]
             cr := [128]
         rgb :[12]uchar
-        frame :video\pl_mpeg\plm_frame_t
+        frame :video.pl_mpeg\plm_frame_t
         Standard\memset(@frame 0 sizeof(frame))
         frame\width := 2
         frame\height := 2
@@ -22,7 +22,7 @@ MoreSystemsPlmpegYuvRgb:
         frame\cr\width := 1
         frame\cr\height := 1
         frame\cr\data := @cr[0]
-        video\pl_mpeg\plm_frame_to_rgb(@frame @rgb[0] 6)
+        video.pl_mpeg\plm_frame_to_rgb(@frame @rgb[0] 6)
         i :int 0
         while: i < 4
             expected :int 0

@@ -81,17 +81,17 @@ Batch и callbacks настроены; sprite имеет image_id 7 и разм�
 ```lmx
 i :int 0
 while: i < 3
-    image\sprite\cute_spritebatch\spritebatch_push(@batch sprite)
+    image.sprite\cute_spritebatch\spritebatch_push(@batch sprite)
     i += 1
-image\sprite\cute_spritebatch\spritebatch_flush(@batch)
+image.sprite\cute_spritebatch\spritebatch_flush(@batch)
 Standard\assert(state\submitted = 3 && state\created = 1)
-image\sprite\cute_spritebatch\spritebatch_term(@batch)
+image.sprite\cute_spritebatch\spritebatch_term(@batch)
 Standard\assert(state\freed = 1)
 ```
 
 Counters подтверждают три submissions и одну созданную texture.
 
-Пример и операции: [more\_systems\_spritebatch\_reuse.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_spritebatch_reuse.lm3&lang=ru#line-20) · [image\\sprite\\cute\_spritebatch\\spritebatch\_push](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73582) · [image\\sprite\\cute\_spritebatch\\spritebatch\_flush](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73617) · [image\\sprite\\cute\_spritebatch\\spritebatch\_term](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73634).
+Полный пример: [more\_systems\_spritebatch\_reuse.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_spritebatch_reuse.lm3&lang=ru#line-20).
 
 <a id="reading-figure-4"></a>
 
@@ -117,14 +117,14 @@ Counters подтверждают три submissions и одну созданн�
 items содержат два rectangles 4 × 4 и два 8 × 2; nodes выделены.
 
 ```lmx
-image\stbrp_init_target(@context 8 8 @nodes[0] 8)
-if: image\stbrp_pack_rects(@context @items[0] 4) != 1
+image.stbrp_init_target(@context 8 8 @nodes[0] 8)
+if: image.stbrp_pack_rects(@context @items[0] 4) != 1
     return: 1
 ```
 
 Рисунок показывает допустимую упаковку, а не обещанный порядок API.
 
-Пример и операции: [stb-pack-atlas.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fstb-pack-atlas.lm3&lang=ru#line-19) · [image\\stbrp\_init\_target](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75496) · [image\\stbrp\_pack\_rects](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75511).
+Полный пример: [stb-pack-atlas.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fstb-pack-atlas.lm3&lang=ru#line-19).
 
 <a id="reading-figure-5"></a>
 
@@ -143,18 +143,18 @@ Atlas packing размещает rectangles изображений внутри 
 SystemsFixtures содержит маленький Aseprite fixture.
 
 ```lmx
-sprite :@image\sprite\cute_aseprite\ase_t image\sprite\cute_aseprite\cute_aseprite_load_from_memory(@(SystemsFixtures\aseprite[0]) length(SystemsFixtures\aseprite) 0)
+sprite :@image.sprite\cute_aseprite\ase_t image.sprite\cute_aseprite\cute_aseprite_load_from_memory(@(SystemsFixtures\aseprite[0]) length(SystemsFixtures\aseprite) 0)
 Standard\assert(sprite != 0 && sprite\w = 1 && sprite\h = 1)
 Standard\assert(sprite\frame_count = 1 && sprite\layer_count = 1)
 Standard\assert(sprite\frames[0]\duration_milliseconds = 100)
 Standard\assert(sprite\frames[0]\pixels[0]\r = 23 && sprite\frames[0]\pixels[0]\g = 67)
 Standard\assert(sprite\frames[0]\pixels[0]\b = 101 && sprite\frames[0]\pixels[0]\a = 255)
-image\sprite\cute_aseprite\cute_aseprite_free(sprite)
+image.sprite\cute_aseprite\cute_aseprite_free(sprite)
 ```
 
 Один frame длится 100 ms и содержит pixel RGBA (23,67,101,255).
 
-Пример и операции: [more\_systems\_aseprite\_pixel.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_aseprite_pixel.lm3&lang=ru#line-8) · [image\\sprite\\cute\_aseprite\\cute\_aseprite\_load\_from\_memory](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73425) · [image\\sprite\\cute\_aseprite\\cute\_aseprite\_free](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73434).
+Полный пример: [more\_systems\_aseprite\_pixel.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_aseprite_pixel.lm3&lang=ru#line-8).
 
 <a id="reading-figure-6"></a>
 

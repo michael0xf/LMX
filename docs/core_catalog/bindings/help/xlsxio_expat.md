@@ -9,10 +9,10 @@ Parse XML with `<root>`, `<item/>` and `</root>` on three lines and no trailing 
 
 ```lm2
 XmlLine:
-    parser :document\markup\expat\XML_Parser
+    parser :document.markup\expat\XML_Parser
     return: uint64_t
     run:
-        return: document\markup\expat\XML_GetCurrentLineNumber64(parser)
+        return: document.markup\expat\XML_GetCurrentLineNumber64(parser)
 ```
 
 Line numbering starts at one. The current line after the closing tag is 3.
@@ -53,7 +53,7 @@ XMLPARSEAPI ( void ) XML_DefaultCurrent ( XML_Parser parser )
 **Call shape [`XML_DefaultCurrent`](../document.lm2#L66566):**
 
 ```lm2
-document\markup\expat\XML_DefaultCurrent(input_parser)
+document.markup\expat\XML_DefaultCurrent(input_parser)
 ```
 
 **C implementation:** [xmlparse.c:3119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3119)
@@ -103,7 +103,7 @@ Supply XML on standard input. Example license — MIT (library); upstream-declar
 **Call shape [`XML_ErrorString`](../document.lm2#L66586):**
 
 ```lm2
-document\markup\expat\XML_ErrorString(input_code)
+document.markup\expat\XML_ErrorString(input_code)
 ```
 
 **C implementation:** [xmlparse.c:3134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3134)
@@ -131,7 +131,7 @@ XMLPARSEAPI ( const XML_LChar * ) XML_ExpatVersion ( void )
 **Call shape [`XML_ExpatVersion`](../document.lm2#L67340):**
 
 ```lm2
-document\markup\expat\XML_ExpatVersion()
+document.markup\expat\XML_ExpatVersion()
 ```
 
 **C implementation:** [xmlparse.c:3242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3242)
@@ -159,7 +159,7 @@ XMLPARSEAPI ( XML_Expat_Version ) XML_ExpatVersionInfo ( void )
 **Call shape [`XML_ExpatVersionInfo`](../document.lm2#L67324):**
 
 ```lm2
-document\markup\expat\XML_ExpatVersionInfo()
+document.markup\expat\XML_ExpatVersionInfo()
 ```
 
 **C implementation:** [xmlparse.c:3261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3261)
@@ -191,7 +191,7 @@ XMLPARSEAPI ( XML_Parser ) XML_ExternalEntityParserCreate ( XML_Parser parser , 
 **Call shape [`XML_ExternalEntityParserCreate`](../document.lm2#L67225):**
 
 ```lm2
-document\markup\expat\XML_ExternalEntityParserCreate(input_parser input_context input_encoding)
+document.markup\expat\XML_ExternalEntityParserCreate(input_parser input_context input_encoding)
 ```
 
 **C implementation:** [xmlparse.c:1719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-1719)
@@ -240,7 +240,7 @@ Supply XML on standard input. Example license — MIT (library); upstream-declar
 **Call shape [`XML_FreeContentModel`](../document.lm2#L67163):**
 
 ```lm2
-document\markup\expat\XML_FreeContentModel(input_parser input_model)
+document.markup\expat\XML_FreeContentModel(input_parser input_model)
 ```
 
 **C implementation:** [xmlparse.c:3078](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3078)
@@ -270,7 +270,7 @@ XMLPARSEAPI ( const XML_Char * ) XML_GetBase ( XML_Parser parser )
 **Call shape [`XML_GetBase`](../document.lm2#L66539):**
 
 ```lm2
-document\markup\expat\XML_GetBase(input_parser)
+document.markup\expat\XML_GetBase(input_parser)
 ```
 
 **C implementation:** [xmlparse.c:2040](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2040)
@@ -321,7 +321,7 @@ Supply XML on standard input. Example license — MIT (library); upstream-declar
 **Call shape [`XML_GetBuffer`](../document.lm2#L67108):**
 
 ```lm2
-document\markup\expat\XML_GetBuffer(input_parser input_len)
+document.markup\expat\XML_GetBuffer(input_parser input_len)
 ```
 
 **C implementation:** [xmlparse.c:2725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2725)
@@ -352,7 +352,7 @@ XMLPARSEAPI ( void * ) XML_GetBuffer64 ( XML_Parser parser , size_t len )
 **Call shape [`XML_GetBuffer64`](../document.lm2#L67251):**
 
 ```lm2
-document\markup\expat\XML_GetBuffer64(input_parser input_len)
+document.markup\expat\XML_GetBuffer64(input_parser input_len)
 ```
 
 **C implementation:** [xmlparse.c:2738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2738)
@@ -408,7 +408,7 @@ XMLPARSEAPI ( uint64_t ) XML_GetCurrentByteCount64 ( XML_Parser parser )
 **Call shape [`XML_GetCurrentByteCount64`](../document.lm2#L66548):**
 
 ```lm2
-document\markup\expat\XML_GetCurrentByteCount64(input_parser)
+document.markup\expat\XML_GetCurrentByteCount64(input_parser)
 ```
 
 <a id="worked-capi_fa19884b4c447a37"></a>
@@ -417,7 +417,7 @@ document\markup\expat\XML_GetCurrentByteCount64(input_parser)
 Compare the result of `XML_GetCurrentByteCount64` with a threshold of 16, including the boundary.
 
 ```lm2
-measured :uint64_t document\markup\expat\XML_GetCurrentByteCount64(parser)
+measured :uint64_t document.markup\expat\XML_GetCurrentByteCount64(parser)
 atLeast16 :int (measured >= 16)
 ```
 
@@ -476,7 +476,7 @@ XMLPARSEAPI ( int64_t ) XML_GetCurrentByteIndex64 ( XML_Parser parser )
 **Call shape [`XML_GetCurrentByteIndex64`](../document.lm2#L66530):**
 
 ```lm2
-document\markup\expat\XML_GetCurrentByteIndex64(input_parser)
+document.markup\expat\XML_GetCurrentByteIndex64(input_parser)
 ```
 
 **C implementation:** [xmlparse.c:2938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2938)
@@ -532,7 +532,7 @@ XMLPARSEAPI ( uint64_t ) XML_GetCurrentColumnNumber64 ( XML_Parser parser )
 **Call shape [`XML_GetCurrentColumnNumber64`](../document.lm2#L66553):**
 
 ```lm2
-document\markup\expat\XML_GetCurrentColumnNumber64(input_parser)
+document.markup\expat\XML_GetCurrentColumnNumber64(input_parser)
 ```
 
 **C implementation:** [xmlparse.c:3055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3055)
@@ -608,7 +608,7 @@ Supply XML on standard input. Example license — MIT (library); upstream-declar
 **Call shape [`XML_GetCurrentLineNumber64`](../document.lm2#L66558):**
 
 ```lm2
-document\markup\expat\XML_GetCurrentLineNumber64(input_parser)
+document.markup\expat\XML_GetCurrentLineNumber64(input_parser)
 ```
 
 **C implementation:** [xmlparse.c:3032](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3032)
@@ -658,7 +658,7 @@ Supply XML on standard input. Example license — MIT (library); upstream-declar
 **Call shape [`XML_GetErrorCode`](../document.lm2#L66498):**
 
 ```lm2
-document\markup\expat\XML_GetErrorCode(input_parser)
+document.markup\expat\XML_GetErrorCode(input_parser)
 ```
 
 **C implementation:** [xmlparse.c:2931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2931)
@@ -686,7 +686,7 @@ XMLPARSEAPI ( const XML_Feature * ) XML_GetFeatureList ( void )
 **Call shape [`XML_GetFeatureList`](../document.lm2#L67332):**
 
 ```lm2
-document\markup\expat\XML_GetFeatureList()
+document.markup\expat\XML_GetFeatureList()
 ```
 
 **C implementation:** [xmlparse.c:3272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3272)
@@ -716,7 +716,7 @@ XMLPARSEAPI ( int ) XML_GetIdAttributeIndex ( XML_Parser parser )
 **Call shape [`XML_GetIdAttributeIndex`](../document.lm2#L66516):**
 
 ```lm2
-document\markup\expat\XML_GetIdAttributeIndex(input_parser)
+document.markup\expat\XML_GetIdAttributeIndex(input_parser)
 ```
 
 **C implementation:** [xmlparse.c:2054](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2054)
@@ -776,7 +776,7 @@ XMLPARSEAPI ( const char * ) XML_GetInputContext64 ( XML_Parser parser , int64_t
 **Call shape [`XML_GetInputContext64`](../document.lm2#L67239):**
 
 ```lm2
-document\markup\expat\XML_GetInputContext64(input_parser input_offset input_size)
+document.markup\expat\XML_GetInputContext64(input_parser input_offset input_size)
 ```
 
 **C implementation:** [xmlparse.c:2979](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2979)
@@ -805,7 +805,7 @@ XMLPARSEAPI ( void ) XML_GetParsingStatus ( XML_Parser parser , XML_ParsingStatu
 **Call shape [`XML_GetParsingStatus`](../document.lm2#L67174):**
 
 ```lm2
-document\markup\expat\XML_GetParsingStatus(input_parser input_status)
+document.markup\expat\XML_GetParsingStatus(input_parser input_status)
 ```
 
 **C implementation:** [xmlparse.c:2923](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2923)
@@ -837,7 +837,7 @@ XMLPARSEAPI ( enum XML_Prop_Error ) XML_GetPropertyBool ( XML_Parser parser , en
 **Call shape [`XML_GetPropertyBool`](../document.lm2#L67025):**
 
 ```lm2
-document\markup\expat\XML_GetPropertyBool(input_parser input_property input_value)
+document.markup\expat\XML_GetPropertyBool(input_parser input_property input_value)
 ```
 
 **C implementation:** [xmlparse.c:3529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3529)
@@ -869,7 +869,7 @@ XMLPARSEAPI ( enum XML_Prop_Error ) XML_GetPropertyDouble ( XML_Parser parser , 
 **Call shape [`XML_GetPropertyDouble`](../document.lm2#L67039):**
 
 ```lm2
-document\markup\expat\XML_GetPropertyDouble(input_parser input_property input_value)
+document.markup\expat\XML_GetPropertyDouble(input_parser input_property input_value)
 ```
 
 **C implementation:** [xmlparse.c:3556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3556)
@@ -901,7 +901,7 @@ XMLPARSEAPI ( enum XML_Prop_Error ) XML_GetPropertyUInt64 ( XML_Parser parser , 
 **Call shape [`XML_GetPropertyUInt64`](../document.lm2#L67053):**
 
 ```lm2
-document\markup\expat\XML_GetPropertyUInt64(input_parser input_property input_value)
+document.markup\expat\XML_GetPropertyUInt64(input_parser input_property input_value)
 ```
 
 **C implementation:** [xmlparse.c:3585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3585)
@@ -931,7 +931,7 @@ XMLPARSEAPI ( int ) XML_GetSpecifiedAttributeCount ( XML_Parser parser )
 **Call shape [`XML_GetSpecifiedAttributeCount`](../document.lm2#L66521):**
 
 ```lm2
-document\markup\expat\XML_GetSpecifiedAttributeCount(input_parser)
+document.markup\expat\XML_GetSpecifiedAttributeCount(input_parser)
 ```
 
 <a id="worked-capi_7ecae66ef4559ba7"></a>
@@ -941,7 +941,7 @@ Compare the result of `XML_GetSpecifiedAttributeCount` with a threshold of 16, i
 
 ```lm2
 int:
-    measured := document\markup\expat\XML_GetSpecifiedAttributeCount(parser)
+    measured := document.markup\expat\XML_GetSpecifiedAttributeCount(parser)
     atLeast16 := measured >= 16
 ```
 
@@ -973,7 +973,7 @@ XMLPARSEAPI ( void ) XML_MemFree ( XML_Parser parser , void * ptr )
 **Call shape [`XML_MemFree`](../document.lm2#L67142):**
 
 ```lm2
-document\markup\expat\XML_MemFree(input_parser input_ptr)
+document.markup\expat\XML_MemFree(input_parser input_ptr)
 ```
 
 **C implementation:** [xmlparse.c:3108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3108)
@@ -1057,7 +1057,7 @@ XMLPARSEAPI ( enum XML_Status ) XML_Parse ( XML_Parser parser , const char * s ,
 **Call shape [`XML_Parse`](../document.lm2#L66942):**
 
 ```lm2
-document\markup\expat\XML_Parse(input_parser input_s input_len input_isFinal)
+document.markup\expat\XML_Parse(input_parser input_s input_len input_isFinal)
 ```
 
 **C implementation:** [xmlparse.c:2346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2346)
@@ -1079,17 +1079,17 @@ include: "../bindings/extensions/xlsxio_expat.lm2"
 ExpatEvents:
     return: int
     run:
-        parser :document\markup\expat\XML_Parser document\markup\XML_ParserCreate(0)
+        parser :document.markup\expat\XML_Parser document.markup\XML_ParserCreate(0)
         ExpatNative\Events: events
         Standard\memset(@events, 0, sizeof(events))
         Standard\assert(parser != 0)
-        document\markup\XML_SetUserData(parser, @events)
-        document\markup\XML_SetElementHandler(parser, ExpatNative\startCallback(), ExpatNative\endCallback())
-        document\markup\XML_SetCharacterDataHandler(parser, ExpatNative\textCallback())
-        Standard\assert(document\markup\XML_Parse(parser, "<root><value>4", 14, ExpatNative\XML_FALSE()) = ExpatNative\XML_STATUS_OK())
-        Standard\assert(document\markup\XML_Parse(parser, "2</value></root>", 16, ExpatNative\XML_TRUE()) = ExpatNative\XML_STATUS_OK())
+        document.markup\XML_SetUserData(parser, @events)
+        document.markup\XML_SetElementHandler(parser, ExpatNative\startCallback(), ExpatNative\endCallback())
+        document.markup\XML_SetCharacterDataHandler(parser, ExpatNative\textCallback())
+        Standard\assert(document.markup\XML_Parse(parser, "<root><value>4", 14, ExpatNative\XML_FALSE()) = ExpatNative\XML_STATUS_OK())
+        Standard\assert(document.markup\XML_Parse(parser, "2</value></root>", 16, ExpatNative\XML_TRUE()) = ExpatNative\XML_STATUS_OK())
         Standard\assert(events\starts = 2 && events\depth = 0 && Standard\strcmp(@(events\text[0]), "42") = 0)
-        document\markup\XML_ParserFree(parser)
+        document.markup\XML_ParserFree(parser)
         Standard\puts("Expat: 2 elements, text 42")
         return: 0
 ```
@@ -1122,7 +1122,7 @@ XMLPARSEAPI ( enum XML_Status ) XML_Parse64 ( XML_Parser parser , const char * s
 **Call shape [`XML_Parse64`](../document.lm2#L66958):**
 
 ```lm2
-document\markup\expat\XML_Parse64(input_parser input_s input_len input_isFinal)
+document.markup\expat\XML_Parse64(input_parser input_s input_len input_isFinal)
 ```
 
 **C implementation:** [xmlparse.c:2357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2357)
@@ -1154,7 +1154,7 @@ XMLPARSEAPI ( enum XML_Status ) XML_ParseBuffer ( XML_Parser parser , int len , 
 **Call shape [`XML_ParseBuffer`](../document.lm2#L67121):**
 
 ```lm2
-document\markup\expat\XML_ParseBuffer(input_parser input_len input_isFinal)
+document.markup\expat\XML_ParseBuffer(input_parser input_len input_isFinal)
 ```
 
 **C implementation:** [xmlparse.c:2606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2606)
@@ -1206,7 +1206,7 @@ Supply XML on standard input. Example license — MIT (library); upstream-declar
 **Call shape [`XML_ParseBuffer64`](../document.lm2#L67265):**
 
 ```lm2
-document\markup\expat\XML_ParseBuffer64(input_parser input_len input_isFinal)
+document.markup\expat\XML_ParseBuffer64(input_parser input_len input_isFinal)
 ```
 
 **C implementation:** [xmlparse.c:2619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2619)
@@ -1256,7 +1256,7 @@ Supply XML on standard input. Example license — MIT (library); upstream-declar
 **Call shape [`XML_ParserCreate`](../document.lm2#L67351):**
 
 ```lm2
-document\markup\expat\XML_ParserCreate(input_encoding)
+document.markup\expat\XML_ParserCreate(input_encoding)
 ```
 
 **C implementation:** [xmlparse.c:1083](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-1083)
@@ -1287,7 +1287,7 @@ XMLPARSEAPI ( XML_Parser ) XML_ParserCreateNS ( const XML_Char * encoding , XML_
 **Call shape [`XML_ParserCreateNS`](../document.lm2#L67299):**
 
 ```lm2
-document\markup\expat\XML_ParserCreateNS(input_encoding input_namespaceSeparator)
+document.markup\expat\XML_ParserCreateNS(input_encoding input_namespaceSeparator)
 ```
 
 **C implementation:** [xmlparse.c:1088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-1088)
@@ -1319,7 +1319,7 @@ XMLPARSEAPI ( XML_Parser ) XML_ParserCreate_MM ( const XML_Char * encoding , con
 **Call shape [`XML_ParserCreate_MM`](../document.lm2#L67315):**
 
 ```lm2
-document\markup\expat\XML_ParserCreate_MM(input_encoding input_memsuite input_namespaceSeparator)
+document.markup\expat\XML_ParserCreate_MM(input_encoding input_memsuite input_namespaceSeparator)
 ```
 
 **C implementation:** [xmlparse.c:1313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-1313)
@@ -1367,7 +1367,7 @@ Supply XML on standard input. Example license — MIT (library); upstream-declar
 **Call shape [`XML_ParserFree`](../document.lm2#L66571):**
 
 ```lm2
-document\markup\expat\XML_ParserFree(input_parser)
+document.markup\expat\XML_ParserFree(input_parser)
 ```
 
 **C implementation:** [xmlparse.c:1904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-1904)
@@ -1398,7 +1398,7 @@ XMLPARSEAPI ( XML_Bool ) XML_ParserReset ( XML_Parser parser , const XML_Char * 
 **Call shape [`XML_ParserReset`](../document.lm2#L67198):**
 
 ```lm2
-document\markup\expat\XML_ParserReset(input_parser input_encoding)
+document.markup\expat\XML_ParserReset(input_parser input_encoding)
 ```
 
 **C implementation:** [xmlparse.c:1626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-1626)
@@ -1428,7 +1428,7 @@ XMLPARSEAPI ( enum XML_Status ) XML_ResumeParser ( XML_Parser parser )
 **Call shape [`XML_ResumeParser`](../document.lm2#L66507):**
 
 ```lm2
-document\markup\expat\XML_ResumeParser(input_parser)
+document.markup\expat\XML_ResumeParser(input_parser)
 ```
 
 **C implementation:** [xmlparse.c:2881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2881)
@@ -1459,7 +1459,7 @@ XMLPARSEAPI ( XML_Bool ) XML_SetAllocTrackerActivationThreshold ( XML_Parser par
 **Call shape [`XML_SetAllocTrackerActivationThreshold`](../document.lm2#L67278):**
 
 ```lm2
-document\markup\expat\XML_SetAllocTrackerActivationThreshold(input_parser input_activationThresholdBytes)
+document.markup\expat\XML_SetAllocTrackerActivationThreshold(input_parser input_activationThresholdBytes)
 ```
 
 **C implementation:** [xmlparse.c:3417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3417)
@@ -1490,7 +1490,7 @@ XMLPARSEAPI ( XML_Bool ) XML_SetAllocTrackerMaximumAmplification ( XML_Parser pa
 **Call shape [`XML_SetAllocTrackerMaximumAmplification`](../document.lm2#L67080):**
 
 ```lm2
-document\markup\expat\XML_SetAllocTrackerMaximumAmplification(input_parser input_maximumAmplificationFactor)
+document.markup\expat\XML_SetAllocTrackerMaximumAmplification(input_parser input_maximumAmplificationFactor)
 ```
 
 **C implementation:** [xmlparse.c:3393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3393)
@@ -1519,7 +1519,7 @@ XMLPARSEAPI ( void ) XML_SetAttlistDeclHandler ( XML_Parser parser , XML_Attlist
 **Call shape [`XML_SetAttlistDeclHandler`](../document.lm2#L66597):**
 
 ```lm2
-document\markup\expat\XML_SetAttlistDeclHandler(input_parser input_attdecl)
+document.markup\expat\XML_SetAttlistDeclHandler(input_parser input_attdecl)
 ```
 
 **C implementation:** [xmlparse.c:2247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2247)
@@ -1550,7 +1550,7 @@ XMLPARSEAPI ( enum XML_Status ) XML_SetBase ( XML_Parser parser , const XML_Char
 **Call shape [`XML_SetBase`](../document.lm2#L67186):**
 
 ```lm2
-document\markup\expat\XML_SetBase(input_parser input_base)
+document.markup\expat\XML_SetBase(input_parser input_base)
 ```
 
 **C implementation:** [xmlparse.c:2026](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2026)
@@ -1581,7 +1581,7 @@ XMLPARSEAPI ( XML_Bool ) XML_SetBillionLaughsAttackProtectionActivationThreshold
 **Call shape [`XML_SetBillionLaughsAttackProtectionActivationThreshold`](../document.lm2#L67285):**
 
 ```lm2
-document\markup\expat\XML_SetBillionLaughsAttackProtectionActivationThreshold(input_parser input_activationThresholdBytes)
+document.markup\expat\XML_SetBillionLaughsAttackProtectionActivationThreshold(input_parser input_activationThresholdBytes)
 ```
 
 **C implementation:** [xmlparse.c:3365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3365)
@@ -1612,7 +1612,7 @@ XMLPARSEAPI ( XML_Bool ) XML_SetBillionLaughsAttackProtectionMaximumAmplificatio
 **Call shape [`XML_SetBillionLaughsAttackProtectionMaximumAmplification`](../document.lm2#L67086):**
 
 ```lm2
-document\markup\expat\XML_SetBillionLaughsAttackProtectionMaximumAmplification(input_parser input_maximumAmplificationFactor)
+document.markup\expat\XML_SetBillionLaughsAttackProtectionMaximumAmplification(input_parser input_maximumAmplificationFactor)
 ```
 
 **C implementation:** [xmlparse.c:3341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3341)
@@ -1642,7 +1642,7 @@ XMLPARSEAPI ( void ) XML_SetCdataSectionHandler ( XML_Parser parser , XML_StartC
 **Call shape [`XML_SetCdataSectionHandler`](../document.lm2#L66818):**
 
 ```lm2
-document\markup\expat\XML_SetCdataSectionHandler(input_parser input_start input_end)
+document.markup\expat\XML_SetCdataSectionHandler(input_parser input_start input_end)
 ```
 
 **C implementation:** [xmlparse.c:2102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2102)
@@ -1671,7 +1671,7 @@ XMLPARSEAPI ( void ) XML_SetCharacterDataHandler ( XML_Parser parser , XML_Chara
 **Call shape [`XML_SetCharacterDataHandler`](../document.lm2#L66644):**
 
 ```lm2
-document\markup\expat\XML_SetCharacterDataHandler(input_parser input_handler)
+document.markup\expat\XML_SetCharacterDataHandler(input_parser input_handler)
 ```
 
 **C implementation:** [xmlparse.c:2082](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2082)
@@ -1700,7 +1700,7 @@ XMLPARSEAPI ( void ) XML_SetCommentHandler ( XML_Parser parser , XML_CommentHand
 **Call shape [`XML_SetCommentHandler`](../document.lm2#L66655):**
 
 ```lm2
-document\markup\expat\XML_SetCommentHandler(input_parser input_handler)
+document.markup\expat\XML_SetCommentHandler(input_parser input_handler)
 ```
 
 **C implementation:** [xmlparse.c:2096](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2096)
@@ -1729,7 +1729,7 @@ XMLPARSEAPI ( void ) XML_SetDefaultHandler ( XML_Parser parser , XML_DefaultHand
 **Call shape [`XML_SetDefaultHandler`](../document.lm2#L66666):**
 
 ```lm2
-document\markup\expat\XML_SetDefaultHandler(input_parser input_handler)
+document.markup\expat\XML_SetDefaultHandler(input_parser input_handler)
 ```
 
 **C implementation:** [xmlparse.c:2126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2126)
@@ -1758,7 +1758,7 @@ XMLPARSEAPI ( void ) XML_SetDefaultHandlerExpand ( XML_Parser parser , XML_Defau
 **Call shape [`XML_SetDefaultHandlerExpand`](../document.lm2#L66672):**
 
 ```lm2
-document\markup\expat\XML_SetDefaultHandlerExpand(input_parser input_handler)
+document.markup\expat\XML_SetDefaultHandlerExpand(input_parser input_handler)
 ```
 
 **C implementation:** [xmlparse.c:2134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2134)
@@ -1788,7 +1788,7 @@ XMLPARSEAPI ( void ) XML_SetDoctypeDeclHandler ( XML_Parser parser , XML_StartDo
 **Call shape [`XML_SetDoctypeDeclHandler`](../document.lm2#L66842):**
 
 ```lm2
-document\markup\expat\XML_SetDoctypeDeclHandler(input_parser input_start input_end)
+document.markup\expat\XML_SetDoctypeDeclHandler(input_parser input_start input_end)
 ```
 
 **C implementation:** [xmlparse.c:2142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2142)
@@ -1837,7 +1837,7 @@ Supply XML on standard input. Example license — MIT (library); upstream-declar
 **Call shape [`XML_SetElementDeclHandler`](../document.lm2#L66683):**
 
 ```lm2
-document\markup\expat\XML_SetElementDeclHandler(input_parser input_eldecl)
+document.markup\expat\XML_SetElementDeclHandler(input_parser input_eldecl)
 ```
 
 **C implementation:** [xmlparse.c:2241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2241)
@@ -1887,7 +1887,7 @@ Supply XML on standard input. Example license — MIT (library); upstream-declar
 **Call shape [`XML_SetElementHandler`](../document.lm2#L66866):**
 
 ```lm2
-document\markup\expat\XML_SetElementHandler(input_parser input_start input_end)
+document.markup\expat\XML_SetElementHandler(input_parser input_start input_end)
 ```
 
 **C implementation:** [xmlparse.c:2061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2061)
@@ -1918,7 +1918,7 @@ XMLPARSEAPI ( enum XML_Status ) XML_SetEncoding ( XML_Parser parser , const XML_
 **Call shape [`XML_SetEncoding`](../document.lm2#L67210):**
 
 ```lm2
-document\markup\expat\XML_SetEncoding(input_parser input_encoding)
+document.markup\expat\XML_SetEncoding(input_parser input_encoding)
 ```
 
 **C implementation:** [xmlparse.c:1693](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-1693)
@@ -1947,7 +1947,7 @@ XMLPARSEAPI ( void ) XML_SetEndCdataSectionHandler ( XML_Parser parser , XML_End
 **Call shape [`XML_SetEndCdataSectionHandler`](../document.lm2#L66694):**
 
 ```lm2
-document\markup\expat\XML_SetEndCdataSectionHandler(input_parser input_end)
+document.markup\expat\XML_SetEndCdataSectionHandler(input_parser input_end)
 ```
 
 **C implementation:** [xmlparse.c:2119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2119)
@@ -1976,7 +1976,7 @@ XMLPARSEAPI ( void ) XML_SetEndDoctypeDeclHandler ( XML_Parser parser , XML_EndD
 **Call shape [`XML_SetEndDoctypeDeclHandler`](../document.lm2#L66705):**
 
 ```lm2
-document\markup\expat\XML_SetEndDoctypeDeclHandler(input_parser input_end)
+document.markup\expat\XML_SetEndDoctypeDeclHandler(input_parser input_end)
 ```
 
 **C implementation:** [xmlparse.c:2158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2158)
@@ -2005,7 +2005,7 @@ XMLPARSEAPI ( void ) XML_SetEndElementHandler ( XML_Parser parser , XML_EndEleme
 **Call shape [`XML_SetEndElementHandler`](../document.lm2#L66716):**
 
 ```lm2
-document\markup\expat\XML_SetEndElementHandler(input_parser input_handler)
+document.markup\expat\XML_SetEndElementHandler(input_parser input_handler)
 ```
 
 **C implementation:** [xmlparse.c:2076](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2076)
@@ -2034,7 +2034,7 @@ XMLPARSEAPI ( void ) XML_SetEndNamespaceDeclHandler ( XML_Parser parser , XML_En
 **Call shape [`XML_SetEndNamespaceDeclHandler`](../document.lm2#L66727):**
 
 ```lm2
-document\markup\expat\XML_SetEndNamespaceDeclHandler(input_parser input_end)
+document.markup\expat\XML_SetEndNamespaceDeclHandler(input_parser input_end)
 ```
 
 **C implementation:** [xmlparse.c:2194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2194)
@@ -2063,7 +2063,7 @@ XMLPARSEAPI ( void ) XML_SetEntityDeclHandler ( XML_Parser parser , XML_EntityDe
 **Call shape [`XML_SetEntityDeclHandler`](../document.lm2#L66738):**
 
 ```lm2
-document\markup\expat\XML_SetEntityDeclHandler(input_parser input_handler)
+document.markup\expat\XML_SetEntityDeclHandler(input_parser input_handler)
 ```
 
 **C implementation:** [xmlparse.c:2253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2253)
@@ -2092,7 +2092,7 @@ XMLPARSEAPI ( void ) XML_SetExternalEntityRefHandler ( XML_Parser parser , XML_E
 **Call shape [`XML_SetExternalEntityRefHandler`](../document.lm2#L66749):**
 
 ```lm2
-document\markup\expat\XML_SetExternalEntityRefHandler(input_parser input_handler)
+document.markup\expat\XML_SetExternalEntityRefHandler(input_parser input_handler)
 ```
 
 **C implementation:** [xmlparse.c:2208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2208)
@@ -2121,7 +2121,7 @@ XMLPARSEAPI ( void ) XML_SetExternalEntityRefHandlerArg ( XML_Parser parser , vo
 **Call shape [`XML_SetExternalEntityRefHandlerArg`](../document.lm2#L67132):**
 
 ```lm2
-document\markup\expat\XML_SetExternalEntityRefHandlerArg(input_parser input_arg)
+document.markup\expat\XML_SetExternalEntityRefHandlerArg(input_parser input_arg)
 ```
 
 **C implementation:** [xmlparse.c:2215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2215)
@@ -2179,7 +2179,7 @@ XMLPARSEAPI ( XML_Bool ) XML_SetHashSalt16Bytes ( XML_Parser parser , const uint
 **Call shape [`XML_SetHashSalt16Bytes`](../document.lm2#L66970):**
 
 ```lm2
-document\markup\expat\XML_SetHashSalt16Bytes(input_parser input_entropy)
+document.markup\expat\XML_SetHashSalt16Bytes(input_parser input_entropy)
 ```
 
 <a id="worked-capi_b6cc821d0286eb16"></a>
@@ -2189,11 +2189,11 @@ Collect the inputs of `XML_SetHashSalt16Bytes` in one method description.
 
 ```lm2
 ReadXMLSetHashSalt16Bytes:
-    parser :document\markup\expat\XML_Parser
+    parser :document.markup\expat\XML_Parser
     const: entropy :@[]uint8_t
-    return: document\markup\expat\XML_Bool
+    return: document.markup\expat\XML_Bool
     run:
-        return: document\markup\expat\XML_SetHashSalt16Bytes(parser entropy)
+        return: document.markup\expat\XML_SetHashSalt16Bytes(parser entropy)
 ```
 
 Calling `run` yields a `XML_Bool` value that another method of the same input type can receive.
@@ -2225,7 +2225,7 @@ XMLPARSEAPI ( void ) XML_SetNamespaceDeclHandler ( XML_Parser parser , XML_Start
 **Call shape [`XML_SetNamespaceDeclHandler`](../document.lm2#L66890):**
 
 ```lm2
-document\markup\expat\XML_SetNamespaceDeclHandler(input_parser input_start input_end)
+document.markup\expat\XML_SetNamespaceDeclHandler(input_parser input_start input_end)
 ```
 
 **C implementation:** [xmlparse.c:2177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2177)
@@ -2254,7 +2254,7 @@ XMLPARSEAPI ( void ) XML_SetNotStandaloneHandler ( XML_Parser parser , XML_NotSt
 **Call shape [`XML_SetNotStandaloneHandler`](../document.lm2#L66761):**
 
 ```lm2
-document\markup\expat\XML_SetNotStandaloneHandler(input_parser input_handler)
+document.markup\expat\XML_SetNotStandaloneHandler(input_parser input_handler)
 ```
 
 **C implementation:** [xmlparse.c:2201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2201)
@@ -2283,7 +2283,7 @@ XMLPARSEAPI ( void ) XML_SetNotationDeclHandler ( XML_Parser parser , XML_Notati
 **Call shape [`XML_SetNotationDeclHandler`](../document.lm2#L66772):**
 
 ```lm2
-document\markup\expat\XML_SetNotationDeclHandler(input_parser input_handler)
+document.markup\expat\XML_SetNotationDeclHandler(input_parser input_handler)
 ```
 
 **C implementation:** [xmlparse.c:2171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2171)
@@ -2314,7 +2314,7 @@ XMLPARSEAPI ( int ) XML_SetParamEntityParsing ( XML_Parser parser , enum XML_Par
 **Call shape [`XML_SetParamEntityParsing`](../document.lm2#L66983):**
 
 ```lm2
-document\markup\expat\XML_SetParamEntityParsing(input_parser input_parsing)
+document.markup\expat\XML_SetParamEntityParsing(input_parser input_parsing)
 ```
 
 **C implementation:** [xmlparse.c:2265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2265)
@@ -2343,7 +2343,7 @@ XMLPARSEAPI ( void ) XML_SetProcessingInstructionHandler ( XML_Parser parser , X
 **Call shape [`XML_SetProcessingInstructionHandler`](../document.lm2#L66783):**
 
 ```lm2
-document\markup\expat\XML_SetProcessingInstructionHandler(input_parser input_handler)
+document.markup\expat\XML_SetProcessingInstructionHandler(input_parser input_handler)
 ```
 
 **C implementation:** [xmlparse.c:2089](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2089)
@@ -2375,7 +2375,7 @@ XMLPARSEAPI ( enum XML_Prop_Error ) XML_SetPropertyBool ( XML_Parser parser , en
 **Call shape [`XML_SetPropertyBool`](../document.lm2#L66997):**
 
 ```lm2
-document\markup\expat\XML_SetPropertyBool(input_parser input_property input_value)
+document.markup\expat\XML_SetPropertyBool(input_parser input_property input_value)
 ```
 
 **C implementation:** [xmlparse.c:3447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3447)
@@ -2407,7 +2407,7 @@ XMLPARSEAPI ( enum XML_Prop_Error ) XML_SetPropertyDouble ( XML_Parser parser , 
 **Call shape [`XML_SetPropertyDouble`](../document.lm2#L67011):**
 
 ```lm2
-document\markup\expat\XML_SetPropertyDouble(input_parser input_property input_value)
+document.markup\expat\XML_SetPropertyDouble(input_parser input_property input_value)
 ```
 
 **C implementation:** [xmlparse.c:3470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3470)
@@ -2439,7 +2439,7 @@ XMLPARSEAPI ( enum XML_Prop_Error ) XML_SetPropertyUInt64 ( XML_Parser parser , 
 **Call shape [`XML_SetPropertyUInt64`](../document.lm2#L67067):**
 
 ```lm2
-document\markup\expat\XML_SetPropertyUInt64(input_parser input_property input_value)
+document.markup\expat\XML_SetPropertyUInt64(input_parser input_property input_value)
 ```
 
 **C implementation:** [xmlparse.c:3499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3499)
@@ -2470,7 +2470,7 @@ XMLPARSEAPI ( XML_Bool ) XML_SetReparseDeferralEnabled ( XML_Parser parser , XML
 **Call shape [`XML_SetReparseDeferralEnabled`](../document.lm2#L66610):**
 
 ```lm2
-document\markup\expat\XML_SetReparseDeferralEnabled(input_parser input_enabled)
+document.markup\expat\XML_SetReparseDeferralEnabled(input_parser input_enabled)
 ```
 
 **C implementation:** [xmlparse.c:3440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3440)
@@ -2499,7 +2499,7 @@ XMLPARSEAPI ( void ) XML_SetReturnNSTriplet ( XML_Parser parser , int do_nst )
 **Call shape [`XML_SetReturnNSTriplet`](../document.lm2#L67097):**
 
 ```lm2
-document\markup\expat\XML_SetReturnNSTriplet(input_parser input_do_nst)
+document.markup\expat\XML_SetReturnNSTriplet(input_parser input_do_nst)
 ```
 
 **C implementation:** [xmlparse.c:2006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2006)
@@ -2528,7 +2528,7 @@ XMLPARSEAPI ( void ) XML_SetSkippedEntityHandler ( XML_Parser parser , XML_Skipp
 **Call shape [`XML_SetSkippedEntityHandler`](../document.lm2#L66794):**
 
 ```lm2
-document\markup\expat\XML_SetSkippedEntityHandler(input_parser input_handler)
+document.markup\expat\XML_SetSkippedEntityHandler(input_parser input_handler)
 ```
 
 **C implementation:** [xmlparse.c:2225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2225)
@@ -2557,7 +2557,7 @@ XMLPARSEAPI ( void ) XML_SetStartCdataSectionHandler ( XML_Parser parser , XML_S
 **Call shape [`XML_SetStartCdataSectionHandler`](../document.lm2#L66805):**
 
 ```lm2
-document\markup\expat\XML_SetStartCdataSectionHandler(input_parser input_start)
+document.markup\expat\XML_SetStartCdataSectionHandler(input_parser input_start)
 ```
 
 **C implementation:** [xmlparse.c:2112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2112)
@@ -2586,7 +2586,7 @@ XMLPARSEAPI ( void ) XML_SetStartDoctypeDeclHandler ( XML_Parser parser , XML_St
 **Call shape [`XML_SetStartDoctypeDeclHandler`](../document.lm2#L66829):**
 
 ```lm2
-document\markup\expat\XML_SetStartDoctypeDeclHandler(input_parser input_start)
+document.markup\expat\XML_SetStartDoctypeDeclHandler(input_parser input_start)
 ```
 
 **C implementation:** [xmlparse.c:2151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2151)
@@ -2615,7 +2615,7 @@ XMLPARSEAPI ( void ) XML_SetStartElementHandler ( XML_Parser parser , XML_StartE
 **Call shape [`XML_SetStartElementHandler`](../document.lm2#L66853):**
 
 ```lm2
-document\markup\expat\XML_SetStartElementHandler(input_parser input_handler)
+document.markup\expat\XML_SetStartElementHandler(input_parser input_handler)
 ```
 
 **C implementation:** [xmlparse.c:2070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2070)
@@ -2644,7 +2644,7 @@ XMLPARSEAPI ( void ) XML_SetStartNamespaceDeclHandler ( XML_Parser parser , XML_
 **Call shape [`XML_SetStartNamespaceDeclHandler`](../document.lm2#L66877):**
 
 ```lm2
-document\markup\expat\XML_SetStartNamespaceDeclHandler(input_parser input_start)
+document.markup\expat\XML_SetStartNamespaceDeclHandler(input_parser input_start)
 ```
 
 **C implementation:** [xmlparse.c:2187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2187)
@@ -2674,7 +2674,7 @@ XMLPARSEAPI ( void ) XML_SetUnknownEncodingHandler ( XML_Parser parser , XML_Unk
 **Call shape [`XML_SetUnknownEncodingHandler`](../document.lm2#L66904):**
 
 ```lm2
-document\markup\expat\XML_SetUnknownEncodingHandler(input_parser input_handler input_encodingHandlerData)
+document.markup\expat\XML_SetUnknownEncodingHandler(input_parser input_handler input_encodingHandlerData)
 ```
 
 **C implementation:** [xmlparse.c:2232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2232)
@@ -2703,7 +2703,7 @@ XMLPARSEAPI ( void ) XML_SetUnparsedEntityDeclHandler ( XML_Parser parser , XML_
 **Call shape [`XML_SetUnparsedEntityDeclHandler`](../document.lm2#L66915):**
 
 ```lm2
-document\markup\expat\XML_SetUnparsedEntityDeclHandler(input_parser input_handler)
+document.markup\expat\XML_SetUnparsedEntityDeclHandler(input_parser input_handler)
 ```
 
 **C implementation:** [xmlparse.c:2164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2164)
@@ -2752,7 +2752,7 @@ Supply XML on standard input. Example license — MIT (library); upstream-declar
 **Call shape [`XML_SetUserData`](../document.lm2#L67152):**
 
 ```lm2
-document\markup\expat\XML_SetUserData(input_parser input_userData)
+document.markup\expat\XML_SetUserData(input_parser input_userData)
 ```
 
 **C implementation:** [xmlparse.c:2016](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2016)
@@ -2781,7 +2781,7 @@ XMLPARSEAPI ( void ) XML_SetXmlDeclHandler ( XML_Parser parser , XML_XmlDeclHand
 **Call shape [`XML_SetXmlDeclHandler`](../document.lm2#L66927):**
 
 ```lm2
-document\markup\expat\XML_SetXmlDeclHandler(input_parser input_xmldecl)
+document.markup\expat\XML_SetXmlDeclHandler(input_parser input_xmldecl)
 ```
 
 **C implementation:** [xmlparse.c:2259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2259)
@@ -2832,7 +2832,7 @@ Supply XML on standard input. Example license — MIT (library); upstream-declar
 **Call shape [`XML_StopParser`](../document.lm2#L66621):**
 
 ```lm2
-document\markup\expat\XML_StopParser(input_parser input_resumable)
+document.markup\expat\XML_StopParser(input_parser input_resumable)
 ```
 
 **C implementation:** [xmlparse.c:2845](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2845)
@@ -2863,7 +2863,7 @@ XMLPARSEAPI ( enum XML_Error ) XML_UseForeignDTD ( XML_Parser parser , XML_Bool 
 **Call shape [`XML_UseForeignDTD`](../document.lm2#L66633):**
 
 ```lm2
-document\markup\expat\XML_UseForeignDTD(input_parser input_useDTD)
+document.markup\expat\XML_UseForeignDTD(input_parser input_useDTD)
 ```
 
 **C implementation:** [xmlparse.c:1990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-1990)
@@ -2891,7 +2891,7 @@ XMLPARSEAPI ( void ) XML_UseParserAsHandlerArg ( XML_Parser parser )
 **Call shape [`XML_UseParserAsHandlerArg`](../document.lm2#L66576):**
 
 ```lm2
-document\markup\expat\XML_UseParserAsHandlerArg(input_parser)
+document.markup\expat\XML_UseParserAsHandlerArg(input_parser)
 ```
 
 **C implementation:** [xmlparse.c:1984](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-1984)

@@ -15,7 +15,7 @@ class CoreCatalogueTests(unittest.TestCase):
     def test_identity_keeps_automatic_type_and_returns_the_explicit_value(self):
         rows = project_records(CORE / "inventory.lmx")
         self.assertEqual(rows, json.loads((CORE / "inventory.json").read_text()))
-        identity, = (row for row in rows if row["path"] == "call\\identity")
+        identity, = (row for row in rows if row["path"] == "call.identity")
         self.assertEqual(identity["signature"], "identity(arg)")
         self.assertEqual(identity["declaredInputs"], ["T :lmx", "arg :T"])
         self.assertEqual(identity["computedTypeInputs"], ["arg :T"])

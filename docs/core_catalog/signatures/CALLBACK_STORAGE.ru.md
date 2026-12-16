@@ -7,9 +7,9 @@
 
 | C-договор | Нативный тип в L2 | Что передаётся |
 |---|---|---|
-| `json_malloc_t` — typedef function pointer | `document\json\jansson\json_malloc_t` | Значение указателя на функцию |
-| `json_malloc_t *` | `@document\json\jansson\json_malloc_t` | Адрес ячейки с таким значением |
-| `json_malloc_t **` | `@@document\json\jansson\json_malloc_t` | Дополнительный уровень косвенности |
+| `json_malloc_t` — typedef function pointer | `document.json\jansson\json_malloc_t` | Значение указателя на функцию |
+| `json_malloc_t *` | `@document.json\jansson\json_malloc_t` | Адрес ячейки с таким значением |
+| `json_malloc_t **` | `@@document.json\jansson\json_malloc_t` | Дополнительный уровень косвенности |
 | Массив ячеек function pointer в параметре | Точный нативный тип с обычным C parameter adjustment | Адрес соответствующего элемента/массива с сохранёнными внутренними размерностями |
 | `typedef void F(int);` и параметр `F *` | `@library\F`, где `library` — область описания `F` | Указатель на функцию, поскольку `F` обозначает функцию |
 

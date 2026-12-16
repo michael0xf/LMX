@@ -9,11 +9,11 @@ Pass an empty C string as the path to TinyDir and supply storage for a directory
 
 ```lm2
 EmptyDirectoryName:
-    directory :@os\path\tinydir\tinydir_dir
+    directory :@os.path\tinydir\tinydir_dir
     const: path :@char
     return: int
     run:
-        return: os\path\tinydir\tinydir_open(directory path)
+        return: os.path\tinydir\tinydir_open(directory path)
 ```
 
 Result −1 signals failure. The directory object is not ready for reading files.
@@ -65,7 +65,7 @@ Supply a readable local directory. The program reads file metadata. Example lice
 **Call shape [`tinydir_close`](../os.lm2#L6511):**
 
 ```lm2
-os\path\tinydir\tinydir_close(input_dir)
+os.path\tinydir\tinydir_close(input_dir)
 ```
 
 **Implementation in header:** [tinydir.h:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-424) · [LMX adapter: os.lm2:6507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6507)
@@ -116,7 +116,7 @@ Supply a readable local directory. The program reads file metadata. Example lice
 **Call shape [`tinydir_file_open`](../os.lm2#L6493):**
 
 ```lm2
-os\path\tinydir\tinydir_file_open(input_file input_path)
+os.path\tinydir\tinydir_file_open(input_file input_path)
 ```
 
 **Implementation in header:** [tinydir.h:640](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-640) · [LMX adapter: os.lm2:6485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6485)
@@ -141,8 +141,8 @@ MoreSystemsTinydirFile:
         Standard\assert(output != 0)
         Standard\assert(Standard\fputs("name,value\n" output) >= 0)
         Standard\assert(Standard\fclose(output) = 0)
-        file :os\path\tinydir\tinydir_file
-        Standard\assert(os\path\tinydir\tinydir_file_open(@file "report.csv") = 0)
+        file :os.path\tinydir\tinydir_file
+        Standard\assert(os.path\tinydir\tinydir_file_open(@file "report.csv") = 0)
         Standard\assert(file\is_reg != 0 && file\is_dir = 0)
         Standard\assert(Standard\strcmp(file\name "report.csv") = 0 && Standard\strcmp(file\extension "csv") = 0)
         Standard\assert(Standard\remove("report.csv") = 0)
@@ -195,7 +195,7 @@ Supply a readable local directory. The program reads file metadata. Example lice
 **Call shape [`tinydir_next`](../os.lm2#L6503):**
 
 ```lm2
-os\path\tinydir\tinydir_next(input_dir)
+os.path\tinydir\tinydir_next(input_dir)
 ```
 
 **Implementation in header:** [tinydir.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-457) · [LMX adapter: os.lm2:6498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6498)
@@ -248,7 +248,7 @@ Supply a readable local directory. The program reads file metadata. Example lice
 **Call shape [`tinydir_open`](../os.lm2#L6462):**
 
 ```lm2
-os\path\tinydir\tinydir_open(input_dir input_path)
+os.path\tinydir\tinydir_open(input_dir input_path)
 ```
 
 **Implementation in header:** [tinydir.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-270) · [LMX adapter: os.lm2:6454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6454)
@@ -299,7 +299,7 @@ Supply a readable local directory. The program reads file metadata. Example lice
 **Call shape [`tinydir_open_sorted`](../os.lm2#L6468):**
 
 ```lm2
-os\path\tinydir\tinydir_open_sorted(input_dir input_path)
+os.path\tinydir\tinydir_open_sorted(input_dir input_path)
 ```
 
 **Implementation in header:** [tinydir.h:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-361) · [LMX adapter: os.lm2:6454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6454)
@@ -330,7 +330,7 @@ __attribute__ ( ( unused ) ) static int tinydir_open_subdir_n ( tinydir_dir * di
 **Call shape [`tinydir_open_subdir_n`](../os.lm2#L6480):**
 
 ```lm2
-os\path\tinydir\tinydir_open_subdir_n(input_dir input_i)
+os.path\tinydir\tinydir_open_subdir_n(input_dir input_i)
 ```
 
 **Implementation in header:** [tinydir.h:614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-614) · [LMX adapter: os.lm2:6473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6473)
@@ -381,7 +381,7 @@ Supply a readable local directory. The program reads file metadata. Example lice
 **Call shape [`tinydir_readfile`](../os.lm2#L6433):**
 
 ```lm2
-os\path\tinydir\tinydir_readfile(input_dir input_file)
+os.path\tinydir\tinydir_readfile(input_dir input_file)
 ```
 
 **Implementation in header:** [tinydir.h:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-504) · [LMX adapter: os.lm2:6424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6424)
@@ -433,7 +433,7 @@ Supply a readable local directory. The program reads file metadata. Example lice
 **Call shape [`tinydir_readfile_n`](../os.lm2#L6449):**
 
 ```lm2
-os\path\tinydir\tinydir_readfile_n(input_dir input_file input_i)
+os.path\tinydir\tinydir_readfile_n(input_dir input_file input_i)
 ```
 
 **Implementation in header:** [tinydir.h:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-594) · [LMX adapter: os.lm2:6438](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6438)

@@ -12,7 +12,7 @@ PositiveAngle:
     return: double
     run:
         radians :double -0.1
-        return: astro\erfa\eraAnp(radians)
+        return: astro.erfa\eraAnp(radians)
 ```
 
 Adding a full turn gives about 6.183 radians without changing the direction.
@@ -58,7 +58,7 @@ void eraA2af ( int ndp , double angle , char * sign , int idmsf [ 4 ] )
 **Call shape [`eraA2af`](../astro.lm2#L3058):**
 
 ```lm2
-astro\erfa\eraA2af(input_ndp input_angle input_sign input_idmsf)
+astro.erfa\eraA2af(input_ndp input_angle input_sign input_idmsf)
 ```
 
 **C implementation:** [a2af.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fa2af.c&lang=en#line-4)
@@ -89,7 +89,7 @@ void eraA2tf ( int ndp , double angle , char * sign , int ihmsf [ 4 ] )
 **Call shape [`eraA2tf`](../astro.lm2#L3072):**
 
 ```lm2
-astro\erfa\eraA2tf(input_ndp input_angle input_sign input_ihmsf)
+astro.erfa\eraA2tf(input_ndp input_angle input_sign input_ihmsf)
 ```
 
 **C implementation:** [a2tf.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fa2tf.c&lang=en#line-4)
@@ -123,7 +123,7 @@ void eraAb ( double pnat [ 3 ] , double v [ 3 ] , double s , double bm1 , double
 **Call shape [`eraAb`](../astro.lm2#L889):**
 
 ```lm2
-astro\erfa\eraAb(input_pnat input_v input_s input_bm1 input_ppr)
+astro.erfa\eraAb(input_pnat input_v input_s input_bm1 input_ppr)
 ```
 
 **C implementation:** [ab.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fab.c&lang=en#line-4)
@@ -157,7 +157,7 @@ void eraAe2hd ( double az , double el , double phi , double * ha , double * dec 
 **Call shape [`eraAe2hd`](../astro.lm2#L2319):**
 
 ```lm2
-astro\erfa\eraAe2hd(input_az input_el input_phi input_ha input_dec)
+astro.erfa\eraAe2hd(input_az input_el input_phi input_ha input_dec)
 ```
 
 **C implementation:** [ae2hd.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fae2hd.c&lang=en#line-3)
@@ -191,7 +191,7 @@ int eraAf2a ( char s , int ideg , int iamin , double asec , double * rad )
 **Call shape [`eraAf2a`](../astro.lm2#L518):**
 
 ```lm2
-astro\erfa\eraAf2a(input_s input_ideg input_iamin input_asec input_rad)
+astro.erfa\eraAf2a(input_s input_ideg input_iamin input_asec input_rad)
 ```
 
 **C implementation:** [af2a.c:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Faf2a.c&lang=en#line-5)
@@ -221,7 +221,7 @@ double eraAnp ( double a )
 **LMX example:**
 
 ```lm2
-astro\erfa\eraAnp(-0.1)
+astro.erfa\eraAnp(-0.1)
 ```
 
 Expected result — `6.183185307179587`.
@@ -229,7 +229,7 @@ Expected result — `6.183185307179587`.
 **Call shape [`eraAnp`](../astro.lm2#L13):**
 
 ```lm2
-astro\erfa\eraAnp(input_a)
+astro.erfa\eraAnp(input_a)
 ```
 
 **C implementation:** [anp.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fanp.c&lang=en#line-4)
@@ -259,7 +259,7 @@ double eraAnpm ( double a )
 **Call shape [`eraAnpm`](../astro.lm2#L18):**
 
 ```lm2
-astro\erfa\eraAnpm(input_a)
+astro.erfa\eraAnpm(input_a)
 ```
 
 <a id="worked-capi_f8c98d4361137977"></a>
@@ -268,7 +268,7 @@ astro\erfa\eraAnpm(input_a)
 Measure how far the result of `eraAnpm` lies from `reference`.
 
 ```lm2
-double: observed := astro\erfa\eraAnpm(a), difference := observed - reference
+double: observed := astro.erfa\eraAnpm(a), difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -302,7 +302,7 @@ void eraApcg ( double date1 , double date2 , double ebpv [ 2 ] [ 3 ] , double eh
 **Call shape [`eraApcg`](../astro.lm2#L1240):**
 
 ```lm2
-astro\erfa\eraApcg(input_date1 input_date2 input_ebpv input_ehp input_astrom)
+astro.erfa\eraApcg(input_date1 input_date2 input_ebpv input_ehp input_astrom)
 ```
 
 **C implementation:** [apcg.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fapcg.c&lang=en#line-3)
@@ -332,7 +332,7 @@ void eraApcg13 ( double date1 , double date2 , eraASTROM * astrom )
 **Call shape [`eraApcg13`](../astro.lm2#L2853):**
 
 ```lm2
-astro\erfa\eraApcg13(input_date1 input_date2 input_astrom)
+astro.erfa\eraApcg13(input_date1 input_date2 input_astrom)
 ```
 
 **C implementation:** [apcg13.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fapcg13.c&lang=en#line-3)
@@ -367,7 +367,7 @@ void eraApci ( double date1 , double date2 , double ebpv [ 2 ] [ 3 ] , double eh
 **Call shape [`eraApci`](../astro.lm2#L1224):**
 
 ```lm2
-astro\erfa\eraApci(input_date1 input_date2 input_ebpv input_ehp input_x input_y input_s input_astrom)
+astro.erfa\eraApci(input_date1 input_date2 input_ebpv input_ehp input_x input_y input_s input_astrom)
 ```
 
 **C implementation:** [apci.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fapci.c&lang=en#line-3)
@@ -398,7 +398,7 @@ void eraApci13 ( double date1 , double date2 , eraASTROM * astrom , double * eo 
 **Call shape [`eraApci13`](../astro.lm2#L2897):**
 
 ```lm2
-astro\erfa\eraApci13(input_date1 input_date2 input_astrom input_eo)
+astro.erfa\eraApci13(input_date1 input_date2 input_astrom input_eo)
 ```
 
 **C implementation:** [apci13.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fapci13.c&lang=en#line-3)
@@ -442,7 +442,7 @@ void eraApco ( double date1 , double date2 , double ebpv [ 2 ] [ 3 ] , double eh
 **Call shape [`eraApco`](../astro.lm2#L1204):**
 
 ```lm2
-astro\erfa\eraApco(input_date1 input_date2 input_ebpv input_ehp input_x input_y input_s input_theta input_elong input_phi input_hm input_xp input_yp input_sp input_refa input_refb input_astrom)
+astro.erfa\eraApco(input_date1 input_date2 input_ebpv input_ehp input_x input_y input_s input_theta input_elong input_phi input_hm input_xp input_yp input_sp input_refa input_refb input_astrom)
 ```
 
 **C implementation:** [apco.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fapco.c&lang=en#line-4)
@@ -485,7 +485,7 @@ int eraApco13 ( double utc1 , double utc2 , double dut1 , double elong , double 
 **Call shape [`eraApco13`](../astro.lm2#L1832):**
 
 ```lm2
-astro\erfa\eraApco13(input_utc1 input_utc2 input_dut1 input_elong input_phi input_hm input_xp input_yp input_phpa input_tc input_rh input_wl input_astrom input_eo)
+astro.erfa\eraApco13(input_utc1 input_utc2 input_dut1 input_elong input_phi input_hm input_xp input_yp input_phpa input_tc input_rh input_wl input_astrom input_eo)
 ```
 
 **C implementation:** [apco13.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fapco13.c&lang=en#line-4)
@@ -518,7 +518,7 @@ void eraApcs ( double date1 , double date2 , double pv [ 2 ] [ 3 ] , double ebpv
 **Call shape [`eraApcs`](../astro.lm2#L1148):**
 
 ```lm2
-astro\erfa\eraApcs(input_date1 input_date2 input_pv input_ebpv input_ehp input_astrom)
+astro.erfa\eraApcs(input_date1 input_date2 input_pv input_ebpv input_ehp input_astrom)
 ```
 
 **C implementation:** [apcs.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fapcs.c&lang=en#line-4)
@@ -549,7 +549,7 @@ void eraApcs13 ( double date1 , double date2 , double pv [ 2 ] [ 3 ] , eraASTROM
 **Call shape [`eraApcs13`](../astro.lm2#L1254):**
 
 ```lm2
-astro\erfa\eraApcs13(input_date1 input_date2 input_pv input_astrom)
+astro.erfa\eraApcs13(input_date1 input_date2 input_pv input_astrom)
 ```
 
 **C implementation:** [apcs13.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fapcs13.c&lang=en#line-3)
@@ -578,7 +578,7 @@ void eraAper ( double theta , eraASTROM * astrom )
 **Call shape [`eraAper`](../astro.lm2#L2995):**
 
 ```lm2
-astro\erfa\eraAper(input_theta input_astrom)
+astro.erfa\eraAper(input_theta input_astrom)
 ```
 
 **C implementation:** [aper.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Faper.c&lang=en#line-3)
@@ -608,7 +608,7 @@ void eraAper13 ( double ut11 , double ut12 , eraASTROM * astrom )
 **Call shape [`eraAper13`](../astro.lm2#L2864):**
 
 ```lm2
-astro\erfa\eraAper13(input_ut11 input_ut12 input_astrom)
+astro.erfa\eraAper13(input_ut11 input_ut12 input_astrom)
 ```
 
 **C implementation:** [aper13.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Faper13.c&lang=en#line-3)
@@ -645,7 +645,7 @@ void eraApio ( double sp , double theta , double elong , double phi , double hm 
 **Call shape [`eraApio`](../astro.lm2#L1908):**
 
 ```lm2
-astro\erfa\eraApio(input_sp input_theta input_elong input_phi input_hm input_xp input_yp input_refa input_refb input_astrom)
+astro.erfa\eraApio(input_sp input_theta input_elong input_phi input_hm input_xp input_yp input_refa input_refb input_astrom)
 ```
 
 **C implementation:** [apio.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fapio.c&lang=en#line-4)
@@ -687,7 +687,7 @@ int eraApio13 ( double utc1 , double utc2 , double dut1 , double elong , double 
 **Call shape [`eraApio13`](../astro.lm2#L1889):**
 
 ```lm2
-astro\erfa\eraApio13(input_utc1 input_utc2 input_dut1 input_elong input_phi input_hm input_xp input_yp input_phpa input_tc input_rh input_wl input_astrom)
+astro.erfa\eraApio13(input_utc1 input_utc2 input_dut1 input_elong input_phi input_hm input_xp input_yp input_phpa input_tc input_rh input_wl input_astrom)
 ```
 
 **C implementation:** [apio13.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fapio13.c&lang=en#line-4)
@@ -724,7 +724,7 @@ void eraAtcc13 ( double rc , double dc , double pr , double pd , double px , dou
 **Call shape [`eraAtcc13`](../astro.lm2#L1947):**
 
 ```lm2
-astro\erfa\eraAtcc13(input_rc input_dc input_pr input_pd input_px input_rv input_date1 input_date2 input_ra input_da)
+astro.erfa\eraAtcc13(input_rc input_dc input_pr input_pd input_px input_rv input_date1 input_date2 input_ra input_da)
 ```
 
 **C implementation:** [atcc13.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fatcc13.c&lang=en#line-3)
@@ -760,7 +760,7 @@ void eraAtccq ( double rc , double dc , double pr , double pd , double px , doub
 **Call shape [`eraAtccq`](../astro.lm2#L2079):**
 
 ```lm2
-astro\erfa\eraAtccq(input_rc input_dc input_pr input_pd input_px input_rv input_astrom input_ra input_da)
+astro.erfa\eraAtccq(input_rc input_dc input_pr input_pd input_px input_rv input_astrom input_ra input_da)
 ```
 
 **C implementation:** [atccq.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fatccq.c&lang=en#line-3)
@@ -798,7 +798,7 @@ void eraAtci13 ( double rc , double dc , double pr , double pd , double px , dou
 **Call shape [`eraAtci13`](../astro.lm2#L1928):**
 
 ```lm2
-astro\erfa\eraAtci13(input_rc input_dc input_pr input_pd input_px input_rv input_date1 input_date2 input_ri input_di input_eo)
+astro.erfa\eraAtci13(input_rc input_dc input_pr input_pd input_px input_rv input_date1 input_date2 input_ri input_di input_eo)
 ```
 
 **C implementation:** [atci13.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fatci13.c&lang=en#line-3)
@@ -834,7 +834,7 @@ void eraAtciq ( double rc , double dc , double pr , double pd , double px , doub
 **Call shape [`eraAtciq`](../astro.lm2#L2097):**
 
 ```lm2
-astro\erfa\eraAtciq(input_rc input_dc input_pr input_pd input_px input_rv input_astrom input_ri input_di)
+astro.erfa\eraAtciq(input_rc input_dc input_pr input_pd input_px input_rv input_astrom input_ri input_di)
 ```
 
 **C implementation:** [atciq.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fatciq.c&lang=en#line-3)
@@ -872,7 +872,7 @@ void eraAtciqn ( double rc , double dc , double pr , double pd , double px , dou
 **Call shape [`eraAtciqn`](../astro.lm2#L2060):**
 
 ```lm2
-astro\erfa\eraAtciqn(input_rc input_dc input_pr input_pd input_px input_rv input_astrom input_n input_b input_ri input_di)
+astro.erfa\eraAtciqn(input_rc input_dc input_pr input_pd input_px input_rv input_astrom input_n input_b input_ri input_di)
 ```
 
 **C implementation:** [atciqn.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fatciqn.c&lang=en#line-3)
@@ -904,7 +904,7 @@ void eraAtciqz ( double rc , double dc , eraASTROM * astrom , double * ri , doub
 **Call shape [`eraAtciqz`](../astro.lm2#L2912):**
 
 ```lm2
-astro\erfa\eraAtciqz(input_rc input_dc input_astrom input_ri input_di)
+astro.erfa\eraAtciqz(input_rc input_dc input_astrom input_ri input_di)
 ```
 
 **C implementation:** [atciqz.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fatciqz.c&lang=en#line-3)
@@ -957,7 +957,7 @@ int eraAtco13 ( double rc , double dc , double pr , double pd , double px , doub
 **Call shape [`eraAtco13`](../astro.lm2#L1866):**
 
 ```lm2
-astro\erfa\eraAtco13(input_rc input_dc input_pr input_pd input_px input_rv input_utc1 input_utc2 input_dut1 input_elong input_phi input_hm input_xp input_yp input_phpa input_tc input_rh input_wl input_aob input_zob input_hob input_dob input_rob input_eo)
+astro.erfa\eraAtco13(input_rc input_dc input_pr input_pd input_px input_rv input_utc1 input_utc2 input_dut1 input_elong input_phi input_hm input_xp input_yp input_phpa input_tc input_rh input_wl input_aob input_zob input_hob input_dob input_rob input_eo)
 ```
 
 **C implementation:** [atco13.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fatco13.c&lang=en#line-4)
@@ -991,7 +991,7 @@ void eraAtic13 ( double ri , double di , double date1 , double date2 , double * 
 **Call shape [`eraAtic13`](../astro.lm2#L2265):**
 
 ```lm2
-astro\erfa\eraAtic13(input_ri input_di input_date1 input_date2 input_rc input_dc input_eo)
+astro.erfa\eraAtic13(input_ri input_di input_date1 input_date2 input_rc input_dc input_eo)
 ```
 
 **C implementation:** [atic13.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fatic13.c&lang=en#line-3)
@@ -1023,7 +1023,7 @@ void eraAticq ( double ri , double di , eraASTROM * astrom , double * rc , doubl
 **Call shape [`eraAticq`](../astro.lm2#L2926):**
 
 ```lm2
-astro\erfa\eraAticq(input_ri input_di input_astrom input_rc input_dc)
+astro.erfa\eraAticq(input_ri input_di input_astrom input_rc input_dc)
 ```
 
 **C implementation:** [aticq.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Faticq.c&lang=en#line-3)
@@ -1057,7 +1057,7 @@ void eraAticqn ( double ri , double di , eraASTROM * astrom , int n , eraLDBODY 
 **Call shape [`eraAticqn`](../astro.lm2#L2883):**
 
 ```lm2
-astro\erfa\eraAticqn(input_ri input_di input_astrom input_n input_b input_rc input_dc)
+astro.erfa\eraAticqn(input_ri input_di input_astrom input_n input_b input_rc input_dc)
 ```
 
 **C implementation:** [aticqn.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Faticqn.c&lang=en#line-3)
@@ -1105,7 +1105,7 @@ int eraAtio13 ( double ri , double di , double utc1 , double utc2 , double dut1 
 **Call shape [`eraAtio13`](../astro.lm2#L1807):**
 
 ```lm2
-astro\erfa\eraAtio13(input_ri input_di input_utc1 input_utc2 input_dut1 input_elong input_phi input_hm input_xp input_yp input_phpa input_tc input_rh input_wl input_aob input_zob input_hob input_dob input_rob)
+astro.erfa\eraAtio13(input_ri input_di input_utc1 input_utc2 input_dut1 input_elong input_phi input_hm input_xp input_yp input_phpa input_tc input_rh input_wl input_aob input_zob input_hob input_dob input_rob)
 ```
 
 **C implementation:** [atio13.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fatio13.c&lang=en#line-4)
@@ -1140,7 +1140,7 @@ void eraAtioq ( double ri , double di , eraASTROM * astrom , double * aob , doub
 **Call shape [`eraAtioq`](../astro.lm2#L2944):**
 
 ```lm2
-astro\erfa\eraAtioq(input_ri input_di input_astrom input_aob input_zob input_hob input_dob input_rob)
+astro.erfa\eraAtioq(input_ri input_di input_astrom input_aob input_zob input_hob input_dob input_rob)
 ```
 
 **C implementation:** [atioq.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fatioq.c&lang=en#line-3)
@@ -1186,7 +1186,7 @@ int eraAtoc13 ( const char * type , double ob1 , double ob2 , double utc1 , doub
 **Call shape [`eraAtoc13`](../astro.lm2#L578):**
 
 ```lm2
-astro\erfa\eraAtoc13(input_type input_ob1 input_ob2 input_utc1 input_utc2 input_dut1 input_elong input_phi input_hm input_xp input_yp input_phpa input_tc input_rh input_wl input_rc input_dc)
+astro.erfa\eraAtoc13(input_type input_ob1 input_ob2 input_utc1 input_utc2 input_dut1 input_elong input_phi input_hm input_xp input_yp input_phpa input_tc input_rh input_wl input_rc input_dc)
 ```
 
 **C implementation:** [atoc13.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fatoc13.c&lang=en#line-4)
@@ -1232,7 +1232,7 @@ int eraAtoi13 ( const char * type , double ob1 , double ob2 , double utc1 , doub
 **Call shape [`eraAtoi13`](../astro.lm2#L605):**
 
 ```lm2
-astro\erfa\eraAtoi13(input_type input_ob1 input_ob2 input_utc1 input_utc2 input_dut1 input_elong input_phi input_hm input_xp input_yp input_phpa input_tc input_rh input_wl input_ri input_di)
+astro.erfa\eraAtoi13(input_type input_ob1 input_ob2 input_utc1 input_utc2 input_dut1 input_elong input_phi input_hm input_xp input_yp input_phpa input_tc input_rh input_wl input_ri input_di)
 ```
 
 **C implementation:** [atoi13.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fatoi13.c&lang=en#line-4)
@@ -1265,7 +1265,7 @@ void eraAtoiq ( const char * type , double ob1 , double ob2 , eraASTROM * astrom
 **Call shape [`eraAtoiq`](../astro.lm2#L622):**
 
 ```lm2
-astro\erfa\eraAtoiq(input_type input_ob1 input_ob2 input_astrom input_ri input_di)
+astro.erfa\eraAtoiq(input_type input_ob1 input_ob2 input_astrom input_ri input_di)
 ```
 
 **C implementation:** [atoiq.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fatoiq.c&lang=en#line-3)
@@ -1297,7 +1297,7 @@ void eraBi00 ( double * dpsibi , double * depsbi , double * dra )
 **Call shape [`eraBi00`](../astro.lm2#L3207):**
 
 ```lm2
-astro\erfa\eraBi00(input_dpsibi input_depsbi input_dra)
+astro.erfa\eraBi00(input_dpsibi input_depsbi input_dra)
 ```
 
 **C implementation:** [bi00.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fbi00.c&lang=en#line-4)
@@ -1329,7 +1329,7 @@ void eraBp00 ( double date1 , double date2 , double rb [ 3 ] [ 3 ] , double rp [
 **Call shape [`eraBp00`](../astro.lm2#L1419):**
 
 ```lm2
-astro\erfa\eraBp00(input_date1 input_date2 input_rb input_rp input_rbp)
+astro.erfa\eraBp00(input_date1 input_date2 input_rb input_rp input_rbp)
 ```
 
 **C implementation:** [bp00.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fbp00.c&lang=en#line-4)
@@ -1361,7 +1361,7 @@ void eraBp06 ( double date1 , double date2 , double rb [ 3 ] [ 3 ] , double rp [
 **Call shape [`eraBp06`](../astro.lm2#L1428):**
 
 ```lm2
-astro\erfa\eraBp06(input_date1 input_date2 input_rb input_rp input_rbp)
+astro.erfa\eraBp06(input_date1 input_date2 input_rb input_rp input_rbp)
 ```
 
 **C implementation:** [bp06.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fbp06.c&lang=en#line-4)
@@ -1391,7 +1391,7 @@ void eraBpn2xy ( double rbpn [ 3 ] [ 3 ] , double * x , double * y )
 **Call shape [`eraBpn2xy`](../astro.lm2#L851):**
 
 ```lm2
-astro\erfa\eraBpn2xy(input_rbpn input_x input_y)
+astro.erfa\eraBpn2xy(input_rbpn input_x input_y)
 ```
 
 **C implementation:** [bpn2xy.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fbpn2xy.c&lang=en#line-3)
@@ -1421,7 +1421,7 @@ void eraC2i00a ( double date1 , double date2 , double rc2i [ 3 ] [ 3 ] )
 **Call shape [`eraC2i00a`](../astro.lm2#L1302):**
 
 ```lm2
-astro\erfa\eraC2i00a(input_date1 input_date2 input_rc2i)
+astro.erfa\eraC2i00a(input_date1 input_date2 input_rc2i)
 ```
 
 **C implementation:** [c2i00a.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fc2i00a.c&lang=en#line-3)
@@ -1451,7 +1451,7 @@ void eraC2i00b ( double date1 , double date2 , double rc2i [ 3 ] [ 3 ] )
 **Call shape [`eraC2i00b`](../astro.lm2#L1309):**
 
 ```lm2
-astro\erfa\eraC2i00b(input_date1 input_date2 input_rc2i)
+astro.erfa\eraC2i00b(input_date1 input_date2 input_rc2i)
 ```
 
 **C implementation:** [c2i00b.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fc2i00b.c&lang=en#line-3)
@@ -1481,7 +1481,7 @@ void eraC2i06a ( double date1 , double date2 , double rc2i [ 3 ] [ 3 ] )
 **Call shape [`eraC2i06a`](../astro.lm2#L1316):**
 
 ```lm2
-astro\erfa\eraC2i06a(input_date1 input_date2 input_rc2i)
+astro.erfa\eraC2i06a(input_date1 input_date2 input_rc2i)
 ```
 
 **C implementation:** [c2i06a.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fc2i06a.c&lang=en#line-3)
@@ -1512,7 +1512,7 @@ void eraC2ibpn ( double date1 , double date2 , double rbpn [ 3 ] [ 3 ] , double 
 **Call shape [`eraC2ibpn`](../astro.lm2#L1405):**
 
 ```lm2
-astro\erfa\eraC2ibpn(input_date1 input_date2 input_rbpn input_rc2i)
+astro.erfa\eraC2ibpn(input_date1 input_date2 input_rbpn input_rc2i)
 ```
 
 **C implementation:** [c2ibpn.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fc2ibpn.c&lang=en#line-3)
@@ -1544,7 +1544,7 @@ void eraC2ixy ( double date1 , double date2 , double x , double y , double rc2i 
 **Call shape [`eraC2ixy`](../astro.lm2#L1549):**
 
 ```lm2
-astro\erfa\eraC2ixy(input_date1 input_date2 input_x input_y input_rc2i)
+astro.erfa\eraC2ixy(input_date1 input_date2 input_x input_y input_rc2i)
 ```
 
 **C implementation:** [c2ixy.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fc2ixy.c&lang=en#line-3)
@@ -1575,7 +1575,7 @@ void eraC2ixys ( double x , double y , double s , double rc2i [ 3 ] [ 3 ] )
 **Call shape [`eraC2ixys`](../astro.lm2#L1510):**
 
 ```lm2
-astro\erfa\eraC2ixys(input_x input_y input_s input_rc2i)
+astro.erfa\eraC2ixys(input_x input_y input_s input_rc2i)
 ```
 
 **C implementation:** [c2ixys.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fc2ixys.c&lang=en#line-3)
@@ -1607,7 +1607,7 @@ void eraC2s ( double p [ 3 ] , double * theta , double * phi )
 **Call shape [`eraC2s`](../astro.lm2#L957):**
 
 ```lm2
-astro\erfa\eraC2s(input_p input_theta input_phi)
+astro.erfa\eraC2s(input_p input_theta input_phi)
 ```
 
 **C implementation:** [c2s.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fc2s.c&lang=en#line-3)
@@ -1641,7 +1641,7 @@ void eraC2t00a ( double tta , double ttb , double uta , double utb , double xp ,
 **Call shape [`eraC2t00a`](../astro.lm2#L1640):**
 
 ```lm2
-astro\erfa\eraC2t00a(input_tta input_ttb input_uta input_utb input_xp input_yp input_rc2t)
+astro.erfa\eraC2t00a(input_tta input_ttb input_uta input_utb input_xp input_yp input_rc2t)
 ```
 
 **C implementation:** [c2t00a.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fc2t00a.c&lang=en#line-3)
@@ -1675,7 +1675,7 @@ void eraC2t00b ( double tta , double ttb , double uta , double utb , double xp ,
 **Call shape [`eraC2t00b`](../astro.lm2#L1651):**
 
 ```lm2
-astro\erfa\eraC2t00b(input_tta input_ttb input_uta input_utb input_xp input_yp input_rc2t)
+astro.erfa\eraC2t00b(input_tta input_ttb input_uta input_utb input_xp input_yp input_rc2t)
 ```
 
 **C implementation:** [c2t00b.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fc2t00b.c&lang=en#line-3)
@@ -1709,7 +1709,7 @@ void eraC2t06a ( double tta , double ttb , double uta , double utb , double xp ,
 **Call shape [`eraC2t06a`](../astro.lm2#L1662):**
 
 ```lm2
-astro\erfa\eraC2t06a(input_tta input_ttb input_uta input_utb input_xp input_yp input_rc2t)
+astro.erfa\eraC2t06a(input_tta input_ttb input_uta input_utb input_xp input_yp input_rc2t)
 ```
 
 **C implementation:** [c2t06a.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fc2t06a.c&lang=en#line-3)
@@ -1740,7 +1740,7 @@ void eraC2tcio ( double rc2i [ 3 ] [ 3 ] , double era , double rpom [ 3 ] [ 3 ] 
 **Call shape [`eraC2tcio`](../astro.lm2#L839):**
 
 ```lm2
-astro\erfa\eraC2tcio(input_rc2i input_era input_rpom input_rc2t)
+astro.erfa\eraC2tcio(input_rc2i input_era input_rpom input_rc2t)
 ```
 
 **C implementation:** [c2tcio.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fc2tcio.c&lang=en#line-3)
@@ -1771,7 +1771,7 @@ void eraC2teqx ( double rbpn [ 3 ] [ 3 ] , double gst , double rpom [ 3 ] [ 3 ] 
 **Call shape [`eraC2teqx`](../astro.lm2#L826):**
 
 ```lm2
-astro\erfa\eraC2teqx(input_rbpn input_gst input_rpom input_rc2t)
+astro.erfa\eraC2teqx(input_rbpn input_gst input_rpom input_rc2t)
 ```
 
 **C implementation:** [c2teqx.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fc2teqx.c&lang=en#line-3)
@@ -1807,7 +1807,7 @@ void eraC2tpe ( double tta , double ttb , double uta , double utb , double dpsi 
 **Call shape [`eraC2tpe`](../astro.lm2#L1715):**
 
 ```lm2
-astro\erfa\eraC2tpe(input_tta input_ttb input_uta input_utb input_dpsi input_deps input_xp input_yp input_rc2t)
+astro.erfa\eraC2tpe(input_tta input_ttb input_uta input_utb input_dpsi input_deps input_xp input_yp input_rc2t)
 ```
 
 **C implementation:** [c2tpe.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fc2tpe.c&lang=en#line-3)
@@ -1843,7 +1843,7 @@ void eraC2txy ( double tta , double ttb , double uta , double utb , double x , d
 **Call shape [`eraC2txy`](../astro.lm2#L1732):**
 
 ```lm2
-astro\erfa\eraC2txy(input_tta input_ttb input_uta input_utb input_x input_y input_xp input_yp input_rc2t)
+astro.erfa\eraC2txy(input_tta input_ttb input_uta input_utb input_x input_y input_xp input_yp input_rc2t)
 ```
 
 **C implementation:** [c2txy.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fc2txy.c&lang=en#line-3)
@@ -1879,7 +1879,7 @@ int eraCal2jd ( int iy , int im , int id , double * djm0 , double * djm )
 **Call shape [`eraCal2jd`](../astro.lm2#L3133):**
 
 ```lm2
-astro\erfa\eraCal2jd(input_iy input_im input_id input_djm0 input_djm)
+astro.erfa\eraCal2jd(input_iy input_im input_id input_djm0 input_djm)
 ```
 
 **C implementation:** [cal2jd.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fcal2jd.c&lang=en#line-4)
@@ -1902,9 +1902,9 @@ CalendarJulianDay:
     run:
         double: base day fraction
         int: year month date
-        Standard\assert(astro\eraCal2jd(2000 1 1 @base @day) = 0)
+        Standard\assert(astro.eraCal2jd(2000 1 1 @base @day) = 0)
         Standard\assert(base + day = 2451544.5)
-        Standard\assert(astro\eraJd2cal(base day @year @month @date @fraction) = 0)
+        Standard\assert(astro.eraJd2cal(base day @year @month @date @fraction) = 0)
         Standard\assert(year = 2000 && month = 1 && date = 1 && fraction = 0)
         Standard\puts("2000-01-01 00:00 = JD 2451544.5; calendar round trip passed")
         return: 0
@@ -1936,7 +1936,7 @@ void eraCp ( double p [ 3 ] , double c [ 3 ] )
 **Call shape [`eraCp`](../astro.lm2#L501):**
 
 ```lm2
-astro\erfa\eraCp(input_p input_c)
+astro.erfa\eraCp(input_p input_c)
 ```
 
 **C implementation:** [cp.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fcp.c&lang=en#line-3)
@@ -1965,7 +1965,7 @@ void eraCpv ( double pv [ 2 ] [ 3 ] , double c [ 2 ] [ 3 ] )
 **Call shape [`eraCpv`](../astro.lm2#L367):**
 
 ```lm2
-astro\erfa\eraCpv(input_pv input_c)
+astro.erfa\eraCpv(input_pv input_c)
 ```
 
 **C implementation:** [cpv.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fcpv.c&lang=en#line-3)
@@ -1994,7 +1994,7 @@ void eraCr ( double r [ 3 ] [ 3 ] , double c [ 3 ] [ 3 ] )
 **Call shape [`eraCr`](../astro.lm2#L419):**
 
 ```lm2
-astro\erfa\eraCr(input_r input_c)
+astro.erfa\eraCr(input_r input_c)
 ```
 
 **C implementation:** [cr.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fcr.c&lang=en#line-3)
@@ -2033,7 +2033,7 @@ int eraD2dtf ( const char * scale , int ndp , double d1 , double d2 , int * iy ,
 **Call shape [`eraD2dtf`](../astro.lm2#L644):**
 
 ```lm2
-astro\erfa\eraD2dtf(input_scale input_ndp input_d1 input_d2 input_iy input_im input_id input_ihmsf)
+astro.erfa\eraD2dtf(input_scale input_ndp input_d1 input_d2 input_iy input_im input_id input_ihmsf)
 ```
 
 **C implementation:** [d2dtf.c:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fd2dtf.c&lang=en#line-5)
@@ -2064,7 +2064,7 @@ void eraD2tf ( int ndp , double days , char * sign , int ihmsf [ 4 ] )
 **Call shape [`eraD2tf`](../astro.lm2#L3086):**
 
 ```lm2
-astro\erfa\eraD2tf(input_ndp input_days input_sign input_ihmsf)
+astro.erfa\eraD2tf(input_ndp input_days input_sign input_ihmsf)
 ```
 
 **C implementation:** [d2tf.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fd2tf.c&lang=en#line-4)
@@ -2098,7 +2098,7 @@ int eraDat ( int iy , int im , int id , double fd , double * deltat )
 **Call shape [`eraDat`](../astro.lm2#L3117):**
 
 ```lm2
-astro\erfa\eraDat(input_iy input_im input_id input_fd input_deltat)
+astro.erfa\eraDat(input_iy input_im input_id input_fd input_deltat)
 ```
 
 **C implementation:** [dat.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fdat.c&lang=en#line-4)
@@ -2133,7 +2133,7 @@ double eraDtdb ( double date1 , double date2 , double ut , double elong , double
 **Call shape [`eraDtdb`](../astro.lm2#L141):**
 
 ```lm2
-astro\erfa\eraDtdb(input_date1 input_date2 input_ut input_elong input_u input_v)
+astro.erfa\eraDtdb(input_date1 input_date2 input_ut input_elong input_u input_v)
 ```
 
 **C implementation:** [dtdb.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fdtdb.c&lang=en#line-4)
@@ -2171,7 +2171,7 @@ int eraDtf2d ( const char * scale , int iy , int im , int id , int ihr , int imn
 **Call shape [`eraDtf2d`](../astro.lm2#L665):**
 
 ```lm2
-astro\erfa\eraDtf2d(input_scale input_iy input_im input_id input_ihr input_imn input_sec input_d1 input_d2)
+astro.erfa\eraDtf2d(input_scale input_iy input_im input_id input_ihr input_imn input_sec input_d1 input_d2)
 ```
 
 **C implementation:** [dtf2d.c:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fdtf2d.c&lang=en#line-5)
@@ -2206,7 +2206,7 @@ void eraEceq06 ( double date1 , double date2 , double dl , double db , double * 
 **Call shape [`eraEceq06`](../astro.lm2#L2164):**
 
 ```lm2
-astro\erfa\eraEceq06(input_date1 input_date2 input_dl input_db input_dr input_dd)
+astro.erfa\eraEceq06(input_date1 input_date2 input_dl input_db input_dr input_dd)
 ```
 
 **C implementation:** [eceq06.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Feceq06.c&lang=en#line-3)
@@ -2236,7 +2236,7 @@ void eraEcm06 ( double date1 , double date2 , double rm [ 3 ] [ 3 ] )
 **Call shape [`eraEcm06`](../astro.lm2#L1327):**
 
 ```lm2
-astro\erfa\eraEcm06(input_date1 input_date2 input_rm)
+astro.erfa\eraEcm06(input_date1 input_date2 input_rm)
 ```
 
 **C implementation:** [ecm06.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fecm06.c&lang=en#line-3)
@@ -2271,7 +2271,7 @@ double eraEe00 ( double date1 , double date2 , double epsa , double dpsi )
 **Call shape [`eraEe00`](../astro.lm2#L127):**
 
 ```lm2
-astro\erfa\eraEe00(input_date1 input_date2 input_epsa input_dpsi)
+astro.erfa\eraEe00(input_date1 input_date2 input_epsa input_dpsi)
 ```
 
 **C implementation:** [ee00.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fee00.c&lang=en#line-3)
@@ -2302,7 +2302,7 @@ double eraEe00a ( double date1 , double date2 )
 **Call shape [`eraEe00a`](../astro.lm2#L48):**
 
 ```lm2
-astro\erfa\eraEe00a(input_date1 input_date2)
+astro.erfa\eraEe00a(input_date1 input_date2)
 ```
 
 **C implementation:** [ee00a.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fee00a.c&lang=en#line-3)
@@ -2333,7 +2333,7 @@ double eraEe00b ( double date1 , double date2 )
 **Call shape [`eraEe00b`](../astro.lm2#L54):**
 
 ```lm2
-astro\erfa\eraEe00b(input_date1 input_date2)
+astro.erfa\eraEe00b(input_date1 input_date2)
 ```
 
 **C implementation:** [ee00b.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fee00b.c&lang=en#line-3)
@@ -2364,7 +2364,7 @@ double eraEe06a ( double date1 , double date2 )
 **Call shape [`eraEe06a`](../astro.lm2#L60):**
 
 ```lm2
-astro\erfa\eraEe06a(input_date1 input_date2)
+astro.erfa\eraEe06a(input_date1 input_date2)
 ```
 
 **C implementation:** [ee06a.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fee06a.c&lang=en#line-3)
@@ -2395,7 +2395,7 @@ double eraEect00 ( double date1 , double date2 )
 **Call shape [`eraEect00`](../astro.lm2#L66):**
 
 ```lm2
-astro\erfa\eraEect00(input_date1 input_date2)
+astro.erfa\eraEect00(input_date1 input_date2)
 ```
 
 **C implementation:** [eect00.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Feect00.c&lang=en#line-4)
@@ -2429,7 +2429,7 @@ int eraEform ( int n , double * a , double * f )
 **Call shape [`eraEform`](../astro.lm2#L3147):**
 
 ```lm2
-astro\erfa\eraEform(input_n input_a input_f)
+astro.erfa\eraEform(input_n input_a input_f)
 ```
 
 **C implementation:** [eform.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Feform.c&lang=en#line-4)
@@ -2460,7 +2460,7 @@ double eraEo06a ( double date1 , double date2 )
 **Call shape [`eraEo06a`](../astro.lm2#L72):**
 
 ```lm2
-astro\erfa\eraEo06a(input_date1 input_date2)
+astro.erfa\eraEo06a(input_date1 input_date2)
 ```
 
 **C implementation:** [eo06a.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Feo06a.c&lang=en#line-3)
@@ -2491,7 +2491,7 @@ double eraEors ( double rnpb [ 3 ] [ 3 ] , double s )
 **Call shape [`eraEors`](../astro.lm2#L745):**
 
 ```lm2
-astro\erfa\eraEors(input_rnpb input_s)
+astro.erfa\eraEors(input_rnpb input_s)
 ```
 
 **C implementation:** [eors.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Feors.c&lang=en#line-3)
@@ -2522,7 +2522,7 @@ double eraEpb ( double dj1 , double dj2 )
 **Call shape [`eraEpb`](../astro.lm2#L171):**
 
 ```lm2
-astro\erfa\eraEpb(input_dj1 input_dj2)
+astro.erfa\eraEpb(input_dj1 input_dj2)
 ```
 
 <a id="worked-capi_cff463e139ba6d73"></a>
@@ -2534,7 +2534,7 @@ Supply the Julian date of J2000.0 in two parts.
 double:
     day := 2451545.0
     fraction := 0.0
-    measured := astro\erfa\eraEpb(day fraction)
+    measured := astro.erfa\eraEpb(day fraction)
 ```
 
 To choose another instant in the same day, change only the fractional part.
@@ -2566,7 +2566,7 @@ void eraEpb2jd ( double epb , double * djm0 , double * djm )
 **Call shape [`eraEpb2jd`](../astro.lm2#L2973):**
 
 ```lm2
-astro\erfa\eraEpb2jd(input_epb input_djm0 input_djm)
+astro.erfa\eraEpb2jd(input_epb input_djm0 input_djm)
 ```
 
 **C implementation:** [epb2jd.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fepb2jd.c&lang=en#line-4)
@@ -2597,7 +2597,7 @@ double eraEpj ( double dj1 , double dj2 )
 **Call shape [`eraEpj`](../astro.lm2#L177):**
 
 ```lm2
-astro\erfa\eraEpj(input_dj1 input_dj2)
+astro.erfa\eraEpj(input_dj1 input_dj2)
 ```
 
 <a id="worked-capi_2d019c8fcddcccef"></a>
@@ -2610,7 +2610,7 @@ JulianEpoch:
     return: double
     run:
         double: day := 2451545.0, fraction := 0.0
-        return: astro\erfa\eraEpj(day fraction)
+        return: astro.erfa\eraEpj(day fraction)
 ```
 
 The value 2000.0 identifies epoch J2000.0.
@@ -2642,7 +2642,7 @@ void eraEpj2jd ( double epj , double * djm0 , double * djm )
 **Call shape [`eraEpj2jd`](../astro.lm2#L2984):**
 
 ```lm2
-astro\erfa\eraEpj2jd(input_epj input_djm0 input_djm)
+astro.erfa\eraEpj2jd(input_epj input_djm0 input_djm)
 ```
 
 **C implementation:** [epj2jd.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fepj2jd.c&lang=en#line-4)
@@ -2677,7 +2677,7 @@ int eraEpv00 ( double date1 , double date2 , double pvh [ 2 ] [ 3 ] , double pvb
 **Call shape [`eraEpv00`](../astro.lm2#L1163):**
 
 ```lm2
-astro\erfa\eraEpv00(input_date1 input_date2 input_pvh input_pvb)
+astro.erfa\eraEpv00(input_date1 input_date2 input_pvh input_pvb)
 ```
 
 <a id="worked-capi_a181ee2fab5178d3"></a>
@@ -2686,7 +2686,7 @@ astro\erfa\eraEpv00(input_date1 input_date2 input_pvh input_pvb)
 Compare the result of `eraEpv00` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := astro\erfa\eraEpv00(date1 date2 pvh pvb), matches := observed = expected
+int: observed := astro.erfa\eraEpv00(date1 date2 pvh pvb), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2721,7 +2721,7 @@ void eraEqec06 ( double date1 , double date2 , double dr , double dd , double * 
 **Call shape [`eraEqec06`](../astro.lm2#L2178):**
 
 ```lm2
-astro\erfa\eraEqec06(input_date1 input_date2 input_dr input_dd input_dl input_db)
+astro.erfa\eraEqec06(input_date1 input_date2 input_dr input_dd input_dl input_db)
 ```
 
 **C implementation:** [eqec06.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Feqec06.c&lang=en#line-3)
@@ -2752,7 +2752,7 @@ double eraEqeq94 ( double date1 , double date2 )
 **Call shape [`eraEqeq94`](../astro.lm2#L78):**
 
 ```lm2
-astro\erfa\eraEqeq94(input_date1 input_date2)
+astro.erfa\eraEqeq94(input_date1 input_date2)
 ```
 
 **C implementation:** [eqeq94.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Feqeq94.c&lang=en#line-4)
@@ -2783,7 +2783,7 @@ double eraEra00 ( double dj1 , double dj2 )
 **Call shape [`eraEra00`](../astro.lm2#L183):**
 
 ```lm2
-astro\erfa\eraEra00(input_dj1 input_dj2)
+astro.erfa\eraEra00(input_dj1 input_dj2)
 ```
 
 **C implementation:** [era00.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fera00.c&lang=en#line-4)
@@ -2815,7 +2815,7 @@ double eraFad03 ( double t )
 **Call shape [`eraFad03`](../astro.lm2#L210):**
 
 ```lm2
-astro\erfa\eraFad03(input_t)
+astro.erfa\eraFad03(input_t)
 ```
 
 <a id="worked-capi_22047e155dbb40be"></a>
@@ -2824,7 +2824,7 @@ astro\erfa\eraFad03(input_t)
 Measure how far the result of `eraFad03` lies from `reference`.
 
 ```lm2
-double: observed := astro\erfa\eraFad03(t), difference := observed - reference
+double: observed := astro.erfa\eraFad03(t), difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -2856,7 +2856,7 @@ double eraFae03 ( double t )
 **Call shape [`eraFae03`](../astro.lm2#L215):**
 
 ```lm2
-astro\erfa\eraFae03(input_t)
+astro.erfa\eraFae03(input_t)
 ```
 
 **C implementation:** [fae03.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ffae03.c&lang=en#line-4)
@@ -2886,7 +2886,7 @@ double eraFaf03 ( double t )
 **Call shape [`eraFaf03`](../astro.lm2#L220):**
 
 ```lm2
-astro\erfa\eraFaf03(input_t)
+astro.erfa\eraFaf03(input_t)
 ```
 
 **C implementation:** [faf03.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ffaf03.c&lang=en#line-4)
@@ -2916,7 +2916,7 @@ double eraFaju03 ( double t )
 **Call shape [`eraFaju03`](../astro.lm2#L225):**
 
 ```lm2
-astro\erfa\eraFaju03(input_t)
+astro.erfa\eraFaju03(input_t)
 ```
 
 **C implementation:** [faju03.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ffaju03.c&lang=en#line-4)
@@ -2946,7 +2946,7 @@ double eraFal03 ( double t )
 **Call shape [`eraFal03`](../astro.lm2#L230):**
 
 ```lm2
-astro\erfa\eraFal03(input_t)
+astro.erfa\eraFal03(input_t)
 ```
 
 **C implementation:** [fal03.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ffal03.c&lang=en#line-4)
@@ -2976,7 +2976,7 @@ double eraFalp03 ( double t )
 **Call shape [`eraFalp03`](../astro.lm2#L235):**
 
 ```lm2
-astro\erfa\eraFalp03(input_t)
+astro.erfa\eraFalp03(input_t)
 ```
 
 **C implementation:** [falp03.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ffalp03.c&lang=en#line-4)
@@ -3006,7 +3006,7 @@ double eraFama03 ( double t )
 **Call shape [`eraFama03`](../astro.lm2#L240):**
 
 ```lm2
-astro\erfa\eraFama03(input_t)
+astro.erfa\eraFama03(input_t)
 ```
 
 **C implementation:** [fama03.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ffama03.c&lang=en#line-4)
@@ -3036,7 +3036,7 @@ double eraFame03 ( double t )
 **Call shape [`eraFame03`](../astro.lm2#L245):**
 
 ```lm2
-astro\erfa\eraFame03(input_t)
+astro.erfa\eraFame03(input_t)
 ```
 
 **C implementation:** [fame03.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ffame03.c&lang=en#line-4)
@@ -3066,7 +3066,7 @@ double eraFane03 ( double t )
 **Call shape [`eraFane03`](../astro.lm2#L250):**
 
 ```lm2
-astro\erfa\eraFane03(input_t)
+astro.erfa\eraFane03(input_t)
 ```
 
 **C implementation:** [fane03.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ffane03.c&lang=en#line-4)
@@ -3096,7 +3096,7 @@ double eraFaom03 ( double t )
 **Call shape [`eraFaom03`](../astro.lm2#L255):**
 
 ```lm2
-astro\erfa\eraFaom03(input_t)
+astro.erfa\eraFaom03(input_t)
 ```
 
 **C implementation:** [faom03.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ffaom03.c&lang=en#line-4)
@@ -3126,7 +3126,7 @@ double eraFapa03 ( double t )
 **Call shape [`eraFapa03`](../astro.lm2#L260):**
 
 ```lm2
-astro\erfa\eraFapa03(input_t)
+astro.erfa\eraFapa03(input_t)
 ```
 
 **C implementation:** [fapa03.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ffapa03.c&lang=en#line-3)
@@ -3156,7 +3156,7 @@ double eraFasa03 ( double t )
 **Call shape [`eraFasa03`](../astro.lm2#L265):**
 
 ```lm2
-astro\erfa\eraFasa03(input_t)
+astro.erfa\eraFasa03(input_t)
 ```
 
 **C implementation:** [fasa03.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ffasa03.c&lang=en#line-4)
@@ -3186,7 +3186,7 @@ double eraFaur03 ( double t )
 **Call shape [`eraFaur03`](../astro.lm2#L270):**
 
 ```lm2
-astro\erfa\eraFaur03(input_t)
+astro.erfa\eraFaur03(input_t)
 ```
 
 **C implementation:** [faur03.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ffaur03.c&lang=en#line-4)
@@ -3216,7 +3216,7 @@ double eraFave03 ( double t )
 **Call shape [`eraFave03`](../astro.lm2#L275):**
 
 ```lm2
-astro\erfa\eraFave03(input_t)
+astro.erfa\eraFave03(input_t)
 ```
 
 **C implementation:** [fave03.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ffave03.c&lang=en#line-4)
@@ -3257,7 +3257,7 @@ void eraFk425 ( double r1950 , double d1950 , double dr1950 , double dd1950 , do
 **Call shape [`eraFk425`](../astro.lm2#L1973):**
 
 ```lm2
-astro\erfa\eraFk425(input_r1950 input_d1950 input_dr1950 input_dd1950 input_p1950 input_v1950 input_r2000 input_d2000 input_dr2000 input_dd2000 input_p2000 input_v2000)
+astro.erfa\eraFk425(input_r1950 input_d1950 input_dr1950 input_dd1950 input_p1950 input_v1950 input_r2000 input_d2000 input_dr2000 input_dd2000 input_p2000 input_v2000)
 ```
 
 **C implementation:** [fk425.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ffk425.c&lang=en#line-4)
@@ -3289,7 +3289,7 @@ void eraFk45z ( double r1950 , double d1950 , double bepoch , double * r2000 , d
 **Call shape [`eraFk45z`](../astro.lm2#L2371):**
 
 ```lm2
-astro\erfa\eraFk45z(input_r1950 input_d1950 input_bepoch input_r2000 input_d2000)
+astro.erfa\eraFk45z(input_r1950 input_d1950 input_bepoch input_r2000 input_d2000)
 ```
 
 **C implementation:** [fk45z.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ffk45z.c&lang=en#line-4)
@@ -3328,7 +3328,7 @@ void eraFk524 ( double r2000 , double d2000 , double dr2000 , double dd2000 , do
 **Call shape [`eraFk524`](../astro.lm2#L1997):**
 
 ```lm2
-astro\erfa\eraFk524(input_r2000 input_d2000 input_dr2000 input_dd2000 input_p2000 input_v2000 input_r1950 input_d1950 input_dr1950 input_dd1950 input_p1950 input_v1950)
+astro.erfa\eraFk524(input_r2000 input_d2000 input_dr2000 input_dd2000 input_p2000 input_v2000 input_r1950 input_d1950 input_dr1950 input_dd1950 input_p1950 input_v1950)
 ```
 
 **C implementation:** [fk524.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ffk524.c&lang=en#line-4)
@@ -3367,7 +3367,7 @@ void eraFk52h ( double r5 , double d5 , double dr5 , double dd5 , double px5 , d
 **Call shape [`eraFk52h`](../astro.lm2#L2017):**
 
 ```lm2
-astro\erfa\eraFk52h(input_r5 input_d5 input_dr5 input_dd5 input_px5 input_rv5 input_rh input_dh input_drh input_ddh input_pxh input_rvh)
+astro.erfa\eraFk52h(input_r5 input_d5 input_dr5 input_dd5 input_px5 input_rv5 input_rh input_dh input_drh input_ddh input_pxh input_rvh)
 ```
 
 **C implementation:** [fk52h.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ffk52h.c&lang=en#line-3)
@@ -3401,7 +3401,7 @@ void eraFk54z ( double r2000 , double d2000 , double bepoch , double * r1950 , d
 **Call shape [`eraFk54z`](../astro.lm2#L2501):**
 
 ```lm2
-astro\erfa\eraFk54z(input_r2000 input_d2000 input_bepoch input_r1950 input_d1950 input_dr1950 input_dd1950)
+astro.erfa\eraFk54z(input_r2000 input_d2000 input_bepoch input_r1950 input_d1950 input_dr1950 input_dd1950)
 ```
 
 **C implementation:** [fk54z.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ffk54z.c&lang=en#line-3)
@@ -3430,7 +3430,7 @@ void eraFk5hip ( double r5h [ 3 ] [ 3 ] , double s5h [ 3 ] )
 **Call shape [`eraFk5hip`](../astro.lm2#L777):**
 
 ```lm2
-astro\erfa\eraFk5hip(input_r5h input_s5h)
+astro.erfa\eraFk5hip(input_r5h input_s5h)
 ```
 
 <a id="worked-capi_8e7131031ffefe61"></a>
@@ -3440,7 +3440,7 @@ Count calls to `eraFk5hip` while processing the next item.
 
 ```lm2
 if: hasItem
-    astro\erfa\eraFk5hip(r5h s5h)
+    astro.erfa\eraFk5hip(r5h s5h)
     calls += 1
 ```
 
@@ -3476,7 +3476,7 @@ void eraFk5hz ( double r5 , double d5 , double date1 , double date2 , double * r
 **Call shape [`eraFk5hz`](../astro.lm2#L2220):**
 
 ```lm2
-astro\erfa\eraFk5hz(input_r5 input_d5 input_date1 input_date2 input_rh input_dh)
+astro.erfa\eraFk5hz(input_r5 input_d5 input_date1 input_date2 input_rh input_dh)
 ```
 
 **C implementation:** [fk5hz.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ffk5hz.c&lang=en#line-4)
@@ -3508,7 +3508,7 @@ void eraFw2m ( double gamb , double phib , double psi , double eps , double r [ 
 **Call shape [`eraFw2m`](../astro.lm2#L1562):**
 
 ```lm2
-astro\erfa\eraFw2m(input_gamb input_phib input_psi input_eps input_r)
+astro.erfa\eraFw2m(input_gamb input_phib input_psi input_eps input_r)
 ```
 
 **C implementation:** [fw2m.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ffw2m.c&lang=en#line-3)
@@ -3541,7 +3541,7 @@ void eraFw2xy ( double gamb , double phib , double psi , double eps , double * x
 **Call shape [`eraFw2xy`](../astro.lm2#L2192):**
 
 ```lm2
-astro\erfa\eraFw2xy(input_gamb input_phib input_psi input_eps input_x input_y)
+astro.erfa\eraFw2xy(input_gamb input_phib input_psi input_eps input_x input_y)
 ```
 
 **C implementation:** [fw2xy.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ffw2xy.c&lang=en#line-3)
@@ -3574,7 +3574,7 @@ void eraG2icrs ( double dl , double db , double * dr , double * dd )
 **Call shape [`eraG2icrs`](../astro.lm2#L2590):**
 
 ```lm2
-astro\erfa\eraG2icrs(input_dl input_db input_dr input_dd)
+astro.erfa\eraG2icrs(input_dl input_db input_dr input_dd)
 ```
 
 **C implementation:** [g2icrs.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fg2icrs.c&lang=en#line-4)
@@ -3608,7 +3608,7 @@ int eraGc2gd ( int n , double xyz [ 3 ] , double * elong , double * phi , double
 **Call shape [`eraGc2gd`](../astro.lm2#L3011):**
 
 ```lm2
-astro\erfa\eraGc2gd(input_n input_xyz input_elong input_phi input_height)
+astro.erfa\eraGc2gd(input_n input_xyz input_elong input_phi input_height)
 ```
 
 **C implementation:** [gc2gd.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fgc2gd.c&lang=en#line-4)
@@ -3643,7 +3643,7 @@ int eraGc2gde ( double a , double f , double xyz [ 3 ] , double * elong , double
 **Call shape [`eraGc2gde`](../astro.lm2#L1485):**
 
 ```lm2
-astro\erfa\eraGc2gde(input_a input_f input_xyz input_elong input_phi input_height)
+astro.erfa\eraGc2gde(input_a input_f input_xyz input_elong input_phi input_height)
 ```
 
 **C implementation:** [gc2gde.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fgc2gde.c&lang=en#line-4)
@@ -3677,7 +3677,7 @@ int eraGd2gc ( int n , double elong , double phi , double height , double xyz [ 
 **Call shape [`eraGd2gc`](../astro.lm2#L3027):**
 
 ```lm2
-astro\erfa\eraGd2gc(input_n input_elong input_phi input_height input_xyz)
+astro.erfa\eraGd2gc(input_n input_elong input_phi input_height input_xyz)
 ```
 
 **C implementation:** [gd2gc.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fgd2gc.c&lang=en#line-4)
@@ -3712,7 +3712,7 @@ int eraGd2gce ( double a , double f , double elong , double phi , double height 
 **Call shape [`eraGd2gce`](../astro.lm2#L1592):**
 
 ```lm2
-astro\erfa\eraGd2gce(input_a input_f input_elong input_phi input_height input_xyz)
+astro.erfa\eraGd2gce(input_a input_f input_elong input_phi input_height input_xyz)
 ```
 
 **C implementation:** [gd2gce.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fgd2gce.c&lang=en#line-4)
@@ -3742,7 +3742,7 @@ int eraGetLeapSeconds ( eraLEAPSECOND * * leapseconds )
 **Call shape [`eraGetLeapSeconds`](../astro.lm2#L3217):**
 
 ```lm2
-astro\erfa\eraGetLeapSeconds(input_leapseconds)
+astro.erfa\eraGetLeapSeconds(input_leapseconds)
 ```
 
 **C implementation:** [erfadatextra.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ferfadatextra.c&lang=en#line-25)
@@ -3775,7 +3775,7 @@ double eraGmst00 ( double uta , double utb , double tta , double ttb )
 **Call shape [`eraGmst00`](../astro.lm2#L303):**
 
 ```lm2
-astro\erfa\eraGmst00(input_uta input_utb input_tta input_ttb)
+astro.erfa\eraGmst00(input_uta input_utb input_tta input_ttb)
 ```
 
 **C implementation:** [gmst00.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fgmst00.c&lang=en#line-4)
@@ -3808,7 +3808,7 @@ double eraGmst06 ( double uta , double utb , double tta , double ttb )
 **Call shape [`eraGmst06`](../astro.lm2#L311):**
 
 ```lm2
-astro\erfa\eraGmst06(input_uta input_utb input_tta input_ttb)
+astro.erfa\eraGmst06(input_uta input_utb input_tta input_ttb)
 ```
 
 **C implementation:** [gmst06.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fgmst06.c&lang=en#line-4)
@@ -3839,7 +3839,7 @@ double eraGmst82 ( double dj1 , double dj2 )
 **Call shape [`eraGmst82`](../astro.lm2#L189):**
 
 ```lm2
-astro\erfa\eraGmst82(input_dj1 input_dj2)
+astro.erfa\eraGmst82(input_dj1 input_dj2)
 ```
 
 **C implementation:** [gmst82.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fgmst82.c&lang=en#line-4)
@@ -3872,7 +3872,7 @@ double eraGst00a ( double uta , double utb , double tta , double ttb )
 **Call shape [`eraGst00a`](../astro.lm2#L319):**
 
 ```lm2
-astro\erfa\eraGst00a(input_uta input_utb input_tta input_ttb)
+astro.erfa\eraGst00a(input_uta input_utb input_tta input_ttb)
 ```
 
 **C implementation:** [gst00a.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fgst00a.c&lang=en#line-3)
@@ -3903,7 +3903,7 @@ double eraGst00b ( double uta , double utb )
 **Call shape [`eraGst00b`](../astro.lm2#L285):**
 
 ```lm2
-astro\erfa\eraGst00b(input_uta input_utb)
+astro.erfa\eraGst00b(input_uta input_utb)
 ```
 
 **C implementation:** [gst00b.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fgst00b.c&lang=en#line-3)
@@ -3937,7 +3937,7 @@ double eraGst06 ( double uta , double utb , double tta , double ttb , double rnp
 **Call shape [`eraGst06`](../astro.lm2#L1576):**
 
 ```lm2
-astro\erfa\eraGst06(input_uta input_utb input_tta input_ttb input_rnpb)
+astro.erfa\eraGst06(input_uta input_utb input_tta input_ttb input_rnpb)
 ```
 
 **C implementation:** [gst06.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fgst06.c&lang=en#line-3)
@@ -3970,7 +3970,7 @@ double eraGst06a ( double uta , double utb , double tta , double ttb )
 **Call shape [`eraGst06a`](../astro.lm2#L327):**
 
 ```lm2
-astro\erfa\eraGst06a(input_uta input_utb input_tta input_ttb)
+astro.erfa\eraGst06a(input_uta input_utb input_tta input_ttb)
 ```
 
 **C implementation:** [gst06a.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fgst06a.c&lang=en#line-3)
@@ -4001,7 +4001,7 @@ double eraGst94 ( double uta , double utb )
 **Call shape [`eraGst94`](../astro.lm2#L291):**
 
 ```lm2
-astro\erfa\eraGst94(input_uta input_utb)
+astro.erfa\eraGst94(input_uta input_utb)
 ```
 
 **C implementation:** [gst94.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fgst94.c&lang=en#line-3)
@@ -4040,7 +4040,7 @@ void eraH2fk5 ( double rh , double dh , double drh , double ddh , double pxh , d
 **Call shape [`eraH2fk5`](../astro.lm2#L2037):**
 
 ```lm2
-astro\erfa\eraH2fk5(input_rh input_dh input_drh input_ddh input_pxh input_rvh input_r5 input_d5 input_dr5 input_dd5 input_px5 input_rv5)
+astro.erfa\eraH2fk5(input_rh input_dh input_drh input_ddh input_pxh input_rvh input_r5 input_d5 input_dr5 input_dd5 input_px5 input_rv5)
 ```
 
 **C implementation:** [h2fk5.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fh2fk5.c&lang=en#line-3)
@@ -4072,7 +4072,7 @@ void eraHd2ae ( double ha , double dec , double phi , double * az , double * el 
 **Call shape [`eraHd2ae`](../astro.lm2#L2358):**
 
 ```lm2
-astro\erfa\eraHd2ae(input_ha input_dec input_phi input_az input_el)
+astro.erfa\eraHd2ae(input_ha input_dec input_phi input_az input_el)
 ```
 
 **C implementation:** [hd2ae.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fhd2ae.c&lang=en#line-4)
@@ -4104,7 +4104,7 @@ double eraHd2pa ( double ha , double dec , double phi )
 **Call shape [`eraHd2pa`](../astro.lm2#L200):**
 
 ```lm2
-astro\erfa\eraHd2pa(input_ha input_dec input_phi)
+astro.erfa\eraHd2pa(input_ha input_dec input_phi)
 ```
 
 **C implementation:** [hd2pa.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fhd2pa.c&lang=en#line-3)
@@ -4139,7 +4139,7 @@ void eraHfk5z ( double rh , double dh , double date1 , double date2 , double * r
 **Call shape [`eraHfk5z`](../astro.lm2#L2282):**
 
 ```lm2
-astro\erfa\eraHfk5z(input_rh input_dh input_date1 input_date2 input_r5 input_d5 input_dr5 input_dd5)
+astro.erfa\eraHfk5z(input_rh input_dh input_date1 input_date2 input_r5 input_d5 input_dr5 input_dd5)
 ```
 
 **C implementation:** [hfk5z.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fhfk5z.c&lang=en#line-4)
@@ -4170,7 +4170,7 @@ void eraIcrs2g ( double dr , double dd , double * dl , double * db )
 **Call shape [`eraIcrs2g`](../astro.lm2#L2602):**
 
 ```lm2
-astro\erfa\eraIcrs2g(input_dr input_dd input_dl input_db)
+astro.erfa\eraIcrs2g(input_dr input_dd input_dl input_db)
 ```
 
 **C implementation:** [icrs2g.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ficrs2g.c&lang=en#line-3)
@@ -4200,7 +4200,7 @@ void eraIr ( double r [ 3 ] [ 3 ] )
 **Call shape [`eraIr`](../astro.lm2#L405):**
 
 ```lm2
-astro\erfa\eraIr(input_r)
+astro.erfa\eraIr(input_r)
 ```
 
 **C implementation:** [ir.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fir.c&lang=en#line-3)
@@ -4235,7 +4235,7 @@ int eraJd2cal ( double dj1 , double dj2 , int * iy , int * im , int * id , doubl
 **Call shape [`eraJd2cal`](../astro.lm2#L2961):**
 
 ```lm2
-astro\erfa\eraJd2cal(input_dj1 input_dj2 input_iy input_im input_id input_fd)
+astro.erfa\eraJd2cal(input_dj1 input_dj2 input_iy input_im input_id input_fd)
 ```
 
 **C implementation:** [jd2cal.c:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fjd2cal.c&lang=en#line-5)
@@ -4268,7 +4268,7 @@ int eraJdcalf ( int ndp , double dj1 , double dj2 , int iymdf [ 4 ] )
 **Call shape [`eraJdcalf`](../astro.lm2#L3042):**
 
 ```lm2
-astro\erfa\eraJdcalf(input_ndp input_dj1 input_dj2 input_iymdf)
+astro.erfa\eraJdcalf(input_ndp input_dj1 input_dj2 input_iymdf)
 ```
 
 **C implementation:** [jdcalf.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fjdcalf.c&lang=en#line-4)
@@ -4302,7 +4302,7 @@ void eraLd ( double bm , double p [ 3 ] , double q [ 3 ] , double e [ 3 ] , doub
 **Call shape [`eraLd`](../astro.lm2#L1119):**
 
 ```lm2
-astro\erfa\eraLd(input_bm input_p input_q input_e input_em input_dlim input_p1)
+astro.erfa\eraLd(input_bm input_p input_q input_e input_em input_dlim input_p1)
 ```
 
 **C implementation:** [ld.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fld.c&lang=en#line-4)
@@ -4334,7 +4334,7 @@ void eraLdn ( int n , eraLDBODY b [ ] , double ob [ 3 ] , double sc [ 3 ] , doub
 **Call shape [`eraLdn`](../astro.lm2#L3101):**
 
 ```lm2
-astro\erfa\eraLdn(input_n input_b input_ob input_sc input_sn)
+astro.erfa\eraLdn(input_n input_b input_ob input_sc input_sn)
 ```
 
 **C implementation:** [ldn.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fldn.c&lang=en#line-4)
@@ -4365,7 +4365,7 @@ void eraLdsun ( double p [ 3 ] , double e [ 3 ] , double em , double p1 [ 3 ] )
 **Call shape [`eraLdsun`](../astro.lm2#L903):**
 
 ```lm2
-astro\erfa\eraLdsun(input_p input_e input_em input_p1)
+astro.erfa\eraLdsun(input_p input_e input_em input_p1)
 ```
 
 **C implementation:** [ldsun.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fldsun.c&lang=en#line-3)
@@ -4397,7 +4397,7 @@ void eraLteceq ( double epj , double dl , double db , double * dr , double * dd 
 **Call shape [`eraLteceq`](../astro.lm2#L2332):**
 
 ```lm2
-astro\erfa\eraLteceq(input_epj input_dl input_db input_dr input_dd)
+astro.erfa\eraLteceq(input_epj input_dl input_db input_dr input_dd)
 ```
 
 **C implementation:** [lteceq.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Flteceq.c&lang=en#line-3)
@@ -4426,7 +4426,7 @@ void eraLtecm ( double epj , double rm [ 3 ] [ 3 ] )
 **Call shape [`eraLtecm`](../astro.lm2#L1017):**
 
 ```lm2
-astro\erfa\eraLtecm(input_epj input_rm)
+astro.erfa\eraLtecm(input_epj input_rm)
 ```
 
 **C implementation:** [ltecm.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fltecm.c&lang=en#line-4)
@@ -4458,7 +4458,7 @@ void eraLteqec ( double epj , double dr , double dd , double * dl , double * db 
 **Call shape [`eraLteqec`](../astro.lm2#L2345):**
 
 ```lm2
-astro\erfa\eraLteqec(input_epj input_dr input_dd input_dl input_db)
+astro.erfa\eraLteqec(input_epj input_dr input_dd input_dl input_db)
 ```
 
 **C implementation:** [lteqec.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Flteqec.c&lang=en#line-3)
@@ -4487,7 +4487,7 @@ void eraLtp ( double epj , double rp [ 3 ] [ 3 ] )
 **Call shape [`eraLtp`](../astro.lm2#L1027):**
 
 ```lm2
-astro\erfa\eraLtp(input_epj input_rp)
+astro.erfa\eraLtp(input_epj input_rp)
 ```
 
 **C implementation:** [ltp.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fltp.c&lang=en#line-3)
@@ -4516,7 +4516,7 @@ void eraLtpb ( double epj , double rpb [ 3 ] [ 3 ] )
 **Call shape [`eraLtpb`](../astro.lm2#L1037):**
 
 ```lm2
-astro\erfa\eraLtpb(input_epj input_rpb)
+astro.erfa\eraLtpb(input_epj input_rpb)
 ```
 
 **C implementation:** [ltpb.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fltpb.c&lang=en#line-4)
@@ -4545,7 +4545,7 @@ void eraLtpecl ( double epj , double vec [ 3 ] )
 **Call shape [`eraLtpecl`](../astro.lm2#L1079):**
 
 ```lm2
-astro\erfa\eraLtpecl(input_epj input_vec)
+astro.erfa\eraLtpecl(input_epj input_vec)
 ```
 
 **C implementation:** [ltpecl.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fltpecl.c&lang=en#line-4)
@@ -4574,7 +4574,7 @@ void eraLtpequ ( double epj , double veq [ 3 ] )
 **Call shape [`eraLtpequ`](../astro.lm2#L1089):**
 
 ```lm2
-astro\erfa\eraLtpequ(input_epj input_veq)
+astro.erfa\eraLtpequ(input_epj input_veq)
 ```
 
 **C implementation:** [ltpequ.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fltpequ.c&lang=en#line-4)
@@ -4604,7 +4604,7 @@ void eraMoon98 ( double date1 , double date2 , double pv [ 2 ] [ 3 ] )
 **Call shape [`eraMoon98`](../astro.lm2#L1131):**
 
 ```lm2
-astro\erfa\eraMoon98(input_date1 input_date2 input_pv)
+astro.erfa\eraMoon98(input_date1 input_date2 input_pv)
 ```
 
 **C implementation:** [moon98.c:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fmoon98.c&lang=en#line-5)
@@ -4634,7 +4634,7 @@ void eraNum00a ( double date1 , double date2 , double rmatn [ 3 ] [ 3 ] )
 **Call shape [`eraNum00a`](../astro.lm2#L1338):**
 
 ```lm2
-astro\erfa\eraNum00a(input_date1 input_date2 input_rmatn)
+astro.erfa\eraNum00a(input_date1 input_date2 input_rmatn)
 ```
 
 **C implementation:** [num00a.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fnum00a.c&lang=en#line-3)
@@ -4664,7 +4664,7 @@ void eraNum00b ( double date1 , double date2 , double rmatn [ 3 ] [ 3 ] )
 **Call shape [`eraNum00b`](../astro.lm2#L1345):**
 
 ```lm2
-astro\erfa\eraNum00b(input_date1 input_date2 input_rmatn)
+astro.erfa\eraNum00b(input_date1 input_date2 input_rmatn)
 ```
 
 **C implementation:** [num00b.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fnum00b.c&lang=en#line-3)
@@ -4694,7 +4694,7 @@ void eraNum06a ( double date1 , double date2 , double rmatn [ 3 ] [ 3 ] )
 **Call shape [`eraNum06a`](../astro.lm2#L1352):**
 
 ```lm2
-astro\erfa\eraNum06a(input_date1 input_date2 input_rmatn)
+astro.erfa\eraNum06a(input_date1 input_date2 input_rmatn)
 ```
 
 **C implementation:** [num06a.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fnum06a.c&lang=en#line-3)
@@ -4725,7 +4725,7 @@ void eraNumat ( double epsa , double dpsi , double deps , double rmatn [ 3 ] [ 3
 **Call shape [`eraNumat`](../astro.lm2#L1498):**
 
 ```lm2
-astro\erfa\eraNumat(input_epsa input_dpsi input_deps input_rmatn)
+astro.erfa\eraNumat(input_epsa input_dpsi input_deps input_rmatn)
 ```
 
 **C implementation:** [numat.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fnumat.c&lang=en#line-3)
@@ -4756,7 +4756,7 @@ void eraNut00a ( double date1 , double date2 , double * dpsi , double * deps )
 **Call shape [`eraNut00a`](../astro.lm2#L2529):**
 
 ```lm2
-astro\erfa\eraNut00a(input_date1 input_date2 input_dpsi input_deps)
+astro.erfa\eraNut00a(input_date1 input_date2 input_dpsi input_deps)
 ```
 
 **C implementation:** [nut00a.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fnut00a.c&lang=en#line-4)
@@ -4787,7 +4787,7 @@ void eraNut00b ( double date1 , double date2 , double * dpsi , double * deps )
 **Call shape [`eraNut00b`](../astro.lm2#L2537):**
 
 ```lm2
-astro\erfa\eraNut00b(input_date1 input_date2 input_dpsi input_deps)
+astro.erfa\eraNut00b(input_date1 input_date2 input_dpsi input_deps)
 ```
 
 **C implementation:** [nut00b.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fnut00b.c&lang=en#line-4)
@@ -4818,7 +4818,7 @@ void eraNut06a ( double date1 , double date2 , double * dpsi , double * deps )
 **Call shape [`eraNut06a`](../astro.lm2#L2545):**
 
 ```lm2
-astro\erfa\eraNut06a(input_date1 input_date2 input_dpsi input_deps)
+astro.erfa\eraNut06a(input_date1 input_date2 input_dpsi input_deps)
 ```
 
 **C implementation:** [nut06a.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fnut06a.c&lang=en#line-4)
@@ -4849,7 +4849,7 @@ void eraNut80 ( double date1 , double date2 , double * dpsi , double * deps )
 **Call shape [`eraNut80`](../astro.lm2#L2553):**
 
 ```lm2
-astro\erfa\eraNut80(input_date1 input_date2 input_dpsi input_deps)
+astro.erfa\eraNut80(input_date1 input_date2 input_dpsi input_deps)
 ```
 
 **C implementation:** [nut80.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fnut80.c&lang=en#line-4)
@@ -4879,7 +4879,7 @@ void eraNutm80 ( double date1 , double date2 , double rmatn [ 3 ] [ 3 ] )
 **Call shape [`eraNutm80`](../astro.lm2#L1359):**
 
 ```lm2
-astro\erfa\eraNutm80(input_date1 input_date2 input_rmatn)
+astro.erfa\eraNutm80(input_date1 input_date2 input_rmatn)
 ```
 
 **C implementation:** [nutm80.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fnutm80.c&lang=en#line-3)
@@ -4910,7 +4910,7 @@ double eraObl06 ( double date1 , double date2 )
 **Call shape [`eraObl06`](../astro.lm2#L84):**
 
 ```lm2
-astro\erfa\eraObl06(input_date1 input_date2)
+astro.erfa\eraObl06(input_date1 input_date2)
 ```
 
 **C implementation:** [obl06.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fobl06.c&lang=en#line-4)
@@ -4941,7 +4941,7 @@ double eraObl80 ( double date1 , double date2 )
 **Call shape [`eraObl80`](../astro.lm2#L90):**
 
 ```lm2
-astro\erfa\eraObl80(input_date1 input_date2)
+astro.erfa\eraObl80(input_date1 input_date2)
 ```
 
 **C implementation:** [obl80.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fobl80.c&lang=en#line-4)
@@ -4986,7 +4986,7 @@ void eraP06e ( double date1 , double date2 , double * eps0 , double * psia , dou
 **Call shape [`eraP06e`](../astro.lm2#L2841):**
 
 ```lm2
-astro\erfa\eraP06e(input_date1 input_date2 input_eps0 input_psia input_oma input_bpa input_bqa input_pia input_bpia input_epsa input_chia input_za input_zetaa input_thetaa input_pa input_gam input_phi input_psi)
+astro.erfa\eraP06e(input_date1 input_date2 input_eps0 input_psia input_oma input_bpa input_bqa input_pia input_bpia input_epsa input_chia input_za input_zetaa input_thetaa input_pa input_gam input_phi input_psi)
 ```
 
 **C implementation:** [p06e.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fp06e.c&lang=en#line-4)
@@ -5015,7 +5015,7 @@ void eraP2pv ( double p [ 3 ] , double pv [ 2 ] [ 3 ] )
 **Call shape [`eraP2pv`](../astro.lm2#L862):**
 
 ```lm2
-astro\erfa\eraP2pv(input_p input_pv)
+astro.erfa\eraP2pv(input_p input_pv)
 ```
 
 **C implementation:** [p2pv.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fp2pv.c&lang=en#line-3)
@@ -5046,7 +5046,7 @@ void eraP2s ( double p [ 3 ] , double * theta , double * phi , double * r )
 **Call shape [`eraP2s`](../astro.lm2#L970):**
 
 ```lm2
-astro\erfa\eraP2s(input_p input_theta input_phi input_r)
+astro.erfa\eraP2s(input_p input_theta input_phi input_r)
 ```
 
 **C implementation:** [p2s.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fp2s.c&lang=en#line-3)
@@ -5079,7 +5079,7 @@ double eraPap ( double a [ 3 ] , double b [ 3 ] )
 **Call shape [`eraPap`](../astro.lm2#L461):**
 
 ```lm2
-astro\erfa\eraPap(input_a input_b)
+astro.erfa\eraPap(input_a input_b)
 ```
 
 **C implementation:** [pap.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpap.c&lang=en#line-3)
@@ -5112,7 +5112,7 @@ double eraPas ( double al , double ap , double bl , double bp )
 **Call shape [`eraPas`](../astro.lm2#L30):**
 
 ```lm2
-astro\erfa\eraPas(input_al input_ap input_bl input_bp)
+astro.erfa\eraPas(input_al input_ap input_bl input_bp)
 ```
 
 **C implementation:** [pas.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpas.c&lang=en#line-3)
@@ -5144,7 +5144,7 @@ void eraPb06 ( double date1 , double date2 , double * bzeta , double * bz , doub
 **Call shape [`eraPb06`](../astro.lm2#L2720):**
 
 ```lm2
-astro\erfa\eraPb06(input_date1 input_date2 input_bzeta input_bz input_btheta)
+astro.erfa\eraPb06(input_date1 input_date2 input_bzeta input_bz input_btheta)
 ```
 
 **C implementation:** [pb06.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpb06.c&lang=en#line-3)
@@ -5177,7 +5177,7 @@ double eraPdp ( double a [ 3 ] , double b [ 3 ] )
 **Call shape [`eraPdp`](../astro.lm2#L468):**
 
 ```lm2
-astro\erfa\eraPdp(input_a input_b)
+astro.erfa\eraPdp(input_a input_b)
 ```
 
 **C implementation:** [pdp.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpdp.c&lang=en#line-3)
@@ -5210,7 +5210,7 @@ void eraPfw06 ( double date1 , double date2 , double * gamb , double * phib , do
 **Call shape [`eraPfw06`](../astro.lm2#L2814):**
 
 ```lm2
-astro\erfa\eraPfw06(input_date1 input_date2 input_gamb input_phib input_psib input_epsa)
+astro.erfa\eraPfw06(input_date1 input_date2 input_gamb input_phib input_psib input_epsa)
 ```
 
 **C implementation:** [pfw06.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpfw06.c&lang=en#line-4)
@@ -5243,7 +5243,7 @@ int eraPlan94 ( double date1 , double date2 , int np , double pv [ 2 ] [ 3 ] )
 **Call shape [`eraPlan94`](../astro.lm2#L2516):**
 
 ```lm2
-astro\erfa\eraPlan94(input_date1 input_date2 input_np input_pv)
+astro.erfa\eraPlan94(input_date1 input_date2 input_np input_pv)
 ```
 
 **C implementation:** [plan94.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fplan94.c&lang=en#line-4)
@@ -5273,7 +5273,7 @@ double eraPm ( double p [ 3 ] )
 **Call shape [`eraPm`](../astro.lm2#L483):**
 
 ```lm2
-astro\erfa\eraPm(input_p)
+astro.erfa\eraPm(input_p)
 ```
 
 **C implementation:** [pm.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpm.c&lang=en#line-3)
@@ -5303,7 +5303,7 @@ void eraPmat00 ( double date1 , double date2 , double rbp [ 3 ] [ 3 ] )
 **Call shape [`eraPmat00`](../astro.lm2#L1266):**
 
 ```lm2
-astro\erfa\eraPmat00(input_date1 input_date2 input_rbp)
+astro.erfa\eraPmat00(input_date1 input_date2 input_rbp)
 ```
 
 **C implementation:** [pmat00.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpmat00.c&lang=en#line-3)
@@ -5333,7 +5333,7 @@ void eraPmat06 ( double date1 , double date2 , double rbp [ 3 ] [ 3 ] )
 **Call shape [`eraPmat06`](../astro.lm2#L1273):**
 
 ```lm2
-astro\erfa\eraPmat06(input_date1 input_date2 input_rbp)
+astro.erfa\eraPmat06(input_date1 input_date2 input_rbp)
 ```
 
 **C implementation:** [pmat06.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpmat06.c&lang=en#line-3)
@@ -5363,7 +5363,7 @@ void eraPmat76 ( double date1 , double date2 , double rmatp [ 3 ] [ 3 ] )
 **Call shape [`eraPmat76`](../astro.lm2#L1370):**
 
 ```lm2
-astro\erfa\eraPmat76(input_date1 input_date2 input_rmatp)
+astro.erfa\eraPmat76(input_date1 input_date2 input_rmatp)
 ```
 
 **C implementation:** [pmat76.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpmat76.c&lang=en#line-4)
@@ -5393,7 +5393,7 @@ void eraPmp ( double a [ 3 ] , double b [ 3 ] , double amb [ 3 ] )
 **Call shape [`eraPmp`](../astro.lm2#L430):**
 
 ```lm2
-astro\erfa\eraPmp(input_a input_b input_amb)
+astro.erfa\eraPmp(input_a input_b input_amb)
 ```
 
 **C implementation:** [pmp.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpmp.c&lang=en#line-3)
@@ -5429,7 +5429,7 @@ void eraPmpx ( double rc , double dc , double pr , double pd , double px , doubl
 **Call shape [`eraPmpx`](../astro.lm2#L1697):**
 
 ```lm2
-astro\erfa\eraPmpx(input_rc input_dc input_pr input_pd input_px input_rv input_pmt input_pob input_pco)
+astro.erfa\eraPmpx(input_rc input_dc input_pr input_pd input_px input_rv input_pmt input_pob input_pco)
 ```
 
 **C implementation:** [pmpx.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpmpx.c&lang=en#line-4)
@@ -5474,7 +5474,7 @@ int eraPmsafe ( double ra1 , double dec1 , double pmr1 , double pmd1 , double px
 **Call shape [`eraPmsafe`](../astro.lm2#L1758):**
 
 ```lm2
-astro\erfa\eraPmsafe(input_ra1 input_dec1 input_pmr1 input_pmd1 input_px1 input_rv1 input_ep1a input_ep1b input_ep2a input_ep2b input_ra2 input_dec2 input_pmr2 input_pmd2 input_px2 input_rv2)
+astro.erfa\eraPmsafe(input_ra1 input_dec1 input_pmr1 input_pmd1 input_px1 input_rv1 input_ep1a input_ep1b input_ep2a input_ep2b input_ra2 input_dec2 input_pmr2 input_pmd2 input_px2 input_rv2)
 ```
 
 **C implementation:** [pmsafe.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpmsafe.c&lang=en#line-3)
@@ -5504,7 +5504,7 @@ void eraPn ( double p [ 3 ] , double * r , double u [ 3 ] )
 **Call shape [`eraPn`](../astro.lm2#L944):**
 
 ```lm2
-astro\erfa\eraPn(input_p input_r input_u)
+astro.erfa\eraPn(input_p input_r input_u)
 ```
 
 **C implementation:** [pn.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpn.c&lang=en#line-3)
@@ -5541,7 +5541,7 @@ void eraPn00 ( double date1 , double date2 , double dpsi , double deps , double 
 **Call shape [`eraPn00`](../astro.lm2#L2117):**
 
 ```lm2
-astro\erfa\eraPn00(input_date1 input_date2 input_dpsi input_deps input_epsa input_rb input_rp input_rbp input_rn input_rbpn)
+astro.erfa\eraPn00(input_date1 input_date2 input_dpsi input_deps input_epsa input_rb input_rp input_rbp input_rn input_rbpn)
 ```
 
 **C implementation:** [pn00.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpn00.c&lang=en#line-3)
@@ -5578,7 +5578,7 @@ void eraPn00a ( double date1 , double date2 , double * dpsi , double * deps , do
 **Call shape [`eraPn00a`](../astro.lm2#L2771):**
 
 ```lm2
-astro\erfa\eraPn00a(input_date1 input_date2 input_dpsi input_deps input_epsa input_rb input_rp input_rbp input_rn input_rbpn)
+astro.erfa\eraPn00a(input_date1 input_date2 input_dpsi input_deps input_epsa input_rb input_rp input_rbp input_rn input_rbpn)
 ```
 
 **C implementation:** [pn00a.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpn00a.c&lang=en#line-3)
@@ -5615,7 +5615,7 @@ void eraPn00b ( double date1 , double date2 , double * dpsi , double * deps , do
 **Call shape [`eraPn00b`](../astro.lm2#L2785):**
 
 ```lm2
-astro\erfa\eraPn00b(input_date1 input_date2 input_dpsi input_deps input_epsa input_rb input_rp input_rbp input_rn input_rbpn)
+astro.erfa\eraPn00b(input_date1 input_date2 input_dpsi input_deps input_epsa input_rb input_rp input_rbp input_rn input_rbpn)
 ```
 
 **C implementation:** [pn00b.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpn00b.c&lang=en#line-3)
@@ -5652,7 +5652,7 @@ void eraPn06 ( double date1 , double date2 , double dpsi , double deps , double 
 **Call shape [`eraPn06`](../astro.lm2#L2131):**
 
 ```lm2
-astro\erfa\eraPn06(input_date1 input_date2 input_dpsi input_deps input_epsa input_rb input_rp input_rbp input_rn input_rbpn)
+astro.erfa\eraPn06(input_date1 input_date2 input_dpsi input_deps input_epsa input_rb input_rp input_rbp input_rn input_rbpn)
 ```
 
 **C implementation:** [pn06.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpn06.c&lang=en#line-4)
@@ -5689,7 +5689,7 @@ void eraPn06a ( double date1 , double date2 , double * dpsi , double * deps , do
 **Call shape [`eraPn06a`](../astro.lm2#L2799):**
 
 ```lm2
-astro\erfa\eraPn06a(input_date1 input_date2 input_dpsi input_deps input_epsa input_rb input_rp input_rbp input_rn input_rbpn)
+astro.erfa\eraPn06a(input_date1 input_date2 input_dpsi input_deps input_epsa input_rb input_rp input_rbp input_rn input_rbpn)
 ```
 
 **C implementation:** [pn06a.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpn06a.c&lang=en#line-3)
@@ -5719,7 +5719,7 @@ void eraPnm00a ( double date1 , double date2 , double rbpn [ 3 ] [ 3 ] )
 **Call shape [`eraPnm00a`](../astro.lm2#L1284):**
 
 ```lm2
-astro\erfa\eraPnm00a(input_date1 input_date2 input_rbpn)
+astro.erfa\eraPnm00a(input_date1 input_date2 input_rbpn)
 ```
 
 **C implementation:** [pnm00a.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpnm00a.c&lang=en#line-3)
@@ -5749,7 +5749,7 @@ void eraPnm00b ( double date1 , double date2 , double rbpn [ 3 ] [ 3 ] )
 **Call shape [`eraPnm00b`](../astro.lm2#L1291):**
 
 ```lm2
-astro\erfa\eraPnm00b(input_date1 input_date2 input_rbpn)
+astro.erfa\eraPnm00b(input_date1 input_date2 input_rbpn)
 ```
 
 **C implementation:** [pnm00b.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpnm00b.c&lang=en#line-3)
@@ -5779,7 +5779,7 @@ void eraPnm06a ( double date1 , double date2 , double rnpb [ 3 ] [ 3 ] )
 **Call shape [`eraPnm06a`](../astro.lm2#L1392):**
 
 ```lm2
-astro\erfa\eraPnm06a(input_date1 input_date2 input_rnpb)
+astro.erfa\eraPnm06a(input_date1 input_date2 input_rnpb)
 ```
 
 **C implementation:** [pnm06a.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpnm06a.c&lang=en#line-3)
@@ -5809,7 +5809,7 @@ void eraPnm80 ( double date1 , double date2 , double rmatpn [ 3 ] [ 3 ] )
 **Call shape [`eraPnm80`](../astro.lm2#L1381):**
 
 ```lm2
-astro\erfa\eraPnm80(input_date1 input_date2 input_rmatpn)
+astro.erfa\eraPnm80(input_date1 input_date2 input_rmatpn)
 ```
 
 **C implementation:** [pnm80.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpnm80.c&lang=en#line-3)
@@ -5840,7 +5840,7 @@ void eraPom00 ( double xp , double yp , double sp , double rpom [ 3 ] [ 3 ] )
 **Call shape [`eraPom00`](../astro.lm2#L1522):**
 
 ```lm2
-astro\erfa\eraPom00(input_xp input_yp input_sp input_rpom)
+astro.erfa\eraPom00(input_xp input_yp input_sp input_rpom)
 ```
 
 **C implementation:** [pom00.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpom00.c&lang=en#line-3)
@@ -5870,7 +5870,7 @@ void eraPpp ( double a [ 3 ] , double b [ 3 ] , double apb [ 3 ] )
 **Call shape [`eraPpp`](../astro.lm2#L440):**
 
 ```lm2
-astro\erfa\eraPpp(input_a input_b input_apb)
+astro.erfa\eraPpp(input_a input_b input_apb)
 ```
 
 **C implementation:** [ppp.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fppp.c&lang=en#line-3)
@@ -5901,7 +5901,7 @@ void eraPpsp ( double a [ 3 ] , double s , double b [ 3 ] , double apsb [ 3 ] )
 **Call shape [`eraPpsp`](../astro.lm2#L931):**
 
 ```lm2
-astro\erfa\eraPpsp(input_a input_s input_b input_apsb)
+astro.erfa\eraPpsp(input_a input_s input_b input_apsb)
 ```
 
 **C implementation:** [ppsp.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fppsp.c&lang=en#line-3)
@@ -5932,7 +5932,7 @@ void eraPr00 ( double date1 , double date2 , double * dpsipr , double * depspr )
 **Call shape [`eraPr00`](../astro.lm2#L2565):**
 
 ```lm2
-astro\erfa\eraPr00(input_date1 input_date2 input_dpsipr input_depspr)
+astro.erfa\eraPr00(input_date1 input_date2 input_dpsipr input_depspr)
 ```
 
 **C implementation:** [pr00.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpr00.c&lang=en#line-4)
@@ -5966,7 +5966,7 @@ void eraPrec76 ( double date01 , double date02 , double date11 , double date12 ,
 **Call shape [`eraPrec76`](../astro.lm2#L2250):**
 
 ```lm2
-astro\erfa\eraPrec76(input_date01 input_date02 input_date11 input_date12 input_zeta input_z input_theta)
+astro.erfa\eraPrec76(input_date01 input_date02 input_date11 input_date12 input_zeta input_z input_theta)
 ```
 
 **C implementation:** [prec76.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fprec76.c&lang=en#line-4)
@@ -5995,7 +5995,7 @@ void eraPv2p ( double pv [ 2 ] [ 3 ] , double p [ 3 ] )
 **Call shape [`eraPv2p`](../astro.lm2#L688):**
 
 ```lm2
-astro\erfa\eraPv2p(input_pv input_p)
+astro.erfa\eraPv2p(input_pv input_p)
 ```
 
 **C implementation:** [pv2p.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpv2p.c&lang=en#line-3)
@@ -6029,7 +6029,7 @@ void eraPv2s ( double pv [ 2 ] [ 3 ] , double * theta , double * phi , double * 
 **Call shape [`eraPv2s`](../astro.lm2#L733):**
 
 ```lm2
-astro\erfa\eraPv2s(input_pv input_theta input_phi input_r input_td input_pd input_rd)
+astro.erfa\eraPv2s(input_pv input_theta input_phi input_r input_td input_pd input_rd)
 ```
 
 **C implementation:** [pv2s.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpv2s.c&lang=en#line-3)
@@ -6059,7 +6059,7 @@ void eraPvdpv ( double a [ 2 ] [ 3 ] , double b [ 2 ] [ 3 ] , double adb [ 2 ] )
 **Call shape [`eraPvdpv`](../astro.lm2#L677):**
 
 ```lm2
-astro\erfa\eraPvdpv(input_a input_b input_adb)
+astro.erfa\eraPvdpv(input_a input_b input_adb)
 ```
 
 **C implementation:** [pvdpv.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpvdpv.c&lang=en#line-3)
@@ -6089,7 +6089,7 @@ void eraPvm ( double pv [ 2 ] [ 3 ] , double * r , double * s )
 **Call shape [`eraPvm`](../astro.lm2#L700):**
 
 ```lm2
-astro\erfa\eraPvm(input_pv input_r input_s)
+astro.erfa\eraPvm(input_pv input_r input_s)
 ```
 
 **C implementation:** [pvm.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpvm.c&lang=en#line-3)
@@ -6119,7 +6119,7 @@ void eraPvmpv ( double a [ 2 ] [ 3 ] , double b [ 2 ] [ 3 ] , double amb [ 2 ] [
 **Call shape [`eraPvmpv`](../astro.lm2#L338):**
 
 ```lm2
-astro\erfa\eraPvmpv(input_a input_b input_amb)
+astro.erfa\eraPvmpv(input_a input_b input_amb)
 ```
 
 **C implementation:** [pvmpv.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpvmpv.c&lang=en#line-3)
@@ -6149,7 +6149,7 @@ void eraPvppv ( double a [ 2 ] [ 3 ] , double b [ 2 ] [ 3 ] , double apb [ 2 ] [
 **Call shape [`eraPvppv`](../astro.lm2#L348):**
 
 ```lm2
-astro\erfa\eraPvppv(input_a input_b input_apb)
+astro.erfa\eraPvppv(input_a input_b input_apb)
 ```
 
 **C implementation:** [pvppv.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpvppv.c&lang=en#line-3)
@@ -6187,7 +6187,7 @@ int eraPvstar ( double pv [ 2 ] [ 3 ] , double * ra , double * dec , double * pm
 **Call shape [`eraPvstar`](../astro.lm2#L718):**
 
 ```lm2
-astro\erfa\eraPvstar(input_pv input_ra input_dec input_pmr input_pmd input_px input_rv)
+astro.erfa\eraPvstar(input_pv input_ra input_dec input_pmr input_pmd input_px input_rv)
 ```
 
 **C implementation:** [pvstar.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpvstar.c&lang=en#line-4)
@@ -6222,7 +6222,7 @@ void eraPvtob ( double elong , double phi , double height , double xp , double y
 **Call shape [`eraPvtob`](../astro.lm2#L1679):**
 
 ```lm2
-astro\erfa\eraPvtob(input_elong input_phi input_height input_xp input_yp input_sp input_theta input_pv)
+astro.erfa\eraPvtob(input_elong input_phi input_height input_xp input_yp input_sp input_theta input_pv)
 ```
 
 **C implementation:** [pvtob.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpvtob.c&lang=en#line-4)
@@ -6252,7 +6252,7 @@ void eraPvu ( double dt , double pv [ 2 ] [ 3 ] , double upv [ 2 ] [ 3 ] )
 **Call shape [`eraPvu`](../astro.lm2#L982):**
 
 ```lm2
-astro\erfa\eraPvu(input_dt input_pv input_upv)
+astro.erfa\eraPvu(input_dt input_pv input_upv)
 ```
 
 **C implementation:** [pvu.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpvu.c&lang=en#line-3)
@@ -6282,7 +6282,7 @@ void eraPvup ( double dt , double pv [ 2 ] [ 3 ] , double p [ 3 ] )
 **Call shape [`eraPvup`](../astro.lm2#L1006):**
 
 ```lm2
-astro\erfa\eraPvup(input_dt input_pv input_p)
+astro.erfa\eraPvup(input_dt input_pv input_p)
 ```
 
 **C implementation:** [pvup.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpvup.c&lang=en#line-3)
@@ -6312,7 +6312,7 @@ void eraPvxpv ( double a [ 2 ] [ 3 ] , double b [ 2 ] [ 3 ] , double axb [ 2 ] [
 **Call shape [`eraPvxpv`](../astro.lm2#L358):**
 
 ```lm2
-astro\erfa\eraPvxpv(input_a input_b input_axb)
+astro.erfa\eraPvxpv(input_a input_b input_axb)
 ```
 
 **C implementation:** [pvxpv.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpvxpv.c&lang=en#line-3)
@@ -6342,7 +6342,7 @@ void eraPxp ( double a [ 3 ] , double b [ 3 ] , double axb [ 3 ] )
 **Call shape [`eraPxp`](../astro.lm2#L450):**
 
 ```lm2
-astro\erfa\eraPxp(input_a input_b input_axb)
+astro.erfa\eraPxp(input_a input_b input_axb)
 ```
 
 **C implementation:** [pxp.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpxp.c&lang=en#line-3)
@@ -6375,7 +6375,7 @@ void eraRefco ( double phpa , double tc , double rh , double wl , double * refa 
 **Call shape [`eraRefco`](../astro.lm2#L2206):**
 
 ```lm2
-astro\erfa\eraRefco(input_phpa input_tc input_rh input_wl input_refa input_refb)
+astro.erfa\eraRefco(input_phpa input_tc input_rh input_wl input_refa input_refb)
 ```
 
 **C implementation:** [refco.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Frefco.c&lang=en#line-4)
@@ -6406,7 +6406,7 @@ void eraRm2v ( double r [ 3 ] [ 3 ] , double w [ 3 ] )
 **Call shape [`eraRm2v`](../astro.lm2#L788):**
 
 ```lm2
-astro\erfa\eraRm2v(input_r input_w)
+astro.erfa\eraRm2v(input_r input_w)
 ```
 
 **C implementation:** [rm2v.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Frm2v.c&lang=en#line-3)
@@ -6435,7 +6435,7 @@ void eraRv2m ( double w [ 3 ] , double r [ 3 ] [ 3 ] )
 **Call shape [`eraRv2m`](../astro.lm2#L873):**
 
 ```lm2
-astro\erfa\eraRv2m(input_w input_r)
+astro.erfa\eraRv2m(input_w input_r)
 ```
 
 **C implementation:** [rv2m.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Frv2m.c&lang=en#line-3)
@@ -6466,7 +6466,7 @@ void eraRx ( double phi , double r [ 3 ] [ 3 ] )
 **Call shape [`eraRx`](../astro.lm2#L1048):**
 
 ```lm2
-astro\erfa\eraRx(input_phi input_r)
+astro.erfa\eraRx(input_phi input_r)
 ```
 
 **C implementation:** [rx.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Frx.c&lang=en#line-3)
@@ -6498,7 +6498,7 @@ void eraRxp ( double r [ 3 ] [ 3 ] , double p [ 3 ] , double rp [ 3 ] )
 **Call shape [`eraRxp`](../astro.lm2#L801):**
 
 ```lm2
-astro\erfa\eraRxp(input_r input_p input_rp)
+astro.erfa\eraRxp(input_r input_p input_rp)
 ```
 
 **C implementation:** [rxp.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Frxp.c&lang=en#line-3)
@@ -6528,7 +6528,7 @@ void eraRxpv ( double r [ 3 ] [ 3 ] , double pv [ 2 ] [ 3 ] , double rpv [ 2 ] [
 **Call shape [`eraRxpv`](../astro.lm2#L756):**
 
 ```lm2
-astro\erfa\eraRxpv(input_r input_pv input_rpv)
+astro.erfa\eraRxpv(input_r input_pv input_rpv)
 ```
 
 **C implementation:** [rxpv.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Frxpv.c&lang=en#line-3)
@@ -6560,7 +6560,7 @@ void eraRxr ( double a [ 3 ] [ 3 ] , double b [ 3 ] [ 3 ] , double atb [ 3 ] [ 3
 **Call shape [`eraRxr`](../astro.lm2#L387):**
 
 ```lm2
-astro\erfa\eraRxr(input_a input_b input_atb)
+astro.erfa\eraRxr(input_a input_b input_atb)
 ```
 
 **C implementation:** [rxr.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Frxr.c&lang=en#line-3)
@@ -6589,7 +6589,7 @@ void eraRy ( double theta , double r [ 3 ] [ 3 ] )
 **Call shape [`eraRy`](../astro.lm2#L1068):**
 
 ```lm2
-astro\erfa\eraRy(input_theta input_r)
+astro.erfa\eraRy(input_theta input_r)
 ```
 
 **C implementation:** [ry.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fry.c&lang=en#line-3)
@@ -6618,7 +6618,7 @@ void eraRz ( double psi , double r [ 3 ] [ 3 ] )
 **Call shape [`eraRz`](../astro.lm2#L1058):**
 
 ```lm2
-astro\erfa\eraRz(input_psi input_r)
+astro.erfa\eraRz(input_psi input_r)
 ```
 
 **C implementation:** [rz.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Frz.c&lang=en#line-3)
@@ -6651,7 +6651,7 @@ double eraS00 ( double date1 , double date2 , double x , double y )
 **Call shape [`eraS00`](../astro.lm2#L153):**
 
 ```lm2
-astro\erfa\eraS00(input_date1 input_date2 input_x input_y)
+astro.erfa\eraS00(input_date1 input_date2 input_x input_y)
 ```
 
 **C implementation:** [s00.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fs00.c&lang=en#line-4)
@@ -6682,7 +6682,7 @@ double eraS00a ( double date1 , double date2 )
 **Call shape [`eraS00a`](../astro.lm2#L96):**
 
 ```lm2
-astro\erfa\eraS00a(input_date1 input_date2)
+astro.erfa\eraS00a(input_date1 input_date2)
 ```
 
 <a id="worked-capi_0afe551e5626306b"></a>
@@ -6694,7 +6694,7 @@ Supply the Julian date of J2000.0 in two parts.
 double:
     day := 2451545.0
     fraction := 0.0
-    measured := astro\erfa\eraS00a(day fraction)
+    measured := astro.erfa\eraS00a(day fraction)
 ```
 
 To choose another instant in the same day, change only the fractional part.
@@ -6727,7 +6727,7 @@ double eraS00b ( double date1 , double date2 )
 **Call shape [`eraS00b`](../astro.lm2#L102):**
 
 ```lm2
-astro\erfa\eraS00b(input_date1 input_date2)
+astro.erfa\eraS00b(input_date1 input_date2)
 ```
 
 **C implementation:** [s00b.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fs00b.c&lang=en#line-3)
@@ -6760,7 +6760,7 @@ double eraS06 ( double date1 , double date2 , double x , double y )
 **Call shape [`eraS06`](../astro.lm2#L161):**
 
 ```lm2
-astro\erfa\eraS06(input_date1 input_date2 input_x input_y)
+astro.erfa\eraS06(input_date1 input_date2 input_x input_y)
 ```
 
 **C implementation:** [s06.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fs06.c&lang=en#line-4)
@@ -6791,7 +6791,7 @@ double eraS06a ( double date1 , double date2 )
 **Call shape [`eraS06a`](../astro.lm2#L108):**
 
 ```lm2
-astro\erfa\eraS06a(input_date1 input_date2)
+astro.erfa\eraS06a(input_date1 input_date2)
 ```
 
 **C implementation:** [s06a.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fs06a.c&lang=en#line-3)
@@ -6821,7 +6821,7 @@ void eraS2c ( double theta , double phi , double c [ 3 ] )
 **Call shape [`eraS2c`](../astro.lm2#L1440):**
 
 ```lm2
-astro\erfa\eraS2c(input_theta input_phi input_c)
+astro.erfa\eraS2c(input_theta input_phi input_c)
 ```
 
 **C implementation:** [s2c.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fs2c.c&lang=en#line-3)
@@ -6852,7 +6852,7 @@ void eraS2p ( double theta , double phi , double r , double p [ 3 ] )
 **Call shape [`eraS2p`](../astro.lm2#L1535):**
 
 ```lm2
-astro\erfa\eraS2p(input_theta input_phi input_r input_p)
+astro.erfa\eraS2p(input_theta input_phi input_r input_p)
 ```
 
 **C implementation:** [s2p.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fs2p.c&lang=en#line-3)
@@ -6886,7 +6886,7 @@ void eraS2pv ( double theta , double phi , double r , double td , double pd , do
 **Call shape [`eraS2pv`](../astro.lm2#L1624):**
 
 ```lm2
-astro\erfa\eraS2pv(input_theta input_phi input_r input_td input_pd input_rd input_pv)
+astro.erfa\eraS2pv(input_theta input_phi input_r input_td input_pd input_rd input_pv)
 ```
 
 **C implementation:** [s2pv.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fs2pv.c&lang=en#line-3)
@@ -6917,7 +6917,7 @@ void eraS2xpv ( double s1 , double s2 , double pv [ 2 ] [ 3 ] , double spv [ 2 ]
 **Call shape [`eraS2xpv`](../astro.lm2#L1175):**
 
 ```lm2
-astro\erfa\eraS2xpv(input_s1 input_s2 input_pv input_spv)
+astro.erfa\eraS2xpv(input_s1 input_s2 input_pv input_spv)
 ```
 
 **C implementation:** [s2xpv.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fs2xpv.c&lang=en#line-3)
@@ -6948,7 +6948,7 @@ double eraSepp ( double a [ 3 ] , double b [ 3 ] )
 **Call shape [`eraSepp`](../astro.lm2#L474):**
 
 ```lm2
-astro\erfa\eraSepp(input_a input_b)
+astro.erfa\eraSepp(input_a input_b)
 ```
 
 **C implementation:** [sepp.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fsepp.c&lang=en#line-3)
@@ -6981,7 +6981,7 @@ double eraSeps ( double al , double ap , double bl , double bp )
 **Call shape [`eraSeps`](../astro.lm2#L38):**
 
 ```lm2
-astro\erfa\eraSeps(input_al input_ap input_bl input_bp)
+astro.erfa\eraSeps(input_al input_ap input_bl input_bp)
 ```
 
 **C implementation:** [seps.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fseps.c&lang=en#line-3)
@@ -7010,7 +7010,7 @@ void eraSetLeapSeconds ( eraLEAPSECOND * leapseconds , int count )
 **Call shape [`eraSetLeapSeconds`](../astro.lm2#L3158):**
 
 ```lm2
-astro\erfa\eraSetLeapSeconds(input_leapseconds input_count)
+astro.erfa\eraSetLeapSeconds(input_leapseconds input_count)
 ```
 
 **C implementation:** [erfadatextra.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ferfadatextra.c&lang=en#line-49)
@@ -7040,7 +7040,7 @@ const char * eraSofaVersion ( void )
 **Call shape [`eraSofaVersion`](../astro.lm2#L3168):**
 
 ```lm2
-astro\erfa\eraSofaVersion()
+astro.erfa\eraSofaVersion()
 ```
 
 **C implementation:** [erfaversion.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ferfaversion.c&lang=en#line-40)
@@ -7071,7 +7071,7 @@ double eraSp00 ( double date1 , double date2 )
 **Call shape [`eraSp00`](../astro.lm2#L114):**
 
 ```lm2
-astro\erfa\eraSp00(input_date1 input_date2)
+astro.erfa\eraSp00(input_date1 input_date2)
 ```
 
 **C implementation:** [sp00.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fsp00.c&lang=en#line-4)
@@ -7116,7 +7116,7 @@ int eraStarpm ( double ra1 , double dec1 , double pmr1 , double pmd1 , double px
 **Call shape [`eraStarpm`](../astro.lm2#L1778):**
 
 ```lm2
-astro\erfa\eraStarpm(input_ra1 input_dec1 input_pmr1 input_pmd1 input_px1 input_rv1 input_ep1a input_ep1b input_ep2a input_ep2b input_ra2 input_dec2 input_pmr2 input_pmd2 input_px2 input_rv2)
+astro.erfa\eraStarpm(input_ra1 input_dec1 input_pmr1 input_pmd1 input_px1 input_rv1 input_ep1a input_ep1b input_ep2a input_ep2b input_ra2 input_dec2 input_pmr2 input_pmd2 input_px2 input_rv2)
 ```
 
 **C implementation:** [starpm.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fstarpm.c&lang=en#line-4)
@@ -7152,7 +7152,7 @@ int eraStarpv ( double ra , double dec , double pmr , double pmd , double px , d
 **Call shape [`eraStarpv`](../astro.lm2#L1609):**
 
 ```lm2
-astro\erfa\eraStarpv(input_ra input_dec input_pmr input_pmd input_px input_rv input_pv)
+astro.erfa\eraStarpv(input_ra input_dec input_pmr input_pmd input_px input_rv input_pv)
 ```
 
 **C implementation:** [starpv.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fstarpv.c&lang=en#line-4)
@@ -7182,7 +7182,7 @@ void eraSxp ( double s , double p [ 3 ] , double sp [ 3 ] )
 **Call shape [`eraSxp`](../astro.lm2#L1101):**
 
 ```lm2
-astro\erfa\eraSxp(input_s input_p input_sp)
+astro.erfa\eraSxp(input_s input_p input_sp)
 ```
 
 **C implementation:** [sxp.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fsxp.c&lang=en#line-3)
@@ -7212,7 +7212,7 @@ void eraSxpv ( double s , double pv [ 2 ] [ 3 ] , double spv [ 2 ] [ 3 ] )
 **Call shape [`eraSxpv`](../astro.lm2#L993):**
 
 ```lm2
-astro\erfa\eraSxpv(input_s input_pv input_spv)
+astro.erfa\eraSxpv(input_s input_pv input_spv)
 ```
 
 **C implementation:** [sxpv.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fsxpv.c&lang=en#line-3)
@@ -7245,7 +7245,7 @@ int eraTaitt ( double tai1 , double tai2 , double * tt1 , double * tt2 )
 **Call shape [`eraTaitt`](../astro.lm2#L2615):**
 
 ```lm2
-astro\erfa\eraTaitt(input_tai1 input_tai2 input_tt1 input_tt2)
+astro.erfa\eraTaitt(input_tai1 input_tai2 input_tt1 input_tt2)
 ```
 
 **C implementation:** [taitt.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ftaitt.c&lang=en#line-4)
@@ -7279,7 +7279,7 @@ int eraTaiut1 ( double tai1 , double tai2 , double dta , double * ut11 , double 
 **Call shape [`eraTaiut1`](../astro.lm2#L2385):**
 
 ```lm2
-astro\erfa\eraTaiut1(input_tai1 input_tai2 input_dta input_ut11 input_ut12)
+astro.erfa\eraTaiut1(input_tai1 input_tai2 input_dta input_ut11 input_ut12)
 ```
 
 **C implementation:** [taiut1.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ftaiut1.c&lang=en#line-4)
@@ -7312,7 +7312,7 @@ int eraTaiutc ( double tai1 , double tai2 , double * utc1 , double * utc2 )
 **Call shape [`eraTaiutc`](../astro.lm2#L2628):**
 
 ```lm2
-astro\erfa\eraTaiutc(input_tai1 input_tai2 input_utc1 input_utc2)
+astro.erfa\eraTaiutc(input_tai1 input_tai2 input_utc1 input_utc2)
 ```
 
 **C implementation:** [taiutc.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ftaiutc.c&lang=en#line-3)
@@ -7345,7 +7345,7 @@ int eraTcbtdb ( double tcb1 , double tcb2 , double * tdb1 , double * tdb2 )
 **Call shape [`eraTcbtdb`](../astro.lm2#L2641):**
 
 ```lm2
-astro\erfa\eraTcbtdb(input_tcb1 input_tcb2 input_tdb1 input_tdb2)
+astro.erfa\eraTcbtdb(input_tcb1 input_tcb2 input_tdb1 input_tdb2)
 ```
 
 **C implementation:** [tcbtdb.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ftcbtdb.c&lang=en#line-4)
@@ -7378,7 +7378,7 @@ int eraTcgtt ( double tcg1 , double tcg2 , double * tt1 , double * tt2 )
 **Call shape [`eraTcgtt`](../astro.lm2#L2654):**
 
 ```lm2
-astro\erfa\eraTcgtt(input_tcg1 input_tcg2 input_tt1 input_tt2)
+astro.erfa\eraTcgtt(input_tcg1 input_tcg2 input_tt1 input_tt2)
 ```
 
 **C implementation:** [tcgtt.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ftcgtt.c&lang=en#line-4)
@@ -7411,7 +7411,7 @@ int eraTdbtcb ( double tdb1 , double tdb2 , double * tcb1 , double * tcb2 )
 **Call shape [`eraTdbtcb`](../astro.lm2#L2667):**
 
 ```lm2
-astro\erfa\eraTdbtcb(input_tdb1 input_tdb2 input_tcb1 input_tcb2)
+astro.erfa\eraTdbtcb(input_tdb1 input_tdb2 input_tcb1 input_tcb2)
 ```
 
 **C implementation:** [tdbtcb.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ftdbtcb.c&lang=en#line-4)
@@ -7445,7 +7445,7 @@ int eraTdbtt ( double tdb1 , double tdb2 , double dtr , double * tt1 , double * 
 **Call shape [`eraTdbtt`](../astro.lm2#L2399):**
 
 ```lm2
-astro\erfa\eraTdbtt(input_tdb1 input_tdb2 input_dtr input_tt1 input_tt2)
+astro.erfa\eraTdbtt(input_tdb1 input_tdb2 input_dtr input_tt1 input_tt2)
 ```
 
 **C implementation:** [tdbtt.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ftdbtt.c&lang=en#line-4)
@@ -7479,7 +7479,7 @@ int eraTf2a ( char s , int ihour , int imin , double sec , double * rad )
 **Call shape [`eraTf2a`](../astro.lm2#L550):**
 
 ```lm2
-astro\erfa\eraTf2a(input_s input_ihour input_imin input_sec input_rad)
+astro.erfa\eraTf2a(input_s input_ihour input_imin input_sec input_rad)
 ```
 
 **C implementation:** [tf2a.c:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ftf2a.c&lang=en#line-5)
@@ -7513,7 +7513,7 @@ int eraTf2d ( char s , int ihour , int imin , double sec , double * days )
 **Call shape [`eraTf2d`](../astro.lm2#L534):**
 
 ```lm2
-astro\erfa\eraTf2d(input_s input_ihour input_imin input_sec input_days)
+astro.erfa\eraTf2d(input_s input_ihour input_imin input_sec input_days)
 ```
 
 **C implementation:** [tf2d.c:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ftf2d.c&lang=en#line-5)
@@ -7552,7 +7552,7 @@ int eraTpors ( double xi , double eta , double a , double b , double * a01 , dou
 **Call shape [`eraTpors`](../astro.lm2#L2304):**
 
 ```lm2
-astro\erfa\eraTpors(input_xi input_eta input_a input_b input_a01 input_b01 input_a02 input_b02)
+astro.erfa\eraTpors(input_xi input_eta input_a input_b input_a01 input_b01 input_a02 input_b02)
 ```
 
 **C implementation:** [tpors.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ftpors.c&lang=en#line-3)
@@ -7586,7 +7586,7 @@ int eraTporv ( double xi , double eta , double v [ 3 ] , double v01 [ 3 ] , doub
 **Call shape [`eraTporv`](../astro.lm2#L1455):**
 
 ```lm2
-astro\erfa\eraTporv(input_xi input_eta input_v input_v01 input_v02)
+astro.erfa\eraTporv(input_xi input_eta input_v input_v01 input_v02)
 ```
 
 **C implementation:** [tporv.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ftporv.c&lang=en#line-3)
@@ -7619,7 +7619,7 @@ void eraTpsts ( double xi , double eta , double a0 , double b0 , double * a , do
 **Call shape [`eraTpsts`](../astro.lm2#L2234):**
 
 ```lm2
-astro\erfa\eraTpsts(input_xi input_eta input_a0 input_b0 input_a input_b)
+astro.erfa\eraTpsts(input_xi input_eta input_a0 input_b0 input_a input_b)
 ```
 
 **C implementation:** [tpsts.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ftpsts.c&lang=en#line-3)
@@ -7650,7 +7650,7 @@ void eraTpstv ( double xi , double eta , double v0 [ 3 ] , double v [ 3 ] )
 **Call shape [`eraTpstv`](../astro.lm2#L1468):**
 
 ```lm2
-astro\erfa\eraTpstv(input_xi input_eta input_v0 input_v)
+astro.erfa\eraTpstv(input_xi input_eta input_v0 input_v)
 ```
 
 **C implementation:** [tpstv.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ftpstv.c&lang=en#line-3)
@@ -7685,7 +7685,7 @@ int eraTpxes ( double a , double b , double a0 , double b0 , double * xi , doubl
 **Call shape [`eraTpxes`](../astro.lm2#L2149):**
 
 ```lm2
-astro\erfa\eraTpxes(input_a input_b input_a0 input_b0 input_xi input_eta)
+astro.erfa\eraTpxes(input_a input_b input_a0 input_b0 input_xi input_eta)
 ```
 
 **C implementation:** [tpxes.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ftpxes.c&lang=en#line-3)
@@ -7718,7 +7718,7 @@ int eraTpxev ( double v [ 3 ] , double v0 [ 3 ] , double * xi , double * eta )
 **Call shape [`eraTpxev`](../astro.lm2#L917):**
 
 ```lm2
-astro\erfa\eraTpxev(input_v input_v0 input_xi input_eta)
+astro.erfa\eraTpxev(input_v input_v0 input_xi input_eta)
 ```
 
 **C implementation:** [tpxev.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ftpxev.c&lang=en#line-3)
@@ -7747,7 +7747,7 @@ void eraTr ( double r [ 3 ] [ 3 ] , double rt [ 3 ] [ 3 ] )
 **Call shape [`eraTr`](../astro.lm2#L396):**
 
 ```lm2
-astro\erfa\eraTr(input_r input_rt)
+astro.erfa\eraTr(input_r input_rt)
 ```
 
 **C implementation:** [tr.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ftr.c&lang=en#line-3)
@@ -7777,7 +7777,7 @@ void eraTrxp ( double r [ 3 ] [ 3 ] , double p [ 3 ] , double trp [ 3 ] )
 **Call shape [`eraTrxp`](../astro.lm2#L812):**
 
 ```lm2
-astro\erfa\eraTrxp(input_r input_p input_trp)
+astro.erfa\eraTrxp(input_r input_p input_trp)
 ```
 
 **C implementation:** [trxp.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ftrxp.c&lang=en#line-3)
@@ -7807,7 +7807,7 @@ void eraTrxpv ( double r [ 3 ] [ 3 ] , double pv [ 2 ] [ 3 ] , double trpv [ 2 ]
 **Call shape [`eraTrxpv`](../astro.lm2#L766):**
 
 ```lm2
-astro\erfa\eraTrxpv(input_r input_pv input_trpv)
+astro.erfa\eraTrxpv(input_r input_pv input_trpv)
 ```
 
 **C implementation:** [trxpv.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ftrxpv.c&lang=en#line-3)
@@ -7840,7 +7840,7 @@ int eraTttai ( double tt1 , double tt2 , double * tai1 , double * tai2 )
 **Call shape [`eraTttai`](../astro.lm2#L2680):**
 
 ```lm2
-astro\erfa\eraTttai(input_tt1 input_tt2 input_tai1 input_tai2)
+astro.erfa\eraTttai(input_tt1 input_tt2 input_tai1 input_tai2)
 ```
 
 **C implementation:** [tttai.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ftttai.c&lang=en#line-4)
@@ -7873,7 +7873,7 @@ int eraTttcg ( double tt1 , double tt2 , double * tcg1 , double * tcg2 )
 **Call shape [`eraTttcg`](../astro.lm2#L2693):**
 
 ```lm2
-astro\erfa\eraTttcg(input_tt1 input_tt2 input_tcg1 input_tcg2)
+astro.erfa\eraTttcg(input_tt1 input_tt2 input_tcg1 input_tcg2)
 ```
 
 **C implementation:** [tttcg.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ftttcg.c&lang=en#line-4)
@@ -7907,7 +7907,7 @@ int eraTttdb ( double tt1 , double tt2 , double dtr , double * tdb1 , double * t
 **Call shape [`eraTttdb`](../astro.lm2#L2427):**
 
 ```lm2
-astro\erfa\eraTttdb(input_tt1 input_tt2 input_dtr input_tdb1 input_tdb2)
+astro.erfa\eraTttdb(input_tt1 input_tt2 input_dtr input_tdb1 input_tdb2)
 ```
 
 **C implementation:** [tttdb.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ftttdb.c&lang=en#line-4)
@@ -7941,7 +7941,7 @@ int eraTtut1 ( double tt1 , double tt2 , double dt , double * ut11 , double * ut
 **Call shape [`eraTtut1`](../astro.lm2#L2413):**
 
 ```lm2
-astro\erfa\eraTtut1(input_tt1 input_tt2 input_dt input_ut11 input_ut12)
+astro.erfa\eraTtut1(input_tt1 input_tt2 input_dt input_ut11 input_ut12)
 ```
 
 **C implementation:** [ttut1.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fttut1.c&lang=en#line-4)
@@ -7975,7 +7975,7 @@ int eraUt1tai ( double ut11 , double ut12 , double dta , double * tai1 , double 
 **Call shape [`eraUt1tai`](../astro.lm2#L2455):**
 
 ```lm2
-astro\erfa\eraUt1tai(input_ut11 input_ut12 input_dta input_tai1 input_tai2)
+astro.erfa\eraUt1tai(input_ut11 input_ut12 input_dta input_tai1 input_tai2)
 ```
 
 **C implementation:** [ut1tai.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fut1tai.c&lang=en#line-4)
@@ -8009,7 +8009,7 @@ int eraUt1tt ( double ut11 , double ut12 , double dt , double * tt1 , double * t
 **Call shape [`eraUt1tt`](../astro.lm2#L2441):**
 
 ```lm2
-astro\erfa\eraUt1tt(input_ut11 input_ut12 input_dt input_tt1 input_tt2)
+astro.erfa\eraUt1tt(input_ut11 input_ut12 input_dt input_tt1 input_tt2)
 ```
 
 **C implementation:** [ut1tt.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fut1tt.c&lang=en#line-4)
@@ -8043,7 +8043,7 @@ int eraUt1utc ( double ut11 , double ut12 , double dut1 , double * utc1 , double
 **Call shape [`eraUt1utc`](../astro.lm2#L2469):**
 
 ```lm2
-astro\erfa\eraUt1utc(input_ut11 input_ut12 input_dut1 input_utc1 input_utc2)
+astro.erfa\eraUt1utc(input_ut11 input_ut12 input_dut1 input_utc1 input_utc2)
 ```
 
 **C implementation:** [ut1utc.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fut1utc.c&lang=en#line-4)
@@ -8076,7 +8076,7 @@ int eraUtctai ( double utc1 , double utc2 , double * tai1 , double * tai2 )
 **Call shape [`eraUtctai`](../astro.lm2#L2706):**
 
 ```lm2
-astro\erfa\eraUtctai(input_utc1 input_utc2 input_tai1 input_tai2)
+astro.erfa\eraUtctai(input_utc1 input_utc2 input_tai1 input_tai2)
 ```
 
 **C implementation:** [utctai.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Futctai.c&lang=en#line-4)
@@ -8110,7 +8110,7 @@ int eraUtcut1 ( double utc1 , double utc2 , double dut1 , double * ut11 , double
 **Call shape [`eraUtcut1`](../astro.lm2#L2483):**
 
 ```lm2
-astro\erfa\eraUtcut1(input_utc1 input_utc2 input_dut1 input_ut11 input_ut12)
+astro.erfa\eraUtcut1(input_utc1 input_utc2 input_dut1 input_ut11 input_ut12)
 ```
 
 **C implementation:** [utcut1.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Futcut1.c&lang=en#line-3)
@@ -8140,7 +8140,7 @@ const char * eraVersion ( void )
 **Call shape [`eraVersion`](../astro.lm2#L3174):**
 
 ```lm2
-astro\erfa\eraVersion()
+astro.erfa\eraVersion()
 ```
 
 <details>
@@ -8180,7 +8180,7 @@ int eraVersionMajor ( void )
 **Call shape [`eraVersionMajor`](../astro.lm2#L3183):**
 
 ```lm2
-astro\erfa\eraVersionMajor()
+astro.erfa\eraVersionMajor()
 ```
 
 **C implementation:** [erfaversion.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ferfaversion.c&lang=en#line-25)
@@ -8210,7 +8210,7 @@ int eraVersionMicro ( void )
 **Call shape [`eraVersionMicro`](../astro.lm2#L3189):**
 
 ```lm2
-astro\erfa\eraVersionMicro()
+astro.erfa\eraVersionMicro()
 ```
 
 **C implementation:** [erfaversion.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ferfaversion.c&lang=en#line-35)
@@ -8240,7 +8240,7 @@ int eraVersionMinor ( void )
 **Call shape [`eraVersionMinor`](../astro.lm2#L3195):**
 
 ```lm2
-astro\erfa\eraVersionMinor()
+astro.erfa\eraVersionMinor()
 ```
 
 **C implementation:** [erfaversion.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ferfaversion.c&lang=en#line-30)
@@ -8271,7 +8271,7 @@ void eraXy06 ( double date1 , double date2 , double * x , double * y )
 **Call shape [`eraXy06`](../astro.lm2#L2577):**
 
 ```lm2
-astro\erfa\eraXy06(input_date1 input_date2 input_x input_y)
+astro.erfa\eraXy06(input_date1 input_date2 input_x input_y)
 ```
 
 **C implementation:** [xy06.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fxy06.c&lang=en#line-4)
@@ -8303,7 +8303,7 @@ void eraXys00a ( double date1 , double date2 , double * x , double * y , double 
 **Call shape [`eraXys00a`](../astro.lm2#L2733):**
 
 ```lm2
-astro\erfa\eraXys00a(input_date1 input_date2 input_x input_y input_s)
+astro.erfa\eraXys00a(input_date1 input_date2 input_x input_y input_s)
 ```
 
 **C implementation:** [xys00a.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fxys00a.c&lang=en#line-3)
@@ -8335,7 +8335,7 @@ void eraXys00b ( double date1 , double date2 , double * x , double * y , double 
 **Call shape [`eraXys00b`](../astro.lm2#L2742):**
 
 ```lm2
-astro\erfa\eraXys00b(input_date1 input_date2 input_x input_y input_s)
+astro.erfa\eraXys00b(input_date1 input_date2 input_x input_y input_s)
 ```
 
 **C implementation:** [xys00b.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fxys00b.c&lang=en#line-3)
@@ -8367,7 +8367,7 @@ void eraXys06a ( double date1 , double date2 , double * x , double * y , double 
 **Call shape [`eraXys06a`](../astro.lm2#L2751):**
 
 ```lm2
-astro\erfa\eraXys06a(input_date1 input_date2 input_x input_y input_s)
+astro.erfa\eraXys06a(input_date1 input_date2 input_x input_y input_s)
 ```
 
 **C implementation:** [xys06a.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fxys06a.c&lang=en#line-3)
@@ -8395,7 +8395,7 @@ void eraZp ( double p [ 3 ] )
 **Call shape [`eraZp`](../astro.lm2#L491):**
 
 ```lm2
-astro\erfa\eraZp(input_p)
+astro.erfa\eraZp(input_p)
 ```
 
 **C implementation:** [zp.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fzp.c&lang=en#line-3)
@@ -8423,7 +8423,7 @@ void eraZpv ( double pv [ 2 ] [ 3 ] )
 **Call shape [`eraZpv`](../astro.lm2#L375):**
 
 ```lm2
-astro\erfa\eraZpv(input_pv)
+astro.erfa\eraZpv(input_pv)
 ```
 
 **C implementation:** [zpv.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fzpv.c&lang=en#line-3)
@@ -8451,7 +8451,7 @@ void eraZr ( double r [ 3 ] [ 3 ] )
 **Call shape [`eraZr`](../astro.lm2#L410):**
 
 ```lm2
-astro\erfa\eraZr(input_r)
+astro.erfa\eraZr(input_r)
 ```
 
 **C implementation:** [zr.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fzr.c&lang=en#line-3)

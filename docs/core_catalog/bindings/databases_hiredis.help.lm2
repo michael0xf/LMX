@@ -35,8 +35,8 @@ C99Help_databases_hiredis:
     ---
     Fixture:
         entry :[]char "capi_4a84191e1a0e863d"
-        adapter :[]char "db\\redis\\redisFormatSdsCommandArgv"
-        call :[]char "db\\redis\\redisFormatSdsCommandArgv"
+        adapter :[]char "db.redis\\redisFormatSdsCommandArgv"
+        call :[]char "db.redis\\redisFormatSdsCommandArgv"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "target"
@@ -53,17 +53,17 @@ C99Help_databases_hiredis:
             meaning :[]char "A readable native size_t array [4] giving the exact argument byte length."
     ---
     Contracts:
-        ObserveOutputBytes :: (input0 :@db\redis\hiredis\sds; input1 :int; const: input2 :@@char; const: input3 :@size_t; nativeResult :longlong; return: []uint8_t)
+        ObserveOutputBytes :: (input0 :@db.redis\hiredis\sds; input1 :int; const: input2 :@@char; const: input3 :@size_t; nativeResult :longlong; return: []uint8_t)
     ---
     Examples:
         usage:
-            target :@db\redis\hiredis\sds
+            target :@db.redis\hiredis\sds
             argc :int
             const: argv :@@char
             const: argvlen :@size_t
             return: longlong
             run:
-                return: db\redis\redisFormatSdsCommandArgv(target argc argv argvlen)
+                return: db.redis\redisFormatSdsCommandArgv(target argc argv argvlen)
     ---
     Tests:
         file :[]char "databases_hiredis.help.lm2"
@@ -78,7 +78,7 @@ C99Help_databases_hiredis:
             resultType :[]char "[]uint8_t"
             expected :[]char "[42, 49, 13, 10, 36, 52, 13, 10, 80, 73, 78, 71, 13, 10]"
         behavior:
-            target :@db\redis\hiredis\sds
+            target :@db.redis\hiredis\sds
             argc :int
             const: argv :@@char
             const: argvlen :@size_t
@@ -87,7 +87,7 @@ C99Help_databases_hiredis:
             check:
                 throws: copy(@(observeOutputBytes\throws))
                 savedOutputBytes :@C99Help_databases_hiredis\Contracts\ObserveOutputBytes observeOutputBytes
-                input00_00 :@db\redis\hiredis\sds target
+                input00_00 :@db.redis\hiredis\sds target
                 input00_01 :int argc
                 const: input00_02 :@@char argv
                 const: input00_03 :@size_t argvlen

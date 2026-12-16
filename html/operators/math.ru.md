@@ -83,9 +83,9 @@ SqrtExampleClient:
 | [`math.min`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx#L117) | `min(first, second)` | Выбрать меньшее из двух значений; при равенстве сохранить первое. |
 | [`math.minMax`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx#L131) | `minMax(first, second)` | Вернуть два исходных значения в неубывающем порядке. |
 | [`math.minimum`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx#L66) | `minimum(items)` | Вернуть первое минимальное значение; пустой источник даёт SequenceSize. |
-| [`math.product`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx#L38) | `product(items, initial)` | Перемножить числовые элементы с начальной записью `initial`. По умолчанию `initial` — `(1 record)`, указатель на `{int 1}`; см. [`call\record`](call.ru.md). |
+| [`math.product`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx#L38) | `product(items, initial)` | Перемножить числовые элементы с начальной записью `initial`. По умолчанию `initial` — `(1 record)`, указатель на `{int 1}`; см. [`call.record`](call.ru.md). |
 | [`math.sign`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx#L150) | `sign(value)` | Вернуть int -1, 0 или 1 по знаку упорядоченного числового значения. |
-| [`math.sum`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx#L30) | `sum(items, initial)` | Сложить числовые элементы с начальной записью `initial`. По умолчанию `initial` — `(0 record)`, указатель на `{int 0}`; см. [`call\record`](call.ru.md). |
+| [`math.sum`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx#L30) | `sum(items, initial)` | Сложить числовые элементы с начальной записью `initial`. По умолчанию `initial` — `(0 record)`, указатель на `{int 0}`; см. [`call.record`](call.ru.md). |
 
 [Полные контракты методов](../../docs/core_catalog/core/inventory.lmx)
 
@@ -109,12 +109,12 @@ SqrtExampleClient:
 
 **Аргументы:** `v`, `x` — Порядок `v` и вещественный аргумент `x` функции Struve.
 
-- [`math\struve`](../../docs/core_catalog/bindings/math.lm2#L221)
+- [`math.struve`](../../docs/core_catalog/bindings/math.lm2#L221)
 
   **Форма вызова [`lmx_cephes_struve`](../../docs/core_catalog/bindings/math.lm2#L221):**
 
   ```lm2
-  math\cephes\struve(input_v input_x)
+  math.cephes\struve(input_v input_x)
   ```
 
   <a id="worked-capi_e6aa6da07e327a33"></a>
@@ -123,7 +123,7 @@ SqrtExampleClient:
   Измерим отклонение результата `struve` от опорного значения `reference`.
 
   ```lm2
-  double: observed := math\cephes\struve(v x), difference := observed - reference
+  double: observed := math.cephes\struve(v x), difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -148,7 +148,7 @@ SqrtExampleClient:
 | `x` | Число для проверки конечности, NaN или знака. В `copysign` из `x` берётся модуль. |
 | `y` | В `copysign` из `y` берётся знак результата. |
 
-- [`math\copysign`](../../docs/core_catalog/bindings/math.lm2#L36808)
+- [`math.copysign`](../../docs/core_catalog/bindings/math.lm2#L36808)
 
   Скопируйте знак одного значения с плавающей запятой в другое.
 
@@ -157,7 +157,7 @@ SqrtExampleClient:
   **Форма вызова [`SDL_copysign`](../../docs/core_catalog/bindings/math.lm2#L36808):**
 
   ```lm2
-  math\sdl\copysign(input_x input_y)
+  math.sdl\copysign(input_x input_y)
   ```
 
   <a id="worked-capi_ed9461aaa7f3b238"></a>
@@ -170,7 +170,7 @@ SqrtExampleClient:
       return: double
       run:
           double: speed := 4.5, direction := -1.0
-          return: math\sdl\copysign(speed direction)
+          return: math.sdl\copysign(speed direction)
   ```
 
   Проекция скорости на ось равна −4,5 м/с.
@@ -205,7 +205,7 @@ SqrtExampleClient:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\copysignf`](../../docs/core_catalog/bindings/math.lm2#L36988)
+- [`math.copysignf`](../../docs/core_catalog/bindings/math.lm2#L36988)
 
   Скопируйте знак одного значения с плавающей запятой в другое.
 
@@ -214,7 +214,7 @@ SqrtExampleClient:
   **Форма вызова [`SDL_copysignf`](../../docs/core_catalog/bindings/math.lm2#L36988):**
 
   ```lm2
-  math\sdl\copysignf(input_x input_y)
+  math.sdl\copysignf(input_x input_y)
   ```
 
   <details>
@@ -247,7 +247,7 @@ SqrtExampleClient:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\isinf`](../../docs/core_catalog/bindings/math.lm2#L36778)
+- [`math.isinf`](../../docs/core_catalog/bindings/math.lm2#L36778)
 
   Возвращает значение, равное бесконечности.
 
@@ -256,7 +256,7 @@ SqrtExampleClient:
   **Форма вызова [`SDL_isinf`](../../docs/core_catalog/bindings/math.lm2#L36778):**
 
   ```lm2
-  math\sdl\isinf(input_x)
+  math.sdl\isinf(input_x)
   ```
 
   <details>
@@ -280,7 +280,7 @@ SqrtExampleClient:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\isinff`](../../docs/core_catalog/bindings/math.lm2#L36958)
+- [`math.isinff`](../../docs/core_catalog/bindings/math.lm2#L36958)
 
   Возвращает значение, равное бесконечности.
 
@@ -289,7 +289,7 @@ SqrtExampleClient:
   **Форма вызова [`SDL_isinff`](../../docs/core_catalog/bindings/math.lm2#L36958):**
 
   ```lm2
-  math\sdl\isinff(input_x)
+  math.sdl\isinff(input_x)
   ```
 
   <details>
@@ -313,7 +313,7 @@ SqrtExampleClient:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\isnan`](../../docs/core_catalog/bindings/math.lm2#L36785)
+- [`math.isnan`](../../docs/core_catalog/bindings/math.lm2#L36785)
 
   Возвращает значение, является ли значение NaN.
 
@@ -322,7 +322,7 @@ SqrtExampleClient:
   **Форма вызова [`SDL_isnan`](../../docs/core_catalog/bindings/math.lm2#L36785):**
 
   ```lm2
-  math\sdl\isnan(input_x)
+  math.sdl\isnan(input_x)
   ```
 
   <a id="worked-capi_44585ec9065a82ba"></a>
@@ -335,7 +335,7 @@ SqrtExampleClient:
       return: int
       run:
           sample :double 0.0
-          return: math\sdl\isnan(sample)
+          return: math.sdl\isnan(sample)
   ```
 
   Функция возвращает 0. Число 0,0 можно учитывать в расчёте.
@@ -361,7 +361,7 @@ SqrtExampleClient:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\isnanf`](../../docs/core_catalog/bindings/math.lm2#L36965)
+- [`math.isnanf`](../../docs/core_catalog/bindings/math.lm2#L36965)
 
   Возвращает значение, является ли значение NaN.
 
@@ -370,7 +370,7 @@ SqrtExampleClient:
   **Форма вызова [`SDL_isnanf`](../../docs/core_catalog/bindings/math.lm2#L36965):**
 
   ```lm2
-  math\sdl\isnanf(input_x)
+  math.sdl\isnanf(input_x)
   ```
 
   <details>
@@ -394,12 +394,12 @@ SqrtExampleClient:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\isfinite`](../../docs/core_catalog/bindings/math.lm2#L475)
+- [`math.isfinite`](../../docs/core_catalog/bindings/math.lm2#L475)
 
   **Форма вызова [`lmx_cephes_isfinite`](../../docs/core_catalog/bindings/math.lm2#L475):**
 
   ```lm2
-  math\cephes\isfinite(input_x)
+  math.cephes\isfinite(input_x)
   ```
 
   <a id="worked-capi_df723c3806466f09"></a>
@@ -412,7 +412,7 @@ SqrtExampleClient:
       return: int
       run:
           reading :double 23.5
-          return: math\cephes\isfinite(reading)
+          return: math.cephes\isfinite(reading)
   ```
 
   Ненулевой результат означает, что значение конечно.
@@ -427,12 +427,12 @@ SqrtExampleClient:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\cephes\isnan`](../../docs/core_catalog/bindings/math.lm2#L480)
+- [`math.cephes\isnan`](../../docs/core_catalog/bindings/math.lm2#L480)
 
   **Форма вызова [`lmx_cephes_isnan`](../../docs/core_catalog/bindings/math.lm2#L480):**
 
   ```lm2
-  math\cephes\isnan(input_x)
+  math.cephes\isnan(input_x)
   ```
 
   **Реализация C:** [isnan.c:119 (isnan)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fisnan.c&lang=ru#line-119)
@@ -445,12 +445,12 @@ SqrtExampleClient:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\signbit`](../../docs/core_catalog/bindings/math.lm2#L485)
+- [`math.signbit`](../../docs/core_catalog/bindings/math.lm2#L485)
 
   **Форма вызова [`lmx_cephes_signbit`](../../docs/core_catalog/bindings/math.lm2#L485):**
 
   ```lm2
-  math\cephes\signbit(input_x)
+  math.cephes\signbit(input_x)
   ```
 
   **Реализация C:** [isnan.c:78 (signbit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fisnan.c&lang=ru#line-78)
@@ -473,7 +473,7 @@ SqrtExampleClient:
 | `a`, `b` | Целочисленные делимое `a` и делитель `b`; формы `div` возвращают частное и остаток. |
 | `aa`, `bb`, `xx`, `yy0` | `aa` и `bb` — положительные параметры beta-распределения; `xx` — точка [0, 1] для `incbet`, `yy0` — вероятность [0, 1] для обратной `incbi`. |
 
-- [`math\abs`](../../docs/core_catalog/bindings/math.lm2#L37029)
+- [`math.abs`](../../docs/core_catalog/bindings/math.lm2#L37029)
 
   Вычислите абсолютное значение `x`.
 
@@ -482,7 +482,7 @@ SqrtExampleClient:
   **Форма вызова [`SDL_abs`](../../docs/core_catalog/bindings/math.lm2#L37029):**
 
   ```lm2
-  math\sdl\abs(input_x)
+  math.sdl\abs(input_x)
   ```
 
   <a id="worked-capi_5fb4d4a0b7cbe300"></a>
@@ -495,7 +495,7 @@ SqrtExampleClient:
       return: int
       run:
           difference :int -7
-          return: math\sdl\abs(difference)
+          return: math.sdl\abs(difference)
   ```
 
   Пройдено семь этажей.
@@ -519,7 +519,7 @@ SqrtExampleClient:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\fabs`](../../docs/core_catalog/bindings/math.lm2#L36711)
+- [`math.fabs`](../../docs/core_catalog/bindings/math.lm2#L36711)
 
   Вычислите абсолютное значение `x`.
 
@@ -528,7 +528,7 @@ SqrtExampleClient:
   **Форма вызова [`SDL_fabs`](../../docs/core_catalog/bindings/math.lm2#L36711):**
 
   ```lm2
-  math\sdl\fabs(input_x)
+  math.sdl\fabs(input_x)
   ```
 
   <a id="worked-capi_e6199f465e4bc162"></a>
@@ -541,7 +541,7 @@ SqrtExampleClient:
       return: double
       run:
           coordinate :double -2.75
-          return: math\sdl\fabs(coordinate)
+          return: math.sdl\fabs(coordinate)
   ```
 
   Расстояние до начала координат равно 2,75 м.
@@ -573,7 +573,7 @@ SqrtExampleClient:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\fabsf`](../../docs/core_catalog/bindings/math.lm2#L36891)
+- [`math.fabsf`](../../docs/core_catalog/bindings/math.lm2#L36891)
 
   Вычислите абсолютное значение `x`.
 
@@ -582,7 +582,7 @@ SqrtExampleClient:
   **Форма вызова [`SDL_fabsf`](../../docs/core_catalog/bindings/math.lm2#L36891):**
 
   ```lm2
-  math\sdl\fabsf(input_x)
+  math.sdl\fabsf(input_x)
   ```
 
   <details>
@@ -612,7 +612,7 @@ SqrtExampleClient:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\fmod`](../../docs/core_catalog/bindings/math.lm2#L36816)
+- [`math.fmod`](../../docs/core_catalog/bindings/math.lm2#L36816)
 
   Вернуть остаток с плавающей запятой от `x / y`.
 
@@ -621,7 +621,7 @@ SqrtExampleClient:
   **Форма вызова [`SDL_fmod`](../../docs/core_catalog/bindings/math.lm2#L36816):**
 
   ```lm2
-  math\sdl\fmod(input_x input_y)
+  math.sdl\fmod(input_x input_y)
   ```
 
   <a id="worked-capi_611bc1b2246ea11b"></a>
@@ -634,7 +634,7 @@ SqrtExampleClient:
       return: double
       run:
           double: elapsed := 53.5, period := 24.0
-          return: math\sdl\fmod(elapsed period)
+          return: math.sdl\fmod(elapsed period)
   ```
 
   После двух полных суток остаётся 5,5 часа, то есть половина шестого утра.
@@ -674,7 +674,7 @@ SqrtExampleClient:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\fmodf`](../../docs/core_catalog/bindings/math.lm2#L36996)
+- [`math.fmodf`](../../docs/core_catalog/bindings/math.lm2#L36996)
 
   Вернуть остаток с плавающей запятой от `x / y`.
 
@@ -683,7 +683,7 @@ SqrtExampleClient:
   **Форма вызова [`SDL_fmodf`](../../docs/core_catalog/bindings/math.lm2#L36996):**
 
   ```lm2
-  math\sdl\fmodf(input_x input_y)
+  math.sdl\fmodf(input_x input_y)
   ```
 
   <details>
@@ -721,7 +721,7 @@ SqrtExampleClient:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\modf`](../../docs/core_catalog/bindings/math.lm2#L37057)
+- [`math.modf`](../../docs/core_catalog/bindings/math.lm2#L37057)
 
   Разделить `x` на целую и дробную части
 
@@ -730,7 +730,7 @@ SqrtExampleClient:
   **Форма вызова [`SDL_modf`](../../docs/core_catalog/bindings/math.lm2#L37057):**
 
   ```lm2
-  math\sdl\modf(input_x input_y)
+  math.sdl\modf(input_x input_y)
   ```
 
   <details>
@@ -758,7 +758,7 @@ SqrtExampleClient:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\modff`](../../docs/core_catalog/bindings/math.lm2#L37085)
+- [`math.modff`](../../docs/core_catalog/bindings/math.lm2#L37085)
 
   Разделить `x` на целую и дробную части
 
@@ -767,7 +767,7 @@ SqrtExampleClient:
   **Форма вызова [`SDL_modff`](../../docs/core_catalog/bindings/math.lm2#L37085):**
 
   ```lm2
-  math\sdl\modff(input_x input_y)
+  math.sdl\modff(input_x input_y)
   ```
 
   <details>
@@ -795,12 +795,12 @@ SqrtExampleClient:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\cephes\fabs`](../../docs/core_catalog/bindings/math.lm2#L326)
+- [`math.cephes\fabs`](../../docs/core_catalog/bindings/math.lm2#L326)
 
   **Форма вызова [`lmx_cephes_fabs`](../../docs/core_catalog/bindings/math.lm2#L326):**
 
   ```lm2
-  math\cephes\fabs(input_x)
+  math.cephes\fabs(input_x)
   ```
 
   **Реализация C:** [fabs.c:32 (fabs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ffabs.c&lang=ru#line-32)
@@ -813,12 +813,12 @@ SqrtExampleClient:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\incbet`](../../docs/core_catalog/bindings/math.lm2#L57)
+- [`math.incbet`](../../docs/core_catalog/bindings/math.lm2#L57)
 
   **Форма вызова [`lmx_cephes_incbet`](../../docs/core_catalog/bindings/math.lm2#L57):**
 
   ```lm2
-  math\cephes\incbet(input_aa input_bb input_xx)
+  math.cephes\incbet(input_aa input_bb input_xx)
   ```
 
   **Реализация C:** [incbet.c:90 (incbet)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fincbet.c&lang=ru#line-90)
@@ -831,12 +831,12 @@ SqrtExampleClient:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\incbi`](../../docs/core_catalog/bindings/math.lm2#L68)
+- [`math.incbi`](../../docs/core_catalog/bindings/math.lm2#L68)
 
   **Форма вызова [`lmx_cephes_incbi`](../../docs/core_catalog/bindings/math.lm2#L68):**
 
   ```lm2
-  math\cephes\incbi(input_aa input_bb input_yy0)
+  math.cephes\incbi(input_aa input_bb input_yy0)
   ```
 
   **Реализация C:** [incbi.c:62 (incbi)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fincbi.c&lang=ru#line-62)
@@ -849,12 +849,12 @@ SqrtExampleClient:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\lmx_ea_abs`](../../docs/core_catalog/bindings/math.lm2#L1296)
+- [`math.lmx_ea_abs`](../../docs/core_catalog/bindings/math.lm2#L1296)
 
   **Пример LMX:**
 
   ```lm2
-  math\ea_libc\lmx_ea_abs(-17)
+  math.ea_libc\lmx_ea_abs(-17)
   ```
 
   Ожидаемый результат — `17`.
@@ -862,7 +862,7 @@ SqrtExampleClient:
   **Форма вызова [`lmx_ea_abs`](../../docs/core_catalog/bindings/math.lm2#L1296):**
 
   ```lm2
-  math\ea_libc\lmx_ea_abs(input_value)
+  math.ea_libc\lmx_ea_abs(input_value)
   ```
 
   **Реализация C:** [abs.c:32 (abs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fabs.c&lang=ru#line-32)
@@ -875,12 +875,12 @@ SqrtExampleClient:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`math\lmx_ea_div`](../../docs/core_catalog/bindings/math.lm2#L1287)
+- [`math.lmx_ea_div`](../../docs/core_catalog/bindings/math.lm2#L1287)
 
   **Форма вызова [`lmx_ea_div`](../../docs/core_catalog/bindings/math.lm2#L1287):**
 
   ```lm2
-  math\ea_libc\lmx_ea_div(input_a input_b)
+  math.ea_libc\lmx_ea_div(input_a input_b)
   ```
 
   **Реализация C:** [div.c:35 (div)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fdiv.c&lang=ru#line-35)
@@ -893,12 +893,12 @@ SqrtExampleClient:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`math\lmx_ea_fabs`](../../docs/core_catalog/bindings/math.lm2#L1266)
+- [`math.lmx_ea_fabs`](../../docs/core_catalog/bindings/math.lm2#L1266)
 
   **Форма вызова [`lmx_ea_fabs`](../../docs/core_catalog/bindings/math.lm2#L1266):**
 
   ```lm2
-  math\ea_libc\lmx_ea_fabs(input_value)
+  math.ea_libc\lmx_ea_fabs(input_value)
   ```
 
   **Реализация C:** [fabs.c:4 (fabs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fmath%2Ffabs.c&lang=ru#line-4)
@@ -911,12 +911,12 @@ SqrtExampleClient:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`math\lmx_ea_fabsf`](../../docs/core_catalog/bindings/math.lm2#L1276)
+- [`math.lmx_ea_fabsf`](../../docs/core_catalog/bindings/math.lm2#L1276)
 
   **Форма вызова [`lmx_ea_fabsf`](../../docs/core_catalog/bindings/math.lm2#L1276):**
 
   ```lm2
-  math\ea_libc\lmx_ea_fabsf(input_value)
+  math.ea_libc\lmx_ea_fabsf(input_value)
   ```
 
   **Реализация C:** [fabsf.c:4 (fabsf)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fmath%2Ffabsf.c&lang=ru#line-4)
@@ -929,12 +929,12 @@ SqrtExampleClient:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`math\lmx_ea_imaxabs`](../../docs/core_catalog/bindings/math.lm2#L1321)
+- [`math.lmx_ea_imaxabs`](../../docs/core_catalog/bindings/math.lm2#L1321)
 
   **Форма вызова [`lmx_ea_imaxabs`](../../docs/core_catalog/bindings/math.lm2#L1321):**
 
   ```lm2
-  math\ea_libc\lmx_ea_imaxabs(input_value)
+  math.ea_libc\lmx_ea_imaxabs(input_value)
   ```
 
   **Реализация C:** [imaxabs.c:29 (imaxabs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fimaxabs.c&lang=ru#line-29)
@@ -947,12 +947,12 @@ SqrtExampleClient:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`math\lmx_ea_imaxdiv`](../../docs/core_catalog/bindings/math.lm2#L1312)
+- [`math.lmx_ea_imaxdiv`](../../docs/core_catalog/bindings/math.lm2#L1312)
 
   **Форма вызова [`lmx_ea_imaxdiv`](../../docs/core_catalog/bindings/math.lm2#L1312):**
 
   ```lm2
-  math\ea_libc\lmx_ea_imaxdiv(input_a input_b)
+  math.ea_libc\lmx_ea_imaxdiv(input_a input_b)
   ```
 
   **Реализация C:** [imaxdiv.c:30 (imaxdiv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fimaxdiv.c&lang=ru#line-30)
@@ -965,12 +965,12 @@ SqrtExampleClient:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`math\lmx_ea_labs`](../../docs/core_catalog/bindings/math.lm2#L1341)
+- [`math.lmx_ea_labs`](../../docs/core_catalog/bindings/math.lm2#L1341)
 
   **Форма вызова [`lmx_ea_labs`](../../docs/core_catalog/bindings/math.lm2#L1341):**
 
   ```lm2
-  math\ea_libc\lmx_ea_labs(input_value)
+  math.ea_libc\lmx_ea_labs(input_value)
   ```
 
   **Реализация C:** [labs.c:32 (labs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Flabs.c&lang=ru#line-32)
@@ -983,12 +983,12 @@ SqrtExampleClient:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`math\lmx_ea_ldiv`](../../docs/core_catalog/bindings/math.lm2#L1332)
+- [`math.lmx_ea_ldiv`](../../docs/core_catalog/bindings/math.lm2#L1332)
 
   **Форма вызова [`lmx_ea_ldiv`](../../docs/core_catalog/bindings/math.lm2#L1332):**
 
   ```lm2
-  math\ea_libc\lmx_ea_ldiv(input_a input_b)
+  math.ea_libc\lmx_ea_ldiv(input_a input_b)
   ```
 
   **Реализация C:** [ldiv.c:35 (ldiv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fldiv.c&lang=ru#line-35)
@@ -1001,12 +1001,12 @@ SqrtExampleClient:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`math\lmx_ea_llabs`](../../docs/core_catalog/bindings/math.lm2#L1370)
+- [`math.lmx_ea_llabs`](../../docs/core_catalog/bindings/math.lm2#L1370)
 
   **Форма вызова [`lmx_ea_llabs`](../../docs/core_catalog/bindings/math.lm2#L1370):**
 
   ```lm2
-  math\ea_libc\lmx_ea_llabs(input_value)
+  math.ea_libc\lmx_ea_llabs(input_value)
   ```
 
   **Реализация C:** [llabs.c:29 (llabs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fllabs.c&lang=ru#line-29)
@@ -1019,12 +1019,12 @@ SqrtExampleClient:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`math\lmx_ea_lldiv`](../../docs/core_catalog/bindings/math.lm2#L1361)
+- [`math.lmx_ea_lldiv`](../../docs/core_catalog/bindings/math.lm2#L1361)
 
   **Форма вызова [`lmx_ea_lldiv`](../../docs/core_catalog/bindings/math.lm2#L1361):**
 
   ```lm2
-  math\ea_libc\lmx_ea_lldiv(input_a input_b)
+  math.ea_libc\lmx_ea_lldiv(input_a input_b)
   ```
 
   **Реализация C:** [lldiv.c:30 (lldiv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Flldiv.c&lang=ru#line-30)
@@ -1047,7 +1047,7 @@ DistanceFromOrigin:
     return: int
     run:
         coordinate :int -17
-        return: math\ea_libc\lmx_ea_abs(coordinate)
+        return: math.ea_libc\lmx_ea_abs(coordinate)
 ```
 
 Модуль числа равен 17. Точка в позиции 17 находится на том же расстоянии.
@@ -1063,7 +1063,7 @@ DistanceFromOrigin:
 
 **Аргументы:** `value`, `x` — Целочисленное слово: функция подсчитывает биты либо находит ближайшую степень двойки.
 
-- [`math\HasExactlyOneBitSet32`](../../docs/core_catalog/bindings/math.lm2#L36657)
+- [`math.HasExactlyOneBitSet32`](../../docs/core_catalog/bindings/math.lm2#L36657)
 
   Определите, имеет ли unsigned значение 32-bit ровно один установленный bit.
 
@@ -1072,7 +1072,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_HasExactlyOneBitSet32`](../../docs/core_catalog/bindings/math.lm2#L36657):**
 
   ```lm2
-  math\sdl\HasExactlyOneBitSet32(input_x)
+  math.sdl\HasExactlyOneBitSet32(input_x)
   ```
 
   <a id="worked-capi_26e10e247ede6e87"></a>
@@ -1082,7 +1082,7 @@ DistanceFromOrigin:
 
   ```lm2
   matches :int 0
-  flag :native_bool math\sdl\HasExactlyOneBitSet32(x)
+  flag :native_bool math.sdl\HasExactlyOneBitSet32(x)
   if: flag
       matches += 1
   ```
@@ -1112,7 +1112,7 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\MostSignificantBitIndex32`](../../docs/core_catalog/bindings/math.lm2#L36646)
+- [`math.MostSignificantBitIndex32`](../../docs/core_catalog/bindings/math.lm2#L36646)
 
   Получите index старшего (установленного) bit в битовом номере 32.
 
@@ -1121,7 +1121,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_MostSignificantBitIndex32`](../../docs/core_catalog/bindings/math.lm2#L36646):**
 
   ```lm2
-  math\sdl\MostSignificantBitIndex32(input_x)
+  math.sdl\MostSignificantBitIndex32(input_x)
   ```
 
   <details>
@@ -1147,12 +1147,12 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\lmx_ea_fls`](../../docs/core_catalog/bindings/math.lm2#L1301)
+- [`math.lmx_ea_fls`](../../docs/core_catalog/bindings/math.lm2#L1301)
 
   **Форма вызова [`lmx_ea_fls`](../../docs/core_catalog/bindings/math.lm2#L1301):**
 
   ```lm2
-  math\ea_libc\lmx_ea_fls(input_value)
+  math.ea_libc\lmx_ea_fls(input_value)
   ```
 
   **Реализация C — варианты исходников:** [fls.c:36 (fls)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Ffls.c&lang=ru#line-36) · [fls.c:66 (fls)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Ffls.c&lang=ru#line-66)
@@ -1165,12 +1165,12 @@ DistanceFromOrigin:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`math\lmx_ea_flsl`](../../docs/core_catalog/bindings/math.lm2#L1350)
+- [`math.lmx_ea_flsl`](../../docs/core_catalog/bindings/math.lm2#L1350)
 
   **Форма вызова [`lmx_ea_flsl`](../../docs/core_catalog/bindings/math.lm2#L1350):**
 
   ```lm2
-  math\ea_libc\lmx_ea_flsl(input_value)
+  math.ea_libc\lmx_ea_flsl(input_value)
   ```
 
   **Реализация C — варианты исходников:** [flsl.c:36 (flsl)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Fflsl.c&lang=ru#line-36) · [flsl.c:66 (flsl)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Fflsl.c&lang=ru#line-66)
@@ -1183,12 +1183,12 @@ DistanceFromOrigin:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`math\lmx_ea_flsll`](../../docs/core_catalog/bindings/math.lm2#L1379)
+- [`math.lmx_ea_flsll`](../../docs/core_catalog/bindings/math.lm2#L1379)
 
   **Форма вызова [`lmx_ea_flsll`](../../docs/core_catalog/bindings/math.lm2#L1379):**
 
   ```lm2
-  math\ea_libc\lmx_ea_flsll(input_value)
+  math.ea_libc\lmx_ea_flsll(input_value)
   ```
 
   **Реализация C — варианты исходников:** [flsll.c:36 (flsll)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Fflsll.c&lang=ru#line-36) · [flsll.c:66 (flsll)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Fflsll.c&lang=ru#line-66)
@@ -1211,7 +1211,7 @@ DistanceFromOrigin:
 | `x` | Округляемое число. |
 | `n`, `pw2` | Целый показатель степени двойки в `ldexp`: результат равен `x × 2^n`. |
 
-- [`math\ceil`](../../docs/core_catalog/bindings/math.lm2#L36690)
+- [`math.ceil`](../../docs/core_catalog/bindings/math.lm2#L36690)
 
   Вычислите потолок `x`.
 
@@ -1220,7 +1220,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_ceil`](../../docs/core_catalog/bindings/math.lm2#L36690):**
 
   ```lm2
-  math\sdl\ceil(input_x)
+  math.sdl\ceil(input_x)
   ```
 
   <a id="worked-capi_917272fa6c63ad0c"></a>
@@ -1233,7 +1233,7 @@ DistanceFromOrigin:
       return: double
       run:
           boxes :double 4.2
-          return: math\sdl\ceil(boxes)
+          return: math.sdl\ceil(boxes)
   ```
 
   Пятой коробки хватит для оставшейся части заказа.
@@ -1271,7 +1271,7 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\ceilf`](../../docs/core_catalog/bindings/math.lm2#L36870)
+- [`math.ceilf`](../../docs/core_catalog/bindings/math.lm2#L36870)
 
   Вычислите потолок `x`.
 
@@ -1280,7 +1280,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_ceilf`](../../docs/core_catalog/bindings/math.lm2#L36870):**
 
   ```lm2
-  math\sdl\ceilf(input_x)
+  math.sdl\ceilf(input_x)
   ```
 
   <details>
@@ -1316,7 +1316,7 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\floor`](../../docs/core_catalog/bindings/math.lm2#L36718)
+- [`math.floor`](../../docs/core_catalog/bindings/math.lm2#L36718)
 
   Вычислите пол `x`.
 
@@ -1325,7 +1325,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_floor`](../../docs/core_catalog/bindings/math.lm2#L36718):**
 
   ```lm2
-  math\sdl\floor(input_x)
+  math.sdl\floor(input_x)
   ```
 
   <a id="worked-capi_b9f89a07fda81d6d"></a>
@@ -1338,7 +1338,7 @@ DistanceFromOrigin:
       return: double
       run:
           hours :double 3.75
-          return: math\sdl\floor(hours)
+          return: math.sdl\floor(hours)
   ```
 
   Полностью прошли три часа.
@@ -1376,7 +1376,7 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\floorf`](../../docs/core_catalog/bindings/math.lm2#L36898)
+- [`math.floorf`](../../docs/core_catalog/bindings/math.lm2#L36898)
 
   Вычислите пол `x`.
 
@@ -1385,7 +1385,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_floorf`](../../docs/core_catalog/bindings/math.lm2#L36898):**
 
   ```lm2
-  math\sdl\floorf(input_x)
+  math.sdl\floorf(input_x)
   ```
 
   <details>
@@ -1421,7 +1421,7 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\lround`](../../docs/core_catalog/bindings/math.lm2#L36796)
+- [`math.lround`](../../docs/core_catalog/bindings/math.lm2#L36796)
 
   Округлите `x` до ближайшего integer, которое можно представить в виде длинного числа.
 
@@ -1430,7 +1430,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_lround`](../../docs/core_catalog/bindings/math.lm2#L36796):**
 
   ```lm2
-  math\sdl\lround(input_x)
+  math.sdl\lround(input_x)
   ```
 
   <details>
@@ -1466,7 +1466,7 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\lroundf`](../../docs/core_catalog/bindings/math.lm2#L36976)
+- [`math.lroundf`](../../docs/core_catalog/bindings/math.lm2#L36976)
 
   Округлите `x` до ближайшего integer, которое можно представить в виде длинного числа.
 
@@ -1475,7 +1475,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_lroundf`](../../docs/core_catalog/bindings/math.lm2#L36976):**
 
   ```lm2
-  math\sdl\lroundf(input_x)
+  math.sdl\lroundf(input_x)
   ```
 
   <details>
@@ -1511,7 +1511,7 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\round`](../../docs/core_catalog/bindings/math.lm2#L36739)
+- [`math.round`](../../docs/core_catalog/bindings/math.lm2#L36739)
 
   Округлите `x` до ближайшего integer.
 
@@ -1520,7 +1520,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_round`](../../docs/core_catalog/bindings/math.lm2#L36739):**
 
   ```lm2
-  math\sdl\round(input_x)
+  math.sdl\round(input_x)
   ```
 
   <a id="worked-capi_b0647afa0df71da8"></a>
@@ -1533,7 +1533,7 @@ DistanceFromOrigin:
       return: double
       run:
           coordinate :double 12.7
-          return: math\sdl\round(coordinate)
+          return: math.sdl\round(coordinate)
   ```
 
   Ближайший узел имеет координату 13.
@@ -1571,7 +1571,7 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\roundf`](../../docs/core_catalog/bindings/math.lm2#L36919)
+- [`math.roundf`](../../docs/core_catalog/bindings/math.lm2#L36919)
 
   Округлите `x` до ближайшего integer.
 
@@ -1580,7 +1580,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_roundf`](../../docs/core_catalog/bindings/math.lm2#L36919):**
 
   ```lm2
-  math\sdl\roundf(input_x)
+  math.sdl\roundf(input_x)
   ```
 
   <details>
@@ -1616,7 +1616,7 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\scalbn`](../../docs/core_catalog/bindings/math.lm2#L37043)
+- [`math.scalbn`](../../docs/core_catalog/bindings/math.lm2#L37043)
 
   Масштабируйте `x` на целую степень двойки.
 
@@ -1625,7 +1625,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_scalbn`](../../docs/core_catalog/bindings/math.lm2#L37043):**
 
   ```lm2
-  math\sdl\scalbn(input_x input_n)
+  math.sdl\scalbn(input_x input_n)
   ```
 
   <a id="worked-capi_93f288959ec9b25e"></a>
@@ -1639,7 +1639,7 @@ DistanceFromOrigin:
       run:
           width :double 640.0
           exponent :int -2
-          return: math\sdl\scalbn(width exponent)
+          return: math.sdl\scalbn(width exponent)
   ```
 
   Вместо 640 пикселей ширина составит 160 пикселей.
@@ -1674,7 +1674,7 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\scalbnf`](../../docs/core_catalog/bindings/math.lm2#L37071)
+- [`math.scalbnf`](../../docs/core_catalog/bindings/math.lm2#L37071)
 
   Масштабируйте `x` на целую степень двойки.
 
@@ -1683,7 +1683,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_scalbnf`](../../docs/core_catalog/bindings/math.lm2#L37071):**
 
   ```lm2
-  math\sdl\scalbnf(input_x input_n)
+  math.sdl\scalbnf(input_x input_n)
   ```
 
   <details>
@@ -1716,7 +1716,7 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\trunc`](../../docs/core_catalog/bindings/math.lm2#L36767)
+- [`math.trunc`](../../docs/core_catalog/bindings/math.lm2#L36767)
 
   Усеките `x` до integer.
 
@@ -1725,7 +1725,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_trunc`](../../docs/core_catalog/bindings/math.lm2#L36767):**
 
   ```lm2
-  math\sdl\trunc(input_x)
+  math.sdl\trunc(input_x)
   ```
 
   <a id="worked-capi_eddaa15f2df2010e"></a>
@@ -1738,7 +1738,7 @@ DistanceFromOrigin:
       return: double
       run:
           displacement :double -3.8
-          return: math\sdl\trunc(displacement)
+          return: math.sdl\trunc(displacement)
   ```
 
   При отбрасывании дробной части получаем −3.
@@ -1777,7 +1777,7 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\truncf`](../../docs/core_catalog/bindings/math.lm2#L36947)
+- [`math.truncf`](../../docs/core_catalog/bindings/math.lm2#L36947)
 
   Усеките `x` до integer.
 
@@ -1786,7 +1786,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_truncf`](../../docs/core_catalog/bindings/math.lm2#L36947):**
 
   ```lm2
-  math\sdl\truncf(input_x)
+  math.sdl\truncf(input_x)
   ```
 
   <details>
@@ -1823,12 +1823,12 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\cephes\ceil`](../../docs/core_catalog/bindings/math.lm2#L266)
+- [`math.cephes\ceil`](../../docs/core_catalog/bindings/math.lm2#L266)
 
   **Форма вызова [`lmx_cephes_ceil`](../../docs/core_catalog/bindings/math.lm2#L266):**
 
   ```lm2
-  math\cephes\ceil(input_x)
+  math.cephes\ceil(input_x)
   ```
 
   **Реализация C:** [floor.c:109 (ceil)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ffloor.c&lang=ru#line-109)
@@ -1841,12 +1841,12 @@ DistanceFromOrigin:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`math\cephes\floor`](../../docs/core_catalog/bindings/math.lm2#L331)
+- [`math.cephes\floor`](../../docs/core_catalog/bindings/math.lm2#L331)
 
   **Форма вызова [`lmx_cephes_floor`](../../docs/core_catalog/bindings/math.lm2#L331):**
 
   ```lm2
-  math\cephes\floor(input_x)
+  math.cephes\floor(input_x)
   ```
 
   **Реализация C:** [floor.c:166 (floor)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ffloor.c&lang=ru#line-166)
@@ -1859,12 +1859,12 @@ DistanceFromOrigin:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`math\frexp`](../../docs/core_catalog/bindings/math.lm2#L684)
+- [`math.frexp`](../../docs/core_catalog/bindings/math.lm2#L684)
 
   **Форма вызова [`lmx_cephes_frexp`](../../docs/core_catalog/bindings/math.lm2#L684):**
 
   ```lm2
-  math\cephes\frexp(input_x input_pw2)
+  math.cephes\frexp(input_x input_pw2)
   ```
 
   **Реализация C:** [floor.c:252 (frexp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ffloor.c&lang=ru#line-252)
@@ -1877,12 +1877,12 @@ DistanceFromOrigin:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math\ldexp`](../../docs/core_catalog/bindings/math.lm2#L611)
+- [`math.ldexp`](../../docs/core_catalog/bindings/math.lm2#L611)
 
   **Форма вызова [`lmx_cephes_ldexp`](../../docs/core_catalog/bindings/math.lm2#L611):**
 
   ```lm2
-  math\cephes\ldexp(input_x input_pw2)
+  math.cephes\ldexp(input_x input_pw2)
   ```
 
   <a id="worked-capi_5a478906bb005183"></a>
@@ -1896,7 +1896,7 @@ DistanceFromOrigin:
       run:
           fraction :double 0.75
           shift :int 4
-          return: math\cephes\ldexp(fraction shift)
+          return: math.cephes\ldexp(fraction shift)
   ```
 
   Результат равен 12.
@@ -1911,12 +1911,12 @@ DistanceFromOrigin:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math\cephes\round`](../../docs/core_catalog/bindings/math.lm2#L421)
+- [`math.cephes\round`](../../docs/core_catalog/bindings/math.lm2#L421)
 
   **Форма вызова [`lmx_cephes_round`](../../docs/core_catalog/bindings/math.lm2#L421):**
 
   ```lm2
-  math\cephes\round(input_x)
+  math.cephes\round(input_x)
   ```
 
   **Реализация C:** [round.c:42 (round)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fround.c&lang=ru#line-42)
@@ -1938,7 +1938,7 @@ DistanceFromOrigin:
 | `y` | В `atan2(y, x)` — координата y; в `hypot(x, y)` — длина второго катета. |
 | `d`, `m`, `s` | Градусы, угловые минуты и секунды для перевода в радианы методом `radian`. |
 
-- [`math\acos`](../../docs/core_catalog/bindings/math.lm2#L36669)
+- [`math.acos`](../../docs/core_catalog/bindings/math.lm2#L36669)
 
   Вычислите арккосинус `x`.
 
@@ -1947,7 +1947,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_acos`](../../docs/core_catalog/bindings/math.lm2#L36669):**
 
   ```lm2
-  math\sdl\acos(input_x)
+  math.sdl\acos(input_x)
   ```
 
   <a id="worked-capi_ee6b6391b1d342b7"></a>
@@ -1960,7 +1960,7 @@ DistanceFromOrigin:
       return: double
       run:
           cosine :double 0.0
-          return: math\sdl\acos(cosine)
+          return: math.sdl\acos(cosine)
   ```
 
   Получаем π/2 радиана. Направления перпендикулярны.
@@ -1998,7 +1998,7 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\acosf`](../../docs/core_catalog/bindings/math.lm2#L36849)
+- [`math.acosf`](../../docs/core_catalog/bindings/math.lm2#L36849)
 
   Вычислите арккосинус `x`.
 
@@ -2007,7 +2007,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_acosf`](../../docs/core_catalog/bindings/math.lm2#L36849):**
 
   ```lm2
-  math\sdl\acosf(input_x)
+  math.sdl\acosf(input_x)
   ```
 
   <details>
@@ -2043,7 +2043,7 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\asin`](../../docs/core_catalog/bindings/math.lm2#L36676)
+- [`math.asin`](../../docs/core_catalog/bindings/math.lm2#L36676)
 
   Вычислите арксинус `x`.
 
@@ -2052,7 +2052,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_asin`](../../docs/core_catalog/bindings/math.lm2#L36676):**
 
   ```lm2
-  math\sdl\asin(input_x)
+  math.sdl\asin(input_x)
   ```
 
   <a id="worked-capi_ff02207003697789"></a>
@@ -2065,7 +2065,7 @@ DistanceFromOrigin:
       return: double
       run:
           ratio :double 0.5
-          return: math\sdl\asin(ratio)
+          return: math.sdl\asin(ratio)
   ```
 
   Угол равен π/6 радиана, или 30°.
@@ -2103,7 +2103,7 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\asinf`](../../docs/core_catalog/bindings/math.lm2#L36856)
+- [`math.asinf`](../../docs/core_catalog/bindings/math.lm2#L36856)
 
   Вычислите арксинус `x`.
 
@@ -2112,7 +2112,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_asinf`](../../docs/core_catalog/bindings/math.lm2#L36856):**
 
   ```lm2
-  math\sdl\asinf(input_x)
+  math.sdl\asinf(input_x)
   ```
 
   <details>
@@ -2148,7 +2148,7 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\atan`](../../docs/core_catalog/bindings/math.lm2#L36683)
+- [`math.atan`](../../docs/core_catalog/bindings/math.lm2#L36683)
 
   Вычислить арктангенс `x`.
 
@@ -2157,7 +2157,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_atan`](../../docs/core_catalog/bindings/math.lm2#L36683):**
 
   ```lm2
-  math\sdl\atan(input_x)
+  math.sdl\atan(input_x)
   ```
 
   <a id="worked-capi_8373998da5266bba"></a>
@@ -2170,7 +2170,7 @@ DistanceFromOrigin:
       return: double
       run:
           gradient :double 1.0
-          return: math\sdl\atan(gradient)
+          return: math.sdl\atan(gradient)
   ```
 
   Это π/4 радиана, или 45°.
@@ -2212,7 +2212,7 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\atan2`](../../docs/core_catalog/bindings/math.lm2#L36837)
+- [`math.atan2`](../../docs/core_catalog/bindings/math.lm2#L36837)
 
   Вычислите арктангенс `y / x`, используя знаки x и y для корректировки квадранта результата.
 
@@ -2221,7 +2221,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_atan2`](../../docs/core_catalog/bindings/math.lm2#L36837):**
 
   ```lm2
-  math\sdl\atan2(input_y input_x)
+  math.sdl\atan2(input_y input_x)
   ```
 
   <a id="worked-capi_7c1b6e066586510d"></a>
@@ -2234,7 +2234,7 @@ DistanceFromOrigin:
       return: double
       run:
           double: vertical := 1.0, horizontal := 1.0
-          return: math\sdl\atan2(vertical horizontal)
+          return: math.sdl\atan2(vertical horizontal)
   ```
 
   Угол с горизонталью равен π/4, примерно 0,7854 радиана.
@@ -2274,7 +2274,7 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\atan2f`](../../docs/core_catalog/bindings/math.lm2#L37017)
+- [`math.atan2f`](../../docs/core_catalog/bindings/math.lm2#L37017)
 
   Вычислите арктангенс `y / x`, используя знаки x и y для корректировки квадранта результата.
 
@@ -2283,7 +2283,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_atan2f`](../../docs/core_catalog/bindings/math.lm2#L37017):**
 
   ```lm2
-  math\sdl\atan2f(input_y input_x)
+  math.sdl\atan2f(input_y input_x)
   ```
 
   <details>
@@ -2321,7 +2321,7 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\atanf`](../../docs/core_catalog/bindings/math.lm2#L36863)
+- [`math.atanf`](../../docs/core_catalog/bindings/math.lm2#L36863)
 
   Вычислить арктангенс `x`.
 
@@ -2330,7 +2330,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_atanf`](../../docs/core_catalog/bindings/math.lm2#L36863):**
 
   ```lm2
-  math\sdl\atanf(input_x)
+  math.sdl\atanf(input_x)
   ```
 
   <details>
@@ -2368,7 +2368,7 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\cos`](../../docs/core_catalog/bindings/math.lm2#L36697)
+- [`math.cos`](../../docs/core_catalog/bindings/math.lm2#L36697)
 
   Вычислите косинус `x`.
 
@@ -2377,7 +2377,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_cos`](../../docs/core_catalog/bindings/math.lm2#L36697):**
 
   ```lm2
-  math\sdl\cos(input_x)
+  math.sdl\cos(input_x)
   ```
 
   <a id="worked-capi_05ceb9666eb3abe4"></a>
@@ -2386,7 +2386,7 @@ DistanceFromOrigin:
   Луч длиной 8 м наклонён на 60°. Найдём его горизонтальную проекцию, передав угол в радианах.
 
   ```lm2
-  double: angle := 1.0471975512, metres := 8.0 * math\sdl\cos(angle)
+  double: angle := 1.0471975512, metres := 8.0 * math.sdl\cos(angle)
   ```
 
   Косинус угла равен 0,5. Проекция составит 4 м.
@@ -2422,7 +2422,7 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\cosf`](../../docs/core_catalog/bindings/math.lm2#L36877)
+- [`math.cosf`](../../docs/core_catalog/bindings/math.lm2#L36877)
 
   Вычислите косинус `x`.
 
@@ -2431,7 +2431,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_cosf`](../../docs/core_catalog/bindings/math.lm2#L36877):**
 
   ```lm2
-  math\sdl\cosf(input_x)
+  math.sdl\cosf(input_x)
   ```
 
   <details>
@@ -2465,7 +2465,7 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\sin`](../../docs/core_catalog/bindings/math.lm2#L36746)
+- [`math.sin`](../../docs/core_catalog/bindings/math.lm2#L36746)
 
   Вычислите синус `x`.
 
@@ -2474,7 +2474,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_sin`](../../docs/core_catalog/bindings/math.lm2#L36746):**
 
   ```lm2
-  math\sdl\sin(input_x)
+  math.sdl\sin(input_x)
   ```
 
   <details>
@@ -2508,7 +2508,7 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\sinf`](../../docs/core_catalog/bindings/math.lm2#L36926)
+- [`math.sinf`](../../docs/core_catalog/bindings/math.lm2#L36926)
 
   Вычислите синус `x`.
 
@@ -2517,7 +2517,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_sinf`](../../docs/core_catalog/bindings/math.lm2#L36926):**
 
   ```lm2
-  math\sdl\sinf(input_x)
+  math.sdl\sinf(input_x)
   ```
 
   <details>
@@ -2551,7 +2551,7 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\tan`](../../docs/core_catalog/bindings/math.lm2#L36760)
+- [`math.tan`](../../docs/core_catalog/bindings/math.lm2#L36760)
 
   Вычислите тангенс `x`.
 
@@ -2560,7 +2560,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_tan`](../../docs/core_catalog/bindings/math.lm2#L36760):**
 
   ```lm2
-  math\sdl\tan(input_x)
+  math.sdl\tan(input_x)
   ```
 
   <details>
@@ -2596,7 +2596,7 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\tanf`](../../docs/core_catalog/bindings/math.lm2#L36940)
+- [`math.tanf`](../../docs/core_catalog/bindings/math.lm2#L36940)
 
   Вычислите тангенс `x`.
 
@@ -2605,7 +2605,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_tanf`](../../docs/core_catalog/bindings/math.lm2#L36940):**
 
   ```lm2
-  math\sdl\tanf(input_x)
+  math.sdl\tanf(input_x)
   ```
 
   <details>
@@ -2641,12 +2641,12 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\cephes\acos`](../../docs/core_catalog/bindings/math.lm2#L236)
+- [`math.cephes\acos`](../../docs/core_catalog/bindings/math.lm2#L236)
 
   **Форма вызова [`lmx_cephes_acos`](../../docs/core_catalog/bindings/math.lm2#L236):**
 
   ```lm2
-  math\cephes\acos(input_x)
+  math.cephes\acos(input_x)
   ```
 
   **Реализация C:** [asin.c:306 (acos)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fasin.c&lang=ru#line-306)
@@ -2659,12 +2659,12 @@ DistanceFromOrigin:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math\acosh`](../../docs/core_catalog/bindings/math.lm2#L241)
+- [`math.acosh`](../../docs/core_catalog/bindings/math.lm2#L241)
 
   **Форма вызова [`lmx_cephes_acosh`](../../docs/core_catalog/bindings/math.lm2#L241):**
 
   ```lm2
-  math\cephes\acosh(input_x)
+  math.cephes\acosh(input_x)
   ```
 
   **Реализация C:** [acosh.c:137 (acosh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Facosh.c&lang=ru#line-137)
@@ -2677,12 +2677,12 @@ DistanceFromOrigin:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math\cephes\asin`](../../docs/core_catalog/bindings/math.lm2#L246)
+- [`math.cephes\asin`](../../docs/core_catalog/bindings/math.lm2#L246)
 
   **Форма вызова [`lmx_cephes_asin`](../../docs/core_catalog/bindings/math.lm2#L246):**
 
   ```lm2
-  math\cephes\asin(input_x)
+  math.cephes\asin(input_x)
   ```
 
   **Реализация C:** [asin.c:255 (asin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fasin.c&lang=ru#line-255)
@@ -2695,12 +2695,12 @@ DistanceFromOrigin:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math\asinh`](../../docs/core_catalog/bindings/math.lm2#L494)
+- [`math.asinh`](../../docs/core_catalog/bindings/math.lm2#L494)
 
   **Форма вызова [`lmx_cephes_asinh`](../../docs/core_catalog/bindings/math.lm2#L494):**
 
   ```lm2
-  math\cephes\asinh(input_xx)
+  math.cephes\asinh(input_xx)
   ```
 
   **Реализация C:** [asinh.c:123 (asinh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fasinh.c&lang=ru#line-123)
@@ -2713,12 +2713,12 @@ DistanceFromOrigin:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math\cephes\atan`](../../docs/core_catalog/bindings/math.lm2#L251)
+- [`math.cephes\atan`](../../docs/core_catalog/bindings/math.lm2#L251)
 
   **Форма вызова [`lmx_cephes_atan`](../../docs/core_catalog/bindings/math.lm2#L251):**
 
   ```lm2
-  math\cephes\atan(input_x)
+  math.cephes\atan(input_x)
   ```
 
   **Реализация C:** [atan.c:191 (atan)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fatan.c&lang=ru#line-191)
@@ -2731,12 +2731,12 @@ DistanceFromOrigin:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math\cephes\atan2`](../../docs/core_catalog/bindings/math.lm2#L538)
+- [`math.cephes\atan2`](../../docs/core_catalog/bindings/math.lm2#L538)
 
   **Форма вызова [`lmx_cephes_atan2`](../../docs/core_catalog/bindings/math.lm2#L538):**
 
   ```lm2
-  math\cephes\atan2(input_y input_x)
+  math.cephes\atan2(input_y input_x)
   ```
 
   **Реализация C:** [atan.c:250 (atan2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fatan.c&lang=ru#line-250)
@@ -2749,12 +2749,12 @@ DistanceFromOrigin:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math\atanh`](../../docs/core_catalog/bindings/math.lm2#L256)
+- [`math.atanh`](../../docs/core_catalog/bindings/math.lm2#L256)
 
   **Форма вызова [`lmx_cephes_atanh`](../../docs/core_catalog/bindings/math.lm2#L256):**
 
   ```lm2
-  math\cephes\atanh(input_x)
+  math.cephes\atanh(input_x)
   ```
 
   **Реализация C:** [atanh.c:125 (atanh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fatanh.c&lang=ru#line-125)
@@ -2767,12 +2767,12 @@ DistanceFromOrigin:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math\cephes\cos`](../../docs/core_catalog/bindings/math.lm2#L271)
+- [`math.cephes\cos`](../../docs/core_catalog/bindings/math.lm2#L271)
 
   **Форма вызова [`lmx_cephes_cos`](../../docs/core_catalog/bindings/math.lm2#L271):**
 
   ```lm2
-  math\cephes\cos(input_x)
+  math.cephes\cos(input_x)
   ```
 
   **Реализация C:** [sin.c:297 (cos)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fsin.c&lang=ru#line-297)
@@ -2785,12 +2785,12 @@ DistanceFromOrigin:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math\cosdg`](../../docs/core_catalog/bindings/math.lm2#L276)
+- [`math.cosdg`](../../docs/core_catalog/bindings/math.lm2#L276)
 
   **Форма вызова [`lmx_cephes_cosdg`](../../docs/core_catalog/bindings/math.lm2#L276):**
 
   ```lm2
-  math\cephes\cosdg(input_x)
+  math.cephes\cosdg(input_x)
   ```
 
   <a id="worked-capi_3b1a44b875dcf302"></a>
@@ -2803,7 +2803,7 @@ DistanceFromOrigin:
       return: double
       run:
           degrees :double 60.0
-          return: math\cephes\cosdg(degrees) * 8.0
+          return: math.cephes\cosdg(degrees) * 8.0
   ```
 
   Проекция равна 4 м.
@@ -2818,12 +2818,12 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\cosh`](../../docs/core_catalog/bindings/math.lm2#L281)
+- [`math.cosh`](../../docs/core_catalog/bindings/math.lm2#L281)
 
   **Форма вызова [`lmx_cephes_cosh`](../../docs/core_catalog/bindings/math.lm2#L281):**
 
   ```lm2
-  math\cephes\cosh(input_x)
+  math.cephes\cosh(input_x)
   ```
 
   **Реализация C:** [cosh.c:58 (cosh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcosh.c&lang=ru#line-58)
@@ -2836,12 +2836,12 @@ DistanceFromOrigin:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math\cosm1`](../../docs/core_catalog/bindings/math.lm2#L286)
+- [`math.cosm1`](../../docs/core_catalog/bindings/math.lm2#L286)
 
   **Форма вызова [`lmx_cephes_cosm1`](../../docs/core_catalog/bindings/math.lm2#L286):**
 
   ```lm2
-  math\cephes\cosm1(input_x)
+  math.cephes\cosm1(input_x)
   ```
 
   **Реализация C:** [unity.c:128 (cosm1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Funity.c&lang=ru#line-128)
@@ -2854,12 +2854,12 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\cot`](../../docs/core_catalog/bindings/math.lm2#L291)
+- [`math.cot`](../../docs/core_catalog/bindings/math.lm2#L291)
 
   **Форма вызова [`lmx_cephes_cot`](../../docs/core_catalog/bindings/math.lm2#L291):**
 
   ```lm2
-  math\cephes\cot(input_x)
+  math.cephes\cot(input_x)
   ```
 
   **Реализация C:** [tan.c:219 (cot)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ftan.c&lang=ru#line-219)
@@ -2872,12 +2872,12 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\cotdg`](../../docs/core_catalog/bindings/math.lm2#L296)
+- [`math.cotdg`](../../docs/core_catalog/bindings/math.lm2#L296)
 
   **Форма вызова [`lmx_cephes_cotdg`](../../docs/core_catalog/bindings/math.lm2#L296):**
 
   ```lm2
-  math\cephes\cotdg(input_x)
+  math.cephes\cotdg(input_x)
   ```
 
   **Реализация C:** [tandg.c:171 (cotdg)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ftandg.c&lang=ru#line-171)
@@ -2890,12 +2890,12 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\hypot`](../../docs/core_catalog/bindings/math.lm2#L504)
+- [`math.hypot`](../../docs/core_catalog/bindings/math.lm2#L504)
 
   **Форма вызова [`lmx_cephes_hypot`](../../docs/core_catalog/bindings/math.lm2#L504):**
 
   ```lm2
-  math\cephes\hypot(input_x input_y)
+  math.cephes\hypot(input_x input_y)
   ```
 
   <a id="worked-capi_20a89ab2d387434d"></a>
@@ -2908,7 +2908,7 @@ DistanceFromOrigin:
       return: double
       run:
           double: width := 12.0, height := 5.0
-          return: math\cephes\hypot(width height)
+          return: math.cephes\hypot(width height)
   ```
 
   Диагональ равна 13 см.
@@ -2923,12 +2923,12 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\radian`](../../docs/core_catalog/bindings/math.lm2#L186)
+- [`math.radian`](../../docs/core_catalog/bindings/math.lm2#L186)
 
   **Форма вызова [`lmx_cephes_radian`](../../docs/core_catalog/bindings/math.lm2#L186):**
 
   ```lm2
-  math\cephes\radian(input_d input_m input_s)
+  math.cephes\radian(input_d input_m input_s)
   ```
 
   <a id="worked-capi_b34f901217b6203d"></a>
@@ -2944,7 +2944,7 @@ DistanceFromOrigin:
               degrees := 90.0
               minutes := 0.0
               seconds := 0.0
-          return: math\cephes\radian(degrees minutes seconds)
+          return: math.cephes\radian(degrees minutes seconds)
   ```
 
   Четверть оборота равна π/2, примерно 1,5708 радиана.
@@ -2959,12 +2959,12 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\cephes\sin`](../../docs/core_catalog/bindings/math.lm2#L426)
+- [`math.cephes\sin`](../../docs/core_catalog/bindings/math.lm2#L426)
 
   **Форма вызова [`lmx_cephes_sin`](../../docs/core_catalog/bindings/math.lm2#L426):**
 
   ```lm2
-  math\cephes\sin(input_x)
+  math.cephes\sin(input_x)
   ```
 
   **Реализация C:** [sin.c:217 (sin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fsin.c&lang=ru#line-217)
@@ -2977,12 +2977,12 @@ DistanceFromOrigin:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math\sindg`](../../docs/core_catalog/bindings/math.lm2#L431)
+- [`math.sindg`](../../docs/core_catalog/bindings/math.lm2#L431)
 
   **Форма вызова [`lmx_cephes_sindg`](../../docs/core_catalog/bindings/math.lm2#L431):**
 
   ```lm2
-  math\cephes\sindg(input_x)
+  math.cephes\sindg(input_x)
   ```
 
   <a id="worked-capi_e5fb67267e74e3fb"></a>
@@ -2995,7 +2995,7 @@ DistanceFromOrigin:
       return: double
       run:
           degrees :double 30.0
-          return: math\cephes\sindg(degrees) * 6.0
+          return: math.cephes\sindg(degrees) * 6.0
   ```
 
   Синус угла равен 0,5. Высота составляет 3 м.
@@ -3010,12 +3010,12 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\sinh`](../../docs/core_catalog/bindings/math.lm2#L436)
+- [`math.sinh`](../../docs/core_catalog/bindings/math.lm2#L436)
 
   **Форма вызова [`lmx_cephes_sinh`](../../docs/core_catalog/bindings/math.lm2#L436):**
 
   ```lm2
-  math\cephes\sinh(input_x)
+  math.cephes\sinh(input_x)
   ```
 
   **Реализация C:** [sinh.c:111 (sinh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fsinh.c&lang=ru#line-111)
@@ -3028,12 +3028,12 @@ DistanceFromOrigin:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math\cephes\tan`](../../docs/core_catalog/bindings/math.lm2#L446)
+- [`math.cephes\tan`](../../docs/core_catalog/bindings/math.lm2#L446)
 
   **Форма вызова [`lmx_cephes_tan`](../../docs/core_catalog/bindings/math.lm2#L446):**
 
   ```lm2
-  math\cephes\tan(input_x)
+  math.cephes\tan(input_x)
   ```
 
   **Реализация C:** [tan.c:199 (tan)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ftan.c&lang=ru#line-199)
@@ -3046,12 +3046,12 @@ DistanceFromOrigin:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math\tandg`](../../docs/core_catalog/bindings/math.lm2#L451)
+- [`math.tandg`](../../docs/core_catalog/bindings/math.lm2#L451)
 
   **Форма вызова [`lmx_cephes_tandg`](../../docs/core_catalog/bindings/math.lm2#L451):**
 
   ```lm2
-  math\cephes\tandg(input_x)
+  math.cephes\tandg(input_x)
   ```
 
   <a id="worked-capi_7997c922227d0171"></a>
@@ -3064,7 +3064,7 @@ DistanceFromOrigin:
       return: double
       run:
           degrees :double 45.0
-          return: math\cephes\tandg(degrees) * 3.0
+          return: math.cephes\tandg(degrees) * 3.0
   ```
 
   Тангенс 45° равен 1, поэтому перепад составляет 3 м.
@@ -3079,12 +3079,12 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\tanh`](../../docs/core_catalog/bindings/math.lm2#L456)
+- [`math.tanh`](../../docs/core_catalog/bindings/math.lm2#L456)
 
   **Форма вызова [`lmx_cephes_tanh`](../../docs/core_catalog/bindings/math.lm2#L456):**
 
   ```lm2
-  math\cephes\tanh(input_x)
+  math.cephes\tanh(input_x)
   ```
 
   **Реализация C:** [tanh.c:107 (tanh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ftanh.c&lang=ru#line-107)
@@ -3108,7 +3108,7 @@ DistanceFromOrigin:
 | `ret`, `err` | `ret` получает результат сложения или умножения с проверкой переполнения; `err` — оценку ошибки гипергеометрической функции. |
 | `sign`, `type` | В `expx2` отрицательный `sign` выбирает `exp(−x²)`, иначе вычисляется `exp(x²)`. `type` выбирает поправку сходимости в `hyp2f0`. |
 
-- [`math\exp`](../../docs/core_catalog/bindings/math.lm2#L36704)
+- [`math.exp`](../../docs/core_catalog/bindings/math.lm2#L36704)
 
   Вычислите экспоненту `x`.
 
@@ -3117,7 +3117,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_exp`](../../docs/core_catalog/bindings/math.lm2#L36704):**
 
   ```lm2
-  math\sdl\exp(input_x)
+  math.sdl\exp(input_x)
   ```
 
   <a id="worked-capi_1a35528d0998d0fe"></a>
@@ -3130,7 +3130,7 @@ DistanceFromOrigin:
       return: double
       run:
           exponent :double -1.0
-          return: math\sdl\exp(exponent)
+          return: math.sdl\exp(exponent)
   ```
 
   Останется примерно 0,3679 исходного значения.
@@ -3169,7 +3169,7 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\expf`](../../docs/core_catalog/bindings/math.lm2#L36884)
+- [`math.expf`](../../docs/core_catalog/bindings/math.lm2#L36884)
 
   Вычислите экспоненту `x`.
 
@@ -3178,7 +3178,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_expf`](../../docs/core_catalog/bindings/math.lm2#L36884):**
 
   ```lm2
-  math\sdl\expf(input_x)
+  math.sdl\expf(input_x)
   ```
 
   <details>
@@ -3215,7 +3215,7 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\log`](../../docs/core_catalog/bindings/math.lm2#L36725)
+- [`math.log`](../../docs/core_catalog/bindings/math.lm2#L36725)
 
   Вычислите натуральный логарифм `x`.
 
@@ -3224,7 +3224,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_log`](../../docs/core_catalog/bindings/math.lm2#L36725):**
 
   ```lm2
-  math\sdl\log(input_x)
+  math.sdl\log(input_x)
   ```
 
   <a id="worked-capi_825ccdf3542c4810"></a>
@@ -3237,7 +3237,7 @@ DistanceFromOrigin:
       return: double
       run:
           ratio :double 2.0
-          return: math\sdl\log(ratio)
+          return: math.sdl\log(ratio)
   ```
 
   Удвоение займёт примерно 0,6931 единицы времени.
@@ -3275,7 +3275,7 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\log10`](../../docs/core_catalog/bindings/math.lm2#L36732)
+- [`math.log10`](../../docs/core_catalog/bindings/math.lm2#L36732)
 
   Вычислите логарифм по основанию 10 от `x`.
 
@@ -3284,7 +3284,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_log10`](../../docs/core_catalog/bindings/math.lm2#L36732):**
 
   ```lm2
-  math\sdl\log10(input_x)
+  math.sdl\log10(input_x)
   ```
 
   <details>
@@ -3320,7 +3320,7 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\log10f`](../../docs/core_catalog/bindings/math.lm2#L36905)
+- [`math.log10f`](../../docs/core_catalog/bindings/math.lm2#L36905)
 
   Вычислите логарифм по основанию 10 от `x`.
 
@@ -3329,7 +3329,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_log10f`](../../docs/core_catalog/bindings/math.lm2#L36905):**
 
   ```lm2
-  math\sdl\log10f(input_x)
+  math.sdl\log10f(input_x)
   ```
 
   <details>
@@ -3365,7 +3365,7 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\logf`](../../docs/core_catalog/bindings/math.lm2#L36912)
+- [`math.logf`](../../docs/core_catalog/bindings/math.lm2#L36912)
 
   Вычислите натуральный логарифм `x`.
 
@@ -3374,7 +3374,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_logf`](../../docs/core_catalog/bindings/math.lm2#L36912):**
 
   ```lm2
-  math\sdl\logf(input_x)
+  math.sdl\logf(input_x)
   ```
 
   <details>
@@ -3409,7 +3409,7 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\pow`](../../docs/core_catalog/bindings/math.lm2#L36824)
+- [`math.pow`](../../docs/core_catalog/bindings/math.lm2#L36824)
 
   Возведите `x` в степень `y`.
 
@@ -3418,7 +3418,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_pow`](../../docs/core_catalog/bindings/math.lm2#L36824):**
 
   ```lm2
-  math\sdl\pow(input_x input_y)
+  math.sdl\pow(input_x input_y)
   ```
 
   <a id="worked-capi_5c9cb8ccd0e102ae"></a>
@@ -3431,7 +3431,7 @@ DistanceFromOrigin:
       return: double
       run:
           double: factor := 1.5, periods := 2.0
-          return: math\sdl\pow(factor periods)
+          return: math.sdl\pow(factor periods)
   ```
 
   Итоговое значение в 2,25 раза больше исходного.
@@ -3469,7 +3469,7 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\powf`](../../docs/core_catalog/bindings/math.lm2#L37004)
+- [`math.powf`](../../docs/core_catalog/bindings/math.lm2#L37004)
 
   Возведите `x` в степень `y`.
 
@@ -3478,7 +3478,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_powf`](../../docs/core_catalog/bindings/math.lm2#L37004):**
 
   ```lm2
-  math\sdl\powf(input_x input_y)
+  math.sdl\powf(input_x input_y)
   ```
 
   <details>
@@ -3514,7 +3514,7 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\size_add_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L37100)
+- [`math.size_add_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L37100)
 
   Добавьте два integer, проверив переполнение.
 
@@ -3523,7 +3523,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_size_add_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L37100):**
 
   ```lm2
-  math\sdl\size_add_check_overflow(input_a input_b input_ret)
+  math.sdl\size_add_check_overflow(input_a input_b input_ret)
   ```
 
   <details>
@@ -3549,14 +3549,14 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\size_add_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L37109)
+- [`math.size_add_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L37109)
 
   Это необходимо обернуть строкой, а не прямым #define, как и вызов __builtin_mul_overflow() выше.
 
   **Форма вызова [`SDL_size_add_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L37109):**
 
   ```lm2
-  math\sdl\size_add_check_overflow_builtin(input_a input_b input_ret)
+  math.sdl\size_add_check_overflow_builtin(input_a input_b input_ret)
   ```
 
   **Реализация в заголовке:** [SDL_stdinc.h:6147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-6147) · [LMX adapter: math.lm2:37090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37090)
@@ -3569,7 +3569,7 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\size_mul_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L37118)
+- [`math.size_mul_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L37118)
 
   Умножьте два integer, проверив на переполнение.
 
@@ -3578,7 +3578,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_size_mul_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L37118):**
 
   ```lm2
-  math\sdl\size_mul_check_overflow(input_a input_b input_ret)
+  math.sdl\size_mul_check_overflow(input_a input_b input_ret)
   ```
 
   <details>
@@ -3604,14 +3604,14 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\size_mul_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L37127)
+- [`math.size_mul_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L37127)
 
   Это необходимо обернуть строкой, а не прямым #define, поскольку __builtin_mul_overflow() является универсальным по type, но мы хотим быть последовательными в интерпретации a и b как size_t.
 
   **Форма вызова [`SDL_size_mul_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L37127):**
 
   ```lm2
-  math\sdl\size_mul_check_overflow_builtin(input_a input_b input_ret)
+  math.sdl\size_mul_check_overflow_builtin(input_a input_b input_ret)
   ```
 
   **Реализация в заголовке:** [SDL_stdinc.h:6109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-6109) · [LMX adapter: math.lm2:37090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37090)
@@ -3624,7 +3624,7 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\sqrt`](../../docs/core_catalog/bindings/math.lm2#L36753)
+- [`math.sqrt`](../../docs/core_catalog/bindings/math.lm2#L36753)
 
   Вычислить квадратный корень из `x`.
 
@@ -3633,7 +3633,7 @@ DistanceFromOrigin:
   **Пример LMX:**
 
   ```lm2
-  math\sdl\sqrt(81.0)
+  math.sdl\sqrt(81.0)
   ```
 
   Ожидаемый результат — `9.0`.
@@ -3641,7 +3641,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_sqrt`](../../docs/core_catalog/bindings/math.lm2#L36753):**
 
   ```lm2
-  math\sdl\sqrt(input_x)
+  math.sdl\sqrt(input_x)
   ```
 
   <details>
@@ -3673,7 +3673,7 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\sqrtf`](../../docs/core_catalog/bindings/math.lm2#L36933)
+- [`math.sqrtf`](../../docs/core_catalog/bindings/math.lm2#L36933)
 
   Вычислить квадратный корень из `x`.
 
@@ -3682,7 +3682,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_sqrtf`](../../docs/core_catalog/bindings/math.lm2#L36933):**
 
   ```lm2
-  math\sdl\sqrtf(input_x)
+  math.sdl\sqrtf(input_x)
   ```
 
   <details>
@@ -3714,12 +3714,12 @@ DistanceFromOrigin:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`math\airy`](../../docs/core_catalog/bindings/math.lm2#L671)
+- [`math.airy`](../../docs/core_catalog/bindings/math.lm2#L671)
 
   **Форма вызова [`lmx_cephes_airy`](../../docs/core_catalog/bindings/math.lm2#L671):**
 
   ```lm2
-  math\cephes\airy(input_x input_ai input_aip input_bi input_bip)
+  math.cephes\airy(input_x input_ai input_aip input_bi input_bip)
   ```
 
   **Реализация C:** [airy.c:838 (airy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fairy.c&lang=ru#line-838)
@@ -3732,12 +3732,12 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\beta`](../../docs/core_catalog/bindings/math.lm2#L78)
+- [`math.beta`](../../docs/core_catalog/bindings/math.lm2#L78)
 
   **Форма вызова [`lmx_cephes_beta`](../../docs/core_catalog/bindings/math.lm2#L78):**
 
   ```lm2
-  math\cephes\beta(input_a input_b)
+  math.cephes\beta(input_a input_b)
   ```
 
   <a id="worked-capi_3d4cb6851988156f"></a>
@@ -3750,7 +3750,7 @@ DistanceFromOrigin:
       return: double
       run:
           double: first := 1.0, second := 1.0
-          return: math\cephes\beta(first second)
+          return: math.cephes\beta(first second)
   ```
 
   Интеграл единицы от 0 до 1 равен 1.
@@ -3765,12 +3765,12 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\cbrt`](../../docs/core_catalog/bindings/math.lm2#L261)
+- [`math.cbrt`](../../docs/core_catalog/bindings/math.lm2#L261)
 
   **Форма вызова [`lmx_cephes_cbrt`](../../docs/core_catalog/bindings/math.lm2#L261):**
 
   ```lm2
-  math\cephes\cbrt(input_x)
+  math.cephes\cbrt(input_x)
   ```
 
   <a id="worked-capi_86d2aa733a3ead84"></a>
@@ -3783,7 +3783,7 @@ DistanceFromOrigin:
       return: double
       run:
           volume :double 125.0
-          return: math\cephes\cbrt(volume)
+          return: math.cephes\cbrt(volume)
   ```
 
   Длина ребра равна 5 см.
@@ -3798,12 +3798,12 @@ DistanceFromOrigin:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math\erf`](../../docs/core_catalog/bindings/math.lm2#L301)
+- [`math.erf`](../../docs/core_catalog/bindings/math.lm2#L301)
 
   **Пример LMX:**
 
   ```lm2
-  math\cephes\erf(0.0)
+  math.cephes\erf(0.0)
   ```
 
   Ожидаемый результат — `0.0`.
@@ -3811,7 +3811,7 @@ DistanceFromOrigin:
   **Форма вызова [`lmx_cephes_erf`](../../docs/core_catalog/bindings/math.lm2#L301):**
 
   ```lm2
-  math\cephes\erf(input_x)
+  math.cephes\erf(input_x)
   ```
 
   **Реализация C:** [ndtr.c:513 (erf)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fndtr.c&lang=ru#line-513)
@@ -3824,12 +3824,12 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\erfc`](../../docs/core_catalog/bindings/math.lm2#L31)
+- [`math.erfc`](../../docs/core_catalog/bindings/math.lm2#L31)
 
   **Форма вызова [`lmx_cephes_erfc`](../../docs/core_catalog/bindings/math.lm2#L31):**
 
   ```lm2
-  math\cephes\erfc(input_a)
+  math.cephes\erfc(input_a)
   ```
 
   **Реализация C:** [ndtr.c:435 (erfc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fndtr.c&lang=ru#line-435)
@@ -3842,12 +3842,12 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\cephes\exp`](../../docs/core_catalog/bindings/math.lm2#L306)
+- [`math.cephes\exp`](../../docs/core_catalog/bindings/math.lm2#L306)
 
   **Форма вызова [`lmx_cephes_exp`](../../docs/core_catalog/bindings/math.lm2#L306):**
 
   ```lm2
-  math\cephes\exp(input_x)
+  math.cephes\exp(input_x)
   ```
 
   **Реализация C:** [exp.c:154 (exp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fexp.c&lang=ru#line-154)
@@ -3860,12 +3860,12 @@ DistanceFromOrigin:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math\exp10`](../../docs/core_catalog/bindings/math.lm2#L311)
+- [`math.exp10`](../../docs/core_catalog/bindings/math.lm2#L311)
 
   **Форма вызова [`lmx_cephes_exp10`](../../docs/core_catalog/bindings/math.lm2#L311):**
 
   ```lm2
-  math\cephes\exp10(input_x)
+  math.cephes\exp10(input_x)
   ```
 
   <a id="worked-capi_97202826a3bde671"></a>
@@ -3878,7 +3878,7 @@ DistanceFromOrigin:
       return: double
       run:
           exponent :double 3.0
-          return: math\cephes\exp10(exponent)
+          return: math.cephes\exp10(exponent)
   ```
 
   Один километр содержит 1000 метров.
@@ -3893,12 +3893,12 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\exp2`](../../docs/core_catalog/bindings/math.lm2#L316)
+- [`math.exp2`](../../docs/core_catalog/bindings/math.lm2#L316)
 
   **Форма вызова [`lmx_cephes_exp2`](../../docs/core_catalog/bindings/math.lm2#L316):**
 
   ```lm2
-  math\cephes\exp2(input_x)
+  math.cephes\exp2(input_x)
   ```
 
   <a id="worked-capi_c88e9af4ff5e26f6"></a>
@@ -3911,7 +3911,7 @@ DistanceFromOrigin:
       return: double
       run:
           bits :double 8.0
-          return: math\cephes\exp2(bits)
+          return: math.cephes\exp2(bits)
   ```
 
   Восемь двоичных разрядов дают 256 кодов.
@@ -3926,12 +3926,12 @@ DistanceFromOrigin:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math\expm1`](../../docs/core_catalog/bindings/math.lm2#L321)
+- [`math.expm1`](../../docs/core_catalog/bindings/math.lm2#L321)
 
   **Форма вызова [`lmx_cephes_expm1`](../../docs/core_catalog/bindings/math.lm2#L321):**
 
   ```lm2
-  math\cephes\expm1(input_x)
+  math.cephes\expm1(input_x)
   ```
 
   **Реализация C:** [unity.c:89 (expm1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Funity.c&lang=ru#line-89)
@@ -3944,12 +3944,12 @@ DistanceFromOrigin:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math\expx2`](../../docs/core_catalog/bindings/math.lm2#L622)
+- [`math.expx2`](../../docs/core_catalog/bindings/math.lm2#L622)
 
   **Форма вызова [`lmx_cephes_expx2`](../../docs/core_catalog/bindings/math.lm2#L622):**
 
   ```lm2
-  math\cephes\expx2(input_x input_sign)
+  math.cephes\expx2(input_x input_sign)
   ```
 
   **Реализация C:** [expx2.c:61 (expx2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fexpx2.c&lang=ru#line-61)
@@ -3962,12 +3962,12 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\gamma`](../../docs/core_catalog/bindings/math.lm2#L336)
+- [`math.gamma`](../../docs/core_catalog/bindings/math.lm2#L336)
 
   **Форма вызова [`lmx_cephes_gamma`](../../docs/core_catalog/bindings/math.lm2#L336):**
 
   ```lm2
-  math\cephes\gamma(input_x)
+  math.cephes\gamma(input_x)
   ```
 
   <a id="worked-capi_6bf54a6c5d8fab87"></a>
@@ -3980,7 +3980,7 @@ DistanceFromOrigin:
       return: double
       run:
           argument :double 6.0
-          return: math\cephes\gamma(argument)
+          return: math.cephes\gamma(argument)
   ```
 
   Для пяти книг есть 120 перестановок.
@@ -4008,10 +4008,10 @@ DistanceFromOrigin:
       return: int
       run:
           double:
-              orders := math\gamma(6.0)
-              half := math\gamma(0.5)
+              orders := math.gamma(6.0)
+              half := math.gamma(0.5)
           Standard\assert(orders = 120.0)
-          Standard\assert(math\fabs(half - math\sqrt(3.14159265358979323846)) < 1e-12)
+          Standard\assert(math.fabs(half - math.sqrt(3.14159265358979323846)) < 1e-12)
           Standard\puts("permutations of five tasks = 120")
           return: 0
   ```
@@ -4020,12 +4020,12 @@ DistanceFromOrigin:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-gamma-factorial.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-gamma-factorial.lm3&lang=ru&ref=main#line-1)
 
-- [`math\hyp2f0`](../../docs/core_catalog/bindings/math.lm2#L587)
+- [`math.hyp2f0`](../../docs/core_catalog/bindings/math.lm2#L587)
 
   **Форма вызова [`lmx_cephes_hyp2f0`](../../docs/core_catalog/bindings/math.lm2#L587):**
 
   ```lm2
-  math\cephes\hyp2f0(input_a input_b input_x input_type input_err)
+  math.cephes\hyp2f0(input_a input_b input_x input_type input_err)
   ```
 
   **Реализация C:** [hyperg.c:288 (hyp2f0)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fhyperg.c&lang=ru#line-288)
@@ -4038,12 +4038,12 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\hyp2f1`](../../docs/core_catalog/bindings/math.lm2#L99)
+- [`math.hyp2f1`](../../docs/core_catalog/bindings/math.lm2#L99)
 
   **Форма вызова [`lmx_cephes_hyp2f1`](../../docs/core_catalog/bindings/math.lm2#L99):**
 
   ```lm2
-  math\cephes\hyp2f1(input_a input_b input_c input_x)
+  math.cephes\hyp2f1(input_a input_b input_c input_x)
   ```
 
   **Реализация C:** [hyp2f1.c:111 (hyp2f1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fhyp2f1.c&lang=ru#line-111)
@@ -4056,12 +4056,12 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\hyperg`](../../docs/core_catalog/bindings/math.lm2#L133)
+- [`math.hyperg`](../../docs/core_catalog/bindings/math.lm2#L133)
 
   **Форма вызова [`lmx_cephes_hyperg`](../../docs/core_catalog/bindings/math.lm2#L133):**
 
   ```lm2
-  math\cephes\hyperg(input_a input_b input_x)
+  math.cephes\hyperg(input_a input_b input_x)
   ```
 
   **Реализация C:** [hyperg.c:87 (hyperg)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fhyperg.c&lang=ru#line-87)
@@ -4074,12 +4074,12 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\i0`](../../docs/core_catalog/bindings/math.lm2#L341)
+- [`math.i0`](../../docs/core_catalog/bindings/math.lm2#L341)
 
   **Форма вызова [`lmx_cephes_i0`](../../docs/core_catalog/bindings/math.lm2#L341):**
 
   ```lm2
-  math\cephes\i0(input_x)
+  math.cephes\i0(input_x)
   ```
 
   **Реализация C:** [i0.c:362 (i0)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fi0.c&lang=ru#line-362)
@@ -4092,12 +4092,12 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\i0e`](../../docs/core_catalog/bindings/math.lm2#L346)
+- [`math.i0e`](../../docs/core_catalog/bindings/math.lm2#L346)
 
   **Форма вызова [`lmx_cephes_i0e`](../../docs/core_catalog/bindings/math.lm2#L346):**
 
   ```lm2
-  math\cephes\i0e(input_x)
+  math.cephes\i0e(input_x)
   ```
 
   **Реализация C:** [i0.c:382 (i0e)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fi0.c&lang=ru#line-382)
@@ -4110,12 +4110,12 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\i1`](../../docs/core_catalog/bindings/math.lm2#L351)
+- [`math.i1`](../../docs/core_catalog/bindings/math.lm2#L351)
 
   **Форма вызова [`lmx_cephes_i1`](../../docs/core_catalog/bindings/math.lm2#L351):**
 
   ```lm2
-  math\cephes\i1(input_x)
+  math.cephes\i1(input_x)
   ```
 
   **Реализация C:** [i1.c:362 (i1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fi1.c&lang=ru#line-362)
@@ -4128,12 +4128,12 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\i1e`](../../docs/core_catalog/bindings/math.lm2#L356)
+- [`math.i1e`](../../docs/core_catalog/bindings/math.lm2#L356)
 
   **Форма вызова [`lmx_cephes_i1e`](../../docs/core_catalog/bindings/math.lm2#L356):**
 
   ```lm2
-  math\cephes\i1e(input_x)
+  math.cephes\i1e(input_x)
   ```
 
   **Реализация C:** [i1.c:384 (i1e)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fi1.c&lang=ru#line-384)
@@ -4146,12 +4146,12 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\igam`](../../docs/core_catalog/bindings/math.lm2#L143)
+- [`math.igam`](../../docs/core_catalog/bindings/math.lm2#L143)
 
   **Форма вызова [`lmx_cephes_igam`](../../docs/core_catalog/bindings/math.lm2#L143):**
 
   ```lm2
-  math\cephes\igam(input_a input_x)
+  math.cephes\igam(input_a input_x)
   ```
 
   **Реализация C:** [igam.c:176 (igam)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Figam.c&lang=ru#line-176)
@@ -4164,12 +4164,12 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\igamc`](../../docs/core_catalog/bindings/math.lm2#L149)
+- [`math.igamc`](../../docs/core_catalog/bindings/math.lm2#L149)
 
   **Форма вызова [`lmx_cephes_igamc`](../../docs/core_catalog/bindings/math.lm2#L149):**
 
   ```lm2
-  math\cephes\igamc(input_a input_x)
+  math.cephes\igamc(input_a input_x)
   ```
 
   **Реализация C:** [igam.c:101 (igamc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Figam.c&lang=ru#line-101)
@@ -4182,12 +4182,12 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\igami`](../../docs/core_catalog/bindings/math.lm2#L46)
+- [`math.igami`](../../docs/core_catalog/bindings/math.lm2#L46)
 
   **Форма вызова [`lmx_cephes_igami`](../../docs/core_catalog/bindings/math.lm2#L46):**
 
   ```lm2
-  math\cephes\igami(input_a input_y0)
+  math.cephes\igami(input_a input_y0)
   ```
 
   **Реализация C:** [igami.c:66 (igami)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Figami.c&lang=ru#line-66)
@@ -4200,12 +4200,12 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\iv`](../../docs/core_catalog/bindings/math.lm2#L215)
+- [`math.iv`](../../docs/core_catalog/bindings/math.lm2#L215)
 
   **Форма вызова [`lmx_cephes_iv`](../../docs/core_catalog/bindings/math.lm2#L215):**
 
   ```lm2
-  math\cephes\iv(input_v input_x)
+  math.cephes\iv(input_v input_x)
   ```
 
   **Реализация C:** [iv.c:68 (iv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fiv.c&lang=ru#line-68)
@@ -4218,12 +4218,12 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\j0`](../../docs/core_catalog/bindings/math.lm2#L361)
+- [`math.j0`](../../docs/core_catalog/bindings/math.lm2#L361)
 
   **Форма вызова [`lmx_cephes_j0`](../../docs/core_catalog/bindings/math.lm2#L361):**
 
   ```lm2
-  math\cephes\j0(input_x)
+  math.cephes\j0(input_x)
   ```
 
   **Реализация C:** [j0.c:475 (j0)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fj0.c&lang=ru#line-475)
@@ -4249,10 +4249,10 @@ DistanceFromOrigin:
       return: int
       run:
           node :double 2.4048255576957728
-          Standard\assert(math\j0(0.0) = 1.0)
-          Standard\assert(math\fabs(math\j0(node)) < 1e-12)
-          Standard\assert(math\j0(2.0) > 0.0)
-          Standard\assert(math\j0(3.0) < 0.0)
+          Standard\assert(math.j0(0.0) = 1.0)
+          Standard\assert(math.fabs(math.j0(node)) < 1e-12)
+          Standard\assert(math.j0(2.0) > 0.0)
+          Standard\assert(math.j0(3.0) < 0.0)
           Standard\puts("first radial node = 2.4048255577")
           return: 0
   ```
@@ -4261,12 +4261,12 @@ DistanceFromOrigin:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-bessel-radial-node.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-bessel-radial-node.lm3&lang=ru&ref=main#line-1)
 
-- [`math\j1`](../../docs/core_catalog/bindings/math.lm2#L366)
+- [`math.j1`](../../docs/core_catalog/bindings/math.lm2#L366)
 
   **Форма вызова [`lmx_cephes_j1`](../../docs/core_catalog/bindings/math.lm2#L366):**
 
   ```lm2
-  math\cephes\j1(input_x)
+  math.cephes\j1(input_x)
   ```
 
   **Реализация C:** [j1.c:461 (j1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fj1.c&lang=ru#line-461)
@@ -4279,12 +4279,12 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\jn`](../../docs/core_catalog/bindings/math.lm2#L779)
+- [`math.jn`](../../docs/core_catalog/bindings/math.lm2#L779)
 
   **Форма вызова [`lmx_cephes_jn`](../../docs/core_catalog/bindings/math.lm2#L779):**
 
   ```lm2
-  math\cephes\jn(input_n input_x)
+  math.cephes\jn(input_n input_x)
   ```
 
   **Реализация C:** [jn.c:58 (jn)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fjn.c&lang=ru#line-58)
@@ -4297,12 +4297,12 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\jv`](../../docs/core_catalog/bindings/math.lm2#L196)
+- [`math.jv`](../../docs/core_catalog/bindings/math.lm2#L196)
 
   **Форма вызова [`lmx_cephes_jv`](../../docs/core_catalog/bindings/math.lm2#L196):**
 
   ```lm2
-  math\cephes\jv(input_n input_x)
+  math.cephes\jv(input_n input_x)
   ```
 
   **Реализация C:** [jv.c:92 (jv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fjv.c&lang=ru#line-92)
@@ -4315,12 +4315,12 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\k0`](../../docs/core_catalog/bindings/math.lm2#L371)
+- [`math.k0`](../../docs/core_catalog/bindings/math.lm2#L371)
 
   **Форма вызова [`lmx_cephes_k0`](../../docs/core_catalog/bindings/math.lm2#L371):**
 
   ```lm2
-  math\cephes\k0(input_x)
+  math.cephes\k0(input_x)
   ```
 
   **Реализация C:** [k0.c:288 (k0)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fk0.c&lang=ru#line-288)
@@ -4333,12 +4333,12 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\k0e`](../../docs/core_catalog/bindings/math.lm2#L376)
+- [`math.k0e`](../../docs/core_catalog/bindings/math.lm2#L376)
 
   **Форма вызова [`lmx_cephes_k0e`](../../docs/core_catalog/bindings/math.lm2#L376):**
 
   ```lm2
-  math\cephes\k0e(input_x)
+  math.cephes\k0e(input_x)
   ```
 
   **Реализация C:** [k0.c:313 (k0e)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fk0.c&lang=ru#line-313)
@@ -4351,12 +4351,12 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\k1`](../../docs/core_catalog/bindings/math.lm2#L381)
+- [`math.k1`](../../docs/core_catalog/bindings/math.lm2#L381)
 
   **Форма вызова [`lmx_cephes_k1`](../../docs/core_catalog/bindings/math.lm2#L381):**
 
   ```lm2
-  math\cephes\k1(input_x)
+  math.cephes\k1(input_x)
   ```
 
   **Реализация C:** [k1.c:291 (k1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fk1.c&lang=ru#line-291)
@@ -4369,12 +4369,12 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\k1e`](../../docs/core_catalog/bindings/math.lm2#L386)
+- [`math.k1e`](../../docs/core_catalog/bindings/math.lm2#L386)
 
   **Форма вызова [`lmx_cephes_k1e`](../../docs/core_catalog/bindings/math.lm2#L386):**
 
   ```lm2
-  math\cephes\k1e(input_x)
+  math.cephes\k1e(input_x)
   ```
 
   **Реализация C:** [k1.c:316 (k1e)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fk1.c&lang=ru#line-316)
@@ -4387,12 +4387,12 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\kn`](../../docs/core_catalog/bindings/math.lm2#L757)
+- [`math.kn`](../../docs/core_catalog/bindings/math.lm2#L757)
 
   **Форма вызова [`lmx_cephes_kn`](../../docs/core_catalog/bindings/math.lm2#L757):**
 
   ```lm2
-  math\cephes\kn(input_nn input_x)
+  math.cephes\kn(input_nn input_x)
   ```
 
   **Реализация C:** [kn.c:94 (kn)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fkn.c&lang=ru#line-94)
@@ -4405,12 +4405,12 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\lbeta`](../../docs/core_catalog/bindings/math.lm2#L84)
+- [`math.lbeta`](../../docs/core_catalog/bindings/math.lm2#L84)
 
   **Форма вызова [`lmx_cephes_lbeta`](../../docs/core_catalog/bindings/math.lm2#L84):**
 
   ```lm2
-  math\cephes\lbeta(input_a input_b)
+  math.cephes\lbeta(input_a input_b)
   ```
 
   **Реализация C:** [beta.c:140 (lbeta)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fmisc%2Fbeta.c&lang=ru#line-140)
@@ -4423,12 +4423,12 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\lgam`](../../docs/core_catalog/bindings/math.lm2#L391)
+- [`math.lgam`](../../docs/core_catalog/bindings/math.lm2#L391)
 
   **Форма вызова [`lmx_cephes_lgam`](../../docs/core_catalog/bindings/math.lm2#L391):**
 
   ```lm2
-  math\cephes\lgam(input_x)
+  math.cephes\lgam(input_x)
   ```
 
   **Реализация C:** [gamma.c:577 (lgam)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fgamma.c&lang=ru#line-577)
@@ -4441,12 +4441,12 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\cephes\log`](../../docs/core_catalog/bindings/math.lm2#L396)
+- [`math.cephes\log`](../../docs/core_catalog/bindings/math.lm2#L396)
 
   **Форма вызова [`lmx_cephes_log`](../../docs/core_catalog/bindings/math.lm2#L396):**
 
   ```lm2
-  math\cephes\log(input_x)
+  math.cephes\log(input_x)
   ```
 
   **Реализация C:** [log.c:209 (log)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Flog.c&lang=ru#line-209)
@@ -4459,12 +4459,12 @@ DistanceFromOrigin:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math\cephes\log10`](../../docs/core_catalog/bindings/math.lm2#L401)
+- [`math.cephes\log10`](../../docs/core_catalog/bindings/math.lm2#L401)
 
   **Форма вызова [`lmx_cephes_log10`](../../docs/core_catalog/bindings/math.lm2#L401):**
 
   ```lm2
-  math\cephes\log10(input_x)
+  math.cephes\log10(input_x)
   ```
 
   <a id="worked-capi_edf5bff2e4c2e8d0"></a>
@@ -4477,7 +4477,7 @@ DistanceFromOrigin:
       return: double
       run:
           ratio :double 10000.0
-          return: math\cephes\log10(ratio)
+          return: math.cephes\log10(ratio)
   ```
 
   Масштабы различаются на четыре порядка.
@@ -4492,12 +4492,12 @@ DistanceFromOrigin:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math\log1p`](../../docs/core_catalog/bindings/math.lm2#L406)
+- [`math.log1p`](../../docs/core_catalog/bindings/math.lm2#L406)
 
   **Форма вызова [`lmx_cephes_log1p`](../../docs/core_catalog/bindings/math.lm2#L406):**
 
   ```lm2
-  math\cephes\log1p(input_x)
+  math.cephes\log1p(input_x)
   ```
 
   **Реализация C:** [unity.c:56 (log1p)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Funity.c&lang=ru#line-56)
@@ -4524,10 +4524,10 @@ DistanceFromOrigin:
       run:
           double:
               relativeChange := 1e-12
-              logarithmicChange := math\log1p(relativeChange)
-              recovered := math\expm1(logarithmicChange)
+              logarithmicChange := math.log1p(relativeChange)
+              recovered := math.expm1(logarithmicChange)
           Standard\assert(logarithmicChange > 0.0)
-          Standard\assert(math\fabs(recovered - relativeChange) < 1e-27)
+          Standard\assert(math.fabs(recovered - relativeChange) < 1e-27)
           Standard\puts("relative change recovered = 1e-12")
           return: 0
   ```
@@ -4536,12 +4536,12 @@ DistanceFromOrigin:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-small-relative-change.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-small-relative-change.lm3&lang=ru&ref=main#line-1)
 
-- [`math\log2`](../../docs/core_catalog/bindings/math.lm2#L411)
+- [`math.log2`](../../docs/core_catalog/bindings/math.lm2#L411)
 
   **Форма вызова [`lmx_cephes_log2`](../../docs/core_catalog/bindings/math.lm2#L411):**
 
   ```lm2
-  math\cephes\log2(input_x)
+  math.cephes\log2(input_x)
   ```
 
   <a id="worked-capi_8e816e1b7f7cfe00"></a>
@@ -4554,7 +4554,7 @@ DistanceFromOrigin:
       return: double
       run:
           choices :double 32.0
-          return: math\cephes\log2(choices)
+          return: math.cephes\log2(choices)
   ```
 
   Достаточно пяти бит, поскольку 2⁵ = 32.
@@ -4569,12 +4569,12 @@ DistanceFromOrigin:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math\onef2`](../../docs/core_catalog/bindings/math.lm2#L556)
+- [`math.onef2`](../../docs/core_catalog/bindings/math.lm2#L556)
 
   **Форма вызова [`lmx_cephes_onef2`](../../docs/core_catalog/bindings/math.lm2#L556):**
 
   ```lm2
-  math\cephes\onef2(input_a input_b input_c input_x input_err)
+  math.cephes\onef2(input_a input_b input_c input_x input_err)
   ```
 
   **Реализация C:** [struve.c:60 (onef2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fstruve.c&lang=ru#line-60)
@@ -4587,12 +4587,12 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\cephes\pow`](../../docs/core_catalog/bindings/math.lm2#L510)
+- [`math.cephes\pow`](../../docs/core_catalog/bindings/math.lm2#L510)
 
   **Форма вызова [`lmx_cephes_pow`](../../docs/core_catalog/bindings/math.lm2#L510):**
 
   ```lm2
-  math\cephes\pow(input_x input_y)
+  math.cephes\pow(input_x input_y)
   ```
 
   **Реализация C:** [pow.c:366 (pow)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fpow.c&lang=ru#line-366)
@@ -4605,12 +4605,12 @@ DistanceFromOrigin:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math\powi`](../../docs/core_catalog/bindings/math.lm2#L599)
+- [`math.powi`](../../docs/core_catalog/bindings/math.lm2#L599)
 
   **Форма вызова [`lmx_cephes_powi`](../../docs/core_catalog/bindings/math.lm2#L599):**
 
   ```lm2
-  math\cephes\powi(input_x input_nn)
+  math.cephes\powi(input_x input_nn)
   ```
 
   <a id="worked-capi_3e15da4c096424a9"></a>
@@ -4624,7 +4624,7 @@ DistanceFromOrigin:
       run:
           side :double 8.0
           dimensions :int 3
-          return: math\cephes\powi(side dimensions)
+          return: math.cephes\powi(side dimensions)
   ```
 
   Всего в сетке 512 ячеек.
@@ -4639,12 +4639,12 @@ DistanceFromOrigin:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math\psi`](../../docs/core_catalog/bindings/math.lm2#L416)
+- [`math.psi`](../../docs/core_catalog/bindings/math.lm2#L416)
 
   **Форма вызова [`lmx_cephes_psi`](../../docs/core_catalog/bindings/math.lm2#L416):**
 
   ```lm2
-  math\cephes\psi(input_x)
+  math.cephes\psi(input_x)
   ```
 
   **Реализация C:** [psi.c:122 (psi)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fpsi.c&lang=ru#line-122)
@@ -4657,12 +4657,12 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\cephes\sqrt`](../../docs/core_catalog/bindings/math.lm2#L441)
+- [`math.cephes\sqrt`](../../docs/core_catalog/bindings/math.lm2#L441)
 
   **Форма вызова [`lmx_cephes_sqrt`](../../docs/core_catalog/bindings/math.lm2#L441):**
 
   ```lm2
-  math\cephes\sqrt(input_x)
+  math.cephes\sqrt(input_x)
   ```
 
   <a id="worked-capi_ea061486af6a4996"></a>
@@ -4675,7 +4675,7 @@ DistanceFromOrigin:
       return: double
       run:
           area :double 144.0
-          return: math\cephes\sqrt(area)
+          return: math.cephes\sqrt(area)
   ```
 
   Сторона участка равна 12 м.
@@ -4690,12 +4690,12 @@ DistanceFromOrigin:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math\threef0`](../../docs/core_catalog/bindings/math.lm2#L568)
+- [`math.threef0`](../../docs/core_catalog/bindings/math.lm2#L568)
 
   **Форма вызова [`lmx_cephes_threef0`](../../docs/core_catalog/bindings/math.lm2#L568):**
 
   ```lm2
-  math\cephes\threef0(input_a input_b input_c input_x input_err)
+  math.cephes\threef0(input_a input_b input_c input_x input_err)
   ```
 
   **Реализация C:** [struve.c:129 (threef0)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fstruve.c&lang=ru#line-129)
@@ -4708,12 +4708,12 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\y0`](../../docs/core_catalog/bindings/math.lm2#L461)
+- [`math.y0`](../../docs/core_catalog/bindings/math.lm2#L461)
 
   **Форма вызова [`lmx_cephes_y0`](../../docs/core_catalog/bindings/math.lm2#L461):**
 
   ```lm2
-  math\cephes\y0(input_x)
+  math.cephes\y0(input_x)
   ```
 
   **Реализация C:** [j0.c:518 (y0)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fj0.c&lang=ru#line-518)
@@ -4726,12 +4726,12 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\y1`](../../docs/core_catalog/bindings/math.lm2#L466)
+- [`math.y1`](../../docs/core_catalog/bindings/math.lm2#L466)
 
   **Форма вызова [`lmx_cephes_y1`](../../docs/core_catalog/bindings/math.lm2#L466):**
 
   ```lm2
-  math\cephes\y1(input_x)
+  math.cephes\y1(input_x)
   ```
 
   **Реализация C:** [j1.c:490 (y1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fj1.c&lang=ru#line-490)
@@ -4744,12 +4744,12 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\yn`](../../docs/core_catalog/bindings/math.lm2#L785)
+- [`math.yn`](../../docs/core_catalog/bindings/math.lm2#L785)
 
   **Форма вызова [`lmx_cephes_yn`](../../docs/core_catalog/bindings/math.lm2#L785):**
 
   ```lm2
-  math\cephes\yn(input_n input_x)
+  math.cephes\yn(input_n input_x)
   ```
 
   **Реализация C:** [yn.c:65 (yn)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fyn.c&lang=ru#line-65)
@@ -4762,12 +4762,12 @@ DistanceFromOrigin:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\yv`](../../docs/core_catalog/bindings/math.lm2#L227)
+- [`math.yv`](../../docs/core_catalog/bindings/math.lm2#L227)
 
   **Форма вызова [`lmx_cephes_yv`](../../docs/core_catalog/bindings/math.lm2#L227):**
 
   ```lm2
-  math\cephes\yv(input_v input_x)
+  math.cephes\yv(input_v input_x)
   ```
 
   **Реализация C:** [struve.c:280 (yv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fstruve.c&lang=ru#line-280)
@@ -4789,7 +4789,7 @@ DistanceFromOrigin:
 SquarePerimeter:
     return: double
     run:
-        double: area := 81.0, side := math\sdl\sqrt(area)
+        double: area := 81.0, side := math.sdl\sqrt(area)
         return: side * 4.0
 ```
 
@@ -4810,7 +4810,7 @@ SquarePerimeter:
 NormalMidpoint:
     return: double
     run:
-        double: offset := 0.0, errorFunction := math\cephes\erf(offset)
+        double: offset := 0.0, errorFunction := math.cephes\erf(offset)
         return: (errorFunction + 1.0) / 2.0
 ```
 
@@ -4839,12 +4839,12 @@ NormalMidpoint:
 | `z`, `a`, `b` | Комплексные числа с действительной и мнимой частями. В `cmov(a, b)` копирование идёт из `a` в `b`; `cneg(a)` меняет `a` на месте. |
 | `w`, `c` | Место для комплексного результата. Для `csub`/`cdiv` порядок в Cephes — `b−a` и `b/a`. |
 
-- [`math\cabs`](../../docs/core_catalog/bindings/math.lm2#L960)
+- [`math.cabs`](../../docs/core_catalog/bindings/math.lm2#L960)
 
   **Форма вызова [`lmx_cephes_cabs`](../../docs/core_catalog/bindings/math.lm2#L960):**
 
   ```lm2
-  math\cephes\cabs(input_z)
+  math.cephes\cabs(input_z)
   ```
 
   <a id="worked-capi_c97bb84f7b8a882e"></a>
@@ -4853,7 +4853,7 @@ NormalMidpoint:
   Измерим отклонение результата `cabs` от опорного значения `reference`.
 
   ```lm2
-  double: observed := math\cephes\cabs(z), difference := observed - reference
+  double: observed := math.cephes\cabs(z), difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -4868,12 +4868,12 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\cacos`](../../docs/core_catalog/bindings/math.lm2#L969)
+- [`math.cacos`](../../docs/core_catalog/bindings/math.lm2#L969)
 
   **Форма вызова [`lmx_cephes_cacos`](../../docs/core_catalog/bindings/math.lm2#L969):**
 
   ```lm2
-  math\cephes\cacos(input_z input_w)
+  math.cephes\cacos(input_z input_w)
   ```
 
   **Реализация C:** [clog.c:642 (cacos)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-642)
@@ -4886,12 +4886,12 @@ NormalMidpoint:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math\cacosh`](../../docs/core_catalog/bindings/math.lm2#L975)
+- [`math.cacosh`](../../docs/core_catalog/bindings/math.lm2#L975)
 
   **Форма вызова [`lmx_cephes_cacosh`](../../docs/core_catalog/bindings/math.lm2#L975):**
 
   ```lm2
-  math\cephes\cacosh(input_z input_w)
+  math.cephes\cacosh(input_z input_w)
   ```
 
   **Реализация C:** [clog.c:887 (cacosh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-887)
@@ -4904,12 +4904,12 @@ NormalMidpoint:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math\cadd`](../../docs/core_catalog/bindings/math.lm2#L920)
+- [`math.cadd`](../../docs/core_catalog/bindings/math.lm2#L920)
 
   **Форма вызова [`lmx_cephes_cadd`](../../docs/core_catalog/bindings/math.lm2#L920):**
 
   ```lm2
-  math\cephes\cadd(input_a input_b input_c)
+  math.cephes\cadd(input_a input_b input_c)
   ```
 
   **Реализация C:** [cmplx.c:109 (cadd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=ru#line-109)
@@ -4922,12 +4922,12 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\casin`](../../docs/core_catalog/bindings/math.lm2#L981)
+- [`math.casin`](../../docs/core_catalog/bindings/math.lm2#L981)
 
   **Форма вызова [`lmx_cephes_casin`](../../docs/core_catalog/bindings/math.lm2#L981):**
 
   ```lm2
-  math\cephes\casin(input_z input_w)
+  math.cephes\casin(input_z input_w)
   ```
 
   **Реализация C:** [clog.c:524 (casin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-524)
@@ -4940,12 +4940,12 @@ NormalMidpoint:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math\casinh`](../../docs/core_catalog/bindings/math.lm2#L987)
+- [`math.casinh`](../../docs/core_catalog/bindings/math.lm2#L987)
 
   **Форма вызова [`lmx_cephes_casinh`](../../docs/core_catalog/bindings/math.lm2#L987):**
 
   ```lm2
-  math\cephes\casinh(input_z input_w)
+  math.cephes\casinh(input_z input_w)
   ```
 
   **Реализация C:** [clog.c:805 (casinh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-805)
@@ -4958,12 +4958,12 @@ NormalMidpoint:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math\catan`](../../docs/core_catalog/bindings/math.lm2#L993)
+- [`math.catan`](../../docs/core_catalog/bindings/math.lm2#L993)
 
   **Форма вызова [`lmx_cephes_catan`](../../docs/core_catalog/bindings/math.lm2#L993):**
 
   ```lm2
-  math\cephes\catan(input_z input_w)
+  math.cephes\catan(input_z input_w)
   ```
 
   **Реализация C:** [clog.c:697 (catan)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-697)
@@ -4976,12 +4976,12 @@ NormalMidpoint:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math\catanh`](../../docs/core_catalog/bindings/math.lm2#L999)
+- [`math.catanh`](../../docs/core_catalog/bindings/math.lm2#L999)
 
   **Форма вызова [`lmx_cephes_catanh`](../../docs/core_catalog/bindings/math.lm2#L999):**
 
   ```lm2
-  math\cephes\catanh(input_z input_w)
+  math.cephes\catanh(input_z input_w)
   ```
 
   **Реализация C:** [clog.c:971 (catanh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-971)
@@ -4994,12 +4994,12 @@ NormalMidpoint:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math\ccos`](../../docs/core_catalog/bindings/math.lm2#L1005)
+- [`math.ccos`](../../docs/core_catalog/bindings/math.lm2#L1005)
 
   **Форма вызова [`lmx_cephes_ccos`](../../docs/core_catalog/bindings/math.lm2#L1005):**
 
   ```lm2
-  math\cephes\ccos(input_z input_w)
+  math.cephes\ccos(input_z input_w)
   ```
 
   **Реализация C:** [clog.c:255 (ccos)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-255)
@@ -5012,12 +5012,12 @@ NormalMidpoint:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math\ccosh`](../../docs/core_catalog/bindings/math.lm2#L1011)
+- [`math.ccosh`](../../docs/core_catalog/bindings/math.lm2#L1011)
 
   **Форма вызова [`lmx_cephes_ccosh`](../../docs/core_catalog/bindings/math.lm2#L1011):**
 
   ```lm2
-  math\cephes\ccosh(input_z input_w)
+  math.cephes\ccosh(input_z input_w)
   ```
 
   **Реализация C:** [clog.c:847 (ccosh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-847)
@@ -5030,12 +5030,12 @@ NormalMidpoint:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math\ccot`](../../docs/core_catalog/bindings/math.lm2#L1017)
+- [`math.ccot`](../../docs/core_catalog/bindings/math.lm2#L1017)
 
   **Форма вызова [`lmx_cephes_ccot`](../../docs/core_catalog/bindings/math.lm2#L1017):**
 
   ```lm2
-  math\cephes\ccot(input_z input_w)
+  math.cephes\ccot(input_z input_w)
   ```
 
   **Реализация C:** [clog.c:365 (ccot)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-365)
@@ -5048,12 +5048,12 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\cdiv`](../../docs/core_catalog/bindings/math.lm2#L927)
+- [`math.cdiv`](../../docs/core_catalog/bindings/math.lm2#L927)
 
   **Форма вызова [`lmx_cephes_cdiv`](../../docs/core_catalog/bindings/math.lm2#L927):**
 
   ```lm2
-  math\cephes\cdiv(input_a input_b input_c)
+  math.cephes\cdiv(input_a input_b input_c)
   ```
 
   **Реализация C:** [cmplx.c:147 (cdiv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=ru#line-147)
@@ -5066,12 +5066,12 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\cexp`](../../docs/core_catalog/bindings/math.lm2#L1023)
+- [`math.cexp`](../../docs/core_catalog/bindings/math.lm2#L1023)
 
   **Форма вызова [`lmx_cephes_cexp`](../../docs/core_catalog/bindings/math.lm2#L1023):**
 
   ```lm2
-  math\cephes\cexp(input_z input_w)
+  math.cephes\cexp(input_z input_w)
   ```
 
   **Реализация C:** [clog.c:142 (cexp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-142)
@@ -5084,12 +5084,12 @@ NormalMidpoint:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math\clog`](../../docs/core_catalog/bindings/math.lm2#L1029)
+- [`math.clog`](../../docs/core_catalog/bindings/math.lm2#L1029)
 
   **Форма вызова [`lmx_cephes_clog`](../../docs/core_catalog/bindings/math.lm2#L1029):**
 
   ```lm2
-  math\cephes\clog(input_z input_w)
+  math.cephes\clog(input_z input_w)
   ```
 
   **Реализация C:** [clog.c:86 (clog)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-86)
@@ -5102,12 +5102,12 @@ NormalMidpoint:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math\cmov`](../../docs/core_catalog/bindings/math.lm2#L891)
+- [`math.cmov`](../../docs/core_catalog/bindings/math.lm2#L891)
 
   **Форма вызова [`lmx_cephes_cmov`](../../docs/core_catalog/bindings/math.lm2#L891):**
 
   ```lm2
-  math\cephes\cmov(input_a input_b)
+  math.cephes\cmov(input_a input_b)
   ```
 
   **Реализация C:** [cmplx.c:177 (cmov)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=ru#line-177)
@@ -5120,12 +5120,12 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\cmul`](../../docs/core_catalog/bindings/math.lm2#L934)
+- [`math.cmul`](../../docs/core_catalog/bindings/math.lm2#L934)
 
   **Форма вызова [`lmx_cephes_cmul`](../../docs/core_catalog/bindings/math.lm2#L934):**
 
   ```lm2
-  math\cephes\cmul(input_a input_b input_c)
+  math.cephes\cmul(input_a input_b input_c)
   ```
 
   **Реализация C:** [cmplx.c:132 (cmul)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=ru#line-132)
@@ -5138,12 +5138,12 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\cneg`](../../docs/core_catalog/bindings/math.lm2#L910)
+- [`math.cneg`](../../docs/core_catalog/bindings/math.lm2#L910)
 
   **Форма вызова [`lmx_cephes_cneg`](../../docs/core_catalog/bindings/math.lm2#L910):**
 
   ```lm2
-  math\cephes\cneg(input_a)
+  math.cephes\cneg(input_a)
   ```
 
   **Реализация C:** [cmplx.c:192 (cneg)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=ru#line-192)
@@ -5156,12 +5156,12 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\cpow`](../../docs/core_catalog/bindings/math.lm2#L951)
+- [`math.cpow`](../../docs/core_catalog/bindings/math.lm2#L951)
 
   **Форма вызова [`lmx_cephes_cpow`](../../docs/core_catalog/bindings/math.lm2#L951):**
 
   ```lm2
-  math\cephes\cpow(input_a input_z input_w)
+  math.cephes\cpow(input_a input_z input_w)
   ```
 
   **Реализация C:** [clog.c:1018 (cpow)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-1018)
@@ -5174,12 +5174,12 @@ NormalMidpoint:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math\csin`](../../docs/core_catalog/bindings/math.lm2#L1035)
+- [`math.csin`](../../docs/core_catalog/bindings/math.lm2#L1035)
 
   **Форма вызова [`lmx_cephes_csin`](../../docs/core_catalog/bindings/math.lm2#L1035):**
 
   ```lm2
-  math\cephes\csin(input_z input_w)
+  math.cephes\csin(input_z input_w)
   ```
 
   **Реализация C:** [clog.c:187 (csin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-187)
@@ -5192,12 +5192,12 @@ NormalMidpoint:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math\csinh`](../../docs/core_catalog/bindings/math.lm2#L1041)
+- [`math.csinh`](../../docs/core_catalog/bindings/math.lm2#L1041)
 
   **Форма вызова [`lmx_cephes_csinh`](../../docs/core_catalog/bindings/math.lm2#L1041):**
 
   ```lm2
-  math\cephes\csinh(input_z input_w)
+  math.cephes\csinh(input_z input_w)
   ```
 
   **Реализация C:** [clog.c:765 (csinh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-765)
@@ -5210,12 +5210,12 @@ NormalMidpoint:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math\csqrt`](../../docs/core_catalog/bindings/math.lm2#L1047)
+- [`math.csqrt`](../../docs/core_catalog/bindings/math.lm2#L1047)
 
   **Форма вызова [`lmx_cephes_csqrt`](../../docs/core_catalog/bindings/math.lm2#L1047):**
 
   ```lm2
-  math\cephes\csqrt(input_z input_w)
+  math.cephes\csqrt(input_z input_w)
   ```
 
   **Реализация C:** [cmplx.c:390 (csqrt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=ru#line-390)
@@ -5228,12 +5228,12 @@ NormalMidpoint:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math\csub`](../../docs/core_catalog/bindings/math.lm2#L941)
+- [`math.csub`](../../docs/core_catalog/bindings/math.lm2#L941)
 
   **Форма вызова [`lmx_cephes_csub`](../../docs/core_catalog/bindings/math.lm2#L941):**
 
   ```lm2
-  math\cephes\csub(input_a input_b input_c)
+  math.cephes\csub(input_a input_b input_c)
   ```
 
   **Реализация C:** [cmplx.c:121 (csub)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=ru#line-121)
@@ -5246,12 +5246,12 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\ctan`](../../docs/core_catalog/bindings/math.lm2#L1053)
+- [`math.ctan`](../../docs/core_catalog/bindings/math.lm2#L1053)
 
   **Форма вызова [`lmx_cephes_ctan`](../../docs/core_catalog/bindings/math.lm2#L1053):**
 
   ```lm2
-  math\cephes\ctan(input_z input_w)
+  math.cephes\ctan(input_z input_w)
   ```
 
   **Реализация C:** [clog.c:304 (ctan)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-304)
@@ -5264,12 +5264,12 @@ NormalMidpoint:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math\ctanh`](../../docs/core_catalog/bindings/math.lm2#L1059)
+- [`math.ctanh`](../../docs/core_catalog/bindings/math.lm2#L1059)
 
   **Форма вызова [`lmx_cephes_ctanh`](../../docs/core_catalog/bindings/math.lm2#L1059):**
 
   ```lm2
-  math\cephes\ctanh(input_z input_w)
+  math.cephes\ctanh(input_z input_w)
   ```
 
   **Реализация C:** [clog.c:929 (ctanh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-929)
@@ -5293,12 +5293,12 @@ NormalMidpoint:
 | `coef`, `N` | Коэффициенты Horner по убыванию степени и степень N: `polevl` читает N+1 коэффициент; `p1evl` подразумевает старший коэффициент 1. |
 | `array`, `n` | Коэффициенты ряда Chebyshev и их число. |
 
-- [`math\chbevl`](../../docs/core_catalog/bindings/math.lm2#L636)
+- [`math.chbevl`](../../docs/core_catalog/bindings/math.lm2#L636)
 
   **Форма вызова [`lmx_cephes_chbevl`](../../docs/core_catalog/bindings/math.lm2#L636):**
 
   ```lm2
-  math\cephes\chbevl(input_x input_array input_n)
+  math.cephes\chbevl(input_x input_array input_n)
   ```
 
   **Реализация C:** [chbevl.c:60 (chbevl)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fchbevl.c&lang=ru#line-60)
@@ -5311,12 +5311,12 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\p1evl`](../../docs/core_catalog/bindings/math.lm2#L649)
+- [`math.p1evl`](../../docs/core_catalog/bindings/math.lm2#L649)
 
   **Форма вызова [`lmx_cephes_p1evl`](../../docs/core_catalog/bindings/math.lm2#L649):**
 
   ```lm2
-  math\cephes\p1evl(input_x input_coef input_N)
+  math.cephes\p1evl(input_x input_coef input_N)
   ```
 
   <a id="worked-capi_a055bd6490b30c33"></a>
@@ -5327,7 +5327,7 @@ NormalMidpoint:
   ```lm2
   x :double 4.0
   degree :int 2
-  value :double math\cephes\p1evl(x coefficients degree)
+  value :double math.cephes\p1evl(x coefficients degree)
   ```
 
   Получим 16 + 8 + 3 = 27.
@@ -5342,12 +5342,12 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\polevl`](../../docs/core_catalog/bindings/math.lm2#L656)
+- [`math.polevl`](../../docs/core_catalog/bindings/math.lm2#L656)
 
   **Форма вызова [`lmx_cephes_polevl`](../../docs/core_catalog/bindings/math.lm2#L656):**
 
   ```lm2
-  math\cephes\polevl(input_x input_coef input_N)
+  math.cephes\polevl(input_x input_coef input_N)
   ```
 
   **Реализация C:** [polevl.c:53 (polevl)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fpolevl.c&lang=ru#line-53)
@@ -5373,7 +5373,7 @@ NormalMidpoint:
       return: int
       run:
           coefficients :[3]double [2.0, -3.0, 5.0]
-          measurement :double math\polevl(3.0 @coefficients[0] 2)
+          measurement :double math.polevl(3.0 @coefficients[0] 2)
           Standard\assert(measurement = 14.0)
           Standard\puts("calibrated = 14")
           return: 0
@@ -5392,12 +5392,12 @@ NormalMidpoint:
 | `x`, `y`, `y0` | Точка вычисления функции распределения либо вероятность для обратной функции. |
 | `a`, `b`, `ia`, `ib`, `df`, `m` | Параметры формы, степени свободы или среднее соответствующего распределения. |
 
-- [`math\bdtr`](../../docs/core_catalog/bindings/math.lm2#L829)
+- [`math.bdtr`](../../docs/core_catalog/bindings/math.lm2#L829)
 
   **Форма вызова [`lmx_cephes_bdtr`](../../docs/core_catalog/bindings/math.lm2#L829):**
 
   ```lm2
-  math\cephes\bdtr(input_k input_n input_p)
+  math.cephes\bdtr(input_k input_n input_p)
   ```
 
   **Реализация C:** [bdtr.c:198 (bdtr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fbdtr.c&lang=ru#line-198)
@@ -5423,10 +5423,10 @@ NormalMidpoint:
       return: int
       run:
           double:
-              accepted := math\bdtr(1 10 0.1)
-              rejected := math\bdtrc(1 10 0.1)
-          Standard\assert(math\fabs(accepted - 0.7360989291) < 1e-12)
-          Standard\assert(math\fabs(accepted + rejected - 1.0) < 1e-12)
+              accepted := math.bdtr(1 10 0.1)
+              rejected := math.bdtrc(1 10 0.1)
+          Standard\assert(math.fabs(accepted - 0.7360989291) < 1e-12)
+          Standard\assert(math.fabs(accepted + rejected - 1.0) < 1e-12)
           Standard\puts("accept = 0.7360989291; reject = 0.2639010709")
           return: 0
   ```
@@ -5435,12 +5435,12 @@ NormalMidpoint:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-binomial-inspection.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-binomial-inspection.lm3&lang=ru&ref=main#line-1)
 
-- [`math\bdtrc`](../../docs/core_catalog/bindings/math.lm2#L836)
+- [`math.bdtrc`](../../docs/core_catalog/bindings/math.lm2#L836)
 
   **Форма вызова [`lmx_cephes_bdtrc`](../../docs/core_catalog/bindings/math.lm2#L836):**
 
   ```lm2
-  math\cephes\bdtrc(input_k input_n input_p)
+  math.cephes\bdtrc(input_k input_n input_p)
   ```
 
   **Реализация C:** [bdtr.c:160 (bdtrc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fbdtr.c&lang=ru#line-160)
@@ -5453,12 +5453,12 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\bdtri`](../../docs/core_catalog/bindings/math.lm2#L869)
+- [`math.bdtri`](../../docs/core_catalog/bindings/math.lm2#L869)
 
   **Форма вызова [`lmx_cephes_bdtri`](../../docs/core_catalog/bindings/math.lm2#L869):**
 
   ```lm2
-  math\cephes\bdtri(input_k input_n input_y)
+  math.cephes\bdtri(input_k input_n input_y)
   ```
 
   **Реализация C:** [bdtr.c:230 (bdtri)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fbdtr.c&lang=ru#line-230)
@@ -5471,12 +5471,12 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\btdtr`](../../docs/core_catalog/bindings/math.lm2#L110)
+- [`math.btdtr`](../../docs/core_catalog/bindings/math.lm2#L110)
 
   **Форма вызова [`lmx_cephes_btdtr`](../../docs/core_catalog/bindings/math.lm2#L110):**
 
   ```lm2
-  math\cephes\btdtr(input_a input_b input_x)
+  math.cephes\btdtr(input_a input_b input_x)
   ```
 
   **Реализация C:** [btdtr.c:59 (btdtr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fbtdtr.c&lang=ru#line-59)
@@ -5489,12 +5489,12 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\chdtr`](../../docs/core_catalog/bindings/math.lm2#L159)
+- [`math.chdtr`](../../docs/core_catalog/bindings/math.lm2#L159)
 
   **Форма вызова [`lmx_cephes_chdtr`](../../docs/core_catalog/bindings/math.lm2#L159):**
 
   ```lm2
-  math\cephes\chdtr(input_df input_x)
+  math.cephes\chdtr(input_df input_x)
   ```
 
   **Реализация C:** [chdtr.c:173 (chdtr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fchdtr.c&lang=ru#line-173)
@@ -5507,12 +5507,12 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\chdtrc`](../../docs/core_catalog/bindings/math.lm2#L165)
+- [`math.chdtrc`](../../docs/core_catalog/bindings/math.lm2#L165)
 
   **Форма вызова [`lmx_cephes_chdtrc`](../../docs/core_catalog/bindings/math.lm2#L165):**
 
   ```lm2
-  math\cephes\chdtrc(input_df input_x)
+  math.cephes\chdtrc(input_df input_x)
   ```
 
   **Реализация C:** [chdtr.c:159 (chdtrc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fchdtr.c&lang=ru#line-159)
@@ -5525,12 +5525,12 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\chdtri`](../../docs/core_catalog/bindings/math.lm2#L175)
+- [`math.chdtri`](../../docs/core_catalog/bindings/math.lm2#L175)
 
   **Форма вызова [`lmx_cephes_chdtri`](../../docs/core_catalog/bindings/math.lm2#L175):**
 
   ```lm2
-  math\cephes\chdtri(input_df input_y)
+  math.cephes\chdtri(input_df input_y)
   ```
 
   **Реализация C:** [chdtr.c:187 (chdtri)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fchdtr.c&lang=ru#line-187)
@@ -5543,12 +5543,12 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\drand`](../../docs/core_catalog/bindings/math.lm2#L901)
+- [`math.drand`](../../docs/core_catalog/bindings/math.lm2#L901)
 
   **Форма вызова [`lmx_cephes_drand`](../../docs/core_catalog/bindings/math.lm2#L901):**
 
   ```lm2
-  math\cephes\drand(input_a)
+  math.cephes\drand(input_a)
   ```
 
   **Реализация C:** [drand.c:106 (drand)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fdrand.c&lang=ru#line-106)
@@ -5561,12 +5561,12 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\fdtr`](../../docs/core_catalog/bindings/math.lm2#L798)
+- [`math.fdtr`](../../docs/core_catalog/bindings/math.lm2#L798)
 
   **Форма вызова [`lmx_cephes_fdtr`](../../docs/core_catalog/bindings/math.lm2#L798):**
 
   ```lm2
-  math\cephes\fdtr(input_ia input_ib input_x)
+  math.cephes\fdtr(input_ia input_ib input_x)
   ```
 
   **Реализация C:** [fdtr.c:190 (fdtr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Ffdtr.c&lang=ru#line-190)
@@ -5579,12 +5579,12 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\fdtrc`](../../docs/core_catalog/bindings/math.lm2#L805)
+- [`math.fdtrc`](../../docs/core_catalog/bindings/math.lm2#L805)
 
   **Форма вызова [`lmx_cephes_fdtrc`](../../docs/core_catalog/bindings/math.lm2#L805):**
 
   ```lm2
-  math\cephes\fdtrc(input_ia input_ib input_x)
+  math.cephes\fdtrc(input_ia input_ib input_x)
   ```
 
   **Реализация C:** [fdtr.c:171 (fdtrc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Ffdtr.c&lang=ru#line-171)
@@ -5597,12 +5597,12 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\fdtri`](../../docs/core_catalog/bindings/math.lm2#L817)
+- [`math.fdtri`](../../docs/core_catalog/bindings/math.lm2#L817)
 
   **Форма вызова [`lmx_cephes_fdtri`](../../docs/core_catalog/bindings/math.lm2#L817):**
 
   ```lm2
-  math\cephes\fdtri(input_ia input_ib input_y)
+  math.cephes\fdtri(input_ia input_ib input_y)
   ```
 
   **Реализация C:** [fdtr.c:209 (fdtri)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Ffdtr.c&lang=ru#line-209)
@@ -5615,12 +5615,12 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\gdtr`](../../docs/core_catalog/bindings/math.lm2#L117)
+- [`math.gdtr`](../../docs/core_catalog/bindings/math.lm2#L117)
 
   **Форма вызова [`lmx_cephes_gdtr`](../../docs/core_catalog/bindings/math.lm2#L117):**
 
   ```lm2
-  math\cephes\gdtr(input_a input_b input_x)
+  math.cephes\gdtr(input_a input_b input_x)
   ```
 
   **Реализация C:** [gdtr.c:106 (gdtr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fgdtr.c&lang=ru#line-106)
@@ -5633,12 +5633,12 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\gdtrc`](../../docs/core_catalog/bindings/math.lm2#L124)
+- [`math.gdtrc`](../../docs/core_catalog/bindings/math.lm2#L124)
 
   **Форма вызова [`lmx_cephes_gdtrc`](../../docs/core_catalog/bindings/math.lm2#L124):**
 
   ```lm2
-  math\cephes\gdtrc(input_a input_b input_x)
+  math.cephes\gdtrc(input_a input_b input_x)
   ```
 
   **Реализация C:** [gdtr.c:120 (gdtrc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fgdtr.c&lang=ru#line-120)
@@ -5651,12 +5651,12 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\kolmogi`](../../docs/core_catalog/bindings/math.lm2#L205)
+- [`math.kolmogi`](../../docs/core_catalog/bindings/math.lm2#L205)
 
   **Форма вызова [`lmx_cephes_kolmogi`](../../docs/core_catalog/bindings/math.lm2#L205):**
 
   ```lm2
-  math\cephes\kolmogi(input_p)
+  math.cephes\kolmogi(input_p)
   ```
 
   **Реализация C:** [kolmogorov.c:160 (kolmogi)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fkolmogorov.c&lang=ru#line-160)
@@ -5669,12 +5669,12 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\kolmogorov`](../../docs/core_catalog/bindings/math.lm2#L519)
+- [`math.kolmogorov`](../../docs/core_catalog/bindings/math.lm2#L519)
 
   **Форма вызова [`lmx_cephes_kolmogorov`](../../docs/core_catalog/bindings/math.lm2#L519):**
 
   ```lm2
-  math\cephes\kolmogorov(input_y)
+  math.cephes\kolmogorov(input_y)
   ```
 
   **Реализация C:** [kolmogorov.c:93 (kolmogorov)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fkolmogorov.c&lang=ru#line-93)
@@ -5687,12 +5687,12 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\nbdtr`](../../docs/core_catalog/bindings/math.lm2#L843)
+- [`math.nbdtr`](../../docs/core_catalog/bindings/math.lm2#L843)
 
   **Форма вызова [`lmx_cephes_nbdtr`](../../docs/core_catalog/bindings/math.lm2#L843):**
 
   ```lm2
-  math\cephes\nbdtr(input_k input_n input_p)
+  math.cephes\nbdtr(input_k input_n input_p)
   ```
 
   **Реализация C:** [nbdtr.c:147 (nbdtr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fnbdtr.c&lang=ru#line-147)
@@ -5705,12 +5705,12 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\nbdtrc`](../../docs/core_catalog/bindings/math.lm2#L850)
+- [`math.nbdtrc`](../../docs/core_catalog/bindings/math.lm2#L850)
 
   **Форма вызова [`lmx_cephes_nbdtrc`](../../docs/core_catalog/bindings/math.lm2#L850):**
 
   ```lm2
-  math\cephes\nbdtrc(input_k input_n input_p)
+  math.cephes\nbdtrc(input_k input_n input_p)
   ```
 
   **Реализация C:** [nbdtr.c:125 (nbdtrc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fnbdtr.c&lang=ru#line-125)
@@ -5723,12 +5723,12 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\nbdtri`](../../docs/core_catalog/bindings/math.lm2#L857)
+- [`math.nbdtri`](../../docs/core_catalog/bindings/math.lm2#L857)
 
   **Форма вызова [`lmx_cephes_nbdtri`](../../docs/core_catalog/bindings/math.lm2#L857):**
 
   ```lm2
-  math\cephes\nbdtri(input_k input_n input_p)
+  math.cephes\nbdtri(input_k input_n input_p)
   ```
 
   **Реализация C:** [nbdtr.c:168 (nbdtri)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fnbdtr.c&lang=ru#line-168)
@@ -5741,12 +5741,12 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\ndtr`](../../docs/core_catalog/bindings/math.lm2#L36)
+- [`math.ndtr`](../../docs/core_catalog/bindings/math.lm2#L36)
 
   **Форма вызова [`lmx_cephes_ndtr`](../../docs/core_catalog/bindings/math.lm2#L36):**
 
   ```lm2
-  math\cephes\ndtr(input_a)
+  math.cephes\ndtr(input_a)
   ```
 
   <a id="worked-capi_b6c2d7ef91645c69"></a>
@@ -5759,7 +5759,7 @@ NormalMidpoint:
       return: double
       run:
           deviations :double 0.0
-          return: math\cephes\ndtr(deviations)
+          return: math.cephes\ndtr(deviations)
   ```
 
   Из-за симметрии распределения вероятность равна 0,5.
@@ -5788,8 +5788,8 @@ NormalMidpoint:
       run:
           double:
               sigma := 0.5
-              probability := math\ndtr(1.0 / sigma) - math\ndtr(-1.0 / sigma)
-          Standard\assert(math\fabs(probability - 0.9544997361036416) < 1e-12)
+              probability := math.ndtr(1.0 / sigma) - math.ndtr(-1.0 / sigma)
+          Standard\assert(math.fabs(probability - 0.9544997361036416) < 1e-12)
           Standard\puts("within tolerance = 95.45%")
           return: 0
   ```
@@ -5798,12 +5798,12 @@ NormalMidpoint:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-normal-tolerance.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-normal-tolerance.lm3&lang=ru&ref=main#line-1)
 
-- [`math\ndtri`](../../docs/core_catalog/bindings/math.lm2#L528)
+- [`math.ndtri`](../../docs/core_catalog/bindings/math.lm2#L528)
 
   **Форма вызова [`lmx_cephes_ndtri`](../../docs/core_catalog/bindings/math.lm2#L528):**
 
   ```lm2
-  math\cephes\ndtri(input_y0)
+  math.cephes\ndtri(input_y0)
   ```
 
   <a id="worked-capi_f95e398fdfa64a9a"></a>
@@ -5816,7 +5816,7 @@ NormalMidpoint:
       return: double
       run:
           probability :double 0.5
-          return: math\cephes\ndtri(probability)
+          return: math.cephes\ndtri(probability)
   ```
 
   Половина значений лежит ниже нуля. Медиана равна 0.
@@ -5844,10 +5844,10 @@ NormalMidpoint:
       return: int
       run:
           double:
-              z := math\ndtri(0.95)
+              z := math.ndtri(0.95)
               cutoff := 100.0 + 15.0 * z
-          Standard\assert(math\fabs(cutoff - 124.67280440427209) < 1e-10)
-          Standard\assert(math\fabs(math\ndtr(z) - 0.95) < 1e-12)
+          Standard\assert(math.fabs(cutoff - 124.67280440427209) < 1e-10)
+          Standard\assert(math.fabs(math.ndtr(z) - 0.95) < 1e-12)
           Standard\puts("95th percentile = 124.673")
           return: 0
   ```
@@ -5856,12 +5856,12 @@ NormalMidpoint:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-normal-quantile.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-normal-quantile.lm3&lang=ru&ref=main#line-1)
 
-- [`math\pdtr`](../../docs/core_catalog/bindings/math.lm2#L696)
+- [`math.pdtr`](../../docs/core_catalog/bindings/math.lm2#L696)
 
   **Форма вызова [`lmx_cephes_pdtr`](../../docs/core_catalog/bindings/math.lm2#L696):**
 
   ```lm2
-  math\cephes\pdtr(input_k input_m)
+  math.cephes\pdtr(input_k input_m)
   ```
 
   **Реализация C:** [pdtr.c:154 (pdtr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fpdtr.c&lang=ru#line-154)
@@ -5874,12 +5874,12 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\pdtrc`](../../docs/core_catalog/bindings/math.lm2#L702)
+- [`math.pdtrc`](../../docs/core_catalog/bindings/math.lm2#L702)
 
   **Форма вызова [`lmx_cephes_pdtrc`](../../docs/core_catalog/bindings/math.lm2#L702):**
 
   ```lm2
-  math\cephes\pdtrc(input_k input_m)
+  math.cephes\pdtrc(input_k input_m)
   ```
 
   **Реализация C:** [pdtr.c:137 (pdtrc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fpdtr.c&lang=ru#line-137)
@@ -5905,10 +5905,10 @@ NormalMidpoint:
       return: int
       run:
           double:
-              overload := math\pdtrc(4 2.0)
-              withinCapacity := math\pdtr(4 2.0)
-          Standard\assert(math\fabs(overload - 0.05265301734371116) < 1e-12)
-          Standard\assert(math\fabs(overload + withinCapacity - 1.0) < 1e-12)
+              overload := math.pdtrc(4 2.0)
+              withinCapacity := math.pdtr(4 2.0)
+          Standard\assert(math.fabs(overload - 0.05265301734371116) < 1e-12)
+          Standard\assert(math.fabs(overload + withinCapacity - 1.0) < 1e-12)
           Standard\puts("overload probability = 0.0526530173")
           return: 0
   ```
@@ -5917,12 +5917,12 @@ NormalMidpoint:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-poisson-capacity.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-poisson-capacity.lm3&lang=ru&ref=main#line-1)
 
-- [`math\pdtri`](../../docs/core_catalog/bindings/math.lm2#L735)
+- [`math.pdtri`](../../docs/core_catalog/bindings/math.lm2#L735)
 
   **Форма вызова [`lmx_cephes_pdtri`](../../docs/core_catalog/bindings/math.lm2#L735):**
 
   ```lm2
-  math\cephes\pdtri(input_k input_y)
+  math.cephes\pdtri(input_k input_y)
   ```
 
   **Реализация C:** [pdtr.c:170 (pdtri)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fpdtr.c&lang=ru#line-170)
@@ -5935,12 +5935,12 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\smirnov`](../../docs/core_catalog/bindings/math.lm2#L746)
+- [`math.smirnov`](../../docs/core_catalog/bindings/math.lm2#L746)
 
   **Форма вызова [`lmx_cephes_smirnov`](../../docs/core_catalog/bindings/math.lm2#L746):**
 
   ```lm2
-  math\cephes\smirnov(input_n input_e)
+  math.cephes\smirnov(input_n input_e)
   ```
 
   **Реализация C:** [kolmogorov.c:41 (smirnov)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fkolmogorov.c&lang=ru#line-41)
@@ -5953,12 +5953,12 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\smirnovi`](../../docs/core_catalog/bindings/math.lm2#L768)
+- [`math.smirnovi`](../../docs/core_catalog/bindings/math.lm2#L768)
 
   **Форма вызова [`lmx_cephes_smirnovi`](../../docs/core_catalog/bindings/math.lm2#L768):**
 
   ```lm2
-  math\cephes\smirnovi(input_n input_p)
+  math.cephes\smirnovi(input_n input_p)
   ```
 
   **Реализация C:** [kolmogorov.c:118 (smirnovi)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fkolmogorov.c&lang=ru#line-118)
@@ -5971,12 +5971,12 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\stdtr`](../../docs/core_catalog/bindings/math.lm2#L724)
+- [`math.stdtr`](../../docs/core_catalog/bindings/math.lm2#L724)
 
   **Форма вызова [`lmx_cephes_stdtr`](../../docs/core_catalog/bindings/math.lm2#L724):**
 
   ```lm2
-  math\cephes\stdtr(input_k input_t)
+  math.cephes\stdtr(input_k input_t)
   ```
 
   **Реализация C:** [stdtr.c:100 (stdtr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fstdtr.c&lang=ru#line-100)
@@ -5989,12 +5989,12 @@ NormalMidpoint:
 
   [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
-- [`math\stdtri`](../../docs/core_catalog/bindings/math.lm2#L713)
+- [`math.stdtri`](../../docs/core_catalog/bindings/math.lm2#L713)
 
   **Форма вызова [`lmx_cephes_stdtri`](../../docs/core_catalog/bindings/math.lm2#L713):**
 
   ```lm2
-  math\cephes\stdtri(input_k input_p)
+  math.cephes\stdtri(input_k input_p)
   ```
 
   **Реализация C:** [stdtr.c:187 (stdtri)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fstdtr.c&lang=ru#line-187)
@@ -6017,12 +6017,12 @@ NormalMidpoint:
 | `lacunarity`, `gain`, `octaves`, `offset`, `seed` | Изменение частоты и амплитуды между октавами, число октав, смещение ridge и seed. |
 | `dx`, `dy`, `dz` | Места для производных шума по координатам. |
 
-- [`math\stb_perlin_fbm_noise3`](../../docs/core_catalog/bindings/math.lm2#L38895)
+- [`math.stb_perlin_fbm_noise3`](../../docs/core_catalog/bindings/math.lm2#L38895)
 
   **Форма вызова [`stb_perlin_fbm_noise3`](../../docs/core_catalog/bindings/math.lm2#L38895):**
 
   ```lm2
-  math\stb\stb_perlin_fbm_noise3(input_x input_y input_z input_lacunarity input_gain input_octaves)
+  math.stb\stb_perlin_fbm_noise3(input_x input_y input_z input_lacunarity input_gain input_octaves)
   ```
 
   **Реализация в заголовке:** [stb_perlin.h:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-445) · [LMX adapter: math.lm2:38884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38884)
@@ -6035,12 +6035,12 @@ NormalMidpoint:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`math\stb_perlin_noise3`](../../docs/core_catalog/bindings/math.lm2#L38921)
+- [`math.stb_perlin_noise3`](../../docs/core_catalog/bindings/math.lm2#L38921)
 
   **Форма вызова [`stb_perlin_noise3`](../../docs/core_catalog/bindings/math.lm2#L38921):**
 
   ```lm2
-  math\stb\stb_perlin_noise3(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap)
+  math.stb\stb_perlin_noise3(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap)
   ```
 
   **Реализация в заголовке:** [stb_perlin.h:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-410) · [LMX adapter: math.lm2:38910](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38910)
@@ -6053,12 +6053,12 @@ NormalMidpoint:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`math\stb_perlin_noise3_derivatives`](../../docs/core_catalog/bindings/math.lm2#L38959)
+- [`math.stb_perlin_noise3_derivatives`](../../docs/core_catalog/bindings/math.lm2#L38959)
 
   **Форма вызова [`stb_perlin_noise3_derivatives`](../../docs/core_catalog/bindings/math.lm2#L38959):**
 
   ```lm2
-  math\stb\stb_perlin_noise3_derivatives(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed input_dx input_dy input_dz)
+  math.stb\stb_perlin_noise3_derivatives(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed input_dx input_dy input_dz)
   ```
 
   **Реализация в заголовке:** [stb_perlin.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-367) · [LMX adapter: math.lm2:38943](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38943)
@@ -6071,12 +6071,12 @@ NormalMidpoint:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`math\stb_perlin_noise3_seed`](../../docs/core_catalog/bindings/math.lm2#L38938)
+- [`math.stb_perlin_noise3_seed`](../../docs/core_catalog/bindings/math.lm2#L38938)
 
   **Форма вызова [`stb_perlin_noise3_seed`](../../docs/core_catalog/bindings/math.lm2#L38938):**
 
   ```lm2
-  math\stb\stb_perlin_noise3_seed(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed)
+  math.stb\stb_perlin_noise3_seed(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed)
   ```
 
   **Реализация в заголовке:** [stb_perlin.h:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-415) · [LMX adapter: math.lm2:38926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38926)
@@ -6089,12 +6089,12 @@ NormalMidpoint:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`math\stb_perlin_noise3_wrap_nonpow2`](../../docs/core_catalog/bindings/math.lm2#L38977)
+- [`math.stb_perlin_noise3_wrap_nonpow2`](../../docs/core_catalog/bindings/math.lm2#L38977)
 
   **Форма вызова [`stb_perlin_noise3_wrap_nonpow2`](../../docs/core_catalog/bindings/math.lm2#L38977):**
 
   ```lm2
-  math\stb\stb_perlin_noise3_wrap_nonpow2(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed)
+  math.stb\stb_perlin_noise3_wrap_nonpow2(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed)
   ```
 
   **Реализация в заголовке:** [stb_perlin.h:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-420) · [LMX adapter: math.lm2:38964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38964)
@@ -6107,12 +6107,12 @@ NormalMidpoint:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`math\stb_perlin_ridge_noise3`](../../docs/core_catalog/bindings/math.lm2#L38879)
+- [`math.stb_perlin_ridge_noise3`](../../docs/core_catalog/bindings/math.lm2#L38879)
 
   **Форма вызова [`stb_perlin_ridge_noise3`](../../docs/core_catalog/bindings/math.lm2#L38879):**
 
   ```lm2
-  math\stb\stb_perlin_ridge_noise3(input_x input_y input_z input_lacunarity input_gain input_offset input_octaves)
+  math.stb\stb_perlin_ridge_noise3(input_x input_y input_z input_lacunarity input_gain input_offset input_octaves)
   ```
 
   **Реализация в заголовке:** [stb_perlin.h:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-425) · [LMX adapter: math.lm2:38867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38867)
@@ -6125,12 +6125,12 @@ NormalMidpoint:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`math\stb_perlin_turbulence_noise3`](../../docs/core_catalog/bindings/math.lm2#L38905)
+- [`math.stb_perlin_turbulence_noise3`](../../docs/core_catalog/bindings/math.lm2#L38905)
 
   **Форма вызова [`stb_perlin_turbulence_noise3`](../../docs/core_catalog/bindings/math.lm2#L38905):**
 
   ```lm2
-  math\stb\stb_perlin_turbulence_noise3(input_x input_y input_z input_lacunarity input_gain input_octaves)
+  math.stb\stb_perlin_turbulence_noise3(input_x input_y input_z input_lacunarity input_gain input_octaves)
   ```
 
   <a id="worked-capi_8740dbae905613df"></a>
@@ -6140,7 +6140,7 @@ NormalMidpoint:
 
   ```lm2
   float:
-      observed := math\stb\stb_perlin_turbulence_noise3(x y z lacunarity gain octaves)
+      observed := math.stb\stb_perlin_turbulence_noise3(x y z lacunarity gain octaves)
       difference := observed - reference
   ```
 
@@ -6161,12 +6161,12 @@ NormalMidpoint:
 
 **Аргументы:** `name`, `code` — Имя математической функции и код ошибки для обработчика диагностики Cephes.
 
-- [`math\mtherr`](../../docs/core_catalog/bindings/math.lm2#L881)
+- [`math.mtherr`](../../docs/core_catalog/bindings/math.lm2#L881)
 
   **Форма вызова [`lmx_cephes_mtherr`](../../docs/core_catalog/bindings/math.lm2#L881):**
 
   ```lm2
-  math\cephes\mtherr(input_name input_code)
+  math.cephes\mtherr(input_name input_code)
   ```
 
   <a id="worked-capi_2a187df77e099022"></a>
@@ -6175,7 +6175,7 @@ NormalMidpoint:
   Сверим ответ `mtherr` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := math\cephes\mtherr(name code), matches := observed = expected
+  int: observed := math.cephes\mtherr(name code), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

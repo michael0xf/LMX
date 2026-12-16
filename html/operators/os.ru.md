@@ -19,10 +19,10 @@
 
 ## Связанные группы
 
-- [Память](os-memory.ru.md) — `os\memory`.
-- [Пути файловой системы](os-path.ru.md) — `os\path`.
-- [Потоки и синхронизация](os-thread.ru.md) — `os\thread`.
-- [Время](os-time.ru.md) — `os\time`.
+- [Память](os-memory.ru.md) — `os.memory`.
+- [Пути файловой системы](os-path.ru.md) — `os.path`.
+- [Потоки и синхронизация](os-thread.ru.md) — `os.thread`.
+- [Время](os-time.ru.md) — `os.time`.
 
 ## Содержание
 
@@ -51,7 +51,7 @@
 | `callback`, `userdata`, `wait_complete` | Функция для главного потока и её данные; `wait_complete` задаёт ожидание завершения вызова. |
 | `name`, `style`, `hInst` | Имя класса окна Windows, флаги его стиля и дескриптор экземпляра приложения для RegisterApp. |
 
-- [`os\AppEvent`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_16433e8a99b7f38b)
+- [`os.AppEvent`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_16433e8a99b7f38b)
 
   Точка входа событий, реализованная в приложении, для приложений SDL_MAIN_USE_CALLBACKS.
 
@@ -95,7 +95,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`os\AppInit`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1777e9ffd18d1ac6)
+- [`os.AppInit`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1777e9ffd18d1ac6)
 
   Реализованная в приложении начальная точка входа для приложений SDL_MAIN_USE_CALLBACKS.
 
@@ -138,7 +138,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\AppIterate`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7f7223a500a4c7b4)
+- [`os.AppIterate`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7f7223a500a4c7b4)
 
   Реализованная в приложении точка входа итерации для приложений SDL_MAIN_USE_CALLBACKS.
 
@@ -184,7 +184,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\AppQuit`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ebd2fb37871bcc9c)
+- [`os.AppQuit`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ebd2fb37871bcc9c)
 
   Реализованная в приложении точка входа deinit для приложений SDL_MAIN_USE_CALLBACKS.
 
@@ -225,7 +225,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\EnterAppMainCallbacks`](../../docs/core_catalog/bindings/os.lm2#L7380)
+- [`os.EnterAppMainCallbacks`](../../docs/core_catalog/bindings/os.lm2#L7380)
 
   Точка входа для использования SDL в SDL_MAIN_USE_CALLBACKS.
 
@@ -234,7 +234,7 @@
   **Форма вызова [`SDL_EnterAppMainCallbacks`](../../docs/core_catalog/bindings/os.lm2#L7380):**
 
   ```lm2
-  os\sdl\EnterAppMainCallbacks(input_argc input_argv input_appinit input_appiter input_appevent input_appquit)
+  os.sdl\EnterAppMainCallbacks(input_argc input_argv input_appinit input_appiter input_appevent input_appquit)
   ```
 
   <details>
@@ -260,7 +260,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\IsMainThread`](../../docs/core_catalog/bindings/os.lm2#L7776)
+- [`os.IsMainThread`](../../docs/core_catalog/bindings/os.lm2#L7776)
 
   Возвращает значение, является ли это main thread.
 
@@ -269,7 +269,7 @@
   **Форма вызова [`SDL_IsMainThread`](../../docs/core_catalog/bindings/os.lm2#L7776):**
 
   ```lm2
-  os\sdl\IsMainThread()
+  os.sdl\IsMainThread()
   ```
 
   <a id="worked-capi_d101cc35c238a113"></a>
@@ -281,7 +281,7 @@
   OnMainThread:
       return: native_bool
       run:
-          return: os\sdl\IsMainThread()
+          return: os.sdl\IsMainThread()
   ```
 
   При ложном результате работу с окном нужно передать главному потоку.
@@ -309,7 +309,7 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\RegisterApp`](../../docs/core_catalog/bindings/os.lm2#L7268)
+- [`os.RegisterApp`](../../docs/core_catalog/bindings/os.lm2#L7268)
 
   Зарегистрируйте class окна win32 для использования SDL.
 
@@ -318,7 +318,7 @@
   **Форма вызова [`SDL_RegisterApp`](../../docs/core_catalog/bindings/os.lm2#L7268):**
 
   ```lm2
-  os\sdl\RegisterApp(input_name input_style input_hInst)
+  os.sdl\RegisterApp(input_name input_style input_hInst)
   ```
 
   <details>
@@ -346,7 +346,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\RunApp`](../../docs/core_catalog/bindings/os.lm2#L7404)
+- [`os.RunApp`](../../docs/core_catalog/bindings/os.lm2#L7404)
 
   Инициализирует и запускает приложение SDL, выполняя инициализацию для конкретной платформы перед вызовом вашего mainFunction и очистку после его возврата, если это необходимо для конкретной платформы, в противном случае он просто вызывает mainFunction.
 
@@ -355,7 +355,7 @@
   **Форма вызова [`SDL_RunApp`](../../docs/core_catalog/bindings/os.lm2#L7404):**
 
   ```lm2
-  os\sdl\RunApp(input_argc input_argv input_mainFunction input_reserved)
+  os.sdl\RunApp(input_argc input_argv input_mainFunction input_reserved)
   ```
 
   <details>
@@ -394,7 +394,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\RunOnMainThread`](../../docs/core_catalog/bindings/os.lm2#L7137)
+- [`os.RunOnMainThread`](../../docs/core_catalog/bindings/os.lm2#L7137)
 
   Вызов function в main thread во время обработки события.
 
@@ -403,7 +403,7 @@
   **Форма вызова [`SDL_RunOnMainThread`](../../docs/core_catalog/bindings/os.lm2#L7137):**
 
   ```lm2
-  os\sdl\RunOnMainThread(input_callback input_userdata input_wait_complete)
+  os.sdl\RunOnMainThread(input_callback input_userdata input_wait_complete)
   ```
 
   <details>
@@ -432,14 +432,14 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\SetMainReady`](../../docs/core_catalog/bindings/os.lm2#L7917)
+- [`os.SetMainReady`](../../docs/core_catalog/bindings/os.lm2#L7917)
 
   Обход сбоя SDL_Init(), если SDL_main() не используется в качестве точки входа.
 
   **Форма вызова [`SDL_SetMainReady`](../../docs/core_catalog/bindings/os.lm2#L7917):**
 
   ```lm2
-  os\sdl\SetMainReady()
+  os.sdl\SetMainReady()
   ```
 
   <details>
@@ -465,14 +465,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\UnregisterApp`](../../docs/core_catalog/bindings/os.lm2#L7923)
+- [`os.UnregisterApp`](../../docs/core_catalog/bindings/os.lm2#L7923)
 
   Отмените регистрацию class окна win32 из вызова SDL_RegisterApp.
 
   **Форма вызова [`SDL_UnregisterApp`](../../docs/core_catalog/bindings/os.lm2#L7923):**
 
   ```lm2
-  os\sdl\UnregisterApp()
+  os.sdl\UnregisterApp()
   ```
 
   <details>
@@ -502,7 +502,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\main`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_293475c79c20503d)
+- [`os.main`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_293475c79c20503d)
 
   Предоставляемая приложением function для входа в программу.
 
@@ -547,7 +547,7 @@
 | `name`, `envvar`, `value`, `overwrite` | Имя выбирает переменную; setter записывает `value`, `overwrite` разрешает замену. APR env_get записывает найденное значение через выходной `value`. |
 | `pool` | APR `pool` владеет возвращённой копией строкового значения. |
 
-- [`os\CreateEnvironment`](../../docs/core_catalog/bindings/os.lm2#L7528)
+- [`os.CreateEnvironment`](../../docs/core_catalog/bindings/os.lm2#L7528)
 
   Создайте набор переменных среды
 
@@ -556,7 +556,7 @@
   **Форма вызова [`SDL_CreateEnvironment`](../../docs/core_catalog/bindings/os.lm2#L7528):**
 
   ```lm2
-  os\sdl\CreateEnvironment(input_populated)
+  os.sdl\CreateEnvironment(input_populated)
   ```
 
   <details>
@@ -584,14 +584,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\DestroyEnvironment`](../../docs/core_catalog/bindings/os.lm2#L7946)
+- [`os.DestroyEnvironment`](../../docs/core_catalog/bindings/os.lm2#L7946)
 
   Уничтожить набор переменных среды.
 
   **Форма вызова [`SDL_DestroyEnvironment`](../../docs/core_catalog/bindings/os.lm2#L7946):**
 
   ```lm2
-  os\sdl\DestroyEnvironment(input_env)
+  os.sdl\DestroyEnvironment(input_env)
   ```
 
   <details>
@@ -615,7 +615,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\GetEnvironment`](../../docs/core_catalog/bindings/os.lm2#L7827)
+- [`os.GetEnvironment`](../../docs/core_catalog/bindings/os.lm2#L7827)
 
   Получите среду процесса.
 
@@ -624,7 +624,7 @@
   **Форма вызова [`SDL_GetEnvironment`](../../docs/core_catalog/bindings/os.lm2#L7827):**
 
   ```lm2
-  os\sdl\GetEnvironment()
+  os.sdl\GetEnvironment()
   ```
 
   <details>
@@ -653,7 +653,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\GetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7418)
+- [`os.GetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7418)
 
   Получите значение переменной в среде.
 
@@ -662,7 +662,7 @@
   **Форма вызова [`SDL_GetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7418):**
 
   ```lm2
-  os\sdl\GetEnvironmentVariable(input_env input_name)
+  os.sdl\GetEnvironmentVariable(input_env input_name)
   ```
 
   <details>
@@ -690,7 +690,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\GetEnvironmentVariables`](../../docs/core_catalog/bindings/os.lm2#L7937)
+- [`os.GetEnvironmentVariables`](../../docs/core_catalog/bindings/os.lm2#L7937)
 
   Получите все переменные в среде.
 
@@ -699,7 +699,7 @@
   **Форма вызова [`SDL_GetEnvironmentVariables`](../../docs/core_catalog/bindings/os.lm2#L7937):**
 
   ```lm2
-  os\sdl\GetEnvironmentVariables(input_env)
+  os.sdl\GetEnvironmentVariables(input_env)
   ```
 
   <details>
@@ -727,7 +727,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\SetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7449)
+- [`os.SetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7449)
 
   Установите значение переменной в среде.
 
@@ -736,7 +736,7 @@
   **Форма вызова [`SDL_SetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7449):**
 
   ```lm2
-  os\sdl\SetEnvironmentVariable(input_env input_name input_value input_overwrite)
+  os.sdl\SetEnvironmentVariable(input_env input_name input_value input_overwrite)
   ```
 
   <details>
@@ -764,7 +764,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\UnsetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7431)
+- [`os.UnsetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7431)
 
   Очистите переменную из среды.
 
@@ -773,7 +773,7 @@
   **Форма вызова [`SDL_UnsetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7431):**
 
   ```lm2
-  os\sdl\UnsetEnvironmentVariable(input_env input_name)
+  os.sdl\UnsetEnvironmentVariable(input_env input_name)
   ```
 
   <a id="worked-capi_2cd888fe531c9cf6"></a>
@@ -783,7 +783,7 @@
 
   ```lm2
   matches :int 0
-  flag :native_bool os\sdl\UnsetEnvironmentVariable(env name)
+  flag :native_bool os.sdl\UnsetEnvironmentVariable(env name)
   if: flag
       matches += 1
   ```
@@ -816,7 +816,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\getenv`](../../docs/core_catalog/bindings/os.lm2#L7010)
+- [`os.getenv`](../../docs/core_catalog/bindings/os.lm2#L7010)
 
   Получите значение переменной в среде.
 
@@ -825,7 +825,7 @@
   **Форма вызова [`SDL_getenv`](../../docs/core_catalog/bindings/os.lm2#L7010):**
 
   ```lm2
-  os\sdl\getenv(input_name)
+  os.sdl\getenv(input_name)
   ```
 
   <details>
@@ -851,7 +851,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\getenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7017)
+- [`os.getenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7017)
 
   Получите значение переменной в среде.
 
@@ -860,7 +860,7 @@
   **Форма вызова [`SDL_getenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7017):**
 
   ```lm2
-  os\sdl\getenv_unsafe(input_name)
+  os.sdl\getenv_unsafe(input_name)
   ```
 
   <details>
@@ -888,7 +888,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\setenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7299)
+- [`os.setenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7299)
 
   Установите значение переменной в среде.
 
@@ -897,7 +897,7 @@
   **Форма вызова [`SDL_setenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7299):**
 
   ```lm2
-  os\sdl\setenv_unsafe(input_name input_value input_overwrite)
+  os.sdl\setenv_unsafe(input_name input_value input_overwrite)
   ```
 
   <details>
@@ -921,7 +921,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\unsetenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7028)
+- [`os.unsetenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7028)
 
   Очистите переменную из среды.
 
@@ -930,7 +930,7 @@
   **Форма вызова [`SDL_unsetenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7028):**
 
   ```lm2
-  os\sdl\unsetenv_unsafe(input_name)
+  os.sdl\unsetenv_unsafe(input_name)
   ```
 
   <details>
@@ -956,14 +956,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\env_delete`](../../docs/core_catalog/bindings/os.lm2#L481)
+- [`os.env_delete`](../../docs/core_catalog/bindings/os.lm2#L481)
 
   Удаление переменной из среды
 
   **Форма вызова [`apr_env_delete`](../../docs/core_catalog/bindings/os.lm2#L481):**
 
   ```lm2
-  os\apr\env_delete(input_envvar input_pool)
+  os.apr\env_delete(input_envvar input_pool)
   ```
 
   **Реализация C — варианты исходников:** [unix/env.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fenv.c&lang=ru#line-71) · [win32/env.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fwin32%2Fenv.c&lang=ru#line-163)
@@ -976,14 +976,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\env_get`](../../docs/core_catalog/bindings/os.lm2#L1376)
+- [`os.env_get`](../../docs/core_catalog/bindings/os.lm2#L1376)
 
   Получить значение переменной среды
 
   **Форма вызова [`apr_env_get`](../../docs/core_catalog/bindings/os.lm2#L1376):**
 
   ```lm2
-  os\apr\env_get(input_value input_envvar input_pool)
+  os.apr\env_get(input_value input_envvar input_pool)
   ```
 
   **Реализация C — варианты исходников:** [unix/env.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fenv.c&lang=ru#line-31) · [win32/env.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fwin32%2Fenv.c&lang=ru#line-45)
@@ -996,14 +996,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\env_set`](../../docs/core_catalog/bindings/os.lm2#L455)
+- [`os.env_set`](../../docs/core_catalog/bindings/os.lm2#L455)
 
   Установите значение переменной среды
 
   **Форма вызова [`apr_env_set`](../../docs/core_catalog/bindings/os.lm2#L455):**
 
   ```lm2
-  os\apr\env_set(input_envvar input_value input_pool)
+  os.apr\env_set(input_envvar input_value input_pool)
   ```
 
   **Реализация C — варианты исходников:** [unix/env.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fenv.c&lang=ru#line-49) · [win32/env.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fwin32%2Fenv.c&lang=ru#line-121)
@@ -1016,12 +1016,12 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\set_env`](../../docs/core_catalog/bindings/os.lm2#L2092)
+- [`os.set_env`](../../docs/core_catalog/bindings/os.lm2#L2092)
 
   **Форма вызова [`gb_set_env`](../../docs/core_catalog/bindings/os.lm2#L2092):**
 
   ```lm2
-  os\gb\set_env(input_name input_value)
+  os.gb\set_env(input_name input_value)
   ```
 
   **Реализация в заголовке:** [gb.h:8984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8984) · [LMX adapter: os.lm2:2087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2087)
@@ -1034,12 +1034,12 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\unset_env`](../../docs/core_catalog/bindings/os.lm2#L2083)
+- [`os.unset_env`](../../docs/core_catalog/bindings/os.lm2#L2083)
 
   **Форма вызова [`gb_unset_env`](../../docs/core_catalog/bindings/os.lm2#L2083):**
 
   ```lm2
-  os\gb\unset_env(input_name)
+  os.gb\unset_env(input_name)
   ```
 
   **Реализация в заголовке:** [gb.h:8993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8993) · [LMX adapter: os.lm2:2079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2079)
@@ -1058,14 +1058,14 @@
 
 Аргументов нет: `SDL_GDKSuspendComplete` сообщает системе о завершении подготовки к suspend; `SDL_GetAndroidJNIEnv` возвращает JNI environment текущего потока.
 
-- [`os\GDKSuspendComplete`](../../docs/core_catalog/bindings/os.lm2#L7845)
+- [`os.GDKSuspendComplete`](../../docs/core_catalog/bindings/os.lm2#L7845)
 
   callback из приложения, чтобы продолжить приостановку.
 
   **Форма вызова [`SDL_GDKSuspendComplete`](../../docs/core_catalog/bindings/os.lm2#L7845):**
 
   ```lm2
-  os\sdl\GDKSuspendComplete()
+  os.sdl\GDKSuspendComplete()
   ```
 
   <details>
@@ -1099,7 +1099,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\GetAndroidJNIEnv`](../../docs/core_catalog/bindings/os.lm2#L7816)
+- [`os.GetAndroidJNIEnv`](../../docs/core_catalog/bindings/os.lm2#L7816)
 
   Получите среду собственного интерфейса Android Java текущего thread.
 
@@ -1108,7 +1108,7 @@
   **Форма вызова [`SDL_GetAndroidJNIEnv`](../../docs/core_catalog/bindings/os.lm2#L7816):**
 
   ```lm2
-  os\sdl\GetAndroidJNIEnv()
+  os.sdl\GetAndroidJNIEnv()
   ```
 
   <a id="worked-capi_f213fa675fa533a2"></a>
@@ -1117,7 +1117,7 @@
   Сохраним адрес, возвращённый `GetAndroidJNIEnv`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@ os\sdl\GetAndroidJNIEnv()
+  address :@ os.sdl\GetAndroidJNIEnv()
   hasAddress :int (address != 0)
   ```
 
@@ -1161,14 +1161,14 @@
 | `ospmutex`, `pmutex`, `mech`, `cont`, `register_cleanup` | APR преобразует системный межпроцессный mutex и APR mutex; `mech` задаёт механизм, `cont` — pool, `register_cleanup` — регистрацию очистки. |
 | `dll`, `proc_name` | GB `dll` handle и имя экспортируемой функции; результат — адрес найденной функции. |
 
-- [`os\os_proc_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L594)
+- [`os.os_proc_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L594)
 
   Преобразование mutex proc из type apr в type, специфичный для ОС.
 
   **Форма вызова [`apr_os_proc_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L594):**
 
   ```lm2
-  os\apr\os_proc_mutex_get(input_ospmutex input_pmutex)
+  os.apr\os_proc_mutex_get(input_ospmutex input_pmutex)
   ```
 
   <a id="worked-capi_f73beff92e8eee36"></a>
@@ -1177,7 +1177,7 @@
   Вызовем `os_proc_mutex_get` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  observed :os\apr\apr_status_t os\apr\os_proc_mutex_get(ospmutex pmutex)
+  observed :os.apr\apr_status_t os.apr\os_proc_mutex_get(ospmutex pmutex)
   matched :int (observed = expectedStatus)
   ```
 
@@ -1202,14 +1202,14 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\os_proc_mutex_get_ex`](../../docs/core_catalog/bindings/os.lm2#L610)
+- [`os.os_proc_mutex_get_ex`](../../docs/core_catalog/bindings/os.lm2#L610)
 
   Преобразование mutex proc из type apr в type, специфичный для ОС, а также предоставление механизма, используемого mutex apr. Позволяет устранить неоднозначность для платформ с несколькими доступными механизмами.
 
   **Форма вызова [`apr_os_proc_mutex_get_ex`](../../docs/core_catalog/bindings/os.lm2#L610):**
 
   ```lm2
-  os\apr\os_proc_mutex_get_ex(input_ospmutex input_pmutex input_mech)
+  os.apr\os_proc_mutex_get_ex(input_ospmutex input_pmutex input_mech)
   ```
 
   <details>
@@ -1231,14 +1231,14 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\os_proc_mutex_put`](../../docs/core_catalog/bindings/os.lm2#L1221)
+- [`os.os_proc_mutex_put`](../../docs/core_catalog/bindings/os.lm2#L1221)
 
   Преобразование mutex proc из type, специфичного для ОС, в type APR
 
   **Форма вызова [`apr_os_proc_mutex_put`](../../docs/core_catalog/bindings/os.lm2#L1221):**
 
   ```lm2
-  os\apr\os_proc_mutex_put(input_pmutex input_ospmutex input_cont)
+  os.apr\os_proc_mutex_put(input_pmutex input_ospmutex input_cont)
   ```
 
   <details>
@@ -1260,14 +1260,14 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\os_proc_mutex_put_ex`](../../docs/core_catalog/bindings/os.lm2#L1206)
+- [`os.os_proc_mutex_put_ex`](../../docs/core_catalog/bindings/os.lm2#L1206)
 
   Преобразуйте mutex proc из type, специфичного для операционной системы, в type apr, используя указанный механизм. Позволяет устранить неоднозначность для платформ с несколькими доступными механизмами.
 
   **Форма вызова [`apr_os_proc_mutex_put_ex`](../../docs/core_catalog/bindings/os.lm2#L1206):**
 
   ```lm2
-  os\apr\os_proc_mutex_put_ex(input_pmutex input_ospmutex input_mech input_register_cleanup input_cont)
+  os.apr\os_proc_mutex_put_ex(input_pmutex input_ospmutex input_mech input_register_cleanup input_cont)
   ```
 
   <details>
@@ -1289,12 +1289,12 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\dll_proc_address`](../../docs/core_catalog/bindings/os.lm2#L2252)
+- [`os.dll_proc_address`](../../docs/core_catalog/bindings/os.lm2#L2252)
 
   **Форма вызова [`gb_dll_proc_address`](../../docs/core_catalog/bindings/os.lm2#L2252):**
 
   ```lm2
-  os\gb\dll_proc_address(input_dll input_proc_name)
+  os.gb\dll_proc_address(input_dll input_proc_name)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:8661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8661) · [LMX adapter: os.lm2:2245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2245) · [gb.h:8671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8671) · [LMX adapter: os.lm2:2245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2245)
@@ -1313,12 +1313,12 @@
 
 `code` — код завершения процесса, передаваемый `gb_exit`.
 
-- [`os\exit`](../../docs/core_catalog/bindings/os.lm2#L2757)
+- [`os.exit`](../../docs/core_catalog/bindings/os.lm2#L2757)
 
   **Форма вызова [`gb_exit`](../../docs/core_catalog/bindings/os.lm2#L2757):**
 
   ```lm2
-  os\gb\exit(input_code)
+  os.gb\exit(input_code)
   ```
 
   <a id="worked-capi_67bdb86ff98eddd6"></a>
@@ -1328,7 +1328,7 @@
 
   ```lm2
   if: hasItem
-      os\gb\exit(code)
+      os.gb\exit(code)
       calls += 1
   ```
 
@@ -1355,7 +1355,7 @@
 | `dso`, `res_handle`, `ressym`, `symname`, `aprdso`, `thedso` | Выходы получают module/symbol; get/put преобразует APR `dso` `handle` в native `handle` и обратно. |
 | `buf`, `bufsize` | `dso_error` записывает текст ошибки в буфер указанной ёмкость в байтах. |
 
-- [`os\LoadFunction`](../../docs/core_catalog/bindings/os.lm2#L7489)
+- [`os.LoadFunction`](../../docs/core_catalog/bindings/os.lm2#L7489)
 
   Найдите адрес именованной function в общем object.
 
@@ -1364,7 +1364,7 @@
   **Форма вызова [`SDL_LoadFunction`](../../docs/core_catalog/bindings/os.lm2#L7489):**
 
   ```lm2
-  os\sdl\LoadFunction(input_handle input_name)
+  os.sdl\LoadFunction(input_handle input_name)
   ```
 
   <details>
@@ -1396,7 +1396,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\LoadObject`](../../docs/core_catalog/bindings/os.lm2#L7068)
+- [`os.LoadObject`](../../docs/core_catalog/bindings/os.lm2#L7068)
 
   Динамическая загрузка общего object.
 
@@ -1405,7 +1405,7 @@
   **Форма вызова [`SDL_LoadObject`](../../docs/core_catalog/bindings/os.lm2#L7068):**
 
   ```lm2
-  os\sdl\LoadObject(input_sofile)
+  os.sdl\LoadObject(input_sofile)
   ```
 
   <a id="worked-capi_ab0e88c4c9760931"></a>
@@ -1414,7 +1414,7 @@
   Сохраним адрес, возвращённый `LoadObject`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@os\sdl\SDL_SharedObject os\sdl\LoadObject(sofile)
+  address :@os.sdl\SDL_SharedObject os.sdl\LoadObject(sofile)
   hasAddress :int (address != 0)
   ```
 
@@ -1444,14 +1444,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\UnloadObject`](../../docs/core_catalog/bindings/os.lm2#L7956)
+- [`os.UnloadObject`](../../docs/core_catalog/bindings/os.lm2#L7956)
 
   Выгрузить общий object из memory.
 
   **Форма вызова [`SDL_UnloadObject`](../../docs/core_catalog/bindings/os.lm2#L7956):**
 
   ```lm2
-  os\sdl\UnloadObject(input_handle)
+  os.sdl\UnloadObject(input_handle)
   ```
 
   <details>
@@ -1477,14 +1477,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\dso_error`](../../docs/core_catalog/bindings/os.lm2#L526)
+- [`os.dso_error`](../../docs/core_catalog/bindings/os.lm2#L526)
 
   Сообщайте дополнительную информацию в случае сбоя function DSO.
 
   **Форма вызова [`apr_dso_error`](../../docs/core_catalog/bindings/os.lm2#L526):**
 
   ```lm2
-  os\apr\dso_error(input_dso input_buf input_bufsize)
+  os.apr\dso_error(input_dso input_buf input_bufsize)
   ```
 
   <details>
@@ -1508,14 +1508,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\dso_load`](../../docs/core_catalog/bindings/os.lm2#L1081)
+- [`os.dso_load`](../../docs/core_catalog/bindings/os.lm2#L1081)
 
   Загрузите библиотеку DSO. Нам необходимо предоставить альтернативу RTLD_GLOBAL, которая на сегодняшний день является единственным поддерживаемым method загрузки DSO.
 
   **Форма вызова [`apr_dso_load`](../../docs/core_catalog/bindings/os.lm2#L1081):**
 
   ```lm2
-  os\apr\dso_load(input_res_handle input_path input_ctx)
+  os.apr\dso_load(input_res_handle input_path input_ctx)
   ```
 
   <details>
@@ -1539,14 +1539,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\dso_sym`](../../docs/core_catalog/bindings/os.lm2#L511)
+- [`os.dso_sym`](../../docs/core_catalog/bindings/os.lm2#L511)
 
   Загрузите символ из handle DSO.
 
   **Форма вызова [`apr_dso_sym`](../../docs/core_catalog/bindings/os.lm2#L511):**
 
   ```lm2
-  os\apr\dso_sym(input_ressym input_handle input_symname)
+  os.apr\dso_sym(input_ressym input_handle input_symname)
   ```
 
   <details>
@@ -1570,14 +1570,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\dso_unload`](../../docs/core_catalog/bindings/os.lm2#L1450)
+- [`os.dso_unload`](../../docs/core_catalog/bindings/os.lm2#L1450)
 
   Закройте библиотеку DSO.
 
   **Форма вызова [`apr_dso_unload`](../../docs/core_catalog/bindings/os.lm2#L1450):**
 
   ```lm2
-  os\apr\dso_unload(input_handle)
+  os.apr\dso_unload(input_handle)
   ```
 
   <details>
@@ -1601,14 +1601,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\os_dso_handle_get`](../../docs/core_catalog/bindings/os.lm2#L554)
+- [`os.os_dso_handle_get`](../../docs/core_catalog/bindings/os.lm2#L554)
 
   преобразовать handle apr dso в специфичный для ОС
 
   **Форма вызова [`apr_os_dso_handle_get`](../../docs/core_catalog/bindings/os.lm2#L554):**
 
   ```lm2
-  os\apr\os_dso_handle_get(input_dso input_aprdso)
+  os.apr\os_dso_handle_get(input_dso input_aprdso)
   ```
 
   <details>
@@ -1632,14 +1632,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\os_dso_handle_put`](../../docs/core_catalog/bindings/os.lm2#L1065)
+- [`os.os_dso_handle_put`](../../docs/core_catalog/bindings/os.lm2#L1065)
 
   преобразовать handle dso из ОС, специфичной для апреля
 
   **Форма вызова [`apr_os_dso_handle_put`](../../docs/core_catalog/bindings/os.lm2#L1065):**
 
   ```lm2
-  os\apr\os_dso_handle_put(input_dso input_thedso input_pool)
+  os.apr\os_dso_handle_put(input_dso input_thedso input_pool)
   ```
 
   <details>
@@ -1682,7 +1682,7 @@
 | `str`, `index`, `left_motor`, `right_motor`, `x`, `y` | Clipboard/`title` получает строку; controller vibration выбирает `index` и силы моторов, позиционирование — координаты. |
 | `fullscreen_desktop`, `show`, `varargs` | `fullscreen_desktop` выбирает полноэкранный режим рабочего стола; `show` управляет видимостью курсора. `varargs` передаёт значения для строки формата заголовка окна. |
 
-- [`os\GetAndroidActivity`](../../docs/core_catalog/bindings/os.lm2#L7808)
+- [`os.GetAndroidActivity`](../../docs/core_catalog/bindings/os.lm2#L7808)
 
   Получите instance Java class активности Android.
 
@@ -1691,7 +1691,7 @@
   **Форма вызова [`SDL_GetAndroidActivity`](../../docs/core_catalog/bindings/os.lm2#L7808):**
 
   ```lm2
-  os\sdl\GetAndroidActivity()
+  os.sdl\GetAndroidActivity()
   ```
 
   <details>
@@ -1721,7 +1721,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\GetAndroidCachePath`](../../docs/core_catalog/bindings/os.lm2#L7571)
+- [`os.GetAndroidCachePath`](../../docs/core_catalog/bindings/os.lm2#L7571)
 
   Получите путь, используемый для кэширования данных для этого приложения Android.
 
@@ -1730,7 +1730,7 @@
   **Форма вызова [`SDL_GetAndroidCachePath`](../../docs/core_catalog/bindings/os.lm2#L7571):**
 
   ```lm2
-  os\sdl\GetAndroidCachePath()
+  os.sdl\GetAndroidCachePath()
   ```
 
   <details>
@@ -1761,7 +1761,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\GetAndroidExternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L7579)
+- [`os.GetAndroidExternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L7579)
 
   Получите путь, используемый для внешнего storage для этого приложения Android.
 
@@ -1770,7 +1770,7 @@
   **Форма вызова [`SDL_GetAndroidExternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L7579):**
 
   ```lm2
-  os\sdl\GetAndroidExternalStoragePath()
+  os.sdl\GetAndroidExternalStoragePath()
   ```
 
   <details>
@@ -1803,7 +1803,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\GetAndroidExternalStorageState`](../../docs/core_catalog/bindings/os.lm2#L7560)
+- [`os.GetAndroidExternalStorageState`](../../docs/core_catalog/bindings/os.lm2#L7560)
 
   Получите текущее состояние внешнего storage для этого приложения Android.
 
@@ -1812,7 +1812,7 @@
   **Форма вызова [`SDL_GetAndroidExternalStorageState`](../../docs/core_catalog/bindings/os.lm2#L7560):**
 
   ```lm2
-  os\sdl\GetAndroidExternalStorageState()
+  os.sdl\GetAndroidExternalStorageState()
   ```
 
   <details>
@@ -1839,7 +1839,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\GetAndroidInternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L7586)
+- [`os.GetAndroidInternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L7586)
 
   Получите путь, используемый для внутренней памяти этого приложения Android.
 
@@ -1848,7 +1848,7 @@
   **Форма вызова [`SDL_GetAndroidInternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L7586):**
 
   ```lm2
-  os\sdl\GetAndroidInternalStoragePath()
+  os.sdl\GetAndroidInternalStoragePath()
   ```
 
   <details>
@@ -1880,7 +1880,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\GetAndroidSDKVersion`](../../docs/core_catalog/bindings/os.lm2#L7611)
+- [`os.GetAndroidSDKVersion`](../../docs/core_catalog/bindings/os.lm2#L7611)
 
   Запросить уровень Android API текущего устройства.
 
@@ -1889,7 +1889,7 @@
   **Форма вызова [`SDL_GetAndroidSDKVersion`](../../docs/core_catalog/bindings/os.lm2#L7611):**
 
   ```lm2
-  os\sdl\GetAndroidSDKVersion()
+  os.sdl\GetAndroidSDKVersion()
   ```
 
   <details>
@@ -1938,7 +1938,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\GetCPUCacheLineSize`](../../docs/core_catalog/bindings/os.lm2#L7618)
+- [`os.GetCPUCacheLineSize`](../../docs/core_catalog/bindings/os.lm2#L7618)
 
   Определите размер строки cache L1 для CPU.
 
@@ -1947,7 +1947,7 @@
   **Форма вызова [`SDL_GetCPUCacheLineSize`](../../docs/core_catalog/bindings/os.lm2#L7618):**
 
   ```lm2
-  os\sdl\GetCPUCacheLineSize()
+  os.sdl\GetCPUCacheLineSize()
   ```
 
   <details>
@@ -1971,7 +1971,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\GetDXGIOutputInfo`](../../docs/core_catalog/bindings/os.lm2#L7095)
+- [`os.GetDXGIOutputInfo`](../../docs/core_catalog/bindings/os.lm2#L7095)
 
   Получите index graphics adapter и выхода DXGI для указанного дисплея. **Graphics adapter** — объект API, представляющий графическое устройство; эти индексы выбирают устройство и выход дисплея.
 
@@ -1980,7 +1980,7 @@
   **Форма вызова [`SDL_GetDXGIOutputInfo`](../../docs/core_catalog/bindings/os.lm2#L7095):**
 
   ```lm2
-  os\sdl\GetDXGIOutputInfo(input_displayID input_adapterIndex input_outputIndex)
+  os.sdl\GetDXGIOutputInfo(input_displayID input_adapterIndex input_outputIndex)
   ```
 
   <details>
@@ -2002,7 +2002,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\GetDirect3D9AdapterIndex`](../../docs/core_catalog/bindings/os.lm2#L6918)
+- [`os.GetDirect3D9AdapterIndex`](../../docs/core_catalog/bindings/os.lm2#L6918)
 
   Получите index graphics adapter D3D9, соответствующий указанному дисплею.
 
@@ -2011,7 +2011,7 @@
   **Форма вызова [`SDL_GetDirect3D9AdapterIndex`](../../docs/core_catalog/bindings/os.lm2#L6918):**
 
   ```lm2
-  os\sdl\GetDirect3D9AdapterIndex(input_displayID)
+  os.sdl\GetDirect3D9AdapterIndex(input_displayID)
   ```
 
   <details>
@@ -2033,7 +2033,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\GetGDKDefaultUser`](../../docs/core_catalog/bindings/os.lm2#L7980)
+- [`os.GetGDKDefaultUser`](../../docs/core_catalog/bindings/os.lm2#L7980)
 
   Получает ссылку на handle пользователя по умолчанию для GDK.
 
@@ -2042,7 +2042,7 @@
   **Форма вызова [`SDL_GetGDKDefaultUser`](../../docs/core_catalog/bindings/os.lm2#L7980):**
 
   ```lm2
-  os\sdl\GetGDKDefaultUser(input_outUserHandle)
+  os.sdl\GetGDKDefaultUser(input_outUserHandle)
   ```
 
   <details>
@@ -2064,7 +2064,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\GetGDKTaskQueue`](../../docs/core_catalog/bindings/os.lm2#L7968)
+- [`os.GetGDKTaskQueue`](../../docs/core_catalog/bindings/os.lm2#L7968)
 
   Получает ссылку на глобальный handle queue асинхронных задач для GDK, инициализируя при необходимости.
 
@@ -2073,7 +2073,7 @@
   **Форма вызова [`SDL_GetGDKTaskQueue`](../../docs/core_catalog/bindings/os.lm2#L7968):**
 
   ```lm2
-  os\sdl\GetGDKTaskQueue(input_outTaskQueue)
+  os.sdl\GetGDKTaskQueue(input_outTaskQueue)
   ```
 
   <a id="worked-capi_872e7e2f3583dcaf"></a>
@@ -2083,7 +2083,7 @@
 
   ```lm2
   matches :int 0
-  flag :native_bool os\sdl\GetGDKTaskQueue(outTaskQueue)
+  flag :native_bool os.sdl\GetGDKTaskQueue(outTaskQueue)
   if: flag
       matches += 1
   ```
@@ -2109,7 +2109,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\GetPowerInfo`](../../docs/core_catalog/bindings/os.lm2#L7996)
+- [`os.GetPowerInfo`](../../docs/core_catalog/bindings/os.lm2#L7996)
 
   Получите текущие сведения об источнике питания.
 
@@ -2118,7 +2118,7 @@
   **Форма вызова [`SDL_GetPowerInfo`](../../docs/core_catalog/bindings/os.lm2#L7996):**
 
   ```lm2
-  os\sdl\GetPowerInfo(input_seconds input_percent)
+  os.sdl\GetPowerInfo(input_seconds input_percent)
   ```
 
   <details>
@@ -2148,7 +2148,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\GetRevision`](../../docs/core_catalog/bindings/os.lm2#L7601)
+- [`os.GetRevision`](../../docs/core_catalog/bindings/os.lm2#L7601)
 
   Получите версию кода библиотеки SDL, связанной с вашей программой.
 
@@ -2157,7 +2157,7 @@
   **Форма вызова [`SDL_GetRevision`](../../docs/core_catalog/bindings/os.lm2#L7601):**
 
   ```lm2
-  os\sdl\GetRevision()
+  os.sdl\GetRevision()
   ```
 
   <details>
@@ -2191,7 +2191,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\GetSIMDAlignment`](../../docs/core_catalog/bindings/os.lm2#L7837)
+- [`os.GetSIMDAlignment`](../../docs/core_catalog/bindings/os.lm2#L7837)
 
   Сообщите о согласовании, которое необходимо этой системе для распределений SIMD.
 
@@ -2200,7 +2200,7 @@
   **Форма вызова [`SDL_GetSIMDAlignment`](../../docs/core_catalog/bindings/os.lm2#L7837):**
 
   ```lm2
-  os\sdl\GetSIMDAlignment()
+  os.sdl\GetSIMDAlignment()
   ```
 
   <details>
@@ -2228,7 +2228,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\GetSystemPageSize`](../../docs/core_catalog/bindings/os.lm2#L7633)
+- [`os.GetSystemPageSize`](../../docs/core_catalog/bindings/os.lm2#L7633)
 
   Сообщите размер страницы memory.
 
@@ -2237,7 +2237,7 @@
   **Форма вызова [`SDL_GetSystemPageSize`](../../docs/core_catalog/bindings/os.lm2#L7633):**
 
   ```lm2
-  os\sdl\GetSystemPageSize()
+  os.sdl\GetSystemPageSize()
   ```
 
   <details>
@@ -2263,7 +2263,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\GetSystemRAM`](../../docs/core_catalog/bindings/os.lm2#L7640)
+- [`os.GetSystemRAM`](../../docs/core_catalog/bindings/os.lm2#L7640)
 
   Получите сумму RAM, настроенную в системе.
 
@@ -2272,7 +2272,7 @@
   **Форма вызова [`SDL_GetSystemRAM`](../../docs/core_catalog/bindings/os.lm2#L7640):**
 
   ```lm2
-  os\sdl\GetSystemRAM()
+  os.sdl\GetSystemRAM()
   ```
 
   <details>
@@ -2294,7 +2294,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\GetVersion`](../../docs/core_catalog/bindings/os.lm2#L7647)
+- [`os.GetVersion`](../../docs/core_catalog/bindings/os.lm2#L7647)
 
   Получите версию SDL, связанную с вашей программой.
 
@@ -2303,7 +2303,7 @@
   **Форма вызова [`SDL_GetVersion`](../../docs/core_catalog/bindings/os.lm2#L7647):**
 
   ```lm2
-  os\sdl\GetVersion()
+  os.sdl\GetVersion()
   ```
 
   <details>
@@ -2333,7 +2333,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\HasARMSIMD`](../../docs/core_catalog/bindings/os.lm2#L7664)
+- [`os.HasARMSIMD`](../../docs/core_catalog/bindings/os.lm2#L7664)
 
   Определите, поддерживает ли CPU функции ARM SIMD (ARMv6).
 
@@ -2342,7 +2342,7 @@
   **Форма вызова [`SDL_HasARMSIMD`](../../docs/core_catalog/bindings/os.lm2#L7664):**
 
   ```lm2
-  os\sdl\HasARMSIMD()
+  os.sdl\HasARMSIMD()
   ```
 
   <details>
@@ -2370,7 +2370,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\HasAVX`](../../docs/core_catalog/bindings/os.lm2#L7671)
+- [`os.HasAVX`](../../docs/core_catalog/bindings/os.lm2#L7671)
 
   Определите, имеет ли CPU функции AVX.
 
@@ -2379,7 +2379,7 @@
   **Форма вызова [`SDL_HasAVX`](../../docs/core_catalog/bindings/os.lm2#L7671):**
 
   ```lm2
-  os\sdl\HasAVX()
+  os.sdl\HasAVX()
   ```
 
   <details>
@@ -2406,7 +2406,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\HasAVX2`](../../docs/core_catalog/bindings/os.lm2#L7678)
+- [`os.HasAVX2`](../../docs/core_catalog/bindings/os.lm2#L7678)
 
   Определите, имеет ли CPU функции AVX2.
 
@@ -2415,7 +2415,7 @@
   **Форма вызова [`SDL_HasAVX2`](../../docs/core_catalog/bindings/os.lm2#L7678):**
 
   ```lm2
-  os\sdl\HasAVX2()
+  os.sdl\HasAVX2()
   ```
 
   <details>
@@ -2442,7 +2442,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\HasAVX512F`](../../docs/core_catalog/bindings/os.lm2#L7685)
+- [`os.HasAVX512F`](../../docs/core_catalog/bindings/os.lm2#L7685)
 
   Определите, имеет ли CPU функции AVX-512F (foundation).
 
@@ -2451,7 +2451,7 @@
   **Форма вызова [`SDL_HasAVX512F`](../../docs/core_catalog/bindings/os.lm2#L7685):**
 
   ```lm2
-  os\sdl\HasAVX512F()
+  os.sdl\HasAVX512F()
   ```
 
   <details>
@@ -2478,7 +2478,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\HasAltiVec`](../../docs/core_catalog/bindings/os.lm2#L7692)
+- [`os.HasAltiVec`](../../docs/core_catalog/bindings/os.lm2#L7692)
 
   Определите, поддерживает ли CPU функции AltiVec.
 
@@ -2487,7 +2487,7 @@
   **Форма вызова [`SDL_HasAltiVec`](../../docs/core_catalog/bindings/os.lm2#L7692):**
 
   ```lm2
-  os\sdl\HasAltiVec()
+  os.sdl\HasAltiVec()
   ```
 
   <details>
@@ -2511,7 +2511,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\HasLASX`](../../docs/core_catalog/bindings/os.lm2#L7699)
+- [`os.HasLASX`](../../docs/core_catalog/bindings/os.lm2#L7699)
 
   Определите, имеет ли CPU функции LASX (LOONGARCH SIMD) .
 
@@ -2520,7 +2520,7 @@
   **Форма вызова [`SDL_HasLASX`](../../docs/core_catalog/bindings/os.lm2#L7699):**
 
   ```lm2
-  os\sdl\HasLASX()
+  os.sdl\HasLASX()
   ```
 
   <details>
@@ -2544,7 +2544,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\HasLSX`](../../docs/core_catalog/bindings/os.lm2#L7706)
+- [`os.HasLSX`](../../docs/core_catalog/bindings/os.lm2#L7706)
 
   Определите, имеет ли CPU функции LSX (LOONGARCH SIMD) .
 
@@ -2553,7 +2553,7 @@
   **Форма вызова [`SDL_HasLSX`](../../docs/core_catalog/bindings/os.lm2#L7706):**
 
   ```lm2
-  os\sdl\HasLSX()
+  os.sdl\HasLSX()
   ```
 
   <details>
@@ -2577,7 +2577,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\HasMMX`](../../docs/core_catalog/bindings/os.lm2#L7713)
+- [`os.HasMMX`](../../docs/core_catalog/bindings/os.lm2#L7713)
 
   Определите, имеет ли CPU функции MMX.
 
@@ -2586,7 +2586,7 @@
   **Форма вызова [`SDL_HasMMX`](../../docs/core_catalog/bindings/os.lm2#L7713):**
 
   ```lm2
-  os\sdl\HasMMX()
+  os.sdl\HasMMX()
   ```
 
   <details>
@@ -2610,7 +2610,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\HasNEON`](../../docs/core_catalog/bindings/os.lm2#L7720)
+- [`os.HasNEON`](../../docs/core_catalog/bindings/os.lm2#L7720)
 
   Определите, имеет ли CPU функции NEON (ARM SIMD) .
 
@@ -2619,7 +2619,7 @@
   **Форма вызова [`SDL_HasNEON`](../../docs/core_catalog/bindings/os.lm2#L7720):**
 
   ```lm2
-  os\sdl\HasNEON()
+  os.sdl\HasNEON()
   ```
 
   <details>
@@ -2643,7 +2643,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\HasSSE`](../../docs/core_catalog/bindings/os.lm2#L7727)
+- [`os.HasSSE`](../../docs/core_catalog/bindings/os.lm2#L7727)
 
   Определите, имеет ли CPU функции SSE.
 
@@ -2652,7 +2652,7 @@
   **Форма вызова [`SDL_HasSSE`](../../docs/core_catalog/bindings/os.lm2#L7727):**
 
   ```lm2
-  os\sdl\HasSSE()
+  os.sdl\HasSSE()
   ```
 
   <details>
@@ -2681,7 +2681,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\HasSSE2`](../../docs/core_catalog/bindings/os.lm2#L7734)
+- [`os.HasSSE2`](../../docs/core_catalog/bindings/os.lm2#L7734)
 
   Определите, имеет ли CPU функции SSE2.
 
@@ -2690,7 +2690,7 @@
   **Форма вызова [`SDL_HasSSE2`](../../docs/core_catalog/bindings/os.lm2#L7734):**
 
   ```lm2
-  os\sdl\HasSSE2()
+  os.sdl\HasSSE2()
   ```
 
   <details>
@@ -2719,7 +2719,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\HasSSE3`](../../docs/core_catalog/bindings/os.lm2#L7741)
+- [`os.HasSSE3`](../../docs/core_catalog/bindings/os.lm2#L7741)
 
   Определите, имеет ли CPU функции SSE3.
 
@@ -2728,7 +2728,7 @@
   **Форма вызова [`SDL_HasSSE3`](../../docs/core_catalog/bindings/os.lm2#L7741):**
 
   ```lm2
-  os\sdl\HasSSE3()
+  os.sdl\HasSSE3()
   ```
 
   <details>
@@ -2757,7 +2757,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\HasSSE41`](../../docs/core_catalog/bindings/os.lm2#L7748)
+- [`os.HasSSE41`](../../docs/core_catalog/bindings/os.lm2#L7748)
 
   Определите, имеет ли CPU функции SSE4.1 .
 
@@ -2766,7 +2766,7 @@
   **Форма вызова [`SDL_HasSSE41`](../../docs/core_catalog/bindings/os.lm2#L7748):**
 
   ```lm2
-  os\sdl\HasSSE41()
+  os.sdl\HasSSE41()
   ```
 
   <details>
@@ -2795,7 +2795,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\HasSSE42`](../../docs/core_catalog/bindings/os.lm2#L7755)
+- [`os.HasSSE42`](../../docs/core_catalog/bindings/os.lm2#L7755)
 
   Определите, имеет ли CPU функции SSE4.2 .
 
@@ -2804,7 +2804,7 @@
   **Форма вызова [`SDL_HasSSE42`](../../docs/core_catalog/bindings/os.lm2#L7755):**
 
   ```lm2
-  os\sdl\HasSSE42()
+  os.sdl\HasSSE42()
   ```
 
   <details>
@@ -2833,7 +2833,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\RequestAndroidPermission`](../../docs/core_catalog/bindings/os.lm2#L7250)
+- [`os.RequestAndroidPermission`](../../docs/core_catalog/bindings/os.lm2#L7250)
 
   Запрашивайте разрешения во время выполнения асинхронно.
 
@@ -2842,7 +2842,7 @@
   **Форма вызова [`SDL_RequestAndroidPermission`](../../docs/core_catalog/bindings/os.lm2#L7250):**
 
   ```lm2
-  os\sdl\RequestAndroidPermission(input_permission input_cb input_userdata)
+  os.sdl\RequestAndroidPermission(input_permission input_cb input_userdata)
   ```
 
   <details>
@@ -2875,14 +2875,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\SendAndroidBackButton`](../../docs/core_catalog/bindings/os.lm2#L7911)
+- [`os.SendAndroidBackButton`](../../docs/core_catalog/bindings/os.lm2#L7911)
 
   Запустите поведение кнопки «Назад» в системе Android.
 
   **Форма вызова [`SDL_SendAndroidBackButton`](../../docs/core_catalog/bindings/os.lm2#L7911):**
 
   ```lm2
-  os\sdl\SendAndroidBackButton()
+  os.sdl\SendAndroidBackButton()
   ```
 
   <details>
@@ -2904,7 +2904,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\SendAndroidMessage`](../../docs/core_catalog/bindings/os.lm2#L7204)
+- [`os.SendAndroidMessage`](../../docs/core_catalog/bindings/os.lm2#L7204)
 
   Отправьте пользовательскую команду в SDLActivity.
 
@@ -2913,7 +2913,7 @@
   **Форма вызова [`SDL_SendAndroidMessage`](../../docs/core_catalog/bindings/os.lm2#L7204):**
 
   ```lm2
-  os\sdl\SendAndroidMessage(input_command input_param)
+  os.sdl\SendAndroidMessage(input_command input_param)
   ```
 
   <details>
@@ -2939,7 +2939,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\ShowAndroidToast`](../../docs/core_catalog/bindings/os.lm2#L7316)
+- [`os.ShowAndroidToast`](../../docs/core_catalog/bindings/os.lm2#L7316)
 
   Показывает всплывающее уведомление Android.
 
@@ -2948,7 +2948,7 @@
   **Форма вызова [`SDL_ShowAndroidToast`](../../docs/core_catalog/bindings/os.lm2#L7316):**
 
   ```lm2
-  os\sdl\ShowAndroidToast(input_message input_duration input_gravity input_xoffset input_yoffset)
+  os.sdl\ShowAndroidToast(input_message input_duration input_gravity input_xoffset input_yoffset)
   ```
 
   <details>
@@ -2980,12 +2980,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\platform_destroy`](../../docs/core_catalog/bindings/os.lm2#L2686)
+- [`os.platform_destroy`](../../docs/core_catalog/bindings/os.lm2#L2686)
 
   **Форма вызова [`gb_platform_destroy`](../../docs/core_catalog/bindings/os.lm2#L2686):**
 
   ```lm2
-  os\gb\platform_destroy(input_p)
+  os.gb\platform_destroy(input_p)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:9805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9805) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2682) · [gb.h:10624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10624) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2682)
@@ -2998,12 +2998,12 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`os\platform_display`](../../docs/core_catalog/bindings/os.lm2#L2691)
+- [`os.platform_display`](../../docs/core_catalog/bindings/os.lm2#L2691)
 
   **Форма вызова [`gb_platform_display`](../../docs/core_catalog/bindings/os.lm2#L2691):**
 
   ```lm2
-  os\gb\platform_display(input_p)
+  os.gb\platform_display(input_p)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:9782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9782) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2682) · [gb.h:10605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10605) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2682)
@@ -3016,14 +3016,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\platform_get_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2492)
+- [`os.platform_get_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2492)
 
   Ручка UTF-8
 
   **Форма вызова [`gb_platform_get_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2492):**
 
   ```lm2
-  os\gb\platform_get_clipboard_text(input_p input_a)
+  os.gb\platform_get_clipboard_text(input_p input_a)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:10015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10015) · [LMX adapter: os.lm2:2484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2484) · [gb.h:10665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10665) · [LMX adapter: os.lm2:2484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2484)
@@ -3036,12 +3036,12 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\platform_has_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2678)
+- [`os.platform_has_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2678)
 
   **Форма вызова [`gb_platform_has_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2678):**
 
   ```lm2
-  os\gb\platform_has_clipboard_text(input_p)
+  os.gb\platform_has_clipboard_text(input_p)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:9962](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9962) · [LMX adapter: os.lm2:2673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2673) · [gb.h:10656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10656) · [LMX adapter: os.lm2:2673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2673)
@@ -3054,12 +3054,12 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\platform_hide_window`](../../docs/core_catalog/bindings/os.lm2#L2696)
+- [`os.platform_hide_window`](../../docs/core_catalog/bindings/os.lm2#L2696)
 
   **Форма вызова [`gb_platform_hide_window`](../../docs/core_catalog/bindings/os.lm2#L2696):**
 
   ```lm2
-  os\gb\platform_hide_window(input_p)
+  os.gb\platform_hide_window(input_p)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:9936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9936) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2682) · [gb.h:10702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10702) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2682)
@@ -3072,14 +3072,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\platform_init_with_opengl`](../../docs/core_catalog/bindings/os.lm2#L2479)
+- [`os.platform_init_with_opengl`](../../docs/core_catalog/bindings/os.lm2#L2479)
 
   OpenGL-рендеринг
 
   **Форма вызова [`gb_platform_init_with_opengl`](../../docs/core_catalog/bindings/os.lm2#L2479):**
 
   ```lm2
-  os\gb\platform_init_with_opengl(input_p input_window_title input_width input_height input_window_flags input_major input_minor input_core input_compatible)
+  os.gb\platform_init_with_opengl(input_p input_window_title input_width input_height input_window_flags input_major input_minor input_core input_compatible)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:9547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9547) · [LMX adapter: os.lm2:2460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2460) · [gb.h:10283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10283) · [LMX adapter: os.lm2:2460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2460)
@@ -3092,14 +3092,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\platform_init_with_software`](../../docs/core_catalog/bindings/os.lm2#L2455)
+- [`os.platform_init_with_software`](../../docs/core_catalog/bindings/os.lm2#L2455)
 
   Программный рендеринг
 
   **Форма вызова [`gb_platform_init_with_software`](../../docs/core_catalog/bindings/os.lm2#L2455):**
 
   ```lm2
-  os\gb\platform_init_with_software(input_p input_window_title input_width input_height input_window_flags)
+  os.gb\platform_init_with_software(input_p input_window_title input_width input_height input_window_flags)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:9538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9538) · [LMX adapter: os.lm2:2442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2442) · [gb.h:10278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10278) · [LMX adapter: os.lm2:2442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2442)
@@ -3112,12 +3112,12 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\platform_make_opengl_context_current`](../../docs/core_catalog/bindings/os.lm2#L2701)
+- [`os.platform_make_opengl_context_current`](../../docs/core_catalog/bindings/os.lm2#L2701)
 
   **Форма вызова [`gb_platform_make_opengl_context_current`](../../docs/core_catalog/bindings/os.lm2#L2701):**
 
   ```lm2
-  os\gb\platform_make_opengl_context_current(input_p)
+  os.gb\platform_make_opengl_context_current(input_p)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:9925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9925) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2682) · [gb.h:10694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10694) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2682)
@@ -3130,14 +3130,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\platform_set_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2437)
+- [`os.platform_set_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2437)
 
   Ручка UTF-8
 
   **Форма вызова [`gb_platform_set_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2437):**
 
   ```lm2
-  os\gb\platform_set_clipboard_text(input_p input_str)
+  os.gb\platform_set_clipboard_text(input_p input_str)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:9985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9985) · [LMX adapter: os.lm2:2430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2430) · [gb.h:10661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10661) · [LMX adapter: os.lm2:2430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2430)
@@ -3150,12 +3150,12 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\platform_set_controller_vibration`](../../docs/core_catalog/bindings/os.lm2#L2525)
+- [`os.platform_set_controller_vibration`](../../docs/core_catalog/bindings/os.lm2#L2525)
 
   **Форма вызова [`gb_platform_set_controller_vibration`](../../docs/core_catalog/bindings/os.lm2#L2525):**
 
   ```lm2
-  os\gb\platform_set_controller_vibration(input_p input_index input_left_motor input_right_motor)
+  os.gb\platform_set_controller_vibration(input_p input_index input_left_motor input_right_motor)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:9833](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9833) · [LMX adapter: os.lm2:2516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2516) · [gb.h:10652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10652) · [LMX adapter: os.lm2:2516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2516)
@@ -3168,12 +3168,12 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\platform_set_mouse_position`](../../docs/core_catalog/bindings/os.lm2#L2504)
+- [`os.platform_set_mouse_position`](../../docs/core_catalog/bindings/os.lm2#L2504)
 
   **Форма вызова [`gb_platform_set_mouse_position`](../../docs/core_catalog/bindings/os.lm2#L2504):**
 
   ```lm2
-  os\gb\platform_set_mouse_position(input_p input_x input_y)
+  os.gb\platform_set_mouse_position(input_p input_x input_y)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:9820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9820) · [LMX adapter: os.lm2:2497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2497) · [gb.h:10644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10644) · [LMX adapter: os.lm2:2497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2497)
@@ -3186,12 +3186,12 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\platform_set_window_position`](../../docs/core_catalog/bindings/os.lm2#L2511)
+- [`os.platform_set_window_position`](../../docs/core_catalog/bindings/os.lm2#L2511)
 
   **Форма вызова [`gb_platform_set_window_position`](../../docs/core_catalog/bindings/os.lm2#L2511):**
 
   ```lm2
-  os\gb\platform_set_window_position(input_p input_x input_y)
+  os.gb\platform_set_window_position(input_p input_x input_y)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:9846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9846) · [LMX adapter: os.lm2:2497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2497) · [gb.h:10670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10670) · [LMX adapter: os.lm2:2497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2497)
@@ -3204,7 +3204,7 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\platform_set_window_title`](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_29a693d83677efb4)
+- [`os.platform_set_window_title`](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_29a693d83677efb4)
 
   **Форма вызова `gb_platform_set_window_title`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -3218,12 +3218,12 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\platform_show_cursor`](../../docs/core_catalog/bindings/os.lm2#L2425)
+- [`os.platform_show_cursor`](../../docs/core_catalog/bindings/os.lm2#L2425)
 
   **Форма вызова [`gb_platform_show_cursor`](../../docs/core_catalog/bindings/os.lm2#L2425):**
 
   ```lm2
-  os\gb\platform_show_cursor(input_p input_show)
+  os.gb\platform_show_cursor(input_p input_show)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:9815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9815) · [LMX adapter: os.lm2:2419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2419) · [gb.h:10636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10636) · [LMX adapter: os.lm2:2419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2419)
@@ -3236,12 +3236,12 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\platform_show_window`](../../docs/core_catalog/bindings/os.lm2#L2706)
+- [`os.platform_show_window`](../../docs/core_catalog/bindings/os.lm2#L2706)
 
   **Форма вызова [`gb_platform_show_window`](../../docs/core_catalog/bindings/os.lm2#L2706):**
 
   ```lm2
-  os\gb\platform_show_window(input_p)
+  os.gb\platform_show_window(input_p)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:9931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9931) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2682) · [gb.h:10698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10698) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2682)
@@ -3254,12 +3254,12 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\platform_toggle_borderless`](../../docs/core_catalog/bindings/os.lm2#L2711)
+- [`os.platform_toggle_borderless`](../../docs/core_catalog/bindings/os.lm2#L2711)
 
   **Форма вызова [`gb_platform_toggle_borderless`](../../docs/core_catalog/bindings/os.lm2#L2711):**
 
   ```lm2
-  os\gb\platform_toggle_borderless(input_p)
+  os.gb\platform_toggle_borderless(input_p)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:9910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9910) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2682) · [gb.h:10690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10690) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2682)
@@ -3272,12 +3272,12 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\platform_toggle_fullscreen`](../../docs/core_catalog/bindings/os.lm2#L2415)
+- [`os.platform_toggle_fullscreen`](../../docs/core_catalog/bindings/os.lm2#L2415)
 
   **Форма вызова [`gb_platform_toggle_fullscreen`](../../docs/core_catalog/bindings/os.lm2#L2415):**
 
   ```lm2
-  os\gb\platform_toggle_fullscreen(input_p input_fullscreen_desktop)
+  os.gb\platform_toggle_fullscreen(input_p input_fullscreen_desktop)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:9869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9869) · [LMX adapter: os.lm2:2409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2409) · [gb.h:10686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10686) · [LMX adapter: os.lm2:2409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2409)
@@ -3290,12 +3290,12 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\platform_update`](../../docs/core_catalog/bindings/os.lm2#L2716)
+- [`os.platform_update`](../../docs/core_catalog/bindings/os.lm2#L2716)
 
   **Форма вызова [`gb_platform_update`](../../docs/core_catalog/bindings/os.lm2#L2716):**
 
   ```lm2
-  os\gb\platform_update(input_p)
+  os.gb\platform_update(input_p)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:9604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9604) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2682) · [gb.h:10488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10488) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2682)
@@ -3318,7 +3318,7 @@
 | `callback`, `userdata`, `window`, `interval`, `callbackParam`, `enabled` | Платформенные hooks получают `callback` и пользовательскими данными; iOS animation `callback` связан с `window` и интервалом кадров. `enabled` управляет iOS event pump. |
 | `pvsn`, `x` | APR version записывает версию в `pvsn`; `gb_is_power_of_two` проверяет целое `x`. |
 
-- [`os\GetSandbox`](../../docs/core_catalog/bindings/os.lm2#L7550)
+- [`os.GetSandbox`](../../docs/core_catalog/bindings/os.lm2#L7550)
 
   Получите изолированную среду приложения, если таковая имеется.
 
@@ -3327,7 +3327,7 @@
   **Форма вызова [`SDL_GetSandbox`](../../docs/core_catalog/bindings/os.lm2#L7550):**
 
   ```lm2
-  os\sdl\GetSandbox()
+  os.sdl\GetSandbox()
   ```
 
   <details>
@@ -3347,7 +3347,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\IsChromebook`](../../docs/core_catalog/bindings/os.lm2#L7762)
+- [`os.IsChromebook`](../../docs/core_catalog/bindings/os.lm2#L7762)
 
   Запросите, работает ли приложение на Chromebook.
 
@@ -3356,7 +3356,7 @@
   **Форма вызова [`SDL_IsChromebook`](../../docs/core_catalog/bindings/os.lm2#L7762):**
 
   ```lm2
-  os\sdl\IsChromebook()
+  os.sdl\IsChromebook()
   ```
 
   <details>
@@ -3378,7 +3378,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\IsDeXMode`](../../docs/core_catalog/bindings/os.lm2#L7769)
+- [`os.IsDeXMode`](../../docs/core_catalog/bindings/os.lm2#L7769)
 
   Запросите, работает ли приложение на док-станции Samsung DeX.
 
@@ -3387,7 +3387,7 @@
   **Форма вызова [`SDL_IsDeXMode`](../../docs/core_catalog/bindings/os.lm2#L7769):**
 
   ```lm2
-  os\sdl\IsDeXMode()
+  os.sdl\IsDeXMode()
   ```
 
   <details>
@@ -3409,7 +3409,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\IsTV`](../../docs/core_catalog/bindings/os.lm2#L7783)
+- [`os.IsTV`](../../docs/core_catalog/bindings/os.lm2#L7783)
 
   Запросите, является ли текущее устройство TV.
 
@@ -3418,7 +3418,7 @@
   **Форма вызова [`SDL_IsTV`](../../docs/core_catalog/bindings/os.lm2#L7783):**
 
   ```lm2
-  os\sdl\IsTV()
+  os.sdl\IsTV()
   ```
 
   <a id="worked-capi_c68521cf3f51f5a1"></a>
@@ -3428,7 +3428,7 @@
 
   ```lm2
   matches :int 0
-  flag :native_bool os\sdl\IsTV()
+  flag :native_bool os.sdl\IsTV()
   if: flag
       matches += 1
   ```
@@ -3456,7 +3456,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\IsTablet`](../../docs/core_catalog/bindings/os.lm2#L7790)
+- [`os.IsTablet`](../../docs/core_catalog/bindings/os.lm2#L7790)
 
   Запросить, является ли текущее устройство планшетом.
 
@@ -3465,7 +3465,7 @@
   **Форма вызова [`SDL_IsTablet`](../../docs/core_catalog/bindings/os.lm2#L7790):**
 
   ```lm2
-  os\sdl\IsTablet()
+  os.sdl\IsTablet()
   ```
 
   <details>
@@ -3489,7 +3489,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\SetLinuxThreadPriority`](../../docs/core_catalog/bindings/os.lm2#L7175)
+- [`os.SetLinuxThreadPriority`](../../docs/core_catalog/bindings/os.lm2#L7175)
 
   Устанавливает красивое значение UNIX для thread.
 
@@ -3498,7 +3498,7 @@
   **Форма вызова [`SDL_SetLinuxThreadPriority`](../../docs/core_catalog/bindings/os.lm2#L7175):**
 
   ```lm2
-  os\sdl\SetLinuxThreadPriority(input_threadID input_priority)
+  os.sdl\SetLinuxThreadPriority(input_threadID input_priority)
   ```
 
   <details>
@@ -3522,7 +3522,7 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\SetLinuxThreadPriorityAndPolicy`](../../docs/core_catalog/bindings/os.lm2#L7190)
+- [`os.SetLinuxThreadPriorityAndPolicy`](../../docs/core_catalog/bindings/os.lm2#L7190)
 
   Устанавливает приоритет (не хороший уровень) и политику планирования для thread.
 
@@ -3531,7 +3531,7 @@
   **Форма вызова [`SDL_SetLinuxThreadPriorityAndPolicy`](../../docs/core_catalog/bindings/os.lm2#L7190):**
 
   ```lm2
-  os\sdl\SetLinuxThreadPriorityAndPolicy(input_threadID input_sdlPriority input_schedPolicy)
+  os.sdl\SetLinuxThreadPriorityAndPolicy(input_threadID input_sdlPriority input_schedPolicy)
   ```
 
   <details>
@@ -3557,14 +3557,14 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\SetWindowsMessageHook`](../../docs/core_catalog/bindings/os.lm2#L7149)
+- [`os.SetWindowsMessageHook`](../../docs/core_catalog/bindings/os.lm2#L7149)
 
   Установите callback для каждого сообщения Windows, запускайте его перед TranslateMessage().
 
   **Форма вызова [`SDL_SetWindowsMessageHook`](../../docs/core_catalog/bindings/os.lm2#L7149):**
 
   ```lm2
-  os\sdl\SetWindowsMessageHook(input_callback input_userdata)
+  os.sdl\SetWindowsMessageHook(input_callback input_userdata)
   ```
 
   <details>
@@ -3591,14 +3591,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\SetX11EventHook`](../../docs/core_catalog/bindings/os.lm2#L7161)
+- [`os.SetX11EventHook`](../../docs/core_catalog/bindings/os.lm2#L7161)
 
   Установите callback для каждого события X11.
 
   **Форма вызова [`SDL_SetX11EventHook`](../../docs/core_catalog/bindings/os.lm2#L7161):**
 
   ```lm2
-  os\sdl\SetX11EventHook(input_callback input_userdata)
+  os.sdl\SetX11EventHook(input_callback input_userdata)
   ```
 
   <details>
@@ -3622,7 +3622,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`os\SetiOSAnimationCallback`](../../docs/core_catalog/bindings/os.lm2#L7507)
+- [`os.SetiOSAnimationCallback`](../../docs/core_catalog/bindings/os.lm2#L7507)
 
   Используйте эту function, чтобы установить callback анимации на Apple iOS.
 
@@ -3631,7 +3631,7 @@
   **Форма вызова [`SDL_SetiOSAnimationCallback`](../../docs/core_catalog/bindings/os.lm2#L7507):**
 
   ```lm2
-  os\sdl\SetiOSAnimationCallback(input_window input_interval input_callback input_callbackParam)
+  os.sdl\SetiOSAnimationCallback(input_window input_interval input_callback input_callbackParam)
   ```
 
   <details>
@@ -3675,14 +3675,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\SetiOSEventPump`](../../docs/core_catalog/bindings/os.lm2#L7517)
+- [`os.SetiOSEventPump`](../../docs/core_catalog/bindings/os.lm2#L7517)
 
   Используйте эту function, чтобы включить или отключить насос событий SDL на Apple iOS.
 
   **Форма вызова [`SDL_SetiOSEventPump`](../../docs/core_catalog/bindings/os.lm2#L7517):**
 
   ```lm2
-  os\sdl\SetiOSEventPump(input_enabled)
+  os.sdl\SetiOSEventPump(input_enabled)
   ```
 
   <details>
@@ -3708,14 +3708,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`os\version`](../../docs/core_catalog/bindings/os.lm2#L1522)
+- [`os.version`](../../docs/core_catalog/bindings/os.lm2#L1522)
 
   Возвращает информацию о версии APR в числовой форме.
 
   **Форма вызова [`apr_version`](../../docs/core_catalog/bindings/os.lm2#L1522):**
 
   ```lm2
-  os\apr\version(input_pvsn)
+  os.apr\version(input_pvsn)
   ```
 
   **Реализация C:** [version.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fversion.c&lang=ru#line-20)
@@ -3728,14 +3728,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\apu_version`](../../docs/core_catalog/bindings/os.lm2#L1967)
+- [`os.apu_version`](../../docs/core_catalog/bindings/os.lm2#L1967)
 
   Возвращает информацию о версии APR-util в числовой форме.
 
   **Форма вызова [`apu_version`](../../docs/core_catalog/bindings/os.lm2#L1967):**
 
   ```lm2
-  os\apr_util\apu_version(input_pvsn)
+  os.apr_util\apu_version(input_pvsn)
   ```
 
   **Реализация C:** [apu_version.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapu_version.c&lang=ru#line-22)
@@ -3748,14 +3748,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\is_power_of_two`](../../docs/core_catalog/bindings/os.lm2#L2169)
+- [`os.is_power_of_two`](../../docs/core_catalog/bindings/os.lm2#L2169)
 
   /////////////////////////////////////////////////////////////
 
   **Форма вызова [`gb_is_power_of_two`](../../docs/core_catalog/bindings/os.lm2#L2169):**
 
   ```lm2
-  os\gb\is_power_of_two(input_x)
+  os.gb\is_power_of_two(input_x)
   ```
 
   <details>
@@ -3781,7 +3781,7 @@
 
 `flags` — битовая маска SDL_INIT_*; выбранные подсистемы инициализируются или завершаются.
 
-- [`os\InitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L6949)
+- [`os.InitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L6949)
 
   function совместимости для инициализации библиотеки SDL.
 
@@ -3790,7 +3790,7 @@
   **Форма вызова [`SDL_InitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L6949):**
 
   ```lm2
-  os\sdl\InitSubSystem(input_flags)
+  os.sdl\InitSubSystem(input_flags)
   ```
 
   <a id="worked-capi_409294002a7c55de"></a>
@@ -3800,7 +3800,7 @@
 
   ```lm2
   matches :int 0
-  flag :native_bool os\sdl\InitSubSystem(flags)
+  flag :native_bool os.sdl\InitSubSystem(flags)
   if: flag
       matches += 1
   ```
@@ -3832,14 +3832,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\QuitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L6958)
+- [`os.QuitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L6958)
 
   Завершите работу определенных подсистем SDL.
 
   **Форма вызова [`SDL_QuitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L6958):**
 
   ```lm2
-  os\sdl\QuitSubSystem(input_flags)
+  os.sdl\QuitSubSystem(input_flags)
   ```
 
   <details>
@@ -3872,14 +3872,14 @@
 
 Аргументов нет: каждая функция сообщает SDL о названном в её имени событии жизненного цикла приложения.
 
-- [`os\OnApplicationDidChangeStatusBarOrientation`](../../docs/core_catalog/bindings/os.lm2#L7851)
+- [`os.OnApplicationDidChangeStatusBarOrientation`](../../docs/core_catalog/bindings/os.lm2#L7851)
 
   Пусть приложения iOS с внешней обработкой событий сообщают onApplicationDidChangeStatusBarOrientation.
 
   **Форма вызова [`SDL_OnApplicationDidChangeStatusBarOrientation`](../../docs/core_catalog/bindings/os.lm2#L7851):**
 
   ```lm2
-  os\sdl\OnApplicationDidChangeStatusBarOrientation()
+  os.sdl\OnApplicationDidChangeStatusBarOrientation()
   ```
 
   <details>
@@ -3903,14 +3903,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\OnApplicationDidEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L7857)
+- [`os.OnApplicationDidEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L7857)
 
   Пусть приложения iOS с внешней обработкой событий сообщают onApplicationDidEnterBackground.
 
   **Форма вызова [`SDL_OnApplicationDidEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L7857):**
 
   ```lm2
-  os\sdl\OnApplicationDidEnterBackground()
+  os.sdl\OnApplicationDidEnterBackground()
   ```
 
   <details>
@@ -3934,14 +3934,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\OnApplicationDidEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L7863)
+- [`os.OnApplicationDidEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L7863)
 
   Пусть приложения iOS с внешней обработкой событий сообщают onApplicationDidBecomeActive.
 
   **Форма вызова [`SDL_OnApplicationDidEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L7863):**
 
   ```lm2
-  os\sdl\OnApplicationDidEnterForeground()
+  os.sdl\OnApplicationDidEnterForeground()
   ```
 
   <details>
@@ -3965,14 +3965,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\OnApplicationDidReceiveMemoryWarning`](../../docs/core_catalog/bindings/os.lm2#L7869)
+- [`os.OnApplicationDidReceiveMemoryWarning`](../../docs/core_catalog/bindings/os.lm2#L7869)
 
   Пусть приложения iOS с внешней обработкой событий сообщают onApplicationDidReceiveMemoryWarning.
 
   **Форма вызова [`SDL_OnApplicationDidReceiveMemoryWarning`](../../docs/core_catalog/bindings/os.lm2#L7869):**
 
   ```lm2
-  os\sdl\OnApplicationDidReceiveMemoryWarning()
+  os.sdl\OnApplicationDidReceiveMemoryWarning()
   ```
 
   <details>
@@ -3996,14 +3996,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\OnApplicationWillEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L7875)
+- [`os.OnApplicationWillEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L7875)
 
   Пусть приложения iOS с внешней обработкой событий сообщают onApplicationWillResignActive.
 
   **Форма вызова [`SDL_OnApplicationWillEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L7875):**
 
   ```lm2
-  os\sdl\OnApplicationWillEnterBackground()
+  os.sdl\OnApplicationWillEnterBackground()
   ```
 
   <details>
@@ -4027,14 +4027,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\OnApplicationWillEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L7881)
+- [`os.OnApplicationWillEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L7881)
 
   Пусть приложения iOS с внешней обработкой событий сообщают onApplicationWillEnterForeground.
 
   **Форма вызова [`SDL_OnApplicationWillEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L7881):**
 
   ```lm2
-  os\sdl\OnApplicationWillEnterForeground()
+  os.sdl\OnApplicationWillEnterForeground()
   ```
 
   <details>
@@ -4058,14 +4058,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\OnApplicationWillTerminate`](../../docs/core_catalog/bindings/os.lm2#L7887)
+- [`os.OnApplicationWillTerminate`](../../docs/core_catalog/bindings/os.lm2#L7887)
 
   Пусть приложения iOS с внешней обработкой событий сообщают onApplicationWillTerminate.
 
   **Форма вызова [`SDL_OnApplicationWillTerminate`](../../docs/core_catalog/bindings/os.lm2#L7887):**
 
   ```lm2
-  os\sdl\OnApplicationWillTerminate()
+  os.sdl\OnApplicationWillTerminate()
   ```
 
   <a id="worked-capi_a167feae4a3dd4e2"></a>
@@ -4075,7 +4075,7 @@
 
   ```lm2
   if: releasePending
-      os\sdl\OnApplicationWillTerminate()
+      os.sdl\OnApplicationWillTerminate()
       releasePending := 0
   ```
 
@@ -4110,14 +4110,14 @@
 
 Аргументов нет: результат — строка версии APR или APR-util.
 
-- [`os\version_string`](../../docs/core_catalog/bindings/os.lm2#L1419)
+- [`os.version_string`](../../docs/core_catalog/bindings/os.lm2#L1419)
 
   Верните информацию о версии APR в виде string.
 
   **Форма вызова [`apr_version_string`](../../docs/core_catalog/bindings/os.lm2#L1419):**
 
   ```lm2
-  os\apr\version_string()
+  os.apr\version_string()
   ```
 
   <a id="worked-capi_593dc0c95709b738"></a>
@@ -4126,7 +4126,7 @@
   Сохраним адрес, возвращённый `version_string`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: address :@char os\apr\version_string()
+  const: address :@char os.apr\version_string()
   hasAddress :int (address != 0)
   ```
 
@@ -4142,14 +4142,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`os\apu_version_string`](../../docs/core_catalog/bindings/os.lm2#L1943)
+- [`os.apu_version_string`](../../docs/core_catalog/bindings/os.lm2#L1943)
 
   Верните информацию о версии APU в виде string.
 
   **Форма вызова [`apu_version_string`](../../docs/core_catalog/bindings/os.lm2#L1943):**
 
   ```lm2
-  os\apr_util\apu_version_string()
+  os.apr_util\apu_version_string()
   ```
 
   **Реализация C:** [apu_version.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapu_version.c&lang=ru#line-34)
@@ -4173,7 +4173,7 @@
 | `ostime`, `aprtime`, `cont` | APR native-time get/put преобразует системное время и время APR; `cont` владеет созданным представлением. |
 | `ms` | `gb_sleep_ms` задаёт задержку в миллисекундах; yield и utc_time_now вызываются без аргументов. |
 
-- [`os\SetHintWithPriority`](../../docs/core_catalog/bindings/os.lm2#L7283)
+- [`os.SetHintWithPriority`](../../docs/core_catalog/bindings/os.lm2#L7283)
 
   Установите подсказку с определенным приоритетом.
 
@@ -4182,7 +4182,7 @@
   **Форма вызова [`SDL_SetHintWithPriority`](../../docs/core_catalog/bindings/os.lm2#L7283):**
 
   ```lm2
-  os\sdl\SetHintWithPriority(input_name input_value input_priority)
+  os.sdl\SetHintWithPriority(input_name input_value input_priority)
   ```
 
   <a id="worked-capi_c56436fd822f9f31"></a>
@@ -4192,7 +4192,7 @@
 
   ```lm2
   matches :int 0
-  flag :native_bool os\sdl\SetHintWithPriority(name givenValue priority)
+  flag :native_bool os.sdl\SetHintWithPriority(name givenValue priority)
   if: flag
       matches += 1
   ```
@@ -4225,14 +4225,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\os_exp_time_get`](../../docs/core_catalog/bindings/os.lm2#L1159)
+- [`os.os_exp_time_get`](../../docs/core_catalog/bindings/os.lm2#L1159)
 
   Получите развернутое время в собственном format платформы.
 
   **Форма вызова [`apr_os_exp_time_get`](../../docs/core_catalog/bindings/os.lm2#L1159):**
 
   ```lm2
-  os\apr\os_exp_time_get(input_ostime input_aprtime)
+  os.apr\os_exp_time_get(input_ostime input_aprtime)
   ```
 
   **Реализация C — варианты исходников:** [unix/time.c:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=ru#line-184) · [win32/time.c:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=ru#line-274)
@@ -4245,14 +4245,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\os_exp_time_put`](../../docs/core_catalog/bindings/os.lm2#L971)
+- [`os.os_exp_time_put`](../../docs/core_catalog/bindings/os.lm2#L971)
 
   Поместите время в разобранном виде в format APR.
 
   **Форма вызова [`apr_os_exp_time_put`](../../docs/core_catalog/bindings/os.lm2#L971):**
 
   ```lm2
-  os\apr\os_exp_time_put(input_aprtime input_ostime input_cont)
+  os.apr\os_exp_time_put(input_aprtime input_ostime input_cont)
   ```
 
   **Реализация C — варианты исходников:** [unix/time.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=ru#line-214) · [win32/time.c:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=ru#line-298)
@@ -4265,14 +4265,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\os_imp_time_get`](../../docs/core_catalog/bindings/os.lm2#L1172)
+- [`os.os_imp_time_get`](../../docs/core_catalog/bindings/os.lm2#L1172)
 
   Получите сжатое время в собственном format платформы.
 
   **Форма вызова [`apr_os_imp_time_get`](../../docs/core_catalog/bindings/os.lm2#L1172):**
 
   ```lm2
-  os\apr\os_imp_time_get(input_ostime input_aprtime)
+  os.apr\os_imp_time_get(input_ostime input_aprtime)
   ```
 
   **Реализация C — варианты исходников:** [unix/time.c:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=ru#line-176) · [win32/time.c:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=ru#line-266)
@@ -4285,14 +4285,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\os_imp_time_put`](../../docs/core_catalog/bindings/os.lm2#L986)
+- [`os.os_imp_time_put`](../../docs/core_catalog/bindings/os.lm2#L986)
 
   Поместите сжатое время в format APR.
 
   **Форма вызова [`apr_os_imp_time_put`](../../docs/core_catalog/bindings/os.lm2#L986):**
 
   ```lm2
-  os\apr\os_imp_time_put(input_aprtime input_ostime input_cont)
+  os.apr\os_imp_time_put(input_aprtime input_ostime input_cont)
   ```
 
   **Реализация C — варианты исходников:** [unix/time.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=ru#line-206) · [win32/time.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=ru#line-288)
@@ -4305,12 +4305,12 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\sleep_ms`](../../docs/core_catalog/bindings/os.lm2#L2774)
+- [`os.sleep_ms`](../../docs/core_catalog/bindings/os.lm2#L2774)
 
   **Форма вызова [`gb_sleep_ms`](../../docs/core_catalog/bindings/os.lm2#L2774):**
 
   ```lm2
-  os\gb\sleep_ms(input_ms)
+  os.gb\sleep_ms(input_ms)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:8745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8745) · [LMX adapter: os.lm2:2770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2770) · [gb.h:8795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8795) · [LMX adapter: os.lm2:2770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2770)
@@ -4323,12 +4323,12 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\utc_time_now`](../../docs/core_catalog/bindings/os.lm2#L2614)
+- [`os.utc_time_now`](../../docs/core_catalog/bindings/os.lm2#L2614)
 
   **Форма вызова [`gb_utc_time_now`](../../docs/core_catalog/bindings/os.lm2#L2614):**
 
   ```lm2
-  os\gb\utc_time_now()
+  os.gb\utc_time_now()
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:8734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8734) · [LMX adapter: os.lm2:2603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2603) · [gb.h:8778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8778) · [LMX adapter: os.lm2:2603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2603)
@@ -4341,12 +4341,12 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\yield`](../../docs/core_catalog/bindings/os.lm2#L2636)
+- [`os.yield`](../../docs/core_catalog/bindings/os.lm2#L2636)
 
   **Форма вызова [`gb_yield`](../../docs/core_catalog/bindings/os.lm2#L2636):**
 
   ```lm2
-  os\gb\yield()
+  os.gb\yield()
   ```
 
   **Реализация в заголовке:** [gb.h:8976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8976) · [LMX adapter: os.lm2:2617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2617)
@@ -4359,14 +4359,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\yield_thread`](../../docs/core_catalog/bindings/os.lm2#L2642)
+- [`os.yield_thread`](../../docs/core_catalog/bindings/os.lm2#L2642)
 
   Заборы
 
   **Форма вызова [`gb_yield_thread`](../../docs/core_catalog/bindings/os.lm2#L2642):**
 
   ```lm2
-  os\gb\yield_thread()
+  os.gb\yield_thread()
   ```
 
   **Реализация в заголовке:** [gb.h:4539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4539) · [LMX adapter: os.lm2:2617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2617)
@@ -4390,7 +4390,7 @@
 | `fmt`, `varargs`, `ap`, `statcode`, `buf`, `bufsize` | SetError форматирует текст ошибки; `apr_strerror` преобразует `statcode` в строку с заданной ёмкость в байтах. |
 | `szName`, `szHookName`, `pfn`, `nOrder`, `aszPre`, `aszSucc`, `aHooks` | APR hooks регистрируются по имени с функцией, порядком и зависимостями before/after; `aHooks` задаёт сортируемый набор. |
 
-- [`os\AddHintCallback`](../../docs/core_catalog/bindings/os.lm2#L7220)
+- [`os.AddHintCallback`](../../docs/core_catalog/bindings/os.lm2#L7220)
 
   Добавьте function для просмотра конкретной подсказки.
 
@@ -4399,7 +4399,7 @@
   **Форма вызова [`SDL_AddHintCallback`](../../docs/core_catalog/bindings/os.lm2#L7220):**
 
   ```lm2
-  os\sdl\AddHintCallback(input_name input_callback input_userdata)
+  os.sdl\AddHintCallback(input_name input_callback input_userdata)
   ```
 
   <details>
@@ -4425,7 +4425,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\GetHint`](../../docs/core_catalog/bindings/os.lm2#L7003)
+- [`os.GetHint`](../../docs/core_catalog/bindings/os.lm2#L7003)
 
   Получите значение подсказки.
 
@@ -4434,7 +4434,7 @@
   **Форма вызова [`SDL_GetHint`](../../docs/core_catalog/bindings/os.lm2#L7003):**
 
   ```lm2
-  os\sdl\GetHint(input_name)
+  os.sdl\GetHint(input_name)
   ```
 
   <details>
@@ -4459,7 +4459,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\GetHintBoolean`](../../docs/core_catalog/bindings/os.lm2#L7330)
+- [`os.GetHintBoolean`](../../docs/core_catalog/bindings/os.lm2#L7330)
 
   Получите boolean значение переменной подсказки.
 
@@ -4468,7 +4468,7 @@
   **Форма вызова [`SDL_GetHintBoolean`](../../docs/core_catalog/bindings/os.lm2#L7330):**
 
   ```lm2
-  os\sdl\GetHintBoolean(input_name input_default_value)
+  os.sdl\GetHintBoolean(input_name input_default_value)
   ```
 
   <a id="worked-capi_a023738841552e12"></a>
@@ -4478,7 +4478,7 @@
 
   ```lm2
   matches :int 0
-  flag :native_bool os\sdl\GetHintBoolean(name default_value)
+  flag :native_bool os.sdl\GetHintBoolean(name default_value)
   if: flag
       matches += 1
   ```
@@ -4507,14 +4507,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\RemoveHintCallback`](../../docs/core_catalog/bindings/os.lm2#L7233)
+- [`os.RemoveHintCallback`](../../docs/core_catalog/bindings/os.lm2#L7233)
 
   Удалить function, наблюдающую за конкретной подсказкой.
 
   **Форма вызова [`SDL_RemoveHintCallback`](../../docs/core_catalog/bindings/os.lm2#L7233):**
 
   ```lm2
-  os\sdl\RemoveHintCallback(input_name input_callback input_userdata)
+  os.sdl\RemoveHintCallback(input_name input_callback input_userdata)
   ```
 
   <details>
@@ -4538,7 +4538,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\ResetHint`](../../docs/core_catalog/bindings/os.lm2#L7039)
+- [`os.ResetHint`](../../docs/core_catalog/bindings/os.lm2#L7039)
 
   Сбросьте подсказку к значению по умолчанию.
 
@@ -4547,7 +4547,7 @@
   **Форма вызова [`SDL_ResetHint`](../../docs/core_catalog/bindings/os.lm2#L7039):**
 
   ```lm2
-  os\sdl\ResetHint(input_name)
+  os.sdl\ResetHint(input_name)
   ```
 
   <details>
@@ -4574,14 +4574,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\ResetHints`](../../docs/core_catalog/bindings/os.lm2#L7899)
+- [`os.ResetHints`](../../docs/core_catalog/bindings/os.lm2#L7899)
 
   Сбросьте все подсказки к значениям по умолчанию.
 
   **Форма вызова [`SDL_ResetHints`](../../docs/core_catalog/bindings/os.lm2#L7899):**
 
   ```lm2
-  os\sdl\ResetHints()
+  os.sdl\ResetHints()
   ```
 
   <details>
@@ -4607,7 +4607,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\SetError`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4eb1dada236a9155)
+- [`os.SetError`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4eb1dada236a9155)
 
   Установите сообщение об ошибке SDL для текущего thread.
 
@@ -4650,7 +4650,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\SetErrorV`](../../docs/core_catalog/bindings/os.lm2#L7475)
+- [`os.SetErrorV`](../../docs/core_catalog/bindings/os.lm2#L7475)
 
   Установите сообщение об ошибке SDL для текущего thread.
 
@@ -4659,7 +4659,7 @@
   **Форма вызова [`SDL_SetErrorV`](../../docs/core_catalog/bindings/os.lm2#L7475):**
 
   ```lm2
-  os\sdl\SetErrorV(input_fmt input_ap)
+  os.sdl\SetErrorV(input_fmt input_ap)
   ```
 
   <details>
@@ -4687,7 +4687,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\SetHint`](../../docs/core_catalog/bindings/os.lm2#L7057)
+- [`os.SetHint`](../../docs/core_catalog/bindings/os.lm2#L7057)
 
   Установите подсказку с обычным приоритетом.
 
@@ -4696,7 +4696,7 @@
   **Форма вызова [`SDL_SetHint`](../../docs/core_catalog/bindings/os.lm2#L7057):**
 
   ```lm2
-  os\sdl\SetHint(input_name input_value)
+  os.sdl\SetHint(input_name input_value)
   ```
 
   <details>
@@ -4724,14 +4724,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\hook_debug_show`](../../docs/core_catalog/bindings/os.lm2#L1884)
+- [`os.hook_debug_show`](../../docs/core_catalog/bindings/os.lm2#L1884)
 
   Выведите всю информацию о текущем хуке. Это используется в целях отладки.
 
   **Форма вызова [`apr_hook_debug_show`](../../docs/core_catalog/bindings/os.lm2#L1884):**
 
   ```lm2
-  os\apr_util\hook_debug_show(input_szName input_aszPre input_aszSucc)
+  os.apr_util\hook_debug_show(input_szName input_aszPre input_aszSucc)
   ```
 
   **Реализация C:** [apr_hooks.c:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=ru#line-286)
@@ -4744,14 +4744,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\hook_deregister_all`](../../docs/core_catalog/bindings/os.lm2#L1951)
+- [`os.hook_deregister_all`](../../docs/core_catalog/bindings/os.lm2#L1951)
 
   Удалить все зарегистрированные на данный момент function.
 
   **Форма вызова [`apr_hook_deregister_all`](../../docs/core_catalog/bindings/os.lm2#L1951):**
 
   ```lm2
-  os\apr_util\hook_deregister_all()
+  os.apr_util\hook_deregister_all()
   ```
 
   **Реализация C:** [apr_hooks.c:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=ru#line-266)
@@ -4764,14 +4764,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\hook_sort_all`](../../docs/core_catalog/bindings/os.lm2#L1957)
+- [`os.hook_sort_all`](../../docs/core_catalog/bindings/os.lm2#L1957)
 
   Сортировка всех зарегистрированных function для данного хука.
 
   **Форма вызова [`apr_hook_sort_all`](../../docs/core_catalog/bindings/os.lm2#L1957):**
 
   ```lm2
-  os\apr_util\hook_sort_all()
+  os.apr_util\hook_sort_all()
   ```
 
   **Реализация C:** [apr_hooks.c:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=ru#line-244)
@@ -4784,14 +4784,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\hook_sort_register`](../../docs/core_catalog/bindings/os.lm2#L1907)
+- [`os.hook_sort_register`](../../docs/core_catalog/bindings/os.lm2#L1907)
 
   Зарегистрируйте function-перехватчик для сортировки.
 
   **Форма вызова [`apr_hook_sort_register`](../../docs/core_catalog/bindings/os.lm2#L1907):**
 
   ```lm2
-  os\apr_util\hook_sort_register(input_szHookName input_aHooks)
+  os.apr_util\hook_sort_register(input_szHookName input_aHooks)
   ```
 
   **Реализация C:** [apr_hooks.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=ru#line-229)
@@ -4804,14 +4804,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\optional_hook_add`](../../docs/core_catalog/bindings/os.lm2#L1871)
+- [`os.optional_hook_add`](../../docs/core_catalog/bindings/os.lm2#L1871)
 
   function для реализации макроса APR_OPTIONAL_HOOK
 
   **Форма вызова [`apr_optional_hook_add`](../../docs/core_catalog/bindings/os.lm2#L1871):**
 
   ```lm2
-  os\apr_util\optional_hook_add(input_szName input_pfn input_aszPre input_aszSucc input_nOrder)
+  os.apr_util\optional_hook_add(input_szName input_pfn input_aszPre input_aszSucc input_nOrder)
   ```
 
   <details>
@@ -4831,14 +4831,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\optional_hook_get`](../../docs/core_catalog/bindings/os.lm2#L1820)
+- [`os.optional_hook_get`](../../docs/core_catalog/bindings/os.lm2#L1820)
 
   **Результат:** structure хука для данного хука
 
   **Форма вызова [`apr_optional_hook_get`](../../docs/core_catalog/bindings/os.lm2#L1820):**
 
   ```lm2
-  os\apr_util\optional_hook_get(input_szName)
+  os.apr_util\optional_hook_get(input_szName)
   ```
 
   **Реализация C:** [apr_hooks.c:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=ru#line-324)
@@ -4851,14 +4851,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\strerror`](../../docs/core_catalog/bindings/os.lm2#L441)
+- [`os.strerror`](../../docs/core_catalog/bindings/os.lm2#L441)
 
   Возвращает удобочитаемую string, описывающую указанную ошибку.
 
   **Форма вызова [`apr_strerror`](../../docs/core_catalog/bindings/os.lm2#L441):**
 
   ```lm2
-  os\apr\strerror(input_statcode input_buf input_bufsize)
+  os.apr\strerror(input_statcode input_buf input_bufsize)
   ```
 
   **Реализация C:** [errorcodes.c:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Ferrorcodes.c&lang=ru#line-416)
@@ -4882,7 +4882,7 @@
 
 `appname`, `appversion`, `appidentifier` задают основные metadata приложения. Для отдельного свойства `name` выбирает ключ, `value` задаёт значение; операция чтения возвращает сохранённую строку.
 
-- [`os\GetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L6996)
+- [`os.GetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L6996)
 
   Получите метаданные о вашем приложении.
 
@@ -4891,7 +4891,7 @@
   **Форма вызова [`SDL_GetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L6996):**
 
   ```lm2
-  os\sdl\GetAppMetadataProperty(input_name)
+  os.sdl\GetAppMetadataProperty(input_name)
   ```
 
   <details>
@@ -4918,7 +4918,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\SetAppMetadata`](../../docs/core_catalog/bindings/os.lm2#L6984)
+- [`os.SetAppMetadata`](../../docs/core_catalog/bindings/os.lm2#L6984)
 
   Укажите основные метаданные о вашем приложении.
 
@@ -4927,7 +4927,7 @@
   **Форма вызова [`SDL_SetAppMetadata`](../../docs/core_catalog/bindings/os.lm2#L6984):**
 
   ```lm2
-  os\sdl\SetAppMetadata(input_appname input_appversion input_appidentifier)
+  os.sdl\SetAppMetadata(input_appname input_appversion input_appidentifier)
   ```
 
   <a id="worked-capi_00cb291fde5be83f"></a>
@@ -4937,7 +4937,7 @@
 
   ```lm2
   matches :int 0
-  flag :native_bool os\sdl\SetAppMetadata(appname appversion appidentifier)
+  flag :native_bool os.sdl\SetAppMetadata(appname appversion appidentifier)
   if: flag
       matches += 1
   ```
@@ -4978,12 +4978,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\SetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L7049)
+- [`os.SetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L7049)
 
   **Форма вызова [`SDL_SetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L7049):**
 
   ```lm2
-  os\sdl\SetAppMetadataProperty(input_name input_value)
+  os.sdl\SetAppMetadataProperty(input_name input_value)
   ```
 
   **Реализация C:** [SDL.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=ru#line-149)
@@ -5005,7 +5005,7 @@
 | `flags`, `argc`, `argv`, `env` | SDL `flags` выбирает подсистемы; APR app init получает `argv`/environment и обновляет параметры согласно платформенному startup. |
 | `a`, `core`, `thread` | GB affinity `a` хранит топологию CPU; `core`/`thread` выбирает доступный аппаратный поток для привязки. |
 
-- [`os\Init`](../../docs/core_catalog/bindings/os.lm2#L6942)
+- [`os.Init`](../../docs/core_catalog/bindings/os.lm2#L6942)
 
   Инициализировать библиотеку SDL.
 
@@ -5014,7 +5014,7 @@
   **Форма вызова [`SDL_Init`](../../docs/core_catalog/bindings/os.lm2#L6942):**
 
   ```lm2
-  os\sdl\Init(input_flags)
+  os.sdl\Init(input_flags)
   ```
 
   <a id="worked-capi_2aa61475695e0c60"></a>
@@ -5024,7 +5024,7 @@
 
   ```lm2
   matches :int 0
-  flag :native_bool os\sdl\Init(flags)
+  flag :native_bool os.sdl\Init(flags)
   if: flag
       matches += 1
   ```
@@ -5078,14 +5078,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\Quit`](../../docs/core_catalog/bindings/os.lm2#L7893)
+- [`os.Quit`](../../docs/core_catalog/bindings/os.lm2#L7893)
 
   Завершить работу всех инициализированных подсистем и освободить их ресурсы.
 
   **Форма вызова [`SDL_Quit`](../../docs/core_catalog/bindings/os.lm2#L7893):**
 
   ```lm2
-  os\sdl\Quit()
+  os.sdl\Quit()
   ```
 
   <details>
@@ -5114,7 +5114,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\WasInit`](../../docs/core_catalog/bindings/os.lm2#L6931)
+- [`os.WasInit`](../../docs/core_catalog/bindings/os.lm2#L6931)
 
   Получите mask указанных подсистем, которые в данный момент инициализированы.
 
@@ -5123,7 +5123,7 @@
   **Форма вызова [`SDL_WasInit`](../../docs/core_catalog/bindings/os.lm2#L6931):**
 
   ```lm2
-  os\sdl\WasInit(input_flags)
+  os.sdl\WasInit(input_flags)
   ```
 
   <details>
@@ -5148,14 +5148,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\app_initialize`](../../docs/core_catalog/bindings/os.lm2#L1035)
+- [`os.app_initialize`](../../docs/core_catalog/bindings/os.lm2#L1035)
 
   Настройте приложение с нормализованными argc, argv (и, возможно, env), чтобы справиться со странностями, специфичными для платформы, такими как службы Win32, кодовые страницы и сигналы. Это должна быть первая function, вызываемая для любой программы APR. См. apr_initialize(), если это потребитель библиотеки апреля. В противном случае этот вызов идентичен apr_initialize() и должен быть закрыт вызовом apr_terminate() в конце выполнения программы.
 
   **Форма вызова [`apr_app_initialize`](../../docs/core_catalog/bindings/os.lm2#L1035):**
 
   ```lm2
-  os\apr\app_initialize(input_argc input_argv input_env)
+  os.apr\app_initialize(input_argc input_argv input_env)
   ```
 
   Источник: [apr_general.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=ru#line-186) · [LMX adapter: os.lm2:1024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1024) · [apr_general.h:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=ru#line-198) · [LMX adapter: os.lm2:1024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1024)
@@ -5166,14 +5166,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\initialize`](../../docs/core_catalog/bindings/os.lm2#L1410)
+- [`os.initialize`](../../docs/core_catalog/bindings/os.lm2#L1410)
 
   Настройте любые внутренние structure данных APR. Это должна быть первая function, вызываемая для любой библиотеки APR. Безопасно вызывать apr_initialize несколько раз, пока apr_terminate() вызывается одинаковое количество раз. См. apr_app_initialize(), если это приложение, а не потребитель библиотеки апреля.
 
   **Форма вызова [`apr_initialize`](../../docs/core_catalog/bindings/os.lm2#L1410):**
 
   ```lm2
-  os\apr\initialize()
+  os.apr\initialize()
   ```
 
   **Реализация C — варианты исходников:** [netware/start.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fnetware%2Fstart.c&lang=ru#line-135) · [unix/start.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fstart.c&lang=ru#line-41) · [win32/start.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fwin32%2Fstart.c&lang=ru#line-170)
@@ -5200,20 +5200,20 @@
   MoreSystemsAprHashPool:
       return: int
       run:
-          Standard\assert(os\apr\initialize() = AprNative\APR_SUCCESS())
-          pool :@os\memory\apr\apr_pool_t 0
-          Standard\assert(os\memory\apr\pool_create_ex(@pool 0 0 0) = AprNative\APR_SUCCESS())
-          settings :@seq\apr\apr_hash_t seq\apr\hash_make(pool)
+          Standard\assert(os.apr\initialize() = AprNative\APR_SUCCESS())
+          pool :@os.memory\apr\apr_pool_t 0
+          Standard\assert(os.memory\apr\pool_create_ex(@pool 0 0 0) = AprNative\APR_SUCCESS())
+          settings :@seq.apr\apr_hash_t seq.apr\hash_make(pool)
           Standard\assert(settings != 0)
-          seq\apr\hash_set(settings "host" AprNative\APR_HASH_KEY_STRING() "localhost")
-          seq\apr\hash_set(settings "port" AprNative\APR_HASH_KEY_STRING() "8080")
-          Standard\assert(seq\apr\hash_count(settings) = 2)
-          port :@char seq\apr\hash_get(settings "port" AprNative\APR_HASH_KEY_STRING())
+          seq.apr\hash_set(settings "host" AprNative\APR_HASH_KEY_STRING() "localhost")
+          seq.apr\hash_set(settings "port" AprNative\APR_HASH_KEY_STRING() "8080")
+          Standard\assert(seq.apr\hash_count(settings) = 2)
+          port :@char seq.apr\hash_get(settings "port" AprNative\APR_HASH_KEY_STRING())
           Standard\assert(port != 0 && Standard\strcmp(port "8080") = 0)
-          seq\apr\hash_set(settings "host" AprNative\APR_HASH_KEY_STRING() 0)
-          Standard\assert(seq\apr\hash_count(settings) = 1 && seq\apr\hash_get(settings "host" AprNative\APR_HASH_KEY_STRING()) = 0)
-          os\memory\apr\pool_destroy(pool)
-          os\apr\terminate()
+          seq.apr\hash_set(settings "host" AprNative\APR_HASH_KEY_STRING() 0)
+          Standard\assert(seq.apr\hash_count(settings) = 1 && seq.apr\hash_get(settings "host" AprNative\APR_HASH_KEY_STRING()) = 0)
+          os.memory\apr\pool_destroy(pool)
+          os.apr\terminate()
           Standard\puts("APR settings: port=8080; host removed")
           return: 0
   ```
@@ -5222,14 +5222,14 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_apr_hash_pool.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_apr_hash_pool.lm3&lang=ru&ref=main#line-1)
 
-- [`os\terminate`](../../docs/core_catalog/bindings/os.lm2#L1430)
+- [`os.terminate`](../../docs/core_catalog/bindings/os.lm2#L1430)
 
   Уничтожьте все внутренние structure данных APR, которые не были удалены автоматически. apr_terminate необходимо вызывать один раз для каждого вызова apr_initialize() или apr_app_initialize(). Программа APR должна вызвать эту function при завершении работы после прекращения использования служб APR. Разработчики APR предлагают использовать atexit(apr_terminate) для обеспечения этого вызова. При использовании APR из языка, отличного от C, который имеет проблемы с calling convention, вместо этого используйте apr_terminate2().
 
   **Форма вызова [`apr_terminate`](../../docs/core_catalog/bindings/os.lm2#L1430):**
 
   ```lm2
-  os\apr\terminate()
+  os.apr\terminate()
   ```
 
   <details>
@@ -5249,14 +5249,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\terminate2`](../../docs/core_catalog/bindings/os.lm2#L1439)
+- [`os.terminate2`](../../docs/core_catalog/bindings/os.lm2#L1439)
 
   Уничтожьте все внутренние structure данных APR, которые не были удалены автоматически, аналогично apr_terminate(). Программа APR должна вызвать function apr_terminate() или apr_terminate2 после завершения использования сервисов APR. Разработчики APR предлагают использовать `atexit`(apr_terminate) , чтобы убедиться в этом. apr_terminate2 существует для того, чтобы разрешить приложениям на языке, отличном от C, удалять apr, а apr_terminate() рекомендуется для приложений на языке C.
 
   **Форма вызова [`apr_terminate2`](../../docs/core_catalog/bindings/os.lm2#L1439):**
 
   ```lm2
-  os\apr\terminate2()
+  os.apr\terminate2()
   ```
 
   **Реализация C — варианты исходников:** [netware/start.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fnetware%2Fstart.c&lang=ru#line-200) · [unix/start.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fstart.c&lang=ru#line-86) · [win32/start.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fwin32%2Fstart.c&lang=ru#line-229)
@@ -5269,14 +5269,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\affinity_init`](../../docs/core_catalog/bindings/os.lm2#L2658)
+- [`os.affinity_init`](../../docs/core_catalog/bindings/os.lm2#L2658)
 
   важный TODO(счет): Этот gbAffinity для Linux нуждается в значительном улучшении! примечание (zangent): мне нужно прочитать /proc/cpuinfo, чтобы узнать количество thread на ядро.
 
   **Форма вызова [`gb_affinity_init`](../../docs/core_catalog/bindings/os.lm2#L2658):**
 
   ```lm2
-  os\gb\affinity_init(input_a)
+  os.gb\affinity_init(input_a)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:4951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4951) · [LMX adapter: os.lm2:2647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2647) · [gb.h:5027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5027) · [LMX adapter: os.lm2:2647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2647) · [gb.h:5085](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5085) · [LMX adapter: os.lm2:2647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2647)
@@ -5289,12 +5289,12 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\affinity_set`](../../docs/core_catalog/bindings/os.lm2#L2393)
+- [`os.affinity_set`](../../docs/core_catalog/bindings/os.lm2#L2393)
 
   **Форма вызова [`gb_affinity_set`](../../docs/core_catalog/bindings/os.lm2#L2393):**
 
   ```lm2
-  os\gb\affinity_set(input_a input_core input_thread)
+  os.gb\affinity_set(input_a input_core input_thread)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:5005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5005) · [LMX adapter: os.lm2:2385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2385) · [gb.h:5059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5059) · [LMX adapter: os.lm2:2385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2385) · [gb.h:5155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5155) · [LMX adapter: os.lm2:2385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2385)
@@ -5307,12 +5307,12 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\affinity_thread_count_for_core`](../../docs/core_catalog/bindings/os.lm2#L2380)
+- [`os.affinity_thread_count_for_core`](../../docs/core_catalog/bindings/os.lm2#L2380)
 
   **Форма вызова [`gb_affinity_thread_count_for_core`](../../docs/core_catalog/bindings/os.lm2#L2380):**
 
   ```lm2
-  os\gb\affinity_thread_count_for_core(input_a input_core)
+  os.gb\affinity_thread_count_for_core(input_a input_core)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:5021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5021) · [LMX adapter: os.lm2:2373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2373) · [gb.h:5075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5075) · [LMX adapter: os.lm2:2373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2373) · [gb.h:5159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5159) · [LMX adapter: os.lm2:2373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2373)
@@ -5331,14 +5331,14 @@ LDAP — протокол доступа к каталогу, например �
 
 После этого можно читать и менять параметры соединения. Номер `option` определяет тип значения. При записи `invalue` указывает на новое значение, при чтении `outvalue` — на место для результата. Подробности об ошибке доступны через `result_err`, пока существует пул `pool`.
 
-- [`os\apr_util\ldap_get_option`](../../docs/core_catalog/bindings/typed/os.lm2#L67)
+- [`os.apr_util\ldap_get_option`](../../docs/core_catalog/bindings/typed/os.lm2#L67)
 
   Читает параметр сеанса LDAP и записывает его значение по переданному адресу.
 
   **Форма вызова [`ldap_get_option`](../../docs/core_catalog/bindings/typed/os.lm2#L67):**
 
   ```lm2
-  os\apr_util\ldap_get_option(input_pool input_ldap input_option input_outvalue input_result_err)
+  os.apr_util\ldap_get_option(input_pool input_ldap input_option input_outvalue input_result_err)
   ```
 
   <a id="worked-capi_4aaa1548f62a4f22"></a>
@@ -5348,9 +5348,9 @@ LDAP — протокол доступа к каталогу, например �
 
   ```lm2
   version :int 0
-  detail :@os\apr_util\apr_ldap_err_t
+  detail :@os.apr_util\apr_ldap_err_t
   int:
-      status := os\apr_util\ldap_get_option(pool ldap 0x0011, @version, @detail)
+      status := os.apr_util\ldap_get_option(pool ldap 0x0011, @version, @detail)
       usesV3 := status = 0 && version = 3
   ```
 
@@ -5364,14 +5364,14 @@ LDAP — протокол доступа к каталогу, например �
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\apr_util\ldap_info`](../../docs/core_catalog/bindings/typed/os.lm2#L102)
+- [`os.apr_util\ldap_info`](../../docs/core_catalog/bindings/typed/os.lm2#L102)
 
   Записывает название используемой реализации LDAP в поле reason возвращаемой структуры.
 
   **Форма вызова [`ldap_info`](../../docs/core_catalog/bindings/typed/os.lm2#L102):**
 
   ```lm2
-  os\apr_util\ldap_info(input_pool input_result_err)
+  os.apr_util\ldap_info(input_pool input_result_err)
   ```
 
   <a id="worked-capi_4b413b6d75915493"></a>
@@ -5380,8 +5380,8 @@ LDAP — протокол доступа к каталогу, например �
   Узнаем, с какой реализацией LDAP собрана библиотека. Передадим действующий пул памяти APR и адрес переменной для ответа.
 
   ```lm2
-  info :@os\apr_util\apr_ldap_err_t
-  int: status := os\apr_util\ldap_info(pool, @info), ready := status = 0 && info != 0
+  info :@os.apr_util\apr_ldap_err_t
+  int: status := os.apr_util\ldap_info(pool, @info), ready := status = 0 && info != 0
   ```
 
   При успехе поле reason содержит название реализации. Прочитайте его до очистки пула.
@@ -5394,14 +5394,14 @@ LDAP — протокол доступа к каталогу, например �
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\apr_util\ldap_init`](../../docs/core_catalog/bindings/typed/os.lm2#L55)
+- [`os.apr_util\ldap_init`](../../docs/core_catalog/bindings/typed/os.lm2#L55)
 
   Создаёт объект подключения к каталогу LDAP с заданными именем сервера, портом и режимом защиты.
 
   **Форма вызова [`ldap_init`](../../docs/core_catalog/bindings/typed/os.lm2#L55):**
 
   ```lm2
-  os\apr_util\ldap_init(input_pool input_ldap input_hostname input_portno input_secure input_result_err)
+  os.apr_util\ldap_init(input_pool input_ldap input_hostname input_portno input_secure input_result_err)
   ```
 
   <a id="worked-capi_48c47bb17372a2ab"></a>
@@ -5410,9 +5410,9 @@ LDAP — протокол доступа к каталогу, например �
   Подготовим подключение к серверу из строки C host. Для LDAP поверх TLS выберем порт 636 и режим APR_LDAP_SSL с кодом 1.
 
   ```lm2
-  connection :@os\apr_util\LDAP
-  detail :@os\apr_util\apr_ldap_err_t
-  status :int os\apr_util\ldap_init(pool, @connection, host 636 1, @detail)
+  connection :@os.apr_util\LDAP
+  detail :@os.apr_util\apr_ldap_err_t
+  status :int os.apr_util\ldap_init(pool, @connection, host 636 1, @detail)
   ```
 
   Код 0 означает, что дескриптор подготовлен. Аутентификация в каталоге остаётся отдельным шагом.
@@ -5425,14 +5425,14 @@ LDAP — протокол доступа к каталогу, например �
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\apr_util\ldap_rebind_init`](../../docs/core_catalog/bindings/typed/os.lm2#L75)
+- [`os.apr_util\ldap_rebind_init`](../../docs/core_catalog/bindings/typed/os.lm2#L75)
 
   Подготавливает блокировку для таблицы повторной аутентификации при перенаправлении LDAP.
 
   **Форма вызова [`ldap_rebind_init`](../../docs/core_catalog/bindings/typed/os.lm2#L75):**
 
   ```lm2
-  os\apr_util\ldap_rebind_init(input_pool)
+  os.apr_util\ldap_rebind_init(input_pool)
   ```
 
   <a id="worked-capi_4d00e96a31030c5e"></a>
@@ -5441,7 +5441,7 @@ LDAP — протокол доступа к каталогу, например �
   Сервер каталога может перенаправить клиента на другой сервер. До запуска рабочих потоков подготовим таблицу для повторной аутентификации.
 
   ```lm2
-  os\apr_util\apr_status_t: status := os\apr_util\ldap_rebind_init(servicePool)
+  os.apr_util\apr_status_t: status := os.apr_util\ldap_rebind_init(servicePool)
   ready :int (status = 0)
   ```
 
@@ -5455,14 +5455,14 @@ LDAP — протокол доступа к каталогу, например �
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\apr_util\ldap_set_option`](../../docs/core_catalog/bindings/typed/os.lm2#L114)
+- [`os.apr_util\ldap_set_option`](../../docs/core_catalog/bindings/typed/os.lm2#L114)
 
   Меняет значение выбранного параметра сеанса LDAP.
 
   **Форма вызова [`ldap_set_option`](../../docs/core_catalog/bindings/typed/os.lm2#L114):**
 
   ```lm2
-  os\apr_util\ldap_set_option(input_pool input_ldap input_option input_invalue input_result_err)
+  os.apr_util\ldap_set_option(input_pool input_ldap input_option input_invalue input_result_err)
   ```
 
   <a id="worked-capi_2d6016c025484b8a"></a>
@@ -5472,8 +5472,8 @@ LDAP — протокол доступа к каталогу, например �
 
   ```lm2
   version :int 3
-  detail :@os\apr_util\apr_ldap_err_t
-  status :int os\apr_util\ldap_set_option(pool ldap 0x0011, @version, @detail)
+  detail :@os.apr_util\apr_ldap_err_t
+  status :int os.apr_util\ldap_set_option(pool ldap 0x0011, @version, @detail)
   ```
 
   При коде 0 сеанс использует выбранную версию. При ошибке проверьте описание причины через detail.
@@ -5486,14 +5486,14 @@ LDAP — протокол доступа к каталогу, например �
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\apr_util\ldap_ssl_deinit`](../../docs/core_catalog/bindings/typed/os.lm2#L82)
+- [`os.apr_util\ldap_ssl_deinit`](../../docs/core_catalog/bindings/typed/os.lm2#L82)
 
   Освобождает ресурсы, выделенные при инициализации защищённых соединений LDAP.
 
   **Форма вызова [`ldap_ssl_deinit`](../../docs/core_catalog/bindings/typed/os.lm2#L82):**
 
   ```lm2
-  os\apr_util\ldap_ssl_deinit()
+  os.apr_util\ldap_ssl_deinit()
   ```
 
   <a id="worked-capi_91fcfa5753909a00"></a>
@@ -5502,7 +5502,7 @@ LDAP — протокол доступа к каталогу, например �
   Перед перезапуском службы закроем все соединения LDAP и завершим работу подсистемы TLS.
 
   ```lm2
-  int: status := os\apr_util\ldap_ssl_deinit(), finished := status = 0
+  int: status := os.apr_util\ldap_ssl_deinit(), finished := status = 0
   ```
 
   При успехе получим 1. На платформах, где отдельная очистка не нужна, функция тоже возвращает код 0.
@@ -5515,14 +5515,14 @@ LDAP — протокол доступа к каталогу, например �
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\apr_util\ldap_ssl_init`](../../docs/core_catalog/bindings/typed/os.lm2#L93)
+- [`os.apr_util\ldap_ssl_init`](../../docs/core_catalog/bindings/typed/os.lm2#L93)
 
   Подготавливает поддержку защищённых соединений LDAP с учётом выбранного сертификата.
 
   **Форма вызова [`ldap_ssl_init`](../../docs/core_catalog/bindings/typed/os.lm2#L93):**
 
   ```lm2
-  os\apr_util\ldap_ssl_init(input_pool input_cert_auth_file input_cert_file_type input_result_err)
+  os.apr_util\ldap_ssl_init(input_pool input_cert_auth_file input_cert_file_type input_result_err)
   ```
 
   <a id="worked-capi_7a3cacdf1c29c9b0"></a>
@@ -5531,8 +5531,8 @@ LDAP — протокол доступа к каталогу, например �
   Подготовим подсистему TLS библиотеки LDAP без передачи файла сертификата на этом шаге. Тип файла 0 означает, что формат не задан.
 
   ```lm2
-  detail :@os\apr_util\apr_ldap_err_t
-  int: status := os\apr_util\ldap_ssl_init(pool 0 0, @detail), initialized := status = 0
+  detail :@os.apr_util\apr_ldap_err_t
+  int: status := os.apr_util\ldap_ssl_init(pool 0 0, @detail), initialized := status = 0
   ```
 
   Код 0 подтверждает завершение инициализации. Для проверки сертификата сервера потребуются настройки доверенных центров сертификации.
@@ -5554,14 +5554,14 @@ Skip list хранит элементы в заданном порядке ср�
 | `sl`, `p`, `to` | `sl` — skiplist; init создаёт её в pool `p`, preheight задаётся целым `to`. |
 | `XXX1`, `XXX2`, `myfree` | `XXX1`/`XXX2` — comparator-функции APR для порядка элементов и поиска; `myfree` вызывается для освобождаемого элемента. |
 
-- [`os\skiplist_destroy`](../../docs/core_catalog/bindings/os.lm2#L697)
+- [`os.skiplist_destroy`](../../docs/core_catalog/bindings/os.lm2#L697)
 
   Удалите каждый элемент из списка пропуска.
 
   **Форма вызова [`apr_skiplist_destroy`](../../docs/core_catalog/bindings/os.lm2#L697):**
 
   ```lm2
-  os\apr\skiplist_destroy(input_sl input_myfree)
+  os.apr\skiplist_destroy(input_sl input_myfree)
   ```
 
   **Реализация C:** [apr_skiplist.c:825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-825)
@@ -5574,14 +5574,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`os\skiplist_init`](../../docs/core_catalog/bindings/os.lm2#L1252)
+- [`os.skiplist_init`](../../docs/core_catalog/bindings/os.lm2#L1252)
 
   Выделение нового списка пропуска. В отличие от большинства function APR, пул не является обязательным. Если пул не указан, вместо него будут использоваться function heap стандартной библиотеки C.
 
   **Форма вызова [`apr_skiplist_init`](../../docs/core_catalog/bindings/os.lm2#L1252):**
 
   ```lm2
-  os\apr\skiplist_init(input_sl input_p)
+  os.apr\skiplist_init(input_sl input_p)
   ```
 
   **Реализация C:** [apr_skiplist.c:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-239)
@@ -5594,14 +5594,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\skiplist_set_compare`](../../docs/core_catalog/bindings/os.lm2#L672)
+- [`os.skiplist_set_compare`](../../docs/core_catalog/bindings/os.lm2#L672)
 
   Установите function сравнения, которые будут использоваться для поиска в списке пропуска. Если заменяются существующие function сравнения, index будет заменен во время этого вызова. Это потенциально дорогостоящая операция.
 
   **Форма вызова [`apr_skiplist_set_compare`](../../docs/core_catalog/bindings/os.lm2#L672):**
 
   ```lm2
-  os\apr\skiplist_set_compare(input_sl input_XXX1 input_XXX2)
+  os.apr\skiplist_set_compare(input_sl input_XXX1 input_XXX2)
   ```
 
   **Реализация C:** [apr_skiplist.c:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-258)
@@ -5614,14 +5614,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\skiplist_set_preheight`](../../docs/core_catalog/bindings/os.lm2#L718)
+- [`os.skiplist_set_preheight`](../../docs/core_catalog/bindings/os.lm2#L718)
 
   Установите предопределенную максимальную высоту для списка пропуска. Когда используется предварительная высота, высота каждого вставленного элемента вычисляется случайным образом до этой предварительной высоты вместо высоты текущего списка пропуска плюс высоты, используемой реализацией по умолчанию. Использование предварительной высоты, вероятно, может обеспечить большую справедливость с долгоживущими элементами (поскольку при адаптивной высоте предыдущие элементы могли быть созданы с низкой высотой, следовательно, самый длинный путь для достижения их, пока список пропуска растет).
 
   **Форма вызова [`apr_skiplist_set_preheight`](../../docs/core_catalog/bindings/os.lm2#L718):**
 
   ```lm2
-  os\apr\skiplist_set_preheight(input_sl input_to)
+  os.apr\skiplist_set_preheight(input_sl input_to)
   ```
 
   <a id="worked-capi_b22f932a198d4d51"></a>
@@ -5631,7 +5631,7 @@ Skip list хранит элементы в заданном порядке ср�
 
   ```lm2
   if: settingsChanged
-      os\apr\skiplist_set_preheight(sl to)
+      os.apr\skiplist_set_preheight(sl to)
       settingsChanged := 0
   ```
 
@@ -5664,12 +5664,12 @@ Skip list хранит элементы в заданном порядке ср�
 
 `a` — gbAffinity, ресурсы которого освобождает `gb_affinity_destroy`.
 
-- [`os\affinity_destroy`](../../docs/core_catalog/bindings/os.lm2#L2651)
+- [`os.affinity_destroy`](../../docs/core_catalog/bindings/os.lm2#L2651)
 
   **Форма вызова [`gb_affinity_destroy`](../../docs/core_catalog/bindings/os.lm2#L2651):**
 
   ```lm2
-  os\gb\affinity_destroy(input_a)
+  os.gb\affinity_destroy(input_a)
   ```
 
   <a id="worked-capi_2f9649307cb2c4d9"></a>
@@ -5679,7 +5679,7 @@ Skip list хранит элементы в заданном порядке ср�
 
   ```lm2
   if: releasePending
-      os\gb\affinity_destroy(a)
+      os.gb\affinity_destroy(a)
       releasePending := 0
   ```
 
@@ -5701,12 +5701,12 @@ Skip list хранит элементы в заданном порядке ср�
 
 `mask` — 64-битное целое; результат — количество единичных битов.
 
-- [`os\count_set_bits`](../../docs/core_catalog/bindings/os.lm2#L2793)
+- [`os.count_set_bits`](../../docs/core_catalog/bindings/os.lm2#L2793)
 
   **Форма вызова [`gb_count_set_bits`](../../docs/core_catalog/bindings/os.lm2#L2793):**
 
   ```lm2
-  os\gb\count_set_bits(input_mask)
+  os.gb\count_set_bits(input_mask)
   ```
 
   <a id="worked-capi_4d253ce1e719ffe9"></a>
@@ -5716,10 +5716,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   ```lm2
   ReadCountSetBits:
-      mask :os\gb\u64
-      return: os\gb\isize
+      mask :os.gb\u64
+      return: os.gb\isize
       run:
-          return: os\gb\count_set_bits(mask)
+          return: os.gb\count_set_bits(mask)
   ```
 
   При вызове `run` получим значение типа `isize`. Его можно передать следующему методу с таким же типом входа.
@@ -5740,12 +5740,12 @@ Skip list хранит элементы в заданном порядке ср�
 
 `s` — gbScratchMemory; `start` и `size` задают внешнюю область памяти и её длину в байтах для scratch allocator.
 
-- [`os\scratch_memory_init`](../../docs/core_catalog/bindings/os.lm2#L2552)
+- [`os.scratch_memory_init`](../../docs/core_catalog/bindings/os.lm2#L2552)
 
   **Форма вызова [`gb_scratch_memory_init`](../../docs/core_catalog/bindings/os.lm2#L2552):**
 
   ```lm2
-  os\gb\scratch_memory_init(input_s input_start input_size)
+  os.gb\scratch_memory_init(input_s input_start input_size)
   ```
 
   <a id="worked-capi_383a53f98977704b"></a>
@@ -5755,7 +5755,7 @@ Skip list хранит элементы в заданном порядке ср�
 
   ```lm2
   if: settingsChanged
-      os\gb\scratch_memory_init(s start size)
+      os.gb\scratch_memory_init(s start size)
       settingsChanged := 0
   ```
 
@@ -5777,12 +5777,12 @@ Skip list хранит элементы в заданном порядке ср�
 
 `modes` — выходной массив gbVideoMode, `max_mode_count` — его ёмкость в элементах. `get_fullscreen_modes` возвращает число записанных режимов; get_desktop вызывается без аргументов и возвращает текущий режим.
 
-- [`os\video_mode_get_desktop`](../../docs/core_catalog/bindings/os.lm2#L2600)
+- [`os.video_mode_get_desktop`](../../docs/core_catalog/bindings/os.lm2#L2600)
 
   **Форма вызова [`gb_video_mode_get_desktop`](../../docs/core_catalog/bindings/os.lm2#L2600):**
 
   ```lm2
-  os\gb\video_mode_get_desktop()
+  os.gb\video_mode_get_desktop()
   ```
 
   <a id="worked-capi_8279e7a9a52a15c4"></a>
@@ -5792,9 +5792,9 @@ Skip list хранит элементы в заданном порядке ср�
 
   ```lm2
   ReadVideoModeGetDesktop:
-      return: os\gb\gbVideoMode
+      return: os.gb\gbVideoMode
       run:
-          return: os\gb\video_mode_get_desktop()
+          return: os.gb\video_mode_get_desktop()
   ```
 
   При вызове `run` получим значение типа `gbVideoMode`. Его можно передать следующему методу с таким же типом входа.
@@ -5809,12 +5809,12 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\video_mode_get_fullscreen_modes`](../../docs/core_catalog/bindings/os.lm2#L2564)
+- [`os.video_mode_get_fullscreen_modes`](../../docs/core_catalog/bindings/os.lm2#L2564)
 
   **Форма вызова [`gb_video_mode_get_fullscreen_modes`](../../docs/core_catalog/bindings/os.lm2#L2564):**
 
   ```lm2
-  os\gb\video_mode_get_fullscreen_modes(input_modes input_max_mode_count)
+  os.gb\video_mode_get_fullscreen_modes(input_modes input_max_mode_count)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:9947](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9947) · [LMX adapter: os.lm2:2557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2557) · [gb.h:10736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10736) · [LMX adapter: os.lm2:2557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2557)
@@ -5841,7 +5841,7 @@ Skip list хранит элементы в заданном порядке ср�
 | `category`, `priority`, `fmt`, `varargs`, `ap` | Log получает категорию, уровень и строку формата с аргументами; SetLogPriority задаёт фильтр сообщений категории. |
 | `prefix`, `callback`, `userdata` | `prefix` задаёт строку уровня; `callback`/`userdata` устанавливает либо получает функцию вывода журнала. |
 
-- [`os\Log`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_03319629d92a113e)
+- [`os.Log`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_03319629d92a113e)
 
   Зарегистрируйте сообщение с помощью SDL_LOG_CATEGORY_APPLICATION и SDL_LOG_PRIORITY_INFO.
 
@@ -5878,7 +5878,7 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\LogCritical`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dbe0efbfd7bde1a3)
+- [`os.LogCritical`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dbe0efbfd7bde1a3)
 
   Зарегистрируйте сообщение с помощью SDL_LOG_PRIORITY_CRITICAL.
 
@@ -5915,7 +5915,7 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\LogDebug`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a7c83708eee6fea1)
+- [`os.LogDebug`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a7c83708eee6fea1)
 
   Зарегистрируйте сообщение с помощью SDL_LOG_PRIORITY_DEBUG.
 
@@ -5952,7 +5952,7 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\LogInfo`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b17672d9fdc60ce9)
+- [`os.LogInfo`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b17672d9fdc60ce9)
 
   Зарегистрируйте сообщение с помощью SDL_LOG_PRIORITY_INFO.
 
@@ -5989,7 +5989,7 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\LogMessage`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2a2aaec18f6532e8)
+- [`os.LogMessage`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2a2aaec18f6532e8)
 
   Зарегистрируйте сообщение с указанной категорией и приоритетом.
 
@@ -6026,14 +6026,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\LogMessageV`](../../docs/core_catalog/bindings/os.lm2#L7358)
+- [`os.LogMessageV`](../../docs/core_catalog/bindings/os.lm2#L7358)
 
   Зарегистрируйте сообщение с указанной категорией и приоритетом.
 
   **Форма вызова [`SDL_LogMessageV`](../../docs/core_catalog/bindings/os.lm2#L7358):**
 
   ```lm2
-  os\sdl\LogMessageV(input_category input_priority input_fmt input_ap)
+  os.sdl\LogMessageV(input_category input_priority input_fmt input_ap)
   ```
 
   <details>
@@ -6065,7 +6065,7 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\LogTrace`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_acd777fbb0962b24)
+- [`os.LogTrace`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_acd777fbb0962b24)
 
   Зарегистрируйте сообщение с помощью SDL_LOG_PRIORITY_TRACE.
 
@@ -6102,7 +6102,7 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\LogVerbose`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_93c5a19e10c5e37e)
+- [`os.LogVerbose`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_93c5a19e10c5e37e)
 
   Зарегистрируйте сообщение с помощью SDL_LOG_PRIORITY_VERBOSE.
 
@@ -6138,7 +6138,7 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\LogWarn`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_79b174b0ec5c4b5b)
+- [`os.LogWarn`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_79b174b0ec5c4b5b)
 
   Зарегистрируйте сообщение с помощью SDL_LOG_PRIORITY_WARN.
 
@@ -6175,7 +6175,7 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\GetNumLogicalCPUCores`](../../docs/core_catalog/bindings/os.lm2#L7626)
+- [`os.GetNumLogicalCPUCores`](../../docs/core_catalog/bindings/os.lm2#L7626)
 
   Получите количество доступных логических ядер CPU.
 
@@ -6184,7 +6184,7 @@ Skip list хранит элементы в заданном порядке ср�
   **Форма вызова [`SDL_GetNumLogicalCPUCores`](../../docs/core_catalog/bindings/os.lm2#L7626):**
 
   ```lm2
-  os\sdl\GetNumLogicalCPUCores()
+  os.sdl\GetNumLogicalCPUCores()
   ```
 
   <a id="worked-capi_9d9cdddf02e8d36c"></a>
@@ -6193,7 +6193,7 @@ Skip list хранит элементы в заданном порядке ср�
   Сравним результат `GetNumLogicalCPUCores` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured := os\sdl\GetNumLogicalCPUCores(), atLeast16 := measured >= 16
+  int: measured := os.sdl\GetNumLogicalCPUCores(), atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -6217,7 +6217,7 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\GetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L7080)
+- [`os.GetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L7080)
 
   Получите приоритет определенной категории журнала.
 
@@ -6226,7 +6226,7 @@ Skip list хранит элементы в заданном порядке ср�
   **Форма вызова [`SDL_GetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L7080):**
 
   ```lm2
-  os\sdl\GetLogPriority(input_category)
+  os.sdl\GetLogPriority(input_category)
   ```
 
   <details>
@@ -6250,14 +6250,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\SetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L7342)
+- [`os.SetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L7342)
 
   Установите приоритет определенной категории журнала.
 
   **Форма вызова [`SDL_SetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L7342):**
 
   ```lm2
-  os\sdl\SetLogPriority(input_category input_priority)
+  os.sdl\SetLogPriority(input_category input_priority)
   ```
 
   <details>
@@ -6283,7 +6283,7 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\SetLogPriorityPrefix`](../../docs/core_catalog/bindings/os.lm2#L7121)
+- [`os.SetLogPriorityPrefix`](../../docs/core_catalog/bindings/os.lm2#L7121)
 
   Установите текст, добавляемый в начало, для регистрации сообщений с заданным приоритетом.
 
@@ -6292,7 +6292,7 @@ Skip list хранит элементы в заданном порядке ср�
   **Форма вызова [`SDL_SetLogPriorityPrefix`](../../docs/core_catalog/bindings/os.lm2#L7121):**
 
   ```lm2
-  os\sdl\SetLogPriorityPrefix(input_priority input_prefix)
+  os.sdl\SetLogPriorityPrefix(input_priority input_prefix)
   ```
 
   <details>
@@ -6322,7 +6322,7 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\ClearError`](../../docs/core_catalog/bindings/os.lm2#L7657)
+- [`os.ClearError`](../../docs/core_catalog/bindings/os.lm2#L7657)
 
   Удалите все предыдущие сообщения об ошибках для этого thread.
 
@@ -6331,7 +6331,7 @@ Skip list хранит элементы в заданном порядке ср�
   **Форма вызова [`SDL_ClearError`](../../docs/core_catalog/bindings/os.lm2#L7657):**
 
   ```lm2
-  os\sdl\ClearError()
+  os.sdl\ClearError()
   ```
 
   <details>
@@ -6356,7 +6356,7 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\GetError`](../../docs/core_catalog/bindings/os.lm2#L7594)
+- [`os.GetError`](../../docs/core_catalog/bindings/os.lm2#L7594)
 
   Получить сообщение о последней ошибке, произошедшей в текущем thread.
 
@@ -6365,7 +6365,7 @@ Skip list хранит элементы в заданном порядке ср�
   **Форма вызова [`SDL_GetError`](../../docs/core_catalog/bindings/os.lm2#L7594):**
 
   ```lm2
-  os\sdl\GetError()
+  os.sdl\GetError()
   ```
 
   <details>
@@ -6402,7 +6402,7 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\LogError`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e03aba7bf5e45f79)
+- [`os.LogError`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e03aba7bf5e45f79)
 
   Зарегистрируйте сообщение с помощью SDL_LOG_PRIORITY_ERROR.
 
@@ -6439,7 +6439,7 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\OutOfMemory`](../../docs/core_catalog/bindings/os.lm2#L7797)
+- [`os.OutOfMemory`](../../docs/core_catalog/bindings/os.lm2#L7797)
 
   Установите ошибку, указывающую, что memory allocation не удалось.
 
@@ -6448,7 +6448,7 @@ Skip list хранит элементы в заданном порядке ср�
   **Форма вызова [`SDL_OutOfMemory`](../../docs/core_catalog/bindings/os.lm2#L7797):**
 
   ```lm2
-  os\sdl\OutOfMemory()
+  os.sdl\OutOfMemory()
   ```
 
   <details>
@@ -6472,7 +6472,7 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\GetDefaultLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7539)
+- [`os.GetDefaultLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7539)
 
   Получите function вывода журнала по умолчанию.
 
@@ -6481,7 +6481,7 @@ Skip list хранит элементы в заданном порядке ср�
   **Форма вызова [`SDL_GetDefaultLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7539):**
 
   ```lm2
-  os\sdl\GetDefaultLogOutputFunction()
+  os.sdl\GetDefaultLogOutputFunction()
   ```
 
   <details>
@@ -6506,14 +6506,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\GetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7461)
+- [`os.GetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7461)
 
   Получите текущую function вывода журнала.
 
   **Форма вызова [`SDL_GetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7461):**
 
   ```lm2
-  os\sdl\GetLogOutputFunction(input_callback input_userdata)
+  os.sdl\GetLogOutputFunction(input_callback input_userdata)
   ```
 
   <details>
@@ -6538,14 +6538,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\ResetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L7905)
+- [`os.ResetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L7905)
 
   Сбросьте все приоритеты по умолчанию.
 
   **Форма вызова [`SDL_ResetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L7905):**
 
   ```lm2
-  os\sdl\ResetLogPriorities()
+  os.sdl\ResetLogPriorities()
   ```
 
   <details>
@@ -6572,14 +6572,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\SetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7107)
+- [`os.SetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7107)
 
   Замените function вывода журнала по умолчанию на свою собственную.
 
   **Форма вызова [`SDL_SetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7107):**
 
   ```lm2
-  os\sdl\SetLogOutputFunction(input_callback input_userdata)
+  os.sdl\SetLogOutputFunction(input_callback input_userdata)
   ```
 
   <details>
@@ -6604,14 +6604,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\SetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L6968)
+- [`os.SetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L6968)
 
   Установите приоритет всех категорий журналов.
 
   **Форма вызова [`SDL_SetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L6968):**
 
   ```lm2
-  os\sdl\SetLogPriorities(input_priority)
+  os.sdl\SetLogPriorities(input_priority)
   ```
 
   <details>
@@ -6649,12 +6649,12 @@ Skip list хранит элементы в заданном порядке ср�
 | `i`, `is_down`, `prefix`, `condition`, `file`, `line`, `msg`, `varargs` | Endian swap получает целое `i`; key_state_update — новый признак нажатия. Assert handler получает условие, место и сообщение. |
 | `vm` | Описание области виртуальной памяти gb для очистки или сокращения. `lead_size` и `size` задают отступ сохраняемой области и её размер в байтах. |
 
-- [`os\dynamic_fn_register`](../../docs/core_catalog/bindings/os.lm2#L1895)
+- [`os.dynamic_fn_register`](../../docs/core_catalog/bindings/os.lm2#L1895)
 
   **Форма вызова [`apr_dynamic_fn_register`](../../docs/core_catalog/bindings/os.lm2#L1895):**
 
   ```lm2
-  os\apr_util\dynamic_fn_register(input_szName input_pfn)
+  os.apr_util\dynamic_fn_register(input_szName input_pfn)
   ```
 
   **Реализация C:** [apr_hooks.c:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=ru#line-384)
@@ -6667,14 +6667,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\dynamic_fn_retrieve`](../../docs/core_catalog/bindings/os.lm2#L1830)
+- [`os.dynamic_fn_retrieve`](../../docs/core_catalog/bindings/os.lm2#L1830)
 
   Частная function! не используйте!
 
   **Форма вызова [`apr_dynamic_fn_retrieve`](../../docs/core_catalog/bindings/os.lm2#L1830):**
 
   ```lm2
-  os\apr_util\dynamic_fn_retrieve(input_szName)
+  os.apr_util\dynamic_fn_retrieve(input_szName)
   ```
 
   **Реализация C:** [apr_hooks.c:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=ru#line-373)
@@ -6687,14 +6687,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\generate_random_bytes`](../../docs/core_catalog/bindings/os.lm2#L1389)
+- [`os.generate_random_bytes`](../../docs/core_catalog/bindings/os.lm2#L1389)
 
   Генерировать случайные byte.
 
   **Форма вызова [`apr_generate_random_bytes`](../../docs/core_catalog/bindings/os.lm2#L1389):**
 
   ```lm2
-  os\apr\generate_random_bytes(input_buf input_length)
+  os.apr\generate_random_bytes(input_buf input_length)
   ```
 
   <a id="worked-capi_83f41cb3509e3af4"></a>
@@ -6703,7 +6703,7 @@ Skip list хранит элементы в заданном порядке ср�
   Вызовем `generate_random_bytes` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  observed :os\apr\apr_status_t os\apr\generate_random_bytes(buf length)
+  observed :os.apr\apr_status_t os.apr\generate_random_bytes(buf length)
   matched :int (observed = expectedStatus)
   ```
 
@@ -6719,12 +6719,12 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\align_forward`](../../docs/core_catalog/bindings/os.lm2#L2322)
+- [`os.align_forward`](../../docs/core_catalog/bindings/os.lm2#L2322)
 
   **Форма вызова [`gb_align_forward`](../../docs/core_catalog/bindings/os.lm2#L2322):**
 
   ```lm2
-  os\gb\align_forward(input_ptr input_alignment)
+  os.gb\align_forward(input_ptr input_alignment)
   ```
 
   **Реализация в заголовке:** [gb.h:3638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-3638) · [LMX adapter: os.lm2:2315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2315)
@@ -6737,7 +6737,7 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\assert_handler`](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_a1413e0e84d174cd)
+- [`os.assert_handler`](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_a1413e0e84d174cd)
 
   **Форма вызова `gb_assert_handler`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -6751,14 +6751,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\binary_search`](../../docs/core_catalog/bindings/os.lm2#L2223)
+- [`os.binary_search`](../../docs/core_catalog/bindings/os.lm2#L2223)
 
   Возвращает index или -1, если не найден.
 
   **Форма вызова [`gb_binary_search`](../../docs/core_catalog/bindings/os.lm2#L2223):**
 
   ```lm2
-  os\gb\binary_search(input_base input_count input_size input_key input_compare_proc)
+  os.gb\binary_search(input_base input_count input_size input_key input_compare_proc)
   ```
 
   **Реализация в заголовке:** [gb.h:5954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5954) · [LMX adapter: os.lm2:2210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2210)
@@ -6771,14 +6771,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\default_resize_align`](../../docs/core_catalog/bindings/os.lm2#L2240)
+- [`os.default_resize_align`](../../docs/core_catalog/bindings/os.lm2#L2240)
 
   Используйте это, если вам не нужно выделение размера "fancy".
 
   **Форма вызова [`gb_default_resize_align`](../../docs/core_catalog/bindings/os.lm2#L2240):**
 
   ```lm2
-  os\gb\default_resize_align(input_a input_ptr input_old_size input_new_size input_alignment)
+  os.gb\default_resize_align(input_a input_ptr input_old_size input_new_size input_alignment)
   ```
 
   **Реализация в заголовке:** [gb.h:4057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4057) · [LMX adapter: os.lm2:2228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2228)
@@ -6791,14 +6791,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\dll_load`](../../docs/core_catalog/bindings/os.lm2#L2075)
+- [`os.dll_load`](../../docs/core_catalog/bindings/os.lm2#L2075)
 
   /////////////////////////////////////////////////////////////
 
   **Форма вызова [`gb_dll_load`](../../docs/core_catalog/bindings/os.lm2#L2075):**
 
   ```lm2
-  os\gb\dll_load(input_filepath)
+  os.gb\dll_load(input_filepath)
   ```
 
   <details>
@@ -6818,12 +6818,12 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\dll_unload`](../../docs/core_catalog/bindings/os.lm2#L2112)
+- [`os.dll_unload`](../../docs/core_catalog/bindings/os.lm2#L2112)
 
   **Форма вызова [`gb_dll_unload`](../../docs/core_catalog/bindings/os.lm2#L2112):**
 
   ```lm2
-  os\gb\dll_unload(input_dll)
+  os.gb\dll_unload(input_dll)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:8660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8660) · [LMX adapter: os.lm2:2108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2108) · [gb.h:8670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8670) · [LMX adapter: os.lm2:2108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2108)
@@ -6836,12 +6836,12 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\endian_swap16`](../../docs/core_catalog/bindings/os.lm2#L2748)
+- [`os.endian_swap16`](../../docs/core_catalog/bindings/os.lm2#L2748)
 
   **Форма вызова [`gb_endian_swap16`](../../docs/core_catalog/bindings/os.lm2#L2748):**
 
   ```lm2
-  os\gb\endian_swap16(input_i)
+  os.gb\endian_swap16(input_i)
   ```
 
   **Реализация в заголовке:** [gb.h:9003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9003) · [LMX adapter: os.lm2:2743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2743)
@@ -6854,12 +6854,12 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\endian_swap32`](../../docs/core_catalog/bindings/os.lm2#L2766)
+- [`os.endian_swap32`](../../docs/core_catalog/bindings/os.lm2#L2766)
 
   **Форма вызова [`gb_endian_swap32`](../../docs/core_catalog/bindings/os.lm2#L2766):**
 
   ```lm2
-  os\gb\endian_swap32(input_i)
+  os.gb\endian_swap32(input_i)
   ```
 
   **Реализация в заголовке:** [gb.h:9007](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9007) · [LMX adapter: os.lm2:2761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2761)
@@ -6872,12 +6872,12 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\endian_swap64`](../../docs/core_catalog/bindings/os.lm2#L2784)
+- [`os.endian_swap64`](../../docs/core_catalog/bindings/os.lm2#L2784)
 
   **Форма вызова [`gb_endian_swap64`](../../docs/core_catalog/bindings/os.lm2#L2784):**
 
   ```lm2
-  os\gb\endian_swap64(input_i)
+  os.gb\endian_swap64(input_i)
   ```
 
   **Реализация в заголовке:** [gb.h:9012](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9012) · [LMX adapter: os.lm2:2779](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2779)
@@ -6890,12 +6890,12 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\key_state_update`](../../docs/core_catalog/bindings/os.lm2#L2404)
+- [`os.key_state_update`](../../docs/core_catalog/bindings/os.lm2#L2404)
 
   **Форма вызова [`gb_key_state_update`](../../docs/core_catalog/bindings/os.lm2#L2404):**
 
   ```lm2
-  os\gb\key_state_update(input_s input_is_down)
+  os.gb\key_state_update(input_s input_is_down)
   ```
 
   **Реализация в заголовке:** [gb.h:9042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9042) · [LMX adapter: os.lm2:2398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2398)
@@ -6908,12 +6908,12 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\lfence`](../../docs/core_catalog/bindings/os.lm2#L2621)
+- [`os.lfence`](../../docs/core_catalog/bindings/os.lm2#L2621)
 
   **Форма вызова [`gb_lfence`](../../docs/core_catalog/bindings/os.lm2#L2621):**
 
   ```lm2
-  os\gb\lfence()
+  os.gb\lfence()
   ```
 
   **Реализация в заголовке:** [gb.h:4575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4575) · [LMX adapter: os.lm2:2617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2617)
@@ -6926,12 +6926,12 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\mfence`](../../docs/core_catalog/bindings/os.lm2#L2626)
+- [`os.mfence`](../../docs/core_catalog/bindings/os.lm2#L2626)
 
   **Форма вызова [`gb_mfence`](../../docs/core_catalog/bindings/os.lm2#L2626):**
 
   ```lm2
-  os\gb\mfence()
+  os.gb\mfence()
   ```
 
   **Реализация в заголовке:** [gb.h:4551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4551) · [LMX adapter: os.lm2:2617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2617)
@@ -6944,12 +6944,12 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\pointer_add`](../../docs/core_catalog/bindings/os.lm2#L2333)
+- [`os.pointer_add`](../../docs/core_catalog/bindings/os.lm2#L2333)
 
   **Форма вызова [`gb_pointer_add`](../../docs/core_catalog/bindings/os.lm2#L2333):**
 
   ```lm2
-  os\gb\pointer_add(input_ptr input_bytes)
+  os.gb\pointer_add(input_ptr input_bytes)
   ```
 
   **Реализация в заголовке:** [gb.h:3649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-3649) · [LMX adapter: os.lm2:2326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2326)
@@ -6962,12 +6962,12 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\pointer_add_const`](../../docs/core_catalog/bindings/os.lm2#L2199)
+- [`os.pointer_add_const`](../../docs/core_catalog/bindings/os.lm2#L2199)
 
   **Форма вызова [`gb_pointer_add_const`](../../docs/core_catalog/bindings/os.lm2#L2199):**
 
   ```lm2
-  os\gb\pointer_add_const(input_ptr input_bytes)
+  os.gb\pointer_add_const(input_ptr input_bytes)
   ```
 
   **Реализация в заголовке:** [gb.h:3651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-3651) · [LMX adapter: os.lm2:2192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2192)
@@ -6980,12 +6980,12 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\pointer_diff`](../../docs/core_catalog/bindings/os.lm2#L2103)
+- [`os.pointer_diff`](../../docs/core_catalog/bindings/os.lm2#L2103)
 
   **Форма вызова [`gb_pointer_diff`](../../docs/core_catalog/bindings/os.lm2#L2103):**
 
   ```lm2
-  os\gb\pointer_diff(input_begin input_end)
+  os.gb\pointer_diff(input_begin input_end)
   ```
 
   **Реализация в заголовке:** [gb.h:3653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-3653) · [LMX adapter: os.lm2:2097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2097)
@@ -6998,12 +6998,12 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\pointer_sub`](../../docs/core_catalog/bindings/os.lm2#L2339)
+- [`os.pointer_sub`](../../docs/core_catalog/bindings/os.lm2#L2339)
 
   **Форма вызова [`gb_pointer_sub`](../../docs/core_catalog/bindings/os.lm2#L2339):**
 
   ```lm2
-  os\gb\pointer_sub(input_ptr input_bytes)
+  os.gb\pointer_sub(input_ptr input_bytes)
   ```
 
   **Реализация в заголовке:** [gb.h:3650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-3650) · [LMX adapter: os.lm2:2326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2326)
@@ -7016,12 +7016,12 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\pointer_sub_const`](../../docs/core_catalog/bindings/os.lm2#L2205)
+- [`os.pointer_sub_const`](../../docs/core_catalog/bindings/os.lm2#L2205)
 
   **Форма вызова [`gb_pointer_sub_const`](../../docs/core_catalog/bindings/os.lm2#L2205):**
 
   ```lm2
-  os\gb\pointer_sub_const(input_ptr input_bytes)
+  os.gb\pointer_sub_const(input_ptr input_bytes)
   ```
 
   **Реализация в заголовке:** [gb.h:3652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-3652) · [LMX adapter: os.lm2:2192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2192)
@@ -7034,14 +7034,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\rdtsc`](../../docs/core_catalog/bindings/os.lm2#L2609)
+- [`os.rdtsc`](../../docs/core_catalog/bindings/os.lm2#L2609)
 
   /////////////////////////////////////////////////////////////
 
   **Форма вызова [`gb_rdtsc`](../../docs/core_catalog/bindings/os.lm2#L2609):**
 
   ```lm2
-  os\gb\rdtsc()
+  os.gb\rdtsc()
   ```
 
   <details>
@@ -7061,12 +7061,12 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\reverse`](../../docs/core_catalog/bindings/os.lm2#L2361)
+- [`os.reverse`](../../docs/core_catalog/bindings/os.lm2#L2361)
 
   **Форма вызова [`gb_reverse`](../../docs/core_catalog/bindings/os.lm2#L2361):**
 
   ```lm2
-  os\gb\reverse(input_base input_count input_size)
+  os.gb\reverse(input_base input_count input_size)
   ```
 
   **Реализация в заголовке:** [gb.h:5985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5985) · [LMX adapter: os.lm2:2354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2354)
@@ -7079,12 +7079,12 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\sfence`](../../docs/core_catalog/bindings/os.lm2#L2631)
+- [`os.sfence`](../../docs/core_catalog/bindings/os.lm2#L2631)
 
   **Форма вызова [`gb_sfence`](../../docs/core_catalog/bindings/os.lm2#L2631):**
 
   ```lm2
-  os\gb\sfence()
+  os.gb\sfence()
   ```
 
   **Реализация в заголовке:** [gb.h:4563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4563) · [LMX adapter: os.lm2:2617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2617)
@@ -7097,12 +7097,12 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\shuffle`](../../docs/core_catalog/bindings/os.lm2#L2368)
+- [`os.shuffle`](../../docs/core_catalog/bindings/os.lm2#L2368)
 
   **Форма вызова [`gb_shuffle`](../../docs/core_catalog/bindings/os.lm2#L2368):**
 
   ```lm2
-  os\gb\shuffle(input_base input_count input_size)
+  os.gb\shuffle(input_base input_count input_size)
   ```
 
   **Реализация в заголовке:** [gb.h:5972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5972) · [LMX adapter: os.lm2:2354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2354)
@@ -7115,12 +7115,12 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\vm_purge`](../../docs/core_catalog/bindings/os.lm2#L2146)
+- [`os.vm_purge`](../../docs/core_catalog/bindings/os.lm2#L2146)
 
   **Форма вызова [`gb_vm_purge`](../../docs/core_catalog/bindings/os.lm2#L2146):**
 
   ```lm2
-  os\gb\vm_purge(input_vm)
+  os.gb\vm_purge(input_vm)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:5232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5232) · [LMX adapter: os.lm2:2136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2136) · [gb.h:5280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5280) · [LMX adapter: os.lm2:2136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2136)
@@ -7133,12 +7133,12 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\vm_trim`](../../docs/core_catalog/bindings/os.lm2#L2265)
+- [`os.vm_trim`](../../docs/core_catalog/bindings/os.lm2#L2265)
 
   **Форма вызова [`gb_vm_trim`](../../docs/core_catalog/bindings/os.lm2#L2265):**
 
   ```lm2
-  os\gb\vm_trim(input_vm input_lead_size input_size)
+  os.gb\vm_trim(input_vm input_lead_size input_size)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:5216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5216) · [LMX adapter: os.lm2:2257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2257) · [gb.h:5264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5264) · [LMX adapter: os.lm2:2257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2257)
@@ -7151,12 +7151,12 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\zero_size`](../../docs/core_catalog/bindings/os.lm2#L2349)
+- [`os.zero_size`](../../docs/core_catalog/bindings/os.lm2#L2349)
 
   **Форма вызова [`gb_zero_size`](../../docs/core_catalog/bindings/os.lm2#L2349):**
 
   ```lm2
-  os\gb\zero_size(input_ptr input_size)
+  os.gb\zero_size(input_ptr input_size)
   ```
 
   **Реализация в заголовке:** [gb.h:3655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-3655) · [LMX adapter: os.lm2:2343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2343)
@@ -7169,14 +7169,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\memchr`](../../docs/core_catalog/bindings/os.lm2#L496)
+- [`os.memchr`](../../docs/core_catalog/bindings/os.lm2#L496)
 
   Вспомогательный макрос для APR_STRINGIFY
 
   **Форма вызова [`memchr`](../../docs/core_catalog/bindings/os.lm2#L496):**
 
   ```lm2
-  os\apr\memchr(input_s input_c input_n)
+  os.apr\memchr(input_s input_c input_n)
   ```
 
   **Реализация C:** [apr_strings.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_strings.c&lang=ru#line-216)
@@ -7199,7 +7199,7 @@ Skip list хранит элементы в заданном порядке ср�
 | `dirname`, `p` | `dirname` получает домашний каталог указанного пользователя; выходные строки выделяются из APR pool `p`. |
 | `left`, `right` | Два идентификатора одного вида для сравнения. |
 
-- [`os\gid_compare`](../../docs/core_catalog/bindings/os.lm2#L387)
+- [`os.gid_compare`](../../docs/core_catalog/bindings/os.lm2#L387)
 
   Сравните два идентификатора группы на предмет равенства. Эта function доступна только в том случае, если определен APR_HAS_USER.
 
@@ -7208,7 +7208,7 @@ Skip list хранит элементы в заданном порядке ср�
   **Форма вызова [`apr_gid_compare`](../../docs/core_catalog/bindings/os.lm2#L387):**
 
   ```lm2
-  os\apr\gid_compare(input_left input_right)
+  os.apr\gid_compare(input_left input_right)
   ```
 
   <a id="worked-capi_af828884b3263df4"></a>
@@ -7217,7 +7217,7 @@ Skip list хранит элементы в заданном порядке ср�
   Вызовем `gid_compare` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  observed :os\apr\apr_status_t os\apr\gid_compare(left right)
+  observed :os.apr\apr_status_t os.apr\gid_compare(left right)
   matched :int (observed = expectedStatus)
   ```
 
@@ -7233,14 +7233,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\gid_get`](../../docs/core_catalog/bindings/os.lm2#L541)
+- [`os.gid_get`](../../docs/core_catalog/bindings/os.lm2#L541)
 
   Получить идентификатор группы для указанного имени группы. Эта function доступна только в том случае, если определен APR_HAS_USER.
 
   **Форма вызова [`apr_gid_get`](../../docs/core_catalog/bindings/os.lm2#L541):**
 
   ```lm2
-  os\apr\gid_get(input_groupid input_groupname input_p)
+  os.apr\gid_get(input_groupid input_groupname input_p)
   ```
 
   **Реализация C — варианты исходников:** [netware/groupinfo.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fnetware%2Fgroupinfo.c&lang=ru#line-37) · [unix/groupinfo.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Funix%2Fgroupinfo.c&lang=ru#line-61) · [win32/groupinfo.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fwin32%2Fgroupinfo.c&lang=ru#line-25)
@@ -7253,14 +7253,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\gid_name_get`](../../docs/core_catalog/bindings/os.lm2#L1332)
+- [`os.gid_name_get`](../../docs/core_catalog/bindings/os.lm2#L1332)
 
   Получить имя группы для указанного идентификатора группы. Эта function доступна, только если определен APR_HAS_USER.
 
   **Форма вызова [`apr_gid_name_get`](../../docs/core_catalog/bindings/os.lm2#L1332):**
 
   ```lm2
-  os\apr\gid_name_get(input_groupname input_groupid input_p)
+  os.apr\gid_name_get(input_groupname input_groupid input_p)
   ```
 
   **Реализация C — варианты исходников:** [netware/groupinfo.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fnetware%2Fgroupinfo.c&lang=ru#line-31) · [unix/groupinfo.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Funix%2Fgroupinfo.c&lang=ru#line-33) · [win32/groupinfo.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fwin32%2Fgroupinfo.c&lang=ru#line-69)
@@ -7273,7 +7273,7 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\uid_compare`](../../docs/core_catalog/bindings/os.lm2#L414)
+- [`os.uid_compare`](../../docs/core_catalog/bindings/os.lm2#L414)
 
   Сравните два идентификатора пользователя на предмет равенства. Эта function доступна только в том случае, если определен APR_HAS_USER.
 
@@ -7282,7 +7282,7 @@ Skip list хранит элементы в заданном порядке ср�
   **Форма вызова [`apr_uid_compare`](../../docs/core_catalog/bindings/os.lm2#L414):**
 
   ```lm2
-  os\apr\uid_compare(input_left input_right)
+  os.apr\uid_compare(input_left input_right)
   ```
 
   **Реализация C:** [userinfo.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fwin32%2Fuserinfo.c&lang=ru#line-279)
@@ -7295,14 +7295,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\uid_current`](../../docs/core_catalog/bindings/os.lm2#L1019)
+- [`os.uid_current`](../../docs/core_catalog/bindings/os.lm2#L1019)
 
   Получить идентификатор пользователя (и идентификатор группы) вызывающего процесса. Эта function доступна только в том случае, если определен APR_HAS_USER.
 
   **Форма вызова [`apr_uid_current`](../../docs/core_catalog/bindings/os.lm2#L1019):**
 
   ```lm2
-  os\apr\uid_current(input_userid input_groupid input_p)
+  os.apr\uid_current(input_userid input_groupid input_p)
   ```
 
   **Реализация C — варианты исходников:** [netware/userinfo.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fnetware%2Fuserinfo.c&lang=ru#line-49) · [unix/userinfo.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Funix%2Fuserinfo.c&lang=ru#line-91) · [win32/userinfo.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fwin32%2Fuserinfo.c&lang=ru#line-163)
@@ -7315,14 +7315,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\uid_get`](../../docs/core_catalog/bindings/os.lm2#L1004)
+- [`os.uid_get`](../../docs/core_catalog/bindings/os.lm2#L1004)
 
   Получить идентификатор пользователя (и идентификатор группы) для указанного имени пользователя. Эта function доступна только в том случае, если определен APR_HAS_USER.
 
   **Форма вызова [`apr_uid_get`](../../docs/core_catalog/bindings/os.lm2#L1004):**
 
   ```lm2
-  os\apr\uid_get(input_userid input_groupid input_username input_p)
+  os.apr\uid_get(input_userid input_groupid input_username input_p)
   ```
 
   **Реализация C — варианты исходников:** [netware/userinfo.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fnetware%2Fuserinfo.c&lang=ru#line-59) · [unix/userinfo.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Funix%2Fuserinfo.c&lang=ru#line-104) · [win32/userinfo.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fwin32%2Fuserinfo.c&lang=ru#line-211)
@@ -7335,14 +7335,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\uid_homepath_get`](../../docs/core_catalog/bindings/os.lm2#L1362)
+- [`os.uid_homepath_get`](../../docs/core_catalog/bindings/os.lm2#L1362)
 
   Получить домашний каталог указанного пользователя. Эта function доступна только в том случае, если определен APR_HAS_USER.
 
   **Форма вызова [`apr_uid_homepath_get`](../../docs/core_catalog/bindings/os.lm2#L1362):**
 
   ```lm2
-  os\apr\uid_homepath_get(input_dirname input_username input_p)
+  os.apr\uid_homepath_get(input_dirname input_username input_p)
   ```
 
   **Реализация C — варианты исходников:** [netware/userinfo.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fnetware%2Fuserinfo.c&lang=ru#line-40) · [unix/userinfo.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Funix%2Fuserinfo.c&lang=ru#line-69) · [win32/userinfo.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fwin32%2Fuserinfo.c&lang=ru#line-67)
@@ -7355,14 +7355,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`os\uid_name_get`](../../docs/core_catalog/bindings/os.lm2#L1347)
+- [`os.uid_name_get`](../../docs/core_catalog/bindings/os.lm2#L1347)
 
   Получить имя пользователя для указанного идентификатора пользователя. Эта function доступна только в том случае, если определен APR_HAS_USER.
 
   **Форма вызова [`apr_uid_name_get`](../../docs/core_catalog/bindings/os.lm2#L1347):**
 
   ```lm2
-  os\apr\uid_name_get(input_username input_userid input_p)
+  os.apr\uid_name_get(input_username input_userid input_p)
   ```
 
   **Реализация C — варианты исходников:** [netware/userinfo.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fnetware%2Fuserinfo.c&lang=ru#line-65) · [unix/userinfo.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Funix%2Fuserinfo.c&lang=ru#line-120) · [win32/userinfo.c:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fwin32%2Fuserinfo.c&lang=ru#line-258)
@@ -7385,14 +7385,14 @@ Skip list хранит элементы в заданном порядке ср�
 | `ld`, `bindDN`, `bindPW` | Соединение LDAP и имя/пароль для повторного подключения при переходе по referral. |
 | `pool`, `result_err` | APR `pool` для создаваемых данных и выходное описание результата/ошибки. |
 
-- [`os\ldap_is_ldap_url`](../../docs/core_catalog/bindings/os.lm2#L1840)
+- [`os.ldap_is_ldap_url`](../../docs/core_catalog/bindings/os.lm2#L1840)
 
   Это URL URL-адрес ldap? ldap://
 
   **Форма вызова [`apr_ldap_is_ldap_url`](../../docs/core_catalog/bindings/os.lm2#L1840):**
 
   ```lm2
-  os\apr_util\ldap_is_ldap_url(input_url)
+  os.apr_util\ldap_is_ldap_url(input_url)
   ```
 
   <a id="worked-capi_efbec99ade192405"></a>
@@ -7401,7 +7401,7 @@ Skip list хранит элементы в заданном порядке ср�
   Сохраним ответ `ldap_is_ldap_url` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches := 0, flag := os\apr_util\ldap_is_ldap_url(url)
+  int: matches := 0, flag := os.apr_util\ldap_is_ldap_url(url)
   if: flag
       matches += 1
   ```
@@ -7418,14 +7418,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\ldap_is_ldapi_url`](../../docs/core_catalog/bindings/os.lm2#L1846)
+- [`os.ldap_is_ldapi_url`](../../docs/core_catalog/bindings/os.lm2#L1846)
 
   Это URL URL-адрес socket ldap? лдапи://
 
   **Форма вызова [`apr_ldap_is_ldapi_url`](../../docs/core_catalog/bindings/os.lm2#L1846):**
 
   ```lm2
-  os\apr_util\ldap_is_ldapi_url(input_url)
+  os.apr_util\ldap_is_ldapi_url(input_url)
   ```
 
   **Реализация C:** [apr_ldap_url.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fldap%2Fapr_ldap_url.c&lang=ru#line-157)
@@ -7438,14 +7438,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\ldap_is_ldaps_url`](../../docs/core_catalog/bindings/os.lm2#L1852)
+- [`os.ldap_is_ldaps_url`](../../docs/core_catalog/bindings/os.lm2#L1852)
 
   Это URL URL-адрес SSL ldap? ldaps://
 
   **Форма вызова [`apr_ldap_is_ldaps_url`](../../docs/core_catalog/bindings/os.lm2#L1852):**
 
   ```lm2
-  os\apr_util\ldap_is_ldaps_url(input_url)
+  os.apr_util\ldap_is_ldaps_url(input_url)
   ```
 
   **Реализация C:** [apr_ldap_url.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fldap%2Fapr_ldap_url.c&lang=ru#line-137)
@@ -7458,7 +7458,7 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\ldap_rebind_add`](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_2024a8a47aa497c8)
+- [`os.ldap_rebind_add`](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_2024a8a47aa497c8)
 
   APR LDAP rebind_add function
 
@@ -7485,7 +7485,7 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\ldap_rebind_remove`](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_e1f4fa297c19e7b4)
+- [`os.ldap_rebind_remove`](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_e1f4fa297c19e7b4)
 
   APR LDAP rebind_remove function
 
@@ -7510,14 +7510,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\ldap_url_parse`](../../docs/core_catalog/bindings/os.lm2#L1924)
+- [`os.ldap_url_parse`](../../docs/core_catalog/bindings/os.lm2#L1924)
 
   Разобрать LDAP URL.
 
   **Форма вызова [`apr_ldap_url_parse`](../../docs/core_catalog/bindings/os.lm2#L1924):**
 
   ```lm2
-  os\apr_util\ldap_url_parse(input_pool input_url_in input_ludpp input_result_err)
+  os.apr_util\ldap_url_parse(input_pool input_url_in input_ludpp input_result_err)
   ```
 
   **Реализация C:** [apr_ldap_url.c:582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fldap%2Fapr_ldap_url.c&lang=ru#line-582)
@@ -7530,14 +7530,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\ldap_url_parse_ext`](../../docs/core_catalog/bindings/os.lm2#L1933)
+- [`os.ldap_url_parse_ext`](../../docs/core_catalog/bindings/os.lm2#L1933)
 
   Разобрать LDAP URL.
 
   **Форма вызова [`apr_ldap_url_parse_ext`](../../docs/core_catalog/bindings/os.lm2#L1933):**
 
   ```lm2
-  os\apr_util\ldap_url_parse_ext(input_pool input_url_in input_ludpp input_result_err)
+  os.apr_util\ldap_url_parse_ext(input_pool input_url_in input_ludpp input_result_err)
   ```
 
   **Реализация C:** [apr_ldap_url.c:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fldap%2Fapr_ldap_url.c&lang=ru#line-259)
@@ -7561,14 +7561,14 @@ Skip list хранит элементы в заданном порядке ср�
 | `pool`, `cont`, `flags`, `register_cleanup` | `pool` владеет обёрткой; `flags` задаёт `file` режим, `register_cleanup` — очистку при завершении `pool`. |
 | `tid1`, `tid2`, `uuid_data` | `thread_equal` сравнивает два системных ID потока; `uuid_data` принимает 16-байтовый UUID. |
 
-- [`os\os_default_encoding`](../../docs/core_catalog/bindings/os.lm2#L1461)
+- [`os.os_default_encoding`](../../docs/core_catalog/bindings/os.lm2#L1461)
 
   Получите имя системного набора символов по умолчанию.
 
   **Форма вызова [`apr_os_default_encoding`](../../docs/core_catalog/bindings/os.lm2#L1461):**
 
   ```lm2
-  os\apr\os_default_encoding(input_pool)
+  os.apr\os_default_encoding(input_pool)
   ```
 
   **Реализация C — варианты исходников:** [netware/charset.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fnetware%2Fcharset.c&lang=ru#line-25) · [unix/charset.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fcharset.c&lang=ru#line-36) · [win32/charset.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fwin32%2Fcharset.c&lang=ru#line-22)
@@ -7581,14 +7581,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\os_dir_get`](../../docs/core_catalog/bindings/os.lm2#L1146)
+- [`os.os_dir_get`](../../docs/core_catalog/bindings/os.lm2#L1146)
 
   преобразовать каталог из type apr в type, специфичный для ОС.
 
   **Форма вызова [`apr_os_dir_get`](../../docs/core_catalog/bindings/os.lm2#L1146):**
 
   ```lm2
-  os\apr\os_dir_get(input_thedir input_dir)
+  os.apr\os_dir_get(input_thedir input_dir)
   ```
 
   **Реализация C — варианты исходников:** [os2/dir.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fdir.c&lang=ru#line-147) · [unix/dir.c:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fdir.c&lang=ru#line-353) · [win32/dir.c:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fdir.c&lang=ru#line-407)
@@ -7601,14 +7601,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`os\os_dir_put`](../../docs/core_catalog/bindings/os.lm2#L1050)
+- [`os.os_dir_put`](../../docs/core_catalog/bindings/os.lm2#L1050)
 
   преобразовать каталог из type, специфичного для ОС, в type APR.
 
   **Форма вызова [`apr_os_dir_put`](../../docs/core_catalog/bindings/os.lm2#L1050):**
 
   ```lm2
-  os\apr\os_dir_put(input_dir input_thedir input_cont)
+  os.apr\os_dir_put(input_dir input_thedir input_cont)
   ```
 
   **Реализация C — варианты исходников:** [os2/dir.c:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fdir.c&lang=ru#line-158) · [unix/dir.c:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fdir.c&lang=ru#line-362) · [win32/dir.c:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fdir.c&lang=ru#line-417)
@@ -7621,14 +7621,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`os\os_file_get`](../../docs/core_catalog/bindings/os.lm2#L568)
+- [`os.os_file_get`](../../docs/core_catalog/bindings/os.lm2#L568)
 
   преобразовать файл из type APR в type, специфичный для ОС. В Unix можно получить file descriptor только из type файла apr.
 
   **Форма вызова [`apr_os_file_get`](../../docs/core_catalog/bindings/os.lm2#L568):**
 
   ```lm2
-  os\apr\os_file_get(input_thefile input_file)
+  os.apr\os_file_get(input_thefile input_file)
   ```
 
   **Реализация C — варианты исходников:** [os2/open.c:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=ru#line-180) · [unix/open.c:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=ru#line-278) · [win32/open.c:621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=ru#line-621)
@@ -7641,14 +7641,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`os\os_file_put`](../../docs/core_catalog/bindings/os.lm2#L1099)
+- [`os.os_file_put`](../../docs/core_catalog/bindings/os.lm2#L1099)
 
   преобразовать файл из type, специфичного для ОС, в type APR. В Unix можно поместить file descriptor только в type файла apr.
 
   **Форма вызова [`apr_os_file_put`](../../docs/core_catalog/bindings/os.lm2#L1099):**
 
   ```lm2
-  os\apr\os_file_put(input_file input_thefile input_flags input_cont)
+  os.apr\os_file_put(input_file input_thefile input_flags input_cont)
   ```
 
   **Реализация C — варианты исходников:** [os2/open.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=ru#line-188) · [unix/open.c:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=ru#line-285) · [win32/open.c:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=ru#line-628)
@@ -7661,12 +7661,12 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`os\os_global_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L581)
+- [`os.os_global_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L581)
 
   **Форма вызова [`apr_os_global_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L581):**
 
   ```lm2
-  os\apr\os_global_mutex_get(input_ospmutex input_pmutex)
+  os.apr\os_global_mutex_get(input_ospmutex input_pmutex)
   ```
 
   **Реализация C:** [global_mutex.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Funix%2Fglobal_mutex.c&lang=ru#line-204)
@@ -7679,14 +7679,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\os_locale_encoding`](../../docs/core_catalog/bindings/os.lm2#L1468)
+- [`os.os_locale_encoding`](../../docs/core_catalog/bindings/os.lm2#L1468)
 
   Получите имя текущего набора символов локали. Отправляется к apr_os_default_encoding(), если данные текущей локали не могут быть получены в этой системе.
 
   **Форма вызова [`apr_os_locale_encoding`](../../docs/core_catalog/bindings/os.lm2#L1468):**
 
   ```lm2
-  os\apr\os_locale_encoding(input_pool)
+  os.apr\os_locale_encoding(input_pool)
   ```
 
   **Реализация C — варианты исходников:** [netware/charset.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fnetware%2Fcharset.c&lang=ru#line-31) · [unix/charset.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fcharset.c&lang=ru#line-66) · [win32/charset.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fwin32%2Fcharset.c&lang=ru#line-28)
@@ -7699,14 +7699,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\os_pipe_put`](../../docs/core_catalog/bindings/os.lm2#L1133)
+- [`os.os_pipe_put`](../../docs/core_catalog/bindings/os.lm2#L1133)
 
   преобразовать файл из type, специфичного для ОС, в type APR. В Unix можно поместить file descriptor только в type файла apr.
 
   **Форма вызова [`apr_os_pipe_put`](../../docs/core_catalog/bindings/os.lm2#L1133):**
 
   ```lm2
-  os\apr\os_pipe_put(input_file input_thefile input_cont)
+  os.apr\os_pipe_put(input_file input_thefile input_cont)
   ```
 
   **Реализация C — варианты исходников:** [netware/pipe.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Fpipe.c&lang=ru#line-129) · [os2/pipe.c:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fpipe.c&lang=ru#line-231) · [unix/pipe.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fpipe.c&lang=ru#line-172) · [win32/pipe.c:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fpipe.c&lang=ru#line-269)
@@ -7719,14 +7719,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\os_pipe_put_ex`](../../docs/core_catalog/bindings/os.lm2#L1117)
+- [`os.os_pipe_put_ex`](../../docs/core_catalog/bindings/os.lm2#L1117)
 
   преобразовать файл из type, специфичного для ОС, в type APR. В Unix можно поместить file descriptor только в type файла apr.
 
   **Форма вызова [`apr_os_pipe_put_ex`](../../docs/core_catalog/bindings/os.lm2#L1117):**
 
   ```lm2
-  os\apr\os_pipe_put_ex(input_file input_thefile input_register_cleanup input_cont)
+  os.apr\os_pipe_put_ex(input_file input_thefile input_register_cleanup input_cont)
   ```
 
   **Реализация C — варианты исходников:** [netware/pipe.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Fpipe.c&lang=ru#line-99) · [os2/pipe.c:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fpipe.c&lang=ru#line-208) · [unix/pipe.c:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fpipe.c&lang=ru#line-136) · [win32/pipe.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fpipe.c&lang=ru#line-246)
@@ -7739,14 +7739,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\os_shm_get`](../../docs/core_catalog/bindings/os.lm2#L623)
+- [`os.os_shm_get`](../../docs/core_catalog/bindings/os.lm2#L623)
 
   преобразовать shm из type apr в type, специфичный для ОС.
 
   **Форма вызова [`apr_os_shm_get`](../../docs/core_catalog/bindings/os.lm2#L623):**
 
   ```lm2
-  os\apr\os_shm_get(input_osshm input_shm)
+  os.apr\os_shm_get(input_osshm input_shm)
   ```
 
   **Реализация C — варианты исходников:** [beos/shm.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fbeos%2Fshm.c&lang=ru#line-183) · [os2/shm.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fos2%2Fshm.c&lang=ru#line-142) · [unix/shm.c:758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Funix%2Fshm.c&lang=ru#line-758) · [win32/shm.c:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fwin32%2Fshm.c&lang=ru#line-421)
@@ -7759,14 +7759,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\os_shm_put`](../../docs/core_catalog/bindings/os.lm2#L1238)
+- [`os.os_shm_put`](../../docs/core_catalog/bindings/os.lm2#L1238)
 
   преобразовать общую memory из type, специфичного для ОС, в type APR. В архитектурах с разветвлением () это обычно не что иное, как сопоставленный блок memory. В архитектурах без разветвлений это обычно некий внутренний handle для передачи сопоставления от процесса к процессу.
 
   **Форма вызова [`apr_os_shm_put`](../../docs/core_catalog/bindings/os.lm2#L1238):**
 
   ```lm2
-  os\apr\os_shm_put(input_shm input_osshm input_cont)
+  os.apr\os_shm_put(input_shm input_osshm input_cont)
   ```
 
   **Реализация C — варианты исходников:** [beos/shm.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fbeos%2Fshm.c&lang=ru#line-189) · [os2/shm.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fos2%2Fshm.c&lang=ru#line-149) · [unix/shm.c:764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Funix%2Fshm.c&lang=ru#line-764) · [win32/shm.c:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fwin32%2Fshm.c&lang=ru#line-428)
@@ -7779,14 +7779,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\os_sock_get`](../../docs/core_catalog/bindings/os.lm2#L636)
+- [`os.os_sock_get`](../../docs/core_catalog/bindings/os.lm2#L636)
 
   Преобразование socket из type apr в специальный socket OS.
 
   **Форма вызова [`apr_os_sock_get`](../../docs/core_catalog/bindings/os.lm2#L636):**
 
   ```lm2
-  os\apr\os_sock_get(input_thesock input_sock)
+  os.apr\os_sock_get(input_thesock input_sock)
   ```
 
   **Реализация C — варианты исходников:** [os2/sockets.c:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockets.c&lang=ru#line-254) · [unix/sockets.c:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockets.c&lang=ru#line-506) · [win32/sockets.c:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockets.c&lang=ru#line-485)
@@ -7799,14 +7799,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\os_sock_make`](../../docs/core_catalog/bindings/os.lm2#L1269)
+- [`os.os_sock_make`](../../docs/core_catalog/bindings/os.lm2#L1269)
 
   Создайте socket из существующего дескриптора, а также локальных и удаленных address socket. Если вы знаете только дескриптор/дескриптор или если это не настоящий socket, используйте вместо него apr_os_sock_put().
 
   **Форма вызова [`apr_os_sock_make`](../../docs/core_catalog/bindings/os.lm2#L1269):**
 
   ```lm2
-  os\apr\os_sock_make(input_apr_sock input_os_sock_info input_cont)
+  os.apr\os_sock_make(input_apr_sock input_os_sock_info input_cont)
   ```
 
   **Реализация C — варианты исходников:** [os2/sockets.c:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockets.c&lang=ru#line-260) · [unix/sockets.c:512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockets.c&lang=ru#line-512) · [win32/sockets.c:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockets.c&lang=ru#line-492)
@@ -7819,14 +7819,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\os_sock_put`](../../docs/core_catalog/bindings/os.lm2#L1287)
+- [`os.os_sock_put`](../../docs/core_catalog/bindings/os.lm2#L1287)
 
   Преобразуйте socket из type, специфичного для конкретной ОС, в type APR. Если sock указывает на NULL, socket будет создан из предоставленного пула. Если **sock не указывает на NULL, structure, на которую указывает sock, будет повторно использоваться и обновляться с использованием данного socket. Если это настоящий socket, лучше всего вызвать apr_os_sock_make() и предоставить APR дополнительную информацию о socket.
 
   **Форма вызова [`apr_os_sock_put`](../../docs/core_catalog/bindings/os.lm2#L1287):**
 
   ```lm2
-  os\apr\os_sock_put(input_sock input_thesock input_cont)
+  os.apr\os_sock_put(input_sock input_thesock input_cont)
   ```
 
   **Реализация C — варианты исходников:** [os2/sockets.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockets.c&lang=ru#line-295) · [unix/sockets.c:550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockets.c&lang=ru#line-550) · [win32/sockets.c:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockets.c&lang=ru#line-528)
@@ -7839,14 +7839,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\os_thread_current`](../../docs/core_catalog/bindings/os.lm2#L1399)
+- [`os.os_thread_current`](../../docs/core_catalog/bindings/os.lm2#L1399)
 
   Получить тему ID
 
   **Форма вызова [`apr_os_thread_current`](../../docs/core_catalog/bindings/os.lm2#L1399):**
 
   ```lm2
-  os\apr\os_thread_current()
+  os.apr\os_thread_current()
   ```
 
   <details>
@@ -7868,7 +7868,7 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\os_thread_equal`](../../docs/core_catalog/bindings/os.lm2#L400)
+- [`os.os_thread_equal`](../../docs/core_catalog/bindings/os.lm2#L400)
 
   Сравните два идентификатора thread
 
@@ -7877,7 +7877,7 @@ Skip list хранит элементы в заданном порядке ср�
   **Форма вызова [`apr_os_thread_equal`](../../docs/core_catalog/bindings/os.lm2#L400):**
 
   ```lm2
-  os\apr\os_thread_equal(input_tid1 input_tid2)
+  os.apr\os_thread_equal(input_tid1 input_tid2)
   ```
 
   <a id="worked-capi_fe3003a3f58e26b1"></a>
@@ -7886,7 +7886,7 @@ Skip list хранит элементы в заданном порядке ср�
   Сверим ответ `os_thread_equal` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := os\apr\os_thread_equal(tid1 tid2), matches := observed = expected
+  int: observed := os.apr\os_thread_equal(tid1 tid2), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -7910,14 +7910,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\os_thread_get`](../../docs/core_catalog/bindings/os.lm2#L1185)
+- [`os.os_thread_get`](../../docs/core_catalog/bindings/os.lm2#L1185)
 
   преобразовать thread в type ОС из type APR.
 
   **Форма вызова [`apr_os_thread_get`](../../docs/core_catalog/bindings/os.lm2#L1185):**
 
   ```lm2
-  os\apr\os_thread_get(input_thethd input_thd)
+  os.apr\os_thread_get(input_thethd input_thd)
   ```
 
   <details>
@@ -7939,14 +7939,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\os_thread_put`](../../docs/core_catalog/bindings/os.lm2#L1302)
+- [`os.os_thread_put`](../../docs/core_catalog/bindings/os.lm2#L1302)
 
   преобразовать thread из type, специфичного для ОС, в type APR.
 
   **Форма вызова [`apr_os_thread_put`](../../docs/core_catalog/bindings/os.lm2#L1302):**
 
   ```lm2
-  os\apr\os_thread_put(input_thd input_thethd input_cont)
+  os.apr\os_thread_put(input_thd input_thethd input_cont)
   ```
 
   <details>
@@ -7968,14 +7968,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\os_threadkey_get`](../../docs/core_catalog/bindings/os.lm2#L649)
+- [`os.os_threadkey_get`](../../docs/core_catalog/bindings/os.lm2#L649)
 
   преобразовать ключ частной memory thread в type, специфичный для ОС, из type APR.
 
   **Форма вызова [`apr_os_threadkey_get`](../../docs/core_catalog/bindings/os.lm2#L649):**
 
   ```lm2
-  os\apr\os_threadkey_get(input_thekey input_key)
+  os.apr\os_threadkey_get(input_thekey input_key)
   ```
 
   <details>
@@ -7997,14 +7997,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\os_threadkey_put`](../../docs/core_catalog/bindings/os.lm2#L1317)
+- [`os.os_threadkey_put`](../../docs/core_catalog/bindings/os.lm2#L1317)
 
   преобразовать ключ частной memory thread из type, специфичного для ОС, в type APR.
 
   **Форма вызова [`apr_os_threadkey_put`](../../docs/core_catalog/bindings/os.lm2#L1317):**
 
   ```lm2
-  os\apr\os_threadkey_put(input_key input_thekey input_cont)
+  os.apr\os_threadkey_put(input_key input_thekey input_cont)
   ```
 
   <details>
@@ -8026,14 +8026,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\os_uuid_get`](../../docs/core_catalog/bindings/os.lm2#L1560)
+- [`os.os_uuid_get`](../../docs/core_catalog/bindings/os.lm2#L1560)
 
   Частное: модуль apr_uuid от apr-util, если он поддерживается платформой.
 
   **Форма вызова [`apr_os_uuid_get`](../../docs/core_catalog/bindings/os.lm2#L1560):**
 
   ```lm2
-  os\apr\os_uuid_get(input_uuid_data)
+  os.apr\os_uuid_get(input_uuid_data)
   ```
 
   **Реализация C — варианты исходников:** [unix/rand.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Frand.c&lang=ru#line-79) · [unix/rand.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Frand.c&lang=ru#line-96) · [win32/rand.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fwin32%2Frand.c&lang=ru#line-53)
@@ -8059,14 +8059,14 @@ Skip list хранит элементы в заданном порядке ср�
 | `mem`, `size` | Блок памяти и размер в байтах для выделения/освобождения через skip list. |
 | `sl1`, `sl2` | Два списка для merge: элементы переходят в `sl1`, `sl2` становится пустым. |
 
-- [`os\skiplist_add`](../../docs/core_catalog/bindings/os.lm2#L732)
+- [`os.skiplist_add`](../../docs/core_catalog/bindings/os.lm2#L732)
 
   Добавьте элемент в список пропуска, используя существующую function сравнения, допускающую дубликаты. Если для списка пропуска не задана function сравнения, элемент не будет вставлен и будет возвращен NULL.
 
   **Форма вызова [`apr_skiplist_add`](../../docs/core_catalog/bindings/os.lm2#L732):**
 
   ```lm2
-  os\apr\skiplist_add(input_sl input_data)
+  os.apr\skiplist_add(input_sl input_data)
   ```
 
   **Реализация C:** [apr_skiplist.c:615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-615)
@@ -8079,14 +8079,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\skiplist_add_compare`](../../docs/core_catalog/bindings/os.lm2#L769)
+- [`os.skiplist_add_compare`](../../docs/core_catalog/bindings/os.lm2#L769)
 
   Добавьте элемент в список пропуска, используя указанную function сравнения, допускающую дубликаты.
 
   **Форма вызова [`apr_skiplist_add_compare`](../../docs/core_catalog/bindings/os.lm2#L769):**
 
   ```lm2
-  os\apr\skiplist_add_compare(input_sl input_data input_comp)
+  os.apr\skiplist_add_compare(input_sl input_data input_comp)
   ```
 
   **Реализация C:** [apr_skiplist.c:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-606)
@@ -8099,14 +8099,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\skiplist_add_index`](../../docs/core_catalog/bindings/os.lm2#L663)
+- [`os.skiplist_add_index`](../../docs/core_catalog/bindings/os.lm2#L663)
 
   Установите в качестве function индексирования указанные function сравнения и перестройте index. Если index уже существует, он не будет заменен и function сравнения не будут изменены.
 
   **Форма вызова [`apr_skiplist_add_index`](../../docs/core_catalog/bindings/os.lm2#L663):**
 
   ```lm2
-  os\apr\skiplist_add_index(input_sl input_XXX1 input_XXX2)
+  os.apr\skiplist_add_index(input_sl input_XXX1 input_XXX2)
   ```
 
   **Реализация C:** [apr_skiplist.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-271)
@@ -8119,14 +8119,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\skiplist_alloc`](../../docs/core_catalog/bindings/os.lm2#L956)
+- [`os.skiplist_alloc`](../../docs/core_catalog/bindings/os.lm2#L956)
 
   Выделите memory, используя тот же механизм, что и для списка пропуска. Если для apr_skiplist_init() был предоставлен пул, memory будет выделена из пула или из списка свободных ресурсов, поддерживаемого списком пропуска. В противном случае memory будет выделена с использованием function heap стандартной библиотеки C.
 
   **Форма вызова [`apr_skiplist_alloc`](../../docs/core_catalog/bindings/os.lm2#L956):**
 
   ```lm2
-  os\apr\skiplist_alloc(input_sl input_size)
+  os.apr\skiplist_alloc(input_sl input_size)
   ```
 
   **Реализация C:** [apr_skiplist.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-84)
@@ -8139,14 +8139,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\skiplist_element`](../../docs/core_catalog/bindings/os.lm2#L1512)
+- [`os.skiplist_element`](../../docs/core_catalog/bindings/os.lm2#L1512)
 
   Вернуть элемент узла списка пропуска
 
   **Форма вызова [`apr_skiplist_element`](../../docs/core_catalog/bindings/os.lm2#L1512):**
 
   ```lm2
-  os\apr\skiplist_element(input_iter)
+  os.apr\skiplist_element(input_iter)
   ```
 
   **Реализация C:** [apr_skiplist.c:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-433)
@@ -8159,14 +8159,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\skiplist_find`](../../docs/core_catalog/bindings/os.lm2#L863)
+- [`os.skiplist_find`](../../docs/core_catalog/bindings/os.lm2#L863)
 
   Верните следующий соответствующий элемент в списке пропуска, используя текущую function сравнения.
 
   **Форма вызова [`apr_skiplist_find`](../../docs/core_catalog/bindings/os.lm2#L863):**
 
   ```lm2
-  os\apr\skiplist_find(input_sl input_data input_iter)
+  os.apr\skiplist_find(input_sl input_data input_iter)
   ```
 
   **Реализация C:** [apr_skiplist.c:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-388)
@@ -8179,14 +8179,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\skiplist_find_compare`](../../docs/core_catalog/bindings/os.lm2#L904)
+- [`os.skiplist_find_compare`](../../docs/core_catalog/bindings/os.lm2#L904)
 
   Верните следующий соответствующий элемент в списке пропуска, используя указанную function сравнения.
 
   **Форма вызова [`apr_skiplist_find_compare`](../../docs/core_catalog/bindings/os.lm2#L904):**
 
   ```lm2
-  os\apr\skiplist_find_compare(input_sl input_data input_iter input_func)
+  os.apr\skiplist_find_compare(input_sl input_data input_iter input_func)
   ```
 
   **Реализация C:** [apr_skiplist.c:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-381)
@@ -8199,14 +8199,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\skiplist_free`](../../docs/core_catalog/bindings/os.lm2#L754)
+- [`os.skiplist_free`](../../docs/core_catalog/bindings/os.lm2#L754)
 
   Освободите memory, используя тот же механизм, что и список пропуска. Если для apr_skiplist_init() был предоставлен пул, memory будет добавлена ​​в свободный список, поддерживаемый списком пропуска, и будет доступна для операций в списке пропуска или для других вызовов apr_skiplist_alloc(). В противном случае memory будет освобождена с помощью function heap стандартной библиотеки C.
 
   **Форма вызова [`apr_skiplist_free`](../../docs/core_catalog/bindings/os.lm2#L754):**
 
   ```lm2
-  os\apr\skiplist_free(input_sl input_mem)
+  os.apr\skiplist_free(input_sl input_mem)
   ```
 
   **Реализация C:** [apr_skiplist.c:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-132)
@@ -8219,14 +8219,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\skiplist_getlist`](../../docs/core_catalog/bindings/os.lm2#L1501)
+- [`os.skiplist_getlist`](../../docs/core_catalog/bindings/os.lm2#L1501)
 
   Возвращает список, поддерживаемый абстракцией списка пропуска.
 
   **Форма вызова [`apr_skiplist_getlist`](../../docs/core_catalog/bindings/os.lm2#L1501):**
 
   ```lm2
-  os\apr\skiplist_getlist(input_sl)
+  os.apr\skiplist_getlist(input_sl)
   ```
 
   **Реализация C:** [apr_skiplist.c:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-407)
@@ -8239,14 +8239,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\skiplist_height`](../../docs/core_catalog/bindings/os.lm2#L1533)
+- [`os.skiplist_height`](../../docs/core_catalog/bindings/os.lm2#L1533)
 
   Возвращает высоту списка (количество путей пропуска) в O(1).
 
   **Форма вызова [`apr_skiplist_height`](../../docs/core_catalog/bindings/os.lm2#L1533):**
 
   ```lm2
-  os\apr\skiplist_height(input_sl)
+  os.apr\skiplist_height(input_sl)
   ```
 
   **Реализация C:** [apr_skiplist.c:805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-805)
@@ -8259,14 +8259,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\skiplist_insert`](../../docs/core_catalog/bindings/os.lm2#L740)
+- [`os.skiplist_insert`](../../docs/core_catalog/bindings/os.lm2#L740)
 
   Вставить элемент в skip list, если такого элемента в нём ещё нет, используя существующую function сравнения. Если function сравнения для списка не задана, элемент не вставляется и возвращается NULL.
 
   **Форма вызова [`apr_skiplist_insert`](../../docs/core_catalog/bindings/os.lm2#L740):**
 
   ```lm2
-  os\apr\skiplist_insert(input_sl input_data)
+  os.apr\skiplist_insert(input_sl input_data)
   ```
 
   **Реализация C:** [apr_skiplist.c:601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-601)
@@ -8279,14 +8279,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\skiplist_insert_compare`](../../docs/core_catalog/bindings/os.lm2#L777)
+- [`os.skiplist_insert_compare`](../../docs/core_catalog/bindings/os.lm2#L777)
 
   Вставьте элемент в список пропуска, используя указанную function сравнения, если он еще не существует.
 
   **Форма вызова [`apr_skiplist_insert_compare`](../../docs/core_catalog/bindings/os.lm2#L777):**
 
   ```lm2
-  os\apr\skiplist_insert_compare(input_sl input_data input_comp)
+  os.apr\skiplist_insert_compare(input_sl input_data input_comp)
   ```
 
   **Реализация C:** [apr_skiplist.c:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-592)
@@ -8299,14 +8299,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\skiplist_last`](../../docs/core_catalog/bindings/os.lm2#L871)
+- [`os.skiplist_last`](../../docs/core_catalog/bindings/os.lm2#L871)
 
   Верните последний соответствующий элемент в списке пропуска, используя текущую function сравнения.
 
   **Форма вызова [`apr_skiplist_last`](../../docs/core_catalog/bindings/os.lm2#L871):**
 
   ```lm2
-  os\apr\skiplist_last(input_sl input_data input_iter)
+  os.apr\skiplist_last(input_sl input_data input_iter)
   ```
 
   **Реализация C:** [apr_skiplist.c:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-400)
@@ -8319,14 +8319,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\skiplist_last_compare`](../../docs/core_catalog/bindings/os.lm2#L888)
+- [`os.skiplist_last_compare`](../../docs/core_catalog/bindings/os.lm2#L888)
 
   Верните последний соответствующий элемент в списке пропуска, используя указанную function сравнения.
 
   **Форма вызова [`apr_skiplist_last_compare`](../../docs/core_catalog/bindings/os.lm2#L888):**
 
   ```lm2
-  os\apr\skiplist_last_compare(input_sl input_data input_iter input_comp)
+  os.apr\skiplist_last_compare(input_sl input_data input_iter input_comp)
   ```
 
   **Реализация C:** [apr_skiplist.c:393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-393)
@@ -8339,14 +8339,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\skiplist_merge`](../../docs/core_catalog/bindings/os.lm2#L1480)
+- [`os.skiplist_merge`](../../docs/core_catalog/bindings/os.lm2#L1480)
 
   Объедините два списка пропуска. XXX SEMANTICS
 
   **Форма вызова [`apr_skiplist_merge`](../../docs/core_catalog/bindings/os.lm2#L1480):**
 
   ```lm2
-  os\apr\skiplist_merge(input_sl1 input_sl2)
+  os.apr\skiplist_merge(input_sl1 input_sl2)
   ```
 
   **Реализация C:** [apr_skiplist.c:839](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-839)
@@ -8359,14 +8359,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\skiplist_next`](../../docs/core_catalog/bindings/os.lm2#L933)
+- [`os.skiplist_next`](../../docs/core_catalog/bindings/os.lm2#L933)
 
   Возвращает следующий элемент в списке пропуска. Если iter указывает на значение NULL при записи, будет возвращен NULL.
 
   **Форма вызова [`apr_skiplist_next`](../../docs/core_catalog/bindings/os.lm2#L933):**
 
   ```lm2
-  os\apr\skiplist_next(input_sl input_iter)
+  os.apr\skiplist_next(input_sl input_iter)
   ```
 
   **Реализация C:** [apr_skiplist.c:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-415)
@@ -8379,14 +8379,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\skiplist_peek`](../../docs/core_catalog/bindings/os.lm2#L1491)
+- [`os.skiplist_peek`](../../docs/core_catalog/bindings/os.lm2#L1491)
 
   Верните первый элемент в списке пропуска, оставив элемент в списке пропуска. NULL будет возвращен, если элементов нет.
 
   **Форма вызова [`apr_skiplist_peek`](../../docs/core_catalog/bindings/os.lm2#L1491):**
 
   ```lm2
-  os\apr\skiplist_peek(input_sl)
+  os.apr\skiplist_peek(input_sl)
   ```
 
   **Реализация C:** [apr_skiplist.c:790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-790)
@@ -8399,14 +8399,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\skiplist_pop`](../../docs/core_catalog/bindings/os.lm2#L686)
+- [`os.skiplist_pop`](../../docs/core_catalog/bindings/os.lm2#L686)
 
   Возвращает первый элемент в списке пропуска, удаляя элемент из списка пропуска. NULL будет возвращен, если элементов нет.
 
   **Форма вызова [`apr_skiplist_pop`](../../docs/core_catalog/bindings/os.lm2#L686):**
 
   ```lm2
-  os\apr\skiplist_pop(input_sl input_myfree)
+  os.apr\skiplist_pop(input_sl input_myfree)
   ```
 
   **Реализация C:** [apr_skiplist.c:778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-778)
@@ -8419,14 +8419,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\skiplist_preheight`](../../docs/core_catalog/bindings/os.lm2#L1539)
+- [`os.skiplist_preheight`](../../docs/core_catalog/bindings/os.lm2#L1539)
 
   Возвращает предопределенную максимальную высоту списка пропуска.
 
   **Форма вызова [`apr_skiplist_preheight`](../../docs/core_catalog/bindings/os.lm2#L1539):**
 
   ```lm2
-  os\apr\skiplist_preheight(input_sl)
+  os.apr\skiplist_preheight(input_sl)
   ```
 
   **Реализация C:** [apr_skiplist.c:810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-810)
@@ -8439,14 +8439,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\skiplist_previous`](../../docs/core_catalog/bindings/os.lm2#L941)
+- [`os.skiplist_previous`](../../docs/core_catalog/bindings/os.lm2#L941)
 
   Вернуть предыдущий элемент в списке пропуска. Если iter указывает на значение NULL при записи, будет возвращен NULL.
 
   **Форма вызова [`apr_skiplist_previous`](../../docs/core_catalog/bindings/os.lm2#L941):**
 
   ```lm2
-  os\apr\skiplist_previous(input_sl input_iter)
+  os.apr\skiplist_previous(input_sl input_iter)
   ```
 
   **Реализация C:** [apr_skiplist.c:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-424)
@@ -8459,14 +8459,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\skiplist_remove`](../../docs/core_catalog/bindings/os.lm2#L795)
+- [`os.skiplist_remove`](../../docs/core_catalog/bindings/os.lm2#L795)
 
   Удалите элемент из списка пропуска, используя существующую function сравнения для поиска элемента. В случае дубликатов первая запись будет удалена. Если элемент не найден, будет возвращен 0. В противном случае будет возвращен heightXXX. Если для списка пропуска не задана function сравнения, элемент не будет удален и будет возвращен 0.
 
   **Форма вызова [`apr_skiplist_remove`](../../docs/core_catalog/bindings/os.lm2#L795):**
 
   ```lm2
-  os\apr\skiplist_remove(input_sl input_data input_myfree)
+  os.apr\skiplist_remove(input_sl input_data input_myfree)
   ```
 
   **Реализация C:** [apr_skiplist.c:746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-746)
@@ -8479,14 +8479,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\skiplist_remove_all`](../../docs/core_catalog/bindings/os.lm2#L704)
+- [`os.skiplist_remove_all`](../../docs/core_catalog/bindings/os.lm2#L704)
 
   Удалите все элементы из списка пропуска.
 
   **Форма вызова [`apr_skiplist_remove_all`](../../docs/core_catalog/bindings/os.lm2#L704):**
 
   ```lm2
-  os\apr\skiplist_remove_all(input_sl input_myfree)
+  os.apr\skiplist_remove_all(input_sl input_myfree)
   ```
 
   **Реализация C:** [apr_skiplist.c:751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-751)
@@ -8499,14 +8499,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\skiplist_remove_compare`](../../docs/core_catalog/bindings/os.lm2#L830)
+- [`os.skiplist_remove_compare`](../../docs/core_catalog/bindings/os.lm2#L830)
 
   Удалите элемент из списка пропуска, используя указанную function сравнения для поиска элемента. В случае дубликатов первая запись будет удалена. Если элемент не найден, будет возвращен 0. В противном случае будет возвращен heightXXX.
 
   **Форма вызова [`apr_skiplist_remove_compare`](../../docs/core_catalog/bindings/os.lm2#L830):**
 
   ```lm2
-  os\apr\skiplist_remove_compare(input_sl input_data input_myfree input_comp)
+  os.apr\skiplist_remove_compare(input_sl input_data input_myfree input_comp)
   ```
 
   **Реализация C:** [apr_skiplist.c:717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-717)
@@ -8519,14 +8519,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\skiplist_remove_node`](../../docs/core_catalog/bindings/os.lm2#L919)
+- [`os.skiplist_remove_node`](../../docs/core_catalog/bindings/os.lm2#L919)
 
   Удалить узел из списка пропуска.
 
   **Форма вызова [`apr_skiplist_remove_node`](../../docs/core_catalog/bindings/os.lm2#L919):**
 
   ```lm2
-  os\apr\skiplist_remove_node(input_sl input_iter input_myfree)
+  os.apr\skiplist_remove_node(input_sl input_iter input_myfree)
   ```
 
   **Реализация C:** [apr_skiplist.c:700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-700)
@@ -8539,14 +8539,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\skiplist_replace`](../../docs/core_catalog/bindings/os.lm2#L811)
+- [`os.skiplist_replace`](../../docs/core_catalog/bindings/os.lm2#L811)
 
   Добавьте элемент в список пропуска, используя существующую function сравнения, удалив существующие дубликаты. Если для списка пропуска не задана function сравнения, элемент не будет вставлен, не будет заменен и будет возвращен NULL.
 
   **Форма вызова [`apr_skiplist_replace`](../../docs/core_catalog/bindings/os.lm2#L811):**
 
   ```lm2
-  os\apr\skiplist_replace(input_sl input_data input_myfree)
+  os.apr\skiplist_replace(input_sl input_data input_myfree)
   ```
 
   **Реализация C:** [apr_skiplist.c:630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-630)
@@ -8559,14 +8559,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\skiplist_replace_compare`](../../docs/core_catalog/bindings/os.lm2#L848)
+- [`os.skiplist_replace_compare`](../../docs/core_catalog/bindings/os.lm2#L848)
 
   Добавьте элемент в список пропуска, используя указанную function сравнения, удалив существующие дубликаты. Если для списка пропуска не задана function сравнения, элемент не будет вставлен, не будет заменен и будет возвращен NULL.
 
   **Форма вызова [`apr_skiplist_replace_compare`](../../docs/core_catalog/bindings/os.lm2#L848):**
 
   ```lm2
-  os\apr\skiplist_replace_compare(input_sl input_data input_myfree input_comp)
+  os.apr\skiplist_replace_compare(input_sl input_data input_myfree input_comp)
   ```
 
   **Реализация C:** [apr_skiplist.c:620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-620)
@@ -8579,14 +8579,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\skiplist_size`](../../docs/core_catalog/bindings/os.lm2#L1549)
+- [`os.skiplist_size`](../../docs/core_catalog/bindings/os.lm2#L1549)
 
   Возвращает размер списка (количество элементов) в O(1).
 
   **Форма вызова [`apr_skiplist_size`](../../docs/core_catalog/bindings/os.lm2#L1549):**
 
   ```lm2
-  os\apr\skiplist_size(input_sl)
+  os.apr\skiplist_size(input_sl)
   ```
 
   <a id="worked-capi_22aaadfb0d4800eb"></a>
@@ -8595,7 +8595,7 @@ Skip list хранит элементы в заданном порядке ср�
   Сравним результат `skiplist_size` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :size_t os\apr\skiplist_size(sl)
+  measured :size_t os.apr\skiplist_size(sl)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -8621,12 +8621,12 @@ Skip list хранит элементы в заданном порядке ср�
 | `buffer`, `len` | UCS-2 → UTF-8 пишет `buffer` с заданной ёмкость в байтах `len`. |
 | `a`, `b`, `n` | Case-insensitive compare получает две строки; `n` ограничивает сравнение первыми `n` байтами. |
 
-- [`os\char_first_occurence`](../../docs/core_catalog/bindings/os.lm2#L2181)
+- [`os.char_first_occurence`](../../docs/core_catalog/bindings/os.lm2#L2181)
 
   **Форма вызова [`gb_char_first_occurence`](../../docs/core_catalog/bindings/os.lm2#L2181):**
 
   ```lm2
-  os\gb\char_first_occurence(input_str input_c)
+  os.gb\char_first_occurence(input_str input_c)
   ```
 
   **Реализация в заголовке:** [gb.h:6260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6260) · [LMX adapter: os.lm2:2174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2174)
@@ -8639,12 +8639,12 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\char_is_alpha`](../../docs/core_catalog/bindings/os.lm2#L2030)
+- [`os.char_is_alpha`](../../docs/core_catalog/bindings/os.lm2#L2030)
 
   **Форма вызова [`gb_char_is_alpha`](../../docs/core_catalog/bindings/os.lm2#L2030):**
 
   ```lm2
-  os\gb\char_is_alpha(input_c)
+  os.gb\char_is_alpha(input_c)
   ```
 
   **Реализация в заголовке:** [gb.h:6040](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6040) · [LMX adapter: os.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2025)
@@ -8657,12 +8657,12 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\char_is_alphanumeric`](../../docs/core_catalog/bindings/os.lm2#L2035)
+- [`os.char_is_alphanumeric`](../../docs/core_catalog/bindings/os.lm2#L2035)
 
   **Форма вызова [`gb_char_is_alphanumeric`](../../docs/core_catalog/bindings/os.lm2#L2035):**
 
   ```lm2
-  os\gb\char_is_alphanumeric(input_c)
+  os.gb\char_is_alphanumeric(input_c)
   ```
 
   <a id="worked-capi_b9545684c2539ab4"></a>
@@ -8673,9 +8673,9 @@ Skip list хранит элементы в заданном порядке ср�
   ```lm2
   ReadCharIsAlphanumeric:
       c :char
-      return: os\gb\b32
+      return: os.gb\b32
       run:
-          return: os\gb\char_is_alphanumeric(c)
+          return: os.gb\char_is_alphanumeric(c)
   ```
 
   При вызове `run` получим значение типа `b32`. Его можно передать следующему методу с таким же типом входа.
@@ -8690,12 +8690,12 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\char_is_digit`](../../docs/core_catalog/bindings/os.lm2#L2040)
+- [`os.char_is_digit`](../../docs/core_catalog/bindings/os.lm2#L2040)
 
   **Форма вызова [`gb_char_is_digit`](../../docs/core_catalog/bindings/os.lm2#L2040):**
 
   ```lm2
-  os\gb\char_is_digit(input_c)
+  os.gb\char_is_digit(input_c)
   ```
 
   **Реализация в заголовке:** [gb.h:6026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6026) · [LMX adapter: os.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2025)
@@ -8708,12 +8708,12 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\char_is_hex_digit`](../../docs/core_catalog/bindings/os.lm2#L2045)
+- [`os.char_is_hex_digit`](../../docs/core_catalog/bindings/os.lm2#L2045)
 
   **Форма вызова [`gb_char_is_hex_digit`](../../docs/core_catalog/bindings/os.lm2#L2045):**
 
   ```lm2
-  os\gb\char_is_hex_digit(input_c)
+  os.gb\char_is_hex_digit(input_c)
   ```
 
   **Реализация в заголовке:** [gb.h:6032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6032) · [LMX adapter: os.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2025)
@@ -8726,12 +8726,12 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\char_is_space`](../../docs/core_catalog/bindings/os.lm2#L2050)
+- [`os.char_is_space`](../../docs/core_catalog/bindings/os.lm2#L2050)
 
   **Форма вызова [`gb_char_is_space`](../../docs/core_catalog/bindings/os.lm2#L2050):**
 
   ```lm2
-  os\gb\char_is_space(input_c)
+  os.gb\char_is_space(input_c)
   ```
 
   **Реализация в заголовке:** [gb.h:6015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6015) · [LMX adapter: os.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2025)
@@ -8744,12 +8744,12 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\char_last_occurence`](../../docs/core_catalog/bindings/os.lm2#L2187)
+- [`os.char_last_occurence`](../../docs/core_catalog/bindings/os.lm2#L2187)
 
   **Форма вызова [`gb_char_last_occurence`](../../docs/core_catalog/bindings/os.lm2#L2187):**
 
   ```lm2
-  os\gb\char_last_occurence(input_str input_c)
+  os.gb\char_last_occurence(input_str input_c)
   ```
 
   **Реализация в заголовке:** [gb.h:6271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6271) · [LMX adapter: os.lm2:2174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2174)
@@ -8762,14 +8762,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\char_to_lower`](../../docs/core_catalog/bindings/os.lm2#L2016)
+- [`os.char_to_lower`](../../docs/core_catalog/bindings/os.lm2#L2016)
 
   /////////////////////////////////////////////////////////////
 
   **Форма вызова [`gb_char_to_lower`](../../docs/core_catalog/bindings/os.lm2#L2016):**
 
   ```lm2
-  os\gb\char_to_lower(input_c)
+  os.gb\char_to_lower(input_c)
   ```
 
   <details>
@@ -8789,12 +8789,12 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\char_to_upper`](../../docs/core_catalog/bindings/os.lm2#L2021)
+- [`os.char_to_upper`](../../docs/core_catalog/bindings/os.lm2#L2021)
 
   **Форма вызова [`gb_char_to_upper`](../../docs/core_catalog/bindings/os.lm2#L2021):**
 
   ```lm2
-  os\gb\char_to_upper(input_c)
+  os.gb\char_to_upper(input_c)
   ```
 
   **Реализация в заголовке:** [gb.h:6009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6009) · [LMX adapter: os.lm2:2010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2010)
@@ -8807,12 +8807,12 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L2059)
+- [`os.digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L2059)
 
   **Форма вызова [`gb_digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L2059):**
 
   ```lm2
-  os\gb\digit_to_int(input_c)
+  os.gb\digit_to_int(input_c)
   ```
 
   **Реализация в заголовке:** [gb.h:6051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6051) · [LMX adapter: os.lm2:2054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2054)
@@ -8825,12 +8825,12 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\hex_digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L2064)
+- [`os.hex_digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L2064)
 
   **Форма вызова [`gb_hex_digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L2064):**
 
   ```lm2
-  os\gb\hex_digit_to_int(input_c)
+  os.gb\hex_digit_to_int(input_c)
   ```
 
   **Реализация в заголовке:** [gb.h:6055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6055) · [LMX adapter: os.lm2:2054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2054)
@@ -8843,12 +8843,12 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\i64_to_str`](../../docs/core_catalog/bindings/os.lm2#L2278)
+- [`os.i64_to_str`](../../docs/core_catalog/bindings/os.lm2#L2278)
 
   **Форма вызова [`gb_i64_to_str`](../../docs/core_catalog/bindings/os.lm2#L2278):**
 
   ```lm2
-  os\gb\i64_to_str(input_value input_string input_base)
+  os.gb\i64_to_str(input_value input_string input_base)
   ```
 
   **Реализация в заголовке:** [gb.h:6403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6403) · [LMX adapter: os.lm2:2270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2270)
@@ -8861,12 +8861,12 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`os\u64_to_str`](../../docs/core_catalog/bindings/os.lm2#L2591)
+- [`os.u64_to_str`](../../docs/core_catalog/bindings/os.lm2#L2591)
 
   **Форма вызова [`gb_u64_to_str`](../../docs/core_catalog/bindings/os.lm2#L2591):**
 
   ```lm2
-  os\gb\u64_to_str(input_value input_string input_base)
+  os.gb\u64_to_str(input_value input_string input_base)
   ```
 
   **Реализация в заголовке:** [gb.h:6429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6429) · [LMX adapter: os.lm2:2583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2583)
@@ -8879,12 +8879,12 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`os\ucs2_to_utf8`](../../docs/core_catalog/bindings/os.lm2#L2578)
+- [`os.ucs2_to_utf8`](../../docs/core_catalog/bindings/os.lm2#L2578)
 
   **Форма вызова [`gb_ucs2_to_utf8`](../../docs/core_catalog/bindings/os.lm2#L2578):**
 
   ```lm2
-  os\gb\ucs2_to_utf8(input_buffer input_len input_str)
+  os.gb\ucs2_to_utf8(input_buffer input_len input_str)
   ```
 
   **Реализация в заголовке:** [gb.h:6810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6810) · [LMX adapter: os.lm2:2569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2569)
@@ -8897,12 +8897,12 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\ucs2_to_utf8_buf`](../../docs/core_catalog/bindings/os.lm2#L2738)
+- [`os.ucs2_to_utf8_buf`](../../docs/core_catalog/bindings/os.lm2#L2738)
 
   **Форма вызова [`gb_ucs2_to_utf8_buf`](../../docs/core_catalog/bindings/os.lm2#L2738):**
 
   ```lm2
-  os\gb\ucs2_to_utf8_buf(input_str)
+  os.gb\ucs2_to_utf8_buf(input_str)
   ```
 
   **Реализация в заголовке:** [gb.h:6854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6854) · [LMX adapter: os.lm2:2733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2733)
@@ -8915,14 +8915,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\strcasecmp`](../../docs/core_catalog/bindings/os.lm2#L426)
+- [`os.strcasecmp`](../../docs/core_catalog/bindings/os.lm2#L426)
 
   Пара прототипов function на случай, если на какой-то платформе их нет.
 
   **Форма вызова [`strcasecmp`](../../docs/core_catalog/bindings/os.lm2#L426):**
 
   ```lm2
-  os\apr\strcasecmp(input_a input_b)
+  os.apr\strcasecmp(input_a input_b)
   ```
 
   <details>
@@ -8942,12 +8942,12 @@ Skip list хранит элементы в заданном порядке ср�
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`os\strncasecmp`](../../docs/core_catalog/bindings/os.lm2#L468)
+- [`os.strncasecmp`](../../docs/core_catalog/bindings/os.lm2#L468)
 
   **Форма вызова [`strncasecmp`](../../docs/core_catalog/bindings/os.lm2#L468):**
 
   ```lm2
-  os\apr\strncasecmp(input_a input_b input_n)
+  os.apr\strncasecmp(input_a input_b input_n)
   ```
 
   **Реализация C:** [apr_cpystrn.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cpystrn.c&lang=ru#line-267)
@@ -8970,7 +8970,7 @@ LowercaseLetter:
     return: char
     run:
         code :char 65
-        return: os\gb\char_to_lower(code)
+        return: os.gb\char_to_lower(code)
 ```
 
 Получим код 97, то есть букву a. Этот приём подходит для одиночных букв ASCII.
@@ -8991,14 +8991,14 @@ LowercaseLetter:
 | `allocator_data`, `type`, `size`, `alignment`, `old_memory`, `old_size`, `flags` | Allocator callback получает тип операции, размер и выравнивание в байтах и прежний участок для resize. |
 | `addr`, `vm`, `ptr` | `vm` alloc/free получает желаемый адрес/описание отображения; scratch is_in_use проверяет принадлежность `ptr` активной scratch allocation. |
 
-- [`os\scratch_allocator`](../../docs/core_catalog/bindings/os.lm2#L2728)
+- [`os.scratch_allocator`](../../docs/core_catalog/bindings/os.lm2#L2728)
 
   type распределения: выделить, бесплатно, free_all, изменить размер.
 
   **Форма вызова [`gb_scratch_allocator`](../../docs/core_catalog/bindings/os.lm2#L2728):**
 
   ```lm2
-  os\gb\scratch_allocator(input_s)
+  os.gb\scratch_allocator(input_s)
   ```
 
   <a id="worked-capi_9ae8f54c876bbf9a"></a>
@@ -9008,10 +9008,10 @@ LowercaseLetter:
 
   ```lm2
   ReadScratchAllocator:
-      s :@os\gb\gbScratchMemory
-      return: os\gb\gbAllocator
+      s :@os.gb\gbScratchMemory
+      return: os.gb\gbAllocator
       run:
-          return: os\gb\scratch_allocator(s)
+          return: os.gb\scratch_allocator(s)
   ```
 
   При вызове `run` получим значение типа `gbAllocator`. Его можно передать следующему методу с таким же типом входа.
@@ -9026,12 +9026,12 @@ LowercaseLetter:
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\scratch_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L2299)
+- [`os.scratch_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L2299)
 
   **Форма вызова [`gb_scratch_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L2299):**
 
   ```lm2
-  os\gb\scratch_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
+  os.gb\scratch_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
   ```
 
   Источник: [gb.h:1289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1289) · [LMX adapter: os.lm2:2283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2283)
@@ -9042,12 +9042,12 @@ LowercaseLetter:
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\scratch_memory_is_in_use`](../../docs/core_catalog/bindings/os.lm2#L2538)
+- [`os.scratch_memory_is_in_use`](../../docs/core_catalog/bindings/os.lm2#L2538)
 
   **Форма вызова [`gb_scratch_memory_is_in_use`](../../docs/core_catalog/bindings/os.lm2#L2538):**
 
   ```lm2
-  os\gb\scratch_memory_is_in_use(input_s input_ptr)
+  os.gb\scratch_memory_is_in_use(input_s input_ptr)
   ```
 
   **Реализация в заголовке:** [gb.h:5707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5707) · [LMX adapter: os.lm2:2530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2530)
@@ -9060,12 +9060,12 @@ LowercaseLetter:
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\temp_arena_memory_begin`](../../docs/core_catalog/bindings/os.lm2#L2668)
+- [`os.temp_arena_memory_begin`](../../docs/core_catalog/bindings/os.lm2#L2668)
 
   **Форма вызова [`gb_temp_arena_memory_begin`](../../docs/core_catalog/bindings/os.lm2#L2668):**
 
   ```lm2
-  os\gb\temp_arena_memory_begin(input_arena)
+  os.gb\temp_arena_memory_begin(input_arena)
   ```
 
   **Реализация в заголовке:** [gb.h:5410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5410) · [LMX adapter: os.lm2:2663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2663)
@@ -9078,12 +9078,12 @@ LowercaseLetter:
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\temp_arena_memory_end`](../../docs/core_catalog/bindings/os.lm2#L2121)
+- [`os.temp_arena_memory_end`](../../docs/core_catalog/bindings/os.lm2#L2121)
 
   **Форма вызова [`gb_temp_arena_memory_end`](../../docs/core_catalog/bindings/os.lm2#L2121):**
 
   ```lm2
-  os\gb\temp_arena_memory_end(input_tmp_mem)
+  os.gb\temp_arena_memory_end(input_tmp_mem)
   ```
 
   **Реализация в заголовке:** [gb.h:5418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5418) · [LMX adapter: os.lm2:2117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2117)
@@ -9096,12 +9096,12 @@ LowercaseLetter:
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\vm_alloc`](../../docs/core_catalog/bindings/os.lm2#L2311)
+- [`os.vm_alloc`](../../docs/core_catalog/bindings/os.lm2#L2311)
 
   **Форма вызова [`gb_vm_alloc`](../../docs/core_catalog/bindings/os.lm2#L2311):**
 
   ```lm2
-  os\gb\vm_alloc(input_addr input_size)
+  os.gb\vm_alloc(input_addr input_size)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:5190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5190) · [LMX adapter: os.lm2:2304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2304) · [gb.h:5251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5251) · [LMX adapter: os.lm2:2304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2304)
@@ -9114,12 +9114,12 @@ LowercaseLetter:
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\vm_free`](../../docs/core_catalog/bindings/os.lm2#L2141)
+- [`os.vm_free`](../../docs/core_catalog/bindings/os.lm2#L2141)
 
   **Форма вызова [`gb_vm_free`](../../docs/core_catalog/bindings/os.lm2#L2141):**
 
   ```lm2
-  os\gb\vm_free(input_vm)
+  os.gb\vm_free(input_vm)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:5198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5198) · [LMX adapter: os.lm2:2136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2136) · [gb.h:5259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5259) · [LMX adapter: os.lm2:2136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2136)
@@ -9141,12 +9141,12 @@ LowercaseLetter:
 | `width`, `height`, `bits_per_pixel` | Размеры в пикселях и число битов на пиксель формируют значение gbVideoMode. |
 | `mode` | Готовое gbVideoMode передаётся проверке доступности выбранного режима. |
 
-- [`os\video_mode`](../../docs/core_catalog/bindings/os.lm2#L2158)
+- [`os.video_mode`](../../docs/core_catalog/bindings/os.lm2#L2158)
 
   **Форма вызова [`gb_video_mode`](../../docs/core_catalog/bindings/os.lm2#L2158):**
 
   ```lm2
-  os\gb\video_mode(input_width input_height input_bits_per_pixel)
+  os.gb\video_mode(input_width input_height input_bits_per_pixel)
   ```
 
   **Реализация в заголовке:** [gb.h:10763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10763) · [LMX adapter: os.lm2:2151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2151)
@@ -9159,12 +9159,12 @@ LowercaseLetter:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\video_mode_is_valid`](../../docs/core_catalog/bindings/os.lm2#L2131)
+- [`os.video_mode_is_valid`](../../docs/core_catalog/bindings/os.lm2#L2131)
 
   **Форма вызова [`gb_video_mode_is_valid`](../../docs/core_catalog/bindings/os.lm2#L2131):**
 
   ```lm2
-  os\gb\video_mode_is_valid(input_mode)
+  os.gb\video_mode_is_valid(input_mode)
   ```
 
   <a id="worked-capi_c9110a952cdb67a9"></a>
@@ -9174,10 +9174,10 @@ LowercaseLetter:
 
   ```lm2
   ReadVideoModeIsValid:
-      mode :os\gb\gbVideoMode
-      return: os\gb\b32
+      mode :os.gb\gbVideoMode
+      return: os.gb\b32
       run:
-          return: os\gb\video_mode_is_valid(mode)
+          return: os.gb\video_mode_is_valid(mode)
   ```
 
   При вызове `run` получим значение типа `b32`. Его можно передать следующему методу с таким же типом входа.

@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `os\path`.
+Группа: `os.path`.
 
 Путь можно разобрать на корень, каталог и имя, соединить с другой частью или нормализовать. Строковое преобразование пути и чтение состояния файловой системы — отдельные операции: для второго нужен доступ к реальному файлу или каталогу.
 
@@ -36,7 +36,7 @@
 | `basename`, `extension`, `length` | basename и extension получают указатель внутрь path, length — длину найденной части в байтах. Расширение cwalk начинается с точки; используйте его выходы только при true. get_dirname и get_root возвращают через length длину начальной части пути. Найденная часть не обязательно заканчивается NUL на своей границе. |
 | `segment` | Структура обхода cwalk: get_first_segment/get_last_segment заполняют её по path, get_next_segment/get_previous_segment изменяют текущую позицию. get_segment_type читает выбранный сегмент; change_segment берёт из него исходный путь и заменяемую часть. |
 
-- [`os\path\cwk_path_change_basename`](../../docs/core_catalog/bindings/os.lm2#L6098)
+- [`os.path\cwk_path_change_basename`](../../docs/core_catalog/bindings/os.lm2#L6098)
 
   Изменяет базовое имя пути к файлу.
 
@@ -45,7 +45,7 @@
   **Форма вызова [`cwk_path_change_basename`](../../docs/core_catalog/bindings/os.lm2#L6098):**
 
   ```lm2
-  os\path\cwalk\cwk_path_change_basename(input_path input_new_basename input_buffer input_buffer_size)
+  os.path\cwalk\cwk_path_change_basename(input_path input_new_basename input_buffer input_buffer_size)
   ```
 
   <details>
@@ -65,7 +65,7 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`os\path\cwk_path_change_extension`](../../docs/core_catalog/bindings/os.lm2#L6114)
+- [`os.path\cwk_path_change_extension`](../../docs/core_catalog/bindings/os.lm2#L6114)
 
   Изменяет расширение пути к файлу.
 
@@ -74,7 +74,7 @@
   **Форма вызова [`cwk_path_change_extension`](../../docs/core_catalog/bindings/os.lm2#L6114):**
 
   ```lm2
-  os\path\cwalk\cwk_path_change_extension(input_path input_new_extension input_buffer input_buffer_size)
+  os.path\cwalk\cwk_path_change_extension(input_path input_new_extension input_buffer input_buffer_size)
   ```
 
   <details>
@@ -115,10 +115,10 @@
               extension := 0
           length :size_t 0
           Standard\assert(output != 0)
-          os\path\cwk_path_set_style(CwalkNative\CWK_STYLE_UNIX())
-          Standard\assert(os\path\cwk_path_change_extension(@sourcePath[0], @newExtension[0], output, 128) < 128)
+          os.path\cwk_path_set_style(CwalkNative\CWK_STYLE_UNIX())
+          Standard\assert(os.path\cwk_path_change_extension(@sourcePath[0], @newExtension[0], output, 128) < 128)
           Standard\assert(Standard\strcmp(output, "archive/report.json") = 0)
-          Standard\assert(os\path\cwk_path_get_extension(output, @extension, @length))
+          Standard\assert(os.path\cwk_path_get_extension(output, @extension, @length))
           Standard\assert(length = 5 && Standard\memcmp(extension, ".json", length) = 0)
           Standard\puts(output)
           Standard\free(output)
@@ -129,7 +129,7 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_extension.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_extension.lm3&lang=ru&ref=main#line-1)
 
-- [`os\path\cwk_path_change_root`](../../docs/core_catalog/bindings/os.lm2#L6130)
+- [`os.path\cwk_path_change_root`](../../docs/core_catalog/bindings/os.lm2#L6130)
 
   Изменяет корень пути.
 
@@ -138,7 +138,7 @@
   **Форма вызова [`cwk_path_change_root`](../../docs/core_catalog/bindings/os.lm2#L6130):**
 
   ```lm2
-  os\path\cwalk\cwk_path_change_root(input_path input_new_root input_buffer input_buffer_size)
+  os.path\cwalk\cwk_path_change_root(input_path input_new_root input_buffer input_buffer_size)
   ```
 
   <details>
@@ -159,7 +159,7 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`os\path\cwk_path_change_segment`](../../docs/core_catalog/bindings/os.lm2#L6221)
+- [`os.path\cwk_path_change_segment`](../../docs/core_catalog/bindings/os.lm2#L6221)
 
   Изменяет содержимое сегмента.
 
@@ -168,7 +168,7 @@
   **Форма вызова [`cwk_path_change_segment`](../../docs/core_catalog/bindings/os.lm2#L6221):**
 
   ```lm2
-  os\path\cwalk\cwk_path_change_segment(input_segment input_value input_buffer input_buffer_size)
+  os.path\cwalk\cwk_path_change_segment(input_segment input_value input_buffer input_buffer_size)
   ```
 
   <details>
@@ -188,14 +188,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`os\path\cwk_path_get_basename`](../../docs/core_catalog/bindings/os.lm2#L6018)
+- [`os.path\cwk_path_get_basename`](../../docs/core_catalog/bindings/os.lm2#L6018)
 
   Получает базовое имя пути к файлу.
 
   **Форма вызова [`cwk_path_get_basename`](../../docs/core_catalog/bindings/os.lm2#L6018):**
 
   ```lm2
-  os\path\cwalk\cwk_path_get_basename(input_path input_basename input_length)
+  os.path\cwalk\cwk_path_get_basename(input_path input_basename input_length)
   ```
 
   <details>
@@ -215,14 +215,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`os\path\cwk_path_get_dirname`](../../docs/core_catalog/bindings/os.lm2#L6174)
+- [`os.path\cwk_path_get_dirname`](../../docs/core_catalog/bindings/os.lm2#L6174)
 
   Получает имя пути к файлу.
 
   **Форма вызова [`cwk_path_get_dirname`](../../docs/core_catalog/bindings/os.lm2#L6174):**
 
   ```lm2
-  os\path\cwalk\cwk_path_get_dirname(input_path input_length)
+  os.path\cwalk\cwk_path_get_dirname(input_path input_length)
   ```
 
   <details>
@@ -242,7 +242,7 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`os\path\cwk_path_get_extension`](../../docs/core_catalog/bindings/os.lm2#L6033)
+- [`os.path\cwk_path_get_extension`](../../docs/core_catalog/bindings/os.lm2#L6033)
 
   Получает расширение пути к файлу.
 
@@ -251,7 +251,7 @@
   **Форма вызова [`cwk_path_get_extension`](../../docs/core_catalog/bindings/os.lm2#L6033):**
 
   ```lm2
-  os\path\cwalk\cwk_path_get_extension(input_path input_extension input_length)
+  os.path\cwalk\cwk_path_get_extension(input_path input_extension input_length)
   ```
 
   <details>
@@ -271,7 +271,7 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`os\path\cwk_path_get_first_segment`](../../docs/core_catalog/bindings/os.lm2#L6195)
+- [`os.path\cwk_path_get_first_segment`](../../docs/core_catalog/bindings/os.lm2#L6195)
 
   Получает первый сегмент пути.
 
@@ -280,7 +280,7 @@
   **Форма вызова [`cwk_path_get_first_segment`](../../docs/core_catalog/bindings/os.lm2#L6195):**
 
   ```lm2
-  os\path\cwalk\cwk_path_get_first_segment(input_path input_segment)
+  os.path\cwalk\cwk_path_get_first_segment(input_path input_segment)
   ```
 
   <details>
@@ -300,7 +300,7 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`os\path\cwk_path_get_last_segment`](../../docs/core_catalog/bindings/os.lm2#L6203)
+- [`os.path\cwk_path_get_last_segment`](../../docs/core_catalog/bindings/os.lm2#L6203)
 
   Получает последний сегмент пути.
 
@@ -309,7 +309,7 @@
   **Форма вызова [`cwk_path_get_last_segment`](../../docs/core_catalog/bindings/os.lm2#L6203):**
 
   ```lm2
-  os\path\cwalk\cwk_path_get_last_segment(input_path input_segment)
+  os.path\cwalk\cwk_path_get_last_segment(input_path input_segment)
   ```
 
   <details>
@@ -329,7 +329,7 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`os\path\cwk_path_get_next_segment`](../../docs/core_catalog/bindings/os.lm2#L6256)
+- [`os.path\cwk_path_get_next_segment`](../../docs/core_catalog/bindings/os.lm2#L6256)
 
   Переход к следующему сегменту.
 
@@ -338,7 +338,7 @@
   **Форма вызова [`cwk_path_get_next_segment`](../../docs/core_catalog/bindings/os.lm2#L6256):**
 
   ```lm2
-  os\path\cwalk\cwk_path_get_next_segment(input_segment)
+  os.path\cwalk\cwk_path_get_next_segment(input_segment)
   ```
 
   <details>
@@ -358,7 +358,7 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`os\path\cwk_path_get_previous_segment`](../../docs/core_catalog/bindings/os.lm2#L6263)
+- [`os.path\cwk_path_get_previous_segment`](../../docs/core_catalog/bindings/os.lm2#L6263)
 
   Переход к предыдущему сегменту.
 
@@ -367,7 +367,7 @@
   **Форма вызова [`cwk_path_get_previous_segment`](../../docs/core_catalog/bindings/os.lm2#L6263):**
 
   ```lm2
-  os\path\cwalk\cwk_path_get_previous_segment(input_segment)
+  os.path\cwalk\cwk_path_get_previous_segment(input_segment)
   ```
 
   <details>
@@ -387,14 +387,14 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`os\path\cwk_path_get_root`](../../docs/core_catalog/bindings/os.lm2#L6181)
+- [`os.path\cwk_path_get_root`](../../docs/core_catalog/bindings/os.lm2#L6181)
 
   Определяет корень пути.
 
   **Форма вызова [`cwk_path_get_root`](../../docs/core_catalog/bindings/os.lm2#L6181):**
 
   ```lm2
-  os\path\cwalk\cwk_path_get_root(input_path input_length)
+  os.path\cwalk\cwk_path_get_root(input_path input_length)
   ```
 
   <details>
@@ -414,7 +414,7 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`os\path\cwk_path_get_segment_type`](../../docs/core_catalog/bindings/os.lm2#L6244)
+- [`os.path\cwk_path_get_segment_type`](../../docs/core_catalog/bindings/os.lm2#L6244)
 
   Получает type отправленного сегмента пути.
 
@@ -423,7 +423,7 @@
   **Форма вызова [`cwk_path_get_segment_type`](../../docs/core_catalog/bindings/os.lm2#L6244):**
 
   ```lm2
-  os\path\cwalk\cwk_path_get_segment_type(input_segment)
+  os.path\cwalk\cwk_path_get_segment_type(input_segment)
   ```
 
   <details>
@@ -443,7 +443,7 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`os\path\cwk_path_has_extension`](../../docs/core_catalog/bindings/os.lm2#L5969)
+- [`os.path\cwk_path_has_extension`](../../docs/core_catalog/bindings/os.lm2#L5969)
 
   Определяет, имеет ли путь к файлу расширение.
 
@@ -452,7 +452,7 @@
   **Форма вызова [`cwk_path_has_extension`](../../docs/core_catalog/bindings/os.lm2#L5969):**
 
   ```lm2
-  os\path\cwalk\cwk_path_has_extension(input_path)
+  os.path\cwalk\cwk_path_has_extension(input_path)
   ```
 
   <a id="worked-capi_3b21db6a7aba0a1a"></a>
@@ -462,7 +462,7 @@
 
   ```lm2
   matches :int 0
-  flag :native_bool os\path\cwalk\cwk_path_has_extension(path)
+  flag :native_bool os.path\cwalk\cwk_path_has_extension(path)
   if: flag
       matches += 1
   ```
@@ -487,12 +487,12 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`os\path\path_extension`](../../docs/core_catalog/bindings/os.lm2#L6367)
+- [`os.path\path_extension`](../../docs/core_catalog/bindings/os.lm2#L6367)
 
   **Форма вызова [`gb_path_extension`](../../docs/core_catalog/bindings/os.lm2#L6367):**
 
   ```lm2
-  os\path\gb\path_extension(input_path)
+  os.path\gb\path_extension(input_path)
   ```
 
   **Реализация в заголовке:** [gb.h:8107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8107) · [LMX adapter: os.lm2:6357](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6357)
@@ -505,12 +505,12 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`os\path\path_is_root`](../../docs/core_catalog/bindings/os.lm2#L6386)
+- [`os.path\path_is_root`](../../docs/core_catalog/bindings/os.lm2#L6386)
 
   **Форма вызова [`gb_path_is_root`](../../docs/core_catalog/bindings/os.lm2#L6386):**
 
   ```lm2
-  os\path\gb\path_is_root(input_path)
+  os.path\gb\path_is_root(input_path)
   ```
 
   **Реализация в заголовке:** [gb.h:8089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8089) · [LMX adapter: os.lm2:6371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6371)
@@ -534,7 +534,7 @@
 | `path_a`, `path_b`, `paths` | join соединяет две строки path_a и path_b; join_multiple получает массив строк paths, заканчивающийся указателем NULL. Все строки путей имеют завершающий NUL. |
 | `buffer`, `buffer_size` | Выходной буфер и его ёмкость в байтах с местом для NUL. Возвращаемое значение — длина полного результата без NUL; сравнивайте её с buffer_size, чтобы обнаружить усечение. Для размещения всего результата нужно на один байт больше возвращённой длины. |
 
-- [`os\path\cwk_path_get_absolute`](../../docs/core_catalog/bindings/os.lm2#L6066)
+- [`os.path\cwk_path_get_absolute`](../../docs/core_catalog/bindings/os.lm2#L6066)
 
   Генерирует абсолютный путь на основе базы.
 
@@ -543,7 +543,7 @@
   **Форма вызова [`cwk_path_get_absolute`](../../docs/core_catalog/bindings/os.lm2#L6066):**
 
   ```lm2
-  os\path\cwalk\cwk_path_get_absolute(input_base input_path input_buffer input_buffer_size)
+  os.path\cwalk\cwk_path_get_absolute(input_base input_path input_buffer input_buffer_size)
   ```
 
   <details>
@@ -563,7 +563,7 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`os\path\cwk_path_get_relative`](../../docs/core_catalog/bindings/os.lm2#L6050)
+- [`os.path\cwk_path_get_relative`](../../docs/core_catalog/bindings/os.lm2#L6050)
 
   Генерирует относительный путь на основе базы.
 
@@ -572,7 +572,7 @@
   **Форма вызова [`cwk_path_get_relative`](../../docs/core_catalog/bindings/os.lm2#L6050):**
 
   ```lm2
-  os\path\cwalk\cwk_path_get_relative(input_base_directory input_path input_buffer input_buffer_size)
+  os.path\cwalk\cwk_path_get_relative(input_base_directory input_path input_buffer input_buffer_size)
   ```
 
   <details>
@@ -612,10 +612,10 @@
               relative := Standard\malloc(128)
               restored := Standard\malloc(128)
           Standard\assert(relative != 0 && restored != 0)
-          os\path\cwk_path_set_style(CwalkNative\CWK_STYLE_UNIX())
-          Standard\assert(os\path\cwk_path_get_relative(@basePath[0], @imagePath[0], relative, 128) < 128)
+          os.path\cwk_path_set_style(CwalkNative\CWK_STYLE_UNIX())
+          Standard\assert(os.path\cwk_path_get_relative(@basePath[0], @imagePath[0], relative, 128) < 128)
           Standard\assert(Standard\strcmp(relative, "../assets/logo.svg") = 0)
-          Standard\assert(os\path\cwk_path_get_absolute(@basePath[0], relative, restored, 128) < 128)
+          Standard\assert(os.path\cwk_path_get_absolute(@basePath[0], relative, restored, 128) < 128)
           Standard\assert(Standard\strcmp(restored, "/srv/site/assets/logo.svg") = 0)
           Standard\assert(Standard\strcmp(relative "../assets/logo.svg") = 0)
           Standard\puts("link: ../assets/logo.svg")
@@ -628,7 +628,7 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_relative.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_relative.lm3&lang=ru&ref=main#line-1)
 
-- [`os\path\cwk_path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L5976)
+- [`os.path\cwk_path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L5976)
 
   Определите, является ли путь абсолютным или нет.
 
@@ -637,7 +637,7 @@
   **Форма вызова [`cwk_path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L5976):**
 
   ```lm2
-  os\path\cwalk\cwk_path_is_absolute(input_path)
+  os.path\cwalk\cwk_path_is_absolute(input_path)
   ```
 
   <a id="worked-capi_57429dc8c975e83d"></a>
@@ -647,7 +647,7 @@
 
   ```lm2
   matches :int 0
-  flag :native_bool os\path\cwalk\cwk_path_is_absolute(path)
+  flag :native_bool os.path\cwalk\cwk_path_is_absolute(path)
   if: flag
       matches += 1
   ```
@@ -671,7 +671,7 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`os\path\cwk_path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L5983)
+- [`os.path\cwk_path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L5983)
 
   Определите, является ли путь относительным или нет.
 
@@ -680,7 +680,7 @@
   **Форма вызова [`cwk_path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L5983):**
 
   ```lm2
-  os\path\cwalk\cwk_path_is_relative(input_path)
+  os.path\cwalk\cwk_path_is_relative(input_path)
   ```
 
   <details>
@@ -700,7 +700,7 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`os\path\cwk_path_join`](../../docs/core_catalog/bindings/os.lm2#L6082)
+- [`os.path\cwk_path_join`](../../docs/core_catalog/bindings/os.lm2#L6082)
 
   Соединяет два пути вместе.
 
@@ -709,7 +709,7 @@
   **Форма вызова [`cwk_path_join`](../../docs/core_catalog/bindings/os.lm2#L6082):**
 
   ```lm2
-  os\path\cwalk\cwk_path_join(input_path_a input_path_b input_buffer input_buffer_size)
+  os.path\cwalk\cwk_path_join(input_path_a input_path_b input_buffer input_buffer_size)
   ```
 
   <details>
@@ -729,7 +729,7 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`os\path\cwk_path_join_multiple`](../../docs/core_catalog/bindings/os.lm2#L6146)
+- [`os.path\cwk_path_join_multiple`](../../docs/core_catalog/bindings/os.lm2#L6146)
 
   Объединяет несколько путей вместе.
 
@@ -738,7 +738,7 @@
   **Форма вызова [`cwk_path_join_multiple`](../../docs/core_catalog/bindings/os.lm2#L6146):**
 
   ```lm2
-  os\path\cwalk\cwk_path_join_multiple(input_paths input_buffer input_buffer_size)
+  os.path\cwalk\cwk_path_join_multiple(input_paths input_buffer input_buffer_size)
   ```
 
   <details>
@@ -758,7 +758,7 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`os\path\cwk_path_normalize`](../../docs/core_catalog/bindings/os.lm2#L6162)
+- [`os.path\cwk_path_normalize`](../../docs/core_catalog/bindings/os.lm2#L6162)
 
   Создает нормализованную версию пути.
 
@@ -767,7 +767,7 @@
   **Форма вызова [`cwk_path_normalize`](../../docs/core_catalog/bindings/os.lm2#L6162):**
 
   ```lm2
-  os\path\cwalk\cwk_path_normalize(input_path input_buffer input_buffer_size)
+  os.path\cwalk\cwk_path_normalize(input_path input_buffer input_buffer_size)
   ```
 
   <details>
@@ -809,8 +809,8 @@
           sourcePath :[]char "/home/ana/./notes/../report.txt\0"
           normalized :@char Standard\malloc(128)
           Standard\assert(normalized != 0)
-          os\path\cwk_path_set_style(CwalkNative\CWK_STYLE_UNIX())
-          length :size_t os\path\cwk_path_normalize(@sourcePath[0], normalized, 128)
+          os.path\cwk_path_set_style(CwalkNative\CWK_STYLE_UNIX())
+          length :size_t os.path\cwk_path_normalize(@sourcePath[0], normalized, 128)
           Standard\assert(length < 128 && length = Standard\strlen(normalized))
           Standard\assert(Standard\strcmp(normalized, "/home/ana/report.txt") = 0)
           Standard\puts(normalized)
@@ -822,12 +822,12 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_normalize.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_normalize.lm3&lang=ru&ref=main#line-1)
 
-- [`os\path\path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L6376)
+- [`os.path\path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L6376)
 
   **Форма вызова [`gb_path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L6376):**
 
   ```lm2
-  os\path\gb\path_is_absolute(input_path)
+  os.path\gb\path_is_absolute(input_path)
   ```
 
   **Реализация в заголовке:** [gb.h:8074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8074) · [LMX adapter: os.lm2:6371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6371)
@@ -840,12 +840,12 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`os\path\path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L6381)
+- [`os.path\path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L6381)
 
   **Форма вызова [`gb_path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L6381):**
 
   ```lm2
-  os\path\gb\path_is_relative(input_path)
+  os.path\gb\path_is_relative(input_path)
   ```
 
   **Реализация в заголовке:** [gb.h:8087](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8087) · [LMX adapter: os.lm2:6371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6371)
@@ -870,7 +870,7 @@ SimplifyPath:
     return: size_t
     run:
         capacity :size_t 8
-        return: os\path\cwalk\cwk_path_normalize(path buffer capacity)
+        return: os.path\cwalk\cwk_path_normalize(path buffer capacity)
 ```
 
 Компонент `.` оставляет текущий каталог, а `..` отменяет переход в `b`. Получаем `/a/c` длиной 4 байта без завершающего нуля.
@@ -899,7 +899,7 @@ SimplifyPath:
 | `out`, `capacity` | Буфер whereami и его ёмкость в байтах. Первый вызов с out = NULL и capacity = 0 получает длину пути; выделите длина + 1 байт, повторите вызов и самостоятельно запишите NUL после пути. whereami не добавляет NUL. Возвращается длина без NUL либо -1 при ошибке. |
 | `dirname_length` | Необязательный выходной указатель whereami для длины каталога в полученном пути. Заполняется только при достаточной capacity; NULL означает, что эта длина не нужна. |
 
-- [`os\path\cwk_path_get_intersection`](../../docs/core_catalog/bindings/os.lm2#L5947)
+- [`os.path\cwk_path_get_intersection`](../../docs/core_catalog/bindings/os.lm2#L5947)
 
   Находит общие части в двух путях.
 
@@ -908,7 +908,7 @@ SimplifyPath:
   **Форма вызова [`cwk_path_get_intersection`](../../docs/core_catalog/bindings/os.lm2#L5947):**
 
   ```lm2
-  os\path\cwalk\cwk_path_get_intersection(input_path_base input_path_other)
+  os.path\cwalk\cwk_path_get_intersection(input_path_base input_path_other)
   ```
 
   <details>
@@ -928,7 +928,7 @@ SimplifyPath:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`os\path\cwk_path_get_style`](../../docs/core_catalog/bindings/os.lm2#L6232)
+- [`os.path\cwk_path_get_style`](../../docs/core_catalog/bindings/os.lm2#L6232)
 
   Получает конфигурацию стиля пути.
 
@@ -937,7 +937,7 @@ SimplifyPath:
   **Форма вызова [`cwk_path_get_style`](../../docs/core_catalog/bindings/os.lm2#L6232):**
 
   ```lm2
-  os\path\cwalk\cwk_path_get_style()
+  os.path\cwalk\cwk_path_get_style()
   ```
 
   <details>
@@ -957,7 +957,7 @@ SimplifyPath:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`os\path\cwk_path_guess_style`](../../docs/core_catalog/bindings/os.lm2#L5958)
+- [`os.path\cwk_path_guess_style`](../../docs/core_catalog/bindings/os.lm2#L5958)
 
   Угадывает стиль пути.
 
@@ -966,7 +966,7 @@ SimplifyPath:
   **Форма вызова [`cwk_path_guess_style`](../../docs/core_catalog/bindings/os.lm2#L5958):**
 
   ```lm2
-  os\path\cwalk\cwk_path_guess_style(input_path)
+  os.path\cwalk\cwk_path_guess_style(input_path)
   ```
 
   <details>
@@ -986,7 +986,7 @@ SimplifyPath:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`os\path\cwk_path_is_separator`](../../docs/core_catalog/bindings/os.lm2#L5994)
+- [`os.path\cwk_path_is_separator`](../../docs/core_catalog/bindings/os.lm2#L5994)
 
   Проверяет, указывает ли отправленный pointer на разделитель.
 
@@ -995,7 +995,7 @@ SimplifyPath:
   **Форма вызова [`cwk_path_is_separator`](../../docs/core_catalog/bindings/os.lm2#L5994):**
 
   ```lm2
-  os\path\cwalk\cwk_path_is_separator(input_str)
+  os.path\cwalk\cwk_path_is_separator(input_str)
   ```
 
   <a id="worked-capi_670ea66024d36ce0"></a>
@@ -1005,7 +1005,7 @@ SimplifyPath:
 
   ```lm2
   matches :int 0
-  flag :native_bool os\path\cwalk\cwk_path_is_separator(str)
+  flag :native_bool os.path\cwalk\cwk_path_is_separator(str)
   if: flag
       matches += 1
   ```
@@ -1029,14 +1029,14 @@ SimplifyPath:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`os\path\cwk_path_set_style`](../../docs/core_catalog/bindings/os.lm2#L6004)
+- [`os.path\cwk_path_set_style`](../../docs/core_catalog/bindings/os.lm2#L6004)
 
   Настраивает, какой стиль пути используется.
 
   **Форма вызова [`cwk_path_set_style`](../../docs/core_catalog/bindings/os.lm2#L6004):**
 
   ```lm2
-  os\path\cwalk\cwk_path_set_style(input_style)
+  os.path\cwalk\cwk_path_set_style(input_style)
   ```
 
   <details>
@@ -1059,12 +1059,12 @@ SimplifyPath:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`os\path\path_base_name`](../../docs/core_catalog/bindings/os.lm2#L6362)
+- [`os.path\path_base_name`](../../docs/core_catalog/bindings/os.lm2#L6362)
 
   **Форма вызова [`gb_path_base_name`](../../docs/core_catalog/bindings/os.lm2#L6362):**
 
   ```lm2
-  os\path\gb\path_base_name(input_path)
+  os.path\gb\path_base_name(input_path)
   ```
 
   **Реализация в заголовке:** [gb.h:8100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8100) · [LMX adapter: os.lm2:6357](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6357)
@@ -1077,12 +1077,12 @@ SimplifyPath:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`os\path\path_get_full_name`](../../docs/core_catalog/bindings/os.lm2#L6398)
+- [`os.path\path_get_full_name`](../../docs/core_catalog/bindings/os.lm2#L6398)
 
   **Форма вызова [`gb_path_get_full_name`](../../docs/core_catalog/bindings/os.lm2#L6398):**
 
   ```lm2
-  os\path\gb\path_get_full_name(input_a input_path)
+  os.path\gb\path_get_full_name(input_a input_path)
   ```
 
   **Реализация в заголовке:** [gb.h:8120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8120) · [LMX adapter: os.lm2:6391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6391)
@@ -1095,7 +1095,7 @@ SimplifyPath:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`os\path\tinydir_close`](../../docs/core_catalog/bindings/os.lm2#L6511)
+- [`os.path\tinydir_close`](../../docs/core_catalog/bindings/os.lm2#L6511)
 
   **Фрагмент исходного примера:**
 
@@ -1115,7 +1115,7 @@ SimplifyPath:
   **Форма вызова [`tinydir_close`](../../docs/core_catalog/bindings/os.lm2#L6511):**
 
   ```lm2
-  os\path\tinydir\tinydir_close(input_dir)
+  os.path\tinydir\tinydir_close(input_dir)
   ```
 
   **Реализация в заголовке:** [tinydir.h:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-424) · [LMX adapter: os.lm2:6507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6507)
@@ -1128,7 +1128,7 @@ SimplifyPath:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`os\path\tinydir_file_open`](../../docs/core_catalog/bindings/os.lm2#L6493)
+- [`os.path\tinydir_file_open`](../../docs/core_catalog/bindings/os.lm2#L6493)
 
   **Фрагмент исходного примера:**
 
@@ -1153,7 +1153,7 @@ SimplifyPath:
   **Форма вызова [`tinydir_file_open`](../../docs/core_catalog/bindings/os.lm2#L6493):**
 
   ```lm2
-  os\path\tinydir\tinydir_file_open(input_file input_path)
+  os.path\tinydir\tinydir_file_open(input_file input_path)
   ```
 
   **Реализация в заголовке:** [tinydir.h:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-640) · [LMX adapter: os.lm2:6485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6485)
@@ -1182,8 +1182,8 @@ SimplifyPath:
           Standard\assert(output != 0)
           Standard\assert(Standard\fputs("name,value\n" output) >= 0)
           Standard\assert(Standard\fclose(output) = 0)
-          file :os\path\tinydir\tinydir_file
-          Standard\assert(os\path\tinydir\tinydir_file_open(@file "report.csv") = 0)
+          file :os.path\tinydir\tinydir_file
+          Standard\assert(os.path\tinydir\tinydir_file_open(@file "report.csv") = 0)
           Standard\assert(file\is_reg != 0 && file\is_dir = 0)
           Standard\assert(Standard\strcmp(file\name "report.csv") = 0 && Standard\strcmp(file\extension "csv") = 0)
           Standard\assert(Standard\remove("report.csv") = 0)
@@ -1195,7 +1195,7 @@ SimplifyPath:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tinydir_file.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tinydir_file.lm3&lang=ru&ref=main#line-1)
 
-- [`os\path\tinydir_next`](../../docs/core_catalog/bindings/os.lm2#L6503)
+- [`os.path\tinydir_next`](../../docs/core_catalog/bindings/os.lm2#L6503)
 
   **Фрагмент исходного примера:**
 
@@ -1220,7 +1220,7 @@ SimplifyPath:
   **Форма вызова [`tinydir_next`](../../docs/core_catalog/bindings/os.lm2#L6503):**
 
   ```lm2
-  os\path\tinydir\tinydir_next(input_dir)
+  os.path\tinydir\tinydir_next(input_dir)
   ```
 
   **Реализация в заголовке:** [tinydir.h:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-457) · [LMX adapter: os.lm2:6498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6498)
@@ -1233,7 +1233,7 @@ SimplifyPath:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`os\path\tinydir_open`](../../docs/core_catalog/bindings/os.lm2#L6462)
+- [`os.path\tinydir_open`](../../docs/core_catalog/bindings/os.lm2#L6462)
 
   декларации
 
@@ -1260,7 +1260,7 @@ SimplifyPath:
   **Форма вызова [`tinydir_open`](../../docs/core_catalog/bindings/os.lm2#L6462):**
 
   ```lm2
-  os\path\tinydir\tinydir_open(input_dir input_path)
+  os.path\tinydir\tinydir_open(input_dir input_path)
   ```
 
   **Реализация в заголовке:** [tinydir.h:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-270) · [LMX adapter: os.lm2:6454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6454)
@@ -1273,7 +1273,7 @@ SimplifyPath:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`os\path\tinydir_open_sorted`](../../docs/core_catalog/bindings/os.lm2#L6468)
+- [`os.path\tinydir_open_sorted`](../../docs/core_catalog/bindings/os.lm2#L6468)
 
   **Фрагмент исходного примера:**
 
@@ -1298,7 +1298,7 @@ SimplifyPath:
   **Форма вызова [`tinydir_open_sorted`](../../docs/core_catalog/bindings/os.lm2#L6468):**
 
   ```lm2
-  os\path\tinydir\tinydir_open_sorted(input_dir input_path)
+  os.path\tinydir\tinydir_open_sorted(input_dir input_path)
   ```
 
   **Реализация в заголовке:** [tinydir.h:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-361) · [LMX adapter: os.lm2:6454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6454)
@@ -1311,12 +1311,12 @@ SimplifyPath:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`os\path\tinydir_open_subdir_n`](../../docs/core_catalog/bindings/os.lm2#L6480)
+- [`os.path\tinydir_open_subdir_n`](../../docs/core_catalog/bindings/os.lm2#L6480)
 
   **Форма вызова [`tinydir_open_subdir_n`](../../docs/core_catalog/bindings/os.lm2#L6480):**
 
   ```lm2
-  os\path\tinydir\tinydir_open_subdir_n(input_dir input_i)
+  os.path\tinydir\tinydir_open_subdir_n(input_dir input_i)
   ```
 
   **Реализация в заголовке:** [tinydir.h:614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-614) · [LMX adapter: os.lm2:6473](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6473)
@@ -1329,7 +1329,7 @@ SimplifyPath:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`os\path\tinydir_readfile`](../../docs/core_catalog/bindings/os.lm2#L6433)
+- [`os.path\tinydir_readfile`](../../docs/core_catalog/bindings/os.lm2#L6433)
 
   **Фрагмент исходного примера:**
 
@@ -1354,7 +1354,7 @@ SimplifyPath:
   **Форма вызова [`tinydir_readfile`](../../docs/core_catalog/bindings/os.lm2#L6433):**
 
   ```lm2
-  os\path\tinydir\tinydir_readfile(input_dir input_file)
+  os.path\tinydir\tinydir_readfile(input_dir input_file)
   ```
 
   **Реализация в заголовке:** [tinydir.h:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-504) · [LMX adapter: os.lm2:6424](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6424)
@@ -1367,7 +1367,7 @@ SimplifyPath:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`os\path\tinydir_readfile_n`](../../docs/core_catalog/bindings/os.lm2#L6449)
+- [`os.path\tinydir_readfile_n`](../../docs/core_catalog/bindings/os.lm2#L6449)
 
   **Фрагмент исходного примера:**
 
@@ -1392,7 +1392,7 @@ SimplifyPath:
   **Форма вызова [`tinydir_readfile_n`](../../docs/core_catalog/bindings/os.lm2#L6449):**
 
   ```lm2
-  os\path\tinydir\tinydir_readfile_n(input_dir input_file input_i)
+  os.path\tinydir\tinydir_readfile_n(input_dir input_file input_i)
   ```
 
   **Реализация в заголовке:** [tinydir.h:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-594) · [LMX adapter: os.lm2:6438](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6438)
@@ -1405,7 +1405,7 @@ SimplifyPath:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`os\path\wai_getExecutablePath`](../../docs/core_catalog/bindings/os.lm2#L6562)
+- [`os.path\wai_getExecutablePath`](../../docs/core_catalog/bindings/os.lm2#L6562)
 
   **Фрагмент исходного примера:**
 
@@ -1430,7 +1430,7 @@ SimplifyPath:
   **Форма вызова [`wai_getExecutablePath`](../../docs/core_catalog/bindings/os.lm2#L6562):**
 
   ```lm2
-  os\path\whereami\wai_getExecutablePath(input_out input_capacity input_dirname_length)
+  os.path\whereami\wai_getExecutablePath(input_out input_capacity input_dirname_length)
   ```
 
   <details>
@@ -1466,12 +1466,12 @@ SimplifyPath:
       return: int
       run:
           int:
-              length := os\path\whereami\wai_getExecutablePath(0 0 0)
+              length := os.path\whereami\wai_getExecutablePath(0 0 0)
               directoryEnd := 0
           Standard\assert(length > 0)
           path :@char Standard\malloc(length + 1)
           Standard\assert(path != 0)
-          Standard\assert(os\path\whereami\wai_getExecutablePath(path length @directoryEnd) = length)
+          Standard\assert(os.path\whereami\wai_getExecutablePath(path length @directoryEnd) = length)
           path[length] := 0
           Standard\assert(path[0] = 47 && directoryEnd > 0 && directoryEnd < length)
           Standard\assert(path[directoryEnd] = 47)
@@ -1487,7 +1487,7 @@ SimplifyPath:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_executable_directory.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_executable_directory.lm3&lang=ru&ref=main#line-1)
 
-- [`os\path\wai_getModulePath`](../../docs/core_catalog/bindings/os.lm2#L6569)
+- [`os.path\wai_getModulePath`](../../docs/core_catalog/bindings/os.lm2#L6569)
 
   **Фрагмент исходного примера:**
 
@@ -1512,7 +1512,7 @@ SimplifyPath:
   **Форма вызова [`wai_getModulePath`](../../docs/core_catalog/bindings/os.lm2#L6569):**
 
   ```lm2
-  os\path\whereami\wai_getModulePath(input_out input_capacity input_dirname_length)
+  os.path\whereami\wai_getModulePath(input_out input_capacity input_dirname_length)
   ```
 
   <details>
@@ -1547,7 +1547,7 @@ PathBufferSize:
     run:
         int:
             capacity := 0
-            length := os\path\whereami\wai_getExecutablePath(destination capacity directoryLength)
+            length := os.path\whereami\wai_getExecutablePath(destination capacity directoryLength)
         if: length < 0
             return: length
         return: length + 1
@@ -1568,11 +1568,11 @@ PathBufferSize:
 
 ```lm2
 EmptyDirectoryName:
-    directory :@os\path\tinydir\tinydir_dir
+    directory :@os.path\tinydir\tinydir_dir
     const: path :@char
     return: int
     run:
-        return: os\path\tinydir\tinydir_open(directory path)
+        return: os.path\tinydir\tinydir_open(directory path)
 ```
 
 Результат −1 означает отказ. Описание каталога ещё нельзя использовать для чтения файлов.

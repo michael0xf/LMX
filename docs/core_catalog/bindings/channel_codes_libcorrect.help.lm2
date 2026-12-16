@@ -31,8 +31,8 @@ C99Help_channel_codes_libcorrect:
     ---
     Fixture:
         entry :[]char "capi_3a3fdd65c233230c"
-        adapter :[]char "code\\channel\\parity"
-        call :[]char "code\\channel\\parity"
+        adapter :[]char "code.channel\\parity"
+        call :[]char "code.channel\\parity"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
     ---
     Examples:
@@ -40,7 +40,7 @@ C99Help_channel_codes_libcorrect:
             x :uint 7
             return: int
             run:
-                return: code\channel\parity(x)
+                return: code.channel\parity(x)
     ---
     Tests:
         file :[]char "channel_codes_libcorrect.help.lm2"

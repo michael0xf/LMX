@@ -16,6 +16,7 @@ import re
 from build_adapter_drafts import binding_index
 from check_lmx_sources import check as lexical_check
 from call_syntax import format_actuals
+from package_notation import package_code, package_path, package_type
 from library_help_types import companion_header, observation_type
 from native_type_table import load_table
 from native_bindings import native_call_arguments
@@ -351,8 +352,8 @@ def run(project):
                         require(all(actual.get(field) == declaration[field] for field in ('cType', 'cRole', 'binding')),
                                 cid, 'companion local TYPE differs from its native declaration: ' + path)
                 external = companion_header(binding, table=table)
-                formals = external['formals']
-                native_result = external['return_type'] or native_result
+                formals = [dict(field, type=package_type(field['type'])) for field in external['formals']]
+                native_result = package_type(external['return_type'] or native_result)
                 help_path = core / 'bindings' / (key + '.help.lm2')
                 text = read(help_path)
                 help_paths.append(help_path)
@@ -400,7 +401,7 @@ def run(project):
                 check = '\n'.join(expanded_lines(block(text, test_path)))
                 require(('entry', test_path) in fields and ('exampleEntry', example_path) in fields, cid, 'missing example/check links')
                 forwarded = format_actuals(f['name'] for f in formals)
-                require(selected['public_path'] + '(' + forwarded + ')' in example, cid, 'example does not forward its own native DATA to the adapter')
+                require(package_path(selected['public_path']) + '(' + forwarded + ')' in example, cid, 'example does not forward its own native DATA to the adapter')
                 require(example_path + '(' in check and 'return: 1' in check, cid, 'check does not invoke its example and return success')
                 cases = topic.get('direct_cases', [])
                 if not cases:
@@ -409,7 +410,7 @@ def run(project):
                 require(check.count(example_path + '(') == len(cases), cid, 'scenario call count differs')
                 direct = topic.get('direct_cases', [])
                 defaults = topic.get('example_args_lmx', direct[0]['args_lmx']) if direct else []
-                expected_header = [field['type'] + ': ' + field['name'] + (' := ' + defaults[i] if direct else '')
+                expected_header = [field['type'] + ': ' + field['name'] + (' := ' + package_code(defaults[i]) if direct else '')
                                    for i, field in enumerate(formals)]
                 if native_result != 'void':
                     expected_header.append('return: ' + native_result)

@@ -35,14 +35,14 @@
 | `reflect`, `peak_time`, `half_height`, `zero_wait` | Форма волны: отражение, положение пика, значение в конце полупериода и пауза на нуле. |
 | `width`, `oversample`, `user_buffer` | Настройки рабочего фильтра и предоставленная приложением рабочая память. |
 
-- [`image\hexwave_change`](../../docs/core_catalog/bindings/image.lm2#L74544)
+- [`image.hexwave_change`](../../docs/core_catalog/bindings/image.lm2#L74544)
 
   описание см. в документации выше
 
   **Форма вызова [`hexwave_change`](../../docs/core_catalog/bindings/image.lm2#L74544):**
 
   ```lm2
-  image\stb\hexwave_change(input_hex input_reflect input_peak_time input_half_height input_zero_wait)
+  image.stb\hexwave_change(input_hex input_reflect input_peak_time input_half_height input_zero_wait)
   ```
 
   <details>
@@ -63,14 +63,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\hexwave_create`](../../docs/core_catalog/bindings/image.lm2#L74554)
+- [`image.hexwave_create`](../../docs/core_catalog/bindings/image.lm2#L74554)
 
   user_buffer: передать тот же parameter, что и в hexwave_init.
 
   **Форма вызова [`hexwave_create`](../../docs/core_catalog/bindings/image.lm2#L74554):**
 
   ```lm2
-  image\stb\hexwave_create(input_hex input_reflect input_peak_time input_half_height input_zero_wait)
+  image.stb\hexwave_create(input_hex input_reflect input_peak_time input_half_height input_zero_wait)
   ```
 
   **Реализация в заголовке:** [stb_hexwave.h:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-297) · [LMX adapter: image.lm2:74532](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74532)
@@ -83,14 +83,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\hexwave_init`](../../docs/core_catalog/bindings/image.lm2#L74467)
+- [`image.hexwave_init`](../../docs/core_catalog/bindings/image.lm2#L74467)
 
   buffer должен быть NULL или 4*(ширина*(oversample+1)*2 +
 
   **Форма вызова [`hexwave_init`](../../docs/core_catalog/bindings/image.lm2#L74467):**
 
   ```lm2
-  image\stb\hexwave_init(input_width input_oversample input_user_buffer)
+  image.stb\hexwave_init(input_width input_oversample input_user_buffer)
   ```
 
   **Реализация в заголовке:** [stb_hexwave.h:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-557) · [LMX adapter: image.lm2:74458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74458)
@@ -103,14 +103,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\hexwave_shutdown`](../../docs/core_catalog/bindings/image.lm2#L76143)
+- [`image.hexwave_shutdown`](../../docs/core_catalog/bindings/image.lm2#L76143)
 
   ширина: размер BLEP, из 4..64, больше работает медленнее и больше memory, но меньше псевдонимов. Передискретизация: 2+, количество позиций подвыборки, больший размер использует больше memory, но меньше шума 16*width*(oversample+1) byte, должен оставаться выделенным, пока библиотека технически, для этого требуется только: 8*( ширина * (передискретизация + 1)) + 8*((ширина * передискретизация) + 1) byte
 
   **Форма вызова [`hexwave_shutdown`](../../docs/core_catalog/bindings/image.lm2#L76143):**
 
   ```lm2
-  image\stb\hexwave_shutdown(input_user_buffer)
+  image.stb\hexwave_shutdown(input_user_buffer)
   ```
 
   <details>
@@ -130,14 +130,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\hexwave_generate_samples`](../../docs/core_catalog/bindings/image.lm2#L74925)
+- [`image.hexwave_generate_samples`](../../docs/core_catalog/bindings/image.lm2#L74925)
 
   см. документы
 
   **Форма вызова [`hexwave_generate_samples`](../../docs/core_catalog/bindings/image.lm2#L74925):**
 
   ```lm2
-  image\stb\hexwave_generate_samples(input_output input_num_samples input_hex input_freq)
+  image.stb\hexwave_generate_samples(input_output input_num_samples input_hex input_freq)
   ```
 
   <a id="worked-capi_16f4cf6b52e69e2f"></a>
@@ -147,7 +147,7 @@
 
   ```lm2
   if: hasItem
-      image\stb\hexwave_generate_samples(output num_samples hex freq)
+      image.stb\hexwave_generate_samples(output num_samples hex freq)
       calls += 1
   ```
 
@@ -172,12 +172,12 @@
 | --- | --- |
 | `value_to_be_divided`, `value_to_divide_by` | Делимое и делитель. Суффиксы floor/ceil/trunc выбирают направление округления частного и согласованный с ним остаток. |
 
-- [`image\stb_div_eucl`](../../docs/core_catalog/bindings/image.lm2#L74014)
+- [`image.stb_div_eucl`](../../docs/core_catalog/bindings/image.lm2#L74014)
 
   **Форма вызова [`stb_div_eucl`](../../docs/core_catalog/bindings/image.lm2#L74014):**
 
   ```lm2
-  image\stb\stb_div_eucl(input_value_to_be_divided input_value_to_divide_by)
+  image.stb\stb_div_eucl(input_value_to_be_divided input_value_to_divide_by)
   ```
 
   **Реализация в заголовке:** [stb_divide.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=ru#line-115) · [LMX adapter: image.lm2:74008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74008)
@@ -190,12 +190,12 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stb_div_floor`](../../docs/core_catalog/bindings/image.lm2#L74020)
+- [`image.stb_div_floor`](../../docs/core_catalog/bindings/image.lm2#L74020)
 
   **Форма вызова [`stb_div_floor`](../../docs/core_catalog/bindings/image.lm2#L74020):**
 
   ```lm2
-  image\stb\stb_div_floor(input_value_to_be_divided input_value_to_divide_by)
+  image.stb\stb_div_floor(input_value_to_be_divided input_value_to_divide_by)
   ```
 
   **Реализация в заголовке:** [stb_divide.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=ru#line-106) · [LMX adapter: image.lm2:74008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74008)
@@ -208,12 +208,12 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stb_div_trunc`](../../docs/core_catalog/bindings/image.lm2#L74026)
+- [`image.stb_div_trunc`](../../docs/core_catalog/bindings/image.lm2#L74026)
 
   **Форма вызова [`stb_div_trunc`](../../docs/core_catalog/bindings/image.lm2#L74026):**
 
   ```lm2
-  image\stb\stb_div_trunc(input_value_to_be_divided input_value_to_divide_by)
+  image.stb\stb_div_trunc(input_value_to_be_divided input_value_to_divide_by)
   ```
 
   **Реализация в заголовке:** [stb_divide.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=ru#line-101) · [LMX adapter: image.lm2:74008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74008)
@@ -226,12 +226,12 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stb_mod_eucl`](../../docs/core_catalog/bindings/image.lm2#L74032)
+- [`image.stb_mod_eucl`](../../docs/core_catalog/bindings/image.lm2#L74032)
 
   **Форма вызова [`stb_mod_eucl`](../../docs/core_catalog/bindings/image.lm2#L74032):**
 
   ```lm2
-  image\stb\stb_mod_eucl(input_value_to_be_divided input_value_to_divide_by)
+  image.stb\stb_mod_eucl(input_value_to_be_divided input_value_to_divide_by)
   ```
 
   <a id="worked-capi_fb06337e95c622d7"></a>
@@ -241,7 +241,7 @@
 
   ```lm2
   int:
-      observed := image\stb\stb_mod_eucl(value_to_be_divided value_to_divide_by)
+      observed := image.stb\stb_mod_eucl(value_to_be_divided value_to_divide_by)
       matches := observed = expected
   ```
 
@@ -257,12 +257,12 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stb_mod_floor`](../../docs/core_catalog/bindings/image.lm2#L74038)
+- [`image.stb_mod_floor`](../../docs/core_catalog/bindings/image.lm2#L74038)
 
   **Форма вызова [`stb_mod_floor`](../../docs/core_catalog/bindings/image.lm2#L74038):**
 
   ```lm2
-  image\stb\stb_mod_floor(input_value_to_be_divided input_value_to_divide_by)
+  image.stb\stb_mod_floor(input_value_to_be_divided input_value_to_divide_by)
   ```
 
   **Реализация в заголовке:** [stb_divide.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=ru#line-129) · [LMX adapter: image.lm2:74008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74008)
@@ -275,12 +275,12 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stb_mod_trunc`](../../docs/core_catalog/bindings/image.lm2#L74044)
+- [`image.stb_mod_trunc`](../../docs/core_catalog/bindings/image.lm2#L74044)
 
   **Форма вызова [`stb_mod_trunc`](../../docs/core_catalog/bindings/image.lm2#L74044):**
 
   ```lm2
-  image\stb\stb_mod_trunc(input_value_to_be_divided input_value_to_divide_by)
+  image.stb\stb_mod_trunc(input_value_to_be_divided input_value_to_divide_by)
   ```
 
   **Реализация в заголовке:** [stb_divide.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=ru#line-124) · [LMX adapter: image.lm2:74008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74008)
@@ -305,7 +305,7 @@ PositiveRemainder:
         int:
             dividend := -7
             divisor := 3
-            quotient := image\stb\stb_div_eucl(dividend divisor)
+            quotient := image.stb\stb_div_eucl(dividend divisor)
         return: dividend - quotient * divisor
 ```
 
@@ -326,7 +326,7 @@ PositiveRemainder:
 | --- | --- |
 | `err` | Код ошибки для spng_strerror. stbi_failure_reason не принимает аргументов и возвращает описание последнего отказа декодера. |
 
-- [`image\spng_strerror`](../../docs/core_catalog/bindings/image.lm2#L64694)
+- [`image.spng_strerror`](../../docs/core_catalog/bindings/image.lm2#L64694)
 
   **Фрагмент исходного примера:**
 
@@ -351,7 +351,7 @@ PositiveRemainder:
   **Форма вызова [`spng_strerror`](../../docs/core_catalog/bindings/image.lm2#L64694):**
 
   ```lm2
-  image\libspng\spng_strerror(input_err)
+  image.libspng\spng_strerror(input_err)
   ```
 
   <a id="worked-capi_62a2bb3ea6e3219e"></a>
@@ -360,7 +360,7 @@ PositiveRemainder:
   Сохраним адрес, возвращённый `spng_strerror`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: address :@char image\libspng\spng_strerror(err)
+  const: address :@char image.libspng\spng_strerror(err)
   hasAddress :int (address != 0)
   ```
 
@@ -376,12 +376,12 @@ PositiveRemainder:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbi_failure_reason`](../../docs/core_catalog/bindings/image.lm2#L76013)
+- [`image.stbi_failure_reason`](../../docs/core_catalog/bindings/image.lm2#L76013)
 
   **Форма вызова [`stbi_failure_reason`](../../docs/core_catalog/bindings/image.lm2#L76013):**
 
   ```lm2
-  image\stb\stbi_failure_reason()
+  image.stb\stbi_failure_reason()
   ```
 
   **Реализация в заголовке:** [stb_image.h:1033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1033) · [LMX adapter: image.lm2:76002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76002)
@@ -406,7 +406,7 @@ PositiveRemainder:
 | `size`, `sz`, `nelem` | Размер выделяемого блока или число элементов. |
 | `file`, `line` | Место вызова для учёта выделений памяти. |
 
-- [`image\WebPFree`](../../docs/core_catalog/bindings/image.lm2#L67993)
+- [`image.WebPFree`](../../docs/core_catalog/bindings/image.lm2#L67993)
 
   Освобождает memory, возвращаемую function WebPDecode*() (из decode.h).
 
@@ -433,7 +433,7 @@ PositiveRemainder:
   **Форма вызова [`WebPFree`](../../docs/core_catalog/bindings/image.lm2#L67993):**
 
   ```lm2
-  image\libwebp\WebPFree(input_ptr)
+  image.libwebp\WebPFree(input_ptr)
   ```
 
   <a id="worked-capi_3cb9e938104f69fa"></a>
@@ -443,7 +443,7 @@ PositiveRemainder:
 
   ```lm2
   if: releasePending
-      image\libwebp\WebPFree(ptr)
+      image.libwebp\WebPFree(ptr)
       releasePending := 0
   ```
 
@@ -459,7 +459,7 @@ PositiveRemainder:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPMalloc`](../../docs/core_catalog/bindings/image.lm2#L68394)
+- [`image.WebPMalloc`](../../docs/core_catalog/bindings/image.lm2#L68394)
 
   Выделяет 'size' byte memory. Возвращает NULL в случае ошибки. memory необходимо освободить, вызвав WebPFree(). Эта function доступна в базовой библиотеке 'libwebp'.
 
@@ -486,7 +486,7 @@ PositiveRemainder:
   **Форма вызова [`WebPMalloc`](../../docs/core_catalog/bindings/image.lm2#L68394):**
 
   ```lm2
-  image\libwebp\WebPMalloc(input_size)
+  image.libwebp\WebPMalloc(input_size)
   ```
 
   <details>
@@ -506,14 +506,14 @@ PositiveRemainder:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\bmp_finalise`](../../docs/core_catalog/bindings/image.lm2#L64337)
+- [`image.bmp_finalise`](../../docs/core_catalog/bindings/image.lm2#L64337)
 
   Завершите BMP перед уничтожением.
 
   **Форма вызова [`bmp_finalise`](../../docs/core_catalog/bindings/image.lm2#L64337):**
 
   ```lm2
-  image\libnsbmp\bmp_finalise(input_bmp)
+  image.libnsbmp\bmp_finalise(input_bmp)
   ```
 
   <details>
@@ -533,12 +533,12 @@ PositiveRemainder:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\cp_free_indexed_png`](../../docs/core_catalog/bindings/image.lm2#L2431)
+- [`image.cp_free_indexed_png`](../../docs/core_catalog/bindings/image.lm2#L2431)
 
   **Форма вызова [`cp_free_indexed_png`](../../docs/core_catalog/bindings/image.lm2#L2431):**
 
   ```lm2
-  image\cute_png\cp_free_indexed_png(input_img)
+  image.cute_png\cp_free_indexed_png(input_img)
   ```
 
   **Реализация в заголовке:** [cute_png.h:1544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1544) · [LMX adapter: image.lm2:2427](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2427)
@@ -551,12 +551,12 @@ PositiveRemainder:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\cp_free_png`](../../docs/core_catalog/bindings/image.lm2#L2405)
+- [`image.cp_free_png`](../../docs/core_catalog/bindings/image.lm2#L2405)
 
   **Форма вызова [`cp_free_png`](../../docs/core_catalog/bindings/image.lm2#L2405):**
 
   ```lm2
-  image\cute_png\cp_free_png(input_img)
+  image.cute_png\cp_free_png(input_img)
   ```
 
   **Реализация в заголовке:** [cute_png.h:1352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1352) · [LMX adapter: image.lm2:2396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2396)
@@ -569,14 +569,14 @@ PositiveRemainder:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\ico_finalise`](../../docs/core_catalog/bindings/image.lm2#L64347)
+- [`image.ico_finalise`](../../docs/core_catalog/bindings/image.lm2#L64347)
 
   Завершите ICO перед уничтожением.
 
   **Форма вызова [`ico_finalise`](../../docs/core_catalog/bindings/image.lm2#L64347):**
 
   ```lm2
-  image\libnsbmp\ico_finalise(input_ico)
+  image.libnsbmp\ico_finalise(input_ico)
   ```
 
   <details>
@@ -596,14 +596,14 @@ PositiveRemainder:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\lodepng_info_cleanup`](../../docs/core_catalog/bindings/image.lm2#L69616)
+- [`image.lodepng_info_cleanup`](../../docs/core_catalog/bindings/image.lm2#L69616)
 
   разрушает LodePNGInfo и переводит его в недопустимое состояние, снова требуя lodepng_info_init перед повторным использованием
 
   **Форма вызова [`lodepng_info_cleanup`](../../docs/core_catalog/bindings/image.lm2#L69616):**
 
   ```lm2
-  image\lodepng\lodepng_info_cleanup(input_info)
+  image.lodepng\lodepng_info_cleanup(input_info)
   ```
 
   **Реализация C в исходном .cpp:** [lodepng.cpp:3404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3404)
@@ -616,7 +616,7 @@ PositiveRemainder:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\lodepng_state_cleanup`](../../docs/core_catalog/bindings/image.lm2#L69632)
+- [`image.lodepng_state_cleanup`](../../docs/core_catalog/bindings/image.lm2#L69632)
 
   разрушает LodePNGState и переводит его в недопустимое состояние, снова требуя lodepng_info_init перед повторным использованием
 
@@ -643,7 +643,7 @@ PositiveRemainder:
   **Форма вызова [`lodepng_state_cleanup`](../../docs/core_catalog/bindings/image.lm2#L69632):**
 
   ```lm2
-  image\lodepng\lodepng_state_cleanup(input_state)
+  image.lodepng\lodepng_state_cleanup(input_state)
   ```
 
   **Реализация C в исходном .cpp:** [lodepng.cpp:5656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-5656)
@@ -656,14 +656,14 @@ PositiveRemainder:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\njDone`](../../docs/core_catalog/bindings/image.lm2#L70079)
+- [`image.njDone`](../../docs/core_catalog/bindings/image.lm2#L70079)
 
   njDone: Деинициализировать NanoJPEG. Сбрасывает внутреннее состояние NanoJPEG и освобождает всю memory, выделенную NanoJPEG во время выполнения. После вызова njDone() все еще возможно декодировать другое изображение.
 
   **Форма вызова [`njDone`](../../docs/core_catalog/bindings/image.lm2#L70079):**
 
   ```lm2
-  image\nanojpeg\njDone()
+  image.nanojpeg\njDone()
   ```
 
   **Реализация C:** [nanojpeg.c:873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=ru#line-873)
@@ -676,7 +676,7 @@ PositiveRemainder:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\spng_ctx_free`](../../docs/core_catalog/bindings/image.lm2#L65401)
+- [`image.spng_ctx_free`](../../docs/core_catalog/bindings/image.lm2#L65401)
 
   **Фрагмент исходного примера:**
 
@@ -701,7 +701,7 @@ PositiveRemainder:
   **Форма вызова [`spng_ctx_free`](../../docs/core_catalog/bindings/image.lm2#L65401):**
 
   ```lm2
-  image\libspng\spng_ctx_free(input_ctx)
+  image.libspng\spng_ctx_free(input_ctx)
   ```
 
   **Реализация C:** [spng.c:4949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-4949)
@@ -714,14 +714,14 @@ PositiveRemainder:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stb_include_free`](../../docs/core_catalog/bindings/image.lm2#L76129)
+- [`image.stb_include_free`](../../docs/core_catalog/bindings/image.lm2#L76129)
 
   Бесплатные возвратные значения stb_include_xxx
 
   **Форма вызова [`stb_include_free`](../../docs/core_catalog/bindings/image.lm2#L76129):**
 
   ```lm2
-  image\stb\stb_include_free(input_p)
+  image.stb\stb_include_free(input_p)
   ```
 
   **Реализация в заголовке:** [stb_include.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=ru#line-108) · [LMX adapter: image.lm2:76124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76124)
@@ -734,12 +734,12 @@ PositiveRemainder:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stb_leakcheck_calloc`](../../docs/core_catalog/bindings/image.lm2#L75998)
+- [`image.stb_leakcheck_calloc`](../../docs/core_catalog/bindings/image.lm2#L75998)
 
   **Форма вызова [`stb_leakcheck_calloc`](../../docs/core_catalog/bindings/image.lm2#L75998):**
 
   ```lm2
-  image\stb\stb_leakcheck_calloc(input_nelem input_sz input_file input_line)
+  image.stb\stb_leakcheck_calloc(input_nelem input_sz input_file input_line)
   ```
 
   **Реализация в заголовке:** [stb_leakcheck.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=ru#line-53) · [LMX adapter: image.lm2:75988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75988)
@@ -752,12 +752,12 @@ PositiveRemainder:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stb_leakcheck_dumpmem`](../../docs/core_catalog/bindings/image.lm2#L76052)
+- [`image.stb_leakcheck_dumpmem`](../../docs/core_catalog/bindings/image.lm2#L76052)
 
   **Форма вызова [`stb_leakcheck_dumpmem`](../../docs/core_catalog/bindings/image.lm2#L76052):**
 
   ```lm2
-  image\stb\stb_leakcheck_dumpmem()
+  image.stb\stb_leakcheck_dumpmem()
   ```
 
   **Реализация в заголовке:** [stb_leakcheck.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=ru#line-128) · [LMX adapter: image.lm2:76048](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76048)
@@ -770,12 +770,12 @@ PositiveRemainder:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stb_leakcheck_free`](../../docs/core_catalog/bindings/image.lm2#L76061)
+- [`image.stb_leakcheck_free`](../../docs/core_catalog/bindings/image.lm2#L76061)
 
   **Форма вызова [`stb_leakcheck_free`](../../docs/core_catalog/bindings/image.lm2#L76061):**
 
   ```lm2
-  image\stb\stb_leakcheck_free(input_ptr)
+  image.stb\stb_leakcheck_free(input_ptr)
   ```
 
   **Реализация в заголовке:** [stb_leakcheck.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=ru#line-62) · [LMX adapter: image.lm2:76057](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76057)
@@ -788,12 +788,12 @@ PositiveRemainder:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stb_leakcheck_malloc`](../../docs/core_catalog/bindings/image.lm2#L75983)
+- [`image.stb_leakcheck_malloc`](../../docs/core_catalog/bindings/image.lm2#L75983)
 
   **Форма вызова [`stb_leakcheck_malloc`](../../docs/core_catalog/bindings/image.lm2#L75983):**
 
   ```lm2
-  image\stb\stb_leakcheck_malloc(input_sz input_file input_line)
+  image.stb\stb_leakcheck_malloc(input_sz input_file input_line)
   ```
 
   **Реализация в заголовке:** [stb_leakcheck.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=ru#line-38) · [LMX adapter: image.lm2:75974](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75974)
@@ -806,12 +806,12 @@ PositiveRemainder:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stb_leakcheck_realloc`](../../docs/core_catalog/bindings/image.lm2#L74846)
+- [`image.stb_leakcheck_realloc`](../../docs/core_catalog/bindings/image.lm2#L74846)
 
   **Форма вызова [`stb_leakcheck_realloc`](../../docs/core_catalog/bindings/image.lm2#L74846):**
 
   ```lm2
-  image\stb\stb_leakcheck_realloc(input_ptr input_sz input_file input_line)
+  image.stb\stb_leakcheck_realloc(input_ptr input_sz input_file input_line)
   ```
 
   **Реализация в заголовке:** [stb_leakcheck.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=ru#line-80) · [LMX adapter: image.lm2:74835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74835)
@@ -824,14 +824,14 @@ PositiveRemainder:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stbi_image_free`](../../docs/core_catalog/bindings/image.lm2#L76070)
+- [`image.stbi_image_free`](../../docs/core_catalog/bindings/image.lm2#L76070)
 
   освободите загруженное изображение -- это всего лишь free()
 
   **Форма вызова [`stbi_image_free`](../../docs/core_catalog/bindings/image.lm2#L76070):**
 
   ```lm2
-  image\stb\stbi_image_free(input_retval_from_stbi_load)
+  image.stb\stbi_image_free(input_retval_from_stbi_load)
   ```
 
   **Реализация в заголовке:** [stb_image.h:1164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1164) · [LMX adapter: image.lm2:76065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76065)
@@ -858,7 +858,7 @@ PositiveRemainder:
 | `w`, `h`, `width`, `height`, `ihdr`, `plte`, `profile`, `profile_size`, `row_info`, `info` | Размеры и описания изображения, палитры, профиля и текущей строки. |
 | `name`, `loc`, `offs`, `size`, `where` | Имя, позиция и границы запрашиваемого или устанавливаемого элемента. |
 
-- [`image\bmp_create`](../../docs/core_catalog/bindings/image.lm2#L64241)
+- [`image.bmp_create`](../../docs/core_catalog/bindings/image.lm2#L64241)
 
   Инициализирует растровое изображение, готовое к его анализу.
 
@@ -867,7 +867,7 @@ PositiveRemainder:
   **Форма вызова [`bmp_create`](../../docs/core_catalog/bindings/image.lm2#L64241):**
 
   ```lm2
-  image\libnsbmp\bmp_create(input_bmp input_callbacks)
+  image.libnsbmp\bmp_create(input_bmp input_callbacks)
   ```
 
   <details>
@@ -887,7 +887,7 @@ PositiveRemainder:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\ico_collection_create`](../../docs/core_catalog/bindings/image.lm2#L64286)
+- [`image.ico_collection_create`](../../docs/core_catalog/bindings/image.lm2#L64286)
 
   Инициализирует значок, готовый к анализу значка
 
@@ -896,7 +896,7 @@ PositiveRemainder:
   **Форма вызова [`ico_collection_create`](../../docs/core_catalog/bindings/image.lm2#L64286):**
 
   ```lm2
-  image\libnsbmp\ico_collection_create(input_ico input_callbacks)
+  image.libnsbmp\ico_collection_create(input_ico input_callbacks)
   ```
 
   <details>
@@ -916,14 +916,14 @@ PositiveRemainder:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\lodepng_clear_icc`](../../docs/core_catalog/bindings/image.lm2#L69598)
+- [`image.lodepng_clear_icc`](../../docs/core_catalog/bindings/image.lm2#L69598)
 
   используйте это, чтобы снова очистить профиль после его заполнения
 
   **Форма вызова [`lodepng_clear_icc`](../../docs/core_catalog/bindings/image.lm2#L69598):**
 
   ```lm2
-  image\lodepng\lodepng_clear_icc(input_info)
+  image.lodepng\lodepng_clear_icc(input_info)
   ```
 
   **Реализация C в исходном .cpp:** [lodepng.cpp:3326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3326)
@@ -936,14 +936,14 @@ PositiveRemainder:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\lodepng_crc32`](../../docs/core_catalog/bindings/image.lm2#L68946)
+- [`image.lodepng_crc32`](../../docs/core_catalog/bindings/image.lm2#L68946)
 
   Вычислить CRC32 buffer
 
   **Форма вызова [`lodepng_crc32`](../../docs/core_catalog/bindings/image.lm2#L68946):**
 
   ```lm2
-  image\lodepng\lodepng_crc32(input_buf input_len)
+  image.lodepng\lodepng_crc32(input_buf input_len)
   ```
 
   **Реализация C в исходном .cpp:** [lodepng.cpp:2650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2650)
@@ -956,14 +956,14 @@ PositiveRemainder:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\lodepng_info_init`](../../docs/core_catalog/bindings/image.lm2#L69622)
+- [`image.lodepng_info_init`](../../docs/core_catalog/bindings/image.lm2#L69622)
 
   function инициализации, очистки и копирования для использования с этой структурой
 
   **Форма вызова [`lodepng_info_init`](../../docs/core_catalog/bindings/image.lm2#L69622):**
 
   ```lm2
-  image\lodepng\lodepng_info_init(input_info)
+  image.lodepng\lodepng_info_init(input_info)
   ```
 
   **Реализация C в исходном .cpp:** [lodepng.cpp:3357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3357)
@@ -976,14 +976,14 @@ PositiveRemainder:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\lodepng_inspect`](../../docs/core_catalog/bindings/image.lm2#L69503)
+- [`image.lodepng_inspect`](../../docs/core_catalog/bindings/image.lm2#L69503)
 
   Прочтите заголовок PNG, но не сами данные. Это возвращает только ту информацию, которая находится в фрагменте IHDR PNG, например ширину, высоту и type цвета. Информация помещается в field info_png LodePNGState.
 
   **Форма вызова [`lodepng_inspect`](../../docs/core_catalog/bindings/image.lm2#L69503):**
 
   ```lm2
-  image\lodepng\lodepng_inspect(input_w input_h input_state input_in input_insize)
+  image.lodepng\lodepng_inspect(input_w input_h input_state input_in input_insize)
   ```
 
   **Реализация C в исходном .cpp:** [lodepng.cpp:4403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-4403)
@@ -996,14 +996,14 @@ PositiveRemainder:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\lodepng_set_icc`](../../docs/core_catalog/bindings/image.lm2#L69058)
+- [`image.lodepng_set_icc`](../../docs/core_catalog/bindings/image.lm2#L69058)
 
   заменяет, если существует
 
   **Форма вызова [`lodepng_set_icc`](../../docs/core_catalog/bindings/image.lm2#L69058):**
 
   ```lm2
-  image\lodepng\lodepng_set_icc(input_info input_name input_profile input_profile_size)
+  image.lodepng\lodepng_set_icc(input_info input_name input_profile input_profile_size)
   ```
 
   **Реализация C в исходном .cpp:** [lodepng.cpp:3298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3298)
@@ -1016,7 +1016,7 @@ PositiveRemainder:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\lodepng_state_init`](../../docs/core_catalog/bindings/image.lm2#L69638)
+- [`image.lodepng_state_init`](../../docs/core_catalog/bindings/image.lm2#L69638)
 
   function инициализации, очистки и копирования для использования с этой структурой
 
@@ -1043,7 +1043,7 @@ PositiveRemainder:
   **Форма вызова [`lodepng_state_init`](../../docs/core_catalog/bindings/image.lm2#L69638):**
 
   ```lm2
-  image\lodepng\lodepng_state_init(input_state)
+  image.lodepng\lodepng_state_init(input_state)
   ```
 
   **Реализация C в исходном .cpp:** [lodepng.cpp:5644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-5644)
@@ -1056,14 +1056,14 @@ PositiveRemainder:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\njGetHeight`](../../docs/core_catalog/bindings/image.lm2#L70037)
+- [`image.njGetHeight`](../../docs/core_catalog/bindings/image.lm2#L70037)
 
   njGetHeight: Возвращает высоту (в пикселях) последнего декодированного изображения. Если njDecode() завершился неудачно, результат njGetHeight() не определен.
 
   **Форма вызова [`njGetHeight`](../../docs/core_catalog/bindings/image.lm2#L70037):**
 
   ```lm2
-  image\nanojpeg\njGetHeight()
+  image.nanojpeg\njGetHeight()
   ```
 
   <a id="worked-capi_37f50cffca86a3bb"></a>
@@ -1072,7 +1072,7 @@ PositiveRemainder:
   Сравним результат `njGetHeight` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured := image\nanojpeg\njGetHeight(), atLeast16 := measured >= 16
+  int: measured := image.nanojpeg\njGetHeight(), atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -1087,14 +1087,14 @@ PositiveRemainder:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\njGetImage`](../../docs/core_catalog/bindings/image.lm2#L70070)
+- [`image.njGetImage`](../../docs/core_catalog/bindings/image.lm2#L70070)
 
   njGetImage: возвращает декодированные данные изображения. Возвращает pointer на последнее изображение. Расположение memory побайтовое, сверху вниз, без каких-либо дополнений между строками. Пиксели цветных изображений будут храниться в виде трех последовательных byte для красного, зеленого и синего каналов. Таким образом, этот format данных совместим с format файлов PGM или PPM и texture format OpenGL GL_LUMINANCE8 или GL_RGB8. Если njDecode() завершился неудачно, результат njGetImage() не определен.
 
   **Форма вызова [`njGetImage`](../../docs/core_catalog/bindings/image.lm2#L70070):**
 
   ```lm2
-  image\nanojpeg\njGetImage()
+  image.nanojpeg\njGetImage()
   ```
 
   **Реализация C:** [nanojpeg.c:914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=ru#line-914)
@@ -1107,14 +1107,14 @@ PositiveRemainder:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\njGetWidth`](../../docs/core_catalog/bindings/image.lm2#L70051)
+- [`image.njGetWidth`](../../docs/core_catalog/bindings/image.lm2#L70051)
 
   njGetWidth: Возвращает ширину (в пикселях) последнего декодированного изображения. Если njDecode() завершился неудачно, результат njGetWidth() не определен.
 
   **Форма вызова [`njGetWidth`](../../docs/core_catalog/bindings/image.lm2#L70051):**
 
   ```lm2
-  image\nanojpeg\njGetWidth()
+  image.nanojpeg\njGetWidth()
   ```
 
   **Реализация C:** [nanojpeg.c:911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=ru#line-911)
@@ -1127,14 +1127,14 @@ PositiveRemainder:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\njInit`](../../docs/core_catalog/bindings/image.lm2#L70086)
+- [`image.njInit`](../../docs/core_catalog/bindings/image.lm2#L70086)
 
   njInit: инициализировать NanoJPEG. По соображениям безопасности ее следует вызывать хотя бы один раз перед использованием любой другой function NanoJPEG.
 
   **Форма вызова [`njInit`](../../docs/core_catalog/bindings/image.lm2#L70086):**
 
   ```lm2
-  image\nanojpeg\njInit()
+  image.nanojpeg\njInit()
   ```
 
   **Реализация C:** [nanojpeg.c:869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=ru#line-869)
@@ -1161,17 +1161,17 @@ PositiveRemainder:
   MoreSystemsJpegGray:
       return: int
       run:
-          image\nanojpeg\njInit()
-          Standard\assert(image\nanojpeg\njDecode(@(SystemsFixtures\jpeg[0]) length(SystemsFixtures\jpeg)) = NanojpegNative\NJ_OK())
-          Standard\assert(image\nanojpeg\njGetWidth() = 8 && image\nanojpeg\njGetHeight() = 8 && image\nanojpeg\njIsColor() = 0)
-          Standard\assert(image\nanojpeg\njGetImageSize() = 64)
-          pixels :@uchar image\nanojpeg\njGetImage()
+          image.nanojpeg\njInit()
+          Standard\assert(image.nanojpeg\njDecode(@(SystemsFixtures\jpeg[0]) length(SystemsFixtures\jpeg)) = NanojpegNative\NJ_OK())
+          Standard\assert(image.nanojpeg\njGetWidth() = 8 && image.nanojpeg\njGetHeight() = 8 && image.nanojpeg\njIsColor() = 0)
+          Standard\assert(image.nanojpeg\njGetImageSize() = 64)
+          pixels :@uchar image.nanojpeg\njGetImage()
           Standard\assert(pixels != 0)
           i :int 0
           while: i < 64
               Standard\assert(pixels[i] = 128)
               i += 1
-          image\nanojpeg\njDone()
+          image.nanojpeg\njDone()
           Standard\puts("JPEG: 8x8 grey, all pixels = 128")
           return: 0
   ```
@@ -1180,7 +1180,7 @@ PositiveRemainder:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_jpeg_gray.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_jpeg_gray.lm3&lang=ru&ref=main#line-1)
 
-- [`image\spng_ctx_new`](../../docs/core_catalog/bindings/image.lm2#L64703)
+- [`image.spng_ctx_new`](../../docs/core_catalog/bindings/image.lm2#L64703)
 
   **Фрагмент исходного примера:**
 
@@ -1205,7 +1205,7 @@ PositiveRemainder:
   **Форма вызова [`spng_ctx_new`](../../docs/core_catalog/bindings/image.lm2#L64703):**
 
   ```lm2
-  image\libspng\spng_ctx_new(input_flags)
+  image.libspng\spng_ctx_new(input_flags)
   ```
 
   **Реализация C:** [spng.c:4878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-4878)
@@ -1232,16 +1232,16 @@ PositiveRemainder:
   MoreSystemsSpngDecode:
       return: int
       run:
-          context :@image\libspng\spng_ctx image\libspng\spng_ctx_new(0)
+          context :@image.libspng\spng_ctx image.libspng\spng_ctx_new(0)
           Standard\assert(context != 0)
-          Standard\assert(image\libspng\spng_set_png_buffer(context @(SystemsFixtures\png[0]) length(SystemsFixtures\png)) = 0)
+          Standard\assert(image.libspng\spng_set_png_buffer(context @(SystemsFixtures\png[0]) length(SystemsFixtures\png)) = 0)
           size :size_t 0
-          Standard\assert(image\libspng\spng_decoded_image_size(context SpngNative\SPNG_FMT_RGBA8() @size) = 0 && size = 8)
+          Standard\assert(image.libspng\spng_decoded_image_size(context SpngNative\SPNG_FMT_RGBA8() @size) = 0 && size = 8)
           pixels :[8]uchar
           expected :[]uchar [255 0 0 255 0 255 0 128]
-          Standard\assert(image\libspng\spng_decode_image(context @pixels[0] 8 SpngNative\SPNG_FMT_RGBA8() 0) = 0)
+          Standard\assert(image.libspng\spng_decode_image(context @pixels[0] 8 SpngNative\SPNG_FMT_RGBA8() 0) = 0)
           Standard\assert(Standard\memcmp(@pixels[0] @expected[0] 8) = 0)
-          image\libspng\spng_ctx_free(context)
+          image.libspng\spng_ctx_free(context)
           Standard\puts("libspng: 8 RGBA bytes decoded")
           return: 0
   ```
@@ -1250,12 +1250,12 @@ PositiveRemainder:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_spng_decode.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_spng_decode.lm3&lang=ru&ref=main#line-1)
 
-- [`image\spng_ctx_new2`](../../docs/core_catalog/bindings/image.lm2#L65369)
+- [`image.spng_ctx_new2`](../../docs/core_catalog/bindings/image.lm2#L65369)
 
   **Форма вызова [`spng_ctx_new2`](../../docs/core_catalog/bindings/image.lm2#L65369):**
 
   ```lm2
-  image\libspng\spng_ctx_new2(input_alloc input_flags)
+  image.libspng\spng_ctx_new2(input_alloc input_flags)
   ```
 
   **Реализация C:** [spng.c:4891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-4891)
@@ -1268,7 +1268,7 @@ PositiveRemainder:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\spng_get_ihdr`](../../docs/core_catalog/bindings/image.lm2#L65056)
+- [`image.spng_get_ihdr`](../../docs/core_catalog/bindings/image.lm2#L65056)
 
   **Фрагмент исходного примера:**
 
@@ -1293,7 +1293,7 @@ PositiveRemainder:
   **Форма вызова [`spng_get_ihdr`](../../docs/core_catalog/bindings/image.lm2#L65056):**
 
   ```lm2
-  image\libspng\spng_get_ihdr(input_ctx input_ihdr)
+  image.libspng\spng_get_ihdr(input_ctx input_ihdr)
   ```
 
   **Реализация C:** [spng.c:5373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5373)
@@ -1306,12 +1306,12 @@ PositiveRemainder:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\spng_get_image_limits`](../../docs/core_catalog/bindings/image.lm2#L65295)
+- [`image.spng_get_image_limits`](../../docs/core_catalog/bindings/image.lm2#L65295)
 
   **Форма вызова [`spng_get_image_limits`](../../docs/core_catalog/bindings/image.lm2#L65295):**
 
   ```lm2
-  image\libspng\spng_get_image_limits(input_ctx input_width input_height)
+  image.libspng\spng_get_image_limits(input_ctx input_width input_height)
   ```
 
   **Реализация C:** [spng.c:5150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5150)
@@ -1324,14 +1324,14 @@ PositiveRemainder:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\spng_get_offs`](../../docs/core_catalog/bindings/image.lm2#L65075)
+- [`image.spng_get_offs`](../../docs/core_catalog/bindings/image.lm2#L65075)
 
   Официальные расширения
 
   **Форма вызова [`spng_get_offs`](../../docs/core_catalog/bindings/image.lm2#L65075):**
 
   ```lm2
-  image\libspng\spng_get_offs(input_ctx input_offs)
+  image.libspng\spng_get_offs(input_ctx input_offs)
   ```
 
   **Реализация C:** [spng.c:5586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5586)
@@ -1344,12 +1344,12 @@ PositiveRemainder:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\spng_get_option`](../../docs/core_catalog/bindings/image.lm2#L64802)
+- [`image.spng_get_option`](../../docs/core_catalog/bindings/image.lm2#L64802)
 
   **Форма вызова [`spng_get_option`](../../docs/core_catalog/bindings/image.lm2#L64802):**
 
   ```lm2
-  image\libspng\spng_get_option(input_ctx input_option input_value)
+  image.libspng\spng_get_option(input_ctx input_option input_value)
   ```
 
   **Реализация C:** [spng.c:5285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5285)
@@ -1362,7 +1362,7 @@ PositiveRemainder:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\spng_get_plte`](../../docs/core_catalog/bindings/image.lm2#L65112)
+- [`image.spng_get_plte`](../../docs/core_catalog/bindings/image.lm2#L65112)
 
   **Фрагмент исходного примера:**
 
@@ -1387,7 +1387,7 @@ PositiveRemainder:
   **Форма вызова [`spng_get_plte`](../../docs/core_catalog/bindings/image.lm2#L65112):**
 
   ```lm2
-  image\libspng\spng_get_plte(input_ctx input_plte)
+  image.libspng\spng_get_plte(input_ctx input_plte)
   ```
 
   **Реализация C:** [spng.c:5385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5385)
@@ -1400,7 +1400,7 @@ PositiveRemainder:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\spng_get_png_buffer`](../../docs/core_catalog/bindings/image.lm2#L64907)
+- [`image.spng_get_png_buffer`](../../docs/core_catalog/bindings/image.lm2#L64907)
 
   **Фрагмент исходного примера:**
 
@@ -1425,7 +1425,7 @@ PositiveRemainder:
   **Форма вызова [`spng_get_png_buffer`](../../docs/core_catalog/bindings/image.lm2#L64907):**
 
   ```lm2
-  image\libspng\spng_get_png_buffer(input_ctx input_len input_error)
+  image.libspng\spng_get_png_buffer(input_ctx input_len input_error)
   ```
 
   **Реализация C:** [spng.c:5113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5113)
@@ -1438,7 +1438,7 @@ PositiveRemainder:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\spng_get_row_info`](../../docs/core_catalog/bindings/image.lm2#L65131)
+- [`image.spng_get_row_info`](../../docs/core_catalog/bindings/image.lm2#L65131)
 
   Кодировать/декодировать
 
@@ -1465,7 +1465,7 @@ PositiveRemainder:
   **Форма вызова [`spng_get_row_info`](../../docs/core_catalog/bindings/image.lm2#L65131):**
 
   ```lm2
-  image\libspng\spng_get_row_info(input_ctx input_row_info)
+  image.libspng\spng_get_row_info(input_ctx input_row_info)
   ```
 
   **Реализация C:** [spng.c:4009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-4009)
@@ -1478,7 +1478,7 @@ PositiveRemainder:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\spng_set_crc_action`](../../docs/core_catalog/bindings/image.lm2#L64815)
+- [`image.spng_set_crc_action`](../../docs/core_catalog/bindings/image.lm2#L64815)
 
   **Фрагмент исходного примера:**
 
@@ -1503,7 +1503,7 @@ PositiveRemainder:
   **Форма вызова [`spng_set_crc_action`](../../docs/core_catalog/bindings/image.lm2#L64815):**
 
   ```lm2
-  image\libspng\spng_set_crc_action(input_ctx input_critical input_ancillary)
+  image.libspng\spng_set_crc_action(input_ctx input_critical input_ancillary)
   ```
 
   **Реализация C:** [spng.c:5182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5182)
@@ -1516,7 +1516,7 @@ PositiveRemainder:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\spng_set_ihdr`](../../docs/core_catalog/bindings/image.lm2#L65062)
+- [`image.spng_set_ihdr`](../../docs/core_catalog/bindings/image.lm2#L65062)
 
   **Фрагмент исходного примера:**
 
@@ -1541,7 +1541,7 @@ PositiveRemainder:
   **Форма вызова [`spng_set_ihdr`](../../docs/core_catalog/bindings/image.lm2#L65062):**
 
   ```lm2
-  image\libspng\spng_set_ihdr(input_ctx input_ihdr)
+  image.libspng\spng_set_ihdr(input_ctx input_ihdr)
   ```
 
   **Реализация C:** [spng.c:5604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5604)
@@ -1554,12 +1554,12 @@ PositiveRemainder:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\spng_set_image_limits`](../../docs/core_catalog/bindings/image.lm2#L65345)
+- [`image.spng_set_image_limits`](../../docs/core_catalog/bindings/image.lm2#L65345)
 
   **Форма вызова [`spng_set_image_limits`](../../docs/core_catalog/bindings/image.lm2#L65345):**
 
   ```lm2
-  image\libspng\spng_set_image_limits(input_ctx input_width input_height)
+  image.libspng\spng_set_image_limits(input_ctx input_width input_height)
   ```
 
   **Реализация C:** [spng.c:5138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5138)
@@ -1572,14 +1572,14 @@ PositiveRemainder:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\spng_set_offs`](../../docs/core_catalog/bindings/image.lm2#L65082)
+- [`image.spng_set_offs`](../../docs/core_catalog/bindings/image.lm2#L65082)
 
   Официальные расширения
 
   **Форма вызова [`spng_set_offs`](../../docs/core_catalog/bindings/image.lm2#L65082):**
 
   ```lm2
-  image\libspng\spng_set_offs(input_ctx input_offs)
+  image.libspng\spng_set_offs(input_ctx input_offs)
   ```
 
   **Реализация C:** [spng.c:6011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-6011)
@@ -1592,7 +1592,7 @@ PositiveRemainder:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\spng_set_option`](../../docs/core_catalog/bindings/image.lm2#L64788)
+- [`image.spng_set_option`](../../docs/core_catalog/bindings/image.lm2#L64788)
 
   **Фрагмент исходного примера:**
 
@@ -1617,7 +1617,7 @@ PositiveRemainder:
   **Форма вызова [`spng_set_option`](../../docs/core_catalog/bindings/image.lm2#L64788):**
 
   ```lm2
-  image\libspng\spng_set_option(input_ctx input_option input_value)
+  image.libspng\spng_set_option(input_ctx input_option input_value)
   ```
 
   **Реализация C:** [spng.c:5198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5198)
@@ -1630,12 +1630,12 @@ PositiveRemainder:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\spng_set_plte`](../../docs/core_catalog/bindings/image.lm2#L65118)
+- [`image.spng_set_plte`](../../docs/core_catalog/bindings/image.lm2#L65118)
 
   **Форма вызова [`spng_set_plte`](../../docs/core_catalog/bindings/image.lm2#L65118):**
 
   ```lm2
-  image\libspng\spng_set_plte(input_ctx input_plte)
+  image.libspng\spng_set_plte(input_ctx input_plte)
   ```
 
   **Реализация C:** [spng.c:5621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5621)
@@ -1648,12 +1648,12 @@ PositiveRemainder:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\spng_set_png_buffer`](../../docs/core_catalog/bindings/image.lm2#L64717)
+- [`image.spng_set_png_buffer`](../../docs/core_catalog/bindings/image.lm2#L64717)
 
   **Форма вызова [`spng_set_png_buffer`](../../docs/core_catalog/bindings/image.lm2#L64717):**
 
   ```lm2
-  image\libspng\spng_set_png_buffer(input_ctx input_buf input_size)
+  image.libspng\spng_set_png_buffer(input_ctx input_buf input_size)
   ```
 
   **Реализация C:** [spng.c:5048](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5048)
@@ -1666,7 +1666,7 @@ PositiveRemainder:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\spng_set_png_file`](../../docs/core_catalog/bindings/image.lm2#L64841)
+- [`image.spng_set_png_file`](../../docs/core_catalog/bindings/image.lm2#L64841)
 
   **Фрагмент исходного примера:**
 
@@ -1691,7 +1691,7 @@ PositiveRemainder:
   **Форма вызова [`spng_set_png_file`](../../docs/core_catalog/bindings/image.lm2#L64841):**
 
   ```lm2
-  image\libspng\spng_set_png_file(input_ctx input_file)
+  image.libspng\spng_set_png_file(input_ctx input_file)
   ```
 
   **Реализация C:** [spng.c:5104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5104)
@@ -1704,12 +1704,12 @@ PositiveRemainder:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\spng_set_png_stream`](../../docs/core_catalog/bindings/image.lm2#L64934)
+- [`image.spng_set_png_stream`](../../docs/core_catalog/bindings/image.lm2#L64934)
 
   **Форма вызова [`spng_set_png_stream`](../../docs/core_catalog/bindings/image.lm2#L64934):**
 
   ```lm2
-  image\libspng\spng_set_png_stream(input_ctx input_rw_func input_user)
+  image.libspng\spng_set_png_stream(input_ctx input_rw_func input_user)
   ```
 
   **Реализация C:** [spng.c:5068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5068)
@@ -1722,12 +1722,12 @@ PositiveRemainder:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\spng_version_string`](../../docs/core_catalog/bindings/image.lm2#L65378)
+- [`image.spng_version_string`](../../docs/core_catalog/bindings/image.lm2#L65378)
 
   **Форма вызова [`spng_version_string`](../../docs/core_catalog/bindings/image.lm2#L65378):**
 
   ```lm2
-  image\libspng\spng_version_string()
+  image.libspng\spng_version_string()
   ```
 
   **Реализация C:** [spng.c:6137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-6137)
@@ -1740,14 +1740,14 @@ PositiveRemainder:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stb_c_lexer_get_location`](../../docs/core_catalog/bindings/image.lm2#L74908)
+- [`image.stb_c_lexer_get_location`](../../docs/core_catalog/bindings/image.lm2#L74908)
 
   эта function возвращает ненулевое значение, если token анализируется, или 0, если он находится в EOF.
 
   **Форма вызова [`stb_c_lexer_get_location`](../../docs/core_catalog/bindings/image.lm2#L74908):**
 
   ```lm2
-  image\stb\stb_c_lexer_get_location(input_lexer input_where input_loc)
+  image.stb\stb_c_lexer_get_location(input_lexer input_where input_loc)
   ```
 
   <details>
@@ -1767,14 +1767,14 @@ PositiveRemainder:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stb_c_lexer_get_token`](../../docs/core_catalog/bindings/image.lm2#L76156)
+- [`image.stb_c_lexer_get_token`](../../docs/core_catalog/bindings/image.lm2#L76156)
 
   эта function инициализирует structure 'lexer'. Входные данные: - input_stream указывает на файл для анализа, загруженный в memory - input_stream_end указывает на конец файла или NULL, если вы используете 0-for-EOF - string_store  - storage, которое лексер может использовать для хранения проанализированных string. и идентификаторы — store_length — длина этого storage
 
   **Форма вызова [`stb_c_lexer_get_token`](../../docs/core_catalog/bindings/image.lm2#L76156):**
 
   ```lm2
-  image\stb\stb_c_lexer_get_token(input_lexer)
+  image.stb\stb_c_lexer_get_token(input_lexer)
   ```
 
   <details>
@@ -1794,14 +1794,14 @@ PositiveRemainder:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stb_c_lexer_init`](../../docs/core_catalog/bindings/image.lm2#L74942)
+- [`image.stb_c_lexer_init`](../../docs/core_catalog/bindings/image.lm2#L74942)
 
   function API
 
   **Форма вызова [`stb_c_lexer_init`](../../docs/core_catalog/bindings/image.lm2#L74942):**
 
   ```lm2
-  image\stb\stb_c_lexer_init(input_lexer input_input_stream input_input_stream_end input_string_store input_store_length)
+  image.stb\stb_c_lexer_init(input_lexer input_input_stream input_input_stream_end input_string_store input_store_length)
   ```
 
   **Реализация в заголовке:** [stb_c_lexer.h:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_c_lexer.h&lang=ru#line-298) · [LMX adapter: image.lm2:74930](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74930)
@@ -1823,7 +1823,7 @@ PositiveRemainder:
 ImageCentre:
     return: int
     run:
-        width :int image\nanojpeg\njGetWidth()
+        width :int image.nanojpeg\njGetWidth()
         return: width / 2
 ```
 
@@ -1846,14 +1846,14 @@ ImageCentre:
 | `inject`, `path_to_includes`, `filename_for_line_directive` | Вставляемый текст, каталог включаемых файлов и имя исходника для директив строк. |
 | `error` | Буфер сообщения об ошибке. |
 
-- [`image\stb_include_file`](../../docs/core_catalog/bindings/image.lm2#L74075)
+- [`image.stb_include_file`](../../docs/core_catalog/bindings/image.lm2#L74075)
 
   Загрузите файл 'filename' и выполните обработку включения string в нем. обратите внимание, что 'filename' открывается напрямую; 'path_to_includes' не используется. Чтобы освободить return value, передайте его в stb_include_free().
 
   **Форма вызова [`stb_include_file`](../../docs/core_catalog/bindings/image.lm2#L74075):**
 
   ```lm2
-  image\stb\stb_include_file(input_filename input_inject input_path_to_includes input_error)
+  image.stb\stb_include_file(input_filename input_inject input_path_to_includes input_error)
   ```
 
   **Реализация в заголовке:** [stb_include.h:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=ru#line-361) · [LMX adapter: image.lm2:74064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74064)
@@ -1866,14 +1866,14 @@ ImageCentre:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stb_include_string`](../../docs/core_catalog/bindings/image.lm2#L74091)
+- [`image.stb_include_string`](../../docs/core_catalog/bindings/image.lm2#L74091)
 
   Выполните обработку включения string 'str'. Чтобы освободить return value, передайте его в stb_include_free().
 
   **Форма вызова [`stb_include_string`](../../docs/core_catalog/bindings/image.lm2#L74091):**
 
   ```lm2
-  image\stb\stb_include_string(input_str input_inject input_path_to_includes input_filename_for_line_directive input_error)
+  image.stb\stb_include_string(input_str input_inject input_path_to_includes input_filename_for_line_directive input_error)
   ```
 
   <a id="worked-capi_c5643ba4d958ca38"></a>
@@ -1882,7 +1882,7 @@ ImageCentre:
   Сохраним адрес, возвращённый `stb_include_string`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@char image\stb\stb_include_string(str inject path_to_includes filename_for_line_directive givenError)
+  address :@char image.stb\stb_include_string(str inject path_to_includes filename_for_line_directive givenError)
   hasAddress :int (address != 0)
   ```
 
@@ -1898,14 +1898,14 @@ ImageCentre:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stb_include_strings`](../../docs/core_catalog/bindings/image.lm2#L74300)
+- [`image.stb_include_strings`](../../docs/core_catalog/bindings/image.lm2#L74300)
 
   Объедините string 'strs' и выполните обработку включения результата. Чтобы освободить return value, передайте его в stb_include_free().
 
   **Форма вызова [`stb_include_strings`](../../docs/core_catalog/bindings/image.lm2#L74300):**
 
   ```lm2
-  image\stb\stb_include_strings(input_strs input_count input_inject input_path_to_includes input_filename_for_line_directive input_error)
+  image.stb\stb_include_strings(input_strs input_count input_inject input_path_to_includes input_filename_for_line_directive input_error)
   ```
 
   **Реализация в заголовке:** [stb_include.h:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=ru#line-342) · [LMX adapter: image.lm2:74285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74285)
@@ -1929,14 +1929,14 @@ ImageCentre:
 | `x`, `y`, `comp` | Выходные ширина, высота и число каналов при чтении сведений об изображении. |
 | `ico`, `width`, `height` | Контейнер значков и требуемый размер для выбора подходящего изображения. |
 
-- [`image\ico_find`](../../docs/core_catalog/bindings/image.lm2#L64316)
+- [`image.ico_find`](../../docs/core_catalog/bindings/image.lm2#L64316)
 
   Находит ближайший BMP в коллекции ICO.
 
   **Форма вызова [`ico_find`](../../docs/core_catalog/bindings/image.lm2#L64316):**
 
   ```lm2
-  image\libnsbmp\ico_find(input_ico input_width input_height)
+  image.libnsbmp\ico_find(input_ico input_width input_height)
   ```
 
   <details>
@@ -1958,12 +1958,12 @@ ImageCentre:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbi_info`](../../docs/core_catalog/bindings/image.lm2#L74314)
+- [`image.stbi_info`](../../docs/core_catalog/bindings/image.lm2#L74314)
 
   **Форма вызова [`stbi_info`](../../docs/core_catalog/bindings/image.lm2#L74314):**
 
   ```lm2
-  image\stb\stbi_info(input_filename input_x input_y input_comp)
+  image.stb\stbi_info(input_filename input_x input_y input_comp)
   ```
 
   **Реализация в заголовке:** [stb_image.h:7449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-7449) · [LMX adapter: image.lm2:74305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74305)
@@ -1976,12 +1976,12 @@ ImageCentre:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbi_info2`](../../docs/core_catalog/bindings/image.lm2#L73886)
+- [`image.stbi_info2`](../../docs/core_catalog/bindings/image.lm2#L73886)
 
   **Форма вызова [`stbi_info2`](../../docs/core_catalog/bindings/image.lm2#L73886):**
 
   ```lm2
-  image\stb\stbi_info2(input_filename)
+  image.stb\stbi_info2(input_filename)
   ```
 
   **Реализация в заголовке:** [stb_image.h:7470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-7470) · [LMX adapter: image.lm2:73881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73881)
@@ -1994,12 +1994,12 @@ ImageCentre:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbi_info2_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L75114)
+- [`image.stbi_info2_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L75114)
 
   **Форма вызова [`stbi_info2_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L75114):**
 
   ```lm2
-  image\stb\stbi_info2_from_callbacks(input_clbk input_user)
+  image.stb\stbi_info2_from_callbacks(input_clbk input_user)
   ```
 
   **Реализация в заголовке:** [stb_image.h:7542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-7542) · [LMX adapter: image.lm2:75107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75107)
@@ -2012,12 +2012,12 @@ ImageCentre:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbi_info2_from_file`](../../docs/core_catalog/bindings/image.lm2#L76094)
+- [`image.stbi_info2_from_file`](../../docs/core_catalog/bindings/image.lm2#L76094)
 
   **Форма вызова [`stbi_info2_from_file`](../../docs/core_catalog/bindings/image.lm2#L76094):**
 
   ```lm2
-  image\stb\stbi_info2_from_file(input_f)
+  image.stb\stbi_info2_from_file(input_f)
   ```
 
   **Реализация в заголовке:** [stb_image.h:7484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-7484) · [LMX adapter: image.lm2:76089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76089)
@@ -2030,12 +2030,12 @@ ImageCentre:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbi_info2_from_memory`](../../docs/core_catalog/bindings/image.lm2#L75211)
+- [`image.stbi_info2_from_memory`](../../docs/core_catalog/bindings/image.lm2#L75211)
 
   **Форма вызова [`stbi_info2_from_memory`](../../docs/core_catalog/bindings/image.lm2#L75211):**
 
   ```lm2
-  image\stb\stbi_info2_from_memory(input_buffer input_len)
+  image.stb\stbi_info2_from_memory(input_buffer input_len)
   ```
 
   **Реализация в заголовке:** [stb_image.h:7535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-7535) · [LMX adapter: image.lm2:75204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75204)
@@ -2048,12 +2048,12 @@ ImageCentre:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbi_info_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L75130)
+- [`image.stbi_info_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L75130)
 
   **Форма вызова [`stbi_info_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L75130):**
 
   ```lm2
-  image\stb\stbi_info_from_callbacks(input_clbk input_user input_x input_y input_comp)
+  image.stb\stbi_info_from_callbacks(input_clbk input_user input_x input_y input_comp)
   ```
 
   **Реализация в заголовке:** [stb_image.h:7525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-7525) · [LMX adapter: image.lm2:75119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75119)
@@ -2066,12 +2066,12 @@ ImageCentre:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbi_info_from_file`](../../docs/core_catalog/bindings/image.lm2#L74481)
+- [`image.stbi_info_from_file`](../../docs/core_catalog/bindings/image.lm2#L74481)
 
   **Форма вызова [`stbi_info_from_file`](../../docs/core_catalog/bindings/image.lm2#L74481):**
 
   ```lm2
-  image\stb\stbi_info_from_file(input_f input_x input_y input_comp)
+  image.stb\stbi_info_from_file(input_f input_x input_y input_comp)
   ```
 
   **Реализация в заголовке:** [stb_image.h:7459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-7459) · [LMX adapter: image.lm2:74472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74472)
@@ -2084,14 +2084,14 @@ ImageCentre:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbi_info_from_memory`](../../docs/core_catalog/bindings/image.lm2#L75228)
+- [`image.stbi_info_from_memory`](../../docs/core_catalog/bindings/image.lm2#L75228)
 
   получить размеры и компоненты изображения без полного декодирования (старый API)
 
   **Форма вызова [`stbi_info_from_memory`](../../docs/core_catalog/bindings/image.lm2#L75228):**
 
   ```lm2
-  image\stb\stbi_info_from_memory(input_buffer input_len input_x input_y input_comp)
+  image.stb\stbi_info_from_memory(input_buffer input_len input_x input_y input_comp)
   ```
 
   **Реализация в заголовке:** [stb_image.h:7518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-7518) · [LMX adapter: image.lm2:75216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75216)
@@ -2104,12 +2104,12 @@ ImageCentre:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbi_is_16_bit`](../../docs/core_catalog/bindings/image.lm2#L73872)
+- [`image.stbi_is_16_bit`](../../docs/core_catalog/bindings/image.lm2#L73872)
 
   **Форма вызова [`stbi_is_16_bit`](../../docs/core_catalog/bindings/image.lm2#L73872):**
 
   ```lm2
-  image\stb\stbi_is_16_bit(input_filename)
+  image.stb\stbi_is_16_bit(input_filename)
   ```
 
   **Реализация в заголовке:** [stb_image.h:7495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-7495) · [LMX adapter: image.lm2:73867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73867)
@@ -2122,12 +2122,12 @@ ImageCentre:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbi_is_16_bit_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L75097)
+- [`image.stbi_is_16_bit_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L75097)
 
   **Форма вызова [`stbi_is_16_bit_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L75097):**
 
   ```lm2
-  image\stb\stbi_is_16_bit_from_callbacks(input_clbk input_user)
+  image.stb\stbi_is_16_bit_from_callbacks(input_clbk input_user)
   ```
 
   **Реализация в заголовке:** [stb_image.h:7558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-7558) · [LMX adapter: image.lm2:75090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75090)
@@ -2140,12 +2140,12 @@ ImageCentre:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbi_is_16_bit_from_file`](../../docs/core_catalog/bindings/image.lm2#L76080)
+- [`image.stbi_is_16_bit_from_file`](../../docs/core_catalog/bindings/image.lm2#L76080)
 
   **Форма вызова [`stbi_is_16_bit_from_file`](../../docs/core_catalog/bindings/image.lm2#L76080):**
 
   ```lm2
-  image\stb\stbi_is_16_bit_from_file(input_f)
+  image.stb\stbi_is_16_bit_from_file(input_f)
   ```
 
   **Реализация в заголовке:** [stb_image.h:7505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-7505) · [LMX adapter: image.lm2:76075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76075)
@@ -2158,12 +2158,12 @@ ImageCentre:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbi_is_16_bit_from_memory`](../../docs/core_catalog/bindings/image.lm2#L75194)
+- [`image.stbi_is_16_bit_from_memory`](../../docs/core_catalog/bindings/image.lm2#L75194)
 
   **Форма вызова [`stbi_is_16_bit_from_memory`](../../docs/core_catalog/bindings/image.lm2#L75194):**
 
   ```lm2
-  image\stb\stbi_is_16_bit_from_memory(input_buffer input_len)
+  image.stb\stbi_is_16_bit_from_memory(input_buffer input_len)
   ```
 
   **Реализация в заголовке:** [stb_image.h:7549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-7549) · [LMX adapter: image.lm2:75187](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75187)
@@ -2176,12 +2176,12 @@ ImageCentre:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbi_is_hdr`](../../docs/core_catalog/bindings/image.lm2#L73877)
+- [`image.stbi_is_hdr`](../../docs/core_catalog/bindings/image.lm2#L73877)
 
   **Форма вызова [`stbi_is_hdr`](../../docs/core_catalog/bindings/image.lm2#L73877):**
 
   ```lm2
-  image\stb\stbi_is_hdr(input_filename)
+  image.stb\stbi_is_hdr(input_filename)
   ```
 
   <a id="worked-capi_5957a98128561320"></a>
@@ -2190,7 +2190,7 @@ ImageCentre:
   Сохраним ответ `stbi_is_hdr` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches := 0, flag := image\stb\stbi_is_hdr(filename)
+  int: matches := 0, flag := image.stb\stbi_is_hdr(filename)
   if: flag
       matches += 1
   ```
@@ -2207,12 +2207,12 @@ ImageCentre:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbi_is_hdr_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L75103)
+- [`image.stbi_is_hdr_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L75103)
 
   **Форма вызова [`stbi_is_hdr_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L75103):**
 
   ```lm2
-  image\stb\stbi_is_hdr_from_callbacks(input_clbk input_user)
+  image.stb\stbi_is_hdr_from_callbacks(input_clbk input_user)
   ```
 
   **Реализация в заголовке:** [stb_image.h:1619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1619) · [LMX adapter: image.lm2:75090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75090)
@@ -2225,12 +2225,12 @@ ImageCentre:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbi_is_hdr_from_file`](../../docs/core_catalog/bindings/image.lm2#L76085)
+- [`image.stbi_is_hdr_from_file`](../../docs/core_catalog/bindings/image.lm2#L76085)
 
   **Форма вызова [`stbi_is_hdr_from_file`](../../docs/core_catalog/bindings/image.lm2#L76085):**
 
   ```lm2
-  image\stb\stbi_is_hdr_from_file(input_f)
+  image.stb\stbi_is_hdr_from_file(input_f)
   ```
 
   **Реализация в заголовке:** [stb_image.h:1603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1603) · [LMX adapter: image.lm2:76075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76075)
@@ -2243,12 +2243,12 @@ ImageCentre:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbi_is_hdr_from_memory`](../../docs/core_catalog/bindings/image.lm2#L75200)
+- [`image.stbi_is_hdr_from_memory`](../../docs/core_catalog/bindings/image.lm2#L75200)
 
   **Форма вызова [`stbi_is_hdr_from_memory`](../../docs/core_catalog/bindings/image.lm2#L75200):**
 
   ```lm2
-  image\stb\stbi_is_hdr_from_memory(input_buffer input_len)
+  image.stb\stbi_is_hdr_from_memory(input_buffer input_len)
   ```
 
   **Реализация в заголовке:** [stb_image.h:1578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1578) · [LMX adapter: image.lm2:75187](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75187)
@@ -2268,11 +2268,11 @@ ImageCentre:
 
 ```lm2
 SelectIcon:
-    icons :@image\libnsbmp\ico_collection
-    return: @image\libnsbmp\bmp_image
+    icons :@image.libnsbmp\ico_collection
+    return: @image.libnsbmp\bmp_image
     run:
         uint16_t: width := 32, height := 32
-        return: image\libnsbmp\ico_find(icons width height)
+        return: image.libnsbmp\ico_find(icons width height)
 ```
 
 Функция возвращает указатель на подходящее изображение внутри коллекции. Оставьте коллекцию и исходные байты доступными до конца работы со значком.
@@ -2292,12 +2292,12 @@ SelectIcon:
 | --- | --- |
 | `n` | Число, из которого строится строка test_<n>. Результат лежит в общей памяти функции и заменяется следующим вызовом. |
 
-- [`image\strkey`](../../docs/core_catalog/bindings/image.lm2#L74004)
+- [`image.strkey`](../../docs/core_catalog/bindings/image.lm2#L74004)
 
   **Форма вызова [`strkey`](../../docs/core_catalog/bindings/image.lm2#L74004):**
 
   ```lm2
-  image\stb\strkey(input_n)
+  image.stb\strkey(input_n)
   ```
 
   <a id="worked-capi_106a58ff7d7712fd"></a>
@@ -2306,7 +2306,7 @@ SelectIcon:
   Сохраним адрес, возвращённый `strkey`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@char image\stb\strkey(n)
+  address :@char image.stb\strkey(n)
   hasAddress :int (address != 0)
   ```
 

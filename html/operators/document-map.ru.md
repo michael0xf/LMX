@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `document\map`.
+Группа: `document.map`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -22,14 +22,14 @@ Tiled-карта содержит слои, объекты и наборы та�
 | `mem_ctx`, `path`, `memory`, `size_in_bytes`, `map`, `tileset` | Файл или JSON в памяти с длиной в байтах; map/tileset выбирают загруженный объект, mem_ctx передаётся аллокаторам. |
 | `tile_data_gid`, `flip_horizontal`, `flip_vertical`, `flip_diagonal` | GID тайла с битами отражения. Выходные flip_* получают отдельные флаги; unset_flags возвращает номер тайла без этих битов. |
 
-- [`document\map\cute_tiled_free_external_tileset`](../../docs/core_catalog/bindings/document.lm2#L66129)
+- [`document.map\cute_tiled_free_external_tileset`](../../docs/core_catalog/bindings/document.lm2#L66129)
 
   Освободите всю динамическую memory, связанную с этим внешним набором плиток.
 
   **Форма вызова [`cute_tiled_free_external_tileset`](../../docs/core_catalog/bindings/document.lm2#L66129):**
 
   ```lm2
-  document\map\cute_tiled\cute_tiled_free_external_tileset(input_tileset)
+  document.map\cute_tiled\cute_tiled_free_external_tileset(input_tileset)
   ```
 
   **Реализация в заголовке:** [cute_tiled.h:3173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-3173) · [LMX adapter: document.lm2:66123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66123)
@@ -42,14 +42,14 @@ Tiled-карта содержит слои, объекты и наборы та�
 
   [По теме: Как tile map строит игровой мир из cells, layers и объектов](../read.html?doc=html/reading/tilemaps.ru.md&lang=ru)
 
-- [`document\map\cute_tiled_free_map`](../../docs/core_catalog/bindings/document.lm2#L66111)
+- [`document.map\cute_tiled_free_map`](../../docs/core_catalog/bindings/document.lm2#L66111)
 
   Освободите всю динамическую memory, связанную с этой картой.
 
   **Форма вызова [`cute_tiled_free_map`](../../docs/core_catalog/bindings/document.lm2#L66111):**
 
   ```lm2
-  document\map\cute_tiled\cute_tiled_free_map(input_map)
+  document.map\cute_tiled\cute_tiled_free_map(input_map)
   ```
 
   <a id="worked-capi_b46b2bb3d9a209b6"></a>
@@ -59,7 +59,7 @@ Tiled-карта содержит слои, объекты и наборы та�
 
   ```lm2
   if: releasePending
-      document\map\cute_tiled\cute_tiled_free_map(map)
+      document.map\cute_tiled\cute_tiled_free_map(map)
       releasePending := 0
   ```
 
@@ -75,14 +75,14 @@ Tiled-карта содержит слои, объекты и наборы та�
 
   [По теме: Как tile map строит игровой мир из cells, layers и объектов](../read.html?doc=html/reading/tilemaps.ru.md&lang=ru)
 
-- [`document\map\cute_tiled_get_flags`](../../docs/core_catalog/bindings/document.lm2#L66100)
+- [`document.map\cute_tiled_get_flags`](../../docs/core_catalog/bindings/document.lm2#L66100)
 
   Помощник для обработки данных тайла в /ref `cute_tiled_layer_t` `data`. flag хранятся в array GID `data` для переворачивания изображения. Получает все три type flag.
 
   **Форма вызова [`cute_tiled_get_flags`](../../docs/core_catalog/bindings/document.lm2#L66100):**
 
   ```lm2
-  document\map\cute_tiled\cute_tiled_get_flags(input_tile_data_gid input_flip_horizontal input_flip_vertical input_flip_diagonal)
+  document.map\cute_tiled\cute_tiled_get_flags(input_tile_data_gid input_flip_horizontal input_flip_vertical input_flip_diagonal)
   ```
 
   **Реализация в заголовке:** [cute_tiled.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-328) · [LMX adapter: document.lm2:66090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66090)
@@ -95,14 +95,14 @@ Tiled-карта содержит слои, объекты и наборы та�
 
   [По теме: Как tile map строит игровой мир из cells, layers и объектов](../read.html?doc=html/reading/tilemaps.ru.md&lang=ru)
 
-- [`document\map\cute_tiled_load_external_tileset`](../../docs/core_catalog/bindings/document.lm2#L66056)
+- [`document.map\cute_tiled_load_external_tileset`](../../docs/core_catalog/bindings/document.lm2#L66056)
 
   Загрузите внешний набор тайлов с диска, помещенный в выделенную heap memory. `mem_ctx` может быть NULL. Он используется для пользовательских распределений.
 
   **Форма вызова [`cute_tiled_load_external_tileset`](../../docs/core_catalog/bindings/document.lm2#L66056):**
 
   ```lm2
-  document\map\cute_tiled\cute_tiled_load_external_tileset(input_path input_mem_ctx)
+  document.map\cute_tiled\cute_tiled_load_external_tileset(input_path input_mem_ctx)
   ```
 
   <details>
@@ -122,14 +122,14 @@ Tiled-карта содержит слои, объекты и наборы та�
 
   [По теме: Как tile map строит игровой мир из cells, layers и объектов](../read.html?doc=html/reading/tilemaps.ru.md&lang=ru)
 
-- [`document\map\cute_tiled_load_external_tileset_from_memory`](../../docs/core_catalog/bindings/document.lm2#L66085)
+- [`document.map\cute_tiled_load_external_tileset_from_memory`](../../docs/core_catalog/bindings/document.lm2#L66085)
 
   Загрузите внешний набор тайлов из memory. `mem_ctx` может быть NULL. Он используется для пользовательских распределений.
 
   **Форма вызова [`cute_tiled_load_external_tileset_from_memory`](../../docs/core_catalog/bindings/document.lm2#L66085):**
 
   ```lm2
-  document\map\cute_tiled\cute_tiled_load_external_tileset_from_memory(input_memory input_size_in_bytes input_mem_ctx)
+  document.map\cute_tiled\cute_tiled_load_external_tileset_from_memory(input_memory input_size_in_bytes input_mem_ctx)
   ```
 
   <details>
@@ -149,14 +149,14 @@ Tiled-карта содержит слои, объекты и наборы та�
 
   [По теме: Как tile map строит игровой мир из cells, layers и объектов](../read.html?doc=html/reading/tilemaps.ru.md&lang=ru)
 
-- [`document\map\cute_tiled_load_map_from_file`](../../docs/core_catalog/bindings/document.lm2#L66043)
+- [`document.map\cute_tiled_load_map_from_file`](../../docs/core_catalog/bindings/document.lm2#L66043)
 
   Загрузите карту с диска, помещенную в выделенную heap memory. `mem_ctx` может быть NULL. Он используется для пользовательских распределений.
 
   **Форма вызова [`cute_tiled_load_map_from_file`](../../docs/core_catalog/bindings/document.lm2#L66043):**
 
   ```lm2
-  document\map\cute_tiled\cute_tiled_load_map_from_file(input_path input_mem_ctx)
+  document.map\cute_tiled\cute_tiled_load_map_from_file(input_path input_mem_ctx)
   ```
 
   **Реализация в заголовке:** [cute_tiled.h:1445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-1445) · [LMX adapter: document.lm2:66034](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66034)
@@ -169,14 +169,14 @@ Tiled-карта содержит слои, объекты и наборы та�
 
   [По теме: Как tile map строит игровой мир из cells, layers и объектов](../read.html?doc=html/reading/tilemaps.ru.md&lang=ru)
 
-- [`document\map\cute_tiled_load_map_from_memory`](../../docs/core_catalog/bindings/document.lm2#L66071)
+- [`document.map\cute_tiled_load_map_from_memory`](../../docs/core_catalog/bindings/document.lm2#L66071)
 
   Загрузите карту из memory. `mem_ctx` может быть NULL. Он используется для пользовательских распределений.
 
   **Форма вызова [`cute_tiled_load_map_from_memory`](../../docs/core_catalog/bindings/document.lm2#L66071):**
 
   ```lm2
-  document\map\cute_tiled\cute_tiled_load_map_from_memory(input_memory input_size_in_bytes input_mem_ctx)
+  document.map\cute_tiled\cute_tiled_load_map_from_memory(input_memory input_size_in_bytes input_mem_ctx)
   ```
 
   **Реализация в заголовке:** [cute_tiled.h:3091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-3091) · [LMX adapter: document.lm2:66061](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66061)
@@ -202,12 +202,12 @@ Tiled-карта содержит слои, объекты и наборы та�
       return: int
       run:
           json :[]char "{\"height\":1,\"width\":2,\"infinite\":false,\"orientation\":\"orthogonal\",\"tileheight\":16,\"tilewidth\":16,\"type\":\"map\",\"layers\":[{\"data\":[1,2],\"height\":1,\"width\":2,\"name\":\"ground\",\"opacity\":1,\"type\":\"tilelayer\",\"visible\":true,\"x\":0,\"y\":0}],\"tilesets\":[]}"
-          map :@document\map\cute_tiled\cute_tiled_map_t document\map\cute_tiled\cute_tiled_load_map_from_memory(@json[0] Standard\strlen(@json[0]) 0)
+          map :@document.map\cute_tiled\cute_tiled_map_t document.map\cute_tiled\cute_tiled_load_map_from_memory(@json[0] Standard\strlen(@json[0]) 0)
           Standard\assert(map != 0 && map\width = 2 && map\height = 1)
           Standard\assert(map\tilewidth = 16 && map\tileheight = 16)
           Standard\assert(map\layers != 0 && map\layers\data_count = 2)
           Standard\assert(map\layers\data[0] = 1 && map\layers\data[1] = 2)
-          document\map\cute_tiled\cute_tiled_free_map(map)
+          document.map\cute_tiled\cute_tiled_free_map(map)
           Standard\puts("Tiled: 2x1 cells, tile IDs 1 and 2")
           return: 0
   ```
@@ -216,14 +216,14 @@ Tiled-карта содержит слои, объекты и наборы та�
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tiled_map.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tiled_map.lm3&lang=ru&ref=main#line-1)
 
-- [`document\map\cute_tiled_reverse_layers`](../../docs/core_catalog/bindings/document.lm2#L66118)
+- [`document.map\cute_tiled_reverse_layers`](../../docs/core_catalog/bindings/document.lm2#L66118)
 
   Меняет порядок слоев на обратный, поэтому они отображаются в порядке, обратном тому, который отображается в редакторе плиток.
 
   **Форма вызова [`cute_tiled_reverse_layers`](../../docs/core_catalog/bindings/document.lm2#L66118):**
 
   ```lm2
-  document\map\cute_tiled\cute_tiled_reverse_layers(input_map)
+  document.map\cute_tiled\cute_tiled_reverse_layers(input_map)
   ```
 
   **Реализация в заголовке:** [cute_tiled.h:3067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-3067) · [LMX adapter: document.lm2:66105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66105)
@@ -236,14 +236,14 @@ Tiled-карта содержит слои, объекты и наборы та�
 
   [По теме: Как tile map строит игровой мир из cells, layers и объектов](../read.html?doc=html/reading/tilemaps.ru.md&lang=ru)
 
-- [`document\map\cute_tiled_unset_flags`](../../docs/core_catalog/bindings/document.lm2#L66029)
+- [`document.map\cute_tiled_unset_flags`](../../docs/core_catalog/bindings/document.lm2#L66029)
 
   Помощник для обработки данных фрагмента в /ref `cute_tiled_layer_t` `data`. Снимает все flag переворачивания изображения в старшем bit /p `tile_data_gid`.
 
   **Пример LMX:**
 
   ```lm2
-  document\map\cute_tiled\cute_tiled_unset_flags(1073741831)
+  document.map\cute_tiled\cute_tiled_unset_flags(1073741831)
   ```
 
   Ожидаемый результат — `7`.
@@ -251,7 +251,7 @@ Tiled-карта содержит слои, объекты и наборы та�
   **Форма вызова [`cute_tiled_unset_flags`](../../docs/core_catalog/bindings/document.lm2#L66029):**
 
   ```lm2
-  document\map\cute_tiled\cute_tiled_unset_flags(input_tile_data_gid)
+  document.map\cute_tiled\cute_tiled_unset_flags(input_tile_data_gid)
   ```
 
   **Реализация в заголовке:** [cute_tiled.h:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-318) · [LMX adapter: document.lm2:66022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66022)
@@ -274,7 +274,7 @@ TileNumber:
     return: int
     run:
         encodedTile :int 0x40000007
-        return: document\map\cute_tiled\cute_tiled_unset_flags(encodedTile)
+        return: document.map\cute_tiled\cute_tiled_unset_flags(encodedTile)
 ```
 
 После удаления флагов получаем 7. Признак отражения можно прочитать из исходного кода перед отрисовкой.

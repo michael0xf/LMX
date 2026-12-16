@@ -14,11 +14,11 @@
 
 ## Связанные группы
 
-- [Документные базы данных](db-document.ru.md) — `db\document`.
-- [Базы данных во flash-памяти](db-flash.ru.md) — `db\flash`.
-- [Работа с Redis](db-redis.ru.md) — `db\redis`.
-- [Базы данных SQL](db-sql.ru.md) — `db\sql`.
-- [Векторный поиск в SQL](db-sql-vector.ru.md) — `db\sql\vector`.
+- [Документные базы данных](db-document.ru.md) — `db.document`.
+- [Базы данных во flash-памяти](db-flash.ru.md) — `db.flash`.
+- [Работа с Redis](db-redis.ru.md) — `db.redis`.
+- [Базы данных SQL](db-sql.ru.md) — `db.sql`.
+- [Векторный поиск в SQL](db-sql-vector.ru.md) — `db.sql\vector`.
 
 ## Содержание
 
@@ -39,14 +39,14 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 | `pathname`, `type`, `flags` | Имя и тип хранилища, режим открытия и права доступа. Для memcache timeout/ttl задают срок хранения или время жизни соединений по конкретному вызову. |
 | `host`, `port`, `errcode`, `errbuf`, `errbufsize` | Адрес сервера и пределы пула соединений; stats принимает статистику. Диагностика возвращается кодом и текстовым буфером заданной ёмкости. |
 
-- [`db\dbm_fetch`](../../docs/core_catalog/bindings/db.lm2#L275)
+- [`db.dbm_fetch`](../../docs/core_catalog/bindings/db.lm2#L275)
 
   Получить значение record dbm по ключу
 
   **Форма вызова [`apr_dbm_fetch`](../../docs/core_catalog/bindings/db.lm2#L275):**
 
   ```lm2
-  db\apr_util\dbm_fetch(input_dbm input_key input_pvalue)
+  db.apr_util\dbm_fetch(input_dbm input_key input_pvalue)
   ```
 
   **Реализация C:** [apr_dbm.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=ru#line-220)
@@ -59,14 +59,14 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\dbm_firstkey`](../../docs/core_catalog/bindings/db.lm2#L288)
+- [`db.dbm_firstkey`](../../docs/core_catalog/bindings/db.lm2#L288)
 
   Получить первый ключ record из базы данных
 
   **Форма вызова [`apr_dbm_firstkey`](../../docs/core_catalog/bindings/db.lm2#L288):**
 
   ```lm2
-  db\apr_util\dbm_firstkey(input_dbm input_pkey)
+  db.apr_util\dbm_firstkey(input_dbm input_pkey)
   ```
 
   **Реализация C:** [apr_dbm.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=ru#line-242)
@@ -79,14 +79,14 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\dbm_get_usednames`](../../docs/core_catalog/bindings/db.lm2#L631)
+- [`db.dbm_get_usednames`](../../docs/core_catalog/bindings/db.lm2#L631)
 
   Если указанный файл/путь был передан в apr_dbm_open(), верните фактические имена файлов/путей, которые будут (созданы и) использованы. Можно использовать максимум два файла; used2 может быть NULL, если используется только один файл. Файл(ы) dbm не обязательно должны существовать. Эта function управляет только путями.
 
   **Форма вызова [`apr_dbm_get_usednames`](../../docs/core_catalog/bindings/db.lm2#L631):**
 
   ```lm2
-  db\apr_util\dbm_get_usednames(input_pool input_pathname input_used1 input_used2)
+  db.apr_util\dbm_get_usednames(input_pool input_pathname input_used1 input_used2)
   ```
 
   **Реализация C:** [apr_dbm.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=ru#line-288)
@@ -99,7 +99,7 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\dbm_get_usednames_ex`](../../docs/core_catalog/bindings/db.lm2#L613)
+- [`db.dbm_get_usednames_ex`](../../docs/core_catalog/bindings/db.lm2#L613)
 
   Если указанный файл/путь был передан в apr_dbm_open(), верните фактические имена файлов/путей, которые будут (созданы и) использованы. Можно использовать максимум два файла; used2 может быть NULL, если используется только один файл. Файл(ы) dbm не обязательно должны существовать. Эта function управляет только путями.
 
@@ -108,7 +108,7 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
   **Форма вызова [`apr_dbm_get_usednames_ex`](../../docs/core_catalog/bindings/db.lm2#L613):**
 
   ```lm2
-  db\apr_util\dbm_get_usednames_ex(input_pool input_type input_pathname input_used1 input_used2)
+  db.apr_util\dbm_get_usednames_ex(input_pool input_type input_pathname input_used1 input_used2)
   ```
 
   **Реализация C:** [apr_dbm.c:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=ru#line-272)
@@ -121,7 +121,7 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\dbm_geterror`](../../docs/core_catalog/bindings/db.lm2#L313)
+- [`db.dbm_geterror`](../../docs/core_catalog/bindings/db.lm2#L313)
 
   Сообщайте дополнительную информацию в случае сбоя function apr_dbm.
 
@@ -130,7 +130,7 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
   **Форма вызова [`apr_dbm_geterror`](../../docs/core_catalog/bindings/db.lm2#L313):**
 
   ```lm2
-  db\apr_util\dbm_geterror(input_dbm input_errcode input_errbuf input_errbufsize)
+  db.apr_util\dbm_geterror(input_dbm input_errcode input_errbuf input_errbufsize)
   ```
 
   **Реализация C:** [apr_dbm.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=ru#line-257)
@@ -143,14 +143,14 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\dbm_nextkey`](../../docs/core_catalog/bindings/db.lm2#L295)
+- [`db.dbm_nextkey`](../../docs/core_catalog/bindings/db.lm2#L295)
 
   Получить следующий ключ record из базы данных
 
   **Форма вызова [`apr_dbm_nextkey`](../../docs/core_catalog/bindings/db.lm2#L295):**
 
   ```lm2
-  db\apr_util\dbm_nextkey(input_dbm input_pkey)
+  db.apr_util\dbm_nextkey(input_dbm input_pkey)
   ```
 
   **Реализация C:** [apr_dbm.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=ru#line-247)
@@ -163,14 +163,14 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\memcache_add_multget_key`](../../docs/core_catalog/bindings/db.lm2#L645)
+- [`db.memcache_add_multget_key`](../../docs/core_catalog/bindings/db.lm2#L645)
 
   Добавьте ключ в хэш для запроса multiget, если хэш (*значение) равен NULL, он будет создан.
 
   **Форма вызова [`apr_memcache_add_multget_key`](../../docs/core_catalog/bindings/db.lm2#L645):**
 
   ```lm2
-  db\apr_util\memcache_add_multget_key(input_data_pool input_key input_values)
+  db.apr_util\memcache_add_multget_key(input_data_pool input_key input_values)
   ```
 
   **Реализация C:** [apr_memcache.c:1147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=ru#line-1147)
@@ -183,7 +183,7 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`db\memcache_find_server`](../../docs/core_catalog/bindings/db.lm2#L406)
+- [`db.memcache_find_server`](../../docs/core_catalog/bindings/db.lm2#L406)
 
   Находит object сервера на основе пары имя хоста/порт.
 
@@ -192,7 +192,7 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
   **Форма вызова [`apr_memcache_find_server`](../../docs/core_catalog/bindings/db.lm2#L406):**
 
   ```lm2
-  db\apr_util\memcache_find_server(input_mc input_host input_port)
+  db.apr_util\memcache_find_server(input_mc input_host input_port)
   ```
 
   **Реализация C:** [apr_memcache.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=ru#line-210)
@@ -205,7 +205,7 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`db\memcache_find_server_hash`](../../docs/core_catalog/bindings/db.lm2#L357)
+- [`db.memcache_find_server_hash`](../../docs/core_catalog/bindings/db.lm2#L357)
 
   Выбирает сервер на основе хеша
 
@@ -214,7 +214,7 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
   **Форма вызова [`apr_memcache_find_server_hash`](../../docs/core_catalog/bindings/db.lm2#L357):**
 
   ```lm2
-  db\apr_util\memcache_find_server_hash(input_mc input_hash)
+  db.apr_util\memcache_find_server_hash(input_mc input_hash)
   ```
 
   <a id="worked-capi_2b6d3fc64f9f5bce"></a>
@@ -223,7 +223,7 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
   Сохраним адрес, возвращённый `memcache_find_server_hash`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@db\apr_util\apr_memcache_server_t db\apr_util\memcache_find_server_hash(mc hash)
+  address :@db.apr_util\apr_memcache_server_t db.apr_util\memcache_find_server_hash(mc hash)
   hasAddress :int (address != 0)
   ```
 
@@ -246,14 +246,14 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`db\memcache_find_server_hash_default`](../../docs/core_catalog/bindings/db.lm2#L210)
+- [`db.memcache_find_server_hash_default`](../../docs/core_catalog/bindings/db.lm2#L210)
 
   выбор сервера, совместимого со стандартным клиентом Perl.
 
   **Форма вызова [`apr_memcache_find_server_hash_default`](../../docs/core_catalog/bindings/db.lm2#L210):**
 
   ```lm2
-  db\apr_util\memcache_find_server_hash_default(input_baton input_mc input_hash)
+  db.apr_util\memcache_find_server_hash_default(input_baton input_mc input_hash)
   ```
 
   **Реализация C:** [apr_memcache.c:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=ru#line-160)
@@ -266,14 +266,14 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`db\memcache_getp`](../../docs/core_catalog/bindings/db.lm2#L536)
+- [`db.memcache_getp`](../../docs/core_catalog/bindings/db.lm2#L536)
 
   Получает значение с сервера, распределяя значение из p
 
   **Форма вызова [`apr_memcache_getp`](../../docs/core_catalog/bindings/db.lm2#L536):**
 
   ```lm2
-  db\apr_util\memcache_getp(input_mc input_p input_key input_baton input_len input_flags)
+  db.apr_util\memcache_getp(input_mc input_p input_key input_baton input_len input_flags)
   ```
 
   **Реализация C:** [apr_memcache.c:757](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=ru#line-757)
@@ -286,14 +286,14 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`db\memcache_multgetp`](../../docs/core_catalog/bindings/db.lm2#L553)
+- [`db.memcache_multgetp`](../../docs/core_catalog/bindings/db.lm2#L553)
 
   Получает несколько значений с сервера, распределяя значения из p
 
   **Форма вызова [`apr_memcache_multgetp`](../../docs/core_catalog/bindings/db.lm2#L553):**
 
   ```lm2
-  db\apr_util\memcache_multgetp(input_mc input_temp_pool input_data_pool input_values)
+  db.apr_util\memcache_multgetp(input_mc input_temp_pool input_data_pool input_values)
   ```
 
   **Реализация C:** [apr_memcache.c:1206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=ru#line-1206)
@@ -306,14 +306,14 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`db\sdbm_fetch`](../../docs/core_catalog/bindings/db.lm2#L728)
+- [`db.sdbm_fetch`](../../docs/core_catalog/bindings/db.lm2#L728)
 
   Получить значение record sdbm по ключу
 
   **Форма вызова [`apr_sdbm_fetch`](../../docs/core_catalog/bindings/db.lm2#L728):**
 
   ```lm2
-  db\apr_util\sdbm_fetch(input_db input_value input_key)
+  db.apr_util\sdbm_fetch(input_db input_value input_key)
   ```
 
   **Реализация C:** [sdbm.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fsdbm%2Fsdbm.c&lang=ru#line-186)
@@ -326,14 +326,14 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\sdbm_firstkey`](../../docs/core_catalog/bindings/db.lm2#L706)
+- [`db.sdbm_firstkey`](../../docs/core_catalog/bindings/db.lm2#L706)
 
   Получить первый ключ record из базы данных. Возвращенные ключи не упорядочены. Чтобы просмотреть список ключей для sdbm, открытого с помощью APR_SHARELOCK, вызывающая сторона должна использовать apr_sdbm_lock до получения первой record и удерживать lock до последнего вызова apr_sdbm_nextkey.
 
   **Форма вызова [`apr_sdbm_firstkey`](../../docs/core_catalog/bindings/db.lm2#L706):**
 
   ```lm2
-  db\apr_util\sdbm_firstkey(input_db input_key)
+  db.apr_util\sdbm_firstkey(input_db input_key)
   ```
 
   **Реализация C:** [sdbm.c:405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fsdbm%2Fsdbm.c&lang=ru#line-405)
@@ -346,14 +346,14 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\sdbm_nextkey`](../../docs/core_catalog/bindings/db.lm2#L713)
+- [`db.sdbm_nextkey`](../../docs/core_catalog/bindings/db.lm2#L713)
 
   Получить следующий ключ record из sdbm
 
   **Форма вызова [`apr_sdbm_nextkey`](../../docs/core_catalog/bindings/db.lm2#L713):**
 
   ```lm2
-  db\apr_util\sdbm_nextkey(input_db input_key)
+  db.apr_util\sdbm_nextkey(input_db input_key)
   ```
 
   **Реализация C:** [sdbm.c:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fsdbm%2Fsdbm.c&lang=ru#line-427)
@@ -378,14 +378,14 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 | `baton` | Пул задаёт время жизни выделенных объектов, baton/cntxt передаёт пользовательское состояние обработчикам. |
 | `timeout`, `flags` | Имя и тип хранилища, режим открытия и права доступа. Для memcache timeout/ttl задают срок хранения или время жизни соединений по конкретному вызову. |
 
-- [`db\dbm_delete`](../../docs/core_catalog/bindings/db.lm2#L234)
+- [`db.dbm_delete`](../../docs/core_catalog/bindings/db.lm2#L234)
 
   Удаление значения record dbm по ключу Удаление несуществующей record не является ошибкой.
 
   **Форма вызова [`apr_dbm_delete`](../../docs/core_catalog/bindings/db.lm2#L234):**
 
   ```lm2
-  db\apr_util\dbm_delete(input_dbm input_key)
+  db.apr_util\dbm_delete(input_dbm input_key)
   ```
 
   <a id="worked-capi_24b7bb54c796a78b"></a>
@@ -394,7 +394,7 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
   Вызовем `dbm_delete` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  observed :db\apr_util\apr_status_t db\apr_util\dbm_delete(dbm key)
+  observed :db.apr_util\apr_status_t db.apr_util\dbm_delete(dbm key)
   matched :int (observed = expectedStatus)
   ```
 
@@ -410,14 +410,14 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\memcache_delete`](../../docs/core_catalog/bindings/db.lm2#L421)
+- [`db.memcache_delete`](../../docs/core_catalog/bindings/db.lm2#L421)
 
   Удаляет ключ с сервера
 
   **Форма вызова [`apr_memcache_delete`](../../docs/core_catalog/bindings/db.lm2#L421):**
 
   ```lm2
-  db\apr_util\memcache_delete(input_mc input_key input_timeout)
+  db.apr_util\memcache_delete(input_mc input_key input_timeout)
   ```
 
   **Реализация C:** [apr_memcache.c:889](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=ru#line-889)
@@ -430,14 +430,14 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`db\memcache_set`](../../docs/core_catalog/bindings/db.lm2#L483)
+- [`db.memcache_set`](../../docs/core_catalog/bindings/db.lm2#L483)
 
   Устанавливает значение по ключу на сервере
 
   **Форма вызова [`apr_memcache_set`](../../docs/core_catalog/bindings/db.lm2#L483):**
 
   ```lm2
-  db\apr_util\memcache_set(input_mc input_key input_baton input_data_size input_timeout input_flags)
+  db.apr_util\memcache_set(input_mc input_key input_baton input_data_size input_timeout input_flags)
   ```
 
   **Реализация C:** [apr_memcache.c:691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=ru#line-691)
@@ -450,14 +450,14 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`db\sdbm_delete`](../../docs/core_catalog/bindings/db.lm2#L675)
+- [`db.sdbm_delete`](../../docs/core_catalog/bindings/db.lm2#L675)
 
   Удаление значения record sdbm по ключу Удаление несуществующей record не является ошибкой.
 
   **Форма вызова [`apr_sdbm_delete`](../../docs/core_catalog/bindings/db.lm2#L675):**
 
   ```lm2
-  db\apr_util\sdbm_delete(input_db input_key)
+  db.apr_util\sdbm_delete(input_db input_key)
   ```
 
   **Реализация C:** [sdbm.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fsdbm%2Fsdbm.c&lang=ru#line-218)
@@ -483,14 +483,14 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 | `name`, `mode`, `flags`, `type`, `perm`, `timeout`, `perms`, `ttl` | Имя и тип хранилища, режим открытия и права доступа. Для memcache timeout/ttl задают срок хранения или время жизни соединений по конкретному вызову. |
 | `n`, `host`, `port`, `min`, `smax`, `max`, `max_servers`, `stats` | Адрес сервера и пределы пула соединений; stats принимает статистику. Диагностика возвращается кодом и текстовым буфером заданной ёмкости. |
 
-- [`db\dbm_close`](../../docs/core_catalog/bindings/db.lm2#L809)
+- [`db.dbm_close`](../../docs/core_catalog/bindings/db.lm2#L809)
 
   Закройте файл dbm, ранее открытый apr_dbm_open.
 
   **Форма вызова [`apr_dbm_close`](../../docs/core_catalog/bindings/db.lm2#L809):**
 
   ```lm2
-  db\apr_util\dbm_close(input_dbm)
+  db.apr_util\dbm_close(input_dbm)
   ```
 
   **Реализация C:** [apr_dbm.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=ru#line-215)
@@ -503,14 +503,14 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\dbm_exists`](../../docs/core_catalog/bindings/db.lm2#L246)
+- [`db.dbm_exists`](../../docs/core_catalog/bindings/db.lm2#L246)
 
   Поиск ключа в базе данных
 
   **Форма вызова [`apr_dbm_exists`](../../docs/core_catalog/bindings/db.lm2#L246):**
 
   ```lm2
-  db\apr_util\dbm_exists(input_dbm input_key)
+  db.apr_util\dbm_exists(input_dbm input_key)
   ```
 
   **Реализация C:** [apr_dbm.c:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=ru#line-237)
@@ -523,14 +523,14 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\dbm_freedatum`](../../docs/core_catalog/bindings/db.lm2#L222)
+- [`db.dbm_freedatum`](../../docs/core_catalog/bindings/db.lm2#L222)
 
   Заранее выбросьте всю memory, связанную с apr_datum_t.
 
   **Форма вызова [`apr_dbm_freedatum`](../../docs/core_catalog/bindings/db.lm2#L222):**
 
   ```lm2
-  db\apr_util\dbm_freedatum(input_dbm input_data)
+  db.apr_util\dbm_freedatum(input_dbm input_data)
   ```
 
   **Реализация C:** [apr_dbm.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=ru#line-252)
@@ -543,14 +543,14 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\dbm_open`](../../docs/core_catalog/bindings/db.lm2#L750)
+- [`db.dbm_open`](../../docs/core_catalog/bindings/db.lm2#L750)
 
   Откройте файл dbm по имени файла. Имя dbm может не быть настоящим именем файла, так как многие пакеты dbm добавляют суффиксы для отдельных файлов данных и индексных файлов.
 
   **Форма вызова [`apr_dbm_open`](../../docs/core_catalog/bindings/db.lm2#L750):**
 
   ```lm2
-  db\apr_util\dbm_open(input_dbm input_name input_mode input_perm input_cntxt)
+  db.apr_util\dbm_open(input_dbm input_name input_mode input_perm input_cntxt)
   ```
 
   **Реализация C:** [apr_dbm.c:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=ru#line-208)
@@ -563,14 +563,14 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\dbm_open_ex`](../../docs/core_catalog/bindings/db.lm2#L776)
+- [`db.dbm_open_ex`](../../docs/core_catalog/bindings/db.lm2#L776)
 
   Откройте файл dbm по имени файла и type DBM. Имя dbm может не быть настоящим именем файла, так как многие пакеты dbm добавляют суффиксы для отдельных файлов данных и индексных файлов. В apr-util 0.9 и 1.x type arg был нечувствителен к регистру. Это было крайне неэффективно, и начиная с 2.x имя базы данных должно быть указано в правильном регистре (нижний регистр для всех связанных поставщиков).
 
   **Форма вызова [`apr_dbm_open_ex`](../../docs/core_catalog/bindings/db.lm2#L776):**
 
   ```lm2
-  db\apr_util\dbm_open_ex(input_dbm input_type input_name input_mode input_perm input_cntxt)
+  db.apr_util\dbm_open_ex(input_dbm input_type input_name input_mode input_perm input_cntxt)
   ```
 
   **Реализация C:** [apr_dbm.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=ru#line-193)
@@ -583,14 +583,14 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\dbm_store`](../../docs/core_catalog/bindings/db.lm2#L260)
+- [`db.dbm_store`](../../docs/core_catalog/bindings/db.lm2#L260)
 
   Сохранение значения record dbm по ключу
 
   **Форма вызова [`apr_dbm_store`](../../docs/core_catalog/bindings/db.lm2#L260):**
 
   ```lm2
-  db\apr_util\dbm_store(input_dbm input_key input_value)
+  db.apr_util\dbm_store(input_dbm input_key input_value)
   ```
 
   **Реализация C:** [apr_dbm.c:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=ru#line-226)
@@ -603,7 +603,7 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\memcache_add`](../../docs/core_catalog/bindings/db.lm2#L460)
+- [`db.memcache_add`](../../docs/core_catalog/bindings/db.lm2#L460)
 
   Добавляет значение по ключу на сервере
 
@@ -612,7 +612,7 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
   **Форма вызова [`apr_memcache_add`](../../docs/core_catalog/bindings/db.lm2#L460):**
 
   ```lm2
-  db\apr_util\memcache_add(input_mc input_key input_baton input_data_size input_timeout input_flags)
+  db.apr_util\memcache_add(input_mc input_key input_baton input_data_size input_timeout input_flags)
   ```
 
   **Реализация C:** [apr_memcache.c:706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=ru#line-706)
@@ -625,14 +625,14 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`db\memcache_add_server`](../../docs/core_catalog/bindings/db.lm2#L515)
+- [`db.memcache_add_server`](../../docs/core_catalog/bindings/db.lm2#L515)
 
   Добавляет сервер к клиентскому object. Добавление серверов не является thread-safe и должно выполняться один раз при запуске.
 
   **Форма вызова [`apr_memcache_add_server`](../../docs/core_catalog/bindings/db.lm2#L515):**
 
   ```lm2
-  db\apr_util\memcache_add_server(input_mc input_server)
+  db.apr_util\memcache_add_server(input_mc input_server)
   ```
 
   <details>
@@ -652,14 +652,14 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`db\memcache_create`](../../docs/core_catalog/bindings/db.lm2#L570)
+- [`db.memcache_create`](../../docs/core_catalog/bindings/db.lm2#L570)
 
   Создает новый клиентский object memcached.
 
   **Форма вызова [`apr_memcache_create`](../../docs/core_catalog/bindings/db.lm2#L570):**
 
   ```lm2
-  db\apr_util\memcache_create(input_p input_max_servers input_flags input_mc)
+  db.apr_util\memcache_create(input_p input_max_servers input_flags input_mc)
   ```
 
   **Реализация C:** [apr_memcache.c:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=ru#line-448)
@@ -672,14 +672,14 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`db\memcache_decr`](../../docs/core_catalog/bindings/db.lm2#L374)
+- [`db.memcache_decr`](../../docs/core_catalog/bindings/db.lm2#L374)
 
   Уменьшает значение
 
   **Форма вызова [`apr_memcache_decr`](../../docs/core_catalog/bindings/db.lm2#L374):**
 
   ```lm2
-  db\apr_util\memcache_decr(input_mc input_key input_n input_new_value)
+  db.apr_util\memcache_decr(input_mc input_key input_n input_new_value)
   ```
 
   **Реализация C:** [apr_memcache.c:1043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=ru#line-1043)
@@ -692,14 +692,14 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`db\memcache_disable_server`](../../docs/core_catalog/bindings/db.lm2#L496)
+- [`db.memcache_disable_server`](../../docs/core_catalog/bindings/db.lm2#L496)
 
   Отключить сервер
 
   **Форма вызова [`apr_memcache_disable_server`](../../docs/core_catalog/bindings/db.lm2#L496):**
 
   ```lm2
-  db\apr_util\memcache_disable_server(input_mc input_ms)
+  db.apr_util\memcache_disable_server(input_mc input_ms)
   ```
 
   **Реализация C:** [apr_memcache.c:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=ru#line-283)
@@ -712,14 +712,14 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`db\memcache_enable_server`](../../docs/core_catalog/bindings/db.lm2#L503)
+- [`db.memcache_enable_server`](../../docs/core_catalog/bindings/db.lm2#L503)
 
   Позволяет снова использовать сервер
 
   **Форма вызова [`apr_memcache_enable_server`](../../docs/core_catalog/bindings/db.lm2#L503):**
 
   ```lm2
-  db\apr_util\memcache_enable_server(input_mc input_ms)
+  db.apr_util\memcache_enable_server(input_mc input_ms)
   ```
 
   **Реализация C:** [apr_memcache.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=ru#line-271)
@@ -732,7 +732,7 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`db\memcache_hash`](../../docs/core_catalog/bindings/db.lm2#L438)
+- [`db.memcache_hash`](../../docs/core_catalog/bindings/db.lm2#L438)
 
   Создает хэш crc32, используемый для разделения ключей между серверами. Хэш crc32 несовместим со старыми клиентами memcached.
 
@@ -741,7 +741,7 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
   **Форма вызова [`apr_memcache_hash`](../../docs/core_catalog/bindings/db.lm2#L438):**
 
   ```lm2
-  db\apr_util\memcache_hash(input_mc input_data input_data_len)
+  db.apr_util\memcache_hash(input_mc input_data input_data_len)
   ```
 
   <a id="worked-capi_8c3eacb21d55add6"></a>
@@ -751,12 +751,12 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   ```lm2
   ReadMemcacheHash:
-      mc :@db\apr_util\apr_memcache_t
+      mc :@db.apr_util\apr_memcache_t
       const: data :@char
-      const: data_len :db\apr_util\apr_size_t
-      return: db\apr_util\apr_uint32_t
+      const: data_len :db.apr_util\apr_size_t
+      return: db.apr_util\apr_uint32_t
       run:
-          return: db\apr_util\memcache_hash(mc data data_len)
+          return: db.apr_util\memcache_hash(mc data data_len)
   ```
 
   При вызове `run` получим значение типа `apr_uint32_t`. Его можно передать следующему методу с таким же типом входа.
@@ -771,14 +771,14 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`db\memcache_hash_crc32`](../../docs/core_catalog/bindings/db.lm2#L185)
+- [`db.memcache_hash_crc32`](../../docs/core_catalog/bindings/db.lm2#L185)
 
   Чистый хеш CRC32. Используется некоторыми клиентами.
 
   **Форма вызова [`apr_memcache_hash_crc32`](../../docs/core_catalog/bindings/db.lm2#L185):**
 
   ```lm2
-  db\apr_util\memcache_hash_crc32(input_baton input_data input_data_len)
+  db.apr_util\memcache_hash_crc32(input_baton input_data input_data_len)
   ```
 
   **Реализация C:** [apr_memcache.c:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=ru#line-542)
@@ -791,14 +791,14 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`db\memcache_hash_default`](../../docs/core_catalog/bindings/db.lm2#L194)
+- [`db.memcache_hash_default`](../../docs/core_catalog/bindings/db.lm2#L194)
 
   хэш, совместимый со стандартным клиентом Perl.
 
   **Форма вызова [`apr_memcache_hash_default`](../../docs/core_catalog/bindings/db.lm2#L194):**
 
   ```lm2
-  db\apr_util\memcache_hash_default(input_baton input_data input_data_len)
+  db.apr_util\memcache_hash_default(input_baton input_data input_data_len)
   ```
 
   **Реализация C:** [apr_memcache.c:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=ru#line-556)
@@ -811,14 +811,14 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`db\memcache_incr`](../../docs/core_catalog/bindings/db.lm2#L390)
+- [`db.memcache_incr`](../../docs/core_catalog/bindings/db.lm2#L390)
 
   Увеличивает значение
 
   **Форма вызова [`apr_memcache_incr`](../../docs/core_catalog/bindings/db.lm2#L390):**
 
   ```lm2
-  db\apr_util\memcache_incr(input_mc input_key input_n input_nv)
+  db.apr_util\memcache_incr(input_mc input_key input_n input_nv)
   ```
 
   **Реализация C:** [apr_memcache.c:1028](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=ru#line-1028)
@@ -831,7 +831,7 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`db\memcache_replace`](../../docs/core_catalog/bindings/db.lm2#L472)
+- [`db.memcache_replace`](../../docs/core_catalog/bindings/db.lm2#L472)
 
   Заменяет значение по ключу на сервере
 
@@ -840,7 +840,7 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
   **Форма вызова [`apr_memcache_replace`](../../docs/core_catalog/bindings/db.lm2#L472):**
 
   ```lm2
-  db\apr_util\memcache_replace(input_mc input_key input_baton input_data_size input_timeout input_flags)
+  db.apr_util\memcache_replace(input_mc input_key input_baton input_data_size input_timeout input_flags)
   ```
 
   **Реализация C:** [apr_memcache.c:721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=ru#line-721)
@@ -853,14 +853,14 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`db\memcache_server_create`](../../docs/core_catalog/bindings/db.lm2#L592)
+- [`db.memcache_server_create`](../../docs/core_catalog/bindings/db.lm2#L592)
 
   Создает новый object сервера. min, smax и max используются только при APR_HAS_THREADS.
 
   **Форма вызова [`apr_memcache_server_create`](../../docs/core_catalog/bindings/db.lm2#L592):**
 
   ```lm2
-  db\apr_util\memcache_server_create(input_p input_host input_port input_min input_smax input_max input_ttl input_ns)
+  db.apr_util\memcache_server_create(input_p input_host input_port input_min input_smax input_max input_ttl input_ns)
   ```
 
   <details>
@@ -880,14 +880,14 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`db\memcache_stats`](../../docs/core_catalog/bindings/db.lm2#L328)
+- [`db.memcache_stats`](../../docs/core_catalog/bindings/db.lm2#L328)
 
   Запросить сервер для получения статистики
 
   **Форма вызова [`apr_memcache_stats`](../../docs/core_catalog/bindings/db.lm2#L328):**
 
   ```lm2
-  db\apr_util\memcache_stats(input_ms input_p input_stats)
+  db.apr_util\memcache_stats(input_ms input_p input_stats)
   ```
 
   **Реализация C:** [apr_memcache.c:1687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=ru#line-1687)
@@ -900,14 +900,14 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`db\memcache_version`](../../docs/core_catalog/bindings/db.lm2#L343)
+- [`db.memcache_version`](../../docs/core_catalog/bindings/db.lm2#L343)
 
   Запросить версию сервера
 
   **Форма вызова [`apr_memcache_version`](../../docs/core_catalog/bindings/db.lm2#L343):**
 
   ```lm2
-  db\apr_util\memcache_version(input_ms input_p input_baton)
+  db.apr_util\memcache_version(input_ms input_p input_baton)
   ```
 
   **Реализация C:** [apr_memcache.c:1059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=ru#line-1059)
@@ -920,14 +920,14 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`db\sdbm_close`](../../docs/core_catalog/bindings/db.lm2#L820)
+- [`db.sdbm_close`](../../docs/core_catalog/bindings/db.lm2#L820)
 
   Закройте файл sdbm, ранее открытый apr_sdbm_open.
 
   **Форма вызова [`apr_sdbm_close`](../../docs/core_catalog/bindings/db.lm2#L820):**
 
   ```lm2
-  db\apr_util\sdbm_close(input_db)
+  db.apr_util\sdbm_close(input_db)
   ```
 
   **Реализация C:** [sdbm.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fsdbm%2Fsdbm.c&lang=ru#line-181)
@@ -940,14 +940,14 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\sdbm_lock`](../../docs/core_catalog/bindings/db.lm2#L691)
+- [`db.sdbm_lock`](../../docs/core_catalog/bindings/db.lm2#L691)
 
   lock базы данных sdbm для одновременного выполнения нескольких операций. Вызовы apr_sdbm_lock могут быть вложенными. Все function apr_sdbm выполняют неявную lock. Поскольку lock APR_FLOCK_SHARED нельзя перенести переносимо на lock APR_FLOCK_EXCLUSIVE, вызовы apr_sdbm_store и apr_sdbm_delete завершатся неудачно, если lock APR_FLOCK_SHARED удерживается. Вызов apr_sdbm_lock требует, чтобы база данных была открыта со значением режима APR_SHARELOCK.
 
   **Форма вызова [`apr_sdbm_lock`](../../docs/core_catalog/bindings/db.lm2#L691):**
 
   ```lm2
-  db\apr_util\sdbm_lock(input_db input_type)
+  db.apr_util\sdbm_lock(input_db input_type)
   ```
 
   **Реализация C:** [sdbm_lock.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fsdbm%2Fsdbm_lock.c&lang=ru#line-25)
@@ -960,14 +960,14 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\sdbm_open`](../../docs/core_catalog/bindings/db.lm2#L799)
+- [`db.sdbm_open`](../../docs/core_catalog/bindings/db.lm2#L799)
 
   Откройте базу данных sdbm по имени файла. Имя sdbm не является настоящим именем файла, поскольку sdbm добавляет суффиксы для отдельных файлов данных и индексных файлов.
 
   **Форма вызова [`apr_sdbm_open`](../../docs/core_catalog/bindings/db.lm2#L799):**
 
   ```lm2
-  db\apr_util\sdbm_open(input_db input_name input_mode input_perms input_p)
+  db.apr_util\sdbm_open(input_db input_name input_mode input_perms input_p)
   ```
 
   **Реализация C:** [sdbm.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fsdbm%2Fsdbm.c&lang=ru#line-171)
@@ -980,14 +980,14 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\sdbm_rdonly`](../../docs/core_catalog/bindings/db.lm2#L836)
+- [`db.sdbm_rdonly`](../../docs/core_catalog/bindings/db.lm2#L836)
 
   Возвращает true, если база данных sdbm открыта для доступа read-only.
 
   **Форма вызова [`apr_sdbm_rdonly`](../../docs/core_catalog/bindings/db.lm2#L836):**
 
   ```lm2
-  db\apr_util\sdbm_rdonly(input_db)
+  db.apr_util\sdbm_rdonly(input_db)
   ```
 
   **Реализация C:** [sdbm.c:577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fsdbm%2Fsdbm.c&lang=ru#line-577)
@@ -1000,14 +1000,14 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\sdbm_store`](../../docs/core_catalog/bindings/db.lm2#L662)
+- [`db.sdbm_store`](../../docs/core_catalog/bindings/db.lm2#L662)
 
   Сохраните значение record sdbm по ключу
 
   **Форма вызова [`apr_sdbm_store`](../../docs/core_catalog/bindings/db.lm2#L662):**
 
   ```lm2
-  db\apr_util\sdbm_store(input_db input_key input_value input_opt)
+  db.apr_util\sdbm_store(input_db input_key input_value input_opt)
   ```
 
   **Реализация C:** [sdbm.c:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fsdbm%2Fsdbm.c&lang=ru#line-244)
@@ -1020,14 +1020,14 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\sdbm_unlock`](../../docs/core_catalog/bindings/db.lm2#L826)
+- [`db.sdbm_unlock`](../../docs/core_catalog/bindings/db.lm2#L826)
 
   Снимите lock sdbm, ранее полученную apr_sdbm_lock.
 
   **Форма вызова [`apr_sdbm_unlock`](../../docs/core_catalog/bindings/db.lm2#L826):**
 
   ```lm2
-  db\apr_util\sdbm_unlock(input_db)
+  db.apr_util\sdbm_unlock(input_db)
   ```
 
   **Реализация C:** [sdbm_lock.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fsdbm%2Fsdbm_lock.c&lang=ru#line-71)

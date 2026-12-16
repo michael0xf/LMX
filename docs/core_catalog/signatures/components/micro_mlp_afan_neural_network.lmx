@@ -3,31 +3,31 @@
 
 C99Signatures_micro_mlp_afan_neural_network:
     Facades:
-        activation_function :: ml\afan_neural_network\case\mixed_double_ActivationFunction\x_func
-        activation_function_derivative :: ml\afan_neural_network\case\mixed_double_ActivationFunction\x_func
-        backward_propagation :: ml\afan_neural_network\case\mixed_ref_NeuralNetwork_ref_double_double\network_expected_output_learning_rate_to_void
-        compute_error :: ml\afan_neural_network\case\double\output_expected_output
-        compute_loss :: ml\afan_neural_network\case\mixed_ref_double_ref_double_int_LossFunction\output_expected_output_length_loss_function_to_double
-        compute_loss_derivative :: ml\afan_neural_network\case\mixed_double_double_LossFunction\output_expected_output_loss_function
-        create_network :: ml\afan_neural_network\case\mixed_int_const_int_ptr_ActivationFunction_LossFunction\num_layers_neurons_per_layer_activation_lossFunction_to_ref_NeuralNetwork
-        forward_propagation :: ml\afan_neural_network\case\mixed_ref_NeuralNetwork_const_double_ptr\network_input_to_void
-        free_network :: ml\afan_neural_network\case\ref_NeuralNetwork\network_to_void
-        initialize_weights :: ml\afan_neural_network\case\mixed_ref_NeuralNetwork_double_double\network_min_max_to_void
-        load_network :: ml\afan_neural_network\case\const_char_ptr\filename_to_ref_NeuralNetwork
-        save_network :: ml\afan_neural_network\case\mixed_ref_NeuralNetwork_const_char_ptr\network_filename_to_void
+        activation_function :: ml.afan_neural_network\case\mixed_double_ActivationFunction\x_func
+        activation_function_derivative :: ml.afan_neural_network\case\mixed_double_ActivationFunction\x_func
+        backward_propagation :: ml.afan_neural_network\case\mixed_ref_NeuralNetwork_ref_double_double\network_expected_output_learning_rate_to_void
+        compute_error :: ml.afan_neural_network\case\double\output_expected_output
+        compute_loss :: ml.afan_neural_network\case\mixed_ref_double_ref_double_int_LossFunction\output_expected_output_length_loss_function_to_double
+        compute_loss_derivative :: ml.afan_neural_network\case\mixed_double_double_LossFunction\output_expected_output_loss_function
+        create_network :: ml.afan_neural_network\case\mixed_int_const_int_ptr_ActivationFunction_LossFunction\num_layers_neurons_per_layer_activation_lossFunction_to_ref_NeuralNetwork
+        forward_propagation :: ml.afan_neural_network\case\mixed_ref_NeuralNetwork_const_double_ptr\network_input_to_void
+        free_network :: ml.afan_neural_network\case\ref_NeuralNetwork\network_to_void
+        initialize_weights :: ml.afan_neural_network\case\mixed_ref_NeuralNetwork_double_double\network_min_max_to_void
+        load_network :: ml.afan_neural_network\case\const_char_ptr\filename_to_ref_NeuralNetwork
+        save_network :: ml.afan_neural_network\case\mixed_ref_NeuralNetwork_const_char_ptr\network_filename_to_void
     Native:
-        activation_function :: ml\afan_neural_network\case\mixed_double_ActivationFunction\x_func
-        activation_function_derivative :: ml\afan_neural_network\case\mixed_double_ActivationFunction\x_func
-        backward_propagation :: ml\afan_neural_network\case\mixed_ref_NeuralNetwork_ref_double_double\network_expected_output_learning_rate_to_void
-        compute_error :: ml\afan_neural_network\case\double\output_expected_output
-        compute_loss :: ml\afan_neural_network\case\mixed_ref_double_ref_double_int_LossFunction\output_expected_output_length_loss_function_to_double
-        compute_loss_derivative :: ml\afan_neural_network\case\mixed_double_double_LossFunction\output_expected_output_loss_function
-        create_network :: ml\afan_neural_network\case\mixed_int_const_int_ptr_ActivationFunction_LossFunction\num_layers_neurons_per_layer_activation_lossFunction_to_ref_NeuralNetwork
-        forward_propagation :: ml\afan_neural_network\case\mixed_ref_NeuralNetwork_const_double_ptr\network_input_to_void
-        free_network :: ml\afan_neural_network\case\ref_NeuralNetwork\network_to_void
-        initialize_weights :: ml\afan_neural_network\case\mixed_ref_NeuralNetwork_double_double\network_min_max_to_void
-        load_network :: ml\afan_neural_network\case\const_char_ptr\filename_to_ref_NeuralNetwork
-        save_network :: ml\afan_neural_network\case\mixed_ref_NeuralNetwork_const_char_ptr\network_filename_to_void
+        activation_function :: ml.afan_neural_network\case\mixed_double_ActivationFunction\x_func
+        activation_function_derivative :: ml.afan_neural_network\case\mixed_double_ActivationFunction\x_func
+        backward_propagation :: ml.afan_neural_network\case\mixed_ref_NeuralNetwork_ref_double_double\network_expected_output_learning_rate_to_void
+        compute_error :: ml.afan_neural_network\case\double\output_expected_output
+        compute_loss :: ml.afan_neural_network\case\mixed_ref_double_ref_double_int_LossFunction\output_expected_output_length_loss_function_to_double
+        compute_loss_derivative :: ml.afan_neural_network\case\mixed_double_double_LossFunction\output_expected_output_loss_function
+        create_network :: ml.afan_neural_network\case\mixed_int_const_int_ptr_ActivationFunction_LossFunction\num_layers_neurons_per_layer_activation_lossFunction_to_ref_NeuralNetwork
+        forward_propagation :: ml.afan_neural_network\case\mixed_ref_NeuralNetwork_const_double_ptr\network_input_to_void
+        free_network :: ml.afan_neural_network\case\ref_NeuralNetwork\network_to_void
+        initialize_weights :: ml.afan_neural_network\case\mixed_ref_NeuralNetwork_double_double\network_min_max_to_void
+        load_network :: ml.afan_neural_network\case\const_char_ptr\filename_to_ref_NeuralNetwork
+        save_network :: ml.afan_neural_network\case\mixed_ref_NeuralNetwork_const_char_ptr\network_filename_to_void
 
 C99SignatureIndex_micro_mlp_afan_neural_network:
     format :[]char "lmx.named-c-contracts.v1"

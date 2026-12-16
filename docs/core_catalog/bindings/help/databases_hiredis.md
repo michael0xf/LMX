@@ -9,13 +9,13 @@ Prepare a Redis command consisting of the single word `PING`. Supply one string 
 
 ```lm2
 PingLength:
-    command :@db\redis\hiredis\sds
+    command :@db.redis\hiredis\sds
     const: words :@@char
     const: lengths :@size_t
     return: longlong
     run:
         count :int 1
-        return: db\redis\hiredis\redisFormatSdsCommandArgv(command count words lengths)
+        return: db.redis\hiredis\redisFormatSdsCommandArgv(command count words lengths)
 ```
 
 The length fields and line breaks bring the command to 14 bytes. Release the string with `redisFreeSdsCommand` when finished.
@@ -98,7 +98,7 @@ __inline int c99_vsnprintf ( char * str , size_t size , const char * format , va
 **Call shape [`c99_vsnprintf`](../db.lm2#L17634):**
 
 ```lm2
-db\redis\hiredis\c99_vsnprintf(input_str input_size input_format input_ap)
+db.redis\hiredis\c99_vsnprintf(input_str input_size input_format input_ap)
 ```
 
 **Implementation in header:** [win32.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fwin32.h&lang=en#line-26) · [LMX adapter: db.lm2:17623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17623)
@@ -132,7 +132,7 @@ static int dictAdd ( dict * ht , void * key , void * val )
 **Call shape [`dictAdd`](../db.lm2#L17697):**
 
 ```lm2
-db\redis\hiredis\dictAdd(input_ht input_key input_val)
+db.redis\hiredis\dictAdd(input_ht input_key input_val)
 ```
 
 **C implementation:** [dict.c:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-141)
@@ -165,7 +165,7 @@ static dict * dictCreate ( dictType * type , void * privDataPtr )
 **Call shape [`dictCreate`](../db.lm2#L17659):**
 
 ```lm2
-db\redis\hiredis\dictCreate(input_type input_privDataPtr)
+db.redis\hiredis\dictCreate(input_type input_privDataPtr)
 ```
 
 **C implementation:** [dict.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-74)
@@ -198,7 +198,7 @@ static int dictDelete ( dict * ht , const void * key )
 **Call shape [`dictDelete`](../db.lm2#L17672):**
 
 ```lm2
-db\redis\hiredis\dictDelete(input_ht input_key)
+db.redis\hiredis\dictDelete(input_ht input_key)
 ```
 
 **C implementation:** [dict.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-194)
@@ -231,7 +231,7 @@ static int dictExpand ( dict * ht , unsigned long size )
 **Call shape [`dictExpand`](../db.lm2#L17719):**
 
 ```lm2
-db\redis\hiredis\dictExpand(input_ht input_size)
+db.redis\hiredis\dictExpand(input_ht input_size)
 ```
 
 **C implementation:** [dict.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-92)
@@ -262,7 +262,7 @@ static dictEntry * dictFind ( dict * ht , const void * key )
 **Call shape [`dictFind`](../db.lm2#L17683):**
 
 ```lm2
-db\redis\hiredis\dictFind(input_ht input_key)
+db.redis\hiredis\dictFind(input_ht input_key)
 ```
 
 **C implementation:** [dict.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-255)
@@ -295,7 +295,7 @@ static unsigned int dictGenHashFunction ( const unsigned char * buf , int len )
 **Call shape [`dictGenHashFunction`](../db.lm2#L17363):**
 
 ```lm2
-db\redis\hiredis\dictGenHashFunction(input_buf input_len)
+db.redis\hiredis\dictGenHashFunction(input_buf input_len)
 ```
 
 <a id="worked-capi_b61fc4bffd70b419"></a>
@@ -304,7 +304,7 @@ db\redis\hiredis\dictGenHashFunction(input_buf input_len)
 Compare the result of `dictGenHashFunction` with a reference value `expected` of the same type.
 
 ```lm2
-observed :uint db\redis\hiredis\dictGenHashFunction(buf len)
+observed :uint db.redis\hiredis\dictGenHashFunction(buf len)
 matches :int (observed = expected)
 ```
 
@@ -344,7 +344,7 @@ static void dictInitIterator ( dictIterator * iter , dict * ht )
 **Call shape [`dictInitIterator`](../db.lm2#L17645):**
 
 ```lm2
-db\redis\hiredis\dictInitIterator(input_iter input_ht)
+db.redis\hiredis\dictInitIterator(input_iter input_ht)
 ```
 
 **C implementation:** [dict.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-270)
@@ -374,7 +374,7 @@ static dictEntry * dictNext ( dictIterator * iter )
 **Call shape [`dictNext`](../db.lm2#L19285):**
 
 ```lm2
-db\redis\hiredis\dictNext(input_iter)
+db.redis\hiredis\dictNext(input_iter)
 ```
 
 **C implementation:** [dict.c:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-277)
@@ -404,7 +404,7 @@ static void dictRelease ( dict * ht )
 **Call shape [`dictRelease`](../db.lm2#L19275):**
 
 ```lm2
-db\redis\hiredis\dictRelease(input_ht)
+db.redis\hiredis\dictRelease(input_ht)
 ```
 
 **C implementation:** [dict.c:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-250)
@@ -438,7 +438,7 @@ static int dictReplace ( dict * ht , void * key , void * val )
 **Call shape [`dictReplace`](../db.lm2#L17706):**
 
 ```lm2
-db\redis\hiredis\dictReplace(input_ht input_key input_val)
+db.redis\hiredis\dictReplace(input_ht input_key input_val)
 ```
 
 **C implementation:** [dict.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-169)
@@ -472,7 +472,7 @@ ffc_result ffc_from_chars_double ( const char * start , const char * end , doubl
 **Call shape [`ffc_from_chars_double`](../db.lm2#L17161):**
 
 ```lm2
-db\redis\hiredis\ffc_from_chars_double(input_start input_end input_out)
+db.redis\hiredis\ffc_from_chars_double(input_start input_end input_out)
 ```
 
 Source: [ffc.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-239) · [LMX adapter: db.lm2:17151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17151) · [ffc.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-254) · [LMX adapter: db.lm2:17151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17151) · [ffc.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-239) · [LMX adapter: db.lm2:17151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17151)
@@ -503,7 +503,7 @@ ffc_result ffc_from_chars_double_options ( const char * start , const char * end
 **Call shape [`ffc_from_chars_double_options`](../db.lm2#L17176):**
 
 ```lm2
-db\redis\hiredis\ffc_from_chars_double_options(input_start input_end input_out input_options)
+db.redis\hiredis\ffc_from_chars_double_options(input_start input_end input_out input_options)
 ```
 
 **Implementation in header:** [ffc.h:3252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3252) · [LMX adapter: db.lm2:17166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17166)
@@ -535,7 +535,7 @@ ffc_result ffc_from_chars_float ( const char * start , const char * end , float 
 **Call shape [`ffc_from_chars_float`](../db.lm2#L17202):**
 
 ```lm2
-db\redis\hiredis\ffc_from_chars_float(input_start input_end input_out)
+db.redis\hiredis\ffc_from_chars_float(input_start input_end input_out)
 ```
 
 <a id="worked-capi_84adb41ef766db8e"></a>
@@ -548,9 +548,9 @@ ReadFfcFromCharsFloat:
     const: start :@char
     const: end :@char
     givenOut :@float
-    return: db\redis\hiredis\ffc_result
+    return: db.redis\hiredis\ffc_result
     run:
-        return: db\redis\hiredis\ffc_from_chars_float(start end givenOut)
+        return: db.redis\hiredis\ffc_from_chars_float(start end givenOut)
 ```
 
 Calling `run` yields a `ffc_result` value that another method of the same input type can receive.
@@ -583,7 +583,7 @@ ffc_result ffc_from_chars_float_options ( const char * start , const char * end 
 **Call shape [`ffc_from_chars_float_options`](../db.lm2#L17217):**
 
 ```lm2
-db\redis\hiredis\ffc_from_chars_float_options(input_start input_end input_out input_options)
+db.redis\hiredis\ffc_from_chars_float_options(input_start input_end input_out input_options)
 ```
 
 **Implementation in header:** [ffc.h:3278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3278) · [LMX adapter: db.lm2:17207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17207)
@@ -615,7 +615,7 @@ ffc_result ffc_parse_double ( size_t len , const char * input , double * out )
 **Call shape [`ffc_parse_double`](../db.lm2#L18764):**
 
 ```lm2
-db\redis\hiredis\ffc_parse_double(input_len input_input input_out)
+db.redis\hiredis\ffc_parse_double(input_len input_input input_out)
 ```
 
 **Implementation in header:** [ffc.h:3265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3265) · [LMX adapter: db.lm2:18755](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18755)
@@ -649,7 +649,7 @@ double ffc_parse_double_simple ( size_t len , const char * input , ffc_outcome *
 **Call shape [`ffc_parse_double_simple`](../db.lm2#L18780):**
 
 ```lm2
-db\redis\hiredis\ffc_parse_double_simple(input_len input_input input_outcome)
+db.redis\hiredis\ffc_parse_double_simple(input_len input_input input_outcome)
 ```
 
 **Implementation in header:** [ffc.h:3269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3269) · [LMX adapter: db.lm2:18769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18769)
@@ -681,7 +681,7 @@ ffc_result ffc_parse_float ( size_t len , const char * s , float * out )
 **Call shape [`ffc_parse_float`](../db.lm2#L18809):**
 
 ```lm2
-db\redis\hiredis\ffc_parse_float(input_len input_s input_out)
+db.redis\hiredis\ffc_parse_float(input_len input_s input_out)
 ```
 
 **Implementation in header:** [ffc.h:3288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3288) · [LMX adapter: db.lm2:18800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18800)
@@ -715,7 +715,7 @@ float ffc_parse_float_simple ( size_t len , const char * s , ffc_outcome * outco
 **Call shape [`ffc_parse_float_simple`](../db.lm2#L18795):**
 
 ```lm2
-db\redis\hiredis\ffc_parse_float_simple(input_len input_s input_outcome)
+db.redis\hiredis\ffc_parse_float_simple(input_len input_s input_outcome)
 ```
 
 **Implementation in header:** [ffc.h:3292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3292) · [LMX adapter: db.lm2:18784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18784)
@@ -748,7 +748,7 @@ ffc_result ffc_parse_i32 ( size_t len , const char * input , int base , int32_t 
 **Call shape [`ffc_parse_i32`](../db.lm2#L18702):**
 
 ```lm2
-db\redis\hiredis\ffc_parse_i32(input_len input_input input_base input_out)
+db.redis\hiredis\ffc_parse_i32(input_len input_input input_base input_out)
 ```
 
 **Implementation in header:** [ffc.h:3315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3315) · [LMX adapter: db.lm2:18691](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18691)
@@ -781,7 +781,7 @@ int32_t ffc_parse_i32_simple ( size_t len , const char * input , int base , ffc_
 **Call shape [`ffc_parse_i32_simple`](../db.lm2#L18639):**
 
 ```lm2
-db\redis\hiredis\ffc_parse_i32_simple(input_len input_input input_base input_outcome)
+db.redis\hiredis\ffc_parse_i32_simple(input_len input_input input_base input_outcome)
 ```
 
 **Implementation in header:** [ffc.h:3346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3346) · [LMX adapter: db.lm2:18628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18628)
@@ -814,7 +814,7 @@ ffc_result ffc_parse_i64 ( size_t len , const char * input , int base , int64_t 
 **Call shape [`ffc_parse_i64`](../db.lm2#L18718):**
 
 ```lm2
-db\redis\hiredis\ffc_parse_i64(input_len input_input input_base input_out)
+db.redis\hiredis\ffc_parse_i64(input_len input_input input_base input_out)
 ```
 
 **Implementation in header:** [ffc.h:3301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3301) · [LMX adapter: db.lm2:18707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18707)
@@ -849,7 +849,7 @@ int64_t ffc_parse_i64_simple ( size_t len , const char * input , int base , ffc_
 **Call shape [`ffc_parse_i64_simple`](../db.lm2#L18656):**
 
 ```lm2
-db\redis\hiredis\ffc_parse_i64_simple(input_len input_input input_base input_outcome)
+db.redis\hiredis\ffc_parse_i64_simple(input_len input_input input_base input_outcome)
 ```
 
 **Implementation in header:** [ffc.h:3330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3330) · [LMX adapter: db.lm2:18643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18643)
@@ -881,7 +881,7 @@ ffc_result ffc_parse_json_number ( const char * start , const char * end , ffc_j
 **Call shape [`ffc_parse_json_number`](../db.lm2#L17189):**
 
 ```lm2
-db\redis\hiredis\ffc_parse_json_number(input_start input_end input_out)
+db.redis\hiredis\ffc_parse_json_number(input_start input_end input_out)
 ```
 
 <a id="worked-capi_2ad69eaf16e0f6e6"></a>
@@ -893,10 +893,10 @@ Collect the inputs of `ffc_parse_json_number` in one method description.
 ReadFfcParseJsonNumber:
     const: start :@char
     const: end :@char
-    givenOut :@db\redis\hiredis\ffc_json_number
-    return: db\redis\hiredis\ffc_result
+    givenOut :@db.redis\hiredis\ffc_json_number
+    return: db.redis\hiredis\ffc_result
     run:
-        return: db\redis\hiredis\ffc_parse_json_number(start end givenOut)
+        return: db.redis\hiredis\ffc_parse_json_number(start end givenOut)
 ```
 
 Calling `run` yields a `ffc_result` value that another method of the same input type can receive.
@@ -928,7 +928,7 @@ ffc_parse_options ffc_parse_options_default ( void )
 **Call shape [`ffc_parse_options_default`](../db.lm2#L18827):**
 
 ```lm2
-db\redis\hiredis\ffc_parse_options_default()
+db.redis\hiredis\ffc_parse_options_default()
 ```
 
 **Implementation in header:** [ffc.h:1226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-1226) · [LMX adapter: db.lm2:18821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18821)
@@ -961,7 +961,7 @@ ffc_result ffc_parse_u32 ( size_t len , const char * input , int base , uint32_t
 **Call shape [`ffc_parse_u32`](../db.lm2#L18734):**
 
 ```lm2
-db\redis\hiredis\ffc_parse_u32(input_len input_input input_base input_out)
+db.redis\hiredis\ffc_parse_u32(input_len input_input input_base input_out)
 ```
 
 **Implementation in header:** [ffc.h:3322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3322) · [LMX adapter: db.lm2:18723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18723)
@@ -994,7 +994,7 @@ uint32_t ffc_parse_u32_simple ( size_t len , const char * input , int base , ffc
 **Call shape [`ffc_parse_u32_simple`](../db.lm2#L18671):**
 
 ```lm2
-db\redis\hiredis\ffc_parse_u32_simple(input_len input_input input_base input_outcome)
+db.redis\hiredis\ffc_parse_u32_simple(input_len input_input input_base input_outcome)
 ```
 
 **Implementation in header:** [ffc.h:3354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3354) · [LMX adapter: db.lm2:18660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18660)
@@ -1027,7 +1027,7 @@ ffc_result ffc_parse_u64 ( size_t len , const char * input , int base , uint64_t
 **Call shape [`ffc_parse_u64`](../db.lm2#L18750):**
 
 ```lm2
-db\redis\hiredis\ffc_parse_u64(input_len input_input input_base input_out)
+db.redis\hiredis\ffc_parse_u64(input_len input_input input_base input_out)
 ```
 
 **Implementation in header:** [ffc.h:3308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3308) · [LMX adapter: db.lm2:18739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18739)
@@ -1060,7 +1060,7 @@ uint64_t ffc_parse_u64_simple ( size_t len , const char * input , int base , ffc
 **Call shape [`ffc_parse_u64_simple`](../db.lm2#L18686):**
 
 ```lm2
-db\redis\hiredis\ffc_parse_u64_simple(input_len input_input input_base input_outcome)
+db.redis\hiredis\ffc_parse_u64_simple(input_len input_input input_base input_outcome)
 ```
 
 **Implementation in header:** [ffc.h:3338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3338) · [LMX adapter: db.lm2:18675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18675)
@@ -1090,7 +1090,7 @@ static int freeRedisRunLoop ( RedisRunLoop * redisRunLoop )
 **Call shape [`freeRedisRunLoop`](../db.lm2#L19234):**
 
 ```lm2
-db\redis\hiredis\freeRedisRunLoop(input_redisRunLoop)
+db.redis\hiredis\freeRedisRunLoop(input_redisRunLoop)
 ```
 
 **Implementation in header:** [macosx.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-48) · [LMX adapter: db.lm2:19229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19229)
@@ -1140,7 +1140,7 @@ Supply a Redis host and port or a Unix socket. The default address is 127.0.0.1:
 **Call shape [`freeReplyObject`](../db.lm2#L19165):**
 
 ```lm2
-db\redis\hiredis\freeReplyObject(input_reply)
+db.redis\hiredis\freeReplyObject(input_reply)
 ```
 
 <details>
@@ -1178,7 +1178,7 @@ void * hi_calloc ( size_t nmemb , size_t size )
 **Call shape [`hi_calloc`](../db.lm2#L19623):**
 
 ```lm2
-db\redis\hiredis\hi_calloc(input_nmemb input_size)
+db.redis\hiredis\hi_calloc(input_nmemb input_size)
 ```
 
 **C implementation:** [alloc.c:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=en#line-70)
@@ -1208,7 +1208,7 @@ void hi_free ( void * ptr )
 **Call shape [`hi_free`](../db.lm2#L19151):**
 
 ```lm2
-db\redis\hiredis\hi_free(input_ptr)
+db.redis\hiredis\hi_free(input_ptr)
 ```
 
 **C implementation:** [alloc.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=en#line-86)
@@ -1240,7 +1240,7 @@ void * hi_malloc ( size_t size )
 **Call shape [`hi_malloc`](../db.lm2#L19632):**
 
 ```lm2
-db\redis\hiredis\hi_malloc(input_size)
+db.redis\hiredis\hi_malloc(input_size)
 ```
 
 **C implementation:** [alloc.c:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=en#line-66)
@@ -1273,7 +1273,7 @@ void * hi_realloc ( void * ptr , size_t size )
 **Call shape [`hi_realloc`](../db.lm2#L17515):**
 
 ```lm2
-db\redis\hiredis\hi_realloc(input_ptr input_size)
+db.redis\hiredis\hi_realloc(input_ptr input_size)
 ```
 
 **C implementation:** [alloc.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=en#line-78)
@@ -1305,7 +1305,7 @@ char * hi_strdup ( const char * str )
 **Call shape [`hi_strdup`](../db.lm2#L16872):**
 
 ```lm2
-db\redis\hiredis\hi_strdup(input_str)
+db.redis\hiredis\hi_strdup(input_str)
 ```
 
 **C implementation:** [alloc.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=en#line-82)
@@ -1335,7 +1335,7 @@ void hiredisResetAllocators ( void )
 **Call shape [`hiredisResetAllocators`](../db.lm2#L18867):**
 
 ```lm2
-db\redis\hiredis\hiredisResetAllocators()
+db.redis\hiredis\hiredisResetAllocators()
 ```
 
 **C implementation:** [alloc.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=en#line-54)
@@ -1367,7 +1367,7 @@ hiredisAllocFuncs hiredisSetAllocators ( hiredisAllocFuncs * ha )
 **Call shape [`hiredisSetAllocators`](../db.lm2#L19305):**
 
 ```lm2
-db\redis\hiredis\hiredisSetAllocators(input_ha)
+db.redis\hiredis\hiredisSetAllocators(input_ha)
 ```
 
 <a id="worked-capi_1deb0c51eaec7ca4"></a>
@@ -1377,10 +1377,10 @@ Collect the inputs of `hiredisSetAllocators` in one method description.
 
 ```lm2
 ReadHiredisSetAllocators:
-    ha :@db\redis\hiredis\hiredisAllocFuncs
-    return: db\redis\hiredis\hiredisAllocFuncs
+    ha :@db.redis\hiredis\hiredisAllocFuncs
+    return: db.redis\hiredis\hiredisAllocFuncs
     run:
-        return: db\redis\hiredis\hiredisSetAllocators(ha)
+        return: db.redis\hiredis\hiredisSetAllocators(ha)
 ```
 
 Calling `run` yields a `hiredisAllocFuncs` value that another method of the same input type can receive.
@@ -1410,7 +1410,7 @@ static void on_handle_close ( uv_handle_t * handle )
 **Call shape [`on_handle_close`](../db.lm2#L19529):**
 
 ```lm2
-db\redis\hiredis\on_handle_close(input_handle)
+db.redis\hiredis\on_handle_close(input_handle)
 ```
 
 **Implementation in header:** [libuv.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-91) · [LMX adapter: db.lm2:19525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19525)
@@ -1438,7 +1438,7 @@ static void on_timer_close ( uv_handle_t * handle )
 **Call shape [`on_timer_close`](../db.lm2#L19534):**
 
 ```lm2
-db\redis\hiredis\on_timer_close(input_handle)
+db.redis\hiredis\on_timer_close(input_handle)
 ```
 
 **Implementation in header:** [libuv.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-81) · [LMX adapter: db.lm2:19525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19525)
@@ -1466,7 +1466,7 @@ static void redisAeAddRead ( void * privdata )
 **Call shape [`redisAeAddRead`](../db.lm2#L18938):**
 
 ```lm2
-db\redis\hiredis\redisAeAddRead(input_privdata)
+db.redis\hiredis\redisAeAddRead(input_privdata)
 ```
 
 **Implementation in header:** [ae.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-59) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
@@ -1494,7 +1494,7 @@ static void redisAeAddWrite ( void * privdata )
 **Call shape [`redisAeAddWrite`](../db.lm2#L18943):**
 
 ```lm2
-db\redis\hiredis\redisAeAddWrite(input_privdata)
+db.redis\hiredis\redisAeAddWrite(input_privdata)
 ```
 
 **Implementation in header:** [ae.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-77) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
@@ -1525,7 +1525,7 @@ static int redisAeAttach ( aeEventLoop * loop , redisAsyncContext * ac )
 **Call shape [`redisAeAttach`](../db.lm2#L17618):**
 
 ```lm2
-db\redis\hiredis\redisAeAttach(input_loop input_ac)
+db.redis\hiredis\redisAeAttach(input_loop input_ac)
 ```
 
 **Implementation in header:** [ae.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-102) · [LMX adapter: db.lm2:17611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17611)
@@ -1553,7 +1553,7 @@ static void redisAeCleanup ( void * privdata )
 **Call shape [`redisAeCleanup`](../db.lm2#L18948):**
 
 ```lm2
-db\redis\hiredis\redisAeCleanup(input_privdata)
+db.redis\hiredis\redisAeCleanup(input_privdata)
 ```
 
 **Implementation in header:** [ae.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-95) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
@@ -1581,7 +1581,7 @@ static void redisAeDelRead ( void * privdata )
 **Call shape [`redisAeDelRead`](../db.lm2#L18953):**
 
 ```lm2
-db\redis\hiredis\redisAeDelRead(input_privdata)
+db.redis\hiredis\redisAeDelRead(input_privdata)
 ```
 
 **Implementation in header:** [ae.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-68) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
@@ -1609,7 +1609,7 @@ static void redisAeDelWrite ( void * privdata )
 **Call shape [`redisAeDelWrite`](../db.lm2#L18958):**
 
 ```lm2
-db\redis\hiredis\redisAeDelWrite(input_privdata)
+db.redis\hiredis\redisAeDelWrite(input_privdata)
 ```
 
 **Implementation in header:** [ae.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-86) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
@@ -1640,7 +1640,7 @@ static void redisAeReadEvent ( aeEventLoop * el , int fd , void * privdata , int
 **Call shape [`redisAeReadEvent`](../db.lm2#L17598):**
 
 ```lm2
-db\redis\hiredis\redisAeReadEvent(input_el input_fd input_privdata input_mask)
+db.redis\hiredis\redisAeReadEvent(input_el input_fd input_privdata input_mask)
 ```
 
 **Implementation in header:** [ae.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-45) · [LMX adapter: db.lm2:17588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17588)
@@ -1671,7 +1671,7 @@ static void redisAeWriteEvent ( aeEventLoop * el , int fd , void * privdata , in
 **Call shape [`redisAeWriteEvent`](../db.lm2#L17606):**
 
 ```lm2
-db\redis\hiredis\redisAeWriteEvent(input_el input_fd input_privdata input_mask)
+db.redis\hiredis\redisAeWriteEvent(input_el input_fd input_privdata input_mask)
 ```
 
 **Implementation in header:** [ae.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-52) · [LMX adapter: db.lm2:17588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17588)
@@ -1734,7 +1734,7 @@ int redisAppendCommandArgv ( redisContext * c , int argc , const char * * argv ,
 **Call shape [`redisAppendCommandArgv`](../db.lm2#L18076):**
 
 ```lm2
-db\redis\hiredis\redisAppendCommandArgv(input_c input_argc input_argv input_argvlen)
+db.redis\hiredis\redisAppendCommandArgv(input_c input_argc input_argv input_argvlen)
 ```
 
 **C implementation:** [hiredis.c:1170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1170)
@@ -1768,7 +1768,7 @@ int redisAppendFormattedCommand ( redisContext * c , const char * cmd , size_t l
 **Call shape [`redisAppendFormattedCommand`](../db.lm2#L17989):**
 
 ```lm2
-db\redis\hiredis\redisAppendFormattedCommand(input_c input_cmd input_len)
+db.redis\hiredis\redisAppendFormattedCommand(input_c input_cmd input_len)
 ```
 
 **C implementation:** [hiredis.c:1129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1129)
@@ -1855,7 +1855,7 @@ int redisAsyncCommandArgv ( redisAsyncContext * ac , redisCallbackFn * fn , void
 **Call shape [`redisAsyncCommandArgv`](../db.lm2#L17840):**
 
 ```lm2
-db\redis\hiredis\redisAsyncCommandArgv(input_ac input_fn input_privdata input_argc input_argv input_argvlen)
+db.redis\hiredis\redisAsyncCommandArgv(input_ac input_fn input_privdata input_argc input_argv input_argvlen)
 ```
 
 **C implementation:** [async.c:994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-994)
@@ -1906,7 +1906,7 @@ This example uses Redis at 127.0.0.1:6379. The last argument supplies the value 
 **Call shape [`redisAsyncConnect`](../db.lm2#L17242):**
 
 ```lm2
-db\redis\hiredis\redisAsyncConnect(input_ip input_port)
+db.redis\hiredis\redisAsyncConnect(input_ip input_port)
 ```
 
 **C implementation:** [async.c:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-201)
@@ -1938,7 +1938,7 @@ redisAsyncContext * redisAsyncConnectBind ( const char * ip , int port , const c
 **Call shape [`redisAsyncConnectBind`](../db.lm2#L17275):**
 
 ```lm2
-db\redis\hiredis\redisAsyncConnectBind(input_ip input_port input_source_addr)
+db.redis\hiredis\redisAsyncConnectBind(input_ip input_port input_source_addr)
 ```
 
 **C implementation:** [async.c:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-207)
@@ -1970,7 +1970,7 @@ redisAsyncContext * redisAsyncConnectBindWithReuse ( const char * ip , int port 
 **Call shape [`redisAsyncConnectBindWithReuse`](../db.lm2#L17282):**
 
 ```lm2
-db\redis\hiredis\redisAsyncConnectBindWithReuse(input_ip input_port input_source_addr)
+db.redis\hiredis\redisAsyncConnectBindWithReuse(input_ip input_port input_source_addr)
 ```
 
 **C implementation:** [async.c:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-215)
@@ -2000,7 +2000,7 @@ redisAsyncContext * redisAsyncConnectUnix ( const char * path )
 **Call shape [`redisAsyncConnectUnix`](../db.lm2#L16849):**
 
 ```lm2
-db\redis\hiredis\redisAsyncConnectUnix(input_path)
+db.redis\hiredis\redisAsyncConnectUnix(input_path)
 ```
 
 **C implementation:** [async.c:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-224)
@@ -2032,7 +2032,7 @@ redisAsyncContext * redisAsyncConnectWithOptions ( const redisOptions * options 
 **Call shape [`redisAsyncConnectWithOptions`](../db.lm2#L19255):**
 
 ```lm2
-db\redis\hiredis\redisAsyncConnectWithOptions(input_options)
+db.redis\hiredis\redisAsyncConnectWithOptions(input_options)
 ```
 
 <a id="worked-capi_6ec48896532c5ceb"></a>
@@ -2041,7 +2041,7 @@ db\redis\hiredis\redisAsyncConnectWithOptions(input_options)
 Save the address returned by `redisAsyncConnectWithOptions` and check it before accessing the data.
 
 ```lm2
-address :@db\redis\hiredis\redisAsyncContext db\redis\hiredis\redisAsyncConnectWithOptions(options)
+address :@db.redis\hiredis\redisAsyncContext db.redis\hiredis\redisAsyncConnectWithOptions(options)
 hasAddress :int (address != 0)
 ```
 
@@ -2094,7 +2094,7 @@ This example uses Redis at 127.0.0.1:6379. The last argument supplies the value 
 **Call shape [`redisAsyncDisconnect`](../db.lm2#L19350):**
 
 ```lm2
-db\redis\hiredis\redisAsyncDisconnect(input_ac)
+db.redis\hiredis\redisAsyncDisconnect(input_ac)
 ```
 
 **C implementation:** [async.c:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-460)
@@ -2128,7 +2128,7 @@ int redisAsyncFormattedCommand ( redisAsyncContext * ac , redisCallbackFn * fn ,
 **Call shape [`redisAsyncFormattedCommand`](../db.lm2#L17800):**
 
 ```lm2
-db\redis\hiredis\redisAsyncFormattedCommand(input_ac input_fn input_privdata input_cmd input_len)
+db.redis\hiredis\redisAsyncFormattedCommand(input_ac input_fn input_privdata input_cmd input_len)
 ```
 
 **C implementation:** [async.c:1006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-1006)
@@ -2158,7 +2158,7 @@ void redisAsyncFree ( redisAsyncContext * ac )
 **Call shape [`redisAsyncFree`](../db.lm2#L19358):**
 
 ```lm2
-db\redis\hiredis\redisAsyncFree(input_ac)
+db.redis\hiredis\redisAsyncFree(input_ac)
 ```
 
 **C implementation:** [async.c:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-415)
@@ -2188,7 +2188,7 @@ void redisAsyncHandleRead ( redisAsyncContext * ac )
 **Call shape [`redisAsyncHandleRead`](../db.lm2#L19364):**
 
 ```lm2
-db\redis\hiredis\redisAsyncHandleRead(input_ac)
+db.redis\hiredis\redisAsyncHandleRead(input_ac)
 ```
 
 <details>
@@ -2224,7 +2224,7 @@ void redisAsyncHandleTimeout ( redisAsyncContext * ac )
 **Call shape [`redisAsyncHandleTimeout`](../db.lm2#L19369):**
 
 ```lm2
-db\redis\hiredis\redisAsyncHandleTimeout(input_ac)
+db.redis\hiredis\redisAsyncHandleTimeout(input_ac)
 ```
 
 **C implementation:** [async.c:776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-776)
@@ -2252,7 +2252,7 @@ void redisAsyncHandleWrite ( redisAsyncContext * ac )
 **Call shape [`redisAsyncHandleWrite`](../db.lm2#L19374):**
 
 ```lm2
-db\redis\hiredis\redisAsyncHandleWrite(input_ac)
+db.redis\hiredis\redisAsyncHandleWrite(input_ac)
 ```
 
 **C implementation:** [async.c:759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-759)
@@ -2280,7 +2280,7 @@ void redisAsyncRead ( redisAsyncContext * ac )
 **Call shape [`redisAsyncRead`](../db.lm2#L19379):**
 
 ```lm2
-db\redis\hiredis\redisAsyncRead(input_ac)
+db.redis\hiredis\redisAsyncRead(input_ac)
 ```
 
 **C implementation:** [async.c:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-709)
@@ -2331,7 +2331,7 @@ This example uses Redis at 127.0.0.1:6379. The last argument supplies the value 
 **Call shape [`redisAsyncSetConnectCallback`](../db.lm2#L17852):**
 
 ```lm2
-db\redis\hiredis\redisAsyncSetConnectCallback(input_ac input_fn)
+db.redis\hiredis\redisAsyncSetConnectCallback(input_ac input_fn)
 ```
 
 **C implementation:** [async.c:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-252)
@@ -2362,7 +2362,7 @@ int redisAsyncSetConnectCallbackNC ( redisAsyncContext * ac , redisConnectCallba
 **Call shape [`redisAsyncSetConnectCallbackNC`](../db.lm2#L17864):**
 
 ```lm2
-db\redis\hiredis\redisAsyncSetConnectCallbackNC(input_ac input_fn)
+db.redis\hiredis\redisAsyncSetConnectCallbackNC(input_ac input_fn)
 ```
 
 **C implementation:** [async.c:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-256)
@@ -2413,7 +2413,7 @@ This example uses Redis at 127.0.0.1:6379. The last argument supplies the value 
 **Call shape [`redisAsyncSetDisconnectCallback`](../db.lm2#L17876):**
 
 ```lm2
-db\redis\hiredis\redisAsyncSetDisconnectCallback(input_ac input_fn)
+db.redis\hiredis\redisAsyncSetDisconnectCallback(input_ac input_fn)
 ```
 
 **C implementation:** [async.c:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-260)
@@ -2444,7 +2444,7 @@ redisAsyncPushFn * redisAsyncSetPushCallback ( redisAsyncContext * ac , redisAsy
 **Call shape [`redisAsyncSetPushCallback`](../db.lm2#L17782):**
 
 ```lm2
-db\redis\hiredis\redisAsyncSetPushCallback(input_ac input_fn)
+db.redis\hiredis\redisAsyncSetPushCallback(input_ac input_fn)
 ```
 
 **C implementation:** [async.c:1011](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-1011)
@@ -2475,7 +2475,7 @@ int redisAsyncSetTimeout ( redisAsyncContext * ac , struct timeval tv )
 **Call shape [`redisAsyncSetTimeout`](../db.lm2#L17925):**
 
 ```lm2
-db\redis\hiredis\redisAsyncSetTimeout(input_ac input_tv)
+db.redis\hiredis\redisAsyncSetTimeout(input_ac input_tv)
 ```
 
 **C implementation:** [async.c:1017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-1017)
@@ -2503,7 +2503,7 @@ void redisAsyncWrite ( redisAsyncContext * ac )
 **Call shape [`redisAsyncWrite`](../db.lm2#L19384):**
 
 ```lm2
-db\redis\hiredis\redisAsyncWrite(input_ac)
+db.redis\hiredis\redisAsyncWrite(input_ac)
 ```
 
 **C implementation:** [async.c:741](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-741)
@@ -2535,7 +2535,7 @@ int redisBufferRead ( redisContext * c )
 **Call shape [`redisBufferRead`](../db.lm2#L19396):**
 
 ```lm2
-db\redis\hiredis\redisBufferRead(input_c)
+db.redis\hiredis\redisBufferRead(input_c)
 ```
 
 <a id="worked-capi_0105c75108213bcd"></a>
@@ -2544,7 +2544,7 @@ db\redis\hiredis\redisBufferRead(input_c)
 Compare the result of `redisBufferRead` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := db\redis\hiredis\redisBufferRead(c), matches := observed = expected
+int: observed := db.redis\hiredis\redisBufferRead(c), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2587,7 +2587,7 @@ int redisBufferWrite ( redisContext * c , int * done )
 **Call shape [`redisBufferWrite`](../db.lm2#L18129):**
 
 ```lm2
-db\redis\hiredis\redisBufferWrite(input_c input_done)
+db.redis\hiredis\redisBufferWrite(input_c input_done)
 ```
 
 <a id="worked-capi_a52bcefafbc2c14e"></a>
@@ -2596,7 +2596,7 @@ db\redis\hiredis\redisBufferWrite(input_c input_done)
 Compare the result of `redisBufferWrite` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := db\redis\hiredis\redisBufferWrite(c done), matches := observed = expected
+int: observed := db.redis\hiredis\redisBufferWrite(c done), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2641,7 +2641,7 @@ int redisCheckConnectDone ( redisContext * c , int * completed )
 **Call shape [`redisCheckConnectDone`](../db.lm2#L18117):**
 
 ```lm2
-db\redis\hiredis\redisCheckConnectDone(input_c input_completed)
+db.redis\hiredis\redisCheckConnectDone(input_c input_completed)
 ```
 
 **C implementation:** [net.c:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=en#line-375)
@@ -2671,7 +2671,7 @@ int redisCheckSocketError ( redisContext * c )
 **Call shape [`redisCheckSocketError`](../db.lm2#L19401):**
 
 ```lm2
-db\redis\hiredis\redisCheckSocketError(input_c)
+db.redis\hiredis\redisCheckSocketError(input_c)
 ```
 
 **C implementation:** [net.c:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=en#line-433)
@@ -2774,7 +2774,7 @@ Supply a Redis host and port or a Unix socket. The default address is 127.0.0.1:
 **Call shape [`redisCommandArgv`](../db.lm2#L18091):**
 
 ```lm2
-db\redis\hiredis\redisCommandArgv(input_c input_argc input_argv input_argvlen)
+db.redis\hiredis\redisCommandArgv(input_c input_argc input_argv input_argvlen)
 ```
 
 **C implementation:** [hiredis.c:1225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1225)
@@ -2807,7 +2807,7 @@ redisContext * redisConnect ( const char * ip , int port )
 **Call shape [`redisConnect`](../db.lm2#L17255):**
 
 ```lm2
-db\redis\hiredis\redisConnect(input_ip input_port)
+db.redis\hiredis\redisConnect(input_ip input_port)
 ```
 
 **C implementation:** [hiredis.c:885](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-885)
@@ -2839,7 +2839,7 @@ redisContext * redisConnectBindNonBlock ( const char * ip , int port , const cha
 **Call shape [`redisConnectBindNonBlock`](../db.lm2#L17295):**
 
 ```lm2
-db\redis\hiredis\redisConnectBindNonBlock(input_ip input_port input_source_addr)
+db.redis\hiredis\redisConnectBindNonBlock(input_ip input_port input_source_addr)
 ```
 
 **C implementation:** [hiredis.c:905](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-905)
@@ -2871,7 +2871,7 @@ redisContext * redisConnectBindNonBlockWithReuse ( const char * ip , int port , 
 **Call shape [`redisConnectBindNonBlockWithReuse`](../db.lm2#L17302):**
 
 ```lm2
-db\redis\hiredis\redisConnectBindNonBlockWithReuse(input_ip input_port input_source_addr)
+db.redis\hiredis\redisConnectBindNonBlockWithReuse(input_ip input_port input_source_addr)
 ```
 
 **C implementation:** [hiredis.c:914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-914)
@@ -2901,7 +2901,7 @@ redisContext * redisConnectFd ( redisFD fd )
 **Call shape [`redisConnectFd`](../db.lm2#L18877):**
 
 ```lm2
-db\redis\hiredis\redisConnectFd(input_fd)
+db.redis\hiredis\redisConnectFd(input_fd)
 ```
 
 **C implementation:** [hiredis.c:943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-943)
@@ -2932,7 +2932,7 @@ redisContext * redisConnectNonBlock ( const char * ip , int port )
 **Call shape [`redisConnectNonBlock`](../db.lm2#L17261):**
 
 ```lm2
-db\redis\hiredis\redisConnectNonBlock(input_ip input_port)
+db.redis\hiredis\redisConnectNonBlock(input_ip input_port)
 ```
 
 **C implementation:** [hiredis.c:898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-898)
@@ -2962,7 +2962,7 @@ redisContext * redisConnectUnix ( const char * path )
 **Call shape [`redisConnectUnix`](../db.lm2#L16858):**
 
 ```lm2
-db\redis\hiredis\redisConnectUnix(input_path)
+db.redis\hiredis\redisConnectUnix(input_path)
 ```
 
 **C implementation:** [hiredis.c:923](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-923)
@@ -2992,7 +2992,7 @@ redisContext * redisConnectUnixNonBlock ( const char * path )
 **Call shape [`redisConnectUnixNonBlock`](../db.lm2#L16863):**
 
 ```lm2
-db\redis\hiredis\redisConnectUnixNonBlock(input_path)
+db.redis\hiredis\redisConnectUnixNonBlock(input_path)
 ```
 
 **C implementation:** [hiredis.c:936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-936)
@@ -3043,7 +3043,7 @@ Supply a Redis host and port or a Unix socket. The default address is 127.0.0.1:
 **Call shape [`redisConnectUnixWithTimeout`](../db.lm2#L17230):**
 
 ```lm2
-db\redis\hiredis\redisConnectUnixWithTimeout(input_path input_tv)
+db.redis\hiredis\redisConnectUnixWithTimeout(input_path input_tv)
 ```
 
 **C implementation:** [hiredis.c:929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-929)
@@ -3093,7 +3093,7 @@ Use an isolated Redis 6 or later instance with RESP3 and no required TLS or auth
 **Call shape [`redisConnectWithOptions`](../db.lm2#L19265):**
 
 ```lm2
-db\redis\hiredis\redisConnectWithOptions(input_options)
+db.redis\hiredis\redisConnectWithOptions(input_options)
 ```
 
 **C implementation:** [hiredis.c:815](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-815)
@@ -3145,7 +3145,7 @@ Supply a Redis host and port or a Unix socket. The default address is 127.0.0.1:
 **Call shape [`redisConnectWithTimeout`](../db.lm2#L17337):**
 
 ```lm2
-db\redis\hiredis\redisConnectWithTimeout(input_ip input_port input_tv)
+db.redis\hiredis\redisConnectWithTimeout(input_ip input_port input_tv)
 ```
 
 **C implementation:** [hiredis.c:891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-891)
@@ -3179,7 +3179,7 @@ int redisContextConnectBindTcp ( redisContext * c , const char * addr , int port
 **Call shape [`redisContextConnectBindTcp`](../db.lm2#L17959):**
 
 ```lm2
-db\redis\hiredis\redisContextConnectBindTcp(input_c input_addr input_port input_timeout input_source_addr)
+db.redis\hiredis\redisContextConnectBindTcp(input_c input_addr input_port input_timeout input_source_addr)
 ```
 
 **C implementation:** [net.c:701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=en#line-701)
@@ -3212,7 +3212,7 @@ int redisContextConnectTcp ( redisContext * c , const char * addr , int port , c
 **Call shape [`redisContextConnectTcp`](../db.lm2#L17941):**
 
 ```lm2
-db\redis\hiredis\redisContextConnectTcp(input_c input_addr input_port input_timeout)
+db.redis\hiredis\redisContextConnectTcp(input_c input_addr input_port input_timeout)
 ```
 
 **C implementation:** [net.c:696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=en#line-696)
@@ -3244,7 +3244,7 @@ int redisContextConnectUnix ( redisContext * c , const char * path , const struc
 **Call shape [`redisContextConnectUnix`](../db.lm2#L17973):**
 
 ```lm2
-db\redis\hiredis\redisContextConnectUnix(input_c input_path input_timeout)
+db.redis\hiredis\redisContextConnectUnix(input_c input_path input_timeout)
 ```
 
 **C implementation:** [net.c:707](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=en#line-707)
@@ -3275,7 +3275,7 @@ int redisContextSetTcpUserTimeout ( redisContext * c , unsigned int timeout )
 **Call shape [`redisContextSetTcpUserTimeout`](../db.lm2#L18203):**
 
 ```lm2
-db\redis\hiredis\redisContextSetTcpUserTimeout(input_c input_timeout)
+db.redis\hiredis\redisContextSetTcpUserTimeout(input_c input_timeout)
 ```
 
 **C implementation:** [net.c:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=en#line-265)
@@ -3306,7 +3306,7 @@ int redisContextSetTimeout ( redisContext * c , const struct timeval tv )
 **Call shape [`redisContextSetTimeout`](../db.lm2#L18034):**
 
 ```lm2
-db\redis\hiredis\redisContextSetTimeout(input_c input_tv)
+db.redis\hiredis\redisContextSetTimeout(input_c input_tv)
 ```
 
 **C implementation:** [net.c:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=en#line-455)
@@ -3343,7 +3343,7 @@ redisSSLContext * redisCreateSSLContext ( const char * cacert_filename , const c
 **Call shape [`redisCreateSSLContext`](../db.lm2#L17129):**
 
 ```lm2
-db\redis\hiredis\redisCreateSSLContext(input_cacert_filename input_capath input_cert_filename input_private_key_filename input_server_name input_error)
+db.redis\hiredis\redisCreateSSLContext(input_cacert_filename input_capath input_cert_filename input_private_key_filename input_server_name input_error)
 ```
 
 <details>
@@ -3401,7 +3401,7 @@ redisSSLContext * redisCreateSSLContextWithOptions ( redisSSLOptions * options ,
 **Call shape [`redisCreateSSLContextWithOptions`](../db.lm2#L18251):**
 
 ```lm2
-db\redis\hiredis\redisCreateSSLContextWithOptions(input_options input_error)
+db.redis\hiredis\redisCreateSSLContextWithOptions(input_options input_error)
 ```
 
 <details>
@@ -3443,7 +3443,7 @@ int redisEnableKeepAlive ( redisContext * c )
 **Call shape [`redisEnableKeepAlive`](../db.lm2#L19407):**
 
 ```lm2
-db\redis\hiredis\redisEnableKeepAlive(input_c)
+db.redis\hiredis\redisEnableKeepAlive(input_c)
 ```
 
 **C implementation:** [hiredis.c:962](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-962)
@@ -3474,7 +3474,7 @@ int redisEnableKeepAliveWithInterval ( redisContext * c , int interval )
 **Call shape [`redisEnableKeepAliveWithInterval`](../db.lm2#L18054):**
 
 ```lm2
-db\redis\hiredis\redisEnableKeepAliveWithInterval(input_c input_interval)
+db.redis\hiredis\redisEnableKeepAliveWithInterval(input_c input_interval)
 ```
 
 **C implementation:** [hiredis.c:957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-957)
@@ -3539,7 +3539,7 @@ long long redisFormatCommandArgv ( char * * target , int argc , const char * * a
 **Call shape [`redisFormatCommandArgv`](../db.lm2#L18285):**
 
 ```lm2
-db\redis\hiredis\redisFormatCommandArgv(input_target input_argc input_argv input_argvlen)
+db.redis\hiredis\redisFormatCommandArgv(input_target input_argc input_argv input_argvlen)
 ```
 
 **C implementation:** [hiredis.c:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-649)
@@ -3574,7 +3574,7 @@ long long redisFormatSdsCommandArgv ( sds * target , int argc , const char * * a
 **Call shape [`redisFormatSdsCommandArgv`](../db.lm2#L18361):**
 
 ```lm2
-db\redis\hiredis\redisFormatSdsCommandArgv(input_target input_argc input_argv input_argvlen)
+db.redis\hiredis\redisFormatSdsCommandArgv(input_target input_argc input_argv input_argvlen)
 ```
 
 **C implementation:** [hiredis.c:593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-593)
@@ -3622,7 +3622,7 @@ Supply a Redis host and port or a Unix socket. The default address is 127.0.0.1:
 **Call shape [`redisFree`](../db.lm2#L19444):**
 
 ```lm2
-db\redis\hiredis\redisFree(input_c)
+db.redis\hiredis\redisFree(input_c)
 ```
 
 **C implementation:** [hiredis.c:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-737)
@@ -3650,7 +3650,7 @@ void redisFreeCommand ( char * cmd )
 **Call shape [`redisFreeCommand`](../db.lm2#L19243):**
 
 ```lm2
-db\redis\hiredis\redisFreeCommand(input_cmd)
+db.redis\hiredis\redisFreeCommand(input_cmd)
 ```
 
 **C implementation:** [hiredis.c:687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-687)
@@ -3680,7 +3680,7 @@ redisFD redisFreeKeepFd ( redisContext * c )
 **Call shape [`redisFreeKeepFd`](../db.lm2#L19436):**
 
 ```lm2
-db\redis\hiredis\redisFreeKeepFd(input_c)
+db.redis\hiredis\redisFreeKeepFd(input_c)
 ```
 
 **C implementation:** [hiredis.c:764](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-764)
@@ -3710,7 +3710,7 @@ void redisFreeSSLContext ( redisSSLContext * redis_ssl_ctx )
 **Call shape [`redisFreeSSLContext`](../db.lm2#L19500):**
 
 ```lm2
-db\redis\hiredis\redisFreeSSLContext(input_redis_ssl_ctx)
+db.redis\hiredis\redisFreeSSLContext(input_redis_ssl_ctx)
 ```
 
 **C implementation:** [ssl.c:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-228)
@@ -3738,7 +3738,7 @@ void redisFreeSdsCommand ( sds cmd )
 **Call shape [`redisFreeSdsCommand`](../db.lm2#L19543):**
 
 ```lm2
-db\redis\hiredis\redisFreeSdsCommand(input_cmd)
+db.redis\hiredis\redisFreeSdsCommand(input_cmd)
 ```
 
 <a id="worked-capi_4b805eb7ae50ca2a"></a>
@@ -3748,7 +3748,7 @@ Finish using the resource once, even when control reaches this code repeatedly.
 
 ```lm2
 if: releasePending
-    db\redis\hiredis\redisFreeSdsCommand(cmd)
+    db.redis\hiredis\redisFreeSdsCommand(cmd)
     releasePending := 0
 ```
 
@@ -3784,7 +3784,7 @@ int redisGetReply ( redisContext * c , void * * reply )
 **Call shape [`redisGetReply`](../db.lm2#L18171):**
 
 ```lm2
-db\redis\hiredis\redisGetReply(input_c input_reply)
+db.redis\hiredis\redisGetReply(input_c input_reply)
 ```
 
 **C implementation:** [hiredis.c:1073](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1073)
@@ -3817,7 +3817,7 @@ int redisGetReplyFromReader ( redisContext * c , void * * reply )
 **Call shape [`redisGetReplyFromReader`](../db.lm2#L18178):**
 
 ```lm2
-db\redis\hiredis\redisGetReplyFromReader(input_c input_reply)
+db.redis\hiredis\redisGetReplyFromReader(input_c input_reply)
 ```
 
 **C implementation:** [hiredis.c:1052](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1052)
@@ -3847,7 +3847,7 @@ int redisInitOpenSSL ( void )
 **Call shape [`redisInitOpenSSL`](../db.lm2#L18836):**
 
 ```lm2
-db\redis\hiredis\redisInitOpenSSL()
+db.redis\hiredis\redisInitOpenSSL()
 ```
 
 <details>
@@ -3889,7 +3889,7 @@ int redisInitiateSSL ( redisContext * c , struct ssl_st * ssl )
 **Call shape [`redisInitiateSSL`](../db.lm2#L18191):**
 
 ```lm2
-db\redis\hiredis\redisInitiateSSL(input_c input_ssl)
+db.redis\hiredis\redisInitiateSSL(input_c input_ssl)
 ```
 
 **C implementation:** [ssl.c:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-499)
@@ -3922,7 +3922,7 @@ int redisInitiateSSLWithContext ( redisContext * c , redisSSLContext * redis_ssl
 **Call shape [`redisInitiateSSLWithContext`](../db.lm2#L18156):**
 
 ```lm2
-db\redis\hiredis\redisInitiateSSLWithContext(input_c input_redis_ssl_ctx)
+db.redis\hiredis\redisInitiateSSLWithContext(input_c input_redis_ssl_ctx)
 ```
 
 <details>
@@ -3962,7 +3962,7 @@ static void redisIvykisAddRead ( void * privdata )
 **Call shape [`redisIvykisAddRead`](../db.lm2#L18963):**
 
 ```lm2
-db\redis\hiredis\redisIvykisAddRead(input_privdata)
+db.redis\hiredis\redisIvykisAddRead(input_privdata)
 ```
 
 **Implementation in header:** [ivykis.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-22) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
@@ -3990,7 +3990,7 @@ static void redisIvykisAddWrite ( void * privdata )
 **Call shape [`redisIvykisAddWrite`](../db.lm2#L18968):**
 
 ```lm2
-db\redis\hiredis\redisIvykisAddWrite(input_privdata)
+db.redis\hiredis\redisIvykisAddWrite(input_privdata)
 ```
 
 **Implementation in header:** [ivykis.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-32) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
@@ -4020,7 +4020,7 @@ static int redisIvykisAttach ( redisAsyncContext * ac )
 **Call shape [`redisIvykisAttach`](../db.lm2#L19324):**
 
 ```lm2
-db\redis\hiredis\redisIvykisAttach(input_ac)
+db.redis\hiredis\redisIvykisAttach(input_ac)
 ```
 
 **Implementation in header:** [ivykis.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-49) · [LMX adapter: db.lm2:19319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19319)
@@ -4048,7 +4048,7 @@ static void redisIvykisCleanup ( void * privdata )
 **Call shape [`redisIvykisCleanup`](../db.lm2#L18973):**
 
 ```lm2
-db\redis\hiredis\redisIvykisCleanup(input_privdata)
+db.redis\hiredis\redisIvykisCleanup(input_privdata)
 ```
 
 **Implementation in header:** [ivykis.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-42) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
@@ -4076,7 +4076,7 @@ static void redisIvykisDelRead ( void * privdata )
 **Call shape [`redisIvykisDelRead`](../db.lm2#L18978):**
 
 ```lm2
-db\redis\hiredis\redisIvykisDelRead(input_privdata)
+db.redis\hiredis\redisIvykisDelRead(input_privdata)
 ```
 
 **Implementation in header:** [ivykis.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-27) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
@@ -4104,7 +4104,7 @@ static void redisIvykisDelWrite ( void * privdata )
 **Call shape [`redisIvykisDelWrite`](../db.lm2#L18983):**
 
 ```lm2
-db\redis\hiredis\redisIvykisDelWrite(input_privdata)
+db.redis\hiredis\redisIvykisDelWrite(input_privdata)
 ```
 
 **Implementation in header:** [ivykis.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-37) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
@@ -4132,7 +4132,7 @@ static void redisIvykisReadEvent ( void * arg )
 **Call shape [`redisIvykisReadEvent`](../db.lm2#L18897):**
 
 ```lm2
-db\redis\hiredis\redisIvykisReadEvent(input_arg)
+db.redis\hiredis\redisIvykisReadEvent(input_arg)
 ```
 
 **Implementation in header:** [ivykis.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-12) · [LMX adapter: db.lm2:18893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18893)
@@ -4160,7 +4160,7 @@ static void redisIvykisWriteEvent ( void * arg )
 **Call shape [`redisIvykisWriteEvent`](../db.lm2#L18902):**
 
 ```lm2
-db\redis\hiredis\redisIvykisWriteEvent(input_arg)
+db.redis\hiredis\redisIvykisWriteEvent(input_arg)
 ```
 
 **Implementation in header:** [ivykis.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-17) · [LMX adapter: db.lm2:18893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18893)
@@ -4191,7 +4191,7 @@ int redisKeepAlive ( redisContext * c , int interval )
 **Call shape [`redisKeepAlive`](../db.lm2#L18060):**
 
 ```lm2
-db\redis\hiredis\redisKeepAlive(input_c input_interval)
+db.redis\hiredis\redisKeepAlive(input_c input_interval)
 ```
 
 **C implementation:** [net.c:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=en#line-201)
@@ -4219,7 +4219,7 @@ static void redisLibevAddRead ( void * privdata )
 **Call shape [`redisLibevAddRead`](../db.lm2#L18988):**
 
 ```lm2
-db\redis\hiredis\redisLibevAddRead(input_privdata)
+db.redis\hiredis\redisLibevAddRead(input_privdata)
 ```
 
 **Implementation in header:** [libev.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-67) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
@@ -4247,7 +4247,7 @@ static void redisLibevAddWrite ( void * privdata )
 **Call shape [`redisLibevAddWrite`](../db.lm2#L18993):**
 
 ```lm2
-db\redis\hiredis\redisLibevAddWrite(input_privdata)
+db.redis\hiredis\redisLibevAddWrite(input_privdata)
 ```
 
 **Implementation in header:** [libev.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-89) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
@@ -4277,7 +4277,7 @@ static int redisLibevAttach ( EV_P_ redisAsyncContext * ac )
 **Call shape [`redisLibevAttach`](../db.lm2#L19204):**
 
 ```lm2
-db\redis\hiredis\redisLibevAttach(input_ac)
+db.redis\hiredis\redisLibevAttach(input_ac)
 ```
 
 <a id="worked-capi_d697c81ed25abb1d"></a>
@@ -4286,7 +4286,7 @@ db\redis\hiredis\redisLibevAttach(input_ac)
 Compare the result of `redisLibevAttach` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := db\redis\hiredis\redisLibevAttach(ac), matches := observed = expected
+int: observed := db.redis\hiredis\redisLibevAttach(ac), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -4316,7 +4316,7 @@ static void redisLibevCleanup ( void * privdata )
 **Call shape [`redisLibevCleanup`](../db.lm2#L18998):**
 
 ```lm2
-db\redis\hiredis\redisLibevCleanup(input_privdata)
+db.redis\hiredis\redisLibevCleanup(input_privdata)
 ```
 
 **Implementation in header:** [libev.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-119) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
@@ -4344,7 +4344,7 @@ static void redisLibevDelRead ( void * privdata )
 **Call shape [`redisLibevDelRead`](../db.lm2#L19003):**
 
 ```lm2
-db\redis\hiredis\redisLibevDelRead(input_privdata)
+db.redis\hiredis\redisLibevDelRead(input_privdata)
 ```
 
 **Implementation in header:** [libev.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-78) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
@@ -4372,7 +4372,7 @@ static void redisLibevDelWrite ( void * privdata )
 **Call shape [`redisLibevDelWrite`](../db.lm2#L19008):**
 
 ```lm2
-db\redis\hiredis\redisLibevDelWrite(input_privdata)
+db.redis\hiredis\redisLibevDelWrite(input_privdata)
 ```
 
 **Implementation in header:** [libev.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-100) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
@@ -4401,7 +4401,7 @@ static void redisLibevReadEvent ( EV_P_ ev_io * watcher , int revents )
 **Call shape [`redisLibevReadEvent`](../db.lm2#L17433):**
 
 ```lm2
-db\redis\hiredis\redisLibevReadEvent(input_watcher input_revents)
+db.redis\hiredis\redisLibevReadEvent(input_watcher input_revents)
 ```
 
 **Implementation in header:** [libev.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-47) · [LMX adapter: db.lm2:17427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17427)
@@ -4430,7 +4430,7 @@ static void redisLibevSetTimeout ( void * privdata , struct timeval tv )
 **Call shape [`redisLibevSetTimeout`](../db.lm2#L17544):**
 
 ```lm2
-db\redis\hiredis\redisLibevSetTimeout(input_privdata input_tv)
+db.redis\hiredis\redisLibevSetTimeout(input_privdata input_tv)
 ```
 
 **Implementation in header:** [libev.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-136) · [LMX adapter: db.lm2:17537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17537)
@@ -4458,7 +4458,7 @@ static void redisLibevStopTimer ( void * privdata )
 **Call shape [`redisLibevStopTimer`](../db.lm2#L19013):**
 
 ```lm2
-db\redis\hiredis\redisLibevStopTimer(input_privdata)
+db.redis\hiredis\redisLibevStopTimer(input_privdata)
 ```
 
 **Implementation in header:** [libev.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-111) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
@@ -4487,7 +4487,7 @@ static void redisLibevTimeout ( EV_P_ ev_timer * timer , int revents )
 **Call shape [`redisLibevTimeout`](../db.lm2#L17450):**
 
 ```lm2
-db\redis\hiredis\redisLibevTimeout(input_timer input_revents)
+db.redis\hiredis\redisLibevTimeout(input_timer input_revents)
 ```
 
 **Implementation in header:** [libev.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-127) · [LMX adapter: db.lm2:17444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17444)
@@ -4516,7 +4516,7 @@ static void redisLibevWriteEvent ( EV_P_ ev_io * watcher , int revents )
 **Call shape [`redisLibevWriteEvent`](../db.lm2#L17439):**
 
 ```lm2
-db\redis\hiredis\redisLibevWriteEvent(input_watcher input_revents)
+db.redis\hiredis\redisLibevWriteEvent(input_watcher input_revents)
 ```
 
 **Implementation in header:** [libev.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-57) · [LMX adapter: db.lm2:17427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17427)
@@ -4544,7 +4544,7 @@ static void redisLibeventAddRead ( void * privdata )
 **Call shape [`redisLibeventAddRead`](../db.lm2#L19018):**
 
 ```lm2
-db\redis\hiredis\redisLibeventAddRead(input_privdata)
+db.redis\hiredis\redisLibeventAddRead(input_privdata)
 ```
 
 **Implementation in header:** [libevent.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-106) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
@@ -4572,7 +4572,7 @@ static void redisLibeventAddWrite ( void * privdata )
 **Call shape [`redisLibeventAddWrite`](../db.lm2#L19023):**
 
 ```lm2
-db\redis\hiredis\redisLibeventAddWrite(input_privdata)
+db.redis\hiredis\redisLibeventAddWrite(input_privdata)
 ```
 
 **Implementation in header:** [libevent.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-114) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
@@ -4603,7 +4603,7 @@ static int redisLibeventAttach ( redisAsyncContext * ac , struct event_base * ba
 **Call shape [`redisLibeventAttach`](../db.lm2#L17888):**
 
 ```lm2
-db\redis\hiredis\redisLibeventAttach(input_ac input_base)
+db.redis\hiredis\redisLibeventAttach(input_ac input_base)
 ```
 
 **Implementation in header:** [libevent.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-146) · [LMX adapter: db.lm2:17881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17881)
@@ -4631,7 +4631,7 @@ static void redisLibeventCleanup ( void * privdata )
 **Call shape [`redisLibeventCleanup`](../db.lm2#L19028):**
 
 ```lm2
-db\redis\hiredis\redisLibeventCleanup(input_privdata)
+db.redis\hiredis\redisLibeventCleanup(input_privdata)
 ```
 
 **Implementation in header:** [libevent.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-122) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
@@ -4659,7 +4659,7 @@ static void redisLibeventDelRead ( void * privdata )
 **Call shape [`redisLibeventDelRead`](../db.lm2#L19033):**
 
 ```lm2
-db\redis\hiredis\redisLibeventDelRead(input_privdata)
+db.redis\hiredis\redisLibeventDelRead(input_privdata)
 ```
 
 **Implementation in header:** [libevent.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-110) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
@@ -4687,7 +4687,7 @@ static void redisLibeventDelWrite ( void * privdata )
 **Call shape [`redisLibeventDelWrite`](../db.lm2#L19038):**
 
 ```lm2
-db\redis\hiredis\redisLibeventDelWrite(input_privdata)
+db.redis\hiredis\redisLibeventDelWrite(input_privdata)
 ```
 
 **Implementation in header:** [libevent.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-118) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
@@ -4715,7 +4715,7 @@ static void redisLibeventDestroy ( redisLibeventEvents * e )
 **Call shape [`redisLibeventDestroy`](../db.lm2#L19459):**
 
 ```lm2
-db\redis\hiredis\redisLibeventDestroy(input_e)
+db.redis\hiredis\redisLibeventDestroy(input_e)
 ```
 
 **Implementation in header:** [libevent.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-49) · [LMX adapter: db.lm2:19454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19454)
@@ -4745,7 +4745,7 @@ static void redisLibeventHandler ( evutil_socket_t fd , short event , void * arg
 **Call shape [`redisLibeventHandler`](../db.lm2#L17390):**
 
 ```lm2
-db\redis\hiredis\redisLibeventHandler(input_fd input_event input_arg)
+db.redis\hiredis\redisLibeventHandler(input_fd input_event input_arg)
 ```
 
 **Implementation in header:** [libevent.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-53) · [LMX adapter: db.lm2:17382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17382)
@@ -4774,7 +4774,7 @@ static void redisLibeventSetTimeout ( void * privdata , struct timeval tv )
 **Call shape [`redisLibeventSetTimeout`](../db.lm2#L17551):**
 
 ```lm2
-db\redis\hiredis\redisLibeventSetTimeout(input_privdata input_tv)
+db.redis\hiredis\redisLibeventSetTimeout(input_privdata input_tv)
 ```
 
 **Implementation in header:** [libevent.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-138) · [LMX adapter: db.lm2:17537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17537)
@@ -4804,7 +4804,7 @@ static void redisLibeventUpdate ( void * privdata , short flag , int isRemove )
 **Call shape [`redisLibeventUpdate`](../db.lm2#L17503):**
 
 ```lm2
-db\redis\hiredis\redisLibeventUpdate(input_privdata input_flag input_isRemove)
+db.redis\hiredis\redisLibeventUpdate(input_privdata input_flag input_isRemove)
 ```
 
 **Implementation in header:** [libevent.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-82) · [LMX adapter: db.lm2:17495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17495)
@@ -4832,7 +4832,7 @@ static void redisLibhvAddRead ( void * privdata )
 **Call shape [`redisLibhvAddRead`](../db.lm2#L19043):**
 
 ```lm2
-db\redis\hiredis\redisLibhvAddRead(input_privdata)
+db.redis\hiredis\redisLibhvAddRead(input_privdata)
 ```
 
 **Implementation in header:** [libhv.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-25) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
@@ -4860,7 +4860,7 @@ static void redisLibhvAddWrite ( void * privdata )
 **Call shape [`redisLibhvAddWrite`](../db.lm2#L19048):**
 
 ```lm2
-db\redis\hiredis\redisLibhvAddWrite(input_privdata)
+db.redis\hiredis\redisLibhvAddWrite(input_privdata)
 ```
 
 **Implementation in header:** [libhv.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-35) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
@@ -4891,7 +4891,7 @@ static int redisLibhvAttach ( redisAsyncContext * ac , hloop_t * loop )
 **Call shape [`redisLibhvAttach`](../db.lm2#L17770):**
 
 ```lm2
-db\redis\hiredis\redisLibhvAttach(input_ac input_loop)
+db.redis\hiredis\redisLibhvAttach(input_ac input_loop)
 ```
 
 **Implementation in header:** [libhv.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-87) · [LMX adapter: db.lm2:17763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17763)
@@ -4919,7 +4919,7 @@ static void redisLibhvCleanup ( void * privdata )
 **Call shape [`redisLibhvCleanup`](../db.lm2#L19053):**
 
 ```lm2
-db\redis\hiredis\redisLibhvCleanup(input_privdata)
+db.redis\hiredis\redisLibhvCleanup(input_privdata)
 ```
 
 **Implementation in header:** [libhv.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-45) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
@@ -4947,7 +4947,7 @@ static void redisLibhvDelRead ( void * privdata )
 **Call shape [`redisLibhvDelRead`](../db.lm2#L19058):**
 
 ```lm2
-db\redis\hiredis\redisLibhvDelRead(input_privdata)
+db.redis\hiredis\redisLibhvDelRead(input_privdata)
 ```
 
 **Implementation in header:** [libhv.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-30) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
@@ -4975,7 +4975,7 @@ static void redisLibhvDelWrite ( void * privdata )
 **Call shape [`redisLibhvDelWrite`](../db.lm2#L19063):**
 
 ```lm2
-db\redis\hiredis\redisLibhvDelWrite(input_privdata)
+db.redis\hiredis\redisLibhvDelWrite(input_privdata)
 ```
 
 **Implementation in header:** [libhv.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-40) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
@@ -5003,7 +5003,7 @@ static void redisLibhvHandleEvents ( hio_t * io )
 **Call shape [`redisLibhvHandleEvents`](../db.lm2#L19294):**
 
 ```lm2
-db\redis\hiredis\redisLibhvHandleEvents(input_io)
+db.redis\hiredis\redisLibhvHandleEvents(input_io)
 ```
 
 **Implementation in header:** [libhv.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-13) · [LMX adapter: db.lm2:19290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19290)
@@ -5032,7 +5032,7 @@ static void redisLibhvSetTimeout ( void * privdata , struct timeval tv )
 **Call shape [`redisLibhvSetTimeout`](../db.lm2#L17558):**
 
 ```lm2
-db\redis\hiredis\redisLibhvSetTimeout(input_privdata input_tv)
+db.redis\hiredis\redisLibhvSetTimeout(input_privdata input_tv)
 ```
 
 **Implementation in header:** [libhv.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-62) · [LMX adapter: db.lm2:17537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17537)
@@ -5060,7 +5060,7 @@ static void redisLibhvTimeout ( htimer_t * timer )
 **Call shape [`redisLibhvTimeout`](../db.lm2#L19314):**
 
 ```lm2
-db\redis\hiredis\redisLibhvTimeout(input_timer)
+db.redis\hiredis\redisLibhvTimeout(input_timer)
 ```
 
 **Implementation in header:** [libhv.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-57) · [LMX adapter: db.lm2:19310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19310)
@@ -5088,7 +5088,7 @@ static void redisLibsdeventAddRead ( void * userdata )
 **Call shape [`redisLibsdeventAddRead`](../db.lm2#L19173):**
 
 ```lm2
-db\redis\hiredis\redisLibsdeventAddRead(input_userdata)
+db.redis\hiredis\redisLibsdeventAddRead(input_userdata)
 ```
 
 **Implementation in header:** [libsdevent.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-66) · [LMX adapter: db.lm2:19169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19169)
@@ -5116,7 +5116,7 @@ static void redisLibsdeventAddWrite ( void * userdata )
 **Call shape [`redisLibsdeventAddWrite`](../db.lm2#L19178):**
 
 ```lm2
-db\redis\hiredis\redisLibsdeventAddWrite(input_userdata)
+db.redis\hiredis\redisLibsdeventAddWrite(input_userdata)
 ```
 
 **Implementation in header:** [libsdevent.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-94) · [LMX adapter: db.lm2:19169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19169)
@@ -5147,7 +5147,7 @@ static int redisLibsdeventAttach ( redisAsyncContext * ac , struct sd_event * ev
 **Call shape [`redisLibsdeventAttach`](../db.lm2#L17900):**
 
 ```lm2
-db\redis\hiredis\redisLibsdeventAttach(input_ac input_event)
+db.redis\hiredis\redisLibsdeventAttach(input_ac input_event)
 ```
 
 **Implementation in header:** [libsdevent.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-147) · [LMX adapter: db.lm2:17893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17893)
@@ -5175,7 +5175,7 @@ static void redisLibsdeventCleanup ( void * userdata )
 **Call shape [`redisLibsdeventCleanup`](../db.lm2#L19183):**
 
 ```lm2
-db\redis\hiredis\redisLibsdeventCleanup(input_userdata)
+db.redis\hiredis\redisLibsdeventCleanup(input_userdata)
 ```
 
 **Implementation in header:** [libsdevent.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-122) · [LMX adapter: db.lm2:19169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19169)
@@ -5203,7 +5203,7 @@ static void redisLibsdeventDelRead ( void * userdata )
 **Call shape [`redisLibsdeventDelRead`](../db.lm2#L19188):**
 
 ```lm2
-db\redis\hiredis\redisLibsdeventDelRead(input_userdata)
+db.redis\hiredis\redisLibsdeventDelRead(input_userdata)
 ```
 
 **Implementation in header:** [libsdevent.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-82) · [LMX adapter: db.lm2:19169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19169)
@@ -5231,7 +5231,7 @@ static void redisLibsdeventDelWrite ( void * userdata )
 **Call shape [`redisLibsdeventDelWrite`](../db.lm2#L19193):**
 
 ```lm2
-db\redis\hiredis\redisLibsdeventDelWrite(input_userdata)
+db.redis\hiredis\redisLibsdeventDelWrite(input_userdata)
 ```
 
 **Implementation in header:** [libsdevent.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-110) · [LMX adapter: db.lm2:19169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19169)
@@ -5259,7 +5259,7 @@ static void redisLibsdeventDestroy ( redisLibsdeventEvents * e )
 **Call shape [`redisLibsdeventDestroy`](../db.lm2#L19469):**
 
 ```lm2
-db\redis\hiredis\redisLibsdeventDestroy(input_e)
+db.redis\hiredis\redisLibsdeventDestroy(input_e)
 ```
 
 **Implementation in header:** [libsdevent.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-20) · [LMX adapter: db.lm2:19464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19464)
@@ -5292,7 +5292,7 @@ static int redisLibsdeventHandler ( sd_event_source * s , int fd , uint32_t even
 **Call shape [`redisLibsdeventHandler`](../db.lm2#L18316):**
 
 ```lm2
-db\redis\hiredis\redisLibsdeventHandler(input_s input_fd input_event input_userdata)
+db.redis\hiredis\redisLibsdeventHandler(input_s input_fd input_event input_userdata)
 ```
 
 **Implementation in header:** [libsdevent.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-39) · [LMX adapter: db.lm2:18305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18305)
@@ -5321,7 +5321,7 @@ static void redisLibsdeventSetTimeout ( void * userdata , struct timeval tv )
 **Call shape [`redisLibsdeventSetTimeout`](../db.lm2#L17583):**
 
 ```lm2
-db\redis\hiredis\redisLibsdeventSetTimeout(input_userdata input_tv)
+db.redis\hiredis\redisLibsdeventSetTimeout(input_userdata input_tv)
 ```
 
 **Implementation in header:** [libsdevent.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-136) · [LMX adapter: db.lm2:17576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17576)
@@ -5353,7 +5353,7 @@ static int redisLibsdeventTimeoutHandler ( sd_event_source * s , uint64_t usec ,
 **Call shape [`redisLibsdeventTimeoutHandler`](../db.lm2#L18330):**
 
 ```lm2
-db\redis\hiredis\redisLibsdeventTimeoutHandler(input_s input_usec input_userdata)
+db.redis\hiredis\redisLibsdeventTimeoutHandler(input_s input_usec input_userdata)
 ```
 
 **Implementation in header:** [libsdevent.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-31) · [LMX adapter: db.lm2:18321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18321)
@@ -5381,7 +5381,7 @@ static void redisLibuvAddRead ( void * privdata )
 **Call shape [`redisLibuvAddRead`](../db.lm2#L19068):**
 
 ```lm2
-db\redis\hiredis\redisLibuvAddRead(input_privdata)
+db.redis\hiredis\redisLibuvAddRead(input_privdata)
 ```
 
 **Implementation in header:** [libuv.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-30) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
@@ -5409,7 +5409,7 @@ static void redisLibuvAddWrite ( void * privdata )
 **Call shape [`redisLibuvAddWrite`](../db.lm2#L19073):**
 
 ```lm2
-db\redis\hiredis\redisLibuvAddWrite(input_privdata)
+db.redis\hiredis\redisLibuvAddWrite(input_privdata)
 ```
 
 **Implementation in header:** [libuv.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-56) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
@@ -5440,7 +5440,7 @@ static int redisLibuvAttach ( redisAsyncContext * ac , uv_loop_t * loop )
 **Call shape [`redisLibuvAttach`](../db.lm2#L17912):**
 
 ```lm2
-db\redis\hiredis\redisLibuvAttach(input_ac input_loop)
+db.redis\hiredis\redisLibuvAttach(input_ac input_loop)
 ```
 
 **Implementation in header:** [libuv.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-141) · [LMX adapter: db.lm2:17905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17905)
@@ -5468,7 +5468,7 @@ static void redisLibuvCleanup ( void * privdata )
 **Call shape [`redisLibuvCleanup`](../db.lm2#L19078):**
 
 ```lm2
-db\redis\hiredis\redisLibuvCleanup(input_privdata)
+db.redis\hiredis\redisLibuvCleanup(input_privdata)
 ```
 
 **Implementation in header:** [libuv.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-130) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
@@ -5496,7 +5496,7 @@ static void redisLibuvDelRead ( void * privdata )
 **Call shape [`redisLibuvDelRead`](../db.lm2#L19083):**
 
 ```lm2
-db\redis\hiredis\redisLibuvDelRead(input_privdata)
+db.redis\hiredis\redisLibuvDelRead(input_privdata)
 ```
 
 **Implementation in header:** [libuv.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-43) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
@@ -5524,7 +5524,7 @@ static void redisLibuvDelWrite ( void * privdata )
 **Call shape [`redisLibuvDelWrite`](../db.lm2#L19088):**
 
 ```lm2
-db\redis\hiredis\redisLibuvDelWrite(input_privdata)
+db.redis\hiredis\redisLibuvDelWrite(input_privdata)
 ```
 
 **Implementation in header:** [libuv.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-69) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
@@ -5554,7 +5554,7 @@ static void redisLibuvPoll ( uv_poll_t * handle , int status , int events )
 **Call shape [`redisLibuvPoll`](../db.lm2#L18404):**
 
 ```lm2
-db\redis\hiredis\redisLibuvPoll(input_handle input_status input_events)
+db.redis\hiredis\redisLibuvPoll(input_handle input_status input_events)
 ```
 
 **Implementation in header:** [libuv.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-17) · [LMX adapter: db.lm2:18397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18397)
@@ -5583,7 +5583,7 @@ static void redisLibuvSetTimeout ( void * privdata , struct timeval tv )
 **Call shape [`redisLibuvSetTimeout`](../db.lm2#L17565):**
 
 ```lm2
-db\redis\hiredis\redisLibuvSetTimeout(input_privdata input_tv)
+db.redis\hiredis\redisLibuvSetTimeout(input_privdata input_tv)
 ```
 
 **Implementation in header:** [libuv.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-114) · [LMX adapter: db.lm2:17537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17537)
@@ -5612,7 +5612,7 @@ static void redisLibuvTimeout ( uv_timer_t * timer , int status )
 **Call shape [`redisLibuvTimeout`](../db.lm2#L18415):**
 
 ```lm2
-db\redis\hiredis\redisLibuvTimeout(input_timer input_status)
+db.redis\hiredis\redisLibuvTimeout(input_timer input_status)
 ```
 
 **Implementation in header:** [libuv.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-105) · [LMX adapter: db.lm2:18409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18409)
@@ -5640,7 +5640,7 @@ static void redisMacOSAddRead ( void * privdata )
 **Call shape [`redisMacOSAddRead`](../db.lm2#L19093):**
 
 ```lm2
-db\redis\hiredis\redisMacOSAddRead(input_privdata)
+db.redis\hiredis\redisMacOSAddRead(input_privdata)
 ```
 
 **Implementation in header:** [macosx.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-63) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
@@ -5668,7 +5668,7 @@ static void redisMacOSAddWrite ( void * privdata )
 **Call shape [`redisMacOSAddWrite`](../db.lm2#L19098):**
 
 ```lm2
-db\redis\hiredis\redisMacOSAddWrite(input_privdata)
+db.redis\hiredis\redisMacOSAddWrite(input_privdata)
 ```
 
 **Implementation in header:** [macosx.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-73) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
@@ -5700,7 +5700,7 @@ static void redisMacOSAsyncCallback ( CFSocketRef __unused s , CFSocketCallBackT
 **Call shape [`redisMacOSAsyncCallback`](../db.lm2#L16995):**
 
 ```lm2
-db\redis\hiredis\redisMacOSAsyncCallback(input_s input_callbackType input_address input_data input_info)
+db.redis\hiredis\redisMacOSAsyncCallback(input_s input_callbackType input_address input_data input_info)
 ```
 
 **Implementation in header:** [macosx.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-88) · [LMX adapter: db.lm2:16983](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16983)
@@ -5731,7 +5731,7 @@ static int redisMacOSAttach ( redisAsyncContext * redisAsyncCtx , CFRunLoopRef r
 **Call shape [`redisMacOSAttach`](../db.lm2#L17731):**
 
 ```lm2
-db\redis\hiredis\redisMacOSAttach(input_redisAsyncCtx input_runLoop)
+db.redis\hiredis\redisMacOSAttach(input_redisAsyncCtx input_runLoop)
 ```
 
 **Implementation in header:** [macosx.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-105) · [LMX adapter: db.lm2:17724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17724)
@@ -5759,7 +5759,7 @@ static void redisMacOSCleanup ( void * privdata )
 **Call shape [`redisMacOSCleanup`](../db.lm2#L19103):**
 
 ```lm2
-db\redis\hiredis\redisMacOSCleanup(input_privdata)
+db.redis\hiredis\redisMacOSCleanup(input_privdata)
 ```
 
 **Implementation in header:** [macosx.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-83) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
@@ -5787,7 +5787,7 @@ static void redisMacOSDelRead ( void * privdata )
 **Call shape [`redisMacOSDelRead`](../db.lm2#L19108):**
 
 ```lm2
-db\redis\hiredis\redisMacOSDelRead(input_privdata)
+db.redis\hiredis\redisMacOSDelRead(input_privdata)
 ```
 
 **Implementation in header:** [macosx.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-68) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
@@ -5815,7 +5815,7 @@ static void redisMacOSDelWrite ( void * privdata )
 **Call shape [`redisMacOSDelWrite`](../db.lm2#L19113):**
 
 ```lm2
-db\redis\hiredis\redisMacOSDelWrite(input_privdata)
+db.redis\hiredis\redisMacOSDelWrite(input_privdata)
 ```
 
 **Implementation in header:** [macosx.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-78) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
@@ -5843,7 +5843,7 @@ static inline void redisModuleAddRead ( void * privdata )
 **Call shape [`redisModuleAddRead`](../db.lm2#L19118):**
 
 ```lm2
-db\redis\hiredis\redisModuleAddRead(input_privdata)
+db.redis\hiredis\redisModuleAddRead(input_privdata)
 ```
 
 **Implementation in header:** [redismoduleapi.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-36) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
@@ -5871,7 +5871,7 @@ static inline void redisModuleAddWrite ( void * privdata )
 **Call shape [`redisModuleAddWrite`](../db.lm2#L19123):**
 
 ```lm2
-db\redis\hiredis\redisModuleAddWrite(input_privdata)
+db.redis\hiredis\redisModuleAddWrite(input_privdata)
 ```
 
 **Implementation in header:** [redismoduleapi.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-52) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
@@ -5902,7 +5902,7 @@ static inline int redisModuleAttach ( redisAsyncContext * ac , RedisModuleCtx * 
 **Call shape [`redisModuleAttach`](../db.lm2#L17758):**
 
 ```lm2
-db\redis\hiredis\redisModuleAttach(input_ac input_module_ctx)
+db.redis\hiredis\redisModuleAttach(input_ac input_module_ctx)
 ```
 
 **Implementation in header:** [redismoduleapi.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-113) · [LMX adapter: db.lm2:17750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17750)
@@ -5930,7 +5930,7 @@ static inline void redisModuleCleanup ( void * privdata )
 **Call shape [`redisModuleCleanup`](../db.lm2#L19128):**
 
 ```lm2
-db\redis\hiredis\redisModuleCleanup(input_privdata)
+db.redis\hiredis\redisModuleCleanup(input_privdata)
 ```
 
 **Implementation in header:** [redismoduleapi.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-76) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
@@ -5960,7 +5960,7 @@ static inline int redisModuleCompatibilityCheck ( void )
 **Call shape [`redisModuleCompatibilityCheck`](../db.lm2#L18842):**
 
 ```lm2
-db\redis\hiredis\redisModuleCompatibilityCheck()
+db.redis\hiredis\redisModuleCompatibilityCheck()
 ```
 
 **Implementation in header:** [redismoduleapi.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-103) · [LMX adapter: db.lm2:18830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18830)
@@ -5988,7 +5988,7 @@ static inline void redisModuleDelRead ( void * privdata )
 **Call shape [`redisModuleDelRead`](../db.lm2#L19133):**
 
 ```lm2
-db\redis\hiredis\redisModuleDelRead(input_privdata)
+db.redis\hiredis\redisModuleDelRead(input_privdata)
 ```
 
 **Implementation in header:** [redismoduleapi.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-44) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
@@ -6016,7 +6016,7 @@ static inline void redisModuleDelWrite ( void * privdata )
 **Call shape [`redisModuleDelWrite`](../db.lm2#L19138):**
 
 ```lm2
-db\redis\hiredis\redisModuleDelWrite(input_privdata)
+db.redis\hiredis\redisModuleDelWrite(input_privdata)
 ```
 
 **Implementation in header:** [redismoduleapi.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-60) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
@@ -6046,7 +6046,7 @@ static inline void redisModuleReadEvent ( int fd , void * privdata , int mask )
 **Call shape [`redisModuleReadEvent`](../db.lm2#L17415):**
 
 ```lm2
-db\redis\hiredis\redisModuleReadEvent(input_fd input_privdata input_mask)
+db.redis\hiredis\redisModuleReadEvent(input_fd input_privdata input_mask)
 ```
 
 **Implementation in header:** [redismoduleapi.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-20) · [LMX adapter: db.lm2:17407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17407)
@@ -6075,7 +6075,7 @@ static inline void redisModuleSetTimeout ( void * privdata , struct timeval tv )
 **Call shape [`redisModuleSetTimeout`](../db.lm2#L17572):**
 
 ```lm2
-db\redis\hiredis\redisModuleSetTimeout(input_privdata input_tv)
+db.redis\hiredis\redisModuleSetTimeout(input_privdata input_tv)
 ```
 
 **Implementation in header:** [redismoduleapi.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-92) · [LMX adapter: db.lm2:17537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17537)
@@ -6103,7 +6103,7 @@ static inline void redisModuleStopTimer ( void * privdata )
 **Call shape [`redisModuleStopTimer`](../db.lm2#L19143):**
 
 ```lm2
-db\redis\hiredis\redisModuleStopTimer(input_privdata)
+db.redis\hiredis\redisModuleStopTimer(input_privdata)
 ```
 
 **Implementation in header:** [redismoduleapi.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-68) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
@@ -6132,7 +6132,7 @@ static inline void redisModuleTimeout ( RedisModuleCtx * ctx , void * privdata )
 **Call shape [`redisModuleTimeout`](../db.lm2#L17490):**
 
 ```lm2
-db\redis\hiredis\redisModuleTimeout(input_ctx input_privdata)
+db.redis\hiredis\redisModuleTimeout(input_ctx input_privdata)
 ```
 
 **Implementation in header:** [redismoduleapi.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-84) · [LMX adapter: db.lm2:17484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17484)
@@ -6162,7 +6162,7 @@ static inline void redisModuleWriteEvent ( int fd , void * privdata , int mask )
 **Call shape [`redisModuleWriteEvent`](../db.lm2#L17422):**
 
 ```lm2
-db\redis\hiredis\redisModuleWriteEvent(input_fd input_privdata input_mask)
+db.redis\hiredis\redisModuleWriteEvent(input_fd input_privdata input_mask)
 ```
 
 **Implementation in header:** [redismoduleapi.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-28) · [LMX adapter: db.lm2:17407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17407)
@@ -6190,7 +6190,7 @@ void redisNetClose ( redisContext * c )
 **Call shape [`redisNetClose`](../db.lm2#L19449):**
 
 ```lm2
-db\redis\hiredis\redisNetClose(input_c)
+db.redis\hiredis\redisNetClose(input_c)
 ```
 
 **C implementation:** [net.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=en#line-76)
@@ -6222,7 +6222,7 @@ ssize_t redisNetRead ( redisContext * c , char * buf , size_t bufcap )
 **Call shape [`redisNetRead`](../db.lm2#L18105):**
 
 ```lm2
-db\redis\hiredis\redisNetRead(input_c input_buf input_bufcap)
+db.redis\hiredis\redisNetRead(input_c input_buf input_bufcap)
 ```
 
 **C implementation:** [net.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=en#line-83)
@@ -6252,7 +6252,7 @@ ssize_t redisNetWrite ( redisContext * c )
 **Call shape [`redisNetWrite`](../db.lm2#L19427):**
 
 ```lm2
-db\redis\hiredis\redisNetWrite(input_c)
+db.redis\hiredis\redisNetWrite(input_c)
 ```
 
 **C implementation:** [net.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=en#line-105)
@@ -6280,7 +6280,7 @@ static void redisPollAddRead ( void * data )
 **Call shape [`redisPollAddRead`](../db.lm2#L18910):**
 
 ```lm2
-db\redis\hiredis\redisPollAddRead(input_data)
+db.redis\hiredis\redisPollAddRead(input_data)
 ```
 
 **Implementation in header:** [poll.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-129) · [LMX adapter: db.lm2:18906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18906)
@@ -6308,7 +6308,7 @@ static void redisPollAddWrite ( void * data )
 **Call shape [`redisPollAddWrite`](../db.lm2#L18915):**
 
 ```lm2
-db\redis\hiredis\redisPollAddWrite(input_data)
+db.redis\hiredis\redisPollAddWrite(input_data)
 ```
 
 **Implementation in header:** [poll.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-139) · [LMX adapter: db.lm2:18906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18906)
@@ -6358,7 +6358,7 @@ This example uses Redis at 127.0.0.1:6379. The last argument supplies the value 
 **Call shape [`redisPollAttach`](../db.lm2#L19329):**
 
 ```lm2
-db\redis\hiredis\redisPollAttach(input_ac)
+db.redis\hiredis\redisPollAttach(input_ac)
 ```
 
 **Implementation in header:** [poll.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-166) · [LMX adapter: db.lm2:19319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19319)
@@ -6386,7 +6386,7 @@ static void redisPollCleanup ( void * data )
 **Call shape [`redisPollCleanup`](../db.lm2#L18920):**
 
 ```lm2
-db\redis\hiredis\redisPollCleanup(input_data)
+db.redis\hiredis\redisPollCleanup(input_data)
 ```
 
 **Implementation in header:** [poll.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-149) · [LMX adapter: db.lm2:18906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18906)
@@ -6414,7 +6414,7 @@ static void redisPollDelRead ( void * data )
 **Call shape [`redisPollDelRead`](../db.lm2#L18925):**
 
 ```lm2
-db\redis\hiredis\redisPollDelRead(input_data)
+db.redis\hiredis\redisPollDelRead(input_data)
 ```
 
 **Implementation in header:** [poll.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-134) · [LMX adapter: db.lm2:18906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18906)
@@ -6442,7 +6442,7 @@ static void redisPollDelWrite ( void * data )
 **Call shape [`redisPollDelWrite`](../db.lm2#L18930):**
 
 ```lm2
-db\redis\hiredis\redisPollDelWrite(input_data)
+db.redis\hiredis\redisPollDelWrite(input_data)
 ```
 
 **Implementation in header:** [poll.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-144) · [LMX adapter: db.lm2:18906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18906)
@@ -6470,7 +6470,7 @@ static double redisPollGetNow ( void )
 **Call shape [`redisPollGetNow`](../db.lm2#L18818):**
 
 ```lm2
-db\redis\hiredis\redisPollGetNow()
+db.redis\hiredis\redisPollGetNow()
 ```
 
 <a id="worked-capi_747b5fe698787578"></a>
@@ -6479,7 +6479,7 @@ db\redis\hiredis\redisPollGetNow()
 Measure how far the result of `redisPollGetNow` lies from `reference`.
 
 ```lm2
-double: observed := db\redis\hiredis\redisPollGetNow(), difference := observed - reference
+double: observed := db.redis\hiredis\redisPollGetNow(), difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -6510,7 +6510,7 @@ static void redisPollScheduleTimer ( void * data , struct timeval tv )
 **Call shape [`redisPollScheduleTimer`](../db.lm2#L17533):**
 
 ```lm2
-db\redis\hiredis\redisPollScheduleTimer(input_data input_tv)
+db.redis\hiredis\redisPollScheduleTimer(input_data input_tv)
 ```
 
 **Implementation in header:** [poll.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-159) · [LMX adapter: db.lm2:17526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17526)
@@ -6559,7 +6559,7 @@ This example uses Redis at 127.0.0.1:6379. The last argument supplies the value 
 **Call shape [`redisPollTick`](../db.lm2#L17745):**
 
 ```lm2
-db\redis\hiredis\redisPollTick(input_ac input_timeout)
+db.redis\hiredis\redisPollTick(input_ac input_timeout)
 ```
 
 **Implementation in header:** [poll.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-52) · [LMX adapter: db.lm2:17736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17736)
@@ -6589,7 +6589,7 @@ static double redisPollTimevalToDouble ( struct timeval * tv )
 **Call shape [`redisPollTimevalToDouble`](../db.lm2#L19520):**
 
 ```lm2
-db\redis\hiredis\redisPollTimevalToDouble(input_tv)
+db.redis\hiredis\redisPollTimevalToDouble(input_tv)
 ```
 
 **Implementation in header:** [poll.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-28) · [LMX adapter: db.lm2:19514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19514)
@@ -6617,7 +6617,7 @@ redisReader * redisReaderCreate ( void )
 **Call shape [`redisReaderCreate`](../db.lm2#L18850):**
 
 ```lm2
-db\redis\hiredis\redisReaderCreate()
+db.redis\hiredis\redisReaderCreate()
 ```
 
 **C implementation:** [hiredis.c:707](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-707)
@@ -6649,7 +6649,7 @@ redisReader * redisReaderCreateWithFunctions ( redisReplyObjectFunctions * fn )
 **Call shape [`redisReaderCreateWithFunctions`](../db.lm2#L19489):**
 
 ```lm2
-db\redis\hiredis\redisReaderCreateWithFunctions(input_fn)
+db.redis\hiredis\redisReaderCreateWithFunctions(input_fn)
 ```
 
 <a id="worked-capi_b43120338b695dd9"></a>
@@ -6658,7 +6658,7 @@ db\redis\hiredis\redisReaderCreateWithFunctions(input_fn)
 Save the address returned by `redisReaderCreateWithFunctions` and check it before accessing the data.
 
 ```lm2
-address :@db\redis\hiredis\redisReader db\redis\hiredis\redisReaderCreateWithFunctions(fn)
+address :@db.redis\hiredis\redisReader db.redis\hiredis\redisReaderCreateWithFunctions(fn)
 hasAddress :int (address != 0)
 ```
 
@@ -6693,7 +6693,7 @@ int redisReaderFeed ( redisReader * r , const char * buf , size_t len )
 **Call shape [`redisReaderFeed`](../db.lm2#L18224):**
 
 ```lm2
-db\redis\hiredis\redisReaderFeed(input_r input_buf input_len)
+db.redis\hiredis\redisReaderFeed(input_r input_buf input_len)
 ```
 
 **C implementation:** [read.c:789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.c&lang=en#line-789)
@@ -6715,19 +6715,19 @@ include: "../bindings/extensions/databases_hiredis.lm2"
 HiredisResp:
     return: int
     run:
-        reader :@db\redis\hiredis\redisReader db\redis\redisReaderCreate()
+        reader :@db.redis\hiredis\redisReader db.redis\redisReaderCreate()
         decoded :@ 0
         Standard\assert(reader != 0)
-        Standard\assert(db\redis\redisReaderFeed(reader, "*2\r\n$4\r\nname\r\n:4", 16) = HiredisNative\REDIS_OK())
-        Standard\assert(db\redis\redisReaderGetReply(reader, @decoded) = HiredisNative\REDIS_OK() && decoded = 0)
-        Standard\assert(db\redis\redisReaderFeed(reader, "2\r\n", 3) = HiredisNative\REDIS_OK())
-        Standard\assert(db\redis\redisReaderGetReply(reader, @decoded) = HiredisNative\REDIS_OK() && decoded != 0)
+        Standard\assert(db.redis\redisReaderFeed(reader, "*2\r\n$4\r\nname\r\n:4", 16) = HiredisNative\REDIS_OK())
+        Standard\assert(db.redis\redisReaderGetReply(reader, @decoded) = HiredisNative\REDIS_OK() && decoded = 0)
+        Standard\assert(db.redis\redisReaderFeed(reader, "2\r\n", 3) = HiredisNative\REDIS_OK())
+        Standard\assert(db.redis\redisReaderGetReply(reader, @decoded) = HiredisNative\REDIS_OK() && decoded != 0)
         reply :@HiredisNative\Reply (cast: (@(HiredisNative\Reply)) decoded)
         Standard\assert(reply\type = HiredisNative\REDIS_REPLY_ARRAY() && reply\elements = 2)
         Standard\assert(reply\element[0]\type = HiredisNative\REDIS_REPLY_STRING() && Standard\strcmp(reply\element[0]\str, "name") = 0)
         Standard\assert(reply\element[1]\type = HiredisNative\REDIS_REPLY_INTEGER() && reply\element[1]\integer = 42)
-        db\redis\freeReplyObject(reply)
-        db\redis\redisReaderFree(reader)
+        db.redis\freeReplyObject(reply)
+        db.redis\redisReaderFree(reader)
         Standard\puts("RESP reply: name, 42")
         return: 0
 ```
@@ -6755,7 +6755,7 @@ void redisReaderFree ( redisReader * r )
 **Call shape [`redisReaderFree`](../db.lm2#L19478):**
 
 ```lm2
-db\redis\hiredis\redisReaderFree(input_r)
+db.redis\hiredis\redisReaderFree(input_r)
 ```
 
 **C implementation:** [read.c:769](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.c&lang=en#line-769)
@@ -6786,7 +6786,7 @@ int redisReaderGetReply ( redisReader * r , void * * reply )
 **Call shape [`redisReaderGetReply`](../db.lm2#L18236):**
 
 ```lm2
-db\redis\hiredis\redisReaderGetReply(input_r input_reply)
+db.redis\hiredis\redisReaderGetReply(input_r input_reply)
 ```
 
 **C implementation:** [read.c:820](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.c&lang=en#line-820)
@@ -6818,7 +6818,7 @@ int redisReconnect ( redisContext * c )
 **Call shape [`redisReconnect`](../db.lm2#L19413):**
 
 ```lm2
-db\redis\hiredis\redisReconnect(input_c)
+db.redis\hiredis\redisReconnect(input_c)
 ```
 
 <a id="worked-capi_44152a5735857fa5"></a>
@@ -6827,7 +6827,7 @@ db\redis\hiredis\redisReconnect(input_c)
 Compare the result of `redisReconnect` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := db\redis\hiredis\redisReconnect(c), matches := observed = expected
+int: observed := db.redis\hiredis\redisReconnect(c), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -6872,7 +6872,7 @@ const char * redisSSLContextGetError ( redisSSLContextError error )
 **Call shape [`redisSSLContextGetError`](../db.lm2#L18888):**
 
 ```lm2
-db\redis\hiredis\redisSSLContextGetError(input_error)
+db.redis\hiredis\redisSSLContextGetError(input_error)
 ```
 
 <a id="worked-capi_568167b3f322b8d6"></a>
@@ -6881,7 +6881,7 @@ db\redis\hiredis\redisSSLContextGetError(input_error)
 Save the address returned by `redisSSLContextGetError` and check it before accessing the data.
 
 ```lm2
-const: address :@char db\redis\hiredis\redisSSLContextGetError(givenError)
+const: address :@char db.redis\hiredis\redisSSLContextGetError(givenError)
 hasAddress :int (address != 0)
 ```
 
@@ -6924,7 +6924,7 @@ redisPushFn * redisSetPushCallback ( redisContext * c , redisPushFn * fn )
 **Call shape [`redisSetPushCallback`](../db.lm2#L18142):**
 
 ```lm2
-db\redis\hiredis\redisSetPushCallback(input_c input_fn)
+db.redis\hiredis\redisSetPushCallback(input_c input_fn)
 ```
 
 **C implementation:** [hiredis.c:972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-972)
@@ -6954,7 +6954,7 @@ int redisSetTcpNoDelay ( redisContext * c )
 **Call shape [`redisSetTcpNoDelay`](../db.lm2#L19418):**
 
 ```lm2
-db\redis\hiredis\redisSetTcpNoDelay(input_c)
+db.redis\hiredis\redisSetTcpNoDelay(input_c)
 ```
 
 **C implementation:** [net.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=en#line-255)
@@ -6987,7 +6987,7 @@ int redisSetTcpUserTimeout ( redisContext * c , unsigned int timeout )
 **Call shape [`redisSetTcpUserTimeout`](../db.lm2#L18210):**
 
 ```lm2
-db\redis\hiredis\redisSetTcpUserTimeout(input_c input_timeout)
+db.redis\hiredis\redisSetTcpUserTimeout(input_c input_timeout)
 ```
 
 **C implementation:** [hiredis.c:967](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-967)
@@ -7020,7 +7020,7 @@ int redisSetTimeout ( redisContext * c , const struct timeval tv )
 **Call shape [`redisSetTimeout`](../db.lm2#L18042):**
 
 ```lm2
-db\redis\hiredis\redisSetTimeout(input_c input_tv)
+db.redis\hiredis\redisSetTimeout(input_c input_tv)
 ```
 
 **C implementation:** [hiredis.c:951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-951)
@@ -7048,7 +7048,7 @@ static void redis_source_add_read ( gpointer data )
 **Call shape [`redis_source_add_read`](../db.lm2#L16926):**
 
 ```lm2
-db\redis\hiredis\redis_source_add_read(input_data)
+db.redis\hiredis\redis_source_add_read(input_data)
 ```
 
 **Implementation in header:** [glib.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-17) · [LMX adapter: db.lm2:16922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16922)
@@ -7076,7 +7076,7 @@ static void redis_source_add_write ( gpointer data )
 **Call shape [`redis_source_add_write`](../db.lm2#L16931):**
 
 ```lm2
-db\redis\hiredis\redis_source_add_write(input_data)
+db.redis\hiredis\redis_source_add_write(input_data)
 ```
 
 **Implementation in header:** [glib.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-35) · [LMX adapter: db.lm2:16922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16922)
@@ -7106,7 +7106,7 @@ static gboolean redis_source_check ( GSource * source )
 **Call shape [`redis_source_check`](../db.lm2#L19215):**
 
 ```lm2
-db\redis\hiredis\redis_source_check(input_source)
+db.redis\hiredis\redis_source_check(input_source)
 ```
 
 **Implementation in header:** [glib.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-81) · [LMX adapter: db.lm2:19209](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19209)
@@ -7134,7 +7134,7 @@ static void redis_source_cleanup ( gpointer data )
 **Call shape [`redis_source_cleanup`](../db.lm2#L16936):**
 
 ```lm2
-db\redis\hiredis\redis_source_cleanup(input_data)
+db.redis\hiredis\redis_source_cleanup(input_data)
 ```
 
 **Implementation in header:** [glib.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-53) · [LMX adapter: db.lm2:16922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16922)
@@ -7162,7 +7162,7 @@ static void redis_source_del_read ( gpointer data )
 **Call shape [`redis_source_del_read`](../db.lm2#L16941):**
 
 ```lm2
-db\redis\hiredis\redis_source_del_read(input_data)
+db.redis\hiredis\redis_source_del_read(input_data)
 ```
 
 **Implementation in header:** [glib.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-26) · [LMX adapter: db.lm2:16922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16922)
@@ -7190,7 +7190,7 @@ static void redis_source_del_write ( gpointer data )
 **Call shape [`redis_source_del_write`](../db.lm2#L16946):**
 
 ```lm2
-db\redis\hiredis\redis_source_del_write(input_data)
+db.redis\hiredis\redis_source_del_write(input_data)
 ```
 
 **Implementation in header:** [glib.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-44) · [LMX adapter: db.lm2:16922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16922)
@@ -7222,7 +7222,7 @@ static gboolean redis_source_dispatch ( GSource * source , GSourceFunc callback 
 **Call shape [`redis_source_dispatch`](../db.lm2#L17466):**
 
 ```lm2
-db\redis\hiredis\redis_source_dispatch(input_source input_callback input_user_data)
+db.redis\hiredis\redis_source_dispatch(input_source input_callback input_user_data)
 ```
 
 **Implementation in header:** [glib.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-88) · [LMX adapter: db.lm2:17455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17455)
@@ -7250,7 +7250,7 @@ static void redis_source_finalize ( GSource * source )
 **Call shape [`redis_source_finalize`](../db.lm2#L19224):**
 
 ```lm2
-db\redis\hiredis\redis_source_finalize(input_source)
+db.redis\hiredis\redis_source_finalize(input_source)
 ```
 
 **Implementation in header:** [glib.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-112) · [LMX adapter: db.lm2:19219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19219)
@@ -7280,7 +7280,7 @@ static GSource * redis_source_new ( redisAsyncContext * ac )
 **Call shape [`redis_source_new`](../db.lm2#L19338):**
 
 ```lm2
-db\redis\hiredis\redis_source_new(input_ac)
+db.redis\hiredis\redis_source_new(input_ac)
 ```
 
 **Implementation in header:** [glib.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-123) · [LMX adapter: db.lm2:19333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19333)
@@ -7311,7 +7311,7 @@ static gboolean redis_source_prepare ( GSource * source , gint * timeout_ )
 **Call shape [`redis_source_prepare`](../db.lm2#L17479):**
 
 ```lm2
-db\redis\hiredis\redis_source_prepare(input_source input_timeout_)
+db.redis\hiredis\redis_source_prepare(input_source input_timeout_)
 ```
 
 **Implementation in header:** [glib.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-72) · [LMX adapter: db.lm2:17471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17471)
@@ -7345,7 +7345,7 @@ int redisvAppendCommand ( redisContext * c , const char * format , va_list ap )
 **Call shape [`redisvAppendCommand`](../db.lm2#L18004):**
 
 ```lm2
-db\redis\hiredis\redisvAppendCommand(input_c input_format input_ap)
+db.redis\hiredis\redisvAppendCommand(input_c input_format input_ap)
 ```
 
 **C implementation:** [hiredis.c:1138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1138)
@@ -7381,7 +7381,7 @@ int redisvAsyncCommand ( redisAsyncContext * ac , redisCallbackFn * fn , void * 
 **Call shape [`redisvAsyncCommand`](../db.lm2#L17820):**
 
 ```lm2
-db\redis\hiredis\redisvAsyncCommand(input_ac input_fn input_privdata input_format input_ap)
+db.redis\hiredis\redisvAsyncCommand(input_ac input_fn input_privdata input_format input_ap)
 ```
 
 **C implementation:** [async.c:970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-970)
@@ -7415,7 +7415,7 @@ void * redisvCommand ( redisContext * c , const char * format , va_list ap )
 **Call shape [`redisvCommand`](../db.lm2#L18021):**
 
 ```lm2
-db\redis\hiredis\redisvCommand(input_c input_format input_ap)
+db.redis\hiredis\redisvCommand(input_c input_format input_ap)
 ```
 
 **C implementation:** [hiredis.c:1211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1211)
@@ -7449,7 +7449,7 @@ int redisvFormatCommand ( char * * target , const char * format , va_list ap )
 **Call shape [`redisvFormatCommand`](../db.lm2#L18266):**
 
 ```lm2
-db\redis\hiredis\redisvFormatCommand(input_target input_format input_ap)
+db.redis\hiredis\redisvFormatCommand(input_target input_format input_ap)
 ```
 
 **C implementation:** [hiredis.c:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-323)
@@ -7481,7 +7481,7 @@ void * sdsAllocPtr ( sds s )
 **Call shape [`sdsAllocPtr`](../db.lm2#L19565):**
 
 ```lm2
-db\redis\hiredis\sdsAllocPtr(input_s)
+db.redis\hiredis\sdsAllocPtr(input_s)
 ```
 
 **C implementation:** [sds.c:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-290)
@@ -7513,7 +7513,7 @@ size_t sdsAllocSize ( sds s )
 **Call shape [`sdsAllocSize`](../db.lm2#L19576):**
 
 ```lm2
-db\redis\hiredis\sdsAllocSize(input_s)
+db.redis\hiredis\sdsAllocSize(input_s)
 ```
 
 <a id="worked-capi_c372b436a49df255"></a>
@@ -7522,7 +7522,7 @@ db\redis\hiredis\sdsAllocSize(input_s)
 Compare the result of `sdsAllocSize` with a threshold of 16, including the boundary.
 
 ```lm2
-measured :size_t db\redis\hiredis\sdsAllocSize(s)
+measured :size_t db.redis\hiredis\sdsAllocSize(s)
 atLeast16 :int (measured >= 16)
 ```
 
@@ -7556,7 +7556,7 @@ void sdsIncrLen ( sds s , int incr )
 **Call shape [`sdsIncrLen`](../db.lm2#L18554):**
 
 ```lm2
-db\redis\hiredis\sdsIncrLen(input_s input_incr)
+db.redis\hiredis\sdsIncrLen(input_s input_incr)
 ```
 
 <details>
@@ -7613,7 +7613,7 @@ sds sdsMakeRoomFor ( sds s , size_t addlen )
 **Call shape [`sdsMakeRoomFor`](../db.lm2#L18584):**
 
 ```lm2
-db\redis\hiredis\sdsMakeRoomFor(input_s input_addlen)
+db.redis\hiredis\sdsMakeRoomFor(input_s input_addlen)
 ```
 
 <details>
@@ -7657,7 +7657,7 @@ sds sdsRemoveFreeSpace ( sds s )
 **Call shape [`sdsRemoveFreeSpace`](../db.lm2#L19554):**
 
 ```lm2
-db\redis\hiredis\sdsRemoveFreeSpace(input_s)
+db.redis\hiredis\sdsRemoveFreeSpace(input_s)
 ```
 
 <details>
@@ -7696,7 +7696,7 @@ int sdsTest ( int argc , char * argv [ ] )
 **Call shape [`sdsTest`](../db.lm2#L17402):**
 
 ```lm2
-db\redis\hiredis\sdsTest(input_argc input_argv)
+db.redis\hiredis\sdsTest(input_argc input_argv)
 ```
 
 Source: [sds.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-281) · [LMX adapter: db.lm2:17395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17395)
@@ -7722,7 +7722,7 @@ void sds_free ( void * ptr )
 **Call shape [`sds_free`](../db.lm2#L19156):**
 
 ```lm2
-db\redis\hiredis\sds_free(input_ptr)
+db.redis\hiredis\sds_free(input_ptr)
 ```
 
 **C implementation:** [sds.c:1116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1116)
@@ -7754,7 +7754,7 @@ void * sds_malloc ( size_t size )
 **Call shape [`sds_malloc`](../db.lm2#L19640):**
 
 ```lm2
-db\redis\hiredis\sds_malloc(input_size)
+db.redis\hiredis\sds_malloc(input_size)
 ```
 
 <details>
@@ -7796,7 +7796,7 @@ void * sds_realloc ( void * ptr , size_t size )
 **Call shape [`sds_realloc`](../db.lm2#L17521):**
 
 ```lm2
-db\redis\hiredis\sds_realloc(input_ptr input_size)
+db.redis\hiredis\sds_realloc(input_ptr input_size)
 ```
 
 **C implementation:** [sds.c:1115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1115)
@@ -7828,7 +7828,7 @@ static inline size_t sdsalloc ( const sds s )
 **Call shape [`sdsalloc`](../db.lm2#L16907):**
 
 ```lm2
-db\redis\hiredis\sdsalloc(input_s)
+db.redis\hiredis\sdsalloc(input_s)
 ```
 
 **Implementation in header:** [sds.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-190) · [LMX adapter: db.lm2:16901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16901)
@@ -7858,7 +7858,7 @@ static inline size_t sdsavail ( const sds s )
 **Call shape [`sdsavail`](../db.lm2#L16912):**
 
 ```lm2
-db\redis\hiredis\sdsavail(input_s)
+db.redis\hiredis\sdsavail(input_s)
 ```
 
 **Implementation in header:** [sds.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-114) · [LMX adapter: db.lm2:16901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16901)
@@ -7891,7 +7891,7 @@ sds sdscat ( sds s , const char * t )
 **Call shape [`sdscat`](../db.lm2#L18441):**
 
 ```lm2
-db\redis\hiredis\sdscat(input_s input_t)
+db.redis\hiredis\sdscat(input_s input_t)
 ```
 
 <details>
@@ -7963,7 +7963,7 @@ sds sdscatlen ( sds s , const void * t , size_t len )
 **Call shape [`sdscatlen`](../db.lm2#L18541):**
 
 ```lm2
-db\redis\hiredis\sdscatlen(input_s input_t input_len)
+db.redis\hiredis\sdscatlen(input_s input_t input_len)
 ```
 
 <details>
@@ -8035,7 +8035,7 @@ sds sdscatrepr ( sds s , const char * p , size_t len )
 **Call shape [`sdscatrepr`](../db.lm2#L18482):**
 
 ```lm2
-db\redis\hiredis\sdscatrepr(input_s input_p input_len)
+db.redis\hiredis\sdscatrepr(input_s input_p input_len)
 ```
 
 <details>
@@ -8076,7 +8076,7 @@ sds sdscatsds ( sds s , const sds t )
 **Call shape [`sdscatsds`](../db.lm2#L18525):**
 
 ```lm2
-db\redis\hiredis\sdscatsds(input_s input_t)
+db.redis\hiredis\sdscatsds(input_s input_t)
 ```
 
 <details>
@@ -8118,7 +8118,7 @@ sds sdscatvprintf ( sds s , const char * fmt , va_list ap )
 **Call shape [`sdscatvprintf`](../db.lm2#L18512):**
 
 ```lm2
-db\redis\hiredis\sdscatvprintf(input_s input_fmt input_ap)
+db.redis\hiredis\sdscatvprintf(input_s input_fmt input_ap)
 ```
 
 **C implementation:** [sds.c:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-506)
@@ -8148,7 +8148,7 @@ void sdsclear ( sds s )
 **Call shape [`sdsclear`](../db.lm2#L19587):**
 
 ```lm2
-db\redis\hiredis\sdsclear(input_s)
+db.redis\hiredis\sdsclear(input_s)
 ```
 
 **C implementation:** [sds.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-186)
@@ -8187,7 +8187,7 @@ the smaller one.
 **Call shape [`sdscmp`](../db.lm2#L16887):**
 
 ```lm2
-db\redis\hiredis\sdscmp(input_s1 input_s2)
+db.redis\hiredis\sdscmp(input_s1 input_s2)
 ```
 
 **C implementation:** [sds.c:784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-784)
@@ -8220,7 +8220,7 @@ sds sdscpy ( sds s , const char * t )
 **Call shape [`sdscpy`](../db.lm2#L18449):**
 
 ```lm2
-db\redis\hiredis\sdscpy(input_s input_t)
+db.redis\hiredis\sdscpy(input_s input_t)
 ```
 
 **C implementation:** [sds.c:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-423)
@@ -8254,7 +8254,7 @@ sds sdscpylen ( sds s , const char * t , size_t len )
 **Call shape [`sdscpylen`](../db.lm2#L18497):**
 
 ```lm2
-db\redis\hiredis\sdscpylen(input_s input_t input_len)
+db.redis\hiredis\sdscpylen(input_s input_t input_len)
 ```
 
 **C implementation:** [sds.c:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-410)
@@ -8286,7 +8286,7 @@ sds sdsdup ( const sds s )
 **Call shape [`sdsdup`](../db.lm2#L16897):**
 
 ```lm2
-db\redis\hiredis\sdsdup(input_s)
+db.redis\hiredis\sdsdup(input_s)
 ```
 
 **C implementation:** [sds.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-153)
@@ -8316,7 +8316,7 @@ sds sdsempty ( void )
 **Call shape [`sdsempty`](../db.lm2#L18859):**
 
 ```lm2
-db\redis\hiredis\sdsempty()
+db.redis\hiredis\sdsempty()
 ```
 
 **C implementation:** [sds.c:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-142)
@@ -8346,7 +8346,7 @@ void sdsfree ( sds s )
 **Call shape [`sdsfree`](../db.lm2#L19593):**
 
 ```lm2
-db\redis\hiredis\sdsfree(input_s)
+db.redis\hiredis\sdsfree(input_s)
 ```
 
 **C implementation:** [sds.c:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-158)
@@ -8377,7 +8377,7 @@ void sdsfreesplitres ( sds * tokens , int count )
 **Call shape [`sdsfreesplitres`](../db.lm2#L18342):**
 
 ```lm2
-db\redis\hiredis\sdsfreesplitres(input_tokens input_count)
+db.redis\hiredis\sdsfreesplitres(input_tokens input_count)
 ```
 
 **C implementation:** [sds.c:862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-862)
@@ -8409,7 +8409,7 @@ sds sdsfromlonglong ( long long value )
 **Call shape [`sdsfromlonglong`](../db.lm2#L16978):**
 
 ```lm2
-db\redis\hiredis\sdsfromlonglong(input_value)
+db.redis\hiredis\sdsfromlonglong(input_value)
 ```
 
 <details>
@@ -8449,7 +8449,7 @@ sds sdsgrowzero ( sds s , size_t len )
 **Call shape [`sdsgrowzero`](../db.lm2#L18607):**
 
 ```lm2
-db\redis\hiredis\sdsgrowzero(input_s input_len)
+db.redis\hiredis\sdsgrowzero(input_s input_len)
 ```
 
 <details>
@@ -8486,7 +8486,7 @@ static inline void sdsinclen ( sds s , size_t inc )
 **Call shape [`sdsinclen`](../db.lm2#L18594):**
 
 ```lm2
-db\redis\hiredis\sdsinclen(input_s input_inc)
+db.redis\hiredis\sdsinclen(input_s input_inc)
 ```
 
 **Implementation in header:** [sds.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-164) · [LMX adapter: db.lm2:18588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18588)
@@ -8520,7 +8520,7 @@ sds sdsjoin ( char * * argv , int argc , char * sep )
 **Call shape [`sdsjoin`](../db.lm2#L18300):**
 
 ```lm2
-db\redis\hiredis\sdsjoin(input_argv input_argc input_sep)
+db.redis\hiredis\sdsjoin(input_argv input_argc input_sep)
 ```
 
 **C implementation:** [sds.c:1086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1086)
@@ -8555,7 +8555,7 @@ sds sdsjoinsds ( sds * argv , int argc , const char * sep , size_t seplen )
 **Call shape [`sdsjoinsds`](../db.lm2#L18378):**
 
 ```lm2
-db\redis\hiredis\sdsjoinsds(input_argv input_argc input_sep input_seplen)
+db.redis\hiredis\sdsjoinsds(input_argv input_argc input_sep input_seplen)
 ```
 
 **C implementation:** [sds.c:1098](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1098)
@@ -8585,7 +8585,7 @@ static inline size_t sdslen ( const sds s )
 **Call shape [`sdslen`](../db.lm2#L16917):**
 
 ```lm2
-db\redis\hiredis\sdslen(input_s)
+db.redis\hiredis\sdslen(input_s)
 ```
 
 **Implementation in header:** [sds.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-97) · [LMX adapter: db.lm2:16901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16901)
@@ -8620,7 +8620,7 @@ sds sdsmapchars ( sds s , const char * from , const char * to , size_t setlen )
 **Call shape [`sdsmapchars`](../db.lm2#L18466):**
 
 ```lm2
-db\redis\hiredis\sdsmapchars(input_s input_from input_to input_setlen)
+db.redis\hiredis\sdsmapchars(input_s input_from input_to input_setlen)
 ```
 
 <details>
@@ -8663,7 +8663,7 @@ sds sdsnew ( const char * init )
 **Call shape [`sdsnew`](../db.lm2#L16840):**
 
 ```lm2
-db\redis\hiredis\sdsnew(input_init)
+db.redis\hiredis\sdsnew(input_init)
 ```
 
 **C implementation:** [sds.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-147)
@@ -8696,7 +8696,7 @@ sds sdsnewlen ( const void * init , size_t initlen )
 **Call shape [`sdsnewlen`](../db.lm2#L17377):**
 
 ```lm2
-db\redis\hiredis\sdsnewlen(input_init input_initlen)
+db.redis\hiredis\sdsnewlen(input_init input_initlen)
 ```
 
 <details>
@@ -8750,7 +8750,7 @@ sdsrange(s,1,-1); => "ello World"
 **Call shape [`sdsrange`](../db.lm2#L18571):**
 
 ```lm2
-db\redis\hiredis\sdsrange(input_s input_start input_end)
+db.redis\hiredis\sdsrange(input_s input_start input_end)
 ```
 
 <details>
@@ -8792,7 +8792,7 @@ static inline void sdssetalloc ( sds s , size_t newlen )
 **Call shape [`sdssetalloc`](../db.lm2#L18617):**
 
 ```lm2
-db\redis\hiredis\sdssetalloc(input_s input_newlen)
+db.redis\hiredis\sdssetalloc(input_s input_newlen)
 ```
 
 **Implementation in header:** [sds.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-207) · [LMX adapter: db.lm2:18611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18611)
@@ -8821,7 +8821,7 @@ static inline void sdssetlen ( sds s , size_t newlen )
 **Call shape [`sdssetlen`](../db.lm2#L18623):**
 
 ```lm2
-db\redis\hiredis\sdssetlen(input_s input_newlen)
+db.redis\hiredis\sdssetlen(input_s input_newlen)
 ```
 
 **Implementation in header:** [sds.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-140) · [LMX adapter: db.lm2:18611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18611)
@@ -8854,7 +8854,7 @@ sds * sdssplitargs ( const char * line , int * argc )
 **Call shape [`sdssplitargs`](../db.lm2#L17350):**
 
 ```lm2
-db\redis\hiredis\sdssplitargs(input_line input_argc)
+db.redis\hiredis\sdssplitargs(input_line input_argc)
 ```
 
 <details>
@@ -8911,7 +8911,7 @@ sds * sdssplitlen ( const char * s , int len , const char * sep , int seplen , i
 **Call shape [`sdssplitlen`](../db.lm2#L17322):**
 
 ```lm2
-db\redis\hiredis\sdssplitlen(input_s input_len input_sep input_seplen input_count)
+db.redis\hiredis\sdssplitlen(input_s input_len input_sep input_seplen input_count)
 ```
 
 <details>
@@ -8958,7 +8958,7 @@ void sdstolower ( sds s )
 **Call shape [`sdstolower`](../db.lm2#L19599):**
 
 ```lm2
-db\redis\hiredis\sdstolower(input_s)
+db.redis\hiredis\sdstolower(input_s)
 ```
 
 **C implementation:** [sds.c:760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-760)
@@ -8988,7 +8988,7 @@ void sdstoupper ( sds s )
 **Call shape [`sdstoupper`](../db.lm2#L19605):**
 
 ```lm2
-db\redis\hiredis\sdstoupper(input_s)
+db.redis\hiredis\sdstoupper(input_s)
 ```
 
 **C implementation:** [sds.c:767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-767)
@@ -9021,7 +9021,7 @@ sds sdstrim ( sds s , const char * cset )
 **Call shape [`sdstrim`](../db.lm2#L18429):**
 
 ```lm2
-db\redis\hiredis\sdstrim(input_s input_cset)
+db.redis\hiredis\sdstrim(input_s input_cset)
 ```
 
 <details>
@@ -9067,7 +9067,7 @@ void sdsupdatelen ( sds s )
 **Call shape [`sdsupdatelen`](../db.lm2#L19612):**
 
 ```lm2
-db\redis\hiredis\sdsupdatelen(input_s)
+db.redis\hiredis\sdsupdatelen(input_s)
 ```
 
 <details>
@@ -9116,7 +9116,7 @@ int win32_bind ( SOCKET sockfd , const struct sockaddr * addr , socklen_t addrle
 **Call shape [`win32_bind`](../db.lm2#L17091):**
 
 ```lm2
-db\redis\hiredis\win32_bind(input_sockfd input_addr input_addrlen)
+db.redis\hiredis\win32_bind(input_sockfd input_addr input_addrlen)
 ```
 
 **C implementation:** [sockcompat.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-171)
@@ -9146,7 +9146,7 @@ int win32_close ( SOCKET fd )
 **Call shape [`win32_close`](../db.lm2#L16829):**
 
 ```lm2
-db\redis\hiredis\win32_close(input_fd)
+db.redis\hiredis\win32_close(input_fd)
 ```
 
 **C implementation:** [sockcompat.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-240)
@@ -9178,7 +9178,7 @@ int win32_connect ( SOCKET sockfd , const struct sockaddr * addr , socklen_t add
 **Call shape [`win32_connect`](../db.lm2#L17098):**
 
 ```lm2
-db\redis\hiredis\win32_connect(input_sockfd input_addr input_addrlen)
+db.redis\hiredis\win32_connect(input_sockfd input_addr input_addrlen)
 ```
 
 **C implementation:** [sockcompat.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-177)
@@ -9206,7 +9206,7 @@ void win32_freeaddrinfo ( struct addrinfo * res )
 **Call shape [`win32_freeaddrinfo`](../db.lm2#L19509):**
 
 ```lm2
-db\redis\hiredis\win32_freeaddrinfo(input_res)
+db.redis\hiredis\win32_freeaddrinfo(input_res)
 ```
 
 **C implementation:** [sockcompat.c:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-149)
@@ -9236,7 +9236,7 @@ const char * win32_gai_strerror ( int errcode )
 **Call shape [`win32_gai_strerror`](../db.lm2#L16967):**
 
 ```lm2
-db\redis\hiredis\win32_gai_strerror(input_errcode)
+db.redis\hiredis\win32_gai_strerror(input_errcode)
 ```
 
 **C implementation:** [sockcompat.c:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-134)
@@ -9271,7 +9271,7 @@ int win32_getaddrinfo ( const char * node , const char * service , const struct 
 **Call shape [`win32_getaddrinfo`](../db.lm2#L17146):**
 
 ```lm2
-db\redis\hiredis\win32_getaddrinfo(input_node input_service input_hints input_res)
+db.redis\hiredis\win32_getaddrinfo(input_node input_service input_hints input_res)
 ```
 
 **C implementation:** [sockcompat.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-115)
@@ -9305,7 +9305,7 @@ int win32_getsockopt ( SOCKET sockfd , int level , int optname , void * optval ,
 **Call shape [`win32_getsockopt`](../db.lm2#L17059):**
 
 ```lm2
-db\redis\hiredis\win32_getsockopt(input_sockfd input_level input_optname input_optval input_optlen)
+db.redis\hiredis\win32_getsockopt(input_sockfd input_level input_optname input_optval input_optlen)
 ```
 
 **C implementation:** [sockcompat.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-198)
@@ -9337,7 +9337,7 @@ int win32_ioctl ( SOCKET fd , unsigned long request , unsigned long * argp )
 **Call shape [`win32_ioctl`](../db.lm2#L17112):**
 
 ```lm2
-db\redis\hiredis\win32_ioctl(input_fd input_request input_argp)
+db.redis\hiredis\win32_ioctl(input_fd input_request input_argp)
 ```
 
 **C implementation:** [sockcompat.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-165)
@@ -9369,7 +9369,7 @@ int win32_poll ( struct pollfd * fds , nfds_t nfds , int timeout )
 **Call shape [`win32_poll`](../db.lm2#L18392):**
 
 ```lm2
-db\redis\hiredis\win32_poll(input_fds input_nfds input_timeout)
+db.redis\hiredis\win32_poll(input_fds input_nfds input_timeout)
 ```
 
 **C implementation:** [sockcompat.c:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-258)
@@ -9402,7 +9402,7 @@ ssize_t win32_recv ( SOCKET sockfd , void * buf , size_t len , int flags )
 **Call shape [`win32_recv`](../db.lm2#L17077):**
 
 ```lm2
-db\redis\hiredis\win32_recv(input_sockfd input_buf input_len input_flags)
+db.redis\hiredis\win32_recv(input_sockfd input_buf input_len input_flags)
 ```
 
 **C implementation:** [sockcompat.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-246)
@@ -9433,7 +9433,7 @@ int win32_redisKeepAlive ( SOCKET sockfd , int interval_ms )
 **Call shape [`win32_redisKeepAlive`](../db.lm2#L17025):**
 
 ```lm2
-db\redis\hiredis\win32_redisKeepAlive(input_sockfd input_interval_ms)
+db.redis\hiredis\win32_redisKeepAlive(input_sockfd input_interval_ms)
 ```
 
 **C implementation:** [sockcompat.c:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-264)
@@ -9466,7 +9466,7 @@ ssize_t win32_send ( SOCKET sockfd , const void * buf , size_t len , int flags )
 **Call shape [`win32_send`](../db.lm2#L17012):**
 
 ```lm2
-db\redis\hiredis\win32_send(input_sockfd input_buf input_len input_flags)
+db.redis\hiredis\win32_send(input_sockfd input_buf input_len input_flags)
 ```
 
 **C implementation:** [sockcompat.c:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-252)
@@ -9500,7 +9500,7 @@ int win32_setsockopt ( SOCKET sockfd , int level , int optname , const void * op
 **Call shape [`win32_setsockopt`](../db.lm2#L17042):**
 
 ```lm2
-db\redis\hiredis\win32_setsockopt(input_sockfd input_level input_optname input_optval input_optlen)
+db.redis\hiredis\win32_setsockopt(input_sockfd input_level input_optname input_optval input_optlen)
 ```
 
 **C implementation:** [sockcompat.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-227)
@@ -9532,7 +9532,7 @@ SOCKET win32_socket ( int domain , int type , int protocol )
 **Call shape [`win32_socket`](../db.lm2#L16958):**
 
 ```lm2
-db\redis\hiredis\win32_socket(input_domain input_type input_protocol)
+db.redis\hiredis\win32_socket(input_domain input_type input_protocol)
 ```
 
 **C implementation:** [sockcompat.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-153)

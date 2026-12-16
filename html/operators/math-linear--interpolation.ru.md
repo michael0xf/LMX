@@ -27,7 +27,7 @@
 | `c0`, `c1`, `t0`, `t1` | Контрольные значения Bézier либо касательные Hermite в концах кривой. |
 | `s`, `prm` | Параметр вдоль кривой; значения 0 и 1 соответствуют её концам. |
 
-- [`math\linear\bezier`](../../docs/core_catalog/bindings/math.lm2#L9299)
+- [`math.linear\bezier`](../../docs/core_catalog/bindings/math.lm2#L9299)
 
   кубическая интерполяция Безье
 
@@ -36,7 +36,7 @@
   **Форма вызова [`glm_bezier`](../../docs/core_catalog/bindings/math.lm2#L9299):**
 
   ```lm2
-  math\linear\cglm\bezier(input_s input_p0 input_c0 input_c1 input_p1)
+  math.linear\cglm\bezier(input_s input_p0 input_c0 input_c1 input_p1)
   ```
 
   <a id="worked-capi_29307a865beabd73"></a>
@@ -46,7 +46,7 @@
 
   ```lm2
   float:
-      observed := math\linear\cglm\bezier(s p0 c0 c1 p1)
+      observed := math.linear\cglm\bezier(s p0 c0 c1 p1)
       difference := observed - reference
   ```
 
@@ -75,7 +75,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\decasteljau`](../../docs/core_catalog/bindings/math.lm2#L9265)
+- [`math.linear\decasteljau`](../../docs/core_catalog/bindings/math.lm2#L9265)
 
   итерационный способ решения кубического уравнения
 
@@ -84,7 +84,7 @@
   **Форма вызова [`glm_decasteljau`](../../docs/core_catalog/bindings/math.lm2#L9265):**
 
   ```lm2
-  math\linear\cglm\decasteljau(input_prm input_p0 input_c0 input_c1 input_p1)
+  math.linear\cglm\decasteljau(input_prm input_p0 input_c0 input_c1 input_p1)
   ```
 
   **Реализация в заголовке:** [bezier.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fbezier.h&lang=ru#line-111) · [LMX adapter: math.lm2:9254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9254)
@@ -97,7 +97,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\hermite`](../../docs/core_catalog/bindings/math.lm2#L9332)
+- [`math.linear\hermite`](../../docs/core_catalog/bindings/math.lm2#L9332)
 
   кубическая эрмитовая интерполяция
 
@@ -106,7 +106,7 @@
   **Форма вызова [`glm_hermite`](../../docs/core_catalog/bindings/math.lm2#L9332):**
 
   ```lm2
-  math\linear\cglm\hermite(input_s input_p0 input_t0 input_t1 input_p1)
+  math.linear\cglm\hermite(input_s input_p0 input_t0 input_t1 input_p1)
   ```
 
   <details>
@@ -132,12 +132,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_bezier`](../../docs/core_catalog/bindings/math.lm2#L9308)
+- [`math.linear\glmc_bezier`](../../docs/core_catalog/bindings/math.lm2#L9308)
 
   **Форма вызова [`glmc_bezier`](../../docs/core_catalog/bindings/math.lm2#L9308):**
 
   ```lm2
-  math\linear\cglm\glmc_bezier(input_s input_p0 input_c0 input_c1 input_p1)
+  math.linear\cglm\glmc_bezier(input_s input_p0 input_c0 input_c1 input_p1)
   ```
 
   **Реализация C:** [bezier.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fbezier.c&lang=ru#line-13)
@@ -150,12 +150,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_decasteljau`](../../docs/core_catalog/bindings/math.lm2#L9274)
+- [`math.linear\glmc_decasteljau`](../../docs/core_catalog/bindings/math.lm2#L9274)
 
   **Форма вызова [`glmc_decasteljau`](../../docs/core_catalog/bindings/math.lm2#L9274):**
 
   ```lm2
-  math\linear\cglm\glmc_decasteljau(input_prm input_p0 input_c0 input_c1 input_p1)
+  math.linear\cglm\glmc_decasteljau(input_prm input_p0 input_c0 input_c1 input_p1)
   ```
 
   **Реализация C:** [bezier.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fbezier.c&lang=ru#line-25)
@@ -168,12 +168,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_hermite`](../../docs/core_catalog/bindings/math.lm2#L9321)
+- [`math.linear\glmc_hermite`](../../docs/core_catalog/bindings/math.lm2#L9321)
 
   **Форма вызова [`glmc_hermite`](../../docs/core_catalog/bindings/math.lm2#L9321):**
 
   ```lm2
-  math\linear\cglm\glmc_hermite(input_s input_p0 input_t0 input_t1 input_p1)
+  math.linear\cglm\glmc_hermite(input_s input_p0 input_t0 input_t1 input_p1)
   ```
 
   **Реализация C:** [bezier.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fbezier.c&lang=ru#line-19)
@@ -191,12 +191,12 @@
 
 **Аргументы:** `t` — Нормированный ход интерполяции от 0 до 1; функция возвращает изменённый ход с выбранным ускорением и замедлением.
 
-- [`math\linear\ease_back_in`](../../docs/core_catalog/bindings/math.lm2#L9387)
+- [`math.linear\ease_back_in`](../../docs/core_catalog/bindings/math.lm2#L9387)
 
   **Форма вызова [`glm_ease_back_in`](../../docs/core_catalog/bindings/math.lm2#L9387):**
 
   ```lm2
-  math\linear\cglm\ease_back_in(input_t)
+  math.linear\cglm\ease_back_in(input_t)
   ```
 
   **Реализация в заголовке:** [ease.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=ru#line-210) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9382)
@@ -209,12 +209,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ease_back_inout`](../../docs/core_catalog/bindings/math.lm2#L9392)
+- [`math.linear\ease_back_inout`](../../docs/core_catalog/bindings/math.lm2#L9392)
 
   **Форма вызова [`glm_ease_back_inout`](../../docs/core_catalog/bindings/math.lm2#L9392):**
 
   ```lm2
-  math\linear\cglm\ease_back_inout(input_t)
+  math.linear\cglm\ease_back_inout(input_t)
   ```
 
   **Реализация в заголовке:** [ease.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=ru#line-233) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9382)
@@ -227,12 +227,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ease_back_out`](../../docs/core_catalog/bindings/math.lm2#L9397)
+- [`math.linear\ease_back_out`](../../docs/core_catalog/bindings/math.lm2#L9397)
 
   **Форма вызова [`glm_ease_back_out`](../../docs/core_catalog/bindings/math.lm2#L9397):**
 
   ```lm2
-  math\linear\cglm\ease_back_out(input_t)
+  math.linear\cglm\ease_back_out(input_t)
   ```
 
   **Реализация в заголовке:** [ease.h:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=ru#line-221) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9382)
@@ -245,12 +245,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ease_bounce_in`](../../docs/core_catalog/bindings/math.lm2#L9402)
+- [`math.linear\ease_bounce_in`](../../docs/core_catalog/bindings/math.lm2#L9402)
 
   **Форма вызова [`glm_ease_bounce_in`](../../docs/core_catalog/bindings/math.lm2#L9402):**
 
   ```lm2
-  math\linear\cglm\ease_bounce_in(input_t)
+  math.linear\cglm\ease_bounce_in(input_t)
   ```
 
   **Реализация в заголовке:** [ease.h:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=ru#line-304) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9382)
@@ -263,12 +263,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ease_bounce_inout`](../../docs/core_catalog/bindings/math.lm2#L9407)
+- [`math.linear\ease_bounce_inout`](../../docs/core_catalog/bindings/math.lm2#L9407)
 
   **Форма вызова [`glm_ease_bounce_inout`](../../docs/core_catalog/bindings/math.lm2#L9407):**
 
   ```lm2
-  math\linear\cglm\ease_bounce_inout(input_t)
+  math.linear\cglm\ease_bounce_inout(input_t)
   ```
 
   **Реализация в заголовке:** [ease.h:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=ru#line-310) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9382)
@@ -281,12 +281,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ease_bounce_out`](../../docs/core_catalog/bindings/math.lm2#L9412)
+- [`math.linear\ease_bounce_out`](../../docs/core_catalog/bindings/math.lm2#L9412)
 
   **Форма вызова [`glm_ease_bounce_out`](../../docs/core_catalog/bindings/math.lm2#L9412):**
 
   ```lm2
-  math\linear\cglm\ease_bounce_out(input_t)
+  math.linear\cglm\ease_bounce_out(input_t)
   ```
 
   **Реализация в заголовке:** [ease.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=ru#line-283) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9382)
@@ -299,12 +299,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ease_circ_in`](../../docs/core_catalog/bindings/math.lm2#L9417)
+- [`math.linear\ease_circ_in`](../../docs/core_catalog/bindings/math.lm2#L9417)
 
   **Форма вызова [`glm_ease_circ_in`](../../docs/core_catalog/bindings/math.lm2#L9417):**
 
   ```lm2
-  math\linear\cglm\ease_circ_in(input_t)
+  math.linear\cglm\ease_circ_in(input_t)
   ```
 
   **Реализация в заголовке:** [ease.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=ru#line-189) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9382)
@@ -317,12 +317,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ease_circ_inout`](../../docs/core_catalog/bindings/math.lm2#L9422)
+- [`math.linear\ease_circ_inout`](../../docs/core_catalog/bindings/math.lm2#L9422)
 
   **Форма вызова [`glm_ease_circ_inout`](../../docs/core_catalog/bindings/math.lm2#L9422):**
 
   ```lm2
-  math\linear\cglm\ease_circ_inout(input_t)
+  math.linear\cglm\ease_circ_inout(input_t)
   ```
 
   **Реализация в заголовке:** [ease.h:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=ru#line-201) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9382)
@@ -335,12 +335,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ease_circ_out`](../../docs/core_catalog/bindings/math.lm2#L9427)
+- [`math.linear\ease_circ_out`](../../docs/core_catalog/bindings/math.lm2#L9427)
 
   **Форма вызова [`glm_ease_circ_out`](../../docs/core_catalog/bindings/math.lm2#L9427):**
 
   ```lm2
-  math\linear\cglm\ease_circ_out(input_t)
+  math.linear\cglm\ease_circ_out(input_t)
   ```
 
   **Реализация в заголовке:** [ease.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=ru#line-195) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9382)
@@ -353,12 +353,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ease_cubic_in`](../../docs/core_catalog/bindings/math.lm2#L9432)
+- [`math.linear\ease_cubic_in`](../../docs/core_catalog/bindings/math.lm2#L9432)
 
   **Форма вызова [`glm_ease_cubic_in`](../../docs/core_catalog/bindings/math.lm2#L9432):**
 
   ```lm2
-  math\linear\cglm\ease_cubic_in(input_t)
+  math.linear\cglm\ease_cubic_in(input_t)
   ```
 
   **Реализация в заголовке:** [ease.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=ru#line-63) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9382)
@@ -371,12 +371,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ease_cubic_inout`](../../docs/core_catalog/bindings/math.lm2#L9437)
+- [`math.linear\ease_cubic_inout`](../../docs/core_catalog/bindings/math.lm2#L9437)
 
   **Форма вызова [`glm_ease_cubic_inout`](../../docs/core_catalog/bindings/math.lm2#L9437):**
 
   ```lm2
-  math\linear\cglm\ease_cubic_inout(input_t)
+  math.linear\cglm\ease_cubic_inout(input_t)
   ```
 
   **Реализация в заголовке:** [ease.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=ru#line-77) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9382)
@@ -389,12 +389,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ease_cubic_out`](../../docs/core_catalog/bindings/math.lm2#L9442)
+- [`math.linear\ease_cubic_out`](../../docs/core_catalog/bindings/math.lm2#L9442)
 
   **Форма вызова [`glm_ease_cubic_out`](../../docs/core_catalog/bindings/math.lm2#L9442):**
 
   ```lm2
-  math\linear\cglm\ease_cubic_out(input_t)
+  math.linear\cglm\ease_cubic_out(input_t)
   ```
 
   **Реализация в заголовке:** [ease.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=ru#line-69) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9382)
@@ -407,12 +407,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ease_elast_in`](../../docs/core_catalog/bindings/math.lm2#L9447)
+- [`math.linear\ease_elast_in`](../../docs/core_catalog/bindings/math.lm2#L9447)
 
   **Форма вызова [`glm_ease_elast_in`](../../docs/core_catalog/bindings/math.lm2#L9447):**
 
   ```lm2
-  math\linear\cglm\ease_elast_in(input_t)
+  math.linear\cglm\ease_elast_in(input_t)
   ```
 
   **Реализация в заголовке:** [ease.h:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=ru#line-256) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9382)
@@ -425,12 +425,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ease_elast_inout`](../../docs/core_catalog/bindings/math.lm2#L9452)
+- [`math.linear\ease_elast_inout`](../../docs/core_catalog/bindings/math.lm2#L9452)
 
   **Форма вызова [`glm_ease_elast_inout`](../../docs/core_catalog/bindings/math.lm2#L9452):**
 
   ```lm2
-  math\linear\cglm\ease_elast_inout(input_t)
+  math.linear\cglm\ease_elast_inout(input_t)
   ```
 
   **Реализация в заголовке:** [ease.h:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=ru#line-268) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9382)
@@ -443,12 +443,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ease_elast_out`](../../docs/core_catalog/bindings/math.lm2#L9457)
+- [`math.linear\ease_elast_out`](../../docs/core_catalog/bindings/math.lm2#L9457)
 
   **Форма вызова [`glm_ease_elast_out`](../../docs/core_catalog/bindings/math.lm2#L9457):**
 
   ```lm2
-  math\linear\cglm\ease_elast_out(input_t)
+  math.linear\cglm\ease_elast_out(input_t)
   ```
 
   **Реализация в заголовке:** [ease.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=ru#line-262) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9382)
@@ -461,12 +461,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ease_exp_in`](../../docs/core_catalog/bindings/math.lm2#L9462)
+- [`math.linear\ease_exp_in`](../../docs/core_catalog/bindings/math.lm2#L9462)
 
   **Форма вызова [`glm_ease_exp_in`](../../docs/core_catalog/bindings/math.lm2#L9462):**
 
   ```lm2
-  math\linear\cglm\ease_exp_in(input_t)
+  math.linear\cglm\ease_exp_in(input_t)
   ```
 
   <a id="worked-capi_4fd640ce85d3e725"></a>
@@ -475,7 +475,7 @@
   Путь анимации равен 320 пикселям. Как далеко объект продвинется за первую половину времени при экспоненциальном разгоне?
 
   ```lm2
-  float: elapsed := 0.5, pixels := 320.0 * math\linear\cglm\ease_exp_in(elapsed)
+  float: elapsed := 0.5, pixels := 320.0 * math.linear\cglm\ease_exp_in(elapsed)
   ```
 
   Пройдена 1/32 пути, то есть 10 пикселей. Основное движение придётся на вторую половину.
@@ -490,12 +490,12 @@
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math\linear\ease_exp_inout`](../../docs/core_catalog/bindings/math.lm2#L9467)
+- [`math.linear\ease_exp_inout`](../../docs/core_catalog/bindings/math.lm2#L9467)
 
   **Форма вызова [`glm_ease_exp_inout`](../../docs/core_catalog/bindings/math.lm2#L9467):**
 
   ```lm2
-  math\linear\cglm\ease_exp_inout(input_t)
+  math.linear\cglm\ease_exp_inout(input_t)
   ```
 
   **Реализация в заголовке:** [ease.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=ru#line-177) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9382)
@@ -508,12 +508,12 @@
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math\linear\ease_exp_out`](../../docs/core_catalog/bindings/math.lm2#L9472)
+- [`math.linear\ease_exp_out`](../../docs/core_catalog/bindings/math.lm2#L9472)
 
   **Форма вызова [`glm_ease_exp_out`](../../docs/core_catalog/bindings/math.lm2#L9472):**
 
   ```lm2
-  math\linear\cglm\ease_exp_out(input_t)
+  math.linear\cglm\ease_exp_out(input_t)
   ```
 
   **Реализация в заголовке:** [ease.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=ru#line-168) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9382)
@@ -526,12 +526,12 @@
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math\linear\ease_linear`](../../docs/core_catalog/bindings/math.lm2#L9477)
+- [`math.linear\ease_linear`](../../docs/core_catalog/bindings/math.lm2#L9477)
 
   **Форма вызова [`glm_ease_linear`](../../docs/core_catalog/bindings/math.lm2#L9477):**
 
   ```lm2
-  math\linear\cglm\ease_linear(input_t)
+  math.linear\cglm\ease_linear(input_t)
   ```
 
   **Реализация в заголовке:** [ease.h:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=ru#line-15) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9382)
@@ -544,12 +544,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ease_quad_in`](../../docs/core_catalog/bindings/math.lm2#L9482)
+- [`math.linear\ease_quad_in`](../../docs/core_catalog/bindings/math.lm2#L9482)
 
   **Форма вызова [`glm_ease_quad_in`](../../docs/core_catalog/bindings/math.lm2#L9482):**
 
   ```lm2
-  math\linear\cglm\ease_quad_in(input_t)
+  math.linear\cglm\ease_quad_in(input_t)
   ```
 
   **Реализация в заголовке:** [ease.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=ru#line-39) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9382)
@@ -562,12 +562,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ease_quad_inout`](../../docs/core_catalog/bindings/math.lm2#L9487)
+- [`math.linear\ease_quad_inout`](../../docs/core_catalog/bindings/math.lm2#L9487)
 
   **Форма вызова [`glm_ease_quad_inout`](../../docs/core_catalog/bindings/math.lm2#L9487):**
 
   ```lm2
-  math\linear\cglm\ease_quad_inout(input_t)
+  math.linear\cglm\ease_quad_inout(input_t)
   ```
 
   **Реализация в заголовке:** [ease.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=ru#line-51) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9382)
@@ -580,12 +580,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ease_quad_out`](../../docs/core_catalog/bindings/math.lm2#L9492)
+- [`math.linear\ease_quad_out`](../../docs/core_catalog/bindings/math.lm2#L9492)
 
   **Форма вызова [`glm_ease_quad_out`](../../docs/core_catalog/bindings/math.lm2#L9492):**
 
   ```lm2
-  math\linear\cglm\ease_quad_out(input_t)
+  math.linear\cglm\ease_quad_out(input_t)
   ```
 
   **Реализация в заголовке:** [ease.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=ru#line-45) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9382)
@@ -598,12 +598,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ease_quart_in`](../../docs/core_catalog/bindings/math.lm2#L9497)
+- [`math.linear\ease_quart_in`](../../docs/core_catalog/bindings/math.lm2#L9497)
 
   **Форма вызова [`glm_ease_quart_in`](../../docs/core_catalog/bindings/math.lm2#L9497):**
 
   ```lm2
-  math\linear\cglm\ease_quart_in(input_t)
+  math.linear\cglm\ease_quart_in(input_t)
   ```
 
   **Реализация в заголовке:** [ease.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=ru#line-90) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9382)
@@ -616,12 +616,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ease_quart_inout`](../../docs/core_catalog/bindings/math.lm2#L9502)
+- [`math.linear\ease_quart_inout`](../../docs/core_catalog/bindings/math.lm2#L9502)
 
   **Форма вызова [`glm_ease_quart_inout`](../../docs/core_catalog/bindings/math.lm2#L9502):**
 
   ```lm2
-  math\linear\cglm\ease_quart_inout(input_t)
+  math.linear\cglm\ease_quart_inout(input_t)
   ```
 
   **Реализация в заголовке:** [ease.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=ru#line-108) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9382)
@@ -634,12 +634,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ease_quart_out`](../../docs/core_catalog/bindings/math.lm2#L9507)
+- [`math.linear\ease_quart_out`](../../docs/core_catalog/bindings/math.lm2#L9507)
 
   **Форма вызова [`glm_ease_quart_out`](../../docs/core_catalog/bindings/math.lm2#L9507):**
 
   ```lm2
-  math\linear\cglm\ease_quart_out(input_t)
+  math.linear\cglm\ease_quart_out(input_t)
   ```
 
   **Реализация в заголовке:** [ease.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=ru#line-98) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9382)
@@ -652,12 +652,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ease_quint_in`](../../docs/core_catalog/bindings/math.lm2#L9512)
+- [`math.linear\ease_quint_in`](../../docs/core_catalog/bindings/math.lm2#L9512)
 
   **Форма вызова [`glm_ease_quint_in`](../../docs/core_catalog/bindings/math.lm2#L9512):**
 
   ```lm2
-  math\linear\cglm\ease_quint_in(input_t)
+  math.linear\cglm\ease_quint_in(input_t)
   ```
 
   **Реализация в заголовке:** [ease.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=ru#line-124) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9382)
@@ -670,12 +670,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ease_quint_inout`](../../docs/core_catalog/bindings/math.lm2#L9517)
+- [`math.linear\ease_quint_inout`](../../docs/core_catalog/bindings/math.lm2#L9517)
 
   **Форма вызова [`glm_ease_quint_inout`](../../docs/core_catalog/bindings/math.lm2#L9517):**
 
   ```lm2
-  math\linear\cglm\ease_quint_inout(input_t)
+  math.linear\cglm\ease_quint_inout(input_t)
   ```
 
   **Реализация в заголовке:** [ease.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=ru#line-143) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9382)
@@ -688,12 +688,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ease_quint_out`](../../docs/core_catalog/bindings/math.lm2#L9522)
+- [`math.linear\ease_quint_out`](../../docs/core_catalog/bindings/math.lm2#L9522)
 
   **Форма вызова [`glm_ease_quint_out`](../../docs/core_catalog/bindings/math.lm2#L9522):**
 
   ```lm2
-  math\linear\cglm\ease_quint_out(input_t)
+  math.linear\cglm\ease_quint_out(input_t)
   ```
 
   **Реализация в заголовке:** [ease.h:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=ru#line-132) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9382)
@@ -706,12 +706,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ease_sine_in`](../../docs/core_catalog/bindings/math.lm2#L9527)
+- [`math.linear\ease_sine_in`](../../docs/core_catalog/bindings/math.lm2#L9527)
 
   **Форма вызова [`glm_ease_sine_in`](../../docs/core_catalog/bindings/math.lm2#L9527):**
 
   ```lm2
-  math\linear\cglm\ease_sine_in(input_t)
+  math.linear\cglm\ease_sine_in(input_t)
   ```
 
   **Реализация в заголовке:** [ease.h:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=ru#line-21) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9382)
@@ -724,12 +724,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ease_sine_inout`](../../docs/core_catalog/bindings/math.lm2#L9532)
+- [`math.linear\ease_sine_inout`](../../docs/core_catalog/bindings/math.lm2#L9532)
 
   **Форма вызова [`glm_ease_sine_inout`](../../docs/core_catalog/bindings/math.lm2#L9532):**
 
   ```lm2
-  math\linear\cglm\ease_sine_inout(input_t)
+  math.linear\cglm\ease_sine_inout(input_t)
   ```
 
   **Реализация в заголовке:** [ease.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=ru#line-33) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9382)
@@ -742,12 +742,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ease_sine_out`](../../docs/core_catalog/bindings/math.lm2#L9537)
+- [`math.linear\ease_sine_out`](../../docs/core_catalog/bindings/math.lm2#L9537)
 
   **Форма вызова [`glm_ease_sine_out`](../../docs/core_catalog/bindings/math.lm2#L9537):**
 
   ```lm2
-  math\linear\cglm\ease_sine_out(input_t)
+  math.linear\cglm\ease_sine_out(input_t)
   ```
 
   **Реализация в заголовке:** [ease.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=ru#line-27) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9382)
@@ -760,12 +760,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_ease_back_in`](../../docs/core_catalog/bindings/math.lm2#L9542)
+- [`math.linear\glmc_ease_back_in`](../../docs/core_catalog/bindings/math.lm2#L9542)
 
   **Форма вызова [`glmc_ease_back_in`](../../docs/core_catalog/bindings/math.lm2#L9542):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_back_in(input_t)
+  math.linear\cglm\glmc_ease_back_in(input_t)
   ```
 
   **Реализация C:** [ease.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=ru#line-145)
@@ -778,12 +778,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_ease_back_inout`](../../docs/core_catalog/bindings/math.lm2#L9547)
+- [`math.linear\glmc_ease_back_inout`](../../docs/core_catalog/bindings/math.lm2#L9547)
 
   **Форма вызова [`glmc_ease_back_inout`](../../docs/core_catalog/bindings/math.lm2#L9547):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_back_inout(input_t)
+  math.linear\cglm\glmc_ease_back_inout(input_t)
   ```
 
   **Реализация C:** [ease.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=ru#line-157)
@@ -796,12 +796,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_ease_back_out`](../../docs/core_catalog/bindings/math.lm2#L9552)
+- [`math.linear\glmc_ease_back_out`](../../docs/core_catalog/bindings/math.lm2#L9552)
 
   **Форма вызова [`glmc_ease_back_out`](../../docs/core_catalog/bindings/math.lm2#L9552):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_back_out(input_t)
+  math.linear\cglm\glmc_ease_back_out(input_t)
   ```
 
   **Реализация C:** [ease.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=ru#line-151)
@@ -814,12 +814,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_ease_bounce_in`](../../docs/core_catalog/bindings/math.lm2#L9557)
+- [`math.linear\glmc_ease_bounce_in`](../../docs/core_catalog/bindings/math.lm2#L9557)
 
   **Форма вызова [`glmc_ease_bounce_in`](../../docs/core_catalog/bindings/math.lm2#L9557):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_bounce_in(input_t)
+  math.linear\cglm\glmc_ease_bounce_in(input_t)
   ```
 
   **Реализация C:** [ease.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=ru#line-187)
@@ -832,12 +832,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_ease_bounce_inout`](../../docs/core_catalog/bindings/math.lm2#L9562)
+- [`math.linear\glmc_ease_bounce_inout`](../../docs/core_catalog/bindings/math.lm2#L9562)
 
   **Форма вызова [`glmc_ease_bounce_inout`](../../docs/core_catalog/bindings/math.lm2#L9562):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_bounce_inout(input_t)
+  math.linear\cglm\glmc_ease_bounce_inout(input_t)
   ```
 
   **Реализация C:** [ease.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=ru#line-193)
@@ -850,12 +850,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_ease_bounce_out`](../../docs/core_catalog/bindings/math.lm2#L9567)
+- [`math.linear\glmc_ease_bounce_out`](../../docs/core_catalog/bindings/math.lm2#L9567)
 
   **Форма вызова [`glmc_ease_bounce_out`](../../docs/core_catalog/bindings/math.lm2#L9567):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_bounce_out(input_t)
+  math.linear\cglm\glmc_ease_bounce_out(input_t)
   ```
 
   **Реализация C:** [ease.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=ru#line-181)
@@ -868,12 +868,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_ease_circ_in`](../../docs/core_catalog/bindings/math.lm2#L9572)
+- [`math.linear\glmc_ease_circ_in`](../../docs/core_catalog/bindings/math.lm2#L9572)
 
   **Форма вызова [`glmc_ease_circ_in`](../../docs/core_catalog/bindings/math.lm2#L9572):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_circ_in(input_t)
+  math.linear\cglm\glmc_ease_circ_in(input_t)
   ```
 
   **Реализация C:** [ease.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=ru#line-127)
@@ -886,12 +886,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_ease_circ_inout`](../../docs/core_catalog/bindings/math.lm2#L9577)
+- [`math.linear\glmc_ease_circ_inout`](../../docs/core_catalog/bindings/math.lm2#L9577)
 
   **Форма вызова [`glmc_ease_circ_inout`](../../docs/core_catalog/bindings/math.lm2#L9577):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_circ_inout(input_t)
+  math.linear\cglm\glmc_ease_circ_inout(input_t)
   ```
 
   **Реализация C:** [ease.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=ru#line-139)
@@ -904,12 +904,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_ease_circ_out`](../../docs/core_catalog/bindings/math.lm2#L9582)
+- [`math.linear\glmc_ease_circ_out`](../../docs/core_catalog/bindings/math.lm2#L9582)
 
   **Форма вызова [`glmc_ease_circ_out`](../../docs/core_catalog/bindings/math.lm2#L9582):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_circ_out(input_t)
+  math.linear\cglm\glmc_ease_circ_out(input_t)
   ```
 
   **Реализация C:** [ease.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=ru#line-133)
@@ -922,12 +922,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_ease_cubic_in`](../../docs/core_catalog/bindings/math.lm2#L9587)
+- [`math.linear\glmc_ease_cubic_in`](../../docs/core_catalog/bindings/math.lm2#L9587)
 
   **Форма вызова [`glmc_ease_cubic_in`](../../docs/core_catalog/bindings/math.lm2#L9587):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_cubic_in(input_t)
+  math.linear\cglm\glmc_ease_cubic_in(input_t)
   ```
 
   **Реализация C:** [ease.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=ru#line-55)
@@ -940,12 +940,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_ease_cubic_inout`](../../docs/core_catalog/bindings/math.lm2#L9592)
+- [`math.linear\glmc_ease_cubic_inout`](../../docs/core_catalog/bindings/math.lm2#L9592)
 
   **Форма вызова [`glmc_ease_cubic_inout`](../../docs/core_catalog/bindings/math.lm2#L9592):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_cubic_inout(input_t)
+  math.linear\cglm\glmc_ease_cubic_inout(input_t)
   ```
 
   **Реализация C:** [ease.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=ru#line-67)
@@ -958,12 +958,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_ease_cubic_out`](../../docs/core_catalog/bindings/math.lm2#L9597)
+- [`math.linear\glmc_ease_cubic_out`](../../docs/core_catalog/bindings/math.lm2#L9597)
 
   **Форма вызова [`glmc_ease_cubic_out`](../../docs/core_catalog/bindings/math.lm2#L9597):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_cubic_out(input_t)
+  math.linear\cglm\glmc_ease_cubic_out(input_t)
   ```
 
   **Реализация C:** [ease.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=ru#line-61)
@@ -976,12 +976,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_ease_elast_in`](../../docs/core_catalog/bindings/math.lm2#L9602)
+- [`math.linear\glmc_ease_elast_in`](../../docs/core_catalog/bindings/math.lm2#L9602)
 
   **Форма вызова [`glmc_ease_elast_in`](../../docs/core_catalog/bindings/math.lm2#L9602):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_elast_in(input_t)
+  math.linear\cglm\glmc_ease_elast_in(input_t)
   ```
 
   **Реализация C:** [ease.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=ru#line-163)
@@ -994,12 +994,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_ease_elast_inout`](../../docs/core_catalog/bindings/math.lm2#L9607)
+- [`math.linear\glmc_ease_elast_inout`](../../docs/core_catalog/bindings/math.lm2#L9607)
 
   **Форма вызова [`glmc_ease_elast_inout`](../../docs/core_catalog/bindings/math.lm2#L9607):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_elast_inout(input_t)
+  math.linear\cglm\glmc_ease_elast_inout(input_t)
   ```
 
   **Реализация C:** [ease.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=ru#line-175)
@@ -1012,12 +1012,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_ease_elast_out`](../../docs/core_catalog/bindings/math.lm2#L9612)
+- [`math.linear\glmc_ease_elast_out`](../../docs/core_catalog/bindings/math.lm2#L9612)
 
   **Форма вызова [`glmc_ease_elast_out`](../../docs/core_catalog/bindings/math.lm2#L9612):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_elast_out(input_t)
+  math.linear\cglm\glmc_ease_elast_out(input_t)
   ```
 
   **Реализация C:** [ease.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=ru#line-169)
@@ -1030,12 +1030,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_ease_exp_in`](../../docs/core_catalog/bindings/math.lm2#L9617)
+- [`math.linear\glmc_ease_exp_in`](../../docs/core_catalog/bindings/math.lm2#L9617)
 
   **Форма вызова [`glmc_ease_exp_in`](../../docs/core_catalog/bindings/math.lm2#L9617):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_exp_in(input_t)
+  math.linear\cglm\glmc_ease_exp_in(input_t)
   ```
 
   **Реализация C:** [ease.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=ru#line-109)
@@ -1048,12 +1048,12 @@
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math\linear\glmc_ease_exp_inout`](../../docs/core_catalog/bindings/math.lm2#L9622)
+- [`math.linear\glmc_ease_exp_inout`](../../docs/core_catalog/bindings/math.lm2#L9622)
 
   **Форма вызова [`glmc_ease_exp_inout`](../../docs/core_catalog/bindings/math.lm2#L9622):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_exp_inout(input_t)
+  math.linear\cglm\glmc_ease_exp_inout(input_t)
   ```
 
   **Реализация C:** [ease.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=ru#line-121)
@@ -1066,12 +1066,12 @@
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math\linear\glmc_ease_exp_out`](../../docs/core_catalog/bindings/math.lm2#L9627)
+- [`math.linear\glmc_ease_exp_out`](../../docs/core_catalog/bindings/math.lm2#L9627)
 
   **Форма вызова [`glmc_ease_exp_out`](../../docs/core_catalog/bindings/math.lm2#L9627):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_exp_out(input_t)
+  math.linear\cglm\glmc_ease_exp_out(input_t)
   ```
 
   **Реализация C:** [ease.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=ru#line-115)
@@ -1084,12 +1084,12 @@
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math\linear\glmc_ease_linear`](../../docs/core_catalog/bindings/math.lm2#L9632)
+- [`math.linear\glmc_ease_linear`](../../docs/core_catalog/bindings/math.lm2#L9632)
 
   **Форма вызова [`glmc_ease_linear`](../../docs/core_catalog/bindings/math.lm2#L9632):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_linear(input_t)
+  math.linear\cglm\glmc_ease_linear(input_t)
   ```
 
   **Реализация C:** [ease.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=ru#line-13)
@@ -1102,12 +1102,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_ease_quad_in`](../../docs/core_catalog/bindings/math.lm2#L9637)
+- [`math.linear\glmc_ease_quad_in`](../../docs/core_catalog/bindings/math.lm2#L9637)
 
   **Пример LMX:**
 
   ```lm2
-  math\linear\cglm\glmc_ease_quad_in(0.0)
+  math.linear\cglm\glmc_ease_quad_in(0.0)
   ```
 
   Ожидаемый результат — `0.0`.
@@ -1115,7 +1115,7 @@
   **Форма вызова [`glmc_ease_quad_in`](../../docs/core_catalog/bindings/math.lm2#L9637):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_quad_in(input_t)
+  math.linear\cglm\glmc_ease_quad_in(input_t)
   ```
 
   **Реализация C:** [ease.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=ru#line-37)
@@ -1128,12 +1128,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_ease_quad_inout`](../../docs/core_catalog/bindings/math.lm2#L9642)
+- [`math.linear\glmc_ease_quad_inout`](../../docs/core_catalog/bindings/math.lm2#L9642)
 
   **Форма вызова [`glmc_ease_quad_inout`](../../docs/core_catalog/bindings/math.lm2#L9642):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_quad_inout(input_t)
+  math.linear\cglm\glmc_ease_quad_inout(input_t)
   ```
 
   **Реализация C:** [ease.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=ru#line-49)
@@ -1146,12 +1146,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_ease_quad_out`](../../docs/core_catalog/bindings/math.lm2#L9647)
+- [`math.linear\glmc_ease_quad_out`](../../docs/core_catalog/bindings/math.lm2#L9647)
 
   **Форма вызова [`glmc_ease_quad_out`](../../docs/core_catalog/bindings/math.lm2#L9647):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_quad_out(input_t)
+  math.linear\cglm\glmc_ease_quad_out(input_t)
   ```
 
   **Реализация C:** [ease.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=ru#line-43)
@@ -1164,12 +1164,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_ease_quart_in`](../../docs/core_catalog/bindings/math.lm2#L9652)
+- [`math.linear\glmc_ease_quart_in`](../../docs/core_catalog/bindings/math.lm2#L9652)
 
   **Форма вызова [`glmc_ease_quart_in`](../../docs/core_catalog/bindings/math.lm2#L9652):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_quart_in(input_t)
+  math.linear\cglm\glmc_ease_quart_in(input_t)
   ```
 
   **Реализация C:** [ease.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=ru#line-73)
@@ -1182,12 +1182,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_ease_quart_inout`](../../docs/core_catalog/bindings/math.lm2#L9657)
+- [`math.linear\glmc_ease_quart_inout`](../../docs/core_catalog/bindings/math.lm2#L9657)
 
   **Форма вызова [`glmc_ease_quart_inout`](../../docs/core_catalog/bindings/math.lm2#L9657):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_quart_inout(input_t)
+  math.linear\cglm\glmc_ease_quart_inout(input_t)
   ```
 
   **Реализация C:** [ease.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=ru#line-85)
@@ -1200,12 +1200,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_ease_quart_out`](../../docs/core_catalog/bindings/math.lm2#L9662)
+- [`math.linear\glmc_ease_quart_out`](../../docs/core_catalog/bindings/math.lm2#L9662)
 
   **Форма вызова [`glmc_ease_quart_out`](../../docs/core_catalog/bindings/math.lm2#L9662):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_quart_out(input_t)
+  math.linear\cglm\glmc_ease_quart_out(input_t)
   ```
 
   **Реализация C:** [ease.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=ru#line-79)
@@ -1218,12 +1218,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_ease_quint_in`](../../docs/core_catalog/bindings/math.lm2#L9667)
+- [`math.linear\glmc_ease_quint_in`](../../docs/core_catalog/bindings/math.lm2#L9667)
 
   **Форма вызова [`glmc_ease_quint_in`](../../docs/core_catalog/bindings/math.lm2#L9667):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_quint_in(input_t)
+  math.linear\cglm\glmc_ease_quint_in(input_t)
   ```
 
   **Реализация C:** [ease.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=ru#line-91)
@@ -1236,12 +1236,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_ease_quint_inout`](../../docs/core_catalog/bindings/math.lm2#L9672)
+- [`math.linear\glmc_ease_quint_inout`](../../docs/core_catalog/bindings/math.lm2#L9672)
 
   **Форма вызова [`glmc_ease_quint_inout`](../../docs/core_catalog/bindings/math.lm2#L9672):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_quint_inout(input_t)
+  math.linear\cglm\glmc_ease_quint_inout(input_t)
   ```
 
   **Реализация C:** [ease.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=ru#line-103)
@@ -1254,12 +1254,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_ease_quint_out`](../../docs/core_catalog/bindings/math.lm2#L9677)
+- [`math.linear\glmc_ease_quint_out`](../../docs/core_catalog/bindings/math.lm2#L9677)
 
   **Форма вызова [`glmc_ease_quint_out`](../../docs/core_catalog/bindings/math.lm2#L9677):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_quint_out(input_t)
+  math.linear\cglm\glmc_ease_quint_out(input_t)
   ```
 
   **Реализация C:** [ease.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=ru#line-97)
@@ -1272,12 +1272,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_ease_sine_in`](../../docs/core_catalog/bindings/math.lm2#L9682)
+- [`math.linear\glmc_ease_sine_in`](../../docs/core_catalog/bindings/math.lm2#L9682)
 
   **Форма вызова [`glmc_ease_sine_in`](../../docs/core_catalog/bindings/math.lm2#L9682):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_sine_in(input_t)
+  math.linear\cglm\glmc_ease_sine_in(input_t)
   ```
 
   **Реализация C:** [ease.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=ru#line-19)
@@ -1290,12 +1290,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_ease_sine_inout`](../../docs/core_catalog/bindings/math.lm2#L9687)
+- [`math.linear\glmc_ease_sine_inout`](../../docs/core_catalog/bindings/math.lm2#L9687)
 
   **Форма вызова [`glmc_ease_sine_inout`](../../docs/core_catalog/bindings/math.lm2#L9687):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_sine_inout(input_t)
+  math.linear\cglm\glmc_ease_sine_inout(input_t)
   ```
 
   **Реализация C:** [ease.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=ru#line-31)
@@ -1308,12 +1308,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_ease_sine_out`](../../docs/core_catalog/bindings/math.lm2#L9692)
+- [`math.linear\glmc_ease_sine_out`](../../docs/core_catalog/bindings/math.lm2#L9692)
 
   **Форма вызова [`glmc_ease_sine_out`](../../docs/core_catalog/bindings/math.lm2#L9692):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_sine_out(input_t)
+  math.linear\cglm\glmc_ease_sine_out(input_t)
   ```
 
   **Реализация C:** [ease.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=ru#line-25)
@@ -1335,7 +1335,7 @@
 AnimatedPosition:
     return: float
     run:
-        float: time := 0.5, progress := math\linear\cglm\glmc_ease_quad_in(time)
+        float: time := 0.5, progress := math.linear\cglm\glmc_ease_quad_in(time)
         return: progress * 100.0
 ```
 
@@ -1357,14 +1357,14 @@ AnimatedPosition:
 | `edge0`, `edge1`, `x` | Границы перехода и значение для `smoothstep`. |
 | `s`, `m`, `c` | Параметр кубического полинома, матрица его базиса 4 × 4 и вектор из четырёх коэффициентов. |
 
-- [`math\linear\lerp`](../../docs/core_catalog/bindings/math.lm2#L9102)
+- [`math.linear\lerp`](../../docs/core_catalog/bindings/math.lm2#L9102)
 
   линейная интерполяция между двумя числами
 
   **Форма вызова [`glm_lerp`](../../docs/core_catalog/bindings/math.lm2#L9102):**
 
   ```lm2
-  math\linear\cglm\lerp(input_from input_to input_t)
+  math.linear\cglm\lerp(input_from input_to input_t)
   ```
 
   <details>
@@ -1384,14 +1384,14 @@ AnimatedPosition:
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\lerpc`](../../docs/core_catalog/bindings/math.lm2#L9110)
+- [`math.linear\lerpc`](../../docs/core_catalog/bindings/math.lm2#L9110)
 
   фиксированная линейная интерполяция между двумя числами
 
   **Форма вызова [`glm_lerpc`](../../docs/core_catalog/bindings/math.lm2#L9110):**
 
   ```lm2
-  math\linear\cglm\lerpc(input_from input_to input_t)
+  math.linear\cglm\lerpc(input_from input_to input_t)
   ```
 
   <details>
@@ -1411,7 +1411,7 @@ AnimatedPosition:
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\smc`](../../docs/core_catalog/bindings/math.lm2#L13900)
+- [`math.linear\smc`](../../docs/core_catalog/bindings/math.lm2#L13900)
 
   вспомогательная function для вычисления умножения S*M*C для кривых
 
@@ -1420,7 +1420,7 @@ AnimatedPosition:
   **Форма вызова [`glm_smc`](../../docs/core_catalog/bindings/math.lm2#L13900):**
 
   ```lm2
-  math\linear\cglm\smc(input_s input_m input_c)
+  math.linear\cglm\smc(input_s input_m input_c)
   ```
 
   <details>
@@ -1445,14 +1445,14 @@ AnimatedPosition:
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\smooth`](../../docs/core_catalog/bindings/math.lm2#L9698)
+- [`math.linear\smooth`](../../docs/core_catalog/bindings/math.lm2#L9698)
 
   гладкая интерполяция Эрмита
 
   **Форма вызова [`glm_smooth`](../../docs/core_catalog/bindings/math.lm2#L9698):**
 
   ```lm2
-  math\linear\cglm\smooth(input_t)
+  math.linear\cglm\smooth(input_t)
   ```
 
   <a id="worked-capi_3e51ea6d73151c72"></a>
@@ -1461,7 +1461,7 @@ AnimatedPosition:
   Найдём середину плавного перехода.
 
   ```lm2
-  float: t := 0.5, weight := math\linear\cglm\smooth(t)
+  float: t := 0.5, weight := math.linear\cglm\smooth(t)
   ```
 
   При `t = 0.5` вес равен 0,5.
@@ -1483,14 +1483,14 @@ AnimatedPosition:
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L9118)
+- [`math.linear\smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L9118)
 
   плавная интерполяция между двумя числами
 
   **Форма вызова [`glm_smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L9118):**
 
   ```lm2
-  math\linear\cglm\smoothinterp(input_from input_to input_t)
+  math.linear\cglm\smoothinterp(input_from input_to input_t)
   ```
 
   <details>
@@ -1510,14 +1510,14 @@ AnimatedPosition:
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L9126)
+- [`math.linear\smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L9126)
 
   фиксированная интерполяция плавного шага между двумя числами
 
   **Форма вызова [`glm_smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L9126):**
 
   ```lm2
-  math\linear\cglm\smoothinterpc(input_from input_to input_t)
+  math.linear\cglm\smoothinterpc(input_from input_to input_t)
   ```
 
   <details>
@@ -1537,14 +1537,14 @@ AnimatedPosition:
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\smoothstep`](../../docs/core_catalog/bindings/math.lm2#L9004)
+- [`math.linear\smoothstep`](../../docs/core_catalog/bindings/math.lm2#L9004)
 
   пороговая function с плавным переходом (согласно спецификации OpenCL)
 
   **Форма вызова [`glm_smoothstep`](../../docs/core_catalog/bindings/math.lm2#L9004):**
 
   ```lm2
-  math\linear\cglm\smoothstep(input_edge0 input_edge1 input_x)
+  math.linear\cglm\smoothstep(input_edge0 input_edge1 input_x)
   ```
 
   <details>
@@ -1579,12 +1579,12 @@ AnimatedPosition:
           float:
               elapsed := 1.0
               duration := 4.0
-              fraction := math\linear\smoothstep(0.0 1.0 elapsed / duration)
-              position := math\linear\lerp(10.0 30.0 fraction)
+              fraction := math.linear\smoothstep(0.0 1.0 elapsed / duration)
+              position := math.linear\lerp(10.0 30.0 fraction)
           Standard\assert(fraction = 0.15625)
           Standard\assert(position = 13.125)
-          Standard\assert(math\linear\lerp(10.0 30.0 math\linear\smoothstep(0.0 1.0 0.0)) = 10.0)
-          Standard\assert(math\linear\lerp(10.0 30.0 math\linear\smoothstep(0.0 1.0 1.0)) = 30.0)
+          Standard\assert(math.linear\lerp(10.0 30.0 math.linear\smoothstep(0.0 1.0 0.0)) = 10.0)
+          Standard\assert(math.linear\lerp(10.0 30.0 math.linear\smoothstep(0.0 1.0 1.0)) = 30.0)
           Standard\puts("fraction = 0.15625; position = 13.125")
           return: 0
   ```
@@ -1593,12 +1593,12 @@ AnimatedPosition:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-smooth-motion.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-smooth-motion.lm3&lang=ru&ref=main#line-1)
 
-- [`math\linear\glmc_smc`](../../docs/core_catalog/bindings/math.lm2#L13891)
+- [`math.linear\glmc_smc`](../../docs/core_catalog/bindings/math.lm2#L13891)
 
   **Форма вызова [`glmc_smc`](../../docs/core_catalog/bindings/math.lm2#L13891):**
 
   ```lm2
-  math\linear\cglm\glmc_smc(input_s input_m input_c)
+  math.linear\cglm\glmc_smc(input_s input_m input_c)
   ```
 
   **Реализация C:** [curve.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fcurve.c&lang=ru#line-13)
@@ -1611,7 +1611,7 @@ AnimatedPosition:
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_smc`](../../docs/core_catalog/bindings/math.lm2#L13916)
+- [`math.linear\glms_smc`](../../docs/core_catalog/bindings/math.lm2#L13916)
 
   вспомогательная function для вычисления умножения S*M*C для кривых
 
@@ -1620,7 +1620,7 @@ AnimatedPosition:
   **Форма вызова [`glms_smc`](../../docs/core_catalog/bindings/math.lm2#L13916):**
 
   ```lm2
-  math\linear\cglm\glms_smc(input_s input_m input_c)
+  math.linear\cglm\glms_smc(input_s input_m input_c)
   ```
 
   <details>

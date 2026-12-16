@@ -26,14 +26,14 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 | `b`, `bb`, `len`, `e`, `bbIn`, `bbOut`, `point`, `after_point` | A brigade/bucket, split boundary or read range. Maxbytes bounds transferred bytes; block selects whether to wait for data. |
 | `flush`, `ctx`, `str`, `vec`, `nvec`, `fmt`, `varargs`, `va` | Brigade input data, a buffer array or formatted text. Flush is called with ctx when accumulated buckets need to be emitted. |
 
-- [`seq\brigade_cleanup`](../../docs/core_catalog/bindings/seq.lm2#L1919)
+- [`seq.brigade_cleanup`](../../docs/core_catalog/bindings/seq.lm2#L1919)
 
   empty out an entire bucket brigade. This includes destroying all of the buckets within the bucket brigade's bucket list. This is similar to apr_brigade_destroy(), except that it does not deregister the brigade's pool cleanup function. Generally, you should use apr_brigade_destroy(). This function can be useful in situations where you have a single brigade that you wish to reuse many times by destroying all of the buckets in the brigade and putting new buckets into it later.
 
   **Call shape [`apr_brigade_cleanup`](../../docs/core_catalog/bindings/seq.lm2#L1919):**
 
   ```lm2
-  seq\apr_util\brigade_cleanup(input_data)
+  seq.apr_util\brigade_cleanup(input_data)
   ```
 
   **C implementation:** [apr_brigade.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=en#line-37)
@@ -46,7 +46,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\brigade_create`](../../docs/core_catalog/bindings/seq.lm2#L1727)
+- [`seq.brigade_create`](../../docs/core_catalog/bindings/seq.lm2#L1727)
 
   Create a new bucket brigade. The bucket brigade is originally empty.
 
@@ -55,7 +55,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   **Call shape [`apr_brigade_create`](../../docs/core_catalog/bindings/seq.lm2#L1727):**
 
   ```lm2
-  seq\apr_util\brigade_create(input_p input_list)
+  seq.apr_util\brigade_create(input_p input_list)
   ```
 
   **C implementation:** [apr_brigade.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=en#line-56)
@@ -68,14 +68,14 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\brigade_destroy`](../../docs/core_catalog/bindings/seq.lm2#L2020)
+- [`seq.brigade_destroy`](../../docs/core_catalog/bindings/seq.lm2#L2020)
 
   destroy an entire bucket brigade. This includes destroying all of the buckets within the bucket brigade's bucket list.
 
   **Call shape [`apr_brigade_destroy`](../../docs/core_catalog/bindings/seq.lm2#L2020):**
 
   ```lm2
-  seq\apr_util\brigade_destroy(input_b)
+  seq.apr_util\brigade_destroy(input_b)
   ```
 
   **C implementation:** [apr_brigade.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=en#line-50)
@@ -88,14 +88,14 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`seq\brigade_flatten`](../../docs/core_catalog/bindings/seq.lm2#L1397)
+- [`seq.brigade_flatten`](../../docs/core_catalog/bindings/seq.lm2#L1397)
 
   Take a bucket brigade and store the data in a flat char*
 
   **Call shape [`apr_brigade_flatten`](../../docs/core_catalog/bindings/seq.lm2#L1397):**
 
   ```lm2
-  seq\apr_util\brigade_flatten(input_bb input_c input_len)
+  seq.apr_util\brigade_flatten(input_bb input_c input_len)
   ```
 
   **C implementation:** [apr_brigade.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=en#line-223)
@@ -108,7 +108,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\brigade_insert_file`](../../docs/core_catalog/bindings/seq.lm2#L1381)
+- [`seq.brigade_insert_file`](../../docs/core_catalog/bindings/seq.lm2#L1381)
 
   Utility function to insert a file (or a segment of a file) onto the end of the brigade. The file is split into multiple buckets if it is larger than the maximum size which can be represented by a single bucket.
 
@@ -117,7 +117,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   **Call shape [`apr_brigade_insert_file`](../../docs/core_catalog/bindings/seq.lm2#L1381):**
 
   ```lm2
-  seq\apr_util\brigade_insert_file(input_bb input_f input_start input_len input_p)
+  seq.apr_util\brigade_insert_file(input_bb input_f input_start input_len input_p)
   ```
 
   **C implementation:** [apr_brigade.c:717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=en#line-717)
@@ -130,14 +130,14 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`seq\brigade_length`](../../docs/core_catalog/bindings/seq.lm2#L1310)
+- [`seq.brigade_length`](../../docs/core_catalog/bindings/seq.lm2#L1310)
 
   Return the total length of the brigade.
 
   **Call shape [`apr_brigade_length`](../../docs/core_catalog/bindings/seq.lm2#L1310):**
 
   ```lm2
-  seq\apr_util\brigade_length(input_bb input_read_all input_length)
+  seq.apr_util\brigade_length(input_bb input_read_all input_length)
   ```
 
   <a id="worked-capi_94d289b68256a79d"></a>
@@ -146,7 +146,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   Call `brigade_length` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :seq\apr_util\apr_status_t seq\apr_util\brigade_length(bb read_all length)
+  observed :seq.apr_util\apr_status_t seq.apr_util\brigade_length(bb read_all length)
   matched :int (observed = expectedStatus)
   ```
 
@@ -162,7 +162,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\brigade_partition`](../../docs/core_catalog/bindings/seq.lm2#L1294)
+- [`seq.brigade_partition`](../../docs/core_catalog/bindings/seq.lm2#L1294)
 
   Partition a bucket brigade at a given offset (in bytes from the start of the brigade). This is useful whenever a filter wants to use known ranges of bytes from the brigade; the ranges can even overlap. if APR_INCOMPLETE is returned, `after_point` will be set to the brigade sentinel.
 
@@ -172,7 +172,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   **Call shape [`apr_brigade_partition`](../../docs/core_catalog/bindings/seq.lm2#L1294):**
 
   ```lm2
-  seq\apr_util\brigade_partition(input_b input_point input_after_point)
+  seq.apr_util\brigade_partition(input_b input_point input_after_point)
   ```
 
   **C implementation:** [apr_brigade.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=en#line-104)
@@ -185,14 +185,14 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\brigade_pflatten`](../../docs/core_catalog/bindings/seq.lm2#L1414)
+- [`seq.brigade_pflatten`](../../docs/core_catalog/bindings/seq.lm2#L1414)
 
   Creates a pool-allocated string representing a flat bucket brigade
 
   **Call shape [`apr_brigade_pflatten`](../../docs/core_catalog/bindings/seq.lm2#L1414):**
 
   ```lm2
-  seq\apr_util\brigade_pflatten(input_bb input_c input_len input_pool)
+  seq.apr_util\brigade_pflatten(input_bb input_c input_len input_pool)
   ```
 
   **C implementation:** [apr_brigade.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=en#line-270)
@@ -205,7 +205,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\brigade_printf`](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_14bed5b213762021)
+- [`seq.brigade_printf`](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_14bed5b213762021)
 
   Evaluate a printf and put the resulting string at the end of the bucket brigade. ... The arguments to fill out the format
 
@@ -223,7 +223,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\brigade_putc`](../../docs/core_catalog/bindings/seq.lm2#L1179)
+- [`seq.brigade_putc`](../../docs/core_catalog/bindings/seq.lm2#L1179)
 
   This function writes a character into a bucket brigade.
 
@@ -232,7 +232,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   **Call shape [`apr_brigade_putc`](../../docs/core_catalog/bindings/seq.lm2#L1179):**
 
   ```lm2
-  seq\apr_util\brigade_putc(input_b input_flush input_ctx input_c)
+  seq.apr_util\brigade_putc(input_b input_flush input_ctx input_c)
   ```
 
   **C implementation:** [apr_brigade.c:432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=en#line-432)
@@ -245,7 +245,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\brigade_puts`](../../docs/core_catalog/bindings/seq.lm2#L1197)
+- [`seq.brigade_puts`](../../docs/core_catalog/bindings/seq.lm2#L1197)
 
   This function writes a string into a bucket brigade.
 
@@ -254,7 +254,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   **Call shape [`apr_brigade_puts`](../../docs/core_catalog/bindings/seq.lm2#L1197):**
 
   ```lm2
-  seq\apr_util\brigade_puts(input_bb input_flush input_ctx input_str)
+  seq.apr_util\brigade_puts(input_bb input_flush input_ctx input_str)
   ```
 
   **C implementation:** [apr_brigade.c:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=en#line-619)
@@ -267,7 +267,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\brigade_putstrs`](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_930c0b1f076e2e2e)
+- [`seq.brigade_putstrs`](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_930c0b1f076e2e2e)
 
   This function writes an unspecified number of strings into a bucket brigade. ... The strings to add
 
@@ -285,7 +285,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`seq\brigade_split`](../../docs/core_catalog/bindings/seq.lm2#L1325)
+- [`seq.brigade_split`](../../docs/core_catalog/bindings/seq.lm2#L1325)
 
   Create a new bucket brigade and move the buckets from the tail end of an existing brigade into the new brigade. Buckets from e to the last bucket (inclusively) of brigade `b` are moved from `b` to the returned brigade.
 
@@ -294,7 +294,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   **Call shape [`apr_brigade_split`](../../docs/core_catalog/bindings/seq.lm2#L1325):**
 
   ```lm2
-  seq\apr_util\brigade_split(input_b input_e)
+  seq.apr_util\brigade_split(input_b input_e)
   ```
 
   <details>
@@ -315,7 +315,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\brigade_split_ex`](../../docs/core_catalog/bindings/seq.lm2#L1361)
+- [`seq.brigade_split_ex`](../../docs/core_catalog/bindings/seq.lm2#L1361)
 
   Move the buckets from the tail end of the existing brigade `b` into the brigade `a.` If `a` is NULL a new brigade is created. Buckets from `e` to the last bucket (inclusively) of brigade `b` are moved from `b` to the returned brigade `a.`
 
@@ -324,7 +324,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   **Call shape [`apr_brigade_split_ex`](../../docs/core_catalog/bindings/seq.lm2#L1361):**
 
   ```lm2
-  seq\apr_util\brigade_split_ex(input_b input_e input_a)
+  seq.apr_util\brigade_split_ex(input_b input_e input_a)
   ```
 
   <details>
@@ -345,14 +345,14 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\brigade_split_line`](../../docs/core_catalog/bindings/seq.lm2#L1342)
+- [`seq.brigade_split_line`](../../docs/core_catalog/bindings/seq.lm2#L1342)
 
   Split a brigade to represent one LF line.
 
   **Call shape [`apr_brigade_split_line`](../../docs/core_catalog/bindings/seq.lm2#L1342):**
 
   ```lm2
-  seq\apr_util\brigade_split_line(input_bbOut input_bbIn input_block input_maxbytes)
+  seq.apr_util\brigade_split_line(input_bbOut input_bbIn input_block input_maxbytes)
   ```
 
   **C implementation:** [apr_brigade.c:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=en#line-306)
@@ -365,14 +365,14 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\brigade_to_iovec`](../../docs/core_catalog/bindings/seq.lm2#L1431)
+- [`seq.brigade_to_iovec`](../../docs/core_catalog/bindings/seq.lm2#L1431)
 
   Create an iovec of the elements in a bucket_brigade... return number of elements used. This is useful for writing to a file or to the network efficiently.
 
   **Call shape [`apr_brigade_to_iovec`](../../docs/core_catalog/bindings/seq.lm2#L1431):**
 
   ```lm2
-  seq\apr_util\brigade_to_iovec(input_b input_vec input_nvec)
+  seq.apr_util\brigade_to_iovec(input_b input_vec input_nvec)
   ```
 
   **C implementation:** [apr_brigade.c:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=en#line-364)
@@ -385,7 +385,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\brigade_vprintf`](../../docs/core_catalog/bindings/seq.lm2#L1237)
+- [`seq.brigade_vprintf`](../../docs/core_catalog/bindings/seq.lm2#L1237)
 
   Evaluate a printf and put the resulting string at the end of the bucket brigade.
 
@@ -394,7 +394,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   **Call shape [`apr_brigade_vprintf`](../../docs/core_catalog/bindings/seq.lm2#L1237):**
 
   ```lm2
-  seq\apr_util\brigade_vprintf(input_b input_flush input_ctx input_fmt input_va)
+  seq.apr_util\brigade_vprintf(input_b input_flush input_ctx input_fmt input_va)
   ```
 
   **C implementation:** [apr_brigade.c:687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=en#line-687)
@@ -407,7 +407,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\brigade_vputstrs`](../../docs/core_catalog/bindings/seq.lm2#L1275)
+- [`seq.brigade_vputstrs`](../../docs/core_catalog/bindings/seq.lm2#L1275)
 
   This function writes a list of strings into a bucket brigade.
 
@@ -416,7 +416,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   **Call shape [`apr_brigade_vputstrs`](../../docs/core_catalog/bindings/seq.lm2#L1275):**
 
   ```lm2
-  seq\apr_util\brigade_vputstrs(input_b input_flush input_ctx input_va)
+  seq.apr_util\brigade_vputstrs(input_b input_flush input_ctx input_va)
   ```
 
   **C implementation:** [apr_brigade.c:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=en#line-399)
@@ -429,7 +429,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`seq\brigade_write`](../../docs/core_catalog/bindings/seq.lm2#L1217)
+- [`seq.brigade_write`](../../docs/core_catalog/bindings/seq.lm2#L1217)
 
   This function writes a string into a bucket brigade.
 
@@ -438,7 +438,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   **Call shape [`apr_brigade_write`](../../docs/core_catalog/bindings/seq.lm2#L1217):**
 
   ```lm2
-  seq\apr_util\brigade_write(input_b input_flush input_ctx input_str input_nbyte)
+  seq.apr_util\brigade_write(input_b input_flush input_ctx input_str input_nbyte)
   ```
 
   <details>
@@ -470,7 +470,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`seq\brigade_writev`](../../docs/core_catalog/bindings/seq.lm2#L1257)
+- [`seq.brigade_writev`](../../docs/core_catalog/bindings/seq.lm2#L1257)
 
   This function writes multiple strings into a bucket brigade.
 
@@ -479,7 +479,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   **Call shape [`apr_brigade_writev`](../../docs/core_catalog/bindings/seq.lm2#L1257):**
 
   ```lm2
-  seq\apr_util\brigade_writev(input_b input_flush input_ctx input_vec input_nvec)
+  seq.apr_util\brigade_writev(input_b input_flush input_ctx input_vec input_nvec)
   ```
 
   **C implementation:** [apr_brigade.c:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=en#line-498)
@@ -499,14 +499,14 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 | `b`, `list`, `a` | The selected family’s container: array, table, queue, list or brigade. Indices and operations refer to that instance. |
 | `b`, `data`, `buf`, `nbyte`, `start`, `length`, `point`, `fd` | A bucket describes memory, a file, mmap, pipe or socket. Offset/length selects a range; allocator/pool determines bucket memory and lifetime. |
 
-- [`seq\bucket_alloc`](../../docs/core_catalog/bindings/seq.lm2#L1029)
+- [`seq.bucket_alloc`](../../docs/core_catalog/bindings/seq.lm2#L1029)
 
   Allocate memory for use by the buckets.
 
   **Call shape [`apr_bucket_alloc`](../../docs/core_catalog/bindings/seq.lm2#L1029):**
 
   ```lm2
-  seq\apr_util\bucket_alloc(input_size input_list)
+  seq.apr_util\bucket_alloc(input_size input_list)
   ```
 
   **C implementation:** [apr_buckets_alloc.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_alloc.c&lang=en#line-156)
@@ -519,7 +519,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   [Explore: How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en)
 
-- [`seq\bucket_alloc_aligned_floor`](../../docs/core_catalog/bindings/seq.lm2#L1108)
+- [`seq.bucket_alloc_aligned_floor`](../../docs/core_catalog/bindings/seq.lm2#L1108)
 
   Get the aligned size corresponding to the requested size, but minus the allocator(s) overhead such that the allocation would remain in the same boundary.
 
@@ -528,7 +528,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   **Call shape [`apr_bucket_alloc_aligned_floor`](../../docs/core_catalog/bindings/seq.lm2#L1108):**
 
   ```lm2
-  seq\apr_util\bucket_alloc_aligned_floor(input_list input_size)
+  seq.apr_util\bucket_alloc_aligned_floor(input_list input_size)
   ```
 
   **C implementation:** [apr_buckets_alloc.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_alloc.c&lang=en#line-125)
@@ -541,14 +541,14 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   [Explore: How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en)
 
-- [`seq\bucket_alloc_create`](../../docs/core_catalog/bindings/seq.lm2#L2035)
+- [`seq.bucket_alloc_create`](../../docs/core_catalog/bindings/seq.lm2#L2035)
 
   Create a bucket allocator. The reason the allocator gets its memory from the pool's apr_allocator_t rather than from the pool itself is because the bucket allocator will free large memory blocks back to the allocator when it's done with them, thereby preventing memory footprint growth that would occur if we allocated from the pool.
 
   **Call shape [`apr_bucket_alloc_create`](../../docs/core_catalog/bindings/seq.lm2#L2035):**
 
   ```lm2
-  seq\apr_util\bucket_alloc_create(input_p)
+  seq.apr_util\bucket_alloc_create(input_p)
   ```
 
   <details>
@@ -568,14 +568,14 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   [Explore: How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en)
 
-- [`seq\bucket_alloc_create_ex`](../../docs/core_catalog/bindings/seq.lm2#L1957)
+- [`seq.bucket_alloc_create_ex`](../../docs/core_catalog/bindings/seq.lm2#L1957)
 
   Create a bucket allocator.
 
   **Call shape [`apr_bucket_alloc_create_ex`](../../docs/core_catalog/bindings/seq.lm2#L1957):**
 
   ```lm2
-  seq\apr_util\bucket_alloc_create_ex(input_allocator)
+  seq.apr_util\bucket_alloc_create_ex(input_allocator)
   ```
 
   <details>
@@ -595,14 +595,14 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   [Explore: How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en)
 
-- [`seq\bucket_alloc_destroy`](../../docs/core_catalog/bindings/seq.lm2#L2008)
+- [`seq.bucket_alloc_destroy`](../../docs/core_catalog/bindings/seq.lm2#L2008)
 
   Destroy a bucket allocator.
 
   **Call shape [`apr_bucket_alloc_destroy`](../../docs/core_catalog/bindings/seq.lm2#L2008):**
 
   ```lm2
-  seq\apr_util\bucket_alloc_destroy(input_list)
+  seq.apr_util\bucket_alloc_destroy(input_list)
   ```
 
   **C implementation:** [apr_buckets_alloc.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_alloc.c&lang=en#line-112)
@@ -615,7 +615,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   [Explore: How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en)
 
-- [`seq\bucket_copy_notimpl`](../../docs/core_catalog/bindings/seq.lm2#L1656)
+- [`seq.bucket_copy_notimpl`](../../docs/core_catalog/bindings/seq.lm2#L1656)
 
   A place holder function that signifies that the copy function was not implemented for this bucket
 
@@ -624,7 +624,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   **Call shape [`apr_bucket_copy_notimpl`](../../docs/core_catalog/bindings/seq.lm2#L1656):**
 
   ```lm2
-  seq\apr_util\bucket_copy_notimpl(input_e input_c)
+  seq.apr_util\bucket_copy_notimpl(input_e input_c)
   ```
 
   **C implementation:** [apr_buckets.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets.c&lang=en#line-37)
@@ -637,14 +637,14 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\bucket_destroy_noop`](../../docs/core_catalog/bindings/seq.lm2#L1944)
+- [`seq.bucket_destroy_noop`](../../docs/core_catalog/bindings/seq.lm2#L1944)
 
   A place holder function that signifies that this bucket does not need to do anything special to be destroyed. That's only the case for buckets that either have no data (metadata buckets) or buckets whose data pointer points to something that's not a bucket-type-specific structure, as with simple buckets where data points to a string and pipe buckets where data points directly to the apr_file_t.
 
   **Call shape [`apr_bucket_destroy_noop`](../../docs/core_catalog/bindings/seq.lm2#L1944):**
 
   ```lm2
-  seq\apr_util\bucket_destroy_noop(input_data)
+  seq.apr_util\bucket_destroy_noop(input_data)
   ```
 
   **C implementation:** [apr_buckets.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets.c&lang=en#line-43)
@@ -657,7 +657,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`seq\bucket_eos_create`](../../docs/core_catalog/bindings/seq.lm2#L1991)
+- [`seq.bucket_eos_create`](../../docs/core_catalog/bindings/seq.lm2#L1991)
 
   Create an End of Stream bucket. This indicates that there is no more data coming from down the filter stack. All filters should flush at this point.
 
@@ -666,7 +666,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   **Call shape [`apr_bucket_eos_create`](../../docs/core_catalog/bindings/seq.lm2#L1991):**
 
   ```lm2
-  seq\apr_util\bucket_eos_create(input_list)
+  seq.apr_util\bucket_eos_create(input_list)
   ```
 
   **C implementation:** [apr_buckets_eos.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_eos.c&lang=en#line-37)
@@ -679,7 +679,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\bucket_eos_make`](../../docs/core_catalog/bindings/seq.lm2#L1970)
+- [`seq.bucket_eos_make`](../../docs/core_catalog/bindings/seq.lm2#L1970)
 
   Make the bucket passed in an EOS bucket. This indicates that there is no more data coming from down the filter stack. All filters should flush at this point.
 
@@ -688,7 +688,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   **Call shape [`apr_bucket_eos_make`](../../docs/core_catalog/bindings/seq.lm2#L1970):**
 
   ```lm2
-  seq\apr_util\bucket_eos_make(input_b)
+  seq.apr_util\bucket_eos_make(input_b)
   ```
 
   <a id="worked-capi_e6f00a40ef700cb3"></a>
@@ -697,7 +697,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   Save the address returned by `bucket_eos_make` and check it before accessing the data.
 
   ```lm2
-  address :@seq\apr_util\apr_bucket seq\apr_util\bucket_eos_make(b)
+  address :@seq.apr_util\apr_bucket seq.apr_util\bucket_eos_make(b)
   hasAddress :int (address != 0)
   ```
 
@@ -713,7 +713,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\bucket_file_create`](../../docs/core_catalog/bindings/seq.lm2#L1680)
+- [`seq.bucket_file_create`](../../docs/core_catalog/bindings/seq.lm2#L1680)
 
   Create a bucket referring to a file. If the file is truncated such that the segment of the file referenced by the bucket no longer exists, an attempt to read from the bucket will fail with APR_EOF. apr_brigade_insert_file() should generally be used to insert files into brigades, since that function can correctly handle large file issues.
 
@@ -722,7 +722,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   **Call shape [`apr_bucket_file_create`](../../docs/core_catalog/bindings/seq.lm2#L1680):**
 
   ```lm2
-  seq\apr_util\bucket_file_create(input_fd input_offset input_len input_p input_list)
+  seq.apr_util\bucket_file_create(input_fd input_offset input_len input_p input_list)
   ```
 
   **C implementation:** [apr_buckets_file.c:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_file.c&lang=en#line-174)
@@ -735,7 +735,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`seq\bucket_file_enable_mmap`](../../docs/core_catalog/bindings/seq.lm2#L1507)
+- [`seq.bucket_file_enable_mmap`](../../docs/core_catalog/bindings/seq.lm2#L1507)
 
   Enable or disable memory-mapping for a FILE bucket (default is enabled)
 
@@ -744,7 +744,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   **Call shape [`apr_bucket_file_enable_mmap`](../../docs/core_catalog/bindings/seq.lm2#L1507):**
 
   ```lm2
-  seq\apr_util\bucket_file_enable_mmap(input_b input_enabled)
+  seq.apr_util\bucket_file_enable_mmap(input_b input_enabled)
   ```
 
   **C implementation:** [apr_buckets_file.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_file.c&lang=en#line-187)
@@ -757,7 +757,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`seq\bucket_file_make`](../../docs/core_catalog/bindings/seq.lm2#L1562)
+- [`seq.bucket_file_make`](../../docs/core_catalog/bindings/seq.lm2#L1562)
 
   Make the bucket passed in a bucket refer to a file
 
@@ -766,7 +766,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   **Call shape [`apr_bucket_file_make`](../../docs/core_catalog/bindings/seq.lm2#L1562):**
 
   ```lm2
-  seq\apr_util\bucket_file_make(input_b input_fd input_offset input_len input_p)
+  seq.apr_util\bucket_file_make(input_b input_fd input_offset input_len input_p)
   ```
 
   **C implementation:** [apr_buckets_file.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_file.c&lang=en#line-154)
@@ -779,7 +779,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`seq\bucket_flush_create`](../../docs/core_catalog/bindings/seq.lm2#L1999)
+- [`seq.bucket_flush_create`](../../docs/core_catalog/bindings/seq.lm2#L1999)
 
   Create a flush bucket. This indicates that filters should flush their data. There is no guarantee that they will flush it, but this is the best we can do.
 
@@ -788,7 +788,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   **Call shape [`apr_bucket_flush_create`](../../docs/core_catalog/bindings/seq.lm2#L1999):**
 
   ```lm2
-  seq\apr_util\bucket_flush_create(input_list)
+  seq.apr_util\bucket_flush_create(input_list)
   ```
 
   **C implementation:** [apr_buckets_flush.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_flush.c&lang=en#line-37)
@@ -801,7 +801,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\bucket_flush_make`](../../docs/core_catalog/bindings/seq.lm2#L1978)
+- [`seq.bucket_flush_make`](../../docs/core_catalog/bindings/seq.lm2#L1978)
 
   Make the bucket passed in a FLUSH bucket. This indicates that filters should flush their data. There is no guarantee that they will flush it, but this is the best we can do.
 
@@ -810,7 +810,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   **Call shape [`apr_bucket_flush_make`](../../docs/core_catalog/bindings/seq.lm2#L1978):**
 
   ```lm2
-  seq\apr_util\bucket_flush_make(input_b)
+  seq.apr_util\bucket_flush_make(input_b)
   ```
 
   **C implementation:** [apr_buckets_flush.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_flush.c&lang=en#line-27)
@@ -823,14 +823,14 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\bucket_free`](../../docs/core_catalog/bindings/seq.lm2#L1906)
+- [`seq.bucket_free`](../../docs/core_catalog/bindings/seq.lm2#L1906)
 
   Free memory previously allocated with apr_bucket_alloc().
 
   **Call shape [`apr_bucket_free`](../../docs/core_catalog/bindings/seq.lm2#L1906):**
 
   ```lm2
-  seq\apr_util\bucket_free(input_block)
+  seq.apr_util\bucket_free(input_block)
   ```
 
   **C implementation:** [apr_buckets_alloc.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_alloc.c&lang=en#line-221)
@@ -843,7 +843,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\bucket_immortal_create`](../../docs/core_catalog/bindings/seq.lm2#L1066)
+- [`seq.bucket_immortal_create`](../../docs/core_catalog/bindings/seq.lm2#L1066)
 
   Create a bucket referring to long-lived data.
 
@@ -852,7 +852,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   **Call shape [`apr_bucket_immortal_create`](../../docs/core_catalog/bindings/seq.lm2#L1066):**
 
   ```lm2
-  seq\apr_util\bucket_immortal_create(input_buf input_nbyte input_list)
+  seq.apr_util\bucket_immortal_create(input_buf input_nbyte input_list)
   ```
 
   **C implementation:** [apr_buckets_simple.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_simple.c&lang=en#line-68)
@@ -865,7 +865,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\bucket_immortal_make`](../../docs/core_catalog/bindings/seq.lm2#L1447)
+- [`seq.bucket_immortal_make`](../../docs/core_catalog/bindings/seq.lm2#L1447)
 
   Make the bucket passed in a bucket refer to long-lived data
 
@@ -874,7 +874,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   **Call shape [`apr_bucket_immortal_make`](../../docs/core_catalog/bindings/seq.lm2#L1447):**
 
   ```lm2
-  seq\apr_util\bucket_immortal_make(input_b input_buf input_nbyte)
+  seq.apr_util\bucket_immortal_make(input_b input_buf input_nbyte)
   ```
 
   **C implementation:** [apr_buckets_simple.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_simple.c&lang=en#line-56)
@@ -887,7 +887,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\bucket_mmap_create`](../../docs/core_catalog/bindings/seq.lm2#L1712)
+- [`seq.bucket_mmap_create`](../../docs/core_catalog/bindings/seq.lm2#L1712)
 
   Create a bucket referring to mmap()ed memory.
 
@@ -896,7 +896,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   **Call shape [`apr_bucket_mmap_create`](../../docs/core_catalog/bindings/seq.lm2#L1712):**
 
   ```lm2
-  seq\apr_util\bucket_mmap_create(input_mm input_start input_length input_list)
+  seq.apr_util\bucket_mmap_create(input_mm input_start input_length input_list)
   ```
 
   **C implementation:** [apr_buckets_mmap.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_mmap.c&lang=en#line-90)
@@ -909,7 +909,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\bucket_mmap_make`](../../docs/core_catalog/bindings/seq.lm2#L1580)
+- [`seq.bucket_mmap_make`](../../docs/core_catalog/bindings/seq.lm2#L1580)
 
   Make the bucket passed in a bucket refer to an MMAP'ed file
 
@@ -918,7 +918,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   **Call shape [`apr_bucket_mmap_make`](../../docs/core_catalog/bindings/seq.lm2#L1580):**
 
   ```lm2
-  seq\apr_util\bucket_mmap_make(input_b input_mm input_start input_length)
+  seq.apr_util\bucket_mmap_make(input_b input_mm input_start input_length)
   ```
 
   **C implementation:** [apr_buckets_mmap.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_mmap.c&lang=en#line-71)
@@ -931,7 +931,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\bucket_pipe_create`](../../docs/core_catalog/bindings/seq.lm2#L1694)
+- [`seq.bucket_pipe_create`](../../docs/core_catalog/bindings/seq.lm2#L1694)
 
   Create a bucket referring to a pipe.
 
@@ -940,7 +940,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   **Call shape [`apr_bucket_pipe_create`](../../docs/core_catalog/bindings/seq.lm2#L1694):**
 
   ```lm2
-  seq\apr_util\bucket_pipe_create(input_thispipe input_list)
+  seq.apr_util\bucket_pipe_create(input_thispipe input_list)
   ```
 
   **C implementation:** [apr_buckets_pipe.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_pipe.c&lang=en#line-101)
@@ -953,7 +953,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\bucket_pipe_make`](../../docs/core_catalog/bindings/seq.lm2#L1541)
+- [`seq.bucket_pipe_make`](../../docs/core_catalog/bindings/seq.lm2#L1541)
 
   Make the bucket passed in a bucket refer to a pipe
 
@@ -962,7 +962,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   **Call shape [`apr_bucket_pipe_make`](../../docs/core_catalog/bindings/seq.lm2#L1541):**
 
   ```lm2
-  seq\apr_util\bucket_pipe_make(input_b input_thispipe)
+  seq.apr_util\bucket_pipe_make(input_b input_thispipe)
   ```
 
   **C implementation:** [apr_buckets_pipe.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_pipe.c&lang=en#line-78)
@@ -975,7 +975,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\bucket_setaside_noop`](../../docs/core_catalog/bindings/seq.lm2#L1596)
+- [`seq.bucket_setaside_noop`](../../docs/core_catalog/bindings/seq.lm2#L1596)
 
   This function simply returns APR_SUCCESS to denote that the bucket does not require anything to happen for its setaside() function. This is appropriate for buckets that have "immortal" data -- the data will live at least as long as the bucket.
 
@@ -984,7 +984,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   **Call shape [`apr_bucket_setaside_noop`](../../docs/core_catalog/bindings/seq.lm2#L1596):**
 
   ```lm2
-  seq\apr_util\bucket_setaside_noop(input_data input_pool)
+  seq.apr_util\bucket_setaside_noop(input_data input_pool)
   ```
 
   **C implementation:** [apr_buckets.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets.c&lang=en#line-19)
@@ -997,7 +997,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\bucket_setaside_notimpl`](../../docs/core_catalog/bindings/seq.lm2#L1604)
+- [`seq.bucket_setaside_notimpl`](../../docs/core_catalog/bindings/seq.lm2#L1604)
 
   A place holder function that signifies that the setaside function was not implemented for this bucket
 
@@ -1006,7 +1006,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   **Call shape [`apr_bucket_setaside_notimpl`](../../docs/core_catalog/bindings/seq.lm2#L1604):**
 
   ```lm2
-  seq\apr_util\bucket_setaside_notimpl(input_data input_pool)
+  seq.apr_util\bucket_setaside_notimpl(input_data input_pool)
   ```
 
   **C implementation:** [apr_buckets.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets.c&lang=en#line-25)
@@ -1019,7 +1019,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\bucket_shared_copy`](../../docs/core_catalog/bindings/seq.lm2#L1633)
+- [`seq.bucket_shared_copy`](../../docs/core_catalog/bindings/seq.lm2#L1633)
 
   Copy a refcounted bucket, incrementing the reference count. Most reference-counting bucket types will be able to use this function as their copy function without any additional type-specific handling.
 
@@ -1029,7 +1029,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   **Call shape [`apr_bucket_shared_copy`](../../docs/core_catalog/bindings/seq.lm2#L1633):**
 
   ```lm2
-  seq\apr_util\bucket_shared_copy(input_a input_b)
+  seq.apr_util\bucket_shared_copy(input_a input_b)
   ```
 
   **C implementation:** [apr_buckets_refcount.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_refcount.c&lang=en#line-33)
@@ -1042,7 +1042,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\bucket_shared_destroy`](../../docs/core_catalog/bindings/seq.lm2#L1932)
+- [`seq.bucket_shared_destroy`](../../docs/core_catalog/bindings/seq.lm2#L1932)
 
   Decrement the refcount of the data in the bucket. This function should only be called by type-specific bucket destruction functions.
 
@@ -1053,7 +1053,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   **Call shape [`apr_bucket_shared_destroy`](../../docs/core_catalog/bindings/seq.lm2#L1932):**
 
   ```lm2
-  seq\apr_util\bucket_shared_destroy(input_data)
+  seq.apr_util\bucket_shared_destroy(input_data)
   ```
 
   **C implementation:** [apr_buckets_refcount.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_refcount.c&lang=en#line-44)
@@ -1066,7 +1066,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`seq\bucket_shared_make`](../../docs/core_catalog/bindings/seq.lm2#L1527)
+- [`seq.bucket_shared_make`](../../docs/core_catalog/bindings/seq.lm2#L1527)
 
   Initialize a bucket containing reference-counted data that may be shared. The caller must allocate the bucket if necessary and initialize its type-dependent fields, and allocate and initialize its own private data structure. This function should only be called by type-specific bucket creation functions.
 
@@ -1075,7 +1075,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   **Call shape [`apr_bucket_shared_make`](../../docs/core_catalog/bindings/seq.lm2#L1527):**
 
   ```lm2
-  seq\apr_util\bucket_shared_make(input_b input_data input_start input_length)
+  seq.apr_util\bucket_shared_make(input_b input_data input_start input_length)
   ```
 
   **C implementation:** [apr_buckets_refcount.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_refcount.c&lang=en#line-51)
@@ -1088,7 +1088,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\bucket_shared_split`](../../docs/core_catalog/bindings/seq.lm2#L1124)
+- [`seq.bucket_shared_split`](../../docs/core_catalog/bindings/seq.lm2#L1124)
 
   Split a bucket into two at the given point, and adjust the refcount to the underlying data. Most reference-counting bucket types will be able to use this function as their split function without any additional type-specific handling.
 
@@ -1099,7 +1099,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   **Call shape [`apr_bucket_shared_split`](../../docs/core_catalog/bindings/seq.lm2#L1124):**
 
   ```lm2
-  seq\apr_util\bucket_shared_split(input_b input_point)
+  seq.apr_util\bucket_shared_split(input_b input_point)
   ```
 
   **C implementation:** [apr_buckets_refcount.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_refcount.c&lang=en#line-19)
@@ -1112,7 +1112,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\bucket_simple_copy`](../../docs/core_catalog/bindings/seq.lm2#L1643)
+- [`seq.bucket_simple_copy`](../../docs/core_catalog/bindings/seq.lm2#L1643)
 
   Copy a simple bucket. Most non-reference-counting buckets that allow multiple references to the same block of data (eg transient and immortal) will use this as their copy function without any additional type-specific handling.
 
@@ -1122,7 +1122,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   **Call shape [`apr_bucket_simple_copy`](../../docs/core_catalog/bindings/seq.lm2#L1643):**
 
   ```lm2
-  seq\apr_util\bucket_simple_copy(input_a input_b)
+  seq.apr_util\bucket_simple_copy(input_a input_b)
   ```
 
   **C implementation:** [apr_buckets_simple.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_simple.c&lang=en#line-19)
@@ -1135,7 +1135,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\bucket_simple_split`](../../docs/core_catalog/bindings/seq.lm2#L1134)
+- [`seq.bucket_simple_split`](../../docs/core_catalog/bindings/seq.lm2#L1134)
 
   Split a simple bucket into two at the given point. Most non-reference counting buckets that allow multiple references to the same block of data (eg transient and immortal) will use this as their split function without any additional type-specific handling.
 
@@ -1146,7 +1146,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   **Call shape [`apr_bucket_simple_split`](../../docs/core_catalog/bindings/seq.lm2#L1134):**
 
   ```lm2
-  seq\apr_util\bucket_simple_split(input_b input_point)
+  seq.apr_util\bucket_simple_split(input_b input_point)
   ```
 
   **C implementation:** [apr_buckets_simple.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_simple.c&lang=en#line-28)
@@ -1159,7 +1159,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\bucket_socket_create`](../../docs/core_catalog/bindings/seq.lm2#L1851)
+- [`seq.bucket_socket_create`](../../docs/core_catalog/bindings/seq.lm2#L1851)
 
   Create a bucket referring to a socket.
 
@@ -1168,7 +1168,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   **Call shape [`apr_bucket_socket_create`](../../docs/core_catalog/bindings/seq.lm2#L1851):**
 
   ```lm2
-  seq\apr_util\bucket_socket_create(input_thissock input_list)
+  seq.apr_util\bucket_socket_create(input_thissock input_list)
   ```
 
   **C implementation:** [apr_buckets_socket.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_socket.c&lang=en#line-96)
@@ -1181,7 +1181,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`seq\bucket_socket_make`](../../docs/core_catalog/bindings/seq.lm2#L1618)
+- [`seq.bucket_socket_make`](../../docs/core_catalog/bindings/seq.lm2#L1618)
 
   Make the bucket passed in a bucket refer to a socket
 
@@ -1190,7 +1190,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   **Call shape [`apr_bucket_socket_make`](../../docs/core_catalog/bindings/seq.lm2#L1618):**
 
   ```lm2
-  seq\apr_util\bucket_socket_make(input_b input_thissock)
+  seq.apr_util\bucket_socket_make(input_b input_thissock)
   ```
 
   **C implementation:** [apr_buckets_socket.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_socket.c&lang=en#line-78)
@@ -1203,7 +1203,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`seq\bucket_split_notimpl`](../../docs/core_catalog/bindings/seq.lm2#L1161)
+- [`seq.bucket_split_notimpl`](../../docs/core_catalog/bindings/seq.lm2#L1161)
 
   A place holder function that signifies that the split function was not implemented for this bucket
 
@@ -1212,7 +1212,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   **Call shape [`apr_bucket_split_notimpl`](../../docs/core_catalog/bindings/seq.lm2#L1161):**
 
   ```lm2
-  seq\apr_util\bucket_split_notimpl(input_data input_point)
+  seq.apr_util\bucket_split_notimpl(input_data input_point)
   ```
 
   **C implementation:** [apr_buckets.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets.c&lang=en#line-31)
@@ -1225,7 +1225,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\bucket_transient_create`](../../docs/core_catalog/bindings/seq.lm2#L1075)
+- [`seq.bucket_transient_create`](../../docs/core_catalog/bindings/seq.lm2#L1075)
 
   Create a bucket referring to data on the stack.
 
@@ -1234,7 +1234,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   **Call shape [`apr_bucket_transient_create`](../../docs/core_catalog/bindings/seq.lm2#L1075):**
 
   ```lm2
-  seq\apr_util\bucket_transient_create(input_buf input_nbyte input_list)
+  seq.apr_util\bucket_transient_create(input_buf input_nbyte input_list)
   ```
 
   **C implementation:** [apr_buckets_simple.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_simple.c&lang=en#line-109)
@@ -1247,7 +1247,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\bucket_transient_make`](../../docs/core_catalog/bindings/seq.lm2#L1456)
+- [`seq.bucket_transient_make`](../../docs/core_catalog/bindings/seq.lm2#L1456)
 
   Make the bucket passed in a bucket refer to stack data
 
@@ -1256,7 +1256,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   **Call shape [`apr_bucket_transient_make`](../../docs/core_catalog/bindings/seq.lm2#L1456):**
 
   ```lm2
-  seq\apr_util\bucket_transient_make(input_b input_buf input_nbyte)
+  seq.apr_util\bucket_transient_make(input_b input_buf input_nbyte)
   ```
 
   **C implementation:** [apr_buckets_simple.c:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_simple.c&lang=en#line-98)
@@ -1275,12 +1275,12 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 | --- | --- |
 | `s`, `z` | For kf_gammap, s is the shape parameter and z the upper integration limit of the regularized lower incomplete gamma function P(s, z). |
 
-- [`seq\kf_gammap`](../../docs/core_catalog/bindings/seq.lm2#L2586)
+- [`seq.kf_gammap`](../../docs/core_catalog/bindings/seq.lm2#L2586)
 
   **Call shape [`kf_gammap`](../../docs/core_catalog/bindings/seq.lm2#L2586):**
 
   ```lm2
-  seq\klib\kf_gammap(input_s input_z)
+  seq.klib\kf_gammap(input_s input_z)
   ```
 
   <a id="worked-capi_488079c8de741d53"></a>
@@ -1289,7 +1289,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   Measure how far the result of `kf_gammap` lies from `reference`.
 
   ```lm2
-  double: observed := seq\klib\kf_gammap(s z), difference := observed - reference
+  double: observed := seq.klib\kf_gammap(s z), difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.

@@ -6,7 +6,7 @@ Vector search in SQL — the sqlite-vec library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `db\sql\vector`.
+Group: `db.sql\vector`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -21,12 +21,12 @@ Initializing sqlite-vec adds vector functions and virtual tables to an SQLite co
 | --- | --- |
 | `db`, `pzErrMsg`, `pApi` | The SQLite connection in which to register the extension, error-message storage and the API table SQLite supplies to the entry point. |
 
-- [`db\sql\vector\sqlite3_vec_init`](../../docs/core_catalog/bindings/db.lm2#L31117)
+- [`db.sql\vector\sqlite3_vec_init`](../../docs/core_catalog/bindings/db.lm2#L31117)
 
   **Call shape [`sqlite3_vec_init`](../../docs/core_catalog/bindings/db.lm2#L31117):**
 
   ```lm2
-  db\sql\vector\sqlite_vec\sqlite3_vec_init(input_db input_pzErrMsg input_pApi)
+  db.sql\vector\sqlite_vec\sqlite3_vec_init(input_db input_pzErrMsg input_pApi)
   ```
 
   **C implementation:** [sqlite-vec.c:10064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite_vec_amalgamation%2Fsqlite-vec.c&lang=en#line-10064)
@@ -52,14 +52,14 @@ Initializing sqlite-vec adds vector functions and virtual tables to an SQLite co
   SqliteVecDistance:
       return: int
       run:
-          database :@db\sql\sqlite3\sqlite3 0
-          query :@db\sql\sqlite3\sqlite3_stmt 0
-          Standard\assert(db\sql\open(":memory:", @database) = SqliteNative\SQLITE_OK())
-          Standard\assert(db\sql\vector\sqlite3_vec_init(database, 0, 0) = SqliteNative\SQLITE_OK())
-          Standard\assert(db\sql\prepare_v2(database, "SELECT vec_distance_L2('[1,2]', '[4,6]')", -1, @query, 0) = SqliteNative\SQLITE_OK())
-          Standard\assert(db\sql\step(query) = SqliteNative\SQLITE_ROW() && db\sql\column_double(query, 0) = 5.0)
-          Standard\assert(db\sql\step(query) = SqliteNative\SQLITE_DONE())
-          Standard\assert(db\sql\finalize(query) = SqliteNative\SQLITE_OK() && db\sql\close(database) = SqliteNative\SQLITE_OK())
+          database :@db.sql\sqlite3\sqlite3 0
+          query :@db.sql\sqlite3\sqlite3_stmt 0
+          Standard\assert(db.sql\open(":memory:", @database) = SqliteNative\SQLITE_OK())
+          Standard\assert(db.sql\vector\sqlite3_vec_init(database, 0, 0) = SqliteNative\SQLITE_OK())
+          Standard\assert(db.sql\prepare_v2(database, "SELECT vec_distance_L2('[1,2]', '[4,6]')", -1, @query, 0) = SqliteNative\SQLITE_OK())
+          Standard\assert(db.sql\step(query) = SqliteNative\SQLITE_ROW() && db.sql\column_double(query, 0) = 5.0)
+          Standard\assert(db.sql\step(query) = SqliteNative\SQLITE_DONE())
+          Standard\assert(db.sql\finalize(query) = SqliteNative\SQLITE_OK() && db.sql\close(database) = SqliteNative\SQLITE_OK())
           Standard\puts("SQLite vector L2 distance: 5")
           return: 0
   ```
@@ -68,12 +68,12 @@ Initializing sqlite-vec adds vector functions and virtual tables to an SQLite co
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_sqlite_vec_distance.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_sqlite_vec_distance.lm3&lang=en&ref=main#line-1)
 
-- [`db\sql\vector\sqlite3_vec_numpy_init`](../../docs/core_catalog/bindings/db.lm2#L31124)
+- [`db.sql\vector\sqlite3_vec_numpy_init`](../../docs/core_catalog/bindings/db.lm2#L31124)
 
   **Call shape [`sqlite3_vec_numpy_init`](../../docs/core_catalog/bindings/db.lm2#L31124):**
 
   ```lm2
-  db\sql\vector\sqlite_vec\sqlite3_vec_numpy_init(input_db input_pzErrMsg input_pApi)
+  db.sql\vector\sqlite_vec\sqlite3_vec_numpy_init(input_db input_pzErrMsg input_pApi)
   ```
 
   <a id="worked-capi_5cbd69000ecd14bb"></a>
@@ -83,7 +83,7 @@ Initializing sqlite-vec adds vector functions and virtual tables to an SQLite co
 
   ```lm2
   int:
-      status := db\sql\vector\sqlite_vec\sqlite3_vec_numpy_init(connection errorMessage api)
+      status := db.sql\vector\sqlite_vec\sqlite3_vec_numpy_init(connection errorMessage api)
       ready := status = 0
   ```
 
@@ -99,12 +99,12 @@ Initializing sqlite-vec adds vector functions and virtual tables to an SQLite co
 
   [Explore: How vector representations help find similar words and objects](../read.html?doc=html/reading/embeddings.en.md&lang=en)
 
-- [`db\sql\vector\sqlite3_vec_static_blobs_init`](../../docs/core_catalog/bindings/db.lm2#L31131)
+- [`db.sql\vector\sqlite3_vec_static_blobs_init`](../../docs/core_catalog/bindings/db.lm2#L31131)
 
   **Call shape [`sqlite3_vec_static_blobs_init`](../../docs/core_catalog/bindings/db.lm2#L31131):**
 
   ```lm2
-  db\sql\vector\sqlite_vec\sqlite3_vec_static_blobs_init(input_db input_pzErrMsg input_pApi)
+  db.sql\vector\sqlite_vec\sqlite3_vec_static_blobs_init(input_db input_pzErrMsg input_pApi)
   ```
 
   **C implementation:** [sqlite-vec.c:10167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite_vec_amalgamation%2Fsqlite-vec.c&lang=en#line-10167)
@@ -124,12 +124,12 @@ Open an in-memory SQLite connection. Register sqlite-vec using that connection, 
 
 ```lm2
 EnableVectors:
-    database :@db\sql\vector\sqlite_vec\sqlite3
+    database :@db.sql\vector\sqlite_vec\sqlite3
     errorMessage :@@char
-    const: api :@db\sql\vector\sqlite_vec\sqlite3_api_routines
+    const: api :@db.sql\vector\sqlite_vec\sqlite3_api_routines
     return: int
     run:
-        return: db\sql\vector\sqlite_vec\sqlite3_vec_init(database errorMessage api)
+        return: db.sql\vector\sqlite_vec\sqlite3_vec_init(database errorMessage api)
 ```
 
 Status 0 means success. On the same connection `vec_distance_L2('[0,0]', '[3,4]')` now gives distance 5.

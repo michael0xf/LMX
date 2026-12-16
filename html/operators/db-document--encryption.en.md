@@ -6,7 +6,7 @@ Encryption and key management — the MongoDB C Driver library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `db\document`.
+Group: `db.document`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -26,12 +26,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 | `opts`, `expiration` | Credential-request settings, a token and its lifetime. Audience/resource identifies the service for which the token is requested. |
 | `keyid`, `keyaltname`, `key_doc`, `kms_providers`, `keyaltnames`, `keyaltnames_count`, `masterkey`, `master_key` | A key ID/alternative names and KMS settings. A name array is accompanied by its element count; keyvault_client accesses the key vault. |
 
-- [`db\document\mongoc_auto_encryption_opts_set_key_expiration`](../../docs/core_catalog/bindings/db.lm2#L3131)
+- [`db.document\mongoc_auto_encryption_opts_set_key_expiration`](../../docs/core_catalog/bindings/db.lm2#L3131)
 
   **Call shape [`mongoc_auto_encryption_opts_set_key_expiration`](../../docs/core_catalog/bindings/db.lm2#L3131):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_key_expiration(input_opts input_expiration)
+  db.document\mongo_c_driver\mongoc_auto_encryption_opts_set_key_expiration(input_opts input_expiration)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-142)
@@ -44,12 +44,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_auto_encryption_opts_set_keyvault_client`](../../docs/core_catalog/bindings/db.lm2#L3120)
+- [`db.document\mongoc_auto_encryption_opts_set_keyvault_client`](../../docs/core_catalog/bindings/db.lm2#L3120)
 
   **Call shape [`mongoc_auto_encryption_opts_set_keyvault_client`](../../docs/core_catalog/bindings/db.lm2#L3120):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_keyvault_client(input_opts input_client)
+  db.document\mongo_c_driver\mongoc_auto_encryption_opts_set_keyvault_client(input_opts input_client)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-92)
@@ -62,12 +62,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_auto_encryption_opts_set_keyvault_client_pool`](../../docs/core_catalog/bindings/db.lm2#L3108)
+- [`db.document\mongoc_auto_encryption_opts_set_keyvault_client_pool`](../../docs/core_catalog/bindings/db.lm2#L3108)
 
   **Call shape [`mongoc_auto_encryption_opts_set_keyvault_client_pool`](../../docs/core_catalog/bindings/db.lm2#L3108):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_keyvault_client_pool(input_opts input_pool)
+  db.document\mongo_c_driver\mongoc_auto_encryption_opts_set_keyvault_client_pool(input_opts input_pool)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-102)
@@ -80,12 +80,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_auto_encryption_opts_set_keyvault_namespace`](../../docs/core_catalog/bindings/db.lm2#L3004)
+- [`db.document\mongoc_auto_encryption_opts_set_keyvault_namespace`](../../docs/core_catalog/bindings/db.lm2#L3004)
 
   **Call shape [`mongoc_auto_encryption_opts_set_keyvault_namespace`](../../docs/core_catalog/bindings/db.lm2#L3004):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_keyvault_namespace(input_opts input_db input_coll)
+  db.document\mongo_c_driver\mongoc_auto_encryption_opts_set_keyvault_namespace(input_opts input_db input_coll)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-112)
@@ -98,12 +98,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_auto_encryption_opts_set_kms_providers`](../../docs/core_catalog/bindings/db.lm2#L3074)
+- [`db.document\mongoc_auto_encryption_opts_set_kms_providers`](../../docs/core_catalog/bindings/db.lm2#L3074)
 
   **Call shape [`mongoc_auto_encryption_opts_set_kms_providers`](../../docs/core_catalog/bindings/db.lm2#L3074):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_kms_providers(input_opts input_kms_providers)
+  db.document\mongo_c_driver\mongoc_auto_encryption_opts_set_kms_providers(input_opts input_kms_providers)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-128)
@@ -116,12 +116,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_add_key_alt_name`](../../docs/core_catalog/bindings/db.lm2#L4464)
+- [`db.document\mongoc_client_encryption_add_key_alt_name`](../../docs/core_catalog/bindings/db.lm2#L4464)
 
   **Call shape [`mongoc_client_encryption_add_key_alt_name`](../../docs/core_catalog/bindings/db.lm2#L4464):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_add_key_alt_name(input_client_encryption input_keyid input_keyaltname input_key_doc input_error)
+  db.document\mongo_c_driver\mongoc_client_encryption_add_key_alt_name(input_client_encryption input_keyid input_keyaltname input_key_doc input_error)
   ```
 
   **C implementation — source variants:** [mongoc-client-side-encryption.c:1249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-1249) · [mongoc-client-side-encryption.c:2873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-2873)
@@ -134,12 +134,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_create_datakey`](../../docs/core_catalog/bindings/db.lm2#L4384)
+- [`db.document\mongoc_client_encryption_create_datakey`](../../docs/core_catalog/bindings/db.lm2#L4384)
 
   **Call shape [`mongoc_client_encryption_create_datakey`](../../docs/core_catalog/bindings/db.lm2#L4384):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_create_datakey(input_client_encryption input_kms_provider input_opts input_keyid input_error)
+  db.document\mongo_c_driver\mongoc_client_encryption_create_datakey(input_client_encryption input_kms_provider input_opts input_keyid input_error)
   ```
 
   **C implementation — source variants:** [mongoc-client-side-encryption.c:1171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-1171) · [mongoc-client-side-encryption.c:2538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-2538)
@@ -152,12 +152,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_datakey_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10797)
+- [`db.document\mongoc_client_encryption_datakey_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10797)
 
   **Call shape [`mongoc_client_encryption_datakey_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10797):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_datakey_opts_destroy(input_opts)
+  db.document\mongo_c_driver\mongoc_client_encryption_datakey_opts_destroy(input_opts)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-372)
@@ -170,12 +170,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_datakey_opts_new`](../../docs/core_catalog/bindings/db.lm2#L8237)
+- [`db.document\mongoc_client_encryption_datakey_opts_new`](../../docs/core_catalog/bindings/db.lm2#L8237)
 
   **Call shape [`mongoc_client_encryption_datakey_opts_new`](../../docs/core_catalog/bindings/db.lm2#L8237):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_datakey_opts_new()
+  db.document\mongo_c_driver\mongoc_client_encryption_datakey_opts_new()
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-353)
@@ -188,12 +188,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_datakey_opts_set_keyaltnames`](../../docs/core_catalog/bindings/db.lm2#L3963)
+- [`db.document\mongoc_client_encryption_datakey_opts_set_keyaltnames`](../../docs/core_catalog/bindings/db.lm2#L3963)
 
   **Call shape [`mongoc_client_encryption_datakey_opts_set_keyaltnames`](../../docs/core_catalog/bindings/db.lm2#L3963):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_datakey_opts_set_keyaltnames(input_opts input_keyaltnames input_keyaltnames_count)
+  db.document\mongo_c_driver\mongoc_client_encryption_datakey_opts_set_keyaltnames(input_opts input_keyaltnames input_keyaltnames_count)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-400)
@@ -206,12 +206,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_datakey_opts_set_keymaterial`](../../docs/core_catalog/bindings/db.lm2#L3936)
+- [`db.document\mongoc_client_encryption_datakey_opts_set_keymaterial`](../../docs/core_catalog/bindings/db.lm2#L3936)
 
   **Call shape [`mongoc_client_encryption_datakey_opts_set_keymaterial`](../../docs/core_catalog/bindings/db.lm2#L3936):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_datakey_opts_set_keymaterial(input_opts input_data input_len)
+  db.document\mongo_c_driver\mongoc_client_encryption_datakey_opts_set_keymaterial(input_opts input_data input_len)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-422)
@@ -224,12 +224,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_datakey_opts_set_masterkey`](../../docs/core_catalog/bindings/db.lm2#L3949)
+- [`db.document\mongoc_client_encryption_datakey_opts_set_masterkey`](../../docs/core_catalog/bindings/db.lm2#L3949)
 
   **Call shape [`mongoc_client_encryption_datakey_opts_set_masterkey`](../../docs/core_catalog/bindings/db.lm2#L3949):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_datakey_opts_set_masterkey(input_opts input_masterkey)
+  db.document\mongo_c_driver\mongoc_client_encryption_datakey_opts_set_masterkey(input_opts input_masterkey)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-386)
@@ -242,12 +242,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_delete_key`](../../docs/core_catalog/bindings/db.lm2#L4532)
+- [`db.document\mongoc_client_encryption_delete_key`](../../docs/core_catalog/bindings/db.lm2#L4532)
 
   **Call shape [`mongoc_client_encryption_delete_key`](../../docs/core_catalog/bindings/db.lm2#L4532):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_delete_key(input_client_encryption input_keyid input_reply input_error)
+  db.document\mongo_c_driver\mongoc_client_encryption_delete_key(input_client_encryption input_keyid input_reply input_error)
   ```
 
   **C implementation — source variants:** [mongoc-client-side-encryption.c:1208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-1208) · [mongoc-client-side-encryption.c:2775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-2775)
@@ -260,12 +260,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_opts_set_keyaltname`](../../docs/core_catalog/bindings/db.lm2#L3986)
+- [`db.document\mongoc_client_encryption_encrypt_opts_set_keyaltname`](../../docs/core_catalog/bindings/db.lm2#L3986)
 
   **Call shape [`mongoc_client_encryption_encrypt_opts_set_keyaltname`](../../docs/core_catalog/bindings/db.lm2#L3986):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_set_keyaltname(input_opts input_keyaltname)
+  db.document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_set_keyaltname(input_opts input_keyaltname)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-865)
@@ -278,12 +278,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_opts_set_keyid`](../../docs/core_catalog/bindings/db.lm2#L4022)
+- [`db.document\mongoc_client_encryption_encrypt_opts_set_keyid`](../../docs/core_catalog/bindings/db.lm2#L4022)
 
   **Call shape [`mongoc_client_encryption_encrypt_opts_set_keyid`](../../docs/core_catalog/bindings/db.lm2#L4022):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_set_keyid(input_opts input_keyid)
+  db.document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_set_keyid(input_opts input_keyid)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-851)
@@ -296,12 +296,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_get_key`](../../docs/core_catalog/bindings/db.lm2#L4514)
+- [`db.document\mongoc_client_encryption_get_key`](../../docs/core_catalog/bindings/db.lm2#L4514)
 
   **Call shape [`mongoc_client_encryption_get_key`](../../docs/core_catalog/bindings/db.lm2#L4514):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_get_key(input_client_encryption input_keyid input_key_doc input_error)
+  db.document\mongo_c_driver\mongoc_client_encryption_get_key(input_client_encryption input_keyid input_key_doc input_error)
   ```
 
   **C implementation — source variants:** [mongoc-client-side-encryption.c:1223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-1223) · [mongoc-client-side-encryption.c:2805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-2805)
@@ -314,12 +314,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_get_key_by_alt_name`](../../docs/core_catalog/bindings/db.lm2#L4363)
+- [`db.document\mongoc_client_encryption_get_key_by_alt_name`](../../docs/core_catalog/bindings/db.lm2#L4363)
 
   **Call shape [`mongoc_client_encryption_get_key_by_alt_name`](../../docs/core_catalog/bindings/db.lm2#L4363):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_get_key_by_alt_name(input_client_encryption input_keyaltname input_key_doc input_error)
+  db.document\mongo_c_driver\mongoc_client_encryption_get_key_by_alt_name(input_client_encryption input_keyaltname input_key_doc input_error)
   ```
 
   <a id="worked-capi_ac4f5d7492f5078f"></a>
@@ -329,7 +329,7 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   ```lm2
   matches :int 0
-  flag :native_bool db\document\mongo_c_driver\mongoc_client_encryption_get_key_by_alt_name(client_encryption keyaltname key_doc givenError)
+  flag :native_bool db.document\mongo_c_driver\mongoc_client_encryption_get_key_by_alt_name(client_encryption keyaltname key_doc givenError)
   if: flag
       matches += 1
   ```
@@ -346,12 +346,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_get_keys`](../../docs/core_catalog/bindings/db.lm2#L4397)
+- [`db.document\mongoc_client_encryption_get_keys`](../../docs/core_catalog/bindings/db.lm2#L4397)
 
   **Call shape [`mongoc_client_encryption_get_keys`](../../docs/core_catalog/bindings/db.lm2#L4397):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_get_keys(input_client_encryption input_error)
+  db.document\mongo_c_driver\mongoc_client_encryption_get_keys(input_client_encryption input_error)
   ```
 
   **C implementation — source variants:** [mongoc-client-side-encryption.c:1238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-1238) · [mongoc-client-side-encryption.c:2851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-2851)
@@ -364,12 +364,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_opts_set_key_expiration`](../../docs/core_catalog/bindings/db.lm2#L4345)
+- [`db.document\mongoc_client_encryption_opts_set_key_expiration`](../../docs/core_catalog/bindings/db.lm2#L4345)
 
   **Call shape [`mongoc_client_encryption_opts_set_key_expiration`](../../docs/core_catalog/bindings/db.lm2#L4345):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_opts_set_key_expiration(input_opts input_cache_expiration_ms)
+  db.document\mongo_c_driver\mongoc_client_encryption_opts_set_key_expiration(input_opts input_cache_expiration_ms)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-333)
@@ -382,12 +382,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_opts_set_keyvault_client`](../../docs/core_catalog/bindings/db.lm2#L4333)
+- [`db.document\mongoc_client_encryption_opts_set_keyvault_client`](../../docs/core_catalog/bindings/db.lm2#L4333)
 
   **Call shape [`mongoc_client_encryption_opts_set_keyvault_client`](../../docs/core_catalog/bindings/db.lm2#L4333):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_opts_set_keyvault_client(input_opts input_keyvault_client)
+  db.document\mongo_c_driver\mongoc_client_encryption_opts_set_keyvault_client(input_opts input_keyvault_client)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-274)
@@ -400,12 +400,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_opts_set_keyvault_namespace`](../../docs/core_catalog/bindings/db.lm2#L4271)
+- [`db.document\mongoc_client_encryption_opts_set_keyvault_namespace`](../../docs/core_catalog/bindings/db.lm2#L4271)
 
   **Call shape [`mongoc_client_encryption_opts_set_keyvault_namespace`](../../docs/core_catalog/bindings/db.lm2#L4271):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_opts_set_keyvault_namespace(input_opts input_db input_coll)
+  db.document\mongo_c_driver\mongoc_client_encryption_opts_set_keyvault_namespace(input_opts input_db input_coll)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-284)
@@ -418,12 +418,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_opts_set_kms_providers`](../../docs/core_catalog/bindings/db.lm2#L4310)
+- [`db.document\mongoc_client_encryption_opts_set_kms_providers`](../../docs/core_catalog/bindings/db.lm2#L4310)
 
   **Call shape [`mongoc_client_encryption_opts_set_kms_providers`](../../docs/core_catalog/bindings/db.lm2#L4310):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_opts_set_kms_providers(input_opts input_kms_providers)
+  db.document\mongo_c_driver\mongoc_client_encryption_opts_set_kms_providers(input_opts input_kms_providers)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-300)
@@ -436,12 +436,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_remove_key_alt_name`](../../docs/core_catalog/bindings/db.lm2#L4476)
+- [`db.document\mongoc_client_encryption_remove_key_alt_name`](../../docs/core_catalog/bindings/db.lm2#L4476)
 
   **Call shape [`mongoc_client_encryption_remove_key_alt_name`](../../docs/core_catalog/bindings/db.lm2#L4476):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_remove_key_alt_name(input_client_encryption input_keyid input_keyaltname input_key_doc input_error)
+  db.document\mongo_c_driver\mongoc_client_encryption_remove_key_alt_name(input_client_encryption input_keyid input_keyaltname input_key_doc input_error)
   ```
 
   **C implementation — source variants:** [mongoc-client-side-encryption.c:1266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-1266) · [mongoc-client-side-encryption.c:2944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-2944)
@@ -454,12 +454,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_rewrap_many_datakey`](../../docs/core_catalog/bindings/db.lm2#L4421)
+- [`db.document\mongoc_client_encryption_rewrap_many_datakey`](../../docs/core_catalog/bindings/db.lm2#L4421)
 
   **Call shape [`mongoc_client_encryption_rewrap_many_datakey`](../../docs/core_catalog/bindings/db.lm2#L4421):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_rewrap_many_datakey(input_client_encryption input_filter input_provider input_master_key input_result input_error)
+  db.document\mongo_c_driver\mongoc_client_encryption_rewrap_many_datakey(input_client_encryption input_filter input_provider input_master_key input_result input_error)
   ```
 
   **C implementation — source variants:** [mongoc-client-side-encryption.c:1190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-1190) · [mongoc-client-side-encryption.c:2616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-2616)
@@ -472,12 +472,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_rewrap_many_datakey_result_destroy`](../../docs/core_catalog/bindings/db.lm2#L10883)
+- [`db.document\mongoc_client_encryption_rewrap_many_datakey_result_destroy`](../../docs/core_catalog/bindings/db.lm2#L10883)
 
   **Call shape [`mongoc_client_encryption_rewrap_many_datakey_result_destroy`](../../docs/core_catalog/bindings/db.lm2#L10883):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_rewrap_many_datakey_result_destroy(input_result)
+  db.document\mongo_c_driver\mongoc_client_encryption_rewrap_many_datakey_result_destroy(input_result)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:1076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-1076)
@@ -490,12 +490,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_rewrap_many_datakey_result_get_bulk_write_result`](../../docs/core_catalog/bindings/db.lm2#L10874)
+- [`db.document\mongoc_client_encryption_rewrap_many_datakey_result_get_bulk_write_result`](../../docs/core_catalog/bindings/db.lm2#L10874)
 
   **Call shape [`mongoc_client_encryption_rewrap_many_datakey_result_get_bulk_write_result`](../../docs/core_catalog/bindings/db.lm2#L10874):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_rewrap_many_datakey_result_get_bulk_write_result(input_result)
+  db.document\mongo_c_driver\mongoc_client_encryption_rewrap_many_datakey_result_get_bulk_write_result(input_result)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:1088](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-1088)
@@ -508,12 +508,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_rewrap_many_datakey_result_new`](../../docs/core_catalog/bindings/db.lm2#L8305)
+- [`db.document\mongoc_client_encryption_rewrap_many_datakey_result_new`](../../docs/core_catalog/bindings/db.lm2#L8305)
 
   **Call shape [`mongoc_client_encryption_rewrap_many_datakey_result_new`](../../docs/core_catalog/bindings/db.lm2#L8305):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_rewrap_many_datakey_result_new()
+  db.document\mongo_c_driver\mongoc_client_encryption_rewrap_many_datakey_result_new()
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:1065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-1065)
@@ -536,12 +536,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 | `kms_provider` | A key ID/alternative names and KMS settings. A name array is accompanied by its element count; keyvault_client accesses the key vault. |
 | `schema_map`, `encrypted_fields_map`, `tls_opts`, `extra`, `in_options`, `opt_out_options`, `bypass_auto_encryption`, `bypass_query_analysis` | Encrypted-field schemas, TLS settings and additional options. bypass flags control automatic encryption and query analysis. |
 
-- [`db\document\mongoc_auto_encryption_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10666)
+- [`db.document\mongoc_auto_encryption_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10666)
 
   **Call shape [`mongoc_auto_encryption_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10666):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_auto_encryption_opts_destroy(input_opts)
+  db.document\mongo_c_driver\mongoc_auto_encryption_opts_destroy(input_opts)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-76)
@@ -554,12 +554,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_auto_encryption_opts_new`](../../docs/core_catalog/bindings/db.lm2#L8165)
+- [`db.document\mongoc_auto_encryption_opts_new`](../../docs/core_catalog/bindings/db.lm2#L8165)
 
   **Call shape [`mongoc_auto_encryption_opts_new`](../../docs/core_catalog/bindings/db.lm2#L8165):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_auto_encryption_opts_new()
+  db.document\mongo_c_driver\mongoc_auto_encryption_opts_new()
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-70)
@@ -572,12 +572,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_auto_encryption_opts_set_bypass_auto_encryption`](../../docs/core_catalog/bindings/db.lm2#L3030)
+- [`db.document\mongoc_auto_encryption_opts_set_bypass_auto_encryption`](../../docs/core_catalog/bindings/db.lm2#L3030)
 
   **Call shape [`mongoc_auto_encryption_opts_set_bypass_auto_encryption`](../../docs/core_catalog/bindings/db.lm2#L3030):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_bypass_auto_encryption(input_opts input_bypass_auto_encryption)
+  db.document\mongo_c_driver\mongoc_auto_encryption_opts_set_bypass_auto_encryption(input_opts input_bypass_auto_encryption)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-201)
@@ -590,12 +590,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_auto_encryption_opts_set_bypass_query_analysis`](../../docs/core_catalog/bindings/db.lm2#L3040)
+- [`db.document\mongoc_auto_encryption_opts_set_bypass_query_analysis`](../../docs/core_catalog/bindings/db.lm2#L3040)
 
   **Call shape [`mongoc_auto_encryption_opts_set_bypass_query_analysis`](../../docs/core_catalog/bindings/db.lm2#L3040):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_bypass_query_analysis(input_opts input_bypass_query_analysis)
+  db.document\mongo_c_driver\mongoc_auto_encryption_opts_set_bypass_query_analysis(input_opts input_bypass_query_analysis)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-210)
@@ -608,12 +608,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_auto_encryption_opts_set_encrypted_fields_map`](../../docs/core_catalog/bindings/db.lm2#L3052)
+- [`db.document\mongoc_auto_encryption_opts_set_encrypted_fields_map`](../../docs/core_catalog/bindings/db.lm2#L3052)
 
   **Call shape [`mongoc_auto_encryption_opts_set_encrypted_fields_map`](../../docs/core_catalog/bindings/db.lm2#L3052):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_encrypted_fields_map(input_opts input_encrypted_fields_map)
+  db.document\mongo_c_driver\mongoc_auto_encryption_opts_set_encrypted_fields_map(input_opts input_encrypted_fields_map)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-187)
@@ -626,12 +626,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_auto_encryption_opts_set_extra`](../../docs/core_catalog/bindings/db.lm2#L3063)
+- [`db.document\mongoc_auto_encryption_opts_set_extra`](../../docs/core_catalog/bindings/db.lm2#L3063)
 
   **Call shape [`mongoc_auto_encryption_opts_set_extra`](../../docs/core_catalog/bindings/db.lm2#L3063):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_extra(input_opts input_extra)
+  db.document\mongo_c_driver\mongoc_auto_encryption_opts_set_extra(input_opts input_extra)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-219)
@@ -644,12 +644,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_auto_encryption_opts_set_schema_map`](../../docs/core_catalog/bindings/db.lm2#L3085)
+- [`db.document\mongoc_auto_encryption_opts_set_schema_map`](../../docs/core_catalog/bindings/db.lm2#L3085)
 
   **Call shape [`mongoc_auto_encryption_opts_set_schema_map`](../../docs/core_catalog/bindings/db.lm2#L3085):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_schema_map(input_opts input_schema_map)
+  db.document\mongo_c_driver\mongoc_auto_encryption_opts_set_schema_map(input_opts input_schema_map)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-173)
@@ -662,12 +662,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_auto_encryption_opts_set_tls_opts`](../../docs/core_catalog/bindings/db.lm2#L3096)
+- [`db.document\mongoc_auto_encryption_opts_set_tls_opts`](../../docs/core_catalog/bindings/db.lm2#L3096)
 
   **Call shape [`mongoc_auto_encryption_opts_set_tls_opts`](../../docs/core_catalog/bindings/db.lm2#L3096):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_tls_opts(input_opts input_tls_opts)
+  db.document\mongo_c_driver\mongoc_auto_encryption_opts_set_tls_opts(input_opts input_tls_opts)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-163)
@@ -680,12 +680,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_enable_auto_encryption`](../../docs/core_catalog/bindings/db.lm2#L5311)
+- [`db.document\mongoc_client_enable_auto_encryption`](../../docs/core_catalog/bindings/db.lm2#L5311)
 
   **Call shape [`mongoc_client_enable_auto_encryption`](../../docs/core_catalog/bindings/db.lm2#L5311):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_enable_auto_encryption(input_client input_opts input_error)
+  db.document\mongo_c_driver\mongoc_client_enable_auto_encryption(input_client input_opts input_error)
   ```
 
   <a id="worked-capi_6b595e79514f96e3"></a>
@@ -695,7 +695,7 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   ```lm2
   matches :int 0
-  flag :native_bool db\document\mongo_c_driver\mongoc_client_enable_auto_encryption(client opts givenError)
+  flag :native_bool db.document\mongo_c_driver\mongoc_client_enable_auto_encryption(client opts givenError)
   if: flag
       matches += 1
   ```
@@ -712,12 +712,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_create_encrypted_collection`](../../docs/core_catalog/bindings/db.lm2#L4583)
+- [`db.document\mongoc_client_encryption_create_encrypted_collection`](../../docs/core_catalog/bindings/db.lm2#L4583)
 
   **Call shape [`mongoc_client_encryption_create_encrypted_collection`](../../docs/core_catalog/bindings/db.lm2#L4583):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_create_encrypted_collection(input_enc input_database input_name input_in_options input_opt_out_options input_kms_provider input_opt_masterkey input_error)
+  db.document\mongo_c_driver\mongoc_client_encryption_create_encrypted_collection(input_enc input_database input_name input_in_options input_opt_out_options input_kms_provider input_opt_masterkey input_error)
   ```
 
   **C implementation — source variants:** [mongoc-client-side-encryption.c:1374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-1374) · [mongoc-client-side-encryption.c:3263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-3263)
@@ -730,12 +730,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_pool_enable_auto_encryption`](../../docs/core_catalog/bindings/db.lm2#L4703)
+- [`db.document\mongoc_client_pool_enable_auto_encryption`](../../docs/core_catalog/bindings/db.lm2#L4703)
 
   **Call shape [`mongoc_client_pool_enable_auto_encryption`](../../docs/core_catalog/bindings/db.lm2#L4703):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_pool_enable_auto_encryption(input_pool input_opts input_error)
+  db.document\mongo_c_driver\mongoc_client_pool_enable_auto_encryption(input_pool input_opts input_error)
   ```
 
   **C implementation:** [mongoc-client-pool.c:658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-pool.c&lang=en#line-658)
@@ -758,12 +758,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 | `value`, `ciphertext`, `expr`, `expr_out`, `algorithm`, `query_type`, `contention_factor` | Plaintext, ciphertext or a query expression. algorithm/query_type selects encryption behavior; expr_out receives the transformed expression. |
 | `range_opts`, `str_min_query_length`, `str_max_query_length`, `case_sensitive`, `diacritic_sensitive`, `str_max_length`, `text_opts`, `string_opts` | Range/string-search settings: bounds, precision, sparsity and permitted lengths. Case and diacritic flags control string comparison. |
 
-- [`db\document\mongoc_client_encryption_decrypt`](../../docs/core_catalog/bindings/db.lm2#L4495)
+- [`db.document\mongoc_client_encryption_decrypt`](../../docs/core_catalog/bindings/db.lm2#L4495)
 
   **Call shape [`mongoc_client_encryption_decrypt`](../../docs/core_catalog/bindings/db.lm2#L4495):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_decrypt(input_client_encryption input_ciphertext input_value input_error)
+  db.document\mongo_c_driver\mongoc_client_encryption_decrypt(input_client_encryption input_ciphertext input_value input_error)
   ```
 
   **C implementation — source variants:** [mongoc-client-side-encryption.c:1350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-1350) · [mongoc-client-side-encryption.c:3191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-3191)
@@ -776,12 +776,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt`](../../docs/core_catalog/bindings/db.lm2#L4554)
+- [`db.document\mongoc_client_encryption_encrypt`](../../docs/core_catalog/bindings/db.lm2#L4554)
 
   **Call shape [`mongoc_client_encryption_encrypt`](../../docs/core_catalog/bindings/db.lm2#L4554):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt(input_client_encryption input_value input_opts input_ciphertext input_error)
+  db.document\mongo_c_driver\mongoc_client_encryption_encrypt(input_client_encryption input_value input_opts input_ciphertext input_error)
   ```
 
   **C implementation — source variants:** [mongoc-client-side-encryption.c:1314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-1314) · [mongoc-client-side-encryption.c:3081](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-3081)
@@ -794,12 +794,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_expression`](../../docs/core_catalog/bindings/db.lm2#L4443)
+- [`db.document\mongoc_client_encryption_encrypt_expression`](../../docs/core_catalog/bindings/db.lm2#L4443)
 
   **Call shape [`mongoc_client_encryption_encrypt_expression`](../../docs/core_catalog/bindings/db.lm2#L4443):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_expression(input_client_encryption input_expr input_opts input_expr_out input_error)
+  db.document\mongo_c_driver\mongoc_client_encryption_encrypt_expression(input_client_encryption input_expr input_opts input_expr_out input_error)
   ```
 
   **C implementation — source variants:** [mongoc-client-side-encryption.c:1332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-1332) · [mongoc-client-side-encryption.c:3143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-3143)
@@ -812,12 +812,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10807)
+- [`db.document\mongoc_client_encryption_encrypt_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10807)
 
   **Call shape [`mongoc_client_encryption_encrypt_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10807):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_destroy(input_opts)
+  db.document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_destroy(input_opts)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:836](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-836)
@@ -830,12 +830,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_opts_new`](../../docs/core_catalog/bindings/db.lm2#L8245)
+- [`db.document\mongoc_client_encryption_encrypt_opts_new`](../../docs/core_catalog/bindings/db.lm2#L8245)
 
   **Call shape [`mongoc_client_encryption_encrypt_opts_new`](../../docs/core_catalog/bindings/db.lm2#L8245):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_new()
+  db.document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_new()
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-513)
@@ -848,12 +848,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_opts_set_algorithm`](../../docs/core_catalog/bindings/db.lm2#L3975)
+- [`db.document\mongoc_client_encryption_encrypt_opts_set_algorithm`](../../docs/core_catalog/bindings/db.lm2#L3975)
 
   **Call shape [`mongoc_client_encryption_encrypt_opts_set_algorithm`](../../docs/core_catalog/bindings/db.lm2#L3975):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_set_algorithm(input_opts input_algorithm)
+  db.document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_set_algorithm(input_opts input_algorithm)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-877)
@@ -866,12 +866,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_opts_set_contention_factor`](../../docs/core_catalog/bindings/db.lm2#L4009)
+- [`db.document\mongoc_client_encryption_encrypt_opts_set_contention_factor`](../../docs/core_catalog/bindings/db.lm2#L4009)
 
   **Call shape [`mongoc_client_encryption_encrypt_opts_set_contention_factor`](../../docs/core_catalog/bindings/db.lm2#L4009):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_set_contention_factor(input_opts input_contention_factor)
+  db.document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_set_contention_factor(input_opts input_contention_factor)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:889](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-889)
@@ -884,12 +884,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_opts_set_query_type`](../../docs/core_catalog/bindings/db.lm2#L3997)
+- [`db.document\mongoc_client_encryption_encrypt_opts_set_query_type`](../../docs/core_catalog/bindings/db.lm2#L3997)
 
   **Call shape [`mongoc_client_encryption_encrypt_opts_set_query_type`](../../docs/core_catalog/bindings/db.lm2#L3997):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_set_query_type(input_opts input_query_type)
+  db.document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_set_query_type(input_opts input_query_type)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-900)
@@ -902,12 +902,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_opts_set_range_opts`](../../docs/core_catalog/bindings/db.lm2#L4050)
+- [`db.document\mongoc_client_encryption_encrypt_opts_set_range_opts`](../../docs/core_catalog/bindings/db.lm2#L4050)
 
   **Call shape [`mongoc_client_encryption_encrypt_opts_set_range_opts`](../../docs/core_catalog/bindings/db.lm2#L4050):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_set_range_opts(input_opts input_range_opts)
+  db.document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_set_range_opts(input_opts input_range_opts)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:998](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-998)
@@ -920,14 +920,14 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_opts_set_string_opts`](../../docs/core_catalog/bindings/db.lm2#L4037)
+- [`db.document\mongoc_client_encryption_encrypt_opts_set_string_opts`](../../docs/core_catalog/bindings/db.lm2#L4037)
 
   -------------------------------------------------------------------------- Explicit Encryption String Options --------------------------------------------------------------------------
 
   **Call shape [`mongoc_client_encryption_encrypt_opts_set_string_opts`](../../docs/core_catalog/bindings/db.lm2#L4037):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_set_string_opts(input_opts input_string_opts)
+  db.document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_set_string_opts(input_opts input_string_opts)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:1016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-1016)
@@ -940,7 +940,7 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_opts_set_text_opts`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_45f9ca57cc1b7e00)
+- [`db.document\mongoc_client_encryption_encrypt_opts_set_text_opts`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_45f9ca57cc1b7e00)
 
   **Call form `mongoc_client_encryption_encrypt_opts_set_text_opts`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -954,12 +954,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_range_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10817)
+- [`db.document\mongoc_client_encryption_encrypt_range_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10817)
 
   **Call shape [`mongoc_client_encryption_encrypt_range_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10817):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_range_opts_destroy(input_range_opts)
+  db.document\mongo_c_driver\mongoc_client_encryption_encrypt_range_opts_destroy(input_range_opts)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-820)
@@ -972,14 +972,14 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_range_opts_new`](../../docs/core_catalog/bindings/db.lm2#L8255)
+- [`db.document\mongoc_client_encryption_encrypt_range_opts_new`](../../docs/core_catalog/bindings/db.lm2#L8255)
 
   -------------------------------------------------------------------------- Explicit Encryption Range Options --------------------------------------------------------------------------
 
   **Call shape [`mongoc_client_encryption_encrypt_range_opts_new`](../../docs/core_catalog/bindings/db.lm2#L8255):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_range_opts_new()
+  db.document\mongo_c_driver\mongoc_client_encryption_encrypt_range_opts_new()
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-915)
@@ -992,12 +992,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_range_opts_set_max`](../../docs/core_catalog/bindings/db.lm2#L4098)
+- [`db.document\mongoc_client_encryption_encrypt_range_opts_set_max`](../../docs/core_catalog/bindings/db.lm2#L4098)
 
   **Call shape [`mongoc_client_encryption_encrypt_range_opts_set_max`](../../docs/core_catalog/bindings/db.lm2#L4098):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_range_opts_set_max(input_range_opts input_max)
+  db.document\mongo_c_driver\mongoc_client_encryption_encrypt_range_opts_set_max(input_range_opts input_max)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-953)
@@ -1010,12 +1010,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_range_opts_set_min`](../../docs/core_catalog/bindings/db.lm2#L4110)
+- [`db.document\mongoc_client_encryption_encrypt_range_opts_set_min`](../../docs/core_catalog/bindings/db.lm2#L4110)
 
   **Call shape [`mongoc_client_encryption_encrypt_range_opts_set_min`](../../docs/core_catalog/bindings/db.lm2#L4110):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_range_opts_set_min(input_range_opts input_min)
+  db.document\mongo_c_driver\mongoc_client_encryption_encrypt_range_opts_set_min(input_range_opts input_min)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-939)
@@ -1028,12 +1028,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_range_opts_set_precision`](../../docs/core_catalog/bindings/db.lm2#L4062)
+- [`db.document\mongoc_client_encryption_encrypt_range_opts_set_precision`](../../docs/core_catalog/bindings/db.lm2#L4062)
 
   **Call shape [`mongoc_client_encryption_encrypt_range_opts_set_precision`](../../docs/core_catalog/bindings/db.lm2#L4062):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_range_opts_set_precision(input_range_opts input_precision)
+  db.document\mongo_c_driver\mongoc_client_encryption_encrypt_range_opts_set_precision(input_range_opts input_precision)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-967)
@@ -1046,12 +1046,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_range_opts_set_sparsity`](../../docs/core_catalog/bindings/db.lm2#L4085)
+- [`db.document\mongoc_client_encryption_encrypt_range_opts_set_sparsity`](../../docs/core_catalog/bindings/db.lm2#L4085)
 
   **Call shape [`mongoc_client_encryption_encrypt_range_opts_set_sparsity`](../../docs/core_catalog/bindings/db.lm2#L4085):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_range_opts_set_sparsity(input_range_opts input_sparsity)
+  db.document\mongo_c_driver\mongoc_client_encryption_encrypt_range_opts_set_sparsity(input_range_opts input_sparsity)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:930](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-930)
@@ -1064,12 +1064,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_range_opts_set_trim_factor`](../../docs/core_catalog/bindings/db.lm2#L4073)
+- [`db.document\mongoc_client_encryption_encrypt_range_opts_set_trim_factor`](../../docs/core_catalog/bindings/db.lm2#L4073)
 
   **Call shape [`mongoc_client_encryption_encrypt_range_opts_set_trim_factor`](../../docs/core_catalog/bindings/db.lm2#L4073):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_range_opts_set_trim_factor(input_range_opts input_trim_factor)
+  db.document\mongo_c_driver\mongoc_client_encryption_encrypt_range_opts_set_trim_factor(input_range_opts input_trim_factor)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:921](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-921)
@@ -1082,12 +1082,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_string_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10827)
+- [`db.document\mongoc_client_encryption_encrypt_string_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10827)
 
   **Call shape [`mongoc_client_encryption_encrypt_string_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10827):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_opts_destroy(input_topts)
+  db.document\mongo_c_driver\mongoc_client_encryption_encrypt_string_opts_destroy(input_topts)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-661)
@@ -1100,12 +1100,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_string_opts_new`](../../docs/core_catalog/bindings/db.lm2#L8263)
+- [`db.document\mongoc_client_encryption_encrypt_string_opts_new`](../../docs/core_catalog/bindings/db.lm2#L8263)
 
   **Call shape [`mongoc_client_encryption_encrypt_string_opts_new`](../../docs/core_catalog/bindings/db.lm2#L8263):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_opts_new()
+  db.document\mongo_c_driver\mongoc_client_encryption_encrypt_string_opts_new()
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-655)
@@ -1118,12 +1118,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_string_opts_set_case_sensitive`](../../docs/core_catalog/bindings/db.lm2#L4122)
+- [`db.document\mongoc_client_encryption_encrypt_string_opts_set_case_sensitive`](../../docs/core_catalog/bindings/db.lm2#L4122)
 
   **Call shape [`mongoc_client_encryption_encrypt_string_opts_set_case_sensitive`](../../docs/core_catalog/bindings/db.lm2#L4122):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_opts_set_case_sensitive(input_opts input_case_sensitive)
+  db.document\mongo_c_driver\mongoc_client_encryption_encrypt_string_opts_set_case_sensitive(input_opts input_case_sensitive)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:1039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-1039)
@@ -1136,12 +1136,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_string_opts_set_diacritic_sensitive`](../../docs/core_catalog/bindings/db.lm2#L4133)
+- [`db.document\mongoc_client_encryption_encrypt_string_opts_set_diacritic_sensitive`](../../docs/core_catalog/bindings/db.lm2#L4133)
 
   **Call shape [`mongoc_client_encryption_encrypt_string_opts_set_diacritic_sensitive`](../../docs/core_catalog/bindings/db.lm2#L4133):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_opts_set_diacritic_sensitive(input_opts input_diacritic_sensitive)
+  db.document\mongo_c_driver\mongoc_client_encryption_encrypt_string_opts_set_diacritic_sensitive(input_opts input_diacritic_sensitive)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:1048](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-1048)
@@ -1154,14 +1154,14 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_string_opts_set_prefix`](../../docs/core_catalog/bindings/db.lm2#L4160)
+- [`db.document\mongoc_client_encryption_encrypt_string_opts_set_prefix`](../../docs/core_catalog/bindings/db.lm2#L4160)
 
   Setters for text opts
 
   **Call shape [`mongoc_client_encryption_encrypt_string_opts_set_prefix`](../../docs/core_catalog/bindings/db.lm2#L4160):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_opts_set_prefix(input_opts input_popts)
+  db.document\mongo_c_driver\mongoc_client_encryption_encrypt_string_opts_set_prefix(input_opts input_popts)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-622)
@@ -1174,12 +1174,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_string_opts_set_substring`](../../docs/core_catalog/bindings/db.lm2#L4173)
+- [`db.document\mongoc_client_encryption_encrypt_string_opts_set_substring`](../../docs/core_catalog/bindings/db.lm2#L4173)
 
   **Call shape [`mongoc_client_encryption_encrypt_string_opts_set_substring`](../../docs/core_catalog/bindings/db.lm2#L4173):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_opts_set_substring(input_opts input_ssopts)
+  db.document\mongo_c_driver\mongoc_client_encryption_encrypt_string_opts_set_substring(input_opts input_ssopts)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-644)
@@ -1192,12 +1192,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_string_opts_set_suffix`](../../docs/core_catalog/bindings/db.lm2#L4146)
+- [`db.document\mongoc_client_encryption_encrypt_string_opts_set_suffix`](../../docs/core_catalog/bindings/db.lm2#L4146)
 
   **Call shape [`mongoc_client_encryption_encrypt_string_opts_set_suffix`](../../docs/core_catalog/bindings/db.lm2#L4146):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_opts_set_suffix(input_opts input_sopts)
+  db.document\mongo_c_driver\mongoc_client_encryption_encrypt_string_opts_set_suffix(input_opts input_sopts)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-633)
@@ -1210,12 +1210,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_string_prefix_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10836)
+- [`db.document\mongoc_client_encryption_encrypt_string_prefix_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10836)
 
   **Call shape [`mongoc_client_encryption_encrypt_string_prefix_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10836):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_prefix_opts_destroy(input_arg1)
+  db.document\mongo_c_driver\mongoc_client_encryption_encrypt_string_prefix_opts_destroy(input_arg1)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-525)
@@ -1228,12 +1228,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_string_prefix_opts_new`](../../docs/core_catalog/bindings/db.lm2#L8271)
+- [`db.document\mongoc_client_encryption_encrypt_string_prefix_opts_new`](../../docs/core_catalog/bindings/db.lm2#L8271)
 
   **Call shape [`mongoc_client_encryption_encrypt_string_prefix_opts_new`](../../docs/core_catalog/bindings/db.lm2#L8271):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_prefix_opts_new()
+  db.document\mongo_c_driver\mongoc_client_encryption_encrypt_string_prefix_opts_new()
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-519)
@@ -1246,12 +1246,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_string_prefix_opts_set_str_max_query_length`](../../docs/core_catalog/bindings/db.lm2#L4186)
+- [`db.document\mongoc_client_encryption_encrypt_string_prefix_opts_set_str_max_query_length`](../../docs/core_catalog/bindings/db.lm2#L4186)
 
   **Call shape [`mongoc_client_encryption_encrypt_string_prefix_opts_set_str_max_query_length`](../../docs/core_catalog/bindings/db.lm2#L4186):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_prefix_opts_set_str_max_query_length(input_opts input_str_max_query_length)
+  db.document\mongo_c_driver\mongoc_client_encryption_encrypt_string_prefix_opts_set_str_max_query_length(input_opts input_str_max_query_length)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-531)
@@ -1264,12 +1264,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_string_prefix_opts_set_str_min_query_length`](../../docs/core_catalog/bindings/db.lm2#L4198)
+- [`db.document\mongoc_client_encryption_encrypt_string_prefix_opts_set_str_min_query_length`](../../docs/core_catalog/bindings/db.lm2#L4198)
 
   **Call shape [`mongoc_client_encryption_encrypt_string_prefix_opts_set_str_min_query_length`](../../docs/core_catalog/bindings/db.lm2#L4198):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_prefix_opts_set_str_min_query_length(input_opts input_str_min_query_length)
+  db.document\mongo_c_driver\mongoc_client_encryption_encrypt_string_prefix_opts_set_str_min_query_length(input_opts input_str_min_query_length)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-540)
@@ -1282,12 +1282,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_string_substring_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10845)
+- [`db.document\mongoc_client_encryption_encrypt_string_substring_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10845)
 
   **Call shape [`mongoc_client_encryption_encrypt_string_substring_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10845):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_substring_opts_destroy(input_arg1)
+  db.document\mongo_c_driver\mongoc_client_encryption_encrypt_string_substring_opts_destroy(input_arg1)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-587)
@@ -1300,14 +1300,14 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_string_substring_opts_new`](../../docs/core_catalog/bindings/db.lm2#L8280)
+- [`db.document\mongoc_client_encryption_encrypt_string_substring_opts_new`](../../docs/core_catalog/bindings/db.lm2#L8280)
 
   Substring opts
 
   **Call shape [`mongoc_client_encryption_encrypt_string_substring_opts_new`](../../docs/core_catalog/bindings/db.lm2#L8280):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_substring_opts_new()
+  db.document\mongo_c_driver\mongoc_client_encryption_encrypt_string_substring_opts_new()
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-581)
@@ -1320,12 +1320,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_string_substring_opts_set_str_max_length`](../../docs/core_catalog/bindings/db.lm2#L4210)
+- [`db.document\mongoc_client_encryption_encrypt_string_substring_opts_set_str_max_length`](../../docs/core_catalog/bindings/db.lm2#L4210)
 
   **Call shape [`mongoc_client_encryption_encrypt_string_substring_opts_set_str_max_length`](../../docs/core_catalog/bindings/db.lm2#L4210):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_substring_opts_set_str_max_length(input_opts input_str_max_length)
+  db.document\mongo_c_driver\mongoc_client_encryption_encrypt_string_substring_opts_set_str_max_length(input_opts input_str_max_length)
   ```
 
   <a id="worked-capi_7bdbb52acfa6f9ea"></a>
@@ -1335,7 +1335,7 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   ```lm2
   if: settingsChanged
-      db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_substring_opts_set_str_max_length(opts str_max_length)
+      db.document\mongo_c_driver\mongoc_client_encryption_encrypt_string_substring_opts_set_str_max_length(opts str_max_length)
       settingsChanged := 0
   ```
 
@@ -1351,12 +1351,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_string_substring_opts_set_str_max_query_length`](../../docs/core_catalog/bindings/db.lm2#L4222)
+- [`db.document\mongoc_client_encryption_encrypt_string_substring_opts_set_str_max_query_length`](../../docs/core_catalog/bindings/db.lm2#L4222)
 
   **Call shape [`mongoc_client_encryption_encrypt_string_substring_opts_set_str_max_query_length`](../../docs/core_catalog/bindings/db.lm2#L4222):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_substring_opts_set_str_max_query_length(input_opts input_str_max_query_length)
+  db.document\mongo_c_driver\mongoc_client_encryption_encrypt_string_substring_opts_set_str_max_query_length(input_opts input_str_max_query_length)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-603)
@@ -1369,12 +1369,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_string_substring_opts_set_str_min_query_length`](../../docs/core_catalog/bindings/db.lm2#L4234)
+- [`db.document\mongoc_client_encryption_encrypt_string_substring_opts_set_str_min_query_length`](../../docs/core_catalog/bindings/db.lm2#L4234)
 
   **Call shape [`mongoc_client_encryption_encrypt_string_substring_opts_set_str_min_query_length`](../../docs/core_catalog/bindings/db.lm2#L4234):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_substring_opts_set_str_min_query_length(input_opts input_str_min_query_length)
+  db.document\mongo_c_driver\mongoc_client_encryption_encrypt_string_substring_opts_set_str_min_query_length(input_opts input_str_min_query_length)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-612)
@@ -1387,12 +1387,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_string_suffix_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10854)
+- [`db.document\mongoc_client_encryption_encrypt_string_suffix_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10854)
 
   **Call shape [`mongoc_client_encryption_encrypt_string_suffix_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10854):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_suffix_opts_destroy(input_arg1)
+  db.document\mongo_c_driver\mongoc_client_encryption_encrypt_string_suffix_opts_destroy(input_arg1)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-556)
@@ -1405,14 +1405,14 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_string_suffix_opts_new`](../../docs/core_catalog/bindings/db.lm2#L8289)
+- [`db.document\mongoc_client_encryption_encrypt_string_suffix_opts_new`](../../docs/core_catalog/bindings/db.lm2#L8289)
 
   Suffix opts
 
   **Call shape [`mongoc_client_encryption_encrypt_string_suffix_opts_new`](../../docs/core_catalog/bindings/db.lm2#L8289):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_suffix_opts_new()
+  db.document\mongo_c_driver\mongoc_client_encryption_encrypt_string_suffix_opts_new()
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-550)
@@ -1425,12 +1425,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_string_suffix_opts_set_str_max_query_length`](../../docs/core_catalog/bindings/db.lm2#L4247)
+- [`db.document\mongoc_client_encryption_encrypt_string_suffix_opts_set_str_max_query_length`](../../docs/core_catalog/bindings/db.lm2#L4247)
 
   **Call shape [`mongoc_client_encryption_encrypt_string_suffix_opts_set_str_max_query_length`](../../docs/core_catalog/bindings/db.lm2#L4247):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_suffix_opts_set_str_max_query_length(input_opts input_str_max_query_length)
+  db.document\mongo_c_driver\mongoc_client_encryption_encrypt_string_suffix_opts_set_str_max_query_length(input_opts input_str_max_query_length)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-562)
@@ -1443,12 +1443,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_string_suffix_opts_set_str_min_query_length`](../../docs/core_catalog/bindings/db.lm2#L4259)
+- [`db.document\mongoc_client_encryption_encrypt_string_suffix_opts_set_str_min_query_length`](../../docs/core_catalog/bindings/db.lm2#L4259)
 
   **Call shape [`mongoc_client_encryption_encrypt_string_suffix_opts_set_str_min_query_length`](../../docs/core_catalog/bindings/db.lm2#L4259):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_suffix_opts_set_str_min_query_length(input_opts input_str_min_query_length)
+  db.document\mongo_c_driver\mongoc_client_encryption_encrypt_string_suffix_opts_set_str_min_query_length(input_opts input_str_min_query_length)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-571)
@@ -1461,7 +1461,7 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_text_opts_destroy`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_251e5bf103bd9b61)
+- [`db.document\mongoc_client_encryption_encrypt_text_opts_destroy`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_251e5bf103bd9b61)
 
   **Call form `mongoc_client_encryption_encrypt_text_opts_destroy`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -1475,7 +1475,7 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_text_opts_new`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5e4ea0c384a925ef)
+- [`db.document\mongoc_client_encryption_encrypt_text_opts_new`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5e4ea0c384a925ef)
 
   **Call form `mongoc_client_encryption_encrypt_text_opts_new`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -1489,7 +1489,7 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_text_opts_set_case_sensitive`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_79760b47de1ba220)
+- [`db.document\mongoc_client_encryption_encrypt_text_opts_set_case_sensitive`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_79760b47de1ba220)
 
   **Call form `mongoc_client_encryption_encrypt_text_opts_set_case_sensitive`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -1503,7 +1503,7 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_text_opts_set_diacritic_sensitive`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_eae5c74e339f711e)
+- [`db.document\mongoc_client_encryption_encrypt_text_opts_set_diacritic_sensitive`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_eae5c74e339f711e)
 
   **Call form `mongoc_client_encryption_encrypt_text_opts_set_diacritic_sensitive`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -1517,7 +1517,7 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_text_opts_set_prefix`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_150595cfb49429f9)
+- [`db.document\mongoc_client_encryption_encrypt_text_opts_set_prefix`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_150595cfb49429f9)
 
   **Call form `mongoc_client_encryption_encrypt_text_opts_set_prefix`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -1531,7 +1531,7 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_text_opts_set_substring`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_cbd8f0858b600a66)
+- [`db.document\mongoc_client_encryption_encrypt_text_opts_set_substring`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_cbd8f0858b600a66)
 
   **Call form `mongoc_client_encryption_encrypt_text_opts_set_substring`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -1545,7 +1545,7 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_text_opts_set_suffix`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d127e8697c2502f6)
+- [`db.document\mongoc_client_encryption_encrypt_text_opts_set_suffix`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d127e8697c2502f6)
 
   **Call form `mongoc_client_encryption_encrypt_text_opts_set_suffix`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -1559,7 +1559,7 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_text_prefix_opts_destroy`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_3bf729e5c15e0c97)
+- [`db.document\mongoc_client_encryption_encrypt_text_prefix_opts_destroy`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_3bf729e5c15e0c97)
 
   **Call form `mongoc_client_encryption_encrypt_text_prefix_opts_destroy`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -1573,7 +1573,7 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_text_prefix_opts_new`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_508eb32a2855d172)
+- [`db.document\mongoc_client_encryption_encrypt_text_prefix_opts_new`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_508eb32a2855d172)
 
   -------------------------------------------------------------------------- Deprecated "text" API wrappers. These forward to the "string" equivalents. --------------------------------------------------------------------------
 
@@ -1589,7 +1589,7 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_text_prefix_opts_set_str_max_query_length`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_0f4b67954e586ddc)
+- [`db.document\mongoc_client_encryption_encrypt_text_prefix_opts_set_str_max_query_length`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_0f4b67954e586ddc)
 
   **Call form `mongoc_client_encryption_encrypt_text_prefix_opts_set_str_max_query_length`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -1603,7 +1603,7 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_text_prefix_opts_set_str_min_query_length`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_1d9d0a9e8e69f56e)
+- [`db.document\mongoc_client_encryption_encrypt_text_prefix_opts_set_str_min_query_length`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_1d9d0a9e8e69f56e)
 
   **Call form `mongoc_client_encryption_encrypt_text_prefix_opts_set_str_min_query_length`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -1617,7 +1617,7 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_text_substring_opts_destroy`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_cde65274a181458c)
+- [`db.document\mongoc_client_encryption_encrypt_text_substring_opts_destroy`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_cde65274a181458c)
 
   **Call form `mongoc_client_encryption_encrypt_text_substring_opts_destroy`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -1631,7 +1631,7 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_text_substring_opts_new`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_0ed7cae4f41e5a59)
+- [`db.document\mongoc_client_encryption_encrypt_text_substring_opts_new`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_0ed7cae4f41e5a59)
 
   **Call form `mongoc_client_encryption_encrypt_text_substring_opts_new`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -1645,7 +1645,7 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_text_substring_opts_set_str_max_length`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_bcc5bc4ded5a6580)
+- [`db.document\mongoc_client_encryption_encrypt_text_substring_opts_set_str_max_length`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_bcc5bc4ded5a6580)
 
   **Call form `mongoc_client_encryption_encrypt_text_substring_opts_set_str_max_length`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -1659,7 +1659,7 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_text_substring_opts_set_str_max_query_length`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e6a84daecb1c7856)
+- [`db.document\mongoc_client_encryption_encrypt_text_substring_opts_set_str_max_query_length`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e6a84daecb1c7856)
 
   **Call form `mongoc_client_encryption_encrypt_text_substring_opts_set_str_max_query_length`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -1673,7 +1673,7 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_text_substring_opts_set_str_min_query_length`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c92c65cf382c9a15)
+- [`db.document\mongoc_client_encryption_encrypt_text_substring_opts_set_str_min_query_length`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c92c65cf382c9a15)
 
   **Call form `mongoc_client_encryption_encrypt_text_substring_opts_set_str_min_query_length`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -1687,7 +1687,7 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_text_suffix_opts_destroy`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_7a7fcb2b0fa79edb)
+- [`db.document\mongoc_client_encryption_encrypt_text_suffix_opts_destroy`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_7a7fcb2b0fa79edb)
 
   **Call form `mongoc_client_encryption_encrypt_text_suffix_opts_destroy`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -1701,7 +1701,7 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_text_suffix_opts_new`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_36e2bbbaee0a5e90)
+- [`db.document\mongoc_client_encryption_encrypt_text_suffix_opts_new`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_36e2bbbaee0a5e90)
 
   **Call form `mongoc_client_encryption_encrypt_text_suffix_opts_new`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -1715,7 +1715,7 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_text_suffix_opts_set_str_max_query_length`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_45838d6580c18da0)
+- [`db.document\mongoc_client_encryption_encrypt_text_suffix_opts_set_str_max_query_length`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_45838d6580c18da0)
 
   **Call form `mongoc_client_encryption_encrypt_text_suffix_opts_set_str_max_query_length`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -1729,7 +1729,7 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_encrypt_text_suffix_opts_set_str_min_query_length`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_669d38d6b9978504)
+- [`db.document\mongoc_client_encryption_encrypt_text_suffix_opts_set_str_min_query_length`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_669d38d6b9978504)
 
   **Call form `mongoc_client_encryption_encrypt_text_suffix_opts_set_str_min_query_length`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -1752,12 +1752,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 | `opts` | Credential-request settings, a token and its lifetime. Audience/resource identifies the service for which the token is requested. |
 | `tls_opts` | Encrypted-field schemas, TLS settings and additional options. bypass flags control automatic encryption and query analysis. |
 
-- [`db\document\mongoc_client_encryption_destroy`](../../docs/core_catalog/bindings/db.lm2#L10892)
+- [`db.document\mongoc_client_encryption_destroy`](../../docs/core_catalog/bindings/db.lm2#L10892)
 
   **Call shape [`mongoc_client_encryption_destroy`](../../docs/core_catalog/bindings/db.lm2#L10892):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_destroy(input_client_encryption)
+  db.document\mongo_c_driver\mongoc_client_encryption_destroy(input_client_encryption)
   ```
 
   **C implementation — source variants:** [mongoc-client-side-encryption.c:1308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-1308) · [mongoc-client-side-encryption.c:2511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-2511)
@@ -1770,12 +1770,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_get_crypt_shared_version`](../../docs/core_catalog/bindings/db.lm2#L10902)
+- [`db.document\mongoc_client_encryption_get_crypt_shared_version`](../../docs/core_catalog/bindings/db.lm2#L10902)
 
   **Call shape [`mongoc_client_encryption_get_crypt_shared_version`](../../docs/core_catalog/bindings/db.lm2#L10902):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_get_crypt_shared_version(input_enc)
+  db.document\mongo_c_driver\mongoc_client_encryption_get_crypt_shared_version(input_enc)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:3472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-3472)
@@ -1788,12 +1788,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_new`](../../docs/core_catalog/bindings/db.lm2#L4298)
+- [`db.document\mongoc_client_encryption_new`](../../docs/core_catalog/bindings/db.lm2#L4298)
 
   **Call shape [`mongoc_client_encryption_new`](../../docs/core_catalog/bindings/db.lm2#L4298):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_new(input_opts input_error)
+  db.document\mongo_c_driver\mongoc_client_encryption_new(input_opts input_error)
   ```
 
   **C implementation — source variants:** [mongoc-client-side-encryption.c:1298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-1298) · [mongoc-client-side-encryption.c:2445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-2445)
@@ -1806,12 +1806,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10863)
+- [`db.document\mongoc_client_encryption_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10863)
 
   **Call shape [`mongoc_client_encryption_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10863):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_opts_destroy(input_opts)
+  db.document\mongo_c_driver\mongoc_client_encryption_opts_destroy(input_opts)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-260)
@@ -1824,12 +1824,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_opts_new`](../../docs/core_catalog/bindings/db.lm2#L8297)
+- [`db.document\mongoc_client_encryption_opts_new`](../../docs/core_catalog/bindings/db.lm2#L8297)
 
   **Call shape [`mongoc_client_encryption_opts_new`](../../docs/core_catalog/bindings/db.lm2#L8297):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_opts_new()
+  db.document\mongo_c_driver\mongoc_client_encryption_opts_new()
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-254)
@@ -1842,12 +1842,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_opts_set_tls_opts`](../../docs/core_catalog/bindings/db.lm2#L4321)
+- [`db.document\mongoc_client_encryption_opts_set_tls_opts`](../../docs/core_catalog/bindings/db.lm2#L4321)
 
   **Call shape [`mongoc_client_encryption_opts_set_tls_opts`](../../docs/core_catalog/bindings/db.lm2#L4321):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_opts_set_tls_opts(input_opts input_tls_opts)
+  db.document\mongo_c_driver\mongoc_client_encryption_opts_set_tls_opts(input_opts input_tls_opts)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-313)
@@ -1860,12 +1860,12 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_get_crypt_shared_version`](../../docs/core_catalog/bindings/db.lm2#L9556)
+- [`db.document\mongoc_client_get_crypt_shared_version`](../../docs/core_catalog/bindings/db.lm2#L9556)
 
   **Call shape [`mongoc_client_get_crypt_shared_version`](../../docs/core_catalog/bindings/db.lm2#L9556):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_get_crypt_shared_version(input_client)
+  db.document\mongo_c_driver\mongoc_client_get_crypt_shared_version(input_client)
   ```
 
   <a id="worked-capi_8d6a1c5e53fa01c8"></a>
@@ -1874,7 +1874,7 @@ Client-side encryption requires a key vault, KMS providers and field-processing 
   Save the address returned by `mongoc_client_get_crypt_shared_version` and check it before accessing the data.
 
   ```lm2
-  const: address :@char db\document\mongo_c_driver\mongoc_client_get_crypt_shared_version(client)
+  const: address :@char db.document\mongo_c_driver\mongoc_client_get_crypt_shared_version(client)
   hasAddress :int (address != 0)
   ```
 

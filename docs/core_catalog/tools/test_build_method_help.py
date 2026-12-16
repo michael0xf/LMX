@@ -24,6 +24,12 @@ site_spec.loader.exec_module(site)
 
 
 class MethodHelpBuildTests(unittest.TestCase):
+    def test_package_labels_preserve_local_and_fenced_paths(self):
+        text = "| `result\\bind` | `result\\value` |\n\n```lm3\nresult\\bind(value)\n```\n"
+        expected = "| `result.bind` | `result\\value` |\n\n```lm3\nresult\\bind(value)\n```\n"
+        self.assertEqual(site.package_reference_labels(text, {"result.bind"}), expected)
+        self.assertEqual(site.package_reference_labels(expected, {"result\\bind"}), expected)
+
     def setUp(self):
         scratch = Path(__file__).resolve().parents[3] / "build/method-help-tests"
         scratch.mkdir(parents=True, exist_ok=True)
@@ -116,7 +122,7 @@ class MethodHelpBuildTests(unittest.TestCase):
         example = {
             "method": "capi_test",
             "code": ["Read:", "    @char: bytes", "    return: int", "    run:",
-                     "        return: io\\read_bytes(bytes)"],
+                     "        return: io.read_bytes(bytes)"],
             "en": ["Read one byte.", "The result is one."],
             "ru": ["Прочитаем один байт.", "Результат равен единице."],
         }
@@ -138,18 +144,18 @@ class MethodHelpBuildTests(unittest.TestCase):
             for text in (page, compact):
                 anchor = '<a id="worked-capi_test"></a>'
                 self.assertEqual(text.count(anchor), 1)
-                self.assertLess(text.index("io\\read_bytes(input_buffer)"), text.index(anchor))
+                self.assertLess(text.index("io.read_bytes(input_buffer)"), text.index(anchor))
                 fragment = "\n".join([example[language][0], "", "```lm2", *example["code"],
                                       "```", "", example[language][1]])
                 self.assertIn(fragment, text)
         self.assertEqual(build.run(self.root)[1], 0)
 
     def test_group_example_requires_a_matching_available_adapter_and_both_languages(self):
-        example = {"method": "capi_test", "code": ["io\\read_bytes(bytes)"],
+        example = {"method": "capi_test", "code": ["io.read_bytes(bytes)"],
                    "ru": ["Вход.", "Выход."], "en": ["Input.", "Output."]}
         record = dict(self.record, binding_path="io\\read_bytes")
         for change, available in (({"method": "capi_other"}, True), ({"ru": ["Вход."]}, True),
-                                  ({"code": ["io\\write_bytes(bytes)"]}, True), ({}, False)):
+                                  ({"code": ["io.write_bytes(bytes)"]}, True), ({}, False)):
             with self.subTest(change=change, available=available), self.assertRaises(ValueError):
                 method_help.reader_material(
                     {method_help.GROUP_EXAMPLES: build.json_bytes({"capi_test": dict(example, **change)})},

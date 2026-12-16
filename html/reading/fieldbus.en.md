@@ -1,54 +1,6 @@
 <details>
-<summary>Related materials (159)</summary>
+<summary>Related materials (111)</summary>
 
-- [LMX adapter: net.lm2:1192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1192)
-- [LMX adapter: net.lm2:1205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1205)
-- [LMX adapter: net.lm2:1217](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1217)
-- [LMX adapter: net.lm2:1228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1228)
-- [LMX adapter: net.lm2:1240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1240)
-- [LMX adapter: net.lm2:1253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1253)
-- [LMX adapter: net.lm2:1268](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1268)
-- [LMX adapter: net.lm2:1297](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1297)
-- [LMX adapter: net.lm2:1342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1342)
-- [LMX adapter: net.lm2:1372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1372)
-- [LMX adapter: net.lm2:1398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1398)
-- [LMX adapter: net.lm2:1428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1428)
-- [LMX adapter: net.lm2:1456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1456)
-- [LMX adapter: net.lm2:1470](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1470)
-- [LMX adapter: net.lm2:1501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1501)
-- [LMX adapter: net.lm2:1533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1533)
-- [LMX adapter: net.lm2:1566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1566)
-- [LMX adapter: net.lm2:1600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1600)
-- [LMX adapter: net.lm2:1623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1623)
-- [LMX adapter: net.lm2:1679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1679)
-- [LMX adapter: net.lm2:1714](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1714)
-- [LMX adapter: net.lm2:1745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1745)
-- [LMX adapter: net.lm2:1777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1777)
-- [LMX adapter: net.lm2:26443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26443)
-- [LMX adapter: net.lm2:26458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26458)
-- [LMX adapter: net.lm2:26479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26479)
-- [LMX adapter: net.lm2:26498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26498)
-- [LMX adapter: net.lm2:26518](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26518)
-- [LMX adapter: net.lm2:26537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26537)
-- [LMX adapter: net.lm2:26552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26552)
-- [LMX adapter: net.lm2:26569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26569)
-- [LMX adapter: net.lm2:26585](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26585)
-- [LMX adapter: net.lm2:26600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26600)
-- [LMX adapter: net.lm2:26617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26617)
-- [LMX adapter: net.lm2:26634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26634)
-- [LMX adapter: net.lm2:26653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26653)
-- [LMX adapter: net.lm2:26669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26669)
-- [LMX adapter: net.lm2:26686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26686)
-- [LMX adapter: net.lm2:26713](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26713)
-- [LMX adapter: net.lm2:26732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26732)
-- [LMX adapter: net.lm2:26754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26754)
-- [LMX adapter: net.lm2:26766](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26766)
-- [LMX adapter: net.lm2:26784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26784)
-- [LMX adapter: net.lm2:26803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26803)
-- [LMX adapter: net.lm2:26823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26823)
-- [LMX adapter: net.lm2:26848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26848)
-- [LMX adapter: net.lm2:26860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26860)
-- [LMX adapter: net.lm2:26870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26870)
 - [C source: canard.h:107 (libcanard: canard\_kind\_version)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-107)
 - [C source: canard.h:391 (libcanard: canard\_new)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-391)
 - [C source: canard.h:402 (libcanard: canard\_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-402)
@@ -247,12 +199,10 @@ A CAN bus defines shared-medium access and arbitration, selecting a sender when 
 device is a configured nanoMODBUS context for a teaching device; registers is a writable two-element uint16_t array. Read protocol addresses 10 and 11.
 
 ```lmx
-net\modbus\nanomodbus\nmbs_read_holding_registers(device 10 2 registers)
+net.modbus\nanomodbus\nmbs_read_holding_registers(device 10 2 registers)
 ```
 
 Check the result before reading the array. In this example’s contract, the first register stores count and the second capacity; the protocol does not supply these meanings.
-
-Example and operations: [net\\modbus\\nanomodbus\\nmbs\_read\_holding\_registers](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26698).
 
 <a id="reading-figure-4"></a>
 
@@ -267,12 +217,10 @@ The call uses protocol addresses, not printed 4xxxx labels from other manuals.
 The same teaching contract permits writing count at register address 10; the new value is 8.
 
 ```lmx
-net\modbus\nanomodbus\nmbs_write_single_register(device 10 8)
+net.modbus\nanomodbus\nmbs_write_single_register(device 10 8)
 ```
 
 Success concerns the Modbus operation. The physical meaning of 8 and whether the state is permitted come from the device’s specification.
-
-Example and operations: [net\\modbus\\nanomodbus\\nmbs\_write\_single\_register](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26595).
 
 <a id="reading-figure-5"></a>
 
@@ -291,12 +239,10 @@ A value spanning registers needs an agreed word and byte order. A measurement ad
 device is initialized; the read timeout uses milliseconds.
 
 ```lmx
-net\modbus\nanomodbus\nmbs_set_read_timeout(device 1000)
+net.modbus\nanomodbus\nmbs_set_read_timeout(device 1000)
 ```
 
 1000 milliseconds is one second. A waiting limit does not turn a missing response into a zero measurement; the application retains a separate status.
-
-Example and operations: [net\\modbus\\nanomodbus\\nmbs\_set\_read\_timeout](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26474).
 
 <a id="reading-figure-6"></a>
 
@@ -448,56 +394,8 @@ Sources, translations and rights
 3. nanoMODBUS — README — [nanoMODBUS is a small C library that implements…](https://github.com/debevv/nanoMODBUS#readme).
 
 <details>
-<summary>Related materials (159)</summary>
+<summary>Related materials (111)</summary>
 
-- [LMX adapter: net.lm2:1192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1192)
-- [LMX adapter: net.lm2:1205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1205)
-- [LMX adapter: net.lm2:1217](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1217)
-- [LMX adapter: net.lm2:1228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1228)
-- [LMX adapter: net.lm2:1240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1240)
-- [LMX adapter: net.lm2:1253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1253)
-- [LMX adapter: net.lm2:1268](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1268)
-- [LMX adapter: net.lm2:1297](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1297)
-- [LMX adapter: net.lm2:1342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1342)
-- [LMX adapter: net.lm2:1372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1372)
-- [LMX adapter: net.lm2:1398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1398)
-- [LMX adapter: net.lm2:1428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1428)
-- [LMX adapter: net.lm2:1456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1456)
-- [LMX adapter: net.lm2:1470](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1470)
-- [LMX adapter: net.lm2:1501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1501)
-- [LMX adapter: net.lm2:1533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1533)
-- [LMX adapter: net.lm2:1566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1566)
-- [LMX adapter: net.lm2:1600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1600)
-- [LMX adapter: net.lm2:1623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1623)
-- [LMX adapter: net.lm2:1679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1679)
-- [LMX adapter: net.lm2:1714](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1714)
-- [LMX adapter: net.lm2:1745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1745)
-- [LMX adapter: net.lm2:1777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1777)
-- [LMX adapter: net.lm2:26443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26443)
-- [LMX adapter: net.lm2:26458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26458)
-- [LMX adapter: net.lm2:26479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26479)
-- [LMX adapter: net.lm2:26498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26498)
-- [LMX adapter: net.lm2:26518](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26518)
-- [LMX adapter: net.lm2:26537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26537)
-- [LMX adapter: net.lm2:26552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26552)
-- [LMX adapter: net.lm2:26569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26569)
-- [LMX adapter: net.lm2:26585](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26585)
-- [LMX adapter: net.lm2:26600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26600)
-- [LMX adapter: net.lm2:26617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26617)
-- [LMX adapter: net.lm2:26634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26634)
-- [LMX adapter: net.lm2:26653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26653)
-- [LMX adapter: net.lm2:26669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26669)
-- [LMX adapter: net.lm2:26686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26686)
-- [LMX adapter: net.lm2:26713](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26713)
-- [LMX adapter: net.lm2:26732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26732)
-- [LMX adapter: net.lm2:26754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26754)
-- [LMX adapter: net.lm2:26766](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26766)
-- [LMX adapter: net.lm2:26784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26784)
-- [LMX adapter: net.lm2:26803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26803)
-- [LMX adapter: net.lm2:26823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26823)
-- [LMX adapter: net.lm2:26848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26848)
-- [LMX adapter: net.lm2:26860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26860)
-- [LMX adapter: net.lm2:26870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26870)
 - [C source: canard.h:107 (libcanard: canard\_kind\_version)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-107)
 - [C source: canard.h:391 (libcanard: canard\_new)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-391)
 - [C source: canard.h:402 (libcanard: canard\_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-402)

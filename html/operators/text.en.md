@@ -22,10 +22,10 @@ Group: `text`.
 
 ## Related groups
 
-- [Fonts](text-font.en.md) — `text\font`.
-- [Regular expressions](text-regex.en.md) — `text\regex`.
-- [Text search](text-search.en.md) — `text\search`.
-- [Unicode text](text-unicode.en.md) — `text\unicode`.
+- [Fonts](text-font.en.md) — `text.font`.
+- [Regular expressions](text-regex.en.md) — `text.regex`.
+- [Text search](text-search.en.md) — `text.search`.
+- [Unicode text](text-unicode.en.md) — `text.unicode`.
 
 ## Standard methods
 
@@ -33,31 +33,31 @@ Group: `text`.
 
 | Method | Form | Action |
 | --- | --- | --- |
-| [`text\compare`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardText.lmx#L92) | `compare(first, second, order)` | Compare byte strings lexicographically and return -1, 0 or 1. Defaults: `order` — `0`. |
-| [`text\format`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardText.lmx#L283) | `format(value, base)` | Format an exact integer in a radix from 2 to 36. Defaults: `base` — `10`. |
-| [`text\indexOf`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardText.lmx#L47) | `indexOf(text, part, start, same)` | Find the first byte substring from the supplied position, or -1 if absent. Defaults: `start` — `0`, `same` — `0`. |
-| [`text\lastIndexOf`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardText.lmx#L57) | `lastIndexOf(text, part, start, same)` | Find the last byte substring at or before the supplied position. Defaults: `start` — `length(text)`, `same` — `0`. |
-| [`text\padLeft`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardText.lmx#L203) | `padLeft(text, width, fill)` | Pad text on the left with repetitions of the fill value up to the specified width. |
-| [`text\padRight`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardText.lmx#L209) | `padRight(text, width, fill)` | Pad text on the right with repetitions of the fill value up to the specified width. |
-| [`text\parse`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardText.lmx#L313) | `parse(text, base)` | Parse the whole string as an exact signed integer in a radix from 2 to 36. Defaults: `base` — `10`. |
-| [`text\removePrefix`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardText.lmx#L267) | `removePrefix(text, affix, same)` | Remove one matching literal prefix. Defaults: `same` — `0`. |
-| [`text\removeSuffix`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardText.lmx#L273) | `removeSuffix(text, affix, same)` | Remove one matching literal suffix. Defaults: `same` — `0`. |
-| [`text\translate`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardText.lmx#L219) | `translate(text, from, to, same)` | Replace bytes simultaneously using two equal-length alphabets. Defaults: `same` — `0`. |
-| [`text\trim`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardText.lmx#L155) | `trim(text, chars, predicate, same)` | Remove selected boundary characters from both ends of text. Defaults: `predicate` — `0`, `same` — `0`. |
-| [`text\trimEnd`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardText.lmx#L167) | `trimEnd(text, chars, predicate, same)` | Remove selected characters from the end of text. Defaults: `predicate` — `0`, `same` — `0`. |
-| [`text\trimStart`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardText.lmx#L161) | `trimStart(text, chars, predicate, same)` | Remove selected characters from the beginning of text. Defaults: `predicate` — `0`, `same` — `0`. |
+| [`text.compare`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardText.lmx#L92) | `compare(first, second, order)` | Compare byte strings lexicographically and return -1, 0 or 1. Defaults: `order` — `0`. |
+| [`text.format`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardText.lmx#L283) | `format(value, base)` | Format an exact integer in a radix from 2 to 36. Defaults: `base` — `10`. |
+| [`text.indexOf`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardText.lmx#L47) | `indexOf(text, part, start, same)` | Find the first byte substring from the supplied position, or -1 if absent. Defaults: `start` — `0`, `same` — `0`. |
+| [`text.lastIndexOf`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardText.lmx#L57) | `lastIndexOf(text, part, start, same)` | Find the last byte substring at or before the supplied position. Defaults: `start` — `length(text)`, `same` — `0`. |
+| [`text.padLeft`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardText.lmx#L203) | `padLeft(text, width, fill)` | Pad text on the left with repetitions of the fill value up to the specified width. |
+| [`text.padRight`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardText.lmx#L209) | `padRight(text, width, fill)` | Pad text on the right with repetitions of the fill value up to the specified width. |
+| [`text.parse`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardText.lmx#L313) | `parse(text, base)` | Parse the whole string as an exact signed integer in a radix from 2 to 36. Defaults: `base` — `10`. |
+| [`text.removePrefix`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardText.lmx#L267) | `removePrefix(text, affix, same)` | Remove one matching literal prefix. Defaults: `same` — `0`. |
+| [`text.removeSuffix`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardText.lmx#L273) | `removeSuffix(text, affix, same)` | Remove one matching literal suffix. Defaults: `same` — `0`. |
+| [`text.translate`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardText.lmx#L219) | `translate(text, from, to, same)` | Replace bytes simultaneously using two equal-length alphabets. Defaults: `same` — `0`. |
+| [`text.trim`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardText.lmx#L155) | `trim(text, chars, predicate, same)` | Remove selected boundary characters from both ends of text. Defaults: `predicate` — `0`, `same` — `0`. |
+| [`text.trimEnd`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardText.lmx#L167) | `trimEnd(text, chars, predicate, same)` | Remove selected characters from the end of text. Defaults: `predicate` — `0`, `same` — `0`. |
+| [`text.trimStart`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardText.lmx#L161) | `trimStart(text, chars, predicate, same)` | Remove selected characters from the beginning of text. Defaults: `predicate` — `0`, `same` — `0`. |
 
 ### Sequence and text profiles
 
 | Method | Form | Action |
 | --- | --- | --- |
-| [`text\cycle`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequence_profiles.lmx#L106) (text) | `cycle(items, count, rejectNegative)` | Repeat text a specified finite number of times. Defaults: `rejectNegative` — `0`. |
-| [`text\join`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequence_profiles.lmx#L97) (text) | `join(parts, separator)` | Join text parts with the supplied separator. |
-| [`text\padLeft`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequence_profiles.lmx#L86) (text) | `padLeft(text, width, fill)` | Pad text on the left to the specified width; the profile supplies a default space. `fill` defaults to one space. |
-| [`text\padRight`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequence_profiles.lmx#L89) (text) | `padRight(text, width, fill)` | Pad text on the right to the specified width; the profile supplies a default space. `fill` defaults to one space. |
-| [`text\trim`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequence_profiles.lmx#L71) (text) | `trim(text, chars, predicate, same)` | Remove selected characters from both ends of text; the profile supplies a default whitespace set. By default, `chars` selects whitespace; `predicate` and `same` are `0`. |
-| [`text\trimEnd`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequence_profiles.lmx#L77) (text) | `trimEnd(text, chars, predicate, same)` | Remove selected characters from the end of text; the profile supplies a default whitespace set. By default, `chars` selects whitespace; `predicate` and `same` are `0`. |
-| [`text\trimStart`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequence_profiles.lmx#L74) (text) | `trimStart(text, chars, predicate, same)` | Remove selected characters from the beginning of text; the profile supplies a default whitespace set. By default, `chars` selects whitespace; `predicate` and `same` are `0`. |
+| [`text.cycle`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequence_profiles.lmx#L106) (text) | `cycle(items, count, rejectNegative)` | Repeat text a specified finite number of times. Defaults: `rejectNegative` — `0`. |
+| [`text.join`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequence_profiles.lmx#L97) (text) | `join(parts, separator)` | Join text parts with the supplied separator. |
+| [`text.padLeft`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequence_profiles.lmx#L86) (text) | `padLeft(text, width, fill)` | Pad text on the left to the specified width; the profile supplies a default space. `fill` defaults to one space. |
+| [`text.padRight`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequence_profiles.lmx#L89) (text) | `padRight(text, width, fill)` | Pad text on the right to the specified width; the profile supplies a default space. `fill` defaults to one space. |
+| [`text.trim`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequence_profiles.lmx#L71) (text) | `trim(text, chars, predicate, same)` | Remove selected characters from both ends of text; the profile supplies a default whitespace set. By default, `chars` selects whitespace; `predicate` and `same` are `0`. |
+| [`text.trimEnd`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequence_profiles.lmx#L77) (text) | `trimEnd(text, chars, predicate, same)` | Remove selected characters from the end of text; the profile supplies a default whitespace set. By default, `chars` selects whitespace; `predicate` and `same` are `0`. |
+| [`text.trimStart`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequence_profiles.lmx#L74) (text) | `trimStart(text, chars, predicate, same)` | Remove selected characters from the beginning of text; the profile supplies a default whitespace set. By default, `chars` selects whitespace; `predicate` and `same` are `0`. |
 
 [Complete method contracts](../../docs/core_catalog/core/inventory.lmx)
 
@@ -82,14 +82,14 @@ A string buffer has length and capacity; an owning string releases allocated mem
 | `n`, `maxlen`, `slen`, `capacity`, `num_bytes`, `size` | Data length or destination capacity. Byte-string units are bytes; bounded methods stay within the specified limit. |
 | `a`, `p`, `guid`, `pszGUID`, `cbGUID`, `pchGUID`, `size`, `capacity` | An allocator/pool, string-result storage or a GUID with a capacity-bounded buffer. A callback receives user state pw when visiting interned strings. |
 
-- [`text\GUIDToString`](../../docs/core_catalog/bindings/text.lm2#L8354)
+- [`text.GUIDToString`](../../docs/core_catalog/bindings/text.lm2#L8354)
 
   Get an ASCII string representation for a given SDL_GUID.
 
   **Call shape [`SDL_GUIDToString`](../../docs/core_catalog/bindings/text.lm2#L8354):**
 
   ```lm2
-  text\sdl\GUIDToString(input_guid input_pszGUID input_cbGUID)
+  text.sdl\GUIDToString(input_guid input_pszGUID input_cbGUID)
   ```
 
   <details>
@@ -115,7 +115,7 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\GetPreferredLocales`](../../docs/core_catalog/bindings/text.lm2#L8711)
+- [`text.GetPreferredLocales`](../../docs/core_catalog/bindings/text.lm2#L8711)
 
   Report the user's preferred locale.
 
@@ -127,7 +127,7 @@ A string buffer has length and capacity; an owning string releases allocated mem
   **Call shape [`SDL_GetPreferredLocales`](../../docs/core_catalog/bindings/text.lm2#L8711):**
 
   ```lm2
-  text\sdl\GetPreferredLocales(input_count)
+  text.sdl\GetPreferredLocales(input_count)
   ```
 
   <details>
@@ -178,7 +178,7 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\StringToGUID`](../../docs/core_catalog/bindings/text.lm2#L8155)
+- [`text.StringToGUID`](../../docs/core_catalog/bindings/text.lm2#L8155)
 
   Convert a GUID string into a SDL_GUID structure.
 
@@ -187,7 +187,7 @@ A string buffer has length and capacity; an owning string releases allocated mem
   **Call shape [`SDL_StringToGUID`](../../docs/core_catalog/bindings/text.lm2#L8155):**
 
   ```lm2
-  text\sdl\StringToGUID(input_pchGUID)
+  text.sdl\StringToGUID(input_pchGUID)
   ```
 
   <details>
@@ -217,7 +217,7 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\sdl\strlen`](../../docs/core_catalog/bindings/text.lm2#L8237)
+- [`text.sdl\strlen`](../../docs/core_catalog/bindings/text.lm2#L8237)
 
   This works exactly like strlen() but doesn't require access to a C runtime.
 
@@ -226,7 +226,7 @@ A string buffer has length and capacity; an owning string releases allocated mem
   **Call shape [`SDL_strlen`](../../docs/core_catalog/bindings/text.lm2#L8237):**
 
   ```lm2
-  text\sdl\strlen(input_str)
+  text.sdl\strlen(input_str)
   ```
 
   <a id="worked-capi_5e6e3e983070e685"></a>
@@ -239,7 +239,7 @@ A string buffer has length and capacity; an owning string releases allocated mem
       const: title :@char
       return: size_t
       run:
-          length :size_t text\sdl\strlen(title)
+          length :size_t text.sdl\strlen(title)
           return: length + 1
   ```
 
@@ -272,7 +272,7 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\strlwr`](../../docs/core_catalog/bindings/text.lm2#L8684)
+- [`text.strlwr`](../../docs/core_catalog/bindings/text.lm2#L8684)
 
   Convert a string to lowercase.
 
@@ -281,7 +281,7 @@ A string buffer has length and capacity; an owning string releases allocated mem
   **Call shape [`SDL_strlwr`](../../docs/core_catalog/bindings/text.lm2#L8684):**
 
   ```lm2
-  text\sdl\strlwr(input_str)
+  text.sdl\strlwr(input_str)
   ```
 
   <details>
@@ -312,7 +312,7 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\sdl\strnlen`](../../docs/core_catalog/bindings/text.lm2#L8543)
+- [`text.sdl\strnlen`](../../docs/core_catalog/bindings/text.lm2#L8543)
 
   This works exactly like strnlen() but doesn't require access to a C runtime.
 
@@ -322,7 +322,7 @@ A string buffer has length and capacity; an owning string releases allocated mem
   **Call shape [`SDL_strnlen`](../../docs/core_catalog/bindings/text.lm2#L8543):**
 
   ```lm2
-  text\sdl\strnlen(input_str input_maxlen)
+  text.sdl\strnlen(input_str input_maxlen)
   ```
 
   <details>
@@ -353,7 +353,7 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\strnstr`](../../docs/core_catalog/bindings/text.lm2#L8369)
+- [`text.strnstr`](../../docs/core_catalog/bindings/text.lm2#L8369)
 
   Search a string, up to n bytes, for the first instance of a specific substring.
 
@@ -363,7 +363,7 @@ A string buffer has length and capacity; an owning string releases allocated mem
   **Call shape [`SDL_strnstr`](../../docs/core_catalog/bindings/text.lm2#L8369):**
 
   ```lm2
-  text\sdl\strnstr(input_haystack input_needle input_maxlen)
+  text.sdl\strnstr(input_haystack input_needle input_maxlen)
   ```
 
   <details>
@@ -392,7 +392,7 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\strpbrk`](../../docs/core_catalog/bindings/text.lm2#L8193)
+- [`text.strpbrk`](../../docs/core_catalog/bindings/text.lm2#L8193)
 
   Searches a string for the first occurrence of any character contained in a breakset, and returns a pointer from the string to that character.
 
@@ -402,7 +402,7 @@ A string buffer has length and capacity; an owning string releases allocated mem
   **Call shape [`SDL_strpbrk`](../../docs/core_catalog/bindings/text.lm2#L8193):**
 
   ```lm2
-  text\sdl\strpbrk(input_str input_breakset)
+  text.sdl\strpbrk(input_str input_breakset)
   ```
 
   <details>
@@ -424,7 +424,7 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\sdl\strrev`](../../docs/core_catalog/bindings/text.lm2#L8691)
+- [`text.sdl\strrev`](../../docs/core_catalog/bindings/text.lm2#L8691)
 
   Reverse a string's contents.
 
@@ -433,7 +433,7 @@ A string buffer has length and capacity; an owning string releases allocated mem
   **Call shape [`SDL_strrev`](../../docs/core_catalog/bindings/text.lm2#L8691):**
 
   ```lm2
-  text\sdl\strrev(input_str)
+  text.sdl\strrev(input_str)
   ```
 
   <details>
@@ -464,7 +464,7 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\strupr`](../../docs/core_catalog/bindings/text.lm2#L8698)
+- [`text.strupr`](../../docs/core_catalog/bindings/text.lm2#L8698)
 
   Convert a string to uppercase.
 
@@ -473,7 +473,7 @@ A string buffer has length and capacity; an owning string releases allocated mem
   **Call shape [`SDL_strupr`](../../docs/core_catalog/bindings/text.lm2#L8698):**
 
   ```lm2
-  text\sdl\strupr(input_str)
+  text.sdl\strupr(input_str)
   ```
 
   <details>
@@ -504,14 +504,14 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\cstr_atoui`](../../docs/core_catalog/bindings/text.lm2#L1202)
+- [`text.cstr_atoui`](../../docs/core_catalog/bindings/text.lm2#L1202)
 
   Parse the C string `str` into an unsigned 32 bit number, and return it in `*n.` Assume that the number is represented in base 10. Raise an error if conversion fails (e.g. due to overflow).
 
   **Call shape [`apr_cstr_atoui`](../../docs/core_catalog/bindings/text.lm2#L1202):**
 
   ```lm2
-  text\apr\cstr_atoui(input_n input_str)
+  text.apr\cstr_atoui(input_n input_str)
   ```
 
   <details>
@@ -534,14 +534,14 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\cstr_atoui64`](../../docs/core_catalog/bindings/text.lm2#L883)
+- [`text.cstr_atoui64`](../../docs/core_catalog/bindings/text.lm2#L883)
 
   Parse the C string `str` into an unsigned 64 bit number, and return it in `*n.` Assume that the number is represented in base 10. Raise an error if conversion fails (e.g. due to overflow).
 
   **Call shape [`apr_cstr_atoui64`](../../docs/core_catalog/bindings/text.lm2#L883):**
 
   ```lm2
-  text\apr\cstr_atoui64(input_n input_str)
+  text.apr\cstr_atoui64(input_n input_str)
   ```
 
   <details>
@@ -564,14 +564,14 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\cstr_count_newlines`](../../docs/core_catalog/bindings/text.lm2#L181)
+- [`text.cstr_count_newlines`](../../docs/core_catalog/bindings/text.lm2#L181)
 
   Return the number of line breaks in `msg`, allowing any kind of newline termination (CR, LF, CRLF, or LFCR), even inconsistent.
 
   **Call shape [`apr_cstr_count_newlines`](../../docs/core_catalog/bindings/text.lm2#L181):**
 
   ```lm2
-  text\apr\cstr_count_newlines(input_msg)
+  text.apr\cstr_count_newlines(input_msg)
   ```
 
   <details>
@@ -591,14 +591,14 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\cstr_skip_prefix`](../../docs/core_catalog/bindings/text.lm2#L228)
+- [`text.cstr_skip_prefix`](../../docs/core_catalog/bindings/text.lm2#L228)
 
   Skip the common prefix `prefix` from the C string `str`, and return a pointer to the next character after the prefix. Return `NULL` if `str` does not start with `prefix.`
 
   **Call shape [`apr_cstr_skip_prefix`](../../docs/core_catalog/bindings/text.lm2#L228):**
 
   ```lm2
-  text\apr\cstr_skip_prefix(input_str input_prefix)
+  text.apr\cstr_skip_prefix(input_str input_prefix)
   ```
 
   <details>
@@ -618,7 +618,7 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\filepath_name_get`](../../docs/core_catalog/bindings/text.lm2#L192)
+- [`text.filepath_name_get`](../../docs/core_catalog/bindings/text.lm2#L192)
 
   return the final element of the pathname
 
@@ -627,7 +627,7 @@ A string buffer has length and capacity; an owning string releases allocated mem
   **Call shape [`apr_filepath_name_get`](../../docs/core_catalog/bindings/text.lm2#L192):**
 
   ```lm2
-  text\apr\filepath_name_get(input_pathname)
+  text.apr\filepath_name_get(input_pathname)
   ```
 
   <details>
@@ -651,7 +651,7 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`text\off_t_toa`](../../docs/core_catalog/bindings/text.lm2#L574)
+- [`text.off_t_toa`](../../docs/core_catalog/bindings/text.lm2#L574)
 
   create a string representation of an apr_off_t, allocated from a pool
 
@@ -660,7 +660,7 @@ A string buffer has length and capacity; an owning string releases allocated mem
   **Call shape [`apr_off_t_toa`](../../docs/core_catalog/bindings/text.lm2#L574):**
 
   ```lm2
-  text\apr\off_t_toa(input_p input_n)
+  text.apr\off_t_toa(input_p input_n)
   ```
 
   **C implementation:** [apr_strings.c:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_strings.c&lang=en#line-408)
@@ -673,7 +673,7 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\strfsize`](../../docs/core_catalog/bindings/text.lm2#L244)
+- [`text.strfsize`](../../docs/core_catalog/bindings/text.lm2#L244)
 
   Format a binary size (magnitiudes are 2^10 rather than 10^3) from an apr_off_t, as bytes, K, M, T, etc, to a four character compacted human readable string. All negative sizes report ' - ', apr_strfsize only formats positive values.
 
@@ -682,7 +682,7 @@ A string buffer has length and capacity; an owning string releases allocated mem
   **Call shape [`apr_strfsize`](../../docs/core_catalog/bindings/text.lm2#L244):**
 
   ```lm2
-  text\apr\strfsize(input_size input_buf)
+  text.apr\strfsize(input_size input_buf)
   ```
 
   **C implementation:** [apr_strings.c:432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_strings.c&lang=en#line-432)
@@ -695,12 +695,12 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\str_has_prefix`](../../docs/core_catalog/bindings/text.lm2#L3090)
+- [`text.str_has_prefix`](../../docs/core_catalog/bindings/text.lm2#L3090)
 
   **Call shape [`gb_str_has_prefix`](../../docs/core_catalog/bindings/text.lm2#L3090):**
 
   ```lm2
-  text\gb\str_has_prefix(input_str input_prefix)
+  text.gb\str_has_prefix(input_str input_prefix)
   ```
 
   **Implementation in header:** [gb.h:6239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6239) · [LMX adapter: text.lm2:3084](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3084)
@@ -713,12 +713,12 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\str_has_suffix`](../../docs/core_catalog/bindings/text.lm2#L3100)
+- [`text.str_has_suffix`](../../docs/core_catalog/bindings/text.lm2#L3100)
 
   **Call shape [`gb_str_has_suffix`](../../docs/core_catalog/bindings/text.lm2#L3100):**
 
   ```lm2
-  text\gb\str_has_suffix(input_str input_suffix)
+  text.gb\str_has_suffix(input_str input_suffix)
   ```
 
   **Implementation in header:** [gb.h:6248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6248) · [LMX adapter: text.lm2:3094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3094)
@@ -731,12 +731,12 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\str_to_f32`](../../docs/core_catalog/bindings/text.lm2#L3204)
+- [`text.str_to_f32`](../../docs/core_catalog/bindings/text.lm2#L3204)
 
   **Call shape [`gb_str_to_f32`](../../docs/core_catalog/bindings/text.lm2#L3204):**
 
   ```lm2
-  text\gb\str_to_f32(input_str input_end_ptr)
+  text.gb\str_to_f32(input_str input_end_ptr)
   ```
 
   **Implementation in header:** [gb.h:6445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6445) · [LMX adapter: text.lm2:3197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3197)
@@ -749,12 +749,12 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\str_to_f64`](../../docs/core_catalog/bindings/text.lm2#L3215)
+- [`text.str_to_f64`](../../docs/core_catalog/bindings/text.lm2#L3215)
 
   **Call shape [`gb_str_to_f64`](../../docs/core_catalog/bindings/text.lm2#L3215):**
 
   ```lm2
-  text\gb\str_to_f64(input_str input_end_ptr)
+  text.gb\str_to_f64(input_str input_end_ptr)
   ```
 
   **Implementation in header:** [gb.h:6451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6451) · [LMX adapter: text.lm2:3208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3208)
@@ -767,12 +767,12 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\str_to_i64`](../../docs/core_catalog/bindings/text.lm2#L3229)
+- [`text.str_to_i64`](../../docs/core_catalog/bindings/text.lm2#L3229)
 
   **Call shape [`gb_str_to_i64`](../../docs/core_catalog/bindings/text.lm2#L3229):**
 
   ```lm2
-  text\gb\str_to_i64(input_str input_end_ptr input_base)
+  text.gb\str_to_i64(input_str input_end_ptr input_base)
   ```
 
   **Implementation in header:** [gb.h:6379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6379) · [LMX adapter: text.lm2:3220](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3220)
@@ -785,14 +785,14 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\str_to_u64`](../../docs/core_catalog/bindings/text.lm2#L3243)
+- [`text.str_to_u64`](../../docs/core_catalog/bindings/text.lm2#L3243)
 
   Make better
 
   **Call shape [`gb_str_to_u64`](../../docs/core_catalog/bindings/text.lm2#L3243):**
 
   ```lm2
-  text\gb\str_to_u64(input_str input_end_ptr input_base)
+  text.gb\str_to_u64(input_str input_end_ptr input_base)
   ```
 
   **Implementation in header:** [gb.h:6362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6362) · [LMX adapter: text.lm2:3233](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3233)
@@ -805,12 +805,12 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\string_capacity`](../../docs/core_catalog/bindings/text.lm2#L3162)
+- [`text.string_capacity`](../../docs/core_catalog/bindings/text.lm2#L3162)
 
   **Call shape [`gb_string_capacity`](../../docs/core_catalog/bindings/text.lm2#L3162):**
 
   ```lm2
-  text\gb\string_capacity(input_str)
+  text.gb\string_capacity(input_str)
   ```
 
   **Implementation in header:** [gb.h:6581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6581) · [LMX adapter: text.lm2:3147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3147)
@@ -823,12 +823,12 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\string_clear`](../../docs/core_catalog/bindings/text.lm2#L3127)
+- [`text.string_clear`](../../docs/core_catalog/bindings/text.lm2#L3127)
 
   **Call shape [`gb_string_clear`](../../docs/core_catalog/bindings/text.lm2#L3127):**
 
   ```lm2
-  text\gb\string_clear(input_str)
+  text.gb\string_clear(input_str)
   ```
 
   **Implementation in header:** [gb.h:6592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6592) · [LMX adapter: text.lm2:3123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3123)
@@ -841,12 +841,12 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\string_free`](../../docs/core_catalog/bindings/text.lm2#L3132)
+- [`text.string_free`](../../docs/core_catalog/bindings/text.lm2#L3132)
 
   **Call shape [`gb_string_free`](../../docs/core_catalog/bindings/text.lm2#L3132):**
 
   ```lm2
-  text\gb\string_free(input_str)
+  text.gb\string_free(input_str)
   ```
 
   **Implementation in header:** [gb.h:6570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6570) · [LMX adapter: text.lm2:3123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3123)
@@ -859,12 +859,12 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\string_length`](../../docs/core_catalog/bindings/text.lm2#L3167)
+- [`text.string_length`](../../docs/core_catalog/bindings/text.lm2#L3167)
 
   **Call shape [`gb_string_length`](../../docs/core_catalog/bindings/text.lm2#L3167):**
 
   ```lm2
-  text\gb\string_length(input_str)
+  text.gb\string_length(input_str)
   ```
 
   **Implementation in header:** [gb.h:6580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6580) · [LMX adapter: text.lm2:3147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3147)
@@ -877,12 +877,12 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\string_make`](../../docs/core_catalog/bindings/text.lm2#L3284)
+- [`text.string_make`](../../docs/core_catalog/bindings/text.lm2#L3284)
 
   **Call shape [`gb_string_make`](../../docs/core_catalog/bindings/text.lm2#L3284):**
 
   ```lm2
-  text\gb\string_make(input_a input_str)
+  text.gb\string_make(input_a input_str)
   ```
 
   **Implementation in header:** [gb.h:6542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6542) · [LMX adapter: text.lm2:3277](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3277)
@@ -908,12 +908,12 @@ A string buffer has length and capacity; an owning string releases allocated mem
   MoreSystemsGbStringGrowth:
       return: int
       run:
-          caption :text\gb\gbString text\gb\string_make(os\memory\gb\heap_allocator() "Moon")
+          caption :text.gb\gbString text.gb\string_make(os.memory\gb\heap_allocator() "Moon")
           Standard\assert(caption != 0)
-          caption := text\gb\string_appendc(caption " base")
-          Standard\assert(caption != 0 && text\gb\string_length(caption) = 9)
+          caption := text.gb\string_appendc(caption " base")
+          Standard\assert(caption != 0 && text.gb\string_length(caption) = 9)
           Standard\assert(Standard\strcmp(caption "Moon base") = 0)
-          text\gb\string_free(caption)
+          text.gb\string_free(caption)
           Standard\puts("gb string = Moon base; length = 9")
           return: 0
   ```
@@ -922,12 +922,12 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_gb_string_growth.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_gb_string_growth.lm3&lang=en&ref=main#line-1)
 
-- [`text\string_make_length`](../../docs/core_catalog/bindings/text.lm2#L3298)
+- [`text.string_make_length`](../../docs/core_catalog/bindings/text.lm2#L3298)
 
   **Call shape [`gb_string_make_length`](../../docs/core_catalog/bindings/text.lm2#L3298):**
 
   ```lm2
-  text\gb\string_make_length(input_a input_str input_num_bytes)
+  text.gb\string_make_length(input_a input_str input_num_bytes)
   ```
 
   **Implementation in header:** [gb.h:6547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6547) · [LMX adapter: text.lm2:3289](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3289)
@@ -940,12 +940,12 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\string_make_reserve`](../../docs/core_catalog/bindings/text.lm2#L3322)
+- [`text.string_make_reserve`](../../docs/core_catalog/bindings/text.lm2#L3322)
 
   **Call shape [`gb_string_make_reserve`](../../docs/core_catalog/bindings/text.lm2#L3322):**
 
   ```lm2
-  text\gb\string_make_reserve(input_a input_capacity)
+  text.gb\string_make_reserve(input_a input_capacity)
   ```
 
   **Implementation in header:** [gb.h:6521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6521) · [LMX adapter: text.lm2:3315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3315)
@@ -958,12 +958,12 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\string_set`](../../docs/core_catalog/bindings/text.lm2#L3346)
+- [`text.string_set`](../../docs/core_catalog/bindings/text.lm2#L3346)
 
   **Call shape [`gb_string_set`](../../docs/core_catalog/bindings/text.lm2#L3346):**
 
   ```lm2
-  text\gb\string_set(input_str input_cstr)
+  text.gb\string_set(input_str input_cstr)
   ```
 
   **Implementation in header:** [gb.h:6637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6637) · [LMX adapter: text.lm2:3339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3339)
@@ -976,12 +976,12 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\strlen`](../../docs/core_catalog/bindings/text.lm2#L3109)
+- [`text.strlen`](../../docs/core_catalog/bindings/text.lm2#L3109)
 
   **Call shape [`gb_strlen`](../../docs/core_catalog/bindings/text.lm2#L3109):**
 
   ```lm2
-  text\gb\strlen(input_str)
+  text.gb\strlen(input_str)
   ```
 
   **Implementation in header:** [gb.h:6085](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6085) · [LMX adapter: text.lm2:3104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3104)
@@ -994,12 +994,12 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\strnlen`](../../docs/core_catalog/bindings/text.lm2#L3192)
+- [`text.strnlen`](../../docs/core_catalog/bindings/text.lm2#L3192)
 
   **Call shape [`gb_strnlen`](../../docs/core_catalog/bindings/text.lm2#L3192):**
 
   ```lm2
-  text\gb\strnlen(input_str input_max_len)
+  text.gb\strnlen(input_str input_max_len)
   ```
 
   **Implementation in header:** [gb.h:6107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6107) · [LMX adapter: text.lm2:3185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3185)
@@ -1012,12 +1012,12 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\strrev`](../../docs/core_catalog/bindings/text.lm2#L3517)
+- [`text.strrev`](../../docs/core_catalog/bindings/text.lm2#L3517)
 
   **Call shape [`gb_strrev`](../../docs/core_catalog/bindings/text.lm2#L3517):**
 
   ```lm2
-  text\gb\strrev(input_str)
+  text.gb\strrev(input_str)
   ```
 
   **Implementation in header:** [gb.h:6202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6202) · [LMX adapter: text.lm2:3512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3512)
@@ -1030,12 +1030,12 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\lmx_ea_strcoll`](../../docs/core_catalog/bindings/text.lm2#L1355)
+- [`text.lmx_ea_strcoll`](../../docs/core_catalog/bindings/text.lm2#L1355)
 
   **Call shape [`lmx_ea_strcoll`](../../docs/core_catalog/bindings/text.lm2#L1355):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strcoll(input_a input_b)
+  text.ea_libc\lmx_ea_strcoll(input_a input_b)
   ```
 
   **C implementation:** [strcoll.c:3 (strcoll)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrcoll.c&lang=en#line-3)
@@ -1048,12 +1048,12 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\lmx_ea_strlen`](../../docs/core_catalog/bindings/text.lm2#L1413)
+- [`text.lmx_ea_strlen`](../../docs/core_catalog/bindings/text.lm2#L1413)
 
   **Call shape [`lmx_ea_strlen`](../../docs/core_catalog/bindings/text.lm2#L1413):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strlen(input_s)
+  text.ea_libc\lmx_ea_strlen(input_s)
   ```
 
   **C implementation:** [strlen.c:77 (strlen)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrlen.c&lang=en#line-77)
@@ -1066,12 +1066,12 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\lmx_ea_strnlen`](../../docs/core_catalog/bindings/text.lm2#L1586)
+- [`text.lmx_ea_strnlen`](../../docs/core_catalog/bindings/text.lm2#L1586)
 
   **Call shape [`lmx_ea_strnlen`](../../docs/core_catalog/bindings/text.lm2#L1586):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strnlen(input_s input_max_n)
+  text.ea_libc\lmx_ea_strnlen(input_s input_max_n)
   ```
 
   **C implementation:** [strnlen.c:21 (strnlen)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrnlen.c&lang=en#line-21)
@@ -1084,12 +1084,12 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\lmx_ea_strnstr`](../../docs/core_catalog/bindings/text.lm2#L1523)
+- [`text.lmx_ea_strnstr`](../../docs/core_catalog/bindings/text.lm2#L1523)
 
   **Call shape [`lmx_ea_strnstr`](../../docs/core_catalog/bindings/text.lm2#L1523):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strnstr(input_s input_needle input_n)
+  text.ea_libc\lmx_ea_strnstr(input_s input_needle input_n)
   ```
 
   **C implementation:** [strnstr.c:48 (strnstr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrnstr.c&lang=en#line-48)
@@ -1102,12 +1102,12 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\lmx_ea_strpbrk`](../../docs/core_catalog/bindings/text.lm2#L1365)
+- [`text.lmx_ea_strpbrk`](../../docs/core_catalog/bindings/text.lm2#L1365)
 
   **Call shape [`lmx_ea_strpbrk`](../../docs/core_catalog/bindings/text.lm2#L1365):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strpbrk(input_s input_accept)
+  text.ea_libc\lmx_ea_strpbrk(input_s input_accept)
   ```
 
   **C implementation:** [strpbrk.c:3 (strpbrk)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrpbrk.c&lang=en#line-3)
@@ -1120,7 +1120,7 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\lwc_intern_string`](../../docs/core_catalog/bindings/text.lm2#L3717)
+- [`text.lwc_intern_string`](../../docs/core_catalog/bindings/text.lm2#L3717)
 
   Intern a string.
 
@@ -1130,7 +1130,7 @@ A string buffer has length and capacity; an owning string releases allocated mem
   **Call shape [`lwc_intern_string`](../../docs/core_catalog/bindings/text.lm2#L3717):**
 
   ```lm2
-  text\libwapcaplet\lwc_intern_string(input_s input_slen input_ret)
+  text.libwapcaplet\lwc_intern_string(input_s input_slen input_ret)
   ```
 
   <details>
@@ -1174,13 +1174,13 @@ A string buffer has length and capacity; an owning string releases allocated mem
   WapcapletIntern:
       return: int
       run:
-          @text\libwapcaplet\lwc_string: first again upper
+          @text.libwapcaplet\lwc_string: first again upper
           equal :native_bool false
-          Standard\assert(text\lwc_intern_string("color", 5, @first) = WapcapletNative\lwc_error_ok())
-          Standard\assert(text\lwc_intern_string("color", 5, @again) = WapcapletNative\lwc_error_ok())
-          Standard\assert(text\lwc_intern_string("COLOR", 5, @upper) = WapcapletNative\lwc_error_ok())
+          Standard\assert(text.lwc_intern_string("color", 5, @first) = WapcapletNative\lwc_error_ok())
+          Standard\assert(text.lwc_intern_string("color", 5, @again) = WapcapletNative\lwc_error_ok())
+          Standard\assert(text.lwc_intern_string("COLOR", 5, @upper) = WapcapletNative\lwc_error_ok())
           Standard\assert(first = again)
-          Standard\assert(text\lwc_string_caseless_isequal(first, upper, @equal) = WapcapletNative\lwc_error_ok() && equal)
+          Standard\assert(text.lwc_string_caseless_isequal(first, upper, @equal) = WapcapletNative\lwc_error_ok() && equal)
           WapcapletNative\unref(first)
           WapcapletNative\unref(again)
           WapcapletNative\unref(upper)
@@ -1192,14 +1192,14 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_wapcaplet_intern.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_wapcaplet_intern.lm3&lang=en&ref=main#line-1)
 
-- [`text\lwc_iterate_strings`](../../docs/core_catalog/bindings/text.lm2#L3729)
+- [`text.lwc_iterate_strings`](../../docs/core_catalog/bindings/text.lm2#L3729)
 
   Iterate the context and return every string in it.
 
   **Call shape [`lwc_iterate_strings`](../../docs/core_catalog/bindings/text.lm2#L3729):**
 
   ```lm2
-  text\libwapcaplet\lwc_iterate_strings(input_cb input_pw)
+  text.libwapcaplet\lwc_iterate_strings(input_cb input_pw)
   ```
 
   <details>
@@ -1223,14 +1223,14 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\lwc_string_destroy`](../../docs/core_catalog/bindings/text.lm2#L3810)
+- [`text.lwc_string_destroy`](../../docs/core_catalog/bindings/text.lm2#L3810)
 
   Destroy an unreffed lwc_string.
 
   **Call shape [`lwc_string_destroy`](../../docs/core_catalog/bindings/text.lm2#L3810):**
 
   ```lm2
-  text\libwapcaplet\lwc_string_destroy(input_str)
+  text.libwapcaplet\lwc_string_destroy(input_str)
   ```
 
   <details>
@@ -1250,7 +1250,7 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\lwc_string_ref`](../../docs/core_catalog/bindings/text.lm2#L3801)
+- [`text.lwc_string_ref`](../../docs/core_catalog/bindings/text.lm2#L3801)
 
   Increment the reference count on an lwc_string.
 
@@ -1265,7 +1265,7 @@ A string buffer has length and capacity; an owning string releases allocated mem
   **Call shape [`lwc_string_ref`](../../docs/core_catalog/bindings/text.lm2#L3801):**
 
   ```lm2
-  text\libwapcaplet\lwc_string_ref(input_str)
+  text.libwapcaplet\lwc_string_ref(input_str)
   ```
 
   <details>
@@ -1298,11 +1298,11 @@ Supply the three bytes `LMX` and a null pointer slot. Interning lets equal names
 ```lm2
 SharedName:
     const: letters :@char
-    result :@@text\libwapcaplet\lwc_string
-    return: text\libwapcaplet\lwc_error
+    result :@@text.libwapcaplet\lwc_string
+    return: text.libwapcaplet\lwc_error
     run:
         length :size_t 3
-        return: text\libwapcaplet\lwc_intern_string(letters length result)
+        return: text.libwapcaplet\lwc_intern_string(letters length result)
 ```
 
 Status 0 indicates that `result` holds a string reference. Release it with `lwc_string_unref` when finished.
@@ -1323,7 +1323,7 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 | `str`, `src`, `haystack`, `needle` | Source text or a searched range. Haystack is the text to search; needle/pattern is the substring or pattern to find. |
 | `ch`, `x`, `dest`, `src`, `add_len`, `hash`, `ret` | A tested character or source/destination for case conversion; hash/ret receives the corresponding string-query result. |
 
-- [`text\isalnum`](../../docs/core_catalog/bindings/text.lm2#L8249)
+- [`text.isalnum`](../../docs/core_catalog/bindings/text.lm2#L8249)
 
   Query if a character is alphabetic (a letter) or a number.
 
@@ -1332,7 +1332,7 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
   **Call shape [`SDL_isalnum`](../../docs/core_catalog/bindings/text.lm2#L8249):**
 
   ```lm2
-  text\sdl\isalnum(input_x)
+  text.sdl\isalnum(input_x)
   ```
 
   <a id="worked-capi_a9bfb391305fb3ac"></a>
@@ -1344,7 +1344,7 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
   WordCharacter:
       return: int
       run:
-          int: code := 55, result := text\sdl\isalnum(code)
+          int: code := 55, result := text.sdl\isalnum(code)
           return: result != 0
   ```
 
@@ -1372,7 +1372,7 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\isalpha`](../../docs/core_catalog/bindings/text.lm2#L8256)
+- [`text.isalpha`](../../docs/core_catalog/bindings/text.lm2#L8256)
 
   Query if a character is alphabetic (a letter).
 
@@ -1381,7 +1381,7 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
   **Call shape [`SDL_isalpha`](../../docs/core_catalog/bindings/text.lm2#L8256):**
 
   ```lm2
-  text\sdl\isalpha(input_x)
+  text.sdl\isalpha(input_x)
   ```
 
   <a id="worked-capi_e645c52567fb6a75"></a>
@@ -1394,7 +1394,7 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
       return: int
       run:
           ascii :int 45
-          return: text\sdl\isalpha(ascii)
+          return: text.sdl\isalpha(ascii)
   ```
 
   The result is zero, so the hyphen fails the check.
@@ -1421,7 +1421,7 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\isblank`](../../docs/core_catalog/bindings/text.lm2#L8263)
+- [`text.isblank`](../../docs/core_catalog/bindings/text.lm2#L8263)
 
   Report if a character is blank (a space or tab).
 
@@ -1430,7 +1430,7 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
   **Call shape [`SDL_isblank`](../../docs/core_catalog/bindings/text.lm2#L8263):**
 
   ```lm2
-  text\sdl\isblank(input_x)
+  text.sdl\isblank(input_x)
   ```
 
   <details>
@@ -1455,7 +1455,7 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\iscntrl`](../../docs/core_catalog/bindings/text.lm2#L8270)
+- [`text.iscntrl`](../../docs/core_catalog/bindings/text.lm2#L8270)
 
   Report if a character is a control character.
 
@@ -1464,7 +1464,7 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
   **Call shape [`SDL_iscntrl`](../../docs/core_catalog/bindings/text.lm2#L8270):**
 
   ```lm2
-  text\sdl\iscntrl(input_x)
+  text.sdl\iscntrl(input_x)
   ```
 
   <details>
@@ -1489,7 +1489,7 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\isdigit`](../../docs/core_catalog/bindings/text.lm2#L8277)
+- [`text.isdigit`](../../docs/core_catalog/bindings/text.lm2#L8277)
 
   Report if a character is a numeric digit.
 
@@ -1498,7 +1498,7 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
   **Call shape [`SDL_isdigit`](../../docs/core_catalog/bindings/text.lm2#L8277):**
 
   ```lm2
-  text\sdl\isdigit(input_x)
+  text.sdl\isdigit(input_x)
   ```
 
   <a id="worked-capi_49ec1769a1b6a84b"></a>
@@ -1511,7 +1511,7 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
       return: int
       run:
           ascii :int 55
-          return: text\sdl\isdigit(ascii)
+          return: text.sdl\isdigit(ascii)
   ```
 
   It is the ASCII code for `7`. The result is nonzero.
@@ -1538,7 +1538,7 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\isgraph`](../../docs/core_catalog/bindings/text.lm2#L8284)
+- [`text.isgraph`](../../docs/core_catalog/bindings/text.lm2#L8284)
 
   Report if a character is any "printable" except space.
 
@@ -1547,7 +1547,7 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
   **Call shape [`SDL_isgraph`](../../docs/core_catalog/bindings/text.lm2#L8284):**
 
   ```lm2
-  text\sdl\isgraph(input_x)
+  text.sdl\isgraph(input_x)
   ```
 
   <details>
@@ -1578,7 +1578,7 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\islower`](../../docs/core_catalog/bindings/text.lm2#L8291)
+- [`text.islower`](../../docs/core_catalog/bindings/text.lm2#L8291)
 
   Report if a character is lower case.
 
@@ -1587,7 +1587,7 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
   **Call shape [`SDL_islower`](../../docs/core_catalog/bindings/text.lm2#L8291):**
 
   ```lm2
-  text\sdl\islower(input_x)
+  text.sdl\islower(input_x)
   ```
 
   <details>
@@ -1612,7 +1612,7 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\isprint`](../../docs/core_catalog/bindings/text.lm2#L8298)
+- [`text.isprint`](../../docs/core_catalog/bindings/text.lm2#L8298)
 
   Report if a character is "printable".
 
@@ -1621,7 +1621,7 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
   **Call shape [`SDL_isprint`](../../docs/core_catalog/bindings/text.lm2#L8298):**
 
   ```lm2
-  text\sdl\isprint(input_x)
+  text.sdl\isprint(input_x)
   ```
 
   <details>
@@ -1650,7 +1650,7 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\ispunct`](../../docs/core_catalog/bindings/text.lm2#L8305)
+- [`text.ispunct`](../../docs/core_catalog/bindings/text.lm2#L8305)
 
   Report if a character is a punctuation mark.
 
@@ -1659,7 +1659,7 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
   **Call shape [`SDL_ispunct`](../../docs/core_catalog/bindings/text.lm2#L8305):**
 
   ```lm2
-  text\sdl\ispunct(input_x)
+  text.sdl\ispunct(input_x)
   ```
 
   <details>
@@ -1687,7 +1687,7 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\isspace`](../../docs/core_catalog/bindings/text.lm2#L8312)
+- [`text.isspace`](../../docs/core_catalog/bindings/text.lm2#L8312)
 
   Report if a character is whitespace.
 
@@ -1696,7 +1696,7 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
   **Call shape [`SDL_isspace`](../../docs/core_catalog/bindings/text.lm2#L8312):**
 
   ```lm2
-  text\sdl\isspace(input_x)
+  text.sdl\isspace(input_x)
   ```
 
   <a id="worked-capi_139e67dc32d16993"></a>
@@ -1709,7 +1709,7 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
       return: int
       run:
           ascii :int 9
-          return: text\sdl\isspace(ascii)
+          return: text.sdl\isspace(ascii)
   ```
 
   The nonzero result identifies a whitespace character.
@@ -1743,7 +1743,7 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\isupper`](../../docs/core_catalog/bindings/text.lm2#L8319)
+- [`text.isupper`](../../docs/core_catalog/bindings/text.lm2#L8319)
 
   Report if a character is upper case.
 
@@ -1752,7 +1752,7 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
   **Call shape [`SDL_isupper`](../../docs/core_catalog/bindings/text.lm2#L8319):**
 
   ```lm2
-  text\sdl\isupper(input_x)
+  text.sdl\isupper(input_x)
   ```
 
   <details>
@@ -1777,7 +1777,7 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\isxdigit`](../../docs/core_catalog/bindings/text.lm2#L8326)
+- [`text.isxdigit`](../../docs/core_catalog/bindings/text.lm2#L8326)
 
   Report if a character is a hexadecimal digit.
 
@@ -1786,7 +1786,7 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
   **Call shape [`SDL_isxdigit`](../../docs/core_catalog/bindings/text.lm2#L8326):**
 
   ```lm2
-  text\sdl\isxdigit(input_x)
+  text.sdl\isxdigit(input_x)
   ```
 
   <a id="worked-capi_b0462f057799f0c6"></a>
@@ -1799,7 +1799,7 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
       return: int
       run:
           ascii :int 70
-          return: text\sdl\isxdigit(ascii)
+          return: text.sdl\isxdigit(ascii)
   ```
 
   A nonzero answer confirms that the letter is allowed.
@@ -1826,7 +1826,7 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\strcasestr`](../../docs/core_catalog/bindings/text.lm2#L8136)
+- [`text.strcasestr`](../../docs/core_catalog/bindings/text.lm2#L8136)
 
   Search a UTF-8 string for the first instance of a specific substring, case-insensitively.
 
@@ -1836,7 +1836,7 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
   **Call shape [`SDL_strcasestr`](../../docs/core_catalog/bindings/text.lm2#L8136):**
 
   ```lm2
-  text\sdl\strcasestr(input_haystack input_needle)
+  text.sdl\strcasestr(input_haystack input_needle)
   ```
 
   <details>
@@ -1871,7 +1871,7 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\tolower`](../../docs/core_catalog/bindings/text.lm2#L8333)
+- [`text.tolower`](../../docs/core_catalog/bindings/text.lm2#L8333)
 
   Convert low-ASCII English letters to lowercase.
 
@@ -1880,7 +1880,7 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
   **Call shape [`SDL_tolower`](../../docs/core_catalog/bindings/text.lm2#L8333):**
 
   ```lm2
-  text\sdl\tolower(input_x)
+  text.sdl\tolower(input_x)
   ```
 
   <a id="worked-capi_fac8fd49f6cb5dbe"></a>
@@ -1893,7 +1893,7 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
       return: int
       run:
           ascii :int 65
-          return: text\sdl\tolower(ascii)
+          return: text.sdl\tolower(ascii)
   ```
 
   The result is 97, the ASCII code for `a`.
@@ -1923,7 +1923,7 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\toupper`](../../docs/core_catalog/bindings/text.lm2#L8340)
+- [`text.toupper`](../../docs/core_catalog/bindings/text.lm2#L8340)
 
   Convert low-ASCII English letters to uppercase.
 
@@ -1932,7 +1932,7 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
   **Call shape [`SDL_toupper`](../../docs/core_catalog/bindings/text.lm2#L8340):**
 
   ```lm2
-  text\sdl\toupper(input_x)
+  text.sdl\toupper(input_x)
   ```
 
   <a id="worked-capi_46fb09b6926885c5"></a>
@@ -1945,7 +1945,7 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
       return: int
       run:
           ascii :int 122
-          return: text\sdl\toupper(ascii)
+          return: text.sdl\toupper(ascii)
   ```
 
   The result is 90, the code for `Z`.
@@ -1975,7 +1975,7 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\collapse_spaces`](../../docs/core_catalog/bindings/text.lm2#L934)
+- [`text.collapse_spaces`](../../docs/core_catalog/bindings/text.lm2#L934)
 
   Remove all whitespace from a string
 
@@ -1984,7 +1984,7 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
   **Call shape [`apr_collapse_spaces`](../../docs/core_catalog/bindings/text.lm2#L934):**
 
   ```lm2
-  text\apr\collapse_spaces(input_dest input_src)
+  text.apr\collapse_spaces(input_dest input_src)
   ```
 
   **C implementation:** [apr_cpystrn.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cpystrn.c&lang=en#line-220)
@@ -1997,14 +1997,14 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\str_to_lower`](../../docs/core_catalog/bindings/text.lm2#L3526)
+- [`text.str_to_lower`](../../docs/core_catalog/bindings/text.lm2#L3526)
 
   ASCII only
 
   **Call shape [`gb_str_to_lower`](../../docs/core_catalog/bindings/text.lm2#L3526):**
 
   ```lm2
-  text\gb\str_to_lower(input_str)
+  text.gb\str_to_lower(input_str)
   ```
 
   **Implementation in header:** [gb.h:6068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6068) · [LMX adapter: text.lm2:3521](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3521)
@@ -2017,12 +2017,12 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\str_to_upper`](../../docs/core_catalog/bindings/text.lm2#L3531)
+- [`text.str_to_upper`](../../docs/core_catalog/bindings/text.lm2#L3531)
 
   **Call shape [`gb_str_to_upper`](../../docs/core_catalog/bindings/text.lm2#L3531):**
 
   ```lm2
-  text\gb\str_to_upper(input_str)
+  text.gb\str_to_upper(input_str)
   ```
 
   **Implementation in header:** [gb.h:6076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6076) · [LMX adapter: text.lm2:3521](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3521)
@@ -2035,12 +2035,12 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\string_available_space`](../../docs/core_catalog/bindings/text.lm2#L3157)
+- [`text.string_available_space`](../../docs/core_catalog/bindings/text.lm2#L3157)
 
   **Call shape [`gb_string_available_space`](../../docs/core_catalog/bindings/text.lm2#L3157):**
 
   ```lm2
-  text\gb\string_available_space(input_str)
+  text.gb\string_available_space(input_str)
   ```
 
   **Implementation in header:** [gb.h:6583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6583) · [LMX adapter: text.lm2:3147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3147)
@@ -2053,12 +2053,12 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\string_make_space_for`](../../docs/core_catalog/bindings/text.lm2#L3406)
+- [`text.string_make_space_for`](../../docs/core_catalog/bindings/text.lm2#L3406)
 
   **Call shape [`gb_string_make_space_for`](../../docs/core_catalog/bindings/text.lm2#L3406):**
 
   ```lm2
-  text\gb\string_make_space_for(input_str input_add_len)
+  text.gb\string_make_space_for(input_str input_add_len)
   ```
 
   **Implementation in header:** [gb.h:6655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6655) · [LMX adapter: text.lm2:3399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3399)
@@ -2071,12 +2071,12 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\lmx_ea_isalnum`](../../docs/core_catalog/bindings/text.lm2#L1423)
+- [`text.lmx_ea_isalnum`](../../docs/core_catalog/bindings/text.lm2#L1423)
 
   **Call shape [`lmx_ea_isalnum`](../../docs/core_catalog/bindings/text.lm2#L1423):**
 
   ```lm2
-  text\ea_libc\lmx_ea_isalnum(input_ch)
+  text.ea_libc\lmx_ea_isalnum(input_ch)
   ```
 
   **C implementation:** [isalnum.c:5 (isalnum)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisalnum.c&lang=en#line-5)
@@ -2089,12 +2089,12 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\lmx_ea_isalpha`](../../docs/core_catalog/bindings/text.lm2#L1428)
+- [`text.lmx_ea_isalpha`](../../docs/core_catalog/bindings/text.lm2#L1428)
 
   **Call shape [`lmx_ea_isalpha`](../../docs/core_catalog/bindings/text.lm2#L1428):**
 
   ```lm2
-  text\ea_libc\lmx_ea_isalpha(input_ch)
+  text.ea_libc\lmx_ea_isalpha(input_ch)
   ```
 
   **C implementation:** [isalpha.c:5 (isalpha)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisalpha.c&lang=en#line-5)
@@ -2107,12 +2107,12 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\lmx_ea_isascii`](../../docs/core_catalog/bindings/text.lm2#L1433)
+- [`text.lmx_ea_isascii`](../../docs/core_catalog/bindings/text.lm2#L1433)
 
   **Call shape [`lmx_ea_isascii`](../../docs/core_catalog/bindings/text.lm2#L1433):**
 
   ```lm2
-  text\ea_libc\lmx_ea_isascii(input_ch)
+  text.ea_libc\lmx_ea_isascii(input_ch)
   ```
 
   **C implementation:** [isascii.c:5 (isascii)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisascii.c&lang=en#line-5)
@@ -2125,12 +2125,12 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\lmx_ea_isblank`](../../docs/core_catalog/bindings/text.lm2#L1438)
+- [`text.lmx_ea_isblank`](../../docs/core_catalog/bindings/text.lm2#L1438)
 
   **Call shape [`lmx_ea_isblank`](../../docs/core_catalog/bindings/text.lm2#L1438):**
 
   ```lm2
-  text\ea_libc\lmx_ea_isblank(input_ch)
+  text.ea_libc\lmx_ea_isblank(input_ch)
   ```
 
   **C implementation:** [isblank.c:5 (isblank)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisblank.c&lang=en#line-5)
@@ -2143,12 +2143,12 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\lmx_ea_iscntrl`](../../docs/core_catalog/bindings/text.lm2#L1443)
+- [`text.lmx_ea_iscntrl`](../../docs/core_catalog/bindings/text.lm2#L1443)
 
   **Call shape [`lmx_ea_iscntrl`](../../docs/core_catalog/bindings/text.lm2#L1443):**
 
   ```lm2
-  text\ea_libc\lmx_ea_iscntrl(input_ch)
+  text.ea_libc\lmx_ea_iscntrl(input_ch)
   ```
 
   **C implementation:** [iscntrl.c:5 (iscntrl)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fiscntrl.c&lang=en#line-5)
@@ -2161,12 +2161,12 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\lmx_ea_isdigit`](../../docs/core_catalog/bindings/text.lm2#L1448)
+- [`text.lmx_ea_isdigit`](../../docs/core_catalog/bindings/text.lm2#L1448)
 
   **Call shape [`lmx_ea_isdigit`](../../docs/core_catalog/bindings/text.lm2#L1448):**
 
   ```lm2
-  text\ea_libc\lmx_ea_isdigit(input_ch)
+  text.ea_libc\lmx_ea_isdigit(input_ch)
   ```
 
   **C implementation:** [isdigit.c:5 (isdigit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisdigit.c&lang=en#line-5)
@@ -2179,12 +2179,12 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\lmx_ea_isgraph`](../../docs/core_catalog/bindings/text.lm2#L1453)
+- [`text.lmx_ea_isgraph`](../../docs/core_catalog/bindings/text.lm2#L1453)
 
   **Call shape [`lmx_ea_isgraph`](../../docs/core_catalog/bindings/text.lm2#L1453):**
 
   ```lm2
-  text\ea_libc\lmx_ea_isgraph(input_ch)
+  text.ea_libc\lmx_ea_isgraph(input_ch)
   ```
 
   **C implementation:** [isgraph.c:5 (isgraph)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisgraph.c&lang=en#line-5)
@@ -2197,12 +2197,12 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\lmx_ea_islower`](../../docs/core_catalog/bindings/text.lm2#L1458)
+- [`text.lmx_ea_islower`](../../docs/core_catalog/bindings/text.lm2#L1458)
 
   **Call shape [`lmx_ea_islower`](../../docs/core_catalog/bindings/text.lm2#L1458):**
 
   ```lm2
-  text\ea_libc\lmx_ea_islower(input_ch)
+  text.ea_libc\lmx_ea_islower(input_ch)
   ```
 
   **C implementation:** [islower.c:5 (islower)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fislower.c&lang=en#line-5)
@@ -2215,12 +2215,12 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\lmx_ea_isprint`](../../docs/core_catalog/bindings/text.lm2#L1463)
+- [`text.lmx_ea_isprint`](../../docs/core_catalog/bindings/text.lm2#L1463)
 
   **Call shape [`lmx_ea_isprint`](../../docs/core_catalog/bindings/text.lm2#L1463):**
 
   ```lm2
-  text\ea_libc\lmx_ea_isprint(input_ch)
+  text.ea_libc\lmx_ea_isprint(input_ch)
   ```
 
   **C implementation:** [isprint.c:5 (isprint)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisprint.c&lang=en#line-5)
@@ -2233,12 +2233,12 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\lmx_ea_ispunct`](../../docs/core_catalog/bindings/text.lm2#L1468)
+- [`text.lmx_ea_ispunct`](../../docs/core_catalog/bindings/text.lm2#L1468)
 
   **Call shape [`lmx_ea_ispunct`](../../docs/core_catalog/bindings/text.lm2#L1468):**
 
   ```lm2
-  text\ea_libc\lmx_ea_ispunct(input_ch)
+  text.ea_libc\lmx_ea_ispunct(input_ch)
   ```
 
   **C implementation:** [ispunct.c:5 (ispunct)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fispunct.c&lang=en#line-5)
@@ -2251,12 +2251,12 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\lmx_ea_isspace`](../../docs/core_catalog/bindings/text.lm2#L1473)
+- [`text.lmx_ea_isspace`](../../docs/core_catalog/bindings/text.lm2#L1473)
 
   **Call shape [`lmx_ea_isspace`](../../docs/core_catalog/bindings/text.lm2#L1473):**
 
   ```lm2
-  text\ea_libc\lmx_ea_isspace(input_ch)
+  text.ea_libc\lmx_ea_isspace(input_ch)
   ```
 
   **C implementation:** [isspace.c:5 (isspace)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisspace.c&lang=en#line-5)
@@ -2269,12 +2269,12 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\lmx_ea_isupper`](../../docs/core_catalog/bindings/text.lm2#L1478)
+- [`text.lmx_ea_isupper`](../../docs/core_catalog/bindings/text.lm2#L1478)
 
   **Call shape [`lmx_ea_isupper`](../../docs/core_catalog/bindings/text.lm2#L1478):**
 
   ```lm2
-  text\ea_libc\lmx_ea_isupper(input_ch)
+  text.ea_libc\lmx_ea_isupper(input_ch)
   ```
 
   **C implementation:** [isupper.c:5 (isupper)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisupper.c&lang=en#line-5)
@@ -2287,12 +2287,12 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\lmx_ea_isxdigit`](../../docs/core_catalog/bindings/text.lm2#L1483)
+- [`text.lmx_ea_isxdigit`](../../docs/core_catalog/bindings/text.lm2#L1483)
 
   **Call shape [`lmx_ea_isxdigit`](../../docs/core_catalog/bindings/text.lm2#L1483):**
 
   ```lm2
-  text\ea_libc\lmx_ea_isxdigit(input_ch)
+  text.ea_libc\lmx_ea_isxdigit(input_ch)
   ```
 
   **C implementation:** [isxdigit.c:5 (isxdigit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisxdigit.c&lang=en#line-5)
@@ -2305,12 +2305,12 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\lmx_ea_toascii`](../../docs/core_catalog/bindings/text.lm2#L1488)
+- [`text.lmx_ea_toascii`](../../docs/core_catalog/bindings/text.lm2#L1488)
 
   **Call shape [`lmx_ea_toascii`](../../docs/core_catalog/bindings/text.lm2#L1488):**
 
   ```lm2
-  text\ea_libc\lmx_ea_toascii(input_ch)
+  text.ea_libc\lmx_ea_toascii(input_ch)
   ```
 
   **C implementation:** [toascii.c:5 (toascii)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Ftoascii.c&lang=en#line-5)
@@ -2323,12 +2323,12 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\lmx_ea_tolower`](../../docs/core_catalog/bindings/text.lm2#L1493)
+- [`text.lmx_ea_tolower`](../../docs/core_catalog/bindings/text.lm2#L1493)
 
   **Call shape [`lmx_ea_tolower`](../../docs/core_catalog/bindings/text.lm2#L1493):**
 
   ```lm2
-  text\ea_libc\lmx_ea_tolower(input_ch)
+  text.ea_libc\lmx_ea_tolower(input_ch)
   ```
 
   **C implementation:** [tolower.c:5 (tolower)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Ftolower.c&lang=en#line-5)
@@ -2341,12 +2341,12 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\lmx_ea_toupper`](../../docs/core_catalog/bindings/text.lm2#L1498)
+- [`text.lmx_ea_toupper`](../../docs/core_catalog/bindings/text.lm2#L1498)
 
   **Call shape [`lmx_ea_toupper`](../../docs/core_catalog/bindings/text.lm2#L1498):**
 
   ```lm2
-  text\ea_libc\lmx_ea_toupper(input_ch)
+  text.ea_libc\lmx_ea_toupper(input_ch)
   ```
 
   **C implementation:** [toupper.c:5 (toupper)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Ftoupper.c&lang=en#line-5)
@@ -2359,7 +2359,7 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\lwc_string_caseless_hash_value`](../../docs/core_catalog/bindings/text.lm2#L3743)
+- [`text.lwc_string_caseless_hash_value`](../../docs/core_catalog/bindings/text.lm2#L3743)
 
   Retrieve a hash value for the caseless content of the string.
 
@@ -2369,7 +2369,7 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
   **Call shape [`lwc_string_caseless_hash_value`](../../docs/core_catalog/bindings/text.lm2#L3743):**
 
   ```lm2
-  text\libwapcaplet\lwc_string_caseless_hash_value(input_str input_hash)
+  text.libwapcaplet\lwc_string_caseless_hash_value(input_str input_hash)
   ```
 
   **Implementation in header:** [libwapcaplet.h:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=en#line-308) · [LMX adapter: text.lm2:3734](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3734)
@@ -2382,7 +2382,7 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\lwc_string_tolower`](../../docs/core_catalog/bindings/text.lm2#L3772)
+- [`text.lwc_string_tolower`](../../docs/core_catalog/bindings/text.lm2#L3772)
 
   Optain a lowercased lwc_string from given lwc_string.
 
@@ -2392,7 +2392,7 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
   **Call shape [`lwc_string_tolower`](../../docs/core_catalog/bindings/text.lm2#L3772):**
 
   ```lm2
-  text\libwapcaplet\lwc_string_tolower(input_str input_ret)
+  text.libwapcaplet\lwc_string_tolower(input_str input_ret)
   ```
 
   **C implementation:** [libwapcaplet.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Fsrc%2Flibwapcaplet.c&lang=en#line-168)
@@ -2416,7 +2416,7 @@ Comparison determines string order; search locates a character or substring. Len
 | `n`, `maxlen`, `len` | Data length or destination capacity. Byte-string units are bytes; bounded methods stay within the specified limit. |
 | `str1`, `str2`, `c`, `a`, `b`, `s1`, `s2`, `matchlength` | Strings to compare, a searched character or an accepted/rejected character set. Flags selects matching mode; matchlength receives the matched range length. |
 
-- [`text\strcasecmp`](../../docs/core_catalog/bindings/text.lm2#L8168)
+- [`text.strcasecmp`](../../docs/core_catalog/bindings/text.lm2#L8168)
 
   Compare two null-terminated UTF-8 strings, case-insensitively.
 
@@ -2427,7 +2427,7 @@ Comparison determines string order; search locates a character or substring. Len
   **Call shape [`SDL_strcasecmp`](../../docs/core_catalog/bindings/text.lm2#L8168):**
 
   ```lm2
-  text\sdl\strcasecmp(input_str1 input_str2)
+  text.sdl\strcasecmp(input_str1 input_str2)
   ```
 
   <details>
@@ -2462,7 +2462,7 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\strchr`](../../docs/core_catalog/bindings/text.lm2#L8408)
+- [`text.strchr`](../../docs/core_catalog/bindings/text.lm2#L8408)
 
   Search a string for the first instance of a specific byte.
 
@@ -2472,7 +2472,7 @@ Comparison determines string order; search locates a character or substring. Len
   **Call shape [`SDL_strchr`](../../docs/core_catalog/bindings/text.lm2#L8408):**
 
   ```lm2
-  text\sdl\strchr(input_str input_c)
+  text.sdl\strchr(input_str input_c)
   ```
 
   <details>
@@ -2500,7 +2500,7 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\sdl\strcmp`](../../docs/core_catalog/bindings/text.lm2#L8177)
+- [`text.sdl\strcmp`](../../docs/core_catalog/bindings/text.lm2#L8177)
 
   Compare two null-terminated UTF-8 strings.
 
@@ -2511,7 +2511,7 @@ Comparison determines string order; search locates a character or substring. Len
   **Call shape [`SDL_strcmp`](../../docs/core_catalog/bindings/text.lm2#L8177):**
 
   ```lm2
-  text\sdl\strcmp(input_str1 input_str2)
+  text.sdl\strcmp(input_str1 input_str2)
   ```
 
   <details>
@@ -2538,7 +2538,7 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\strncasecmp`](../../docs/core_catalog/bindings/text.lm2#L8384)
+- [`text.strncasecmp`](../../docs/core_catalog/bindings/text.lm2#L8384)
 
   Compare two UTF-8 strings, case-insensitively, up to a number of bytes.
 
@@ -2549,7 +2549,7 @@ Comparison determines string order; search locates a character or substring. Len
   **Call shape [`SDL_strncasecmp`](../../docs/core_catalog/bindings/text.lm2#L8384):**
 
   ```lm2
-  text\sdl\strncasecmp(input_str1 input_str2 input_maxlen)
+  text.sdl\strncasecmp(input_str1 input_str2 input_maxlen)
   ```
 
   <details>
@@ -2594,7 +2594,7 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\sdl\strncmp`](../../docs/core_catalog/bindings/text.lm2#L8394)
+- [`text.sdl\strncmp`](../../docs/core_catalog/bindings/text.lm2#L8394)
 
   Compare two UTF-8 strings up to a number of bytes.
 
@@ -2605,7 +2605,7 @@ Comparison determines string order; search locates a character or substring. Len
   **Call shape [`SDL_strncmp`](../../docs/core_catalog/bindings/text.lm2#L8394):**
 
   ```lm2
-  text\sdl\strncmp(input_str1 input_str2 input_maxlen)
+  text.sdl\strncmp(input_str1 input_str2 input_maxlen)
   ```
 
   <details>
@@ -2641,7 +2641,7 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\strrchr`](../../docs/core_catalog/bindings/text.lm2#L8416)
+- [`text.strrchr`](../../docs/core_catalog/bindings/text.lm2#L8416)
 
   Search a string for the last instance of a specific byte.
 
@@ -2651,7 +2651,7 @@ Comparison determines string order; search locates a character or substring. Len
   **Call shape [`SDL_strrchr`](../../docs/core_catalog/bindings/text.lm2#L8416):**
 
   ```lm2
-  text\sdl\strrchr(input_str input_c)
+  text.sdl\strrchr(input_str input_c)
   ```
 
   <details>
@@ -2678,7 +2678,7 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\strstr`](../../docs/core_catalog/bindings/text.lm2#L8144)
+- [`text.strstr`](../../docs/core_catalog/bindings/text.lm2#L8144)
 
   Search a string for the first instance of a specific substring.
 
@@ -2688,7 +2688,7 @@ Comparison determines string order; search locates a character or substring. Len
   **Call shape [`SDL_strstr`](../../docs/core_catalog/bindings/text.lm2#L8144):**
 
   ```lm2
-  text\sdl\strstr(input_haystack input_needle)
+  text.sdl\strstr(input_haystack input_needle)
   ```
 
   <details>
@@ -2716,14 +2716,14 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\cstr_casecmp`](../../docs/core_catalog/bindings/text.lm2#L216)
+- [`text.cstr_casecmp`](../../docs/core_catalog/bindings/text.lm2#L216)
 
   Perform a case-insensitive comparison of two strings `atr1` and `atr2`, treating upper and lower case values of the 26 standard C/POSIX alphabetic characters as equivalent. Extended latin characters outside of this set are treated as unique octets, irrespective of the current locale.
 
   **Call shape [`apr_cstr_casecmp`](../../docs/core_catalog/bindings/text.lm2#L216):**
 
   ```lm2
-  text\apr\cstr_casecmp(input_str1 input_str2)
+  text.apr\cstr_casecmp(input_str1 input_str2)
   ```
 
   <details>
@@ -2747,14 +2747,14 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\cstr_casecmpn`](../../docs/core_catalog/bindings/text.lm2#L277)
+- [`text.cstr_casecmpn`](../../docs/core_catalog/bindings/text.lm2#L277)
 
   Perform a case-insensitive comparison of two strings `atr1` and `atr2`, treating upper and lower case values of the 26 standard C/POSIX alphabetic characters as equivalent. Extended latin characters outside of this set are treated as unique octets, irrespective of the current locale.
 
   **Call shape [`apr_cstr_casecmpn`](../../docs/core_catalog/bindings/text.lm2#L277):**
 
   ```lm2
-  text\apr\cstr_casecmpn(input_str1 input_str2 input_n)
+  text.apr\cstr_casecmpn(input_str1 input_str2 input_n)
   ```
 
   <details>
@@ -2778,14 +2778,14 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\cstr_match_glob_list`](../../docs/core_catalog/bindings/text.lm2#L341)
+- [`text.cstr_match_glob_list`](../../docs/core_catalog/bindings/text.lm2#L341)
 
   Return `TRUE` iff `str` matches any of the elements of `list`, a list of zero or more glob patterns.
 
   **Call shape [`apr_cstr_match_glob_list`](../../docs/core_catalog/bindings/text.lm2#L341):**
 
   ```lm2
-  text\apr\cstr_match_glob_list(input_str input_list)
+  text.apr\cstr_match_glob_list(input_str input_list)
   ```
 
   <details>
@@ -2805,14 +2805,14 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\cstr_match_list`](../../docs/core_catalog/bindings/text.lm2#L349)
+- [`text.cstr_match_list`](../../docs/core_catalog/bindings/text.lm2#L349)
 
   Return `TRUE` iff `str` exactly matches any of the elements of `list.`
 
   **Call shape [`apr_cstr_match_list`](../../docs/core_catalog/bindings/text.lm2#L349):**
 
   ```lm2
-  text\apr\cstr_match_list(input_str input_list)
+  text.apr\cstr_match_list(input_str input_list)
   ```
 
   <details>
@@ -2832,14 +2832,14 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\fnmatch`](../../docs/core_catalog/bindings/text.lm2#L294)
+- [`text.fnmatch`](../../docs/core_catalog/bindings/text.lm2#L294)
 
   Try to match the string to the given pattern, return APR_SUCCESS if match, else return APR_FNM_NOMATCH. Note that there is no such thing as an illegal pattern.
 
   **Call shape [`apr_fnmatch`](../../docs/core_catalog/bindings/text.lm2#L294):**
 
   ```lm2
-  text\apr\fnmatch(input_pattern input_strings input_flags)
+  text.apr\fnmatch(input_pattern input_strings input_flags)
   ```
 
   <details>
@@ -2895,7 +2895,7 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\fnmatch_test`](../../docs/core_catalog/bindings/text.lm2#L203)
+- [`text.fnmatch_test`](../../docs/core_catalog/bindings/text.lm2#L203)
 
   Determine if the given pattern is a regular expression.
 
@@ -2904,7 +2904,7 @@ Comparison determines string order; search locates a character or substring. Len
   **Call shape [`apr_fnmatch_test`](../../docs/core_catalog/bindings/text.lm2#L203):**
 
   ```lm2
-  text\apr\fnmatch_test(input_pattern)
+  text.apr\fnmatch_test(input_pattern)
   ```
 
   <a id="worked-capi_02268407ea42fabc"></a>
@@ -2913,7 +2913,7 @@ Comparison determines string order; search locates a character or substring. Len
   Compare the result of `fnmatch_test` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := text\apr\fnmatch_test(pattern), matches := observed = expected
+  int: observed := text.apr\fnmatch_test(pattern), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2928,7 +2928,7 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\match_glob`](../../docs/core_catalog/bindings/text.lm2#L368)
+- [`text.match_glob`](../../docs/core_catalog/bindings/text.lm2#L368)
 
   Find all files that match a specified pattern in a directory. The returned array may be empty even if APR_SUCCESS was returned.
 
@@ -2938,7 +2938,7 @@ Comparison determines string order; search locates a character or substring. Len
   **Call shape [`apr_match_glob`](../../docs/core_catalog/bindings/text.lm2#L368):**
 
   ```lm2
-  text\apr\match_glob(input_dir_pattern input_result input_p)
+  text.apr\match_glob(input_dir_pattern input_result input_p)
   ```
 
   **C implementation:** [apr_fnmatch.c:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_fnmatch.c&lang=en#line-438)
@@ -2951,7 +2951,7 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\strnatcasecmp`](../../docs/core_catalog/bindings/text.lm2#L150)
+- [`text.strnatcasecmp`](../../docs/core_catalog/bindings/text.lm2#L150)
 
   Do a natural order comparison of two strings ignoring the case of the strings.
 
@@ -2962,7 +2962,7 @@ Comparison determines string order; search locates a character or substring. Len
   **Call shape [`apr_strnatcasecmp`](../../docs/core_catalog/bindings/text.lm2#L150):**
 
   ```lm2
-  text\apr\strnatcasecmp(input_a input_b)
+  text.apr\strnatcasecmp(input_a input_b)
   ```
 
   **C implementation:** [apr_strnatcmp.c:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_strnatcmp.c&lang=en#line-146)
@@ -2975,7 +2975,7 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\strnatcmp`](../../docs/core_catalog/bindings/text.lm2#L159)
+- [`text.strnatcmp`](../../docs/core_catalog/bindings/text.lm2#L159)
 
   Do a natural order comparison of two strings.
 
@@ -2986,7 +2986,7 @@ Comparison determines string order; search locates a character or substring. Len
   **Call shape [`apr_strnatcmp`](../../docs/core_catalog/bindings/text.lm2#L159):**
 
   ```lm2
-  text\apr\strnatcmp(input_a input_b)
+  text.apr\strnatcmp(input_a input_b)
   ```
 
   **C implementation:** [apr_strnatcmp.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_strnatcmp.c&lang=en#line-139)
@@ -2999,12 +2999,12 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\strcmp`](../../docs/core_catalog/bindings/text.lm2#L3080)
+- [`text.strcmp`](../../docs/core_catalog/bindings/text.lm2#L3080)
 
   **Call shape [`gb_strcmp`](../../docs/core_catalog/bindings/text.lm2#L3080):**
 
   ```lm2
-  text\gb\strcmp(input_s1 input_s2)
+  text.gb\strcmp(input_s1 input_s2)
   ```
 
   **Implementation in header:** [gb.h:6149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6149) · [LMX adapter: text.lm2:3074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3074)
@@ -3017,12 +3017,12 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\string_are_equal`](../../docs/core_catalog/bindings/text.lm2#L3143)
+- [`text.string_are_equal`](../../docs/core_catalog/bindings/text.lm2#L3143)
 
   **Call shape [`gb_string_are_equal`](../../docs/core_catalog/bindings/text.lm2#L3143):**
 
   ```lm2
-  text\gb\string_are_equal(input_lhs input_rhs)
+  text.gb\string_are_equal(input_lhs input_rhs)
   ```
 
   **Implementation in header:** [gb.h:6691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6691) · [LMX adapter: text.lm2:3137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3137)
@@ -3035,12 +3035,12 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\strncmp`](../../docs/core_catalog/bindings/text.lm2#L3180)
+- [`text.strncmp`](../../docs/core_catalog/bindings/text.lm2#L3180)
 
   **Call shape [`gb_strncmp`](../../docs/core_catalog/bindings/text.lm2#L3180):**
 
   ```lm2
-  text\gb\strncmp(input_s1 input_s2 input_len)
+  text.gb\strncmp(input_s1 input_s2 input_len)
   ```
 
   **Implementation in header:** [gb.h:6217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6217) · [LMX adapter: text.lm2:3172](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3172)
@@ -3053,12 +3053,12 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\lmx_ea_strchr`](../../docs/core_catalog/bindings/text.lm2#L1535)
+- [`text.lmx_ea_strchr`](../../docs/core_catalog/bindings/text.lm2#L1535)
 
   **Call shape [`lmx_ea_strchr`](../../docs/core_catalog/bindings/text.lm2#L1535):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strchr(input_s input_c)
+  text.ea_libc\lmx_ea_strchr(input_s input_c)
   ```
 
   **C implementation:** [strchr.c:7 (strchr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrchr.c&lang=en#line-7)
@@ -3071,12 +3071,12 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\lmx_ea_strchrnul`](../../docs/core_catalog/bindings/text.lm2#L1541)
+- [`text.lmx_ea_strchrnul`](../../docs/core_catalog/bindings/text.lm2#L1541)
 
   **Call shape [`lmx_ea_strchrnul`](../../docs/core_catalog/bindings/text.lm2#L1541):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strchrnul(input_s input_c)
+  text.ea_libc\lmx_ea_strchrnul(input_s input_c)
   ```
 
   **C implementation:** [strchrnul.c:13 (__strchrnul)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrchrnul.c&lang=en#line-13)
@@ -3089,12 +3089,12 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\lmx_ea_strcmp`](../../docs/core_catalog/bindings/text.lm2#L1349)
+- [`text.lmx_ea_strcmp`](../../docs/core_catalog/bindings/text.lm2#L1349)
 
   **Call shape [`lmx_ea_strcmp`](../../docs/core_catalog/bindings/text.lm2#L1349):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strcmp(input_a input_b)
+  text.ea_libc\lmx_ea_strcmp(input_a input_b)
   ```
 
   **C implementation:** [strcmp.c:12 (strcmp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrcmp.c&lang=en#line-12)
@@ -3107,12 +3107,12 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\lmx_ea_strcspn`](../../docs/core_catalog/bindings/text.lm2#L1395)
+- [`text.lmx_ea_strcspn`](../../docs/core_catalog/bindings/text.lm2#L1395)
 
   **Call shape [`lmx_ea_strcspn`](../../docs/core_catalog/bindings/text.lm2#L1395):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strcspn(input_s input_reject)
+  text.ea_libc\lmx_ea_strcspn(input_s input_reject)
   ```
 
   **C implementation:** [strcspn.c:8 (strcspn)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrcspn.c&lang=en#line-8)
@@ -3139,11 +3139,11 @@ Comparison determines string order; search locates a character or substring. Len
       return: int
       run:
           buffer :[]char "prefix:value"
-          prefix :size_t text\ea_libc\lmx_ea_strcspn(@buffer[0] ":")
+          prefix :size_t text.ea_libc\lmx_ea_strcspn(@buffer[0] ":")
           Standard\assert(prefix = 6)
-          remaining :size_t (text\ea_libc\lmx_ea_strlen(@buffer[0]) - prefix)
-          Standard\assert(os\memory\ea_libc\lmx_ea_memmove(@buffer[0] @buffer[prefix + 1] remaining) = @buffer[0])
-          Standard\assert(text\ea_libc\lmx_ea_strlen(@buffer[0]) = 5 && Standard\strcmp(@buffer[0] "value") = 0)
+          remaining :size_t (text.ea_libc\lmx_ea_strlen(@buffer[0]) - prefix)
+          Standard\assert(os.memory\ea_libc\lmx_ea_memmove(@buffer[0] @buffer[prefix + 1] remaining) = @buffer[0])
+          Standard\assert(text.ea_libc\lmx_ea_strlen(@buffer[0]) = 5 && Standard\strcmp(@buffer[0] "value") = 0)
           Standard\puts("overlapping move: prefix:value -> value")
           return: 0
   ```
@@ -3152,12 +3152,12 @@ Comparison determines string order; search locates a character or substring. Len
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_ea_overlap_move.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_ea_overlap_move.lm3&lang=en&ref=main#line-1)
 
-- [`text\lmx_ea_strncmp`](../../docs/core_catalog/bindings/text.lm2#L1511)
+- [`text.lmx_ea_strncmp`](../../docs/core_catalog/bindings/text.lm2#L1511)
 
   **Call shape [`lmx_ea_strncmp`](../../docs/core_catalog/bindings/text.lm2#L1511):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strncmp(input_a input_b input_n)
+  text.ea_libc\lmx_ea_strncmp(input_a input_b input_n)
   ```
 
   **C implementation:** [strncmp.c:12 (strncmp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrncmp.c&lang=en#line-12)
@@ -3170,12 +3170,12 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\lmx_ea_strrchr`](../../docs/core_catalog/bindings/text.lm2#L1547)
+- [`text.lmx_ea_strrchr`](../../docs/core_catalog/bindings/text.lm2#L1547)
 
   **Call shape [`lmx_ea_strrchr`](../../docs/core_catalog/bindings/text.lm2#L1547):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strrchr(input_s input_c)
+  text.ea_libc\lmx_ea_strrchr(input_s input_c)
   ```
 
   **C implementation:** [strrchr.c:7 (strrchr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrrchr.c&lang=en#line-7)
@@ -3188,12 +3188,12 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\lmx_ea_strspn`](../../docs/core_catalog/bindings/text.lm2#L1375)
+- [`text.lmx_ea_strspn`](../../docs/core_catalog/bindings/text.lm2#L1375)
 
   **Call shape [`lmx_ea_strspn`](../../docs/core_catalog/bindings/text.lm2#L1375):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strspn(input_s input_accept)
+  text.ea_libc\lmx_ea_strspn(input_s input_accept)
   ```
 
   **C implementation:** [strspn.c:7 (strspn)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrspn.c&lang=en#line-7)
@@ -3206,12 +3206,12 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\lmx_ea_strstr`](../../docs/core_catalog/bindings/text.lm2#L1385)
+- [`text.lmx_ea_strstr`](../../docs/core_catalog/bindings/text.lm2#L1385)
 
   **Call shape [`lmx_ea_strstr`](../../docs/core_catalog/bindings/text.lm2#L1385):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strstr(input_s input_needle)
+  text.ea_libc\lmx_ea_strstr(input_s input_needle)
   ```
 
   **C implementation:** [strstr.c:38 (strstr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrstr.c&lang=en#line-38)
@@ -3224,7 +3224,7 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\lwc_string_caseless_isequal`](../../docs/core_catalog/bindings/text.lm2#L3758)
+- [`text.lwc_string_caseless_isequal`](../../docs/core_catalog/bindings/text.lm2#L3758)
 
   Check if two interned strings are case-insensitively equal.
 
@@ -3234,7 +3234,7 @@ Comparison determines string order; search locates a character or substring. Len
   **Call shape [`lwc_string_caseless_isequal`](../../docs/core_catalog/bindings/text.lm2#L3758):**
 
   ```lm2
-  text\libwapcaplet\lwc_string_caseless_isequal(input_str1 input_str2 input_ret)
+  text.libwapcaplet\lwc_string_caseless_isequal(input_str1 input_str2 input_ret)
   ```
 
   **Implementation in header:** [libwapcaplet.h:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=en#line-243) · [LMX adapter: text.lm2:3748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3748)
@@ -3247,14 +3247,14 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\re_compile`](../../docs/core_catalog/bindings/text.lm2#L9339)
+- [`text.re_compile`](../../docs/core_catalog/bindings/text.lm2#L9339)
 
   Compile regex string pattern to a regex_t-array.
 
   **Call shape [`re_compile`](../../docs/core_catalog/bindings/text.lm2#L9339):**
 
   ```lm2
-  text\tiny_regex_c\re_compile(input_pattern)
+  text.tiny_regex_c\re_compile(input_pattern)
   ```
 
   **C implementation:** [re.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.c&lang=en#line-109)
@@ -3267,14 +3267,14 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\re_match`](../../docs/core_catalog/bindings/text.lm2#L9353)
+- [`text.re_match`](../../docs/core_catalog/bindings/text.lm2#L9353)
 
   Find matches of the txt pattern inside text (will compile automatically first).
 
   **Call shape [`re_match`](../../docs/core_catalog/bindings/text.lm2#L9353):**
 
   ```lm2
-  text\tiny_regex_c\re_match(input_pattern input_text input_matchlength)
+  text.tiny_regex_c\re_match(input_pattern input_text input_matchlength)
   ```
 
   <details>
@@ -3312,7 +3312,7 @@ Comparison determines string order; search locates a character or substring. Len
           const: input :@char @inputBytes[0]
           int:
               length := 0
-              offset := text\re_match(@pricePattern[0], input, @length)
+              offset := text.re_match(@pricePattern[0], input, @length)
           Standard\assert(offset = 7 && length = 5)
           Standard\assert(Standard\memcmp(@inputBytes[offset], "12.50", length) = 0)
           Standard\assert(Standard\memcmp(@inputBytes[offset] "12.50" length) = 0)
@@ -3324,14 +3324,14 @@ Comparison determines string order; search locates a character or substring. Len
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_regex_extract_price.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_regex_extract_price.lm3&lang=en&ref=main#line-1)
 
-- [`text\re_matchp`](../../docs/core_catalog/bindings/text.lm2#L9368)
+- [`text.re_matchp`](../../docs/core_catalog/bindings/text.lm2#L9368)
 
   Find matches of the compiled pattern inside text.
 
   **Call shape [`re_matchp`](../../docs/core_catalog/bindings/text.lm2#L9368):**
 
   ```lm2
-  text\tiny_regex_c\re_matchp(input_pattern input_text input_matchlength)
+  text.tiny_regex_c\re_matchp(input_pattern input_text input_matchlength)
   ```
 
   **C implementation:** [re.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.c&lang=en#line-78)
@@ -3362,13 +3362,13 @@ Comparison determines string order; search locates a character or substring. Len
               secondCode := "ZX-009\0"
               lowercaseCode := "ab-123\0"
               extendedCode := "AB-123x\0"
-          pattern :text\tiny_regex_c\re_t text\re_compile(@codePattern[0])
+          pattern :text.tiny_regex_c\re_t text.re_compile(@codePattern[0])
           length :int 0
           Standard\assert(pattern != 0)
-          Standard\assert(text\re_matchp(pattern, @firstCode[0], @length) = 0 && length = 6)
-          Standard\assert(text\re_matchp(pattern, @secondCode[0], @length) = 0 && length = 6)
-          Standard\assert(text\re_matchp(pattern, @lowercaseCode[0], @length) = -1)
-          Standard\assert(text\re_matchp(pattern, @extendedCode[0], @length) = -1)
+          Standard\assert(text.re_matchp(pattern, @firstCode[0], @length) = 0 && length = 6)
+          Standard\assert(text.re_matchp(pattern, @secondCode[0], @length) = 0 && length = 6)
+          Standard\assert(text.re_matchp(pattern, @lowercaseCode[0], @length) = -1)
+          Standard\assert(text.re_matchp(pattern, @extendedCode[0], @length) = -1)
           Standard\puts("codes: 2 accepted, 2 rejected")
           return: 0
   ```
@@ -3389,7 +3389,7 @@ FindRun:
     matchLength :@int
     return: int
     run:
-        return: text\tiny_regex_c\re_match(pattern subject matchLength)
+        return: text.tiny_regex_c\re_match(pattern subject matchLength)
 ```
 
 The function returns offset 1 and stores length 3 in `matchLength`. The matched text is `aaa`.
@@ -3412,7 +3412,7 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 | `n`, `maxlen`, `len`, `num_bytes`, `dst_size`, `dest_len` | Data length or destination capacity. Byte-string units are bytes; bounded methods stay within the specified limit. |
 | `dest`, `dst`, `src`, `other`, `src_a`, `src_a_len`, `src_b`, `src_b_len` | Destination and copy/join sources with their lengths. Vec/nvec supplies parts; sep_chars and chop_whitespace controls splitting and trimming. |
 
-- [`text\strdup`](../../docs/core_catalog/bindings/text.lm2#L8226)
+- [`text.strdup`](../../docs/core_catalog/bindings/text.lm2#L8226)
 
   Allocate a copy of a string.
 
@@ -3421,7 +3421,7 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
   **Call shape [`SDL_strdup`](../../docs/core_catalog/bindings/text.lm2#L8226):**
 
   ```lm2
-  text\sdl\strdup(input_str)
+  text.sdl\strdup(input_str)
   ```
 
   <details>
@@ -3449,7 +3449,7 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\strlcat`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1d8465f49144ab5e)
+- [`text.strlcat`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1d8465f49144ab5e)
 
   Concatenate strings.
 
@@ -3487,7 +3487,7 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\sdl\strlcpy`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6bfecf8331e20cb2)
+- [`text.sdl\strlcpy`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6bfecf8331e20cb2)
 
   Copy a string.
 
@@ -3527,7 +3527,7 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\strndup`](../../docs/core_catalog/bindings/text.lm2#L8530)
+- [`text.strndup`](../../docs/core_catalog/bindings/text.lm2#L8530)
 
   Allocate a copy of a string, up to n characters.
 
@@ -3536,7 +3536,7 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
   **Call shape [`SDL_strndup`](../../docs/core_catalog/bindings/text.lm2#L8530):**
 
   ```lm2
-  text\sdl\strndup(input_str input_maxlen)
+  text.sdl\strndup(input_str input_maxlen)
   ```
 
   <details>
@@ -3569,7 +3569,7 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\cpystrn`](../../docs/core_catalog/bindings/text.lm2#L952)
+- [`text.cpystrn`](../../docs/core_catalog/bindings/text.lm2#L952)
 
   Copy up to dst_size characters from src to dst; does not copy past a NUL terminator in src, but always terminates dst with a NUL regardless.
 
@@ -3578,7 +3578,7 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
   **Call shape [`apr_cpystrn`](../../docs/core_catalog/bindings/text.lm2#L952):**
 
   ```lm2
-  text\apr\cpystrn(input_dst input_src input_dst_size)
+  text.apr\cpystrn(input_dst input_src input_dst_size)
   ```
 
   <details>
@@ -3604,14 +3604,14 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\cstr_split_append`](../../docs/core_catalog/bindings/text.lm2#L456)
+- [`text.cstr_split_append`](../../docs/core_catalog/bindings/text.lm2#L456)
 
   Like apr_cstr_split(), but append to existing `array` instead of creating a new one. Allocate the copied substrings in `pool` (i.e., caller decides whether or not to pass `array`->pool as `pool`).
 
   **Call shape [`apr_cstr_split_append`](../../docs/core_catalog/bindings/text.lm2#L456):**
 
   ```lm2
-  text\apr\cstr_split_append(input_array input_input input_sep_chars input_chop_whitespace input_pool)
+  text.apr\cstr_split_append(input_array input_input input_sep_chars input_chop_whitespace input_pool)
   ```
 
   <details>
@@ -3631,7 +3631,7 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\pmemdup`](../../docs/core_catalog/bindings/text.lm2#L786)
+- [`text.pmemdup`](../../docs/core_catalog/bindings/text.lm2#L786)
 
   Duplicate a block of memory.
 
@@ -3640,7 +3640,7 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
   **Call shape [`apr_pmemdup`](../../docs/core_catalog/bindings/text.lm2#L786):**
 
   ```lm2
-  text\apr\pmemdup(input_p input_m input_n)
+  text.apr\pmemdup(input_p input_m input_n)
   ```
 
   **C implementation:** [apr_strings.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_strings.c&lang=en#line-112)
@@ -3653,7 +3653,7 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Explore: How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en)
 
-- [`text\pstrcat`](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_57214cabfddf0ade)
+- [`text.pstrcat`](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_57214cabfddf0ade)
 
   Concatenate multiple strings, allocating memory out a pool ... The strings to concatenate. The final string must be NULL
 
@@ -3671,7 +3671,7 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\pstrcatv`](../../docs/core_catalog/bindings/text.lm2#L869)
+- [`text.pstrcatv`](../../docs/core_catalog/bindings/text.lm2#L869)
 
   Concatenate multiple strings specified in a writev-style vector
 
@@ -3680,7 +3680,7 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
   **Call shape [`apr_pstrcatv`](../../docs/core_catalog/bindings/text.lm2#L869):**
 
   ```lm2
-  text\apr\pstrcatv(input_p input_vec input_nvec input_nbytes)
+  text.apr\pstrcatv(input_p input_vec input_nvec input_nbytes)
   ```
 
   **C implementation:** [apr_strings.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_strings.c&lang=en#line-177)
@@ -3693,7 +3693,7 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\pstrdup`](../../docs/core_catalog/bindings/text.lm2#L633)
+- [`text.pstrdup`](../../docs/core_catalog/bindings/text.lm2#L633)
 
   duplicate a string into memory allocated out of a pool
 
@@ -3702,7 +3702,7 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
   **Call shape [`apr_pstrdup`](../../docs/core_catalog/bindings/text.lm2#L633):**
 
   ```lm2
-  text\apr\pstrdup(input_p input_s)
+  text.apr\pstrdup(input_p input_s)
   ```
 
   **C implementation:** [apr_strings.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_strings.c&lang=en#line-69)
@@ -3715,7 +3715,7 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\pstrmemdup`](../../docs/core_catalog/bindings/text.lm2#L651)
+- [`text.pstrmemdup`](../../docs/core_catalog/bindings/text.lm2#L651)
 
   Create a null-terminated string by making a copy of a sequence of characters and appending a null byte This is a faster alternative to apr_pstrndup(), for use when you know that the string being duplicated really has 'n' or more characters. If the string might contain fewer characters, use apr_pstrndup().
 
@@ -3724,7 +3724,7 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
   **Call shape [`apr_pstrmemdup`](../../docs/core_catalog/bindings/text.lm2#L651):**
 
   ```lm2
-  text\apr\pstrmemdup(input_p input_s input_n)
+  text.apr\pstrmemdup(input_p input_s input_n)
   ```
 
   **C implementation:** [apr_strings.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_strings.c&lang=en#line-99)
@@ -3737,7 +3737,7 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Explore: How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en)
 
-- [`text\pstrndup`](../../docs/core_catalog/bindings/text.lm2#L662)
+- [`text.pstrndup`](../../docs/core_catalog/bindings/text.lm2#L662)
 
   Duplicate at most n characters of a string into memory allocated out of a pool; the new string will be NUL-terminated The amount of memory allocated from the pool is the length of the returned string including the NUL terminator
 
@@ -3746,7 +3746,7 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
   **Call shape [`apr_pstrndup`](../../docs/core_catalog/bindings/text.lm2#L662):**
 
   ```lm2
-  text\apr\pstrndup(input_p input_s input_n)
+  text.apr\pstrndup(input_p input_s input_n)
   ```
 
   **C implementation:** [apr_strings.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_strings.c&lang=en#line-82)
@@ -3759,12 +3759,12 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\str_concat`](../../docs/core_catalog/bindings/text.lm2#L3477)
+- [`text.str_concat`](../../docs/core_catalog/bindings/text.lm2#L3477)
 
   **Call shape [`gb_str_concat`](../../docs/core_catalog/bindings/text.lm2#L3477):**
 
   ```lm2
-  text\gb\str_concat(input_dest input_dest_len input_src_a input_src_a_len input_src_b input_src_b_len)
+  text.gb\str_concat(input_dest input_dest_len input_src_a input_src_a_len input_src_b input_src_b_len)
   ```
 
   **Implementation in header:** [gb.h:6284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6284) · [LMX adapter: text.lm2:3463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3463)
@@ -3777,12 +3777,12 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\strcpy`](../../docs/core_catalog/bindings/text.lm2#L3418)
+- [`text.strcpy`](../../docs/core_catalog/bindings/text.lm2#L3418)
 
   **Call shape [`gb_strcpy`](../../docs/core_catalog/bindings/text.lm2#L3418):**
 
   ```lm2
-  text\gb\strcpy(input_dest input_source)
+  text.gb\strcpy(input_dest input_source)
   ```
 
   **Implementation in header:** [gb.h:6156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6156) · [LMX adapter: text.lm2:3411](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3411)
@@ -3795,12 +3795,12 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\string_allocation_size`](../../docs/core_catalog/bindings/text.lm2#L3152)
+- [`text.string_allocation_size`](../../docs/core_catalog/bindings/text.lm2#L3152)
 
   **Call shape [`gb_string_allocation_size`](../../docs/core_catalog/bindings/text.lm2#L3152):**
 
   ```lm2
-  text\gb\string_allocation_size(input_str)
+  text.gb\string_allocation_size(input_str)
   ```
 
   <a id="worked-capi_7ee94d32bf1689aa"></a>
@@ -3810,10 +3810,10 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   ```lm2
   ReadStringAllocationSize:
-      const: str :text\gb\gbString
-      return: text\gb\isize
+      const: str :text.gb\gbString
+      return: text.gb\isize
       run:
-          return: text\gb\string_allocation_size(str)
+          return: text.gb\string_allocation_size(str)
   ```
 
   Calling `run` yields a `isize` value that another method of the same input type can receive.
@@ -3828,12 +3828,12 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Explore: How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en)
 
-- [`text\string_append`](../../docs/core_catalog/bindings/text.lm2#L3394)
+- [`text.string_append`](../../docs/core_catalog/bindings/text.lm2#L3394)
 
   **Call shape [`gb_string_append`](../../docs/core_catalog/bindings/text.lm2#L3394):**
 
   ```lm2
-  text\gb\string_append(input_str input_other)
+  text.gb\string_append(input_str input_other)
   ```
 
   **Implementation in header:** [gb.h:6594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6594) · [LMX adapter: text.lm2:3387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3387)
@@ -3846,7 +3846,7 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\string_append_fmt`](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_65b4a0d41341f720)
+- [`text.string_append_fmt`](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_65b4a0d41341f720)
 
   **Call form `gb_string_append_fmt`:** variadic arguments require a finite typed specialization
 
@@ -3860,12 +3860,12 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\string_append_length`](../../docs/core_catalog/bindings/text.lm2#L3382)
+- [`text.string_append_length`](../../docs/core_catalog/bindings/text.lm2#L3382)
 
   **Call shape [`gb_string_append_length`](../../docs/core_catalog/bindings/text.lm2#L3382):**
 
   ```lm2
-  text\gb\string_append_length(input_str input_other input_num_bytes)
+  text.gb\string_append_length(input_str input_other input_num_bytes)
   ```
 
   **Implementation in header:** [gb.h:6596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6596) · [LMX adapter: text.lm2:3373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3373)
@@ -3878,12 +3878,12 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\string_appendc`](../../docs/core_catalog/bindings/text.lm2#L3368)
+- [`text.string_appendc`](../../docs/core_catalog/bindings/text.lm2#L3368)
 
   **Call shape [`gb_string_appendc`](../../docs/core_catalog/bindings/text.lm2#L3368):**
 
   ```lm2
-  text\gb\string_appendc(input_str input_other)
+  text.gb\string_appendc(input_str input_other)
   ```
 
   **Implementation in header:** [gb.h:6612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6612) · [LMX adapter: text.lm2:3361](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3361)
@@ -3896,12 +3896,12 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\string_duplicate`](../../docs/core_catalog/bindings/text.lm2#L3310)
+- [`text.string_duplicate`](../../docs/core_catalog/bindings/text.lm2#L3310)
 
   **Call shape [`gb_string_duplicate`](../../docs/core_catalog/bindings/text.lm2#L3310):**
 
   ```lm2
-  text\gb\string_duplicate(input_a input_str)
+  text.gb\string_duplicate(input_a input_str)
   ```
 
   **Implementation in header:** [gb.h:6578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6578) · [LMX adapter: text.lm2:3303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3303)
@@ -3914,12 +3914,12 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\string_trim`](../../docs/core_catalog/bindings/text.lm2#L3357)
+- [`text.string_trim`](../../docs/core_catalog/bindings/text.lm2#L3357)
 
   **Call shape [`gb_string_trim`](../../docs/core_catalog/bindings/text.lm2#L3357):**
 
   ```lm2
-  text\gb\string_trim(input_str input_cut_set)
+  text.gb\string_trim(input_str input_cut_set)
   ```
 
   **Implementation in header:** [gb.h:6709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6709) · [LMX adapter: text.lm2:3350](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3350)
@@ -3932,12 +3932,12 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\string_trim_space`](../../docs/core_catalog/bindings/text.lm2#L3119)
+- [`text.string_trim_space`](../../docs/core_catalog/bindings/text.lm2#L3119)
 
   **Call shape [`gb_string_trim_space`](../../docs/core_catalog/bindings/text.lm2#L3119):**
 
   ```lm2
-  text\gb\string_trim_space(input_str)
+  text.gb\string_trim_space(input_str)
   ```
 
   **Implementation in header:** [gb.h:6734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6734) · [LMX adapter: text.lm2:3114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3114)
@@ -3950,12 +3950,12 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\strlcpy`](../../docs/core_catalog/bindings/text.lm2#L3458)
+- [`text.strlcpy`](../../docs/core_catalog/bindings/text.lm2#L3458)
 
   **Call shape [`gb_strlcpy`](../../docs/core_catalog/bindings/text.lm2#L3458):**
 
   ```lm2
-  text\gb\strlcpy(input_dest input_source input_len)
+  text.gb\strlcpy(input_dest input_source input_len)
   ```
 
   **Implementation in header:** [gb.h:6182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6182) · [LMX adapter: text.lm2:3449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3449)
@@ -3968,12 +3968,12 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\strncpy`](../../docs/core_catalog/bindings/text.lm2#L3445)
+- [`text.strncpy`](../../docs/core_catalog/bindings/text.lm2#L3445)
 
   **Call shape [`gb_strncpy`](../../docs/core_catalog/bindings/text.lm2#L3445):**
 
   ```lm2
-  text\gb\strncpy(input_dest input_source input_len)
+  text.gb\strncpy(input_dest input_source input_len)
   ```
 
   **Implementation in header:** [gb.h:6166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6166) · [LMX adapter: text.lm2:3436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3436)
@@ -3986,12 +3986,12 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\lmx_ea_strdup`](../../docs/core_catalog/bindings/text.lm2#L1404)
+- [`text.lmx_ea_strdup`](../../docs/core_catalog/bindings/text.lm2#L1404)
 
   **Call shape [`lmx_ea_strdup`](../../docs/core_catalog/bindings/text.lm2#L1404):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strdup(input_s)
+  text.ea_libc\lmx_ea_strdup(input_s)
   ```
 
   **C implementation:** [strdup.c:42 (strdup)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrdup.c&lang=en#line-42)
@@ -4004,12 +4004,12 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\lmx_ea_strndup`](../../docs/core_catalog/bindings/text.lm2#L1597)
+- [`text.lmx_ea_strndup`](../../docs/core_catalog/bindings/text.lm2#L1597)
 
   **Call shape [`lmx_ea_strndup`](../../docs/core_catalog/bindings/text.lm2#L1597):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strndup(input_s input_n)
+  text.ea_libc\lmx_ea_strndup(input_s input_n)
   ```
 
   **C implementation:** [strndup.c:41 (strndup)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrndup.c&lang=en#line-41)
@@ -4022,7 +4022,7 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\lwc_intern_substring`](../../docs/core_catalog/bindings/text.lm2#L3789)
+- [`text.lwc_intern_substring`](../../docs/core_catalog/bindings/text.lm2#L3789)
 
   Intern a substring.
 
@@ -4032,7 +4032,7 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
   **Call shape [`lwc_intern_substring`](../../docs/core_catalog/bindings/text.lm2#L3789):**
 
   ```lm2
-  text\libwapcaplet\lwc_intern_substring(input_str input_ssoffset input_sslen input_ret)
+  text.libwapcaplet\lwc_intern_substring(input_str input_ssoffset input_sslen input_ret)
   ```
 
   <details>
@@ -4063,14 +4063,14 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 | `len`, `slen`, `srclen`, `bufsize` | Data length or destination capacity. Byte-string units are bytes; bounded methods stay within the specified limit. |
 | `escaped`, `colon`, `dest`, `quote`, `reserved`, `forbid`, `plus`, `partial` | Escaping/parsing output, characters and flags for the selected format. Sep sets the delimiter; token_context/cont retains the position between tokenization calls. |
 
-- [`text\cstr_split`](../../docs/core_catalog/bindings/text.lm2#L310)
+- [`text.cstr_split`](../../docs/core_catalog/bindings/text.lm2#L310)
 
   Divide `input` into substrings, interpreting any char from `sep` as a token separator.
 
   **Call shape [`apr_cstr_split`](../../docs/core_catalog/bindings/text.lm2#L310):**
 
   ```lm2
-  text\apr\cstr_split(input_input input_sep_chars input_chop_whitespace input_pool)
+  text.apr\cstr_split(input_input input_sep_chars input_chop_whitespace input_pool)
   ```
 
   <details>
@@ -4101,14 +4101,14 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\cstr_tokenize`](../../docs/core_catalog/bindings/text.lm2#L383)
+- [`text.cstr_tokenize`](../../docs/core_catalog/bindings/text.lm2#L383)
 
   Get the next token from `*str` interpreting any char from `sep` as a token separator. Separators at the beginning of `str` will be skipped. Returns a pointer to the beginning of the first token in `*str` or NULL if no token is left. Modifies `str` such that the next call will return the next token.
 
   **Call shape [`apr_cstr_tokenize`](../../docs/core_catalog/bindings/text.lm2#L383):**
 
   ```lm2
-  text\apr\cstr_tokenize(input_sep input_str)
+  text.apr\cstr_tokenize(input_sep input_str)
   ```
 
   <details>
@@ -4130,7 +4130,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\escape_echo`](../../docs/core_catalog/bindings/text.lm2#L1020)
+- [`text.escape_echo`](../../docs/core_catalog/bindings/text.lm2#L1020)
 
   Escape control characters in a string, as performed by the shell's 'echo' command. Characters are replaced as follows: \`alert` (bell), \`backspace`, \\f form feed, \\n new line, \\r carriage return, \\t horizontal tab, \\v vertical tab, \\ backslash.
 
@@ -4140,7 +4140,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   **Call shape [`apr_escape_echo`](../../docs/core_catalog/bindings/text.lm2#L1020):**
 
   ```lm2
-  text\apr\escape_echo(input_escaped input_str input_slen input_quote input_len)
+  text.apr\escape_echo(input_escaped input_str input_slen input_quote input_len)
   ```
 
   <details>
@@ -4163,7 +4163,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\escape_entity`](../../docs/core_catalog/bindings/text.lm2#L1040)
+- [`text.escape_entity`](../../docs/core_catalog/bindings/text.lm2#L1040)
 
   Apply entity encoding to a string. Characters are replaced as follows: '<' becomes '\<', '>' becomes '\>', '&' becomes '\&', the double quote becomes '\"" and the single quote becomes '\''.
 
@@ -4173,7 +4173,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   **Call shape [`apr_escape_entity`](../../docs/core_catalog/bindings/text.lm2#L1040):**
 
   ```lm2
-  text\apr\escape_entity(input_escaped input_str input_slen input_toasc input_len)
+  text.apr\escape_entity(input_escaped input_str input_slen input_toasc input_len)
   ```
 
   <details>
@@ -4194,7 +4194,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\escape_hex`](../../docs/core_catalog/bindings/text.lm2#L1136)
+- [`text.escape_hex`](../../docs/core_catalog/bindings/text.lm2#L1136)
 
   Convert binary data to a hex encoding.
 
@@ -4203,7 +4203,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   **Call shape [`apr_escape_hex`](../../docs/core_catalog/bindings/text.lm2#L1136):**
 
   ```lm2
-  text\apr\escape_hex(input_dest input_src input_srclen input_colon input_len)
+  text.apr\escape_hex(input_dest input_src input_srclen input_colon input_len)
   ```
 
   **C implementation:** [apr_escape.c:980](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=en#line-980)
@@ -4216,7 +4216,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\escape_ldap`](../../docs/core_catalog/bindings/text.lm2#L1156)
+- [`text.escape_ldap`](../../docs/core_catalog/bindings/text.lm2#L1156)
 
   Apply LDAP escaping to binary data. Characters from RFC4514 and RFC4515 are escaped with their hex equivalents.
 
@@ -4225,7 +4225,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   **Call shape [`apr_escape_ldap`](../../docs/core_catalog/bindings/text.lm2#L1156):**
 
   ```lm2
-  text\apr\escape_ldap(input_dest input_src input_srclen input_flags input_len)
+  text.apr\escape_ldap(input_dest input_src input_srclen input_flags input_len)
   ```
 
   **C implementation:** [apr_escape.c:1144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=en#line-1144)
@@ -4238,7 +4238,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\escape_path`](../../docs/core_catalog/bindings/text.lm2#L999)
+- [`text.escape_path`](../../docs/core_catalog/bindings/text.lm2#L999)
 
   Converts an OS path to a URL, in an OS dependent way, as defined in RFC1808. In all cases if a ':' occurs before the first '/' in the URL, the URL should be prefixed with "./" (or the ':' escaped). In the case of Unix, this means leaving '/' alone, but otherwise doing what escape_path_segment() does. For efficiency reasons, we don't use escape_path_segment(), which is provided for reference. Again, RFC 1808 is where this stuff is defined.
 
@@ -4248,7 +4248,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   **Call shape [`apr_escape_path`](../../docs/core_catalog/bindings/text.lm2#L999):**
 
   ```lm2
-  text\apr\escape_path(input_escaped input_path input_slen input_partial input_len)
+  text.apr\escape_path(input_escaped input_path input_slen input_partial input_len)
   ```
 
   <details>
@@ -4269,7 +4269,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`text\escape_path_segment`](../../docs/core_catalog/bindings/text.lm2#L1058)
+- [`text.escape_path_segment`](../../docs/core_catalog/bindings/text.lm2#L1058)
 
   Escape a path segment, as defined in RFC1808.
 
@@ -4279,7 +4279,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   **Call shape [`apr_escape_path_segment`](../../docs/core_catalog/bindings/text.lm2#L1058):**
 
   ```lm2
-  text\apr\escape_path_segment(input_escaped input_str input_slen input_len)
+  text.apr\escape_path_segment(input_escaped input_str input_slen input_len)
   ```
 
   **C implementation:** [apr_escape.c:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=en#line-301)
@@ -4292,7 +4292,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`text\escape_shell`](../../docs/core_catalog/bindings/text.lm2#L1068)
+- [`text.escape_shell`](../../docs/core_catalog/bindings/text.lm2#L1068)
 
   Perform shell escaping on the provided string.
 
@@ -4302,7 +4302,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   **Call shape [`apr_escape_shell`](../../docs/core_catalog/bindings/text.lm2#L1068):**
 
   ```lm2
-  text\apr\escape_shell(input_escaped input_str input_slen input_len)
+  text.apr\escape_shell(input_escaped input_str input_slen input_len)
   ```
 
   <details>
@@ -4322,7 +4322,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\escape_urlencoded`](../../docs/core_catalog/bindings/text.lm2#L1078)
+- [`text.escape_urlencoded`](../../docs/core_catalog/bindings/text.lm2#L1078)
 
   Urlencode a string, as defined in http://www.w3.org/TR/html401/interact/forms.html#h-17.13.4.1.
 
@@ -4332,7 +4332,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   **Call shape [`apr_escape_urlencoded`](../../docs/core_catalog/bindings/text.lm2#L1078):**
 
   ```lm2
-  text\apr\escape_urlencoded(input_escaped input_str input_slen input_len)
+  text.apr\escape_urlencoded(input_escaped input_str input_slen input_len)
   ```
 
   **C implementation:** [apr_escape.c:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=en#line-452)
@@ -4345,7 +4345,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\getopt`](../../docs/core_catalog/bindings/text.lm2#L477)
+- [`text.getopt`](../../docs/core_catalog/bindings/text.lm2#L477)
 
   Parse the options initialized by apr_getopt_init().
 
@@ -4359,7 +4359,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   **Call shape [`apr_getopt`](../../docs/core_catalog/bindings/text.lm2#L477):**
 
   ```lm2
-  text\apr\getopt(input_os input_opts input_option_ch input_option_arg)
+  text.apr\getopt(input_os input_opts input_option_ch input_option_arg)
   ```
 
   **C implementation:** [getopt.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fgetopt.c&lang=en#line-71)
@@ -4372,14 +4372,14 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\getopt_init`](../../docs/core_catalog/bindings/text.lm2#L1188)
+- [`text.getopt_init`](../../docs/core_catalog/bindings/text.lm2#L1188)
 
   Initialize the arguments for parsing by apr_getopt(). Arguments 3 and 4 are most commonly argc and argv from main(argc, argv) The (*os)->errfn is initialized to fprintf(stderr... but may be overridden.
 
   **Call shape [`apr_getopt_init`](../../docs/core_catalog/bindings/text.lm2#L1188):**
 
   ```lm2
-  text\apr\getopt_init(input_os input_cont input_argc input_argv)
+  text.apr\getopt_init(input_os input_cont input_argc input_argv)
   ```
 
   **C implementation:** [getopt.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fgetopt.c&lang=en#line-40)
@@ -4392,7 +4392,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\getopt_long`](../../docs/core_catalog/bindings/text.lm2#L504)
+- [`text.getopt_long`](../../docs/core_catalog/bindings/text.lm2#L504)
 
   Parse the options initialized by apr_getopt_init(), accepting long options beginning with "--" in addition to single-character options beginning with "-".
 
@@ -4412,7 +4412,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   **Call shape [`apr_getopt_long`](../../docs/core_catalog/bindings/text.lm2#L504):**
 
   ```lm2
-  text\apr\getopt_long(input_os input_opts input_option_ch input_option_arg)
+  text.apr\getopt_long(input_os input_opts input_option_ch input_option_arg)
   ```
 
   **C implementation:** [getopt.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fgetopt.c&lang=en#line-200)
@@ -4425,14 +4425,14 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\password_get`](../../docs/core_catalog/bindings/text.lm2#L327)
+- [`text.password_get`](../../docs/core_catalog/bindings/text.lm2#L327)
 
   Display a prompt and read in the password from stdin. If the password entered must be truncated to fit in the provided buffer, APR_ENAMETOOLONG will be returned. Note that the bufsize paramater is passed by reference for no reason; its value will never be modified by the apr_password_get() function.
 
   **Call shape [`apr_password_get`](../../docs/core_catalog/bindings/text.lm2#L327):**
 
   ```lm2
-  text\apr\password_get(input_prompt input_pwbuf input_bufsize)
+  text.apr\password_get(input_prompt input_pwbuf input_bufsize)
   ```
 
   **C implementation:** [apr_getpass.c:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpasswd%2Fapr_getpass.c&lang=en#line-232)
@@ -4445,7 +4445,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\pescape_echo`](../../docs/core_catalog/bindings/text.lm2#L717)
+- [`text.pescape_echo`](../../docs/core_catalog/bindings/text.lm2#L717)
 
   Escape control characters in a string, as performed by the shell's 'echo' command, and return the results from a pool. Characters are replaced as follows: \`alert` (bell), \`backspace`, \\f form feed, \\n new line, \\r carriage return, \\t horizontal tab, \\v vertical tab, \\ backslash.
 
@@ -4455,7 +4455,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   **Call shape [`apr_pescape_echo`](../../docs/core_catalog/bindings/text.lm2#L717):**
 
   ```lm2
-  text\apr\pescape_echo(input_p input_str input_quote)
+  text.apr\pescape_echo(input_p input_str input_quote)
   ```
 
   <details>
@@ -4478,7 +4478,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\pescape_entity`](../../docs/core_catalog/bindings/text.lm2#L735)
+- [`text.pescape_entity`](../../docs/core_catalog/bindings/text.lm2#L735)
 
   Apply entity encoding to a string, returning the result from a pool. Characters are replaced as follows: '<' becomes '\<', '>' becomes '\>', '&' becomes '\&', the double quote becomes '\"" and the single quote becomes '\''.
 
@@ -4488,7 +4488,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   **Call shape [`apr_pescape_entity`](../../docs/core_catalog/bindings/text.lm2#L735):**
 
   ```lm2
-  text\apr\pescape_entity(input_p input_str input_toasc)
+  text.apr\pescape_entity(input_p input_str input_toasc)
   ```
 
   **C implementation:** [apr_escape.c:638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=en#line-638)
@@ -4501,7 +4501,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\pescape_hex`](../../docs/core_catalog/bindings/text.lm2#L804)
+- [`text.pescape_hex`](../../docs/core_catalog/bindings/text.lm2#L804)
 
   Convert binary data to a hex encoding, and return the results from a pool.
 
@@ -4511,7 +4511,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   **Call shape [`apr_pescape_hex`](../../docs/core_catalog/bindings/text.lm2#L804):**
 
   ```lm2
-  text\apr\pescape_hex(input_p input_src input_slen input_colon)
+  text.apr\pescape_hex(input_p input_src input_slen input_colon)
   ```
 
   **C implementation:** [apr_escape.c:1013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=en#line-1013)
@@ -4524,7 +4524,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\pescape_ldap`](../../docs/core_catalog/bindings/text.lm2#L823)
+- [`text.pescape_ldap`](../../docs/core_catalog/bindings/text.lm2#L823)
 
   Apply LDAP escaping to binary data, and return the results from a pool. Characters from RFC4514 and RFC4515 are escaped with their hex equivalents.
 
@@ -4534,7 +4534,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   **Call shape [`apr_pescape_ldap`](../../docs/core_catalog/bindings/text.lm2#L823):**
 
   ```lm2
-  text\apr\pescape_ldap(input_p input_src input_slen input_flags)
+  text.apr\pescape_ldap(input_p input_src input_slen input_flags)
   ```
 
   **C implementation:** [apr_escape.c:1195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=en#line-1195)
@@ -4547,7 +4547,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\pescape_path`](../../docs/core_catalog/bindings/text.lm2#L699)
+- [`text.pescape_path`](../../docs/core_catalog/bindings/text.lm2#L699)
 
   Converts an OS path to a URL, in an OS dependent way, as defined in RFC1808, returning the result from a pool.
 
@@ -4557,7 +4557,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   **Call shape [`apr_pescape_path`](../../docs/core_catalog/bindings/text.lm2#L699):**
 
   ```lm2
-  text\apr\pescape_path(input_p input_str input_partial)
+  text.apr\pescape_path(input_p input_str input_partial)
   ```
 
   <details>
@@ -4584,7 +4584,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`text\pescape_path_segment`](../../docs/core_catalog/bindings/text.lm2#L589)
+- [`text.pescape_path_segment`](../../docs/core_catalog/bindings/text.lm2#L589)
 
   Escape a path segment, as defined in RFC1808, returning the result from a pool.
 
@@ -4594,7 +4594,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   **Call shape [`apr_pescape_path_segment`](../../docs/core_catalog/bindings/text.lm2#L589):**
 
   ```lm2
-  text\apr\pescape_path_segment(input_p input_str)
+  text.apr\pescape_path_segment(input_p input_str)
   ```
 
   **C implementation:** [apr_escape.c:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=en#line-350)
@@ -4607,7 +4607,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`text\pescape_shell`](../../docs/core_catalog/bindings/text.lm2#L598)
+- [`text.pescape_shell`](../../docs/core_catalog/bindings/text.lm2#L598)
 
   Perform shell escaping on the provided string, returning the result from the pool.
 
@@ -4617,7 +4617,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   **Call shape [`apr_pescape_shell`](../../docs/core_catalog/bindings/text.lm2#L598):**
 
   ```lm2
-  text\apr\pescape_shell(input_p input_str)
+  text.apr\pescape_shell(input_p input_str)
   ```
 
   <details>
@@ -4639,7 +4639,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\pescape_urlencoded`](../../docs/core_catalog/bindings/text.lm2#L608)
+- [`text.pescape_urlencoded`](../../docs/core_catalog/bindings/text.lm2#L608)
 
   Urlencode a string, as defined in http://www.w3.org/TR/html401/interact/forms.html#h-17.13.4.1, returning the result from a pool.
 
@@ -4649,7 +4649,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   **Call shape [`apr_pescape_urlencoded`](../../docs/core_catalog/bindings/text.lm2#L608):**
 
   ```lm2
-  text\apr\pescape_urlencoded(input_p input_str)
+  text.apr\pescape_urlencoded(input_p input_str)
   ```
 
   <a id="worked-capi_2f4f6874bb5ca484"></a>
@@ -4658,7 +4658,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   Save the address returned by `pescape_urlencoded` and check it before accessing the data.
 
   ```lm2
-  const: address :@char text\apr\pescape_urlencoded(p str)
+  const: address :@char text.apr\pescape_urlencoded(p str)
   hasAddress :int (address != 0)
   ```
 
@@ -4674,7 +4674,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\punescape_entity`](../../docs/core_catalog/bindings/text.lm2#L620)
+- [`text.punescape_entity`](../../docs/core_catalog/bindings/text.lm2#L620)
 
   Decodes html entities or numeric character references in a string. If the string to be unescaped is syntactically incorrect, then the following fixups will be made: unknown entities will be left undecoded; references to unused numeric characters will be deleted. In particular, � will not be decoded, but will be deleted.
 
@@ -4684,7 +4684,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   **Call shape [`apr_punescape_entity`](../../docs/core_catalog/bindings/text.lm2#L620):**
 
   ```lm2
-  text\apr\punescape_entity(input_p input_str)
+  text.apr\punescape_entity(input_p input_str)
   ```
 
   **C implementation:** [apr_escape.c:813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=en#line-813)
@@ -4697,7 +4697,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\punescape_hex`](../../docs/core_catalog/bindings/text.lm2#L754)
+- [`text.punescape_hex`](../../docs/core_catalog/bindings/text.lm2#L754)
 
   Convert hex encoding to binary data, and return the results from a pool. If the colon character appears between pairs of hex digits, it will be ignored.
 
@@ -4707,7 +4707,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   **Call shape [`apr_punescape_hex`](../../docs/core_catalog/bindings/text.lm2#L754):**
 
   ```lm2
-  text\apr\punescape_hex(input_p input_str input_colon input_len)
+  text.apr\punescape_hex(input_p input_str input_colon input_len)
   ```
 
   **C implementation:** [apr_escape.c:1124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=en#line-1124)
@@ -4720,7 +4720,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\punescape_url`](../../docs/core_catalog/bindings/text.lm2#L682)
+- [`text.punescape_url`](../../docs/core_catalog/bindings/text.lm2#L682)
 
   Unescapes a URL, leaving reserved characters intact, returning the result from a pool.
 
@@ -4732,7 +4732,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   **Call shape [`apr_punescape_url`](../../docs/core_catalog/bindings/text.lm2#L682):**
 
   ```lm2
-  text\apr\punescape_url(input_p input_url input_forbid input_reserved input_plus)
+  text.apr\punescape_url(input_p input_url input_forbid input_reserved input_plus)
   ```
 
   **C implementation:** [apr_escape.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=en#line-252)
@@ -4745,14 +4745,14 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\tokenize_to_argv`](../../docs/core_catalog/bindings/text.lm2#L418)
+- [`text.tokenize_to_argv`](../../docs/core_catalog/bindings/text.lm2#L418)
 
   Convert the arguments to a program from one string to an array of strings terminated by a NULL pointer
 
   **Call shape [`apr_tokenize_to_argv`](../../docs/core_catalog/bindings/text.lm2#L418):**
 
   ```lm2
-  text\apr\tokenize_to_argv(input_arg_str input_argv_out input_token_context)
+  text.apr\tokenize_to_argv(input_arg_str input_argv_out input_token_context)
   ```
 
   **C implementation:** [apr_cpystrn.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cpystrn.c&lang=en#line-87)
@@ -4765,7 +4765,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\unescape_entity`](../../docs/core_catalog/bindings/text.lm2#L1098)
+- [`text.unescape_entity`](../../docs/core_catalog/bindings/text.lm2#L1098)
 
   Decodes html entities or numeric character references in a string. If the string to be unescaped is syntactically incorrect, then the following fixups will be made: unknown entities will be left undecoded; references to unused numeric characters will be deleted. In particular, � will not be decoded, but will be deleted.
 
@@ -4775,7 +4775,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   **Call shape [`apr_unescape_entity`](../../docs/core_catalog/bindings/text.lm2#L1098):**
 
   ```lm2
-  text\apr\unescape_entity(input_unescaped input_str input_slen input_len)
+  text.apr\unescape_entity(input_unescaped input_str input_slen input_len)
   ```
 
   **C implementation:** [apr_escape.c:660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=en#line-660)
@@ -4788,7 +4788,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\unescape_hex`](../../docs/core_catalog/bindings/text.lm2#L438)
+- [`text.unescape_hex`](../../docs/core_catalog/bindings/text.lm2#L438)
 
   Convert hex encoded string to binary data.
 
@@ -4798,7 +4798,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   **Call shape [`apr_unescape_hex`](../../docs/core_catalog/bindings/text.lm2#L438):**
 
   ```lm2
-  text\apr\unescape_hex(input_dest input_str input_slen input_colon input_len)
+  text.apr\unescape_hex(input_dest input_str input_slen input_colon input_len)
   ```
 
   **C implementation:** [apr_escape.c:1032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=en#line-1032)
@@ -4811,7 +4811,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\unescape_url`](../../docs/core_catalog/bindings/text.lm2#L976)
+- [`text.unescape_url`](../../docs/core_catalog/bindings/text.lm2#L976)
 
   Unescapes a URL, leaving reserved characters intact.
 
@@ -4822,7 +4822,7 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   **Call shape [`apr_unescape_url`](../../docs/core_catalog/bindings/text.lm2#L976):**
 
   ```lm2
-  text\apr\unescape_url(input_escaped input_url input_slen input_forbid input_reserved input_plus input_len)
+  text.apr\unescape_url(input_escaped input_url input_slen input_forbid input_reserved input_plus input_len)
   ```
 
   **C implementation:** [apr_escape.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=en#line-139)
@@ -4848,7 +4848,7 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 | `n` | Data length or destination capacity. Byte-string units are bytes; bounded methods stay within the specified limit. |
 | `base`, `endp`, `end`, `minval`, `maxval`, `delimiters`, `delim`, `saveptr` | Numeric base, end-of-parse output and permitted bounds. Delim/saveptr/state services separate incremental tokenization operations. |
 
-- [`text\atof`](../../docs/core_catalog/bindings/text.lm2#L8204)
+- [`text.atof`](../../docs/core_catalog/bindings/text.lm2#L8204)
 
   Parse a `double` from a string.
 
@@ -4857,7 +4857,7 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
   **Call shape [`SDL_atof`](../../docs/core_catalog/bindings/text.lm2#L8204):**
 
   ```lm2
-  text\sdl\atof(input_str)
+  text.sdl\atof(input_str)
   ```
 
   <a id="worked-capi_0777016e825c90a8"></a>
@@ -4866,7 +4866,7 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
   The C string weight holds 2.75 kilograms. Convert it to grams.
 
   ```lm2
-  double: kilos := text\sdl\atof(weight), grams := kilos * 1000.0
+  double: kilos := text.sdl\atof(weight), grams := kilos * 1000.0
   ```
 
   The result is 2750 grams. The input uses a decimal point.
@@ -4900,7 +4900,7 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\atoi`](../../docs/core_catalog/bindings/text.lm2#L8215)
+- [`text.atoi`](../../docs/core_catalog/bindings/text.lm2#L8215)
 
   Parse an `int` from a string.
 
@@ -4909,7 +4909,7 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
   **Call shape [`SDL_atoi`](../../docs/core_catalog/bindings/text.lm2#L8215):**
 
   ```lm2
-  text\sdl\atoi(input_str)
+  text.sdl\atoi(input_str)
   ```
 
   <details>
@@ -4942,7 +4942,7 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\sscanf`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6f03b9f72039052f)
+- [`text.sscanf`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6f03b9f72039052f)
 
   This works exactly like sscanf() but doesn't require access to a C runtime.
 
@@ -4974,7 +4974,7 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\strtod`](../../docs/core_catalog/bindings/text.lm2#L8447)
+- [`text.strtod`](../../docs/core_catalog/bindings/text.lm2#L8447)
 
   Parse a `double` from a string.
 
@@ -4983,7 +4983,7 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
   **Call shape [`SDL_strtod`](../../docs/core_catalog/bindings/text.lm2#L8447):**
 
   ```lm2
-  text\sdl\strtod(input_str input_endp)
+  text.sdl\strtod(input_str input_endp)
   ```
 
   <details>
@@ -5019,7 +5019,7 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\strtok_r`](../../docs/core_catalog/bindings/text.lm2#L8607)
+- [`text.strtok_r`](../../docs/core_catalog/bindings/text.lm2#L8607)
 
   This works exactly like strtok_r() but doesn't require access to a C runtime.
 
@@ -5028,7 +5028,7 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
   **Call shape [`SDL_strtok_r`](../../docs/core_catalog/bindings/text.lm2#L8607):**
 
   ```lm2
-  text\sdl\strtok_r(input_str input_delim input_saveptr)
+  text.sdl\strtok_r(input_str input_delim input_saveptr)
   ```
 
   <details>
@@ -5064,7 +5064,7 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\strtol`](../../docs/core_catalog/bindings/text.lm2#L8465)
+- [`text.strtol`](../../docs/core_catalog/bindings/text.lm2#L8465)
 
   Parse a `long` from a string.
 
@@ -5073,7 +5073,7 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
   **Call shape [`SDL_strtol`](../../docs/core_catalog/bindings/text.lm2#L8465):**
 
   ```lm2
-  text\sdl\strtol(input_str input_endp input_base)
+  text.sdl\strtol(input_str input_endp input_base)
   ```
 
   <details>
@@ -5110,7 +5110,7 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\strtoll`](../../docs/core_catalog/bindings/text.lm2#L8482)
+- [`text.strtoll`](../../docs/core_catalog/bindings/text.lm2#L8482)
 
   Parse a `long long` from a string.
 
@@ -5119,7 +5119,7 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
   **Call shape [`SDL_strtoll`](../../docs/core_catalog/bindings/text.lm2#L8482):**
 
   ```lm2
-  text\sdl\strtoll(input_str input_endp input_base)
+  text.sdl\strtoll(input_str input_endp input_base)
   ```
 
   <details>
@@ -5155,7 +5155,7 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\strtoul`](../../docs/core_catalog/bindings/text.lm2#L8499)
+- [`text.strtoul`](../../docs/core_catalog/bindings/text.lm2#L8499)
 
   Parse an `unsigned long` from a string.
 
@@ -5164,7 +5164,7 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
   **Call shape [`SDL_strtoul`](../../docs/core_catalog/bindings/text.lm2#L8499):**
 
   ```lm2
-  text\sdl\strtoul(input_str input_endp input_base)
+  text.sdl\strtoul(input_str input_endp input_base)
   ```
 
   <details>
@@ -5200,7 +5200,7 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\strtoull`](../../docs/core_catalog/bindings/text.lm2#L8516)
+- [`text.strtoull`](../../docs/core_catalog/bindings/text.lm2#L8516)
 
   Parse an `unsigned long long` from a string.
 
@@ -5210,7 +5210,7 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
   **Call shape [`SDL_strtoull`](../../docs/core_catalog/bindings/text.lm2#L8516):**
 
   ```lm2
-  text\sdl\strtoull(input_str input_endp input_base)
+  text.sdl\strtoull(input_str input_endp input_base)
   ```
 
   <details>
@@ -5246,7 +5246,7 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\vsscanf`](../../docs/core_catalog/bindings/text.lm2#L8432)
+- [`text.vsscanf`](../../docs/core_catalog/bindings/text.lm2#L8432)
 
   This works exactly like vsscanf() but doesn't require access to a C runtime.
 
@@ -5255,7 +5255,7 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
   **Call shape [`SDL_vsscanf`](../../docs/core_catalog/bindings/text.lm2#L8432):**
 
   ```lm2
-  text\sdl\vsscanf(input_text input_fmt input_ap)
+  text.sdl\vsscanf(input_text input_fmt input_ap)
   ```
 
   <details>
@@ -5282,7 +5282,7 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\atoi64`](../../docs/core_catalog/bindings/text.lm2#L170)
+- [`text.atoi64`](../../docs/core_catalog/bindings/text.lm2#L170)
 
   parse a base-10 numeric string into a 64-bit numeric value. Equivalent to apr_strtoi64(buf, (char**)NULL, 10).
 
@@ -5292,7 +5292,7 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
   **Call shape [`apr_atoi64`](../../docs/core_catalog/bindings/text.lm2#L170):**
 
   ```lm2
-  text\apr\atoi64(input_buf)
+  text.apr\atoi64(input_buf)
   ```
 
   **C implementation:** [apr_strings.c:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_strings.c&lang=en#line-355)
@@ -5305,14 +5305,14 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\cstr_atoi`](../../docs/core_catalog/bindings/text.lm2#L1170)
+- [`text.cstr_atoi`](../../docs/core_catalog/bindings/text.lm2#L1170)
 
   Parse the C string `str` into a 32 bit number, and return it in `*n.` Assume that the number is represented in base 10. Raise an error if conversion fails (e.g. due to overflow).
 
   **Call shape [`apr_cstr_atoi`](../../docs/core_catalog/bindings/text.lm2#L1170):**
 
   ```lm2
-  text\apr\cstr_atoi(input_n input_str)
+  text.apr\cstr_atoi(input_n input_str)
   ```
 
   <details>
@@ -5334,14 +5334,14 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\cstr_atoi64`](../../docs/core_catalog/bindings/text.lm2#L518)
+- [`text.cstr_atoi64`](../../docs/core_catalog/bindings/text.lm2#L518)
 
   Parse the C string `str` into a 64 bit number, and return it in `*n.` Assume that the number is represented in base 10. Raise an error if conversion fails (e.g. due to overflow).
 
   **Call shape [`apr_cstr_atoi64`](../../docs/core_catalog/bindings/text.lm2#L518):**
 
   ```lm2
-  text\apr\cstr_atoi64(input_n input_str)
+  text.apr\cstr_atoi64(input_n input_str)
   ```
 
   <details>
@@ -5363,14 +5363,14 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\cstr_strtoi64`](../../docs/core_catalog/bindings/text.lm2#L538)
+- [`text.cstr_strtoi64`](../../docs/core_catalog/bindings/text.lm2#L538)
 
   Parse the C string `str` into a 64 bit number, and return it in `*n.` Assume that the number is represented in base `base.` Raise an error if conversion fails (e.g. due to overflow), or if the converted number is smaller than `minval` or larger than `maxval.`
 
   **Call shape [`apr_cstr_strtoi64`](../../docs/core_catalog/bindings/text.lm2#L538):**
 
   ```lm2
-  text\apr\cstr_strtoi64(input_n input_str input_minval input_maxval input_base)
+  text.apr\cstr_strtoi64(input_n input_str input_minval input_maxval input_base)
   ```
 
   <details>
@@ -5401,14 +5401,14 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\cstr_strtoui64`](../../docs/core_catalog/bindings/text.lm2#L903)
+- [`text.cstr_strtoui64`](../../docs/core_catalog/bindings/text.lm2#L903)
 
   Parse the C string `str` into an unsigned 64 bit number, and return it in `*n.` Assume that the number is represented in base `base.` Raise an error if conversion fails (e.g. due to overflow), or if the converted number is smaller than `minval` or larger than `maxval.`
 
   **Call shape [`apr_cstr_strtoui64`](../../docs/core_catalog/bindings/text.lm2#L903):**
 
   ```lm2
-  text\apr\cstr_strtoui64(input_n input_str input_minval input_maxval input_base)
+  text.apr\cstr_strtoui64(input_n input_str input_minval input_maxval input_base)
   ```
 
   <details>
@@ -5442,14 +5442,14 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\strtoff`](../../docs/core_catalog/bindings/text.lm2#L560)
+- [`text.strtoff`](../../docs/core_catalog/bindings/text.lm2#L560)
 
   Convert a numeric string into an apr_off_t numeric value. *end breaks type safety; where *buf is const, *end needs to be declared as const in APR 2.0
 
   **Call shape [`apr_strtoff`](../../docs/core_catalog/bindings/text.lm2#L560):**
 
   ```lm2
-  text\apr\strtoff(input_offset input_buf input_end input_base)
+  text.apr\strtoff(input_offset input_buf input_end input_base)
   ```
 
   **C implementation:** [apr_strings.c:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_strings.c&lang=en#line-236)
@@ -5462,7 +5462,7 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\strtoi64`](../../docs/core_catalog/bindings/text.lm2#L403)
+- [`text.strtoi64`](../../docs/core_catalog/bindings/text.lm2#L403)
 
   parse a numeric string into a 64-bit numeric value
 
@@ -5472,7 +5472,7 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
   **Call shape [`apr_strtoi64`](../../docs/core_catalog/bindings/text.lm2#L403):**
 
   ```lm2
-  text\apr\strtoi64(input_buf input_end input_base)
+  text.apr\strtoi64(input_buf input_end input_base)
   ```
 
   **C implementation:** [apr_strings.c:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_strings.c&lang=en#line-244)
@@ -5485,7 +5485,7 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\strtok`](../../docs/core_catalog/bindings/text.lm2#L1116)
+- [`text.strtok`](../../docs/core_catalog/bindings/text.lm2#L1116)
 
   Split a string into separate null-terminated tokens. The tokens are delimited in the string by one or more characters from the sep argument.
 
@@ -5494,7 +5494,7 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
   **Call shape [`apr_strtok`](../../docs/core_catalog/bindings/text.lm2#L1116):**
 
   ```lm2
-  text\apr\strtok(input_str input_sep input_last)
+  text.apr\strtok(input_str input_sep input_last)
   ```
 
   <details>
@@ -5519,12 +5519,12 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\gb\strtok`](../../docs/core_catalog/bindings/text.lm2#L3431)
+- [`text.gb\strtok`](../../docs/core_catalog/bindings/text.lm2#L3431)
 
   **Call shape [`gb_strtok`](../../docs/core_catalog/bindings/text.lm2#L3431):**
 
   ```lm2
-  text\gb\strtok(input_output input_src input_delimit)
+  text.gb\strtok(input_output input_src input_delimit)
   ```
 
   **Implementation in header:** [gb.h:6230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6230) · [LMX adapter: text.lm2:3423](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3423)
@@ -5537,12 +5537,12 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\lmx_ea_strtok`](../../docs/core_catalog/bindings/text.lm2#L1609)
+- [`text.lmx_ea_strtok`](../../docs/core_catalog/bindings/text.lm2#L1609)
 
   **Call shape [`lmx_ea_strtok`](../../docs/core_catalog/bindings/text.lm2#L1609):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strtok(input_s input_delimiters)
+  text.ea_libc\lmx_ea_strtok(input_s input_delimiters)
   ```
 
   **C implementation:** [strtok.c:103 (strtok)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrtok.c&lang=en#line-103)
@@ -5555,12 +5555,12 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\lmx_ea_strtok_r`](../../docs/core_catalog/bindings/text.lm2#L1623)
+- [`text.lmx_ea_strtok_r`](../../docs/core_catalog/bindings/text.lm2#L1623)
 
   **Call shape [`lmx_ea_strtok_r`](../../docs/core_catalog/bindings/text.lm2#L1623):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strtok_r(input_s input_delimiters input_state)
+  text.ea_libc\lmx_ea_strtok_r(input_s input_delimiters input_state)
   ```
 
   **C implementation:** [strtok.c:43 (__strtok_r)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrtok.c&lang=en#line-43)
@@ -5573,12 +5573,12 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\lmx_ea_strtoll`](../../docs/core_catalog/bindings/text.lm2#L1561)
+- [`text.lmx_ea_strtoll`](../../docs/core_catalog/bindings/text.lm2#L1561)
 
   **Call shape [`lmx_ea_strtoll`](../../docs/core_catalog/bindings/text.lm2#L1561):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strtoll(input_s input_end input_base)
+  text.ea_libc\lmx_ea_strtoll(input_s input_end input_base)
   ```
 
   **C implementation:** [strtoll.c:43 (strtoll)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fstrtoll.c&lang=en#line-43)
@@ -5591,12 +5591,12 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\lmx_ea_strtoull`](../../docs/core_catalog/bindings/text.lm2#L1574)
+- [`text.lmx_ea_strtoull`](../../docs/core_catalog/bindings/text.lm2#L1574)
 
   **Call shape [`lmx_ea_strtoull`](../../docs/core_catalog/bindings/text.lm2#L1574):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strtoull(input_s input_end input_base)
+  text.ea_libc\lmx_ea_strtoull(input_s input_end input_base)
   ```
 
   **C implementation:** [strtoull.c:44 (strtoull)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fstrtoull.c&lang=en#line-44)
@@ -5615,12 +5615,12 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 | --- | --- |
 | `result`, `d`, `f`, `precision` | The floating-point number and Ryū output buffer. Precision sets decimal digits for fixed/exp variants; shortest variants choose the representation automatically. |
 
-- [`text\d2exp`](../../docs/core_catalog/bindings/text.lm2#L7969)
+- [`text.d2exp`](../../docs/core_catalog/bindings/text.lm2#L7969)
 
   **Call shape [`d2exp`](../../docs/core_catalog/bindings/text.lm2#L7969):**
 
   ```lm2
-  text\ryu\d2exp(input_d input_precision)
+  text.ryu\d2exp(input_d input_precision)
   ```
 
   **C implementation:** [d2fixed.c:814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2fixed.c&lang=en#line-814)
@@ -5633,12 +5633,12 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`text\d2exp_buffered`](../../docs/core_catalog/bindings/text.lm2#L8010)
+- [`text.d2exp_buffered`](../../docs/core_catalog/bindings/text.lm2#L8010)
 
   **Call shape [`d2exp_buffered`](../../docs/core_catalog/bindings/text.lm2#L8010):**
 
   ```lm2
-  text\ryu\d2exp_buffered(input_d input_precision input_result)
+  text.ryu\d2exp_buffered(input_d input_precision input_result)
   ```
 
   **C implementation:** [d2fixed.c:809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2fixed.c&lang=en#line-809)
@@ -5651,12 +5651,12 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`text\d2exp_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L7990)
+- [`text.d2exp_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L7990)
 
   **Call shape [`d2exp_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L7990):**
 
   ```lm2
-  text\ryu\d2exp_buffered_n(input_d input_precision input_result)
+  text.ryu\d2exp_buffered_n(input_d input_precision input_result)
   ```
 
   **C implementation:** [d2fixed.c:566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2fixed.c&lang=en#line-566)
@@ -5669,12 +5669,12 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`text\d2fixed`](../../docs/core_catalog/bindings/text.lm2#L7975)
+- [`text.d2fixed`](../../docs/core_catalog/bindings/text.lm2#L7975)
 
   **Call shape [`d2fixed`](../../docs/core_catalog/bindings/text.lm2#L7975):**
 
   ```lm2
-  text\ryu\d2fixed(input_d input_precision)
+  text.ryu\d2fixed(input_d input_precision)
   ```
 
   **C implementation:** [d2fixed.c:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2fixed.c&lang=en#line-557)
@@ -5687,12 +5687,12 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`text\d2fixed_buffered`](../../docs/core_catalog/bindings/text.lm2#L8017)
+- [`text.d2fixed_buffered`](../../docs/core_catalog/bindings/text.lm2#L8017)
 
   **Call shape [`d2fixed_buffered`](../../docs/core_catalog/bindings/text.lm2#L8017):**
 
   ```lm2
-  text\ryu\d2fixed_buffered(input_d input_precision input_result)
+  text.ryu\d2fixed_buffered(input_d input_precision input_result)
   ```
 
   **C implementation:** [d2fixed.c:552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2fixed.c&lang=en#line-552)
@@ -5705,12 +5705,12 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`text\d2fixed_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L7998)
+- [`text.d2fixed_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L7998)
 
   **Call shape [`d2fixed_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L7998):**
 
   ```lm2
-  text\ryu\d2fixed_buffered_n(input_d input_precision input_result)
+  text.ryu\d2fixed_buffered_n(input_d input_precision input_result)
   ```
 
   **C implementation:** [d2fixed.c:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2fixed.c&lang=en#line-358)
@@ -5737,8 +5737,8 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
       run:
           [32]char: price small
           int:
-              priceLength := text\d2fixed_buffered_n(12.5, 2, @price[0])
-              smallLength := text\d2s_buffered_n(0.000000125, @small[0])
+              priceLength := text.d2fixed_buffered_n(12.5, 2, @price[0])
+              smallLength := text.d2s_buffered_n(0.000000125, @small[0])
           Standard\assert(priceLength > 0 && priceLength < 32)
           Standard\assert(smallLength > 0 && smallLength < 32)
           price[priceLength] := 0
@@ -5753,12 +5753,12 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_ryu_decimal.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_ryu_decimal.lm3&lang=en&ref=main#line-1)
 
-- [`text\d2s`](../../docs/core_catalog/bindings/text.lm2#L7924)
+- [`text.d2s`](../../docs/core_catalog/bindings/text.lm2#L7924)
 
   **Call shape [`d2s`](../../docs/core_catalog/bindings/text.lm2#L7924):**
 
   ```lm2
-  text\ryu\d2s(input_f)
+  text.ryu\d2s(input_f)
   ```
 
   <a id="worked-capi_fd0a3185c5797f11"></a>
@@ -5767,7 +5767,7 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
   Save the address returned by `d2s` and check it before accessing the data.
 
   ```lm2
-  address :@char text\ryu\d2s(f)
+  address :@char text.ryu\d2s(f)
   hasAddress :int (address != 0)
   ```
 
@@ -5783,12 +5783,12 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`text\d2s_buffered`](../../docs/core_catalog/bindings/text.lm2#L7957)
+- [`text.d2s_buffered`](../../docs/core_catalog/bindings/text.lm2#L7957)
 
   **Call shape [`d2s_buffered`](../../docs/core_catalog/bindings/text.lm2#L7957):**
 
   ```lm2
-  text\ryu\d2s_buffered(input_f input_result)
+  text.ryu\d2s_buffered(input_f input_result)
   ```
 
   **C implementation:** [d2s.c:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2s.c&lang=en#line-498)
@@ -5801,12 +5801,12 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`text\d2s_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L7947)
+- [`text.d2s_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L7947)
 
   **Call shape [`d2s_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L7947):**
 
   ```lm2
-  text\ryu\d2s_buffered_n(input_f input_result)
+  text.ryu\d2s_buffered_n(input_f input_result)
   ```
 
   **C implementation:** [d2s.c:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2s.c&lang=en#line-454)
@@ -5819,12 +5819,12 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`text\f2s`](../../docs/core_catalog/bindings/text.lm2#L7934)
+- [`text.f2s`](../../docs/core_catalog/bindings/text.lm2#L7934)
 
   **Call shape [`f2s`](../../docs/core_catalog/bindings/text.lm2#L7934):**
 
   ```lm2
-  text\ryu\f2s(input_f)
+  text.ryu\f2s(input_f)
   ```
 
   **C implementation:** [f2s.c:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Ff2s.c&lang=en#line-341)
@@ -5837,12 +5837,12 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`text\f2s_buffered`](../../docs/core_catalog/bindings/text.lm2#L8040)
+- [`text.f2s_buffered`](../../docs/core_catalog/bindings/text.lm2#L8040)
 
   **Call shape [`f2s_buffered`](../../docs/core_catalog/bindings/text.lm2#L8040):**
 
   ```lm2
-  text\ryu\f2s_buffered(input_f input_result)
+  text.ryu\f2s_buffered(input_f input_result)
   ```
 
   **C implementation:** [f2s.c:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Ff2s.c&lang=en#line-334)
@@ -5855,12 +5855,12 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`text\f2s_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L8030)
+- [`text.f2s_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L8030)
 
   **Call shape [`f2s_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L8030):**
 
   ```lm2
-  text\ryu\f2s_buffered_n(input_f input_result)
+  text.ryu\f2s_buffered_n(input_f input_result)
   ```
 
   **C implementation:** [f2s.c:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Ff2s.c&lang=en#line-308)
@@ -5884,7 +5884,7 @@ ScientificText:
     return: int
     run:
         value :double 1.0
-        return: text\ryu\d2s_buffered_n(value buffer)
+        return: text.ryu\d2s_buffered_n(value buffer)
 ```
 
 The first three bytes contain `1E0`. The function returns length 3 and omits the terminating zero.
@@ -5903,7 +5903,7 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
 | `n`, `maxlen`, `len` | Data length or destination capacity. Byte-string units are bytes; bounded methods stay within the specified limit. |
 | `fmt`, `varargs`, `va`, `buf`, `ap`, `value`, `radix`, `format` | A formatting template and values, or a number with base radix. Buf receives text, strp an allocated string; callback/flush_func receives output chunks and user state. |
 
-- [`text\asprintf`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_49ce7cb7384a3cb7)
+- [`text.asprintf`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_49ce7cb7384a3cb7)
 
   This works exactly like asprintf() but doesn't require access to a C runtime.
 
@@ -5946,7 +5946,7 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\sdl\itoa`](../../docs/core_catalog/bindings/text.lm2#L8559)
+- [`text.sdl\itoa`](../../docs/core_catalog/bindings/text.lm2#L8559)
 
   Convert an integer into a string.
 
@@ -5955,7 +5955,7 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
   **Call shape [`SDL_itoa`](../../docs/core_catalog/bindings/text.lm2#L8559):**
 
   ```lm2
-  text\sdl\itoa(input_value input_str input_radix)
+  text.sdl\itoa(input_value input_str input_radix)
   ```
 
   <details>
@@ -5991,7 +5991,7 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\lltoa`](../../docs/core_catalog/bindings/text.lm2#L8591)
+- [`text.lltoa`](../../docs/core_catalog/bindings/text.lm2#L8591)
 
   Convert a long long integer into a string.
 
@@ -6000,7 +6000,7 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
   **Call shape [`SDL_lltoa`](../../docs/core_catalog/bindings/text.lm2#L8591):**
 
   ```lm2
-  text\sdl\lltoa(input_value input_str input_radix)
+  text.sdl\lltoa(input_value input_str input_radix)
   ```
 
   <details>
@@ -6036,7 +6036,7 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\sdl\ltoa`](../../docs/core_catalog/bindings/text.lm2#L8575)
+- [`text.sdl\ltoa`](../../docs/core_catalog/bindings/text.lm2#L8575)
 
   Convert a long integer into a string.
 
@@ -6045,7 +6045,7 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
   **Call shape [`SDL_ltoa`](../../docs/core_catalog/bindings/text.lm2#L8575):**
 
   ```lm2
-  text\sdl\ltoa(input_value input_str input_radix)
+  text.sdl\ltoa(input_value input_str input_radix)
   ```
 
   <details>
@@ -6081,7 +6081,7 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\sdl\snprintf`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dbb01960bda9cd5d)
+- [`text.sdl\snprintf`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dbb01960bda9cd5d)
 
   This works exactly like snprintf() but doesn't require access to a C runtime.
 
@@ -6127,7 +6127,7 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\swprintf`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3d68fdac874a7683)
+- [`text.swprintf`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3d68fdac874a7683)
 
   This works exactly like swprintf() but doesn't require access to a C runtime.
 
@@ -6173,7 +6173,7 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\uitoa`](../../docs/core_catalog/bindings/text.lm2#L8640)
+- [`text.uitoa`](../../docs/core_catalog/bindings/text.lm2#L8640)
 
   Convert an unsigned integer into a string.
 
@@ -6182,7 +6182,7 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
   **Call shape [`SDL_uitoa`](../../docs/core_catalog/bindings/text.lm2#L8640):**
 
   ```lm2
-  text\sdl\uitoa(input_value input_str input_radix)
+  text.sdl\uitoa(input_value input_str input_radix)
   ```
 
   <details>
@@ -6218,7 +6218,7 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\ulltoa`](../../docs/core_catalog/bindings/text.lm2#L8672)
+- [`text.ulltoa`](../../docs/core_catalog/bindings/text.lm2#L8672)
 
   Convert an unsigned long long integer into a string.
 
@@ -6227,7 +6227,7 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
   **Call shape [`SDL_ulltoa`](../../docs/core_catalog/bindings/text.lm2#L8672):**
 
   ```lm2
-  text\sdl\ulltoa(input_value input_str input_radix)
+  text.sdl\ulltoa(input_value input_str input_radix)
   ```
 
   <details>
@@ -6263,7 +6263,7 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\ultoa`](../../docs/core_catalog/bindings/text.lm2#L8656)
+- [`text.ultoa`](../../docs/core_catalog/bindings/text.lm2#L8656)
 
   Convert an unsigned long integer into a string.
 
@@ -6272,7 +6272,7 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
   **Call shape [`SDL_ultoa`](../../docs/core_catalog/bindings/text.lm2#L8656):**
 
   ```lm2
-  text\sdl\ultoa(input_value input_str input_radix)
+  text.sdl\ultoa(input_value input_str input_radix)
   ```
 
   <details>
@@ -6308,7 +6308,7 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\vasprintf`](../../docs/core_catalog/bindings/text.lm2#L8624)
+- [`text.vasprintf`](../../docs/core_catalog/bindings/text.lm2#L8624)
 
   This works exactly like vasprintf() but doesn't require access to a C runtime.
 
@@ -6318,7 +6318,7 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
   **Call shape [`SDL_vasprintf`](../../docs/core_catalog/bindings/text.lm2#L8624):**
 
   ```lm2
-  text\sdl\vasprintf(input_strp input_fmt input_ap)
+  text.sdl\vasprintf(input_strp input_fmt input_ap)
   ```
 
   <details>
@@ -6343,7 +6343,7 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\sdl\vsnprintf`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_184828ed6e1aa903)
+- [`text.sdl\vsnprintf`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_184828ed6e1aa903)
 
   This works exactly like vsnprintf() but doesn't require access to a C runtime.
 
@@ -6376,7 +6376,7 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\vswprintf`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d5ad8b140ee8bfab)
+- [`text.vswprintf`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d5ad8b140ee8bfab)
 
   This works exactly like vswprintf() but doesn't require access to a C runtime.
 
@@ -6407,7 +6407,7 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\itoa`](../../docs/core_catalog/bindings/text.lm2#L837)
+- [`text.itoa`](../../docs/core_catalog/bindings/text.lm2#L837)
 
   create a string representation of an int, allocated from a pool
 
@@ -6416,7 +6416,7 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
   **Call shape [`apr_itoa`](../../docs/core_catalog/bindings/text.lm2#L837):**
 
   ```lm2
-  text\apr\itoa(input_p input_n)
+  text.apr\itoa(input_p input_n)
   ```
 
   <a id="worked-capi_169b2b30c2c15c0e"></a>
@@ -6425,7 +6425,7 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
   Save the address returned by `itoa` and check it before accessing the data.
 
   ```lm2
-  address :@char text\apr\itoa(p n)
+  address :@char text.apr\itoa(p n)
   hasAddress :int (address != 0)
   ```
 
@@ -6441,7 +6441,7 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\ltoa`](../../docs/core_catalog/bindings/text.lm2#L851)
+- [`text.ltoa`](../../docs/core_catalog/bindings/text.lm2#L851)
 
   create a string representation of a long, allocated from a pool
 
@@ -6450,7 +6450,7 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
   **Call shape [`apr_ltoa`](../../docs/core_catalog/bindings/text.lm2#L851):**
 
   ```lm2
-  text\apr\ltoa(input_p input_n)
+  text.apr\ltoa(input_p input_n)
   ```
 
   **C implementation:** [apr_strings.c:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_strings.c&lang=en#line-384)
@@ -6463,7 +6463,7 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\psprintf`](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_b95e6bb5770b2c3d)
+- [`text.psprintf`](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_b95e6bb5770b2c3d)
 
   printf-style style printing routine. The data is output to a string allocated from a pool ... The arguments to use while printing the data
 
@@ -6481,7 +6481,7 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\pvsprintf`](../../docs/core_catalog/bindings/text.lm2#L770)
+- [`text.pvsprintf`](../../docs/core_catalog/bindings/text.lm2#L770)
 
   printf-style style printing routine. The data is output to a string allocated from a pool
 
@@ -6490,7 +6490,7 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
   **Call shape [`apr_pvsprintf`](../../docs/core_catalog/bindings/text.lm2#L770):**
 
   ```lm2
-  text\apr\pvsprintf(input_p input_fmt input_ap)
+  text.apr\pvsprintf(input_p input_fmt input_ap)
   ```
 
   **C implementation — source variants:** [apr_pools.c:1332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-1332) · [apr_pools.c:2192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-2192)
@@ -6503,7 +6503,7 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\snprintf`](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_991f4101bce15119)
+- [`text.snprintf`](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_991f4101bce15119)
 
   snprintf routine based on apr_vformatter. This means it understands the same extensions. ... The arguments to use to fill out the format string.
 
@@ -6519,14 +6519,14 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\vformatter`](../../docs/core_catalog/bindings/text.lm2#L261)
+- [`text.vformatter`](../../docs/core_catalog/bindings/text.lm2#L261)
 
   apr_vformatter() is a generic printf-style formatting routine with some extensions.
 
   **Call shape [`apr_vformatter`](../../docs/core_catalog/bindings/text.lm2#L261):**
 
   ```lm2
-  text\apr\vformatter(input_flush_func input_c input_fmt input_ap)
+  text.apr\vformatter(input_flush_func input_c input_fmt input_ap)
   ```
 
   <details>
@@ -6605,14 +6605,14 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\vsnprintf`](../../docs/core_catalog/bindings/text.lm2#L920)
+- [`text.vsnprintf`](../../docs/core_catalog/bindings/text.lm2#L920)
 
   vsnprintf routine based on apr_vformatter. This means it understands the same extensions.
 
   **Call shape [`apr_vsnprintf`](../../docs/core_catalog/bindings/text.lm2#L920):**
 
   ```lm2
-  text\apr\vsnprintf(input_buf input_len input_format input_ap)
+  text.apr\vsnprintf(input_buf input_len input_format input_ap)
   ```
 
   **C implementation:** [apr_snprintf.c:1387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_snprintf.c&lang=en#line-1387)
@@ -6625,7 +6625,7 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\bprintf`](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_a4bd26179e4e6f15)
+- [`text.bprintf`](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_a4bd26179e4e6f15)
 
   **Call form `gb_bprintf`:** variadic arguments require a finite typed specialization
 
@@ -6639,12 +6639,12 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\bprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3272)
+- [`text.bprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3272)
 
   **Call shape [`gb_bprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3272):**
 
   ```lm2
-  text\gb\bprintf_va(input_fmt input_va)
+  text.gb\bprintf_va(input_fmt input_va)
   ```
 
   **Implementation in header:** [gb.h:8252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8252) · [LMX adapter: text.lm2:3265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3265)
@@ -6657,7 +6657,7 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\fprintf`](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_7948c4b2f5180726)
+- [`text.fprintf`](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_7948c4b2f5180726)
 
   **Call form `gb_fprintf`:** variadic arguments require a finite typed specialization
 
@@ -6671,12 +6671,12 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\fprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3507)
+- [`text.fprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3507)
 
   **Call shape [`gb_fprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3507):**
 
   ```lm2
-  text\gb\fprintf_va(input_f input_fmt input_va)
+  text.gb\fprintf_va(input_f input_fmt input_va)
   ```
 
   **Implementation in header:** [gb.h:8244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8244) · [LMX adapter: text.lm2:3498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3498)
@@ -6689,7 +6689,7 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\printf`](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_fe8b9f640540bb87)
+- [`text.printf`](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_fe8b9f640540bb87)
 
   /////////////////////////////////////////////////////////////
 
@@ -6712,7 +6712,7 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\printf_err`](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_fb6e0e7cad74521d)
+- [`text.printf_err`](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_fb6e0e7cad74521d)
 
   **Call form `gb_printf_err`:** variadic arguments require a finite typed specialization
 
@@ -6726,12 +6726,12 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\printf_err_va`](../../docs/core_catalog/bindings/text.lm2#L3255)
+- [`text.printf_err_va`](../../docs/core_catalog/bindings/text.lm2#L3255)
 
   **Call shape [`gb_printf_err_va`](../../docs/core_catalog/bindings/text.lm2#L3255):**
 
   ```lm2
-  text\gb\printf_err_va(input_fmt input_va)
+  text.gb\printf_err_va(input_fmt input_va)
   ```
 
   **Implementation in header:** [gb.h:8240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8240) · [LMX adapter: text.lm2:3248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3248)
@@ -6744,12 +6744,12 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\printf_va`](../../docs/core_catalog/bindings/text.lm2#L3261)
+- [`text.printf_va`](../../docs/core_catalog/bindings/text.lm2#L3261)
 
   **Call shape [`gb_printf_va`](../../docs/core_catalog/bindings/text.lm2#L3261):**
 
   ```lm2
-  text\gb\printf_va(input_fmt input_va)
+  text.gb\printf_va(input_fmt input_va)
   ```
 
   **Implementation in header:** [gb.h:8236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8236) · [LMX adapter: text.lm2:3248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3248)
@@ -6762,7 +6762,7 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\gb\snprintf`](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_74ffa131aa7d55ca)
+- [`text.gb\snprintf`](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_74ffa131aa7d55ca)
 
   **Call form `gb_snprintf`:** variadic arguments require a finite typed specialization
 
@@ -6776,12 +6776,12 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\snprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3493)
+- [`text.snprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3493)
 
   **Call shape [`gb_snprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3493):**
 
   ```lm2
-  text\gb\snprintf_va(input_str input_n input_fmt input_va)
+  text.gb\snprintf_va(input_str input_n input_fmt input_va)
   ```
 
   **Implementation in header:** [gb.h:8461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8461) · [LMX adapter: text.lm2:3482](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3482)
@@ -6794,12 +6794,12 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\stbsp_set_separators`](../../docs/core_catalog/bindings/text.lm2#L9270)
+- [`text.stbsp_set_separators`](../../docs/core_catalog/bindings/text.lm2#L9270)
 
   **Call shape [`stbsp_set_separators`](../../docs/core_catalog/bindings/text.lm2#L9270):**
 
   ```lm2
-  text\stb\stbsp_set_separators(input_comma input_period)
+  text.stb\stbsp_set_separators(input_comma input_period)
   ```
 
   **Implementation in header:** [stb_sprintf.h:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=en#line-274) · [LMX adapter: text.lm2:9265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9265)
@@ -6812,7 +6812,7 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\stbsp_snprintf`](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_756a3c9aeecce38b)
+- [`text.stbsp_snprintf`](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_756a3c9aeecce38b)
 
   **Call form `stbsp_snprintf`:** variadic arguments require a finite typed specialization
 
@@ -6826,7 +6826,7 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\stbsp_sprintf`](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_92920780d2264111)
+- [`text.stbsp_sprintf`](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_92920780d2264111)
 
   **Call form `stbsp_sprintf`:** variadic arguments require a finite typed specialization
 
@@ -6840,12 +6840,12 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\stbsp_vsnprintf`](../../docs/core_catalog/bindings/text.lm2#L9318)
+- [`text.stbsp_vsnprintf`](../../docs/core_catalog/bindings/text.lm2#L9318)
 
   **Call shape [`stbsp_vsnprintf`](../../docs/core_catalog/bindings/text.lm2#L9318):**
 
   ```lm2
-  text\stb\stbsp_vsnprintf(input_buf input_count input_fmt input_va)
+  text.stb\stbsp_vsnprintf(input_buf input_count input_fmt input_va)
   ```
 
   **Implementation in header:** [stb_sprintf.h:1430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=en#line-1430) · [LMX adapter: text.lm2:9307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9307)
@@ -6858,12 +6858,12 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\stbsp_vsprintf`](../../docs/core_catalog/bindings/text.lm2#L9302)
+- [`text.stbsp_vsprintf`](../../docs/core_catalog/bindings/text.lm2#L9302)
 
   **Call shape [`stbsp_vsprintf`](../../docs/core_catalog/bindings/text.lm2#L9302):**
 
   ```lm2
-  text\stb\stbsp_vsprintf(input_buf input_fmt input_va)
+  text.stb\stbsp_vsprintf(input_buf input_fmt input_va)
   ```
 
   **Implementation in header:** [stb_sprintf.h:1472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=en#line-1472) · [LMX adapter: text.lm2:9293](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9293)
@@ -6876,12 +6876,12 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\stbsp_vsprintfcb`](../../docs/core_catalog/bindings/text.lm2#L9288)
+- [`text.stbsp_vsprintfcb`](../../docs/core_catalog/bindings/text.lm2#L9288)
 
   **Call shape [`stbsp_vsprintfcb`](../../docs/core_catalog/bindings/text.lm2#L9288):**
 
   ```lm2
-  text\stb\stbsp_vsprintfcb(input_callback input_user input_buf input_fmt input_va)
+  text.stb\stbsp_vsprintfcb(input_callback input_user input_buf input_fmt input_va)
   ```
 
   **Implementation in header:** [stb_sprintf.h:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=en#line-349) · [LMX adapter: text.lm2:9275](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9275)
@@ -6904,12 +6904,12 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 | `str`, `src`, `haystack`, `needle` | Source text or a searched range. Haystack is the text to search; needle/pattern is the substring or pattern to find. |
 | `str`, `src`, `n`, `chr`, `src1`, `src2`, `dst`, `cp` | UTF-8 text, a code point or destination string. Out_codepoint receives a decoded character; replacement supplies a replacement character/string. |
 
-- [`text\string_append_rune`](../../docs/core_catalog/bindings/text.lm2#L3334)
+- [`text.string_append_rune`](../../docs/core_catalog/bindings/text.lm2#L3334)
 
   **Call shape [`gb_string_append_rune`](../../docs/core_catalog/bindings/text.lm2#L3334):**
 
   ```lm2
-  text\gb\string_append_rune(input_str input_r)
+  text.gb\string_append_rune(input_str input_r)
   ```
 
   **Implementation in header:** [gb.h:6616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6616) · [LMX adapter: text.lm2:3327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3327)
@@ -6922,14 +6922,14 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\utf8casecmp`](../../docs/core_catalog/bindings/text.lm2#L11737)
+- [`text.utf8casecmp`](../../docs/core_catalog/bindings/text.lm2#L11737)
 
   Return less than 0, 0, greater than 0 if src1 < src2, src1 == src2, src1 > src2 respectively, case insensitive.
 
   **Call shape [`utf8casecmp`](../../docs/core_catalog/bindings/text.lm2#L11737):**
 
   ```lm2
-  text\utf8\utf8casecmp(input_src1 input_src2)
+  text.utf8\utf8casecmp(input_src1 input_src2)
   ```
 
   **Implementation in header:** [utf8.h:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-322) · [LMX adapter: text.lm2:11730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11730)
@@ -6942,14 +6942,14 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\utf8casestr`](../../docs/core_catalog/bindings/text.lm2#L11719)
+- [`text.utf8casestr`](../../docs/core_catalog/bindings/text.lm2#L11719)
 
   The position of the utf8 string needle in the utf8 string haystack, case insensitive.
 
   **Call shape [`utf8casestr`](../../docs/core_catalog/bindings/text.lm2#L11719):**
 
   ```lm2
-  text\utf8\utf8casestr(input_haystack input_needle)
+  text.utf8\utf8casestr(input_haystack input_needle)
   ```
 
   **Implementation in header:** [utf8.h:997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-997) · [LMX adapter: text.lm2:11712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11712)
@@ -6962,14 +6962,14 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\utf8cat`](../../docs/core_catalog/bindings/text.lm2#L11672)
+- [`text.utf8cat`](../../docs/core_catalog/bindings/text.lm2#L11672)
 
   Append the utf8 string src onto the utf8 string dst.
 
   **Call shape [`utf8cat`](../../docs/core_catalog/bindings/text.lm2#L11672):**
 
   ```lm2
-  text\utf8\utf8cat(input_dst input_src)
+  text.utf8\utf8cat(input_dst input_src)
   ```
 
   **Implementation in header:** [utf8.h:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-352) · [LMX adapter: text.lm2:11663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11663)
@@ -6982,14 +6982,14 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\utf8catcodepoint`](../../docs/core_catalog/bindings/text.lm2#L11658)
+- [`text.utf8catcodepoint`](../../docs/core_catalog/bindings/text.lm2#L11658)
 
   Write a codepoint to the given string, and return the address to the next place after the written codepoint. Pass how many bytes left in the buffer to n. If there is not enough space for the codepoint, this function returns null.
 
   **Call shape [`utf8catcodepoint`](../../docs/core_catalog/bindings/text.lm2#L11658):**
 
   ```lm2
-  text\utf8\utf8catcodepoint(input_str input_chr input_n)
+  text.utf8\utf8catcodepoint(input_str input_chr input_n)
   ```
 
   **Implementation in header:** [utf8.h:1265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-1265) · [LMX adapter: text.lm2:11646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11646)
@@ -7002,14 +7002,14 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\utf8chr`](../../docs/core_catalog/bindings/text.lm2#L11609)
+- [`text.utf8chr`](../../docs/core_catalog/bindings/text.lm2#L11609)
 
   Find the first match of the utf8 codepoint chr in the utf8 string src.
 
   **Call shape [`utf8chr`](../../docs/core_catalog/bindings/text.lm2#L11609):**
 
   ```lm2
-  text\utf8\utf8chr(input_src input_chr)
+  text.utf8\utf8chr(input_src input_chr)
   ```
 
   **Implementation in header:** [utf8.h:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-371) · [LMX adapter: text.lm2:11601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11601)
@@ -7022,14 +7022,14 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\utf8cmp`](../../docs/core_catalog/bindings/text.lm2#L11744)
+- [`text.utf8cmp`](../../docs/core_catalog/bindings/text.lm2#L11744)
 
   Return less than 0, 0, greater than 0 if src1 < src2, src1 == src2, src1 > src2 respectively.
 
   **Call shape [`utf8cmp`](../../docs/core_catalog/bindings/text.lm2#L11744):**
 
   ```lm2
-  text\utf8\utf8cmp(input_src1 input_src2)
+  text.utf8\utf8cmp(input_src1 input_src2)
   ```
 
   **Implementation in header:** [utf8.h:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-412) · [LMX adapter: text.lm2:11730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11730)
@@ -7042,14 +7042,14 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\utf8codepoint`](../../docs/core_catalog/bindings/text.lm2#L11485)
+- [`text.utf8codepoint`](../../docs/core_catalog/bindings/text.lm2#L11485)
 
   Sets out_codepoint to the current utf8 codepoint in str, and returns the address of the next utf8 codepoint after the current one in str.
 
   **Call shape [`utf8codepoint`](../../docs/core_catalog/bindings/text.lm2#L11485):**
 
   ```lm2
-  text\utf8\utf8codepoint(input_str input_out_codepoint)
+  text.utf8\utf8codepoint(input_str input_out_codepoint)
   ```
 
   **Implementation in header:** [utf8.h:1212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-1212) · [LMX adapter: text.lm2:11475](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11475)
@@ -7075,14 +7075,14 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
       return: int
       run:
           cursorBytes :[]char "AΩ🙂\0"
-          cursor :@text\utf8\utf8_int8_t @cursorBytes[0]
-          codepoint :text\utf8\utf8_int32_t 0
-          Standard\assert(text\utf8valid(cursor) = 0)
-          cursor := text\utf8codepoint(cursor, @codepoint)
+          cursor :@text.utf8\utf8_int8_t @cursorBytes[0]
+          codepoint :text.utf8\utf8_int32_t 0
+          Standard\assert(text.utf8valid(cursor) = 0)
+          cursor := text.utf8codepoint(cursor, @codepoint)
           Standard\assert(codepoint = 0x41)
-          cursor := text\utf8codepoint(cursor, @codepoint)
+          cursor := text.utf8codepoint(cursor, @codepoint)
           Standard\assert(codepoint = 0x3A9)
-          cursor := text\utf8codepoint(cursor, @codepoint)
+          cursor := text.utf8codepoint(cursor, @codepoint)
           Standard\assert(codepoint = 0x1F642 && cursor[0] = 0)
           Standard\puts("U+0041 U+03A9 U+1F642")
           return: 0
@@ -7092,14 +7092,14 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_walk.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_walk.lm3&lang=en&ref=main#line-1)
 
-- [`text\utf8codepointcalcsize`](../../docs/core_catalog/bindings/text.lm2#L11811)
+- [`text.utf8codepointcalcsize`](../../docs/core_catalog/bindings/text.lm2#L11811)
 
   Calculates the size of the next utf8 codepoint in str.
 
   **Call shape [`utf8codepointcalcsize`](../../docs/core_catalog/bindings/text.lm2#L11811):**
 
   ```lm2
-  text\utf8\utf8codepointcalcsize(input_str)
+  text.utf8\utf8codepointcalcsize(input_str)
   ```
 
   **Implementation in header:** [utf8.h:1237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-1237) · [LMX adapter: text.lm2:11805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11805)
@@ -7112,14 +7112,14 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\utf8codepointsize`](../../docs/core_catalog/bindings/text.lm2#L11860)
+- [`text.utf8codepointsize`](../../docs/core_catalog/bindings/text.lm2#L11860)
 
   Returns the size of the given codepoint in bytes.
 
   **Call shape [`utf8codepointsize`](../../docs/core_catalog/bindings/text.lm2#L11860):**
 
   ```lm2
-  text\utf8\utf8codepointsize(input_chr)
+  text.utf8\utf8codepointsize(input_chr)
   ```
 
   **Implementation in header:** [utf8.h:1253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-1253) · [LMX adapter: text.lm2:11854](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11854)
@@ -7132,7 +7132,7 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\utf8coll`](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_54e0658770c43c1e)
+- [`text.utf8coll`](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_54e0658770c43c1e)
 
   **Call form `utf8coll`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
@@ -7144,14 +7144,14 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\utf8cpy`](../../docs/core_catalog/bindings/text.lm2#L11679)
+- [`text.utf8cpy`](../../docs/core_catalog/bindings/text.lm2#L11679)
 
   Copy the utf8 string src onto the memory allocated in dst.
 
   **Call shape [`utf8cpy`](../../docs/core_catalog/bindings/text.lm2#L11679):**
 
   ```lm2
-  text\utf8\utf8cpy(input_dst input_src)
+  text.utf8\utf8cpy(input_dst input_src)
   ```
 
   **Implementation in header:** [utf8.h:432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-432) · [LMX adapter: text.lm2:11663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11663)
@@ -7164,14 +7164,14 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\utf8cspn`](../../docs/core_catalog/bindings/text.lm2#L11768)
+- [`text.utf8cspn`](../../docs/core_catalog/bindings/text.lm2#L11768)
 
   Number of utf8 codepoints in the utf8 string src that consists entirely of utf8 codepoints not from the utf8 string reject.
 
   **Call shape [`utf8cspn`](../../docs/core_catalog/bindings/text.lm2#L11768):**
 
   ```lm2
-  text\utf8\utf8cspn(input_src input_reject)
+  text.utf8\utf8cspn(input_src input_reject)
   ```
 
   **Implementation in header:** [utf8.h:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-448) · [LMX adapter: text.lm2:11760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11760)
@@ -7184,14 +7184,14 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\utf8dup`](../../docs/core_catalog/bindings/text.lm2#L11779)
+- [`text.utf8dup`](../../docs/core_catalog/bindings/text.lm2#L11779)
 
   Duplicate the utf8 string src by getting its size, malloc'ing a new buffer copying over the data, and returning that. Or 0 if malloc failed.
 
   **Call shape [`utf8dup`](../../docs/core_catalog/bindings/text.lm2#L11779):**
 
   ```lm2
-  text\utf8\utf8dup(input_src)
+  text.utf8\utf8dup(input_src)
   ```
 
   **Implementation in header:** [utf8.h:499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-499) · [LMX adapter: text.lm2:11772](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11772)
@@ -7204,14 +7204,14 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\utf8dup_ex`](../../docs/core_catalog/bindings/text.lm2#L11626)
+- [`text.utf8dup_ex`](../../docs/core_catalog/bindings/text.lm2#L11626)
 
   Duplicate the utf8 string src by getting its size, calling alloc_func_ptr to copy over data to a new buffer, and returning that. Or 0 if alloc_func_ptr returned null.
 
   **Call shape [`utf8dup_ex`](../../docs/core_catalog/bindings/text.lm2#L11626):**
 
   ```lm2
-  text\utf8\utf8dup_ex(input_src input_alloc_func_ptr input_user_data)
+  text.utf8\utf8dup_ex(input_src input_alloc_func_ptr input_user_data)
   ```
 
   **Implementation in header:** [utf8.h:503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-503) · [LMX adapter: text.lm2:11614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11614)
@@ -7224,7 +7224,7 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\utf8fry`](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_dc43988428ce0c5f)
+- [`text.utf8fry`](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_dc43988428ce0c5f)
 
   **Call form `utf8fry`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
@@ -7236,14 +7236,14 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\utf8islower`](../../docs/core_catalog/bindings/text.lm2#L11844)
+- [`text.utf8islower`](../../docs/core_catalog/bindings/text.lm2#L11844)
 
   Returns 1 if the given character is lowercase, or 0 if it is not.
 
   **Call shape [`utf8islower`](../../docs/core_catalog/bindings/text.lm2#L11844):**
 
   ```lm2
-  text\utf8\utf8islower(input_chr)
+  text.utf8\utf8islower(input_chr)
   ```
 
   **Implementation in header:** [utf8.h:1309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-1309) · [LMX adapter: text.lm2:11838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11838)
@@ -7256,14 +7256,14 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\utf8isupper`](../../docs/core_catalog/bindings/text.lm2#L11850)
+- [`text.utf8isupper`](../../docs/core_catalog/bindings/text.lm2#L11850)
 
   Returns 1 if the given character is uppercase, or 0 if it is not.
 
   **Call shape [`utf8isupper`](../../docs/core_catalog/bindings/text.lm2#L11850):**
 
   ```lm2
-  text\utf8\utf8isupper(input_chr)
+  text.utf8\utf8isupper(input_chr)
   ```
 
   **Implementation in header:** [utf8.h:1313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-1313) · [LMX adapter: text.lm2:11838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11838)
@@ -7276,14 +7276,14 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\utf8len`](../../docs/core_catalog/bindings/text.lm2#L11821)
+- [`text.utf8len`](../../docs/core_catalog/bindings/text.lm2#L11821)
 
   Number of utf8 codepoints in the utf8 string str, excluding the null terminating byte.
 
   **Call shape [`utf8len`](../../docs/core_catalog/bindings/text.lm2#L11821):**
 
   ```lm2
-  text\utf8\utf8len(input_str)
+  text.utf8\utf8len(input_str)
   ```
 
   **Implementation in header:** [utf8.h:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-542) · [LMX adapter: text.lm2:11815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11815)
@@ -7309,11 +7309,11 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
       return: int
       run:
           inputBytes :[]char "Привет, LMX!\0"
-          const: input :@text\utf8\utf8_int8_t @inputBytes[0]
-          Standard\assert(text\utf8valid(input) = 0)
+          const: input :@text.utf8\utf8_int8_t @inputBytes[0]
+          Standard\assert(text.utf8valid(input) = 0)
           size_t:
-              characters := text\utf8len(input)
-              bytes := text\utf8size_lazy(input)
+              characters := text.utf8len(input)
+              bytes := text.utf8size_lazy(input)
           Standard\assert(characters = 12 && bytes = 18)
           Standard\assert(characters = 12 && bytes = 18)
           Standard\puts("code points: 12, bytes: 18")
@@ -7324,14 +7324,14 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_lengths.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_lengths.lm3&lang=en&ref=main#line-1)
 
-- [`text\utf8lwr`](../../docs/core_catalog/bindings/text.lm2#L11888)
+- [`text.utf8lwr`](../../docs/core_catalog/bindings/text.lm2#L11888)
 
   Transform the given string into all lowercase codepoints.
 
   **Call shape [`utf8lwr`](../../docs/core_catalog/bindings/text.lm2#L11888):**
 
   ```lm2
-  text\utf8\utf8lwr(input_str)
+  text.utf8\utf8lwr(input_str)
   ```
 
   **Implementation in header:** [utf8.h:1317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-1317) · [LMX adapter: text.lm2:11881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11881)
@@ -7359,11 +7359,11 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
           []char:
               upperWord := "ПРИВЕТ\0"
               lowerWord := "привет\0"
-          lower :@text\utf8\utf8_int8_t text\utf8dup(@upperWord[0])
+          lower :@text.utf8\utf8_int8_t text.utf8dup(@upperWord[0])
           Standard\assert(lower != 0)
-          Standard\assert(text\utf8casecmp(@upperWord[0], @lowerWord[0]) = 0)
-          text\utf8lwr(lower)
-          Standard\assert(text\utf8cmp(lower, @lowerWord[0]) = 0)
+          Standard\assert(text.utf8casecmp(@upperWord[0], @lowerWord[0]) = 0)
+          text.utf8lwr(lower)
+          Standard\assert(text.utf8cmp(lower, @lowerWord[0]) = 0)
           Standard\puts(lower)
           Standard\free(lower)
           return: 0
@@ -7373,14 +7373,14 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_case.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_case.lm3&lang=en&ref=main#line-1)
 
-- [`text\utf8lwrcodepoint`](../../docs/core_catalog/bindings/text.lm2#L11870)
+- [`text.utf8lwrcodepoint`](../../docs/core_catalog/bindings/text.lm2#L11870)
 
   Make a codepoint lower case if possible.
 
   **Call shape [`utf8lwrcodepoint`](../../docs/core_catalog/bindings/text.lm2#L11870):**
 
   ```lm2
-  text\utf8\utf8lwrcodepoint(input_cp)
+  text.utf8\utf8lwrcodepoint(input_cp)
   ```
 
   **Implementation in header:** [utf8.h:1351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-1351) · [LMX adapter: text.lm2:11864](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11864)
@@ -7393,14 +7393,14 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\utf8makevalid`](../../docs/core_catalog/bindings/text.lm2#L11641)
+- [`text.utf8makevalid`](../../docs/core_catalog/bindings/text.lm2#L11641)
 
   Given a null-terminated string, makes the string valid by replacing invalid codepoints with a 1-byte replacement. Returns 0 on success.
 
   **Call shape [`utf8makevalid`](../../docs/core_catalog/bindings/text.lm2#L11641):**
 
   ```lm2
-  text\utf8\utf8makevalid(input_str input_replacement)
+  text.utf8\utf8makevalid(input_str input_replacement)
   ```
 
   **Implementation in header:** [utf8.h:1146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-1146) · [LMX adapter: text.lm2:11631](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11631)
@@ -7413,14 +7413,14 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\utf8ncasecmp`](../../docs/core_catalog/bindings/text.lm2#L11522)
+- [`text.utf8ncasecmp`](../../docs/core_catalog/bindings/text.lm2#L11522)
 
   Return less than 0, 0, greater than 0 if src1 < src2, src1 == src2, src1 > src2 respectively, case insensitive. Checking at most n bytes of each utf8 string.
 
   **Call shape [`utf8ncasecmp`](../../docs/core_catalog/bindings/text.lm2#L11522):**
 
   ```lm2
-  text\utf8\utf8ncasecmp(input_src1 input_src2 input_n)
+  text.utf8\utf8ncasecmp(input_src1 input_src2 input_n)
   ```
 
   **Implementation in header:** [utf8.h:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-576) · [LMX adapter: text.lm2:11512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11512)
@@ -7433,14 +7433,14 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\utf8ncat`](../../docs/core_catalog/bindings/text.lm2#L11696)
+- [`text.utf8ncat`](../../docs/core_catalog/bindings/text.lm2#L11696)
 
   Append the utf8 string src onto the utf8 string dst, writing at most n+1 bytes. Can produce an invalid utf8 string if n falls partway through a utf8 codepoint.
 
   **Call shape [`utf8ncat`](../../docs/core_catalog/bindings/text.lm2#L11696):**
 
   ```lm2
-  text\utf8\utf8ncat(input_dst input_src input_n)
+  text.utf8\utf8ncat(input_dst input_src input_n)
   ```
 
   **Implementation in header:** [utf8.h:650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-650) · [LMX adapter: text.lm2:11684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11684)
@@ -7453,14 +7453,14 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\utf8ncmp`](../../docs/core_catalog/bindings/text.lm2#L11531)
+- [`text.utf8ncmp`](../../docs/core_catalog/bindings/text.lm2#L11531)
 
   Return less than 0, 0, greater than 0 if src1 < src2, src1 == src2, src1 > src2 respectively. Checking at most n bytes of each utf8 string.
 
   **Call shape [`utf8ncmp`](../../docs/core_catalog/bindings/text.lm2#L11531):**
 
   ```lm2
-  text\utf8\utf8ncmp(input_src1 input_src2 input_n)
+  text.utf8\utf8ncmp(input_src1 input_src2 input_n)
   ```
 
   **Implementation in header:** [utf8.h:671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-671) · [LMX adapter: text.lm2:11512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11512)
@@ -7473,14 +7473,14 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\utf8ncpy`](../../docs/core_catalog/bindings/text.lm2#L11707)
+- [`text.utf8ncpy`](../../docs/core_catalog/bindings/text.lm2#L11707)
 
   Copy the utf8 string src onto the memory allocated in dst. Copies at most n bytes. If n falls partway through a utf8 codepoint, or if dst doesn't have enough room for a null terminator, the final string will be cut short to preserve utf8 validity.
 
   **Call shape [`utf8ncpy`](../../docs/core_catalog/bindings/text.lm2#L11707):**
 
   ```lm2
-  text\utf8\utf8ncpy(input_dst input_src input_n)
+  text.utf8\utf8ncpy(input_dst input_src input_n)
   ```
 
   **Implementation in header:** [utf8.h:688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-688) · [LMX adapter: text.lm2:11684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11684)
@@ -7493,14 +7493,14 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\utf8ndup`](../../docs/core_catalog/bindings/text.lm2#L11545)
+- [`text.utf8ndup`](../../docs/core_catalog/bindings/text.lm2#L11545)
 
   Similar to utf8dup, except that at most n bytes of src are copied. If src is longer than n, only n bytes are copied and a null byte is added.
 
   **Call shape [`utf8ndup`](../../docs/core_catalog/bindings/text.lm2#L11545):**
 
   ```lm2
-  text\utf8\utf8ndup(input_src input_n)
+  text.utf8\utf8ndup(input_src input_n)
   ```
 
   <details>
@@ -7520,14 +7520,14 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\utf8ndup_ex`](../../docs/core_catalog/bindings/text.lm2#L11596)
+- [`text.utf8ndup_ex`](../../docs/core_catalog/bindings/text.lm2#L11596)
 
   Similar to utf8dup, except that at most n bytes of src are copied. If src is longer than n, only n bytes are copied and a null byte is added.
 
   **Call shape [`utf8ndup_ex`](../../docs/core_catalog/bindings/text.lm2#L11596):**
 
   ```lm2
-  text\utf8\utf8ndup_ex(input_src input_n input_alloc_func_ptr input_user_data)
+  text.utf8\utf8ndup_ex(input_src input_n input_alloc_func_ptr input_user_data)
   ```
 
   <details>
@@ -7547,14 +7547,14 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\utf8nlen`](../../docs/core_catalog/bindings/text.lm2#L11569)
+- [`text.utf8nlen`](../../docs/core_catalog/bindings/text.lm2#L11569)
 
   Similar to utf8len, except that only at most n bytes of src are looked.
 
   **Call shape [`utf8nlen`](../../docs/core_catalog/bindings/text.lm2#L11569):**
 
   ```lm2
-  text\utf8\utf8nlen(input_str input_n)
+  text.utf8\utf8nlen(input_str input_n)
   ```
 
   **Implementation in header:** [utf8.h:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-546) · [LMX adapter: text.lm2:11561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11561)
@@ -7567,14 +7567,14 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\utf8nsize_lazy`](../../docs/core_catalog/bindings/text.lm2#L11577)
+- [`text.utf8nsize_lazy`](../../docs/core_catalog/bindings/text.lm2#L11577)
 
   Similar to utf8size, except that only at most n bytes of src are looked and the null terminating byte is excluded.
 
   **Call shape [`utf8nsize_lazy`](../../docs/core_catalog/bindings/text.lm2#L11577):**
 
   ```lm2
-  text\utf8\utf8nsize_lazy(input_str input_n)
+  text.utf8\utf8nsize_lazy(input_str input_n)
   ```
 
   **Implementation in header:** [utf8.h:900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-900) · [LMX adapter: text.lm2:11561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11561)
@@ -7587,14 +7587,14 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\utf8nvalid`](../../docs/core_catalog/bindings/text.lm2#L11557)
+- [`text.utf8nvalid`](../../docs/core_catalog/bindings/text.lm2#L11557)
 
   Similar to utf8valid, except that only at most n bytes of src are looked.
 
   **Call shape [`utf8nvalid`](../../docs/core_catalog/bindings/text.lm2#L11557):**
 
   ```lm2
-  text\utf8\utf8nvalid(input_str input_n)
+  text.utf8\utf8nvalid(input_str input_n)
   ```
 
   **Implementation in header:** [utf8.h:1047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-1047) · [LMX adapter: text.lm2:11549](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11549)
@@ -7607,14 +7607,14 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\utf8pbrk`](../../docs/core_catalog/bindings/text.lm2#L11791)
+- [`text.utf8pbrk`](../../docs/core_catalog/bindings/text.lm2#L11791)
 
   Locates the first occurrence in the utf8 string str of any byte in the utf8 string accept, or 0 if no match was found.
 
   **Call shape [`utf8pbrk`](../../docs/core_catalog/bindings/text.lm2#L11791):**
 
   ```lm2
-  text\utf8\utf8pbrk(input_str input_accept)
+  text.utf8\utf8pbrk(input_str input_accept)
   ```
 
   **Implementation in header:** [utf8.h:844](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-844) · [LMX adapter: text.lm2:11783](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11783)
@@ -7627,14 +7627,14 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\utf8rchr`](../../docs/core_catalog/bindings/text.lm2#L11507)
+- [`text.utf8rchr`](../../docs/core_catalog/bindings/text.lm2#L11507)
 
   Find the last match of the utf8 codepoint chr in the utf8 string src.
 
   **Call shape [`utf8rchr`](../../docs/core_catalog/bindings/text.lm2#L11507):**
 
   ```lm2
-  text\utf8\utf8rchr(input_src input_chr)
+  text.utf8\utf8rchr(input_src input_chr)
   ```
 
   **Implementation in header:** [utf8.h:772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-772) · [LMX adapter: text.lm2:11499](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11499)
@@ -7647,14 +7647,14 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\utf8rcodepoint`](../../docs/core_catalog/bindings/text.lm2#L11494)
+- [`text.utf8rcodepoint`](../../docs/core_catalog/bindings/text.lm2#L11494)
 
   Sets out_codepoint to the current utf8 codepoint in str, and returns the address of the previous utf8 codepoint before the current one in str.
 
   **Call shape [`utf8rcodepoint`](../../docs/core_catalog/bindings/text.lm2#L11494):**
 
   ```lm2
-  text\utf8\utf8rcodepoint(input_str input_out_codepoint)
+  text.utf8\utf8rcodepoint(input_str input_out_codepoint)
   ```
 
   **Implementation in header:** [utf8.h:1678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-1678) · [LMX adapter: text.lm2:11475](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11475)
@@ -7667,14 +7667,14 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\utf8size`](../../docs/core_catalog/bindings/text.lm2#L11827)
+- [`text.utf8size`](../../docs/core_catalog/bindings/text.lm2#L11827)
 
   Number of bytes in the utf8 string str, including the null terminating byte.
 
   **Call shape [`utf8size`](../../docs/core_catalog/bindings/text.lm2#L11827):**
 
   ```lm2
-  text\utf8\utf8size(input_str)
+  text.utf8\utf8size(input_str)
   ```
 
   <a id="worked-capi_c88f69cfeff3c4d1"></a>
@@ -7684,10 +7684,10 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   ```lm2
   ReadUtf8size:
-      const: str :@text\utf8\utf8_int8_t
-      return: text\utf8\utf8_nonnull_utf8_pure_size_t
+      const: str :@text.utf8\utf8_int8_t
+      return: text.utf8\utf8_nonnull_utf8_pure_size_t
       run:
-          return: text\utf8\utf8size(str)
+          return: text.utf8\utf8size(str)
   ```
 
   Calling `run` yields a `utf8_nonnull_utf8_pure_size_t` value that another method of the same input type can receive.
@@ -7702,14 +7702,14 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\utf8size_lazy`](../../docs/core_catalog/bindings/text.lm2#L11833)
+- [`text.utf8size_lazy`](../../docs/core_catalog/bindings/text.lm2#L11833)
 
   Similar to utf8size, except that the null terminating byte is excluded.
 
   **Call shape [`utf8size_lazy`](../../docs/core_catalog/bindings/text.lm2#L11833):**
 
   ```lm2
-  text\utf8\utf8size_lazy(input_str)
+  text.utf8\utf8size_lazy(input_str)
   ```
 
   **Implementation in header:** [utf8.h:896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-896) · [LMX adapter: text.lm2:11815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11815)
@@ -7722,14 +7722,14 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\utf8spn`](../../docs/core_catalog/bindings/text.lm2#L11756)
+- [`text.utf8spn`](../../docs/core_catalog/bindings/text.lm2#L11756)
 
   Number of utf8 codepoints in the utf8 string src that consists entirely of utf8 codepoints from the utf8 string accept.
 
   **Call shape [`utf8spn`](../../docs/core_catalog/bindings/text.lm2#L11756):**
 
   ```lm2
-  text\utf8\utf8spn(input_src input_accept)
+  text.utf8\utf8spn(input_src input_accept)
   ```
 
   **Implementation in header:** [utf8.h:908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-908) · [LMX adapter: text.lm2:11748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11748)
@@ -7742,14 +7742,14 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\utf8str`](../../docs/core_catalog/bindings/text.lm2#L11726)
+- [`text.utf8str`](../../docs/core_catalog/bindings/text.lm2#L11726)
 
   The position of the utf8 string needle in the utf8 string haystack.
 
   **Call shape [`utf8str`](../../docs/core_catalog/bindings/text.lm2#L11726):**
 
   ```lm2
-  text\utf8\utf8str(input_haystack input_needle)
+  text.utf8\utf8str(input_haystack input_needle)
   ```
 
   **Implementation in header:** [utf8.h:962](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-962) · [LMX adapter: text.lm2:11712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11712)
@@ -7762,14 +7762,14 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\utf8upr`](../../docs/core_catalog/bindings/text.lm2#L11895)
+- [`text.utf8upr`](../../docs/core_catalog/bindings/text.lm2#L11895)
 
   Transform the given string into all uppercase codepoints.
 
   **Call shape [`utf8upr`](../../docs/core_catalog/bindings/text.lm2#L11895):**
 
   ```lm2
-  text\utf8\utf8upr(input_str)
+  text.utf8\utf8upr(input_str)
   ```
 
   **Implementation in header:** [utf8.h:1334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-1334) · [LMX adapter: text.lm2:11881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11881)
@@ -7782,14 +7782,14 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\utf8uprcodepoint`](../../docs/core_catalog/bindings/text.lm2#L11876)
+- [`text.utf8uprcodepoint`](../../docs/core_catalog/bindings/text.lm2#L11876)
 
   Make a codepoint upper case if possible.
 
   **Call shape [`utf8uprcodepoint`](../../docs/core_catalog/bindings/text.lm2#L11876):**
 
   ```lm2
-  text\utf8\utf8uprcodepoint(input_cp)
+  text.utf8\utf8uprcodepoint(input_cp)
   ```
 
   **Implementation in header:** [utf8.h:1514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-1514) · [LMX adapter: text.lm2:11864](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11864)
@@ -7802,14 +7802,14 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\utf8valid`](../../docs/core_catalog/bindings/text.lm2#L11801)
+- [`text.utf8valid`](../../docs/core_catalog/bindings/text.lm2#L11801)
 
   Return 0 on success, or the position of the invalid utf8 codepoint on failure.
 
   **Call shape [`utf8valid`](../../docs/core_catalog/bindings/text.lm2#L11801):**
 
   ```lm2
-  text\utf8\utf8valid(input_str)
+  text.utf8\utf8valid(input_str)
   ```
 
   **Implementation in header:** [utf8.h:1043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-1043) · [LMX adapter: text.lm2:11795](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11795)
@@ -7831,8 +7831,8 @@ Size a UTF-8 string containing one euro sign, Unicode code point `U+20AC`.
 EuroSignStorage:
     return: size_t
     run:
-        codePoint :text\utf8\utf8_int32_t 0x20AC
-        bytes :size_t text\utf8\utf8codepointsize(codePoint)
+        codePoint :text.utf8\utf8_int32_t 0x20AC
+        bytes :size_t text.utf8\utf8codepointsize(codePoint)
         return: bytes + 1
 ```
 

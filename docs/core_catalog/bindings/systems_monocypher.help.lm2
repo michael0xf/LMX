@@ -34,8 +34,8 @@ C99Help_systems_monocypher:
     ---
     Fixture:
         entry :[]char "capi_4413cc7f1b85b981"
-        adapter :[]char "crypto\\crypto_verify16"
-        call :[]char "crypto\\crypto_verify16"
+        adapter :[]char "crypto.crypto_verify16"
+        call :[]char "crypto.crypto_verify16"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "a"
@@ -49,7 +49,7 @@ C99Help_systems_monocypher:
             const: @[]uint8_t: a b
             return: int
             run:
-                return: crypto\crypto_verify16(a b)
+                return: crypto.crypto_verify16(a b)
     ---
     Tests:
         file :[]char "systems_monocypher.help.lm2"

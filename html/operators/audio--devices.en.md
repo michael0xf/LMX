@@ -31,7 +31,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 | `callback`, `userdata` | Stream-processing callback and its user data. |
 | `chmap`, `count`, `gain` | `chmap` maps channels and `count` is its entry count; `gain` is linear stream gain. |
 
-- [`audio\AudioDevicePaused`](../../docs/core_catalog/bindings/audio.lm2#L57454)
+- [`audio.AudioDevicePaused`](../../docs/core_catalog/bindings/audio.lm2#L57454)
 
   Use this function to query if an audio device is paused.
 
@@ -40,7 +40,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`SDL_AudioDevicePaused`](../../docs/core_catalog/bindings/audio.lm2#L57454):**
 
   ```lm2
-  audio\sdl\AudioDevicePaused(input_devid)
+  audio.sdl\AudioDevicePaused(input_devid)
   ```
 
   <details>
@@ -72,7 +72,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\AudioStreamDevicePaused`](../../docs/core_catalog/bindings/audio.lm2#L58053)
+- [`audio.AudioStreamDevicePaused`](../../docs/core_catalog/bindings/audio.lm2#L58053)
 
   Use this function to query if an audio device associated with a stream is paused.
 
@@ -81,7 +81,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`SDL_AudioStreamDevicePaused`](../../docs/core_catalog/bindings/audio.lm2#L58053):**
 
   ```lm2
-  audio\sdl\AudioStreamDevicePaused(input_stream)
+  audio.sdl\AudioStreamDevicePaused(input_stream)
   ```
 
   <details>
@@ -109,7 +109,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\BindAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L57587)
+- [`audio.BindAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L57587)
 
   Bind a single audio stream to an audio device.
 
@@ -119,7 +119,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`SDL_BindAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L57587):**
 
   ```lm2
-  audio\sdl\BindAudioStream(input_devid input_stream)
+  audio.sdl\BindAudioStream(input_devid input_stream)
   ```
 
   <details>
@@ -148,7 +148,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\BindAudioStreams`](../../docs/core_catalog/bindings/audio.lm2#L57603)
+- [`audio.BindAudioStreams`](../../docs/core_catalog/bindings/audio.lm2#L57603)
 
   Bind a list of audio streams to an audio device.
 
@@ -158,7 +158,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`SDL_BindAudioStreams`](../../docs/core_catalog/bindings/audio.lm2#L57603):**
 
   ```lm2
-  audio\sdl\BindAudioStreams(input_devid input_streams input_num_streams)
+  audio.sdl\BindAudioStreams(input_devid input_streams input_num_streams)
   ```
 
   <details>
@@ -205,7 +205,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ClearAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58060)
+- [`audio.ClearAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58060)
 
   Clear any pending data in the stream.
 
@@ -215,7 +215,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`SDL_ClearAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58060):**
 
   ```lm2
-  audio\sdl\ClearAudioStream(input_stream)
+  audio.sdl\ClearAudioStream(input_stream)
   ```
 
   <details>
@@ -245,14 +245,14 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\CloseAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L57491)
+- [`audio.CloseAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L57491)
 
   Close a previously-opened audio device.
 
   **Call shape [`SDL_CloseAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L57491):**
 
   ```lm2
-  audio\sdl\CloseAudioDevice(input_devid)
+  audio.sdl\CloseAudioDevice(input_devid)
   ```
 
   <details>
@@ -283,7 +283,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\CreateAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58124)
+- [`audio.CreateAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58124)
 
   Create a new audio stream.
 
@@ -293,7 +293,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`SDL_CreateAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58124):**
 
   ```lm2
-  audio\sdl\CreateAudioStream(input_src_spec input_dst_spec)
+  audio.sdl\CreateAudioStream(input_src_spec input_dst_spec)
   ```
 
   <details>
@@ -330,14 +330,14 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\DestroyAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58105)
+- [`audio.DestroyAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58105)
 
   Free an audio stream.
 
   **Call shape [`SDL_DestroyAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58105):**
 
   ```lm2
-  audio\sdl\DestroyAudioStream(input_stream)
+  audio.sdl\DestroyAudioStream(input_stream)
   ```
 
   <details>
@@ -369,7 +369,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\FlushAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58068)
+- [`audio.FlushAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58068)
 
   Tell the stream that you're done sending data, and anything being buffered should be converted/resampled and made available immediately.
 
@@ -379,7 +379,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`SDL_FlushAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58068):**
 
   ```lm2
-  audio\sdl\FlushAudioStream(input_stream)
+  audio.sdl\FlushAudioStream(input_stream)
   ```
 
   <details>
@@ -407,7 +407,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\GetAudioDeviceChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57655)
+- [`audio.GetAudioDeviceChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57655)
 
   Get the current channel map of an audio device.
 
@@ -418,7 +418,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`SDL_GetAudioDeviceChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57655):**
 
   ```lm2
-  audio\sdl\GetAudioDeviceChannelMap(input_devid input_count)
+  audio.sdl\GetAudioDeviceChannelMap(input_devid input_count)
   ```
 
   <details>
@@ -448,7 +448,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\GetAudioDeviceFormat`](../../docs/core_catalog/bindings/audio.lm2#L57573)
+- [`audio.GetAudioDeviceFormat`](../../docs/core_catalog/bindings/audio.lm2#L57573)
 
   Get the current audio format of a specific audio device.
 
@@ -458,7 +458,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`SDL_GetAudioDeviceFormat`](../../docs/core_catalog/bindings/audio.lm2#L57573):**
 
   ```lm2
-  audio\sdl\GetAudioDeviceFormat(input_devid input_spec input_sample_frames)
+  audio.sdl\GetAudioDeviceFormat(input_devid input_spec input_sample_frames)
   ```
 
   <details>
@@ -499,7 +499,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\GetAudioDeviceGain`](../../docs/core_catalog/bindings/audio.lm2#L57443)
+- [`audio.GetAudioDeviceGain`](../../docs/core_catalog/bindings/audio.lm2#L57443)
 
   Get the gain of an audio device.
 
@@ -509,7 +509,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`SDL_GetAudioDeviceGain`](../../docs/core_catalog/bindings/audio.lm2#L57443):**
 
   ```lm2
-  audio\sdl\GetAudioDeviceGain(input_devid)
+  audio.sdl\GetAudioDeviceGain(input_devid)
   ```
 
   <details>
@@ -541,7 +541,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\GetAudioDeviceName`](../../docs/core_catalog/bindings/audio.lm2#L57432)
+- [`audio.GetAudioDeviceName`](../../docs/core_catalog/bindings/audio.lm2#L57432)
 
   Get the human-readable name of a specific audio device.
 
@@ -551,7 +551,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`SDL_GetAudioDeviceName`](../../docs/core_catalog/bindings/audio.lm2#L57432):**
 
   ```lm2
-  audio\sdl\GetAudioDeviceName(input_devid)
+  audio.sdl\GetAudioDeviceName(input_devid)
   ```
 
   <details>
@@ -585,7 +585,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\GetAudioStreamAvailable`](../../docs/core_catalog/bindings/audio.lm2#L58035)
+- [`audio.GetAudioStreamAvailable`](../../docs/core_catalog/bindings/audio.lm2#L58035)
 
   Get the number of converted/resampled bytes available.
 
@@ -595,7 +595,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`SDL_GetAudioStreamAvailable`](../../docs/core_catalog/bindings/audio.lm2#L58035):**
 
   ```lm2
-  audio\sdl\GetAudioStreamAvailable(input_stream)
+  audio.sdl\GetAudioStreamAvailable(input_stream)
   ```
 
   <details>
@@ -632,7 +632,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\GetAudioStreamData`](../../docs/core_catalog/bindings/audio.lm2#L57854)
+- [`audio.GetAudioStreamData`](../../docs/core_catalog/bindings/audio.lm2#L57854)
 
   Get converted/resampled data from the stream.
 
@@ -642,7 +642,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`SDL_GetAudioStreamData`](../../docs/core_catalog/bindings/audio.lm2#L57854):**
 
   ```lm2
-  audio\sdl\GetAudioStreamData(input_stream input_buf input_len)
+  audio.sdl\GetAudioStreamData(input_stream input_buf input_len)
   ```
 
   <details>
@@ -679,7 +679,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\GetAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L57994)
+- [`audio.GetAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L57994)
 
   Query an audio stream for its currently-bound device.
 
@@ -688,7 +688,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`SDL_GetAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L57994):**
 
   ```lm2
-  audio\sdl\GetAudioStreamDevice(input_stream)
+  audio.sdl\GetAudioStreamDevice(input_stream)
   ```
 
   <details>
@@ -719,7 +719,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\GetAudioStreamFormat`](../../docs/core_catalog/bindings/audio.lm2#L57838)
+- [`audio.GetAudioStreamFormat`](../../docs/core_catalog/bindings/audio.lm2#L57838)
 
   Query the current format of an audio stream.
 
@@ -729,7 +729,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`SDL_GetAudioStreamFormat`](../../docs/core_catalog/bindings/audio.lm2#L57838):**
 
   ```lm2
-  audio\sdl\GetAudioStreamFormat(input_stream input_src_spec input_dst_spec)
+  audio.sdl\GetAudioStreamFormat(input_stream input_src_spec input_dst_spec)
   ```
 
   <details>
@@ -754,7 +754,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\GetAudioStreamFrequencyRatio`](../../docs/core_catalog/bindings/audio.lm2#L58016)
+- [`audio.GetAudioStreamFrequencyRatio`](../../docs/core_catalog/bindings/audio.lm2#L58016)
 
   Get the frequency ratio of an audio stream.
 
@@ -764,7 +764,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`SDL_GetAudioStreamFrequencyRatio`](../../docs/core_catalog/bindings/audio.lm2#L58016):**
 
   ```lm2
-  audio\sdl\GetAudioStreamFrequencyRatio(input_stream)
+  audio.sdl\GetAudioStreamFrequencyRatio(input_stream)
   ```
 
   <details>
@@ -789,7 +789,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\GetAudioStreamGain`](../../docs/core_catalog/bindings/audio.lm2#L58023)
+- [`audio.GetAudioStreamGain`](../../docs/core_catalog/bindings/audio.lm2#L58023)
 
   Get the gain of an audio stream.
 
@@ -799,7 +799,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`SDL_GetAudioStreamGain`](../../docs/core_catalog/bindings/audio.lm2#L58023):**
 
   ```lm2
-  audio\sdl\GetAudioStreamGain(input_stream)
+  audio.sdl\GetAudioStreamGain(input_stream)
   ```
 
   <details>
@@ -829,7 +829,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\GetAudioStreamInputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57884)
+- [`audio.GetAudioStreamInputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57884)
 
   Get the current input channel map of an audio stream.
 
@@ -840,7 +840,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`SDL_GetAudioStreamInputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57884):**
 
   ```lm2
-  audio\sdl\GetAudioStreamInputChannelMap(input_stream input_count)
+  audio.sdl\GetAudioStreamInputChannelMap(input_stream input_count)
   ```
 
   <details>
@@ -871,7 +871,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\GetAudioStreamOutputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57893)
+- [`audio.GetAudioStreamOutputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57893)
 
   Get the current output channel map of an audio stream.
 
@@ -882,7 +882,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`SDL_GetAudioStreamOutputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57893):**
 
   ```lm2
-  audio\sdl\GetAudioStreamOutputChannelMap(input_stream input_count)
+  audio.sdl\GetAudioStreamOutputChannelMap(input_stream input_count)
   ```
 
   <details>
@@ -913,7 +913,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\GetAudioStreamProperties`](../../docs/core_catalog/bindings/audio.lm2#L58005)
+- [`audio.GetAudioStreamProperties`](../../docs/core_catalog/bindings/audio.lm2#L58005)
 
   Get the properties associated with an audio stream.
 
@@ -923,7 +923,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`SDL_GetAudioStreamProperties`](../../docs/core_catalog/bindings/audio.lm2#L58005):**
 
   ```lm2
-  audio\sdl\GetAudioStreamProperties(input_stream)
+  audio.sdl\GetAudioStreamProperties(input_stream)
   ```
 
   <details>
@@ -956,7 +956,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\GetAudioStreamQueued`](../../docs/core_catalog/bindings/audio.lm2#L58042)
+- [`audio.GetAudioStreamQueued`](../../docs/core_catalog/bindings/audio.lm2#L58042)
 
   Get the number of bytes currently queued.
 
@@ -966,7 +966,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`SDL_GetAudioStreamQueued`](../../docs/core_catalog/bindings/audio.lm2#L58042):**
 
   ```lm2
-  audio\sdl\GetAudioStreamQueued(input_stream)
+  audio.sdl\GetAudioStreamQueued(input_stream)
   ```
 
   <details>
@@ -1015,7 +1015,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\LockAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58075)
+- [`audio.LockAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58075)
 
   Lock an audio stream for serialized access.
 
@@ -1025,7 +1025,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`SDL_LockAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58075):**
 
   ```lm2
-  audio\sdl\LockAudioStream(input_stream)
+  audio.sdl\LockAudioStream(input_stream)
   ```
 
   <details>
@@ -1072,7 +1072,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\OpenAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L57618)
+- [`audio.OpenAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L57618)
 
   Open a specific audio device.
 
@@ -1082,7 +1082,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`SDL_OpenAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L57618):**
 
   ```lm2
-  audio\sdl\OpenAudioDevice(input_devid input_spec)
+  audio.sdl\OpenAudioDevice(input_devid input_spec)
   ```
 
   <details>
@@ -1162,7 +1162,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\OpenAudioDeviceStream`](../../docs/core_catalog/bindings/audio.lm2#L57640)
+- [`audio.OpenAudioDeviceStream`](../../docs/core_catalog/bindings/audio.lm2#L57640)
 
   Convenience function for straightforward audio init for the common case.
 
@@ -1174,7 +1174,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`SDL_OpenAudioDeviceStream`](../../docs/core_catalog/bindings/audio.lm2#L57640):**
 
   ```lm2
-  audio\sdl\OpenAudioDeviceStream(input_devid input_spec input_callback input_userdata)
+  audio.sdl\OpenAudioDeviceStream(input_devid input_spec input_callback input_userdata)
   ```
 
   <details>
@@ -1234,7 +1234,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\PauseAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L57475)
+- [`audio.PauseAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L57475)
 
   Use this function to pause audio playback on a specified device.
 
@@ -1244,7 +1244,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`SDL_PauseAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L57475):**
 
   ```lm2
-  audio\sdl\PauseAudioDevice(input_devid)
+  audio.sdl\PauseAudioDevice(input_devid)
   ```
 
   <a id="worked-capi_069709219ee901c5"></a>
@@ -1254,10 +1254,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   ```lm2
   PausePlayback:
-      device :audio\sdl\SDL_AudioDeviceID
+      device :audio.sdl\SDL_AudioDeviceID
       return: native_bool
       run:
-          return: audio\sdl\PauseAudioDevice(device)
+          return: audio.sdl\PauseAudioDevice(device)
   ```
 
   True means playback is paused. Pass the same identifier to SDL_ResumeAudioDevice to resume.
@@ -1299,7 +1299,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\PauseAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L58082)
+- [`audio.PauseAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L58082)
 
   Use this function to pause audio playback on the audio device associated with an audio stream.
 
@@ -1309,7 +1309,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`SDL_PauseAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L58082):**
 
   ```lm2
-  audio\sdl\PauseAudioStreamDevice(input_stream)
+  audio.sdl\PauseAudioStreamDevice(input_stream)
   ```
 
   <details>
@@ -1341,7 +1341,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\PutAudioStreamData`](../../docs/core_catalog/bindings/audio.lm2#L57763)
+- [`audio.PutAudioStreamData`](../../docs/core_catalog/bindings/audio.lm2#L57763)
 
   Add data to the stream.
 
@@ -1351,7 +1351,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`SDL_PutAudioStreamData`](../../docs/core_catalog/bindings/audio.lm2#L57763):**
 
   ```lm2
-  audio\sdl\PutAudioStreamData(input_stream input_buf input_len)
+  audio.sdl\PutAudioStreamData(input_stream input_buf input_len)
   ```
 
   <details>
@@ -1388,7 +1388,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\PutAudioStreamDataNoCopy`](../../docs/core_catalog/bindings/audio.lm2#L57784)
+- [`audio.PutAudioStreamDataNoCopy`](../../docs/core_catalog/bindings/audio.lm2#L57784)
 
   Add external data to an audio stream without copying it.
 
@@ -1398,7 +1398,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`SDL_PutAudioStreamDataNoCopy`](../../docs/core_catalog/bindings/audio.lm2#L57784):**
 
   ```lm2
-  audio\sdl\PutAudioStreamDataNoCopy(input_stream input_buf input_len input_callback input_userdata)
+  audio.sdl\PutAudioStreamDataNoCopy(input_stream input_buf input_len input_callback input_userdata)
   ```
 
   <details>
@@ -1448,7 +1448,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\PutAudioStreamPlanarData`](../../docs/core_catalog/bindings/audio.lm2#L57747)
+- [`audio.PutAudioStreamPlanarData`](../../docs/core_catalog/bindings/audio.lm2#L57747)
 
   Add data to the stream with each channel in a separate array.
 
@@ -1458,7 +1458,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`SDL_PutAudioStreamPlanarData`](../../docs/core_catalog/bindings/audio.lm2#L57747):**
 
   ```lm2
-  audio\sdl\PutAudioStreamPlanarData(input_stream input_channel_buffers input_num_channels input_num_samples)
+  audio.sdl\PutAudioStreamPlanarData(input_stream input_channel_buffers input_num_channels input_num_samples)
   ```
 
   <details>
@@ -1515,7 +1515,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ResumeAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L57482)
+- [`audio.ResumeAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L57482)
 
   Use this function to unpause audio playback on a specified device.
 
@@ -1525,7 +1525,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`SDL_ResumeAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L57482):**
 
   ```lm2
-  audio\sdl\ResumeAudioDevice(input_devid)
+  audio.sdl\ResumeAudioDevice(input_devid)
   ```
 
   <details>
@@ -1562,7 +1562,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ResumeAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L58089)
+- [`audio.ResumeAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L58089)
 
   Use this function to unpause audio playback on the audio device associated with an audio stream.
 
@@ -1572,7 +1572,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`SDL_ResumeAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L58089):**
 
   ```lm2
-  audio\sdl\ResumeAudioStreamDevice(input_stream)
+  audio.sdl\ResumeAudioStreamDevice(input_stream)
   ```
 
   <details>
@@ -1603,7 +1603,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\SetAudioDeviceGain`](../../docs/core_catalog/bindings/audio.lm2#L57557)
+- [`audio.SetAudioDeviceGain`](../../docs/core_catalog/bindings/audio.lm2#L57557)
 
   Change the gain of an audio device.
 
@@ -1613,7 +1613,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`SDL_SetAudioDeviceGain`](../../docs/core_catalog/bindings/audio.lm2#L57557):**
 
   ```lm2
-  audio\sdl\SetAudioDeviceGain(input_devid input_gain)
+  audio.sdl\SetAudioDeviceGain(input_devid input_gain)
   ```
 
   <details>
@@ -1656,7 +1656,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\SetAudioStreamFormat`](../../docs/core_catalog/bindings/audio.lm2#L57869)
+- [`audio.SetAudioStreamFormat`](../../docs/core_catalog/bindings/audio.lm2#L57869)
 
   Change the input and output formats of an audio stream.
 
@@ -1666,7 +1666,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`SDL_SetAudioStreamFormat`](../../docs/core_catalog/bindings/audio.lm2#L57869):**
 
   ```lm2
-  audio\sdl\SetAudioStreamFormat(input_stream input_src_spec input_dst_spec)
+  audio.sdl\SetAudioStreamFormat(input_stream input_src_spec input_dst_spec)
   ```
 
   <details>
@@ -1711,7 +1711,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\SetAudioStreamFrequencyRatio`](../../docs/core_catalog/bindings/audio.lm2#L57811)
+- [`audio.SetAudioStreamFrequencyRatio`](../../docs/core_catalog/bindings/audio.lm2#L57811)
 
   Change the frequency ratio of an audio stream.
 
@@ -1721,7 +1721,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`SDL_SetAudioStreamFrequencyRatio`](../../docs/core_catalog/bindings/audio.lm2#L57811):**
 
   ```lm2
-  audio\sdl\SetAudioStreamFrequencyRatio(input_stream input_ratio)
+  audio.sdl\SetAudioStreamFrequencyRatio(input_stream input_ratio)
   ```
 
   <details>
@@ -1756,7 +1756,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\SetAudioStreamGain`](../../docs/core_catalog/bindings/audio.lm2#L57798)
+- [`audio.SetAudioStreamGain`](../../docs/core_catalog/bindings/audio.lm2#L57798)
 
   Change the gain of an audio stream.
 
@@ -1766,7 +1766,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`SDL_SetAudioStreamGain`](../../docs/core_catalog/bindings/audio.lm2#L57798):**
 
   ```lm2
-  audio\sdl\SetAudioStreamGain(input_stream input_gain)
+  audio.sdl\SetAudioStreamGain(input_stream input_gain)
   ```
 
   <details>
@@ -1799,7 +1799,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\SetAudioStreamGetCallback`](../../docs/core_catalog/bindings/audio.lm2#L57695)
+- [`audio.SetAudioStreamGetCallback`](../../docs/core_catalog/bindings/audio.lm2#L57695)
 
   Set a callback that runs when data is requested from an audio stream.
 
@@ -1809,7 +1809,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`SDL_SetAudioStreamGetCallback`](../../docs/core_catalog/bindings/audio.lm2#L57695):**
 
   ```lm2
-  audio\sdl\SetAudioStreamGetCallback(input_stream input_callback input_userdata)
+  audio.sdl\SetAudioStreamGetCallback(input_stream input_callback input_userdata)
   ```
 
   <details>
@@ -1860,7 +1860,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\SetAudioStreamInputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57721)
+- [`audio.SetAudioStreamInputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57721)
 
   Set the current input channel map of an audio stream.
 
@@ -1870,7 +1870,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`SDL_SetAudioStreamInputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57721):**
 
   ```lm2
-  audio\sdl\SetAudioStreamInputChannelMap(input_stream input_chmap input_count)
+  audio.sdl\SetAudioStreamInputChannelMap(input_stream input_chmap input_count)
   ```
 
   <details>
@@ -1937,7 +1937,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\SetAudioStreamOutputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57730)
+- [`audio.SetAudioStreamOutputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57730)
 
   Set the current output channel map of an audio stream.
 
@@ -1947,7 +1947,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`SDL_SetAudioStreamOutputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57730):**
 
   ```lm2
-  audio\sdl\SetAudioStreamOutputChannelMap(input_stream input_chmap input_count)
+  audio.sdl\SetAudioStreamOutputChannelMap(input_stream input_chmap input_count)
   ```
 
   <details>
@@ -2012,7 +2012,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\SetAudioStreamPutCallback`](../../docs/core_catalog/bindings/audio.lm2#L57705)
+- [`audio.SetAudioStreamPutCallback`](../../docs/core_catalog/bindings/audio.lm2#L57705)
 
   Set a callback that runs when data is added to an audio stream.
 
@@ -2022,7 +2022,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`SDL_SetAudioStreamPutCallback`](../../docs/core_catalog/bindings/audio.lm2#L57705):**
 
   ```lm2
-  audio\sdl\SetAudioStreamPutCallback(input_stream input_callback input_userdata)
+  audio.sdl\SetAudioStreamPutCallback(input_stream input_callback input_userdata)
   ```
 
   <details>
@@ -2076,14 +2076,14 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\UnbindAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58111)
+- [`audio.UnbindAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58111)
 
   Unbind a single audio stream from its audio device.
 
   **Call shape [`SDL_UnbindAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58111):**
 
   ```lm2
-  audio\sdl\UnbindAudioStream(input_stream)
+  audio.sdl\UnbindAudioStream(input_stream)
   ```
 
   <details>
@@ -2110,14 +2110,14 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\UnbindAudioStreams`](../../docs/core_catalog/bindings/audio.lm2#L57823)
+- [`audio.UnbindAudioStreams`](../../docs/core_catalog/bindings/audio.lm2#L57823)
 
   Unbind a list of audio streams from their audio devices.
 
   **Call shape [`SDL_UnbindAudioStreams`](../../docs/core_catalog/bindings/audio.lm2#L57823):**
 
   ```lm2
-  audio\sdl\UnbindAudioStreams(input_streams input_num_streams)
+  audio.sdl\UnbindAudioStreams(input_streams input_num_streams)
   ```
 
   <details>
@@ -2149,7 +2149,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\UnlockAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58096)
+- [`audio.UnlockAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58096)
 
   Unlock an audio stream for serialized access.
 
@@ -2159,7 +2159,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`SDL_UnlockAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58096):**
 
   ```lm2
-  audio\sdl\UnlockAudioStream(input_stream)
+  audio.sdl\UnlockAudioStream(input_stream)
   ```
 
   <details>
@@ -2186,7 +2186,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_device_config_init`](../../docs/core_catalog/bindings/audio.lm2#L39643)
+- [`audio.ma_device_config_init`](../../docs/core_catalog/bindings/audio.lm2#L39643)
 
   Initializes a device config with default settings.
 
@@ -2213,7 +2213,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`ma_device_config_init`](../../docs/core_catalog/bindings/audio.lm2#L39643):**
 
   ```lm2
-  audio\miniaudio\ma_device_config_init(input_deviceType)
+  audio.miniaudio\ma_device_config_init(input_deviceType)
   ```
 
   <details>
@@ -2285,14 +2285,14 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_device_get_context`](../../docs/core_catalog/bindings/audio.lm2#L51095)
+- [`audio.ma_device_get_context`](../../docs/core_catalog/bindings/audio.lm2#L51095)
 
   Retrieves a pointer to the context that owns the given device.
 
   **Call shape [`ma_device_get_context`](../../docs/core_catalog/bindings/audio.lm2#L51095):**
 
   ```lm2
-  audio\miniaudio\ma_device_get_context(input_pDevice)
+  audio.miniaudio\ma_device_get_context(input_pDevice)
   ```
 
   **Implementation in header:** [miniaudio.h:44367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44367) · [LMX adapter: audio.lm2:51088](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51088)
@@ -2305,14 +2305,14 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_device_get_info`](../../docs/core_catalog/bindings/audio.lm2#L44909)
+- [`audio.ma_device_get_info`](../../docs/core_catalog/bindings/audio.lm2#L44909)
 
   Retrieves information about the device.
 
   **Call shape [`ma_device_get_info`](../../docs/core_catalog/bindings/audio.lm2#L44909):**
 
   ```lm2
-  audio\miniaudio\ma_device_get_info(input_pDevice input_type input_pDeviceInfo)
+  audio.miniaudio\ma_device_get_info(input_pDevice input_type input_pDeviceInfo)
   ```
 
   <details>
@@ -2356,14 +2356,14 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_device_get_log`](../../docs/core_catalog/bindings/audio.lm2#L51106)
+- [`audio.ma_device_get_log`](../../docs/core_catalog/bindings/audio.lm2#L51106)
 
   Helper function for retrieving the log object associated with the context that owns this device.
 
   **Call shape [`ma_device_get_log`](../../docs/core_catalog/bindings/audio.lm2#L51106):**
 
   ```lm2
-  audio\miniaudio\ma_device_get_log(input_pDevice)
+  audio.miniaudio\ma_device_get_log(input_pDevice)
   ```
 
   **Implementation in header:** [miniaudio.h:44376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44376) · [LMX adapter: audio.lm2:51099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51099)
@@ -2376,14 +2376,14 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_device_get_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L44956)
+- [`audio.ma_device_get_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L44956)
 
   Retrieves the master volume factor for the device.
 
   **Call shape [`ma_device_get_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L44956):**
 
   ```lm2
-  audio\miniaudio\ma_device_get_master_volume(input_pDevice input_pVolume)
+  audio.miniaudio\ma_device_get_master_volume(input_pDevice input_pVolume)
   ```
 
   <details>
@@ -2433,14 +2433,14 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_device_get_master_volume_db`](../../docs/core_catalog/bindings/audio.lm2#L44943)
+- [`audio.ma_device_get_master_volume_db`](../../docs/core_catalog/bindings/audio.lm2#L44943)
 
   Retrieves the master gain in decibels.
 
   **Call shape [`ma_device_get_master_volume_db`](../../docs/core_catalog/bindings/audio.lm2#L44943):**
 
   ```lm2
-  audio\miniaudio\ma_device_get_master_volume_db(input_pDevice input_pGainDB)
+  audio.miniaudio\ma_device_get_master_volume_db(input_pDevice input_pGainDB)
   ```
 
   <details>
@@ -2490,14 +2490,14 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_device_get_name`](../../docs/core_catalog/bindings/audio.lm2#L44873)
+- [`audio.ma_device_get_name`](../../docs/core_catalog/bindings/audio.lm2#L44873)
 
   Retrieves the name of the device.
 
   **Call shape [`ma_device_get_name`](../../docs/core_catalog/bindings/audio.lm2#L44873):**
 
   ```lm2
-  audio\miniaudio\ma_device_get_name(input_pDevice input_type input_pName input_nameCap input_pLengthNotIncludingNullTerminator)
+  audio.miniaudio\ma_device_get_name(input_pDevice input_type input_pName input_nameCap input_pLengthNotIncludingNullTerminator)
   ```
 
   <details>
@@ -2557,14 +2557,14 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_device_get_state`](../../docs/core_catalog/bindings/audio.lm2#L49927)
+- [`audio.ma_device_get_state`](../../docs/core_catalog/bindings/audio.lm2#L49927)
 
   Retrieves the state of the device.
 
   **Call shape [`ma_device_get_state`](../../docs/core_catalog/bindings/audio.lm2#L49927):**
 
   ```lm2
-  audio\miniaudio\ma_device_get_state(input_pDevice)
+  audio.miniaudio\ma_device_get_state(input_pDevice)
   ```
 
   <details>
@@ -2626,14 +2626,14 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_device_handle_backend_data_callback`](../../docs/core_catalog/bindings/audio.lm2#L44929)
+- [`audio.ma_device_handle_backend_data_callback`](../../docs/core_catalog/bindings/audio.lm2#L44929)
 
   Called from the data callback of asynchronous backends to allow miniaudio to process the data and fire the miniaudio data callback.
 
   **Call shape [`ma_device_handle_backend_data_callback`](../../docs/core_catalog/bindings/audio.lm2#L44929):**
 
   ```lm2
-  audio\miniaudio\ma_device_handle_backend_data_callback(input_pDevice input_pOutput input_pInput input_frameCount)
+  audio.miniaudio\ma_device_handle_backend_data_callback(input_pDevice input_pOutput input_pInput input_frameCount)
   ```
 
   <details>
@@ -2688,12 +2688,12 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_device_id_equal`](../../docs/core_catalog/bindings/audio.lm2#L49940)
+- [`audio.ma_device_id_equal`](../../docs/core_catalog/bindings/audio.lm2#L49940)
 
   **Call shape [`ma_device_id_equal`](../../docs/core_catalog/bindings/audio.lm2#L49940):**
 
   ```lm2
-  audio\miniaudio\ma_device_id_equal(input_pA input_pB)
+  audio.miniaudio\ma_device_id_equal(input_pA input_pB)
   ```
 
   **Implementation in header:** [miniaudio.h:43332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43332) · [LMX adapter: audio.lm2:49932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49932)
@@ -2706,7 +2706,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_device_init`](../../docs/core_catalog/bindings/audio.lm2#L44260)
+- [`audio.ma_device_init`](../../docs/core_catalog/bindings/audio.lm2#L44260)
 
   Initializes a device.
 
@@ -2733,7 +2733,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`ma_device_init`](../../docs/core_catalog/bindings/audio.lm2#L44260):**
 
   ```lm2
-  audio\miniaudio\ma_device_init(input_pContext input_pConfig input_pDevice)
+  audio.miniaudio\ma_device_init(input_pContext input_pConfig input_pDevice)
   ```
 
   <details>
@@ -3074,14 +3074,14 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_device_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L39886)
+- [`audio.ma_device_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L39886)
 
   Initializes a device without a context, with extra parameters for controlling the configuration of the internal self-managed context.
 
   **Call shape [`ma_device_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L39886):**
 
   ```lm2
-  audio\miniaudio\ma_device_init_ex(input_backends input_backendCount input_pContextConfig input_pConfig input_pDevice)
+  audio.miniaudio\ma_device_init_ex(input_backends input_backendCount input_pContextConfig input_pConfig input_pDevice)
   ```
 
   <details>
@@ -3146,14 +3146,14 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_device_is_started`](../../docs/core_catalog/bindings/audio.lm2#L49917)
+- [`audio.ma_device_is_started`](../../docs/core_catalog/bindings/audio.lm2#L49917)
 
   Determines whether or not the device is started.
 
   **Call shape [`ma_device_is_started`](../../docs/core_catalog/bindings/audio.lm2#L49917):**
 
   ```lm2
-  audio\miniaudio\ma_device_is_started(input_pDevice)
+  audio.miniaudio\ma_device_is_started(input_pDevice)
   ```
 
   <details>
@@ -3194,12 +3194,12 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_device_job_thread_config_init`](../../docs/core_catalog/bindings/audio.lm2#L49673)
+- [`audio.ma_device_job_thread_config_init`](../../docs/core_catalog/bindings/audio.lm2#L49673)
 
   **Call shape [`ma_device_job_thread_config_init`](../../docs/core_catalog/bindings/audio.lm2#L49673):**
 
   ```lm2
-  audio\miniaudio\ma_device_job_thread_config_init()
+  audio.miniaudio\ma_device_job_thread_config_init()
   ```
 
   **Implementation in header:** [miniaudio.h:43207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43207) · [LMX adapter: audio.lm2:49668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49668)
@@ -3212,12 +3212,12 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`audio\ma_device_job_thread_init`](../../docs/core_catalog/bindings/audio.lm2#L42031)
+- [`audio.ma_device_job_thread_init`](../../docs/core_catalog/bindings/audio.lm2#L42031)
 
   **Call shape [`ma_device_job_thread_init`](../../docs/core_catalog/bindings/audio.lm2#L42031):**
 
   ```lm2
-  audio\miniaudio\ma_device_job_thread_init(input_pConfig input_pAllocationCallbacks input_pJobThread)
+  audio.miniaudio\ma_device_job_thread_init(input_pConfig input_pAllocationCallbacks input_pJobThread)
   ```
 
   **Implementation in header:** [miniaudio.h:43244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43244) · [LMX adapter: audio.lm2:42019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42019)
@@ -3230,12 +3230,12 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`audio\ma_device_job_thread_next`](../../docs/core_catalog/bindings/audio.lm2#L44852)
+- [`audio.ma_device_job_thread_next`](../../docs/core_catalog/bindings/audio.lm2#L44852)
 
   **Call shape [`ma_device_job_thread_next`](../../docs/core_catalog/bindings/audio.lm2#L44852):**
 
   ```lm2
-  audio\miniaudio\ma_device_job_thread_next(input_pJobThread input_pJob)
+  audio.miniaudio\ma_device_job_thread_next(input_pJobThread input_pJob)
   ```
 
   **Implementation in header:** [miniaudio.h:43316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43316) · [LMX adapter: audio.lm2:44843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44843)
@@ -3248,12 +3248,12 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`audio\ma_device_job_thread_post`](../../docs/core_catalog/bindings/audio.lm2#L44838)
+- [`audio.ma_device_job_thread_post`](../../docs/core_catalog/bindings/audio.lm2#L44838)
 
   **Call shape [`ma_device_job_thread_post`](../../docs/core_catalog/bindings/audio.lm2#L44838):**
 
   ```lm2
-  audio\miniaudio\ma_device_job_thread_post(input_pJobThread input_pJob)
+  audio.miniaudio\ma_device_job_thread_post(input_pJobThread input_pJob)
   ```
 
   **Implementation in header:** [miniaudio.h:43307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43307) · [LMX adapter: audio.lm2:44829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44829)
@@ -3266,12 +3266,12 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`audio\ma_device_job_thread_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44824)
+- [`audio.ma_device_job_thread_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44824)
 
   **Call shape [`ma_device_job_thread_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44824):**
 
   ```lm2
-  audio\miniaudio\ma_device_job_thread_uninit(input_pJobThread input_pAllocationCallbacks)
+  audio.miniaudio\ma_device_job_thread_uninit(input_pJobThread input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [miniaudio.h:43286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43286) · [LMX adapter: audio.lm2:44816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44816)
@@ -3284,14 +3284,14 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`audio\ma_device_post_init`](../../docs/core_catalog/bindings/audio.lm2#L44892)
+- [`audio.ma_device_post_init`](../../docs/core_catalog/bindings/audio.lm2#L44892)
 
   Performs post backend initialization routines for setting up internal data conversion.
 
   **Call shape [`ma_device_post_init`](../../docs/core_catalog/bindings/audio.lm2#L44892):**
 
   ```lm2
-  audio\miniaudio\ma_device_post_init(input_pDevice input_deviceType input_pPlaybackDescriptor input_pCaptureDescriptor)
+  audio.miniaudio\ma_device_post_init(input_pDevice input_deviceType input_pPlaybackDescriptor input_pCaptureDescriptor)
   ```
 
   <details>
@@ -3347,14 +3347,14 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_device_set_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L44811)
+- [`audio.ma_device_set_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L44811)
 
   Sets the master volume factor for the device.
 
   **Call shape [`ma_device_set_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L44811):**
 
   ```lm2
-  audio\miniaudio\ma_device_set_master_volume(input_pDevice input_volume)
+  audio.miniaudio\ma_device_set_master_volume(input_pDevice input_volume)
   ```
 
   <details>
@@ -3409,14 +3409,14 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_device_set_master_volume_db`](../../docs/core_catalog/bindings/audio.lm2#L44799)
+- [`audio.ma_device_set_master_volume_db`](../../docs/core_catalog/bindings/audio.lm2#L44799)
 
   Sets the master volume for the device as gain in decibels.
 
   **Call shape [`ma_device_set_master_volume_db`](../../docs/core_catalog/bindings/audio.lm2#L44799):**
 
   ```lm2
-  audio\miniaudio\ma_device_set_master_volume_db(input_pDevice input_gainDB)
+  audio.miniaudio\ma_device_set_master_volume_db(input_pDevice input_gainDB)
   ```
 
   <details>
@@ -3470,7 +3470,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_device_start`](../../docs/core_catalog/bindings/audio.lm2#L51078)
+- [`audio.ma_device_start`](../../docs/core_catalog/bindings/audio.lm2#L51078)
 
   Starts the device. For playback devices this begins playback. For capture devices it begins recording.
 
@@ -3497,7 +3497,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`ma_device_start`](../../docs/core_catalog/bindings/audio.lm2#L51078):**
 
   ```lm2
-  audio\miniaudio\ma_device_start(input_pDevice)
+  audio.miniaudio\ma_device_start(input_pDevice)
   ```
 
   <details>
@@ -3547,14 +3547,14 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_device_stop`](../../docs/core_catalog/bindings/audio.lm2#L51084)
+- [`audio.ma_device_stop`](../../docs/core_catalog/bindings/audio.lm2#L51084)
 
   Stops the device. For playback devices this stops playback. For capture devices it stops recording.
 
   **Call shape [`ma_device_stop`](../../docs/core_catalog/bindings/audio.lm2#L51084):**
 
   ```lm2
-  audio\miniaudio\ma_device_stop(input_pDevice)
+  audio.miniaudio\ma_device_stop(input_pDevice)
   ```
 
   <details>
@@ -3607,7 +3607,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_device_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51115)
+- [`audio.ma_device_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51115)
 
   Uninitializes a device.
 
@@ -3634,7 +3634,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`ma_device_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51115):**
 
   ```lm2
-  audio\miniaudio\ma_device_uninit(input_pDevice)
+  audio.miniaudio\ma_device_uninit(input_pDevice)
   ```
 
   <details>
@@ -3686,7 +3686,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 | `pDeviceInfo`, `ppPlaybackDeviceInfos`, `pPlaybackDeviceCount`, `ppCaptureDeviceInfos`, `pCaptureDeviceCount` | Enumeration outputs: playback/capture device information and the corresponding array counts. |
 | `callback`, `pUserData` | Device-enumeration callback and user data. |
 
-- [`audio\GetAudioDriver`](../../docs/core_catalog/bindings/audio.lm2#L57527)
+- [`audio.GetAudioDriver`](../../docs/core_catalog/bindings/audio.lm2#L57527)
 
   Use this function to get the name of a built in audio driver.
 
@@ -3696,7 +3696,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`SDL_GetAudioDriver`](../../docs/core_catalog/bindings/audio.lm2#L57527):**
 
   ```lm2
-  audio\sdl\GetAudioDriver(input_index)
+  audio.sdl\GetAudioDriver(input_index)
   ```
 
   <details>
@@ -3728,7 +3728,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\GetAudioPlaybackDevices`](../../docs/core_catalog/bindings/audio.lm2#L58137)
+- [`audio.GetAudioPlaybackDevices`](../../docs/core_catalog/bindings/audio.lm2#L58137)
 
   Get a list of currently-connected audio playback devices.
 
@@ -3739,7 +3739,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`SDL_GetAudioPlaybackDevices`](../../docs/core_catalog/bindings/audio.lm2#L58137):**
 
   ```lm2
-  audio\sdl\GetAudioPlaybackDevices(input_count)
+  audio.sdl\GetAudioPlaybackDevices(input_count)
   ```
 
   <details>
@@ -3775,7 +3775,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\GetAudioRecordingDevices`](../../docs/core_catalog/bindings/audio.lm2#L58145)
+- [`audio.GetAudioRecordingDevices`](../../docs/core_catalog/bindings/audio.lm2#L58145)
 
   Get a list of currently-connected audio recording devices.
 
@@ -3786,7 +3786,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`SDL_GetAudioRecordingDevices`](../../docs/core_catalog/bindings/audio.lm2#L58145):**
 
   ```lm2
-  audio\sdl\GetAudioRecordingDevices(input_count)
+  audio.sdl\GetAudioRecordingDevices(input_count)
   ```
 
   <details>
@@ -3822,7 +3822,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\GetCurrentAudioDriver`](../../docs/core_catalog/bindings/audio.lm2#L57972)
+- [`audio.GetCurrentAudioDriver`](../../docs/core_catalog/bindings/audio.lm2#L57972)
 
   Get the name of the current audio driver.
 
@@ -3832,7 +3832,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`SDL_GetCurrentAudioDriver`](../../docs/core_catalog/bindings/audio.lm2#L57972):**
 
   ```lm2
-  audio\sdl\GetCurrentAudioDriver()
+  audio.sdl\GetCurrentAudioDriver()
   ```
 
   <details>
@@ -3858,7 +3858,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\GetNumAudioDrivers`](../../docs/core_catalog/bindings/audio.lm2#L57982)
+- [`audio.GetNumAudioDrivers`](../../docs/core_catalog/bindings/audio.lm2#L57982)
 
   Use this function to get the number of built-in audio drivers.
 
@@ -3867,7 +3867,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`SDL_GetNumAudioDrivers`](../../docs/core_catalog/bindings/audio.lm2#L57982):**
 
   ```lm2
-  audio\sdl\GetNumAudioDrivers()
+  audio.sdl\GetNumAudioDrivers()
   ```
 
   <a id="worked-capi_d863c631c07a84cc"></a>
@@ -3879,7 +3879,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   HasAudioDriver:
       return: int
       run:
-          count :int audio\sdl\GetNumAudioDrivers()
+          count :int audio.sdl\GetNumAudioDrivers()
           return: count > 0
   ```
 
@@ -3916,7 +3916,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\IsAudioDevicePhysical`](../../docs/core_catalog/bindings/audio.lm2#L57461)
+- [`audio.IsAudioDevicePhysical`](../../docs/core_catalog/bindings/audio.lm2#L57461)
 
   Determine if an audio device is physical (instead of logical).
 
@@ -3925,7 +3925,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`SDL_IsAudioDevicePhysical`](../../docs/core_catalog/bindings/audio.lm2#L57461):**
 
   ```lm2
-  audio\sdl\IsAudioDevicePhysical(input_devid)
+  audio.sdl\IsAudioDevicePhysical(input_devid)
   ```
 
   <details>
@@ -3960,7 +3960,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\IsAudioDevicePlayback`](../../docs/core_catalog/bindings/audio.lm2#L57468)
+- [`audio.IsAudioDevicePlayback`](../../docs/core_catalog/bindings/audio.lm2#L57468)
 
   Determine if an audio device is a playback device (instead of recording).
 
@@ -3969,7 +3969,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`SDL_IsAudioDevicePlayback`](../../docs/core_catalog/bindings/audio.lm2#L57468):**
 
   ```lm2
-  audio\sdl\IsAudioDevicePlayback(input_devid)
+  audio.sdl\IsAudioDevicePlayback(input_devid)
   ```
 
   <details>
@@ -3993,14 +3993,14 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_context_config_init`](../../docs/core_catalog/bindings/audio.lm2#L49641)
+- [`audio.ma_context_config_init`](../../docs/core_catalog/bindings/audio.lm2#L49641)
 
   Initializes a `ma_context_config` object.
 
   **Call shape [`ma_context_config_init`](../../docs/core_catalog/bindings/audio.lm2#L49641):**
 
   ```lm2
-  audio\miniaudio\ma_context_config_init()
+  audio.miniaudio\ma_context_config_init()
   ```
 
   <details>
@@ -4033,14 +4033,14 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_context_enumerate_devices`](../../docs/core_catalog/bindings/audio.lm2#L44240)
+- [`audio.ma_context_enumerate_devices`](../../docs/core_catalog/bindings/audio.lm2#L44240)
 
   Enumerates over every device (both playback and capture).
 
   **Call shape [`ma_context_enumerate_devices`](../../docs/core_catalog/bindings/audio.lm2#L44240):**
 
   ```lm2
-  audio\miniaudio\ma_context_enumerate_devices(input_pContext input_callback input_pUserData)
+  audio.miniaudio\ma_context_enumerate_devices(input_pContext input_callback input_pUserData)
   ```
 
   <details>
@@ -4114,14 +4114,14 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_context_get_device_info`](../../docs/core_catalog/bindings/audio.lm2#L44225)
+- [`audio.ma_context_get_device_info`](../../docs/core_catalog/bindings/audio.lm2#L44225)
 
   Retrieves information about a device of the given type, with the specified ID and share mode.
 
   **Call shape [`ma_context_get_device_info`](../../docs/core_catalog/bindings/audio.lm2#L44225):**
 
   ```lm2
-  audio\miniaudio\ma_context_get_device_info(input_pContext input_deviceType input_pDeviceID input_pDeviceInfo)
+  audio.miniaudio\ma_context_get_device_info(input_pContext input_deviceType input_pDeviceID input_pDeviceInfo)
   ```
 
   <details>
@@ -4172,7 +4172,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_context_get_devices`](../../docs/core_catalog/bindings/audio.lm2#L44283)
+- [`audio.ma_context_get_devices`](../../docs/core_catalog/bindings/audio.lm2#L44283)
 
   Retrieves basic information about every active playback and/or capture device.
 
@@ -4199,7 +4199,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`ma_context_get_devices`](../../docs/core_catalog/bindings/audio.lm2#L44283):**
 
   ```lm2
-  audio\miniaudio\ma_context_get_devices(input_pContext input_ppPlaybackDeviceInfos input_pPlaybackDeviceCount input_ppCaptureDeviceInfos input_pCaptureDeviceCount)
+  audio.miniaudio\ma_context_get_devices(input_pContext input_ppPlaybackDeviceInfos input_pPlaybackDeviceCount input_ppCaptureDeviceInfos input_pCaptureDeviceCount)
   ```
 
   <details>
@@ -4262,14 +4262,14 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_context_get_log`](../../docs/core_catalog/bindings/audio.lm2#L50989)
+- [`audio.ma_context_get_log`](../../docs/core_catalog/bindings/audio.lm2#L50989)
 
   Retrieves a pointer to the log object associated with this context.
 
   **Call shape [`ma_context_get_log`](../../docs/core_catalog/bindings/audio.lm2#L50989):**
 
   ```lm2
-  audio\miniaudio\ma_context_get_log(input_pContext)
+  audio.miniaudio\ma_context_get_log(input_pContext)
   ```
 
   <details>
@@ -4299,7 +4299,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_context_init`](../../docs/core_catalog/bindings/audio.lm2#L39904)
+- [`audio.ma_context_init`](../../docs/core_catalog/bindings/audio.lm2#L39904)
 
   Initializes a context.
 
@@ -4326,7 +4326,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`ma_context_init`](../../docs/core_catalog/bindings/audio.lm2#L39904):**
 
   ```lm2
-  audio\miniaudio\ma_context_init(input_backends input_backendCount input_pConfig input_pContext)
+  audio.miniaudio\ma_context_init(input_backends input_backendCount input_pConfig input_pContext)
   ```
 
   <details>
@@ -4543,14 +4543,14 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_context_is_loopback_supported`](../../docs/core_catalog/bindings/audio.lm2#L50967)
+- [`audio.ma_context_is_loopback_supported`](../../docs/core_catalog/bindings/audio.lm2#L50967)
 
   Determines if the given context supports loopback mode.
 
   **Call shape [`ma_context_is_loopback_supported`](../../docs/core_catalog/bindings/audio.lm2#L50967):**
 
   ```lm2
-  audio\miniaudio\ma_context_is_loopback_supported(input_pContext)
+  audio.miniaudio\ma_context_is_loopback_supported(input_pContext)
   ```
 
   <details>
@@ -4577,14 +4577,14 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_context_sizeof`](../../docs/core_catalog/bindings/audio.lm2#L49740)
+- [`audio.ma_context_sizeof`](../../docs/core_catalog/bindings/audio.lm2#L49740)
 
   Retrieves the size of the ma_context object.
 
   **Call shape [`ma_context_sizeof`](../../docs/core_catalog/bindings/audio.lm2#L49740):**
 
   ```lm2
-  audio\miniaudio\ma_context_sizeof()
+  audio.miniaudio\ma_context_sizeof()
   ```
 
   <details>
@@ -4604,7 +4604,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_context_uninit`](../../docs/core_catalog/bindings/audio.lm2#L50978)
+- [`audio.ma_context_uninit`](../../docs/core_catalog/bindings/audio.lm2#L50978)
 
   Uninitializes a context.
 
@@ -4629,7 +4629,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Call shape [`ma_context_uninit`](../../docs/core_catalog/bindings/audio.lm2#L50978):**
 
   ```lm2
-  audio\miniaudio\ma_context_uninit(input_pContext)
+  audio.miniaudio\ma_context_uninit(input_pContext)
   ```
 
   <details>
@@ -4663,14 +4663,14 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_get_backend_from_name`](../../docs/core_catalog/bindings/audio.lm2#L39832)
+- [`audio.ma_get_backend_from_name`](../../docs/core_catalog/bindings/audio.lm2#L39832)
 
   Retrieves the backend enum from the given name.
 
   **Call shape [`ma_get_backend_from_name`](../../docs/core_catalog/bindings/audio.lm2#L39832):**
 
   ```lm2
-  audio\miniaudio\ma_get_backend_from_name(input_pBackendName input_pBackend)
+  audio.miniaudio\ma_get_backend_from_name(input_pBackendName input_pBackend)
   ```
 
   **Implementation in header:** [miniaudio.h:19625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-19625) · [LMX adapter: audio.lm2:39824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39824)
@@ -4683,14 +4683,14 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_get_backend_name`](../../docs/core_catalog/bindings/audio.lm2#L39604)
+- [`audio.ma_get_backend_name`](../../docs/core_catalog/bindings/audio.lm2#L39604)
 
   Retrieves a friendly name for a backend.
 
   **Call shape [`ma_get_backend_name`](../../docs/core_catalog/bindings/audio.lm2#L39604):**
 
   ```lm2
-  audio\miniaudio\ma_get_backend_name(input_backend)
+  audio.miniaudio\ma_get_backend_name(input_backend)
   ```
 
   **Implementation in header:** [miniaudio.h:19616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-19616) · [LMX adapter: audio.lm2:39598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39598)
@@ -4703,14 +4703,14 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_get_enabled_backends`](../../docs/core_catalog/bindings/audio.lm2#L44012)
+- [`audio.ma_get_enabled_backends`](../../docs/core_catalog/bindings/audio.lm2#L44012)
 
   Retrieves compile-time enabled backends.
 
   **Call shape [`ma_get_enabled_backends`](../../docs/core_catalog/bindings/audio.lm2#L44012):**
 
   ```lm2
-  audio\miniaudio\ma_get_enabled_backends(input_pBackends input_backendCap input_pBackendCount)
+  audio.miniaudio\ma_get_enabled_backends(input_pBackends input_backendCap input_pBackendCount)
   ```
 
   <details>
@@ -4789,14 +4789,14 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_is_backend_enabled`](../../docs/core_catalog/bindings/audio.lm2#L39614)
+- [`audio.ma_is_backend_enabled`](../../docs/core_catalog/bindings/audio.lm2#L39614)
 
   Determines whether or not the given backend is available by the compilation environment.
 
   **Call shape [`ma_is_backend_enabled`](../../docs/core_catalog/bindings/audio.lm2#L39614):**
 
   ```lm2
-  audio\miniaudio\ma_is_backend_enabled(input_backend)
+  audio.miniaudio\ma_is_backend_enabled(input_backend)
   ```
 
   **Implementation in header:** [miniaudio.h:19647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-19647) · [LMX adapter: audio.lm2:39608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39608)
@@ -4809,14 +4809,14 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_is_loopback_supported`](../../docs/core_catalog/bindings/audio.lm2#L39620)
+- [`audio.ma_is_loopback_supported`](../../docs/core_catalog/bindings/audio.lm2#L39620)
 
   Determines whether or not loopback mode is support by a backend.
 
   **Call shape [`ma_is_loopback_supported`](../../docs/core_catalog/bindings/audio.lm2#L39620):**
 
   ```lm2
-  audio\miniaudio\ma_is_loopback_supported(input_backend)
+  audio.miniaudio\ma_is_loopback_supported(input_backend)
   ```
 
   **Implementation in header:** [miniaudio.h:19796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-19796) · [LMX adapter: audio.lm2:39608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39608)

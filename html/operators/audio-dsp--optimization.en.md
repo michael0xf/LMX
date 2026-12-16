@@ -6,7 +6,7 @@ Optimization and genetic algorithms — the liquid-dsp library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `audio\dsp`.
+Group: `audio.dsp`.
 
 An optimizer stores a current candidate and search settings. Provide an objective, perform individual steps or a complete run, then read the resulting parameters. A genetic algorithm additionally uses a population, selection and mutation.
 
@@ -29,7 +29,7 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 | `_v`, `_rank`, `_len`, `_descending` | Value array, output index ordering, element count and sort direction. |
 | `_u0`, `_u1` | Objective values selected by the threshold function. |
 
-- [`audio\dsp\optim_threshold_switch`](../../docs/core_catalog/bindings/audio.lm2#L14068)
+- [`audio.dsp\optim_threshold_switch`](../../docs/core_catalog/bindings/audio.lm2#L14068)
 
   MODULE : optimization
 
@@ -39,7 +39,7 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
   **Call shape [`optim_threshold_switch`](../../docs/core_catalog/bindings/audio.lm2#L14068):**
 
   ```lm2
-  audio\dsp\liquid_dsp\optim_threshold_switch(input__u0 input__u1 input__minimize)
+  audio.dsp\liquid_dsp\optim_threshold_switch(input__u0 input__u1 input__minimize)
   ```
 
   <details>
@@ -61,14 +61,14 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\optim_sort`](../../docs/core_catalog/bindings/audio.lm2#L19272)
+- [`audio.dsp\optim_sort`](../../docs/core_catalog/bindings/audio.lm2#L19272)
 
   sort candidate values by index
 
   **Call shape [`optim_sort`](../../docs/core_catalog/bindings/audio.lm2#L19272):**
 
   ```lm2
-  audio\dsp\liquid_dsp\optim_sort(input__v input__rank input__len input__descending)
+  audio.dsp\liquid_dsp\optim_sort(input__v input__rank input__len input__descending)
   ```
 
   <details>
@@ -88,12 +88,12 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\qs1dsearch_copy`](../../docs/core_catalog/bindings/audio.lm2#L28351)
+- [`audio.dsp\qs1dsearch_copy`](../../docs/core_catalog/bindings/audio.lm2#L28351)
 
   **Call shape [`qs1dsearch_copy`](../../docs/core_catalog/bindings/audio.lm2#L28351):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qs1dsearch_copy(input__q)
+  audio.dsp\liquid_dsp\qs1dsearch_copy(input__q)
   ```
 
   **C implementation:** [qs1dsearch.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fqs1dsearch.c&lang=en#line-62)
@@ -106,14 +106,14 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\qs1dsearch_create`](../../docs/core_catalog/bindings/audio.lm2#L16658)
+- [`audio.dsp\qs1dsearch_create`](../../docs/core_catalog/bindings/audio.lm2#L16658)
 
   create quasi-newton method search object
 
   **Call shape [`qs1dsearch_create`](../../docs/core_catalog/bindings/audio.lm2#L16658):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qs1dsearch_create(input__u input__userdata input__direction)
+  audio.dsp\liquid_dsp\qs1dsearch_create(input__u input__userdata input__direction)
   ```
 
   **C implementation:** [qs1dsearch.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fqs1dsearch.c&lang=en#line-43)
@@ -126,12 +126,12 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\qs1dsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28374)
+- [`audio.dsp\qs1dsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28374)
 
   **Call shape [`qs1dsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28374):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qs1dsearch_destroy(input__q)
+  audio.dsp\liquid_dsp\qs1dsearch_destroy(input__q)
   ```
 
   **C implementation:** [qs1dsearch.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fqs1dsearch.c&lang=en#line-68)
@@ -144,12 +144,12 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\qs1dsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L28379)
+- [`audio.dsp\qs1dsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L28379)
 
   **Call shape [`qs1dsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L28379):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qs1dsearch_execute(input__q)
+  audio.dsp\liquid_dsp\qs1dsearch_execute(input__q)
   ```
 
   **C implementation:** [qs1dsearch.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fqs1dsearch.c&lang=en#line-240)
@@ -162,12 +162,12 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\qs1dsearch_get_num_steps`](../../docs/core_catalog/bindings/audio.lm2#L28403)
+- [`audio.dsp\qs1dsearch_get_num_steps`](../../docs/core_catalog/bindings/audio.lm2#L28403)
 
   **Call shape [`qs1dsearch_get_num_steps`](../../docs/core_catalog/bindings/audio.lm2#L28403):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qs1dsearch_get_num_steps(input__q)
+  audio.dsp\liquid_dsp\qs1dsearch_get_num_steps(input__q)
   ```
 
   <a id="worked-capi_ce2b1f1072463abb"></a>
@@ -176,7 +176,7 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
   Compare the result of `qs1dsearch_get_num_steps` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :uint audio\dsp\liquid_dsp\qs1dsearch_get_num_steps(_q)
+  measured :uint audio.dsp\liquid_dsp\qs1dsearch_get_num_steps(_q)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -192,12 +192,12 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\qs1dsearch_get_opt_u`](../../docs/core_catalog/bindings/audio.lm2#L28360)
+- [`audio.dsp\qs1dsearch_get_opt_u`](../../docs/core_catalog/bindings/audio.lm2#L28360)
 
   **Call shape [`qs1dsearch_get_opt_u`](../../docs/core_catalog/bindings/audio.lm2#L28360):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qs1dsearch_get_opt_u(input__q)
+  audio.dsp\liquid_dsp\qs1dsearch_get_opt_u(input__q)
   ```
 
   **C implementation:** [qs1dsearch.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fqs1dsearch.c&lang=en#line-255)
@@ -210,12 +210,12 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\qs1dsearch_get_opt_v`](../../docs/core_catalog/bindings/audio.lm2#L28365)
+- [`audio.dsp\qs1dsearch_get_opt_v`](../../docs/core_catalog/bindings/audio.lm2#L28365)
 
   **Call shape [`qs1dsearch_get_opt_v`](../../docs/core_catalog/bindings/audio.lm2#L28365):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qs1dsearch_get_opt_v(input__q)
+  audio.dsp\liquid_dsp\qs1dsearch_get_opt_v(input__q)
   ```
 
   **C implementation:** [qs1dsearch.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fqs1dsearch.c&lang=en#line-250)
@@ -228,14 +228,14 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\qs1dsearch_init`](../../docs/core_catalog/bindings/audio.lm2#L18207)
+- [`audio.dsp\qs1dsearch_init`](../../docs/core_catalog/bindings/audio.lm2#L18207)
 
   perform initial search
 
   **Call shape [`qs1dsearch_init`](../../docs/core_catalog/bindings/audio.lm2#L18207):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qs1dsearch_init(input__q input__v0)
+  audio.dsp\liquid_dsp\qs1dsearch_init(input__q input__v0)
   ```
 
   **C implementation:** [qs1dsearch.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fqs1dsearch.c&lang=en#line-97)
@@ -248,12 +248,12 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\qs1dsearch_init_bounds`](../../docs/core_catalog/bindings/audio.lm2#L18233)
+- [`audio.dsp\qs1dsearch_init_bounds`](../../docs/core_catalog/bindings/audio.lm2#L18233)
 
   **Call shape [`qs1dsearch_init_bounds`](../../docs/core_catalog/bindings/audio.lm2#L18233):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qs1dsearch_init_bounds(input__q input__vn input__vp)
+  audio.dsp\liquid_dsp\qs1dsearch_init_bounds(input__q input__vn input__vp)
   ```
 
   **C implementation:** [qs1dsearch.c:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fqs1dsearch.c&lang=en#line-174)
@@ -266,14 +266,14 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\qs1dsearch_init_direction`](../../docs/core_catalog/bindings/audio.lm2#L18221)
+- [`audio.dsp\qs1dsearch_init_direction`](../../docs/core_catalog/bindings/audio.lm2#L18221)
 
   perform initial search along a particular direction
 
   **Call shape [`qs1dsearch_init_direction`](../../docs/core_catalog/bindings/audio.lm2#L18221):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qs1dsearch_init_direction(input__q input__v_init input__step)
+  audio.dsp\liquid_dsp\qs1dsearch_init_direction(input__q input__v_init input__step)
   ```
 
   **C implementation:** [qs1dsearch.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fqs1dsearch.c&lang=en#line-127)
@@ -286,12 +286,12 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\qs1dsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L28384)
+- [`audio.dsp\qs1dsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L28384)
 
   **Call shape [`qs1dsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L28384):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qs1dsearch_print(input__q)
+  audio.dsp\liquid_dsp\qs1dsearch_print(input__q)
   ```
 
   **C implementation:** [qs1dsearch.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fqs1dsearch.c&lang=en#line-77)
@@ -304,12 +304,12 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\qs1dsearch_reset`](../../docs/core_catalog/bindings/audio.lm2#L28389)
+- [`audio.dsp\qs1dsearch_reset`](../../docs/core_catalog/bindings/audio.lm2#L28389)
 
   **Call shape [`qs1dsearch_reset`](../../docs/core_catalog/bindings/audio.lm2#L28389):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qs1dsearch_reset(input__q)
+  audio.dsp\liquid_dsp\qs1dsearch_reset(input__q)
   ```
 
   **C implementation:** [qs1dsearch.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fqs1dsearch.c&lang=en#line-84)
@@ -322,12 +322,12 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\qs1dsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L28394)
+- [`audio.dsp\qs1dsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L28394)
 
   **Call shape [`qs1dsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L28394):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qs1dsearch_step(input__q)
+  audio.dsp\liquid_dsp\qs1dsearch_step(input__q)
   ```
 
   **C implementation:** [qs1dsearch.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fqs1dsearch.c&lang=en#line-194)
@@ -352,14 +352,14 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 | `_population_size`, `_mutation_rate` | Population size and mutation probability. |
 | `_max_iterations`, `_target_utility`, `_utility_opt` | Iteration limit, target fitness and destination for achieved fitness. |
 
-- [`audio\dsp\chromosome_copy`](../../docs/core_catalog/bindings/audio.lm2#L5825)
+- [`audio.dsp\chromosome_copy`](../../docs/core_catalog/bindings/audio.lm2#L5825)
 
   copy existing chromosomes' internal traits (all other internal parameters must be equal)
 
   **Call shape [`chromosome_copy`](../../docs/core_catalog/bindings/audio.lm2#L5825):**
 
   ```lm2
-  audio\dsp\liquid_dsp\chromosome_copy(input__parent input__child)
+  audio.dsp\liquid_dsp\chromosome_copy(input__parent input__child)
   ```
 
   <details>
@@ -379,14 +379,14 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\chromosome_create`](../../docs/core_catalog/bindings/audio.lm2#L22111)
+- [`audio.dsp\chromosome_create`](../../docs/core_catalog/bindings/audio.lm2#L22111)
 
   create a chromosome object, variable bits/trait
 
   **Call shape [`chromosome_create`](../../docs/core_catalog/bindings/audio.lm2#L22111):**
 
   ```lm2
-  audio\dsp\liquid_dsp\chromosome_create(input__bits_per_trait input__num_traits)
+  audio.dsp\liquid_dsp\chromosome_create(input__bits_per_trait input__num_traits)
   ```
 
   <details>
@@ -406,14 +406,14 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\chromosome_create_basic`](../../docs/core_catalog/bindings/audio.lm2#L31153)
+- [`audio.dsp\chromosome_create_basic`](../../docs/core_catalog/bindings/audio.lm2#L31153)
 
   create a chromosome object, all traits same resolution
 
   **Call shape [`chromosome_create_basic`](../../docs/core_catalog/bindings/audio.lm2#L31153):**
 
   ```lm2
-  audio\dsp\liquid_dsp\chromosome_create_basic(input__num_traits input__bits_per_trait)
+  audio.dsp\liquid_dsp\chromosome_create_basic(input__num_traits input__bits_per_trait)
   ```
 
   <details>
@@ -433,14 +433,14 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\chromosome_create_clone`](../../docs/core_catalog/bindings/audio.lm2#L5814)
+- [`audio.dsp\chromosome_create_clone`](../../docs/core_catalog/bindings/audio.lm2#L5814)
 
   create a chromosome object, cloning a parent
 
   **Call shape [`chromosome_create_clone`](../../docs/core_catalog/bindings/audio.lm2#L5814):**
 
   ```lm2
-  audio\dsp\liquid_dsp\chromosome_create_clone(input__parent)
+  audio.dsp\liquid_dsp\chromosome_create_clone(input__parent)
   ```
 
   <details>
@@ -460,14 +460,14 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\chromosome_crossover`](../../docs/core_catalog/bindings/audio.lm2#L10728)
+- [`audio.dsp\chromosome_crossover`](../../docs/core_catalog/bindings/audio.lm2#L10728)
 
   Resulting chromosome _c is a crossover of parents _p1 and _p2 at _threshold
 
   **Call shape [`chromosome_crossover`](../../docs/core_catalog/bindings/audio.lm2#L10728):**
 
   ```lm2
-  audio\dsp\liquid_dsp\chromosome_crossover(input__p1 input__p2 input__c input__threshold)
+  audio.dsp\liquid_dsp\chromosome_crossover(input__p1 input__p2 input__c input__threshold)
   ```
 
   <details>
@@ -488,14 +488,14 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\chromosome_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5770)
+- [`audio.dsp\chromosome_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5770)
 
   Destroy a chromosome object
 
   **Call shape [`chromosome_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5770):**
 
   ```lm2
-  audio\dsp\liquid_dsp\chromosome_destroy(input__c)
+  audio.dsp\liquid_dsp\chromosome_destroy(input__c)
   ```
 
   **C implementation:** [gasearch.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgasearch.c&lang=en#line-186)
@@ -508,14 +508,14 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\chromosome_get_num_traits`](../../docs/core_catalog/bindings/audio.lm2#L5804)
+- [`audio.dsp\chromosome_get_num_traits`](../../docs/core_catalog/bindings/audio.lm2#L5804)
 
   get number of traits in chromosome
 
   **Call shape [`chromosome_get_num_traits`](../../docs/core_catalog/bindings/audio.lm2#L5804):**
 
   ```lm2
-  audio\dsp\liquid_dsp\chromosome_get_num_traits(input__c)
+  audio.dsp\liquid_dsp\chromosome_get_num_traits(input__c)
   ```
 
   <a id="worked-capi_35cf56ece392f5a1"></a>
@@ -524,7 +524,7 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
   Compare the result of `chromosome_get_num_traits` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :uint audio\dsp\liquid_dsp\chromosome_get_num_traits(_c)
+  measured :uint audio.dsp\liquid_dsp\chromosome_get_num_traits(_c)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -540,14 +540,14 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\chromosome_init`](../../docs/core_catalog/bindings/audio.lm2#L10754)
+- [`audio.dsp\chromosome_init`](../../docs/core_catalog/bindings/audio.lm2#L10754)
 
   initialize chromosome on integer values
 
   **Call shape [`chromosome_init`](../../docs/core_catalog/bindings/audio.lm2#L10754):**
 
   ```lm2
-  audio\dsp\liquid_dsp\chromosome_init(input__c input__v)
+  audio.dsp\liquid_dsp\chromosome_init(input__c input__v)
   ```
 
   **C implementation:** [gasearch.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgasearch.c&lang=en#line-238)
@@ -560,14 +560,14 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\chromosome_init_random`](../../docs/core_catalog/bindings/audio.lm2#L5776)
+- [`audio.dsp\chromosome_init_random`](../../docs/core_catalog/bindings/audio.lm2#L5776)
 
   Initializes chromosome to random value
 
   **Call shape [`chromosome_init_random`](../../docs/core_catalog/bindings/audio.lm2#L5776):**
 
   ```lm2
-  audio\dsp\liquid_dsp\chromosome_init_random(input__c)
+  audio.dsp\liquid_dsp\chromosome_init_random(input__c)
   ```
 
   **C implementation:** [gasearch.c:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgasearch.c&lang=en#line-356)
@@ -580,14 +580,14 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\chromosome_initf`](../../docs/core_catalog/bindings/audio.lm2#L10741)
+- [`audio.dsp\chromosome_initf`](../../docs/core_catalog/bindings/audio.lm2#L10741)
 
   initialize chromosome on floating-point values
 
   **Call shape [`chromosome_initf`](../../docs/core_catalog/bindings/audio.lm2#L10741):**
 
   ```lm2
-  audio\dsp\liquid_dsp\chromosome_initf(input__c input__v)
+  audio.dsp\liquid_dsp\chromosome_initf(input__c input__v)
   ```
 
   **C implementation:** [gasearch.c:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgasearch.c&lang=en#line-253)
@@ -600,14 +600,14 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\chromosome_mutate`](../../docs/core_catalog/bindings/audio.lm2#L10780)
+- [`audio.dsp\chromosome_mutate`](../../docs/core_catalog/bindings/audio.lm2#L10780)
 
   Mutates chromosome _c at _index
 
   **Call shape [`chromosome_mutate`](../../docs/core_catalog/bindings/audio.lm2#L10780):**
 
   ```lm2
-  audio\dsp\liquid_dsp\chromosome_mutate(input__c input__index)
+  audio.dsp\liquid_dsp\chromosome_mutate(input__c input__index)
   ```
 
   <details>
@@ -627,14 +627,14 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\chromosome_print`](../../docs/core_catalog/bindings/audio.lm2#L5782)
+- [`audio.dsp\chromosome_print`](../../docs/core_catalog/bindings/audio.lm2#L5782)
 
   Print chromosome values to screen (binary representation)
 
   **Call shape [`chromosome_print`](../../docs/core_catalog/bindings/audio.lm2#L5782):**
 
   ```lm2
-  audio\dsp\liquid_dsp\chromosome_print(input__c)
+  audio.dsp\liquid_dsp\chromosome_print(input__c)
   ```
 
   **C implementation:** [gasearch.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgasearch.c&lang=en#line-200)
@@ -647,14 +647,14 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\chromosome_printf`](../../docs/core_catalog/bindings/audio.lm2#L5788)
+- [`audio.dsp\chromosome_printf`](../../docs/core_catalog/bindings/audio.lm2#L5788)
 
   Print chromosome values to screen (floating-point representation)
 
   **Call shape [`chromosome_printf`](../../docs/core_catalog/bindings/audio.lm2#L5788):**
 
   ```lm2
-  audio\dsp\liquid_dsp\chromosome_printf(input__c)
+  audio.dsp\liquid_dsp\chromosome_printf(input__c)
   ```
 
   **C implementation:** [gasearch.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgasearch.c&lang=en#line-218)
@@ -667,14 +667,14 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\chromosome_reset`](../../docs/core_catalog/bindings/audio.lm2#L5794)
+- [`audio.dsp\chromosome_reset`](../../docs/core_catalog/bindings/audio.lm2#L5794)
 
   clear chromosome (set traits to zero)
 
   **Call shape [`chromosome_reset`](../../docs/core_catalog/bindings/audio.lm2#L5794):**
 
   ```lm2
-  audio\dsp\liquid_dsp\chromosome_reset(input__c)
+  audio.dsp\liquid_dsp\chromosome_reset(input__c)
   ```
 
   **C implementation:** [gasearch.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgasearch.c&lang=en#line-229)
@@ -687,14 +687,14 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\chromosome_value`](../../docs/core_catalog/bindings/audio.lm2#L10792)
+- [`audio.dsp\chromosome_value`](../../docs/core_catalog/bindings/audio.lm2#L10792)
 
   Returns integer representation of chromosome
 
   **Call shape [`chromosome_value`](../../docs/core_catalog/bindings/audio.lm2#L10792):**
 
   ```lm2
-  audio\dsp\liquid_dsp\chromosome_value(input__c input__index)
+  audio.dsp\liquid_dsp\chromosome_value(input__c input__index)
   ```
 
   **C implementation:** [gasearch.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgasearch.c&lang=en#line-374)
@@ -707,14 +707,14 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\chromosome_valuef`](../../docs/core_catalog/bindings/audio.lm2#L10767)
+- [`audio.dsp\chromosome_valuef`](../../docs/core_catalog/bindings/audio.lm2#L10767)
 
   Returns floating-point representation of chromosome
 
   **Call shape [`chromosome_valuef`](../../docs/core_catalog/bindings/audio.lm2#L10767):**
 
   ```lm2
-  audio\dsp\liquid_dsp\chromosome_valuef(input__c input__index)
+  audio.dsp\liquid_dsp\chromosome_valuef(input__c input__index)
   ```
 
   **C implementation:** [gasearch.c:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgasearch.c&lang=en#line-364)
@@ -727,14 +727,14 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\gasearch_create`](../../docs/core_catalog/bindings/audio.lm2#L14622)
+- [`audio.dsp\gasearch_create`](../../docs/core_catalog/bindings/audio.lm2#L14622)
 
   Create a simple gasearch object; parameters are specified internally _utility : chromosome fitness utility function
 
   **Call shape [`gasearch_create`](../../docs/core_catalog/bindings/audio.lm2#L14622):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gasearch_create(input__u input__userdata input__parent input__minmax)
+  audio.dsp\liquid_dsp\gasearch_create(input__u input__userdata input__parent input__minmax)
   ```
 
   <details>
@@ -755,14 +755,14 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\gasearch_create_advanced`](../../docs/core_catalog/bindings/audio.lm2#L14643)
+- [`audio.dsp\gasearch_create_advanced`](../../docs/core_catalog/bindings/audio.lm2#L14643)
 
   Create a gasearch object, specifying search parameters
 
   **Call shape [`gasearch_create_advanced`](../../docs/core_catalog/bindings/audio.lm2#L14643):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gasearch_create_advanced(input__utility input__userdata input__parent input__minmax input__population_size input__mutation_rate)
+  audio.dsp\liquid_dsp\gasearch_create_advanced(input__utility input__userdata input__parent input__minmax input__population_size input__mutation_rate)
   ```
 
   <details>
@@ -782,14 +782,14 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\gasearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8788)
+- [`audio.dsp\gasearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8788)
 
   Destroy a gasearch object
 
   **Call shape [`gasearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8788):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gasearch_destroy(input__q)
+  audio.dsp\liquid_dsp\gasearch_destroy(input__q)
   ```
 
   <details>
@@ -809,14 +809,14 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\gasearch_evolve`](../../docs/core_catalog/bindings/audio.lm2#L8794)
+- [`audio.dsp\gasearch_evolve`](../../docs/core_catalog/bindings/audio.lm2#L8794)
 
   Iterate over one evolution of the search algorithm
 
   **Call shape [`gasearch_evolve`](../../docs/core_catalog/bindings/audio.lm2#L8794):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gasearch_evolve(input__q)
+  audio.dsp\liquid_dsp\gasearch_evolve(input__q)
   ```
 
   <details>
@@ -836,14 +836,14 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\gasearch_getopt`](../../docs/core_catalog/bindings/audio.lm2#L14562)
+- [`audio.dsp\gasearch_getopt`](../../docs/core_catalog/bindings/audio.lm2#L14562)
 
   Get optimal chromosome
 
   **Call shape [`gasearch_getopt`](../../docs/core_catalog/bindings/audio.lm2#L14562):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gasearch_getopt(input__q input__c input__utility_opt)
+  audio.dsp\liquid_dsp\gasearch_getopt(input__q input__c input__utility_opt)
   ```
 
   <details>
@@ -864,14 +864,14 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\gasearch_print`](../../docs/core_catalog/bindings/audio.lm2#L8800)
+- [`audio.dsp\gasearch_print`](../../docs/core_catalog/bindings/audio.lm2#L8800)
 
   Print search parameter internals
 
   **Call shape [`gasearch_print`](../../docs/core_catalog/bindings/audio.lm2#L8800):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gasearch_print(input__q)
+  audio.dsp\liquid_dsp\gasearch_print(input__q)
   ```
 
   <details>
@@ -891,14 +891,14 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\gasearch_run`](../../docs/core_catalog/bindings/audio.lm2#L14590)
+- [`audio.dsp\gasearch_run`](../../docs/core_catalog/bindings/audio.lm2#L14590)
 
   Execute the search for a maximum number of iterations or target utility
 
   **Call shape [`gasearch_run`](../../docs/core_catalog/bindings/audio.lm2#L14590):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gasearch_run(input__q input__max_iterations input__target_utility)
+  audio.dsp\liquid_dsp\gasearch_run(input__q input__max_iterations input__target_utility)
   ```
 
   <details>
@@ -920,14 +920,14 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\gasearch_set_mutation_rate`](../../docs/core_catalog/bindings/audio.lm2#L14575)
+- [`audio.dsp\gasearch_set_mutation_rate`](../../docs/core_catalog/bindings/audio.lm2#L14575)
 
   Set mutation rate for gasearch object
 
   **Call shape [`gasearch_set_mutation_rate`](../../docs/core_catalog/bindings/audio.lm2#L14575):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gasearch_set_mutation_rate(input__q input__mutation_rate)
+  audio.dsp\liquid_dsp\gasearch_set_mutation_rate(input__q input__mutation_rate)
   ```
 
   <details>
@@ -947,14 +947,14 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\gasearch_set_population_size`](../../docs/core_catalog/bindings/audio.lm2#L14604)
+- [`audio.dsp\gasearch_set_population_size`](../../docs/core_catalog/bindings/audio.lm2#L14604)
 
   Set population/selection size
 
   **Call shape [`gasearch_set_population_size`](../../docs/core_catalog/bindings/audio.lm2#L14604):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gasearch_set_population_size(input__q input__population_size input__selection_size)
+  audio.dsp\liquid_dsp\gasearch_set_population_size(input__q input__population_size input__selection_size)
   ```
 
   <details>
@@ -985,14 +985,14 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 | `_g` | Computed gradient vector. |
 | `_max_iterations`, `_target_utility` | Stopping criteria: iteration count and target objective. |
 
-- [`audio\dsp\gradsearch_create`](../../docs/core_catalog/bindings/audio.lm2#L18373)
+- [`audio.dsp\gradsearch_create`](../../docs/core_catalog/bindings/audio.lm2#L18373)
 
   Create a gradient search object _u : utility function pointer
 
   **Call shape [`gradsearch_create`](../../docs/core_catalog/bindings/audio.lm2#L18373):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gradsearch_create(input__userdata input__v input__num_parameters input__utility input__direction)
+  audio.dsp\liquid_dsp\gradsearch_create(input__userdata input__v input__num_parameters input__utility input__direction)
   ```
 
   <details>
@@ -1013,14 +1013,14 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\gradsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8981)
+- [`audio.dsp\gradsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8981)
 
   Destroy a gradsearch object
 
   **Call shape [`gradsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8981):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gradsearch_destroy(input__q)
+  audio.dsp\liquid_dsp\gradsearch_destroy(input__q)
   ```
 
   **C implementation:** [gradsearch.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgradsearch.c&lang=en#line-126)
@@ -1033,14 +1033,14 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\gradsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L14813)
+- [`audio.dsp\gradsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L14813)
 
   Execute the search for multiple iterations until stopping criteria are met
 
   **Call shape [`gradsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L14813):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gradsearch_execute(input__q input__max_iterations input__target_utility)
+  audio.dsp\liquid_dsp\gradsearch_execute(input__q input__max_iterations input__target_utility)
   ```
 
   <details>
@@ -1061,14 +1061,14 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\gradsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L8987)
+- [`audio.dsp\gradsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L8987)
 
   Prints current status of search
 
   **Call shape [`gradsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L8987):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gradsearch_print(input__q)
+  audio.dsp\liquid_dsp\gradsearch_print(input__q)
   ```
 
   <details>
@@ -1088,14 +1088,14 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\gradsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L8972)
+- [`audio.dsp\gradsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L8972)
 
   Iterate one single step, returning the current utility
 
   **Call shape [`gradsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L8972):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gradsearch_step(input__q)
+  audio.dsp\liquid_dsp\gradsearch_step(input__q)
   ```
 
   **C implementation:** [gradsearch.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgradsearch.c&lang=en#line-163)
@@ -1108,14 +1108,14 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\qnsearch_create`](../../docs/core_catalog/bindings/audio.lm2#L18354)
+- [`audio.dsp\qnsearch_create`](../../docs/core_catalog/bindings/audio.lm2#L18354)
 
   Create a simple qnsearch object; parameters are specified internally _get_utility : utility function pointer
 
   **Call shape [`qnsearch_create`](../../docs/core_catalog/bindings/audio.lm2#L18354):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qnsearch_create(input__userdata input__v input__num_parameters input__u input__direction)
+  audio.dsp\liquid_dsp\qnsearch_create(input__userdata input__v input__num_parameters input__u input__direction)
   ```
 
   <details>
@@ -1135,14 +1135,14 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\qnsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28120)
+- [`audio.dsp\qnsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28120)
 
   Destroy a qnsearch object
 
   **Call shape [`qnsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28120):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qnsearch_destroy(input__g)
+  audio.dsp\liquid_dsp\qnsearch_destroy(input__g)
   ```
 
   **C implementation:** [qnsearch.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fqnsearch.c&lang=en#line-108)
@@ -1155,14 +1155,14 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\qnsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L18005)
+- [`audio.dsp\qnsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L18005)
 
   Execute the search for multiple iterations until stopping criteria are met
 
   **Call shape [`qnsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L18005):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qnsearch_execute(input__q input__max_iterations input__target_utility)
+  audio.dsp\liquid_dsp\qnsearch_execute(input__q input__max_iterations input__target_utility)
   ```
 
   **C implementation:** [qnsearch.c:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fqnsearch.c&lang=en#line-201)
@@ -1175,14 +1175,14 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\qnsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L28126)
+- [`audio.dsp\qnsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L28126)
 
   Prints current status of search
 
   **Call shape [`qnsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L28126):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qnsearch_print(input__g)
+  audio.dsp\liquid_dsp\qnsearch_print(input__g)
   ```
 
   **C implementation:** [qnsearch.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fqnsearch.c&lang=en#line-121)
@@ -1195,14 +1195,14 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\qnsearch_reset`](../../docs/core_catalog/bindings/audio.lm2#L28132)
+- [`audio.dsp\qnsearch_reset`](../../docs/core_catalog/bindings/audio.lm2#L28132)
 
   Resets internal state
 
   **Call shape [`qnsearch_reset`](../../docs/core_catalog/bindings/audio.lm2#L28132):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qnsearch_reset(input__g)
+  audio.dsp\liquid_dsp\qnsearch_reset(input__g)
   ```
 
   **C implementation:** [qnsearch.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fqnsearch.c&lang=en#line-133)
@@ -1215,14 +1215,14 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\qnsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L28138)
+- [`audio.dsp\qnsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L28138)
 
   Iterate one single step, returning the current utility
 
   **Call shape [`qnsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L28138):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qnsearch_step(input__g)
+  audio.dsp\liquid_dsp\qnsearch_step(input__g)
   ```
 
   <a id="worked-capi_1ebf5d099a40c097"></a>
@@ -1231,7 +1231,7 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
   Compare the result of `qnsearch_step` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := audio\dsp\liquid_dsp\qnsearch_step(_g), matches := observed = expected
+  int: observed := audio.dsp\liquid_dsp\qnsearch_step(_g), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1254,14 +1254,14 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 | `_v`, `_n` | Vector of `_n` parameters for the test objective. |
 | `_userdata` | Data passed to the objective by the calling algorithm. |
 
-- [`audio\dsp\liquid_multimodal`](../../docs/core_catalog/bindings/audio.lm2#L18318)
+- [`audio.dsp\liquid_multimodal`](../../docs/core_catalog/bindings/audio.lm2#L18318)
 
   n-dimensional multimodal utility function (minimum at _v = {0,0,0...}
 
   **Call shape [`liquid_multimodal`](../../docs/core_catalog/bindings/audio.lm2#L18318):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_multimodal(input__userdata input__v input__n)
+  audio.dsp\liquid_dsp\liquid_multimodal(input__userdata input__v input__n)
   ```
 
   <details>
@@ -1281,14 +1281,14 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_rosenbrock`](../../docs/core_catalog/bindings/audio.lm2#L18326)
+- [`audio.dsp\liquid_rosenbrock`](../../docs/core_catalog/bindings/audio.lm2#L18326)
 
   n-dimensional Rosenbrock utility function (minimum at _v = {1,1,1...}
 
   **Call shape [`liquid_rosenbrock`](../../docs/core_catalog/bindings/audio.lm2#L18326):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_rosenbrock(input__userdata input__v input__n)
+  audio.dsp\liquid_dsp\liquid_rosenbrock(input__userdata input__v input__n)
   ```
 
   <details>
@@ -1308,14 +1308,14 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_spiral`](../../docs/core_catalog/bindings/audio.lm2#L18334)
+- [`audio.dsp\liquid_spiral`](../../docs/core_catalog/bindings/audio.lm2#L18334)
 
   n-dimensional spiral utility function (minimum at _v = {0,0,0...}
 
   **Call shape [`liquid_spiral`](../../docs/core_catalog/bindings/audio.lm2#L18334):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_spiral(input__userdata input__v input__n)
+  audio.dsp\liquid_dsp\liquid_spiral(input__userdata input__v input__n)
   ```
 
   <a id="worked-capi_f3eeffc2015a3c50"></a>
@@ -1325,7 +1325,7 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   ```lm2
   float:
-      observed := audio\dsp\liquid_dsp\liquid_spiral(_userdata _v _n)
+      observed := audio.dsp\liquid_dsp\liquid_spiral(_userdata _v _n)
       difference := observed - reference
   ```
 

@@ -19,8 +19,8 @@ PCM-кадр содержит по одному отсчёту каждого к
 
 ## Связанные группы
 
-- [Обработка сигналов](audio-dsp.ru.md) — `audio\dsp`.
-- [Передача данных через звук](audio-modem.ru.md) — `audio\modem`.
+- [Обработка сигналов](audio-dsp.ru.md) — `audio.dsp`.
+- [Передача данных через звук](audio-modem.ru.md) — `audio.modem`.
 
 ## Операции по назначению
 
@@ -58,14 +58,14 @@ PCM-кадр содержит по одному отсчёту каждого к
 | `ppData`, `pDataSize` | При записи в память получают адрес и размер сформированного буфера. |
 | `pMetadata`, `metadataCount` | Массив метаданных WAV и число его элементов. |
 
-- [`audio\drwav_init_file_write`](../../docs/core_catalog/bindings/audio.lm2#L3321)
+- [`audio.drwav_init_file_write`](../../docs/core_catalog/bindings/audio.lm2#L3321)
 
   Помощник для инициализации волнового файла для записи с помощью stdio.
 
   **Форма вызова [`drwav_init_file_write`](../../docs/core_catalog/bindings/audio.lm2#L3321):**
 
   ```lm2
-  audio\dr_wav\drwav_init_file_write(input_pWav input_filename input_pFormat input_pAllocationCallbacks)
+  audio.dr_wav\drwav_init_file_write(input_pWav input_filename input_pFormat input_pAllocationCallbacks)
   ```
 
   <details>
@@ -85,12 +85,12 @@ PCM-кадр содержит по одному отсчёту каждого к
 
   [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
-- [`audio\drwav_init_file_write_sequential`](../../docs/core_catalog/bindings/audio.lm2#L3302)
+- [`audio.drwav_init_file_write_sequential`](../../docs/core_catalog/bindings/audio.lm2#L3302)
 
   **Форма вызова [`drwav_init_file_write_sequential`](../../docs/core_catalog/bindings/audio.lm2#L3302):**
 
   ```lm2
-  audio\dr_wav\drwav_init_file_write_sequential(input_pWav input_filename input_pFormat input_totalSampleCount input_pAllocationCallbacks)
+  audio.dr_wav\drwav_init_file_write_sequential(input_pWav input_filename input_pFormat input_totalSampleCount input_pAllocationCallbacks)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:5586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-5586) · [LMX adapter: audio.lm2:3286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-3286)
@@ -103,12 +103,12 @@ PCM-кадр содержит по одному отсчёту каждого к
 
   [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
-- [`audio\drwav_init_file_write_sequential_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3282)
+- [`audio.drwav_init_file_write_sequential_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3282)
 
   **Форма вызова [`drwav_init_file_write_sequential_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3282):**
 
   ```lm2
-  audio\dr_wav\drwav_init_file_write_sequential_pcm_frames(input_pWav input_filename input_pFormat input_totalPCMFrameCount input_pAllocationCallbacks)
+  audio.dr_wav\drwav_init_file_write_sequential_pcm_frames(input_pWav input_filename input_pFormat input_totalPCMFrameCount input_pAllocationCallbacks)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:5591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-5591) · [LMX adapter: audio.lm2:3266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-3266)
@@ -121,12 +121,12 @@ PCM-кадр содержит по одному отсчёту каждого к
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\drwav_init_file_write_sequential_pcm_frames_w`](../../docs/core_catalog/bindings/audio.lm2#L3461)
+- [`audio.drwav_init_file_write_sequential_pcm_frames_w`](../../docs/core_catalog/bindings/audio.lm2#L3461)
 
   **Форма вызова [`drwav_init_file_write_sequential_pcm_frames_w`](../../docs/core_catalog/bindings/audio.lm2#L3461):**
 
   ```lm2
-  audio\dr_wav\drwav_init_file_write_sequential_pcm_frames_w(input_pWav input_filename input_pFormat input_totalPCMFrameCount input_pAllocationCallbacks)
+  audio.dr_wav\drwav_init_file_write_sequential_pcm_frames_w(input_pWav input_filename input_pFormat input_totalPCMFrameCount input_pAllocationCallbacks)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:5611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-5611) · [LMX adapter: audio.lm2:3445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-3445)
@@ -139,12 +139,12 @@ PCM-кадр содержит по одному отсчёту каждого к
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\drwav_init_file_write_sequential_w`](../../docs/core_catalog/bindings/audio.lm2#L3481)
+- [`audio.drwav_init_file_write_sequential_w`](../../docs/core_catalog/bindings/audio.lm2#L3481)
 
   **Форма вызова [`drwav_init_file_write_sequential_w`](../../docs/core_catalog/bindings/audio.lm2#L3481):**
 
   ```lm2
-  audio\dr_wav\drwav_init_file_write_sequential_w(input_pWav input_filename input_pFormat input_totalSampleCount input_pAllocationCallbacks)
+  audio.dr_wav\drwav_init_file_write_sequential_w(input_pWav input_filename input_pFormat input_totalSampleCount input_pAllocationCallbacks)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:5606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-5606) · [LMX adapter: audio.lm2:3465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-3465)
@@ -157,12 +157,12 @@ PCM-кадр содержит по одному отсчёту каждого к
 
   [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
-- [`audio\drwav_init_file_write_w`](../../docs/core_catalog/bindings/audio.lm2#L3499)
+- [`audio.drwav_init_file_write_w`](../../docs/core_catalog/bindings/audio.lm2#L3499)
 
   **Форма вызова [`drwav_init_file_write_w`](../../docs/core_catalog/bindings/audio.lm2#L3499):**
 
   ```lm2
-  audio\dr_wav\drwav_init_file_write_w(input_pWav input_filename input_pFormat input_pAllocationCallbacks)
+  audio.dr_wav\drwav_init_file_write_w(input_pWav input_filename input_pFormat input_pAllocationCallbacks)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:5601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-5601) · [LMX adapter: audio.lm2:3486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-3486)
@@ -175,14 +175,14 @@ PCM-кадр содержит по одному отсчёту каждого к
 
   [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
-- [`audio\drwav_init_memory_write`](../../docs/core_catalog/bindings/audio.lm2#L4126)
+- [`audio.drwav_init_memory_write`](../../docs/core_catalog/bindings/audio.lm2#L4126)
 
   Помощник для инициализации модуля записи, который выводит данные в buffer memory.
 
   **Форма вызова [`drwav_init_memory_write`](../../docs/core_catalog/bindings/audio.lm2#L4126):**
 
   ```lm2
-  audio\dr_wav\drwav_init_memory_write(input_pWav input_ppData input_pDataSize input_pFormat input_pAllocationCallbacks)
+  audio.dr_wav\drwav_init_memory_write(input_pWav input_ppData input_pDataSize input_pFormat input_pAllocationCallbacks)
   ```
 
   <details>
@@ -217,7 +217,7 @@ PCM-кадр содержит по одному отсчёту каждого к
   MoreSystemsWavMemory:
       return: int
       run:
-          audio\dr_wav\drwav: writer reader
+          audio.dr_wav\drwav: writer reader
           DrWavNative\Format: format
           format\container := DrWavNative\drwav_container_riff()
           format\format := DrWavNative\DR_WAVE_FORMAT_PCM()
@@ -228,15 +228,15 @@ PCM-кадр содержит по одному отсчёту каждого к
           restored :[4]short
           bytes :@ 0
           size :size_t 0
-          Standard\assert(audio\dr_wav\drwav_init_memory_write(@writer @bytes @size @format 0))
-          Standard\assert(audio\dr_wav\drwav_write_pcm_frames(@writer 4 @samples[0]) = 4)
-          Standard\assert(audio\dr_wav\drwav_uninit(@writer) = DrWavNative\DRWAV_SUCCESS())
-          Standard\assert(audio\dr_wav\drwav_init_memory(@reader bytes size 0))
+          Standard\assert(audio.dr_wav\drwav_init_memory_write(@writer @bytes @size @format 0))
+          Standard\assert(audio.dr_wav\drwav_write_pcm_frames(@writer 4 @samples[0]) = 4)
+          Standard\assert(audio.dr_wav\drwav_uninit(@writer) = DrWavNative\DRWAV_SUCCESS())
+          Standard\assert(audio.dr_wav\drwav_init_memory(@reader bytes size 0))
           Standard\assert(reader\channels = 1 && reader\sampleRate = 8000 && reader\totalPCMFrameCount = 4)
-          Standard\assert(audio\dr_wav\drwav_read_pcm_frames_s16(@reader 4 @restored[0]) = 4)
+          Standard\assert(audio.dr_wav\drwav_read_pcm_frames_s16(@reader 4 @restored[0]) = 4)
           Standard\assert(Standard\memcmp(@samples[0] @restored[0] 8) = 0)
-          Standard\assert(audio\dr_wav\drwav_uninit(@reader) = DrWavNative\DRWAV_SUCCESS())
-          audio\dr_wav\drwav_free(bytes 0)
+          Standard\assert(audio.dr_wav\drwav_uninit(@reader) = DrWavNative\DRWAV_SUCCESS())
+          audio.dr_wav\drwav_free(bytes 0)
           Standard\puts("WAV: 8000 Hz mono, 4 samples preserved")
           return: 0
   ```
@@ -245,12 +245,12 @@ PCM-кадр содержит по одному отсчёту каждого к
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_wav_memory.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_wav_memory.lm3&lang=ru&ref=main#line-1)
 
-- [`audio\drwav_init_memory_write_sequential`](../../docs/core_catalog/bindings/audio.lm2#L4104)
+- [`audio.drwav_init_memory_write_sequential`](../../docs/core_catalog/bindings/audio.lm2#L4104)
 
   **Форма вызова [`drwav_init_memory_write_sequential`](../../docs/core_catalog/bindings/audio.lm2#L4104):**
 
   ```lm2
-  audio\dr_wav\drwav_init_memory_write_sequential(input_pWav input_ppData input_pDataSize input_pFormat input_totalSampleCount input_pAllocationCallbacks)
+  audio.dr_wav\drwav_init_memory_write_sequential(input_pWav input_ppData input_pDataSize input_pFormat input_totalSampleCount input_pAllocationCallbacks)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:5826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-5826) · [LMX adapter: audio.lm2:4085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-4085)
@@ -263,12 +263,12 @@ PCM-кадр содержит по одному отсчёту каждого к
 
   [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
-- [`audio\drwav_init_memory_write_sequential_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L4081)
+- [`audio.drwav_init_memory_write_sequential_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L4081)
 
   **Форма вызова [`drwav_init_memory_write_sequential_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L4081):**
 
   ```lm2
-  audio\dr_wav\drwav_init_memory_write_sequential_pcm_frames(input_pWav input_ppData input_pDataSize input_pFormat input_totalPCMFrameCount input_pAllocationCallbacks)
+  audio.dr_wav\drwav_init_memory_write_sequential_pcm_frames(input_pWav input_ppData input_pDataSize input_pFormat input_totalPCMFrameCount input_pAllocationCallbacks)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:5831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-5831) · [LMX adapter: audio.lm2:4062](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-4062)
@@ -281,14 +281,14 @@ PCM-кадр содержит по одному отсчёту каждого к
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\drwav_init_write`](../../docs/core_catalog/bindings/audio.lm2#L4031)
+- [`audio.drwav_init_write`](../../docs/core_catalog/bindings/audio.lm2#L4031)
 
   Инициализирует предварительно выделенный object drwav для записи.
 
   **Форма вызова [`drwav_init_write`](../../docs/core_catalog/bindings/audio.lm2#L4031):**
 
   ```lm2
-  audio\dr_wav\drwav_init_write(input_pWav input_pFormat input_onWrite input_onSeek input_pUserData input_pAllocationCallbacks)
+  audio.dr_wav\drwav_init_write(input_pWav input_pFormat input_onWrite input_onSeek input_pUserData input_pAllocationCallbacks)
   ```
 
   <details>
@@ -321,12 +321,12 @@ PCM-кадр содержит по одному отсчёту каждого к
 
   [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
-- [`audio\drwav_init_write_sequential`](../../docs/core_catalog/bindings/audio.lm2#L3977)
+- [`audio.drwav_init_write_sequential`](../../docs/core_catalog/bindings/audio.lm2#L3977)
 
   **Форма вызова [`drwav_init_write_sequential`](../../docs/core_catalog/bindings/audio.lm2#L3977):**
 
   ```lm2
-  audio\dr_wav\drwav_init_write_sequential(input_pWav input_pFormat input_totalSampleCount input_onWrite input_pUserData input_pAllocationCallbacks)
+  audio.dr_wav\drwav_init_write_sequential(input_pWav input_pFormat input_totalSampleCount input_onWrite input_pUserData input_pAllocationCallbacks)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:4787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-4787) · [LMX adapter: audio.lm2:3958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-3958)
@@ -339,12 +339,12 @@ PCM-кадр содержит по одному отсчёту каждого к
 
   [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
-- [`audio\drwav_init_write_sequential_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3954)
+- [`audio.drwav_init_write_sequential_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3954)
 
   **Форма вызова [`drwav_init_write_sequential_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3954):**
 
   ```lm2
-  audio\dr_wav\drwav_init_write_sequential_pcm_frames(input_pWav input_pFormat input_totalPCMFrameCount input_onWrite input_pUserData input_pAllocationCallbacks)
+  audio.dr_wav\drwav_init_write_sequential_pcm_frames(input_pWav input_pFormat input_totalPCMFrameCount input_onWrite input_pUserData input_pAllocationCallbacks)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:4796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-4796) · [LMX adapter: audio.lm2:3935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-3935)
@@ -357,12 +357,12 @@ PCM-кадр содержит по одному отсчёту каждого к
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\drwav_init_write_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L4006)
+- [`audio.drwav_init_write_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L4006)
 
   **Форма вызова [`drwav_init_write_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L4006):**
 
   ```lm2
-  audio\dr_wav\drwav_init_write_with_metadata(input_pWav input_pFormat input_onWrite input_onSeek input_pUserData input_pAllocationCallbacks input_pMetadata input_metadataCount)
+  audio.dr_wav\drwav_init_write_with_metadata(input_pWav input_pFormat input_onWrite input_onSeek input_pUserData input_pAllocationCallbacks input_pMetadata input_metadataCount)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:4805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-4805) · [LMX adapter: audio.lm2:3982](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-3982)
@@ -375,14 +375,14 @@ PCM-кадр содержит по одному отсчёту каждого к
 
   [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
-- [`audio\drwav_target_write_size_bytes`](../../docs/core_catalog/bindings/audio.lm2#L3191)
+- [`audio.drwav_target_write_size_bytes`](../../docs/core_catalog/bindings/audio.lm2#L3191)
 
   Служебная function для определения целевого размера всех записываемых данных (включая все заголовки и фрагменты).
 
   **Форма вызова [`drwav_target_write_size_bytes`](../../docs/core_catalog/bindings/audio.lm2#L3191):**
 
   ```lm2
-  audio\dr_wav\drwav_target_write_size_bytes(input_pFormat input_totalFrameCount input_pMetadata input_metadataCount)
+  audio.dr_wav\drwav_target_write_size_bytes(input_pFormat input_totalFrameCount input_pMetadata input_metadataCount)
   ```
 
   <a id="worked-capi_e05e581e04562fc8"></a>
@@ -392,13 +392,13 @@ PCM-кадр содержит по одному отсчёту каждого к
 
   ```lm2
   ReadDrwavTargetWriteSizeBytes:
-      const: pFormat :@audio\dr_wav\drwav_data_format
-      totalFrameCount :audio\dr_wav\drwav_uint64
-      pMetadata :@audio\dr_wav\drwav_metadata
-      metadataCount :audio\dr_wav\drwav_uint32
-      return: audio\dr_wav\drwav_uint64
+      const: pFormat :@audio.dr_wav\drwav_data_format
+      totalFrameCount :audio.dr_wav\drwav_uint64
+      pMetadata :@audio.dr_wav\drwav_metadata
+      metadataCount :audio.dr_wav\drwav_uint32
+      return: audio.dr_wav\drwav_uint64
       run:
-          return: audio\dr_wav\drwav_target_write_size_bytes(pFormat totalFrameCount pMetadata metadataCount)
+          return: audio.dr_wav\drwav_target_write_size_bytes(pFormat totalFrameCount pMetadata metadataCount)
   ```
 
   При вызове `run` получим значение типа `drwav_uint64`. Его можно передать следующему методу с таким же типом входа.
@@ -428,14 +428,14 @@ PCM-кадр содержит по одному отсчёту каждого к
 
   [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
-- [`audio\drwav_write_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3610)
+- [`audio.drwav_write_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3610)
 
   Записывает frame PCM.
 
   **Форма вызова [`drwav_write_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3610):**
 
   ```lm2
-  audio\dr_wav\drwav_write_pcm_frames(input_pWav input_framesToWrite input_pData)
+  audio.dr_wav\drwav_write_pcm_frames(input_pWav input_framesToWrite input_pData)
   ```
 
   <details>
@@ -457,12 +457,12 @@ PCM-кадр содержит по одному отсчёту каждого к
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\drwav_write_pcm_frames_be`](../../docs/core_catalog/bindings/audio.lm2#L3619)
+- [`audio.drwav_write_pcm_frames_be`](../../docs/core_catalog/bindings/audio.lm2#L3619)
 
   **Форма вызова [`drwav_write_pcm_frames_be`](../../docs/core_catalog/bindings/audio.lm2#L3619):**
 
   ```lm2
-  audio\dr_wav\drwav_write_pcm_frames_be(input_pWav input_framesToWrite input_pData)
+  audio.dr_wav\drwav_write_pcm_frames_be(input_pWav input_framesToWrite input_pData)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:6354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-6354) · [LMX adapter: audio.lm2:3598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-3598)
@@ -475,12 +475,12 @@ PCM-кадр содержит по одному отсчёту каждого к
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\drwav_write_pcm_frames_le`](../../docs/core_catalog/bindings/audio.lm2#L3628)
+- [`audio.drwav_write_pcm_frames_le`](../../docs/core_catalog/bindings/audio.lm2#L3628)
 
   **Форма вызова [`drwav_write_pcm_frames_le`](../../docs/core_catalog/bindings/audio.lm2#L3628):**
 
   ```lm2
-  audio\dr_wav\drwav_write_pcm_frames_le(input_pWav input_framesToWrite input_pData)
+  audio.dr_wav\drwav_write_pcm_frames_le(input_pWav input_framesToWrite input_pData)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:6316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-6316) · [LMX adapter: audio.lm2:3598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-3598)
@@ -493,14 +493,14 @@ PCM-кадр содержит по одному отсчёту каждого к
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\drwav_write_raw`](../../docs/core_catalog/bindings/audio.lm2#L4141)
+- [`audio.drwav_write_raw`](../../docs/core_catalog/bindings/audio.lm2#L4141)
 
   Записывает необработанные аудиоданные.
 
   **Форма вызова [`drwav_write_raw`](../../docs/core_catalog/bindings/audio.lm2#L4141):**
 
   ```lm2
-  audio\dr_wav\drwav_write_raw(input_pWav input_bytesToWrite input_pData)
+  audio.dr_wav\drwav_write_raw(input_pWav input_bytesToWrite input_pData)
   ```
 
   <details>
@@ -520,14 +520,14 @@ PCM-кадр содержит по одному отсчёту каждого к
 
   [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
-- [`audio\jo_read_mp1`](../../docs/core_catalog/bindings/audio.lm2#L39568)
+- [`audio.jo_read_mp1`](../../docs/core_catalog/bindings/audio.lm2#L39568)
 
   общественное достояние Простой, минималистичный декодер MPEG Layer 1 - http://jonolick.com
 
   **Форма вызова [`jo_read_mp1`](../../docs/core_catalog/bindings/audio.lm2#L39568):**
 
   ```lm2
-  audio\jo_mp1\jo_read_mp1(input_input input_inputSize input_output input_outputSize input_hz input_channels)
+  audio.jo_mp1\jo_read_mp1(input_input input_inputSize input_output input_outputSize input_hz input_channels)
   ```
 
   <details>
@@ -575,7 +575,7 @@ PCM-кадр содержит по одному отсчёту каждого к
               count := 0
               rate := 0
               channels := 0
-          Standard\assert(audio\jo_mp1\jo_read_mp1(@frame[0] 136 @pcm @count @rate @channels))
+          Standard\assert(audio.jo_mp1\jo_read_mp1(@frame[0] 136 @pcm @count @rate @channels))
           Standard\assert(pcm != 0 && count = 768 && rate = 44100 && channels = 2)
           i :int 0
           while: i < count
@@ -590,7 +590,7 @@ PCM-кадр содержит по одному отсчёту каждого к
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mp1_silent_frame.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mp1_silent_frame.lm3&lang=ru&ref=main#line-1)
 
-- [`audio\ma_encoder_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40061)
+- [`audio.ma_encoder_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40061)
 
   **Фрагмент исходного примера:**
 
@@ -615,7 +615,7 @@ PCM-кадр содержит по одному отсчёту каждого к
   **Форма вызова [`ma_encoder_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40061):**
 
   ```lm2
-  audio\miniaudio\ma_encoder_config_init(input_encodingFormat input_format input_channels input_sampleRate)
+  audio.miniaudio\ma_encoder_config_init(input_encodingFormat input_format input_channels input_sampleRate)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:68156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-68156) · [LMX adapter: audio.lm2:40051](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-40051)
@@ -628,12 +628,12 @@ PCM-кадр содержит по одному отсчёту каждого к
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_encoder_init`](../../docs/core_catalog/bindings/audio.lm2#L40046)
+- [`audio.ma_encoder_init`](../../docs/core_catalog/bindings/audio.lm2#L40046)
 
   **Форма вызова [`ma_encoder_init`](../../docs/core_catalog/bindings/audio.lm2#L40046):**
 
   ```lm2
-  audio\miniaudio\ma_encoder_init(input_onWrite input_onSeek input_pUserData input_pConfig input_pEncoder)
+  audio.miniaudio\ma_encoder_init(input_onWrite input_onSeek input_pUserData input_pConfig input_pEncoder)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:68315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-68315) · [LMX adapter: audio.lm2:40031](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-40031)
@@ -646,7 +646,7 @@ PCM-кадр содержит по одному отсчёту каждого к
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_encoder_init_file`](../../docs/core_catalog/bindings/audio.lm2#L39819)
+- [`audio.ma_encoder_init_file`](../../docs/core_catalog/bindings/audio.lm2#L39819)
 
   **Фрагмент исходного примера:**
 
@@ -671,7 +671,7 @@ PCM-кадр содержит по одному отсчёту каждого к
   **Форма вызова [`ma_encoder_init_file`](../../docs/core_catalog/bindings/audio.lm2#L39819):**
 
   ```lm2
-  audio\miniaudio\ma_encoder_init_file(input_pFilePath input_pConfig input_pEncoder)
+  audio.miniaudio\ma_encoder_init_file(input_pFilePath input_pConfig input_pEncoder)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:68305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-68305) · [LMX adapter: audio.lm2:39808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39808)
@@ -684,12 +684,12 @@ PCM-кадр содержит по одному отсчёту каждого к
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_encoder_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L39992)
+- [`audio.ma_encoder_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L39992)
 
   **Форма вызова [`ma_encoder_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L39992):**
 
   ```lm2
-  audio\miniaudio\ma_encoder_init_file_w(input_pFilePath input_pConfig input_pEncoder)
+  audio.miniaudio\ma_encoder_init_file_w(input_pFilePath input_pConfig input_pEncoder)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:68310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-68310) · [LMX adapter: audio.lm2:39981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39981)
@@ -702,12 +702,12 @@ PCM-кадр содержит по одному отсчёту каждого к
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_encoder_init_vfs`](../../docs/core_catalog/bindings/audio.lm2#L49264)
+- [`audio.ma_encoder_init_vfs`](../../docs/core_catalog/bindings/audio.lm2#L49264)
 
   **Форма вызова [`ma_encoder_init_vfs`](../../docs/core_catalog/bindings/audio.lm2#L49264):**
 
   ```lm2
-  audio\miniaudio\ma_encoder_init_vfs(input_pVFS input_pFilePath input_pConfig input_pEncoder)
+  audio.miniaudio\ma_encoder_init_vfs(input_pVFS input_pFilePath input_pConfig input_pEncoder)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:68249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-68249) · [LMX adapter: audio.lm2:49250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49250)
@@ -720,12 +720,12 @@ PCM-кадр содержит по одному отсчёту каждого к
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_encoder_init_vfs_w`](../../docs/core_catalog/bindings/audio.lm2#L49364)
+- [`audio.ma_encoder_init_vfs_w`](../../docs/core_catalog/bindings/audio.lm2#L49364)
 
   **Форма вызова [`ma_encoder_init_vfs_w`](../../docs/core_catalog/bindings/audio.lm2#L49364):**
 
   ```lm2
-  audio\miniaudio\ma_encoder_init_vfs_w(input_pVFS input_pFilePath input_pConfig input_pEncoder)
+  audio.miniaudio\ma_encoder_init_vfs_w(input_pVFS input_pFilePath input_pConfig input_pEncoder)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:68277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-68277) · [LMX adapter: audio.lm2:49350](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49350)
@@ -738,7 +738,7 @@ PCM-кадр содержит по одному отсчёту каждого к
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_encoder_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51135)
+- [`audio.ma_encoder_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51135)
 
   **Фрагмент исходного примера:**
 
@@ -759,7 +759,7 @@ PCM-кадр содержит по одному отсчёту каждого к
   **Форма вызова [`ma_encoder_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51135):**
 
   ```lm2
-  audio\miniaudio\ma_encoder_uninit(input_pEncoder)
+  audio.miniaudio\ma_encoder_uninit(input_pEncoder)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:68328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-68328) · [LMX adapter: audio.lm2:51130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51130)
@@ -772,7 +772,7 @@ PCM-кадр содержит по одному отсчёту каждого к
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_encoder_write_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44973)
+- [`audio.ma_encoder_write_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44973)
 
   **Фрагмент исходного примера:**
 
@@ -797,7 +797,7 @@ PCM-кадр содержит по одному отсчёту каждого к
   **Форма вызова [`ma_encoder_write_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44973):**
 
   ```lm2
-  audio\miniaudio\ma_encoder_write_pcm_frames(input_pEncoder input_pFramesIn input_frameCount input_pFramesWritten)
+  audio.miniaudio\ma_encoder_write_pcm_frames(input_pEncoder input_pFramesIn input_frameCount input_pFramesWritten)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:68346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-68346) · [LMX adapter: audio.lm2:44961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44961)
@@ -810,14 +810,14 @@ PCM-кадр содержит по одному отсчёту каждого к
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_resource_manager_register_encoded_data`](../../docs/core_catalog/bindings/audio.lm2#L47327)
+- [`audio.ma_resource_manager_register_encoded_data`](../../docs/core_catalog/bindings/audio.lm2#L47327)
 
   Не копирует. Увеличивает reference count, если он уже существует, и возвращает MA_SUCCESS.
 
   **Форма вызова [`ma_resource_manager_register_encoded_data`](../../docs/core_catalog/bindings/audio.lm2#L47327):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_register_encoded_data(input_pResourceManager input_pName input_pData input_sizeInBytes)
+  audio.miniaudio\ma_resource_manager_register_encoded_data(input_pResourceManager input_pName input_pData input_sizeInBytes)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:71995](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-71995) · [LMX adapter: audio.lm2:47313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-47313)
@@ -830,12 +830,12 @@ PCM-кадр содержит по одному отсчёту каждого к
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_resource_manager_register_encoded_data_w`](../../docs/core_catalog/bindings/audio.lm2#L47483)
+- [`audio.ma_resource_manager_register_encoded_data_w`](../../docs/core_catalog/bindings/audio.lm2#L47483)
 
   **Форма вызова [`ma_resource_manager_register_encoded_data_w`](../../docs/core_catalog/bindings/audio.lm2#L47483):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_register_encoded_data_w(input_pResourceManager input_pName input_pData input_sizeInBytes)
+  audio.miniaudio\ma_resource_manager_register_encoded_data_w(input_pResourceManager input_pName input_pData input_sizeInBytes)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:72000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-72000) · [LMX adapter: audio.lm2:47470](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-47470)
@@ -861,7 +861,7 @@ CheckAudioHeader:
     return: native_bool
     run:
         length :int 8
-        return: audio\jo_mp1\jo_read_mp1(data length samples sampleCount rate channels)
+        return: audio.jo_mp1\jo_read_mp1(data length samples sampleCount rate channels)
 ```
 
 Декодер отвергает заголовок Layer I и обнуляет число отсчётов. Двух начальных байтов недостаточно для распознавания кадра.
@@ -886,12 +886,12 @@ CheckAudioHeader:
 | `sampleRateIn`, `sampleRateOut`, `ratioInOut`, `ratio` | Отношение частот задаётся в направлении input/output; частоты измеряются в Hz. |
 | `pConfig`, `pAllocationCallbacks`, `pHeap`, `pHeapSizeInBytes` | `pConfig` задаёт настройки. `pAllocationCallbacks` управляет выделением памяти; в вариантах с готовым heap размер сначала получают через `pHeapSizeInBytes`. |
 
-- [`audio\ma_linear_resampler_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40417)
+- [`audio.ma_linear_resampler_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40417)
 
   **Форма вызова [`ma_linear_resampler_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40417):**
 
   ```lm2
-  audio\miniaudio\ma_linear_resampler_config_init(input_format input_channels input_sampleRateIn input_sampleRateOut)
+  audio.miniaudio\ma_linear_resampler_config_init(input_format input_channels input_sampleRateIn input_sampleRateOut)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:53231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-53231) · [LMX adapter: audio.lm2:40408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-40408)
@@ -904,12 +904,12 @@ CheckAudioHeader:
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\ma_linear_resampler_get_expected_output_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L42645)
+- [`audio.ma_linear_resampler_get_expected_output_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L42645)
 
   **Форма вызова [`ma_linear_resampler_get_expected_output_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L42645):**
 
   ```lm2
-  audio\miniaudio\ma_linear_resampler_get_expected_output_frame_count(input_pResampler input_inputFrameCount input_pOutputFrameCount)
+  audio.miniaudio\ma_linear_resampler_get_expected_output_frame_count(input_pResampler input_inputFrameCount input_pOutputFrameCount)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:53974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-53974) · [LMX adapter: audio.lm2:42634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-42634)
@@ -922,12 +922,12 @@ CheckAudioHeader:
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\ma_linear_resampler_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L42629)
+- [`audio.ma_linear_resampler_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L42629)
 
   **Форма вызова [`ma_linear_resampler_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L42629):**
 
   ```lm2
-  audio\miniaudio\ma_linear_resampler_get_heap_size(input_pConfig input_pHeapSizeInBytes)
+  audio.miniaudio\ma_linear_resampler_get_heap_size(input_pConfig input_pHeapSizeInBytes)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:53391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-53391) · [LMX adapter: audio.lm2:42620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-42620)
@@ -940,12 +940,12 @@ CheckAudioHeader:
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\ma_linear_resampler_get_input_latency`](../../docs/core_catalog/bindings/audio.lm2#L50052)
+- [`audio.ma_linear_resampler_get_input_latency`](../../docs/core_catalog/bindings/audio.lm2#L50052)
 
   **Форма вызова [`ma_linear_resampler_get_input_latency`](../../docs/core_catalog/bindings/audio.lm2#L50052):**
 
   ```lm2
-  audio\miniaudio\ma_linear_resampler_get_input_latency(input_pResampler)
+  audio.miniaudio\ma_linear_resampler_get_input_latency(input_pResampler)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:53925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-53925) · [LMX adapter: audio.lm2:50046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50046)
@@ -958,12 +958,12 @@ CheckAudioHeader:
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\ma_linear_resampler_get_output_latency`](../../docs/core_catalog/bindings/audio.lm2#L50058)
+- [`audio.ma_linear_resampler_get_output_latency`](../../docs/core_catalog/bindings/audio.lm2#L50058)
 
   **Форма вызова [`ma_linear_resampler_get_output_latency`](../../docs/core_catalog/bindings/audio.lm2#L50058):**
 
   ```lm2
-  audio\miniaudio\ma_linear_resampler_get_output_latency(input_pResampler)
+  audio.miniaudio\ma_linear_resampler_get_output_latency(input_pResampler)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:53934](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-53934) · [LMX adapter: audio.lm2:50046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50046)
@@ -976,12 +976,12 @@ CheckAudioHeader:
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\ma_linear_resampler_get_required_input_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L42661)
+- [`audio.ma_linear_resampler_get_required_input_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L42661)
 
   **Форма вызова [`ma_linear_resampler_get_required_input_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L42661):**
 
   ```lm2
-  audio\miniaudio\ma_linear_resampler_get_required_input_frame_count(input_pResampler input_outputFrameCount input_pInputFrameCount)
+  audio.miniaudio\ma_linear_resampler_get_required_input_frame_count(input_pResampler input_outputFrameCount input_pInputFrameCount)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:53943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-53943) · [LMX adapter: audio.lm2:42649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-42649)
@@ -994,12 +994,12 @@ CheckAudioHeader:
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\ma_linear_resampler_init`](../../docs/core_catalog/bindings/audio.lm2#L42615)
+- [`audio.ma_linear_resampler_init`](../../docs/core_catalog/bindings/audio.lm2#L42615)
 
   **Форма вызова [`ma_linear_resampler_init`](../../docs/core_catalog/bindings/audio.lm2#L42615):**
 
   ```lm2
-  audio\miniaudio\ma_linear_resampler_init(input_pConfig input_pAllocationCallbacks input_pResampler)
+  audio.miniaudio\ma_linear_resampler_init(input_pConfig input_pAllocationCallbacks input_pResampler)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:53453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-53453) · [LMX adapter: audio.lm2:42603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-42603)
@@ -1012,12 +1012,12 @@ CheckAudioHeader:
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\ma_linear_resampler_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L42598)
+- [`audio.ma_linear_resampler_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L42598)
 
   **Форма вызова [`ma_linear_resampler_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L42598):**
 
   ```lm2
-  audio\miniaudio\ma_linear_resampler_init_preallocated(input_pConfig input_pHeap input_pResampler)
+  audio.miniaudio\ma_linear_resampler_init_preallocated(input_pConfig input_pHeap input_pResampler)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:53412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-53412) · [LMX adapter: audio.lm2:42586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-42586)
@@ -1030,12 +1030,12 @@ CheckAudioHeader:
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\ma_linear_resampler_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45883)
+- [`audio.ma_linear_resampler_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45883)
 
   **Форма вызова [`ma_linear_resampler_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45883):**
 
   ```lm2
-  audio\miniaudio\ma_linear_resampler_process_pcm_frames(input_pResampler input_pFramesIn input_pFrameCountIn input_pFramesOut input_pFrameCountOut)
+  audio.miniaudio\ma_linear_resampler_process_pcm_frames(input_pResampler input_pFramesIn input_pFrameCountIn input_pFramesOut input_pFrameCountOut)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:53877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-53877) · [LMX adapter: audio.lm2:45866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45866)
@@ -1048,12 +1048,12 @@ CheckAudioHeader:
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\ma_linear_resampler_reset`](../../docs/core_catalog/bindings/audio.lm2#L51341)
+- [`audio.ma_linear_resampler_reset`](../../docs/core_catalog/bindings/audio.lm2#L51341)
 
   **Форма вызова [`ma_linear_resampler_reset`](../../docs/core_catalog/bindings/audio.lm2#L51341):**
 
   ```lm2
-  audio\miniaudio\ma_linear_resampler_reset(input_pResampler)
+  audio.miniaudio\ma_linear_resampler_reset(input_pResampler)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:54019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-54019) · [LMX adapter: audio.lm2:51335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51335)
@@ -1066,12 +1066,12 @@ CheckAudioHeader:
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\ma_linear_resampler_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L45910)
+- [`audio.ma_linear_resampler_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L45910)
 
   **Форма вызова [`ma_linear_resampler_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L45910):**
 
   ```lm2
-  audio\miniaudio\ma_linear_resampler_set_rate(input_pResampler input_sampleRateIn input_sampleRateOut)
+  audio.miniaudio\ma_linear_resampler_set_rate(input_pResampler input_sampleRateIn input_sampleRateOut)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:53895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-53895) · [LMX adapter: audio.lm2:45901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45901)
@@ -1084,12 +1084,12 @@ CheckAudioHeader:
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\ma_linear_resampler_set_rate_ratio`](../../docs/core_catalog/bindings/audio.lm2#L45896)
+- [`audio.ma_linear_resampler_set_rate_ratio`](../../docs/core_catalog/bindings/audio.lm2#L45896)
 
   **Форма вызова [`ma_linear_resampler_set_rate_ratio`](../../docs/core_catalog/bindings/audio.lm2#L45896):**
 
   ```lm2
-  audio\miniaudio\ma_linear_resampler_set_rate_ratio(input_pResampler input_ratioInOut)
+  audio.miniaudio\ma_linear_resampler_set_rate_ratio(input_pResampler input_ratioInOut)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:53900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-53900) · [LMX adapter: audio.lm2:45888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45888)
@@ -1102,12 +1102,12 @@ CheckAudioHeader:
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\ma_linear_resampler_uninit`](../../docs/core_catalog/bindings/audio.lm2#L45923)
+- [`audio.ma_linear_resampler_uninit`](../../docs/core_catalog/bindings/audio.lm2#L45923)
 
   **Форма вызова [`ma_linear_resampler_uninit`](../../docs/core_catalog/bindings/audio.lm2#L45923):**
 
   ```lm2
-  audio\miniaudio\ma_linear_resampler_uninit(input_pResampler input_pAllocationCallbacks)
+  audio.miniaudio\ma_linear_resampler_uninit(input_pResampler input_pAllocationCallbacks)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:53483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-53483) · [LMX adapter: audio.lm2:45915](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45915)
@@ -1120,12 +1120,12 @@ CheckAudioHeader:
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\ma_resampler_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40433)
+- [`audio.ma_resampler_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40433)
 
   **Форма вызова [`ma_resampler_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40433):**
 
   ```lm2
-  audio\miniaudio\ma_resampler_config_init(input_format input_channels input_sampleRateIn input_sampleRateOut input_algorithm)
+  audio.miniaudio\ma_resampler_config_init(input_format input_channels input_sampleRateIn input_sampleRateOut input_algorithm)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:54166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-54166) · [LMX adapter: audio.lm2:40422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-40422)
@@ -1138,14 +1138,14 @@ CheckAudioHeader:
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\ma_resampler_get_expected_output_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L43338)
+- [`audio.ma_resampler_get_expected_output_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L43338)
 
   Вычисляет количество целых выходных frame, которые будут выведены после полного чтения и использования указанного количества входных frame.
 
   **Форма вызова [`ma_resampler_get_expected_output_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L43338):**
 
   ```lm2
-  audio\miniaudio\ma_resampler_get_expected_output_frame_count(input_pResampler input_inputFrameCount input_pOutputFrameCount)
+  audio.miniaudio\ma_resampler_get_expected_output_frame_count(input_pResampler input_inputFrameCount input_pOutputFrameCount)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:54444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-54444) · [LMX adapter: audio.lm2:43325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-43325)
@@ -1158,12 +1158,12 @@ CheckAudioHeader:
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\ma_resampler_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L43320)
+- [`audio.ma_resampler_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L43320)
 
   **Форма вызова [`ma_resampler_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L43320):**
 
   ```lm2
-  audio\miniaudio\ma_resampler_get_heap_size(input_pConfig input_pHeapSizeInBytes)
+  audio.miniaudio\ma_resampler_get_heap_size(input_pConfig input_pHeapSizeInBytes)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:54213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-54213) · [LMX adapter: audio.lm2:43311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-43311)
@@ -1176,14 +1176,14 @@ CheckAudioHeader:
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\ma_resampler_get_input_latency`](../../docs/core_catalog/bindings/audio.lm2#L50258)
+- [`audio.ma_resampler_get_input_latency`](../../docs/core_catalog/bindings/audio.lm2#L50258)
 
   Извлекает задержку, внесенную преобразователем частоты во входных frame.
 
   **Форма вызова [`ma_resampler_get_input_latency`](../../docs/core_catalog/bindings/audio.lm2#L50258):**
 
   ```lm2
-  audio\miniaudio\ma_resampler_get_input_latency(input_pResampler)
+  audio.miniaudio\ma_resampler_get_input_latency(input_pResampler)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:54399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-54399) · [LMX adapter: audio.lm2:50251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50251)
@@ -1196,14 +1196,14 @@ CheckAudioHeader:
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\ma_resampler_get_output_latency`](../../docs/core_catalog/bindings/audio.lm2#L50265)
+- [`audio.ma_resampler_get_output_latency`](../../docs/core_catalog/bindings/audio.lm2#L50265)
 
   Получает задержку, внесенную преобразователем частоты в выходные frame.
 
   **Форма вызова [`ma_resampler_get_output_latency`](../../docs/core_catalog/bindings/audio.lm2#L50265):**
 
   ```lm2
-  audio\miniaudio\ma_resampler_get_output_latency(input_pResampler)
+  audio.miniaudio\ma_resampler_get_output_latency(input_pResampler)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:54412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-54412) · [LMX adapter: audio.lm2:50251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50251)
@@ -1216,14 +1216,14 @@ CheckAudioHeader:
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\ma_resampler_get_required_input_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L43356)
+- [`audio.ma_resampler_get_required_input_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L43356)
 
   Вычисляет количество целых входных frame, которые необходимо прочитать от клиента, чтобы вывести указанное количество выходных frame.
 
   **Форма вызова [`ma_resampler_get_required_input_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L43356):**
 
   ```lm2
-  audio\miniaudio\ma_resampler_get_required_input_frame_count(input_pResampler input_outputFrameCount input_pInputFrameCount)
+  audio.miniaudio\ma_resampler_get_required_input_frame_count(input_pResampler input_outputFrameCount input_pInputFrameCount)
   ```
 
   <details>
@@ -1243,14 +1243,14 @@ CheckAudioHeader:
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\ma_resampler_init`](../../docs/core_catalog/bindings/audio.lm2#L43306)
+- [`audio.ma_resampler_init`](../../docs/core_catalog/bindings/audio.lm2#L43306)
 
   Инициализирует новый object ресэмплера из конфигурации.
 
   **Форма вызова [`ma_resampler_init`](../../docs/core_catalog/bindings/audio.lm2#L43306):**
 
   ```lm2
-  audio\miniaudio\ma_resampler_init(input_pConfig input_pAllocationCallbacks input_pResampler)
+  audio.miniaudio\ma_resampler_init(input_pConfig input_pAllocationCallbacks input_pResampler)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:54283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-54283) · [LMX adapter: audio.lm2:43293](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-43293)
@@ -1263,12 +1263,12 @@ CheckAudioHeader:
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\ma_resampler_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L43288)
+- [`audio.ma_resampler_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L43288)
 
   **Форма вызова [`ma_resampler_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L43288):**
 
   ```lm2
-  audio\miniaudio\ma_resampler_init_preallocated(input_pConfig input_pHeap input_pResampler)
+  audio.miniaudio\ma_resampler_init_preallocated(input_pConfig input_pHeap input_pResampler)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:54246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-54246) · [LMX adapter: audio.lm2:43276](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-43276)
@@ -1281,14 +1281,14 @@ CheckAudioHeader:
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\ma_resampler_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L47213)
+- [`audio.ma_resampler_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L47213)
 
   Преобразует заданные входные данные.
 
   **Форма вызова [`ma_resampler_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L47213):**
 
   ```lm2
-  audio\miniaudio\ma_resampler_process_pcm_frames(input_pResampler input_pFramesIn input_pFrameCountIn input_pFramesOut input_pFrameCountOut)
+  audio.miniaudio\ma_resampler_process_pcm_frames(input_pResampler input_pFramesIn input_pFrameCountIn input_pFramesOut input_pFrameCountOut)
   ```
 
   <details>
@@ -1318,14 +1318,14 @@ CheckAudioHeader:
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\ma_resampler_reset`](../../docs/core_catalog/bindings/audio.lm2#L51612)
+- [`audio.ma_resampler_reset`](../../docs/core_catalog/bindings/audio.lm2#L51612)
 
   Сбрасывает таймер ресэмплера и очищает его внутренний cache.
 
   **Форма вызова [`ma_resampler_reset`](../../docs/core_catalog/bindings/audio.lm2#L51612):**
 
   ```lm2
-  audio\miniaudio\ma_resampler_reset(input_pResampler)
+  audio.miniaudio\ma_resampler_reset(input_pResampler)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:54463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-54463) · [LMX adapter: audio.lm2:51605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51605)
@@ -1338,14 +1338,14 @@ CheckAudioHeader:
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\ma_resampler_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L47242)
+- [`audio.ma_resampler_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L47242)
 
   Устанавливает входную и выходную частоту дискретизации.
 
   **Форма вызова [`ma_resampler_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L47242):**
 
   ```lm2
-  audio\miniaudio\ma_resampler_set_rate(input_pResampler input_sampleRateIn input_sampleRateOut)
+  audio.miniaudio\ma_resampler_set_rate(input_pResampler input_sampleRateIn input_sampleRateOut)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:54347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-54347) · [LMX adapter: audio.lm2:47232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-47232)
@@ -1358,14 +1358,14 @@ CheckAudioHeader:
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\ma_resampler_set_rate_ratio`](../../docs/core_catalog/bindings/audio.lm2#L47227)
+- [`audio.ma_resampler_set_rate_ratio`](../../docs/core_catalog/bindings/audio.lm2#L47227)
 
   Устанавливает частоту дискретизации ввода и вывода как соотношение.
 
   **Форма вызова [`ma_resampler_set_rate_ratio`](../../docs/core_catalog/bindings/audio.lm2#L47227):**
 
   ```lm2
-  audio\miniaudio\ma_resampler_set_rate_ratio(input_pResampler input_ratio)
+  audio.miniaudio\ma_resampler_set_rate_ratio(input_pResampler input_ratio)
   ```
 
   <a id="worked-capi_7bac9f5c9d6251d3"></a>
@@ -1375,11 +1375,11 @@ CheckAudioHeader:
 
   ```lm2
   DoubleRate:
-      resampler :@audio\miniaudio\ma_resampler
-      return: audio\miniaudio\ma_result
+      resampler :@audio.miniaudio\ma_resampler
+      return: audio.miniaudio\ma_result
       run:
           ratio :float 0.5
-          return: audio\miniaudio\ma_resampler_set_rate_ratio(resampler ratio)
+          return: audio.miniaudio\ma_resampler_set_rate_ratio(resampler ratio)
   ```
 
   Отношение равно 0,5. При коде 0 преобразователь применит новую настройку.
@@ -1401,14 +1401,14 @@ CheckAudioHeader:
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\ma_resampler_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47256)
+- [`audio.ma_resampler_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47256)
 
   Деинициализирует ресэмплер.
 
   **Форма вызова [`ma_resampler_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47256):**
 
   ```lm2
-  audio\miniaudio\ma_resampler_uninit(input_pResampler input_pAllocationCallbacks)
+  audio.miniaudio\ma_resampler_uninit(input_pResampler input_pAllocationCallbacks)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:54313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-54313) · [LMX adapter: audio.lm2:47247](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-47247)
@@ -1432,7 +1432,7 @@ CheckAudioHeader:
 | `factor`, `volume` | Множитель амплитуды; `volume` задаёт линейное усиление. |
 | `format`, `len` | Формат отсчёта; в `SDL_MixAudio` длина `len` задаётся в байтах. |
 
-- [`audio\MixAudio`](../../docs/core_catalog/bindings/audio.lm2#L57938)
+- [`audio.MixAudio`](../../docs/core_catalog/bindings/audio.lm2#L57938)
 
   Микшируйте аудиоданные в указанном format.
 
@@ -1441,7 +1441,7 @@ CheckAudioHeader:
   **Форма вызова [`SDL_MixAudio`](../../docs/core_catalog/bindings/audio.lm2#L57938):**
 
   ```lm2
-  audio\sdl\MixAudio(input_dst input_src input_format input_len input_volume)
+  audio.sdl\MixAudio(input_dst input_src input_format input_len input_volume)
   ```
 
   <details>
@@ -1474,7 +1474,7 @@ CheckAudioHeader:
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\SetAudioPostmixCallback`](../../docs/core_catalog/bindings/audio.lm2#L57543)
+- [`audio.SetAudioPostmixCallback`](../../docs/core_catalog/bindings/audio.lm2#L57543)
 
   Установите callback, который срабатывает, когда данные собираются передать на аудиоустройство.
 
@@ -1483,7 +1483,7 @@ CheckAudioHeader:
   **Форма вызова [`SDL_SetAudioPostmixCallback`](../../docs/core_catalog/bindings/audio.lm2#L57543):**
 
   ```lm2
-  audio\sdl\SetAudioPostmixCallback(input_devid input_callback input_userdata)
+  audio.sdl\SetAudioPostmixCallback(input_devid input_callback input_userdata)
   ```
 
   <details>
@@ -1524,12 +1524,12 @@ CheckAudioHeader:
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_apply_volume_factor_f32`](../../docs/core_catalog/bindings/audio.lm2#L43811)
+- [`audio.ma_apply_volume_factor_f32`](../../docs/core_catalog/bindings/audio.lm2#L43811)
 
   **Форма вызова [`ma_apply_volume_factor_f32`](../../docs/core_catalog/bindings/audio.lm2#L43811):**
 
   ```lm2
-  audio\miniaudio\ma_apply_volume_factor_f32(input_pSamples input_sampleCount input_factor)
+  audio.miniaudio\ma_apply_volume_factor_f32(input_pSamples input_sampleCount input_factor)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:45011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45011) · [LMX adapter: audio.lm2:43801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-43801)
@@ -1542,12 +1542,12 @@ CheckAudioHeader:
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_apply_volume_factor_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41260)
+- [`audio.ma_apply_volume_factor_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41260)
 
   **Форма вызова [`ma_apply_volume_factor_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41260):**
 
   ```lm2
-  audio\miniaudio\ma_apply_volume_factor_pcm_frames(input_pFrames input_frameCount input_format input_channels input_factor)
+  audio.miniaudio\ma_apply_volume_factor_pcm_frames(input_pFrames input_frameCount input_format input_channels input_factor)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:45079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45079) · [LMX adapter: audio.lm2:41246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-41246)
@@ -1560,12 +1560,12 @@ CheckAudioHeader:
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_apply_volume_factor_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L43842)
+- [`audio.ma_apply_volume_factor_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L43842)
 
   **Форма вызова [`ma_apply_volume_factor_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L43842):**
 
   ```lm2
-  audio\miniaudio\ma_apply_volume_factor_pcm_frames_f32(input_pFrames input_frameCount input_channels input_factor)
+  audio.miniaudio\ma_apply_volume_factor_pcm_frames_f32(input_pFrames input_frameCount input_channels input_factor)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:45074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45074) · [LMX adapter: audio.lm2:43830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-43830)
@@ -1578,12 +1578,12 @@ CheckAudioHeader:
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_apply_volume_factor_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L45645)
+- [`audio.ma_apply_volume_factor_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L45645)
 
   **Форма вызова [`ma_apply_volume_factor_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L45645):**
 
   ```lm2
-  audio\miniaudio\ma_apply_volume_factor_pcm_frames_s16(input_pFrames input_frameCount input_channels input_factor)
+  audio.miniaudio\ma_apply_volume_factor_pcm_frames_s16(input_pFrames input_frameCount input_channels input_factor)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:45059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45059) · [LMX adapter: audio.lm2:45633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45633)
@@ -1596,12 +1596,12 @@ CheckAudioHeader:
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_apply_volume_factor_pcm_frames_s24`](../../docs/core_catalog/bindings/audio.lm2#L41306)
+- [`audio.ma_apply_volume_factor_pcm_frames_s24`](../../docs/core_catalog/bindings/audio.lm2#L41306)
 
   **Форма вызова [`ma_apply_volume_factor_pcm_frames_s24`](../../docs/core_catalog/bindings/audio.lm2#L41306):**
 
   ```lm2
-  audio\miniaudio\ma_apply_volume_factor_pcm_frames_s24(input_pFrames input_frameCount input_channels input_factor)
+  audio.miniaudio\ma_apply_volume_factor_pcm_frames_s24(input_pFrames input_frameCount input_channels input_factor)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:45064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45064) · [LMX adapter: audio.lm2:41294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-41294)
@@ -1614,12 +1614,12 @@ CheckAudioHeader:
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_apply_volume_factor_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L45748)
+- [`audio.ma_apply_volume_factor_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L45748)
 
   **Форма вызова [`ma_apply_volume_factor_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L45748):**
 
   ```lm2
-  audio\miniaudio\ma_apply_volume_factor_pcm_frames_s32(input_pFrames input_frameCount input_channels input_factor)
+  audio.miniaudio\ma_apply_volume_factor_pcm_frames_s32(input_pFrames input_frameCount input_channels input_factor)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:45069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45069) · [LMX adapter: audio.lm2:45736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45736)
@@ -1632,12 +1632,12 @@ CheckAudioHeader:
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_apply_volume_factor_pcm_frames_u8`](../../docs/core_catalog/bindings/audio.lm2#L49101)
+- [`audio.ma_apply_volume_factor_pcm_frames_u8`](../../docs/core_catalog/bindings/audio.lm2#L49101)
 
   **Форма вызова [`ma_apply_volume_factor_pcm_frames_u8`](../../docs/core_catalog/bindings/audio.lm2#L49101):**
 
   ```lm2
-  audio\miniaudio\ma_apply_volume_factor_pcm_frames_u8(input_pFrames input_frameCount input_channels input_factor)
+  audio.miniaudio\ma_apply_volume_factor_pcm_frames_u8(input_pFrames input_frameCount input_channels input_factor)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:45054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45054) · [LMX adapter: audio.lm2:49089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49089)
@@ -1650,12 +1650,12 @@ CheckAudioHeader:
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_apply_volume_factor_s16`](../../docs/core_catalog/bindings/audio.lm2#L45628)
+- [`audio.ma_apply_volume_factor_s16`](../../docs/core_catalog/bindings/audio.lm2#L45628)
 
   **Форма вызова [`ma_apply_volume_factor_s16`](../../docs/core_catalog/bindings/audio.lm2#L45628):**
 
   ```lm2
-  audio\miniaudio\ma_apply_volume_factor_s16(input_pSamples input_sampleCount input_factor)
+  audio.miniaudio\ma_apply_volume_factor_s16(input_pSamples input_sampleCount input_factor)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:44996](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44996) · [LMX adapter: audio.lm2:45618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45618)
@@ -1668,12 +1668,12 @@ CheckAudioHeader:
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_apply_volume_factor_s24`](../../docs/core_catalog/bindings/audio.lm2#L41208)
+- [`audio.ma_apply_volume_factor_s24`](../../docs/core_catalog/bindings/audio.lm2#L41208)
 
   **Форма вызова [`ma_apply_volume_factor_s24`](../../docs/core_catalog/bindings/audio.lm2#L41208):**
 
   ```lm2
-  audio\miniaudio\ma_apply_volume_factor_s24(input_pSamples input_sampleCount input_factor)
+  audio.miniaudio\ma_apply_volume_factor_s24(input_pSamples input_sampleCount input_factor)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:45001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45001) · [LMX adapter: audio.lm2:41198](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-41198)
@@ -1686,12 +1686,12 @@ CheckAudioHeader:
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_apply_volume_factor_s32`](../../docs/core_catalog/bindings/audio.lm2#L45731)
+- [`audio.ma_apply_volume_factor_s32`](../../docs/core_catalog/bindings/audio.lm2#L45731)
 
   **Форма вызова [`ma_apply_volume_factor_s32`](../../docs/core_catalog/bindings/audio.lm2#L45731):**
 
   ```lm2
-  audio\miniaudio\ma_apply_volume_factor_s32(input_pSamples input_sampleCount input_factor)
+  audio.miniaudio\ma_apply_volume_factor_s32(input_pSamples input_sampleCount input_factor)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:45006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45006) · [LMX adapter: audio.lm2:45721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45721)
@@ -1704,12 +1704,12 @@ CheckAudioHeader:
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_apply_volume_factor_u8`](../../docs/core_catalog/bindings/audio.lm2#L49084)
+- [`audio.ma_apply_volume_factor_u8`](../../docs/core_catalog/bindings/audio.lm2#L49084)
 
   **Форма вызова [`ma_apply_volume_factor_u8`](../../docs/core_catalog/bindings/audio.lm2#L49084):**
 
   ```lm2
-  audio\miniaudio\ma_apply_volume_factor_u8(input_pSamples input_sampleCount input_factor)
+  audio.miniaudio\ma_apply_volume_factor_u8(input_pSamples input_sampleCount input_factor)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:44991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44991) · [LMX adapter: audio.lm2:49074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49074)
@@ -1722,14 +1722,14 @@ CheckAudioHeader:
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_blend_f32`](../../docs/core_catalog/bindings/audio.lm2#L43858)
+- [`audio.ma_blend_f32`](../../docs/core_catalog/bindings/audio.lm2#L43858)
 
   Смешивает два frame в format с плавающей запятой.
 
   **Форма вызова [`ma_blend_f32`](../../docs/core_catalog/bindings/audio.lm2#L43858):**
 
   ```lm2
-  audio\miniaudio\ma_blend_f32(input_pOut input_pInA input_pInB input_factor input_channels)
+  audio.miniaudio\ma_blend_f32(input_pOut input_pInA input_pInB input_factor input_channels)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:59298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59298) · [LMX adapter: audio.lm2:43847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-43847)
@@ -1742,12 +1742,12 @@ CheckAudioHeader:
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_clip_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41068)
+- [`audio.ma_clip_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41068)
 
   **Форма вызова [`ma_clip_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41068):**
 
   ```lm2
-  audio\miniaudio\ma_clip_pcm_frames(input_pDst input_pSrc input_frameCount input_format input_channels)
+  audio.miniaudio\ma_clip_pcm_frames(input_pDst input_pSrc input_frameCount input_format input_channels)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:44879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44879) · [LMX adapter: audio.lm2:41054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-41054)
@@ -1760,12 +1760,12 @@ CheckAudioHeader:
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_clip_samples_f32`](../../docs/core_catalog/bindings/audio.lm2#L43701)
+- [`audio.ma_clip_samples_f32`](../../docs/core_catalog/bindings/audio.lm2#L43701)
 
   **Форма вызова [`ma_clip_samples_f32`](../../docs/core_catalog/bindings/audio.lm2#L43701):**
 
   ```lm2
-  audio\miniaudio\ma_clip_samples_f32(input_pDst input_pSrc input_count)
+  audio.miniaudio\ma_clip_samples_f32(input_pDst input_pSrc input_count)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:44867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44867) · [LMX adapter: audio.lm2:43691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-43691)
@@ -1778,12 +1778,12 @@ CheckAudioHeader:
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_clip_samples_s16`](../../docs/core_catalog/bindings/audio.lm2#L45698)
+- [`audio.ma_clip_samples_s16`](../../docs/core_catalog/bindings/audio.lm2#L45698)
 
   **Форма вызова [`ma_clip_samples_s16`](../../docs/core_catalog/bindings/audio.lm2#L45698):**
 
   ```lm2
-  audio\miniaudio\ma_clip_samples_s16(input_pDst input_pSrc input_count)
+  audio.miniaudio\ma_clip_samples_s16(input_pDst input_pSrc input_count)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:44828](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44828) · [LMX adapter: audio.lm2:45688](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45688)
@@ -1796,12 +1796,12 @@ CheckAudioHeader:
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_clip_samples_s24`](../../docs/core_catalog/bindings/audio.lm2#L49150)
+- [`audio.ma_clip_samples_s24`](../../docs/core_catalog/bindings/audio.lm2#L49150)
 
   **Форма вызова [`ma_clip_samples_s24`](../../docs/core_catalog/bindings/audio.lm2#L49150):**
 
   ```lm2
-  audio\miniaudio\ma_clip_samples_s24(input_pDst input_pSrc input_count)
+  audio.miniaudio\ma_clip_samples_s24(input_pDst input_pSrc input_count)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:44840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44840) · [LMX adapter: audio.lm2:49140](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49140)
@@ -1814,12 +1814,12 @@ CheckAudioHeader:
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_clip_samples_s32`](../../docs/core_catalog/bindings/audio.lm2#L45801)
+- [`audio.ma_clip_samples_s32`](../../docs/core_catalog/bindings/audio.lm2#L45801)
 
   **Форма вызова [`ma_clip_samples_s32`](../../docs/core_catalog/bindings/audio.lm2#L45801):**
 
   ```lm2
-  audio\miniaudio\ma_clip_samples_s32(input_pDst input_pSrc input_count)
+  audio.miniaudio\ma_clip_samples_s32(input_pDst input_pSrc input_count)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:44855](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44855) · [LMX adapter: audio.lm2:45791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45791)
@@ -1832,14 +1832,14 @@ CheckAudioHeader:
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_clip_samples_u8`](../../docs/core_catalog/bindings/audio.lm2#L49117)
+- [`audio.ma_clip_samples_u8`](../../docs/core_catalog/bindings/audio.lm2#L49117)
 
   Образцы клипов.
 
   **Форма вызова [`ma_clip_samples_u8`](../../docs/core_catalog/bindings/audio.lm2#L49117):**
 
   ```lm2
-  audio\miniaudio\ma_clip_samples_u8(input_pDst input_pSrc input_count)
+  audio.miniaudio\ma_clip_samples_u8(input_pDst input_pSrc input_count)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:44816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44816) · [LMX adapter: audio.lm2:49106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49106)
@@ -1852,12 +1852,12 @@ CheckAudioHeader:
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_copy_and_apply_volume_and_clip_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41090)
+- [`audio.ma_copy_and_apply_volume_and_clip_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41090)
 
   **Форма вызова [`ma_copy_and_apply_volume_and_clip_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41090):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_and_clip_pcm_frames(input_pDst input_pSrc input_frameCount input_format input_channels input_volume)
+  audio.miniaudio\ma_copy_and_apply_volume_and_clip_pcm_frames(input_pDst input_pSrc input_frameCount input_format input_channels input_volume)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:45206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45206) · [LMX adapter: audio.lm2:41073](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-41073)
@@ -1870,12 +1870,12 @@ CheckAudioHeader:
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_copy_and_apply_volume_and_clip_samples_f32`](../../docs/core_catalog/bindings/audio.lm2#L43719)
+- [`audio.ma_copy_and_apply_volume_and_clip_samples_f32`](../../docs/core_catalog/bindings/audio.lm2#L43719)
 
   **Форма вызова [`ma_copy_and_apply_volume_and_clip_samples_f32`](../../docs/core_catalog/bindings/audio.lm2#L43719):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_and_clip_samples_f32(input_pDst input_pSrc input_count input_volume)
+  audio.miniaudio\ma_copy_and_apply_volume_and_clip_samples_f32(input_pDst input_pSrc input_count input_volume)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:45192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45192) · [LMX adapter: audio.lm2:43706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-43706)
@@ -1888,12 +1888,12 @@ CheckAudioHeader:
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_copy_and_apply_volume_and_clip_samples_s16`](../../docs/core_catalog/bindings/audio.lm2#L45716)
+- [`audio.ma_copy_and_apply_volume_and_clip_samples_s16`](../../docs/core_catalog/bindings/audio.lm2#L45716)
 
   **Форма вызова [`ma_copy_and_apply_volume_and_clip_samples_s16`](../../docs/core_catalog/bindings/audio.lm2#L45716):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_and_clip_samples_s16(input_pDst input_pSrc input_count input_volume)
+  audio.miniaudio\ma_copy_and_apply_volume_and_clip_samples_s16(input_pDst input_pSrc input_count input_volume)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:45144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45144) · [LMX adapter: audio.lm2:45703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45703)
@@ -1906,12 +1906,12 @@ CheckAudioHeader:
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_copy_and_apply_volume_and_clip_samples_s24`](../../docs/core_catalog/bindings/audio.lm2#L49168)
+- [`audio.ma_copy_and_apply_volume_and_clip_samples_s24`](../../docs/core_catalog/bindings/audio.lm2#L49168)
 
   **Форма вызова [`ma_copy_and_apply_volume_and_clip_samples_s24`](../../docs/core_catalog/bindings/audio.lm2#L49168):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_and_clip_samples_s24(input_pDst input_pSrc input_count input_volume)
+  audio.miniaudio\ma_copy_and_apply_volume_and_clip_samples_s24(input_pDst input_pSrc input_count input_volume)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:45159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45159) · [LMX adapter: audio.lm2:49155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49155)
@@ -1924,12 +1924,12 @@ CheckAudioHeader:
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_copy_and_apply_volume_and_clip_samples_s32`](../../docs/core_catalog/bindings/audio.lm2#L45819)
+- [`audio.ma_copy_and_apply_volume_and_clip_samples_s32`](../../docs/core_catalog/bindings/audio.lm2#L45819)
 
   **Форма вызова [`ma_copy_and_apply_volume_and_clip_samples_s32`](../../docs/core_catalog/bindings/audio.lm2#L45819):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_and_clip_samples_s32(input_pDst input_pSrc input_count input_volume)
+  audio.miniaudio\ma_copy_and_apply_volume_and_clip_samples_s32(input_pDst input_pSrc input_count input_volume)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:45177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45177) · [LMX adapter: audio.lm2:45806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45806)
@@ -1942,12 +1942,12 @@ CheckAudioHeader:
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_copy_and_apply_volume_and_clip_samples_u8`](../../docs/core_catalog/bindings/audio.lm2#L49135)
+- [`audio.ma_copy_and_apply_volume_and_clip_samples_u8`](../../docs/core_catalog/bindings/audio.lm2#L49135)
 
   **Форма вызова [`ma_copy_and_apply_volume_and_clip_samples_u8`](../../docs/core_catalog/bindings/audio.lm2#L49135):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_and_clip_samples_u8(input_pDst input_pSrc input_count input_volume)
+  audio.miniaudio\ma_copy_and_apply_volume_and_clip_samples_u8(input_pDst input_pSrc input_count input_volume)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:45129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45129) · [LMX adapter: audio.lm2:49122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49122)
@@ -1960,12 +1960,12 @@ CheckAudioHeader:
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_copy_and_apply_volume_factor_f32`](../../docs/core_catalog/bindings/audio.lm2#L43735)
+- [`audio.ma_copy_and_apply_volume_factor_f32`](../../docs/core_catalog/bindings/audio.lm2#L43735)
 
   **Форма вызова [`ma_copy_and_apply_volume_factor_f32`](../../docs/core_catalog/bindings/audio.lm2#L43735):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_factor_f32(input_pSamplesOut input_pSamplesIn input_sampleCount input_factor)
+  audio.miniaudio\ma_copy_and_apply_volume_factor_f32(input_pSamplesOut input_pSamplesIn input_sampleCount input_factor)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:44967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44967) · [LMX adapter: audio.lm2:43723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-43723)
@@ -1978,12 +1978,12 @@ CheckAudioHeader:
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_copy_and_apply_volume_factor_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41111)
+- [`audio.ma_copy_and_apply_volume_factor_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41111)
 
   **Форма вызова [`ma_copy_and_apply_volume_factor_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41111):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_factor_pcm_frames(input_pFramesOut input_pFramesIn input_frameCount input_format input_channels input_factor)
+  audio.miniaudio\ma_copy_and_apply_volume_factor_pcm_frames(input_pFramesOut input_pFramesIn input_frameCount input_format input_channels input_factor)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:45041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45041) · [LMX adapter: audio.lm2:41094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-41094)
@@ -1996,12 +1996,12 @@ CheckAudioHeader:
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_copy_and_apply_volume_factor_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L43776)
+- [`audio.ma_copy_and_apply_volume_factor_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L43776)
 
   **Форма вызова [`ma_copy_and_apply_volume_factor_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L43776):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_factor_pcm_frames_f32(input_pFramesOut input_pFramesIn input_frameCount input_channels input_factor)
+  audio.miniaudio\ma_copy_and_apply_volume_factor_pcm_frames_f32(input_pFramesOut input_pFramesIn input_frameCount input_channels input_factor)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:45036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45036) · [LMX adapter: audio.lm2:43760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-43760)
@@ -2014,12 +2014,12 @@ CheckAudioHeader:
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_copy_and_apply_volume_factor_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L45683)
+- [`audio.ma_copy_and_apply_volume_factor_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L45683)
 
   **Форма вызова [`ma_copy_and_apply_volume_factor_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L45683):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_factor_pcm_frames_s16(input_pFramesOut input_pFramesIn input_frameCount input_channels input_factor)
+  audio.miniaudio\ma_copy_and_apply_volume_factor_pcm_frames_s16(input_pFramesOut input_pFramesIn input_frameCount input_channels input_factor)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:45021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45021) · [LMX adapter: audio.lm2:45667](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45667)
@@ -2032,12 +2032,12 @@ CheckAudioHeader:
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_copy_and_apply_volume_factor_pcm_frames_s24`](../../docs/core_catalog/bindings/audio.lm2#L41131)
+- [`audio.ma_copy_and_apply_volume_factor_pcm_frames_s24`](../../docs/core_catalog/bindings/audio.lm2#L41131)
 
   **Форма вызова [`ma_copy_and_apply_volume_factor_pcm_frames_s24`](../../docs/core_catalog/bindings/audio.lm2#L41131):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_factor_pcm_frames_s24(input_pFramesOut input_pFramesIn input_frameCount input_channels input_factor)
+  audio.miniaudio\ma_copy_and_apply_volume_factor_pcm_frames_s24(input_pFramesOut input_pFramesIn input_frameCount input_channels input_factor)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:45026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45026) · [LMX adapter: audio.lm2:41116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-41116)
@@ -2050,12 +2050,12 @@ CheckAudioHeader:
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_copy_and_apply_volume_factor_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L45786)
+- [`audio.ma_copy_and_apply_volume_factor_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L45786)
 
   **Форма вызова [`ma_copy_and_apply_volume_factor_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L45786):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_factor_pcm_frames_s32(input_pFramesOut input_pFramesIn input_frameCount input_channels input_factor)
+  audio.miniaudio\ma_copy_and_apply_volume_factor_pcm_frames_s32(input_pFramesOut input_pFramesIn input_frameCount input_channels input_factor)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:45031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45031) · [LMX adapter: audio.lm2:45770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45770)
@@ -2068,12 +2068,12 @@ CheckAudioHeader:
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_copy_and_apply_volume_factor_pcm_frames_u8`](../../docs/core_catalog/bindings/audio.lm2#L49207)
+- [`audio.ma_copy_and_apply_volume_factor_pcm_frames_u8`](../../docs/core_catalog/bindings/audio.lm2#L49207)
 
   **Форма вызова [`ma_copy_and_apply_volume_factor_pcm_frames_u8`](../../docs/core_catalog/bindings/audio.lm2#L49207):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_factor_pcm_frames_u8(input_pFramesOut input_pFramesIn input_frameCount input_channels input_factor)
+  audio.miniaudio\ma_copy_and_apply_volume_factor_pcm_frames_u8(input_pFramesOut input_pFramesIn input_frameCount input_channels input_factor)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:45016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45016) · [LMX adapter: audio.lm2:49191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49191)
@@ -2086,12 +2086,12 @@ CheckAudioHeader:
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_copy_and_apply_volume_factor_per_channel_f32`](../../docs/core_catalog/bindings/audio.lm2#L43796)
+- [`audio.ma_copy_and_apply_volume_factor_per_channel_f32`](../../docs/core_catalog/bindings/audio.lm2#L43796)
 
   **Форма вызова [`ma_copy_and_apply_volume_factor_per_channel_f32`](../../docs/core_catalog/bindings/audio.lm2#L43796):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_factor_per_channel_f32(input_pFramesOut input_pFramesIn input_frameCount input_channels input_pChannelGains)
+  audio.miniaudio\ma_copy_and_apply_volume_factor_per_channel_f32(input_pFramesOut input_pFramesIn input_frameCount input_channels input_pChannelGains)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:45085](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45085) · [LMX adapter: audio.lm2:43781](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-43781)
@@ -2104,12 +2104,12 @@ CheckAudioHeader:
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_copy_and_apply_volume_factor_s16`](../../docs/core_catalog/bindings/audio.lm2#L45662)
+- [`audio.ma_copy_and_apply_volume_factor_s16`](../../docs/core_catalog/bindings/audio.lm2#L45662)
 
   **Форма вызова [`ma_copy_and_apply_volume_factor_s16`](../../docs/core_catalog/bindings/audio.lm2#L45662):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_factor_s16(input_pSamplesOut input_pSamplesIn input_sampleCount input_factor)
+  audio.miniaudio\ma_copy_and_apply_volume_factor_s16(input_pSamplesOut input_pSamplesIn input_sampleCount input_factor)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:44916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44916) · [LMX adapter: audio.lm2:45650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45650)
@@ -2122,12 +2122,12 @@ CheckAudioHeader:
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_copy_and_apply_volume_factor_s24`](../../docs/core_catalog/bindings/audio.lm2#L40842)
+- [`audio.ma_copy_and_apply_volume_factor_s24`](../../docs/core_catalog/bindings/audio.lm2#L40842)
 
   **Форма вызова [`ma_copy_and_apply_volume_factor_s24`](../../docs/core_catalog/bindings/audio.lm2#L40842):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_factor_s24(input_pSamplesOut input_pSamplesIn input_sampleCount input_factor)
+  audio.miniaudio\ma_copy_and_apply_volume_factor_s24(input_pSamplesOut input_pSamplesIn input_sampleCount input_factor)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:44929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44929) · [LMX adapter: audio.lm2:40830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-40830)
@@ -2140,12 +2140,12 @@ CheckAudioHeader:
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_copy_and_apply_volume_factor_s32`](../../docs/core_catalog/bindings/audio.lm2#L45765)
+- [`audio.ma_copy_and_apply_volume_factor_s32`](../../docs/core_catalog/bindings/audio.lm2#L45765)
 
   **Форма вызова [`ma_copy_and_apply_volume_factor_s32`](../../docs/core_catalog/bindings/audio.lm2#L45765):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_factor_s32(input_pSamplesOut input_pSamplesIn input_sampleCount input_factor)
+  audio.miniaudio\ma_copy_and_apply_volume_factor_s32(input_pSamplesOut input_pSamplesIn input_sampleCount input_factor)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:44954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44954) · [LMX adapter: audio.lm2:45753](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45753)
@@ -2158,14 +2158,14 @@ CheckAudioHeader:
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_copy_and_apply_volume_factor_u8`](../../docs/core_catalog/bindings/audio.lm2#L49186)
+- [`audio.ma_copy_and_apply_volume_factor_u8`](../../docs/core_catalog/bindings/audio.lm2#L49186)
 
   Помощник для применения коэффициента объема к образцам.
 
   **Форма вызова [`ma_copy_and_apply_volume_factor_u8`](../../docs/core_catalog/bindings/audio.lm2#L49186):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_factor_u8(input_pSamplesOut input_pSamplesIn input_sampleCount input_factor)
+  audio.miniaudio\ma_copy_and_apply_volume_factor_u8(input_pSamplesOut input_pSamplesIn input_sampleCount input_factor)
   ```
 
   <details>
@@ -2185,14 +2185,14 @@ CheckAudioHeader:
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_copy_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41050)
+- [`audio.ma_copy_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41050)
 
   Копирует frame PCM из одного buffer в другой.
 
   **Форма вызова [`ma_copy_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41050):**
 
   ```lm2
-  audio\miniaudio\ma_copy_pcm_frames(input_dst input_src input_frameCount input_format input_channels)
+  audio.miniaudio\ma_copy_pcm_frames(input_dst input_src input_frameCount input_format input_channels)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:44783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44783) · [LMX adapter: audio.lm2:41036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-41036)
@@ -2205,14 +2205,14 @@ CheckAudioHeader:
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_mix_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L43756)
+- [`audio.ma_mix_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L43756)
 
   Смешивает указанное количество frame в format с плавающей запятой с коэффициентом объема.
 
   **Форма вызова [`ma_mix_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L43756):**
 
   ```lm2
-  audio\miniaudio\ma_mix_pcm_frames_f32(input_pDst input_pSrc input_frameCount input_channels input_volume)
+  audio.miniaudio\ma_mix_pcm_frames_f32(input_pDst input_pSrc input_frameCount input_channels input_volume)
   ```
 
   <details>
@@ -2232,14 +2232,14 @@ CheckAudioHeader:
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_volume_db_to_linear`](../../docs/core_catalog/bindings/audio.lm2#L39593)
+- [`audio.ma_volume_db_to_linear`](../../docs/core_catalog/bindings/audio.lm2#L39593)
 
   Помощник для преобразования усиления в децибелах в линейный коэффициент.
 
   **Форма вызова [`ma_volume_db_to_linear`](../../docs/core_catalog/bindings/audio.lm2#L39593):**
 
   ```lm2
-  audio\miniaudio\ma_volume_db_to_linear(input_gain)
+  audio.miniaudio\ma_volume_db_to_linear(input_gain)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:45240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45240) · [LMX adapter: audio.lm2:39587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39587)
@@ -2252,14 +2252,14 @@ CheckAudioHeader:
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_volume_linear_to_db`](../../docs/core_catalog/bindings/audio.lm2#L39583)
+- [`audio.ma_volume_linear_to_db`](../../docs/core_catalog/bindings/audio.lm2#L39583)
 
   Помощник для преобразования линейного коэффициента в децибелы.
 
   **Форма вызова [`ma_volume_linear_to_db`](../../docs/core_catalog/bindings/audio.lm2#L39583):**
 
   ```lm2
-  audio\miniaudio\ma_volume_linear_to_db(input_factor)
+  audio.miniaudio\ma_volume_linear_to_db(input_factor)
   ```
 
   <a id="worked-capi_3582f6a73d85fb13"></a>
@@ -2272,7 +2272,7 @@ CheckAudioHeader:
       return: float
       run:
           factor :float 0.5
-          return: audio\miniaudio\ma_volume_linear_to_db(factor)
+          return: audio.miniaudio\ma_volume_linear_to_db(factor)
   ```
 
   Получим примерно −6,02 дБ. Единичному множителю соответствовало бы 0 дБ.
@@ -2296,7 +2296,7 @@ CheckAudioHeader:
 UnchangedSample:
     return: float
     run:
-        float: decibels := 0.0, gain := audio\miniaudio\ma_volume_db_to_linear(decibels)
+        float: decibels := 0.0, gain := audio.miniaudio\ma_volume_db_to_linear(decibels)
         return: gain * 0.25
 ```
 

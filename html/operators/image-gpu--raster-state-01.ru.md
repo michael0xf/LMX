@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `image\gpu`.
+Группа: `image.gpu`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -31,14 +31,14 @@
 | `d`, `depth`, `s` | Значение очистки depth/stencil или тег и число его битов для расширения очистки. |
 | `flag`, `render_pass` | Разрешение записи depth либо проход SDL, для которого задаётся stencil-reference. |
 
-- [`image\gpu\SetGPUStencilReference`](../../docs/core_catalog/bindings/image.lm2#L44352)
+- [`image.gpu\SetGPUStencilReference`](../../docs/core_catalog/bindings/image.lm2#L44352)
 
   Устанавливает текущее значение ссылки на трафарет в командном buffer.
 
   **Форма вызова [`SDL_SetGPUStencilReference`](../../docs/core_catalog/bindings/image.lm2#L44352):**
 
   ```lm2
-  image\gpu\sdl\SetGPUStencilReference(input_render_pass input_reference)
+  image.gpu\sdl\SetGPUStencilReference(input_render_pass input_reference)
   ```
 
   <details>
@@ -58,12 +58,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glActiveStencilFaceEXT`](../../docs/core_catalog/bindings/image.lm2#L5628)
+- [`image.gpu\glActiveStencilFaceEXT`](../../docs/core_catalog/bindings/image.lm2#L5628)
 
   **Форма вызова [`glActiveStencilFaceEXT`](../../docs/core_catalog/bindings/image.lm2#L5628):**
 
   ```lm2
-  image\gpu\sdl\glActiveStencilFaceEXT(input_face)
+  image.gpu\sdl\glActiveStencilFaceEXT(input_face)
   ```
 
   Источник: [SDL_opengl_glext.h:8565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-8565) · [LMX adapter: image.lm2:5623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-5623) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -74,14 +74,14 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glClearDepth`](../../docs/core_catalog/bindings/image.lm2#L5007)
+- [`image.gpu\glClearDepth`](../../docs/core_catalog/bindings/image.lm2#L5007)
 
   depth buffer
 
   **Форма вызова [`glClearDepth`](../../docs/core_catalog/bindings/image.lm2#L5007):**
 
   ```lm2
-  image\gpu\sdl\glClearDepth(input_depth)
+  image.gpu\sdl\glClearDepth(input_depth)
   ```
 
   <a id="worked-capi_3de5b7a742d010ba"></a>
@@ -91,7 +91,7 @@
 
   ```lm2
   if: settingsChanged
-      image\gpu\sdl\glClearDepth(depth)
+      image.gpu\sdl\glClearDepth(depth)
       settingsChanged := 0
   ```
 
@@ -105,12 +105,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glClearDepthdNV`](../../docs/core_catalog/bindings/image.lm2#L5130)
+- [`image.gpu\glClearDepthdNV`](../../docs/core_catalog/bindings/image.lm2#L5130)
 
   **Форма вызова [`glClearDepthdNV`](../../docs/core_catalog/bindings/image.lm2#L5130):**
 
   ```lm2
-  image\gpu\sdl\glClearDepthdNV(input_depth)
+  image.gpu\sdl\glClearDepthdNV(input_depth)
   ```
 
   Источник: [SDL_opengl_glext.h:10154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10154) · [LMX adapter: image.lm2:5125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-5125) · [gl.xml:8551](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L8551)
@@ -121,12 +121,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glClearDepthf`](../../docs/core_catalog/bindings/image.lm2#L6769)
+- [`image.gpu\glClearDepthf`](../../docs/core_catalog/bindings/image.lm2#L6769)
 
   **Форма вызова [`glClearDepthf`](../../docs/core_catalog/bindings/image.lm2#L6769):**
 
   ```lm2
-  image\gpu\sdl\glClearDepthf(input_d)
+  image.gpu\sdl\glClearDepthf(input_d)
   ```
 
   Источник: [SDL_opengl_glext.h:2234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2234) · [LMX adapter: image.lm2:6764](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-6764) · [glClearDepth.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glClearDepth.xml)
@@ -137,12 +137,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glClearDepthfOES`](../../docs/core_catalog/bindings/image.lm2#L5039)
+- [`image.gpu\glClearDepthfOES`](../../docs/core_catalog/bindings/image.lm2#L5039)
 
   **Форма вызова [`glClearDepthfOES`](../../docs/core_catalog/bindings/image.lm2#L5039):**
 
   ```lm2
-  image\gpu\sdl\glClearDepthfOES(input_depth)
+  image.gpu\sdl\glClearDepthfOES(input_depth)
   ```
 
   Источник: [SDL_opengl_glext.h:5654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5654) · [LMX adapter: image.lm2:5034](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-5034) · [glClearDepth.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glClearDepth.xml)
@@ -153,12 +153,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glClearDepthxOES`](../../docs/core_catalog/bindings/image.lm2#L6413)
+- [`image.gpu\glClearDepthxOES`](../../docs/core_catalog/bindings/image.lm2#L6413)
 
   **Форма вызова [`glClearDepthxOES`](../../docs/core_catalog/bindings/image.lm2#L6413):**
 
   ```lm2
-  image\gpu\sdl\glClearDepthxOES(input_depth)
+  image.gpu\sdl\glClearDepthxOES(input_depth)
   ```
 
   Источник: [SDL_opengl_glext.h:5527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5527) · [LMX adapter: image.lm2:6408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-6408) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -169,12 +169,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glClearStencil`](../../docs/core_catalog/bindings/image.lm2#L7920)
+- [`image.gpu\glClearStencil`](../../docs/core_catalog/bindings/image.lm2#L7920)
 
   **Форма вызова [`glClearStencil`](../../docs/core_catalog/bindings/image.lm2#L7920):**
 
   ```lm2
-  image\gpu\sdl\glClearStencil(input_s)
+  image.gpu\sdl\glClearStencil(input_s)
   ```
 
   Источник: [SDL_opengl.h:1277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1277) · [LMX adapter: image.lm2:7915](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-7915) · [glClearStencil.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glClearStencil.xml)
@@ -185,12 +185,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glDepthBoundsEXT`](../../docs/core_catalog/bindings/image.lm2#L5029)
+- [`image.gpu\glDepthBoundsEXT`](../../docs/core_catalog/bindings/image.lm2#L5029)
 
   **Форма вызова [`glDepthBoundsEXT`](../../docs/core_catalog/bindings/image.lm2#L5029):**
 
   ```lm2
-  image\gpu\sdl\glDepthBoundsEXT(input_zmin input_zmax)
+  image.gpu\sdl\glDepthBoundsEXT(input_zmin input_zmax)
   ```
 
   Источник: [SDL_opengl_glext.h:7090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7090) · [LMX adapter: image.lm2:5023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-5023) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -201,12 +201,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glDepthBoundsdNV`](../../docs/core_catalog/bindings/image.lm2#L5476)
+- [`image.gpu\glDepthBoundsdNV`](../../docs/core_catalog/bindings/image.lm2#L5476)
 
   **Форма вызова [`glDepthBoundsdNV`](../../docs/core_catalog/bindings/image.lm2#L5476):**
 
   ```lm2
-  image\gpu\sdl\glDepthBoundsdNV(input_zmin input_zmax)
+  image.gpu\sdl\glDepthBoundsdNV(input_zmin input_zmax)
   ```
 
   Источник: [SDL_opengl_glext.h:10155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10155) · [LMX adapter: image.lm2:5470](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-5470) · [gl.xml:10957](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L10957)
@@ -217,12 +217,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glDepthFunc`](../../docs/core_catalog/bindings/image.lm2#L5673)
+- [`image.gpu\glDepthFunc`](../../docs/core_catalog/bindings/image.lm2#L5673)
 
   **Форма вызова [`glDepthFunc`](../../docs/core_catalog/bindings/image.lm2#L5673):**
 
   ```lm2
-  image\gpu\sdl\glDepthFunc(input_func)
+  image.gpu\sdl\glDepthFunc(input_func)
   ```
 
   Источник: [SDL_opengl.h:885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-885) · [LMX adapter: image.lm2:5667](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-5667) · [glDepthFunc.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDepthFunc.xml)
@@ -233,12 +233,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glDepthMask`](../../docs/core_catalog/bindings/image.lm2#L4781)
+- [`image.gpu\glDepthMask`](../../docs/core_catalog/bindings/image.lm2#L4781)
 
   **Форма вызова [`glDepthMask`](../../docs/core_catalog/bindings/image.lm2#L4781):**
 
   ```lm2
-  image\gpu\sdl\glDepthMask(input_flag)
+  image.gpu\sdl\glDepthMask(input_flag)
   ```
 
   Источник: [SDL_opengl.h:887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-887) · [LMX adapter: image.lm2:4775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-4775) · [glDepthMask.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDepthMask.xml)
@@ -249,12 +249,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glDepthRange`](../../docs/core_catalog/bindings/image.lm2#L5019)
+- [`image.gpu\glDepthRange`](../../docs/core_catalog/bindings/image.lm2#L5019)
 
   **Форма вызова [`glDepthRange`](../../docs/core_catalog/bindings/image.lm2#L5019):**
 
   ```lm2
-  image\gpu\sdl\glDepthRange(input_near_val input_far_val)
+  image.gpu\sdl\glDepthRange(input_near_val input_far_val)
   ```
 
   Источник: [SDL_opengl.h:889](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-889) · [LMX adapter: image.lm2:5011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-5011) · [glDepthRange.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDepthRange.xml)
@@ -265,12 +265,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glDepthRangeArraydvNV`](../../docs/core_catalog/bindings/image.lm2#L39435)
+- [`image.gpu\glDepthRangeArraydvNV`](../../docs/core_catalog/bindings/image.lm2#L39435)
 
   **Форма вызова [`glDepthRangeArraydvNV`](../../docs/core_catalog/bindings/image.lm2#L39435):**
 
   ```lm2
-  image\gpu\sdl\glDepthRangeArraydvNV(input_first input_count input_v)
+  image.gpu\sdl\glDepthRangeArraydvNV(input_first input_count input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:5194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5194) · [LMX adapter: image.lm2:39426](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-39426) · [gl.xml:10979](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L10979)
@@ -281,12 +281,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glDepthRangeArrayfvNV`](../../docs/core_catalog/bindings/image.lm2#L39559)
+- [`image.gpu\glDepthRangeArrayfvNV`](../../docs/core_catalog/bindings/image.lm2#L39559)
 
   **Форма вызова [`glDepthRangeArrayfvNV`](../../docs/core_catalog/bindings/image.lm2#L39559):**
 
   ```lm2
-  image\gpu\sdl\glDepthRangeArrayfvNV(input_first input_count input_v)
+  image.gpu\sdl\glDepthRangeArrayfvNV(input_first input_count input_v)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:3742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-3742) · [LMX adapter: image.lm2:39550](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-39550) · [gl.xml:10985](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L10985)
@@ -297,12 +297,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glDepthRangeArrayfvOES`](../../docs/core_catalog/bindings/image.lm2#L39566)
+- [`image.gpu\glDepthRangeArrayfvOES`](../../docs/core_catalog/bindings/image.lm2#L39566)
 
   **Форма вызова [`glDepthRangeArrayfvOES`](../../docs/core_catalog/bindings/image.lm2#L39566):**
 
   ```lm2
-  image\gpu\sdl\glDepthRangeArrayfvOES(input_first input_count input_v)
+  image.gpu\sdl\glDepthRangeArrayfvOES(input_first input_count input_v)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-782) · [LMX adapter: image.lm2:39550](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-39550) · [gl.xml:10991](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L10991)
@@ -313,12 +313,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glDepthRangeArrayv`](../../docs/core_catalog/bindings/image.lm2#L39443)
+- [`image.gpu\glDepthRangeArrayv`](../../docs/core_catalog/bindings/image.lm2#L39443)
 
   **Форма вызова [`glDepthRangeArrayv`](../../docs/core_catalog/bindings/image.lm2#L39443):**
 
   ```lm2
-  image\gpu\sdl\glDepthRangeArrayv(input_first input_count input_v)
+  image.gpu\sdl\glDepthRangeArrayv(input_first input_count input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:2314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2314) · [LMX adapter: image.lm2:39426](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-39426) · [glDepthRangeArray.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDepthRangeArray.xml)
@@ -329,12 +329,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glDepthRangeIndexed`](../../docs/core_catalog/bindings/image.lm2#L30222)
+- [`image.gpu\glDepthRangeIndexed`](../../docs/core_catalog/bindings/image.lm2#L30222)
 
   **Форма вызова [`glDepthRangeIndexed`](../../docs/core_catalog/bindings/image.lm2#L30222):**
 
   ```lm2
-  image\gpu\sdl\glDepthRangeIndexed(input_index input_n input_f)
+  image.gpu\sdl\glDepthRangeIndexed(input_index input_n input_f)
   ```
 
   Источник: [SDL_opengl_glext.h:2315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2315) · [LMX adapter: image.lm2:30214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-30214) · [glDepthRangeIndexed.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDepthRangeIndexed.xml)
@@ -345,12 +345,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glDepthRangeIndexeddNV`](../../docs/core_catalog/bindings/image.lm2#L30229)
+- [`image.gpu\glDepthRangeIndexeddNV`](../../docs/core_catalog/bindings/image.lm2#L30229)
 
   **Форма вызова [`glDepthRangeIndexeddNV`](../../docs/core_catalog/bindings/image.lm2#L30229):**
 
   ```lm2
-  image\gpu\sdl\glDepthRangeIndexeddNV(input_index input_n input_f)
+  image.gpu\sdl\glDepthRangeIndexeddNV(input_index input_n input_f)
   ```
 
   Источник: [SDL_opengl_glext.h:5195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5195) · [LMX adapter: image.lm2:30214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-30214) · [gl.xml:11009](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L11009)
@@ -361,12 +361,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glDepthRangeIndexedfNV`](../../docs/core_catalog/bindings/image.lm2#L35012)
+- [`image.gpu\glDepthRangeIndexedfNV`](../../docs/core_catalog/bindings/image.lm2#L35012)
 
   **Форма вызова [`glDepthRangeIndexedfNV`](../../docs/core_catalog/bindings/image.lm2#L35012):**
 
   ```lm2
-  image\gpu\sdl\glDepthRangeIndexedfNV(input_index input_n input_f)
+  image.gpu\sdl\glDepthRangeIndexedfNV(input_index input_n input_f)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:3743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-3743) · [LMX adapter: image.lm2:35004](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-35004) · [gl.xml:11015](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L11015)
@@ -377,12 +377,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glDepthRangeIndexedfOES`](../../docs/core_catalog/bindings/image.lm2#L35019)
+- [`image.gpu\glDepthRangeIndexedfOES`](../../docs/core_catalog/bindings/image.lm2#L35019)
 
   **Форма вызова [`glDepthRangeIndexedfOES`](../../docs/core_catalog/bindings/image.lm2#L35019):**
 
   ```lm2
-  image\gpu\sdl\glDepthRangeIndexedfOES(input_index input_n input_f)
+  image.gpu\sdl\glDepthRangeIndexedfOES(input_index input_n input_f)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-783) · [LMX adapter: image.lm2:35004](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-35004) · [gl.xml:11021](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L11021)
@@ -393,12 +393,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glDepthRangedNV`](../../docs/core_catalog/bindings/image.lm2#L5466)
+- [`image.gpu\glDepthRangedNV`](../../docs/core_catalog/bindings/image.lm2#L5466)
 
   **Форма вызова [`glDepthRangedNV`](../../docs/core_catalog/bindings/image.lm2#L5466):**
 
   ```lm2
-  image\gpu\sdl\glDepthRangedNV(input_zNear input_zFar)
+  image.gpu\sdl\glDepthRangedNV(input_zNear input_zFar)
   ```
 
   Источник: [SDL_opengl_glext.h:10153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10153) · [LMX adapter: image.lm2:5460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-5460) · [gl.xml:11027](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L11027)
@@ -409,12 +409,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glDepthRangef`](../../docs/core_catalog/bindings/image.lm2#L6939)
+- [`image.gpu\glDepthRangef`](../../docs/core_catalog/bindings/image.lm2#L6939)
 
   **Форма вызова [`glDepthRangef`](../../docs/core_catalog/bindings/image.lm2#L6939):**
 
   ```lm2
-  image\gpu\sdl\glDepthRangef(input_n input_f)
+  image.gpu\sdl\glDepthRangef(input_n input_f)
   ```
 
   Источник: [SDL_opengl_glext.h:2233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2233) · [LMX adapter: image.lm2:6933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-6933) · [glDepthRange.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDepthRange.xml)
@@ -425,12 +425,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glDepthRangefOES`](../../docs/core_catalog/bindings/image.lm2#L5049)
+- [`image.gpu\glDepthRangefOES`](../../docs/core_catalog/bindings/image.lm2#L5049)
 
   **Форма вызова [`glDepthRangefOES`](../../docs/core_catalog/bindings/image.lm2#L5049):**
 
   ```lm2
-  image\gpu\sdl\glDepthRangefOES(input_n input_f)
+  image.gpu\sdl\glDepthRangefOES(input_n input_f)
   ```
 
   Источник: [SDL_opengl_glext.h:5656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5656) · [LMX adapter: image.lm2:5043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-5043) · [glDepthRange.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDepthRange.xml)
@@ -441,12 +441,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glDepthRangexOES`](../../docs/core_catalog/bindings/image.lm2#L6457)
+- [`image.gpu\glDepthRangexOES`](../../docs/core_catalog/bindings/image.lm2#L6457)
 
   **Форма вызова [`glDepthRangexOES`](../../docs/core_catalog/bindings/image.lm2#L6457):**
 
   ```lm2
-  image\gpu\sdl\glDepthRangexOES(input_n input_f)
+  image.gpu\sdl\glDepthRangexOES(input_n input_f)
   ```
 
   Источник: [SDL_opengl_glext.h:5530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5530) · [LMX adapter: image.lm2:6451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-6451) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -457,12 +457,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glResolveDepthValuesNV`](../../docs/core_catalog/bindings/image.lm2#L46147)
+- [`image.gpu\glResolveDepthValuesNV`](../../docs/core_catalog/bindings/image.lm2#L46147)
 
   **Форма вызова [`glResolveDepthValuesNV`](../../docs/core_catalog/bindings/image.lm2#L46147):**
 
   ```lm2
-  image\gpu\sdl\glResolveDepthValuesNV()
+  image.gpu\sdl\glResolveDepthValuesNV()
   ```
 
   Источник: [SDL_opengl_glext.h:11333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-11333) · [LMX adapter: image.lm2:45997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-45997)
@@ -483,12 +483,12 @@
 | `func`, `ref` | Функция alpha-test и опорное значение alpha. |
 | `mode`, `factor` | Режим смешивания/сочетания alpha и коэффициент выбранной операции. |
 
-- [`image\gpu\glAlphaFunc`](../../docs/core_catalog/bindings/image.lm2#L12404)
+- [`image.gpu\glAlphaFunc`](../../docs/core_catalog/bindings/image.lm2#L12404)
 
   **Форма вызова [`glAlphaFunc`](../../docs/core_catalog/bindings/image.lm2#L12404):**
 
   ```lm2
-  image\gpu\sdl\glAlphaFunc(input_func input_ref)
+  image.gpu\sdl\glAlphaFunc(input_func input_ref)
   ```
 
   Источник: [SDL_opengl.h:797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-797) · [LMX adapter: image.lm2:12394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-12394) · [glAlphaFunc.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glAlphaFunc.xml)
@@ -499,12 +499,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glAlphaFuncQCOM`](../../docs/core_catalog/bindings/image.lm2#L12415)
+- [`image.gpu\glAlphaFuncQCOM`](../../docs/core_catalog/bindings/image.lm2#L12415)
 
   **Форма вызова [`glAlphaFuncQCOM`](../../docs/core_catalog/bindings/image.lm2#L12415):**
 
   ```lm2
-  image\gpu\sdl\glAlphaFuncQCOM(input_func input_ref)
+  image.gpu\sdl\glAlphaFuncQCOM(input_func input_ref)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:3810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-3810) · [LMX adapter: image.lm2:12408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-12408) · [gl.xml:7304](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L7304)
@@ -515,12 +515,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glAlphaFuncxOES`](../../docs/core_catalog/bindings/image.lm2#L17453)
+- [`image.gpu\glAlphaFuncxOES`](../../docs/core_catalog/bindings/image.lm2#L17453)
 
   **Форма вызова [`glAlphaFuncxOES`](../../docs/core_catalog/bindings/image.lm2#L17453):**
 
   ```lm2
-  image\gpu\sdl\glAlphaFuncxOES(input_func input_ref)
+  image.gpu\sdl\glAlphaFuncxOES(input_func input_ref)
   ```
 
   Источник: [SDL_opengl_glext.h:5525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5525) · [LMX adapter: image.lm2:17446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-17446) · [gl.xml:7314](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L7314)
@@ -531,12 +531,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glAlphaToCoverageDitherControlNV`](../../docs/core_catalog/bindings/image.lm2#L5733)
+- [`image.gpu\glAlphaToCoverageDitherControlNV`](../../docs/core_catalog/bindings/image.lm2#L5733)
 
   **Форма вызова [`glAlphaToCoverageDitherControlNV`](../../docs/core_catalog/bindings/image.lm2#L5733):**
 
   ```lm2
-  image\gpu\sdl\glAlphaToCoverageDitherControlNV(input_mode)
+  image.gpu\sdl\glAlphaToCoverageDitherControlNV(input_mode)
   ```
 
   Источник: [SDL_opengl_glext.h:9858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-9858) · [LMX adapter: image.lm2:5728](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-5728) · [gl.xml:7319](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L7319)
@@ -547,12 +547,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGlobalAlphaFactorbSUN`](../../docs/core_catalog/bindings/image.lm2#L4854)
+- [`image.gpu\glGlobalAlphaFactorbSUN`](../../docs/core_catalog/bindings/image.lm2#L4854)
 
   **Форма вызова [`glGlobalAlphaFactorbSUN`](../../docs/core_catalog/bindings/image.lm2#L4854):**
 
   ```lm2
-  image\gpu\sdl\glGlobalAlphaFactorbSUN(input_factor)
+  image.gpu\sdl\glGlobalAlphaFactorbSUN(input_factor)
   ```
 
   <a id="worked-capi_3b250577348a46f3"></a>
@@ -562,7 +562,7 @@
 
   ```lm2
   if: hasItem
-      image\gpu\sdl\glGlobalAlphaFactorbSUN(factor)
+      image.gpu\sdl\glGlobalAlphaFactorbSUN(factor)
       calls += 1
   ```
 
@@ -576,12 +576,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGlobalAlphaFactordSUN`](../../docs/core_catalog/bindings/image.lm2#L5139)
+- [`image.gpu\glGlobalAlphaFactordSUN`](../../docs/core_catalog/bindings/image.lm2#L5139)
 
   **Форма вызова [`glGlobalAlphaFactordSUN`](../../docs/core_catalog/bindings/image.lm2#L5139):**
 
   ```lm2
-  image\gpu\sdl\glGlobalAlphaFactordSUN(input_factor)
+  image.gpu\sdl\glGlobalAlphaFactordSUN(input_factor)
   ```
 
   Источник: [SDL_opengl_glext.h:13053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-13053) · [LMX adapter: image.lm2:5134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-5134) · [gl.xml:16542](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L16542)
@@ -592,12 +592,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGlobalAlphaFactorfSUN`](../../docs/core_catalog/bindings/image.lm2#L6788)
+- [`image.gpu\glGlobalAlphaFactorfSUN`](../../docs/core_catalog/bindings/image.lm2#L6788)
 
   **Форма вызова [`glGlobalAlphaFactorfSUN`](../../docs/core_catalog/bindings/image.lm2#L6788):**
 
   ```lm2
-  image\gpu\sdl\glGlobalAlphaFactorfSUN(input_factor)
+  image.gpu\sdl\glGlobalAlphaFactorfSUN(input_factor)
   ```
 
   Источник: [SDL_opengl_glext.h:13052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-13052) · [LMX adapter: image.lm2:6783](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-6783) · [gl.xml:16546](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L16546)
@@ -608,12 +608,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGlobalAlphaFactoriSUN`](../../docs/core_catalog/bindings/image.lm2#L7711)
+- [`image.gpu\glGlobalAlphaFactoriSUN`](../../docs/core_catalog/bindings/image.lm2#L7711)
 
   **Форма вызова [`glGlobalAlphaFactoriSUN`](../../docs/core_catalog/bindings/image.lm2#L7711):**
 
   ```lm2
-  image\gpu\sdl\glGlobalAlphaFactoriSUN(input_factor)
+  image.gpu\sdl\glGlobalAlphaFactoriSUN(input_factor)
   ```
 
   Источник: [SDL_opengl_glext.h:13051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-13051) · [LMX adapter: image.lm2:7701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-7701) · [gl.xml:16550](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L16550)
@@ -624,12 +624,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGlobalAlphaFactorsSUN`](../../docs/core_catalog/bindings/image.lm2#L8160)
+- [`image.gpu\glGlobalAlphaFactorsSUN`](../../docs/core_catalog/bindings/image.lm2#L8160)
 
   **Форма вызова [`glGlobalAlphaFactorsSUN`](../../docs/core_catalog/bindings/image.lm2#L8160):**
 
   ```lm2
-  image\gpu\sdl\glGlobalAlphaFactorsSUN(input_factor)
+  image.gpu\sdl\glGlobalAlphaFactorsSUN(input_factor)
   ```
 
   Источник: [SDL_opengl_glext.h:13050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-13050) · [LMX adapter: image.lm2:8155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-8155) · [gl.xml:16554](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L16554)
@@ -640,12 +640,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGlobalAlphaFactorubSUN`](../../docs/core_catalog/bindings/image.lm2#L8513)
+- [`image.gpu\glGlobalAlphaFactorubSUN`](../../docs/core_catalog/bindings/image.lm2#L8513)
 
   **Форма вызова [`glGlobalAlphaFactorubSUN`](../../docs/core_catalog/bindings/image.lm2#L8513):**
 
   ```lm2
-  image\gpu\sdl\glGlobalAlphaFactorubSUN(input_factor)
+  image.gpu\sdl\glGlobalAlphaFactorubSUN(input_factor)
   ```
 
   Источник: [SDL_opengl_glext.h:13054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-13054) · [LMX adapter: image.lm2:8508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-8508) · [gl.xml:16558](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L16558)
@@ -656,12 +656,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGlobalAlphaFactoruiSUN`](../../docs/core_catalog/bindings/image.lm2#L8837)
+- [`image.gpu\glGlobalAlphaFactoruiSUN`](../../docs/core_catalog/bindings/image.lm2#L8837)
 
   **Форма вызова [`glGlobalAlphaFactoruiSUN`](../../docs/core_catalog/bindings/image.lm2#L8837):**
 
   ```lm2
-  image\gpu\sdl\glGlobalAlphaFactoruiSUN(input_factor)
+  image.gpu\sdl\glGlobalAlphaFactoruiSUN(input_factor)
   ```
 
   Источник: [SDL_opengl_glext.h:13056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-13056) · [LMX adapter: image.lm2:8832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-8832) · [gl.xml:16562](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L16562)
@@ -672,12 +672,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGlobalAlphaFactorusSUN`](../../docs/core_catalog/bindings/image.lm2#L9927)
+- [`image.gpu\glGlobalAlphaFactorusSUN`](../../docs/core_catalog/bindings/image.lm2#L9927)
 
   **Форма вызова [`glGlobalAlphaFactorusSUN`](../../docs/core_catalog/bindings/image.lm2#L9927):**
 
   ```lm2
-  image\gpu\sdl\glGlobalAlphaFactorusSUN(input_factor)
+  image.gpu\sdl\glGlobalAlphaFactorusSUN(input_factor)
   ```
 
   Источник: [SDL_opengl_glext.h:13055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-13055) · [LMX adapter: image.lm2:9922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-9922) · [gl.xml:16566](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L16566)
@@ -700,7 +700,7 @@
 | `points`, `type`, `stride`, `n` | Массив координат тумана, тип компонентов и шаг в байтах; n задаёт число элементов таблицы функции тумана. |
 | `device`, `allowed_frames_in_flight` | Устройство SDL и разрешённое число незавершённых кадров, ограничивающее задержку показа. |
 
-- [`image\gpu\SetGPUAllowedFramesInFlight`](../../docs/core_catalog/bindings/image.lm2#L43814)
+- [`image.gpu\SetGPUAllowedFramesInFlight`](../../docs/core_catalog/bindings/image.lm2#L43814)
 
   Настраивает максимально допустимое количество frame в полете.
 
@@ -709,7 +709,7 @@
   **Форма вызова [`SDL_SetGPUAllowedFramesInFlight`](../../docs/core_catalog/bindings/image.lm2#L43814):**
 
   ```lm2
-  image\gpu\sdl\SetGPUAllowedFramesInFlight(input_device input_allowed_frames_in_flight)
+  image.gpu\sdl\SetGPUAllowedFramesInFlight(input_device input_allowed_frames_in_flight)
   ```
 
   <a id="worked-capi_347235a1e1c2b617"></a>
@@ -719,7 +719,7 @@
 
   ```lm2
   matches :int 0
-  flag :native_bool image\gpu\sdl\SetGPUAllowedFramesInFlight(device allowed_frames_in_flight)
+  flag :native_bool image.gpu\sdl\SetGPUAllowedFramesInFlight(device allowed_frames_in_flight)
   if: flag
       matches += 1
   ```
@@ -751,12 +751,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glBindLightParameterEXT`](../../docs/core_catalog/bindings/image.lm2#L5692)
+- [`image.gpu\glBindLightParameterEXT`](../../docs/core_catalog/bindings/image.lm2#L5692)
 
   **Форма вызова [`glBindLightParameterEXT`](../../docs/core_catalog/bindings/image.lm2#L5692):**
 
   ```lm2
-  image\gpu\sdl\glBindLightParameterEXT(input_light input_value)
+  image.gpu\sdl\glBindLightParameterEXT(input_light input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:9311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-9311) · [LMX adapter: image.lm2:5686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-5686) · [gl.xml:7691](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L7691)
@@ -767,12 +767,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glBindMaterialParameterEXT`](../../docs/core_catalog/bindings/image.lm2#L5638)
+- [`image.gpu\glBindMaterialParameterEXT`](../../docs/core_catalog/bindings/image.lm2#L5638)
 
   **Форма вызова [`glBindMaterialParameterEXT`](../../docs/core_catalog/bindings/image.lm2#L5638):**
 
   ```lm2
-  image\gpu\sdl\glBindMaterialParameterEXT(input_face input_value)
+  image.gpu\sdl\glBindMaterialParameterEXT(input_face input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:9312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-9312) · [LMX adapter: image.lm2:5632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-5632) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -783,12 +783,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColorMaterial`](../../docs/core_catalog/bindings/image.lm2#L5567)
+- [`image.gpu\glColorMaterial`](../../docs/core_catalog/bindings/image.lm2#L5567)
 
   **Форма вызова [`glColorMaterial`](../../docs/core_catalog/bindings/image.lm2#L5567):**
 
   ```lm2
-  image\gpu\sdl\glColorMaterial(input_face input_mode)
+  image.gpu\sdl\glColorMaterial(input_face input_mode)
   ```
 
   Источник: [SDL_opengl.h:1223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1223) · [LMX adapter: image.lm2:5557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-5557) · [glColorMaterial.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glColorMaterial.xml)
@@ -799,12 +799,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glFogCoordFormatNV`](../../docs/core_catalog/bindings/image.lm2#L20698)
+- [`image.gpu\glFogCoordFormatNV`](../../docs/core_catalog/bindings/image.lm2#L20698)
 
   **Форма вызова [`glFogCoordFormatNV`](../../docs/core_catalog/bindings/image.lm2#L20698):**
 
   ```lm2
-  image\gpu\sdl\glFogCoordFormatNV(input_type input_stride)
+  image.gpu\sdl\glFogCoordFormatNV(input_type input_stride)
   ```
 
   Источник: [SDL_opengl_glext.h:11925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-11925) · [LMX adapter: image.lm2:20691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-20691) · [gl.xml:12232](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L12232)
@@ -815,12 +815,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glFogCoordd`](../../docs/core_catalog/bindings/image.lm2#L5116)
+- [`image.gpu\glFogCoordd`](../../docs/core_catalog/bindings/image.lm2#L5116)
 
   **Форма вызова [`glFogCoordd`](../../docs/core_catalog/bindings/image.lm2#L5116):**
 
   ```lm2
-  image\gpu\sdl\glFogCoordd(input_coord)
+  image.gpu\sdl\glFogCoordd(input_coord)
   ```
 
   Источник: [SDL_opengl_glext.h:722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-722) · [LMX adapter: image.lm2:5111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-5111) · [glFogCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glFogCoord.xml)
@@ -831,12 +831,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glFogCoorddEXT`](../../docs/core_catalog/bindings/image.lm2#L5121)
+- [`image.gpu\glFogCoorddEXT`](../../docs/core_catalog/bindings/image.lm2#L5121)
 
   **Форма вызова [`glFogCoorddEXT`](../../docs/core_catalog/bindings/image.lm2#L5121):**
 
   ```lm2
-  image\gpu\sdl\glFogCoorddEXT(input_coord)
+  image.gpu\sdl\glFogCoorddEXT(input_coord)
   ```
 
   Источник: [SDL_opengl_glext.h:7670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7670) · [LMX adapter: image.lm2:5111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-5111) · [glFogCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glFogCoord.xml)
@@ -847,12 +847,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glFogCoorddv`](../../docs/core_catalog/bindings/image.lm2#L46899)
+- [`image.gpu\glFogCoorddv`](../../docs/core_catalog/bindings/image.lm2#L46899)
 
   **Форма вызова [`glFogCoorddv`](../../docs/core_catalog/bindings/image.lm2#L46899):**
 
   ```lm2
-  image\gpu\sdl\glFogCoorddv(input_coord)
+  image.gpu\sdl\glFogCoorddv(input_coord)
   ```
 
   Источник: [SDL_opengl_glext.h:723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-723) · [LMX adapter: image.lm2:46894](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-46894) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -863,12 +863,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glFogCoorddvEXT`](../../docs/core_catalog/bindings/image.lm2#L46904)
+- [`image.gpu\glFogCoorddvEXT`](../../docs/core_catalog/bindings/image.lm2#L46904)
 
   **Форма вызова [`glFogCoorddvEXT`](../../docs/core_catalog/bindings/image.lm2#L46904):**
 
   ```lm2
-  image\gpu\sdl\glFogCoorddvEXT(input_coord)
+  image.gpu\sdl\glFogCoorddvEXT(input_coord)
   ```
 
   Источник: [SDL_opengl_glext.h:7671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7671) · [LMX adapter: image.lm2:46894](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-46894) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -879,12 +879,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glFogCoordf`](../../docs/core_catalog/bindings/image.lm2#L6755)
+- [`image.gpu\glFogCoordf`](../../docs/core_catalog/bindings/image.lm2#L6755)
 
   **Форма вызова [`glFogCoordf`](../../docs/core_catalog/bindings/image.lm2#L6755):**
 
   ```lm2
-  image\gpu\sdl\glFogCoordf(input_coord)
+  image.gpu\sdl\glFogCoordf(input_coord)
   ```
 
   Источник: [SDL_opengl_glext.h:720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-720) · [LMX adapter: image.lm2:6750](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-6750) · [glFogCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glFogCoord.xml)
@@ -895,12 +895,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glFogCoordfEXT`](../../docs/core_catalog/bindings/image.lm2#L6760)
+- [`image.gpu\glFogCoordfEXT`](../../docs/core_catalog/bindings/image.lm2#L6760)
 
   **Форма вызова [`glFogCoordfEXT`](../../docs/core_catalog/bindings/image.lm2#L6760):**
 
   ```lm2
-  image\gpu\sdl\glFogCoordfEXT(input_coord)
+  image.gpu\sdl\glFogCoordfEXT(input_coord)
   ```
 
   Источник: [SDL_opengl_glext.h:7668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7668) · [LMX adapter: image.lm2:6750](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-6750) · [glFogCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glFogCoord.xml)
@@ -911,12 +911,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glFogCoordfv`](../../docs/core_catalog/bindings/image.lm2#L47283)
+- [`image.gpu\glFogCoordfv`](../../docs/core_catalog/bindings/image.lm2#L47283)
 
   **Форма вызова [`glFogCoordfv`](../../docs/core_catalog/bindings/image.lm2#L47283):**
 
   ```lm2
-  image\gpu\sdl\glFogCoordfv(input_coord)
+  image.gpu\sdl\glFogCoordfv(input_coord)
   ```
 
   Источник: [SDL_opengl_glext.h:721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-721) · [LMX adapter: image.lm2:47278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-47278) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -927,12 +927,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glFogCoordfvEXT`](../../docs/core_catalog/bindings/image.lm2#L47288)
+- [`image.gpu\glFogCoordfvEXT`](../../docs/core_catalog/bindings/image.lm2#L47288)
 
   **Форма вызова [`glFogCoordfvEXT`](../../docs/core_catalog/bindings/image.lm2#L47288):**
 
   ```lm2
-  image\gpu\sdl\glFogCoordfvEXT(input_coord)
+  image.gpu\sdl\glFogCoordfvEXT(input_coord)
   ```
 
   Источник: [SDL_opengl_glext.h:7669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7669) · [LMX adapter: image.lm2:47278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-47278) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -943,12 +943,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glFogCoordhNV`](../../docs/core_catalog/bindings/image.lm2#L7484)
+- [`image.gpu\glFogCoordhNV`](../../docs/core_catalog/bindings/image.lm2#L7484)
 
   **Форма вызова [`glFogCoordhNV`](../../docs/core_catalog/bindings/image.lm2#L7484):**
 
   ```lm2
-  image\gpu\sdl\glFogCoordhNV(input_fog)
+  image.gpu\sdl\glFogCoordhNV(input_fog)
   ```
 
   Источник: [SDL_opengl_glext.h:10613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10613) · [LMX adapter: image.lm2:7479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-7479) · [gl.xml:12301](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L12301)
@@ -959,12 +959,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glFogCoordhvNV`](../../docs/core_catalog/bindings/image.lm2#L47590)
+- [`image.gpu\glFogCoordhvNV`](../../docs/core_catalog/bindings/image.lm2#L47590)
 
   **Форма вызова [`glFogCoordhvNV`](../../docs/core_catalog/bindings/image.lm2#L47590):**
 
   ```lm2
-  image\gpu\sdl\glFogCoordhvNV(input_fog)
+  image.gpu\sdl\glFogCoordhvNV(input_fog)
   ```
 
   Источник: [SDL_opengl_glext.h:10614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10614) · [LMX adapter: image.lm2:47585](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-47585) · [gl.xml:12306](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L12306)
@@ -975,12 +975,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glFogFuncSGIS`](../../docs/core_catalog/bindings/image.lm2#L29212)
+- [`image.gpu\glFogFuncSGIS`](../../docs/core_catalog/bindings/image.lm2#L29212)
 
   **Форма вызова [`glFogFuncSGIS`](../../docs/core_catalog/bindings/image.lm2#L29212):**
 
   ```lm2
-  image\gpu\sdl\glFogFuncSGIS(input_n input_points)
+  image.gpu\sdl\glFogFuncSGIS(input_n input_points)
   ```
 
   Источник: [SDL_opengl_glext.h:12387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12387) · [LMX adapter: image.lm2:29205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-29205) · [gl.xml:12311](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L12311)
@@ -991,14 +991,14 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glFogf`](../../docs/core_catalog/bindings/image.lm2#L17684)
+- [`image.gpu\glFogf`](../../docs/core_catalog/bindings/image.lm2#L17684)
 
   Туман
 
   **Форма вызова [`glFogf`](../../docs/core_catalog/bindings/image.lm2#L17684):**
 
   ```lm2
-  image\gpu\sdl\glFogf(input_pname input_param)
+  image.gpu\sdl\glFogf(input_pname input_param)
   ```
 
   Источник: [SDL_opengl.h:1453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1453) · [LMX adapter: image.lm2:17675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-17675) · [SDL_opengl.h:1457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1457) · [LMX adapter: image.lm2:17675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-17675)
@@ -1009,12 +1009,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glFogfv`](../../docs/core_catalog/bindings/image.lm2#L25315)
+- [`image.gpu\glFogfv`](../../docs/core_catalog/bindings/image.lm2#L25315)
 
   **Форма вызова [`glFogfv`](../../docs/core_catalog/bindings/image.lm2#L25315):**
 
   ```lm2
-  image\gpu\sdl\glFogfv(input_pname input_params)
+  image.gpu\sdl\glFogfv(input_pname input_params)
   ```
 
   Источник: [SDL_opengl.h:1461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1461) · [LMX adapter: image.lm2:25306](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-25306) · [glFog.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glFog.xml)
@@ -1025,12 +1025,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glFogi`](../../docs/core_catalog/bindings/image.lm2#L18183)
+- [`image.gpu\glFogi`](../../docs/core_catalog/bindings/image.lm2#L18183)
 
   **Форма вызова [`glFogi`](../../docs/core_catalog/bindings/image.lm2#L18183):**
 
   ```lm2
-  image\gpu\sdl\glFogi(input_pname input_param)
+  image.gpu\sdl\glFogi(input_pname input_param)
   ```
 
   Источник: [SDL_opengl.h:1459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1459) · [LMX adapter: image.lm2:18175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-18175) · [glFog.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glFog.xml)
@@ -1041,12 +1041,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glFogiv`](../../docs/core_catalog/bindings/image.lm2#L25547)
+- [`image.gpu\glFogiv`](../../docs/core_catalog/bindings/image.lm2#L25547)
 
   **Форма вызова [`glFogiv`](../../docs/core_catalog/bindings/image.lm2#L25547):**
 
   ```lm2
-  image\gpu\sdl\glFogiv(input_pname input_params)
+  image.gpu\sdl\glFogiv(input_pname input_params)
   ```
 
   Источник: [SDL_opengl.h:1463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1463) · [LMX adapter: image.lm2:25538](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-25538) · [glFog.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glFog.xml)
@@ -1057,12 +1057,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glFogxOES`](../../docs/core_catalog/bindings/image.lm2#L17475)
+- [`image.gpu\glFogxOES`](../../docs/core_catalog/bindings/image.lm2#L17475)
 
   **Форма вызова [`glFogxOES`](../../docs/core_catalog/bindings/image.lm2#L17475):**
 
   ```lm2
-  image\gpu\sdl\glFogxOES(input_pname input_param)
+  image.gpu\sdl\glFogxOES(input_pname input_param)
   ```
 
   Источник: [SDL_opengl_glext.h:5531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5531) · [LMX adapter: image.lm2:17468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-17468) · [gl.xml:12346](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L12346)
@@ -1073,12 +1073,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glFogxvOES`](../../docs/core_catalog/bindings/image.lm2#L25102)
+- [`image.gpu\glFogxvOES`](../../docs/core_catalog/bindings/image.lm2#L25102)
 
   **Форма вызова [`glFogxvOES`](../../docs/core_catalog/bindings/image.lm2#L25102):**
 
   ```lm2
-  image\gpu\sdl\glFogxvOES(input_pname input_param)
+  image.gpu\sdl\glFogxvOES(input_pname input_param)
   ```
 
   Источник: [SDL_opengl_glext.h:5532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5532) · [LMX adapter: image.lm2:25095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-25095) · [gl.xml:12356](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L12356)
@@ -1089,12 +1089,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glFragmentColorMaterialSGIX`](../../docs/core_catalog/bindings/image.lm2#L5541)
+- [`image.gpu\glFragmentColorMaterialSGIX`](../../docs/core_catalog/bindings/image.lm2#L5541)
 
   **Форма вызова [`glFragmentColorMaterialSGIX`](../../docs/core_catalog/bindings/image.lm2#L5541):**
 
   ```lm2
-  image\gpu\sdl\glFragmentColorMaterialSGIX(input_face input_mode)
+  image.gpu\sdl\glFragmentColorMaterialSGIX(input_face input_mode)
   ```
 
   Источник: [SDL_opengl_glext.h:12704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12704) · [LMX adapter: image.lm2:5535](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-5535) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1105,12 +1105,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glFragmentLightModelfSGIX`](../../docs/core_catalog/bindings/image.lm2#L17619)
+- [`image.gpu\glFragmentLightModelfSGIX`](../../docs/core_catalog/bindings/image.lm2#L17619)
 
   **Форма вызова [`glFragmentLightModelfSGIX`](../../docs/core_catalog/bindings/image.lm2#L17619):**
 
   ```lm2
-  image\gpu\sdl\glFragmentLightModelfSGIX(input_pname input_param)
+  image.gpu\sdl\glFragmentLightModelfSGIX(input_pname input_param)
   ```
 
   Источник: [SDL_opengl_glext.h:12709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12709) · [LMX adapter: image.lm2:17606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-17606)
@@ -1121,12 +1121,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glFragmentLightModelfvSGIX`](../../docs/core_catalog/bindings/image.lm2#L25258)
+- [`image.gpu\glFragmentLightModelfvSGIX`](../../docs/core_catalog/bindings/image.lm2#L25258)
 
   **Форма вызова [`glFragmentLightModelfvSGIX`](../../docs/core_catalog/bindings/image.lm2#L25258):**
 
   ```lm2
-  image\gpu\sdl\glFragmentLightModelfvSGIX(input_pname input_params)
+  image.gpu\sdl\glFragmentLightModelfvSGIX(input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:12710](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12710) · [LMX adapter: image.lm2:25245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-25245)
@@ -1137,12 +1137,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glFragmentLightModeliSGIX`](../../docs/core_catalog/bindings/image.lm2#L18121)
+- [`image.gpu\glFragmentLightModeliSGIX`](../../docs/core_catalog/bindings/image.lm2#L18121)
 
   **Форма вызова [`glFragmentLightModeliSGIX`](../../docs/core_catalog/bindings/image.lm2#L18121):**
 
   ```lm2
-  image\gpu\sdl\glFragmentLightModeliSGIX(input_pname input_param)
+  image.gpu\sdl\glFragmentLightModeliSGIX(input_pname input_param)
   ```
 
   Источник: [SDL_opengl_glext.h:12711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12711) · [LMX adapter: image.lm2:18102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-18102)
@@ -1153,12 +1153,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glFragmentLightModelivSGIX`](../../docs/core_catalog/bindings/image.lm2#L25506)
+- [`image.gpu\glFragmentLightModelivSGIX`](../../docs/core_catalog/bindings/image.lm2#L25506)
 
   **Форма вызова [`glFragmentLightModelivSGIX`](../../docs/core_catalog/bindings/image.lm2#L25506):**
 
   ```lm2
-  image\gpu\sdl\glFragmentLightModelivSGIX(input_pname input_params)
+  image.gpu\sdl\glFragmentLightModelivSGIX(input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:12712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12712) · [LMX adapter: image.lm2:25493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-25493)
@@ -1169,12 +1169,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glFragmentLightfSGIX`](../../docs/core_catalog/bindings/image.lm2#L13880)
+- [`image.gpu\glFragmentLightfSGIX`](../../docs/core_catalog/bindings/image.lm2#L13880)
 
   **Форма вызова [`glFragmentLightfSGIX`](../../docs/core_catalog/bindings/image.lm2#L13880):**
 
   ```lm2
-  image\gpu\sdl\glFragmentLightfSGIX(input_light input_pname input_param)
+  image.gpu\sdl\glFragmentLightfSGIX(input_light input_pname input_param)
   ```
 
   Источник: [SDL_opengl_glext.h:12705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12705) · [LMX adapter: image.lm2:13872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-13872) · [gl.xml:12390](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L12390)
@@ -1185,12 +1185,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glFragmentLightfvSGIX`](../../docs/core_catalog/bindings/image.lm2#L16961)
+- [`image.gpu\glFragmentLightfvSGIX`](../../docs/core_catalog/bindings/image.lm2#L16961)
 
   **Форма вызова [`glFragmentLightfvSGIX`](../../docs/core_catalog/bindings/image.lm2#L16961):**
 
   ```lm2
-  image\gpu\sdl\glFragmentLightfvSGIX(input_light input_pname input_params)
+  image.gpu\sdl\glFragmentLightfvSGIX(input_light input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:12706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12706) · [LMX adapter: image.lm2:16953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-16953) · [gl.xml:12396](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L12396)
@@ -1201,12 +1201,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glFragmentLightiSGIX`](../../docs/core_catalog/bindings/image.lm2#L14035)
+- [`image.gpu\glFragmentLightiSGIX`](../../docs/core_catalog/bindings/image.lm2#L14035)
 
   **Форма вызова [`glFragmentLightiSGIX`](../../docs/core_catalog/bindings/image.lm2#L14035):**
 
   ```lm2
-  image\gpu\sdl\glFragmentLightiSGIX(input_light input_pname input_param)
+  image.gpu\sdl\glFragmentLightiSGIX(input_light input_pname input_param)
   ```
 
   Источник: [SDL_opengl_glext.h:12707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12707) · [LMX adapter: image.lm2:14027](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-14027) · [gl.xml:12402](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L12402)
@@ -1217,12 +1217,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glFragmentLightivSGIX`](../../docs/core_catalog/bindings/image.lm2#L17144)
+- [`image.gpu\glFragmentLightivSGIX`](../../docs/core_catalog/bindings/image.lm2#L17144)
 
   **Форма вызова [`glFragmentLightivSGIX`](../../docs/core_catalog/bindings/image.lm2#L17144):**
 
   ```lm2
-  image\gpu\sdl\glFragmentLightivSGIX(input_light input_pname input_params)
+  image.gpu\sdl\glFragmentLightivSGIX(input_light input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:12708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12708) · [LMX adapter: image.lm2:17136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-17136) · [gl.xml:12408](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L12408)
@@ -1233,12 +1233,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glFragmentMaterialfSGIX`](../../docs/core_catalog/bindings/image.lm2#L13854)
+- [`image.gpu\glFragmentMaterialfSGIX`](../../docs/core_catalog/bindings/image.lm2#L13854)
 
   **Форма вызова [`glFragmentMaterialfSGIX`](../../docs/core_catalog/bindings/image.lm2#L13854):**
 
   ```lm2
-  image\gpu\sdl\glFragmentMaterialfSGIX(input_face input_pname input_param)
+  image.gpu\sdl\glFragmentMaterialfSGIX(input_face input_pname input_param)
   ```
 
   Источник: [SDL_opengl_glext.h:12713](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12713) · [LMX adapter: image.lm2:13846](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-13846) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1249,12 +1249,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glFragmentMaterialfvSGIX`](../../docs/core_catalog/bindings/image.lm2#L16935)
+- [`image.gpu\glFragmentMaterialfvSGIX`](../../docs/core_catalog/bindings/image.lm2#L16935)
 
   **Форма вызова [`glFragmentMaterialfvSGIX`](../../docs/core_catalog/bindings/image.lm2#L16935):**
 
   ```lm2
-  image\gpu\sdl\glFragmentMaterialfvSGIX(input_face input_pname input_params)
+  image.gpu\sdl\glFragmentMaterialfvSGIX(input_face input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:12714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12714) · [LMX adapter: image.lm2:16927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-16927) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1265,12 +1265,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glFragmentMaterialiSGIX`](../../docs/core_catalog/bindings/image.lm2#L14009)
+- [`image.gpu\glFragmentMaterialiSGIX`](../../docs/core_catalog/bindings/image.lm2#L14009)
 
   **Форма вызова [`glFragmentMaterialiSGIX`](../../docs/core_catalog/bindings/image.lm2#L14009):**
 
   ```lm2
-  image\gpu\sdl\glFragmentMaterialiSGIX(input_face input_pname input_param)
+  image.gpu\sdl\glFragmentMaterialiSGIX(input_face input_pname input_param)
   ```
 
   Источник: [SDL_opengl_glext.h:12715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12715) · [LMX adapter: image.lm2:14001](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-14001) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1281,12 +1281,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glFragmentMaterialivSGIX`](../../docs/core_catalog/bindings/image.lm2#L17118)
+- [`image.gpu\glFragmentMaterialivSGIX`](../../docs/core_catalog/bindings/image.lm2#L17118)
 
   **Форма вызова [`glFragmentMaterialivSGIX`](../../docs/core_catalog/bindings/image.lm2#L17118):**
 
   ```lm2
-  image\gpu\sdl\glFragmentMaterialivSGIX(input_face input_pname input_params)
+  image.gpu\sdl\glFragmentMaterialivSGIX(input_face input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:12716](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12716) · [LMX adapter: image.lm2:17110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-17110) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1297,12 +1297,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetFogFuncSGIS`](../../docs/core_catalog/bindings/image.lm2#L46323)
+- [`image.gpu\glGetFogFuncSGIS`](../../docs/core_catalog/bindings/image.lm2#L46323)
 
   **Форма вызова [`glGetFogFuncSGIS`](../../docs/core_catalog/bindings/image.lm2#L46323):**
 
   ```lm2
-  image\gpu\sdl\glGetFogFuncSGIS(input_points)
+  image.gpu\sdl\glGetFogFuncSGIS(input_points)
   ```
 
   Источник: [SDL_opengl_glext.h:12388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12388) · [LMX adapter: image.lm2:46318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-46318) · [gl.xml:13695](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L13695)
@@ -1313,12 +1313,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetFragmentLightfvSGIX`](../../docs/core_catalog/bindings/image.lm2#L16085)
+- [`image.gpu\glGetFragmentLightfvSGIX`](../../docs/core_catalog/bindings/image.lm2#L16085)
 
   **Форма вызова [`glGetFragmentLightfvSGIX`](../../docs/core_catalog/bindings/image.lm2#L16085):**
 
   ```lm2
-  image\gpu\sdl\glGetFragmentLightfvSGIX(input_light input_pname input_params)
+  image.gpu\sdl\glGetFragmentLightfvSGIX(input_light input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:12717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12717) · [LMX adapter: image.lm2:16077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-16077) · [gl.xml:13721](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L13721)
@@ -1329,12 +1329,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetFragmentLightivSGIX`](../../docs/core_catalog/bindings/image.lm2#L16381)
+- [`image.gpu\glGetFragmentLightivSGIX`](../../docs/core_catalog/bindings/image.lm2#L16381)
 
   **Форма вызова [`glGetFragmentLightivSGIX`](../../docs/core_catalog/bindings/image.lm2#L16381):**
 
   ```lm2
-  image\gpu\sdl\glGetFragmentLightivSGIX(input_light input_pname input_params)
+  image.gpu\sdl\glGetFragmentLightivSGIX(input_light input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:12718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12718) · [LMX adapter: image.lm2:16373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-16373) · [gl.xml:13727](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L13727)
@@ -1345,12 +1345,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetFragmentMaterialfvSGIX`](../../docs/core_catalog/bindings/image.lm2#L16059)
+- [`image.gpu\glGetFragmentMaterialfvSGIX`](../../docs/core_catalog/bindings/image.lm2#L16059)
 
   **Форма вызова [`glGetFragmentMaterialfvSGIX`](../../docs/core_catalog/bindings/image.lm2#L16059):**
 
   ```lm2
-  image\gpu\sdl\glGetFragmentMaterialfvSGIX(input_face input_pname input_params)
+  image.gpu\sdl\glGetFragmentMaterialfvSGIX(input_face input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:12719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12719) · [LMX adapter: image.lm2:16051](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-16051) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1361,12 +1361,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetFragmentMaterialivSGIX`](../../docs/core_catalog/bindings/image.lm2#L16355)
+- [`image.gpu\glGetFragmentMaterialivSGIX`](../../docs/core_catalog/bindings/image.lm2#L16355)
 
   **Форма вызова [`glGetFragmentMaterialivSGIX`](../../docs/core_catalog/bindings/image.lm2#L16355):**
 
   ```lm2
-  image\gpu\sdl\glGetFragmentMaterialivSGIX(input_face input_pname input_params)
+  image.gpu\sdl\glGetFragmentMaterialivSGIX(input_face input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:12720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12720) · [LMX adapter: image.lm2:16347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-16347) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1377,12 +1377,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetLightfv`](../../docs/core_catalog/bindings/image.lm2#L16101)
+- [`image.gpu\glGetLightfv`](../../docs/core_catalog/bindings/image.lm2#L16101)
 
   **Форма вызова [`glGetLightfv`](../../docs/core_catalog/bindings/image.lm2#L16101):**
 
   ```lm2
-  image\gpu\sdl\glGetLightfv(input_light input_pname input_params)
+  image.gpu\sdl\glGetLightfv(input_light input_pname input_params)
   ```
 
   Источник: [SDL_opengl.h:1205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1205) · [LMX adapter: image.lm2:16089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-16089) · [glGetLight.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glGetLight.xml)
@@ -1393,12 +1393,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetLightiv`](../../docs/core_catalog/bindings/image.lm2#L16397)
+- [`image.gpu\glGetLightiv`](../../docs/core_catalog/bindings/image.lm2#L16397)
 
   **Форма вызова [`glGetLightiv`](../../docs/core_catalog/bindings/image.lm2#L16397):**
 
   ```lm2
-  image\gpu\sdl\glGetLightiv(input_light input_pname input_params)
+  image.gpu\sdl\glGetLightiv(input_light input_pname input_params)
   ```
 
   Источник: [SDL_opengl.h:1207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1207) · [LMX adapter: image.lm2:16385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-16385) · [glGetLight.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glGetLight.xml)
@@ -1409,12 +1409,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetLightxOES`](../../docs/core_catalog/bindings/image.lm2#L15964)
+- [`image.gpu\glGetLightxOES`](../../docs/core_catalog/bindings/image.lm2#L15964)
 
   **Форма вызова [`glGetLightxOES`](../../docs/core_catalog/bindings/image.lm2#L15964):**
 
   ```lm2
-  image\gpu\sdl\glGetLightxOES(input_light input_pname input_params)
+  image.gpu\sdl\glGetLightxOES(input_light input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:5576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5576) · [LMX adapter: image.lm2:15956](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-15956) · [gl.xml:14028](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14028)
@@ -1425,12 +1425,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetMaterialfv`](../../docs/core_catalog/bindings/image.lm2#L16073)
+- [`image.gpu\glGetMaterialfv`](../../docs/core_catalog/bindings/image.lm2#L16073)
 
   **Форма вызова [`glGetMaterialfv`](../../docs/core_catalog/bindings/image.lm2#L16073):**
 
   ```lm2
-  image\gpu\sdl\glGetMaterialfv(input_face input_pname input_params)
+  image.gpu\sdl\glGetMaterialfv(input_face input_pname input_params)
   ```
 
   Источник: [SDL_opengl.h:1220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1220) · [LMX adapter: image.lm2:16063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-16063) · [glGetMaterial.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glGetMaterial.xml)
@@ -1441,12 +1441,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetMaterialiv`](../../docs/core_catalog/bindings/image.lm2#L16369)
+- [`image.gpu\glGetMaterialiv`](../../docs/core_catalog/bindings/image.lm2#L16369)
 
   **Форма вызова [`glGetMaterialiv`](../../docs/core_catalog/bindings/image.lm2#L16369):**
 
   ```lm2
-  image\gpu\sdl\glGetMaterialiv(input_face input_pname input_params)
+  image.gpu\sdl\glGetMaterialiv(input_face input_pname input_params)
   ```
 
   Источник: [SDL_opengl.h:1221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1221) · [LMX adapter: image.lm2:16359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-16359) · [glGetMaterial.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glGetMaterial.xml)
@@ -1457,12 +1457,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetMaterialxOES`](../../docs/core_catalog/bindings/image.lm2#L13782)
+- [`image.gpu\glGetMaterialxOES`](../../docs/core_catalog/bindings/image.lm2#L13782)
 
   **Форма вызова [`glGetMaterialxOES`](../../docs/core_catalog/bindings/image.lm2#L13782):**
 
   ```lm2
-  image\gpu\sdl\glGetMaterialxOES(input_face input_pname input_param)
+  image.gpu\sdl\glGetMaterialxOES(input_face input_pname input_param)
   ```
 
   Источник: [SDL_opengl_glext.h:5578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5578) · [LMX adapter: image.lm2:13774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-13774) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1473,12 +1473,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glLightEnviSGIX`](../../docs/core_catalog/bindings/image.lm2#L18127)
+- [`image.gpu\glLightEnviSGIX`](../../docs/core_catalog/bindings/image.lm2#L18127)
 
   **Форма вызова [`glLightEnviSGIX`](../../docs/core_catalog/bindings/image.lm2#L18127):**
 
   ```lm2
-  image\gpu\sdl\glLightEnviSGIX(input_pname input_param)
+  image.gpu\sdl\glLightEnviSGIX(input_pname input_param)
   ```
 
   Источник: [SDL_opengl_glext.h:12721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12721) · [LMX adapter: image.lm2:18102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-18102)
@@ -1489,12 +1489,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glLightModelf`](../../docs/core_catalog/bindings/image.lm2#L17691)
+- [`image.gpu\glLightModelf`](../../docs/core_catalog/bindings/image.lm2#L17691)
 
   **Форма вызова [`glLightModelf`](../../docs/core_catalog/bindings/image.lm2#L17691):**
 
   ```lm2
-  image\gpu\sdl\glLightModelf(input_pname input_param)
+  image.gpu\sdl\glLightModelf(input_pname input_param)
   ```
 
   Источник: [SDL_opengl.h:1210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1210) · [LMX adapter: image.lm2:17675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-17675) · [glLightModel.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glLightModel.xml)
@@ -1505,12 +1505,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glLightModelfv`](../../docs/core_catalog/bindings/image.lm2#L25322)
+- [`image.gpu\glLightModelfv`](../../docs/core_catalog/bindings/image.lm2#L25322)
 
   **Форма вызова [`glLightModelfv`](../../docs/core_catalog/bindings/image.lm2#L25322):**
 
   ```lm2
-  image\gpu\sdl\glLightModelfv(input_pname input_params)
+  image.gpu\sdl\glLightModelfv(input_pname input_params)
   ```
 
   Источник: [SDL_opengl.h:1212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1212) · [LMX adapter: image.lm2:25306](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-25306) · [glLightModel.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glLightModel.xml)
@@ -1521,12 +1521,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glLightModeli`](../../docs/core_catalog/bindings/image.lm2#L18190)
+- [`image.gpu\glLightModeli`](../../docs/core_catalog/bindings/image.lm2#L18190)
 
   **Форма вызова [`glLightModeli`](../../docs/core_catalog/bindings/image.lm2#L18190):**
 
   ```lm2
-  image\gpu\sdl\glLightModeli(input_pname input_param)
+  image.gpu\sdl\glLightModeli(input_pname input_param)
   ```
 
   Источник: [SDL_opengl.h:1211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1211) · [LMX adapter: image.lm2:18175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-18175) · [glLightModel.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glLightModel.xml)
@@ -1537,12 +1537,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glLightModeliv`](../../docs/core_catalog/bindings/image.lm2#L25554)
+- [`image.gpu\glLightModeliv`](../../docs/core_catalog/bindings/image.lm2#L25554)
 
   **Форма вызова [`glLightModeliv`](../../docs/core_catalog/bindings/image.lm2#L25554):**
 
   ```lm2
-  image\gpu\sdl\glLightModeliv(input_pname input_params)
+  image.gpu\sdl\glLightModeliv(input_pname input_params)
   ```
 
   Источник: [SDL_opengl.h:1213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1213) · [LMX adapter: image.lm2:25538](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-25538) · [glLightModel.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glLightModel.xml)
@@ -1553,12 +1553,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glLightModelxOES`](../../docs/core_catalog/bindings/image.lm2#L17481)
+- [`image.gpu\glLightModelxOES`](../../docs/core_catalog/bindings/image.lm2#L17481)
 
   **Форма вызова [`glLightModelxOES`](../../docs/core_catalog/bindings/image.lm2#L17481):**
 
   ```lm2
-  image\gpu\sdl\glLightModelxOES(input_pname input_param)
+  image.gpu\sdl\glLightModelxOES(input_pname input_param)
   ```
 
   Источник: [SDL_opengl_glext.h:5538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5538) · [LMX adapter: image.lm2:17468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-17468)
@@ -1569,12 +1569,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glLightModelxvOES`](../../docs/core_catalog/bindings/image.lm2#L25108)
+- [`image.gpu\glLightModelxvOES`](../../docs/core_catalog/bindings/image.lm2#L25108)
 
   **Форма вызова [`glLightModelxvOES`](../../docs/core_catalog/bindings/image.lm2#L25108):**
 
   ```lm2
-  image\gpu\sdl\glLightModelxvOES(input_pname input_param)
+  image.gpu\sdl\glLightModelxvOES(input_pname input_param)
   ```
 
   Источник: [SDL_opengl_glext.h:5539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5539) · [LMX adapter: image.lm2:25095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-25095)
@@ -1585,12 +1585,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glLightf`](../../docs/core_catalog/bindings/image.lm2#L13896)
+- [`image.gpu\glLightf`](../../docs/core_catalog/bindings/image.lm2#L13896)
 
   **Форма вызова [`glLightf`](../../docs/core_catalog/bindings/image.lm2#L13896):**
 
   ```lm2
-  image\gpu\sdl\glLightf(input_light input_pname input_param)
+  image.gpu\sdl\glLightf(input_light input_pname input_param)
   ```
 
   Источник: [SDL_opengl.h:1198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1198) · [LMX adapter: image.lm2:13884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-13884) · [glLight.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glLight.xml)
@@ -1601,12 +1601,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glLightfv`](../../docs/core_catalog/bindings/image.lm2#L16978)
+- [`image.gpu\glLightfv`](../../docs/core_catalog/bindings/image.lm2#L16978)
 
   **Форма вызова [`glLightfv`](../../docs/core_catalog/bindings/image.lm2#L16978):**
 
   ```lm2
-  image\gpu\sdl\glLightfv(input_light input_pname input_params)
+  image.gpu\sdl\glLightfv(input_light input_pname input_params)
   ```
 
   Источник: [SDL_opengl.h:1200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1200) · [LMX adapter: image.lm2:16965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-16965) · [glLight.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glLight.xml)
@@ -1617,12 +1617,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glLighti`](../../docs/core_catalog/bindings/image.lm2#L14051)
+- [`image.gpu\glLighti`](../../docs/core_catalog/bindings/image.lm2#L14051)
 
   **Форма вызова [`glLighti`](../../docs/core_catalog/bindings/image.lm2#L14051):**
 
   ```lm2
-  image\gpu\sdl\glLighti(input_light input_pname input_param)
+  image.gpu\sdl\glLighti(input_light input_pname input_param)
   ```
 
   Источник: [SDL_opengl.h:1199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1199) · [LMX adapter: image.lm2:14039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-14039) · [glLight.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glLight.xml)
@@ -1633,12 +1633,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glLightiv`](../../docs/core_catalog/bindings/image.lm2#L17161)
+- [`image.gpu\glLightiv`](../../docs/core_catalog/bindings/image.lm2#L17161)
 
   **Форма вызова [`glLightiv`](../../docs/core_catalog/bindings/image.lm2#L17161):**
 
   ```lm2
-  image\gpu\sdl\glLightiv(input_light input_pname input_params)
+  image.gpu\sdl\glLightiv(input_light input_pname input_params)
   ```
 
   Источник: [SDL_opengl.h:1202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1202) · [LMX adapter: image.lm2:17148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-17148) · [glLight.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glLight.xml)
@@ -1649,12 +1649,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glLightxOES`](../../docs/core_catalog/bindings/image.lm2#L13801)
+- [`image.gpu\glLightxOES`](../../docs/core_catalog/bindings/image.lm2#L13801)
 
   **Форма вызова [`glLightxOES`](../../docs/core_catalog/bindings/image.lm2#L13801):**
 
   ```lm2
-  image\gpu\sdl\glLightxOES(input_light input_pname input_param)
+  image.gpu\sdl\glLightxOES(input_light input_pname input_param)
   ```
 
   Источник: [SDL_opengl_glext.h:5540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5540) · [LMX adapter: image.lm2:13793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-13793) · [gl.xml:17251](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L17251)
@@ -1665,12 +1665,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glLightxvOES`](../../docs/core_catalog/bindings/image.lm2#L16880)
+- [`image.gpu\glLightxvOES`](../../docs/core_catalog/bindings/image.lm2#L16880)
 
   **Форма вызова [`glLightxvOES`](../../docs/core_catalog/bindings/image.lm2#L16880):**
 
   ```lm2
-  image\gpu\sdl\glLightxvOES(input_light input_pname input_params)
+  image.gpu\sdl\glLightxvOES(input_light input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:5541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5541) · [LMX adapter: image.lm2:16872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-16872) · [gl.xml:17263](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L17263)
@@ -1681,12 +1681,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glMaterialf`](../../docs/core_catalog/bindings/image.lm2#L13868)
+- [`image.gpu\glMaterialf`](../../docs/core_catalog/bindings/image.lm2#L13868)
 
   **Форма вызова [`glMaterialf`](../../docs/core_catalog/bindings/image.lm2#L13868):**
 
   ```lm2
-  image\gpu\sdl\glMaterialf(input_face input_pname input_param)
+  image.gpu\sdl\glMaterialf(input_face input_pname input_param)
   ```
 
   Источник: [SDL_opengl.h:1215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1215) · [LMX adapter: image.lm2:13858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-13858) · [glMaterial.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMaterial.xml)
@@ -1697,12 +1697,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glMaterialfv`](../../docs/core_catalog/bindings/image.lm2#L16949)
+- [`image.gpu\glMaterialfv`](../../docs/core_catalog/bindings/image.lm2#L16949)
 
   **Форма вызова [`glMaterialfv`](../../docs/core_catalog/bindings/image.lm2#L16949):**
 
   ```lm2
-  image\gpu\sdl\glMaterialfv(input_face input_pname input_params)
+  image.gpu\sdl\glMaterialfv(input_face input_pname input_params)
   ```
 
   Источник: [SDL_opengl.h:1217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1217) · [LMX adapter: image.lm2:16939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-16939) · [glMaterial.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMaterial.xml)
@@ -1713,12 +1713,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glMateriali`](../../docs/core_catalog/bindings/image.lm2#L14023)
+- [`image.gpu\glMateriali`](../../docs/core_catalog/bindings/image.lm2#L14023)
 
   **Форма вызова [`glMateriali`](../../docs/core_catalog/bindings/image.lm2#L14023):**
 
   ```lm2
-  image\gpu\sdl\glMateriali(input_face input_pname input_param)
+  image.gpu\sdl\glMateriali(input_face input_pname input_param)
   ```
 
   Источник: [SDL_opengl.h:1216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1216) · [LMX adapter: image.lm2:14013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-14013) · [glMaterial.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMaterial.xml)
@@ -1729,12 +1729,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glMaterialiv`](../../docs/core_catalog/bindings/image.lm2#L17132)
+- [`image.gpu\glMaterialiv`](../../docs/core_catalog/bindings/image.lm2#L17132)
 
   **Форма вызова [`glMaterialiv`](../../docs/core_catalog/bindings/image.lm2#L17132):**
 
   ```lm2
-  image\gpu\sdl\glMaterialiv(input_face input_pname input_params)
+  image.gpu\sdl\glMaterialiv(input_face input_pname input_params)
   ```
 
   Источник: [SDL_opengl.h:1218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1218) · [LMX adapter: image.lm2:17122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-17122) · [glMaterial.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMaterial.xml)
@@ -1745,12 +1745,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glMaterialxOES`](../../docs/core_catalog/bindings/image.lm2#L13789)
+- [`image.gpu\glMaterialxOES`](../../docs/core_catalog/bindings/image.lm2#L13789)
 
   **Форма вызова [`glMaterialxOES`](../../docs/core_catalog/bindings/image.lm2#L13789):**
 
   ```lm2
-  image\gpu\sdl\glMaterialxOES(input_face input_pname input_param)
+  image.gpu\sdl\glMaterialxOES(input_face input_pname input_param)
   ```
 
   Источник: [SDL_opengl_glext.h:5544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5544) · [LMX adapter: image.lm2:13774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-13774) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1761,12 +1761,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glMaterialxvOES`](../../docs/core_catalog/bindings/image.lm2#L16868)
+- [`image.gpu\glMaterialxvOES`](../../docs/core_catalog/bindings/image.lm2#L16868)
 
   **Форма вызова [`glMaterialxvOES`](../../docs/core_catalog/bindings/image.lm2#L16868):**
 
   ```lm2
-  image\gpu\sdl\glMaterialxvOES(input_face input_pname input_param)
+  image.gpu\sdl\glMaterialxvOES(input_face input_pname input_param)
   ```
 
   Источник: [SDL_opengl_glext.h:5545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5545) · [LMX adapter: image.lm2:16860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-16860) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1791,12 +1791,12 @@
 | `plane`, `equation`, `color`, `depth`, `origin`, `interp`, `pattern` | Плоскость и её уравнение, режим цветовой/depth-интерполяции, начало координат или растровый шаблон. |
 | `bufSize`, `internalformat`, `count`, `n`, `components`, `dst`, `swizzle`, `operation` | Ёмкость/формат массива, число компонентов и настройки перестановки/операции для выбранного расширения. |
 
-- [`image\gpu\glClipControl`](../../docs/core_catalog/bindings/image.lm2#L5904)
+- [`image.gpu\glClipControl`](../../docs/core_catalog/bindings/image.lm2#L5904)
 
   **Форма вызова [`glClipControl`](../../docs/core_catalog/bindings/image.lm2#L5904):**
 
   ```lm2
-  image\gpu\sdl\glClipControl(input_origin input_depth)
+  image.gpu\sdl\glClipControl(input_origin input_depth)
   ```
 
   Источник: [SDL_opengl_glext.h:3017](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-3017) · [LMX adapter: image.lm2:5897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-5897) · [glClipControl.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glClipControl.xml)
@@ -1807,12 +1807,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glClipControlEXT`](../../docs/core_catalog/bindings/image.lm2#L5915)
+- [`image.gpu\glClipControlEXT`](../../docs/core_catalog/bindings/image.lm2#L5915)
 
   **Форма вызова [`glClipControlEXT`](../../docs/core_catalog/bindings/image.lm2#L5915):**
 
   ```lm2
-  image\gpu\sdl\glClipControlEXT(input_origin input_depth)
+  image.gpu\sdl\glClipControlEXT(input_origin input_depth)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:1184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-1184) · [LMX adapter: image.lm2:5908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-5908) · [glClipControl.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glClipControl.xml)
@@ -1823,12 +1823,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glClipPlane`](../../docs/core_catalog/bindings/image.lm2#L24967)
+- [`image.gpu\glClipPlane`](../../docs/core_catalog/bindings/image.lm2#L24967)
 
   **Форма вызова [`glClipPlane`](../../docs/core_catalog/bindings/image.lm2#L24967):**
 
   ```lm2
-  image\gpu\sdl\glClipPlane(input_plane input_equation)
+  image.gpu\sdl\glClipPlane(input_plane input_equation)
   ```
 
   Источник: [SDL_opengl.h:827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-827) · [LMX adapter: image.lm2:24958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-24958) · [glClipPlane.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glClipPlane.xml)
@@ -1839,12 +1839,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glClipPlanefOES`](../../docs/core_catalog/bindings/image.lm2#L25230)
+- [`image.gpu\glClipPlanefOES`](../../docs/core_catalog/bindings/image.lm2#L25230)
 
   **Форма вызова [`glClipPlanefOES`](../../docs/core_catalog/bindings/image.lm2#L25230):**
 
   ```lm2
-  image\gpu\sdl\glClipPlanefOES(input_plane input_equation)
+  image.gpu\sdl\glClipPlanefOES(input_plane input_equation)
   ```
 
   Источник: [SDL_opengl_glext.h:5655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5655) · [LMX adapter: image.lm2:25223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-25223) · [gl.xml:8764](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L8764)
@@ -1855,12 +1855,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glClipPlanexOES`](../../docs/core_catalog/bindings/image.lm2#L25091)
+- [`image.gpu\glClipPlanexOES`](../../docs/core_catalog/bindings/image.lm2#L25091)
 
   **Форма вызова [`glClipPlanexOES`](../../docs/core_catalog/bindings/image.lm2#L25091):**
 
   ```lm2
-  image\gpu\sdl\glClipPlanexOES(input_plane input_equation)
+  image.gpu\sdl\glClipPlanexOES(input_plane input_equation)
   ```
 
   Источник: [SDL_opengl_glext.h:5528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5528) · [LMX adapter: image.lm2:25084](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-25084) · [gl.xml:8780](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L8780)
@@ -1871,12 +1871,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glCoverageMaskNV`](../../docs/core_catalog/bindings/image.lm2#L4796)
+- [`image.gpu\glCoverageMaskNV`](../../docs/core_catalog/bindings/image.lm2#L4796)
 
   **Форма вызова [`glCoverageMaskNV`](../../docs/core_catalog/bindings/image.lm2#L4796):**
 
   ```lm2
-  image\gpu\sdl\glCoverageMaskNV(input_mask)
+  image.gpu\sdl\glCoverageMaskNV(input_mask)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:2747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-2747) · [LMX adapter: image.lm2:4791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-4791) · [gl.xml:10418](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L10418)
@@ -1887,12 +1887,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glCoverageModulationNV`](../../docs/core_catalog/bindings/image.lm2#L5531)
+- [`image.gpu\glCoverageModulationNV`](../../docs/core_catalog/bindings/image.lm2#L5531)
 
   **Форма вызова [`glCoverageModulationNV`](../../docs/core_catalog/bindings/image.lm2#L5531):**
 
   ```lm2
-  image\gpu\sdl\glCoverageModulationNV(input_components)
+  image.gpu\sdl\glCoverageModulationNV(input_components)
   ```
 
   Источник: [SDL_opengl_glext.h:10388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10388) · [LMX adapter: image.lm2:5526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-5526) · [gl.xml:10422](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L10422)
@@ -1903,12 +1903,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glCoverageModulationTableNV`](../../docs/core_catalog/bindings/image.lm2#L29223)
+- [`image.gpu\glCoverageModulationTableNV`](../../docs/core_catalog/bindings/image.lm2#L29223)
 
   **Форма вызова [`glCoverageModulationTableNV`](../../docs/core_catalog/bindings/image.lm2#L29223):**
 
   ```lm2
-  image\gpu\sdl\glCoverageModulationTableNV(input_n input_v)
+  image.gpu\sdl\glCoverageModulationTableNV(input_n input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:10386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10386) · [LMX adapter: image.lm2:29216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-29216) · [gl.xml:10426](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L10426)
@@ -1919,12 +1919,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glCoverageOperationNV`](../../docs/core_catalog/bindings/image.lm2#L5884)
+- [`image.gpu\glCoverageOperationNV`](../../docs/core_catalog/bindings/image.lm2#L5884)
 
   **Форма вызова [`glCoverageOperationNV`](../../docs/core_catalog/bindings/image.lm2#L5884):**
 
   ```lm2
-  image\gpu\sdl\glCoverageOperationNV(input_operation)
+  image.gpu\sdl\glCoverageOperationNV(input_operation)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:2748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-2748) · [LMX adapter: image.lm2:5879](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-5879) · [gl.xml:10431](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L10431)
@@ -1935,12 +1935,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glCullFace`](../../docs/core_catalog/bindings/image.lm2#L5808)
+- [`image.gpu\glCullFace`](../../docs/core_catalog/bindings/image.lm2#L5808)
 
   **Форма вызова [`glCullFace`](../../docs/core_catalog/bindings/image.lm2#L5808):**
 
   ```lm2
-  image\gpu\sdl\glCullFace(input_mode)
+  image.gpu\sdl\glCullFace(input_mode)
   ```
 
   Источник: [SDL_opengl.h:803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-803) · [LMX adapter: image.lm2:5788](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-5788) · [glCullFace.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glCullFace.xml)
@@ -1951,12 +1951,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glCullParameterdvEXT`](../../docs/core_catalog/bindings/image.lm2#L24630)
+- [`image.gpu\glCullParameterdvEXT`](../../docs/core_catalog/bindings/image.lm2#L24630)
 
   **Форма вызова [`glCullParameterdvEXT`](../../docs/core_catalog/bindings/image.lm2#L24630):**
 
   ```lm2
-  image\gpu\sdl\glCullParameterdvEXT(input_pname input_params)
+  image.gpu\sdl\glCullParameterdvEXT(input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:7051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7051) · [LMX adapter: image.lm2:24623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-24623)
@@ -1967,12 +1967,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glCullParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L24712)
+- [`image.gpu\glCullParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L24712)
 
   **Форма вызова [`glCullParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L24712):**
 
   ```lm2
-  image\gpu\sdl\glCullParameterfvEXT(input_pname input_params)
+  image.gpu\sdl\glCullParameterfvEXT(input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:7052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7052) · [LMX adapter: image.lm2:24705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-24705)
@@ -1983,12 +1983,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glFragmentCoverageColorNV`](../../docs/core_catalog/bindings/image.lm2#L8800)
+- [`image.gpu\glFragmentCoverageColorNV`](../../docs/core_catalog/bindings/image.lm2#L8800)
 
   **Форма вызова [`glFragmentCoverageColorNV`](../../docs/core_catalog/bindings/image.lm2#L8800):**
 
   ```lm2
-  image\gpu\sdl\glFragmentCoverageColorNV(input_color)
+  image.gpu\sdl\glFragmentCoverageColorNV(input_color)
   ```
 
   Источник: [SDL_opengl_glext.h:10319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10319) · [LMX adapter: image.lm2:8795](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-8795) · [gl.xml:12366](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L12366)
@@ -1999,12 +1999,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glFrontFace`](../../docs/core_catalog/bindings/image.lm2#L5823)
+- [`image.gpu\glFrontFace`](../../docs/core_catalog/bindings/image.lm2#L5823)
 
   **Форма вызова [`glFrontFace`](../../docs/core_catalog/bindings/image.lm2#L5823):**
 
   ```lm2
-  image\gpu\sdl\glFrontFace(input_mode)
+  image.gpu\sdl\glFrontFace(input_mode)
   ```
 
   Источник: [SDL_opengl.h:805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-805) · [LMX adapter: image.lm2:5788](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-5788) · [glFrontFace.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glFrontFace.xml)
@@ -2015,12 +2015,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetClipPlane`](../../docs/core_catalog/bindings/image.lm2#L24619)
+- [`image.gpu\glGetClipPlane`](../../docs/core_catalog/bindings/image.lm2#L24619)
 
   **Форма вызова [`glGetClipPlane`](../../docs/core_catalog/bindings/image.lm2#L24619):**
 
   ```lm2
-  image\gpu\sdl\glGetClipPlane(input_plane input_equation)
+  image.gpu\sdl\glGetClipPlane(input_plane input_equation)
   ```
 
   Источник: [SDL_opengl.h:829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-829) · [LMX adapter: image.lm2:24609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-24609) · [glGetClipPlane.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glGetClipPlane.xml)
@@ -2031,12 +2031,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetClipPlanefOES`](../../docs/core_catalog/bindings/image.lm2#L24690)
+- [`image.gpu\glGetClipPlanefOES`](../../docs/core_catalog/bindings/image.lm2#L24690)
 
   **Форма вызова [`glGetClipPlanefOES`](../../docs/core_catalog/bindings/image.lm2#L24690):**
 
   ```lm2
-  image\gpu\sdl\glGetClipPlanefOES(input_plane input_equation)
+  image.gpu\sdl\glGetClipPlanefOES(input_plane input_equation)
   ```
 
   Источник: [SDL_opengl_glext.h:5658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5658) · [LMX adapter: image.lm2:24683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-24683) · [gl.xml:13292](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L13292)
@@ -2047,12 +2047,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetClipPlanexOES`](../../docs/core_catalog/bindings/image.lm2#L24654)
+- [`image.gpu\glGetClipPlanexOES`](../../docs/core_catalog/bindings/image.lm2#L24654)
 
   **Форма вызова [`glGetClipPlanexOES`](../../docs/core_catalog/bindings/image.lm2#L24654):**
 
   ```lm2
-  image\gpu\sdl\glGetClipPlanexOES(input_plane input_equation)
+  image.gpu\sdl\glGetClipPlanexOES(input_plane input_equation)
   ```
 
   Источник: [SDL_opengl_glext.h:5534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5534) · [LMX adapter: image.lm2:24647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-24647) · [gl.xml:13303](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L13303)
@@ -2063,12 +2063,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetCoverageModulationTableNV`](../../docs/core_catalog/bindings/image.lm2#L28755)
+- [`image.gpu\glGetCoverageModulationTableNV`](../../docs/core_catalog/bindings/image.lm2#L28755)
 
   **Форма вызова [`glGetCoverageModulationTableNV`](../../docs/core_catalog/bindings/image.lm2#L28755):**
 
   ```lm2
-  image\gpu\sdl\glGetCoverageModulationTableNV(input_bufSize input_v)
+  image.gpu\sdl\glGetCoverageModulationTableNV(input_bufSize input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:10387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10387) · [LMX adapter: image.lm2:28748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-28748) · [gl.xml:13521](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L13521)
@@ -2079,12 +2079,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetInternalformatSampleivNV`](../../docs/core_catalog/bindings/image.lm2#L15036)
+- [`image.gpu\glGetInternalformatSampleivNV`](../../docs/core_catalog/bindings/image.lm2#L15036)
 
   **Форма вызова [`glGetInternalformatSampleivNV`](../../docs/core_catalog/bindings/image.lm2#L15036):**
 
   ```lm2
-  image\gpu\sdl\glGetInternalformatSampleivNV(input_target input_internalformat input_samples input_pname input_count input_params)
+  image.gpu\sdl\glGetInternalformatSampleivNV(input_target input_internalformat input_samples input_pname input_count input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:10642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10642) · [LMX adapter: image.lm2:15022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-15022) · [gl.xml:13971](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L13971)
@@ -2095,12 +2095,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetMultisamplefv`](../../docs/core_catalog/bindings/image.lm2#L23965)
+- [`image.gpu\glGetMultisamplefv`](../../docs/core_catalog/bindings/image.lm2#L23965)
 
   **Форма вызова [`glGetMultisamplefv`](../../docs/core_catalog/bindings/image.lm2#L23965):**
 
   ```lm2
-  image\gpu\sdl\glGetMultisamplefv(input_pname input_index input_val)
+  image.gpu\sdl\glGetMultisamplefv(input_pname input_index input_val)
   ```
 
   Источник: [SDL_opengl_glext.h:1786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1786) · [LMX adapter: image.lm2:23956](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-23956) · [glGetMultisample.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetMultisample.xml)
@@ -2111,12 +2111,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetMultisamplefvNV`](../../docs/core_catalog/bindings/image.lm2#L23972)
+- [`image.gpu\glGetMultisamplefvNV`](../../docs/core_catalog/bindings/image.lm2#L23972)
 
   **Форма вызова [`glGetMultisamplefvNV`](../../docs/core_catalog/bindings/image.lm2#L23972):**
 
   ```lm2
-  image\gpu\sdl\glGetMultisamplefvNV(input_pname input_index input_val)
+  image.gpu\sdl\glGetMultisamplefvNV(input_pname input_index input_val)
   ```
 
   Источник: [SDL_opengl_glext.h:10253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10253) · [LMX adapter: image.lm2:23956](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-23956) · [glGetMultisample.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetMultisample.xml)
@@ -2127,12 +2127,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetPolygonStipple`](../../docs/core_catalog/bindings/image.lm2#L46343)
+- [`image.gpu\glGetPolygonStipple`](../../docs/core_catalog/bindings/image.lm2#L46343)
 
   **Форма вызова [`glGetPolygonStipple`](../../docs/core_catalog/bindings/image.lm2#L46343):**
 
   ```lm2
-  image\gpu\sdl\glGetPolygonStipple(input_mask)
+  image.gpu\sdl\glGetPolygonStipple(input_mask)
   ```
 
   Источник: [SDL_opengl.h:819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-819) · [LMX adapter: image.lm2:46338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-46338) · [glGetPolygonStipple.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glGetPolygonStipple.xml)
@@ -2143,12 +2143,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetnPolygonStipple`](../../docs/core_catalog/bindings/image.lm2#L28790)
+- [`image.gpu\glGetnPolygonStipple`](../../docs/core_catalog/bindings/image.lm2#L28790)
 
   **Форма вызова [`glGetnPolygonStipple`](../../docs/core_catalog/bindings/image.lm2#L28790):**
 
   ```lm2
-  image\gpu\sdl\glGetnPolygonStipple(input_bufSize input_pattern)
+  image.gpu\sdl\glGetnPolygonStipple(input_bufSize input_pattern)
   ```
 
   Источник: [SDL_opengl_glext.h:3132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-3132) · [LMX adapter: image.lm2:28783](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-28783) · [gl.xml:16378](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L16378)
@@ -2159,12 +2159,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetnPolygonStippleARB`](../../docs/core_catalog/bindings/image.lm2#L28796)
+- [`image.gpu\glGetnPolygonStippleARB`](../../docs/core_catalog/bindings/image.lm2#L28796)
 
   **Форма вызова [`glGetnPolygonStippleARB`](../../docs/core_catalog/bindings/image.lm2#L28796):**
 
   ```lm2
-  image\gpu\sdl\glGetnPolygonStippleARB(input_bufSize input_pattern)
+  image.gpu\sdl\glGetnPolygonStippleARB(input_bufSize input_pattern)
   ```
 
   Источник: [SDL_opengl_glext.h:4273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4273) · [LMX adapter: image.lm2:28783](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-28783) · [gl.xml:16383](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L16383)
@@ -2175,12 +2175,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glMinSampleShading`](../../docs/core_catalog/bindings/image.lm2#L7283)
+- [`image.gpu\glMinSampleShading`](../../docs/core_catalog/bindings/image.lm2#L7283)
 
   **Форма вызова [`glMinSampleShading`](../../docs/core_catalog/bindings/image.lm2#L7283):**
 
   ```lm2
-  image\gpu\sdl\glMinSampleShading(input_value)
+  image.gpu\sdl\glMinSampleShading(input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:2055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2055) · [LMX adapter: image.lm2:7278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-7278) · [glMinSampleShading.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glMinSampleShading.xml)
@@ -2191,12 +2191,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glMinSampleShadingARB`](../../docs/core_catalog/bindings/image.lm2#L7288)
+- [`image.gpu\glMinSampleShadingARB`](../../docs/core_catalog/bindings/image.lm2#L7288)
 
   **Форма вызова [`glMinSampleShadingARB`](../../docs/core_catalog/bindings/image.lm2#L7288):**
 
   ```lm2
-  image\gpu\sdl\glMinSampleShadingARB(input_value)
+  image.gpu\sdl\glMinSampleShadingARB(input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:4312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4312) · [LMX adapter: image.lm2:7278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-7278) · [glMinSampleShading.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glMinSampleShading.xml)
@@ -2207,12 +2207,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glMinSampleShadingOES`](../../docs/core_catalog/bindings/image.lm2#L7297)
+- [`image.gpu\glMinSampleShadingOES`](../../docs/core_catalog/bindings/image.lm2#L7297)
 
   **Форма вызова [`glMinSampleShadingOES`](../../docs/core_catalog/bindings/image.lm2#L7297):**
 
   ```lm2
-  image\gpu\sdl\glMinSampleShadingOES(input_value)
+  image.gpu\sdl\glMinSampleShadingOES(input_value)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-475) · [LMX adapter: image.lm2:7292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-7292) · [glMinSampleShading.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glMinSampleShading.xml)
@@ -2223,12 +2223,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glPolygonMode`](../../docs/core_catalog/bindings/image.lm2#L5575)
+- [`image.gpu\glPolygonMode`](../../docs/core_catalog/bindings/image.lm2#L5575)
 
   **Форма вызова [`glPolygonMode`](../../docs/core_catalog/bindings/image.lm2#L5575):**
 
   ```lm2
-  image\gpu\sdl\glPolygonMode(input_face input_mode)
+  image.gpu\sdl\glPolygonMode(input_face input_mode)
   ```
 
   Источник: [SDL_opengl.h:813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-813) · [LMX adapter: image.lm2:5557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-5557) · [glPolygonMode.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glPolygonMode.xml)
@@ -2239,12 +2239,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glPolygonModeNV`](../../docs/core_catalog/bindings/image.lm2#L5587)
+- [`image.gpu\glPolygonModeNV`](../../docs/core_catalog/bindings/image.lm2#L5587)
 
   **Форма вызова [`glPolygonModeNV`](../../docs/core_catalog/bindings/image.lm2#L5587):**
 
   ```lm2
-  image\gpu\sdl\glPolygonModeNV(input_face input_mode)
+  image.gpu\sdl\glPolygonModeNV(input_face input_mode)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:3524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-3524) · [LMX adapter: image.lm2:5579](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-5579) · [glPolygonMode.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glPolygonMode.xml)
@@ -2255,12 +2255,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glPolygonOffset`](../../docs/core_catalog/bindings/image.lm2#L6837)
+- [`image.gpu\glPolygonOffset`](../../docs/core_catalog/bindings/image.lm2#L6837)
 
   **Форма вызова [`glPolygonOffset`](../../docs/core_catalog/bindings/image.lm2#L6837):**
 
   ```lm2
-  image\gpu\sdl\glPolygonOffset(input_factor input_units)
+  image.gpu\sdl\glPolygonOffset(input_factor input_units)
   ```
 
   Источник: [SDL_opengl.h:815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-815) · [LMX adapter: image.lm2:6829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-6829) · [glPolygonOffset.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glPolygonOffset.xml)
@@ -2271,12 +2271,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glPolygonOffsetClamp`](../../docs/core_catalog/bindings/image.lm2#L6806)
+- [`image.gpu\glPolygonOffsetClamp`](../../docs/core_catalog/bindings/image.lm2#L6806)
 
   **Форма вызова [`glPolygonOffsetClamp`](../../docs/core_catalog/bindings/image.lm2#L6806):**
 
   ```lm2
-  image\gpu\sdl\glPolygonOffsetClamp(input_factor input_units input_clamp)
+  image.gpu\sdl\glPolygonOffsetClamp(input_factor input_units input_clamp)
   ```
 
   Источник: [SDL_opengl_glext.h:3174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-3174) · [LMX adapter: image.lm2:6797](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-6797) · [glPolygonOffsetClamp.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glPolygonOffsetClamp.xml)
@@ -2287,12 +2287,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glPolygonOffsetClampEXT`](../../docs/core_catalog/bindings/image.lm2#L6815)
+- [`image.gpu\glPolygonOffsetClampEXT`](../../docs/core_catalog/bindings/image.lm2#L6815)
 
   **Форма вызова [`glPolygonOffsetClampEXT`](../../docs/core_catalog/bindings/image.lm2#L6815):**
 
   ```lm2
-  image\gpu\sdl\glPolygonOffsetClampEXT(input_factor input_units input_clamp)
+  image.gpu\sdl\glPolygonOffsetClampEXT(input_factor input_units input_clamp)
   ```
 
   Источник: [SDL_opengl_glext.h:8291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-8291) · [LMX adapter: image.lm2:6797](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-6797) · [glPolygonOffsetClamp.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glPolygonOffsetClamp.xml)
@@ -2303,12 +2303,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glPolygonOffsetEXT`](../../docs/core_catalog/bindings/image.lm2#L6779)
+- [`image.gpu\glPolygonOffsetEXT`](../../docs/core_catalog/bindings/image.lm2#L6779)
 
   **Форма вызова [`glPolygonOffsetEXT`](../../docs/core_catalog/bindings/image.lm2#L6779):**
 
   ```lm2
-  image\gpu\sdl\glPolygonOffsetEXT(input_factor input_bias)
+  image.gpu\sdl\glPolygonOffsetEXT(input_factor input_bias)
   ```
 
   Источник: [SDL_opengl_glext.h:8282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-8282) · [LMX adapter: image.lm2:6773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-6773) · [gl.xml:20502](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20502)
@@ -2319,12 +2319,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glPolygonOffsetxOES`](../../docs/core_catalog/bindings/image.lm2#L6423)
+- [`image.gpu\glPolygonOffsetxOES`](../../docs/core_catalog/bindings/image.lm2#L6423)
 
   **Форма вызова [`glPolygonOffsetxOES`](../../docs/core_catalog/bindings/image.lm2#L6423):**
 
   ```lm2
-  image\gpu\sdl\glPolygonOffsetxOES(input_factor input_units)
+  image.gpu\sdl\glPolygonOffsetxOES(input_factor input_units)
   ```
 
   Источник: [SDL_opengl_glext.h:5552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5552) · [LMX adapter: image.lm2:6417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-6417) · [gl.xml:20513](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20513)
@@ -2335,12 +2335,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glPolygonStipple`](../../docs/core_catalog/bindings/image.lm2#L48025)
+- [`image.gpu\glPolygonStipple`](../../docs/core_catalog/bindings/image.lm2#L48025)
 
   **Форма вызова [`glPolygonStipple`](../../docs/core_catalog/bindings/image.lm2#L48025):**
 
   ```lm2
-  image\gpu\sdl\glPolygonStipple(input_mask)
+  image.gpu\sdl\glPolygonStipple(input_mask)
   ```
 
   Источник: [SDL_opengl.h:817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-817) · [LMX adapter: image.lm2:48019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-48019) · [glPolygonStipple.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glPolygonStipple.xml)
@@ -2351,12 +2351,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glSampleCoverage`](../../docs/core_catalog/bindings/image.lm2#L12160)
+- [`image.gpu\glSampleCoverage`](../../docs/core_catalog/bindings/image.lm2#L12160)
 
   **Форма вызова [`glSampleCoverage`](../../docs/core_catalog/bindings/image.lm2#L12160):**
 
   ```lm2
-  image\gpu\sdl\glSampleCoverage(input_value input_invert)
+  image.gpu\sdl\glSampleCoverage(input_value input_invert)
   ```
 
   Источник: [SDL_opengl.h:2800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-2800) · [LMX adapter: image.lm2:12151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-12151) · [glSampleCoverage.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glSampleCoverage.xml)
@@ -2367,12 +2367,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glSampleCoverageARB`](../../docs/core_catalog/bindings/image.lm2#L26074)
+- [`image.gpu\glSampleCoverageARB`](../../docs/core_catalog/bindings/image.lm2#L26074)
 
   **Форма вызова [`glSampleCoverageARB`](../../docs/core_catalog/bindings/image.lm2#L26074):**
 
   ```lm2
-  image\gpu\sdl\glSampleCoverageARB(input_value input_invert)
+  image.gpu\sdl\glSampleCoverageARB(input_value input_invert)
   ```
 
   Источник: [SDL_opengl_glext.h:4009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4009) · [LMX adapter: image.lm2:26065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-26065) · [glSampleCoverage.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glSampleCoverage.xml)
@@ -2383,12 +2383,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glSampleMapATI`](../../docs/core_catalog/bindings/image.lm2#L40400)
+- [`image.gpu\glSampleMapATI`](../../docs/core_catalog/bindings/image.lm2#L40400)
 
   **Форма вызова [`glSampleMapATI`](../../docs/core_catalog/bindings/image.lm2#L40400):**
 
   ```lm2
-  image\gpu\sdl\glSampleMapATI(input_dst input_interp input_swizzle)
+  image.gpu\sdl\glSampleMapATI(input_dst input_interp input_swizzle)
   ```
 
   Источник: [SDL_opengl_glext.h:6510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-6510) · [LMX adapter: image.lm2:40392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-40392) · [gl.xml:22879](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L22879)
@@ -2399,12 +2399,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glSampleMaskEXT`](../../docs/core_catalog/bindings/image.lm2#L12141)
+- [`image.gpu\glSampleMaskEXT`](../../docs/core_catalog/bindings/image.lm2#L12141)
 
   **Форма вызова [`glSampleMaskEXT`](../../docs/core_catalog/bindings/image.lm2#L12141):**
 
   ```lm2
-  image\gpu\sdl\glSampleMaskEXT(input_value input_invert)
+  image.gpu\sdl\glSampleMaskEXT(input_value input_invert)
   ```
 
   Источник: [SDL_opengl_glext.h:8160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-8160) · [LMX adapter: image.lm2:12134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-12134) · [gl.xml:22885](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L22885)
@@ -2415,12 +2415,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glSampleMaskIndexedNV`](../../docs/core_catalog/bindings/image.lm2#L29944)
+- [`image.gpu\glSampleMaskIndexedNV`](../../docs/core_catalog/bindings/image.lm2#L29944)
 
   **Форма вызова [`glSampleMaskIndexedNV`](../../docs/core_catalog/bindings/image.lm2#L29944):**
 
   ```lm2
-  image\gpu\sdl\glSampleMaskIndexedNV(input_index input_mask)
+  image.gpu\sdl\glSampleMaskIndexedNV(input_index input_mask)
   ```
 
   Источник: [SDL_opengl_glext.h:10254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10254) · [LMX adapter: image.lm2:29937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-29937) · [gl.xml:22890](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L22890)
@@ -2431,12 +2431,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glSampleMaskSGIS`](../../docs/core_catalog/bindings/image.lm2#L12147)
+- [`image.gpu\glSampleMaskSGIS`](../../docs/core_catalog/bindings/image.lm2#L12147)
 
   **Форма вызова [`glSampleMaskSGIS`](../../docs/core_catalog/bindings/image.lm2#L12147):**
 
   ```lm2
-  image\gpu\sdl\glSampleMaskSGIS(input_value input_invert)
+  image.gpu\sdl\glSampleMaskSGIS(input_value input_invert)
   ```
 
   Источник: [SDL_opengl_glext.h:12419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12419) · [LMX adapter: image.lm2:12134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-12134) · [gl.xml:22895](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L22895)
@@ -2447,12 +2447,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glSampleMaski`](../../docs/core_catalog/bindings/image.lm2#L29955)
+- [`image.gpu\glSampleMaski`](../../docs/core_catalog/bindings/image.lm2#L29955)
 
   **Форма вызова [`glSampleMaski`](../../docs/core_catalog/bindings/image.lm2#L29955):**
 
   ```lm2
-  image\gpu\sdl\glSampleMaski(input_maskNumber input_mask)
+  image.gpu\sdl\glSampleMaski(input_maskNumber input_mask)
   ```
 
   Источник: [SDL_opengl_glext.h:1787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1787) · [LMX adapter: image.lm2:29948](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-29948) · [glSampleMaski.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glSampleMaski.xml)
@@ -2463,12 +2463,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glSamplePatternEXT`](../../docs/core_catalog/bindings/image.lm2#L5924)
+- [`image.gpu\glSamplePatternEXT`](../../docs/core_catalog/bindings/image.lm2#L5924)
 
   **Форма вызова [`glSamplePatternEXT`](../../docs/core_catalog/bindings/image.lm2#L5924):**
 
   ```lm2
-  image\gpu\sdl\glSamplePatternEXT(input_pattern)
+  image.gpu\sdl\glSamplePatternEXT(input_pattern)
   ```
 
   Источник: [SDL_opengl_glext.h:8161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-8161) · [LMX adapter: image.lm2:5919](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-5919) · [gl.xml:22907](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L22907)
@@ -2479,12 +2479,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glSamplePatternSGIS`](../../docs/core_catalog/bindings/image.lm2#L5929)
+- [`image.gpu\glSamplePatternSGIS`](../../docs/core_catalog/bindings/image.lm2#L5929)
 
   **Форма вызова [`glSamplePatternSGIS`](../../docs/core_catalog/bindings/image.lm2#L5929):**
 
   ```lm2
-  image\gpu\sdl\glSamplePatternSGIS(input_pattern)
+  image.gpu\sdl\glSamplePatternSGIS(input_pattern)
   ```
 
   Источник: [SDL_opengl_glext.h:12420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12420) · [LMX adapter: image.lm2:5919](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-5919) · [gl.xml:22911](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L22911)
@@ -2495,12 +2495,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glConservativeRasterParameterfNV`](../../docs/core_catalog/bindings/image.lm2#L17722)
+- [`image.gpu\glConservativeRasterParameterfNV`](../../docs/core_catalog/bindings/image.lm2#L17722)
 
   **Форма вызова [`glConservativeRasterParameterfNV`](../../docs/core_catalog/bindings/image.lm2#L17722):**
 
   ```lm2
-  image\gpu\sdl\glConservativeRasterParameterfNV(input_pname input_value)
+  image.gpu\sdl\glConservativeRasterParameterfNV(input_pname input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:10099](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10099) · [LMX adapter: image.lm2:17715](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-17715) · [gl.xml:9780](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L9780)
@@ -2511,12 +2511,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glConservativeRasterParameteriNV`](../../docs/core_catalog/bindings/image.lm2#L18115)
+- [`image.gpu\glConservativeRasterParameteriNV`](../../docs/core_catalog/bindings/image.lm2#L18115)
 
   **Форма вызова [`glConservativeRasterParameteriNV`](../../docs/core_catalog/bindings/image.lm2#L18115):**
 
   ```lm2
-  image\gpu\sdl\glConservativeRasterParameteriNV(input_pname input_param)
+  image.gpu\sdl\glConservativeRasterParameteriNV(input_pname input_param)
   ```
 
   Источник: [SDL_opengl_glext.h:10115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10115) · [LMX adapter: image.lm2:18102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-18102)
@@ -2527,12 +2527,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glLineStipple`](../../docs/core_catalog/bindings/image.lm2#L28143)
+- [`image.gpu\glLineStipple`](../../docs/core_catalog/bindings/image.lm2#L28143)
 
   **Форма вызова [`glLineStipple`](../../docs/core_catalog/bindings/image.lm2#L28143):**
 
   ```lm2
-  image\gpu\sdl\glLineStipple(input_factor input_pattern)
+  image.gpu\sdl\glLineStipple(input_factor input_pattern)
   ```
 
   Источник: [SDL_opengl.h:811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-811) · [LMX adapter: image.lm2:28133](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-28133) · [glLineStipple.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glLineStipple.xml)
@@ -2543,12 +2543,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glLineWidth`](../../docs/core_catalog/bindings/image.lm2#L7315)
+- [`image.gpu\glLineWidth`](../../docs/core_catalog/bindings/image.lm2#L7315)
 
   **Форма вызова [`glLineWidth`](../../docs/core_catalog/bindings/image.lm2#L7315):**
 
   ```lm2
-  image\gpu\sdl\glLineWidth(input_width)
+  image.gpu\sdl\glLineWidth(input_width)
   ```
 
   <a id="worked-capi_d2ad1de2e9bf2907"></a>
@@ -2558,7 +2558,7 @@
 
   ```lm2
   if: hasItem
-      image\gpu\sdl\glLineWidth(width)
+      image.gpu\sdl\glLineWidth(width)
       calls += 1
   ```
 
@@ -2572,12 +2572,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glLineWidthxOES`](../../docs/core_catalog/bindings/image.lm2#L6615)
+- [`image.gpu\glLineWidthxOES`](../../docs/core_catalog/bindings/image.lm2#L6615)
 
   **Форма вызова [`glLineWidthxOES`](../../docs/core_catalog/bindings/image.lm2#L6615):**
 
   ```lm2
-  image\gpu\sdl\glLineWidthxOES(input_width)
+  image.gpu\sdl\glLineWidthxOES(input_width)
   ```
 
   Источник: [SDL_opengl_glext.h:5542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5542) · [LMX adapter: image.lm2:6610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-6610) · [gl.xml:17284](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L17284)
@@ -2588,12 +2588,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glPointParameterf`](../../docs/core_catalog/bindings/image.lm2#L17638)
+- [`image.gpu\glPointParameterf`](../../docs/core_catalog/bindings/image.lm2#L17638)
 
   **Форма вызова [`glPointParameterf`](../../docs/core_catalog/bindings/image.lm2#L17638):**
 
   ```lm2
-  image\gpu\sdl\glPointParameterf(input_pname input_param)
+  image.gpu\sdl\glPointParameterf(input_pname input_param)
   ```
 
   Источник: [SDL_opengl_glext.h:716](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-716) · [LMX adapter: image.lm2:17606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-17606) · [glPointParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glPointParameter.xml)
@@ -2604,12 +2604,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glPointParameterfARB`](../../docs/core_catalog/bindings/image.lm2#L17645)
+- [`image.gpu\glPointParameterfARB`](../../docs/core_catalog/bindings/image.lm2#L17645)
 
   **Форма вызова [`glPointParameterfARB`](../../docs/core_catalog/bindings/image.lm2#L17645):**
 
   ```lm2
-  image\gpu\sdl\glPointParameterfARB(input_pname input_param)
+  image.gpu\sdl\glPointParameterfARB(input_pname input_param)
   ```
 
   Источник: [SDL_opengl_glext.h:4194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4194) · [LMX adapter: image.lm2:17606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-17606) · [glPointParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glPointParameter.xml)
@@ -2620,12 +2620,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glPointParameterfEXT`](../../docs/core_catalog/bindings/image.lm2#L17652)
+- [`image.gpu\glPointParameterfEXT`](../../docs/core_catalog/bindings/image.lm2#L17652)
 
   **Форма вызова [`glPointParameterfEXT`](../../docs/core_catalog/bindings/image.lm2#L17652):**
 
   ```lm2
-  image\gpu\sdl\glPointParameterfEXT(input_pname input_param)
+  image.gpu\sdl\glPointParameterfEXT(input_pname input_param)
   ```
 
   Источник: [SDL_opengl_glext.h:8270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-8270) · [LMX adapter: image.lm2:17606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-17606) · [glPointParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glPointParameter.xml)
@@ -2636,12 +2636,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glPointParameterfSGIS`](../../docs/core_catalog/bindings/image.lm2#L17659)
+- [`image.gpu\glPointParameterfSGIS`](../../docs/core_catalog/bindings/image.lm2#L17659)
 
   **Форма вызова [`glPointParameterfSGIS`](../../docs/core_catalog/bindings/image.lm2#L17659):**
 
   ```lm2
-  image\gpu\sdl\glPointParameterfSGIS(input_pname input_param)
+  image.gpu\sdl\glPointParameterfSGIS(input_pname input_param)
   ```
 
   Источник: [SDL_opengl_glext.h:12467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12467) · [LMX adapter: image.lm2:17606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-17606) · [glPointParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glPointParameter.xml)
@@ -2652,12 +2652,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glPointParameterfv`](../../docs/core_catalog/bindings/image.lm2#L25272)
+- [`image.gpu\glPointParameterfv`](../../docs/core_catalog/bindings/image.lm2#L25272)
 
   **Форма вызова [`glPointParameterfv`](../../docs/core_catalog/bindings/image.lm2#L25272):**
 
   ```lm2
-  image\gpu\sdl\glPointParameterfv(input_pname input_params)
+  image.gpu\sdl\glPointParameterfv(input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-717) · [LMX adapter: image.lm2:25245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-25245) · [glPointParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glPointParameter.xml)
@@ -2668,12 +2668,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glPointParameterfvARB`](../../docs/core_catalog/bindings/image.lm2#L25280)
+- [`image.gpu\glPointParameterfvARB`](../../docs/core_catalog/bindings/image.lm2#L25280)
 
   **Форма вызова [`glPointParameterfvARB`](../../docs/core_catalog/bindings/image.lm2#L25280):**
 
   ```lm2
-  image\gpu\sdl\glPointParameterfvARB(input_pname input_params)
+  image.gpu\sdl\glPointParameterfvARB(input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:4195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4195) · [LMX adapter: image.lm2:25245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-25245) · [glPointParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glPointParameter.xml)
@@ -2684,12 +2684,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glPointParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L25288)
+- [`image.gpu\glPointParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L25288)
 
   **Форма вызова [`glPointParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L25288):**
 
   ```lm2
-  image\gpu\sdl\glPointParameterfvEXT(input_pname input_params)
+  image.gpu\sdl\glPointParameterfvEXT(input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:8271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-8271) · [LMX adapter: image.lm2:25245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-25245) · [glPointParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glPointParameter.xml)
@@ -2700,12 +2700,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glPointParameterfvSGIS`](../../docs/core_catalog/bindings/image.lm2#L25296)
+- [`image.gpu\glPointParameterfvSGIS`](../../docs/core_catalog/bindings/image.lm2#L25296)
 
   **Форма вызова [`glPointParameterfvSGIS`](../../docs/core_catalog/bindings/image.lm2#L25296):**
 
   ```lm2
-  image\gpu\sdl\glPointParameterfvSGIS(input_pname input_params)
+  image.gpu\sdl\glPointParameterfvSGIS(input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:12468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12468) · [LMX adapter: image.lm2:25245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-25245) · [glPointParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glPointParameter.xml)
@@ -2716,12 +2716,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glPointParameteri`](../../docs/core_catalog/bindings/image.lm2#L18146)
+- [`image.gpu\glPointParameteri`](../../docs/core_catalog/bindings/image.lm2#L18146)
 
   **Форма вызова [`glPointParameteri`](../../docs/core_catalog/bindings/image.lm2#L18146):**
 
   ```lm2
-  image\gpu\sdl\glPointParameteri(input_pname input_param)
+  image.gpu\sdl\glPointParameteri(input_pname input_param)
   ```
 
   Источник: [SDL_opengl_glext.h:718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-718) · [LMX adapter: image.lm2:18102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-18102) · [glPointParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glPointParameter.xml)
@@ -2732,12 +2732,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glPointParameteriNV`](../../docs/core_catalog/bindings/image.lm2#L18153)
+- [`image.gpu\glPointParameteriNV`](../../docs/core_catalog/bindings/image.lm2#L18153)
 
   **Форма вызова [`glPointParameteriNV`](../../docs/core_catalog/bindings/image.lm2#L18153):**
 
   ```lm2
-  image\gpu\sdl\glPointParameteriNV(input_pname input_param)
+  image.gpu\sdl\glPointParameteriNV(input_pname input_param)
   ```
 
   Источник: [SDL_opengl_glext.h:11142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-11142) · [LMX adapter: image.lm2:18102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-18102) · [glPointParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glPointParameter.xml)
@@ -2748,12 +2748,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glPointParameteriv`](../../docs/core_catalog/bindings/image.lm2#L25520)
+- [`image.gpu\glPointParameteriv`](../../docs/core_catalog/bindings/image.lm2#L25520)
 
   **Форма вызова [`glPointParameteriv`](../../docs/core_catalog/bindings/image.lm2#L25520):**
 
   ```lm2
-  image\gpu\sdl\glPointParameteriv(input_pname input_params)
+  image.gpu\sdl\glPointParameteriv(input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-719) · [LMX adapter: image.lm2:25493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-25493) · [glPointParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glPointParameter.xml)
@@ -2764,12 +2764,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glPointParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L25528)
+- [`image.gpu\glPointParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L25528)
 
   **Форма вызова [`glPointParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L25528):**
 
   ```lm2
-  image\gpu\sdl\glPointParameterivNV(input_pname input_params)
+  image.gpu\sdl\glPointParameterivNV(input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:11143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-11143) · [LMX adapter: image.lm2:25493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-25493) · [glPointParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glPointParameter.xml)
@@ -2780,12 +2780,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glPointParameterxvOES`](../../docs/core_catalog/bindings/image.lm2#L25119)
+- [`image.gpu\glPointParameterxvOES`](../../docs/core_catalog/bindings/image.lm2#L25119)
 
   **Форма вызова [`glPointParameterxvOES`](../../docs/core_catalog/bindings/image.lm2#L25119):**
 
   ```lm2
-  image\gpu\sdl\glPointParameterxvOES(input_pname input_params)
+  image.gpu\sdl\glPointParameterxvOES(input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:5550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5550) · [LMX adapter: image.lm2:25112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-25112)
@@ -2796,12 +2796,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glRasterSamplesEXT`](../../docs/core_catalog/bindings/image.lm2#L30092)
+- [`image.gpu\glRasterSamplesEXT`](../../docs/core_catalog/bindings/image.lm2#L30092)
 
   **Форма вызова [`glRasterSamplesEXT`](../../docs/core_catalog/bindings/image.lm2#L30092):**
 
   ```lm2
-  image\gpu\sdl\glRasterSamplesEXT(input_samples input_fixedsamplelocations)
+  image.gpu\sdl\glRasterSamplesEXT(input_samples input_fixedsamplelocations)
   ```
 
   Источник: [SDL_opengl_glext.h:8321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-8321) · [LMX adapter: image.lm2:30085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-30085) · [gl.xml:22336](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L22336)
@@ -2827,12 +2827,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 | `data`, `count`, `size`, `stride`, `bufSize`, `start`, `width`, `x`, `y` | Массив цветов, число/размер записей, шаг в байтах, ёмкость результата и область копирования. |
 | `components`, `op`, `value` | Набор компонентов и операция накопления цвета с коэффициентом value. |
 
-- [`image\gpu\glAccum`](../../docs/core_catalog/bindings/image.lm2#L17602)
+- [`image.gpu\glAccum`](../../docs/core_catalog/bindings/image.lm2#L17602)
 
   **Форма вызова [`glAccum`](../../docs/core_catalog/bindings/image.lm2#L17602):**
 
   ```lm2
-  image\gpu\sdl\glAccum(input_op input_value)
+  image.gpu\sdl\glAccum(input_op input_value)
   ```
 
   Источник: [SDL_opengl.h:898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-898) · [LMX adapter: image.lm2:17593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-17593) · [glAccum.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glAccum.xml)
@@ -2843,12 +2843,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glAccumxOES`](../../docs/core_catalog/bindings/image.lm2#L17464)
+- [`image.gpu\glAccumxOES`](../../docs/core_catalog/bindings/image.lm2#L17464)
 
   **Форма вызова [`glAccumxOES`](../../docs/core_catalog/bindings/image.lm2#L17464):**
 
   ```lm2
-  image\gpu\sdl\glAccumxOES(input_op input_value)
+  image.gpu\sdl\glAccumxOES(input_op input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:5560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5560) · [LMX adapter: image.lm2:17457](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-17457) · [gl.xml:7217](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L7217)
@@ -2859,12 +2859,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glClampColor`](../../docs/core_catalog/bindings/image.lm2#L6133)
+- [`image.gpu\glClampColor`](../../docs/core_catalog/bindings/image.lm2#L6133)
 
   **Форма вызова [`glClampColor`](../../docs/core_catalog/bindings/image.lm2#L6133):**
 
   ```lm2
-  image\gpu\sdl\glClampColor(input_target input_clamp)
+  image.gpu\sdl\glClampColor(input_target input_clamp)
   ```
 
   Источник: [SDL_opengl_glext.h:1514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1514) · [LMX adapter: image.lm2:6127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-6127) · [glClampColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glClampColor.xml)
@@ -2875,12 +2875,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glClampColorARB`](../../docs/core_catalog/bindings/image.lm2#L6139)
+- [`image.gpu\glClampColorARB`](../../docs/core_catalog/bindings/image.lm2#L6139)
 
   **Форма вызова [`glClampColorARB`](../../docs/core_catalog/bindings/image.lm2#L6139):**
 
   ```lm2
-  image\gpu\sdl\glClampColorARB(input_target input_clamp)
+  image.gpu\sdl\glClampColorARB(input_target input_clamp)
   ```
 
   Источник: [SDL_opengl_glext.h:3290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-3290) · [LMX adapter: image.lm2:6127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-6127) · [glClampColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glClampColor.xml)
@@ -2891,14 +2891,14 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glClearAccum`](../../docs/core_catalog/bindings/image.lm2#L7014)
+- [`image.gpu\glClearAccum`](../../docs/core_catalog/bindings/image.lm2#L7014)
 
   buffer накопления
 
   **Форма вызова [`glClearAccum`](../../docs/core_catalog/bindings/image.lm2#L7014):**
 
   ```lm2
-  image\gpu\sdl\glClearAccum(input_red input_green input_blue input_alpha)
+  image.gpu\sdl\glClearAccum(input_red input_green input_blue input_alpha)
   ```
 
   Источник: [SDL_opengl.h:892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-892) · [LMX adapter: image.lm2:7001](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-7001) · [SDL_opengl.h:896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-896) · [LMX adapter: image.lm2:7001](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-7001)
@@ -2909,12 +2909,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glClearAccumxOES`](../../docs/core_catalog/bindings/image.lm2#L6496)
+- [`image.gpu\glClearAccumxOES`](../../docs/core_catalog/bindings/image.lm2#L6496)
 
   **Форма вызова [`glClearAccumxOES`](../../docs/core_catalog/bindings/image.lm2#L6496):**
 
   ```lm2
-  image\gpu\sdl\glClearAccumxOES(input_red input_green input_blue input_alpha)
+  image.gpu\sdl\glClearAccumxOES(input_red input_green input_blue input_alpha)
   ```
 
   Источник: [SDL_opengl_glext.h:5563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5563) · [LMX adapter: image.lm2:6472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-6472) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2925,12 +2925,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glClearColor`](../../docs/core_catalog/bindings/image.lm2#L5073)
+- [`image.gpu\glClearColor`](../../docs/core_catalog/bindings/image.lm2#L5073)
 
   **Форма вызова [`glClearColor`](../../docs/core_catalog/bindings/image.lm2#L5073):**
 
   ```lm2
-  image\gpu\sdl\glClearColor(input_red input_green input_blue input_alpha)
+  image.gpu\sdl\glClearColor(input_red input_green input_blue input_alpha)
   ```
 
   Источник: [SDL_opengl.h:789](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-789) · [LMX adapter: image.lm2:5053](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-5053) · [glClearColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glClearColor.xml)
@@ -2941,12 +2941,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glClearColorIiEXT`](../../docs/core_catalog/bindings/image.lm2#L7869)
+- [`image.gpu\glClearColorIiEXT`](../../docs/core_catalog/bindings/image.lm2#L7869)
 
   **Форма вызова [`glClearColorIiEXT`](../../docs/core_catalog/bindings/image.lm2#L7869):**
 
   ```lm2
-  image\gpu\sdl\glClearColorIiEXT(input_red input_green input_blue input_alpha)
+  image.gpu\sdl\glClearColorIiEXT(input_red input_green input_blue input_alpha)
   ```
 
   Источник: [SDL_opengl_glext.h:8827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-8827) · [LMX adapter: image.lm2:7861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-7861) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2957,12 +2957,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glClearColorIuiEXT`](../../docs/core_catalog/bindings/image.lm2#L9513)
+- [`image.gpu\glClearColorIuiEXT`](../../docs/core_catalog/bindings/image.lm2#L9513)
 
   **Форма вызова [`glClearColorIuiEXT`](../../docs/core_catalog/bindings/image.lm2#L9513):**
 
   ```lm2
-  image\gpu\sdl\glClearColorIuiEXT(input_red input_green input_blue input_alpha)
+  image.gpu\sdl\glClearColorIuiEXT(input_red input_green input_blue input_alpha)
   ```
 
   Источник: [SDL_opengl_glext.h:8828](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-8828) · [LMX adapter: image.lm2:9505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-9505) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2973,12 +2973,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glClearColorxOES`](../../docs/core_catalog/bindings/image.lm2#L6508)
+- [`image.gpu\glClearColorxOES`](../../docs/core_catalog/bindings/image.lm2#L6508)
 
   **Форма вызова [`glClearColorxOES`](../../docs/core_catalog/bindings/image.lm2#L6508):**
 
   ```lm2
-  image\gpu\sdl\glClearColorxOES(input_red input_green input_blue input_alpha)
+  image.gpu\sdl\glClearColorxOES(input_red input_green input_blue input_alpha)
   ```
 
   Источник: [SDL_opengl_glext.h:5526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5526) · [LMX adapter: image.lm2:6472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-6472) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2989,12 +2989,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColor3b`](../../docs/core_catalog/bindings/image.lm2#L4910)
+- [`image.gpu\glColor3b`](../../docs/core_catalog/bindings/image.lm2#L4910)
 
   **Форма вызова [`glColor3b`](../../docs/core_catalog/bindings/image.lm2#L4910):**
 
   ```lm2
-  image\gpu\sdl\glColor3b(input_red input_green input_blue)
+  image.gpu\sdl\glColor3b(input_red input_green input_blue)
   ```
 
   Источник: [SDL_opengl.h:1029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1029) · [LMX adapter: image.lm2:4903](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-4903) · [glColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glColor.xml)
@@ -3005,12 +3005,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColor3bv`](../../docs/core_catalog/bindings/image.lm2#L46857)
+- [`image.gpu\glColor3bv`](../../docs/core_catalog/bindings/image.lm2#L46857)
 
   **Форма вызова [`glColor3bv`](../../docs/core_catalog/bindings/image.lm2#L46857):**
 
   ```lm2
-  image\gpu\sdl\glColor3bv(input_v)
+  image.gpu\sdl\glColor3bv(input_v)
   ```
 
   <a id="worked-capi_92ed648f877a3f9b"></a>
@@ -3020,7 +3020,7 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   ```lm2
   if: hasItem
-      image\gpu\sdl\glColor3bv(v)
+      image.gpu\sdl\glColor3bv(v)
       calls += 1
   ```
 
@@ -3034,12 +3034,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColor3d`](../../docs/core_catalog/bindings/image.lm2#L5223)
+- [`image.gpu\glColor3d`](../../docs/core_catalog/bindings/image.lm2#L5223)
 
   **Форма вызова [`glColor3d`](../../docs/core_catalog/bindings/image.lm2#L5223):**
 
   ```lm2
-  image\gpu\sdl\glColor3d(input_red input_green input_blue)
+  image.gpu\sdl\glColor3d(input_red input_green input_blue)
   ```
 
   Источник: [SDL_opengl.h:1030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1030) · [LMX adapter: image.lm2:5216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-5216) · [glColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glColor.xml)
@@ -3050,12 +3050,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColor3dv`](../../docs/core_catalog/bindings/image.lm2#L47046)
+- [`image.gpu\glColor3dv`](../../docs/core_catalog/bindings/image.lm2#L47046)
 
   **Форма вызова [`glColor3dv`](../../docs/core_catalog/bindings/image.lm2#L47046):**
 
   ```lm2
-  image\gpu\sdl\glColor3dv(input_v)
+  image.gpu\sdl\glColor3dv(input_v)
   ```
 
   Источник: [SDL_opengl.h:1057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1057) · [LMX adapter: image.lm2:47040](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-47040) · [glColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glColor.xml)
@@ -3066,12 +3066,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColor3f`](../../docs/core_catalog/bindings/image.lm2#L7052)
+- [`image.gpu\glColor3f`](../../docs/core_catalog/bindings/image.lm2#L7052)
 
   **Форма вызова [`glColor3f`](../../docs/core_catalog/bindings/image.lm2#L7052):**
 
   ```lm2
-  image\gpu\sdl\glColor3f(input_red input_green input_blue)
+  image.gpu\sdl\glColor3f(input_red input_green input_blue)
   ```
 
   Источник: [SDL_opengl.h:1031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1031) · [LMX adapter: image.lm2:7045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-7045) · [glColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glColor.xml)
@@ -3082,12 +3082,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColor3fv`](../../docs/core_catalog/bindings/image.lm2#L47499)
+- [`image.gpu\glColor3fv`](../../docs/core_catalog/bindings/image.lm2#L47499)
 
   **Форма вызова [`glColor3fv`](../../docs/core_catalog/bindings/image.lm2#L47499):**
 
   ```lm2
-  image\gpu\sdl\glColor3fv(input_v)
+  image.gpu\sdl\glColor3fv(input_v)
   ```
 
   Источник: [SDL_opengl.h:1058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1058) · [LMX adapter: image.lm2:47493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-47493) · [glColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glColor.xml)
@@ -3098,12 +3098,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColor3hNV`](../../docs/core_catalog/bindings/image.lm2#L7518)
+- [`image.gpu\glColor3hNV`](../../docs/core_catalog/bindings/image.lm2#L7518)
 
   **Форма вызова [`glColor3hNV`](../../docs/core_catalog/bindings/image.lm2#L7518):**
 
   ```lm2
-  image\gpu\sdl\glColor3hNV(input_red input_green input_blue)
+  image.gpu\sdl\glColor3hNV(input_red input_green input_blue)
   ```
 
   Источник: [SDL_opengl_glext.h:10593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10593) · [LMX adapter: image.lm2:7511](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-7511) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3114,12 +3114,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColor3hvNV`](../../docs/core_catalog/bindings/image.lm2#L47599)
+- [`image.gpu\glColor3hvNV`](../../docs/core_catalog/bindings/image.lm2#L47599)
 
   **Форма вызова [`glColor3hvNV`](../../docs/core_catalog/bindings/image.lm2#L47599):**
 
   ```lm2
-  image\gpu\sdl\glColor3hvNV(input_v)
+  image.gpu\sdl\glColor3hvNV(input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:10594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10594) · [LMX adapter: image.lm2:47594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-47594) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3130,12 +3130,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColor3i`](../../docs/core_catalog/bindings/image.lm2#L7911)
+- [`image.gpu\glColor3i`](../../docs/core_catalog/bindings/image.lm2#L7911)
 
   **Форма вызова [`glColor3i`](../../docs/core_catalog/bindings/image.lm2#L7911):**
 
   ```lm2
-  image\gpu\sdl\glColor3i(input_red input_green input_blue)
+  image.gpu\sdl\glColor3i(input_red input_green input_blue)
   ```
 
   Источник: [SDL_opengl.h:1032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1032) · [LMX adapter: image.lm2:7904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-7904) · [glColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glColor.xml)
@@ -3146,12 +3146,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColor3iv`](../../docs/core_catalog/bindings/image.lm2#L47754)
+- [`image.gpu\glColor3iv`](../../docs/core_catalog/bindings/image.lm2#L47754)
 
   **Форма вызова [`glColor3iv`](../../docs/core_catalog/bindings/image.lm2#L47754):**
 
   ```lm2
-  image\gpu\sdl\glColor3iv(input_v)
+  image.gpu\sdl\glColor3iv(input_v)
   ```
 
   Источник: [SDL_opengl.h:1059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1059) · [LMX adapter: image.lm2:47748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-47748) · [glColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glColor.xml)
@@ -3162,12 +3162,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColor3s`](../../docs/core_catalog/bindings/image.lm2#L8216)
+- [`image.gpu\glColor3s`](../../docs/core_catalog/bindings/image.lm2#L8216)
 
   **Форма вызова [`glColor3s`](../../docs/core_catalog/bindings/image.lm2#L8216):**
 
   ```lm2
-  image\gpu\sdl\glColor3s(input_red input_green input_blue)
+  image.gpu\sdl\glColor3s(input_red input_green input_blue)
   ```
 
   Источник: [SDL_opengl.h:1033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1033) · [LMX adapter: image.lm2:8209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-8209) · [glColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glColor.xml)
@@ -3178,12 +3178,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColor3sv`](../../docs/core_catalog/bindings/image.lm2#L47922)
+- [`image.gpu\glColor3sv`](../../docs/core_catalog/bindings/image.lm2#L47922)
 
   **Форма вызова [`glColor3sv`](../../docs/core_catalog/bindings/image.lm2#L47922):**
 
   ```lm2
-  image\gpu\sdl\glColor3sv(input_v)
+  image.gpu\sdl\glColor3sv(input_v)
   ```
 
   Источник: [SDL_opengl.h:1060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1060) · [LMX adapter: image.lm2:47916](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-47916) · [glColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glColor.xml)
@@ -3194,12 +3194,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColor3ub`](../../docs/core_catalog/bindings/image.lm2#L8555)
+- [`image.gpu\glColor3ub`](../../docs/core_catalog/bindings/image.lm2#L8555)
 
   **Форма вызова [`glColor3ub`](../../docs/core_catalog/bindings/image.lm2#L8555):**
 
   ```lm2
-  image\gpu\sdl\glColor3ub(input_red input_green input_blue)
+  image.gpu\sdl\glColor3ub(input_red input_green input_blue)
   ```
 
   Источник: [SDL_opengl.h:1034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1034) · [LMX adapter: image.lm2:8548](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-8548) · [glColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glColor.xml)
@@ -3210,12 +3210,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColor3ubv`](../../docs/core_catalog/bindings/image.lm2#L48049)
+- [`image.gpu\glColor3ubv`](../../docs/core_catalog/bindings/image.lm2#L48049)
 
   **Форма вызова [`glColor3ubv`](../../docs/core_catalog/bindings/image.lm2#L48049):**
 
   ```lm2
-  image\gpu\sdl\glColor3ubv(input_v)
+  image.gpu\sdl\glColor3ubv(input_v)
   ```
 
   Источник: [SDL_opengl.h:1061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1061) · [LMX adapter: image.lm2:48043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-48043) · [glColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glColor.xml)
@@ -3226,12 +3226,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColor3ui`](../../docs/core_catalog/bindings/image.lm2#L9555)
+- [`image.gpu\glColor3ui`](../../docs/core_catalog/bindings/image.lm2#L9555)
 
   **Форма вызова [`glColor3ui`](../../docs/core_catalog/bindings/image.lm2#L9555):**
 
   ```lm2
-  image\gpu\sdl\glColor3ui(input_red input_green input_blue)
+  image.gpu\sdl\glColor3ui(input_red input_green input_blue)
   ```
 
   Источник: [SDL_opengl.h:1035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1035) · [LMX adapter: image.lm2:9548](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-9548) · [glColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glColor.xml)
@@ -3242,12 +3242,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColor3uiv`](../../docs/core_catalog/bindings/image.lm2#L48089)
+- [`image.gpu\glColor3uiv`](../../docs/core_catalog/bindings/image.lm2#L48089)
 
   **Форма вызова [`glColor3uiv`](../../docs/core_catalog/bindings/image.lm2#L48089):**
 
   ```lm2
-  image\gpu\sdl\glColor3uiv(input_v)
+  image.gpu\sdl\glColor3uiv(input_v)
   ```
 
   Источник: [SDL_opengl.h:1062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1062) · [LMX adapter: image.lm2:48083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-48083) · [glColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glColor.xml)
@@ -3258,12 +3258,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColor3us`](../../docs/core_catalog/bindings/image.lm2#L9969)
+- [`image.gpu\glColor3us`](../../docs/core_catalog/bindings/image.lm2#L9969)
 
   **Форма вызова [`glColor3us`](../../docs/core_catalog/bindings/image.lm2#L9969):**
 
   ```lm2
-  image\gpu\sdl\glColor3us(input_red input_green input_blue)
+  image.gpu\sdl\glColor3us(input_red input_green input_blue)
   ```
 
   Источник: [SDL_opengl.h:1036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1036) · [LMX adapter: image.lm2:9962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-9962) · [glColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glColor.xml)
@@ -3274,12 +3274,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColor3usv`](../../docs/core_catalog/bindings/image.lm2#L48129)
+- [`image.gpu\glColor3usv`](../../docs/core_catalog/bindings/image.lm2#L48129)
 
   **Форма вызова [`glColor3usv`](../../docs/core_catalog/bindings/image.lm2#L48129):**
 
   ```lm2
-  image\gpu\sdl\glColor3usv(input_v)
+  image.gpu\sdl\glColor3usv(input_v)
   ```
 
   Источник: [SDL_opengl.h:1063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1063) · [LMX adapter: image.lm2:48123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-48123) · [glColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glColor.xml)
@@ -3290,12 +3290,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColor3xOES`](../../docs/core_catalog/bindings/image.lm2#L6527)
+- [`image.gpu\glColor3xOES`](../../docs/core_catalog/bindings/image.lm2#L6527)
 
   **Форма вызова [`glColor3xOES`](../../docs/core_catalog/bindings/image.lm2#L6527):**
 
   ```lm2
-  image\gpu\sdl\glColor3xOES(input_red input_green input_blue)
+  image.gpu\sdl\glColor3xOES(input_red input_green input_blue)
   ```
 
   Источник: [SDL_opengl_glext.h:5564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5564) · [LMX adapter: image.lm2:6520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-6520) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3306,12 +3306,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColor3xvOES`](../../docs/core_catalog/bindings/image.lm2#L47137)
+- [`image.gpu\glColor3xvOES`](../../docs/core_catalog/bindings/image.lm2#L47137)
 
   **Форма вызова [`glColor3xvOES`](../../docs/core_catalog/bindings/image.lm2#L47137):**
 
   ```lm2
-  image\gpu\sdl\glColor3xvOES(input_components)
+  image.gpu\sdl\glColor3xvOES(input_components)
   ```
 
   Источник: [SDL_opengl_glext.h:5565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5565) · [LMX adapter: image.lm2:47132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-47132) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3322,12 +3322,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColor4b`](../../docs/core_catalog/bindings/image.lm2#L4881)
+- [`image.gpu\glColor4b`](../../docs/core_catalog/bindings/image.lm2#L4881)
 
   **Форма вызова [`glColor4b`](../../docs/core_catalog/bindings/image.lm2#L4881):**
 
   ```lm2
-  image\gpu\sdl\glColor4b(input_red input_green input_blue input_alpha)
+  image.gpu\sdl\glColor4b(input_red input_green input_blue input_alpha)
   ```
 
   Источник: [SDL_opengl.h:1038](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1038) · [LMX adapter: image.lm2:4872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-4872) · [glColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glColor.xml)
@@ -3338,12 +3338,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColor4bv`](../../docs/core_catalog/bindings/image.lm2#L46863)
+- [`image.gpu\glColor4bv`](../../docs/core_catalog/bindings/image.lm2#L46863)
 
   **Форма вызова [`glColor4bv`](../../docs/core_catalog/bindings/image.lm2#L46863):**
 
   ```lm2
-  image\gpu\sdl\glColor4bv(input_v)
+  image.gpu\sdl\glColor4bv(input_v)
   ```
 
   Источник: [SDL_opengl.h:1065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1065) · [LMX adapter: image.lm2:46851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-46851) · [glColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glColor.xml)
@@ -3354,12 +3354,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColor4d`](../../docs/core_catalog/bindings/image.lm2#L5194)
+- [`image.gpu\glColor4d`](../../docs/core_catalog/bindings/image.lm2#L5194)
 
   **Форма вызова [`glColor4d`](../../docs/core_catalog/bindings/image.lm2#L5194):**
 
   ```lm2
-  image\gpu\sdl\glColor4d(input_red input_green input_blue input_alpha)
+  image.gpu\sdl\glColor4d(input_red input_green input_blue input_alpha)
   ```
 
   Источник: [SDL_opengl.h:1040](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1040) · [LMX adapter: image.lm2:5185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-5185) · [glColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glColor.xml)
@@ -3370,12 +3370,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColor4dv`](../../docs/core_catalog/bindings/image.lm2#L47052)
+- [`image.gpu\glColor4dv`](../../docs/core_catalog/bindings/image.lm2#L47052)
 
   **Форма вызова [`glColor4dv`](../../docs/core_catalog/bindings/image.lm2#L47052):**
 
   ```lm2
-  image\gpu\sdl\glColor4dv(input_v)
+  image.gpu\sdl\glColor4dv(input_v)
   ```
 
   Источник: [SDL_opengl.h:1066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1066) · [LMX adapter: image.lm2:47040](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-47040) · [glColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glColor.xml)
@@ -3386,12 +3386,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColor4f`](../../docs/core_catalog/bindings/image.lm2#L7023)
+- [`image.gpu\glColor4f`](../../docs/core_catalog/bindings/image.lm2#L7023)
 
   **Форма вызова [`glColor4f`](../../docs/core_catalog/bindings/image.lm2#L7023):**
 
   ```lm2
-  image\gpu\sdl\glColor4f(input_red input_green input_blue input_alpha)
+  image.gpu\sdl\glColor4f(input_red input_green input_blue input_alpha)
   ```
 
   Источник: [SDL_opengl.h:1042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1042) · [LMX adapter: image.lm2:7001](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-7001) · [glColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glColor.xml)
@@ -3402,12 +3402,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColor4fv`](../../docs/core_catalog/bindings/image.lm2#L47505)
+- [`image.gpu\glColor4fv`](../../docs/core_catalog/bindings/image.lm2#L47505)
 
   **Форма вызова [`glColor4fv`](../../docs/core_catalog/bindings/image.lm2#L47505):**
 
   ```lm2
-  image\gpu\sdl\glColor4fv(input_v)
+  image.gpu\sdl\glColor4fv(input_v)
   ```
 
   Источник: [SDL_opengl.h:1067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1067) · [LMX adapter: image.lm2:47493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-47493) · [glColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glColor.xml)
@@ -3418,12 +3418,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColor4hNV`](../../docs/core_catalog/bindings/image.lm2#L7507)
+- [`image.gpu\glColor4hNV`](../../docs/core_catalog/bindings/image.lm2#L7507)
 
   **Форма вызова [`glColor4hNV`](../../docs/core_catalog/bindings/image.lm2#L7507):**
 
   ```lm2
-  image\gpu\sdl\glColor4hNV(input_red input_green input_blue input_alpha)
+  image.gpu\sdl\glColor4hNV(input_red input_green input_blue input_alpha)
   ```
 
   Источник: [SDL_opengl_glext.h:10595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10595) · [LMX adapter: image.lm2:7499](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-7499) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3434,12 +3434,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColor4hvNV`](../../docs/core_catalog/bindings/image.lm2#L47604)
+- [`image.gpu\glColor4hvNV`](../../docs/core_catalog/bindings/image.lm2#L47604)
 
   **Форма вызова [`glColor4hvNV`](../../docs/core_catalog/bindings/image.lm2#L47604):**
 
   ```lm2
-  image\gpu\sdl\glColor4hvNV(input_v)
+  image.gpu\sdl\glColor4hvNV(input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:10596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10596) · [LMX adapter: image.lm2:47594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-47594) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3450,12 +3450,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColor4i`](../../docs/core_catalog/bindings/image.lm2#L7882)
+- [`image.gpu\glColor4i`](../../docs/core_catalog/bindings/image.lm2#L7882)
 
   **Форма вызова [`glColor4i`](../../docs/core_catalog/bindings/image.lm2#L7882):**
 
   ```lm2
-  image\gpu\sdl\glColor4i(input_red input_green input_blue input_alpha)
+  image.gpu\sdl\glColor4i(input_red input_green input_blue input_alpha)
   ```
 
   Источник: [SDL_opengl.h:1044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1044) · [LMX adapter: image.lm2:7873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-7873) · [glColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glColor.xml)
@@ -3466,12 +3466,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColor4iv`](../../docs/core_catalog/bindings/image.lm2#L47760)
+- [`image.gpu\glColor4iv`](../../docs/core_catalog/bindings/image.lm2#L47760)
 
   **Форма вызова [`glColor4iv`](../../docs/core_catalog/bindings/image.lm2#L47760):**
 
   ```lm2
-  image\gpu\sdl\glColor4iv(input_v)
+  image.gpu\sdl\glColor4iv(input_v)
   ```
 
   Источник: [SDL_opengl.h:1068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1068) · [LMX adapter: image.lm2:47748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-47748) · [glColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glColor.xml)
@@ -3482,12 +3482,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColor4s`](../../docs/core_catalog/bindings/image.lm2#L8187)
+- [`image.gpu\glColor4s`](../../docs/core_catalog/bindings/image.lm2#L8187)
 
   **Форма вызова [`glColor4s`](../../docs/core_catalog/bindings/image.lm2#L8187):**
 
   ```lm2
-  image\gpu\sdl\glColor4s(input_red input_green input_blue input_alpha)
+  image.gpu\sdl\glColor4s(input_red input_green input_blue input_alpha)
   ```
 
   Источник: [SDL_opengl.h:1046](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1046) · [LMX adapter: image.lm2:8178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-8178) · [glColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glColor.xml)
@@ -3498,12 +3498,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColor4sv`](../../docs/core_catalog/bindings/image.lm2#L47928)
+- [`image.gpu\glColor4sv`](../../docs/core_catalog/bindings/image.lm2#L47928)
 
   **Форма вызова [`glColor4sv`](../../docs/core_catalog/bindings/image.lm2#L47928):**
 
   ```lm2
-  image\gpu\sdl\glColor4sv(input_v)
+  image.gpu\sdl\glColor4sv(input_v)
   ```
 
   Источник: [SDL_opengl.h:1069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1069) · [LMX adapter: image.lm2:47916](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-47916) · [glColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glColor.xml)
@@ -3514,12 +3514,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColor4ub`](../../docs/core_catalog/bindings/image.lm2#L8526)
+- [`image.gpu\glColor4ub`](../../docs/core_catalog/bindings/image.lm2#L8526)
 
   **Форма вызова [`glColor4ub`](../../docs/core_catalog/bindings/image.lm2#L8526):**
 
   ```lm2
-  image\gpu\sdl\glColor4ub(input_red input_green input_blue input_alpha)
+  image.gpu\sdl\glColor4ub(input_red input_green input_blue input_alpha)
   ```
 
   Источник: [SDL_opengl.h:1048](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1048) · [LMX adapter: image.lm2:8517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-8517) · [glColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glColor.xml)
@@ -3530,12 +3530,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColor4ubv`](../../docs/core_catalog/bindings/image.lm2#L48055)
+- [`image.gpu\glColor4ubv`](../../docs/core_catalog/bindings/image.lm2#L48055)
 
   **Форма вызова [`glColor4ubv`](../../docs/core_catalog/bindings/image.lm2#L48055):**
 
   ```lm2
-  image\gpu\sdl\glColor4ubv(input_v)
+  image.gpu\sdl\glColor4ubv(input_v)
   ```
 
   Источник: [SDL_opengl.h:1070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1070) · [LMX adapter: image.lm2:48043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-48043) · [glColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glColor.xml)
@@ -3546,12 +3546,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColor4ui`](../../docs/core_catalog/bindings/image.lm2#L9526)
+- [`image.gpu\glColor4ui`](../../docs/core_catalog/bindings/image.lm2#L9526)
 
   **Форма вызова [`glColor4ui`](../../docs/core_catalog/bindings/image.lm2#L9526):**
 
   ```lm2
-  image\gpu\sdl\glColor4ui(input_red input_green input_blue input_alpha)
+  image.gpu\sdl\glColor4ui(input_red input_green input_blue input_alpha)
   ```
 
   Источник: [SDL_opengl.h:1050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1050) · [LMX adapter: image.lm2:9517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-9517) · [glColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glColor.xml)
@@ -3562,12 +3562,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColor4uiv`](../../docs/core_catalog/bindings/image.lm2#L48095)
+- [`image.gpu\glColor4uiv`](../../docs/core_catalog/bindings/image.lm2#L48095)
 
   **Форма вызова [`glColor4uiv`](../../docs/core_catalog/bindings/image.lm2#L48095):**
 
   ```lm2
-  image\gpu\sdl\glColor4uiv(input_v)
+  image.gpu\sdl\glColor4uiv(input_v)
   ```
 
   Источник: [SDL_opengl.h:1071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1071) · [LMX adapter: image.lm2:48083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-48083) · [glColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glColor.xml)
@@ -3578,12 +3578,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColor4us`](../../docs/core_catalog/bindings/image.lm2#L9940)
+- [`image.gpu\glColor4us`](../../docs/core_catalog/bindings/image.lm2#L9940)
 
   **Форма вызова [`glColor4us`](../../docs/core_catalog/bindings/image.lm2#L9940):**
 
   ```lm2
-  image\gpu\sdl\glColor4us(input_red input_green input_blue input_alpha)
+  image.gpu\sdl\glColor4us(input_red input_green input_blue input_alpha)
   ```
 
   Источник: [SDL_opengl.h:1052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1052) · [LMX adapter: image.lm2:9931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-9931) · [glColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glColor.xml)
@@ -3594,12 +3594,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColor4usv`](../../docs/core_catalog/bindings/image.lm2#L48135)
+- [`image.gpu\glColor4usv`](../../docs/core_catalog/bindings/image.lm2#L48135)
 
   **Форма вызова [`glColor4usv`](../../docs/core_catalog/bindings/image.lm2#L48135):**
 
   ```lm2
-  image\gpu\sdl\glColor4usv(input_v)
+  image.gpu\sdl\glColor4usv(input_v)
   ```
 
   Источник: [SDL_opengl.h:1072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1072) · [LMX adapter: image.lm2:48123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-48123) · [glColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glColor.xml)
@@ -3610,12 +3610,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColor4xOES`](../../docs/core_catalog/bindings/image.lm2#L6516)
+- [`image.gpu\glColor4xOES`](../../docs/core_catalog/bindings/image.lm2#L6516)
 
   **Форма вызова [`glColor4xOES`](../../docs/core_catalog/bindings/image.lm2#L6516):**
 
   ```lm2
-  image\gpu\sdl\glColor4xOES(input_red input_green input_blue input_alpha)
+  image.gpu\sdl\glColor4xOES(input_red input_green input_blue input_alpha)
   ```
 
   Источник: [SDL_opengl_glext.h:5529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5529) · [LMX adapter: image.lm2:6472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-6472) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3626,12 +3626,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColor4xvOES`](../../docs/core_catalog/bindings/image.lm2#L47142)
+- [`image.gpu\glColor4xvOES`](../../docs/core_catalog/bindings/image.lm2#L47142)
 
   **Форма вызова [`glColor4xvOES`](../../docs/core_catalog/bindings/image.lm2#L47142):**
 
   ```lm2
-  image\gpu\sdl\glColor4xvOES(input_components)
+  image.gpu\sdl\glColor4xvOES(input_components)
   ```
 
   Источник: [SDL_opengl_glext.h:5566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5566) · [LMX adapter: image.lm2:47132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-47132) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3642,12 +3642,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColorFormatNV`](../../docs/core_catalog/bindings/image.lm2#L26421)
+- [`image.gpu\glColorFormatNV`](../../docs/core_catalog/bindings/image.lm2#L26421)
 
   **Форма вызова [`glColorFormatNV`](../../docs/core_catalog/bindings/image.lm2#L26421):**
 
   ```lm2
-  image\gpu\sdl\glColorFormatNV(input_size input_type input_stride)
+  image.gpu\sdl\glColorFormatNV(input_size input_type input_stride)
   ```
 
   Источник: [SDL_opengl_glext.h:11920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-11920) · [LMX adapter: image.lm2:26412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-26412) · [gl.xml:9100](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L9100)
@@ -3658,12 +3658,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColorMask`](../../docs/core_catalog/bindings/image.lm2#L4824)
+- [`image.gpu\glColorMask`](../../docs/core_catalog/bindings/image.lm2#L4824)
 
   **Форма вызова [`glColorMask`](../../docs/core_catalog/bindings/image.lm2#L4824):**
 
   ```lm2
-  image\gpu\sdl\glColorMask(input_red input_green input_blue input_alpha)
+  image.gpu\sdl\glColorMask(input_red input_green input_blue input_alpha)
   ```
 
   Источник: [SDL_opengl.h:795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-795) · [LMX adapter: image.lm2:4812](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-4812) · [glColorMask.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glColorMask.xml)
@@ -3674,12 +3674,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColorMaskIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L30111)
+- [`image.gpu\glColorMaskIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L30111)
 
   **Форма вызова [`glColorMaskIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L30111):**
 
   ```lm2
-  image\gpu\sdl\glColorMaskIndexedEXT(input_index input_r input_g input_b input_a)
+  image.gpu\sdl\glColorMaskIndexedEXT(input_index input_r input_g input_b input_a)
   ```
 
   Источник: [SDL_opengl_glext.h:7617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7617) · [LMX adapter: image.lm2:30097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-30097) · [glColorMask.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glColorMask.xml)
@@ -3690,12 +3690,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColorMaski`](../../docs/core_catalog/bindings/image.lm2#L30124)
+- [`image.gpu\glColorMaski`](../../docs/core_catalog/bindings/image.lm2#L30124)
 
   **Форма вызова [`glColorMaski`](../../docs/core_catalog/bindings/image.lm2#L30124):**
 
   ```lm2
-  image\gpu\sdl\glColorMaski(input_index input_r input_g input_b input_a)
+  image.gpu\sdl\glColorMaski(input_index input_r input_g input_b input_a)
   ```
 
   Источник: [SDL_opengl_glext.h:1502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1502) · [LMX adapter: image.lm2:30097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-30097) · [glColorMask.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glColorMask.xml)
@@ -3706,12 +3706,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColorMaskiEXT`](../../docs/core_catalog/bindings/image.lm2#L30142)
+- [`image.gpu\glColorMaskiEXT`](../../docs/core_catalog/bindings/image.lm2#L30142)
 
   **Форма вызова [`glColorMaskiEXT`](../../docs/core_catalog/bindings/image.lm2#L30142):**
 
   ```lm2
-  image\gpu\sdl\glColorMaskiEXT(input_index input_r input_g input_b input_a)
+  image.gpu\sdl\glColorMaskiEXT(input_index input_r input_g input_b input_a)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:1370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-1370) · [LMX adapter: image.lm2:30128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-30128) · [glColorMask.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glColorMask.xml)
@@ -3722,12 +3722,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColorMaskiOES`](../../docs/core_catalog/bindings/image.lm2#L30155)
+- [`image.gpu\glColorMaskiOES`](../../docs/core_catalog/bindings/image.lm2#L30155)
 
   **Форма вызова [`glColorMaskiOES`](../../docs/core_catalog/bindings/image.lm2#L30155):**
 
   ```lm2
-  image\gpu\sdl\glColorMaskiOES(input_index input_r input_g input_b input_a)
+  image.gpu\sdl\glColorMaskiOES(input_index input_r input_g input_b input_a)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-324) · [LMX adapter: image.lm2:30128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-30128) · [glColorMask.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glColorMask.xml)
@@ -3738,12 +3738,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColorP3ui`](../../docs/core_catalog/bindings/image.lm2#L22552)
+- [`image.gpu\glColorP3ui`](../../docs/core_catalog/bindings/image.lm2#L22552)
 
   **Форма вызова [`glColorP3ui`](../../docs/core_catalog/bindings/image.lm2#L22552):**
 
   ```lm2
-  image\gpu\sdl\glColorP3ui(input_type input_color)
+  image.gpu\sdl\glColorP3ui(input_type input_color)
   ```
 
   Источник: [SDL_opengl_glext.h:1920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1920) · [LMX adapter: image.lm2:22545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-22545) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3754,12 +3754,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColorP3uiv`](../../docs/core_catalog/bindings/image.lm2#L25924)
+- [`image.gpu\glColorP3uiv`](../../docs/core_catalog/bindings/image.lm2#L25924)
 
   **Форма вызова [`glColorP3uiv`](../../docs/core_catalog/bindings/image.lm2#L25924):**
 
   ```lm2
-  image\gpu\sdl\glColorP3uiv(input_type input_color)
+  image.gpu\sdl\glColorP3uiv(input_type input_color)
   ```
 
   Источник: [SDL_opengl_glext.h:1921](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1921) · [LMX adapter: image.lm2:25917](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-25917) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3770,12 +3770,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColorP4ui`](../../docs/core_catalog/bindings/image.lm2#L22558)
+- [`image.gpu\glColorP4ui`](../../docs/core_catalog/bindings/image.lm2#L22558)
 
   **Форма вызова [`glColorP4ui`](../../docs/core_catalog/bindings/image.lm2#L22558):**
 
   ```lm2
-  image\gpu\sdl\glColorP4ui(input_type input_color)
+  image.gpu\sdl\glColorP4ui(input_type input_color)
   ```
 
   Источник: [SDL_opengl_glext.h:1922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1922) · [LMX adapter: image.lm2:22545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-22545) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3786,12 +3786,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColorP4uiv`](../../docs/core_catalog/bindings/image.lm2#L25930)
+- [`image.gpu\glColorP4uiv`](../../docs/core_catalog/bindings/image.lm2#L25930)
 
   **Форма вызова [`glColorP4uiv`](../../docs/core_catalog/bindings/image.lm2#L25930):**
 
   ```lm2
-  image\gpu\sdl\glColorP4uiv(input_type input_color)
+  image.gpu\sdl\glColorP4uiv(input_type input_color)
   ```
 
   Источник: [SDL_opengl_glext.h:1923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1923) · [LMX adapter: image.lm2:25917](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-25917) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3802,12 +3802,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColorSubTable`](../../docs/core_catalog/bindings/image.lm2#L21564)
+- [`image.gpu\glColorSubTable`](../../docs/core_catalog/bindings/image.lm2#L21564)
 
   **Форма вызова [`glColorSubTable`](../../docs/core_catalog/bindings/image.lm2#L21564):**
 
   ```lm2
-  image\gpu\sdl\glColorSubTable(input_target input_start input_count input_format input_type input_data)
+  image.gpu\sdl\glColorSubTable(input_target input_start input_count input_format input_type input_data)
   ```
 
   Источник: [SDL_opengl.h:2378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-2378) · [LMX adapter: image.lm2:21543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-21543) · [glColorSubTable.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glColorSubTable.xml)
@@ -3818,12 +3818,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColorSubTableEXT`](../../docs/core_catalog/bindings/image.lm2#L21538)
+- [`image.gpu\glColorSubTableEXT`](../../docs/core_catalog/bindings/image.lm2#L21538)
 
   **Форма вызова [`glColorSubTableEXT`](../../docs/core_catalog/bindings/image.lm2#L21538):**
 
   ```lm2
-  image\gpu\sdl\glColorSubTableEXT(input_target input_start input_count input_format input_type input_data)
+  image.gpu\sdl\glColorSubTableEXT(input_target input_start input_count input_format input_type input_data)
   ```
 
   Источник: [SDL_opengl_glext.h:6894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-6894) · [LMX adapter: image.lm2:21517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-21517) · [glColorSubTable.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glColorSubTable.xml)
@@ -3834,14 +3834,14 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColorTable`](../../docs/core_catalog/bindings/image.lm2#L15017)
+- [`image.gpu\glColorTable`](../../docs/core_catalog/bindings/image.lm2#L15017)
 
   GL_ARB_imaging
 
   **Форма вызова [`glColorTable`](../../docs/core_catalog/bindings/image.lm2#L15017):**
 
   ```lm2
-  image\gpu\sdl\glColorTable(input_target input_internalformat input_width input_format input_type input_table)
+  image.gpu\sdl\glColorTable(input_target input_internalformat input_width input_format input_type input_table)
   ```
 
   Источник: [SDL_opengl.h:2291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-2291) · [LMX adapter: image.lm2:14989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-14989) · [SDL_opengl.h:2374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-2374) · [LMX adapter: image.lm2:14989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-14989)
@@ -3852,12 +3852,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColorTableEXT`](../../docs/core_catalog/bindings/image.lm2#L14893)
+- [`image.gpu\glColorTableEXT`](../../docs/core_catalog/bindings/image.lm2#L14893)
 
   **Форма вызова [`glColorTableEXT`](../../docs/core_catalog/bindings/image.lm2#L14893):**
 
   ```lm2
-  image\gpu\sdl\glColorTableEXT(input_target input_internalFormat input_width input_format input_type input_table)
+  image.gpu\sdl\glColorTableEXT(input_target input_internalFormat input_width input_format input_type input_table)
   ```
 
   Источник: [SDL_opengl_glext.h:8215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-8215) · [LMX adapter: image.lm2:14866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-14866) · [glColorTable.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glColorTable.xml)
@@ -3868,12 +3868,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColorTableParameterfv`](../../docs/core_catalog/bindings/image.lm2#L17052)
+- [`image.gpu\glColorTableParameterfv`](../../docs/core_catalog/bindings/image.lm2#L17052)
 
   **Форма вызова [`glColorTableParameterfv`](../../docs/core_catalog/bindings/image.lm2#L17052):**
 
   ```lm2
-  image\gpu\sdl\glColorTableParameterfv(input_target input_pname input_params)
+  image.gpu\sdl\glColorTableParameterfv(input_target input_pname input_params)
   ```
 
   Источник: [SDL_opengl.h:2386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-2386) · [LMX adapter: image.lm2:17042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-17042) · [glColorTableParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glColorTableParameter.xml)
@@ -3884,12 +3884,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColorTableParameterfvSGI`](../../docs/core_catalog/bindings/image.lm2#L17004)
+- [`image.gpu\glColorTableParameterfvSGI`](../../docs/core_catalog/bindings/image.lm2#L17004)
 
   **Форма вызова [`glColorTableParameterfvSGI`](../../docs/core_catalog/bindings/image.lm2#L17004):**
 
   ```lm2
-  image\gpu\sdl\glColorTableParameterfvSGI(input_target input_pname input_params)
+  image.gpu\sdl\glColorTableParameterfvSGI(input_target input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:13006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-13006) · [LMX adapter: image.lm2:16994](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-16994) · [glColorTableParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glColorTableParameter.xml)
@@ -3900,12 +3900,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColorTableParameteriv`](../../docs/core_catalog/bindings/image.lm2#L17253)
+- [`image.gpu\glColorTableParameteriv`](../../docs/core_catalog/bindings/image.lm2#L17253)
 
   **Форма вызова [`glColorTableParameteriv`](../../docs/core_catalog/bindings/image.lm2#L17253):**
 
   ```lm2
-  image\gpu\sdl\glColorTableParameteriv(input_target input_pname input_params)
+  image.gpu\sdl\glColorTableParameteriv(input_target input_pname input_params)
   ```
 
   Источник: [SDL_opengl.h:2383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-2383) · [LMX adapter: image.lm2:17243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-17243) · [glColorTableParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glColorTableParameter.xml)
@@ -3916,12 +3916,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColorTableParameterivSGI`](../../docs/core_catalog/bindings/image.lm2#L17175)
+- [`image.gpu\glColorTableParameterivSGI`](../../docs/core_catalog/bindings/image.lm2#L17175)
 
   **Форма вызова [`glColorTableParameterivSGI`](../../docs/core_catalog/bindings/image.lm2#L17175):**
 
   ```lm2
-  image\gpu\sdl\glColorTableParameterivSGI(input_target input_pname input_params)
+  image.gpu\sdl\glColorTableParameterivSGI(input_target input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:13007](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-13007) · [LMX adapter: image.lm2:17165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-17165) · [glColorTableParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glColorTableParameter.xml)
@@ -3932,12 +3932,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glColorTableSGI`](../../docs/core_catalog/bindings/image.lm2#L14954)
+- [`image.gpu\glColorTableSGI`](../../docs/core_catalog/bindings/image.lm2#L14954)
 
   **Форма вызова [`glColorTableSGI`](../../docs/core_catalog/bindings/image.lm2#L14954):**
 
   ```lm2
-  image\gpu\sdl\glColorTableSGI(input_target input_internalformat input_width input_format input_type input_table)
+  image.gpu\sdl\glColorTableSGI(input_target input_internalformat input_width input_format input_type input_table)
   ```
 
   Источник: [SDL_opengl_glext.h:13005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-13005) · [LMX adapter: image.lm2:14927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-14927) · [glColorTable.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glColorTable.xml)
@@ -3948,12 +3948,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glCopyColorSubTable`](../../docs/core_catalog/bindings/image.lm2#L21512)
+- [`image.gpu\glCopyColorSubTable`](../../docs/core_catalog/bindings/image.lm2#L21512)
 
   **Форма вызова [`glCopyColorSubTable`](../../docs/core_catalog/bindings/image.lm2#L21512):**
 
   ```lm2
-  image\gpu\sdl\glCopyColorSubTable(input_target input_start input_x input_y input_width)
+  image.gpu\sdl\glCopyColorSubTable(input_target input_start input_x input_y input_width)
   ```
 
   Источник: [SDL_opengl.h:2389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-2389) · [LMX adapter: image.lm2:21499](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-21499) · [glCopyColorSubTable.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glCopyColorSubTable.xml)
@@ -3964,12 +3964,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glCopyColorSubTableEXT`](../../docs/core_catalog/bindings/image.lm2#L21495)
+- [`image.gpu\glCopyColorSubTableEXT`](../../docs/core_catalog/bindings/image.lm2#L21495)
 
   **Форма вызова [`glCopyColorSubTableEXT`](../../docs/core_catalog/bindings/image.lm2#L21495):**
 
   ```lm2
-  image\gpu\sdl\glCopyColorSubTableEXT(input_target input_start input_x input_y input_width)
+  image.gpu\sdl\glCopyColorSubTableEXT(input_target input_start input_x input_y input_width)
   ```
 
   Источник: [SDL_opengl_glext.h:6895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-6895) · [LMX adapter: image.lm2:21482](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-21482) · [glCopyColorSubTable.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glCopyColorSubTable.xml)
@@ -3980,12 +3980,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glCopyColorTable`](../../docs/core_catalog/bindings/image.lm2#L14560)
+- [`image.gpu\glCopyColorTable`](../../docs/core_catalog/bindings/image.lm2#L14560)
 
   **Форма вызова [`glCopyColorTable`](../../docs/core_catalog/bindings/image.lm2#L14560):**
 
   ```lm2
-  image\gpu\sdl\glCopyColorTable(input_target input_internalformat input_x input_y input_width)
+  image.gpu\sdl\glCopyColorTable(input_target input_internalformat input_x input_y input_width)
   ```
 
   Источник: [SDL_opengl.h:2392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-2392) · [LMX adapter: image.lm2:14540](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-14540) · [glCopyColorTable.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glCopyColorTable.xml)
@@ -3996,12 +3996,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glCopyColorTableSGI`](../../docs/core_catalog/bindings/image.lm2#L14521)
+- [`image.gpu\glCopyColorTableSGI`](../../docs/core_catalog/bindings/image.lm2#L14521)
 
   **Форма вызова [`glCopyColorTableSGI`](../../docs/core_catalog/bindings/image.lm2#L14521):**
 
   ```lm2
-  image\gpu\sdl\glCopyColorTableSGI(input_target input_internalformat input_x input_y input_width)
+  image.gpu\sdl\glCopyColorTableSGI(input_target input_internalformat input_x input_y input_width)
   ```
 
   Источник: [SDL_opengl_glext.h:13008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-13008) · [LMX adapter: image.lm2:14501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-14501) · [glCopyColorTable.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glCopyColorTable.xml)
@@ -4012,12 +4012,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetColorTable`](../../docs/core_catalog/bindings/image.lm2#L13599)
+- [`image.gpu\glGetColorTable`](../../docs/core_catalog/bindings/image.lm2#L13599)
 
   **Форма вызова [`glGetColorTable`](../../docs/core_catalog/bindings/image.lm2#L13599):**
 
   ```lm2
-  image\gpu\sdl\glGetColorTable(input_target input_format input_type input_table)
+  image.gpu\sdl\glGetColorTable(input_target input_format input_type input_table)
   ```
 
   Источник: [SDL_opengl.h:2395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-2395) · [LMX adapter: image.lm2:13584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-13584) · [glGetColorTable.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glGetColorTable.xml)
@@ -4028,12 +4028,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetColorTableEXT`](../../docs/core_catalog/bindings/image.lm2#L13379)
+- [`image.gpu\glGetColorTableEXT`](../../docs/core_catalog/bindings/image.lm2#L13379)
 
   **Форма вызова [`glGetColorTableEXT`](../../docs/core_catalog/bindings/image.lm2#L13379):**
 
   ```lm2
-  image\gpu\sdl\glGetColorTableEXT(input_target input_format input_type input_data)
+  image.gpu\sdl\glGetColorTableEXT(input_target input_format input_type input_data)
   ```
 
   Источник: [SDL_opengl_glext.h:8216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-8216) · [LMX adapter: image.lm2:13364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-13364) · [glGetColorTable.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glGetColorTable.xml)
@@ -4044,12 +4044,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetColorTableParameterfv`](../../docs/core_catalog/bindings/image.lm2#L16208)
+- [`image.gpu\glGetColorTableParameterfv`](../../docs/core_catalog/bindings/image.lm2#L16208)
 
   **Форма вызова [`glGetColorTableParameterfv`](../../docs/core_catalog/bindings/image.lm2#L16208):**
 
   ```lm2
-  image\gpu\sdl\glGetColorTableParameterfv(input_target input_pname input_params)
+  image.gpu\sdl\glGetColorTableParameterfv(input_target input_pname input_params)
   ```
 
   Источник: [SDL_opengl.h:2398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-2398) · [LMX adapter: image.lm2:16195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-16195) · [glGetColorTableParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glGetColorTableParameter.xml)
@@ -4060,12 +4060,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetColorTableParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L16142)
+- [`image.gpu\glGetColorTableParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L16142)
 
   **Форма вызова [`glGetColorTableParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L16142):**
 
   ```lm2
-  image\gpu\sdl\glGetColorTableParameterfvEXT(input_target input_pname input_params)
+  image.gpu\sdl\glGetColorTableParameterfvEXT(input_target input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:8218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-8218) · [LMX adapter: image.lm2:16129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-16129) · [glGetColorTableParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glGetColorTableParameter.xml)
@@ -4076,12 +4076,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetColorTableParameterfvSGI`](../../docs/core_catalog/bindings/image.lm2#L16149)
+- [`image.gpu\glGetColorTableParameterfvSGI`](../../docs/core_catalog/bindings/image.lm2#L16149)
 
   **Форма вызова [`glGetColorTableParameterfvSGI`](../../docs/core_catalog/bindings/image.lm2#L16149):**
 
   ```lm2
-  image\gpu\sdl\glGetColorTableParameterfvSGI(input_target input_pname input_params)
+  image.gpu\sdl\glGetColorTableParameterfvSGI(input_target input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:13010](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-13010) · [LMX adapter: image.lm2:16129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-16129)
@@ -4092,12 +4092,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetColorTableParameteriv`](../../docs/core_catalog/bindings/image.lm2#L16590)
+- [`image.gpu\glGetColorTableParameteriv`](../../docs/core_catalog/bindings/image.lm2#L16590)
 
   **Форма вызова [`glGetColorTableParameteriv`](../../docs/core_catalog/bindings/image.lm2#L16590):**
 
   ```lm2
-  image\gpu\sdl\glGetColorTableParameteriv(input_target input_pname input_params)
+  image.gpu\sdl\glGetColorTableParameteriv(input_target input_pname input_params)
   ```
 
   Источник: [SDL_opengl.h:2401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-2401) · [LMX adapter: image.lm2:16577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-16577) · [glGetColorTableParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glGetColorTableParameter.xml)
@@ -4108,12 +4108,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetColorTableParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L16430)
+- [`image.gpu\glGetColorTableParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L16430)
 
   **Форма вызова [`glGetColorTableParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L16430):**
 
   ```lm2
-  image\gpu\sdl\glGetColorTableParameterivEXT(input_target input_pname input_params)
+  image.gpu\sdl\glGetColorTableParameterivEXT(input_target input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:8217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-8217) · [LMX adapter: image.lm2:16401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-16401) · [glGetColorTableParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glGetColorTableParameter.xml)
@@ -4124,12 +4124,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetColorTableParameterivSGI`](../../docs/core_catalog/bindings/image.lm2#L16437)
+- [`image.gpu\glGetColorTableParameterivSGI`](../../docs/core_catalog/bindings/image.lm2#L16437)
 
   **Форма вызова [`glGetColorTableParameterivSGI`](../../docs/core_catalog/bindings/image.lm2#L16437):**
 
   ```lm2
-  image\gpu\sdl\glGetColorTableParameterivSGI(input_target input_pname input_params)
+  image.gpu\sdl\glGetColorTableParameterivSGI(input_target input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:13011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-13011) · [LMX adapter: image.lm2:16401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-16401)
@@ -4140,12 +4140,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetColorTableSGI`](../../docs/core_catalog/bindings/image.lm2#L13405)
+- [`image.gpu\glGetColorTableSGI`](../../docs/core_catalog/bindings/image.lm2#L13405)
 
   **Форма вызова [`glGetColorTableSGI`](../../docs/core_catalog/bindings/image.lm2#L13405):**
 
   ```lm2
-  image\gpu\sdl\glGetColorTableSGI(input_target input_format input_type input_table)
+  image.gpu\sdl\glGetColorTableSGI(input_target input_format input_type input_table)
   ```
 
   Источник: [SDL_opengl_glext.h:13009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-13009) · [LMX adapter: image.lm2:13396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-13396) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4156,12 +4156,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetnColorTable`](../../docs/core_catalog/bindings/image.lm2#L13029)
+- [`image.gpu\glGetnColorTable`](../../docs/core_catalog/bindings/image.lm2#L13029)
 
   **Форма вызова [`glGetnColorTable`](../../docs/core_catalog/bindings/image.lm2#L13029):**
 
   ```lm2
-  image\gpu\sdl\glGetnColorTable(input_target input_format input_type input_bufSize input_table)
+  image.gpu\sdl\glGetnColorTable(input_target input_format input_type input_bufSize input_table)
   ```
 
   Источник: [SDL_opengl_glext.h:3133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-3133) · [LMX adapter: image.lm2:13018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-13018) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4172,12 +4172,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetnColorTableARB`](../../docs/core_catalog/bindings/image.lm2#L13038)
+- [`image.gpu\glGetnColorTableARB`](../../docs/core_catalog/bindings/image.lm2#L13038)
 
   **Форма вызова [`glGetnColorTableARB`](../../docs/core_catalog/bindings/image.lm2#L13038):**
 
   ```lm2
-  image\gpu\sdl\glGetnColorTableARB(input_target input_format input_type input_bufSize input_table)
+  image.gpu\sdl\glGetnColorTableARB(input_target input_format input_type input_bufSize input_table)
   ```
 
   Источник: [SDL_opengl_glext.h:4274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4274) · [LMX adapter: image.lm2:13018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-13018) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4188,12 +4188,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glSecondaryColor3b`](../../docs/core_catalog/bindings/image.lm2#L4892)
+- [`image.gpu\glSecondaryColor3b`](../../docs/core_catalog/bindings/image.lm2#L4892)
 
   **Форма вызова [`glSecondaryColor3b`](../../docs/core_catalog/bindings/image.lm2#L4892):**
 
   ```lm2
-  image\gpu\sdl\glSecondaryColor3b(input_red input_green input_blue)
+  image.gpu\sdl\glSecondaryColor3b(input_red input_green input_blue)
   ```
 
   Источник: [SDL_opengl_glext.h:725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-725) · [LMX adapter: image.lm2:4885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-4885) · [glSecondaryColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glSecondaryColor.xml)
@@ -4204,12 +4204,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glSecondaryColor3bEXT`](../../docs/core_catalog/bindings/image.lm2#L4899)
+- [`image.gpu\glSecondaryColor3bEXT`](../../docs/core_catalog/bindings/image.lm2#L4899)
 
   **Форма вызова [`glSecondaryColor3bEXT`](../../docs/core_catalog/bindings/image.lm2#L4899):**
 
   ```lm2
-  image\gpu\sdl\glSecondaryColor3bEXT(input_red input_green input_blue)
+  image.gpu\sdl\glSecondaryColor3bEXT(input_red input_green input_blue)
   ```
 
   Источник: [SDL_opengl_glext.h:8357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-8357) · [LMX adapter: image.lm2:4885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-4885) · [glSecondaryColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glSecondaryColor.xml)
@@ -4220,12 +4220,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glSecondaryColor3bv`](../../docs/core_catalog/bindings/image.lm2#L46837)
+- [`image.gpu\glSecondaryColor3bv`](../../docs/core_catalog/bindings/image.lm2#L46837)
 
   **Форма вызова [`glSecondaryColor3bv`](../../docs/core_catalog/bindings/image.lm2#L46837):**
 
   ```lm2
-  image\gpu\sdl\glSecondaryColor3bv(input_v)
+  image.gpu\sdl\glSecondaryColor3bv(input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-726) · [LMX adapter: image.lm2:46827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-46827) · [glSecondaryColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glSecondaryColor.xml)
@@ -4236,12 +4236,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glSecondaryColor3bvEXT`](../../docs/core_catalog/bindings/image.lm2#L46842)
+- [`image.gpu\glSecondaryColor3bvEXT`](../../docs/core_catalog/bindings/image.lm2#L46842)
 
   **Форма вызова [`glSecondaryColor3bvEXT`](../../docs/core_catalog/bindings/image.lm2#L46842):**
 
   ```lm2
-  image\gpu\sdl\glSecondaryColor3bvEXT(input_v)
+  image.gpu\sdl\glSecondaryColor3bvEXT(input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:8358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-8358) · [LMX adapter: image.lm2:46827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-46827) · [glSecondaryColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glSecondaryColor.xml)
@@ -4252,12 +4252,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glSecondaryColor3d`](../../docs/core_catalog/bindings/image.lm2#L5205)
+- [`image.gpu\glSecondaryColor3d`](../../docs/core_catalog/bindings/image.lm2#L5205)
 
   **Форма вызова [`glSecondaryColor3d`](../../docs/core_catalog/bindings/image.lm2#L5205):**
 
   ```lm2
-  image\gpu\sdl\glSecondaryColor3d(input_red input_green input_blue)
+  image.gpu\sdl\glSecondaryColor3d(input_red input_green input_blue)
   ```
 
   Источник: [SDL_opengl_glext.h:727](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-727) · [LMX adapter: image.lm2:5198](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-5198) · [glSecondaryColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glSecondaryColor.xml)
@@ -4278,12 +4278,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 | `cap`, `target`, `array` | Выбираемый режим GPU или вид клиентского массива. |
 | `index` | Индекс буфера/слота для режима с отдельным состоянием по индексам. |
 
-- [`image\gpu\glDisable`](../../docs/core_catalog/bindings/image.lm2#L5495)
+- [`image.gpu\glDisable`](../../docs/core_catalog/bindings/image.lm2#L5495)
 
   **Форма вызова [`glDisable`](../../docs/core_catalog/bindings/image.lm2#L5495):**
 
   ```lm2
-  image\gpu\sdl\glDisable(input_cap)
+  image.gpu\sdl\glDisable(input_cap)
   ```
 
   Источник: [SDL_opengl.h:837](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-837) · [LMX adapter: image.lm2:5490](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-5490) · [glEnable.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glEnable.xml)
@@ -4294,14 +4294,14 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glDisableClientState`](../../docs/core_catalog/bindings/image.lm2#L5501)
+- [`image.gpu\glDisableClientState`](../../docs/core_catalog/bindings/image.lm2#L5501)
 
   1.1
 
   **Форма вызова [`glDisableClientState`](../../docs/core_catalog/bindings/image.lm2#L5501):**
 
   ```lm2
-  image\gpu\sdl\glDisableClientState(input_cap)
+  image.gpu\sdl\glDisableClientState(input_cap)
   ```
 
   Источник: [SDL_opengl.h:844](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-844) · [LMX adapter: image.lm2:5490](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-5490) · [glEnableClientState.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glEnableClientState.xml)
@@ -4312,12 +4312,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glDisableClientStateIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L22157)
+- [`image.gpu\glDisableClientStateIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L22157)
 
   **Форма вызова [`glDisableClientStateIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L22157):**
 
   ```lm2
-  image\gpu\sdl\glDisableClientStateIndexedEXT(input_array input_index)
+  image.gpu\sdl\glDisableClientStateIndexedEXT(input_array input_index)
   ```
 
   Источник: [SDL_opengl_glext.h:7430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7430) · [LMX adapter: image.lm2:22150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-22150) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4328,12 +4328,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glDisableClientStateiEXT`](../../docs/core_catalog/bindings/image.lm2#L22163)
+- [`image.gpu\glDisableClientStateiEXT`](../../docs/core_catalog/bindings/image.lm2#L22163)
 
   **Форма вызова [`glDisableClientStateiEXT`](../../docs/core_catalog/bindings/image.lm2#L22163):**
 
   ```lm2
-  image\gpu\sdl\glDisableClientStateiEXT(input_array input_index)
+  image.gpu\sdl\glDisableClientStateiEXT(input_array input_index)
   ```
 
   Источник: [SDL_opengl_glext.h:7517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7517) · [LMX adapter: image.lm2:22150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-22150) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4344,12 +4344,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glDisableIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L22380)
+- [`image.gpu\glDisableIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L22380)
 
   **Форма вызова [`glDisableIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L22380):**
 
   ```lm2
-  image\gpu\sdl\glDisableIndexedEXT(input_target input_index)
+  image.gpu\sdl\glDisableIndexedEXT(input_target input_index)
   ```
 
   Источник: [SDL_opengl_glext.h:7435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7435) · [LMX adapter: image.lm2:22373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-22373) · [glEnable.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glEnable.xml)
@@ -4360,12 +4360,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glDisablei`](../../docs/core_catalog/bindings/image.lm2#L22386)
+- [`image.gpu\glDisablei`](../../docs/core_catalog/bindings/image.lm2#L22386)
 
   **Форма вызова [`glDisablei`](../../docs/core_catalog/bindings/image.lm2#L22386):**
 
   ```lm2
-  image\gpu\sdl\glDisablei(input_target input_index)
+  image.gpu\sdl\glDisablei(input_target input_index)
   ```
 
   Источник: [SDL_opengl_glext.h:1506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1506) · [LMX adapter: image.lm2:22373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-22373) · [glEnable.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glEnable.xml)
@@ -4376,12 +4376,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glDisableiEXT`](../../docs/core_catalog/bindings/image.lm2#L22438)
+- [`image.gpu\glDisableiEXT`](../../docs/core_catalog/bindings/image.lm2#L22438)
 
   **Форма вызова [`glDisableiEXT`](../../docs/core_catalog/bindings/image.lm2#L22438):**
 
   ```lm2
-  image\gpu\sdl\glDisableiEXT(input_target input_index)
+  image.gpu\sdl\glDisableiEXT(input_target input_index)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:1365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-1365) · [LMX adapter: image.lm2:22431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-22431) · [glEnable.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glEnable.xml)
@@ -4392,12 +4392,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glDisableiNV`](../../docs/core_catalog/bindings/image.lm2#L22444)
+- [`image.gpu\glDisableiNV`](../../docs/core_catalog/bindings/image.lm2#L22444)
 
   **Форма вызова [`glDisableiNV`](../../docs/core_catalog/bindings/image.lm2#L22444):**
 
   ```lm2
-  image\gpu\sdl\glDisableiNV(input_target input_index)
+  image.gpu\sdl\glDisableiNV(input_target input_index)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:3746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-3746) · [LMX adapter: image.lm2:22431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-22431) · [glEnable.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glEnable.xml)
@@ -4408,12 +4408,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glDisableiOES`](../../docs/core_catalog/bindings/image.lm2#L22450)
+- [`image.gpu\glDisableiOES`](../../docs/core_catalog/bindings/image.lm2#L22450)
 
   **Форма вызова [`glDisableiOES`](../../docs/core_catalog/bindings/image.lm2#L22450):**
 
   ```lm2
-  image\gpu\sdl\glDisableiOES(input_target input_index)
+  image.gpu\sdl\glDisableiOES(input_target input_index)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-319) · [LMX adapter: image.lm2:22431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-22431) · [glEnable.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glEnable.xml)
@@ -4424,12 +4424,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glEnable`](../../docs/core_catalog/bindings/image.lm2#L5506)
+- [`image.gpu\glEnable`](../../docs/core_catalog/bindings/image.lm2#L5506)
 
   **Форма вызова [`glEnable`](../../docs/core_catalog/bindings/image.lm2#L5506):**
 
   ```lm2
-  image\gpu\sdl\glEnable(input_cap)
+  image.gpu\sdl\glEnable(input_cap)
   ```
 
   Источник: [SDL_opengl.h:835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-835) · [LMX adapter: image.lm2:5490](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-5490) · [glEnable.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glEnable.xml)
@@ -4440,14 +4440,14 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glEnableClientState`](../../docs/core_catalog/bindings/image.lm2#L5512)
+- [`image.gpu\glEnableClientState`](../../docs/core_catalog/bindings/image.lm2#L5512)
 
   1.1
 
   **Форма вызова [`glEnableClientState`](../../docs/core_catalog/bindings/image.lm2#L5512):**
 
   ```lm2
-  image\gpu\sdl\glEnableClientState(input_cap)
+  image.gpu\sdl\glEnableClientState(input_cap)
   ```
 
   <a id="worked-capi_dfc473768f2f64ea"></a>
@@ -4457,7 +4457,7 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   ```lm2
   if: settingsChanged
-      image\gpu\sdl\glEnableClientState(cap)
+      image.gpu\sdl\glEnableClientState(cap)
       settingsChanged := 0
   ```
 
@@ -4471,12 +4471,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glEnableClientStateIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L22169)
+- [`image.gpu\glEnableClientStateIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L22169)
 
   **Форма вызова [`glEnableClientStateIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L22169):**
 
   ```lm2
-  image\gpu\sdl\glEnableClientStateIndexedEXT(input_array input_index)
+  image.gpu\sdl\glEnableClientStateIndexedEXT(input_array input_index)
   ```
 
   Источник: [SDL_opengl_glext.h:7429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7429) · [LMX adapter: image.lm2:22150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-22150) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4487,12 +4487,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glEnableClientStateiEXT`](../../docs/core_catalog/bindings/image.lm2#L22175)
+- [`image.gpu\glEnableClientStateiEXT`](../../docs/core_catalog/bindings/image.lm2#L22175)
 
   **Форма вызова [`glEnableClientStateiEXT`](../../docs/core_catalog/bindings/image.lm2#L22175):**
 
   ```lm2
-  image\gpu\sdl\glEnableClientStateiEXT(input_array input_index)
+  image.gpu\sdl\glEnableClientStateiEXT(input_array input_index)
   ```
 
   Источник: [SDL_opengl_glext.h:7516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7516) · [LMX adapter: image.lm2:22150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-22150) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4503,12 +4503,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glEnableIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L22392)
+- [`image.gpu\glEnableIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L22392)
 
   **Форма вызова [`glEnableIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L22392):**
 
   ```lm2
-  image\gpu\sdl\glEnableIndexedEXT(input_target input_index)
+  image.gpu\sdl\glEnableIndexedEXT(input_target input_index)
   ```
 
   Источник: [SDL_opengl_glext.h:7434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7434) · [LMX adapter: image.lm2:22373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-22373) · [glEnable.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glEnable.xml)
@@ -4519,12 +4519,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glEnablei`](../../docs/core_catalog/bindings/image.lm2#L22398)
+- [`image.gpu\glEnablei`](../../docs/core_catalog/bindings/image.lm2#L22398)
 
   **Форма вызова [`glEnablei`](../../docs/core_catalog/bindings/image.lm2#L22398):**
 
   ```lm2
-  image\gpu\sdl\glEnablei(input_target input_index)
+  image.gpu\sdl\glEnablei(input_target input_index)
   ```
 
   Источник: [SDL_opengl_glext.h:1505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1505) · [LMX adapter: image.lm2:22373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-22373) · [glEnable.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glEnable.xml)
@@ -4535,12 +4535,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glEnableiEXT`](../../docs/core_catalog/bindings/image.lm2#L22456)
+- [`image.gpu\glEnableiEXT`](../../docs/core_catalog/bindings/image.lm2#L22456)
 
   **Форма вызова [`glEnableiEXT`](../../docs/core_catalog/bindings/image.lm2#L22456):**
 
   ```lm2
-  image\gpu\sdl\glEnableiEXT(input_target input_index)
+  image.gpu\sdl\glEnableiEXT(input_target input_index)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:1364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-1364) · [LMX adapter: image.lm2:22431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-22431) · [glEnable.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glEnable.xml)
@@ -4551,12 +4551,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glEnableiNV`](../../docs/core_catalog/bindings/image.lm2#L22462)
+- [`image.gpu\glEnableiNV`](../../docs/core_catalog/bindings/image.lm2#L22462)
 
   **Форма вызова [`glEnableiNV`](../../docs/core_catalog/bindings/image.lm2#L22462):**
 
   ```lm2
-  image\gpu\sdl\glEnableiNV(input_target input_index)
+  image.gpu\sdl\glEnableiNV(input_target input_index)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:3745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-3745) · [LMX adapter: image.lm2:22431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-22431) · [glEnable.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glEnable.xml)
@@ -4567,12 +4567,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glEnableiOES`](../../docs/core_catalog/bindings/image.lm2#L22468)
+- [`image.gpu\glEnableiOES`](../../docs/core_catalog/bindings/image.lm2#L22468)
 
   **Форма вызова [`glEnableiOES`](../../docs/core_catalog/bindings/image.lm2#L22468):**
 
   ```lm2
-  image\gpu\sdl\glEnableiOES(input_target input_index)
+  image.gpu\sdl\glEnableiOES(input_target input_index)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-318) · [LMX adapter: image.lm2:22431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-22431) · [glEnable.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glEnable.xml)
@@ -4583,12 +4583,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glIsEnabled`](../../docs/core_catalog/bindings/image.lm2#L5486)
+- [`image.gpu\glIsEnabled`](../../docs/core_catalog/bindings/image.lm2#L5486)
 
   **Форма вызова [`glIsEnabled`](../../docs/core_catalog/bindings/image.lm2#L5486):**
 
   ```lm2
-  image\gpu\sdl\glIsEnabled(input_cap)
+  image.gpu\sdl\glIsEnabled(input_cap)
   ```
 
   Источник: [SDL_opengl.h:839](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-839) · [LMX adapter: image.lm2:5481](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-5481) · [glIsEnabled.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glIsEnabled.xml)
@@ -4599,12 +4599,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glIsEnabledIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L22363)
+- [`image.gpu\glIsEnabledIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L22363)
 
   **Форма вызова [`glIsEnabledIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L22363):**
 
   ```lm2
-  image\gpu\sdl\glIsEnabledIndexedEXT(input_target input_index)
+  image.gpu\sdl\glIsEnabledIndexedEXT(input_target input_index)
   ```
 
   Источник: [SDL_opengl_glext.h:7436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7436) · [LMX adapter: image.lm2:22356](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-22356) · [glIsEnabled.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glIsEnabled.xml)
@@ -4615,12 +4615,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glIsEnabledi`](../../docs/core_catalog/bindings/image.lm2#L22369)
+- [`image.gpu\glIsEnabledi`](../../docs/core_catalog/bindings/image.lm2#L22369)
 
   **Форма вызова [`glIsEnabledi`](../../docs/core_catalog/bindings/image.lm2#L22369):**
 
   ```lm2
-  image\gpu\sdl\glIsEnabledi(input_target input_index)
+  image.gpu\sdl\glIsEnabledi(input_target input_index)
   ```
 
   Источник: [SDL_opengl_glext.h:1507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1507) · [LMX adapter: image.lm2:22356](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-22356) · [glIsEnabled.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glIsEnabled.xml)
@@ -4631,12 +4631,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glIsEnablediEXT`](../../docs/core_catalog/bindings/image.lm2#L22415)
+- [`image.gpu\glIsEnablediEXT`](../../docs/core_catalog/bindings/image.lm2#L22415)
 
   **Форма вызова [`glIsEnablediEXT`](../../docs/core_catalog/bindings/image.lm2#L22415):**
 
   ```lm2
-  image\gpu\sdl\glIsEnablediEXT(input_target input_index)
+  image.gpu\sdl\glIsEnablediEXT(input_target input_index)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:1371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-1371) · [LMX adapter: image.lm2:22408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-22408) · [glIsEnabled.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glIsEnabled.xml)
@@ -4647,12 +4647,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glIsEnablediNV`](../../docs/core_catalog/bindings/image.lm2#L22421)
+- [`image.gpu\glIsEnablediNV`](../../docs/core_catalog/bindings/image.lm2#L22421)
 
   **Форма вызова [`glIsEnablediNV`](../../docs/core_catalog/bindings/image.lm2#L22421):**
 
   ```lm2
-  image\gpu\sdl\glIsEnablediNV(input_target input_index)
+  image.gpu\sdl\glIsEnablediNV(input_target input_index)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:3747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-3747) · [LMX adapter: image.lm2:22408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-22408) · [glIsEnabled.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glIsEnabled.xml)
@@ -4663,12 +4663,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glIsEnablediOES`](../../docs/core_catalog/bindings/image.lm2#L22427)
+- [`image.gpu\glIsEnablediOES`](../../docs/core_catalog/bindings/image.lm2#L22427)
 
   **Форма вызова [`glIsEnablediOES`](../../docs/core_catalog/bindings/image.lm2#L22427):**
 
   ```lm2
-  image\gpu\sdl\glIsEnablediOES(input_target input_index)
+  image.gpu\sdl\glIsEnablediOES(input_target input_index)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-325) · [LMX adapter: image.lm2:22408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-22408) · [glIsEnabled.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glIsEnabled.xml)
@@ -4689,12 +4689,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 | `opcode` | Логическая операция, объединяющая исходный цвет и содержимое цели. |
 | `target`, `mode` | Категория рекомендации драйверу и предпочитаемый режим качества/скорости. |
 
-- [`image\gpu\glHint`](../../docs/core_catalog/bindings/image.lm2#L6161)
+- [`image.gpu\glHint`](../../docs/core_catalog/bindings/image.lm2#L6161)
 
   **Форма вызова [`glHint`](../../docs/core_catalog/bindings/image.lm2#L6161):**
 
   ```lm2
-  image\gpu\sdl\glHint(input_target input_mode)
+  image.gpu\sdl\glHint(input_target input_mode)
   ```
 
   Источник: [SDL_opengl.h:876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-876) · [LMX adapter: image.lm2:6153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-6153) · [glHint.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glHint.xml)
@@ -4705,12 +4705,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glHintPGI`](../../docs/core_catalog/bindings/image.lm2#L18291)
+- [`image.gpu\glHintPGI`](../../docs/core_catalog/bindings/image.lm2#L18291)
 
   **Форма вызова [`glHintPGI`](../../docs/core_catalog/bindings/image.lm2#L18291):**
 
   ```lm2
-  image\gpu\sdl\glHintPGI(input_target input_mode)
+  image.gpu\sdl\glHintPGI(input_target input_mode)
   ```
 
   Источник: [SDL_opengl_glext.h:12315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12315) · [LMX adapter: image.lm2:18284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-18284) · [gl.xml:16576](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L16576)
@@ -4721,12 +4721,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glLogicOp`](../../docs/core_catalog/bindings/image.lm2#L5875)
+- [`image.gpu\glLogicOp`](../../docs/core_catalog/bindings/image.lm2#L5875)
 
   **Форма вызова [`glLogicOp`](../../docs/core_catalog/bindings/image.lm2#L5875):**
 
   ```lm2
-  image\gpu\sdl\glLogicOp(input_opcode)
+  image.gpu\sdl\glLogicOp(input_opcode)
   ```
 
   <a id="worked-capi_89f391518e0b091d"></a>
@@ -4736,7 +4736,7 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   ```lm2
   if: hasItem
-      image\gpu\sdl\glLogicOp(opcode)
+      image.gpu\sdl\glLogicOp(opcode)
       calls += 1
   ```
 
@@ -4759,14 +4759,14 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 | --- | --- |
 | `c` | Значение очистки индексного цветового буфера. |
 
-- [`image\gpu\glClearIndex`](../../docs/core_catalog/bindings/image.lm2#L6740)
+- [`image.gpu\glClearIndex`](../../docs/core_catalog/bindings/image.lm2#L6740)
 
   Разное
 
   **Форма вызова [`glClearIndex`](../../docs/core_catalog/bindings/image.lm2#L6740):**
 
   ```lm2
-  image\gpu\sdl\glClearIndex(input_c)
+  image.gpu\sdl\glClearIndex(input_c)
   ```
 
   <a id="worked-capi_ce0b300749791127"></a>
@@ -4776,7 +4776,7 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   ```lm2
   if: settingsChanged
-      image\gpu\sdl\glClearIndex(c)
+      image.gpu\sdl\glClearIndex(c)
       settingsChanged := 0
   ```
 

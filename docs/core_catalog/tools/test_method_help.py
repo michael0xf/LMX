@@ -359,15 +359,15 @@ class MethodHelpTranslationTests(unittest.TestCase):
                 self.assertIn(upstream[0]["code"], full)
                 self.assertIn(upstream[1]["code"], full)
                 self.assertNotIn(upstream[2]["code"], full)
-                self.assertIn(shape["code"], full)
+                self.assertIn("io.read_bytes(value)", full)
                 self.assertIn("[`read_bytes`](../io.lm2#L17)", full)
                 self.assertLess(full.index(upstream[0]["code"]), full.index(upstream[1]["code"]))
-                self.assertLess(full.index(upstream[1]["code"]), full.index(shape["code"]))
+                self.assertLess(full.index(upstream[1]["code"]), full.index("io.read_bytes(value)"))
                 self.assertIn(upstream[0]["code"], compact)
                 self.assertNotIn(upstream[1]["code"], compact)
-                self.assertIn(shape["code"], compact)
+                self.assertIn("io.read_bytes(value)", compact)
                 self.assertIn("[`read_bytes`](../../docs/core_catalog/bindings/io.lm2#L17)", compact)
-                self.assertEqual(compact.count(shape["code"]), 1)
+                self.assertEqual(compact.count("io.read_bytes(value)"), 1)
         self.assertEqual(self.record, before)
 
     def test_a_lone_call_shape_is_not_duplicated(self):
@@ -435,7 +435,7 @@ class AuthoredExampleTypeTests(unittest.TestCase):
             "en": ["Read a value.", "Obtain a number."],
             "code": ["Read:", *("    " + line for line in declarations), "    run:",
                      *("        " + line for line in body),
-                     "        return: geo\\minmea\\read(reading rows callback native)"],
+                     "        return: geo.minmea\\read(reading rows callback native)"],
         }
         inputs = {GROUP_EXAMPLES: json.dumps({self.record["id"]: example})}
         return reader_material(inputs, {self.record["id"]: self.record})[2][self.record["id"]]
@@ -447,17 +447,17 @@ class AuthoredExampleTypeTests(unittest.TestCase):
                 self.material([declaration])
 
     def test_library_type_must_be_declared_by_the_current_public_contract(self):
-        for declaration in ("@geo\\minmea\\const_struct_minmea_float: reading",
-                            "geo\\minmea\\float_array_3: rows",
-                            "return: @geo\\minmea\\const_struct_minmea_float"):
+        for declaration in ("@geo.minmea\\const_struct_minmea_float: reading",
+                            "geo.minmea\\float_array_3: rows",
+                            "return: @geo.minmea\\const_struct_minmea_float"):
             with self.subTest(declaration=declaration), self.assertRaisesRegex(ValueError, "no current library declaration"):
                 self.material([declaration])
 
     def test_standard_forms_callbacks_and_retained_native_contracts_are_preserved(self):
-        declarations = ["const: @geo\\minmea\\struct_minmea_float: reading",
+        declarations = ["const: @geo.minmea\\struct_minmea_float: reading",
                         "const: @[][3]float: rows", "const: @: storage",
-                        "geo\\minmea\\ReaderCallback: callback",
-                        "geo\\minmea\\API_ptr_ATTRIBUTE: native", "return: float"]
+                        "geo.minmea\\ReaderCallback: callback",
+                        "geo.minmea\\API_ptr_ATTRIBUTE: native", "return: float"]
         before = deepcopy(self.record)
         example = self.material(declarations)
         for line in declarations:
@@ -468,7 +468,7 @@ class AuthoredExampleTypeTests(unittest.TestCase):
         self.material(["return: float"], [
             '# const_char_ptr: this is a comment',
             '[]char: label "@geo\\minmea\\const_struct_minmea_float"',
-            "return: geo\\minmea\\readingValue",
+            "return: geo.minmea\\readingValue",
         ])
 
 

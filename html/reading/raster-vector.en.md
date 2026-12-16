@@ -1,9 +1,6 @@
 <details>
-<summary>Related materials (59)</summary>
+<summary>Related materials (56)</summary>
 
-- [LMX adapter: image.lm2:76881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76881)
-- [LMX adapter: image.lm2:76900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76900)
-- [LMX adapter: image.lm2:76911](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76911)
 - [C source: svgtiny.h:66 (libsvgtiny: svgtiny\_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Finclude%2Fsvgtiny.h&lang=en#line-66)
 - [C source: svgtiny.h:67 (libsvgtiny: svgtiny\_parse)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Finclude%2Fsvgtiny.h&lang=en#line-67)
 - [C source: svgtiny.h:70 (libsvgtiny: svgtiny\_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Finclude%2Fsvgtiny.h&lang=en#line-70)
@@ -136,9 +133,9 @@ The same shapes occupy the same positions but are painted in the reverse order. 
 svgSource contains a 10 × 20 rectangle at (1, 2) in a 100 × 50 SVG.
 
 ```lmx
-diagram :@image\svg\libsvgtiny\struct_svgtiny_diagram image\svg\svgtiny_create()
+diagram :@image.svg\libsvgtiny\struct_svgtiny_diagram image.svg\svgtiny_create()
 Standard\assert(diagram != 0)
-Standard\assert(image\svg\svgtiny_parse(diagram, @svgSource[0], Standard\strlen(@svgSource[0]), "file:///rectangle.svg", 100, 50) = SvgtinyNative\svgtiny_OK())
+Standard\assert(image.svg\svgtiny_parse(diagram, @svgSource[0], Standard\strlen(@svgSource[0]), "file:///rectangle.svg", 100, 50) = SvgtinyNative\svgtiny_OK())
 Standard\assert(diagram\width = 100 && diagram\height = 50 && diagram\shape_count = 1)
 Standard\assert(diagram\shape[0]\fill = SvgtinyNative\rgb(255, 0, 0))
 Standard\assert(diagram\shape[0]\path_length > 0 && diagram\shape[0]\path[0] = SvgtinyNative\svgtiny_PATH_MOVE())
@@ -146,7 +143,7 @@ Standard\assert(diagram\shape[0]\path_length > 0 && diagram\shape[0]\path[0] = S
 
 The parser returns geometry and fill; no screen pixels are drawn yet.
 
-Example and operations: [more\_data\_svgtiny\_rectangle.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_svgtiny_rectangle.lm3&lang=en#line-9) · [image\\svg\\svgtiny\_create](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76906) · [image\\svg\\svgtiny\_parse](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76896).
+Full example: [more\_data\_svgtiny\_rectangle.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_svgtiny_rectangle.lm3&lang=en#line-9).
 
 <a id="reading-figure-4"></a>
 
@@ -173,14 +170,14 @@ The canvas is filled with one colour before drawing.
 
 ```lmx
 pixels :[12]uint
-canvas :image\olive\Olivec_Canvas image\olive\olivec_canvas(@pixels[0] 4 3 4)
-image\olive\olivec_fill(canvas 0xff000000)
-image\olive\olivec_rect(canvas, -1, 1, 3, 2, 0xff0000ff)
+canvas :image.olive\Olivec_Canvas image.olive\olivec_canvas(@pixels[0] 4 3 4)
+image.olive\olivec_fill(canvas 0xff000000)
+image.olive\olivec_rect(canvas, -1, 1, 3, 2, 0xff0000ff)
 ```
 
 Four pixels of the 3 × 2 rectangle remain on the canvas.
 
-Example and operations: [more\_systems\_olive\_clipped\_rect.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_olive_clipped_rect.lm3&lang=en#line-7) · [image\\olive\\olivec\_canvas](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70495) · [image\\olive\\olivec\_fill](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70439) · [image\\olive\\olivec\_rect](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70413).
+Full example: [more\_systems\_olive\_clipped\_rect.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_olive_clipped_rect.lm3&lang=en#line-7).
 
 <a id="reading-figure-5"></a>
 
@@ -200,17 +197,17 @@ The contour lists four corners of a 2 × 2 square.
 
 ```lmx
 contour :[8]float [0, 0, 2, 0, 2, 2, 0, 2]
-tess :@geo\tessellation\libtess2\TESStesselator geo\tessellation\tessNewTess(0)
+tess :@geo.tessellation\libtess2\TESStesselator geo.tessellation\tessNewTess(0)
 Standard\assert(tess != 0)
-geo\tessellation\tessAddContour(tess 2 @contour[0] 2 * sizeof(float) 4)
-Standard\assert(geo\tessellation\tessTesselate(tess LibTess2Native\oddWinding() LibTess2Native\polygonElements() 3 2 0))
-count :int geo\tessellation\tessGetElementCount(tess)
+geo.tessellation\tessAddContour(tess 2 @contour[0] 2 * sizeof(float) 4)
+Standard\assert(geo.tessellation\tessTesselate(tess LibTess2Native\oddWinding() LibTess2Native\polygonElements() 3 2 0))
+count :int geo.tessellation\tessGetElementCount(tess)
 Standard\assert(count = 2)
 ```
 
 The tessellator returns two triangles; the full example also checks total area 4.
 
-Example and operations: [more\_science\_square\_triangulation.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_square_triangulation.lm3&lang=en#line-8) · [geo\\tessellation\\tessNewTess](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5403) · [geo\\tessellation\\tessAddContour](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5354) · [geo\\tessellation\\tessTesselate](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5391) · [geo\\tessellation\\tessGetElementCount](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5428).
+Full example: [more\_science\_square\_triangulation.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_square_triangulation.lm3&lang=en#line-8).
 
 <a id="reading-figure-6"></a>
 
@@ -317,11 +314,8 @@ Sources, translations and rights
 3. SVG 2: coordinate systems — [All SVG content is drawn inside SVG viewports…](https://www.w3.org/TR/SVG2/coords.html#Introduction).
 
 <details>
-<summary>Related materials (59)</summary>
+<summary>Related materials (56)</summary>
 
-- [LMX adapter: image.lm2:76881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76881)
-- [LMX adapter: image.lm2:76900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76900)
-- [LMX adapter: image.lm2:76911](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76911)
 - [C source: svgtiny.h:66 (libsvgtiny: svgtiny\_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Finclude%2Fsvgtiny.h&lang=en#line-66)
 - [C source: svgtiny.h:67 (libsvgtiny: svgtiny\_parse)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Finclude%2Fsvgtiny.h&lang=en#line-67)
 - [C source: svgtiny.h:70 (libsvgtiny: svgtiny\_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Finclude%2Fsvgtiny.h&lang=en#line-70)

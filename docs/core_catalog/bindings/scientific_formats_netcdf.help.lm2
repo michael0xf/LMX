@@ -38,8 +38,8 @@ C99Help_scientific_formats_netcdf:
     ---
     Fixture:
         entry :[]char "capi_f5aee3a7923cf9c6"
-        adapter :[]char "document\\netcdf\\nc_inq_varid"
-        call :[]char "document\\netcdf\\nc_inq_varid"
+        adapter :[]char "document.netcdf\\nc_inq_varid"
+        call :[]char "document.netcdf\\nc_inq_varid"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "ncid"
@@ -58,7 +58,7 @@ C99Help_scientific_formats_netcdf:
             varidp :@int
             return: int
             run:
-                return: document\netcdf\nc_inq_varid(ncid name varidp)
+                return: document.netcdf\nc_inq_varid(ncid name varidp)
     ---
     Tests:
         file :[]char "scientific_formats_netcdf.help.lm2"

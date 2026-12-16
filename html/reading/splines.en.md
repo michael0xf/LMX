@@ -82,16 +82,16 @@ Both rows show the same curve. Upper markers use equal parameter steps and have 
 The control array stores two 2D points, not four 1D points.
 
 ```lmx
-spline :math\spline\tinyspline\tsBSpline math\spline\ts_bspline_init()
-net :math\spline\tinyspline\tsDeBoorNet math\spline\ts_deboornet_init()
+spline :math.spline\tinyspline\tsBSpline math.spline\ts_bspline_init()
+net :math.spline\tinyspline\tsDeBoorNet math.spline\ts_deboornet_init()
 control :[4]double [0, 0, 4, 8]
-Standard\assert(math\spline\ts_bspline_new(2 2 1 TinySplineNative\clampedSpline() @spline 0) = TinySplineNative\success())
-Standard\assert(math\spline\ts_bspline_set_control_points(@spline @control[0] 0) = TinySplineNative\success())
+Standard\assert(math.spline\ts_bspline_new(2 2 1 TinySplineNative\clampedSpline() @spline 0) = TinySplineNative\success())
+Standard\assert(math.spline\ts_bspline_set_control_points(@spline @control[0] 0) = TinySplineNative\success())
 ```
 
 Degree one connects (0,0) and (4,8) with a straight segment.
 
-Example and operations: [more\_science\_linear\_spline\_point.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_linear_spline_point.lm3&lang=en#line-7) · [math\\spline\\ts\_bspline\_init](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38283) · [math\\spline\\ts\_deboornet\_init](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38293) · [math\\spline\\ts\_bspline\_new](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38272) · [math\\spline\\ts\_bspline\_set\_control\_points](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38104).
+Full example: [more\_science\_linear\_spline\_point.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_linear_spline_point.lm3&lang=en#line-7).
 
 <a id="reading-figure-4"></a>
 
@@ -117,16 +117,16 @@ With control points (0, 0) and (4, 8), degree one and clamped knots that fix the
 The spline has the preceding setup and net is initialized.
 
 ```lmx
-Standard\assert(math\spline\ts_bspline_eval(@spline 0.25 @net 0) = TinySplineNative\success())
-const: point :@double math\spline\ts_deboornet_result_ptr(@net)
-Standard\assert(math\fabs(point[0] - 1) < 1e-12 && math\fabs(point[1] - 2) < 1e-12)
-math\spline\ts_deboornet_free(@net)
-math\spline\ts_bspline_free(@spline)
+Standard\assert(math.spline\ts_bspline_eval(@spline 0.25 @net 0) = TinySplineNative\success())
+const: point :@double math.spline\ts_deboornet_result_ptr(@net)
+Standard\assert(math.fabs(point[0] - 1) < 1e-12 && math.fabs(point[1] - 2) < 1e-12)
+math.spline\ts_deboornet_free(@net)
+math.spline\ts_bspline_free(@spline)
 ```
 
 Parameter 0.25 gives (1,2); the result pointer is used before freeing net.
 
-Example and operations: [more\_science\_linear\_spline\_point.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_linear_spline_point.lm3&lang=en#line-12) · [math\\spline\\ts\_bspline\_eval](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37708) · [math\\spline\\ts\_deboornet\_result\_ptr](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38405) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36711) · [math\\spline\\ts\_deboornet\_free](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38525) · [math\\spline\\ts\_bspline\_free](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38503).
+Full example: [more\_science\_linear\_spline\_point.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_linear_spline_point.lm3&lang=en#line-12).
 
 <a id="reading-figure-5"></a>
 
@@ -148,15 +148,15 @@ This is smoothstep easing, a timing rule, not a B-spline evaluator.
 float:
     elapsed := 1.0
     duration := 4.0
-    fraction := math\linear\smoothstep(0.0 1.0 elapsed / duration)
-    position := math\linear\lerp(10.0 30.0 fraction)
+    fraction := math.linear\smoothstep(0.0 1.0 elapsed / duration)
+    position := math.linear\lerp(10.0 30.0 fraction)
 Standard\assert(fraction = 0.15625)
 Standard\assert(position = 13.125)
 ```
 
 A quarter of the time gives 0.15625 of the path, position 13.125 from 10 to 30.
 
-Example and operations: [cglm-smooth-motion.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-smooth-motion.lm3&lang=en#line-7) · [math\\linear\\smoothstep](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9004) · [math\\linear\\lerp](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9102).
+Full example: [cglm-smooth-motion.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-smooth-motion.lm3&lang=en#line-7).
 
 <a id="reading-figure-6"></a>
 

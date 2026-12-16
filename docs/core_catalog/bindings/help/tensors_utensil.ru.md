@@ -9,12 +9,12 @@
 
 ```lm2
 MeanSquareLoss:
-    prediction :@tensor\utensil\ut_tensor
-    target :@tensor\utensil\ut_tensor
-    gradient :@tensor\utensil\ut_tensor
+    prediction :@tensor.utensil\ut_tensor
+    target :@tensor.utensil\ut_tensor
+    gradient :@tensor.utensil\ut_tensor
     return: float
     run:
-        return: tensor\utensil\ut_mse(prediction target gradient)
+        return: tensor.utensil\ut_mse(prediction target gradient)
 ```
 
 Квадраты разностей равны 0 и 4. Их среднее равно 2.
@@ -65,10 +65,10 @@ static void ew_add ( float * out , const float * a , const float * b , int n )
 **Форма вызова [`ew_add`](../tensor.lm2#L1237):**
 
 ```lm2
-tensor\utensil\ew_add(input_out input_a input_b input_n)
+tensor.utensil\ew_add(input_out input_a input_b input_n)
 ```
 
-**Реализация в заголовке:** [utensil.h:1155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1155) · [Адаптер LMX: tensor.lm2:1224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1224)
+**Реализация в заголовке:** [utensil.h:1155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1155) · [LMX adapter: tensor.lm2:1224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1224)
 
 Источник: [utensil.h:1155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1155) · [LMX adapter: tensor.lm2:1224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1224)
 
@@ -103,10 +103,10 @@ static ut_tensor * ew_binary ( ut_tensor * a , ut_tensor * b , const char * kern
 **Форма вызова [`ew_binary`](../tensor.lm2#L2062):**
 
 ```lm2
-tensor\utensil\ew_binary(input_a input_b input_kern input_fn)
+tensor.utensil\ew_binary(input_a input_b input_kern input_fn)
 ```
 
-**Реализация в заголовке:** [utensil.h:1182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1182) · [Адаптер LMX: tensor.lm2:2047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2047)
+**Реализация в заголовке:** [utensil.h:1182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1182) · [LMX adapter: tensor.lm2:2047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2047)
 
 Источник: [utensil.h:1182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1182) · [LMX adapter: tensor.lm2:2047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2047)
 
@@ -139,10 +139,10 @@ static void ew_div ( float * out , const float * a , const float * b , int n )
 **Форма вызова [`ew_div`](../tensor.lm2#L1249):**
 
 ```lm2
-tensor\utensil\ew_div(input_out input_a input_b input_n)
+tensor.utensil\ew_div(input_out input_a input_b input_n)
 ```
 
-**Реализация в заголовке:** [utensil.h:1164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1164) · [Адаптер LMX: tensor.lm2:1224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1224)
+**Реализация в заголовке:** [utensil.h:1164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1164) · [LMX adapter: tensor.lm2:1224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1224)
 
 Источник: [utensil.h:1164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1164) · [LMX adapter: tensor.lm2:1224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1224)
 
@@ -174,10 +174,10 @@ static void ew_exp ( float * out , const float * a , int n )
 **Форма вызова [`ew_exp`](../tensor.lm2#L1290):**
 
 ```lm2
-tensor\utensil\ew_exp(input_out input_a input_n)
+tensor.utensil\ew_exp(input_out input_a input_n)
 ```
 
-**Реализация в заголовке:** [utensil.h:1134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1134) · [Адаптер LMX: tensor.lm2:1278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1278)
+**Реализация в заголовке:** [utensil.h:1134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1134) · [LMX adapter: tensor.lm2:1278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1278)
 
 Источник: [utensil.h:1134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1134) · [LMX adapter: tensor.lm2:1278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1278)
 
@@ -209,10 +209,10 @@ static void ew_hardsigmoid ( float * out , const float * a , int n )
 **Форма вызова [`ew_hardsigmoid`](../tensor.lm2#L1301):**
 
 ```lm2
-tensor\utensil\ew_hardsigmoid(input_out input_a input_n)
+tensor.utensil\ew_hardsigmoid(input_out input_a input_n)
 ```
 
-**Реализация в заголовке:** [utensil.h:1149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1149) · [Адаптер LMX: tensor.lm2:1278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1278)
+**Реализация в заголовке:** [utensil.h:1149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1149) · [LMX adapter: tensor.lm2:1278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1278)
 
 Источник: [utensil.h:1149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1149) · [LMX adapter: tensor.lm2:1278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1278)
 
@@ -244,10 +244,10 @@ static void ew_hardswish ( float * out , const float * a , int n )
 **Форма вызова [`ew_hardswish`](../tensor.lm2#L1312):**
 
 ```lm2
-tensor\utensil\ew_hardswish(input_out input_a input_n)
+tensor.utensil\ew_hardswish(input_out input_a input_n)
 ```
 
-**Реализация в заголовке:** [utensil.h:1152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1152) · [Адаптер LMX: tensor.lm2:1278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1278)
+**Реализация в заголовке:** [utensil.h:1152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1152) · [LMX adapter: tensor.lm2:1278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1278)
 
 Источник: [utensil.h:1152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1152) · [LMX adapter: tensor.lm2:1278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1278)
 
@@ -280,10 +280,10 @@ static void ew_mul ( float * out , const float * a , const float * b , int n )
 **Форма вызова [`ew_mul`](../tensor.lm2#L1261):**
 
 ```lm2
-tensor\utensil\ew_mul(input_out input_a input_b input_n)
+tensor.utensil\ew_mul(input_out input_a input_b input_n)
 ```
 
-**Реализация в заголовке:** [utensil.h:1161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1161) · [Адаптер LMX: tensor.lm2:1224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1224)
+**Реализация в заголовке:** [utensil.h:1161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1161) · [LMX adapter: tensor.lm2:1224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1224)
 
 Источник: [utensil.h:1161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1161) · [LMX adapter: tensor.lm2:1224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1224)
 
@@ -315,10 +315,10 @@ static void ew_neg ( float * out , const float * a , int n )
 **Форма вызова [`ew_neg`](../tensor.lm2#L1323):**
 
 ```lm2
-tensor\utensil\ew_neg(input_out input_a input_n)
+tensor.utensil\ew_neg(input_out input_a input_n)
 ```
 
-**Реализация в заголовке:** [utensil.h:1131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1131) · [Адаптер LMX: tensor.lm2:1278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1278)
+**Реализация в заголовке:** [utensil.h:1131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1131) · [LMX adapter: tensor.lm2:1278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1278)
 
 Источник: [utensil.h:1131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1131) · [LMX adapter: tensor.lm2:1278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1278)
 
@@ -350,10 +350,10 @@ static void ew_relu ( float * out , const float * a , int n )
 **Форма вызова [`ew_relu`](../tensor.lm2#L1334):**
 
 ```lm2
-tensor\utensil\ew_relu(input_out input_a input_n)
+tensor.utensil\ew_relu(input_out input_a input_n)
 ```
 
-**Реализация в заголовке:** [utensil.h:1143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1143) · [Адаптер LMX: tensor.lm2:1278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1278)
+**Реализация в заголовке:** [utensil.h:1143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1143) · [LMX adapter: tensor.lm2:1278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1278)
 
 Источник: [utensil.h:1143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1143) · [LMX adapter: tensor.lm2:1278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1278)
 
@@ -385,10 +385,10 @@ static void ew_relu6 ( float * out , const float * a , int n )
 **Форма вызова [`ew_relu6`](../tensor.lm2#L1345):**
 
 ```lm2
-tensor\utensil\ew_relu6(input_out input_a input_n)
+tensor.utensil\ew_relu6(input_out input_a input_n)
 ```
 
-**Реализация в заголовке:** [utensil.h:1146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1146) · [Адаптер LMX: tensor.lm2:1278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1278)
+**Реализация в заголовке:** [utensil.h:1146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1146) · [LMX adapter: tensor.lm2:1278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1278)
 
 Источник: [utensil.h:1146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1146) · [LMX adapter: tensor.lm2:1278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1278)
 
@@ -420,10 +420,10 @@ static void ew_sigmoid ( float * out , const float * a , int n )
 **Форма вызова [`ew_sigmoid`](../tensor.lm2#L1356):**
 
 ```lm2
-tensor\utensil\ew_sigmoid(input_out input_a input_n)
+tensor.utensil\ew_sigmoid(input_out input_a input_n)
 ```
 
-**Реализация в заголовке:** [utensil.h:1137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1137) · [Адаптер LMX: tensor.lm2:1278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1278)
+**Реализация в заголовке:** [utensil.h:1137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1137) · [LMX adapter: tensor.lm2:1278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1278)
 
 Источник: [utensil.h:1137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1137) · [LMX adapter: tensor.lm2:1278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1278)
 
@@ -456,10 +456,10 @@ static void ew_sub ( float * out , const float * a , const float * b , int n )
 **Форма вызова [`ew_sub`](../tensor.lm2#L1273):**
 
 ```lm2
-tensor\utensil\ew_sub(input_out input_a input_b input_n)
+tensor.utensil\ew_sub(input_out input_a input_b input_n)
 ```
 
-**Реализация в заголовке:** [utensil.h:1158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1158) · [Адаптер LMX: tensor.lm2:1224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1224)
+**Реализация в заголовке:** [utensil.h:1158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1158) · [LMX adapter: tensor.lm2:1224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1224)
 
 Источник: [utensil.h:1158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1158) · [LMX adapter: tensor.lm2:1224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1224)
 
@@ -491,10 +491,10 @@ static void ew_tanh ( float * out , const float * a , int n )
 **Форма вызова [`ew_tanh`](../tensor.lm2#L1367):**
 
 ```lm2
-tensor\utensil\ew_tanh(input_out input_a input_n)
+tensor.utensil\ew_tanh(input_out input_a input_n)
 ```
 
-**Реализация в заголовке:** [utensil.h:1140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1140) · [Адаптер LMX: tensor.lm2:1278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1278)
+**Реализация в заголовке:** [utensil.h:1140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1140) · [LMX adapter: tensor.lm2:1278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1278)
 
 Источник: [utensil.h:1140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1140) · [LMX adapter: tensor.lm2:1278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1278)
 
@@ -528,10 +528,10 @@ static ut_tensor * ew_unary ( ut_tensor * a , const char * kern , void ( * fn ) 
 **Форма вызова [`ew_unary`](../tensor.lm2#L1825):**
 
 ```lm2
-tensor\utensil\ew_unary(input_a input_kern input_fn)
+tensor.utensil\ew_unary(input_a input_kern input_fn)
 ```
 
-**Реализация в заголовке:** [utensil.h:1167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1167) · [Адаптер LMX: tensor.lm2:1811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1811)
+**Реализация в заголовке:** [utensil.h:1167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1167) · [LMX adapter: tensor.lm2:1811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1811)
 
 Источник: [utensil.h:1167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1167) · [LMX adapter: tensor.lm2:1811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1811)
 
@@ -568,10 +568,10 @@ static void gemm ( const float * a , const float * b , float * c , int m , int n
 **Форма вызова [`gemm`](../tensor.lm2#L1007):**
 
 ```lm2
-tensor\utensil\gemm(input_a input_b input_c input_m input_n input_k input_ta input_tb)
+tensor.utensil\gemm(input_a input_b input_c input_m input_n input_k input_ta input_tb)
 ```
 
-**Реализация в заголовке:** [utensil.h:1235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1235) · [Адаптер LMX: tensor.lm2:989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-989)
+**Реализация в заголовке:** [utensil.h:1235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1235) · [LMX adapter: tensor.lm2:989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-989)
 
 Источник: [utensil.h:1235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1235) · [LMX adapter: tensor.lm2:989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-989)
 
@@ -609,10 +609,10 @@ ut_adam ut_adam_alloc ( ut_tensor * * params , int n , float lr , float beta1 , 
 **Форма вызова [`ut_adam_alloc`](../tensor.lm2#L1408):**
 
 ```lm2
-tensor\utensil\ut_adam_alloc(input_params input_n input_lr input_beta1 input_beta2 input_eps input_wd)
+tensor.utensil\ut_adam_alloc(input_params input_n input_lr input_beta1 input_beta2 input_eps input_wd)
 ```
 
-**Реализация в заголовке:** [utensil.h:2879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2879) · [Адаптер LMX: tensor.lm2:1391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1391)
+**Реализация в заголовке:** [utensil.h:2879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2879) · [LMX adapter: tensor.lm2:1391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1391)
 
 Источник: [utensil.h:2879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2879) · [LMX adapter: tensor.lm2:1391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1391)
 
@@ -642,10 +642,10 @@ void ut_adam_free ( ut_adam * o )
 **Форма вызова [`ut_adam_free`](../tensor.lm2#L2134):**
 
 ```lm2
-tensor\utensil\ut_adam_free(input_o)
+tensor.utensil\ut_adam_free(input_o)
 ```
 
-**Реализация в заголовке:** [utensil.h:2924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2924) · [Адаптер LMX: tensor.lm2:2125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2125)
+**Реализация в заголовке:** [utensil.h:2924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2924) · [LMX adapter: tensor.lm2:2125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2125)
 
 Источник: [utensil.h:2924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2924) · [LMX adapter: tensor.lm2:2125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2125)
 
@@ -676,10 +676,10 @@ void ut_adam_step ( ut_adam * o , float clip )
 **Форма вызова [`ut_adam_step`](../tensor.lm2#L1424):**
 
 ```lm2
-tensor\utensil\ut_adam_step(input_o input_clip)
+tensor.utensil\ut_adam_step(input_o input_clip)
 ```
 
-**Реализация в заголовке:** [utensil.h:2898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2898) · [Адаптер LMX: tensor.lm2:1413](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1413)
+**Реализация в заголовке:** [utensil.h:2898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2898) · [LMX adapter: tensor.lm2:1413](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1413)
 
 Источник: [utensil.h:2898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2898) · [LMX adapter: tensor.lm2:1413](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1413)
 
@@ -712,10 +712,10 @@ ut_tensor * ut_add ( ut_tensor * a , ut_tensor * b )
 **Форма вызова [`ut_add`](../tensor.lm2#L2452):**
 
 ```lm2
-tensor\utensil\ut_add(input_a input_b)
+tensor.utensil\ut_add(input_a input_b)
 ```
 
-**Реализация в заголовке:** [utensil.h:1209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1209) · [Адаптер LMX: tensor.lm2:2442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2442)
+**Реализация в заголовке:** [utensil.h:1209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1209) · [LMX adapter: tensor.lm2:2442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2442)
 
 Источник: [utensil.h:1209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1209) · [LMX adapter: tensor.lm2:2442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2442)
 
@@ -749,10 +749,10 @@ ut_tensor * ut_alloc ( int ndim , const int * dim , ut_dev dev )
 **Форма вызова [`ut_alloc`](../tensor.lm2#L1061):**
 
 ```lm2
-tensor\utensil\ut_alloc(input_ndim input_dim input_dev)
+tensor.utensil\ut_alloc(input_ndim input_dim input_dev)
 ```
 
-**Реализация в заголовке:** [utensil.h:993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-993) · [Адаптер LMX: tensor.lm2:1048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1048)
+**Реализация в заголовке:** [utensil.h:993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-993) · [LMX adapter: tensor.lm2:1048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1048)
 
 Источник: [utensil.h:993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-993) · [LMX adapter: tensor.lm2:1048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1048)
 
@@ -790,10 +790,10 @@ ut_tensor * ut_avgpool2d ( ut_tensor * x , int kh , int kw , int stride , int pa
 **Форма вызова [`ut_avgpool2d`](../tensor.lm2#L1962):**
 
 ```lm2
-tensor\utensil\ut_avgpool2d(input_x input_kh input_kw input_stride input_pad)
+tensor.utensil\ut_avgpool2d(input_x input_kh input_kw input_stride input_pad)
 ```
 
-**Реализация в заголовке:** [utensil.h:2691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2691) · [Адаптер LMX: tensor.lm2:1947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1947)
+**Реализация в заголовке:** [utensil.h:2691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2691) · [LMX adapter: tensor.lm2:1947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1947)
 
 Источник: [utensil.h:2689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2689) · [LMX adapter: tensor.lm2:1947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1947) · [utensil.h:2691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2691) · [LMX adapter: tensor.lm2:1947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1947)
 
@@ -833,10 +833,10 @@ ut_tensor * ut_avgpool2d_backward ( ut_tensor * grad_out , int N , int C , int H
 **Форма вызова [`ut_avgpool2d_backward`](../tensor.lm2#L2020):**
 
 ```lm2
-tensor\utensil\ut_avgpool2d_backward(input_grad_out input_N input_C input_H input_W input_kh input_kw input_stride input_pad)
+tensor.utensil\ut_avgpool2d_backward(input_grad_out input_N input_C input_H input_W input_kh input_kw input_stride input_pad)
 ```
 
-**Реализация в заголовке:** [utensil.h:2713](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2713) · [Адаптер LMX: tensor.lm2:2002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2002)
+**Реализация в заголовке:** [utensil.h:2713](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2713) · [LMX adapter: tensor.lm2:2002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2002)
 
 Источник: [utensil.h:2713](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2713) · [LMX adapter: tensor.lm2:2002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2002)
 
@@ -869,10 +869,10 @@ ut_batchnorm2d ut_batchnorm2d_alloc ( int c , ut_dev dev )
 **Форма вызова [`ut_batchnorm2d_alloc`](../tensor.lm2#L1204):**
 
 ```lm2
-tensor\utensil\ut_batchnorm2d_alloc(input_c input_dev)
+tensor.utensil\ut_batchnorm2d_alloc(input_c input_dev)
 ```
 
-**Реализация в заголовке:** [utensil.h:2373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2373) · [Адаптер LMX: tensor.lm2:1193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1193)
+**Реализация в заголовке:** [utensil.h:2373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2373) · [LMX adapter: tensor.lm2:1193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1193)
 
 Источник: [utensil.h:2373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2373) · [LMX adapter: tensor.lm2:1193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1193)
 
@@ -908,10 +908,10 @@ ut_tensor * ut_batchnorm2d_backward ( ut_batchnorm2d * l , ut_batchnorm2d_cache 
 **Форма вызова [`ut_batchnorm2d_backward`](../tensor.lm2#L1446):**
 
 ```lm2
-tensor\utensil\ut_batchnorm2d_backward(input_l input_cache input_grad_out input_dW input_db)
+tensor.utensil\ut_batchnorm2d_backward(input_l input_cache input_grad_out input_dW input_db)
 ```
 
-**Реализация в заголовке:** [utensil.h:2497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2497) · [Адаптер LMX: tensor.lm2:1429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1429)
+**Реализация в заголовке:** [utensil.h:2497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2497) · [LMX adapter: tensor.lm2:1429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1429)
 
 Источник: [utensil.h:2497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2497) · [LMX adapter: tensor.lm2:1429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1429) · [utensil.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-112) · [LMX adapter: tensor.lm2:1429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1429) · [utensil.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-103) · [LMX adapter: tensor.lm2:1429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1429)
 
@@ -941,10 +941,10 @@ void ut_batchnorm2d_cache_free ( ut_batchnorm2d_cache * c )
 **Форма вызова [`ut_batchnorm2d_cache_free`](../tensor.lm2#L2162):**
 
 ```lm2
-tensor\utensil\ut_batchnorm2d_cache_free(input_c)
+tensor.utensil\ut_batchnorm2d_cache_free(input_c)
 ```
 
-**Реализация в заголовке:** [utensil.h:2573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2573) · [Адаптер LMX: tensor.lm2:2153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2153)
+**Реализация в заголовке:** [utensil.h:2573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2573) · [LMX adapter: tensor.lm2:2153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2153)
 
 Источник: [utensil.h:2573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2573) · [LMX adapter: tensor.lm2:2153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2153) · [utensil.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-112) · [LMX adapter: tensor.lm2:2153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2153)
 
@@ -981,10 +981,10 @@ ut_tensor * ut_batchnorm2d_forward ( ut_batchnorm2d * l , ut_tensor * x , bool t
 **Форма вызова [`ut_batchnorm2d_forward`](../tensor.lm2#L1471):**
 
 ```lm2
-tensor\utensil\ut_batchnorm2d_forward(input_l input_x input_training input_cache)
+tensor.utensil\ut_batchnorm2d_forward(input_l input_x input_training input_cache)
 ```
 
-**Реализация в заголовке:** [utensil.h:2392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2392) · [Адаптер LMX: tensor.lm2:1451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1451)
+**Реализация в заголовке:** [utensil.h:2392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2392) · [LMX adapter: tensor.lm2:1451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1451)
 
 Источник: [utensil.h:2389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2389) · [LMX adapter: tensor.lm2:1451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1451) · [utensil.h:2392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2392) · [LMX adapter: tensor.lm2:1451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1451) · [utensil.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-112) · [LMX adapter: tensor.lm2:1451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1451) · [utensil.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-103) · [LMX adapter: tensor.lm2:1451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1451)
 
@@ -1014,10 +1014,10 @@ void ut_batchnorm2d_free ( ut_batchnorm2d * l )
 **Форма вызова [`ut_batchnorm2d_free`](../tensor.lm2#L2148):**
 
 ```lm2
-tensor\utensil\ut_batchnorm2d_free(input_l)
+tensor.utensil\ut_batchnorm2d_free(input_l)
 ```
 
-**Реализация в заголовке:** [utensil.h:2577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2577) · [Адаптер LMX: tensor.lm2:2139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2139)
+**Реализация в заголовке:** [utensil.h:2577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2577) · [LMX adapter: tensor.lm2:2139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2139)
 
 Источник: [utensil.h:2577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2577) · [LMX adapter: tensor.lm2:2139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2139) · [utensil.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-103) · [LMX adapter: tensor.lm2:2139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2139)
 
@@ -1049,7 +1049,7 @@ ut_tensor * ut_clone ( ut_tensor * t )
 **Форма вызова [`ut_clone`](../tensor.lm2#L2544):**
 
 ```lm2
-tensor\utensil\ut_clone(input_t)
+tensor.utensil\ut_clone(input_t)
 ```
 
 <a id="worked-capi_8dbff3b9f9b59fd7"></a>
@@ -1058,13 +1058,13 @@ tensor\utensil\ut_clone(input_t)
 Сохраним адрес, возвращённый `ut_clone`, и проверим его перед обращением к данным.
 
 ```lm2
-address :@tensor\utensil\ut_tensor tensor\utensil\ut_clone(t)
+address :@tensor.utensil\ut_tensor tensor.utensil\ut_clone(t)
 hasAddress :int (address != 0)
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
-**Реализация в заголовке:** [utensil.h:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1027) · [Адаптер LMX: tensor.lm2:2535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2535)
+**Реализация в заголовке:** [utensil.h:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1027) · [LMX adapter: tensor.lm2:2535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2535)
 
 Источник: [utensil.h:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1027) · [LMX adapter: tensor.lm2:2535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2535)
 
@@ -1104,10 +1104,10 @@ ut_tensor * ut_col2im ( ut_tensor * col , int N , int C , int H , int W , int kh
 **Форма вызова [`ut_col2im`](../tensor.lm2#L1998):**
 
 ```lm2
-tensor\utensil\ut_col2im(input_col input_N input_C input_H input_W input_kh input_kw input_stride input_pad)
+tensor.utensil\ut_col2im(input_col input_N input_C input_H input_W input_kh input_kw input_stride input_pad)
 ```
 
-**Реализация в заголовке:** [utensil.h:1636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1636) · [Адаптер LMX: tensor.lm2:1980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1980)
+**Реализация в заголовке:** [utensil.h:1636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1636) · [LMX adapter: tensor.lm2:1980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1980)
 
 Источник: [utensil.h:1636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1636) · [LMX adapter: tensor.lm2:1980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1980)
 
@@ -1145,10 +1145,10 @@ ut_conv1d ut_conv1d_alloc ( int in_c , int out_c , int kw , int stride , int pad
 **Форма вызова [`ut_conv1d_alloc`](../tensor.lm2#L1127):**
 
 ```lm2
-tensor\utensil\ut_conv1d_alloc(input_in_c input_out_c input_kw input_stride input_pad input_bias input_dev)
+tensor.utensil\ut_conv1d_alloc(input_in_c input_out_c input_kw input_stride input_pad input_bias input_dev)
 ```
 
-**Реализация в заголовке:** [utensil.h:1676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1676) · [Адаптер LMX: tensor.lm2:1110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1110)
+**Реализация в заголовке:** [utensil.h:1676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1676) · [LMX adapter: tensor.lm2:1110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1110)
 
 Источник: [utensil.h:1676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1676) · [LMX adapter: tensor.lm2:1110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1110)
 
@@ -1184,10 +1184,10 @@ ut_tensor * ut_conv1d_backward ( ut_conv1d * l , ut_conv1d_cache * cache , ut_te
 **Форма вызова [`ut_conv1d_backward`](../tensor.lm2#L1492):**
 
 ```lm2
-tensor\utensil\ut_conv1d_backward(input_l input_cache input_grad_out input_dW input_db)
+tensor.utensil\ut_conv1d_backward(input_l input_cache input_grad_out input_dW input_db)
 ```
 
-**Реализация в заголовке:** [utensil.h:1723](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1723) · [Адаптер LMX: tensor.lm2:1476](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1476)
+**Реализация в заголовке:** [utensil.h:1723](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1723) · [LMX adapter: tensor.lm2:1476](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1476)
 
 Источник: [utensil.h:1723](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1723) · [LMX adapter: tensor.lm2:1476](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1476) · [utensil.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-57) · [LMX adapter: tensor.lm2:1476](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1476) · [utensil.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-51) · [LMX adapter: tensor.lm2:1476](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1476)
 
@@ -1217,10 +1217,10 @@ void ut_conv1d_cache_free ( ut_conv1d_cache * c )
 **Форма вызова [`ut_conv1d_cache_free`](../tensor.lm2#L2189):**
 
 ```lm2
-tensor\utensil\ut_conv1d_cache_free(input_c)
+tensor.utensil\ut_conv1d_cache_free(input_c)
 ```
 
-**Реализация в заголовке:** [utensil.h:1768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1768) · [Адаптер LMX: tensor.lm2:2181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2181)
+**Реализация в заголовке:** [utensil.h:1768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1768) · [LMX adapter: tensor.lm2:2181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2181)
 
 Источник: [utensil.h:1768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1768) · [LMX adapter: tensor.lm2:2181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2181) · [utensil.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-57) · [LMX adapter: tensor.lm2:2181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2181)
 
@@ -1254,10 +1254,10 @@ ut_tensor * ut_conv1d_forward ( ut_conv1d * l , ut_tensor * x , ut_conv1d_cache 
 **Форма вызова [`ut_conv1d_forward`](../tensor.lm2#L1511):**
 
 ```lm2
-tensor\utensil\ut_conv1d_forward(input_l input_x input_cache)
+tensor.utensil\ut_conv1d_forward(input_l input_x input_cache)
 ```
 
-**Реализация в заголовке:** [utensil.h:1685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1685) · [Адаптер LMX: tensor.lm2:1497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1497)
+**Реализация в заголовке:** [utensil.h:1685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1685) · [LMX adapter: tensor.lm2:1497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1497)
 
 Источник: [utensil.h:1684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1684) · [LMX adapter: tensor.lm2:1497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1497) · [utensil.h:1685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1685) · [LMX adapter: tensor.lm2:1497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1497) · [utensil.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-57) · [LMX adapter: tensor.lm2:1497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1497) · [utensil.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-51) · [LMX adapter: tensor.lm2:1497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1497)
 
@@ -1287,10 +1287,10 @@ void ut_conv1d_free ( ut_conv1d * l )
 **Форма вызова [`ut_conv1d_free`](../tensor.lm2#L2176):**
 
 ```lm2
-tensor\utensil\ut_conv1d_free(input_l)
+tensor.utensil\ut_conv1d_free(input_l)
 ```
 
-**Реализация в заголовке:** [utensil.h:1772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1772) · [Адаптер LMX: tensor.lm2:2167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2167)
+**Реализация в заголовке:** [utensil.h:1772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1772) · [LMX adapter: tensor.lm2:2167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2167)
 
 Источник: [utensil.h:1772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1772) · [LMX adapter: tensor.lm2:2167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2167) · [utensil.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-51) · [LMX adapter: tensor.lm2:2167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2167)
 
@@ -1329,10 +1329,10 @@ ut_conv2d ut_conv2d_alloc ( int in_c , int out_c , int kh , int kw , int stride 
 **Форма вызова [`ut_conv2d_alloc`](../tensor.lm2#L1084):**
 
 ```lm2
-tensor\utensil\ut_conv2d_alloc(input_in_c input_out_c input_kh input_kw input_stride input_pad input_bias input_dev)
+tensor.utensil\ut_conv2d_alloc(input_in_c input_out_c input_kh input_kw input_stride input_pad input_bias input_dev)
 ```
 
-**Реализация в заголовке:** [utensil.h:2023](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2023) · [Адаптер LMX: tensor.lm2:1066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1066)
+**Реализация в заголовке:** [utensil.h:2023](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2023) · [LMX adapter: tensor.lm2:1066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1066)
 
 Источник: [utensil.h:2023](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2023) · [LMX adapter: tensor.lm2:1066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1066)
 
@@ -1368,10 +1368,10 @@ ut_tensor * ut_conv2d_backward ( ut_conv2d * l , ut_conv2d_cache * cache , ut_te
 **Форма вызова [`ut_conv2d_backward`](../tensor.lm2#L1532):**
 
 ```lm2
-tensor\utensil\ut_conv2d_backward(input_l input_cache input_grad_out input_dW input_db)
+tensor.utensil\ut_conv2d_backward(input_l input_cache input_grad_out input_dW input_db)
 ```
 
-**Реализация в заголовке:** [utensil.h:2110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2110) · [Адаптер LMX: tensor.lm2:1516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1516)
+**Реализация в заголовке:** [utensil.h:2110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2110) · [LMX adapter: tensor.lm2:1516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1516)
 
 Источник: [utensil.h:2110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2110) · [LMX adapter: tensor.lm2:1516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1516) · [utensil.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-88) · [LMX adapter: tensor.lm2:1516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1516) · [utensil.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-81) · [LMX adapter: tensor.lm2:1516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1516)
 
@@ -1401,10 +1401,10 @@ void ut_conv2d_cache_free ( ut_conv2d_cache * c )
 **Форма вызова [`ut_conv2d_cache_free`](../tensor.lm2#L2216):**
 
 ```lm2
-tensor\utensil\ut_conv2d_cache_free(input_c)
+tensor.utensil\ut_conv2d_cache_free(input_c)
 ```
 
-**Реализация в заголовке:** [utensil.h:2196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2196) · [Адаптер LMX: tensor.lm2:2208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2208)
+**Реализация в заголовке:** [utensil.h:2196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2196) · [LMX adapter: tensor.lm2:2208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2208)
 
 Источник: [utensil.h:2196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2196) · [LMX adapter: tensor.lm2:2208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2208) · [utensil.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-88) · [LMX adapter: tensor.lm2:2208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2208)
 
@@ -1438,10 +1438,10 @@ ut_tensor * ut_conv2d_forward ( ut_conv2d * l , ut_tensor * x , ut_conv2d_cache 
 **Форма вызова [`ut_conv2d_forward`](../tensor.lm2#L1551):**
 
 ```lm2
-tensor\utensil\ut_conv2d_forward(input_l input_x input_cache)
+tensor.utensil\ut_conv2d_forward(input_l input_x input_cache)
 ```
 
-**Реализация в заголовке:** [utensil.h:2033](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2033) · [Адаптер LMX: tensor.lm2:1537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1537)
+**Реализация в заголовке:** [utensil.h:2033](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2033) · [LMX adapter: tensor.lm2:1537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1537)
 
 Источник: [utensil.h:2032](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2032) · [LMX adapter: tensor.lm2:1537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1537) · [utensil.h:2033](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2033) · [LMX adapter: tensor.lm2:1537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1537) · [utensil.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-88) · [LMX adapter: tensor.lm2:1537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1537) · [utensil.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-81) · [LMX adapter: tensor.lm2:1537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1537)
 
@@ -1471,10 +1471,10 @@ void ut_conv2d_free ( ut_conv2d * l )
 **Форма вызова [`ut_conv2d_free`](../tensor.lm2#L2203):**
 
 ```lm2
-tensor\utensil\ut_conv2d_free(input_l)
+tensor.utensil\ut_conv2d_free(input_l)
 ```
 
-**Реализация в заголовке:** [utensil.h:2201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2201) · [Адаптер LMX: tensor.lm2:2194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2194)
+**Реализация в заголовке:** [utensil.h:2201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2201) · [LMX adapter: tensor.lm2:2194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2194)
 
 Источник: [utensil.h:2201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2201) · [LMX adapter: tensor.lm2:2194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2194) · [utensil.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-81) · [LMX adapter: tensor.lm2:2194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2194)
 
@@ -1508,10 +1508,10 @@ float ut_cross_entropy ( ut_tensor * logits , const int * labels , ut_tensor * g
 **Форма вызова [`ut_cross_entropy`](../tensor.lm2#L1843):**
 
 ```lm2
-tensor\utensil\ut_cross_entropy(input_logits input_labels input_grad_in)
+tensor.utensil\ut_cross_entropy(input_logits input_labels input_grad_in)
 ```
 
-**Реализация в заголовке:** [utensil.h:2784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2784) · [Адаптер LMX: tensor.lm2:1830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1830)
+**Реализация в заголовке:** [utensil.h:2784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2784) · [LMX adapter: tensor.lm2:1830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1830)
 
 Источник: [utensil.h:2784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2784) · [LMX adapter: tensor.lm2:1830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1830)
 
@@ -1544,10 +1544,10 @@ ut_tensor * ut_div ( ut_tensor * a , ut_tensor * b )
 **Форма вызова [`ut_div`](../tensor.lm2#L2462):**
 
 ```lm2
-tensor\utensil\ut_div(input_a input_b)
+tensor.utensil\ut_div(input_a input_b)
 ```
 
-**Реализация в заголовке:** [utensil.h:1212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1212) · [Адаптер LMX: tensor.lm2:2442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2442)
+**Реализация в заголовке:** [utensil.h:1212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1212) · [LMX adapter: tensor.lm2:2442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2442)
 
 Источник: [utensil.h:1212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1212) · [LMX adapter: tensor.lm2:2442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2442)
 
@@ -1585,10 +1585,10 @@ ut_dwconv2d ut_dwconv2d_alloc ( int c , int kh , int kw , int stride , int pad ,
 **Форма вызова [`ut_dwconv2d_alloc`](../tensor.lm2#L1106):**
 
 ```lm2
-tensor\utensil\ut_dwconv2d_alloc(input_c input_kh input_kw input_stride input_pad input_bias input_dev)
+tensor.utensil\ut_dwconv2d_alloc(input_c input_kh input_kw input_stride input_pad input_bias input_dev)
 ```
 
-**Реализация в заголовке:** [utensil.h:2213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2213) · [Адаптер LMX: tensor.lm2:1089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1089)
+**Реализация в заголовке:** [utensil.h:2213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2213) · [LMX adapter: tensor.lm2:1089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1089)
 
 Источник: [utensil.h:2213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2213) · [LMX adapter: tensor.lm2:1089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1089)
 
@@ -1624,10 +1624,10 @@ ut_tensor * ut_dwconv2d_backward ( ut_dwconv2d * l , ut_dwconv2d_cache * cache ,
 **Форма вызова [`ut_dwconv2d_backward`](../tensor.lm2#L1571):**
 
 ```lm2
-tensor\utensil\ut_dwconv2d_backward(input_l input_cache input_grad_out input_dW input_db)
+tensor.utensil\ut_dwconv2d_backward(input_l input_cache input_grad_out input_dW input_db)
 ```
 
-**Реализация в заголовке:** [utensil.h:2283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2283) · [Адаптер LMX: tensor.lm2:1556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1556)
+**Реализация в заголовке:** [utensil.h:2283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2283) · [LMX adapter: tensor.lm2:1556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1556)
 
 Источник: [utensil.h:2283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2283) · [LMX adapter: tensor.lm2:1556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1556) · [utensil.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-99) · [LMX adapter: tensor.lm2:1556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1556) · [utensil.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-93) · [LMX adapter: tensor.lm2:1556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1556)
 
@@ -1657,10 +1657,10 @@ void ut_dwconv2d_cache_free ( ut_dwconv2d_cache * c )
 **Форма вызова [`ut_dwconv2d_cache_free`](../tensor.lm2#L2242):**
 
 ```lm2
-tensor\utensil\ut_dwconv2d_cache_free(input_c)
+tensor.utensil\ut_dwconv2d_cache_free(input_c)
 ```
 
-**Реализация в заголовке:** [utensil.h:2361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2361) · [Адаптер LMX: tensor.lm2:2234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2234)
+**Реализация в заголовке:** [utensil.h:2361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2361) · [LMX adapter: tensor.lm2:2234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2234)
 
 Источник: [utensil.h:2361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2361) · [LMX adapter: tensor.lm2:2234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2234) · [utensil.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-99) · [LMX adapter: tensor.lm2:2234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2234)
 
@@ -1696,10 +1696,10 @@ ut_tensor * ut_dwconv2d_forward ( ut_dwconv2d * l , ut_tensor * x , ut_dwconv2d_
 **Форма вызова [`ut_dwconv2d_forward`](../tensor.lm2#L1591):**
 
 ```lm2
-tensor\utensil\ut_dwconv2d_forward(input_l input_x input_cache)
+tensor.utensil\ut_dwconv2d_forward(input_l input_x input_cache)
 ```
 
-**Реализация в заголовке:** [utensil.h:2224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2224) · [Адаптер LMX: tensor.lm2:1576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1576)
+**Реализация в заголовке:** [utensil.h:2224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2224) · [LMX adapter: tensor.lm2:1576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1576)
 
 Источник: [utensil.h:2221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2221) · [LMX adapter: tensor.lm2:1576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1576) · [utensil.h:2224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2224) · [LMX adapter: tensor.lm2:1576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1576) · [utensil.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-99) · [LMX adapter: tensor.lm2:1576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1576) · [utensil.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-93) · [LMX adapter: tensor.lm2:1576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1576)
 
@@ -1729,10 +1729,10 @@ void ut_dwconv2d_free ( ut_dwconv2d * l )
 **Форма вызова [`ut_dwconv2d_free`](../tensor.lm2#L2229):**
 
 ```lm2
-tensor\utensil\ut_dwconv2d_free(input_l)
+tensor.utensil\ut_dwconv2d_free(input_l)
 ```
 
-**Реализация в заголовке:** [utensil.h:2365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2365) · [Адаптер LMX: tensor.lm2:2221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2221)
+**Реализация в заголовке:** [utensil.h:2365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2365) · [LMX adapter: tensor.lm2:2221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2221)
 
 Источник: [utensil.h:2365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2365) · [LMX adapter: tensor.lm2:2221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2221) · [utensil.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-93) · [LMX adapter: tensor.lm2:2221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2221)
 
@@ -1764,10 +1764,10 @@ ut_tensor * ut_exp ( ut_tensor * a )
 **Форма вызова [`ut_exp`](../tensor.lm2#L2375):**
 
 ```lm2
-tensor\utensil\ut_exp(input_a)
+tensor.utensil\ut_exp(input_a)
 ```
 
-**Реализация в заголовке:** [utensil.h:1202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1202) · [Адаптер LMX: tensor.lm2:2366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2366)
+**Реализация в заголовке:** [utensil.h:1202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1202) · [LMX adapter: tensor.lm2:2366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2366)
 
 Источник: [utensil.h:1202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1202) · [LMX adapter: tensor.lm2:2366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2366)
 
@@ -1797,10 +1797,10 @@ void ut_free ( ut_tensor * t )
 **Форма вызова [`ut_free`](../tensor.lm2#L2565):**
 
 ```lm2
-tensor\utensil\ut_free(input_t)
+tensor.utensil\ut_free(input_t)
 ```
 
-**Реализация в заголовке:** [utensil.h:1035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1035) · [Адаптер LMX: tensor.lm2:2557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2557)
+**Реализация в заголовке:** [utensil.h:1035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1035) · [LMX adapter: tensor.lm2:2557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2557)
 
 Источник: [utensil.h:1035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1035) · [LMX adapter: tensor.lm2:2557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2557)
 
@@ -1835,10 +1835,10 @@ ut_tensor * ut_from_data ( int ndim , const int * dim , const float * data , ut_
 **Форма вызова [`ut_from_data`](../tensor.lm2#L1043):**
 
 ```lm2
-tensor\utensil\ut_from_data(input_ndim input_dim input_data input_dev)
+tensor.utensil\ut_from_data(input_ndim input_dim input_data input_dev)
 ```
 
-**Реализация в заголовке:** [utensil.h:1020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1020) · [Адаптер LMX: tensor.lm2:1028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1028)
+**Реализация в заголовке:** [utensil.h:1020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1020) · [LMX adapter: tensor.lm2:1028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1028)
 
 Источник: [utensil.h:1020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1020) · [LMX adapter: tensor.lm2:1028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1028)
 
@@ -1872,7 +1872,7 @@ ut_tensor * ut_global_avgpool2d ( ut_tensor * x )
 **Форма вызова [`ut_global_avgpool2d`](../tensor.lm2#L2598):**
 
 ```lm2
-tensor\utensil\ut_global_avgpool2d(input_x)
+tensor.utensil\ut_global_avgpool2d(input_x)
 ```
 
 <a id="worked-capi_5c1951294be48454"></a>
@@ -1881,7 +1881,7 @@ tensor\utensil\ut_global_avgpool2d(input_x)
 Сохраним адрес, возвращённый `ut_global_avgpool2d`, и проверим его перед обращением к данным.
 
 ```lm2
-address :@tensor\utensil\ut_tensor tensor\utensil\ut_global_avgpool2d(x)
+address :@tensor.utensil\ut_tensor tensor.utensil\ut_global_avgpool2d(x)
 hasAddress :int (address != 0)
 ```
 
@@ -1894,7 +1894,7 @@ hasAddress :int (address != 0)
 
 </details>
 
-**Реализация в заголовке:** [utensil.h:2588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2588) · [Адаптер LMX: tensor.lm2:2587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2587)
+**Реализация в заголовке:** [utensil.h:2588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2588) · [LMX adapter: tensor.lm2:2587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2587)
 
 Источник: [utensil.h:2582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2582) · [LMX adapter: tensor.lm2:2587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2587) · [utensil.h:2588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2588) · [LMX adapter: tensor.lm2:2587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2587)
 
@@ -1928,10 +1928,10 @@ ut_tensor * ut_global_avgpool2d_backward ( ut_tensor * grad_out , int H , int W 
 **Форма вызова [`ut_global_avgpool2d_backward`](../tensor.lm2#L1926):**
 
 ```lm2
-tensor\utensil\ut_global_avgpool2d_backward(input_grad_out input_H input_W)
+tensor.utensil\ut_global_avgpool2d_backward(input_grad_out input_H input_W)
 ```
 
-**Реализация в заголовке:** [utensil.h:2615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2615) · [Адаптер LMX: tensor.lm2:1914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1914)
+**Реализация в заголовке:** [utensil.h:2615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2615) · [LMX adapter: tensor.lm2:1914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1914)
 
 Источник: [utensil.h:2615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2615) · [LMX adapter: tensor.lm2:1914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1914)
 
@@ -1963,10 +1963,10 @@ ut_tensor * ut_hardsigmoid ( ut_tensor * a )
 **Форма вызова [`ut_hardsigmoid`](../tensor.lm2#L2384):**
 
 ```lm2
-tensor\utensil\ut_hardsigmoid(input_a)
+tensor.utensil\ut_hardsigmoid(input_a)
 ```
 
-**Реализация в заголовке:** [utensil.h:1207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1207) · [Адаптер LMX: tensor.lm2:2366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2366)
+**Реализация в заголовке:** [utensil.h:1207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1207) · [LMX adapter: tensor.lm2:2366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2366)
 
 Источник: [utensil.h:1207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1207) · [LMX adapter: tensor.lm2:2366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2366)
 
@@ -1998,10 +1998,10 @@ ut_tensor * ut_hardswish ( ut_tensor * a )
 **Форма вызова [`ut_hardswish`](../tensor.lm2#L2393):**
 
 ```lm2
-tensor\utensil\ut_hardswish(input_a)
+tensor.utensil\ut_hardswish(input_a)
 ```
 
-**Реализация в заголовке:** [utensil.h:1208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1208) · [Адаптер LMX: tensor.lm2:2366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2366)
+**Реализация в заголовке:** [utensil.h:1208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1208) · [LMX adapter: tensor.lm2:2366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2366)
 
 Источник: [utensil.h:1208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1208) · [LMX adapter: tensor.lm2:2366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2366)
 
@@ -2037,10 +2037,10 @@ ut_tensor * ut_im2col ( ut_tensor * x , int kh , int kw , int stride , int pad )
 **Форма вызова [`ut_im2col`](../tensor.lm2#L1975):**
 
 ```lm2
-tensor\utensil\ut_im2col(input_x input_kh input_kw input_stride input_pad)
+tensor.utensil\ut_im2col(input_x input_kh input_kw input_stride input_pad)
 ```
 
-**Реализация в заголовке:** [utensil.h:1598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1598) · [Адаптер LMX: tensor.lm2:1947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1947)
+**Реализация в заголовке:** [utensil.h:1598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1598) · [LMX adapter: tensor.lm2:1947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1947)
 
 Источник: [utensil.h:1598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1598) · [LMX adapter: tensor.lm2:1947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1947)
 
@@ -2073,10 +2073,10 @@ int ut_index ( ut_shape s , const int * idx )
 **Форма вызова [`ut_index`](../tensor.lm2#L2111):**
 
 ```lm2
-tensor\utensil\ut_index(input_s input_idx)
+tensor.utensil\ut_index(input_s input_idx)
 ```
 
-**Реализация в заголовке:** [utensil.h:938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-938) · [Адаптер LMX: tensor.lm2:2100](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2100)
+**Реализация в заголовке:** [utensil.h:938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-938) · [LMX adapter: tensor.lm2:2100](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2100)
 
 Источник: [utensil.h:938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-938) · [LMX adapter: tensor.lm2:2100](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2100)
 
@@ -2109,7 +2109,7 @@ ut_layernorm ut_layernorm_alloc ( int d , ut_dev dev )
 **Форма вызова [`ut_layernorm_alloc`](../tensor.lm2#L1219):**
 
 ```lm2
-tensor\utensil\ut_layernorm_alloc(input_d input_dev)
+tensor.utensil\ut_layernorm_alloc(input_d input_dev)
 ```
 
 <a id="worked-capi_8149f5151d020171"></a>
@@ -2120,15 +2120,15 @@ tensor\utensil\ut_layernorm_alloc(input_d input_dev)
 ```lm2
 ReadUtLayernormAlloc:
     d :int
-    dev :tensor\utensil\ut_dev
-    return: tensor\utensil\ut_layernorm
+    dev :tensor.utensil\ut_dev
+    return: tensor.utensil\ut_layernorm
     run:
-        return: tensor\utensil\ut_layernorm_alloc(d dev)
+        return: tensor.utensil\ut_layernorm_alloc(d dev)
 ```
 
 При вызове `run` получим значение типа `ut_layernorm`. Его можно передать следующему методу с таким же типом входа.
 
-**Реализация в заголовке:** [utensil.h:1430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1430) · [Адаптер LMX: tensor.lm2:1208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1208)
+**Реализация в заголовке:** [utensil.h:1430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1430) · [LMX adapter: tensor.lm2:1208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1208)
 
 Источник: [utensil.h:1430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1430) · [LMX adapter: tensor.lm2:1208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1208)
 
@@ -2164,10 +2164,10 @@ ut_tensor * ut_layernorm_backward ( ut_layernorm * l , ut_layernorm_cache * cach
 **Форма вызова [`ut_layernorm_backward`](../tensor.lm2#L1613):**
 
 ```lm2
-tensor\utensil\ut_layernorm_backward(input_l input_cache input_grad_out input_dW input_db)
+tensor.utensil\ut_layernorm_backward(input_l input_cache input_grad_out input_dW input_db)
 ```
 
-**Реализация в заголовке:** [utensil.h:1526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1526) · [Адаптер LMX: tensor.lm2:1596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1596)
+**Реализация в заголовке:** [utensil.h:1526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1526) · [LMX adapter: tensor.lm2:1596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1596)
 
 Источник: [utensil.h:1526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1526) · [LMX adapter: tensor.lm2:1596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1596) · [utensil.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-45) · [LMX adapter: tensor.lm2:1596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1596) · [utensil.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-38) · [LMX adapter: tensor.lm2:1596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1596)
 
@@ -2197,10 +2197,10 @@ void ut_layernorm_cache_free ( ut_layernorm_cache * c )
 **Форма вызова [`ut_layernorm_cache_free`](../tensor.lm2#L2270):**
 
 ```lm2
-tensor\utensil\ut_layernorm_cache_free(input_c)
+tensor.utensil\ut_layernorm_cache_free(input_c)
 ```
 
-**Реализация в заголовке:** [utensil.h:1585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1585) · [Адаптер LMX: tensor.lm2:2261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2261)
+**Реализация в заголовке:** [utensil.h:1585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1585) · [LMX adapter: tensor.lm2:2261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2261)
 
 Источник: [utensil.h:1585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1585) · [LMX adapter: tensor.lm2:2261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2261) · [utensil.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-45) · [LMX adapter: tensor.lm2:2261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2261)
 
@@ -2234,10 +2234,10 @@ ut_tensor * ut_layernorm_forward ( ut_layernorm * l , ut_tensor * x , ut_layerno
 **Форма вызова [`ut_layernorm_forward`](../tensor.lm2#L1633):**
 
 ```lm2
-tensor\utensil\ut_layernorm_forward(input_l input_x input_cache)
+tensor.utensil\ut_layernorm_forward(input_l input_x input_cache)
 ```
 
-**Реализация в заголовке:** [utensil.h:1446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1446) · [Адаптер LMX: tensor.lm2:1618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1618)
+**Реализация в заголовке:** [utensil.h:1446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1446) · [LMX adapter: tensor.lm2:1618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1618)
 
 Источник: [utensil.h:1445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1445) · [LMX adapter: tensor.lm2:1618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1618) · [utensil.h:1446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1446) · [LMX adapter: tensor.lm2:1618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1618) · [utensil.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-45) · [LMX adapter: tensor.lm2:1618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1618) · [utensil.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-38) · [LMX adapter: tensor.lm2:1618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1618)
 
@@ -2267,10 +2267,10 @@ void ut_layernorm_free ( ut_layernorm * l )
 **Форма вызова [`ut_layernorm_free`](../tensor.lm2#L2256):**
 
 ```lm2
-tensor\utensil\ut_layernorm_free(input_l)
+tensor.utensil\ut_layernorm_free(input_l)
 ```
 
-**Реализация в заголовке:** [utensil.h:1589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1589) · [Адаптер LMX: tensor.lm2:2247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2247)
+**Реализация в заголовке:** [utensil.h:1589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1589) · [LMX adapter: tensor.lm2:2247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2247)
 
 Источник: [utensil.h:1589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1589) · [LMX adapter: tensor.lm2:2247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2247) · [utensil.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-38) · [LMX adapter: tensor.lm2:2247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2247)
 
@@ -2305,10 +2305,10 @@ ut_linear ut_linear_alloc ( int in , int out , bool bias , ut_dev dev )
 **Форма вызова [`ut_linear_alloc`](../tensor.lm2#L1146):**
 
 ```lm2
-tensor\utensil\ut_linear_alloc(input_in input_out input_bias input_dev)
+tensor.utensil\ut_linear_alloc(input_in input_out input_bias input_dev)
 ```
 
-**Реализация в заголовке:** [utensil.h:1330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1330) · [Адаптер LMX: tensor.lm2:1132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1132)
+**Реализация в заголовке:** [utensil.h:1330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1330) · [LMX adapter: tensor.lm2:1132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1132)
 
 Источник: [utensil.h:1330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1330) · [LMX adapter: tensor.lm2:1132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1132)
 
@@ -2344,10 +2344,10 @@ ut_tensor * ut_linear_backward ( ut_linear * l , ut_tensor * x , ut_tensor * gra
 **Форма вызова [`ut_linear_backward`](../tensor.lm2#L1669):**
 
 ```lm2
-tensor\utensil\ut_linear_backward(input_l input_x input_grad_out input_dW input_db)
+tensor.utensil\ut_linear_backward(input_l input_x input_grad_out input_dW input_db)
 ```
 
-**Реализация в заголовке:** [utensil.h:1362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1362) · [Адаптер LMX: tensor.lm2:1655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1655)
+**Реализация в заголовке:** [utensil.h:1362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1362) · [LMX adapter: tensor.lm2:1655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1655)
 
 Источник: [utensil.h:1362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1362) · [LMX adapter: tensor.lm2:1655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1655) · [utensil.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-32) · [LMX adapter: tensor.lm2:1655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1655)
 
@@ -2382,7 +2382,7 @@ ut_tensor * ut_linear_forward ( ut_linear * l , ut_tensor * x )
 **Форма вызова [`ut_linear_forward`](../tensor.lm2#L1650):**
 
 ```lm2
-tensor\utensil\ut_linear_forward(input_l input_x)
+tensor.utensil\ut_linear_forward(input_l input_x)
 ```
 
 <a id="worked-capi_8f9847aea7bbb0c2"></a>
@@ -2391,13 +2391,13 @@ tensor\utensil\ut_linear_forward(input_l input_x)
 Сохраним адрес, возвращённый `ut_linear_forward`, и проверим его перед обращением к данным.
 
 ```lm2
-address :@tensor\utensil\ut_tensor tensor\utensil\ut_linear_forward(l x)
+address :@tensor.utensil\ut_tensor tensor.utensil\ut_linear_forward(l x)
 hasAddress :int (address != 0)
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
-**Реализация в заголовке:** [utensil.h:1339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1339) · [Адаптер LMX: tensor.lm2:1638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1638)
+**Реализация в заголовке:** [utensil.h:1339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1339) · [LMX adapter: tensor.lm2:1638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1638)
 
 Источник: [utensil.h:1337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1337) · [LMX adapter: tensor.lm2:1638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1638) · [utensil.h:1339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1339) · [LMX adapter: tensor.lm2:1638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1638) · [utensil.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-32) · [LMX adapter: tensor.lm2:1638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1638)
 
@@ -2427,10 +2427,10 @@ void ut_linear_free ( ut_linear * l )
 **Форма вызова [`ut_linear_free`](../tensor.lm2#L2283):**
 
 ```lm2
-tensor\utensil\ut_linear_free(input_l)
+tensor.utensil\ut_linear_free(input_l)
 ```
 
-**Реализация в заголовке:** [utensil.h:1385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1385) · [Адаптер LMX: tensor.lm2:2275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2275)
+**Реализация в заголовке:** [utensil.h:1385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1385) · [LMX adapter: tensor.lm2:2275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2275)
 
 Источник: [utensil.h:1385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1385) · [LMX adapter: tensor.lm2:2275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2275) · [utensil.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-32) · [LMX adapter: tensor.lm2:2275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2275)
 
@@ -2466,7 +2466,7 @@ ut_lstm ut_lstm_alloc ( int in , int hidden , ut_dev dev )
 **Форма вызова [`ut_lstm_alloc`](../tensor.lm2#L1167):**
 
 ```lm2
-tensor\utensil\ut_lstm_alloc(input_in input_hidden input_dev)
+tensor.utensil\ut_lstm_alloc(input_in input_hidden input_dev)
 ```
 
 <details>
@@ -2476,7 +2476,7 @@ tensor\utensil\ut_lstm_alloc(input_in input_hidden input_dev)
 
 </details>
 
-**Реализация в заголовке:** [utensil.h:1787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1787) · [Адаптер LMX: tensor.lm2:1151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1151)
+**Реализация в заголовке:** [utensil.h:1787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1787) · [LMX adapter: tensor.lm2:1151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1151)
 
 Источник: [utensil.h:1777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1777) · [LMX adapter: tensor.lm2:1151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1151) · [utensil.h:1787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1787) · [LMX adapter: tensor.lm2:1151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1151)
 
@@ -2517,10 +2517,10 @@ void ut_lstm_backward ( ut_lstm * l , ut_lstm_cache * c , ut_tensor * dh , ut_te
 **Форма вызова [`ut_lstm_backward`](../tensor.lm2#L1697):**
 
 ```lm2
-tensor\utensil\ut_lstm_backward(input_l input_c input_dh input_dc input_dW_ih input_dW_hh input_db input_dx input_dh_prev input_dc_prev)
+tensor.utensil\ut_lstm_backward(input_l input_c input_dh input_dc input_dW_ih input_dW_hh input_db input_dx input_dh_prev input_dc_prev)
 ```
 
-**Реализация в заголовке:** [utensil.h:1864](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1864) · [Адаптер LMX: tensor.lm2:1674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1674)
+**Реализация в заголовке:** [utensil.h:1864](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1864) · [LMX adapter: tensor.lm2:1674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1674)
 
 Источник: [utensil.h:1859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1859) · [LMX adapter: tensor.lm2:1674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1674) · [utensil.h:1864](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1864) · [LMX adapter: tensor.lm2:1674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1674) · [utensil.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-71) · [LMX adapter: tensor.lm2:1674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1674) · [utensil.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-62) · [LMX adapter: tensor.lm2:1674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1674)
 
@@ -2559,10 +2559,10 @@ ut_tensor * ut_lstm_backward_seq ( ut_lstm * l , ut_lstm_seq_cache * cache , ut_
 **Форма вызова [`ut_lstm_backward_seq`](../tensor.lm2#L1721):**
 
 ```lm2
-tensor\utensil\ut_lstm_backward_seq(input_l input_cache input_grad_h_seq input_dW_ih input_dW_hh input_db)
+tensor.utensil\ut_lstm_backward_seq(input_l input_cache input_grad_h_seq input_dW_ih input_dW_hh input_db)
 ```
 
-**Реализация в заголовке:** [utensil.h:1985](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1985) · [Адаптер LMX: tensor.lm2:1702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1702)
+**Реализация в заголовке:** [utensil.h:1985](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1985) · [LMX adapter: tensor.lm2:1702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1702)
 
 Источник: [utensil.h:1981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1981) · [LMX adapter: tensor.lm2:1702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1702) · [utensil.h:1985](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1985) · [LMX adapter: tensor.lm2:1702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1702) · [utensil.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-76) · [LMX adapter: tensor.lm2:1702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1702) · [utensil.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-62) · [LMX adapter: tensor.lm2:1702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1702)
 
@@ -2592,10 +2592,10 @@ void ut_lstm_cache_free ( ut_lstm_cache * c )
 **Форма вызова [`ut_lstm_cache_free`](../tensor.lm2#L2310):**
 
 ```lm2
-tensor\utensil\ut_lstm_cache_free(input_c)
+tensor.utensil\ut_lstm_cache_free(input_c)
 ```
 
-**Реализация в заголовке:** [utensil.h:1931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1931) · [Адаптер LMX: tensor.lm2:2302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2302)
+**Реализация в заголовке:** [utensil.h:1931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1931) · [LMX adapter: tensor.lm2:2302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2302)
 
 Источник: [utensil.h:1931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1931) · [LMX adapter: tensor.lm2:2302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2302) · [utensil.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-71) · [LMX adapter: tensor.lm2:2302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2302)
 
@@ -2635,10 +2635,10 @@ ut_tensor * ut_lstm_forward_seq ( ut_lstm * l , ut_tensor * x_seq , ut_tensor * 
 **Форма вызова [`ut_lstm_forward_seq`](../tensor.lm2#L1773):**
 
 ```lm2
-tensor\utensil\ut_lstm_forward_seq(input_l input_x_seq input_h0 input_c0 input_cache input_h_n input_c_n)
+tensor.utensil\ut_lstm_forward_seq(input_l input_x_seq input_h0 input_c0 input_cache input_h_n input_c_n)
 ```
 
-**Реализация в заголовке:** [utensil.h:1946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1946) · [Адаптер LMX: tensor.lm2:1751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1751)
+**Реализация в заголовке:** [utensil.h:1946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1946) · [LMX adapter: tensor.lm2:1751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1751)
 
 Источник: [utensil.h:1941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1941) · [LMX adapter: tensor.lm2:1751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1751) · [utensil.h:1946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1946) · [LMX adapter: tensor.lm2:1751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1751) · [utensil.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-76) · [LMX adapter: tensor.lm2:1751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1751) · [utensil.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-62) · [LMX adapter: tensor.lm2:1751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1751)
 
@@ -2668,7 +2668,7 @@ void ut_lstm_free ( ut_lstm * l )
 **Форма вызова [`ut_lstm_free`](../tensor.lm2#L2297):**
 
 ```lm2
-tensor\utensil\ut_lstm_free(input_l)
+tensor.utensil\ut_lstm_free(input_l)
 ```
 
 <a id="worked-capi_92ec5eff87bb8ad3"></a>
@@ -2678,13 +2678,13 @@ tensor\utensil\ut_lstm_free(input_l)
 
 ```lm2
 if: releasePending
-    tensor\utensil\ut_lstm_free(l)
+    tensor.utensil\ut_lstm_free(l)
     releasePending := 0
 ```
 
 Владелец устанавливает `releasePending` после получения ресурса. Повторный проход с нулевым флагом пропустит вызов `ut_lstm_free`.
 
-**Реализация в заголовке:** [utensil.h:1936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1936) · [Адаптер LMX: tensor.lm2:2288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2288)
+**Реализация в заголовке:** [utensil.h:1936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1936) · [LMX adapter: tensor.lm2:2288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2288)
 
 Источник: [utensil.h:1936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1936) · [LMX adapter: tensor.lm2:2288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2288) · [utensil.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-62) · [LMX adapter: tensor.lm2:2288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2288)
 
@@ -2714,10 +2714,10 @@ void ut_lstm_seq_cache_free ( ut_lstm_seq_cache * c )
 **Форма вызова [`ut_lstm_seq_cache_free`](../tensor.lm2#L2323):**
 
 ```lm2
-tensor\utensil\ut_lstm_seq_cache_free(input_c)
+tensor.utensil\ut_lstm_seq_cache_free(input_c)
 ```
 
-**Реализация в заголовке:** [utensil.h:2013](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2013) · [Адаптер LMX: tensor.lm2:2315](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2315)
+**Реализация в заголовке:** [utensil.h:2013](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2013) · [LMX adapter: tensor.lm2:2315](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2315)
 
 Источник: [utensil.h:2013](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2013) · [LMX adapter: tensor.lm2:2315](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2315) · [utensil.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-76) · [LMX adapter: tensor.lm2:2315](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2315)
 
@@ -2756,10 +2756,10 @@ ut_tensor * ut_lstm_step ( ut_lstm * l , ut_tensor * x , ut_tensor * h_prev , ut
 **Форма вызова [`ut_lstm_step`](../tensor.lm2#L1746):**
 
 ```lm2
-tensor\utensil\ut_lstm_step(input_l input_x input_h_prev input_c_prev input_c_out input_cache)
+tensor.utensil\ut_lstm_step(input_l input_x input_h_prev input_c_prev input_c_out input_cache)
 ```
 
-**Реализация в заголовке:** [utensil.h:1804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1804) · [Адаптер LMX: tensor.lm2:1726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1726)
+**Реализация в заголовке:** [utensil.h:1804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1804) · [LMX adapter: tensor.lm2:1726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1726)
 
 Источник: [utensil.h:1801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1801) · [LMX adapter: tensor.lm2:1726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1726) · [utensil.h:1804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1804) · [LMX adapter: tensor.lm2:1726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1726) · [utensil.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-71) · [LMX adapter: tensor.lm2:1726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1726) · [utensil.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-62) · [LMX adapter: tensor.lm2:1726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1726)
 
@@ -2792,10 +2792,10 @@ ut_tensor * ut_matmul ( ut_tensor * a , ut_tensor * b )
 **Форма вызова [`ut_matmul`](../tensor.lm2#L2472):**
 
 ```lm2
-tensor\utensil\ut_matmul(input_a input_b)
+tensor.utensil\ut_matmul(input_a input_b)
 ```
 
-**Реализация в заголовке:** [utensil.h:1250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1250) · [Адаптер LMX: tensor.lm2:2442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2442)
+**Реализация в заголовке:** [utensil.h:1250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1250) · [LMX adapter: tensor.lm2:2442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2442)
 
 Источник: [utensil.h:1250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1250) · [LMX adapter: tensor.lm2:2442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2442)
 
@@ -2818,20 +2818,20 @@ UtensilMatrixProduct:
             av := [1, 2, 3, 4]
             bv := [2, 0, 1, 2]
             expected := [4, 4, 10, 8]
-        @tensor\utensil\ut_tensor:
-            a := tensor\ut_from_data(2 @shape[0] @av[0] UtensilNative\cpuDevice())
-            b := tensor\ut_from_data(2 @shape[0] @bv[0] UtensilNative\cpuDevice())
+        @tensor.utensil\ut_tensor:
+            a := tensor.ut_from_data(2 @shape[0] @av[0] UtensilNative\cpuDevice())
+            b := tensor.ut_from_data(2 @shape[0] @bv[0] UtensilNative\cpuDevice())
         Standard\assert(a != 0 && b != 0)
-        out :@tensor\utensil\ut_tensor tensor\ut_matmul(a b)
+        out :@tensor.utensil\ut_tensor tensor.ut_matmul(a b)
         Standard\assert(out != 0)
         Standard\assert(out\shape\ndim = 2 && out\shape\shape[0] = 2 && out\shape\shape[1] = 2)
         i :int 0
         while: i < 4
             Standard\assert(out\data[i] = expected[i])
             i := i + 1
-        tensor\ut_free(out)
-        tensor\ut_free(b)
-        tensor\ut_free(a)
+        tensor.ut_free(out)
+        tensor.ut_free(b)
+        tensor.ut_free(a)
         Standard\puts("matrix product = [[4, 4], [10, 8]]")
         return: 0
 ```
@@ -2869,10 +2869,10 @@ static ut_tensor * ut_matmul_t ( ut_tensor * a , ut_tensor * b , bool ta , bool 
 **Форма вызова [`ut_matmul_t`](../tensor.lm2#L2080):**
 
 ```lm2
-tensor\utensil\ut_matmul_t(input_a input_b input_ta input_tb)
+tensor.utensil\ut_matmul_t(input_a input_b input_ta input_tb)
 ```
 
-**Реализация в заголовке:** [utensil.h:1301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1301) · [Адаптер LMX: tensor.lm2:2067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2067)
+**Реализация в заголовке:** [utensil.h:1301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1301) · [LMX adapter: tensor.lm2:2067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2067)
 
 Источник: [utensil.h:1301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1301) · [LMX adapter: tensor.lm2:2067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2067)
 
@@ -2909,10 +2909,10 @@ ut_tensor * ut_maxpool2d ( ut_tensor * x , int kh , int kw , int stride , int pa
 **Форма вызова [`ut_maxpool2d`](../tensor.lm2#L2042):**
 
 ```lm2
-tensor\utensil\ut_maxpool2d(input_x input_kh input_kw input_stride input_pad input_cache)
+tensor.utensil\ut_maxpool2d(input_x input_kh input_kw input_stride input_pad input_cache)
 ```
 
-**Реализация в заголовке:** [utensil.h:2643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2643) · [Адаптер LMX: tensor.lm2:2025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2025)
+**Реализация в заголовке:** [utensil.h:2643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2643) · [LMX adapter: tensor.lm2:2025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2025)
 
 Источник: [utensil.h:2642](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2642) · [LMX adapter: tensor.lm2:2025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2025) · [utensil.h:2643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2643) · [LMX adapter: tensor.lm2:2025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2025) · [utensil.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-117) · [LMX adapter: tensor.lm2:2025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2025)
 
@@ -2945,10 +2945,10 @@ ut_tensor * ut_maxpool2d_backward ( ut_maxpool2d_cache * cache , ut_tensor * gra
 **Форма вызова [`ut_maxpool2d_backward`](../tensor.lm2#L1790):**
 
 ```lm2
-tensor\utensil\ut_maxpool2d_backward(input_cache input_grad_out)
+tensor.utensil\ut_maxpool2d_backward(input_cache input_grad_out)
 ```
 
-**Реализация в заголовке:** [utensil.h:2675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2675) · [Адаптер LMX: tensor.lm2:1778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1778)
+**Реализация в заголовке:** [utensil.h:2675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2675) · [LMX adapter: tensor.lm2:1778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1778)
 
 Источник: [utensil.h:2675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2675) · [LMX adapter: tensor.lm2:1778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1778) · [utensil.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-117) · [LMX adapter: tensor.lm2:1778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1778)
 
@@ -2978,10 +2978,10 @@ void ut_maxpool2d_cache_free ( ut_maxpool2d_cache * c )
 **Форма вызова [`ut_maxpool2d_cache_free`](../tensor.lm2#L2337):**
 
 ```lm2
-tensor\utensil\ut_maxpool2d_cache_free(input_c)
+tensor.utensil\ut_maxpool2d_cache_free(input_c)
 ```
 
-**Реализация в заголовке:** [utensil.h:2684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2684) · [Адаптер LMX: tensor.lm2:2328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2328)
+**Реализация в заголовке:** [utensil.h:2684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2684) · [LMX adapter: tensor.lm2:2328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2328)
 
 Источник: [utensil.h:2684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2684) · [LMX adapter: tensor.lm2:2328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2328) · [utensil.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-117) · [LMX adapter: tensor.lm2:2328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2328)
 
@@ -3006,10 +3006,10 @@ void * ut_metal_ctx ( void )
 **Форма вызова [`ut_metal_ctx`](../tensor.lm2#L2120):**
 
 ```lm2
-tensor\utensil\ut_metal_ctx()
+tensor.utensil\ut_metal_ctx()
 ```
 
-**Реализация в заголовке — варианты исходников:** [utensil.h:887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-887) · [Адаптер LMX: tensor.lm2:2115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2115) · [utensil.h:904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-904) · [Адаптер LMX: tensor.lm2:2115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2115)
+**Реализация в заголовке — варианты исходников:** [utensil.h:887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-887) · [LMX adapter: tensor.lm2:2115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2115) · [utensil.h:904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-904) · [LMX adapter: tensor.lm2:2115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2115)
 
 Источник: [utensil.h:887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-887) · [LMX adapter: tensor.lm2:2115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2115)
 
@@ -3043,10 +3043,10 @@ float ut_mse ( ut_tensor * pred , ut_tensor * target , ut_tensor * grad_in )
 **Форма вызова [`ut_mse`](../tensor.lm2#L2531):**
 
 ```lm2
-tensor\utensil\ut_mse(input_pred input_target input_grad_in)
+tensor.utensil\ut_mse(input_pred input_target input_grad_in)
 ```
 
-**Реализация в заголовке:** [utensil.h:2808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2808) · [Адаптер LMX: tensor.lm2:2520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2520)
+**Реализация в заголовке:** [utensil.h:2808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2808) · [LMX adapter: tensor.lm2:2520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2520)
 
 Источник: [utensil.h:2808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2808) · [LMX adapter: tensor.lm2:2520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2520)
 
@@ -3079,10 +3079,10 @@ ut_tensor * ut_mul ( ut_tensor * a , ut_tensor * b )
 **Форма вызова [`ut_mul`](../tensor.lm2#L2482):**
 
 ```lm2
-tensor\utensil\ut_mul(input_a input_b)
+tensor.utensil\ut_mul(input_a input_b)
 ```
 
-**Реализация в заголовке:** [utensil.h:1211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1211) · [Адаптер LMX: tensor.lm2:2442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2442)
+**Реализация в заголовке:** [utensil.h:1211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1211) · [LMX adapter: tensor.lm2:2442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2442)
 
 Источник: [utensil.h:1211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1211) · [LMX adapter: tensor.lm2:2442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2442)
 
@@ -3114,10 +3114,10 @@ ut_tensor * ut_neg ( ut_tensor * a )
 **Форма вызова [`ut_neg`](../tensor.lm2#L2402):**
 
 ```lm2
-tensor\utensil\ut_neg(input_a)
+tensor.utensil\ut_neg(input_a)
 ```
 
-**Реализация в заголовке:** [utensil.h:1201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1201) · [Адаптер LMX: tensor.lm2:2366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2366)
+**Реализация в заголовке:** [utensil.h:1201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1201) · [LMX adapter: tensor.lm2:2366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2366)
 
 Источник: [utensil.h:1201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1201) · [LMX adapter: tensor.lm2:2366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2366)
 
@@ -3153,7 +3153,7 @@ ut_tensor * ut_randn ( int ndim , int * dim , float mean , float stddev , ut_dev
 **Форма вызова [`ut_randn`](../tensor.lm2#L1188):**
 
 ```lm2
-tensor\utensil\ut_randn(input_ndim input_dim input_mean input_stddev input_dev)
+tensor.utensil\ut_randn(input_ndim input_dim input_mean input_stddev input_dev)
 ```
 
 <a id="worked-capi_b6beaacb0d6c64bb"></a>
@@ -3162,13 +3162,13 @@ tensor\utensil\ut_randn(input_ndim input_dim input_mean input_stddev input_dev)
 Сохраним адрес, возвращённый `ut_randn`, и проверим его перед обращением к данным.
 
 ```lm2
-address :@tensor\utensil\ut_tensor tensor\utensil\ut_randn(ndim dim mean stddev dev)
+address :@tensor.utensil\ut_tensor tensor.utensil\ut_randn(ndim dim mean stddev dev)
 hasAddress :int (address != 0)
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
-**Реализация в заголовке:** [utensil.h:1007](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1007) · [Адаптер LMX: tensor.lm2:1172](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1172)
+**Реализация в заголовке:** [utensil.h:1007](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1007) · [LMX adapter: tensor.lm2:1172](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1172)
 
 Источник: [utensil.h:1007](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1007) · [LMX adapter: tensor.lm2:1172](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1172)
 
@@ -3200,10 +3200,10 @@ ut_tensor * ut_relu ( ut_tensor * a )
 **Форма вызова [`ut_relu`](../tensor.lm2#L2411):**
 
 ```lm2
-tensor\utensil\ut_relu(input_a)
+tensor.utensil\ut_relu(input_a)
 ```
 
-**Реализация в заголовке:** [utensil.h:1205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1205) · [Адаптер LMX: tensor.lm2:2366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2366)
+**Реализация в заголовке:** [utensil.h:1205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1205) · [LMX adapter: tensor.lm2:2366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2366)
 
 Источник: [utensil.h:1205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1205) · [LMX adapter: tensor.lm2:2366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2366)
 
@@ -3235,10 +3235,10 @@ ut_tensor * ut_relu6 ( ut_tensor * a )
 **Форма вызова [`ut_relu6`](../tensor.lm2#L2420):**
 
 ```lm2
-tensor\utensil\ut_relu6(input_a)
+tensor.utensil\ut_relu6(input_a)
 ```
 
-**Реализация в заголовке:** [utensil.h:1206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1206) · [Адаптер LMX: tensor.lm2:2366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2366)
+**Реализация в заголовке:** [utensil.h:1206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1206) · [LMX adapter: tensor.lm2:2366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2366)
 
 Источник: [utensil.h:1206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1206) · [LMX adapter: tensor.lm2:2366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2366)
 
@@ -3271,10 +3271,10 @@ ut_tensor * ut_relu6_backward ( ut_tensor * grad_out , ut_tensor * fwd_input )
 **Форма вызова [`ut_relu6_backward`](../tensor.lm2#L2506):**
 
 ```lm2
-tensor\utensil\ut_relu6_backward(input_grad_out input_fwd_input)
+tensor.utensil\ut_relu6_backward(input_grad_out input_fwd_input)
 ```
 
-**Реализация в заголовке:** [utensil.h:1409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1409) · [Адаптер LMX: tensor.lm2:2496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2496)
+**Реализация в заголовке:** [utensil.h:1409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1409) · [LMX adapter: tensor.lm2:2496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2496)
 
 Источник: [utensil.h:1409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1409) · [LMX adapter: tensor.lm2:2496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2496)
 
@@ -3307,10 +3307,10 @@ ut_tensor * ut_relu_backward ( ut_tensor * grad_out , ut_tensor * fwd_input )
 **Форма вызова [`ut_relu_backward`](../tensor.lm2#L2516):**
 
 ```lm2
-tensor\utensil\ut_relu_backward(input_grad_out input_fwd_input)
+tensor.utensil\ut_relu_backward(input_grad_out input_fwd_input)
 ```
 
-**Реализация в заголовке:** [utensil.h:1390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1390) · [Адаптер LMX: tensor.lm2:2496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2496)
+**Реализация в заголовке:** [utensil.h:1390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1390) · [LMX adapter: tensor.lm2:2496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2496)
 
 Источник: [utensil.h:1390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1390) · [LMX adapter: tensor.lm2:2496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2496)
 
@@ -3342,10 +3342,10 @@ void ut_reshape ( ut_tensor * t , int ndim , const int * dims )
 **Форма вызова [`ut_reshape`](../tensor.lm2#L1909):**
 
 ```lm2
-tensor\utensil\ut_reshape(input_t input_ndim input_dims)
+tensor.utensil\ut_reshape(input_t input_ndim input_dims)
 ```
 
-**Реализация в заголовке:** [utensil.h:1067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1067) · [Адаптер LMX: tensor.lm2:1897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1897)
+**Реализация в заголовке:** [utensil.h:1067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1067) · [LMX adapter: tensor.lm2:1897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1897)
 
 Источник: [utensil.h:1067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1067) · [LMX adapter: tensor.lm2:1897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1897)
 
@@ -3377,10 +3377,10 @@ ut_tensor * ut_retain ( ut_tensor * t )
 **Форма вызова [`ut_retain`](../tensor.lm2#L2553):**
 
 ```lm2
-tensor\utensil\ut_retain(input_t)
+tensor.utensil\ut_retain(input_t)
 ```
 
-**Реализация в заголовке:** [utensil.h:1052](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1052) · [Адаптер LMX: tensor.lm2:2535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2535)
+**Реализация в заголовке:** [utensil.h:1052](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1052) · [LMX adapter: tensor.lm2:2535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2535)
 
 Источник: [utensil.h:1052](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1052) · [LMX adapter: tensor.lm2:2535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2535)
 
@@ -3413,10 +3413,10 @@ ut_tensor * ut_scale ( ut_tensor * a , float s )
 **Форма вызова [`ut_scale`](../tensor.lm2#L1859):**
 
 ```lm2
-tensor\utensil\ut_scale(input_a input_s)
+tensor.utensil\ut_scale(input_a input_s)
 ```
 
-**Реализация в заголовке:** [utensil.h:1213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1213) · [Адаптер LMX: tensor.lm2:1848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1848)
+**Реализация в заголовке:** [utensil.h:1213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1213) · [LMX adapter: tensor.lm2:1848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1848)
 
 Источник: [utensil.h:1213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1213) · [LMX adapter: tensor.lm2:1848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1848)
 
@@ -3451,10 +3451,10 @@ ut_sgd ut_sgd_alloc ( ut_tensor * * params , int n , float lr , float mom )
 **Форма вызова [`ut_sgd_alloc`](../tensor.lm2#L1386):**
 
 ```lm2
-tensor\utensil\ut_sgd_alloc(input_params input_n input_lr input_mom)
+tensor.utensil\ut_sgd_alloc(input_params input_n input_lr input_mom)
 ```
 
-**Реализация в заголовке:** [utensil.h:2826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2826) · [Адаптер LMX: tensor.lm2:1372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1372)
+**Реализация в заголовке:** [utensil.h:2826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2826) · [LMX adapter: tensor.lm2:1372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1372)
 
 Источник: [utensil.h:2826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2826) · [LMX adapter: tensor.lm2:1372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1372)
 
@@ -3484,7 +3484,7 @@ void ut_sgd_free ( ut_sgd * o )
 **Форма вызова [`ut_sgd_free`](../tensor.lm2#L2351):**
 
 ```lm2
-tensor\utensil\ut_sgd_free(input_o)
+tensor.utensil\ut_sgd_free(input_o)
 ```
 
 <a id="worked-capi_3272f0466d3f1099"></a>
@@ -3494,13 +3494,13 @@ tensor\utensil\ut_sgd_free(input_o)
 
 ```lm2
 if: releasePending
-    tensor\utensil\ut_sgd_free(o)
+    tensor.utensil\ut_sgd_free(o)
     releasePending := 0
 ```
 
 Владелец устанавливает `releasePending` после получения ресурса. Повторный проход с нулевым флагом пропустит вызов `ut_sgd_free`.
 
-**Реализация в заголовке:** [utensil.h:2869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2869) · [Адаптер LMX: tensor.lm2:2342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2342)
+**Реализация в заголовке:** [utensil.h:2869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2869) · [LMX adapter: tensor.lm2:2342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2342)
 
 Источник: [utensil.h:2869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2869) · [LMX adapter: tensor.lm2:2342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2342)
 
@@ -3531,10 +3531,10 @@ void ut_sgd_step ( ut_sgd * o , float clip )
 **Форма вызова [`ut_sgd_step`](../tensor.lm2#L1806):**
 
 ```lm2
-tensor\utensil\ut_sgd_step(input_o input_clip)
+tensor.utensil\ut_sgd_step(input_o input_clip)
 ```
 
-**Реализация в заголовке:** [utensil.h:2849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2849) · [Адаптер LMX: tensor.lm2:1795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1795)
+**Реализация в заголовке:** [utensil.h:2849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2849) · [LMX adapter: tensor.lm2:1795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1795)
 
 Источник: [utensil.h:2849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2849) · [LMX adapter: tensor.lm2:1795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1795)
 
@@ -3564,10 +3564,10 @@ void ut_sgd_zero ( ut_sgd * o )
 **Форма вызова [`ut_sgd_zero`](../tensor.lm2#L2361):**
 
 ```lm2
-tensor\utensil\ut_sgd_zero(input_o)
+tensor.utensil\ut_sgd_zero(input_o)
 ```
 
-**Реализация в заголовке:** [utensil.h:2844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2844) · [Адаптер LMX: tensor.lm2:2342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2342)
+**Реализация в заголовке:** [utensil.h:2844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2844) · [LMX adapter: tensor.lm2:2342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2342)
 
 Источник: [utensil.h:2844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2844) · [LMX adapter: tensor.lm2:2342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2342)
 
@@ -3600,10 +3600,10 @@ ut_shape ut_shape_new ( int ndim , const int * dim )
 **Форма вызова [`ut_shape_new`](../tensor.lm2#L1023):**
 
 ```lm2
-tensor\utensil\ut_shape_new(input_ndim input_dim)
+tensor.utensil\ut_shape_new(input_ndim input_dim)
 ```
 
-**Реализация в заголовке:** [utensil.h:932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-932) · [Адаптер LMX: tensor.lm2:1012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1012)
+**Реализация в заголовке:** [utensil.h:932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-932) · [LMX adapter: tensor.lm2:1012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1012)
 
 Источник: [utensil.h:932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-932) · [LMX adapter: tensor.lm2:1012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1012)
 
@@ -3635,10 +3635,10 @@ ut_tensor * ut_sigmoid ( ut_tensor * a )
 **Форма вызова [`ut_sigmoid`](../tensor.lm2#L2429):**
 
 ```lm2
-tensor\utensil\ut_sigmoid(input_a)
+tensor.utensil\ut_sigmoid(input_a)
 ```
 
-**Реализация в заголовке:** [utensil.h:1203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1203) · [Адаптер LMX: tensor.lm2:2366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2366)
+**Реализация в заголовке:** [utensil.h:1203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1203) · [LMX adapter: tensor.lm2:2366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2366)
 
 Источник: [utensil.h:1203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1203) · [LMX adapter: tensor.lm2:2366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2366)
 
@@ -3671,10 +3671,10 @@ ut_tensor * ut_softmax ( ut_tensor * t , int dim )
 **Форма вызова [`ut_softmax`](../tensor.lm2#L1875):**
 
 ```lm2
-tensor\utensil\ut_softmax(input_t input_dim)
+tensor.utensil\ut_softmax(input_t input_dim)
 ```
 
-**Реализация в заголовке:** [utensil.h:2739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2739) · [Адаптер LMX: tensor.lm2:1864](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1864)
+**Реализация в заголовке:** [utensil.h:2739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2739) · [LMX adapter: tensor.lm2:1864](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1864)
 
 Источник: [utensil.h:2739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2739) · [LMX adapter: tensor.lm2:1864](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1864)
 
@@ -3707,10 +3707,10 @@ ut_tensor * ut_sub ( ut_tensor * a , ut_tensor * b )
 **Форма вызова [`ut_sub`](../tensor.lm2#L2492):**
 
 ```lm2
-tensor\utensil\ut_sub(input_a input_b)
+tensor.utensil\ut_sub(input_a input_b)
 ```
 
-**Реализация в заголовке:** [utensil.h:1210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1210) · [Адаптер LMX: tensor.lm2:2442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2442)
+**Реализация в заголовке:** [utensil.h:1210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1210) · [LMX adapter: tensor.lm2:2442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2442)
 
 Источник: [utensil.h:1210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1210) · [LMX adapter: tensor.lm2:2442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2442)
 
@@ -3740,10 +3740,10 @@ void ut_sync_cpu ( ut_tensor * t )
 **Форма вызова [`ut_sync_cpu`](../tensor.lm2#L2574):**
 
 ```lm2
-tensor\utensil\ut_sync_cpu(input_t)
+tensor.utensil\ut_sync_cpu(input_t)
 ```
 
-**Реализация в заголовке:** [utensil.h:944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-944) · [Адаптер LMX: tensor.lm2:2557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2557)
+**Реализация в заголовке:** [utensil.h:944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-944) · [LMX adapter: tensor.lm2:2557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2557)
 
 Источник: [utensil.h:944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-944) · [LMX adapter: tensor.lm2:2557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2557)
 
@@ -3773,10 +3773,10 @@ void ut_sync_gpu ( ut_tensor * t )
 **Форма вызова [`ut_sync_gpu`](../tensor.lm2#L2583):**
 
 ```lm2
-tensor\utensil\ut_sync_gpu(input_t)
+tensor.utensil\ut_sync_gpu(input_t)
 ```
 
-**Реализация в заголовке:** [utensil.h:959](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-959) · [Адаптер LMX: tensor.lm2:2557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2557)
+**Реализация в заголовке:** [utensil.h:959](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-959) · [LMX adapter: tensor.lm2:2557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2557)
 
 Источник: [utensil.h:959](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-959) · [LMX adapter: tensor.lm2:2557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2557)
 
@@ -3808,10 +3808,10 @@ ut_tensor * ut_tanh ( ut_tensor * a )
 **Форма вызова [`ut_tanh`](../tensor.lm2#L2438):**
 
 ```lm2
-tensor\utensil\ut_tanh(input_a)
+tensor.utensil\ut_tanh(input_a)
 ```
 
-**Реализация в заголовке:** [utensil.h:1204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1204) · [Адаптер LMX: tensor.lm2:2366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2366)
+**Реализация в заголовке:** [utensil.h:1204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1204) · [LMX adapter: tensor.lm2:2366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2366)
 
 Источник: [utensil.h:1204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1204) · [LMX adapter: tensor.lm2:2366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2366)
 
@@ -3842,10 +3842,10 @@ void ut_to_device ( ut_tensor * t , ut_dev dev )
 **Форма вызова [`ut_to_device`](../tensor.lm2#L2095):**
 
 ```lm2
-tensor\utensil\ut_to_device(input_t input_dev)
+tensor.utensil\ut_to_device(input_t input_dev)
 ```
 
-**Реализация в заголовке:** [utensil.h:965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-965) · [Адаптер LMX: tensor.lm2:2085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2085)
+**Реализация в заголовке:** [utensil.h:965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-965) · [LMX adapter: tensor.lm2:2085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2085)
 
 Источник: [utensil.h:965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-965) · [LMX adapter: tensor.lm2:2085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2085)
 
@@ -3879,10 +3879,10 @@ ut_tensor * ut_transpose ( ut_tensor * t , int dim0 , int dim1 )
 **Форма вызова [`ut_transpose`](../tensor.lm2#L1942):**
 
 ```lm2
-tensor\utensil\ut_transpose(input_t input_dim0 input_dim1)
+tensor.utensil\ut_transpose(input_t input_dim0 input_dim1)
 ```
 
-**Реализация в заголовке:** [utensil.h:1073](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1073) · [Адаптер LMX: tensor.lm2:1930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1930)
+**Реализация в заголовке:** [utensil.h:1073](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1073) · [LMX adapter: tensor.lm2:1930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1930)
 
 Источник: [utensil.h:1073](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1073) · [LMX adapter: tensor.lm2:1930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1930)
 
@@ -3916,10 +3916,10 @@ ut_tensor * ut_view ( ut_tensor * t , int ndim , const int * dim )
 **Форма вызова [`ut_view`](../tensor.lm2#L1893):**
 
 ```lm2
-tensor\utensil\ut_view(input_t input_ndim input_dim)
+tensor.utensil\ut_view(input_t input_ndim input_dim)
 ```
 
-**Реализация в заголовке:** [utensil.h:1054](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1054) · [Адаптер LMX: tensor.lm2:1880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1880)
+**Реализация в заголовке:** [utensil.h:1054](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1054) · [LMX adapter: tensor.lm2:1880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1880)
 
 Источник: [utensil.h:1054](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1054) · [LMX adapter: tensor.lm2:1880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1880)
 

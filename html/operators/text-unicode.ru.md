@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `text\unicode`.
+Группа: `text.unicode`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -34,12 +34,12 @@
 | `str`, `s`, `source`, `dest`, `codec`, `ucs4`, `codepoint` | Текст, кодовая точка или контекст codec. Encoding/decoding преобразует между кодовыми точками и байтами выбранной кодировки. |
 | `sourcelen`, `destlen` | Входной/выходной диапазон и оставшееся число байтов. Iconv обновляет адреса и остатки по мере преобразования; cd сохраняет состояние между порциями. |
 
-- [`text\unicode\utf8_decode`](../../docs/core_catalog/bindings/text.lm2#L9760)
+- [`text.unicode\utf8_decode`](../../docs/core_catalog/bindings/text.lm2#L9760)
 
   **Форма вызова [`gb_utf8_decode`](../../docs/core_catalog/bindings/text.lm2#L9760):**
 
   ```lm2
-  text\unicode\gb\utf8_decode(input_str input_str_len input_codepoint)
+  text.unicode\gb\utf8_decode(input_str input_str_len input_codepoint)
   ```
 
   **Реализация в заголовке:** [gb.h:6894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6894) · [LMX adapter: text.lm2:9751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9751)
@@ -52,12 +52,12 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text\unicode\utf8_encode_rune`](../../docs/core_catalog/bindings/text.lm2#L9772)
+- [`text.unicode\utf8_encode_rune`](../../docs/core_catalog/bindings/text.lm2#L9772)
 
   **Форма вызова [`gb_utf8_encode_rune`](../../docs/core_catalog/bindings/text.lm2#L9772):**
 
   ```lm2
-  text\unicode\gb\utf8_encode_rune(input_buf input_r)
+  text.unicode\gb\utf8_encode_rune(input_buf input_r)
   ```
 
   **Реализация в заголовке:** [gb.h:6967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6967) · [LMX adapter: text.lm2:9765](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9765)
@@ -70,14 +70,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text\unicode\utf8_to_ucs2`](../../docs/core_catalog/bindings/text.lm2#L9723)
+- [`text.unicode\utf8_to_ucs2`](../../docs/core_catalog/bindings/text.lm2#L9723)
 
   /////////////////////////////////////////////////////////////
 
   **Форма вызова [`gb_utf8_to_ucs2`](../../docs/core_catalog/bindings/text.lm2#L9723):**
 
   ```lm2
-  text\unicode\gb\utf8_to_ucs2(input_buffer input_len input_str)
+  text.unicode\gb\utf8_to_ucs2(input_buffer input_len input_str)
   ```
 
   <details>
@@ -97,12 +97,12 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text\unicode\utf8_to_ucs2_buf`](../../docs/core_catalog/bindings/text.lm2#L9792)
+- [`text.unicode\utf8_to_ucs2_buf`](../../docs/core_catalog/bindings/text.lm2#L9792)
 
   **Форма вызова [`gb_utf8_to_ucs2_buf`](../../docs/core_catalog/bindings/text.lm2#L9792):**
 
   ```lm2
-  text\unicode\gb\utf8_to_ucs2_buf(input_str)
+  text.unicode\gb\utf8_to_ucs2_buf(input_str)
   ```
 
   **Реализация в заголовке:** [gb.h:6849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6849) · [LMX adapter: text.lm2:9787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9787)
@@ -115,7 +115,7 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text\unicode\parserutils_charset_codec_decode`](../../docs/core_catalog/bindings/text.lm2#L10146)
+- [`text.unicode\parserutils_charset_codec_decode`](../../docs/core_catalog/bindings/text.lm2#L10146)
 
   Декодируйте фрагмент данных в кодировке кодека в UCS-4.
 
@@ -128,7 +128,7 @@
   **Форма вызова [`parserutils_charset_codec_decode`](../../docs/core_catalog/bindings/text.lm2#L10146):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_codec_decode(input_codec input_source input_sourcelen input_dest input_destlen)
+  text.unicode\libparserutils\parserutils_charset_codec_decode(input_codec input_source input_sourcelen input_dest input_destlen)
   ```
 
   **Реализация C:** [codec.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=ru#line-163)
@@ -141,7 +141,7 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\parserutils_charset_codec_encode`](../../docs/core_catalog/bindings/text.lm2#L10158)
+- [`text.unicode\parserutils_charset_codec_encode`](../../docs/core_catalog/bindings/text.lm2#L10158)
 
   Закодируйте фрагмент данных UCS-4  в кодировку кодека.
 
@@ -152,7 +152,7 @@
   **Форма вызова [`parserutils_charset_codec_encode`](../../docs/core_catalog/bindings/text.lm2#L10158):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_codec_encode(input_codec input_source input_sourcelen input_dest input_destlen)
+  text.unicode\libparserutils\parserutils_charset_codec_encode(input_codec input_source input_sourcelen input_dest input_destlen)
   ```
 
   **Реализация C:** [codec.c:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=ru#line-136)
@@ -165,7 +165,7 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\parserutils_charset_utf16_to_ucs4`](../../docs/core_catalog/bindings/text.lm2#L9966)
+- [`text.unicode\parserutils_charset_utf16_to_ucs4`](../../docs/core_catalog/bindings/text.lm2#L9966)
 
   Преобразование последовательности UTF-16  в один символ UCS-4 .
 
@@ -174,7 +174,7 @@
   **Форма вызова [`parserutils_charset_utf16_to_ucs4`](../../docs/core_catalog/bindings/text.lm2#L9966):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf16_to_ucs4(input_s input_len input_ucs4 input_clen)
+  text.unicode\libparserutils\parserutils_charset_utf16_to_ucs4(input_s input_len input_ucs4 input_clen)
   ```
 
   **Реализация C:** [utf16.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=ru#line-27)
@@ -187,7 +187,7 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\parserutils_charset_utf8_to_ucs4`](../../docs/core_catalog/bindings/text.lm2#L9976)
+- [`text.unicode\parserutils_charset_utf8_to_ucs4`](../../docs/core_catalog/bindings/text.lm2#L9976)
 
   Преобразование многобайтовой последовательности UTF-8  в один символ UCS-4 .
 
@@ -196,7 +196,7 @@
   **Форма вызова [`parserutils_charset_utf8_to_ucs4`](../../docs/core_catalog/bindings/text.lm2#L9976):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf8_to_ucs4(input_s input_len input_ucs4 input_clen)
+  text.unicode\libparserutils\parserutils_charset_utf8_to_ucs4(input_s input_len input_ucs4 input_clen)
   ```
 
   <details>
@@ -233,14 +233,14 @@
           output :[4]uint8_t
           codepoint :uint32_t 0
           length :size_t 0
-          Standard\assert(text\unicode\parserutils_charset_utf8_to_ucs4(@input[0], 2, @codepoint, @length) = ParserutilsNative\PARSERUTILS_OK())
+          Standard\assert(text.unicode\parserutils_charset_utf8_to_ucs4(@input[0], 2, @codepoint, @length) = ParserutilsNative\PARSERUTILS_OK())
           Standard\assert(codepoint = 0x03bb && length = 2)
           cursor :@uint8_t @output[0]
           length := 4
-          Standard\assert(text\unicode\parserutils_charset_utf8_from_ucs4(codepoint, @cursor, @length) = ParserutilsNative\PARSERUTILS_OK())
+          Standard\assert(text.unicode\parserutils_charset_utf8_from_ucs4(codepoint, @cursor, @length) = ParserutilsNative\PARSERUTILS_OK())
           Standard\assert(cursor = @output[2])
           Standard\assert(length = 2 && Standard\memcmp(@input[0], @output[0], 2) = 0)
-          Standard\assert(text\unicode\parserutils_charset_utf8_to_ucs4(@input[0], 1, @codepoint, @length) = ParserutilsNative\PARSERUTILS_NEEDDATA())
+          Standard\assert(text.unicode\parserutils_charset_utf8_to_ucs4(@input[0], 1, @codepoint, @length) = ParserutilsNative\PARSERUTILS_NEEDDATA())
           Standard\puts("UTF-8 lambda: U+03BB, 2 bytes; truncation detected")
           return: 0
   ```
@@ -249,7 +249,7 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_parserutils_utf8.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_parserutils_utf8.lm3&lang=ru&ref=main#line-1)
 
-- [`text\unicode\parserutils_vector_iterate`](../../docs/core_catalog/bindings/text.lm2#L10076)
+- [`text.unicode\parserutils_vector_iterate`](../../docs/core_catalog/bindings/text.lm2#L10076)
 
   Перебрать вектор
 
@@ -258,7 +258,7 @@
   **Форма вызова [`parserutils_vector_iterate`](../../docs/core_catalog/bindings/text.lm2#L10076):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_vector_iterate(input_vector input_ctx)
+  text.unicode\libparserutils\parserutils_vector_iterate(input_vector input_ctx)
   ```
 
   <a id="worked-capi_0682add936719ca5"></a>
@@ -267,7 +267,7 @@
   Сохраним адрес, возвращённый `parserutils_vector_iterate`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: address :@ text\unicode\libparserutils\parserutils_vector_iterate(vector ctx)
+  const: address :@ text.unicode\libparserutils\parserutils_vector_iterate(vector ctx)
   hasAddress :int (address != 0)
   ```
 
@@ -300,7 +300,7 @@
 | `codepoint` | Текст, кодовая точка или контекст codec. Encoding/decoding преобразует между кодовыми точками и байтами выбранной кодировки. |
 | `codepoint`, `str1`, `str2`, `maxlen` | Две широкие строки с пределом сравнения либо один широкий символ для проверки/изменения регистра. |
 
-- [`text\unicode\wcscasecmp`](../../docs/core_catalog/bindings/text.lm2#L11116)
+- [`text.unicode\wcscasecmp`](../../docs/core_catalog/bindings/text.lm2#L11116)
 
   Сравните две широкие string с нулевым завершением, без учета регистра.
 
@@ -309,7 +309,7 @@
   **Форма вызова [`SDL_wcscasecmp`](../../docs/core_catalog/bindings/text.lm2#L11116):**
 
   ```lm2
-  text\unicode\sdl\wcscasecmp(input_str1 input_str2)
+  text.unicode\sdl\wcscasecmp(input_str1 input_str2)
   ```
 
   <a id="worked-capi_616a127f38ad2fd3"></a>
@@ -318,7 +318,7 @@
   Сравним две широкие строки с названиями команды, Open и OPEN, без учёта регистра.
 
   ```lm2
-  int: order := text\unicode\sdl\wcscasecmp(typed command), recognized := order = 0
+  int: order := text.unicode\sdl\wcscasecmp(typed command), recognized := order = 0
   ```
 
   Строки равны по этому правилу. Команда будет распознана.
@@ -347,7 +347,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text\unicode\wcsncasecmp`](../../docs/core_catalog/bindings/text.lm2#L11269)
+- [`text.unicode\wcsncasecmp`](../../docs/core_catalog/bindings/text.lm2#L11269)
 
   Сравните две широкие string без учета регистра до числа wchar_t.
 
@@ -356,7 +356,7 @@
   **Форма вызова [`SDL_wcsncasecmp`](../../docs/core_catalog/bindings/text.lm2#L11269):**
 
   ```lm2
-  text\unicode\sdl\wcsncasecmp(input_str1 input_str2 input_maxlen)
+  text.unicode\sdl\wcsncasecmp(input_str1 input_str2 input_maxlen)
   ```
 
   <details>
@@ -387,12 +387,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text\unicode\lmx_ea_iswlower`](../../docs/core_catalog/bindings/text.lm2#L9614)
+- [`text.unicode\lmx_ea_iswlower`](../../docs/core_catalog/bindings/text.lm2#L9614)
 
   **Форма вызова [`lmx_ea_iswlower`](../../docs/core_catalog/bindings/text.lm2#L9614):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_iswlower(input_codepoint)
+  text.unicode\ea_libc\lmx_ea_iswlower(input_codepoint)
   ```
 
   **Реализация C:** [iswlower.c:3 (iswlower)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswlower.c&lang=ru#line-3)
@@ -405,12 +405,12 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text\unicode\lmx_ea_iswupper`](../../docs/core_catalog/bindings/text.lm2#L9638)
+- [`text.unicode\lmx_ea_iswupper`](../../docs/core_catalog/bindings/text.lm2#L9638)
 
   **Форма вызова [`lmx_ea_iswupper`](../../docs/core_catalog/bindings/text.lm2#L9638):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_iswupper(input_codepoint)
+  text.unicode\ea_libc\lmx_ea_iswupper(input_codepoint)
   ```
 
   **Реализация C:** [iswupper.c:3 (iswupper)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswupper.c&lang=ru#line-3)
@@ -423,12 +423,12 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text\unicode\lmx_ea_towlower`](../../docs/core_catalog/bindings/text.lm2#L9562)
+- [`text.unicode\lmx_ea_towlower`](../../docs/core_catalog/bindings/text.lm2#L9562)
 
   **Форма вызова [`lmx_ea_towlower`](../../docs/core_catalog/bindings/text.lm2#L9562):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_towlower(input_codepoint)
+  text.unicode\ea_libc\lmx_ea_towlower(input_codepoint)
   ```
 
   **Реализация C:** [towlower.c:4 (towlower)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Ftowlower.c&lang=ru#line-4)
@@ -441,12 +441,12 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text\unicode\lmx_ea_towupper`](../../docs/core_catalog/bindings/text.lm2#L9568)
+- [`text.unicode\lmx_ea_towupper`](../../docs/core_catalog/bindings/text.lm2#L9568)
 
   **Форма вызова [`lmx_ea_towupper`](../../docs/core_catalog/bindings/text.lm2#L9568):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_towupper(input_codepoint)
+  text.unicode\ea_libc\lmx_ea_towupper(input_codepoint)
   ```
 
   **Реализация C:** [towupper.c:4 (towupper)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Ftowupper.c&lang=ru#line-4)
@@ -469,14 +469,14 @@
 | `s`, `codepoint`, `codec`, `source`, `ucs4`, `inchar`, `outchar` | Текст, кодовая точка или контекст codec. Encoding/decoding преобразует между кодовыми точками и байтами выбранной кодировки. |
 | `len`, `off`, `codepoint`, `nextoff`, `lang`, `brks`, `prevoff`, `max` | Длина текста и язык для определения границ; brks принимает классы разрывов. Off/nextoff/prevoff задают позиции обхода UTF-8; codepoint — отдельный символ. |
 
-- [`text\unicode\xlate_conv_char`](../../docs/core_catalog/bindings/text.lm2#L9452)
+- [`text.unicode\xlate_conv_char`](../../docs/core_catalog/bindings/text.lm2#L9452)
 
   Целью apr_xlate_conv_char является перевод одного символа за раз. Это необходимо написать осторожно, чтобы оно работало с наборами символов double-byte.
 
   **Форма вызова [`apr_xlate_conv_char`](../../docs/core_catalog/bindings/text.lm2#L9452):**
 
   ```lm2
-  text\unicode\apr_util\xlate_conv_char(input_convset input_inchar input_outchar)
+  text.unicode\apr_util\xlate_conv_char(input_convset input_inchar input_outchar)
   ```
 
   Источник: [apr_xlate.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=ru#line-125) · [LMX adapter: text.lm2:9442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9442) · [apr_xlate.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=ru#line-134) · [LMX adapter: text.lm2:9442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9442)
@@ -487,14 +487,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text\unicode\init_graphemebreak`](../../docs/core_catalog/bindings/text.lm2#L10962)
+- [`text.unicode\init_graphemebreak`](../../docs/core_catalog/bindings/text.lm2#L10962)
 
   Инициализирует внутренние компоненты wordbreak. В настоящее время он ничего не делает, но может это сделать в будущем.
 
   **Форма вызова [`init_graphemebreak`](../../docs/core_catalog/bindings/text.lm2#L10962):**
 
   ```lm2
-  text\unicode\libunibreak\init_graphemebreak()
+  text.unicode\libunibreak\init_graphemebreak()
   ```
 
   **Реализация C:** [graphemebreak.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.c&lang=ru#line-77)
@@ -507,12 +507,12 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\lmx_ea_iswalpha`](../../docs/core_catalog/bindings/text.lm2#L9584)
+- [`text.unicode\lmx_ea_iswalpha`](../../docs/core_catalog/bindings/text.lm2#L9584)
 
   **Форма вызова [`lmx_ea_iswalpha`](../../docs/core_catalog/bindings/text.lm2#L9584):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_iswalpha(input_codepoint)
+  text.unicode\ea_libc\lmx_ea_iswalpha(input_codepoint)
   ```
 
   **Реализация C:** [iswalpha.c:7 (iswalpha)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswalpha.c&lang=ru#line-7)
@@ -525,12 +525,12 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text\unicode\lmx_ea_iswdigit`](../../docs/core_catalog/bindings/text.lm2#L9602)
+- [`text.unicode\lmx_ea_iswdigit`](../../docs/core_catalog/bindings/text.lm2#L9602)
 
   **Форма вызова [`lmx_ea_iswdigit`](../../docs/core_catalog/bindings/text.lm2#L9602):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_iswdigit(input_codepoint)
+  text.unicode\ea_libc\lmx_ea_iswdigit(input_codepoint)
   ```
 
   **Реализация C:** [iswdigit.c:3 (iswdigit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswdigit.c&lang=ru#line-3)
@@ -543,12 +543,12 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text\unicode\lmx_ea_iswspace`](../../docs/core_catalog/bindings/text.lm2#L9632)
+- [`text.unicode\lmx_ea_iswspace`](../../docs/core_catalog/bindings/text.lm2#L9632)
 
   **Форма вызова [`lmx_ea_iswspace`](../../docs/core_catalog/bindings/text.lm2#L9632):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_iswspace(input_codepoint)
+  text.unicode\ea_libc\lmx_ea_iswspace(input_codepoint)
   ```
 
   **Реализация C:** [iswspace.c:8 (iswspace)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswspace.c&lang=ru#line-8)
@@ -561,12 +561,12 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text\unicode\lmx_ea_iswxdigit`](../../docs/core_catalog/bindings/text.lm2#L9644)
+- [`text.unicode\lmx_ea_iswxdigit`](../../docs/core_catalog/bindings/text.lm2#L9644)
 
   **Форма вызова [`lmx_ea_iswxdigit`](../../docs/core_catalog/bindings/text.lm2#L9644):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_iswxdigit(input_codepoint)
+  text.unicode\ea_libc\lmx_ea_iswxdigit(input_codepoint)
   ```
 
   **Реализация C:** [iswxdigit.c:3 (iswxdigit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswxdigit.c&lang=ru#line-3)
@@ -579,12 +579,12 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text\unicode\lmx_ea_wcswidth`](../../docs/core_catalog/bindings/text.lm2#L9656)
+- [`text.unicode\lmx_ea_wcswidth`](../../docs/core_catalog/bindings/text.lm2#L9656)
 
   **Форма вызова [`lmx_ea_wcswidth`](../../docs/core_catalog/bindings/text.lm2#L9656):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_wcswidth(input_text input_count)
+  text.unicode\ea_libc\lmx_ea_wcswidth(input_text input_count)
   ```
 
   **Реализация C:** [wcswidth.c:3 (wcswidth)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fwcswidth.c&lang=ru#line-3)
@@ -597,12 +597,12 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text\unicode\lmx_ea_wcwidth`](../../docs/core_catalog/bindings/text.lm2#L9551)
+- [`text.unicode\lmx_ea_wcwidth`](../../docs/core_catalog/bindings/text.lm2#L9551)
 
   **Форма вызова [`lmx_ea_wcwidth`](../../docs/core_catalog/bindings/text.lm2#L9551):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_wcwidth(input_codepoint)
+  text.unicode\ea_libc\lmx_ea_wcwidth(input_codepoint)
   ```
 
   **Реализация C:** [wcwidth.c:14 (wcwidth)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fwcwidth.c&lang=ru#line-14)
@@ -615,7 +615,7 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text\unicode\parserutils_charset_codec_create`](../../docs/core_catalog/bindings/text.lm2#L9853)
+- [`text.unicode\parserutils_charset_codec_create`](../../docs/core_catalog/bindings/text.lm2#L9853)
 
   Создайте кодек кодировки
 
@@ -624,7 +624,7 @@
   **Форма вызова [`parserutils_charset_codec_create`](../../docs/core_catalog/bindings/text.lm2#L9853):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_codec_create(input_charset input_codec)
+  text.unicode\libparserutils\parserutils_charset_codec_create(input_charset input_codec)
   ```
 
   **Реализация C:** [codec.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=ru#line-38)
@@ -637,7 +637,7 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\parserutils_charset_codec_destroy`](../../docs/core_catalog/bindings/text.lm2#L10448)
+- [`text.unicode\parserutils_charset_codec_destroy`](../../docs/core_catalog/bindings/text.lm2#L10448)
 
   Уничтожить кодек кодировки
 
@@ -646,7 +646,7 @@
   **Форма вызова [`parserutils_charset_codec_destroy`](../../docs/core_catalog/bindings/text.lm2#L10448):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_codec_destroy(input_codec)
+  text.unicode\libparserutils\parserutils_charset_codec_destroy(input_codec)
   ```
 
   **Реализация C:** [codec.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=ru#line-86)
@@ -659,7 +659,7 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\parserutils_charset_codec_reset`](../../docs/core_catalog/bindings/text.lm2#L10455)
+- [`text.unicode\parserutils_charset_codec_reset`](../../docs/core_catalog/bindings/text.lm2#L10455)
 
   Сбросить кодек кодировки
 
@@ -668,7 +668,7 @@
   **Форма вызова [`parserutils_charset_codec_reset`](../../docs/core_catalog/bindings/text.lm2#L10455):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_codec_reset(input_codec)
+  text.unicode\libparserutils\parserutils_charset_codec_reset(input_codec)
   ```
 
   <details>
@@ -688,7 +688,7 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\parserutils_charset_codec_setopt`](../../docs/core_catalog/bindings/text.lm2#L10174)
+- [`text.unicode\parserutils_charset_codec_setopt`](../../docs/core_catalog/bindings/text.lm2#L10174)
 
   Настройте кодек кодировки
 
@@ -697,7 +697,7 @@
   **Форма вызова [`parserutils_charset_codec_setopt`](../../docs/core_catalog/bindings/text.lm2#L10174):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_codec_setopt(input_codec input_type input_params)
+  text.unicode\libparserutils\parserutils_charset_codec_setopt(input_codec input_type input_params)
   ```
 
   **Реализация C:** [codec.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=ru#line-107)
@@ -710,7 +710,7 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\parserutils_charset_mibenum_from_name`](../../docs/core_catalog/bindings/text.lm2#L9867)
+- [`text.unicode\parserutils_charset_mibenum_from_name`](../../docs/core_catalog/bindings/text.lm2#L9867)
 
   Преобразование псевдонима кодировки в значение перечисления MIB.
 
@@ -719,7 +719,7 @@
   **Форма вызова [`parserutils_charset_mibenum_from_name`](../../docs/core_catalog/bindings/text.lm2#L9867):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_mibenum_from_name(input_alias input_len)
+  text.unicode\libparserutils\parserutils_charset_mibenum_from_name(input_alias input_len)
   ```
 
   <details>
@@ -739,7 +739,7 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\parserutils_charset_mibenum_is_unicode`](../../docs/core_catalog/bindings/text.lm2#L10551)
+- [`text.unicode\parserutils_charset_mibenum_is_unicode`](../../docs/core_catalog/bindings/text.lm2#L10551)
 
   Определите, представляет ли значение перечисления MIB вариант Юникода.
 
@@ -748,7 +748,7 @@
   **Форма вызова [`parserutils_charset_mibenum_is_unicode`](../../docs/core_catalog/bindings/text.lm2#L10551):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_mibenum_is_unicode(input_mibenum)
+  text.unicode\libparserutils\parserutils_charset_mibenum_is_unicode(input_mibenum)
   ```
 
   <details>
@@ -768,7 +768,7 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\parserutils_charset_mibenum_to_name`](../../docs/core_catalog/bindings/text.lm2#L10540)
+- [`text.unicode\parserutils_charset_mibenum_to_name`](../../docs/core_catalog/bindings/text.lm2#L10540)
 
   Преобразование значения перечисления MIB в псевдоним кодировки.
 
@@ -777,7 +777,7 @@
   **Форма вызова [`parserutils_charset_mibenum_to_name`](../../docs/core_catalog/bindings/text.lm2#L10540):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_mibenum_to_name(input_mibenum)
+  text.unicode\libparserutils\parserutils_charset_mibenum_to_name(input_mibenum)
   ```
 
   <a id="worked-capi_6840abf2d887854c"></a>
@@ -786,7 +786,7 @@
   Сохраним адрес, возвращённый `parserutils_charset_mibenum_to_name`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: address :@char text\unicode\libparserutils\parserutils_charset_mibenum_to_name(mibenum)
+  const: address :@char text.unicode\libparserutils\parserutils_charset_mibenum_to_name(mibenum)
   hasAddress :int (address != 0)
   ```
 
@@ -809,7 +809,7 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\parserutils_charset_utf16_char_byte_length`](../../docs/core_catalog/bindings/text.lm2#L9915)
+- [`text.unicode\parserutils_charset_utf16_char_byte_length`](../../docs/core_catalog/bindings/text.lm2#L9915)
 
   Вычислить длину (в byte) символа UTF-16 .
 
@@ -818,7 +818,7 @@
   **Форма вызова [`parserutils_charset_utf16_char_byte_length`](../../docs/core_catalog/bindings/text.lm2#L9915):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf16_char_byte_length(input_s input_len)
+  text.unicode\libparserutils\parserutils_charset_utf16_char_byte_length(input_s input_len)
   ```
 
   **Реализация C:** [utf16.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=ru#line-133)
@@ -831,7 +831,7 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\parserutils_charset_utf16_from_ucs4`](../../docs/core_catalog/bindings/text.lm2#L10399)
+- [`text.unicode\parserutils_charset_utf16_from_ucs4`](../../docs/core_catalog/bindings/text.lm2#L10399)
 
   Преобразование одного символа UCS-4  в последовательность UTF-16 .
 
@@ -840,7 +840,7 @@
   **Форма вызова [`parserutils_charset_utf16_from_ucs4`](../../docs/core_catalog/bindings/text.lm2#L10399):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf16_from_ucs4(input_ucs4 input_s input_len)
+  text.unicode\libparserutils\parserutils_charset_utf16_from_ucs4(input_ucs4 input_s input_len)
   ```
 
   **Реализация C:** [utf16.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=ru#line-70)
@@ -853,7 +853,7 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\parserutils_charset_utf16_length`](../../docs/core_catalog/bindings/text.lm2#L9939)
+- [`text.unicode\parserutils_charset_utf16_length`](../../docs/core_catalog/bindings/text.lm2#L9939)
 
   Вычислить длину (в символах) ограниченной string UTF-16
 
@@ -862,7 +862,7 @@
   **Форма вызова [`parserutils_charset_utf16_length`](../../docs/core_catalog/bindings/text.lm2#L9939):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf16_length(input_s input_max input_len)
+  text.unicode\libparserutils\parserutils_charset_utf16_length(input_s input_max input_len)
   ```
 
   **Реализация C:** [utf16.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=ru#line-102)
@@ -875,7 +875,7 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\parserutils_charset_utf16_next`](../../docs/core_catalog/bindings/text.lm2#L10018)
+- [`text.unicode\parserutils_charset_utf16_next`](../../docs/core_catalog/bindings/text.lm2#L10018)
 
   Найти следующую легальную string UTF-16 char in.
 
@@ -884,7 +884,7 @@
   **Форма вызова [`parserutils_charset_utf16_next`](../../docs/core_catalog/bindings/text.lm2#L10018):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf16_next(input_s input_len input_off input_nextoff)
+  text.unicode\libparserutils\parserutils_charset_utf16_next(input_s input_len input_off input_nextoff)
   ```
 
   **Реализация C:** [utf16.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=ru#line-186)
@@ -897,7 +897,7 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\parserutils_charset_utf16_next_paranoid`](../../docs/core_catalog/bindings/text.lm2#L10028)
+- [`text.unicode\parserutils_charset_utf16_next_paranoid`](../../docs/core_catalog/bindings/text.lm2#L10028)
 
   Найти следующую легальную string UTF-16 char in.
 
@@ -906,7 +906,7 @@
   **Форма вызова [`parserutils_charset_utf16_next_paranoid`](../../docs/core_catalog/bindings/text.lm2#L10028):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf16_next_paranoid(input_s input_len input_off input_nextoff)
+  text.unicode\libparserutils\parserutils_charset_utf16_next_paranoid(input_s input_len input_off input_nextoff)
   ```
 
   **Реализация C:** [utf16.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=ru#line-214)
@@ -919,7 +919,7 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\parserutils_charset_utf16_prev`](../../docs/core_catalog/bindings/text.lm2#L9992)
+- [`text.unicode\parserutils_charset_utf16_prev`](../../docs/core_catalog/bindings/text.lm2#L9992)
 
   Найти предыдущую легальную string UTF-16 char in.
 
@@ -928,7 +928,7 @@
   **Форма вызова [`parserutils_charset_utf16_prev`](../../docs/core_catalog/bindings/text.lm2#L9992):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf16_prev(input_s input_off input_prevoff)
+  text.unicode\libparserutils\parserutils_charset_utf16_prev(input_s input_off input_prevoff)
   ```
 
   **Реализация C:** [utf16.c:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=ru#line-158)
@@ -941,7 +941,7 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\parserutils_charset_utf8_char_byte_length`](../../docs/core_catalog/bindings/text.lm2#L9923)
+- [`text.unicode\parserutils_charset_utf8_char_byte_length`](../../docs/core_catalog/bindings/text.lm2#L9923)
 
   Вычислить длину (в byte) символа UTF-8 .
 
@@ -950,7 +950,7 @@
   **Форма вызова [`parserutils_charset_utf8_char_byte_length`](../../docs/core_catalog/bindings/text.lm2#L9923):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf8_char_byte_length(input_s input_len)
+  text.unicode\libparserutils\parserutils_charset_utf8_char_byte_length(input_s input_len)
   ```
 
   **Реализация C:** [utf8.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=ru#line-107)
@@ -963,7 +963,7 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\parserutils_charset_utf8_from_ucs4`](../../docs/core_catalog/bindings/text.lm2#L10383)
+- [`text.unicode\parserutils_charset_utf8_from_ucs4`](../../docs/core_catalog/bindings/text.lm2#L10383)
 
   Преобразование одного символа UCS-4  в многобайтовую последовательность UTF-8 .
 
@@ -972,7 +972,7 @@
   **Форма вызова [`parserutils_charset_utf8_from_ucs4`](../../docs/core_catalog/bindings/text.lm2#L10383):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf8_from_ucs4(input_ucs4 input_s input_len)
+  text.unicode\libparserutils\parserutils_charset_utf8_from_ucs4(input_ucs4 input_s input_len)
   ```
 
   <details>
@@ -992,7 +992,7 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\parserutils_charset_utf8_length`](../../docs/core_catalog/bindings/text.lm2#L9948)
+- [`text.unicode\parserutils_charset_utf8_length`](../../docs/core_catalog/bindings/text.lm2#L9948)
 
   Вычислить длину (в символах) ограниченной string UTF-8
 
@@ -1001,7 +1001,7 @@
   **Форма вызова [`parserutils_charset_utf8_length`](../../docs/core_catalog/bindings/text.lm2#L9948):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf8_length(input_s input_max input_len)
+  text.unicode\libparserutils\parserutils_charset_utf8_length(input_s input_max input_len)
   ```
 
   **Реализация C:** [utf8.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=ru#line-90)
@@ -1014,7 +1014,7 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\parserutils_charset_utf8_next`](../../docs/core_catalog/bindings/text.lm2#L10038)
+- [`text.unicode\parserutils_charset_utf8_next`](../../docs/core_catalog/bindings/text.lm2#L10038)
 
   Найти следующую легальную string UTF-8 char in.
 
@@ -1023,7 +1023,7 @@
   **Форма вызова [`parserutils_charset_utf8_next`](../../docs/core_catalog/bindings/text.lm2#L10038):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf8_next(input_s input_len input_off input_nextoff)
+  text.unicode\libparserutils\parserutils_charset_utf8_next(input_s input_len input_off input_nextoff)
   ```
 
   **Реализация C:** [utf8.c:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=ru#line-146)
@@ -1036,7 +1036,7 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\parserutils_charset_utf8_next_paranoid`](../../docs/core_catalog/bindings/text.lm2#L10048)
+- [`text.unicode\parserutils_charset_utf8_next_paranoid`](../../docs/core_catalog/bindings/text.lm2#L10048)
 
   Найти следующую легальную string UTF-8 char in.
 
@@ -1045,7 +1045,7 @@
   **Форма вызова [`parserutils_charset_utf8_next_paranoid`](../../docs/core_catalog/bindings/text.lm2#L10048):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf8_next_paranoid(input_s input_len input_off input_nextoff)
+  text.unicode\libparserutils\parserutils_charset_utf8_next_paranoid(input_s input_len input_off input_nextoff)
   ```
 
   **Реализация C:** [utf8.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=ru#line-166)
@@ -1058,7 +1058,7 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\parserutils_charset_utf8_prev`](../../docs/core_catalog/bindings/text.lm2#L10001)
+- [`text.unicode\parserutils_charset_utf8_prev`](../../docs/core_catalog/bindings/text.lm2#L10001)
 
   Найти предыдущую легальную string UTF-8 char in.
 
@@ -1067,7 +1067,7 @@
   **Форма вызова [`parserutils_charset_utf8_prev`](../../docs/core_catalog/bindings/text.lm2#L10001):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf8_prev(input_s input_off input_prevoff)
+  text.unicode\libparserutils\parserutils_charset_utf8_prev(input_s input_off input_prevoff)
   ```
 
   **Реализация C:** [utf8.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=ru#line-126)
@@ -1080,7 +1080,7 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\parserutils_inputstream_change_charset`](../../docs/core_catalog/bindings/text.lm2#L10192)
+- [`text.unicode\parserutils_inputstream_change_charset`](../../docs/core_catalog/bindings/text.lm2#L10192)
 
   Изменить кодировку документа
 
@@ -1089,7 +1089,7 @@
   **Форма вызова [`parserutils_inputstream_change_charset`](../../docs/core_catalog/bindings/text.lm2#L10192):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_inputstream_change_charset(input_stream input_enc input_source)
+  text.unicode\libparserutils\parserutils_inputstream_change_charset(input_stream input_enc input_source)
   ```
 
   <details>
@@ -1109,7 +1109,7 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\parserutils_inputstream_read_charset`](../../docs/core_catalog/bindings/text.lm2#L10231)
+- [`text.unicode\parserutils_inputstream_read_charset`](../../docs/core_catalog/bindings/text.lm2#L10231)
 
   Прочитать кодировку документа
 
@@ -1118,7 +1118,7 @@
   **Форма вызова [`parserutils_inputstream_read_charset`](../../docs/core_catalog/bindings/text.lm2#L10231):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_inputstream_read_charset(input_stream input_source)
+  text.unicode\libparserutils\parserutils_inputstream_read_charset(input_stream input_source)
   ```
 
   <details>
@@ -1138,14 +1138,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\set_graphemebreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L10807)
+- [`text.unicode\set_graphemebreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L10807)
 
   Устанавливает информацию о разрыве графемы для входной string UTF-16 .
 
   **Форма вызова [`set_graphemebreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L10807):**
 
   ```lm2
-  text\unicode\libunibreak\set_graphemebreaks_utf16(input_s input_len input_lang input_brks)
+  text.unicode\libunibreak\set_graphemebreaks_utf16(input_s input_len input_lang input_brks)
   ```
 
   **Реализация C:** [graphemebreak.c:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.c&lang=ru#line-348)
@@ -1158,14 +1158,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\set_graphemebreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L10845)
+- [`text.unicode\set_graphemebreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L10845)
 
   Устанавливает информацию о разрыве графемы для входной string UTF-32 .
 
   **Форма вызова [`set_graphemebreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L10845):**
 
   ```lm2
-  text\unicode\libunibreak\set_graphemebreaks_utf32(input_s input_len input_lang input_brks)
+  text.unicode\libunibreak\set_graphemebreaks_utf32(input_s input_len input_lang input_brks)
   ```
 
   **Реализация C:** [graphemebreak.c:369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.c&lang=ru#line-369)
@@ -1178,14 +1178,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\set_graphemebreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L10901)
+- [`text.unicode\set_graphemebreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L10901)
 
   Устанавливает информацию о разрыве графемы для входной string UTF-8 .
 
   **Форма вызова [`set_graphemebreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L10901):**
 
   ```lm2
-  text\unicode\libunibreak\set_graphemebreaks_utf8(input_s input_len input_lang input_brks)
+  text.unicode\libunibreak\set_graphemebreaks_utf8(input_s input_len input_lang input_brks)
   ```
 
   **Реализация C:** [graphemebreak.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.c&lang=ru#line-327)
@@ -1213,8 +1213,8 @@
       run:
           characters :[4]uint8_t ['a', 0xcc, 0x81, 'b']
           marks :[4]char
-          text\unicode\init_graphemebreak()
-          text\unicode\set_graphemebreaks_utf8(@characters[0], 4, 0, @marks[0])
+          text.unicode\init_graphemebreak()
+          text.unicode\set_graphemebreaks_utf8(@characters[0], 4, 0, @marks[0])
           Standard\assert(marks[0] = UnibreakNative\GRAPHEMEBREAK_NOBREAK() && marks[1] = UnibreakNative\GRAPHEMEBREAK_INSIDEACHAR())
           Standard\assert(marks[2] = UnibreakNative\GRAPHEMEBREAK_BREAK() && marks[3] = UnibreakNative\GRAPHEMEBREAK_BREAK())
           Standard\puts("4 UTF-8 bytes: 2 grapheme clusters")
@@ -1225,7 +1225,7 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_unibreak_graphemes.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_unibreak_graphemes.lm3&lang=ru&ref=main#line-1)
 
-- [`text\unicode\ub_get_next_char_utf16`](../../docs/core_catalog/bindings/text.lm2#L10753)
+- [`text.unicode\ub_get_next_char_utf16`](../../docs/core_catalog/bindings/text.lm2#L10753)
 
   Получает следующий символ Юникода в последовательности UTF-16 . index будет увеличен до следующего полного символа, если только конец string не будет достигнут в середине суррогатной пары UTF-16 .
 
@@ -1235,7 +1235,7 @@
   **Форма вызова [`ub_get_next_char_utf16`](../../docs/core_catalog/bindings/text.lm2#L10753):**
 
   ```lm2
-  text\unicode\libunibreak\ub_get_next_char_utf16(input_sv input_len input_ip)
+  text.unicode\libunibreak\ub_get_next_char_utf16(input_sv input_len input_ip)
   ```
 
   **Реализация C:** [unibreakdef.c:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.c&lang=ru#line-119)
@@ -1248,7 +1248,7 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\ub_get_next_char_utf32`](../../docs/core_catalog/bindings/text.lm2#L10762)
+- [`text.unicode\ub_get_next_char_utf32`](../../docs/core_catalog/bindings/text.lm2#L10762)
 
   Получает следующий символ Юникода в последовательности UTF-32 . index будет повышен до следующего символа.
 
@@ -1258,7 +1258,7 @@
   **Форма вызова [`ub_get_next_char_utf32`](../../docs/core_catalog/bindings/text.lm2#L10762):**
 
   ```lm2
-  text\unicode\libunibreak\ub_get_next_char_utf32(input_sv input_len input_ip)
+  text.unicode\libunibreak\ub_get_next_char_utf32(input_sv input_len input_ip)
   ```
 
   **Реализация C:** [unibreakdef.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.c&lang=ru#line-161)
@@ -1271,7 +1271,7 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\ub_get_next_char_utf8`](../../docs/core_catalog/bindings/text.lm2#L10771)
+- [`text.unicode\ub_get_next_char_utf8`](../../docs/core_catalog/bindings/text.lm2#L10771)
 
   Прототип function
 
@@ -1281,7 +1281,7 @@
   **Форма вызова [`ub_get_next_char_utf8`](../../docs/core_catalog/bindings/text.lm2#L10771):**
 
   ```lm2
-  text\unicode\libunibreak\ub_get_next_char_utf8(input_sv input_len input_ip)
+  text.unicode\libunibreak\ub_get_next_char_utf8(input_sv input_len input_ip)
   ```
 
   <details>
@@ -1312,7 +1312,7 @@ CharsetNumber:
     return: uint16_t
     run:
         length :size_t 5
-        return: text\unicode\libparserutils\parserutils_charset_mibenum_from_name(alias length)
+        return: text.unicode\libparserutils\parserutils_charset_mibenum_from_name(alias length)
 ```
 
 Результат 106 обозначает UTF-8 в реестре кодировок. Программа может сравнивать номера вместо вариантов написания имён.
@@ -1336,7 +1336,7 @@ CharsetNumber:
 | `inbuf`, `outbuf`, `inbytesleft`, `cd`, `tocode`, `fromcode`, `outbytesleft`, `inbytes_left` | Входной/выходной диапазон и оставшееся число байтов. Iconv обновляет адреса и остатки по мере преобразования; cd сохраняет состояние между порциями. |
 | `tocode`, `fromcode`, `convset`, `dst`, `codepoint` | Имена целевой/исходной кодировки или набор преобразователей; dst принимает кодирование одной кодовой точки в соответствующих помощниках. |
 
-- [`text\unicode\UCS4ToUTF8`](../../docs/core_catalog/bindings/text.lm2#L11181)
+- [`text.unicode\UCS4ToUTF8`](../../docs/core_catalog/bindings/text.lm2#L11181)
 
   Преобразование одного кода Unicode в UTF-8.
 
@@ -1345,7 +1345,7 @@ CharsetNumber:
   **Форма вызова [`SDL_UCS4ToUTF8`](../../docs/core_catalog/bindings/text.lm2#L11181):**
 
   ```lm2
-  text\unicode\sdl\UCS4ToUTF8(input_codepoint input_dst)
+  text.unicode\sdl\UCS4ToUTF8(input_codepoint input_dst)
   ```
 
   <details>
@@ -1377,7 +1377,7 @@ CharsetNumber:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text\unicode\iconv`](../../docs/core_catalog/bindings/text.lm2#L11167)
+- [`text.unicode\iconv`](../../docs/core_catalog/bindings/text.lm2#L11167)
 
   Эта function преобразует текст между кодировками, считывает и записывает в buffer.
 
@@ -1386,7 +1386,7 @@ CharsetNumber:
   **Форма вызова [`SDL_iconv`](../../docs/core_catalog/bindings/text.lm2#L11167):**
 
   ```lm2
-  text\unicode\sdl\iconv(input_cd input_inbuf input_inbytesleft input_outbuf input_outbytesleft)
+  text.unicode\sdl\iconv(input_cd input_inbuf input_inbytesleft input_outbuf input_outbytesleft)
   ```
 
   <details>
@@ -1421,7 +1421,7 @@ CharsetNumber:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text\unicode\iconv_close`](../../docs/core_catalog/bindings/text.lm2#L11066)
+- [`text.unicode\iconv_close`](../../docs/core_catalog/bindings/text.lm2#L11066)
 
   Эта function освобождает context, используемый для преобразования набора символов.
 
@@ -1430,7 +1430,7 @@ CharsetNumber:
   **Форма вызова [`SDL_iconv_close`](../../docs/core_catalog/bindings/text.lm2#L11066):**
 
   ```lm2
-  text\unicode\sdl\iconv_close(input_cd)
+  text.unicode\sdl\iconv_close(input_cd)
   ```
 
   <a id="worked-capi_994f5ea02e503ed1"></a>
@@ -1439,7 +1439,7 @@ CharsetNumber:
   Проверим, успешно ли завершился вызов `iconv_close`.
 
   ```lm2
-  int: status := text\unicode\sdl\iconv_close(cd), succeeded := status = 0
+  int: status := text.unicode\sdl\iconv_close(cd), succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -1467,7 +1467,7 @@ CharsetNumber:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text\unicode\iconv_open`](../../docs/core_catalog/bindings/text.lm2#L11090)
+- [`text.unicode\iconv_open`](../../docs/core_catalog/bindings/text.lm2#L11090)
 
   Эта function выделяет context для указанного преобразования набора символов.
 
@@ -1476,7 +1476,7 @@ CharsetNumber:
   **Форма вызова [`SDL_iconv_open`](../../docs/core_catalog/bindings/text.lm2#L11090):**
 
   ```lm2
-  text\unicode\sdl\iconv_open(input_tocode input_fromcode)
+  text.unicode\sdl\iconv_open(input_tocode input_fromcode)
   ```
 
   <details>
@@ -1502,7 +1502,7 @@ CharsetNumber:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text\unicode\iconv_string`](../../docs/core_catalog/bindings/text.lm2#L11197)
+- [`text.unicode\iconv_string`](../../docs/core_catalog/bindings/text.lm2#L11197)
 
   Вспомогательная function для преобразования кодировки string за один вызов.
 
@@ -1511,7 +1511,7 @@ CharsetNumber:
   **Форма вызова [`SDL_iconv_string`](../../docs/core_catalog/bindings/text.lm2#L11197):**
 
   ```lm2
-  text\unicode\sdl\iconv_string(input_tocode input_fromcode input_inbuf input_inbytesleft)
+  text.unicode\sdl\iconv_string(input_tocode input_fromcode input_inbuf input_inbytesleft)
   ```
 
   <details>
@@ -1543,14 +1543,14 @@ CharsetNumber:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text\unicode\xlate_conv_buffer`](../../docs/core_catalog/bindings/text.lm2#L9473)
+- [`text.unicode\xlate_conv_buffer`](../../docs/core_catalog/bindings/text.lm2#L9473)
 
   Преобразование buffer текста из одной кодовой страницы в другую.
 
   **Форма вызова [`apr_xlate_conv_buffer`](../../docs/core_catalog/bindings/text.lm2#L9473):**
 
   ```lm2
-  text\unicode\apr_util\xlate_conv_buffer(input_convset input_inbuf input_inbytes_left input_outbuf input_outbytes_left)
+  text.unicode\apr_util\xlate_conv_buffer(input_convset input_inbuf input_inbytes_left input_outbuf input_outbytes_left)
   ```
 
   <details>
@@ -1573,14 +1573,14 @@ CharsetNumber:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text\unicode\xlate_conv_byte`](../../docs/core_catalog/bindings/text.lm2#L9499)
+- [`text.unicode\xlate_conv_byte`](../../docs/core_catalog/bindings/text.lm2#L9499)
 
   Преобразование однобайтового символа из одной кодировки в другую.
 
   **Форма вызова [`apr_xlate_conv_byte`](../../docs/core_catalog/bindings/text.lm2#L9499):**
 
   ```lm2
-  text\unicode\apr_util\xlate_conv_byte(input_convset input_inchar)
+  text.unicode\apr_util\xlate_conv_byte(input_convset input_inchar)
   ```
 
   <details>
@@ -1609,7 +1609,7 @@ CharsetNumber:
 | `len`, `lang`, `brks`, `maxlen` | Длина текста и язык для определения границ; brks принимает классы разрывов. Off/nextoff/prevoff задают позиции обхода UTF-8; codepoint — отдельный символ. |
 | `pstr`, `wstr`, `pslen`, `start`, `dst_bytes`, `bytes`, `str_len`, `max_len` | Текущий адрес/остаток строки, начальная позиция или ёмкость назначения. Имена с bytes явно считают байты; wstr задаёт широкую строку. |
 
-- [`text\unicode\StepBackUTF8`](../../docs/core_catalog/bindings/text.lm2#L11211)
+- [`text.unicode\StepBackUTF8`](../../docs/core_catalog/bindings/text.lm2#L11211)
 
   Декодируйте string UTF-8  в обратном порядке, по одному коду Unicode за раз.
 
@@ -1618,7 +1618,7 @@ CharsetNumber:
   **Форма вызова [`SDL_StepBackUTF8`](../../docs/core_catalog/bindings/text.lm2#L11211):**
 
   ```lm2
-  text\unicode\sdl\StepBackUTF8(input_start input_pstr)
+  text.unicode\sdl\StepBackUTF8(input_start input_pstr)
   ```
 
   <details>
@@ -1651,7 +1651,7 @@ CharsetNumber:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text\unicode\StepUTF8`](../../docs/core_catalog/bindings/text.lm2#L11225)
+- [`text.unicode\StepUTF8`](../../docs/core_catalog/bindings/text.lm2#L11225)
 
   Декодируйте string UTF-8 , по одному коду Unicode за раз.
 
@@ -1660,7 +1660,7 @@ CharsetNumber:
   **Форма вызова [`SDL_StepUTF8`](../../docs/core_catalog/bindings/text.lm2#L11225):**
 
   ```lm2
-  text\unicode\sdl\StepUTF8(input_pstr input_pslen)
+  text.unicode\sdl\StepUTF8(input_pstr input_pslen)
   ```
 
   <details>
@@ -1700,7 +1700,7 @@ CharsetNumber:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text\unicode\utf8strlcpy`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f71fbcd8b02164bf)
+- [`text.unicode\utf8strlcpy`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f71fbcd8b02164bf)
 
   Скопируйте string UTF-8 .
 
@@ -1735,7 +1735,7 @@ CharsetNumber:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text\unicode\utf8strlen`](../../docs/core_catalog/bindings/text.lm2#L11078)
+- [`text.unicode\utf8strlen`](../../docs/core_catalog/bindings/text.lm2#L11078)
 
   Подсчитайте количество кодовых точек в string UTF-8 .
 
@@ -1744,7 +1744,7 @@ CharsetNumber:
   **Форма вызова [`SDL_utf8strlen`](../../docs/core_catalog/bindings/text.lm2#L11078):**
 
   ```lm2
-  text\unicode\sdl\utf8strlen(input_str)
+  text.unicode\sdl\utf8strlen(input_str)
   ```
 
   <details>
@@ -1777,7 +1777,7 @@ CharsetNumber:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text\unicode\utf8strnlen`](../../docs/core_catalog/bindings/text.lm2#L11239)
+- [`text.unicode\utf8strnlen`](../../docs/core_catalog/bindings/text.lm2#L11239)
 
   Подсчитайте количество кодовых точек в string UTF-8  до n byte.
 
@@ -1786,7 +1786,7 @@ CharsetNumber:
   **Форма вызова [`SDL_utf8strnlen`](../../docs/core_catalog/bindings/text.lm2#L11239):**
 
   ```lm2
-  text\unicode\sdl\utf8strnlen(input_str input_bytes)
+  text.unicode\sdl\utf8strnlen(input_str input_bytes)
   ```
 
   <details>
@@ -1821,7 +1821,7 @@ CharsetNumber:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text\unicode\wcslen`](../../docs/core_catalog/bindings/text.lm2#L11147)
+- [`text.unicode\wcslen`](../../docs/core_catalog/bindings/text.lm2#L11147)
 
   Это работает точно так же, как wcslen(), но не требует доступа к среде выполнения C.
 
@@ -1830,7 +1830,7 @@ CharsetNumber:
   **Форма вызова [`SDL_wcslen`](../../docs/core_catalog/bindings/text.lm2#L11147):**
 
   ```lm2
-  text\unicode\sdl\wcslen(input_wstr)
+  text.unicode\sdl\wcslen(input_wstr)
   ```
 
   <a id="worked-capi_f96eeef53aa2484b"></a>
@@ -1839,7 +1839,7 @@ CharsetNumber:
   Сравним результат `wcslen` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :size_t text\unicode\sdl\wcslen(wstr)
+  measured :size_t text.unicode\sdl\wcslen(wstr)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -1874,7 +1874,7 @@ CharsetNumber:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text\unicode\wcsnlen`](../../docs/core_catalog/bindings/text.lm2#L11311)
+- [`text.unicode\wcsnlen`](../../docs/core_catalog/bindings/text.lm2#L11311)
 
   Это работает точно так же, как wcsnlen(), но не требует доступа к среде выполнения C.
 
@@ -1883,7 +1883,7 @@ CharsetNumber:
   **Форма вызова [`SDL_wcsnlen`](../../docs/core_catalog/bindings/text.lm2#L11311):**
 
   ```lm2
-  text\unicode\sdl\wcsnlen(input_wstr input_maxlen)
+  text.unicode\sdl\wcsnlen(input_wstr input_maxlen)
   ```
 
   <details>
@@ -1917,12 +1917,12 @@ CharsetNumber:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text\unicode\utf8_codepoint_size`](../../docs/core_catalog/bindings/text.lm2#L9746)
+- [`text.unicode\utf8_codepoint_size`](../../docs/core_catalog/bindings/text.lm2#L9746)
 
   **Форма вызова [`gb_utf8_codepoint_size`](../../docs/core_catalog/bindings/text.lm2#L9746):**
 
   ```lm2
-  text\unicode\gb\utf8_codepoint_size(input_str input_str_len)
+  text.unicode\gb\utf8_codepoint_size(input_str input_str_len)
   ```
 
   **Реализация в заголовке:** [gb.h:6958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6958) · [LMX adapter: text.lm2:9739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9739)
@@ -1935,14 +1935,14 @@ CharsetNumber:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text\unicode\utf8_strlen`](../../docs/core_catalog/bindings/text.lm2#L9783)
+- [`text.unicode\utf8_strlen`](../../docs/core_catalog/bindings/text.lm2#L9783)
 
   /////////////////////////////////////////////////////////////
 
   **Форма вызова [`gb_utf8_strlen`](../../docs/core_catalog/bindings/text.lm2#L9783):**
 
   ```lm2
-  text\unicode\gb\utf8_strlen(input_str)
+  text.unicode\gb\utf8_strlen(input_str)
   ```
 
   <details>
@@ -1964,12 +1964,12 @@ CharsetNumber:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\utf8_strnlen`](../../docs/core_catalog/bindings/text.lm2#L9735)
+- [`text.unicode\utf8_strnlen`](../../docs/core_catalog/bindings/text.lm2#L9735)
 
   **Форма вызова [`gb_utf8_strnlen`](../../docs/core_catalog/bindings/text.lm2#L9735):**
 
   ```lm2
-  text\unicode\gb\utf8_strnlen(input_str input_max_len)
+  text.unicode\gb\utf8_strnlen(input_str input_max_len)
   ```
 
   **Реализация в заголовке:** [gb.h:6131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6131) · [LMX adapter: text.lm2:9728](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9728)
@@ -1982,14 +1982,14 @@ CharsetNumber:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\set_linebreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L10911)
+- [`text.unicode\set_linebreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L10911)
 
   Устанавливает информацию о разрыве строки для входной строки UTF-8 .
 
   **Форма вызова [`set_linebreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L10911):**
 
   ```lm2
-  text\unicode\libunibreak\set_linebreaks_utf8(input_s input_len input_lang input_brks)
+  text.unicode\libunibreak\set_linebreaks_utf8(input_s input_len input_lang input_brks)
   ```
 
   <details>
@@ -2009,7 +2009,7 @@ CharsetNumber:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\set_linebreaks_utf8_per_code_point`](../../docs/core_catalog/bindings/text.lm2#L10884)
+- [`text.unicode\set_linebreaks_utf8_per_code_point`](../../docs/core_catalog/bindings/text.lm2#L10884)
 
   Устанавливает информацию о разрыве строки для входной строки UTF-8 .
 
@@ -2018,7 +2018,7 @@ CharsetNumber:
   **Форма вызова [`set_linebreaks_utf8_per_code_point`](../../docs/core_catalog/bindings/text.lm2#L10884):**
 
   ```lm2
-  text\unicode\libunibreak\set_linebreaks_utf8_per_code_point(input_s input_len input_lang input_brks)
+  text.unicode\libunibreak\set_linebreaks_utf8_per_code_point(input_s input_len input_lang input_brks)
   ```
 
   <details>
@@ -2038,14 +2038,14 @@ CharsetNumber:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\set_wordbreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L10921)
+- [`text.unicode\set_wordbreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L10921)
 
   Устанавливает информацию о разбиении на слова для входной string UTF-8 .
 
   **Форма вызова [`set_wordbreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L10921):**
 
   ```lm2
-  text\unicode\libunibreak\set_wordbreaks_utf8(input_s input_len input_lang input_brks)
+  text.unicode\libunibreak\set_wordbreaks_utf8(input_s input_len input_lang input_brks)
   ```
 
   **Реализация C:** [wordbreak.c:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.c&lang=ru#line-477)
@@ -2064,7 +2064,7 @@ CharsetNumber:
 | --- | --- |
 | `buffer`, `stream`, `vector`, `len`, `data`, `offset`, `length`, `ptr` | Потоковый буфер/вектор и добавляемые данные с длиной. Item_size задаёт размер элемента, chunk_size — рост хранения; enc/csdetect настраивает определение кодировки. |
 
-- [`text\unicode\parserutils_buffer_append`](../../docs/core_catalog/bindings/text.lm2#L10092)
+- [`text.unicode\parserutils_buffer_append`](../../docs/core_catalog/bindings/text.lm2#L10092)
 
   Добавить данные в buffer memory
 
@@ -2073,7 +2073,7 @@ CharsetNumber:
   **Форма вызова [`parserutils_buffer_append`](../../docs/core_catalog/bindings/text.lm2#L10092):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_buffer_append(input_buffer input_data input_len)
+  text.unicode\libparserutils\parserutils_buffer_append(input_buffer input_data input_len)
   ```
 
   **Реализация C:** [buffer.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=ru#line-120)
@@ -2086,7 +2086,7 @@ CharsetNumber:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\parserutils_buffer_appendv`](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_1e156a884096905a)
+- [`text.unicode\parserutils_buffer_appendv`](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_1e156a884096905a)
 
   **Форма вызова `parserutils_buffer_appendv`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -2100,7 +2100,7 @@ CharsetNumber:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\parserutils_buffer_create`](../../docs/core_catalog/bindings/text.lm2#L10528)
+- [`text.unicode\parserutils_buffer_create`](../../docs/core_catalog/bindings/text.lm2#L10528)
 
   Создать buffer memory
 
@@ -2109,7 +2109,7 @@ CharsetNumber:
   **Форма вызова [`parserutils_buffer_create`](../../docs/core_catalog/bindings/text.lm2#L10528):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_buffer_create(input_buffer)
+  text.unicode\libparserutils\parserutils_buffer_create(input_buffer)
   ```
 
   **Реализация C:** [buffer.c:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=ru#line-23)
@@ -2122,7 +2122,7 @@ CharsetNumber:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\parserutils_buffer_destroy`](../../docs/core_catalog/bindings/text.lm2#L10423)
+- [`text.unicode\parserutils_buffer_destroy`](../../docs/core_catalog/bindings/text.lm2#L10423)
 
   Уничтожить buffer memory
 
@@ -2131,7 +2131,7 @@ CharsetNumber:
   **Форма вызова [`parserutils_buffer_destroy`](../../docs/core_catalog/bindings/text.lm2#L10423):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_buffer_destroy(input_buffer)
+  text.unicode\libparserutils\parserutils_buffer_destroy(input_buffer)
   ```
 
   **Реализация C:** [buffer.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=ru#line-55)
@@ -2144,7 +2144,7 @@ CharsetNumber:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\parserutils_buffer_discard`](../../docs/core_catalog/bindings/text.lm2#L10125)
+- [`text.unicode\parserutils_buffer_discard`](../../docs/core_catalog/bindings/text.lm2#L10125)
 
   Отбросить раздел buffer memory
 
@@ -2153,7 +2153,7 @@ CharsetNumber:
   **Форма вызова [`parserutils_buffer_discard`](../../docs/core_catalog/bindings/text.lm2#L10125):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_buffer_discard(input_buffer input_offset input_len)
+  text.unicode\libparserutils\parserutils_buffer_discard(input_buffer input_offset input_len)
   ```
 
   **Реализация C:** [buffer.c:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=ru#line-208)
@@ -2166,7 +2166,7 @@ CharsetNumber:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\parserutils_buffer_grow`](../../docs/core_catalog/bindings/text.lm2#L10430)
+- [`text.unicode\parserutils_buffer_grow`](../../docs/core_catalog/bindings/text.lm2#L10430)
 
   Расширить объем пространства, выделенного для buffer memory.
 
@@ -2175,7 +2175,7 @@ CharsetNumber:
   **Форма вызова [`parserutils_buffer_grow`](../../docs/core_catalog/bindings/text.lm2#L10430):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_buffer_grow(input_buffer)
+  text.unicode\libparserutils\parserutils_buffer_grow(input_buffer)
   ```
 
   **Реализация C:** [buffer.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=ru#line-235)
@@ -2188,7 +2188,7 @@ CharsetNumber:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\parserutils_buffer_insert`](../../docs/core_catalog/bindings/text.lm2#L10110)
+- [`text.unicode\parserutils_buffer_insert`](../../docs/core_catalog/bindings/text.lm2#L10110)
 
   Вставка данных в buffer memory
 
@@ -2197,7 +2197,7 @@ CharsetNumber:
   **Форма вызова [`parserutils_buffer_insert`](../../docs/core_catalog/bindings/text.lm2#L10110):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_buffer_insert(input_buffer input_offset input_data input_len)
+  text.unicode\libparserutils\parserutils_buffer_insert(input_buffer input_offset input_data input_len)
   ```
 
   **Реализация C:** [buffer.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=ru#line-175)
@@ -2210,12 +2210,12 @@ CharsetNumber:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\parserutils_buffer_randomise`](../../docs/core_catalog/bindings/text.lm2#L10436)
+- [`text.unicode\parserutils_buffer_randomise`](../../docs/core_catalog/bindings/text.lm2#L10436)
 
   **Форма вызова [`parserutils_buffer_randomise`](../../docs/core_catalog/bindings/text.lm2#L10436):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_buffer_randomise(input_buffer)
+  text.unicode\libparserutils\parserutils_buffer_randomise(input_buffer)
   ```
 
   **Реализация C:** [buffer.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=ru#line-249)
@@ -2228,14 +2228,14 @@ CharsetNumber:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\parserutils_inputstream_advance`](../../docs/core_catalog/bindings/text.lm2#L10243)
+- [`text.unicode\parserutils_inputstream_advance`](../../docs/core_catalog/bindings/text.lm2#L10243)
 
   Переместить текущую позицию stream
 
   **Форма вызова [`parserutils_inputstream_advance`](../../docs/core_catalog/bindings/text.lm2#L10243):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_inputstream_advance(input_stream input_bytes)
+  text.unicode\libparserutils\parserutils_inputstream_advance(input_stream input_bytes)
   ```
 
   **Реализация в заголовке:** [inputstream.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-151) · [LMX adapter: text.lm2:10236](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10236)
@@ -2248,7 +2248,7 @@ CharsetNumber:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\parserutils_inputstream_append`](../../docs/core_catalog/bindings/text.lm2#L10208)
+- [`text.unicode\parserutils_inputstream_append`](../../docs/core_catalog/bindings/text.lm2#L10208)
 
   Добавить данные во input stream
 
@@ -2257,7 +2257,7 @@ CharsetNumber:
   **Форма вызова [`parserutils_inputstream_append`](../../docs/core_catalog/bindings/text.lm2#L10208):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_inputstream_append(input_stream input_data input_len)
+  text.unicode\libparserutils\parserutils_inputstream_append(input_stream input_data input_len)
   ```
 
   **Реализация C:** [inputstream.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=ru#line-169)
@@ -2270,7 +2270,7 @@ CharsetNumber:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\parserutils_inputstream_create`](../../docs/core_catalog/bindings/text.lm2#L9901)
+- [`text.unicode\parserutils_inputstream_create`](../../docs/core_catalog/bindings/text.lm2#L9901)
 
   Создать input stream
 
@@ -2281,7 +2281,7 @@ CharsetNumber:
   **Форма вызова [`parserutils_inputstream_create`](../../docs/core_catalog/bindings/text.lm2#L9901):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_inputstream_create(input_enc input_encsrc input_csdetect input_stream)
+  text.unicode\libparserutils\parserutils_inputstream_create(input_enc input_encsrc input_csdetect input_stream)
   ```
 
   **Реализация C:** [inputstream.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=ru#line-59)
@@ -2294,7 +2294,7 @@ CharsetNumber:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\parserutils_inputstream_destroy`](../../docs/core_catalog/bindings/text.lm2#L10467)
+- [`text.unicode\parserutils_inputstream_destroy`](../../docs/core_catalog/bindings/text.lm2#L10467)
 
   Уничтожить input stream
 
@@ -2303,7 +2303,7 @@ CharsetNumber:
   **Форма вызова [`parserutils_inputstream_destroy`](../../docs/core_catalog/bindings/text.lm2#L10467):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_inputstream_destroy(input_stream)
+  text.unicode\libparserutils\parserutils_inputstream_destroy(input_stream)
   ```
 
   **Реализация C:** [inputstream.c:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=ru#line-144)
@@ -2316,7 +2316,7 @@ CharsetNumber:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\parserutils_inputstream_insert`](../../docs/core_catalog/bindings/text.lm2#L10217)
+- [`text.unicode\parserutils_inputstream_insert`](../../docs/core_catalog/bindings/text.lm2#L10217)
 
   Вставить данные в stream в текущем местоположении
 
@@ -2325,7 +2325,7 @@ CharsetNumber:
   **Форма вызова [`parserutils_inputstream_insert`](../../docs/core_catalog/bindings/text.lm2#L10217):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_inputstream_insert(input_stream input_data input_len)
+  text.unicode\libparserutils\parserutils_inputstream_insert(input_stream input_data input_len)
   ```
 
   **Реализация C:** [inputstream.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=ru#line-195)
@@ -2338,7 +2338,7 @@ CharsetNumber:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\parserutils_inputstream_peek`](../../docs/core_catalog/bindings/text.lm2#L10266)
+- [`text.unicode\parserutils_inputstream_peek`](../../docs/core_catalog/bindings/text.lm2#L10266)
 
   Посмотрите на символ в stream, который начинается со offset byte от курсора.
 
@@ -2354,7 +2354,7 @@ CharsetNumber:
   **Форма вызова [`parserutils_inputstream_peek`](../../docs/core_catalog/bindings/text.lm2#L10266):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_inputstream_peek(input_stream input_offset input_ptr input_length)
+  text.unicode\libparserutils\parserutils_inputstream_peek(input_stream input_offset input_ptr input_length)
   ```
 
   **Реализация в заголовке:** [inputstream.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-91) · [LMX adapter: text.lm2:10248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10248)
@@ -2367,7 +2367,7 @@ CharsetNumber:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\parserutils_inputstream_peek_slow`](../../docs/core_catalog/bindings/text.lm2#L10281)
+- [`text.unicode\parserutils_inputstream_peek_slow`](../../docs/core_catalog/bindings/text.lm2#L10281)
 
   Медленная форма css_inputstream_peek.
 
@@ -2383,7 +2383,7 @@ CharsetNumber:
   **Форма вызова [`parserutils_inputstream_peek_slow`](../../docs/core_catalog/bindings/text.lm2#L10281):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_inputstream_peek_slow(input_stream input_offset input_ptr input_length)
+  text.unicode\libparserutils\parserutils_inputstream_peek_slow(input_stream input_offset input_ptr input_length)
   ```
 
   <details>
@@ -2403,7 +2403,7 @@ CharsetNumber:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\parserutils_vector_append`](../../docs/core_catalog/bindings/text.lm2#L10323)
+- [`text.unicode\parserutils_vector_append`](../../docs/core_catalog/bindings/text.lm2#L10323)
 
   Добавить элемент в вектор
 
@@ -2412,7 +2412,7 @@ CharsetNumber:
   **Форма вызова [`parserutils_vector_append`](../../docs/core_catalog/bindings/text.lm2#L10323):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_vector_append(input_vector input_item)
+  text.unicode\libparserutils\parserutils_vector_append(input_vector input_item)
   ```
 
   **Реализация C:** [vector.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=ru#line-87)
@@ -2425,7 +2425,7 @@ CharsetNumber:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\parserutils_vector_clear`](../../docs/core_catalog/bindings/text.lm2#L10502)
+- [`text.unicode\parserutils_vector_clear`](../../docs/core_catalog/bindings/text.lm2#L10502)
 
   Очистить вектор
 
@@ -2434,7 +2434,7 @@ CharsetNumber:
   **Форма вызова [`parserutils_vector_clear`](../../docs/core_catalog/bindings/text.lm2#L10502):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_vector_clear(input_vector)
+  text.unicode\libparserutils\parserutils_vector_clear(input_vector)
   ```
 
   **Реализация C:** [vector.c:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=ru#line-136)
@@ -2447,7 +2447,7 @@ CharsetNumber:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\parserutils_vector_create`](../../docs/core_catalog/bindings/text.lm2#L10367)
+- [`text.unicode\parserutils_vector_create`](../../docs/core_catalog/bindings/text.lm2#L10367)
 
   Создать вектор
 
@@ -2456,7 +2456,7 @@ CharsetNumber:
   **Форма вызова [`parserutils_vector_create`](../../docs/core_catalog/bindings/text.lm2#L10367):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_vector_create(input_item_size input_chunk_size input_vector)
+  text.unicode\libparserutils\parserutils_vector_create(input_item_size input_chunk_size input_vector)
   ```
 
   **Реализация C:** [vector.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=ru#line-35)
@@ -2469,7 +2469,7 @@ CharsetNumber:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\parserutils_vector_destroy`](../../docs/core_catalog/bindings/text.lm2#L10509)
+- [`text.unicode\parserutils_vector_destroy`](../../docs/core_catalog/bindings/text.lm2#L10509)
 
   Уничтожить instance вектора
 
@@ -2478,7 +2478,7 @@ CharsetNumber:
   **Форма вызова [`parserutils_vector_destroy`](../../docs/core_catalog/bindings/text.lm2#L10509):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_vector_destroy(input_vector)
+  text.unicode\libparserutils\parserutils_vector_destroy(input_vector)
   ```
 
   **Реализация C:** [vector.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=ru#line-69)
@@ -2491,7 +2491,7 @@ CharsetNumber:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\parserutils_vector_get_length`](../../docs/core_catalog/bindings/text.lm2#L10337)
+- [`text.unicode\parserutils_vector_get_length`](../../docs/core_catalog/bindings/text.lm2#L10337)
 
   Получите длину (в элементах) вектора.
 
@@ -2500,7 +2500,7 @@ CharsetNumber:
   **Форма вызова [`parserutils_vector_get_length`](../../docs/core_catalog/bindings/text.lm2#L10337):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_vector_get_length(input_vector input_length)
+  text.unicode\libparserutils\parserutils_vector_get_length(input_vector input_length)
   ```
 
   <a id="worked-capi_8c0aae38811a975b"></a>
@@ -2510,11 +2510,11 @@ CharsetNumber:
 
   ```lm2
   ReadParserutilsVectorGetLength:
-      vector :@text\unicode\libparserutils\parserutils_vector
+      vector :@text.unicode\libparserutils\parserutils_vector
       length :@size_t
-      return: text\unicode\libparserutils\parserutils_error
+      return: text.unicode\libparserutils\parserutils_error
       run:
-          return: text\unicode\libparserutils\parserutils_vector_get_length(vector length)
+          return: text.unicode\libparserutils\parserutils_vector_get_length(vector length)
   ```
 
   При вызове `run` получим значение типа `parserutils_error`. Его можно передать следующему методу с таким же типом входа.
@@ -2529,7 +2529,7 @@ CharsetNumber:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\parserutils_vector_peek`](../../docs/core_catalog/bindings/text.lm2#L10062)
+- [`text.unicode\parserutils_vector_peek`](../../docs/core_catalog/bindings/text.lm2#L10062)
 
   Просмотр элемента в векторе
 
@@ -2538,7 +2538,7 @@ CharsetNumber:
   **Форма вызова [`parserutils_vector_peek`](../../docs/core_catalog/bindings/text.lm2#L10062):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_vector_peek(input_vector input_ctx)
+  text.unicode\libparserutils\parserutils_vector_peek(input_vector input_ctx)
   ```
 
   **Реализация C:** [vector.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=ru#line-223)
@@ -2551,7 +2551,7 @@ CharsetNumber:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\parserutils_vector_remove_last`](../../docs/core_catalog/bindings/text.lm2#L10516)
+- [`text.unicode\parserutils_vector_remove_last`](../../docs/core_catalog/bindings/text.lm2#L10516)
 
   Удалить последний элемент из вектора
 
@@ -2560,7 +2560,7 @@ CharsetNumber:
   **Форма вызова [`parserutils_vector_remove_last`](../../docs/core_catalog/bindings/text.lm2#L10516):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_vector_remove_last(input_vector)
+  text.unicode\libparserutils\parserutils_vector_remove_last(input_vector)
   ```
 
   **Реализация C:** [vector.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=ru#line-155)
@@ -2581,7 +2581,7 @@ CharsetNumber:
 | `len`, `lang`, `codepoint`, `brks`, `maxlen`, `count` | Длина текста и язык для определения границ; brks принимает классы разрывов. Off/nextoff/prevoff задают позиции обхода UTF-8; codepoint — отдельный символ. |
 | `stack`, `maxlen`, `item`, `str1`, `str2`, `haystack`, `needle`, `wstr` | Стек элементов, широкие строки для сравнения/поиска или параметры численного разбора. Endp получает конец числа, topage/frompage выбирают кодовые страницы. |
 
-- [`text\unicode\wcscmp`](../../docs/core_catalog/bindings/text.lm2#L11125)
+- [`text.unicode\wcscmp`](../../docs/core_catalog/bindings/text.lm2#L11125)
 
   Сравните две широкие string с нулевым завершением.
 
@@ -2590,7 +2590,7 @@ CharsetNumber:
   **Форма вызова [`SDL_wcscmp`](../../docs/core_catalog/bindings/text.lm2#L11125):**
 
   ```lm2
-  text\unicode\sdl\wcscmp(input_str1 input_str2)
+  text.unicode\sdl\wcscmp(input_str1 input_str2)
   ```
 
   <details>
@@ -2615,7 +2615,7 @@ CharsetNumber:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text\unicode\wcsdup`](../../docs/core_catalog/bindings/text.lm2#L11136)
+- [`text.unicode\wcsdup`](../../docs/core_catalog/bindings/text.lm2#L11136)
 
   Выделить копию широкой string.
 
@@ -2624,7 +2624,7 @@ CharsetNumber:
   **Форма вызова [`SDL_wcsdup`](../../docs/core_catalog/bindings/text.lm2#L11136):**
 
   ```lm2
-  text\unicode\sdl\wcsdup(input_wstr)
+  text.unicode\sdl\wcsdup(input_wstr)
   ```
 
   <details>
@@ -2650,7 +2650,7 @@ CharsetNumber:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text\unicode\wcslcat`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b6bdd411022220bd)
+- [`text.unicode\wcslcat`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b6bdd411022220bd)
 
   Объединение широких string.
 
@@ -2685,7 +2685,7 @@ CharsetNumber:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text\unicode\wcslcpy`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5a93a0f7c9fda842)
+- [`text.unicode\wcslcpy`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5a93a0f7c9fda842)
 
   Скопируйте широкую string.
 
@@ -2720,7 +2720,7 @@ CharsetNumber:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text\unicode\wcsncmp`](../../docs/core_catalog/bindings/text.lm2#L11279)
+- [`text.unicode\wcsncmp`](../../docs/core_catalog/bindings/text.lm2#L11279)
 
   Сравните две широкие string до числа значений wchar_t.
 
@@ -2729,7 +2729,7 @@ CharsetNumber:
   **Форма вызова [`SDL_wcsncmp`](../../docs/core_catalog/bindings/text.lm2#L11279):**
 
   ```lm2
-  text\unicode\sdl\wcsncmp(input_str1 input_str2 input_maxlen)
+  text.unicode\sdl\wcsncmp(input_str1 input_str2 input_maxlen)
   ```
 
   <details>
@@ -2758,7 +2758,7 @@ CharsetNumber:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text\unicode\wcsnstr`](../../docs/core_catalog/bindings/text.lm2#L11254)
+- [`text.unicode\wcsnstr`](../../docs/core_catalog/bindings/text.lm2#L11254)
 
   Найдите в широкой string, содержащей до n символов, первый instance определенной подстроки.
 
@@ -2767,7 +2767,7 @@ CharsetNumber:
   **Форма вызова [`SDL_wcsnstr`](../../docs/core_catalog/bindings/text.lm2#L11254):**
 
   ```lm2
-  text\unicode\sdl\wcsnstr(input_haystack input_needle input_maxlen)
+  text.unicode\sdl\wcsnstr(input_haystack input_needle input_maxlen)
   ```
 
   <details>
@@ -2793,7 +2793,7 @@ CharsetNumber:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text\unicode\wcsstr`](../../docs/core_catalog/bindings/text.lm2#L11103)
+- [`text.unicode\wcsstr`](../../docs/core_catalog/bindings/text.lm2#L11103)
 
   Найдите в широкой string первый instance определенной подстроки.
 
@@ -2802,7 +2802,7 @@ CharsetNumber:
   **Форма вызова [`SDL_wcsstr`](../../docs/core_catalog/bindings/text.lm2#L11103):**
 
   ```lm2
-  text\unicode\sdl\wcsstr(input_haystack input_needle)
+  text.unicode\sdl\wcsstr(input_haystack input_needle)
   ```
 
   <details>
@@ -2828,7 +2828,7 @@ CharsetNumber:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text\unicode\wcstol`](../../docs/core_catalog/bindings/text.lm2#L11297)
+- [`text.unicode\wcstol`](../../docs/core_catalog/bindings/text.lm2#L11297)
 
   Разберите `long` по широкой string.
 
@@ -2837,7 +2837,7 @@ CharsetNumber:
   **Форма вызова [`SDL_wcstol`](../../docs/core_catalog/bindings/text.lm2#L11297):**
 
   ```lm2
-  text\unicode\sdl\wcstol(input_str input_endp input_base)
+  text.unicode\sdl\wcstol(input_str input_endp input_base)
   ```
 
   <details>
@@ -2865,14 +2865,14 @@ CharsetNumber:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text\unicode\xlate_close`](../../docs/core_catalog/bindings/text.lm2#L9526)
+- [`text.unicode\xlate_close`](../../docs/core_catalog/bindings/text.lm2#L9526)
 
   Закройте handle перевода кодовой страницы.
 
   **Форма вызова [`apr_xlate_close`](../../docs/core_catalog/bindings/text.lm2#L9526):**
 
   ```lm2
-  text\unicode\apr_util\xlate_close(input_convset)
+  text.unicode\apr_util\xlate_close(input_convset)
   ```
 
   <details>
@@ -2892,14 +2892,14 @@ CharsetNumber:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text\unicode\xlate_open`](../../docs/core_catalog/bindings/text.lm2#L9515)
+- [`text.unicode\xlate_open`](../../docs/core_catalog/bindings/text.lm2#L9515)
 
   Настройте преобразование текста из одной кодировки в другую.
 
   **Форма вызова [`apr_xlate_open`](../../docs/core_catalog/bindings/text.lm2#L9515):**
 
   ```lm2
-  text\unicode\apr_util\xlate_open(input_convset input_topage input_frompage input_pool)
+  text.unicode\apr_util\xlate_open(input_convset input_topage input_frompage input_pool)
   ```
 
   <details>
@@ -2924,14 +2924,14 @@ CharsetNumber:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text\unicode\xlate_sb_get`](../../docs/core_catalog/bindings/text.lm2#L9486)
+- [`text.unicode\xlate_sb_get`](../../docs/core_catalog/bindings/text.lm2#L9486)
 
   Узнайте, является ли указанное преобразование однобайтовым.
 
   **Форма вызова [`apr_xlate_sb_get`](../../docs/core_catalog/bindings/text.lm2#L9486):**
 
   ```lm2
-  text\unicode\apr_util\xlate_sb_get(input_convset input_onoff)
+  text.unicode\apr_util\xlate_sb_get(input_convset input_onoff)
   ```
 
   <details>
@@ -2951,14 +2951,14 @@ CharsetNumber:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text\unicode\init_linebreak`](../../docs/core_catalog/bindings/text.lm2#L10968)
+- [`text.unicode\init_linebreak`](../../docs/core_catalog/bindings/text.lm2#L10968)
 
   Ничего не делает. Это сохранено для двоичной совместимости.
 
   **Форма вызова [`init_linebreak`](../../docs/core_catalog/bindings/text.lm2#L10968):**
 
   ```lm2
-  text\unicode\libunibreak\init_linebreak()
+  text.unicode\libunibreak\init_linebreak()
   ```
 
   **Реализация C:** [linebreak.c:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=ru#line-548)
@@ -2971,14 +2971,14 @@ CharsetNumber:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\init_wordbreak`](../../docs/core_catalog/bindings/text.lm2#L10974)
+- [`text.unicode\init_wordbreak`](../../docs/core_catalog/bindings/text.lm2#L10974)
 
   Инициализирует внутренние компоненты wordbreak. В настоящее время он ничего не делает, но может это сделать в будущем.
 
   **Форма вызова [`init_wordbreak`](../../docs/core_catalog/bindings/text.lm2#L10974):**
 
   ```lm2
-  text\unicode\libunibreak\init_wordbreak()
+  text.unicode\libunibreak\init_wordbreak()
   ```
 
   **Реализация C:** [wordbreak.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.c&lang=ru#line-63)
@@ -2991,7 +2991,7 @@ CharsetNumber:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\is_line_breakable`](../../docs/core_catalog/bindings/text.lm2#L10953)
+- [`text.unicode\is_line_breakable`](../../docs/core_catalog/bindings/text.lm2#L10953)
 
   Сообщает, может ли произойти разрыв строки между двумя символами Юникода. Это function-оболочка, предоставляющая простой интерфейс. Вообще говоря, вместо этого лучше использовать #set_linebreaks_utf32, поскольку сложные случаи совмещения знаков, пробелов и т. д. не могут быть корректно обработаны.
 
@@ -3001,7 +3001,7 @@ CharsetNumber:
   **Форма вызова [`is_line_breakable`](../../docs/core_catalog/bindings/text.lm2#L10953):**
 
   ```lm2
-  text\unicode\libunibreak\is_line_breakable(input_char1 input_char2 input_lang)
+  text.unicode\libunibreak\is_line_breakable(input_char1 input_char2 input_lang)
   ```
 
   **Реализация C:** [linebreak.c:1656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=ru#line-1656)
@@ -3014,12 +3014,12 @@ CharsetNumber:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\lmx_ea_iswalnum`](../../docs/core_catalog/bindings/text.lm2#L9578)
+- [`text.unicode\lmx_ea_iswalnum`](../../docs/core_catalog/bindings/text.lm2#L9578)
 
   **Форма вызова [`lmx_ea_iswalnum`](../../docs/core_catalog/bindings/text.lm2#L9578):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_iswalnum(input_codepoint)
+  text.unicode\ea_libc\lmx_ea_iswalnum(input_codepoint)
   ```
 
   <a id="worked-capi_6eeefe0602ba068d"></a>
@@ -3028,9 +3028,9 @@ CharsetNumber:
   Проверим, допустима ли цифра «7» в поле, которое принимает только буквы и цифры. Её кодовая точка равна 55.
 
   ```lm2
-  point :text\unicode\ea_libc\lmx_ea_wint_t 55
+  point :text.unicode\ea_libc\lmx_ea_wint_t 55
   int:
-      classification := text\unicode\ea_libc\lmx_ea_iswalnum(point)
+      classification := text.unicode\ea_libc\lmx_ea_iswalnum(point)
       allowed := classification != 0
   ```
 
@@ -3046,12 +3046,12 @@ CharsetNumber:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text\unicode\lmx_ea_iswblank`](../../docs/core_catalog/bindings/text.lm2#L9590)
+- [`text.unicode\lmx_ea_iswblank`](../../docs/core_catalog/bindings/text.lm2#L9590)
 
   **Форма вызова [`lmx_ea_iswblank`](../../docs/core_catalog/bindings/text.lm2#L9590):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_iswblank(input_codepoint)
+  text.unicode\ea_libc\lmx_ea_iswblank(input_codepoint)
   ```
 
   **Реализация C:** [iswblank.c:4 (iswblank)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswblank.c&lang=ru#line-4)
@@ -3064,12 +3064,12 @@ CharsetNumber:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text\unicode\lmx_ea_iswcntrl`](../../docs/core_catalog/bindings/text.lm2#L9596)
+- [`text.unicode\lmx_ea_iswcntrl`](../../docs/core_catalog/bindings/text.lm2#L9596)
 
   **Форма вызова [`lmx_ea_iswcntrl`](../../docs/core_catalog/bindings/text.lm2#L9596):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_iswcntrl(input_codepoint)
+  text.unicode\ea_libc\lmx_ea_iswcntrl(input_codepoint)
   ```
 
   **Реализация C:** [iswcntrl.c:3 (iswcntrl)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswcntrl.c&lang=ru#line-3)
@@ -3082,12 +3082,12 @@ CharsetNumber:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text\unicode\lmx_ea_iswgraph`](../../docs/core_catalog/bindings/text.lm2#L9608)
+- [`text.unicode\lmx_ea_iswgraph`](../../docs/core_catalog/bindings/text.lm2#L9608)
 
   **Форма вызова [`lmx_ea_iswgraph`](../../docs/core_catalog/bindings/text.lm2#L9608):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_iswgraph(input_codepoint)
+  text.unicode\ea_libc\lmx_ea_iswgraph(input_codepoint)
   ```
 
   **Реализация C:** [iswgraph.c:3 (iswgraph)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswgraph.c&lang=ru#line-3)
@@ -3100,12 +3100,12 @@ CharsetNumber:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text\unicode\lmx_ea_iswprint`](../../docs/core_catalog/bindings/text.lm2#L9620)
+- [`text.unicode\lmx_ea_iswprint`](../../docs/core_catalog/bindings/text.lm2#L9620)
 
   **Форма вызова [`lmx_ea_iswprint`](../../docs/core_catalog/bindings/text.lm2#L9620):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_iswprint(input_codepoint)
+  text.unicode\ea_libc\lmx_ea_iswprint(input_codepoint)
   ```
 
   **Реализация C:** [iswprint.c:10 (iswprint)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswprint.c&lang=ru#line-10)
@@ -3118,12 +3118,12 @@ CharsetNumber:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text\unicode\lmx_ea_iswpunct`](../../docs/core_catalog/bindings/text.lm2#L9626)
+- [`text.unicode\lmx_ea_iswpunct`](../../docs/core_catalog/bindings/text.lm2#L9626)
 
   **Форма вызова [`lmx_ea_iswpunct`](../../docs/core_catalog/bindings/text.lm2#L9626):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_iswpunct(input_codepoint)
+  text.unicode\ea_libc\lmx_ea_iswpunct(input_codepoint)
   ```
 
   **Реализация C:** [iswpunct.c:7 (iswpunct)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswpunct.c&lang=ru#line-7)
@@ -3136,7 +3136,7 @@ CharsetNumber:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text\unicode\parserutils_error_from_string`](../../docs/core_catalog/bindings/text.lm2#L9880)
+- [`text.unicode\parserutils_error_from_string`](../../docs/core_catalog/bindings/text.lm2#L9880)
 
   Преобразование string в значение ошибки parserutils
 
@@ -3145,7 +3145,7 @@ CharsetNumber:
   **Форма вызова [`parserutils_error_from_string`](../../docs/core_catalog/bindings/text.lm2#L9880):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_error_from_string(input_str input_len)
+  text.unicode\libparserutils\parserutils_error_from_string(input_str input_len)
   ```
 
   <details>
@@ -3165,7 +3165,7 @@ CharsetNumber:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\parserutils_error_to_string`](../../docs/core_catalog/bindings/text.lm2#L10411)
+- [`text.unicode\parserutils_error_to_string`](../../docs/core_catalog/bindings/text.lm2#L10411)
 
   Преобразование значения ошибки parserutils в string
 
@@ -3174,7 +3174,7 @@ CharsetNumber:
   **Форма вызова [`parserutils_error_to_string`](../../docs/core_catalog/bindings/text.lm2#L10411):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_error_to_string(input_error)
+  text.unicode\libparserutils\parserutils_error_to_string(input_error)
   ```
 
   <details>
@@ -3194,7 +3194,7 @@ CharsetNumber:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\parserutils_stack_create`](../../docs/core_catalog/bindings/text.lm2#L10352)
+- [`text.unicode\parserutils_stack_create`](../../docs/core_catalog/bindings/text.lm2#L10352)
 
   Создать stack
 
@@ -3203,7 +3203,7 @@ CharsetNumber:
   **Форма вызова [`parserutils_stack_create`](../../docs/core_catalog/bindings/text.lm2#L10352):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_stack_create(input_item_size input_chunk_size input_stack)
+  text.unicode\libparserutils\parserutils_stack_create(input_item_size input_chunk_size input_stack)
   ```
 
   **Реализация C:** [stack.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=ru#line-35)
@@ -3216,7 +3216,7 @@ CharsetNumber:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\parserutils_stack_destroy`](../../docs/core_catalog/bindings/text.lm2#L10479)
+- [`text.unicode\parserutils_stack_destroy`](../../docs/core_catalog/bindings/text.lm2#L10479)
 
   Уничтожить instance stack
 
@@ -3225,7 +3225,7 @@ CharsetNumber:
   **Форма вызова [`parserutils_stack_destroy`](../../docs/core_catalog/bindings/text.lm2#L10479):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_stack_destroy(input_stack)
+  text.unicode\libparserutils\parserutils_stack_destroy(input_stack)
   ```
 
   **Реализация C:** [stack.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=ru#line-69)
@@ -3238,7 +3238,7 @@ CharsetNumber:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\parserutils_stack_get_current`](../../docs/core_catalog/bindings/text.lm2#L10490)
+- [`text.unicode\parserutils_stack_get_current`](../../docs/core_catalog/bindings/text.lm2#L10490)
 
   Получить pointer на текущий элемент в stack
 
@@ -3247,7 +3247,7 @@ CharsetNumber:
   **Форма вызова [`parserutils_stack_get_current`](../../docs/core_catalog/bindings/text.lm2#L10490):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_stack_get_current(input_stack)
+  text.unicode\libparserutils\parserutils_stack_get_current(input_stack)
   ```
 
   **Реализация C:** [stack.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=ru#line-151)
@@ -3260,7 +3260,7 @@ CharsetNumber:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\parserutils_stack_pop`](../../docs/core_catalog/bindings/text.lm2#L10309)
+- [`text.unicode\parserutils_stack_pop`](../../docs/core_catalog/bindings/text.lm2#L10309)
 
   Вытащить элемент из stack
 
@@ -3269,7 +3269,7 @@ CharsetNumber:
   **Форма вызова [`parserutils_stack_pop`](../../docs/core_catalog/bindings/text.lm2#L10309):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_stack_pop(input_stack input_item)
+  text.unicode\libparserutils\parserutils_stack_pop(input_stack input_item)
   ```
 
   **Реализация C:** [stack.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=ru#line-126)
@@ -3282,7 +3282,7 @@ CharsetNumber:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\parserutils_stack_push`](../../docs/core_catalog/bindings/text.lm2#L10295)
+- [`text.unicode\parserutils_stack_push`](../../docs/core_catalog/bindings/text.lm2#L10295)
 
   Поместите элемент в stack
 
@@ -3291,7 +3291,7 @@ CharsetNumber:
   **Форма вызова [`parserutils_stack_push`](../../docs/core_catalog/bindings/text.lm2#L10295):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_stack_push(input_stack input_item)
+  text.unicode\libparserutils\parserutils_stack_push(input_stack input_item)
   ```
 
   **Реализация C:** [stack.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=ru#line-87)
@@ -3304,14 +3304,14 @@ CharsetNumber:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\set_linebreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L10817)
+- [`text.unicode\set_linebreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L10817)
 
   Устанавливает информацию о разрыве строки для входной строки UTF-16 .
 
   **Форма вызова [`set_linebreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L10817):**
 
   ```lm2
-  text\unicode\libunibreak\set_linebreaks_utf16(input_s input_len input_lang input_brks)
+  text.unicode\libunibreak\set_linebreaks_utf16(input_s input_len input_lang input_brks)
   ```
 
   <details>
@@ -3331,7 +3331,7 @@ CharsetNumber:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\set_linebreaks_utf16_per_code_point`](../../docs/core_catalog/bindings/text.lm2#L10790)
+- [`text.unicode\set_linebreaks_utf16_per_code_point`](../../docs/core_catalog/bindings/text.lm2#L10790)
 
   Устанавливает информацию о разрыве строки для входной строки UTF-16 .
 
@@ -3340,7 +3340,7 @@ CharsetNumber:
   **Форма вызова [`set_linebreaks_utf16_per_code_point`](../../docs/core_catalog/bindings/text.lm2#L10790):**
 
   ```lm2
-  text\unicode\libunibreak\set_linebreaks_utf16_per_code_point(input_s input_len input_lang input_brks)
+  text.unicode\libunibreak\set_linebreaks_utf16_per_code_point(input_s input_len input_lang input_brks)
   ```
 
   <details>
@@ -3360,14 +3360,14 @@ CharsetNumber:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\set_linebreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L10855)
+- [`text.unicode\set_linebreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L10855)
 
   Устанавливает информацию о разрыве строки для входной строки UTF-32 .
 
   **Форма вызова [`set_linebreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L10855):**
 
   ```lm2
-  text\unicode\libunibreak\set_linebreaks_utf32(input_s input_len input_lang input_brks)
+  text.unicode\libunibreak\set_linebreaks_utf32(input_s input_len input_lang input_brks)
   ```
 
   <details>
@@ -3387,14 +3387,14 @@ CharsetNumber:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\set_wordbreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L10827)
+- [`text.unicode\set_wordbreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L10827)
 
   Устанавливает информацию о разбиении на слова для входной string UTF-16 .
 
   **Форма вызова [`set_wordbreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L10827):**
 
   ```lm2
-  text\unicode\libunibreak\set_wordbreaks_utf16(input_s input_len input_lang input_brks)
+  text.unicode\libunibreak\set_wordbreaks_utf16(input_s input_len input_lang input_brks)
   ```
 
   **Реализация C:** [wordbreak.c:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.c&lang=ru#line-497)
@@ -3407,14 +3407,14 @@ CharsetNumber:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\set_wordbreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L10865)
+- [`text.unicode\set_wordbreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L10865)
 
   Устанавливает информацию о разбиении на слова для входной string UTF-32 .
 
   **Форма вызова [`set_wordbreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L10865):**
 
   ```lm2
-  text\unicode\libunibreak\set_wordbreaks_utf32(input_s input_len input_lang input_brks)
+  text.unicode\libunibreak\set_wordbreaks_utf32(input_s input_len input_lang input_brks)
   ```
 
   **Реализация C:** [wordbreak.c:517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.c&lang=ru#line-517)
@@ -3427,12 +3427,12 @@ CharsetNumber:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\unicode\ub_bsearch`](../../docs/core_catalog/bindings/text.lm2#L10936)
+- [`text.unicode\ub_bsearch`](../../docs/core_catalog/bindings/text.lm2#L10936)
 
   **Форма вызова [`ub_bsearch`](../../docs/core_catalog/bindings/text.lm2#L10936):**
 
   ```lm2
-  text\unicode\libunibreak\ub_bsearch(input_ch input_ptr input_count input_size)
+  text.unicode\libunibreak\ub_bsearch(input_ch input_ptr input_count input_size)
   ```
 
   **Реализация в заголовке:** [unibreakdef.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.h&lang=ru#line-65) · [LMX adapter: text.lm2:10926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10926)
@@ -3455,9 +3455,9 @@ BetweenLetters:
     const: language :@char
     return: int
     run:
-        left :text\unicode\libunibreak\utf32_t 97
-        right :text\unicode\libunibreak\utf32_t 98
-        return: text\unicode\libunibreak\is_line_breakable(left right language)
+        left :text.unicode\libunibreak\utf32_t 97
+        right :text.unicode\libunibreak\utf32_t 98
+        return: text.unicode\libunibreak\is_line_breakable(left right language)
 ```
 
 Код 2 запрещает перенос. При обычной вёрстке эти буквы останутся на одной строке.

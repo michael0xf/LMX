@@ -37,8 +37,8 @@ C99Help_base_curl:
     ---
     Fixture:
         entry :[]char "capi_24a6fc47304e058f"
-        adapter :[]char "net\\curl_strequal"
-        call :[]char "net\\curl_strequal"
+        adapter :[]char "net.curl_strequal"
+        call :[]char "net.curl_strequal"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "s1"
@@ -54,7 +54,7 @@ C99Help_base_curl:
             const: @char: s1 s2
             return: int
             run:
-                return: net\curl_strequal(s1 s2)
+                return: net.curl_strequal(s1 s2)
     ---
     Tests:
         file :[]char "base_curl.help.lm2"

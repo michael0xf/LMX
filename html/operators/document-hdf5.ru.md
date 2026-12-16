@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `document\hdf5`.
+Группа: `document.hdf5`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -43,7 +43,7 @@ Dataspace описывает размерности и выбранные эле
 | `start`, `op`, `stride`, `count`, `block` | Start, stride, count и block задают начало, шаг, число блоков и их размер по каждой оси. Op выбирает замену, объединение или пересечение с существующей выборкой. |
 | `spaceid`, `buf`, `space1_id`, `space2_id`, `src_id`, `dst_id`, `nalloc`, `offset` | Dataspace или два пространства для сравнения/копирования. Buf/nalloc используется для сериализации описания, elmt_size задаёт размер элемента итератора в байтах. |
 
-- [`document\hdf5\H5Sclose`](../../docs/core_catalog/bindings/document.lm2#L42591)
+- [`document.hdf5\H5Sclose`](../../docs/core_catalog/bindings/document.lm2#L42591)
 
   Подпрограмма 1.4.0 Fortran, представленная в этом выпуске.
 
@@ -54,7 +54,7 @@ Dataspace описывает размерности и выбранные эле
   **Форма вызова [`H5Sclose`](../../docs/core_catalog/bindings/document.lm2#L42591):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sclose(input_space_id)
+  document.hdf5\hdf5\H5Sclose(input_space_id)
   ```
 
   <details>
@@ -79,7 +79,7 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Scombine_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L46124)
+- [`document.hdf5\H5Scombine_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L46124)
 
   H5Scombine_hyperslab() объединяет выбор гиперслоя, заданный `start`, `stride`, `count`  и `block`, с текущим выбором для dataspace `space_id`, создавая новое dataspace для возврата сгенерированного выбора. Если текущий выбор не является гиперплитой, он освобождается, и переданные parameter гиперплиты объединяются с гиперплитой #H5S_SEL_ALL (т. е. выделением, составляющим весь текущий экстент). Если `stride` или блок — NULL, то ему будет присвоено значение `1.`.
 
@@ -88,7 +88,7 @@ Dataspace описывает размерности и выбранные эле
   **Форма вызова [`H5Scombine_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L46124):**
 
   ```lm2
-  document\hdf5\hdf5\H5Scombine_hyperslab(input_space_id input_op input_start input_stride input_count input_block)
+  document.hdf5\hdf5\H5Scombine_hyperslab(input_space_id input_op input_start input_stride input_count input_block)
   ```
 
   <details>
@@ -127,7 +127,7 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Scombine_select`](../../docs/core_catalog/bindings/document.lm2#L46161)
+- [`document.hdf5\H5Scombine_select`](../../docs/core_catalog/bindings/document.lm2#L46161)
 
   H5Scombine_select() объединяет два выбора гиперслоев space1_id и `space2_id` с операцией, возвращающей новое dataspace с результирующим выбором. Экстент dataspace из `space1_id` копируется в экстент dataspace вновь созданного dataspace.
 
@@ -136,7 +136,7 @@ Dataspace описывает размерности и выбранные эле
   **Форма вызова [`H5Scombine_select`](../../docs/core_catalog/bindings/document.lm2#L46161):**
 
   ```lm2
-  document\hdf5\hdf5\H5Scombine_select(input_space1_id input_op input_space2_id)
+  document.hdf5\hdf5\H5Scombine_select(input_space1_id input_op input_space2_id)
   ```
 
   <details>
@@ -178,7 +178,7 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Scopy`](../../docs/core_catalog/bindings/document.lm2#L42567)
+- [`document.hdf5\H5Scopy`](../../docs/core_catalog/bindings/document.lm2#L42567)
 
   Представлена подпрограмма 1.4.0 Fortran.
 
@@ -191,7 +191,7 @@ Dataspace описывает размерности и выбранные эле
   **Форма вызова [`H5Scopy`](../../docs/core_catalog/bindings/document.lm2#L42567):**
 
   ```lm2
-  document\hdf5\hdf5\H5Scopy(input_space_id)
+  document.hdf5\hdf5\H5Scopy(input_space_id)
   ```
 
   <details>
@@ -216,7 +216,7 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Screate`](../../docs/core_catalog/bindings/document.lm2#L41215)
+- [`document.hdf5\H5Screate`](../../docs/core_catalog/bindings/document.lm2#L41215)
 
   H5Screate() создает новое dataspace определенного type. В настоящее время поддерживаются type #H5S_SCALAR, #H5S_SIMPLE и #H5S_NULL.
 
@@ -225,7 +225,7 @@ Dataspace описывает размерности и выбранные эле
   **Форма вызова [`H5Screate`](../../docs/core_catalog/bindings/document.lm2#L41215):**
 
   ```lm2
-  document\hdf5\hdf5\H5Screate(input_type)
+  document.hdf5\hdf5\H5Screate(input_type)
   ```
 
   <details>
@@ -263,7 +263,7 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Screate_simple`](../../docs/core_catalog/bindings/document.lm2#L56130)
+- [`document.hdf5\H5Screate_simple`](../../docs/core_catalog/bindings/document.lm2#L56130)
 
   H5Screate_simple() создает новое простое dataspace и открывает его для доступа, возвращая идентификатор dataspace.
 
@@ -272,7 +272,7 @@ Dataspace описывает размерности и выбранные эле
   **Форма вызова [`H5Screate_simple`](../../docs/core_catalog/bindings/document.lm2#L56130):**
 
   ```lm2
-  document\hdf5\hdf5\H5Screate_simple(input_rank input_dims input_maxdims)
+  document.hdf5\hdf5\H5Screate_simple(input_rank input_dims input_maxdims)
   ```
 
   <details>
@@ -311,7 +311,7 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Sdecode`](../../docs/core_catalog/bindings/document.lm2#L41383)
+- [`document.hdf5\H5Sdecode`](../../docs/core_catalog/bindings/document.lm2#L41383)
 
   Учитывая объектное описание dataspace в двоичном виде в buffer, H5Sdecode() реконструирует object datatype HDF5 и возвращает для него новый handle object. Бинарное описание object кодируется function H5Sencode(). Пользователь несет ответственность за передачу правильного buffer. type dataspace, адресуемые в этой function, — это нулевое, скалярное и простое пространство. Для простого dataspace информация выбора (например, выбор гиперслоя) также кодируется и декодируется. В библиотеке не реализовано сложное dataspace.
 
@@ -326,7 +326,7 @@ Dataspace описывает размерности и выбранные эле
   **Форма вызова [`H5Sdecode`](../../docs/core_catalog/bindings/document.lm2#L41383):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sdecode(input_buf)
+  document.hdf5\hdf5\H5Sdecode(input_buf)
   ```
 
   <details>
@@ -351,7 +351,7 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Sencode1`](../../docs/core_catalog/bindings/document.lm2#L52753)
+- [`document.hdf5\H5Sencode1`](../../docs/core_catalog/bindings/document.lm2#L52753)
 
   Учитывая идентификатор dataspace `obj_id`, H5Sencode1() преобразует описание dataspace в двоичную форму в buffer. Используя эту двоичную форму в buffer, object dataspace можно реконструировать с помощью H5Sdecode(), чтобы вернуть новый handle object (`hid_t`) для этого dataspace.
 
@@ -365,7 +365,7 @@ Dataspace описывает размерности и выбранные эле
   **Форма вызова [`H5Sencode1`](../../docs/core_catalog/bindings/document.lm2#L52753):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sencode1(input_obj_id input_buf input_nalloc)
+  document.hdf5\hdf5\H5Sencode1(input_obj_id input_buf input_nalloc)
   ```
 
   <details>
@@ -400,7 +400,7 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Sencode2`](../../docs/core_catalog/bindings/document.lm2#L52803)
+- [`document.hdf5\H5Sencode2`](../../docs/core_catalog/bindings/document.lm2#L52803)
 
   Учитывая идентификатор dataspace `obj_id`, H5Sencode2() преобразует описание dataspace в двоичную форму в buffer. Используя эту двоичную форму в buffer, object dataspace можно реконструировать с помощью H5Sdecode(), чтобы вернуть новый handle object (#hid_t) для этого dataspace.
 
@@ -414,7 +414,7 @@ Dataspace описывает размерности и выбранные эле
   **Форма вызова [`H5Sencode2`](../../docs/core_catalog/bindings/document.lm2#L52803):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sencode2(input_obj_id input_buf input_nalloc input_fapl)
+  document.hdf5\hdf5\H5Sencode2(input_obj_id input_buf input_nalloc input_fapl)
   ```
 
   <details>
@@ -450,7 +450,7 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Sextent_copy`](../../docs/core_catalog/bindings/document.lm2#L41715)
+- [`document.hdf5\H5Sextent_copy`](../../docs/core_catalog/bindings/document.lm2#L41715)
 
   Добавлена подпрограмма 1.4.0 Fortran.
 
@@ -461,7 +461,7 @@ Dataspace описывает размерности и выбранные эле
   **Форма вызова [`H5Sextent_copy`](../../docs/core_catalog/bindings/document.lm2#L41715):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sextent_copy(input_dst_id input_src_id)
+  document.hdf5\hdf5\H5Sextent_copy(input_dst_id input_src_id)
   ```
 
   <details>
@@ -486,7 +486,7 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Sextent_equal`](../../docs/core_catalog/bindings/document.lm2#L42545)
+- [`document.hdf5\H5Sextent_equal`](../../docs/core_catalog/bindings/document.lm2#L42545)
 
   ------------------------------------------------------------------------- function: H5Sextent_equal
 
@@ -499,7 +499,7 @@ Dataspace описывает размерности и выбранные эле
   **Форма вызова [`H5Sextent_equal`](../../docs/core_catalog/bindings/document.lm2#L42545):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sextent_equal(input_space1_id input_space2_id)
+  document.hdf5\hdf5\H5Sextent_equal(input_space1_id input_space2_id)
   ```
 
   <details>
@@ -519,7 +519,7 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Sget_regular_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L51357)
+- [`document.hdf5\H5Sget_regular_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L51357)
 
   H5Sget_regular_hyperslab() принимает идентификатор dataspace spaceid и извлекает значения `start`, `stride`, count и `block` для обычного выбора гиперслоя.
 
@@ -528,7 +528,7 @@ Dataspace описывает размерности и выбранные эле
   **Форма вызова [`H5Sget_regular_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L51357):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sget_regular_hyperslab(input_spaceid input_start input_stride input_count input_block)
+  document.hdf5\hdf5\H5Sget_regular_hyperslab(input_spaceid input_start input_stride input_count input_block)
   ```
 
   <details>
@@ -554,7 +554,7 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Sget_select_bounds`](../../docs/core_catalog/bindings/document.lm2#L51339)
+- [`document.hdf5\H5Sget_select_bounds`](../../docs/core_catalog/bindings/document.lm2#L51339)
 
   H5Sget_select_bounds() извлекает координаты ограничивающего прямоугольника, содержащего текущий выбор, и помещает их в buffer, предоставленные пользователем.
 
@@ -563,7 +563,7 @@ Dataspace описывает размерности и выбранные эле
   **Форма вызова [`H5Sget_select_bounds`](../../docs/core_catalog/bindings/document.lm2#L51339):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sget_select_bounds(input_spaceid input_start input_end)
+  document.hdf5\hdf5\H5Sget_select_bounds(input_spaceid input_start input_end)
   ```
 
   <details>
@@ -594,14 +594,14 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Sget_select_elem_npoints`](../../docs/core_catalog/bindings/document.lm2#L42674)
+- [`document.hdf5\H5Sget_select_elem_npoints`](../../docs/core_catalog/bindings/document.lm2#L42674)
 
   -------------------------------------------------------------------------- NAME H5Sget_select_elem_npoints  Цель Получить количество точек в текущем выборе элемента USAGE hssize_t H5Sget_select_elem_npoints(dsid) hid_t dsid; IN: dataspace ID выбора для запроса RETURNS Число точек элемента в выборе в случае успеха, отрицательное значение в случае неудачи. Описание Возвращает количество точек элемента в текущем выборе для dataspace. GLOBAL VARIABLES комментарии, ошибки, предположения примеры ревизии LOG --------------------------------------------------------------------------
 
   **Форма вызова [`H5Sget_select_elem_npoints`](../../docs/core_catalog/bindings/document.lm2#L42674):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sget_select_elem_npoints(input_spaceid)
+  document.hdf5\hdf5\H5Sget_select_elem_npoints(input_spaceid)
   ```
 
   **Реализация C:** [H5Spoint.c:1001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spoint.c&lang=ru#line-1001)
@@ -614,7 +614,7 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Sget_select_elem_pointlist`](../../docs/core_catalog/bindings/document.lm2#L51450)
+- [`document.hdf5\H5Sget_select_elem_pointlist`](../../docs/core_catalog/bindings/document.lm2#L51450)
 
   H5Sget_select_elem_pointlist() возвращает список точек элементов в текущем выборе dataspace. `space_id.` Начиная с `startpoint` в списке точек, точки `numpoints` помещаются в пользовательский buffer. Если buffer пользователя заполнится до того, как будут вставлены точки `numpoints`, buffer будет содержать только столько точек, сколько поместится.
 
@@ -623,7 +623,7 @@ Dataspace описывает размерности и выбранные эле
   **Форма вызова [`H5Sget_select_elem_pointlist`](../../docs/core_catalog/bindings/document.lm2#L51450):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sget_select_elem_pointlist(input_spaceid input_startpoint input_numpoints input_buf)
+  document.hdf5\hdf5\H5Sget_select_elem_pointlist(input_spaceid input_startpoint input_numpoints input_buf)
   ```
 
   <details>
@@ -647,7 +647,7 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Sget_select_hyper_blocklist`](../../docs/core_catalog/bindings/document.lm2#L51431)
+- [`document.hdf5\H5Sget_select_hyper_blocklist`](../../docs/core_catalog/bindings/document.lm2#L51431)
 
   H5Sget_select_hyper_blocklist() возвращает список выбранных в данный момент блоков гиперплиты. Начиная с `startblock`-го блока в списке блоков, блоки `numblocks` помещаются в пользовательский buffer. Если buffer пользователя заполнится до того, как будут вставлены блоки `numblocks`, buffer будет содержать ровно столько блоков, сколько поместится.
 
@@ -656,7 +656,7 @@ Dataspace описывает размерности и выбранные эле
   **Форма вызова [`H5Sget_select_hyper_blocklist`](../../docs/core_catalog/bindings/document.lm2#L51431):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sget_select_hyper_blocklist(input_spaceid input_startblock input_numblocks input_buf)
+  document.hdf5\hdf5\H5Sget_select_hyper_blocklist(input_spaceid input_startblock input_numblocks input_buf)
   ```
 
   <details>
@@ -678,14 +678,14 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Sget_select_hyper_nblocks`](../../docs/core_catalog/bindings/document.lm2#L42683)
+- [`document.hdf5\H5Sget_select_hyper_nblocks`](../../docs/core_catalog/bindings/document.lm2#L42683)
 
   -------------------------------------------------------------------------- NAME H5Sget_select_hyper_nblocks  Цель Получить количество блоков гиперплиты в текущем выборе гиперплиты USAGE hssize_t H5Sget_select_hyper_nblocks(dsid) hid_t dsid; IN: dataspace ID выбора для запроса RETURNS Число блоков гиперслоев в выборе в случае успеха, отрицательное значение в случае неудачи.
 
   **Форма вызова [`H5Sget_select_hyper_nblocks`](../../docs/core_catalog/bindings/document.lm2#L42683):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sget_select_hyper_nblocks(input_spaceid)
+  document.hdf5\hdf5\H5Sget_select_hyper_nblocks(input_spaceid)
   ```
 
   <details>
@@ -705,14 +705,14 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Sget_select_npoints`](../../docs/core_catalog/bindings/document.lm2#L42689)
+- [`document.hdf5\H5Sget_select_npoints`](../../docs/core_catalog/bindings/document.lm2#L42689)
 
   Подпрограмма 1.4.0 Fortran, представленная в этом выпуске.
 
   **Форма вызова [`H5Sget_select_npoints`](../../docs/core_catalog/bindings/document.lm2#L42689):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sget_select_npoints(input_spaceid)
+  document.hdf5\hdf5\H5Sget_select_npoints(input_spaceid)
   ```
 
   <details>
@@ -740,14 +740,14 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Sget_select_type`](../../docs/core_catalog/bindings/document.lm2#L42645)
+- [`document.hdf5\H5Sget_select_type`](../../docs/core_catalog/bindings/document.lm2#L42645)
 
   ------------------------------------------------------------------------- NAME H5Sget_select_type  Цель Получить type выбора в dataspace USAGE H5S_sel_type H5Sget_select_type(space_id) hid_t space_id; IN:  object Dataspace для запроса RETURNS Неотрицательный в случае успеха/Отрицательный в случае неудачи. return value — из набора значений перечислимого type H5S_sel_type. описание Эта function извлекает type выбора, определенный в данный момент для dataspace. --------------------------------------------------------------------------
 
   **Форма вызова [`H5Sget_select_type`](../../docs/core_catalog/bindings/document.lm2#L42645):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sget_select_type(input_spaceid)
+  document.hdf5\hdf5\H5Sget_select_type(input_spaceid)
   ```
 
   **Реализация C:** [H5Sselect.c:1547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-1547)
@@ -760,7 +760,7 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Sget_simple_extent_dims`](../../docs/core_catalog/bindings/document.lm2#L51323)
+- [`document.hdf5\H5Sget_simple_extent_dims`](../../docs/core_catalog/bindings/document.lm2#L51323)
 
   H5Sget_simple_extent_dims() возвращает размер и максимальные размеры каждого измерения dataspace `space_id` через parameter `dims` и `maxdims`.
 
@@ -769,7 +769,7 @@ Dataspace описывает размерности и выбранные эле
   **Форма вызова [`H5Sget_simple_extent_dims`](../../docs/core_catalog/bindings/document.lm2#L51323):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sget_simple_extent_dims(input_space_id input_dims input_maxdims)
+  document.hdf5\hdf5\H5Sget_simple_extent_dims(input_space_id input_dims input_maxdims)
   ```
 
   <details>
@@ -796,7 +796,7 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Sget_simple_extent_ndims`](../../docs/core_catalog/bindings/document.lm2#L42632)
+- [`document.hdf5\H5Sget_simple_extent_ndims`](../../docs/core_catalog/bindings/document.lm2#L42632)
 
   Представлена подпрограмма 1.4.0 Fortran.
 
@@ -808,7 +808,7 @@ Dataspace описывает размерности и выбранные эле
   **Форма вызова [`H5Sget_simple_extent_ndims`](../../docs/core_catalog/bindings/document.lm2#L42632):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sget_simple_extent_ndims(input_space_id)
+  document.hdf5\hdf5\H5Sget_simple_extent_ndims(input_space_id)
   ```
 
   <details>
@@ -833,7 +833,7 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Sget_simple_extent_npoints`](../../docs/core_catalog/bindings/document.lm2#L42610)
+- [`document.hdf5\H5Sget_simple_extent_npoints`](../../docs/core_catalog/bindings/document.lm2#L42610)
 
   Представлена подпрограмма 1.4.0 Fortran.
 
@@ -845,7 +845,7 @@ Dataspace описывает размерности и выбранные эле
   **Форма вызова [`H5Sget_simple_extent_npoints`](../../docs/core_catalog/bindings/document.lm2#L42610):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sget_simple_extent_npoints(input_space_id)
+  document.hdf5\hdf5\H5Sget_simple_extent_npoints(input_space_id)
   ```
 
   <details>
@@ -870,7 +870,7 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Sget_simple_extent_type`](../../docs/core_catalog/bindings/document.lm2#L42579)
+- [`document.hdf5\H5Sget_simple_extent_type`](../../docs/core_catalog/bindings/document.lm2#L42579)
 
   Добавлена подпрограмма 1.4.0 Fortran.
 
@@ -883,7 +883,7 @@ Dataspace описывает размерности и выбранные эле
   **Форма вызова [`H5Sget_simple_extent_type`](../../docs/core_catalog/bindings/document.lm2#L42579):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sget_simple_extent_type(input_space_id)
+  document.hdf5\hdf5\H5Sget_simple_extent_type(input_space_id)
   ```
 
   <a id="worked-capi_27e0aa890a1b54c7"></a>
@@ -893,10 +893,10 @@ Dataspace описывает размерности и выбранные эле
 
   ```lm2
   ReadH5SgetSimpleExtentType:
-      space_id :document\hdf5\hdf5\hid_t
-      return: document\hdf5\hdf5\H5S_class_t
+      space_id :document.hdf5\hdf5\hid_t
+      return: document.hdf5\hdf5\H5S_class_t
       run:
-          return: document\hdf5\hdf5\H5Sget_simple_extent_type(space_id)
+          return: document.hdf5\hdf5\H5Sget_simple_extent_type(space_id)
   ```
 
   При вызове `run` получим значение типа `H5S_class_t`. Его можно передать следующему методу с таким же типом входа.
@@ -923,14 +923,14 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Sis_regular_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L42699)
+- [`document.hdf5\H5Sis_regular_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L42699)
 
   spaceid и запрашивает type выбора гиперплиты.
 
   **Форма вызова [`H5Sis_regular_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L42699):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sis_regular_hyperslab(input_spaceid)
+  document.hdf5\hdf5\H5Sis_regular_hyperslab(input_spaceid)
   ```
 
   <details>
@@ -963,14 +963,14 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Sis_simple`](../../docs/core_catalog/bindings/document.lm2#L42620)
+- [`document.hdf5\H5Sis_simple`](../../docs/core_catalog/bindings/document.lm2#L42620)
 
   Добавлена подпрограмма 1.4.0 Fortran.
 
   **Форма вызова [`H5Sis_simple`](../../docs/core_catalog/bindings/document.lm2#L42620):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sis_simple(input_space_id)
+  document.hdf5\hdf5\H5Sis_simple(input_space_id)
   ```
 
   <details>
@@ -997,7 +997,7 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Smodify_select`](../../docs/core_catalog/bindings/document.lm2#L46178)
+- [`document.hdf5\H5Smodify_select`](../../docs/core_catalog/bindings/document.lm2#L46178)
 
   H5Smodify_select() уточняет существующий выбор гиперплиты space1_id с помощью операции `op`, используя вторую гиперплиту space2_id. Первый выбор изменен и теперь содержит результат `space1_id`, обработанный `space2_id.`.
 
@@ -1006,7 +1006,7 @@ Dataspace описывает размерности и выбранные эле
   **Форма вызова [`H5Smodify_select`](../../docs/core_catalog/bindings/document.lm2#L46178):**
 
   ```lm2
-  document\hdf5\hdf5\H5Smodify_select(input_space1_id input_op input_space2_id)
+  document.hdf5\hdf5\H5Smodify_select(input_space1_id input_op input_space2_id)
   ```
 
   <details>
@@ -1043,7 +1043,7 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Soffset_simple`](../../docs/core_catalog/bindings/document.lm2#L53282)
+- [`document.hdf5\H5Soffset_simple`](../../docs/core_catalog/bindings/document.lm2#L53282)
 
   H5Soffset_simple() устанавливает offset простого dataspace space_id. array offset должен содержать то же количество элементов, что и количество измерений dataspace. Если для array offset установлено значение NULL, offset для dataspace сбрасывается до 0 во всех измерениях.
 
@@ -1052,7 +1052,7 @@ Dataspace описывает размерности и выбранные эле
   **Форма вызова [`H5Soffset_simple`](../../docs/core_catalog/bindings/document.lm2#L53282):**
 
   ```lm2
-  document\hdf5\hdf5\H5Soffset_simple(input_space_id input_offset)
+  document.hdf5\hdf5\H5Soffset_simple(input_space_id input_offset)
   ```
 
   <details>
@@ -1085,7 +1085,7 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Ssel_iter_close`](../../docs/core_catalog/bindings/document.lm2#L42532)
+- [`document.hdf5\H5Ssel_iter_close`](../../docs/core_catalog/bindings/document.lm2#L42532)
 
   H5Ssel_iter_close() закрывает iterator выбора dataspace, указанный `sel_iter_id`, освобождая его состояние.
 
@@ -1094,7 +1094,7 @@ Dataspace описывает размерности и выбранные эле
   **Форма вызова [`H5Ssel_iter_close`](../../docs/core_catalog/bindings/document.lm2#L42532):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ssel_iter_close(input_sel_iter_id)
+  document.hdf5\hdf5\H5Ssel_iter_close(input_sel_iter_id)
   ```
 
   <details>
@@ -1124,7 +1124,7 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Ssel_iter_create`](../../docs/core_catalog/bindings/document.lm2#L55310)
+- [`document.hdf5\H5Ssel_iter_create`](../../docs/core_catalog/bindings/document.lm2#L55310)
 
   `H5S_SEL_ITER_GET_SEQ_LIST_SORTED` `H5S_SEL_ITER_SHARE_WITH_DATASPACE` H5Ssel_iter_create()  создает iterator выбора и инициализирует его, начиная с первого элемента, выбранного в dataspace.
 
@@ -1133,7 +1133,7 @@ Dataspace описывает размерности и выбранные эле
   **Форма вызова [`H5Ssel_iter_create`](../../docs/core_catalog/bindings/document.lm2#L55310):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ssel_iter_create(input_spaceid input_elmt_size input_flags)
+  document.hdf5\hdf5\H5Ssel_iter_create(input_spaceid input_elmt_size input_flags)
   ```
 
   <details>
@@ -1164,7 +1164,7 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Ssel_iter_get_seq_list`](../../docs/core_catalog/bindings/document.lm2#L55254)
+- [`document.hdf5\H5Ssel_iter_get_seq_list`](../../docs/core_catalog/bindings/document.lm2#L55254)
 
   H5Ssel_iter_get_seq_list() извлекает список пар offset/длины (список "sequences"), соответствующих выбранным элементам для iterator `sel_iter_id`, в соответствии с порядком итерации для iterator. Возвращаемые длины указаны в byte, а не в элементах.
 
@@ -1173,7 +1173,7 @@ Dataspace описывает размерности и выбранные эле
   **Форма вызова [`H5Ssel_iter_get_seq_list`](../../docs/core_catalog/bindings/document.lm2#L55254):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ssel_iter_get_seq_list(input_sel_iter_id input_maxseq input_maxelmts input_nseq input_nelmts input_off input_len)
+  document.hdf5\hdf5\H5Ssel_iter_get_seq_list(input_sel_iter_id input_maxseq input_maxelmts input_nseq input_nelmts input_off input_len)
   ```
 
   <details>
@@ -1202,7 +1202,7 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Ssel_iter_reset`](../../docs/core_catalog/bindings/document.lm2#L42521)
+- [`document.hdf5\H5Ssel_iter_reset`](../../docs/core_catalog/bindings/document.lm2#L42521)
 
   H5Ssel_iter_reset() сбрасывает iterator выбора dataspace обратно в исходное состояние, чтобы iterator можно было снова использовать для итерации.
 
@@ -1211,7 +1211,7 @@ Dataspace описывает размерности и выбранные эле
   **Форма вызова [`H5Ssel_iter_reset`](../../docs/core_catalog/bindings/document.lm2#L42521):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ssel_iter_reset(input_sel_iter_id input_space_id)
+  document.hdf5\hdf5\H5Ssel_iter_reset(input_sel_iter_id input_space_id)
   ```
 
   <details>
@@ -1241,7 +1241,7 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Sselect_adjust`](../../docs/core_catalog/bindings/document.lm2#L53295)
+- [`document.hdf5\H5Sselect_adjust`](../../docs/core_catalog/bindings/document.lm2#L53295)
 
   H5Sselect_adjust() сдвигает выбранное dataspace на указанное логическое offset в пределах экстента dataspace.
 
@@ -1250,7 +1250,7 @@ Dataspace описывает размерности и выбранные эле
   **Форма вызова [`H5Sselect_adjust`](../../docs/core_catalog/bindings/document.lm2#L53295):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sselect_adjust(input_spaceid input_offset)
+  document.hdf5\hdf5\H5Sselect_adjust(input_spaceid input_offset)
   ```
 
   <details>
@@ -1280,14 +1280,14 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Sselect_all`](../../docs/core_catalog/bindings/document.lm2#L42655)
+- [`document.hdf5\H5Sselect_all`](../../docs/core_catalog/bindings/document.lm2#L42655)
 
   dspace_id.
 
   **Форма вызова [`H5Sselect_all`](../../docs/core_catalog/bindings/document.lm2#L42655):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sselect_all(input_spaceid)
+  document.hdf5\hdf5\H5Sselect_all(input_spaceid)
   ```
 
   <details>
@@ -1318,14 +1318,14 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Sselect_copy`](../../docs/core_catalog/bindings/document.lm2#L41724)
+- [`document.hdf5\H5Sselect_copy`](../../docs/core_catalog/bindings/document.lm2#L41724)
 
   ---------------------------------------------------------- NAME H5Sselect_copy  Цель Копировать выделенный фрагмент из одного dataspace в другое USAGE herr_t H5Sselect_copy(dst, src) hid_t dst; OUT: ID  dataspace назначения hid_t src; IN: ID из исходного dataspace
 
   **Форма вызова [`H5Sselect_copy`](../../docs/core_catalog/bindings/document.lm2#L41724):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sselect_copy(input_dst_id input_src_id)
+  document.hdf5\hdf5\H5Sselect_copy(input_dst_id input_src_id)
   ```
 
   <details>
@@ -1349,7 +1349,7 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Sselect_elements`](../../docs/core_catalog/bindings/document.lm2#L46199)
+- [`document.hdf5\H5Sselect_elements`](../../docs/core_catalog/bindings/document.lm2#L46199)
 
   H5Sselect_elements() выбирает элементы array, которые будут включены в выборку для dataspace `space_id`. Это называется выбором точки.
 
@@ -1358,7 +1358,7 @@ Dataspace описывает размерности и выбранные эле
   **Форма вызова [`H5Sselect_elements`](../../docs/core_catalog/bindings/document.lm2#L46199):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sselect_elements(input_space_id input_op input_num_elem input_coord)
+  document.hdf5\hdf5\H5Sselect_elements(input_space_id input_op input_num_elem input_coord)
   ```
 
   <details>
@@ -1443,7 +1443,7 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Sselect_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L46143)
+- [`document.hdf5\H5Sselect_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L46143)
 
   H5Sselect_hyperslab() выбирает область гиперслоя для добавления к текущей выбранной области для dataspace, указанного space_id.
 
@@ -1452,7 +1452,7 @@ Dataspace описывает размерности и выбранные эле
   **Форма вызова [`H5Sselect_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L46143):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sselect_hyperslab(input_space_id input_op input_start input_stride input_count input_block)
+  document.hdf5\hdf5\H5Sselect_hyperslab(input_space_id input_op input_start input_stride input_count input_block)
   ```
 
   <details>
@@ -1544,7 +1544,7 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Sselect_intersect_block`](../../docs/core_catalog/bindings/document.lm2#L53204)
+- [`document.hdf5\H5Sselect_intersect_block`](../../docs/core_catalog/bindings/document.lm2#L53204)
 
   H5Sselect_intersect_block() проверяет, пересекается ли текущий выбор `space_id` в dataspace с блоком, указанным `start` и `end.`.
 
@@ -1553,7 +1553,7 @@ Dataspace описывает размерности и выбранные эле
   **Форма вызова [`H5Sselect_intersect_block`](../../docs/core_catalog/bindings/document.lm2#L53204):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sselect_intersect_block(input_space_id input_start input_end)
+  document.hdf5\hdf5\H5Sselect_intersect_block(input_space_id input_start input_end)
   ```
 
   <details>
@@ -1587,14 +1587,14 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Sselect_none`](../../docs/core_catalog/bindings/document.lm2#L42661)
+- [`document.hdf5\H5Sselect_none`](../../docs/core_catalog/bindings/document.lm2#L42661)
 
   space_id, чтобы не включать элементы.
 
   **Форма вызова [`H5Sselect_none`](../../docs/core_catalog/bindings/document.lm2#L42661):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sselect_none(input_spaceid)
+  document.hdf5\hdf5\H5Sselect_none(input_spaceid)
   ```
 
   <details>
@@ -1622,14 +1622,14 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Sselect_project_intersection`](../../docs/core_catalog/bindings/document.lm2#L42733)
+- [`document.hdf5\H5Sselect_project_intersection`](../../docs/core_catalog/bindings/document.lm2#L42733)
 
   src_intersect_space_id и `src_space_id` проецируются от src_space до `dst_space` в случае успеха, отрицательные в случае неудачи.
 
   **Форма вызова [`H5Sselect_project_intersection`](../../docs/core_catalog/bindings/document.lm2#L42733):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sselect_project_intersection(input_src_space_id input_dst_space_id input_src_intersect_space_id)
+  document.hdf5\hdf5\H5Sselect_project_intersection(input_src_space_id input_dst_space_id input_src_intersect_space_id)
   ```
 
   <details>
@@ -1671,14 +1671,14 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Sselect_shape_same`](../../docs/core_catalog/bindings/document.lm2#L42555)
+- [`document.hdf5\H5Sselect_shape_same`](../../docs/core_catalog/bindings/document.lm2#L42555)
 
   ------------------------------------------------------------------------- NAME H5Sselect_shape_same  Цель Проверить, имеют ли два выбора одинаковую форму USAGE htri_t H5Sselect_shape_same(space1_id, space2_id) hid_t space1_id; IN: ID of 1-й pointer dataspace для сравнения hid_t space2_id; IN: ID of 2-й pointer dataspace для сравнения RETURNS true/false/FAIL описание Проверяет, находится ли текущий выбор в dataspace имеют одинаковую размерность и форму.
 
   **Форма вызова [`H5Sselect_shape_same`](../../docs/core_catalog/bindings/document.lm2#L42555):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sselect_shape_same(input_space1_id input_space2_id)
+  document.hdf5\hdf5\H5Sselect_shape_same(input_space1_id input_space2_id)
   ```
 
   <details>
@@ -1698,14 +1698,14 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Sselect_valid`](../../docs/core_catalog/bindings/document.lm2#L42705)
+- [`document.hdf5\H5Sselect_valid`](../../docs/core_catalog/bindings/document.lm2#L42705)
 
   space_id находится в пределах dataspace, если используется текущее offset dataspace.
 
   **Форма вызова [`H5Sselect_valid`](../../docs/core_catalog/bindings/document.lm2#L42705):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sselect_valid(input_spaceid)
+  document.hdf5\hdf5\H5Sselect_valid(input_spaceid)
   ```
 
   <details>
@@ -1738,14 +1738,14 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Sset_extent_none`](../../docs/core_catalog/bindings/document.lm2#L42598)
+- [`document.hdf5\H5Sset_extent_none`](../../docs/core_catalog/bindings/document.lm2#L42598)
 
   1.10.7, 1.12.1 Поведение function изменилось. Предыдущее поведение заключалось в установке class #H5S_NO_CLASS. 1.4.0 Fortran. Была введена подпрограмма.
 
   **Форма вызова [`H5Sset_extent_none`](../../docs/core_catalog/bindings/document.lm2#L42598):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sset_extent_none(input_space_id)
+  document.hdf5\hdf5\H5Sset_extent_none(input_space_id)
   ```
 
   <details>
@@ -1773,7 +1773,7 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Sset_extent_simple`](../../docs/core_catalog/bindings/document.lm2#L51525)
+- [`document.hdf5\H5Sset_extent_simple`](../../docs/core_catalog/bindings/document.lm2#L51525)
 
   H5Sset_extent_simple() устанавливает или сбрасывает размер существующего dataspace.
 
@@ -1782,7 +1782,7 @@ Dataspace описывает размерности и выбранные эле
   **Форма вызова [`H5Sset_extent_simple`](../../docs/core_catalog/bindings/document.lm2#L51525):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sset_extent_simple(input_space_id input_rank input_dims input_max)
+  document.hdf5\hdf5\H5Sset_extent_simple(input_space_id input_rank input_dims input_max)
   ```
 
   <details>
@@ -1808,7 +1808,7 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5set_free_list_limits`](../../docs/core_catalog/bindings/document.lm2#L43124)
+- [`document.hdf5\H5set_free_list_limits`](../../docs/core_catalog/bindings/document.lm2#L43124)
 
   H5set_free_list_limits() устанавливает ограничения на размер всех type свободных списков. Библиотека HDF5 использует свободные списки для управления memory. Используемые type списков свободных: Обычные списки свободных управляют memory для отдельных внутренних structure данных. Списки свободных array управляют memory для array внутренних structure данных. Списки свободных блоков управляют memory для блоков byte произвольного размера. Фабричные свободные списки управляют memory для блоков byte фиксированного размера.
 
@@ -1823,7 +1823,7 @@ Dataspace описывает размерности и выбранные эле
   **Форма вызова [`H5set_free_list_limits`](../../docs/core_catalog/bindings/document.lm2#L43124):**
 
   ```lm2
-  document\hdf5\hdf5\H5set_free_list_limits(input_reg_global_lim input_reg_list_lim input_arr_global_lim input_arr_list_lim input_blk_global_lim input_blk_list_lim)
+  document.hdf5\hdf5\H5set_free_list_limits(input_reg_global_lim input_reg_list_lim input_arr_global_lim input_arr_list_lim input_blk_global_lim input_blk_list_lim)
   ```
 
   <details>
@@ -1869,10 +1869,10 @@ Dataspace описывает размерности и выбранные эле
 
 ```lm2
 DataPoints:
-    space :document\hdf5\hdf5\hid_t
-    return: document\hdf5\hdf5\hssize_t
+    space :document.hdf5\hdf5\hid_t
+    return: document.hdf5\hdf5\hssize_t
     run:
-        return: document\hdf5\hdf5\H5Sget_simple_extent_npoints(space)
+        return: document.hdf5\hdf5\H5Sget_simple_extent_npoints(space)
 ```
 
 Библиотека насчитывает 6 позиций. Размеры задают число элементов независимо от типа хранимых значений.
@@ -1898,7 +1898,7 @@ DataPoints:
 | `op_data`, `func`, `ctx` | Callback обхода/преобразования и передаваемое ему пользовательское состояние. Callback получает сведения о текущем объекте по своему контракту. |
 | `idx_type`, `order`, `n`, `buf`, `idx`, `ainfo`, `size` | Вид индекса, порядок обхода и позиция n выбирают объект. Структура info или буфер заданной ёмкости получает его метаданные/имя; fields выбирает состав сведений. |
 
-- [`document\hdf5\H5Aclose`](../../docs/core_catalog/bindings/document.lm2#L41457)
+- [`document.hdf5\H5Aclose`](../../docs/core_catalog/bindings/document.lm2#L41457)
 
   attr_id и освобождает идентификатор.
 
@@ -1909,7 +1909,7 @@ DataPoints:
   **Форма вызова [`H5Aclose`](../../docs/core_catalog/bindings/document.lm2#L41457):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aclose(input_attr_id)
+  document.hdf5\hdf5\H5Aclose(input_attr_id)
   ```
 
   <details>
@@ -1938,7 +1938,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Aclose_async`](../../docs/core_catalog/bindings/document.lm2#L44483)
+- [`document.hdf5\H5Aclose_async`](../../docs/core_catalog/bindings/document.lm2#L44483)
 
   ------------------------------------------------------------------------- function: H5Aclose_async
 
@@ -1949,7 +1949,7 @@ DataPoints:
   **Форма вызова [`H5Aclose_async`](../../docs/core_catalog/bindings/document.lm2#L44483):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aclose_async(input_app_file input_app_func input_app_line input_attr_id input_es_id)
+  document.hdf5\hdf5\H5Aclose_async(input_app_file input_app_func input_app_line input_attr_id input_es_id)
   ```
 
   <details>
@@ -1969,7 +1969,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Acreate1`](../../docs/core_catalog/bindings/document.lm2#L49170)
+- [`document.hdf5\H5Acreate1`](../../docs/core_catalog/bindings/document.lm2#L49170)
 
   H5Acreate1() создает атрибут `name`, который прикрепляется к object, указанному идентификатором `loc_id.`.
 
@@ -1982,7 +1982,7 @@ DataPoints:
   **Форма вызова [`H5Acreate1`](../../docs/core_catalog/bindings/document.lm2#L49170):**
 
   ```lm2
-  document\hdf5\hdf5\H5Acreate1(input_loc_id input_name input_type_id input_space_id input_acpl_id)
+  document.hdf5\hdf5\H5Acreate1(input_loc_id input_name input_type_id input_space_id input_acpl_id)
   ```
 
   <details>
@@ -2023,7 +2023,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Acreate2`](../../docs/core_catalog/bindings/document.lm2#L49215)
+- [`document.hdf5\H5Acreate2`](../../docs/core_catalog/bindings/document.lm2#L49215)
 
   H5Acreate2() создает атрибут `attr_name`, который прикрепляется к object, указанному идентификатором `loc_id.`.
 
@@ -2038,7 +2038,7 @@ DataPoints:
   **Форма вызова [`H5Acreate2`](../../docs/core_catalog/bindings/document.lm2#L49215):**
 
   ```lm2
-  document\hdf5\hdf5\H5Acreate2(input_loc_id input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id)
+  document.hdf5\hdf5\H5Acreate2(input_loc_id input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id)
   ```
 
   <details>
@@ -2087,7 +2087,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Acreate_async`](../../docs/core_catalog/bindings/document.lm2#L44045)
+- [`document.hdf5\H5Acreate_async`](../../docs/core_catalog/bindings/document.lm2#L44045)
 
   ------------------------------------------------------------------------- function: H5Acreate_sync
 
@@ -2099,7 +2099,7 @@ DataPoints:
   **Форма вызова [`H5Acreate_async`](../../docs/core_catalog/bindings/document.lm2#L44045):**
 
   ```lm2
-  document\hdf5\hdf5\H5Acreate_async(input_app_file input_app_func input_app_line input_loc_id input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id input_es_id)
+  document.hdf5\hdf5\H5Acreate_async(input_app_file input_app_func input_app_line input_loc_id input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id input_es_id)
   ```
 
   <details>
@@ -2119,7 +2119,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Acreate_by_name`](../../docs/core_catalog/bindings/document.lm2#L48414)
+- [`document.hdf5\H5Acreate_by_name`](../../docs/core_catalog/bindings/document.lm2#L48414)
 
   H5Acreate_by_name() создает атрибут `attr_name`, который прикрепляется к object, указанному `loc_id` и `obj_name.`.
 
@@ -2128,7 +2128,7 @@ DataPoints:
   **Форма вызова [`H5Acreate_by_name`](../../docs/core_catalog/bindings/document.lm2#L48414):**
 
   ```lm2
-  document\hdf5\hdf5\H5Acreate_by_name(input_loc_id input_obj_name input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id input_lapl_id)
+  document.hdf5\hdf5\H5Acreate_by_name(input_loc_id input_obj_name input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id input_lapl_id)
   ```
 
   <details>
@@ -2175,7 +2175,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Acreate_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L43797)
+- [`document.hdf5\H5Acreate_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L43797)
 
   ------------------------------------------------------------------------- function: H5Acreate_by_name_async
 
@@ -2187,7 +2187,7 @@ DataPoints:
   **Форма вызова [`H5Acreate_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L43797):**
 
   ```lm2
-  document\hdf5\hdf5\H5Acreate_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id input_lapl_id input_es_id)
+  document.hdf5\hdf5\H5Acreate_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id input_lapl_id input_es_id)
   ```
 
   <details>
@@ -2207,7 +2207,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Adelete`](../../docs/core_catalog/bindings/document.lm2#L46918)
+- [`document.hdf5\H5Adelete`](../../docs/core_catalog/bindings/document.lm2#L46918)
 
   H5Adelete() удаляет атрибут, указанный по его имени, attr_name, из файла, dataset, группы или именованного datatype.
 
@@ -2216,7 +2216,7 @@ DataPoints:
   **Форма вызова [`H5Adelete`](../../docs/core_catalog/bindings/document.lm2#L46918):**
 
   ```lm2
-  document\hdf5\hdf5\H5Adelete(input_loc_id input_attr_name)
+  document.hdf5\hdf5\H5Adelete(input_loc_id input_attr_name)
   ```
 
   <details>
@@ -2244,7 +2244,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Adelete_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47484)
+- [`document.hdf5\H5Adelete_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47484)
 
   H5Adelete_by_idx() удаляет из object атрибут, указанный его местоположением в index.
 
@@ -2253,7 +2253,7 @@ DataPoints:
   **Форма вызова [`H5Adelete_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47484):**
 
   ```lm2
-  document\hdf5\hdf5\H5Adelete_by_idx(input_loc_id input_obj_name input_idx_type input_order input_n input_lapl_id)
+  document.hdf5\hdf5\H5Adelete_by_idx(input_loc_id input_obj_name input_idx_type input_order input_n input_lapl_id)
   ```
 
   <details>
@@ -2305,7 +2305,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Adelete_by_name`](../../docs/core_catalog/bindings/document.lm2#L48354)
+- [`document.hdf5\H5Adelete_by_name`](../../docs/core_catalog/bindings/document.lm2#L48354)
 
   H5Adelete_by_name() удаляет атрибут `attr_name` из object, указанного местоположением и именем, `loc_id` и obj_name соответственно.
 
@@ -2314,7 +2314,7 @@ DataPoints:
   **Форма вызова [`H5Adelete_by_name`](../../docs/core_catalog/bindings/document.lm2#L48354):**
 
   ```lm2
-  document\hdf5\hdf5\H5Adelete_by_name(input_loc_id input_obj_name input_attr_name input_lapl_id)
+  document.hdf5\hdf5\H5Adelete_by_name(input_loc_id input_obj_name input_attr_name input_lapl_id)
   ```
 
   <details>
@@ -2353,7 +2353,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Aexists`](../../docs/core_catalog/bindings/document.lm2#L47049)
+- [`document.hdf5\H5Aexists`](../../docs/core_catalog/bindings/document.lm2#L47049)
 
   H5Aexists() определяет, существует ли атрибут `attr_name` для object, указанного `obj_id.`.
 
@@ -2367,7 +2367,7 @@ DataPoints:
   **Форма вызова [`H5Aexists`](../../docs/core_catalog/bindings/document.lm2#L47049):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aexists(input_obj_id input_attr_name)
+  document.hdf5\hdf5\H5Aexists(input_obj_id input_attr_name)
   ```
 
   <details>
@@ -2392,14 +2392,14 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Aexists_async`](../../docs/core_catalog/bindings/document.lm2#L44437)
+- [`document.hdf5\H5Aexists_async`](../../docs/core_catalog/bindings/document.lm2#L44437)
 
   ------------------------------------------------------------------------- Имя H5Aexists_async Назначение Асинхронная версия H5Aexists Результат Неотрицательное значение в случае успеха/Отрицательное значение в случае неудачи --------------------------------------------------------------------------
 
   **Форма вызова [`H5Aexists_async`](../../docs/core_catalog/bindings/document.lm2#L44437):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aexists_async(input_app_file input_app_func input_app_line input_obj_id input_attr_name input_exists input_es_id)
+  document.hdf5\hdf5\H5Aexists_async(input_app_file input_app_func input_app_line input_obj_id input_attr_name input_exists input_es_id)
   ```
 
   **Реализация C:** [H5A.c:2443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-2443)
@@ -2412,7 +2412,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Aexists_by_name`](../../docs/core_catalog/bindings/document.lm2#L48373)
+- [`document.hdf5\H5Aexists_by_name`](../../docs/core_catalog/bindings/document.lm2#L48373)
 
   H5Aexists_by_name() определяет, существует ли атрибут attr_name у object. Этот object определяется его местоположением и именем `loc_id` и `obj_name` соответственно.
 
@@ -2426,7 +2426,7 @@ DataPoints:
   **Форма вызова [`H5Aexists_by_name`](../../docs/core_catalog/bindings/document.lm2#L48373):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aexists_by_name(input_obj_id input_obj_name input_attr_name input_lapl_id)
+  document.hdf5\hdf5\H5Aexists_by_name(input_obj_id input_obj_name input_attr_name input_lapl_id)
   ```
 
   <details>
@@ -2456,14 +2456,14 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Aexists_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L43852)
+- [`document.hdf5\H5Aexists_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L43852)
 
   ------------------------------------------------------------------------- NAME H5Aexists_by_name_async Назначение Асинхронная версия H5Aexists_by_name RETURNS Неотрицательный в случае успеха/Отрицательный в случае неудачи -------------------------------------------------------------------------------------------------------
 
   **Форма вызова [`H5Aexists_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L43852):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aexists_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_attr_name input_exists input_lapl_id input_es_id)
+  document.hdf5\hdf5\H5Aexists_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_attr_name input_exists input_lapl_id input_es_id)
   ```
 
   **Реализация C:** [H5A.c:2556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-2556)
@@ -2476,14 +2476,14 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Aget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L41430)
+- [`document.hdf5\H5Aget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L41430)
 
   ------------------------------------------------------------------------- NAME H5Aget_create_plist function Получает копию списка свойств создания для атрибута USAGE hssize_t H5Aget_create_plist (attr_id, buf_size, buf) hid_t attr_id; IN: Attribute для получения имени RETURNS Эта function возвращает ID копии списка свойств создания атрибута, или H5I_INVALID_HID при сбое.
 
   **Форма вызова [`H5Aget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L41430):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aget_create_plist(input_attr_id)
+  document.hdf5\hdf5\H5Aget_create_plist(input_attr_id)
   ```
 
   <details>
@@ -2506,7 +2506,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Aget_info`](../../docs/core_catalog/bindings/document.lm2#L51955)
+- [`document.hdf5\H5Aget_info`](../../docs/core_catalog/bindings/document.lm2#L51955)
 
   H5Aget_info() извлекает информацию об атрибуте, находя атрибут с идентификатором атрибута `attr_id.`. Информация об атрибуте возвращается в структуре `ainfo`.
 
@@ -2515,7 +2515,7 @@ DataPoints:
   **Форма вызова [`H5Aget_info`](../../docs/core_catalog/bindings/document.lm2#L51955):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aget_info(input_attr_id input_ainfo)
+  document.hdf5\hdf5\H5Aget_info(input_attr_id input_ainfo)
   ```
 
   <details>
@@ -2535,7 +2535,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Aget_info_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47535)
+- [`document.hdf5\H5Aget_info_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47535)
 
   H5Aget_info_by_idx() извлекает информацию для атрибута, прикрепленного к object, который определяется его местоположением и именем, `loc_id` и `obj_name` соответственно. Атрибут находится по его индексной позиции, а информация об атрибуте возвращается в структуре `ainfo`.
 
@@ -2544,7 +2544,7 @@ DataPoints:
   **Форма вызова [`H5Aget_info_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47535):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aget_info_by_idx(input_loc_id input_obj_name input_idx_type input_order input_n input_ainfo input_lapl_id)
+  document.hdf5\hdf5\H5Aget_info_by_idx(input_loc_id input_obj_name input_idx_type input_order input_n input_ainfo input_lapl_id)
   ```
 
   <details>
@@ -2568,7 +2568,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Aget_info_by_name`](../../docs/core_catalog/bindings/document.lm2#L48480)
+- [`document.hdf5\H5Aget_info_by_name`](../../docs/core_catalog/bindings/document.lm2#L48480)
 
   H5Aget_info_by_name() извлекает информацию для атрибута attr_name, который прикреплен к object, указанному его местоположением и именем, `loc_id` и `obj_name` соответственно. Информация об атрибуте возвращается в структуре `ainfo`.
 
@@ -2577,7 +2577,7 @@ DataPoints:
   **Форма вызова [`H5Aget_info_by_name`](../../docs/core_catalog/bindings/document.lm2#L48480):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aget_info_by_name(input_loc_id input_obj_name input_attr_name input_ainfo input_lapl_id)
+  document.hdf5\hdf5\H5Aget_info_by_name(input_loc_id input_obj_name input_attr_name input_ainfo input_lapl_id)
   ```
 
   <details>
@@ -2599,7 +2599,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Aget_name`](../../docs/core_catalog/bindings/document.lm2#L55070)
+- [`document.hdf5\H5Aget_name`](../../docs/core_catalog/bindings/document.lm2#L55070)
 
   H5Aget_name() извлекает имя атрибута, указанного идентификатором `attr_id.`.
 
@@ -2608,7 +2608,7 @@ DataPoints:
   **Форма вызова [`H5Aget_name`](../../docs/core_catalog/bindings/document.lm2#L55070):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aget_name(input_attr_id input_buf_size input_buf)
+  document.hdf5\hdf5\H5Aget_name(input_attr_id input_buf_size input_buf)
   ```
 
   <details>
@@ -2630,7 +2630,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Aget_name_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47800)
+- [`document.hdf5\H5Aget_name_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47800)
 
   H5Aget_name_by_idx() извлекает имя атрибута, прикрепленного к object, которое определяется его местоположением и именем, `loc_id` и `obj_name` соответственно. Атрибут располагается по его индексной позиции, размер имени указывается в `size`, а имя атрибута возвращается в `name.`.
 
@@ -2639,7 +2639,7 @@ DataPoints:
   **Форма вызова [`H5Aget_name_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47800):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aget_name_by_idx(input_loc_id input_obj_name input_idx_type input_order input_n input_name input_size input_lapl_id)
+  document.hdf5\hdf5\H5Aget_name_by_idx(input_loc_id input_obj_name input_idx_type input_order input_n input_name input_size input_lapl_id)
   ```
 
   <details>
@@ -2665,14 +2665,14 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Aget_num_attrs`](../../docs/core_catalog/bindings/document.lm2#L42119)
+- [`document.hdf5\H5Aget_num_attrs`](../../docs/core_catalog/bindings/document.lm2#L42119)
 
   ------------------------------------------------------------------------- NAME H5Aget_num_attrs  Цель Определяет количество атрибутов, прикрепленных к object.
 
   **Форма вызова [`H5Aget_num_attrs`](../../docs/core_catalog/bindings/document.lm2#L42119):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aget_num_attrs(input_loc_id)
+  document.hdf5\hdf5\H5Aget_num_attrs(input_loc_id)
   ```
 
   <details>
@@ -2692,14 +2692,14 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Aget_space`](../../docs/core_catalog/bindings/document.lm2#L41438)
+- [`document.hdf5\H5Aget_space`](../../docs/core_catalog/bindings/document.lm2#L41438)
 
   ------------------------------------------------------------------------- NAME H5Aget_space  Цель Получает копию dataspace для атрибута USAGE hid_t H5Aget_space (attr_id) hid_t attr_id; IN: Attribute для получения dataspace RETURNS dataspace ID в случае успеха, H5I_INVALID_HID в случае сбоя
 
   **Форма вызова [`H5Aget_space`](../../docs/core_catalog/bindings/document.lm2#L41438):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aget_space(input_attr_id)
+  document.hdf5\hdf5\H5Aget_space(input_attr_id)
   ```
 
   <details>
@@ -2721,7 +2721,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Aget_storage_size`](../../docs/core_catalog/bindings/document.lm2#L41469)
+- [`document.hdf5\H5Aget_storage_size`](../../docs/core_catalog/bindings/document.lm2#L41469)
 
   ------------------------------------------------------------------------- function: H5Aget_storage_size
 
@@ -2734,7 +2734,7 @@ DataPoints:
   **Форма вызова [`H5Aget_storage_size`](../../docs/core_catalog/bindings/document.lm2#L41469):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aget_storage_size(input_attr_id)
+  document.hdf5\hdf5\H5Aget_storage_size(input_attr_id)
   ```
 
   <a id="worked-capi_5356d9e14626f9b1"></a>
@@ -2744,10 +2744,10 @@ DataPoints:
 
   ```lm2
   ReadH5AgetStorageSize:
-      attr_id :document\hdf5\hdf5\hid_t
-      return: document\hdf5\hdf5\hsize_t
+      attr_id :document.hdf5\hdf5\hid_t
+      return: document.hdf5\hdf5\hsize_t
       run:
-          return: document\hdf5\hdf5\H5Aget_storage_size(attr_id)
+          return: document.hdf5\hdf5\H5Aget_storage_size(attr_id)
   ```
 
   При вызове `run` получим значение типа `hsize_t`. Его можно передать следующему методу с таким же типом входа.
@@ -2769,14 +2769,14 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Aget_type`](../../docs/core_catalog/bindings/document.lm2#L41446)
+- [`document.hdf5\H5Aget_type`](../../docs/core_catalog/bindings/document.lm2#L41446)
 
   ------------------------------------------------------------------------- NAME H5Aget_type  Цель Получает копию datatype для атрибута USAGE hid_t H5Aget_type (attr_id) hid_t attr_id; IN: Attribute для получения datatype RETURNS datatype ID в случае успеха, H5I_INVALID_HID в случае неудачи
 
   **Форма вызова [`H5Aget_type`](../../docs/core_catalog/bindings/document.lm2#L41446):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aget_type(input_attr_id)
+  document.hdf5\hdf5\H5Aget_type(input_attr_id)
   ```
 
   <details>
@@ -2798,7 +2798,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Aiterate1`](../../docs/core_catalog/bindings/document.lm2#L54643)
+- [`document.hdf5\H5Aiterate1`](../../docs/core_catalog/bindings/document.lm2#L54643)
 
   H5Aiterate1() перебирает атрибуты object, указанные его идентификатором `loc_id.`. object может быть группой, dataset или именованным datatype. Для каждого атрибута object операторной function `op.` передаются `op_data` и некоторая дополнительная информация, указанная ниже. Итерация начинается с атрибута, указанного его index `idx`; index следующего атрибута, который будет обработан operator op, возвращается в `idx.`. Если `idx` является null pointer, то обрабатываются все атрибуты.
 
@@ -2809,7 +2809,7 @@ DataPoints:
   **Форма вызова [`H5Aiterate1`](../../docs/core_catalog/bindings/document.lm2#L54643):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aiterate1(input_loc_id input_idx input_op input_op_data)
+  document.hdf5\hdf5\H5Aiterate1(input_loc_id input_idx input_op input_op_data)
   ```
 
   <details>
@@ -2835,7 +2835,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Aiterate2`](../../docs/core_catalog/bindings/document.lm2#L46704)
+- [`document.hdf5\H5Aiterate2`](../../docs/core_catalog/bindings/document.lm2#L46704)
 
   H5Aiterate2() выполняет итерацию по атрибутам, прикрепленным к dataset, именованному datatype или группе, как указано в `loc_id.`. Для каждого атрибута предоставленные пользователем данные `op_data` с дополнительной информацией, как определено ниже, передаются пользовательской function `op`, которая работает с этим атрибутом.
 
@@ -2844,7 +2844,7 @@ DataPoints:
   **Форма вызова [`H5Aiterate2`](../../docs/core_catalog/bindings/document.lm2#L46704):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aiterate2(input_loc_id input_idx_type input_order input_idx input_op input_op_data)
+  document.hdf5\hdf5\H5Aiterate2(input_loc_id input_idx_type input_order input_idx input_op input_op_data)
   ```
 
   <details>
@@ -2878,7 +2878,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Aiterate_by_name`](../../docs/core_catalog/bindings/document.lm2#L47865)
+- [`document.hdf5\H5Aiterate_by_name`](../../docs/core_catalog/bindings/document.lm2#L47865)
 
   H5Aiterate_by_name() выполняет итерацию по атрибутам, прикрепленным к dataset или группе, указанным с помощью `loc_id` и `obj_name.`. Для каждого атрибута предоставленные пользователем данные `op_data` с дополнительной информацией, как определено ниже, передаются пользовательской function `op`, которая работает с этим атрибутом.
 
@@ -2887,7 +2887,7 @@ DataPoints:
   **Форма вызова [`H5Aiterate_by_name`](../../docs/core_catalog/bindings/document.lm2#L47865):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aiterate_by_name(input_loc_id input_obj_name input_idx_type input_order input_idx input_op input_op_data input_lapl_id)
+  document.hdf5\hdf5\H5Aiterate_by_name(input_loc_id input_obj_name input_idx_type input_order input_idx input_op input_op_data input_lapl_id)
   ```
 
   <details>
@@ -2919,7 +2919,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Aopen`](../../docs/core_catalog/bindings/document.lm2#L48984)
+- [`document.hdf5\H5Aopen`](../../docs/core_catalog/bindings/document.lm2#L48984)
 
   H5Aopen() открывает существующий атрибут `attr_name`, прикрепленный к object, указанному идентификатором object `obj_id.`.
 
@@ -2928,7 +2928,7 @@ DataPoints:
   **Форма вызова [`H5Aopen`](../../docs/core_catalog/bindings/document.lm2#L48984):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aopen(input_obj_id input_attr_name input_aapl_id)
+  document.hdf5\hdf5\H5Aopen(input_obj_id input_attr_name input_aapl_id)
   ```
 
   <details>
@@ -2968,14 +2968,14 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Aopen_async`](../../docs/core_catalog/bindings/document.lm2#L44306)
+- [`document.hdf5\H5Aopen_async`](../../docs/core_catalog/bindings/document.lm2#L44306)
 
   -------------------------------------------------------------------------- NAME H5Aopen_async Назначение Асинхронная версия H5Aopen
 
   **Форма вызова [`H5Aopen_async`](../../docs/core_catalog/bindings/document.lm2#L44306):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aopen_async(input_app_file input_app_func input_app_line input_obj_id input_attr_name input_aapl_id input_es_id)
+  document.hdf5\hdf5\H5Aopen_async(input_app_file input_app_func input_app_line input_obj_id input_attr_name input_aapl_id input_es_id)
   ```
 
   <details>
@@ -2998,7 +2998,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Aopen_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47508)
+- [`document.hdf5\H5Aopen_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47508)
 
   H5Aopen_by_idx() открывает существующий атрибут, прикрепленный к object, указанному по местоположению и имени, `loc_id` и obj_name соответственно.
 
@@ -3007,7 +3007,7 @@ DataPoints:
   **Форма вызова [`H5Aopen_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47508):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aopen_by_idx(input_loc_id input_obj_name input_idx_type input_order input_n input_aapl_id input_lapl_id)
+  document.hdf5\hdf5\H5Aopen_by_idx(input_loc_id input_obj_name input_idx_type input_order input_n input_aapl_id input_lapl_id)
   ```
 
   <details>
@@ -3050,14 +3050,14 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Aopen_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L43764)
+- [`document.hdf5\H5Aopen_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L43764)
 
   -------------------------------------------------------------------------- NAME H5Aopen_by_idx_async Назначение Асинхронная версия H5Aopen_by_idx
 
   **Форма вызова [`H5Aopen_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L43764):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aopen_by_idx_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_idx_type input_order input_n input_aapl_id input_lapl_id input_es_id)
+  document.hdf5\hdf5\H5Aopen_by_idx_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_idx_type input_order input_n input_aapl_id input_lapl_id input_es_id)
   ```
 
   <details>
@@ -3080,7 +3080,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Aopen_by_name`](../../docs/core_catalog/bindings/document.lm2#L48392)
+- [`document.hdf5\H5Aopen_by_name`](../../docs/core_catalog/bindings/document.lm2#L48392)
 
   H5Aopen_by_name() открывает существующий атрибут `attr_name`, прикрепленный к object, указанному по местоположению и имени loc_id и `obj_name` соответственно.
 
@@ -3089,7 +3089,7 @@ DataPoints:
   **Форма вызова [`H5Aopen_by_name`](../../docs/core_catalog/bindings/document.lm2#L48392):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aopen_by_name(input_loc_id input_obj_name input_attr_name input_aapl_id input_lapl_id)
+  document.hdf5\hdf5\H5Aopen_by_name(input_loc_id input_obj_name input_attr_name input_aapl_id input_lapl_id)
   ```
 
   <details>
@@ -3130,14 +3130,14 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Aopen_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L43826)
+- [`document.hdf5\H5Aopen_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L43826)
 
   -------------------------------------------------------------------------- NAME H5Aopen_by_name_async Назначение Асинхронная версия H5Aopen_by_name
 
   **Форма вызова [`H5Aopen_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L43826):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aopen_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_attr_name input_aapl_id input_lapl_id input_es_id)
+  document.hdf5\hdf5\H5Aopen_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_attr_name input_aapl_id input_lapl_id input_es_id)
   ```
 
   <details>
@@ -3160,7 +3160,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Aopen_idx`](../../docs/core_catalog/bindings/document.lm2#L55441)
+- [`document.hdf5\H5Aopen_idx`](../../docs/core_catalog/bindings/document.lm2#L55441)
 
   H5Aopen_idx() открывает атрибут, прикрепленный к object, указанному с помощью `loc_id.`. object местоположения может быть группой, dataset или именованным datatype, каждый из которых может иметь атрибут любого типа. Атрибут, указанный index, idx, указывает атрибут, к которому осуществляется доступ. Значение `idx` представляет собой неотрицательное integer на основе 0. Идентификатор атрибута, возвращаемый этой function, должен быть освобожден с помощью H5Aclose(), иначе произойдет утечка ресурсов.
 
@@ -3171,7 +3171,7 @@ DataPoints:
   **Форма вызова [`H5Aopen_idx`](../../docs/core_catalog/bindings/document.lm2#L55441):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aopen_idx(input_loc_id input_idx)
+  document.hdf5\hdf5\H5Aopen_idx(input_loc_id input_idx)
   ```
 
   <details>
@@ -3202,7 +3202,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Aopen_name`](../../docs/core_catalog/bindings/document.lm2#L46951)
+- [`document.hdf5\H5Aopen_name`](../../docs/core_catalog/bindings/document.lm2#L46951)
 
   H5Aopen_name() открывает атрибут, указанный его именем, name, который прикреплен к object, указанному с помощью loc_id. object местоположения может быть группа, dataset или именованный datatype, который может иметь атрибут любого типа. Идентификатор атрибута, возвращаемый этой function, должен быть освобожден с помощью H5Aclose(), иначе произойдет утечка ресурсов.
 
@@ -3213,7 +3213,7 @@ DataPoints:
   **Форма вызова [`H5Aopen_name`](../../docs/core_catalog/bindings/document.lm2#L46951):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aopen_name(input_loc_id input_name)
+  document.hdf5\hdf5\H5Aopen_name(input_loc_id input_name)
   ```
 
   <details>
@@ -3245,7 +3245,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Aread`](../../docs/core_catalog/bindings/document.lm2#L50861)
+- [`document.hdf5\H5Aread`](../../docs/core_catalog/bindings/document.lm2#L50861)
 
   H5Aread() считывает атрибут, указанный с помощью `attr_id.`. datatype атрибута в memory указывается с помощью `type_id.`. Весь атрибут считывается в `buf` из файла.
 
@@ -3254,7 +3254,7 @@ DataPoints:
   **Форма вызова [`H5Aread`](../../docs/core_catalog/bindings/document.lm2#L50861):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aread(input_attr_id input_type_id input_buf)
+  document.hdf5\hdf5\H5Aread(input_attr_id input_type_id input_buf)
   ```
 
   <details>
@@ -3283,12 +3283,12 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Aread_async`](../../docs/core_catalog/bindings/document.lm2#L44855)
+- [`document.hdf5\H5Aread_async`](../../docs/core_catalog/bindings/document.lm2#L44855)
 
   **Форма вызова [`H5Aread_async`](../../docs/core_catalog/bindings/document.lm2#L44855):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aread_async(input_app_file input_app_func input_app_line input_attr_id input_dtype_id input_buf input_es_id)
+  document.hdf5\hdf5\H5Aread_async(input_app_file input_app_func input_app_line input_attr_id input_dtype_id input_buf input_es_id)
   ```
 
   **Реализация C:** [H5A.c:1052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1052)
@@ -3301,7 +3301,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Arename`](../../docs/core_catalog/bindings/document.lm2#L47971)
+- [`document.hdf5\H5Arename`](../../docs/core_catalog/bindings/document.lm2#L47971)
 
   H5Arename() изменяет имя атрибута, расположенного по адресу loc_id.
 
@@ -3315,7 +3315,7 @@ DataPoints:
   **Форма вызова [`H5Arename`](../../docs/core_catalog/bindings/document.lm2#L47971):**
 
   ```lm2
-  document\hdf5\hdf5\H5Arename(input_loc_id input_old_name input_new_name)
+  document.hdf5\hdf5\H5Arename(input_loc_id input_old_name input_new_name)
   ```
 
   <details>
@@ -3342,14 +3342,14 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Arename_async`](../../docs/core_catalog/bindings/document.lm2#L43879)
+- [`document.hdf5\H5Arename_async`](../../docs/core_catalog/bindings/document.lm2#L43879)
 
   ------------------------------------------------------------------------- NAME H5Arename_async Назначение Асинхронная версия H5Arename RETURNS Неотрицательное значение в случае успеха/Отрицательное значение в случае неудачи --------------------------------------------------------------------------
 
   **Форма вызова [`H5Arename_async`](../../docs/core_catalog/bindings/document.lm2#L43879):**
 
   ```lm2
-  document\hdf5\hdf5\H5Arename_async(input_app_file input_app_func input_app_line input_loc_id input_old_name input_new_name input_es_id)
+  document.hdf5\hdf5\H5Arename_async(input_app_file input_app_func input_app_line input_loc_id input_old_name input_new_name input_es_id)
   ```
 
   **Реализация C:** [H5A.c:1696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1696)
@@ -3362,7 +3362,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Arename_by_name`](../../docs/core_catalog/bindings/document.lm2#L48045)
+- [`document.hdf5\H5Arename_by_name`](../../docs/core_catalog/bindings/document.lm2#L48045)
 
   H5Arename_by_name() изменяет имя атрибута, прикрепленного к object, указанному `loc_id` и `obj_name.`. Атрибут с именем `old_attr_name` переименовывается в new_attr_name.
 
@@ -3374,7 +3374,7 @@ DataPoints:
   **Форма вызова [`H5Arename_by_name`](../../docs/core_catalog/bindings/document.lm2#L48045):**
 
   ```lm2
-  document\hdf5\hdf5\H5Arename_by_name(input_loc_id input_obj_name input_old_attr_name input_new_attr_name input_lapl_id)
+  document.hdf5\hdf5\H5Arename_by_name(input_loc_id input_obj_name input_old_attr_name input_new_attr_name input_lapl_id)
   ```
 
   <details>
@@ -3401,14 +3401,14 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Arename_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L43908)
+- [`document.hdf5\H5Arename_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L43908)
 
   ------------------------------------------------------------------------- NAME H5Arename_by_name_async Назначение Асинхронная версия H5Arename_by_name RETURNS Неотрицательный в случае успеха/Отрицательный в случае неудачи -------------------------------------------------------------------------------------------------------
 
   **Форма вызова [`H5Arename_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L43908):**
 
   ```lm2
-  document\hdf5\hdf5\H5Arename_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_old_attr_name input_new_attr_name input_lapl_id input_es_id)
+  document.hdf5\hdf5\H5Arename_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_old_attr_name input_new_attr_name input_lapl_id input_es_id)
   ```
 
   **Реализация C:** [H5A.c:1810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1810)
@@ -3421,7 +3421,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Awrite`](../../docs/core_catalog/bindings/document.lm2#L50569)
+- [`document.hdf5\H5Awrite`](../../docs/core_catalog/bindings/document.lm2#L50569)
 
   H5Awrite() записывает атрибут, указанный с помощью `attr_id.`. datatype атрибута в memory указывается с помощью `type_id.`. Весь атрибут записывается из `buf` в файл.
 
@@ -3430,7 +3430,7 @@ DataPoints:
   **Форма вызова [`H5Awrite`](../../docs/core_catalog/bindings/document.lm2#L50569):**
 
   ```lm2
-  document\hdf5\hdf5\H5Awrite(input_attr_id input_type_id input_buf)
+  document.hdf5\hdf5\H5Awrite(input_attr_id input_type_id input_buf)
   ```
 
   <details>
@@ -3470,14 +3470,14 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Awrite_async`](../../docs/core_catalog/bindings/document.lm2#L44773)
+- [`document.hdf5\H5Awrite_async`](../../docs/core_catalog/bindings/document.lm2#L44773)
 
   ---------------------------------------------------------- NAME H5Awrite_async  Цель Асинхронная версия H5Awrite RETURNS Неотрицательный в случае успеха/Отрицательный в случае неудачи -------------------------------------------------------------------------
 
   **Форма вызова [`H5Awrite_async`](../../docs/core_catalog/bindings/document.lm2#L44773):**
 
   ```lm2
-  document\hdf5\hdf5\H5Awrite_async(input_app_file input_app_func input_app_line input_attr_id input_type_id input_buf input_es_id)
+  document.hdf5\hdf5\H5Awrite_async(input_app_file input_app_func input_app_line input_attr_id input_type_id input_buf input_es_id)
   ```
 
   **Реализация C:** [H5A.c:946](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-946)
@@ -3490,7 +3490,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5allocate_memory`](../../docs/core_catalog/bindings/document.lm2#L58084)
+- [`document.hdf5\H5allocate_memory`](../../docs/core_catalog/bindings/document.lm2#L58084)
 
   H5allocate_memory() выделяет buffer memory размером в byte, который позже будет освобожден внутри библиотеки HDF5.
 
@@ -3505,7 +3505,7 @@ DataPoints:
   **Форма вызова [`H5allocate_memory`](../../docs/core_catalog/bindings/document.lm2#L58084):**
 
   ```lm2
-  document\hdf5\hdf5\H5allocate_memory(input_size input_clear)
+  document.hdf5\hdf5\H5allocate_memory(input_size input_clear)
   ```
 
   <details>
@@ -3555,7 +3555,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5atclose`](../../docs/core_catalog/bindings/document.lm2#L43430)
+- [`document.hdf5\H5atclose`](../../docs/core_catalog/bindings/document.lm2#L43430)
 
   H5atclose() регистрирует callback, который будет вызывать библиотека HDF5 при закрытии. Все возможности библиотеки HDF5 доступны для callback, вызываемых через этот механизм, и серьезное завершение работы библиотеки начнется только тогда, когда все callback будут вызваны и вернутся.
 
@@ -3568,7 +3568,7 @@ DataPoints:
   **Форма вызова [`H5atclose`](../../docs/core_catalog/bindings/document.lm2#L43430):**
 
   ```lm2
-  document\hdf5\hdf5\H5atclose(input_func input_ctx)
+  document.hdf5\hdf5\H5atclose(input_func input_ctx)
   ```
 
   <details>
@@ -3609,7 +3609,7 @@ DataPoints:
 | --- | --- |
 | `search_path`, `index`, `plugin_control_mask`, `path_buf`, `buf_size`, `num_paths`, `filter`, `filter_config_flags` | Путь и позиция в списке поиска плагинов; маска разрешает категории загрузки. Filter/cls задаёт фильтр или его описание, config_flags сообщает его возможности. |
 
-- [`document\hdf5\H5PLappend`](../../docs/core_catalog/bindings/document.lm2#L41350)
+- [`document.hdf5\H5PLappend`](../../docs/core_catalog/bindings/document.lm2#L41350)
 
   H5PLappend() вставляет путь к плагину в конец списка путей поиска плагинов.
 
@@ -3623,7 +3623,7 @@ DataPoints:
   **Форма вызова [`H5PLappend`](../../docs/core_catalog/bindings/document.lm2#L41350):**
 
   ```lm2
-  document\hdf5\hdf5\H5PLappend(input_search_path)
+  document.hdf5\hdf5\H5PLappend(input_search_path)
   ```
 
   <details>
@@ -3648,7 +3648,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5PLget`](../../docs/core_catalog/bindings/document.lm2#L58189)
+- [`document.hdf5\H5PLget`](../../docs/core_catalog/bindings/document.lm2#L58189)
 
   H5PLget() запрашивает путь к плагину по указанному index. Если `path_buf` не NULL, то он записывает до `buf_size` byte в этот buffer и всегда возвращает длину пути.
 
@@ -3662,7 +3662,7 @@ DataPoints:
   **Форма вызова [`H5PLget`](../../docs/core_catalog/bindings/document.lm2#L58189):**
 
   ```lm2
-  document\hdf5\hdf5\H5PLget(input_index input_path_buf input_buf_size)
+  document.hdf5\hdf5\H5PLget(input_index input_path_buf input_buf_size)
   ```
 
   <details>
@@ -3700,7 +3700,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5PLget_loading_state`](../../docs/core_catalog/bindings/document.lm2#L58590)
+- [`document.hdf5\H5PLget_loading_state`](../../docs/core_catalog/bindings/document.lm2#L58590)
 
   H5PLget_loading_state() извлекает bitmask, которая контролирует, будет ли определенный type плагина (например, фильтры, драйверы VOL) загружаться библиотекой HDF5.
 
@@ -3709,7 +3709,7 @@ DataPoints:
   **Форма вызова [`H5PLget_loading_state`](../../docs/core_catalog/bindings/document.lm2#L58590):**
 
   ```lm2
-  document\hdf5\hdf5\H5PLget_loading_state(input_plugin_control_mask)
+  document.hdf5\hdf5\H5PLget_loading_state(input_plugin_control_mask)
   ```
 
   <details>
@@ -3732,12 +3732,12 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5PLget_plugin_info`](../../docs/core_catalog/bindings/document.lm2#L58292)
+- [`document.hdf5\H5PLget_plugin_info`](../../docs/core_catalog/bindings/document.lm2#L58292)
 
   **Форма вызова [`H5PLget_plugin_info`](../../docs/core_catalog/bindings/document.lm2#L58292):**
 
   ```lm2
-  document\hdf5\hdf5\H5PLget_plugin_info()
+  document.hdf5\hdf5\H5PLget_plugin_info()
   ```
 
   Источник: [H5PLextern.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLextern.h&lang=ru#line-37) · [LMX adapter: document.lm2:58287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58287)
@@ -3748,14 +3748,14 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5PLget_plugin_type`](../../docs/core_catalog/bindings/document.lm2#L58214)
+- [`document.hdf5\H5PLget_plugin_type`](../../docs/core_catalog/bindings/document.lm2#L58214)
 
   Эти две function необходимы для загрузки этого плагина с помощью библиотеки HDF5.
 
   **Форма вызова [`H5PLget_plugin_type`](../../docs/core_catalog/bindings/document.lm2#L58214):**
 
   ```lm2
-  document\hdf5\hdf5\H5PLget_plugin_type()
+  document.hdf5\hdf5\H5PLget_plugin_type()
   ```
 
   Источник: [null_vfd_plugin.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Ftest%2Fnull_vfd_plugin.c&lang=ru#line-153) · [H5PLextern.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLextern.h&lang=ru#line-36) · [LMX adapter: document.lm2:58208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58208)
@@ -3766,7 +3766,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5PLinsert`](../../docs/core_catalog/bindings/document.lm2#L45257)
+- [`document.hdf5\H5PLinsert`](../../docs/core_catalog/bindings/document.lm2#L45257)
 
   H5PLinsert() вставляет путь к плагину по указанному index в списке путей поиска плагинов, перемещая другие пути после `index.`.
 
@@ -3780,7 +3780,7 @@ DataPoints:
   **Форма вызова [`H5PLinsert`](../../docs/core_catalog/bindings/document.lm2#L45257):**
 
   ```lm2
-  document\hdf5\hdf5\H5PLinsert(input_search_path input_index)
+  document.hdf5\hdf5\H5PLinsert(input_search_path input_index)
   ```
 
   <details>
@@ -3805,7 +3805,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5PLprepend`](../../docs/core_catalog/bindings/document.lm2#L41358)
+- [`document.hdf5\H5PLprepend`](../../docs/core_catalog/bindings/document.lm2#L41358)
 
   H5PLprepend() вставляет путь к плагину в конец списка путей поиска плагинов.
 
@@ -3819,7 +3819,7 @@ DataPoints:
   **Форма вызова [`H5PLprepend`](../../docs/core_catalog/bindings/document.lm2#L41358):**
 
   ```lm2
-  document\hdf5\hdf5\H5PLprepend(input_search_path)
+  document.hdf5\hdf5\H5PLprepend(input_search_path)
   ```
 
   <details>
@@ -3844,7 +3844,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5PLremove`](../../docs/core_catalog/bindings/document.lm2#L58603)
+- [`document.hdf5\H5PLremove`](../../docs/core_catalog/bindings/document.lm2#L58603)
 
   H5PLremove() удаляет путь к плагину по указанному адресу `index` и сжимает список путей поиска плагинов.
 
@@ -3860,7 +3860,7 @@ DataPoints:
   **Форма вызова [`H5PLremove`](../../docs/core_catalog/bindings/document.lm2#L58603):**
 
   ```lm2
-  document\hdf5\hdf5\H5PLremove(input_index)
+  document.hdf5\hdf5\H5PLremove(input_index)
   ```
 
   <details>
@@ -3885,7 +3885,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5PLreplace`](../../docs/core_catalog/bindings/document.lm2#L45266)
+- [`document.hdf5\H5PLreplace`](../../docs/core_catalog/bindings/document.lm2#L45266)
 
   H5PLreplace() заменяет путь к плагину по указанному index в списке путей поиска плагинов.
 
@@ -3898,7 +3898,7 @@ DataPoints:
   **Форма вызова [`H5PLreplace`](../../docs/core_catalog/bindings/document.lm2#L45266):**
 
   ```lm2
-  document\hdf5\hdf5\H5PLreplace(input_search_path input_index)
+  document.hdf5\hdf5\H5PLreplace(input_search_path input_index)
   ```
 
   <details>
@@ -3923,7 +3923,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5PLset_loading_state`](../../docs/core_catalog/bindings/document.lm2#L58646)
+- [`document.hdf5\H5PLset_loading_state`](../../docs/core_catalog/bindings/document.lm2#L58646)
 
   H5PLset_loading_state() использует один argument для включения или отключения отдельных type плагинов.
 
@@ -3937,7 +3937,7 @@ DataPoints:
   **Форма вызова [`H5PLset_loading_state`](../../docs/core_catalog/bindings/document.lm2#L58646):**
 
   ```lm2
-  document\hdf5\hdf5\H5PLset_loading_state(input_plugin_control_mask)
+  document.hdf5\hdf5\H5PLset_loading_state(input_plugin_control_mask)
   ```
 
   <details>
@@ -3983,7 +3983,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5PLsize`](../../docs/core_catalog/bindings/document.lm2#L58574)
+- [`document.hdf5\H5PLsize`](../../docs/core_catalog/bindings/document.lm2#L58574)
 
   H5PLsize() извлекает количество путей, хранящихся в списке путей поиска плагина.
 
@@ -3996,7 +3996,7 @@ DataPoints:
   **Форма вызова [`H5PLsize`](../../docs/core_catalog/bindings/document.lm2#L58574):**
 
   ```lm2
-  document\hdf5\hdf5\H5PLsize(input_num_paths)
+  document.hdf5\hdf5\H5PLsize(input_num_paths)
   ```
 
   <a id="worked-capi_8fefa2e716363228"></a>
@@ -4005,7 +4005,7 @@ DataPoints:
   Проверим ответ HDF5 после `H5PLsize`.
 
   ```lm2
-  status :document\hdf5\hdf5\herr_t document\hdf5\hdf5\H5PLsize(num_paths)
+  status :document.hdf5\hdf5\herr_t document.hdf5\hdf5\H5PLsize(num_paths)
   failed :int (status < 0)
   ```
 
@@ -4034,7 +4034,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Zfilter_avail`](../../docs/core_catalog/bindings/document.lm2#L41268)
+- [`document.hdf5\H5Zfilter_avail`](../../docs/core_catalog/bindings/document.lm2#L41268)
 
   H5Zfilter_avail() определяет, доступен ли приложению фильтр, указанный в `id`.
 
@@ -4046,7 +4046,7 @@ DataPoints:
   **Форма вызова [`H5Zfilter_avail`](../../docs/core_catalog/bindings/document.lm2#L41268):**
 
   ```lm2
-  document\hdf5\hdf5\H5Zfilter_avail(input_id)
+  document.hdf5\hdf5\H5Zfilter_avail(input_id)
   ```
 
   <details>
@@ -4071,7 +4071,7 @@ DataPoints:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`document\hdf5\H5Zget_filter_info`](../../docs/core_catalog/bindings/document.lm2#L43413)
+- [`document.hdf5\H5Zget_filter_info`](../../docs/core_catalog/bindings/document.lm2#L43413)
 
   H5Zget_filter_info() получает информацию о фильтре. В настоящее время это означает, что function извлекает flag конфигурации фильтра, указывающие, настроен ли фильтр для декодирования данных, кодирования данных, ни для того, ни для другого, или для того и другого.
 
@@ -4086,7 +4086,7 @@ DataPoints:
   **Форма вызова [`H5Zget_filter_info`](../../docs/core_catalog/bindings/document.lm2#L43413):**
 
   ```lm2
-  document\hdf5\hdf5\H5Zget_filter_info(input_filter input_filter_config_flags)
+  document.hdf5\hdf5\H5Zget_filter_info(input_filter input_filter_config_flags)
   ```
 
   <details>
@@ -4125,7 +4125,7 @@ DataPoints:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`document\hdf5\H5Zregister`](../../docs/core_catalog/bindings/document.lm2#L41405)
+- [`document.hdf5\H5Zregister`](../../docs/core_catalog/bindings/document.lm2#L41405)
 
   H5Zregister() регистрирует новый фильтр в библиотеке HDF5.
 
@@ -4137,7 +4137,7 @@ DataPoints:
   **Форма вызова [`H5Zregister`](../../docs/core_catalog/bindings/document.lm2#L41405):**
 
   ```lm2
-  document\hdf5\hdf5\H5Zregister(input_cls)
+  document.hdf5\hdf5\H5Zregister(input_cls)
   ```
 
   <details>
@@ -4260,7 +4260,7 @@ DataPoints:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`document\hdf5\H5Zunregister`](../../docs/core_catalog/bindings/document.lm2#L41256)
+- [`document.hdf5\H5Zunregister`](../../docs/core_catalog/bindings/document.lm2#L41256)
 
   H5Zunregister() отменяет регистрацию фильтра, указанного в `id.`.
 
@@ -4272,7 +4272,7 @@ DataPoints:
   **Форма вызова [`H5Zunregister`](../../docs/core_catalog/bindings/document.lm2#L41256):**
 
   ```lm2
-  document\hdf5\hdf5\H5Zunregister(input_id)
+  document.hdf5\hdf5\H5Zunregister(input_id)
   ```
 
   <details>
@@ -4319,7 +4319,7 @@ DataPoints:
 | `op_data`, `func` | Callback обхода/преобразования и передаваемое ему пользовательское состояние. Callback получает сведения о текущем объекте по своему контракту. |
 | `type`, `id`, `key`, `value`, `key_type_id`, `val_type_id`, `object`, `free_func` | Идентификатор и его категория либо ключ/значение HDF5 map. Регистрация связывает object с категорией и free_func; force управляет принудительной очисткой группы идентификаторов. |
 
-- [`document\hdf5\H5Iclear_type`](../../docs/core_catalog/bindings/document.lm2#L43272)
+- [`document.hdf5\H5Iclear_type`](../../docs/core_catalog/bindings/document.lm2#L43272)
 
   H5Iclear_type() удаляет все идентификаторы type, определенного argument `type.`.
 
@@ -4332,7 +4332,7 @@ DataPoints:
   **Форма вызова [`H5Iclear_type`](../../docs/core_catalog/bindings/document.lm2#L43272):**
 
   ```lm2
-  document\hdf5\hdf5\H5Iclear_type(input_type input_force)
+  document.hdf5\hdf5\H5Iclear_type(input_type input_force)
   ```
 
   <details>
@@ -4362,7 +4362,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Idec_ref`](../../docs/core_catalog/bindings/document.lm2#L42030)
+- [`document.hdf5\H5Idec_ref`](../../docs/core_catalog/bindings/document.lm2#L42030)
 
   ------------------------------------------------------------------------- function: H5Idec_ref
 
@@ -4374,7 +4374,7 @@ DataPoints:
   **Форма вызова [`H5Idec_ref`](../../docs/core_catalog/bindings/document.lm2#L42030):**
 
   ```lm2
-  document\hdf5\hdf5\H5Idec_ref(input_id)
+  document.hdf5\hdf5\H5Idec_ref(input_id)
   ```
 
   <details>
@@ -4395,7 +4395,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Idec_type_ref`](../../docs/core_catalog/bindings/document.lm2#L41157)
+- [`document.hdf5\H5Idec_type_ref`](../../docs/core_catalog/bindings/document.lm2#L41157)
 
   H5Idec_type_ref() уменьшает reference count на type идентификатора. reference count используется библиотекой, чтобы указать, когда type идентификатора может быть уничтожен. Если reference count достигнет нуля, эта function уничтожит его.
 
@@ -4409,7 +4409,7 @@ DataPoints:
   **Форма вызова [`H5Idec_type_ref`](../../docs/core_catalog/bindings/document.lm2#L41157):**
 
   ```lm2
-  document\hdf5\hdf5\H5Idec_type_ref(input_type)
+  document.hdf5\hdf5\H5Idec_type_ref(input_type)
   ```
 
   <details>
@@ -4440,7 +4440,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Idestroy_type`](../../docs/core_catalog/bindings/document.lm2#L41132)
+- [`document.hdf5\H5Idestroy_type`](../../docs/core_catalog/bindings/document.lm2#L41132)
 
   H5Idestroy_type удаляет весь type идентификатора `type.`. Все идентификаторы этого type уничтожаются, и новые идентификаторы этого type не могут быть зарегистрированы.
 
@@ -4453,7 +4453,7 @@ DataPoints:
   **Форма вызова [`H5Idestroy_type`](../../docs/core_catalog/bindings/document.lm2#L41132):**
 
   ```lm2
-  document\hdf5\hdf5\H5Idestroy_type(input_type)
+  document.hdf5\hdf5\H5Idestroy_type(input_type)
   ```
 
   <details>
@@ -4482,7 +4482,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Iget_file_id`](../../docs/core_catalog/bindings/document.lm2#L41982)
+- [`document.hdf5\H5Iget_file_id`](../../docs/core_catalog/bindings/document.lm2#L41982)
 
   ------------------------------------------------------------------------- function: H5Iget_file_id
 
@@ -4495,7 +4495,7 @@ DataPoints:
   **Форма вызова [`H5Iget_file_id`](../../docs/core_catalog/bindings/document.lm2#L41982):**
 
   ```lm2
-  document\hdf5\hdf5\H5Iget_file_id(input_id)
+  document.hdf5\hdf5\H5Iget_file_id(input_id)
   ```
 
   <details>
@@ -4515,7 +4515,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Iget_name`](../../docs/core_catalog/bindings/document.lm2#L52982)
+- [`document.hdf5\H5Iget_name`](../../docs/core_catalog/bindings/document.lm2#L52982)
 
   H5Iget_name() извлекает имя object, идентифицированного `id.`.
 
@@ -4524,7 +4524,7 @@ DataPoints:
   **Форма вызова [`H5Iget_name`](../../docs/core_catalog/bindings/document.lm2#L52982):**
 
   ```lm2
-  document\hdf5\hdf5\H5Iget_name(input_id input_name input_size)
+  document.hdf5\hdf5\H5Iget_name(input_id input_name input_size)
   ```
 
   <details>
@@ -4554,7 +4554,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Iget_ref`](../../docs/core_catalog/bindings/document.lm2#L42038)
+- [`document.hdf5\H5Iget_ref`](../../docs/core_catalog/bindings/document.lm2#L42038)
 
   ------------------------------------------------------------------------- function: H5Iget_ref
 
@@ -4566,7 +4566,7 @@ DataPoints:
   **Форма вызова [`H5Iget_ref`](../../docs/core_catalog/bindings/document.lm2#L42038):**
 
   ```lm2
-  document\hdf5\hdf5\H5Iget_ref(input_id)
+  document.hdf5\hdf5\H5Iget_ref(input_id)
   ```
 
   <details>
@@ -4586,7 +4586,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Iget_type`](../../docs/core_catalog/bindings/document.lm2#L42006)
+- [`document.hdf5\H5Iget_type`](../../docs/core_catalog/bindings/document.lm2#L42006)
 
   идентификатор. Если допустимый type не может быть определен или отправленный идентификатор недействителен, function возвращает #H5I_BADID.
 
@@ -4598,7 +4598,7 @@ DataPoints:
   **Форма вызова [`H5Iget_type`](../../docs/core_catalog/bindings/document.lm2#L42006):**
 
   ```lm2
-  document\hdf5\hdf5\H5Iget_type(input_id)
+  document.hdf5\hdf5\H5Iget_type(input_id)
   ```
 
   <details>
@@ -4627,7 +4627,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Iget_type_ref`](../../docs/core_catalog/bindings/document.lm2#L41166)
+- [`document.hdf5\H5Iget_type_ref`](../../docs/core_catalog/bindings/document.lm2#L41166)
 
   H5Iget_type_ref() извлекает reference count для type ID. reference count используется библиотекой, чтобы указать, когда type ID может быть уничтожен.
 
@@ -4641,7 +4641,7 @@ DataPoints:
   **Форма вызова [`H5Iget_type_ref`](../../docs/core_catalog/bindings/document.lm2#L41166):**
 
   ```lm2
-  document\hdf5\hdf5\H5Iget_type_ref(input_type)
+  document.hdf5\hdf5\H5Iget_type_ref(input_type)
   ```
 
   <details>
@@ -4668,7 +4668,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Iinc_ref`](../../docs/core_catalog/bindings/document.lm2#L42046)
+- [`document.hdf5\H5Iinc_ref`](../../docs/core_catalog/bindings/document.lm2#L42046)
 
   ------------------------------------------------------------------------- function: H5Iinc_ref
 
@@ -4680,7 +4680,7 @@ DataPoints:
   **Форма вызова [`H5Iinc_ref`](../../docs/core_catalog/bindings/document.lm2#L42046):**
 
   ```lm2
-  document\hdf5\hdf5\H5Iinc_ref(input_id)
+  document.hdf5\hdf5\H5Iinc_ref(input_id)
   ```
 
   <details>
@@ -4700,7 +4700,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Iinc_type_ref`](../../docs/core_catalog/bindings/document.lm2#L41175)
+- [`document.hdf5\H5Iinc_type_ref`](../../docs/core_catalog/bindings/document.lm2#L41175)
 
   H5Iinc_type_ref() увеличивает reference count для type ID. reference count используется библиотекой, чтобы указать, когда type ID может быть уничтожен.
 
@@ -4714,7 +4714,7 @@ DataPoints:
   **Форма вызова [`H5Iinc_type_ref`](../../docs/core_catalog/bindings/document.lm2#L41175):**
 
   ```lm2
-  document\hdf5\hdf5\H5Iinc_type_ref(input_type)
+  document.hdf5\hdf5\H5Iinc_type_ref(input_type)
   ```
 
   <details>
@@ -4741,7 +4741,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Iis_valid`](../../docs/core_catalog/bindings/document.lm2#L42018)
+- [`document.hdf5\H5Iis_valid`](../../docs/core_catalog/bindings/document.lm2#L42018)
 
   Значения вне диапазона: например, отрицательные. Ранее действительные идентификаторы, которые были выпущены: например, идентификатор dataset, для которого dataset был закрыт.
 
@@ -4752,7 +4752,7 @@ DataPoints:
   **Форма вызова [`H5Iis_valid`](../../docs/core_catalog/bindings/document.lm2#L42018):**
 
   ```lm2
-  document\hdf5\hdf5\H5Iis_valid(input_id)
+  document.hdf5\hdf5\H5Iis_valid(input_id)
   ```
 
   <details>
@@ -4779,7 +4779,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Iiterate`](../../docs/core_catalog/bindings/document.lm2#L43200)
+- [`document.hdf5\H5Iiterate`](../../docs/core_catalog/bindings/document.lm2#L43200)
 
   H5Iiterate() вызывает callback `op` для каждого member type идентификатора `type.`. type callback для `op`, H5I_iterate_func_t,  определен в H5Ipublic.h следующим образом: эта операция H5I_iterate_func_t_snip принимает в качестве parameter идентификатор и проход op_data и возвращает herr_t.
 
@@ -4792,7 +4792,7 @@ DataPoints:
   **Форма вызова [`H5Iiterate`](../../docs/core_catalog/bindings/document.lm2#L43200):**
 
   ```lm2
-  document\hdf5\hdf5\H5Iiterate(input_type input_op input_op_data)
+  document.hdf5\hdf5\H5Iiterate(input_type input_op input_op_data)
   ```
 
   <details>
@@ -4825,7 +4825,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Inmembers`](../../docs/core_catalog/bindings/document.lm2#L43286)
+- [`document.hdf5\H5Inmembers`](../../docs/core_catalog/bindings/document.lm2#L43286)
 
   H5Inmembers() возвращает количество идентификаторов type идентификатора, указанного в `type.`.
 
@@ -4838,7 +4838,7 @@ DataPoints:
   **Форма вызова [`H5Inmembers`](../../docs/core_catalog/bindings/document.lm2#L43286):**
 
   ```lm2
-  document\hdf5\hdf5\H5Inmembers(input_type input_num_members)
+  document.hdf5\hdf5\H5Inmembers(input_type input_num_members)
   ```
 
   <details>
@@ -4865,7 +4865,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Iobject_verify`](../../docs/core_catalog/bindings/document.lm2#L45897)
+- [`document.hdf5\H5Iobject_verify`](../../docs/core_catalog/bindings/document.lm2#L45897)
 
   H5Iobject_verify() возвращает pointer на memory, на которую ссылается идентификатор, после проверки того, что `id` имеет type `type.`. Эта function аналогична разыменованию pointer в C с проверкой type.
 
@@ -4879,7 +4879,7 @@ DataPoints:
   **Форма вызова [`H5Iobject_verify`](../../docs/core_catalog/bindings/document.lm2#L45897):**
 
   ```lm2
-  document\hdf5\hdf5\H5Iobject_verify(input_id input_type)
+  document.hdf5\hdf5\H5Iobject_verify(input_id input_type)
   ```
 
   <details>
@@ -4908,7 +4908,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Iregister`](../../docs/core_catalog/bindings/document.lm2#L43236)
+- [`document.hdf5\H5Iregister`](../../docs/core_catalog/bindings/document.lm2#L43236)
 
   H5Iregister() создает и возвращает новый ID для object.
 
@@ -4922,7 +4922,7 @@ DataPoints:
   **Форма вызова [`H5Iregister`](../../docs/core_catalog/bindings/document.lm2#L43236):**
 
   ```lm2
-  document\hdf5\hdf5\H5Iregister(input_type input_object)
+  document.hdf5\hdf5\H5Iregister(input_type input_object)
   ```
 
   <details>
@@ -4951,7 +4951,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Iregister_future`](../../docs/core_catalog/bindings/document.lm2#L43258)
+- [`document.hdf5\H5Iregister_future`](../../docs/core_catalog/bindings/document.lm2#L43258)
 
   H5Iregister_future() создает и возвращает новый ID для object "future". Будущие object представляют собой особый тип object и представляют собой заполнитель для object, который еще не был создан или открыт. `realize_cb` будет вызываться библиотекой HDF5 для 'realize' будущего object как фактического object. Вызов H5Iobject_verify() вызовет callback `realize_cb` и в случае успешного завершения вернет фактический object, а не будущий object.
 
@@ -4965,7 +4965,7 @@ DataPoints:
   **Форма вызова [`H5Iregister_future`](../../docs/core_catalog/bindings/document.lm2#L43258):**
 
   ```lm2
-  document\hdf5\hdf5\H5Iregister_future(input_type input_object input_realize_cb input_discard_cb)
+  document.hdf5\hdf5\H5Iregister_future(input_type input_object input_realize_cb input_discard_cb)
   ```
 
   <details>
@@ -5012,7 +5012,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Iregister_type1`](../../docs/core_catalog/bindings/document.lm2#L58101)
+- [`document.hdf5\H5Iregister_type1`](../../docs/core_catalog/bindings/document.lm2#L58101)
 
   H5Iregister_type1() выделяет место для нового type ID и возвращает для него идентификатор.
 
@@ -5021,7 +5021,7 @@ DataPoints:
   **Форма вызова [`H5Iregister_type1`](../../docs/core_catalog/bindings/document.lm2#L58101):**
 
   ```lm2
-  document\hdf5\hdf5\H5Iregister_type1(input_hash_size input_reserved input_free_func)
+  document.hdf5\hdf5\H5Iregister_type1(input_hash_size input_reserved input_free_func)
   ```
 
   <details>
@@ -5049,7 +5049,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Iregister_type2`](../../docs/core_catalog/bindings/document.lm2#L58170)
+- [`document.hdf5\H5Iregister_type2`](../../docs/core_catalog/bindings/document.lm2#L58170)
 
   H5Iregister_type2() выделяет место для нового type ID и возвращает для него идентификатор.
 
@@ -5063,7 +5063,7 @@ DataPoints:
   **Форма вызова [`H5Iregister_type2`](../../docs/core_catalog/bindings/document.lm2#L58170):**
 
   ```lm2
-  document\hdf5\hdf5\H5Iregister_type2(input_reserved input_free_func)
+  document.hdf5\hdf5\H5Iregister_type2(input_reserved input_free_func)
   ```
 
   <details>
@@ -5094,7 +5094,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Iremove_verify`](../../docs/core_catalog/bindings/document.lm2#L45909)
+- [`document.hdf5\H5Iremove_verify`](../../docs/core_catalog/bindings/document.lm2#L45909)
 
   H5Iremove_verify() сначала проверяет, принадлежит ли `id` к `type.`. Если это так, он удаляет `id` из его type и возвращает pointer на memory, на которую он ссылается. Этот pointer — тот же pointer, который был помещен в storage функцией H5Iregister(). Если id не принадлежит type, то возвращается NULL.
 
@@ -5108,7 +5108,7 @@ DataPoints:
   **Форма вызова [`H5Iremove_verify`](../../docs/core_catalog/bindings/document.lm2#L45909):**
 
   ```lm2
-  document\hdf5\hdf5\H5Iremove_verify(input_id input_type)
+  document.hdf5\hdf5\H5Iremove_verify(input_id input_type)
   ```
 
   <details>
@@ -5140,7 +5140,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Isearch`](../../docs/core_catalog/bindings/document.lm2#L43221)
+- [`document.hdf5\H5Isearch`](../../docs/core_catalog/bindings/document.lm2#L43221)
 
   H5Isearch() выполняет поиск по заданному type ID, чтобы найти object, удовлетворяющий критериям, определенным `func.`. Если такой object найден, возвращается pointer на memory, содержащую этот object. В противном случае возвращается NULL. Для этого `func` вызывается для каждого member type `type.`. Возвращается первый member, удовлетворяющий func.
 
@@ -5155,7 +5155,7 @@ DataPoints:
   **Форма вызова [`H5Isearch`](../../docs/core_catalog/bindings/document.lm2#L43221):**
 
   ```lm2
-  document\hdf5\hdf5\H5Isearch(input_type input_func input_key)
+  document.hdf5\hdf5\H5Isearch(input_type input_func input_key)
   ```
 
   <details>
@@ -5192,7 +5192,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Itype_exists`](../../docs/core_catalog/bindings/document.lm2#L41143)
+- [`document.hdf5\H5Itype_exists`](../../docs/core_catalog/bindings/document.lm2#L41143)
 
   H5Itype_exists() определяет, зарегистрирован ли данный type идентификатора type в библиотеке.
 
@@ -5205,7 +5205,7 @@ DataPoints:
   **Форма вызова [`H5Itype_exists`](../../docs/core_catalog/bindings/document.lm2#L41143):**
 
   ```lm2
-  document\hdf5\hdf5\H5Itype_exists(input_type)
+  document.hdf5\hdf5\H5Itype_exists(input_type)
   ```
 
   <details>
@@ -5230,7 +5230,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Mclose`](../../docs/core_catalog/bindings/document.lm2#L42206)
+- [`document.hdf5\H5Mclose`](../../docs/core_catalog/bindings/document.lm2#L42206)
 
   ------------------------------------------------------------------------- function: H5Mclose
 
@@ -5241,7 +5241,7 @@ DataPoints:
   **Форма вызова [`H5Mclose`](../../docs/core_catalog/bindings/document.lm2#L42206):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mclose(input_map_id)
+  document.hdf5\hdf5\H5Mclose(input_map_id)
   ```
 
   <details>
@@ -5262,7 +5262,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Mclose_async`](../../docs/core_catalog/bindings/document.lm2#L44606)
+- [`document.hdf5\H5Mclose_async`](../../docs/core_catalog/bindings/document.lm2#L44606)
 
   ------------------------------------------------------------------------- function: H5Mclose_async
 
@@ -5273,7 +5273,7 @@ DataPoints:
   **Форма вызова [`H5Mclose_async`](../../docs/core_catalog/bindings/document.lm2#L44606):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mclose_async(input_app_file input_app_func input_app_line input_map_id input_es_id)
+  document.hdf5\hdf5\H5Mclose_async(input_app_file input_app_func input_app_line input_map_id input_es_id)
   ```
 
   <details>
@@ -5293,7 +5293,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Mcreate`](../../docs/core_catalog/bindings/document.lm2#L49263)
+- [`document.hdf5\H5Mcreate`](../../docs/core_catalog/bindings/document.lm2#L49263)
 
   H5Mcreate() создает новый object карты для хранения пар ключ-значение. datatype в файле для ключей определяется `key_type_id`, а datatype в файле для значений определяется `val_type_id.`. \p loc_id указывает местоположение для создания object карты, а \p name указывает имя ссылки на object карты относительно loc_id.
 
@@ -5308,7 +5308,7 @@ DataPoints:
   **Форма вызова [`H5Mcreate`](../../docs/core_catalog/bindings/document.lm2#L49263):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mcreate(input_loc_id input_name input_key_type_id input_val_type_id input_lcpl_id input_mcpl_id input_mapl_id)
+  document.hdf5\hdf5\H5Mcreate(input_loc_id input_name input_key_type_id input_val_type_id input_lcpl_id input_mcpl_id input_mapl_id)
   ```
 
   <details>
@@ -5334,7 +5334,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Mcreate_anon`](../../docs/core_catalog/bindings/document.lm2#L42106)
+- [`document.hdf5\H5Mcreate_anon`](../../docs/core_catalog/bindings/document.lm2#L42106)
 
   ------------------------------------------------------------------------- function: H5Mcreate_anon
 
@@ -5347,7 +5347,7 @@ DataPoints:
   **Форма вызова [`H5Mcreate_anon`](../../docs/core_catalog/bindings/document.lm2#L42106):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mcreate_anon(input_loc_id input_key_type_id input_val_type_id input_mcpl_id input_mapl_id)
+  document.hdf5\hdf5\H5Mcreate_anon(input_loc_id input_key_type_id input_val_type_id input_mcpl_id input_mapl_id)
   ```
 
   <details>
@@ -5375,7 +5375,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Mcreate_async`](../../docs/core_catalog/bindings/document.lm2#L43939)
+- [`document.hdf5\H5Mcreate_async`](../../docs/core_catalog/bindings/document.lm2#L43939)
 
   ------------------------------------------------------------------------- function: H5Mcreate_async
 
@@ -5388,7 +5388,7 @@ DataPoints:
   **Форма вызова [`H5Mcreate_async`](../../docs/core_catalog/bindings/document.lm2#L43939):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mcreate_async(input_app_file input_app_func input_app_line input_loc_id input_name input_key_type_id input_val_type_id input_lcpl_id input_mcpl_id input_mapl_id input_es_id)
+  document.hdf5\hdf5\H5Mcreate_async(input_app_file input_app_func input_app_line input_loc_id input_name input_key_type_id input_val_type_id input_lcpl_id input_mcpl_id input_mapl_id input_es_id)
   ```
 
   <details>
@@ -5408,7 +5408,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Mdelete`](../../docs/core_catalog/bindings/document.lm2#L50637)
+- [`document.hdf5\H5Mdelete`](../../docs/core_catalog/bindings/document.lm2#L50637)
 
   H5Mdelete() удаляет пару ключ-значение из object карты, указанного `map_id.` `key_mem_type_id` , указывает datatype для предоставленного ключа buffer ключей, и если он отличается от того, который использовался для создания object карты, ключ будет внутренне преобразован в datatype для object карты.
 
@@ -5421,7 +5421,7 @@ DataPoints:
   **Форма вызова [`H5Mdelete`](../../docs/core_catalog/bindings/document.lm2#L50637):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mdelete(input_map_id input_key_mem_type_id input_key input_dxpl_id)
+  document.hdf5\hdf5\H5Mdelete(input_map_id input_key_mem_type_id input_key input_dxpl_id)
   ```
 
   <details>
@@ -5449,7 +5449,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Mexists`](../../docs/core_catalog/bindings/document.lm2#L50703)
+- [`document.hdf5\H5Mexists`](../../docs/core_catalog/bindings/document.lm2#L50703)
 
   H5Mexists() проверяет, хранится ли предоставленный ключ в object карты, указанном `map_id.`. Если `key_mem_type_id` отличается от того, который использовался для создания object карты, ключ будет внутренне преобразован в datatype для object карты для запроса.
 
@@ -5462,7 +5462,7 @@ DataPoints:
   **Форма вызова [`H5Mexists`](../../docs/core_catalog/bindings/document.lm2#L50703):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mexists(input_map_id input_key_mem_type_id input_key input_exists input_dxpl_id)
+  document.hdf5\hdf5\H5Mexists(input_map_id input_key_mem_type_id input_key input_exists input_dxpl_id)
   ```
 
   <details>
@@ -5489,7 +5489,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Mget`](../../docs/core_catalog/bindings/document.lm2#L50682)
+- [`document.hdf5\H5Mget`](../../docs/core_catalog/bindings/document.lm2#L50682)
 
   H5Mget() извлекает из object карты, указанного `map_id`, значение, связанное с предоставленным ключом `key.` `key_mem_type_id` , а `val_mem_type_id` указывает datatype для предоставленных buffer ключей и значений.
 
@@ -5502,7 +5502,7 @@ DataPoints:
   **Форма вызова [`H5Mget`](../../docs/core_catalog/bindings/document.lm2#L50682):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mget(input_map_id input_key_mem_type_id input_key input_val_mem_type_id input_value input_dxpl_id)
+  document.hdf5\hdf5\H5Mget(input_map_id input_key_mem_type_id input_key input_val_mem_type_id input_value input_dxpl_id)
   ```
 
   <details>
@@ -5531,7 +5531,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Mget_access_plist`](../../docs/core_catalog/bindings/document.lm2#L42171)
+- [`document.hdf5\H5Mget_access_plist`](../../docs/core_catalog/bindings/document.lm2#L42171)
 
   ------------------------------------------------------------------------- function: H5Mget_access_plist
 
@@ -5544,7 +5544,7 @@ DataPoints:
   **Форма вызова [`H5Mget_access_plist`](../../docs/core_catalog/bindings/document.lm2#L42171):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mget_access_plist(input_map_id)
+  document.hdf5\hdf5\H5Mget_access_plist(input_map_id)
   ```
 
   <details>
@@ -5566,7 +5566,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Mget_async`](../../docs/core_catalog/bindings/document.lm2#L44716)
+- [`document.hdf5\H5Mget_async`](../../docs/core_catalog/bindings/document.lm2#L44716)
 
   ------------------------------------------------------------------------- function: H5Mget_async
 
@@ -5577,7 +5577,7 @@ DataPoints:
   **Форма вызова [`H5Mget_async`](../../docs/core_catalog/bindings/document.lm2#L44716):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mget_async(input_app_file input_app_func input_app_line input_map_id input_key_mem_type_id input_key input_val_mem_type_id input_value input_dxpl_id input_es_id)
+  document.hdf5\hdf5\H5Mget_async(input_app_file input_app_func input_app_line input_map_id input_key_mem_type_id input_key input_val_mem_type_id input_value input_dxpl_id input_es_id)
   ```
 
   <details>
@@ -5597,7 +5597,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Mget_count`](../../docs/core_catalog/bindings/document.lm2#L53543)
+- [`document.hdf5\H5Mget_count`](../../docs/core_catalog/bindings/document.lm2#L53543)
 
   H5Mget_count() извлекает количество пар ключ-значение, хранящихся в карте, указанной map_id.
 
@@ -5606,7 +5606,7 @@ DataPoints:
   **Форма вызова [`H5Mget_count`](../../docs/core_catalog/bindings/document.lm2#L53543):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mget_count(input_map_id input_count input_dxpl_id)
+  document.hdf5\hdf5\H5Mget_count(input_map_id input_count input_dxpl_id)
   ```
 
   <a id="worked-capi_53553a851c4a1597"></a>
@@ -5615,7 +5615,7 @@ DataPoints:
   Проверим ответ HDF5 после `H5Mget_count`.
 
   ```lm2
-  status :document\hdf5\hdf5\herr_t document\hdf5\hdf5\H5Mget_count(map_id count dxpl_id)
+  status :document.hdf5\hdf5\herr_t document.hdf5\hdf5\H5Mget_count(map_id count dxpl_id)
   failed :int (status < 0)
   ```
 
@@ -5638,7 +5638,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Mget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L42179)
+- [`document.hdf5\H5Mget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L42179)
 
   ------------------------------------------------------------------------- function: H5Mget_create_plist
 
@@ -5651,7 +5651,7 @@ DataPoints:
   **Форма вызова [`H5Mget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L42179):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mget_create_plist(input_map_id)
+  document.hdf5\hdf5\H5Mget_create_plist(input_map_id)
   ```
 
   <details>
@@ -5671,7 +5671,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Mget_key_type`](../../docs/core_catalog/bindings/document.lm2#L42187)
+- [`document.hdf5\H5Mget_key_type`](../../docs/core_catalog/bindings/document.lm2#L42187)
 
   ------------------------------------------------------------------------- function: H5Mget_key_type
 
@@ -5684,7 +5684,7 @@ DataPoints:
   **Форма вызова [`H5Mget_key_type`](../../docs/core_catalog/bindings/document.lm2#L42187):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mget_key_type(input_map_id)
+  document.hdf5\hdf5\H5Mget_key_type(input_map_id)
   ```
 
   <details>
@@ -5704,7 +5704,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Mget_val_type`](../../docs/core_catalog/bindings/document.lm2#L42195)
+- [`document.hdf5\H5Mget_val_type`](../../docs/core_catalog/bindings/document.lm2#L42195)
 
   ------------------------------------------------------------------------- function: H5Mget_val_type
 
@@ -5717,7 +5717,7 @@ DataPoints:
   **Форма вызова [`H5Mget_val_type`](../../docs/core_catalog/bindings/document.lm2#L42195):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mget_val_type(input_map_id)
+  document.hdf5\hdf5\H5Mget_val_type(input_map_id)
   ```
 
   <details>
@@ -5737,7 +5737,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Miterate`](../../docs/core_catalog/bindings/document.lm2#L53569)
+- [`document.hdf5\H5Miterate`](../../docs/core_catalog/bindings/document.lm2#L53569)
 
   H5Miterate() перебирает все пары ключ-значение, хранящиеся в object карты, указанном `map_id`, выполняя callback, указанный \p op для каждой. parameter `idx` — это входной/выходной parameter, который можно использовать для перезапуска ранее прерванной итерации.
 
@@ -5750,7 +5750,7 @@ DataPoints:
   **Форма вызова [`H5Miterate`](../../docs/core_catalog/bindings/document.lm2#L53569):**
 
   ```lm2
-  document\hdf5\hdf5\H5Miterate(input_map_id input_idx input_key_mem_type_id input_op input_op_data input_dxpl_id)
+  document.hdf5\hdf5\H5Miterate(input_map_id input_idx input_key_mem_type_id input_op input_op_data input_dxpl_id)
   ```
 
   <details>
@@ -5793,7 +5793,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Miterate_by_name`](../../docs/core_catalog/bindings/document.lm2#L49948)
+- [`document.hdf5\H5Miterate_by_name`](../../docs/core_catalog/bindings/document.lm2#L49948)
 
   H5Miterate_by_name() перебирает все пары ключ-значение, хранящиеся в object карты, указанном `map_id`, выполняя callback, указанный op для каждой. parameter `idx` — это входной/выходной parameter, который можно использовать для перезапуска ранее прерванной итерации.
 
@@ -5806,7 +5806,7 @@ DataPoints:
   **Форма вызова [`H5Miterate_by_name`](../../docs/core_catalog/bindings/document.lm2#L49948):**
 
   ```lm2
-  document\hdf5\hdf5\H5Miterate_by_name(input_loc_id input_map_name input_idx input_key_mem_type_id input_op input_op_data input_dxpl_id input_lapl_id)
+  document.hdf5\hdf5\H5Miterate_by_name(input_loc_id input_map_name input_idx input_key_mem_type_id input_op input_op_data input_dxpl_id input_lapl_id)
   ```
 
   <details>
@@ -5848,7 +5848,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Mopen`](../../docs/core_catalog/bindings/document.lm2#L48933)
+- [`document.hdf5\H5Mopen`](../../docs/core_catalog/bindings/document.lm2#L48933)
 
   H5Mopen() находит object карты, указанный `name`, в местоположении, указанном `loc_id.`. object карты должен быть закрыт с помощью H5Mclose(), когда приложение больше не заинтересовано в доступе к нему.
 
@@ -5863,7 +5863,7 @@ DataPoints:
   **Форма вызова [`H5Mopen`](../../docs/core_catalog/bindings/document.lm2#L48933):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mopen(input_loc_id input_name input_mapl_id)
+  document.hdf5\hdf5\H5Mopen(input_loc_id input_name input_mapl_id)
   ```
 
   <details>
@@ -5890,7 +5890,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Mopen_async`](../../docs/core_catalog/bindings/document.lm2#L44258)
+- [`document.hdf5\H5Mopen_async`](../../docs/core_catalog/bindings/document.lm2#L44258)
 
   ------------------------------------------------------------------------ function: H5Mopen_async
 
@@ -5903,7 +5903,7 @@ DataPoints:
   **Форма вызова [`H5Mopen_async`](../../docs/core_catalog/bindings/document.lm2#L44258):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mopen_async(input_app_file input_app_func input_app_line input_loc_id input_name input_mapl_id input_es_id)
+  document.hdf5\hdf5\H5Mopen_async(input_app_file input_app_func input_app_line input_loc_id input_name input_mapl_id input_es_id)
   ```
 
   <details>
@@ -5923,7 +5923,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Mput`](../../docs/core_catalog/bindings/document.lm2#L50659)
+- [`document.hdf5\H5Mput`](../../docs/core_catalog/bindings/document.lm2#L50659)
 
   H5Mput() добавляет пару ключ-значение к object карты, указанному \p map_id, или обновляет значение для указанного ключа, если оно было установлено ранее.
 
@@ -5936,7 +5936,7 @@ DataPoints:
   **Форма вызова [`H5Mput`](../../docs/core_catalog/bindings/document.lm2#L50659):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mput(input_map_id input_key_mem_type_id input_key input_val_mem_type_id input_value input_dxpl_id)
+  document.hdf5\hdf5\H5Mput(input_map_id input_key_mem_type_id input_key input_val_mem_type_id input_value input_dxpl_id)
   ```
 
   <details>
@@ -5965,7 +5965,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Mput_async`](../../docs/core_catalog/bindings/document.lm2#L44746)
+- [`document.hdf5\H5Mput_async`](../../docs/core_catalog/bindings/document.lm2#L44746)
 
   ------------------------------------------------------------------------- function: H5Mput_async
 
@@ -5976,7 +5976,7 @@ DataPoints:
   **Форма вызова [`H5Mput_async`](../../docs/core_catalog/bindings/document.lm2#L44746):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mput_async(input_app_file input_app_func input_app_line input_map_id input_key_mem_type_id input_key input_val_mem_type_id input_value input_dxpl_id input_es_id)
+  document.hdf5\hdf5\H5Mput_async(input_app_file input_app_func input_app_line input_map_id input_key_mem_type_id input_key input_val_mem_type_id input_value input_dxpl_id input_es_id)
   ```
 
   <details>
@@ -5996,7 +5996,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5check_version`](../../docs/core_catalog/bindings/document.lm2#L58618)
+- [`document.hdf5\H5check_version`](../../docs/core_catalog/bindings/document.lm2#L58618)
 
   H5check_version() проверяет, что версия библиотеки HDF5, с которой было скомпилировано приложение, как указано в переданных parameter, соответствует версии библиотеки HDF5, с которой в данный момент связано приложение.
 
@@ -6005,7 +6005,7 @@ DataPoints:
   **Форма вызова [`H5check_version`](../../docs/core_catalog/bindings/document.lm2#L58618):**
 
   ```lm2
-  document\hdf5\hdf5\H5check_version(input_majnum input_minnum input_relnum)
+  document.hdf5\hdf5\H5check_version(input_majnum input_minnum input_relnum)
   ```
 
   <details>
@@ -6040,7 +6040,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5close`](../../docs/core_catalog/bindings/document.lm2#L58233)
+- [`document.hdf5\H5close`](../../docs/core_catalog/bindings/document.lm2#L58233)
 
   ------------------------------------------------------------------------- function: H5close
 
@@ -6051,7 +6051,7 @@ DataPoints:
   **Форма вызова [`H5close`](../../docs/core_catalog/bindings/document.lm2#L58233):**
 
   ```lm2
-  document\hdf5\hdf5\H5close()
+  document.hdf5\hdf5\H5close()
   ```
 
   <details>
@@ -6071,7 +6071,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5is_library_terminating`](../../docs/core_catalog/bindings/document.lm2#L58470)
+- [`document.hdf5\H5is_library_terminating`](../../docs/core_catalog/bindings/document.lm2#L58470)
 
   H5is_library_terminating() запрашивает, находится ли библиотека HDF5 в процессе завершения работы. flag `is_terminating` будет установлен в значение true только после начала завершения работы, он будет иметь значение false до инициализации библиотеки, во время инициализации библиотеки и после ее закрытия. Значение `is_terminating` не определено в случае сбоя этой процедуры.
 
@@ -6080,7 +6080,7 @@ DataPoints:
   **Форма вызова [`H5is_library_terminating`](../../docs/core_catalog/bindings/document.lm2#L58470):**
 
   ```lm2
-  document\hdf5\hdf5\H5is_library_terminating(input_is_terminating)
+  document.hdf5\hdf5\H5is_library_terminating(input_is_terminating)
   ```
 
   <details>
@@ -6100,7 +6100,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5is_library_threadsafe`](../../docs/core_catalog/bindings/document.lm2#L58483)
+- [`document.hdf5\H5is_library_threadsafe`](../../docs/core_catalog/bindings/document.lm2#L58483)
 
   Библиотека HDF5, хотя и не является многопоточной внутри, может быть построена с включенной функцией потокобезопасности, которая защищает внутренние structure данных с помощью mutex. В определенных обстоятельствах может быть полезно во время выполнения определить, была ли собрана связанная библиотека HDF5 с включенной функцией потокобезопасности.
 
@@ -6109,7 +6109,7 @@ DataPoints:
   **Форма вызова [`H5is_library_threadsafe`](../../docs/core_catalog/bindings/document.lm2#L58483):**
 
   ```lm2
-  document\hdf5\hdf5\H5is_library_threadsafe(input_is_ts)
+  document.hdf5\hdf5\H5is_library_threadsafe(input_is_ts)
   ```
 
   <details>
@@ -6141,7 +6141,7 @@ DataPoints:
 | `err_stack`, `stack_id`, `msg`, `estack_id`, `direction`, `size`, `maj`, `min` | Стек ошибок, направление его обхода и сообщение с major/minor-кодами. Stream задаёт вывод диагностики, file/line — место возникновения. |
 | `es_id`, `err_occurred`, `request`, `requests`, `timeout`, `num_in_progress`, `num_not_canceled` | Event set или запрос асинхронной операции; wait/cancel возвращают состояние и число ещё выполняемых/неотменённых операций. Timeout задаёт предел ожидания по API HDF5. |
 
-- [`document\hdf5\H5EScancel`](../../docs/core_catalog/bindings/document.lm2#L54154)
+- [`document.hdf5\H5EScancel`](../../docs/core_catalog/bindings/document.lm2#L54154)
 
   H5EScancel() пытается отменить операции в наборе событий, указанном `es_id.` H5ES_NONE . Это допустимое значение для `es_id`, но работает как неактивный.
 
@@ -6150,7 +6150,7 @@ DataPoints:
   **Форма вызова [`H5EScancel`](../../docs/core_catalog/bindings/document.lm2#L54154):**
 
   ```lm2
-  document\hdf5\hdf5\H5EScancel(input_es_id input_num_not_canceled input_err_occurred)
+  document.hdf5\hdf5\H5EScancel(input_es_id input_num_not_canceled input_err_occurred)
   ```
 
   <details>
@@ -6170,7 +6170,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5ESclose`](../../docs/core_catalog/bindings/document.lm2#L41784)
+- [`document.hdf5\H5ESclose`](../../docs/core_catalog/bindings/document.lm2#L41784)
 
   ------------------------------------------------------------------------- function: H5ESclose
 
@@ -6181,7 +6181,7 @@ DataPoints:
   **Форма вызова [`H5ESclose`](../../docs/core_catalog/bindings/document.lm2#L41784):**
 
   ```lm2
-  document\hdf5\hdf5\H5ESclose(input_es_id)
+  document.hdf5\hdf5\H5ESclose(input_es_id)
   ```
 
   <details>
@@ -6205,7 +6205,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5EScreate`](../../docs/core_catalog/bindings/document.lm2#L58268)
+- [`document.hdf5\H5EScreate`](../../docs/core_catalog/bindings/document.lm2#L58268)
 
   ------------------------------------------------------------------------- function: H5EScreate
 
@@ -6217,7 +6217,7 @@ DataPoints:
   **Форма вызова [`H5EScreate`](../../docs/core_catalog/bindings/document.lm2#L58268):**
 
   ```lm2
-  document\hdf5\hdf5\H5EScreate()
+  document.hdf5\hdf5\H5EScreate()
   ```
 
   <details>
@@ -6237,7 +6237,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5ESfree_err_info`](../../docs/core_catalog/bindings/document.lm2#L58018)
+- [`document.hdf5\H5ESfree_err_info`](../../docs/core_catalog/bindings/document.lm2#L58018)
 
   ------------------------------------------------------------------------- function: H5ESfree_err_info
 
@@ -6250,7 +6250,7 @@ DataPoints:
   **Форма вызова [`H5ESfree_err_info`](../../docs/core_catalog/bindings/document.lm2#L58018):**
 
   ```lm2
-  document\hdf5\hdf5\H5ESfree_err_info(input_num_err_info input_err_info)
+  document.hdf5\hdf5\H5ESfree_err_info(input_num_err_info input_err_info)
   ```
 
   <details>
@@ -6272,7 +6272,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5ESget_count`](../../docs/core_catalog/bindings/document.lm2#L54059)
+- [`document.hdf5\H5ESget_count`](../../docs/core_catalog/bindings/document.lm2#L54059)
 
   H5ESget_count() извлекает количество событий в наборе событий, указанном `es_id.`.
 
@@ -6281,7 +6281,7 @@ DataPoints:
   **Форма вызова [`H5ESget_count`](../../docs/core_catalog/bindings/document.lm2#L54059):**
 
   ```lm2
-  document\hdf5\hdf5\H5ESget_count(input_es_id input_count)
+  document.hdf5\hdf5\H5ESget_count(input_es_id input_count)
   ```
 
   <details>
@@ -6301,7 +6301,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5ESget_err_count`](../../docs/core_catalog/bindings/document.lm2#L54072)
+- [`document.hdf5\H5ESget_err_count`](../../docs/core_catalog/bindings/document.lm2#L54072)
 
   H5ESget_err_count() извлекает количество неудачных операций в наборе событий, указанном `es_id.`.
 
@@ -6310,7 +6310,7 @@ DataPoints:
   **Форма вызова [`H5ESget_err_count`](../../docs/core_catalog/bindings/document.lm2#L54072):**
 
   ```lm2
-  document\hdf5\hdf5\H5ESget_err_count(input_es_id input_num_errs)
+  document.hdf5\hdf5\H5ESget_err_count(input_es_id input_num_errs)
   ```
 
   <details>
@@ -6332,7 +6332,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5ESget_err_info`](../../docs/core_catalog/bindings/document.lm2#L54957)
+- [`document.hdf5\H5ESget_err_info`](../../docs/core_catalog/bindings/document.lm2#L54957)
 
   H5ESget_err_info() извлекает информацию о неудачных операциях в наборе событий, указанном `es_id.`. string, полученные для каждой информации об ошибке, должны быть освобождены путем вызова H5free_memory().
 
@@ -6341,7 +6341,7 @@ DataPoints:
   **Форма вызова [`H5ESget_err_info`](../../docs/core_catalog/bindings/document.lm2#L54957):**
 
   ```lm2
-  document\hdf5\hdf5\H5ESget_err_info(input_es_id input_num_err_info input_err_info input_err_cleared)
+  document.hdf5\hdf5\H5ESget_err_info(input_es_id input_num_err_info input_err_info input_err_cleared)
   ```
 
   <details>
@@ -6364,7 +6364,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5ESget_err_status`](../../docs/core_catalog/bindings/document.lm2#L53689)
+- [`document.hdf5\H5ESget_err_status`](../../docs/core_catalog/bindings/document.lm2#L53689)
 
   H5ESget_err_status() проверяет, произошел ли сбой при выполнении набора событий, указанного es_id.
 
@@ -6373,7 +6373,7 @@ DataPoints:
   **Форма вызова [`H5ESget_err_status`](../../docs/core_catalog/bindings/document.lm2#L53689):**
 
   ```lm2
-  document\hdf5\hdf5\H5ESget_err_status(input_es_id input_err_occurred)
+  document.hdf5\hdf5\H5ESget_err_status(input_es_id input_err_occurred)
   ```
 
   <details>
@@ -6393,7 +6393,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5ESget_op_counter`](../../docs/core_catalog/bindings/document.lm2#L54594)
+- [`document.hdf5\H5ESget_op_counter`](../../docs/core_catalog/bindings/document.lm2#L54594)
 
   H5ESget_op_counter() извлекает текущее совокупное количество операций с набором событий с момента создания набора событий `es_id.`.
 
@@ -6402,7 +6402,7 @@ DataPoints:
   **Форма вызова [`H5ESget_op_counter`](../../docs/core_catalog/bindings/document.lm2#L54594):**
 
   ```lm2
-  document\hdf5\hdf5\H5ESget_op_counter(input_es_id input_counter)
+  document.hdf5\hdf5\H5ESget_op_counter(input_es_id input_counter)
   ```
 
   <details>
@@ -6424,12 +6424,12 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5ESget_requests`](../../docs/core_catalog/bindings/document.lm2#L46782)
+- [`document.hdf5\H5ESget_requests`](../../docs/core_catalog/bindings/document.lm2#L46782)
 
   **Форма вызова [`H5ESget_requests`](../../docs/core_catalog/bindings/document.lm2#L46782):**
 
   ```lm2
-  document\hdf5\hdf5\H5ESget_requests(input_es_id input_order input_connector_ids input_requests input_array_len input_count)
+  document.hdf5\hdf5\H5ESget_requests(input_es_id input_order input_connector_ids input_requests input_array_len input_count)
   ```
 
   **Реализация C:** [H5ES.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=ru#line-235)
@@ -6442,7 +6442,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5ESinsert_request`](../../docs/core_catalog/bindings/document.lm2#L50875)
+- [`document.hdf5\H5ESinsert_request`](../../docs/core_catalog/bindings/document.lm2#L50875)
 
   ------------------------------------------------------------------------- function: H5ESinsert_request
 
@@ -6453,7 +6453,7 @@ DataPoints:
   **Форма вызова [`H5ESinsert_request`](../../docs/core_catalog/bindings/document.lm2#L50875):**
 
   ```lm2
-  document\hdf5\hdf5\H5ESinsert_request(input_es_id input_connector_id input_request)
+  document.hdf5\hdf5\H5ESinsert_request(input_es_id input_connector_id input_request)
   ```
 
   <details>
@@ -6475,7 +6475,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5ESregister_complete_func`](../../docs/core_catalog/bindings/document.lm2#L45556)
+- [`document.hdf5\H5ESregister_complete_func`](../../docs/core_catalog/bindings/document.lm2#L45556)
 
   Для каждого набора событий можно зарегистрировать только один полный callback. Регистрация нового callback заменит существующий. H5ES_NONE является допустимым значением для 'es_id', но работает как неактивный
 
@@ -6488,7 +6488,7 @@ DataPoints:
   **Форма вызова [`H5ESregister_complete_func`](../../docs/core_catalog/bindings/document.lm2#L45556):**
 
   ```lm2
-  document\hdf5\hdf5\H5ESregister_complete_func(input_es_id input_func input_ctx)
+  document.hdf5\hdf5\H5ESregister_complete_func(input_es_id input_func input_ctx)
   ```
 
   <details>
@@ -6518,7 +6518,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5ESregister_insert_func`](../../docs/core_catalog/bindings/document.lm2#L45573)
+- [`document.hdf5\H5ESregister_insert_func`](../../docs/core_catalog/bindings/document.lm2#L45573)
 
   Для каждого набора событий можно зарегистрировать только один callback вставки. Регистрация нового callback заменит существующий. H5ES_NONE является допустимым значением для 'es_id', но работает как неактивный
 
@@ -6531,7 +6531,7 @@ DataPoints:
   **Форма вызова [`H5ESregister_insert_func`](../../docs/core_catalog/bindings/document.lm2#L45573):**
 
   ```lm2
-  document\hdf5\hdf5\H5ESregister_insert_func(input_es_id input_func input_ctx)
+  document.hdf5\hdf5\H5ESregister_insert_func(input_es_id input_func input_ctx)
   ```
 
   <details>
@@ -6561,7 +6561,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5ESwait`](../../docs/core_catalog/bindings/document.lm2#L55693)
+- [`document.hdf5\H5ESwait`](../../docs/core_catalog/bindings/document.lm2#L55693)
 
   H5ESwait() ожидает операций в наборе событий `es_id` для ожидания с `timeout.`
 
@@ -6570,7 +6570,7 @@ DataPoints:
   **Форма вызова [`H5ESwait`](../../docs/core_catalog/bindings/document.lm2#L55693):**
 
   ```lm2
-  document\hdf5\hdf5\H5ESwait(input_es_id input_timeout input_num_in_progress input_err_occurred)
+  document.hdf5\hdf5\H5ESwait(input_es_id input_timeout input_num_in_progress input_err_occurred)
   ```
 
   <details>
@@ -6594,7 +6594,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Eappend_stack`](../../docs/core_catalog/bindings/document.lm2#L50845)
+- [`document.hdf5\H5Eappend_stack`](../../docs/core_catalog/bindings/document.lm2#L50845)
 
   ------------------------------------------------------------------------- H5Eappend_stack() добавляет сообщения из stack ошибок src_stack_id в stack ошибок `dst_stack_id.`. Если `close_source_stack` равен `true`, исходный stack ошибок будет закрыт.
 
@@ -6607,7 +6607,7 @@ DataPoints:
   **Форма вызова [`H5Eappend_stack`](../../docs/core_catalog/bindings/document.lm2#L50845):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eappend_stack(input_dst_stack_id input_src_stack_id input_close_source_stack)
+  document.hdf5\hdf5\H5Eappend_stack(input_dst_stack_id input_src_stack_id input_close_source_stack)
   ```
 
   <details>
@@ -6632,7 +6632,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Eauto_is_v2`](../../docs/core_catalog/bindings/document.lm2#L54344)
+- [`document.hdf5\H5Eauto_is_v2`](../../docs/core_catalog/bindings/document.lm2#L54344)
 
   ------------------------------------------------------------------------- H5Eauto_is_v2() определяет, соответствует ли function автоматического сообщения об ошибках для stack ошибок #H5E_auto2_t `typedef`  или #H5E_auto1_t `typedef.`
 
@@ -6645,7 +6645,7 @@ DataPoints:
   **Форма вызова [`H5Eauto_is_v2`](../../docs/core_catalog/bindings/document.lm2#L54344):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eauto_is_v2(input_err_stack input_is_stack)
+  document.hdf5\hdf5\H5Eauto_is_v2(input_err_stack input_is_stack)
   ```
 
   <details>
@@ -6673,7 +6673,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Eclear1`](../../docs/core_catalog/bindings/document.lm2#L58225)
+- [`document.hdf5\H5Eclear1`](../../docs/core_catalog/bindings/document.lm2#L58225)
 
   ------------------------------------------------------------------------- function: H5Eclear1
 
@@ -6684,7 +6684,7 @@ DataPoints:
   **Форма вызова [`H5Eclear1`](../../docs/core_catalog/bindings/document.lm2#L58225):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eclear1()
+  document.hdf5\hdf5\H5Eclear1()
   ```
 
   <details>
@@ -6705,7 +6705,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Eclear2`](../../docs/core_catalog/bindings/document.lm2#L41761)
+- [`document.hdf5\H5Eclear2`](../../docs/core_catalog/bindings/document.lm2#L41761)
 
   -------------------------------------------------------------------------- err_stack имеет значение #H5E_DEFAULT, stack ошибок для текущего thread.
 
@@ -6716,7 +6716,7 @@ DataPoints:
   **Форма вызова [`H5Eclear2`](../../docs/core_catalog/bindings/document.lm2#L41761):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eclear2(input_err_stack)
+  document.hdf5\hdf5\H5Eclear2(input_err_stack)
   ```
 
   <details>
@@ -6745,7 +6745,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Eclose_msg`](../../docs/core_catalog/bindings/document.lm2#L41736)
+- [`document.hdf5\H5Eclose_msg`](../../docs/core_catalog/bindings/document.lm2#L41736)
 
   -------------------------------------------------------------------------- H5Eclose_msg() закрывает идентификатор сообщения об ошибке, который может быть как основным, так и второстепенным сообщением.
 
@@ -6758,7 +6758,7 @@ DataPoints:
   **Форма вызова [`H5Eclose_msg`](../../docs/core_catalog/bindings/document.lm2#L41736):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eclose_msg(input_err_id)
+  document.hdf5\hdf5\H5Eclose_msg(input_err_id)
   ```
 
   <details>
@@ -6783,7 +6783,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Eclose_stack`](../../docs/core_catalog/bindings/document.lm2#L42745)
+- [`document.hdf5\H5Eclose_stack`](../../docs/core_catalog/bindings/document.lm2#L42745)
 
   ------------------------------------------------------------------------- function: H5Eclose_stack
 
@@ -6794,7 +6794,7 @@ DataPoints:
   **Форма вызова [`H5Eclose_stack`](../../docs/core_catalog/bindings/document.lm2#L42745):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eclose_stack(input_stack_id)
+  document.hdf5\hdf5\H5Eclose_stack(input_stack_id)
   ```
 
   <details>
@@ -6814,7 +6814,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Ecreate_msg`](../../docs/core_catalog/bindings/document.lm2#L45632)
+- [`document.hdf5\H5Ecreate_msg`](../../docs/core_catalog/bindings/document.lm2#L45632)
 
   -------------------------------------------------------------------------- H5Ecreate_msg() добавляет сообщение об ошибке в class ошибок, определенный клиентской библиотекой или прикладной программой. Сообщение об ошибке может быть как серьезным, так и второстепенным, как указано в parameter `msg_type.`.
 
@@ -6828,7 +6828,7 @@ DataPoints:
   **Форма вызова [`H5Ecreate_msg`](../../docs/core_catalog/bindings/document.lm2#L45632):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ecreate_msg(input_cls input_msg_type input_msg)
+  document.hdf5\hdf5\H5Ecreate_msg(input_cls input_msg_type input_msg)
   ```
 
   <details>
@@ -6855,7 +6855,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Ecreate_stack`](../../docs/core_catalog/bindings/document.lm2#L58276)
+- [`document.hdf5\H5Ecreate_stack`](../../docs/core_catalog/bindings/document.lm2#L58276)
 
   ------------------------------------------------------------------------- function: H5Ecreate_stack
 
@@ -6867,7 +6867,7 @@ DataPoints:
   **Форма вызова [`H5Ecreate_stack`](../../docs/core_catalog/bindings/document.lm2#L58276):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ecreate_stack()
+  document.hdf5\hdf5\H5Ecreate_stack()
   ```
 
   <details>
@@ -6887,7 +6887,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Eget_auto1`](../../docs/core_catalog/bindings/document.lm2#L56146)
+- [`document.hdf5\H5Eget_auto1`](../../docs/core_catalog/bindings/document.lm2#L56146)
 
   -------------------------------------------------------------------------- H5Eget_auto1() возвращает текущие настройки function автоматического обхода stack ошибок `func` и ее данные client_data. Один или оба argument могут быть `NULL`, и в этом случае значение не возвращается.
 
@@ -6896,7 +6896,7 @@ DataPoints:
   **Форма вызова [`H5Eget_auto1`](../../docs/core_catalog/bindings/document.lm2#L56146):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eget_auto1(input_func input_client_data)
+  document.hdf5\hdf5\H5Eget_auto1(input_func input_client_data)
   ```
 
   <details>
@@ -6922,7 +6922,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Eget_auto2`](../../docs/core_catalog/bindings/document.lm2#L52110)
+- [`document.hdf5\H5Eget_auto2`](../../docs/core_catalog/bindings/document.lm2#L52110)
 
   ------------------------------------------------------------------------- H5Eget_auto2() возвращает настройки function автоматического обхода stack ошибок `func` и ее данные `client_data`, которые связаны со stack ошибок, указанным `estack_id.`.
 
@@ -6931,7 +6931,7 @@ DataPoints:
   **Форма вызова [`H5Eget_auto2`](../../docs/core_catalog/bindings/document.lm2#L52110):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eget_auto2(input_estack_id input_func input_client_data)
+  document.hdf5\hdf5\H5Eget_auto2(input_estack_id input_func input_client_data)
   ```
 
   <details>
@@ -6957,7 +6957,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Eget_class_name`](../../docs/core_catalog/bindings/document.lm2#L52901)
+- [`document.hdf5\H5Eget_class_name`](../../docs/core_catalog/bindings/document.lm2#L52901)
 
   -------------------------------------------------------------------------- H5Eget_class_name() извлекает имя class ошибки, указанное идентификатором class. Если для имени \p передается pointer, отличный от NULL, и `size` больше нуля, возвращается имя class `size` long. Также возвращается длина имени class ошибки.
 
@@ -6966,7 +6966,7 @@ DataPoints:
   **Форма вызова [`H5Eget_class_name`](../../docs/core_catalog/bindings/document.lm2#L52901):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eget_class_name(input_class_id input_name input_size)
+  document.hdf5\hdf5\H5Eget_class_name(input_class_id input_name input_size)
   ```
 
   <details>
@@ -6990,7 +6990,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Eget_current_stack`](../../docs/core_catalog/bindings/document.lm2#L58284)
+- [`document.hdf5\H5Eget_current_stack`](../../docs/core_catalog/bindings/document.lm2#L58284)
 
   ------------------------------------------------------------------------- function: H5Eget_current_stack
 
@@ -7002,7 +7002,7 @@ DataPoints:
   **Форма вызова [`H5Eget_current_stack`](../../docs/core_catalog/bindings/document.lm2#L58284):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eget_current_stack()
+  document.hdf5\hdf5\H5Eget_current_stack()
   ```
 
   <details>
@@ -7022,7 +7022,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Eget_major`](../../docs/core_catalog/bindings/document.lm2#L41091)
+- [`document.hdf5\H5Eget_major`](../../docs/core_catalog/bindings/document.lm2#L41091)
 
   -------------------------------------------------------------------------- H5Eget_major() возвращает постоянную string символов, описывающую ошибку, учитывая номер основной ошибки.
 
@@ -7036,7 +7036,7 @@ DataPoints:
   **Форма вызова [`H5Eget_major`](../../docs/core_catalog/bindings/document.lm2#L41091):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eget_major(input_maj)
+  document.hdf5\hdf5\H5Eget_major(input_maj)
   ```
 
   <details>
@@ -7065,7 +7065,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Eget_minor`](../../docs/core_catalog/bindings/document.lm2#L41105)
+- [`document.hdf5\H5Eget_minor`](../../docs/core_catalog/bindings/document.lm2#L41105)
 
   -------------------------------------------------------------------------- H5Eget_minor() возвращает постоянную string символов, описывающую ошибку, учитывая второстепенный номер ошибки.
 
@@ -7079,7 +7079,7 @@ DataPoints:
   **Форма вызова [`H5Eget_minor`](../../docs/core_catalog/bindings/document.lm2#L41105):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eget_minor(input_min)
+  document.hdf5\hdf5\H5Eget_minor(input_min)
   ```
 
   <details>
@@ -7108,7 +7108,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Eget_msg`](../../docs/core_catalog/bindings/document.lm2#L52131)
+- [`document.hdf5\H5Eget_msg`](../../docs/core_catalog/bindings/document.lm2#L52131)
 
   -------------------------------------------------------------------------- H5Eget_msg() извлекает сообщение об ошибке, включая его длину и type. Сообщение об ошибке определяется `msg_id.`. Пользователь несет ответственность за передачу достаточного буферного пространства для сообщения. Если `msg` не NULL и `size` больше нуля, возвращается сообщение об ошибке `size` long. Также возвращается длина сообщения. Если NULL передается как `msg`, возвращается только длина и type сообщения. Если return value равно нулю, это означает, что сообщения нет.
 
@@ -7117,7 +7117,7 @@ DataPoints:
   **Форма вызова [`H5Eget_msg`](../../docs/core_catalog/bindings/document.lm2#L52131):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eget_msg(input_msg_id input_type input_msg input_size)
+  document.hdf5\hdf5\H5Eget_msg(input_msg_id input_type input_msg input_size)
   ```
 
   <details>
@@ -7137,7 +7137,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Eget_num`](../../docs/core_catalog/bindings/document.lm2#L41773)
+- [`document.hdf5\H5Eget_num`](../../docs/core_catalog/bindings/document.lm2#L41773)
 
   ------------------------------------------------------------------------- function: H5Eget_num
 
@@ -7149,7 +7149,7 @@ DataPoints:
   **Форма вызова [`H5Eget_num`](../../docs/core_catalog/bindings/document.lm2#L41773):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eget_num(input_error_stack_id)
+  document.hdf5\hdf5\H5Eget_num(input_error_stack_id)
   ```
 
   <a id="worked-capi_0c78f8eda4e94572"></a>
@@ -7159,10 +7159,10 @@ DataPoints:
 
   ```lm2
   ReadH5EgetNum:
-      error_stack_id :document\hdf5\hdf5\hid_t
+      error_stack_id :document.hdf5\hdf5\hid_t
       return: native_ssize_t
       run:
-          return: document\hdf5\hdf5\H5Eget_num(error_stack_id)
+          return: document.hdf5\hdf5\H5Eget_num(error_stack_id)
   ```
 
   При вызове `run` получим значение типа `native_ssize_t`. Его можно передать следующему методу с таким же типом входа.
@@ -7184,7 +7184,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Eis_paused`](../../docs/core_catalog/bindings/document.lm2#L53868)
+- [`document.hdf5\H5Eis_paused`](../../docs/core_catalog/bindings/document.lm2#L53868)
 
   ------------------------------------------------------------------------- H5Eis_paused() можно использовать в коннекторах HDF5 VOL  и других динамически загружаемых компонентах, чтобы проверить, не приостановила ли библиотека HDF5 или другой компонент отправку ошибки в stack ошибок по умолчанию или в stack приложения.
 
@@ -7197,7 +7197,7 @@ DataPoints:
   **Форма вызова [`H5Eis_paused`](../../docs/core_catalog/bindings/document.lm2#L53868):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eis_paused(input_stack_id input_is_paused)
+  document.hdf5\hdf5\H5Eis_paused(input_stack_id input_is_paused)
   ```
 
   <details>
@@ -7226,7 +7226,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Epause_stack`](../../docs/core_catalog/bindings/document.lm2#L42753)
+- [`document.hdf5\H5Epause_stack`](../../docs/core_catalog/bindings/document.lm2#L42753)
 
   ------------------------------------------------------------------------- function: H5Epause_stack
 
@@ -7237,7 +7237,7 @@ DataPoints:
   **Форма вызова [`H5Epause_stack`](../../docs/core_catalog/bindings/document.lm2#L42753):**
 
   ```lm2
-  document\hdf5\hdf5\H5Epause_stack(input_stack_id)
+  document.hdf5\hdf5\H5Epause_stack(input_stack_id)
   ```
 
   <details>
@@ -7257,7 +7257,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Epop`](../../docs/core_catalog/bindings/document.lm2#L54814)
+- [`document.hdf5\H5Epop`](../../docs/core_catalog/bindings/document.lm2#L54814)
 
   ------------------------------------------------------------------------- H5Epop() удаляет количество record об ошибках, указанное в `count`, из верхней части stack ошибок, указанного `err_stack` (включая основные, второстепенные сообщения и описание). Количество сообщений об ошибках, которые необходимо удалить, определяется `count.`.
 
@@ -7270,7 +7270,7 @@ DataPoints:
   **Форма вызова [`H5Epop`](../../docs/core_catalog/bindings/document.lm2#L54814):**
 
   ```lm2
-  document\hdf5\hdf5\H5Epop(input_err_stack input_count)
+  document.hdf5\hdf5\H5Epop(input_err_stack input_count)
   ```
 
   <details>
@@ -7295,7 +7295,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Eprint1`](../../docs/core_catalog/bindings/document.lm2#L58346)
+- [`document.hdf5\H5Eprint1`](../../docs/core_catalog/bindings/document.lm2#L58346)
 
   ------------------------------------------------------------------------- H5Eprint1() печатает stack ошибок для текущего потока в указанном потоке, `stream.` Даже если stack ошибок пуст, будет напечатано однострочное сообщение следующего вида: H5Eprint1() — это удобная function для H5Ewalk1() с function, которая печатает сообщения об ошибках. Пользователям рекомендуется писать свои собственные, более конкретные обработчики ошибок.
 
@@ -7314,7 +7314,7 @@ DataPoints:
   **Форма вызова [`H5Eprint1`](../../docs/core_catalog/bindings/document.lm2#L58346):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eprint1(input_stream)
+  document.hdf5\hdf5\H5Eprint1(input_stream)
   ```
 
   <details>
@@ -7342,7 +7342,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Eprint2`](../../docs/core_catalog/bindings/document.lm2#L51872)
+- [`document.hdf5\H5Eprint2`](../../docs/core_catalog/bindings/document.lm2#L51872)
 
   ---------------------------------------------------------- H5Eprint2() печатает stack ошибок, указанный `err_stack`, в указанном stream, `stream.`. Даже если stack ошибок пуст, будет напечатано однострочное сообщение следующего вида:
 
@@ -7361,7 +7361,7 @@ DataPoints:
   **Форма вызова [`H5Eprint2`](../../docs/core_catalog/bindings/document.lm2#L51872):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eprint2(input_err_stack input_stream)
+  document.hdf5\hdf5\H5Eprint2(input_err_stack input_stream)
   ```
 
   <details>
@@ -7392,7 +7392,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Epush1`](../../docs/core_catalog/bindings/document.lm2#L43497)
+- [`document.hdf5\H5Epush1`](../../docs/core_catalog/bindings/document.lm2#L43497)
 
   ------------------------------------------------------------------------- H5Epush1() помещает новую record об ошибке в stack ошибок для текущего thread.\n Ошибка имеет старшие и младшие номера `maj_num` и `min_num`, function `func`, в которой обнаружена ошибка, имя файла `file`, в котором обнаружена ошибка, строку `line` в этом файле и строка описания ошибки `str.`\n Имя function, имя файла и строки описания ошибки должны быть выделены статически.
 
@@ -7405,7 +7405,7 @@ DataPoints:
   **Форма вызова [`H5Epush1`](../../docs/core_catalog/bindings/document.lm2#L43497):**
 
   ```lm2
-  document\hdf5\hdf5\H5Epush1(input_file input_func input_line input_maj input_min input_str)
+  document.hdf5\hdf5\H5Epush1(input_file input_func input_line input_maj input_min input_str)
   ```
 
   <details>
@@ -7436,7 +7436,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Epush2`](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_3b513c4d16c9b10b)
+- [`document.hdf5\H5Epush2`](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_3b513c4d16c9b10b)
 
   ------------------------------------------------------------------------- H5Epush2() помещает новую record об ошибке в stack ошибок, указанный `err_stack.`\n record об ошибке содержит идентификатор class ошибки `cls_id`, основные и второстепенные идентификаторы сообщений `maj_id` и `min_id`, имя function `func`, где была обнаружена ошибка, имя файла \p файла и номер строки `line` в файле, в котором была обнаружена ошибка, и описание ошибки `msg.`\n Основные и второстепенные ошибки должны относиться к одному и тому же class ошибок.\n Имя function, имя файла и строки описания ошибки должны быть выделены статически.\n msg может быть строкой управления format с дополнительными argument.
 
@@ -7465,7 +7465,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Eregister_class`](../../docs/core_catalog/bindings/document.lm2#L41287)
+- [`document.hdf5\H5Eregister_class`](../../docs/core_catalog/bindings/document.lm2#L41287)
 
   ------------------------------------------------------------------------- H5Eregister_class() регистрирует клиентскую библиотеку или прикладную программу в ошибке HDF5 API, чтобы клиентская библиотека или прикладная программа могли сообщать об ошибках вместе с библиотекой HDF5. Он получает идентификатор этого class ошибок для дальнейших операций с ошибками. Имя библиотеки и номер версии будут распечатаны в сообщении об ошибке в качестве преамбулы.
 
@@ -7479,7 +7479,7 @@ DataPoints:
   **Форма вызова [`H5Eregister_class`](../../docs/core_catalog/bindings/document.lm2#L41287):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eregister_class(input_cls_name input_lib_name input_version)
+  document.hdf5\hdf5\H5Eregister_class(input_cls_name input_lib_name input_version)
   ```
 
   <details>
@@ -7504,7 +7504,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Eresume_stack`](../../docs/core_catalog/bindings/document.lm2#L42761)
+- [`document.hdf5\H5Eresume_stack`](../../docs/core_catalog/bindings/document.lm2#L42761)
 
   ------------------------------------------------------------------------- function: H5Eresume_stack
 
@@ -7515,7 +7515,7 @@ DataPoints:
   **Форма вызова [`H5Eresume_stack`](../../docs/core_catalog/bindings/document.lm2#L42761):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eresume_stack(input_stack_id)
+  document.hdf5\hdf5\H5Eresume_stack(input_stack_id)
   ```
 
   <details>
@@ -7535,7 +7535,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Eset_auto1`](../../docs/core_catalog/bindings/document.lm2#L43163)
+- [`document.hdf5\H5Eset_auto1`](../../docs/core_catalog/bindings/document.lm2#L43163)
 
   -------------------------------------------------------------------------- H5Eset_auto1() включает или выключает автоматическую печать ошибок. При включении (ненулевой pointer `func`) любая function API, возвращающая индикацию ошибки, сначала вызывает `func`, передавая ей \p client_data в качестве argument.
 
@@ -7548,7 +7548,7 @@ DataPoints:
   **Форма вызова [`H5Eset_auto1`](../../docs/core_catalog/bindings/document.lm2#L43163):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eset_auto1(input_func input_client_data)
+  document.hdf5\hdf5\H5Eset_auto1(input_func input_client_data)
   ```
 
   <details>
@@ -7587,7 +7587,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Eset_auto2`](../../docs/core_catalog/bindings/document.lm2#L45592)
+- [`document.hdf5\H5Eset_auto2`](../../docs/core_catalog/bindings/document.lm2#L45592)
 
   ------------------------------------------------------------------------- H5Eset_auto2() включает или выключает автоматическую печать ошибок для stack ошибок, указанного с помощью `estack_id.`. Значение `estack_id` #H5E_DEFAULT указывает текущий stack.
 
@@ -7600,7 +7600,7 @@ DataPoints:
   **Форма вызова [`H5Eset_auto2`](../../docs/core_catalog/bindings/document.lm2#L45592):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eset_auto2(input_estack_id input_func input_client_data)
+  document.hdf5\hdf5\H5Eset_auto2(input_estack_id input_func input_client_data)
   ```
 
   <details>
@@ -7640,7 +7640,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Eset_current_stack`](../../docs/core_catalog/bindings/document.lm2#L41748)
+- [`document.hdf5\H5Eset_current_stack`](../../docs/core_catalog/bindings/document.lm2#L41748)
 
   ------------------------------------------------------------------------- function: H5Eset_current_stack
 
@@ -7651,7 +7651,7 @@ DataPoints:
   **Форма вызова [`H5Eset_current_stack`](../../docs/core_catalog/bindings/document.lm2#L41748):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eset_current_stack(input_err_stack_id)
+  document.hdf5\hdf5\H5Eset_current_stack(input_err_stack_id)
   ```
 
   <details>
@@ -7671,7 +7671,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Eunregister_class`](../../docs/core_catalog/bindings/document.lm2#L41516)
+- [`document.hdf5\H5Eunregister_class`](../../docs/core_catalog/bindings/document.lm2#L41516)
 
   -------------------------------------------------------------------------- H5Eunregister_class() удаляет class ошибок, указанный \p class_id. Все крупные и мелкие ошибки в этом class также будут закрыты.
 
@@ -7684,7 +7684,7 @@ DataPoints:
   **Форма вызова [`H5Eunregister_class`](../../docs/core_catalog/bindings/document.lm2#L41516):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eunregister_class(input_class_id)
+  document.hdf5\hdf5\H5Eunregister_class(input_class_id)
   ```
 
   <details>
@@ -7709,7 +7709,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Ewalk1`](../../docs/core_catalog/bindings/document.lm2#L43181)
+- [`document.hdf5\H5Ewalk1`](../../docs/core_catalog/bindings/document.lm2#L43181)
 
   ---------------------------------------------------------- H5Ewalk1() просматривает stack ошибок текущего thread и вызывает function, указанную в `func`, для каждой ошибки на этом пути.
 
@@ -7722,7 +7722,7 @@ DataPoints:
   **Форма вызова [`H5Ewalk1`](../../docs/core_catalog/bindings/document.lm2#L43181):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ewalk1(input_direction input_func input_client_data)
+  document.hdf5\hdf5\H5Ewalk1(input_direction input_func input_client_data)
   ```
 
   <details>
@@ -7756,7 +7756,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Ewalk2`](../../docs/core_catalog/bindings/document.lm2#L45613)
+- [`document.hdf5\H5Ewalk2`](../../docs/core_catalog/bindings/document.lm2#L45613)
 
   ---------------------------------------------------------- H5Ewalk2() просматривает stack ошибок, указанный err_stack для текущего thread, и вызывает function, указанную в `func`, для каждой ошибки на этом пути.
 
@@ -7769,7 +7769,7 @@ DataPoints:
   **Форма вызова [`H5Ewalk2`](../../docs/core_catalog/bindings/document.lm2#L45613):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ewalk2(input_err_stack input_direction input_func input_client_data)
+  document.hdf5\hdf5\H5Ewalk2(input_err_stack input_direction input_func input_client_data)
   ```
 
   <details>

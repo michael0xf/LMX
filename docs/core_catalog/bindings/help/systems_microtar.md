@@ -9,11 +9,11 @@ Read a TAR header from a block of 512 zero bytes. Supply storage for the header.
 
 ```lm2
 EndOfArchive:
-    archiveFile :@archive\microtar\mtar_t
-    header :@archive\microtar\mtar_header_t
+    archiveFile :@archive.microtar\mtar_t
+    header :@archive.microtar\mtar_header_t
     return: int
     run:
-        return: archive\microtar\mtar_read_header(archiveFile header)
+        return: archive.microtar\mtar_read_header(archiveFile header)
 ```
 
 Code −7 marks the normal end of the archive. Do not interpret the output header as a file entry in this case.
@@ -52,7 +52,7 @@ int mtar_close ( mtar_t * tar )
 **Call shape [`mtar_close`](../archive.lm2#L8196):**
 
 ```lm2
-archive\microtar\mtar_close(input_tar)
+archive.microtar\mtar_close(input_tar)
 ```
 
 **C implementation:** [microtar.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=en#line-211)
@@ -82,7 +82,7 @@ int mtar_finalize ( mtar_t * tar )
 **Call shape [`mtar_finalize`](../archive.lm2#L8201):**
 
 ```lm2
-archive\microtar\mtar_finalize(input_tar)
+archive.microtar\mtar_finalize(input_tar)
 ```
 
 **C implementation:** [microtar.c:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=en#line-373)
@@ -114,7 +114,7 @@ int mtar_find ( mtar_t * tar , const char * name , mtar_header_t * h )
 **Call shape [`mtar_find`](../archive.lm2#L8108):**
 
 ```lm2
-archive\microtar\mtar_find(input_tar input_name input_h)
+archive.microtar\mtar_find(input_tar input_name input_h)
 ```
 
 **C implementation:** [microtar.c:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=en#line-244)
@@ -144,7 +144,7 @@ int mtar_next ( mtar_t * tar )
 **Call shape [`mtar_next`](../archive.lm2#L8206):**
 
 ```lm2
-archive\microtar\mtar_next(input_tar)
+archive.microtar\mtar_next(input_tar)
 ```
 
 **C implementation:** [microtar.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=en#line-230)
@@ -176,7 +176,7 @@ int mtar_open ( mtar_t * tar , const char * filename , const char * mode )
 **Call shape [`mtar_open`](../archive.lm2#L8094):**
 
 ```lm2
-archive\microtar\mtar_open(input_tar input_filename input_mode)
+archive.microtar\mtar_open(input_tar input_filename input_mode)
 ```
 
 **C implementation:** [microtar.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=en#line-177)
@@ -198,22 +198,22 @@ include: "../bindings/extensions/systems_microtar.lm2"
 MoreSystemsTarMember:
     return: int
     run:
-        tar :archive\microtar\mtar_t
-        header :archive\microtar\mtar_header_t
+        tar :archive.microtar\mtar_t
+        header :archive.microtar\mtar_header_t
         text :[]char "milk, bread"
         restored :[12]char
         Standard\memset(@restored[0] 0 12)
-        Standard\assert(archive\microtar\mtar_open(@tar "notes.tar" "w") = MicrotarNative\MTAR_ESUCCESS())
-        Standard\assert(archive\microtar\mtar_write_file_header(@tar "notes.txt" 11) = MicrotarNative\MTAR_ESUCCESS())
-        Standard\assert(archive\microtar\mtar_write_data(@tar @text[0] 11) = MicrotarNative\MTAR_ESUCCESS())
-        Standard\assert(archive\microtar\mtar_finalize(@tar) = MicrotarNative\MTAR_ESUCCESS())
-        Standard\assert(archive\microtar\mtar_close(@tar) = MicrotarNative\MTAR_ESUCCESS())
-        Standard\assert(archive\microtar\mtar_open(@tar "notes.tar" "r") = MicrotarNative\MTAR_ESUCCESS())
-        Standard\assert(archive\microtar\mtar_find(@tar "notes.txt" @header) = MicrotarNative\MTAR_ESUCCESS())
+        Standard\assert(archive.microtar\mtar_open(@tar "notes.tar" "w") = MicrotarNative\MTAR_ESUCCESS())
+        Standard\assert(archive.microtar\mtar_write_file_header(@tar "notes.txt" 11) = MicrotarNative\MTAR_ESUCCESS())
+        Standard\assert(archive.microtar\mtar_write_data(@tar @text[0] 11) = MicrotarNative\MTAR_ESUCCESS())
+        Standard\assert(archive.microtar\mtar_finalize(@tar) = MicrotarNative\MTAR_ESUCCESS())
+        Standard\assert(archive.microtar\mtar_close(@tar) = MicrotarNative\MTAR_ESUCCESS())
+        Standard\assert(archive.microtar\mtar_open(@tar "notes.tar" "r") = MicrotarNative\MTAR_ESUCCESS())
+        Standard\assert(archive.microtar\mtar_find(@tar "notes.txt" @header) = MicrotarNative\MTAR_ESUCCESS())
         Standard\assert(header\size = 11)
-        Standard\assert(archive\microtar\mtar_read_data(@tar @restored[0] 11) = MicrotarNative\MTAR_ESUCCESS())
+        Standard\assert(archive.microtar\mtar_read_data(@tar @restored[0] 11) = MicrotarNative\MTAR_ESUCCESS())
         Standard\assert(Standard\strcmp(@restored[0] @text[0]) = 0)
-        Standard\assert(archive\microtar\mtar_close(@tar) = MicrotarNative\MTAR_ESUCCESS())
+        Standard\assert(archive.microtar\mtar_close(@tar) = MicrotarNative\MTAR_ESUCCESS())
         Standard\assert(Standard\remove("notes.tar") = 0)
         Standard\puts("TAR: notes.txt contains 11 bytes")
         return: 0
@@ -246,7 +246,7 @@ int mtar_read_data ( mtar_t * tar , void * ptr , unsigned size )
 **Call shape [`mtar_read_data`](../archive.lm2#L8150):**
 
 ```lm2
-archive\microtar\mtar_read_data(input_tar input_ptr input_size)
+archive.microtar\mtar_read_data(input_tar input_ptr input_size)
 ```
 
 **C implementation:** [microtar.c:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=en#line-290)
@@ -277,7 +277,7 @@ int mtar_read_header ( mtar_t * tar , mtar_header_t * h )
 **Call shape [`mtar_read_header`](../archive.lm2#L8174):**
 
 ```lm2
-archive\microtar\mtar_read_header(input_tar input_h)
+archive.microtar\mtar_read_header(input_tar input_h)
 ```
 
 **C implementation:** [microtar.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=en#line-270)
@@ -307,7 +307,7 @@ int mtar_rewind ( mtar_t * tar )
 **Call shape [`mtar_rewind`](../archive.lm2#L8211):**
 
 ```lm2
-archive\microtar\mtar_rewind(input_tar)
+archive.microtar\mtar_rewind(input_tar)
 ```
 
 **C implementation:** [microtar.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=en#line-223)
@@ -338,7 +338,7 @@ int mtar_seek ( mtar_t * tar , unsigned pos )
 **Call shape [`mtar_seek`](../archive.lm2#L8186):**
 
 ```lm2
-archive\microtar\mtar_seek(input_tar input_pos)
+archive.microtar\mtar_seek(input_tar input_pos)
 ```
 
 **C implementation:** [microtar.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=en#line-216)
@@ -368,7 +368,7 @@ const char * mtar_strerror ( int err )
 **Call shape [`mtar_strerror`](../archive.lm2#L8069):**
 
 ```lm2
-archive\microtar\mtar_strerror(input_err)
+archive.microtar\mtar_strerror(input_err)
 ```
 
 **C implementation:** [microtar.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=en#line-140)
@@ -400,7 +400,7 @@ int mtar_write_data ( mtar_t * tar , const void * data , unsigned size )
 **Call shape [`mtar_write_data`](../archive.lm2#L8136):**
 
 ```lm2
-archive\microtar\mtar_write_data(input_tar input_data input_size)
+archive.microtar\mtar_write_data(input_tar input_data input_size)
 ```
 
 **C implementation:** [microtar.c:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=en#line-357)
@@ -431,7 +431,7 @@ int mtar_write_dir_header ( mtar_t * tar , const char * name )
 **Call shape [`mtar_write_dir_header`](../archive.lm2#L8081):**
 
 ```lm2
-archive\microtar\mtar_write_dir_header(input_tar input_name)
+archive.microtar\mtar_write_dir_header(input_tar input_name)
 ```
 
 **C implementation:** [microtar.c:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=en#line-345)
@@ -463,7 +463,7 @@ int mtar_write_file_header ( mtar_t * tar , const char * name , unsigned size )
 **Call shape [`mtar_write_file_header`](../archive.lm2#L8122):**
 
 ```lm2
-archive\microtar\mtar_write_file_header(input_tar input_name input_size)
+archive.microtar\mtar_write_file_header(input_tar input_name input_size)
 ```
 
 **C implementation:** [microtar.c:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=en#line-332)
@@ -494,7 +494,7 @@ int mtar_write_header ( mtar_t * tar , const mtar_header_t * h )
 **Call shape [`mtar_write_header`](../archive.lm2#L8162):**
 
 ```lm2
-archive\microtar\mtar_write_header(input_tar input_h)
+archive.microtar\mtar_write_header(input_tar input_h)
 ```
 
 **C implementation:** [microtar.c:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=en#line-323)

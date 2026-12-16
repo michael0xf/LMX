@@ -9,11 +9,11 @@ Set the proportional gain to 2 and both other gains to zero. Set the time step a
 
 ```lm2
 ProportionalResponse:
-    controller :@control\pid\PIDController
+    controller :@control.pid\PIDController
     return: float
     run:
         float: desired := 3.0, actual := 1.0
-        return: control\pid\PIDController_Update(controller desired actual)
+        return: control.pid\PIDController_Update(controller desired actual)
 ```
 
 The target is 3 and the measurement is 1. The error of 2 multiplied by the gain gives an output of 4.
@@ -54,7 +54,7 @@ void PIDController_Init ( PIDController * pid )
 **Call shape [`PIDController_Init`](../control.lm2#L37):**
 
 ```lm2
-control\pid\PIDController_Init(input_pid)
+control.pid\PIDController_Init(input_pid)
 ```
 
 <a id="worked-capi_3b81ddd5a532c191"></a>
@@ -64,7 +64,7 @@ Call `PIDController_Init` only after a settings change.
 
 ```lm2
 if: settingsChanged
-    control\pid\PIDController_Init(pid)
+    control.pid\PIDController_Init(pid)
     settingsChanged := 0
 ```
 
@@ -99,7 +99,7 @@ float PIDController_Update ( PIDController * pid , float setpoint , float measur
 **Call shape [`PIDController_Update`](../control.lm2#L27):**
 
 ```lm2
-control\pid\PIDController_Update(input_pid input_setpoint input_measurement)
+control.pid\PIDController_Update(input_pid input_setpoint input_measurement)
 ```
 
 **C implementation:** [PID.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.c&lang=en#line-16)
@@ -120,7 +120,7 @@ include: "../bindings/control.lm2"
 BoundedHeaterControl:
     return: int
     run:
-        pid :control\pid\PIDController
+        pid :control.pid\PIDController
         Standard\memset(@pid 0 sizeof(pid))
         pid\Kp := 2
         pid\T := 1
@@ -129,9 +129,9 @@ BoundedHeaterControl:
         pid\limMax := 8
         pid\limMinInt := 0
         pid\limMaxInt := 0
-        control\PIDController_Init(@pid)
-        Standard\assert(control\PIDController_Update(@pid 25 20) = 8)
-        Standard\assert(control\PIDController_Update(@pid 25 24) = 2)
+        control.PIDController_Init(@pid)
+        Standard\assert(control.PIDController_Update(@pid 25 20) = 8)
+        Standard\assert(control.PIDController_Update(@pid 25 24) = 2)
         Standard\puts("heater commands = 8, 2")
         return: 0
 ```

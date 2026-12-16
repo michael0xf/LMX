@@ -6,7 +6,7 @@ Sessions, transactions and guarantees — the MongoDB C Driver library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `db\document`.
+Group: `db.document`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -26,12 +26,12 @@ A session connects commands and transactions. Read concern specifies requirement
 | `opts` | Session/transaction options or read/write requirements. Configure the object before starting a transaction or attach it to a client/database. |
 | `timestamp`, `increment`, `cluster_time`, `cb`, `ctx` | Logical time, causal-consistency/snapshot mode and commit time limit in milliseconds. cb receives callback context ctx when running the transaction. |
 
-- [`db\document\mongoc_client_session_abort_transaction`](../../docs/core_catalog/bindings/db.lm2#L4764)
+- [`db.document\mongoc_client_session_abort_transaction`](../../docs/core_catalog/bindings/db.lm2#L4764)
 
   **Call shape [`mongoc_client_session_abort_transaction`](../../docs/core_catalog/bindings/db.lm2#L4764):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_abort_transaction(input_session input_error)
+  db.document\mongo_c_driver\mongoc_client_session_abort_transaction(input_session input_error)
   ```
 
   **C implementation:** [mongoc-client-session.c:1329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=en#line-1329)
@@ -44,12 +44,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\document\mongoc_client_session_advance_cluster_time`](../../docs/core_catalog/bindings/db.lm2#L4794)
+- [`db.document\mongoc_client_session_advance_cluster_time`](../../docs/core_catalog/bindings/db.lm2#L4794)
 
   **Call shape [`mongoc_client_session_advance_cluster_time`](../../docs/core_catalog/bindings/db.lm2#L4794):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_advance_cluster_time(input_session input_cluster_time)
+  db.document\mongo_c_driver\mongoc_client_session_advance_cluster_time(input_session input_cluster_time)
   ```
 
   **C implementation:** [mongoc-client-session.c:886](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=en#line-886)
@@ -62,12 +62,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\document\mongoc_client_session_advance_operation_time`](../../docs/core_catalog/bindings/db.lm2#L4823)
+- [`db.document\mongoc_client_session_advance_operation_time`](../../docs/core_catalog/bindings/db.lm2#L4823)
 
   **Call shape [`mongoc_client_session_advance_operation_time`](../../docs/core_catalog/bindings/db.lm2#L4823):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_advance_operation_time(input_session input_timestamp input_increment)
+  db.document\mongo_c_driver\mongoc_client_session_advance_operation_time(input_session input_timestamp input_increment)
   ```
 
   **C implementation:** [mongoc-client-session.c:920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=en#line-920)
@@ -80,12 +80,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\document\mongoc_client_session_append`](../../docs/core_catalog/bindings/db.lm2#L1785)
+- [`db.document\mongoc_client_session_append`](../../docs/core_catalog/bindings/db.lm2#L1785)
 
   **Call shape [`mongoc_client_session_append`](../../docs/core_catalog/bindings/db.lm2#L1785):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_append(input_client_session input_opts input_error)
+  db.document\mongo_c_driver\mongoc_client_session_append(input_client_session input_opts input_error)
   ```
 
   **C implementation:** [mongoc-client-session.c:1654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=en#line-1654)
@@ -98,12 +98,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\document\mongoc_client_session_commit_transaction`](../../docs/core_catalog/bindings/db.lm2#L4781)
+- [`db.document\mongoc_client_session_commit_transaction`](../../docs/core_catalog/bindings/db.lm2#L4781)
 
   **Call shape [`mongoc_client_session_commit_transaction`](../../docs/core_catalog/bindings/db.lm2#L4781):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_commit_transaction(input_session input_reply input_error)
+  db.document\mongo_c_driver\mongoc_client_session_commit_transaction(input_session input_reply input_error)
   ```
 
   **C implementation:** [mongoc-client-session.c:1256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=en#line-1256)
@@ -116,12 +116,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\document\mongoc_client_session_destroy`](../../docs/core_catalog/bindings/db.lm2#L10945)
+- [`db.document\mongoc_client_session_destroy`](../../docs/core_catalog/bindings/db.lm2#L10945)
 
   **Call shape [`mongoc_client_session_destroy`](../../docs/core_catalog/bindings/db.lm2#L10945):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_destroy(input_session)
+  db.document\mongo_c_driver\mongoc_client_session_destroy(input_session)
   ```
 
   **C implementation:** [mongoc-client-session.c:1672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=en#line-1672)
@@ -134,12 +134,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\document\mongoc_client_session_get_client`](../../docs/core_catalog/bindings/db.lm2#L9525)
+- [`db.document\mongoc_client_session_get_client`](../../docs/core_catalog/bindings/db.lm2#L9525)
 
   **Call shape [`mongoc_client_session_get_client`](../../docs/core_catalog/bindings/db.lm2#L9525):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_get_client(input_session)
+  db.document\mongo_c_driver\mongoc_client_session_get_client(input_session)
   ```
 
   **C implementation:** [mongoc-client-session.c:812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=en#line-812)
@@ -152,12 +152,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\document\mongoc_client_session_get_cluster_time`](../../docs/core_catalog/bindings/db.lm2#L9499)
+- [`db.document\mongoc_client_session_get_cluster_time`](../../docs/core_catalog/bindings/db.lm2#L9499)
 
   **Call shape [`mongoc_client_session_get_cluster_time`](../../docs/core_catalog/bindings/db.lm2#L9499):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_get_cluster_time(input_session)
+  db.document\mongo_c_driver\mongoc_client_session_get_cluster_time(input_session)
   ```
 
   **C implementation:** [mongoc-client-session.c:838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=en#line-838)
@@ -170,12 +170,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\document\mongoc_client_session_get_dirty`](../../docs/core_catalog/bindings/db.lm2#L10936)
+- [`db.document\mongoc_client_session_get_dirty`](../../docs/core_catalog/bindings/db.lm2#L10936)
 
   **Call shape [`mongoc_client_session_get_dirty`](../../docs/core_catalog/bindings/db.lm2#L10936):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_get_dirty(input_session)
+  db.document\mongo_c_driver\mongoc_client_session_get_dirty(input_session)
   ```
 
   <a id="worked-capi_27f3286ddb63bf91"></a>
@@ -185,7 +185,7 @@ A session connects commands and transactions. Read concern specifies requirement
 
   ```lm2
   matches :int 0
-  flag :native_bool db\document\mongo_c_driver\mongoc_client_session_get_dirty(session)
+  flag :native_bool db.document\mongo_c_driver\mongoc_client_session_get_dirty(session)
   if: flag
       matches += 1
   ```
@@ -202,12 +202,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\document\mongoc_client_session_get_lsid`](../../docs/core_catalog/bindings/db.lm2#L9505)
+- [`db.document\mongoc_client_session_get_lsid`](../../docs/core_catalog/bindings/db.lm2#L9505)
 
   **Call shape [`mongoc_client_session_get_lsid`](../../docs/core_catalog/bindings/db.lm2#L9505):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_get_lsid(input_session)
+  db.document\mongo_c_driver\mongoc_client_session_get_lsid(input_session)
   ```
 
   **C implementation:** [mongoc-client-session.c:830](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=en#line-830)
@@ -220,12 +220,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\document\mongoc_client_session_get_operation_time`](../../docs/core_catalog/bindings/db.lm2#L1798)
+- [`db.document\mongoc_client_session_get_operation_time`](../../docs/core_catalog/bindings/db.lm2#L1798)
 
   **Call shape [`mongoc_client_session_get_operation_time`](../../docs/core_catalog/bindings/db.lm2#L1798):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_get_operation_time(input_session input_timestamp input_increment)
+  db.document\mongo_c_driver\mongoc_client_session_get_operation_time(input_session input_timestamp input_increment)
   ```
 
   **C implementation:** [mongoc-client-session.c:907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=en#line-907)
@@ -238,12 +238,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\document\mongoc_client_session_get_opts`](../../docs/core_catalog/bindings/db.lm2#L9515)
+- [`db.document\mongoc_client_session_get_opts`](../../docs/core_catalog/bindings/db.lm2#L9515)
 
   **Call shape [`mongoc_client_session_get_opts`](../../docs/core_catalog/bindings/db.lm2#L9515):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_get_opts(input_session)
+  db.document\mongo_c_driver\mongoc_client_session_get_opts(input_session)
   ```
 
   **C implementation:** [mongoc-client-session.c:821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=en#line-821)
@@ -256,12 +256,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\document\mongoc_client_session_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L9545)
+- [`db.document\mongoc_client_session_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L9545)
 
   **Call shape [`mongoc_client_session_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L9545):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_get_server_id(input_session)
+  db.document\mongo_c_driver\mongoc_client_session_get_server_id(input_session)
   ```
 
   **C implementation:** [mongoc-client-session.c:850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=en#line-850)
@@ -274,12 +274,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\document\mongoc_client_session_get_snapshot_time`](../../docs/core_catalog/bindings/db.lm2#L1815)
+- [`db.document\mongoc_client_session_get_snapshot_time`](../../docs/core_catalog/bindings/db.lm2#L1815)
 
   **Call shape [`mongoc_client_session_get_snapshot_time`](../../docs/core_catalog/bindings/db.lm2#L1815):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_get_snapshot_time(input_session input_timestamp input_increment input_error)
+  db.document\mongo_c_driver\mongoc_client_session_get_snapshot_time(input_session input_timestamp input_increment input_error)
   ```
 
   **C implementation:** [mongoc-client-session.c:858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=en#line-858)
@@ -292,12 +292,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\document\mongoc_client_session_in_transaction`](../../docs/core_catalog/bindings/db.lm2#L9489)
+- [`db.document\mongoc_client_session_in_transaction`](../../docs/core_catalog/bindings/db.lm2#L9489)
 
   **Call shape [`mongoc_client_session_in_transaction`](../../docs/core_catalog/bindings/db.lm2#L9489):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_in_transaction(input_session)
+  db.document\mongo_c_driver\mongoc_client_session_in_transaction(input_session)
   ```
 
   **C implementation:** [mongoc-client-session.c:1215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=en#line-1215)
@@ -310,12 +310,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\document\mongoc_client_session_start_transaction`](../../docs/core_catalog/bindings/db.lm2#L4810)
+- [`db.document\mongoc_client_session_start_transaction`](../../docs/core_catalog/bindings/db.lm2#L4810)
 
   **Call shape [`mongoc_client_session_start_transaction`](../../docs/core_catalog/bindings/db.lm2#L4810):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_start_transaction(input_session input_opts input_error)
+  db.document\mongo_c_driver\mongoc_client_session_start_transaction(input_session input_opts input_error)
   ```
 
   **C implementation:** [mongoc-client-session.c:1129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=en#line-1129)
@@ -328,12 +328,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\document\mongoc_client_session_with_transaction`](../../docs/core_catalog/bindings/db.lm2#L4750)
+- [`db.document\mongoc_client_session_with_transaction`](../../docs/core_catalog/bindings/db.lm2#L4750)
 
   **Call shape [`mongoc_client_session_with_transaction`](../../docs/core_catalog/bindings/db.lm2#L4750):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_with_transaction(input_session input_cb input_opts input_ctx input_reply input_error)
+  db.document\mongo_c_driver\mongoc_client_session_with_transaction(input_session input_cb input_opts input_ctx input_reply input_error)
   ```
 
   **C implementation:** [mongoc-client-session.c:968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=en#line-968)
@@ -346,7 +346,7 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\document\mongoc_client_start_session`](../../docs/core_catalog/bindings/db.lm2#L5238)
+- [`db.document\mongoc_client_start_session`](../../docs/core_catalog/bindings/db.lm2#L5238)
 
   --------------------------------------------------------------------------
 
@@ -360,7 +360,7 @@ A session connects commands and transactions. Read concern specifies requirement
   **Call shape [`mongoc_client_start_session`](../../docs/core_catalog/bindings/db.lm2#L5238):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_start_session(input_client input_opts input_error)
+  db.document\mongo_c_driver\mongoc_client_start_session(input_client input_opts input_error)
   ```
 
   <details>
@@ -393,12 +393,12 @@ A session connects commands and transactions. Read concern specifies requirement
 | `opts`, `txn_opts`, `read_concern`, `read_prefs`, `write_concern` | Session/transaction options or read/write requirements. Configure the object before starting a transaction or attach it to a client/database. |
 | `timestamp`, `increment`, `causal_consistency`, `snapshot`, `max_commit_time_ms` | Logical time, causal-consistency/snapshot mode and commit time limit in milliseconds. cb receives callback context ctx when running the transaction. |
 
-- [`db\document\mongoc_session_opts_clone`](../../docs/core_catalog/bindings/db.lm2#L10117)
+- [`db.document\mongoc_session_opts_clone`](../../docs/core_catalog/bindings/db.lm2#L10117)
 
   **Call shape [`mongoc_session_opts_clone`](../../docs/core_catalog/bindings/db.lm2#L10117):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_session_opts_clone(input_opts)
+  db.document\mongo_c_driver\mongoc_session_opts_clone(input_opts)
   ```
 
   **C implementation:** [mongoc-client-session.c:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=en#line-529)
@@ -411,12 +411,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\document\mongoc_session_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L11321)
+- [`db.document\mongoc_session_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L11321)
 
   **Call shape [`mongoc_session_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L11321):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_session_opts_destroy(input_opts)
+  db.document\mongo_c_driver\mongoc_session_opts_destroy(input_opts)
   ```
 
   **C implementation:** [mongoc-client-session.c:545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=en#line-545)
@@ -429,12 +429,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\document\mongoc_session_opts_get_causal_consistency`](../../docs/core_catalog/bindings/db.lm2#L10094)
+- [`db.document\mongoc_session_opts_get_causal_consistency`](../../docs/core_catalog/bindings/db.lm2#L10094)
 
   **Call shape [`mongoc_session_opts_get_causal_consistency`](../../docs/core_catalog/bindings/db.lm2#L10094):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_session_opts_get_causal_consistency(input_opts)
+  db.document\mongo_c_driver\mongoc_session_opts_get_causal_consistency(input_opts)
   ```
 
   **C implementation:** [mongoc-client-session.c:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=en#line-380)
@@ -447,12 +447,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\document\mongoc_session_opts_get_default_transaction_opts`](../../docs/core_catalog/bindings/db.lm2#L10108)
+- [`db.document\mongoc_session_opts_get_default_transaction_opts`](../../docs/core_catalog/bindings/db.lm2#L10108)
 
   **Call shape [`mongoc_session_opts_get_default_transaction_opts`](../../docs/core_catalog/bindings/db.lm2#L10108):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_session_opts_get_default_transaction_opts(input_opts)
+  db.document\mongo_c_driver\mongoc_session_opts_get_default_transaction_opts(input_opts)
   ```
 
   **C implementation:** [mongoc-client-session.c:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=en#line-492)
@@ -465,12 +465,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\document\mongoc_session_opts_get_snapshot`](../../docs/core_catalog/bindings/db.lm2#L10099)
+- [`db.document\mongoc_session_opts_get_snapshot`](../../docs/core_catalog/bindings/db.lm2#L10099)
 
   **Call shape [`mongoc_session_opts_get_snapshot`](../../docs/core_catalog/bindings/db.lm2#L10099):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_session_opts_get_snapshot(input_opts)
+  db.document\mongo_c_driver\mongoc_session_opts_get_snapshot(input_opts)
   ```
 
   <a id="worked-capi_9f3326b44fc5f719"></a>
@@ -480,7 +480,7 @@ A session connects commands and transactions. Read concern specifies requirement
 
   ```lm2
   matches :int 0
-  flag :native_bool db\document\mongo_c_driver\mongoc_session_opts_get_snapshot(opts)
+  flag :native_bool db.document\mongo_c_driver\mongoc_session_opts_get_snapshot(opts)
   if: flag
       matches += 1
   ```
@@ -497,12 +497,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\document\mongoc_session_opts_get_snapshot_time`](../../docs/core_catalog/bindings/db.lm2#L1933)
+- [`db.document\mongoc_session_opts_get_snapshot_time`](../../docs/core_catalog/bindings/db.lm2#L1933)
 
   **Call shape [`mongoc_session_opts_get_snapshot_time`](../../docs/core_catalog/bindings/db.lm2#L1933):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_session_opts_get_snapshot_time(input_opts input_timestamp input_increment)
+  db.document\mongo_c_driver\mongoc_session_opts_get_snapshot_time(input_opts input_timestamp input_increment)
   ```
 
   **C implementation:** [mongoc-client-session.c:444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=en#line-444)
@@ -515,12 +515,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\document\mongoc_session_opts_get_transaction_opts`](../../docs/core_catalog/bindings/db.lm2#L9535)
+- [`db.document\mongoc_session_opts_get_transaction_opts`](../../docs/core_catalog/bindings/db.lm2#L9535)
 
   **Call shape [`mongoc_session_opts_get_transaction_opts`](../../docs/core_catalog/bindings/db.lm2#L9535):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_session_opts_get_transaction_opts(input_session)
+  db.document\mongo_c_driver\mongoc_session_opts_get_transaction_opts(input_session)
   ```
 
   **C implementation:** [mongoc-client-session.c:503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=en#line-503)
@@ -533,12 +533,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\document\mongoc_session_opts_new`](../../docs/core_catalog/bindings/db.lm2#L8333)
+- [`db.document\mongoc_session_opts_new`](../../docs/core_catalog/bindings/db.lm2#L8333)
 
   **Call shape [`mongoc_session_opts_new`](../../docs/core_catalog/bindings/db.lm2#L8333):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_session_opts_new()
+  db.document\mongo_c_driver\mongoc_session_opts_new()
   ```
 
   **C implementation:** [mongoc-client-session.c:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=en#line-463)
@@ -551,12 +551,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\document\mongoc_session_opts_set_causal_consistency`](../../docs/core_catalog/bindings/db.lm2#L7084)
+- [`db.document\mongoc_session_opts_set_causal_consistency`](../../docs/core_catalog/bindings/db.lm2#L7084)
 
   **Call shape [`mongoc_session_opts_set_causal_consistency`](../../docs/core_catalog/bindings/db.lm2#L7084):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_session_opts_set_causal_consistency(input_opts input_causal_consistency)
+  db.document\mongo_c_driver\mongoc_session_opts_set_causal_consistency(input_opts input_causal_consistency)
   ```
 
   **C implementation:** [mongoc-client-session.c:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=en#line-406)
@@ -569,12 +569,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\document\mongoc_session_opts_set_default_transaction_opts`](../../docs/core_catalog/bindings/db.lm2#L7105)
+- [`db.document\mongoc_session_opts_set_default_transaction_opts`](../../docs/core_catalog/bindings/db.lm2#L7105)
 
   **Call shape [`mongoc_session_opts_set_default_transaction_opts`](../../docs/core_catalog/bindings/db.lm2#L7105):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_session_opts_set_default_transaction_opts(input_opts input_txn_opts)
+  db.document\mongo_c_driver\mongoc_session_opts_set_default_transaction_opts(input_opts input_txn_opts)
   ```
 
   **C implementation:** [mongoc-client-session.c:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=en#line-474)
@@ -587,12 +587,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\document\mongoc_session_opts_set_snapshot`](../../docs/core_catalog/bindings/db.lm2#L7094)
+- [`db.document\mongoc_session_opts_set_snapshot`](../../docs/core_catalog/bindings/db.lm2#L7094)
 
   **Call shape [`mongoc_session_opts_set_snapshot`](../../docs/core_catalog/bindings/db.lm2#L7094):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_session_opts_set_snapshot(input_opts input_snapshot)
+  db.document\mongo_c_driver\mongoc_session_opts_set_snapshot(input_opts input_snapshot)
   ```
 
   **C implementation:** [mongoc-client-session.c:418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=en#line-418)
@@ -605,12 +605,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\document\mongoc_session_opts_set_snapshot_time`](../../docs/core_catalog/bindings/db.lm2#L7117)
+- [`db.document\mongoc_session_opts_set_snapshot_time`](../../docs/core_catalog/bindings/db.lm2#L7117)
 
   **Call shape [`mongoc_session_opts_set_snapshot_time`](../../docs/core_catalog/bindings/db.lm2#L7117):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_session_opts_set_snapshot_time(input_opts input_timestamp input_increment)
+  db.document\mongo_c_driver\mongoc_session_opts_set_snapshot_time(input_opts input_timestamp input_increment)
   ```
 
   **C implementation:** [mongoc-client-session.c:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=en#line-430)
@@ -623,12 +623,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\document\mongoc_transaction_opts_clone`](../../docs/core_catalog/bindings/db.lm2#L10241)
+- [`db.document\mongoc_transaction_opts_clone`](../../docs/core_catalog/bindings/db.lm2#L10241)
 
   **Call shape [`mongoc_transaction_opts_clone`](../../docs/core_catalog/bindings/db.lm2#L10241):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_transaction_opts_clone(input_opts)
+  db.document\mongo_c_driver\mongoc_transaction_opts_clone(input_opts)
   ```
 
   **C implementation:** [mongoc-client-session.c:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=en#line-282)
@@ -641,12 +641,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\document\mongoc_transaction_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L11522)
+- [`db.document\mongoc_transaction_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L11522)
 
   **Call shape [`mongoc_transaction_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L11522):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_transaction_opts_destroy(input_opts)
+  db.document\mongo_c_driver\mongoc_transaction_opts_destroy(input_opts)
   ```
 
   **C implementation:** [mongoc-client-session.c:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=en#line-298)
@@ -659,12 +659,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\document\mongoc_transaction_opts_get_max_commit_time_ms`](../../docs/core_catalog/bindings/db.lm2#L11514)
+- [`db.document\mongoc_transaction_opts_get_max_commit_time_ms`](../../docs/core_catalog/bindings/db.lm2#L11514)
 
   **Call shape [`mongoc_transaction_opts_get_max_commit_time_ms`](../../docs/core_catalog/bindings/db.lm2#L11514):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_transaction_opts_get_max_commit_time_ms(input_opts)
+  db.document\mongo_c_driver\mongoc_transaction_opts_get_max_commit_time_ms(input_opts)
   ```
 
   **C implementation:** [mongoc-client-session.c:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=en#line-322)
@@ -677,12 +677,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\document\mongoc_transaction_opts_get_read_concern`](../../docs/core_catalog/bindings/db.lm2#L10214)
+- [`db.document\mongoc_transaction_opts_get_read_concern`](../../docs/core_catalog/bindings/db.lm2#L10214)
 
   **Call shape [`mongoc_transaction_opts_get_read_concern`](../../docs/core_catalog/bindings/db.lm2#L10214):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_transaction_opts_get_read_concern(input_opts)
+  db.document\mongo_c_driver\mongoc_transaction_opts_get_read_concern(input_opts)
   ```
 
   **C implementation:** [mongoc-client-session.c:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=en#line-339)
@@ -695,12 +695,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\document\mongoc_transaction_opts_get_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L10223)
+- [`db.document\mongoc_transaction_opts_get_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L10223)
 
   **Call shape [`mongoc_transaction_opts_get_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L10223):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_transaction_opts_get_read_prefs(input_opts)
+  db.document\mongo_c_driver\mongoc_transaction_opts_get_read_prefs(input_opts)
   ```
 
   **C implementation:** [mongoc-client-session.c:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=en#line-373)
@@ -713,12 +713,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\document\mongoc_transaction_opts_get_write_concern`](../../docs/core_catalog/bindings/db.lm2#L10232)
+- [`db.document\mongoc_transaction_opts_get_write_concern`](../../docs/core_catalog/bindings/db.lm2#L10232)
 
   **Call shape [`mongoc_transaction_opts_get_write_concern`](../../docs/core_catalog/bindings/db.lm2#L10232):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_transaction_opts_get_write_concern(input_opts)
+  db.document\mongo_c_driver\mongoc_transaction_opts_get_write_concern(input_opts)
   ```
 
   **C implementation:** [mongoc-client-session.c:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=en#line-356)
@@ -731,12 +731,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\document\mongoc_transaction_opts_new`](../../docs/core_catalog/bindings/db.lm2#L8349)
+- [`db.document\mongoc_transaction_opts_new`](../../docs/core_catalog/bindings/db.lm2#L8349)
 
   **Call shape [`mongoc_transaction_opts_new`](../../docs/core_catalog/bindings/db.lm2#L8349):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_transaction_opts_new()
+  db.document\mongo_c_driver\mongoc_transaction_opts_new()
   ```
 
   **C implementation:** [mongoc-client-session.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=en#line-271)
@@ -749,12 +749,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\document\mongoc_transaction_opts_set_max_commit_time_ms`](../../docs/core_catalog/bindings/db.lm2#L7514)
+- [`db.document\mongoc_transaction_opts_set_max_commit_time_ms`](../../docs/core_catalog/bindings/db.lm2#L7514)
 
   **Call shape [`mongoc_transaction_opts_set_max_commit_time_ms`](../../docs/core_catalog/bindings/db.lm2#L7514):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_transaction_opts_set_max_commit_time_ms(input_opts input_max_commit_time_ms)
+  db.document\mongo_c_driver\mongoc_transaction_opts_set_max_commit_time_ms(input_opts input_max_commit_time_ms)
   ```
 
   **C implementation:** [mongoc-client-session.c:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=en#line-314)
@@ -767,12 +767,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\document\mongoc_transaction_opts_set_read_concern`](../../docs/core_catalog/bindings/db.lm2#L7526)
+- [`db.document\mongoc_transaction_opts_set_read_concern`](../../docs/core_catalog/bindings/db.lm2#L7526)
 
   **Call shape [`mongoc_transaction_opts_set_read_concern`](../../docs/core_catalog/bindings/db.lm2#L7526):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_transaction_opts_set_read_concern(input_opts input_read_concern)
+  db.document\mongo_c_driver\mongoc_transaction_opts_set_read_concern(input_opts input_read_concern)
   ```
 
   **C implementation:** [mongoc-client-session.c:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=en#line-330)
@@ -785,12 +785,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\document\mongoc_transaction_opts_set_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L7538)
+- [`db.document\mongoc_transaction_opts_set_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L7538)
 
   **Call shape [`mongoc_transaction_opts_set_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L7538):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_transaction_opts_set_read_prefs(input_opts input_read_prefs)
+  db.document\mongo_c_driver\mongoc_transaction_opts_set_read_prefs(input_opts input_read_prefs)
   ```
 
   **C implementation:** [mongoc-client-session.c:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=en#line-364)
@@ -803,12 +803,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\document\mongoc_transaction_opts_set_write_concern`](../../docs/core_catalog/bindings/db.lm2#L7550)
+- [`db.document\mongoc_transaction_opts_set_write_concern`](../../docs/core_catalog/bindings/db.lm2#L7550)
 
   **Call shape [`mongoc_transaction_opts_set_write_concern`](../../docs/core_catalog/bindings/db.lm2#L7550):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_transaction_opts_set_write_concern(input_opts input_write_concern)
+  db.document\mongo_c_driver\mongoc_transaction_opts_set_write_concern(input_opts input_write_concern)
   ```
 
   **C implementation:** [mongoc-client-session.c:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=en#line-347)
@@ -829,7 +829,7 @@ A session connects commands and transactions. Read concern specifies requirement
 | `read_concern`, `rc` | Session/transaction options or read/write requirements. Configure the object before starting a transaction or attach it to a client/database. |
 | `level`, `doc` | Read level, required write acknowledgment or replica selection. Write timeout uses milliseconds; permitted staleness uses seconds. doc receives the settings’ BSON representation. |
 
-- [`db\document\mongoc_client_get_read_concern`](../../docs/core_catalog/bindings/db.lm2#L9569)
+- [`db.document\mongoc_client_get_read_concern`](../../docs/core_catalog/bindings/db.lm2#L9569)
 
   --------------------------------------------------------------------------
 
@@ -843,7 +843,7 @@ A session connects commands and transactions. Read concern specifies requirement
   **Call shape [`mongoc_client_get_read_concern`](../../docs/core_catalog/bindings/db.lm2#L9569):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_get_read_concern(input_client)
+  db.document\mongo_c_driver\mongoc_client_get_read_concern(input_client)
   ```
 
   <details>
@@ -865,7 +865,7 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_set_read_concern`](../../docs/core_catalog/bindings/db.lm2#L5188)
+- [`db.document\mongoc_client_set_read_concern`](../../docs/core_catalog/bindings/db.lm2#L5188)
 
   --------------------------------------------------------------------------
 
@@ -879,7 +879,7 @@ A session connects commands and transactions. Read concern specifies requirement
   **Call shape [`mongoc_client_set_read_concern`](../../docs/core_catalog/bindings/db.lm2#L5188):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_set_read_concern(input_client input_read_concern)
+  db.document\mongo_c_driver\mongoc_client_set_read_concern(input_client input_read_concern)
   ```
 
   <details>
@@ -901,7 +901,7 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_database_get_read_concern`](../../docs/core_catalog/bindings/db.lm2#L9720)
+- [`db.document\mongoc_database_get_read_concern`](../../docs/core_catalog/bindings/db.lm2#L9720)
 
   --------------------------------------------------------------------------
 
@@ -915,7 +915,7 @@ A session connects commands and transactions. Read concern specifies requirement
   **Call shape [`mongoc_database_get_read_concern`](../../docs/core_catalog/bindings/db.lm2#L9720):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_get_read_concern(input_database)
+  db.document\mongo_c_driver\mongoc_database_get_read_concern(input_database)
   ```
 
   <details>
@@ -937,7 +937,7 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_database_set_read_concern`](../../docs/core_catalog/bindings/db.lm2#L6427)
+- [`db.document\mongoc_database_set_read_concern`](../../docs/core_catalog/bindings/db.lm2#L6427)
 
   --------------------------------------------------------------------------
 
@@ -951,7 +951,7 @@ A session connects commands and transactions. Read concern specifies requirement
   **Call shape [`mongoc_database_set_read_concern`](../../docs/core_catalog/bindings/db.lm2#L6427):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_set_read_concern(input_database input_read_concern)
+  db.document\mongo_c_driver\mongoc_database_set_read_concern(input_database input_read_concern)
   ```
 
   <details>
@@ -973,14 +973,14 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_read_concern_append`](../../docs/core_catalog/bindings/db.lm2#L7003)
+- [`db.document\mongoc_read_concern_append`](../../docs/core_catalog/bindings/db.lm2#L7003)
 
   mongoc_read_concern_append:
 
   **Call shape [`mongoc_read_concern_append`](../../docs/core_catalog/bindings/db.lm2#L7003):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_read_concern_append(input_read_concern input_doc)
+  db.document\mongo_c_driver\mongoc_read_concern_append(input_read_concern input_doc)
   ```
 
   **C implementation:** [mongoc-read-concern.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-read-concern.c&lang=en#line-129)
@@ -993,12 +993,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_read_concern_copy`](../../docs/core_catalog/bindings/db.lm2#L9906)
+- [`db.document\mongoc_read_concern_copy`](../../docs/core_catalog/bindings/db.lm2#L9906)
 
   **Call shape [`mongoc_read_concern_copy`](../../docs/core_catalog/bindings/db.lm2#L9906):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_read_concern_copy(input_read_concern)
+  db.document\mongo_c_driver\mongoc_read_concern_copy(input_read_concern)
   ```
 
   **C implementation:** [mongoc-read-concern.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-read-concern.c&lang=en#line-52)
@@ -1011,14 +1011,14 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_read_concern_destroy`](../../docs/core_catalog/bindings/db.lm2#L11282)
+- [`db.document\mongoc_read_concern_destroy`](../../docs/core_catalog/bindings/db.lm2#L11282)
 
   mongoc_read_concern_destroy:
 
   **Call shape [`mongoc_read_concern_destroy`](../../docs/core_catalog/bindings/db.lm2#L11282):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_read_concern_destroy(input_read_concern)
+  db.document\mongo_c_driver\mongoc_read_concern_destroy(input_read_concern)
   ```
 
   **C implementation:** [mongoc-read-concern.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-read-concern.c&lang=en#line-72)
@@ -1031,12 +1031,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_read_concern_get_level`](../../docs/core_catalog/bindings/db.lm2#L9885)
+- [`db.document\mongoc_read_concern_get_level`](../../docs/core_catalog/bindings/db.lm2#L9885)
 
   **Call shape [`mongoc_read_concern_get_level`](../../docs/core_catalog/bindings/db.lm2#L9885):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_read_concern_get_level(input_read_concern)
+  db.document\mongo_c_driver\mongoc_read_concern_get_level(input_read_concern)
   ```
 
   **C implementation:** [mongoc-read-concern.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-read-concern.c&lang=en#line-83)
@@ -1049,14 +1049,14 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_read_concern_is_default`](../../docs/core_catalog/bindings/db.lm2#L9896)
+- [`db.document\mongoc_read_concern_is_default`](../../docs/core_catalog/bindings/db.lm2#L9896)
 
   mongoc_read_concern_is_default:
 
   **Call shape [`mongoc_read_concern_is_default`](../../docs/core_catalog/bindings/db.lm2#L9896):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_read_concern_is_default(input_read_concern)
+  db.document\mongo_c_driver\mongoc_read_concern_is_default(input_read_concern)
   ```
 
   <a id="worked-capi_f105d281b8fd6478"></a>
@@ -1066,7 +1066,7 @@ A session connects commands and transactions. Read concern specifies requirement
 
   ```lm2
   matches :int 0
-  flag :native_bool db\document\mongo_c_driver\mongoc_read_concern_is_default(read_concern)
+  flag :native_bool db.document\mongo_c_driver\mongoc_read_concern_is_default(read_concern)
   if: flag
       matches += 1
   ```
@@ -1083,7 +1083,7 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_read_concern_new`](../../docs/core_catalog/bindings/db.lm2#L8325)
+- [`db.document\mongoc_read_concern_new`](../../docs/core_catalog/bindings/db.lm2#L8325)
 
   mongoc_read_concern_new:
 
@@ -1093,7 +1093,7 @@ A session connects commands and transactions. Read concern specifies requirement
   **Call shape [`mongoc_read_concern_new`](../../docs/core_catalog/bindings/db.lm2#L8325):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_read_concern_new()
+  db.document\mongo_c_driver\mongoc_read_concern_new()
   ```
 
   <details>
@@ -1113,14 +1113,14 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_read_concern_set_level`](../../docs/core_catalog/bindings/db.lm2#L6989)
+- [`db.document\mongoc_read_concern_set_level`](../../docs/core_catalog/bindings/db.lm2#L6989)
 
   mongoc_read_concern_set_level:
 
   **Call shape [`mongoc_read_concern_set_level`](../../docs/core_catalog/bindings/db.lm2#L6989):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_read_concern_set_level(input_read_concern input_level)
+  db.document\mongo_c_driver\mongoc_read_concern_set_level(input_read_concern input_level)
   ```
 
   **C implementation:** [mongoc-read-concern.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-read-concern.c&lang=en#line-106)
@@ -1133,12 +1133,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_uri_get_read_concern`](../../docs/core_catalog/bindings/db.lm2#L10364)
+- [`db.document\mongoc_uri_get_read_concern`](../../docs/core_catalog/bindings/db.lm2#L10364)
 
   **Call shape [`mongoc_uri_get_read_concern`](../../docs/core_catalog/bindings/db.lm2#L10364):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_read_concern(input_uri)
+  db.document\mongo_c_driver\mongoc_uri_get_read_concern(input_uri)
   ```
 
   **C implementation:** [mongoc-uri.c:2862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-2862)
@@ -1151,12 +1151,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_uri_set_read_concern`](../../docs/core_catalog/bindings/db.lm2#L7725)
+- [`db.document\mongoc_uri_set_read_concern`](../../docs/core_catalog/bindings/db.lm2#L7725)
 
   **Call shape [`mongoc_uri_set_read_concern`](../../docs/core_catalog/bindings/db.lm2#L7725):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_set_read_concern(input_uri input_rc)
+  db.document\mongo_c_driver\mongoc_uri_set_read_concern(input_uri input_rc)
   ```
 
   **C implementation:** [mongoc-uri.c:2871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-2871)
@@ -1177,7 +1177,7 @@ A session connects commands and transactions. Read concern specifies requirement
 | `write_concern`, `wc` | Session/transaction options or read/write requirements. Configure the object before starting a transaction or attach it to a client/database. |
 | `wtimeout_msec`, `journal`, `w`, `tag`, `doc` | Read level, required write acknowledgment or replica selection. Write timeout uses milliseconds; permitted staleness uses seconds. doc receives the settings’ BSON representation. |
 
-- [`db\document\mongoc_client_get_write_concern`](../../docs/core_catalog/bindings/db.lm2#L9607)
+- [`db.document\mongoc_client_get_write_concern`](../../docs/core_catalog/bindings/db.lm2#L9607)
 
   --------------------------------------------------------------------------
 
@@ -1191,7 +1191,7 @@ A session connects commands and transactions. Read concern specifies requirement
   **Call shape [`mongoc_client_get_write_concern`](../../docs/core_catalog/bindings/db.lm2#L9607):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_get_write_concern(input_client)
+  db.document\mongo_c_driver\mongoc_client_get_write_concern(input_client)
   ```
 
   <details>
@@ -1213,7 +1213,7 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_set_write_concern`](../../docs/core_catalog/bindings/db.lm2#L5280)
+- [`db.document\mongoc_client_set_write_concern`](../../docs/core_catalog/bindings/db.lm2#L5280)
 
   --------------------------------------------------------------------------
 
@@ -1227,7 +1227,7 @@ A session connects commands and transactions. Read concern specifies requirement
   **Call shape [`mongoc_client_set_write_concern`](../../docs/core_catalog/bindings/db.lm2#L5280):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_set_write_concern(input_client input_write_concern)
+  db.document\mongo_c_driver\mongoc_client_set_write_concern(input_client input_write_concern)
   ```
 
   <details>
@@ -1249,7 +1249,7 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_database_get_write_concern`](../../docs/core_catalog/bindings/db.lm2#L9743)
+- [`db.document\mongoc_database_get_write_concern`](../../docs/core_catalog/bindings/db.lm2#L9743)
 
   --------------------------------------------------------------------------
 
@@ -1263,7 +1263,7 @@ A session connects commands and transactions. Read concern specifies requirement
   **Call shape [`mongoc_database_get_write_concern`](../../docs/core_catalog/bindings/db.lm2#L9743):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_get_write_concern(input_database)
+  db.document\mongo_c_driver\mongoc_database_get_write_concern(input_database)
   ```
 
   <details>
@@ -1285,7 +1285,7 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_database_set_write_concern`](../../docs/core_catalog/bindings/db.lm2#L6457)
+- [`db.document\mongoc_database_set_write_concern`](../../docs/core_catalog/bindings/db.lm2#L6457)
 
   --------------------------------------------------------------------------
 
@@ -1299,7 +1299,7 @@ A session connects commands and transactions. Read concern specifies requirement
   **Call shape [`mongoc_database_set_write_concern`](../../docs/core_catalog/bindings/db.lm2#L6457):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_set_write_concern(input_database input_write_concern)
+  db.document\mongo_c_driver\mongoc_database_set_write_concern(input_database input_write_concern)
   ```
 
   <details>
@@ -1321,12 +1321,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_uri_get_write_concern`](../../docs/core_catalog/bindings/db.lm2#L10384)
+- [`db.document\mongoc_uri_get_write_concern`](../../docs/core_catalog/bindings/db.lm2#L10384)
 
   **Call shape [`mongoc_uri_get_write_concern`](../../docs/core_catalog/bindings/db.lm2#L10384):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_write_concern(input_uri)
+  db.document\mongo_c_driver\mongoc_uri_get_write_concern(input_uri)
   ```
 
   **C implementation:** [mongoc-uri.c:2882](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-2882)
@@ -1339,12 +1339,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_uri_set_write_concern`](../../docs/core_catalog/bindings/db.lm2#L7751)
+- [`db.document\mongoc_uri_set_write_concern`](../../docs/core_catalog/bindings/db.lm2#L7751)
 
   **Call shape [`mongoc_uri_set_write_concern`](../../docs/core_catalog/bindings/db.lm2#L7751):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_set_write_concern(input_uri input_wc)
+  db.document\mongo_c_driver\mongoc_uri_set_write_concern(input_uri input_wc)
   ```
 
   **C implementation:** [mongoc-uri.c:2891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-2891)
@@ -1357,14 +1357,14 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_write_concern_append`](../../docs/core_catalog/bindings/db.lm2#L7840)
+- [`db.document\mongoc_write_concern_append`](../../docs/core_catalog/bindings/db.lm2#L7840)
 
   mongoc_write_concern_append:
 
   **Call shape [`mongoc_write_concern_append`](../../docs/core_catalog/bindings/db.lm2#L7840):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_append(input_write_concern input_doc)
+  db.document\mongo_c_driver\mongoc_write_concern_append(input_write_concern input_doc)
   ```
 
   **C implementation:** [mongoc-write-concern.c:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=en#line-417)
@@ -1377,12 +1377,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_write_concern_copy`](../../docs/core_catalog/bindings/db.lm2#L10506)
+- [`db.document\mongoc_write_concern_copy`](../../docs/core_catalog/bindings/db.lm2#L10506)
 
   **Call shape [`mongoc_write_concern_copy`](../../docs/core_catalog/bindings/db.lm2#L10506):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_copy(input_write_concern)
+  db.document\mongo_c_driver\mongoc_write_concern_copy(input_write_concern)
   ```
 
   **C implementation:** [mongoc-write-concern.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=en#line-55)
@@ -1395,14 +1395,14 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_write_concern_destroy`](../../docs/core_catalog/bindings/db.lm2#L11543)
+- [`db.document\mongoc_write_concern_destroy`](../../docs/core_catalog/bindings/db.lm2#L11543)
 
   mongoc_write_concern_destroy:
 
   **Call shape [`mongoc_write_concern_destroy`](../../docs/core_catalog/bindings/db.lm2#L11543):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_destroy(input_write_concern)
+  db.document\mongo_c_driver\mongoc_write_concern_destroy(input_write_concern)
   ```
 
   **C implementation:** [mongoc-write-concern.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=en#line-79)
@@ -1415,12 +1415,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_write_concern_get_journal`](../../docs/core_catalog/bindings/db.lm2#L10461)
+- [`db.document\mongoc_write_concern_get_journal`](../../docs/core_catalog/bindings/db.lm2#L10461)
 
   **Call shape [`mongoc_write_concern_get_journal`](../../docs/core_catalog/bindings/db.lm2#L10461):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_get_journal(input_write_concern)
+  db.document\mongo_c_driver\mongoc_write_concern_get_journal(input_write_concern)
   ```
 
   **C implementation:** [mongoc-write-concern.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=en#line-89)
@@ -1433,12 +1433,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_write_concern_get_w`](../../docs/core_catalog/bindings/db.lm2#L10435)
+- [`db.document\mongoc_write_concern_get_w`](../../docs/core_catalog/bindings/db.lm2#L10435)
 
   **Call shape [`mongoc_write_concern_get_w`](../../docs/core_catalog/bindings/db.lm2#L10435):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_get_w(input_write_concern)
+  db.document\mongo_c_driver\mongoc_write_concern_get_w(input_write_concern)
   ```
 
   **C implementation:** [mongoc-write-concern.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=en#line-121)
@@ -1451,12 +1451,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_write_concern_get_wmajority`](../../docs/core_catalog/bindings/db.lm2#L10467)
+- [`db.document\mongoc_write_concern_get_wmajority`](../../docs/core_catalog/bindings/db.lm2#L10467)
 
   **Call shape [`mongoc_write_concern_get_wmajority`](../../docs/core_catalog/bindings/db.lm2#L10467):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_get_wmajority(input_write_concern)
+  db.document\mongo_c_driver\mongoc_write_concern_get_wmajority(input_write_concern)
   ```
 
   **C implementation:** [mongoc-write-concern.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=en#line-185)
@@ -1469,12 +1469,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_write_concern_get_wtag`](../../docs/core_catalog/bindings/db.lm2#L10425)
+- [`db.document\mongoc_write_concern_get_wtag`](../../docs/core_catalog/bindings/db.lm2#L10425)
 
   **Call shape [`mongoc_write_concern_get_wtag`](../../docs/core_catalog/bindings/db.lm2#L10425):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_get_wtag(input_write_concern)
+  db.document\mongo_c_driver\mongoc_write_concern_get_wtag(input_write_concern)
   ```
 
   **C implementation:** [mongoc-write-concern.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=en#line-218)
@@ -1487,12 +1487,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_write_concern_get_wtimeout`](../../docs/core_catalog/bindings/db.lm2#L10441)
+- [`db.document\mongoc_write_concern_get_wtimeout`](../../docs/core_catalog/bindings/db.lm2#L10441)
 
   **Call shape [`mongoc_write_concern_get_wtimeout`](../../docs/core_catalog/bindings/db.lm2#L10441):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_get_wtimeout(input_write_concern)
+  db.document\mongo_c_driver\mongoc_write_concern_get_wtimeout(input_write_concern)
   ```
 
   **C implementation:** [mongoc-write-concern.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=en#line-152)
@@ -1505,12 +1505,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_write_concern_get_wtimeout_int64`](../../docs/core_catalog/bindings/db.lm2#L10451)
+- [`db.document\mongoc_write_concern_get_wtimeout_int64`](../../docs/core_catalog/bindings/db.lm2#L10451)
 
   **Call shape [`mongoc_write_concern_get_wtimeout_int64`](../../docs/core_catalog/bindings/db.lm2#L10451):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_get_wtimeout_int64(input_write_concern)
+  db.document\mongo_c_driver\mongoc_write_concern_get_wtimeout_int64(input_write_concern)
   ```
 
   **C implementation:** [mongoc-write-concern.c:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=en#line-158)
@@ -1523,7 +1523,7 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_write_concern_is_acknowledged`](../../docs/core_catalog/bindings/db.lm2#L10475)
+- [`db.document\mongoc_write_concern_is_acknowledged`](../../docs/core_catalog/bindings/db.lm2#L10475)
 
   mongoc_write_concern_is_acknowledged:
 
@@ -1532,7 +1532,7 @@ A session connects commands and transactions. Read concern specifies requirement
   **Call shape [`mongoc_write_concern_is_acknowledged`](../../docs/core_catalog/bindings/db.lm2#L10475):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_is_acknowledged(input_write_concern)
+  db.document\mongo_c_driver\mongoc_write_concern_is_acknowledged(input_write_concern)
   ```
 
   **C implementation:** [mongoc-write-concern.c:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=en#line-325)
@@ -1545,14 +1545,14 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_write_concern_is_default`](../../docs/core_catalog/bindings/db.lm2#L10482)
+- [`db.document\mongoc_write_concern_is_default`](../../docs/core_catalog/bindings/db.lm2#L10482)
 
   mongoc_write_concern_is_default:
 
   **Call shape [`mongoc_write_concern_is_default`](../../docs/core_catalog/bindings/db.lm2#L10482):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_is_default(input_write_concern)
+  db.document\mongo_c_driver\mongoc_write_concern_is_default(input_write_concern)
   ```
 
   **C implementation:** [mongoc-write-concern.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=en#line-268)
@@ -1565,7 +1565,7 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_write_concern_is_valid`](../../docs/core_catalog/bindings/db.lm2#L10490)
+- [`db.document\mongoc_write_concern_is_valid`](../../docs/core_catalog/bindings/db.lm2#L10490)
 
   mongoc_write_concern_is_valid:
 
@@ -1574,7 +1574,7 @@ A session connects commands and transactions. Read concern specifies requirement
   **Call shape [`mongoc_write_concern_is_valid`](../../docs/core_catalog/bindings/db.lm2#L10490):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_is_valid(input_write_concern)
+  db.document\mongo_c_driver\mongoc_write_concern_is_valid(input_write_concern)
   ```
 
   <a id="worked-capi_f7ded853716b9051"></a>
@@ -1584,7 +1584,7 @@ A session connects commands and transactions. Read concern specifies requirement
 
   ```lm2
   matches :int 0
-  flag :native_bool db\document\mongo_c_driver\mongoc_write_concern_is_valid(write_concern)
+  flag :native_bool db.document\mongo_c_driver\mongoc_write_concern_is_valid(write_concern)
   if: flag
       matches += 1
   ```
@@ -1601,12 +1601,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_write_concern_journal_is_set`](../../docs/core_catalog/bindings/db.lm2#L10496)
+- [`db.document\mongoc_write_concern_journal_is_set`](../../docs/core_catalog/bindings/db.lm2#L10496)
 
   **Call shape [`mongoc_write_concern_journal_is_set`](../../docs/core_catalog/bindings/db.lm2#L10496):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_journal_is_set(input_write_concern)
+  db.document\mongo_c_driver\mongoc_write_concern_journal_is_set(input_write_concern)
   ```
 
   **C implementation:** [mongoc-write-concern.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=en#line-96)
@@ -1619,7 +1619,7 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_write_concern_new`](../../docs/core_catalog/bindings/db.lm2#L8359)
+- [`db.document\mongoc_write_concern_new`](../../docs/core_catalog/bindings/db.lm2#L8359)
 
   mongoc_write_concern_new:
 
@@ -1629,7 +1629,7 @@ A session connects commands and transactions. Read concern specifies requirement
   **Call shape [`mongoc_write_concern_new`](../../docs/core_catalog/bindings/db.lm2#L8359):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_new()
+  db.document\mongo_c_driver\mongoc_write_concern_new()
   ```
 
   <details>
@@ -1649,14 +1649,14 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_write_concern_set_journal`](../../docs/core_catalog/bindings/db.lm2#L7826)
+- [`db.document\mongoc_write_concern_set_journal`](../../docs/core_catalog/bindings/db.lm2#L7826)
 
   mongoc_write_concern_set_journal:
 
   **Call shape [`mongoc_write_concern_set_journal`](../../docs/core_catalog/bindings/db.lm2#L7826):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_set_journal(input_write_concern input_journal)
+  db.document\mongo_c_driver\mongoc_write_concern_set_journal(input_write_concern input_journal)
   ```
 
   **C implementation:** [mongoc-write-concern.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=en#line-111)
@@ -1669,14 +1669,14 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_write_concern_set_w`](../../docs/core_catalog/bindings/db.lm2#L7778)
+- [`db.document\mongoc_write_concern_set_w`](../../docs/core_catalog/bindings/db.lm2#L7778)
 
   mongoc_write_concern_set_w:
 
   **Call shape [`mongoc_write_concern_set_w`](../../docs/core_catalog/bindings/db.lm2#L7778):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_set_w(input_write_concern input_w)
+  db.document\mongo_c_driver\mongoc_write_concern_set_w(input_write_concern input_w)
   ```
 
   **C implementation:** [mongoc-write-concern.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=en#line-139)
@@ -1689,14 +1689,14 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_write_concern_set_wmajority`](../../docs/core_catalog/bindings/db.lm2#L7792)
+- [`db.document\mongoc_write_concern_set_wmajority`](../../docs/core_catalog/bindings/db.lm2#L7792)
 
   mongoc_write_concern_set_wmajority:
 
   **Call shape [`mongoc_write_concern_set_wmajority`](../../docs/core_catalog/bindings/db.lm2#L7792):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_set_wmajority(input_write_concern input_wtimeout_msec)
+  db.document\mongo_c_driver\mongoc_write_concern_set_wmajority(input_write_concern input_wtimeout_msec)
   ```
 
   **C implementation:** [mongoc-write-concern.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=en#line-204)
@@ -1709,12 +1709,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_write_concern_set_wtag`](../../docs/core_catalog/bindings/db.lm2#L7763)
+- [`db.document\mongoc_write_concern_set_wtag`](../../docs/core_catalog/bindings/db.lm2#L7763)
 
   **Call shape [`mongoc_write_concern_set_wtag`](../../docs/core_catalog/bindings/db.lm2#L7763):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_set_wtag(input_write_concern input_tag)
+  db.document\mongo_c_driver\mongoc_write_concern_set_wtag(input_write_concern input_tag)
   ```
 
   **C implementation:** [mongoc-write-concern.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=en#line-230)
@@ -1727,12 +1727,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_write_concern_set_wtimeout`](../../docs/core_catalog/bindings/db.lm2#L7800)
+- [`db.document\mongoc_write_concern_set_wtimeout`](../../docs/core_catalog/bindings/db.lm2#L7800)
 
   **Call shape [`mongoc_write_concern_set_wtimeout`](../../docs/core_catalog/bindings/db.lm2#L7800):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_set_wtimeout(input_write_concern input_wtimeout_msec)
+  db.document\mongo_c_driver\mongoc_write_concern_set_wtimeout(input_write_concern input_wtimeout_msec)
   ```
 
   **C implementation:** [mongoc-write-concern.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=en#line-165)
@@ -1745,12 +1745,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_write_concern_set_wtimeout_int64`](../../docs/core_catalog/bindings/db.lm2#L7813)
+- [`db.document\mongoc_write_concern_set_wtimeout_int64`](../../docs/core_catalog/bindings/db.lm2#L7813)
 
   **Call shape [`mongoc_write_concern_set_wtimeout_int64`](../../docs/core_catalog/bindings/db.lm2#L7813):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_set_wtimeout_int64(input_write_concern input_wtimeout_msec)
+  db.document\mongo_c_driver\mongoc_write_concern_set_wtimeout_int64(input_write_concern input_wtimeout_msec)
   ```
 
   **C implementation:** [mongoc-write-concern.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=en#line-171)
@@ -1771,7 +1771,7 @@ A session connects commands and transactions. Read concern specifies requirement
 | `read_prefs`, `prefs` | Session/transaction options or read/write requirements. Configure the object before starting a transaction or attach it to a client/database. |
 | `tag`, `tags`, `read_mode`, `mode`, `hedge`, `max_staleness_seconds` | Read level, required write acknowledgment or replica selection. Write timeout uses milliseconds; permitted staleness uses seconds. doc receives the settings’ BSON representation. |
 
-- [`db\document\mongoc_client_get_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L9581)
+- [`db.document\mongoc_client_get_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L9581)
 
   --------------------------------------------------------------------------
 
@@ -1785,7 +1785,7 @@ A session connects commands and transactions. Read concern specifies requirement
   **Call shape [`mongoc_client_get_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L9581):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_get_read_prefs(input_client)
+  db.document\mongo_c_driver\mongoc_client_get_read_prefs(input_client)
   ```
 
   <details>
@@ -1807,7 +1807,7 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_set_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L5203)
+- [`db.document\mongoc_client_set_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L5203)
 
   --------------------------------------------------------------------------
 
@@ -1821,7 +1821,7 @@ A session connects commands and transactions. Read concern specifies requirement
   **Call shape [`mongoc_client_set_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L5203):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_set_read_prefs(input_client input_read_prefs)
+  db.document\mongo_c_driver\mongoc_client_set_read_prefs(input_client input_read_prefs)
   ```
 
   <details>
@@ -1843,12 +1843,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_database_get_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L9730)
+- [`db.document\mongoc_database_get_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L9730)
 
   **Call shape [`mongoc_database_get_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L9730):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_get_read_prefs(input_database)
+  db.document\mongo_c_driver\mongoc_database_get_read_prefs(input_database)
   ```
 
   **C implementation:** [mongoc-database.c:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=en#line-464)
@@ -1861,7 +1861,7 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_database_set_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L6442)
+- [`db.document\mongoc_database_set_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L6442)
 
   --------------------------------------------------------------------------
 
@@ -1875,7 +1875,7 @@ A session connects commands and transactions. Read concern specifies requirement
   **Call shape [`mongoc_database_set_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L6442):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_set_read_prefs(input_database input_read_prefs)
+  db.document\mongo_c_driver\mongoc_database_set_read_prefs(input_database input_read_prefs)
   ```
 
   <details>
@@ -1897,12 +1897,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_read_prefs_add_tag`](../../docs/core_catalog/bindings/db.lm2#L7040)
+- [`db.document\mongoc_read_prefs_add_tag`](../../docs/core_catalog/bindings/db.lm2#L7040)
 
   **Call shape [`mongoc_read_prefs_add_tag`](../../docs/core_catalog/bindings/db.lm2#L7040):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_read_prefs_add_tag(input_read_prefs input_tag)
+  db.document\mongo_c_driver\mongoc_read_prefs_add_tag(input_read_prefs input_tag)
   ```
 
   **C implementation:** [mongoc-read-prefs.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-read-prefs.c&lang=en#line-82)
@@ -1915,12 +1915,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_read_prefs_copy`](../../docs/core_catalog/bindings/db.lm2#L9957)
+- [`db.document\mongoc_read_prefs_copy`](../../docs/core_catalog/bindings/db.lm2#L9957)
 
   **Call shape [`mongoc_read_prefs_copy`](../../docs/core_catalog/bindings/db.lm2#L9957):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_read_prefs_copy(input_read_prefs)
+  db.document\mongo_c_driver\mongoc_read_prefs_copy(input_read_prefs)
   ```
 
   **C implementation:** [mongoc-read-prefs.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-read-prefs.c&lang=en#line-183)
@@ -1933,12 +1933,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_read_prefs_destroy`](../../docs/core_catalog/bindings/db.lm2#L11292)
+- [`db.document\mongoc_read_prefs_destroy`](../../docs/core_catalog/bindings/db.lm2#L11292)
 
   **Call shape [`mongoc_read_prefs_destroy`](../../docs/core_catalog/bindings/db.lm2#L11292):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_read_prefs_destroy(input_read_prefs)
+  db.document\mongo_c_driver\mongoc_read_prefs_destroy(input_read_prefs)
   ```
 
   **C implementation:** [mongoc-read-prefs.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-read-prefs.c&lang=en#line-172)
@@ -1951,7 +1951,7 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_read_prefs_get_hedge`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_3cabf8d54f87447c)
+- [`db.document\mongoc_read_prefs_get_hedge`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_3cabf8d54f87447c)
 
   **Call form `mongoc_read_prefs_get_hedge`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
@@ -1965,12 +1965,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_read_prefs_get_max_staleness_seconds`](../../docs/core_catalog/bindings/db.lm2#L9917)
+- [`db.document\mongoc_read_prefs_get_max_staleness_seconds`](../../docs/core_catalog/bindings/db.lm2#L9917)
 
   **Call shape [`mongoc_read_prefs_get_max_staleness_seconds`](../../docs/core_catalog/bindings/db.lm2#L9917):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_read_prefs_get_max_staleness_seconds(input_read_prefs)
+  db.document\mongo_c_driver\mongoc_read_prefs_get_max_staleness_seconds(input_read_prefs)
   ```
 
   **C implementation:** [mongoc-read-prefs.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-read-prefs.c&lang=en#line-106)
@@ -1983,12 +1983,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_read_prefs_get_mode`](../../docs/core_catalog/bindings/db.lm2#L9927)
+- [`db.document\mongoc_read_prefs_get_mode`](../../docs/core_catalog/bindings/db.lm2#L9927)
 
   **Call shape [`mongoc_read_prefs_get_mode`](../../docs/core_catalog/bindings/db.lm2#L9927):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_read_prefs_get_mode(input_read_prefs)
+  db.document\mongo_c_driver\mongoc_read_prefs_get_mode(input_read_prefs)
   ```
 
   **C implementation:** [mongoc-read-prefs.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-read-prefs.c&lang=en#line-42)
@@ -2001,12 +2001,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_read_prefs_get_tags`](../../docs/core_catalog/bindings/db.lm2#L9947)
+- [`db.document\mongoc_read_prefs_get_tags`](../../docs/core_catalog/bindings/db.lm2#L9947)
 
   **Call shape [`mongoc_read_prefs_get_tags`](../../docs/core_catalog/bindings/db.lm2#L9947):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_read_prefs_get_tags(input_read_prefs)
+  db.document\mongo_c_driver\mongoc_read_prefs_get_tags(input_read_prefs)
   ```
 
   **C implementation:** [mongoc-read-prefs.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-read-prefs.c&lang=en#line-59)
@@ -2019,12 +2019,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_read_prefs_is_valid`](../../docs/core_catalog/bindings/db.lm2#L9937)
+- [`db.document\mongoc_read_prefs_is_valid`](../../docs/core_catalog/bindings/db.lm2#L9937)
 
   **Call shape [`mongoc_read_prefs_is_valid`](../../docs/core_catalog/bindings/db.lm2#L9937):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_read_prefs_is_valid(input_read_prefs)
+  db.document\mongo_c_driver\mongoc_read_prefs_is_valid(input_read_prefs)
   ```
 
   <a id="worked-capi_3c162ebeb3f361db"></a>
@@ -2034,7 +2034,7 @@ A session connects commands and transactions. Read concern specifies requirement
 
   ```lm2
   matches :int 0
-  flag :native_bool db\document\mongo_c_driver\mongoc_read_prefs_is_valid(read_prefs)
+  flag :native_bool db.document\mongo_c_driver\mongoc_read_prefs_is_valid(read_prefs)
   if: flag
       matches += 1
   ```
@@ -2051,12 +2051,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_read_prefs_new`](../../docs/core_catalog/bindings/db.lm2#L8014)
+- [`db.document\mongoc_read_prefs_new`](../../docs/core_catalog/bindings/db.lm2#L8014)
 
   **Call shape [`mongoc_read_prefs_new`](../../docs/core_catalog/bindings/db.lm2#L8014):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_read_prefs_new(input_read_mode)
+  db.document\mongo_c_driver\mongoc_read_prefs_new(input_read_mode)
   ```
 
   **C implementation:** [mongoc-read-prefs.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-read-prefs.c&lang=en#line-27)
@@ -2069,7 +2069,7 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_read_prefs_set_hedge`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_8529bcffcb548468)
+- [`db.document\mongoc_read_prefs_set_hedge`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_8529bcffcb548468)
 
   **Call form `mongoc_read_prefs_set_hedge`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
@@ -2083,12 +2083,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_read_prefs_set_max_staleness_seconds`](../../docs/core_catalog/bindings/db.lm2#L7015)
+- [`db.document\mongoc_read_prefs_set_max_staleness_seconds`](../../docs/core_catalog/bindings/db.lm2#L7015)
 
   **Call shape [`mongoc_read_prefs_set_max_staleness_seconds`](../../docs/core_catalog/bindings/db.lm2#L7015):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_read_prefs_set_max_staleness_seconds(input_read_prefs input_max_staleness_seconds)
+  db.document\mongo_c_driver\mongoc_read_prefs_set_max_staleness_seconds(input_read_prefs input_max_staleness_seconds)
   ```
 
   **C implementation:** [mongoc-read-prefs.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-read-prefs.c&lang=en#line-115)
@@ -2101,12 +2101,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_read_prefs_set_mode`](../../docs/core_catalog/bindings/db.lm2#L7027)
+- [`db.document\mongoc_read_prefs_set_mode`](../../docs/core_catalog/bindings/db.lm2#L7027)
 
   **Call shape [`mongoc_read_prefs_set_mode`](../../docs/core_catalog/bindings/db.lm2#L7027):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_read_prefs_set_mode(input_read_prefs input_mode)
+  db.document\mongo_c_driver\mongoc_read_prefs_set_mode(input_read_prefs input_mode)
   ```
 
   **C implementation:** [mongoc-read-prefs.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-read-prefs.c&lang=en#line-49)
@@ -2119,12 +2119,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_read_prefs_set_tags`](../../docs/core_catalog/bindings/db.lm2#L7052)
+- [`db.document\mongoc_read_prefs_set_tags`](../../docs/core_catalog/bindings/db.lm2#L7052)
 
   **Call shape [`mongoc_read_prefs_set_tags`](../../docs/core_catalog/bindings/db.lm2#L7052):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_read_prefs_set_tags(input_read_prefs input_tags)
+  db.document\mongo_c_driver\mongoc_read_prefs_set_tags(input_read_prefs input_tags)
   ```
 
   **C implementation:** [mongoc-read-prefs.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-read-prefs.c&lang=en#line-67)
@@ -2137,12 +2137,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_uri_get_read_prefs_t`](../../docs/core_catalog/bindings/db.lm2#L10374)
+- [`db.document\mongoc_uri_get_read_prefs_t`](../../docs/core_catalog/bindings/db.lm2#L10374)
 
   **Call shape [`mongoc_uri_get_read_prefs_t`](../../docs/core_catalog/bindings/db.lm2#L10374):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_read_prefs_t(input_uri)
+  db.document\mongo_c_driver\mongoc_uri_get_read_prefs_t(input_uri)
   ```
 
   **C implementation:** [mongoc-uri.c:2842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-2842)
@@ -2155,12 +2155,12 @@ A session connects commands and transactions. Read concern specifies requirement
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_uri_set_read_prefs_t`](../../docs/core_catalog/bindings/db.lm2#L7738)
+- [`db.document\mongoc_uri_set_read_prefs_t`](../../docs/core_catalog/bindings/db.lm2#L7738)
 
   **Call shape [`mongoc_uri_set_read_prefs_t`](../../docs/core_catalog/bindings/db.lm2#L7738):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_set_read_prefs_t(input_uri input_prefs)
+  db.document\mongo_c_driver\mongoc_uri_set_read_prefs_t(input_uri input_prefs)
   ```
 
   **C implementation:** [mongoc-uri.c:2851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-2851)

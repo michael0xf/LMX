@@ -6,7 +6,7 @@ Buffers and stream I/O — the Libevent library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `net\event`.
+Group: `net.event`.
 
 An evbuffer stores a byte sequence, while a bufferevent connects input and output buffers to communication events. Consume input from its buffer and queue output in its buffer; watermarks and rate limits control pending work.
 
@@ -28,14 +28,14 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
 | `read_rate`, `write_rate`, `read_burst`, `write_burst`, `tick_len`, `share`, `decr` | Rate gives bytes per tick_len; burst gives bucket capacity in bytes. Share is the group’s minimum byte share. Decr subtracts bytes from the available limit; a negative value increases it. |
 | `total_read_out`, `total_written_out` | Output totals of bytes read and written by the group. |
 
-- [`net\event\bufferevent_add_to_rate_limit_group`](../../docs/core_catalog/bindings/net.lm2#L11121)
+- [`net.event\bufferevent_add_to_rate_limit_group`](../../docs/core_catalog/bindings/net.lm2#L11121)
 
   Add 'bev' to the list of bufferevents whose aggregate reading and writing is restricted by 'g'. If 'g' is NULL, remove 'bev' from its current group.
 
   **Call shape [`bufferevent_add_to_rate_limit_group`](../../docs/core_catalog/bindings/net.lm2#L11121):**
 
   ```lm2
-  net\event\libevent\bufferevent_add_to_rate_limit_group(input_bev input_g)
+  net.event\libevent\bufferevent_add_to_rate_limit_group(input_bev input_g)
   ```
 
   <details>
@@ -59,12 +59,12 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_decrement_read_limit`](../../docs/core_catalog/bindings/net.lm2#L10919)
+- [`net.event\bufferevent_decrement_read_limit`](../../docs/core_catalog/bindings/net.lm2#L10919)
 
   **Call shape [`bufferevent_decrement_read_limit`](../../docs/core_catalog/bindings/net.lm2#L10919):**
 
   ```lm2
-  net\event\libevent\bufferevent_decrement_read_limit(input_bev input_decr)
+  net.event\libevent\bufferevent_decrement_read_limit(input_bev input_decr)
   ```
 
   **C implementation:** [bufferevent_ratelim.c:969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-969)
@@ -77,12 +77,12 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_decrement_write_limit`](../../docs/core_catalog/bindings/net.lm2#L10925)
+- [`net.event\bufferevent_decrement_write_limit`](../../docs/core_catalog/bindings/net.lm2#L10925)
 
   **Call shape [`bufferevent_decrement_write_limit`](../../docs/core_catalog/bindings/net.lm2#L10925):**
 
   ```lm2
-  net\event\libevent\bufferevent_decrement_write_limit(input_bev input_decr)
+  net.event\libevent\bufferevent_decrement_write_limit(input_bev input_decr)
   ```
 
   **C implementation:** [bufferevent_ratelim.c:996](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-996)
@@ -95,14 +95,14 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_get_read_limit`](../../docs/core_catalog/bindings/net.lm2#L14741)
+- [`net.event\bufferevent_get_read_limit`](../../docs/core_catalog/bindings/net.lm2#L14741)
 
   Mostly you don't want to use this function from inside libevent; bufferevent_get_read_max_() is more likely what you want
 
   **Call shape [`bufferevent_get_read_limit`](../../docs/core_catalog/bindings/net.lm2#L14741):**
 
   ```lm2
-  net\event\libevent\bufferevent_get_read_limit(input_bev)
+  net.event\libevent\bufferevent_get_read_limit(input_bev)
   ```
 
   <a id="worked-capi_9dfc9d9b9482b5f5"></a>
@@ -112,10 +112,10 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
 
   ```lm2
   ReadBuffereventGetReadLimit:
-      bev :@net\event\libevent\struct_bufferevent
-      return: net\event\libevent\ev_ssize_t
+      bev :@net.event\libevent\struct_bufferevent
+      return: net.event\libevent\ev_ssize_t
       run:
-          return: net\event\libevent\bufferevent_get_read_limit(bev)
+          return: net.event\libevent\bufferevent_get_read_limit(bev)
   ```
 
   Calling `run` yields a `ev_ssize_t` value that another method of the same input type can receive.
@@ -130,12 +130,12 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_get_token_bucket_cfg`](../../docs/core_catalog/bindings/net.lm2#L14425)
+- [`net.event\bufferevent_get_token_bucket_cfg`](../../docs/core_catalog/bindings/net.lm2#L14425)
 
   **Call shape [`bufferevent_get_token_bucket_cfg`](../../docs/core_catalog/bindings/net.lm2#L14425):**
 
   ```lm2
-  net\event\libevent\bufferevent_get_token_bucket_cfg(input_bev)
+  net.event\libevent\bufferevent_get_token_bucket_cfg(input_bev)
   ```
 
   **C implementation:** [bufferevent_ratelim.c:925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-925)
@@ -148,14 +148,14 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_get_write_limit`](../../docs/core_catalog/bindings/net.lm2#L14748)
+- [`net.event\bufferevent_get_write_limit`](../../docs/core_catalog/bindings/net.lm2#L14748)
 
   Mostly you don't want to use this function from inside libevent; bufferevent_get_write_max_() is more likely what you want
 
   **Call shape [`bufferevent_get_write_limit`](../../docs/core_catalog/bindings/net.lm2#L14748):**
 
   ```lm2
-  net\event\libevent\bufferevent_get_write_limit(input_bev)
+  net.event\libevent\bufferevent_get_write_limit(input_bev)
   ```
 
   **C implementation:** [bufferevent_ratelim.c:838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-838)
@@ -168,14 +168,14 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_getwatermark`](../../docs/core_catalog/bindings/net.lm2#L11262)
+- [`net.event\bufferevent_getwatermark`](../../docs/core_catalog/bindings/net.lm2#L11262)
 
   Retrieves the watermarks for read or write events. Returns non-zero if events contains not only EV_READ or EV_WRITE. Returns zero if events equal EV_READ or EV_WRITE
 
   **Call shape [`bufferevent_getwatermark`](../../docs/core_catalog/bindings/net.lm2#L11262):**
 
   ```lm2
-  net\event\libevent\bufferevent_getwatermark(input_bufev input_events input_lowmark input_highmark)
+  net.event\libevent\bufferevent_getwatermark(input_bufev input_events input_lowmark input_highmark)
   ```
 
   **C implementation:** [bufferevent.c:641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-641)
@@ -188,12 +188,12 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_rate_limit_group_decrement_read`](../../docs/core_catalog/bindings/net.lm2#L10988)
+- [`net.event\bufferevent_rate_limit_group_decrement_read`](../../docs/core_catalog/bindings/net.lm2#L10988)
 
   **Call shape [`bufferevent_rate_limit_group_decrement_read`](../../docs/core_catalog/bindings/net.lm2#L10988):**
 
   ```lm2
-  net\event\libevent\bufferevent_rate_limit_group_decrement_read(input_arg1 input_arg2)
+  net.event\libevent\bufferevent_rate_limit_group_decrement_read(input_arg1 input_arg2)
   ```
 
   **C implementation:** [bufferevent_ratelim.c:1025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-1025)
@@ -206,12 +206,12 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_rate_limit_group_decrement_write`](../../docs/core_catalog/bindings/net.lm2#L10995)
+- [`net.event\bufferevent_rate_limit_group_decrement_write`](../../docs/core_catalog/bindings/net.lm2#L10995)
 
   **Call shape [`bufferevent_rate_limit_group_decrement_write`](../../docs/core_catalog/bindings/net.lm2#L10995):**
 
   ```lm2
-  net\event\libevent\bufferevent_rate_limit_group_decrement_write(input_arg1 input_arg2)
+  net.event\libevent\bufferevent_rate_limit_group_decrement_write(input_arg1 input_arg2)
   ```
 
   **C implementation:** [bufferevent_ratelim.c:1045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-1045)
@@ -224,14 +224,14 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_rate_limit_group_free`](../../docs/core_catalog/bindings/net.lm2#L14928)
+- [`net.event\bufferevent_rate_limit_group_free`](../../docs/core_catalog/bindings/net.lm2#L14928)
 
   Free a rate-limiting group. The group must have no members when this function is called.
 
   **Call shape [`bufferevent_rate_limit_group_free`](../../docs/core_catalog/bindings/net.lm2#L14928):**
 
   ```lm2
-  net\event\libevent\bufferevent_rate_limit_group_free(input_arg1)
+  net.event\libevent\bufferevent_rate_limit_group_free(input_arg1)
   ```
 
   **C implementation:** [bufferevent_ratelim.c:724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-724)
@@ -244,14 +244,14 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_rate_limit_group_get_read_limit`](../../docs/core_catalog/bindings/net.lm2#L14910)
+- [`net.event\bufferevent_rate_limit_group_get_read_limit`](../../docs/core_catalog/bindings/net.lm2#L14910)
 
   Mostly you don't want to use this function from inside libevent; bufferevent_get_read_max_() is more likely what you want
 
   **Call shape [`bufferevent_rate_limit_group_get_read_limit`](../../docs/core_catalog/bindings/net.lm2#L14910):**
 
   ```lm2
-  net\event\libevent\bufferevent_rate_limit_group_get_read_limit(input_arg1)
+  net.event\libevent\bufferevent_rate_limit_group_get_read_limit(input_arg1)
   ```
 
   **C implementation:** [bufferevent_ratelim.c:945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-945)
@@ -264,14 +264,14 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_rate_limit_group_get_totals`](../../docs/core_catalog/bindings/net.lm2#L11024)
+- [`net.event\bufferevent_rate_limit_group_get_totals`](../../docs/core_catalog/bindings/net.lm2#L11024)
 
   Inspect the total bytes read/written on a group.
 
   **Call shape [`bufferevent_rate_limit_group_get_totals`](../../docs/core_catalog/bindings/net.lm2#L11024):**
 
   ```lm2
-  net\event\libevent\bufferevent_rate_limit_group_get_totals(input_grp input_total_read_out input_total_written_out)
+  net.event\libevent\bufferevent_rate_limit_group_get_totals(input_grp input_total_read_out input_total_written_out)
   ```
 
   <details>
@@ -293,14 +293,14 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_rate_limit_group_get_write_limit`](../../docs/core_catalog/bindings/net.lm2#L14918)
+- [`net.event\bufferevent_rate_limit_group_get_write_limit`](../../docs/core_catalog/bindings/net.lm2#L14918)
 
   Mostly you don't want to use this function from inside libevent; bufferevent_get_write_max_() is more likely what you want.
 
   **Call shape [`bufferevent_rate_limit_group_get_write_limit`](../../docs/core_catalog/bindings/net.lm2#L14918):**
 
   ```lm2
-  net\event\libevent\bufferevent_rate_limit_group_get_write_limit(input_arg1)
+  net.event\libevent\bufferevent_rate_limit_group_get_write_limit(input_arg1)
   ```
 
   **C implementation:** [bufferevent_ratelim.c:958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-958)
@@ -313,14 +313,14 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_rate_limit_group_new`](../../docs/core_catalog/bindings/net.lm2#L12817)
+- [`net.event\bufferevent_rate_limit_group_new`](../../docs/core_catalog/bindings/net.lm2#L12817)
 
   Create a new rate-limit group for bufferevents. A rate-limit group constrains the maximum number of bytes sent and received, in toto, by all of its bufferevents.
 
   **Call shape [`bufferevent_rate_limit_group_new`](../../docs/core_catalog/bindings/net.lm2#L12817):**
 
   ```lm2
-  net\event\libevent\bufferevent_rate_limit_group_new(input_base input_cfg)
+  net.event\libevent\bufferevent_rate_limit_group_new(input_base input_cfg)
   ```
 
   **C implementation:** [bufferevent_ratelim.c:638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-638)
@@ -333,14 +333,14 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_rate_limit_group_reset_totals`](../../docs/core_catalog/bindings/net.lm2#L14938)
+- [`net.event\bufferevent_rate_limit_group_reset_totals`](../../docs/core_catalog/bindings/net.lm2#L14938)
 
   Reset the total bytes read/written on a group.
 
   **Call shape [`bufferevent_rate_limit_group_reset_totals`](../../docs/core_catalog/bindings/net.lm2#L14938):**
 
   ```lm2
-  net\event\libevent\bufferevent_rate_limit_group_reset_totals(input_grp)
+  net.event\libevent\bufferevent_rate_limit_group_reset_totals(input_grp)
   ```
 
   <details>
@@ -361,14 +361,14 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_rate_limit_group_set_cfg`](../../docs/core_catalog/bindings/net.lm2#L11010)
+- [`net.event\bufferevent_rate_limit_group_set_cfg`](../../docs/core_catalog/bindings/net.lm2#L11010)
 
   Change the rate-limiting settings for a given rate-limiting group.
 
   **Call shape [`bufferevent_rate_limit_group_set_cfg`](../../docs/core_catalog/bindings/net.lm2#L11010):**
 
   ```lm2
-  net\event\libevent\bufferevent_rate_limit_group_set_cfg(input_arg1 input_arg2)
+  net.event\libevent\bufferevent_rate_limit_group_set_cfg(input_arg1 input_arg2)
   ```
 
   <details>
@@ -388,14 +388,14 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_rate_limit_group_set_min_share`](../../docs/core_catalog/bindings/net.lm2#L11039)
+- [`net.event\bufferevent_rate_limit_group_set_min_share`](../../docs/core_catalog/bindings/net.lm2#L11039)
 
   Change the smallest quantum we're willing to allocate to any single bufferevent in a group for reading or writing at a time.
 
   **Call shape [`bufferevent_rate_limit_group_set_min_share`](../../docs/core_catalog/bindings/net.lm2#L11039):**
 
   ```lm2
-  net\event\libevent\bufferevent_rate_limit_group_set_min_share(input_arg1 input_arg2)
+  net.event\libevent\bufferevent_rate_limit_group_set_min_share(input_arg1 input_arg2)
   ```
 
   <details>
@@ -425,14 +425,14 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_remove_from_rate_limit_group`](../../docs/core_catalog/bindings/net.lm2#L14764)
+- [`net.event\bufferevent_remove_from_rate_limit_group`](../../docs/core_catalog/bindings/net.lm2#L14764)
 
   Remove 'bev' from its current rate-limit group (if any).
 
   **Call shape [`bufferevent_remove_from_rate_limit_group`](../../docs/core_catalog/bindings/net.lm2#L14764):**
 
   ```lm2
-  net\event\libevent\bufferevent_remove_from_rate_limit_group(input_bev)
+  net.event\libevent\bufferevent_remove_from_rate_limit_group(input_bev)
   ```
 
   **C implementation:** [bufferevent_ratelim.c:781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-781)
@@ -445,14 +445,14 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_set_rate_limit`](../../docs/core_catalog/bindings/net.lm2#L11136)
+- [`net.event\bufferevent_set_rate_limit`](../../docs/core_catalog/bindings/net.lm2#L11136)
 
   Set the rate-limit of a the bufferevent 'bev' to the one specified in 'cfg'. If 'cfg' is NULL, disable any per-bufferevent rate-limiting on 'bev'.
 
   **Call shape [`bufferevent_set_rate_limit`](../../docs/core_catalog/bindings/net.lm2#L11136):**
 
   ```lm2
-  net\event\libevent\bufferevent_set_rate_limit(input_bev input_cfg)
+  net.event\libevent\bufferevent_set_rate_limit(input_bev input_cfg)
   ```
 
   <details>
@@ -476,14 +476,14 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_setwatermark`](../../docs/core_catalog/bindings/net.lm2#L11277)
+- [`net.event\bufferevent_setwatermark`](../../docs/core_catalog/bindings/net.lm2#L11277)
 
   Sets the watermarks for read and write events.
 
   **Call shape [`bufferevent_setwatermark`](../../docs/core_catalog/bindings/net.lm2#L11277):**
 
   ```lm2
-  net\event\libevent\bufferevent_setwatermark(input_bufev input_events input_lowmark input_highmark)
+  net.event\libevent\bufferevent_setwatermark(input_bufev input_events input_lowmark input_highmark)
   ```
 
   <details>
@@ -515,14 +515,14 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\ev_token_bucket_cfg_free`](../../docs/core_catalog/bindings/net.lm2#L14949)
+- [`net.event\ev_token_bucket_cfg_free`](../../docs/core_catalog/bindings/net.lm2#L14949)
 
   Free all storage held in 'cfg'.
 
   **Call shape [`ev_token_bucket_cfg_free`](../../docs/core_catalog/bindings/net.lm2#L14949):**
 
   ```lm2
-  net\event\libevent\ev_token_bucket_cfg_free(input_cfg)
+  net.event\libevent\ev_token_bucket_cfg_free(input_cfg)
   ```
 
   <details>
@@ -543,14 +543,14 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\ev_token_bucket_cfg_new`](../../docs/core_catalog/bindings/net.lm2#L14138)
+- [`net.event\ev_token_bucket_cfg_new`](../../docs/core_catalog/bindings/net.lm2#L14138)
 
   Initialize and return a new object to configure the rate-limiting behavior of bufferevents.
 
   **Call shape [`ev_token_bucket_cfg_new`](../../docs/core_catalog/bindings/net.lm2#L14138):**
 
   ```lm2
-  net\event\libevent\ev_token_bucket_cfg_new(input_read_rate input_read_burst input_write_rate input_write_burst input_tick_len)
+  net.event\libevent\ev_token_bucket_cfg_new(input_read_rate input_read_burst input_write_rate input_write_burst input_tick_len)
   ```
 
   **C implementation:** [bufferevent_ratelim.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-143)
@@ -577,7 +577,7 @@ Input and output buffers are serviced through readiness events and callbacks.
 | `sa`, `socklen`, `evdns_base`, `family`, `hostname`, `port` | Connect reads address sa of socklen bytes. Connect_hostname uses resolver evdns_base and family for hostname/port. |
 | `ssl`, `state`, `allow_dirty_shutdown` | Ssl is the TLS object; state selects connecting/accepting/open. Allow_dirty_shutdown determines whether EOF without TLS close_notify counts as normal shutdown. |
 
-- [`net\event\bufferevent_base_set`](../../docs/core_catalog/bindings/net.lm2#L12858)
+- [`net.event\bufferevent_base_set`](../../docs/core_catalog/bindings/net.lm2#L12858)
 
   Assign a bufferevent to a specific event_base.
 
@@ -586,7 +586,7 @@ Input and output buffers are serviced through readiness events and callbacks.
   **Call shape [`bufferevent_base_set`](../../docs/core_catalog/bindings/net.lm2#L12858):**
 
   ```lm2
-  net\event\libevent\bufferevent_base_set(input_base input_bufev)
+  net.event\libevent\bufferevent_base_set(input_base input_bufev)
   ```
 
   <details>
@@ -610,7 +610,7 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_decref`](../../docs/core_catalog/bindings/net.lm2#L14830)
+- [`net.event\bufferevent_decref`](../../docs/core_catalog/bindings/net.lm2#L14830)
 
   Public interface to manually decrement the reference count of a bufferevent
 
@@ -619,7 +619,7 @@ Input and output buffers are serviced through readiness events and callbacks.
   **Call shape [`bufferevent_decref`](../../docs/core_catalog/bindings/net.lm2#L14830):**
 
   ```lm2
-  net\event\libevent\bufferevent_decref(input_bufev)
+  net.event\libevent\bufferevent_decref(input_bufev)
   ```
 
   <details>
@@ -641,7 +641,7 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_disable`](../../docs/core_catalog/bindings/net.lm2#L11194)
+- [`net.event\bufferevent_disable`](../../docs/core_catalog/bindings/net.lm2#L11194)
 
   Disable a bufferevent.
 
@@ -650,7 +650,7 @@ Input and output buffers are serviced through readiness events and callbacks.
   **Call shape [`bufferevent_disable`](../../docs/core_catalog/bindings/net.lm2#L11194):**
 
   ```lm2
-  net\event\libevent\bufferevent_disable(input_bufev input_event)
+  net.event\libevent\bufferevent_disable(input_bufev input_event)
   ```
 
   <details>
@@ -670,7 +670,7 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_enable`](../../docs/core_catalog/bindings/net.lm2#L11202)
+- [`net.event\bufferevent_enable`](../../docs/core_catalog/bindings/net.lm2#L11202)
 
   Enable a bufferevent.
 
@@ -679,7 +679,7 @@ Input and output buffers are serviced through readiness events and callbacks.
   **Call shape [`bufferevent_enable`](../../docs/core_catalog/bindings/net.lm2#L11202):**
 
   ```lm2
-  net\event\libevent\bufferevent_enable(input_bufev input_event)
+  net.event\libevent\bufferevent_enable(input_bufev input_event)
   ```
 
   <details>
@@ -699,14 +699,14 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_filter_new`](../../docs/core_catalog/bindings/net.lm2#L10891)
+- [`net.event\bufferevent_filter_new`](../../docs/core_catalog/bindings/net.lm2#L10891)
 
   Allocate a new filtering bufferevent on top of an existing bufferevent.
 
   **Call shape [`bufferevent_filter_new`](../../docs/core_catalog/bindings/net.lm2#L10891):**
 
   ```lm2
-  net\event\libevent\bufferevent_filter_new(input_underlying input_input_filter input_output_filter input_options input_free_context input_ctx)
+  net.event\libevent\bufferevent_filter_new(input_underlying input_input_filter input_output_filter input_options input_free_context input_ctx)
   ```
 
   **C implementation:** [bufferevent_filter.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_filter.c&lang=en#line-170)
@@ -719,7 +719,7 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_flush`](../../docs/core_catalog/bindings/net.lm2#L11218)
+- [`net.event\bufferevent_flush`](../../docs/core_catalog/bindings/net.lm2#L11218)
 
   Triggers the bufferevent to produce more data if possible.
 
@@ -728,7 +728,7 @@ Input and output buffers are serviced through readiness events and callbacks.
   **Call shape [`bufferevent_flush`](../../docs/core_catalog/bindings/net.lm2#L11218):**
 
   ```lm2
-  net\event\libevent\bufferevent_flush(input_bufev input_iotype input_mode)
+  net.event\libevent\bufferevent_flush(input_bufev input_iotype input_mode)
   ```
 
   **C implementation:** [bufferevent.c:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-667)
@@ -741,14 +741,14 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_free`](../../docs/core_catalog/bindings/net.lm2#L14878)
+- [`net.event\bufferevent_free`](../../docs/core_catalog/bindings/net.lm2#L14878)
 
   Deallocate the storage associated with a bufferevent structure.
 
   **Call shape [`bufferevent_free`](../../docs/core_catalog/bindings/net.lm2#L14878):**
 
   ```lm2
-  net\event\libevent\bufferevent_free(input_bufev)
+  net.event\libevent\bufferevent_free(input_bufev)
   ```
 
   <details>
@@ -769,14 +769,14 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_get_base`](../../docs/core_catalog/bindings/net.lm2#L14787)
+- [`net.event\bufferevent_get_base`](../../docs/core_catalog/bindings/net.lm2#L14787)
 
   Return the event_base used by a bufferevent
 
   **Call shape [`bufferevent_get_base`](../../docs/core_catalog/bindings/net.lm2#L14787):**
 
   ```lm2
-  net\event\libevent\bufferevent_get_base(input_bev)
+  net.event\libevent\bufferevent_get_base(input_bev)
   ```
 
   **C implementation:** [bufferevent.c:436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-436)
@@ -789,7 +789,7 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_get_enabled`](../../docs/core_catalog/bindings/net.lm2#L14869)
+- [`net.event\bufferevent_get_enabled`](../../docs/core_catalog/bindings/net.lm2#L14869)
 
   Return the events that are enabled on a given bufferevent.
 
@@ -798,7 +798,7 @@ Input and output buffers are serviced through readiness events and callbacks.
   **Call shape [`bufferevent_get_enabled`](../../docs/core_catalog/bindings/net.lm2#L14869):**
 
   ```lm2
-  net\event\libevent\bufferevent_get_enabled(input_bufev)
+  net.event\libevent\bufferevent_get_enabled(input_bufev)
   ```
 
   **C implementation:** [bufferevent.c:919](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-919)
@@ -811,7 +811,7 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_get_input`](../../docs/core_catalog/bindings/net.lm2#L14841)
+- [`net.event\bufferevent_get_input`](../../docs/core_catalog/bindings/net.lm2#L14841)
 
   Returns the input buffer.
 
@@ -820,7 +820,7 @@ Input and output buffers are serviced through readiness events and callbacks.
   **Call shape [`bufferevent_get_input`](../../docs/core_catalog/bindings/net.lm2#L14841):**
 
   ```lm2
-  net\event\libevent\bufferevent_get_input(input_bufev)
+  net.event\libevent\bufferevent_get_input(input_bufev)
   ```
 
   <a id="worked-capi_145f0c07779ef50b"></a>
@@ -829,7 +829,7 @@ Input and output buffers are serviced through readiness events and callbacks.
   Save the address returned by `bufferevent_get_input` and check it before accessing the data.
 
   ```lm2
-  address :@net\event\libevent\struct_evbuffer net\event\libevent\bufferevent_get_input(bufev)
+  address :@net.event\libevent\struct_evbuffer net.event\libevent\bufferevent_get_input(bufev)
   hasAddress :int (address != 0)
   ```
 
@@ -852,14 +852,14 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_get_max_single_read`](../../docs/core_catalog/bindings/net.lm2#L14718)
+- [`net.event\bufferevent_get_max_single_read`](../../docs/core_catalog/bindings/net.lm2#L14718)
 
   Get the current size limit for single read operation.
 
   **Call shape [`bufferevent_get_max_single_read`](../../docs/core_catalog/bindings/net.lm2#L14718):**
 
   ```lm2
-  net\event\libevent\bufferevent_get_max_single_read(input_bev)
+  net.event\libevent\bufferevent_get_max_single_read(input_bev)
   ```
 
   **C implementation:** [bufferevent_ratelim.c:883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-883)
@@ -872,14 +872,14 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_get_max_single_write`](../../docs/core_catalog/bindings/net.lm2#L14724)
+- [`net.event\bufferevent_get_max_single_write`](../../docs/core_catalog/bindings/net.lm2#L14724)
 
   Get the current size limit for single write operation.
 
   **Call shape [`bufferevent_get_max_single_write`](../../docs/core_catalog/bindings/net.lm2#L14724):**
 
   ```lm2
-  net\event\libevent\bufferevent_get_max_single_write(input_bev)
+  net.event\libevent\bufferevent_get_max_single_write(input_bev)
   ```
 
   **C implementation:** [bufferevent_ratelim.c:894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-894)
@@ -892,12 +892,12 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_get_max_to_read`](../../docs/core_catalog/bindings/net.lm2#L14729)
+- [`net.event\bufferevent_get_max_to_read`](../../docs/core_catalog/bindings/net.lm2#L14729)
 
   **Call shape [`bufferevent_get_max_to_read`](../../docs/core_catalog/bindings/net.lm2#L14729):**
 
   ```lm2
-  net\event\libevent\bufferevent_get_max_to_read(input_bev)
+  net.event\libevent\bufferevent_get_max_to_read(input_bev)
   ```
 
   **C implementation:** [bufferevent_ratelim.c:905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-905)
@@ -910,12 +910,12 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_get_max_to_write`](../../docs/core_catalog/bindings/net.lm2#L14734)
+- [`net.event\bufferevent_get_max_to_write`](../../docs/core_catalog/bindings/net.lm2#L14734)
 
   **Call shape [`bufferevent_get_max_to_write`](../../docs/core_catalog/bindings/net.lm2#L14734):**
 
   ```lm2
-  net\event\libevent\bufferevent_get_max_to_write(input_bev)
+  net.event\libevent\bufferevent_get_max_to_write(input_bev)
   ```
 
   **C implementation:** [bufferevent_ratelim.c:915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-915)
@@ -928,14 +928,14 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_get_openssl_error`](../../docs/core_catalog/bindings/net.lm2#L14797)
+- [`net.event\bufferevent_get_openssl_error`](../../docs/core_catalog/bindings/net.lm2#L14797)
 
   Return the most recent OpenSSL error reported on an SSL bufferevent.
 
   **Call shape [`bufferevent_get_openssl_error`](../../docs/core_catalog/bindings/net.lm2#L14797):**
 
   ```lm2
-  net\event\libevent\bufferevent_get_openssl_error(input_bev)
+  net.event\libevent\bufferevent_get_openssl_error(input_bev)
   ```
 
   Source: [bufferevent_ssl.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-124) · [LMX adapter: net.lm2:14791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14791) · [bufferevent_ssl.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-126) · [LMX adapter: net.lm2:14791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14791)
@@ -946,7 +946,7 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_get_output`](../../docs/core_catalog/bindings/net.lm2#L14848)
+- [`net.event\bufferevent_get_output`](../../docs/core_catalog/bindings/net.lm2#L14848)
 
   Returns the output buffer.
 
@@ -955,7 +955,7 @@ Input and output buffers are serviced through readiness events and callbacks.
   **Call shape [`bufferevent_get_output`](../../docs/core_catalog/bindings/net.lm2#L14848):**
 
   ```lm2
-  net\event\libevent\bufferevent_get_output(input_bufev)
+  net.event\libevent\bufferevent_get_output(input_bufev)
   ```
 
   <details>
@@ -978,14 +978,14 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_get_priority`](../../docs/core_catalog/bindings/net.lm2#L14435)
+- [`net.event\bufferevent_get_priority`](../../docs/core_catalog/bindings/net.lm2#L14435)
 
   Return the priority of a bufferevent.
 
   **Call shape [`bufferevent_get_priority`](../../docs/core_catalog/bindings/net.lm2#L14435):**
 
   ```lm2
-  net\event\libevent\bufferevent_get_priority(input_bufev)
+  net.event\libevent\bufferevent_get_priority(input_bufev)
   ```
 
   <details>
@@ -1005,14 +1005,14 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_get_underlying`](../../docs/core_catalog/bindings/net.lm2#L14808)
+- [`net.event\bufferevent_get_underlying`](../../docs/core_catalog/bindings/net.lm2#L14808)
 
   Returns the underlying bufferevent associated with a bufferevent (if the bufferevent is a wrapper), or NULL if there is no underlying bufferevent.
 
   **Call shape [`bufferevent_get_underlying`](../../docs/core_catalog/bindings/net.lm2#L14808):**
 
   ```lm2
-  net\event\libevent\bufferevent_get_underlying(input_bufev)
+  net.event\libevent\bufferevent_get_underlying(input_bufev)
   ```
 
   **C implementation:** [bufferevent.c:929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-929)
@@ -1025,14 +1025,14 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_getcb`](../../docs/core_catalog/bindings/net.lm2#L11076)
+- [`net.event\bufferevent_getcb`](../../docs/core_catalog/bindings/net.lm2#L11076)
 
   Retrieves the callbacks for a bufferevent.
 
   **Call shape [`bufferevent_getcb`](../../docs/core_catalog/bindings/net.lm2#L11076):**
 
   ```lm2
-  net\event\libevent\bufferevent_getcb(input_bufev input_readcb_ptr input_writecb_ptr input_eventcb_ptr input_cbarg_ptr)
+  net.event\libevent\bufferevent_getcb(input_bufev input_readcb_ptr input_writecb_ptr input_eventcb_ptr input_cbarg_ptr)
   ```
 
   <details>
@@ -1052,14 +1052,14 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_getfd`](../../docs/core_catalog/bindings/net.lm2#L14819)
+- [`net.event\bufferevent_getfd`](../../docs/core_catalog/bindings/net.lm2#L14819)
 
   Returns the file descriptor associated with a bufferevent, or -1 if no file descriptor is associated with the bufferevent.
 
   **Call shape [`bufferevent_getfd`](../../docs/core_catalog/bindings/net.lm2#L14819):**
 
   ```lm2
-  net\event\libevent\bufferevent_getfd(input_bufev)
+  net.event\libevent\bufferevent_getfd(input_bufev)
   ```
 
   **C implementation:** [bufferevent.c:880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-880)
@@ -1072,14 +1072,14 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_incref`](../../docs/core_catalog/bindings/net.lm2#L14885)
+- [`net.event\bufferevent_incref`](../../docs/core_catalog/bindings/net.lm2#L14885)
 
   Public interface to manually increase the reference count of a bufferevent this is useful in situations where a user may reference the bufferevent somewhere else (unknown to libevent)
 
   **Call shape [`bufferevent_incref`](../../docs/core_catalog/bindings/net.lm2#L14885):**
 
   ```lm2
-  net\event\libevent\bufferevent_incref(input_bufev)
+  net.event\libevent\bufferevent_incref(input_bufev)
   ```
 
   **C implementation:** [bufferevent.c:815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-815)
@@ -1092,14 +1092,14 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_lock`](../../docs/core_catalog/bindings/net.lm2#L14891)
+- [`net.event\bufferevent_lock`](../../docs/core_catalog/bindings/net.lm2#L14891)
 
   Acquire the lock on a bufferevent. Has no effect if locking was not enabled with BEV_OPT_THREADSAFE.
 
   **Call shape [`bufferevent_lock`](../../docs/core_catalog/bindings/net.lm2#L14891):**
 
   ```lm2
-  net\event\libevent\bufferevent_lock(input_bufev)
+  net.event\libevent\bufferevent_lock(input_bufev)
   ```
 
   <details>
@@ -1120,7 +1120,7 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_new`](../../docs/core_catalog/bindings/net.lm2#L10484)
+- [`net.event\bufferevent_new`](../../docs/core_catalog/bindings/net.lm2#L10484)
 
   Create a new bufferevent for an fd.
 
@@ -1130,7 +1130,7 @@ Input and output buffers are serviced through readiness events and callbacks.
   **Call shape [`bufferevent_new`](../../docs/core_catalog/bindings/net.lm2#L10484):**
 
   ```lm2
-  net\event\libevent\bufferevent_new(input_fd input_readcb input_writecb input_errorcb input_cbarg)
+  net.event\libevent\bufferevent_new(input_fd input_readcb input_writecb input_errorcb input_cbarg)
   ```
 
   <details>
@@ -1174,7 +1174,7 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_openssl_filter_new`](../../docs/core_catalog/bindings/net.lm2#L12879)
+- [`net.event\bufferevent_openssl_filter_new`](../../docs/core_catalog/bindings/net.lm2#L12879)
 
   Create a new SSL bufferevent to send its data over another bufferevent.
 
@@ -1183,7 +1183,7 @@ Input and output buffers are serviced through readiness events and callbacks.
   **Call shape [`bufferevent_openssl_filter_new`](../../docs/core_catalog/bindings/net.lm2#L12879):**
 
   ```lm2
-  net\event\libevent\bufferevent_openssl_filter_new(input_base input_underlying input_ssl input_state input_options)
+  net.event\libevent\bufferevent_openssl_filter_new(input_base input_underlying input_ssl input_state input_options)
   ```
 
   Source: [bufferevent_ssl.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-56) · [LMX adapter: net.lm2:12863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12863) · [bufferevent_ssl.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-69) · [LMX adapter: net.lm2:12863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12863)
@@ -1194,14 +1194,14 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_openssl_get_allow_dirty_shutdown`](../../docs/core_catalog/bindings/net.lm2#L14758)
+- [`net.event\bufferevent_openssl_get_allow_dirty_shutdown`](../../docs/core_catalog/bindings/net.lm2#L14758)
 
   Control how to report dirty SSL shutdowns.
 
   **Call shape [`bufferevent_openssl_get_allow_dirty_shutdown`](../../docs/core_catalog/bindings/net.lm2#L14758):**
 
   ```lm2
-  net\event\libevent\bufferevent_openssl_get_allow_dirty_shutdown(input_bev)
+  net.event\libevent\bufferevent_openssl_get_allow_dirty_shutdown(input_bev)
   ```
 
   <details>
@@ -1230,14 +1230,14 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_openssl_get_ssl`](../../docs/core_catalog/bindings/net.lm2#L14858)
+- [`net.event\bufferevent_openssl_get_ssl`](../../docs/core_catalog/bindings/net.lm2#L14858)
 
   Return the underlying openssl SSL * object for an SSL bufferevent.
 
   **Call shape [`bufferevent_openssl_get_ssl`](../../docs/core_catalog/bindings/net.lm2#L14858):**
 
   ```lm2
-  net\event\libevent\bufferevent_openssl_get_ssl(input_bufev)
+  net.event\libevent\bufferevent_openssl_get_ssl(input_bufev)
   ```
 
   Source: [bufferevent_ssl.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-115) · [LMX adapter: net.lm2:14852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14852) · [bufferevent_ssl.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-118) · [LMX adapter: net.lm2:14852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14852)
@@ -1248,12 +1248,12 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_openssl_set_allow_dirty_shutdown`](../../docs/core_catalog/bindings/net.lm2#L10949)
+- [`net.event\bufferevent_openssl_set_allow_dirty_shutdown`](../../docs/core_catalog/bindings/net.lm2#L10949)
 
   **Call shape [`bufferevent_openssl_set_allow_dirty_shutdown`](../../docs/core_catalog/bindings/net.lm2#L10949):**
 
   ```lm2
-  net\event\libevent\bufferevent_openssl_set_allow_dirty_shutdown(input_bev input_allow_dirty_shutdown)
+  net.event\libevent\bufferevent_openssl_set_allow_dirty_shutdown(input_bev input_allow_dirty_shutdown)
   ```
 
   Source: [bufferevent_ssl.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-112) · [LMX adapter: net.lm2:10943](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10943)
@@ -1264,7 +1264,7 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_openssl_socket_new`](../../docs/core_catalog/bindings/net.lm2#L12668)
+- [`net.event\bufferevent_openssl_socket_new`](../../docs/core_catalog/bindings/net.lm2#L12668)
 
   Create a new SSL bufferevent to send its data over an SSL * on a socket.
 
@@ -1273,7 +1273,7 @@ Input and output buffers are serviced through readiness events and callbacks.
   **Call shape [`bufferevent_openssl_socket_new`](../../docs/core_catalog/bindings/net.lm2#L12668):**
 
   ```lm2
-  net\event\libevent\bufferevent_openssl_socket_new(input_base input_fd input_ssl input_state input_options)
+  net.event\libevent\bufferevent_openssl_socket_new(input_base input_fd input_ssl input_state input_options)
   ```
 
   Source: [bufferevent_ssl.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-75) · [LMX adapter: net.lm2:12653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12653) · [bufferevent_ssl.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-87) · [LMX adapter: net.lm2:12653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12653)
@@ -1284,14 +1284,14 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\event\bufferevent_pair_get_partner`](../../docs/core_catalog/bindings/net.lm2#L14708)
+- [`net.event\bufferevent_pair_get_partner`](../../docs/core_catalog/bindings/net.lm2#L14708)
 
   Given one bufferevent returned by bufferevent_pair_new(), returns the other one if it still exists. Otherwise returns NULL.
 
   **Call shape [`bufferevent_pair_get_partner`](../../docs/core_catalog/bindings/net.lm2#L14708):**
 
   ```lm2
-  net\event\libevent\bufferevent_pair_get_partner(input_bev)
+  net.event\libevent\bufferevent_pair_get_partner(input_bev)
   ```
 
   **C implementation:** [bufferevent_pair.c:340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_pair.c&lang=en#line-340)
@@ -1304,7 +1304,7 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_pair_new`](../../docs/core_catalog/bindings/net.lm2#L12787)
+- [`net.event\bufferevent_pair_new`](../../docs/core_catalog/bindings/net.lm2#L12787)
 
   Allocate a pair of linked bufferevents. The bufferevents behave as would two bufferevent_sock instances connected to opposite ends of a socketpair(), except that no internal socketpair is allocated.
 
@@ -1313,7 +1313,7 @@ Input and output buffers are serviced through readiness events and callbacks.
   **Call shape [`bufferevent_pair_new`](../../docs/core_catalog/bindings/net.lm2#L12787):**
 
   ```lm2
-  net\event\libevent\bufferevent_pair_new(input_base input_options input_pair)
+  net.event\libevent\bufferevent_pair_new(input_base input_options input_pair)
   ```
 
   **C implementation:** [bufferevent_pair.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_pair.c&lang=en#line-115)
@@ -1326,7 +1326,7 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_priority_set`](../../docs/core_catalog/bindings/net.lm2#L10962)
+- [`net.event\bufferevent_priority_set`](../../docs/core_catalog/bindings/net.lm2#L10962)
 
   Assign a priority to a bufferevent.
 
@@ -1335,7 +1335,7 @@ Input and output buffers are serviced through readiness events and callbacks.
   **Call shape [`bufferevent_priority_set`](../../docs/core_catalog/bindings/net.lm2#L10962):**
 
   ```lm2
-  net\event\libevent\bufferevent_priority_set(input_bufev input_pri)
+  net.event\libevent\bufferevent_priority_set(input_bufev input_pri)
   ```
 
   <details>
@@ -1357,7 +1357,7 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_read`](../../docs/core_catalog/bindings/net.lm2#L11055)
+- [`net.event\bufferevent_read`](../../docs/core_catalog/bindings/net.lm2#L11055)
 
   Read data from a bufferevent buffer.
 
@@ -1366,7 +1366,7 @@ Input and output buffers are serviced through readiness events and callbacks.
   **Call shape [`bufferevent_read`](../../docs/core_catalog/bindings/net.lm2#L11055):**
 
   ```lm2
-  net\event\libevent\bufferevent_read(input_bufev input_data input_size)
+  net.event\libevent\bufferevent_read(input_bufev input_data input_size)
   ```
 
   <details>
@@ -1386,7 +1386,7 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_read_buffer`](../../docs/core_catalog/bindings/net.lm2#L11150)
+- [`net.event\bufferevent_read_buffer`](../../docs/core_catalog/bindings/net.lm2#L11150)
 
   Read data from a bufferevent buffer into an evbuffer. This avoids memory copies.
 
@@ -1395,7 +1395,7 @@ Input and output buffers are serviced through readiness events and callbacks.
   **Call shape [`bufferevent_read_buffer`](../../docs/core_catalog/bindings/net.lm2#L11150):**
 
   ```lm2
-  net\event\libevent\bufferevent_read_buffer(input_bufev input_buf)
+  net.event\libevent\bufferevent_read_buffer(input_bufev input_buf)
   ```
 
   **C implementation:** [bufferevent.c:476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-476)
@@ -1408,14 +1408,14 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_set_max_single_read`](../../docs/core_catalog/bindings/net.lm2#L11290)
+- [`net.event\bufferevent_set_max_single_read`](../../docs/core_catalog/bindings/net.lm2#L11290)
 
   Set the size limit for single read operation.
 
   **Call shape [`bufferevent_set_max_single_read`](../../docs/core_catalog/bindings/net.lm2#L11290):**
 
   ```lm2
-  net\event\libevent\bufferevent_set_max_single_read(input_bev input_size)
+  net.event\libevent\bufferevent_set_max_single_read(input_bev input_size)
   ```
 
   <details>
@@ -1437,14 +1437,14 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_set_max_single_write`](../../docs/core_catalog/bindings/net.lm2#L11297)
+- [`net.event\bufferevent_set_max_single_write`](../../docs/core_catalog/bindings/net.lm2#L11297)
 
   Set the size limit for single write operation.
 
   **Call shape [`bufferevent_set_max_single_write`](../../docs/core_catalog/bindings/net.lm2#L11297):**
 
   ```lm2
-  net\event\libevent\bufferevent_set_max_single_write(input_bev input_size)
+  net.event\libevent\bufferevent_set_max_single_write(input_bev input_size)
   ```
 
   <details>
@@ -1466,14 +1466,14 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_set_timeouts`](../../docs/core_catalog/bindings/net.lm2#L11106)
+- [`net.event\bufferevent_set_timeouts`](../../docs/core_catalog/bindings/net.lm2#L11106)
 
   Set the read and write timeout for a bufferevent.
 
   **Call shape [`bufferevent_set_timeouts`](../../docs/core_catalog/bindings/net.lm2#L11106):**
 
   ```lm2
-  net\event\libevent\bufferevent_set_timeouts(input_bufev input_timeout_read input_timeout_write)
+  net.event\libevent\bufferevent_set_timeouts(input_bufev input_timeout_read input_timeout_write)
   ```
 
   <details>
@@ -1510,14 +1510,14 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_setcb`](../../docs/core_catalog/bindings/net.lm2#L10870)
+- [`net.event\bufferevent_setcb`](../../docs/core_catalog/bindings/net.lm2#L10870)
 
   Changes the callbacks for a bufferevent.
 
   **Call shape [`bufferevent_setcb`](../../docs/core_catalog/bindings/net.lm2#L10870):**
 
   ```lm2
-  net\event\libevent\bufferevent_setcb(input_bufev input_readcb input_writecb input_eventcb input_cbarg)
+  net.event\libevent\bufferevent_setcb(input_bufev input_readcb input_writecb input_eventcb input_cbarg)
   ```
 
   <details>
@@ -1537,14 +1537,14 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_setfd`](../../docs/core_catalog/bindings/net.lm2#L10938)
+- [`net.event\bufferevent_setfd`](../../docs/core_catalog/bindings/net.lm2#L10938)
 
   Changes the file descriptor on which the bufferevent operates. Not supported for all bufferevent types.
 
   **Call shape [`bufferevent_setfd`](../../docs/core_catalog/bindings/net.lm2#L10938):**
 
   ```lm2
-  net\event\libevent\bufferevent_setfd(input_bufev input_fd)
+  net.event\libevent\bufferevent_setfd(input_bufev input_fd)
   ```
 
   **C implementation:** [bufferevent.c:865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-865)
@@ -1557,14 +1557,14 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_settimeout`](../../docs/core_catalog/bindings/net.lm2#L10975)
+- [`net.event\bufferevent_settimeout`](../../docs/core_catalog/bindings/net.lm2#L10975)
 
   Set the read and write timeout for a buffered event.
 
   **Call shape [`bufferevent_settimeout`](../../docs/core_catalog/bindings/net.lm2#L10975):**
 
   ```lm2
-  net\event\libevent\bufferevent_settimeout(input_bufev input_timeout_read input_timeout_write)
+  net.event\libevent\bufferevent_settimeout(input_bufev input_timeout_read input_timeout_write)
   ```
 
   <details>
@@ -1584,7 +1584,7 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_socket_connect`](../../docs/core_catalog/bindings/net.lm2#L11092)
+- [`net.event\bufferevent_socket_connect`](../../docs/core_catalog/bindings/net.lm2#L11092)
 
   Launch a connect() attempt with a socket-based bufferevent.
 
@@ -1593,7 +1593,7 @@ Input and output buffers are serviced through readiness events and callbacks.
   **Call shape [`bufferevent_socket_connect`](../../docs/core_catalog/bindings/net.lm2#L11092):**
 
   ```lm2
-  net\event\libevent\bufferevent_socket_connect(input_arg1 input_arg2 input_arg3)
+  net.event\libevent\bufferevent_socket_connect(input_arg1 input_arg2 input_arg3)
   ```
 
   <details>
@@ -1621,7 +1621,7 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\event\bufferevent_socket_connect_hostname`](../../docs/core_catalog/bindings/net.lm2#L11180)
+- [`net.event\bufferevent_socket_connect_hostname`](../../docs/core_catalog/bindings/net.lm2#L11180)
 
   Resolve the hostname 'hostname' and connect to it as with bufferevent_socket_connect().
 
@@ -1641,7 +1641,7 @@ Input and output buffers are serviced through readiness events and callbacks.
   **Call shape [`bufferevent_socket_connect_hostname`](../../docs/core_catalog/bindings/net.lm2#L11180):**
 
   ```lm2
-  net\event\libevent\bufferevent_socket_connect_hostname(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+  net.event\libevent\bufferevent_socket_connect_hostname(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   **C implementation:** [bufferevent_sock.c:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=en#line-501)
@@ -1654,7 +1654,7 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\event\bufferevent_socket_new`](../../docs/core_catalog/bindings/net.lm2#L12628)
+- [`net.event\bufferevent_socket_new`](../../docs/core_catalog/bindings/net.lm2#L12628)
 
   Create a new socket bufferevent over an existing socket.
 
@@ -1664,7 +1664,7 @@ Input and output buffers are serviced through readiness events and callbacks.
   **Call shape [`bufferevent_socket_new`](../../docs/core_catalog/bindings/net.lm2#L12628):**
 
   ```lm2
-  net\event\libevent\bufferevent_socket_new(input_base input_fd input_options)
+  net.event\libevent\bufferevent_socket_new(input_base input_fd input_options)
   ```
 
   <details>
@@ -1684,14 +1684,14 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\event\bufferevent_ssl_renegotiate`](../../docs/core_catalog/bindings/net.lm2#L14777)
+- [`net.event\bufferevent_ssl_renegotiate`](../../docs/core_catalog/bindings/net.lm2#L14777)
 
   Tells a bufferevent to begin SSL renegotiation.
 
   **Call shape [`bufferevent_ssl_renegotiate`](../../docs/core_catalog/bindings/net.lm2#L14777):**
 
   ```lm2
-  net\event\libevent\bufferevent_ssl_renegotiate(input_bev)
+  net.event\libevent\bufferevent_ssl_renegotiate(input_bev)
   ```
 
   Source: [bufferevent_ssl.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-120) · [LMX adapter: net.lm2:14752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14752) · [bufferevent_ssl.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-122) · [LMX adapter: net.lm2:14752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14752)
@@ -1702,14 +1702,14 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_trigger`](../../docs/core_catalog/bindings/net.lm2#L11232)
+- [`net.event\bufferevent_trigger`](../../docs/core_catalog/bindings/net.lm2#L11232)
 
   Triggers bufferevent data callbacks.
 
   **Call shape [`bufferevent_trigger`](../../docs/core_catalog/bindings/net.lm2#L11232):**
 
   ```lm2
-  net\event\libevent\bufferevent_trigger(input_bufev input_iotype input_options)
+  net.event\libevent\bufferevent_trigger(input_bufev input_iotype input_options)
   ```
 
   <details>
@@ -1731,14 +1731,14 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_trigger_event`](../../docs/core_catalog/bindings/net.lm2#L11245)
+- [`net.event\bufferevent_trigger_event`](../../docs/core_catalog/bindings/net.lm2#L11245)
 
   Triggers the bufferevent event callback.
 
   **Call shape [`bufferevent_trigger_event`](../../docs/core_catalog/bindings/net.lm2#L11245):**
 
   ```lm2
-  net\event\libevent\bufferevent_trigger_event(input_bufev input_what input_options)
+  net.event\libevent\bufferevent_trigger_event(input_bufev input_what input_options)
   ```
 
   <details>
@@ -1758,14 +1758,14 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_unlock`](../../docs/core_catalog/bindings/net.lm2#L14897)
+- [`net.event\bufferevent_unlock`](../../docs/core_catalog/bindings/net.lm2#L14897)
 
   Release the lock on a bufferevent. Has no effect if locking was not enabled with BEV_OPT_THREADSAFE.
 
   **Call shape [`bufferevent_unlock`](../../docs/core_catalog/bindings/net.lm2#L14897):**
 
   ```lm2
-  net\event\libevent\bufferevent_unlock(input_bufev)
+  net.event\libevent\bufferevent_unlock(input_bufev)
   ```
 
   **C implementation:** [bufferevent.c:1033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-1033)
@@ -1778,7 +1778,7 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_write`](../../docs/core_catalog/bindings/net.lm2#L10907)
+- [`net.event\bufferevent_write`](../../docs/core_catalog/bindings/net.lm2#L10907)
 
   Write data to a bufferevent buffer.
 
@@ -1787,7 +1787,7 @@ Input and output buffers are serviced through readiness events and callbacks.
   **Call shape [`bufferevent_write`](../../docs/core_catalog/bindings/net.lm2#L10907):**
 
   ```lm2
-  net\event\libevent\bufferevent_write(input_bufev input_data input_size)
+  net.event\libevent\bufferevent_write(input_bufev input_data input_size)
   ```
 
   <details>
@@ -1811,7 +1811,7 @@ Input and output buffers are serviced through readiness events and callbacks.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\bufferevent_write_buffer`](../../docs/core_catalog/bindings/net.lm2#L11158)
+- [`net.event\bufferevent_write_buffer`](../../docs/core_catalog/bindings/net.lm2#L11158)
 
   Write data from an evbuffer to a bufferevent buffer. The evbuffer is being drained as a result.
 
@@ -1820,7 +1820,7 @@ Input and output buffers are serviced through readiness events and callbacks.
   **Call shape [`bufferevent_write_buffer`](../../docs/core_catalog/bindings/net.lm2#L11158):**
 
   ```lm2
-  net\event\libevent\bufferevent_write_buffer(input_bufev input_buf)
+  net.event\libevent\bufferevent_write_buffer(input_bufev input_buf)
   ```
 
   <details>
@@ -1854,7 +1854,7 @@ Data is appended and consumed from the front; some operations use accessible reg
 | `pos`, `ptr`, `position`, `how`, `start`, `end`, `at_front` | Pos/start/end bounds search or copying. Ptr_set adjusts ptr by position bytes according to how. At_front selects the front or back for freeze/unfreeze. |
 | `n_read_out`, `eol_len_out`, `eol_style`, `fmt`, `varargs`, `ap`, `tag` | Readln returns line length through n_read_out; search_eol returns terminator length through eol_len_out. Eol_style selects line endings. Fmt and its arguments specify text; tag labels the serialized data buffer. |
 
-- [`net\event\evbuffer_add`](../../docs/core_catalog/bindings/net.lm2#L11386)
+- [`net.event\evbuffer_add`](../../docs/core_catalog/bindings/net.lm2#L11386)
 
   Append data to the end of an evbuffer.
 
@@ -1863,7 +1863,7 @@ Data is appended and consumed from the front; some operations use accessible reg
   **Call shape [`evbuffer_add`](../../docs/core_catalog/bindings/net.lm2#L11386):**
 
   ```lm2
-  net\event\libevent\evbuffer_add(input_buf input_data input_datlen)
+  net.event\libevent\evbuffer_add(input_buf input_data input_datlen)
   ```
 
   <details>
@@ -1883,7 +1883,7 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evbuffer_add_buffer`](../../docs/core_catalog/bindings/net.lm2#L15015)
+- [`net.event\evbuffer_add_buffer`](../../docs/core_catalog/bindings/net.lm2#L15015)
 
   Move all data from one evbuffer into another evbuffer.
 
@@ -1892,7 +1892,7 @@ Data is appended and consumed from the front; some operations use accessible reg
   **Call shape [`evbuffer_add_buffer`](../../docs/core_catalog/bindings/net.lm2#L15015):**
 
   ```lm2
-  net\event\libevent\evbuffer_add_buffer(input_outbuf input_inbuf)
+  net.event\libevent\evbuffer_add_buffer(input_outbuf input_inbuf)
   ```
 
   <details>
@@ -1915,7 +1915,7 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evbuffer_add_buffer_reference`](../../docs/core_catalog/bindings/net.lm2#L15023)
+- [`net.event\evbuffer_add_buffer_reference`](../../docs/core_catalog/bindings/net.lm2#L15023)
 
   Copy data from one evbuffer into another evbuffer.
 
@@ -1924,7 +1924,7 @@ Data is appended and consumed from the front; some operations use accessible reg
   **Call shape [`evbuffer_add_buffer_reference`](../../docs/core_catalog/bindings/net.lm2#L15023):**
 
   ```lm2
-  net\event\libevent\evbuffer_add_buffer_reference(input_outbuf input_inbuf)
+  net.event\libevent\evbuffer_add_buffer_reference(input_outbuf input_inbuf)
   ```
 
   <details>
@@ -1948,7 +1948,7 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evbuffer_add_cb`](../../docs/core_catalog/bindings/net.lm2#L11712)
+- [`net.event\evbuffer_add_cb`](../../docs/core_catalog/bindings/net.lm2#L11712)
 
   Add a new callback to an evbuffer.
 
@@ -1957,7 +1957,7 @@ Data is appended and consumed from the front; some operations use accessible reg
   **Call shape [`evbuffer_add_cb`](../../docs/core_catalog/bindings/net.lm2#L11712):**
 
   ```lm2
-  net\event\libevent\evbuffer_add_cb(input_buffer input_cb input_cbarg)
+  net.event\libevent\evbuffer_add_cb(input_buffer input_cb input_cbarg)
   ```
 
   <details>
@@ -1978,7 +1978,7 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evbuffer_add_file`](../../docs/core_catalog/bindings/net.lm2#L11832)
+- [`net.event\evbuffer_add_file`](../../docs/core_catalog/bindings/net.lm2#L11832)
 
   Copy data from a file into the evbuffer for writing to a socket.
 
@@ -1987,7 +1987,7 @@ Data is appended and consumed from the front; some operations use accessible reg
   **Call shape [`evbuffer_add_file`](../../docs/core_catalog/bindings/net.lm2#L11832):**
 
   ```lm2
-  net\event\libevent\evbuffer_add_file(input_outbuf input_fd input_offset input_length)
+  net.event\libevent\evbuffer_add_file(input_outbuf input_fd input_offset input_length)
   ```
 
   <details>
@@ -2018,7 +2018,7 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evbuffer_add_file_segment`](../../docs/core_catalog/bindings/net.lm2#L12020)
+- [`net.event\evbuffer_add_file_segment`](../../docs/core_catalog/bindings/net.lm2#L12020)
 
   Insert some or all of an evbuffer_file_segment at the end of an evbuffer
 
@@ -2027,7 +2027,7 @@ Data is appended and consumed from the front; some operations use accessible reg
   **Call shape [`evbuffer_add_file_segment`](../../docs/core_catalog/bindings/net.lm2#L12020):**
 
   ```lm2
-  net\event\libevent\evbuffer_add_file_segment(input_buf input_seg input_offset input_length)
+  net.event\libevent\evbuffer_add_file_segment(input_buf input_seg input_offset input_length)
   ```
 
   <details>
@@ -2058,7 +2058,7 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evbuffer_add_iovec`](../../docs/core_catalog/bindings/net.lm2#L12051)
+- [`net.event\evbuffer_add_iovec`](../../docs/core_catalog/bindings/net.lm2#L12051)
 
   Append data from 1 or more iovec's to an evbuffer
 
@@ -2067,7 +2067,7 @@ Data is appended and consumed from the front; some operations use accessible reg
   **Call shape [`evbuffer_add_iovec`](../../docs/core_catalog/bindings/net.lm2#L12051):**
 
   ```lm2
-  net\event\libevent\evbuffer_add_iovec(input_buffer input_vec input_n_vec)
+  net.event\libevent\evbuffer_add_iovec(input_buffer input_vec input_n_vec)
   ```
 
   <details>
@@ -2090,7 +2090,7 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evbuffer_add_printf`](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_c35aa7a491da2b58)
+- [`net.event\evbuffer_add_printf`](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_c35aa7a491da2b58)
 
   Append a formatted string to the end of an evbuffer.
 
@@ -2119,7 +2119,7 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evbuffer_add_reference`](../../docs/core_catalog/bindings/net.lm2#L11422)
+- [`net.event\evbuffer_add_reference`](../../docs/core_catalog/bindings/net.lm2#L11422)
 
   Reference memory into an evbuffer without copying.
 
@@ -2128,7 +2128,7 @@ Data is appended and consumed from the front; some operations use accessible reg
   **Call shape [`evbuffer_add_reference`](../../docs/core_catalog/bindings/net.lm2#L11422):**
 
   ```lm2
-  net\event\libevent\evbuffer_add_reference(input_outbuf input_data input_datlen input_cleanupfn input_cleanupfn_arg)
+  net.event\libevent\evbuffer_add_reference(input_outbuf input_data input_datlen input_cleanupfn input_cleanupfn_arg)
   ```
 
   <details>
@@ -2150,7 +2150,7 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evbuffer_add_vprintf`](../../docs/core_catalog/bindings/net.lm2#L11354)
+- [`net.event\evbuffer_add_vprintf`](../../docs/core_catalog/bindings/net.lm2#L11354)
 
   Append a va_list formatted string to the end of an evbuffer.
 
@@ -2159,7 +2159,7 @@ Data is appended and consumed from the front; some operations use accessible reg
   **Call shape [`evbuffer_add_vprintf`](../../docs/core_catalog/bindings/net.lm2#L11354):**
 
   ```lm2
-  net\event\libevent\evbuffer_add_vprintf(input_buf input_fmt input_ap)
+  net.event\libevent\evbuffer_add_vprintf(input_buf input_fmt input_ap)
   ```
 
   **C implementation:** [buffer.c:2849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2849)
@@ -2172,7 +2172,7 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evbuffer_cb_clear_flags`](../../docs/core_catalog/bindings/net.lm2#L11994)
+- [`net.event\evbuffer_cb_clear_flags`](../../docs/core_catalog/bindings/net.lm2#L11994)
 
   Change the flags that are set for a callback on a buffer by removing some
 
@@ -2181,7 +2181,7 @@ Data is appended and consumed from the front; some operations use accessible reg
   **Call shape [`evbuffer_cb_clear_flags`](../../docs/core_catalog/bindings/net.lm2#L11994):**
 
   ```lm2
-  net\event\libevent\evbuffer_cb_clear_flags(input_buffer input_cb input_flags)
+  net.event\libevent\evbuffer_cb_clear_flags(input_buffer input_cb input_flags)
   ```
 
   **C implementation:** [buffer.c:3394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3394)
@@ -2194,7 +2194,7 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evbuffer_cb_set_flags`](../../docs/core_catalog/bindings/net.lm2#L12003)
+- [`net.event\evbuffer_cb_set_flags`](../../docs/core_catalog/bindings/net.lm2#L12003)
 
   Change the flags that are set for a callback on a buffer by adding more.
 
@@ -2203,7 +2203,7 @@ Data is appended and consumed from the front; some operations use accessible reg
   **Call shape [`evbuffer_cb_set_flags`](../../docs/core_catalog/bindings/net.lm2#L12003):**
 
   ```lm2
-  net\event\libevent\evbuffer_cb_set_flags(input_buffer input_cb input_flags)
+  net.event\libevent\evbuffer_cb_set_flags(input_buffer input_cb input_flags)
   ```
 
   **C implementation:** [buffer.c:3382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3382)
@@ -2216,7 +2216,7 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evbuffer_clear_flags`](../../docs/core_catalog/bindings/net.lm2#L11662)
+- [`net.event\evbuffer_clear_flags`](../../docs/core_catalog/bindings/net.lm2#L11662)
 
   Change the flags that are set for an evbuffer by removing some.
 
@@ -2225,7 +2225,7 @@ Data is appended and consumed from the front; some operations use accessible reg
   **Call shape [`evbuffer_clear_flags`](../../docs/core_catalog/bindings/net.lm2#L11662):**
 
   ```lm2
-  net\event\libevent\evbuffer_clear_flags(input_buf input_flags)
+  net.event\libevent\evbuffer_clear_flags(input_buf input_flags)
   ```
 
   **C implementation:** [buffer.c:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-387)
@@ -2238,7 +2238,7 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evbuffer_commit_space`](../../docs/core_catalog/bindings/net.lm2#L12036)
+- [`net.event\evbuffer_commit_space`](../../docs/core_catalog/bindings/net.lm2#L12036)
 
   Commits previously reserved space.
 
@@ -2247,7 +2247,7 @@ Data is appended and consumed from the front; some operations use accessible reg
   **Call shape [`evbuffer_commit_space`](../../docs/core_catalog/bindings/net.lm2#L12036):**
 
   ```lm2
-  net\event\libevent\evbuffer_commit_space(input_buf input_vec input_n_vecs)
+  net.event\libevent\evbuffer_commit_space(input_buf input_vec input_n_vecs)
   ```
 
   <details>
@@ -2279,7 +2279,7 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evbuffer_copyout`](../../docs/core_catalog/bindings/net.lm2#L11877)
+- [`net.event\evbuffer_copyout`](../../docs/core_catalog/bindings/net.lm2#L11877)
 
   Read data from an evbuffer, and leave the buffer unchanged.
 
@@ -2288,7 +2288,7 @@ Data is appended and consumed from the front; some operations use accessible reg
   **Call shape [`evbuffer_copyout`](../../docs/core_catalog/bindings/net.lm2#L11877):**
 
   ```lm2
-  net\event\libevent\evbuffer_copyout(input_buf input_data_out input_datlen)
+  net.event\libevent\evbuffer_copyout(input_buf input_data_out input_datlen)
   ```
 
   <details>
@@ -2309,7 +2309,7 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evbuffer_copyout_from`](../../docs/core_catalog/bindings/net.lm2#L11895)
+- [`net.event\evbuffer_copyout_from`](../../docs/core_catalog/bindings/net.lm2#L11895)
 
   Read data from the middle of an evbuffer, and leave the buffer unchanged.
 
@@ -2318,7 +2318,7 @@ Data is appended and consumed from the front; some operations use accessible reg
   **Call shape [`evbuffer_copyout_from`](../../docs/core_catalog/bindings/net.lm2#L11895):**
 
   ```lm2
-  net\event\libevent\evbuffer_copyout_from(input_buf input_pos input_data_out input_datlen)
+  net.event\libevent\evbuffer_copyout_from(input_buf input_pos input_data_out input_datlen)
   ```
 
   <details>
@@ -2339,14 +2339,14 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evbuffer_defer_callbacks`](../../docs/core_catalog/bindings/net.lm2#L12118)
+- [`net.event\evbuffer_defer_callbacks`](../../docs/core_catalog/bindings/net.lm2#L12118)
 
   Force all the callbacks on an evbuffer to be run, not immediately after the evbuffer is altered, but instead from inside the event loop.
 
   **Call shape [`evbuffer_defer_callbacks`](../../docs/core_catalog/bindings/net.lm2#L12118):**
 
   ```lm2
-  net\event\libevent\evbuffer_defer_callbacks(input_buffer input_base)
+  net.event\libevent\evbuffer_defer_callbacks(input_buffer input_base)
   ```
 
   <details>
@@ -2367,7 +2367,7 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evbuffer_drain`](../../docs/core_catalog/bindings/net.lm2#L12145)
+- [`net.event\evbuffer_drain`](../../docs/core_catalog/bindings/net.lm2#L12145)
 
   Remove a specified number of bytes data from the beginning of an evbuffer.
 
@@ -2376,7 +2376,7 @@ Data is appended and consumed from the front; some operations use accessible reg
   **Call shape [`evbuffer_drain`](../../docs/core_catalog/bindings/net.lm2#L12145):**
 
   ```lm2
-  net\event\libevent\evbuffer_drain(input_buf input_len)
+  net.event\libevent\evbuffer_drain(input_buf input_len)
   ```
 
   **C implementation:** [buffer.c:1106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1106)
@@ -2389,7 +2389,7 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evbuffer_enable_locking`](../../docs/core_catalog/bindings/net.lm2#L11846)
+- [`net.event\evbuffer_enable_locking`](../../docs/core_catalog/bindings/net.lm2#L11846)
 
   Enable locking on an evbuffer so that it can safely be used by multiple threads at the same time.
 
@@ -2398,7 +2398,7 @@ Data is appended and consumed from the front; some operations use accessible reg
   **Call shape [`evbuffer_enable_locking`](../../docs/core_catalog/bindings/net.lm2#L11846):**
 
   ```lm2
-  net\event\libevent\evbuffer_enable_locking(input_buf input_lock)
+  net.event\libevent\evbuffer_enable_locking(input_buf input_lock)
   ```
 
   <details>
@@ -2420,7 +2420,7 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evbuffer_expand`](../../docs/core_catalog/bindings/net.lm2#L12132)
+- [`net.event\evbuffer_expand`](../../docs/core_catalog/bindings/net.lm2#L12132)
 
   Expands the available space in an evbuffer.
 
@@ -2429,7 +2429,7 @@ Data is appended and consumed from the front; some operations use accessible reg
   **Call shape [`evbuffer_expand`](../../docs/core_catalog/bindings/net.lm2#L12132):**
 
   ```lm2
-  net\event\libevent\evbuffer_expand(input_buf input_datlen)
+  net.event\libevent\evbuffer_expand(input_buf input_datlen)
   ```
 
   <details>
@@ -2450,14 +2450,14 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evbuffer_file_segment_add_cleanup_cb`](../../docs/core_catalog/bindings/net.lm2#L11791)
+- [`net.event\evbuffer_file_segment_add_cleanup_cb`](../../docs/core_catalog/bindings/net.lm2#L11791)
 
   Add cleanup callback and argument for the callback to an evbuffer_file_segment.
 
   **Call shape [`evbuffer_file_segment_add_cleanup_cb`](../../docs/core_catalog/bindings/net.lm2#L11791):**
 
   ```lm2
-  net\event\libevent\evbuffer_file_segment_add_cleanup_cb(input_seg input_cb input_arg)
+  net.event\libevent\evbuffer_file_segment_add_cleanup_cb(input_seg input_cb input_arg)
   ```
 
   <details>
@@ -2478,14 +2478,14 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evbuffer_file_segment_free`](../../docs/core_catalog/bindings/net.lm2#L15034)
+- [`net.event\evbuffer_file_segment_free`](../../docs/core_catalog/bindings/net.lm2#L15034)
 
   Free an evbuffer_file_segment
 
   **Call shape [`evbuffer_file_segment_free`](../../docs/core_catalog/bindings/net.lm2#L15034):**
 
   ```lm2
-  net\event\libevent\evbuffer_file_segment_free(input_seg)
+  net.event\libevent\evbuffer_file_segment_free(input_seg)
   ```
 
   <details>
@@ -2507,7 +2507,7 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evbuffer_file_segment_new`](../../docs/core_catalog/bindings/net.lm2#L10601)
+- [`net.event\evbuffer_file_segment_new`](../../docs/core_catalog/bindings/net.lm2#L10601)
 
   Create and return a new evbuffer_file_segment for reading data from a file and sending it out via an evbuffer.
 
@@ -2516,7 +2516,7 @@ Data is appended and consumed from the front; some operations use accessible reg
   **Call shape [`evbuffer_file_segment_new`](../../docs/core_catalog/bindings/net.lm2#L10601):**
 
   ```lm2
-  net\event\libevent\evbuffer_file_segment_new(input_fd input_offset input_length input_flags)
+  net.event\libevent\evbuffer_file_segment_new(input_fd input_offset input_length input_flags)
   ```
 
   <details>
@@ -2548,7 +2548,7 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evbuffer_find`](../../docs/core_catalog/bindings/net.lm2#L11370)
+- [`net.event\evbuffer_find`](../../docs/core_catalog/bindings/net.lm2#L11370)
 
   Find a string within an evbuffer.
 
@@ -2557,7 +2557,7 @@ Data is appended and consumed from the front; some operations use accessible reg
   **Call shape [`evbuffer_find`](../../docs/core_catalog/bindings/net.lm2#L11370):**
 
   ```lm2
-  net\event\libevent\evbuffer_find(input_buffer input_what input_len)
+  net.event\libevent\evbuffer_find(input_buffer input_what input_len)
   ```
 
   **C implementation:** [buffer.c:2583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2583)
@@ -2570,14 +2570,14 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evbuffer_free`](../../docs/core_catalog/bindings/net.lm2#L14959)
+- [`net.event\evbuffer_free`](../../docs/core_catalog/bindings/net.lm2#L14959)
 
   Deallocate storage for an evbuffer.
 
   **Call shape [`evbuffer_free`](../../docs/core_catalog/bindings/net.lm2#L14959):**
 
   ```lm2
-  net\event\libevent\evbuffer_free(input_buf)
+  net.event\libevent\evbuffer_free(input_buf)
   ```
 
   **C implementation:** [buffer.c:588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-588)
@@ -2590,7 +2590,7 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evbuffer_freeze`](../../docs/core_catalog/bindings/net.lm2#L11806)
+- [`net.event\evbuffer_freeze`](../../docs/core_catalog/bindings/net.lm2#L11806)
 
   Prevent calls that modify an evbuffer from succeeding. A buffer may frozen at the front, at the back, or at both the front and the back.
 
@@ -2599,7 +2599,7 @@ Data is appended and consumed from the front; some operations use accessible reg
   **Call shape [`evbuffer_freeze`](../../docs/core_catalog/bindings/net.lm2#L11806):**
 
   ```lm2
-  net\event\libevent\evbuffer_freeze(input_buf input_at_front)
+  net.event\libevent\evbuffer_freeze(input_buf input_at_front)
   ```
 
   <details>
@@ -2622,7 +2622,7 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evbuffer_get_contiguous_space`](../../docs/core_catalog/bindings/net.lm2#L14447)
+- [`net.event\evbuffer_get_contiguous_space`](../../docs/core_catalog/bindings/net.lm2#L14447)
 
   Returns the number of contiguous available bytes in the first buffer chain.
 
@@ -2632,7 +2632,7 @@ Data is appended and consumed from the front; some operations use accessible reg
   **Call shape [`evbuffer_get_contiguous_space`](../../docs/core_catalog/bindings/net.lm2#L14447):**
 
   ```lm2
-  net\event\libevent\evbuffer_get_contiguous_space(input_buf)
+  net.event\libevent\evbuffer_get_contiguous_space(input_buf)
   ```
 
   <a id="worked-capi_b4d4af7d8f99346d"></a>
@@ -2641,7 +2641,7 @@ Data is appended and consumed from the front; some operations use accessible reg
   Compare the result of `evbuffer_get_contiguous_space` with a reference value `expected` of the same type.
 
   ```lm2
-  observed :size_t net\event\libevent\evbuffer_get_contiguous_space(buf)
+  observed :size_t net.event\libevent\evbuffer_get_contiguous_space(buf)
   matches :int (observed = expected)
   ```
 
@@ -2667,7 +2667,7 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evbuffer_get_length`](../../docs/core_catalog/bindings/net.lm2#L14454)
+- [`net.event\evbuffer_get_length`](../../docs/core_catalog/bindings/net.lm2#L14454)
 
   Returns the total number of bytes stored in the evbuffer
 
@@ -2676,7 +2676,7 @@ Data is appended and consumed from the front; some operations use accessible reg
   **Call shape [`evbuffer_get_length`](../../docs/core_catalog/bindings/net.lm2#L14454):**
 
   ```lm2
-  net\event\libevent\evbuffer_get_length(input_buf)
+  net.event\libevent\evbuffer_get_length(input_buf)
   ```
 
   **C implementation:** [buffer.c:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-607)
@@ -2689,14 +2689,14 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evbuffer_lock`](../../docs/core_catalog/bindings/net.lm2#L14965)
+- [`net.event\evbuffer_lock`](../../docs/core_catalog/bindings/net.lm2#L14965)
 
   Acquire the lock on an evbuffer. Has no effect if locking was not enabled with evbuffer_enable_locking.
 
   **Call shape [`evbuffer_lock`](../../docs/core_catalog/bindings/net.lm2#L14965):**
 
   ```lm2
-  net\event\libevent\evbuffer_lock(input_buf)
+  net.event\libevent\evbuffer_lock(input_buf)
   ```
 
   **C implementation:** [buffer.c:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-595)
@@ -2709,7 +2709,7 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evbuffer_new`](../../docs/core_catalog/bindings/net.lm2#L14286)
+- [`net.event\evbuffer_new`](../../docs/core_catalog/bindings/net.lm2#L14286)
 
   Allocate storage for a new evbuffer.
 
@@ -2719,7 +2719,7 @@ Data is appended and consumed from the front; some operations use accessible reg
   **Call shape [`evbuffer_new`](../../docs/core_catalog/bindings/net.lm2#L14286):**
 
   ```lm2
-  net\event\libevent\evbuffer_new()
+  net.event\libevent\evbuffer_new()
   ```
 
   **C implementation:** [buffer.c:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-362)
@@ -2745,20 +2745,20 @@ Data is appended and consumed from the front; some operations use accessible reg
   MoreSystemsEventSplitLines:
       return: int
       run:
-          buffer :@net\event\libevent\struct_evbuffer net\event\libevent\evbuffer_new()
+          buffer :@net.event\libevent\struct_evbuffer net.event\libevent\evbuffer_new()
           Standard\assert(buffer != 0)
-          Standard\assert(net\event\libevent\evbuffer_add(buffer "alpha\r" 6) = 0)
+          Standard\assert(net.event\libevent\evbuffer_add(buffer "alpha\r" 6) = 0)
           length :size_t 0
-          Standard\assert(net\event\libevent\evbuffer_readln(buffer @length EventNative\EVBUFFER_EOL_CRLF_STRICT()) = 0)
-          Standard\assert(net\event\libevent\evbuffer_add(buffer "\nbeta\r\n" 7) = 0)
-          line :@char net\event\libevent\evbuffer_readln(buffer @length EventNative\EVBUFFER_EOL_CRLF_STRICT())
+          Standard\assert(net.event\libevent\evbuffer_readln(buffer @length EventNative\EVBUFFER_EOL_CRLF_STRICT()) = 0)
+          Standard\assert(net.event\libevent\evbuffer_add(buffer "\nbeta\r\n" 7) = 0)
+          line :@char net.event\libevent\evbuffer_readln(buffer @length EventNative\EVBUFFER_EOL_CRLF_STRICT())
           Standard\assert(line != 0 && length = 5 && Standard\strcmp(line "alpha") = 0)
           Standard\free(line)
-          line := net\event\libevent\evbuffer_readln(buffer @length EventNative\EVBUFFER_EOL_CRLF_STRICT())
+          line := net.event\libevent\evbuffer_readln(buffer @length EventNative\EVBUFFER_EOL_CRLF_STRICT())
           Standard\assert(line != 0 && length = 4 && Standard\strcmp(line "beta") = 0)
           Standard\free(line)
-          Standard\assert(net\event\libevent\evbuffer_get_length(buffer) = 0)
-          net\event\libevent\evbuffer_free(buffer)
+          Standard\assert(net.event\libevent\evbuffer_get_length(buffer) = 0)
+          net.event\libevent\evbuffer_free(buffer)
           Standard\puts("buffered lines = alpha, beta; remaining = 0")
           return: 0
   ```
@@ -2767,7 +2767,7 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_event_split_lines.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_event_split_lines.lm3&lang=en&ref=main#line-1)
 
-- [`net\event\evbuffer_peek`](../../docs/core_catalog/bindings/net.lm2#L11482)
+- [`net.event\evbuffer_peek`](../../docs/core_catalog/bindings/net.lm2#L11482)
 
   Function to peek at data inside an evbuffer without removing it or copying it out.
 
@@ -2779,7 +2779,7 @@ Data is appended and consumed from the front; some operations use accessible reg
   **Call shape [`evbuffer_peek`](../../docs/core_catalog/bindings/net.lm2#L11482):**
 
   ```lm2
-  net\event\libevent\evbuffer_peek(input_buffer input_len input_start_at input_vec_out input_n_vec)
+  net.event\libevent\evbuffer_peek(input_buffer input_len input_start_at input_vec_out input_n_vec)
   ```
 
   <details>
@@ -2805,7 +2805,7 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evbuffer_prepend`](../../docs/core_catalog/bindings/net.lm2#L11401)
+- [`net.event\evbuffer_prepend`](../../docs/core_catalog/bindings/net.lm2#L11401)
 
   Prepends data to the beginning of the evbuffer
 
@@ -2814,7 +2814,7 @@ Data is appended and consumed from the front; some operations use accessible reg
   **Call shape [`evbuffer_prepend`](../../docs/core_catalog/bindings/net.lm2#L11401):**
 
   ```lm2
-  net\event\libevent\evbuffer_prepend(input_buf input_data input_size)
+  net.event\libevent\evbuffer_prepend(input_buf input_data input_size)
   ```
 
   **C implementation:** [buffer.c:1832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1832)
@@ -2827,7 +2827,7 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evbuffer_prepend_buffer`](../../docs/core_catalog/bindings/net.lm2#L14994)
+- [`net.event\evbuffer_prepend_buffer`](../../docs/core_catalog/bindings/net.lm2#L14994)
 
   Prepends all data from the src evbuffer to the beginning of the dst evbuffer.
 
@@ -2836,7 +2836,7 @@ Data is appended and consumed from the front; some operations use accessible reg
   **Call shape [`evbuffer_prepend_buffer`](../../docs/core_catalog/bindings/net.lm2#L14994):**
 
   ```lm2
-  net\event\libevent\evbuffer_prepend_buffer(input_dst input_src)
+  net.event\libevent\evbuffer_prepend_buffer(input_dst input_src)
   ```
 
   **C implementation:** [buffer.c:1060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1060)
@@ -2849,7 +2849,7 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evbuffer_ptr_set`](../../docs/core_catalog/bindings/net.lm2#L12088)
+- [`net.event\evbuffer_ptr_set`](../../docs/core_catalog/bindings/net.lm2#L12088)
 
   Sets the search pointer in the buffer to position.
 
@@ -2858,7 +2858,7 @@ Data is appended and consumed from the front; some operations use accessible reg
   **Call shape [`evbuffer_ptr_set`](../../docs/core_catalog/bindings/net.lm2#L12088):**
 
   ```lm2
-  net\event\libevent\evbuffer_ptr_set(input_buffer input_ptr input_position input_how)
+  net.event\libevent\evbuffer_ptr_set(input_buffer input_ptr input_position input_how)
   ```
 
   <details>
@@ -2888,7 +2888,7 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evbuffer_pullup`](../../docs/core_catalog/bindings/net.lm2#L11437)
+- [`net.event\evbuffer_pullup`](../../docs/core_catalog/bindings/net.lm2#L11437)
 
   Makes the data at the beginning of an evbuffer contiguous.
 
@@ -2898,7 +2898,7 @@ Data is appended and consumed from the front; some operations use accessible reg
   **Call shape [`evbuffer_pullup`](../../docs/core_catalog/bindings/net.lm2#L11437):**
 
   ```lm2
-  net\event\libevent\evbuffer_pullup(input_buf input_size)
+  net.event\libevent\evbuffer_pullup(input_buf input_size)
   ```
 
   **C implementation:** [buffer.c:1355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1355)
@@ -2911,7 +2911,7 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evbuffer_read`](../../docs/core_catalog/bindings/net.lm2#L11776)
+- [`net.event\evbuffer_read`](../../docs/core_catalog/bindings/net.lm2#L11776)
 
   Read from a file descriptor and store the result in an evbuffer.
 
@@ -2920,7 +2920,7 @@ Data is appended and consumed from the front; some operations use accessible reg
   **Call shape [`evbuffer_read`](../../docs/core_catalog/bindings/net.lm2#L11776):**
 
   ```lm2
-  net\event\libevent\evbuffer_read(input_buffer input_fd input_howmuch)
+  net.event\libevent\evbuffer_read(input_buffer input_fd input_howmuch)
   ```
 
   <details>
@@ -2943,7 +2943,7 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evbuffer_readline`](../../docs/core_catalog/bindings/net.lm2#L14982)
+- [`net.event\evbuffer_readline`](../../docs/core_catalog/bindings/net.lm2#L14982)
 
   Obsolete alias for evbuffer_readln(buffer, NULL, EVBUFFER_EOL_ANY).
 
@@ -2952,7 +2952,7 @@ Data is appended and consumed from the front; some operations use accessible reg
   **Call shape [`evbuffer_readline`](../../docs/core_catalog/bindings/net.lm2#L14982):**
 
   ```lm2
-  net\event\libevent\evbuffer_readline(input_buffer)
+  net.event\libevent\evbuffer_readline(input_buffer)
   ```
 
   <details>
@@ -2977,7 +2977,7 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evbuffer_readln`](../../docs/core_catalog/bindings/net.lm2#L11964)
+- [`net.event\evbuffer_readln`](../../docs/core_catalog/bindings/net.lm2#L11964)
 
   Read a single line from an evbuffer.
 
@@ -2986,7 +2986,7 @@ Data is appended and consumed from the front; some operations use accessible reg
   **Call shape [`evbuffer_readln`](../../docs/core_catalog/bindings/net.lm2#L11964):**
 
   ```lm2
-  net\event\libevent\evbuffer_readln(input_buffer input_n_read_out input_eol_style)
+  net.event\libevent\evbuffer_readln(input_buffer input_n_read_out input_eol_style)
   ```
 
   <details>
@@ -3008,7 +3008,7 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evbuffer_remove`](../../docs/core_catalog/bindings/net.lm2#L11862)
+- [`net.event\evbuffer_remove`](../../docs/core_catalog/bindings/net.lm2#L11862)
 
   Read data from an evbuffer and drain the bytes read.
 
@@ -3017,7 +3017,7 @@ Data is appended and consumed from the front; some operations use accessible reg
   **Call shape [`evbuffer_remove`](../../docs/core_catalog/bindings/net.lm2#L11862):**
 
   ```lm2
-  net\event\libevent\evbuffer_remove(input_buf input_data input_datlen)
+  net.event\libevent\evbuffer_remove(input_buf input_data input_datlen)
   ```
 
   <details>
@@ -3040,7 +3040,7 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evbuffer_remove_buffer`](../../docs/core_catalog/bindings/net.lm2#L12104)
+- [`net.event\evbuffer_remove_buffer`](../../docs/core_catalog/bindings/net.lm2#L12104)
 
   Read data from an evbuffer into another evbuffer, draining the bytes from the source buffer. This function avoids copy operations to the extent possible.
 
@@ -3049,7 +3049,7 @@ Data is appended and consumed from the front; some operations use accessible reg
   **Call shape [`evbuffer_remove_buffer`](../../docs/core_catalog/bindings/net.lm2#L12104):**
 
   ```lm2
-  net\event\libevent\evbuffer_remove_buffer(input_src input_dst input_datlen)
+  net.event\libevent\evbuffer_remove_buffer(input_src input_dst input_datlen)
   ```
 
   <details>
@@ -3072,7 +3072,7 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evbuffer_remove_cb`](../../docs/core_catalog/bindings/net.lm2#L11696)
+- [`net.event\evbuffer_remove_cb`](../../docs/core_catalog/bindings/net.lm2#L11696)
 
   Remove a callback from an evbuffer, given the function and argument used to add it.
 
@@ -3082,7 +3082,7 @@ Data is appended and consumed from the front; some operations use accessible reg
   **Call shape [`evbuffer_remove_cb`](../../docs/core_catalog/bindings/net.lm2#L11696):**
 
   ```lm2
-  net\event\libevent\evbuffer_remove_cb(input_buffer input_cb input_cbarg)
+  net.event\libevent\evbuffer_remove_cb(input_buffer input_cb input_cbarg)
   ```
 
   **C implementation:** [buffer.c:3365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3365)
@@ -3095,7 +3095,7 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evbuffer_remove_cb_entry`](../../docs/core_catalog/bindings/net.lm2#L11978)
+- [`net.event\evbuffer_remove_cb_entry`](../../docs/core_catalog/bindings/net.lm2#L11978)
 
   Remove a callback from an evbuffer, given a handle returned from evbuffer_add_cb.
 
@@ -3105,7 +3105,7 @@ Data is appended and consumed from the front; some operations use accessible reg
   **Call shape [`evbuffer_remove_cb_entry`](../../docs/core_catalog/bindings/net.lm2#L11978):**
 
   ```lm2
-  net\event\libevent\evbuffer_remove_cb_entry(input_buffer input_ent)
+  net.event\libevent\evbuffer_remove_cb_entry(input_buffer input_ent)
   ```
 
   <details>
@@ -3125,7 +3125,7 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evbuffer_reserve_space`](../../docs/core_catalog/bindings/net.lm2#L11457)
+- [`net.event\evbuffer_reserve_space`](../../docs/core_catalog/bindings/net.lm2#L11457)
 
   Reserves space in the last chain or chains of an evbuffer.
 
@@ -3134,7 +3134,7 @@ Data is appended and consumed from the front; some operations use accessible reg
   **Call shape [`evbuffer_reserve_space`](../../docs/core_catalog/bindings/net.lm2#L11457):**
 
   ```lm2
-  net\event\libevent\evbuffer_reserve_space(input_buf input_size input_vec input_n_vec)
+  net.event\libevent\evbuffer_reserve_space(input_buf input_size input_vec input_n_vec)
   ```
 
   <details>
@@ -3173,7 +3173,7 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evbuffer_search`](../../docs/core_catalog/bindings/net.lm2#L11338)
+- [`net.event\evbuffer_search`](../../docs/core_catalog/bindings/net.lm2#L11338)
 
   Search for a string within an evbuffer.
 
@@ -3184,7 +3184,7 @@ Data is appended and consumed from the front; some operations use accessible reg
   **Call shape [`evbuffer_search`](../../docs/core_catalog/bindings/net.lm2#L11338):**
 
   ```lm2
-  net\event\libevent\evbuffer_search(input_buffer input_what input_len input_start)
+  net.event\libevent\evbuffer_search(input_buffer input_what input_len input_start)
   ```
 
   **C implementation:** [buffer.c:2720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2720)
@@ -3197,7 +3197,7 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evbuffer_search_eol`](../../docs/core_catalog/bindings/net.lm2#L12070)
+- [`net.event\evbuffer_search_eol`](../../docs/core_catalog/bindings/net.lm2#L12070)
 
   Search for an end-of-line string within an evbuffer.
 
@@ -3208,7 +3208,7 @@ Data is appended and consumed from the front; some operations use accessible reg
   **Call shape [`evbuffer_search_eol`](../../docs/core_catalog/bindings/net.lm2#L12070):**
 
   ```lm2
-  net\event\libevent\evbuffer_search_eol(input_buffer input_start input_eol_len_out input_eol_style)
+  net.event\libevent\evbuffer_search_eol(input_buffer input_start input_eol_len_out input_eol_style)
   ```
 
   **C implementation:** [buffer.c:1602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1602)
@@ -3221,7 +3221,7 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evbuffer_search_range`](../../docs/core_catalog/bindings/net.lm2#L11319)
+- [`net.event\evbuffer_search_range`](../../docs/core_catalog/bindings/net.lm2#L11319)
 
   Search for a string within part of an evbuffer.
 
@@ -3232,7 +3232,7 @@ Data is appended and consumed from the front; some operations use accessible reg
   **Call shape [`evbuffer_search_range`](../../docs/core_catalog/bindings/net.lm2#L11319):**
 
   ```lm2
-  net\event\libevent\evbuffer_search_range(input_buffer input_what input_len input_start input_end)
+  net.event\libevent\evbuffer_search_range(input_buffer input_what input_len input_start input_end)
   ```
 
   **C implementation:** [buffer.c:2726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2726)
@@ -3245,7 +3245,7 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evbuffer_set_flags`](../../docs/core_catalog/bindings/net.lm2#L11670)
+- [`net.event\evbuffer_set_flags`](../../docs/core_catalog/bindings/net.lm2#L11670)
 
   Change the flags that are set for an evbuffer by adding more.
 
@@ -3254,7 +3254,7 @@ Data is appended and consumed from the front; some operations use accessible reg
   **Call shape [`evbuffer_set_flags`](../../docs/core_catalog/bindings/net.lm2#L11670):**
 
   ```lm2
-  net\event\libevent\evbuffer_set_flags(input_buf input_flags)
+  net.event\libevent\evbuffer_set_flags(input_buf input_flags)
   ```
 
   **C implementation:** [buffer.c:378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-378)
@@ -3267,7 +3267,7 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evbuffer_setcb`](../../docs/core_catalog/bindings/net.lm2#L11729)
+- [`net.event\evbuffer_setcb`](../../docs/core_catalog/bindings/net.lm2#L11729)
 
   Replace all callbacks on an evbuffer with a single new callback, or remove them.
 
@@ -3276,7 +3276,7 @@ Data is appended and consumed from the front; some operations use accessible reg
   **Call shape [`evbuffer_setcb`](../../docs/core_catalog/bindings/net.lm2#L11729):**
 
   ```lm2
-  net\event\libevent\evbuffer_setcb(input_buffer input_cb input_cbarg)
+  net.event\libevent\evbuffer_setcb(input_buffer input_cb input_cbarg)
   ```
 
   <details>
@@ -3304,7 +3304,7 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evbuffer_unfreeze`](../../docs/core_catalog/bindings/net.lm2#L11814)
+- [`net.event\evbuffer_unfreeze`](../../docs/core_catalog/bindings/net.lm2#L11814)
 
   Re-enable calls that modify an evbuffer.
 
@@ -3313,7 +3313,7 @@ Data is appended and consumed from the front; some operations use accessible reg
   **Call shape [`evbuffer_unfreeze`](../../docs/core_catalog/bindings/net.lm2#L11814):**
 
   ```lm2
-  net\event\libevent\evbuffer_unfreeze(input_buf input_at_front)
+  net.event\libevent\evbuffer_unfreeze(input_buf input_at_front)
   ```
 
   **C implementation:** [buffer.c:3418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3418)
@@ -3326,14 +3326,14 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evbuffer_unlock`](../../docs/core_catalog/bindings/net.lm2#L14971)
+- [`net.event\evbuffer_unlock`](../../docs/core_catalog/bindings/net.lm2#L14971)
 
   Release the lock on an evbuffer. Has no effect if locking was not enabled with evbuffer_enable_locking.
 
   **Call shape [`evbuffer_unlock`](../../docs/core_catalog/bindings/net.lm2#L14971):**
 
   ```lm2
-  net\event\libevent\evbuffer_unlock(input_buf)
+  net.event\libevent\evbuffer_unlock(input_buf)
   ```
 
   **C implementation:** [buffer.c:601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-601)
@@ -3346,7 +3346,7 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evbuffer_write`](../../docs/core_catalog/bindings/net.lm2#L11743)
+- [`net.event\evbuffer_write`](../../docs/core_catalog/bindings/net.lm2#L11743)
 
   Write the contents of an evbuffer to a file descriptor.
 
@@ -3355,7 +3355,7 @@ Data is appended and consumed from the front; some operations use accessible reg
   **Call shape [`evbuffer_write`](../../docs/core_catalog/bindings/net.lm2#L11743):**
 
   ```lm2
-  net\event\libevent\evbuffer_write(input_buffer input_fd)
+  net.event\libevent\evbuffer_write(input_buffer input_fd)
   ```
 
   <details>
@@ -3377,7 +3377,7 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evbuffer_write_atmost`](../../docs/core_catalog/bindings/net.lm2#L11759)
+- [`net.event\evbuffer_write_atmost`](../../docs/core_catalog/bindings/net.lm2#L11759)
 
   Write some of the contents of an evbuffer to a file descriptor.
 
@@ -3386,7 +3386,7 @@ Data is appended and consumed from the front; some operations use accessible reg
   **Call shape [`evbuffer_write_atmost`](../../docs/core_catalog/bindings/net.lm2#L11759):**
 
   ```lm2
-  net\event\libevent\evbuffer_write_atmost(input_buffer input_fd input_howmuch)
+  net.event\libevent\evbuffer_write_atmost(input_buffer input_fd input_howmuch)
   ```
 
   <details>
@@ -3408,12 +3408,12 @@ Data is appended and consumed from the front; some operations use accessible reg
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evtag_marshal_buffer`](../../docs/core_catalog/bindings/net.lm2#L11622)
+- [`net.event\evtag_marshal_buffer`](../../docs/core_catalog/bindings/net.lm2#L11622)
 
   **Call shape [`evtag_marshal_buffer`](../../docs/core_catalog/bindings/net.lm2#L11622):**
 
   ```lm2
-  net\event\libevent\evtag_marshal_buffer(input_evbuf input_tag input_data)
+  net.event\libevent\evtag_marshal_buffer(input_evbuf input_tag input_data)
   ```
 
   **C implementation:** [event_tagging.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-271)
@@ -3433,10 +3433,10 @@ Use `evbuffer_add` to append `abc` to an empty Libevent buffer. Measure the queu
 
 ```lm2
 BytesQueued:
-    const: queue :@net\event\libevent\struct_evbuffer
+    const: queue :@net.event\libevent\struct_evbuffer
     return: size_t
     run:
-        return: net\event\libevent\evbuffer_get_length(queue)
+        return: net.event\libevent\evbuffer_get_length(queue)
 ```
 
 There are 3 bytes in the queue. Reading the length leaves them available for later use.

@@ -9,10 +9,10 @@ A computation node holds a matrix of two rows and three values per row. Find its
 
 ```lm2
 NodeElements:
-    const: node :@ml\kann\kad_node_t
+    const: node :@ml.kann\kad_node_t
     return: int
     run:
-        return: ml\kann\kad_len(node)
+        return: ml.kann\kad_len(node)
 ```
 
 Multiplying the dimensions gives 6, the number of values needed in a flat buffer.
@@ -59,7 +59,7 @@ kad_node_t * kad_1minus ( kad_node_t * x )
 **Call shape [`kad_1minus`](../ml.lm2#L1519):**
 
 ```lm2
-ml\kann\kad_1minus(input_x)
+ml.kann\kad_1minus(input_x)
 ```
 
 **Macro-generated implementation:** [kautodiff.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-121) · [macro body: kautodiff.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-112)
@@ -92,7 +92,7 @@ kad_node_t * kad_add ( kad_node_t * x , kad_node_t * y )
 **Call shape [`kad_add`](../ml.lm2#L1601):**
 
 ```lm2
-ml\kann\kad_add(input_x input_y)
+ml.kann\kad_add(input_x input_y)
 ```
 
 **Macro-generated implementation:** [kautodiff.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-102) · [macro body: kautodiff.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-100)
@@ -125,7 +125,7 @@ kad_node_t * kad_avg ( int n , kad_node_t * * x )
 **Call shape [`kad_avg`](../ml.lm2#L682):**
 
 ```lm2
-ml\kann\kad_avg(input_n input_x)
+ml.kann\kad_avg(input_n input_x)
 ```
 
 **C implementation:** [kautodiff.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-240)
@@ -160,7 +160,7 @@ kad_node_t * kad_avg1d ( kad_node_t * x , int kernel_size , int stride , int pad
 **Call shape [`kad_avg1d`](../ml.lm2#L1101):**
 
 ```lm2
-ml\kann\kad_avg1d(input_x input_kernel_size input_stride input_pad)
+ml.kann\kad_avg1d(input_x input_kernel_size input_stride input_pad)
 ```
 
 **C implementation:** [kautodiff.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-216)
@@ -193,7 +193,7 @@ kad_node_t * kad_ce_bin ( kad_node_t * x , kad_node_t * y )
 **Call shape [`kad_ce_bin`](../ml.lm2#L1608):**
 
 ```lm2
-ml\kann\kad_ce_bin(input_x input_y)
+ml.kann\kad_ce_bin(input_x input_y)
 ```
 
 **Macro-generated implementation:** [kautodiff.c:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-108) · [macro body: kautodiff.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-100)
@@ -226,7 +226,7 @@ kad_node_t * kad_ce_bin_neg ( kad_node_t * x , kad_node_t * y )
 **Call shape [`kad_ce_bin_neg`](../ml.lm2#L1615):**
 
 ```lm2
-ml\kann\kad_ce_bin_neg(input_x input_y)
+ml.kann\kad_ce_bin_neg(input_x input_y)
 ```
 
 **Macro-generated implementation:** [kautodiff.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-109) · [macro body: kautodiff.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-100)
@@ -259,7 +259,7 @@ kad_node_t * kad_ce_multi ( kad_node_t * x , kad_node_t * y )
 **Call shape [`kad_ce_multi`](../ml.lm2#L1622):**
 
 ```lm2
-ml\kann\kad_ce_multi(input_x input_y)
+ml.kann\kad_ce_multi(input_x input_y)
 ```
 
 **Macro-generated implementation:** [kautodiff.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-107) · [macro body: kautodiff.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-100)
@@ -291,7 +291,7 @@ kad_node_t * kad_ce_multi_weighted ( kad_node_t * pred , kad_node_t * truth , ka
 **Call shape [`kad_ce_multi_weighted`](../ml.lm2#L1509):**
 
 ```lm2
-ml\kann\kad_ce_multi_weighted(input_pred input_truth input_weight)
+ml.kann\kad_ce_multi_weighted(input_pred input_truth input_weight)
 ```
 
 **C implementation:** [kautodiff.c:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-125)
@@ -321,7 +321,7 @@ void kad_check_grad ( int n , kad_node_t * * a , int from )
 **Call shape [`kad_check_grad`](../ml.lm2#L724):**
 
 ```lm2
-ml\kann\kad_check_grad(input_n input_a input_from)
+ml.kann\kad_check_grad(input_n input_a input_from)
 ```
 
 **C implementation:** [kautodiff.c:2407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-2407)
@@ -353,7 +353,7 @@ kad_node_t * * kad_clone ( int n , kad_node_t * * v , int batch_size )
 **Call shape [`kad_clone`](../ml.lm2#L760):**
 
 ```lm2
-ml\kann\kad_clone(input_n input_v input_batch_size)
+ml.kann\kad_clone(input_n input_v input_batch_size)
 ```
 
 **C implementation:** [kautodiff.c:698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-698)
@@ -386,7 +386,7 @@ kad_node_t * kad_cmul ( kad_node_t * x , kad_node_t * y )
 **Call shape [`kad_cmul`](../ml.lm2#L1629):**
 
 ```lm2
-ml\kann\kad_cmul(input_x input_y)
+ml.kann\kad_cmul(input_x input_y)
 ```
 
 **Macro-generated implementation:** [kautodiff.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-105) · [macro body: kautodiff.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-100)
@@ -452,7 +452,7 @@ kad_node_t * * kad_compile_array ( int * n_node , int n_roots , kad_node_t * * r
 **Call shape [`kad_compile_array`](../ml.lm2#L906):**
 
 ```lm2
-ml\kann\kad_compile_array(input_n_node input_n_roots input_roots)
+ml.kann\kad_compile_array(input_n_node input_n_roots input_roots)
 ```
 
 <details>
@@ -525,7 +525,7 @@ kad_node_t * kad_concat_array ( int axis , int n , kad_node_t * * p )
 **Call shape [`kad_concat_array`](../ml.lm2#L598):**
 
 ```lm2
-ml\kann\kad_concat_array(input_axis input_n input_p)
+ml.kann\kad_concat_array(input_axis input_n input_p)
 ```
 
 <a id="worked-capi_4f0228f3ef56b3f1"></a>
@@ -534,7 +534,7 @@ ml\kann\kad_concat_array(input_axis input_n input_p)
 Save the address returned by `kad_concat_array` and check it before accessing the data.
 
 ```lm2
-address :@ml\kann\kad_node_t ml\kann\kad_concat_array(axis n p)
+address :@ml.kann\kad_node_t ml.kann\kad_concat_array(axis n p)
 hasAddress :int (address != 0)
 ```
 
@@ -604,7 +604,7 @@ kad_node_t * kad_conv1d ( kad_node_t * x , kad_node_t * w , int stride , int pad
 **Call shape [`kad_conv1d`](../ml.lm2#L1198):**
 
 ```lm2
-ml\kann\kad_conv1d(input_x input_w input_stride input_pad)
+ml.kann\kad_conv1d(input_x input_w input_stride input_pad)
 ```
 
 **C implementation:** [kautodiff.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-194)
@@ -641,7 +641,7 @@ kad_node_t * kad_conv2d ( kad_node_t * x , kad_node_t * w , int r_stride , int c
 **Call shape [`kad_conv2d`](../ml.lm2#L1217):**
 
 ```lm2
-ml\kann\kad_conv2d(input_x input_w input_r_stride input_c_stride input_r_pad input_c_pad)
+ml.kann\kad_conv2d(input_x input_w input_r_stride input_c_stride input_r_pad input_c_pad)
 ```
 
 **C implementation:** [kautodiff.c:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-163)
@@ -672,7 +672,7 @@ void kad_delete ( int n , kad_node_t * * a )
 **Call shape [`kad_delete`](../ml.lm2#L652):**
 
 ```lm2
-ml\kann\kad_delete(input_n input_a)
+ml.kann\kad_delete(input_n input_a)
 ```
 
 <details>
@@ -711,7 +711,7 @@ double kad_drand ( void * d )
 **Call shape [`kad_drand`](../ml.lm2#L1454):**
 
 ```lm2
-ml\kann\kad_drand(input_d)
+ml.kann\kad_drand(input_d)
 ```
 
 **C implementation:** [kautodiff.c:1036](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-1036)
@@ -741,7 +741,7 @@ double kad_drand_normal ( void * d )
 **Call shape [`kad_drand_normal`](../ml.lm2#L1459):**
 
 ```lm2
-ml\kann\kad_drand_normal(input_d)
+ml.kann\kad_drand_normal(input_d)
 ```
 
 **C implementation:** [kautodiff.c:1043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-1043)
@@ -774,7 +774,7 @@ kad_node_t * kad_dropout ( kad_node_t * x , kad_node_t * r )
 **Call shape [`kad_dropout`](../ml.lm2#L1590):**
 
 ```lm2
-ml\kann\kad_dropout(input_x input_r)
+ml.kann\kad_dropout(input_x input_r)
 ```
 
 <details>
@@ -816,7 +816,7 @@ free() on it!)
 **Call shape [`kad_eval_at`](../ml.lm2#L712):**
 
 ```lm2
-ml\kann\kad_eval_at(input_n input_a input_from)
+ml.kann\kad_eval_at(input_n input_a input_from)
 ```
 
 **C implementation:** [kautodiff.c:564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-564)
@@ -845,7 +845,7 @@ void kad_eval_marked ( int n , kad_node_t * * a )
 **Call shape [`kad_eval_marked`](../ml.lm2#L658):**
 
 ```lm2
-ml\kann\kad_eval_marked(input_n input_a)
+ml.kann\kad_eval_marked(input_n input_a)
 ```
 
 **C implementation:** [kautodiff.c:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-554)
@@ -877,7 +877,7 @@ kad_node_t * kad_exp ( kad_node_t * x )
 **Call shape [`kad_exp`](../ml.lm2#L1525):**
 
 ```lm2
-ml\kann\kad_exp(input_x)
+ml.kann\kad_exp(input_x)
 ```
 
 **Macro-generated implementation:** [kautodiff.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-115) · [macro body: kautodiff.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-112)
@@ -940,7 +940,7 @@ void kad_grad ( int n , kad_node_t * * a , int from )
 **Call shape [`kad_grad`](../ml.lm2#L732):**
 
 ```lm2
-ml\kann\kad_grad(input_n input_a input_from)
+ml.kann\kad_grad(input_n input_a input_from)
 ```
 
 **C implementation:** [kautodiff.c:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-573)
@@ -961,21 +961,21 @@ include: "../bindings/extensions/kann_kann.lm2"
 SquareGradient:
     return: int
     run:
-        x :@ml\kann\kad_node_t ml\kann_new_scalar(KannNative\variableFlag() 3)
+        x :@ml.kann\kad_node_t ml.kann_new_scalar(KannNative\variableFlag() 3)
         Standard\assert(x != 0)
         gradient :float 0
         x\g := @gradient
-        y :@ml\kann\kad_node_t ml\kad_mul(x x)
-        roots :[1]@ml\kann\kad_node_t [y]
+        y :@ml.kann\kad_node_t ml.kad_mul(x x)
+        roots :[1]@ml.kann\kad_node_t [y]
         count :int
-        graph :@@ml\kann\kad_node_t ml\kad_compile_array(@count 1 @roots[0])
+        graph :@@ml.kann\kad_node_t ml.kad_compile_array(@count 1 @roots[0])
         Standard\assert(graph != 0)
-        const: value :@float ml\kad_eval_at(count graph count - 1)
+        const: value :@float ml.kad_eval_at(count graph count - 1)
         Standard\assert(value[0] = 9)
-        ml\kad_grad(count graph count - 1)
+        ml.kad_grad(count graph count - 1)
         Standard\assert(x\g[0] = 6)
         Standard\free(x\x)
-        ml\kad_delete(count graph)
+        ml.kad_delete(count graph)
         Standard\puts("y = 9; dy/dx = 6")
         return: 0
 ```
@@ -1005,7 +1005,7 @@ static int kad_len ( const kad_node_t * p )
 **Call shape [`kad_len`](../ml.lm2#L1488):**
 
 ```lm2
-ml\kann\kad_len(input_p)
+ml.kann\kad_len(input_p)
 ```
 
 **Implementation in header:** [kautodiff.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-239) · [LMX adapter: ml.lm2:1483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1483)
@@ -1036,7 +1036,7 @@ kad_node_t * * kad_load ( FILE * fp , int * _n_node )
 **Call shape [`kad_load`](../ml.lm2#L830):**
 
 ```lm2
-ml\kann\kad_load(input_fp input__n_node)
+ml.kann\kad_load(input_fp input__n_node)
 ```
 
 **C implementation:** [kautodiff.c:654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-654)
@@ -1068,7 +1068,7 @@ kad_node_t * kad_log ( kad_node_t * x )
 **Call shape [`kad_log`](../ml.lm2#L1531):**
 
 ```lm2
-ml\kann\kad_log(input_x)
+ml.kann\kad_log(input_x)
 ```
 
 **Macro-generated implementation:** [kautodiff.c:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-114) · [macro body: kautodiff.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-112)
@@ -1101,7 +1101,7 @@ kad_node_t * kad_matmul ( kad_node_t * x , kad_node_t * y )
 **Call shape [`kad_matmul`](../ml.lm2#L1636):**
 
 ```lm2
-ml\kann\kad_matmul(input_x input_y)
+ml.kann\kad_matmul(input_x input_y)
 ```
 
 <a id="worked-capi_16dff0fed62da5a2"></a>
@@ -1110,7 +1110,7 @@ ml\kann\kad_matmul(input_x input_y)
 Save the address returned by `kad_matmul` and check it before accessing the data.
 
 ```lm2
-address :@ml\kann\kad_node_t ml\kann\kad_matmul(x y)
+address :@ml.kann\kad_node_t ml.kann\kad_matmul(x y)
 hasAddress :int (address != 0)
 ```
 
@@ -1146,7 +1146,7 @@ kad_node_t * kad_max ( int n , kad_node_t * * x )
 **Call shape [`kad_max`](../ml.lm2#L689):**
 
 ```lm2
-ml\kann\kad_max(input_n input_x)
+ml.kann\kad_max(input_n input_x)
 ```
 
 <a id="worked-capi_817b4b6b9a439cb7"></a>
@@ -1155,7 +1155,7 @@ ml\kann\kad_max(input_n input_x)
 Save the address returned by `kad_max` and check it before accessing the data.
 
 ```lm2
-address :@ml\kann\kad_node_t ml\kann\kad_max(n x)
+address :@ml.kann\kad_node_t ml.kann\kad_max(n x)
 hasAddress :int (address != 0)
 ```
 
@@ -1193,7 +1193,7 @@ kad_node_t * kad_max1d ( kad_node_t * x , int kernel_size , int stride , int pad
 **Call shape [`kad_max1d`](../ml.lm2#L1111):**
 
 ```lm2
-ml\kann\kad_max1d(input_x input_kernel_size input_stride input_pad)
+ml.kann\kad_max1d(input_x input_kernel_size input_stride input_pad)
 ```
 
 **C implementation:** [kautodiff.c:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-205)
@@ -1231,7 +1231,7 @@ kad_node_t * kad_max2d ( kad_node_t * x , int kernel_h , int kernel_w , int r_st
 **Call shape [`kad_max2d`](../ml.lm2#L1147):**
 
 ```lm2
-ml\kann\kad_max2d(input_x input_kernel_h input_kernel_w input_r_stride input_c_stride input_r_pad input_c_pad)
+ml.kann\kad_max2d(input_x input_kernel_h input_kernel_w input_r_stride input_c_stride input_r_pad input_c_pad)
 ```
 
 **C implementation:** [kautodiff.c:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-174)
@@ -1264,7 +1264,7 @@ kad_node_t * kad_mse ( kad_node_t * x , kad_node_t * y )
 **Call shape [`kad_mse`](../ml.lm2#L1643):**
 
 ```lm2
-ml\kann\kad_mse(input_x input_y)
+ml.kann\kad_mse(input_x input_y)
 ```
 
 **Macro-generated implementation:** [kautodiff.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-110) · [macro body: kautodiff.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-100)
@@ -1297,7 +1297,7 @@ kad_node_t * kad_mul ( kad_node_t * x , kad_node_t * y )
 **Call shape [`kad_mul`](../ml.lm2#L1650):**
 
 ```lm2
-ml\kann\kad_mul(input_x input_y)
+ml.kann\kad_mul(input_x input_y)
 ```
 
 **Macro-generated implementation:** [kautodiff.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-104) · [macro body: kautodiff.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-100)
@@ -1328,7 +1328,7 @@ int kad_n_pivots ( int n_v , kad_node_t * * v )
 **Call shape [`kad_n_pivots`](../ml.lm2#L641):**
 
 ```lm2
-ml\kann\kad_n_pivots(input_n_v input_v)
+ml.kann\kad_n_pivots(input_n_v input_v)
 ```
 
 **C implementation:** [kautodiff.c:785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-785)
@@ -1358,7 +1358,7 @@ void kad_print_graph ( FILE * fp , int n , kad_node_t * * v )
 **Call shape [`kad_print_graph`](../ml.lm2#L818):**
 
 ```lm2
-ml\kann\kad_print_graph(input_fp input_n input_v)
+ml.kann\kad_print_graph(input_fp input_n input_v)
 ```
 
 **C implementation:** [kautodiff.c:2369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-2369)
@@ -1388,7 +1388,7 @@ uint64_t kad_rand ( void * d )
 **Call shape [`kad_rand`](../ml.lm2#L1468):**
 
 ```lm2
-ml\kann\kad_rand(input_d)
+ml.kann\kad_rand(input_d)
 ```
 
 **C implementation:** [kautodiff.c:1034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-1034)
@@ -1421,7 +1421,7 @@ kad_node_t * kad_reduce_mean ( kad_node_t * x , int axis )
 **Call shape [`kad_reduce_mean`](../ml.lm2#L1019):**
 
 ```lm2
-ml\kann\kad_reduce_mean(input_x input_axis)
+ml.kann\kad_reduce_mean(input_x input_axis)
 ```
 
 **C implementation:** [kautodiff.c:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-271)
@@ -1454,7 +1454,7 @@ kad_node_t * kad_reduce_sum ( kad_node_t * x , int axis )
 **Call shape [`kad_reduce_sum`](../ml.lm2#L1026):**
 
 ```lm2
-ml\kann\kad_reduce_sum(input_x input_axis)
+ml.kann\kad_reduce_sum(input_x input_axis)
 ```
 
 **C implementation:** [kautodiff.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-270)
@@ -1486,7 +1486,7 @@ kad_node_t * kad_relu ( kad_node_t * x )
 **Call shape [`kad_relu`](../ml.lm2#L1537):**
 
 ```lm2
-ml\kann\kad_relu(input_x)
+ml.kann\kad_relu(input_x)
 ```
 
 **Macro-generated implementation:** [kautodiff.c:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-120) · [macro body: kautodiff.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-112)
@@ -1520,7 +1520,7 @@ kad_node_t * kad_reshape ( kad_node_t * x , int n_d , int * d )
 **Call shape [`kad_reshape`](../ml.lm2#L1182):**
 
 ```lm2
-ml\kann\kad_reshape(input_x input_n_d input_d)
+ml.kann\kad_reshape(input_x input_n_d input_d)
 ```
 
 **C implementation:** [kautodiff.c:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-333)
@@ -1551,7 +1551,7 @@ kad_node_t * kad_reverse ( kad_node_t * x , int axis )
 **Call shape [`kad_reverse`](../ml.lm2#L1032):**
 
 ```lm2
-ml\kann\kad_reverse(input_x input_axis)
+ml.kann\kad_reverse(input_x input_axis)
 ```
 
 **C implementation:** [kautodiff.c:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-346)
@@ -1581,7 +1581,7 @@ void * kad_rng ( void )
 **Call shape [`kad_rng`](../ml.lm2#L1436):**
 
 ```lm2
-ml\kann\kad_rng()
+ml.kann\kad_rng()
 ```
 
 **C implementation:** [kautodiff.c:1025](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-1025)
@@ -1613,7 +1613,7 @@ kad_node_t * kad_sample_normal ( kad_node_t * x )
 **Call shape [`kad_sample_normal`](../ml.lm2#L1543):**
 
 ```lm2
-ml\kann\kad_sample_normal(input_x)
+ml.kann\kad_sample_normal(input_x)
 ```
 
 **C implementation:** [kautodiff.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-283)
@@ -1647,7 +1647,7 @@ int kad_save ( FILE * fp , int n_node , kad_node_t * * node )
 **Call shape [`kad_save`](../ml.lm2#L806):**
 
 ```lm2
-ml\kann\kad_save(input_fp input_n_node input_node)
+ml.kann\kad_save(input_fp input_n_node input_node)
 ```
 
 **C implementation:** [kautodiff.c:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-644)
@@ -1678,7 +1678,7 @@ void kad_saxpy ( int n , float a , const float * x , float * y )
 **Call shape [`kad_saxpy`](../ml.lm2#L584):**
 
 ```lm2
-ml\kann\kad_saxpy(input_n input_a input_x input_y)
+ml.kann\kad_saxpy(input_n input_a input_x input_y)
 ```
 
 **C implementation:** [kautodiff.c:941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-941)
@@ -1712,7 +1712,7 @@ kad_node_t * kad_select ( int n , kad_node_t * * x , int which )
 **Call shape [`kad_select`](../ml.lm2#L774):**
 
 ```lm2
-ml\kann\kad_select(input_n input_x input_which)
+ml.kann\kad_select(input_n input_x input_which)
 ```
 
 **C implementation:** [kautodiff.c:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-244)
@@ -1744,7 +1744,7 @@ kad_node_t * kad_sigm ( kad_node_t * x )
 **Call shape [`kad_sigm`](../ml.lm2#L1549):**
 
 ```lm2
-ml\kann\kad_sigm(input_x)
+ml.kann\kad_sigm(input_x)
 ```
 
 **Macro-generated implementation:** [kautodiff.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-118) · [macro body: kautodiff.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-112)
@@ -1776,7 +1776,7 @@ kad_node_t * kad_sin ( kad_node_t * x )
 **Call shape [`kad_sin`](../ml.lm2#L1555):**
 
 ```lm2
-ml\kann\kad_sin(input_x)
+ml.kann\kad_sin(input_x)
 ```
 
 **Macro-generated implementation:** [kautodiff.c:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-116) · [macro body: kautodiff.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-112)
@@ -1809,7 +1809,7 @@ int kad_size_const ( int n , kad_node_t * const * v )
 **Call shape [`kad_size_const`](../ml.lm2#L622):**
 
 ```lm2
-ml\kann\kad_size_const(input_n input_v)
+ml.kann\kad_size_const(input_n input_v)
 ```
 
 **C implementation:** [kautodiff.c:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-522)
@@ -1842,7 +1842,7 @@ int kad_size_var ( int n , kad_node_t * const * v )
 **Call shape [`kad_size_var`](../ml.lm2#L629):**
 
 ```lm2
-ml\kann\kad_size_var(input_n input_v)
+ml.kann\kad_size_var(input_n input_v)
 ```
 
 <a id="worked-capi_227a6b14a1d4413d"></a>
@@ -1851,7 +1851,7 @@ ml\kann\kad_size_var(input_n input_v)
 Compare the result of `kad_size_var` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured := ml\kann\kad_size_var(n v), atLeast16 := measured >= 16
+int: measured := ml.kann\kad_size_var(n v), atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -1888,7 +1888,7 @@ kad_node_t * kad_slice ( kad_node_t * x , int axis , int start , int end )
 **Call shape [`kad_slice`](../ml.lm2#L1086):**
 
 ```lm2
-ml\kann\kad_slice(input_x input_axis input_start input_end)
+ml.kann\kad_slice(input_x input_axis input_start input_end)
 ```
 
 <details>
@@ -1927,7 +1927,7 @@ kad_node_t * kad_softmax ( kad_node_t * x )
 **Call shape [`kad_softmax`](../ml.lm2#L1561):**
 
 ```lm2
-ml\kann\kad_softmax(input_x)
+ml.kann\kad_softmax(input_x)
 ```
 
 <a id="worked-capi_fb101f6e5bfe5032"></a>
@@ -1936,7 +1936,7 @@ ml\kann\kad_softmax(input_x)
 Save the address returned by `kad_softmax` and check it before accessing the data.
 
 ```lm2
-address :@ml\kann\kad_node_t ml\kann\kad_softmax(x)
+address :@ml.kann\kad_node_t ml.kann\kad_softmax(x)
 hasAddress :int (address != 0)
 ```
 
@@ -1971,7 +1971,7 @@ kad_node_t * kad_square ( kad_node_t * x )
 **Call shape [`kad_square`](../ml.lm2#L1567):**
 
 ```lm2
-ml\kann\kad_square(input_x)
+ml.kann\kad_square(input_x)
 ```
 
 **Macro-generated implementation:** [kautodiff.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-117) · [macro body: kautodiff.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-112)
@@ -2000,7 +2000,7 @@ void kad_srand ( void * d , uint64_t seed )
 **Call shape [`kad_srand`](../ml.lm2#L853):**
 
 ```lm2
-ml\kann\kad_srand(input_d input_seed)
+ml.kann\kad_srand(input_d input_seed)
 ```
 
 **C implementation:** [kautodiff.c:1017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-1017)
@@ -2033,7 +2033,7 @@ kad_node_t * kad_stack ( int n , kad_node_t * * x )
 **Call shape [`kad_stack`](../ml.lm2#L696):**
 
 ```lm2
-ml\kann\kad_stack(input_n input_x)
+ml.kann\kad_stack(input_n input_x)
 ```
 
 **C implementation:** [kautodiff.c:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-242)
@@ -2065,7 +2065,7 @@ kad_node_t * kad_stdnorm ( kad_node_t * x )
 **Call shape [`kad_stdnorm`](../ml.lm2#L1573):**
 
 ```lm2
-ml\kann\kad_stdnorm(input_x)
+ml.kann\kad_stdnorm(input_x)
 ```
 
 **Macro-generated implementation:** [kautodiff.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-123) · [macro body: kautodiff.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-112)
@@ -2098,7 +2098,7 @@ kad_node_t * kad_sub ( kad_node_t * x , kad_node_t * y )
 **Call shape [`kad_sub`](../ml.lm2#L1657):**
 
 ```lm2
-ml\kann\kad_sub(input_x input_y)
+ml.kann\kad_sub(input_x input_y)
 ```
 
 **Macro-generated implementation:** [kautodiff.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-103) · [macro body: kautodiff.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-100)
@@ -2131,7 +2131,7 @@ kad_node_t * kad_switch ( int n , kad_node_t * * p )
 **Call shape [`kad_switch`](../ml.lm2#L670):**
 
 ```lm2
-ml\kann\kad_switch(input_n input_p)
+ml.kann\kad_switch(input_n input_p)
 ```
 
 **C implementation:** [kautodiff.c:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-357)
@@ -2163,7 +2163,7 @@ int kad_sync_dim ( int n , kad_node_t * * v , int batch_size )
 **Call shape [`kad_sync_dim`](../ml.lm2#L746):**
 
 ```lm2
-ml\kann\kad_sync_dim(input_n input_v input_batch_size)
+ml.kann\kad_sync_dim(input_n input_v input_batch_size)
 ```
 
 **C implementation:** [kautodiff.c:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-401)
@@ -2195,7 +2195,7 @@ kad_node_t * kad_tanh ( kad_node_t * x )
 **Call shape [`kad_tanh`](../ml.lm2#L1579):**
 
 ```lm2
-ml\kann\kad_tanh(input_x)
+ml.kann\kad_tanh(input_x)
 ```
 
 **Macro-generated implementation:** [kautodiff.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-119) · [macro body: kautodiff.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-112)
@@ -2223,7 +2223,7 @@ void kad_trap_fe ( void )
 **Call shape [`kad_trap_fe`](../ml.lm2#L1444):**
 
 ```lm2
-ml\kann\kad_trap_fe()
+ml.kann\kad_trap_fe()
 ```
 
 <details>
@@ -2267,7 +2267,7 @@ kad_node_t * * kad_unroll ( int n_v , kad_node_t * * v , int * new_n , int * len
 **Call shape [`kad_unroll`](../ml.lm2#L791):**
 
 ```lm2
-ml\kann\kad_unroll(input_n_v input_v input_new_n input_len)
+ml.kann\kad_unroll(input_n_v input_v input_new_n input_len)
 ```
 
 **C implementation:** [kautodiff.c:793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-793)
@@ -2336,7 +2336,7 @@ void kann_RMSprop ( int n , float h0 , const float * h , float decay , const flo
 **Call shape [`kann_RMSprop`](../ml.lm2#L569):**
 
 ```lm2
-ml\kann\kann_RMSprop(input_n input_h0 input_h input_decay input_g input_t input_r)
+ml.kann\kann_RMSprop(input_n input_h0 input_h input_decay input_g input_t input_r)
 ```
 
 <details>
@@ -2376,7 +2376,7 @@ const float * kann_apply1 ( kann_t * a , float * x )
 **Call shape [`kann_apply1`](../ml.lm2#L1355):**
 
 ```lm2
-ml\kann\kann_apply1(input_a input_x)
+ml.kann\kann_apply1(input_a input_x)
 ```
 
 **C implementation:** [kann.c:989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-989)
@@ -2409,7 +2409,7 @@ const float * kann_apply1_to ( kann_t * a , float * x , int ext_flag , int ext_l
 **Call shape [`kann_apply1_to`](../ml.lm2#L1370):**
 
 ```lm2
-ml\kann\kann_apply1_to(input_a input_x input_ext_flag input_ext_label)
+ml.kann\kann_apply1_to(input_a input_x input_ext_flag input_ext_label)
 ```
 
 **C implementation:** [kann.c:978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-978)
@@ -2440,7 +2440,7 @@ int kann_class_error ( const kann_t * ann , int * base )
 **Call shape [`kann_class_error`](../ml.lm2#L865):**
 
 ```lm2
-ml\kann\kann_class_error(input_ann input_base)
+ml.kann\kann_class_error(input_ann input_base)
 ```
 
 **C implementation — source variants:** [kann.c:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-442) · [kann.c:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-469)
@@ -2471,7 +2471,7 @@ kann_t * kann_clone ( kann_t * a , int batch_size )
 **Call shape [`kann_clone`](../ml.lm2#L1278):**
 
 ```lm2
-ml\kann\kann_clone(input_a input_batch_size)
+ml.kann\kann_clone(input_a input_batch_size)
 ```
 
 **C implementation:** [kann.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-94)
@@ -2503,7 +2503,7 @@ void kann_copy_mt ( kann_t * a , int mbs , int i )
 **Call shape [`kann_copy_mt`](../ml.lm2#L1316):**
 
 ```lm2
-ml\kann\kann_copy_mt(input_a input_mbs input_i)
+ml.kann\kann_copy_mt(input_a input_mbs input_i)
 ```
 
 <details>
@@ -2545,7 +2545,7 @@ float kann_cost ( kann_t * a , int cost_label , int cal_grad )
 **Call shape [`kann_cost`](../ml.lm2#L1304):**
 
 ```lm2
-ml\kann\kann_cost(input_a input_cost_label input_cal_grad)
+ml.kann\kann_cost(input_a input_cost_label input_cal_grad)
 ```
 
 <a id="worked-capi_1fe190d17f88d382"></a>
@@ -2555,7 +2555,7 @@ Measure how far the result of `kann_cost` lies from `reference`.
 
 ```lm2
 float:
-    observed := ml\kann\kann_cost(a cost_label cal_grad)
+    observed := ml.kann\kann_cost(a cost_label cal_grad)
     difference := observed - reference
 ```
 
@@ -2591,7 +2591,7 @@ float kann_cost_fnn1 ( kann_t * a , int n , float * * x , float * * y )
 **Call shape [`kann_cost_fnn1`](../ml.lm2#L1343):**
 
 ```lm2
-ml\kann\kann_cost_fnn1(input_a input_n input_x input_y)
+ml.kann\kann_cost_fnn1(input_a input_n input_x input_y)
 ```
 
 **C implementation:** [kann.c:949](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-949)
@@ -2619,7 +2619,7 @@ void kann_data_free ( kann_data_t * d )
 **Call shape [`kann_data_free`](../ml.lm2#L1666):**
 
 ```lm2
-ml\kann\kann_data_free(input_d)
+ml.kann\kann_data_free(input_d)
 ```
 
 **C implementation:** [kann_data.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann_extra%2Fkann_data.c&lang=en#line-100)
@@ -2649,7 +2649,7 @@ kann_data_t * kann_data_read ( const char * fn )
 **Call shape [`kann_data_read`](../ml.lm2#L461):**
 
 ```lm2
-ml\kann\kann_data_read(input_fn)
+ml.kann\kann_data_read(input_fn)
 ```
 
 **C implementation:** [kann_data.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann_extra%2Fkann_data.c&lang=en#line-15)
@@ -2679,7 +2679,7 @@ void kann_delete ( kann_t * a )
 **Call shape [`kann_delete`](../ml.lm2#L1685):**
 
 ```lm2
-ml\kann\kann_delete(input_a)
+ml.kann\kann_delete(input_a)
 ```
 
 **C implementation:** [kann.c:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-135)
@@ -2709,7 +2709,7 @@ void kann_delete_unrolled ( kann_t * a )
 **Call shape [`kann_delete_unrolled`](../ml.lm2#L1691):**
 
 ```lm2
-ml\kann\kann_delete_unrolled(input_a)
+ml.kann\kann_delete_unrolled(input_a)
 ```
 
 **C implementation:** [kann.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-128)
@@ -2741,7 +2741,7 @@ int kann_eval ( kann_t * a , uint32_t ext_flag , int ext_label )
 **Call shape [`kann_eval`](../ml.lm2#L1396):**
 
 ```lm2
-ml\kann\kann_eval(input_a input_ext_flag input_ext_label)
+ml.kann\kann_eval(input_a input_ext_flag input_ext_label)
 ```
 
 **C implementation:** [kann.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-192)
@@ -2771,7 +2771,7 @@ int kann_eval_out ( kann_t * a )
 **Call shape [`kann_eval_out`](../ml.lm2#L1676):**
 
 ```lm2
-ml\kann\kann_eval_out(input_a)
+ml.kann\kann_eval_out(input_a)
 ```
 
 **C implementation — source variants:** [kann.c:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-427) · [kann.c:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-468)
@@ -2806,7 +2806,7 @@ int kann_feed_bind ( kann_t * a , uint32_t ext_flag , int32_t ext_label , float 
 **Call shape [`kann_feed_bind`](../ml.lm2#L1414):**
 
 ```lm2
-ml\kann\kann_feed_bind(input_a input_ext_flag input_ext_label input_x)
+ml.kann\kann_feed_bind(input_a input_ext_flag input_ext_label input_x)
 ```
 
 **C implementation:** [kann.c:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-162)
@@ -2840,7 +2840,7 @@ int kann_feed_dim ( const kann_t * a , uint32_t ext_flag , int32_t ext_label )
 **Call shape [`kann_feed_dim`](../ml.lm2#L881):**
 
 ```lm2
-ml\kann\kann_feed_dim(input_a input_ext_flag input_ext_label)
+ml.kann\kann_feed_dim(input_a input_ext_flag input_ext_label)
 ```
 
 **C implementation:** [kann.c:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-172)
@@ -2874,7 +2874,7 @@ int kann_find ( const kann_t * a , uint32_t ext_flag , int32_t ext_label )
 **Call shape [`kann_find`](../ml.lm2#L890):**
 
 ```lm2
-ml\kann\kann_find(input_a input_ext_flag input_ext_label)
+ml.kann\kann_find(input_a input_ext_flag input_ext_label)
 ```
 
 **C implementation:** [kann.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-153)
@@ -2906,7 +2906,7 @@ float kann_grad_clip ( float thres , int n , float * g )
 **Call shape [`kann_grad_clip`](../ml.lm2#L548):**
 
 ```lm2
-ml\kann\kann_grad_clip(input_thres input_n input_g)
+ml.kann\kann_grad_clip(input_thres input_n input_g)
 ```
 
 **C implementation:** [kann.c:837](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-837)
@@ -2940,7 +2940,7 @@ kad_node_t * kann_layer_conv1d ( kad_node_t * in , int n_flt , int k_size , int 
 **Call shape [`kann_layer_conv1d`](../ml.lm2#L1127):**
 
 ```lm2
-ml\kann\kann_layer_conv1d(input_in input_n_flt input_k_size input_stride input_pad)
+ml.kann\kann_layer_conv1d(input_in input_n_flt input_k_size input_stride input_pad)
 ```
 
 **C implementation:** [kann.c:756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-756)
@@ -2977,7 +2977,7 @@ kad_node_t * kann_layer_conv2d ( kad_node_t * in , int n_flt , int k_rows , int 
 **Call shape [`kann_layer_conv2d`](../ml.lm2#L1167):**
 
 ```lm2
-ml\kann\kann_layer_conv2d(input_in input_n_flt input_k_rows input_k_cols input_stride_r input_stride_c input_pad_r input_pad_c)
+ml.kann\kann_layer_conv2d(input_in input_n_flt input_k_rows input_k_cols input_stride_r input_stride_c input_pad_r input_pad_c)
 ```
 
 **C implementation:** [kann.c:749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-749)
@@ -3009,7 +3009,7 @@ kad_node_t * kann_layer_cost ( kad_node_t * t , int n_out , int cost_type )
 **Call shape [`kann_layer_cost`](../ml.lm2#L1071):**
 
 ```lm2
-ml\kann\kann_layer_cost(input_t input_n_out input_cost_type)
+ml.kann\kann_layer_cost(input_t input_n_out input_cost_type)
 ```
 
 <a id="worked-capi_b375eb2557b3da84"></a>
@@ -3018,7 +3018,7 @@ ml\kann\kann_layer_cost(input_t input_n_out input_cost_type)
 Save the address returned by `kann_layer_cost` and check it before accessing the data.
 
 ```lm2
-address :@ml\kann\kad_node_t ml\kann\kann_layer_cost(t n_out cost_type)
+address :@ml.kann\kad_node_t ml.kann\kann_layer_cost(t n_out cost_type)
 hasAddress :int (address != 0)
 ```
 
@@ -3052,7 +3052,7 @@ kad_node_t * kann_layer_dense ( kad_node_t * in , int n1 )
 **Call shape [`kann_layer_dense`](../ml.lm2#L1007):**
 
 ```lm2
-ml\kann\kann_layer_dense(input_in input_n1)
+ml.kann\kann_layer_dense(input_in input_n1)
 ```
 
 **C implementation:** [kann.c:682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-682)
@@ -3085,7 +3085,7 @@ kad_node_t * kann_layer_dense2 ( int * offset , kad_node_p * par , kad_node_t * 
 **Call shape [`kann_layer_dense2`](../ml.lm2#L940):**
 
 ```lm2
-ml\kann\kann_layer_dense2(input_offset input_par input_in input_n1)
+ml.kann\kann_layer_dense2(input_offset input_par input_in input_n1)
 ```
 
 **C implementation:** [kann.c:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-568)
@@ -3116,7 +3116,7 @@ kad_node_t * kann_layer_dropout ( kad_node_t * t , float r )
 **Call shape [`kann_layer_dropout`](../ml.lm2#L995):**
 
 ```lm2
-ml\kann\kann_layer_dropout(input_t input_r)
+ml.kann\kann_layer_dropout(input_t input_r)
 ```
 
 **C implementation:** [kann.c:683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-683)
@@ -3149,7 +3149,7 @@ kad_node_t * kann_layer_dropout2 ( int * offset , kad_node_p * par , kad_node_t 
 **Call shape [`kann_layer_dropout2`](../ml.lm2#L923):**
 
 ```lm2
-ml\kann\kann_layer_dropout2(input_offset input_par input_t input_r)
+ml.kann\kann_layer_dropout2(input_offset input_par input_t input_r)
 ```
 
 **C implementation:** [kann.c:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-578)
@@ -3181,7 +3181,7 @@ kad_node_t * kann_layer_gru ( kad_node_t * in , int n1 , int rnn_flag )
 **Call shape [`kann_layer_gru`](../ml.lm2#L1045):**
 
 ```lm2
-ml\kann\kann_layer_gru(input_in input_n1 input_rnn_flag)
+ml.kann\kann_layer_gru(input_in input_n1 input_rnn_flag)
 ```
 
 **C implementation:** [kann.c:694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-694)
@@ -3215,7 +3215,7 @@ kad_node_t * kann_layer_gru2 ( int * offset , kad_node_t * * par , kad_node_t * 
 **Call shape [`kann_layer_gru2`](../ml.lm2#L973):**
 
 ```lm2
-ml\kann\kann_layer_gru2(input_offset input_par input_in input_h0 input_rnn_flag)
+ml.kann\kann_layer_gru2(input_offset input_par input_in input_h0 input_rnn_flag)
 ```
 
 **C implementation:** [kann.c:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-619)
@@ -3247,7 +3247,7 @@ kad_node_t * kann_layer_input ( int n1 )
 **Call shape [`kann_layer_input`](../ml.lm2#L481):**
 
 ```lm2
-ml\kann\kann_layer_input(input_n1)
+ml.kann\kann_layer_input(input_n1)
 ```
 
 **C implementation:** [kann.c:675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-675)
@@ -3277,7 +3277,7 @@ kad_node_t * kann_layer_layernorm ( kad_node_t * in )
 **Call shape [`kann_layer_layernorm`](../ml.lm2#L1498):**
 
 ```lm2
-ml\kann\kann_layer_layernorm(input_in)
+ml.kann\kann_layer_layernorm(input_in)
 ```
 
 **C implementation:** [kann.c:684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-684)
@@ -3309,7 +3309,7 @@ kad_node_t * kann_layer_layernorm2 ( int * offset , kad_node_t * * par , kad_nod
 **Call shape [`kann_layer_layernorm2`](../ml.lm2#L955):**
 
 ```lm2
-ml\kann\kann_layer_layernorm2(input_offset input_par input_in)
+ml.kann\kann_layer_layernorm2(input_offset input_par input_in)
 ```
 
 **C implementation:** [kann.c:586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-586)
@@ -3341,7 +3341,7 @@ kad_node_t * kann_layer_lstm ( kad_node_t * in , int n1 , int rnn_flag )
 **Call shape [`kann_layer_lstm`](../ml.lm2#L1052):**
 
 ```lm2
-ml\kann\kann_layer_lstm(input_in input_n1 input_rnn_flag)
+ml.kann\kann_layer_lstm(input_in input_n1 input_rnn_flag)
 ```
 
 **C implementation:** [kann.c:707](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-707)
@@ -3373,7 +3373,7 @@ kad_node_t * kann_layer_rnn ( kad_node_t * in , int n1 , int rnn_flag )
 **Call shape [`kann_layer_rnn`](../ml.lm2#L1059):**
 
 ```lm2
-ml\kann\kann_layer_rnn(input_in input_n1 input_rnn_flag)
+ml.kann\kann_layer_rnn(input_in input_n1 input_rnn_flag)
 ```
 
 **C implementation:** [kann.c:686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-686)
@@ -3407,7 +3407,7 @@ kad_node_t * kann_layer_rnn2 ( int * offset , kad_node_t * * par , kad_node_t * 
 **Call shape [`kann_layer_rnn2`](../ml.lm2#L983):**
 
 ```lm2
-ml\kann\kann_layer_rnn2(input_offset input_par input_in input_h0 input_rnn_flag)
+ml.kann\kann_layer_rnn2(input_offset input_par input_in input_h0 input_rnn_flag)
 ```
 
 **C implementation:** [kann.c:601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-601)
@@ -3437,7 +3437,7 @@ kann_t * kann_load ( const char * fn )
 **Call shape [`kann_load`](../ml.lm2#L470):**
 
 ```lm2
-ml\kann\kann_load(input_fn)
+ml.kann\kann_load(input_fn)
 ```
 
 **C implementation:** [kann.c:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-520)
@@ -3467,7 +3467,7 @@ kann_t * kann_load_fp ( FILE * fp )
 **Call shape [`kann_load_fp`](../ml.lm2#L1478):**
 
 ```lm2
-ml\kann\kann_load_fp(input_fp)
+ml.kann\kann_load_fp(input_fp)
 ```
 
 **C implementation:** [kann.c:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-496)
@@ -3499,7 +3499,7 @@ void kann_mt ( kann_t * ann , int n_threads , int max_batch_size )
 **Call shape [`kann_mt`](../ml.lm2#L1328):**
 
 ```lm2
-ml\kann\kann_mt(input_ann input_n_threads input_max_batch_size)
+ml.kann\kann_mt(input_ann input_n_threads input_max_batch_size)
 ```
 
 <details>
@@ -3581,7 +3581,7 @@ kad_node_t * kann_new_bias ( int n )
 **Call shape [`kann_new_bias`](../ml.lm2#L523):**
 
 ```lm2
-ml\kann\kann_new_bias(input_n)
+ml.kann\kann_new_bias(input_n)
 ```
 
 **C implementation:** [kann.c:671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-671)
@@ -3678,7 +3678,7 @@ kad_node_t * kann_new_scalar ( uint8_t flag , float x )
 **Call shape [`kann_new_scalar`](../ml.lm2#L1426):**
 
 ```lm2
-ml\kann\kann_new_scalar(input_flag input_x)
+ml.kann\kann_new_scalar(input_flag input_x)
 ```
 
 **C implementation:** [kann.c:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-668)
@@ -3709,7 +3709,7 @@ kad_node_t * kann_new_weight ( int n_row , int n_col )
 **Call shape [`kann_new_weight`](../ml.lm2#L514):**
 
 ```lm2
-ml\kann\kann_new_weight(input_n_row input_n_col)
+ml.kann\kann_new_weight(input_n_row input_n_col)
 ```
 
 **C implementation:** [kann.c:669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-669)
@@ -3741,7 +3741,7 @@ kad_node_t * kann_new_weight_conv1d ( int n_out , int n_in , int kernel_len )
 **Call shape [`kann_new_weight_conv1d`](../ml.lm2#L504):**
 
 ```lm2
-ml\kann\kann_new_weight_conv1d(input_n_out input_n_in input_kernel_len)
+ml.kann\kann_new_weight_conv1d(input_n_out input_n_in input_kernel_len)
 ```
 
 **C implementation:** [kann.c:673](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-673)
@@ -3774,7 +3774,7 @@ kad_node_t * kann_new_weight_conv2d ( int n_out , int n_in , int k_row , int k_c
 **Call shape [`kann_new_weight_conv2d`](../ml.lm2#L493):**
 
 ```lm2
-ml\kann\kann_new_weight_conv2d(input_n_out input_n_in input_k_row input_k_col)
+ml.kann\kann_new_weight_conv2d(input_n_out input_n_in input_k_row input_k_col)
 ```
 
 **C implementation:** [kann.c:672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-672)
@@ -3802,7 +3802,7 @@ void kann_rnn_end ( kann_t * a )
 **Call shape [`kann_rnn_end`](../ml.lm2#L1696):**
 
 ```lm2
-ml\kann\kann_rnn_end(input_a)
+ml.kann\kann_rnn_end(input_a)
 ```
 
 **C implementation:** [kann.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-218)
@@ -3832,7 +3832,7 @@ void kann_rnn_start ( kann_t * a )
 **Call shape [`kann_rnn_start`](../ml.lm2#L1702):**
 
 ```lm2
-ml\kann\kann_rnn_start(input_a)
+ml.kann\kann_rnn_start(input_a)
 ```
 
 **C implementation:** [kann.c:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-202)
@@ -3861,7 +3861,7 @@ void kann_save ( const char * fn , kann_t * ann )
 **Call shape [`kann_save`](../ml.lm2#L534):**
 
 ```lm2
-ml\kann\kann_save(input_fn input_ann)
+ml.kann\kann_save(input_fn input_ann)
 ```
 
 **C implementation:** [kann.c:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-488)
@@ -3892,7 +3892,7 @@ void kann_save_fp ( FILE * fp , kann_t * ann )
 **Call shape [`kann_save_fp`](../ml.lm2#L842):**
 
 ```lm2
-ml\kann\kann_save_fp(input_fp input_ann)
+ml.kann\kann_save_fp(input_fp input_ann)
 ```
 
 <details>
@@ -3930,7 +3930,7 @@ void kann_shuffle ( int n , int * s )
 **Call shape [`kann_shuffle`](../ml.lm2#L609):**
 
 ```lm2
-ml\kann\kann_shuffle(input_n input_s)
+ml.kann\kann_shuffle(input_n input_s)
 ```
 
 **C implementation:** [kann.c:785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-785)
@@ -3961,7 +3961,7 @@ void kann_switch ( kann_t * a , int is_train )
 **Call shape [`kann_switch`](../ml.lm2#L1289):**
 
 ```lm2
-ml\kann\kann_switch(input_a input_is_train)
+ml.kann\kann_switch(input_a input_is_train)
 ```
 
 **C implementation — source variants:** [kann.c:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-454) · [kann.c:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-470)
@@ -3999,7 +3999,7 @@ int kann_train_fnn1 ( kann_t * ann , float lr , int mini_size , int max_epoch , 
 **Call shape [`kann_train_fnn1`](../ml.lm2#L1240):**
 
 ```lm2
-ml\kann\kann_train_fnn1(input_ann input_lr input_mini_size input_max_epoch input_max_drop_streak input_frac_val input_n input__x input__y)
+ml.kann\kann_train_fnn1(input_ann input_lr input_mini_size input_max_epoch input_max_drop_streak input_frac_val input_n input__x input__y)
 ```
 
 **C implementation:** [kann.c:944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-944)
@@ -4040,7 +4040,7 @@ int kann_train_fnn1b ( kann_t * ann , float lr , int mini_size , int max_epoch ,
 **Call shape [`kann_train_fnn1b`](../ml.lm2#L1265):**
 
 ```lm2
-ml\kann\kann_train_fnn1b(input_ann input_lr input_mini_size input_max_epoch input_min_epoch input_max_drop_streak input_frac_val input_n input__x input__y)
+ml.kann\kann_train_fnn1b(input_ann input_lr input_mini_size input_max_epoch input_min_epoch input_max_drop_streak input_frac_val input_n input__x input__y)
 ```
 
 <details>
@@ -4111,7 +4111,7 @@ kann_t * kann_unroll_array ( kann_t * a , int * len )
 **Call shape [`kann_unroll_array`](../ml.lm2#L1382):**
 
 ```lm2
-ml\kann\kann_unroll_array(input_a input_len)
+ml.kann\kann_unroll_array(input_a input_len)
 ```
 
 **C implementation:** [kann.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-104)

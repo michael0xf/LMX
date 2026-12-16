@@ -9,16 +9,16 @@
 
 ```lm2
 SamePlace:
-    const: earth :@geo\geodesic\struct_geod_geodesic
+    const: earth :@geo.geodesic\struct_geod_geodesic
     @double: distance azimuthA azimuthB reducedLength scaleA scaleB area
-    return: geo\geodesic\double_GEOD_DLL
+    return: geo.geodesic\double_GEOD_DLL
     run:
         double:
             latA := 0.0
             lonA := 0.0
             latB := 0.0
             lonB := 0.0
-        return: geo\geodesic\geod_geninverse(earth latA lonA latB lonB distance azimuthA azimuthB reducedLength scaleA scaleB area)
+        return: geo.geodesic\geod_geninverse(earth latA lonA latB lonB distance azimuthA azimuthB reducedLength scaleA scaleB area)
 ```
 
 Возвращённая угловая длина дуги равна 0°. В `distance` библиотека записывает линейное расстояние в метрах, здесь тоже 0.
@@ -92,7 +92,7 @@ void GEOD_DLL geod_direct ( const struct geod_geodesic * g , double lat1 , doubl
 **Форма вызова [`geod_direct`](../geo.lm2#L2040):**
 
 ```lm2
-geo\geodesic\geod_direct(input_g input_lat1 input_lon1 input_azi1 input_s12 input_plat2 input_plon2 input_pazi2)
+geo.geodesic\geod_direct(input_g input_lat1 input_lon1 input_azi1 input_s12 input_plat2 input_plon2 input_pazi2)
 ```
 
 <details>
@@ -143,7 +143,7 @@ void GEOD_DLL geod_directline ( struct geod_geodesicline * l , const struct geod
 **Форма вызова [`geod_directline`](../geo.lm2#L2336):**
 
 ```lm2
-geo\geodesic\geod_directline(input_l input_g input_lat1 input_lon1 input_azi1 input_s12 input_caps)
+geo.geodesic\geod_directline(input_l input_g input_lat1 input_lon1 input_azi1 input_s12 input_caps)
 ```
 
 **Реализация C:** [geodesic.c:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-438)
@@ -188,7 +188,7 @@ double GEOD_DLL geod_gendirect ( const struct geod_geodesic * g , double lat1 , 
 **Форма вызова [`geod_gendirect`](../geo.lm2#L2115):**
 
 ```lm2
-geo\geodesic\geod_gendirect(input_g input_lat1 input_lon1 input_azi1 input_flags input_s12_a12 input_plat2 input_plon2 input_pazi2 input_ps12 input_pm12 input_pM12 input_pM21 input_pS12)
+geo.geodesic\geod_gendirect(input_g input_lat1 input_lon1 input_azi1 input_flags input_s12_a12 input_plat2 input_plon2 input_pazi2 input_ps12 input_pm12 input_pM12 input_pM21 input_pS12)
 ```
 
 <details>
@@ -238,7 +238,7 @@ void GEOD_DLL geod_gendirectline ( struct geod_geodesicline * l , const struct g
 **Форма вызова [`geod_gendirectline`](../geo.lm2#L2388):**
 
 ```lm2
-geo\geodesic\geod_gendirectline(input_l input_g input_lat1 input_lon1 input_azi1 input_flags input_s12_a12 input_caps)
+geo.geodesic\geod_gendirectline(input_l input_g input_lat1 input_lon1 input_azi1 input_flags input_s12_a12 input_caps)
 ```
 
 **Реализация C:** [geodesic.c:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-429)
@@ -281,7 +281,7 @@ double GEOD_DLL geod_geninverse ( const struct geod_geodesic * g , double lat1 ,
 **Форма вызова [`geod_geninverse`](../geo.lm2#L2084):**
 
 ```lm2
-geo\geodesic\geod_geninverse(input_g input_lat1 input_lon1 input_lat2 input_lon2 input_ps12 input_pazi1 input_pazi2 input_pm12 input_pM12 input_pM21 input_pS12)
+geo.geodesic\geod_geninverse(input_g input_lat1 input_lon1 input_lat2 input_lon2 input_ps12 input_pazi1 input_pazi2 input_pm12 input_pM12 input_pM21 input_pS12)
 ```
 
 <details>
@@ -348,7 +348,7 @@ double GEOD_DLL geod_genposition ( const struct geod_geodesicline * l , unsigned
 **Форма вызова [`geod_genposition`](../geo.lm2#L2283):**
 
 ```lm2
-geo\geodesic\geod_genposition(input_l input_flags input_s12_a12 input_plat2 input_plon2 input_pazi2 input_ps12 input_pm12 input_pM12 input_pM21 input_pS12)
+geo.geodesic\geod_genposition(input_l input_flags input_s12_a12 input_plat2 input_plon2 input_pazi2 input_ps12 input_pm12 input_pM12 input_pM21 input_pS12)
 ```
 
 <details>
@@ -394,7 +394,7 @@ void GEOD_DLL geod_gensetdistance ( struct geod_geodesicline * l , unsigned flag
 **Форма вызова [`geod_gensetdistance`](../geo.lm2#L2428):**
 
 ```lm2
-geo\geodesic\geod_gensetdistance(input_l input_flags input_s13_a13)
+geo.geodesic\geod_gensetdistance(input_l input_flags input_s13_a13)
 ```
 
 **Реализация C:** [geodesic.c:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-655)
@@ -447,7 +447,7 @@ int main(void) {
 **Форма вызова [`geod_init`](../geo.lm2#L2297):**
 
 ```lm2
-geo\geodesic\geod_init(input_g input_a input_f)
+geo.geodesic\geod_init(input_g input_a input_f)
 ```
 
 **Реализация C:** [geodesic.c:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-302)
@@ -513,7 +513,7 @@ void GEOD_DLL geod_inverse ( const struct geod_geodesic * g , double lat1 , doub
 **Форма вызова [`geod_inverse`](../geo.lm2#L2059):**
 
 ```lm2
-geo\geodesic\geod_inverse(input_g input_lat1 input_lon1 input_lat2 input_lon2 input_ps12 input_pazi1 input_pazi2)
+geo.geodesic\geod_inverse(input_g input_lat1 input_lon1 input_lat2 input_lon2 input_ps12 input_pazi1 input_pazi2)
 ```
 
 <details>
@@ -550,20 +550,20 @@ include: "../bindings/math.lm2"
 GeodesicEquatorRoundtrip:
     return: int
     run:
-        earth :geo\geodesic\struct_geod_geodesic
+        earth :geo.geodesic\struct_geod_geodesic
         double:
             distance := 0.0
             bearing := 0.0
             endBearing := 0.0
             latitude := 0.0
             longitude := 0.0
-        geo\geod_init(@earth 6378137.0 1.0 / 298.257223563)
-        geo\geod_inverse(@earth 0.0 0.0 0.0 1.0 @distance @bearing @endBearing)
-        Standard\assert(math\fabs(distance - 111319.49079327357) < 1e-6)
-        Standard\assert(math\fabs(bearing - 90.0) < 1e-12)
-        geo\geod_direct(@earth 0.0 0.0 bearing distance @latitude @longitude @endBearing)
-        Standard\assert(math\fabs(latitude) < 1e-12)
-        Standard\assert(math\fabs(longitude - 1.0) < 1e-12)
+        geo.geod_init(@earth 6378137.0 1.0 / 298.257223563)
+        geo.geod_inverse(@earth 0.0 0.0 0.0 1.0 @distance @bearing @endBearing)
+        Standard\assert(math.fabs(distance - 111319.49079327357) < 1e-6)
+        Standard\assert(math.fabs(bearing - 90.0) < 1e-12)
+        geo.geod_direct(@earth 0.0 0.0 bearing distance @latitude @longitude @endBearing)
+        Standard\assert(math.fabs(latitude) < 1e-12)
+        Standard\assert(math.fabs(longitude - 1.0) < 1e-12)
         Standard\puts("equatorial distance = 111319.491 m; endpoint = (0, 1)")
         return: 0
 ```
@@ -601,7 +601,7 @@ void GEOD_DLL geod_inverseline ( struct geod_geodesicline * l , const struct geo
 **Форма вызова [`geod_inverseline`](../geo.lm2#L2359):**
 
 ```lm2
-geo\geodesic\geod_inverseline(input_l input_g input_lat1 input_lon1 input_lat2 input_lon2 input_caps)
+geo.geodesic\geod_inverseline(input_l input_g input_lat1 input_lon1 input_lat2 input_lon2 input_caps)
 ```
 
 **Реализация C:** [geodesic.c:1068](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-1068)
@@ -638,7 +638,7 @@ void GEOD_DLL geod_lineinit ( struct geod_geodesicline * l , const struct geod_g
 **Форма вызова [`geod_lineinit`](../geo.lm2#L2409):**
 
 ```lm2
-geo\geodesic\geod_lineinit(input_l input_g input_lat1 input_lon1 input_azi1 input_caps)
+geo.geodesic\geod_lineinit(input_l input_g input_lat1 input_lon1 input_azi1 input_caps)
 ```
 
 <details>
@@ -697,7 +697,7 @@ void GEOD_DLL geod_polygon_addedge ( const struct geod_geodesic * g , struct geo
 **Форма вызова [`geod_polygon_addedge`](../geo.lm2#L2214):**
 
 ```lm2
-geo\geodesic\geod_polygon_addedge(input_g input_p input_azi input_s)
+geo.geodesic\geod_polygon_addedge(input_g input_p input_azi input_s)
 ```
 
 <details>
@@ -757,7 +757,7 @@ void GEOD_DLL geod_polygon_addpoint ( const struct geod_geodesic * g , struct ge
 **Форма вызова [`geod_polygon_addpoint`](../geo.lm2#L2229):**
 
 ```lm2
-geo\geodesic\geod_polygon_addpoint(input_g input_p input_lat input_lon)
+geo.geodesic\geod_polygon_addpoint(input_g input_p input_lat input_lon)
 ```
 
 <details>
@@ -799,7 +799,7 @@ void GEOD_DLL geod_polygon_clear ( struct geod_polygon * p )
 **Форма вызова [`geod_polygon_clear`](../geo.lm2#L2460):**
 
 ```lm2
-geo\geodesic\geod_polygon_clear(input_p)
+geo.geodesic\geod_polygon_clear(input_p)
 ```
 
 **Реализация C:** [geodesic.c:1819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-1819)
@@ -872,7 +872,7 @@ unsigned GEOD_DLL geod_polygon_compute ( const struct geod_geodesic * g , const 
 **Форма вызова [`geod_polygon_compute`](../geo.lm2#L2198):**
 
 ```lm2
-geo\geodesic\geod_polygon_compute(input_g input_p input_reverse input_sign input_pA input_pP)
+geo.geodesic\geod_polygon_compute(input_g input_p input_reverse input_sign input_pA input_pP)
 ```
 
 <details>
@@ -909,20 +909,20 @@ GeodesicSphericalTriangle:
         double:
             radius := 6371000.0
             pi := 3.14159265358979323846
-        sphere :geo\geodesic\struct_geod_geodesic
-        triangle :geo\geodesic\struct_geod_polygon
+        sphere :geo.geodesic\struct_geod_geodesic
+        triangle :geo.geodesic\struct_geod_polygon
         double:
             area := 0.0
             perimeter := 0.0
-        geo\geod_init(@sphere radius 0.0)
-        geo\geod_polygon_init(@triangle 0)
-        geo\geod_polygon_addpoint(@sphere @triangle 0.0 0.0)
-        geo\geod_polygon_addpoint(@sphere @triangle 0.0 90.0)
-        geo\geod_polygon_addpoint(@sphere @triangle 90.0 0.0)
-        vertices :geo\geodesic\unsigned_GEOD_DLL geo\geod_polygon_compute(@sphere @triangle 0 1 @area @perimeter)
+        geo.geod_init(@sphere radius 0.0)
+        geo.geod_polygon_init(@triangle 0)
+        geo.geod_polygon_addpoint(@sphere @triangle 0.0 0.0)
+        geo.geod_polygon_addpoint(@sphere @triangle 0.0 90.0)
+        geo.geod_polygon_addpoint(@sphere @triangle 90.0 0.0)
+        vertices :geo.geodesic\unsigned_GEOD_DLL geo.geod_polygon_compute(@sphere @triangle 0 1 @area @perimeter)
         Standard\assert(vertices = 3)
-        Standard\assert(math\fabs(area / (0.5 * pi * radius * radius) - 1.0) < 1e-12)
-        Standard\assert(math\fabs(perimeter / (1.5 * pi * radius) - 1.0) < 1e-12)
+        Standard\assert(math.fabs(area / (0.5 * pi * radius * radius) - 1.0) < 1e-12)
+        Standard\assert(math.fabs(perimeter / (1.5 * pi * radius) - 1.0) < 1e-12)
         Standard\puts("vertices = 3; area = pi*R^2/2; perimeter = 3*pi*R/2")
         return: 0
 ```
@@ -975,7 +975,7 @@ void GEOD_DLL geod_polygon_init ( struct geod_polygon * p , int polylinep )
 **Форма вызова [`geod_polygon_init`](../geo.lm2#L2448):**
 
 ```lm2
-geo\geodesic\geod_polygon_init(input_p input_polylinep)
+geo.geodesic\geod_polygon_init(input_p input_polylinep)
 ```
 
 **Реализация C:** [geodesic.c:1814](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-1814)
@@ -1015,7 +1015,7 @@ unsigned GEOD_DLL geod_polygon_testedge ( const struct geod_geodesic * g , const
 **Форма вызова [`geod_polygon_testedge`](../geo.lm2#L2143):**
 
 ```lm2
-geo\geodesic\geod_polygon_testedge(input_g input_p input_azi input_s input_reverse input_sign input_pA input_pP)
+geo.geodesic\geod_polygon_testedge(input_g input_p input_azi input_s input_reverse input_sign input_pA input_pP)
 ```
 
 **Реализация C:** [geodesic.c:1932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-1932)
@@ -1054,7 +1054,7 @@ unsigned GEOD_DLL geod_polygon_testpoint ( const struct geod_geodesic * g , cons
 **Форма вызова [`geod_polygon_testpoint`](../geo.lm2#L2171):**
 
 ```lm2
-geo\geodesic\geod_polygon_testpoint(input_g input_p input_lat input_lon input_reverse input_sign input_pA input_pP)
+geo.geodesic\geod_polygon_testpoint(input_g input_p input_lat input_lon input_reverse input_sign input_pA input_pP)
 ```
 
 <details>
@@ -1114,7 +1114,7 @@ void GEOD_DLL geod_polygonarea ( const struct geod_geodesic * g , double lats [ 
 **Форма вызова [`geod_polygonarea`](../geo.lm2#L2020):**
 
 ```lm2
-geo\geodesic\geod_polygonarea(input_g input_lats input_lons input_n input_pA input_pP)
+geo.geodesic\geod_polygonarea(input_g input_lats input_lons input_n input_pA input_pP)
 ```
 
 <details>
@@ -1191,7 +1191,7 @@ void GEOD_DLL geod_position ( const struct geod_geodesicline * l , double s12 , 
 **Форма вызова [`geod_position`](../geo.lm2#L2248):**
 
 ```lm2
-geo\geodesic\geod_position(input_l input_s12 input_plat2 input_plon2 input_pazi2)
+geo.geodesic\geod_position(input_l input_s12 input_plat2 input_plon2 input_pazi2)
 ```
 
 <details>
@@ -1236,7 +1236,7 @@ void GEOD_DLL geod_setdistance ( struct geod_geodesicline * l , double s13 )
 **Форма вызова [`geod_setdistance`](../geo.lm2#L2312):**
 
 ```lm2
-geo\geodesic\geod_setdistance(input_l input_s13)
+geo.geodesic\geod_setdistance(input_l input_s13)
 ```
 
 **Реализация C:** [geodesic.c:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-643)

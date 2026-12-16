@@ -16,8 +16,8 @@ I/O connects a program to a stream or device. Open the source or destination, th
 
 ## Related groups
 
-- [Devices](io-device.en.md) — `io\device`.
-- [Input devices](io-input.en.md) — `io\input`.
+- [Devices](io-device.en.md) — `io.device`.
+- [Input devices](io-input.en.md) — `io.input`.
 
 ## Contents
 
@@ -38,7 +38,7 @@ Reading returns data and the length actually received; handle end of input and e
 | `value` | Output for one number. U/S selects signedness, the number is the bit width, and BE/LE is input byte order. |
 | `queue`, `userdata` | Queue receives the asynchronous result together with userdata; keep the output buffer alive until completion. |
 
-- [`io\ReadAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4484)
+- [`io.ReadAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4484)
 
   Start an async read.
 
@@ -48,7 +48,7 @@ Reading returns data and the length actually received; handle end of input and e
   **Call shape [`SDL_ReadAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4484):**
 
   ```lm2
-  io\sdl\ReadAsyncIO(input_asyncio input_ptr input_offset input_size input_queue input_userdata)
+  io.sdl\ReadAsyncIO(input_asyncio input_ptr input_offset input_size input_queue input_userdata)
   ```
 
   <details>
@@ -89,7 +89,7 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\ReadIO`](../../docs/core_catalog/bindings/io.lm2#L4901)
+- [`io.ReadIO`](../../docs/core_catalog/bindings/io.lm2#L4901)
 
   Read from a data source.
 
@@ -99,7 +99,7 @@ Reading returns data and the length actually received; handle end of input and e
   **Call shape [`SDL_ReadIO`](../../docs/core_catalog/bindings/io.lm2#L4901):**
 
   ```lm2
-  io\sdl\ReadIO(input_context input_ptr input_size)
+  io.sdl\ReadIO(input_context input_ptr input_size)
   ```
 
   <details>
@@ -136,7 +136,7 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\ReadS16BE`](../../docs/core_catalog/bindings/io.lm2#L4738)
+- [`io.ReadS16BE`](../../docs/core_catalog/bindings/io.lm2#L4738)
 
   Use this function to read 16 bits of big-endian data from an SDL_IOStream and return in native format.
 
@@ -146,7 +146,7 @@ Reading returns data and the length actually received; handle end of input and e
   **Call shape [`SDL_ReadS16BE`](../../docs/core_catalog/bindings/io.lm2#L4738):**
 
   ```lm2
-  io\sdl\ReadS16BE(input_src input_value)
+  io.sdl\ReadS16BE(input_src input_value)
   ```
 
   <details>
@@ -176,7 +176,7 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\ReadS16LE`](../../docs/core_catalog/bindings/io.lm2#L4746)
+- [`io.ReadS16LE`](../../docs/core_catalog/bindings/io.lm2#L4746)
 
   Use this function to read 16 bits of little-endian data from an SDL_IOStream and return in native format.
 
@@ -186,7 +186,7 @@ Reading returns data and the length actually received; handle end of input and e
   **Call shape [`SDL_ReadS16LE`](../../docs/core_catalog/bindings/io.lm2#L4746):**
 
   ```lm2
-  io\sdl\ReadS16LE(input_src input_value)
+  io.sdl\ReadS16LE(input_src input_value)
   ```
 
   <details>
@@ -216,7 +216,7 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\ReadS32BE`](../../docs/core_catalog/bindings/io.lm2#L4760)
+- [`io.ReadS32BE`](../../docs/core_catalog/bindings/io.lm2#L4760)
 
   Use this function to read 32 bits of big-endian data from an SDL_IOStream and return in native format.
 
@@ -226,7 +226,7 @@ Reading returns data and the length actually received; handle end of input and e
   **Call shape [`SDL_ReadS32BE`](../../docs/core_catalog/bindings/io.lm2#L4760):**
 
   ```lm2
-  io\sdl\ReadS32BE(input_src input_value)
+  io.sdl\ReadS32BE(input_src input_value)
   ```
 
   <details>
@@ -256,7 +256,7 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\ReadS32LE`](../../docs/core_catalog/bindings/io.lm2#L4768)
+- [`io.ReadS32LE`](../../docs/core_catalog/bindings/io.lm2#L4768)
 
   Use this function to read 32 bits of little-endian data from an SDL_IOStream and return in native format.
 
@@ -266,7 +266,7 @@ Reading returns data and the length actually received; handle end of input and e
   **Call shape [`SDL_ReadS32LE`](../../docs/core_catalog/bindings/io.lm2#L4768):**
 
   ```lm2
-  io\sdl\ReadS32LE(input_src input_value)
+  io.sdl\ReadS32LE(input_src input_value)
   ```
 
   <details>
@@ -296,7 +296,7 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\ReadS64BE`](../../docs/core_catalog/bindings/io.lm2#L4782)
+- [`io.ReadS64BE`](../../docs/core_catalog/bindings/io.lm2#L4782)
 
   Use this function to read 64 bits of big-endian data from an SDL_IOStream and return in native format.
 
@@ -306,7 +306,7 @@ Reading returns data and the length actually received; handle end of input and e
   **Call shape [`SDL_ReadS64BE`](../../docs/core_catalog/bindings/io.lm2#L4782):**
 
   ```lm2
-  io\sdl\ReadS64BE(input_src input_value)
+  io.sdl\ReadS64BE(input_src input_value)
   ```
 
   <details>
@@ -336,7 +336,7 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\ReadS64LE`](../../docs/core_catalog/bindings/io.lm2#L4790)
+- [`io.ReadS64LE`](../../docs/core_catalog/bindings/io.lm2#L4790)
 
   Use this function to read 64 bits of little-endian data from an SDL_IOStream and return in native format.
 
@@ -346,7 +346,7 @@ Reading returns data and the length actually received; handle end of input and e
   **Call shape [`SDL_ReadS64LE`](../../docs/core_catalog/bindings/io.lm2#L4790):**
 
   ```lm2
-  io\sdl\ReadS64LE(input_src input_value)
+  io.sdl\ReadS64LE(input_src input_value)
   ```
 
   <details>
@@ -376,7 +376,7 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\ReadS8`](../../docs/core_catalog/bindings/io.lm2#L4804)
+- [`io.ReadS8`](../../docs/core_catalog/bindings/io.lm2#L4804)
 
   Use this function to read a signed byte from an SDL_IOStream.
 
@@ -386,7 +386,7 @@ Reading returns data and the length actually received; handle end of input and e
   **Call shape [`SDL_ReadS8`](../../docs/core_catalog/bindings/io.lm2#L4804):**
 
   ```lm2
-  io\sdl\ReadS8(input_src input_value)
+  io.sdl\ReadS8(input_src input_value)
   ```
 
   <a id="worked-capi_88633d986700ea3c"></a>
@@ -396,7 +396,7 @@ Reading returns data and the length actually received; handle end of input and e
 
   ```lm2
   matches :int 0
-  flag :native_bool io\sdl\ReadS8(src givenValue)
+  flag :native_bool io.sdl\ReadS8(src givenValue)
   if: flag
       matches += 1
   ```
@@ -427,7 +427,7 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\ReadU16BE`](../../docs/core_catalog/bindings/io.lm2#L4818)
+- [`io.ReadU16BE`](../../docs/core_catalog/bindings/io.lm2#L4818)
 
   Use this function to read 16 bits of big-endian data from an SDL_IOStream and return in native format.
 
@@ -437,7 +437,7 @@ Reading returns data and the length actually received; handle end of input and e
   **Call shape [`SDL_ReadU16BE`](../../docs/core_catalog/bindings/io.lm2#L4818):**
 
   ```lm2
-  io\sdl\ReadU16BE(input_src input_value)
+  io.sdl\ReadU16BE(input_src input_value)
   ```
 
   <details>
@@ -467,7 +467,7 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\ReadU16LE`](../../docs/core_catalog/bindings/io.lm2#L4826)
+- [`io.ReadU16LE`](../../docs/core_catalog/bindings/io.lm2#L4826)
 
   Use this function to read 16 bits of little-endian data from an SDL_IOStream and return in native format.
 
@@ -477,7 +477,7 @@ Reading returns data and the length actually received; handle end of input and e
   **Call shape [`SDL_ReadU16LE`](../../docs/core_catalog/bindings/io.lm2#L4826):**
 
   ```lm2
-  io\sdl\ReadU16LE(input_src input_value)
+  io.sdl\ReadU16LE(input_src input_value)
   ```
 
   <details>
@@ -507,7 +507,7 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\ReadU32BE`](../../docs/core_catalog/bindings/io.lm2#L4840)
+- [`io.ReadU32BE`](../../docs/core_catalog/bindings/io.lm2#L4840)
 
   Use this function to read 32 bits of big-endian data from an SDL_IOStream and return in native format.
 
@@ -517,7 +517,7 @@ Reading returns data and the length actually received; handle end of input and e
   **Call shape [`SDL_ReadU32BE`](../../docs/core_catalog/bindings/io.lm2#L4840):**
 
   ```lm2
-  io\sdl\ReadU32BE(input_src input_value)
+  io.sdl\ReadU32BE(input_src input_value)
   ```
 
   <details>
@@ -547,7 +547,7 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\ReadU32LE`](../../docs/core_catalog/bindings/io.lm2#L4848)
+- [`io.ReadU32LE`](../../docs/core_catalog/bindings/io.lm2#L4848)
 
   Use this function to read 32 bits of little-endian data from an SDL_IOStream and return in native format.
 
@@ -557,7 +557,7 @@ Reading returns data and the length actually received; handle end of input and e
   **Call shape [`SDL_ReadU32LE`](../../docs/core_catalog/bindings/io.lm2#L4848):**
 
   ```lm2
-  io\sdl\ReadU32LE(input_src input_value)
+  io.sdl\ReadU32LE(input_src input_value)
   ```
 
   <details>
@@ -587,7 +587,7 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\ReadU64BE`](../../docs/core_catalog/bindings/io.lm2#L4862)
+- [`io.ReadU64BE`](../../docs/core_catalog/bindings/io.lm2#L4862)
 
   Use this function to read 64 bits of big-endian data from an SDL_IOStream and return in native format.
 
@@ -597,7 +597,7 @@ Reading returns data and the length actually received; handle end of input and e
   **Call shape [`SDL_ReadU64BE`](../../docs/core_catalog/bindings/io.lm2#L4862):**
 
   ```lm2
-  io\sdl\ReadU64BE(input_src input_value)
+  io.sdl\ReadU64BE(input_src input_value)
   ```
 
   <details>
@@ -627,7 +627,7 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\ReadU64LE`](../../docs/core_catalog/bindings/io.lm2#L4870)
+- [`io.ReadU64LE`](../../docs/core_catalog/bindings/io.lm2#L4870)
 
   Use this function to read 64 bits of little-endian data from an SDL_IOStream and return in native format.
 
@@ -637,7 +637,7 @@ Reading returns data and the length actually received; handle end of input and e
   **Call shape [`SDL_ReadU64LE`](../../docs/core_catalog/bindings/io.lm2#L4870):**
 
   ```lm2
-  io\sdl\ReadU64LE(input_src input_value)
+  io.sdl\ReadU64LE(input_src input_value)
   ```
 
   <details>
@@ -667,7 +667,7 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\ReadU8`](../../docs/core_catalog/bindings/io.lm2#L4884)
+- [`io.ReadU8`](../../docs/core_catalog/bindings/io.lm2#L4884)
 
   Use this function to read a byte from an SDL_IOStream.
 
@@ -677,7 +677,7 @@ Reading returns data and the length actually received; handle end of input and e
   **Call shape [`SDL_ReadU8`](../../docs/core_catalog/bindings/io.lm2#L4884):**
 
   ```lm2
-  io\sdl\ReadU8(input_src input_value)
+  io.sdl\ReadU8(input_src input_value)
   ```
 
   <details>
@@ -718,7 +718,7 @@ Writing sends prepared data and reports how much of the operation completed.
 | `value` | The number to write is passed by value; U/S, the width and BE/LE in the name select its binary representation. |
 | `queue`, `userdata` | Queue receives the result and userdata. Keep ptr alive until the asynchronous write completes. |
 
-- [`io\FlushIO`](../../docs/core_catalog/bindings/io.lm2#L5057)
+- [`io.FlushIO`](../../docs/core_catalog/bindings/io.lm2#L5057)
 
   Flush any buffered data in the stream.
 
@@ -728,7 +728,7 @@ Writing sends prepared data and reports how much of the operation completed.
   **Call shape [`SDL_FlushIO`](../../docs/core_catalog/bindings/io.lm2#L5057):**
 
   ```lm2
-  io\sdl\FlushIO(input_context)
+  io.sdl\FlushIO(input_context)
   ```
 
   <a id="worked-capi_4ab739bef53a8ca6"></a>
@@ -738,7 +738,7 @@ Writing sends prepared data and reports how much of the operation completed.
 
   ```lm2
   matches :int 0
-  flag :native_bool io\sdl\FlushIO(context)
+  flag :native_bool io.sdl\FlushIO(context)
   if: flag
       matches += 1
   ```
@@ -771,7 +771,7 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\WriteAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4496)
+- [`io.WriteAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4496)
 
   Start an async write.
 
@@ -781,7 +781,7 @@ Writing sends prepared data and reports how much of the operation completed.
   **Call shape [`SDL_WriteAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4496):**
 
   ```lm2
-  io\sdl\WriteAsyncIO(input_asyncio input_ptr input_offset input_size input_queue input_userdata)
+  io.sdl\WriteAsyncIO(input_asyncio input_ptr input_offset input_size input_queue input_userdata)
   ```
 
   <details>
@@ -821,7 +821,7 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\WriteIO`](../../docs/core_catalog/bindings/io.lm2#L4690)
+- [`io.WriteIO`](../../docs/core_catalog/bindings/io.lm2#L4690)
 
   Write to an SDL_IOStream data stream.
 
@@ -831,7 +831,7 @@ Writing sends prepared data and reports how much of the operation completed.
   **Call shape [`SDL_WriteIO`](../../docs/core_catalog/bindings/io.lm2#L4690):**
 
   ```lm2
-  io\sdl\WriteIO(input_context input_ptr input_size)
+  io.sdl\WriteIO(input_context input_ptr input_size)
   ```
 
   <details>
@@ -874,7 +874,7 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\WriteS16BE`](../../docs/core_catalog/bindings/io.lm2#L4510)
+- [`io.WriteS16BE`](../../docs/core_catalog/bindings/io.lm2#L4510)
 
   Use this function to write 16 bits in native format to an SDL_IOStream as big-endian data.
 
@@ -884,7 +884,7 @@ Writing sends prepared data and reports how much of the operation completed.
   **Call shape [`SDL_WriteS16BE`](../../docs/core_catalog/bindings/io.lm2#L4510):**
 
   ```lm2
-  io\sdl\WriteS16BE(input_dst input_value)
+  io.sdl\WriteS16BE(input_dst input_value)
   ```
 
   <details>
@@ -909,7 +909,7 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\WriteS16LE`](../../docs/core_catalog/bindings/io.lm2#L4518)
+- [`io.WriteS16LE`](../../docs/core_catalog/bindings/io.lm2#L4518)
 
   Use this function to write 16 bits in native format to an SDL_IOStream as little-endian data.
 
@@ -919,7 +919,7 @@ Writing sends prepared data and reports how much of the operation completed.
   **Call shape [`SDL_WriteS16LE`](../../docs/core_catalog/bindings/io.lm2#L4518):**
 
   ```lm2
-  io\sdl\WriteS16LE(input_dst input_value)
+  io.sdl\WriteS16LE(input_dst input_value)
   ```
 
   <details>
@@ -945,7 +945,7 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\WriteS32BE`](../../docs/core_catalog/bindings/io.lm2#L4532)
+- [`io.WriteS32BE`](../../docs/core_catalog/bindings/io.lm2#L4532)
 
   Use this function to write 32 bits in native format to an SDL_IOStream as big-endian data.
 
@@ -955,7 +955,7 @@ Writing sends prepared data and reports how much of the operation completed.
   **Call shape [`SDL_WriteS32BE`](../../docs/core_catalog/bindings/io.lm2#L4532):**
 
   ```lm2
-  io\sdl\WriteS32BE(input_dst input_value)
+  io.sdl\WriteS32BE(input_dst input_value)
   ```
 
   <details>
@@ -980,7 +980,7 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\WriteS32LE`](../../docs/core_catalog/bindings/io.lm2#L4540)
+- [`io.WriteS32LE`](../../docs/core_catalog/bindings/io.lm2#L4540)
 
   Use this function to write 32 bits in native format to an SDL_IOStream as little-endian data.
 
@@ -990,7 +990,7 @@ Writing sends prepared data and reports how much of the operation completed.
   **Call shape [`SDL_WriteS32LE`](../../docs/core_catalog/bindings/io.lm2#L4540):**
 
   ```lm2
-  io\sdl\WriteS32LE(input_dst input_value)
+  io.sdl\WriteS32LE(input_dst input_value)
   ```
 
   <details>
@@ -1016,7 +1016,7 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\WriteS64BE`](../../docs/core_catalog/bindings/io.lm2#L4554)
+- [`io.WriteS64BE`](../../docs/core_catalog/bindings/io.lm2#L4554)
 
   Use this function to write 64 bits in native format to an SDL_IOStream as big-endian data.
 
@@ -1026,7 +1026,7 @@ Writing sends prepared data and reports how much of the operation completed.
   **Call shape [`SDL_WriteS64BE`](../../docs/core_catalog/bindings/io.lm2#L4554):**
 
   ```lm2
-  io\sdl\WriteS64BE(input_dst input_value)
+  io.sdl\WriteS64BE(input_dst input_value)
   ```
 
   <details>
@@ -1051,7 +1051,7 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\WriteS64LE`](../../docs/core_catalog/bindings/io.lm2#L4562)
+- [`io.WriteS64LE`](../../docs/core_catalog/bindings/io.lm2#L4562)
 
   Use this function to write 64 bits in native format to an SDL_IOStream as little-endian data.
 
@@ -1061,7 +1061,7 @@ Writing sends prepared data and reports how much of the operation completed.
   **Call shape [`SDL_WriteS64LE`](../../docs/core_catalog/bindings/io.lm2#L4562):**
 
   ```lm2
-  io\sdl\WriteS64LE(input_dst input_value)
+  io.sdl\WriteS64LE(input_dst input_value)
   ```
 
   <details>
@@ -1087,7 +1087,7 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\WriteS8`](../../docs/core_catalog/bindings/io.lm2#L4593)
+- [`io.WriteS8`](../../docs/core_catalog/bindings/io.lm2#L4593)
 
   Use this function to write a signed byte to an SDL_IOStream.
 
@@ -1097,7 +1097,7 @@ Writing sends prepared data and reports how much of the operation completed.
   **Call shape [`SDL_WriteS8`](../../docs/core_catalog/bindings/io.lm2#L4593):**
 
   ```lm2
-  io\sdl\WriteS8(input_dst input_value)
+  io.sdl\WriteS8(input_dst input_value)
   ```
 
   <details>
@@ -1119,7 +1119,7 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\WriteU16BE`](../../docs/core_catalog/bindings/io.lm2#L4607)
+- [`io.WriteU16BE`](../../docs/core_catalog/bindings/io.lm2#L4607)
 
   Use this function to write 16 bits in native format to an SDL_IOStream as big-endian data.
 
@@ -1129,7 +1129,7 @@ Writing sends prepared data and reports how much of the operation completed.
   **Call shape [`SDL_WriteU16BE`](../../docs/core_catalog/bindings/io.lm2#L4607):**
 
   ```lm2
-  io\sdl\WriteU16BE(input_dst input_value)
+  io.sdl\WriteU16BE(input_dst input_value)
   ```
 
   <details>
@@ -1154,7 +1154,7 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\WriteU16LE`](../../docs/core_catalog/bindings/io.lm2#L4615)
+- [`io.WriteU16LE`](../../docs/core_catalog/bindings/io.lm2#L4615)
 
   Use this function to write 16 bits in native format to an SDL_IOStream as little-endian data.
 
@@ -1164,7 +1164,7 @@ Writing sends prepared data and reports how much of the operation completed.
   **Call shape [`SDL_WriteU16LE`](../../docs/core_catalog/bindings/io.lm2#L4615):**
 
   ```lm2
-  io\sdl\WriteU16LE(input_dst input_value)
+  io.sdl\WriteU16LE(input_dst input_value)
   ```
 
   <details>
@@ -1190,7 +1190,7 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\WriteU32BE`](../../docs/core_catalog/bindings/io.lm2#L4629)
+- [`io.WriteU32BE`](../../docs/core_catalog/bindings/io.lm2#L4629)
 
   Use this function to write 32 bits in native format to an SDL_IOStream as big-endian data.
 
@@ -1200,7 +1200,7 @@ Writing sends prepared data and reports how much of the operation completed.
   **Call shape [`SDL_WriteU32BE`](../../docs/core_catalog/bindings/io.lm2#L4629):**
 
   ```lm2
-  io\sdl\WriteU32BE(input_dst input_value)
+  io.sdl\WriteU32BE(input_dst input_value)
   ```
 
   <details>
@@ -1225,7 +1225,7 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\WriteU32LE`](../../docs/core_catalog/bindings/io.lm2#L4637)
+- [`io.WriteU32LE`](../../docs/core_catalog/bindings/io.lm2#L4637)
 
   Use this function to write 32 bits in native format to an SDL_IOStream as little-endian data.
 
@@ -1235,7 +1235,7 @@ Writing sends prepared data and reports how much of the operation completed.
   **Call shape [`SDL_WriteU32LE`](../../docs/core_catalog/bindings/io.lm2#L4637):**
 
   ```lm2
-  io\sdl\WriteU32LE(input_dst input_value)
+  io.sdl\WriteU32LE(input_dst input_value)
   ```
 
   <details>
@@ -1261,7 +1261,7 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\WriteU64BE`](../../docs/core_catalog/bindings/io.lm2#L4651)
+- [`io.WriteU64BE`](../../docs/core_catalog/bindings/io.lm2#L4651)
 
   Use this function to write 64 bits in native format to an SDL_IOStream as big-endian data.
 
@@ -1271,7 +1271,7 @@ Writing sends prepared data and reports how much of the operation completed.
   **Call shape [`SDL_WriteU64BE`](../../docs/core_catalog/bindings/io.lm2#L4651):**
 
   ```lm2
-  io\sdl\WriteU64BE(input_dst input_value)
+  io.sdl\WriteU64BE(input_dst input_value)
   ```
 
   <details>
@@ -1296,7 +1296,7 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\WriteU64LE`](../../docs/core_catalog/bindings/io.lm2#L4659)
+- [`io.WriteU64LE`](../../docs/core_catalog/bindings/io.lm2#L4659)
 
   Use this function to write 64 bits in native format to an SDL_IOStream as little-endian data.
 
@@ -1306,7 +1306,7 @@ Writing sends prepared data and reports how much of the operation completed.
   **Call shape [`SDL_WriteU64LE`](../../docs/core_catalog/bindings/io.lm2#L4659):**
 
   ```lm2
-  io\sdl\WriteU64LE(input_dst input_value)
+  io.sdl\WriteU64LE(input_dst input_value)
   ```
 
   <details>
@@ -1332,7 +1332,7 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\WriteU8`](../../docs/core_catalog/bindings/io.lm2#L4673)
+- [`io.WriteU8`](../../docs/core_catalog/bindings/io.lm2#L4673)
 
   Use this function to write a byte to an SDL_IOStream.
 
@@ -1342,7 +1342,7 @@ Writing sends prepared data and reports how much of the operation completed.
   **Call shape [`SDL_WriteU8`](../../docs/core_catalog/bindings/io.lm2#L4673):**
 
   ```lm2
-  io\sdl\WriteU8(input_dst input_value)
+  io.sdl\WriteU8(input_dst input_value)
   ```
 
   <details>
@@ -1376,7 +1376,7 @@ Opening selects a source or destination and creates state for subsequent operati
 | `offset`, `whence` | SeekIO moves by offset bytes relative to the start, current position or end selected by whence. |
 | `flush`, `queue` | CloseAsyncIO sends the close result to queue; flush requests flushing data to persistent storage before closing. |
 
-- [`io\CloseAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4463)
+- [`io.CloseAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4463)
 
   Close and free any allocated resources for an async I/O object.
 
@@ -1386,7 +1386,7 @@ Opening selects a source or destination and creates state for subsequent operati
   **Call shape [`SDL_CloseAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4463):**
 
   ```lm2
-  io\sdl\CloseAsyncIO(input_asyncio input_flush input_queue input_userdata)
+  io.sdl\CloseAsyncIO(input_asyncio input_flush input_queue input_userdata)
   ```
 
   <details>
@@ -1440,7 +1440,7 @@ Opening selects a source or destination and creates state for subsequent operati
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\CloseIO`](../../docs/core_catalog/bindings/io.lm2#L5050)
+- [`io.CloseIO`](../../docs/core_catalog/bindings/io.lm2#L5050)
 
   Close and free an allocated SDL_IOStream structure.
 
@@ -1450,7 +1450,7 @@ Opening selects a source or destination and creates state for subsequent operati
   **Call shape [`SDL_CloseIO`](../../docs/core_catalog/bindings/io.lm2#L5050):**
 
   ```lm2
-  io\sdl\CloseIO(input_context)
+  io.sdl\CloseIO(input_context)
   ```
 
   <details>
@@ -1491,7 +1491,7 @@ Opening selects a source or destination and creates state for subsequent operati
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\GetAsyncIOSize`](../../docs/core_catalog/bindings/io.lm2#L4981)
+- [`io.GetAsyncIOSize`](../../docs/core_catalog/bindings/io.lm2#L4981)
 
   Use this function to get the size of the data stream in an SDL_AsyncIO.
 
@@ -1502,7 +1502,7 @@ Opening selects a source or destination and creates state for subsequent operati
   **Call shape [`SDL_GetAsyncIOSize`](../../docs/core_catalog/bindings/io.lm2#L4981):**
 
   ```lm2
-  io\sdl\GetAsyncIOSize(input_asyncio)
+  io.sdl\GetAsyncIOSize(input_asyncio)
   ```
 
   <details>
@@ -1527,7 +1527,7 @@ Opening selects a source or destination and creates state for subsequent operati
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\GetIOSize`](../../docs/core_catalog/bindings/io.lm2#L5032)
+- [`io.GetIOSize`](../../docs/core_catalog/bindings/io.lm2#L5032)
 
   Use this function to get the size of the data stream in an SDL_IOStream.
 
@@ -1538,7 +1538,7 @@ Opening selects a source or destination and creates state for subsequent operati
   **Call shape [`SDL_GetIOSize`](../../docs/core_catalog/bindings/io.lm2#L5032):**
 
   ```lm2
-  io\sdl\GetIOSize(input_context)
+  io.sdl\GetIOSize(input_context)
   ```
 
   <a id="worked-capi_f9582f3383d9db7d"></a>
@@ -1548,10 +1548,10 @@ Opening selects a source or destination and creates state for subsequent operati
 
   ```lm2
   HasHeader:
-      stream :@io\sdl\SDL_IOStream
+      stream :@io.sdl\SDL_IOStream
       return: int
       run:
-          bytes :io\sdl\Sint64 io\sdl\GetIOSize(stream)
+          bytes :io.sdl\Sint64 io.sdl\GetIOSize(stream)
           return: bytes >= 12
   ```
 
@@ -1576,7 +1576,7 @@ Opening selects a source or destination and creates state for subsequent operati
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\OpenIO`](../../docs/core_catalog/bindings/io.lm2#L4947)
+- [`io.OpenIO`](../../docs/core_catalog/bindings/io.lm2#L4947)
 
   Create a custom SDL_IOStream.
 
@@ -1586,7 +1586,7 @@ Opening selects a source or destination and creates state for subsequent operati
   **Call shape [`SDL_OpenIO`](../../docs/core_catalog/bindings/io.lm2#L4947):**
 
   ```lm2
-  io\sdl\OpenIO(input_iface input_userdata)
+  io.sdl\OpenIO(input_iface input_userdata)
   ```
 
   <details>
@@ -1622,7 +1622,7 @@ Opening selects a source or destination and creates state for subsequent operati
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\SeekIO`](../../docs/core_catalog/bindings/io.lm2#L4579)
+- [`io.SeekIO`](../../docs/core_catalog/bindings/io.lm2#L4579)
 
   Seek within an SDL_IOStream data stream.
 
@@ -1632,7 +1632,7 @@ Opening selects a source or destination and creates state for subsequent operati
   **Call shape [`SDL_SeekIO`](../../docs/core_catalog/bindings/io.lm2#L4579):**
 
   ```lm2
-  io\sdl\SeekIO(input_context input_offset input_whence)
+  io.sdl\SeekIO(input_context input_offset input_whence)
   ```
 
   <details>
@@ -1666,7 +1666,7 @@ Opening selects a source or destination and creates state for subsequent operati
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\TellIO`](../../docs/core_catalog/bindings/io.lm2#L5039)
+- [`io.TellIO`](../../docs/core_catalog/bindings/io.lm2#L5039)
 
   Determine the current read/write offset in an SDL_IOStream data stream.
 
@@ -1676,7 +1676,7 @@ Opening selects a source or destination and creates state for subsequent operati
   **Call shape [`SDL_TellIO`](../../docs/core_catalog/bindings/io.lm2#L5039):**
 
   ```lm2
-  io\sdl\TellIO(input_context)
+  io.sdl\TellIO(input_context)
   ```
 
   <details>
@@ -1722,7 +1722,7 @@ The following methods operate on the selected family’s state and data.
 | `datasize`, `data` | In SaveFile, data and datasize are input bytes and their count. In LoadFile, datasize is an output pointer receiving the new buffer length. |
 | `queue`, `userdata`, `outcome`, `timeoutMS` | The queue receives asynchronous operations; outcome receives a waited-for result, including userdata. TimeoutMS is milliseconds; -1 waits indefinitely. SignalAsyncIOQueue interrupts a wait. |
 
-- [`io\AsyncIOFromFile`](../../docs/core_catalog/bindings/io.lm2#L4342)
+- [`io.AsyncIOFromFile`](../../docs/core_catalog/bindings/io.lm2#L4342)
 
   Use this function to create a new SDL_AsyncIO object for reading from and/or writing to a named file.
 
@@ -1732,7 +1732,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`SDL_AsyncIOFromFile`](../../docs/core_catalog/bindings/io.lm2#L4342):**
 
   ```lm2
-  io\sdl\AsyncIOFromFile(input_file input_mode)
+  io.sdl\AsyncIOFromFile(input_file input_mode)
   ```
 
   <details>
@@ -1779,7 +1779,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\IOFromConstMem`](../../docs/core_catalog/bindings/io.lm2#L4415)
+- [`io.IOFromConstMem`](../../docs/core_catalog/bindings/io.lm2#L4415)
 
   Use this function to prepare a read-only memory buffer for use with SDL_IOStream.
 
@@ -1789,7 +1789,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`SDL_IOFromConstMem`](../../docs/core_catalog/bindings/io.lm2#L4415):**
 
   ```lm2
-  io\sdl\IOFromConstMem(input_mem input_size)
+  io.sdl\IOFromConstMem(input_mem input_size)
   ```
 
   <details>
@@ -1843,7 +1843,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\IOFromDynamicMem`](../../docs/core_catalog/bindings/io.lm2#L4968)
+- [`io.IOFromDynamicMem`](../../docs/core_catalog/bindings/io.lm2#L4968)
 
   Use this function to create an SDL_IOStream that is backed by dynamically allocated memory.
 
@@ -1853,7 +1853,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`SDL_IOFromDynamicMem`](../../docs/core_catalog/bindings/io.lm2#L4968):**
 
   ```lm2
-  io\sdl\IOFromDynamicMem()
+  io.sdl\IOFromDynamicMem()
   ```
 
   <details>
@@ -1892,7 +1892,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\IOFromFile`](../../docs/core_catalog/bindings/io.lm2#L4355)
+- [`io.IOFromFile`](../../docs/core_catalog/bindings/io.lm2#L4355)
 
   Use this function to create a new SDL_IOStream structure for reading from and/or writing to a named file.
 
@@ -1902,7 +1902,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`SDL_IOFromFile`](../../docs/core_catalog/bindings/io.lm2#L4355):**
 
   ```lm2
-  io\sdl\IOFromFile(input_file input_mode)
+  io.sdl\IOFromFile(input_file input_mode)
   ```
 
   <details>
@@ -1996,7 +1996,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\IOFromMem`](../../docs/core_catalog/bindings/io.lm2#L4931)
+- [`io.IOFromMem`](../../docs/core_catalog/bindings/io.lm2#L4931)
 
   Use this function to prepare a read-write memory buffer for use with SDL_IOStream.
 
@@ -2006,7 +2006,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`SDL_IOFromMem`](../../docs/core_catalog/bindings/io.lm2#L4931):**
 
   ```lm2
-  io\sdl\IOFromMem(input_mem input_size)
+  io.sdl\IOFromMem(input_mem input_size)
   ```
 
   <details>
@@ -2060,7 +2060,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\IOprintf`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5abb5d2c85545e9f)
+- [`io.IOprintf`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5abb5d2c85545e9f)
 
   Print to an SDL_IOStream data stream.
 
@@ -2096,7 +2096,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\IOvprintf`](../../docs/core_catalog/bindings/io.lm2#L4724)
+- [`io.IOvprintf`](../../docs/core_catalog/bindings/io.lm2#L4724)
 
   Print to an SDL_IOStream data stream.
 
@@ -2106,7 +2106,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`SDL_IOvprintf`](../../docs/core_catalog/bindings/io.lm2#L4724):**
 
   ```lm2
-  io\sdl\IOvprintf(input_context input_fmt input_ap)
+  io.sdl\IOvprintf(input_context input_fmt input_ap)
   ```
 
   <details>
@@ -2133,7 +2133,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\LoadFile`](../../docs/core_catalog/bindings/io.lm2#L4401)
+- [`io.LoadFile`](../../docs/core_catalog/bindings/io.lm2#L4401)
 
   Load all the data from a file path.
 
@@ -2143,7 +2143,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`SDL_LoadFile`](../../docs/core_catalog/bindings/io.lm2#L4401):**
 
   ```lm2
-  io\sdl\LoadFile(input_file input_datasize)
+  io.sdl\LoadFile(input_file input_datasize)
   ```
 
   <details>
@@ -2174,7 +2174,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\LoadFileAsync`](../../docs/core_catalog/bindings/io.lm2#L4387)
+- [`io.LoadFileAsync`](../../docs/core_catalog/bindings/io.lm2#L4387)
 
   Load all the data from a file path, asynchronously.
 
@@ -2184,7 +2184,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`SDL_LoadFileAsync`](../../docs/core_catalog/bindings/io.lm2#L4387):**
 
   ```lm2
-  io\sdl\LoadFileAsync(input_file input_queue input_userdata)
+  io.sdl\LoadFileAsync(input_file input_queue input_userdata)
   ```
 
   <details>
@@ -2224,7 +2224,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\LoadFile_IO`](../../docs/core_catalog/bindings/io.lm2#L4917)
+- [`io.LoadFile_IO`](../../docs/core_catalog/bindings/io.lm2#L4917)
 
   Load all the data from an SDL data stream.
 
@@ -2234,7 +2234,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`SDL_LoadFile_IO`](../../docs/core_catalog/bindings/io.lm2#L4917):**
 
   ```lm2
-  io\sdl\LoadFile_IO(input_src input_datasize input_closeio)
+  io.sdl\LoadFile_IO(input_src input_datasize input_closeio)
   ```
 
   <details>
@@ -2267,7 +2267,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\SaveFile`](../../docs/core_catalog/bindings/io.lm2#L4371)
+- [`io.SaveFile`](../../docs/core_catalog/bindings/io.lm2#L4371)
 
   Save all the data into a file path.
 
@@ -2277,7 +2277,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`SDL_SaveFile`](../../docs/core_catalog/bindings/io.lm2#L4371):**
 
   ```lm2
-  io\sdl\SaveFile(input_file input_data input_datasize)
+  io.sdl\SaveFile(input_file input_data input_datasize)
   ```
 
   <a id="worked-capi_e68a64e18b96cb39"></a>
@@ -2287,7 +2287,7 @@ The following methods operate on the selected family’s state and data.
 
   ```lm2
   matches :int 0
-  flag :native_bool io\sdl\SaveFile(file data datasize)
+  flag :native_bool io.sdl\SaveFile(file data datasize)
   if: flag
       matches += 1
   ```
@@ -2316,7 +2316,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\SaveFile_IO`](../../docs/core_catalog/bindings/io.lm2#L4708)
+- [`io.SaveFile_IO`](../../docs/core_catalog/bindings/io.lm2#L4708)
 
   Save all the data into an SDL data stream.
 
@@ -2326,7 +2326,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`SDL_SaveFile_IO`](../../docs/core_catalog/bindings/io.lm2#L4708):**
 
   ```lm2
-  io\sdl\SaveFile_IO(input_src input_data input_datasize input_closeio)
+  io.sdl\SaveFile_IO(input_src input_data input_datasize input_closeio)
   ```
 
   <details>
@@ -2351,14 +2351,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\SignalAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4997)
+- [`io.SignalAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4997)
 
   Wake up any threads that are blocking in SDL_WaitAsyncIOResult().
 
   **Call shape [`SDL_SignalAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4997):**
 
   ```lm2
-  io\sdl\SignalAsyncIOQueue(input_queue)
+  io.sdl\SignalAsyncIOQueue(input_queue)
   ```
 
   <details>
@@ -2393,7 +2393,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\WaitAsyncIOResult`](../../docs/core_catalog/bindings/io.lm2#L4445)
+- [`io.WaitAsyncIOResult`](../../docs/core_catalog/bindings/io.lm2#L4445)
 
   Block until an async I/O task queue has a completed task.
 
@@ -2402,7 +2402,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`SDL_WaitAsyncIOResult`](../../docs/core_catalog/bindings/io.lm2#L4445):**
 
   ```lm2
-  io\sdl\WaitAsyncIOResult(input_queue input_outcome input_timeoutMS)
+  io.sdl\WaitAsyncIOResult(input_queue input_outcome input_timeoutMS)
   ```
 
   <details>
@@ -2458,7 +2458,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
 No arguments. Creates an AsyncIO queue for submitting operations and receiving their results.
 
-- [`io\CreateAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4958)
+- [`io.CreateAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4958)
 
   Create a task queue for tracking multiple I/O operations.
 
@@ -2468,7 +2468,7 @@ No arguments. Creates an AsyncIO queue for submitting operations and receiving t
   **Call shape [`SDL_CreateAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4958):**
 
   ```lm2
-  io\sdl\CreateAsyncIOQueue()
+  io.sdl\CreateAsyncIOQueue()
   ```
 
   <a id="worked-capi_dbc4643890281145"></a>
@@ -2477,7 +2477,7 @@ No arguments. Creates an AsyncIO queue for submitting operations and receiving t
   Save the address returned by `CreateAsyncIOQueue` and check it before accessing the data.
 
   ```lm2
-  address :@io\sdl\SDL_AsyncIOQueue io\sdl\CreateAsyncIOQueue()
+  address :@io.sdl\SDL_AsyncIOQueue io.sdl\CreateAsyncIOQueue()
   hasAddress :int (address != 0)
   ```
 
@@ -2515,14 +2515,14 @@ Completion operations close an exchange or release resources owned by an object.
 
 Queue is a queue created by SDL_CreateAsyncIOQueue; DestroyAsyncIOQueue releases it.
 
-- [`io\DestroyAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4991)
+- [`io.DestroyAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4991)
 
   Destroy a previously-created async I/O task queue.
 
   **Call shape [`SDL_DestroyAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4991):**
 
   ```lm2
-  io\sdl\DestroyAsyncIOQueue(input_queue)
+  io.sdl\DestroyAsyncIOQueue(input_queue)
   ```
 
   <a id="worked-capi_48f81222c30eb0b6"></a>
@@ -2532,7 +2532,7 @@ Queue is a queue created by SDL_CreateAsyncIOQueue; DestroyAsyncIOQueue releases
 
   ```lm2
   if: releasePending
-      io\sdl\DestroyAsyncIOQueue(queue)
+      io.sdl\DestroyAsyncIOQueue(queue)
       releasePending := 0
   ```
 
@@ -2585,7 +2585,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `context` | The IOStream whose properties or last-operation status is queried. |
 | `queue`, `outcome` | GetAsyncIOResult retrieves a completed result from queue without waiting and writes outcome; the bool result reports whether one was obtained. |
 
-- [`io\GetAsyncIOResult`](../../docs/core_catalog/bindings/io.lm2#L4429)
+- [`io.GetAsyncIOResult`](../../docs/core_catalog/bindings/io.lm2#L4429)
 
   Query an async I/O task queue for completed tasks.
 
@@ -2594,7 +2594,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_GetAsyncIOResult`](../../docs/core_catalog/bindings/io.lm2#L4429):**
 
   ```lm2
-  io\sdl\GetAsyncIOResult(input_queue input_outcome)
+  io.sdl\GetAsyncIOResult(input_queue input_outcome)
   ```
 
   <a id="worked-capi_518a57dd33e01ea1"></a>
@@ -2604,7 +2604,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   ```lm2
   matches :int 0
-  flag :native_bool io\sdl\GetAsyncIOResult(queue outcome)
+  flag :native_bool io.sdl\GetAsyncIOResult(queue outcome)
   if: flag
       matches += 1
   ```
@@ -2642,7 +2642,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\GetIOProperties`](../../docs/core_catalog/bindings/io.lm2#L5020)
+- [`io.GetIOProperties`](../../docs/core_catalog/bindings/io.lm2#L5020)
 
   Get the properties associated with an SDL_IOStream.
 
@@ -2652,7 +2652,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_GetIOProperties`](../../docs/core_catalog/bindings/io.lm2#L5020):**
 
   ```lm2
-  io\sdl\GetIOProperties(input_context)
+  io.sdl\GetIOProperties(input_context)
   ```
 
   <details>
@@ -2674,7 +2674,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\GetIOStatus`](../../docs/core_catalog/bindings/io.lm2#L5009)
+- [`io.GetIOStatus`](../../docs/core_catalog/bindings/io.lm2#L5009)
 
   Query the stream status of an SDL_IOStream.
 
@@ -2683,7 +2683,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_GetIOStatus`](../../docs/core_catalog/bindings/io.lm2#L5009):**
 
   ```lm2
-  io\sdl\GetIOStatus(input_context)
+  io.sdl\GetIOStatus(input_context)
   ```
 
   <details>

@@ -9,10 +9,10 @@ The two bytes of a WAV sample are stored low byte first. Read hexadecimal bytes 
 
 ```lm2
 WaveSample:
-    const: bytes :@audio\dr_wav\drwav_uint8
-    return: audio\dr_wav\drwav_int16
+    const: bytes :@audio.dr_wav\drwav_uint8
+    return: audio.dr_wav\drwav_int16
     run:
-        return: audio\dr_wav\drwav_bytes_to_s16(bytes)
+        return: audio.dr_wav\drwav_bytes_to_s16(bytes)
 ```
 
 The result is `0x1234`, or 4660, in a signed 16-bit sample.
@@ -57,7 +57,7 @@ DRWAV_API void drwav_alaw_to_f32 ( float * pOut , const drwav_uint8 * pIn , size
 **Call shape [`drwav_alaw_to_f32`](../audio.lm2#L4213):**
 
 ```lm2
-audio\dr_wav\drwav_alaw_to_f32(input_pOut input_pIn input_sampleCount)
+audio.dr_wav\drwav_alaw_to_f32(input_pOut input_pIn input_sampleCount)
 ```
 
 **Implementation in header:** [dr_wav.h:7689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-7689) · [LMX adapter: audio.lm2:4204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4204)
@@ -89,7 +89,7 @@ DRWAV_API void drwav_alaw_to_s16 ( drwav_int16 * pOut , const drwav_uint8 * pIn 
 **Call shape [`drwav_alaw_to_s16`](../audio.lm2#L3824):**
 
 ```lm2
-audio\dr_wav\drwav_alaw_to_s16(input_pOut input_pIn input_sampleCount)
+audio.dr_wav\drwav_alaw_to_s16(input_pOut input_pIn input_sampleCount)
 ```
 
 **Implementation in header:** [dr_wav.h:7258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-7258) · [LMX adapter: audio.lm2:3815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3815)
@@ -121,7 +121,7 @@ DRWAV_API void drwav_alaw_to_s32 ( drwav_int32 * pOut , const drwav_uint8 * pIn 
 **Call shape [`drwav_alaw_to_s32`](../audio.lm2#L3905):**
 
 ```lm2
-audio\dr_wav\drwav_alaw_to_s32(input_pOut input_pIn input_sampleCount)
+audio.dr_wav\drwav_alaw_to_s32(input_pOut input_pIn input_sampleCount)
 ```
 
 **Implementation in header:** [dr_wav.h:8137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8137) · [LMX adapter: audio.lm2:3896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3896)
@@ -151,7 +151,7 @@ DRWAV_API float drwav_bytes_to_f32 ( const drwav_uint8 * data )
 **Call shape [`drwav_bytes_to_f32`](../audio.lm2#L4323):**
 
 ```lm2
-audio\dr_wav\drwav_bytes_to_f32(input_data)
+audio.dr_wav\drwav_bytes_to_f32(input_data)
 ```
 
 **Implementation in header:** [dr_wav.h:8594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8594) · [LMX adapter: audio.lm2:4318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4318)
@@ -181,7 +181,7 @@ DRWAV_API drwav_int16 drwav_bytes_to_s16 ( const drwav_uint8 * data )
 **Call shape [`drwav_bytes_to_s16`](../audio.lm2#L4268):**
 
 ```lm2
-audio\dr_wav\drwav_bytes_to_s16(input_data)
+audio.dr_wav\drwav_bytes_to_s16(input_data)
 ```
 
 **Implementation in header:** [dr_wav.h:8584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8584) · [LMX adapter: audio.lm2:4263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4263)
@@ -211,7 +211,7 @@ DRWAV_API drwav_int32 drwav_bytes_to_s32 ( const drwav_uint8 * data )
 **Call shape [`drwav_bytes_to_s32`](../audio.lm2#L4277):**
 
 ```lm2
-audio\dr_wav\drwav_bytes_to_s32(input_data)
+audio.dr_wav\drwav_bytes_to_s32(input_data)
 ```
 
 **Implementation in header:** [dr_wav.h:8605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8605) · [LMX adapter: audio.lm2:4272](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4272)
@@ -241,7 +241,7 @@ DRWAV_API drwav_int64 drwav_bytes_to_s64 ( const drwav_uint8 * data )
 **Call shape [`drwav_bytes_to_s64`](../audio.lm2#L4286):**
 
 ```lm2
-audio\dr_wav\drwav_bytes_to_s64(input_data)
+audio.dr_wav\drwav_bytes_to_s64(input_data)
 ```
 
 **Implementation in header:** [dr_wav.h:8617](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8617) · [LMX adapter: audio.lm2:4281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4281)
@@ -273,7 +273,7 @@ DRWAV_API drwav_uint16 drwav_bytes_to_u16 ( const drwav_uint8 * data )
 **Call shape [`drwav_bytes_to_u16`](../audio.lm2#L4296):**
 
 ```lm2
-audio\dr_wav\drwav_bytes_to_u16(input_data)
+audio.dr_wav\drwav_bytes_to_u16(input_data)
 ```
 
 <a id="worked-capi_2a94760335a88863"></a>
@@ -283,10 +283,10 @@ Collect the inputs of `drwav_bytes_to_u16` in one method description.
 
 ```lm2
 ReadDrwavBytesToU16:
-    const: data :@audio\dr_wav\drwav_uint8
-    return: audio\dr_wav\drwav_uint16
+    const: data :@audio.dr_wav\drwav_uint8
+    return: audio.dr_wav\drwav_uint16
     run:
-        return: audio\dr_wav\drwav_bytes_to_u16(data)
+        return: audio.dr_wav\drwav_bytes_to_u16(data)
 ```
 
 Calling `run` yields a `drwav_uint16` value that another method of the same input type can receive.
@@ -318,7 +318,7 @@ DRWAV_API drwav_uint32 drwav_bytes_to_u32 ( const drwav_uint8 * data )
 **Call shape [`drwav_bytes_to_u32`](../audio.lm2#L4305):**
 
 ```lm2
-audio\dr_wav\drwav_bytes_to_u32(input_data)
+audio.dr_wav\drwav_bytes_to_u32(input_data)
 ```
 
 **Implementation in header:** [dr_wav.h:8589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8589) · [LMX adapter: audio.lm2:4300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4300)
@@ -348,7 +348,7 @@ DRWAV_API drwav_uint64 drwav_bytes_to_u64 ( const drwav_uint8 * data )
 **Call shape [`drwav_bytes_to_u64`](../audio.lm2#L4314):**
 
 ```lm2
-audio\dr_wav\drwav_bytes_to_u64(input_data)
+audio.dr_wav\drwav_bytes_to_u64(input_data)
 ```
 
 **Implementation in header:** [dr_wav.h:8610](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8610) · [LMX adapter: audio.lm2:4309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4309)
@@ -380,7 +380,7 @@ DRWAV_API void drwav_f32_to_s16 ( drwav_int16 * pOut , const float * pIn , size_
 **Call shape [`drwav_f32_to_s16`](../audio.lm2#L3796):**
 
 ```lm2
-audio\dr_wav\drwav_f32_to_s16(input_pOut input_pIn input_sampleCount)
+audio.dr_wav\drwav_f32_to_s16(input_pOut input_pIn input_sampleCount)
 ```
 
 **Implementation in header:** [dr_wav.h:7224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-7224) · [LMX adapter: audio.lm2:3787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3787)
@@ -412,7 +412,7 @@ DRWAV_API void drwav_f32_to_s32 ( drwav_int32 * pOut , const float * pIn , size_
 **Call shape [`drwav_f32_to_s32`](../audio.lm2#L3877):**
 
 ```lm2
-audio\dr_wav\drwav_f32_to_s32(input_pOut input_pIn input_sampleCount)
+audio.dr_wav\drwav_f32_to_s32(input_pOut input_pIn input_sampleCount)
 ```
 
 **Implementation in header:** [dr_wav.h:8103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8103) · [LMX adapter: audio.lm2:3868](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3868)
@@ -444,7 +444,7 @@ DRWAV_API void drwav_f64_to_f32 ( float * pOut , const double * pIn , size_t sam
 **Call shape [`drwav_f64_to_f32`](../audio.lm2#L4171):**
 
 ```lm2
-audio\dr_wav\drwav_f64_to_f32(input_pOut input_pIn input_sampleCount)
+audio.dr_wav\drwav_f64_to_f32(input_pOut input_pIn input_sampleCount)
 ```
 
 **Implementation in header:** [dr_wav.h:7676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-7676) · [LMX adapter: audio.lm2:4162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4162)
@@ -476,7 +476,7 @@ DRWAV_API void drwav_f64_to_s16 ( drwav_int16 * pOut , const double * pIn , size
 **Call shape [`drwav_f64_to_s16`](../audio.lm2#L3782):**
 
 ```lm2
-audio\dr_wav\drwav_f64_to_s16(input_pOut input_pIn input_sampleCount)
+audio.dr_wav\drwav_f64_to_s16(input_pOut input_pIn input_sampleCount)
 ```
 
 **Implementation in header:** [dr_wav.h:7241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-7241) · [LMX adapter: audio.lm2:3773](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3773)
@@ -508,7 +508,7 @@ DRWAV_API void drwav_f64_to_s32 ( drwav_int32 * pOut , const double * pIn , size
 **Call shape [`drwav_f64_to_s32`](../audio.lm2#L3863):**
 
 ```lm2
-audio\dr_wav\drwav_f64_to_s32(input_pOut input_pIn input_sampleCount)
+audio.dr_wav\drwav_f64_to_s32(input_pOut input_pIn input_sampleCount)
 ```
 
 **Implementation in header:** [dr_wav.h:8120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8120) · [LMX adapter: audio.lm2:3854](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3854)
@@ -538,7 +538,7 @@ DRWAV_API drwav_uint16 drwav_fmt_get_format ( const drwav_fmt * pFMT )
 **Call shape [`drwav_fmt_get_format`](../audio.lm2#L4258):**
 
 ```lm2
-audio\dr_wav\drwav_fmt_get_format(input_pFMT)
+audio.dr_wav\drwav_fmt_get_format(input_pFMT)
 ```
 
 **Implementation in header:** [dr_wav.h:3157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-3157) · [LMX adapter: audio.lm2:4252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4252)
@@ -571,7 +571,7 @@ DRWAV_API drwav_bool32 drwav_fourcc_equal ( const drwav_uint8 * a , const char *
 **Call shape [`drwav_fourcc_equal`](../audio.lm2#L3204):**
 
 ```lm2
-audio\dr_wav\drwav_fourcc_equal(input_a input_b)
+audio.dr_wav\drwav_fourcc_equal(input_a input_b)
 ```
 
 **Implementation in header:** [dr_wav.h:8635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8635) · [LMX adapter: audio.lm2:3196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3196)
@@ -602,7 +602,7 @@ DRWAV_API void drwav_free ( void * p , const drwav_allocation_callbacks * pAlloc
 **Call shape [`drwav_free`](../audio.lm2#L3170):**
 
 ```lm2
-audio\dr_wav\drwav_free(input_p input_pAllocationCallbacks)
+audio.dr_wav\drwav_free(input_p input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [dr_wav.h:8570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8570) · [LMX adapter: audio.lm2:3162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3162)
@@ -635,7 +635,7 @@ DRWAV_API drwav_result drwav_get_cursor_in_pcm_frames ( drwav * pWav , drwav_uin
 **Call shape [`drwav_get_cursor_in_pcm_frames`](../audio.lm2#L4045):**
 
 ```lm2
-audio\dr_wav\drwav_get_cursor_in_pcm_frames(input_pWav input_pCursor)
+audio.dr_wav\drwav_get_cursor_in_pcm_frames(input_pWav input_pCursor)
 ```
 
 **Implementation in header:** [dr_wav.h:6252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-6252) · [LMX adapter: audio.lm2:4036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4036)
@@ -668,7 +668,7 @@ DRWAV_API drwav_result drwav_get_length_in_pcm_frames ( drwav * pWav , drwav_uin
 **Call shape [`drwav_get_length_in_pcm_frames`](../audio.lm2#L4057):**
 
 ```lm2
-audio\dr_wav\drwav_get_length_in_pcm_frames(input_pWav input_pLength)
+audio.dr_wav\drwav_get_length_in_pcm_frames(input_pWav input_pLength)
 ```
 
 **Implementation in header:** [dr_wav.h:6269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-6269) · [LMX adapter: audio.lm2:4049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4049)
@@ -701,7 +701,7 @@ DRWAV_API drwav_bool32 drwav_guid_equal ( const drwav_uint8 a [ 16 ] , const drw
 **Call shape [`drwav_guid_equal`](../audio.lm2#L2916):**
 
 ```lm2
-audio\dr_wav\drwav_guid_equal(input_a input_b)
+audio.dr_wav\drwav_guid_equal(input_a input_b)
 ```
 
 **Implementation in header:** [dr_wav.h:8623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8623) · [LMX adapter: audio.lm2:2909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2909)
@@ -738,7 +738,7 @@ DRWAV_API drwav_bool32 drwav_init ( drwav * pWav , drwav_read_proc onRead , drwa
 **Call shape [`drwav_init`](../audio.lm2#L3579):**
 
 ```lm2
-audio\dr_wav\drwav_init(input_pWav input_onRead input_onSeek input_onTell input_pUserData input_pAllocationCallbacks)
+audio.dr_wav\drwav_init(input_pWav input_onRead input_onSeek input_onTell input_pUserData input_pAllocationCallbacks)
 ```
 
 <details>
@@ -807,7 +807,7 @@ DRWAV_API drwav_bool32 drwav_init_ex ( drwav * pWav , drwav_read_proc onRead , d
 **Call shape [`drwav_init_ex`](../audio.lm2#L3529):**
 
 ```lm2
-audio\dr_wav\drwav_init_ex(input_pWav input_onRead input_onSeek input_onTell input_onChunk input_pReadSeekTellUserData input_pChunkUserData input_flags input_pAllocationCallbacks)
+audio.dr_wav\drwav_init_ex(input_pWav input_onRead input_onSeek input_onTell input_onChunk input_pReadSeekTellUserData input_pChunkUserData input_flags input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [dr_wav.h:4024](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-4024) · [LMX adapter: audio.lm2:3504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3504)
@@ -841,7 +841,7 @@ DRWAV_API drwav_bool32 drwav_init_file ( drwav * pWav , const char * filename , 
 **Call shape [`drwav_init_file`](../audio.lm2#L3261):**
 
 ```lm2
-audio\dr_wav\drwav_init_file(input_pWav input_filename input_pAllocationCallbacks)
+audio.dr_wav\drwav_init_file(input_pWav input_filename input_pAllocationCallbacks)
 ```
 
 <details>
@@ -885,7 +885,7 @@ DRWAV_API drwav_bool32 drwav_init_file_ex ( drwav * pWav , const char * filename
 **Call shape [`drwav_init_file_ex`](../audio.lm2#L3227):**
 
 ```lm2
-audio\dr_wav\drwav_init_file_ex(input_pWav input_filename input_onChunk input_pChunkUserData input_flags input_pAllocationCallbacks)
+audio.dr_wav\drwav_init_file_ex(input_pWav input_filename input_onChunk input_pChunkUserData input_flags input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [dr_wav.h:5484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-5484) · [LMX adapter: audio.lm2:3209](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3209)
@@ -920,7 +920,7 @@ DRWAV_API drwav_bool32 drwav_init_file_ex_w ( drwav * pWav , const wchar_t * fil
 **Call shape [`drwav_init_file_ex_w`](../audio.lm2#L3407):**
 
 ```lm2
-audio\dr_wav\drwav_init_file_ex_w(input_pWav input_filename input_onChunk input_pChunkUserData input_flags input_pAllocationCallbacks)
+audio.dr_wav\drwav_init_file_ex_w(input_pWav input_filename input_onChunk input_pChunkUserData input_flags input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [dr_wav.h:5501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-5501) · [LMX adapter: audio.lm2:3389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3389)
@@ -952,7 +952,7 @@ DRWAV_API drwav_bool32 drwav_init_file_w ( drwav * pWav , const wchar_t * filena
 **Call shape [`drwav_init_file_w`](../audio.lm2#L3440):**
 
 ```lm2
-audio\dr_wav\drwav_init_file_w(input_pWav input_filename input_pAllocationCallbacks)
+audio.dr_wav\drwav_init_file_w(input_pWav input_filename input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [dr_wav.h:5496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-5496) · [LMX adapter: audio.lm2:3430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3430)
@@ -985,7 +985,7 @@ DRWAV_API drwav_bool32 drwav_init_file_with_metadata ( drwav * pWav , const char
 **Call shape [`drwav_init_file_with_metadata`](../audio.lm2#L3245):**
 
 ```lm2
-audio\dr_wav\drwav_init_file_with_metadata(input_pWav input_filename input_flags input_pAllocationCallbacks)
+audio.dr_wav\drwav_init_file_with_metadata(input_pWav input_filename input_flags input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [dr_wav.h:5513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-5513) · [LMX adapter: audio.lm2:3232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3232)
@@ -1018,7 +1018,7 @@ DRWAV_API drwav_bool32 drwav_init_file_with_metadata_w ( drwav * pWav , const wc
 **Call shape [`drwav_init_file_with_metadata_w`](../audio.lm2#L3425):**
 
 ```lm2
-audio\dr_wav\drwav_init_file_with_metadata_w(input_pWav input_filename input_flags input_pAllocationCallbacks)
+audio.dr_wav\drwav_init_file_with_metadata_w(input_pWav input_filename input_flags input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [dr_wav.h:5525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-5525) · [LMX adapter: audio.lm2:3412](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3412)
@@ -1053,7 +1053,7 @@ DRWAV_API drwav_bool32 drwav_init_file_write ( drwav * pWav , const char * filen
 **Call shape [`drwav_init_file_write`](../audio.lm2#L3321):**
 
 ```lm2
-audio\dr_wav\drwav_init_file_write(input_pWav input_filename input_pFormat input_pAllocationCallbacks)
+audio.dr_wav\drwav_init_file_write(input_pWav input_filename input_pFormat input_pAllocationCallbacks)
 ```
 
 <details>
@@ -1096,7 +1096,7 @@ DRWAV_API drwav_bool32 drwav_init_file_write_sequential ( drwav * pWav , const c
 **Call shape [`drwav_init_file_write_sequential`](../audio.lm2#L3302):**
 
 ```lm2
-audio\dr_wav\drwav_init_file_write_sequential(input_pWav input_filename input_pFormat input_totalSampleCount input_pAllocationCallbacks)
+audio.dr_wav\drwav_init_file_write_sequential(input_pWav input_filename input_pFormat input_totalSampleCount input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [dr_wav.h:5586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-5586) · [LMX adapter: audio.lm2:3286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3286)
@@ -1130,7 +1130,7 @@ DRWAV_API drwav_bool32 drwav_init_file_write_sequential_pcm_frames ( drwav * pWa
 **Call shape [`drwav_init_file_write_sequential_pcm_frames`](../audio.lm2#L3282):**
 
 ```lm2
-audio\dr_wav\drwav_init_file_write_sequential_pcm_frames(input_pWav input_filename input_pFormat input_totalPCMFrameCount input_pAllocationCallbacks)
+audio.dr_wav\drwav_init_file_write_sequential_pcm_frames(input_pWav input_filename input_pFormat input_totalPCMFrameCount input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [dr_wav.h:5591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-5591) · [LMX adapter: audio.lm2:3266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3266)
@@ -1164,7 +1164,7 @@ DRWAV_API drwav_bool32 drwav_init_file_write_sequential_pcm_frames_w ( drwav * p
 **Call shape [`drwav_init_file_write_sequential_pcm_frames_w`](../audio.lm2#L3461):**
 
 ```lm2
-audio\dr_wav\drwav_init_file_write_sequential_pcm_frames_w(input_pWav input_filename input_pFormat input_totalPCMFrameCount input_pAllocationCallbacks)
+audio.dr_wav\drwav_init_file_write_sequential_pcm_frames_w(input_pWav input_filename input_pFormat input_totalPCMFrameCount input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [dr_wav.h:5611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-5611) · [LMX adapter: audio.lm2:3445](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3445)
@@ -1198,7 +1198,7 @@ DRWAV_API drwav_bool32 drwav_init_file_write_sequential_w ( drwav * pWav , const
 **Call shape [`drwav_init_file_write_sequential_w`](../audio.lm2#L3481):**
 
 ```lm2
-audio\dr_wav\drwav_init_file_write_sequential_w(input_pWav input_filename input_pFormat input_totalSampleCount input_pAllocationCallbacks)
+audio.dr_wav\drwav_init_file_write_sequential_w(input_pWav input_filename input_pFormat input_totalSampleCount input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [dr_wav.h:5606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-5606) · [LMX adapter: audio.lm2:3465](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3465)
@@ -1231,7 +1231,7 @@ DRWAV_API drwav_bool32 drwav_init_file_write_w ( drwav * pWav , const wchar_t * 
 **Call shape [`drwav_init_file_write_w`](../audio.lm2#L3499):**
 
 ```lm2
-audio\dr_wav\drwav_init_file_write_w(input_pWav input_filename input_pFormat input_pAllocationCallbacks)
+audio.dr_wav\drwav_init_file_write_w(input_pWav input_filename input_pFormat input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [dr_wav.h:5601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-5601) · [LMX adapter: audio.lm2:3486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3486)
@@ -1266,7 +1266,7 @@ DRWAV_API drwav_bool32 drwav_init_memory ( drwav * pWav , const void * data , si
 **Call shape [`drwav_init_memory`](../audio.lm2#L3384):**
 
 ```lm2
-audio\dr_wav\drwav_init_memory(input_pWav input_data input_dataSize input_pAllocationCallbacks)
+audio.dr_wav\drwav_init_memory(input_pWav input_data input_dataSize input_pAllocationCallbacks)
 ```
 
 <details>
@@ -1312,7 +1312,7 @@ DRWAV_API drwav_bool32 drwav_init_memory_ex ( drwav * pWav , const void * data ,
 **Call shape [`drwav_init_memory_ex`](../audio.lm2#L3346):**
 
 ```lm2
-audio\dr_wav\drwav_init_memory_ex(input_pWav input_data input_dataSize input_onChunk input_pChunkUserData input_flags input_pAllocationCallbacks)
+audio.dr_wav\drwav_init_memory_ex(input_pWav input_data input_dataSize input_onChunk input_pChunkUserData input_flags input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [dr_wav.h:5764](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-5764) · [LMX adapter: audio.lm2:3326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3326)
@@ -1346,7 +1346,7 @@ DRWAV_API drwav_bool32 drwav_init_memory_with_metadata ( drwav * pWav , const vo
 **Call shape [`drwav_init_memory_with_metadata`](../audio.lm2#L3366):**
 
 ```lm2
-audio\dr_wav\drwav_init_memory_with_metadata(input_pWav input_data input_dataSize input_flags input_pAllocationCallbacks)
+audio.dr_wav\drwav_init_memory_with_metadata(input_pWav input_data input_dataSize input_flags input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [dr_wav.h:5781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-5781) · [LMX adapter: audio.lm2:3351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3351)
@@ -1382,7 +1382,7 @@ DRWAV_API drwav_bool32 drwav_init_memory_write ( drwav * pWav , void * * ppData 
 **Call shape [`drwav_init_memory_write`](../audio.lm2#L4126):**
 
 ```lm2
-audio\dr_wav\drwav_init_memory_write(input_pWav input_ppData input_pDataSize input_pFormat input_pAllocationCallbacks)
+audio.dr_wav\drwav_init_memory_write(input_pWav input_ppData input_pDataSize input_pFormat input_pAllocationCallbacks)
 ```
 
 <details>
@@ -1414,7 +1414,7 @@ include: "../bindings/extensions/media_dr_wav.lm2"
 MoreSystemsWavMemory:
     return: int
     run:
-        audio\dr_wav\drwav: writer reader
+        audio.dr_wav\drwav: writer reader
         DrWavNative\Format: format
         format\container := DrWavNative\drwav_container_riff()
         format\format := DrWavNative\DR_WAVE_FORMAT_PCM()
@@ -1425,15 +1425,15 @@ MoreSystemsWavMemory:
         restored :[4]short
         bytes :@ 0
         size :size_t 0
-        Standard\assert(audio\dr_wav\drwav_init_memory_write(@writer @bytes @size @format 0))
-        Standard\assert(audio\dr_wav\drwav_write_pcm_frames(@writer 4 @samples[0]) = 4)
-        Standard\assert(audio\dr_wav\drwav_uninit(@writer) = DrWavNative\DRWAV_SUCCESS())
-        Standard\assert(audio\dr_wav\drwav_init_memory(@reader bytes size 0))
+        Standard\assert(audio.dr_wav\drwav_init_memory_write(@writer @bytes @size @format 0))
+        Standard\assert(audio.dr_wav\drwav_write_pcm_frames(@writer 4 @samples[0]) = 4)
+        Standard\assert(audio.dr_wav\drwav_uninit(@writer) = DrWavNative\DRWAV_SUCCESS())
+        Standard\assert(audio.dr_wav\drwav_init_memory(@reader bytes size 0))
         Standard\assert(reader\channels = 1 && reader\sampleRate = 8000 && reader\totalPCMFrameCount = 4)
-        Standard\assert(audio\dr_wav\drwav_read_pcm_frames_s16(@reader 4 @restored[0]) = 4)
+        Standard\assert(audio.dr_wav\drwav_read_pcm_frames_s16(@reader 4 @restored[0]) = 4)
         Standard\assert(Standard\memcmp(@samples[0] @restored[0] 8) = 0)
-        Standard\assert(audio\dr_wav\drwav_uninit(@reader) = DrWavNative\DRWAV_SUCCESS())
-        audio\dr_wav\drwav_free(bytes 0)
+        Standard\assert(audio.dr_wav\drwav_uninit(@reader) = DrWavNative\DRWAV_SUCCESS())
+        audio.dr_wav\drwav_free(bytes 0)
         Standard\puts("WAV: 8000 Hz mono, 4 samples preserved")
         return: 0
 ```
@@ -1468,7 +1468,7 @@ DRWAV_API drwav_bool32 drwav_init_memory_write_sequential ( drwav * pWav , void 
 **Call shape [`drwav_init_memory_write_sequential`](../audio.lm2#L4104):**
 
 ```lm2
-audio\dr_wav\drwav_init_memory_write_sequential(input_pWav input_ppData input_pDataSize input_pFormat input_totalSampleCount input_pAllocationCallbacks)
+audio.dr_wav\drwav_init_memory_write_sequential(input_pWav input_ppData input_pDataSize input_pFormat input_totalSampleCount input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [dr_wav.h:5826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-5826) · [LMX adapter: audio.lm2:4085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4085)
@@ -1503,7 +1503,7 @@ DRWAV_API drwav_bool32 drwav_init_memory_write_sequential_pcm_frames ( drwav * p
 **Call shape [`drwav_init_memory_write_sequential_pcm_frames`](../audio.lm2#L4081):**
 
 ```lm2
-audio\dr_wav\drwav_init_memory_write_sequential_pcm_frames(input_pWav input_ppData input_pDataSize input_pFormat input_totalPCMFrameCount input_pAllocationCallbacks)
+audio.dr_wav\drwav_init_memory_write_sequential_pcm_frames(input_pWav input_ppData input_pDataSize input_pFormat input_totalPCMFrameCount input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [dr_wav.h:5831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-5831) · [LMX adapter: audio.lm2:4062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4062)
@@ -1539,7 +1539,7 @@ DRWAV_API drwav_bool32 drwav_init_with_metadata ( drwav * pWav , drwav_read_proc
 **Call shape [`drwav_init_with_metadata`](../audio.lm2#L3555):**
 
 ```lm2
-audio\dr_wav\drwav_init_with_metadata(input_pWav input_onRead input_onSeek input_onTell input_pUserData input_flags input_pAllocationCallbacks)
+audio.dr_wav\drwav_init_with_metadata(input_pWav input_onRead input_onSeek input_onTell input_pUserData input_flags input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [dr_wav.h:4033](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-4033) · [LMX adapter: audio.lm2:3534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3534)
@@ -1576,7 +1576,7 @@ DRWAV_API drwav_bool32 drwav_init_write ( drwav * pWav , const drwav_data_format
 **Call shape [`drwav_init_write`](../audio.lm2#L4031):**
 
 ```lm2
-audio\dr_wav\drwav_init_write(input_pWav input_pFormat input_onWrite input_onSeek input_pUserData input_pAllocationCallbacks)
+audio.dr_wav\drwav_init_write(input_pWav input_pFormat input_onWrite input_onSeek input_pUserData input_pAllocationCallbacks)
 ```
 
 <details>
@@ -1633,7 +1633,7 @@ DRWAV_API drwav_bool32 drwav_init_write_sequential ( drwav * pWav , const drwav_
 **Call shape [`drwav_init_write_sequential`](../audio.lm2#L3977):**
 
 ```lm2
-audio\dr_wav\drwav_init_write_sequential(input_pWav input_pFormat input_totalSampleCount input_onWrite input_pUserData input_pAllocationCallbacks)
+audio.dr_wav\drwav_init_write_sequential(input_pWav input_pFormat input_totalSampleCount input_onWrite input_pUserData input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [dr_wav.h:4787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-4787) · [LMX adapter: audio.lm2:3958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3958)
@@ -1668,7 +1668,7 @@ DRWAV_API drwav_bool32 drwav_init_write_sequential_pcm_frames ( drwav * pWav , c
 **Call shape [`drwav_init_write_sequential_pcm_frames`](../audio.lm2#L3954):**
 
 ```lm2
-audio\dr_wav\drwav_init_write_sequential_pcm_frames(input_pWav input_pFormat input_totalPCMFrameCount input_onWrite input_pUserData input_pAllocationCallbacks)
+audio.dr_wav\drwav_init_write_sequential_pcm_frames(input_pWav input_pFormat input_totalPCMFrameCount input_onWrite input_pUserData input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [dr_wav.h:4796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-4796) · [LMX adapter: audio.lm2:3935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3935)
@@ -1705,7 +1705,7 @@ DRWAV_API drwav_bool32 drwav_init_write_with_metadata ( drwav * pWav , const drw
 **Call shape [`drwav_init_write_with_metadata`](../audio.lm2#L4006):**
 
 ```lm2
-audio\dr_wav\drwav_init_write_with_metadata(input_pWav input_pFormat input_onWrite input_onSeek input_pUserData input_pAllocationCallbacks input_pMetadata input_metadataCount)
+audio.dr_wav\drwav_init_write_with_metadata(input_pWav input_pFormat input_onWrite input_onSeek input_pUserData input_pAllocationCallbacks input_pMetadata input_metadataCount)
 ```
 
 **Implementation in header:** [dr_wav.h:4805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-4805) · [LMX adapter: audio.lm2:3982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3982)
@@ -1737,7 +1737,7 @@ DRWAV_API void drwav_mulaw_to_f32 ( float * pOut , const drwav_uint8 * pIn , siz
 **Call shape [`drwav_mulaw_to_f32`](../audio.lm2#L4221):**
 
 ```lm2
-audio\dr_wav\drwav_mulaw_to_f32(input_pOut input_pIn input_sampleCount)
+audio.dr_wav\drwav_mulaw_to_f32(input_pOut input_pIn input_sampleCount)
 ```
 
 **Implementation in header:** [dr_wav.h:7702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-7702) · [LMX adapter: audio.lm2:4204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4204)
@@ -1769,7 +1769,7 @@ DRWAV_API void drwav_mulaw_to_s16 ( drwav_int16 * pOut , const drwav_uint8 * pIn
 **Call shape [`drwav_mulaw_to_s16`](../audio.lm2#L3832):**
 
 ```lm2
-audio\dr_wav\drwav_mulaw_to_s16(input_pOut input_pIn input_sampleCount)
+audio.dr_wav\drwav_mulaw_to_s16(input_pOut input_pIn input_sampleCount)
 ```
 
 **Implementation in header:** [dr_wav.h:7266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-7266) · [LMX adapter: audio.lm2:3815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3815)
@@ -1801,7 +1801,7 @@ DRWAV_API void drwav_mulaw_to_s32 ( drwav_int32 * pOut , const drwav_uint8 * pIn
 **Call shape [`drwav_mulaw_to_s32`](../audio.lm2#L3913):**
 
 ```lm2
-audio\dr_wav\drwav_mulaw_to_s32(input_pOut input_pIn input_sampleCount)
+audio.dr_wav\drwav_mulaw_to_s32(input_pOut input_pIn input_sampleCount)
 ```
 
 **Implementation in header:** [dr_wav.h:8150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8150) · [LMX adapter: audio.lm2:3896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3896)
@@ -1838,7 +1838,7 @@ DRWAV_API float * drwav_open_and_read_pcm_frames_f32 ( drwav_read_proc onRead , 
 **Call shape [`drwav_open_and_read_pcm_frames_f32`](../audio.lm2#L3131):**
 
 ```lm2
-audio\dr_wav\drwav_open_and_read_pcm_frames_f32(input_onRead input_onSeek input_onTell input_pUserData input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
+audio.dr_wav\drwav_open_and_read_pcm_frames_f32(input_onRead input_onSeek input_onTell input_pUserData input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [dr_wav.h:8332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8332) · [LMX adapter: audio.lm2:3110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3110)
@@ -1877,7 +1877,7 @@ DRWAV_API drwav_int16 * drwav_open_and_read_pcm_frames_s16 ( drwav_read_proc onR
 **Call shape [`drwav_open_and_read_pcm_frames_s16`](../audio.lm2#L3157):**
 
 ```lm2
-audio\dr_wav\drwav_open_and_read_pcm_frames_s16(input_onRead input_onSeek input_onTell input_pUserData input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
+audio.dr_wav\drwav_open_and_read_pcm_frames_s16(input_onRead input_onSeek input_onTell input_pUserData input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
 ```
 
 <details>
@@ -1921,7 +1921,7 @@ DRWAV_API drwav_int32 * drwav_open_and_read_pcm_frames_s32 ( drwav_read_proc onR
 **Call shape [`drwav_open_and_read_pcm_frames_s32`](../audio.lm2#L3106):**
 
 ```lm2
-audio\dr_wav\drwav_open_and_read_pcm_frames_s32(input_onRead input_onSeek input_onTell input_pUserData input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
+audio.dr_wav\drwav_open_and_read_pcm_frames_s32(input_onRead input_onSeek input_onTell input_pUserData input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [dr_wav.h:8353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8353) · [LMX adapter: audio.lm2:3085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3085)
@@ -1955,7 +1955,7 @@ DRWAV_API float * drwav_open_file_and_read_pcm_frames_f32 ( const char * filenam
 **Call shape [`drwav_open_file_and_read_pcm_frames_f32`](../audio.lm2#L2969):**
 
 ```lm2
-audio\dr_wav\drwav_open_file_and_read_pcm_frames_f32(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
+audio.dr_wav\drwav_open_file_and_read_pcm_frames_f32(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [dr_wav.h:8396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8396) · [LMX adapter: audio.lm2:2956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2956)
@@ -1989,7 +1989,7 @@ DRWAV_API float * drwav_open_file_and_read_pcm_frames_f32_w ( const wchar_t * fi
 **Call shape [`drwav_open_file_and_read_pcm_frames_f32_w`](../audio.lm2#L3080):**
 
 ```lm2
-audio\dr_wav\drwav_open_file_and_read_pcm_frames_f32_w(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
+audio.dr_wav\drwav_open_file_and_read_pcm_frames_f32_w(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [dr_wav.h:8461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8461) · [LMX adapter: audio.lm2:3067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3067)
@@ -2025,7 +2025,7 @@ DRWAV_API drwav_int16 * drwav_open_file_and_read_pcm_frames_s16 ( const char * f
 **Call shape [`drwav_open_file_and_read_pcm_frames_s16`](../audio.lm2#L2952):**
 
 ```lm2
-audio\dr_wav\drwav_open_file_and_read_pcm_frames_s16(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
+audio.dr_wav\drwav_open_file_and_read_pcm_frames_s16(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
 ```
 
 <details>
@@ -2066,7 +2066,7 @@ DRWAV_API drwav_int16 * drwav_open_file_and_read_pcm_frames_s16_w ( const wchar_
 **Call shape [`drwav_open_file_and_read_pcm_frames_s16_w`](../audio.lm2#L3063):**
 
 ```lm2
-audio\dr_wav\drwav_open_file_and_read_pcm_frames_s16_w(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
+audio.dr_wav\drwav_open_file_and_read_pcm_frames_s16_w(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [dr_wav.h:8440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8440) · [LMX adapter: audio.lm2:3050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3050)
@@ -2100,7 +2100,7 @@ DRWAV_API drwav_int32 * drwav_open_file_and_read_pcm_frames_s32 ( const char * f
 **Call shape [`drwav_open_file_and_read_pcm_frames_s32`](../audio.lm2#L2934):**
 
 ```lm2
-audio\dr_wav\drwav_open_file_and_read_pcm_frames_s32(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
+audio.dr_wav\drwav_open_file_and_read_pcm_frames_s32(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [dr_wav.h:8417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8417) · [LMX adapter: audio.lm2:2921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2921)
@@ -2134,7 +2134,7 @@ DRWAV_API drwav_int32 * drwav_open_file_and_read_pcm_frames_s32_w ( const wchar_
 **Call shape [`drwav_open_file_and_read_pcm_frames_s32_w`](../audio.lm2#L3046):**
 
 ```lm2
-audio\dr_wav\drwav_open_file_and_read_pcm_frames_s32_w(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
+audio.dr_wav\drwav_open_file_and_read_pcm_frames_s32_w(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [dr_wav.h:8482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8482) · [LMX adapter: audio.lm2:3033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3033)
@@ -2169,7 +2169,7 @@ DRWAV_API float * drwav_open_memory_and_read_pcm_frames_f32 ( const void * data 
 **Call shape [`drwav_open_memory_and_read_pcm_frames_f32`](../audio.lm2#L3009):**
 
 ```lm2
-audio\dr_wav\drwav_open_memory_and_read_pcm_frames_f32(input_data input_dataSize input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
+audio.dr_wav\drwav_open_memory_and_read_pcm_frames_f32(input_data input_dataSize input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [dr_wav.h:8526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8526) · [LMX adapter: audio.lm2:2994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2994)
@@ -2206,7 +2206,7 @@ DRWAV_API drwav_int16 * drwav_open_memory_and_read_pcm_frames_s16 ( const void *
 **Call shape [`drwav_open_memory_and_read_pcm_frames_s16`](../audio.lm2#L2990):**
 
 ```lm2
-audio\dr_wav\drwav_open_memory_and_read_pcm_frames_s16(input_data input_dataSize input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
+audio.dr_wav\drwav_open_memory_and_read_pcm_frames_s16(input_data input_dataSize input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
 ```
 
 <details>
@@ -2248,7 +2248,7 @@ DRWAV_API drwav_int32 * drwav_open_memory_and_read_pcm_frames_s32 ( const void *
 **Call shape [`drwav_open_memory_and_read_pcm_frames_s32`](../audio.lm2#L3028):**
 
 ```lm2
-audio\dr_wav\drwav_open_memory_and_read_pcm_frames_s32(input_data input_dataSize input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
+audio.dr_wav\drwav_open_memory_and_read_pcm_frames_s32(input_data input_dataSize input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [dr_wav.h:8547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8547) · [LMX adapter: audio.lm2:3013](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3013)
@@ -2282,7 +2282,7 @@ DRWAV_API drwav_uint64 drwav_read_pcm_frames ( drwav * pWav , drwav_uint64 frame
 **Call shape [`drwav_read_pcm_frames`](../audio.lm2#L3645):**
 
 ```lm2
-audio\dr_wav\drwav_read_pcm_frames(input_pWav input_framesToRead input_pBufferOut)
+audio.dr_wav\drwav_read_pcm_frames(input_pWav input_framesToRead input_pBufferOut)
 ```
 
 <details>
@@ -2330,7 +2330,7 @@ DRWAV_API drwav_uint64 drwav_read_pcm_frames_be ( drwav * pWav , drwav_uint64 fr
 **Call shape [`drwav_read_pcm_frames_be`](../audio.lm2#L3654):**
 
 ```lm2
-audio\dr_wav\drwav_read_pcm_frames_be(input_pWav input_framesToRead input_pBufferOut)
+audio.dr_wav\drwav_read_pcm_frames_be(input_pWav input_framesToRead input_pBufferOut)
 ```
 
 **Implementation in header:** [dr_wav.h:6051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-6051) · [LMX adapter: audio.lm2:3633](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3633)
@@ -2364,7 +2364,7 @@ DRWAV_API drwav_uint64 drwav_read_pcm_frames_f32 ( drwav * pWav , drwav_uint64 f
 **Call shape [`drwav_read_pcm_frames_f32`](../audio.lm2#L3750):**
 
 ```lm2
-audio\dr_wav\drwav_read_pcm_frames_f32(input_pWav input_framesToRead input_pBufferOut)
+audio.dr_wav\drwav_read_pcm_frames_f32(input_pWav input_framesToRead input_pBufferOut)
 ```
 
 <details>
@@ -2407,7 +2407,7 @@ DRWAV_API drwav_uint64 drwav_read_pcm_frames_f32be ( drwav * pWav , drwav_uint64
 **Call shape [`drwav_read_pcm_frames_f32be`](../audio.lm2#L3759):**
 
 ```lm2
-audio\dr_wav\drwav_read_pcm_frames_f32be(input_pWav input_framesToRead input_pBufferOut)
+audio.dr_wav\drwav_read_pcm_frames_f32be(input_pWav input_framesToRead input_pBufferOut)
 ```
 
 **Implementation in header:** [dr_wav.h:7614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-7614) · [LMX adapter: audio.lm2:3738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3738)
@@ -2439,7 +2439,7 @@ DRWAV_API drwav_uint64 drwav_read_pcm_frames_f32le ( drwav * pWav , drwav_uint64
 **Call shape [`drwav_read_pcm_frames_f32le`](../audio.lm2#L3768):**
 
 ```lm2
-audio\dr_wav\drwav_read_pcm_frames_f32le(input_pWav input_framesToRead input_pBufferOut)
+audio.dr_wav\drwav_read_pcm_frames_f32le(input_pWav input_framesToRead input_pBufferOut)
 ```
 
 **Implementation in header:** [dr_wav.h:7604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-7604) · [LMX adapter: audio.lm2:3738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3738)
@@ -2471,7 +2471,7 @@ DRWAV_API drwav_uint64 drwav_read_pcm_frames_le ( drwav * pWav , drwav_uint64 fr
 **Call shape [`drwav_read_pcm_frames_le`](../audio.lm2#L3663):**
 
 ```lm2
-audio\dr_wav\drwav_read_pcm_frames_le(input_pWav input_framesToRead input_pBufferOut)
+audio.dr_wav\drwav_read_pcm_frames_le(input_pWav input_framesToRead input_pBufferOut)
 ```
 
 **Implementation in header:** [dr_wav.h:6009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-6009) · [LMX adapter: audio.lm2:3633](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3633)
@@ -2505,7 +2505,7 @@ DRWAV_API drwav_uint64 drwav_read_pcm_frames_s16 ( drwav * pWav , drwav_uint64 f
 **Call shape [`drwav_read_pcm_frames_s16`](../audio.lm2#L3680):**
 
 ```lm2
-audio\dr_wav\drwav_read_pcm_frames_s16(input_pWav input_framesToRead input_pBufferOut)
+audio.dr_wav\drwav_read_pcm_frames_s16(input_pWav input_framesToRead input_pBufferOut)
 ```
 
 <details>
@@ -2548,7 +2548,7 @@ DRWAV_API drwav_uint64 drwav_read_pcm_frames_s16be ( drwav * pWav , drwav_uint64
 **Call shape [`drwav_read_pcm_frames_s16be`](../audio.lm2#L3689):**
 
 ```lm2
-audio\dr_wav\drwav_read_pcm_frames_s16be(input_pWav input_framesToRead input_pBufferOut)
+audio.dr_wav\drwav_read_pcm_frames_s16be(input_pWav input_framesToRead input_pBufferOut)
 ```
 
 **Implementation in header:** [dr_wav.h:7173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-7173) · [LMX adapter: audio.lm2:3668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3668)
@@ -2580,7 +2580,7 @@ DRWAV_API drwav_uint64 drwav_read_pcm_frames_s16le ( drwav * pWav , drwav_uint64
 **Call shape [`drwav_read_pcm_frames_s16le`](../audio.lm2#L3698):**
 
 ```lm2
-audio\dr_wav\drwav_read_pcm_frames_s16le(input_pWav input_framesToRead input_pBufferOut)
+audio.dr_wav\drwav_read_pcm_frames_s16le(input_pWav input_framesToRead input_pBufferOut)
 ```
 
 **Implementation in header:** [dr_wav.h:7163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-7163) · [LMX adapter: audio.lm2:3668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3668)
@@ -2614,7 +2614,7 @@ DRWAV_API drwav_uint64 drwav_read_pcm_frames_s32 ( drwav * pWav , drwav_uint64 f
 **Call shape [`drwav_read_pcm_frames_s32`](../audio.lm2#L3715):**
 
 ```lm2
-audio\dr_wav\drwav_read_pcm_frames_s32(input_pWav input_framesToRead input_pBufferOut)
+audio.dr_wav\drwav_read_pcm_frames_s32(input_pWav input_framesToRead input_pBufferOut)
 ```
 
 <details>
@@ -2657,7 +2657,7 @@ DRWAV_API drwav_uint64 drwav_read_pcm_frames_s32be ( drwav * pWav , drwav_uint64
 **Call shape [`drwav_read_pcm_frames_s32be`](../audio.lm2#L3724):**
 
 ```lm2
-audio\dr_wav\drwav_read_pcm_frames_s32be(input_pWav input_framesToRead input_pBufferOut)
+audio.dr_wav\drwav_read_pcm_frames_s32be(input_pWav input_framesToRead input_pBufferOut)
 ```
 
 **Implementation in header:** [dr_wav.h:8053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8053) · [LMX adapter: audio.lm2:3703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3703)
@@ -2689,7 +2689,7 @@ DRWAV_API drwav_uint64 drwav_read_pcm_frames_s32le ( drwav * pWav , drwav_uint64
 **Call shape [`drwav_read_pcm_frames_s32le`](../audio.lm2#L3733):**
 
 ```lm2
-audio\dr_wav\drwav_read_pcm_frames_s32le(input_pWav input_framesToRead input_pBufferOut)
+audio.dr_wav\drwav_read_pcm_frames_s32le(input_pWav input_framesToRead input_pBufferOut)
 ```
 
 **Implementation in header:** [dr_wav.h:8043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8043) · [LMX adapter: audio.lm2:3703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3703)
@@ -2723,7 +2723,7 @@ DRWAV_API size_t drwav_read_raw ( drwav * pWav , size_t bytesToRead , void * pBu
 **Call shape [`drwav_read_raw`](../audio.lm2#L4157):**
 
 ```lm2
-audio\dr_wav\drwav_read_raw(input_pWav input_bytesToRead input_pBufferOut)
+audio.dr_wav\drwav_read_raw(input_pWav input_bytesToRead input_pBufferOut)
 ```
 
 <details>
@@ -2770,7 +2770,7 @@ DRWAV_API void drwav_s16_to_f32 ( float * pOut , const drwav_int16 * pIn , size_
 **Call shape [`drwav_s16_to_f32`](../audio.lm2#L4185):**
 
 ```lm2
-audio\dr_wav\drwav_s16_to_f32(input_pOut input_pIn input_sampleCount)
+audio.dr_wav\drwav_s16_to_f32(input_pOut input_pIn input_sampleCount)
 ```
 
 **Implementation in header:** [dr_wav.h:7638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-7638) · [LMX adapter: audio.lm2:4176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4176)
@@ -2802,7 +2802,7 @@ DRWAV_API void drwav_s16_to_s32 ( drwav_int32 * pOut , const drwav_int16 * pIn ,
 **Call shape [`drwav_s16_to_s32`](../audio.lm2#L3891):**
 
 ```lm2
-audio\dr_wav\drwav_s16_to_s32(input_pOut input_pIn input_sampleCount)
+audio.dr_wav\drwav_s16_to_s32(input_pOut input_pIn input_sampleCount)
 ```
 
 **Implementation in header:** [dr_wav.h:8077](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8077) · [LMX adapter: audio.lm2:3882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3882)
@@ -2834,7 +2834,7 @@ DRWAV_API void drwav_s24_to_f32 ( float * pOut , const drwav_uint8 * pIn , size_
 **Call shape [`drwav_s24_to_f32`](../audio.lm2#L4230):**
 
 ```lm2
-audio\dr_wav\drwav_s24_to_f32(input_pOut input_pIn input_sampleCount)
+audio.dr_wav\drwav_s24_to_f32(input_pOut input_pIn input_sampleCount)
 ```
 
 **Implementation in header:** [dr_wav.h:7651](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-7651) · [LMX adapter: audio.lm2:4204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4204)
@@ -2866,7 +2866,7 @@ DRWAV_API void drwav_s24_to_s16 ( drwav_int16 * pOut , const drwav_uint8 * pIn ,
 **Call shape [`drwav_s24_to_s16`](../audio.lm2#L3841):**
 
 ```lm2
-audio\dr_wav\drwav_s24_to_s16(input_pOut input_pIn input_sampleCount)
+audio.dr_wav\drwav_s24_to_s16(input_pOut input_pIn input_sampleCount)
 ```
 
 **Implementation in header:** [dr_wav.h:7205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-7205) · [LMX adapter: audio.lm2:3815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3815)
@@ -2898,7 +2898,7 @@ DRWAV_API void drwav_s24_to_s32 ( drwav_int32 * pOut , const drwav_uint8 * pIn ,
 **Call shape [`drwav_s24_to_s32`](../audio.lm2#L3922):**
 
 ```lm2
-audio\dr_wav\drwav_s24_to_s32(input_pOut input_pIn input_sampleCount)
+audio.dr_wav\drwav_s24_to_s32(input_pOut input_pIn input_sampleCount)
 ```
 
 **Implementation in header:** [dr_wav.h:8090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8090) · [LMX adapter: audio.lm2:3896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3896)
@@ -2930,7 +2930,7 @@ DRWAV_API void drwav_s32_to_f32 ( float * pOut , const drwav_int32 * pIn , size_
 **Call shape [`drwav_s32_to_f32`](../audio.lm2#L4199):**
 
 ```lm2
-audio\dr_wav\drwav_s32_to_f32(input_pOut input_pIn input_sampleCount)
+audio.dr_wav\drwav_s32_to_f32(input_pOut input_pIn input_sampleCount)
 ```
 
 **Implementation in header:** [dr_wav.h:7664](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-7664) · [LMX adapter: audio.lm2:4190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4190)
@@ -2962,7 +2962,7 @@ DRWAV_API void drwav_s32_to_s16 ( drwav_int16 * pOut , const drwav_int32 * pIn ,
 **Call shape [`drwav_s32_to_s16`](../audio.lm2#L3810):**
 
 ```lm2
-audio\dr_wav\drwav_s32_to_s16(input_pOut input_pIn input_sampleCount)
+audio.dr_wav\drwav_s32_to_s16(input_pOut input_pIn input_sampleCount)
 ```
 
 **Implementation in header:** [dr_wav.h:7213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-7213) · [LMX adapter: audio.lm2:3801](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3801)
@@ -2995,7 +2995,7 @@ DRWAV_API drwav_bool32 drwav_seek_to_pcm_frame ( drwav * pWav , drwav_uint64 tar
 **Call shape [`drwav_seek_to_pcm_frame`](../audio.lm2#L3593):**
 
 ```lm2
-audio\dr_wav\drwav_seek_to_pcm_frame(input_pWav input_targetFrameIndex)
+audio.dr_wav\drwav_seek_to_pcm_frame(input_pWav input_targetFrameIndex)
 ```
 
 <details>
@@ -3034,7 +3034,7 @@ DRWAV_API drwav_metadata * drwav_take_ownership_of_metadata ( drwav * pWav )
 **Call shape [`drwav_take_ownership_of_metadata`](../audio.lm2#L4345):**
 
 ```lm2
-audio\dr_wav\drwav_take_ownership_of_metadata(input_pWav)
+audio.dr_wav\drwav_take_ownership_of_metadata(input_pWav)
 ```
 
 <details>
@@ -3078,7 +3078,7 @@ DRWAV_API drwav_uint64 drwav_target_write_size_bytes ( const drwav_data_format *
 **Call shape [`drwav_target_write_size_bytes`](../audio.lm2#L3191):**
 
 ```lm2
-audio\dr_wav\drwav_target_write_size_bytes(input_pFormat input_totalFrameCount input_pMetadata input_metadataCount)
+audio.dr_wav\drwav_target_write_size_bytes(input_pFormat input_totalFrameCount input_pMetadata input_metadataCount)
 ```
 
 <a id="worked-capi_e05e581e04562fc8"></a>
@@ -3088,13 +3088,13 @@ Collect the inputs of `drwav_target_write_size_bytes` in one method description.
 
 ```lm2
 ReadDrwavTargetWriteSizeBytes:
-    const: pFormat :@audio\dr_wav\drwav_data_format
-    totalFrameCount :audio\dr_wav\drwav_uint64
-    pMetadata :@audio\dr_wav\drwav_metadata
-    metadataCount :audio\dr_wav\drwav_uint32
-    return: audio\dr_wav\drwav_uint64
+    const: pFormat :@audio.dr_wav\drwav_data_format
+    totalFrameCount :audio.dr_wav\drwav_uint64
+    pMetadata :@audio.dr_wav\drwav_metadata
+    metadataCount :audio.dr_wav\drwav_uint32
+    return: audio.dr_wav\drwav_uint64
     run:
-        return: audio\dr_wav\drwav_target_write_size_bytes(pFormat totalFrameCount pMetadata metadataCount)
+        return: audio.dr_wav\drwav_target_write_size_bytes(pFormat totalFrameCount pMetadata metadataCount)
 ```
 
 Calling `run` yields a `drwav_uint64` value that another method of the same input type can receive.
@@ -3143,7 +3143,7 @@ DRWAV_API void drwav_u8_to_f32 ( float * pOut , const drwav_uint8 * pIn , size_t
 **Call shape [`drwav_u8_to_f32`](../audio.lm2#L4238):**
 
 ```lm2
-audio\dr_wav\drwav_u8_to_f32(input_pOut input_pIn input_sampleCount)
+audio.dr_wav\drwav_u8_to_f32(input_pOut input_pIn input_sampleCount)
 ```
 
 **Implementation in header:** [dr_wav.h:7625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-7625) · [LMX adapter: audio.lm2:4204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4204)
@@ -3175,7 +3175,7 @@ DRWAV_API void drwav_u8_to_s16 ( drwav_int16 * pOut , const drwav_uint8 * pIn , 
 **Call shape [`drwav_u8_to_s16`](../audio.lm2#L3849):**
 
 ```lm2
-audio\dr_wav\drwav_u8_to_s16(input_pOut input_pIn input_sampleCount)
+audio.dr_wav\drwav_u8_to_s16(input_pOut input_pIn input_sampleCount)
 ```
 
 **Implementation in header:** [dr_wav.h:7184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-7184) · [LMX adapter: audio.lm2:3815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3815)
@@ -3207,7 +3207,7 @@ DRWAV_API void drwav_u8_to_s32 ( drwav_int32 * pOut , const drwav_uint8 * pIn , 
 **Call shape [`drwav_u8_to_s32`](../audio.lm2#L3930):**
 
 ```lm2
-audio\dr_wav\drwav_u8_to_s32(input_pOut input_pIn input_sampleCount)
+audio.dr_wav\drwav_u8_to_s32(input_pOut input_pIn input_sampleCount)
 ```
 
 **Implementation in header:** [dr_wav.h:8064](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8064) · [LMX adapter: audio.lm2:3896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3896)
@@ -3239,7 +3239,7 @@ DRWAV_API drwav_result drwav_uninit ( drwav * pWav )
 **Call shape [`drwav_uninit`](../audio.lm2#L4334):**
 
 ```lm2
-audio\dr_wav\drwav_uninit(input_pWav)
+audio.dr_wav\drwav_uninit(input_pWav)
 ```
 
 <details>
@@ -3278,7 +3278,7 @@ DRWAV_API void drwav_version ( drwav_uint32 * pMajor , drwav_uint32 * pMinor , d
 **Call shape [`drwav_version`](../audio.lm2#L4357):**
 
 ```lm2
-audio\dr_wav\drwav_version(input_pMajor input_pMinor input_pRevision)
+audio.dr_wav\drwav_version(input_pMajor input_pMinor input_pRevision)
 ```
 
 **Implementation in header:** [dr_wav.h:1492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1492) · [LMX adapter: audio.lm2:4350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4350)
@@ -3306,7 +3306,7 @@ DRWAV_API const char * drwav_version_string ( void )
 **Call shape [`drwav_version_string`](../audio.lm2#L4247):**
 
 ```lm2
-audio\dr_wav\drwav_version_string()
+audio.dr_wav\drwav_version_string()
 ```
 
 **Implementation in header:** [dr_wav.h:1507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1507) · [LMX adapter: audio.lm2:4242](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4242)
@@ -3340,7 +3340,7 @@ DRWAV_API drwav_uint64 drwav_write_pcm_frames ( drwav * pWav , drwav_uint64 fram
 **Call shape [`drwav_write_pcm_frames`](../audio.lm2#L3610):**
 
 ```lm2
-audio\dr_wav\drwav_write_pcm_frames(input_pWav input_framesToWrite input_pData)
+audio.dr_wav\drwav_write_pcm_frames(input_pWav input_framesToWrite input_pData)
 ```
 
 <details>
@@ -3382,7 +3382,7 @@ DRWAV_API drwav_uint64 drwav_write_pcm_frames_be ( drwav * pWav , drwav_uint64 f
 **Call shape [`drwav_write_pcm_frames_be`](../audio.lm2#L3619):**
 
 ```lm2
-audio\dr_wav\drwav_write_pcm_frames_be(input_pWav input_framesToWrite input_pData)
+audio.dr_wav\drwav_write_pcm_frames_be(input_pWav input_framesToWrite input_pData)
 ```
 
 **Implementation in header:** [dr_wav.h:6354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-6354) · [LMX adapter: audio.lm2:3598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3598)
@@ -3414,7 +3414,7 @@ DRWAV_API drwav_uint64 drwav_write_pcm_frames_le ( drwav * pWav , drwav_uint64 f
 **Call shape [`drwav_write_pcm_frames_le`](../audio.lm2#L3628):**
 
 ```lm2
-audio\dr_wav\drwav_write_pcm_frames_le(input_pWav input_framesToWrite input_pData)
+audio.dr_wav\drwav_write_pcm_frames_le(input_pWav input_framesToWrite input_pData)
 ```
 
 **Implementation in header:** [dr_wav.h:6316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-6316) · [LMX adapter: audio.lm2:3598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3598)
@@ -3448,7 +3448,7 @@ DRWAV_API size_t drwav_write_raw ( drwav * pWav , size_t bytesToWrite , const vo
 **Call shape [`drwav_write_raw`](../audio.lm2#L4141):**
 
 ```lm2
-audio\dr_wav\drwav_write_raw(input_pWav input_bytesToWrite input_pData)
+audio.dr_wav\drwav_write_raw(input_pWav input_bytesToWrite input_pData)
 ```
 
 <details>

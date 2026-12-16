@@ -19,15 +19,15 @@
 
 ## Связанные группы
 
-- [Штрихкоды](image-barcode.ru.md) — `image\barcode`.
-- [Захват изображений](image-capture.ru.md) — `image\capture`.
-- [QR-коды](image-code.ru.md) — `image\code`.
-- [Графика и GPU](image-gpu.ru.md) — `image\gpu`.
-- [Изображения в HDF5](image-hdf5.ru.md) — `image\hdf5`.
-- [Графические сцены](image-scene.ru.md) — `image\scene`.
-- [Спрайты](image-sprite.ru.md) — `image\sprite`.
-- [Векторные изображения SVG](image-svg.ru.md) — `image\svg`.
-- [Изображения TIFF](image-tiff.ru.md) — `image\tiff`.
+- [Штрихкоды](image-barcode.ru.md) — `image.barcode`.
+- [Захват изображений](image-capture.ru.md) — `image.capture`.
+- [QR-коды](image-code.ru.md) — `image.code`.
+- [Графика и GPU](image-gpu.ru.md) — `image.gpu`.
+- [Изображения в HDF5](image-hdf5.ru.md) — `image.hdf5`.
+- [Графические сцены](image-scene.ru.md) — `image.scene`.
+- [Спрайты](image-sprite.ru.md) — `image.sprite`.
+- [Векторные изображения SVG](image-svg.ru.md) — `image.svg`.
+- [Изображения TIFF](image-tiff.ru.md) — `image.tiff`.
 
 ## Операции по назначению
 
@@ -73,7 +73,7 @@ Pixels:
 | `format` | Представление пикселя: состав и порядок каналов, тип компонента и разрядность. Выбирайте его для фактически передаваемых данных. |
 | `pixels` | Память пикселей для создания поверхности поверх существующего буфера; сохраняйте её до конца использования поверхности. |
 
-- [`image\CreateSurface`](../../docs/core_catalog/bindings/image.lm2#L71993)
+- [`image.CreateSurface`](../../docs/core_catalog/bindings/image.lm2#L71993)
 
   Выделите новую поверхность с определенным format пикселей.
 
@@ -82,7 +82,7 @@ Pixels:
   **Форма вызова [`SDL_CreateSurface`](../../docs/core_catalog/bindings/image.lm2#L71993):**
 
   ```lm2
-  image\sdl\CreateSurface(input_width input_height input_format)
+  image.sdl\CreateSurface(input_width input_height input_format)
   ```
 
   <details>
@@ -111,7 +111,7 @@ Pixels:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\CreateSurfaceFrom`](../../docs/core_catalog/bindings/image.lm2#L72099)
+- [`image.CreateSurfaceFrom`](../../docs/core_catalog/bindings/image.lm2#L72099)
 
   Выделите новую поверхность с определенным format пикселей и существующими данными пикселей.
 
@@ -120,7 +120,7 @@ Pixels:
   **Форма вызова [`SDL_CreateSurfaceFrom`](../../docs/core_catalog/bindings/image.lm2#L72099):**
 
   ```lm2
-  image\sdl\CreateSurfaceFrom(input_width input_height input_format input_pixels input_pitch)
+  image.sdl\CreateSurfaceFrom(input_width input_height input_format input_pixels input_pitch)
   ```
 
   <details>
@@ -154,14 +154,14 @@ Pixels:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\DestroySurface`](../../docs/core_catalog/bindings/image.lm2#L73132)
+- [`image.DestroySurface`](../../docs/core_catalog/bindings/image.lm2#L73132)
 
   Освободите поверхность.
 
   **Форма вызова [`SDL_DestroySurface`](../../docs/core_catalog/bindings/image.lm2#L73132):**
 
   ```lm2
-  image\sdl\DestroySurface(input_surface)
+  image.sdl\DestroySurface(input_surface)
   ```
 
   <details>
@@ -190,7 +190,7 @@ Pixels:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\DuplicateSurface`](../../docs/core_catalog/bindings/image.lm2#L73038)
+- [`image.DuplicateSurface`](../../docs/core_catalog/bindings/image.lm2#L73038)
 
   Создает новую поверхность, идентичную существующей поверхности.
 
@@ -199,7 +199,7 @@ Pixels:
   **Форма вызова [`SDL_DuplicateSurface`](../../docs/core_catalog/bindings/image.lm2#L73038):**
 
   ```lm2
-  image\sdl\DuplicateSurface(input_surface)
+  image.sdl\DuplicateSurface(input_surface)
   ```
 
   <a id="worked-capi_9e071683c79ced76"></a>
@@ -208,7 +208,7 @@ Pixels:
   Сохраним адрес, возвращённый `DuplicateSurface`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@image\sdl\SDL_Surface image\sdl\DuplicateSurface(surface)
+  address :@image.sdl\SDL_Surface image.sdl\DuplicateSurface(surface)
   hasAddress :int (address != 0)
   ```
 
@@ -253,7 +253,7 @@ Pixels:
 | `angle`, `flip`, `scale`, `scaleMode` | Поворот, отражение, масштаб и способ фильтрации при изменении размера. |
 | `top_height`, `bottom_height`, `left_width`, `right_width` | Размеры краёв для девятичастного масштабирования; центральная область масштабируется отдельно. |
 
-- [`image\BlitSurface`](../../docs/core_catalog/bindings/image.lm2#L72721)
+- [`image.BlitSurface`](../../docs/core_catalog/bindings/image.lm2#L72721)
 
   Выполняет быстрый перенос от исходной поверхности к целевой поверхности с обрезкой.
 
@@ -262,7 +262,7 @@ Pixels:
   **Форма вызова [`SDL_BlitSurface`](../../docs/core_catalog/bindings/image.lm2#L72721):**
 
   ```lm2
-  image\sdl\BlitSurface(input_src input_srcrect input_dst input_dstrect)
+  image.sdl\BlitSurface(input_src input_srcrect input_dst input_dstrect)
   ```
 
   <details>
@@ -332,7 +332,7 @@ Pixels:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\BlitSurface9Grid`](../../docs/core_catalog/bindings/image.lm2#L72700)
+- [`image.BlitSurface9Grid`](../../docs/core_catalog/bindings/image.lm2#L72700)
 
   Выполните масштабированный блит с использованием алгоритма сетки 9 до целевой поверхности, которая может иметь другой format.
 
@@ -341,7 +341,7 @@ Pixels:
   **Форма вызова [`SDL_BlitSurface9Grid`](../../docs/core_catalog/bindings/image.lm2#L72700):**
 
   ```lm2
-  image\sdl\BlitSurface9Grid(input_src input_srcrect input_left_width input_right_width input_top_height input_bottom_height input_scale input_scaleMode input_dst input_dstrect)
+  image.sdl\BlitSurface9Grid(input_src input_srcrect input_left_width input_right_width input_top_height input_bottom_height input_scale input_scaleMode input_dst input_dstrect)
   ```
 
   <details>
@@ -367,7 +367,7 @@ Pixels:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\BlitSurfaceTiled`](../../docs/core_catalog/bindings/image.lm2#L72733)
+- [`image.BlitSurfaceTiled`](../../docs/core_catalog/bindings/image.lm2#L72733)
 
   Выполните мозаичный блит до целевой поверхности, которая может иметь другой format.
 
@@ -376,7 +376,7 @@ Pixels:
   **Форма вызова [`SDL_BlitSurfaceTiled`](../../docs/core_catalog/bindings/image.lm2#L72733):**
 
   ```lm2
-  image\sdl\BlitSurfaceTiled(input_src input_srcrect input_dst input_dstrect)
+  image.sdl\BlitSurfaceTiled(input_src input_srcrect input_dst input_dstrect)
   ```
 
   <details>
@@ -402,7 +402,7 @@ Pixels:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\BlitSurfaceUnchecked`](../../docs/core_catalog/bindings/image.lm2#L72744)
+- [`image.BlitSurfaceUnchecked`](../../docs/core_catalog/bindings/image.lm2#L72744)
 
   Выполняйте только поверхностный блиттинг на низком уровне.
 
@@ -411,7 +411,7 @@ Pixels:
   **Форма вызова [`SDL_BlitSurfaceUnchecked`](../../docs/core_catalog/bindings/image.lm2#L72744):**
 
   ```lm2
-  image\sdl\BlitSurfaceUnchecked(input_src input_srcrect input_dst input_dstrect)
+  image.sdl\BlitSurfaceUnchecked(input_src input_srcrect input_dst input_dstrect)
   ```
 
   <details>
@@ -442,7 +442,7 @@ Pixels:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\ClearSurface`](../../docs/core_catalog/bindings/image.lm2#L72339)
+- [`image.ClearSurface`](../../docs/core_catalog/bindings/image.lm2#L72339)
 
   Очистите поверхность определенным цветом с точностью с плавающей запятой.
 
@@ -451,7 +451,7 @@ Pixels:
   **Форма вызова [`SDL_ClearSurface`](../../docs/core_catalog/bindings/image.lm2#L72339):**
 
   ```lm2
-  image\sdl\ClearSurface(input_surface input_r input_g input_b input_a)
+  image.sdl\ClearSurface(input_surface input_r input_g input_b input_a)
   ```
 
   <details>
@@ -477,7 +477,7 @@ Pixels:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\FlipSurface`](../../docs/core_catalog/bindings/image.lm2#L72188)
+- [`image.FlipSurface`](../../docs/core_catalog/bindings/image.lm2#L72188)
 
   Перевернуть поверхность вертикально или горизонтально.
 
@@ -486,7 +486,7 @@ Pixels:
   **Форма вызова [`SDL_FlipSurface`](../../docs/core_catalog/bindings/image.lm2#L72188):**
 
   ```lm2
-  image\sdl\FlipSurface(input_surface input_flip)
+  image.sdl\FlipSurface(input_surface input_flip)
   ```
 
   <a id="worked-capi_bbdb65bfaabc7fe9"></a>
@@ -496,7 +496,7 @@ Pixels:
 
   ```lm2
   matches :int 0
-  flag :native_bool image\sdl\FlipSurface(surface flip)
+  flag :native_bool image.sdl\FlipSurface(surface flip)
   if: flag
       matches += 1
   ```
@@ -522,7 +522,7 @@ Pixels:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\RotateSurface`](../../docs/core_catalog/bindings/image.lm2#L72322)
+- [`image.RotateSurface`](../../docs/core_catalog/bindings/image.lm2#L72322)
 
   Возвращает копию поверхности, повернутой на несколько градусов по часовой стрелке.
 
@@ -531,7 +531,7 @@ Pixels:
   **Форма вызова [`SDL_RotateSurface`](../../docs/core_catalog/bindings/image.lm2#L72322):**
 
   ```lm2
-  image\sdl\RotateSurface(input_surface input_angle)
+  image.sdl\RotateSurface(input_surface input_angle)
   ```
 
   <details>
@@ -559,12 +559,12 @@ Pixels:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\cp_flip_image_horizontal`](../../docs/core_catalog/bindings/image.lm2#L2400)
+- [`image.cp_flip_image_horizontal`](../../docs/core_catalog/bindings/image.lm2#L2400)
 
   **Форма вызова [`cp_flip_image_horizontal`](../../docs/core_catalog/bindings/image.lm2#L2400):**
 
   ```lm2
-  image\cute_png\cp_flip_image_horizontal(input_img)
+  image.cute_png\cp_flip_image_horizontal(input_img)
   ```
 
   **Реализация в заголовке:** [cute_png.h:1359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1359) · [LMX adapter: image.lm2:2396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2396)
@@ -577,14 +577,14 @@ Pixels:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\lodepng_info_copy`](../../docs/core_catalog/bindings/image.lm2#L69086)
+- [`image.lodepng_info_copy`](../../docs/core_catalog/bindings/image.lm2#L69086)
 
   return value — это error code (0 означает отсутствие ошибки)
 
   **Форма вызова [`lodepng_info_copy`](../../docs/core_catalog/bindings/image.lm2#L69086):**
 
   ```lm2
-  image\lodepng\lodepng_info_copy(input_dest input_source)
+  image.lodepng\lodepng_info_copy(input_dest input_source)
   ```
 
   **Реализация C в исходном .cpp:** [lodepng.cpp:3417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3417)
@@ -597,14 +597,14 @@ Pixels:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\lodepng_state_copy`](../../docs/core_catalog/bindings/image.lm2#L69099)
+- [`image.lodepng_state_copy`](../../docs/core_catalog/bindings/image.lm2#L69099)
 
   return value — это error code (0 означает отсутствие ошибки)
 
   **Форма вызова [`lodepng_state_copy`](../../docs/core_catalog/bindings/image.lm2#L69099):**
 
   ```lm2
-  image\lodepng\lodepng_state_copy(input_dest input_source)
+  image.lodepng\lodepng_state_copy(input_dest input_source)
   ```
 
   **Реализация C в исходном .cpp:** [lodepng.cpp:5661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-5661)
@@ -617,7 +617,7 @@ Pixels:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\olivec_fill`](../../docs/core_catalog/bindings/image.lm2#L70439)
+- [`image.olivec_fill`](../../docs/core_catalog/bindings/image.lm2#L70439)
 
   **Фрагмент исходного примера:**
 
@@ -642,7 +642,7 @@ Pixels:
   **Форма вызова [`olivec_fill`](../../docs/core_catalog/bindings/image.lm2#L70439):**
 
   ```lm2
-  image\olive\olivec_fill(input_oc input_color)
+  image.olive\olivec_fill(input_oc input_color)
   ```
 
   **Реализация C:** [olive.c:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-554)
@@ -655,12 +655,12 @@ Pixels:
 
   [По теме: Как rasterization превращает линии и фигуры в pixels](../read.html?doc=html/reading/raster-vector.ru.md&lang=ru)
 
-- [`image\olivec_sprite_copy`](../../docs/core_catalog/bindings/image.lm2#L70230)
+- [`image.olivec_sprite_copy`](../../docs/core_catalog/bindings/image.lm2#L70230)
 
   **Форма вызова [`olivec_sprite_copy`](../../docs/core_catalog/bindings/image.lm2#L70230):**
 
   ```lm2
-  image\olive\olivec_sprite_copy(input_oc input_x input_y input_w input_h input_sprite)
+  image.olive\olivec_sprite_copy(input_oc input_x input_y input_w input_h input_sprite)
   ```
 
   **Реализация C:** [olive.c:932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-932)
@@ -682,7 +682,7 @@ Pixels:
 | --- | --- |
 | `surface` | Поверхность, память которой блокируется для прямого доступа к пикселям. После работы с пикселями передайте ту же поверхность в UnlockSurface. |
 
-- [`image\LockSurface`](../../docs/core_catalog/bindings/image.lm2#L73083)
+- [`image.LockSurface`](../../docs/core_catalog/bindings/image.lm2#L73083)
 
   Настройте поверхность для прямого доступа к пикселям.
 
@@ -691,7 +691,7 @@ Pixels:
   **Форма вызова [`SDL_LockSurface`](../../docs/core_catalog/bindings/image.lm2#L73083):**
 
   ```lm2
-  image\sdl\LockSurface(input_surface)
+  image.sdl\LockSurface(input_surface)
   ```
 
   <a id="worked-capi_9e1c11198c5ed9fb"></a>
@@ -701,7 +701,7 @@ Pixels:
 
   ```lm2
   matches :int 0
-  flag :native_bool image\sdl\LockSurface(surface)
+  flag :native_bool image.sdl\LockSurface(surface)
   if: flag
       matches += 1
   ```
@@ -736,14 +736,14 @@ Pixels:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\UnlockSurface`](../../docs/core_catalog/bindings/image.lm2#L73144)
+- [`image.UnlockSurface`](../../docs/core_catalog/bindings/image.lm2#L73144)
 
   Отпустите поверхность после прямого доступа к пикселям.
 
   **Форма вызова [`SDL_UnlockSurface`](../../docs/core_catalog/bindings/image.lm2#L73144):**
 
   ```lm2
-  image\sdl\UnlockSurface(input_surface)
+  image.sdl\UnlockSurface(input_surface)
   ```
 
   <details>
@@ -780,7 +780,7 @@ Pixels:
 | `blendMode`, `enabled` | Режим смешивания и включение выбранного свойства поверхности. |
 | `count` | Место для количества возвращённых альтернативных изображений. |
 
-- [`image\AddSurfaceAlternateImage`](../../docs/core_catalog/bindings/image.lm2#L73050)
+- [`image.AddSurfaceAlternateImage`](../../docs/core_catalog/bindings/image.lm2#L73050)
 
   Добавьте альтернативную версию поверхности.
 
@@ -789,7 +789,7 @@ Pixels:
   **Форма вызова [`SDL_AddSurfaceAlternateImage`](../../docs/core_catalog/bindings/image.lm2#L73050):**
 
   ```lm2
-  image\sdl\AddSurfaceAlternateImage(input_surface input_image)
+  image.sdl\AddSurfaceAlternateImage(input_surface input_image)
   ```
 
   <details>
@@ -819,7 +819,7 @@ Pixels:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\GetSurfaceBlendMode`](../../docs/core_catalog/bindings/image.lm2#L72498)
+- [`image.GetSurfaceBlendMode`](../../docs/core_catalog/bindings/image.lm2#L72498)
 
   Получите режим наложения, используемый для операций копирования.
 
@@ -828,7 +828,7 @@ Pixels:
   **Форма вызова [`SDL_GetSurfaceBlendMode`](../../docs/core_catalog/bindings/image.lm2#L72498):**
 
   ```lm2
-  image\sdl\GetSurfaceBlendMode(input_surface input_blendMode)
+  image.sdl\GetSurfaceBlendMode(input_surface input_blendMode)
   ```
 
   <details>
@@ -852,7 +852,7 @@ Pixels:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\GetSurfaceImages`](../../docs/core_catalog/bindings/image.lm2#L72806)
+- [`image.GetSurfaceImages`](../../docs/core_catalog/bindings/image.lm2#L72806)
 
   Получите array, включающий все версии поверхности.
 
@@ -861,7 +861,7 @@ Pixels:
   **Форма вызова [`SDL_GetSurfaceImages`](../../docs/core_catalog/bindings/image.lm2#L72806):**
 
   ```lm2
-  image\sdl\GetSurfaceImages(input_surface input_count)
+  image.sdl\GetSurfaceImages(input_surface input_count)
   ```
 
   <details>
@@ -892,7 +892,7 @@ Pixels:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\GetSurfaceProperties`](../../docs/core_catalog/bindings/image.lm2#L73072)
+- [`image.GetSurfaceProperties`](../../docs/core_catalog/bindings/image.lm2#L73072)
 
   Получите свойства, связанные с поверхностью.
 
@@ -901,7 +901,7 @@ Pixels:
   **Форма вызова [`SDL_GetSurfaceProperties`](../../docs/core_catalog/bindings/image.lm2#L73072):**
 
   ```lm2
-  image\sdl\GetSurfaceProperties(input_surface)
+  image.sdl\GetSurfaceProperties(input_surface)
   ```
 
   <details>
@@ -932,14 +932,14 @@ Pixels:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\RemoveSurfaceAlternateImages`](../../docs/core_catalog/bindings/image.lm2#L73138)
+- [`image.RemoveSurfaceAlternateImages`](../../docs/core_catalog/bindings/image.lm2#L73138)
 
   Удалите все альтернативные версии поверхности.
 
   **Форма вызова [`SDL_RemoveSurfaceAlternateImages`](../../docs/core_catalog/bindings/image.lm2#L73138):**
 
   ```lm2
-  image\sdl\RemoveSurfaceAlternateImages(input_surface)
+  image.sdl\RemoveSurfaceAlternateImages(input_surface)
   ```
 
   <details>
@@ -967,7 +967,7 @@ Pixels:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\SetSurfaceBlendMode`](../../docs/core_catalog/bindings/image.lm2#L72160)
+- [`image.SetSurfaceBlendMode`](../../docs/core_catalog/bindings/image.lm2#L72160)
 
   Установите режим наложения, используемый для операций копирования.
 
@@ -976,7 +976,7 @@ Pixels:
   **Форма вызова [`SDL_SetSurfaceBlendMode`](../../docs/core_catalog/bindings/image.lm2#L72160):**
 
   ```lm2
-  image\sdl\SetSurfaceBlendMode(input_surface input_blendMode)
+  image.sdl\SetSurfaceBlendMode(input_surface input_blendMode)
   ```
 
   <details>
@@ -1002,7 +1002,7 @@ Pixels:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\SetSurfaceRLE`](../../docs/core_catalog/bindings/image.lm2#L72454)
+- [`image.SetSurfaceRLE`](../../docs/core_catalog/bindings/image.lm2#L72454)
 
   Установите подсказку ускорения RLE для поверхности.
 
@@ -1011,7 +1011,7 @@ Pixels:
   **Форма вызова [`SDL_SetSurfaceRLE`](../../docs/core_catalog/bindings/image.lm2#L72454):**
 
   ```lm2
-  image\sdl\SetSurfaceRLE(input_surface input_enabled)
+  image.sdl\SetSurfaceRLE(input_surface input_enabled)
   ```
 
   <details>
@@ -1039,7 +1039,7 @@ Pixels:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\SurfaceHasAlternateImages`](../../docs/core_catalog/bindings/image.lm2#L73090)
+- [`image.SurfaceHasAlternateImages`](../../docs/core_catalog/bindings/image.lm2#L73090)
 
   Возвращает информацию о том, имеются ли у поверхности альтернативные версии.
 
@@ -1048,7 +1048,7 @@ Pixels:
   **Форма вызова [`SDL_SurfaceHasAlternateImages`](../../docs/core_catalog/bindings/image.lm2#L73090):**
 
   ```lm2
-  image\sdl\SurfaceHasAlternateImages(input_surface)
+  image.sdl\SurfaceHasAlternateImages(input_surface)
   ```
 
   <details>
@@ -1074,7 +1074,7 @@ Pixels:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\SurfaceHasRLE`](../../docs/core_catalog/bindings/image.lm2#L73104)
+- [`image.SurfaceHasRLE`](../../docs/core_catalog/bindings/image.lm2#L73104)
 
   Возвращает, включена ли поверхность RLE.
 
@@ -1083,7 +1083,7 @@ Pixels:
   **Форма вызова [`SDL_SurfaceHasRLE`](../../docs/core_catalog/bindings/image.lm2#L73104):**
 
   ```lm2
-  image\sdl\SurfaceHasRLE(input_surface)
+  image.sdl\SurfaceHasRLE(input_surface)
   ```
 
   <a id="worked-capi_88c9b1946c8b541d"></a>
@@ -1093,7 +1093,7 @@ Pixels:
 
   ```lm2
   matches :int 0
-  flag :native_bool image\sdl\SurfaceHasRLE(surface)
+  flag :native_bool image.sdl\SurfaceHasRLE(surface)
   if: flag
       matches += 1
   ```
@@ -1123,14 +1123,14 @@ Pixels:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\njGetImageSize`](../../docs/core_catalog/bindings/image.lm2#L70044)
+- [`image.njGetImageSize`](../../docs/core_catalog/bindings/image.lm2#L70044)
 
   njGetImageSize: Возвращает размер (в byte) данных изображения, возвращаемых функцией njGetImage(). Если njDecode() завершился неудачно, результат njGetImageSize() не определен.
 
   **Форма вызова [`njGetImageSize`](../../docs/core_catalog/bindings/image.lm2#L70044):**
 
   ```lm2
-  image\nanojpeg\njGetImageSize()
+  image.nanojpeg\njGetImageSize()
   ```
 
   **Реализация C:** [nanojpeg.c:915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=ru#line-915)
@@ -1157,7 +1157,7 @@ Pixels:
 | `stride` | Расстояние между строками Olivec в пикселях. |
 | `sprite` | Исходный холст спрайта для смешивания. |
 
-- [`image\olivec_canvas`](../../docs/core_catalog/bindings/image.lm2#L70495)
+- [`image.olivec_canvas`](../../docs/core_catalog/bindings/image.lm2#L70495)
 
   **Фрагмент исходного примера:**
 
@@ -1182,7 +1182,7 @@ Pixels:
   **Форма вызова [`olivec_canvas`](../../docs/core_catalog/bindings/image.lm2#L70495):**
 
   ```lm2
-  image\olive\olivec_canvas(input_pixels input_width input_height input_stride)
+  image.olive\olivec_canvas(input_pixels input_width input_height input_stride)
   ```
 
   **Реализация C:** [olive.c:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-469)
@@ -1208,9 +1208,9 @@ Pixels:
       return: int
       run:
           pixels :[12]uint
-          canvas :image\olive\Olivec_Canvas image\olive\olivec_canvas(@pixels[0] 4 3 4)
-          image\olive\olivec_fill(canvas 0xff000000)
-          image\olive\olivec_rect(canvas, -1, 1, 3, 2, 0xff0000ff)
+          canvas :image.olive\Olivec_Canvas image.olive\olivec_canvas(@pixels[0] 4 3 4)
+          image.olive\olivec_fill(canvas 0xff000000)
+          image.olive\olivec_rect(canvas, -1, 1, 3, 2, 0xff0000ff)
           y :int 0
           while: y < 3
               x :int 0
@@ -1229,12 +1229,12 @@ Pixels:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_olive_clipped_rect.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_olive_clipped_rect.lm3&lang=ru&ref=main#line-1)
 
-- [`image\olivec_sprite_blend`](../../docs/core_catalog/bindings/image.lm2#L70220)
+- [`image.olivec_sprite_blend`](../../docs/core_catalog/bindings/image.lm2#L70220)
 
   **Форма вызова [`olivec_sprite_blend`](../../docs/core_catalog/bindings/image.lm2#L70220):**
 
   ```lm2
-  image\olive\olivec_sprite_blend(input_oc input_x input_y input_w input_h input_sprite)
+  image.olive\olivec_sprite_blend(input_oc input_x input_y input_w input_h input_sprite)
   ```
 
   <a id="worked-capi_53acd31effbfe88a"></a>
@@ -1244,7 +1244,7 @@ Pixels:
 
   ```lm2
   if: hasItem
-      image\olive\olivec_sprite_blend(oc x y w h sprite)
+      image.olive\olivec_sprite_blend(oc x y w h sprite)
       calls += 1
   ```
 
@@ -1260,7 +1260,7 @@ Pixels:
 
   [По теме: Как rasterization превращает линии и фигуры в pixels](../read.html?doc=html/reading/raster-vector.ru.md&lang=ru)
 
-- [`image\olivec_subcanvas`](../../docs/core_catalog/bindings/image.lm2#L70188)
+- [`image.olivec_subcanvas`](../../docs/core_catalog/bindings/image.lm2#L70188)
 
   **Фрагмент исходного примера:**
 
@@ -1285,7 +1285,7 @@ Pixels:
   **Форма вызова [`olivec_subcanvas`](../../docs/core_catalog/bindings/image.lm2#L70188):**
 
   ```lm2
-  image\olive\olivec_subcanvas(input_oc input_x input_y input_w input_h)
+  image.olive\olivec_subcanvas(input_oc input_x input_y input_w input_h)
   ```
 
   **Реализация C:** [olive.c:517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-517)
@@ -1309,7 +1309,7 @@ Pixels:
 | `srcrect`, `dstrect` | Координаты и прямоугольники обрабатываемой области. Исходная и целевая области задаются в координатах своих изображений. |
 | `scaleMode` | Фильтр изменения размера: метод применяет его при переносе исходного прямоугольника в целевой. |
 
-- [`image\StretchSurface`](../../docs/core_catalog/bindings/image.lm2#L72791)
+- [`image.StretchSurface`](../../docs/core_catalog/bindings/image.lm2#L72791)
 
   Выполните растянутую копию пикселя с одной поверхности на другую.
 
@@ -1318,7 +1318,7 @@ Pixels:
   **Форма вызова [`SDL_StretchSurface`](../../docs/core_catalog/bindings/image.lm2#L72791):**
 
   ```lm2
-  image\sdl\StretchSurface(input_src input_srcrect input_dst input_dstrect input_scaleMode)
+  image.sdl\StretchSurface(input_src input_srcrect input_dst input_dstrect input_scaleMode)
   ```
 
   <a id="worked-capi_5e151f02904689d3"></a>
@@ -1328,7 +1328,7 @@ Pixels:
 
   ```lm2
   matches :int 0
-  flag :native_bool image\sdl\StretchSurface(src srcrect dst dstrect scaleMode)
+  flag :native_bool image.sdl\StretchSurface(src srcrect dst dstrect scaleMode)
   if: flag
       matches += 1
   ```
@@ -1378,7 +1378,7 @@ Pixels:
 | `color` | Цвет или его компоненты. Отдельные каналы и упакованный цвет передаются в представлении, указанном в сигнатуре метода. |
 | `X1`, `Y1`, `X2`, `Y2` | Координаты концов отрезка; операция пересечения с прямоугольником обновляет их. |
 
-- [`image\FillSurfaceRect`](../../docs/core_catalog/bindings/image.lm2#L72627)
+- [`image.FillSurfaceRect`](../../docs/core_catalog/bindings/image.lm2#L72627)
 
   Выполните быструю заливку прямоугольника определенным цветом.
 
@@ -1387,7 +1387,7 @@ Pixels:
   **Форма вызова [`SDL_FillSurfaceRect`](../../docs/core_catalog/bindings/image.lm2#L72627):**
 
   ```lm2
-  image\sdl\FillSurfaceRect(input_dst input_rect input_color)
+  image.sdl\FillSurfaceRect(input_dst input_rect input_color)
   ```
 
   <details>
@@ -1417,7 +1417,7 @@ Pixels:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\FillSurfaceRects`](../../docs/core_catalog/bindings/image.lm2#L72670)
+- [`image.FillSurfaceRects`](../../docs/core_catalog/bindings/image.lm2#L72670)
 
   Выполните быструю заливку набора прямоугольников определенным цветом.
 
@@ -1426,7 +1426,7 @@ Pixels:
   **Форма вызова [`SDL_FillSurfaceRects`](../../docs/core_catalog/bindings/image.lm2#L72670):**
 
   ```lm2
-  image\sdl\FillSurfaceRects(input_dst input_rects input_count input_color)
+  image.sdl\FillSurfaceRects(input_dst input_rects input_count input_color)
   ```
 
   <details>
@@ -1454,7 +1454,7 @@ Pixels:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\GetRectAndLineIntersection`](../../docs/core_catalog/bindings/image.lm2#L73016)
+- [`image.GetRectAndLineIntersection`](../../docs/core_catalog/bindings/image.lm2#L73016)
 
   Вычислить пересечение прямоугольника и отрезка.
 
@@ -1463,7 +1463,7 @@ Pixels:
   **Форма вызова [`SDL_GetRectAndLineIntersection`](../../docs/core_catalog/bindings/image.lm2#L73016):**
 
   ```lm2
-  image\sdl\GetRectAndLineIntersection(input_rect input_X1 input_Y1 input_X2 input_Y2)
+  image.sdl\GetRectAndLineIntersection(input_rect input_X1 input_Y1 input_X2 input_Y2)
   ```
 
   <details>
@@ -1487,7 +1487,7 @@ Pixels:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`image\GetRectAndLineIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L72894)
+- [`image.GetRectAndLineIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L72894)
 
   Вычислите пересечение прямоугольника и отрезка линии с точностью float.
 
@@ -1496,7 +1496,7 @@ Pixels:
   **Форма вызова [`SDL_GetRectAndLineIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L72894):**
 
   ```lm2
-  image\sdl\GetRectAndLineIntersectionFloat(input_rect input_X1 input_Y1 input_X2 input_Y2)
+  image.sdl\GetRectAndLineIntersectionFloat(input_rect input_X1 input_Y1 input_X2 input_Y2)
   ```
 
   <details>
@@ -1518,7 +1518,7 @@ Pixels:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`image\GetRectEnclosingPoints`](../../docs/core_catalog/bindings/image.lm2#L72949)
+- [`image.GetRectEnclosingPoints`](../../docs/core_catalog/bindings/image.lm2#L72949)
 
   Вычислите минимальный прямоугольник, охватывающий набор точек.
 
@@ -1527,7 +1527,7 @@ Pixels:
   **Форма вызова [`SDL_GetRectEnclosingPoints`](../../docs/core_catalog/bindings/image.lm2#L72949):**
 
   ```lm2
-  image\sdl\GetRectEnclosingPoints(input_points input_count input_clip input_result)
+  image.sdl\GetRectEnclosingPoints(input_points input_count input_clip input_result)
   ```
 
   <details>
@@ -1551,7 +1551,7 @@ Pixels:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`image\GetRectEnclosingPointsFloat`](../../docs/core_catalog/bindings/image.lm2#L72824)
+- [`image.GetRectEnclosingPointsFloat`](../../docs/core_catalog/bindings/image.lm2#L72824)
 
   Вычислите минимальный прямоугольник, охватывающий набор точек, с точностью float.
 
@@ -1560,7 +1560,7 @@ Pixels:
   **Форма вызова [`SDL_GetRectEnclosingPointsFloat`](../../docs/core_catalog/bindings/image.lm2#L72824):**
 
   ```lm2
-  image\sdl\GetRectEnclosingPointsFloat(input_points input_count input_clip input_result)
+  image.sdl\GetRectEnclosingPointsFloat(input_points input_count input_clip input_result)
   ```
 
   <details>
@@ -1582,7 +1582,7 @@ Pixels:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`image\GetRectIntersection`](../../docs/core_catalog/bindings/image.lm2#L72990)
+- [`image.GetRectIntersection`](../../docs/core_catalog/bindings/image.lm2#L72990)
 
   Вычислите пересечение двух прямоугольников.
 
@@ -1591,7 +1591,7 @@ Pixels:
   **Форма вызова [`SDL_GetRectIntersection`](../../docs/core_catalog/bindings/image.lm2#L72990):**
 
   ```lm2
-  image\sdl\GetRectIntersection(input_A input_B input_result)
+  image.sdl\GetRectIntersection(input_A input_B input_result)
   ```
 
   <details>
@@ -1629,7 +1629,7 @@ Pixels:
   MoreSystemsSdlRectIntersection:
       return: int
       run:
-          image\sdl\SDL_Rect: first second overlap
+          image.sdl\SDL_Rect: first second overlap
           first\x := 0
           first\y := 0
           first\w := 10
@@ -1638,11 +1638,11 @@ Pixels:
           second\y := 3
           second\w := 10
           second\h := 10
-          Standard\assert(image\sdl\GetRectIntersection(@first @second @overlap))
+          Standard\assert(image.sdl\GetRectIntersection(@first @second @overlap))
           Standard\assert(overlap\x = 6 && overlap\y = 3 && overlap\w = 4 && overlap\h = 5)
           second\x := 20
-          Standard\assert(image\sdl\HasRectIntersection(@first @second) = 0)
-          Standard\assert(image\sdl\GetRectIntersection(@first @second @overlap) = 0)
+          Standard\assert(image.sdl\HasRectIntersection(@first @second) = 0)
+          Standard\assert(image.sdl\GetRectIntersection(@first @second @overlap) = 0)
           Standard\puts("SDL rectangle intersection = (6,3), 4x5")
           return: 0
   ```
@@ -1651,7 +1651,7 @@ Pixels:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_sdl_rect_intersection.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_sdl_rect_intersection.lm3&lang=ru&ref=main#line-1)
 
-- [`image\GetRectIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L72868)
+- [`image.GetRectIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L72868)
 
   Вычислите пересечение двух прямоугольников с точностью float.
 
@@ -1660,7 +1660,7 @@ Pixels:
   **Форма вызова [`SDL_GetRectIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L72868):**
 
   ```lm2
-  image\sdl\GetRectIntersectionFloat(input_A input_B input_result)
+  image.sdl\GetRectIntersectionFloat(input_A input_B input_result)
   ```
 
   <details>
@@ -1684,7 +1684,7 @@ Pixels:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`image\GetRectUnion`](../../docs/core_catalog/bindings/image.lm2#L72999)
+- [`image.GetRectUnion`](../../docs/core_catalog/bindings/image.lm2#L72999)
 
   Вычислить объединение двух прямоугольников.
 
@@ -1693,7 +1693,7 @@ Pixels:
   **Форма вызова [`SDL_GetRectUnion`](../../docs/core_catalog/bindings/image.lm2#L72999):**
 
   ```lm2
-  image\sdl\GetRectUnion(input_A input_B input_result)
+  image.sdl\GetRectUnion(input_A input_B input_result)
   ```
 
   <details>
@@ -1715,7 +1715,7 @@ Pixels:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`image\GetRectUnionFloat`](../../docs/core_catalog/bindings/image.lm2#L72877)
+- [`image.GetRectUnionFloat`](../../docs/core_catalog/bindings/image.lm2#L72877)
 
   Вычислите объединение двух прямоугольников с точностью float.
 
@@ -1724,7 +1724,7 @@ Pixels:
   **Форма вызова [`SDL_GetRectUnionFloat`](../../docs/core_catalog/bindings/image.lm2#L72877):**
 
   ```lm2
-  image\sdl\GetRectUnionFloat(input_A input_B input_result)
+  image.sdl\GetRectUnionFloat(input_A input_B input_result)
   ```
 
   <details>
@@ -1744,7 +1744,7 @@ Pixels:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`image\GetSurfaceClipRect`](../../docs/core_catalog/bindings/image.lm2#L72551)
+- [`image.GetSurfaceClipRect`](../../docs/core_catalog/bindings/image.lm2#L72551)
 
   Получите обтравочный прямоугольник для поверхности.
 
@@ -1753,7 +1753,7 @@ Pixels:
   **Форма вызова [`SDL_GetSurfaceClipRect`](../../docs/core_catalog/bindings/image.lm2#L72551):**
 
   ```lm2
-  image\sdl\GetSurfaceClipRect(input_surface input_rect)
+  image.sdl\GetSurfaceClipRect(input_surface input_rect)
   ```
 
   <details>
@@ -1779,7 +1779,7 @@ Pixels:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\HasRectIntersection`](../../docs/core_catalog/bindings/image.lm2#L73193)
+- [`image.HasRectIntersection`](../../docs/core_catalog/bindings/image.lm2#L73193)
 
   Определите, пересекаются ли два прямоугольника.
 
@@ -1788,7 +1788,7 @@ Pixels:
   **Форма вызова [`SDL_HasRectIntersection`](../../docs/core_catalog/bindings/image.lm2#L73193):**
 
   ```lm2
-  image\sdl\HasRectIntersection(input_A input_B)
+  image.sdl\HasRectIntersection(input_A input_B)
   ```
 
   <details>
@@ -1814,7 +1814,7 @@ Pixels:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`image\HasRectIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L73157)
+- [`image.HasRectIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L73157)
 
   Определите, пересекаются ли два прямоугольника с точностью float.
 
@@ -1823,7 +1823,7 @@ Pixels:
   **Форма вызова [`SDL_HasRectIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L73157):**
 
   ```lm2
-  image\sdl\HasRectIntersectionFloat(input_A input_B)
+  image.sdl\HasRectIntersectionFloat(input_A input_B)
   ```
 
   <details>
@@ -1847,7 +1847,7 @@ Pixels:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`image\PointInRect`](../../docs/core_catalog/bindings/image.lm2#L72963)
+- [`image.PointInRect`](../../docs/core_catalog/bindings/image.lm2#L72963)
 
   Определите, находится ли точка внутри прямоугольника.
 
@@ -1856,7 +1856,7 @@ Pixels:
   **Форма вызова [`SDL_PointInRect`](../../docs/core_catalog/bindings/image.lm2#L72963):**
 
   ```lm2
-  image\sdl\PointInRect(input_p input_r)
+  image.sdl\PointInRect(input_p input_r)
   ```
 
   <details>
@@ -1883,7 +1883,7 @@ Pixels:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`image\PointInRectFloat`](../../docs/core_catalog/bindings/image.lm2#L72838)
+- [`image.PointInRectFloat`](../../docs/core_catalog/bindings/image.lm2#L72838)
 
   Определите, находится ли точка внутри прямоугольника с плавающей запятой.
 
@@ -1892,7 +1892,7 @@ Pixels:
   **Форма вызова [`SDL_PointInRectFloat`](../../docs/core_catalog/bindings/image.lm2#L72838):**
 
   ```lm2
-  image\sdl\PointInRectFloat(input_p input_r)
+  image.sdl\PointInRectFloat(input_p input_r)
   ```
 
   <details>
@@ -1918,7 +1918,7 @@ Pixels:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`image\RectEmpty`](../../docs/core_catalog/bindings/image.lm2#L73216)
+- [`image.RectEmpty`](../../docs/core_catalog/bindings/image.lm2#L73216)
 
   Определите, имеет ли прямоугольник площадь.
 
@@ -1927,7 +1927,7 @@ Pixels:
   **Форма вызова [`SDL_RectEmpty`](../../docs/core_catalog/bindings/image.lm2#L73216):**
 
   ```lm2
-  image\sdl\RectEmpty(input_r)
+  image.sdl\RectEmpty(input_r)
   ```
 
   <a id="worked-capi_5158685a8abf0c25"></a>
@@ -1937,7 +1937,7 @@ Pixels:
 
   ```lm2
   matches :int 0
-  flag :native_bool image\sdl\RectEmpty(r)
+  flag :native_bool image.sdl\RectEmpty(r)
   if: flag
       matches += 1
   ```
@@ -1967,7 +1967,7 @@ Pixels:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`image\RectEmptyFloat`](../../docs/core_catalog/bindings/image.lm2#L73180)
+- [`image.RectEmptyFloat`](../../docs/core_catalog/bindings/image.lm2#L73180)
 
   Определите, занимает ли прямоугольник с плавающей запятой место.
 
@@ -1976,7 +1976,7 @@ Pixels:
   **Форма вызова [`SDL_RectEmptyFloat`](../../docs/core_catalog/bindings/image.lm2#L73180):**
 
   ```lm2
-  image\sdl\RectEmptyFloat(input_r)
+  image.sdl\RectEmptyFloat(input_r)
   ```
 
   <details>
@@ -2002,14 +2002,14 @@ Pixels:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`image\RectToFRect`](../../docs/core_catalog/bindings/image.lm2#L72975)
+- [`image.RectToFRect`](../../docs/core_catalog/bindings/image.lm2#L72975)
 
   Преобразование SDL_Rect в SDL_FRect
 
   **Форма вызова [`SDL_RectToFRect`](../../docs/core_catalog/bindings/image.lm2#L72975):**
 
   ```lm2
-  image\sdl\RectToFRect(input_rect input_frect)
+  image.sdl\RectToFRect(input_rect input_frect)
   ```
 
   <details>
@@ -2031,7 +2031,7 @@ Pixels:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`image\RectsEqual`](../../docs/core_catalog/bindings/image.lm2#L73205)
+- [`image.RectsEqual`](../../docs/core_catalog/bindings/image.lm2#L73205)
 
   Определите, равны ли два прямоугольника.
 
@@ -2040,7 +2040,7 @@ Pixels:
   **Форма вызова [`SDL_RectsEqual`](../../docs/core_catalog/bindings/image.lm2#L73205):**
 
   ```lm2
-  image\sdl\RectsEqual(input_a input_b)
+  image.sdl\RectsEqual(input_a input_b)
   ```
 
   <details>
@@ -2066,7 +2066,7 @@ Pixels:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`image\RectsEqualEpsilon`](../../docs/core_catalog/bindings/image.lm2#L72853)
+- [`image.RectsEqualEpsilon`](../../docs/core_catalog/bindings/image.lm2#L72853)
 
   Определите, равны ли два прямоугольника с плавающей запятой в пределах некоторого заданного эпсилона.
 
@@ -2075,7 +2075,7 @@ Pixels:
   **Форма вызова [`SDL_RectsEqualEpsilon`](../../docs/core_catalog/bindings/image.lm2#L72853):**
 
   ```lm2
-  image\sdl\RectsEqualEpsilon(input_a input_b input_epsilon)
+  image.sdl\RectsEqualEpsilon(input_a input_b input_epsilon)
   ```
 
   <details>
@@ -2103,7 +2103,7 @@ Pixels:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`image\RectsEqualFloat`](../../docs/core_catalog/bindings/image.lm2#L73169)
+- [`image.RectsEqualFloat`](../../docs/core_catalog/bindings/image.lm2#L73169)
 
   Определите, равны ли два прямоугольника с плавающей запятой в пределах эпсилона по умолчанию.
 
@@ -2112,7 +2112,7 @@ Pixels:
   **Форма вызова [`SDL_RectsEqualFloat`](../../docs/core_catalog/bindings/image.lm2#L73169):**
 
   ```lm2
-  image\sdl\RectsEqualFloat(input_a input_b)
+  image.sdl\RectsEqualFloat(input_a input_b)
   ```
 
   <details>
@@ -2140,7 +2140,7 @@ Pixels:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`image\SetSurfaceClipRect`](../../docs/core_catalog/bindings/image.lm2#L72610)
+- [`image.SetSurfaceClipRect`](../../docs/core_catalog/bindings/image.lm2#L72610)
 
   Установите прямоугольник отсечения для поверхности.
 
@@ -2149,7 +2149,7 @@ Pixels:
   **Форма вызова [`SDL_SetSurfaceClipRect`](../../docs/core_catalog/bindings/image.lm2#L72610):**
 
   ```lm2
-  image\sdl\SetSurfaceClipRect(input_surface input_rect)
+  image.sdl\SetSurfaceClipRect(input_surface input_rect)
   ```
 
   <details>
@@ -2177,14 +2177,14 @@ Pixels:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\olivec_normalize_rect`](../../docs/core_catalog/bindings/image.lm2#L70481)
+- [`image.olivec_normalize_rect`](../../docs/core_catalog/bindings/image.lm2#L70481)
 
   Целью этой function является создание двух диапазонов x1..x2 и y1..y2, которые гарантированно можно будет безопасно перебирать по холсту размером pixels_width по pixels_height без каких-либо проверок границ.
 
   **Форма вызова [`olivec_normalize_rect`](../../docs/core_catalog/bindings/image.lm2#L70481):**
 
   ```lm2
-  image\olive\olivec_normalize_rect(input_x input_y input_w input_h input_canvas_width input_canvas_height input_nr)
+  image.olive\olivec_normalize_rect(input_x input_y input_w input_h input_canvas_width input_canvas_height input_nr)
   ```
 
   <details>
@@ -2204,12 +2204,12 @@ Pixels:
 
   [По теме: Как rasterization превращает линии и фигуры в pixels](../read.html?doc=html/reading/raster-vector.ru.md&lang=ru)
 
-- [`image\olivec_rect`](../../docs/core_catalog/bindings/image.lm2#L70413)
+- [`image.olivec_rect`](../../docs/core_catalog/bindings/image.lm2#L70413)
 
   **Форма вызова [`olivec_rect`](../../docs/core_catalog/bindings/image.lm2#L70413):**
 
   ```lm2
-  image\olive\olivec_rect(input_oc input_x input_y input_w input_h input_color)
+  image.olive\olivec_rect(input_oc input_x input_y input_w input_h input_color)
   ```
 
   **Реализация C:** [olive.c:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-563)
@@ -2222,14 +2222,14 @@ Pixels:
 
   [По теме: Как rasterization превращает линии и фигуры в pixels](../read.html?doc=html/reading/raster-vector.ru.md&lang=ru)
 
-- [`image\stbrp_pack_rects`](../../docs/core_catalog/bindings/image.lm2#L75511)
+- [`image.stbrp_pack_rects`](../../docs/core_catalog/bindings/image.lm2#L75511)
 
   В основном для внутреннего использования, но это максимальное поддерживаемое значение координат.
 
   **Форма вызова [`stbrp_pack_rects`](../../docs/core_catalog/bindings/image.lm2#L75511):**
 
   ```lm2
-  image\stb\stbrp_pack_rects(input_context input_rects input_num_rects)
+  image.stb\stbrp_pack_rects(input_context input_rects input_num_rects)
   ```
 
   **Реализация в заголовке — варианты исходников:** [stb_rect_pack.h:547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-547) · [LMX adapter: image.lm2:75501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75501) · [stb_truetype.h:4043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4043) · [LMX adapter: image.lm2:75501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75501)
@@ -2254,9 +2254,9 @@ Pixels:
   StbPackAtlas:
       return: int
       run:
-          context :image\stb\stbrp_context
-          nodes :[8]image\stb\stbrp_node
-          items :[4]image\stb\stbrp_rect
+          context :image.stb\stbrp_context
+          nodes :[8]image.stb\stbrp_node
+          items :[4]image.stb\stbrp_rect
           i :int 0
           while: i < 4
               items[i]\id := i
@@ -2266,8 +2266,8 @@ Pixels:
                   items[i]\w := 8
                   items[i]\h := 2
               i += 1
-          image\stbrp_init_target(@context 8 8 @nodes[0] 8)
-          if: image\stbrp_pack_rects(@context @items[0] 4) != 1
+          image.stbrp_init_target(@context 8 8 @nodes[0] 8)
+          if: image.stbrp_pack_rects(@context @items[0] 4) != 1
               return: 1
           i := 0
           while: i < 4
@@ -2304,7 +2304,7 @@ Pixels:
 | `sprite`, `texture` | Исходные пиксели спрайта или текстуры. |
 | `tx1`, `ty1`, `tx2`, `ty2`, `tx3`, `ty3`, `z1`, `z2`, `z3` | Текстурные координаты и глубины вершин для текстурированного треугольника. |
 
-- [`image\olivec_circle`](../../docs/core_catalog/bindings/image.lm2#L70428)
+- [`image.olivec_circle`](../../docs/core_catalog/bindings/image.lm2#L70428)
 
   **Фрагмент исходного примера:**
 
@@ -2329,7 +2329,7 @@ Pixels:
   **Форма вызова [`olivec_circle`](../../docs/core_catalog/bindings/image.lm2#L70428):**
 
   ```lm2
-  image\olive\olivec_circle(input_oc input_cx input_cy input_r input_color)
+  image.olive\olivec_circle(input_oc input_cx input_cy input_r input_color)
   ```
 
   **Реализация C:** [olive.c:612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-612)
@@ -2342,12 +2342,12 @@ Pixels:
 
   [По теме: Как rasterization превращает линии и фигуры в pixels](../read.html?doc=html/reading/raster-vector.ru.md&lang=ru)
 
-- [`image\olivec_ellipse`](../../docs/core_catalog/bindings/image.lm2#L70382)
+- [`image.olivec_ellipse`](../../docs/core_catalog/bindings/image.lm2#L70382)
 
   **Форма вызова [`olivec_ellipse`](../../docs/core_catalog/bindings/image.lm2#L70382):**
 
   ```lm2
-  image\olive\olivec_ellipse(input_oc input_cx input_cy input_rx input_ry input_color)
+  image.olive\olivec_ellipse(input_oc input_cx input_cy input_rx input_ry input_color)
   ```
 
   **Реализация C:** [olive.c:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-592)
@@ -2360,14 +2360,14 @@ Pixels:
 
   [По теме: Как rasterization превращает линии и фигуры в pixels](../read.html?doc=html/reading/raster-vector.ru.md&lang=ru)
 
-- [`image\olivec_line`](../../docs/core_catalog/bindings/image.lm2#L70398)
+- [`image.olivec_line`](../../docs/core_catalog/bindings/image.lm2#L70398)
 
   TODO: линии разной толщины.
 
   **Форма вызова [`olivec_line`](../../docs/core_catalog/bindings/image.lm2#L70398):**
 
   ```lm2
-  image\olive\olivec_line(input_oc input_x1 input_y1 input_x2 input_y2 input_color)
+  image.olive\olivec_line(input_oc input_x1 input_y1 input_x2 input_y2 input_color)
   ```
 
   <details>
@@ -2387,12 +2387,12 @@ Pixels:
 
   [По теме: Как rasterization превращает линии и фигуры в pixels](../read.html?doc=html/reading/raster-vector.ru.md&lang=ru)
 
-- [`image\olivec_normalize_triangle`](../../docs/core_catalog/bindings/image.lm2#L70530)
+- [`image.olivec_normalize_triangle`](../../docs/core_catalog/bindings/image.lm2#L70530)
 
   **Форма вызова [`olivec_normalize_triangle`](../../docs/core_catalog/bindings/image.lm2#L70530):**
 
   ```lm2
-  image\olive\olivec_normalize_triangle(input_width input_height input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_lx input_hx input_ly input_hy)
+  image.olive\olivec_normalize_triangle(input_width input_height input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_lx input_hx input_ly input_hy)
   ```
 
   **Реализация C:** [olive.c:757](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-757)
@@ -2405,14 +2405,14 @@ Pixels:
 
   [По теме: Как rasterization превращает линии и фигуры в pixels](../read.html?doc=html/reading/raster-vector.ru.md&lang=ru)
 
-- [`image\olivec_pixel_bilinear`](../../docs/core_catalog/bindings/image.lm2#L70204)
+- [`image.olivec_pixel_bilinear`](../../docs/core_catalog/bindings/image.lm2#L70204)
 
   TODO: olivec_pixel_bilinear  не проверяет выход за пределы поля. Но, возможно, этого и не должно быть. Возможно, это ответственность вызывающего function.
 
   **Форма вызова [`olivec_pixel_bilinear`](../../docs/core_catalog/bindings/image.lm2#L70204):**
 
   ```lm2
-  image\olive\olivec_pixel_bilinear(input_sprite input_nx input_ny input_w input_h)
+  image.olive\olivec_pixel_bilinear(input_sprite input_nx input_ny input_w input_h)
   ```
 
   <a id="worked-capi_4722bec7f1f36495"></a>
@@ -2421,7 +2421,7 @@ Pixels:
   Сверим ответ `olivec_pixel_bilinear` с контрольным значением `expected` того же типа.
 
   ```lm2
-  observed :uint32_t image\olive\olivec_pixel_bilinear(sprite nx ny w h)
+  observed :uint32_t image.olive\olivec_pixel_bilinear(sprite nx ny w h)
   matches :int (observed = expected)
   ```
 
@@ -2437,12 +2437,12 @@ Pixels:
 
   [По теме: Как rasterization превращает линии и фигуры в pixels](../read.html?doc=html/reading/raster-vector.ru.md&lang=ru)
 
-- [`image\olivec_sprite_copy_bilinear`](../../docs/core_catalog/bindings/image.lm2#L70240)
+- [`image.olivec_sprite_copy_bilinear`](../../docs/core_catalog/bindings/image.lm2#L70240)
 
   **Форма вызова [`olivec_sprite_copy_bilinear`](../../docs/core_catalog/bindings/image.lm2#L70240):**
 
   ```lm2
-  image\olive\olivec_sprite_copy_bilinear(input_oc input_x input_y input_w input_h input_sprite)
+  image.olive\olivec_sprite_copy_bilinear(input_oc input_x input_y input_w input_h input_sprite)
   ```
 
   **Реализация C:** [olive.c:997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-997)
@@ -2455,14 +2455,14 @@ Pixels:
 
   [По теме: Как rasterization превращает линии и фигуры в pixels](../read.html?doc=html/reading/raster-vector.ru.md&lang=ru)
 
-- [`image\olivec_triangle`](../../docs/core_catalog/bindings/image.lm2#L70328)
+- [`image.olivec_triangle`](../../docs/core_catalog/bindings/image.lm2#L70328)
 
   TODO: AA для треугольника
 
   **Форма вызова [`olivec_triangle`](../../docs/core_catalog/bindings/image.lm2#L70328):**
 
   ```lm2
-  image\olive\olivec_triangle(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_color)
+  image.olive\olivec_triangle(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_color)
   ```
 
   **Реализация C:** [olive.c:876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-876)
@@ -2475,7 +2475,7 @@ Pixels:
 
   [По теме: Как rasterization превращает линии и фигуры в pixels](../read.html?doc=html/reading/raster-vector.ru.md&lang=ru)
 
-- [`image\olivec_triangle3c`](../../docs/core_catalog/bindings/image.lm2#L70348)
+- [`image.olivec_triangle3c`](../../docs/core_catalog/bindings/image.lm2#L70348)
 
   **Фрагмент исходного примера:**
 
@@ -2500,7 +2500,7 @@ Pixels:
   **Форма вызова [`olivec_triangle3c`](../../docs/core_catalog/bindings/image.lm2#L70348):**
 
   ```lm2
-  image\olive\olivec_triangle3c(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_c1 input_c2 input_c3)
+  image.olive\olivec_triangle3c(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_c1 input_c2 input_c3)
   ```
 
   **Реализация C:** [olive.c:784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-784)
@@ -2513,12 +2513,12 @@ Pixels:
 
   [По теме: Как rasterization превращает линии и фигуры в pixels](../read.html?doc=html/reading/raster-vector.ru.md&lang=ru)
 
-- [`image\olivec_triangle3uv`](../../docs/core_catalog/bindings/image.lm2#L70288)
+- [`image.olivec_triangle3uv`](../../docs/core_catalog/bindings/image.lm2#L70288)
 
   **Форма вызова [`olivec_triangle3uv`](../../docs/core_catalog/bindings/image.lm2#L70288):**
 
   ```lm2
-  image\olive\olivec_triangle3uv(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_tx1 input_ty1 input_tx2 input_ty2 input_tx3 input_ty3 input_z1 input_z2 input_z3 input_texture)
+  image.olive\olivec_triangle3uv(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_tx1 input_ty1 input_tx2 input_ty2 input_tx3 input_ty3 input_z1 input_z2 input_z3 input_texture)
   ```
 
   **Реализация C:** [olive.c:816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-816)
@@ -2531,12 +2531,12 @@ Pixels:
 
   [По теме: Как rasterization превращает линии и фигуры в pixels](../read.html?doc=html/reading/raster-vector.ru.md&lang=ru)
 
-- [`image\olivec_triangle3uv_bilinear`](../../docs/core_catalog/bindings/image.lm2#L70309)
+- [`image.olivec_triangle3uv_bilinear`](../../docs/core_catalog/bindings/image.lm2#L70309)
 
   **Форма вызова [`olivec_triangle3uv_bilinear`](../../docs/core_catalog/bindings/image.lm2#L70309):**
 
   ```lm2
-  image\olive\olivec_triangle3uv_bilinear(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_tx1 input_ty1 input_tx2 input_ty2 input_tx3 input_ty3 input_z1 input_z2 input_z3 input_texture)
+  image.olive\olivec_triangle3uv_bilinear(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_tx1 input_ty1 input_tx2 input_ty2 input_tx3 input_ty3 input_z1 input_z2 input_z3 input_texture)
   ```
 
   **Реализация C:** [olive.c:843](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-843)
@@ -2549,7 +2549,7 @@ Pixels:
 
   [По теме: Как rasterization превращает линии и фигуры в pixels](../read.html?doc=html/reading/raster-vector.ru.md&lang=ru)
 
-- [`image\olivec_triangle3z`](../../docs/core_catalog/bindings/image.lm2#L70260)
+- [`image.olivec_triangle3z`](../../docs/core_catalog/bindings/image.lm2#L70260)
 
   **Фрагмент исходного примера:**
 
@@ -2574,7 +2574,7 @@ Pixels:
   **Форма вызова [`olivec_triangle3z`](../../docs/core_catalog/bindings/image.lm2#L70260):**
 
   ```lm2
-  image\olive\olivec_triangle3z(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_z1 input_z2 input_z3)
+  image.olive\olivec_triangle3z(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_z1 input_z2 input_z3)
   ```
 
   **Реализация C:** [olive.c:800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-800)
@@ -2597,12 +2597,12 @@ Pixels:
 | `oc`, `x`, `y` | Холст и проверяемая точка для olivec_in_bounds. |
 | `mm`, `bounds` | Построитель воксельного mesh и выходной массив границ `bounds[2][3]`. |
 
-- [`image\olivec_in_bounds`](../../docs/core_catalog/bindings/image.lm2#L70173)
+- [`image.olivec_in_bounds`](../../docs/core_catalog/bindings/image.lm2#L70173)
 
   **Форма вызова [`olivec_in_bounds`](../../docs/core_catalog/bindings/image.lm2#L70173):**
 
   ```lm2
-  image\olive\olivec_in_bounds(input_oc input_x input_y)
+  image.olive\olivec_in_bounds(input_oc input_x input_y)
   ```
 
   **Реализация C:** [olive.c:638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-638)
@@ -2615,14 +2615,14 @@ Pixels:
 
   [По теме: Как rasterization превращает линии и фигуры в pixels](../read.html?doc=html/reading/raster-vector.ru.md&lang=ru)
 
-- [`image\stbvox_get_bounds`](../../docs/core_catalog/bindings/image.lm2#L75787)
+- [`image.stbvox_get_bounds`](../../docs/core_catalog/bindings/image.lm2#L75787)
 
   Устанавливает глобальные координаты для этого фрагмента, например, (0,0,0) относительные координаты будут в (x,y,z) в глобальных координатах.
 
   **Форма вызова [`stbvox_get_bounds`](../../docs/core_catalog/bindings/image.lm2#L75787):**
 
   ```lm2
-  image\stb\stbvox_get_bounds(input_mm input_bounds)
+  image.stb\stbvox_get_bounds(input_mm input_bounds)
   ```
 
   <a id="worked-capi_cb83e165e06122e7"></a>
@@ -2632,7 +2632,7 @@ Pixels:
 
   ```lm2
   if: hasItem
-      image\stb\stbvox_get_bounds(mm bounds)
+      image.stb\stbvox_get_bounds(mm bounds)
       calls += 1
   ```
 
@@ -2655,11 +2655,11 @@ Pixels:
 
 ```lm2
 LastPixel:
-    canvas :image\olive\Olivec_Canvas
+    canvas :image.olive\Olivec_Canvas
     return: native_bool
     run:
         int: column := 1, row := 2
-        return: image\olive\olivec_in_bounds(canvas column row)
+        return: image.olive\olivec_in_bounds(canvas column row)
 ```
 
 Нумерация начинается с нуля. Метод подтверждает, что это последняя допустимая позиция в обеих координатах.
@@ -2681,12 +2681,12 @@ LastPixel:
 | `width`, `height` | Ширина и высота в пикселях. Для преобразования отдельно задаются размеры входного и выходного изображения. |
 | `allow_out_of_mem`, `heuristic` | Разрешение нехватки рабочих узлов и выбранная эвристика размещения. |
 
-- [`image\stbrp_init_target`](../../docs/core_catalog/bindings/image.lm2#L75496)
+- [`image.stbrp_init_target`](../../docs/core_catalog/bindings/image.lm2#L75496)
 
   **Форма вызова [`stbrp_init_target`](../../docs/core_catalog/bindings/image.lm2#L75496):**
 
   ```lm2
-  image\stb\stbrp_init_target(input_context input_width input_height input_nodes input_num_nodes)
+  image.stb\stbrp_init_target(input_context input_width input_height input_nodes input_num_nodes)
   ```
 
   **Реализация в заголовке — варианты исходников:** [stb_rect_pack.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-262) · [LMX adapter: image.lm2:75485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75485) · [stb_truetype.h:4032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4032) · [LMX adapter: image.lm2:75485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75485)
@@ -2699,14 +2699,14 @@ LastPixel:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stbrp_setup_allow_out_of_mem`](../../docs/core_catalog/bindings/image.lm2#L75468)
+- [`image.stbrp_setup_allow_out_of_mem`](../../docs/core_catalog/bindings/image.lm2#L75468)
 
   Инициализировать упаковщик прямоугольников, чтобы: упаковать прямоугольник размером 'width' на 'height' по размерам, используя временное storage, предоставляемое array 'nodes' длиной 'num_nodes'.
 
   **Форма вызова [`stbrp_setup_allow_out_of_mem`](../../docs/core_catalog/bindings/image.lm2#L75468):**
 
   ```lm2
-  image\stb\stbrp_setup_allow_out_of_mem(input_context input_allow_out_of_mem)
+  image.stb\stbrp_setup_allow_out_of_mem(input_context input_allow_out_of_mem)
   ```
 
   <details>
@@ -2736,14 +2736,14 @@ LastPixel:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stbrp_setup_heuristic`](../../docs/core_catalog/bindings/image.lm2#L75480)
+- [`image.stbrp_setup_heuristic`](../../docs/core_catalog/bindings/image.lm2#L75480)
 
   При необходимости вызовите эту function после инициализации, но перед выполнением какой-либо упаковки, чтобы изменить обработку сценария нехватки временной memory, описанного выше. Если вы снова вызовете init, оно будет сброшено до значения по умолчанию (false).
 
   **Форма вызова [`stbrp_setup_heuristic`](../../docs/core_catalog/bindings/image.lm2#L75480):**
 
   ```lm2
-  image\stb\stbrp_setup_heuristic(input_context input_heuristic)
+  image.stb\stbrp_setup_heuristic(input_context input_heuristic)
   ```
 
   <a id="worked-capi_00aefcbf38860088"></a>
@@ -2753,7 +2753,7 @@ LastPixel:
 
   ```lm2
   if: settingsChanged
-      image\stb\stbrp_setup_heuristic(context heuristic)
+      image.stb\stbrp_setup_heuristic(context heuristic)
       settingsChanged := 0
   ```
 
@@ -2779,14 +2779,14 @@ LastPixel:
 | `x1`, `y1`, `x2`, `y2`, `x3`, `y3`, `xp`, `yp` | Три вершины треугольника и проверяемая точка. |
 | `u1`, `u2`, `det` | Выходные числители барицентрических координат и определитель. Нормированные координаты получаются делением на det. |
 
-- [`image\olivec_barycentric`](../../docs/core_catalog/bindings/image.lm2#L70461)
+- [`image.olivec_barycentric`](../../docs/core_catalog/bindings/image.lm2#L70461)
 
   примечание: мы подразумеваем u3 = det - u1 - u2
 
   **Форма вызова [`olivec_barycentric`](../../docs/core_catalog/bindings/image.lm2#L70461):**
 
   ```lm2
-  image\olive\olivec_barycentric(input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_xp input_yp input_u1 input_u2 input_det)
+  image.olive\olivec_barycentric(input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_xp input_yp input_u1 input_u2 input_det)
   ```
 
   <a id="worked-capi_c8ba4b084c05d9cb"></a>
@@ -2796,7 +2796,7 @@ LastPixel:
 
   ```lm2
   matches :int 0
-  flag :native_bool image\olive\olivec_barycentric(x1 y1 x2 y2 x3 y3 xp yp u1 u2 det)
+  flag :native_bool image.olive\olivec_barycentric(x1 y1 x2 y2 x3 y3 xp yp u1 u2 det)
   if: flag
       matches += 1
   ```
@@ -2834,14 +2834,14 @@ LastPixel:
 | `subx`, `suby`, `subw`, `subh`, `s0`, `t0`, `s1`, `t1` | Исходная подобласть, целевая область или масштаб преобразования. |
 | `input_cb`, `output_cb`, `user_data`, `try_splits`, `non_pma_alpha_speed_over_quality` | Обработчики ввода/вывода и их данные, разбиение работы и настройки обработки alpha. Индекс части относится к подготовленному разбиению. |
 
-- [`image\stbir_build_samplers`](../../docs/core_catalog/bindings/image.lm2#L76105)
+- [`image.stbir_build_samplers`](../../docs/core_catalog/bindings/image.lm2#L76105)
 
   ===============================================================
 
   **Форма вызова [`stbir_build_samplers`](../../docs/core_catalog/bindings/image.lm2#L76105):**
 
   ```lm2
-  image\stb\stbir_build_samplers(input_resize)
+  image.stb\stbir_build_samplers(input_resize)
   ```
 
   <a id="worked-capi_3af6b0963c29cc16"></a>
@@ -2850,7 +2850,7 @@ LastPixel:
   Сверим ответ `stbir_build_samplers` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := image\stb\stbir_build_samplers(resize), matches := observed = expected
+  int: observed := image.stb\stbir_build_samplers(resize), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -2877,14 +2877,14 @@ LastPixel:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbir_build_samplers_with_splits`](../../docs/core_catalog/bindings/image.lm2#L74659)
+- [`image.stbir_build_samplers_with_splits`](../../docs/core_catalog/bindings/image.lm2#L74659)
 
   =========================================================== Используйте эти function для многопоточности. 1) Сначала вы вызываете stbir_build_samplers_with_splits в main thread 2) Затем stbir_resize_extended_split в каждом thread 3) stbir_free_samplers , когда это делается в main thread --------------------------------
 
   **Форма вызова [`stbir_build_samplers_with_splits`](../../docs/core_catalog/bindings/image.lm2#L74659):**
 
   ```lm2
-  image\stb\stbir_build_samplers_with_splits(input_resize input_try_splits)
+  image.stb\stbir_build_samplers_with_splits(input_resize input_try_splits)
   ```
 
   <details>
@@ -2907,14 +2907,14 @@ LastPixel:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbir_free_samplers`](../../docs/core_catalog/bindings/image.lm2#L76119)
+- [`image.stbir_free_samplers`](../../docs/core_catalog/bindings/image.lm2#L76119)
 
   Вы должны позвонить сюда, если вы звоните stbir_build_samplers или stbir_build_samplers_with_splits.
 
   **Форма вызова [`stbir_free_samplers`](../../docs/core_catalog/bindings/image.lm2#L76119):**
 
   ```lm2
-  image\stb\stbir_free_samplers(input_resize)
+  image.stb\stbir_free_samplers(input_resize)
   ```
 
   **Реализация в заголовке:** [stb_image_resize2.h:9993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9993) · [LMX adapter: image.lm2:76114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76114)
@@ -2927,14 +2927,14 @@ LastPixel:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbir_resize_init`](../../docs/core_catalog/bindings/image.lm2#L74616)
+- [`image.stbir_resize_init`](../../docs/core_catalog/bindings/image.lm2#L74616)
 
   API расширенной сложности
 
   **Форма вызова [`stbir_resize_init`](../../docs/core_catalog/bindings/image.lm2#L74616):**
 
   ```lm2
-  image\stb\stbir_resize_init(input_resize input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_layout input_data_type)
+  image.stb\stbir_resize_init(input_resize input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_layout input_data_type)
   ```
 
   <details>
@@ -2954,12 +2954,12 @@ LastPixel:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbir_set_buffer_ptrs`](../../docs/core_catalog/bindings/image.lm2#L74633)
+- [`image.stbir_set_buffer_ptrs`](../../docs/core_catalog/bindings/image.lm2#L74633)
 
   **Форма вызова [`stbir_set_buffer_ptrs`](../../docs/core_catalog/bindings/image.lm2#L74633):**
 
   ```lm2
-  image\stb\stbir_set_buffer_ptrs(input_resize input_input_pixels input_input_stride_in_bytes input_output_pixels input_output_stride_in_bytes)
+  image.stb\stbir_set_buffer_ptrs(input_resize input_input_pixels input_input_stride_in_bytes input_output_pixels input_output_stride_in_bytes)
   ```
 
   **Реализация в заголовке:** [stb_image_resize2.h:9777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9777) · [LMX adapter: image.lm2:74621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74621)
@@ -2972,12 +2972,12 @@ LastPixel:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbir_set_datatypes`](../../docs/core_catalog/bindings/image.lm2#L74776)
+- [`image.stbir_set_datatypes`](../../docs/core_catalog/bindings/image.lm2#L74776)
 
   **Форма вызова [`stbir_set_datatypes`](../../docs/core_catalog/bindings/image.lm2#L74776):**
 
   ```lm2
-  image\stb\stbir_set_datatypes(input_resize input_input_type input_output_type)
+  image.stb\stbir_set_datatypes(input_resize input_input_type input_output_type)
   ```
 
   **Реализация в заголовке:** [stb_image_resize2.h:9750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9750) · [LMX adapter: image.lm2:74769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74769)
@@ -2990,12 +2990,12 @@ LastPixel:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbir_set_edgemodes`](../../docs/core_catalog/bindings/image.lm2#L74789)
+- [`image.stbir_set_edgemodes`](../../docs/core_catalog/bindings/image.lm2#L74789)
 
   **Форма вызова [`stbir_set_edgemodes`](../../docs/core_catalog/bindings/image.lm2#L74789):**
 
   ```lm2
-  image\stb\stbir_set_edgemodes(input_resize input_horizontal_edge input_vertical_edge)
+  image.stb\stbir_set_edgemodes(input_resize input_horizontal_edge input_vertical_edge)
   ```
 
   **Реализация в заголовке:** [stb_image_resize2.h:9788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9788) · [LMX adapter: image.lm2:74781](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74781)
@@ -3008,14 +3008,14 @@ LastPixel:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbir_set_filter_callbacks`](../../docs/core_catalog/bindings/image.lm2#L74751)
+- [`image.stbir_set_filter_callbacks`](../../docs/core_catalog/bindings/image.lm2#L74751)
 
   Старая версия callback фильтра (для обратной совместимости) — для нового кода используйте stbir_set_filter_callbacks_new.
 
   **Форма вызова [`stbir_set_filter_callbacks`](../../docs/core_catalog/bindings/image.lm2#L74751):**
 
   ```lm2
-  image\stb\stbir_set_filter_callbacks(input_resize input_horizontal_filter input_horizontal_support input_vertical_filter input_vertical_support)
+  image.stb\stbir_set_filter_callbacks(input_resize input_horizontal_filter input_horizontal_support input_vertical_filter input_vertical_support)
   ```
 
   **Реализация в заголовке:** [stb_image_resize2.h:9824](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9824) · [LMX adapter: image.lm2:74736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74736)
@@ -3028,12 +3028,12 @@ LastPixel:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbir_set_filter_callbacks_new`](../../docs/core_catalog/bindings/image.lm2#L74731)
+- [`image.stbir_set_filter_callbacks_new`](../../docs/core_catalog/bindings/image.lm2#L74731)
 
   **Форма вызова [`stbir_set_filter_callbacks_new`](../../docs/core_catalog/bindings/image.lm2#L74731):**
 
   ```lm2
-  image\stb\stbir_set_filter_callbacks_new(input_resize input_horizontal_filter input_horizontal_support input_horizontal_radius input_vertical_filter input_vertical_support input_vertical_radius)
+  image.stb\stbir_set_filter_callbacks_new(input_resize input_horizontal_filter input_horizontal_support input_horizontal_radius input_vertical_filter input_vertical_support input_vertical_radius)
   ```
 
   **Реализация в заголовке:** [stb_image_resize2.h:9804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9804) · [LMX adapter: image.lm2:74714](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74714)
@@ -3046,12 +3046,12 @@ LastPixel:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbir_set_filters`](../../docs/core_catalog/bindings/image.lm2#L74802)
+- [`image.stbir_set_filters`](../../docs/core_catalog/bindings/image.lm2#L74802)
 
   **Форма вызова [`stbir_set_filters`](../../docs/core_catalog/bindings/image.lm2#L74802):**
 
   ```lm2
-  image\stb\stbir_set_filters(input_resize input_horizontal_filter input_vertical_filter)
+  image.stb\stbir_set_filters(input_resize input_horizontal_filter input_vertical_filter)
   ```
 
   **Реализация в заголовке:** [stb_image_resize2.h:9796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9796) · [LMX adapter: image.lm2:74794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74794)
@@ -3064,12 +3064,12 @@ LastPixel:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbir_set_input_subrect`](../../docs/core_catalog/bindings/image.lm2#L74830)
+- [`image.stbir_set_input_subrect`](../../docs/core_catalog/bindings/image.lm2#L74830)
 
   **Форма вызова [`stbir_set_input_subrect`](../../docs/core_catalog/bindings/image.lm2#L74830):**
 
   ```lm2
-  image\stb\stbir_set_input_subrect(input_resize input_s0 input_t0 input_s1 input_t1)
+  image.stb\stbir_set_input_subrect(input_resize input_s0 input_t0 input_s1 input_t1)
   ```
 
   **Реализация в заголовке:** [stb_image_resize2.h:9856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9856) · [LMX adapter: image.lm2:74820](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74820)
@@ -3082,12 +3082,12 @@ LastPixel:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbir_set_non_pm_alpha_speed_over_quality`](../../docs/core_catalog/bindings/image.lm2#L74645)
+- [`image.stbir_set_non_pm_alpha_speed_over_quality`](../../docs/core_catalog/bindings/image.lm2#L74645)
 
   **Форма вызова [`stbir_set_non_pm_alpha_speed_over_quality`](../../docs/core_catalog/bindings/image.lm2#L74645):**
 
   ```lm2
-  image\stb\stbir_set_non_pm_alpha_speed_over_quality(input_resize input_non_pma_alpha_speed_over_quality)
+  image.stb\stbir_set_non_pm_alpha_speed_over_quality(input_resize input_non_pma_alpha_speed_over_quality)
   ```
 
   **Реализация в заголовке:** [stb_image_resize2.h:9849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9849) · [LMX adapter: image.lm2:74638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74638)
@@ -3100,12 +3100,12 @@ LastPixel:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbir_set_output_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L74689)
+- [`image.stbir_set_output_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L74689)
 
   **Форма вызова [`stbir_set_output_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L74689):**
 
   ```lm2
-  image\stb\stbir_set_output_pixel_subrect(input_resize input_subx input_suby input_subw input_subh)
+  image.stb\stbir_set_output_pixel_subrect(input_resize input_subx input_suby input_subw input_subh)
   ```
 
   **Реализация в заголовке:** [stb_image_resize2.h:9876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9876) · [LMX adapter: image.lm2:74679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74679)
@@ -3118,12 +3118,12 @@ LastPixel:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbir_set_pixel_callbacks`](../../docs/core_catalog/bindings/image.lm2#L74764)
+- [`image.stbir_set_pixel_callbacks`](../../docs/core_catalog/bindings/image.lm2#L74764)
 
   **Форма вызова [`stbir_set_pixel_callbacks`](../../docs/core_catalog/bindings/image.lm2#L74764):**
 
   ```lm2
-  image\stb\stbir_set_pixel_callbacks(input_resize input_input_cb input_output_cb)
+  image.stb\stbir_set_pixel_callbacks(input_resize input_input_cb input_output_cb)
   ```
 
   **Реализация в заголовке:** [stb_image_resize2.h:9758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9758) · [LMX adapter: image.lm2:74756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74756)
@@ -3136,12 +3136,12 @@ LastPixel:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbir_set_pixel_layouts`](../../docs/core_catalog/bindings/image.lm2#L74815)
+- [`image.stbir_set_pixel_layouts`](../../docs/core_catalog/bindings/image.lm2#L74815)
 
   **Форма вызова [`stbir_set_pixel_layouts`](../../docs/core_catalog/bindings/image.lm2#L74815):**
 
   ```lm2
-  image\stb\stbir_set_pixel_layouts(input_resize input_input_pixel_layout input_output_pixel_layout)
+  image.stb\stbir_set_pixel_layouts(input_resize input_input_pixel_layout input_output_pixel_layout)
   ```
 
   **Реализация в заголовке:** [stb_image_resize2.h:9840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9840) · [LMX adapter: image.lm2:74807](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74807)
@@ -3154,12 +3154,12 @@ LastPixel:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbir_set_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L74698)
+- [`image.stbir_set_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L74698)
 
   **Форма вызова [`stbir_set_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L74698):**
 
   ```lm2
-  image\stb\stbir_set_pixel_subrect(input_resize input_subx input_suby input_subw input_subh)
+  image.stb\stbir_set_pixel_subrect(input_resize input_subx input_suby input_subw input_subh)
   ```
 
   **Реализация в заголовке:** [stb_image_resize2.h:9891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9891) · [LMX adapter: image.lm2:74679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74679)
@@ -3172,12 +3172,12 @@ LastPixel:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbir_set_user_data`](../../docs/core_catalog/bindings/image.lm2#L74709)
+- [`image.stbir_set_user_data`](../../docs/core_catalog/bindings/image.lm2#L74709)
 
   **Форма вызова [`stbir_set_user_data`](../../docs/core_catalog/bindings/image.lm2#L74709):**
 
   ```lm2
-  image\stb\stbir_set_user_data(input_resize input_user_data)
+  image.stb\stbir_set_user_data(input_resize input_user_data)
   ```
 
   **Реализация в заголовке:** [stb_image_resize2.h:9770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9770) · [LMX adapter: image.lm2:74703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74703)
@@ -3206,7 +3206,7 @@ LastPixel:
 | `src`, `srcrect`, `dst`, `dstrect`, `surface`, `scale` | Исходная подобласть, целевая область или масштаб преобразования. |
 | `split_count`, `split_num`, `split_start`, `out_info` | Обработчики ввода/вывода и их данные, разбиение работы и настройки обработки alpha. Индекс части относится к подготовленному разбиению. |
 
-- [`image\BlitSurfaceScaled`](../../docs/core_catalog/bindings/image.lm2#L72766)
+- [`image.BlitSurfaceScaled`](../../docs/core_catalog/bindings/image.lm2#L72766)
 
   Выполните масштабированное копирование на целевую поверхность, которая может иметь другой format.
 
@@ -3215,7 +3215,7 @@ LastPixel:
   **Форма вызова [`SDL_BlitSurfaceScaled`](../../docs/core_catalog/bindings/image.lm2#L72766):**
 
   ```lm2
-  image\sdl\BlitSurfaceScaled(input_src input_srcrect input_dst input_dstrect input_scaleMode)
+  image.sdl\BlitSurfaceScaled(input_src input_srcrect input_dst input_dstrect input_scaleMode)
   ```
 
   <details>
@@ -3239,7 +3239,7 @@ LastPixel:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\BlitSurfaceTiledWithScale`](../../docs/core_catalog/bindings/image.lm2#L72652)
+- [`image.BlitSurfaceTiledWithScale`](../../docs/core_catalog/bindings/image.lm2#L72652)
 
   Выполните масштабированный и мозаичный блит до целевой поверхности, которая может иметь другой format.
 
@@ -3248,7 +3248,7 @@ LastPixel:
   **Форма вызова [`SDL_BlitSurfaceTiledWithScale`](../../docs/core_catalog/bindings/image.lm2#L72652):**
 
   ```lm2
-  image\sdl\BlitSurfaceTiledWithScale(input_src input_srcrect input_scale input_scaleMode input_dst input_dstrect)
+  image.sdl\BlitSurfaceTiledWithScale(input_src input_srcrect input_scale input_scaleMode input_dst input_dstrect)
   ```
 
   <details>
@@ -3274,7 +3274,7 @@ LastPixel:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\BlitSurfaceUncheckedScaled`](../../docs/core_catalog/bindings/image.lm2#L72778)
+- [`image.BlitSurfaceUncheckedScaled`](../../docs/core_catalog/bindings/image.lm2#L72778)
 
   Выполняйте только масштабированный блиттинг на низком уровне.
 
@@ -3283,7 +3283,7 @@ LastPixel:
   **Форма вызова [`SDL_BlitSurfaceUncheckedScaled`](../../docs/core_catalog/bindings/image.lm2#L72778):**
 
   ```lm2
-  image\sdl\BlitSurfaceUncheckedScaled(input_src input_srcrect input_dst input_dstrect input_scaleMode)
+  image.sdl\BlitSurfaceUncheckedScaled(input_src input_srcrect input_dst input_dstrect input_scaleMode)
   ```
 
   <details>
@@ -3311,7 +3311,7 @@ LastPixel:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\ScaleSurface`](../../docs/core_catalog/bindings/image.lm2#L72356)
+- [`image.ScaleSurface`](../../docs/core_catalog/bindings/image.lm2#L72356)
 
   Создает новую поверхность, идентичную существующей поверхности, масштабированную до нужного размера.
 
@@ -3320,7 +3320,7 @@ LastPixel:
   **Форма вызова [`SDL_ScaleSurface`](../../docs/core_catalog/bindings/image.lm2#L72356):**
 
   ```lm2
-  image\sdl\ScaleSurface(input_surface input_width input_height input_scaleMode)
+  image.sdl\ScaleSurface(input_surface input_width input_height input_scaleMode)
   ```
 
   <details>
@@ -3346,12 +3346,12 @@ LastPixel:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbi_hdr_to_ldr_scale`](../../docs/core_catalog/bindings/image.lm2#L73908)
+- [`image.stbi_hdr_to_ldr_scale`](../../docs/core_catalog/bindings/image.lm2#L73908)
 
   **Форма вызова [`stbi_hdr_to_ldr_scale`](../../docs/core_catalog/bindings/image.lm2#L73908):**
 
   ```lm2
-  image\stb\stbi_hdr_to_ldr_scale(input_scale)
+  image.stb\stbi_hdr_to_ldr_scale(input_scale)
   ```
 
   **Реализация в заголовке:** [stb_image.h:1645](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1645) · [LMX adapter: image.lm2:73904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73904)
@@ -3364,12 +3364,12 @@ LastPixel:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbi_ldr_to_hdr_scale`](../../docs/core_catalog/bindings/image.lm2#L73913)
+- [`image.stbi_ldr_to_hdr_scale`](../../docs/core_catalog/bindings/image.lm2#L73913)
 
   **Форма вызова [`stbi_ldr_to_hdr_scale`](../../docs/core_catalog/bindings/image.lm2#L73913):**
 
   ```lm2
-  image\stb\stbi_ldr_to_hdr_scale(input_scale)
+  image.stb\stbi_ldr_to_hdr_scale(input_scale)
   ```
 
   **Реализация в заголовке:** [stb_image.h:1639](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1639) · [LMX adapter: image.lm2:73904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73904)
@@ -3382,14 +3382,14 @@ LastPixel:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbir_resize`](../../docs/core_catalog/bindings/image.lm2#L74453)
+- [`image.stbir_resize`](../../docs/core_catalog/bindings/image.lm2#L74453)
 
   средний API
 
   **Форма вызова [`stbir_resize`](../../docs/core_catalog/bindings/image.lm2#L74453):**
 
   ```lm2
-  image\stb\stbir_resize(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_layout input_data_type input_edge input_filter)
+  image.stb\stbir_resize(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_layout input_data_type input_edge input_filter)
   ```
 
   **Реализация в заголовке:** [stb_image_resize2.h:10186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10186) · [LMX adapter: image.lm2:74427](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74427)
@@ -3402,14 +3402,14 @@ LastPixel:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbir_resize_build_profile_info`](../../docs/core_catalog/bindings/image.lm2#L74566)
+- [`image.stbir_resize_build_profile_info`](../../docs/core_catalog/bindings/image.lm2#L74566)
 
   используйте после вызова stbir_resize_extended (или stbir_build_samplers или stbir_build_samplers_with_splits)
 
   **Форма вызова [`stbir_resize_build_profile_info`](../../docs/core_catalog/bindings/image.lm2#L74566):**
 
   ```lm2
-  image\stb\stbir_resize_build_profile_info(input_out_info input_resize)
+  image.stb\stbir_resize_build_profile_info(input_out_info input_resize)
   ```
 
   **Реализация в заголовке:** [stb_image_resize2.h:10198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10198) · [LMX adapter: image.lm2:74559](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74559)
@@ -3422,12 +3422,12 @@ LastPixel:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbir_resize_extended`](../../docs/core_catalog/bindings/image.lm2#L76110)
+- [`image.stbir_resize_extended`](../../docs/core_catalog/bindings/image.lm2#L76110)
 
   **Форма вызова [`stbir_resize_extended`](../../docs/core_catalog/bindings/image.lm2#L76110):**
 
   ```lm2
-  image\stb\stbir_resize_extended(input_resize)
+  image.stb\stbir_resize_extended(input_resize)
   ```
 
   <a id="worked-capi_e256e4651278c9a2"></a>
@@ -3436,7 +3436,7 @@ LastPixel:
   Сверим ответ `stbir_resize_extended` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := image\stb\stbir_resize_extended(resize), matches := observed = expected
+  int: observed := image.stb\stbir_resize_extended(resize), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -3451,14 +3451,14 @@ LastPixel:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbir_resize_extended_profile_info`](../../docs/core_catalog/bindings/image.lm2#L74573)
+- [`image.stbir_resize_extended_profile_info`](../../docs/core_catalog/bindings/image.lm2#L74573)
 
   использовать после вызова stbir_resize_extended
 
   **Форма вызова [`stbir_resize_extended_profile_info`](../../docs/core_catalog/bindings/image.lm2#L74573):**
 
   ```lm2
-  image\stb\stbir_resize_extended_profile_info(input_out_info input_resize)
+  image.stb\stbir_resize_extended_profile_info(input_out_info input_resize)
   ```
 
   **Реализация в заголовке:** [stb_image_resize2.h:10250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10250) · [LMX adapter: image.lm2:74559](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74559)
@@ -3471,14 +3471,14 @@ LastPixel:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbir_resize_extended_split`](../../docs/core_catalog/bindings/image.lm2#L74674)
+- [`image.stbir_resize_extended_split`](../../docs/core_catalog/bindings/image.lm2#L74674)
 
   Эта function выполняет разделение изменения размера (вы вызываете эту function для каждого разделения в нескольких thread). Разделение — это часть выходного пиксельного пространства изменения размера.
 
   **Форма вызова [`stbir_resize_extended_split`](../../docs/core_catalog/bindings/image.lm2#L74674):**
 
   ```lm2
-  image\stb\stbir_resize_extended_split(input_resize input_split_start input_split_count)
+  image.stb\stbir_resize_extended_split(input_resize input_split_start input_split_count)
   ```
 
   <details>
@@ -3501,12 +3501,12 @@ LastPixel:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbir_resize_float_linear`](../../docs/core_catalog/bindings/image.lm2#L74384)
+- [`image.stbir_resize_float_linear`](../../docs/core_catalog/bindings/image.lm2#L74384)
 
   **Форма вызова [`stbir_resize_float_linear`](../../docs/core_catalog/bindings/image.lm2#L74384):**
 
   ```lm2
-  image\stb\stbir_resize_float_linear(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_type)
+  image.stb\stbir_resize_float_linear(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_type)
   ```
 
   **Реализация в заголовке:** [stb_image_resize2.h:10176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10176) · [LMX adapter: image.lm2:74365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74365)
@@ -3519,14 +3519,14 @@ LastPixel:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbir_resize_split_profile_info`](../../docs/core_catalog/bindings/image.lm2#L74588)
+- [`image.stbir_resize_split_profile_info`](../../docs/core_catalog/bindings/image.lm2#L74588)
 
   использовать после вызова stbir_resize_extended_split
 
   **Форма вызова [`stbir_resize_split_profile_info`](../../docs/core_catalog/bindings/image.lm2#L74588):**
 
   ```lm2
-  image\stb\stbir_resize_split_profile_info(input_out_info input_resize input_split_start input_split_num)
+  image.stb\stbir_resize_split_profile_info(input_out_info input_resize input_split_start input_split_num)
   ```
 
   **Реализация в заголовке:** [stb_image_resize2.h:10212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10212) · [LMX adapter: image.lm2:74578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74578)
@@ -3539,12 +3539,12 @@ LastPixel:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbir_resize_uint8_linear`](../../docs/core_catalog/bindings/image.lm2#L74408)
+- [`image.stbir_resize_uint8_linear`](../../docs/core_catalog/bindings/image.lm2#L74408)
 
   **Форма вызова [`stbir_resize_uint8_linear`](../../docs/core_catalog/bindings/image.lm2#L74408):**
 
   ```lm2
-  image\stb\stbir_resize_uint8_linear(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_type)
+  image.stb\stbir_resize_uint8_linear(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_type)
   ```
 
   **Реализация в заголовке:** [stb_image_resize2.h:10157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10157) · [LMX adapter: image.lm2:74389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74389)
@@ -3557,14 +3557,14 @@ LastPixel:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbir_resize_uint8_srgb`](../../docs/core_catalog/bindings/image.lm2#L74422)
+- [`image.stbir_resize_uint8_srgb`](../../docs/core_catalog/bindings/image.lm2#L74422)
 
   =========================================================== Простое-сложное API
 
   **Форма вызова [`stbir_resize_uint8_srgb`](../../docs/core_catalog/bindings/image.lm2#L74422):**
 
   ```lm2
-  image\stb\stbir_resize_uint8_srgb(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_type)
+  image.stb\stbir_resize_uint8_srgb(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_type)
   ```
 
   <details>

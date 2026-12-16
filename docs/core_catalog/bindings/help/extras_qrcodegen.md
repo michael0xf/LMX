@@ -12,7 +12,7 @@ NumericQr:
     const: text :@char
     return: native_bool
     run:
-        return: image\code\qrcodegen\qrcodegen_isNumeric(text)
+        return: image.code\qrcodegen\qrcodegen_isNumeric(text)
 ```
 
 All six characters are digits, so the result is true. Adding a letter would require another mode.
@@ -79,7 +79,7 @@ The input texts are embedded in the code. Results go to standard output. Example
 **Call shape [`qrcodegen_calcSegmentBufferSize`](../image.lm2#L1919):**
 
 ```lm2
-image\code\qrcodegen\qrcodegen_calcSegmentBufferSize(input_mode input_numChars)
+image.code\qrcodegen\qrcodegen_calcSegmentBufferSize(input_mode input_numChars)
 ```
 
 <details>
@@ -129,7 +129,7 @@ bool qrcodegen_encodeBinary ( uint8_t dataAndTemp [ ] , size_t dataLen , uint8_t
 **Call shape [`qrcodegen_encodeBinary`](../image.lm2#L1958):**
 
 ```lm2
-image\code\qrcodegen\qrcodegen_encodeBinary(input_dataAndTemp input_dataLen input_qrcode input_ecl input_minVersion input_maxVersion input_mask input_boostEcl)
+image.code\qrcodegen\qrcodegen_encodeBinary(input_dataAndTemp input_dataLen input_qrcode input_ecl input_minVersion input_maxVersion input_mask input_boostEcl)
 ```
 
 <details>
@@ -194,17 +194,17 @@ QrBinaryCapacity:
         while: i < 40
             data[i] := (i * 7) & 255
             i += 1
-        if: image\code\qrcodegen_encodeBinary(@data[0] 40 @code[0] QrcodeNative\qrcodegen_Ecc_MEDIUM() 1 1 QrcodeNative\qrcodegen_Mask_1() 0) != 0
+        if: image.code\qrcodegen_encodeBinary(@data[0] 40 @code[0] QrcodeNative\qrcodegen_Ecc_MEDIUM() 1 1 QrcodeNative\qrcodegen_Mask_1() 0) != 0
             return: 1
         i := 0
         while: i < 40
             data[i] := (i * 7) & 255
             i += 1
-        if: image\code\qrcodegen_encodeBinary(@data[0] 40 @code[0] QrcodeNative\qrcodegen_Ecc_MEDIUM() 1 4 QrcodeNative\qrcodegen_Mask_1() 0) = 0
+        if: image.code\qrcodegen_encodeBinary(@data[0] 40 @code[0] QrcodeNative\qrcodegen_Ecc_MEDIUM() 1 4 QrcodeNative\qrcodegen_Mask_1() 0) = 0
             return: 1
-        if: image\code\qrcodegen_getSize(@code[0]) != 29
+        if: image.code\qrcodegen_getSize(@code[0]) != 29
             return: 1
-        if: image\code\qrcodegen_getModule(@code[0] 28 0) = 0 || image\code\qrcodegen_getModule(@code[0] 27 1) != 0
+        if: image.code\qrcodegen_getModule(@code[0] 28 0) = 0 || image.code\qrcodegen_getModule(@code[0] 27 1) != 0
             return: 1
         Standard\puts("qr-binary-capacity: ok")
         return: 0
@@ -261,7 +261,7 @@ The input texts are embedded in the code. Results go to standard output. Example
 **Call shape [`qrcodegen_encodeSegments`](../image.lm2#L1870):**
 
 ```lm2
-image\code\qrcodegen\qrcodegen_encodeSegments(input_segs input_len input_ecl input_tempBuffer input_qrcode)
+image.code\qrcodegen\qrcodegen_encodeSegments(input_segs input_len input_ecl input_tempBuffer input_qrcode)
 ```
 
 <details>
@@ -334,7 +334,7 @@ bool qrcodegen_encodeSegmentsAdvanced ( const struct qrcodegen_Segment segs [ ] 
 **Call shape [`qrcodegen_encodeSegmentsAdvanced`](../image.lm2#L1851):**
 
 ```lm2
-image\code\qrcodegen\qrcodegen_encodeSegmentsAdvanced(input_segs input_len input_ecl input_minVersion input_maxVersion input_mask input_boostEcl input_tempBuffer input_qrcode)
+image.code\qrcodegen\qrcodegen_encodeSegmentsAdvanced(input_segs input_len input_ecl input_minVersion input_maxVersion input_mask input_boostEcl input_tempBuffer input_qrcode)
 ```
 
 <details>
@@ -430,7 +430,7 @@ The input texts are embedded in the code. Results go to standard output. Example
 **Call shape [`qrcodegen_encodeText`](../image.lm2#L1825):**
 
 ```lm2
-image\code\qrcodegen\qrcodegen_encodeText(input_text input_tempBuffer input_qrcode input_ecl input_minVersion input_maxVersion input_mask input_boostEcl)
+image.code\qrcodegen\qrcodegen_encodeText(input_text input_tempBuffer input_qrcode input_ecl input_minVersion input_maxVersion input_mask input_boostEcl)
 ```
 
 <details>
@@ -494,12 +494,12 @@ QrTextGrid:
         payload :[]char "HELLO WORLD\0"
         work :[QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uint8_t
         code :[QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uint8_t
-        if: image\code\qrcodegen_encodeText(@payload[0] @work[0] @code[0] QrcodeNative\qrcodegen_Ecc_MEDIUM() 1 1 QrcodeNative\qrcodegen_Mask_0() 0) = 0
+        if: image.code\qrcodegen_encodeText(@payload[0] @work[0] @code[0] QrcodeNative\qrcodegen_Ecc_MEDIUM() 1 1 QrcodeNative\qrcodegen_Mask_0() 0) = 0
             return: 1
-        size :int image\code\qrcodegen_getSize(@code[0])
-        if: size != 21 || image\code\qrcodegen_getModule(@code[0] 0 0) = 0
+        size :int image.code\qrcodegen_getSize(@code[0])
+        if: size != 21 || image.code\qrcodegen_getModule(@code[0] 0 0) = 0
             return: 1
-        if: image\code\qrcodegen_getModule(@code[0] 1 1) != 0 || image\code\qrcodegen_getModule(@code[0] 3 3) = 0
+        if: image.code\qrcodegen_getModule(@code[0] 1 1) != 0 || image.code\qrcodegen_getModule(@code[0] 3 3) = 0
             return: 1
         int:
             dark := 0
@@ -507,7 +507,7 @@ QrTextGrid:
         while: y < size
             x :int 0
             while: x < size
-                dark += image\code\qrcodegen_getModule(@code[0] x y)
+                dark += image.code\qrcodegen_getModule(@code[0] x y)
                 x += 1
             y += 1
         if: dark <= 0 || dark >= size * size
@@ -563,7 +563,7 @@ The input texts are embedded in the code. Results go to standard output. Example
 **Call shape [`qrcodegen_getModule`](../image.lm2#L1886):**
 
 ```lm2
-image\code\qrcodegen\qrcodegen_getModule(input_qrcode input_x input_y)
+image.code\qrcodegen\qrcodegen_getModule(input_qrcode input_x input_y)
 ```
 
 <details>
@@ -622,7 +622,7 @@ The input texts are embedded in the code. Results go to standard output. Example
 **Call shape [`qrcodegen_getSize`](../image.lm2#L1775):**
 
 ```lm2
-image\code\qrcodegen\qrcodegen_getSize(input_qrcode)
+image.code\qrcodegen\qrcodegen_getSize(input_qrcode)
 ```
 
 <a id="worked-capi_be22a293de9daf6d"></a>
@@ -632,7 +632,7 @@ Compare the result of `qrcodegen_getSize` with a threshold of 16, including the 
 
 ```lm2
 int:
-    measured := image\code\qrcodegen\qrcodegen_getSize(qrcode)
+    measured := image.code\qrcodegen\qrcodegen_getSize(qrcode)
     atLeast16 := measured >= 16
 ```
 
@@ -674,7 +674,7 @@ bool qrcodegen_isAlphanumeric ( const char * text )
 **Call shape [`qrcodegen_isAlphanumeric`](../image.lm2#L1755):**
 
 ```lm2
-image\code\qrcodegen\qrcodegen_isAlphanumeric(input_text)
+image.code\qrcodegen\qrcodegen_isAlphanumeric(input_text)
 ```
 
 <details>
@@ -713,7 +713,7 @@ bool qrcodegen_isNumeric ( const char * text )
 **Call shape [`qrcodegen_isNumeric`](../image.lm2#L1762):**
 
 ```lm2
-image\code\qrcodegen\qrcodegen_isNumeric(input_text)
+image.code\qrcodegen\qrcodegen_isNumeric(input_text)
 ```
 
 <details>
@@ -773,7 +773,7 @@ The input texts are embedded in the code. Results go to standard output. Example
 **Call shape [`qrcodegen_makeAlphanumeric`](../image.lm2#L1801):**
 
 ```lm2
-image\code\qrcodegen\qrcodegen_makeAlphanumeric(input_text input_buf)
+image.code\qrcodegen\qrcodegen_makeAlphanumeric(input_text input_buf)
 ```
 
 <details>
@@ -834,7 +834,7 @@ The input texts are embedded in the code. Results go to standard output. Example
 **Call shape [`qrcodegen_makeBytes`](../image.lm2#L1902):**
 
 ```lm2
-image\code\qrcodegen\qrcodegen_makeBytes(input_data input_len input_buf)
+image.code\qrcodegen\qrcodegen_makeBytes(input_data input_len input_buf)
 ```
 
 <details>
@@ -874,7 +874,7 @@ struct qrcodegen_Segment qrcodegen_makeEci ( long assignVal , uint8_t buf [ ] )
 **Call shape [`qrcodegen_makeEci`](../image.lm2#L1933):**
 
 ```lm2
-image\code\qrcodegen\qrcodegen_makeEci(input_assignVal input_buf)
+image.code\qrcodegen\qrcodegen_makeEci(input_assignVal input_buf)
 ```
 
 <details>
@@ -934,7 +934,7 @@ The input texts are embedded in the code. Results go to standard output. Example
 **Call shape [`qrcodegen_makeNumeric`](../image.lm2#L1788):**
 
 ```lm2
-image\code\qrcodegen\qrcodegen_makeNumeric(input_digits input_buf)
+image.code\qrcodegen\qrcodegen_makeNumeric(input_digits input_buf)
 ```
 
 <a id="worked-capi_d61d105219a1b755"></a>
@@ -946,9 +946,9 @@ Collect the inputs of `qrcodegen_makeNumeric` in one method description.
 ReadQrcodegenMakeNumeric:
     const: digits :@char
     buf :@[]uint8_t
-    return: image\code\qrcodegen\struct_qrcodegen_Segment
+    return: image.code\qrcodegen\struct_qrcodegen_Segment
     run:
-        return: image\code\qrcodegen\qrcodegen_makeNumeric(digits buf)
+        return: image.code\qrcodegen\qrcodegen_makeNumeric(digits buf)
 ```
 
 Calling `run` yields a `struct_qrcodegen_Segment` value that another method of the same input type can receive.

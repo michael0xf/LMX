@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `document\hdf5`.
+Группа: `document.hdf5`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -28,7 +28,7 @@ Dataset связывает значения с типом элемента и da
 | `size`, `dst_buf` | Данные чтения/записи или значение заполнения с отдельными типами. Read заполняет назначение, write получает источник; размеры буфера и объём элемента учитываются отдельно. |
 | `idx`, `dsid`, `label`, `dim`, `dimname`, `with_new_ref` | Номер измерения, его метка и dataset шкалы. Эти аргументы связывают размерность набора с описывающей её шкалой. |
 
-- [`document\hdf5\H5DSattach_scale`](../../docs/core_catalog/bindings/document.lm2#L51052)
+- [`document.hdf5\H5DSattach_scale`](../../docs/core_catalog/bindings/document.lm2#L51052)
 
   ------------------------------------------------------------------------- Определите масштаб измерения `dsid`, который будет связан с измерением `idx` dataset `did.`
 
@@ -44,7 +44,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5DSattach_scale`](../../docs/core_catalog/bindings/document.lm2#L51052):**
 
   ```lm2
-  document\hdf5\hdf5\H5DSattach_scale(input_did input_dsid input_idx)
+  document.hdf5\hdf5\H5DSattach_scale(input_did input_dsid input_idx)
   ```
 
   <details>
@@ -77,7 +77,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5DSdetach_scale`](../../docs/core_catalog/bindings/document.lm2#L51066)
+- [`document.hdf5\H5DSdetach_scale`](../../docs/core_catalog/bindings/document.lm2#L51066)
 
   ------------------------------------------------------------------------- Если возможно, удаляет связь масштаба измерения `dsid` с измерением `idx` dataset `did.`. При этом удаляются записи в атрибутах #DIMENSION_LIST и #REFERENCE_LIST, как определено в разделе `subsec_dim_scales_spec_store` `H5DS_UG`.
 
@@ -96,7 +96,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5DSdetach_scale`](../../docs/core_catalog/bindings/document.lm2#L51066):**
 
   ```lm2
-  document\hdf5\hdf5\H5DSdetach_scale(input_did input_dsid input_idx)
+  document.hdf5\hdf5\H5DSdetach_scale(input_did input_dsid input_idx)
   ```
 
   <details>
@@ -127,7 +127,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5DSget_label`](../../docs/core_catalog/bindings/document.lm2#L55855)
+- [`document.hdf5\H5DSget_label`](../../docs/core_catalog/bindings/document.lm2#L55855)
 
   -------------------------------------------------------------------------- Возвращает значение #DIMENSION_LABELS для измерения `idx` dataset `did`, если оно установлено. До `size` символов имени копируются в buffer `label.`. Если метка длиннее размера, она будет обрезана до нужного размера. Размер parameter устанавливается равным размеру возвращаемого `label.`.
 
@@ -141,7 +141,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5DSget_label`](../../docs/core_catalog/bindings/document.lm2#L55855):**
 
   ```lm2
-  document\hdf5\hdf5\H5DSget_label(input_did input_idx input_label input_size)
+  document.hdf5\hdf5\H5DSget_label(input_did input_idx input_label input_size)
   ```
 
   <details>
@@ -170,7 +170,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5DSget_num_scales`](../../docs/core_catalog/bindings/document.lm2#L55350)
+- [`document.hdf5\H5DSget_num_scales`](../../docs/core_catalog/bindings/document.lm2#L55350)
 
   ------------------------------------------------------------------------- H5DSget_num_scales() определяет, сколько dimension scale прикреплено к измерению `idx` dataset `did.`
 
@@ -184,7 +184,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5DSget_num_scales`](../../docs/core_catalog/bindings/document.lm2#L55350):**
 
   ```lm2
-  document\hdf5\hdf5\H5DSget_num_scales(input_did input_idx)
+  document.hdf5\hdf5\H5DSget_num_scales(input_did input_idx)
   ```
 
   <a id="worked-capi_7c70ae63a6457ee4"></a>
@@ -194,11 +194,11 @@ Dataset связывает значения с типом элемента и da
 
   ```lm2
   ReadH5DSgetNumScales:
-      did :document\hdf5\hdf5\hid_t
+      did :document.hdf5\hdf5\hid_t
       idx :uint
-      return: document\hdf5\hdf5\H5HL_DLL_int
+      return: document.hdf5\hdf5\H5HL_DLL_int
       run:
-          return: document\hdf5\hdf5\H5DSget_num_scales(did idx)
+          return: document.hdf5\hdf5\H5DSget_num_scales(did idx)
   ```
 
   При вызове `run` получим значение типа `H5HL_DLL_int`. Его можно передать следующему методу с таким же типом входа.
@@ -223,7 +223,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5DSget_scale_name`](../../docs/core_catalog/bindings/document.lm2#L52948)
+- [`document.hdf5\H5DSget_scale_name`](../../docs/core_catalog/bindings/document.lm2#L52948)
 
   ------------------------------------------------------------------------- H5DSget_scale_name() извлекает атрибут имени для масштаба `did.`
 
@@ -237,7 +237,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5DSget_scale_name`](../../docs/core_catalog/bindings/document.lm2#L52948):**
 
   ```lm2
-  document\hdf5\hdf5\H5DSget_scale_name(input_did input_name input_size)
+  document.hdf5\hdf5\H5DSget_scale_name(input_did input_name input_size)
   ```
 
   <details>
@@ -265,7 +265,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5DSis_attached`](../../docs/core_catalog/bindings/document.lm2#L51083)
+- [`document.hdf5\H5DSis_attached`](../../docs/core_catalog/bindings/document.lm2#L51083)
 
   -------------------------------------------------------------------------- Сообщайте, если масштаб размера `dsid` в настоящее время прикреплен к размеру `idx` dataset `did.`
 
@@ -280,7 +280,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5DSis_attached`](../../docs/core_catalog/bindings/document.lm2#L51083):**
 
   ```lm2
-  document\hdf5\hdf5\H5DSis_attached(input_did input_dsid input_idx)
+  document.hdf5\hdf5\H5DSis_attached(input_did input_dsid input_idx)
   ```
 
   <details>
@@ -309,7 +309,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5DSis_scale`](../../docs/core_catalog/bindings/document.lm2#L41585)
+- [`document.hdf5\H5DSis_scale`](../../docs/core_catalog/bindings/document.lm2#L41585)
 
   ------------------------------------------------------------------------- H5DSis_scale() определяет, является ли `did` масштабом измерений, т. е. имеет class = "DIMENSION_SCALE").
 
@@ -322,7 +322,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5DSis_scale`](../../docs/core_catalog/bindings/document.lm2#L41585):**
 
   ```lm2
-  document\hdf5\hdf5\H5DSis_scale(input_did)
+  document.hdf5\hdf5\H5DSis_scale(input_did)
   ```
 
   <details>
@@ -345,7 +345,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5DSiterate_scales`](../../docs/core_catalog/bindings/document.lm2#L55878)
+- [`document.hdf5\H5DSiterate_scales`](../../docs/core_catalog/bindings/document.lm2#L55878)
 
   ---------------------------------------------------------- H5DSiterate_scales() выполняет итерацию по масштабам, прикрепленным к измерению `dim` dataset `did.`.
 
@@ -354,7 +354,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5DSiterate_scales`](../../docs/core_catalog/bindings/document.lm2#L55878):**
 
   ```lm2
-  document\hdf5\hdf5\H5DSiterate_scales(input_did input_dim input_idx input_visitor input_visitor_data)
+  document.hdf5\hdf5\H5DSiterate_scales(input_did input_dim input_idx input_visitor input_visitor_data)
   ```
 
   <details>
@@ -413,7 +413,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5DSset_label`](../../docs/core_catalog/bindings/document.lm2#L55759)
+- [`document.hdf5\H5DSset_label`](../../docs/core_catalog/bindings/document.lm2#L55759)
 
   -------------------------------------------------------------------------- Устанавливает #DIMENSION_LABELS для измерения `idx` dataset `did.`. Если у измерения есть метка, новое значение заменяет старое.
 
@@ -426,7 +426,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5DSset_label`](../../docs/core_catalog/bindings/document.lm2#L55759):**
 
   ```lm2
-  document\hdf5\hdf5\H5DSset_label(input_did input_idx input_label)
+  document.hdf5\hdf5\H5DSset_label(input_did input_idx input_label)
   ```
 
   <details>
@@ -452,7 +452,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5DSset_scale`](../../docs/core_catalog/bindings/document.lm2#L46872)
+- [`document.hdf5\H5DSset_scale`](../../docs/core_catalog/bindings/document.lm2#L46872)
 
   -------------------------------------------------------------------------- dataset `dsid` преобразуется в dataset dimension scale, как определено выше. Создает атрибут CLASS, которому присвоено значение "DIMENSION_SCALE" и пустой атрибут #REFERENCE_LIST, как описано в разделе `subsec_dim_scales_spec_store` документа `H5DS_UG`.
 
@@ -465,7 +465,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5DSset_scale`](../../docs/core_catalog/bindings/document.lm2#L46872):**
 
   ```lm2
-  document\hdf5\hdf5\H5DSset_scale(input_dsid input_dimname)
+  document.hdf5\hdf5\H5DSset_scale(input_dsid input_dimname)
   ```
 
   <details>
@@ -502,7 +502,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5DSwith_new_ref`](../../docs/core_catalog/bindings/document.lm2#L53765)
+- [`document.hdf5\H5DSwith_new_ref`](../../docs/core_catalog/bindings/document.lm2#L53765)
 
   ---------------------------------------------------------- H5DSwith_new_ref() принимает любой идентификатор object и проверяет, используются ли новые ссылки для масштабов измерений. В настоящее время новые ссылки используются, когда терминальный разъем object VOL не является собственным (сквозной разъем, установленный поверх собственного разъема, все еще имеет собственный терминальный разъем и поэтому не учитывается), или когда H5_DIMENSION_SCALES_WITH_NEW_REF настроен с помощью параметра конфигурации.
 
@@ -515,7 +515,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5DSwith_new_ref`](../../docs/core_catalog/bindings/document.lm2#L53765):**
 
   ```lm2
-  document\hdf5\hdf5\H5DSwith_new_ref(input_obj_id input_with_new_ref)
+  document.hdf5\hdf5\H5DSwith_new_ref(input_obj_id input_with_new_ref)
   ```
 
   <details>
@@ -539,7 +539,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Dscatter`](../../docs/core_catalog/bindings/document.lm2#L43146)
+- [`document.hdf5\H5Dscatter`](../../docs/core_catalog/bindings/document.lm2#L43146)
 
   -------------------------------------------------------------------------- H5Dscatter() извлекает данные из предоставленной операции callback и распределяет их в предоставленный buffer `dst_buf` аналогично записи данных в dataset.
 
@@ -548,7 +548,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5Dscatter`](../../docs/core_catalog/bindings/document.lm2#L43146):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dscatter(input_op input_op_data input_type_id input_dst_space_id input_dst_buf)
+  document.hdf5\hdf5\H5Dscatter(input_op input_op_data input_type_id input_dst_space_id input_dst_buf)
   ```
 
   <details>
@@ -576,7 +576,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Dset_extent`](../../docs/core_catalog/bindings/document.lm2#L50352)
+- [`document.hdf5\H5Dset_extent`](../../docs/core_catalog/bindings/document.lm2#L50352)
 
   -------------------------------------------------------------------------- H5Dset_extent() устанавливает текущие размеры фрагментированного dataset `dset_id` на размеры, указанные в size.
 
@@ -589,7 +589,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5Dset_extent`](../../docs/core_catalog/bindings/document.lm2#L50352):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dset_extent(input_dset_id input_size)
+  document.hdf5\hdf5\H5Dset_extent(input_dset_id input_size)
   ```
 
   <details>
@@ -638,7 +638,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Dset_extent_async`](../../docs/core_catalog/bindings/document.lm2#L44462)
+- [`document.hdf5\H5Dset_extent_async`](../../docs/core_catalog/bindings/document.lm2#L44462)
 
   ------------------------------------------------------------------------- function: H5Dset_extent_async
 
@@ -649,7 +649,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5Dset_extent_async`](../../docs/core_catalog/bindings/document.lm2#L44462):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dset_extent_async(input_app_file input_app_func input_app_line input_dset_id input_size input_es_id)
+  document.hdf5\hdf5\H5Dset_extent_async(input_app_file input_app_func input_app_line input_dset_id input_size input_es_id)
   ```
 
   <details>
@@ -681,7 +681,7 @@ Dataset связывает значения с типом элемента и da
 | `buf`, `size`, `data_size`, `buf_size` | Данные чтения/записи или значение заполнения с отдельными типами. Read заполняет назначение, write получает источник; размеры буфера и объём элемента учитываются отдельно. |
 | `offset`, `filters`, `filter_mask`, `addr`, `size`, `chk_idx`, `chunk_bytes`, `nchunks` | Координаты или индекс chunk, маска применённых фильтров и его байтовый размер. Axis/extension выбирают ось и величину увеличения набора. |
 
-- [`document\hdf5\H5DOappend`](../../docs/core_catalog/bindings/document.lm2#L51154)
+- [`document.hdf5\H5DOappend`](../../docs/core_catalog/bindings/document.lm2#L51154)
 
   ------------------------------------------------------------------------- Процедура H5DOappend() расширяет dataset на количество элементов `extension` по измерению, указанному измерением `axis`, и записывает `buf` элементов в dataset. Размер `axis` основан на 0. type элемента описывается `memtype.`.
 
@@ -694,7 +694,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5DOappend`](../../docs/core_catalog/bindings/document.lm2#L51154):**
 
   ```lm2
-  document\hdf5\hdf5\H5DOappend(input_dset_id input_dxpl_id input_axis input_extension input_memtype input_buf)
+  document.hdf5\hdf5\H5DOappend(input_dset_id input_dxpl_id input_axis input_extension input_memtype input_buf)
   ```
 
   <details>
@@ -728,7 +728,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5DOread_chunk`](../../docs/core_catalog/bindings/document.lm2#L50914)
+- [`document.hdf5\H5DOread_chunk`](../../docs/core_catalog/bindings/document.lm2#L50914)
 
   ------------------------------------------------------------------------- H5DOread_chunk() считывает фрагмент необработанных данных, как указано его логическим `offset`, в фрагментированном dataset `dset_id` из dataset в файле в buffer memory приложения `buf.` Данные в `buf` считываются непосредственно из файла, минуя внутренние данные библиотеки. перекачивающий трубопровод, включая фильтры.
 
@@ -741,7 +741,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5DOread_chunk`](../../docs/core_catalog/bindings/document.lm2#L50914):**
 
   ```lm2
-  document\hdf5\hdf5\H5DOread_chunk(input_dset_id input_dxpl_id input_offset input_filters input_buf)
+  document.hdf5\hdf5\H5DOread_chunk(input_dset_id input_dxpl_id input_offset input_filters input_buf)
   ```
 
   <details>
@@ -785,7 +785,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5DOwrite_chunk`](../../docs/core_catalog/bindings/document.lm2#L51107)
+- [`document.hdf5\H5DOwrite_chunk`](../../docs/core_catalog/bindings/document.lm2#L51107)
 
   ------------------------------------------------------------------------- H5DOwrite_chunk() записывает фрагмент необработанных данных, как указано его логическим `offset`, в фрагментированный dataset `dset_id` из buffer memory приложения `buf` в dataset в файле. Обычно данные в `buf` предварительно обрабатываются в memory с помощью специального преобразования, например сжатия. Чанк обойдет внутренний конвейер передачи данных библиотеки, включая фильтры, и будет записан непосредственно в файл.
 
@@ -798,7 +798,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5DOwrite_chunk`](../../docs/core_catalog/bindings/document.lm2#L51107):**
 
   ```lm2
-  document\hdf5\hdf5\H5DOwrite_chunk(input_dset_id input_dxpl_id input_filters input_offset input_data_size input_buf)
+  document.hdf5\hdf5\H5DOwrite_chunk(input_dset_id input_dxpl_id input_filters input_offset input_data_size input_buf)
   ```
 
   <details>
@@ -851,7 +851,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Dchunk_iter`](../../docs/core_catalog/bindings/document.lm2#L50471)
+- [`document.hdf5\H5Dchunk_iter`](../../docs/core_catalog/bindings/document.lm2#L50471)
 
   ------------------------------------------------------------------------- H5Dchunk_iter перебирает все фрагменты в dataset, вызывая предоставленный пользователем callback с подробностями фрагмента и предоставленным context `op_data.`
 
@@ -864,7 +864,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5Dchunk_iter`](../../docs/core_catalog/bindings/document.lm2#L50471):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dchunk_iter(input_dset_id input_dxpl_id input_cb input_op_data)
+  document.hdf5\hdf5\H5Dchunk_iter(input_dset_id input_dxpl_id input_cb input_op_data)
   ```
 
   <details>
@@ -903,12 +903,12 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Dget_chunk_index_type`](../../docs/core_catalog/bindings/document.lm2#L51983)
+- [`document.hdf5\H5Dget_chunk_index_type`](../../docs/core_catalog/bindings/document.lm2#L51983)
 
   **Форма вызова [`H5Dget_chunk_index_type`](../../docs/core_catalog/bindings/document.lm2#L51983):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dget_chunk_index_type(input_did input_idx_type)
+  document.hdf5\hdf5\H5Dget_chunk_index_type(input_did input_idx_type)
   ```
 
   **Реализация C:** [H5D.c:2177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=ru#line-2177)
@@ -921,7 +921,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Dget_chunk_info`](../../docs/core_catalog/bindings/document.lm2#L50827)
+- [`document.hdf5\H5Dget_chunk_info`](../../docs/core_catalog/bindings/document.lm2#L50827)
 
   ---------------------------------------------------------- H5Dget_chunk_info() извлекает координаты offset, offset, mask фильтра `filter_mask`, размер `size` и адрес адреса для dataset, указанного идентификатором `dset_id`, и фрагмента, указанного index `index.`. Этот фрагмент принадлежит набору фрагментов в указанном выделении. по `fspace_id.` Если запрошенный фрагмент не существует в файле, размер будет установлен на 0 и адрес #HADDR_UNDEF. Значение, указанное filter_mask, не будет изменено. `NULL` можно передать для любых parameter `out`.
 
@@ -930,7 +930,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5Dget_chunk_info`](../../docs/core_catalog/bindings/document.lm2#L50827):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dget_chunk_info(input_dset_id input_fspace_id input_chk_idx input_offset input_filter_mask input_addr input_size)
+  document.hdf5\hdf5\H5Dget_chunk_info(input_dset_id input_fspace_id input_chk_idx input_offset input_filter_mask input_addr input_size)
   ```
 
   <details>
@@ -960,7 +960,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Dget_chunk_info_by_coord`](../../docs/core_catalog/bindings/document.lm2#L53266)
+- [`document.hdf5\H5Dget_chunk_info_by_coord`](../../docs/core_catalog/bindings/document.lm2#L53266)
 
   ------------------------------------------------------------------------- H5Dget_chunk_info_by_coord() извлекает `filter_mask`, `size`,  и `addr` для фрагмента dataset, указанного `dset_id`, используя координаты, указанные `offset.`.
 
@@ -969,7 +969,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5Dget_chunk_info_by_coord`](../../docs/core_catalog/bindings/document.lm2#L53266):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dget_chunk_info_by_coord(input_dset_id input_offset input_filter_mask input_addr input_size)
+  document.hdf5\hdf5\H5Dget_chunk_info_by_coord(input_dset_id input_offset input_filter_mask input_addr input_size)
   ```
 
   <details>
@@ -995,7 +995,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Dget_chunk_storage_size`](../../docs/core_catalog/bindings/document.lm2#L53244)
+- [`document.hdf5\H5Dget_chunk_storage_size`](../../docs/core_catalog/bindings/document.lm2#L53244)
 
   ------------------------------------------------------------------------- H5Dget_chunk_storage_size() возвращает размер в byte, выделенный в файле для фрагмента необработанных данных, как указано его логическим `offset` в dataset `dset_id.`. Размер возвращается в `chunk_nbytes.`. Это размер сжатых данных, если фрагмент фильтруется, и размер может быть нулевым, если для него еще не выделено storage. dataset.
 
@@ -1004,7 +1004,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5Dget_chunk_storage_size`](../../docs/core_catalog/bindings/document.lm2#L53244):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dget_chunk_storage_size(input_dset_id input_offset input_chunk_bytes)
+  document.hdf5\hdf5\H5Dget_chunk_storage_size(input_dset_id input_offset input_chunk_bytes)
   ```
 
   <details>
@@ -1024,7 +1024,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Dget_num_chunks`](../../docs/core_catalog/bindings/document.lm2#L50977)
+- [`document.hdf5\H5Dget_num_chunks`](../../docs/core_catalog/bindings/document.lm2#L50977)
 
   ------------------------------------------------------------------------- H5Dget_num_chunks() извлекает количество фрагментов в наборе выбранных элементов, указанных `fspace_id`, для dataset, указанного идентификатором `dset_id.`. Если \p fspace_id равно #H5S_ALL, function получит общее количество фрагментов, сохраненных для dataset.
 
@@ -1033,7 +1033,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5Dget_num_chunks`](../../docs/core_catalog/bindings/document.lm2#L50977):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dget_num_chunks(input_dset_id input_fspace_id input_nchunks)
+  document.hdf5\hdf5\H5Dget_num_chunks(input_dset_id input_fspace_id input_nchunks)
   ```
 
   <a id="worked-capi_b4f86ceac6ec246b"></a>
@@ -1042,7 +1042,7 @@ Dataset связывает значения с типом элемента и da
   Проверим ответ HDF5 после `H5Dget_num_chunks`.
 
   ```lm2
-  status :document\hdf5\hdf5\herr_t document\hdf5\hdf5\H5Dget_num_chunks(dset_id fspace_id nchunks)
+  status :document.hdf5\hdf5\herr_t document.hdf5\hdf5\H5Dget_num_chunks(dset_id fspace_id nchunks)
   failed :int (status < 0)
   ```
 
@@ -1069,7 +1069,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Dopen1`](../../docs/core_catalog/bindings/document.lm2#L46964)
+- [`document.hdf5\H5Dopen1`](../../docs/core_catalog/bindings/document.lm2#L46964)
 
   ---------------------------------------------------------- H5Dopen1() открывает существующий dataset для доступа в месте, указанном `loc_id.` `loc_id` , это может быть файл, группа, dataset, именованный datatype или атрибут. Если для loc_id указан атрибут, dataset или именованный datatype, то dataset будет открыт в том месте, где прикреплен атрибут, dataset или именованный datatype. name — это имя dataset, которое используется для идентификации dataset в файле.
 
@@ -1085,7 +1085,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5Dopen1`](../../docs/core_catalog/bindings/document.lm2#L46964):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dopen1(input_loc_id input_name)
+  document.hdf5\hdf5\H5Dopen1(input_loc_id input_name)
   ```
 
   <details>
@@ -1116,7 +1116,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Dopen2`](../../docs/core_catalog/bindings/document.lm2#L48828)
+- [`document.hdf5\H5Dopen2`](../../docs/core_catalog/bindings/document.lm2#L48828)
 
   -------------------------------------------------------------------------- H5Dopen2() открывает существующий dataset, указанный идентификатором местоположения и именем, `loc_id` и `name` соответственно.
 
@@ -1131,7 +1131,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5Dopen2`](../../docs/core_catalog/bindings/document.lm2#L48828):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dopen2(input_loc_id input_name input_dapl_id)
+  document.hdf5\hdf5\H5Dopen2(input_loc_id input_name input_dapl_id)
   ```
 
   <details>
@@ -1162,7 +1162,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Dopen_async`](../../docs/core_catalog/bindings/document.lm2#L44154)
+- [`document.hdf5\H5Dopen_async`](../../docs/core_catalog/bindings/document.lm2#L44154)
 
   ------------------------------------------------------------------------- function: H5Dopen_async
 
@@ -1174,7 +1174,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5Dopen_async`](../../docs/core_catalog/bindings/document.lm2#L44154):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dopen_async(input_app_file input_app_func input_app_line input_loc_id input_name input_dapl_id input_es_id)
+  document.hdf5\hdf5\H5Dopen_async(input_app_file input_app_func input_app_line input_loc_id input_name input_dapl_id input_es_id)
   ```
 
   <details>
@@ -1194,7 +1194,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Dread_chunk1`](../../docs/core_catalog/bindings/document.lm2#L50935)
+- [`document.hdf5\H5Dread_chunk1`](../../docs/core_catalog/bindings/document.lm2#L50935)
 
   ------------------------------------------------------------------------- H5Dread_chunk1() считывает фрагмент необработанных данных, как указано его логическим offset `offset` в фрагментированном dataset `dset_id` из dataset в файле в buffer memory приложения `buf.` Данные в `buf` считываются непосредственно из файла, минуя внутренние данные библиотеки. перекачивающий трубопровод, включая фильтры.
 
@@ -1205,7 +1205,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5Dread_chunk1`](../../docs/core_catalog/bindings/document.lm2#L50935):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dread_chunk1(input_dset_id input_dxpl_id input_offset input_filters input_buf)
+  document.hdf5\hdf5\H5Dread_chunk1(input_dset_id input_dxpl_id input_offset input_filters input_buf)
   ```
 
   <details>
@@ -1240,7 +1240,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Dread_chunk2`](../../docs/core_catalog/bindings/document.lm2#L50959)
+- [`document.hdf5\H5Dread_chunk2`](../../docs/core_catalog/bindings/document.lm2#L50959)
 
   ------------------------------------------------------------------------- H5Dread_chunk2() считывает фрагмент необработанных данных, как указано его логическим offset `offset` в фрагментированном dataset `dset_id` из dataset в файле в buffer memory приложения `buf.` Данные в `buf` считываются непосредственно из файла, минуя внутренние данные библиотеки. перекачивающий трубопровод, включая фильтры.
 
@@ -1249,7 +1249,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5Dread_chunk2`](../../docs/core_catalog/bindings/document.lm2#L50959):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dread_chunk2(input_dset_id input_dxpl_id input_offset input_filters input_buf input_buf_size)
+  document.hdf5\hdf5\H5Dread_chunk2(input_dset_id input_dxpl_id input_offset input_filters input_buf input_buf_size)
   ```
 
   <details>
@@ -1284,7 +1284,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Dwrite_chunk`](../../docs/core_catalog/bindings/document.lm2#L51130)
+- [`document.hdf5\H5Dwrite_chunk`](../../docs/core_catalog/bindings/document.lm2#L51130)
 
   ------------------------------------------------------------------------- H5Dwrite_chunk() записывает фрагмент необработанных данных, как указано его логическим offset `offset`, в фрагментированный dataset `dset_id` из buffer memory приложения `buf` в dataset в файле. Обычно данные в `buf` предварительно обрабатываются в memory с помощью специального преобразования, например сжатия. Чанк обойдет внутренний конвейер передачи данных библиотеки, включая фильтры, и будет записан непосредственно в файл. С помощью этой function можно записать только один фрагмент.
 
@@ -1297,7 +1297,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5Dwrite_chunk`](../../docs/core_catalog/bindings/document.lm2#L51130):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dwrite_chunk(input_dset_id input_dxpl_id input_filters input_offset input_data_size input_buf)
+  document.hdf5\hdf5\H5Dwrite_chunk(input_dset_id input_dxpl_id input_filters input_offset input_data_size input_buf)
   ```
 
   <details>
@@ -1344,7 +1344,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5dont_atexit`](../../docs/core_catalog/bindings/document.lm2#L58241)
+- [`document.hdf5\H5dont_atexit`](../../docs/core_catalog/bindings/document.lm2#L58241)
 
   ------------------------------------------------------------------------- function: H5dont_atexit
 
@@ -1357,7 +1357,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5dont_atexit`](../../docs/core_catalog/bindings/document.lm2#L58241):**
 
   ```lm2
-  document\hdf5\hdf5\H5dont_atexit()
+  document.hdf5\hdf5\H5dont_atexit()
   ```
 
   <details>
@@ -1391,7 +1391,7 @@ Dataset связывает значения с типом элемента и da
 | `operator_data` | Callback обхода/преобразования и передаваемое ему пользовательское состояние. Callback получает сведения о текущем объекте по своему контракту. |
 | `buf`, `fill`, `fill_type_id`, `buf_type_id`, `size` | Данные чтения/записи или значение заполнения с отдельными типами. Read заполняет назначение, write получает источник; размеры буфера и объём элемента учитываются отдельно. |
 
-- [`document\hdf5\H5Dfill`](../../docs/core_catalog/bindings/document.lm2#L45387)
+- [`document.hdf5\H5Dfill`](../../docs/core_catalog/bindings/document.lm2#L45387)
 
   ---------------------------------------------------------- H5Dfill() заполняет выделенное dataspace `space_id` в memory значением заполнения, указанным в `fill.`. Если `fill` равно NULL, используется значение заполнения 0 (ноль).
 
@@ -1400,7 +1400,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5Dfill`](../../docs/core_catalog/bindings/document.lm2#L45387):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dfill(input_fill input_fill_type_id input_buf input_buf_type_id input_space_id)
+  document.hdf5\hdf5\H5Dfill(input_fill input_fill_type_id input_buf input_buf_type_id input_space_id)
   ```
 
   <details>
@@ -1438,7 +1438,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Diterate`](../../docs/core_catalog/bindings/document.lm2#L56970)
+- [`document.hdf5\H5Diterate`](../../docs/core_catalog/bindings/document.lm2#L56970)
 
   -------------------------------------------------------------------------- H5Diterate() перебирает все элементы данных в buffer memory `buf`, выполняя callback op один раз для каждого такого элемента данных.
 
@@ -1451,7 +1451,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5Diterate`](../../docs/core_catalog/bindings/document.lm2#L56970):**
 
   ```lm2
-  document\hdf5\hdf5\H5Diterate(input_buf input_type_id input_space_id input_op input_operator_data)
+  document.hdf5\hdf5\H5Diterate(input_buf input_type_id input_space_id input_op input_operator_data)
   ```
 
   <details>
@@ -1508,7 +1508,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Dread`](../../docs/core_catalog/bindings/document.lm2#L50746)
+- [`document.hdf5\H5Dread`](../../docs/core_catalog/bindings/document.lm2#L50746)
 
   ---------------------------------------------------------- H5Dread() считывает dataset, указанный его идентификатором dset_id, из файла в buffer memory приложения \p buf. Свойства передачи данных определяются argument \p dxpl_id. datatype memory (частичного) dataset идентифицируется идентификатором `mem_type_id.`. Часть dataset для чтения определяется `mem_space_id` и \p file_space_id.
 
@@ -1517,7 +1517,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5Dread`](../../docs/core_catalog/bindings/document.lm2#L50746):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dread(input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf)
+  document.hdf5\hdf5\H5Dread(input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf)
   ```
 
   <details>
@@ -1591,12 +1591,12 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Dread_async`](../../docs/core_catalog/bindings/document.lm2#L44834)
+- [`document.hdf5\H5Dread_async`](../../docs/core_catalog/bindings/document.lm2#L44834)
 
   **Форма вызова [`H5Dread_async`](../../docs/core_catalog/bindings/document.lm2#L44834):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dread_async(input_app_file input_app_func input_app_line input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf input_es_id)
+  document.hdf5\hdf5\H5Dread_async(input_app_file input_app_func input_app_line input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf input_es_id)
   ```
 
   **Реализация C:** [H5D.c:1067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=ru#line-1067)
@@ -1609,7 +1609,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Dread_multi`](../../docs/core_catalog/bindings/document.lm2#L58067)
+- [`document.hdf5\H5Dread_multi`](../../docs/core_catalog/bindings/document.lm2#L58067)
 
   ------------------------------------------------------------------------- H5Dread_multi() считывает данные из dataset `count`, идентификаторы которых указаны в array `dset_id`, из файла в несколько buffer memory приложения, перечисленных в array `buf`.
 
@@ -1618,7 +1618,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5Dread_multi`](../../docs/core_catalog/bindings/document.lm2#L58067):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dread_multi(input_count input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf)
+  document.hdf5\hdf5\H5Dread_multi(input_count input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf)
   ```
 
   <details>
@@ -1646,12 +1646,12 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Dread_multi_async`](../../docs/core_catalog/bindings/document.lm2#L45092)
+- [`document.hdf5\H5Dread_multi_async`](../../docs/core_catalog/bindings/document.lm2#L45092)
 
   **Форма вызова [`H5Dread_multi_async`](../../docs/core_catalog/bindings/document.lm2#L45092):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dread_multi_async(input_app_file input_app_func input_app_line input_count input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf input_es_id)
+  document.hdf5\hdf5\H5Dread_multi_async(input_app_file input_app_func input_app_line input_count input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf input_es_id)
   ```
 
   **Реализация C:** [H5D.c:1139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=ru#line-1139)
@@ -1664,7 +1664,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Dvlen_get_buf_size`](../../docs/core_catalog/bindings/document.lm2#L50801)
+- [`document.hdf5\H5Dvlen_get_buf_size`](../../docs/core_catalog/bindings/document.lm2#L50801)
 
   ------------------------------------------------------------------------- H5Dvlen_get_buf_size() определяет количество byte, необходимое для хранения данных VL из dataset, используя \p space_id для выбора в dataset на диске и \p type_id для представления данных VL в memory. size возвращается с количеством byte, необходимых для хранения данных VL в memory.
 
@@ -1673,7 +1673,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5Dvlen_get_buf_size`](../../docs/core_catalog/bindings/document.lm2#L50801):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dvlen_get_buf_size(input_dset_id input_type_id input_space_id input_size)
+  document.hdf5\hdf5\H5Dvlen_get_buf_size(input_dset_id input_type_id input_space_id input_size)
   ```
 
   <details>
@@ -1693,7 +1693,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Dvlen_reclaim`](../../docs/core_catalog/bindings/document.lm2#L50764)
+- [`document.hdf5\H5Dvlen_reclaim`](../../docs/core_catalog/bindings/document.lm2#L50764)
 
   -------------------------------------------------------------------------- H5Dvlen_reclaim() освобождает buffer memory, созданные для хранения datatype VL.
 
@@ -1708,7 +1708,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5Dvlen_reclaim`](../../docs/core_catalog/bindings/document.lm2#L50764):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dvlen_reclaim(input_type_id input_space_id input_dxpl_id input_buf)
+  document.hdf5\hdf5\H5Dvlen_reclaim(input_type_id input_space_id input_dxpl_id input_buf)
   ```
 
   <a id="worked-capi_311b16c29a2c052b"></a>
@@ -1717,7 +1717,7 @@ Dataset связывает значения с типом элемента и da
   Проверим ответ HDF5 после `H5Dvlen_reclaim`.
 
   ```lm2
-  status :document\hdf5\hdf5\herr_t document\hdf5\hdf5\H5Dvlen_reclaim(type_id space_id dxpl_id buf)
+  status :document.hdf5\hdf5\herr_t document.hdf5\hdf5\H5Dvlen_reclaim(type_id space_id dxpl_id buf)
   failed :int (status < 0)
   ```
 
@@ -1753,7 +1753,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Dwrite`](../../docs/core_catalog/bindings/document.lm2#L50725)
+- [`document.hdf5\H5Dwrite`](../../docs/core_catalog/bindings/document.lm2#L50725)
 
   ---------------------------------------------------------- H5Dwrite() записывает (частичный) dataset, указанный его идентификатором `dset_id`, из buffer memory приложения \p buf в файл. Свойства передачи данных определяются argument `dxpl_id.`. datatype memory (частичного) dataset идентифицируется идентификатором `mem_type_id.`. Часть dataset для записи определяется `mem_space_id` и `file_space_id.`.
 
@@ -1766,7 +1766,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5Dwrite`](../../docs/core_catalog/bindings/document.lm2#L50725):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dwrite(input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf)
+  document.hdf5\hdf5\H5Dwrite(input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf)
   ```
 
   <details>
@@ -1879,25 +1879,25 @@ Dataset связывает значения с типом элемента и da
   Hdf5Dataset:
       return: int
       run:
-          dimensions :[1]document\hdf5\hdf5\hsize_t [3]
+          dimensions :[1]document.hdf5\hdf5\hsize_t [3]
           [3]int:
               input := [2, 4, 8]
               output
-          file :document\hdf5\hdf5\hid_t document\hdf5\H5Fcreate("samples.h5", Hdf5Native\H5F_ACC_TRUNC(), Hdf5Native\H5P_DEFAULT(), Hdf5Native\H5P_DEFAULT())
+          file :document.hdf5\hdf5\hid_t document.hdf5\H5Fcreate("samples.h5", Hdf5Native\H5F_ACC_TRUNC(), Hdf5Native\H5P_DEFAULT(), Hdf5Native\H5P_DEFAULT())
           Standard\assert(file >= 0)
-          space :document\hdf5\hdf5\hid_t document\hdf5\H5Screate_simple(1, @dimensions[0], 0)
+          space :document.hdf5\hdf5\hid_t document.hdf5\H5Screate_simple(1, @dimensions[0], 0)
           Standard\assert(space >= 0)
-          dataset :document\hdf5\hdf5\hid_t document\hdf5\H5Dcreate2(file, "samples", Hdf5Native\H5T_STD_I32LE(), space, Hdf5Native\H5P_DEFAULT(), Hdf5Native\H5P_DEFAULT(), Hdf5Native\H5P_DEFAULT())
+          dataset :document.hdf5\hdf5\hid_t document.hdf5\H5Dcreate2(file, "samples", Hdf5Native\H5T_STD_I32LE(), space, Hdf5Native\H5P_DEFAULT(), Hdf5Native\H5P_DEFAULT(), Hdf5Native\H5P_DEFAULT())
           Standard\assert(dataset >= 0)
-          Standard\assert(document\hdf5\H5Dwrite(dataset, Hdf5Native\H5T_NATIVE_INT(), Hdf5Native\H5S_ALL(), Hdf5Native\H5S_ALL(), Hdf5Native\H5P_DEFAULT(), @input[0]) >= 0)
-          Standard\assert(document\hdf5\H5Dclose(dataset) >= 0 && document\hdf5\H5Sclose(space) >= 0 && document\hdf5\H5Fclose(file) >= 0)
-          file := document\hdf5\H5Fopen("samples.h5", Hdf5Native\H5F_ACC_RDONLY(), Hdf5Native\H5P_DEFAULT())
+          Standard\assert(document.hdf5\H5Dwrite(dataset, Hdf5Native\H5T_NATIVE_INT(), Hdf5Native\H5S_ALL(), Hdf5Native\H5S_ALL(), Hdf5Native\H5P_DEFAULT(), @input[0]) >= 0)
+          Standard\assert(document.hdf5\H5Dclose(dataset) >= 0 && document.hdf5\H5Sclose(space) >= 0 && document.hdf5\H5Fclose(file) >= 0)
+          file := document.hdf5\H5Fopen("samples.h5", Hdf5Native\H5F_ACC_RDONLY(), Hdf5Native\H5P_DEFAULT())
           Standard\assert(file >= 0)
-          dataset := document\hdf5\H5Dopen2(file, "samples", Hdf5Native\H5P_DEFAULT())
+          dataset := document.hdf5\H5Dopen2(file, "samples", Hdf5Native\H5P_DEFAULT())
           Standard\assert(dataset >= 0)
-          Standard\assert(document\hdf5\H5Dread(dataset, Hdf5Native\H5T_NATIVE_INT(), Hdf5Native\H5S_ALL(), Hdf5Native\H5S_ALL(), Hdf5Native\H5P_DEFAULT(), @output[0]) >= 0)
+          Standard\assert(document.hdf5\H5Dread(dataset, Hdf5Native\H5T_NATIVE_INT(), Hdf5Native\H5S_ALL(), Hdf5Native\H5S_ALL(), Hdf5Native\H5P_DEFAULT(), @output[0]) >= 0)
           Standard\assert(Standard\memcmp(@input[0], @output[0], 3 * sizeof(input[0])) = 0)
-          Standard\assert(document\hdf5\H5Dclose(dataset) >= 0 && document\hdf5\H5Fclose(file) >= 0 && Standard\remove("samples.h5") = 0)
+          Standard\assert(document.hdf5\H5Dclose(dataset) >= 0 && document.hdf5\H5Fclose(file) >= 0 && Standard\remove("samples.h5") = 0)
           Standard\puts("HDF5 samples: 2, 4, 8")
           return: 0
   ```
@@ -1906,7 +1906,7 @@ Dataset связывает значения с типом элемента и da
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_hdf5_dataset.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_hdf5_dataset.lm3&lang=ru&ref=main#line-1)
 
-- [`document\hdf5\H5Dwrite_async`](../../docs/core_catalog/bindings/document.lm2#L44805)
+- [`document.hdf5\H5Dwrite_async`](../../docs/core_catalog/bindings/document.lm2#L44805)
 
   ------------------------------------------------------------------------- function: H5Dwrite_async
 
@@ -1917,7 +1917,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5Dwrite_async`](../../docs/core_catalog/bindings/document.lm2#L44805):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dwrite_async(input_app_file input_app_func input_app_line input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf input_es_id)
+  document.hdf5\hdf5\H5Dwrite_async(input_app_file input_app_func input_app_line input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf input_es_id)
   ```
 
   <details>
@@ -1937,7 +1937,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Dwrite_multi`](../../docs/core_catalog/bindings/document.lm2#L58043)
+- [`document.hdf5\H5Dwrite_multi`](../../docs/core_catalog/bindings/document.lm2#L58043)
 
   ------------------------------------------------------------------------- H5Dwrite_multi() записывает данные в dataset `count`, идентификаторы которых указаны в array `dset_id`, из нескольких buffer memory приложения, перечисленных в array `buf`.
 
@@ -1950,7 +1950,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5Dwrite_multi`](../../docs/core_catalog/bindings/document.lm2#L58043):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dwrite_multi(input_count input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf)
+  document.hdf5\hdf5\H5Dwrite_multi(input_count input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf)
   ```
 
   <details>
@@ -1984,7 +1984,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Dwrite_multi_async`](../../docs/core_catalog/bindings/document.lm2#L45127)
+- [`document.hdf5\H5Dwrite_multi_async`](../../docs/core_catalog/bindings/document.lm2#L45127)
 
   ------------------------------------------------------------------------- function: H5Dwrite_multi_async
 
@@ -1995,7 +1995,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5Dwrite_multi_async`](../../docs/core_catalog/bindings/document.lm2#L45127):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dwrite_multi_async(input_app_file input_app_func input_app_line input_count input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf input_es_id)
+  document.hdf5\hdf5\H5Dwrite_multi_async(input_app_file input_app_func input_app_line input_count input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf input_es_id)
   ```
 
   <details>
@@ -2027,7 +2027,7 @@ Dataset связывает значения с типом элемента и da
 | `op_data` | Callback обхода/преобразования и передаваемое ему пользовательское состояние. Callback получает сведения о текущем объекте по своему контракту. |
 | `src_buf`, `dst_buf`, `size`, `dst_buf_size` | Данные чтения/записи или значение заполнения с отдельными типами. Read заполняет назначение, write получает источник; размеры буфера и объём элемента учитываются отдельно. |
 
-- [`document\hdf5\H5Dclose`](../../docs/core_catalog/bindings/document.lm2#L41656)
+- [`document.hdf5\H5Dclose`](../../docs/core_catalog/bindings/document.lm2#L41656)
 
   ------------------------------------------------------------------------- function: H5Dclose
 
@@ -2038,7 +2038,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5Dclose`](../../docs/core_catalog/bindings/document.lm2#L41656):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dclose(input_dset_id)
+  document.hdf5\hdf5\H5Dclose(input_dset_id)
   ```
 
   <details>
@@ -2058,7 +2058,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Dclose_async`](../../docs/core_catalog/bindings/document.lm2#L44504)
+- [`document.hdf5\H5Dclose_async`](../../docs/core_catalog/bindings/document.lm2#L44504)
 
   ------------------------------------------------------------------------- function: H5Dclose_async
 
@@ -2069,7 +2069,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5Dclose_async`](../../docs/core_catalog/bindings/document.lm2#L44504):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dclose_async(input_app_file input_app_func input_app_line input_dset_id input_es_id)
+  document.hdf5\hdf5\H5Dclose_async(input_app_file input_app_func input_app_line input_dset_id input_es_id)
   ```
 
   <details>
@@ -2089,7 +2089,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Dcreate1`](../../docs/core_catalog/bindings/document.lm2#L49194)
+- [`document.hdf5\H5Dcreate1`](../../docs/core_catalog/bindings/document.lm2#L49194)
 
   ------------------------------------------------------------------------- H5Dcreate1() создает dataset с именем `name` в местоположении, указанном идентификатором `loc_id.` `loc_id` , который может быть файлом, группой, dataset, именованным datatype или атрибутом. Если для `loc_id` указан атрибут, dataset или именованный datatype, то dataset будет создан в том месте, где прикреплен атрибут, dataset или именованный datatype.
 
@@ -2106,7 +2106,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5Dcreate1`](../../docs/core_catalog/bindings/document.lm2#L49194):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dcreate1(input_loc_id input_name input_type_id input_space_id input_dcpl_id)
+  document.hdf5\hdf5\H5Dcreate1(input_loc_id input_name input_type_id input_space_id input_dcpl_id)
   ```
 
   <details>
@@ -2155,7 +2155,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Dcreate2`](../../docs/core_catalog/bindings/document.lm2#L49289)
+- [`document.hdf5\H5Dcreate2`](../../docs/core_catalog/bindings/document.lm2#L49289)
 
   ------------------------------------------------------------------------- H5Dcreate2() создает новый dataset с именем `name` в месте, указанном `loc_id`, и связывает постоянные и начальные постоянные свойства с этим dataset, включая datatype `dtype_id`, dataspace `space_id` и другие свойства, указанные в списке свойств создания dataset. `dcpl_id` и список свойств доступа `dapl_id` соответственно. После создания dataset открывается для доступа.
 
@@ -2170,7 +2170,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5Dcreate2`](../../docs/core_catalog/bindings/document.lm2#L49289):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dcreate2(input_loc_id input_name input_type_id input_space_id input_lcpl_id input_dcpl_id input_dapl_id)
+  document.hdf5\hdf5\H5Dcreate2(input_loc_id input_name input_type_id input_space_id input_lcpl_id input_dcpl_id input_dapl_id)
   ```
 
   <details>
@@ -2212,7 +2212,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Dcreate_anon`](../../docs/core_catalog/bindings/document.lm2#L42141)
+- [`document.hdf5\H5Dcreate_anon`](../../docs/core_catalog/bindings/document.lm2#L42141)
 
   -------------------------------------------------------------------------- loc_id может указывать файл, группу, dataset, именованный datatype или атрибут. Если указан атрибут, dataset или именованный datatype, то dataset будет создан в том месте, где прикреплен атрибут, dataset или именованный datatype.
 
@@ -2225,7 +2225,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5Dcreate_anon`](../../docs/core_catalog/bindings/document.lm2#L42141):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dcreate_anon(input_loc_id input_type_id input_space_id input_dcpl_id input_dapl_id)
+  document.hdf5\hdf5\H5Dcreate_anon(input_loc_id input_type_id input_space_id input_dcpl_id input_dapl_id)
   ```
 
   <details>
@@ -2260,7 +2260,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Dcreate_async`](../../docs/core_catalog/bindings/document.lm2#L43969)
+- [`document.hdf5\H5Dcreate_async`](../../docs/core_catalog/bindings/document.lm2#L43969)
 
   ------------------------------------------------------------------------- function: H5Dcreate_async
 
@@ -2272,7 +2272,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5Dcreate_async`](../../docs/core_catalog/bindings/document.lm2#L43969):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dcreate_async(input_app_file input_app_func input_app_line input_loc_id input_name input_type_id input_space_id input_lcpl_id input_dcpl_id input_dapl_id input_es_id)
+  document.hdf5\hdf5\H5Dcreate_async(input_app_file input_app_func input_app_line input_loc_id input_name input_type_id input_space_id input_lcpl_id input_dcpl_id input_dapl_id input_es_id)
   ```
 
   <details>
@@ -2292,7 +2292,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Ddebug`](../../docs/core_catalog/bindings/document.lm2#L41663)
+- [`document.hdf5\H5Ddebug`](../../docs/core_catalog/bindings/document.lm2#L41663)
 
   Внутренние процедуры API
 
@@ -2303,7 +2303,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5Ddebug`](../../docs/core_catalog/bindings/document.lm2#L41663):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ddebug(input_dset_id)
+  document.hdf5\hdf5\H5Ddebug(input_dset_id)
   ```
 
   <details>
@@ -2326,7 +2326,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Dextend`](../../docs/core_catalog/bindings/document.lm2#L50342)
+- [`document.hdf5\H5Dextend`](../../docs/core_catalog/bindings/document.lm2#L50342)
 
   -------------------------------------------------------------------------- H5Dextend() проверяет, что dataset имеет размер не менее `size`, расширяя его при необходимости. Длина `size` такая же, как длина dataspace изменяемого dataset.
 
@@ -2341,7 +2341,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5Dextend`](../../docs/core_catalog/bindings/document.lm2#L50342):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dextend(input_dset_id input_size)
+  document.hdf5\hdf5\H5Dextend(input_dset_id input_size)
   ```
 
   <details>
@@ -2379,7 +2379,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Dflush`](../../docs/core_catalog/bindings/document.lm2#L41671)
+- [`document.hdf5\H5Dflush`](../../docs/core_catalog/bindings/document.lm2#L41671)
 
   ------------------------------------------------------------------------- function: H5Dflush
 
@@ -2390,7 +2390,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5Dflush`](../../docs/core_catalog/bindings/document.lm2#L41671):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dflush(input_dset_id)
+  document.hdf5\hdf5\H5Dflush(input_dset_id)
   ```
 
   <details>
@@ -2410,7 +2410,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Dformat_convert`](../../docs/core_catalog/bindings/document.lm2#L41679)
+- [`document.hdf5\H5Dformat_convert`](../../docs/core_catalog/bindings/document.lm2#L41679)
 
   ------------------------------------------------------------------------- function: H5Dformat_convert (внутренняя)
 
@@ -2421,7 +2421,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5Dformat_convert`](../../docs/core_catalog/bindings/document.lm2#L41679):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dformat_convert(input_dset_id)
+  document.hdf5\hdf5\H5Dformat_convert(input_dset_id)
   ```
 
   <details>
@@ -2444,7 +2444,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Dgather`](../../docs/core_catalog/bindings/document.lm2#L50378)
+- [`document.hdf5\H5Dgather`](../../docs/core_catalog/bindings/document.lm2#L50378)
 
   ---------------------------------------------------------- H5Dgather() извлекает данные из выборки в предоставленном buffer src_buf и передает их предоставленной callback op в непрерывной форме.
 
@@ -2453,7 +2453,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5Dgather`](../../docs/core_catalog/bindings/document.lm2#L50378):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dgather(input_src_space_id input_src_buf input_type_id input_dst_buf_size input_dst_buf input_op input_op_data)
+  document.hdf5\hdf5\H5Dgather(input_src_space_id input_src_buf input_type_id input_dst_buf_size input_dst_buf input_op input_op_data)
   ```
 
   <details>
@@ -2490,7 +2490,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Dget_access_plist`](../../docs/core_catalog/bindings/document.lm2#L41608)
+- [`document.hdf5\H5Dget_access_plist`](../../docs/core_catalog/bindings/document.lm2#L41608)
 
   ------------------------------------------------------------------------- function: H5Dget_access_plist
 
@@ -2503,7 +2503,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5Dget_access_plist`](../../docs/core_catalog/bindings/document.lm2#L41608):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dget_access_plist(input_dset_id)
+  document.hdf5\hdf5\H5Dget_access_plist(input_dset_id)
   ```
 
   <details>
@@ -2529,7 +2529,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Dget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L41616)
+- [`document.hdf5\H5Dget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L41616)
 
   ------------------------------------------------------------------------- function: H5Dget_create_plist
 
@@ -2542,7 +2542,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5Dget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L41616):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dget_create_plist(input_dset_id)
+  document.hdf5\hdf5\H5Dget_create_plist(input_dset_id)
   ```
 
   <details>
@@ -2562,7 +2562,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Dget_offset`](../../docs/core_catalog/bindings/document.lm2#L41644)
+- [`document.hdf5\H5Dget_offset`](../../docs/core_catalog/bindings/document.lm2#L41644)
 
   ------------------------------------------------------------------------- function: H5Dget_offset
 
@@ -2575,7 +2575,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5Dget_offset`](../../docs/core_catalog/bindings/document.lm2#L41644):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dget_offset(input_dset_id)
+  document.hdf5\hdf5\H5Dget_offset(input_dset_id)
   ```
 
   <details>
@@ -2595,7 +2595,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Dget_space`](../../docs/core_catalog/bindings/document.lm2#L41624)
+- [`document.hdf5\H5Dget_space`](../../docs/core_catalog/bindings/document.lm2#L41624)
 
   ------------------------------------------------------------------------- function: H5Dget_space
 
@@ -2608,7 +2608,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5Dget_space`](../../docs/core_catalog/bindings/document.lm2#L41624):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dget_space(input_dset_id)
+  document.hdf5\hdf5\H5Dget_space(input_dset_id)
   ```
 
   <details>
@@ -2628,7 +2628,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Dget_space_async`](../../docs/core_catalog/bindings/document.lm2#L44525)
+- [`document.hdf5\H5Dget_space_async`](../../docs/core_catalog/bindings/document.lm2#L44525)
 
   ------------------------------------------------------------------------- function: H5Dget_space_async
 
@@ -2641,7 +2641,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5Dget_space_async`](../../docs/core_catalog/bindings/document.lm2#L44525):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dget_space_async(input_app_file input_app_func input_app_line input_dset_id input_es_id)
+  document.hdf5\hdf5\H5Dget_space_async(input_app_file input_app_func input_app_line input_dset_id input_es_id)
   ```
 
   <details>
@@ -2661,7 +2661,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Dget_space_status`](../../docs/core_catalog/bindings/document.lm2#L52078)
+- [`document.hdf5\H5Dget_space_status`](../../docs/core_catalog/bindings/document.lm2#L52078)
 
   ---------------------------------------------------------- H5Dget_space_status() определяет, выделено ли место для dataset `dset_id.`
 
@@ -2670,7 +2670,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5Dget_space_status`](../../docs/core_catalog/bindings/document.lm2#L52078):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dget_space_status(input_dset_id input_allocation)
+  document.hdf5\hdf5\H5Dget_space_status(input_dset_id input_allocation)
   ```
 
   <details>
@@ -2694,7 +2694,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Dget_storage_size`](../../docs/core_catalog/bindings/document.lm2#L41702)
+- [`document.hdf5\H5Dget_storage_size`](../../docs/core_catalog/bindings/document.lm2#L41702)
 
   -------------------------------------------------------------------------- Для смежных dataset возвращаемый размер равен текущему выделенному размеру необработанных данных. Для нефильтрованных фрагментированных dataset возвращаемый размер равен количеству выделенных фрагментов, умноженному на размер фрагмента. Для отфильтрованных фрагментированных dataset возвращаемый размер — это пространство, необходимое для хранения отфильтрованных данных. Например, если используется фильтр сжатия, H5Dget_storage_size() вернет общее пространство, необходимое для хранения сжатых фрагментов.
 
@@ -2707,7 +2707,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5Dget_storage_size`](../../docs/core_catalog/bindings/document.lm2#L41702):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dget_storage_size(input_dset_id)
+  document.hdf5\hdf5\H5Dget_storage_size(input_dset_id)
   ```
 
   <a id="worked-capi_08a1add6458fb598"></a>
@@ -2717,10 +2717,10 @@ Dataset связывает значения с типом элемента и da
 
   ```lm2
   ReadH5DgetStorageSize:
-      dset_id :document\hdf5\hdf5\hid_t
-      return: document\hdf5\hdf5\hsize_t
+      dset_id :document.hdf5\hdf5\hid_t
+      return: document.hdf5\hdf5\hsize_t
       run:
-          return: document\hdf5\hdf5\H5Dget_storage_size(dset_id)
+          return: document.hdf5\hdf5\H5Dget_storage_size(dset_id)
   ```
 
   При вызове `run` получим значение типа `hsize_t`. Его можно передать следующему методу с таким же типом входа.
@@ -2751,7 +2751,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Dget_type`](../../docs/core_catalog/bindings/document.lm2#L41632)
+- [`document.hdf5\H5Dget_type`](../../docs/core_catalog/bindings/document.lm2#L41632)
 
   ------------------------------------------------------------------------- function: H5Dget_type
 
@@ -2764,7 +2764,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5Dget_type`](../../docs/core_catalog/bindings/document.lm2#L41632):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dget_type(input_dset_id)
+  document.hdf5\hdf5\H5Dget_type(input_dset_id)
   ```
 
   <details>
@@ -2784,7 +2784,7 @@ Dataset связывает значения с типом элемента и da
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Drefresh`](../../docs/core_catalog/bindings/document.lm2#L41687)
+- [`document.hdf5\H5Drefresh`](../../docs/core_catalog/bindings/document.lm2#L41687)
 
   ------------------------------------------------------------------------- function: H5Drefresh
 
@@ -2795,7 +2795,7 @@ Dataset связывает значения с типом элемента и da
   **Форма вызова [`H5Drefresh`](../../docs/core_catalog/bindings/document.lm2#L41687):**
 
   ```lm2
-  document\hdf5\hdf5\H5Drefresh(input_dset_id)
+  document.hdf5\hdf5\H5Drefresh(input_dset_id)
   ```
 
   <details>

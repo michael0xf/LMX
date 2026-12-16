@@ -19,8 +19,8 @@ A PCM frame contains one sample per channel. Sample format, channel count and sa
 
 ## Related groups
 
-- [Signal processing](audio-dsp.en.md) — `audio\dsp`.
-- [Data over audio](audio-modem.en.md) — `audio\modem`.
+- [Signal processing](audio-dsp.en.md) — `audio.dsp`.
+- [Data over audio](audio-modem.en.md) — `audio.modem`.
 
 ## Operations by purpose
 
@@ -58,14 +58,14 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 | `ppData`, `pDataSize` | Memory writers return the encoded buffer address and size here. |
 | `pMetadata`, `metadataCount` | WAV metadata array and its element count. |
 
-- [`audio\drwav_init_file_write`](../../docs/core_catalog/bindings/audio.lm2#L3321)
+- [`audio.drwav_init_file_write`](../../docs/core_catalog/bindings/audio.lm2#L3321)
 
   Helper for initializing a wave file for writing using stdio.
 
   **Call shape [`drwav_init_file_write`](../../docs/core_catalog/bindings/audio.lm2#L3321):**
 
   ```lm2
-  audio\dr_wav\drwav_init_file_write(input_pWav input_filename input_pFormat input_pAllocationCallbacks)
+  audio.dr_wav\drwav_init_file_write(input_pWav input_filename input_pFormat input_pAllocationCallbacks)
   ```
 
   <details>
@@ -87,12 +87,12 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drwav_init_file_write_sequential`](../../docs/core_catalog/bindings/audio.lm2#L3302)
+- [`audio.drwav_init_file_write_sequential`](../../docs/core_catalog/bindings/audio.lm2#L3302)
 
   **Call shape [`drwav_init_file_write_sequential`](../../docs/core_catalog/bindings/audio.lm2#L3302):**
 
   ```lm2
-  audio\dr_wav\drwav_init_file_write_sequential(input_pWav input_filename input_pFormat input_totalSampleCount input_pAllocationCallbacks)
+  audio.dr_wav\drwav_init_file_write_sequential(input_pWav input_filename input_pFormat input_totalSampleCount input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [dr_wav.h:5586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-5586) · [LMX adapter: audio.lm2:3286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3286)
@@ -105,12 +105,12 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drwav_init_file_write_sequential_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3282)
+- [`audio.drwav_init_file_write_sequential_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3282)
 
   **Call shape [`drwav_init_file_write_sequential_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3282):**
 
   ```lm2
-  audio\dr_wav\drwav_init_file_write_sequential_pcm_frames(input_pWav input_filename input_pFormat input_totalPCMFrameCount input_pAllocationCallbacks)
+  audio.dr_wav\drwav_init_file_write_sequential_pcm_frames(input_pWav input_filename input_pFormat input_totalPCMFrameCount input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [dr_wav.h:5591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-5591) · [LMX adapter: audio.lm2:3266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3266)
@@ -123,12 +123,12 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drwav_init_file_write_sequential_pcm_frames_w`](../../docs/core_catalog/bindings/audio.lm2#L3461)
+- [`audio.drwav_init_file_write_sequential_pcm_frames_w`](../../docs/core_catalog/bindings/audio.lm2#L3461)
 
   **Call shape [`drwav_init_file_write_sequential_pcm_frames_w`](../../docs/core_catalog/bindings/audio.lm2#L3461):**
 
   ```lm2
-  audio\dr_wav\drwav_init_file_write_sequential_pcm_frames_w(input_pWav input_filename input_pFormat input_totalPCMFrameCount input_pAllocationCallbacks)
+  audio.dr_wav\drwav_init_file_write_sequential_pcm_frames_w(input_pWav input_filename input_pFormat input_totalPCMFrameCount input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [dr_wav.h:5611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-5611) · [LMX adapter: audio.lm2:3445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3445)
@@ -141,12 +141,12 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drwav_init_file_write_sequential_w`](../../docs/core_catalog/bindings/audio.lm2#L3481)
+- [`audio.drwav_init_file_write_sequential_w`](../../docs/core_catalog/bindings/audio.lm2#L3481)
 
   **Call shape [`drwav_init_file_write_sequential_w`](../../docs/core_catalog/bindings/audio.lm2#L3481):**
 
   ```lm2
-  audio\dr_wav\drwav_init_file_write_sequential_w(input_pWav input_filename input_pFormat input_totalSampleCount input_pAllocationCallbacks)
+  audio.dr_wav\drwav_init_file_write_sequential_w(input_pWav input_filename input_pFormat input_totalSampleCount input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [dr_wav.h:5606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-5606) · [LMX adapter: audio.lm2:3465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3465)
@@ -159,12 +159,12 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drwav_init_file_write_w`](../../docs/core_catalog/bindings/audio.lm2#L3499)
+- [`audio.drwav_init_file_write_w`](../../docs/core_catalog/bindings/audio.lm2#L3499)
 
   **Call shape [`drwav_init_file_write_w`](../../docs/core_catalog/bindings/audio.lm2#L3499):**
 
   ```lm2
-  audio\dr_wav\drwav_init_file_write_w(input_pWav input_filename input_pFormat input_pAllocationCallbacks)
+  audio.dr_wav\drwav_init_file_write_w(input_pWav input_filename input_pFormat input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [dr_wav.h:5601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-5601) · [LMX adapter: audio.lm2:3486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3486)
@@ -177,14 +177,14 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drwav_init_memory_write`](../../docs/core_catalog/bindings/audio.lm2#L4126)
+- [`audio.drwav_init_memory_write`](../../docs/core_catalog/bindings/audio.lm2#L4126)
 
   Helper for initializing a writer which outputs data to a memory buffer.
 
   **Call shape [`drwav_init_memory_write`](../../docs/core_catalog/bindings/audio.lm2#L4126):**
 
   ```lm2
-  audio\dr_wav\drwav_init_memory_write(input_pWav input_ppData input_pDataSize input_pFormat input_pAllocationCallbacks)
+  audio.dr_wav\drwav_init_memory_write(input_pWav input_ppData input_pDataSize input_pFormat input_pAllocationCallbacks)
   ```
 
   <details>
@@ -220,7 +220,7 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
   MoreSystemsWavMemory:
       return: int
       run:
-          audio\dr_wav\drwav: writer reader
+          audio.dr_wav\drwav: writer reader
           DrWavNative\Format: format
           format\container := DrWavNative\drwav_container_riff()
           format\format := DrWavNative\DR_WAVE_FORMAT_PCM()
@@ -231,15 +231,15 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
           restored :[4]short
           bytes :@ 0
           size :size_t 0
-          Standard\assert(audio\dr_wav\drwav_init_memory_write(@writer @bytes @size @format 0))
-          Standard\assert(audio\dr_wav\drwav_write_pcm_frames(@writer 4 @samples[0]) = 4)
-          Standard\assert(audio\dr_wav\drwav_uninit(@writer) = DrWavNative\DRWAV_SUCCESS())
-          Standard\assert(audio\dr_wav\drwav_init_memory(@reader bytes size 0))
+          Standard\assert(audio.dr_wav\drwav_init_memory_write(@writer @bytes @size @format 0))
+          Standard\assert(audio.dr_wav\drwav_write_pcm_frames(@writer 4 @samples[0]) = 4)
+          Standard\assert(audio.dr_wav\drwav_uninit(@writer) = DrWavNative\DRWAV_SUCCESS())
+          Standard\assert(audio.dr_wav\drwav_init_memory(@reader bytes size 0))
           Standard\assert(reader\channels = 1 && reader\sampleRate = 8000 && reader\totalPCMFrameCount = 4)
-          Standard\assert(audio\dr_wav\drwav_read_pcm_frames_s16(@reader 4 @restored[0]) = 4)
+          Standard\assert(audio.dr_wav\drwav_read_pcm_frames_s16(@reader 4 @restored[0]) = 4)
           Standard\assert(Standard\memcmp(@samples[0] @restored[0] 8) = 0)
-          Standard\assert(audio\dr_wav\drwav_uninit(@reader) = DrWavNative\DRWAV_SUCCESS())
-          audio\dr_wav\drwav_free(bytes 0)
+          Standard\assert(audio.dr_wav\drwav_uninit(@reader) = DrWavNative\DRWAV_SUCCESS())
+          audio.dr_wav\drwav_free(bytes 0)
           Standard\puts("WAV: 8000 Hz mono, 4 samples preserved")
           return: 0
   ```
@@ -248,12 +248,12 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_wav_memory.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_wav_memory.lm3&lang=en&ref=main#line-1)
 
-- [`audio\drwav_init_memory_write_sequential`](../../docs/core_catalog/bindings/audio.lm2#L4104)
+- [`audio.drwav_init_memory_write_sequential`](../../docs/core_catalog/bindings/audio.lm2#L4104)
 
   **Call shape [`drwav_init_memory_write_sequential`](../../docs/core_catalog/bindings/audio.lm2#L4104):**
 
   ```lm2
-  audio\dr_wav\drwav_init_memory_write_sequential(input_pWav input_ppData input_pDataSize input_pFormat input_totalSampleCount input_pAllocationCallbacks)
+  audio.dr_wav\drwav_init_memory_write_sequential(input_pWav input_ppData input_pDataSize input_pFormat input_totalSampleCount input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [dr_wav.h:5826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-5826) · [LMX adapter: audio.lm2:4085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4085)
@@ -266,12 +266,12 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drwav_init_memory_write_sequential_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L4081)
+- [`audio.drwav_init_memory_write_sequential_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L4081)
 
   **Call shape [`drwav_init_memory_write_sequential_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L4081):**
 
   ```lm2
-  audio\dr_wav\drwav_init_memory_write_sequential_pcm_frames(input_pWav input_ppData input_pDataSize input_pFormat input_totalPCMFrameCount input_pAllocationCallbacks)
+  audio.dr_wav\drwav_init_memory_write_sequential_pcm_frames(input_pWav input_ppData input_pDataSize input_pFormat input_totalPCMFrameCount input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [dr_wav.h:5831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-5831) · [LMX adapter: audio.lm2:4062](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4062)
@@ -284,14 +284,14 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drwav_init_write`](../../docs/core_catalog/bindings/audio.lm2#L4031)
+- [`audio.drwav_init_write`](../../docs/core_catalog/bindings/audio.lm2#L4031)
 
   Initializes a pre-allocated drwav object for writing.
 
   **Call shape [`drwav_init_write`](../../docs/core_catalog/bindings/audio.lm2#L4031):**
 
   ```lm2
-  audio\dr_wav\drwav_init_write(input_pWav input_pFormat input_onWrite input_onSeek input_pUserData input_pAllocationCallbacks)
+  audio.dr_wav\drwav_init_write(input_pWav input_pFormat input_onWrite input_onSeek input_pUserData input_pAllocationCallbacks)
   ```
 
   <details>
@@ -326,12 +326,12 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drwav_init_write_sequential`](../../docs/core_catalog/bindings/audio.lm2#L3977)
+- [`audio.drwav_init_write_sequential`](../../docs/core_catalog/bindings/audio.lm2#L3977)
 
   **Call shape [`drwav_init_write_sequential`](../../docs/core_catalog/bindings/audio.lm2#L3977):**
 
   ```lm2
-  audio\dr_wav\drwav_init_write_sequential(input_pWav input_pFormat input_totalSampleCount input_onWrite input_pUserData input_pAllocationCallbacks)
+  audio.dr_wav\drwav_init_write_sequential(input_pWav input_pFormat input_totalSampleCount input_onWrite input_pUserData input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [dr_wav.h:4787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-4787) · [LMX adapter: audio.lm2:3958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3958)
@@ -344,12 +344,12 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drwav_init_write_sequential_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3954)
+- [`audio.drwav_init_write_sequential_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3954)
 
   **Call shape [`drwav_init_write_sequential_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3954):**
 
   ```lm2
-  audio\dr_wav\drwav_init_write_sequential_pcm_frames(input_pWav input_pFormat input_totalPCMFrameCount input_onWrite input_pUserData input_pAllocationCallbacks)
+  audio.dr_wav\drwav_init_write_sequential_pcm_frames(input_pWav input_pFormat input_totalPCMFrameCount input_onWrite input_pUserData input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [dr_wav.h:4796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-4796) · [LMX adapter: audio.lm2:3935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3935)
@@ -362,12 +362,12 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drwav_init_write_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L4006)
+- [`audio.drwav_init_write_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L4006)
 
   **Call shape [`drwav_init_write_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L4006):**
 
   ```lm2
-  audio\dr_wav\drwav_init_write_with_metadata(input_pWav input_pFormat input_onWrite input_onSeek input_pUserData input_pAllocationCallbacks input_pMetadata input_metadataCount)
+  audio.dr_wav\drwav_init_write_with_metadata(input_pWav input_pFormat input_onWrite input_onSeek input_pUserData input_pAllocationCallbacks input_pMetadata input_metadataCount)
   ```
 
   **Implementation in header:** [dr_wav.h:4805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-4805) · [LMX adapter: audio.lm2:3982](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3982)
@@ -380,14 +380,14 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drwav_target_write_size_bytes`](../../docs/core_catalog/bindings/audio.lm2#L3191)
+- [`audio.drwav_target_write_size_bytes`](../../docs/core_catalog/bindings/audio.lm2#L3191)
 
   Utility function to determine the target size of the entire data to be written (including all headers and chunks).
 
   **Call shape [`drwav_target_write_size_bytes`](../../docs/core_catalog/bindings/audio.lm2#L3191):**
 
   ```lm2
-  audio\dr_wav\drwav_target_write_size_bytes(input_pFormat input_totalFrameCount input_pMetadata input_metadataCount)
+  audio.dr_wav\drwav_target_write_size_bytes(input_pFormat input_totalFrameCount input_pMetadata input_metadataCount)
   ```
 
   <a id="worked-capi_e05e581e04562fc8"></a>
@@ -397,13 +397,13 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   ```lm2
   ReadDrwavTargetWriteSizeBytes:
-      const: pFormat :@audio\dr_wav\drwav_data_format
-      totalFrameCount :audio\dr_wav\drwav_uint64
-      pMetadata :@audio\dr_wav\drwav_metadata
-      metadataCount :audio\dr_wav\drwav_uint32
-      return: audio\dr_wav\drwav_uint64
+      const: pFormat :@audio.dr_wav\drwav_data_format
+      totalFrameCount :audio.dr_wav\drwav_uint64
+      pMetadata :@audio.dr_wav\drwav_metadata
+      metadataCount :audio.dr_wav\drwav_uint32
+      return: audio.dr_wav\drwav_uint64
       run:
-          return: audio\dr_wav\drwav_target_write_size_bytes(pFormat totalFrameCount pMetadata metadataCount)
+          return: audio.dr_wav\drwav_target_write_size_bytes(pFormat totalFrameCount pMetadata metadataCount)
   ```
 
   Calling `run` yields a `drwav_uint64` value that another method of the same input type can receive.
@@ -433,14 +433,14 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drwav_write_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3610)
+- [`audio.drwav_write_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3610)
 
   Writes PCM frames.
 
   **Call shape [`drwav_write_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3610):**
 
   ```lm2
-  audio\dr_wav\drwav_write_pcm_frames(input_pWav input_framesToWrite input_pData)
+  audio.dr_wav\drwav_write_pcm_frames(input_pWav input_framesToWrite input_pData)
   ```
 
   <details>
@@ -463,12 +463,12 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drwav_write_pcm_frames_be`](../../docs/core_catalog/bindings/audio.lm2#L3619)
+- [`audio.drwav_write_pcm_frames_be`](../../docs/core_catalog/bindings/audio.lm2#L3619)
 
   **Call shape [`drwav_write_pcm_frames_be`](../../docs/core_catalog/bindings/audio.lm2#L3619):**
 
   ```lm2
-  audio\dr_wav\drwav_write_pcm_frames_be(input_pWav input_framesToWrite input_pData)
+  audio.dr_wav\drwav_write_pcm_frames_be(input_pWav input_framesToWrite input_pData)
   ```
 
   **Implementation in header:** [dr_wav.h:6354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-6354) · [LMX adapter: audio.lm2:3598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3598)
@@ -481,12 +481,12 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drwav_write_pcm_frames_le`](../../docs/core_catalog/bindings/audio.lm2#L3628)
+- [`audio.drwav_write_pcm_frames_le`](../../docs/core_catalog/bindings/audio.lm2#L3628)
 
   **Call shape [`drwav_write_pcm_frames_le`](../../docs/core_catalog/bindings/audio.lm2#L3628):**
 
   ```lm2
-  audio\dr_wav\drwav_write_pcm_frames_le(input_pWav input_framesToWrite input_pData)
+  audio.dr_wav\drwav_write_pcm_frames_le(input_pWav input_framesToWrite input_pData)
   ```
 
   **Implementation in header:** [dr_wav.h:6316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-6316) · [LMX adapter: audio.lm2:3598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3598)
@@ -499,14 +499,14 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drwav_write_raw`](../../docs/core_catalog/bindings/audio.lm2#L4141)
+- [`audio.drwav_write_raw`](../../docs/core_catalog/bindings/audio.lm2#L4141)
 
   Writes raw audio data.
 
   **Call shape [`drwav_write_raw`](../../docs/core_catalog/bindings/audio.lm2#L4141):**
 
   ```lm2
-  audio\dr_wav\drwav_write_raw(input_pWav input_bytesToWrite input_pData)
+  audio.dr_wav\drwav_write_raw(input_pWav input_bytesToWrite input_pData)
   ```
 
   <details>
@@ -526,14 +526,14 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\jo_read_mp1`](../../docs/core_catalog/bindings/audio.lm2#L39568)
+- [`audio.jo_read_mp1`](../../docs/core_catalog/bindings/audio.lm2#L39568)
 
   public domain Simple, Minimalistic MPEG Layer 1 decoder - http://jonolick.com
 
   **Call shape [`jo_read_mp1`](../../docs/core_catalog/bindings/audio.lm2#L39568):**
 
   ```lm2
-  audio\jo_mp1\jo_read_mp1(input_input input_inputSize input_output input_outputSize input_hz input_channels)
+  audio.jo_mp1\jo_read_mp1(input_input input_inputSize input_output input_outputSize input_hz input_channels)
   ```
 
   <details>
@@ -581,7 +581,7 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
               count := 0
               rate := 0
               channels := 0
-          Standard\assert(audio\jo_mp1\jo_read_mp1(@frame[0] 136 @pcm @count @rate @channels))
+          Standard\assert(audio.jo_mp1\jo_read_mp1(@frame[0] 136 @pcm @count @rate @channels))
           Standard\assert(pcm != 0 && count = 768 && rate = 44100 && channels = 2)
           i :int 0
           while: i < count
@@ -596,7 +596,7 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mp1_silent_frame.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mp1_silent_frame.lm3&lang=en&ref=main#line-1)
 
-- [`audio\ma_encoder_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40061)
+- [`audio.ma_encoder_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40061)
 
   **Upstream usage excerpt:**
 
@@ -621,7 +621,7 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
   **Call shape [`ma_encoder_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40061):**
 
   ```lm2
-  audio\miniaudio\ma_encoder_config_init(input_encodingFormat input_format input_channels input_sampleRate)
+  audio.miniaudio\ma_encoder_config_init(input_encodingFormat input_format input_channels input_sampleRate)
   ```
 
   **Implementation in header:** [miniaudio.h:68156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68156) · [LMX adapter: audio.lm2:40051](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40051)
@@ -634,12 +634,12 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_encoder_init`](../../docs/core_catalog/bindings/audio.lm2#L40046)
+- [`audio.ma_encoder_init`](../../docs/core_catalog/bindings/audio.lm2#L40046)
 
   **Call shape [`ma_encoder_init`](../../docs/core_catalog/bindings/audio.lm2#L40046):**
 
   ```lm2
-  audio\miniaudio\ma_encoder_init(input_onWrite input_onSeek input_pUserData input_pConfig input_pEncoder)
+  audio.miniaudio\ma_encoder_init(input_onWrite input_onSeek input_pUserData input_pConfig input_pEncoder)
   ```
 
   **Implementation in header:** [miniaudio.h:68315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68315) · [LMX adapter: audio.lm2:40031](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40031)
@@ -652,7 +652,7 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_encoder_init_file`](../../docs/core_catalog/bindings/audio.lm2#L39819)
+- [`audio.ma_encoder_init_file`](../../docs/core_catalog/bindings/audio.lm2#L39819)
 
   **Upstream usage excerpt:**
 
@@ -677,7 +677,7 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
   **Call shape [`ma_encoder_init_file`](../../docs/core_catalog/bindings/audio.lm2#L39819):**
 
   ```lm2
-  audio\miniaudio\ma_encoder_init_file(input_pFilePath input_pConfig input_pEncoder)
+  audio.miniaudio\ma_encoder_init_file(input_pFilePath input_pConfig input_pEncoder)
   ```
 
   **Implementation in header:** [miniaudio.h:68305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68305) · [LMX adapter: audio.lm2:39808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39808)
@@ -690,12 +690,12 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_encoder_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L39992)
+- [`audio.ma_encoder_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L39992)
 
   **Call shape [`ma_encoder_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L39992):**
 
   ```lm2
-  audio\miniaudio\ma_encoder_init_file_w(input_pFilePath input_pConfig input_pEncoder)
+  audio.miniaudio\ma_encoder_init_file_w(input_pFilePath input_pConfig input_pEncoder)
   ```
 
   **Implementation in header:** [miniaudio.h:68310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68310) · [LMX adapter: audio.lm2:39981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39981)
@@ -708,12 +708,12 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_encoder_init_vfs`](../../docs/core_catalog/bindings/audio.lm2#L49264)
+- [`audio.ma_encoder_init_vfs`](../../docs/core_catalog/bindings/audio.lm2#L49264)
 
   **Call shape [`ma_encoder_init_vfs`](../../docs/core_catalog/bindings/audio.lm2#L49264):**
 
   ```lm2
-  audio\miniaudio\ma_encoder_init_vfs(input_pVFS input_pFilePath input_pConfig input_pEncoder)
+  audio.miniaudio\ma_encoder_init_vfs(input_pVFS input_pFilePath input_pConfig input_pEncoder)
   ```
 
   **Implementation in header:** [miniaudio.h:68249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68249) · [LMX adapter: audio.lm2:49250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49250)
@@ -726,12 +726,12 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_encoder_init_vfs_w`](../../docs/core_catalog/bindings/audio.lm2#L49364)
+- [`audio.ma_encoder_init_vfs_w`](../../docs/core_catalog/bindings/audio.lm2#L49364)
 
   **Call shape [`ma_encoder_init_vfs_w`](../../docs/core_catalog/bindings/audio.lm2#L49364):**
 
   ```lm2
-  audio\miniaudio\ma_encoder_init_vfs_w(input_pVFS input_pFilePath input_pConfig input_pEncoder)
+  audio.miniaudio\ma_encoder_init_vfs_w(input_pVFS input_pFilePath input_pConfig input_pEncoder)
   ```
 
   **Implementation in header:** [miniaudio.h:68277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68277) · [LMX adapter: audio.lm2:49350](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49350)
@@ -744,7 +744,7 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_encoder_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51135)
+- [`audio.ma_encoder_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51135)
 
   **Upstream usage excerpt:**
 
@@ -765,7 +765,7 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
   **Call shape [`ma_encoder_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51135):**
 
   ```lm2
-  audio\miniaudio\ma_encoder_uninit(input_pEncoder)
+  audio.miniaudio\ma_encoder_uninit(input_pEncoder)
   ```
 
   **Implementation in header:** [miniaudio.h:68328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68328) · [LMX adapter: audio.lm2:51130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51130)
@@ -778,7 +778,7 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_encoder_write_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44973)
+- [`audio.ma_encoder_write_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44973)
 
   **Upstream usage excerpt:**
 
@@ -803,7 +803,7 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
   **Call shape [`ma_encoder_write_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44973):**
 
   ```lm2
-  audio\miniaudio\ma_encoder_write_pcm_frames(input_pEncoder input_pFramesIn input_frameCount input_pFramesWritten)
+  audio.miniaudio\ma_encoder_write_pcm_frames(input_pEncoder input_pFramesIn input_frameCount input_pFramesWritten)
   ```
 
   **Implementation in header:** [miniaudio.h:68346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68346) · [LMX adapter: audio.lm2:44961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44961)
@@ -816,14 +816,14 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_register_encoded_data`](../../docs/core_catalog/bindings/audio.lm2#L47327)
+- [`audio.ma_resource_manager_register_encoded_data`](../../docs/core_catalog/bindings/audio.lm2#L47327)
 
   Does not copy. Increments the reference count if already exists and returns MA_SUCCESS.
 
   **Call shape [`ma_resource_manager_register_encoded_data`](../../docs/core_catalog/bindings/audio.lm2#L47327):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_register_encoded_data(input_pResourceManager input_pName input_pData input_sizeInBytes)
+  audio.miniaudio\ma_resource_manager_register_encoded_data(input_pResourceManager input_pName input_pData input_sizeInBytes)
   ```
 
   **Implementation in header:** [miniaudio.h:71995](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-71995) · [LMX adapter: audio.lm2:47313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47313)
@@ -836,12 +836,12 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_register_encoded_data_w`](../../docs/core_catalog/bindings/audio.lm2#L47483)
+- [`audio.ma_resource_manager_register_encoded_data_w`](../../docs/core_catalog/bindings/audio.lm2#L47483)
 
   **Call shape [`ma_resource_manager_register_encoded_data_w`](../../docs/core_catalog/bindings/audio.lm2#L47483):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_register_encoded_data_w(input_pResourceManager input_pName input_pData input_sizeInBytes)
+  audio.miniaudio\ma_resource_manager_register_encoded_data_w(input_pResourceManager input_pName input_pData input_sizeInBytes)
   ```
 
   **Implementation in header:** [miniaudio.h:72000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72000) · [LMX adapter: audio.lm2:47470](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47470)
@@ -867,7 +867,7 @@ CheckAudioHeader:
     return: native_bool
     run:
         length :int 8
-        return: audio\jo_mp1\jo_read_mp1(data length samples sampleCount rate channels)
+        return: audio.jo_mp1\jo_read_mp1(data length samples sampleCount rate channels)
 ```
 
 The decoder rejects the Layer I header and clears the sample count. The first two bytes alone cannot identify a frame.
@@ -892,12 +892,12 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 | `sampleRateIn`, `sampleRateOut`, `ratioInOut`, `ratio` | The rate ratio is input/output; sample rates are in Hz. |
 | `pConfig`, `pAllocationCallbacks`, `pHeap`, `pHeapSizeInBytes` | `pConfig` provides settings. `pAllocationCallbacks` controls allocation; preallocated-heap variants first query the size through `pHeapSizeInBytes`. |
 
-- [`audio\ma_linear_resampler_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40417)
+- [`audio.ma_linear_resampler_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40417)
 
   **Call shape [`ma_linear_resampler_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40417):**
 
   ```lm2
-  audio\miniaudio\ma_linear_resampler_config_init(input_format input_channels input_sampleRateIn input_sampleRateOut)
+  audio.miniaudio\ma_linear_resampler_config_init(input_format input_channels input_sampleRateIn input_sampleRateOut)
   ```
 
   **Implementation in header:** [miniaudio.h:53231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-53231) · [LMX adapter: audio.lm2:40408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40408)
@@ -910,12 +910,12 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_linear_resampler_get_expected_output_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L42645)
+- [`audio.ma_linear_resampler_get_expected_output_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L42645)
 
   **Call shape [`ma_linear_resampler_get_expected_output_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L42645):**
 
   ```lm2
-  audio\miniaudio\ma_linear_resampler_get_expected_output_frame_count(input_pResampler input_inputFrameCount input_pOutputFrameCount)
+  audio.miniaudio\ma_linear_resampler_get_expected_output_frame_count(input_pResampler input_inputFrameCount input_pOutputFrameCount)
   ```
 
   **Implementation in header:** [miniaudio.h:53974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-53974) · [LMX adapter: audio.lm2:42634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42634)
@@ -928,12 +928,12 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_linear_resampler_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L42629)
+- [`audio.ma_linear_resampler_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L42629)
 
   **Call shape [`ma_linear_resampler_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L42629):**
 
   ```lm2
-  audio\miniaudio\ma_linear_resampler_get_heap_size(input_pConfig input_pHeapSizeInBytes)
+  audio.miniaudio\ma_linear_resampler_get_heap_size(input_pConfig input_pHeapSizeInBytes)
   ```
 
   **Implementation in header:** [miniaudio.h:53391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-53391) · [LMX adapter: audio.lm2:42620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42620)
@@ -946,12 +946,12 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_linear_resampler_get_input_latency`](../../docs/core_catalog/bindings/audio.lm2#L50052)
+- [`audio.ma_linear_resampler_get_input_latency`](../../docs/core_catalog/bindings/audio.lm2#L50052)
 
   **Call shape [`ma_linear_resampler_get_input_latency`](../../docs/core_catalog/bindings/audio.lm2#L50052):**
 
   ```lm2
-  audio\miniaudio\ma_linear_resampler_get_input_latency(input_pResampler)
+  audio.miniaudio\ma_linear_resampler_get_input_latency(input_pResampler)
   ```
 
   **Implementation in header:** [miniaudio.h:53925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-53925) · [LMX adapter: audio.lm2:50046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50046)
@@ -964,12 +964,12 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_linear_resampler_get_output_latency`](../../docs/core_catalog/bindings/audio.lm2#L50058)
+- [`audio.ma_linear_resampler_get_output_latency`](../../docs/core_catalog/bindings/audio.lm2#L50058)
 
   **Call shape [`ma_linear_resampler_get_output_latency`](../../docs/core_catalog/bindings/audio.lm2#L50058):**
 
   ```lm2
-  audio\miniaudio\ma_linear_resampler_get_output_latency(input_pResampler)
+  audio.miniaudio\ma_linear_resampler_get_output_latency(input_pResampler)
   ```
 
   **Implementation in header:** [miniaudio.h:53934](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-53934) · [LMX adapter: audio.lm2:50046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50046)
@@ -982,12 +982,12 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_linear_resampler_get_required_input_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L42661)
+- [`audio.ma_linear_resampler_get_required_input_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L42661)
 
   **Call shape [`ma_linear_resampler_get_required_input_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L42661):**
 
   ```lm2
-  audio\miniaudio\ma_linear_resampler_get_required_input_frame_count(input_pResampler input_outputFrameCount input_pInputFrameCount)
+  audio.miniaudio\ma_linear_resampler_get_required_input_frame_count(input_pResampler input_outputFrameCount input_pInputFrameCount)
   ```
 
   **Implementation in header:** [miniaudio.h:53943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-53943) · [LMX adapter: audio.lm2:42649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42649)
@@ -1000,12 +1000,12 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_linear_resampler_init`](../../docs/core_catalog/bindings/audio.lm2#L42615)
+- [`audio.ma_linear_resampler_init`](../../docs/core_catalog/bindings/audio.lm2#L42615)
 
   **Call shape [`ma_linear_resampler_init`](../../docs/core_catalog/bindings/audio.lm2#L42615):**
 
   ```lm2
-  audio\miniaudio\ma_linear_resampler_init(input_pConfig input_pAllocationCallbacks input_pResampler)
+  audio.miniaudio\ma_linear_resampler_init(input_pConfig input_pAllocationCallbacks input_pResampler)
   ```
 
   **Implementation in header:** [miniaudio.h:53453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-53453) · [LMX adapter: audio.lm2:42603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42603)
@@ -1018,12 +1018,12 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_linear_resampler_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L42598)
+- [`audio.ma_linear_resampler_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L42598)
 
   **Call shape [`ma_linear_resampler_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L42598):**
 
   ```lm2
-  audio\miniaudio\ma_linear_resampler_init_preallocated(input_pConfig input_pHeap input_pResampler)
+  audio.miniaudio\ma_linear_resampler_init_preallocated(input_pConfig input_pHeap input_pResampler)
   ```
 
   **Implementation in header:** [miniaudio.h:53412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-53412) · [LMX adapter: audio.lm2:42586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42586)
@@ -1036,12 +1036,12 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_linear_resampler_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45883)
+- [`audio.ma_linear_resampler_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45883)
 
   **Call shape [`ma_linear_resampler_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45883):**
 
   ```lm2
-  audio\miniaudio\ma_linear_resampler_process_pcm_frames(input_pResampler input_pFramesIn input_pFrameCountIn input_pFramesOut input_pFrameCountOut)
+  audio.miniaudio\ma_linear_resampler_process_pcm_frames(input_pResampler input_pFramesIn input_pFrameCountIn input_pFramesOut input_pFrameCountOut)
   ```
 
   **Implementation in header:** [miniaudio.h:53877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-53877) · [LMX adapter: audio.lm2:45866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45866)
@@ -1054,12 +1054,12 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_linear_resampler_reset`](../../docs/core_catalog/bindings/audio.lm2#L51341)
+- [`audio.ma_linear_resampler_reset`](../../docs/core_catalog/bindings/audio.lm2#L51341)
 
   **Call shape [`ma_linear_resampler_reset`](../../docs/core_catalog/bindings/audio.lm2#L51341):**
 
   ```lm2
-  audio\miniaudio\ma_linear_resampler_reset(input_pResampler)
+  audio.miniaudio\ma_linear_resampler_reset(input_pResampler)
   ```
 
   **Implementation in header:** [miniaudio.h:54019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-54019) · [LMX adapter: audio.lm2:51335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51335)
@@ -1072,12 +1072,12 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_linear_resampler_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L45910)
+- [`audio.ma_linear_resampler_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L45910)
 
   **Call shape [`ma_linear_resampler_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L45910):**
 
   ```lm2
-  audio\miniaudio\ma_linear_resampler_set_rate(input_pResampler input_sampleRateIn input_sampleRateOut)
+  audio.miniaudio\ma_linear_resampler_set_rate(input_pResampler input_sampleRateIn input_sampleRateOut)
   ```
 
   **Implementation in header:** [miniaudio.h:53895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-53895) · [LMX adapter: audio.lm2:45901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45901)
@@ -1090,12 +1090,12 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_linear_resampler_set_rate_ratio`](../../docs/core_catalog/bindings/audio.lm2#L45896)
+- [`audio.ma_linear_resampler_set_rate_ratio`](../../docs/core_catalog/bindings/audio.lm2#L45896)
 
   **Call shape [`ma_linear_resampler_set_rate_ratio`](../../docs/core_catalog/bindings/audio.lm2#L45896):**
 
   ```lm2
-  audio\miniaudio\ma_linear_resampler_set_rate_ratio(input_pResampler input_ratioInOut)
+  audio.miniaudio\ma_linear_resampler_set_rate_ratio(input_pResampler input_ratioInOut)
   ```
 
   **Implementation in header:** [miniaudio.h:53900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-53900) · [LMX adapter: audio.lm2:45888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45888)
@@ -1108,12 +1108,12 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_linear_resampler_uninit`](../../docs/core_catalog/bindings/audio.lm2#L45923)
+- [`audio.ma_linear_resampler_uninit`](../../docs/core_catalog/bindings/audio.lm2#L45923)
 
   **Call shape [`ma_linear_resampler_uninit`](../../docs/core_catalog/bindings/audio.lm2#L45923):**
 
   ```lm2
-  audio\miniaudio\ma_linear_resampler_uninit(input_pResampler input_pAllocationCallbacks)
+  audio.miniaudio\ma_linear_resampler_uninit(input_pResampler input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [miniaudio.h:53483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-53483) · [LMX adapter: audio.lm2:45915](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45915)
@@ -1126,12 +1126,12 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_resampler_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40433)
+- [`audio.ma_resampler_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40433)
 
   **Call shape [`ma_resampler_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40433):**
 
   ```lm2
-  audio\miniaudio\ma_resampler_config_init(input_format input_channels input_sampleRateIn input_sampleRateOut input_algorithm)
+  audio.miniaudio\ma_resampler_config_init(input_format input_channels input_sampleRateIn input_sampleRateOut input_algorithm)
   ```
 
   **Implementation in header:** [miniaudio.h:54166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-54166) · [LMX adapter: audio.lm2:40422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40422)
@@ -1144,14 +1144,14 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_resampler_get_expected_output_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L43338)
+- [`audio.ma_resampler_get_expected_output_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L43338)
 
   Calculates the number of whole output frames that would be output after fully reading and consuming the specified number of input frames.
 
   **Call shape [`ma_resampler_get_expected_output_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L43338):**
 
   ```lm2
-  audio\miniaudio\ma_resampler_get_expected_output_frame_count(input_pResampler input_inputFrameCount input_pOutputFrameCount)
+  audio.miniaudio\ma_resampler_get_expected_output_frame_count(input_pResampler input_inputFrameCount input_pOutputFrameCount)
   ```
 
   **Implementation in header:** [miniaudio.h:54444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-54444) · [LMX adapter: audio.lm2:43325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43325)
@@ -1164,12 +1164,12 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_resampler_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L43320)
+- [`audio.ma_resampler_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L43320)
 
   **Call shape [`ma_resampler_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L43320):**
 
   ```lm2
-  audio\miniaudio\ma_resampler_get_heap_size(input_pConfig input_pHeapSizeInBytes)
+  audio.miniaudio\ma_resampler_get_heap_size(input_pConfig input_pHeapSizeInBytes)
   ```
 
   **Implementation in header:** [miniaudio.h:54213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-54213) · [LMX adapter: audio.lm2:43311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43311)
@@ -1182,14 +1182,14 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_resampler_get_input_latency`](../../docs/core_catalog/bindings/audio.lm2#L50258)
+- [`audio.ma_resampler_get_input_latency`](../../docs/core_catalog/bindings/audio.lm2#L50258)
 
   Retrieves the latency introduced by the resampler in input frames.
 
   **Call shape [`ma_resampler_get_input_latency`](../../docs/core_catalog/bindings/audio.lm2#L50258):**
 
   ```lm2
-  audio\miniaudio\ma_resampler_get_input_latency(input_pResampler)
+  audio.miniaudio\ma_resampler_get_input_latency(input_pResampler)
   ```
 
   **Implementation in header:** [miniaudio.h:54399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-54399) · [LMX adapter: audio.lm2:50251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50251)
@@ -1202,14 +1202,14 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_resampler_get_output_latency`](../../docs/core_catalog/bindings/audio.lm2#L50265)
+- [`audio.ma_resampler_get_output_latency`](../../docs/core_catalog/bindings/audio.lm2#L50265)
 
   Retrieves the latency introduced by the resampler in output frames.
 
   **Call shape [`ma_resampler_get_output_latency`](../../docs/core_catalog/bindings/audio.lm2#L50265):**
 
   ```lm2
-  audio\miniaudio\ma_resampler_get_output_latency(input_pResampler)
+  audio.miniaudio\ma_resampler_get_output_latency(input_pResampler)
   ```
 
   **Implementation in header:** [miniaudio.h:54412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-54412) · [LMX adapter: audio.lm2:50251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50251)
@@ -1222,14 +1222,14 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_resampler_get_required_input_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L43356)
+- [`audio.ma_resampler_get_required_input_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L43356)
 
   Calculates the number of whole input frames that would need to be read from the client in order to output the specified number of output frames.
 
   **Call shape [`ma_resampler_get_required_input_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L43356):**
 
   ```lm2
-  audio\miniaudio\ma_resampler_get_required_input_frame_count(input_pResampler input_outputFrameCount input_pInputFrameCount)
+  audio.miniaudio\ma_resampler_get_required_input_frame_count(input_pResampler input_outputFrameCount input_pInputFrameCount)
   ```
 
   <details>
@@ -1250,14 +1250,14 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_resampler_init`](../../docs/core_catalog/bindings/audio.lm2#L43306)
+- [`audio.ma_resampler_init`](../../docs/core_catalog/bindings/audio.lm2#L43306)
 
   Initializes a new resampler object from a config.
 
   **Call shape [`ma_resampler_init`](../../docs/core_catalog/bindings/audio.lm2#L43306):**
 
   ```lm2
-  audio\miniaudio\ma_resampler_init(input_pConfig input_pAllocationCallbacks input_pResampler)
+  audio.miniaudio\ma_resampler_init(input_pConfig input_pAllocationCallbacks input_pResampler)
   ```
 
   **Implementation in header:** [miniaudio.h:54283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-54283) · [LMX adapter: audio.lm2:43293](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43293)
@@ -1270,12 +1270,12 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_resampler_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L43288)
+- [`audio.ma_resampler_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L43288)
 
   **Call shape [`ma_resampler_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L43288):**
 
   ```lm2
-  audio\miniaudio\ma_resampler_init_preallocated(input_pConfig input_pHeap input_pResampler)
+  audio.miniaudio\ma_resampler_init_preallocated(input_pConfig input_pHeap input_pResampler)
   ```
 
   **Implementation in header:** [miniaudio.h:54246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-54246) · [LMX adapter: audio.lm2:43276](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43276)
@@ -1288,14 +1288,14 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_resampler_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L47213)
+- [`audio.ma_resampler_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L47213)
 
   Converts the given input data.
 
   **Call shape [`ma_resampler_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L47213):**
 
   ```lm2
-  audio\miniaudio\ma_resampler_process_pcm_frames(input_pResampler input_pFramesIn input_pFrameCountIn input_pFramesOut input_pFrameCountOut)
+  audio.miniaudio\ma_resampler_process_pcm_frames(input_pResampler input_pFramesIn input_pFrameCountIn input_pFramesOut input_pFrameCountOut)
   ```
 
   <details>
@@ -1332,14 +1332,14 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_resampler_reset`](../../docs/core_catalog/bindings/audio.lm2#L51612)
+- [`audio.ma_resampler_reset`](../../docs/core_catalog/bindings/audio.lm2#L51612)
 
   Resets the resampler's timer and clears its internal cache.
 
   **Call shape [`ma_resampler_reset`](../../docs/core_catalog/bindings/audio.lm2#L51612):**
 
   ```lm2
-  audio\miniaudio\ma_resampler_reset(input_pResampler)
+  audio.miniaudio\ma_resampler_reset(input_pResampler)
   ```
 
   **Implementation in header:** [miniaudio.h:54463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-54463) · [LMX adapter: audio.lm2:51605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51605)
@@ -1352,14 +1352,14 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_resampler_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L47242)
+- [`audio.ma_resampler_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L47242)
 
   Sets the input and output sample rate.
 
   **Call shape [`ma_resampler_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L47242):**
 
   ```lm2
-  audio\miniaudio\ma_resampler_set_rate(input_pResampler input_sampleRateIn input_sampleRateOut)
+  audio.miniaudio\ma_resampler_set_rate(input_pResampler input_sampleRateIn input_sampleRateOut)
   ```
 
   **Implementation in header:** [miniaudio.h:54347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-54347) · [LMX adapter: audio.lm2:47232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47232)
@@ -1372,14 +1372,14 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_resampler_set_rate_ratio`](../../docs/core_catalog/bindings/audio.lm2#L47227)
+- [`audio.ma_resampler_set_rate_ratio`](../../docs/core_catalog/bindings/audio.lm2#L47227)
 
   Sets the input and output sample rate as a ratio.
 
   **Call shape [`ma_resampler_set_rate_ratio`](../../docs/core_catalog/bindings/audio.lm2#L47227):**
 
   ```lm2
-  audio\miniaudio\ma_resampler_set_rate_ratio(input_pResampler input_ratio)
+  audio.miniaudio\ma_resampler_set_rate_ratio(input_pResampler input_ratio)
   ```
 
   <a id="worked-capi_7bac9f5c9d6251d3"></a>
@@ -1389,11 +1389,11 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   ```lm2
   DoubleRate:
-      resampler :@audio\miniaudio\ma_resampler
-      return: audio\miniaudio\ma_result
+      resampler :@audio.miniaudio\ma_resampler
+      return: audio.miniaudio\ma_result
       run:
           ratio :float 0.5
-          return: audio\miniaudio\ma_resampler_set_rate_ratio(resampler ratio)
+          return: audio.miniaudio\ma_resampler_set_rate_ratio(resampler ratio)
   ```
 
   The ratio is 0.5. Status 0 means the new setting was accepted.
@@ -1415,14 +1415,14 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_resampler_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47256)
+- [`audio.ma_resampler_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47256)
 
   Uninitializes a resampler.
 
   **Call shape [`ma_resampler_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47256):**
 
   ```lm2
-  audio\miniaudio\ma_resampler_uninit(input_pResampler input_pAllocationCallbacks)
+  audio.miniaudio\ma_resampler_uninit(input_pResampler input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [miniaudio.h:54313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-54313) · [LMX adapter: audio.lm2:47247](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47247)
@@ -1446,7 +1446,7 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 | `factor`, `volume` | Amplitude multiplier; `volume` is linear gain. |
 | `format`, `len` | Sample format; `SDL_MixAudio` measures `len` in bytes. |
 
-- [`audio\MixAudio`](../../docs/core_catalog/bindings/audio.lm2#L57938)
+- [`audio.MixAudio`](../../docs/core_catalog/bindings/audio.lm2#L57938)
 
   Mix audio data in a specified format.
 
@@ -1456,7 +1456,7 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
   **Call shape [`SDL_MixAudio`](../../docs/core_catalog/bindings/audio.lm2#L57938):**
 
   ```lm2
-  audio\sdl\MixAudio(input_dst input_src input_format input_len input_volume)
+  audio.sdl\MixAudio(input_dst input_src input_format input_len input_volume)
   ```
 
   <details>
@@ -1499,7 +1499,7 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\SetAudioPostmixCallback`](../../docs/core_catalog/bindings/audio.lm2#L57543)
+- [`audio.SetAudioPostmixCallback`](../../docs/core_catalog/bindings/audio.lm2#L57543)
 
   Set a callback that fires when data is about to be fed to an audio device.
 
@@ -1509,7 +1509,7 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
   **Call shape [`SDL_SetAudioPostmixCallback`](../../docs/core_catalog/bindings/audio.lm2#L57543):**
 
   ```lm2
-  audio\sdl\SetAudioPostmixCallback(input_devid input_callback input_userdata)
+  audio.sdl\SetAudioPostmixCallback(input_devid input_callback input_userdata)
   ```
 
   <details>
@@ -1570,12 +1570,12 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_apply_volume_factor_f32`](../../docs/core_catalog/bindings/audio.lm2#L43811)
+- [`audio.ma_apply_volume_factor_f32`](../../docs/core_catalog/bindings/audio.lm2#L43811)
 
   **Call shape [`ma_apply_volume_factor_f32`](../../docs/core_catalog/bindings/audio.lm2#L43811):**
 
   ```lm2
-  audio\miniaudio\ma_apply_volume_factor_f32(input_pSamples input_sampleCount input_factor)
+  audio.miniaudio\ma_apply_volume_factor_f32(input_pSamples input_sampleCount input_factor)
   ```
 
   **Implementation in header:** [miniaudio.h:45011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45011) · [LMX adapter: audio.lm2:43801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43801)
@@ -1588,12 +1588,12 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_apply_volume_factor_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41260)
+- [`audio.ma_apply_volume_factor_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41260)
 
   **Call shape [`ma_apply_volume_factor_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41260):**
 
   ```lm2
-  audio\miniaudio\ma_apply_volume_factor_pcm_frames(input_pFrames input_frameCount input_format input_channels input_factor)
+  audio.miniaudio\ma_apply_volume_factor_pcm_frames(input_pFrames input_frameCount input_format input_channels input_factor)
   ```
 
   **Implementation in header:** [miniaudio.h:45079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45079) · [LMX adapter: audio.lm2:41246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41246)
@@ -1606,12 +1606,12 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_apply_volume_factor_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L43842)
+- [`audio.ma_apply_volume_factor_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L43842)
 
   **Call shape [`ma_apply_volume_factor_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L43842):**
 
   ```lm2
-  audio\miniaudio\ma_apply_volume_factor_pcm_frames_f32(input_pFrames input_frameCount input_channels input_factor)
+  audio.miniaudio\ma_apply_volume_factor_pcm_frames_f32(input_pFrames input_frameCount input_channels input_factor)
   ```
 
   **Implementation in header:** [miniaudio.h:45074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45074) · [LMX adapter: audio.lm2:43830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43830)
@@ -1624,12 +1624,12 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_apply_volume_factor_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L45645)
+- [`audio.ma_apply_volume_factor_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L45645)
 
   **Call shape [`ma_apply_volume_factor_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L45645):**
 
   ```lm2
-  audio\miniaudio\ma_apply_volume_factor_pcm_frames_s16(input_pFrames input_frameCount input_channels input_factor)
+  audio.miniaudio\ma_apply_volume_factor_pcm_frames_s16(input_pFrames input_frameCount input_channels input_factor)
   ```
 
   **Implementation in header:** [miniaudio.h:45059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45059) · [LMX adapter: audio.lm2:45633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45633)
@@ -1642,12 +1642,12 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_apply_volume_factor_pcm_frames_s24`](../../docs/core_catalog/bindings/audio.lm2#L41306)
+- [`audio.ma_apply_volume_factor_pcm_frames_s24`](../../docs/core_catalog/bindings/audio.lm2#L41306)
 
   **Call shape [`ma_apply_volume_factor_pcm_frames_s24`](../../docs/core_catalog/bindings/audio.lm2#L41306):**
 
   ```lm2
-  audio\miniaudio\ma_apply_volume_factor_pcm_frames_s24(input_pFrames input_frameCount input_channels input_factor)
+  audio.miniaudio\ma_apply_volume_factor_pcm_frames_s24(input_pFrames input_frameCount input_channels input_factor)
   ```
 
   **Implementation in header:** [miniaudio.h:45064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45064) · [LMX adapter: audio.lm2:41294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41294)
@@ -1660,12 +1660,12 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_apply_volume_factor_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L45748)
+- [`audio.ma_apply_volume_factor_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L45748)
 
   **Call shape [`ma_apply_volume_factor_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L45748):**
 
   ```lm2
-  audio\miniaudio\ma_apply_volume_factor_pcm_frames_s32(input_pFrames input_frameCount input_channels input_factor)
+  audio.miniaudio\ma_apply_volume_factor_pcm_frames_s32(input_pFrames input_frameCount input_channels input_factor)
   ```
 
   **Implementation in header:** [miniaudio.h:45069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45069) · [LMX adapter: audio.lm2:45736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45736)
@@ -1678,12 +1678,12 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_apply_volume_factor_pcm_frames_u8`](../../docs/core_catalog/bindings/audio.lm2#L49101)
+- [`audio.ma_apply_volume_factor_pcm_frames_u8`](../../docs/core_catalog/bindings/audio.lm2#L49101)
 
   **Call shape [`ma_apply_volume_factor_pcm_frames_u8`](../../docs/core_catalog/bindings/audio.lm2#L49101):**
 
   ```lm2
-  audio\miniaudio\ma_apply_volume_factor_pcm_frames_u8(input_pFrames input_frameCount input_channels input_factor)
+  audio.miniaudio\ma_apply_volume_factor_pcm_frames_u8(input_pFrames input_frameCount input_channels input_factor)
   ```
 
   **Implementation in header:** [miniaudio.h:45054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45054) · [LMX adapter: audio.lm2:49089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49089)
@@ -1696,12 +1696,12 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_apply_volume_factor_s16`](../../docs/core_catalog/bindings/audio.lm2#L45628)
+- [`audio.ma_apply_volume_factor_s16`](../../docs/core_catalog/bindings/audio.lm2#L45628)
 
   **Call shape [`ma_apply_volume_factor_s16`](../../docs/core_catalog/bindings/audio.lm2#L45628):**
 
   ```lm2
-  audio\miniaudio\ma_apply_volume_factor_s16(input_pSamples input_sampleCount input_factor)
+  audio.miniaudio\ma_apply_volume_factor_s16(input_pSamples input_sampleCount input_factor)
   ```
 
   **Implementation in header:** [miniaudio.h:44996](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44996) · [LMX adapter: audio.lm2:45618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45618)
@@ -1714,12 +1714,12 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_apply_volume_factor_s24`](../../docs/core_catalog/bindings/audio.lm2#L41208)
+- [`audio.ma_apply_volume_factor_s24`](../../docs/core_catalog/bindings/audio.lm2#L41208)
 
   **Call shape [`ma_apply_volume_factor_s24`](../../docs/core_catalog/bindings/audio.lm2#L41208):**
 
   ```lm2
-  audio\miniaudio\ma_apply_volume_factor_s24(input_pSamples input_sampleCount input_factor)
+  audio.miniaudio\ma_apply_volume_factor_s24(input_pSamples input_sampleCount input_factor)
   ```
 
   **Implementation in header:** [miniaudio.h:45001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45001) · [LMX adapter: audio.lm2:41198](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41198)
@@ -1732,12 +1732,12 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_apply_volume_factor_s32`](../../docs/core_catalog/bindings/audio.lm2#L45731)
+- [`audio.ma_apply_volume_factor_s32`](../../docs/core_catalog/bindings/audio.lm2#L45731)
 
   **Call shape [`ma_apply_volume_factor_s32`](../../docs/core_catalog/bindings/audio.lm2#L45731):**
 
   ```lm2
-  audio\miniaudio\ma_apply_volume_factor_s32(input_pSamples input_sampleCount input_factor)
+  audio.miniaudio\ma_apply_volume_factor_s32(input_pSamples input_sampleCount input_factor)
   ```
 
   **Implementation in header:** [miniaudio.h:45006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45006) · [LMX adapter: audio.lm2:45721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45721)
@@ -1750,12 +1750,12 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_apply_volume_factor_u8`](../../docs/core_catalog/bindings/audio.lm2#L49084)
+- [`audio.ma_apply_volume_factor_u8`](../../docs/core_catalog/bindings/audio.lm2#L49084)
 
   **Call shape [`ma_apply_volume_factor_u8`](../../docs/core_catalog/bindings/audio.lm2#L49084):**
 
   ```lm2
-  audio\miniaudio\ma_apply_volume_factor_u8(input_pSamples input_sampleCount input_factor)
+  audio.miniaudio\ma_apply_volume_factor_u8(input_pSamples input_sampleCount input_factor)
   ```
 
   **Implementation in header:** [miniaudio.h:44991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44991) · [LMX adapter: audio.lm2:49074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49074)
@@ -1768,14 +1768,14 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_blend_f32`](../../docs/core_catalog/bindings/audio.lm2#L43858)
+- [`audio.ma_blend_f32`](../../docs/core_catalog/bindings/audio.lm2#L43858)
 
   Blends two frames in floating point format.
 
   **Call shape [`ma_blend_f32`](../../docs/core_catalog/bindings/audio.lm2#L43858):**
 
   ```lm2
-  audio\miniaudio\ma_blend_f32(input_pOut input_pInA input_pInB input_factor input_channels)
+  audio.miniaudio\ma_blend_f32(input_pOut input_pInA input_pInB input_factor input_channels)
   ```
 
   **Implementation in header:** [miniaudio.h:59298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59298) · [LMX adapter: audio.lm2:43847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43847)
@@ -1788,12 +1788,12 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_clip_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41068)
+- [`audio.ma_clip_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41068)
 
   **Call shape [`ma_clip_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41068):**
 
   ```lm2
-  audio\miniaudio\ma_clip_pcm_frames(input_pDst input_pSrc input_frameCount input_format input_channels)
+  audio.miniaudio\ma_clip_pcm_frames(input_pDst input_pSrc input_frameCount input_format input_channels)
   ```
 
   **Implementation in header:** [miniaudio.h:44879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44879) · [LMX adapter: audio.lm2:41054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41054)
@@ -1806,12 +1806,12 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_clip_samples_f32`](../../docs/core_catalog/bindings/audio.lm2#L43701)
+- [`audio.ma_clip_samples_f32`](../../docs/core_catalog/bindings/audio.lm2#L43701)
 
   **Call shape [`ma_clip_samples_f32`](../../docs/core_catalog/bindings/audio.lm2#L43701):**
 
   ```lm2
-  audio\miniaudio\ma_clip_samples_f32(input_pDst input_pSrc input_count)
+  audio.miniaudio\ma_clip_samples_f32(input_pDst input_pSrc input_count)
   ```
 
   **Implementation in header:** [miniaudio.h:44867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44867) · [LMX adapter: audio.lm2:43691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43691)
@@ -1824,12 +1824,12 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_clip_samples_s16`](../../docs/core_catalog/bindings/audio.lm2#L45698)
+- [`audio.ma_clip_samples_s16`](../../docs/core_catalog/bindings/audio.lm2#L45698)
 
   **Call shape [`ma_clip_samples_s16`](../../docs/core_catalog/bindings/audio.lm2#L45698):**
 
   ```lm2
-  audio\miniaudio\ma_clip_samples_s16(input_pDst input_pSrc input_count)
+  audio.miniaudio\ma_clip_samples_s16(input_pDst input_pSrc input_count)
   ```
 
   **Implementation in header:** [miniaudio.h:44828](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44828) · [LMX adapter: audio.lm2:45688](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45688)
@@ -1842,12 +1842,12 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_clip_samples_s24`](../../docs/core_catalog/bindings/audio.lm2#L49150)
+- [`audio.ma_clip_samples_s24`](../../docs/core_catalog/bindings/audio.lm2#L49150)
 
   **Call shape [`ma_clip_samples_s24`](../../docs/core_catalog/bindings/audio.lm2#L49150):**
 
   ```lm2
-  audio\miniaudio\ma_clip_samples_s24(input_pDst input_pSrc input_count)
+  audio.miniaudio\ma_clip_samples_s24(input_pDst input_pSrc input_count)
   ```
 
   **Implementation in header:** [miniaudio.h:44840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44840) · [LMX adapter: audio.lm2:49140](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49140)
@@ -1860,12 +1860,12 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_clip_samples_s32`](../../docs/core_catalog/bindings/audio.lm2#L45801)
+- [`audio.ma_clip_samples_s32`](../../docs/core_catalog/bindings/audio.lm2#L45801)
 
   **Call shape [`ma_clip_samples_s32`](../../docs/core_catalog/bindings/audio.lm2#L45801):**
 
   ```lm2
-  audio\miniaudio\ma_clip_samples_s32(input_pDst input_pSrc input_count)
+  audio.miniaudio\ma_clip_samples_s32(input_pDst input_pSrc input_count)
   ```
 
   **Implementation in header:** [miniaudio.h:44855](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44855) · [LMX adapter: audio.lm2:45791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45791)
@@ -1878,14 +1878,14 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_clip_samples_u8`](../../docs/core_catalog/bindings/audio.lm2#L49117)
+- [`audio.ma_clip_samples_u8`](../../docs/core_catalog/bindings/audio.lm2#L49117)
 
   Clips samples.
 
   **Call shape [`ma_clip_samples_u8`](../../docs/core_catalog/bindings/audio.lm2#L49117):**
 
   ```lm2
-  audio\miniaudio\ma_clip_samples_u8(input_pDst input_pSrc input_count)
+  audio.miniaudio\ma_clip_samples_u8(input_pDst input_pSrc input_count)
   ```
 
   **Implementation in header:** [miniaudio.h:44816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44816) · [LMX adapter: audio.lm2:49106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49106)
@@ -1898,12 +1898,12 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_copy_and_apply_volume_and_clip_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41090)
+- [`audio.ma_copy_and_apply_volume_and_clip_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41090)
 
   **Call shape [`ma_copy_and_apply_volume_and_clip_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41090):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_and_clip_pcm_frames(input_pDst input_pSrc input_frameCount input_format input_channels input_volume)
+  audio.miniaudio\ma_copy_and_apply_volume_and_clip_pcm_frames(input_pDst input_pSrc input_frameCount input_format input_channels input_volume)
   ```
 
   **Implementation in header:** [miniaudio.h:45206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45206) · [LMX adapter: audio.lm2:41073](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41073)
@@ -1916,12 +1916,12 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_copy_and_apply_volume_and_clip_samples_f32`](../../docs/core_catalog/bindings/audio.lm2#L43719)
+- [`audio.ma_copy_and_apply_volume_and_clip_samples_f32`](../../docs/core_catalog/bindings/audio.lm2#L43719)
 
   **Call shape [`ma_copy_and_apply_volume_and_clip_samples_f32`](../../docs/core_catalog/bindings/audio.lm2#L43719):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_and_clip_samples_f32(input_pDst input_pSrc input_count input_volume)
+  audio.miniaudio\ma_copy_and_apply_volume_and_clip_samples_f32(input_pDst input_pSrc input_count input_volume)
   ```
 
   **Implementation in header:** [miniaudio.h:45192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45192) · [LMX adapter: audio.lm2:43706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43706)
@@ -1934,12 +1934,12 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_copy_and_apply_volume_and_clip_samples_s16`](../../docs/core_catalog/bindings/audio.lm2#L45716)
+- [`audio.ma_copy_and_apply_volume_and_clip_samples_s16`](../../docs/core_catalog/bindings/audio.lm2#L45716)
 
   **Call shape [`ma_copy_and_apply_volume_and_clip_samples_s16`](../../docs/core_catalog/bindings/audio.lm2#L45716):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_and_clip_samples_s16(input_pDst input_pSrc input_count input_volume)
+  audio.miniaudio\ma_copy_and_apply_volume_and_clip_samples_s16(input_pDst input_pSrc input_count input_volume)
   ```
 
   **Implementation in header:** [miniaudio.h:45144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45144) · [LMX adapter: audio.lm2:45703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45703)
@@ -1952,12 +1952,12 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_copy_and_apply_volume_and_clip_samples_s24`](../../docs/core_catalog/bindings/audio.lm2#L49168)
+- [`audio.ma_copy_and_apply_volume_and_clip_samples_s24`](../../docs/core_catalog/bindings/audio.lm2#L49168)
 
   **Call shape [`ma_copy_and_apply_volume_and_clip_samples_s24`](../../docs/core_catalog/bindings/audio.lm2#L49168):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_and_clip_samples_s24(input_pDst input_pSrc input_count input_volume)
+  audio.miniaudio\ma_copy_and_apply_volume_and_clip_samples_s24(input_pDst input_pSrc input_count input_volume)
   ```
 
   **Implementation in header:** [miniaudio.h:45159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45159) · [LMX adapter: audio.lm2:49155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49155)
@@ -1970,12 +1970,12 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_copy_and_apply_volume_and_clip_samples_s32`](../../docs/core_catalog/bindings/audio.lm2#L45819)
+- [`audio.ma_copy_and_apply_volume_and_clip_samples_s32`](../../docs/core_catalog/bindings/audio.lm2#L45819)
 
   **Call shape [`ma_copy_and_apply_volume_and_clip_samples_s32`](../../docs/core_catalog/bindings/audio.lm2#L45819):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_and_clip_samples_s32(input_pDst input_pSrc input_count input_volume)
+  audio.miniaudio\ma_copy_and_apply_volume_and_clip_samples_s32(input_pDst input_pSrc input_count input_volume)
   ```
 
   **Implementation in header:** [miniaudio.h:45177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45177) · [LMX adapter: audio.lm2:45806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45806)
@@ -1988,12 +1988,12 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_copy_and_apply_volume_and_clip_samples_u8`](../../docs/core_catalog/bindings/audio.lm2#L49135)
+- [`audio.ma_copy_and_apply_volume_and_clip_samples_u8`](../../docs/core_catalog/bindings/audio.lm2#L49135)
 
   **Call shape [`ma_copy_and_apply_volume_and_clip_samples_u8`](../../docs/core_catalog/bindings/audio.lm2#L49135):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_and_clip_samples_u8(input_pDst input_pSrc input_count input_volume)
+  audio.miniaudio\ma_copy_and_apply_volume_and_clip_samples_u8(input_pDst input_pSrc input_count input_volume)
   ```
 
   **Implementation in header:** [miniaudio.h:45129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45129) · [LMX adapter: audio.lm2:49122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49122)
@@ -2006,12 +2006,12 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_copy_and_apply_volume_factor_f32`](../../docs/core_catalog/bindings/audio.lm2#L43735)
+- [`audio.ma_copy_and_apply_volume_factor_f32`](../../docs/core_catalog/bindings/audio.lm2#L43735)
 
   **Call shape [`ma_copy_and_apply_volume_factor_f32`](../../docs/core_catalog/bindings/audio.lm2#L43735):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_factor_f32(input_pSamplesOut input_pSamplesIn input_sampleCount input_factor)
+  audio.miniaudio\ma_copy_and_apply_volume_factor_f32(input_pSamplesOut input_pSamplesIn input_sampleCount input_factor)
   ```
 
   **Implementation in header:** [miniaudio.h:44967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44967) · [LMX adapter: audio.lm2:43723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43723)
@@ -2024,12 +2024,12 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_copy_and_apply_volume_factor_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41111)
+- [`audio.ma_copy_and_apply_volume_factor_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41111)
 
   **Call shape [`ma_copy_and_apply_volume_factor_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41111):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_factor_pcm_frames(input_pFramesOut input_pFramesIn input_frameCount input_format input_channels input_factor)
+  audio.miniaudio\ma_copy_and_apply_volume_factor_pcm_frames(input_pFramesOut input_pFramesIn input_frameCount input_format input_channels input_factor)
   ```
 
   **Implementation in header:** [miniaudio.h:45041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45041) · [LMX adapter: audio.lm2:41094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41094)
@@ -2042,12 +2042,12 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_copy_and_apply_volume_factor_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L43776)
+- [`audio.ma_copy_and_apply_volume_factor_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L43776)
 
   **Call shape [`ma_copy_and_apply_volume_factor_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L43776):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_factor_pcm_frames_f32(input_pFramesOut input_pFramesIn input_frameCount input_channels input_factor)
+  audio.miniaudio\ma_copy_and_apply_volume_factor_pcm_frames_f32(input_pFramesOut input_pFramesIn input_frameCount input_channels input_factor)
   ```
 
   **Implementation in header:** [miniaudio.h:45036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45036) · [LMX adapter: audio.lm2:43760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43760)
@@ -2060,12 +2060,12 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_copy_and_apply_volume_factor_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L45683)
+- [`audio.ma_copy_and_apply_volume_factor_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L45683)
 
   **Call shape [`ma_copy_and_apply_volume_factor_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L45683):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_factor_pcm_frames_s16(input_pFramesOut input_pFramesIn input_frameCount input_channels input_factor)
+  audio.miniaudio\ma_copy_and_apply_volume_factor_pcm_frames_s16(input_pFramesOut input_pFramesIn input_frameCount input_channels input_factor)
   ```
 
   **Implementation in header:** [miniaudio.h:45021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45021) · [LMX adapter: audio.lm2:45667](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45667)
@@ -2078,12 +2078,12 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_copy_and_apply_volume_factor_pcm_frames_s24`](../../docs/core_catalog/bindings/audio.lm2#L41131)
+- [`audio.ma_copy_and_apply_volume_factor_pcm_frames_s24`](../../docs/core_catalog/bindings/audio.lm2#L41131)
 
   **Call shape [`ma_copy_and_apply_volume_factor_pcm_frames_s24`](../../docs/core_catalog/bindings/audio.lm2#L41131):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_factor_pcm_frames_s24(input_pFramesOut input_pFramesIn input_frameCount input_channels input_factor)
+  audio.miniaudio\ma_copy_and_apply_volume_factor_pcm_frames_s24(input_pFramesOut input_pFramesIn input_frameCount input_channels input_factor)
   ```
 
   **Implementation in header:** [miniaudio.h:45026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45026) · [LMX adapter: audio.lm2:41116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41116)
@@ -2096,12 +2096,12 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_copy_and_apply_volume_factor_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L45786)
+- [`audio.ma_copy_and_apply_volume_factor_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L45786)
 
   **Call shape [`ma_copy_and_apply_volume_factor_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L45786):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_factor_pcm_frames_s32(input_pFramesOut input_pFramesIn input_frameCount input_channels input_factor)
+  audio.miniaudio\ma_copy_and_apply_volume_factor_pcm_frames_s32(input_pFramesOut input_pFramesIn input_frameCount input_channels input_factor)
   ```
 
   **Implementation in header:** [miniaudio.h:45031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45031) · [LMX adapter: audio.lm2:45770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45770)
@@ -2114,12 +2114,12 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_copy_and_apply_volume_factor_pcm_frames_u8`](../../docs/core_catalog/bindings/audio.lm2#L49207)
+- [`audio.ma_copy_and_apply_volume_factor_pcm_frames_u8`](../../docs/core_catalog/bindings/audio.lm2#L49207)
 
   **Call shape [`ma_copy_and_apply_volume_factor_pcm_frames_u8`](../../docs/core_catalog/bindings/audio.lm2#L49207):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_factor_pcm_frames_u8(input_pFramesOut input_pFramesIn input_frameCount input_channels input_factor)
+  audio.miniaudio\ma_copy_and_apply_volume_factor_pcm_frames_u8(input_pFramesOut input_pFramesIn input_frameCount input_channels input_factor)
   ```
 
   **Implementation in header:** [miniaudio.h:45016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45016) · [LMX adapter: audio.lm2:49191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49191)
@@ -2132,12 +2132,12 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_copy_and_apply_volume_factor_per_channel_f32`](../../docs/core_catalog/bindings/audio.lm2#L43796)
+- [`audio.ma_copy_and_apply_volume_factor_per_channel_f32`](../../docs/core_catalog/bindings/audio.lm2#L43796)
 
   **Call shape [`ma_copy_and_apply_volume_factor_per_channel_f32`](../../docs/core_catalog/bindings/audio.lm2#L43796):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_factor_per_channel_f32(input_pFramesOut input_pFramesIn input_frameCount input_channels input_pChannelGains)
+  audio.miniaudio\ma_copy_and_apply_volume_factor_per_channel_f32(input_pFramesOut input_pFramesIn input_frameCount input_channels input_pChannelGains)
   ```
 
   **Implementation in header:** [miniaudio.h:45085](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45085) · [LMX adapter: audio.lm2:43781](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43781)
@@ -2150,12 +2150,12 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_copy_and_apply_volume_factor_s16`](../../docs/core_catalog/bindings/audio.lm2#L45662)
+- [`audio.ma_copy_and_apply_volume_factor_s16`](../../docs/core_catalog/bindings/audio.lm2#L45662)
 
   **Call shape [`ma_copy_and_apply_volume_factor_s16`](../../docs/core_catalog/bindings/audio.lm2#L45662):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_factor_s16(input_pSamplesOut input_pSamplesIn input_sampleCount input_factor)
+  audio.miniaudio\ma_copy_and_apply_volume_factor_s16(input_pSamplesOut input_pSamplesIn input_sampleCount input_factor)
   ```
 
   **Implementation in header:** [miniaudio.h:44916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44916) · [LMX adapter: audio.lm2:45650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45650)
@@ -2168,12 +2168,12 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_copy_and_apply_volume_factor_s24`](../../docs/core_catalog/bindings/audio.lm2#L40842)
+- [`audio.ma_copy_and_apply_volume_factor_s24`](../../docs/core_catalog/bindings/audio.lm2#L40842)
 
   **Call shape [`ma_copy_and_apply_volume_factor_s24`](../../docs/core_catalog/bindings/audio.lm2#L40842):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_factor_s24(input_pSamplesOut input_pSamplesIn input_sampleCount input_factor)
+  audio.miniaudio\ma_copy_and_apply_volume_factor_s24(input_pSamplesOut input_pSamplesIn input_sampleCount input_factor)
   ```
 
   **Implementation in header:** [miniaudio.h:44929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44929) · [LMX adapter: audio.lm2:40830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40830)
@@ -2186,12 +2186,12 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_copy_and_apply_volume_factor_s32`](../../docs/core_catalog/bindings/audio.lm2#L45765)
+- [`audio.ma_copy_and_apply_volume_factor_s32`](../../docs/core_catalog/bindings/audio.lm2#L45765)
 
   **Call shape [`ma_copy_and_apply_volume_factor_s32`](../../docs/core_catalog/bindings/audio.lm2#L45765):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_factor_s32(input_pSamplesOut input_pSamplesIn input_sampleCount input_factor)
+  audio.miniaudio\ma_copy_and_apply_volume_factor_s32(input_pSamplesOut input_pSamplesIn input_sampleCount input_factor)
   ```
 
   **Implementation in header:** [miniaudio.h:44954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44954) · [LMX adapter: audio.lm2:45753](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45753)
@@ -2204,14 +2204,14 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_copy_and_apply_volume_factor_u8`](../../docs/core_catalog/bindings/audio.lm2#L49186)
+- [`audio.ma_copy_and_apply_volume_factor_u8`](../../docs/core_catalog/bindings/audio.lm2#L49186)
 
   Helper for applying a volume factor to samples.
 
   **Call shape [`ma_copy_and_apply_volume_factor_u8`](../../docs/core_catalog/bindings/audio.lm2#L49186):**
 
   ```lm2
-  audio\miniaudio\ma_copy_and_apply_volume_factor_u8(input_pSamplesOut input_pSamplesIn input_sampleCount input_factor)
+  audio.miniaudio\ma_copy_and_apply_volume_factor_u8(input_pSamplesOut input_pSamplesIn input_sampleCount input_factor)
   ```
 
   <details>
@@ -2231,14 +2231,14 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_copy_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41050)
+- [`audio.ma_copy_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41050)
 
   Copies PCM frames from one buffer to another.
 
   **Call shape [`ma_copy_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41050):**
 
   ```lm2
-  audio\miniaudio\ma_copy_pcm_frames(input_dst input_src input_frameCount input_format input_channels)
+  audio.miniaudio\ma_copy_pcm_frames(input_dst input_src input_frameCount input_format input_channels)
   ```
 
   **Implementation in header:** [miniaudio.h:44783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44783) · [LMX adapter: audio.lm2:41036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41036)
@@ -2251,14 +2251,14 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_mix_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L43756)
+- [`audio.ma_mix_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L43756)
 
   Mixes the specified number of frames in floating point format with a volume factor.
 
   **Call shape [`ma_mix_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L43756):**
 
   ```lm2
-  audio\miniaudio\ma_mix_pcm_frames_f32(input_pDst input_pSrc input_frameCount input_channels input_volume)
+  audio.miniaudio\ma_mix_pcm_frames_f32(input_pDst input_pSrc input_frameCount input_channels input_volume)
   ```
 
   <details>
@@ -2278,14 +2278,14 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_volume_db_to_linear`](../../docs/core_catalog/bindings/audio.lm2#L39593)
+- [`audio.ma_volume_db_to_linear`](../../docs/core_catalog/bindings/audio.lm2#L39593)
 
   Helper for converting gain in decibels to a linear factor.
 
   **Call shape [`ma_volume_db_to_linear`](../../docs/core_catalog/bindings/audio.lm2#L39593):**
 
   ```lm2
-  audio\miniaudio\ma_volume_db_to_linear(input_gain)
+  audio.miniaudio\ma_volume_db_to_linear(input_gain)
   ```
 
   **Implementation in header:** [miniaudio.h:45240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45240) · [LMX adapter: audio.lm2:39587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39587)
@@ -2298,14 +2298,14 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_volume_linear_to_db`](../../docs/core_catalog/bindings/audio.lm2#L39583)
+- [`audio.ma_volume_linear_to_db`](../../docs/core_catalog/bindings/audio.lm2#L39583)
 
   Helper for converting a linear factor to gain in decibels.
 
   **Call shape [`ma_volume_linear_to_db`](../../docs/core_catalog/bindings/audio.lm2#L39583):**
 
   ```lm2
-  audio\miniaudio\ma_volume_linear_to_db(input_factor)
+  audio.miniaudio\ma_volume_linear_to_db(input_factor)
   ```
 
   <a id="worked-capi_3582f6a73d85fb13"></a>
@@ -2318,7 +2318,7 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
       return: float
       run:
           factor :float 0.5
-          return: audio\miniaudio\ma_volume_linear_to_db(factor)
+          return: audio.miniaudio\ma_volume_linear_to_db(factor)
   ```
 
   The result is about −6.02 dB. A gain of one would give 0 dB.
@@ -2342,7 +2342,7 @@ A volume control at 0 decibels preserves the source level. Convert it to an ampl
 UnchangedSample:
     return: float
     run:
-        float: decibels := 0.0, gain := audio\miniaudio\ma_volume_db_to_linear(decibels)
+        float: decibels := 0.0, gain := audio.miniaudio\ma_volume_db_to_linear(decibels)
         return: gain * 0.25
 ```
 

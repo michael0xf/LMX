@@ -32,8 +32,8 @@ C99Help_knowledge_extra_libtiff:
     ---
     Fixture:
         entry :[]char "capi_a5bc24f63861b7ce"
-        adapter :[]char "image\\tiff\\LogL10toY"
-        call :[]char "image\\tiff\\LogL10toY"
+        adapter :[]char "image.tiff\\LogL10toY"
+        call :[]char "image.tiff\\LogL10toY"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "arg1"
@@ -45,7 +45,7 @@ C99Help_knowledge_extra_libtiff:
             arg1 :int 0
             return: double
             run:
-                return: image\tiff\LogL10toY(arg1)
+                return: image.tiff\LogL10toY(arg1)
     ---
     Tests:
         file :[]char "knowledge_extra_libtiff.help.lm2"

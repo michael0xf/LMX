@@ -6,7 +6,7 @@ Devices, contexts and surfaces — the SDL 3 and Sokol libraries.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `image\gpu`.
+Group: `image.gpu`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -33,7 +33,7 @@ For example, window rendering creates a graphics device, associates the window w
 | `width`, `height`, `title`, `name`, `window_flags`, `format_flags`, `debug_mode`, `major`, `minor` | Window dimensions, title/name, capability flags and requested API version. |
 | `allocator`, `buffer`, `buftype`, `file_descriptor`, `condition`, `type` | Allocator, native buffer and its type/descriptor, or condition for a synchronization object. |
 
-- [`image\gpu\CreateGPUDevice`](../../docs/core_catalog/bindings/image.lm2#L43128)
+- [`image.gpu\CreateGPUDevice`](../../docs/core_catalog/bindings/image.lm2#L43128)
 
   Creates a GPU context.
 
@@ -43,7 +43,7 @@ For example, window rendering creates a graphics device, associates the window w
   **Call shape [`SDL_CreateGPUDevice`](../../docs/core_catalog/bindings/image.lm2#L43128):**
 
   ```lm2
-  image\gpu\sdl\CreateGPUDevice(input_format_flags input_debug_mode input_name)
+  image.gpu\sdl\CreateGPUDevice(input_format_flags input_debug_mode input_name)
   ```
 
   <details>
@@ -76,7 +76,7 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\CreateGPUDeviceWithProperties`](../../docs/core_catalog/bindings/image.lm2#L10068)
+- [`image.gpu\CreateGPUDeviceWithProperties`](../../docs/core_catalog/bindings/image.lm2#L10068)
 
   Creates a GPU context.
 
@@ -86,7 +86,7 @@ For example, window rendering creates a graphics device, associates the window w
   **Call shape [`SDL_CreateGPUDeviceWithProperties`](../../docs/core_catalog/bindings/image.lm2#L10068):**
 
   ```lm2
-  image\gpu\sdl\CreateGPUDeviceWithProperties(input_props)
+  image.gpu\sdl\CreateGPUDeviceWithProperties(input_props)
   ```
 
   <details>
@@ -209,7 +209,7 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\CreateRenderer`](../../docs/core_catalog/bindings/image.lm2#L45661)
+- [`image.gpu\CreateRenderer`](../../docs/core_catalog/bindings/image.lm2#L45661)
 
   Create a 2D rendering context for a window.
 
@@ -219,7 +219,7 @@ For example, window rendering creates a graphics device, associates the window w
   **Call shape [`SDL_CreateRenderer`](../../docs/core_catalog/bindings/image.lm2#L45661):**
 
   ```lm2
-  image\gpu\sdl\CreateRenderer(input_window input_name)
+  image.gpu\sdl\CreateRenderer(input_window input_name)
   ```
 
   <details>
@@ -261,7 +261,7 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\CreateRendererWithProperties`](../../docs/core_catalog/bindings/image.lm2#L10079)
+- [`image.gpu\CreateRendererWithProperties`](../../docs/core_catalog/bindings/image.lm2#L10079)
 
   Create a 2D rendering context for a window, with the specified properties.
 
@@ -271,7 +271,7 @@ For example, window rendering creates a graphics device, associates the window w
   **Call shape [`SDL_CreateRendererWithProperties`](../../docs/core_catalog/bindings/image.lm2#L10079):**
 
   ```lm2
-  image\gpu\sdl\CreateRendererWithProperties(input_props)
+  image.gpu\sdl\CreateRendererWithProperties(input_props)
   ```
 
   <a id="worked-capi_a20834f9274d360e"></a>
@@ -280,7 +280,7 @@ For example, window rendering creates a graphics device, associates the window w
   Save the address returned by `CreateRendererWithProperties` and check it before accessing the data.
 
   ```lm2
-  address :@image\gpu\sdl\SDL_Renderer image\gpu\sdl\CreateRendererWithProperties(props)
+  address :@image.gpu\sdl\SDL_Renderer image.gpu\sdl\CreateRendererWithProperties(props)
   hasAddress :int (address != 0)
   ```
 
@@ -356,7 +356,7 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\CreateWindowAndRenderer`](../../docs/core_catalog/bindings/image.lm2#L43196)
+- [`image.gpu\CreateWindowAndRenderer`](../../docs/core_catalog/bindings/image.lm2#L43196)
 
   Create a window and default renderer.
 
@@ -366,7 +366,7 @@ For example, window rendering creates a graphics device, associates the window w
   **Call shape [`SDL_CreateWindowAndRenderer`](../../docs/core_catalog/bindings/image.lm2#L43196):**
 
   ```lm2
-  image\gpu\sdl\CreateWindowAndRenderer(input_title input_width input_height input_window_flags input_window input_renderer)
+  image.gpu\sdl\CreateWindowAndRenderer(input_title input_width input_height input_window_flags input_window input_renderer)
   ```
 
   <details>
@@ -391,14 +391,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\DestroyGPUDevice`](../../docs/core_catalog/bindings/image.lm2#L46504)
+- [`image.gpu\DestroyGPUDevice`](../../docs/core_catalog/bindings/image.lm2#L46504)
 
   Destroys a GPU context previously returned by SDL_CreateGPUDevice.
 
   **Call shape [`SDL_DestroyGPUDevice`](../../docs/core_catalog/bindings/image.lm2#L46504):**
 
   ```lm2
-  image\gpu\sdl\DestroyGPUDevice(input_device)
+  image.gpu\sdl\DestroyGPUDevice(input_device)
   ```
 
   <details>
@@ -420,14 +420,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\DestroyRenderer`](../../docs/core_catalog/bindings/image.lm2#L46661)
+- [`image.gpu\DestroyRenderer`](../../docs/core_catalog/bindings/image.lm2#L46661)
 
   Destroy the rendering context for a window and free all associated textures.
 
   **Call shape [`SDL_DestroyRenderer`](../../docs/core_catalog/bindings/image.lm2#L46661):**
 
   ```lm2
-  image\gpu\sdl\DestroyRenderer(input_renderer)
+  image.gpu\sdl\DestroyRenderer(input_renderer)
   ```
 
   <details>
@@ -453,7 +453,7 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\Metal_CreateView`](../../docs/core_catalog/bindings/image.lm2#L46735)
+- [`image.gpu\Metal_CreateView`](../../docs/core_catalog/bindings/image.lm2#L46735)
 
   Create a CAMetalLayer-backed NSView/UIView and attach it to the specified window.
 
@@ -462,7 +462,7 @@ For example, window rendering creates a graphics device, associates the window w
   **Call shape [`SDL_Metal_CreateView`](../../docs/core_catalog/bindings/image.lm2#L46735):**
 
   ```lm2
-  image\gpu\sdl\Metal_CreateView(input_window)
+  image.gpu\sdl\Metal_CreateView(input_window)
   ```
 
   <details>
@@ -493,14 +493,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\Metal_DestroyView`](../../docs/core_catalog/bindings/image.lm2#L10032)
+- [`image.gpu\Metal_DestroyView`](../../docs/core_catalog/bindings/image.lm2#L10032)
 
   Destroy an existing SDL_MetalView object.
 
   **Call shape [`SDL_Metal_DestroyView`](../../docs/core_catalog/bindings/image.lm2#L10032):**
 
   ```lm2
-  image\gpu\sdl\Metal_DestroyView(input_view)
+  image.gpu\sdl\Metal_DestroyView(input_view)
   ```
 
   <details>
@@ -527,14 +527,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\ReleaseWindowFromGPUDevice`](../../docs/core_catalog/bindings/image.lm2#L44052)
+- [`image.gpu\ReleaseWindowFromGPUDevice`](../../docs/core_catalog/bindings/image.lm2#L44052)
 
   Unclaims a window, destroying its swapchain structure.
 
   **Call shape [`SDL_ReleaseWindowFromGPUDevice`](../../docs/core_catalog/bindings/image.lm2#L44052):**
 
   ```lm2
-  image\gpu\sdl\ReleaseWindowFromGPUDevice(input_device input_window)
+  image.gpu\sdl\ReleaseWindowFromGPUDevice(input_device input_window)
   ```
 
   <details>
@@ -556,7 +556,7 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\Vulkan_CreateSurface`](../../docs/core_catalog/bindings/image.lm2#L45647)
+- [`image.gpu\Vulkan_CreateSurface`](../../docs/core_catalog/bindings/image.lm2#L45647)
 
   Create a Vulkan rendering surface for a window.
 
@@ -566,7 +566,7 @@ For example, window rendering creates a graphics device, associates the window w
   **Call shape [`SDL_Vulkan_CreateSurface`](../../docs/core_catalog/bindings/image.lm2#L45647):**
 
   ```lm2
-  image\gpu\sdl\Vulkan_CreateSurface(input_window input_instance input_allocator input_surface)
+  image.gpu\sdl\Vulkan_CreateSurface(input_window input_instance input_allocator input_surface)
   ```
 
   <details>
@@ -596,14 +596,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\Vulkan_DestroySurface`](../../docs/core_catalog/bindings/image.lm2#L43175)
+- [`image.gpu\Vulkan_DestroySurface`](../../docs/core_catalog/bindings/image.lm2#L43175)
 
   Destroy the Vulkan rendering surface of a window.
 
   **Call shape [`SDL_Vulkan_DestroySurface`](../../docs/core_catalog/bindings/image.lm2#L43175):**
 
   ```lm2
-  image\gpu\sdl\Vulkan_DestroySurface(input_instance input_surface input_allocator)
+  image.gpu\sdl\Vulkan_DestroySurface(input_instance input_surface input_allocator)
   ```
 
   <details>
@@ -636,12 +636,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\eglCreateContext`](../../docs/core_catalog/bindings/image.lm2#L10238)
+- [`image.gpu\eglCreateContext`](../../docs/core_catalog/bindings/image.lm2#L10238)
 
   **Call shape [`eglCreateContext`](../../docs/core_catalog/bindings/image.lm2#L10238):**
 
   ```lm2
-  image\gpu\sdl\eglCreateContext(input_dpy input_config input_share_context input_attrib_list)
+  image.gpu\sdl\eglCreateContext(input_dpy input_config input_share_context input_attrib_list)
   ```
 
   Source: [SDL_egl.h:659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-659) · [LMX adapter: image.lm2:10224](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10224) · [eglCreateContext.xml:1](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/sdk/docs/man/eglCreateContext.xml)
@@ -652,12 +652,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglCreateDRMImageMESA`](../../docs/core_catalog/bindings/image.lm2#L11813)
+- [`image.gpu\eglCreateDRMImageMESA`](../../docs/core_catalog/bindings/image.lm2#L11813)
 
   **Call shape [`eglCreateDRMImageMESA`](../../docs/core_catalog/bindings/image.lm2#L11813):**
 
   ```lm2
-  image\gpu\sdl\eglCreateDRMImageMESA(input_dpy input_attrib_list)
+  image.gpu\sdl\eglCreateDRMImageMESA(input_dpy input_attrib_list)
   ```
 
   Source: [SDL_egl.h:1945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1945) · [LMX adapter: image.lm2:11806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11806)
@@ -668,12 +668,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglCreateFenceSyncNV`](../../docs/core_catalog/bindings/image.lm2#L11606)
+- [`image.gpu\eglCreateFenceSyncNV`](../../docs/core_catalog/bindings/image.lm2#L11606)
 
   **Call shape [`eglCreateFenceSyncNV`](../../docs/core_catalog/bindings/image.lm2#L11606):**
 
   ```lm2
-  image\gpu\sdl\eglCreateFenceSyncNV(input_dpy input_condition input_attrib_list)
+  image.gpu\sdl\eglCreateFenceSyncNV(input_dpy input_condition input_attrib_list)
   ```
 
   Source: [SDL_egl.h:2277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-2277) · [LMX adapter: image.lm2:11597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11597) · [egl.xml:1206](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1206)
@@ -684,12 +684,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglCreateImage`](../../docs/core_catalog/bindings/image.lm2#L10446)
+- [`image.gpu\eglCreateImage`](../../docs/core_catalog/bindings/image.lm2#L10446)
 
   **Call shape [`eglCreateImage`](../../docs/core_catalog/bindings/image.lm2#L10446):**
 
   ```lm2
-  image\gpu\sdl\eglCreateImage(input_dpy input_ctx input_target input_buffer input_attrib_list)
+  image.gpu\sdl\eglCreateImage(input_dpy input_ctx input_target input_buffer input_attrib_list)
   ```
 
   Source: [SDL_egl.h:855](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-855) · [LMX adapter: image.lm2:10433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10433) · [egl.xml:1212](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1212)
@@ -700,12 +700,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglCreateImageKHR`](../../docs/core_catalog/bindings/image.lm2#L10464)
+- [`image.gpu\eglCreateImageKHR`](../../docs/core_catalog/bindings/image.lm2#L10464)
 
   **Call shape [`eglCreateImageKHR`](../../docs/core_catalog/bindings/image.lm2#L10464):**
 
   ```lm2
-  image\gpu\sdl\eglCreateImageKHR(input_dpy input_ctx input_target input_buffer input_attrib_list)
+  image.gpu\sdl\eglCreateImageKHR(input_dpy input_ctx input_target input_buffer input_attrib_list)
   ```
 
   Source: [SDL_egl.h:1062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1062) · [LMX adapter: image.lm2:10451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10451) · [egl.xml:1220](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1220)
@@ -716,12 +716,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglCreateNativeClientBufferANDROID`](../../docs/core_catalog/bindings/image.lm2#L46769)
+- [`image.gpu\eglCreateNativeClientBufferANDROID`](../../docs/core_catalog/bindings/image.lm2#L46769)
 
   **Call shape [`eglCreateNativeClientBufferANDROID`](../../docs/core_catalog/bindings/image.lm2#L46769):**
 
   ```lm2
-  image\gpu\sdl\eglCreateNativeClientBufferANDROID(input_attrib_list)
+  image.gpu\sdl\eglCreateNativeClientBufferANDROID(input_attrib_list)
   ```
 
   Source: [SDL_egl.h:1339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1339) · [LMX adapter: image.lm2:46764](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-46764)
@@ -732,12 +732,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglCreatePbufferFromClientBuffer`](../../docs/core_catalog/bindings/image.lm2#L11548)
+- [`image.gpu\eglCreatePbufferFromClientBuffer`](../../docs/core_catalog/bindings/image.lm2#L11548)
 
   **Call shape [`eglCreatePbufferFromClientBuffer`](../../docs/core_catalog/bindings/image.lm2#L11548):**
 
   ```lm2
-  image\gpu\sdl\eglCreatePbufferFromClientBuffer(input_dpy input_buftype input_buffer input_config input_attrib_list)
+  image.gpu\sdl\eglCreatePbufferFromClientBuffer(input_dpy input_buftype input_buffer input_config input_attrib_list)
   ```
 
   Source: [SDL_egl.h:753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-753) · [LMX adapter: image.lm2:11532](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11532) · [eglCreatePbufferFromClientBuffer.xml:1](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/sdk/docs/man/eglCreatePbufferFromClientBuffer.xml)
@@ -748,12 +748,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglCreatePbufferSurface`](../../docs/core_catalog/bindings/image.lm2#L10402)
+- [`image.gpu\eglCreatePbufferSurface`](../../docs/core_catalog/bindings/image.lm2#L10402)
 
   **Call shape [`eglCreatePbufferSurface`](../../docs/core_catalog/bindings/image.lm2#L10402):**
 
   ```lm2
-  image\gpu\sdl\eglCreatePbufferSurface(input_dpy input_config input_attrib_list)
+  image.gpu\sdl\eglCreatePbufferSurface(input_dpy input_config input_attrib_list)
   ```
 
   Source: [SDL_egl.h:660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-660) · [LMX adapter: image.lm2:10391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10391) · [eglCreatePbufferSurface.xml:1](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/sdk/docs/man/eglCreatePbufferSurface.xml)
@@ -764,12 +764,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglCreatePixmapSurface`](../../docs/core_catalog/bindings/image.lm2#L10254)
+- [`image.gpu\eglCreatePixmapSurface`](../../docs/core_catalog/bindings/image.lm2#L10254)
 
   **Call shape [`eglCreatePixmapSurface`](../../docs/core_catalog/bindings/image.lm2#L10254):**
 
   ```lm2
-  image\gpu\sdl\eglCreatePixmapSurface(input_dpy input_config input_pixmap input_attrib_list)
+  image.gpu\sdl\eglCreatePixmapSurface(input_dpy input_config input_pixmap input_attrib_list)
   ```
 
   Source: [SDL_egl.h:661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-661) · [LMX adapter: image.lm2:10243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10243) · [egl.xml:1246](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1246)
@@ -780,12 +780,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglCreatePixmapSurfaceHI`](../../docs/core_catalog/bindings/image.lm2#L10416)
+- [`image.gpu\eglCreatePixmapSurfaceHI`](../../docs/core_catalog/bindings/image.lm2#L10416)
 
   **Call shape [`eglCreatePixmapSurfaceHI`](../../docs/core_catalog/bindings/image.lm2#L10416):**
 
   ```lm2
-  image\gpu\sdl\eglCreatePixmapSurfaceHI(input_dpy input_config input_pixmap)
+  image.gpu\sdl\eglCreatePixmapSurfaceHI(input_dpy input_config input_pixmap)
   ```
 
   Source: [SDL_egl.h:1906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1906) · [LMX adapter: image.lm2:10407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10407) · [egl.xml:1253](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1253)
@@ -796,12 +796,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglCreatePlatformPixmapSurface`](../../docs/core_catalog/bindings/image.lm2#L10318)
+- [`image.gpu\eglCreatePlatformPixmapSurface`](../../docs/core_catalog/bindings/image.lm2#L10318)
 
   **Call shape [`eglCreatePlatformPixmapSurface`](../../docs/core_catalog/bindings/image.lm2#L10318):**
 
   ```lm2
-  image\gpu\sdl\eglCreatePlatformPixmapSurface(input_dpy input_config input_native_pixmap input_attrib_list)
+  image.gpu\sdl\eglCreatePlatformPixmapSurface(input_dpy input_config input_native_pixmap input_attrib_list)
   ```
 
   Source: [SDL_egl.h:859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-859) · [LMX adapter: image.lm2:10307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10307) · [egl.xml:1259](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1259)
@@ -812,12 +812,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglCreatePlatformPixmapSurfaceEXT`](../../docs/core_catalog/bindings/image.lm2#L10351)
+- [`image.gpu\eglCreatePlatformPixmapSurfaceEXT`](../../docs/core_catalog/bindings/image.lm2#L10351)
 
   **Call shape [`eglCreatePlatformPixmapSurfaceEXT`](../../docs/core_catalog/bindings/image.lm2#L10351):**
 
   ```lm2
-  image\gpu\sdl\eglCreatePlatformPixmapSurfaceEXT(input_dpy input_config input_native_pixmap input_attrib_list)
+  image.gpu\sdl\eglCreatePlatformPixmapSurfaceEXT(input_dpy input_config input_native_pixmap input_attrib_list)
   ```
 
   Source: [SDL_egl.h:1756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1756) · [LMX adapter: image.lm2:10340](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10340) · [egl.xml:1266](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1266)
@@ -828,12 +828,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglCreatePlatformWindowSurface`](../../docs/core_catalog/bindings/image.lm2#L10335)
+- [`image.gpu\eglCreatePlatformWindowSurface`](../../docs/core_catalog/bindings/image.lm2#L10335)
 
   **Call shape [`eglCreatePlatformWindowSurface`](../../docs/core_catalog/bindings/image.lm2#L10335):**
 
   ```lm2
-  image\gpu\sdl\eglCreatePlatformWindowSurface(input_dpy input_config input_native_window input_attrib_list)
+  image.gpu\sdl\eglCreatePlatformWindowSurface(input_dpy input_config input_native_window input_attrib_list)
   ```
 
   Source: [SDL_egl.h:858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-858) · [LMX adapter: image.lm2:10322](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10322) · [eglCreatePlatformWindowSurface.xml:1](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/sdk/docs/man/eglCreatePlatformWindowSurface.xml)
@@ -844,12 +844,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglCreatePlatformWindowSurfaceEXT`](../../docs/core_catalog/bindings/image.lm2#L10366)
+- [`image.gpu\eglCreatePlatformWindowSurfaceEXT`](../../docs/core_catalog/bindings/image.lm2#L10366)
 
   **Call shape [`eglCreatePlatformWindowSurfaceEXT`](../../docs/core_catalog/bindings/image.lm2#L10366):**
 
   ```lm2
-  image\gpu\sdl\eglCreatePlatformWindowSurfaceEXT(input_dpy input_config input_native_window input_attrib_list)
+  image.gpu\sdl\eglCreatePlatformWindowSurfaceEXT(input_dpy input_config input_native_window input_attrib_list)
   ```
 
   Source: [SDL_egl.h:1755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1755) · [LMX adapter: image.lm2:10355](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10355) · [egl.xml:1280](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1280)
@@ -860,12 +860,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglCreateStreamAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L11765)
+- [`image.gpu\eglCreateStreamAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L11765)
 
   **Call shape [`eglCreateStreamAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L11765):**
 
   ```lm2
-  image\gpu\sdl\eglCreateStreamAttribKHR(input_dpy input_attrib_list)
+  image.gpu\sdl\eglCreateStreamAttribKHR(input_dpy input_attrib_list)
   ```
 
   Source: [SDL_egl.h:1222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1222) · [LMX adapter: image.lm2:11758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11758)
@@ -876,12 +876,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglCreateStreamFromFileDescriptorKHR`](../../docs/core_catalog/bindings/image.lm2#L10577)
+- [`image.gpu\eglCreateStreamFromFileDescriptorKHR`](../../docs/core_catalog/bindings/image.lm2#L10577)
 
   **Call shape [`eglCreateStreamFromFileDescriptorKHR`](../../docs/core_catalog/bindings/image.lm2#L10577):**
 
   ```lm2
-  image\gpu\sdl\eglCreateStreamFromFileDescriptorKHR(input_dpy input_file_descriptor)
+  image.gpu\sdl\eglCreateStreamFromFileDescriptorKHR(input_dpy input_file_descriptor)
   ```
 
   Source: [SDL_egl.h:1255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1255) · [LMX adapter: image.lm2:10570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10570) · [egl.xml:1287](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1287)
@@ -892,12 +892,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglCreateStreamKHR`](../../docs/core_catalog/bindings/image.lm2#L11824)
+- [`image.gpu\eglCreateStreamKHR`](../../docs/core_catalog/bindings/image.lm2#L11824)
 
   **Call shape [`eglCreateStreamKHR`](../../docs/core_catalog/bindings/image.lm2#L11824):**
 
   ```lm2
-  image\gpu\sdl\eglCreateStreamKHR(input_dpy input_attrib_list)
+  image.gpu\sdl\eglCreateStreamKHR(input_dpy input_attrib_list)
   ```
 
   Source: [SDL_egl.h:1204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1204) · [LMX adapter: image.lm2:11817](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11817)
@@ -908,12 +908,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglCreateStreamProducerSurfaceKHR`](../../docs/core_catalog/bindings/image.lm2#L10286)
+- [`image.gpu\eglCreateStreamProducerSurfaceKHR`](../../docs/core_catalog/bindings/image.lm2#L10286)
 
   **Call shape [`eglCreateStreamProducerSurfaceKHR`](../../docs/core_catalog/bindings/image.lm2#L10286):**
 
   ```lm2
-  image\gpu\sdl\eglCreateStreamProducerSurfaceKHR(input_dpy input_config input_stream input_attrib_list)
+  image.gpu\sdl\eglCreateStreamProducerSurfaceKHR(input_dpy input_config input_stream input_attrib_list)
   ```
 
   Source: [SDL_egl.h:1286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1286) · [LMX adapter: image.lm2:10275](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10275)
@@ -924,12 +924,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglCreateStreamSyncNV`](../../docs/core_catalog/bindings/image.lm2#L10916)
+- [`image.gpu\eglCreateStreamSyncNV`](../../docs/core_catalog/bindings/image.lm2#L10916)
 
   **Call shape [`eglCreateStreamSyncNV`](../../docs/core_catalog/bindings/image.lm2#L10916):**
 
   ```lm2
-  image\gpu\sdl\eglCreateStreamSyncNV(input_dpy input_stream input_type input_attrib_list)
+  image.gpu\sdl\eglCreateStreamSyncNV(input_dpy input_stream input_type input_attrib_list)
   ```
 
   Source: [SDL_egl.h:2248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-2248) · [LMX adapter: image.lm2:10905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10905) · [egl.xml:1309](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1309)
@@ -940,12 +940,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglCreateSync`](../../docs/core_catalog/bindings/image.lm2#L11578)
+- [`image.gpu\eglCreateSync`](../../docs/core_catalog/bindings/image.lm2#L11578)
 
   **Call shape [`eglCreateSync`](../../docs/core_catalog/bindings/image.lm2#L11578):**
 
   ```lm2
-  image\gpu\sdl\eglCreateSync(input_dpy input_type input_attrib_list)
+  image.gpu\sdl\eglCreateSync(input_dpy input_type input_attrib_list)
   ```
 
   Source: [SDL_egl.h:851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-851) · [LMX adapter: image.lm2:11569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11569) · [egl.xml:1316](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1316)
@@ -956,12 +956,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglCreateSync64KHR`](../../docs/core_catalog/bindings/image.lm2#L11592)
+- [`image.gpu\eglCreateSync64KHR`](../../docs/core_catalog/bindings/image.lm2#L11592)
 
   **Call shape [`eglCreateSync64KHR`](../../docs/core_catalog/bindings/image.lm2#L11592):**
 
   ```lm2
-  image\gpu\sdl\eglCreateSync64KHR(input_dpy input_type input_attrib_list)
+  image.gpu\sdl\eglCreateSync64KHR(input_dpy input_type input_attrib_list)
   ```
 
   Source: [SDL_egl.h:916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-916) · [LMX adapter: image.lm2:11583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11583) · [egl.xml:1328](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1328)
@@ -972,12 +972,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglCreateSyncKHR`](../../docs/core_catalog/bindings/image.lm2#L11619)
+- [`image.gpu\eglCreateSyncKHR`](../../docs/core_catalog/bindings/image.lm2#L11619)
 
   **Call shape [`eglCreateSyncKHR`](../../docs/core_catalog/bindings/image.lm2#L11619):**
 
   ```lm2
-  image\gpu\sdl\eglCreateSyncKHR(input_dpy input_type input_attrib_list)
+  image.gpu\sdl\eglCreateSyncKHR(input_dpy input_type input_attrib_list)
   ```
 
   Source: [SDL_egl.h:1008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1008) · [LMX adapter: image.lm2:11610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11610) · [egl.xml:1322](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1322)
@@ -988,12 +988,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglCreateWaylandBufferFromImageWL`](../../docs/core_catalog/bindings/image.lm2#L10515)
+- [`image.gpu\eglCreateWaylandBufferFromImageWL`](../../docs/core_catalog/bindings/image.lm2#L10515)
 
   **Call shape [`eglCreateWaylandBufferFromImageWL`](../../docs/core_catalog/bindings/image.lm2#L10515):**
 
   ```lm2
-  image\gpu\sdl\eglCreateWaylandBufferFromImageWL(input_dpy input_image)
+  image.gpu\sdl\eglCreateWaylandBufferFromImageWL(input_dpy input_image)
   ```
 
   Source: [SDL_egl.h:2345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-2345) · [LMX adapter: image.lm2:10508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10508)
@@ -1004,12 +1004,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglCreateWindowSurface`](../../docs/core_catalog/bindings/image.lm2#L10270)
+- [`image.gpu\eglCreateWindowSurface`](../../docs/core_catalog/bindings/image.lm2#L10270)
 
   **Call shape [`eglCreateWindowSurface`](../../docs/core_catalog/bindings/image.lm2#L10270):**
 
   ```lm2
-  image\gpu\sdl\eglCreateWindowSurface(input_dpy input_config input_win input_attrib_list)
+  image.gpu\sdl\eglCreateWindowSurface(input_dpy input_config input_win input_attrib_list)
   ```
 
   Source: [SDL_egl.h:662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-662) · [LMX adapter: image.lm2:10259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10259) · [egl.xml:1335](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1335)
@@ -1020,12 +1020,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglDestroyContext`](../../docs/core_catalog/bindings/image.lm2#L10428)
+- [`image.gpu\eglDestroyContext`](../../docs/core_catalog/bindings/image.lm2#L10428)
 
   **Call shape [`eglDestroyContext`](../../docs/core_catalog/bindings/image.lm2#L10428):**
 
   ```lm2
-  image\gpu\sdl\eglDestroyContext(input_dpy input_ctx)
+  image.gpu\sdl\eglDestroyContext(input_dpy input_ctx)
   ```
 
   Source: [SDL_egl.h:663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-663) · [LMX adapter: image.lm2:10421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10421) · [eglDestroyContext.xml:1](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/sdk/docs/man/eglDestroyContext.xml)
@@ -1036,12 +1036,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglDestroyImage`](../../docs/core_catalog/bindings/image.lm2#L10492)
+- [`image.gpu\eglDestroyImage`](../../docs/core_catalog/bindings/image.lm2#L10492)
 
   **Call shape [`eglDestroyImage`](../../docs/core_catalog/bindings/image.lm2#L10492):**
 
   ```lm2
-  image\gpu\sdl\eglDestroyImage(input_dpy input_image)
+  image.gpu\sdl\eglDestroyImage(input_dpy input_image)
   ```
 
   Source: [SDL_egl.h:856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-856) · [LMX adapter: image.lm2:10485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10485)
@@ -1052,12 +1052,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglDestroyImageKHR`](../../docs/core_catalog/bindings/image.lm2#L10504)
+- [`image.gpu\eglDestroyImageKHR`](../../docs/core_catalog/bindings/image.lm2#L10504)
 
   **Call shape [`eglDestroyImageKHR`](../../docs/core_catalog/bindings/image.lm2#L10504):**
 
   ```lm2
-  image\gpu\sdl\eglDestroyImageKHR(input_dpy input_image)
+  image.gpu\sdl\eglDestroyImageKHR(input_dpy input_image)
   ```
 
   Source: [SDL_egl.h:1063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1063) · [LMX adapter: image.lm2:10497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10497)
@@ -1068,12 +1068,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglDestroyStreamKHR`](../../docs/core_catalog/bindings/image.lm2#L10695)
+- [`image.gpu\eglDestroyStreamKHR`](../../docs/core_catalog/bindings/image.lm2#L10695)
 
   **Call shape [`eglDestroyStreamKHR`](../../docs/core_catalog/bindings/image.lm2#L10695):**
 
   ```lm2
-  image\gpu\sdl\eglDestroyStreamKHR(input_dpy input_stream)
+  image.gpu\sdl\eglDestroyStreamKHR(input_dpy input_stream)
   ```
 
   Source: [SDL_egl.h:1205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1205) · [LMX adapter: image.lm2:10688](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10688)
@@ -1084,12 +1084,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglDestroySurface`](../../docs/core_catalog/bindings/image.lm2#L11008)
+- [`image.gpu\eglDestroySurface`](../../docs/core_catalog/bindings/image.lm2#L11008)
 
   **Call shape [`eglDestroySurface`](../../docs/core_catalog/bindings/image.lm2#L11008):**
 
   ```lm2
-  image\gpu\sdl\eglDestroySurface(input_dpy input_surface)
+  image.gpu\sdl\eglDestroySurface(input_dpy input_surface)
   ```
 
   Source: [SDL_egl.h:664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-664) · [LMX adapter: image.lm2:11001](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11001) · [eglDestroySurface.xml:1](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/sdk/docs/man/eglDestroySurface.xml)
@@ -1100,12 +1100,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglDestroySync`](../../docs/core_catalog/bindings/image.lm2#L11377)
+- [`image.gpu\eglDestroySync`](../../docs/core_catalog/bindings/image.lm2#L11377)
 
   **Call shape [`eglDestroySync`](../../docs/core_catalog/bindings/image.lm2#L11377):**
 
   ```lm2
-  image\gpu\sdl\eglDestroySync(input_dpy input_sync)
+  image.gpu\sdl\eglDestroySync(input_dpy input_sync)
   ```
 
   Source: [SDL_egl.h:852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-852) · [LMX adapter: image.lm2:11370](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11370)
@@ -1116,12 +1116,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglDestroySyncKHR`](../../docs/core_catalog/bindings/image.lm2#L11389)
+- [`image.gpu\eglDestroySyncKHR`](../../docs/core_catalog/bindings/image.lm2#L11389)
 
   **Call shape [`eglDestroySyncKHR`](../../docs/core_catalog/bindings/image.lm2#L11389):**
 
   ```lm2
-  image\gpu\sdl\eglDestroySyncKHR(input_dpy input_sync)
+  image.gpu\sdl\eglDestroySyncKHR(input_dpy input_sync)
   ```
 
   Source: [SDL_egl.h:1009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1009) · [LMX adapter: image.lm2:11382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11382)
@@ -1132,12 +1132,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglDestroySyncNV`](../../docs/core_catalog/bindings/image.lm2#L4622)
+- [`image.gpu\eglDestroySyncNV`](../../docs/core_catalog/bindings/image.lm2#L4622)
 
   **Call shape [`eglDestroySyncNV`](../../docs/core_catalog/bindings/image.lm2#L4622):**
 
   ```lm2
-  image\gpu\sdl\eglDestroySyncNV(input_sync)
+  image.gpu\sdl\eglDestroySyncNV(input_sync)
   ```
 
   Source: [SDL_egl.h:2278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-2278) · [LMX adapter: image.lm2:4617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-4617)
@@ -1148,12 +1148,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglInitialize`](../../docs/core_catalog/bindings/image.lm2#L11753)
+- [`image.gpu\eglInitialize`](../../docs/core_catalog/bindings/image.lm2#L11753)
 
   **Call shape [`eglInitialize`](../../docs/core_catalog/bindings/image.lm2#L11753):**
 
   ```lm2
-  image\gpu\sdl\eglInitialize(input_dpy input_major input_minor)
+  image.gpu\sdl\eglInitialize(input_dpy input_major input_minor)
   ```
 
   Source: [SDL_egl.h:672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-672) · [LMX adapter: image.lm2:11745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11745) · [eglInitialize.xml:1](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/sdk/docs/man/eglInitialize.xml)
@@ -1164,12 +1164,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglReleaseTexImage`](../../docs/core_catalog/bindings/image.lm2#L11070)
+- [`image.gpu\eglReleaseTexImage`](../../docs/core_catalog/bindings/image.lm2#L11070)
 
   **Call shape [`eglReleaseTexImage`](../../docs/core_catalog/bindings/image.lm2#L11070):**
 
   ```lm2
-  image\gpu\sdl\eglReleaseTexImage(input_dpy input_surface input_buffer)
+  image.gpu\sdl\eglReleaseTexImage(input_dpy input_surface input_buffer)
   ```
 
   Source: [SDL_egl.h:706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-706) · [LMX adapter: image.lm2:11054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11054) · [eglReleaseTexImage.xml:1](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/sdk/docs/man/eglReleaseTexImage.xml)
@@ -1180,12 +1180,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglReleaseThread`](../../docs/core_catalog/bindings/image.lm2#L45889)
+- [`image.gpu\eglReleaseThread`](../../docs/core_catalog/bindings/image.lm2#L45889)
 
   **Call shape [`eglReleaseThread`](../../docs/core_catalog/bindings/image.lm2#L45889):**
 
   ```lm2
-  image\gpu\sdl\eglReleaseThread()
+  image.gpu\sdl\eglReleaseThread()
   ```
 
   Source: [SDL_egl.h:754](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-754) · [LMX adapter: image.lm2:45884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-45884)
@@ -1196,12 +1196,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglStreamConsumerReleaseAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L10996)
+- [`image.gpu\eglStreamConsumerReleaseAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L10996)
 
   **Call shape [`eglStreamConsumerReleaseAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L10996):**
 
   ```lm2
-  image\gpu\sdl\eglStreamConsumerReleaseAttribKHR(input_dpy input_stream input_attrib_list)
+  image.gpu\sdl\eglStreamConsumerReleaseAttribKHR(input_dpy input_stream input_attrib_list)
   ```
 
   Source: [SDL_egl.h:1226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1226) · [LMX adapter: image.lm2:10973](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10973)
@@ -1212,12 +1212,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglStreamConsumerReleaseKHR`](../../docs/core_catalog/bindings/image.lm2#L10719)
+- [`image.gpu\eglStreamConsumerReleaseKHR`](../../docs/core_catalog/bindings/image.lm2#L10719)
 
   **Call shape [`eglStreamConsumerReleaseKHR`](../../docs/core_catalog/bindings/image.lm2#L10719):**
 
   ```lm2
-  image\gpu\sdl\eglStreamConsumerReleaseKHR(input_dpy input_stream)
+  image.gpu\sdl\eglStreamConsumerReleaseKHR(input_dpy input_stream)
   ```
 
   Source: [SDL_egl.h:1241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1241) · [LMX adapter: image.lm2:10688](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10688)
@@ -1228,12 +1228,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglStreamReleaseImageNV`](../../docs/core_catalog/bindings/image.lm2#L10752)
+- [`image.gpu\eglStreamReleaseImageNV`](../../docs/core_catalog/bindings/image.lm2#L10752)
 
   **Call shape [`eglStreamReleaseImageNV`](../../docs/core_catalog/bindings/image.lm2#L10752):**
 
   ```lm2
-  image\gpu\sdl\eglStreamReleaseImageNV(input_dpy input_stream input_image input_sync)
+  image.gpu\sdl\eglStreamReleaseImageNV(input_dpy input_stream input_image input_sync)
   ```
 
   Source: [SDL_egl.h:2092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-2092) · [LMX adapter: image.lm2:10741](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10741)
@@ -1259,7 +1259,7 @@ For example, window rendering creates a graphics device, associates the window w
 | `rects`, `n_rects`, `numRects`, `box`, `x`, `y`, `z`, `w`, `v`, `window_x`, `window_y` | Update regions and count, or surface-placement coordinates in the window system. |
 | `attrib_list`, `window_attributes`, `attribute`, `value`, `readdraw`, `count`, `num_entries` | Surface attributes and values; readdraw selects reading/drawing, while count/num_entries bounds a list. |
 
-- [`image\gpu\AcquireGPUSwapchainTexture`](../../docs/core_catalog/bindings/image.lm2#L43515)
+- [`image.gpu\AcquireGPUSwapchainTexture`](../../docs/core_catalog/bindings/image.lm2#L43515)
 
   Acquire a texture to use in presentation.
 
@@ -1269,7 +1269,7 @@ For example, window rendering creates a graphics device, associates the window w
   **Call shape [`SDL_AcquireGPUSwapchainTexture`](../../docs/core_catalog/bindings/image.lm2#L43515):**
 
   ```lm2
-  image\gpu\sdl\AcquireGPUSwapchainTexture(input_command_buffer input_window input_swapchain_texture input_swapchain_texture_width input_swapchain_texture_height)
+  image.gpu\sdl\AcquireGPUSwapchainTexture(input_command_buffer input_window input_swapchain_texture input_swapchain_texture_width input_swapchain_texture_height)
   ```
 
   <details>
@@ -1321,7 +1321,7 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\ClaimWindowForGPUDevice`](../../docs/core_catalog/bindings/image.lm2#L44020)
+- [`image.gpu\ClaimWindowForGPUDevice`](../../docs/core_catalog/bindings/image.lm2#L44020)
 
   Claims a window, creating a swapchain structure for it.
 
@@ -1331,7 +1331,7 @@ For example, window rendering creates a graphics device, associates the window w
   **Call shape [`SDL_ClaimWindowForGPUDevice`](../../docs/core_catalog/bindings/image.lm2#L44020):**
 
   ```lm2
-  image\gpu\sdl\ClaimWindowForGPUDevice(input_device input_window)
+  image.gpu\sdl\ClaimWindowForGPUDevice(input_device input_window)
   ```
 
   <details>
@@ -1368,7 +1368,7 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\GetGPUSwapchainTextureFormat`](../../docs/core_catalog/bindings/image.lm2#L44007)
+- [`image.gpu\GetGPUSwapchainTextureFormat`](../../docs/core_catalog/bindings/image.lm2#L44007)
 
   Obtains the texture format of the swapchain for the given window.
 
@@ -1377,7 +1377,7 @@ For example, window rendering creates a graphics device, associates the window w
   **Call shape [`SDL_GetGPUSwapchainTextureFormat`](../../docs/core_catalog/bindings/image.lm2#L44007):**
 
   ```lm2
-  image\gpu\sdl\GetGPUSwapchainTextureFormat(input_device input_window)
+  image.gpu\sdl\GetGPUSwapchainTextureFormat(input_device input_window)
   ```
 
   <details>
@@ -1399,7 +1399,7 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\GetRenderWindow`](../../docs/core_catalog/bindings/image.lm2#L46652)
+- [`image.gpu\GetRenderWindow`](../../docs/core_catalog/bindings/image.lm2#L46652)
 
   Get the window associated with a renderer.
 
@@ -1409,7 +1409,7 @@ For example, window rendering creates a graphics device, associates the window w
   **Call shape [`SDL_GetRenderWindow`](../../docs/core_catalog/bindings/image.lm2#L46652):**
 
   ```lm2
-  image\gpu\sdl\GetRenderWindow(input_renderer)
+  image.gpu\sdl\GetRenderWindow(input_renderer)
   ```
 
   <details>
@@ -1431,7 +1431,7 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\RenderCoordinatesFromWindow`](../../docs/core_catalog/bindings/image.lm2#L44670)
+- [`image.gpu\RenderCoordinatesFromWindow`](../../docs/core_catalog/bindings/image.lm2#L44670)
 
   Get a point in render coordinates when given a point in window coordinates.
 
@@ -1441,7 +1441,7 @@ For example, window rendering creates a graphics device, associates the window w
   **Call shape [`SDL_RenderCoordinatesFromWindow`](../../docs/core_catalog/bindings/image.lm2#L44670):**
 
   ```lm2
-  image\gpu\sdl\RenderCoordinatesFromWindow(input_renderer input_window_x input_window_y input_x input_y)
+  image.gpu\sdl\RenderCoordinatesFromWindow(input_renderer input_window_x input_window_y input_x input_y)
   ```
 
   <details>
@@ -1473,7 +1473,7 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\RenderCoordinatesToWindow`](../../docs/core_catalog/bindings/image.lm2#L44687)
+- [`image.gpu\RenderCoordinatesToWindow`](../../docs/core_catalog/bindings/image.lm2#L44687)
 
   Get a point in window coordinates when given a point in render coordinates.
 
@@ -1483,7 +1483,7 @@ For example, window rendering creates a graphics device, associates the window w
   **Call shape [`SDL_RenderCoordinatesToWindow`](../../docs/core_catalog/bindings/image.lm2#L44687):**
 
   ```lm2
-  image\gpu\sdl\RenderCoordinatesToWindow(input_renderer input_x input_y input_window_x input_window_y)
+  image.gpu\sdl\RenderCoordinatesToWindow(input_renderer input_x input_y input_window_x input_window_y)
   ```
 
   <details>
@@ -1516,7 +1516,7 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\SetGPUSwapchainParameters`](../../docs/core_catalog/bindings/image.lm2#L44102)
+- [`image.gpu\SetGPUSwapchainParameters`](../../docs/core_catalog/bindings/image.lm2#L44102)
 
   Changes the swapchain parameters for the given claimed window.
 
@@ -1526,7 +1526,7 @@ For example, window rendering creates a graphics device, associates the window w
   **Call shape [`SDL_SetGPUSwapchainParameters`](../../docs/core_catalog/bindings/image.lm2#L44102):**
 
   ```lm2
-  image\gpu\sdl\SetGPUSwapchainParameters(input_device input_window input_swapchain_composition input_present_mode)
+  image.gpu\sdl\SetGPUSwapchainParameters(input_device input_window input_swapchain_composition input_present_mode)
   ```
 
   <details>
@@ -1557,7 +1557,7 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\Vulkan_GetPresentationSupport`](../../docs/core_catalog/bindings/image.lm2#L43160)
+- [`image.gpu\Vulkan_GetPresentationSupport`](../../docs/core_catalog/bindings/image.lm2#L43160)
 
   Query support for presentation via a given physical device and queue family.
 
@@ -1566,7 +1566,7 @@ For example, window rendering creates a graphics device, associates the window w
   **Call shape [`SDL_Vulkan_GetPresentationSupport`](../../docs/core_catalog/bindings/image.lm2#L43160):**
 
   ```lm2
-  image\gpu\sdl\Vulkan_GetPresentationSupport(input_instance input_physicalDevice input_queueFamilyIndex)
+  image.gpu\sdl\Vulkan_GetPresentationSupport(input_instance input_physicalDevice input_queueFamilyIndex)
   ```
 
   <a id="worked-capi_c63d4c01fba76858"></a>
@@ -1576,7 +1576,7 @@ For example, window rendering creates a graphics device, associates the window w
 
   ```lm2
   matches :int 0
-  flag :native_bool image\gpu\sdl\Vulkan_GetPresentationSupport(instance physicalDevice queueFamilyIndex)
+  flag :native_bool image.gpu\sdl\Vulkan_GetPresentationSupport(instance physicalDevice queueFamilyIndex)
   if: flag
       matches += 1
   ```
@@ -1605,7 +1605,7 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\WaitAndAcquireGPUSwapchainTexture`](../../docs/core_catalog/bindings/image.lm2#L43526)
+- [`image.gpu\WaitAndAcquireGPUSwapchainTexture`](../../docs/core_catalog/bindings/image.lm2#L43526)
 
   Blocks the thread until a swapchain texture is available to be acquired, and then acquires it.
 
@@ -1615,7 +1615,7 @@ For example, window rendering creates a graphics device, associates the window w
   **Call shape [`SDL_WaitAndAcquireGPUSwapchainTexture`](../../docs/core_catalog/bindings/image.lm2#L43526):**
 
   ```lm2
-  image\gpu\sdl\WaitAndAcquireGPUSwapchainTexture(input_command_buffer input_window input_swapchain_texture input_swapchain_texture_width input_swapchain_texture_height)
+  image.gpu\sdl\WaitAndAcquireGPUSwapchainTexture(input_command_buffer input_window input_swapchain_texture input_swapchain_texture_width input_swapchain_texture_height)
   ```
 
   <details>
@@ -1660,7 +1660,7 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\WaitForGPUSwapchain`](../../docs/core_catalog/bindings/image.lm2#L44028)
+- [`image.gpu\WaitForGPUSwapchain`](../../docs/core_catalog/bindings/image.lm2#L44028)
 
   Blocks the thread until a swapchain texture is available to be acquired.
 
@@ -1670,7 +1670,7 @@ For example, window rendering creates a graphics device, associates the window w
   **Call shape [`SDL_WaitForGPUSwapchain`](../../docs/core_catalog/bindings/image.lm2#L44028):**
 
   ```lm2
-  image\gpu\sdl\WaitForGPUSwapchain(input_device input_window)
+  image.gpu\sdl\WaitForGPUSwapchain(input_device input_window)
   ```
 
   <details>
@@ -1697,7 +1697,7 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\WindowSupportsGPUPresentMode`](../../docs/core_catalog/bindings/image.lm2#L44068)
+- [`image.gpu\WindowSupportsGPUPresentMode`](../../docs/core_catalog/bindings/image.lm2#L44068)
 
   Determines whether a presentation mode is supported by the window.
 
@@ -1706,7 +1706,7 @@ For example, window rendering creates a graphics device, associates the window w
   **Call shape [`SDL_WindowSupportsGPUPresentMode`](../../docs/core_catalog/bindings/image.lm2#L44068):**
 
   ```lm2
-  image\gpu\sdl\WindowSupportsGPUPresentMode(input_device input_window input_present_mode)
+  image.gpu\sdl\WindowSupportsGPUPresentMode(input_device input_window input_present_mode)
   ```
 
   <details>
@@ -1730,7 +1730,7 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\WindowSupportsGPUSwapchainComposition`](../../docs/core_catalog/bindings/image.lm2#L44084)
+- [`image.gpu\WindowSupportsGPUSwapchainComposition`](../../docs/core_catalog/bindings/image.lm2#L44084)
 
   Determines whether a swapchain composition is supported by the window.
 
@@ -1739,7 +1739,7 @@ For example, window rendering creates a graphics device, associates the window w
   **Call shape [`SDL_WindowSupportsGPUSwapchainComposition`](../../docs/core_catalog/bindings/image.lm2#L44084):**
 
   ```lm2
-  image\gpu\sdl\WindowSupportsGPUSwapchainComposition(input_device input_window input_swapchain_composition)
+  image.gpu\sdl\WindowSupportsGPUSwapchainComposition(input_device input_window input_swapchain_composition)
   ```
 
   <details>
@@ -1765,12 +1765,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\eglCompositorBindTexWindowEXT`](../../docs/core_catalog/bindings/image.lm2#L4666)
+- [`image.gpu\eglCompositorBindTexWindowEXT`](../../docs/core_catalog/bindings/image.lm2#L4666)
 
   **Call shape [`eglCompositorBindTexWindowEXT`](../../docs/core_catalog/bindings/image.lm2#L4666):**
 
   ```lm2
-  image\gpu\sdl\eglCompositorBindTexWindowEXT(input_external_win_id)
+  image.gpu\sdl\eglCompositorBindTexWindowEXT(input_external_win_id)
   ```
 
   Source: [SDL_egl.h:1518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1518) · [LMX adapter: image.lm2:4661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-4661) · [egl.xml:2018](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L2018)
@@ -1781,12 +1781,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglCompositorSetWindowAttributesEXT`](../../docs/core_catalog/bindings/image.lm2#L12015)
+- [`image.gpu\eglCompositorSetWindowAttributesEXT`](../../docs/core_catalog/bindings/image.lm2#L12015)
 
   **Call shape [`eglCompositorSetWindowAttributesEXT`](../../docs/core_catalog/bindings/image.lm2#L12015):**
 
   ```lm2
-  image\gpu\sdl\eglCompositorSetWindowAttributesEXT(input_external_win_id input_window_attributes input_num_entries)
+  image.gpu\sdl\eglCompositorSetWindowAttributesEXT(input_external_win_id input_window_attributes input_num_entries)
   ```
 
   Source: [SDL_egl.h:1517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1517) · [LMX adapter: image.lm2:12006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-12006) · [egl.xml:2012](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L2012)
@@ -1797,12 +1797,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglCompositorSetWindowListEXT`](../../docs/core_catalog/bindings/image.lm2#L12002)
+- [`image.gpu\eglCompositorSetWindowListEXT`](../../docs/core_catalog/bindings/image.lm2#L12002)
 
   **Call shape [`eglCompositorSetWindowListEXT`](../../docs/core_catalog/bindings/image.lm2#L12002):**
 
   ```lm2
-  image\gpu\sdl\eglCompositorSetWindowListEXT(input_external_ref_id input_external_win_ids input_num_entries)
+  image.gpu\sdl\eglCompositorSetWindowListEXT(input_external_ref_id input_external_win_ids input_num_entries)
   ```
 
   Source: [SDL_egl.h:1516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1516) · [LMX adapter: image.lm2:11993](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11993) · [egl.xml:2006](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L2006)
@@ -1813,12 +1813,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglCompositorSwapPolicyEXT`](../../docs/core_catalog/bindings/image.lm2#L4657)
+- [`image.gpu\eglCompositorSwapPolicyEXT`](../../docs/core_catalog/bindings/image.lm2#L4657)
 
   **Call shape [`eglCompositorSwapPolicyEXT`](../../docs/core_catalog/bindings/image.lm2#L4657):**
 
   ```lm2
-  image\gpu\sdl\eglCompositorSwapPolicyEXT(input_external_win_id input_policy)
+  image.gpu\sdl\eglCompositorSwapPolicyEXT(input_external_win_id input_policy)
   ```
 
   Source: [SDL_egl.h:1520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1520) · [LMX adapter: image.lm2:4651](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-4651) · [egl.xml:2028](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L2028)
@@ -1829,12 +1829,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglGetCurrentSurface`](../../docs/core_catalog/bindings/image.lm2#L4686)
+- [`image.gpu\eglGetCurrentSurface`](../../docs/core_catalog/bindings/image.lm2#L4686)
 
   **Call shape [`eglGetCurrentSurface`](../../docs/core_catalog/bindings/image.lm2#L4686):**
 
   ```lm2
-  image\gpu\sdl\eglGetCurrentSurface(input_readdraw)
+  image.gpu\sdl\eglGetCurrentSurface(input_readdraw)
   ```
 
   Source: [SDL_egl.h:668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-668) · [LMX adapter: image.lm2:4681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-4681) · [eglGetCurrentSurface.xml:1](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/sdk/docs/man/eglGetCurrentSurface.xml)
@@ -1845,12 +1845,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglLockSurfaceKHR`](../../docs/core_catalog/bindings/image.lm2#L11341)
+- [`image.gpu\eglLockSurfaceKHR`](../../docs/core_catalog/bindings/image.lm2#L11341)
 
   **Call shape [`eglLockSurfaceKHR`](../../docs/core_catalog/bindings/image.lm2#L11341):**
 
   ```lm2
-  image\gpu\sdl\eglLockSurfaceKHR(input_dpy input_surface input_attrib_list)
+  image.gpu\sdl\eglLockSurfaceKHR(input_dpy input_surface input_attrib_list)
   ```
 
   Source: [SDL_egl.h:1102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1102) · [LMX adapter: image.lm2:11332](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11332)
@@ -1861,12 +1861,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglPresentationTimeANDROID`](../../docs/core_catalog/bindings/image.lm2#L11233)
+- [`image.gpu\eglPresentationTimeANDROID`](../../docs/core_catalog/bindings/image.lm2#L11233)
 
   **Call shape [`eglPresentationTimeANDROID`](../../docs/core_catalog/bindings/image.lm2#L11233):**
 
   ```lm2
-  image\gpu\sdl\eglPresentationTimeANDROID(input_dpy input_surface input_time)
+  image.gpu\sdl\eglPresentationTimeANDROID(input_dpy input_surface input_time)
   ```
 
   Source: [SDL_egl.h:1415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1415) · [LMX adapter: image.lm2:11224](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11224) · [egl.xml:1583](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1583)
@@ -1877,12 +1877,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglQueryNativeWindowNV`](../../docs/core_catalog/bindings/image.lm2#L11282)
+- [`image.gpu\eglQueryNativeWindowNV`](../../docs/core_catalog/bindings/image.lm2#L11282)
 
   **Call shape [`eglQueryNativeWindowNV`](../../docs/core_catalog/bindings/image.lm2#L11282):**
 
   ```lm2
-  image\gpu\sdl\eglQueryNativeWindowNV(input_dpy input_surf input_window)
+  image.gpu\sdl\eglQueryNativeWindowNV(input_dpy input_surf input_window)
   ```
 
   Source: [SDL_egl.h:2050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-2050) · [LMX adapter: image.lm2:11273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11273) · [egl.xml:1703](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1703)
@@ -1893,12 +1893,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglQuerySurface`](../../docs/core_catalog/bindings/image.lm2#L11160)
+- [`image.gpu\eglQuerySurface`](../../docs/core_catalog/bindings/image.lm2#L11160)
 
   **Call shape [`eglQuerySurface`](../../docs/core_catalog/bindings/image.lm2#L11160):**
 
   ```lm2
-  image\gpu\sdl\eglQuerySurface(input_dpy input_surface input_attribute input_value)
+  image.gpu\sdl\eglQuerySurface(input_dpy input_surface input_attribute input_value)
   ```
 
   Source: [SDL_egl.h:676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-676) · [LMX adapter: image.lm2:11149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11149) · [eglQuerySurface.xml:1](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/sdk/docs/man/eglQuerySurface.xml)
@@ -1909,12 +1909,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglQuerySurface64KHR`](../../docs/core_catalog/bindings/image.lm2#L11144)
+- [`image.gpu\eglQuerySurface64KHR`](../../docs/core_catalog/bindings/image.lm2#L11144)
 
   **Call shape [`eglQuerySurface64KHR`](../../docs/core_catalog/bindings/image.lm2#L11144):**
 
   ```lm2
-  image\gpu\sdl\eglQuerySurface64KHR(input_dpy input_surface input_attribute input_value)
+  image.gpu\sdl\eglQuerySurface64KHR(input_dpy input_surface input_attribute input_value)
   ```
 
   Source: [SDL_egl.h:1116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1116) · [LMX adapter: image.lm2:11133](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11133) · [egl.xml:1794](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1794)
@@ -1925,12 +1925,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglQuerySurfacePointerANGLE`](../../docs/core_catalog/bindings/image.lm2#L11219)
+- [`image.gpu\eglQuerySurfacePointerANGLE`](../../docs/core_catalog/bindings/image.lm2#L11219)
 
   **Call shape [`eglQuerySurfacePointerANGLE`](../../docs/core_catalog/bindings/image.lm2#L11219):**
 
   ```lm2
-  image\gpu\sdl\eglQuerySurfacePointerANGLE(input_dpy input_surface input_attribute input_value)
+  image.gpu\sdl\eglQuerySurfacePointerANGLE(input_dpy input_surface input_attribute input_value)
   ```
 
   Source: [SDL_egl.h:1439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1439) · [LMX adapter: image.lm2:11208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11208) · [egl.xml:1801](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1801)
@@ -1941,12 +1941,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglSurfaceAttrib`](../../docs/core_catalog/bindings/image.lm2#L11111)
+- [`image.gpu\eglSurfaceAttrib`](../../docs/core_catalog/bindings/image.lm2#L11111)
 
   **Call shape [`eglSurfaceAttrib`](../../docs/core_catalog/bindings/image.lm2#L11111):**
 
   ```lm2
-  image\gpu\sdl\eglSurfaceAttrib(input_dpy input_surface input_attribute input_value)
+  image.gpu\sdl\eglSurfaceAttrib(input_dpy input_surface input_attribute input_value)
   ```
 
   Source: [SDL_egl.h:707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-707) · [LMX adapter: image.lm2:11101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11101) · [eglSurfaceAttrib.xml:1](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/sdk/docs/man/eglSurfaceAttrib.xml)
@@ -1957,12 +1957,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglSwapBuffers`](../../docs/core_catalog/bindings/image.lm2#L11014)
+- [`image.gpu\eglSwapBuffers`](../../docs/core_catalog/bindings/image.lm2#L11014)
 
   **Call shape [`eglSwapBuffers`](../../docs/core_catalog/bindings/image.lm2#L11014):**
 
   ```lm2
-  image\gpu\sdl\eglSwapBuffers(input_dpy input_surface)
+  image.gpu\sdl\eglSwapBuffers(input_dpy input_surface)
   ```
 
   Source: [SDL_egl.h:677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-677) · [LMX adapter: image.lm2:11001](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11001) · [eglSwapBuffers.xml:1](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/sdk/docs/man/eglSwapBuffers.xml)
@@ -1973,12 +1973,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglSwapBuffersRegion2NOK`](../../docs/core_catalog/bindings/image.lm2#L11176)
+- [`image.gpu\eglSwapBuffersRegion2NOK`](../../docs/core_catalog/bindings/image.lm2#L11176)
 
   **Call shape [`eglSwapBuffersRegion2NOK`](../../docs/core_catalog/bindings/image.lm2#L11176):**
 
   ```lm2
-  image\gpu\sdl\eglSwapBuffersRegion2NOK(input_dpy input_surface input_numRects input_rects)
+  image.gpu\sdl\eglSwapBuffersRegion2NOK(input_dpy input_surface input_numRects input_rects)
   ```
 
   Source: [SDL_egl.h:1992](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1992) · [LMX adapter: image.lm2:11165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11165) · [egl.xml:1946](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1946)
@@ -1989,12 +1989,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglSwapBuffersRegionNOK`](../../docs/core_catalog/bindings/image.lm2#L11184)
+- [`image.gpu\eglSwapBuffersRegionNOK`](../../docs/core_catalog/bindings/image.lm2#L11184)
 
   **Call shape [`eglSwapBuffersRegionNOK`](../../docs/core_catalog/bindings/image.lm2#L11184):**
 
   ```lm2
-  image\gpu\sdl\eglSwapBuffersRegionNOK(input_dpy input_surface input_numRects input_rects)
+  image.gpu\sdl\eglSwapBuffersRegionNOK(input_dpy input_surface input_numRects input_rects)
   ```
 
   Source: [SDL_egl.h:1984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1984) · [LMX adapter: image.lm2:11165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11165) · [egl.xml:1939](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1939)
@@ -2005,12 +2005,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglSwapBuffersWithDamageEXT`](../../docs/core_catalog/bindings/image.lm2#L11357)
+- [`image.gpu\eglSwapBuffersWithDamageEXT`](../../docs/core_catalog/bindings/image.lm2#L11357)
 
   **Call shape [`eglSwapBuffersWithDamageEXT`](../../docs/core_catalog/bindings/image.lm2#L11357):**
 
   ```lm2
-  image\gpu\sdl\eglSwapBuffersWithDamageEXT(input_dpy input_surface input_rects input_n_rects)
+  image.gpu\sdl\eglSwapBuffersWithDamageEXT(input_dpy input_surface input_rects input_n_rects)
   ```
 
   Source: [SDL_egl.h:1854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1854) · [LMX adapter: image.lm2:11346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11346) · [egl.xml:1925](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1925)
@@ -2021,12 +2021,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglSwapBuffersWithDamageKHR`](../../docs/core_catalog/bindings/image.lm2#L11365)
+- [`image.gpu\eglSwapBuffersWithDamageKHR`](../../docs/core_catalog/bindings/image.lm2#L11365)
 
   **Call shape [`eglSwapBuffersWithDamageKHR`](../../docs/core_catalog/bindings/image.lm2#L11365):**
 
   ```lm2
-  image\gpu\sdl\eglSwapBuffersWithDamageKHR(input_dpy input_surface input_rects input_n_rects)
+  image.gpu\sdl\eglSwapBuffersWithDamageKHR(input_dpy input_surface input_rects input_n_rects)
   ```
 
   Source: [SDL_egl.h:1299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1299) · [LMX adapter: image.lm2:11346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11346) · [egl.xml:1932](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1932)
@@ -2037,12 +2037,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglSwapInterval`](../../docs/core_catalog/bindings/image.lm2#L11632)
+- [`image.gpu\eglSwapInterval`](../../docs/core_catalog/bindings/image.lm2#L11632)
 
   **Call shape [`eglSwapInterval`](../../docs/core_catalog/bindings/image.lm2#L11632):**
 
   ```lm2
-  image\gpu\sdl\eglSwapInterval(input_dpy input_interval)
+  image.gpu\sdl\eglSwapInterval(input_dpy input_interval)
   ```
 
   Source: [SDL_egl.h:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-708) · [LMX adapter: image.lm2:11624](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11624) · [eglSwapInterval.xml:1](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/sdk/docs/man/eglSwapInterval.xml)
@@ -2053,12 +2053,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglUnlockSurfaceKHR`](../../docs/core_catalog/bindings/image.lm2#L11020)
+- [`image.gpu\eglUnlockSurfaceKHR`](../../docs/core_catalog/bindings/image.lm2#L11020)
 
   **Call shape [`eglUnlockSurfaceKHR`](../../docs/core_catalog/bindings/image.lm2#L11020):**
 
   ```lm2
-  image\gpu\sdl\eglUnlockSurfaceKHR(input_dpy input_surface)
+  image.gpu\sdl\eglUnlockSurfaceKHR(input_dpy input_surface)
   ```
 
   Source: [SDL_egl.h:1103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1103) · [LMX adapter: image.lm2:11001](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11001)
@@ -2069,12 +2069,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\glWindowPos2d`](../../docs/core_catalog/bindings/image.lm2#L5330)
+- [`image.gpu\glWindowPos2d`](../../docs/core_catalog/bindings/image.lm2#L5330)
 
   **Call shape [`glWindowPos2d`](../../docs/core_catalog/bindings/image.lm2#L5330):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos2d(input_x input_y)
+  image.gpu\sdl\glWindowPos2d(input_x input_y)
   ```
 
   Source: [SDL_opengl_glext.h:742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-742) · [LMX adapter: image.lm2:5324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-5324) · [glWindowPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glWindowPos.xml)
@@ -2085,12 +2085,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos2dARB`](../../docs/core_catalog/bindings/image.lm2#L5336)
+- [`image.gpu\glWindowPos2dARB`](../../docs/core_catalog/bindings/image.lm2#L5336)
 
   **Call shape [`glWindowPos2dARB`](../../docs/core_catalog/bindings/image.lm2#L5336):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos2dARB(input_x input_y)
+  image.gpu\sdl\glWindowPos2dARB(input_x input_y)
   ```
 
   Source: [SDL_opengl_glext.h:5218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5218) · [LMX adapter: image.lm2:5324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-5324) · [glWindowPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glWindowPos.xml)
@@ -2101,12 +2101,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos2dMESA`](../../docs/core_catalog/bindings/image.lm2#L5342)
+- [`image.gpu\glWindowPos2dMESA`](../../docs/core_catalog/bindings/image.lm2#L5342)
 
   **Call shape [`glWindowPos2dMESA`](../../docs/core_catalog/bindings/image.lm2#L5342):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos2dMESA(input_x input_y)
+  image.gpu\sdl\glWindowPos2dMESA(input_x input_y)
   ```
 
   Source: [SDL_opengl_glext.h:9746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9746) · [LMX adapter: image.lm2:5324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-5324) · [glWindowPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glWindowPos.xml)
@@ -2117,12 +2117,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos2dv`](../../docs/core_catalog/bindings/image.lm2#L47001)
+- [`image.gpu\glWindowPos2dv`](../../docs/core_catalog/bindings/image.lm2#L47001)
 
   **Call shape [`glWindowPos2dv`](../../docs/core_catalog/bindings/image.lm2#L47001):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos2dv(input_v)
+  image.gpu\sdl\glWindowPos2dv(input_v)
   ```
 
   Source: [SDL_opengl_glext.h:743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-743) · [LMX adapter: image.lm2:46975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-46975) · [glWindowPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glWindowPos.xml)
@@ -2133,12 +2133,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos2dvARB`](../../docs/core_catalog/bindings/image.lm2#L47007)
+- [`image.gpu\glWindowPos2dvARB`](../../docs/core_catalog/bindings/image.lm2#L47007)
 
   **Call shape [`glWindowPos2dvARB`](../../docs/core_catalog/bindings/image.lm2#L47007):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos2dvARB(input_v)
+  image.gpu\sdl\glWindowPos2dvARB(input_v)
   ```
 
   Source: [SDL_opengl_glext.h:5219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5219) · [LMX adapter: image.lm2:46975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-46975) · [glWindowPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glWindowPos.xml)
@@ -2149,12 +2149,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos2dvMESA`](../../docs/core_catalog/bindings/image.lm2#L47013)
+- [`image.gpu\glWindowPos2dvMESA`](../../docs/core_catalog/bindings/image.lm2#L47013)
 
   **Call shape [`glWindowPos2dvMESA`](../../docs/core_catalog/bindings/image.lm2#L47013):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos2dvMESA(input_v)
+  image.gpu\sdl\glWindowPos2dvMESA(input_v)
   ```
 
   Source: [SDL_opengl_glext.h:9747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9747) · [LMX adapter: image.lm2:46975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-46975) · [glWindowPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glWindowPos.xml)
@@ -2165,12 +2165,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos2f`](../../docs/core_catalog/bindings/image.lm2#L7348)
+- [`image.gpu\glWindowPos2f`](../../docs/core_catalog/bindings/image.lm2#L7348)
 
   **Call shape [`glWindowPos2f`](../../docs/core_catalog/bindings/image.lm2#L7348):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos2f(input_x input_y)
+  image.gpu\sdl\glWindowPos2f(input_x input_y)
   ```
 
   Source: [SDL_opengl_glext.h:744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-744) · [LMX adapter: image.lm2:7342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7342) · [glWindowPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glWindowPos.xml)
@@ -2181,12 +2181,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos2fARB`](../../docs/core_catalog/bindings/image.lm2#L7354)
+- [`image.gpu\glWindowPos2fARB`](../../docs/core_catalog/bindings/image.lm2#L7354)
 
   **Call shape [`glWindowPos2fARB`](../../docs/core_catalog/bindings/image.lm2#L7354):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos2fARB(input_x input_y)
+  image.gpu\sdl\glWindowPos2fARB(input_x input_y)
   ```
 
   Source: [SDL_opengl_glext.h:5220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5220) · [LMX adapter: image.lm2:7342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7342) · [glWindowPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glWindowPos.xml)
@@ -2197,12 +2197,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos2fMESA`](../../docs/core_catalog/bindings/image.lm2#L7360)
+- [`image.gpu\glWindowPos2fMESA`](../../docs/core_catalog/bindings/image.lm2#L7360)
 
   **Call shape [`glWindowPos2fMESA`](../../docs/core_catalog/bindings/image.lm2#L7360):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos2fMESA(input_x input_y)
+  image.gpu\sdl\glWindowPos2fMESA(input_x input_y)
   ```
 
   Source: [SDL_opengl_glext.h:9748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9748) · [LMX adapter: image.lm2:7342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7342) · [glWindowPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glWindowPos.xml)
@@ -2213,12 +2213,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos2fv`](../../docs/core_catalog/bindings/image.lm2#L47454)
+- [`image.gpu\glWindowPos2fv`](../../docs/core_catalog/bindings/image.lm2#L47454)
 
   **Call shape [`glWindowPos2fv`](../../docs/core_catalog/bindings/image.lm2#L47454):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos2fv(input_v)
+  image.gpu\sdl\glWindowPos2fv(input_v)
   ```
 
   Source: [SDL_opengl_glext.h:745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-745) · [LMX adapter: image.lm2:47428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47428) · [glWindowPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glWindowPos.xml)
@@ -2229,12 +2229,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos2fvARB`](../../docs/core_catalog/bindings/image.lm2#L47460)
+- [`image.gpu\glWindowPos2fvARB`](../../docs/core_catalog/bindings/image.lm2#L47460)
 
   **Call shape [`glWindowPos2fvARB`](../../docs/core_catalog/bindings/image.lm2#L47460):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos2fvARB(input_v)
+  image.gpu\sdl\glWindowPos2fvARB(input_v)
   ```
 
   Source: [SDL_opengl_glext.h:5221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5221) · [LMX adapter: image.lm2:47428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47428) · [glWindowPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glWindowPos.xml)
@@ -2245,12 +2245,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos2fvMESA`](../../docs/core_catalog/bindings/image.lm2#L47466)
+- [`image.gpu\glWindowPos2fvMESA`](../../docs/core_catalog/bindings/image.lm2#L47466)
 
   **Call shape [`glWindowPos2fvMESA`](../../docs/core_catalog/bindings/image.lm2#L47466):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos2fvMESA(input_v)
+  image.gpu\sdl\glWindowPos2fvMESA(input_v)
   ```
 
   Source: [SDL_opengl_glext.h:9749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9749) · [LMX adapter: image.lm2:47428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47428) · [glWindowPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glWindowPos.xml)
@@ -2261,12 +2261,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos2i`](../../docs/core_catalog/bindings/image.lm2#L8001)
+- [`image.gpu\glWindowPos2i`](../../docs/core_catalog/bindings/image.lm2#L8001)
 
   **Call shape [`glWindowPos2i`](../../docs/core_catalog/bindings/image.lm2#L8001):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos2i(input_x input_y)
+  image.gpu\sdl\glWindowPos2i(input_x input_y)
   ```
 
   Source: [SDL_opengl_glext.h:746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-746) · [LMX adapter: image.lm2:7995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7995) · [glWindowPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glWindowPos.xml)
@@ -2277,12 +2277,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos2iARB`](../../docs/core_catalog/bindings/image.lm2#L8007)
+- [`image.gpu\glWindowPos2iARB`](../../docs/core_catalog/bindings/image.lm2#L8007)
 
   **Call shape [`glWindowPos2iARB`](../../docs/core_catalog/bindings/image.lm2#L8007):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos2iARB(input_x input_y)
+  image.gpu\sdl\glWindowPos2iARB(input_x input_y)
   ```
 
   Source: [SDL_opengl_glext.h:5222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5222) · [LMX adapter: image.lm2:7995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7995) · [glWindowPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glWindowPos.xml)
@@ -2293,12 +2293,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos2iMESA`](../../docs/core_catalog/bindings/image.lm2#L8013)
+- [`image.gpu\glWindowPos2iMESA`](../../docs/core_catalog/bindings/image.lm2#L8013)
 
   **Call shape [`glWindowPos2iMESA`](../../docs/core_catalog/bindings/image.lm2#L8013):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos2iMESA(input_x input_y)
+  image.gpu\sdl\glWindowPos2iMESA(input_x input_y)
   ```
 
   Source: [SDL_opengl_glext.h:9750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9750) · [LMX adapter: image.lm2:7995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7995) · [glWindowPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glWindowPos.xml)
@@ -2309,12 +2309,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos2iv`](../../docs/core_catalog/bindings/image.lm2#L47709)
+- [`image.gpu\glWindowPos2iv`](../../docs/core_catalog/bindings/image.lm2#L47709)
 
   **Call shape [`glWindowPos2iv`](../../docs/core_catalog/bindings/image.lm2#L47709):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos2iv(input_v)
+  image.gpu\sdl\glWindowPos2iv(input_v)
   ```
 
   Source: [SDL_opengl_glext.h:747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-747) · [LMX adapter: image.lm2:47683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47683) · [glWindowPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glWindowPos.xml)
@@ -2325,12 +2325,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos2ivARB`](../../docs/core_catalog/bindings/image.lm2#L47715)
+- [`image.gpu\glWindowPos2ivARB`](../../docs/core_catalog/bindings/image.lm2#L47715)
 
   **Call shape [`glWindowPos2ivARB`](../../docs/core_catalog/bindings/image.lm2#L47715):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos2ivARB(input_v)
+  image.gpu\sdl\glWindowPos2ivARB(input_v)
   ```
 
   Source: [SDL_opengl_glext.h:5223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5223) · [LMX adapter: image.lm2:47683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47683) · [glWindowPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glWindowPos.xml)
@@ -2341,12 +2341,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos2ivMESA`](../../docs/core_catalog/bindings/image.lm2#L47721)
+- [`image.gpu\glWindowPos2ivMESA`](../../docs/core_catalog/bindings/image.lm2#L47721)
 
   **Call shape [`glWindowPos2ivMESA`](../../docs/core_catalog/bindings/image.lm2#L47721):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos2ivMESA(input_v)
+  image.gpu\sdl\glWindowPos2ivMESA(input_v)
   ```
 
   Source: [SDL_opengl_glext.h:9751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9751) · [LMX adapter: image.lm2:47683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47683) · [glWindowPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glWindowPos.xml)
@@ -2357,12 +2357,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos2s`](../../docs/core_catalog/bindings/image.lm2#L8301)
+- [`image.gpu\glWindowPos2s`](../../docs/core_catalog/bindings/image.lm2#L8301)
 
   **Call shape [`glWindowPos2s`](../../docs/core_catalog/bindings/image.lm2#L8301):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos2s(input_x input_y)
+  image.gpu\sdl\glWindowPos2s(input_x input_y)
   ```
 
   Source: [SDL_opengl_glext.h:748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-748) · [LMX adapter: image.lm2:8295](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8295) · [glWindowPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glWindowPos.xml)
@@ -2373,12 +2373,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos2sARB`](../../docs/core_catalog/bindings/image.lm2#L8307)
+- [`image.gpu\glWindowPos2sARB`](../../docs/core_catalog/bindings/image.lm2#L8307)
 
   **Call shape [`glWindowPos2sARB`](../../docs/core_catalog/bindings/image.lm2#L8307):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos2sARB(input_x input_y)
+  image.gpu\sdl\glWindowPos2sARB(input_x input_y)
   ```
 
   Source: [SDL_opengl_glext.h:5224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5224) · [LMX adapter: image.lm2:8295](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8295) · [glWindowPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glWindowPos.xml)
@@ -2389,12 +2389,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos2sMESA`](../../docs/core_catalog/bindings/image.lm2#L8313)
+- [`image.gpu\glWindowPos2sMESA`](../../docs/core_catalog/bindings/image.lm2#L8313)
 
   **Call shape [`glWindowPos2sMESA`](../../docs/core_catalog/bindings/image.lm2#L8313):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos2sMESA(input_x input_y)
+  image.gpu\sdl\glWindowPos2sMESA(input_x input_y)
   ```
 
   Source: [SDL_opengl_glext.h:9752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9752) · [LMX adapter: image.lm2:8295](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8295) · [glWindowPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glWindowPos.xml)
@@ -2405,12 +2405,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos2sv`](../../docs/core_catalog/bindings/image.lm2#L47877)
+- [`image.gpu\glWindowPos2sv`](../../docs/core_catalog/bindings/image.lm2#L47877)
 
   **Call shape [`glWindowPos2sv`](../../docs/core_catalog/bindings/image.lm2#L47877):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos2sv(input_v)
+  image.gpu\sdl\glWindowPos2sv(input_v)
   ```
 
   Source: [SDL_opengl_glext.h:749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-749) · [LMX adapter: image.lm2:47851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47851) · [glWindowPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glWindowPos.xml)
@@ -2421,12 +2421,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos2svARB`](../../docs/core_catalog/bindings/image.lm2#L47883)
+- [`image.gpu\glWindowPos2svARB`](../../docs/core_catalog/bindings/image.lm2#L47883)
 
   **Call shape [`glWindowPos2svARB`](../../docs/core_catalog/bindings/image.lm2#L47883):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos2svARB(input_v)
+  image.gpu\sdl\glWindowPos2svARB(input_v)
   ```
 
   Source: [SDL_opengl_glext.h:5225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5225) · [LMX adapter: image.lm2:47851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47851) · [glWindowPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glWindowPos.xml)
@@ -2437,12 +2437,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos2svMESA`](../../docs/core_catalog/bindings/image.lm2#L47889)
+- [`image.gpu\glWindowPos2svMESA`](../../docs/core_catalog/bindings/image.lm2#L47889)
 
   **Call shape [`glWindowPos2svMESA`](../../docs/core_catalog/bindings/image.lm2#L47889):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos2svMESA(input_v)
+  image.gpu\sdl\glWindowPos2svMESA(input_v)
   ```
 
   Source: [SDL_opengl_glext.h:9753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9753) · [LMX adapter: image.lm2:47851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47851) · [glWindowPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glWindowPos.xml)
@@ -2453,12 +2453,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos3d`](../../docs/core_catalog/bindings/image.lm2#L5371)
+- [`image.gpu\glWindowPos3d`](../../docs/core_catalog/bindings/image.lm2#L5371)
 
   **Call shape [`glWindowPos3d`](../../docs/core_catalog/bindings/image.lm2#L5371):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos3d(input_x input_y input_z)
+  image.gpu\sdl\glWindowPos3d(input_x input_y input_z)
   ```
 
   Source: [SDL_opengl_glext.h:750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-750) · [LMX adapter: image.lm2:5364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-5364) · [glWindowPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glWindowPos.xml)
@@ -2469,12 +2469,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos3dARB`](../../docs/core_catalog/bindings/image.lm2#L5378)
+- [`image.gpu\glWindowPos3dARB`](../../docs/core_catalog/bindings/image.lm2#L5378)
 
   **Call shape [`glWindowPos3dARB`](../../docs/core_catalog/bindings/image.lm2#L5378):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos3dARB(input_x input_y input_z)
+  image.gpu\sdl\glWindowPos3dARB(input_x input_y input_z)
   ```
 
   Source: [SDL_opengl_glext.h:5226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5226) · [LMX adapter: image.lm2:5364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-5364) · [glWindowPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glWindowPos.xml)
@@ -2485,12 +2485,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos3dMESA`](../../docs/core_catalog/bindings/image.lm2#L5385)
+- [`image.gpu\glWindowPos3dMESA`](../../docs/core_catalog/bindings/image.lm2#L5385)
 
   **Call shape [`glWindowPos3dMESA`](../../docs/core_catalog/bindings/image.lm2#L5385):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos3dMESA(input_x input_y input_z)
+  image.gpu\sdl\glWindowPos3dMESA(input_x input_y input_z)
   ```
 
   Source: [SDL_opengl_glext.h:9754](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9754) · [LMX adapter: image.lm2:5364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-5364) · [glWindowPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glWindowPos.xml)
@@ -2501,12 +2501,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos3dv`](../../docs/core_catalog/bindings/image.lm2#L47019)
+- [`image.gpu\glWindowPos3dv`](../../docs/core_catalog/bindings/image.lm2#L47019)
 
   **Call shape [`glWindowPos3dv`](../../docs/core_catalog/bindings/image.lm2#L47019):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos3dv(input_v)
+  image.gpu\sdl\glWindowPos3dv(input_v)
   ```
 
   Source: [SDL_opengl_glext.h:751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-751) · [LMX adapter: image.lm2:46975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-46975) · [glWindowPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glWindowPos.xml)
@@ -2517,12 +2517,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos3dvARB`](../../docs/core_catalog/bindings/image.lm2#L47025)
+- [`image.gpu\glWindowPos3dvARB`](../../docs/core_catalog/bindings/image.lm2#L47025)
 
   **Call shape [`glWindowPos3dvARB`](../../docs/core_catalog/bindings/image.lm2#L47025):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos3dvARB(input_v)
+  image.gpu\sdl\glWindowPos3dvARB(input_v)
   ```
 
   Source: [SDL_opengl_glext.h:5227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5227) · [LMX adapter: image.lm2:46975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-46975) · [glWindowPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glWindowPos.xml)
@@ -2533,12 +2533,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos3dvMESA`](../../docs/core_catalog/bindings/image.lm2#L47031)
+- [`image.gpu\glWindowPos3dvMESA`](../../docs/core_catalog/bindings/image.lm2#L47031)
 
   **Call shape [`glWindowPos3dvMESA`](../../docs/core_catalog/bindings/image.lm2#L47031):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos3dvMESA(input_v)
+  image.gpu\sdl\glWindowPos3dvMESA(input_v)
   ```
 
   Source: [SDL_opengl_glext.h:9755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9755) · [LMX adapter: image.lm2:46975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-46975) · [glWindowPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glWindowPos.xml)
@@ -2549,12 +2549,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos3f`](../../docs/core_catalog/bindings/image.lm2#L7389)
+- [`image.gpu\glWindowPos3f`](../../docs/core_catalog/bindings/image.lm2#L7389)
 
   **Call shape [`glWindowPos3f`](../../docs/core_catalog/bindings/image.lm2#L7389):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos3f(input_x input_y input_z)
+  image.gpu\sdl\glWindowPos3f(input_x input_y input_z)
   ```
 
   Source: [SDL_opengl_glext.h:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-752) · [LMX adapter: image.lm2:7382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7382) · [glWindowPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glWindowPos.xml)
@@ -2565,12 +2565,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos3fARB`](../../docs/core_catalog/bindings/image.lm2#L7396)
+- [`image.gpu\glWindowPos3fARB`](../../docs/core_catalog/bindings/image.lm2#L7396)
 
   **Call shape [`glWindowPos3fARB`](../../docs/core_catalog/bindings/image.lm2#L7396):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos3fARB(input_x input_y input_z)
+  image.gpu\sdl\glWindowPos3fARB(input_x input_y input_z)
   ```
 
   Source: [SDL_opengl_glext.h:5228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5228) · [LMX adapter: image.lm2:7382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7382) · [glWindowPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glWindowPos.xml)
@@ -2581,12 +2581,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos3fMESA`](../../docs/core_catalog/bindings/image.lm2#L7403)
+- [`image.gpu\glWindowPos3fMESA`](../../docs/core_catalog/bindings/image.lm2#L7403)
 
   **Call shape [`glWindowPos3fMESA`](../../docs/core_catalog/bindings/image.lm2#L7403):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos3fMESA(input_x input_y input_z)
+  image.gpu\sdl\glWindowPos3fMESA(input_x input_y input_z)
   ```
 
   Source: [SDL_opengl_glext.h:9756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9756) · [LMX adapter: image.lm2:7382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7382) · [glWindowPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glWindowPos.xml)
@@ -2597,12 +2597,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos3fv`](../../docs/core_catalog/bindings/image.lm2#L47472)
+- [`image.gpu\glWindowPos3fv`](../../docs/core_catalog/bindings/image.lm2#L47472)
 
   **Call shape [`glWindowPos3fv`](../../docs/core_catalog/bindings/image.lm2#L47472):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos3fv(input_v)
+  image.gpu\sdl\glWindowPos3fv(input_v)
   ```
 
   Source: [SDL_opengl_glext.h:753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-753) · [LMX adapter: image.lm2:47428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47428) · [glWindowPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glWindowPos.xml)
@@ -2613,12 +2613,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos3fvARB`](../../docs/core_catalog/bindings/image.lm2#L47478)
+- [`image.gpu\glWindowPos3fvARB`](../../docs/core_catalog/bindings/image.lm2#L47478)
 
   **Call shape [`glWindowPos3fvARB`](../../docs/core_catalog/bindings/image.lm2#L47478):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos3fvARB(input_v)
+  image.gpu\sdl\glWindowPos3fvARB(input_v)
   ```
 
   Source: [SDL_opengl_glext.h:5229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5229) · [LMX adapter: image.lm2:47428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47428) · [glWindowPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glWindowPos.xml)
@@ -2629,12 +2629,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos3fvMESA`](../../docs/core_catalog/bindings/image.lm2#L47484)
+- [`image.gpu\glWindowPos3fvMESA`](../../docs/core_catalog/bindings/image.lm2#L47484)
 
   **Call shape [`glWindowPos3fvMESA`](../../docs/core_catalog/bindings/image.lm2#L47484):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos3fvMESA(input_v)
+  image.gpu\sdl\glWindowPos3fvMESA(input_v)
   ```
 
   Source: [SDL_opengl_glext.h:9757](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9757) · [LMX adapter: image.lm2:47428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47428) · [glWindowPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glWindowPos.xml)
@@ -2645,12 +2645,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos3i`](../../docs/core_catalog/bindings/image.lm2#L8042)
+- [`image.gpu\glWindowPos3i`](../../docs/core_catalog/bindings/image.lm2#L8042)
 
   **Call shape [`glWindowPos3i`](../../docs/core_catalog/bindings/image.lm2#L8042):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos3i(input_x input_y input_z)
+  image.gpu\sdl\glWindowPos3i(input_x input_y input_z)
   ```
 
   Source: [SDL_opengl_glext.h:754](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-754) · [LMX adapter: image.lm2:8035](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8035) · [glWindowPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glWindowPos.xml)
@@ -2661,12 +2661,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos3iARB`](../../docs/core_catalog/bindings/image.lm2#L8049)
+- [`image.gpu\glWindowPos3iARB`](../../docs/core_catalog/bindings/image.lm2#L8049)
 
   **Call shape [`glWindowPos3iARB`](../../docs/core_catalog/bindings/image.lm2#L8049):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos3iARB(input_x input_y input_z)
+  image.gpu\sdl\glWindowPos3iARB(input_x input_y input_z)
   ```
 
   Source: [SDL_opengl_glext.h:5230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5230) · [LMX adapter: image.lm2:8035](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8035) · [glWindowPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glWindowPos.xml)
@@ -2677,12 +2677,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos3iMESA`](../../docs/core_catalog/bindings/image.lm2#L8056)
+- [`image.gpu\glWindowPos3iMESA`](../../docs/core_catalog/bindings/image.lm2#L8056)
 
   **Call shape [`glWindowPos3iMESA`](../../docs/core_catalog/bindings/image.lm2#L8056):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos3iMESA(input_x input_y input_z)
+  image.gpu\sdl\glWindowPos3iMESA(input_x input_y input_z)
   ```
 
   Source: [SDL_opengl_glext.h:9758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9758) · [LMX adapter: image.lm2:8035](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8035) · [glWindowPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glWindowPos.xml)
@@ -2693,12 +2693,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos3iv`](../../docs/core_catalog/bindings/image.lm2#L47727)
+- [`image.gpu\glWindowPos3iv`](../../docs/core_catalog/bindings/image.lm2#L47727)
 
   **Call shape [`glWindowPos3iv`](../../docs/core_catalog/bindings/image.lm2#L47727):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos3iv(input_v)
+  image.gpu\sdl\glWindowPos3iv(input_v)
   ```
 
   Source: [SDL_opengl_glext.h:755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-755) · [LMX adapter: image.lm2:47683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47683) · [glWindowPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glWindowPos.xml)
@@ -2709,12 +2709,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos3ivARB`](../../docs/core_catalog/bindings/image.lm2#L47733)
+- [`image.gpu\glWindowPos3ivARB`](../../docs/core_catalog/bindings/image.lm2#L47733)
 
   **Call shape [`glWindowPos3ivARB`](../../docs/core_catalog/bindings/image.lm2#L47733):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos3ivARB(input_v)
+  image.gpu\sdl\glWindowPos3ivARB(input_v)
   ```
 
   Source: [SDL_opengl_glext.h:5231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5231) · [LMX adapter: image.lm2:47683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47683) · [glWindowPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glWindowPos.xml)
@@ -2725,12 +2725,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos3ivMESA`](../../docs/core_catalog/bindings/image.lm2#L47739)
+- [`image.gpu\glWindowPos3ivMESA`](../../docs/core_catalog/bindings/image.lm2#L47739)
 
   **Call shape [`glWindowPos3ivMESA`](../../docs/core_catalog/bindings/image.lm2#L47739):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos3ivMESA(input_v)
+  image.gpu\sdl\glWindowPos3ivMESA(input_v)
   ```
 
   Source: [SDL_opengl_glext.h:9759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9759) · [LMX adapter: image.lm2:47683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47683) · [glWindowPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glWindowPos.xml)
@@ -2741,12 +2741,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos3s`](../../docs/core_catalog/bindings/image.lm2#L8342)
+- [`image.gpu\glWindowPos3s`](../../docs/core_catalog/bindings/image.lm2#L8342)
 
   **Call shape [`glWindowPos3s`](../../docs/core_catalog/bindings/image.lm2#L8342):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos3s(input_x input_y input_z)
+  image.gpu\sdl\glWindowPos3s(input_x input_y input_z)
   ```
 
   Source: [SDL_opengl_glext.h:756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-756) · [LMX adapter: image.lm2:8335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8335) · [glWindowPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glWindowPos.xml)
@@ -2757,12 +2757,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos3sARB`](../../docs/core_catalog/bindings/image.lm2#L8349)
+- [`image.gpu\glWindowPos3sARB`](../../docs/core_catalog/bindings/image.lm2#L8349)
 
   **Call shape [`glWindowPos3sARB`](../../docs/core_catalog/bindings/image.lm2#L8349):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos3sARB(input_x input_y input_z)
+  image.gpu\sdl\glWindowPos3sARB(input_x input_y input_z)
   ```
 
   Source: [SDL_opengl_glext.h:5232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5232) · [LMX adapter: image.lm2:8335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8335) · [glWindowPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glWindowPos.xml)
@@ -2773,12 +2773,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos3sMESA`](../../docs/core_catalog/bindings/image.lm2#L8356)
+- [`image.gpu\glWindowPos3sMESA`](../../docs/core_catalog/bindings/image.lm2#L8356)
 
   **Call shape [`glWindowPos3sMESA`](../../docs/core_catalog/bindings/image.lm2#L8356):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos3sMESA(input_x input_y input_z)
+  image.gpu\sdl\glWindowPos3sMESA(input_x input_y input_z)
   ```
 
   Source: [SDL_opengl_glext.h:9760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9760) · [LMX adapter: image.lm2:8335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8335) · [glWindowPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glWindowPos.xml)
@@ -2789,12 +2789,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos3sv`](../../docs/core_catalog/bindings/image.lm2#L47895)
+- [`image.gpu\glWindowPos3sv`](../../docs/core_catalog/bindings/image.lm2#L47895)
 
   **Call shape [`glWindowPos3sv`](../../docs/core_catalog/bindings/image.lm2#L47895):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos3sv(input_v)
+  image.gpu\sdl\glWindowPos3sv(input_v)
   ```
 
   Source: [SDL_opengl_glext.h:757](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-757) · [LMX adapter: image.lm2:47851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47851) · [glWindowPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glWindowPos.xml)
@@ -2805,12 +2805,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos3svARB`](../../docs/core_catalog/bindings/image.lm2#L47901)
+- [`image.gpu\glWindowPos3svARB`](../../docs/core_catalog/bindings/image.lm2#L47901)
 
   **Call shape [`glWindowPos3svARB`](../../docs/core_catalog/bindings/image.lm2#L47901):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos3svARB(input_v)
+  image.gpu\sdl\glWindowPos3svARB(input_v)
   ```
 
   Source: [SDL_opengl_glext.h:5233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5233) · [LMX adapter: image.lm2:47851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47851) · [glWindowPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glWindowPos.xml)
@@ -2821,12 +2821,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos3svMESA`](../../docs/core_catalog/bindings/image.lm2#L47907)
+- [`image.gpu\glWindowPos3svMESA`](../../docs/core_catalog/bindings/image.lm2#L47907)
 
   **Call shape [`glWindowPos3svMESA`](../../docs/core_catalog/bindings/image.lm2#L47907):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos3svMESA(input_v)
+  image.gpu\sdl\glWindowPos3svMESA(input_v)
   ```
 
   Source: [SDL_opengl_glext.h:9761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9761) · [LMX adapter: image.lm2:47851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47851) · [glWindowPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glWindowPos.xml)
@@ -2837,12 +2837,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos4dMESA`](../../docs/core_catalog/bindings/image.lm2#L5432)
+- [`image.gpu\glWindowPos4dMESA`](../../docs/core_catalog/bindings/image.lm2#L5432)
 
   **Call shape [`glWindowPos4dMESA`](../../docs/core_catalog/bindings/image.lm2#L5432):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos4dMESA(input_x input_y input_z input_w)
+  image.gpu\sdl\glWindowPos4dMESA(input_x input_y input_z input_w)
   ```
 
   Source: [SDL_opengl_glext.h:9762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9762) · [LMX adapter: image.lm2:5424](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-5424) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2853,12 +2853,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos4dvMESA`](../../docs/core_catalog/bindings/image.lm2#L47036)
+- [`image.gpu\glWindowPos4dvMESA`](../../docs/core_catalog/bindings/image.lm2#L47036)
 
   **Call shape [`glWindowPos4dvMESA`](../../docs/core_catalog/bindings/image.lm2#L47036):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos4dvMESA(input_v)
+  image.gpu\sdl\glWindowPos4dvMESA(input_v)
   ```
 
   Source: [SDL_opengl_glext.h:9763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9763) · [LMX adapter: image.lm2:46975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-46975) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2869,12 +2869,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos4fMESA`](../../docs/core_catalog/bindings/image.lm2#L7450)
+- [`image.gpu\glWindowPos4fMESA`](../../docs/core_catalog/bindings/image.lm2#L7450)
 
   **Call shape [`glWindowPos4fMESA`](../../docs/core_catalog/bindings/image.lm2#L7450):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos4fMESA(input_x input_y input_z input_w)
+  image.gpu\sdl\glWindowPos4fMESA(input_x input_y input_z input_w)
   ```
 
   Source: [SDL_opengl_glext.h:9764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9764) · [LMX adapter: image.lm2:7442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7442) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2885,12 +2885,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos4fvMESA`](../../docs/core_catalog/bindings/image.lm2#L47489)
+- [`image.gpu\glWindowPos4fvMESA`](../../docs/core_catalog/bindings/image.lm2#L47489)
 
   **Call shape [`glWindowPos4fvMESA`](../../docs/core_catalog/bindings/image.lm2#L47489):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos4fvMESA(input_v)
+  image.gpu\sdl\glWindowPos4fvMESA(input_v)
   ```
 
   Source: [SDL_opengl_glext.h:9765](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9765) · [LMX adapter: image.lm2:47428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47428) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2901,12 +2901,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos4iMESA`](../../docs/core_catalog/bindings/image.lm2#L8089)
+- [`image.gpu\glWindowPos4iMESA`](../../docs/core_catalog/bindings/image.lm2#L8089)
 
   **Call shape [`glWindowPos4iMESA`](../../docs/core_catalog/bindings/image.lm2#L8089):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos4iMESA(input_x input_y input_z input_w)
+  image.gpu\sdl\glWindowPos4iMESA(input_x input_y input_z input_w)
   ```
 
   Source: [SDL_opengl_glext.h:9766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9766) · [LMX adapter: image.lm2:8081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8081) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2917,12 +2917,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos4ivMESA`](../../docs/core_catalog/bindings/image.lm2#L47744)
+- [`image.gpu\glWindowPos4ivMESA`](../../docs/core_catalog/bindings/image.lm2#L47744)
 
   **Call shape [`glWindowPos4ivMESA`](../../docs/core_catalog/bindings/image.lm2#L47744):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos4ivMESA(input_v)
+  image.gpu\sdl\glWindowPos4ivMESA(input_v)
   ```
 
   Source: [SDL_opengl_glext.h:9767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9767) · [LMX adapter: image.lm2:47683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47683) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2933,12 +2933,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos4sMESA`](../../docs/core_catalog/bindings/image.lm2#L8389)
+- [`image.gpu\glWindowPos4sMESA`](../../docs/core_catalog/bindings/image.lm2#L8389)
 
   **Call shape [`glWindowPos4sMESA`](../../docs/core_catalog/bindings/image.lm2#L8389):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos4sMESA(input_x input_y input_z input_w)
+  image.gpu\sdl\glWindowPos4sMESA(input_x input_y input_z input_w)
   ```
 
   Source: [SDL_opengl_glext.h:9768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9768) · [LMX adapter: image.lm2:8381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8381) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2949,12 +2949,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowPos4svMESA`](../../docs/core_catalog/bindings/image.lm2#L47912)
+- [`image.gpu\glWindowPos4svMESA`](../../docs/core_catalog/bindings/image.lm2#L47912)
 
   **Call shape [`glWindowPos4svMESA`](../../docs/core_catalog/bindings/image.lm2#L47912):**
 
   ```lm2
-  image\gpu\sdl\glWindowPos4svMESA(input_v)
+  image.gpu\sdl\glWindowPos4svMESA(input_v)
   ```
 
   Source: [SDL_opengl_glext.h:9769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9769) · [LMX adapter: image.lm2:47851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47851) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2965,12 +2965,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWindowRectanglesEXT`](../../docs/core_catalog/bindings/image.lm2#L21934)
+- [`image.gpu\glWindowRectanglesEXT`](../../docs/core_catalog/bindings/image.lm2#L21934)
 
   **Call shape [`glWindowRectanglesEXT`](../../docs/core_catalog/bindings/image.lm2#L21934):**
 
   ```lm2
-  image\gpu\sdl\glWindowRectanglesEXT(input_mode input_count input_box)
+  image.gpu\sdl\glWindowRectanglesEXT(input_mode input_count input_box)
   ```
 
   Source: [SDL_opengl_glext.h:9375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9375) · [LMX adapter: image.lm2:21925](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-21925) · [gl.xml:29681](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L29681)
@@ -2981,14 +2981,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sapp_acquire_swapchain`](../../docs/core_catalog/bindings/image.lm2#L55954)
+- [`image.gpu\sapp_acquire_swapchain`](../../docs/core_catalog/bindings/image.lm2#L55954)
 
   acquire swapchain info for the next swapchain render pass, call exactly once per frame
 
   **Call shape [`sapp_acquire_swapchain`](../../docs/core_catalog/bindings/image.lm2#L55954):**
 
   ```lm2
-  image\gpu\sokol\sapp_acquire_swapchain()
+  image.gpu\sokol\sapp_acquire_swapchain()
   ```
 
   **Implementation in header:** [sokol_app.h:15066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-15066) · [LMX adapter: image.lm2:55948](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55948)
@@ -3001,14 +3001,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sapp_android_get_native_window`](../../docs/core_catalog/bindings/image.lm2#L55609)
+- [`image.gpu\sapp_android_get_native_window`](../../docs/core_catalog/bindings/image.lm2#L55609)
 
   Android: get native window handle
 
   **Call shape [`sapp_android_get_native_window`](../../docs/core_catalog/bindings/image.lm2#L55609):**
 
   ```lm2
-  image\gpu\sokol\sapp_android_get_native_window()
+  image.gpu\sokol\sapp_android_get_native_window()
   ```
 
   **Implementation in header:** [sokol_app.h:15231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-15231) · [LMX adapter: image.lm2:55597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55597)
@@ -3021,14 +3021,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sapp_d3d11_get_swap_chain`](../../docs/core_catalog/bindings/image.lm2#L55615)
+- [`image.gpu\sapp_d3d11_get_swap_chain`](../../docs/core_catalog/bindings/image.lm2#L55615)
 
   D3D11: get pointer to IDXGISwapChain object
 
   **Call shape [`sapp_d3d11_get_swap_chain`](../../docs/core_catalog/bindings/image.lm2#L55615):**
 
   ```lm2
-  image\gpu\sokol\sapp_d3d11_get_swap_chain()
+  image.gpu\sokol\sapp_d3d11_get_swap_chain()
   ```
 
   **Implementation in header:** [sokol_app.h:15161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-15161) · [LMX adapter: image.lm2:55597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55597)
@@ -3041,14 +3041,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sapp_ios_get_window`](../../docs/core_catalog/bindings/image.lm2#L55633)
+- [`image.gpu\sapp_ios_get_window`](../../docs/core_catalog/bindings/image.lm2#L55633)
 
   iOS: get bridged pointer to iOS UIWindow
 
   **Call shape [`sapp_ios_get_window`](../../docs/core_catalog/bindings/image.lm2#L55633):**
 
   ```lm2
-  image\gpu\sokol\sapp_ios_get_window()
+  image.gpu\sokol\sapp_ios_get_window()
   ```
 
   **Implementation in header:** [sokol_app.h:15151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-15151) · [LMX adapter: image.lm2:55597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55597)
@@ -3061,14 +3061,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sapp_is_fullscreen`](../../docs/core_catalog/bindings/image.lm2#L55848)
+- [`image.gpu\sapp_is_fullscreen`](../../docs/core_catalog/bindings/image.lm2#L55848)
 
   query fullscreen mode
 
   **Call shape [`sapp_is_fullscreen`](../../docs/core_catalog/bindings/image.lm2#L55848):**
 
   ```lm2
-  image\gpu\sokol\sapp_is_fullscreen()
+  image.gpu\sokol\sapp_is_fullscreen()
   ```
 
   **Implementation in header:** [sokol_app.h:14753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14753) · [LMX adapter: image.lm2:55830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55830)
@@ -3081,14 +3081,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sapp_macos_get_window`](../../docs/core_catalog/bindings/image.lm2#L55639)
+- [`image.gpu\sapp_macos_get_window`](../../docs/core_catalog/bindings/image.lm2#L55639)
 
   macOS: get bridged pointer to macOS NSWindow
 
   **Call shape [`sapp_macos_get_window`](../../docs/core_catalog/bindings/image.lm2#L55639):**
 
   ```lm2
-  image\gpu\sokol\sapp_macos_get_window()
+  image.gpu\sokol\sapp_macos_get_window()
   ```
 
   **Implementation in header:** [sokol_app.h:15141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-15141) · [LMX adapter: image.lm2:55597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55597)
@@ -3122,7 +3122,7 @@ For example, window rendering creates a graphics device, associates the window w
 | `get`, `set`, `callback`, `data`, `event`, `flags`, `mode`, `engine`, `aux` | Integration callbacks, application data/event and selected interchange flags/mode. |
 | `cursor`, `procname`, `path`, `label`, `layer`, `port`, `format`, `value`, `values`, `size`, `max_size`, `count`, `n`, `num_entries`, `n_rects`, `rects`, `x`, `y` | Cursor, native function/object name or path; property queries take a selector and output storage, and lists include capacity/count. |
 
-- [`image\gpu\AddVulkanRenderSemaphores`](../../docs/core_catalog/bindings/image.lm2#L44540)
+- [`image.gpu\AddVulkanRenderSemaphores`](../../docs/core_catalog/bindings/image.lm2#L44540)
 
   Add a set of synchronization semaphores for the current frame.
 
@@ -3132,7 +3132,7 @@ For example, window rendering creates a graphics device, associates the window w
   **Call shape [`SDL_AddVulkanRenderSemaphores`](../../docs/core_catalog/bindings/image.lm2#L44540):**
 
   ```lm2
-  image\gpu\sdl\AddVulkanRenderSemaphores(input_renderer input_wait_stage_mask input_wait_semaphore input_signal_semaphore)
+  image.gpu\sdl\AddVulkanRenderSemaphores(input_renderer input_wait_stage_mask input_wait_semaphore input_signal_semaphore)
   ```
 
   <details>
@@ -3165,7 +3165,7 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\GetRenderMetalCommandEncoder`](../../docs/core_catalog/bindings/image.lm2#L46611)
+- [`image.gpu\GetRenderMetalCommandEncoder`](../../docs/core_catalog/bindings/image.lm2#L46611)
 
   Get the Metal command encoder for the current frame.
 
@@ -3175,7 +3175,7 @@ For example, window rendering creates a graphics device, associates the window w
   **Call shape [`SDL_GetRenderMetalCommandEncoder`](../../docs/core_catalog/bindings/image.lm2#L46611):**
 
   ```lm2
-  image\gpu\sdl\GetRenderMetalCommandEncoder(input_renderer)
+  image.gpu\sdl\GetRenderMetalCommandEncoder(input_renderer)
   ```
 
   <details>
@@ -3207,7 +3207,7 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\GetRenderMetalLayer`](../../docs/core_catalog/bindings/image.lm2#L46618)
+- [`image.gpu\GetRenderMetalLayer`](../../docs/core_catalog/bindings/image.lm2#L46618)
 
   Get the CAMetalLayer associated with the given Metal renderer.
 
@@ -3217,7 +3217,7 @@ For example, window rendering creates a graphics device, associates the window w
   **Call shape [`SDL_GetRenderMetalLayer`](../../docs/core_catalog/bindings/image.lm2#L46618):**
 
   ```lm2
-  image\gpu\sdl\GetRenderMetalLayer(input_renderer)
+  image.gpu\sdl\GetRenderMetalLayer(input_renderer)
   ```
 
   <details>
@@ -3244,7 +3244,7 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\Metal_GetLayer`](../../docs/core_catalog/bindings/image.lm2#L10023)
+- [`image.gpu\Metal_GetLayer`](../../docs/core_catalog/bindings/image.lm2#L10023)
 
   Get a pointer to the backing CAMetalLayer for the given view.
 
@@ -3253,7 +3253,7 @@ For example, window rendering creates a graphics device, associates the window w
   **Call shape [`SDL_Metal_GetLayer`](../../docs/core_catalog/bindings/image.lm2#L10023):**
 
   ```lm2
-  image\gpu\sdl\Metal_GetLayer(input_view)
+  image.gpu\sdl\Metal_GetLayer(input_view)
   ```
 
   <details>
@@ -3275,7 +3275,7 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\Vulkan_GetInstanceExtensions`](../../docs/core_catalog/bindings/image.lm2#L46759)
+- [`image.gpu\Vulkan_GetInstanceExtensions`](../../docs/core_catalog/bindings/image.lm2#L46759)
 
   Get the Vulkan instance extensions needed for vkCreateInstance.
 
@@ -3285,7 +3285,7 @@ For example, window rendering creates a graphics device, associates the window w
   **Call shape [`SDL_Vulkan_GetInstanceExtensions`](../../docs/core_catalog/bindings/image.lm2#L46759):**
 
   ```lm2
-  image\gpu\sdl\Vulkan_GetInstanceExtensions(input_count)
+  image.gpu\sdl\Vulkan_GetInstanceExtensions(input_count)
   ```
 
   <details>
@@ -3318,7 +3318,7 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\Vulkan_GetVkGetInstanceProcAddr`](../../docs/core_catalog/bindings/image.lm2#L46288)
+- [`image.gpu\Vulkan_GetVkGetInstanceProcAddr`](../../docs/core_catalog/bindings/image.lm2#L46288)
 
   Get the address of the `vkGetInstanceProcAddr` function.
 
@@ -3328,7 +3328,7 @@ For example, window rendering creates a graphics device, associates the window w
   **Call shape [`SDL_Vulkan_GetVkGetInstanceProcAddr`](../../docs/core_catalog/bindings/image.lm2#L46288):**
 
   ```lm2
-  image\gpu\sdl\Vulkan_GetVkGetInstanceProcAddr()
+  image.gpu\sdl\Vulkan_GetVkGetInstanceProcAddr()
   ```
 
   <details>
@@ -3359,7 +3359,7 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\Vulkan_LoadLibrary`](../../docs/core_catalog/bindings/image.lm2#L10125)
+- [`image.gpu\Vulkan_LoadLibrary`](../../docs/core_catalog/bindings/image.lm2#L10125)
 
   Dynamically load the Vulkan loader library.
 
@@ -3369,7 +3369,7 @@ For example, window rendering creates a graphics device, associates the window w
   **Call shape [`SDL_Vulkan_LoadLibrary`](../../docs/core_catalog/bindings/image.lm2#L10125):**
 
   ```lm2
-  image\gpu\sdl\Vulkan_LoadLibrary(input_path)
+  image.gpu\sdl\Vulkan_LoadLibrary(input_path)
   ```
 
   <a id="worked-capi_13a030c667f565b5"></a>
@@ -3379,7 +3379,7 @@ For example, window rendering creates a graphics device, associates the window w
 
   ```lm2
   matches :int 0
-  flag :native_bool image\gpu\sdl\Vulkan_LoadLibrary(path)
+  flag :native_bool image.gpu\sdl\Vulkan_LoadLibrary(path)
   if: flag
       matches += 1
   ```
@@ -3444,14 +3444,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\Vulkan_UnloadLibrary`](../../docs/core_catalog/bindings/image.lm2#L46313)
+- [`image.gpu\Vulkan_UnloadLibrary`](../../docs/core_catalog/bindings/image.lm2#L46313)
 
   Unload the Vulkan library previously loaded by SDL_Vulkan_LoadLibrary().
 
   **Call shape [`SDL_Vulkan_UnloadLibrary`](../../docs/core_catalog/bindings/image.lm2#L46313):**
 
   ```lm2
-  image\gpu\sdl\Vulkan_UnloadLibrary()
+  image.gpu\sdl\Vulkan_UnloadLibrary()
   ```
 
   <details>
@@ -3486,12 +3486,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\eglBindAPI`](../../docs/core_catalog/bindings/image.lm2#L4637)
+- [`image.gpu\eglBindAPI`](../../docs/core_catalog/bindings/image.lm2#L4637)
 
   **Call shape [`eglBindAPI`](../../docs/core_catalog/bindings/image.lm2#L4637):**
 
   ```lm2
-  image\gpu\sdl\eglBindAPI(input_api)
+  image.gpu\sdl\eglBindAPI(input_api)
   ```
 
   Source: [SDL_egl.h:751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-751) · [LMX adapter: image.lm2:4632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-4632) · [eglBindAPI.xml:1](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/sdk/docs/man/eglBindAPI.xml)
@@ -3502,12 +3502,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglBindTexImage`](../../docs/core_catalog/bindings/image.lm2#L11063)
+- [`image.gpu\eglBindTexImage`](../../docs/core_catalog/bindings/image.lm2#L11063)
 
   **Call shape [`eglBindTexImage`](../../docs/core_catalog/bindings/image.lm2#L11063):**
 
   ```lm2
-  image\gpu\sdl\eglBindTexImage(input_dpy input_surface input_buffer)
+  image.gpu\sdl\eglBindTexImage(input_dpy input_surface input_buffer)
   ```
 
   Source: [SDL_egl.h:705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-705) · [LMX adapter: image.lm2:11054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11054) · [eglBindTexImage.xml:1](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/sdk/docs/man/eglBindTexImage.xml)
@@ -3518,12 +3518,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglBindWaylandDisplayWL`](../../docs/core_catalog/bindings/image.lm2#L11858)
+- [`image.gpu\eglBindWaylandDisplayWL`](../../docs/core_catalog/bindings/image.lm2#L11858)
 
   **Call shape [`eglBindWaylandDisplayWL`](../../docs/core_catalog/bindings/image.lm2#L11858):**
 
   ```lm2
-  image\gpu\sdl\eglBindWaylandDisplayWL(input_dpy input_display)
+  image.gpu\sdl\eglBindWaylandDisplayWL(input_dpy input_display)
   ```
 
   Source: [SDL_egl.h:2333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-2333) · [LMX adapter: image.lm2:11851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11851) · [egl.xml:2033](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L2033)
@@ -3534,12 +3534,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglChooseConfig`](../../docs/core_catalog/bindings/image.lm2#L11846)
+- [`image.gpu\eglChooseConfig`](../../docs/core_catalog/bindings/image.lm2#L11846)
 
   **Call shape [`eglChooseConfig`](../../docs/core_catalog/bindings/image.lm2#L11846):**
 
   ```lm2
-  image\gpu\sdl\eglChooseConfig(input_dpy input_attrib_list input_configs input_config_size input_num_config)
+  image.gpu\sdl\eglChooseConfig(input_dpy input_attrib_list input_configs input_config_size input_num_config)
   ```
 
   Source: [SDL_egl.h:657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-657) · [LMX adapter: image.lm2:11829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11829) · [eglChooseConfig.xml:55](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/sdk/docs/man/eglChooseConfig.xml#L55)
@@ -3550,12 +3550,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglClientSignalSyncEXT`](../../docs/core_catalog/bindings/image.lm2#L11520)
+- [`image.gpu\eglClientSignalSyncEXT`](../../docs/core_catalog/bindings/image.lm2#L11520)
 
   **Call shape [`eglClientSignalSyncEXT`](../../docs/core_catalog/bindings/image.lm2#L11520):**
 
   ```lm2
-  image\gpu\sdl\eglClientSignalSyncEXT(input_dpy input_sync input_attrib_list)
+  image.gpu\sdl\eglClientSignalSyncEXT(input_dpy input_sync input_attrib_list)
   ```
 
   Source: [SDL_egl.h:1496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1496) · [LMX adapter: image.lm2:11511](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11511)
@@ -3566,12 +3566,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglClientWaitSync`](../../docs/core_catalog/bindings/image.lm2#L11490)
+- [`image.gpu\eglClientWaitSync`](../../docs/core_catalog/bindings/image.lm2#L11490)
 
   **Call shape [`eglClientWaitSync`](../../docs/core_catalog/bindings/image.lm2#L11490):**
 
   ```lm2
-  image\gpu\sdl\eglClientWaitSync(input_dpy input_sync input_flags input_timeout)
+  image.gpu\sdl\eglClientWaitSync(input_dpy input_sync input_flags input_timeout)
   ```
 
   Source: [SDL_egl.h:853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-853) · [LMX adapter: image.lm2:11479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11479) · [egl.xml:1167](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1167)
@@ -3582,12 +3582,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglClientWaitSyncKHR`](../../docs/core_catalog/bindings/image.lm2#L11444)
+- [`image.gpu\eglClientWaitSyncKHR`](../../docs/core_catalog/bindings/image.lm2#L11444)
 
   **Call shape [`eglClientWaitSyncKHR`](../../docs/core_catalog/bindings/image.lm2#L11444):**
 
   ```lm2
-  image\gpu\sdl\eglClientWaitSyncKHR(input_dpy input_sync input_flags input_timeout)
+  image.gpu\sdl\eglClientWaitSyncKHR(input_dpy input_sync input_flags input_timeout)
   ```
 
   Source: [SDL_egl.h:1010](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1010) · [LMX adapter: image.lm2:11433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11433) · [egl.xml:1174](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1174)
@@ -3598,12 +3598,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglClientWaitSyncNV`](../../docs/core_catalog/bindings/image.lm2#L11906)
+- [`image.gpu\eglClientWaitSyncNV`](../../docs/core_catalog/bindings/image.lm2#L11906)
 
   **Call shape [`eglClientWaitSyncNV`](../../docs/core_catalog/bindings/image.lm2#L11906):**
 
   ```lm2
-  image\gpu\sdl\eglClientWaitSyncNV(input_sync input_flags input_timeout)
+  image.gpu\sdl\eglClientWaitSyncNV(input_sync input_flags input_timeout)
   ```
 
   Source: [SDL_egl.h:2280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-2280) · [LMX adapter: image.lm2:11897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11897) · [egl.xml:1182](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1182)
@@ -3614,12 +3614,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglCompositorSetContextAttributesEXT`](../../docs/core_catalog/bindings/image.lm2#L11989)
+- [`image.gpu\eglCompositorSetContextAttributesEXT`](../../docs/core_catalog/bindings/image.lm2#L11989)
 
   **Call shape [`eglCompositorSetContextAttributesEXT`](../../docs/core_catalog/bindings/image.lm2#L11989):**
 
   ```lm2
-  image\gpu\sdl\eglCompositorSetContextAttributesEXT(input_external_ref_id input_context_attributes input_num_entries)
+  image.gpu\sdl\eglCompositorSetContextAttributesEXT(input_external_ref_id input_context_attributes input_num_entries)
   ```
 
   Source: [SDL_egl.h:1515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1515) · [LMX adapter: image.lm2:11979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11979) · [egl.xml:2000](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L2000)
@@ -3630,12 +3630,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglCompositorSetContextListEXT`](../../docs/core_catalog/bindings/image.lm2#L45673)
+- [`image.gpu\eglCompositorSetContextListEXT`](../../docs/core_catalog/bindings/image.lm2#L45673)
 
   **Call shape [`eglCompositorSetContextListEXT`](../../docs/core_catalog/bindings/image.lm2#L45673):**
 
   ```lm2
-  image\gpu\sdl\eglCompositorSetContextListEXT(input_external_ref_ids input_num_entries)
+  image.gpu\sdl\eglCompositorSetContextListEXT(input_external_ref_ids input_num_entries)
   ```
 
   Source: [SDL_egl.h:1514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1514) · [LMX adapter: image.lm2:45666](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-45666) · [egl.xml:1995](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1995)
@@ -3646,12 +3646,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglCompositorSetSizeEXT`](../../docs/core_catalog/bindings/image.lm2#L4677)
+- [`image.gpu\eglCompositorSetSizeEXT`](../../docs/core_catalog/bindings/image.lm2#L4677)
 
   **Call shape [`eglCompositorSetSizeEXT`](../../docs/core_catalog/bindings/image.lm2#L4677):**
 
   ```lm2
-  image\gpu\sdl\eglCompositorSetSizeEXT(input_external_win_id input_width input_height)
+  image.gpu\sdl\eglCompositorSetSizeEXT(input_external_win_id input_width input_height)
   ```
 
   Source: [SDL_egl.h:1519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1519) · [LMX adapter: image.lm2:4670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-4670) · [egl.xml:2022](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L2022)
@@ -3662,12 +3662,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglCopyBuffers`](../../docs/core_catalog/bindings/image.lm2#L11034)
+- [`image.gpu\eglCopyBuffers`](../../docs/core_catalog/bindings/image.lm2#L11034)
 
   **Call shape [`eglCopyBuffers`](../../docs/core_catalog/bindings/image.lm2#L11034):**
 
   ```lm2
-  image\gpu\sdl\eglCopyBuffers(input_dpy input_surface input_target)
+  image.gpu\sdl\eglCopyBuffers(input_dpy input_surface input_target)
   ```
 
   Source: [SDL_egl.h:658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-658) · [LMX adapter: image.lm2:11025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11025)
@@ -3678,12 +3678,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglDebugMessageControlKHR`](../../docs/core_catalog/bindings/image.lm2#L10176)
+- [`image.gpu\eglDebugMessageControlKHR`](../../docs/core_catalog/bindings/image.lm2#L10176)
 
   **Call shape [`eglDebugMessageControlKHR`](../../docs/core_catalog/bindings/image.lm2#L10176):**
 
   ```lm2
-  image\gpu\sdl\eglDebugMessageControlKHR(input_callback input_attrib_list)
+  image.gpu\sdl\eglDebugMessageControlKHR(input_callback input_attrib_list)
   ```
 
   Source: [SDL_egl.h:981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-981) · [LMX adapter: image.lm2:10169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10169) · [egl.xml:1342](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1342)
@@ -3694,12 +3694,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglDupNativeFenceFDANDROID`](../../docs/core_catalog/bindings/image.lm2#L11400)
+- [`image.gpu\eglDupNativeFenceFDANDROID`](../../docs/core_catalog/bindings/image.lm2#L11400)
 
   **Call shape [`eglDupNativeFenceFDANDROID`](../../docs/core_catalog/bindings/image.lm2#L11400):**
 
   ```lm2
-  image\gpu\sdl\eglDupNativeFenceFDANDROID(input_dpy input_sync)
+  image.gpu\sdl\eglDupNativeFenceFDANDROID(input_dpy input_sync)
   ```
 
   Source: [SDL_egl.h:1407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1407) · [LMX adapter: image.lm2:11393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11393)
@@ -3710,12 +3710,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglExportDMABUFImageMESA`](../../docs/core_catalog/bindings/image.lm2#L10548)
+- [`image.gpu\eglExportDMABUFImageMESA`](../../docs/core_catalog/bindings/image.lm2#L10548)
 
   **Call shape [`eglExportDMABUFImageMESA`](../../docs/core_catalog/bindings/image.lm2#L10548):**
 
   ```lm2
-  image\gpu\sdl\eglExportDMABUFImageMESA(input_dpy input_image input_fds input_strides input_offsets)
+  image.gpu\sdl\eglExportDMABUFImageMESA(input_dpy input_image input_fds input_strides input_offsets)
   ```
 
   Source: [SDL_egl.h:1956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1956) · [LMX adapter: image.lm2:10536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10536) · [egl.xml:1393](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1393)
@@ -3726,12 +3726,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglExportDMABUFImageQueryMESA`](../../docs/core_catalog/bindings/image.lm2#L10565)
+- [`image.gpu\eglExportDMABUFImageQueryMESA`](../../docs/core_catalog/bindings/image.lm2#L10565)
 
   **Call shape [`eglExportDMABUFImageQueryMESA`](../../docs/core_catalog/bindings/image.lm2#L10565):**
 
   ```lm2
-  image\gpu\sdl\eglExportDMABUFImageQueryMESA(input_dpy input_image input_fourcc input_num_planes input_modifiers)
+  image.gpu\sdl\eglExportDMABUFImageQueryMESA(input_dpy input_image input_fourcc input_num_planes input_modifiers)
   ```
 
   Source: [SDL_egl.h:1955](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1955) · [LMX adapter: image.lm2:10553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10553) · [egl.xml:1401](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1401)
@@ -3742,12 +3742,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglExportDRMImageMESA`](../../docs/core_catalog/bindings/image.lm2#L10531)
+- [`image.gpu\eglExportDRMImageMESA`](../../docs/core_catalog/bindings/image.lm2#L10531)
 
   **Call shape [`eglExportDRMImageMESA`](../../docs/core_catalog/bindings/image.lm2#L10531):**
 
   ```lm2
-  image\gpu\sdl\eglExportDRMImageMESA(input_dpy input_image input_name input_handle input_stride)
+  image.gpu\sdl\eglExportDRMImageMESA(input_dpy input_image input_name input_handle input_stride)
   ```
 
   Source: [SDL_egl.h:1946](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1946) · [LMX adapter: image.lm2:10520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10520) · [egl.xml:1409](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1409)
@@ -3758,12 +3758,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglFenceNV`](../../docs/core_catalog/bindings/image.lm2#L4627)
+- [`image.gpu\eglFenceNV`](../../docs/core_catalog/bindings/image.lm2#L4627)
 
   **Call shape [`eglFenceNV`](../../docs/core_catalog/bindings/image.lm2#L4627):**
 
   ```lm2
-  image\gpu\sdl\eglFenceNV(input_sync)
+  image.gpu\sdl\eglFenceNV(input_sync)
   ```
 
   Source: [SDL_egl.h:2279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-2279) · [LMX adapter: image.lm2:4617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-4617)
@@ -3774,12 +3774,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglGetCompositorTimingANDROID`](../../docs/core_catalog/bindings/image.lm2#L11203)
+- [`image.gpu\eglGetCompositorTimingANDROID`](../../docs/core_catalog/bindings/image.lm2#L11203)
 
   **Call shape [`eglGetCompositorTimingANDROID`](../../docs/core_catalog/bindings/image.lm2#L11203):**
 
   ```lm2
-  image\gpu\sdl\eglGetCompositorTimingANDROID(input_dpy input_surface input_numTimestamps input_names input_values)
+  image.gpu\sdl\eglGetCompositorTimingANDROID(input_dpy input_surface input_numTimestamps input_names input_values)
   ```
 
   Source: [SDL_egl.h:1378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1378) · [LMX adapter: image.lm2:11189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11189) · [egl.xml:1595](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1595)
@@ -3790,12 +3790,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglGetCompositorTimingSupportedANDROID`](../../docs/core_catalog/bindings/image.lm2#L11083)
+- [`image.gpu\eglGetCompositorTimingSupportedANDROID`](../../docs/core_catalog/bindings/image.lm2#L11083)
 
   **Call shape [`eglGetCompositorTimingSupportedANDROID`](../../docs/core_catalog/bindings/image.lm2#L11083):**
 
   ```lm2
-  image\gpu\sdl\eglGetCompositorTimingSupportedANDROID(input_dpy input_surface input_name)
+  image.gpu\sdl\eglGetCompositorTimingSupportedANDROID(input_dpy input_surface input_name)
   ```
 
   Source: [SDL_egl.h:1377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1377) · [LMX adapter: image.lm2:11074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11074) · [egl.xml:1589](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1589)
@@ -3806,12 +3806,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglGetConfigAttrib`](../../docs/core_catalog/bindings/image.lm2#L10302)
+- [`image.gpu\eglGetConfigAttrib`](../../docs/core_catalog/bindings/image.lm2#L10302)
 
   **Call shape [`eglGetConfigAttrib`](../../docs/core_catalog/bindings/image.lm2#L10302):**
 
   ```lm2
-  image\gpu\sdl\eglGetConfigAttrib(input_dpy input_config input_attribute input_value)
+  image.gpu\sdl\eglGetConfigAttrib(input_dpy input_config input_attribute input_value)
   ```
 
   Source: [SDL_egl.h:665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-665) · [LMX adapter: image.lm2:10291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10291) · [eglGetConfigAttrib.xml:1](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/sdk/docs/man/eglGetConfigAttrib.xml)
@@ -3822,12 +3822,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglGetConfigs`](../../docs/core_catalog/bindings/image.lm2#L11728)
+- [`image.gpu\eglGetConfigs`](../../docs/core_catalog/bindings/image.lm2#L11728)
 
   **Call shape [`eglGetConfigs`](../../docs/core_catalog/bindings/image.lm2#L11728):**
 
   ```lm2
-  image\gpu\sdl\eglGetConfigs(input_dpy input_configs input_config_size input_num_config)
+  image.gpu\sdl\eglGetConfigs(input_dpy input_configs input_config_size input_num_config)
   ```
 
   Source: [SDL_egl.h:666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-666) · [LMX adapter: image.lm2:11717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11717) · [eglGetConfigs.xml:1](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/sdk/docs/man/eglGetConfigs.xml)
@@ -3838,12 +3838,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglGetCurrentContext`](../../docs/core_catalog/bindings/image.lm2#L45907)
+- [`image.gpu\eglGetCurrentContext`](../../docs/core_catalog/bindings/image.lm2#L45907)
 
   **Call shape [`eglGetCurrentContext`](../../docs/core_catalog/bindings/image.lm2#L45907):**
 
   ```lm2
-  image\gpu\sdl\eglGetCurrentContext()
+  image.gpu\sdl\eglGetCurrentContext()
   ```
 
   Source: [SDL_egl.h:787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-787) · [LMX adapter: image.lm2:45902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-45902)
@@ -3854,12 +3854,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglGetCurrentDisplay`](../../docs/core_catalog/bindings/image.lm2#L45915)
+- [`image.gpu\eglGetCurrentDisplay`](../../docs/core_catalog/bindings/image.lm2#L45915)
 
   **Call shape [`eglGetCurrentDisplay`](../../docs/core_catalog/bindings/image.lm2#L45915):**
 
   ```lm2
-  image\gpu\sdl\eglGetCurrentDisplay()
+  image.gpu\sdl\eglGetCurrentDisplay()
   ```
 
   Source: [SDL_egl.h:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-667) · [LMX adapter: image.lm2:45910](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-45910)
@@ -3870,12 +3870,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglGetDisplay`](../../docs/core_catalog/bindings/image.lm2#L4612)
+- [`image.gpu\eglGetDisplay`](../../docs/core_catalog/bindings/image.lm2#L4612)
 
   **Call shape [`eglGetDisplay`](../../docs/core_catalog/bindings/image.lm2#L4612):**
 
   ```lm2
-  image\gpu\sdl\eglGetDisplay(input_display_id)
+  image.gpu\sdl\eglGetDisplay(input_display_id)
   ```
 
   Source: [SDL_egl.h:669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-669) · [LMX adapter: image.lm2:4607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-4607) · [egl.xml:1445](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1445)
@@ -3886,12 +3886,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglGetDisplayDriverConfig`](../../docs/core_catalog/bindings/image.lm2#L4593)
+- [`image.gpu\eglGetDisplayDriverConfig`](../../docs/core_catalog/bindings/image.lm2#L4593)
 
   **Call shape [`eglGetDisplayDriverConfig`](../../docs/core_catalog/bindings/image.lm2#L4593):**
 
   ```lm2
-  image\gpu\sdl\eglGetDisplayDriverConfig(input_dpy)
+  image.gpu\sdl\eglGetDisplayDriverConfig(input_dpy)
   ```
 
   Source: [SDL_egl.h:1975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1975) · [LMX adapter: image.lm2:4588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-4588)
@@ -3902,12 +3902,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglGetDisplayDriverName`](../../docs/core_catalog/bindings/image.lm2#L4602)
+- [`image.gpu\eglGetDisplayDriverName`](../../docs/core_catalog/bindings/image.lm2#L4602)
 
   **Call shape [`eglGetDisplayDriverName`](../../docs/core_catalog/bindings/image.lm2#L4602):**
 
   ```lm2
-  image\gpu\sdl\eglGetDisplayDriverName(input_dpy)
+  image.gpu\sdl\eglGetDisplayDriverName(input_dpy)
   ```
 
   Source: [SDL_egl.h:1976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1976) · [LMX adapter: image.lm2:4597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-4597)
@@ -3918,12 +3918,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglGetError`](../../docs/core_catalog/bindings/image.lm2#L45931)
+- [`image.gpu\eglGetError`](../../docs/core_catalog/bindings/image.lm2#L45931)
 
   **Call shape [`eglGetError`](../../docs/core_catalog/bindings/image.lm2#L45931):**
 
   ```lm2
-  image\gpu\sdl\eglGetError()
+  image.gpu\sdl\eglGetError()
   ```
 
   Source: [SDL_egl.h:670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-670) · [LMX adapter: image.lm2:45926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-45926)
@@ -3934,12 +3934,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglGetFrameTimestampSupportedANDROID`](../../docs/core_catalog/bindings/image.lm2#L11096)
+- [`image.gpu\eglGetFrameTimestampSupportedANDROID`](../../docs/core_catalog/bindings/image.lm2#L11096)
 
   **Call shape [`eglGetFrameTimestampSupportedANDROID`](../../docs/core_catalog/bindings/image.lm2#L11096):**
 
   ```lm2
-  image\gpu\sdl\eglGetFrameTimestampSupportedANDROID(input_dpy input_surface input_timestamp)
+  image.gpu\sdl\eglGetFrameTimestampSupportedANDROID(input_dpy input_surface input_timestamp)
   ```
 
   Source: [SDL_egl.h:1380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1380) · [LMX adapter: image.lm2:11087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11087) · [egl.xml:1609](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1609)
@@ -3950,12 +3950,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglGetFrameTimestampsANDROID`](../../docs/core_catalog/bindings/image.lm2#L11254)
+- [`image.gpu\eglGetFrameTimestampsANDROID`](../../docs/core_catalog/bindings/image.lm2#L11254)
 
   **Call shape [`eglGetFrameTimestampsANDROID`](../../docs/core_catalog/bindings/image.lm2#L11254):**
 
   ```lm2
-  image\gpu\sdl\eglGetFrameTimestampsANDROID(input_dpy input_surface input_frameId input_numTimestamps input_timestamps input_values)
+  image.gpu\sdl\eglGetFrameTimestampsANDROID(input_dpy input_surface input_frameId input_numTimestamps input_timestamps input_values)
   ```
 
   Source: [SDL_egl.h:1381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1381) · [LMX adapter: image.lm2:11238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11238) · [egl.xml:1615](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1615)
@@ -3966,12 +3966,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglGetMscRateANGLE`](../../docs/core_catalog/bindings/image.lm2#L11313)
+- [`image.gpu\eglGetMscRateANGLE`](../../docs/core_catalog/bindings/image.lm2#L11313)
 
   **Call shape [`eglGetMscRateANGLE`](../../docs/core_catalog/bindings/image.lm2#L11313):**
 
   ```lm2
-  image\gpu\sdl\eglGetMscRateANGLE(input_dpy input_surface input_numerator input_denominator)
+  image.gpu\sdl\eglGetMscRateANGLE(input_dpy input_surface input_numerator input_denominator)
   ```
 
   Source: [SDL_egl.h:1451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1451) · [LMX adapter: image.lm2:11303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11303) · [egl.xml:1460](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1460)
@@ -3982,12 +3982,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglGetNativeClientBufferANDROID`](../../docs/core_catalog/bindings/image.lm2#L48145)
+- [`image.gpu\eglGetNativeClientBufferANDROID`](../../docs/core_catalog/bindings/image.lm2#L48145)
 
   **Call shape [`eglGetNativeClientBufferANDROID`](../../docs/core_catalog/bindings/image.lm2#L48145):**
 
   ```lm2
-  image\gpu\sdl\eglGetNativeClientBufferANDROID(input_buffer)
+  image.gpu\sdl\eglGetNativeClientBufferANDROID(input_buffer)
   ```
 
   Source: [SDL_egl.h:1390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1390) · [LMX adapter: image.lm2:48140](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-48140) · [egl.xml:1467](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1467)
@@ -3998,12 +3998,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglGetNextFrameIdANDROID`](../../docs/core_catalog/bindings/image.lm2#L11327)
+- [`image.gpu\eglGetNextFrameIdANDROID`](../../docs/core_catalog/bindings/image.lm2#L11327)
 
   **Call shape [`eglGetNextFrameIdANDROID`](../../docs/core_catalog/bindings/image.lm2#L11327):**
 
   ```lm2
-  image\gpu\sdl\eglGetNextFrameIdANDROID(input_dpy input_surface input_frameId)
+  image.gpu\sdl\eglGetNextFrameIdANDROID(input_dpy input_surface input_frameId)
   ```
 
   Source: [SDL_egl.h:1379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1379) · [LMX adapter: image.lm2:11318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11318) · [egl.xml:1603](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1603)
@@ -4014,12 +4014,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglGetOutputLayersEXT`](../../docs/core_catalog/bindings/image.lm2#L11783)
+- [`image.gpu\eglGetOutputLayersEXT`](../../docs/core_catalog/bindings/image.lm2#L11783)
 
   **Call shape [`eglGetOutputLayersEXT`](../../docs/core_catalog/bindings/image.lm2#L11783):**
 
   ```lm2
-  image\gpu\sdl\eglGetOutputLayersEXT(input_dpy input_attrib_list input_layers input_max_layers input_num_layers)
+  image.gpu\sdl\eglGetOutputLayersEXT(input_dpy input_attrib_list input_layers input_max_layers input_num_layers)
   ```
 
   Source: [SDL_egl.h:1717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1717) · [LMX adapter: image.lm2:11770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11770) · [egl.xml:1471](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1471)
@@ -4030,12 +4030,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglGetOutputPortsEXT`](../../docs/core_catalog/bindings/image.lm2#L11801)
+- [`image.gpu\eglGetOutputPortsEXT`](../../docs/core_catalog/bindings/image.lm2#L11801)
 
   **Call shape [`eglGetOutputPortsEXT`](../../docs/core_catalog/bindings/image.lm2#L11801):**
 
   ```lm2
-  image\gpu\sdl\eglGetOutputPortsEXT(input_dpy input_attrib_list input_ports input_max_ports input_num_ports)
+  image.gpu\sdl\eglGetOutputPortsEXT(input_dpy input_attrib_list input_ports input_max_ports input_num_ports)
   ```
 
   Source: [SDL_egl.h:1718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1718) · [LMX adapter: image.lm2:11788](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11788) · [egl.xml:1479](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1479)
@@ -4046,12 +4046,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglGetPlatformDisplay`](../../docs/core_catalog/bindings/image.lm2#L11934)
+- [`image.gpu\eglGetPlatformDisplay`](../../docs/core_catalog/bindings/image.lm2#L11934)
 
   **Call shape [`eglGetPlatformDisplay`](../../docs/core_catalog/bindings/image.lm2#L11934):**
 
   ```lm2
-  image\gpu\sdl\eglGetPlatformDisplay(input_platform input_native_display input_attrib_list)
+  image.gpu\sdl\eglGetPlatformDisplay(input_platform input_native_display input_attrib_list)
   ```
 
   Source: [SDL_egl.h:857](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-857) · [LMX adapter: image.lm2:11925](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11925) · [eglGetPlatformDisplay.xml:1](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/sdk/docs/man/eglGetPlatformDisplay.xml)
@@ -4062,12 +4062,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglGetPlatformDisplayEXT`](../../docs/core_catalog/bindings/image.lm2#L11948)
+- [`image.gpu\eglGetPlatformDisplayEXT`](../../docs/core_catalog/bindings/image.lm2#L11948)
 
   **Call shape [`eglGetPlatformDisplayEXT`](../../docs/core_catalog/bindings/image.lm2#L11948):**
 
   ```lm2
-  image\gpu\sdl\eglGetPlatformDisplayEXT(input_platform input_native_display input_attrib_list)
+  image.gpu\sdl\eglGetPlatformDisplayEXT(input_platform input_native_display input_attrib_list)
   ```
 
   Source: [SDL_egl.h:1754](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1754) · [LMX adapter: image.lm2:11939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11939) · [egl.xml:1493](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1493)
@@ -4078,12 +4078,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglGetProcAddress`](../../docs/core_catalog/bindings/image.lm2#L10134)
+- [`image.gpu\eglGetProcAddress`](../../docs/core_catalog/bindings/image.lm2#L10134)
 
   **Call shape [`eglGetProcAddress`](../../docs/core_catalog/bindings/image.lm2#L10134):**
 
   ```lm2
-  image\gpu\sdl\eglGetProcAddress(input_procname)
+  image.gpu\sdl\eglGetProcAddress(input_procname)
   ```
 
   Source: [SDL_egl.h:671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-671) · [LMX adapter: image.lm2:10129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10129) · [egl.xml:1499](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1499)
@@ -4094,12 +4094,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglGetStreamFileDescriptorKHR`](../../docs/core_catalog/bindings/image.lm2#L10736)
+- [`image.gpu\eglGetStreamFileDescriptorKHR`](../../docs/core_catalog/bindings/image.lm2#L10736)
 
   **Call shape [`eglGetStreamFileDescriptorKHR`](../../docs/core_catalog/bindings/image.lm2#L10736):**
 
   ```lm2
-  image\gpu\sdl\eglGetStreamFileDescriptorKHR(input_dpy input_stream)
+  image.gpu\sdl\eglGetStreamFileDescriptorKHR(input_dpy input_stream)
   ```
 
   Source: [SDL_egl.h:1254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1254) · [LMX adapter: image.lm2:10729](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10729)
@@ -4110,12 +4110,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglGetSyncAttrib`](../../docs/core_catalog/bindings/image.lm2#L11506)
+- [`image.gpu\eglGetSyncAttrib`](../../docs/core_catalog/bindings/image.lm2#L11506)
 
   **Call shape [`eglGetSyncAttrib`](../../docs/core_catalog/bindings/image.lm2#L11506):**
 
   ```lm2
-  image\gpu\sdl\eglGetSyncAttrib(input_dpy input_sync input_attribute input_value)
+  image.gpu\sdl\eglGetSyncAttrib(input_dpy input_sync input_attribute input_value)
   ```
 
   Source: [SDL_egl.h:854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-854) · [LMX adapter: image.lm2:11495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11495) · [egl.xml:1508](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1508)
@@ -4126,12 +4126,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglGetSyncAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L11460)
+- [`image.gpu\eglGetSyncAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L11460)
 
   **Call shape [`eglGetSyncAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L11460):**
 
   ```lm2
-  image\gpu\sdl\eglGetSyncAttribKHR(input_dpy input_sync input_attribute input_value)
+  image.gpu\sdl\eglGetSyncAttribKHR(input_dpy input_sync input_attribute input_value)
   ```
 
   Source: [SDL_egl.h:1011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1011) · [LMX adapter: image.lm2:11449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11449) · [egl.xml:1515](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1515)
@@ -4142,12 +4142,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglGetSyncAttribNV`](../../docs/core_catalog/bindings/image.lm2#L11920)
+- [`image.gpu\eglGetSyncAttribNV`](../../docs/core_catalog/bindings/image.lm2#L11920)
 
   **Call shape [`eglGetSyncAttribNV`](../../docs/core_catalog/bindings/image.lm2#L11920):**
 
   ```lm2
-  image\gpu\sdl\eglGetSyncAttribNV(input_sync input_attribute input_value)
+  image.gpu\sdl\eglGetSyncAttribNV(input_sync input_attribute input_value)
   ```
 
   Source: [SDL_egl.h:2282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-2282) · [LMX adapter: image.lm2:11911](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11911) · [egl.xml:1522](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1522)
@@ -4158,12 +4158,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglGetSystemTimeFrequencyNV`](../../docs/core_catalog/bindings/image.lm2#L45939)
+- [`image.gpu\eglGetSystemTimeFrequencyNV`](../../docs/core_catalog/bindings/image.lm2#L45939)
 
   **Call shape [`eglGetSystemTimeFrequencyNV`](../../docs/core_catalog/bindings/image.lm2#L45939):**
 
   ```lm2
-  image\gpu\sdl\eglGetSystemTimeFrequencyNV()
+  image.gpu\sdl\eglGetSystemTimeFrequencyNV()
   ```
 
   Source: [SDL_egl.h:2294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-2294) · [LMX adapter: image.lm2:45934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-45934)
@@ -4174,12 +4174,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglGetSystemTimeNV`](../../docs/core_catalog/bindings/image.lm2#L45944)
+- [`image.gpu\eglGetSystemTimeNV`](../../docs/core_catalog/bindings/image.lm2#L45944)
 
   **Call shape [`eglGetSystemTimeNV`](../../docs/core_catalog/bindings/image.lm2#L45944):**
 
   ```lm2
-  image\gpu\sdl\eglGetSystemTimeNV()
+  image.gpu\sdl\eglGetSystemTimeNV()
   ```
 
   Source: [SDL_egl.h:2295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-2295) · [LMX adapter: image.lm2:45934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-45934)
@@ -4190,12 +4190,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglLabelObjectKHR`](../../docs/core_catalog/bindings/image.lm2#L11564)
+- [`image.gpu\eglLabelObjectKHR`](../../docs/core_catalog/bindings/image.lm2#L11564)
 
   **Call shape [`eglLabelObjectKHR`](../../docs/core_catalog/bindings/image.lm2#L11564):**
 
   ```lm2
-  image\gpu\sdl\eglLabelObjectKHR(input_display input_objectType input_object input_label)
+  image.gpu\sdl\eglLabelObjectKHR(input_display input_objectType input_object input_label)
   ```
 
   Source: [SDL_egl.h:983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-983) · [LMX adapter: image.lm2:11553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11553) · [egl.xml:1540](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1540)
@@ -4206,12 +4206,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglMakeCurrent`](../../docs/core_catalog/bindings/image.lm2#L11049)
+- [`image.gpu\eglMakeCurrent`](../../docs/core_catalog/bindings/image.lm2#L11049)
 
   **Call shape [`eglMakeCurrent`](../../docs/core_catalog/bindings/image.lm2#L11049):**
 
   ```lm2
-  image\gpu\sdl\eglMakeCurrent(input_dpy input_draw input_read input_ctx)
+  image.gpu\sdl\eglMakeCurrent(input_dpy input_draw input_read input_ctx)
   ```
 
   Source: [SDL_egl.h:673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-673) · [LMX adapter: image.lm2:11039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11039) · [eglMakeCurrent.xml:1](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/sdk/docs/man/eglMakeCurrent.xml)
@@ -4222,12 +4222,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglOutputLayerAttribEXT`](../../docs/core_catalog/bindings/image.lm2#L10607)
+- [`image.gpu\eglOutputLayerAttribEXT`](../../docs/core_catalog/bindings/image.lm2#L10607)
 
   **Call shape [`eglOutputLayerAttribEXT`](../../docs/core_catalog/bindings/image.lm2#L10607):**
 
   ```lm2
-  image\gpu\sdl\eglOutputLayerAttribEXT(input_dpy input_layer input_attribute input_value)
+  image.gpu\sdl\eglOutputLayerAttribEXT(input_dpy input_layer input_attribute input_value)
   ```
 
   Source: [SDL_egl.h:1719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1719) · [LMX adapter: image.lm2:10596](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10596) · [egl.xml:1560](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1560)
@@ -4238,12 +4238,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglOutputPortAttribEXT`](../../docs/core_catalog/bindings/image.lm2#L10653)
+- [`image.gpu\eglOutputPortAttribEXT`](../../docs/core_catalog/bindings/image.lm2#L10653)
 
   **Call shape [`eglOutputPortAttribEXT`](../../docs/core_catalog/bindings/image.lm2#L10653):**
 
   ```lm2
-  image\gpu\sdl\eglOutputPortAttribEXT(input_dpy input_port input_attribute input_value)
+  image.gpu\sdl\eglOutputPortAttribEXT(input_dpy input_port input_attribute input_value)
   ```
 
   Source: [SDL_egl.h:1722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1722) · [LMX adapter: image.lm2:10642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10642) · [egl.xml:1567](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1567)
@@ -4254,12 +4254,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglPostSubBufferNV`](../../docs/core_catalog/bindings/image.lm2#L11128)
+- [`image.gpu\eglPostSubBufferNV`](../../docs/core_catalog/bindings/image.lm2#L11128)
 
   **Call shape [`eglPostSubBufferNV`](../../docs/core_catalog/bindings/image.lm2#L11128):**
 
   ```lm2
-  image\gpu\sdl\eglPostSubBufferNV(input_dpy input_surface input_x input_y input_width input_height)
+  image.gpu\sdl\eglPostSubBufferNV(input_dpy input_surface input_x input_y input_width input_height)
   ```
 
   Source: [SDL_egl.h:2064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-2064) · [LMX adapter: image.lm2:11116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11116) · [egl.xml:1574](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1574)
@@ -4270,12 +4270,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglQueryAPI`](../../docs/core_catalog/bindings/image.lm2#L45923)
+- [`image.gpu\eglQueryAPI`](../../docs/core_catalog/bindings/image.lm2#L45923)
 
   **Call shape [`eglQueryAPI`](../../docs/core_catalog/bindings/image.lm2#L45923):**
 
   ```lm2
-  image\gpu\sdl\eglQueryAPI()
+  image.gpu\sdl\eglQueryAPI()
   ```
 
   Source: [SDL_egl.h:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-752) · [LMX adapter: image.lm2:45918](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-45918)
@@ -4286,12 +4286,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglQueryContext`](../../docs/core_catalog/bindings/image.lm2#L10480)
+- [`image.gpu\eglQueryContext`](../../docs/core_catalog/bindings/image.lm2#L10480)
 
   **Call shape [`eglQueryContext`](../../docs/core_catalog/bindings/image.lm2#L10480):**
 
   ```lm2
-  image\gpu\sdl\eglQueryContext(input_dpy input_ctx input_attribute input_value)
+  image.gpu\sdl\eglQueryContext(input_dpy input_ctx input_attribute input_value)
   ```
 
   Source: [SDL_egl.h:674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-674) · [LMX adapter: image.lm2:10469](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10469) · [eglQueryContext.xml:1](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/sdk/docs/man/eglQueryContext.xml)
@@ -4302,12 +4302,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglQueryDebugKHR`](../../docs/core_catalog/bindings/image.lm2#L11960)
+- [`image.gpu\eglQueryDebugKHR`](../../docs/core_catalog/bindings/image.lm2#L11960)
 
   **Call shape [`eglQueryDebugKHR`](../../docs/core_catalog/bindings/image.lm2#L11960):**
 
   ```lm2
-  image\gpu\sdl\eglQueryDebugKHR(input_attribute input_value)
+  image.gpu\sdl\eglQueryDebugKHR(input_attribute input_value)
   ```
 
   Source: [SDL_egl.h:982](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-982) · [LMX adapter: image.lm2:11953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11953) · [egl.xml:1634](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1634)
@@ -4318,12 +4318,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglQueryDeviceAttribEXT`](../../docs/core_catalog/bindings/image.lm2#L10219)
+- [`image.gpu\eglQueryDeviceAttribEXT`](../../docs/core_catalog/bindings/image.lm2#L10219)
 
   **Call shape [`eglQueryDeviceAttribEXT`](../../docs/core_catalog/bindings/image.lm2#L10219):**
 
   ```lm2
-  image\gpu\sdl\eglQueryDeviceAttribEXT(input_device input_attribute input_value)
+  image.gpu\sdl\eglQueryDeviceAttribEXT(input_device input_attribute input_value)
   ```
 
   Source: [SDL_egl.h:1548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1548) · [LMX adapter: image.lm2:10210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10210) · [egl.xml:1639](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1639)
@@ -4334,12 +4334,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglQueryDeviceBinaryEXT`](../../docs/core_catalog/bindings/image.lm2#L10205)
+- [`image.gpu\eglQueryDeviceBinaryEXT`](../../docs/core_catalog/bindings/image.lm2#L10205)
 
   **Call shape [`eglQueryDeviceBinaryEXT`](../../docs/core_catalog/bindings/image.lm2#L10205):**
 
   ```lm2
-  image\gpu\sdl\eglQueryDeviceBinaryEXT(input_device input_name input_max_size input_value input_size)
+  image.gpu\sdl\eglQueryDeviceBinaryEXT(input_device input_name input_max_size input_value input_size)
   ```
 
   Source: [SDL_egl.h:1583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1583) · [LMX adapter: image.lm2:10193](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10193) · [egl.xml:2085](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L2085)
@@ -4350,12 +4350,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglQueryDeviceStringEXT`](../../docs/core_catalog/bindings/image.lm2#L10188)
+- [`image.gpu\eglQueryDeviceStringEXT`](../../docs/core_catalog/bindings/image.lm2#L10188)
 
   **Call shape [`eglQueryDeviceStringEXT`](../../docs/core_catalog/bindings/image.lm2#L10188):**
 
   ```lm2
-  image\gpu\sdl\eglQueryDeviceStringEXT(input_device input_name)
+  image.gpu\sdl\eglQueryDeviceStringEXT(input_device input_name)
   ```
 
   Source: [SDL_egl.h:1549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1549) · [LMX adapter: image.lm2:10181](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10181) · [egl.xml:1645](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1645)
@@ -4366,12 +4366,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglQueryDevicesEXT`](../../docs/core_catalog/bindings/image.lm2#L11974)
+- [`image.gpu\eglQueryDevicesEXT`](../../docs/core_catalog/bindings/image.lm2#L11974)
 
   **Call shape [`eglQueryDevicesEXT`](../../docs/core_catalog/bindings/image.lm2#L11974):**
 
   ```lm2
-  image\gpu\sdl\eglQueryDevicesEXT(input_max_devices input_devices input_num_devices)
+  image.gpu\sdl\eglQueryDevicesEXT(input_max_devices input_devices input_num_devices)
   ```
 
   Source: [SDL_egl.h:1550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1550) · [LMX adapter: image.lm2:11965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11965) · [egl.xml:1650](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1650)
@@ -4382,12 +4382,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglQueryDisplayAttribEXT`](../../docs/core_catalog/bindings/image.lm2#L11677)
+- [`image.gpu\eglQueryDisplayAttribEXT`](../../docs/core_catalog/bindings/image.lm2#L11677)
 
   **Call shape [`eglQueryDisplayAttribEXT`](../../docs/core_catalog/bindings/image.lm2#L11677):**
 
   ```lm2
-  image\gpu\sdl\eglQueryDisplayAttribEXT(input_dpy input_attribute input_value)
+  image.gpu\sdl\eglQueryDisplayAttribEXT(input_dpy input_attribute input_value)
   ```
 
   Source: [SDL_egl.h:1551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1551) · [LMX adapter: image.lm2:11668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11668) · [egl.xml:1656](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1656)
@@ -4398,12 +4398,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglQueryDisplayAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L11697)
+- [`image.gpu\eglQueryDisplayAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L11697)
 
   **Call shape [`eglQueryDisplayAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L11697):**
 
   ```lm2
-  image\gpu\sdl\eglQueryDisplayAttribKHR(input_dpy input_name input_value)
+  image.gpu\sdl\eglQueryDisplayAttribKHR(input_dpy input_name input_value)
   ```
 
   Source: [SDL_egl.h:992](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-992) · [LMX adapter: image.lm2:11688](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11688) · [egl.xml:1663](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1663)
@@ -4414,12 +4414,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglQueryDisplayAttribNV`](../../docs/core_catalog/bindings/image.lm2#L11684)
+- [`image.gpu\eglQueryDisplayAttribNV`](../../docs/core_catalog/bindings/image.lm2#L11684)
 
   **Call shape [`eglQueryDisplayAttribNV`](../../docs/core_catalog/bindings/image.lm2#L11684):**
 
   ```lm2
-  image\gpu\sdl\eglQueryDisplayAttribNV(input_dpy input_attribute input_value)
+  image.gpu\sdl\eglQueryDisplayAttribNV(input_dpy input_attribute input_value)
   ```
 
   Source: [SDL_egl.h:2183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-2183) · [LMX adapter: image.lm2:11668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11668) · [egl.xml:1669](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1669)
@@ -4430,12 +4430,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglQueryDmaBufFormatsEXT`](../../docs/core_catalog/bindings/image.lm2#L11712)
+- [`image.gpu\eglQueryDmaBufFormatsEXT`](../../docs/core_catalog/bindings/image.lm2#L11712)
 
   **Call shape [`eglQueryDmaBufFormatsEXT`](../../docs/core_catalog/bindings/image.lm2#L11712):**
 
   ```lm2
-  image\gpu\sdl\eglQueryDmaBufFormatsEXT(input_dpy input_max_formats input_formats input_num_formats)
+  image.gpu\sdl\eglQueryDmaBufFormatsEXT(input_dpy input_max_formats input_formats input_num_formats)
   ```
 
   Source: [SDL_egl.h:1677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1677) · [LMX adapter: image.lm2:11702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11702) · [egl.xml:1676](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1676)
@@ -4446,12 +4446,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglQueryDmaBufModifiersEXT`](../../docs/core_catalog/bindings/image.lm2#L11663)
+- [`image.gpu\eglQueryDmaBufModifiersEXT`](../../docs/core_catalog/bindings/image.lm2#L11663)
 
   **Call shape [`eglQueryDmaBufModifiersEXT`](../../docs/core_catalog/bindings/image.lm2#L11663):**
 
   ```lm2
-  image\gpu\sdl\eglQueryDmaBufModifiersEXT(input_dpy input_format input_max_modifiers input_modifiers input_external_only input_num_modifiers)
+  image.gpu\sdl\eglQueryDmaBufModifiersEXT(input_dpy input_format input_max_modifiers input_modifiers input_external_only input_num_modifiers)
   ```
 
   Source: [SDL_egl.h:1678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1678) · [LMX adapter: image.lm2:11649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11649) · [egl.xml:1683](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1683)
@@ -4462,12 +4462,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglQueryNativeDisplayNV`](../../docs/core_catalog/bindings/image.lm2#L11740)
+- [`image.gpu\eglQueryNativeDisplayNV`](../../docs/core_catalog/bindings/image.lm2#L11740)
 
   **Call shape [`eglQueryNativeDisplayNV`](../../docs/core_catalog/bindings/image.lm2#L11740):**
 
   ```lm2
-  image\gpu\sdl\eglQueryNativeDisplayNV(input_dpy input_display_id)
+  image.gpu\sdl\eglQueryNativeDisplayNV(input_dpy input_display_id)
   ```
 
   Source: [SDL_egl.h:2049](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-2049) · [LMX adapter: image.lm2:11733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11733) · [egl.xml:1692](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1692)
@@ -4478,12 +4478,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglQueryNativePixmapNV`](../../docs/core_catalog/bindings/image.lm2#L11268)
+- [`image.gpu\eglQueryNativePixmapNV`](../../docs/core_catalog/bindings/image.lm2#L11268)
 
   **Call shape [`eglQueryNativePixmapNV`](../../docs/core_catalog/bindings/image.lm2#L11268):**
 
   ```lm2
-  image\gpu\sdl\eglQueryNativePixmapNV(input_dpy input_surf input_pixmap)
+  image.gpu\sdl\eglQueryNativePixmapNV(input_dpy input_surf input_pixmap)
   ```
 
   Source: [SDL_egl.h:2051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-2051) · [LMX adapter: image.lm2:11259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11259) · [egl.xml:1697](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1697)
@@ -4494,12 +4494,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglQueryOutputLayerAttribEXT`](../../docs/core_catalog/bindings/image.lm2#L10623)
+- [`image.gpu\eglQueryOutputLayerAttribEXT`](../../docs/core_catalog/bindings/image.lm2#L10623)
 
   **Call shape [`eglQueryOutputLayerAttribEXT`](../../docs/core_catalog/bindings/image.lm2#L10623):**
 
   ```lm2
-  image\gpu\sdl\eglQueryOutputLayerAttribEXT(input_dpy input_layer input_attribute input_value)
+  image.gpu\sdl\eglQueryOutputLayerAttribEXT(input_dpy input_layer input_attribute input_value)
   ```
 
   Source: [SDL_egl.h:1720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1720) · [LMX adapter: image.lm2:10612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10612) · [egl.xml:1709](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1709)
@@ -4510,12 +4510,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglQueryOutputLayerStringEXT`](../../docs/core_catalog/bindings/image.lm2#L10591)
+- [`image.gpu\eglQueryOutputLayerStringEXT`](../../docs/core_catalog/bindings/image.lm2#L10591)
 
   **Call shape [`eglQueryOutputLayerStringEXT`](../../docs/core_catalog/bindings/image.lm2#L10591):**
 
   ```lm2
-  image\gpu\sdl\eglQueryOutputLayerStringEXT(input_dpy input_layer input_name)
+  image.gpu\sdl\eglQueryOutputLayerStringEXT(input_dpy input_layer input_name)
   ```
 
   Source: [SDL_egl.h:1721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1721) · [LMX adapter: image.lm2:10582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10582) · [egl.xml:1716](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1716)
@@ -4526,12 +4526,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglQueryOutputPortAttribEXT`](../../docs/core_catalog/bindings/image.lm2#L10669)
+- [`image.gpu\eglQueryOutputPortAttribEXT`](../../docs/core_catalog/bindings/image.lm2#L10669)
 
   **Call shape [`eglQueryOutputPortAttribEXT`](../../docs/core_catalog/bindings/image.lm2#L10669):**
 
   ```lm2
-  image\gpu\sdl\eglQueryOutputPortAttribEXT(input_dpy input_port input_attribute input_value)
+  image.gpu\sdl\eglQueryOutputPortAttribEXT(input_dpy input_port input_attribute input_value)
   ```
 
   Source: [SDL_egl.h:1723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1723) · [LMX adapter: image.lm2:10658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10658) · [egl.xml:1722](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1722)
@@ -4542,12 +4542,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglQueryOutputPortStringEXT`](../../docs/core_catalog/bindings/image.lm2#L10637)
+- [`image.gpu\eglQueryOutputPortStringEXT`](../../docs/core_catalog/bindings/image.lm2#L10637)
 
   **Call shape [`eglQueryOutputPortStringEXT`](../../docs/core_catalog/bindings/image.lm2#L10637):**
 
   ```lm2
-  image\gpu\sdl\eglQueryOutputPortStringEXT(input_dpy input_port input_name)
+  image.gpu\sdl\eglQueryOutputPortStringEXT(input_dpy input_port input_name)
   ```
 
   Source: [SDL_egl.h:1724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1724) · [LMX adapter: image.lm2:10628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10628) · [egl.xml:1729](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1729)
@@ -4558,12 +4558,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglQueryStreamAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L10852)
+- [`image.gpu\eglQueryStreamAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L10852)
 
   **Call shape [`eglQueryStreamAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L10852):**
 
   ```lm2
-  image\gpu\sdl\eglQueryStreamAttribKHR(input_dpy input_stream input_attribute input_value)
+  image.gpu\sdl\eglQueryStreamAttribKHR(input_dpy input_stream input_attribute input_value)
   ```
 
   Source: [SDL_egl.h:1224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1224) · [LMX adapter: image.lm2:10841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10841) · [egl.xml:1742](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1742)
@@ -4574,12 +4574,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglQueryStreamConsumerEventNV`](../../docs/core_catalog/bindings/image.lm2#L10784)
+- [`image.gpu\eglQueryStreamConsumerEventNV`](../../docs/core_catalog/bindings/image.lm2#L10784)
 
   **Call shape [`eglQueryStreamConsumerEventNV`](../../docs/core_catalog/bindings/image.lm2#L10784):**
 
   ```lm2
-  image\gpu\sdl\eglQueryStreamConsumerEventNV(input_dpy input_stream input_timeout input_event input_aux)
+  image.gpu\sdl\eglQueryStreamConsumerEventNV(input_dpy input_stream input_timeout input_event input_aux)
   ```
 
   Source: [SDL_egl.h:2090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-2090) · [LMX adapter: image.lm2:10771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10771) · [egl.xml:2063](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L2063)
@@ -4590,12 +4590,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglQueryStreamKHR`](../../docs/core_catalog/bindings/image.lm2#L10884)
+- [`image.gpu\eglQueryStreamKHR`](../../docs/core_catalog/bindings/image.lm2#L10884)
 
   **Call shape [`eglQueryStreamKHR`](../../docs/core_catalog/bindings/image.lm2#L10884):**
 
   ```lm2
-  image\gpu\sdl\eglQueryStreamKHR(input_dpy input_stream input_attribute input_value)
+  image.gpu\sdl\eglQueryStreamKHR(input_dpy input_stream input_attribute input_value)
   ```
 
   Source: [SDL_egl.h:1207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1207) · [LMX adapter: image.lm2:10873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10873) · [egl.xml:1735](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1735)
@@ -4606,12 +4606,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglQueryStreamMetadataNV`](../../docs/core_catalog/bindings/image.lm2#L10836)
+- [`image.gpu\eglQueryStreamMetadataNV`](../../docs/core_catalog/bindings/image.lm2#L10836)
 
   **Call shape [`eglQueryStreamMetadataNV`](../../docs/core_catalog/bindings/image.lm2#L10836):**
 
   ```lm2
-  image\gpu\sdl\eglQueryStreamMetadataNV(input_dpy input_stream input_name input_n input_offset input_size input_data)
+  image.gpu\sdl\eglQueryStreamMetadataNV(input_dpy input_stream input_name input_n input_offset input_size input_data)
   ```
 
   Source: [SDL_egl.h:2185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-2185) · [LMX adapter: image.lm2:10821](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10821) · [egl.xml:1749](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1749)
@@ -4622,12 +4622,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglQueryStreamTimeKHR`](../../docs/core_catalog/bindings/image.lm2#L10868)
+- [`image.gpu\eglQueryStreamTimeKHR`](../../docs/core_catalog/bindings/image.lm2#L10868)
 
   **Call shape [`eglQueryStreamTimeKHR`](../../docs/core_catalog/bindings/image.lm2#L10868):**
 
   ```lm2
-  image\gpu\sdl\eglQueryStreamTimeKHR(input_dpy input_stream input_attribute input_value)
+  image.gpu\sdl\eglQueryStreamTimeKHR(input_dpy input_stream input_attribute input_value)
   ```
 
   Source: [SDL_egl.h:1269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1269) · [LMX adapter: image.lm2:10857](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10857) · [egl.xml:1759](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1759)
@@ -4638,12 +4638,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglQueryStreamu64KHR`](../../docs/core_catalog/bindings/image.lm2#L10900)
+- [`image.gpu\eglQueryStreamu64KHR`](../../docs/core_catalog/bindings/image.lm2#L10900)
 
   **Call shape [`eglQueryStreamu64KHR`](../../docs/core_catalog/bindings/image.lm2#L10900):**
 
   ```lm2
-  image\gpu\sdl\eglQueryStreamu64KHR(input_dpy input_stream input_attribute input_value)
+  image.gpu\sdl\eglQueryStreamu64KHR(input_dpy input_stream input_attribute input_value)
   ```
 
   Source: [SDL_egl.h:1208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1208) · [LMX adapter: image.lm2:10889](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10889) · [egl.xml:1766](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1766)
@@ -4654,12 +4654,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglQueryString`](../../docs/core_catalog/bindings/image.lm2#L11644)
+- [`image.gpu\eglQueryString`](../../docs/core_catalog/bindings/image.lm2#L11644)
 
   **Call shape [`eglQueryString`](../../docs/core_catalog/bindings/image.lm2#L11644):**
 
   ```lm2
-  image\gpu\sdl\eglQueryString(input_dpy input_name)
+  image.gpu\sdl\eglQueryString(input_dpy input_name)
   ```
 
   Source: [SDL_egl.h:675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-675) · [LMX adapter: image.lm2:11636](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11636) · [eglQueryString.xml:1](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/sdk/docs/man/eglQueryString.xml)
@@ -4670,12 +4670,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglQuerySupportedCompressionRatesEXT`](../../docs/core_catalog/bindings/image.lm2#L10386)
+- [`image.gpu\eglQuerySupportedCompressionRatesEXT`](../../docs/core_catalog/bindings/image.lm2#L10386)
 
   **Call shape [`eglQuerySupportedCompressionRatesEXT`](../../docs/core_catalog/bindings/image.lm2#L10386):**
 
   ```lm2
-  image\gpu\sdl\eglQuerySupportedCompressionRatesEXT(input_dpy input_config input_attrib_list input_rates input_rate_size input_num_rates)
+  image.gpu\sdl\eglQuerySupportedCompressionRatesEXT(input_dpy input_config input_attrib_list input_rates input_rate_size input_num_rates)
   ```
 
   Source: [SDL_egl.h:1846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1846) · [LMX adapter: image.lm2:10371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10371) · [egl.xml:1778](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1778)
@@ -4686,12 +4686,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglQueryWaylandBufferWL`](../../docs/core_catalog/bindings/image.lm2#L11880)
+- [`image.gpu\eglQueryWaylandBufferWL`](../../docs/core_catalog/bindings/image.lm2#L11880)
 
   **Call shape [`eglQueryWaylandBufferWL`](../../docs/core_catalog/bindings/image.lm2#L11880):**
 
   ```lm2
-  image\gpu\sdl\eglQueryWaylandBufferWL(input_dpy input_buffer input_attribute input_value)
+  image.gpu\sdl\eglQueryWaylandBufferWL(input_dpy input_buffer input_attribute input_value)
   ```
 
   Source: [SDL_egl.h:2335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-2335) · [LMX adapter: image.lm2:11869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11869) · [egl.xml:2043](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L2043)
@@ -4702,12 +4702,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglResetStreamNV`](../../docs/core_catalog/bindings/image.lm2#L10701)
+- [`image.gpu\eglResetStreamNV`](../../docs/core_catalog/bindings/image.lm2#L10701)
 
   **Call shape [`eglResetStreamNV`](../../docs/core_catalog/bindings/image.lm2#L10701):**
 
   ```lm2
-  image\gpu\sdl\eglResetStreamNV(input_dpy input_stream)
+  image.gpu\sdl\eglResetStreamNV(input_dpy input_stream)
   ```
 
   Source: [SDL_egl.h:2222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-2222) · [LMX adapter: image.lm2:10688](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10688)
@@ -4718,12 +4718,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglSetBlobCacheFuncsANDROID`](../../docs/core_catalog/bindings/image.lm2#L10683)
+- [`image.gpu\eglSetBlobCacheFuncsANDROID`](../../docs/core_catalog/bindings/image.lm2#L10683)
 
   **Call shape [`eglSetBlobCacheFuncsANDROID`](../../docs/core_catalog/bindings/image.lm2#L10683):**
 
   ```lm2
-  image\gpu\sdl\eglSetBlobCacheFuncsANDROID(input_dpy input_set input_get)
+  image.gpu\sdl\eglSetBlobCacheFuncsANDROID(input_dpy input_set input_get)
   ```
 
   Source: [SDL_egl.h:1327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1327) · [LMX adapter: image.lm2:10674](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10674) · [egl.xml:1822](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1822)
@@ -4734,12 +4734,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglSetDamageRegionKHR`](../../docs/core_catalog/bindings/image.lm2#L11298)
+- [`image.gpu\eglSetDamageRegionKHR`](../../docs/core_catalog/bindings/image.lm2#L11298)
 
   **Call shape [`eglSetDamageRegionKHR`](../../docs/core_catalog/bindings/image.lm2#L11298):**
 
   ```lm2
-  image\gpu\sdl\eglSetDamageRegionKHR(input_dpy input_surface input_rects input_n_rects)
+  image.gpu\sdl\eglSetDamageRegionKHR(input_dpy input_surface input_rects input_n_rects)
   ```
 
   Source: [SDL_egl.h:1135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1135) · [LMX adapter: image.lm2:11287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11287) · [egl.xml:1828](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1828)
@@ -4750,12 +4750,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglSetStreamAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L10800)
+- [`image.gpu\eglSetStreamAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L10800)
 
   **Call shape [`eglSetStreamAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L10800):**
 
   ```lm2
-  image\gpu\sdl\eglSetStreamAttribKHR(input_dpy input_stream input_attribute input_value)
+  image.gpu\sdl\eglSetStreamAttribKHR(input_dpy input_stream input_attribute input_value)
   ```
 
   Source: [SDL_egl.h:1223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1223) · [LMX adapter: image.lm2:10789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10789) · [egl.xml:1835](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1835)
@@ -4766,12 +4766,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglSetStreamMetadataNV`](../../docs/core_catalog/bindings/image.lm2#L10934)
+- [`image.gpu\eglSetStreamMetadataNV`](../../docs/core_catalog/bindings/image.lm2#L10934)
 
   **Call shape [`eglSetStreamMetadataNV`](../../docs/core_catalog/bindings/image.lm2#L10934):**
 
   ```lm2
-  image\gpu\sdl\eglSetStreamMetadataNV(input_dpy input_stream input_n input_offset input_size input_data)
+  image.gpu\sdl\eglSetStreamMetadataNV(input_dpy input_stream input_n input_offset input_size input_data)
   ```
 
   Source: [SDL_egl.h:2184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-2184) · [LMX adapter: image.lm2:10921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10921) · [egl.xml:1842](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1842)
@@ -4782,12 +4782,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglSignalSyncKHR`](../../docs/core_catalog/bindings/image.lm2#L11414)
+- [`image.gpu\eglSignalSyncKHR`](../../docs/core_catalog/bindings/image.lm2#L11414)
 
   **Call shape [`eglSignalSyncKHR`](../../docs/core_catalog/bindings/image.lm2#L11414):**
 
   ```lm2
-  image\gpu\sdl\eglSignalSyncKHR(input_dpy input_sync input_mode)
+  image.gpu\sdl\eglSignalSyncKHR(input_dpy input_sync input_mode)
   ```
 
   Source: [SDL_egl.h:1175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1175) · [LMX adapter: image.lm2:11405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11405) · [egl.xml:1851](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1851)
@@ -4798,12 +4798,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglSignalSyncNV`](../../docs/core_catalog/bindings/image.lm2#L11892)
+- [`image.gpu\eglSignalSyncNV`](../../docs/core_catalog/bindings/image.lm2#L11892)
 
   **Call shape [`eglSignalSyncNV`](../../docs/core_catalog/bindings/image.lm2#L11892):**
 
   ```lm2
-  image\gpu\sdl\eglSignalSyncNV(input_sync input_mode)
+  image.gpu\sdl\eglSignalSyncNV(input_sync input_mode)
   ```
 
   Source: [SDL_egl.h:2281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-2281) · [LMX adapter: image.lm2:11885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11885) · [egl.xml:1857](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1857)
@@ -4814,12 +4814,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglStreamAcquireImageNV`](../../docs/core_catalog/bindings/image.lm2#L10968)
+- [`image.gpu\eglStreamAcquireImageNV`](../../docs/core_catalog/bindings/image.lm2#L10968)
 
   **Call shape [`eglStreamAcquireImageNV`](../../docs/core_catalog/bindings/image.lm2#L10968):**
 
   ```lm2
-  image\gpu\sdl\eglStreamAcquireImageNV(input_dpy input_stream input_pImage input_sync)
+  image.gpu\sdl\eglStreamAcquireImageNV(input_dpy input_stream input_pImage input_sync)
   ```
 
   Source: [SDL_egl.h:2091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-2091) · [LMX adapter: image.lm2:10957](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10957)
@@ -4830,12 +4830,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglStreamAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L10816)
+- [`image.gpu\eglStreamAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L10816)
 
   **Call shape [`eglStreamAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L10816):**
 
   ```lm2
-  image\gpu\sdl\eglStreamAttribKHR(input_dpy input_stream input_attribute input_value)
+  image.gpu\sdl\eglStreamAttribKHR(input_dpy input_stream input_attribute input_value)
   ```
 
   Source: [SDL_egl.h:1206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1206) · [LMX adapter: image.lm2:10805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10805) · [egl.xml:1862](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1862)
@@ -4846,12 +4846,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglStreamConsumerAcquireAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L10982)
+- [`image.gpu\eglStreamConsumerAcquireAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L10982)
 
   **Call shape [`eglStreamConsumerAcquireAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L10982):**
 
   ```lm2
-  image\gpu\sdl\eglStreamConsumerAcquireAttribKHR(input_dpy input_stream input_attrib_list)
+  image.gpu\sdl\eglStreamConsumerAcquireAttribKHR(input_dpy input_stream input_attrib_list)
   ```
 
   Source: [SDL_egl.h:1225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1225) · [LMX adapter: image.lm2:10973](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10973)
@@ -4862,12 +4862,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglStreamConsumerAcquireKHR`](../../docs/core_catalog/bindings/image.lm2#L10707)
+- [`image.gpu\eglStreamConsumerAcquireKHR`](../../docs/core_catalog/bindings/image.lm2#L10707)
 
   **Call shape [`eglStreamConsumerAcquireKHR`](../../docs/core_catalog/bindings/image.lm2#L10707):**
 
   ```lm2
-  image\gpu\sdl\eglStreamConsumerAcquireKHR(input_dpy input_stream)
+  image.gpu\sdl\eglStreamConsumerAcquireKHR(input_dpy input_stream)
   ```
 
   Source: [SDL_egl.h:1240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1240) · [LMX adapter: image.lm2:10688](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10688)
@@ -4878,12 +4878,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglStreamConsumerGLTextureExternalAttribsNV`](../../docs/core_catalog/bindings/image.lm2#L10989)
+- [`image.gpu\eglStreamConsumerGLTextureExternalAttribsNV`](../../docs/core_catalog/bindings/image.lm2#L10989)
 
   **Call shape [`eglStreamConsumerGLTextureExternalAttribsNV`](../../docs/core_catalog/bindings/image.lm2#L10989):**
 
   ```lm2
-  image\gpu\sdl\eglStreamConsumerGLTextureExternalAttribsNV(input_dpy input_stream input_attrib_list)
+  image.gpu\sdl\eglStreamConsumerGLTextureExternalAttribsNV(input_dpy input_stream input_attrib_list)
   ```
 
   Source: [SDL_egl.h:2103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-2103) · [LMX adapter: image.lm2:10973](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10973)
@@ -4894,12 +4894,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglStreamConsumerGLTextureExternalKHR`](../../docs/core_catalog/bindings/image.lm2#L10713)
+- [`image.gpu\eglStreamConsumerGLTextureExternalKHR`](../../docs/core_catalog/bindings/image.lm2#L10713)
 
   **Call shape [`eglStreamConsumerGLTextureExternalKHR`](../../docs/core_catalog/bindings/image.lm2#L10713):**
 
   ```lm2
-  image\gpu\sdl\eglStreamConsumerGLTextureExternalKHR(input_dpy input_stream)
+  image.gpu\sdl\eglStreamConsumerGLTextureExternalKHR(input_dpy input_stream)
   ```
 
   Source: [SDL_egl.h:1239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1239) · [LMX adapter: image.lm2:10688](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10688)
@@ -4910,12 +4910,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglStreamConsumerOutputEXT`](../../docs/core_catalog/bindings/image.lm2#L10766)
+- [`image.gpu\eglStreamConsumerOutputEXT`](../../docs/core_catalog/bindings/image.lm2#L10766)
 
   **Call shape [`eglStreamConsumerOutputEXT`](../../docs/core_catalog/bindings/image.lm2#L10766):**
 
   ```lm2
-  image\gpu\sdl\eglStreamConsumerOutputEXT(input_dpy input_stream input_layer)
+  image.gpu\sdl\eglStreamConsumerOutputEXT(input_dpy input_stream input_layer)
   ```
 
   Source: [SDL_egl.h:1800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1800) · [LMX adapter: image.lm2:10757](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10757) · [egl.xml:1891](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1891)
@@ -4926,12 +4926,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglStreamFlushNV`](../../docs/core_catalog/bindings/image.lm2#L10725)
+- [`image.gpu\eglStreamFlushNV`](../../docs/core_catalog/bindings/image.lm2#L10725)
 
   **Call shape [`eglStreamFlushNV`](../../docs/core_catalog/bindings/image.lm2#L10725):**
 
   ```lm2
-  image\gpu\sdl\eglStreamFlushNV(input_dpy input_stream)
+  image.gpu\sdl\eglStreamFlushNV(input_dpy input_stream)
   ```
 
   Source: [SDL_egl.h:2153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-2153) · [LMX adapter: image.lm2:10688](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10688)
@@ -4942,12 +4942,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglStreamImageConsumerConnectNV`](../../docs/core_catalog/bindings/image.lm2#L10952)
+- [`image.gpu\eglStreamImageConsumerConnectNV`](../../docs/core_catalog/bindings/image.lm2#L10952)
 
   **Call shape [`eglStreamImageConsumerConnectNV`](../../docs/core_catalog/bindings/image.lm2#L10952):**
 
   ```lm2
-  image\gpu\sdl\eglStreamImageConsumerConnectNV(input_dpy input_stream input_num_modifiers input_modifiers input_attrib_list)
+  image.gpu\sdl\eglStreamImageConsumerConnectNV(input_dpy input_stream input_num_modifiers input_modifiers input_attrib_list)
   ```
 
   Source: [SDL_egl.h:2089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-2089) · [LMX adapter: image.lm2:10939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-10939) · [egl.xml:2055](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L2055)
@@ -4958,12 +4958,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglTerminate`](../../docs/core_catalog/bindings/image.lm2#L4584)
+- [`image.gpu\eglTerminate`](../../docs/core_catalog/bindings/image.lm2#L4584)
 
   **Call shape [`eglTerminate`](../../docs/core_catalog/bindings/image.lm2#L4584):**
 
   ```lm2
-  image\gpu\sdl\eglTerminate(input_dpy)
+  image.gpu\sdl\eglTerminate(input_dpy)
   ```
 
   Source: [SDL_egl.h:678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-678) · [LMX adapter: image.lm2:4579](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-4579) · [eglTerminate.xml:1](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/sdk/docs/man/eglTerminate.xml)
@@ -4974,12 +4974,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglUnbindWaylandDisplayWL`](../../docs/core_catalog/bindings/image.lm2#L11864)
+- [`image.gpu\eglUnbindWaylandDisplayWL`](../../docs/core_catalog/bindings/image.lm2#L11864)
 
   **Call shape [`eglUnbindWaylandDisplayWL`](../../docs/core_catalog/bindings/image.lm2#L11864):**
 
   ```lm2
-  image\gpu\sdl\eglUnbindWaylandDisplayWL(input_dpy input_display)
+  image.gpu\sdl\eglUnbindWaylandDisplayWL(input_dpy input_display)
   ```
 
   Source: [SDL_egl.h:2334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-2334) · [LMX adapter: image.lm2:11851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11851) · [egl.xml:2038](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L2038)
@@ -4990,12 +4990,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglUnsignalSyncEXT`](../../docs/core_catalog/bindings/image.lm2#L11527)
+- [`image.gpu\eglUnsignalSyncEXT`](../../docs/core_catalog/bindings/image.lm2#L11527)
 
   **Call shape [`eglUnsignalSyncEXT`](../../docs/core_catalog/bindings/image.lm2#L11527):**
 
   ```lm2
-  image\gpu\sdl\eglUnsignalSyncEXT(input_dpy input_sync input_attrib_list)
+  image.gpu\sdl\eglUnsignalSyncEXT(input_dpy input_sync input_attrib_list)
   ```
 
   Source: [SDL_egl.h:1862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1862) · [LMX adapter: image.lm2:11511](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11511)
@@ -5006,12 +5006,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglWaitClient`](../../docs/core_catalog/bindings/image.lm2#L45894)
+- [`image.gpu\eglWaitClient`](../../docs/core_catalog/bindings/image.lm2#L45894)
 
   **Call shape [`eglWaitClient`](../../docs/core_catalog/bindings/image.lm2#L45894):**
 
   ```lm2
-  image\gpu\sdl\eglWaitClient()
+  image.gpu\sdl\eglWaitClient()
   ```
 
   Source: [SDL_egl.h:755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-755) · [LMX adapter: image.lm2:45884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-45884)
@@ -5022,12 +5022,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglWaitGL`](../../docs/core_catalog/bindings/image.lm2#L45899)
+- [`image.gpu\eglWaitGL`](../../docs/core_catalog/bindings/image.lm2#L45899)
 
   **Call shape [`eglWaitGL`](../../docs/core_catalog/bindings/image.lm2#L45899):**
 
   ```lm2
-  image\gpu\sdl\eglWaitGL()
+  image.gpu\sdl\eglWaitGL()
   ```
 
   Source: [SDL_egl.h:679](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-679) · [LMX adapter: image.lm2:45884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-45884)
@@ -5038,12 +5038,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglWaitNative`](../../docs/core_catalog/bindings/image.lm2#L4647)
+- [`image.gpu\eglWaitNative`](../../docs/core_catalog/bindings/image.lm2#L4647)
 
   **Call shape [`eglWaitNative`](../../docs/core_catalog/bindings/image.lm2#L4647):**
 
   ```lm2
-  image\gpu\sdl\eglWaitNative(input_engine)
+  image.gpu\sdl\eglWaitNative(input_engine)
   ```
 
   Source: [SDL_egl.h:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-680) · [LMX adapter: image.lm2:4642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-4642) · [eglWaitNative.xml:1](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/sdk/docs/man/eglWaitNative.xml)
@@ -5054,12 +5054,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglWaitSync`](../../docs/core_catalog/bindings/image.lm2#L11474)
+- [`image.gpu\eglWaitSync`](../../docs/core_catalog/bindings/image.lm2#L11474)
 
   **Call shape [`eglWaitSync`](../../docs/core_catalog/bindings/image.lm2#L11474):**
 
   ```lm2
-  image\gpu\sdl\eglWaitSync(input_dpy input_sync input_flags)
+  image.gpu\sdl\eglWaitSync(input_dpy input_sync input_flags)
   ```
 
   Source: [SDL_egl.h:860](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-860) · [LMX adapter: image.lm2:11465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11465) · [egl.xml:1983](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1983)
@@ -5070,12 +5070,12 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\eglWaitSyncKHR`](../../docs/core_catalog/bindings/image.lm2#L11428)
+- [`image.gpu\eglWaitSyncKHR`](../../docs/core_catalog/bindings/image.lm2#L11428)
 
   **Call shape [`eglWaitSyncKHR`](../../docs/core_catalog/bindings/image.lm2#L11428):**
 
   ```lm2
-  image\gpu\sdl\eglWaitSyncKHR(input_dpy input_sync input_flags)
+  image.gpu\sdl\eglWaitSyncKHR(input_dpy input_sync input_flags)
   ```
 
   Source: [SDL_egl.h:1312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_egl.h&lang=en#line-1312) · [LMX adapter: image.lm2:11419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-11419) · [egl.xml:1989](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/api/egl.xml#L1989)
@@ -5086,14 +5086,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\sapp_android_get_native_activity`](../../docs/core_catalog/bindings/image.lm2#L55603)
+- [`image.gpu\sapp_android_get_native_activity`](../../docs/core_catalog/bindings/image.lm2#L55603)
 
   Android: get native activity handle
 
   **Call shape [`sapp_android_get_native_activity`](../../docs/core_catalog/bindings/image.lm2#L55603):**
 
   ```lm2
-  image\gpu\sokol\sapp_android_get_native_activity()
+  image.gpu\sokol\sapp_android_get_native_activity()
   ```
 
   **Implementation in header:** [sokol_app.h:15221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-15221) · [LMX adapter: image.lm2:55597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55597)
@@ -5106,14 +5106,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sapp_bind_mouse_cursor_image`](../../docs/core_catalog/bindings/image.lm2#L55122)
+- [`image.gpu\sapp_bind_mouse_cursor_image`](../../docs/core_catalog/bindings/image.lm2#L55122)
 
   associate a custom mouse cursor image to a sapp_mouse_cursor enum entry
 
   **Call shape [`sapp_bind_mouse_cursor_image`](../../docs/core_catalog/bindings/image.lm2#L55122):**
 
   ```lm2
-  image\gpu\sokol\sapp_bind_mouse_cursor_image(input_cursor input_desc)
+  image.gpu\sokol\sapp_bind_mouse_cursor_image(input_cursor input_desc)
   ```
 
   **Implementation in header:** [sokol_app.h:14823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14823) · [LMX adapter: image.lm2:55114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55114)
@@ -5126,14 +5126,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sapp_egl_get_context`](../../docs/core_catalog/bindings/image.lm2#L55621)
+- [`image.gpu\sapp_egl_get_context`](../../docs/core_catalog/bindings/image.lm2#L55621)
 
   EGL: get EGLContext object
 
   **Call shape [`sapp_egl_get_context`](../../docs/core_catalog/bindings/image.lm2#L55621):**
 
   ```lm2
-  image\gpu\sokol\sapp_egl_get_context()
+  image.gpu\sokol\sapp_egl_get_context()
   ```
 
   **Implementation in header:** [sokol_app.h:14728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14728) · [LMX adapter: image.lm2:55597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55597)
@@ -5146,14 +5146,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sapp_egl_get_display`](../../docs/core_catalog/bindings/image.lm2#L55627)
+- [`image.gpu\sapp_egl_get_display`](../../docs/core_catalog/bindings/image.lm2#L55627)
 
   EGL: get EGLDisplay object
 
   **Call shape [`sapp_egl_get_display`](../../docs/core_catalog/bindings/image.lm2#L55627):**
 
   ```lm2
-  image\gpu\sokol\sapp_egl_get_display()
+  image.gpu\sokol\sapp_egl_get_display()
   ```
 
   **Implementation in header:** [sokol_app.h:14717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14717) · [LMX adapter: image.lm2:55597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55597)
@@ -5177,14 +5177,14 @@ For example, window rendering creates a graphics device, associates the window w
 | `lock` | Cursor lock, visibility and selected shape. |
 | `request`, `str` | Dropped-file access request or clipboard text. |
 
-- [`image\gpu\sapp_get_clipboard_string`](../../docs/core_catalog/bindings/image.lm2#L55594)
+- [`image.gpu\sapp_get_clipboard_string`](../../docs/core_catalog/bindings/image.lm2#L55594)
 
   read string from clipboard (usually during SAPP_EVENTTYPE_CLIPBOARD_PASTED)
 
   **Call shape [`sapp_get_clipboard_string`](../../docs/core_catalog/bindings/image.lm2#L55594):**
 
   ```lm2
-  image\gpu\sokol\sapp_get_clipboard_string()
+  image.gpu\sokol\sapp_get_clipboard_string()
   ```
 
   **Implementation in header:** [sokol_app.h:14914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14914) · [LMX adapter: image.lm2:55588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55588)
@@ -5197,14 +5197,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sapp_get_dropped_file_path`](../../docs/core_catalog/bindings/image.lm2#L54604)
+- [`image.gpu\sapp_get_dropped_file_path`](../../docs/core_catalog/bindings/image.lm2#L54604)
 
   gets the dropped file paths
 
   **Call shape [`sapp_get_dropped_file_path`](../../docs/core_catalog/bindings/image.lm2#L54604):**
 
   ```lm2
-  image\gpu\sokol\sapp_get_dropped_file_path(input_index)
+  image.gpu\sokol\sapp_get_dropped_file_path(input_index)
   ```
 
   **Implementation in header:** [sokol_app.h:14979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14979) · [LMX adapter: image.lm2:54598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54598)
@@ -5217,14 +5217,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sapp_get_mouse_cursor`](../../docs/core_catalog/bindings/image.lm2#L55930)
+- [`image.gpu\sapp_get_mouse_cursor`](../../docs/core_catalog/bindings/image.lm2#L55930)
 
   get current mouse cursor type
 
   **Call shape [`sapp_get_mouse_cursor`](../../docs/core_catalog/bindings/image.lm2#L55930):**
 
   ```lm2
-  image\gpu\sokol\sapp_get_mouse_cursor()
+  image.gpu\sokol\sapp_get_mouse_cursor()
   ```
 
   **Implementation in header:** [sokol_app.h:14819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14819) · [LMX adapter: image.lm2:55924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55924)
@@ -5237,14 +5237,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sapp_get_num_dropped_files`](../../docs/core_catalog/bindings/image.lm2#L55768)
+- [`image.gpu\sapp_get_num_dropped_files`](../../docs/core_catalog/bindings/image.lm2#L55768)
 
   gets the total number of dropped files (after an SAPP_EVENTTYPE_FILES_DROPPED event)
 
   **Call shape [`sapp_get_num_dropped_files`](../../docs/core_catalog/bindings/image.lm2#L55768):**
 
   ```lm2
-  image\gpu\sokol\sapp_get_num_dropped_files()
+  image.gpu\sokol\sapp_get_num_dropped_files()
   ```
 
   **Implementation in header:** [sokol_app.h:14972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14972) · [LMX adapter: image.lm2:55762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55762)
@@ -5257,14 +5257,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sapp_html5_fetch_dropped_file`](../../docs/core_catalog/bindings/image.lm2#L56449)
+- [`image.gpu\sapp_html5_fetch_dropped_file`](../../docs/core_catalog/bindings/image.lm2#L56449)
 
   HTML5: asynchronously load the content of a dropped file
 
   **Call shape [`sapp_html5_fetch_dropped_file`](../../docs/core_catalog/bindings/image.lm2#L56449):**
 
   ```lm2
-  image\gpu\sokol\sapp_html5_fetch_dropped_file(input_request)
+  image.gpu\sokol\sapp_html5_fetch_dropped_file(input_request)
   ```
 
   **Implementation in header:** [sokol_app.h:15004](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-15004) · [LMX adapter: image.lm2:56443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56443)
@@ -5277,14 +5277,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sapp_html5_get_dropped_file_size`](../../docs/core_catalog/bindings/image.lm2#L54626)
+- [`image.gpu\sapp_html5_get_dropped_file_size`](../../docs/core_catalog/bindings/image.lm2#L54626)
 
   HTML5: get byte size of a dropped file
 
   **Call shape [`sapp_html5_get_dropped_file_size`](../../docs/core_catalog/bindings/image.lm2#L54626):**
 
   ```lm2
-  image\gpu\sokol\sapp_html5_get_dropped_file_size(input_index)
+  image.gpu\sokol\sapp_html5_get_dropped_file_size(input_index)
   ```
 
   <a id="worked-capi_083771a9cc950cc0"></a>
@@ -5293,7 +5293,7 @@ For example, window rendering creates a graphics device, associates the window w
   Compare the result of `sapp_html5_get_dropped_file_size` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :uint32_t image\gpu\sokol\sapp_html5_get_dropped_file_size(index)
+  measured :uint32_t image.gpu\sokol\sapp_html5_get_dropped_file_size(index)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -5309,14 +5309,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sapp_keyboard_shown`](../../docs/core_catalog/bindings/image.lm2#L55860)
+- [`image.gpu\sapp_keyboard_shown`](../../docs/core_catalog/bindings/image.lm2#L55860)
 
   return true if the mobile device onscreen keyboard is currently shown
 
   **Call shape [`sapp_keyboard_shown`](../../docs/core_catalog/bindings/image.lm2#L55860):**
 
   ```lm2
-  image\gpu\sokol\sapp_keyboard_shown()
+  image.gpu\sokol\sapp_keyboard_shown()
   ```
 
   **Implementation in header:** [sokol_app.h:14749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14749) · [LMX adapter: image.lm2:55830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55830)
@@ -5329,14 +5329,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sapp_lock_mouse`](../../docs/core_catalog/bindings/image.lm2#L55569)
+- [`image.gpu\sapp_lock_mouse`](../../docs/core_catalog/bindings/image.lm2#L55569)
 
   enable/disable mouse-pointer-lock mode
 
   **Call shape [`sapp_lock_mouse`](../../docs/core_catalog/bindings/image.lm2#L55569):**
 
   ```lm2
-  image\gpu\sokol\sapp_lock_mouse(input_lock)
+  image.gpu\sokol\sapp_lock_mouse(input_lock)
   ```
 
   **Implementation in header:** [sokol_app.h:14794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14794) · [LMX adapter: image.lm2:55564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55564)
@@ -5349,14 +5349,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sapp_mouse_locked`](../../docs/core_catalog/bindings/image.lm2#L55866)
+- [`image.gpu\sapp_mouse_locked`](../../docs/core_catalog/bindings/image.lm2#L55866)
 
   return true if in mouse-pointer-lock mode (this may toggle a few frames later)
 
   **Call shape [`sapp_mouse_locked`](../../docs/core_catalog/bindings/image.lm2#L55866):**
 
   ```lm2
-  image\gpu\sokol\sapp_mouse_locked()
+  image.gpu\sokol\sapp_mouse_locked()
   ```
 
   **Implementation in header:** [sokol_app.h:14808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14808) · [LMX adapter: image.lm2:55830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55830)
@@ -5369,14 +5369,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sapp_mouse_shown`](../../docs/core_catalog/bindings/image.lm2#L55872)
+- [`image.gpu\sapp_mouse_shown`](../../docs/core_catalog/bindings/image.lm2#L55872)
 
   show or hide the mouse cursor
 
   **Call shape [`sapp_mouse_shown`](../../docs/core_catalog/bindings/image.lm2#L55872):**
 
   ```lm2
-  image\gpu\sokol\sapp_mouse_shown()
+  image.gpu\sokol\sapp_mouse_shown()
   ```
 
   **Implementation in header:** [sokol_app.h:14790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14790) · [LMX adapter: image.lm2:55830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55830)
@@ -5389,14 +5389,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sapp_set_clipboard_string`](../../docs/core_catalog/bindings/image.lm2#L54121)
+- [`image.gpu\sapp_set_clipboard_string`](../../docs/core_catalog/bindings/image.lm2#L54121)
 
   write string into clipboard
 
   **Call shape [`sapp_set_clipboard_string`](../../docs/core_catalog/bindings/image.lm2#L54121):**
 
   ```lm2
-  image\gpu\sokol\sapp_set_clipboard_string(input_str)
+  image.gpu\sokol\sapp_set_clipboard_string(input_str)
   ```
 
   **Implementation in header:** [sokol_app.h:14895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14895) · [LMX adapter: image.lm2:54116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54116)
@@ -5420,7 +5420,7 @@ For example, window rendering creates a graphics device, associates the window w
 | `desc`, `props` | Application/window settings, property object and window-icon description. |
 | `format_flags`, `texture`, `name` | GPU format flags, texture or requested capability/driver name. |
 
-- [`image\gpu\GPUSupportsProperties`](../../docs/core_catalog/bindings/image.lm2#L10057)
+- [`image.gpu\GPUSupportsProperties`](../../docs/core_catalog/bindings/image.lm2#L10057)
 
   Checks for GPU runtime support.
 
@@ -5429,7 +5429,7 @@ For example, window rendering creates a graphics device, associates the window w
   **Call shape [`SDL_GPUSupportsProperties`](../../docs/core_catalog/bindings/image.lm2#L10057):**
 
   ```lm2
-  image\gpu\sdl\GPUSupportsProperties(input_props)
+  image.gpu\sdl\GPUSupportsProperties(input_props)
   ```
 
   <details>
@@ -5451,7 +5451,7 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\GPUSupportsShaderFormats`](../../docs/core_catalog/bindings/image.lm2#L43112)
+- [`image.gpu\GPUSupportsShaderFormats`](../../docs/core_catalog/bindings/image.lm2#L43112)
 
   Checks for GPU runtime support.
 
@@ -5460,7 +5460,7 @@ For example, window rendering creates a graphics device, associates the window w
   **Call shape [`SDL_GPUSupportsShaderFormats`](../../docs/core_catalog/bindings/image.lm2#L43112):**
 
   ```lm2
-  image\gpu\sdl\GPUSupportsShaderFormats(input_format_flags input_name)
+  image.gpu\sdl\GPUSupportsShaderFormats(input_format_flags input_name)
   ```
 
   <details>
@@ -5482,7 +5482,7 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\GetGPUDeviceDriver`](../../docs/core_catalog/bindings/image.lm2#L46473)
+- [`image.gpu\GetGPUDeviceDriver`](../../docs/core_catalog/bindings/image.lm2#L46473)
 
   Returns the name of the backend used to create this GPU context.
 
@@ -5491,7 +5491,7 @@ For example, window rendering creates a graphics device, associates the window w
   **Call shape [`SDL_GetGPUDeviceDriver`](../../docs/core_catalog/bindings/image.lm2#L46473):**
 
   ```lm2
-  image\gpu\sdl\GetGPUDeviceDriver(input_device)
+  image.gpu\sdl\GetGPUDeviceDriver(input_device)
   ```
 
   <details>
@@ -5511,7 +5511,7 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\GetGPUDeviceProperties`](../../docs/core_catalog/bindings/image.lm2#L46462)
+- [`image.gpu\GetGPUDeviceProperties`](../../docs/core_catalog/bindings/image.lm2#L46462)
 
   Get the properties associated with a GPU device.
 
@@ -5521,7 +5521,7 @@ For example, window rendering creates a graphics device, associates the window w
   **Call shape [`SDL_GetGPUDeviceProperties`](../../docs/core_catalog/bindings/image.lm2#L46462):**
 
   ```lm2
-  image\gpu\sdl\GetGPUDeviceProperties(input_device)
+  image.gpu\sdl\GetGPUDeviceProperties(input_device)
   ```
 
   <details>
@@ -5634,7 +5634,7 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\GetGPURendererDevice`](../../docs/core_catalog/bindings/image.lm2#L46630)
+- [`image.gpu\GetGPURendererDevice`](../../docs/core_catalog/bindings/image.lm2#L46630)
 
   Return the GPU device used by a renderer.
 
@@ -5644,7 +5644,7 @@ For example, window rendering creates a graphics device, associates the window w
   **Call shape [`SDL_GetGPURendererDevice`](../../docs/core_catalog/bindings/image.lm2#L46630):**
 
   ```lm2
-  image\gpu\sdl\GetGPURendererDevice(input_renderer)
+  image.gpu\sdl\GetGPURendererDevice(input_renderer)
   ```
 
   <details>
@@ -5666,7 +5666,7 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\GetRenderer`](../../docs/core_catalog/bindings/image.lm2#L46746)
+- [`image.gpu\GetRenderer`](../../docs/core_catalog/bindings/image.lm2#L46746)
 
   Get the renderer associated with a window.
 
@@ -5676,7 +5676,7 @@ For example, window rendering creates a graphics device, associates the window w
   **Call shape [`SDL_GetRenderer`](../../docs/core_catalog/bindings/image.lm2#L46746):**
 
   ```lm2
-  image\gpu\sdl\GetRenderer(input_window)
+  image.gpu\sdl\GetRenderer(input_window)
   ```
 
   <details>
@@ -5698,7 +5698,7 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\GetRendererFromTexture`](../../docs/core_catalog/bindings/image.lm2#L46708)
+- [`image.gpu\GetRendererFromTexture`](../../docs/core_catalog/bindings/image.lm2#L46708)
 
   Get the renderer that created an SDL_Texture.
 
@@ -5708,7 +5708,7 @@ For example, window rendering creates a graphics device, associates the window w
   **Call shape [`SDL_GetRendererFromTexture`](../../docs/core_catalog/bindings/image.lm2#L46708):**
 
   ```lm2
-  image\gpu\sdl\GetRendererFromTexture(input_texture)
+  image.gpu\sdl\GetRendererFromTexture(input_texture)
   ```
 
   <details>
@@ -5730,7 +5730,7 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\GetRendererName`](../../docs/core_catalog/bindings/image.lm2#L46559)
+- [`image.gpu\GetRendererName`](../../docs/core_catalog/bindings/image.lm2#L46559)
 
   Get the name of a renderer.
 
@@ -5740,7 +5740,7 @@ For example, window rendering creates a graphics device, associates the window w
   **Call shape [`SDL_GetRendererName`](../../docs/core_catalog/bindings/image.lm2#L46559):**
 
   ```lm2
-  image\gpu\sdl\GetRendererName(input_renderer)
+  image.gpu\sdl\GetRendererName(input_renderer)
   ```
 
   <details>
@@ -5765,7 +5765,7 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\GetRendererProperties`](../../docs/core_catalog/bindings/image.lm2#L46548)
+- [`image.gpu\GetRendererProperties`](../../docs/core_catalog/bindings/image.lm2#L46548)
 
   Get the properties associated with a renderer.
 
@@ -5775,7 +5775,7 @@ For example, window rendering creates a graphics device, associates the window w
   **Call shape [`SDL_GetRendererProperties`](../../docs/core_catalog/bindings/image.lm2#L46548):**
 
   ```lm2
-  image\gpu\sdl\GetRendererProperties(input_renderer)
+  image.gpu\sdl\GetRendererProperties(input_renderer)
   ```
 
   <details>
@@ -5872,14 +5872,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\sapp_cancel_quit`](../../docs/core_catalog/bindings/image.lm2#L56191)
+- [`image.gpu\sapp_cancel_quit`](../../docs/core_catalog/bindings/image.lm2#L56191)
 
   cancel a pending quit (when SAPP_EVENTTYPE_QUIT_REQUESTED has been received)
 
   **Call shape [`sapp_cancel_quit`](../../docs/core_catalog/bindings/image.lm2#L56191):**
 
   ```lm2
-  image\gpu\sokol\sapp_cancel_quit()
+  image.gpu\sokol\sapp_cancel_quit()
   ```
 
   **Implementation in header:** [sokol_app.h:14882](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14882) · [LMX adapter: image.lm2:56186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -5892,14 +5892,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sapp_color_format`](../../docs/core_catalog/bindings/image.lm2#L55939)
+- [`image.gpu\sapp_color_format`](../../docs/core_catalog/bindings/image.lm2#L55939)
 
   get default framebuffer color pixel format
 
   **Call shape [`sapp_color_format`](../../docs/core_catalog/bindings/image.lm2#L55939):**
 
   ```lm2
-  image\gpu\sokol\sapp_color_format()
+  image.gpu\sokol\sapp_color_format()
   ```
 
   **Implementation in header:** [sokol_app.h:14632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14632) · [LMX adapter: image.lm2:55933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55933)
@@ -5912,14 +5912,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sapp_depth_format`](../../docs/core_catalog/bindings/image.lm2#L55945)
+- [`image.gpu\sapp_depth_format`](../../docs/core_catalog/bindings/image.lm2#L55945)
 
   get default framebuffer depth pixel format
 
   **Call shape [`sapp_depth_format`](../../docs/core_catalog/bindings/image.lm2#L55945):**
 
   ```lm2
-  image\gpu\sokol\sapp_depth_format()
+  image.gpu\sokol\sapp_depth_format()
   ```
 
   **Implementation in header:** [sokol_app.h:14701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14701) · [LMX adapter: image.lm2:55933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55933)
@@ -5932,14 +5932,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sapp_dpi_scale`](../../docs/core_catalog/bindings/image.lm2#L55747)
+- [`image.gpu\sapp_dpi_scale`](../../docs/core_catalog/bindings/image.lm2#L55747)
 
   returns the dpi scaling factor (window pixels to framebuffer pixels)
 
   **Call shape [`sapp_dpi_scale`](../../docs/core_catalog/bindings/image.lm2#L55747):**
 
   ```lm2
-  image\gpu\sokol\sapp_dpi_scale()
+  image.gpu\sokol\sapp_dpi_scale()
   ```
 
   **Implementation in header:** [sokol_app.h:14713](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14713) · [LMX adapter: image.lm2:55741](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55741)
@@ -5952,14 +5952,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sapp_get_environment`](../../docs/core_catalog/bindings/image.lm2#L55921)
+- [`image.gpu\sapp_get_environment`](../../docs/core_catalog/bindings/image.lm2#L55921)
 
   get runtime environment information
 
   **Call shape [`sapp_get_environment`](../../docs/core_catalog/bindings/image.lm2#L55921):**
 
   ```lm2
-  image\gpu\sokol\sapp_get_environment()
+  image.gpu\sokol\sapp_get_environment()
   ```
 
   **Implementation in header:** [sokol_app.h:15040](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-15040) · [LMX adapter: image.lm2:55915](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55915)
@@ -5972,14 +5972,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sapp_gl_get_major_version`](../../docs/core_catalog/bindings/image.lm2#L55774)
+- [`image.gpu\sapp_gl_get_major_version`](../../docs/core_catalog/bindings/image.lm2#L55774)
 
   GL: get major version
 
   **Call shape [`sapp_gl_get_major_version`](../../docs/core_catalog/bindings/image.lm2#L55774):**
 
   ```lm2
-  image\gpu\sokol\sapp_gl_get_major_version()
+  image.gpu\sokol\sapp_gl_get_major_version()
   ```
 
   **Implementation in header:** [sokol_app.h:15179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-15179) · [LMX adapter: image.lm2:55762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55762)
@@ -5992,14 +5992,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sapp_gl_get_minor_version`](../../docs/core_catalog/bindings/image.lm2#L55780)
+- [`image.gpu\sapp_gl_get_minor_version`](../../docs/core_catalog/bindings/image.lm2#L55780)
 
   GL: get minor version
 
   **Call shape [`sapp_gl_get_minor_version`](../../docs/core_catalog/bindings/image.lm2#L55780):**
 
   ```lm2
-  image\gpu\sokol\sapp_gl_get_minor_version()
+  image.gpu\sokol\sapp_gl_get_minor_version()
   ```
 
   **Implementation in header:** [sokol_app.h:15188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-15188) · [LMX adapter: image.lm2:55762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55762)
@@ -6012,14 +6012,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sapp_height`](../../docs/core_catalog/bindings/image.lm2#L55786)
+- [`image.gpu\sapp_height`](../../docs/core_catalog/bindings/image.lm2#L55786)
 
   returns the current framebuffer height in pixels
 
   **Call shape [`sapp_height`](../../docs/core_catalog/bindings/image.lm2#L55786):**
 
   ```lm2
-  image\gpu\sokol\sapp_height()
+  image.gpu\sokol\sapp_height()
   ```
 
   **Implementation in header:** [sokol_app.h:14624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14624) · [LMX adapter: image.lm2:55762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55762)
@@ -6032,14 +6032,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sapp_heightf`](../../docs/core_catalog/bindings/image.lm2#L55753)
+- [`image.gpu\sapp_heightf`](../../docs/core_catalog/bindings/image.lm2#L55753)
 
   same as sapp_height(), but returns float
 
   **Call shape [`sapp_heightf`](../../docs/core_catalog/bindings/image.lm2#L55753):**
 
   ```lm2
-  image\gpu\sokol\sapp_heightf()
+  image.gpu\sokol\sapp_heightf()
   ```
 
   <a id="worked-capi_92c9b5f64733519e"></a>
@@ -6048,7 +6048,7 @@ For example, window rendering creates a graphics device, associates the window w
   Divide the screen horizontally between two players.
 
   ```lm2
-  float: height := image\gpu\sokol\sapp_heightf(), halfHeight := height / 2.0
+  float: height := image.gpu\sokol\sapp_heightf(), halfHeight := height / 2.0
   ```
 
   At 1080 pixels high, each view gets 540 pixels.
@@ -6063,14 +6063,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sapp_high_dpi`](../../docs/core_catalog/bindings/image.lm2#L55842)
+- [`image.gpu\sapp_high_dpi`](../../docs/core_catalog/bindings/image.lm2#L55842)
 
   returns true when high_dpi was requested and actually running in a high-dpi scenario
 
   **Call shape [`sapp_high_dpi`](../../docs/core_catalog/bindings/image.lm2#L55842):**
 
   ```lm2
-  image\gpu\sokol\sapp_high_dpi()
+  image.gpu\sokol\sapp_high_dpi()
   ```
 
   **Implementation in header:** [sokol_app.h:14709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14709) · [LMX adapter: image.lm2:55830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55830)
@@ -6083,14 +6083,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sapp_isvalid`](../../docs/core_catalog/bindings/image.lm2#L55854)
+- [`image.gpu\sapp_isvalid`](../../docs/core_catalog/bindings/image.lm2#L55854)
 
   returns true after sokol-app has been initialized
 
   **Call shape [`sapp_isvalid`](../../docs/core_catalog/bindings/image.lm2#L55854):**
 
   ```lm2
-  image\gpu\sokol\sapp_isvalid()
+  image.gpu\sokol\sapp_isvalid()
   ```
 
   **Implementation in header:** [sokol_app.h:14579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14579) · [LMX adapter: image.lm2:55830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55830)
@@ -6103,14 +6103,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sapp_query_desc`](../../docs/core_catalog/bindings/image.lm2#L55912)
+- [`image.gpu\sapp_query_desc`](../../docs/core_catalog/bindings/image.lm2#L55912)
 
   return a copy of the sapp_desc structure
 
   **Call shape [`sapp_query_desc`](../../docs/core_catalog/bindings/image.lm2#L55912):**
 
   ```lm2
-  image\gpu\sokol\sapp_query_desc()
+  image.gpu\sokol\sapp_query_desc()
   ```
 
   **Implementation in header:** [sokol_app.h:14587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14587) · [LMX adapter: image.lm2:55906](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55906)
@@ -6123,14 +6123,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sapp_quit`](../../docs/core_catalog/bindings/image.lm2#L56203)
+- [`image.gpu\sapp_quit`](../../docs/core_catalog/bindings/image.lm2#L56203)
 
   initiate a "hard quit" (quit application without sending SAPP_EVENTTYPE_QUIT_REQUESTED)
 
   **Call shape [`sapp_quit`](../../docs/core_catalog/bindings/image.lm2#L56203):**
 
   ```lm2
-  image\gpu\sokol\sapp_quit()
+  image.gpu\sokol\sapp_quit()
   ```
 
   **Implementation in header:** [sokol_app.h:14886](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14886) · [LMX adapter: image.lm2:56186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -6143,14 +6143,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sapp_request_quit`](../../docs/core_catalog/bindings/image.lm2#L56209)
+- [`image.gpu\sapp_request_quit`](../../docs/core_catalog/bindings/image.lm2#L56209)
 
   initiate a "soft quit" (sends SAPP_EVENTTYPE_QUIT_REQUESTED)
 
   **Call shape [`sapp_request_quit`](../../docs/core_catalog/bindings/image.lm2#L56209):**
 
   ```lm2
-  image\gpu\sokol\sapp_request_quit()
+  image.gpu\sokol\sapp_request_quit()
   ```
 
   **Implementation in header:** [sokol_app.h:14878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14878) · [LMX adapter: image.lm2:56186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -6163,14 +6163,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sapp_run`](../../docs/core_catalog/bindings/image.lm2#L56438)
+- [`image.gpu\sapp_run`](../../docs/core_catalog/bindings/image.lm2#L56438)
 
   special run-function for SOKOL_NO_ENTRY (in standard mode this is an empty stub)
 
   **Call shape [`sapp_run`](../../docs/core_catalog/bindings/image.lm2#L56438):**
 
   ```lm2
-  image\gpu\sokol\sapp_run(input_desc)
+  image.gpu\sokol\sapp_run(input_desc)
   ```
 
   **Implementation in header — source variants:** [sokol_app.h:14548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14548) · [LMX adapter: image.lm2:56433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56433) · [sokol_app.h:14574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14574) · [LMX adapter: image.lm2:56433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56433)
@@ -6183,14 +6183,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sapp_sample_count`](../../docs/core_catalog/bindings/image.lm2#L55792)
+- [`image.gpu\sapp_sample_count`](../../docs/core_catalog/bindings/image.lm2#L55792)
 
   get default framebuffer sample count
 
   **Call shape [`sapp_sample_count`](../../docs/core_catalog/bindings/image.lm2#L55792):**
 
   ```lm2
-  image\gpu\sokol\sapp_sample_count()
+  image.gpu\sokol\sapp_sample_count()
   ```
 
   **Implementation in header:** [sokol_app.h:14705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14705) · [LMX adapter: image.lm2:55762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55762)
@@ -6212,14 +6212,14 @@ For example, window rendering creates a graphics device, associates the window w
 | --- | --- |
 | `ask` | Whether closing the application window/tab should request confirmation. |
 
-- [`image\gpu\sapp_consume_event`](../../docs/core_catalog/bindings/image.lm2#L56197)
+- [`image.gpu\sapp_consume_event`](../../docs/core_catalog/bindings/image.lm2#L56197)
 
   call from inside event callback to consume the current event (don't forward to platform)
 
   **Call shape [`sapp_consume_event`](../../docs/core_catalog/bindings/image.lm2#L56197):**
 
   ```lm2
-  image\gpu\sokol\sapp_consume_event()
+  image.gpu\sokol\sapp_consume_event()
   ```
 
   **Implementation in header:** [sokol_app.h:14890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14890) · [LMX adapter: image.lm2:56186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -6232,14 +6232,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sapp_frame_count`](../../docs/core_catalog/bindings/image.lm2#L56178)
+- [`image.gpu\sapp_frame_count`](../../docs/core_catalog/bindings/image.lm2#L56178)
 
   get the current frame counter (for comparison with sapp_event.frame_count)
 
   **Call shape [`sapp_frame_count`](../../docs/core_catalog/bindings/image.lm2#L56178):**
 
   ```lm2
-  image\gpu\sokol\sapp_frame_count()
+  image.gpu\sokol\sapp_frame_count()
   ```
 
   **Implementation in header:** [sokol_app.h:14591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14591) · [LMX adapter: image.lm2:56172](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56172)
@@ -6252,14 +6252,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sapp_frame_duration`](../../docs/core_catalog/bindings/image.lm2#L55732)
+- [`image.gpu\sapp_frame_duration`](../../docs/core_catalog/bindings/image.lm2#L55732)
 
   get an averaged/smoothed frame duration in seconds
 
   **Call shape [`sapp_frame_duration`](../../docs/core_catalog/bindings/image.lm2#L55732):**
 
   ```lm2
-  image\gpu\sokol\sapp_frame_duration()
+  image.gpu\sokol\sapp_frame_duration()
   ```
 
   <a id="worked-capi_a6411ebad487be8d"></a>
@@ -6268,7 +6268,7 @@ For example, window rendering creates a graphics device, associates the window w
   Convert average frame duration from seconds to milliseconds.
 
   ```lm2
-  double: seconds := image\gpu\sokol\sapp_frame_duration(), milliseconds := seconds * 1000.0
+  double: seconds := image.gpu\sokol\sapp_frame_duration(), milliseconds := seconds * 1000.0
   ```
 
   At 60 frames per second each frame takes about 16.67 ms.
@@ -6283,14 +6283,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sapp_frame_duration_unfiltered`](../../docs/core_catalog/bindings/image.lm2#L55738)
+- [`image.gpu\sapp_frame_duration_unfiltered`](../../docs/core_catalog/bindings/image.lm2#L55738)
 
   get 'raw' unfiltered frame duration in seconds
 
   **Call shape [`sapp_frame_duration_unfiltered`](../../docs/core_catalog/bindings/image.lm2#L55738):**
 
   ```lm2
-  image\gpu\sokol\sapp_frame_duration_unfiltered()
+  image.gpu\sokol\sapp_frame_duration_unfiltered()
   ```
 
   **Implementation in header:** [sokol_app.h:14612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14612) · [LMX adapter: image.lm2:55726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55726)
@@ -6303,14 +6303,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sapp_html5_ask_leave_site`](../../docs/core_catalog/bindings/image.lm2#L55560)
+- [`image.gpu\sapp_html5_ask_leave_site`](../../docs/core_catalog/bindings/image.lm2#L55560)
 
   HTML5: enable or disable the hardwired "Leave Site?" dialog box
 
   **Call shape [`sapp_html5_ask_leave_site`](../../docs/core_catalog/bindings/image.lm2#L55560):**
 
   ```lm2
-  image\gpu\sokol\sapp_html5_ask_leave_site(input_ask)
+  image.gpu\sokol\sapp_html5_ask_leave_site(input_ask)
   ```
 
   **Implementation in header:** [sokol_app.h:15239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-15239) · [LMX adapter: image.lm2:55555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55555)
@@ -6332,12 +6332,12 @@ For example, window rendering creates a graphics device, associates the window w
 | --- | --- |
 | `pname`, `params` | igloo extension selector and data; pname determines the params layout. |
 
-- [`image\gpu\glIglooInterfaceSGIX`](../../docs/core_catalog/bindings/image.lm2#L24417)
+- [`image.gpu\glIglooInterfaceSGIX`](../../docs/core_catalog/bindings/image.lm2#L24417)
 
   **Call shape [`glIglooInterfaceSGIX`](../../docs/core_catalog/bindings/image.lm2#L24417):**
 
   ```lm2
-  image\gpu\sdl\glIglooInterfaceSGIX(input_pname input_params)
+  image.gpu\sdl\glIglooInterfaceSGIX(input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:12740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-12740) · [LMX adapter: image.lm2:24409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-24409) · [gl.xml:16598](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L16598)
@@ -6348,14 +6348,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\lmx_sokol_compiled_backend`](../../docs/core_catalog/bindings/image.lm2#L56029)
+- [`image.gpu\lmx_sokol_compiled_backend`](../../docs/core_catalog/bindings/image.lm2#L56029)
 
   The compiled API, queryable before the host creates a context/device. Upstream sg_query_backend() instead describes initialized sg_setup state.
 
   **Call shape [`lmx_sokol_compiled_backend`](../../docs/core_catalog/bindings/image.lm2#L56029):**
 
   ```lm2
-  image\gpu\sokol\lmx_sokol_compiled_backend()
+  image.gpu\sokol\lmx_sokol_compiled_backend()
   ```
 
   **C implementation:** [sokol_renderer.c:9](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fgraphics%2Fsrc%2Fsokol_renderer.c&lang=en#line-9)
@@ -6368,14 +6368,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sapp_gl_is_gles`](../../docs/core_catalog/bindings/image.lm2#L55836)
+- [`image.gpu\sapp_gl_is_gles`](../../docs/core_catalog/bindings/image.lm2#L55836)
 
   GL: return true if the context is GLES
 
   **Call shape [`sapp_gl_is_gles`](../../docs/core_catalog/bindings/image.lm2#L55836):**
 
   ```lm2
-  image\gpu\sokol\sapp_gl_is_gles()
+  image.gpu\sokol\sapp_gl_is_gles()
   ```
 
   <a id="worked-capi_e07b2847eda459da"></a>
@@ -6385,7 +6385,7 @@ For example, window rendering creates a graphics device, associates the window w
 
   ```lm2
   matches :int 0
-  flag :native_bool image\gpu\sokol\sapp_gl_is_gles()
+  flag :native_bool image.gpu\sokol\sapp_gl_is_gles()
   if: flag
       matches += 1
   ```

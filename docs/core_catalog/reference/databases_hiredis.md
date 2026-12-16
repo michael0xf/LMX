@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/databases_hiredis.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [db\redis](../bindings/db.lm2#L16690).
+Адаптеры: [db.redis](../bindings/db.lm2#L16690).
 
 Версия: `v1.5.1`.
 Записей: **488**; кандидатов вызова: **283**; scalar prototypes: **2**.
 
-Пакеты: `db\redis`.
+Пакеты: `db.redis`.
 CMake: `LMX::hiredis`.
 
 | Категория | Записи |

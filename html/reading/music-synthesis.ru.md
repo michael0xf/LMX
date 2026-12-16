@@ -75,7 +75,7 @@ Note On и Note Off отмечены между границами одного 
 SystemsFixtures содержит MIDI с одной нотой.
 
 ```lmx
-first :@audio\TinySoundFont\tml_message audio\TinySoundFont\tml_load_memory(@(SystemsFixtures\midi[0]) length(SystemsFixtures\midi))
+first :@audio.TinySoundFont\tml_message audio.TinySoundFont\tml_load_memory(@(SystemsFixtures\midi[0]) length(SystemsFixtures\midi))
 Standard\assert(first != 0 && first\type = TinySoundFontNative\TML_NOTE_ON() && first\time = 0)
 Standard\assert(first\data\bytes\first\key = 60 && first\data\bytes\second\velocity = 100)
 Standard\assert(first\next != 0 && first\next\type = TinySoundFontNative\TML_NOTE_OFF() && first\next\time = 500)
@@ -84,7 +84,7 @@ Standard\assert(first\next\data\bytes\first\key = 60 && first\next\next = 0)
 
 Key 60 звучит по событиям от 0 до 500 ms; waveform здесь отсутствует.
 
-Пример и операции: [more\_systems\_midi\_note\_duration.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_midi_note_duration.lm3&lang=ru#line-9) · [audio\\TinySoundFont\\tml\_load\_memory](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-127).
+Полный пример: [more\_systems\_midi\_note\_duration.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_midi_note_duration.lm3&lang=ru#line-9).
 
 <a id="reading-figure-4"></a>
 
@@ -110,14 +110,14 @@ Key 60 звучит по событиям от 0 до 500 ms; waveform здес�
 first — загруженный MIDI list; counters и output times объявлены.
 
 ```lmx
-Standard\assert(audio\TinySoundFont\tml_get_info(first @channels @programs @notes @start @duration) = 1)
+Standard\assert(audio.TinySoundFont\tml_get_info(first @channels @programs @notes @start @duration) = 1)
 Standard\assert(channels = 1 && notes = 1 && start = 0 && duration = 500)
-audio\TinySoundFont\tml_free(first)
+audio.TinySoundFont\tml_free(first)
 ```
 
 Один channel, одна нота и 500 ms описывают score, а не audio samples.
 
-Пример и операции: [more\_systems\_midi\_note\_duration.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_midi_note_duration.lm3&lang=ru#line-21) · [audio\\TinySoundFont\\tml\_get\_info](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-199) · [audio\\TinySoundFont\\tml\_free](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-652).
+Полный пример: [more\_systems\_midi\_note\_duration.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_midi_note_duration.lm3&lang=ru#line-21).
 
 <a id="reading-figure-5"></a>
 
@@ -136,14 +136,12 @@ Envelope — изменение громкости во времени — мо�
 font — уже загруженный tsf; выбран mono output 44 100 Hz; preset 0 существует.
 
 ```lmx
-audio\tsf_note_on(font 0 60 1.0)
+audio.tsf_note_on(font 0 60 1.0)
 samples :[22050]short
-audio\tsf_render_short(font @samples[0] 22050 0)
+audio.tsf_render_short(font @samples[0] 22050 0)
 ```
 
 Buffer в 22 050 frames хранит полсекунды mono; full font lifecycle остаётся у caller.
-
-Пример и операции: [audio.lm2](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-486) · [audio\\tsf\_render\_short](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-597).
 
 <a id="reading-figure-6"></a>
 

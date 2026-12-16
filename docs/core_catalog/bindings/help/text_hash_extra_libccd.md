@@ -11,10 +11,10 @@ Two axis-aligned cubes of side 2 are centred at (0, 0, 0) and (3, 0, 0). Set up 
 IntersectingCubes:
     const: first :@
     const: second :@
-    const: geometry :@geo\collision\libccd\ccd_t
+    const: geometry :@geo.collision\libccd\ccd_t
     return: int
     run:
-        return: geo\collision\libccd\ccdGJKIntersect(first second geometry)
+        return: geo.collision\libccd\ccdGJKIntersect(first second geometry)
 ```
 
 A gap of 1 separates the cubes along the first axis. The intersection test returns 0.
@@ -60,7 +60,7 @@ _ccd_inline int ccdEq ( ccd_real_t a , ccd_real_t b )
 **Call shape [`ccdEq`](../geo.lm2#L1305):**
 
 ```lm2
-geo\collision\libccd\ccdEq(input_a input_b)
+geo.collision\libccd\ccdEq(input_a input_b)
 ```
 
 **Implementation in header:** [vec3.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-221) · [LMX adapter: geo.lm2:1298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1298)
@@ -92,7 +92,7 @@ CCD_EXPORT void ccdFirstDirDefault ( const void * o1 , const void * o2 , ccd_vec
 **Call shape [`ccdFirstDirDefault`](../geo.lm2#L1336):**
 
 ```lm2
-geo\collision\libccd\ccdFirstDirDefault(input_o1 input_o2 input_dir)
+geo.collision\libccd\ccdFirstDirDefault(input_o1 input_o2 input_dir)
 ```
 
 **C implementation:** [ccd.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd.c&lang=en#line-86)
@@ -126,7 +126,7 @@ CCD_EXPORT int ccdGJKIntersect ( const void * obj1 , const void * obj2 , const c
 **Call shape [`ccdGJKIntersect`](../geo.lm2#L1351):**
 
 ```lm2
-geo\collision\libccd\ccdGJKIntersect(input_obj1 input_obj2 input_ccd)
+geo.collision\libccd\ccdGJKIntersect(input_obj1 input_obj2 input_ccd)
 ```
 
 **C implementation:** [ccd.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd.c&lang=en#line-91)
@@ -163,7 +163,7 @@ CCD_EXPORT int ccdGJKPenetration ( const void * obj1 , const void * obj2 , const
 **Call shape [`ccdGJKPenetration`](../geo.lm2#L1382):**
 
 ```lm2
-geo\collision\libccd\ccdGJKPenetration(input_obj1 input_obj2 input_ccd input_depth input_dir input_pos)
+geo.collision\libccd\ccdGJKPenetration(input_obj1 input_obj2 input_ccd input_depth input_dir input_pos)
 ```
 
 <details>
@@ -210,7 +210,7 @@ CCD_EXPORT int ccdGJKSeparate ( const void * obj1 , const void * obj2 , const cc
 **Call shape [`ccdGJKSeparate`](../geo.lm2#L1415):**
 
 ```lm2
-geo\collision\libccd\ccdGJKSeparate(input_obj1 input_obj2 input_ccd input_sep)
+geo.collision\libccd\ccdGJKSeparate(input_obj1 input_obj2 input_ccd input_sep)
 ```
 
 <a id="worked-capi_0eed090aaae55860"></a>
@@ -220,7 +220,7 @@ Check whether the second body needs to move to separate it from the first.
 
 ```lm2
 int:
-    status := geo\collision\libccd\ccdGJKSeparate(first second settings displacement)
+    status := geo.collision\libccd\ccdGJKSeparate(first second settings displacement)
     hasDisplacement := status = 0
 ```
 
@@ -255,7 +255,7 @@ _ccd_inline int ccdIsZero ( ccd_real_t val )
 **Call shape [`ccdIsZero`](../geo.lm2#L1315):**
 
 ```lm2
-geo\collision\libccd\ccdIsZero(input_val)
+geo.collision\libccd\ccdIsZero(input_val)
 ```
 
 **Implementation in header:** [vec3.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-216) · [LMX adapter: geo.lm2:1309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1309)
@@ -289,7 +289,7 @@ CCD_EXPORT int ccdMPRIntersect ( const void * obj1 , const void * obj2 , const c
 **Call shape [`ccdMPRIntersect`](../geo.lm2#L1360):**
 
 ```lm2
-geo\collision\libccd\ccdMPRIntersect(input_obj1 input_obj2 input_ccd)
+geo.collision\libccd\ccdMPRIntersect(input_obj1 input_obj2 input_ccd)
 ```
 
 **C implementation:** [mpr.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fmpr.c&lang=en#line-99)
@@ -326,7 +326,7 @@ CCD_EXPORT int ccdMPRPenetration ( const void * obj1 , const void * obj2 , const
 **Call shape [`ccdMPRPenetration`](../geo.lm2#L1396):**
 
 ```lm2
-geo\collision\libccd\ccdMPRPenetration(input_obj1 input_obj2 input_ccd input_depth input_dir input_pos)
+geo.collision\libccd\ccdMPRPenetration(input_obj1 input_obj2 input_ccd input_depth input_dir input_pos)
 ```
 
 <details>
@@ -367,7 +367,7 @@ _ccd_inline void ccdQuatCopy ( ccd_quat_t * dest , const ccd_quat_t * src )
 **Call shape [`ccdQuatCopy`](../geo.lm2#L1482):**
 
 ```lm2
-geo\collision\libccd\ccdQuatCopy(input_dest input_src)
+geo.collision\libccd\ccdQuatCopy(input_dest input_src)
 ```
 
 **Implementation in header:** [quat.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=en#line-100) · [LMX adapter: geo.lm2:1475](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1475)
@@ -399,7 +399,7 @@ _ccd_inline int ccdQuatInvert ( ccd_quat_t * q )
 **Call shape [`ccdQuatInvert`](../geo.lm2#L1651):**
 
 ```lm2
-geo\collision\libccd\ccdQuatInvert(input_q)
+geo.collision\libccd\ccdQuatInvert(input_q)
 ```
 
 **Implementation in header:** [quat.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=en#line-179) · [LMX adapter: geo.lm2:1644](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1644)
@@ -430,7 +430,7 @@ _ccd_inline int ccdQuatInvert2 ( ccd_quat_t * dest , const ccd_quat_t * src )
 **Call shape [`ccdQuatInvert2`](../geo.lm2#L1471):**
 
 ```lm2
-geo\collision\libccd\ccdQuatInvert2(input_dest input_src)
+geo.collision\libccd\ccdQuatInvert2(input_dest input_src)
 ```
 
 **Implementation in header:** [quat.h:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=en#line-194) · [LMX adapter: geo.lm2:1464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1464)
@@ -460,7 +460,7 @@ _ccd_inline ccd_real_t ccdQuatLen ( const ccd_quat_t * q )
 **Call shape [`ccdQuatLen`](../geo.lm2#L1678):**
 
 ```lm2
-geo\collision\libccd\ccdQuatLen(input_q)
+geo.collision\libccd\ccdQuatLen(input_q)
 ```
 
 **Implementation in header:** [quat.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=en#line-87) · [LMX adapter: geo.lm2:1673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1673)
@@ -492,7 +492,7 @@ _ccd_inline ccd_real_t ccdQuatLen2 ( const ccd_quat_t * q )
 **Call shape [`ccdQuatLen2`](../geo.lm2#L1684):**
 
 ```lm2
-geo\collision\libccd\ccdQuatLen2(input_q)
+geo.collision\libccd\ccdQuatLen2(input_q)
 ```
 
 <a id="worked-capi_e203008ee5d99d0c"></a>
@@ -502,10 +502,10 @@ Collect the inputs of `ccdQuatLen2` in one method description.
 
 ```lm2
 ReadCcdQuatLen2:
-    const: q :@geo\collision\libccd\ccd_quat_t
-    return: geo\collision\libccd\ccd_inline_ccd_real_t
+    const: q :@geo.collision\libccd\ccd_quat_t
+    return: geo.collision\libccd\ccd_inline_ccd_real_t
     run:
-        return: geo\collision\libccd\ccdQuatLen2(q)
+        return: geo.collision\libccd\ccdQuatLen2(q)
 ```
 
 Calling `run` yields a `ccd_inline_ccd_real_t` value that another method of the same input type can receive.
@@ -540,7 +540,7 @@ _ccd_inline void ccdQuatMul ( ccd_quat_t * q , const ccd_quat_t * q2 )
 **Call shape [`ccdQuatMul`](../geo.lm2#L1495):**
 
 ```lm2
-geo\collision\libccd\ccdQuatMul(input_q input_q2)
+geo.collision\libccd\ccdQuatMul(input_q input_q2)
 ```
 
 **Implementation in header:** [quat.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=en#line-151) · [LMX adapter: geo.lm2:1486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1486)
@@ -574,7 +574,7 @@ _ccd_inline void ccdQuatMul2 ( ccd_quat_t * q , const ccd_quat_t * a , const ccd
 **Call shape [`ccdQuatMul2`](../geo.lm2#L1510):**
 
 ```lm2
-geo\collision\libccd\ccdQuatMul2(input_q input_a input_b)
+geo.collision\libccd\ccdQuatMul2(input_q input_a input_b)
 ```
 
 **Implementation in header:** [quat.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=en#line-158) · [LMX adapter: geo.lm2:1500](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1500)
@@ -604,7 +604,7 @@ _ccd_inline int ccdQuatNormalize ( ccd_quat_t * q )
 **Call shape [`ccdQuatNormalize`](../geo.lm2#L1657):**
 
 ```lm2
-geo\collision\libccd\ccdQuatNormalize(input_q)
+geo.collision\libccd\ccdQuatNormalize(input_q)
 ```
 
 **Implementation in header:** [quat.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=en#line-106) · [LMX adapter: geo.lm2:1644](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1644)
@@ -637,7 +637,7 @@ _ccd_inline void ccdQuatRotVec ( ccd_vec3_t * v , const ccd_quat_t * q )
 **Call shape [`ccdQuatRotVec`](../geo.lm2#L1550):**
 
 ```lm2
-geo\collision\libccd\ccdQuatRotVec(input_v input_q)
+geo.collision\libccd\ccdQuatRotVec(input_v input_q)
 ```
 
 **Implementation in header:** [quat.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=en#line-200) · [LMX adapter: geo.lm2:1542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1542)
@@ -668,7 +668,7 @@ _ccd_inline void ccdQuatScale ( ccd_quat_t * q , ccd_real_t k )
 **Call shape [`ccdQuatScale`](../geo.lm2#L1428):**
 
 ```lm2
-geo\collision\libccd\ccdQuatScale(input_q input_k)
+geo.collision\libccd\ccdQuatScale(input_q input_k)
 ```
 
 **Implementation in header:** [quat.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=en#line-144) · [LMX adapter: geo.lm2:1420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1420)
@@ -702,7 +702,7 @@ _ccd_inline void ccdQuatSet ( ccd_quat_t * q , ccd_real_t x , ccd_real_t y , ccd
 **Call shape [`ccdQuatSet`](../geo.lm2#L1444):**
 
 ```lm2
-geo\collision\libccd\ccdQuatSet(input_q input_x input_y input_z input_w)
+geo.collision\libccd\ccdQuatSet(input_q input_x input_y input_z input_w)
 ```
 
 **Implementation in header:** [quat.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=en#line-92) · [LMX adapter: geo.lm2:1433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1433)
@@ -734,7 +734,7 @@ _ccd_inline void ccdQuatSetAngleAxis ( ccd_quat_t * q , ccd_real_t angle , const
 **Call shape [`ccdQuatSetAngleAxis`](../geo.lm2#L1459):**
 
 ```lm2
-geo\collision\libccd\ccdQuatSetAngleAxis(input_q input_angle input_axis)
+geo.collision\libccd\ccdQuatSetAngleAxis(input_q input_angle input_axis)
 ```
 
 **Implementation in header:** [quat.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=en#line-116) · [LMX adapter: geo.lm2:1449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1449)
@@ -766,7 +766,7 @@ _ccd_inline int ccdSign ( ccd_real_t val )
 **Call shape [`ccdSign`](../geo.lm2#L1321):**
 
 ```lm2
-geo\collision\libccd\ccdSign(input_val)
+geo.collision\libccd\ccdSign(input_val)
 ```
 
 **Implementation in header:** [vec3.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-206) · [LMX adapter: geo.lm2:1309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1309)
@@ -799,7 +799,7 @@ _ccd_inline void ccdVec3Add ( ccd_vec3_t * v , const ccd_vec3_t * w )
 **Call shape [`ccdVec3Add`](../geo.lm2#L1563):**
 
 ```lm2
-geo\collision\libccd\ccdVec3Add(input_v input_w)
+geo.collision\libccd\ccdVec3Add(input_v input_w)
 ```
 
 **Implementation in header:** [vec3.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-299) · [LMX adapter: geo.lm2:1555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1555)
@@ -832,7 +832,7 @@ _ccd_inline void ccdVec3Copy ( ccd_vec3_t * v , const ccd_vec3_t * w )
 **Call shape [`ccdVec3Copy`](../geo.lm2#L1570):**
 
 ```lm2
-geo\collision\libccd\ccdVec3Copy(input_v input_w)
+geo.collision\libccd\ccdVec3Copy(input_v input_w)
 ```
 
 **Implementation in header:** [vec3.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-281) · [LMX adapter: geo.lm2:1555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1555)
@@ -866,7 +866,7 @@ _ccd_inline void ccdVec3Cross ( ccd_vec3_t * d , const ccd_vec3_t * a , const cc
 **Call shape [`ccdVec3Cross`](../geo.lm2#L1593):**
 
 ```lm2
-geo\collision\libccd\ccdVec3Cross(input_d input_a input_b)
+geo.collision\libccd\ccdVec3Cross(input_d input_a input_b)
 ```
 
 **Implementation in header:** [vec3.h:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-329) · [LMX adapter: geo.lm2:1582](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1582)
@@ -899,7 +899,7 @@ _ccd_inline ccd_real_t ccdVec3Dist2 ( const ccd_vec3_t * a , const ccd_vec3_t * 
 **Call shape [`ccdVec3Dist2`](../geo.lm2#L1698):**
 
 ```lm2
-geo\collision\libccd\ccdVec3Dist2(input_a input_b)
+geo.collision\libccd\ccdVec3Dist2(input_a input_b)
 ```
 
 **Implementation in header:** [vec3.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-267) · [LMX adapter: geo.lm2:1689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1689)
@@ -932,7 +932,7 @@ _ccd_inline ccd_real_t ccdVec3Dot ( const ccd_vec3_t * a , const ccd_vec3_t * b 
 **Call shape [`ccdVec3Dot`](../geo.lm2#L1707):**
 
 ```lm2
-geo\collision\libccd\ccdVec3Dot(input_a input_b)
+geo.collision\libccd\ccdVec3Dot(input_a input_b)
 ```
 
 **Implementation in header:** [vec3.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-319) · [LMX adapter: geo.lm2:1689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1689)
@@ -965,7 +965,7 @@ _ccd_inline int ccdVec3Eq ( const ccd_vec3_t * a , const ccd_vec3_t * b )
 **Call shape [`ccdVec3Eq`](../geo.lm2#L1720):**
 
 ```lm2
-geo\collision\libccd\ccdVec3Eq(input_a input_b)
+geo.collision\libccd\ccdVec3Eq(input_a input_b)
 ```
 
 **Implementation in header:** [vec3.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-255) · [LMX adapter: geo.lm2:1711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1711)
@@ -997,7 +997,7 @@ _ccd_inline ccd_real_t ccdVec3Len2 ( const ccd_vec3_t * v )
 **Call shape [`ccdVec3Len2`](../geo.lm2#L1730):**
 
 ```lm2
-geo\collision\libccd\ccdVec3Len2(input_v)
+geo.collision\libccd\ccdVec3Len2(input_v)
 ```
 
 **Implementation in header:** [vec3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-262) · [LMX adapter: geo.lm2:1724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1724)
@@ -1029,7 +1029,7 @@ _ccd_inline void ccdVec3Normalize ( ccd_vec3_t * d )
 **Call shape [`ccdVec3Normalize`](../geo.lm2#L1668):**
 
 ```lm2
-geo\collision\libccd\ccdVec3Normalize(input_d)
+geo.collision\libccd\ccdVec3Normalize(input_d)
 ```
 
 **Implementation in header:** [vec3.h:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-313) · [LMX adapter: geo.lm2:1662](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1662)
@@ -1064,7 +1064,7 @@ CCD_EXPORT ccd_real_t ccdVec3PointSegmentDist2 ( const ccd_vec3_t * P , const cc
 **Call shape [`ccdVec3PointSegmentDist2`](../geo.lm2#L1639):**
 
 ```lm2
-geo\collision\libccd\ccdVec3PointSegmentDist2(input_P input_a input_b input_witness)
+geo.collision\libccd\ccdVec3PointSegmentDist2(input_P input_a input_b input_witness)
 ```
 
 **C implementation:** [vec3.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fvec3.c&lang=en#line-130)
@@ -1086,14 +1086,14 @@ include: "../bindings/math.lm2"
 PointSegmentClearance:
     return: int
     run:
-        geo\collision\libccd\ccd_vec3_t: a b point nearest
-        geo\collision\ccdVec3Set(@a 0 0 0)
-        geo\collision\ccdVec3Set(@b 4 0 0)
-        geo\collision\ccdVec3Set(@point 2 3 0)
-        squared :double geo\collision\ccdVec3PointSegmentDist2(@point @a @b @nearest)
-        Standard\assert(math\fabs(squared - 9) < 1e-12)
-        Standard\assert(math\fabs(geo\collision\ccdVec3X(@nearest) - 2) < 1e-12)
-        Standard\assert(geo\collision\ccdVec3Y(@nearest) = 0 && geo\collision\ccdVec3Z(@nearest) = 0)
+        geo.collision\libccd\ccd_vec3_t: a b point nearest
+        geo.collision\ccdVec3Set(@a 0 0 0)
+        geo.collision\ccdVec3Set(@b 4 0 0)
+        geo.collision\ccdVec3Set(@point 2 3 0)
+        squared :double geo.collision\ccdVec3PointSegmentDist2(@point @a @b @nearest)
+        Standard\assert(math.fabs(squared - 9) < 1e-12)
+        Standard\assert(math.fabs(geo.collision\ccdVec3X(@nearest) - 2) < 1e-12)
+        Standard\assert(geo.collision\ccdVec3Y(@nearest) = 0 && geo.collision\ccdVec3Z(@nearest) = 0)
         Standard\puts("nearest point = (2, 0, 0); squared clearance = 9")
         return: 0
 ```
@@ -1129,7 +1129,7 @@ CCD_EXPORT ccd_real_t ccdVec3PointTriDist2 ( const ccd_vec3_t * P , const ccd_ve
 **Call shape [`ccdVec3PointTriDist2`](../geo.lm2#L1623):**
 
 ```lm2
-geo\collision\libccd\ccdVec3PointTriDist2(input_P input_a input_b input_c input_witness)
+geo.collision\libccd\ccdVec3PointTriDist2(input_P input_a input_b input_c input_witness)
 ```
 
 **C implementation:** [vec3.c:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fvec3.c&lang=en#line-137)
@@ -1162,7 +1162,7 @@ _ccd_inline void ccdVec3Scale ( ccd_vec3_t * d , ccd_real_t k )
 **Call shape [`ccdVec3Scale`](../geo.lm2#L1523):**
 
 ```lm2
-geo\collision\libccd\ccdVec3Scale(input_d input_k)
+geo.collision\libccd\ccdVec3Scale(input_d input_k)
 ```
 
 **Implementation in header:** [vec3.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-306) · [LMX adapter: geo.lm2:1515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1515)
@@ -1195,7 +1195,7 @@ _ccd_inline void ccdVec3Set ( ccd_vec3_t * v , ccd_real_t x , ccd_real_t y , ccd
 **Call shape [`ccdVec3Set`](../geo.lm2#L1537):**
 
 ```lm2
-geo\collision\libccd\ccdVec3Set(input_v input_x input_y input_z)
+geo.collision\libccd\ccdVec3Set(input_v input_x input_y input_z)
 ```
 
 **Implementation in header:** [vec3.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-274) · [LMX adapter: geo.lm2:1528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1528)
@@ -1228,7 +1228,7 @@ _ccd_inline void ccdVec3Sub ( ccd_vec3_t * v , const ccd_vec3_t * w )
 **Call shape [`ccdVec3Sub`](../geo.lm2#L1577):**
 
 ```lm2
-geo\collision\libccd\ccdVec3Sub(input_v input_w)
+geo.collision\libccd\ccdVec3Sub(input_v input_w)
 ```
 
 **Implementation in header:** [vec3.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-286) · [LMX adapter: geo.lm2:1555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1555)
@@ -1262,7 +1262,7 @@ _ccd_inline void ccdVec3Sub2 ( ccd_vec3_t * d , const ccd_vec3_t * v , const ccd
 **Call shape [`ccdVec3Sub2`](../geo.lm2#L1606):**
 
 ```lm2
-geo\collision\libccd\ccdVec3Sub2(input_d input_v input_w)
+geo.collision\libccd\ccdVec3Sub2(input_d input_v input_w)
 ```
 
 **Implementation in header:** [vec3.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-292) · [LMX adapter: geo.lm2:1597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1597)
@@ -1292,7 +1292,7 @@ _ccd_inline ccd_real_t ccdVec3X ( const ccd_vec3_t * v )
 **Call shape [`ccdVec3X`](../geo.lm2#L1735):**
 
 ```lm2
-geo\collision\libccd\ccdVec3X(input_v)
+geo.collision\libccd\ccdVec3X(input_v)
 ```
 
 **Implementation in header:** [vec3.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-240) · [LMX adapter: geo.lm2:1724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1724)
@@ -1322,7 +1322,7 @@ _ccd_inline ccd_real_t ccdVec3Y ( const ccd_vec3_t * v )
 **Call shape [`ccdVec3Y`](../geo.lm2#L1740):**
 
 ```lm2
-geo\collision\libccd\ccdVec3Y(input_v)
+geo.collision\libccd\ccdVec3Y(input_v)
 ```
 
 **Implementation in header:** [vec3.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-245) · [LMX adapter: geo.lm2:1724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1724)
@@ -1352,7 +1352,7 @@ _ccd_inline ccd_real_t ccdVec3Z ( const ccd_vec3_t * v )
 **Call shape [`ccdVec3Z`](../geo.lm2#L1745):**
 
 ```lm2
-geo\collision\libccd\ccdVec3Z(input_v)
+geo.collision\libccd\ccdVec3Z(input_v)
 ```
 
 **Implementation in header:** [vec3.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-250) · [LMX adapter: geo.lm2:1724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1724)

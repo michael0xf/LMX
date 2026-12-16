@@ -34,8 +34,8 @@ C99Help_systems_libssh2:
     ---
     Fixture:
         entry :[]char "capi_a6a231b558cfc21e"
-        adapter :[]char "net\\ssh\\session_get_blocking"
-        call :[]char "net\\ssh\\session_get_blocking"
+        adapter :[]char "net.ssh\\session_get_blocking"
+        call :[]char "net.ssh\\session_get_blocking"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "session"
@@ -43,10 +43,10 @@ C99Help_systems_libssh2:
     ---
     Examples:
         usage:
-            session :@net\ssh\libssh2\LIBSSH2_SESSION
+            session :@net.ssh\libssh2\LIBSSH2_SESSION
             return: int
             run:
-                return: net\ssh\session_get_blocking(session)
+                return: net.ssh\session_get_blocking(session)
     ---
     Tests:
         file :[]char "systems_libssh2.help.lm2"
@@ -56,10 +56,10 @@ C99Help_systems_libssh2:
         result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         oracle :[]char "Set a fresh session to nonblocking mode and read back the mode flag."
         behavior:
-            session :@net\ssh\libssh2\LIBSSH2_SESSION
+            session :@net.ssh\libssh2\LIBSSH2_SESSION
             return: int
             check:
-                input00_00 :@net\ssh\libssh2\LIBSSH2_SESSION session
+                input00_00 :@net.ssh\libssh2\LIBSSH2_SESSION session
                 actual00 :int C99Help_systems_libssh2\Examples\usage\run(input00_00)
                 if: actual00 != (0)
                     return: 0

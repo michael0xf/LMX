@@ -43,8 +43,8 @@ GenannLinearExample:
 
 ## Связанные группы
 
-- [Векторные представления](ml-embedding.ru.md) — `ml\embedding`.
-- [Вычисления нейронных сетей](ml-nnabla.ru.md) — `ml\nnabla`.
+- [Векторные представления](ml-embedding.ru.md) — `ml.embedding`.
+- [Вычисления нейронных сетей](ml-nnabla.ru.md) — `ml.nnabla`.
 
 ## Содержание
 
@@ -73,14 +73,14 @@ GenannLinearExample:
 | `num_dim`, `n_d`, `dim`, `shape`, `dec_bit`, `bitwidth` | Число осей, размеры, число дробных битов и разрядность элементов создаваемого тензора. |
 | `src`, `des`, `offset`, `flag`, `x` | Источник/назначение копирования, смещение и флаги; при привязке входов сети `x` содержит адреса данных. |
 
-- [`ml\chw2hwc_q7`](../../docs/core_catalog/bindings/ml.lm2#L4218)
+- [`ml.chw2hwc_q7`](../../docs/core_catalog/bindings/ml.lm2#L4218)
 
   (устарело) изменить format с CHW на HWC форму данных, входные данные, выходные данные
 
   **Форма вызова [`chw2hwc_q7`](../../docs/core_catalog/bindings/ml.lm2#L4218):**
 
   ```lm2
-  ml\nnom\chw2hwc_q7(input_shape input_p_in input_p_out)
+  ml.nnom\chw2hwc_q7(input_shape input_p_in input_p_out)
   ```
 
   **Реализация C:** [nnom_tensor.c:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=ru#line-228)
@@ -93,14 +93,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\genann_copy`](../../docs/core_catalog/bindings/ml.lm2#L415)
+- [`ml.genann_copy`](../../docs/core_catalog/bindings/ml.lm2#L415)
 
   Возвращает новую копию an.
 
   **Форма вызова [`genann_copy`](../../docs/core_catalog/bindings/ml.lm2#L415):**
 
   ```lm2
-  ml\genann\genann_copy(input_ann)
+  ml.genann\genann_copy(input_ann)
   ```
 
   **Реализация C:** [genann.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-181)
@@ -126,25 +126,25 @@ GenannLinearExample:
   GenannIndependentCopy:
       return: int
       run:
-          original :@ml\genann\genann ml\genann_init(1 0 0 1)
+          original :@ml.genann\genann ml.genann_init(1 0 0 1)
           Standard\assert(original != 0)
           GenannNative\useLinearOutput(original)
           original\weight[0] := -1.0
           original\weight[1] := 2.0
-          copied :@ml\genann\genann ml\genann_copy(original)
+          copied :@ml.genann\genann ml.genann_copy(original)
           Standard\assert(copied != 0)
           Standard\assert(copied\weight != original\weight)
           copied\weight[1] := 3.0
           input :[1]double [3.0]
-          const: originalResult :@double ml\genann_run(original @input[0])
+          const: originalResult :@double ml.genann_run(original @input[0])
           first :double originalResult[0]
-          const: copiedResult :@double ml\genann_run(copied @input[0])
+          const: copiedResult :@double ml.genann_run(copied @input[0])
           second :double copiedResult[0]
           Standard\assert(first = 7.0)
           Standard\assert(second = 10.0)
           Standard\assert(original\weight[1] = 2.0)
-          ml\genann_free(copied)
-          ml\genann_free(original)
+          ml.genann_free(copied)
+          ml.genann_free(original)
           Standard\puts("original = 7; independent copy = 10")
           return: 0
   ```
@@ -153,14 +153,14 @@ GenannLinearExample:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgenann-independent-copy.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgenann-independent-copy.lm3&lang=ru&ref=main#line-1)
 
-- [`ml\genann_init`](../../docs/core_catalog/bindings/ml.lm2#L286)
+- [`ml.genann_init`](../../docs/core_catalog/bindings/ml.lm2#L286)
 
   Создает и возвращает новую запись.
 
   **Форма вызова [`genann_init`](../../docs/core_catalog/bindings/ml.lm2#L286):**
 
   ```lm2
-  ml\genann\genann_init(input_inputs input_hidden_layers input_hidden input_outputs)
+  ml.genann\genann_init(input_inputs input_hidden_layers input_hidden input_outputs)
   ```
 
   **Реализация C:** [genann.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-104)
@@ -173,14 +173,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\hwc2chw_q7`](../../docs/core_catalog/bindings/ml.lm2#L4226)
+- [`ml.hwc2chw_q7`](../../docs/core_catalog/bindings/ml.lm2#L4226)
 
   устарел.
 
   **Форма вызова [`hwc2chw_q7`](../../docs/core_catalog/bindings/ml.lm2#L4226):**
 
   ```lm2
-  ml\nnom\hwc2chw_q7(input_shape input_p_in input_p_out)
+  ml.nnom\hwc2chw_q7(input_shape input_p_in input_p_out)
   ```
 
   <details>
@@ -200,12 +200,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kann_clone`](../../docs/core_catalog/bindings/ml.lm2#L1278)
+- [`ml.kann_clone`](../../docs/core_catalog/bindings/ml.lm2#L1278)
 
   **Форма вызова [`kann_clone`](../../docs/core_catalog/bindings/ml.lm2#L1278):**
 
   ```lm2
-  ml\kann\kann_clone(input_a input_batch_size)
+  ml.kann\kann_clone(input_a input_batch_size)
   ```
 
   **Реализация C:** [kann.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-94)
@@ -218,14 +218,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kann_copy_mt`](../../docs/core_catalog/bindings/ml.lm2#L1316)
+- [`ml.kann_copy_mt`](../../docs/core_catalog/bindings/ml.lm2#L1316)
 
   Скопируйте внутренние значения обратно в узел
 
   **Форма вызова [`kann_copy_mt`](../../docs/core_catalog/bindings/ml.lm2#L1316):**
 
   ```lm2
-  ml\kann\kann_copy_mt(input_a input_mbs input_i)
+  ml.kann\kann_copy_mt(input_a input_mbs input_i)
   ```
 
   <details>
@@ -245,7 +245,7 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kann_feed_bind`](../../docs/core_catalog/bindings/ml.lm2#L1414)
+- [`ml.kann_feed_bind`](../../docs/core_catalog/bindings/ml.lm2#L1414)
 
   Привязка array float к узлам подачи
 
@@ -254,7 +254,7 @@ GenannLinearExample:
   **Форма вызова [`kann_feed_bind`](../../docs/core_catalog/bindings/ml.lm2#L1414):**
 
   ```lm2
-  ml\kann\kann_feed_bind(input_a input_ext_flag input_ext_label input_x)
+  ml.kann\kann_feed_bind(input_a input_ext_flag input_ext_label input_x)
   ```
 
   **Реализация C:** [kann.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-162)
@@ -267,7 +267,7 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kann_new`](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_bc4f64cd69969f61)
+- [`ml.kann_new`](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_bc4f64cd69969f61)
 
   Создайте сеть из вычислительного графа
 
@@ -294,12 +294,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kann_new_bias`](../../docs/core_catalog/bindings/ml.lm2#L523)
+- [`ml.kann_new_bias`](../../docs/core_catalog/bindings/ml.lm2#L523)
 
   **Форма вызова [`kann_new_bias`](../../docs/core_catalog/bindings/ml.lm2#L523):**
 
   ```lm2
-  ml\kann\kann_new_bias(input_n)
+  ml.kann\kann_new_bias(input_n)
   ```
 
   **Реализация C:** [kann.c:671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-671)
@@ -312,7 +312,7 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kann_new_leaf`](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_8698b6649c673b7d)
+- [`ml.kann_new_leaf`](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_8698b6649c673b7d)
 
   flag может быть KAD_CONST или KAD_VAR
 
@@ -328,7 +328,7 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kann_new_leaf2`](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_bd684aa8ac206336)
+- [`ml.kann_new_leaf2`](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_bd684aa8ac206336)
 
   **Форма вызова `kann_new_leaf2`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -342,12 +342,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kann_new_scalar`](../../docs/core_catalog/bindings/ml.lm2#L1426)
+- [`ml.kann_new_scalar`](../../docs/core_catalog/bindings/ml.lm2#L1426)
 
   **Форма вызова [`kann_new_scalar`](../../docs/core_catalog/bindings/ml.lm2#L1426):**
 
   ```lm2
-  ml\kann\kann_new_scalar(input_flag input_x)
+  ml.kann\kann_new_scalar(input_flag input_x)
   ```
 
   **Реализация C:** [kann.c:668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-668)
@@ -360,12 +360,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kann_new_weight`](../../docs/core_catalog/bindings/ml.lm2#L514)
+- [`ml.kann_new_weight`](../../docs/core_catalog/bindings/ml.lm2#L514)
 
   **Форма вызова [`kann_new_weight`](../../docs/core_catalog/bindings/ml.lm2#L514):**
 
   ```lm2
-  ml\kann\kann_new_weight(input_n_row input_n_col)
+  ml.kann\kann_new_weight(input_n_row input_n_col)
   ```
 
   **Реализация C:** [kann.c:669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-669)
@@ -378,14 +378,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\new_tensor`](../../docs/core_catalog/bindings/ml.lm2#L4253)
+- [`ml.new_tensor`](../../docs/core_catalog/bindings/ml.lm2#L4253)
 
   инициализировать/создать новый тензор
 
   **Форма вызова [`new_tensor`](../../docs/core_catalog/bindings/ml.lm2#L4253):**
 
   ```lm2
-  ml\nnom\new_tensor(input_type input_num_dim input_num_channel)
+  ml.nnom\new_tensor(input_type input_num_dim input_num_channel)
   ```
 
   **Реализация C:** [nnom_tensor.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=ru#line-53)
@@ -398,14 +398,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnom_mem`](../../docs/core_catalog/bindings/ml.lm2#L6689)
+- [`ml.nnom_mem`](../../docs/core_catalog/bindings/ml.lm2#L6689)
 
   memory (malloc + memeset 0)
 
   **Форма вызова [`nnom_mem`](../../docs/core_catalog/bindings/ml.lm2#L6689):**
 
   ```lm2
-  ml\nnom\nnom_mem(input_size)
+  ml.nnom\nnom_mem(input_size)
   ```
 
   **Реализация C:** [nnom.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-58)
@@ -418,14 +418,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnom_mem_stat`](../../docs/core_catalog/bindings/ml.lm2#L5859)
+- [`ml.nnom_mem_stat`](../../docs/core_catalog/bindings/ml.lm2#L5859)
 
   узнать, сколько memory занято
 
   **Форма вызова [`nnom_mem_stat`](../../docs/core_catalog/bindings/ml.lm2#L5859):**
 
   ```lm2
-  ml\nnom\nnom_mem_stat()
+  ml.nnom\nnom_mem_stat()
   ```
 
   **Реализация C:** [nnom.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-70)
@@ -438,14 +438,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\tensor_chw2hwc_q7`](../../docs/core_catalog/bindings/ml.lm2#L6604)
+- [`ml.tensor_chw2hwc_q7`](../../docs/core_catalog/bindings/ml.lm2#L6604)
 
   изменить format с CHW на HWC форму данных, входные данные, выходные данные
 
   **Форма вызова [`tensor_chw2hwc_q7`](../../docs/core_catalog/bindings/ml.lm2#L6604):**
 
   ```lm2
-  ml\nnom\tensor_chw2hwc_q7(input_des input_src)
+  ml.nnom\tensor_chw2hwc_q7(input_des input_src)
   ```
 
   <details>
@@ -465,14 +465,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\tensor_cpy_attr`](../../docs/core_catalog/bindings/ml.lm2#L6594)
+- [`ml.tensor_cpy_attr`](../../docs/core_catalog/bindings/ml.lm2#L6594)
 
   перед этим этот method копирует атрибуты тензора в новый тензор, для src и des tensor уже должны быть установлены QTYPE и NUM_OF_DIM. Обратите внимание: тензоры должны иметь одинаковую длину. этот method не копирует данные pointer memory (мы назначим memory позже после сборки)
 
   **Форма вызова [`tensor_cpy_attr`](../../docs/core_catalog/bindings/ml.lm2#L6594):**
 
   ```lm2
-  ml\nnom\tensor_cpy_attr(input_des input_src)
+  ml.nnom\tensor_cpy_attr(input_des input_src)
   ```
 
   **Реализация C:** [nnom_tensor.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=ru#line-137)
@@ -485,12 +485,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\tensor_get_num_channel`](../../docs/core_catalog/bindings/ml.lm2#L6620)
+- [`ml.tensor_get_num_channel`](../../docs/core_catalog/bindings/ml.lm2#L6620)
 
   **Форма вызова [`tensor_get_num_channel`](../../docs/core_catalog/bindings/ml.lm2#L6620):**
 
   ```lm2
-  ml\nnom\tensor_get_num_channel(input_t)
+  ml.nnom\tensor_get_num_channel(input_t)
   ```
 
   **Реализация C:** [nnom_tensor.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=ru#line-39)
@@ -503,14 +503,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\tensor_hwc2chw_q7`](../../docs/core_catalog/bindings/ml.lm2#L6611)
+- [`ml.tensor_hwc2chw_q7`](../../docs/core_catalog/bindings/ml.lm2#L6611)
 
   поддерживает только format изменения 3D-тензора с CHW на HWC форму данных, входные данные, выходные данные
 
   **Форма вызова [`tensor_hwc2chw_q7`](../../docs/core_catalog/bindings/ml.lm2#L6611):**
 
   ```lm2
-  ml\nnom\tensor_hwc2chw_q7(input_des input_src)
+  ml.nnom\tensor_hwc2chw_q7(input_des input_src)
   ```
 
   <details>
@@ -530,14 +530,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\tensor_set_attr`](../../docs/core_catalog/bindings/ml.lm2#L5334)
+- [`ml.tensor_set_attr`](../../docs/core_catalog/bindings/ml.lm2#L5334)
 
   установить тензор по pointer для тензора с квантованным type NNOM_QTYPE_PER_AXIS
 
   **Форма вызова [`tensor_set_attr`](../../docs/core_catalog/bindings/ml.lm2#L5334):**
 
   ```lm2
-  ml\nnom\tensor_set_attr(input_t input_dec_bit input_offset input_dim input_num_dim input_bitwidth)
+  ml.nnom\tensor_set_attr(input_t input_dec_bit input_offset input_dim input_num_dim input_bitwidth)
   ```
 
   **Реализация C:** [nnom_tensor.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=ru#line-111)
@@ -550,14 +550,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\tensor_set_attr_v`](../../docs/core_catalog/bindings/ml.lm2#L5314)
+- [`ml.tensor_set_attr_v`](../../docs/core_catalog/bindings/ml.lm2#L5314)
 
   установить тензор по значению для тензора с квантованным type NNOM_QTYPE_PER_TENSOR
 
   **Форма вызова [`tensor_set_attr_v`](../../docs/core_catalog/bindings/ml.lm2#L5314):**
 
   ```lm2
-  ml\nnom\tensor_set_attr_v(input_t input_dec_bit input_offset input_dim input_num_dim input_bitwidth)
+  ml.nnom\tensor_set_attr_v(input_t input_dec_bit input_offset input_dim input_num_dim input_bitwidth)
   ```
 
   **Реализация C:** [nnom_tensor.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=ru#line-93)
@@ -570,14 +570,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\tensor_size`](../../docs/core_catalog/bindings/ml.lm2#L6626)
+- [`ml.tensor_size`](../../docs/core_catalog/bindings/ml.lm2#L6626)
 
   размер тензора
 
   **Форма вызова [`tensor_size`](../../docs/core_catalog/bindings/ml.lm2#L6626):**
 
   ```lm2
-  ml\nnom\tensor_size(input_t)
+  ml.nnom\tensor_size(input_t)
   ```
 
   <a id="worked-capi_5cf3220627d37216"></a>
@@ -586,7 +586,7 @@ GenannLinearExample:
   Сравним результат `tensor_size` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :size_t ml\nnom\tensor_size(t)
+  measured :size_t ml.nnom\tensor_size(t)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -602,12 +602,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\tensor_size_byte`](../../docs/core_catalog/bindings/ml.lm2#L6631)
+- [`ml.tensor_size_byte`](../../docs/core_catalog/bindings/ml.lm2#L6631)
 
   **Форма вызова [`tensor_size_byte`](../../docs/core_catalog/bindings/ml.lm2#L6631):**
 
   ```lm2
-  ml\nnom\tensor_size_byte(input_t)
+  ml.nnom\tensor_size_byte(input_t)
   ```
 
   **Реализация C:** [nnom_tensor.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=ru#line-33)
@@ -628,12 +628,12 @@ GenannLinearExample:
 | `t`, `ann`, `a`, `d`, `cell` | Тензор, сеть, набор данных или RNN-cell, ресурсы которых освобождаются. |
 | `p`, `size` | Освобождаемый блок либо требуемый размер нового блока в байтах. |
 
-- [`ml\delete_tensor`](../../docs/core_catalog/bindings/ml.lm2#L6639)
+- [`ml.delete_tensor`](../../docs/core_catalog/bindings/ml.lm2#L6639)
 
   **Форма вызова [`delete_tensor`](../../docs/core_catalog/bindings/ml.lm2#L6639):**
 
   ```lm2
-  ml\nnom\delete_tensor(input_t)
+  ml.nnom\delete_tensor(input_t)
   ```
 
   **Реализация C:** [nnom_tensor.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=ru#line-85)
@@ -646,14 +646,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\genann_free`](../../docs/core_catalog/bindings/ml.lm2#L398)
+- [`ml.genann_free`](../../docs/core_catalog/bindings/ml.lm2#L398)
 
   Освобождает memory, используемую ann.
 
   **Форма вызова [`genann_free`](../../docs/core_catalog/bindings/ml.lm2#L398):**
 
   ```lm2
-  ml\genann\genann_free(input_ann)
+  ml.genann\genann_free(input_ann)
   ```
 
   <a id="worked-capi_beec36282fb8680b"></a>
@@ -663,7 +663,7 @@ GenannLinearExample:
 
   ```lm2
   if: releasePending
-      ml\genann\genann_free(ann)
+      ml.genann\genann_free(ann)
       releasePending := 0
   ```
 
@@ -679,12 +679,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kann_data_free`](../../docs/core_catalog/bindings/ml.lm2#L1666)
+- [`ml.kann_data_free`](../../docs/core_catalog/bindings/ml.lm2#L1666)
 
   **Форма вызова [`kann_data_free`](../../docs/core_catalog/bindings/ml.lm2#L1666):**
 
   ```lm2
-  ml\kann\kann_data_free(input_d)
+  ml.kann\kann_data_free(input_d)
   ```
 
   **Реализация C:** [kann_data.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann_extra%2Fkann_data.c&lang=ru#line-100)
@@ -697,14 +697,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kann_delete`](../../docs/core_catalog/bindings/ml.lm2#L1685)
+- [`ml.kann_delete`](../../docs/core_catalog/bindings/ml.lm2#L1685)
 
   удалить сеть, созданную kann_new() или kann_layer_final()
 
   **Форма вызова [`kann_delete`](../../docs/core_catalog/bindings/ml.lm2#L1685):**
 
   ```lm2
-  ml\kann\kann_delete(input_a)
+  ml.kann\kann_delete(input_a)
   ```
 
   **Реализация C:** [kann.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-135)
@@ -717,14 +717,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kann_delete_unrolled`](../../docs/core_catalog/bindings/ml.lm2#L1691)
+- [`ml.kann_delete_unrolled`](../../docs/core_catalog/bindings/ml.lm2#L1691)
 
   удалить сеть, созданную kann_unroll()
 
   **Форма вызова [`kann_delete_unrolled`](../../docs/core_catalog/bindings/ml.lm2#L1691):**
 
   ```lm2
-  ml\kann\kann_delete_unrolled(input_a)
+  ml.kann\kann_delete_unrolled(input_a)
   ```
 
   **Реализация C:** [kann.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-128)
@@ -737,12 +737,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnom_free`](../../docs/core_catalog/bindings/ml.lm2#L5868)
+- [`ml.nnom_free`](../../docs/core_catalog/bindings/ml.lm2#L5868)
 
   **Форма вызова [`nnom_free`](../../docs/core_catalog/bindings/ml.lm2#L5868):**
 
   ```lm2
-  ml\nnom\nnom_free(input_p)
+  ml.nnom\nnom_free(input_p)
   ```
 
   **Реализация C:** [nnom.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-55)
@@ -755,12 +755,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnom_malloc`](../../docs/core_catalog/bindings/ml.lm2#L6683)
+- [`ml.nnom_malloc`](../../docs/core_catalog/bindings/ml.lm2#L6683)
 
   **Форма вызова [`nnom_malloc`](../../docs/core_catalog/bindings/ml.lm2#L6683):**
 
   ```lm2
-  ml\nnom\nnom_malloc(input_size)
+  ml.nnom\nnom_malloc(input_size)
   ```
 
   **Реализация C:** [nnom.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-36)
@@ -773,12 +773,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\simple_cell_free`](../../docs/core_catalog/bindings/ml.lm2#L6574)
+- [`ml.simple_cell_free`](../../docs/core_catalog/bindings/ml.lm2#L6574)
 
   **Форма вызова [`simple_cell_free`](../../docs/core_catalog/bindings/ml.lm2#L6574):**
 
   ```lm2
-  ml\nnom\simple_cell_free(input_cell)
+  ml.nnom\simple_cell_free(input_cell)
   ```
 
   **Реализация C:** [nnom_simple_cell.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_simple_cell.c&lang=ru#line-57)
@@ -791,12 +791,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\xtfree`](../../docs/core_catalog/bindings/ml.lm2#L7474)
+- [`ml.xtfree`](../../docs/core_catalog/bindings/ml.lm2#L7474)
 
   **Форма вызова [`xtfree`](../../docs/core_catalog/bindings/ml.lm2#L7474):**
 
   ```lm2
-  ml\tinn\xtfree(input_arg1)
+  ml.tinn\xtfree(input_arg1)
   ```
 
   **Реализация C:** [Tinn.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=ru#line-161)
@@ -817,14 +817,14 @@ GenannLinearExample:
 | `ann` | Сеть для сохранения; загрузка возвращает созданную сеть. |
 | `fn`, `path`, `fp`, `in`, `out` | Имя файла или открытый поток для чтения/записи модели и данных. |
 
-- [`ml\genann_read`](../../docs/core_catalog/bindings/ml.lm2#L379)
+- [`ml.genann_read`](../../docs/core_catalog/bindings/ml.lm2#L379)
 
   Создает ANN из файла, сохраненного с помощью genann_write.
 
   **Форма вызова [`genann_read`](../../docs/core_catalog/bindings/ml.lm2#L379):**
 
   ```lm2
-  ml\genann\genann_read(input_in)
+  ml.genann\genann_read(input_in)
   ```
 
   <a id="worked-capi_1065de2c0e707572"></a>
@@ -833,7 +833,7 @@ GenannLinearExample:
   Сохраним адрес, возвращённый `genann_read`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@ml\genann\genann ml\genann\genann_read(in)
+  address :@ml.genann\genann ml.genann\genann_read(in)
   hasAddress :int (address != 0)
   ```
 
@@ -849,14 +849,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\genann_write`](../../docs/core_catalog/bindings/ml.lm2#L368)
+- [`ml.genann_write`](../../docs/core_catalog/bindings/ml.lm2#L368)
 
   Спасает Анну.
 
   **Форма вызова [`genann_write`](../../docs/core_catalog/bindings/ml.lm2#L368):**
 
   ```lm2
-  ml\genann\genann_write(input_ann input_out)
+  ml.genann\genann_write(input_ann input_out)
   ```
 
   **Реализация C:** [genann.c:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-408)
@@ -869,12 +869,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kann_data_read`](../../docs/core_catalog/bindings/ml.lm2#L461)
+- [`ml.kann_data_read`](../../docs/core_catalog/bindings/ml.lm2#L461)
 
   **Форма вызова [`kann_data_read`](../../docs/core_catalog/bindings/ml.lm2#L461):**
 
   ```lm2
-  ml\kann\kann_data_read(input_fn)
+  ml.kann\kann_data_read(input_fn)
   ```
 
   **Реализация C:** [kann_data.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann_extra%2Fkann_data.c&lang=ru#line-15)
@@ -887,12 +887,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kann_load`](../../docs/core_catalog/bindings/ml.lm2#L470)
+- [`ml.kann_load`](../../docs/core_catalog/bindings/ml.lm2#L470)
 
   **Форма вызова [`kann_load`](../../docs/core_catalog/bindings/ml.lm2#L470):**
 
   ```lm2
-  ml\kann\kann_load(input_fn)
+  ml.kann\kann_load(input_fn)
   ```
 
   **Реализация C:** [kann.c:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-520)
@@ -905,12 +905,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kann_load_fp`](../../docs/core_catalog/bindings/ml.lm2#L1478)
+- [`ml.kann_load_fp`](../../docs/core_catalog/bindings/ml.lm2#L1478)
 
   **Форма вызова [`kann_load_fp`](../../docs/core_catalog/bindings/ml.lm2#L1478):**
 
   ```lm2
-  ml\kann\kann_load_fp(input_fp)
+  ml.kann\kann_load_fp(input_fp)
   ```
 
   **Реализация C:** [kann.c:496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-496)
@@ -923,12 +923,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kann_save`](../../docs/core_catalog/bindings/ml.lm2#L534)
+- [`ml.kann_save`](../../docs/core_catalog/bindings/ml.lm2#L534)
 
   **Форма вызова [`kann_save`](../../docs/core_catalog/bindings/ml.lm2#L534):**
 
   ```lm2
-  ml\kann\kann_save(input_fn input_ann)
+  ml.kann\kann_save(input_fn input_ann)
   ```
 
   **Реализация C:** [kann.c:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-488)
@@ -941,14 +941,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kann_save_fp`](../../docs/core_catalog/bindings/ml.lm2#L842)
+- [`ml.kann_save_fp`](../../docs/core_catalog/bindings/ml.lm2#L842)
 
   модель ввода-вывода
 
   **Форма вызова [`kann_save_fp`](../../docs/core_catalog/bindings/ml.lm2#L842):**
 
   ```lm2
-  ml\kann\kann_save_fp(input_fp input_ann)
+  ml.kann\kann_save_fp(input_fp input_ann)
   ```
 
   <details>
@@ -970,12 +970,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\xtload`](../../docs/core_catalog/bindings/ml.lm2#L7484)
+- [`ml.xtload`](../../docs/core_catalog/bindings/ml.lm2#L7484)
 
   **Форма вызова [`xtload`](../../docs/core_catalog/bindings/ml.lm2#L7484):**
 
   ```lm2
-  ml\tinn\xtload(input_path)
+  ml.tinn\xtload(input_path)
   ```
 
   **Реализация C:** [Tinn.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=ru#line-143)
@@ -988,12 +988,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\xtsave`](../../docs/core_catalog/bindings/ml.lm2#L7507)
+- [`ml.xtsave`](../../docs/core_catalog/bindings/ml.lm2#L7507)
 
   **Форма вызова [`xtsave`](../../docs/core_catalog/bindings/ml.lm2#L7507):**
 
   ```lm2
-  ml\tinn\xtsave(input_arg1 input_path)
+  ml.tinn\xtsave(input_arg1 input_path)
   ```
 
   **Реализация C:** [Tinn.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=ru#line-131)
@@ -1022,14 +1022,14 @@ GenannLinearExample:
 | `padding_top`, `padding_bottom`, `padding_left`, `padding_right`, `pad` | Число элементов на каждой границе при дополнении или обрезке изображения. |
 | `layer`, `config`, `axis` | Слой, его конфигурация и выбранная ось при преобразовании формы. |
 
-- [`ml\Concat`](../../docs/core_catalog/bindings/ml.lm2#L4057)
+- [`ml.Concat`](../../docs/core_catalog/bindings/ml.lm2#L4057)
 
   Для method concate требуется более одного входного модуля. дополнительный вход будет выделен в model.merge()
 
   **Форма вызова [`Concat`](../../docs/core_catalog/bindings/ml.lm2#L4057):**
 
   ```lm2
-  ml\nnom\Concat(input_axis)
+  ml.nnom\Concat(input_axis)
   ```
 
   <a id="worked-capi_cd38bc96115c1273"></a>
@@ -1038,7 +1038,7 @@ GenannLinearExample:
   Сохраним адрес, возвращённый `Concat`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@ml\nnom\nnom_layer_t ml\nnom\Concat(axis)
+  address :@ml.nnom\nnom_layer_t ml.nnom\Concat(axis)
   hasAddress :int (address != 0)
   ```
 
@@ -1054,14 +1054,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\Cropping`](../../docs/core_catalog/bindings/ml.lm2#L5796)
+- [`ml.Cropping`](../../docs/core_catalog/bindings/ml.lm2#L5796)
 
   Слой обрезки
 
   **Форма вызова [`Cropping`](../../docs/core_catalog/bindings/ml.lm2#L5796):**
 
   ```lm2
-  ml\nnom\Cropping(input_pad)
+  ml.nnom\Cropping(input_pad)
   ```
 
   **Реализация C:** [nnom_cropping.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_cropping.c&lang=ru#line-31)
@@ -1074,12 +1074,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\Flatten`](../../docs/core_catalog/bindings/ml.lm2#L5825)
+- [`ml.Flatten`](../../docs/core_catalog/bindings/ml.lm2#L5825)
 
   **Форма вызова [`Flatten`](../../docs/core_catalog/bindings/ml.lm2#L5825):**
 
   ```lm2
-  ml\nnom\Flatten()
+  ml.nnom\Flatten()
   ```
 
   **Реализация C:** [nnom_flatten.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_flatten.c&lang=ru#line-30)
@@ -1092,14 +1092,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\ZeroPadding`](../../docs/core_catalog/bindings/ml.lm2#L5802)
+- [`ml.ZeroPadding`](../../docs/core_catalog/bindings/ml.lm2#L5802)
 
   Нулевой слой заполнения
 
   **Форма вызова [`ZeroPadding`](../../docs/core_catalog/bindings/ml.lm2#L5802):**
 
   ```lm2
-  ml\nnom\ZeroPadding(input_pad)
+  ml.nnom\ZeroPadding(input_pad)
   ```
 
   **Реализация C:** [nnom_zero_padding.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_zero_padding.c&lang=ru#line-31)
@@ -1112,14 +1112,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\concat_build`](../../docs/core_catalog/bindings/ml.lm2#L6225)
+- [`ml.concat_build`](../../docs/core_catalog/bindings/ml.lm2#L6225)
 
   method
 
   **Форма вызова [`concat_build`](../../docs/core_catalog/bindings/ml.lm2#L6225):**
 
   ```lm2
-  ml\nnom\concat_build(input_layer)
+  ml.nnom\concat_build(input_layer)
   ```
 
   **Реализация C:** [nnom_concat.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_concat.c&lang=ru#line-66)
@@ -1132,12 +1132,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\concat_run`](../../docs/core_catalog/bindings/ml.lm2#L6230)
+- [`ml.concat_run`](../../docs/core_catalog/bindings/ml.lm2#L6230)
 
   **Форма вызова [`concat_run`](../../docs/core_catalog/bindings/ml.lm2#L6230):**
 
   ```lm2
-  ml\nnom\concat_run(input_layer)
+  ml.nnom\concat_run(input_layer)
   ```
 
   **Реализация C:** [nnom_concat.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_concat.c&lang=ru#line-149)
@@ -1150,14 +1150,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\concat_s`](../../docs/core_catalog/bindings/ml.lm2#L5879)
+- [`ml.concat_s`](../../docs/core_catalog/bindings/ml.lm2#L5879)
 
   API
 
   **Форма вызова [`concat_s`](../../docs/core_catalog/bindings/ml.lm2#L5879):**
 
   ```lm2
-  ml\nnom\concat_s(input_config)
+  ml.nnom\concat_s(input_config)
   ```
 
   **Реализация C:** [nnom_concat.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_concat.c&lang=ru#line-22)
@@ -1170,14 +1170,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\cropping_build`](../../docs/core_catalog/bindings/ml.lm2#L6263)
+- [`ml.cropping_build`](../../docs/core_catalog/bindings/ml.lm2#L6263)
 
   method
 
   **Форма вызова [`cropping_build`](../../docs/core_catalog/bindings/ml.lm2#L6263):**
 
   ```lm2
-  ml\nnom\cropping_build(input_layer)
+  ml.nnom\cropping_build(input_layer)
   ```
 
   **Реализация C:** [nnom_cropping.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_cropping.c&lang=ru#line-45)
@@ -1190,12 +1190,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\cropping_run`](../../docs/core_catalog/bindings/ml.lm2#L6268)
+- [`ml.cropping_run`](../../docs/core_catalog/bindings/ml.lm2#L6268)
 
   **Форма вызова [`cropping_run`](../../docs/core_catalog/bindings/ml.lm2#L6268):**
 
   ```lm2
-  ml\nnom\cropping_run(input_layer)
+  ml.nnom\cropping_run(input_layer)
   ```
 
   **Реализация C:** [nnom_cropping.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_cropping.c&lang=ru#line-69)
@@ -1208,14 +1208,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\cropping_s`](../../docs/core_catalog/bindings/ml.lm2#L5917)
+- [`ml.cropping_s`](../../docs/core_catalog/bindings/ml.lm2#L5917)
 
   API
 
   **Форма вызова [`cropping_s`](../../docs/core_catalog/bindings/ml.lm2#L5917):**
 
   ```lm2
-  ml\nnom\cropping_s(input_config)
+  ml.nnom\cropping_s(input_config)
   ```
 
   **Реализация C:** [nnom_cropping.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_cropping.c&lang=ru#line-22)
@@ -1228,14 +1228,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\flatten_build`](../../docs/core_catalog/bindings/ml.lm2#L6313)
+- [`ml.flatten_build`](../../docs/core_catalog/bindings/ml.lm2#L6313)
 
   method
 
   **Форма вызова [`flatten_build`](../../docs/core_catalog/bindings/ml.lm2#L6313):**
 
   ```lm2
-  ml\nnom\flatten_build(input_layer)
+  ml.nnom\flatten_build(input_layer)
   ```
 
   **Реализация C:** [nnom_flatten.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_flatten.c&lang=ru#line-63)
@@ -1248,12 +1248,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\flatten_run`](../../docs/core_catalog/bindings/ml.lm2#L6318)
+- [`ml.flatten_run`](../../docs/core_catalog/bindings/ml.lm2#L6318)
 
   **Форма вызова [`flatten_run`](../../docs/core_catalog/bindings/ml.lm2#L6318):**
 
   ```lm2
-  ml\nnom\flatten_run(input_layer)
+  ml.nnom\flatten_run(input_layer)
   ```
 
   **Реализация C:** [nnom_flatten.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_flatten.c&lang=ru#line-77)
@@ -1266,14 +1266,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\flatten_s`](../../docs/core_catalog/bindings/ml.lm2#L5940)
+- [`ml.flatten_s`](../../docs/core_catalog/bindings/ml.lm2#L5940)
 
   API
 
   **Форма вызова [`flatten_s`](../../docs/core_catalog/bindings/ml.lm2#L5940):**
 
   ```lm2
-  ml\nnom\flatten_s(input_config)
+  ml.nnom\flatten_s(input_config)
   ```
 
   **Реализация C:** [nnom_flatten.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_flatten.c&lang=ru#line-22)
@@ -1286,12 +1286,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_cropping_CHW_q15`](../../docs/core_catalog/bindings/ml.lm2#L4470)
+- [`ml.local_cropping_CHW_q15`](../../docs/core_catalog/bindings/ml.lm2#L4470)
 
   **Форма вызова [`local_cropping_CHW_q15`](../../docs/core_catalog/bindings/ml.lm2#L4470):**
 
   ```lm2
-  ml\nnom\local_cropping_CHW_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
+  ml.nnom\local_cropping_CHW_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
   ```
 
   **Реализация C:** [nnom_local_q15.c:985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-985)
@@ -1304,12 +1304,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_cropping_CHW_q7`](../../docs/core_catalog/bindings/ml.lm2#L4920)
+- [`ml.local_cropping_CHW_q7`](../../docs/core_catalog/bindings/ml.lm2#L4920)
 
   **Форма вызова [`local_cropping_CHW_q7`](../../docs/core_catalog/bindings/ml.lm2#L4920):**
 
   ```lm2
-  ml\nnom\local_cropping_CHW_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
+  ml.nnom\local_cropping_CHW_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
   ```
 
   **Реализация C:** [nnom_local.c:985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-985)
@@ -1322,12 +1322,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_cropping_HWC_q15`](../../docs/core_catalog/bindings/ml.lm2#L4485)
+- [`ml.local_cropping_HWC_q15`](../../docs/core_catalog/bindings/ml.lm2#L4485)
 
   **Форма вызова [`local_cropping_HWC_q15`](../../docs/core_catalog/bindings/ml.lm2#L4485):**
 
   ```lm2
-  ml\nnom\local_cropping_HWC_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
+  ml.nnom\local_cropping_HWC_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
   ```
 
   **Реализация C:** [nnom_local_q15.c:952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-952)
@@ -1340,12 +1340,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_cropping_HWC_q7`](../../docs/core_catalog/bindings/ml.lm2#L4935)
+- [`ml.local_cropping_HWC_q7`](../../docs/core_catalog/bindings/ml.lm2#L4935)
 
   **Форма вызова [`local_cropping_HWC_q7`](../../docs/core_catalog/bindings/ml.lm2#L4935):**
 
   ```lm2
-  ml\nnom\local_cropping_HWC_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
+  ml.nnom\local_cropping_HWC_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
   ```
 
   **Реализация C:** [nnom_local.c:952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-952)
@@ -1358,12 +1358,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_zero_padding_CHW_q15`](../../docs/core_catalog/bindings/ml.lm2#L4500)
+- [`ml.local_zero_padding_CHW_q15`](../../docs/core_catalog/bindings/ml.lm2#L4500)
 
   **Форма вызова [`local_zero_padding_CHW_q15`](../../docs/core_catalog/bindings/ml.lm2#L4500):**
 
   ```lm2
-  ml\nnom\local_zero_padding_CHW_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
+  ml.nnom\local_zero_padding_CHW_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
   ```
 
   **Реализация C:** [nnom_local_q15.c:909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-909)
@@ -1376,12 +1376,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_zero_padding_CHW_q7`](../../docs/core_catalog/bindings/ml.lm2#L4950)
+- [`ml.local_zero_padding_CHW_q7`](../../docs/core_catalog/bindings/ml.lm2#L4950)
 
   **Форма вызова [`local_zero_padding_CHW_q7`](../../docs/core_catalog/bindings/ml.lm2#L4950):**
 
   ```lm2
-  ml\nnom\local_zero_padding_CHW_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
+  ml.nnom\local_zero_padding_CHW_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
   ```
 
   **Реализация C:** [nnom_local.c:908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-908)
@@ -1394,12 +1394,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_zero_padding_HWC_q15`](../../docs/core_catalog/bindings/ml.lm2#L4515)
+- [`ml.local_zero_padding_HWC_q15`](../../docs/core_catalog/bindings/ml.lm2#L4515)
 
   **Форма вызова [`local_zero_padding_HWC_q15`](../../docs/core_catalog/bindings/ml.lm2#L4515):**
 
   ```lm2
-  ml\nnom\local_zero_padding_HWC_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
+  ml.nnom\local_zero_padding_HWC_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
   ```
 
   **Реализация C:** [nnom_local_q15.c:869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-869)
@@ -1412,12 +1412,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_zero_padding_HWC_q7`](../../docs/core_catalog/bindings/ml.lm2#L4965)
+- [`ml.local_zero_padding_HWC_q7`](../../docs/core_catalog/bindings/ml.lm2#L4965)
 
   **Форма вызова [`local_zero_padding_HWC_q7`](../../docs/core_catalog/bindings/ml.lm2#L4965):**
 
   ```lm2
-  ml\nnom\local_zero_padding_HWC_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
+  ml.nnom\local_zero_padding_HWC_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
   ```
 
   **Реализация C:** [nnom_local.c:868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-868)
@@ -1430,12 +1430,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\reshape_build`](../../docs/core_catalog/bindings/ml.lm2#L6362)
+- [`ml.reshape_build`](../../docs/core_catalog/bindings/ml.lm2#L6362)
 
   **Форма вызова [`reshape_build`](../../docs/core_catalog/bindings/ml.lm2#L6362):**
 
   ```lm2
-  ml\nnom\reshape_build(input_layer)
+  ml.nnom\reshape_build(input_layer)
   ```
 
   **Реализация C:** [nnom_reshape.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_reshape.c&lang=ru#line-59)
@@ -1448,7 +1448,7 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\reshape_free`](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_c71e432e90c94d8a)
+- [`ml.reshape_free`](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_c71e432e90c94d8a)
 
   **Форма вызова `reshape_free`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
@@ -1460,14 +1460,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\reshape_run`](../../docs/core_catalog/bindings/ml.lm2#L6368)
+- [`ml.reshape_run`](../../docs/core_catalog/bindings/ml.lm2#L6368)
 
   method
 
   **Форма вызова [`reshape_run`](../../docs/core_catalog/bindings/ml.lm2#L6368):**
 
   ```lm2
-  ml\nnom\reshape_run(input_layer)
+  ml.nnom\reshape_run(input_layer)
   ```
 
   **Реализация C:** [nnom_reshape.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_reshape.c&lang=ru#line-73)
@@ -1480,14 +1480,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\reshape_s`](../../docs/core_catalog/bindings/ml.lm2#L6072)
+- [`ml.reshape_s`](../../docs/core_catalog/bindings/ml.lm2#L6072)
 
   API
 
   **Форма вызова [`reshape_s`](../../docs/core_catalog/bindings/ml.lm2#L6072):**
 
   ```lm2
-  ml\nnom\reshape_s(input_config)
+  ml.nnom\reshape_s(input_config)
   ```
 
   **Реализация C:** [nnom_reshape.c:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_reshape.c&lang=ru#line-23)
@@ -1500,14 +1500,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\zero_padding_build`](../../docs/core_catalog/bindings/ml.lm2#L6429)
+- [`ml.zero_padding_build`](../../docs/core_catalog/bindings/ml.lm2#L6429)
 
   method
 
   **Форма вызова [`zero_padding_build`](../../docs/core_catalog/bindings/ml.lm2#L6429):**
 
   ```lm2
-  ml\nnom\zero_padding_build(input_layer)
+  ml.nnom\zero_padding_build(input_layer)
   ```
 
   **Реализация C:** [nnom_zero_padding.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_zero_padding.c&lang=ru#line-64)
@@ -1520,12 +1520,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\zero_padding_run`](../../docs/core_catalog/bindings/ml.lm2#L6434)
+- [`ml.zero_padding_run`](../../docs/core_catalog/bindings/ml.lm2#L6434)
 
   **Форма вызова [`zero_padding_run`](../../docs/core_catalog/bindings/ml.lm2#L6434):**
 
   ```lm2
-  ml\nnom\zero_padding_run(input_layer)
+  ml.nnom\zero_padding_run(input_layer)
   ```
 
   **Реализация C:** [nnom_zero_padding.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_zero_padding.c&lang=ru#line-87)
@@ -1538,14 +1538,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\zeropadding_s`](../../docs/core_catalog/bindings/ml.lm2#L6120)
+- [`ml.zeropadding_s`](../../docs/core_catalog/bindings/ml.lm2#L6120)
 
   API
 
   **Форма вызова [`zeropadding_s`](../../docs/core_catalog/bindings/ml.lm2#L6120):**
 
   ```lm2
-  ml\nnom\zeropadding_s(input_config)
+  ml.nnom\zeropadding_s(input_config)
   ```
 
   **Реализация C:** [nnom_zero_padding.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_zero_padding.c&lang=ru#line-22)
@@ -1568,12 +1568,12 @@ GenannLinearExample:
 | `dim_kernel_x`, `dim_kernel_y` | Коэффициенты повторения по ширине и высоте при upsampling. |
 | `bufferA` | Рабочая память low-level операции; размер соответствует выбранной форме q7/q15 и форме изображения. |
 
-- [`ml\local_up_sampling_q15_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4388)
+- [`ml.local_up_sampling_q15_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4388)
 
   **Форма вызова [`local_up_sampling_q15_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4388):**
 
   ```lm2
-  ml\nnom\local_up_sampling_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
+  ml.nnom\local_up_sampling_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
   ```
 
   **Реализация C:** [nnom_local_q15.c:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-386)
@@ -1586,12 +1586,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_up_sampling_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4403)
+- [`ml.local_up_sampling_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4403)
 
   **Форма вызова [`local_up_sampling_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4403):**
 
   ```lm2
-  ml\nnom\local_up_sampling_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
+  ml.nnom\local_up_sampling_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
   ```
 
   **Реализация C:** [nnom_local_q15.c:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-354)
@@ -1604,12 +1604,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_up_sampling_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4882)
+- [`ml.local_up_sampling_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4882)
 
   **Форма вызова [`local_up_sampling_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4882):**
 
   ```lm2
-  ml\nnom\local_up_sampling_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
+  ml.nnom\local_up_sampling_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
   ```
 
   **Реализация C:** [nnom_local.c:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-387)
@@ -1622,14 +1622,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_up_sampling_q7_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4898)
+- [`ml.local_up_sampling_q7_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4898)
 
   настроенное объединение образцов
 
   **Форма вызова [`local_up_sampling_q7_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4898):**
 
   ```lm2
-  ml\nnom\local_up_sampling_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
+  ml.nnom\local_up_sampling_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
   ```
 
   <a id="worked-capi_681bd15372495969"></a>
@@ -1639,7 +1639,7 @@ GenannLinearExample:
 
   ```lm2
   if: hasItem
-      ml\nnom\local_up_sampling_q7_HWC(Im_in dim_im_in_x dim_im_in_y ch_im_in dim_kernel_x dim_kernel_y dim_im_out_x dim_im_out_y bufferA Im_out)
+      ml.nnom\local_up_sampling_q7_HWC(Im_in dim_im_in_x dim_im_in_y ch_im_in dim_kernel_x dim_kernel_y dim_im_out_x dim_im_out_y bufferA Im_out)
       calls += 1
   ```
 
@@ -1668,12 +1668,12 @@ GenannLinearExample:
 | `out_shift`, `oshift` | Правый сдвиг результата для выбранного fixed-point масштаба. |
 | `layer`, `config` | Слой и его конфигурация в высокоуровневых формах. |
 
-- [`ml\Add`](../../docs/core_catalog/bindings/ml.lm2#L3997)
+- [`ml.Add`](../../docs/core_catalog/bindings/ml.lm2#L3997)
 
   **Форма вызова [`Add`](../../docs/core_catalog/bindings/ml.lm2#L3997):**
 
   ```lm2
-  ml\nnom\Add(input_oshift)
+  ml.nnom\Add(input_oshift)
   ```
 
   **Реализация C:** [nnom_matrix.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_matrix.c&lang=ru#line-54)
@@ -1686,12 +1686,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\Mult`](../../docs/core_catalog/bindings/ml.lm2#L4002)
+- [`ml.Mult`](../../docs/core_catalog/bindings/ml.lm2#L4002)
 
   **Форма вызова [`Mult`](../../docs/core_catalog/bindings/ml.lm2#L4002):**
 
   ```lm2
-  ml\nnom\Mult(input_oshift)
+  ml.nnom\Mult(input_oshift)
   ```
 
   **Реализация C:** [nnom_matrix.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_matrix.c&lang=ru#line-78)
@@ -1704,12 +1704,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\Sub`](../../docs/core_catalog/bindings/ml.lm2#L4007)
+- [`ml.Sub`](../../docs/core_catalog/bindings/ml.lm2#L4007)
 
   **Форма вызова [`Sub`](../../docs/core_catalog/bindings/ml.lm2#L4007):**
 
   ```lm2
-  ml\nnom\Sub(input_oshift)
+  ml.nnom\Sub(input_oshift)
   ```
 
   **Реализация C:** [nnom_matrix.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_matrix.c&lang=ru#line-66)
@@ -1722,12 +1722,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\add_run`](../../docs/core_catalog/bindings/ml.lm2#L6209)
+- [`ml.add_run`](../../docs/core_catalog/bindings/ml.lm2#L6209)
 
   **Форма вызова [`add_run`](../../docs/core_catalog/bindings/ml.lm2#L6209):**
 
   ```lm2
-  ml\nnom\add_run(input_layer)
+  ml.nnom\add_run(input_layer)
   ```
 
   **Реализация C:** [nnom_matrix.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_matrix.c&lang=ru#line-145)
@@ -1740,14 +1740,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\add_s`](../../docs/core_catalog/bindings/ml.lm2#L6027)
+- [`ml.add_s`](../../docs/core_catalog/bindings/ml.lm2#L6027)
 
   API
 
   **Форма вызова [`add_s`](../../docs/core_catalog/bindings/ml.lm2#L6027):**
 
   ```lm2
-  ml\nnom\add_s(input_config)
+  ml.nnom\add_s(input_config)
   ```
 
   <a id="worked-capi_198fe1634901afc1"></a>
@@ -1756,7 +1756,7 @@ GenannLinearExample:
   Сохраним адрес, возвращённый `add_s`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@ml\nnom\nnom_layer_t ml\nnom\add_s(config)
+  address :@ml.nnom\nnom_layer_t ml.nnom\add_s(config)
   hasAddress :int (address != 0)
   ```
 
@@ -1772,14 +1772,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\io_add_aux`](../../docs/core_catalog/bindings/ml.lm2#L6186)
+- [`ml.io_add_aux`](../../docs/core_catalog/bindings/ml.lm2#L6186)
 
   эта function предназначена для добавления нового IO к текущему инициированному входу IO, целевому IO, к выходу которого будет добавлен новый IO, новому IO.
 
   **Форма вызова [`io_add_aux`](../../docs/core_catalog/bindings/ml.lm2#L6186):**
 
   ```lm2
-  ml\nnom\io_add_aux(input_targeted_io)
+  ml.nnom\io_add_aux(input_targeted_io)
   ```
 
   **Реализация C:** [nnom_layers.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_layers.c&lang=ru#line-70)
@@ -1792,12 +1792,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kann_layer_layernorm`](../../docs/core_catalog/bindings/ml.lm2#L1498)
+- [`ml.kann_layer_layernorm`](../../docs/core_catalog/bindings/ml.lm2#L1498)
 
   **Форма вызова [`kann_layer_layernorm`](../../docs/core_catalog/bindings/ml.lm2#L1498):**
 
   ```lm2
-  ml\kann\kann_layer_layernorm(input_in)
+  ml.kann\kann_layer_layernorm(input_in)
   ```
 
   **Реализация C:** [kann.c:684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-684)
@@ -1810,12 +1810,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kann_layer_layernorm2`](../../docs/core_catalog/bindings/ml.lm2#L955)
+- [`ml.kann_layer_layernorm2`](../../docs/core_catalog/bindings/ml.lm2#L955)
 
   **Форма вызова [`kann_layer_layernorm2`](../../docs/core_catalog/bindings/ml.lm2#L955):**
 
   ```lm2
-  ml\kann\kann_layer_layernorm2(input_offset input_par input_in)
+  ml.kann\kann_layer_layernorm2(input_offset input_par input_in)
   ```
 
   **Реализация C:** [kann.c:586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-586)
@@ -1828,14 +1828,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_1_minor_z_q15`](../../docs/core_catalog/bindings/ml.lm2#L5454)
+- [`ml.local_1_minor_z_q15`](../../docs/core_catalog/bindings/ml.lm2#L5454)
 
   у = 1 - х
 
   **Форма вызова [`local_1_minor_z_q15`](../../docs/core_catalog/bindings/ml.lm2#L5454):**
 
   ```lm2
-  ml\nnom\local_1_minor_z_q15(input_src input_des input_dec_bit input_size)
+  ml.nnom\local_1_minor_z_q15(input_src input_des input_dec_bit input_size)
   ```
 
   **Реализация C:** [nnom_local_q15.c:1582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1582)
@@ -1848,14 +1848,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_add_q15`](../../docs/core_catalog/bindings/ml.lm2#L5419)
+- [`ml.local_add_q15`](../../docs/core_catalog/bindings/ml.lm2#L5419)
 
   добавить
 
   **Форма вызова [`local_add_q15`](../../docs/core_catalog/bindings/ml.lm2#L5419):**
 
   ```lm2
-  ml\nnom\local_add_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
+  ml.nnom\local_add_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
   ```
 
   **Реализация C:** [nnom_local_q15.c:1496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1496)
@@ -1868,14 +1868,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_add_q7`](../../docs/core_catalog/bindings/ml.lm2#L5591)
+- [`ml.local_add_q7`](../../docs/core_catalog/bindings/ml.lm2#L5591)
 
   добавить
 
   **Форма вызова [`local_add_q7`](../../docs/core_catalog/bindings/ml.lm2#L5591):**
 
   ```lm2
-  ml\nnom\local_add_q7(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
+  ml.nnom\local_add_q7(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
   ```
 
   **Реализация C:** [nnom_local.c:1552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1552)
@@ -1888,12 +1888,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_dot_q15`](../../docs/core_catalog/bindings/ml.lm2#L4669)
+- [`ml.local_dot_q15`](../../docs/core_catalog/bindings/ml.lm2#L4669)
 
   **Форма вызова [`local_dot_q15`](../../docs/core_catalog/bindings/ml.lm2#L4669):**
 
   ```lm2
-  ml\nnom\local_dot_q15(input_pV input_pM input_dim_vec input_num_of_rows input_out_shift input_pOut)
+  ml.nnom\local_dot_q15(input_pV input_pM input_dim_vec input_num_of_rows input_out_shift input_pOut)
   ```
 
   **Реализация C:** [nnom_local_q15.c:1016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1016)
@@ -1906,12 +1906,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_dot_q15_opt`](../../docs/core_catalog/bindings/ml.lm2#L4679)
+- [`ml.local_dot_q15_opt`](../../docs/core_catalog/bindings/ml.lm2#L4679)
 
   **Форма вызова [`local_dot_q15_opt`](../../docs/core_catalog/bindings/ml.lm2#L4679):**
 
   ```lm2
-  ml\nnom\local_dot_q15_opt(input_pV input_pM input_dim_vec input_num_of_rows input_out_shift input_pOut)
+  ml.nnom\local_dot_q15_opt(input_pV input_pM input_dim_vec input_num_of_rows input_out_shift input_pOut)
   ```
 
   **Реализация C:** [nnom_local_q15.c:1034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1034)
@@ -1924,12 +1924,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_dot_q7`](../../docs/core_catalog/bindings/ml.lm2#L5116)
+- [`ml.local_dot_q7`](../../docs/core_catalog/bindings/ml.lm2#L5116)
 
   **Форма вызова [`local_dot_q7`](../../docs/core_catalog/bindings/ml.lm2#L5116):**
 
   ```lm2
-  ml\nnom\local_dot_q7(input_pV input_pM input_dim_vec input_num_of_rows input_out_shift input_pOut)
+  ml.nnom\local_dot_q7(input_pV input_pM input_dim_vec input_num_of_rows input_out_shift input_pOut)
   ```
 
   **Реализация C:** [nnom_local.c:1120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1120)
@@ -1942,14 +1942,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_dot_q7_opt`](../../docs/core_catalog/bindings/ml.lm2#L5128)
+- [`ml.local_dot_q7_opt`](../../docs/core_catalog/bindings/ml.lm2#L5128)
 
   матрица точка, в качестве входных данных принимает переупорядоченный вес (подробнее см. Плотный слой. По сути, это плотный выбор без смещения)
 
   **Форма вызова [`local_dot_q7_opt`](../../docs/core_catalog/bindings/ml.lm2#L5128):**
 
   ```lm2
-  ml\nnom\local_dot_q7_opt(input_pV input_pM input_dim_vec input_num_of_rows input_out_shift input_pOut)
+  ml.nnom\local_dot_q7_opt(input_pV input_pM input_dim_vec input_num_of_rows input_out_shift input_pOut)
   ```
 
   **Реализация C:** [nnom_local.c:1016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1016)
@@ -1962,14 +1962,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_mult_q15`](../../docs/core_catalog/bindings/ml.lm2#L5429)
+- [`ml.local_mult_q15`](../../docs/core_catalog/bindings/ml.lm2#L5429)
 
   матричные операции q15
 
   **Форма вызова [`local_mult_q15`](../../docs/core_catalog/bindings/ml.lm2#L5429):**
 
   ```lm2
-  ml\nnom\local_mult_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
+  ml.nnom\local_mult_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
   ```
 
   **Реализация C:** [nnom_local_q15.c:1481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1481)
@@ -1982,14 +1982,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_mult_q7`](../../docs/core_catalog/bindings/ml.lm2#L5601)
+- [`ml.local_mult_q7`](../../docs/core_catalog/bindings/ml.lm2#L5601)
 
   матричные операции
 
   **Форма вызова [`local_mult_q7`](../../docs/core_catalog/bindings/ml.lm2#L5601):**
 
   ```lm2
-  ml\nnom\local_mult_q7(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
+  ml.nnom\local_mult_q7(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
   ```
 
   **Реализация C:** [nnom_local.c:1537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1537)
@@ -2002,14 +2002,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_multiple_add_q15`](../../docs/core_catalog/bindings/ml.lm2#L5352)
+- [`ml.local_multiple_add_q15`](../../docs/core_catalog/bindings/ml.lm2#L5352)
 
   матричная операция Q15
 
   **Форма вызова [`local_multiple_add_q15`](../../docs/core_catalog/bindings/ml.lm2#L5352):**
 
   ```lm2
-  ml\nnom\local_multiple_add_q15(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
+  ml.nnom\local_multiple_add_q15(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
   ```
 
   **Реализация C:** [nnom_local_q15.c:1527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1527)
@@ -2022,14 +2022,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_multiple_add_q7`](../../docs/core_catalog/bindings/ml.lm2#L5525)
+- [`ml.local_multiple_add_q7`](../../docs/core_catalog/bindings/ml.lm2#L5525)
 
   принять несколько блоков (>2) в качестве входных данных
 
   **Форма вызова [`local_multiple_add_q7`](../../docs/core_catalog/bindings/ml.lm2#L5525):**
 
   ```lm2
-  ml\nnom\local_multiple_add_q7(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
+  ml.nnom\local_multiple_add_q7(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
   ```
 
   **Реализация C:** [nnom_local.c:1584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1584)
@@ -2042,12 +2042,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_multiple_mult_q15`](../../docs/core_catalog/bindings/ml.lm2#L5362)
+- [`ml.local_multiple_mult_q15`](../../docs/core_catalog/bindings/ml.lm2#L5362)
 
   **Форма вызова [`local_multiple_mult_q15`](../../docs/core_catalog/bindings/ml.lm2#L5362):**
 
   ```lm2
-  ml\nnom\local_multiple_mult_q15(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
+  ml.nnom\local_multiple_mult_q15(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
   ```
 
   **Реализация C:** [nnom_local_q15.c:1545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1545)
@@ -2060,12 +2060,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_multiple_mult_q7`](../../docs/core_catalog/bindings/ml.lm2#L5535)
+- [`ml.local_multiple_mult_q7`](../../docs/core_catalog/bindings/ml.lm2#L5535)
 
   **Форма вызова [`local_multiple_mult_q7`](../../docs/core_catalog/bindings/ml.lm2#L5535):**
 
   ```lm2
-  ml\nnom\local_multiple_mult_q7(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
+  ml.nnom\local_multiple_mult_q7(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
   ```
 
   **Реализация C:** [nnom_local.c:1602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1602)
@@ -2078,12 +2078,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_multiple_sub_q15`](../../docs/core_catalog/bindings/ml.lm2#L5372)
+- [`ml.local_multiple_sub_q15`](../../docs/core_catalog/bindings/ml.lm2#L5372)
 
   **Форма вызова [`local_multiple_sub_q15`](../../docs/core_catalog/bindings/ml.lm2#L5372):**
 
   ```lm2
-  ml\nnom\local_multiple_sub_q15(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
+  ml.nnom\local_multiple_sub_q15(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
   ```
 
   **Реализация C:** [nnom_local_q15.c:1563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1563)
@@ -2096,12 +2096,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_multiple_sub_q7`](../../docs/core_catalog/bindings/ml.lm2#L5545)
+- [`ml.local_multiple_sub_q7`](../../docs/core_catalog/bindings/ml.lm2#L5545)
 
   **Форма вызова [`local_multiple_sub_q7`](../../docs/core_catalog/bindings/ml.lm2#L5545):**
 
   ```lm2
-  ml\nnom\local_multiple_sub_q7(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
+  ml.nnom\local_multiple_sub_q7(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
   ```
 
   **Реализация C:** [nnom_local.c:1620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1620)
@@ -2114,14 +2114,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_sub_q15`](../../docs/core_catalog/bindings/ml.lm2#L5439)
+- [`ml.local_sub_q15`](../../docs/core_catalog/bindings/ml.lm2#L5439)
 
   суб
 
   **Форма вызова [`local_sub_q15`](../../docs/core_catalog/bindings/ml.lm2#L5439):**
 
   ```lm2
-  ml\nnom\local_sub_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
+  ml.nnom\local_sub_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
   ```
 
   **Реализация C:** [nnom_local_q15.c:1511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1511)
@@ -2134,14 +2134,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_sub_q7`](../../docs/core_catalog/bindings/ml.lm2#L5611)
+- [`ml.local_sub_q7`](../../docs/core_catalog/bindings/ml.lm2#L5611)
 
   суб
 
   **Форма вызова [`local_sub_q7`](../../docs/core_catalog/bindings/ml.lm2#L5611):**
 
   ```lm2
-  ml\nnom\local_sub_q7(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
+  ml.nnom\local_sub_q7(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
   ```
 
   **Реализация C:** [nnom_local.c:1567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1567)
@@ -2154,12 +2154,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\mult_run`](../../docs/core_catalog/bindings/ml.lm2#L6352)
+- [`ml.mult_run`](../../docs/core_catalog/bindings/ml.lm2#L6352)
 
   **Форма вызова [`mult_run`](../../docs/core_catalog/bindings/ml.lm2#L6352):**
 
   ```lm2
-  ml\nnom\mult_run(input_layer)
+  ml.nnom\mult_run(input_layer)
   ```
 
   **Реализация C:** [nnom_matrix.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_matrix.c&lang=ru#line-209)
@@ -2172,12 +2172,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\mult_s`](../../docs/core_catalog/bindings/ml.lm2#L6032)
+- [`ml.mult_s`](../../docs/core_catalog/bindings/ml.lm2#L6032)
 
   **Форма вызова [`mult_s`](../../docs/core_catalog/bindings/ml.lm2#L6032):**
 
   ```lm2
-  ml\nnom\mult_s(input_config)
+  ml.nnom\mult_s(input_config)
   ```
 
   **Реализация C:** [nnom_matrix.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_matrix.c&lang=ru#line-46)
@@ -2190,14 +2190,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\prediction_summary`](../../docs/core_catalog/bindings/ml.lm2#L6518)
+- [`ml.prediction_summary`](../../docs/core_catalog/bindings/ml.lm2#L6518)
 
   эта function предназначена для печати сводки
 
   **Форма вызова [`prediction_summary`](../../docs/core_catalog/bindings/ml.lm2#L6518):**
 
   ```lm2
-  ml\nnom\prediction_summary(input_pre)
+  ml.nnom\prediction_summary(input_pre)
   ```
 
   **Реализация C:** [nnom_utils.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=ru#line-227)
@@ -2210,12 +2210,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\sub_run`](../../docs/core_catalog/bindings/ml.lm2#L6399)
+- [`ml.sub_run`](../../docs/core_catalog/bindings/ml.lm2#L6399)
 
   **Форма вызова [`sub_run`](../../docs/core_catalog/bindings/ml.lm2#L6399):**
 
   ```lm2
-  ml\nnom\sub_run(input_layer)
+  ml.nnom\sub_run(input_layer)
   ```
 
   **Реализация C:** [nnom_matrix.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_matrix.c&lang=ru#line-177)
@@ -2228,12 +2228,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\sub_s`](../../docs/core_catalog/bindings/ml.lm2#L6037)
+- [`ml.sub_s`](../../docs/core_catalog/bindings/ml.lm2#L6037)
 
   **Форма вызова [`sub_s`](../../docs/core_catalog/bindings/ml.lm2#L6037):**
 
   ```lm2
-  ml\nnom\sub_s(input_config)
+  ml.nnom\sub_s(input_config)
   ```
 
   **Реализация C:** [nnom_matrix.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_matrix.c&lang=ru#line-38)
@@ -2263,14 +2263,14 @@ GenannLinearExample:
 | `alpha`, `negative_slope`, `max`, `threshold` | Наклон отрицательной части ReLU, верхний предел и порог. |
 | `act`, `layer`, `tensor` | Объект activation, слой или тензор, к которому её применяют. |
 
-- [`ml\Activation`](../../docs/core_catalog/bindings/ml.lm2#L6143)
+- [`ml.Activation`](../../docs/core_catalog/bindings/ml.lm2#L6143)
 
   Активация
 
   **Форма вызова [`Activation`](../../docs/core_catalog/bindings/ml.lm2#L6143):**
 
   ```lm2
-  ml\nnom\Activation(input_act)
+  ml.nnom\Activation(input_act)
   ```
 
   **Реализация C:** [nnom_activation.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=ru#line-30)
@@ -2283,12 +2283,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\AdvReLU`](../../docs/core_catalog/bindings/ml.lm2#L3958)
+- [`ml.AdvReLU`](../../docs/core_catalog/bindings/ml.lm2#L3958)
 
   **Форма вызова [`AdvReLU`](../../docs/core_catalog/bindings/ml.lm2#L3958):**
 
   ```lm2
-  ml\nnom\AdvReLU(input_alpha input_max input_threshold)
+  ml.nnom\AdvReLU(input_alpha input_max input_threshold)
   ```
 
   **Реализация C:** [nnom_activation.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=ru#line-87)
@@ -2301,12 +2301,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\LeakyReLU`](../../docs/core_catalog/bindings/ml.lm2#L3976)
+- [`ml.LeakyReLU`](../../docs/core_catalog/bindings/ml.lm2#L3976)
 
   **Форма вызова [`LeakyReLU`](../../docs/core_catalog/bindings/ml.lm2#L3976):**
 
   ```lm2
-  ml\nnom\LeakyReLU(input_alpha)
+  ml.nnom\LeakyReLU(input_alpha)
   ```
 
   **Реализация C:** [nnom_activation.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=ru#line-76)
@@ -2319,12 +2319,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\ReLU`](../../docs/core_catalog/bindings/ml.lm2#L5845)
+- [`ml.ReLU`](../../docs/core_catalog/bindings/ml.lm2#L5845)
 
   **Форма вызова [`ReLU`](../../docs/core_catalog/bindings/ml.lm2#L5845):**
 
   ```lm2
-  ml\nnom\ReLU()
+  ml.nnom\ReLU()
   ```
 
   **Реализация C:** [nnom_activation.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=ru#line-65)
@@ -2337,12 +2337,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\Sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L4041)
+- [`ml.Sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L4041)
 
   **Форма вызова [`Sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L4041):**
 
   ```lm2
-  ml\nnom\Sigmoid(input_dec_bit)
+  ml.nnom\Sigmoid(input_dec_bit)
   ```
 
   **Реализация C:** [nnom_activation.c:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=ru#line-98)
@@ -2355,12 +2355,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\TanH`](../../docs/core_catalog/bindings/ml.lm2#L4046)
+- [`ml.TanH`](../../docs/core_catalog/bindings/ml.lm2#L4046)
 
   **Форма вызова [`TanH`](../../docs/core_catalog/bindings/ml.lm2#L4046):**
 
   ```lm2
-  ml\nnom\TanH(input_dec_bit)
+  ml.nnom\TanH(input_dec_bit)
   ```
 
   **Реализация C:** [nnom_activation.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=ru#line-109)
@@ -2373,12 +2373,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\act_adv_relu`](../../docs/core_catalog/bindings/ml.lm2#L3987)
+- [`ml.act_adv_relu`](../../docs/core_catalog/bindings/ml.lm2#L3987)
 
   **Форма вызова [`act_adv_relu`](../../docs/core_catalog/bindings/ml.lm2#L3987):**
 
   ```lm2
-  ml\nnom\act_adv_relu(input_negative_slope input_max input_threshold)
+  ml.nnom\act_adv_relu(input_negative_slope input_max input_threshold)
   ```
 
   **Реализация C:** [nnom_activation.c:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=ru#line-301)
@@ -2391,14 +2391,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\act_get_dec_bit`](../../docs/core_catalog/bindings/ml.lm2#L4239)
+- [`ml.act_get_dec_bit`](../../docs/core_catalog/bindings/ml.lm2#L4239)
 
   утилиты
 
   **Форма вызова [`act_get_dec_bit`](../../docs/core_catalog/bindings/ml.lm2#L4239):**
 
   ```lm2
-  ml\nnom\act_get_dec_bit(input_type input_dec_bit)
+  ml.nnom\act_get_dec_bit(input_type input_dec_bit)
   ```
 
   <a id="worked-capi_3a6ee1d1e020d8f3"></a>
@@ -2407,7 +2407,7 @@ GenannLinearExample:
   Сверим ответ `act_get_dec_bit` с контрольным значением `expected` того же типа.
 
   ```lm2
-  observed :int32_t ml\nnom\act_get_dec_bit(givenType dec_bit)
+  observed :int32_t ml.nnom\act_get_dec_bit(givenType dec_bit)
   matches :int (observed = expected)
   ```
 
@@ -2430,12 +2430,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\act_hard_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L4017)
+- [`ml.act_hard_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L4017)
 
   **Форма вызова [`act_hard_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L4017):**
 
   ```lm2
-  ml\nnom\act_hard_sigmoid(input_dec_bit)
+  ml.nnom\act_hard_sigmoid(input_dec_bit)
   ```
 
   **Реализация C:** [nnom_activation.c:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=ru#line-351)
@@ -2448,12 +2448,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\act_hard_tanh`](../../docs/core_catalog/bindings/ml.lm2#L4022)
+- [`ml.act_hard_tanh`](../../docs/core_catalog/bindings/ml.lm2#L4022)
 
   **Форма вызова [`act_hard_tanh`](../../docs/core_catalog/bindings/ml.lm2#L4022):**
 
   ```lm2
-  ml\nnom\act_hard_tanh(input_dec_bit)
+  ml.nnom\act_hard_tanh(input_dec_bit)
   ```
 
   **Реализация C:** [nnom_activation.c:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=ru#line-339)
@@ -2466,12 +2466,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\act_leaky_relu`](../../docs/core_catalog/bindings/ml.lm2#L3967)
+- [`ml.act_leaky_relu`](../../docs/core_catalog/bindings/ml.lm2#L3967)
 
   **Форма вызова [`act_leaky_relu`](../../docs/core_catalog/bindings/ml.lm2#L3967):**
 
   ```lm2
-  ml\nnom\act_leaky_relu(input_alpha)
+  ml.nnom\act_leaky_relu(input_alpha)
   ```
 
   **Реализация C:** [nnom_activation.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=ru#line-289)
@@ -2484,14 +2484,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\act_relu`](../../docs/core_catalog/bindings/ml.lm2#L5812)
+- [`ml.act_relu`](../../docs/core_catalog/bindings/ml.lm2#L5812)
 
   API активации Softmax не считается активацией в NNoM, Softmax находится на уровне API.
 
   **Форма вызова [`act_relu`](../../docs/core_catalog/bindings/ml.lm2#L5812):**
 
   ```lm2
-  ml\nnom\act_relu()
+  ml.nnom\act_relu()
   ```
 
   **Реализация C:** [nnom_activation.c:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=ru#line-278)
@@ -2504,12 +2504,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\act_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L4027)
+- [`ml.act_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L4027)
 
   **Форма вызова [`act_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L4027):**
 
   ```lm2
-  ml\nnom\act_sigmoid(input_dec_bit)
+  ml.nnom\act_sigmoid(input_dec_bit)
   ```
 
   **Реализация C:** [nnom_activation.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=ru#line-327)
@@ -2522,12 +2522,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\act_tanh`](../../docs/core_catalog/bindings/ml.lm2#L4032)
+- [`ml.act_tanh`](../../docs/core_catalog/bindings/ml.lm2#L4032)
 
   **Форма вызова [`act_tanh`](../../docs/core_catalog/bindings/ml.lm2#L4032):**
 
   ```lm2
-  ml\nnom\act_tanh(input_dec_bit)
+  ml.nnom\act_tanh(input_dec_bit)
   ```
 
   **Реализация C:** [nnom_activation.c:315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=ru#line-315)
@@ -2540,14 +2540,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\act_tensor_run`](../../docs/core_catalog/bindings/ml.lm2#L5199)
+- [`ml.act_tensor_run`](../../docs/core_catalog/bindings/ml.lm2#L5199)
 
   прямой API на тензоре
 
   **Форма вызова [`act_tensor_run`](../../docs/core_catalog/bindings/ml.lm2#L5199):**
 
   ```lm2
-  ml\nnom\act_tensor_run(input_act input_tensor)
+  ml.nnom\act_tensor_run(input_act input_tensor)
   ```
 
   <details>
@@ -2567,12 +2567,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\activation_function`](../../docs/core_catalog/bindings/ml.lm2#L72)
+- [`ml.activation_function`](../../docs/core_catalog/bindings/ml.lm2#L72)
 
   **Форма вызова [`activation_function`](../../docs/core_catalog/bindings/ml.lm2#L72):**
 
   ```lm2
-  ml\afan_neural_network\activation_function(input_x input_func)
+  ml.afan_neural_network\activation_function(input_x input_func)
   ```
 
   **Реализация C:** [neural_network.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-65)
@@ -2585,12 +2585,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\activation_function_derivative`](../../docs/core_catalog/bindings/ml.lm2#L78)
+- [`ml.activation_function_derivative`](../../docs/core_catalog/bindings/ml.lm2#L78)
 
   **Форма вызова [`activation_function_derivative`](../../docs/core_catalog/bindings/ml.lm2#L78):**
 
   ```lm2
-  ml\afan_neural_network\activation_function_derivative(input_x input_func)
+  ml.afan_neural_network\activation_function_derivative(input_x input_func)
   ```
 
   **Реализация C:** [neural_network.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-82)
@@ -2603,14 +2603,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\activation_run`](../../docs/core_catalog/bindings/ml.lm2#L6204)
+- [`ml.activation_run`](../../docs/core_catalog/bindings/ml.lm2#L6204)
 
   method
 
   **Форма вызова [`activation_run`](../../docs/core_catalog/bindings/ml.lm2#L6204):**
 
   ```lm2
-  ml\nnom\activation_run(input_layer)
+  ml.nnom\activation_run(input_layer)
   ```
 
   **Реализация C:** [nnom_activation.c:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=ru#line-132)
@@ -2623,12 +2623,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\genann_act_linear`](../../docs/core_catalog/bindings/ml.lm2#L298)
+- [`ml.genann_act_linear`](../../docs/core_catalog/bindings/ml.lm2#L298)
 
   **Форма вызова [`genann_act_linear`](../../docs/core_catalog/bindings/ml.lm2#L298):**
 
   ```lm2
-  ml\genann\genann_act_linear(input_ann input_a)
+  ml.genann\genann_act_linear(input_ann input_a)
   ```
 
   **Реализация C:** [genann.c:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-88)
@@ -2641,12 +2641,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\genann_act_relu`](../../docs/core_catalog/bindings/ml.lm2#L304)
+- [`ml.genann_act_relu`](../../docs/core_catalog/bindings/ml.lm2#L304)
 
   **Форма вызова [`genann_act_relu`](../../docs/core_catalog/bindings/ml.lm2#L304):**
 
   ```lm2
-  ml\genann\genann_act_relu(input_ann input_a)
+  ml.genann\genann_act_relu(input_ann input_a)
   ```
 
   **Реализация C:** [genann.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-100)
@@ -2659,12 +2659,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\genann_act_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L310)
+- [`ml.genann_act_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L310)
 
   **Форма вызова [`genann_act_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L310):**
 
   ```lm2
-  ml\genann\genann_act_sigmoid(input_ann input_a)
+  ml.genann\genann_act_sigmoid(input_ann input_a)
   ```
 
   **Реализация C:** [genann.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-58)
@@ -2677,12 +2677,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\genann_act_sigmoid_cached`](../../docs/core_catalog/bindings/ml.lm2#L316)
+- [`ml.genann_act_sigmoid_cached`](../../docs/core_catalog/bindings/ml.lm2#L316)
 
   **Форма вызова [`genann_act_sigmoid_cached`](../../docs/core_catalog/bindings/ml.lm2#L316):**
 
   ```lm2
-  ml\genann\genann_act_sigmoid_cached(input_ann input_a)
+  ml.genann\genann_act_sigmoid_cached(input_ann input_a)
   ```
 
   **Реализация C:** [genann.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-74)
@@ -2695,12 +2695,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\genann_act_tanh`](../../docs/core_catalog/bindings/ml.lm2#L322)
+- [`ml.genann_act_tanh`](../../docs/core_catalog/bindings/ml.lm2#L322)
 
   **Форма вызова [`genann_act_tanh`](../../docs/core_catalog/bindings/ml.lm2#L322):**
 
   ```lm2
-  ml\genann\genann_act_tanh(input_ann input_a)
+  ml.genann\genann_act_tanh(input_ann input_a)
   ```
 
   **Реализация C:** [genann.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-96)
@@ -2713,12 +2713,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\genann_act_threshold`](../../docs/core_catalog/bindings/ml.lm2#L328)
+- [`ml.genann_act_threshold`](../../docs/core_catalog/bindings/ml.lm2#L328)
 
   **Форма вызова [`genann_act_threshold`](../../docs/core_catalog/bindings/ml.lm2#L328):**
 
   ```lm2
-  ml\genann\genann_act_threshold(input_ann input_a)
+  ml.genann\genann_act_threshold(input_ann input_a)
   ```
 
   **Реализация C:** [genann.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-92)
@@ -2731,12 +2731,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\genann_init_sigmoid_lookup`](../../docs/core_catalog/bindings/ml.lm2#L388)
+- [`ml.genann_init_sigmoid_lookup`](../../docs/core_catalog/bindings/ml.lm2#L388)
 
   **Форма вызова [`genann_init_sigmoid_lookup`](../../docs/core_catalog/bindings/ml.lm2#L388):**
 
   ```lm2
-  ml\genann\genann_init_sigmoid_lookup(input_ann)
+  ml.genann\genann_init_sigmoid_lookup(input_ann)
   ```
 
   **Реализация C:** [genann.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-64)
@@ -2749,14 +2749,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_adv_relu_q15`](../../docs/core_catalog/bindings/ml.lm2#L5389)
+- [`ml.local_adv_relu_q15`](../../docs/core_catalog/bindings/ml.lm2#L5389)
 
   альфа в format q7 с dec_bit=7 max и порогом имеет тот же format Q с активацией
 
   **Форма вызова [`local_adv_relu_q15`](../../docs/core_catalog/bindings/ml.lm2#L5389):**
 
   ```lm2
-  ml\nnom\local_adv_relu_q15(input_data input_negative_slope input_max input_threshold input_size)
+  ml.nnom\local_adv_relu_q15(input_data input_negative_slope input_max input_threshold input_size)
   ```
 
   **Реализация C:** [nnom_local_q15.c:1424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1424)
@@ -2769,14 +2769,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_adv_relu_q7`](../../docs/core_catalog/bindings/ml.lm2#L5561)
+- [`ml.local_adv_relu_q7`](../../docs/core_catalog/bindings/ml.lm2#L5561)
 
   альфа в format q7 с dec_bit=7 max и порогом имеет тот же format Q с активацией
 
   **Форма вызова [`local_adv_relu_q7`](../../docs/core_catalog/bindings/ml.lm2#L5561):**
 
   ```lm2
-  ml\nnom\local_adv_relu_q7(input_data input_alpha input_max input_threshold input_size)
+  ml.nnom\local_adv_relu_q7(input_data input_alpha input_max input_threshold input_size)
   ```
 
   **Реализация C:** [nnom_local.c:1520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1520)
@@ -2789,14 +2789,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_hard_sigmoid_q15`](../../docs/core_catalog/bindings/ml.lm2#L5479)
+- [`ml.local_hard_sigmoid_q15`](../../docs/core_catalog/bindings/ml.lm2#L5479)
 
   жесткая сигмовидная, y=-1, если x < -2.5 y=1, если x > 2.5 в противном случае y = 0.2 * x + 0.5 (y=0.20315 * x + 0.5)
 
   **Форма вызова [`local_hard_sigmoid_q15`](../../docs/core_catalog/bindings/ml.lm2#L5479):**
 
   ```lm2
-  ml\nnom\local_hard_sigmoid_q15(input_data input_size input_dec_bit)
+  ml.nnom\local_hard_sigmoid_q15(input_data input_size input_dec_bit)
   ```
 
   **Реализация C:** [nnom_local_q15.c:1337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1337)
@@ -2809,14 +2809,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_hard_sigmoid_q7`](../../docs/core_catalog/bindings/ml.lm2#L5637)
+- [`ml.local_hard_sigmoid_q7`](../../docs/core_catalog/bindings/ml.lm2#L5637)
 
   жесткая сигмовидная, y=-1, если x < -2.5 y=1, если x > 2.5 в противном случае y = 0.2 * x + 0.5 (y=0.20315 * x + 0.5)
 
   **Форма вызова [`local_hard_sigmoid_q7`](../../docs/core_catalog/bindings/ml.lm2#L5637):**
 
   ```lm2
-  ml\nnom\local_hard_sigmoid_q7(input_data input_size input_dec_bit)
+  ml.nnom\local_hard_sigmoid_q7(input_data input_size input_dec_bit)
   ```
 
   **Реализация C:** [nnom_local.c:1363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1363)
@@ -2829,14 +2829,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_hard_tanh_q15`](../../docs/core_catalog/bindings/ml.lm2#L5487)
+- [`ml.local_hard_tanh_q15`](../../docs/core_catalog/bindings/ml.lm2#L5487)
 
   жесткий tanh y=-1, если x < -1 y=1, если x > 1, в противном случае y = x
 
   **Форма вызова [`local_hard_tanh_q15`](../../docs/core_catalog/bindings/ml.lm2#L5487):**
 
   ```lm2
-  ml\nnom\local_hard_tanh_q15(input_data input_size input_dec_bit)
+  ml.nnom\local_hard_tanh_q15(input_data input_size input_dec_bit)
   ```
 
   **Реализация C:** [nnom_local_q15.c:1361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1361)
@@ -2849,14 +2849,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_hard_tanh_q7`](../../docs/core_catalog/bindings/ml.lm2#L5645)
+- [`ml.local_hard_tanh_q7`](../../docs/core_catalog/bindings/ml.lm2#L5645)
 
   жесткий tanh y=-1, если x < -1 y=1, если x > 1, в противном случае y = x
 
   **Форма вызова [`local_hard_tanh_q7`](../../docs/core_catalog/bindings/ml.lm2#L5645):**
 
   ```lm2
-  ml\nnom\local_hard_tanh_q7(input_data input_size input_dec_bit)
+  ml.nnom\local_hard_tanh_q7(input_data input_size input_dec_bit)
   ```
 
   **Реализация C:** [nnom_local.c:1387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1387)
@@ -2869,14 +2869,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_leaky_relu_q15`](../../docs/core_catalog/bindings/ml.lm2#L5403)
+- [`ml.local_leaky_relu_q15`](../../docs/core_catalog/bindings/ml.lm2#L5403)
 
   альфа в format q7 с dec_bit=7
 
   **Форма вызова [`local_leaky_relu_q15`](../../docs/core_catalog/bindings/ml.lm2#L5403):**
 
   ```lm2
-  ml\nnom\local_leaky_relu_q15(input_data input_alpha input_size)
+  ml.nnom\local_leaky_relu_q15(input_data input_alpha input_size)
   ```
 
   **Реализация C:** [nnom_local_q15.c:1409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1409)
@@ -2889,14 +2889,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_leaky_relu_q7`](../../docs/core_catalog/bindings/ml.lm2#L5575)
+- [`ml.local_leaky_relu_q7`](../../docs/core_catalog/bindings/ml.lm2#L5575)
 
   дырявый релу
 
   **Форма вызова [`local_leaky_relu_q7`](../../docs/core_catalog/bindings/ml.lm2#L5575):**
 
   ```lm2
-  ml\nnom\local_leaky_relu_q7(input_data input_alpha input_size)
+  ml.nnom\local_leaky_relu_q7(input_data input_alpha input_size)
   ```
 
   <details>
@@ -2916,12 +2916,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_relu_q15`](../../docs/core_catalog/bindings/ml.lm2#L5465)
+- [`ml.local_relu_q15`](../../docs/core_catalog/bindings/ml.lm2#L5465)
 
   **Форма вызова [`local_relu_q15`](../../docs/core_catalog/bindings/ml.lm2#L5465):**
 
   ```lm2
-  ml\nnom\local_relu_q15(input_data input_size)
+  ml.nnom\local_relu_q15(input_data input_size)
   ```
 
   **Реализация C:** [nnom_local_q15.c:1397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1397)
@@ -2934,14 +2934,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_relu_q7`](../../docs/core_catalog/bindings/ml.lm2#L5623)
+- [`ml.local_relu_q7`](../../docs/core_catalog/bindings/ml.lm2#L5623)
 
   релю
 
   **Форма вызова [`local_relu_q7`](../../docs/core_catalog/bindings/ml.lm2#L5623):**
 
   ```lm2
-  ml\nnom\local_relu_q7(input_data input_size)
+  ml.nnom\local_relu_q7(input_data input_size)
   ```
 
   **Реализация C:** [nnom_local.c:1493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1493)
@@ -2954,12 +2954,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_sigmoid_q15`](../../docs/core_catalog/bindings/ml.lm2#L5500)
+- [`ml.local_sigmoid_q15`](../../docs/core_catalog/bindings/ml.lm2#L5500)
 
   **Форма вызова [`local_sigmoid_q15`](../../docs/core_catalog/bindings/ml.lm2#L5500):**
 
   ```lm2
-  ml\nnom\local_sigmoid_q15(input_data input_size input_int_width)
+  ml.nnom\local_sigmoid_q15(input_data input_size input_int_width)
   ```
 
   **Реализация C:** [nnom_local_q15.c:1470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1470)
@@ -2972,14 +2972,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_sigmoid_q7`](../../docs/core_catalog/bindings/ml.lm2#L5658)
+- [`ml.local_sigmoid_q7`](../../docs/core_catalog/bindings/ml.lm2#L5658)
 
   сигмовидная
 
   **Форма вызова [`local_sigmoid_q7`](../../docs/core_catalog/bindings/ml.lm2#L5658):**
 
   ```lm2
-  ml\nnom\local_sigmoid_q7(input_data input_size input_int_width)
+  ml.nnom\local_sigmoid_q7(input_data input_size input_int_width)
   ```
 
   **Реализация C:** [nnom_local.c:1423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1423)
@@ -2992,12 +2992,12 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_tanh_q15`](../../docs/core_catalog/bindings/ml.lm2#L5507)
+- [`ml.local_tanh_q15`](../../docs/core_catalog/bindings/ml.lm2#L5507)
 
   **Форма вызова [`local_tanh_q15`](../../docs/core_catalog/bindings/ml.lm2#L5507):**
 
   ```lm2
-  ml\nnom\local_tanh_q15(input_data input_size input_int_width)
+  ml.nnom\local_tanh_q15(input_data input_size input_int_width)
   ```
 
   **Реализация C:** [nnom_local_q15.c:1475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1475)
@@ -3010,14 +3010,14 @@ GenannLinearExample:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_tanh_q7`](../../docs/core_catalog/bindings/ml.lm2#L5666)
+- [`ml.local_tanh_q7`](../../docs/core_catalog/bindings/ml.lm2#L5666)
 
   Тань
 
   **Форма вызова [`local_tanh_q7`](../../docs/core_catalog/bindings/ml.lm2#L5666):**
 
   ```lm2
-  ml\nnom\local_tanh_q7(input_data input_size input_int_width)
+  ml.nnom\local_tanh_q7(input_data input_size input_int_width)
   ```
 
   **Реализация C:** [nnom_local.c:1456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1456)
@@ -3037,11 +3037,11 @@ GenannLinearExample:
 
 ```lm2
 LinearOutput:
-    const: network :@ml\genann\genann
+    const: network :@ml.genann\genann
     return: double
     run:
         signal :double 3.25
-        return: ml\genann\genann_act_linear(network signal)
+        return: ml.genann\genann_act_linear(network signal)
 ```
 
 Линейная функция сохраняет вход. На выходе останется 3,25 даже при значении выше единицы.
@@ -3061,12 +3061,12 @@ LinearOutput:
 | `vec_in`, `dim_vec`, `p_out` | Входной вектор из `dim_vec` элементов и выход такой же длины для softmax. |
 | `layer`, `config` | Слой нормализации и его параметры. |
 
-- [`ml\Softmax`](../../docs/core_catalog/bindings/ml.lm2#L5850)
+- [`ml.Softmax`](../../docs/core_catalog/bindings/ml.lm2#L5850)
 
   **Форма вызова [`Softmax`](../../docs/core_catalog/bindings/ml.lm2#L5850):**
 
   ```lm2
-  ml\nnom\Softmax()
+  ml.nnom\Softmax()
   ```
 
   **Реализация C:** [nnom_softmax.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_softmax.c&lang=ru#line-35)
@@ -3079,14 +3079,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_softmax_q15`](../../docs/core_catalog/bindings/ml.lm2#L4653)
+- [`ml.local_softmax_q15`](../../docs/core_catalog/bindings/ml.lm2#L4653)
 
   Этот softmax является копией реализации ARM CMSIS , поскольку он эффективен и написан на чистом C. исходная реализация: https://github.com/ARM-software/CMSIS_5/blob/develop/CMSIS/NN/Source/SoftmaxFunctions/arm_softmax_q15.c
 
   **Форма вызова [`local_softmax_q15`](../../docs/core_catalog/bindings/ml.lm2#L4653):**
 
   ```lm2
-  ml\nnom\local_softmax_q15(input_vec_in input_dim_vec input_p_out)
+  ml.nnom\local_softmax_q15(input_vec_in input_dim_vec input_p_out)
   ```
 
   **Реализация C:** [nnom_local_q15.c:1277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1277)
@@ -3099,12 +3099,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_softmax_q7`](../../docs/core_catalog/bindings/ml.lm2#L5100)
+- [`ml.local_softmax_q7`](../../docs/core_catalog/bindings/ml.lm2#L5100)
 
   **Форма вызова [`local_softmax_q7`](../../docs/core_catalog/bindings/ml.lm2#L5100):**
 
   ```lm2
-  ml\nnom\local_softmax_q7(input_vec_in input_dim_vec input_p_out)
+  ml.nnom\local_softmax_q7(input_vec_in input_dim_vec input_p_out)
   ```
 
   **Реализация C:** [nnom_local.c:1300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1300)
@@ -3117,12 +3117,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\softmax_build`](../../docs/core_catalog/bindings/ml.lm2#L6388)
+- [`ml.softmax_build`](../../docs/core_catalog/bindings/ml.lm2#L6388)
 
   **Форма вызова [`softmax_build`](../../docs/core_catalog/bindings/ml.lm2#L6388):**
 
   ```lm2
-  ml\nnom\softmax_build(input_layer)
+  ml.nnom\softmax_build(input_layer)
   ```
 
   **Реализация C:** [nnom_softmax.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_softmax.c&lang=ru#line-64)
@@ -3135,14 +3135,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\softmax_run`](../../docs/core_catalog/bindings/ml.lm2#L6394)
+- [`ml.softmax_run`](../../docs/core_catalog/bindings/ml.lm2#L6394)
 
   method
 
   **Форма вызова [`softmax_run`](../../docs/core_catalog/bindings/ml.lm2#L6394):**
 
   ```lm2
-  ml\nnom\softmax_run(input_layer)
+  ml.nnom\softmax_run(input_layer)
   ```
 
   **Реализация C:** [nnom_softmax.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_softmax.c&lang=ru#line-76)
@@ -3155,14 +3155,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\softmax_s`](../../docs/core_catalog/bindings/ml.lm2#L6096)
+- [`ml.softmax_s`](../../docs/core_catalog/bindings/ml.lm2#L6096)
 
   API
 
   **Форма вызова [`softmax_s`](../../docs/core_catalog/bindings/ml.lm2#L6096):**
 
   ```lm2
-  ml\nnom\softmax_s(input_config)
+  ml.nnom\softmax_s(input_config)
   ```
 
   <a id="worked-capi_894971cd637f7729"></a>
@@ -3171,7 +3171,7 @@ LinearOutput:
   Сохраним адрес, возвращённый `softmax_s`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@ml\nnom\nnom_layer_t ml\nnom\softmax_s(config)
+  address :@ml.nnom\nnom_layer_t ml.nnom\softmax_s(config)
   hasAddress :int (address != 0)
   ```
 
@@ -3192,14 +3192,14 @@ LinearOutput:
 
 **Аргументы:** `act`, `layer` — Объект activation или слой, выделенные ресурсы которого освобождаются.
 
-- [`ml\act_delete`](../../docs/core_catalog/bindings/ml.lm2#L6153)
+- [`ml.act_delete`](../../docs/core_catalog/bindings/ml.lm2#L6153)
 
   активация удаление
 
   **Форма вызова [`act_delete`](../../docs/core_catalog/bindings/ml.lm2#L6153):**
 
   ```lm2
-  ml\nnom\act_delete(input_act)
+  ml.nnom\act_delete(input_act)
   ```
 
   **Реализация C:** [nnom_activation.c:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=ru#line-119)
@@ -3212,14 +3212,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\activation_free`](../../docs/core_catalog/bindings/ml.lm2#L6198)
+- [`ml.activation_free`](../../docs/core_catalog/bindings/ml.lm2#L6198)
 
   активация принимает instance действия, который создается. поэтому он должен быть бесплатным при удалении активации. это callback в Layer->free
 
   **Форма вызова [`activation_free`](../../docs/core_catalog/bindings/ml.lm2#L6198):**
 
   ```lm2
-  ml\nnom\activation_free(input_layer)
+  ml.nnom\activation_free(input_layer)
   ```
 
   <a id="worked-capi_b56458dbcd3aa42c"></a>
@@ -3228,7 +3228,7 @@ LinearOutput:
   Вызовем `activation_free` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  observed :ml\nnom\nnom_status_t ml\nnom\activation_free(layer)
+  observed :ml.nnom\nnom_status_t ml.nnom\activation_free(layer)
   matched :int (observed = expectedStatus)
   ```
 
@@ -3262,12 +3262,12 @@ LinearOutput:
 | `bias`, `bias_shift`, `out_shift` | Смещения выходных каналов, их левый сдвиг и правый сдвиг результата. |
 | `bufferA` | Рабочая память выбранного low-level алгоритма. |
 
-- [`ml\AvgPool`](../../docs/core_catalog/bindings/ml.lm2#L4166)
+- [`ml.AvgPool`](../../docs/core_catalog/bindings/ml.lm2#L4166)
 
   **Форма вызова [`AvgPool`](../../docs/core_catalog/bindings/ml.lm2#L4166):**
 
   ```lm2
-  ml\nnom\AvgPool(input_k input_s input_pad_type)
+  ml.nnom\AvgPool(input_k input_s input_pad_type)
   ```
 
   **Реализация C:** [nnom_avgpool.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_avgpool.c&lang=ru#line-52)
@@ -3280,14 +3280,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\Conv2D`](../../docs/core_catalog/bindings/ml.lm2#L5715)
+- [`ml.Conv2D`](../../docs/core_catalog/bindings/ml.lm2#L5715)
 
   -- NN Конструкторы -- conv2d
 
   **Форма вызова [`Conv2D`](../../docs/core_catalog/bindings/ml.lm2#L5715):**
 
   ```lm2
-  ml\nnom\Conv2D(input_filters input_k input_s input_d input_pad_type input_w input_b)
+  ml.nnom\Conv2D(input_filters input_k input_s input_d input_pad_type input_w input_b)
   ```
 
   <details>
@@ -3307,14 +3307,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\Conv2DTrans`](../../docs/core_catalog/bindings/ml.lm2#L5727)
+- [`ml.Conv2DTrans`](../../docs/core_catalog/bindings/ml.lm2#L5727)
 
   deconv2d
 
   **Форма вызова [`Conv2DTrans`](../../docs/core_catalog/bindings/ml.lm2#L5727):**
 
   ```lm2
-  ml\nnom\Conv2DTrans(input_filters input_k input_s input_d input_pad_type input_w input_b)
+  ml.nnom\Conv2DTrans(input_filters input_k input_s input_d input_pad_type input_w input_b)
   ```
 
   **Реализация C:** [nnom_conv2d_trans.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d_trans.c&lang=ru#line-36)
@@ -3327,14 +3327,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\DW_Conv2D`](../../docs/core_catalog/bindings/ml.lm2#L5747)
+- [`ml.DW_Conv2D`](../../docs/core_catalog/bindings/ml.lm2#L5747)
 
   depthwise_convolution
 
   **Форма вызова [`DW_Conv2D`](../../docs/core_catalog/bindings/ml.lm2#L5747):**
 
   ```lm2
-  ml\nnom\DW_Conv2D(input_multiplier input_k input_s input_d input_pad_type input_w input_b)
+  ml.nnom\DW_Conv2D(input_multiplier input_k input_s input_d input_pad_type input_w input_b)
   ```
 
   **Реализация C:** [nnom_dw_conv2d.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_dw_conv2d.c&lang=ru#line-40)
@@ -3347,12 +3347,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\GlobalAvgPool`](../../docs/core_catalog/bindings/ml.lm2#L5830)
+- [`ml.GlobalAvgPool`](../../docs/core_catalog/bindings/ml.lm2#L5830)
 
   **Форма вызова [`GlobalAvgPool`](../../docs/core_catalog/bindings/ml.lm2#L5830):**
 
   ```lm2
-  ml\nnom\GlobalAvgPool()
+  ml.nnom\GlobalAvgPool()
   ```
 
   **Реализация C:** [nnom_global_pool.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_global_pool.c&lang=ru#line-72)
@@ -3365,12 +3365,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\GlobalMaxPool`](../../docs/core_catalog/bindings/ml.lm2#L5835)
+- [`ml.GlobalMaxPool`](../../docs/core_catalog/bindings/ml.lm2#L5835)
 
   **Форма вызова [`GlobalMaxPool`](../../docs/core_catalog/bindings/ml.lm2#L5835):**
 
   ```lm2
-  ml\nnom\GlobalMaxPool()
+  ml.nnom\GlobalMaxPool()
   ```
 
   **Реализация C:** [nnom_global_pool.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_global_pool.c&lang=ru#line-56)
@@ -3383,12 +3383,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\GlobalSumPool`](../../docs/core_catalog/bindings/ml.lm2#L5840)
+- [`ml.GlobalSumPool`](../../docs/core_catalog/bindings/ml.lm2#L5840)
 
   **Форма вызова [`GlobalSumPool`](../../docs/core_catalog/bindings/ml.lm2#L5840):**
 
   ```lm2
-  ml\nnom\GlobalSumPool()
+  ml.nnom\GlobalSumPool()
   ```
 
   **Реализация C:** [nnom_global_pool.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_global_pool.c&lang=ru#line-89)
@@ -3401,14 +3401,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\MaxPool`](../../docs/core_catalog/bindings/ml.lm2#L4174)
+- [`ml.MaxPool`](../../docs/core_catalog/bindings/ml.lm2#L4174)
 
   Объединение
 
   **Форма вызова [`MaxPool`](../../docs/core_catalog/bindings/ml.lm2#L4174):**
 
   ```lm2
-  ml\nnom\MaxPool(input_k input_s input_pad_type)
+  ml.nnom\MaxPool(input_k input_s input_pad_type)
   ```
 
   **Реализация C:** [nnom_maxpool.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_maxpool.c&lang=ru#line-50)
@@ -3421,12 +3421,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\SumPool`](../../docs/core_catalog/bindings/ml.lm2#L4181)
+- [`ml.SumPool`](../../docs/core_catalog/bindings/ml.lm2#L4181)
 
   **Форма вызова [`SumPool`](../../docs/core_catalog/bindings/ml.lm2#L4181):**
 
   ```lm2
-  ml\nnom\SumPool(input_k input_s input_pad_type)
+  ml.nnom\SumPool(input_k input_s input_pad_type)
   ```
 
   **Реализация C:** [nnom_sumpool.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_sumpool.c&lang=ru#line-46)
@@ -3439,12 +3439,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\avgpool_run`](../../docs/core_catalog/bindings/ml.lm2#L6219)
+- [`ml.avgpool_run`](../../docs/core_catalog/bindings/ml.lm2#L6219)
 
   **Форма вызова [`avgpool_run`](../../docs/core_catalog/bindings/ml.lm2#L6219):**
 
   ```lm2
-  ml\nnom\avgpool_run(input_layer)
+  ml.nnom\avgpool_run(input_layer)
   ```
 
   **Реализация C:** [nnom_avgpool.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_avgpool.c&lang=ru#line-82)
@@ -3457,14 +3457,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\avgpool_s`](../../docs/core_catalog/bindings/ml.lm2#L6048)
+- [`ml.avgpool_s`](../../docs/core_catalog/bindings/ml.lm2#L6048)
 
   API
 
   **Форма вызова [`avgpool_s`](../../docs/core_catalog/bindings/ml.lm2#L6048):**
 
   ```lm2
-  ml\nnom\avgpool_s(input_config)
+  ml.nnom\avgpool_s(input_config)
   ```
 
   **Реализация C:** [nnom_avgpool.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_avgpool.c&lang=ru#line-27)
@@ -3477,14 +3477,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\conv2d_run`](../../docs/core_catalog/bindings/ml.lm2#L6246)
+- [`ml.conv2d_run`](../../docs/core_catalog/bindings/ml.lm2#L6246)
 
   method
 
   **Форма вызова [`conv2d_run`](../../docs/core_catalog/bindings/ml.lm2#L6246):**
 
   ```lm2
-  ml\nnom\conv2d_run(input_layer)
+  ml.nnom\conv2d_run(input_layer)
   ```
 
   **Реализация C:** [nnom_conv2d.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d.c&lang=ru#line-250)
@@ -3497,14 +3497,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\conv2d_s`](../../docs/core_catalog/bindings/ml.lm2#L5891)
+- [`ml.conv2d_s`](../../docs/core_catalog/bindings/ml.lm2#L5891)
 
   API
 
   **Форма вызова [`conv2d_s`](../../docs/core_catalog/bindings/ml.lm2#L5891):**
 
   ```lm2
-  ml\nnom\conv2d_s(input_config)
+  ml.nnom\conv2d_s(input_config)
   ```
 
   <a id="worked-capi_0d261bbe71c3ffac"></a>
@@ -3513,7 +3513,7 @@ LinearOutput:
   Сохраним адрес, возвращённый `conv2d_s`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@ml\nnom\nnom_layer_t ml\nnom\conv2d_s(config)
+  address :@ml.nnom\nnom_layer_t ml.nnom\conv2d_s(config)
   hasAddress :int (address != 0)
   ```
 
@@ -3536,14 +3536,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\conv2d_trans_run`](../../docs/core_catalog/bindings/ml.lm2#L6257)
+- [`ml.conv2d_trans_run`](../../docs/core_catalog/bindings/ml.lm2#L6257)
 
   method
 
   **Форма вызова [`conv2d_trans_run`](../../docs/core_catalog/bindings/ml.lm2#L6257):**
 
   ```lm2
-  ml\nnom\conv2d_trans_run(input_layer)
+  ml.nnom\conv2d_trans_run(input_layer)
   ```
 
   **Реализация C:** [nnom_conv2d_trans.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d_trans.c&lang=ru#line-108)
@@ -3556,14 +3556,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\conv2d_trans_s`](../../docs/core_catalog/bindings/ml.lm2#L5898)
+- [`ml.conv2d_trans_s`](../../docs/core_catalog/bindings/ml.lm2#L5898)
 
   API
 
   **Форма вызова [`conv2d_trans_s`](../../docs/core_catalog/bindings/ml.lm2#L5898):**
 
   ```lm2
-  ml\nnom\conv2d_trans_s(input_config)
+  ml.nnom\conv2d_trans_s(input_config)
   ```
 
   **Реализация C:** [nnom_conv2d_trans.c:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d_trans.c&lang=ru#line-23)
@@ -3576,12 +3576,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\dw_conv2d_run`](../../docs/core_catalog/bindings/ml.lm2#L6307)
+- [`ml.dw_conv2d_run`](../../docs/core_catalog/bindings/ml.lm2#L6307)
 
   **Форма вызова [`dw_conv2d_run`](../../docs/core_catalog/bindings/ml.lm2#L6307):**
 
   ```lm2
-  ml\nnom\dw_conv2d_run(input_layer)
+  ml.nnom\dw_conv2d_run(input_layer)
   ```
 
   **Реализация C:** [nnom_dw_conv2d.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_dw_conv2d.c&lang=ru#line-95)
@@ -3594,14 +3594,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\dw_conv2d_s`](../../docs/core_catalog/bindings/ml.lm2#L5905)
+- [`ml.dw_conv2d_s`](../../docs/core_catalog/bindings/ml.lm2#L5905)
 
   API
 
   **Форма вызова [`dw_conv2d_s`](../../docs/core_catalog/bindings/ml.lm2#L5905):**
 
   ```lm2
-  ml\nnom\dw_conv2d_s(input_config)
+  ml.nnom\dw_conv2d_s(input_config)
   ```
 
   **Реализация C:** [nnom_dw_conv2d.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_dw_conv2d.c&lang=ru#line-27)
@@ -3614,12 +3614,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\global_avgpool_s`](../../docs/core_catalog/bindings/ml.lm2#L5951)
+- [`ml.global_avgpool_s`](../../docs/core_catalog/bindings/ml.lm2#L5951)
 
   **Форма вызова [`global_avgpool_s`](../../docs/core_catalog/bindings/ml.lm2#L5951):**
 
   ```lm2
-  ml\nnom\global_avgpool_s(input_config)
+  ml.nnom\global_avgpool_s(input_config)
   ```
 
   **Реализация C:** [nnom_global_pool.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_global_pool.c&lang=ru#line-33)
@@ -3632,14 +3632,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\global_maxpool_s`](../../docs/core_catalog/bindings/ml.lm2#L5958)
+- [`ml.global_maxpool_s`](../../docs/core_catalog/bindings/ml.lm2#L5958)
 
   API
 
   **Форма вызова [`global_maxpool_s`](../../docs/core_catalog/bindings/ml.lm2#L5958):**
 
   ```lm2
-  ml\nnom\global_maxpool_s(input_config)
+  ml.nnom\global_maxpool_s(input_config)
   ```
 
   **Реализация C:** [nnom_global_pool.c:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_global_pool.c&lang=ru#line-23)
@@ -3652,12 +3652,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\global_sumpool_s`](../../docs/core_catalog/bindings/ml.lm2#L5964)
+- [`ml.global_sumpool_s`](../../docs/core_catalog/bindings/ml.lm2#L5964)
 
   **Форма вызова [`global_sumpool_s`](../../docs/core_catalog/bindings/ml.lm2#L5964):**
 
   ```lm2
-  ml\nnom\global_sumpool_s(input_config)
+  ml.nnom\global_sumpool_s(input_config)
   ```
 
   **Реализация C:** [nnom_global_pool.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_global_pool.c&lang=ru#line-44)
@@ -3670,12 +3670,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kann_new_weight_conv1d`](../../docs/core_catalog/bindings/ml.lm2#L504)
+- [`ml.kann_new_weight_conv1d`](../../docs/core_catalog/bindings/ml.lm2#L504)
 
   **Форма вызова [`kann_new_weight_conv1d`](../../docs/core_catalog/bindings/ml.lm2#L504):**
 
   ```lm2
-  ml\kann\kann_new_weight_conv1d(input_n_out input_n_in input_kernel_len)
+  ml.kann\kann_new_weight_conv1d(input_n_out input_n_in input_kernel_len)
   ```
 
   **Реализация C:** [kann.c:673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-673)
@@ -3688,12 +3688,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kann_new_weight_conv2d`](../../docs/core_catalog/bindings/ml.lm2#L493)
+- [`ml.kann_new_weight_conv2d`](../../docs/core_catalog/bindings/ml.lm2#L493)
 
   **Форма вызова [`kann_new_weight_conv2d`](../../docs/core_catalog/bindings/ml.lm2#L493):**
 
   ```lm2
-  ml\kann\kann_new_weight_conv2d(input_n_out input_n_in input_k_row input_k_col)
+  ml.kann\kann_new_weight_conv2d(input_n_out input_n_in input_k_row input_k_col)
   ```
 
   **Реализация C:** [kann.c:672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-672)
@@ -3706,12 +3706,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_avepool_q15_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4306)
+- [`ml.local_avepool_q15_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4306)
 
   **Форма вызова [`local_avepool_q15_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4306):**
 
   ```lm2
-  ml\nnom\local_avepool_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
+  ml.nnom\local_avepool_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
   ```
 
   **Реализация C:** [nnom_local_q15.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-65)
@@ -3724,12 +3724,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_avepool_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4326)
+- [`ml.local_avepool_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4326)
 
   **Форма вызова [`local_avepool_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4326):**
 
   ```lm2
-  ml\nnom\local_avepool_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
+  ml.nnom\local_avepool_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
   ```
 
   **Реализация C:** [nnom_local_q15.c:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-21)
@@ -3742,12 +3742,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_avepool_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4757)
+- [`ml.local_avepool_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4757)
 
   **Форма вызова [`local_avepool_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4757):**
 
   ```lm2
-  ml\nnom\local_avepool_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
+  ml.nnom\local_avepool_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
   ```
 
   **Реализация C:** [nnom_local.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-67)
@@ -3760,14 +3760,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_avepool_q7_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4778)
+- [`ml.local_avepool_q7_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4778)
 
   Приведенные ниже function/таблицы частично изменены из CMSIS-NN lib https://github.com/ARM-software/CMSIS_5.
 
   **Форма вызова [`local_avepool_q7_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4778):**
 
   ```lm2
-  ml\nnom\local_avepool_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
+  ml.nnom\local_avepool_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
   ```
 
   **Реализация C:** [nnom_local.c:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-23)
@@ -3780,12 +3780,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_conv_trans_HWC_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4153)
+- [`ml.local_conv_trans_HWC_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4153)
 
   **Форма вызова [`local_conv_trans_HWC_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4153):**
 
   ```lm2
-  ml\nnom\local_conv_trans_HWC_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
+  ml.nnom\local_conv_trans_HWC_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
   ```
 
   **Реализация C:** [nnom_local_q15.c:604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-604)
@@ -3798,12 +3798,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_conv_trans_HWC_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4114)
+- [`ml.local_conv_trans_HWC_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4114)
 
   **Форма вызова [`local_conv_trans_HWC_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4114):**
 
   ```lm2
-  ml\nnom\local_conv_trans_HWC_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
+  ml.nnom\local_conv_trans_HWC_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
   ```
 
   **Реализация C:** [nnom_local.c:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-605)
@@ -3816,12 +3816,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_convolve_CHW_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4556)
+- [`ml.local_convolve_CHW_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4556)
 
   **Форма вызова [`local_convolve_CHW_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4556):**
 
   ```lm2
-  ml\nnom\local_convolve_CHW_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
+  ml.nnom\local_convolve_CHW_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
   ```
 
   **Реализация C:** [nnom_local_q15.c:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-497)
@@ -3834,12 +3834,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_convolve_CHW_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L5006)
+- [`ml.local_convolve_CHW_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L5006)
 
   **Форма вызова [`local_convolve_CHW_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L5006):**
 
   ```lm2
-  ml\nnom\local_convolve_CHW_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
+  ml.nnom\local_convolve_CHW_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
   ```
 
   **Реализация C:** [nnom_local.c:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-497)
@@ -3852,12 +3852,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_convolve_HWC_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4583)
+- [`ml.local_convolve_HWC_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4583)
 
   **Форма вызова [`local_convolve_HWC_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4583):**
 
   ```lm2
-  ml\nnom\local_convolve_HWC_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
+  ml.nnom\local_convolve_HWC_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
   ```
 
   **Реализация C:** [nnom_local_q15.c:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-420)
@@ -3870,12 +3870,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_convolve_HWC_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L5033)
+- [`ml.local_convolve_HWC_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L5033)
 
   **Форма вызова [`local_convolve_HWC_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L5033):**
 
   ```lm2
-  ml\nnom\local_convolve_HWC_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
+  ml.nnom\local_convolve_HWC_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
   ```
 
   **Реализация C:** [nnom_local.c:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-421)
@@ -3888,12 +3888,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_depthwise_separable_conv_CHW_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4610)
+- [`ml.local_depthwise_separable_conv_CHW_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4610)
 
   **Форма вызова [`local_depthwise_separable_conv_CHW_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4610):**
 
   ```lm2
-  ml\nnom\local_depthwise_separable_conv_CHW_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
+  ml.nnom\local_depthwise_separable_conv_CHW_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
   ```
 
   **Реализация C:** [nnom_local_q15.c:796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-796)
@@ -3906,12 +3906,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_depthwise_separable_conv_CHW_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L5060)
+- [`ml.local_depthwise_separable_conv_CHW_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L5060)
 
   **Форма вызова [`local_depthwise_separable_conv_CHW_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L5060):**
 
   ```lm2
-  ml\nnom\local_depthwise_separable_conv_CHW_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
+  ml.nnom\local_depthwise_separable_conv_CHW_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
   ```
 
   **Реализация C:** [nnom_local.c:794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-794)
@@ -3924,12 +3924,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_depthwise_separable_conv_HWC_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4637)
+- [`ml.local_depthwise_separable_conv_HWC_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4637)
 
   **Форма вызова [`local_depthwise_separable_conv_HWC_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4637):**
 
   ```lm2
-  ml\nnom\local_depthwise_separable_conv_HWC_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
+  ml.nnom\local_depthwise_separable_conv_HWC_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
   ```
 
   **Реализация C:** [nnom_local_q15.c:724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-724)
@@ -3942,12 +3942,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_depthwise_separable_conv_HWC_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L5087)
+- [`ml.local_depthwise_separable_conv_HWC_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L5087)
 
   **Форма вызова [`local_depthwise_separable_conv_HWC_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L5087):**
 
   ```lm2
-  ml\nnom\local_depthwise_separable_conv_HWC_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
+  ml.nnom\local_depthwise_separable_conv_HWC_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
   ```
 
   **Реализация C:** [nnom_local.c:722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-722)
@@ -3960,12 +3960,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_maxpool_q15_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4429)
+- [`ml.local_maxpool_q15_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4429)
 
   **Форма вызова [`local_maxpool_q15_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4429):**
 
   ```lm2
-  ml\nnom\local_maxpool_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
+  ml.nnom\local_maxpool_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
   ```
 
   **Реализация C:** [nnom_local_q15.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-156)
@@ -3978,12 +3978,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_maxpool_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4448)
+- [`ml.local_maxpool_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4448)
 
   **Форма вызова [`local_maxpool_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4448):**
 
   ```lm2
-  ml\nnom\local_maxpool_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
+  ml.nnom\local_maxpool_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
   ```
 
   **Реализация C:** [nnom_local_q15.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-112)
@@ -3996,12 +3996,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_maxpool_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4803)
+- [`ml.local_maxpool_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4803)
 
   **Форма вызова [`local_maxpool_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4803):**
 
   ```lm2
-  ml\nnom\local_maxpool_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
+  ml.nnom\local_maxpool_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
   ```
 
   **Реализация C:** [nnom_local.c:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-158)
@@ -4014,14 +4014,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_maxpool_q7_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4823)
+- [`ml.local_maxpool_q7_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4823)
 
   изменено из CMSIS-NN test_ref
 
   **Форма вызова [`local_maxpool_q7_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4823):**
 
   ```lm2
-  ml\nnom\local_maxpool_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
+  ml.nnom\local_maxpool_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
   ```
 
   **Реализация C:** [nnom_local.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-114)
@@ -4034,12 +4034,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_sumpool_q15_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4346)
+- [`ml.local_sumpool_q15_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4346)
 
   **Форма вызова [`local_sumpool_q15_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4346):**
 
   ```lm2
-  ml\nnom\local_sumpool_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
+  ml.nnom\local_sumpool_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
   ```
 
   **Реализация C:** [nnom_local_q15.c:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-277)
@@ -4052,12 +4052,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_sumpool_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4366)
+- [`ml.local_sumpool_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4366)
 
   **Форма вызова [`local_sumpool_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4366):**
 
   ```lm2
-  ml\nnom\local_sumpool_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
+  ml.nnom\local_sumpool_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
   ```
 
   **Реализация C:** [nnom_local_q15.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-203)
@@ -4070,12 +4070,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_sumpool_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4842)
+- [`ml.local_sumpool_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4842)
 
   **Форма вызова [`local_sumpool_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4842):**
 
   ```lm2
-  ml\nnom\local_sumpool_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
+  ml.nnom\local_sumpool_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
   ```
 
   **Реализация C:** [nnom_local.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-279)
@@ -4088,12 +4088,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_sumpool_q7_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4861)
+- [`ml.local_sumpool_q7_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4861)
 
   **Форма вызова [`local_sumpool_q7_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4861):**
 
   ```lm2
-  ml\nnom\local_sumpool_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
+  ml.nnom\local_sumpool_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
   ```
 
   **Реализация C:** [nnom_local.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-206)
@@ -4106,12 +4106,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\maxpool_run`](../../docs/core_catalog/bindings/ml.lm2#L6347)
+- [`ml.maxpool_run`](../../docs/core_catalog/bindings/ml.lm2#L6347)
 
   **Форма вызова [`maxpool_run`](../../docs/core_catalog/bindings/ml.lm2#L6347):**
 
   ```lm2
-  ml\nnom\maxpool_run(input_layer)
+  ml.nnom\maxpool_run(input_layer)
   ```
 
   **Реализация C:** [nnom_maxpool.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_maxpool.c&lang=ru#line-134)
@@ -4124,14 +4124,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\maxpool_s`](../../docs/core_catalog/bindings/ml.lm2#L6054)
+- [`ml.maxpool_s`](../../docs/core_catalog/bindings/ml.lm2#L6054)
 
   API
 
   **Форма вызова [`maxpool_s`](../../docs/core_catalog/bindings/ml.lm2#L6054):**
 
   ```lm2
-  ml\nnom\maxpool_s(input_config)
+  ml.nnom\maxpool_s(input_config)
   ```
 
   **Реализация C:** [nnom_maxpool.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_maxpool.c&lang=ru#line-27)
@@ -4144,14 +4144,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\sumpool_run`](../../docs/core_catalog/bindings/ml.lm2#L6411)
+- [`ml.sumpool_run`](../../docs/core_catalog/bindings/ml.lm2#L6411)
 
   объединение сумм, format Q с динамическим изменением, должен использоваться на последнем уровне перед softmax в текущей версии
 
   **Форма вызова [`sumpool_run`](../../docs/core_catalog/bindings/ml.lm2#L6411):**
 
   ```lm2
-  ml\nnom\sumpool_run(input_layer)
+  ml.nnom\sumpool_run(input_layer)
   ```
 
   **Реализация C:** [nnom_sumpool.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_sumpool.c&lang=ru#line-73)
@@ -4164,14 +4164,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\sumpool_s`](../../docs/core_catalog/bindings/ml.lm2#L6060)
+- [`ml.sumpool_s`](../../docs/core_catalog/bindings/ml.lm2#L6060)
 
   API
 
   **Форма вызова [`sumpool_s`](../../docs/core_catalog/bindings/ml.lm2#L6060):**
 
   ```lm2
-  ml\nnom\sumpool_s(input_config)
+  ml.nnom\sumpool_s(input_config)
   ```
 
   **Реализация C:** [nnom_sumpool.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_sumpool.c&lang=ru#line-22)
@@ -4193,12 +4193,12 @@ LinearOutput:
 | `n_flt`, `filter_size`, `k_size`, `k_rows`, `k_cols`, `input_length` | Число фильтров, размеры ядра и длина входа. |
 | `stride`, `stride_r`, `stride_c`, `padding`, `pad`, `pad_r`, `pad_c`, `dilation` | Шаг, дополнение границ и dilation по соответствующим осям. |
 
-- [`ml\avgpool_build`](../../docs/core_catalog/bindings/ml.lm2#L6214)
+- [`ml.avgpool_build`](../../docs/core_catalog/bindings/ml.lm2#L6214)
 
   **Форма вызова [`avgpool_build`](../../docs/core_catalog/bindings/ml.lm2#L6214):**
 
   ```lm2
-  ml\nnom\avgpool_build(input_layer)
+  ml.nnom\avgpool_build(input_layer)
   ```
 
   **Реализация C:** [nnom_avgpool.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_avgpool.c&lang=ru#line-65)
@@ -4211,7 +4211,7 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\avgpooling_build`](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_700b76a322c16251)
+- [`ml.avgpooling_build`](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_700b76a322c16251)
 
   method
 
@@ -4225,12 +4225,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\conv2d_build`](../../docs/core_catalog/bindings/ml.lm2#L6235)
+- [`ml.conv2d_build`](../../docs/core_catalog/bindings/ml.lm2#L6235)
 
   **Форма вызова [`conv2d_build`](../../docs/core_catalog/bindings/ml.lm2#L6235):**
 
   ```lm2
-  ml\nnom\conv2d_build(input_layer)
+  ml.nnom\conv2d_build(input_layer)
   ```
 
   **Реализация C:** [nnom_conv2d.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d.c&lang=ru#line-196)
@@ -4243,12 +4243,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\conv2d_trans_build`](../../docs/core_catalog/bindings/ml.lm2#L6251)
+- [`ml.conv2d_trans_build`](../../docs/core_catalog/bindings/ml.lm2#L6251)
 
   **Форма вызова [`conv2d_trans_build`](../../docs/core_catalog/bindings/ml.lm2#L6251):**
 
   ```lm2
-  ml\nnom\conv2d_trans_build(input_layer)
+  ml.nnom\conv2d_trans_build(input_layer)
   ```
 
   **Реализация C:** [nnom_conv2d_trans.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d_trans.c&lang=ru#line-60)
@@ -4261,14 +4261,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\conv_output_length`](../../docs/core_catalog/bindings/ml.lm2#L5764)
+- [`ml.conv_output_length`](../../docs/core_catalog/bindings/ml.lm2#L5764)
 
   утилиты
 
   **Форма вызова [`conv_output_length`](../../docs/core_catalog/bindings/ml.lm2#L5764):**
 
   ```lm2
-  ml\nnom\conv_output_length(input_input_length input_filter_size input_padding input_stride input_dilation)
+  ml.nnom\conv_output_length(input_input_length input_filter_size input_padding input_stride input_dilation)
   ```
 
   <a id="worked-capi_032f6e5c78f77aff"></a>
@@ -4277,7 +4277,7 @@ LinearOutput:
   Сравним результат `conv_output_length` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :uint32_t ml\nnom\conv_output_length(input_length filter_size padding stride dilation)
+  measured :uint32_t ml.nnom\conv_output_length(input_length filter_size padding stride dilation)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -4301,14 +4301,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\conv_trans_output_length`](../../docs/core_catalog/bindings/ml.lm2#L5774)
+- [`ml.conv_trans_output_length`](../../docs/core_catalog/bindings/ml.lm2#L5774)
 
   утилиты
 
   **Форма вызова [`conv_trans_output_length`](../../docs/core_catalog/bindings/ml.lm2#L5774):**
 
   ```lm2
-  ml\nnom\conv_trans_output_length(input_input_length input_filter_size input_padding input_stride input_dilation)
+  ml.nnom\conv_trans_output_length(input_input_length input_filter_size input_padding input_stride input_dilation)
   ```
 
   <details>
@@ -4329,14 +4329,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\dw_conv2d_build`](../../docs/core_catalog/bindings/ml.lm2#L6302)
+- [`ml.dw_conv2d_build`](../../docs/core_catalog/bindings/ml.lm2#L6302)
 
   method
 
   **Форма вызова [`dw_conv2d_build`](../../docs/core_catalog/bindings/ml.lm2#L6302):**
 
   ```lm2
-  ml\nnom\dw_conv2d_build(input_layer)
+  ml.nnom\dw_conv2d_build(input_layer)
   ```
 
   **Реализация C:** [nnom_dw_conv2d.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_dw_conv2d.c&lang=ru#line-53)
@@ -4349,14 +4349,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\global_pool_build`](../../docs/core_catalog/bindings/ml.lm2#L6324)
+- [`ml.global_pool_build`](../../docs/core_catalog/bindings/ml.lm2#L6324)
 
   method
 
   **Форма вызова [`global_pool_build`](../../docs/core_catalog/bindings/ml.lm2#L6324):**
 
   ```lm2
-  ml\nnom\global_pool_build(input_layer)
+  ml.nnom\global_pool_build(input_layer)
   ```
 
   **Реализация C:** [nnom_global_pool.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_global_pool.c&lang=ru#line-106)
@@ -4369,12 +4369,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kann_layer_conv1d`](../../docs/core_catalog/bindings/ml.lm2#L1127)
+- [`ml.kann_layer_conv1d`](../../docs/core_catalog/bindings/ml.lm2#L1127)
 
   **Форма вызова [`kann_layer_conv1d`](../../docs/core_catalog/bindings/ml.lm2#L1127):**
 
   ```lm2
-  ml\kann\kann_layer_conv1d(input_in input_n_flt input_k_size input_stride input_pad)
+  ml.kann\kann_layer_conv1d(input_in input_n_flt input_k_size input_stride input_pad)
   ```
 
   **Реализация C:** [kann.c:756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-756)
@@ -4387,12 +4387,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kann_layer_conv2d`](../../docs/core_catalog/bindings/ml.lm2#L1167)
+- [`ml.kann_layer_conv2d`](../../docs/core_catalog/bindings/ml.lm2#L1167)
 
   **Форма вызова [`kann_layer_conv2d`](../../docs/core_catalog/bindings/ml.lm2#L1167):**
 
   ```lm2
-  ml\kann\kann_layer_conv2d(input_in input_n_flt input_k_rows input_k_cols input_stride_r input_stride_c input_pad_r input_pad_c)
+  ml.kann\kann_layer_conv2d(input_in input_n_flt input_k_rows input_k_cols input_stride_r input_stride_c input_pad_r input_pad_c)
   ```
 
   **Реализация C:** [kann.c:749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-749)
@@ -4405,14 +4405,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\maxpool_build`](../../docs/core_catalog/bindings/ml.lm2#L6342)
+- [`ml.maxpool_build`](../../docs/core_catalog/bindings/ml.lm2#L6342)
 
   method
 
   **Форма вызова [`maxpool_build`](../../docs/core_catalog/bindings/ml.lm2#L6342):**
 
   ```lm2
-  ml\nnom\maxpool_build(input_layer)
+  ml.nnom\maxpool_build(input_layer)
   ```
 
   **Реализация C:** [nnom_maxpool.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_maxpool.c&lang=ru#line-101)
@@ -4425,14 +4425,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\sumpool_build`](../../docs/core_catalog/bindings/ml.lm2#L6405)
+- [`ml.sumpool_build`](../../docs/core_catalog/bindings/ml.lm2#L6405)
 
   method
 
   **Форма вызова [`sumpool_build`](../../docs/core_catalog/bindings/ml.lm2#L6405):**
 
   ```lm2
-  ml\nnom\sumpool_build(input_layer)
+  ml.nnom\sumpool_build(input_layer)
   ```
 
   **Реализация C:** [nnom_sumpool.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_sumpool.c&lang=ru#line-60)
@@ -4450,12 +4450,12 @@ LinearOutput:
 
 **Аргументы:** `layer` — Слой свёртки, рабочая память которого освобождается.
 
-- [`ml\conv2d_free`](../../docs/core_catalog/bindings/ml.lm2#L6240)
+- [`ml.conv2d_free`](../../docs/core_catalog/bindings/ml.lm2#L6240)
 
   **Форма вызова [`conv2d_free`](../../docs/core_catalog/bindings/ml.lm2#L6240):**
 
   ```lm2
-  ml\nnom\conv2d_free(input_layer)
+  ml.nnom\conv2d_free(input_layer)
   ```
 
   <a id="worked-capi_ca165b49f3865489"></a>
@@ -4464,7 +4464,7 @@ LinearOutput:
   Вызовем `conv2d_free` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  observed :ml\nnom\nnom_status_t ml\nnom\conv2d_free(layer)
+  observed :ml.nnom\nnom_status_t ml.nnom\conv2d_free(layer)
   matched :int (observed = expectedStatus)
   ```
 
@@ -4489,14 +4489,14 @@ LinearOutput:
 | `in`, `h0`, `n1`, `rnn_flag` | Входной узел, начальное скрытое состояние, число нейронов и режим рекуррентной обработки. |
 | `offset`, `par` | Смещение и массив параметров при построении слоя из существующих весов. |
 
-- [`ml\gru_cell_build`](../../docs/core_catalog/bindings/ml.lm2#L6536)
+- [`ml.gru_cell_build`](../../docs/core_catalog/bindings/ml.lm2#L6536)
 
   buffer состояния и форма вычислительного buffer ячейки
 
   **Форма вызова [`gru_cell_build`](../../docs/core_catalog/bindings/ml.lm2#L6536):**
 
   ```lm2
-  ml\nnom\gru_cell_build(input_cell)
+  ml.nnom\gru_cell_build(input_cell)
   ```
 
   **Реализация C:** [nnom_gru_cell.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_gru_cell.c&lang=ru#line-59)
@@ -4509,12 +4509,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\gru_cell_free`](../../docs/core_catalog/bindings/ml.lm2#L6541)
+- [`ml.gru_cell_free`](../../docs/core_catalog/bindings/ml.lm2#L6541)
 
   **Форма вызова [`gru_cell_free`](../../docs/core_catalog/bindings/ml.lm2#L6541):**
 
   ```lm2
-  ml\nnom\gru_cell_free(input_cell)
+  ml.nnom\gru_cell_free(input_cell)
   ```
 
   **Реализация C:** [nnom_gru_cell.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_gru_cell.c&lang=ru#line-53)
@@ -4527,12 +4527,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\gru_cell_run`](../../docs/core_catalog/bindings/ml.lm2#L6546)
+- [`ml.gru_cell_run`](../../docs/core_catalog/bindings/ml.lm2#L6546)
 
   **Форма вызова [`gru_cell_run`](../../docs/core_catalog/bindings/ml.lm2#L6546):**
 
   ```lm2
-  ml\nnom\gru_cell_run(input_cell)
+  ml.nnom\gru_cell_run(input_cell)
   ```
 
   **Реализация C — варианты исходников:** [nnom_gru_cell.c:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_gru_cell.c&lang=ru#line-119) · [nnom_gru_cell.c:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_gru_cell.c&lang=ru#line-231)
@@ -4545,14 +4545,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\gru_cell_s`](../../docs/core_catalog/bindings/ml.lm2#L5976)
+- [`ml.gru_cell_s`](../../docs/core_catalog/bindings/ml.lm2#L5976)
 
   грю
 
   **Форма вызова [`gru_cell_s`](../../docs/core_catalog/bindings/ml.lm2#L5976):**
 
   ```lm2
-  ml\nnom\gru_cell_s(input_config)
+  ml.nnom\gru_cell_s(input_config)
   ```
 
   <a id="worked-capi_2b8e9b65e34516af"></a>
@@ -4561,7 +4561,7 @@ LinearOutput:
   Сохраним адрес, возвращённый `gru_cell_s`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@ml\nnom\nnom_rnn_cell_t ml\nnom\gru_cell_s(config)
+  address :@ml.nnom\nnom_rnn_cell_t ml.nnom\gru_cell_s(config)
   hasAddress :int (address != 0)
   ```
 
@@ -4577,12 +4577,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kann_layer_gru`](../../docs/core_catalog/bindings/ml.lm2#L1045)
+- [`ml.kann_layer_gru`](../../docs/core_catalog/bindings/ml.lm2#L1045)
 
   **Форма вызова [`kann_layer_gru`](../../docs/core_catalog/bindings/ml.lm2#L1045):**
 
   ```lm2
-  ml\kann\kann_layer_gru(input_in input_n1 input_rnn_flag)
+  ml.kann\kann_layer_gru(input_in input_n1 input_rnn_flag)
   ```
 
   **Реализация C:** [kann.c:694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-694)
@@ -4595,12 +4595,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kann_layer_gru2`](../../docs/core_catalog/bindings/ml.lm2#L973)
+- [`ml.kann_layer_gru2`](../../docs/core_catalog/bindings/ml.lm2#L973)
 
   **Форма вызова [`kann_layer_gru2`](../../docs/core_catalog/bindings/ml.lm2#L973):**
 
   ```lm2
-  ml\kann\kann_layer_gru2(input_offset input_par input_in input_h0 input_rnn_flag)
+  ml.kann\kann_layer_gru2(input_offset input_par input_in input_h0 input_rnn_flag)
   ```
 
   **Реализация C:** [kann.c:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-619)
@@ -4613,12 +4613,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kann_layer_lstm`](../../docs/core_catalog/bindings/ml.lm2#L1052)
+- [`ml.kann_layer_lstm`](../../docs/core_catalog/bindings/ml.lm2#L1052)
 
   **Форма вызова [`kann_layer_lstm`](../../docs/core_catalog/bindings/ml.lm2#L1052):**
 
   ```lm2
-  ml\kann\kann_layer_lstm(input_in input_n1 input_rnn_flag)
+  ml.kann\kann_layer_lstm(input_in input_n1 input_rnn_flag)
   ```
 
   **Реализация C:** [kann.c:707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-707)
@@ -4631,12 +4631,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kann_layer_rnn`](../../docs/core_catalog/bindings/ml.lm2#L1059)
+- [`ml.kann_layer_rnn`](../../docs/core_catalog/bindings/ml.lm2#L1059)
 
   **Форма вызова [`kann_layer_rnn`](../../docs/core_catalog/bindings/ml.lm2#L1059):**
 
   ```lm2
-  ml\kann\kann_layer_rnn(input_in input_n1 input_rnn_flag)
+  ml.kann\kann_layer_rnn(input_in input_n1 input_rnn_flag)
   ```
 
   **Реализация C:** [kann.c:686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-686)
@@ -4649,12 +4649,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kann_layer_rnn2`](../../docs/core_catalog/bindings/ml.lm2#L983)
+- [`ml.kann_layer_rnn2`](../../docs/core_catalog/bindings/ml.lm2#L983)
 
   **Форма вызова [`kann_layer_rnn2`](../../docs/core_catalog/bindings/ml.lm2#L983):**
 
   ```lm2
-  ml\kann\kann_layer_rnn2(input_offset input_par input_in input_h0 input_rnn_flag)
+  ml.kann\kann_layer_rnn2(input_offset input_par input_in input_h0 input_rnn_flag)
   ```
 
   **Реализация C:** [kann.c:601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-601)
@@ -4667,12 +4667,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kann_rnn_end`](../../docs/core_catalog/bindings/ml.lm2#L1696)
+- [`ml.kann_rnn_end`](../../docs/core_catalog/bindings/ml.lm2#L1696)
 
   **Форма вызова [`kann_rnn_end`](../../docs/core_catalog/bindings/ml.lm2#L1696):**
 
   ```lm2
-  ml\kann\kann_rnn_end(input_a)
+  ml.kann\kann_rnn_end(input_a)
   ```
 
   **Реализация C:** [kann.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-218)
@@ -4685,14 +4685,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kann_rnn_start`](../../docs/core_catalog/bindings/ml.lm2#L1702)
+- [`ml.kann_rnn_start`](../../docs/core_catalog/bindings/ml.lm2#L1702)
 
   Подготовьте RNN к непрерывной подаче.
 
   **Форма вызова [`kann_rnn_start`](../../docs/core_catalog/bindings/ml.lm2#L1702):**
 
   ```lm2
-  ml\kann\kann_rnn_start(input_a)
+  ml.kann\kann_rnn_start(input_a)
   ```
 
   **Реализация C:** [kann.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-202)
@@ -4705,12 +4705,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\lstm_cell_free`](../../docs/core_catalog/bindings/ml.lm2#L6551)
+- [`ml.lstm_cell_free`](../../docs/core_catalog/bindings/ml.lm2#L6551)
 
   **Форма вызова [`lstm_cell_free`](../../docs/core_catalog/bindings/ml.lm2#L6551):**
 
   ```lm2
-  ml\nnom\lstm_cell_free(input_cell)
+  ml.nnom\lstm_cell_free(input_cell)
   ```
 
   **Реализация C:** [nnom_lstm_cell.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_lstm_cell.c&lang=ru#line-57)
@@ -4723,14 +4723,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\lstm_cell_q7_q15_build`](../../docs/core_catalog/bindings/ml.lm2#L6557)
+- [`ml.lstm_cell_q7_q15_build`](../../docs/core_catalog/bindings/ml.lm2#L6557)
 
   buffer состояния и форма вычислительного buffer ячейки
 
   **Форма вызова [`lstm_cell_q7_q15_build`](../../docs/core_catalog/bindings/ml.lm2#L6557):**
 
   ```lm2
-  ml\nnom\lstm_cell_q7_q15_build(input_cell)
+  ml.nnom\lstm_cell_q7_q15_build(input_cell)
   ```
 
   **Реализация C:** [nnom_lstm_cell.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_lstm_cell.c&lang=ru#line-87)
@@ -4743,14 +4743,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\lstm_cell_q7_q15_run`](../../docs/core_catalog/bindings/ml.lm2#L6563)
+- [`ml.lstm_cell_q7_q15_run`](../../docs/core_catalog/bindings/ml.lm2#L6563)
 
   Q7 ввод-вывод Q7 веса Q15 состояния и промежуточный buffer
 
   **Форма вызова [`lstm_cell_q7_q15_run`](../../docs/core_catalog/bindings/ml.lm2#L6563):**
 
   ```lm2
-  ml\nnom\lstm_cell_q7_q15_run(input_cell)
+  ml.nnom\lstm_cell_q7_q15_run(input_cell)
   ```
 
   **Реализация C — варианты исходников:** [nnom_lstm_cell.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_lstm_cell.c&lang=ru#line-121) · [nnom_lstm_cell.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_lstm_cell.c&lang=ru#line-230)
@@ -4763,14 +4763,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\lstm_cell_s`](../../docs/core_catalog/bindings/ml.lm2#L6016)
+- [`ml.lstm_cell_s`](../../docs/core_catalog/bindings/ml.lm2#L6016)
 
   LSTM
 
   **Форма вызова [`lstm_cell_s`](../../docs/core_catalog/bindings/ml.lm2#L6016):**
 
   ```lm2
-  ml\nnom\lstm_cell_s(input_config)
+  ml.nnom\lstm_cell_s(input_config)
   ```
 
   <details>
@@ -4791,12 +4791,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\rnn_build`](../../docs/core_catalog/bindings/ml.lm2#L6373)
+- [`ml.rnn_build`](../../docs/core_catalog/bindings/ml.lm2#L6373)
 
   **Форма вызова [`rnn_build`](../../docs/core_catalog/bindings/ml.lm2#L6373):**
 
   ```lm2
-  ml\nnom\rnn_build(input_layer)
+  ml.nnom\rnn_build(input_layer)
   ```
 
   **Реализация C:** [nnom_rnn.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_rnn.c&lang=ru#line-85)
@@ -4809,12 +4809,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\rnn_free`](../../docs/core_catalog/bindings/ml.lm2#L6378)
+- [`ml.rnn_free`](../../docs/core_catalog/bindings/ml.lm2#L6378)
 
   **Форма вызова [`rnn_free`](../../docs/core_catalog/bindings/ml.lm2#L6378):**
 
   ```lm2
-  ml\nnom\rnn_free(input_layer)
+  ml.nnom\rnn_free(input_layer)
   ```
 
   **Реализация C:** [nnom_rnn.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_rnn.c&lang=ru#line-72)
@@ -4827,12 +4827,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\rnn_run`](../../docs/core_catalog/bindings/ml.lm2#L6383)
+- [`ml.rnn_run`](../../docs/core_catalog/bindings/ml.lm2#L6383)
 
   **Форма вызова [`rnn_run`](../../docs/core_catalog/bindings/ml.lm2#L6383):**
 
   ```lm2
-  ml\nnom\rnn_run(input_layer)
+  ml.nnom\rnn_run(input_layer)
   ```
 
   **Реализация C:** [nnom_rnn.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_rnn.c&lang=ru#line-135)
@@ -4845,14 +4845,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\rnn_s`](../../docs/core_catalog/bindings/ml.lm2#L5294)
+- [`ml.rnn_s`](../../docs/core_catalog/bindings/ml.lm2#L5294)
 
   слой рнн
 
   **Форма вызова [`rnn_s`](../../docs/core_catalog/bindings/ml.lm2#L5294):**
 
   ```lm2
-  ml\nnom\rnn_s(input_cell input_config)
+  ml.nnom\rnn_s(input_cell input_config)
   ```
 
   <details>
@@ -4887,12 +4887,12 @@ LinearOutput:
 | `p_buf` | Предоставленная память для размещения модели/её рабочих данных. |
 | `prob` | Вероятность для dropout-слоя. |
 
-- [`ml\BaseLayer`](../../docs/core_catalog/bindings/ml.lm2#L5820)
+- [`ml.BaseLayer`](../../docs/core_catalog/bindings/ml.lm2#L5820)
 
   **Форма вызова [`BaseLayer`](../../docs/core_catalog/bindings/ml.lm2#L5820):**
 
   ```lm2
-  ml\nnom\BaseLayer()
+  ml.nnom\BaseLayer()
   ```
 
   **Реализация C:** [nnom_baselayer.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_baselayer.c&lang=ru#line-32)
@@ -4905,14 +4905,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\Dense`](../../docs/core_catalog/bindings/ml.lm2#L5681)
+- [`ml.Dense`](../../docs/core_catalog/bindings/ml.lm2#L5681)
 
   полностью связный, плотный
 
   **Форма вызова [`Dense`](../../docs/core_catalog/bindings/ml.lm2#L5681):**
 
   ```lm2
-  ml\nnom\Dense(input_output_unit input_w input_b)
+  ml.nnom\Dense(input_output_unit input_w input_b)
   ```
 
   **Реализация C:** [nnom_dense.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_dense.c&lang=ru#line-72)
@@ -4925,14 +4925,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\Input`](../../docs/core_catalog/bindings/ml.lm2#L4194)
+- [`ml.Input`](../../docs/core_catalog/bindings/ml.lm2#L4194)
 
   API слоев ****** (сводка по файлам каждого отдельного слоя)
 
   **Форма вызова [`Input`](../../docs/core_catalog/bindings/ml.lm2#L4194):**
 
   ```lm2
-  ml\nnom\Input(input_input_shape input_p_buf)
+  ml.nnom\Input(input_input_shape input_p_buf)
   ```
 
   <details>
@@ -4952,12 +4952,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\Output`](../../docs/core_catalog/bindings/ml.lm2#L4205)
+- [`ml.Output`](../../docs/core_catalog/bindings/ml.lm2#L4205)
 
   **Форма вызова [`Output`](../../docs/core_catalog/bindings/ml.lm2#L4205):**
 
   ```lm2
-  ml\nnom\Output(input_output_shape input_p_buf)
+  ml.nnom\Output(input_output_shape input_p_buf)
   ```
 
   **Реализация C:** [nnom_output.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_output.c&lang=ru#line-37)
@@ -4970,14 +4970,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\baselayer_s`](../../docs/core_catalog/bindings/ml.lm2#L6004)
+- [`ml.baselayer_s`](../../docs/core_catalog/bindings/ml.lm2#L6004)
 
   API
 
   **Форма вызова [`baselayer_s`](../../docs/core_catalog/bindings/ml.lm2#L6004):**
 
   ```lm2
-  ml\nnom\baselayer_s(input_config)
+  ml.nnom\baselayer_s(input_config)
   ```
 
   <details>
@@ -4997,14 +4997,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\check_model_version`](../../docs/core_catalog/bindings/ml.lm2#L6712)
+- [`ml.check_model_version`](../../docs/core_catalog/bindings/ml.lm2#L6712)
 
   проверить версию
 
   **Форма вызова [`check_model_version`](../../docs/core_catalog/bindings/ml.lm2#L6712):**
 
   ```lm2
-  ml\nnom\check_model_version(input_model_version)
+  ml.nnom\check_model_version(input_model_version)
   ```
 
   <a id="worked-capi_b59815fbe3f89038"></a>
@@ -5013,7 +5013,7 @@ LinearOutput:
   Вызовем `check_model_version` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  observed :ml\nnom\nnom_status_t ml\nnom\check_model_version(model_version)
+  observed :ml.nnom\nnom_status_t ml.nnom\check_model_version(model_version)
   matched :int (observed = expectedStatus)
   ```
 
@@ -5029,14 +5029,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\default_build`](../../docs/core_catalog/bindings/ml.lm2#L6274)
+- [`ml.default_build`](../../docs/core_catalog/bindings/ml.lm2#L6274)
 
   method
 
   **Форма вызова [`default_build`](../../docs/core_catalog/bindings/ml.lm2#L6274):**
 
   ```lm2
-  ml\nnom\default_build(input_layer)
+  ml.nnom\default_build(input_layer)
   ```
 
   <details>
@@ -5057,12 +5057,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\dense_build`](../../docs/core_catalog/bindings/ml.lm2#L6285)
+- [`ml.dense_build`](../../docs/core_catalog/bindings/ml.lm2#L6285)
 
   **Форма вызова [`dense_build`](../../docs/core_catalog/bindings/ml.lm2#L6285):**
 
   ```lm2
-  ml\nnom\dense_build(input_layer)
+  ml.nnom\dense_build(input_layer)
   ```
 
   **Реализация C:** [nnom_dense.c:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_dense.c&lang=ru#line-138)
@@ -5075,12 +5075,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\dense_run`](../../docs/core_catalog/bindings/ml.lm2#L6296)
+- [`ml.dense_run`](../../docs/core_catalog/bindings/ml.lm2#L6296)
 
   **Форма вызова [`dense_run`](../../docs/core_catalog/bindings/ml.lm2#L6296):**
 
   ```lm2
-  ml\nnom\dense_run(input_layer)
+  ml.nnom\dense_run(input_layer)
   ```
 
   **Реализация C:** [nnom_dense.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_dense.c&lang=ru#line-190)
@@ -5093,14 +5093,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\dense_s`](../../docs/core_catalog/bindings/ml.lm2#L5928)
+- [`ml.dense_s`](../../docs/core_catalog/bindings/ml.lm2#L5928)
 
   API
 
   **Форма вызова [`dense_s`](../../docs/core_catalog/bindings/ml.lm2#L5928):**
 
   ```lm2
-  ml\nnom\dense_s(input_config)
+  ml.nnom\dense_s(input_config)
   ```
 
   **Реализация C:** [nnom_dense.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_dense.c&lang=ru#line-27)
@@ -5113,12 +5113,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\forward_propagation`](../../docs/core_catalog/bindings/ml.lm2#L132)
+- [`ml.forward_propagation`](../../docs/core_catalog/bindings/ml.lm2#L132)
 
   **Форма вызова [`forward_propagation`](../../docs/core_catalog/bindings/ml.lm2#L132):**
 
   ```lm2
-  ml\afan_neural_network\forward_propagation(input_network input_input)
+  ml.afan_neural_network\forward_propagation(input_network input_input)
   ```
 
   **Реализация C:** [neural_network.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-145)
@@ -5145,13 +5145,13 @@ LinearOutput:
       run:
           sizes :[2]int [1, 1]
           input :[1]double [3]
-          net :@ml\afan_neural_network\NeuralNetwork ml\create_network(2 @sizes[0] AfanNeuralNetworkNative\linearActivation() AfanNeuralNetworkNative\meanSquaredError())
+          net :@ml.afan_neural_network\NeuralNetwork ml.create_network(2 @sizes[0] AfanNeuralNetworkNative\linearActivation() AfanNeuralNetworkNative\meanSquaredError())
           Standard\assert(net != 0)
           net\layers[1]\neurons[0]\weights[0] := 2
           net\layers[1]\neurons[0]\bias := 1
-          ml\forward_propagation(net @input[0])
+          ml.forward_propagation(net @input[0])
           Standard\assert(net\layers[1]\neurons[0]\output = 7)
-          ml\free_network(net)
+          ml.free_network(net)
           Standard\puts("linear neuron: 2 * 3 + 1 = 7")
           return: 0
   ```
@@ -5160,14 +5160,14 @@ LinearOutput:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_linear_neuron.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_linear_neuron.lm3&lang=ru&ref=main#line-1)
 
-- [`ml\input_build`](../../docs/core_catalog/bindings/ml.lm2#L6330)
+- [`ml.input_build`](../../docs/core_catalog/bindings/ml.lm2#L6330)
 
   method
 
   **Форма вызова [`input_build`](../../docs/core_catalog/bindings/ml.lm2#L6330):**
 
   ```lm2
-  ml\nnom\input_build(input_layer)
+  ml.nnom\input_build(input_layer)
   ```
 
   **Реализация C:** [nnom_input.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_input.c&lang=ru#line-111)
@@ -5180,14 +5180,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\input_run`](../../docs/core_catalog/bindings/ml.lm2#L6336)
+- [`ml.input_run`](../../docs/core_catalog/bindings/ml.lm2#L6336)
 
   бежать
 
   **Форма вызова [`input_run`](../../docs/core_catalog/bindings/ml.lm2#L6336):**
 
   ```lm2
-  ml\nnom\input_run(input_layer)
+  ml.nnom\input_run(input_layer)
   ```
 
   **Реализация C:** [nnom_input.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_input.c&lang=ru#line-126)
@@ -5200,14 +5200,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\input_s`](../../docs/core_catalog/bindings/ml.lm2#L5987)
+- [`ml.input_s`](../../docs/core_catalog/bindings/ml.lm2#L5987)
 
   API
 
   **Форма вызова [`input_s`](../../docs/core_catalog/bindings/ml.lm2#L5987):**
 
   ```lm2
-  ml\nnom\input_s(input_config)
+  ml.nnom\input_s(input_config)
   ```
 
   **Реализация C:** [nnom_input.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_input.c&lang=ru#line-22)
@@ -5220,12 +5220,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kann_layer_dense`](../../docs/core_catalog/bindings/ml.lm2#L1007)
+- [`ml.kann_layer_dense`](../../docs/core_catalog/bindings/ml.lm2#L1007)
 
   **Форма вызова [`kann_layer_dense`](../../docs/core_catalog/bindings/ml.lm2#L1007):**
 
   ```lm2
-  ml\kann\kann_layer_dense(input_in input_n1)
+  ml.kann\kann_layer_dense(input_in input_n1)
   ```
 
   **Реализация C:** [kann.c:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-682)
@@ -5238,12 +5238,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kann_layer_dense2`](../../docs/core_catalog/bindings/ml.lm2#L940)
+- [`ml.kann_layer_dense2`](../../docs/core_catalog/bindings/ml.lm2#L940)
 
   **Форма вызова [`kann_layer_dense2`](../../docs/core_catalog/bindings/ml.lm2#L940):**
 
   ```lm2
-  ml\kann\kann_layer_dense2(input_offset input_par input_in input_n1)
+  ml.kann\kann_layer_dense2(input_offset input_par input_in input_n1)
   ```
 
   **Реализация C:** [kann.c:568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-568)
@@ -5256,12 +5256,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kann_layer_dropout`](../../docs/core_catalog/bindings/ml.lm2#L995)
+- [`ml.kann_layer_dropout`](../../docs/core_catalog/bindings/ml.lm2#L995)
 
   **Форма вызова [`kann_layer_dropout`](../../docs/core_catalog/bindings/ml.lm2#L995):**
 
   ```lm2
-  ml\kann\kann_layer_dropout(input_t input_r)
+  ml.kann\kann_layer_dropout(input_t input_r)
   ```
 
   **Реализация C:** [kann.c:683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-683)
@@ -5274,12 +5274,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kann_layer_dropout2`](../../docs/core_catalog/bindings/ml.lm2#L923)
+- [`ml.kann_layer_dropout2`](../../docs/core_catalog/bindings/ml.lm2#L923)
 
   **Форма вызова [`kann_layer_dropout2`](../../docs/core_catalog/bindings/ml.lm2#L923):**
 
   ```lm2
-  ml\kann\kann_layer_dropout2(input_offset input_par input_t input_r)
+  ml.kann\kann_layer_dropout2(input_offset input_par input_t input_r)
   ```
 
   **Реализация C:** [kann.c:578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-578)
@@ -5292,14 +5292,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kann_layer_input`](../../docs/core_catalog/bindings/ml.lm2#L481)
+- [`ml.kann_layer_input`](../../docs/core_catalog/bindings/ml.lm2#L481)
 
   общие слои
 
   **Форма вызова [`kann_layer_input`](../../docs/core_catalog/bindings/ml.lm2#L481):**
 
   ```lm2
-  ml\kann\kann_layer_input(input_n1)
+  ml.kann\kann_layer_input(input_n1)
   ```
 
   **Реализация C:** [kann.c:675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-675)
@@ -5312,14 +5312,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\model_compile`](../../docs/core_catalog/bindings/ml.lm2#L5247)
+- [`ml.model_compile`](../../docs/core_catalog/bindings/ml.lm2#L5247)
 
   скомпилировать как функциональную модель
 
   **Форма вызова [`model_compile`](../../docs/core_catalog/bindings/ml.lm2#L5247):**
 
   ```lm2
-  ml\nnom\model_compile(input_m input_input input_output)
+  ml.nnom\model_compile(input_m input_input input_output)
   ```
 
   <details>
@@ -5340,12 +5340,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\model_io_format`](../../docs/core_catalog/bindings/ml.lm2#L6481)
+- [`ml.model_io_format`](../../docs/core_catalog/bindings/ml.lm2#L6481)
 
   **Форма вызова [`model_io_format`](../../docs/core_catalog/bindings/ml.lm2#L6481):**
 
   ```lm2
-  ml\nnom\model_io_format(input_m)
+  ml.nnom\model_io_format(input_m)
   ```
 
   **Реализация C:** [nnom_utils.c:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=ru#line-376)
@@ -5358,14 +5358,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\model_run`](../../docs/core_catalog/bindings/ml.lm2#L6455)
+- [`ml.model_run`](../../docs/core_catalog/bindings/ml.lm2#L6455)
 
   сделать прогноз
 
   **Форма вызова [`model_run`](../../docs/core_catalog/bindings/ml.lm2#L6455):**
 
   ```lm2
-  ml\nnom\model_run(input_m)
+  ml.nnom\model_run(input_m)
   ```
 
   <details>
@@ -5385,14 +5385,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\model_set_callback`](../../docs/core_catalog/bindings/ml.lm2#L5215)
+- [`ml.model_set_callback`](../../docs/core_catalog/bindings/ml.lm2#L5215)
 
   callback, вызываемый после завершения вычислений каждого слоя. этот callback должен возвращать NN_SUCCESS для непрерывного запуска модели. в противном случае модель будет возвращена с кодом ERROR. эта function возвращает NN_LENGTH_ERROR, если callback уже установлен на другое.
 
   **Форма вызова [`model_set_callback`](../../docs/core_catalog/bindings/ml.lm2#L5215):**
 
   ```lm2
-  ml\nnom\model_set_callback(input_m input_layer_callback)
+  ml.nnom\model_set_callback(input_m input_layer_callback)
   ```
 
   <details>
@@ -5412,12 +5412,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\model_stat`](../../docs/core_catalog/bindings/ml.lm2#L6486)
+- [`ml.model_stat`](../../docs/core_catalog/bindings/ml.lm2#L6486)
 
   **Форма вызова [`model_stat`](../../docs/core_catalog/bindings/ml.lm2#L6486):**
 
   ```lm2
-  ml\nnom\model_stat(input_m)
+  ml.nnom\model_stat(input_m)
   ```
 
   **Реализация C:** [nnom_utils.c:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=ru#line-338)
@@ -5430,14 +5430,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\new_model`](../../docs/core_catalog/bindings/ml.lm2#L6445)
+- [`ml.new_model`](../../docs/core_catalog/bindings/ml.lm2#L6445)
 
   API модели создают или инициализируют модель
 
   **Форма вызова [`new_model`](../../docs/core_catalog/bindings/ml.lm2#L6445):**
 
   ```lm2
-  ml\nnom\new_model(input_m)
+  ml.nnom\new_model(input_m)
   ```
 
   <details>
@@ -5457,14 +5457,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnom_predict`](../../docs/core_catalog/bindings/ml.lm2#L5262)
+- [`ml.nnom_predict`](../../docs/core_catalog/bindings/ml.lm2#L5262)
 
   -------------------------------
 
   **Форма вызова [`nnom_predict`](../../docs/core_catalog/bindings/ml.lm2#L5262):**
 
   ```lm2
-  ml\nnom\nnom_predict(input_m input_label input_prob)
+  ml.nnom\nnom_predict(input_m input_label input_prob)
   ```
 
   <details>
@@ -5486,7 +5486,7 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\output_build`](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_f75e4129521a3dce)
+- [`ml.output_build`](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_f75e4129521a3dce)
 
   method
 
@@ -5500,12 +5500,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\output_run`](../../docs/core_catalog/bindings/ml.lm2#L6357)
+- [`ml.output_run`](../../docs/core_catalog/bindings/ml.lm2#L6357)
 
   **Форма вызова [`output_run`](../../docs/core_catalog/bindings/ml.lm2#L6357):**
 
   ```lm2
-  ml\nnom\output_run(input_layer)
+  ml.nnom\output_run(input_layer)
   ```
 
   **Реализация C:** [nnom_output.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_output.c&lang=ru#line-51)
@@ -5518,14 +5518,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\output_s`](../../docs/core_catalog/bindings/ml.lm2#L5993)
+- [`ml.output_s`](../../docs/core_catalog/bindings/ml.lm2#L5993)
 
   API
 
   **Форма вызова [`output_s`](../../docs/core_catalog/bindings/ml.lm2#L5993):**
 
   ```lm2
-  ml\nnom\output_s(input_config)
+  ml.nnom\output_s(input_config)
   ```
 
   **Реализация C:** [nnom_output.c:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_output.c&lang=ru#line-23)
@@ -5538,14 +5538,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\prediction_create`](../../docs/core_catalog/bindings/ml.lm2#L5233)
+- [`ml.prediction_create`](../../docs/core_catalog/bindings/ml.lm2#L5233)
 
   создать модель входных данных прогнозирования, pointer buf на выходные данные softwmax (временно, это можно извлечь из модели), размер выходных данных softmax (количество меток), верхний k, который необходимо записать.
 
   **Форма вызова [`prediction_create`](../../docs/core_catalog/bindings/ml.lm2#L5233):**
 
   ```lm2
-  ml\nnom\prediction_create(input_m input_buf_prediction input_label_num input_top_k_size)
+  ml.nnom\prediction_create(input_m input_buf_prediction input_label_num input_top_k_size)
   ```
 
   **Реализация C:** [nnom_utils.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=ru#line-64)
@@ -5558,14 +5558,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\prediction_end`](../../docs/core_catalog/bindings/ml.lm2#L6504)
+- [`ml.prediction_end`](../../docs/core_catalog/bindings/ml.lm2#L6504)
 
   отметить завершение прогноза
 
   **Форма вызова [`prediction_end`](../../docs/core_catalog/bindings/ml.lm2#L6504):**
 
   ```lm2
-  ml\nnom\prediction_end(input_pre)
+  ml.nnom\prediction_end(input_pre)
   ```
 
   **Реализация C:** [nnom_utils.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=ru#line-166)
@@ -5578,14 +5578,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\prediction_matrix`](../../docs/core_catalog/bindings/ml.lm2#L6511)
+- [`ml.prediction_matrix`](../../docs/core_catalog/bindings/ml.lm2#L6511)
 
   распечатать матрицу
 
   **Форма вызова [`prediction_matrix`](../../docs/core_catalog/bindings/ml.lm2#L6511):**
 
   ```lm2
-  ml\nnom\prediction_matrix(input_pre)
+  ml.nnom\prediction_matrix(input_pre)
   ```
 
   **Реализация C:** [nnom_utils.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=ru#line-178)
@@ -5598,14 +5598,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\prediction_run`](../../docs/core_catalog/bindings/ml.lm2#L5281)
+- [`ml.prediction_run`](../../docs/core_catalog/bindings/ml.lm2#L5281)
 
   после того, как новые данные установлены во входных данных канала для прогнозирования, введите текущую метку (диапазон от 0 до общего количества меток -1) (текущие входные данные должны быть установлены пользователем вручную во input buffer модели.)
 
   **Форма вызова [`prediction_run`](../../docs/core_catalog/bindings/ml.lm2#L5281):**
 
   ```lm2
-  ml\nnom\prediction_run(input_pre input_true_label input_predict_label input_prob)
+  ml.nnom\prediction_run(input_pre input_true_label input_predict_label input_prob)
   ```
 
   **Реализация C:** [nnom_utils.c:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=ru#line-88)
@@ -5618,14 +5618,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\prediction_top_k`](../../docs/core_catalog/bindings/ml.lm2#L6525)
+- [`ml.prediction_top_k`](../../docs/core_catalog/bindings/ml.lm2#L6525)
 
   распечатать топ-к
 
   **Форма вызова [`prediction_top_k`](../../docs/core_catalog/bindings/ml.lm2#L6525):**
 
   ```lm2
-  ml\nnom\prediction_top_k(input_pre)
+  ml.nnom\prediction_top_k(input_pre)
   ```
 
   <details>
@@ -5645,12 +5645,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\xtpredict`](../../docs/core_catalog/bindings/ml.lm2#L7519)
+- [`ml.xtpredict`](../../docs/core_catalog/bindings/ml.lm2#L7519)
 
   **Форма вызова [`xtpredict`](../../docs/core_catalog/bindings/ml.lm2#L7519):**
 
   ```lm2
-  ml\tinn\xtpredict(input_arg1 input_in)
+  ml.tinn\xtpredict(input_arg1 input_in)
   ```
 
   **Реализация C:** [Tinn.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=ru#line-97)
@@ -5676,20 +5676,20 @@ LinearOutput:
   TwoStageSigmoid:
       return: int
       run:
-          net :ml\tinn\Tinn ml\xtbuild(1 1 1)
+          net :ml.tinn\Tinn ml.xtbuild(1 1 1)
           Standard\assert(net\w != 0 && net\b != 0 && net\h != 0 && net\o != 0)
           net\w[0] := 0.5
           net\x[0] := 2
           net\b[0] := 0
           net\b[1] := -1
           input :[1]float [2]
-          const: out :@float ml\xtpredict(net @input[0])
+          const: out :@float ml.xtpredict(net @input[0])
           double:
-              hidden := 1 / (1 + math\exp(-1.0))
-              expected := 1 / (1 + math\exp(-(2 * hidden - 1)))
-          Standard\assert(math\fabs(net\h[0] - hidden) < 1e-6)
-          Standard\assert(math\fabs(out[0] - expected) < 1e-6)
-          ml\xtfree(net)
+              hidden := 1 / (1 + math.exp(-1.0))
+              expected := 1 / (1 + math.exp(-(2 * hidden - 1)))
+          Standard\assert(math.fabs(net\h[0] - hidden) < 1e-6)
+          Standard\assert(math.fabs(out[0] - expected) < 1e-6)
+          ml.xtfree(net)
           Standard\puts("hidden = 0.731059; output = 0.613516")
           return: 0
   ```
@@ -5710,14 +5710,14 @@ LinearOutput:
 | `top`, `bottom`, `left`, `right`, `h`, `w` | Размеры границ или пространственных осей, задаваемые конструкторами параметров. |
 | `output`, `expected_output` | Полученный и ожидаемый скалярные результаты при вычислении ошибки. |
 
-- [`ml\Lambda`](../../docs/core_catalog/bindings/ml.lm2#L4075)
+- [`ml.Lambda`](../../docs/core_catalog/bindings/ml.lm2#L4075)
 
   Лямбда-слои
 
   **Форма вызова [`Lambda`](../../docs/core_catalog/bindings/ml.lm2#L4075):**
 
   ```lm2
-  ml\nnom\Lambda(input_run input_build input_free input_parameters)
+  ml.nnom\Lambda(input_run input_build input_free input_parameters)
   ```
 
   <details>
@@ -5737,12 +5737,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\border`](../../docs/core_catalog/bindings/ml.lm2#L6701)
+- [`ml.border`](../../docs/core_catalog/bindings/ml.lm2#L6701)
 
   **Форма вызова [`border`](../../docs/core_catalog/bindings/ml.lm2#L6701):**
 
   ```lm2
-  ml\nnom\border(input_top input_bottom input_left input_right)
+  ml.nnom\border(input_top input_bottom input_left input_right)
   ```
 
   **Реализация C:** [nnom_layers.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_layers.c&lang=ru#line-49)
@@ -5755,12 +5755,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\compute_error`](../../docs/core_catalog/bindings/ml.lm2#L60)
+- [`ml.compute_error`](../../docs/core_catalog/bindings/ml.lm2#L60)
 
   **Пример LMX:**
 
   ```lm2
-  ml\afan_neural_network\compute_error(3.0 1.0)
+  ml.afan_neural_network\compute_error(3.0 1.0)
   ```
 
   Ожидаемый результат — `2.0`.
@@ -5768,7 +5768,7 @@ LinearOutput:
   **Форма вызова [`compute_error`](../../docs/core_catalog/bindings/ml.lm2#L60):**
 
   ```lm2
-  ml\afan_neural_network\compute_error(input_output input_expected_output)
+  ml.afan_neural_network\compute_error(input_output input_expected_output)
   ```
 
   **Реализация C:** [neural_network.c:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-141)
@@ -5781,14 +5781,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\create_network`](../../docs/core_catalog/bindings/ml.lm2#L108)
+- [`ml.create_network`](../../docs/core_catalog/bindings/ml.lm2#L108)
 
   Создано afan на 2024/7/6.
 
   **Форма вызова [`create_network`](../../docs/core_catalog/bindings/ml.lm2#L108):**
 
   ```lm2
-  ml\afan_neural_network\create_network(input_num_layers input_neurons_per_layer input_activation input_lossFunction)
+  ml.afan_neural_network\create_network(input_num_layers input_neurons_per_layer input_activation input_lossFunction)
   ```
 
   **Реализация C:** [neural_network.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-7)
@@ -5801,14 +5801,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\default_run`](../../docs/core_catalog/bindings/ml.lm2#L6280)
+- [`ml.default_run`](../../docs/core_catalog/bindings/ml.lm2#L6280)
 
   просто скопируйте ввод в вывод
 
   **Форма вызова [`default_run`](../../docs/core_catalog/bindings/ml.lm2#L6280):**
 
   ```lm2
-  ml\nnom\default_run(input_layer)
+  ml.nnom\default_run(input_layer)
   ```
 
   **Реализация C:** [nnom_baselayer.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_baselayer.c&lang=ru#line-83)
@@ -5821,12 +5821,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\dilation`](../../docs/core_catalog/bindings/ml.lm2#L6650)
+- [`ml.dilation`](../../docs/core_catalog/bindings/ml.lm2#L6650)
 
   **Форма вызова [`dilation`](../../docs/core_catalog/bindings/ml.lm2#L6650):**
 
   ```lm2
-  ml\nnom\dilation(input_h input_w)
+  ml.nnom\dilation(input_h input_w)
   ```
 
   **Реализация C:** [nnom_layers.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_layers.c&lang=ru#line-44)
@@ -5839,14 +5839,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\genann_run`](../../docs/core_catalog/bindings/ml.lm2#L341)
+- [`ml.genann_run`](../../docs/core_catalog/bindings/ml.lm2#L341)
 
   Запускает алгоритм прямой связи для вычисления выходных данных ann.
 
   **Форма вызова [`genann_run`](../../docs/core_catalog/bindings/ml.lm2#L341):**
 
   ```lm2
-  ml\genann\genann_run(input_ann input_inputs)
+  ml.genann\genann_run(input_ann input_inputs)
   ```
 
   **Реализация C:** [genann.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-213)
@@ -5859,12 +5859,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\initialize_weights`](../../docs/core_catalog/bindings/ml.lm2#L146)
+- [`ml.initialize_weights`](../../docs/core_catalog/bindings/ml.lm2#L146)
 
   **Форма вызова [`initialize_weights`](../../docs/core_catalog/bindings/ml.lm2#L146):**
 
   ```lm2
-  ml\afan_neural_network\initialize_weights(input_network input_min input_max)
+  ml.afan_neural_network\initialize_weights(input_network input_min input_max)
   ```
 
   **Реализация C:** [neural_network.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-47)
@@ -5877,14 +5877,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\io_init`](../../docs/core_catalog/bindings/ml.lm2#L4267)
+- [`ml.io_init`](../../docs/core_catalog/bindings/ml.lm2#L4267)
 
   эту function необходимо использовать при назначении ввода-вывода для слоя. потому что io должен знать, кто его владелец.
 
   **Форма вызова [`io_init`](../../docs/core_catalog/bindings/ml.lm2#L4267):**
 
   ```lm2
-  ml\nnom\io_init(input_owner_layer input_io)
+  ml.nnom\io_init(input_owner_layer input_io)
   ```
 
   **Реализация C:** [nnom_layers.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_layers.c&lang=ru#line-61)
@@ -5897,12 +5897,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kann_eval`](../../docs/core_catalog/bindings/ml.lm2#L1396)
+- [`ml.kann_eval`](../../docs/core_catalog/bindings/ml.lm2#L1396)
 
   **Форма вызова [`kann_eval`](../../docs/core_catalog/bindings/ml.lm2#L1396):**
 
   ```lm2
-  ml\kann\kann_eval(input_a input_ext_flag input_ext_label)
+  ml.kann\kann_eval(input_a input_ext_flag input_ext_label)
   ```
 
   **Реализация C:** [kann.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-192)
@@ -5915,12 +5915,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kann_eval_out`](../../docs/core_catalog/bindings/ml.lm2#L1676)
+- [`ml.kann_eval_out`](../../docs/core_catalog/bindings/ml.lm2#L1676)
 
   **Форма вызова [`kann_eval_out`](../../docs/core_catalog/bindings/ml.lm2#L1676):**
 
   ```lm2
-  ml\kann\kann_eval_out(input_a)
+  ml.kann\kann_eval_out(input_a)
   ```
 
   **Реализация C — варианты исходников:** [kann.c:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-427) · [kann.c:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-468)
@@ -5933,12 +5933,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kernel`](../../docs/core_catalog/bindings/ml.lm2#L6656)
+- [`ml.kernel`](../../docs/core_catalog/bindings/ml.lm2#L6656)
 
   **Форма вызова [`kernel`](../../docs/core_catalog/bindings/ml.lm2#L6656):**
 
   ```lm2
-  ml\nnom\kernel(input_h input_w)
+  ml.nnom\kernel(input_h input_w)
   ```
 
   **Реализация C:** [nnom_layers.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_layers.c&lang=ru#line-36)
@@ -5951,14 +5951,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_fully_connected_mat_q7_vec_q15`](../../docs/core_catalog/bindings/ml.lm2#L4702)
+- [`ml.local_fully_connected_mat_q7_vec_q15`](../../docs/core_catalog/bindings/ml.lm2#L4702)
 
   оригинальная реализация не поддерживает никаких предвзятостей, она будет работать как точка. настроить `bias=NULL` на работу
 
   **Форма вызова [`local_fully_connected_mat_q7_vec_q15`](../../docs/core_catalog/bindings/ml.lm2#L4702):**
 
   ```lm2
-  ml\nnom\local_fully_connected_mat_q7_vec_q15(input_pV input_pM input_dim_vec input_num_of_rows input_bias_shift input_out_shift input_bias input_pOut input_vec_buffer)
+  ml.nnom\local_fully_connected_mat_q7_vec_q15(input_pV input_pM input_dim_vec input_num_of_rows input_bias_shift input_out_shift input_bias input_pOut input_vec_buffer)
   ```
 
   **Реализация C:** [nnom_local_q15.c:1236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1236)
@@ -5971,12 +5971,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_fully_connected_mat_q7_vec_q15_opt`](../../docs/core_catalog/bindings/ml.lm2#L4716)
+- [`ml.local_fully_connected_mat_q7_vec_q15_opt`](../../docs/core_catalog/bindings/ml.lm2#L4716)
 
   **Форма вызова [`local_fully_connected_mat_q7_vec_q15_opt`](../../docs/core_catalog/bindings/ml.lm2#L4716):**
 
   ```lm2
-  ml\nnom\local_fully_connected_mat_q7_vec_q15_opt(input_pV input_pM input_dim_vec input_num_of_rows input_bias_shift input_out_shift input_bias input_pOut input_vec_buffer)
+  ml.nnom\local_fully_connected_mat_q7_vec_q15_opt(input_pV input_pM input_dim_vec input_num_of_rows input_bias_shift input_out_shift input_bias input_pOut input_vec_buffer)
   ```
 
   **Реализация C:** [nnom_local_q15.c:1118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1118)
@@ -5989,12 +5989,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_fully_connected_q7`](../../docs/core_catalog/bindings/ml.lm2#L5150)
+- [`ml.local_fully_connected_q7`](../../docs/core_catalog/bindings/ml.lm2#L5150)
 
   **Форма вызова [`local_fully_connected_q7`](../../docs/core_catalog/bindings/ml.lm2#L5150):**
 
   ```lm2
-  ml\nnom\local_fully_connected_q7(input_pV input_pM input_dim_vec input_num_of_rows input_bias_shift input_out_shift input_bias input_pOut input_vec_buffer)
+  ml.nnom\local_fully_connected_q7(input_pV input_pM input_dim_vec input_num_of_rows input_bias_shift input_out_shift input_bias input_pOut input_vec_buffer)
   ```
 
   **Реализация C:** [nnom_local.c:1264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1264)
@@ -6024,9 +6024,9 @@ LinearOutput:
           [2]int8_t:
               bias := [0, 0]
               output
-          ml\local_fully_connected_q7(@input[0] @weights[0] 2 2 0 1 @bias[0] @output[0] 0)
+          ml.local_fully_connected_q7(@input[0] @weights[0] 2 2 0 1 @bias[0] @output[0] 0)
           Standard\assert(output[0] = 5 && output[1] = -5)
-          ml\local_relu_q7(@output[0] 2)
+          ml.local_relu_q7(@output[0] 2)
           Standard\assert(output[0] = 5 && output[1] = 0)
           Standard\puts("quantized dense = [5, -5]; ReLU = [5, 0]")
           return: 0
@@ -6036,12 +6036,12 @@ LinearOutput:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_quantized_dense_relu.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_quantized_dense_relu.lm3&lang=ru&ref=main#line-1)
 
-- [`ml\local_fully_connected_q7_opt`](../../docs/core_catalog/bindings/ml.lm2#L5164)
+- [`ml.local_fully_connected_q7_opt`](../../docs/core_catalog/bindings/ml.lm2#L5164)
 
   **Форма вызова [`local_fully_connected_q7_opt`](../../docs/core_catalog/bindings/ml.lm2#L5164):**
 
   ```lm2
-  ml\nnom\local_fully_connected_q7_opt(input_pV input_pM input_dim_vec input_num_of_rows input_bias_shift input_out_shift input_bias input_pOut input_vec_buffer)
+  ml.nnom\local_fully_connected_q7_opt(input_pV input_pM input_dim_vec input_num_of_rows input_bias_shift input_out_shift input_bias input_pOut input_vec_buffer)
   ```
 
   **Реализация C:** [nnom_local.c:1138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1138)
@@ -6054,14 +6054,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\sequencial_compile`](../../docs/core_catalog/bindings/ml.lm2#L6461)
+- [`ml.sequencial_compile`](../../docs/core_catalog/bindings/ml.lm2#L6461)
 
   скомпилировать как последовательную модель
 
   **Форма вызова [`sequencial_compile`](../../docs/core_catalog/bindings/ml.lm2#L6461):**
 
   ```lm2
-  ml\nnom\sequencial_compile(input_m)
+  ml.nnom\sequencial_compile(input_m)
   ```
 
   <details>
@@ -6081,14 +6081,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\simple_cell_run`](../../docs/core_catalog/bindings/ml.lm2#L6580)
+- [`ml.simple_cell_run`](../../docs/core_catalog/bindings/ml.lm2#L6580)
 
   def call(self, inputs,states,training=None): prev_output =states[0], если гнездо.is_sequence(states) else
 
   **Форма вызова [`simple_cell_run`](../../docs/core_catalog/bindings/ml.lm2#L6580):**
 
   ```lm2
-  ml\nnom\simple_cell_run(input_cell)
+  ml.nnom\simple_cell_run(input_cell)
   ```
 
   <details>
@@ -6112,12 +6112,12 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\stride`](../../docs/core_catalog/bindings/ml.lm2#L6662)
+- [`ml.stride`](../../docs/core_catalog/bindings/ml.lm2#L6662)
 
   **Форма вызова [`stride`](../../docs/core_catalog/bindings/ml.lm2#L6662):**
 
   ```lm2
-  ml\nnom\stride(input_h input_w)
+  ml.nnom\stride(input_h input_w)
   ```
 
   <a id="worked-capi_6eac59a1f4032499"></a>
@@ -6128,9 +6128,9 @@ LinearOutput:
   ```lm2
   ReadStride:
       size_t: h w
-      return: ml\nnom\nnom_3d_shape_t
+      return: ml.nnom\nnom_3d_shape_t
       run:
-          return: ml\nnom\stride(h w)
+          return: ml.nnom\stride(h w)
   ```
 
   При вызове `run` получим значение типа `nnom_3d_shape_t`. Его можно передать следующему методу с таким же типом входа.
@@ -6145,14 +6145,14 @@ LinearOutput:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\upsample_run`](../../docs/core_catalog/bindings/ml.lm2#L6423)
+- [`ml.upsample_run`](../../docs/core_catalog/bindings/ml.lm2#L6423)
 
   выборка, или так называемая развязка
 
   **Форма вызова [`upsample_run`](../../docs/core_catalog/bindings/ml.lm2#L6423):**
 
   ```lm2
-  ml\nnom\upsample_run(input_layer)
+  ml.nnom\upsample_run(input_layer)
   ```
 
   **Реализация C:** [nnom_upsample.c:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_upsample.c&lang=ru#line-88)
@@ -6175,7 +6175,7 @@ PredictionLoss:
     return: double
     run:
         double: prediction := 3.0, target := 1.0
-        return: ml\afan_neural_network\compute_error(prediction target)
+        return: ml.afan_neural_network\compute_error(prediction target)
 ```
 
 Разность равна 2, а половина её квадрата тоже равна 2. При совпадении прогноза с целью результат был бы нулевым.
@@ -6191,14 +6191,14 @@ PredictionLoss:
 
 **Аргументы:** `m`, `layer`, `network`, `pre` — Модель, слой или связанное состояние для завершения работы и освобождения памяти.
 
-- [`ml\dense_free`](../../docs/core_catalog/bindings/ml.lm2#L6291)
+- [`ml.dense_free`](../../docs/core_catalog/bindings/ml.lm2#L6291)
 
   method
 
   **Форма вызова [`dense_free`](../../docs/core_catalog/bindings/ml.lm2#L6291):**
 
   ```lm2
-  ml\nnom\dense_free(input_layer)
+  ml.nnom\dense_free(input_layer)
   ```
 
   <a id="worked-capi_20b4e6c59593f34b"></a>
@@ -6207,7 +6207,7 @@ PredictionLoss:
   Вызовем `dense_free` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  observed :ml\nnom\nnom_status_t ml\nnom\dense_free(layer)
+  observed :ml.nnom\nnom_status_t ml.nnom\dense_free(layer)
   matched :int (observed = expectedStatus)
   ```
 
@@ -6223,12 +6223,12 @@ PredictionLoss:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\free_network`](../../docs/core_catalog/bindings/ml.lm2#L185)
+- [`ml.free_network`](../../docs/core_catalog/bindings/ml.lm2#L185)
 
   **Форма вызова [`free_network`](../../docs/core_catalog/bindings/ml.lm2#L185):**
 
   ```lm2
-  ml\afan_neural_network\free_network(input_network)
+  ml.afan_neural_network\free_network(input_network)
   ```
 
   **Реализация C:** [neural_network.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-188)
@@ -6241,14 +6241,14 @@ PredictionLoss:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\model_delete`](../../docs/core_catalog/bindings/ml.lm2#L6470)
+- [`ml.model_delete`](../../docs/core_catalog/bindings/ml.lm2#L6470)
 
   удалить модель.
 
   **Форма вызова [`model_delete`](../../docs/core_catalog/bindings/ml.lm2#L6470):**
 
   ```lm2
-  ml\nnom\model_delete(input_m)
+  ml.nnom\model_delete(input_m)
   ```
 
   **Реализация C:** [nnom.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-374)
@@ -6261,14 +6261,14 @@ PredictionLoss:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\model_delete_callback`](../../docs/core_catalog/bindings/ml.lm2#L6476)
+- [`ml.model_delete_callback`](../../docs/core_catalog/bindings/ml.lm2#L6476)
 
   удалить обратный звонок.
 
   **Форма вызова [`model_delete_callback`](../../docs/core_catalog/bindings/ml.lm2#L6476):**
 
   ```lm2
-  ml\nnom\model_delete_callback(input_m)
+  ml.nnom\model_delete_callback(input_m)
   ```
 
   **Реализация C:** [nnom.c:1086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-1086)
@@ -6281,14 +6281,14 @@ PredictionLoss:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\prediction_delete`](../../docs/core_catalog/bindings/ml.lm2#L6497)
+- [`ml.prediction_delete`](../../docs/core_catalog/bindings/ml.lm2#L6497)
 
   освободить все ресурсы
 
   **Форма вызова [`prediction_delete`](../../docs/core_catalog/bindings/ml.lm2#L6497):**
 
   ```lm2
-  ml\nnom\prediction_delete(input_pre)
+  ml.nnom\prediction_delete(input_pre)
   ```
 
   **Реализация C:** [nnom_utils.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=ru#line-173)
@@ -6306,12 +6306,12 @@ PredictionLoss:
 
 **Аргументы:** `network`, `filename` — Сеть и имя файла; сохранение читает сеть, загрузка создаёт её из файла.
 
-- [`ml\load_network`](../../docs/core_catalog/bindings/ml.lm2#L49)
+- [`ml.load_network`](../../docs/core_catalog/bindings/ml.lm2#L49)
 
   **Форма вызова [`load_network`](../../docs/core_catalog/bindings/ml.lm2#L49):**
 
   ```lm2
-  ml\afan_neural_network\load_network(input_filename)
+  ml.afan_neural_network\load_network(input_filename)
   ```
 
   <a id="worked-capi_6dd628d2b2abb103"></a>
@@ -6320,7 +6320,7 @@ PredictionLoss:
   Сохраним адрес, возвращённый `load_network`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@ml\afan_neural_network\NeuralNetwork ml\afan_neural_network\load_network(filename)
+  address :@ml.afan_neural_network\NeuralNetwork ml.afan_neural_network\load_network(filename)
   hasAddress :int (address != 0)
   ```
 
@@ -6336,12 +6336,12 @@ PredictionLoss:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\save_network`](../../docs/core_catalog/bindings/ml.lm2#L120)
+- [`ml.save_network`](../../docs/core_catalog/bindings/ml.lm2#L120)
 
   **Форма вызова [`save_network`](../../docs/core_catalog/bindings/ml.lm2#L120):**
 
   ```lm2
-  ml\afan_neural_network\save_network(input_network input_filename)
+  ml.afan_neural_network\save_network(input_network input_filename)
   ```
 
   **Реализация C:** [neural_network.c:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-201)
@@ -6362,14 +6362,14 @@ PredictionLoss:
 | `h`, `w`, `c` | Высота, ширина и число каналов; размер тензора равен `h × w × c`. |
 | `s` | Структура формы, для которой вычисляется число элементов. |
 
-- [`ml\shape`](../../docs/core_catalog/bindings/ml.lm2#L6674)
+- [`ml.shape`](../../docs/core_catalog/bindings/ml.lm2#L6674)
 
   недвижимость
 
   **Форма вызова [`shape`](../../docs/core_catalog/bindings/ml.lm2#L6674):**
 
   ```lm2
-  ml\nnom\shape(input_h input_w input_c)
+  ml.nnom\shape(input_h input_w input_c)
   ```
 
   <a id="worked-capi_273b1942fcbf1f15"></a>
@@ -6380,9 +6380,9 @@ PredictionLoss:
   ```lm2
   ReadShape:
       size_t: h w c
-      return: ml\nnom\nnom_3d_shape_t
+      return: ml.nnom\nnom_3d_shape_t
       run:
-          return: ml\nnom\shape(h w c)
+          return: ml.nnom\shape(h w c)
   ```
 
   При вызове `run` получим значение типа `nnom_3d_shape_t`. Его можно передать следующему методу с таким же типом входа.
@@ -6397,14 +6397,14 @@ PredictionLoss:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\shape_size`](../../docs/core_catalog/bindings/ml.lm2#L6131)
+- [`ml.shape_size`](../../docs/core_catalog/bindings/ml.lm2#L6131)
 
   nnom_qformat_t qformat(int8_t m, int8_t n);
 
   **Форма вызова [`shape_size`](../../docs/core_catalog/bindings/ml.lm2#L6131):**
 
   ```lm2
-  ml\nnom\shape_size(input_s)
+  ml.nnom\shape_size(input_s)
   ```
 
   **Реализация C:** [nnom_layers.c:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_layers.c&lang=ru#line-21)
@@ -6424,10 +6424,10 @@ PredictionLoss:
 
 ```lm2
 ImageElements:
-    shape :@ml\nnom\nnom_3d_shape_t
+    shape :@ml.nnom\nnom_3d_shape_t
     return: size_t
     run:
-        return: ml\nnom\shape_size(shape)
+        return: ml.nnom\shape_size(shape)
 ```
 
 Произведение 2 × 3 × 4 даёт 24 элемента. Для размера в байтах нужно учесть ещё и размер одного числа.
@@ -6455,12 +6455,12 @@ ImageElements:
 | `min_epoch`, `max_epoch`, `max_drop_streak`, `frac_val` | Границы числа эпох, предел ухудшений для остановки и доля validation-выборки. |
 | `output`, `expected_output`, `loss_function` | Фактический/ожидаемый выход и выбранная функция ошибки. |
 
-- [`ml\backward_propagation`](../../docs/core_catalog/bindings/ml.lm2#L160)
+- [`ml.backward_propagation`](../../docs/core_catalog/bindings/ml.lm2#L160)
 
   **Форма вызова [`backward_propagation`](../../docs/core_catalog/bindings/ml.lm2#L160):**
 
   ```lm2
-  ml\afan_neural_network\backward_propagation(input_network input_expected_output input_learning_rate)
+  ml.afan_neural_network\backward_propagation(input_network input_expected_output input_learning_rate)
   ```
 
   **Реализация C:** [neural_network.c:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-160)
@@ -6473,12 +6473,12 @@ ImageElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\compute_loss`](../../docs/core_catalog/bindings/ml.lm2#L175)
+- [`ml.compute_loss`](../../docs/core_catalog/bindings/ml.lm2#L175)
 
   **Форма вызова [`compute_loss`](../../docs/core_catalog/bindings/ml.lm2#L175):**
 
   ```lm2
-  ml\afan_neural_network\compute_loss(input_output input_expected_output input_length input_loss_function)
+  ml.afan_neural_network\compute_loss(input_output input_expected_output input_length input_loss_function)
   ```
 
   **Реализация C:** [neural_network.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-99)
@@ -6491,12 +6491,12 @@ ImageElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\compute_loss_derivative`](../../docs/core_catalog/bindings/ml.lm2#L91)
+- [`ml.compute_loss_derivative`](../../docs/core_catalog/bindings/ml.lm2#L91)
 
   **Форма вызова [`compute_loss_derivative`](../../docs/core_catalog/bindings/ml.lm2#L91):**
 
   ```lm2
-  ml\afan_neural_network\compute_loss_derivative(input_output input_expected_output input_loss_function)
+  ml.afan_neural_network\compute_loss_derivative(input_output input_expected_output input_loss_function)
   ```
 
   <a id="worked-capi_abaccd0c59cda47f"></a>
@@ -6506,7 +6506,7 @@ ImageElements:
 
   ```lm2
   double:
-      observed := ml\afan_neural_network\compute_loss_derivative(output expected_output loss_function)
+      observed := ml.afan_neural_network\compute_loss_derivative(output expected_output loss_function)
       difference := observed - reference
   ```
 
@@ -6522,14 +6522,14 @@ ImageElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\genann_train`](../../docs/core_catalog/bindings/ml.lm2#L356)
+- [`ml.genann_train`](../../docs/core_catalog/bindings/ml.lm2#L356)
 
   Выполняет одно резервное обновление.
 
   **Форма вызова [`genann_train`](../../docs/core_catalog/bindings/ml.lm2#L356):**
 
   ```lm2
-  ml\genann\genann_train(input_ann input_inputs input_desired_outputs input_learning_rate)
+  ml.genann\genann_train(input_ann input_inputs input_desired_outputs input_learning_rate)
   ```
 
   **Реализация C:** [genann.c:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-291)
@@ -6556,7 +6556,7 @@ ImageElements:
   GenannOneLearningStep:
       return: int
       run:
-          network :@ml\genann\genann ml\genann_init(1 0 0 1)
+          network :@ml.genann\genann ml.genann_init(1 0 0 1)
           Standard\assert(network != 0)
           GenannNative\useLinearOutput(network)
           network\weight[0] := 0.0
@@ -6564,15 +6564,15 @@ ImageElements:
           [1]double:
               input := [2.0]
               desired := [4.0]
-          prediction :@double ml\genann_run(network @input[0])
+          prediction :@double ml.genann_run(network @input[0])
           before :double prediction[0]
-          ml\genann_train(network @input[0] @desired[0] 0.1)
-          prediction := ml\genann_run(network @input[0])
+          ml.genann_train(network @input[0] @desired[0] 0.1)
+          prediction := ml.genann_run(network @input[0])
           after :double prediction[0]
           Standard\assert(before = 0.0)
-          Standard\assert(math\fabs(after - 2.0) < 1e-12)
-          Standard\assert(math\fabs(desired[0] - after) < math\fabs(desired[0] - before))
-          ml\genann_free(network)
+          Standard\assert(math.fabs(after - 2.0) < 1e-12)
+          Standard\assert(math.fabs(desired[0] - after) < math.fabs(desired[0] - before))
+          ml.genann_free(network)
           Standard\puts("prediction: 0 -> 2; absolute error: 4 -> 2")
           return: 0
   ```
@@ -6581,12 +6581,12 @@ ImageElements:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgenann-one-learning-step.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgenann-one-learning-step.lm3&lang=ru&ref=main#line-1)
 
-- [`ml\kann_train_fnn1`](../../docs/core_catalog/bindings/ml.lm2#L1240)
+- [`ml.kann_train_fnn1`](../../docs/core_catalog/bindings/ml.lm2#L1240)
 
   **Форма вызова [`kann_train_fnn1`](../../docs/core_catalog/bindings/ml.lm2#L1240):**
 
   ```lm2
-  ml\kann\kann_train_fnn1(input_ann input_lr input_mini_size input_max_epoch input_max_drop_streak input_frac_val input_n input__x input__y)
+  ml.kann\kann_train_fnn1(input_ann input_lr input_mini_size input_max_epoch input_max_drop_streak input_frac_val input_n input__x input__y)
   ```
 
   **Реализация C:** [kann.c:944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-944)
@@ -6599,14 +6599,14 @@ ImageElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kann_train_fnn1b`](../../docs/core_catalog/bindings/ml.lm2#L1265)
+- [`ml.kann_train_fnn1b`](../../docs/core_catalog/bindings/ml.lm2#L1265)
 
   операции в сети с одним входным узлом и одним выходным узлом
 
   **Форма вызова [`kann_train_fnn1b`](../../docs/core_catalog/bindings/ml.lm2#L1265):**
 
   ```lm2
-  ml\kann\kann_train_fnn1b(input_ann input_lr input_mini_size input_max_epoch input_min_epoch input_max_drop_streak input_frac_val input_n input__x input__y)
+  ml.kann\kann_train_fnn1b(input_ann input_lr input_mini_size input_max_epoch input_min_epoch input_max_drop_streak input_frac_val input_n input__x input__y)
   ```
 
   <details>
@@ -6628,12 +6628,12 @@ ImageElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\xttrain`](../../docs/core_catalog/bindings/ml.lm2#L7534)
+- [`ml.xttrain`](../../docs/core_catalog/bindings/ml.lm2#L7534)
 
   **Форма вызова [`xttrain`](../../docs/core_catalog/bindings/ml.lm2#L7534):**
 
   ```lm2
-  ml\tinn\xttrain(input_arg1 input_in input_tg input_rate)
+  ml.tinn\xttrain(input_arg1 input_in input_tg input_rate)
   ```
 
   **Реализация C:** [Tinn.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=ru#line-104)
@@ -6653,13 +6653,13 @@ ImageElements:
 
 ```lm2
 FixedPrediction:
-    network :ml\tinn\Tinn
+    network :ml.tinn\Tinn
     const: inputValues :@float
     const: target :@float
     return: float
     run:
         rate :float 0.0
-        return: ml\tinn\xttrain(network inputValues target rate)
+        return: ml.tinn\xttrain(network inputValues target rate)
 ```
 
 Предсказание равно 0,5, поэтому ошибка равна нулю.
@@ -6681,14 +6681,14 @@ FixedPrediction:
 | `v` | Массив данных листового узла; размеры берутся из описанной формы. |
 | `fp` | Поток сериализации графа. |
 
-- [`ml\kad_1minus`](../../docs/core_catalog/bindings/ml.lm2#L1519)
+- [`ml.kad_1minus`](../../docs/core_catalog/bindings/ml.lm2#L1519)
 
   f(x) = 1 - х
 
   **Форма вызова [`kad_1minus`](../../docs/core_catalog/bindings/ml.lm2#L1519):**
 
   ```lm2
-  ml\kann\kad_1minus(input_x)
+  ml.kann\kad_1minus(input_x)
   ```
 
   **Реализация через макрос:** [kautodiff.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-121) · [тело макроса: kautodiff.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-112)
@@ -6701,14 +6701,14 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_add`](../../docs/core_catalog/bindings/ml.lm2#L1601)
+- [`ml.kad_add`](../../docs/core_catalog/bindings/ml.lm2#L1601)
 
   operator, принимающие два операнда
 
   **Форма вызова [`kad_add`](../../docs/core_catalog/bindings/ml.lm2#L1601):**
 
   ```lm2
-  ml\kann\kad_add(input_x input_y)
+  ml.kann\kad_add(input_x input_y)
   ```
 
   **Реализация через макрос:** [kautodiff.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-102) · [тело макроса: kautodiff.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-100)
@@ -6721,14 +6721,14 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_avg`](../../docs/core_catalog/bindings/ml.lm2#L682)
+- [`ml.kad_avg`](../../docs/core_catalog/bindings/ml.lm2#L682)
 
   operator, принимающие неопределенное количество операндов (например, объединение в пул)
 
   **Форма вызова [`kad_avg`](../../docs/core_catalog/bindings/ml.lm2#L682):**
 
   ```lm2
-  ml\kann\kad_avg(input_n input_x)
+  ml.kann\kad_avg(input_n input_x)
   ```
 
   **Реализация C:** [kautodiff.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-240)
@@ -6741,14 +6741,14 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_avg1d`](../../docs/core_catalog/bindings/ml.lm2#L1101)
+- [`ml.kad_avg1d`](../../docs/core_catalog/bindings/ml.lm2#L1101)
 
   Среднее объединение 1D
 
   **Форма вызова [`kad_avg1d`](../../docs/core_catalog/bindings/ml.lm2#L1101):**
 
   ```lm2
-  ml\kann\kad_avg1d(input_x input_kernel_size input_stride input_pad)
+  ml.kann\kad_avg1d(input_x input_kernel_size input_stride input_pad)
   ```
 
   **Реализация C:** [kautodiff.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-216)
@@ -6761,14 +6761,14 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_ce_bin`](../../docs/core_catalog/bindings/ml.lm2#L1608)
+- [`ml.kad_ce_bin`](../../docs/core_catalog/bindings/ml.lm2#L1608)
 
   двоичная кросс-энтропия для (0,1)
 
   **Форма вызова [`kad_ce_bin`](../../docs/core_catalog/bindings/ml.lm2#L1608):**
 
   ```lm2
-  ml\kann\kad_ce_bin(input_x input_y)
+  ml.kann\kad_ce_bin(input_x input_y)
   ```
 
   **Реализация через макрос:** [kautodiff.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-108) · [тело макроса: kautodiff.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-100)
@@ -6781,14 +6781,14 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_ce_bin_neg`](../../docs/core_catalog/bindings/ml.lm2#L1615)
+- [`ml.kad_ce_bin_neg`](../../docs/core_catalog/bindings/ml.lm2#L1615)
 
   двоичная кросс-энтропия для (-1,1)
 
   **Форма вызова [`kad_ce_bin_neg`](../../docs/core_catalog/bindings/ml.lm2#L1615):**
 
   ```lm2
-  ml\kann\kad_ce_bin_neg(input_x input_y)
+  ml.kann\kad_ce_bin_neg(input_x input_y)
   ```
 
   **Реализация через макрос:** [kautodiff.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-109) · [тело макроса: kautodiff.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-100)
@@ -6801,14 +6801,14 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_ce_multi`](../../docs/core_catalog/bindings/ml.lm2#L1622)
+- [`ml.kad_ce_multi`](../../docs/core_catalog/bindings/ml.lm2#L1622)
 
   многоклассовая кросс-энтропия; x — предсказание, а y — истина
 
   **Форма вызова [`kad_ce_multi`](../../docs/core_catalog/bindings/ml.lm2#L1622):**
 
   ```lm2
-  ml\kann\kad_ce_multi(input_x input_y)
+  ml.kann\kad_ce_multi(input_x input_y)
   ```
 
   **Реализация через макрос:** [kautodiff.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-107) · [тело макроса: kautodiff.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-100)
@@ -6821,12 +6821,12 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_ce_multi_weighted`](../../docs/core_catalog/bindings/ml.lm2#L1509)
+- [`ml.kad_ce_multi_weighted`](../../docs/core_catalog/bindings/ml.lm2#L1509)
 
   **Форма вызова [`kad_ce_multi_weighted`](../../docs/core_catalog/bindings/ml.lm2#L1509):**
 
   ```lm2
-  ml\kann\kad_ce_multi_weighted(input_pred input_truth input_weight)
+  ml.kann\kad_ce_multi_weighted(input_pred input_truth input_weight)
   ```
 
   **Реализация C:** [kautodiff.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-125)
@@ -6839,12 +6839,12 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_check_grad`](../../docs/core_catalog/bindings/ml.lm2#L724)
+- [`ml.kad_check_grad`](../../docs/core_catalog/bindings/ml.lm2#L724)
 
   **Форма вызова [`kad_check_grad`](../../docs/core_catalog/bindings/ml.lm2#L724):**
 
   ```lm2
-  ml\kann\kad_check_grad(input_n input_a input_from)
+  ml.kann\kad_check_grad(input_n input_a input_from)
   ```
 
   **Реализация C:** [kautodiff.c:2407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-2407)
@@ -6857,12 +6857,12 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_clone`](../../docs/core_catalog/bindings/ml.lm2#L760)
+- [`ml.kad_clone`](../../docs/core_catalog/bindings/ml.lm2#L760)
 
   **Форма вызова [`kad_clone`](../../docs/core_catalog/bindings/ml.lm2#L760):**
 
   ```lm2
-  ml\kann\kad_clone(input_n input_v input_batch_size)
+  ml.kann\kad_clone(input_n input_v input_batch_size)
   ```
 
   **Реализация C:** [kautodiff.c:698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-698)
@@ -6875,14 +6875,14 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_cmul`](../../docs/core_catalog/bindings/ml.lm2#L1629)
+- [`ml.kad_cmul`](../../docs/core_catalog/bindings/ml.lm2#L1629)
 
   f(x,y) = x * y^T (произведение матрицы по столбцу; т.е. y транспонируется)
 
   **Форма вызова [`kad_cmul`](../../docs/core_catalog/bindings/ml.lm2#L1629):**
 
   ```lm2
-  ml\kann\kad_cmul(input_x input_y)
+  ml.kann\kad_cmul(input_x input_y)
   ```
 
   **Реализация через макрос:** [kautodiff.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-105) · [тело макроса: kautodiff.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-100)
@@ -6895,7 +6895,7 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_compile`](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_7e95130378a9b29c)
+- [`ml.kad_compile`](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_7e95130378a9b29c)
 
   альтернатива API выше
 
@@ -6911,7 +6911,7 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_compile_array`](../../docs/core_catalog/bindings/ml.lm2#L906)
+- [`ml.kad_compile_array`](../../docs/core_catalog/bindings/ml.lm2#L906)
 
   Скомпилировать/линеаризовать вычислительный граф
 
@@ -6920,7 +6920,7 @@ FixedPrediction:
   **Форма вызова [`kad_compile_array`](../../docs/core_catalog/bindings/ml.lm2#L906):**
 
   ```lm2
-  ml\kann\kad_compile_array(input_n_node input_n_roots input_roots)
+  ml.kann\kad_compile_array(input_n_node input_n_roots input_roots)
   ```
 
   <details>
@@ -6940,7 +6940,7 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_const`](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_146cd3b48f3751fd)
+- [`ml.kad_const`](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_146cd3b48f3751fd)
 
   константа; градиенты не рассчитываются; не развернутый
 
@@ -6956,14 +6956,14 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_conv1d`](../../docs/core_catalog/bindings/ml.lm2#L1198)
+- [`ml.kad_conv1d`](../../docs/core_catalog/bindings/ml.lm2#L1198)
 
   1D-свертка с перевернутым весом
 
   **Форма вызова [`kad_conv1d`](../../docs/core_catalog/bindings/ml.lm2#L1198):**
 
   ```lm2
-  ml\kann\kad_conv1d(input_x input_w input_stride input_pad)
+  ml.kann\kad_conv1d(input_x input_w input_stride input_pad)
   ```
 
   **Реализация C:** [kautodiff.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-194)
@@ -6976,14 +6976,14 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_conv2d`](../../docs/core_catalog/bindings/ml.lm2#L1217)
+- [`ml.kad_conv2d`](../../docs/core_catalog/bindings/ml.lm2#L1217)
 
   2D-свертка с перевернутой весовой матрицей
 
   **Форма вызова [`kad_conv2d`](../../docs/core_catalog/bindings/ml.lm2#L1217):**
 
   ```lm2
-  ml\kann\kad_conv2d(input_x input_w input_r_stride input_c_stride input_r_pad input_c_pad)
+  ml.kann\kad_conv2d(input_x input_w input_r_stride input_c_stride input_r_pad input_c_pad)
   ```
 
   **Реализация C:** [kautodiff.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-163)
@@ -6996,14 +6996,14 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_delete`](../../docs/core_catalog/bindings/ml.lm2#L652)
+- [`ml.kad_delete`](../../docs/core_catalog/bindings/ml.lm2#L652)
 
   освободить скомпилированный/линеаризованный график
 
   **Форма вызова [`kad_delete`](../../docs/core_catalog/bindings/ml.lm2#L652):**
 
   ```lm2
-  ml\kann\kad_delete(input_n input_a)
+  ml.kann\kad_delete(input_n input_a)
   ```
 
   <details>
@@ -7024,12 +7024,12 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_drand`](../../docs/core_catalog/bindings/ml.lm2#L1454)
+- [`ml.kad_drand`](../../docs/core_catalog/bindings/ml.lm2#L1454)
 
   **Форма вызова [`kad_drand`](../../docs/core_catalog/bindings/ml.lm2#L1454):**
 
   ```lm2
-  ml\kann\kad_drand(input_d)
+  ml.kann\kad_drand(input_d)
   ```
 
   **Реализация C:** [kautodiff.c:1036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-1036)
@@ -7042,12 +7042,12 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_drand_normal`](../../docs/core_catalog/bindings/ml.lm2#L1459)
+- [`ml.kad_drand_normal`](../../docs/core_catalog/bindings/ml.lm2#L1459)
 
   **Форма вызова [`kad_drand_normal`](../../docs/core_catalog/bindings/ml.lm2#L1459):**
 
   ```lm2
-  ml\kann\kad_drand_normal(input_d)
+  ml.kann\kad_drand_normal(input_d)
   ```
 
   **Реализация C:** [kautodiff.c:1043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-1043)
@@ -7060,14 +7060,14 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_dropout`](../../docs/core_catalog/bindings/ml.lm2#L1590)
+- [`ml.kad_dropout`](../../docs/core_catalog/bindings/ml.lm2#L1590)
 
   отсев со скоростью r
 
   **Форма вызова [`kad_dropout`](../../docs/core_catalog/bindings/ml.lm2#L1590):**
 
   ```lm2
-  ml\kann\kad_dropout(input_x input_r)
+  ml.kann\kad_dropout(input_x input_r)
   ```
 
   <details>
@@ -7087,7 +7087,7 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_eval_at`](../../docs/core_catalog/bindings/ml.lm2#L712)
+- [`ml.kad_eval_at`](../../docs/core_catalog/bindings/ml.lm2#L712)
 
   Вычислить значение в узле
 
@@ -7096,7 +7096,7 @@ FixedPrediction:
   **Форма вызова [`kad_eval_at`](../../docs/core_catalog/bindings/ml.lm2#L712):**
 
   ```lm2
-  ml\kann\kad_eval_at(input_n input_a input_from)
+  ml.kann\kad_eval_at(input_n input_a input_from)
   ```
 
   **Реализация C:** [kautodiff.c:564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-564)
@@ -7109,12 +7109,12 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_eval_marked`](../../docs/core_catalog/bindings/ml.lm2#L658)
+- [`ml.kad_eval_marked`](../../docs/core_catalog/bindings/ml.lm2#L658)
 
   **Форма вызова [`kad_eval_marked`](../../docs/core_catalog/bindings/ml.lm2#L658):**
 
   ```lm2
-  ml\kann\kad_eval_marked(input_n input_a)
+  ml.kann\kad_eval_marked(input_n input_a)
   ```
 
   **Реализация C:** [kautodiff.c:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-554)
@@ -7127,14 +7127,14 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_exp`](../../docs/core_catalog/bindings/ml.lm2#L1525)
+- [`ml.kad_exp`](../../docs/core_catalog/bindings/ml.lm2#L1525)
 
   е(х) = ехр(х)
 
   **Форма вызова [`kad_exp`](../../docs/core_catalog/bindings/ml.lm2#L1525):**
 
   ```lm2
-  ml\kann\kad_exp(input_x)
+  ml.kann\kad_exp(input_x)
   ```
 
   **Реализация через макрос:** [kautodiff.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-115) · [тело макроса: kautodiff.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-112)
@@ -7147,7 +7147,7 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_feed`](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_e4fc1ecd376b769e)
+- [`ml.kad_feed`](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_e4fc1ecd376b769e)
 
   ввод/вывод; градиенты не рассчитываются; развернутый
 
@@ -7163,14 +7163,14 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_grad`](../../docs/core_catalog/bindings/ml.lm2#L732)
+- [`ml.kad_grad`](../../docs/core_catalog/bindings/ml.lm2#L732)
 
   Вычислить градиент
 
   **Форма вызова [`kad_grad`](../../docs/core_catalog/bindings/ml.lm2#L732):**
 
   ```lm2
-  ml\kann\kad_grad(input_n input_a input_from)
+  ml.kann\kad_grad(input_n input_a input_from)
   ```
 
   **Реализация C:** [kautodiff.c:573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-573)
@@ -7195,21 +7195,21 @@ FixedPrediction:
   SquareGradient:
       return: int
       run:
-          x :@ml\kann\kad_node_t ml\kann_new_scalar(KannNative\variableFlag() 3)
+          x :@ml.kann\kad_node_t ml.kann_new_scalar(KannNative\variableFlag() 3)
           Standard\assert(x != 0)
           gradient :float 0
           x\g := @gradient
-          y :@ml\kann\kad_node_t ml\kad_mul(x x)
-          roots :[1]@ml\kann\kad_node_t [y]
+          y :@ml.kann\kad_node_t ml.kad_mul(x x)
+          roots :[1]@ml.kann\kad_node_t [y]
           count :int
-          graph :@@ml\kann\kad_node_t ml\kad_compile_array(@count 1 @roots[0])
+          graph :@@ml.kann\kad_node_t ml.kad_compile_array(@count 1 @roots[0])
           Standard\assert(graph != 0)
-          const: value :@float ml\kad_eval_at(count graph count - 1)
+          const: value :@float ml.kad_eval_at(count graph count - 1)
           Standard\assert(value[0] = 9)
-          ml\kad_grad(count graph count - 1)
+          ml.kad_grad(count graph count - 1)
           Standard\assert(x\g[0] = 6)
           Standard\free(x\x)
-          ml\kad_delete(count graph)
+          ml.kad_delete(count graph)
           Standard\puts("y = 9; dy/dx = 6")
           return: 0
   ```
@@ -7218,12 +7218,12 @@ FixedPrediction:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_square_gradient.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_square_gradient.lm3&lang=ru&ref=main#line-1)
 
-- [`ml\kad_len`](../../docs/core_catalog/bindings/ml.lm2#L1488)
+- [`ml.kad_len`](../../docs/core_catalog/bindings/ml.lm2#L1488)
 
   **Форма вызова [`kad_len`](../../docs/core_catalog/bindings/ml.lm2#L1488):**
 
   ```lm2
-  ml\kann\kad_len(input_p)
+  ml.kann\kad_len(input_p)
   ```
 
   **Реализация в заголовке:** [kautodiff.h:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-239) · [LMX adapter: ml.lm2:1483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1483)
@@ -7236,12 +7236,12 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_load`](../../docs/core_catalog/bindings/ml.lm2#L830)
+- [`ml.kad_load`](../../docs/core_catalog/bindings/ml.lm2#L830)
 
   **Форма вызова [`kad_load`](../../docs/core_catalog/bindings/ml.lm2#L830):**
 
   ```lm2
-  ml\kann\kad_load(input_fp input__n_node)
+  ml.kann\kad_load(input_fp input__n_node)
   ```
 
   **Реализация C:** [kautodiff.c:654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-654)
@@ -7254,14 +7254,14 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_log`](../../docs/core_catalog/bindings/ml.lm2#L1531)
+- [`ml.kad_log`](../../docs/core_catalog/bindings/ml.lm2#L1531)
 
   е (х) = журнал (х)
 
   **Форма вызова [`kad_log`](../../docs/core_catalog/bindings/ml.lm2#L1531):**
 
   ```lm2
-  ml\kann\kad_log(input_x)
+  ml.kann\kad_log(input_x)
   ```
 
   **Реализация через макрос:** [kautodiff.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-114) · [тело макроса: kautodiff.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-112)
@@ -7274,14 +7274,14 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_max1d`](../../docs/core_catalog/bindings/ml.lm2#L1111)
+- [`ml.kad_max1d`](../../docs/core_catalog/bindings/ml.lm2#L1111)
 
   Максимальный пул 1D
 
   **Форма вызова [`kad_max1d`](../../docs/core_catalog/bindings/ml.lm2#L1111):**
 
   ```lm2
-  ml\kann\kad_max1d(input_x input_kernel_size input_stride input_pad)
+  ml.kann\kad_max1d(input_x input_kernel_size input_stride input_pad)
   ```
 
   **Реализация C:** [kautodiff.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-205)
@@ -7294,14 +7294,14 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_max2d`](../../docs/core_catalog/bindings/ml.lm2#L1147)
+- [`ml.kad_max2d`](../../docs/core_catalog/bindings/ml.lm2#L1147)
 
   2D макс пулинг
 
   **Форма вызова [`kad_max2d`](../../docs/core_catalog/bindings/ml.lm2#L1147):**
 
   ```lm2
-  ml\kann\kad_max2d(input_x input_kernel_h input_kernel_w input_r_stride input_c_stride input_r_pad input_c_pad)
+  ml.kann\kad_max2d(input_x input_kernel_h input_kernel_w input_r_stride input_c_stride input_r_pad input_c_pad)
   ```
 
   **Реализация C:** [kautodiff.c:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-174)
@@ -7314,14 +7314,14 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_mse`](../../docs/core_catalog/bindings/ml.lm2#L1643)
+- [`ml.kad_mse`](../../docs/core_catalog/bindings/ml.lm2#L1643)
 
   function потерь; выходной скаляр
 
   **Форма вызова [`kad_mse`](../../docs/core_catalog/bindings/ml.lm2#L1643):**
 
   ```lm2
-  ml\kann\kad_mse(input_x input_y)
+  ml.kann\kad_mse(input_x input_y)
   ```
 
   **Реализация через макрос:** [kautodiff.c:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-110) · [тело макроса: kautodiff.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-100)
@@ -7334,14 +7334,14 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_mul`](../../docs/core_catalog/bindings/ml.lm2#L1650)
+- [`ml.kad_mul`](../../docs/core_catalog/bindings/ml.lm2#L1650)
 
   f(x,y) = x * y (обобщенное поэлементное произведение)
 
   **Форма вызова [`kad_mul`](../../docs/core_catalog/bindings/ml.lm2#L1650):**
 
   ```lm2
-  ml\kann\kad_mul(input_x input_y)
+  ml.kann\kad_mul(input_x input_y)
   ```
 
   **Реализация через макрос:** [kautodiff.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-104) · [тело макроса: kautodiff.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-100)
@@ -7354,12 +7354,12 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_n_pivots`](../../docs/core_catalog/bindings/ml.lm2#L641)
+- [`ml.kad_n_pivots`](../../docs/core_catalog/bindings/ml.lm2#L641)
 
   **Форма вызова [`kad_n_pivots`](../../docs/core_catalog/bindings/ml.lm2#L641):**
 
   ```lm2
-  ml\kann\kad_n_pivots(input_n_v input_v)
+  ml.kann\kad_n_pivots(input_n_v input_v)
   ```
 
   **Реализация C:** [kautodiff.c:785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-785)
@@ -7372,12 +7372,12 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_print_graph`](../../docs/core_catalog/bindings/ml.lm2#L818)
+- [`ml.kad_print_graph`](../../docs/core_catalog/bindings/ml.lm2#L818)
 
   **Форма вызова [`kad_print_graph`](../../docs/core_catalog/bindings/ml.lm2#L818):**
 
   ```lm2
-  ml\kann\kad_print_graph(input_fp input_n input_v)
+  ml.kann\kad_print_graph(input_fp input_n input_v)
   ```
 
   **Реализация C:** [kautodiff.c:2369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-2369)
@@ -7390,12 +7390,12 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_rand`](../../docs/core_catalog/bindings/ml.lm2#L1468)
+- [`ml.kad_rand`](../../docs/core_catalog/bindings/ml.lm2#L1468)
 
   **Форма вызова [`kad_rand`](../../docs/core_catalog/bindings/ml.lm2#L1468):**
 
   ```lm2
-  ml\kann\kad_rand(input_d)
+  ml.kann\kad_rand(input_d)
   ```
 
   **Реализация C:** [kautodiff.c:1034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-1034)
@@ -7408,14 +7408,14 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_relu`](../../docs/core_catalog/bindings/ml.lm2#L1537)
+- [`ml.kad_relu`](../../docs/core_catalog/bindings/ml.lm2#L1537)
 
   f(x) = max{0,x} (поэлементный выпрямитель, он же ReLU)
 
   **Форма вызова [`kad_relu`](../../docs/core_catalog/bindings/ml.lm2#L1537):**
 
   ```lm2
-  ml\kann\kad_relu(input_x)
+  ml.kann\kad_relu(input_x)
   ```
 
   **Реализация через макрос:** [kautodiff.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-120) · [тело макроса: kautodiff.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-112)
@@ -7428,12 +7428,12 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_reverse`](../../docs/core_catalog/bindings/ml.lm2#L1032)
+- [`ml.kad_reverse`](../../docs/core_catalog/bindings/ml.lm2#L1032)
 
   **Форма вызова [`kad_reverse`](../../docs/core_catalog/bindings/ml.lm2#L1032):**
 
   ```lm2
-  ml\kann\kad_reverse(input_x input_axis)
+  ml.kann\kad_reverse(input_x input_axis)
   ```
 
   **Реализация C:** [kautodiff.c:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-346)
@@ -7446,14 +7446,14 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_rng`](../../docs/core_catalog/bindings/ml.lm2#L1436)
+- [`ml.kad_rng`](../../docs/core_catalog/bindings/ml.lm2#L1436)
 
   генератор случайных чисел
 
   **Форма вызова [`kad_rng`](../../docs/core_catalog/bindings/ml.lm2#L1436):**
 
   ```lm2
-  ml\kann\kad_rng()
+  ml.kann\kad_rng()
   ```
 
   **Реализация C:** [kautodiff.c:1025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-1025)
@@ -7466,14 +7466,14 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_sample_normal`](../../docs/core_catalog/bindings/ml.lm2#L1543)
+- [`ml.kad_sample_normal`](../../docs/core_catalog/bindings/ml.lm2#L1543)
 
   f(x) = x * r, где r взято из стандартного нормального распределения
 
   **Форма вызова [`kad_sample_normal`](../../docs/core_catalog/bindings/ml.lm2#L1543):**
 
   ```lm2
-  ml\kann\kad_sample_normal(input_x)
+  ml.kann\kad_sample_normal(input_x)
   ```
 
   **Реализация C:** [kautodiff.c:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-283)
@@ -7486,14 +7486,14 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_save`](../../docs/core_catalog/bindings/ml.lm2#L806)
+- [`ml.kad_save`](../../docs/core_catalog/bindings/ml.lm2#L806)
 
   графический ввод/вывод
 
   **Форма вызова [`kad_save`](../../docs/core_catalog/bindings/ml.lm2#L806):**
 
   ```lm2
-  ml\kann\kad_save(input_fp input_n_node input_node)
+  ml.kann\kad_save(input_fp input_n_node input_node)
   ```
 
   **Реализация C:** [kautodiff.c:644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-644)
@@ -7506,12 +7506,12 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_saxpy`](../../docs/core_catalog/bindings/ml.lm2#L584)
+- [`ml.kad_saxpy`](../../docs/core_catalog/bindings/ml.lm2#L584)
 
   **Форма вызова [`kad_saxpy`](../../docs/core_catalog/bindings/ml.lm2#L584):**
 
   ```lm2
-  ml\kann\kad_saxpy(input_n input_a input_x input_y)
+  ml.kann\kad_saxpy(input_n input_a input_x input_y)
   ```
 
   **Реализация C:** [kautodiff.c:941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-941)
@@ -7524,14 +7524,14 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_select`](../../docs/core_catalog/bindings/ml.lm2#L774)
+- [`ml.kad_select`](../../docs/core_catalog/bindings/ml.lm2#L774)
 
   f(x_1,...,x_n;i) = x_i (выберите пул; -1 для последнего)
 
   **Форма вызова [`kad_select`](../../docs/core_catalog/bindings/ml.lm2#L774):**
 
   ```lm2
-  ml\kann\kad_select(input_n input_x input_which)
+  ml.kann\kad_select(input_n input_x input_which)
   ```
 
   **Реализация C:** [kautodiff.c:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-244)
@@ -7544,14 +7544,14 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_sigm`](../../docs/core_catalog/bindings/ml.lm2#L1549)
+- [`ml.kad_sigm`](../../docs/core_catalog/bindings/ml.lm2#L1549)
 
   f(x) = 1/(1+exp(-x)) (поэлементная сигмоида)
 
   **Форма вызова [`kad_sigm`](../../docs/core_catalog/bindings/ml.lm2#L1549):**
 
   ```lm2
-  ml\kann\kad_sigm(input_x)
+  ml.kann\kad_sigm(input_x)
   ```
 
   **Реализация через макрос:** [kautodiff.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-118) · [тело макроса: kautodiff.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-112)
@@ -7564,14 +7564,14 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_sin`](../../docs/core_catalog/bindings/ml.lm2#L1555)
+- [`ml.kad_sin`](../../docs/core_catalog/bindings/ml.lm2#L1555)
 
   е(х) = грех(х)
 
   **Форма вызова [`kad_sin`](../../docs/core_catalog/bindings/ml.lm2#L1555):**
 
   ```lm2
-  ml\kann\kad_sin(input_x)
+  ml.kann\kad_sin(input_x)
   ```
 
   **Реализация через макрос:** [kautodiff.c:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-116) · [тело макроса: kautodiff.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-112)
@@ -7584,14 +7584,14 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_size_const`](../../docs/core_catalog/bindings/ml.lm2#L622)
+- [`ml.kad_size_const`](../../docs/core_catalog/bindings/ml.lm2#L622)
 
   общий размер всех констант
 
   **Форма вызова [`kad_size_const`](../../docs/core_catalog/bindings/ml.lm2#L622):**
 
   ```lm2
-  ml\kann\kad_size_const(input_n input_v)
+  ml.kann\kad_size_const(input_n input_v)
   ```
 
   **Реализация C:** [kautodiff.c:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-522)
@@ -7604,14 +7604,14 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_size_var`](../../docs/core_catalog/bindings/ml.lm2#L629)
+- [`ml.kad_size_var`](../../docs/core_catalog/bindings/ml.lm2#L629)
 
   разные операции над скомпилированным графом
 
   **Форма вызова [`kad_size_var`](../../docs/core_catalog/bindings/ml.lm2#L629):**
 
   ```lm2
-  ml\kann\kad_size_var(input_n input_v)
+  ml.kann\kad_size_var(input_n input_v)
   ```
 
   <a id="worked-capi_227a6b14a1d4413d"></a>
@@ -7620,7 +7620,7 @@ FixedPrediction:
   Сравним результат `kad_size_var` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured := ml\kann\kad_size_var(n v), atLeast16 := measured >= 16
+  int: measured := ml.kann\kad_size_var(n v), atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -7635,14 +7635,14 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_square`](../../docs/core_catalog/bindings/ml.lm2#L1567)
+- [`ml.kad_square`](../../docs/core_catalog/bindings/ml.lm2#L1567)
 
   operator, принимающие один операнд
 
   **Форма вызова [`kad_square`](../../docs/core_catalog/bindings/ml.lm2#L1567):**
 
   ```lm2
-  ml\kann\kad_square(input_x)
+  ml.kann\kad_square(input_x)
   ```
 
   **Реализация через макрос:** [kautodiff.c:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-117) · [тело макроса: kautodiff.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-112)
@@ -7655,12 +7655,12 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_srand`](../../docs/core_catalog/bindings/ml.lm2#L853)
+- [`ml.kad_srand`](../../docs/core_catalog/bindings/ml.lm2#L853)
 
   **Форма вызова [`kad_srand`](../../docs/core_catalog/bindings/ml.lm2#L853):**
 
   ```lm2
-  ml\kann\kad_srand(input_d input_seed)
+  ml.kann\kad_srand(input_d input_seed)
   ```
 
   **Реализация C:** [kautodiff.c:1017](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-1017)
@@ -7673,14 +7673,14 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_stack`](../../docs/core_catalog/bindings/ml.lm2#L696)
+- [`ml.kad_stack`](../../docs/core_catalog/bindings/ml.lm2#L696)
 
   f(x_1,...,x_n) = [x_1,...,x_n] (объединение stack)
 
   **Форма вызова [`kad_stack`](../../docs/core_catalog/bindings/ml.lm2#L696):**
 
   ```lm2
-  ml\kann\kad_stack(input_n input_x)
+  ml.kann\kad_stack(input_n input_x)
   ```
 
   **Реализация C:** [kautodiff.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-242)
@@ -7693,14 +7693,14 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_stdnorm`](../../docs/core_catalog/bindings/ml.lm2#L1573)
+- [`ml.kad_stdnorm`](../../docs/core_catalog/bindings/ml.lm2#L1573)
 
   нормализация слоев; применяется к последнему размеру
 
   **Форма вызова [`kad_stdnorm`](../../docs/core_catalog/bindings/ml.lm2#L1573):**
 
   ```lm2
-  ml\kann\kad_stdnorm(input_x)
+  ml.kann\kad_stdnorm(input_x)
   ```
 
   **Реализация через макрос:** [kautodiff.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-123) · [тело макроса: kautodiff.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-112)
@@ -7713,14 +7713,14 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_sub`](../../docs/core_catalog/bindings/ml.lm2#L1657)
+- [`ml.kad_sub`](../../docs/core_catalog/bindings/ml.lm2#L1657)
 
   f(x,y) = x - y (обобщенное поэлементное вычитание)
 
   **Форма вызова [`kad_sub`](../../docs/core_catalog/bindings/ml.lm2#L1657):**
 
   ```lm2
-  ml\kann\kad_sub(input_x input_y)
+  ml.kann\kad_sub(input_x input_y)
   ```
 
   **Реализация через макрос:** [kautodiff.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-103) · [тело макроса: kautodiff.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-100)
@@ -7733,14 +7733,14 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_switch`](../../docs/core_catalog/bindings/ml.lm2#L670)
+- [`ml.kad_switch`](../../docs/core_catalog/bindings/ml.lm2#L670)
 
   вручную (в качестве гиперпараметра) выберите один вход, по умолчанию 0
 
   **Форма вызова [`kad_switch`](../../docs/core_catalog/bindings/ml.lm2#L670):**
 
   ```lm2
-  ml\kann\kad_switch(input_n input_p)
+  ml.kann\kad_switch(input_n input_p)
   ```
 
   **Реализация C:** [kautodiff.c:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-357)
@@ -7753,12 +7753,12 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_sync_dim`](../../docs/core_catalog/bindings/ml.lm2#L746)
+- [`ml.kad_sync_dim`](../../docs/core_catalog/bindings/ml.lm2#L746)
 
   **Форма вызова [`kad_sync_dim`](../../docs/core_catalog/bindings/ml.lm2#L746):**
 
   ```lm2
-  ml\kann\kad_sync_dim(input_n input_v input_batch_size)
+  ml.kann\kad_sync_dim(input_n input_v input_batch_size)
   ```
 
   **Реализация C:** [kautodiff.c:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-401)
@@ -7771,14 +7771,14 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_tanh`](../../docs/core_catalog/bindings/ml.lm2#L1579)
+- [`ml.kad_tanh`](../../docs/core_catalog/bindings/ml.lm2#L1579)
 
   f(x) = (1-exp(-2x)) / (1+exp(-2x)) (поэлементный tanh)
 
   **Форма вызова [`kad_tanh`](../../docs/core_catalog/bindings/ml.lm2#L1579):**
 
   ```lm2
-  ml\kann\kad_tanh(input_x)
+  ml.kann\kad_tanh(input_x)
   ```
 
   **Реализация через макрос:** [kautodiff.c:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-119) · [тело макроса: kautodiff.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-112)
@@ -7791,14 +7791,14 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_trap_fe`](../../docs/core_catalog/bindings/ml.lm2#L1444)
+- [`ml.kad_trap_fe`](../../docs/core_catalog/bindings/ml.lm2#L1444)
 
   процедуры отладки
 
   **Форма вызова [`kad_trap_fe`](../../docs/core_catalog/bindings/ml.lm2#L1444):**
 
   ```lm2
-  ml\kann\kad_trap_fe()
+  ml.kann\kad_trap_fe()
   ```
 
   <details>
@@ -7820,7 +7820,7 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_unroll`](../../docs/core_catalog/bindings/ml.lm2#L791)
+- [`ml.kad_unroll`](../../docs/core_catalog/bindings/ml.lm2#L791)
 
   Разверните граф рекуррентных вычислений
 
@@ -7829,7 +7829,7 @@ FixedPrediction:
   **Форма вызова [`kad_unroll`](../../docs/core_catalog/bindings/ml.lm2#L791):**
 
   ```lm2
-  ml\kann\kad_unroll(input_n_v input_v input_new_n input_len)
+  ml.kann\kad_unroll(input_n_v input_v input_new_n input_len)
   ```
 
   **Реализация C:** [kautodiff.c:793](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-793)
@@ -7842,7 +7842,7 @@ FixedPrediction:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_var`](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_4955583869d30c7f)
+- [`ml.kad_var`](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_4955583869d30c7f)
 
   определить переменную, константу или канал (заполнитель в TensorFlow)
 
@@ -7865,10 +7865,10 @@ FixedPrediction:
 
 ```lm2
 NodeElements:
-    const: node :@ml\kann\kad_node_t
+    const: node :@ml.kann\kad_node_t
     return: int
     run:
-        return: ml\kann\kad_len(node)
+        return: ml.kann\kad_len(node)
 ```
 
 Произведение размеров равно 6. Именно столько чисел нужно разместить в буфере.
@@ -7888,7 +7888,7 @@ NodeElements:
 | `axis`, `start`, `end` | Выбранная ось и границы вырезаемого фрагмента. |
 | `n`, `n_d`, `d` | Число узлов/осей и массив размеров новой формы. |
 
-- [`ml\kad_concat`](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_e381295b3ef30304)
+- [`ml.kad_concat`](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_e381295b3ef30304)
 
   объединить по оси-го измерения
 
@@ -7904,14 +7904,14 @@ NodeElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_concat_array`](../../docs/core_catalog/bindings/ml.lm2#L598)
+- [`ml.kad_concat_array`](../../docs/core_catalog/bindings/ml.lm2#L598)
 
   версия array concat
 
   **Форма вызова [`kad_concat_array`](../../docs/core_catalog/bindings/ml.lm2#L598):**
 
   ```lm2
-  ml\kann\kad_concat_array(input_axis input_n input_p)
+  ml.kann\kad_concat_array(input_axis input_n input_p)
   ```
 
   <a id="worked-capi_4f0228f3ef56b3f1"></a>
@@ -7920,7 +7920,7 @@ NodeElements:
   Сохраним адрес, возвращённый `kad_concat_array`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@ml\kann\kad_node_t ml\kann\kad_concat_array(axis n p)
+  address :@ml.kann\kad_node_t ml.kann\kad_concat_array(axis n p)
   hasAddress :int (address != 0)
   ```
 
@@ -7936,14 +7936,14 @@ NodeElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_reshape`](../../docs/core_catalog/bindings/ml.lm2#L1182)
+- [`ml.kad_reshape`](../../docs/core_catalog/bindings/ml.lm2#L1182)
 
   изменить форму; поведение аналогично функции reshape() TensorFlow
 
   **Форма вызова [`kad_reshape`](../../docs/core_catalog/bindings/ml.lm2#L1182):**
 
   ```lm2
-  ml\kann\kad_reshape(input_x input_n_d input_d)
+  ml.kann\kad_reshape(input_x input_n_d input_d)
   ```
 
   **Реализация C:** [kautodiff.c:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-333)
@@ -7956,14 +7956,14 @@ NodeElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_slice`](../../docs/core_catalog/bindings/ml.lm2#L1086)
+- [`ml.kad_slice`](../../docs/core_catalog/bindings/ml.lm2#L1086)
 
   специальные operator
 
   **Форма вызова [`kad_slice`](../../docs/core_catalog/bindings/ml.lm2#L1086):**
 
   ```lm2
-  ml\kann\kad_slice(input_x input_axis input_start input_end)
+  ml.kann\kad_slice(input_x input_axis input_start input_end)
   ```
 
   <details>
@@ -7988,14 +7988,14 @@ NodeElements:
 
 **Аргументы:** `x`, `y` — Два узла матриц; внутренняя размерность произведения должна совпадать, результатом становится новый узел графа.
 
-- [`ml\kad_matmul`](../../docs/core_catalog/bindings/ml.lm2#L1636)
+- [`ml.kad_matmul`](../../docs/core_catalog/bindings/ml.lm2#L1636)
 
   f(x,y) = x * y (общее матричное произведение)
 
   **Форма вызова [`kad_matmul`](../../docs/core_catalog/bindings/ml.lm2#L1636):**
 
   ```lm2
-  ml\kann\kad_matmul(input_x input_y)
+  ml.kann\kad_matmul(input_x input_y)
   ```
 
   <a id="worked-capi_16dff0fed62da5a2"></a>
@@ -8004,7 +8004,7 @@ NodeElements:
   Сохраним адрес, возвращённый `kad_matmul`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@ml\kann\kad_node_t ml\kann\kad_matmul(x y)
+  address :@ml.kann\kad_node_t ml.kann\kad_matmul(x y)
   hasAddress :int (address != 0)
   ```
 
@@ -8028,14 +8028,14 @@ NodeElements:
 | `x`, `axis` | Входной узел и ось, по которой вычисляется сумма или среднее. |
 | `n` | Для `kad_max` — число узлов в массиве `x`, среди которых выбирается максимум. |
 
-- [`ml\kad_max`](../../docs/core_catalog/bindings/ml.lm2#L689)
+- [`ml.kad_max`](../../docs/core_catalog/bindings/ml.lm2#L689)
 
   f(x_1,...,x_n) = max{x_1,...,x_n} (максимальное объединение)
 
   **Форма вызова [`kad_max`](../../docs/core_catalog/bindings/ml.lm2#L689):**
 
   ```lm2
-  ml\kann\kad_max(input_n input_x)
+  ml.kann\kad_max(input_n input_x)
   ```
 
   <a id="worked-capi_817b4b6b9a439cb7"></a>
@@ -8044,7 +8044,7 @@ NodeElements:
   Сохраним адрес, возвращённый `kad_max`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@ml\kann\kad_node_t ml\kann\kad_max(n x)
+  address :@ml.kann\kad_node_t ml.kann\kad_max(n x)
   hasAddress :int (address != 0)
   ```
 
@@ -8060,14 +8060,14 @@ NodeElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_reduce_mean`](../../docs/core_catalog/bindings/ml.lm2#L1019)
+- [`ml.kad_reduce_mean`](../../docs/core_catalog/bindings/ml.lm2#L1019)
 
   tf.reduce_mean(x, ось)
 
   **Форма вызова [`kad_reduce_mean`](../../docs/core_catalog/bindings/ml.lm2#L1019):**
 
   ```lm2
-  ml\kann\kad_reduce_mean(input_x input_axis)
+  ml.kann\kad_reduce_mean(input_x input_axis)
   ```
 
   **Реализация C:** [kautodiff.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-271)
@@ -8080,14 +8080,14 @@ NodeElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kad_reduce_sum`](../../docs/core_catalog/bindings/ml.lm2#L1026)
+- [`ml.kad_reduce_sum`](../../docs/core_catalog/bindings/ml.lm2#L1026)
 
   уменьшение размеров
 
   **Форма вызова [`kad_reduce_sum`](../../docs/core_catalog/bindings/ml.lm2#L1026):**
 
   ```lm2
-  ml\kann\kad_reduce_sum(input_x input_axis)
+  ml.kann\kad_reduce_sum(input_x input_axis)
   ```
 
   **Реализация C:** [kautodiff.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-270)
@@ -8105,14 +8105,14 @@ NodeElements:
 
 **Аргументы:** `x` — Входной узел softmax; нормализация идёт по последнему измерению его формы.
 
-- [`ml\kad_softmax`](../../docs/core_catalog/bindings/ml.lm2#L1561)
+- [`ml.kad_softmax`](../../docs/core_catalog/bindings/ml.lm2#L1561)
 
   f_i(x_1,...,x_n) = exp(x_i) / \sum_j exp(x_j) (softmax: tf.nn.softmax(x,dim=-1))
 
   **Форма вызова [`kad_softmax`](../../docs/core_catalog/bindings/ml.lm2#L1561):**
 
   ```lm2
-  ml\kann\kad_softmax(input_x)
+  ml.kann\kad_softmax(input_x)
   ```
 
   <a id="worked-capi_fb101f6e5bfe5032"></a>
@@ -8121,7 +8121,7 @@ NodeElements:
   Сохраним адрес, возвращённый `kad_softmax`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@ml\kann\kad_node_t ml\kann\kad_softmax(x)
+  address :@ml.kann\kad_node_t ml.kann\kad_softmax(x)
   hasAddress :int (address != 0)
   ```
 
@@ -8146,7 +8146,7 @@ NodeElements:
 | `x`, `y`, `n` | Массивы входов/целевых выходов из n примеров для оценки ошибки сети. |
 | `g`, `thres` | Массив из n градиентов и порог ограничения их нормы. |
 
-- [`ml\kann_cost`](../../docs/core_catalog/bindings/ml.lm2#L1304)
+- [`ml.kann_cost`](../../docs/core_catalog/bindings/ml.lm2#L1304)
 
   Рассчитайте стоимость и, при необходимости, градиенты
 
@@ -8155,7 +8155,7 @@ NodeElements:
   **Форма вызова [`kann_cost`](../../docs/core_catalog/bindings/ml.lm2#L1304):**
 
   ```lm2
-  ml\kann\kann_cost(input_a input_cost_label input_cal_grad)
+  ml.kann\kann_cost(input_a input_cost_label input_cal_grad)
   ```
 
   <a id="worked-capi_1fe190d17f88d382"></a>
@@ -8165,7 +8165,7 @@ NodeElements:
 
   ```lm2
   float:
-      observed := ml\kann\kann_cost(a cost_label cal_grad)
+      observed := ml.kann\kann_cost(a cost_label cal_grad)
       difference := observed - reference
   ```
 
@@ -8181,12 +8181,12 @@ NodeElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kann_cost_fnn1`](../../docs/core_catalog/bindings/ml.lm2#L1343)
+- [`ml.kann_cost_fnn1`](../../docs/core_catalog/bindings/ml.lm2#L1343)
 
   **Форма вызова [`kann_cost_fnn1`](../../docs/core_catalog/bindings/ml.lm2#L1343):**
 
   ```lm2
-  ml\kann\kann_cost_fnn1(input_a input_n input_x input_y)
+  ml.kann\kann_cost_fnn1(input_a input_n input_x input_y)
   ```
 
   **Реализация C:** [kann.c:949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-949)
@@ -8199,12 +8199,12 @@ NodeElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kann_grad_clip`](../../docs/core_catalog/bindings/ml.lm2#L548)
+- [`ml.kann_grad_clip`](../../docs/core_catalog/bindings/ml.lm2#L548)
 
   **Форма вызова [`kann_grad_clip`](../../docs/core_catalog/bindings/ml.lm2#L548):**
 
   ```lm2
-  ml\kann\kann_grad_clip(input_thres input_n input_g)
+  ml.kann\kann_grad_clip(input_thres input_n input_g)
   ```
 
   **Реализация C:** [kann.c:837](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-837)
@@ -8222,12 +8222,12 @@ NodeElements:
 
 **Аргументы:** `t`, `n_out`, `cost_type` — Входной узел выходного слоя, число выходов и вид функции ошибки.
 
-- [`ml\kann_layer_cost`](../../docs/core_catalog/bindings/ml.lm2#L1071)
+- [`ml.kann_layer_cost`](../../docs/core_catalog/bindings/ml.lm2#L1071)
 
   **Форма вызова [`kann_layer_cost`](../../docs/core_catalog/bindings/ml.lm2#L1071):**
 
   ```lm2
-  ml\kann\kann_layer_cost(input_t input_n_out input_cost_type)
+  ml.kann\kann_layer_cost(input_t input_n_out input_cost_type)
   ```
 
   <a id="worked-capi_b375eb2557b3da84"></a>
@@ -8236,7 +8236,7 @@ NodeElements:
   Сохраним адрес, возвращённый `kann_layer_cost`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@ml\kann\kad_node_t ml\kann\kann_layer_cost(t n_out cost_type)
+  address :@ml.kann\kad_node_t ml.kann\kann_layer_cost(t n_out cost_type)
   hasAddress :int (address != 0)
   ```
 
@@ -8263,14 +8263,14 @@ NodeElements:
 | `n_threads`, `max_batch_size` | Число потоков исполнения и максимальный batch. |
 | `h0`, `h`, `decay`, `g` | Предыдущее состояние/накопитель, коэффициент затухания и градиенты в обучающих вспомогательных операциях. |
 
-- [`ml\UpSample`](../../docs/core_catalog/bindings/ml.lm2#L5785)
+- [`ml.UpSample`](../../docs/core_catalog/bindings/ml.lm2#L5785)
 
   отступы, обрезка, повышение разрешения
 
   **Форма вызова [`UpSample`](../../docs/core_catalog/bindings/ml.lm2#L5785):**
 
   ```lm2
-  ml\nnom\UpSample(input_kernel)
+  ml.nnom\UpSample(input_kernel)
   ```
 
   <details>
@@ -8290,14 +8290,14 @@ NodeElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\genann_randomize`](../../docs/core_catalog/bindings/ml.lm2#L404)
+- [`ml.genann_randomize`](../../docs/core_catalog/bindings/ml.lm2#L404)
 
   Устанавливает веса случайным образом. Вызывается init.
 
   **Форма вызова [`genann_randomize`](../../docs/core_catalog/bindings/ml.lm2#L404):**
 
   ```lm2
-  ml\genann\genann_randomize(input_ann)
+  ml.genann\genann_randomize(input_ann)
   ```
 
   **Реализация C:** [genann.c:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-197)
@@ -8310,14 +8310,14 @@ NodeElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kann_RMSprop`](../../docs/core_catalog/bindings/ml.lm2#L569)
+- [`ml.kann_RMSprop`](../../docs/core_catalog/bindings/ml.lm2#L569)
 
   Обновление RMSprop
 
   **Форма вызова [`kann_RMSprop`](../../docs/core_catalog/bindings/ml.lm2#L569):**
 
   ```lm2
-  ml\kann\kann_RMSprop(input_n input_h0 input_h input_decay input_g input_t input_r)
+  ml.kann\kann_RMSprop(input_n input_h0 input_h input_decay input_g input_t input_r)
   ```
 
   <details>
@@ -8339,12 +8339,12 @@ NodeElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kann_apply1`](../../docs/core_catalog/bindings/ml.lm2#L1355)
+- [`ml.kann_apply1`](../../docs/core_catalog/bindings/ml.lm2#L1355)
 
   **Форма вызова [`kann_apply1`](../../docs/core_catalog/bindings/ml.lm2#L1355):**
 
   ```lm2
-  ml\kann\kann_apply1(input_a input_x)
+  ml.kann\kann_apply1(input_a input_x)
   ```
 
   **Реализация C:** [kann.c:989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-989)
@@ -8357,12 +8357,12 @@ NodeElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kann_apply1_to`](../../docs/core_catalog/bindings/ml.lm2#L1370)
+- [`ml.kann_apply1_to`](../../docs/core_catalog/bindings/ml.lm2#L1370)
 
   **Форма вызова [`kann_apply1_to`](../../docs/core_catalog/bindings/ml.lm2#L1370):**
 
   ```lm2
-  ml\kann\kann_apply1_to(input_a input_x input_ext_flag input_ext_label)
+  ml.kann\kann_apply1_to(input_a input_x input_ext_flag input_ext_label)
   ```
 
   **Реализация C:** [kann.c:978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-978)
@@ -8375,12 +8375,12 @@ NodeElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kann_class_error`](../../docs/core_catalog/bindings/ml.lm2#L865)
+- [`ml.kann_class_error`](../../docs/core_catalog/bindings/ml.lm2#L865)
 
   **Форма вызова [`kann_class_error`](../../docs/core_catalog/bindings/ml.lm2#L865):**
 
   ```lm2
-  ml\kann\kann_class_error(input_ann input_base)
+  ml.kann\kann_class_error(input_ann input_base)
   ```
 
   **Реализация C — варианты исходников:** [kann.c:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-442) · [kann.c:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-469)
@@ -8393,7 +8393,7 @@ NodeElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kann_feed_dim`](../../docs/core_catalog/bindings/ml.lm2#L881)
+- [`ml.kann_feed_dim`](../../docs/core_catalog/bindings/ml.lm2#L881)
 
   Получите размер узла подачи, предполагая размер мини-пакета 1.
 
@@ -8402,7 +8402,7 @@ NodeElements:
   **Форма вызова [`kann_feed_dim`](../../docs/core_catalog/bindings/ml.lm2#L881):**
 
   ```lm2
-  ml\kann\kann_feed_dim(input_a input_ext_flag input_ext_label)
+  ml.kann\kann_feed_dim(input_a input_ext_flag input_ext_label)
   ```
 
   **Реализация C:** [kann.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-172)
@@ -8415,7 +8415,7 @@ NodeElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kann_find`](../../docs/core_catalog/bindings/ml.lm2#L890)
+- [`ml.kann_find`](../../docs/core_catalog/bindings/ml.lm2#L890)
 
   Найти узел
 
@@ -8424,7 +8424,7 @@ NodeElements:
   **Форма вызова [`kann_find`](../../docs/core_catalog/bindings/ml.lm2#L890):**
 
   ```lm2
-  ml\kann\kann_find(input_a input_ext_flag input_ext_label)
+  ml.kann\kann_find(input_a input_ext_flag input_ext_label)
   ```
 
   **Реализация C:** [kann.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-153)
@@ -8437,14 +8437,14 @@ NodeElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kann_mt`](../../docs/core_catalog/bindings/ml.lm2#L1328)
+- [`ml.kann_mt`](../../docs/core_catalog/bindings/ml.lm2#L1328)
 
   Включить/отключить многопоточность (требуется pthread)
 
   **Форма вызова [`kann_mt`](../../docs/core_catalog/bindings/ml.lm2#L1328):**
 
   ```lm2
-  ml\kann\kann_mt(input_ann input_n_threads input_max_batch_size)
+  ml.kann\kann_mt(input_ann input_n_threads input_max_batch_size)
   ```
 
   <details>
@@ -8464,12 +8464,12 @@ NodeElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kann_shuffle`](../../docs/core_catalog/bindings/ml.lm2#L609)
+- [`ml.kann_shuffle`](../../docs/core_catalog/bindings/ml.lm2#L609)
 
   **Форма вызова [`kann_shuffle`](../../docs/core_catalog/bindings/ml.lm2#L609):**
 
   ```lm2
-  ml\kann\kann_shuffle(input_n input_s)
+  ml.kann\kann_shuffle(input_n input_s)
   ```
 
   **Реализация C:** [kann.c:785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-785)
@@ -8482,14 +8482,14 @@ NodeElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kann_switch`](../../docs/core_catalog/bindings/ml.lm2#L1289)
+- [`ml.kann_switch`](../../docs/core_catalog/bindings/ml.lm2#L1289)
 
   Переключение между сетями обучения и прогнозирования (эффективно только при наличии узлов переключения)
 
   **Форма вызова [`kann_switch`](../../docs/core_catalog/bindings/ml.lm2#L1289):**
 
   ```lm2
-  ml\kann\kann_switch(input_a input_is_train)
+  ml.kann\kann_switch(input_a input_is_train)
   ```
 
   **Реализация C — варианты исходников:** [kann.c:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-454) · [kann.c:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-470)
@@ -8502,7 +8502,7 @@ NodeElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kann_unroll`](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_2d2a5a75d2d58227)
+- [`ml.kann_unroll`](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_2d2a5a75d2d58227)
 
   Разверните RNN
 
@@ -8520,12 +8520,12 @@ NodeElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\kann_unroll_array`](../../docs/core_catalog/bindings/ml.lm2#L1382)
+- [`ml.kann_unroll_array`](../../docs/core_catalog/bindings/ml.lm2#L1382)
 
   **Форма вызова [`kann_unroll_array`](../../docs/core_catalog/bindings/ml.lm2#L1382):**
 
   ```lm2
-  ml\kann\kann_unroll_array(input_a input_len)
+  ml.kann\kann_unroll_array(input_a input_len)
   ```
 
   **Реализация C:** [kann.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-104)
@@ -8538,14 +8538,14 @@ NodeElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_q15_to_q7`](../../docs/core_catalog/bindings/ml.lm2#L4731)
+- [`ml.local_q15_to_q7`](../../docs/core_catalog/bindings/ml.lm2#L4731)
 
   q15 сдвигается на q7
 
   **Форма вызова [`local_q15_to_q7`](../../docs/core_catalog/bindings/ml.lm2#L4731):**
 
   ```lm2
-  ml\nnom\local_q15_to_q7(input_src input_des input_shift input_size)
+  ml.nnom\local_q15_to_q7(input_src input_des input_shift input_size)
   ```
 
   <details>
@@ -8565,12 +8565,12 @@ NodeElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_q7_to_q15`](../../docs/core_catalog/bindings/ml.lm2#L5177)
+- [`ml.local_q7_to_q15`](../../docs/core_catalog/bindings/ml.lm2#L5177)
 
   **Форма вызова [`local_q7_to_q15`](../../docs/core_catalog/bindings/ml.lm2#L5177):**
 
   ```lm2
-  ml\nnom\local_q7_to_q15(input_src input_des input_size)
+  ml.nnom\local_q7_to_q15(input_src input_des input_size)
   ```
 
   **Реализация C:** [nnom_local.c:1659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1659)
@@ -8583,14 +8583,14 @@ NodeElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\local_q7_to_q15_no_shift`](../../docs/core_catalog/bindings/ml.lm2#L5185)
+- [`ml.local_q7_to_q15_no_shift`](../../docs/core_catalog/bindings/ml.lm2#L5185)
 
   Конвертировать Q7 в Q15
 
   **Форма вызова [`local_q7_to_q15_no_shift`](../../docs/core_catalog/bindings/ml.lm2#L5185):**
 
   ```lm2
-  ml\nnom\local_q7_to_q15_no_shift(input_src input_des input_size)
+  ml.nnom\local_q7_to_q15_no_shift(input_src input_des input_size)
   ```
 
   **Реализация C:** [nnom_local.c:1639](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1639)
@@ -8603,14 +8603,14 @@ NodeElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnom_alignto`](../../docs/core_catalog/bindings/ml.lm2#L5694)
+- [`ml.nnom_alignto`](../../docs/core_catalog/bindings/ml.lm2#L5694)
 
   утилиты
 
   **Форма вызова [`nnom_alignto`](../../docs/core_catalog/bindings/ml.lm2#L5694):**
 
   ```lm2
-  ml\nnom\nnom_alignto(input_value input_alignment)
+  ml.nnom\nnom_alignto(input_value input_alignment)
   ```
 
   **Реализация C:** [nnom.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-90)
@@ -8623,14 +8623,14 @@ NodeElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnom_hook_length`](../../docs/core_catalog/bindings/ml.lm2#L6164)
+- [`ml.nnom_hook_length`](../../docs/core_catalog/bindings/ml.lm2#L6164)
 
   вернуть длину списков крючков
 
   **Форма вызова [`nnom_hook_length`](../../docs/core_catalog/bindings/ml.lm2#L6164):**
 
   ```lm2
-  ml\nnom\nnom_hook_length(input_hook)
+  ml.nnom\nnom_hook_length(input_hook)
   ```
 
   **Реализация C:** [nnom.c:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-471)
@@ -8643,14 +8643,14 @@ NodeElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnom_io_length`](../../docs/core_catalog/bindings/ml.lm2#L6175)
+- [`ml.nnom_io_length`](../../docs/core_catalog/bindings/ml.lm2#L6175)
 
   вернуть длину списков ввода-вывода
 
   **Форма вызова [`nnom_io_length`](../../docs/core_catalog/bindings/ml.lm2#L6175):**
 
   ```lm2
-  ml\nnom\nnom_io_length(input_io)
+  ml.nnom\nnom_io_length(input_io)
   ```
 
   <a id="worked-capi_7a49946b58b65c95"></a>
@@ -8659,7 +8659,7 @@ NodeElements:
   Сравним результат `nnom_io_length` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :size_t ml\nnom\nnom_io_length(io)
+  measured :size_t ml.nnom\nnom_io_length(io)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -8675,14 +8675,14 @@ NodeElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnom_set_static_buf`](../../docs/core_catalog/bindings/ml.lm2#L4279)
+- [`ml.nnom_set_static_buf`](../../docs/core_catalog/bindings/ml.lm2#L4279)
 
   локальные статические function, когда libc недоступна
 
   **Форма вызова [`nnom_set_static_buf`](../../docs/core_catalog/bindings/ml.lm2#L4279):**
 
   ```lm2
-  ml\nnom\nnom_set_static_buf(input_buf input_size)
+  ml.nnom\nnom_set_static_buf(input_buf input_size)
   ```
 
   **Реализация C:** [nnom.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-30)
@@ -8695,14 +8695,14 @@ NodeElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\simple_cell_build`](../../docs/core_catalog/bindings/ml.lm2#L6569)
+- [`ml.simple_cell_build`](../../docs/core_catalog/bindings/ml.lm2#L6569)
 
   buffer состояния и форма вычислительного buffer ячейки
 
   **Форма вызова [`simple_cell_build`](../../docs/core_catalog/bindings/ml.lm2#L6569):**
 
   ```lm2
-  ml\nnom\simple_cell_build(input_cell)
+  ml.nnom\simple_cell_build(input_cell)
   ```
 
   **Реализация C:** [nnom_simple_cell.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_simple_cell.c&lang=ru#line-63)
@@ -8715,14 +8715,14 @@ NodeElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\simple_cell_s`](../../docs/core_catalog/bindings/ml.lm2#L6084)
+- [`ml.simple_cell_s`](../../docs/core_catalog/bindings/ml.lm2#L6084)
 
   Ячейки RNN Форма ввода RNN: (пакет, метка времени, объект), где пакет всегда имеет вид 1.
 
   **Форма вызова [`simple_cell_s`](../../docs/core_catalog/bindings/ml.lm2#L6084):**
 
   ```lm2
-  ml\nnom\simple_cell_s(input_config)
+  ml.nnom\simple_cell_s(input_config)
   ```
 
   <details>
@@ -8744,14 +8744,14 @@ NodeElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\upsample_build`](../../docs/core_catalog/bindings/ml.lm2#L6417)
+- [`ml.upsample_build`](../../docs/core_catalog/bindings/ml.lm2#L6417)
 
   method
 
   **Форма вызова [`upsample_build`](../../docs/core_catalog/bindings/ml.lm2#L6417):**
 
   ```lm2
-  ml\nnom\upsample_build(input_layer)
+  ml.nnom\upsample_build(input_layer)
   ```
 
   **Реализация C:** [nnom_upsample.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_upsample.c&lang=ru#line-64)
@@ -8764,14 +8764,14 @@ NodeElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\upsample_s`](../../docs/core_catalog/bindings/ml.lm2#L6108)
+- [`ml.upsample_s`](../../docs/core_catalog/bindings/ml.lm2#L6108)
 
   API
 
   **Форма вызова [`upsample_s`](../../docs/core_catalog/bindings/ml.lm2#L6108):**
 
   ```lm2
-  ml\nnom\upsample_s(input_config)
+  ml.nnom\upsample_s(input_config)
   ```
 
   **Реализация C:** [nnom_upsample.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_upsample.c&lang=ru#line-22)
@@ -8784,12 +8784,12 @@ NodeElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\xtbuild`](../../docs/core_catalog/bindings/ml.lm2#L7496)
+- [`ml.xtbuild`](../../docs/core_catalog/bindings/ml.lm2#L7496)
 
   **Форма вызова [`xtbuild`](../../docs/core_catalog/bindings/ml.lm2#L7496):**
 
   ```lm2
-  ml\tinn\xtbuild(input_nips input_nhid input_nops)
+  ml.tinn\xtbuild(input_nips input_nhid input_nops)
   ```
 
   **Реализация C:** [Tinn.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=ru#line-112)
@@ -8802,14 +8802,14 @@ NodeElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\xtprint`](../../docs/core_catalog/bindings/ml.lm2#L7546)
+- [`ml.xtprint`](../../docs/core_catalog/bindings/ml.lm2#L7546)
 
   Печатает array чисел с плавающей запятой. Полезно для печати прогнозов.
 
   **Форма вызова [`xtprint`](../../docs/core_catalog/bindings/ml.lm2#L7546):**
 
   ```lm2
-  ml\tinn\xtprint(input_arr input_size)
+  ml.tinn\xtprint(input_arr input_size)
   ```
 
   **Реализация C:** [Tinn.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=ru#line-170)

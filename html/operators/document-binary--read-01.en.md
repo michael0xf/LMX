@@ -6,7 +6,7 @@ Decoding and reading — the Apache APR-util, CMP, MPack, QCBOR and TinyCBOR lib
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `document\binary`.
+Group: `document.binary`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -32,14 +32,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 | `uTagRequirement`, `uConvertTypes`, `max_count`, `count`, `min_count` | Value/element-count bounds, allowed numeric conversions and requirements for a CBOR semantic tag. |
 | `size` | Storage for decoded bytes and its capacity. Byte/string operations count bytes; array/map count describes elements or pairs as defined by the format. |
 
-- [`document\binary\QCBORDecode_EnterArray`](../../docs/core_catalog/bindings/document.lm2#L10370)
+- [`document.binary\QCBORDecode_EnterArray`](../../docs/core_catalog/bindings/document.lm2#L10370)
 
   Enter an array for decoding in bounded mode.
 
   **Call shape [`QCBORDecode_EnterArray`](../../docs/core_catalog/bindings/document.lm2#L10370):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_EnterArray(input_pCtx input_pItem)
+  document.binary\qcbor\QCBORDecode_EnterArray(input_pCtx input_pItem)
   ```
 
   <details>
@@ -97,14 +97,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_EnterArrayFromMapN`](../../docs/core_catalog/bindings/document.lm2#L9779)
+- [`document.binary\QCBORDecode_EnterArrayFromMapN`](../../docs/core_catalog/bindings/document.lm2#L9779)
 
   Public function, see header qcbor/qcbor_decode.h file
 
   **Call shape [`QCBORDecode_EnterArrayFromMapN`](../../docs/core_catalog/bindings/document.lm2#L9779):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_EnterArrayFromMapN(input_pMe input_uLabel)
+  document.binary\qcbor\QCBORDecode_EnterArrayFromMapN(input_pMe input_uLabel)
   ```
 
   **C implementation:** [qcbor_decode.c:4116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-4116)
@@ -117,14 +117,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_EnterArrayFromMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9235)
+- [`document.binary\QCBORDecode_EnterArrayFromMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9235)
 
   Public function, see header qcbor/qcbor_decode.h file
 
   **Call shape [`QCBORDecode_EnterArrayFromMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9235):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_EnterArrayFromMapSZ(input_pMe input_szLabel)
+  document.binary\qcbor\QCBORDecode_EnterArrayFromMapSZ(input_pMe input_szLabel)
   ```
 
   **C implementation:** [qcbor_decode.c:4131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-4131)
@@ -137,14 +137,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_EnterBstrWrapped`](../../docs/core_catalog/bindings/document.lm2#L10927)
+- [`document.binary\QCBORDecode_EnterBstrWrapped`](../../docs/core_catalog/bindings/document.lm2#L10927)
 
   Decode some byte-string wrapped CBOR.
 
   **Call shape [`QCBORDecode_EnterBstrWrapped`](../../docs/core_catalog/bindings/document.lm2#L10927):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_EnterBstrWrapped(input_pCtx input_uTagRequirement input_pBstr)
+  document.binary\qcbor\QCBORDecode_EnterBstrWrapped(input_pCtx input_uTagRequirement input_pBstr)
   ```
 
   **C implementation:** [qcbor_decode.c:4451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-4451)
@@ -157,12 +157,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_EnterBstrWrappedFromMapN`](../../docs/core_catalog/bindings/document.lm2#L10136)
+- [`document.binary\QCBORDecode_EnterBstrWrappedFromMapN`](../../docs/core_catalog/bindings/document.lm2#L10136)
 
   **Call shape [`QCBORDecode_EnterBstrWrappedFromMapN`](../../docs/core_catalog/bindings/document.lm2#L10136):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_EnterBstrWrappedFromMapN(input_pCtx input_nLabel input_uTagRequirement input_pBstr)
+  document.binary\qcbor\QCBORDecode_EnterBstrWrappedFromMapN(input_pCtx input_nLabel input_uTagRequirement input_pBstr)
   ```
 
   **C implementation:** [qcbor_decode.c:4467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-4467)
@@ -175,12 +175,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_EnterBstrWrappedFromMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9585)
+- [`document.binary\QCBORDecode_EnterBstrWrappedFromMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9585)
 
   **Call shape [`QCBORDecode_EnterBstrWrappedFromMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9585):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_EnterBstrWrappedFromMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pBstr)
+  document.binary\qcbor\QCBORDecode_EnterBstrWrappedFromMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pBstr)
   ```
 
   **C implementation:** [qcbor_decode.c:4483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-4483)
@@ -193,14 +193,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_EnterMap`](../../docs/core_catalog/bindings/document.lm2#L10396)
+- [`document.binary\QCBORDecode_EnterMap`](../../docs/core_catalog/bindings/document.lm2#L10396)
 
   Enter a map for decoding and searching.
 
   **Call shape [`QCBORDecode_EnterMap`](../../docs/core_catalog/bindings/document.lm2#L10396):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_EnterMap(input_pCtx input_pItem)
+  document.binary\qcbor\QCBORDecode_EnterMap(input_pCtx input_pItem)
   ```
 
   **Implementation in header:** [qcbor_spiffy_decode.h:2251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2251) · [LMX adapter: document.lm2:10359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-10359)
@@ -213,14 +213,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_EnterMapFromMapN`](../../docs/core_catalog/bindings/document.lm2#L9756)
+- [`document.binary\QCBORDecode_EnterMapFromMapN`](../../docs/core_catalog/bindings/document.lm2#L9756)
 
   Public function, see header qcbor/qcbor_decode.h file
 
   **Call shape [`QCBORDecode_EnterMapFromMapN`](../../docs/core_catalog/bindings/document.lm2#L9756):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_EnterMapFromMapN(input_pCtx input_nLabel)
+  document.binary\qcbor\QCBORDecode_EnterMapFromMapN(input_pCtx input_nLabel)
   ```
 
   **C implementation:** [qcbor_decode.c:4079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-4079)
@@ -233,14 +233,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_EnterMapFromMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9212)
+- [`document.binary\QCBORDecode_EnterMapFromMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9212)
 
   Public function, see header qcbor/qcbor_decode.h file
 
   **Call shape [`QCBORDecode_EnterMapFromMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9212):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_EnterMapFromMapSZ(input_pCtx input_szLabel)
+  document.binary\qcbor\QCBORDecode_EnterMapFromMapSZ(input_pCtx input_szLabel)
   ```
 
   **C implementation:** [qcbor_decode.c:4096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-4096)
@@ -253,14 +253,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_ExitArray`](../../docs/core_catalog/bindings/document.lm2#L13975)
+- [`document.binary\QCBORDecode_ExitArray`](../../docs/core_catalog/bindings/document.lm2#L13975)
 
   Exit an array that has been enetered.
 
   **Call shape [`QCBORDecode_ExitArray`](../../docs/core_catalog/bindings/document.lm2#L13975):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_ExitArray(input_pCtx)
+  document.binary\qcbor\QCBORDecode_ExitArray(input_pCtx)
   ```
 
   **Implementation in header:** [qcbor_spiffy_decode.h:2262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2262) · [LMX adapter: document.lm2:13966](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13966)
@@ -273,14 +273,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_ExitBstrWrapped`](../../docs/core_catalog/bindings/document.lm2#L13983)
+- [`document.binary\QCBORDecode_ExitBstrWrapped`](../../docs/core_catalog/bindings/document.lm2#L13983)
 
   Exit some bstr-wrapped CBOR has been enetered.
 
   **Call shape [`QCBORDecode_ExitBstrWrapped`](../../docs/core_catalog/bindings/document.lm2#L13983):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_ExitBstrWrapped(input_pCtx)
+  document.binary\qcbor\QCBORDecode_ExitBstrWrapped(input_pCtx)
   ```
 
   <details>
@@ -300,14 +300,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_ExitMap`](../../docs/core_catalog/bindings/document.lm2#L13993)
+- [`document.binary\QCBORDecode_ExitMap`](../../docs/core_catalog/bindings/document.lm2#L13993)
 
   Exit a map that has been enetered.
 
   **Call shape [`QCBORDecode_ExitMap`](../../docs/core_catalog/bindings/document.lm2#L13993):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_ExitMap(input_pCtx)
+  document.binary\qcbor\QCBORDecode_ExitMap(input_pCtx)
   ```
 
   **Implementation in header:** [qcbor_spiffy_decode.h:2268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2268) · [LMX adapter: document.lm2:13966](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13966)
@@ -320,12 +320,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetArrayFromMapN`](../../docs/core_catalog/bindings/document.lm2#L9811)
+- [`document.binary\QCBORDecode_GetArrayFromMapN`](../../docs/core_catalog/bindings/document.lm2#L9811)
 
   **Call shape [`QCBORDecode_GetArrayFromMapN`](../../docs/core_catalog/bindings/document.lm2#L9811):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetArrayFromMapN(input_pCtx input_nLabel input_pItem input_pEncodedCBOR)
+  document.binary\qcbor\QCBORDecode_GetArrayFromMapN(input_pCtx input_nLabel input_pItem input_pEncodedCBOR)
   ```
 
   **Implementation in header:** [qcbor_spiffy_decode.h:2300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2300) · [LMX adapter: document.lm2:9801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9801)
@@ -338,12 +338,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetArrayFromMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9267)
+- [`document.binary\QCBORDecode_GetArrayFromMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9267)
 
   **Call shape [`QCBORDecode_GetArrayFromMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9267):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetArrayFromMapSZ(input_pCtx input_szLabel input_pItem input_pEncodedCBOR)
+  document.binary\qcbor\QCBORDecode_GetArrayFromMapSZ(input_pCtx input_szLabel input_pItem input_pEncodedCBOR)
   ```
 
   **Implementation in header:** [qcbor_spiffy_decode.h:2316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2316) · [LMX adapter: document.lm2:9257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9257)
@@ -356,12 +356,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetB64InMapN`](../../docs/core_catalog/bindings/document.lm2#L10114)
+- [`document.binary\QCBORDecode_GetB64InMapN`](../../docs/core_catalog/bindings/document.lm2#L10114)
 
   **Call shape [`QCBORDecode_GetB64InMapN`](../../docs/core_catalog/bindings/document.lm2#L10114):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetB64InMapN(input_pCtx input_nLabel input_uTagRequirement input_pB64Text)
+  document.binary\qcbor\QCBORDecode_GetB64InMapN(input_pCtx input_nLabel input_uTagRequirement input_pB64Text)
   ```
 
   **Implementation in header:** [qcbor_spiffy_decode.h:2832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2832) · [LMX adapter: document.lm2:10104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-10104)
@@ -374,12 +374,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetB64InMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9563)
+- [`document.binary\QCBORDecode_GetB64InMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9563)
 
   **Call shape [`QCBORDecode_GetB64InMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9563):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetB64InMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pB64Text)
+  document.binary\qcbor\QCBORDecode_GetB64InMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pB64Text)
   ```
 
   **Implementation in header:** [qcbor_spiffy_decode.h:2848](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2848) · [LMX adapter: document.lm2:9553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9553)
@@ -392,12 +392,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetB64URLInMapN`](../../docs/core_catalog/bindings/document.lm2#L10122)
+- [`document.binary\QCBORDecode_GetB64URLInMapN`](../../docs/core_catalog/bindings/document.lm2#L10122)
 
   **Call shape [`QCBORDecode_GetB64URLInMapN`](../../docs/core_catalog/bindings/document.lm2#L10122):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetB64URLInMapN(input_pCtx input_nLabel input_uTagRequirement input_pB64Text)
+  document.binary\qcbor\QCBORDecode_GetB64URLInMapN(input_pCtx input_nLabel input_uTagRequirement input_pB64Text)
   ```
 
   **Implementation in header:** [qcbor_spiffy_decode.h:2879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2879) · [LMX adapter: document.lm2:10104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-10104)
@@ -410,12 +410,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetB64URLInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9571)
+- [`document.binary\QCBORDecode_GetB64URLInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9571)
 
   **Call shape [`QCBORDecode_GetB64URLInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9571):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetB64URLInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pB64Text)
+  document.binary\qcbor\QCBORDecode_GetB64URLInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pB64Text)
   ```
 
   **Implementation in header:** [qcbor_spiffy_decode.h:2895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2895) · [LMX adapter: document.lm2:9553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9553)
@@ -428,12 +428,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetBigFloatBigInMapN`](../../docs/core_catalog/bindings/document.lm2#L10063)
+- [`document.binary\QCBORDecode_GetBigFloatBigInMapN`](../../docs/core_catalog/bindings/document.lm2#L10063)
 
   **Call shape [`QCBORDecode_GetBigFloatBigInMapN`](../../docs/core_catalog/bindings/document.lm2#L10063):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetBigFloatBigInMapN(input_pCtx input_nLabel input_uTagRequirement input_MantissaBuffer input_pMantissa input_pbMantissaIsNegative input_pnExponent)
+  document.binary\qcbor\QCBORDecode_GetBigFloatBigInMapN(input_pCtx input_nLabel input_uTagRequirement input_MantissaBuffer input_pMantissa input_pbMantissaIsNegative input_pnExponent)
   ```
 
   **C implementation:** [qcbor_decode.c:7309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-7309)
@@ -446,12 +446,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetBigFloatBigInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9520)
+- [`document.binary\QCBORDecode_GetBigFloatBigInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9520)
 
   **Call shape [`QCBORDecode_GetBigFloatBigInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9520):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetBigFloatBigInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_MantissaBuffer input_pMantissa input_pbMantissaIsNegative input_pnExponent)
+  document.binary\qcbor\QCBORDecode_GetBigFloatBigInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_MantissaBuffer input_pMantissa input_pbMantissaIsNegative input_pnExponent)
   ```
 
   **C implementation:** [qcbor_decode.c:7342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-7342)
@@ -464,12 +464,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetBigFloatInMapN`](../../docs/core_catalog/bindings/document.lm2#L10280)
+- [`document.binary\QCBORDecode_GetBigFloatInMapN`](../../docs/core_catalog/bindings/document.lm2#L10280)
 
   **Call shape [`QCBORDecode_GetBigFloatInMapN`](../../docs/core_catalog/bindings/document.lm2#L10280):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetBigFloatInMapN(input_pCtx input_nLabel input_uTagRequirement input_pnMantissa input_pnExponent)
+  document.binary\qcbor\QCBORDecode_GetBigFloatInMapN(input_pCtx input_nLabel input_uTagRequirement input_pnMantissa input_pnExponent)
   ```
 
   **C implementation:** [qcbor_decode.c:7219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-7219)
@@ -482,12 +482,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetBigFloatInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9729)
+- [`document.binary\QCBORDecode_GetBigFloatInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9729)
 
   **Call shape [`QCBORDecode_GetBigFloatInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9729):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetBigFloatInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pnMantissa input_pnExponent)
+  document.binary\qcbor\QCBORDecode_GetBigFloatInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pnMantissa input_pnExponent)
   ```
 
   **C implementation:** [qcbor_decode.c:7248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-7248)
@@ -500,12 +500,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetBignumInMapN`](../../docs/core_catalog/bindings/document.lm2#L10233)
+- [`document.binary\QCBORDecode_GetBignumInMapN`](../../docs/core_catalog/bindings/document.lm2#L10233)
 
   **Call shape [`QCBORDecode_GetBignumInMapN`](../../docs/core_catalog/bindings/document.lm2#L10233):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetBignumInMapN(input_pCtx input_nLabel input_uTagRequirement input_pValue input_pbIsNegative)
+  document.binary\qcbor\QCBORDecode_GetBignumInMapN(input_pCtx input_nLabel input_uTagRequirement input_pValue input_pbIsNegative)
   ```
 
   **C implementation:** [qcbor_decode.c:4979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-4979)
@@ -518,12 +518,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetBignumInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9682)
+- [`document.binary\QCBORDecode_GetBignumInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9682)
 
   **Call shape [`QCBORDecode_GetBignumInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9682):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetBignumInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pValue input_pbIsNegative)
+  document.binary\qcbor\QCBORDecode_GetBignumInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pValue input_pbIsNegative)
   ```
 
   **C implementation:** [qcbor_decode.c:5002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-5002)
@@ -536,12 +536,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetBinaryUUIDInMapN`](../../docs/core_catalog/bindings/document.lm2#L10200)
+- [`document.binary\QCBORDecode_GetBinaryUUIDInMapN`](../../docs/core_catalog/bindings/document.lm2#L10200)
 
   **Call shape [`QCBORDecode_GetBinaryUUIDInMapN`](../../docs/core_catalog/bindings/document.lm2#L10200):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetBinaryUUIDInMapN(input_pCtx input_nLabel input_uTagRequirement input_pUUID)
+  document.binary\qcbor\QCBORDecode_GetBinaryUUIDInMapN(input_pCtx input_nLabel input_uTagRequirement input_pUUID)
   ```
 
   **Implementation in header:** [qcbor_spiffy_decode.h:3036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-3036) · [LMX adapter: document.lm2:10190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-10190)
@@ -554,12 +554,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetBinaryUUIDInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9649)
+- [`document.binary\QCBORDecode_GetBinaryUUIDInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9649)
 
   **Call shape [`QCBORDecode_GetBinaryUUIDInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9649):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetBinaryUUIDInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pUUID)
+  document.binary\qcbor\QCBORDecode_GetBinaryUUIDInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pUUID)
   ```
 
   **Implementation in header:** [qcbor_spiffy_decode.h:3052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-3052) · [LMX adapter: document.lm2:9639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9639)
@@ -572,12 +572,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetBoolInMapN`](../../docs/core_catalog/bindings/document.lm2#L9884)
+- [`document.binary\QCBORDecode_GetBoolInMapN`](../../docs/core_catalog/bindings/document.lm2#L9884)
 
   **Call shape [`QCBORDecode_GetBoolInMapN`](../../docs/core_catalog/bindings/document.lm2#L9884):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetBoolInMapN(input_pCtx input_nLabel input_pbBool)
+  document.binary\qcbor\QCBORDecode_GetBoolInMapN(input_pCtx input_nLabel input_pbBool)
   ```
 
   **C implementation:** [qcbor_decode.c:4579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-4579)
@@ -590,14 +590,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetBoolInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9341)
+- [`document.binary\QCBORDecode_GetBoolInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9341)
 
   Public function, see header qcbor/qcbor_decode.h file
 
   **Call shape [`QCBORDecode_GetBoolInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9341):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetBoolInMapSZ(input_pCtx input_szLabel input_pbBool)
+  document.binary\qcbor\QCBORDecode_GetBoolInMapSZ(input_pCtx input_szLabel input_pbBool)
   ```
 
   **C implementation:** [qcbor_decode.c:4593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-4593)
@@ -610,12 +610,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetByteStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L9832)
+- [`document.binary\QCBORDecode_GetByteStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L9832)
 
   **Call shape [`QCBORDecode_GetByteStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L9832):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetByteStringInMapN(input_pCtx input_nLabel input_pBytes)
+  document.binary\qcbor\QCBORDecode_GetByteStringInMapN(input_pCtx input_nLabel input_pBytes)
   ```
 
   **Implementation in header:** [qcbor_spiffy_decode.h:2541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2541) · [LMX adapter: document.lm2:9824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9824)
@@ -628,12 +628,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetByteStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9288)
+- [`document.binary\QCBORDecode_GetByteStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9288)
 
   **Call shape [`QCBORDecode_GetByteStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9288):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetByteStringInMapSZ(input_pCtx input_szLabel input_pBytes)
+  document.binary\qcbor\QCBORDecode_GetByteStringInMapSZ(input_pCtx input_szLabel input_pBytes)
   ```
 
   **Implementation in header:** [qcbor_spiffy_decode.h:2555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2555) · [LMX adapter: document.lm2:9280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9280)
@@ -646,12 +646,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetDateStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L10150)
+- [`document.binary\QCBORDecode_GetDateStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L10150)
 
   **Call shape [`QCBORDecode_GetDateStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L10150):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetDateStringInMapN(input_pCtx input_nLabel input_uTagRequirement input_pDateString)
+  document.binary\qcbor\QCBORDecode_GetDateStringInMapN(input_pCtx input_nLabel input_uTagRequirement input_pDateString)
   ```
 
   **Implementation in header:** [qcbor_spiffy_decode.h:2688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2688) · [LMX adapter: document.lm2:10140](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-10140)
@@ -664,12 +664,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetDateStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9599)
+- [`document.binary\QCBORDecode_GetDateStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9599)
 
   **Call shape [`QCBORDecode_GetDateStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9599):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetDateStringInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pDateString)
+  document.binary\qcbor\QCBORDecode_GetDateStringInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pDateString)
   ```
 
   **Implementation in header:** [qcbor_spiffy_decode.h:2704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2704) · [LMX adapter: document.lm2:9589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9589)
@@ -682,12 +682,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetDaysStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L10158)
+- [`document.binary\QCBORDecode_GetDaysStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L10158)
 
   **Call shape [`QCBORDecode_GetDaysStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L10158):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetDaysStringInMapN(input_pCtx input_nLabel input_uTagRequirement input_pDateString)
+  document.binary\qcbor\QCBORDecode_GetDaysStringInMapN(input_pCtx input_nLabel input_uTagRequirement input_pDateString)
   ```
 
   **Implementation in header:** [qcbor_spiffy_decode.h:2735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2735) · [LMX adapter: document.lm2:10140](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-10140)
@@ -700,12 +700,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetDaysStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9607)
+- [`document.binary\QCBORDecode_GetDaysStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9607)
 
   **Call shape [`QCBORDecode_GetDaysStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9607):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetDaysStringInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pDateString)
+  document.binary\qcbor\QCBORDecode_GetDaysStringInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pDateString)
   ```
 
   **Implementation in header:** [qcbor_spiffy_decode.h:2751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2751) · [LMX adapter: document.lm2:9589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9589)
@@ -718,12 +718,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetDecimalFractionBigInMapN`](../../docs/core_catalog/bindings/document.lm2#L10083)
+- [`document.binary\QCBORDecode_GetDecimalFractionBigInMapN`](../../docs/core_catalog/bindings/document.lm2#L10083)
 
   **Call shape [`QCBORDecode_GetDecimalFractionBigInMapN`](../../docs/core_catalog/bindings/document.lm2#L10083):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetDecimalFractionBigInMapN(input_pCtx input_nLabel input_uTagRequirement input_MantissaBuffer input_pbMantissaIsNegative input_pbIsNegative input_pnExponent)
+  document.binary\qcbor\QCBORDecode_GetDecimalFractionBigInMapN(input_pCtx input_nLabel input_uTagRequirement input_MantissaBuffer input_pbMantissaIsNegative input_pbIsNegative input_pnExponent)
   ```
 
   **C implementation:** [qcbor_decode.c:7124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-7124)
@@ -736,12 +736,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetDecimalFractionBigInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9532)
+- [`document.binary\QCBORDecode_GetDecimalFractionBigInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9532)
 
   **Call shape [`QCBORDecode_GetDecimalFractionBigInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9532):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetDecimalFractionBigInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_MantissaBuffer input_pMantissa input_pbMantissaIsNegative input_pnExponent)
+  document.binary\qcbor\QCBORDecode_GetDecimalFractionBigInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_MantissaBuffer input_pMantissa input_pbMantissaIsNegative input_pnExponent)
   ```
 
   **C implementation:** [qcbor_decode.c:7158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-7158)
@@ -754,12 +754,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetDecimalFractionInMapN`](../../docs/core_catalog/bindings/document.lm2#L10289)
+- [`document.binary\QCBORDecode_GetDecimalFractionInMapN`](../../docs/core_catalog/bindings/document.lm2#L10289)
 
   **Call shape [`QCBORDecode_GetDecimalFractionInMapN`](../../docs/core_catalog/bindings/document.lm2#L10289):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetDecimalFractionInMapN(input_pCtx input_nLabel input_uTagRequirement input_pnMantissa input_pnExponent)
+  document.binary\qcbor\QCBORDecode_GetDecimalFractionInMapN(input_pCtx input_nLabel input_uTagRequirement input_pnMantissa input_pnExponent)
   ```
 
   **C implementation:** [qcbor_decode.c:7034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-7034)
@@ -772,12 +772,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetDecimalFractionInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9744)
+- [`document.binary\QCBORDecode_GetDecimalFractionInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9744)
 
   **Call shape [`QCBORDecode_GetDecimalFractionInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9744):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetDecimalFractionInMapSZ(input_pMe input_szLabel input_uTagRequirement input_pnMantissa input_pnExponent)
+  document.binary\qcbor\QCBORDecode_GetDecimalFractionInMapSZ(input_pMe input_szLabel input_uTagRequirement input_pnMantissa input_pnExponent)
   ```
 
   **C implementation:** [qcbor_decode.c:7063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-7063)
@@ -790,12 +790,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetDoubleConvertAllInMapN`](../../docs/core_catalog/bindings/document.lm2#L9927)
+- [`document.binary\QCBORDecode_GetDoubleConvertAllInMapN`](../../docs/core_catalog/bindings/document.lm2#L9927)
 
   **Call shape [`QCBORDecode_GetDoubleConvertAllInMapN`](../../docs/core_catalog/bindings/document.lm2#L9927):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetDoubleConvertAllInMapN(input_pCtx input_nLabel input_uConvertTypes input_pdValue)
+  document.binary\qcbor\QCBORDecode_GetDoubleConvertAllInMapN(input_pCtx input_nLabel input_uConvertTypes input_pdValue)
   ```
 
   **C implementation:** [qcbor_decode.c:6635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-6635)
@@ -808,12 +808,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetDoubleConvertAllInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9384)
+- [`document.binary\QCBORDecode_GetDoubleConvertAllInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9384)
 
   **Call shape [`QCBORDecode_GetDoubleConvertAllInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9384):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetDoubleConvertAllInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_pdValue)
+  document.binary\qcbor\QCBORDecode_GetDoubleConvertAllInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_pdValue)
   ```
 
   **C implementation:** [qcbor_decode.c:6668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-6668)
@@ -826,12 +826,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetDoubleConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L9935)
+- [`document.binary\QCBORDecode_GetDoubleConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L9935)
 
   **Call shape [`QCBORDecode_GetDoubleConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L9935):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetDoubleConvertInMapN(input_pCtx input_nLabel input_uConvertTypes input_pdValue)
+  document.binary\qcbor\QCBORDecode_GetDoubleConvertInMapN(input_pCtx input_nLabel input_uConvertTypes input_pdValue)
   ```
 
   **Implementation in header:** [qcbor_spiffy_decode.h:2466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2466) · [LMX adapter: document.lm2:9917](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9917)
@@ -844,12 +844,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetDoubleConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9392)
+- [`document.binary\QCBORDecode_GetDoubleConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9392)
 
   **Call shape [`QCBORDecode_GetDoubleConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9392):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetDoubleConvertInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_pdValue)
+  document.binary\qcbor\QCBORDecode_GetDoubleConvertInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_pdValue)
   ```
 
   **Implementation in header:** [qcbor_spiffy_decode.h:2480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2480) · [LMX adapter: document.lm2:9374](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9374)
@@ -862,12 +862,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetDoubleInMapN`](../../docs/core_catalog/bindings/document.lm2#L9857)
+- [`document.binary\QCBORDecode_GetDoubleInMapN`](../../docs/core_catalog/bindings/document.lm2#L9857)
 
   **Call shape [`QCBORDecode_GetDoubleInMapN`](../../docs/core_catalog/bindings/document.lm2#L9857):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetDoubleInMapN(input_pCtx input_nLabel input_pdValue)
+  document.binary\qcbor\QCBORDecode_GetDoubleInMapN(input_pCtx input_nLabel input_pdValue)
   ```
 
   **Implementation in header:** [qcbor_spiffy_decode.h:2500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2500) · [LMX adapter: document.lm2:9849](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9849)
@@ -880,12 +880,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetDoubleInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9313)
+- [`document.binary\QCBORDecode_GetDoubleInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9313)
 
   **Call shape [`QCBORDecode_GetDoubleInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9313):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetDoubleInMapSZ(input_pCtx input_szLabel input_pdValue)
+  document.binary\qcbor\QCBORDecode_GetDoubleInMapSZ(input_pCtx input_szLabel input_pdValue)
   ```
 
   **Implementation in header:** [qcbor_spiffy_decode.h:2511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2511) · [LMX adapter: document.lm2:9305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9305)
@@ -898,14 +898,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetEpochDateInMapN`](../../docs/core_catalog/bindings/document.lm2#L10264)
+- [`document.binary\QCBORDecode_GetEpochDateInMapN`](../../docs/core_catalog/bindings/document.lm2#L10264)
 
   Public function, see header qcbor/qcbor_spiffy_decode.h file
 
   **Call shape [`QCBORDecode_GetEpochDateInMapN`](../../docs/core_catalog/bindings/document.lm2#L10264):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetEpochDateInMapN(input_pCtx input_nLabel input_uTagRequirement input_pnTime)
+  document.binary\qcbor\QCBORDecode_GetEpochDateInMapN(input_pCtx input_nLabel input_uTagRequirement input_pnTime)
   ```
 
   **C implementation:** [qcbor_decode.c:4761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-4761)
@@ -918,14 +918,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetEpochDateInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9713)
+- [`document.binary\QCBORDecode_GetEpochDateInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9713)
 
   Public function, see header qcbor/qcbor_spiffy_decode.h file
 
   **Call shape [`QCBORDecode_GetEpochDateInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9713):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetEpochDateInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pnTime)
+  document.binary\qcbor\QCBORDecode_GetEpochDateInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pnTime)
   ```
 
   **C implementation:** [qcbor_decode.c:4776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-4776)
@@ -938,14 +938,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetEpochDaysInMapN`](../../docs/core_catalog/bindings/document.lm2#L10249)
+- [`document.binary\QCBORDecode_GetEpochDaysInMapN`](../../docs/core_catalog/bindings/document.lm2#L10249)
 
   Public function, see header qcbor/qcbor_decode.h
 
   **Call shape [`QCBORDecode_GetEpochDaysInMapN`](../../docs/core_catalog/bindings/document.lm2#L10249):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetEpochDaysInMapN(input_pCtx input_nLabel input_uTagRequirement input_pnDays)
+  document.binary\qcbor\QCBORDecode_GetEpochDaysInMapN(input_pCtx input_nLabel input_uTagRequirement input_pnDays)
   ```
 
   **C implementation:** [qcbor_decode.c:4857](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-4857)
@@ -958,14 +958,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetEpochDaysInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9698)
+- [`document.binary\QCBORDecode_GetEpochDaysInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9698)
 
   Public function, see header qcbor/qcbor_decode.h
 
   **Call shape [`QCBORDecode_GetEpochDaysInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9698):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetEpochDaysInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pnDays)
+  document.binary\qcbor\QCBORDecode_GetEpochDaysInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pnDays)
   ```
 
   **C implementation:** [qcbor_decode.c:4872](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-4872)
@@ -978,12 +978,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetInt64ConvertAllInMapN`](../../docs/core_catalog/bindings/document.lm2#L9969)
+- [`document.binary\QCBORDecode_GetInt64ConvertAllInMapN`](../../docs/core_catalog/bindings/document.lm2#L9969)
 
   **Call shape [`QCBORDecode_GetInt64ConvertAllInMapN`](../../docs/core_catalog/bindings/document.lm2#L9969):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetInt64ConvertAllInMapN(input_pCtx input_nLabel input_uConvertTypes input_pnValue)
+  document.binary\qcbor\QCBORDecode_GetInt64ConvertAllInMapN(input_pCtx input_nLabel input_uConvertTypes input_pnValue)
   ```
 
   **C implementation:** [qcbor_decode.c:5828](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-5828)
@@ -996,12 +996,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetInt64ConvertAllInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9426)
+- [`document.binary\QCBORDecode_GetInt64ConvertAllInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9426)
 
   **Call shape [`QCBORDecode_GetInt64ConvertAllInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9426):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetInt64ConvertAllInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_pnValue)
+  document.binary\qcbor\QCBORDecode_GetInt64ConvertAllInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_pnValue)
   ```
 
   **C implementation:** [qcbor_decode.c:5861](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-5861)
@@ -1014,12 +1014,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetInt64ConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L9978)
+- [`document.binary\QCBORDecode_GetInt64ConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L9978)
 
   **Call shape [`QCBORDecode_GetInt64ConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L9978):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetInt64ConvertInMapN(input_pCtx input_nLabel input_uConvertTypes input_pnValue)
+  document.binary\qcbor\QCBORDecode_GetInt64ConvertInMapN(input_pCtx input_nLabel input_uConvertTypes input_pnValue)
   ```
 
   **Implementation in header:** [qcbor_spiffy_decode.h:2396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2396) · [LMX adapter: document.lm2:9958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9958)
@@ -1032,12 +1032,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetInt64ConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9435)
+- [`document.binary\QCBORDecode_GetInt64ConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9435)
 
   **Call shape [`QCBORDecode_GetInt64ConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9435):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetInt64ConvertInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_pnValue)
+  document.binary\qcbor\QCBORDecode_GetInt64ConvertInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_pnValue)
   ```
 
   **Implementation in header:** [qcbor_spiffy_decode.h:2410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2410) · [LMX adapter: document.lm2:9415](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9415)
@@ -1050,12 +1050,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetInt64InMapN`](../../docs/core_catalog/bindings/document.lm2#L9871)
+- [`document.binary\QCBORDecode_GetInt64InMapN`](../../docs/core_catalog/bindings/document.lm2#L9871)
 
   **Call shape [`QCBORDecode_GetInt64InMapN`](../../docs/core_catalog/bindings/document.lm2#L9871):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetInt64InMapN(input_pCtx input_nLabel input_pnValue)
+  document.binary\qcbor\QCBORDecode_GetInt64InMapN(input_pCtx input_nLabel input_pnValue)
   ```
 
   **Implementation in header:** [qcbor_spiffy_decode.h:2430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2430) · [LMX adapter: document.lm2:9862](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9862)
@@ -1068,12 +1068,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetInt64InMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9327)
+- [`document.binary\QCBORDecode_GetInt64InMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9327)
 
   **Call shape [`QCBORDecode_GetInt64InMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9327):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetInt64InMapSZ(input_pCtx input_szLabel input_pnValue)
+  document.binary\qcbor\QCBORDecode_GetInt64InMapSZ(input_pCtx input_szLabel input_pnValue)
   ```
 
   **Implementation in header:** [qcbor_spiffy_decode.h:2441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2441) · [LMX adapter: document.lm2:9318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9318)
@@ -1086,14 +1086,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetItemInMapN`](../../docs/core_catalog/bindings/document.lm2#L10099)
+- [`document.binary\QCBORDecode_GetItemInMapN`](../../docs/core_catalog/bindings/document.lm2#L10099)
 
   Get an item in map by label and type.
 
   **Call shape [`QCBORDecode_GetItemInMapN`](../../docs/core_catalog/bindings/document.lm2#L10099):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetItemInMapN(input_pCtx input_nLabel input_uQcborType input_pItem)
+  document.binary\qcbor\QCBORDecode_GetItemInMapN(input_pCtx input_nLabel input_uQcborType input_pItem)
   ```
 
   <details>
@@ -1138,14 +1138,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetItemInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9548)
+- [`document.binary\QCBORDecode_GetItemInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9548)
 
   Public function, see header qcbor/qcbor_decode.h file
 
   **Call shape [`QCBORDecode_GetItemInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9548):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetItemInMapSZ(input_pCtx input_szLabel input_uQcborType input_pItem)
+  document.binary\qcbor\QCBORDecode_GetItemInMapSZ(input_pCtx input_szLabel input_uQcborType input_pItem)
   ```
 
   **C implementation:** [qcbor_decode.c:3574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-3574)
@@ -1158,14 +1158,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetItemsInMap`](../../docs/core_catalog/bindings/document.lm2#L10355)
+- [`document.binary\QCBORDecode_GetItemsInMap`](../../docs/core_catalog/bindings/document.lm2#L10355)
 
   Get multiple labeled items from a CBOR map efficiently.
 
   **Call shape [`QCBORDecode_GetItemsInMap`](../../docs/core_catalog/bindings/document.lm2#L10355):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetItemsInMap(input_pCtx input_pItemList)
+  document.binary\qcbor\QCBORDecode_GetItemsInMap(input_pCtx input_pItemList)
   ```
 
   <details>
@@ -1236,14 +1236,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetItemsInMapWithCallback`](../../docs/core_catalog/bindings/document.lm2#L10478)
+- [`document.binary\QCBORDecode_GetItemsInMapWithCallback`](../../docs/core_catalog/bindings/document.lm2#L10478)
 
   Get a group of labeled items all at once from a map with a callback.
 
   **Call shape [`QCBORDecode_GetItemsInMapWithCallback`](../../docs/core_catalog/bindings/document.lm2#L10478):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetItemsInMapWithCallback(input_pCtx input_pItemList input_pCallbackCtx input_pfCB)
+  document.binary\qcbor\QCBORDecode_GetItemsInMapWithCallback(input_pCtx input_pItemList input_pCallbackCtx input_pfCB)
   ```
 
   <details>
@@ -1279,12 +1279,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetMIMEMessageInMapN`](../../docs/core_catalog/bindings/document.lm2#L10217)
+- [`document.binary\QCBORDecode_GetMIMEMessageInMapN`](../../docs/core_catalog/bindings/document.lm2#L10217)
 
   **Call shape [`QCBORDecode_GetMIMEMessageInMapN`](../../docs/core_catalog/bindings/document.lm2#L10217):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetMIMEMessageInMapN(input_pCtx input_nLabel input_uTagRequirement input_pMessage input_pbIsTag257)
+  document.binary\qcbor\QCBORDecode_GetMIMEMessageInMapN(input_pCtx input_nLabel input_uTagRequirement input_pMessage input_pbIsTag257)
   ```
 
   **Implementation in header:** [qcbor_spiffy_decode.h:2984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2984) · [LMX adapter: document.lm2:10205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-10205)
@@ -1297,12 +1297,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetMIMEMessageInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9666)
+- [`document.binary\QCBORDecode_GetMIMEMessageInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9666)
 
   **Call shape [`QCBORDecode_GetMIMEMessageInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9666):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetMIMEMessageInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pMessage input_pbIsTag257)
+  document.binary\qcbor\QCBORDecode_GetMIMEMessageInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pMessage input_pbIsTag257)
   ```
 
   **Implementation in header:** [qcbor_spiffy_decode.h:3002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-3002) · [LMX adapter: document.lm2:9654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9654)
@@ -1315,12 +1315,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetMapFromMapN`](../../docs/core_catalog/bindings/document.lm2#L9819)
+- [`document.binary\QCBORDecode_GetMapFromMapN`](../../docs/core_catalog/bindings/document.lm2#L9819)
 
   **Call shape [`QCBORDecode_GetMapFromMapN`](../../docs/core_catalog/bindings/document.lm2#L9819):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetMapFromMapN(input_pCtx input_nLabel input_pItem input_pEncodedCBOR)
+  document.binary\qcbor\QCBORDecode_GetMapFromMapN(input_pCtx input_nLabel input_pItem input_pEncodedCBOR)
   ```
 
   **Implementation in header:** [qcbor_spiffy_decode.h:2347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2347) · [LMX adapter: document.lm2:9801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9801)
@@ -1333,12 +1333,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetMapFromMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9275)
+- [`document.binary\QCBORDecode_GetMapFromMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9275)
 
   **Call shape [`QCBORDecode_GetMapFromMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9275):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetMapFromMapSZ(input_pCtx input_szLabel input_pItem input_pEncodedCBOR)
+  document.binary\qcbor\QCBORDecode_GetMapFromMapSZ(input_pCtx input_szLabel input_pItem input_pEncodedCBOR)
   ```
 
   **Implementation in header:** [qcbor_spiffy_decode.h:2363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2363) · [LMX adapter: document.lm2:9257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9257)
@@ -1351,12 +1351,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetNullInMapN`](../../docs/core_catalog/bindings/document.lm2#L9762)
+- [`document.binary\QCBORDecode_GetNullInMapN`](../../docs/core_catalog/bindings/document.lm2#L9762)
 
   **Call shape [`QCBORDecode_GetNullInMapN`](../../docs/core_catalog/bindings/document.lm2#L9762):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetNullInMapN(input_pCtx input_nLabel)
+  document.binary\qcbor\QCBORDecode_GetNullInMapN(input_pCtx input_nLabel)
   ```
 
   **Implementation in header:** [qcbor_spiffy_decode.h:2628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2628) · [LMX adapter: document.lm2:9749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9749)
@@ -1369,12 +1369,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetNullInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9218)
+- [`document.binary\QCBORDecode_GetNullInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9218)
 
   **Call shape [`QCBORDecode_GetNullInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9218):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetNullInMapSZ(input_pCtx input_szLabel)
+  document.binary\qcbor\QCBORDecode_GetNullInMapSZ(input_pCtx input_szLabel)
   ```
 
   **Implementation in header:** [qcbor_spiffy_decode.h:2636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2636) · [LMX adapter: document.lm2:9205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9205)
@@ -1387,12 +1387,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetRegexInMapN`](../../docs/core_catalog/bindings/document.lm2#L10172)
+- [`document.binary\QCBORDecode_GetRegexInMapN`](../../docs/core_catalog/bindings/document.lm2#L10172)
 
   **Call shape [`QCBORDecode_GetRegexInMapN`](../../docs/core_catalog/bindings/document.lm2#L10172):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetRegexInMapN(input_pCtx input_nLabel input_uTagRequirement input_pRegex)
+  document.binary\qcbor\QCBORDecode_GetRegexInMapN(input_pCtx input_nLabel input_uTagRequirement input_pRegex)
   ```
 
   **Implementation in header:** [qcbor_spiffy_decode.h:2927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2927) · [LMX adapter: document.lm2:10162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-10162)
@@ -1405,12 +1405,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetRegexInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9621)
+- [`document.binary\QCBORDecode_GetRegexInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9621)
 
   **Call shape [`QCBORDecode_GetRegexInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9621):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetRegexInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pRegex)
+  document.binary\qcbor\QCBORDecode_GetRegexInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pRegex)
   ```
 
   **Implementation in header:** [qcbor_spiffy_decode.h:2943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2943) · [LMX adapter: document.lm2:9611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9611)
@@ -1423,14 +1423,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetSimpleInMapN`](../../docs/core_catalog/bindings/document.lm2#L9912)
+- [`document.binary\QCBORDecode_GetSimpleInMapN`](../../docs/core_catalog/bindings/document.lm2#L9912)
 
   Public function, see header qcbor/qcbor_decode.h file
 
   **Call shape [`QCBORDecode_GetSimpleInMapN`](../../docs/core_catalog/bindings/document.lm2#L9912):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetSimpleInMapN(input_pCtx input_nLabel input_puSimpleValue)
+  document.binary\qcbor\QCBORDecode_GetSimpleInMapN(input_pCtx input_nLabel input_puSimpleValue)
   ```
 
   **C implementation:** [qcbor_decode.c:4668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-4668)
@@ -1443,14 +1443,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetSimpleInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9369)
+- [`document.binary\QCBORDecode_GetSimpleInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9369)
 
   Public function, see header qcbor/qcbor_decode.h file
 
   **Call shape [`QCBORDecode_GetSimpleInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9369):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetSimpleInMapSZ(input_pCtx input_szLabel input_puSimpleValue)
+  document.binary\qcbor\QCBORDecode_GetSimpleInMapSZ(input_pCtx input_szLabel input_puSimpleValue)
   ```
 
   **C implementation:** [qcbor_decode.c:4681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-4681)
@@ -1463,12 +1463,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetTextStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L9844)
+- [`document.binary\QCBORDecode_GetTextStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L9844)
 
   **Call shape [`QCBORDecode_GetTextStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L9844):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetTextStringInMapN(input_pCtx input_nLabel input_pText)
+  document.binary\qcbor\QCBORDecode_GetTextStringInMapN(input_pCtx input_nLabel input_pText)
   ```
 
   **Implementation in header:** [qcbor_spiffy_decode.h:2585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2585) · [LMX adapter: document.lm2:9836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9836)
@@ -1481,12 +1481,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetTextStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9300)
+- [`document.binary\QCBORDecode_GetTextStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9300)
 
   **Call shape [`QCBORDecode_GetTextStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9300):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetTextStringInMapSZ(input_pCtx input_szLabel input_pText)
+  document.binary\qcbor\QCBORDecode_GetTextStringInMapSZ(input_pCtx input_szLabel input_pText)
   ```
 
   **Implementation in header:** [qcbor_spiffy_decode.h:2602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2602) · [LMX adapter: document.lm2:9292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9292)
@@ -1499,12 +1499,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetUInt64ConvertAllInMapN`](../../docs/core_catalog/bindings/document.lm2#L10013)
+- [`document.binary\QCBORDecode_GetUInt64ConvertAllInMapN`](../../docs/core_catalog/bindings/document.lm2#L10013)
 
   **Call shape [`QCBORDecode_GetUInt64ConvertAllInMapN`](../../docs/core_catalog/bindings/document.lm2#L10013):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetUInt64ConvertAllInMapN(input_pCtx input_nLabel input_uConvertTypes input_puValue)
+  document.binary\qcbor\QCBORDecode_GetUInt64ConvertAllInMapN(input_pCtx input_nLabel input_uConvertTypes input_puValue)
   ```
 
   **C implementation:** [qcbor_decode.c:6223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-6223)
@@ -1517,12 +1517,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetUInt64ConvertAllInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9470)
+- [`document.binary\QCBORDecode_GetUInt64ConvertAllInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9470)
 
   **Call shape [`QCBORDecode_GetUInt64ConvertAllInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9470):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetUInt64ConvertAllInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_puValue)
+  document.binary\qcbor\QCBORDecode_GetUInt64ConvertAllInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_puValue)
   ```
 
   **C implementation:** [qcbor_decode.c:6256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-6256)
@@ -1535,12 +1535,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetUInt64ConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L10022)
+- [`document.binary\QCBORDecode_GetUInt64ConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L10022)
 
   **Call shape [`QCBORDecode_GetUInt64ConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L10022):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetUInt64ConvertInMapN(input_pCtx input_nLabel input_uConvertTypes input_puValue)
+  document.binary\qcbor\QCBORDecode_GetUInt64ConvertInMapN(input_pCtx input_nLabel input_uConvertTypes input_puValue)
   ```
 
   **Implementation in header:** [qcbor_spiffy_decode.h:2194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2194) · [LMX adapter: document.lm2:10002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-10002)
@@ -1553,12 +1553,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetUInt64ConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9479)
+- [`document.binary\QCBORDecode_GetUInt64ConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9479)
 
   **Call shape [`QCBORDecode_GetUInt64ConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9479):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetUInt64ConvertInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_puValue)
+  document.binary\qcbor\QCBORDecode_GetUInt64ConvertInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_puValue)
   ```
 
   **Implementation in header:** [qcbor_spiffy_decode.h:2208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2208) · [LMX adapter: document.lm2:9459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9459)
@@ -1571,12 +1571,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetUInt64InMapN`](../../docs/core_catalog/bindings/document.lm2#L9898)
+- [`document.binary\QCBORDecode_GetUInt64InMapN`](../../docs/core_catalog/bindings/document.lm2#L9898)
 
   **Call shape [`QCBORDecode_GetUInt64InMapN`](../../docs/core_catalog/bindings/document.lm2#L9898):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetUInt64InMapN(input_pCtx input_nLabel input_puValue)
+  document.binary\qcbor\QCBORDecode_GetUInt64InMapN(input_pCtx input_nLabel input_puValue)
   ```
 
   **Implementation in header:** [qcbor_spiffy_decode.h:2228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2228) · [LMX adapter: document.lm2:9889](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9889)
@@ -1589,12 +1589,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetUInt64InMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9355)
+- [`document.binary\QCBORDecode_GetUInt64InMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9355)
 
   **Call shape [`QCBORDecode_GetUInt64InMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9355):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetUInt64InMapSZ(input_pCtx input_szLabel input_puValue)
+  document.binary\qcbor\QCBORDecode_GetUInt64InMapSZ(input_pCtx input_szLabel input_puValue)
   ```
 
   **Implementation in header:** [qcbor_spiffy_decode.h:2239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2239) · [LMX adapter: document.lm2:9346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9346)
@@ -1607,12 +1607,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetURIInMapN`](../../docs/core_catalog/bindings/document.lm2#L10186)
+- [`document.binary\QCBORDecode_GetURIInMapN`](../../docs/core_catalog/bindings/document.lm2#L10186)
 
   **Call shape [`QCBORDecode_GetURIInMapN`](../../docs/core_catalog/bindings/document.lm2#L10186):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetURIInMapN(input_pCtx input_nLabel input_uTagRequirement input_pURI)
+  document.binary\qcbor\QCBORDecode_GetURIInMapN(input_pCtx input_nLabel input_uTagRequirement input_pURI)
   ```
 
   **Implementation in header:** [qcbor_spiffy_decode.h:2784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2784) · [LMX adapter: document.lm2:10176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-10176)
@@ -1625,12 +1625,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetURIInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9635)
+- [`document.binary\QCBORDecode_GetURIInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9635)
 
   **Call shape [`QCBORDecode_GetURIInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9635):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetURIInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pURI)
+  document.binary\qcbor\QCBORDecode_GetURIInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pURI)
   ```
 
   **Implementation in header:** [qcbor_spiffy_decode.h:2800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2800) · [LMX adapter: document.lm2:9625](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9625)
@@ -1643,12 +1643,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetUndefinedInMapN`](../../docs/core_catalog/bindings/document.lm2#L9768)
+- [`document.binary\QCBORDecode_GetUndefinedInMapN`](../../docs/core_catalog/bindings/document.lm2#L9768)
 
   **Call shape [`QCBORDecode_GetUndefinedInMapN`](../../docs/core_catalog/bindings/document.lm2#L9768):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetUndefinedInMapN(input_pCtx input_nLabel)
+  document.binary\qcbor\QCBORDecode_GetUndefinedInMapN(input_pCtx input_nLabel)
   ```
 
   **Implementation in header:** [qcbor_spiffy_decode.h:2655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2655) · [LMX adapter: document.lm2:9749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9749)
@@ -1661,12 +1661,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetUndefinedInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9224)
+- [`document.binary\QCBORDecode_GetUndefinedInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9224)
 
   **Call shape [`QCBORDecode_GetUndefinedInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9224):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetUndefinedInMapSZ(input_pCtx input_szLabel)
+  document.binary\qcbor\QCBORDecode_GetUndefinedInMapSZ(input_pCtx input_szLabel)
   ```
 
   **Implementation in header:** [qcbor_spiffy_decode.h:2663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2663) · [LMX adapter: document.lm2:9205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9205)
@@ -1679,14 +1679,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_Private_EnterBoundedMapOrArray`](../../docs/core_catalog/bindings/document.lm2#L10850)
+- [`document.binary\QCBORDecode_Private_EnterBoundedMapOrArray`](../../docs/core_catalog/bindings/document.lm2#L10850)
 
   Semi-private funcion used by public inline functions. See qcbor_decode.c
 
   **Call shape [`QCBORDecode_Private_EnterBoundedMapOrArray`](../../docs/core_catalog/bindings/document.lm2#L10850):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_Private_EnterBoundedMapOrArray(input_pCtx input_uType input_pItem)
+  document.binary\qcbor\QCBORDecode_Private_EnterBoundedMapOrArray(input_pCtx input_uType input_pItem)
   ```
 
   **C implementation:** [qcbor_decode.c:4160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-4160)
@@ -1699,14 +1699,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_Private_ExitBoundedMapOrArray`](../../docs/core_catalog/bindings/document.lm2#L10788)
+- [`document.binary\QCBORDecode_Private_ExitBoundedMapOrArray`](../../docs/core_catalog/bindings/document.lm2#L10788)
 
   Semi-private funcion used by public inline functions. See qcbor_decode.c
 
   **Call shape [`QCBORDecode_Private_ExitBoundedMapOrArray`](../../docs/core_catalog/bindings/document.lm2#L10788):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_Private_ExitBoundedMapOrArray(input_pCtx input_uType)
+  document.binary\qcbor\QCBORDecode_Private_ExitBoundedMapOrArray(input_pCtx input_uType)
   ```
 
   **C implementation:** [qcbor_decode.c:4299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-4299)
@@ -1719,14 +1719,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_Private_GetDoubleConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L9953)
+- [`document.binary\QCBORDecode_Private_GetDoubleConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L9953)
 
   Semi-private funcion used by public inline functions. See qcbor_decode.c
 
   **Call shape [`QCBORDecode_Private_GetDoubleConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L9953):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_Private_GetDoubleConvertInMapN(input_pCtx input_nLabel input_uConvertTypes input_pdValue input_pItem)
+  document.binary\qcbor\QCBORDecode_Private_GetDoubleConvertInMapN(input_pCtx input_nLabel input_uConvertTypes input_pdValue input_pItem)
   ```
 
   **C implementation:** [qcbor_decode.c:6404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-6404)
@@ -1739,14 +1739,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_Private_GetDoubleConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9410)
+- [`document.binary\QCBORDecode_Private_GetDoubleConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9410)
 
   Semi-private funcion used by public inline functions. See qcbor_decode.c
 
   **Call shape [`QCBORDecode_Private_GetDoubleConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9410):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_Private_GetDoubleConvertInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_pdValue input_pItem)
+  document.binary\qcbor\QCBORDecode_Private_GetDoubleConvertInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_pdValue input_pItem)
   ```
 
   **C implementation:** [qcbor_decode.c:6433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-6433)
@@ -1759,14 +1759,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_Private_GetInt64ConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L9997)
+- [`document.binary\QCBORDecode_Private_GetInt64ConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L9997)
 
   Semi-private funcion used by public inline functions. See qcbor_decode.c
 
   **Call shape [`QCBORDecode_Private_GetInt64ConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L9997):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_Private_GetInt64ConvertInMapN(input_pCtx input_nLabel input_uConvertTypes input_pnValue input_pItem)
+  document.binary\qcbor\QCBORDecode_Private_GetInt64ConvertInMapN(input_pCtx input_nLabel input_uConvertTypes input_pnValue input_pItem)
   ```
 
   <details>
@@ -1786,14 +1786,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_Private_GetInt64ConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9454)
+- [`document.binary\QCBORDecode_Private_GetInt64ConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9454)
 
   Semi-private funcion used by public inline functions. See qcbor_decode.c
 
   **Call shape [`QCBORDecode_Private_GetInt64ConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9454):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_Private_GetInt64ConvertInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_pnValue input_pItem)
+  document.binary\qcbor\QCBORDecode_Private_GetInt64ConvertInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_pnValue input_pItem)
   ```
 
   <details>
@@ -1813,14 +1813,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_Private_GetTaggedStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L9796)
+- [`document.binary\QCBORDecode_Private_GetTaggedStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L9796)
 
   Semi-private funcion used by public inline functions. See qcbor_decode.c
 
   **Call shape [`QCBORDecode_Private_GetTaggedStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L9796):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_Private_GetTaggedStringInMapN(input_pCtx input_nLabel input_TagSpec input_pString)
+  document.binary\qcbor\QCBORDecode_Private_GetTaggedStringInMapN(input_pCtx input_nLabel input_TagSpec input_pString)
   ```
 
   **C implementation:** [qcbor_decode.c:3944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-3944)
@@ -1833,14 +1833,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_Private_GetTaggedStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9252)
+- [`document.binary\QCBORDecode_Private_GetTaggedStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9252)
 
   Semi-private funcion used by public inline functions. See qcbor_decode.c
 
   **Call shape [`QCBORDecode_Private_GetTaggedStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9252):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_Private_GetTaggedStringInMapSZ(input_pCtx input_szLabel input_TagSpec input_pString)
+  document.binary\qcbor\QCBORDecode_Private_GetTaggedStringInMapSZ(input_pCtx input_szLabel input_TagSpec input_pString)
   ```
 
   **C implementation:** [qcbor_decode.c:3969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-3969)
@@ -1853,14 +1853,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_Private_GetUInt64ConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L10041)
+- [`document.binary\QCBORDecode_Private_GetUInt64ConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L10041)
 
   Semi-private funcion used by public inline functions. See qcbor_decode.c
 
   **Call shape [`QCBORDecode_Private_GetUInt64ConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L10041):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_Private_GetUInt64ConvertInMapN(input_pCtx input_nLabel input_uConvertTypes input_puValue input_pItem)
+  document.binary\qcbor\QCBORDecode_Private_GetUInt64ConvertInMapN(input_pCtx input_nLabel input_uConvertTypes input_puValue input_pItem)
   ```
 
   **C implementation:** [qcbor_decode.c:6028](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-6028)
@@ -1873,14 +1873,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_Private_GetUInt64ConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9498)
+- [`document.binary\QCBORDecode_Private_GetUInt64ConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9498)
 
   Semi-private funcion used by public inline functions. See qcbor_decode.c
 
   **Call shape [`QCBORDecode_Private_GetUInt64ConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9498):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_Private_GetUInt64ConvertInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_puValue input_pItem)
+  document.binary\qcbor\QCBORDecode_Private_GetUInt64ConvertInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_puValue input_pItem)
   ```
 
   **C implementation:** [qcbor_decode.c:6057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-6057)
@@ -1893,14 +1893,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\cmp_read_array`](../../docs/core_catalog/bindings/document.lm2#L1717)
+- [`document.binary\cmp_read_array`](../../docs/core_catalog/bindings/document.lm2#L1717)
 
   Reads an array from the backend
 
   **Call shape [`cmp_read_array`](../../docs/core_catalog/bindings/document.lm2#L1717):**
 
   ```lm2
-  document\binary\cmp\cmp_read_array(input_ctx input_size)
+  document.binary\cmp\cmp_read_array(input_ctx input_size)
   ```
 
   **C implementation:** [cmp.c:2416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2416)
@@ -1913,14 +1913,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\binary\cmp_read_map`](../../docs/core_catalog/bindings/document.lm2#L1733)
+- [`document.binary\cmp_read_map`](../../docs/core_catalog/bindings/document.lm2#L1733)
 
   Reads a map from the backend
 
   **Call shape [`cmp_read_map`](../../docs/core_catalog/bindings/document.lm2#L1733):**
 
   ```lm2
-  document\binary\cmp\cmp_read_map(input_ctx input_size)
+  document.binary\cmp\cmp_read_map(input_ctx input_size)
   ```
 
   **C implementation:** [cmp.c:2434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2434)
@@ -1933,14 +1933,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\mpack_expect_array`](../../docs/core_catalog/bindings/document.lm2#L6362)
+- [`document.binary\mpack_expect_array`](../../docs/core_catalog/bindings/document.lm2#L6362)
 
   Reads the start of an array, returning its element count.
 
   **Call shape [`mpack_expect_array`](../../docs/core_catalog/bindings/document.lm2#L6362):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_array(input_reader)
+  document.binary\mpack\mpack_expect_array(input_reader)
   ```
 
   <details>
@@ -1970,12 +1970,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\binary\mpack_expect_array_alloc_impl`](../../docs/core_catalog/bindings/document.lm2#L4551)
+- [`document.binary\mpack_expect_array_alloc_impl`](../../docs/core_catalog/bindings/document.lm2#L4551)
 
   **Call shape [`mpack_expect_array_alloc_impl`](../../docs/core_catalog/bindings/document.lm2#L4551):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_array_alloc_impl(input_reader input_element_size input_max_count input_out_count input_allow_nil)
+  document.binary\mpack\mpack_expect_array_alloc_impl(input_reader input_element_size input_max_count input_out_count input_allow_nil)
   ```
 
   **C implementation:** [mpack-expect.c:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-454)
@@ -1988,14 +1988,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\binary\mpack_expect_array_match`](../../docs/core_catalog/bindings/document.lm2#L4603)
+- [`document.binary\mpack_expect_array_match`](../../docs/core_catalog/bindings/document.lm2#L4603)
 
   Reads the start of an array of the exact size given.
 
   **Call shape [`mpack_expect_array_match`](../../docs/core_catalog/bindings/document.lm2#L4603):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_array_match(input_reader input_count)
+  document.binary\mpack\mpack_expect_array_match(input_reader input_count)
   ```
 
   <details>
@@ -2019,14 +2019,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\binary\mpack_expect_array_max`](../../docs/core_catalog/bindings/document.lm2#L4637)
+- [`document.binary\mpack_expect_array_max`](../../docs/core_catalog/bindings/document.lm2#L4637)
 
   Reads the start of an array with a number of elements at most `max_count`, returning its element count.
 
   **Call shape [`mpack_expect_array_max`](../../docs/core_catalog/bindings/document.lm2#L4637):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_array_max(input_reader input_max_count)
+  document.binary\mpack\mpack_expect_array_max(input_reader input_max_count)
   ```
 
   <details>
@@ -2052,7 +2052,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\binary\mpack_expect_array_max_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4696)
+- [`document.binary\mpack_expect_array_max_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4696)
 
   Reads a nil node or the start of an array with a number of elements at most max_count, returning whether an array was read and placing its number of key/value pairs in count.
 
@@ -2062,7 +2062,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   **Call shape [`mpack_expect_array_max_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4696):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_array_max_or_nil(input_reader input_max_count input_count)
+  document.binary\mpack\mpack_expect_array_max_or_nil(input_reader input_max_count input_count)
   ```
 
   <details>
@@ -2086,7 +2086,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\binary\mpack_expect_array_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4363)
+- [`document.binary\mpack_expect_array_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4363)
 
   Reads a nil node or the start of an array, returning whether an array was read and placing its number of elements in count.
 
@@ -2096,7 +2096,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   **Call shape [`mpack_expect_array_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4363):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_array_or_nil(input_reader input_count)
+  document.binary\mpack\mpack_expect_array_or_nil(input_reader input_count)
   ```
 
   <a id="worked-capi_1e82a50ef8dea3e4"></a>
@@ -2106,7 +2106,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   ```lm2
   matches :int 0
-  flag :native_bool document\binary\mpack\mpack_expect_array_or_nil(reader count)
+  flag :native_bool document.binary\mpack\mpack_expect_array_or_nil(reader count)
   if: flag
       matches += 1
   ```
@@ -2143,14 +2143,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\binary\mpack_expect_array_range`](../../docs/core_catalog/bindings/document.lm2#L4721)
+- [`document.binary\mpack_expect_array_range`](../../docs/core_catalog/bindings/document.lm2#L4721)
 
   Reads the start of an array with a number of elements in the given range, returning its element count.
 
   **Call shape [`mpack_expect_array_range`](../../docs/core_catalog/bindings/document.lm2#L4721):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_array_range(input_reader input_min_count input_max_count)
+  document.binary\mpack\mpack_expect_array_range(input_reader input_min_count input_max_count)
   ```
 
   <details>
@@ -2186,14 +2186,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 | `uConvertTypes`, `uTagRequirement`, `min_value`, `max_value` | Value/element-count bounds, allowed numeric conversions and requirements for a CBOR semantic tag. |
 | `dest` | Storage for decoded bytes and its capacity. Byte/string operations count bytes; array/map count describes elements or pairs as defined by the format. |
 
-- [`document\binary\QCBORDecode_GetBigFloat`](../../docs/core_catalog/bindings/document.lm2#L11101)
+- [`document.binary\QCBORDecode_GetBigFloat`](../../docs/core_catalog/bindings/document.lm2#L11101)
 
   Decode the next item as a big float.
 
   **Call shape [`QCBORDecode_GetBigFloat`](../../docs/core_catalog/bindings/document.lm2#L11101):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetBigFloat(input_pCtx input_uTagRequirement input_pnMantissa input_pnExponent)
+  document.binary\qcbor\QCBORDecode_GetBigFloat(input_pCtx input_uTagRequirement input_pnMantissa input_pnExponent)
   ```
 
   **C implementation:** [qcbor_decode.c:7191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-7191)
@@ -2206,14 +2206,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetBigFloatBig`](../../docs/core_catalog/bindings/document.lm2#L10812)
+- [`document.binary\QCBORDecode_GetBigFloatBig`](../../docs/core_catalog/bindings/document.lm2#L10812)
 
   Decode the next item as a big float with a big number mantissa.
 
   **Call shape [`QCBORDecode_GetBigFloatBig`](../../docs/core_catalog/bindings/document.lm2#L10812):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetBigFloatBig(input_pCtx input_uTagRequirement input_MantissaBuffer input_pMantissa input_pbMantissaIsNegative input_pnExponent)
+  document.binary\qcbor\QCBORDecode_GetBigFloatBig(input_pCtx input_uTagRequirement input_MantissaBuffer input_pMantissa input_pbMantissaIsNegative input_pnExponent)
   ```
 
   <details>
@@ -2233,14 +2233,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetBignum`](../../docs/core_catalog/bindings/document.lm2#L11038)
+- [`document.binary\QCBORDecode_GetBignum`](../../docs/core_catalog/bindings/document.lm2#L11038)
 
   Decode the next item as a big number.
 
   **Call shape [`QCBORDecode_GetBignum`](../../docs/core_catalog/bindings/document.lm2#L11038):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetBignum(input_pCtx input_uTagRequirement input_pValue input_pbIsNegative)
+  document.binary\qcbor\QCBORDecode_GetBignum(input_pCtx input_uTagRequirement input_pValue input_pbIsNegative)
   ```
 
   <details>
@@ -2298,14 +2298,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetBool`](../../docs/core_catalog/bindings/document.lm2#L10600)
+- [`document.binary\QCBORDecode_GetBool`](../../docs/core_catalog/bindings/document.lm2#L10600)
 
   Decode the next item as a Boolean.
 
   **Call shape [`QCBORDecode_GetBool`](../../docs/core_catalog/bindings/document.lm2#L10600):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetBool(input_pCtx input_pbBool)
+  document.binary\qcbor\QCBORDecode_GetBool(input_pCtx input_pbBool)
   ```
 
   <details>
@@ -2325,14 +2325,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetDecimalFraction`](../../docs/core_catalog/bindings/document.lm2#L11117)
+- [`document.binary\QCBORDecode_GetDecimalFraction`](../../docs/core_catalog/bindings/document.lm2#L11117)
 
   Decode the next item as a decimal fraction.
 
   **Call shape [`QCBORDecode_GetDecimalFraction`](../../docs/core_catalog/bindings/document.lm2#L11117):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetDecimalFraction(input_pCtx input_uTagRequirement input_pnMantissa input_pnExponent)
+  document.binary\qcbor\QCBORDecode_GetDecimalFraction(input_pCtx input_uTagRequirement input_pnMantissa input_pnExponent)
   ```
 
   <details>
@@ -2370,14 +2370,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetDecimalFractionBig`](../../docs/core_catalog/bindings/document.lm2#L10836)
+- [`document.binary\QCBORDecode_GetDecimalFractionBig`](../../docs/core_catalog/bindings/document.lm2#L10836)
 
   Decode the next item as a decimal fraction with a big number mantissa.
 
   **Call shape [`QCBORDecode_GetDecimalFractionBig`](../../docs/core_catalog/bindings/document.lm2#L10836):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetDecimalFractionBig(input_pCtx input_uTagRequirement input_MantissaBuffer input_pMantissa input_pbMantissaIsNegative input_pnExponent)
+  document.binary\qcbor\QCBORDecode_GetDecimalFractionBig(input_pCtx input_uTagRequirement input_MantissaBuffer input_pMantissa input_pbMantissaIsNegative input_pnExponent)
   ```
 
   **C implementation:** [qcbor_decode.c:7092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-7092)
@@ -2390,14 +2390,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetDouble`](../../docs/core_catalog/bindings/document.lm2#L10572)
+- [`document.binary\QCBORDecode_GetDouble`](../../docs/core_catalog/bindings/document.lm2#L10572)
 
   Decode next item into a double floating-point value.
 
   **Call shape [`QCBORDecode_GetDouble`](../../docs/core_catalog/bindings/document.lm2#L10572):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetDouble(input_pCtx input_pValue)
+  document.binary\qcbor\QCBORDecode_GetDouble(input_pCtx input_pValue)
   ```
 
   <details>
@@ -2428,14 +2428,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetDoubleConvert`](../../docs/core_catalog/bindings/document.lm2#L10664)
+- [`document.binary\QCBORDecode_GetDoubleConvert`](../../docs/core_catalog/bindings/document.lm2#L10664)
 
   Decode next item into a double floating-point with basic conversion.
 
   **Call shape [`QCBORDecode_GetDoubleConvert`](../../docs/core_catalog/bindings/document.lm2#L10664):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetDoubleConvert(input_pCtx input_uConvertTypes input_pdValue)
+  document.binary\qcbor\QCBORDecode_GetDoubleConvert(input_pCtx input_uConvertTypes input_pdValue)
   ```
 
   <details>
@@ -2475,14 +2475,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetDoubleConvertAll`](../../docs/core_catalog/bindings/document.lm2#L10674)
+- [`document.binary\QCBORDecode_GetDoubleConvertAll`](../../docs/core_catalog/bindings/document.lm2#L10674)
 
   Decode next item as a double floating-point value with conversion.
 
   **Call shape [`QCBORDecode_GetDoubleConvertAll`](../../docs/core_catalog/bindings/document.lm2#L10674):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetDoubleConvertAll(input_pCtx input_uConvertTypes input_pdValue)
+  document.binary\qcbor\QCBORDecode_GetDoubleConvertAll(input_pCtx input_uConvertTypes input_pdValue)
   ```
 
   <details>
@@ -2513,14 +2513,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetInt64`](../../docs/core_catalog/bindings/document.lm2#L10586)
+- [`document.binary\QCBORDecode_GetInt64`](../../docs/core_catalog/bindings/document.lm2#L10586)
 
   Decode next item into a signed 64-bit integer.
 
   **Call shape [`QCBORDecode_GetInt64`](../../docs/core_catalog/bindings/document.lm2#L10586):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetInt64(input_pCtx input_pnValue)
+  document.binary\qcbor\QCBORDecode_GetInt64(input_pCtx input_pnValue)
   ```
 
   <details>
@@ -2548,14 +2548,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetInt64Convert`](../../docs/core_catalog/bindings/document.lm2#L10704)
+- [`document.binary\QCBORDecode_GetInt64Convert`](../../docs/core_catalog/bindings/document.lm2#L10704)
 
   Decode next item into a signed 64-bit integer with basic conversions.
 
   **Call shape [`QCBORDecode_GetInt64Convert`](../../docs/core_catalog/bindings/document.lm2#L10704):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetInt64Convert(input_pCtx input_uConvertTypes input_pnValue)
+  document.binary\qcbor\QCBORDecode_GetInt64Convert(input_pCtx input_uConvertTypes input_pnValue)
   ```
 
   <details>
@@ -2603,14 +2603,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetInt64ConvertAll`](../../docs/core_catalog/bindings/document.lm2#L10715)
+- [`document.binary\QCBORDecode_GetInt64ConvertAll`](../../docs/core_catalog/bindings/document.lm2#L10715)
 
   Decode next item into a signed 64-bit integer with conversions.
 
   **Call shape [`QCBORDecode_GetInt64ConvertAll`](../../docs/core_catalog/bindings/document.lm2#L10715):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetInt64ConvertAll(input_pCtx input_uConvertTypes input_pnValue)
+  document.binary\qcbor\QCBORDecode_GetInt64ConvertAll(input_pCtx input_uConvertTypes input_pnValue)
   ```
 
   <details>
@@ -2654,14 +2654,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetUInt64`](../../docs/core_catalog/bindings/document.lm2#L10634)
+- [`document.binary\QCBORDecode_GetUInt64`](../../docs/core_catalog/bindings/document.lm2#L10634)
 
   Decode next item into an unsigned 64-bit integer.
 
   **Call shape [`QCBORDecode_GetUInt64`](../../docs/core_catalog/bindings/document.lm2#L10634):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetUInt64(input_pCtx input_puValue)
+  document.binary\qcbor\QCBORDecode_GetUInt64(input_pCtx input_puValue)
   ```
 
   <details>
@@ -2686,14 +2686,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetUInt64Convert`](../../docs/core_catalog/bindings/document.lm2#L10748)
+- [`document.binary\QCBORDecode_GetUInt64Convert`](../../docs/core_catalog/bindings/document.lm2#L10748)
 
   Decode next item as an unsigned 64-bit integer with basic conversions.
 
   **Call shape [`QCBORDecode_GetUInt64Convert`](../../docs/core_catalog/bindings/document.lm2#L10748):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetUInt64Convert(input_pCtx input_uConvertTypes input_puValue)
+  document.binary\qcbor\QCBORDecode_GetUInt64Convert(input_pCtx input_uConvertTypes input_puValue)
   ```
 
   <details>
@@ -2723,14 +2723,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetUInt64ConvertAll`](../../docs/core_catalog/bindings/document.lm2#L10759)
+- [`document.binary\QCBORDecode_GetUInt64ConvertAll`](../../docs/core_catalog/bindings/document.lm2#L10759)
 
   Decode next item into an unsigned 64-bit integer with conversions
 
   **Call shape [`QCBORDecode_GetUInt64ConvertAll`](../../docs/core_catalog/bindings/document.lm2#L10759):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetUInt64ConvertAll(input_pCtx input_uConvertTypes input_puValue)
+  document.binary\qcbor\QCBORDecode_GetUInt64ConvertAll(input_pCtx input_uConvertTypes input_puValue)
   ```
 
   **C implementation:** [qcbor_decode.c:6195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-6195)
@@ -2743,14 +2743,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_Private_GetDoubleConvert`](../../docs/core_catalog/bindings/document.lm2#L10690)
+- [`document.binary\QCBORDecode_Private_GetDoubleConvert`](../../docs/core_catalog/bindings/document.lm2#L10690)
 
   Semi-private funcion used by public inline functions. See qcbor_decode.c
 
   **Call shape [`QCBORDecode_Private_GetDoubleConvert`](../../docs/core_catalog/bindings/document.lm2#L10690):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_Private_GetDoubleConvert(input_pCtx input_uConvertTypes input_pValue input_pItem)
+  document.binary\qcbor\QCBORDecode_Private_GetDoubleConvert(input_pCtx input_uConvertTypes input_pValue input_pItem)
   ```
 
   **C implementation:** [qcbor_decode.c:6376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-6376)
@@ -2763,14 +2763,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_Private_GetInt64Convert`](../../docs/core_catalog/bindings/document.lm2#L10731)
+- [`document.binary\QCBORDecode_Private_GetInt64Convert`](../../docs/core_catalog/bindings/document.lm2#L10731)
 
   Semi-private funcion used by public inline functions. See qcbor_decode.c
 
   **Call shape [`QCBORDecode_Private_GetInt64Convert`](../../docs/core_catalog/bindings/document.lm2#L10731):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_Private_GetInt64Convert(input_pCtx input_uConvertTypes input_pnValue input_pItem)
+  document.binary\qcbor\QCBORDecode_Private_GetInt64Convert(input_pCtx input_uConvertTypes input_pnValue input_pItem)
   ```
 
   <details>
@@ -2790,14 +2790,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_Private_GetUInt64Convert`](../../docs/core_catalog/bindings/document.lm2#L10776)
+- [`document.binary\QCBORDecode_Private_GetUInt64Convert`](../../docs/core_catalog/bindings/document.lm2#L10776)
 
   Semi-private funcion used by public inline functions. See qcbor_decode.c
 
   **Call shape [`QCBORDecode_Private_GetUInt64Convert`](../../docs/core_catalog/bindings/document.lm2#L10776):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_Private_GetUInt64Convert(input_pCtx input_uConvertTypes input_puValue input_pItem)
+  document.binary\qcbor\QCBORDecode_Private_GetUInt64Convert(input_pCtx input_uConvertTypes input_puValue input_pItem)
   ```
 
   **C implementation:** [qcbor_decode.c:6000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-6000)
@@ -2810,12 +2810,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\QCBOR_Int64ToInt16`](../../docs/core_catalog/bindings/document.lm2#L9006)
+- [`document.binary\QCBOR_Int64ToInt16`](../../docs/core_catalog/bindings/document.lm2#L9006)
 
   **Call shape [`QCBOR_Int64ToInt16`](../../docs/core_catalog/bindings/document.lm2#L9006):**
 
   ```lm2
-  document\binary\qcbor\QCBOR_Int64ToInt16(input_src input_dest)
+  document.binary\qcbor\QCBOR_Int64ToInt16(input_src input_dest)
   ```
 
   **Implementation in header:** [qcbor_decode.h:1431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_decode.h&lang=en#line-1431) · [LMX adapter: document.lm2:8998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8998)
@@ -2828,7 +2828,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\QCBOR_Int64ToInt32`](../../docs/core_catalog/bindings/document.lm2#L9021)
+- [`document.binary\QCBOR_Int64ToInt32`](../../docs/core_catalog/bindings/document.lm2#L9021)
 
   Convert int64_t to smaller integers safely.
 
@@ -2840,7 +2840,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   **Call shape [`QCBOR_Int64ToInt32`](../../docs/core_catalog/bindings/document.lm2#L9021):**
 
   ```lm2
-  document\binary\qcbor\QCBOR_Int64ToInt32(input_src input_dest)
+  document.binary\qcbor\QCBOR_Int64ToInt32(input_src input_dest)
   ```
 
   <details>
@@ -2891,12 +2891,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\QCBOR_Int64ToInt8`](../../docs/core_catalog/bindings/document.lm2#L9034)
+- [`document.binary\QCBOR_Int64ToInt8`](../../docs/core_catalog/bindings/document.lm2#L9034)
 
   **Call shape [`QCBOR_Int64ToInt8`](../../docs/core_catalog/bindings/document.lm2#L9034):**
 
   ```lm2
-  document\binary\qcbor\QCBOR_Int64ToInt8(input_src input_dest)
+  document.binary\qcbor\QCBOR_Int64ToInt8(input_src input_dest)
   ```
 
   **Implementation in header:** [qcbor_decode.h:1442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_decode.h&lang=en#line-1442) · [LMX adapter: document.lm2:9026](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9026)
@@ -2909,14 +2909,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\QCBOR_Int64ToUInt16`](../../docs/core_catalog/bindings/document.lm2#L9048)
+- [`document.binary\QCBOR_Int64ToUInt16`](../../docs/core_catalog/bindings/document.lm2#L9048)
 
   https://github.com/laurencelundblade/QCBOR/pull/243 For backwards compatibility
 
   **Call shape [`QCBOR_Int64ToUInt16`](../../docs/core_catalog/bindings/document.lm2#L9048):**
 
   ```lm2
-  document\binary\qcbor\QCBOR_Int64ToUInt16(input_src input_dest)
+  document.binary\qcbor\QCBOR_Int64ToUInt16(input_src input_dest)
   ```
 
   **Implementation in header:** [qcbor_decode.h:1470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_decode.h&lang=en#line-1470) · [LMX adapter: document.lm2:9039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9039)
@@ -2929,12 +2929,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\QCBOR_Int64ToUInt32`](../../docs/core_catalog/bindings/document.lm2#L9061)
+- [`document.binary\QCBOR_Int64ToUInt32`](../../docs/core_catalog/bindings/document.lm2#L9061)
 
   **Call shape [`QCBOR_Int64ToUInt32`](../../docs/core_catalog/bindings/document.lm2#L9061):**
 
   ```lm2
-  document\binary\qcbor\QCBOR_Int64ToUInt32(input_src input_dest)
+  document.binary\qcbor\QCBOR_Int64ToUInt32(input_src input_dest)
   ```
 
   **Implementation in header:** [qcbor_decode.h:1453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_decode.h&lang=en#line-1453) · [LMX adapter: document.lm2:9053](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9053)
@@ -2947,12 +2947,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\QCBOR_Int64ToUInt64`](../../docs/core_catalog/bindings/document.lm2#L9074)
+- [`document.binary\QCBOR_Int64ToUInt64`](../../docs/core_catalog/bindings/document.lm2#L9074)
 
   **Call shape [`QCBOR_Int64ToUInt64`](../../docs/core_catalog/bindings/document.lm2#L9074):**
 
   ```lm2
-  document\binary\qcbor\QCBOR_Int64ToUInt64(input_src input_dest)
+  document.binary\qcbor\QCBOR_Int64ToUInt64(input_src input_dest)
   ```
 
   **Implementation in header:** [qcbor_decode.h:1492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_decode.h&lang=en#line-1492) · [LMX adapter: document.lm2:9066](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9066)
@@ -2965,12 +2965,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\QCBOR_Int64ToUInt8`](../../docs/core_catalog/bindings/document.lm2#L9087)
+- [`document.binary\QCBOR_Int64ToUInt8`](../../docs/core_catalog/bindings/document.lm2#L9087)
 
   **Call shape [`QCBOR_Int64ToUInt8`](../../docs/core_catalog/bindings/document.lm2#L9087):**
 
   ```lm2
-  document\binary\qcbor\QCBOR_Int64ToUInt8(input_src input_dest)
+  document.binary\qcbor\QCBOR_Int64ToUInt8(input_src input_dest)
   ```
 
   **Implementation in header:** [qcbor_decode.h:1481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_decode.h&lang=en#line-1481) · [LMX adapter: document.lm2:9079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9079)
@@ -2983,7 +2983,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\UsefulInputBuf_GetDouble`](../../docs/core_catalog/bindings/document.lm2#L14217)
+- [`document.binary\UsefulInputBuf_GetDouble`](../../docs/core_catalog/bindings/document.lm2#L14217)
 
   Get a double out of the input buffer.
 
@@ -2997,7 +2997,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   **Call shape [`UsefulInputBuf_GetDouble`](../../docs/core_catalog/bindings/document.lm2#L14217):**
 
   ```lm2
-  document\binary\qcbor\UsefulInputBuf_GetDouble(input_pUInBuf)
+  document.binary\qcbor\UsefulInputBuf_GetDouble(input_pUInBuf)
   ```
 
   **Implementation in header:** [UsefulBuf.h:2535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2535) · [LMX adapter: document.lm2:14209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14209)
@@ -3010,7 +3010,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\UsefulInputBuf_GetFloat`](../../docs/core_catalog/bindings/document.lm2#L14229)
+- [`document.binary\UsefulInputBuf_GetFloat`](../../docs/core_catalog/bindings/document.lm2#L14229)
 
   Get a float out of the input buffer.
 
@@ -3024,7 +3024,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   **Call shape [`UsefulInputBuf_GetFloat`](../../docs/core_catalog/bindings/document.lm2#L14229):**
 
   ```lm2
-  document\binary\qcbor\UsefulInputBuf_GetFloat(input_pUInBuf)
+  document.binary\qcbor\UsefulInputBuf_GetFloat(input_pUInBuf)
   ```
 
   **Implementation in header:** [UsefulBuf.h:2527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2527) · [LMX adapter: document.lm2:14221](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14221)
@@ -3037,7 +3037,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\UsefulInputBuf_GetUint16`](../../docs/core_catalog/bindings/document.lm2#L14285)
+- [`document.binary\UsefulInputBuf_GetUint16`](../../docs/core_catalog/bindings/document.lm2#L14285)
 
   Get a `uint16_t` out of the input buffer.
 
@@ -3051,7 +3051,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   **Call shape [`UsefulInputBuf_GetUint16`](../../docs/core_catalog/bindings/document.lm2#L14285):**
 
   ```lm2
-  document\binary\qcbor\UsefulInputBuf_GetUint16(input_pUInBuf)
+  document.binary\qcbor\UsefulInputBuf_GetUint16(input_pUInBuf)
   ```
 
   **Implementation in header:** [UsefulBuf.h:2389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2389) · [LMX adapter: document.lm2:14277](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14277)
@@ -3064,7 +3064,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\UsefulInputBuf_GetUint32`](../../docs/core_catalog/bindings/document.lm2#L14297)
+- [`document.binary\UsefulInputBuf_GetUint32`](../../docs/core_catalog/bindings/document.lm2#L14297)
 
   Get a `uint32_t` out of the input buffer.
 
@@ -3078,7 +3078,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   **Call shape [`UsefulInputBuf_GetUint32`](../../docs/core_catalog/bindings/document.lm2#L14297):**
 
   ```lm2
-  document\binary\qcbor\UsefulInputBuf_GetUint32(input_pUInBuf)
+  document.binary\qcbor\UsefulInputBuf_GetUint32(input_pUInBuf)
   ```
 
   **Implementation in header:** [UsefulBuf.h:2427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2427) · [LMX adapter: document.lm2:14289](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14289)
@@ -3091,7 +3091,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\UsefulInputBuf_GetUint64`](../../docs/core_catalog/bindings/document.lm2#L14309)
+- [`document.binary\UsefulInputBuf_GetUint64`](../../docs/core_catalog/bindings/document.lm2#L14309)
 
   Get a `uint64_t` out of the input buffer.
 
@@ -3105,7 +3105,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   **Call shape [`UsefulInputBuf_GetUint64`](../../docs/core_catalog/bindings/document.lm2#L14309):**
 
   ```lm2
-  document\binary\qcbor\UsefulInputBuf_GetUint64(input_pUInBuf)
+  document.binary\qcbor\UsefulInputBuf_GetUint64(input_pUInBuf)
   ```
 
   **Implementation in header:** [UsefulBuf.h:2460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2460) · [LMX adapter: document.lm2:14301](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14301)
@@ -3118,12 +3118,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cbor_value_get_boolean`](../../docs/core_catalog/bindings/document.lm2#L15980)
+- [`document.binary\cbor_value_get_boolean`](../../docs/core_catalog/bindings/document.lm2#L15980)
 
   **Call shape [`cbor_value_get_boolean`](../../docs/core_catalog/bindings/document.lm2#L15980):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_get_boolean(input_value input_result)
+  document.binary\tinycbor\cbor_value_get_boolean(input_value input_result)
   ```
 
   **Implementation in header:** [cbor.h:393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-393) · [LMX adapter: document.lm2:15973](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15973)
@@ -3136,12 +3136,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cbor_value_get_double`](../../docs/core_catalog/bindings/document.lm2#L15904)
+- [`document.binary\cbor_value_get_double`](../../docs/core_catalog/bindings/document.lm2#L15904)
 
   **Call shape [`cbor_value_get_double`](../../docs/core_catalog/bindings/document.lm2#L15904):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_get_double(input_value input_result)
+  document.binary\tinycbor\cbor_value_get_double(input_value input_result)
   ```
 
   **Implementation in header:** [cbor.h:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-626) · [LMX adapter: document.lm2:15897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15897)
@@ -3154,12 +3154,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\cbor_value_get_float`](../../docs/core_catalog/bindings/document.lm2#L15916)
+- [`document.binary\cbor_value_get_float`](../../docs/core_catalog/bindings/document.lm2#L15916)
 
   **Call shape [`cbor_value_get_float`](../../docs/core_catalog/bindings/document.lm2#L15916):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_get_float(input_value input_result)
+  document.binary\tinycbor\cbor_value_get_float(input_value input_result)
   ```
 
   **Implementation in header:** [cbor.h:614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-614) · [LMX adapter: document.lm2:15909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15909)
@@ -3172,12 +3172,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\cbor_value_get_half_float`](../../docs/core_catalog/bindings/document.lm2#L15848)
+- [`document.binary\cbor_value_get_half_float`](../../docs/core_catalog/bindings/document.lm2#L15848)
 
   **Call shape [`cbor_value_get_half_float`](../../docs/core_catalog/bindings/document.lm2#L15848):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_get_half_float(input_value input_result)
+  document.binary\tinycbor\cbor_value_get_half_float(input_value input_result)
   ```
 
   **Implementation in header:** [cbor.h:602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-602) · [LMX adapter: document.lm2:15841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15841)
@@ -3190,14 +3190,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\cbor_value_get_half_float_as_float`](../../docs/core_catalog/bindings/document.lm2#L15926)
+- [`document.binary\cbor_value_get_half_float_as_float`](../../docs/core_catalog/bindings/document.lm2#L15926)
 
   Retrieves the CBOR half-precision floating point (16-bit) value that \a value points to, converts it to the float and store it in `result.` If the iterator `value` does not point to a half-precision floating point value, the behavior is undefined, so checking with \ref cbor_value_get_type or with `cbor_value_is_half_float` is recommended.
 
   **Call shape [`cbor_value_get_half_float_as_float`](../../docs/core_catalog/bindings/document.lm2#L15926):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_get_half_float_as_float(input_value input_result)
+  document.binary\tinycbor\cbor_value_get_half_float_as_float(input_value input_result)
   ```
 
   <details>
@@ -3217,12 +3217,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\cbor_value_get_int`](../../docs/core_catalog/bindings/document.lm2#L15938)
+- [`document.binary\cbor_value_get_int`](../../docs/core_catalog/bindings/document.lm2#L15938)
 
   **Call shape [`cbor_value_get_int`](../../docs/core_catalog/bindings/document.lm2#L15938):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_get_int(input_value input_result)
+  document.binary\tinycbor\cbor_value_get_int(input_value input_result)
   ```
 
   **Implementation in header:** [cbor.h:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-441) · [LMX adapter: document.lm2:15931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15931)
@@ -3235,12 +3235,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cbor_value_get_int64`](../../docs/core_catalog/bindings/document.lm2#L15959)
+- [`document.binary\cbor_value_get_int64`](../../docs/core_catalog/bindings/document.lm2#L15959)
 
   **Call shape [`cbor_value_get_int64`](../../docs/core_catalog/bindings/document.lm2#L15959):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_get_int64(input_value input_result)
+  document.binary\tinycbor\cbor_value_get_int64(input_value input_result)
   ```
 
   **Implementation in header:** [cbor.h:432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-432) · [LMX adapter: document.lm2:15952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15952)
@@ -3253,14 +3253,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cbor_value_get_int64_checked`](../../docs/core_catalog/bindings/document.lm2#L15968)
+- [`document.binary\cbor_value_get_int64_checked`](../../docs/core_catalog/bindings/document.lm2#L15968)
 
   Retrieves the CBOR integer value that `value` points to and stores it in \a result. If the iterator `value` does not point to an integer value, the behavior is undefined, so checking with `cbor_value_get_type` or with cbor_value_is_integer is recommended.
 
   **Call shape [`cbor_value_get_int64_checked`](../../docs/core_catalog/bindings/document.lm2#L15968):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_get_int64_checked(input_value input_result)
+  document.binary\tinycbor\cbor_value_get_int64_checked(input_value input_result)
   ```
 
   <details>
@@ -3287,14 +3287,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cbor_value_get_int_checked`](../../docs/core_catalog/bindings/document.lm2#L15947)
+- [`document.binary\cbor_value_get_int_checked`](../../docs/core_catalog/bindings/document.lm2#L15947)
 
   Retrieves the CBOR integer value that `value` points to and stores it in \a result. If the iterator `value` does not point to an integer value, the behavior is undefined, so checking with `cbor_value_get_type` or with cbor_value_is_integer is recommended.
 
   **Call shape [`cbor_value_get_int_checked`](../../docs/core_catalog/bindings/document.lm2#L15947):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_get_int_checked(input_value input_result)
+  document.binary\tinycbor\cbor_value_get_int_checked(input_value input_result)
   ```
 
   <details>
@@ -3321,12 +3321,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cbor_value_get_raw_integer`](../../docs/core_catalog/bindings/document.lm2#L16068)
+- [`document.binary\cbor_value_get_raw_integer`](../../docs/core_catalog/bindings/document.lm2#L16068)
 
   **Call shape [`cbor_value_get_raw_integer`](../../docs/core_catalog/bindings/document.lm2#L16068):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_get_raw_integer(input_value input_result)
+  document.binary\tinycbor\cbor_value_get_raw_integer(input_value input_result)
   ```
 
   **Implementation in header:** [cbor.h:418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-418) · [LMX adapter: document.lm2:16061](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16061)
@@ -3339,12 +3339,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cbor_value_get_uint64`](../../docs/core_catalog/bindings/document.lm2#L16074)
+- [`document.binary\cbor_value_get_uint64`](../../docs/core_catalog/bindings/document.lm2#L16074)
 
   **Call shape [`cbor_value_get_uint64`](../../docs/core_catalog/bindings/document.lm2#L16074):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_get_uint64(input_value input_result)
+  document.binary\tinycbor\cbor_value_get_uint64(input_value input_result)
   ```
 
   **Implementation in header:** [cbor.h:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-425) · [LMX adapter: document.lm2:16061](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16061)
@@ -3357,14 +3357,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_read_bool`](../../docs/core_catalog/bindings/document.lm2#L1658)
+- [`document.binary\cmp_read_bool`](../../docs/core_catalog/bindings/document.lm2#L1658)
 
   Reads a boolean from the backend
 
   **Call shape [`cmp_read_bool`](../../docs/core_catalog/bindings/document.lm2#L1658):**
 
   ```lm2
-  document\binary\cmp\cmp_read_bool(input_ctx input_b)
+  document.binary\cmp\cmp_read_bool(input_ctx input_b)
   ```
 
   **C implementation:** [cmp.c:2298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2298)
@@ -3377,14 +3377,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_read_bool_as_u8`](../../docs/core_catalog/bindings/document.lm2#L1793)
+- [`document.binary\cmp_read_bool_as_u8`](../../docs/core_catalog/bindings/document.lm2#L1793)
 
   Reads a boolean as an unsigned char from the backend; this is useful if your application uses a different boolean type.
 
   **Call shape [`cmp_read_bool_as_u8`](../../docs/core_catalog/bindings/document.lm2#L1793):**
 
   ```lm2
-  document\binary\cmp\cmp_read_bool_as_u8(input_ctx input_b)
+  document.binary\cmp\cmp_read_bool_as_u8(input_ctx input_b)
   ```
 
   **C implementation:** [cmp.c:2317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2317)
@@ -3397,14 +3397,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_read_decimal`](../../docs/core_catalog/bindings/document.lm2#L1296)
+- [`document.binary\cmp_read_decimal`](../../docs/core_catalog/bindings/document.lm2#L1296)
 
   Reads a floating point value (either single or double-precision) from the backend
 
   **Call shape [`cmp_read_decimal`](../../docs/core_catalog/bindings/document.lm2#L1296):**
 
   ```lm2
-  document\binary\cmp\cmp_read_decimal(input_ctx input_d)
+  document.binary\cmp\cmp_read_decimal(input_ctx input_d)
   ```
 
   **C implementation:** [cmp.c:2265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2265)
@@ -3417,12 +3417,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_read_double`](../../docs/core_catalog/bindings/document.lm2#L1303)
+- [`document.binary\cmp_read_double`](../../docs/core_catalog/bindings/document.lm2#L1303)
 
   **Call shape [`cmp_read_double`](../../docs/core_catalog/bindings/document.lm2#L1303):**
 
   ```lm2
-  document\binary\cmp\cmp_read_double(input_ctx input_d)
+  document.binary\cmp\cmp_read_double(input_ctx input_d)
   ```
 
   **C implementation:** [cmp.c:2249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2249)
@@ -3435,12 +3435,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\cmp_read_float`](../../docs/core_catalog/bindings/document.lm2#L1316)
+- [`document.binary\cmp_read_float`](../../docs/core_catalog/bindings/document.lm2#L1316)
 
   **Call shape [`cmp_read_float`](../../docs/core_catalog/bindings/document.lm2#L1316):**
 
   ```lm2
-  document\binary\cmp\cmp_read_float(input_ctx input_f)
+  document.binary\cmp\cmp_read_float(input_ctx input_f)
   ```
 
   **C implementation:** [cmp.c:2233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2233)
@@ -3453,14 +3453,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\cmp_read_int`](../../docs/core_catalog/bindings/document.lm2#L1354)
+- [`document.binary\cmp_read_int`](../../docs/core_catalog/bindings/document.lm2#L1354)
 
   Reads a signed integer that fits inside a signed int
 
   **Call shape [`cmp_read_int`](../../docs/core_catalog/bindings/document.lm2#L1354):**
 
   ```lm2
-  document\binary\cmp\cmp_read_int(input_ctx input_i)
+  document.binary\cmp\cmp_read_int(input_ctx input_i)
   ```
 
   **C implementation:** [cmp.c:1920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1920)
@@ -3473,14 +3473,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_read_integer`](../../docs/core_catalog/bindings/document.lm2#L1377)
+- [`document.binary\cmp_read_integer`](../../docs/core_catalog/bindings/document.lm2#L1377)
 
   Reads a signed integer
 
   **Call shape [`cmp_read_integer`](../../docs/core_catalog/bindings/document.lm2#L1377):**
 
   ```lm2
-  document\binary\cmp\cmp_read_integer(input_ctx input_d)
+  document.binary\cmp\cmp_read_integer(input_ctx input_d)
   ```
 
   **C implementation:** [cmp.c:2002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2002)
@@ -3493,12 +3493,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_read_s16`](../../docs/core_catalog/bindings/document.lm2#L1330)
+- [`document.binary\cmp_read_s16`](../../docs/core_catalog/bindings/document.lm2#L1330)
 
   **Call shape [`cmp_read_s16`](../../docs/core_catalog/bindings/document.lm2#L1330):**
 
   ```lm2
-  document\binary\cmp\cmp_read_s16(input_ctx input_s)
+  document.binary\cmp\cmp_read_s16(input_ctx input_s)
   ```
 
   **C implementation:** [cmp.c:1817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1817)
@@ -3511,12 +3511,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_read_s32`](../../docs/core_catalog/bindings/document.lm2#L1362)
+- [`document.binary\cmp_read_s32`](../../docs/core_catalog/bindings/document.lm2#L1362)
 
   **Call shape [`cmp_read_s32`](../../docs/core_catalog/bindings/document.lm2#L1362):**
 
   ```lm2
-  document\binary\cmp\cmp_read_s32(input_ctx input_i)
+  document.binary\cmp\cmp_read_s32(input_ctx input_i)
   ```
 
   **C implementation:** [cmp.c:1832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1832)
@@ -3529,12 +3529,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_read_s64`](../../docs/core_catalog/bindings/document.lm2#L1399)
+- [`document.binary\cmp_read_s64`](../../docs/core_catalog/bindings/document.lm2#L1399)
 
   **Call shape [`cmp_read_s64`](../../docs/core_catalog/bindings/document.lm2#L1399):**
 
   ```lm2
-  document\binary\cmp\cmp_read_s64(input_ctx input_l)
+  document.binary\cmp\cmp_read_s64(input_ctx input_l)
   ```
 
   **C implementation:** [cmp.c:1847](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1847)
@@ -3547,12 +3547,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_read_s8`](../../docs/core_catalog/bindings/document.lm2#L1430)
+- [`document.binary\cmp_read_s8`](../../docs/core_catalog/bindings/document.lm2#L1430)
 
   **Call shape [`cmp_read_s8`](../../docs/core_catalog/bindings/document.lm2#L1430):**
 
   ```lm2
-  document\binary\cmp\cmp_read_s8(input_ctx input_c)
+  document.binary\cmp\cmp_read_s8(input_ctx input_c)
   ```
 
   **C implementation:** [cmp.c:1802](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1802)
@@ -3565,12 +3565,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_read_u16`](../../docs/core_catalog/bindings/document.lm2#L1672)
+- [`document.binary\cmp_read_u16`](../../docs/core_catalog/bindings/document.lm2#L1672)
 
   **Call shape [`cmp_read_u16`](../../docs/core_catalog/bindings/document.lm2#L1672):**
 
   ```lm2
-  document\binary\cmp\cmp_read_u16(input_ctx input_s)
+  document.binary\cmp\cmp_read_u16(input_ctx input_s)
   ```
 
   **C implementation:** [cmp.c:2025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2025)
@@ -3583,12 +3583,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_read_u32`](../../docs/core_catalog/bindings/document.lm2#L1695)
+- [`document.binary\cmp_read_u32`](../../docs/core_catalog/bindings/document.lm2#L1695)
 
   **Call shape [`cmp_read_u32`](../../docs/core_catalog/bindings/document.lm2#L1695):**
 
   ```lm2
-  document\binary\cmp\cmp_read_u32(input_ctx input_i)
+  document.binary\cmp\cmp_read_u32(input_ctx input_i)
   ```
 
   **C implementation:** [cmp.c:2040](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2040)
@@ -3601,12 +3601,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_read_u64`](../../docs/core_catalog/bindings/document.lm2#L1755)
+- [`document.binary\cmp_read_u64`](../../docs/core_catalog/bindings/document.lm2#L1755)
 
   **Call shape [`cmp_read_u64`](../../docs/core_catalog/bindings/document.lm2#L1755):**
 
   ```lm2
-  document\binary\cmp\cmp_read_u64(input_ctx input_l)
+  document.binary\cmp\cmp_read_u64(input_ctx input_l)
   ```
 
   **C implementation:** [cmp.c:2055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2055)
@@ -3619,12 +3619,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_read_u8`](../../docs/core_catalog/bindings/document.lm2#L1814)
+- [`document.binary\cmp_read_u8`](../../docs/core_catalog/bindings/document.lm2#L1814)
 
   **Call shape [`cmp_read_u8`](../../docs/core_catalog/bindings/document.lm2#L1814):**
 
   ```lm2
-  document\binary\cmp\cmp_read_u8(input_ctx input_c)
+  document.binary\cmp\cmp_read_u8(input_ctx input_c)
   ```
 
   **C implementation:** [cmp.c:2010](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2010)
@@ -3637,14 +3637,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_read_uint`](../../docs/core_catalog/bindings/document.lm2#L1704)
+- [`document.binary\cmp_read_uint`](../../docs/core_catalog/bindings/document.lm2#L1704)
 
   Reads an unsigned integer that fits inside an unsigned int
 
   **Call shape [`cmp_read_uint`](../../docs/core_catalog/bindings/document.lm2#L1704):**
 
   ```lm2
-  document\binary\cmp\cmp_read_uint(input_ctx input_i)
+  document.binary\cmp\cmp_read_uint(input_ctx input_i)
   ```
 
   **C implementation:** [cmp.c:2131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2131)
@@ -3657,14 +3657,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_read_uinteger`](../../docs/core_catalog/bindings/document.lm2#L1769)
+- [`document.binary\cmp_read_uinteger`](../../docs/core_catalog/bindings/document.lm2#L1769)
 
   Reads an unsigned integer
 
   **Call shape [`cmp_read_uinteger`](../../docs/core_catalog/bindings/document.lm2#L1769):**
 
   ```lm2
-  document\binary\cmp\cmp_read_uinteger(input_ctx input_u)
+  document.binary\cmp\cmp_read_uinteger(input_ctx input_u)
   ```
 
   **C implementation:** [cmp.c:2228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2228)
@@ -3677,14 +3677,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_expect_bool`](../../docs/core_catalog/bindings/document.lm2#L6322)
+- [`document.binary\mpack_expect_bool`](../../docs/core_catalog/bindings/document.lm2#L6322)
 
   Reads a boolean.
 
   **Call shape [`mpack_expect_bool`](../../docs/core_catalog/bindings/document.lm2#L6322):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_bool(input_reader)
+  document.binary\mpack\mpack_expect_bool(input_reader)
   ```
 
   <a id="worked-capi_f7b8a7cc8e78cdb5"></a>
@@ -3694,7 +3694,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   ```lm2
   matches :int 0
-  flag :native_bool document\binary\mpack\mpack_expect_bool(reader)
+  flag :native_bool document.binary\mpack\mpack_expect_bool(reader)
   if: flag
       matches += 1
   ```
@@ -3718,14 +3718,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_expect_double`](../../docs/core_catalog/bindings/document.lm2#L6178)
+- [`document.binary\mpack_expect_double`](../../docs/core_catalog/bindings/document.lm2#L6178)
 
   Reads a number, returning the value as a double. The underlying value can be an integer, float or double; the value is converted to a double.
 
   **Call shape [`mpack_expect_double`](../../docs/core_catalog/bindings/document.lm2#L6178):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_double(input_reader)
+  document.binary\mpack\mpack_expect_double(input_reader)
   ```
 
   <details>
@@ -3748,14 +3748,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\mpack_expect_double_range`](../../docs/core_catalog/bindings/document.lm2#L3793)
+- [`document.binary\mpack_expect_double_range`](../../docs/core_catalog/bindings/document.lm2#L3793)
 
   Reads a number, ensuring that it falls within the given range and returning the value as a double. The underlying value can be an integer, float or double; the value is converted to a double.
 
   **Call shape [`mpack_expect_double_range`](../../docs/core_catalog/bindings/document.lm2#L3793):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_double_range(input_reader input_min_value input_max_value)
+  document.binary\mpack\mpack_expect_double_range(input_reader input_min_value input_max_value)
   ```
 
   <details>
@@ -3778,14 +3778,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\mpack_expect_double_strict`](../../docs/core_catalog/bindings/document.lm2#L6185)
+- [`document.binary\mpack_expect_double_strict`](../../docs/core_catalog/bindings/document.lm2#L6185)
 
   Reads a double. The underlying value must be a float or double, not an integer. This ensures no loss of precision can occur.
 
   **Call shape [`mpack_expect_double_strict`](../../docs/core_catalog/bindings/document.lm2#L6185):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_double_strict(input_reader)
+  document.binary\mpack\mpack_expect_double_strict(input_reader)
   ```
 
   <details>
@@ -3805,14 +3805,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\mpack_expect_float`](../../docs/core_catalog/bindings/document.lm2#L6196)
+- [`document.binary\mpack_expect_float`](../../docs/core_catalog/bindings/document.lm2#L6196)
 
   Reads a number, returning the value as a float. The underlying value can be an integer, float or double; the value is converted to a float.
 
   **Call shape [`mpack_expect_float`](../../docs/core_catalog/bindings/document.lm2#L6196):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_float(input_reader)
+  document.binary\mpack\mpack_expect_float(input_reader)
   ```
 
   <details>
@@ -3835,14 +3835,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\mpack_expect_float_range`](../../docs/core_catalog/bindings/document.lm2#L3808)
+- [`document.binary\mpack_expect_float_range`](../../docs/core_catalog/bindings/document.lm2#L3808)
 
   Reads a number, ensuring that it falls within the given range and returning the value as a float. The underlying value can be an integer, float or double; the value is converted to a float.
 
   **Call shape [`mpack_expect_float_range`](../../docs/core_catalog/bindings/document.lm2#L3808):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_float_range(input_reader input_min_value input_max_value)
+  document.binary\mpack\mpack_expect_float_range(input_reader input_min_value input_max_value)
   ```
 
   <details>
@@ -3865,14 +3865,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\mpack_expect_float_strict`](../../docs/core_catalog/bindings/document.lm2#L6203)
+- [`document.binary\mpack_expect_float_strict`](../../docs/core_catalog/bindings/document.lm2#L6203)
 
   Reads a float. The underlying value must be a float, not a double or an integer. This ensures no loss of precision can occur.
 
   **Call shape [`mpack_expect_float_strict`](../../docs/core_catalog/bindings/document.lm2#L6203):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_float_strict(input_reader)
+  document.binary\mpack\mpack_expect_float_strict(input_reader)
   ```
 
   <details>
@@ -3902,14 +3902,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 | `uTagRequirement`, `count` | Value/element-count bounds, allowed numeric conversions and requirements for a CBOR semantic tag. |
 | `size`, `data`, `maxsize`, `buf`, `length` | Storage for decoded bytes and its capacity. Byte/string operations count bytes; array/map count describes elements or pairs as defined by the format. |
 
-- [`document\binary\QCBORDecode_GetBinaryUUID`](../../docs/core_catalog/bindings/document.lm2#L11002)
+- [`document.binary\QCBORDecode_GetBinaryUUID`](../../docs/core_catalog/bindings/document.lm2#L11002)
 
   Decode the next item as a UUID.
 
   **Call shape [`QCBORDecode_GetBinaryUUID`](../../docs/core_catalog/bindings/document.lm2#L11002):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetBinaryUUID(input_pCtx input_uTagRequirement input_pUUID)
+  document.binary\qcbor\QCBORDecode_GetBinaryUUID(input_pCtx input_uTagRequirement input_pUUID)
   ```
 
   <details>
@@ -3929,14 +3929,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetByteString`](../../docs/core_catalog/bindings/document.lm2#L10492)
+- [`document.binary\QCBORDecode_GetByteString`](../../docs/core_catalog/bindings/document.lm2#L10492)
 
   Decode the next item as a byte string
 
   **Call shape [`QCBORDecode_GetByteString`](../../docs/core_catalog/bindings/document.lm2#L10492):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetByteString(input_pCtx input_pBytes)
+  document.binary\qcbor\QCBORDecode_GetByteString(input_pCtx input_pBytes)
   ```
 
   <details>
@@ -3956,14 +3956,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetDateString`](../../docs/core_catalog/bindings/document.lm2#L10943)
+- [`document.binary\QCBORDecode_GetDateString`](../../docs/core_catalog/bindings/document.lm2#L10943)
 
   Decode the next item as a date string.
 
   **Call shape [`QCBORDecode_GetDateString`](../../docs/core_catalog/bindings/document.lm2#L10943):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetDateString(input_pCtx input_uTagRequirement input_pDateString)
+  document.binary\qcbor\QCBORDecode_GetDateString(input_pCtx input_uTagRequirement input_pDateString)
   ```
 
   <details>
@@ -3983,14 +3983,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetDaysString`](../../docs/core_catalog/bindings/document.lm2#L10954)
+- [`document.binary\QCBORDecode_GetDaysString`](../../docs/core_catalog/bindings/document.lm2#L10954)
 
   Decode the next item as a date-only string.
 
   **Call shape [`QCBORDecode_GetDaysString`](../../docs/core_catalog/bindings/document.lm2#L10954):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetDaysString(input_pCtx input_uTagRequirement input_pDateString)
+  document.binary\qcbor\QCBORDecode_GetDaysString(input_pCtx input_uTagRequirement input_pDateString)
   ```
 
   <details>
@@ -4010,14 +4010,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetEpochDate`](../../docs/core_catalog/bindings/document.lm2#L11079)
+- [`document.binary\QCBORDecode_GetEpochDate`](../../docs/core_catalog/bindings/document.lm2#L11079)
 
   Decode the next item as an epoch date.
 
   **Call shape [`QCBORDecode_GetEpochDate`](../../docs/core_catalog/bindings/document.lm2#L11079):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetEpochDate(input_pCtx input_uTagRequirement input_pnTime)
+  document.binary\qcbor\QCBORDecode_GetEpochDate(input_pCtx input_uTagRequirement input_pnTime)
   ```
 
   <details>
@@ -4051,14 +4051,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetEpochDays`](../../docs/core_catalog/bindings/document.lm2#L11056)
+- [`document.binary\QCBORDecode_GetEpochDays`](../../docs/core_catalog/bindings/document.lm2#L11056)
 
   Decode the next item as an days-count epoch date.
 
   **Call shape [`QCBORDecode_GetEpochDays`](../../docs/core_catalog/bindings/document.lm2#L11056):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetEpochDays(input_pCtx input_uTagRequirement input_pnDays)
+  document.binary\qcbor\QCBORDecode_GetEpochDays(input_pCtx input_uTagRequirement input_pnDays)
   ```
 
   <details>
@@ -4080,14 +4080,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetMIMEMessage`](../../docs/core_catalog/bindings/document.lm2#L11022)
+- [`document.binary\QCBORDecode_GetMIMEMessage`](../../docs/core_catalog/bindings/document.lm2#L11022)
 
   Decode the next item as a MIME message.
 
   **Call shape [`QCBORDecode_GetMIMEMessage`](../../docs/core_catalog/bindings/document.lm2#L11022):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetMIMEMessage(input_pCtx input_uTagRequirement input_pMessage input_pbIsTag257)
+  document.binary\qcbor\QCBORDecode_GetMIMEMessage(input_pCtx input_uTagRequirement input_pMessage input_pbIsTag257)
   ```
 
   <details>
@@ -4117,7 +4117,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetNext`](../../docs/core_catalog/bindings/document.lm2#L10305)
+- [`document.binary\QCBORDecode_GetNext`](../../docs/core_catalog/bindings/document.lm2#L10305)
 
   Preorder traversal like QCBORDecode_VGetNext() without use of internal error state.
 
@@ -4130,7 +4130,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   **Call shape [`QCBORDecode_GetNext`](../../docs/core_catalog/bindings/document.lm2#L10305):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetNext(input_pCtx input_pDecodedItem)
+  document.binary\qcbor\QCBORDecode_GetNext(input_pCtx input_pDecodedItem)
   ```
 
   <details>
@@ -4150,7 +4150,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetNextWithTags`](../../docs/core_catalog/bindings/document.lm2#L10437)
+- [`document.binary\QCBORDecode_GetNextWithTags`](../../docs/core_catalog/bindings/document.lm2#L10437)
 
   Deprecated -- Gets the next item including full list of tags for item.
 
@@ -4182,7 +4182,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   **Call shape [`QCBORDecode_GetNextWithTags`](../../docs/core_catalog/bindings/document.lm2#L10437):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetNextWithTags(input_pCtx input_pDecodedItem input_pTagList)
+  document.binary\qcbor\QCBORDecode_GetNextWithTags(input_pCtx input_pDecodedItem input_pTagList)
   ```
 
   <details>
@@ -4204,7 +4204,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetNthTag`](../../docs/core_catalog/bindings/document.lm2#L10524)
+- [`document.binary\QCBORDecode_GetNthTag`](../../docs/core_catalog/bindings/document.lm2#L10524)
 
   Returns the tag numbers for an item.
 
@@ -4222,7 +4222,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   **Call shape [`QCBORDecode_GetNthTag`](../../docs/core_catalog/bindings/document.lm2#L10524):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetNthTag(input_pCtx input_pItem input_uIndex)
+  document.binary\qcbor\QCBORDecode_GetNthTag(input_pCtx input_pItem input_uIndex)
   ```
 
   <details>
@@ -4258,7 +4258,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetNthTagOfLast`](../../docs/core_catalog/bindings/document.lm2#L13871)
+- [`document.binary\QCBORDecode_GetNthTagOfLast`](../../docs/core_catalog/bindings/document.lm2#L13871)
 
   Returns the tag numbers for last-decoded item.
 
@@ -4275,7 +4275,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   **Call shape [`QCBORDecode_GetNthTagOfLast`](../../docs/core_catalog/bindings/document.lm2#L13871):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetNthTagOfLast(input_pCtx input_uIndex)
+  document.binary\qcbor\QCBORDecode_GetNthTagOfLast(input_pCtx input_uIndex)
   ```
 
   <details>
@@ -4299,14 +4299,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetNull`](../../docs/core_catalog/bindings/document.lm2#L14000)
+- [`document.binary\QCBORDecode_GetNull`](../../docs/core_catalog/bindings/document.lm2#L14000)
 
   Decode the next item as a null.
 
   **Call shape [`QCBORDecode_GetNull`](../../docs/core_catalog/bindings/document.lm2#L14000):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetNull(input_pCtx)
+  document.binary\qcbor\QCBORDecode_GetNull(input_pCtx)
   ```
 
   <details>
@@ -4328,14 +4328,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetSimple`](../../docs/core_catalog/bindings/document.lm2#L10649)
+- [`document.binary\QCBORDecode_GetSimple`](../../docs/core_catalog/bindings/document.lm2#L10649)
 
   Decode the next item as a CBOR simple value.
 
   **Call shape [`QCBORDecode_GetSimple`](../../docs/core_catalog/bindings/document.lm2#L10649):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetSimple(input_pCtx input_puSimpleValue)
+  document.binary\qcbor\QCBORDecode_GetSimple(input_pCtx input_puSimpleValue)
   ```
 
   <details>
@@ -4355,14 +4355,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetTextString`](../../docs/core_catalog/bindings/document.lm2#L10505)
+- [`document.binary\QCBORDecode_GetTextString`](../../docs/core_catalog/bindings/document.lm2#L10505)
 
   Decode the next item as a text string.
 
   **Call shape [`QCBORDecode_GetTextString`](../../docs/core_catalog/bindings/document.lm2#L10505):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetTextString(input_pCtx input_pText)
+  document.binary\qcbor\QCBORDecode_GetTextString(input_pCtx input_pText)
   ```
 
   <details>
@@ -4385,14 +4385,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetURI`](../../docs/core_catalog/bindings/document.lm2#L10986)
+- [`document.binary\QCBORDecode_GetURI`](../../docs/core_catalog/bindings/document.lm2#L10986)
 
   Decode the next item as a URI.
 
   **Call shape [`QCBORDecode_GetURI`](../../docs/core_catalog/bindings/document.lm2#L10986):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetURI(input_pCtx input_uTagRequirement input_pURI)
+  document.binary\qcbor\QCBORDecode_GetURI(input_pCtx input_uTagRequirement input_pURI)
   ```
 
   <details>
@@ -4412,14 +4412,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetUndefined`](../../docs/core_catalog/bindings/document.lm2#L14007)
+- [`document.binary\QCBORDecode_GetUndefined`](../../docs/core_catalog/bindings/document.lm2#L14007)
 
   Decode the next item as a CBOR "undefined" item.
 
   **Call shape [`QCBORDecode_GetUndefined`](../../docs/core_catalog/bindings/document.lm2#L14007):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetUndefined(input_pCtx)
+  document.binary\qcbor\QCBORDecode_GetUndefined(input_pCtx)
   ```
 
   <details>
@@ -4442,7 +4442,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_IsTagged`](../../docs/core_catalog/bindings/document.lm2#L10546)
+- [`document.binary\QCBORDecode_IsTagged`](../../docs/core_catalog/bindings/document.lm2#L10546)
 
   Deprecated -- Determine if a CBOR item is a particular tag.
 
@@ -4466,7 +4466,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   **Call shape [`QCBORDecode_IsTagged`](../../docs/core_catalog/bindings/document.lm2#L10546):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_IsTagged(input_pCtx input_pItem input_uTag)
+  document.binary\qcbor\QCBORDecode_IsTagged(input_pCtx input_pItem input_uTag)
   ```
 
   <details>
@@ -4486,14 +4486,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_PeekNext`](../../docs/core_catalog/bindings/document.lm2#L10313)
+- [`document.binary\QCBORDecode_PeekNext`](../../docs/core_catalog/bindings/document.lm2#L10313)
 
   Get the next data item without consuming it without use of internal error state.
 
   **Call shape [`QCBORDecode_PeekNext`](../../docs/core_catalog/bindings/document.lm2#L10313):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_PeekNext(input_pCtx input_pDecodedItem)
+  document.binary\qcbor\QCBORDecode_PeekNext(input_pCtx input_pDecodedItem)
   ```
 
   <details>
@@ -4513,14 +4513,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_Private_GetMIME`](../../docs/core_catalog/bindings/document.lm2#L13888)
+- [`document.binary\QCBORDecode_Private_GetMIME`](../../docs/core_catalog/bindings/document.lm2#L13888)
 
   Semi-private funcion used by public inline functions. See qcbor_decode.c
 
   **Call shape [`QCBORDecode_Private_GetMIME`](../../docs/core_catalog/bindings/document.lm2#L13888):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_Private_GetMIME(input_uTagRequirement input_pItem input_pMessage input_pbIsTag257)
+  document.binary\qcbor\QCBORDecode_Private_GetMIME(input_uTagRequirement input_pItem input_pMessage input_pbIsTag257)
   ```
 
   **C implementation:** [qcbor_decode.c:5035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-5035)
@@ -4533,14 +4533,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_Private_GetTaggedString`](../../docs/core_catalog/bindings/document.lm2#L9142)
+- [`document.binary\QCBORDecode_Private_GetTaggedString`](../../docs/core_catalog/bindings/document.lm2#L9142)
 
   Semi-private funcion used by public inline functions. See qcbor_decode.c
 
   **Call shape [`QCBORDecode_Private_GetTaggedString`](../../docs/core_catalog/bindings/document.lm2#L9142):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_Private_GetTaggedString(input_pCtx input_TagSpec input_pBstr)
+  document.binary\qcbor\QCBORDecode_Private_GetTaggedString(input_pCtx input_TagSpec input_pBstr)
   ```
 
   **C implementation:** [qcbor_decode.c:4888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-4888)
@@ -4553,14 +4553,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_SetCallerConfiguredTagList`](../../docs/core_catalog/bindings/document.lm2#L10559)
+- [`document.binary\QCBORDecode_SetCallerConfiguredTagList`](../../docs/core_catalog/bindings/document.lm2#L10559)
 
   Deprecated -- Configure list of caller-selected tags to be recognized.
 
   **Call shape [`QCBORDecode_SetCallerConfiguredTagList`](../../docs/core_catalog/bindings/document.lm2#L10559):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_SetCallerConfiguredTagList(input_pCtx input_pTagList)
+  document.binary\qcbor\QCBORDecode_SetCallerConfiguredTagList(input_pCtx input_pTagList)
   ```
 
   <details>
@@ -4580,7 +4580,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_VGetNext`](../../docs/core_catalog/bindings/document.lm2#L10324)
+- [`document.binary\QCBORDecode_VGetNext`](../../docs/core_catalog/bindings/document.lm2#L10324)
 
   Get the next item (integer, byte string, array...) in the preorder traversal of the CBOR tree.
 
@@ -4595,7 +4595,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   **Call shape [`QCBORDecode_VGetNext`](../../docs/core_catalog/bindings/document.lm2#L10324):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_VGetNext(input_pCtx input_pDecodedItem)
+  document.binary\qcbor\QCBORDecode_VGetNext(input_pCtx input_pDecodedItem)
   ```
 
   <details>
@@ -4764,14 +4764,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_VGetNextConsume`](../../docs/core_catalog/bindings/document.lm2#L10331)
+- [`document.binary\QCBORDecode_VGetNextConsume`](../../docs/core_catalog/bindings/document.lm2#L10331)
 
   Get the next item, fully consuming it if it is a map or array.
 
   **Call shape [`QCBORDecode_VGetNextConsume`](../../docs/core_catalog/bindings/document.lm2#L10331):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_VGetNextConsume(input_pCtx input_pDecodedItem)
+  document.binary\qcbor\QCBORDecode_VGetNextConsume(input_pCtx input_pDecodedItem)
   ```
 
   <details>
@@ -4807,14 +4807,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_VPeekNext`](../../docs/core_catalog/bindings/document.lm2#L10344)
+- [`document.binary\QCBORDecode_VPeekNext`](../../docs/core_catalog/bindings/document.lm2#L10344)
 
   Get the next data item without consuming it.
 
   **Call shape [`QCBORDecode_VPeekNext`](../../docs/core_catalog/bindings/document.lm2#L10344):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_VPeekNext(input_pCtx input_pDecodedItem)
+  document.binary\qcbor\QCBORDecode_VPeekNext(input_pCtx input_pDecodedItem)
   ```
 
   <details>
@@ -4836,7 +4836,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\UsefulInputBuf_GetByte`](../../docs/core_catalog/bindings/document.lm2#L14325)
+- [`document.binary\UsefulInputBuf_GetByte`](../../docs/core_catalog/bindings/document.lm2#L14325)
 
   Get a byte out of the input buffer.
 
@@ -4857,7 +4857,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   **Call shape [`UsefulInputBuf_GetByte`](../../docs/core_catalog/bindings/document.lm2#L14325):**
 
   ```lm2
-  document\binary\qcbor\UsefulInputBuf_GetByte(input_pUInBuf)
+  document.binary\qcbor\UsefulInputBuf_GetByte(input_pUInBuf)
   ```
 
   **Implementation in header:** [UsefulBuf.h:2377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2377) · [LMX adapter: document.lm2:14313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14313)
@@ -4870,7 +4870,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\UsefulInputBuf_GetBytes`](../../docs/core_catalog/bindings/document.lm2#L13495)
+- [`document.binary\UsefulInputBuf_GetBytes`](../../docs/core_catalog/bindings/document.lm2#L13495)
 
   Get pointer to bytes out of the input buffer.
 
@@ -4887,7 +4887,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   **Call shape [`UsefulInputBuf_GetBytes`](../../docs/core_catalog/bindings/document.lm2#L13495):**
 
   ```lm2
-  document\binary\qcbor\UsefulInputBuf_GetBytes(input_pUInBuf input_uNum)
+  document.binary\qcbor\UsefulInputBuf_GetBytes(input_pUInBuf input_uNum)
   ```
 
   <a id="worked-capi_2af1126e5036cbb9"></a>
@@ -4896,7 +4896,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Save the address returned by `UsefulInputBuf_GetBytes` and check it before accessing the data.
 
   ```lm2
-  const: address :@ document\binary\qcbor\UsefulInputBuf_GetBytes(pUInBuf uNum)
+  const: address :@ document.binary\qcbor\UsefulInputBuf_GetBytes(pUInBuf uNum)
   hasAddress :int (address != 0)
   ```
 
@@ -4923,7 +4923,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\base64_decode_binary`](../../docs/core_catalog/bindings/document.lm2#L631)
+- [`document.binary\base64_decode_binary`](../../docs/core_catalog/bindings/document.lm2#L631)
 
   Decode an EBCDIC string to plain text
 
@@ -4932,7 +4932,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   **Call shape [`apr_base64_decode_binary`](../../docs/core_catalog/bindings/document.lm2#L631):**
 
   ```lm2
-  document\binary\apr_util\base64_decode_binary(input_plain_dst input_coded_src)
+  document.binary\apr_util\base64_decode_binary(input_plain_dst input_coded_src)
   ```
 
   **C implementation:** [apr_base64.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fencoding%2Fapr_base64.c&lang=en#line-165)
@@ -4945,12 +4945,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How binary data travels through a text-only channel](../read.html?doc=html/reading/base64.en.md&lang=en)
 
-- [`document\binary\cbor_value_get_byte_string_chunk`](../../docs/core_catalog/bindings/document.lm2#L15836)
+- [`document.binary\cbor_value_get_byte_string_chunk`](../../docs/core_catalog/bindings/document.lm2#L15836)
 
   **Call shape [`cbor_value_get_byte_string_chunk`](../../docs/core_catalog/bindings/document.lm2#L15836):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_get_byte_string_chunk(input_value input_bufferptr input_len input_next)
+  document.binary\tinycbor\cbor_value_get_byte_string_chunk(input_value input_bufferptr input_len input_next)
   ```
 
   **Implementation in header:** [cbor.h:555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-555) · [LMX adapter: document.lm2:15824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15824)
@@ -4963,12 +4963,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\cbor_value_get_next_byte`](../../docs/core_catalog/bindings/document.lm2#L16231)
+- [`document.binary\cbor_value_get_next_byte`](../../docs/core_catalog/bindings/document.lm2#L16231)
 
   **Call shape [`cbor_value_get_next_byte`](../../docs/core_catalog/bindings/document.lm2#L16231):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_get_next_byte(input_it)
+  document.binary\tinycbor\cbor_value_get_next_byte(input_it)
   ```
 
   **Implementation in header:** [cbor.h:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-362) · [LMX adapter: document.lm2:16226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16226)
@@ -4981,12 +4981,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cbor_value_get_simple_type`](../../docs/core_catalog/bindings/document.lm2#L16086)
+- [`document.binary\cbor_value_get_simple_type`](../../docs/core_catalog/bindings/document.lm2#L16086)
 
   **Call shape [`cbor_value_get_simple_type`](../../docs/core_catalog/bindings/document.lm2#L16086):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_get_simple_type(input_value input_result)
+  document.binary\tinycbor\cbor_value_get_simple_type(input_value input_result)
   ```
 
   **Implementation in header:** [cbor.h:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-403) · [LMX adapter: document.lm2:16079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16079)
@@ -4999,12 +4999,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cbor_value_get_string_chunk_size`](../../docs/core_catalog/bindings/document.lm2#L16024)
+- [`document.binary\cbor_value_get_string_chunk_size`](../../docs/core_catalog/bindings/document.lm2#L16024)
 
   **Call shape [`cbor_value_get_string_chunk_size`](../../docs/core_catalog/bindings/document.lm2#L16024):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_get_string_chunk_size(input_value input_len)
+  document.binary\tinycbor\cbor_value_get_string_chunk_size(input_value input_len)
   ```
 
   **Implementation in header:** [cbor.h:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-520) · [LMX adapter: document.lm2:16017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16017)
@@ -5017,12 +5017,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\cbor_value_get_string_length`](../../docs/core_catalog/bindings/document.lm2#L16056)
+- [`document.binary\cbor_value_get_string_length`](../../docs/core_catalog/bindings/document.lm2#L16056)
 
   **Call shape [`cbor_value_get_string_length`](../../docs/core_catalog/bindings/document.lm2#L16056):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_get_string_length(input_value input_length)
+  document.binary\tinycbor\cbor_value_get_string_length(input_value input_length)
   ```
 
   **Implementation in header:** [cbor.h:473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-473) · [LMX adapter: document.lm2:16028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16028)
@@ -5035,12 +5035,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\cbor_value_get_tag`](../../docs/core_catalog/bindings/document.lm2#L15860)
+- [`document.binary\cbor_value_get_tag`](../../docs/core_catalog/bindings/document.lm2#L15860)
 
   **Call shape [`cbor_value_get_tag`](../../docs/core_catalog/bindings/document.lm2#L15860):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_get_tag(input_value input_result)
+  document.binary\tinycbor\cbor_value_get_tag(input_value input_result)
   ```
 
   **Implementation in header:** [cbor.h:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-459) · [LMX adapter: document.lm2:15853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15853)
@@ -5053,12 +5053,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cbor_value_get_text_string_chunk`](../../docs/core_catalog/bindings/document.lm2#L15786)
+- [`document.binary\cbor_value_get_text_string_chunk`](../../docs/core_catalog/bindings/document.lm2#L15786)
 
   **Call shape [`cbor_value_get_text_string_chunk`](../../docs/core_catalog/bindings/document.lm2#L15786):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_get_text_string_chunk(input_value input_bufferptr input_len input_next)
+  document.binary\tinycbor\cbor_value_get_text_string_chunk(input_value input_bufferptr input_len input_next)
   ```
 
   **Implementation in header:** [cbor.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-549) · [LMX adapter: document.lm2:15775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15775)
@@ -5071,14 +5071,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\cmp_read_bin`](../../docs/core_catalog/bindings/document.lm2#L1157)
+- [`document.binary\cmp_read_bin`](../../docs/core_catalog/bindings/document.lm2#L1157)
 
   Reads packed binary data from the backend
 
   **Call shape [`cmp_read_bin`](../../docs/core_catalog/bindings/document.lm2#L1157):**
 
   ```lm2
-  document\binary\cmp\cmp_read_bin(input_ctx input_data input_size)
+  document.binary\cmp\cmp_read_bin(input_ctx input_data input_size)
   ```
 
   **C implementation:** [cmp.c:2396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2396)
@@ -5091,14 +5091,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_read_bin_size`](../../docs/core_catalog/bindings/document.lm2#L1725)
+- [`document.binary\cmp_read_bin_size`](../../docs/core_catalog/bindings/document.lm2#L1725)
 
   Reads the size of packed binary data from the backend
 
   **Call shape [`cmp_read_bin_size`](../../docs/core_catalog/bindings/document.lm2#L1725):**
 
   ```lm2
-  document\binary\cmp\cmp_read_bin_size(input_ctx input_size)
+  document.binary\cmp\cmp_read_bin_size(input_ctx input_size)
   ```
 
   **C implementation:** [cmp.c:2378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2378)
@@ -5111,14 +5111,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_read_ext`](../../docs/core_catalog/bindings/document.lm2#L1601)
+- [`document.binary\cmp_read_ext`](../../docs/core_catalog/bindings/document.lm2#L1601)
 
   Reads an extended type from the backend
 
   **Call shape [`cmp_read_ext`](../../docs/core_catalog/bindings/document.lm2#L1601):**
 
   ```lm2
-  document\binary\cmp\cmp_read_ext(input_ctx input_type input_size input_data)
+  document.binary\cmp\cmp_read_ext(input_ctx input_type input_size input_data)
   ```
 
   **C implementation:** [cmp.c:2690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2690)
@@ -5131,12 +5131,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_read_ext16`](../../docs/core_catalog/bindings/document.lm2#L1558)
+- [`document.binary\cmp_read_ext16`](../../docs/core_catalog/bindings/document.lm2#L1558)
 
   **Call shape [`cmp_read_ext16`](../../docs/core_catalog/bindings/document.lm2#L1558):**
 
   ```lm2
-  document\binary\cmp\cmp_read_ext16(input_ctx input_type input_size input_data)
+  document.binary\cmp\cmp_read_ext16(input_ctx input_type input_size input_data)
   ```
 
   **C implementation:** [cmp.c:2627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2627)
@@ -5149,12 +5149,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_read_ext16_marker`](../../docs/core_catalog/bindings/document.lm2#L1540)
+- [`document.binary\cmp_read_ext16_marker`](../../docs/core_catalog/bindings/document.lm2#L1540)
 
   **Call shape [`cmp_read_ext16_marker`](../../docs/core_catalog/bindings/document.lm2#L1540):**
 
   ```lm2
-  document\binary\cmp\cmp_read_ext16_marker(input_ctx input_type input_size)
+  document.binary\cmp\cmp_read_ext16_marker(input_ctx input_type input_size)
   ```
 
   **C implementation:** [cmp.c:2610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2610)
@@ -5167,12 +5167,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_read_ext32`](../../docs/core_catalog/bindings/document.lm2#L1611)
+- [`document.binary\cmp_read_ext32`](../../docs/core_catalog/bindings/document.lm2#L1611)
 
   **Call shape [`cmp_read_ext32`](../../docs/core_catalog/bindings/document.lm2#L1611):**
 
   ```lm2
-  document\binary\cmp\cmp_read_ext32(input_ctx input_type input_size input_data)
+  document.binary\cmp\cmp_read_ext32(input_ctx input_type input_size input_data)
   ```
 
   **C implementation:** [cmp.c:2655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2655)
@@ -5185,12 +5185,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_read_ext32_marker`](../../docs/core_catalog/bindings/document.lm2#L1573)
+- [`document.binary\cmp_read_ext32_marker`](../../docs/core_catalog/bindings/document.lm2#L1573)
 
   **Call shape [`cmp_read_ext32_marker`](../../docs/core_catalog/bindings/document.lm2#L1573):**
 
   ```lm2
-  document\binary\cmp\cmp_read_ext32_marker(input_ctx input_type input_size)
+  document.binary\cmp\cmp_read_ext32_marker(input_ctx input_type input_size)
   ```
 
   **C implementation:** [cmp.c:2638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2638)
@@ -5203,12 +5203,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_read_ext8`](../../docs/core_catalog/bindings/document.lm2#L1644)
+- [`document.binary\cmp_read_ext8`](../../docs/core_catalog/bindings/document.lm2#L1644)
 
   **Call shape [`cmp_read_ext8`](../../docs/core_catalog/bindings/document.lm2#L1644):**
 
   ```lm2
-  document\binary\cmp\cmp_read_ext8(input_ctx input_type input_size input_data)
+  document.binary\cmp\cmp_read_ext8(input_ctx input_type input_size input_data)
   ```
 
   **C implementation:** [cmp.c:2599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2599)
@@ -5221,12 +5221,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_read_ext8_marker`](../../docs/core_catalog/bindings/document.lm2#L1626)
+- [`document.binary\cmp_read_ext8_marker`](../../docs/core_catalog/bindings/document.lm2#L1626)
 
   **Call shape [`cmp_read_ext8_marker`](../../docs/core_catalog/bindings/document.lm2#L1626):**
 
   ```lm2
-  document\binary\cmp\cmp_read_ext8_marker(input_ctx input_type input_size)
+  document.binary\cmp\cmp_read_ext8_marker(input_ctx input_type input_size)
   ```
 
   **C implementation:** [cmp.c:2582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2582)
@@ -5239,14 +5239,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_read_ext_marker`](../../docs/core_catalog/bindings/document.lm2#L1582)
+- [`document.binary\cmp_read_ext_marker`](../../docs/core_catalog/bindings/document.lm2#L1582)
 
   Reads the extended type's marker from the backend
 
   **Call shape [`cmp_read_ext_marker`](../../docs/core_catalog/bindings/document.lm2#L1582):**
 
   ```lm2
-  document\binary\cmp\cmp_read_ext_marker(input_ctx input_type input_size)
+  document.binary\cmp\cmp_read_ext_marker(input_ctx input_type input_size)
   ```
 
   **C implementation:** [cmp.c:2666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2666)
@@ -5259,12 +5259,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_read_fixext1`](../../docs/core_catalog/bindings/document.lm2#L1493)
+- [`document.binary\cmp_read_fixext1`](../../docs/core_catalog/bindings/document.lm2#L1493)
 
   **Call shape [`cmp_read_fixext1`](../../docs/core_catalog/bindings/document.lm2#L1493):**
 
   ```lm2
-  document\binary\cmp\cmp_read_fixext1(input_ctx input_type input_data)
+  document.binary\cmp\cmp_read_fixext1(input_ctx input_type input_data)
   ```
 
   **C implementation:** [cmp.c:2467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2467)
@@ -5277,12 +5277,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_read_fixext16`](../../docs/core_catalog/bindings/document.lm2#L1501)
+- [`document.binary\cmp_read_fixext16`](../../docs/core_catalog/bindings/document.lm2#L1501)
 
   **Call shape [`cmp_read_fixext16`](../../docs/core_catalog/bindings/document.lm2#L1501):**
 
   ```lm2
-  document\binary\cmp\cmp_read_fixext16(input_ctx input_type input_data)
+  document.binary\cmp\cmp_read_fixext16(input_ctx input_type input_data)
   ```
 
   **C implementation:** [cmp.c:2571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2571)
@@ -5295,12 +5295,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_read_fixext16_marker`](../../docs/core_catalog/bindings/document.lm2#L1450)
+- [`document.binary\cmp_read_fixext16_marker`](../../docs/core_catalog/bindings/document.lm2#L1450)
 
   **Call shape [`cmp_read_fixext16_marker`](../../docs/core_catalog/bindings/document.lm2#L1450):**
 
   ```lm2
-  document\binary\cmp\cmp_read_fixext16_marker(input_ctx input_type)
+  document.binary\cmp\cmp_read_fixext16_marker(input_ctx input_type)
   ```
 
   **C implementation:** [cmp.c:2556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2556)
@@ -5313,12 +5313,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_read_fixext1_marker`](../../docs/core_catalog/bindings/document.lm2#L1457)
+- [`document.binary\cmp_read_fixext1_marker`](../../docs/core_catalog/bindings/document.lm2#L1457)
 
   **Call shape [`cmp_read_fixext1_marker`](../../docs/core_catalog/bindings/document.lm2#L1457):**
 
   ```lm2
-  document\binary\cmp\cmp_read_fixext1_marker(input_ctx input_type)
+  document.binary\cmp\cmp_read_fixext1_marker(input_ctx input_type)
   ```
 
   **C implementation:** [cmp.c:2452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2452)
@@ -5331,12 +5331,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_read_fixext2`](../../docs/core_catalog/bindings/document.lm2#L1509)
+- [`document.binary\cmp_read_fixext2`](../../docs/core_catalog/bindings/document.lm2#L1509)
 
   **Call shape [`cmp_read_fixext2`](../../docs/core_catalog/bindings/document.lm2#L1509):**
 
   ```lm2
-  document\binary\cmp\cmp_read_fixext2(input_ctx input_type input_data)
+  document.binary\cmp\cmp_read_fixext2(input_ctx input_type input_data)
   ```
 
   **C implementation:** [cmp.c:2493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2493)
@@ -5349,12 +5349,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_read_fixext2_marker`](../../docs/core_catalog/bindings/document.lm2#L1464)
+- [`document.binary\cmp_read_fixext2_marker`](../../docs/core_catalog/bindings/document.lm2#L1464)
 
   **Call shape [`cmp_read_fixext2_marker`](../../docs/core_catalog/bindings/document.lm2#L1464):**
 
   ```lm2
-  document\binary\cmp\cmp_read_fixext2_marker(input_ctx input_type)
+  document.binary\cmp\cmp_read_fixext2_marker(input_ctx input_type)
   ```
 
   **C implementation:** [cmp.c:2478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2478)
@@ -5367,12 +5367,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_read_fixext4`](../../docs/core_catalog/bindings/document.lm2#L1517)
+- [`document.binary\cmp_read_fixext4`](../../docs/core_catalog/bindings/document.lm2#L1517)
 
   **Call shape [`cmp_read_fixext4`](../../docs/core_catalog/bindings/document.lm2#L1517):**
 
   ```lm2
-  document\binary\cmp\cmp_read_fixext4(input_ctx input_type input_data)
+  document.binary\cmp\cmp_read_fixext4(input_ctx input_type input_data)
   ```
 
   **C implementation:** [cmp.c:2519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2519)
@@ -5385,12 +5385,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_read_fixext4_marker`](../../docs/core_catalog/bindings/document.lm2#L1471)
+- [`document.binary\cmp_read_fixext4_marker`](../../docs/core_catalog/bindings/document.lm2#L1471)
 
   **Call shape [`cmp_read_fixext4_marker`](../../docs/core_catalog/bindings/document.lm2#L1471):**
 
   ```lm2
-  document\binary\cmp\cmp_read_fixext4_marker(input_ctx input_type)
+  document.binary\cmp\cmp_read_fixext4_marker(input_ctx input_type)
   ```
 
   **C implementation:** [cmp.c:2504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2504)
@@ -5403,12 +5403,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_read_fixext8`](../../docs/core_catalog/bindings/document.lm2#L1525)
+- [`document.binary\cmp_read_fixext8`](../../docs/core_catalog/bindings/document.lm2#L1525)
 
   **Call shape [`cmp_read_fixext8`](../../docs/core_catalog/bindings/document.lm2#L1525):**
 
   ```lm2
-  document\binary\cmp\cmp_read_fixext8(input_ctx input_type input_data)
+  document.binary\cmp\cmp_read_fixext8(input_ctx input_type input_data)
   ```
 
   **C implementation:** [cmp.c:2545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2545)
@@ -5421,12 +5421,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_read_fixext8_marker`](../../docs/core_catalog/bindings/document.lm2#L1478)
+- [`document.binary\cmp_read_fixext8_marker`](../../docs/core_catalog/bindings/document.lm2#L1478)
 
   **Call shape [`cmp_read_fixext8_marker`](../../docs/core_catalog/bindings/document.lm2#L1478):**
 
   ```lm2
-  document\binary\cmp\cmp_read_fixext8_marker(input_ctx input_type)
+  document.binary\cmp\cmp_read_fixext8_marker(input_ctx input_type)
   ```
 
   **C implementation:** [cmp.c:2530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2530)
@@ -5439,14 +5439,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_read_nil`](../../docs/core_catalog/bindings/document.lm2#L2320)
+- [`document.binary\cmp_read_nil`](../../docs/core_catalog/bindings/document.lm2#L2320)
 
   "Reads" (more like "skips") a NULL value from the backend
 
   **Call shape [`cmp_read_nil`](../../docs/core_catalog/bindings/document.lm2#L2320):**
 
   ```lm2
-  document\binary\cmp\cmp_read_nil(input_ctx)
+  document.binary\cmp\cmp_read_nil(input_ctx)
   ```
 
   **C implementation:** [cmp.c:2285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2285)
@@ -5459,14 +5459,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_read_str`](../../docs/core_catalog/bindings/document.lm2#L1174)
+- [`document.binary\cmp_read_str`](../../docs/core_catalog/bindings/document.lm2#L1174)
 
   Reads a string from the backend; according to the spec, the string's data ought to be encoded using UTF-8,
 
   **Call shape [`cmp_read_str`](../../docs/core_catalog/bindings/document.lm2#L1174):**
 
   ```lm2
-  document\binary\cmp\cmp_read_str(input_ctx input_data input_size)
+  document.binary\cmp\cmp_read_str(input_ctx input_data input_size)
   ```
 
   **C implementation:** [cmp.c:2355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2355)
@@ -5479,14 +5479,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\cmp_read_str_size`](../../docs/core_catalog/bindings/document.lm2#L1741)
+- [`document.binary\cmp_read_str_size`](../../docs/core_catalog/bindings/document.lm2#L1741)
 
   Reads a string's size from the backend
 
   **Call shape [`cmp_read_str_size`](../../docs/core_catalog/bindings/document.lm2#L1741):**
 
   ```lm2
-  document\binary\cmp\cmp_read_str_size(input_ctx input_size)
+  document.binary\cmp\cmp_read_str_size(input_ctx input_size)
   ```
 
   **C implementation:** [cmp.c:2336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2336)
@@ -5499,14 +5499,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_done_bin`](../../docs/core_catalog/bindings/document.lm2#L6440)
+- [`document.binary\mpack_done_bin`](../../docs/core_catalog/bindings/document.lm2#L6440)
 
   mpack_done_bin(mpack_reader_t* reader)
 
   **Call shape [`mpack_done_bin`](../../docs/core_catalog/bindings/document.lm2#L6440):**
 
   ```lm2
-  document\binary\mpack\mpack_done_bin(input_reader)
+  document.binary\mpack\mpack_done_bin(input_reader)
   ```
 
   <details>
@@ -5528,14 +5528,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_done_ext`](../../docs/core_catalog/bindings/document.lm2#L6446)
+- [`document.binary\mpack_done_ext`](../../docs/core_catalog/bindings/document.lm2#L6446)
 
   mpack_done_ext(mpack_reader_t* reader)
 
   **Call shape [`mpack_done_ext`](../../docs/core_catalog/bindings/document.lm2#L6446):**
 
   ```lm2
-  document\binary\mpack\mpack_done_ext(input_reader)
+  document.binary\mpack\mpack_done_ext(input_reader)
   ```
 
   <details>
@@ -5559,14 +5559,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_done_str`](../../docs/core_catalog/bindings/document.lm2#L6458)
+- [`document.binary\mpack_done_str`](../../docs/core_catalog/bindings/document.lm2#L6458)
 
   mpack_done_str(mpack_reader_t* reader)
 
   **Call shape [`mpack_done_str`](../../docs/core_catalog/bindings/document.lm2#L6458):**
 
   ```lm2
-  document\binary\mpack\mpack_done_str(input_reader)
+  document.binary\mpack\mpack_done_str(input_reader)
   ```
 
   <details>
@@ -5588,14 +5588,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_expect_bin`](../../docs/core_catalog/bindings/document.lm2#L6368)
+- [`document.binary\mpack_expect_bin`](../../docs/core_catalog/bindings/document.lm2#L6368)
 
   Reads the start of a binary blob, returning its size in bytes.
 
   **Call shape [`mpack_expect_bin`](../../docs/core_catalog/bindings/document.lm2#L6368):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_bin(input_reader)
+  document.binary\mpack\mpack_expect_bin(input_reader)
   ```
 
   <details>
@@ -5619,14 +5619,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_expect_bin_alloc`](../../docs/core_catalog/bindings/document.lm2#L4532)
+- [`document.binary\mpack_expect_bin_alloc`](../../docs/core_catalog/bindings/document.lm2#L4532)
 
   Reads a binary blob with the given total maximum size, allocating storage for it.
 
   **Call shape [`mpack_expect_bin_alloc`](../../docs/core_catalog/bindings/document.lm2#L4532):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_bin_alloc(input_reader input_maxsize input_size)
+  document.binary\mpack\mpack_expect_bin_alloc(input_reader input_maxsize input_size)
   ```
 
   **C implementation:** [mpack-expect.c:717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-717)
@@ -5639,14 +5639,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_expect_bin_buf`](../../docs/core_catalog/bindings/document.lm2#L4141)
+- [`document.binary\mpack_expect_bin_buf`](../../docs/core_catalog/bindings/document.lm2#L4141)
 
   Reads a binary blob into the given buffer, returning its size in bytes.
 
   **Call shape [`mpack_expect_bin_buf`](../../docs/core_catalog/bindings/document.lm2#L4141):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_bin_buf(input_reader input_buf input_size)
+  document.binary\mpack\mpack_expect_bin_buf(input_reader input_buf input_size)
   ```
 
   <details>
@@ -5668,14 +5668,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_expect_bin_max`](../../docs/core_catalog/bindings/document.lm2#L4669)
+- [`document.binary\mpack_expect_bin_max`](../../docs/core_catalog/bindings/document.lm2#L4669)
 
   Reads the start of a binary blob, raising an error if its length is not at most the given number of bytes.
 
   **Call shape [`mpack_expect_bin_max`](../../docs/core_catalog/bindings/document.lm2#L4669):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_bin_max(input_reader input_maxsize)
+  document.binary\mpack\mpack_expect_bin_max(input_reader input_maxsize)
   ```
 
   <details>
@@ -5700,14 +5700,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_expect_bin_size`](../../docs/core_catalog/bindings/document.lm2#L4610)
+- [`document.binary\mpack_expect_bin_size`](../../docs/core_catalog/bindings/document.lm2#L4610)
 
   Reads the start of a binary blob, raising an error if its length is not exactly the given number of bytes.
 
   **Call shape [`mpack_expect_bin_size`](../../docs/core_catalog/bindings/document.lm2#L4610):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_bin_size(input_reader input_count)
+  document.binary\mpack\mpack_expect_bin_size(input_reader input_count)
   ```
 
   <details>
@@ -5732,14 +5732,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_expect_bin_size_buf`](../../docs/core_catalog/bindings/document.lm2#L4266)
+- [`document.binary\mpack_expect_bin_size_buf`](../../docs/core_catalog/bindings/document.lm2#L4266)
 
   Reads a binary blob with the exact given size into the given buffer.
 
   **Call shape [`mpack_expect_bin_size_buf`](../../docs/core_catalog/bindings/document.lm2#L4266):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_bin_size_buf(input_reader input_buf input_size)
+  document.binary\mpack\mpack_expect_bin_size_buf(input_reader input_buf input_size)
   ```
 
   <details>
@@ -5764,14 +5764,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_expect_cstr`](../../docs/core_catalog/bindings/document.lm2#L4155)
+- [`document.binary\mpack_expect_cstr`](../../docs/core_catalog/bindings/document.lm2#L4155)
 
   Reads a string into the given buffer, ensures it has no null bytes, and adds a null-terminator at the end.
 
   **Call shape [`mpack_expect_cstr`](../../docs/core_catalog/bindings/document.lm2#L4155):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_cstr(input_reader input_buf input_size)
+  document.binary\mpack\mpack_expect_cstr(input_reader input_buf input_size)
   ```
 
   <details>
@@ -5792,14 +5792,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_expect_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L4478)
+- [`document.binary\mpack_expect_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L4478)
 
   Reads a string with the given total maximum size (including space for a null-terminator), allocates storage for it, ensures it has no null-bytes, and adds a null-terminator at the end. You assume ownership of the returned pointer if reading succeeds.
 
   **Call shape [`mpack_expect_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L4478):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_cstr_alloc(input_reader input_maxsize)
+  document.binary\mpack\mpack_expect_cstr_alloc(input_reader input_maxsize)
   ```
 
   <details>
@@ -5823,14 +5823,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_expect_cstr_match`](../../docs/core_catalog/bindings/document.lm2#L3674)
+- [`document.binary\mpack_expect_cstr_match`](../../docs/core_catalog/bindings/document.lm2#L3674)
 
   Reads a string, ensuring it exactly matches the given null-terminated string.
 
   **Call shape [`mpack_expect_cstr_match`](../../docs/core_catalog/bindings/document.lm2#L3674):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_cstr_match(input_reader input_cstr)
+  document.binary\mpack\mpack_expect_cstr_match(input_reader input_cstr)
   ```
 
   <details>
@@ -5851,14 +5851,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_expect_ext`](../../docs/core_catalog/bindings/document.lm2#L4279)
+- [`document.binary\mpack_expect_ext`](../../docs/core_catalog/bindings/document.lm2#L4279)
 
   Reads the start of an extension blob, returning its size in bytes and placing the type into `type.`
 
   **Call shape [`mpack_expect_ext`](../../docs/core_catalog/bindings/document.lm2#L4279):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_ext(input_reader input_type)
+  document.binary\mpack\mpack_expect_ext(input_reader input_type)
   ```
 
   <details>
@@ -5896,14 +5896,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_expect_ext_alloc`](../../docs/core_catalog/bindings/document.lm2#L4316)
+- [`document.binary\mpack_expect_ext_alloc`](../../docs/core_catalog/bindings/document.lm2#L4316)
 
   Reads an extension blob with the given total maximum size, allocating storage for it, and placing the type into `type.`
 
   **Call shape [`mpack_expect_ext_alloc`](../../docs/core_catalog/bindings/document.lm2#L4316):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_ext_alloc(input_reader input_type input_maxsize input_size)
+  document.binary\mpack\mpack_expect_ext_alloc(input_reader input_type input_maxsize input_size)
   ```
 
   <details>
@@ -5939,14 +5939,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_expect_ext_buf`](../../docs/core_catalog/bindings/document.lm2#L4297)
+- [`document.binary\mpack_expect_ext_buf`](../../docs/core_catalog/bindings/document.lm2#L4297)
 
   Reads an extension blob into the given buffer, returning its size in bytes and placing the type into `type.`
 
   **Call shape [`mpack_expect_ext_buf`](../../docs/core_catalog/bindings/document.lm2#L4297):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_ext_buf(input_reader input_type input_buf input_size)
+  document.binary\mpack\mpack_expect_ext_buf(input_reader input_type input_buf input_size)
   ```
 
   <details>
@@ -5982,14 +5982,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_expect_ext_max`](../../docs/core_catalog/bindings/document.lm2#L4347)
+- [`document.binary\mpack_expect_ext_max`](../../docs/core_catalog/bindings/document.lm2#L4347)
 
   Reads the start of an extension blob, raising an error if its length is not at most the given number of bytes and placing the type into `type.`
 
   **Call shape [`mpack_expect_ext_max`](../../docs/core_catalog/bindings/document.lm2#L4347):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_ext_max(input_reader input_type input_maxsize)
+  document.binary\mpack\mpack_expect_ext_max(input_reader input_type input_maxsize)
   ```
 
   <details>
@@ -6029,14 +6029,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_expect_ext_size`](../../docs/core_catalog/bindings/document.lm2#L4331)
+- [`document.binary\mpack_expect_ext_size`](../../docs/core_catalog/bindings/document.lm2#L4331)
 
   Reads the start of an extension blob, raising an error if its length is not exactly the given number of bytes and placing the type into `type.`
 
   **Call shape [`mpack_expect_ext_size`](../../docs/core_catalog/bindings/document.lm2#L4331):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_ext_size(input_reader input_type input_count)
+  document.binary\mpack\mpack_expect_ext_size(input_reader input_type input_count)
   ```
 
   <details>
@@ -6083,12 +6083,12 @@ Read hexadecimal CBOR bytes `D9 03 E8 01` with `QCBORDecode_GetNext`. The last b
 
 ```lm2
 FirstTag:
-    context :@document\binary\qcbor\QCBORDecodeContext
-    const: item :@document\binary\qcbor\QCBORItem
+    context :@document.binary\qcbor\QCBORDecodeContext
+    const: item :@document.binary\qcbor\QCBORItem
     return: uint64_t
     run:
         index :uint32_t 0
-        return: document\binary\qcbor\QCBORDecode_GetNthTag(context item index)
+        return: document.binary\qcbor\QCBORDecode_GetNthTag(context item index)
 ```
 
 The tag number is 1000. An application can use the tag to decide how to interpret the number.
@@ -6109,7 +6109,7 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 | `max_value`, `min_value`, `uTagRequirement`, `count` | Value/element-count bounds, allowed numeric conversions and requirements for a CBOR semantic tag. |
 | `length` | Storage for decoded bytes and its capacity. Byte/string operations count bytes; array/map count describes elements or pairs as defined by the format. |
 
-- [`document\binary\QCBORDecode_EndCheck`](../../docs/core_catalog/bindings/document.lm2#L13902)
+- [`document.binary\QCBORDecode_EndCheck`](../../docs/core_catalog/bindings/document.lm2#L13902)
 
   Tell whether cursor is at end of the input.
 
@@ -6123,7 +6123,7 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   **Call shape [`QCBORDecode_EndCheck`](../../docs/core_catalog/bindings/document.lm2#L13902):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_EndCheck(input_pCtx)
+  document.binary\qcbor\QCBORDecode_EndCheck(input_pCtx)
   ```
 
   <details>
@@ -6143,7 +6143,7 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetAndResetError`](../../docs/core_catalog/bindings/document.lm2#L13921)
+- [`document.binary\QCBORDecode_GetAndResetError`](../../docs/core_catalog/bindings/document.lm2#L13921)
 
   Get and reset the decoding error.
 
@@ -6155,7 +6155,7 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   **Call shape [`QCBORDecode_GetAndResetError`](../../docs/core_catalog/bindings/document.lm2#L13921):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetAndResetError(input_pCtx)
+  document.binary\qcbor\QCBORDecode_GetAndResetError(input_pCtx)
   ```
 
   **Implementation in header:** [qcbor_decode.h:1662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_decode.h&lang=en#line-1662) · [LMX adapter: document.lm2:13893](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13893)
@@ -6168,14 +6168,14 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetArray`](../../docs/core_catalog/bindings/document.lm2#L10453)
+- [`document.binary\QCBORDecode_GetArray`](../../docs/core_catalog/bindings/document.lm2#L10453)
 
   Get the encoded bytes that make up an array.
 
   **Call shape [`QCBORDecode_GetArray`](../../docs/core_catalog/bindings/document.lm2#L10453):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetArray(input_pCtx input_pItem input_pEncodedCBOR)
+  document.binary\qcbor\QCBORDecode_GetArray(input_pCtx input_pItem input_pEncodedCBOR)
   ```
 
   <details>
@@ -6223,14 +6223,14 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetB64`](../../docs/core_catalog/bindings/document.lm2#L10884)
+- [`document.binary\QCBORDecode_GetB64`](../../docs/core_catalog/bindings/document.lm2#L10884)
 
   Decode the next item as base64 encoded text.
 
   **Call shape [`QCBORDecode_GetB64`](../../docs/core_catalog/bindings/document.lm2#L10884):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetB64(input_pCtx input_uTagRequirement input_pB64Text)
+  document.binary\qcbor\QCBORDecode_GetB64(input_pCtx input_uTagRequirement input_pB64Text)
   ```
 
   <details>
@@ -6250,14 +6250,14 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetB64URL`](../../docs/core_catalog/bindings/document.lm2#L10896)
+- [`document.binary\QCBORDecode_GetB64URL`](../../docs/core_catalog/bindings/document.lm2#L10896)
 
   Decode the next item as base64URL encoded text.
 
   **Call shape [`QCBORDecode_GetB64URL`](../../docs/core_catalog/bindings/document.lm2#L10896):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetB64URL(input_pCtx input_uTagRequirement input_pB64Text)
+  document.binary\qcbor\QCBORDecode_GetB64URL(input_pCtx input_uTagRequirement input_pB64Text)
   ```
 
   <details>
@@ -6277,7 +6277,7 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetError`](../../docs/core_catalog/bindings/document.lm2#L13936)
+- [`document.binary\QCBORDecode_GetError`](../../docs/core_catalog/bindings/document.lm2#L13936)
 
   Get the decoding error.
 
@@ -6307,7 +6307,7 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   **Call shape [`QCBORDecode_GetError`](../../docs/core_catalog/bindings/document.lm2#L13936):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetError(input_pCtx)
+  document.binary\qcbor\QCBORDecode_GetError(input_pCtx)
   ```
 
   **Implementation in header:** [qcbor_decode.h:1656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_decode.h&lang=en#line-1656) · [LMX adapter: document.lm2:13893](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13893)
@@ -6320,14 +6320,14 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetMap`](../../docs/core_catalog/bindings/document.lm2#L10462)
+- [`document.binary\QCBORDecode_GetMap`](../../docs/core_catalog/bindings/document.lm2#L10462)
 
   Get the bytes that make up a map.
 
   **Call shape [`QCBORDecode_GetMap`](../../docs/core_catalog/bindings/document.lm2#L10462):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetMap(input_pCtx input_pItem input_pEncodedCBOR)
+  document.binary\qcbor\QCBORDecode_GetMap(input_pCtx input_pItem input_pEncodedCBOR)
   ```
 
   <details>
@@ -6376,14 +6376,14 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_GetRegex`](../../docs/core_catalog/bindings/document.lm2#L10970)
+- [`document.binary\QCBORDecode_GetRegex`](../../docs/core_catalog/bindings/document.lm2#L10970)
 
   Decode the next item as a regular expression.
 
   **Call shape [`QCBORDecode_GetRegex`](../../docs/core_catalog/bindings/document.lm2#L10970):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_GetRegex(input_pCtx input_uTagRequirement input_pRegex)
+  document.binary\qcbor\QCBORDecode_GetRegex(input_pCtx input_uTagRequirement input_pRegex)
   ```
 
   <details>
@@ -6403,14 +6403,14 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_Init`](../../docs/core_catalog/bindings/document.lm2#L9168)
+- [`document.binary\QCBORDecode_Init`](../../docs/core_catalog/bindings/document.lm2#L9168)
 
   Initialize the CBOR decoder context.
 
   **Call shape [`QCBORDecode_Init`](../../docs/core_catalog/bindings/document.lm2#L9168):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_Init(input_pCtx input_EncodedCBOR input_nMode)
+  document.binary\qcbor\QCBORDecode_Init(input_pCtx input_EncodedCBOR input_nMode)
   ```
 
   <details>
@@ -6430,7 +6430,7 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_IsNotWellFormedError`](../../docs/core_catalog/bindings/document.lm2#L8672)
+- [`document.binary\QCBORDecode_IsNotWellFormedError`](../../docs/core_catalog/bindings/document.lm2#L8672)
 
   Whether an error indicates non-well-formed CBOR.
 
@@ -6439,7 +6439,7 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   **Call shape [`QCBORDecode_IsNotWellFormedError`](../../docs/core_catalog/bindings/document.lm2#L8672):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_IsNotWellFormedError(input_uErr)
+  document.binary\qcbor\QCBORDecode_IsNotWellFormedError(input_uErr)
   ```
 
   **Implementation in header:** [qcbor_decode.h:1670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_decode.h&lang=en#line-1670) · [LMX adapter: document.lm2:8665](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8665)
@@ -6452,7 +6452,7 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_IsUnrecoverableError`](../../docs/core_catalog/bindings/document.lm2#L8685)
+- [`document.binary\QCBORDecode_IsUnrecoverableError`](../../docs/core_catalog/bindings/document.lm2#L8685)
 
   Whether a decoding error is recoverable.
 
@@ -6473,7 +6473,7 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   **Call shape [`QCBORDecode_IsUnrecoverableError`](../../docs/core_catalog/bindings/document.lm2#L8685):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_IsUnrecoverableError(input_uErr)
+  document.binary\qcbor\QCBORDecode_IsUnrecoverableError(input_uErr)
   ```
 
   <details>
@@ -6493,14 +6493,14 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_Private_GetArrayOrMap`](../../docs/core_catalog/bindings/document.lm2#L10866)
+- [`document.binary\QCBORDecode_Private_GetArrayOrMap`](../../docs/core_catalog/bindings/document.lm2#L10866)
 
   Semi-private funcion used by public inline functions. See qcbor_decode.c
 
   **Call shape [`QCBORDecode_Private_GetArrayOrMap`](../../docs/core_catalog/bindings/document.lm2#L10866):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_Private_GetArrayOrMap(input_pCtx input_uType input_pItem input_pEncodedCBOR)
+  document.binary\qcbor\QCBORDecode_Private_GetArrayOrMap(input_pCtx input_uType input_pItem input_pEncodedCBOR)
   ```
 
   **C implementation:** [qcbor_decode.c:3637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-3637)
@@ -6513,14 +6513,14 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_Private_SearchAndGetArrayOrMap`](../../docs/core_catalog/bindings/document.lm2#L10412)
+- [`document.binary\QCBORDecode_Private_SearchAndGetArrayOrMap`](../../docs/core_catalog/bindings/document.lm2#L10412)
 
   Semi-private funcion used by public inline functions. See qcbor_decode.c
 
   **Call shape [`QCBORDecode_Private_SearchAndGetArrayOrMap`](../../docs/core_catalog/bindings/document.lm2#L10412):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_Private_SearchAndGetArrayOrMap(input_pCtx input_pTarget input_pItem input_pEncodedCBOR)
+  document.binary\qcbor\QCBORDecode_Private_SearchAndGetArrayOrMap(input_pCtx input_pTarget input_pItem input_pEncodedCBOR)
   ```
 
   <details>
@@ -6540,7 +6540,7 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_RetrieveUndecodedInput`](../../docs/core_catalog/bindings/document.lm2#L13948)
+- [`document.binary\QCBORDecode_RetrieveUndecodedInput`](../../docs/core_catalog/bindings/document.lm2#L13948)
 
   Retrieve the undecoded input buffer.
 
@@ -6551,7 +6551,7 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   **Call shape [`QCBORDecode_RetrieveUndecodedInput`](../../docs/core_catalog/bindings/document.lm2#L13948):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_RetrieveUndecodedInput(input_pCtx)
+  document.binary\qcbor\QCBORDecode_RetrieveUndecodedInput(input_pCtx)
   ```
 
   **Implementation in header:** [qcbor_decode.h:1650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_decode.h&lang=en#line-1650) · [LMX adapter: document.lm2:13940](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13940)
@@ -6564,14 +6564,14 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_Rewind`](../../docs/core_catalog/bindings/document.lm2#L14017)
+- [`document.binary\QCBORDecode_Rewind`](../../docs/core_catalog/bindings/document.lm2#L14017)
 
   Reset traversal cursor to start of map, array, byte-string wrapped CBOR or start of input.
 
   **Call shape [`QCBORDecode_Rewind`](../../docs/core_catalog/bindings/document.lm2#L14017):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_Rewind(input_pCtx)
+  document.binary\qcbor\QCBORDecode_Rewind(input_pCtx)
   ```
 
   <details>
@@ -6591,14 +6591,14 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_SetError`](../../docs/core_catalog/bindings/document.lm2#L9104)
+- [`document.binary\QCBORDecode_SetError`](../../docs/core_catalog/bindings/document.lm2#L9104)
 
   Manually set error condition, or set user-defined error.
 
   **Call shape [`QCBORDecode_SetError`](../../docs/core_catalog/bindings/document.lm2#L9104):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_SetError(input_pCtx input_uError)
+  document.binary\qcbor\QCBORDecode_SetError(input_pCtx input_uError)
   ```
 
   <details>
@@ -6619,7 +6619,7 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_SetMemPool`](../../docs/core_catalog/bindings/document.lm2#L9200)
+- [`document.binary\QCBORDecode_SetMemPool`](../../docs/core_catalog/bindings/document.lm2#L9200)
 
   Set up the MemPool string allocator for indefinite-length strings.
 
@@ -6663,7 +6663,7 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   **Call shape [`QCBORDecode_SetMemPool`](../../docs/core_catalog/bindings/document.lm2#L9200):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_SetMemPool(input_pCtx input_MemPool input_bAllStrings)
+  document.binary\qcbor\QCBORDecode_SetMemPool(input_pCtx input_MemPool input_bAllStrings)
   ```
 
   <details>
@@ -6683,14 +6683,14 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_SetUpAllocator`](../../docs/core_catalog/bindings/document.lm2#L9127)
+- [`document.binary\QCBORDecode_SetUpAllocator`](../../docs/core_catalog/bindings/document.lm2#L9127)
 
   Sets up a custom string allocator for indefinite-length strings
 
   **Call shape [`QCBORDecode_SetUpAllocator`](../../docs/core_catalog/bindings/document.lm2#L9127):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_SetUpAllocator(input_pCtx input_pfAllocateFunction input_pAllocateContext input_bAllStrings)
+  document.binary\qcbor\QCBORDecode_SetUpAllocator(input_pCtx input_pfAllocateFunction input_pAllocateContext input_bAllStrings)
   ```
 
   <details>
@@ -6717,7 +6717,7 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_Tell`](../../docs/core_catalog/bindings/document.lm2#L13962)
+- [`document.binary\QCBORDecode_Tell`](../../docs/core_catalog/bindings/document.lm2#L13962)
 
   Get the current traversal cursort offset in the input CBOR.
 
@@ -6734,7 +6734,7 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   **Call shape [`QCBORDecode_Tell`](../../docs/core_catalog/bindings/document.lm2#L13962):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_Tell(input_pCtx)
+  document.binary\qcbor\QCBORDecode_Tell(input_pCtx)
   ```
 
   <details>
@@ -6780,7 +6780,7 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\UsefulInputBuf_GetBufferLength`](../../docs/core_catalog/bindings/document.lm2#L14266)
+- [`document.binary\UsefulInputBuf_GetBufferLength`](../../docs/core_catalog/bindings/document.lm2#L14266)
 
   Gets the input buffer length.
 
@@ -6792,7 +6792,7 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   **Call shape [`UsefulInputBuf_GetBufferLength`](../../docs/core_catalog/bindings/document.lm2#L14266):**
 
   ```lm2
-  document\binary\qcbor\UsefulInputBuf_GetBufferLength(input_pUInBuf)
+  document.binary\qcbor\UsefulInputBuf_GetBufferLength(input_pUInBuf)
   ```
 
   <a id="worked-capi_1c6121a2b0dd5203"></a>
@@ -6801,7 +6801,7 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   Compare the result of `UsefulInputBuf_GetBufferLength` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :size_t document\binary\qcbor\UsefulInputBuf_GetBufferLength(pUInBuf)
+  measured :size_t document.binary\qcbor\UsefulInputBuf_GetBufferLength(pUInBuf)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -6817,7 +6817,7 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\UsefulInputBuf_GetError`](../../docs/core_catalog/bindings/document.lm2#L14247)
+- [`document.binary\UsefulInputBuf_GetError`](../../docs/core_catalog/bindings/document.lm2#L14247)
 
   Get the error status.
 
@@ -6846,7 +6846,7 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   **Call shape [`UsefulInputBuf_GetError`](../../docs/core_catalog/bindings/document.lm2#L14247):**
 
   ```lm2
-  document\binary\qcbor\UsefulInputBuf_GetError(input_pUInBuf)
+  document.binary\qcbor\UsefulInputBuf_GetError(input_pUInBuf)
   ```
 
   <details>
@@ -6867,7 +6867,7 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\UsefulInputBuf_GetUsefulBuf`](../../docs/core_catalog/bindings/document.lm2#L13480)
+- [`document.binary\UsefulInputBuf_GetUsefulBuf`](../../docs/core_catalog/bindings/document.lm2#L13480)
 
   Get `UsefulBuf` out of the input buffer.
 
@@ -6880,7 +6880,7 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   **Call shape [`UsefulInputBuf_GetUsefulBuf`](../../docs/core_catalog/bindings/document.lm2#L13480):**
 
   ```lm2
-  document\binary\qcbor\UsefulInputBuf_GetUsefulBuf(input_pUInBuf input_uNum)
+  document.binary\qcbor\UsefulInputBuf_GetUsefulBuf(input_pUInBuf input_uNum)
   ```
 
   <details>
@@ -6903,7 +6903,7 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\UsefulInputBuf_RetrieveUndecodedInput`](../../docs/core_catalog/bindings/document.lm2#L14205)
+- [`document.binary\UsefulInputBuf_RetrieveUndecodedInput`](../../docs/core_catalog/bindings/document.lm2#L14205)
 
   Retrieve the undecoded input buffer.
 
@@ -6914,7 +6914,7 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   **Call shape [`UsefulInputBuf_RetrieveUndecodedInput`](../../docs/core_catalog/bindings/document.lm2#L14205):**
 
   ```lm2
-  document\binary\qcbor\UsefulInputBuf_RetrieveUndecodedInput(input_pUInBuf)
+  document.binary\qcbor\UsefulInputBuf_RetrieveUndecodedInput(input_pUInBuf)
   ```
 
   **Implementation in header:** [UsefulBuf.h:2555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2555) · [LMX adapter: document.lm2:14197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14197)
@@ -6927,7 +6927,7 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\UsefulOutBuf_GetEndPosition`](../../docs/core_catalog/bindings/document.lm2#L14405)
+- [`document.binary\UsefulOutBuf_GetEndPosition`](../../docs/core_catalog/bindings/document.lm2#L14405)
 
   Returns position of end of data in the `UsefulOutBuf`.
 
@@ -6943,7 +6943,7 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   **Call shape [`UsefulOutBuf_GetEndPosition`](../../docs/core_catalog/bindings/document.lm2#L14405):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_GetEndPosition(input_pUOutBuf)
+  document.binary\qcbor\UsefulOutBuf_GetEndPosition(input_pUOutBuf)
   ```
 
   **Implementation in header:** [UsefulBuf.h:1985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1985) · [LMX adapter: document.lm2:14396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14396)
@@ -6956,7 +6956,7 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\UsefulOutBuf_GetError`](../../docs/core_catalog/bindings/document.lm2#L14384)
+- [`document.binary\UsefulOutBuf_GetError`](../../docs/core_catalog/bindings/document.lm2#L14384)
 
   Returns the current error status.
 
@@ -6976,7 +6976,7 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   **Call shape [`UsefulOutBuf_GetError`](../../docs/core_catalog/bindings/document.lm2#L14384):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_GetError(input_pUOutBuf)
+  document.binary\qcbor\UsefulOutBuf_GetError(input_pUOutBuf)
   ```
 
   **Implementation in header:** [UsefulBuf.h:2242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2242) · [LMX adapter: document.lm2:14366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14366)
@@ -6989,7 +6989,7 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\UsefulOutBuf_GetOutPlace`](../../docs/core_catalog/bindings/document.lm2#L14343)
+- [`document.binary\UsefulOutBuf_GetOutPlace`](../../docs/core_catalog/bindings/document.lm2#L14343)
 
   Returns pointer and length of the output buffer not yet used.
 
@@ -7016,7 +7016,7 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   **Call shape [`UsefulOutBuf_GetOutPlace`](../../docs/core_catalog/bindings/document.lm2#L14343):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_GetOutPlace(input_pUOutBuf)
+  document.binary\qcbor\UsefulOutBuf_GetOutPlace(input_pUOutBuf)
   ```
 
   **Implementation in header:** [UsefulBuf.h:2266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2266) · [LMX adapter: document.lm2:14330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14330)
@@ -7029,7 +7029,7 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\base64_decode`](../../docs/core_catalog/bindings/document.lm2#L585)
+- [`document.binary\base64_decode`](../../docs/core_catalog/bindings/document.lm2#L585)
 
   Decode a string to plain text
 
@@ -7038,7 +7038,7 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   **Call shape [`apr_base64_decode`](../../docs/core_catalog/bindings/document.lm2#L585):**
 
   ```lm2
-  document\binary\apr_util\base64_decode(input_plain_dst input_coded_src)
+  document.binary\apr_util\base64_decode(input_plain_dst input_coded_src)
   ```
 
   **C implementation:** [apr_base64.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fencoding%2Fapr_base64.c&lang=en#line-145)
@@ -7051,7 +7051,7 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How binary data travels through a text-only channel](../read.html?doc=html/reading/base64.en.md&lang=en)
 
-- [`document\binary\base64_decode_len`](../../docs/core_catalog/bindings/document.lm2#L559)
+- [`document.binary\base64_decode_len`](../../docs/core_catalog/bindings/document.lm2#L559)
 
   Determine the maximum buffer length required to decode the plain text string given the encoded string.
 
@@ -7060,7 +7060,7 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   **Call shape [`apr_base64_decode_len`](../../docs/core_catalog/bindings/document.lm2#L559):**
 
   ```lm2
-  document\binary\apr_util\base64_decode_len(input_coded_src)
+  document.binary\apr_util\base64_decode_len(input_coded_src)
   ```
 
   **C implementation:** [apr_base64.c:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fencoding%2Fapr_base64.c&lang=en#line-132)
@@ -7073,12 +7073,12 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How binary data travels through a text-only channel](../read.html?doc=html/reading/base64.en.md&lang=en)
 
-- [`document\binary\cbor_parser_init_reader`](../../docs/core_catalog/bindings/document.lm2#L16136)
+- [`document.binary\cbor_parser_init_reader`](../../docs/core_catalog/bindings/document.lm2#L16136)
 
   **Call shape [`cbor_parser_init_reader`](../../docs/core_catalog/bindings/document.lm2#L16136):**
 
   ```lm2
-  document\binary\tinycbor\cbor_parser_init_reader(input_ops input_parser input_it input_token)
+  document.binary\tinycbor\cbor_parser_init_reader(input_ops input_parser input_it input_token)
   ```
 
   **C implementation:** [cborparser.c:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-348)
@@ -7091,12 +7091,12 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cbor_value_get_array_length`](../../docs/core_catalog/bindings/document.lm2#L16044)
+- [`document.binary\cbor_value_get_array_length`](../../docs/core_catalog/bindings/document.lm2#L16044)
 
   **Call shape [`cbor_value_get_array_length`](../../docs/core_catalog/bindings/document.lm2#L16044):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_get_array_length(input_value input_length)
+  document.binary\tinycbor\cbor_value_get_array_length(input_value input_length)
   ```
 
   **Implementation in header:** [cbor.h:570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-570) · [LMX adapter: document.lm2:16028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16028)
@@ -7109,12 +7109,12 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\binary\cbor_value_get_map_length`](../../docs/core_catalog/bindings/document.lm2#L16050)
+- [`document.binary\cbor_value_get_map_length`](../../docs/core_catalog/bindings/document.lm2#L16050)
 
   **Call shape [`cbor_value_get_map_length`](../../docs/core_catalog/bindings/document.lm2#L16050):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_get_map_length(input_value input_length)
+  document.binary\tinycbor\cbor_value_get_map_length(input_value input_length)
   ```
 
   **Implementation in header:** [cbor.h:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-583) · [LMX adapter: document.lm2:16028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16028)
@@ -7127,12 +7127,12 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\cbor_value_get_type`](../../docs/core_catalog/bindings/document.lm2#L16254)
+- [`document.binary\cbor_value_get_type`](../../docs/core_catalog/bindings/document.lm2#L16254)
 
   **Call shape [`cbor_value_get_type`](../../docs/core_catalog/bindings/document.lm2#L16254):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_get_type(input_value)
+  document.binary\tinycbor\cbor_value_get_type(input_value)
   ```
 
   **Implementation in header:** [cbor.h:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-381) · [LMX adapter: document.lm2:16249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16249)
@@ -7145,14 +7145,14 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_read_char`](../../docs/core_catalog/bindings/document.lm2#L1414)
+- [`document.binary\cmp_read_char`](../../docs/core_catalog/bindings/document.lm2#L1414)
 
   Reads a signed integer that fits inside a signed char
 
   **Call shape [`cmp_read_char`](../../docs/core_catalog/bindings/document.lm2#L1414):**
 
   ```lm2
-  document\binary\cmp\cmp_read_char(input_ctx input_c)
+  document.binary\cmp\cmp_read_char(input_ctx input_c)
   ```
 
   **C implementation:** [cmp.c:1862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1862)
@@ -7165,14 +7165,14 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_read_long`](../../docs/core_catalog/bindings/document.lm2#L1386)
+- [`document.binary\cmp_read_long`](../../docs/core_catalog/bindings/document.lm2#L1386)
 
   Reads a signed integer that fits inside a signed long
 
   **Call shape [`cmp_read_long`](../../docs/core_catalog/bindings/document.lm2#L1386):**
 
   ```lm2
-  document\binary\cmp\cmp_read_long(input_ctx input_d)
+  document.binary\cmp\cmp_read_long(input_ctx input_d)
   ```
 
   **C implementation:** [cmp.c:1958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1958)
@@ -7185,12 +7185,12 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_read_nfix`](../../docs/core_catalog/bindings/document.lm2#L1422)
+- [`document.binary\cmp_read_nfix`](../../docs/core_catalog/bindings/document.lm2#L1422)
 
   **Call shape [`cmp_read_nfix`](../../docs/core_catalog/bindings/document.lm2#L1422):**
 
   ```lm2
-  document\binary\cmp\cmp_read_nfix(input_ctx input_c)
+  document.binary\cmp\cmp_read_nfix(input_ctx input_c)
   ```
 
   **C implementation:** [cmp.c:1770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1770)
@@ -7203,14 +7203,14 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_read_object`](../../docs/core_catalog/bindings/document.lm2#L1188)
+- [`document.binary\cmp_read_object`](../../docs/core_catalog/bindings/document.lm2#L1188)
 
   Reads an object from the backend
 
   **Call shape [`cmp_read_object`](../../docs/core_catalog/bindings/document.lm2#L1188):**
 
   ```lm2
-  document\binary\cmp\cmp_read_object(input_ctx input_obj)
+  document.binary\cmp\cmp_read_object(input_ctx input_obj)
   ```
 
   **C implementation:** [cmp.c:2701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2701)
@@ -7223,12 +7223,12 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_read_pfix`](../../docs/core_catalog/bindings/document.lm2#L1806)
+- [`document.binary\cmp_read_pfix`](../../docs/core_catalog/bindings/document.lm2#L1806)
 
   **Call shape [`cmp_read_pfix`](../../docs/core_catalog/bindings/document.lm2#L1806):**
 
   ```lm2
-  document\binary\cmp\cmp_read_pfix(input_ctx input_c)
+  document.binary\cmp\cmp_read_pfix(input_ctx input_c)
   ```
 
   **C implementation:** [cmp.c:1755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1755)
@@ -7241,12 +7241,12 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_read_sfix`](../../docs/core_catalog/bindings/document.lm2#L1438)
+- [`document.binary\cmp_read_sfix`](../../docs/core_catalog/bindings/document.lm2#L1438)
 
   **Call shape [`cmp_read_sfix`](../../docs/core_catalog/bindings/document.lm2#L1438):**
 
   ```lm2
-  document\binary\cmp\cmp_read_sfix(input_ctx input_c)
+  document.binary\cmp\cmp_read_sfix(input_ctx input_c)
   ```
 
   **C implementation:** [cmp.c:1785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1785)
@@ -7259,14 +7259,14 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_read_short`](../../docs/core_catalog/bindings/document.lm2#L1339)
+- [`document.binary\cmp_read_short`](../../docs/core_catalog/bindings/document.lm2#L1339)
 
   Reads a signed integer that fits inside a signed short
 
   **Call shape [`cmp_read_short`](../../docs/core_catalog/bindings/document.lm2#L1339):**
 
   ```lm2
-  document\binary\cmp\cmp_read_short(input_ctx input_s)
+  document.binary\cmp\cmp_read_short(input_ctx input_s)
   ```
 
   **C implementation:** [cmp.c:1888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1888)
@@ -7279,14 +7279,14 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_read_uchar`](../../docs/core_catalog/bindings/document.lm2#L1823)
+- [`document.binary\cmp_read_uchar`](../../docs/core_catalog/bindings/document.lm2#L1823)
 
   Reads an unsigned integer that fits inside an unsigned char
 
   **Call shape [`cmp_read_uchar`](../../docs/core_catalog/bindings/document.lm2#L1823):**
 
   ```lm2
-  document\binary\cmp\cmp_read_uchar(input_ctx input_c)
+  document.binary\cmp\cmp_read_uchar(input_ctx input_c)
   ```
 
   **C implementation:** [cmp.c:2070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2070)
@@ -7299,12 +7299,12 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_read_ufix`](../../docs/core_catalog/bindings/document.lm2#L1831)
+- [`document.binary\cmp_read_ufix`](../../docs/core_catalog/bindings/document.lm2#L1831)
 
   **Call shape [`cmp_read_ufix`](../../docs/core_catalog/bindings/document.lm2#L1831):**
 
   ```lm2
-  document\binary\cmp\cmp_read_ufix(input_ctx input_c)
+  document.binary\cmp\cmp_read_ufix(input_ctx input_c)
   ```
 
   **C implementation:** [cmp.c:2006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2006)
@@ -7317,14 +7317,14 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_read_ulong`](../../docs/core_catalog/bindings/document.lm2#L1778)
+- [`document.binary\cmp_read_ulong`](../../docs/core_catalog/bindings/document.lm2#L1778)
 
   Reads an unsigned integer that fits inside an unsigned long
 
   **Call shape [`cmp_read_ulong`](../../docs/core_catalog/bindings/document.lm2#L1778):**
 
   ```lm2
-  document\binary\cmp\cmp_read_ulong(input_ctx input_u)
+  document.binary\cmp\cmp_read_ulong(input_ctx input_u)
   ```
 
   **C implementation:** [cmp.c:2175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2175)
@@ -7337,14 +7337,14 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_read_ushort`](../../docs/core_catalog/bindings/document.lm2#L1681)
+- [`document.binary\cmp_read_ushort`](../../docs/core_catalog/bindings/document.lm2#L1681)
 
   Reads an unsigned integer that fits inside an unsigned short
 
   **Call shape [`cmp_read_ushort`](../../docs/core_catalog/bindings/document.lm2#L1681):**
 
   ```lm2
-  document\binary\cmp\cmp_read_ushort(input_ctx input_s)
+  document.binary\cmp\cmp_read_ushort(input_ctx input_s)
   ```
 
   **C implementation:** [cmp.c:2096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2096)
@@ -7357,14 +7357,14 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_discard`](../../docs/core_catalog/bindings/document.lm2#L6428)
+- [`document.binary\mpack_discard`](../../docs/core_catalog/bindings/document.lm2#L6428)
 
   Reads and discards the next object. This will read and discard all contained data as well if it is a compound type.
 
   **Call shape [`mpack_discard`](../../docs/core_catalog/bindings/document.lm2#L6428):**
 
   ```lm2
-  document\binary\mpack\mpack_discard(input_reader)
+  document.binary\mpack\mpack_discard(input_reader)
   ```
 
   **C implementation:** [mpack-reader.c:991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-991)
@@ -7377,14 +7377,14 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_done_array`](../../docs/core_catalog/bindings/document.lm2#L6434)
+- [`document.binary\mpack_done_array`](../../docs/core_catalog/bindings/document.lm2#L6434)
 
   Finishes reading an array.
 
   **Call shape [`mpack_done_array`](../../docs/core_catalog/bindings/document.lm2#L6434):**
 
   ```lm2
-  document\binary\mpack\mpack_done_array(input_reader)
+  document.binary\mpack\mpack_done_array(input_reader)
   ```
 
   <details>
@@ -7404,14 +7404,14 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\binary\mpack_done_map`](../../docs/core_catalog/bindings/document.lm2#L6452)
+- [`document.binary\mpack_done_map`](../../docs/core_catalog/bindings/document.lm2#L6452)
 
   mpack_done_map(mpack_reader_t* reader)
 
   **Call shape [`mpack_done_map`](../../docs/core_catalog/bindings/document.lm2#L6452):**
 
   ```lm2
-  document\binary\mpack\mpack_done_map(input_reader)
+  document.binary\mpack\mpack_done_map(input_reader)
   ```
 
   <details>
@@ -7433,14 +7433,14 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\mpack_done_type`](../../docs/core_catalog/bindings/document.lm2#L4059)
+- [`document.binary\mpack_done_type`](../../docs/core_catalog/bindings/document.lm2#L4059)
 
   Finishes reading the given type.
 
   **Call shape [`mpack_done_type`](../../docs/core_catalog/bindings/document.lm2#L4059):**
 
   ```lm2
-  document\binary\mpack\mpack_done_type(input_reader input_type)
+  document.binary\mpack\mpack_done_type(input_reader input_type)
   ```
 
   <details>
@@ -7463,7 +7463,7 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_expect_enum`](../../docs/core_catalog/bindings/document.lm2#L3726)
+- [`document.binary\mpack_expect_enum`](../../docs/core_catalog/bindings/document.lm2#L3726)
 
   Expects a string matching one of the strings in the given array, returning its array index.
 
@@ -7481,7 +7481,7 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   **Call shape [`mpack_expect_enum`](../../docs/core_catalog/bindings/document.lm2#L3726):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_enum(input_reader input_strings input_count)
+  document.binary\mpack\mpack_expect_enum(input_reader input_strings input_count)
   ```
 
   <details>
@@ -7515,7 +7515,7 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_expect_enum_optional`](../../docs/core_catalog/bindings/document.lm2#L3736)
+- [`document.binary\mpack_expect_enum_optional`](../../docs/core_catalog/bindings/document.lm2#L3736)
 
   Expects a string matching one of the strings in the given array returning its array index, or `count` if no strings match.
 
@@ -7534,7 +7534,7 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   **Call shape [`mpack_expect_enum_optional`](../../docs/core_catalog/bindings/document.lm2#L3736):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_enum_optional(input_reader input_strings input_count)
+  document.binary\mpack\mpack_expect_enum_optional(input_reader input_strings input_count)
   ```
 
   <details>
@@ -7567,14 +7567,14 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_expect_false`](../../docs/core_catalog/bindings/document.lm2#L6464)
+- [`document.binary\mpack_expect_false`](../../docs/core_catalog/bindings/document.lm2#L6464)
 
   Reads a boolean, raising `mpack_error_type` if its value is not `false.`
 
   **Call shape [`mpack_expect_false`](../../docs/core_catalog/bindings/document.lm2#L6464):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_false(input_reader)
+  document.binary\mpack\mpack_expect_false(input_reader)
   ```
 
   **C implementation:** [mpack-expect.c:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-339)
@@ -7587,14 +7587,14 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_expect_i16`](../../docs/core_catalog/bindings/document.lm2#L6223)
+- [`document.binary\mpack_expect_i16`](../../docs/core_catalog/bindings/document.lm2#L6223)
 
   Reads a 16-bit signed integer.
 
   **Call shape [`mpack_expect_i16`](../../docs/core_catalog/bindings/document.lm2#L6223):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_i16(input_reader)
+  document.binary\mpack\mpack_expect_i16(input_reader)
   ```
 
   <details>
@@ -7617,14 +7617,14 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_expect_i16_max`](../../docs/core_catalog/bindings/document.lm2#L3834)
+- [`document.binary\mpack_expect_i16_max`](../../docs/core_catalog/bindings/document.lm2#L3834)
 
   Reads a 16-bit signed integer, ensuring that it is at least zero and at most `max_value.`
 
   **Call shape [`mpack_expect_i16_max`](../../docs/core_catalog/bindings/document.lm2#L3834):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_i16_max(input_reader input_max_value)
+  document.binary\mpack\mpack_expect_i16_max(input_reader input_max_value)
   ```
 
   <details>
@@ -7647,14 +7647,14 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_expect_i16_range`](../../docs/core_catalog/bindings/document.lm2#L3848)
+- [`document.binary\mpack_expect_i16_range`](../../docs/core_catalog/bindings/document.lm2#L3848)
 
   Reads a 16-bit signed integer, ensuring that it falls within the given range.
 
   **Call shape [`mpack_expect_i16_range`](../../docs/core_catalog/bindings/document.lm2#L3848):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_i16_range(input_reader input_min_value input_max_value)
+  document.binary\mpack\mpack_expect_i16_range(input_reader input_min_value input_max_value)
   ```
 
   <details>
@@ -7677,14 +7677,14 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_expect_i32`](../../docs/core_catalog/bindings/document.lm2#L6233)
+- [`document.binary\mpack_expect_i32`](../../docs/core_catalog/bindings/document.lm2#L6233)
 
   Reads a 32-bit signed integer.
 
   **Call shape [`mpack_expect_i32`](../../docs/core_catalog/bindings/document.lm2#L6233):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_i32(input_reader)
+  document.binary\mpack\mpack_expect_i32(input_reader)
   ```
 
   <details>
@@ -7707,14 +7707,14 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_expect_i32_max`](../../docs/core_catalog/bindings/document.lm2#L3861)
+- [`document.binary\mpack_expect_i32_max`](../../docs/core_catalog/bindings/document.lm2#L3861)
 
   Reads a 32-bit signed integer, ensuring that it is at least zero and at most `max_value.`
 
   **Call shape [`mpack_expect_i32_max`](../../docs/core_catalog/bindings/document.lm2#L3861):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_i32_max(input_reader input_max_value)
+  document.binary\mpack\mpack_expect_i32_max(input_reader input_max_value)
   ```
 
   <details>
@@ -7737,14 +7737,14 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_expect_i32_range`](../../docs/core_catalog/bindings/document.lm2#L3875)
+- [`document.binary\mpack_expect_i32_range`](../../docs/core_catalog/bindings/document.lm2#L3875)
 
   Reads a 32-bit signed integer, ensuring that it falls within the given range.
 
   **Call shape [`mpack_expect_i32_range`](../../docs/core_catalog/bindings/document.lm2#L3875):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_i32_range(input_reader input_min_value input_max_value)
+  document.binary\mpack\mpack_expect_i32_range(input_reader input_min_value input_max_value)
   ```
 
   <details>
@@ -7767,14 +7767,14 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_expect_i64`](../../docs/core_catalog/bindings/document.lm2#L6243)
+- [`document.binary\mpack_expect_i64`](../../docs/core_catalog/bindings/document.lm2#L6243)
 
   Reads a 64-bit signed integer.
 
   **Call shape [`mpack_expect_i64`](../../docs/core_catalog/bindings/document.lm2#L6243):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_i64(input_reader)
+  document.binary\mpack\mpack_expect_i64(input_reader)
   ```
 
   <details>
@@ -7797,14 +7797,14 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_expect_i64_max`](../../docs/core_catalog/bindings/document.lm2#L3888)
+- [`document.binary\mpack_expect_i64_max`](../../docs/core_catalog/bindings/document.lm2#L3888)
 
   Reads a 64-bit signed integer, ensuring that it is at least zero and at most `max_value.`
 
   **Call shape [`mpack_expect_i64_max`](../../docs/core_catalog/bindings/document.lm2#L3888):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_i64_max(input_reader input_max_value)
+  document.binary\mpack\mpack_expect_i64_max(input_reader input_max_value)
   ```
 
   <details>
@@ -7827,14 +7827,14 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_expect_i64_range`](../../docs/core_catalog/bindings/document.lm2#L3913)
+- [`document.binary\mpack_expect_i64_range`](../../docs/core_catalog/bindings/document.lm2#L3913)
 
   Reads a 64-bit signed integer, ensuring that it falls within the given range.
 
   **Call shape [`mpack_expect_i64_range`](../../docs/core_catalog/bindings/document.lm2#L3913):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_i64_range(input_reader input_min_value input_max_value)
+  document.binary\mpack\mpack_expect_i64_range(input_reader input_min_value input_max_value)
   ```
 
   <details>
@@ -7857,14 +7857,14 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_expect_i8`](../../docs/core_catalog/bindings/document.lm2#L6259)
+- [`document.binary\mpack_expect_i8`](../../docs/core_catalog/bindings/document.lm2#L6259)
 
   Reads an 8-bit signed integer.
 
   **Call shape [`mpack_expect_i8`](../../docs/core_catalog/bindings/document.lm2#L6259):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_i8(input_reader)
+  document.binary\mpack\mpack_expect_i8(input_reader)
   ```
 
   <details>
@@ -7887,14 +7887,14 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_expect_i8_max`](../../docs/core_catalog/bindings/document.lm2#L3926)
+- [`document.binary\mpack_expect_i8_max`](../../docs/core_catalog/bindings/document.lm2#L3926)
 
   Reads an 8-bit signed integer, ensuring that it is at least zero and at most `max_value.`
 
   **Call shape [`mpack_expect_i8_max`](../../docs/core_catalog/bindings/document.lm2#L3926):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_i8_max(input_reader input_max_value)
+  document.binary\mpack\mpack_expect_i8_max(input_reader input_max_value)
   ```
 
   <details>
@@ -7917,14 +7917,14 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_expect_i8_range`](../../docs/core_catalog/bindings/document.lm2#L3940)
+- [`document.binary\mpack_expect_i8_range`](../../docs/core_catalog/bindings/document.lm2#L3940)
 
   Reads an 8-bit signed integer, ensuring that it falls within the given range.
 
   **Call shape [`mpack_expect_i8_range`](../../docs/core_catalog/bindings/document.lm2#L3940):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_i8_range(input_reader input_min_value input_max_value)
+  document.binary\mpack\mpack_expect_i8_range(input_reader input_min_value input_max_value)
   ```
 
   <details>
@@ -7947,7 +7947,7 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_Finish`](../../docs/core_catalog/bindings/document.lm2#L13913)
+- [`document.binary\QCBORDecode_Finish`](../../docs/core_catalog/bindings/document.lm2#L13913)
 
   Check that a decode completed successfully.
 
@@ -7966,7 +7966,7 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   **Call shape [`QCBORDecode_Finish`](../../docs/core_catalog/bindings/document.lm2#L13913):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_Finish(input_pCtx)
+  document.binary\qcbor\QCBORDecode_Finish(input_pCtx)
   ```
 
   <details>
@@ -8008,7 +8008,7 @@ The tag number is 1000. An application can use the tag to decide how to interpre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\QCBORDecode_PartialFinish`](../../docs/core_catalog/bindings/document.lm2#L10621)
+- [`document.binary\QCBORDecode_PartialFinish`](../../docs/core_catalog/bindings/document.lm2#L10621)
 
   Return number of bytes consumed so far.
 
@@ -8033,7 +8033,7 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   **Call shape [`QCBORDecode_PartialFinish`](../../docs/core_catalog/bindings/document.lm2#L10621):**
 
   ```lm2
-  document\binary\qcbor\QCBORDecode_PartialFinish(input_pCtx input_puConsumed)
+  document.binary\qcbor\QCBORDecode_PartialFinish(input_pCtx input_puConsumed)
   ```
 
   <details>

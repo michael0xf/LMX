@@ -15,7 +15,7 @@ CheckAudioHeader:
     return: native_bool
     run:
         length :int 8
-        return: audio\jo_mp1\jo_read_mp1(data length samples sampleCount rate channels)
+        return: audio.jo_mp1\jo_read_mp1(data length samples sampleCount rate channels)
 ```
 
 Декодер отвергает заголовок Layer I и обнуляет число отсчётов. Двух начальных байтов недостаточно для распознавания кадра.
@@ -61,7 +61,7 @@ extern bool jo_read_mp1 ( const void * input , int inputSize , short ** output ,
 **Форма вызова [`jo_read_mp1`](../audio.lm2#L39568):**
 
 ```lm2
-audio\jo_mp1\jo_read_mp1(input_input input_inputSize input_output input_outputSize input_hz input_channels)
+audio.jo_mp1\jo_read_mp1(input_input input_inputSize input_output input_outputSize input_hz input_channels)
 ```
 
 <details>
@@ -105,7 +105,7 @@ MoreSystemsMp1SilentFrame:
             count := 0
             rate := 0
             channels := 0
-        Standard\assert(audio\jo_mp1\jo_read_mp1(@frame[0] 136 @pcm @count @rate @channels))
+        Standard\assert(audio.jo_mp1\jo_read_mp1(@frame[0] 136 @pcm @count @rate @channels))
         Standard\assert(pcm != 0 && count = 768 && rate = 44100 && channels = 2)
         i :int 0
         while: i < count

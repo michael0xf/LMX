@@ -14,7 +14,7 @@ ModbusChecksum:
     return: uint16_t
     run:
         length :uint32_t 9
-        return: net\modbus\nanomodbus\nmbs_crc_calc(digits length context)
+        return: net.modbus\nanomodbus\nmbs_crc_calc(digits length context)
 ```
 
 В принятом библиотекой порядке байтов результат равен 14155. При сравнении с другой реализацией сначала согласуйте порядок байтов.
@@ -55,7 +55,7 @@ void nmbs_callbacks_create ( nmbs_callbacks * callbacks )
 **Форма вызова [`nmbs_callbacks_create`](../net.lm2#L26865):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_callbacks_create(input_callbacks)
+net.modbus\nanomodbus\nmbs_callbacks_create(input_callbacks)
 ```
 
 **Реализация C:** [nanomodbus.c:1895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-1895)
@@ -88,7 +88,7 @@ nmbs_error nmbs_client_create ( nmbs_t * nmbs , const nmbs_platform_conf * platf
 **Форма вызова [`nmbs_client_create`](../net.lm2#L26547):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_client_create(input_nmbs input_platform_conf)
+net.modbus\nanomodbus\nmbs_client_create(input_nmbs input_platform_conf)
 ```
 
 **Реализация C:** [nanomodbus.c:1961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-1961)
@@ -122,7 +122,7 @@ uint16_t nmbs_crc_calc ( const uint8_t * data , uint32_t length , void * arg )
 **Форма вызова [`nmbs_crc_calc`](../net.lm2#L26453):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_crc_calc(input_data input_length input_arg)
+net.modbus\nanomodbus\nmbs_crc_calc(input_data input_length input_arg)
 ```
 
 **Реализация C:** [nanomodbus.c:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-281)
@@ -144,10 +144,10 @@ MoreSystemsModbusCrc:
     return: int
     run:
         request :[]uchar [1 3 0 0 0 10]
-        crc :ushort net\modbus\nanomodbus\nmbs_crc_calc(@request[0] 6 0)
+        crc :ushort net.modbus\nanomodbus\nmbs_crc_calc(@request[0] 6 0)
         Standard\assert(crc = 0xc5cd)
         request[5] := 11
-        Standard\assert(net\modbus\nanomodbus\nmbs_crc_calc(@request[0] 6 0) != crc)
+        Standard\assert(net.modbus\nanomodbus\nmbs_crc_calc(@request[0] 6 0) != crc)
         Standard\puts("Modbus request CRC = C5 CD")
         return: 0
 ```
@@ -177,7 +177,7 @@ void nmbs_platform_conf_create ( nmbs_platform_conf * platform_conf )
 **Форма вызова [`nmbs_platform_conf_create`](../net.lm2#L26875):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_platform_conf_create(input_platform_conf)
+net.modbus\nanomodbus\nmbs_platform_conf_create(input_platform_conf)
 ```
 
 **Реализация C:** [nanomodbus.c:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-262)
@@ -212,7 +212,7 @@ nmbs_error nmbs_read_coils ( nmbs_t * nmbs , uint16_t address , uint16_t quantit
 **Форма вызова [`nmbs_read_coils`](../net.lm2#L26665):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_read_coils(input_nmbs input_address input_quantity input_coils_out)
+net.modbus\nanomodbus\nmbs_read_coils(input_nmbs input_address input_quantity input_coils_out)
 ```
 
 **Реализация C:** [nanomodbus.c:1989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-1989)
@@ -247,7 +247,7 @@ nmbs_error nmbs_read_device_identification ( nmbs_t * nmbs , uint8_t object_id ,
 **Форма вызова [`nmbs_read_device_identification`](../net.lm2#L26798):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_read_device_identification(input_nmbs input_object_id input_buffer input_buffer_length)
+net.modbus\nanomodbus\nmbs_read_device_identification(input_nmbs input_object_id input_buffer input_buffer_length)
 ```
 
 **Реализация C:** [nanomodbus.c:2357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2357)
@@ -283,7 +283,7 @@ nmbs_error nmbs_read_device_identification_basic ( nmbs_t * nmbs , char * vendor
 **Форма вызова [`nmbs_read_device_identification_basic`](../net.lm2#L26532):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_read_device_identification_basic(input_nmbs input_vendor_name input_product_code input_major_minor_revision input_buffers_length)
+net.modbus\nanomodbus\nmbs_read_device_identification_basic(input_nmbs input_vendor_name input_product_code input_major_minor_revision input_buffers_length)
 ```
 
 **Реализация C:** [nanomodbus.c:2249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2249)
@@ -321,7 +321,7 @@ nmbs_error nmbs_read_device_identification_extended ( nmbs_t * nmbs , uint8_t ob
 **Форма вызова [`nmbs_read_device_identification_extended`](../net.lm2#L26843):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_read_device_identification_extended(input_nmbs input_object_id_start input_ids input_buffers input_ids_length input_buffer_length input_objects_count_out)
+net.modbus\nanomodbus\nmbs_read_device_identification_extended(input_nmbs input_object_id_start input_ids input_buffers input_ids_length input_buffer_length input_objects_count_out)
 ```
 
 **Реализация C:** [nanomodbus.c:2321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2321)
@@ -358,7 +358,7 @@ nmbs_error nmbs_read_device_identification_regular ( nmbs_t * nmbs , char * vend
 **Форма вызова [`nmbs_read_device_identification_regular`](../net.lm2#L26513):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_read_device_identification_regular(input_nmbs input_vendor_url input_product_name input_model_name input_user_application_name input_buffers_length)
+net.modbus\nanomodbus\nmbs_read_device_identification_regular(input_nmbs input_vendor_url input_product_name input_model_name input_user_application_name input_buffers_length)
 ```
 
 **Реализация C:** [nanomodbus.c:2285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2285)
@@ -393,7 +393,7 @@ nmbs_error nmbs_read_discrete_inputs ( nmbs_t * nmbs , uint16_t address , uint16
 **Форма вызова [`nmbs_read_discrete_inputs`](../net.lm2#L26681):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_read_discrete_inputs(input_nmbs input_address input_quantity input_inputs_out)
+net.modbus\nanomodbus\nmbs_read_discrete_inputs(input_nmbs input_address input_quantity input_inputs_out)
 ```
 
 **Реализация C:** [nanomodbus.c:1994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-1994)
@@ -429,7 +429,7 @@ nmbs_error nmbs_read_file_record ( nmbs_t * nmbs , uint16_t file_number , uint16
 **Форма вызова [`nmbs_read_file_record`](../net.lm2#L26727):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_read_file_record(input_nmbs input_file_number input_record_number input_registers input_count)
+net.modbus\nanomodbus\nmbs_read_file_record(input_nmbs input_file_number input_record_number input_registers input_count)
 ```
 
 **Реализация C:** [nanomodbus.c:2141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2141)
@@ -464,7 +464,7 @@ nmbs_error nmbs_read_holding_registers ( nmbs_t * nmbs , uint16_t address , uint
 **Форма вызова [`nmbs_read_holding_registers`](../net.lm2#L26698):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_read_holding_registers(input_nmbs input_address input_quantity input_registers_out)
+net.modbus\nanomodbus\nmbs_read_holding_registers(input_nmbs input_address input_quantity input_registers_out)
 ```
 
 **Реализация C:** [nanomodbus.c:2021](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2021)
@@ -499,7 +499,7 @@ nmbs_error nmbs_read_input_registers ( nmbs_t * nmbs , uint16_t address , uint16
 **Форма вызова [`nmbs_read_input_registers`](../net.lm2#L26708):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_read_input_registers(input_nmbs input_address input_quantity input_registers_out)
+net.modbus\nanomodbus\nmbs_read_input_registers(input_nmbs input_address input_quantity input_registers_out)
 ```
 
 **Реализация C:** [nanomodbus.c:2026](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2026)
@@ -537,7 +537,7 @@ nmbs_error nmbs_read_write_registers ( nmbs_t * nmbs , uint16_t read_address , u
 **Форма вызова [`nmbs_read_write_registers`](../net.lm2#L26749):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_read_write_registers(input_nmbs input_read_address input_read_quantity input_registers_out input_write_address input_write_quantity input_registers)
+net.modbus\nanomodbus\nmbs_read_write_registers(input_nmbs input_read_address input_read_quantity input_registers_out input_write_address input_write_quantity input_registers)
 ```
 
 **Реализация C:** [nanomodbus.c:2206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2206)
@@ -571,7 +571,7 @@ nmbs_error nmbs_receive_raw_pdu_response ( nmbs_t * nmbs , uint8_t * data_out , 
 **Форма вызова [`nmbs_receive_raw_pdu_response`](../net.lm2#L26564):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_receive_raw_pdu_response(input_nmbs input_data_out input_data_out_len)
+net.modbus\nanomodbus\nmbs_receive_raw_pdu_response(input_nmbs input_data_out input_data_out_len)
 ```
 
 <a id="worked-capi_c6ee27c00e06ebbe"></a>
@@ -581,12 +581,12 @@ net\modbus\nanomodbus\nmbs_receive_raw_pdu_response(input_nmbs input_data_out in
 
 ```lm2
 ReadNmbsReceiveRawPduResponse:
-    nmbs :@net\modbus\nanomodbus\nmbs_t
+    nmbs :@net.modbus\nanomodbus\nmbs_t
     data_out :@uint8_t
     data_out_len :uint8_t
-    return: net\modbus\nanomodbus\nmbs_error
+    return: net.modbus\nanomodbus\nmbs_error
     run:
-        return: net\modbus\nanomodbus\nmbs_receive_raw_pdu_response(nmbs data_out data_out_len)
+        return: net.modbus\nanomodbus\nmbs_receive_raw_pdu_response(nmbs data_out data_out_len)
 ```
 
 При вызове `run` получим значение типа `nmbs_error`. Его можно передать следующему методу с таким же типом входа.
@@ -623,7 +623,7 @@ nmbs_error nmbs_send_raw_pdu ( nmbs_t * nmbs , uint8_t fc , const uint8_t * data
 **Форма вызова [`nmbs_send_raw_pdu`](../net.lm2#L26779):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_send_raw_pdu(input_nmbs input_fc input_data input_data_len)
+net.modbus\nanomodbus\nmbs_send_raw_pdu(input_nmbs input_fc input_data input_data_len)
 ```
 
 **Реализация C:** [nanomodbus.c:2376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2376)
@@ -658,7 +658,7 @@ nmbs_error nmbs_server_create ( nmbs_t * nmbs , uint8_t address_rtu , const nmbs
 **Форма вызова [`nmbs_server_create`](../net.lm2#L26818):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_server_create(input_nmbs input_address_rtu input_platform_conf input_callbacks)
+net.modbus\nanomodbus\nmbs_server_create(input_nmbs input_address_rtu input_platform_conf input_callbacks)
 ```
 
 **Реализация C:** [nanomodbus.c:1901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-1901)
@@ -690,7 +690,7 @@ nmbs_error nmbs_server_poll ( nmbs_t * nmbs )
 **Форма вызова [`nmbs_server_poll`](../net.lm2#L26889):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_server_poll(input_nmbs)
+net.modbus\nanomodbus\nmbs_server_poll(input_nmbs)
 ```
 
 **Реализация C:** [nanomodbus.c:1920](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-1920)
@@ -721,7 +721,7 @@ void nmbs_set_byte_timeout ( nmbs_t * nmbs , int32_t timeout_ms )
 **Форма вызова [`nmbs_set_byte_timeout`](../net.lm2#L26465):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_set_byte_timeout(input_nmbs input_timeout_ms)
+net.modbus\nanomodbus\nmbs_set_byte_timeout(input_nmbs input_timeout_ms)
 ```
 
 **Реализация C:** [nanomodbus.c:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-257)
@@ -752,7 +752,7 @@ void nmbs_set_callbacks_arg ( nmbs_t * nmbs , void * arg )
 **Форма вызова [`nmbs_set_callbacks_arg`](../net.lm2#L26486):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_set_callbacks_arg(input_nmbs input_arg)
+net.modbus\nanomodbus\nmbs_set_callbacks_arg(input_nmbs input_arg)
 ```
 
 **Реализация C:** [nanomodbus.c:1954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-1954)
@@ -783,7 +783,7 @@ void nmbs_set_destination_rtu_address ( nmbs_t * nmbs , uint8_t address )
 **Форма вызова [`nmbs_set_destination_rtu_address`](../net.lm2#L26761):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_set_destination_rtu_address(input_nmbs input_address)
+net.modbus\nanomodbus\nmbs_set_destination_rtu_address(input_nmbs input_address)
 ```
 
 **Реализация C:** [nanomodbus.c:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-271)
@@ -814,7 +814,7 @@ void nmbs_set_platform_arg ( nmbs_t * nmbs , void * arg )
 **Форма вызова [`nmbs_set_platform_arg`](../net.lm2#L26493):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_set_platform_arg(input_nmbs input_arg)
+net.modbus\nanomodbus\nmbs_set_platform_arg(input_nmbs input_arg)
 ```
 
 **Реализация C:** [nanomodbus.c:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-276)
@@ -845,7 +845,7 @@ void nmbs_set_read_timeout ( nmbs_t * nmbs , int32_t timeout_ms )
 **Форма вызова [`nmbs_set_read_timeout`](../net.lm2#L26474):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_set_read_timeout(input_nmbs input_timeout_ms)
+net.modbus\nanomodbus\nmbs_set_read_timeout(input_nmbs input_timeout_ms)
 ```
 
 **Реализация C:** [nanomodbus.c:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-252)
@@ -877,7 +877,7 @@ const char * nmbs_strerror ( nmbs_error error )
 **Форма вызова [`nmbs_strerror`](../net.lm2#L26855):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_strerror(input_error)
+net.modbus\nanomodbus\nmbs_strerror(input_error)
 ```
 
 <a id="worked-capi_3ba89788dff69a56"></a>
@@ -886,7 +886,7 @@ net\modbus\nanomodbus\nmbs_strerror(input_error)
 Сохраним адрес, возвращённый `nmbs_strerror`, и проверим его перед обращением к данным.
 
 ```lm2
-const: address :@char net\modbus\nanomodbus\nmbs_strerror(givenError)
+const: address :@char net.modbus\nanomodbus\nmbs_strerror(givenError)
 hasAddress :int (address != 0)
 ```
 
@@ -925,7 +925,7 @@ nmbs_error nmbs_write_file_record ( nmbs_t * nmbs , uint16_t file_number , uint1
 **Форма вызова [`nmbs_write_file_record`](../net.lm2#L26648):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_write_file_record(input_nmbs input_file_number input_record_number input_registers input_count)
+net.modbus\nanomodbus\nmbs_write_file_record(input_nmbs input_file_number input_record_number input_registers input_count)
 ```
 
 **Реализация C:** [nanomodbus.c:2171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2171)
@@ -960,7 +960,7 @@ nmbs_error nmbs_write_multiple_coils ( nmbs_t * nmbs , uint16_t address , uint16
 **Форма вызова [`nmbs_write_multiple_coils`](../net.lm2#L26612):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_write_multiple_coils(input_nmbs input_address input_quantity input_coils)
+net.modbus\nanomodbus\nmbs_write_multiple_coils(input_nmbs input_address input_quantity input_coils)
 ```
 
 **Реализация C:** [nanomodbus.c:2073](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2073)
@@ -995,7 +995,7 @@ nmbs_error nmbs_write_multiple_registers ( nmbs_t * nmbs , uint16_t address , ui
 **Форма вызова [`nmbs_write_multiple_registers`](../net.lm2#L26629):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_write_multiple_registers(input_nmbs input_address input_quantity input_registers)
+net.modbus\nanomodbus\nmbs_write_multiple_registers(input_nmbs input_address input_quantity input_registers)
 ```
 
 **Реализация C:** [nanomodbus.c:2107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2107)
@@ -1029,7 +1029,7 @@ nmbs_error nmbs_write_single_coil ( nmbs_t * nmbs , uint16_t address , bool valu
 **Форма вызова [`nmbs_write_single_coil`](../net.lm2#L26580):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_write_single_coil(input_nmbs input_address input_value)
+net.modbus\nanomodbus\nmbs_write_single_coil(input_nmbs input_address input_value)
 ```
 
 <a id="worked-capi_429f92611ca5076b"></a>
@@ -1039,12 +1039,12 @@ net\modbus\nanomodbus\nmbs_write_single_coil(input_nmbs input_address input_valu
 
 ```lm2
 ReadNmbsWriteSingleCoil:
-    nmbs :@net\modbus\nanomodbus\nmbs_t
+    nmbs :@net.modbus\nanomodbus\nmbs_t
     address :uint16_t
     givenValue :native_bool
-    return: net\modbus\nanomodbus\nmbs_error
+    return: net.modbus\nanomodbus\nmbs_error
     run:
-        return: net\modbus\nanomodbus\nmbs_write_single_coil(nmbs address givenValue)
+        return: net.modbus\nanomodbus\nmbs_write_single_coil(nmbs address givenValue)
 ```
 
 При вызове `run` получим значение типа `nmbs_error`. Его можно передать следующему методу с таким же типом входа.
@@ -1080,7 +1080,7 @@ nmbs_error nmbs_write_single_register ( nmbs_t * nmbs , uint16_t address , uint1
 **Форма вызова [`nmbs_write_single_register`](../net.lm2#L26595):**
 
 ```lm2
-net\modbus\nanomodbus\nmbs_write_single_register(input_nmbs input_address input_value)
+net.modbus\nanomodbus\nmbs_write_single_register(input_nmbs input_address input_value)
 ```
 
 **Реализация C:** [nanomodbus.c:2053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2053)

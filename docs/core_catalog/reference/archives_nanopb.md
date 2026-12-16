@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/archives_nanopb.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\binary](../bindings/document.lm2#L7788).
+Адаптеры: [document.binary](../bindings/document.lm2#L7788).
 
 Версия: `nanopb-0.4.9.3`.
 Записей: **212**; кандидатов вызова: **39**; scalar prototypes: **0**.
 
-Пакеты: `document\binary`.
+Пакеты: `document.binary`.
 CMake: `LMX::nanopb`.
 
 | Категория | Записи |

@@ -6,7 +6,7 @@ Nodes and elements — the LibDOM library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `document\dom`.
+Group: `document.dom`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -26,12 +26,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 | `list`, `length` | A collection, item index/name and length-result storage. Classes with n_classes is an array of the element’s class names. |
 | `node`, `new_child`, `old_child`, `other`, `ref_child`, `deep` | Nodes for insertion, replacement and comparison. Ref_child selects the position before an existing child; deep includes descendants in a copy. |
 
-- [`document\dom\dom_node_append_child`](../../docs/core_catalog/bindings/document.lm2#L35342)
+- [`document.dom\dom_node_append_child`](../../docs/core_catalog/bindings/document.lm2#L35342)
 
   **Call shape [`dom_node_append_child`](../../docs/core_catalog/bindings/document.lm2#L35342):**
 
   ```lm2
-  document\dom\libdom\dom_node_append_child(input_node input_new_child input_result)
+  document.dom\libdom\dom_node_append_child(input_node input_new_child input_result)
   ```
 
   **Implementation in header:** [node.h:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-368) · [LMX adapter: document.lm2:35331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35331)
@@ -44,12 +44,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_node_clone_node`](../../docs/core_catalog/bindings/document.lm2#L34986)
+- [`document.dom\dom_node_clone_node`](../../docs/core_catalog/bindings/document.lm2#L34986)
 
   **Call shape [`dom_node_clone_node`](../../docs/core_catalog/bindings/document.lm2#L34986):**
 
   ```lm2
-  document\dom\libdom\dom_node_clone_node(input_node input_deep input_result)
+  document.dom\libdom\dom_node_clone_node(input_node input_deep input_result)
   ```
 
   **Implementation in header:** [node.h:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-389) · [LMX adapter: document.lm2:34975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34975)
@@ -62,12 +62,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_node_get_attributes`](../../docs/core_catalog/bindings/document.lm2#L35289)
+- [`document.dom\dom_node_get_attributes`](../../docs/core_catalog/bindings/document.lm2#L35289)
 
   **Call shape [`dom_node_get_attributes`](../../docs/core_catalog/bindings/document.lm2#L35289):**
 
   ```lm2
-  document\dom\libdom\dom_node_get_attributes(input_node input_result)
+  document.dom\libdom\dom_node_get_attributes(input_node input_result)
   ```
 
   **Implementation in header:** [node.h:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-310) · [LMX adapter: document.lm2:35281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35281)
@@ -80,12 +80,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_node_get_base`](../../docs/core_catalog/bindings/document.lm2#L35219)
+- [`document.dom\dom_node_get_base`](../../docs/core_catalog/bindings/document.lm2#L35219)
 
   **Call shape [`dom_node_get_base`](../../docs/core_catalog/bindings/document.lm2#L35219):**
 
   ```lm2
-  document\dom\libdom\dom_node_get_base(input_node input_result)
+  document.dom\libdom\dom_node_get_base(input_node input_result)
   ```
 
   **Implementation in header:** [node.h:458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-458) · [LMX adapter: document.lm2:35211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35211)
@@ -98,12 +98,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_node_get_child_nodes`](../../docs/core_catalog/bindings/document.lm2#L35302)
+- [`document.dom\dom_node_get_child_nodes`](../../docs/core_catalog/bindings/document.lm2#L35302)
 
   **Call shape [`dom_node_get_child_nodes`](../../docs/core_catalog/bindings/document.lm2#L35302):**
 
   ```lm2
-  document\dom\libdom\dom_node_get_child_nodes(input_node input_result)
+  document.dom\libdom\dom_node_get_child_nodes(input_node input_result)
   ```
 
   **Implementation in header:** [node.h:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-260) · [LMX adapter: document.lm2:35294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35294)
@@ -116,12 +116,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_node_get_feature`](../../docs/core_catalog/bindings/document.lm2#L35092)
+- [`document.dom\dom_node_get_feature`](../../docs/core_catalog/bindings/document.lm2#L35092)
 
   **Call shape [`dom_node_get_feature`](../../docs/core_catalog/bindings/document.lm2#L35092):**
 
   ```lm2
-  document\dom\libdom\dom_node_get_feature(input_node input_feature input_version input_result)
+  document.dom\libdom\dom_node_get_feature(input_node input_feature input_version input_result)
   ```
 
   **Implementation in header:** [node.h:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-548) · [LMX adapter: document.lm2:35079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35079)
@@ -134,12 +134,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_node_get_first_child`](../../docs/core_catalog/bindings/document.lm2#L35174)
+- [`document.dom\dom_node_get_first_child`](../../docs/core_catalog/bindings/document.lm2#L35174)
 
   **Call shape [`dom_node_get_first_child`](../../docs/core_catalog/bindings/document.lm2#L35174):**
 
   ```lm2
-  document\dom\libdom\dom_node_get_first_child(input_node input_result)
+  document.dom\libdom\dom_node_get_first_child(input_node input_result)
   ```
 
   **Implementation in header:** [node.h:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-269) · [LMX adapter: document.lm2:35165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35165)
@@ -152,12 +152,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_node_get_last_child`](../../docs/core_catalog/bindings/document.lm2#L35182)
+- [`document.dom\dom_node_get_last_child`](../../docs/core_catalog/bindings/document.lm2#L35182)
 
   **Call shape [`dom_node_get_last_child`](../../docs/core_catalog/bindings/document.lm2#L35182):**
 
   ```lm2
-  document\dom\libdom\dom_node_get_last_child(input_node input_result)
+  document.dom\libdom\dom_node_get_last_child(input_node input_result)
   ```
 
   **Implementation in header:** [node.h:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-279) · [LMX adapter: document.lm2:35165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35165)
@@ -170,12 +170,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_node_get_local_name`](../../docs/core_catalog/bindings/document.lm2#L35226)
+- [`document.dom\dom_node_get_local_name`](../../docs/core_catalog/bindings/document.lm2#L35226)
 
   **Call shape [`dom_node_get_local_name`](../../docs/core_catalog/bindings/document.lm2#L35226):**
 
   ```lm2
-  document\dom\libdom\dom_node_get_local_name(input_node input_result)
+  document.dom\libdom\dom_node_get_local_name(input_node input_result)
   ```
 
   **Implementation in header:** [node.h:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-441) · [LMX adapter: document.lm2:35211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35211)
@@ -188,12 +188,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_node_get_namespace`](../../docs/core_catalog/bindings/document.lm2#L35233)
+- [`document.dom\dom_node_get_namespace`](../../docs/core_catalog/bindings/document.lm2#L35233)
 
   **Call shape [`dom_node_get_namespace`](../../docs/core_catalog/bindings/document.lm2#L35233):**
 
   ```lm2
-  document\dom\libdom\dom_node_get_namespace(input_node input_result)
+  document.dom\libdom\dom_node_get_namespace(input_node input_result)
   ```
 
   **Implementation in header:** [node.h:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-417) · [LMX adapter: document.lm2:35211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35211)
@@ -206,12 +206,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_node_get_next_sibling`](../../docs/core_catalog/bindings/document.lm2#L35190)
+- [`document.dom\dom_node_get_next_sibling`](../../docs/core_catalog/bindings/document.lm2#L35190)
 
   **Call shape [`dom_node_get_next_sibling`](../../docs/core_catalog/bindings/document.lm2#L35190):**
 
   ```lm2
-  document\dom\libdom\dom_node_get_next_sibling(input_node input_result)
+  document.dom\libdom\dom_node_get_next_sibling(input_node input_result)
   ```
 
   **Implementation in header:** [node.h:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-300) · [LMX adapter: document.lm2:35165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35165)
@@ -224,14 +224,14 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_node_get_node_name`](../../docs/core_catalog/bindings/document.lm2#L35241)
+- [`document.dom\dom_node_get_node_name`](../../docs/core_catalog/bindings/document.lm2#L35241)
 
   All the rest are virtual
 
   **Call shape [`dom_node_get_node_name`](../../docs/core_catalog/bindings/document.lm2#L35241):**
 
   ```lm2
-  document\dom\libdom\dom_node_get_node_name(input_node input_result)
+  document.dom\libdom\dom_node_get_node_name(input_node input_result)
   ```
 
   **Implementation in header:** [node.h:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-215) · [LMX adapter: document.lm2:35211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35211)
@@ -244,12 +244,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_node_get_node_type`](../../docs/core_catalog/bindings/document.lm2#L34999)
+- [`document.dom\dom_node_get_node_type`](../../docs/core_catalog/bindings/document.lm2#L34999)
 
   **Call shape [`dom_node_get_node_type`](../../docs/core_catalog/bindings/document.lm2#L34999):**
 
   ```lm2
-  document\dom\libdom\dom_node_get_node_type(input_node input_result)
+  document.dom\libdom\dom_node_get_node_type(input_node input_result)
   ```
 
   **Implementation in header:** [node.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-241) · [LMX adapter: document.lm2:34991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34991)
@@ -262,12 +262,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_node_get_node_value`](../../docs/core_catalog/bindings/document.lm2#L35248)
+- [`document.dom\dom_node_get_node_value`](../../docs/core_catalog/bindings/document.lm2#L35248)
 
   **Call shape [`dom_node_get_node_value`](../../docs/core_catalog/bindings/document.lm2#L35248):**
 
   ```lm2
-  document\dom\libdom\dom_node_get_node_value(input_node input_result)
+  document.dom\libdom\dom_node_get_node_value(input_node input_result)
   ```
 
   **Implementation in header:** [node.h:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-223) · [LMX adapter: document.lm2:35211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35211)
@@ -280,12 +280,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_node_get_parent_node`](../../docs/core_catalog/bindings/document.lm2#L35198)
+- [`document.dom\dom_node_get_parent_node`](../../docs/core_catalog/bindings/document.lm2#L35198)
 
   **Call shape [`dom_node_get_parent_node`](../../docs/core_catalog/bindings/document.lm2#L35198):**
 
   ```lm2
-  document\dom\libdom\dom_node_get_parent_node(input_node input_result)
+  document.dom\libdom\dom_node_get_parent_node(input_node input_result)
   ```
 
   **Implementation in header:** [node.h:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-250) · [LMX adapter: document.lm2:35165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35165)
@@ -298,12 +298,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_node_get_prefix`](../../docs/core_catalog/bindings/document.lm2#L35255)
+- [`document.dom\dom_node_get_prefix`](../../docs/core_catalog/bindings/document.lm2#L35255)
 
   **Call shape [`dom_node_get_prefix`](../../docs/core_catalog/bindings/document.lm2#L35255):**
 
   ```lm2
-  document\dom\libdom\dom_node_get_prefix(input_node input_result)
+  document.dom\libdom\dom_node_get_prefix(input_node input_result)
   ```
 
   **Implementation in header:** [node.h:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-425) · [LMX adapter: document.lm2:35211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35211)
@@ -316,12 +316,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_node_get_previous_sibling`](../../docs/core_catalog/bindings/document.lm2#L35206)
+- [`document.dom\dom_node_get_previous_sibling`](../../docs/core_catalog/bindings/document.lm2#L35206)
 
   **Call shape [`dom_node_get_previous_sibling`](../../docs/core_catalog/bindings/document.lm2#L35206):**
 
   ```lm2
-  document\dom\libdom\dom_node_get_previous_sibling(input_node input_result)
+  document.dom\libdom\dom_node_get_previous_sibling(input_node input_result)
   ```
 
   **Implementation in header:** [node.h:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-289) · [LMX adapter: document.lm2:35165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35165)
@@ -334,12 +334,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_node_get_text_content`](../../docs/core_catalog/bindings/document.lm2#L35262)
+- [`document.dom\dom_node_get_text_content`](../../docs/core_catalog/bindings/document.lm2#L35262)
 
   **Call shape [`dom_node_get_text_content`](../../docs/core_catalog/bindings/document.lm2#L35262):**
 
   ```lm2
-  document\dom\libdom\dom_node_get_text_content(input_node input_result)
+  document.dom\libdom\dom_node_get_text_content(input_node input_result)
   ```
 
   **Implementation in header:** [node.h:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-479) · [LMX adapter: document.lm2:35211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35211)
@@ -352,12 +352,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_node_get_user_data`](../../docs/core_catalog/bindings/document.lm2#L26674)
+- [`document.dom\dom_node_get_user_data`](../../docs/core_catalog/bindings/document.lm2#L26674)
 
   **Call shape [`dom_node_get_user_data`](../../docs/core_catalog/bindings/document.lm2#L26674):**
 
   ```lm2
-  document\dom\libdom\dom_node_get_user_data(input_node input_key input_result)
+  document.dom\libdom\dom_node_get_user_data(input_node input_key input_result)
   ```
 
   **Implementation in header:** [node.h:570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-570) · [LMX adapter: document.lm2:26663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26663)
@@ -370,12 +370,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_node_has_attributes`](../../docs/core_catalog/bindings/document.lm2#L35153)
+- [`document.dom\dom_node_has_attributes`](../../docs/core_catalog/bindings/document.lm2#L35153)
 
   **Call shape [`dom_node_has_attributes`](../../docs/core_catalog/bindings/document.lm2#L35153):**
 
   ```lm2
-  document\dom\libdom\dom_node_has_attributes(input_node input_result)
+  document.dom\libdom\dom_node_has_attributes(input_node input_result)
   ```
 
   **Implementation in header:** [node.h:449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-449) · [LMX adapter: document.lm2:35145](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35145)
@@ -388,12 +388,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_node_has_child_nodes`](../../docs/core_catalog/bindings/document.lm2#L35160)
+- [`document.dom\dom_node_has_child_nodes`](../../docs/core_catalog/bindings/document.lm2#L35160)
 
   **Call shape [`dom_node_has_child_nodes`](../../docs/core_catalog/bindings/document.lm2#L35160):**
 
   ```lm2
-  document\dom\libdom\dom_node_has_child_nodes(input_node input_result)
+  document.dom\libdom\dom_node_has_child_nodes(input_node input_result)
   ```
 
   **Implementation in header:** [node.h:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-380) · [LMX adapter: document.lm2:35145](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35145)
@@ -406,12 +406,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_node_insert_before`](../../docs/core_catalog/bindings/document.lm2#L35392)
+- [`document.dom\dom_node_insert_before`](../../docs/core_catalog/bindings/document.lm2#L35392)
 
   **Call shape [`dom_node_insert_before`](../../docs/core_catalog/bindings/document.lm2#L35392):**
 
   ```lm2
-  document\dom\libdom\dom_node_insert_before(input_node input_new_child input_ref_child input_result)
+  document.dom\libdom\dom_node_insert_before(input_node input_new_child input_ref_child input_result)
   ```
 
   **Implementation in header:** [node.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-328) · [LMX adapter: document.lm2:35379](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35379)
@@ -424,12 +424,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_node_is_default_namespace`](../../docs/core_catalog/bindings/document.lm2#L35108)
+- [`document.dom\dom_node_is_default_namespace`](../../docs/core_catalog/bindings/document.lm2#L35108)
 
   **Call shape [`dom_node_is_default_namespace`](../../docs/core_catalog/bindings/document.lm2#L35108):**
 
   ```lm2
-  document\dom\libdom\dom_node_is_default_namespace(input_node input_namespace input_result)
+  document.dom\libdom\dom_node_is_default_namespace(input_node input_namespace input_result)
   ```
 
   **Implementation in header:** [node.h:517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-517) · [LMX adapter: document.lm2:35097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35097)
@@ -442,12 +442,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_node_is_equal`](../../docs/core_catalog/bindings/document.lm2#L35317)
+- [`document.dom\dom_node_is_equal`](../../docs/core_catalog/bindings/document.lm2#L35317)
 
   **Call shape [`dom_node_is_equal`](../../docs/core_catalog/bindings/document.lm2#L35317):**
 
   ```lm2
-  document\dom\libdom\dom_node_is_equal(input_node input_other input_result)
+  document.dom\libdom\dom_node_is_equal(input_node input_other input_result)
   ```
 
   **Implementation in header:** [node.h:537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-537) · [LMX adapter: document.lm2:35307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35307)
@@ -460,12 +460,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_node_is_same`](../../docs/core_catalog/bindings/document.lm2#L35326)
+- [`document.dom\dom_node_is_same`](../../docs/core_catalog/bindings/document.lm2#L35326)
 
   **Call shape [`dom_node_is_same`](../../docs/core_catalog/bindings/document.lm2#L35326):**
 
   ```lm2
-  document\dom\libdom\dom_node_is_same(input_node input_other input_result)
+  document.dom\libdom\dom_node_is_same(input_node input_other input_result)
   ```
 
   **Implementation in header:** [node.h:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-497) · [LMX adapter: document.lm2:35307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35307)
@@ -478,12 +478,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_node_is_supported`](../../docs/core_catalog/bindings/document.lm2#L35074)
+- [`document.dom\dom_node_is_supported`](../../docs/core_catalog/bindings/document.lm2#L35074)
 
   **Call shape [`dom_node_is_supported`](../../docs/core_catalog/bindings/document.lm2#L35074):**
 
   ```lm2
-  document\dom\libdom\dom_node_is_supported(input_node input_feature input_version input_result)
+  document.dom\libdom\dom_node_is_supported(input_node input_feature input_version input_result)
   ```
 
   **Implementation in header:** [node.h:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-406) · [LMX adapter: document.lm2:35061](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35061)
@@ -496,12 +496,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_node_lookup_namespace`](../../docs/core_catalog/bindings/document.lm2#L35140)
+- [`document.dom\dom_node_lookup_namespace`](../../docs/core_catalog/bindings/document.lm2#L35140)
 
   **Call shape [`dom_node_lookup_namespace`](../../docs/core_catalog/bindings/document.lm2#L35140):**
 
   ```lm2
-  document\dom\libdom\dom_node_lookup_namespace(input_node input_prefix input_result)
+  document.dom\libdom\dom_node_lookup_namespace(input_node input_prefix input_result)
   ```
 
   **Implementation in header:** [node.h:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-528) · [LMX adapter: document.lm2:35129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35129)
@@ -514,12 +514,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_node_lookup_prefix`](../../docs/core_catalog/bindings/document.lm2#L35125)
+- [`document.dom\dom_node_lookup_prefix`](../../docs/core_catalog/bindings/document.lm2#L35125)
 
   **Call shape [`dom_node_lookup_prefix`](../../docs/core_catalog/bindings/document.lm2#L35125):**
 
   ```lm2
-  document\dom\libdom\dom_node_lookup_prefix(input_node input_namespace input_result)
+  document.dom\libdom\dom_node_lookup_prefix(input_node input_namespace input_result)
   ```
 
   **Implementation in header:** [node.h:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-508) · [LMX adapter: document.lm2:35113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35113)
@@ -532,12 +532,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_node_normalize`](../../docs/core_catalog/bindings/document.lm2#L36007)
+- [`document.dom\dom_node_normalize`](../../docs/core_catalog/bindings/document.lm2#L36007)
 
   **Call shape [`dom_node_normalize`](../../docs/core_catalog/bindings/document.lm2#L36007):**
 
   ```lm2
-  document\dom\libdom\dom_node_normalize(input_node)
+  document.dom\libdom\dom_node_normalize(input_node)
   ```
 
   **Implementation in header:** [node.h:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-399) · [LMX adapter: document.lm2:36001](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-36001)
@@ -550,14 +550,14 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_node_ref`](../../docs/core_catalog/bindings/document.lm2#L35867)
+- [`document.dom\dom_node_ref`](../../docs/core_catalog/bindings/document.lm2#L35867)
 
   The ref/unref methods define
 
   **Call shape [`dom_node_ref`](../../docs/core_catalog/bindings/document.lm2#L35867):**
 
   ```lm2
-  document\dom\libdom\dom_node_ref(input_node)
+  document.dom\libdom\dom_node_ref(input_node)
   ```
 
   **Implementation in header:** [node.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-178) · [LMX adapter: document.lm2:35860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35860)
@@ -570,12 +570,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_node_remove_child`](../../docs/core_catalog/bindings/document.lm2#L35357)
+- [`document.dom\dom_node_remove_child`](../../docs/core_catalog/bindings/document.lm2#L35357)
 
   **Call shape [`dom_node_remove_child`](../../docs/core_catalog/bindings/document.lm2#L35357):**
 
   ```lm2
-  document\dom\libdom\dom_node_remove_child(input_node input_old_child input_result)
+  document.dom\libdom\dom_node_remove_child(input_node input_old_child input_result)
   ```
 
   **Implementation in header:** [node.h:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-356) · [LMX adapter: document.lm2:35346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35346)
@@ -588,12 +588,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_node_replace_child`](../../docs/core_catalog/bindings/document.lm2#L35375)
+- [`document.dom\dom_node_replace_child`](../../docs/core_catalog/bindings/document.lm2#L35375)
 
   **Call shape [`dom_node_replace_child`](../../docs/core_catalog/bindings/document.lm2#L35375):**
 
   ```lm2
-  document\dom\libdom\dom_node_replace_child(input_node input_new_child input_old_child input_result)
+  document.dom\libdom\dom_node_replace_child(input_node input_new_child input_old_child input_result)
   ```
 
   **Implementation in header:** [node.h:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-342) · [LMX adapter: document.lm2:35362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35362)
@@ -606,12 +606,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_node_set_node_value`](../../docs/core_catalog/bindings/document.lm2#L35036)
+- [`document.dom\dom_node_set_node_value`](../../docs/core_catalog/bindings/document.lm2#L35036)
 
   **Call shape [`dom_node_set_node_value`](../../docs/core_catalog/bindings/document.lm2#L35036):**
 
   ```lm2
-  document\dom\libdom\dom_node_set_node_value(input_node input_value)
+  document.dom\libdom\dom_node_set_node_value(input_node input_value)
   ```
 
   **Implementation in header:** [node.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-232) · [LMX adapter: document.lm2:35028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35028)
@@ -624,12 +624,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_node_set_prefix`](../../docs/core_catalog/bindings/document.lm2#L35024)
+- [`document.dom\dom_node_set_prefix`](../../docs/core_catalog/bindings/document.lm2#L35024)
 
   **Call shape [`dom_node_set_prefix`](../../docs/core_catalog/bindings/document.lm2#L35024):**
 
   ```lm2
-  document\dom\libdom\dom_node_set_prefix(input_node input_prefix)
+  document.dom\libdom\dom_node_set_prefix(input_node input_prefix)
   ```
 
   **Implementation in header:** [node.h:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-433) · [LMX adapter: document.lm2:35016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35016)
@@ -642,12 +642,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_node_set_text_content`](../../docs/core_catalog/bindings/document.lm2#L35012)
+- [`document.dom\dom_node_set_text_content`](../../docs/core_catalog/bindings/document.lm2#L35012)
 
   **Call shape [`dom_node_set_text_content`](../../docs/core_catalog/bindings/document.lm2#L35012):**
 
   ```lm2
-  document\dom\libdom\dom_node_set_text_content(input_node input_content)
+  document.dom\libdom\dom_node_set_text_content(input_node input_content)
   ```
 
   **Implementation in header:** [node.h:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-488) · [LMX adapter: document.lm2:35004](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35004)
@@ -660,12 +660,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_node_set_user_data`](../../docs/core_catalog/bindings/document.lm2#L35056)
+- [`document.dom\dom_node_set_user_data`](../../docs/core_catalog/bindings/document.lm2#L35056)
 
   **Call shape [`dom_node_set_user_data`](../../docs/core_catalog/bindings/document.lm2#L35056):**
 
   ```lm2
-  document\dom\libdom\dom_node_set_user_data(input_node input_key input_data input_handler input_result)
+  document.dom\libdom\dom_node_set_user_data(input_node input_key input_data input_handler input_result)
   ```
 
   **Implementation in header:** [node.h:558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-558) · [LMX adapter: document.lm2:35041](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35041)
@@ -678,12 +678,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_node_try_destroy`](../../docs/core_catalog/bindings/document.lm2#L35877)
+- [`document.dom\dom_node_try_destroy`](../../docs/core_catalog/bindings/document.lm2#L35877)
 
   **Call shape [`dom_node_try_destroy`](../../docs/core_catalog/bindings/document.lm2#L35877):**
 
   ```lm2
-  document\dom\libdom\dom_node_try_destroy(input_node)
+  document.dom\libdom\dom_node_try_destroy(input_node)
   ```
 
   **Implementation in header:** [node.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-188) · [LMX adapter: document.lm2:35871](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35871)
@@ -696,12 +696,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_node_unref`](../../docs/core_catalog/bindings/document.lm2#L35886)
+- [`document.dom\dom_node_unref`](../../docs/core_catalog/bindings/document.lm2#L35886)
 
   **Call shape [`dom_node_unref`](../../docs/core_catalog/bindings/document.lm2#L35886):**
 
   ```lm2
-  document\dom\libdom\dom_node_unref(input_node)
+  document.dom\libdom\dom_node_unref(input_node)
   ```
 
   **Implementation in header:** [node.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-195) · [LMX adapter: document.lm2:35881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35881)
@@ -714,12 +714,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_nodelist_get_length`](../../docs/core_catalog/bindings/document.lm2#L35420)
+- [`document.dom\dom_nodelist_get_length`](../../docs/core_catalog/bindings/document.lm2#L35420)
 
   **Call shape [`dom_nodelist_get_length`](../../docs/core_catalog/bindings/document.lm2#L35420):**
 
   ```lm2
-  document\dom\libdom\dom_nodelist_get_length(input_list input_length)
+  document.dom\libdom\dom_nodelist_get_length(input_list input_length)
   ```
 
   <a id="worked-capi_b5511ea8dacd187f"></a>
@@ -728,7 +728,7 @@ A node links parents, children and siblings. Insertion and removal change the tr
   Call `dom_nodelist_get_length` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :document\dom\libdom\dom_exception document\dom\libdom\dom_nodelist_get_length(list length)
+  observed :document.dom\libdom\dom_exception document.dom\libdom\dom_nodelist_get_length(list length)
   matched :int (observed = expectedStatus)
   ```
 
@@ -744,12 +744,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_nodelist_ref`](../../docs/core_catalog/bindings/document.lm2#L36016)
+- [`document.dom\dom_nodelist_ref`](../../docs/core_catalog/bindings/document.lm2#L36016)
 
   **Call shape [`dom_nodelist_ref`](../../docs/core_catalog/bindings/document.lm2#L36016):**
 
   ```lm2
-  document\dom\libdom\dom_nodelist_ref(input_list)
+  document.dom\libdom\dom_nodelist_ref(input_list)
   ```
 
   **C implementation:** [nodelist.c:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnodelist.c&lang=en#line-138)
@@ -762,12 +762,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_nodelist_unref`](../../docs/core_catalog/bindings/document.lm2#L36021)
+- [`document.dom\dom_nodelist_unref`](../../docs/core_catalog/bindings/document.lm2#L36021)
 
   **Call shape [`dom_nodelist_unref`](../../docs/core_catalog/bindings/document.lm2#L36021):**
 
   ```lm2
-  document\dom\libdom\dom_nodelist_unref(input_list)
+  document.dom\libdom\dom_nodelist_unref(input_list)
   ```
 
   **C implementation:** [nodelist.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnodelist.c&lang=en#line-152)
@@ -788,12 +788,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 | `result`, `name`, `namespace`, `localname`, `value`, `qname` | A name, namespace, text or property value. Get methods write the retrieved property through a result parameter; set methods receive its new value. |
 | `name`, `map`, `length`, `classes`, `n_classes` | A collection, item index/name and length-result storage. Classes with n_classes is an array of the element’s class names. |
 
-- [`document\dom\dom_attr_get_owner_element`](../../docs/core_catalog/bindings/document.lm2#L33839)
+- [`document.dom\dom_attr_get_owner_element`](../../docs/core_catalog/bindings/document.lm2#L33839)
 
   **Call shape [`dom_attr_get_owner_element`](../../docs/core_catalog/bindings/document.lm2#L33839):**
 
   ```lm2
-  document\dom\libdom\dom_attr_get_owner_element(input_attr input_result)
+  document.dom\libdom\dom_attr_get_owner_element(input_attr input_result)
   ```
 
   **Implementation in header:** [attr.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=en#line-86) · [LMX adapter: document.lm2:33830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33830)
@@ -806,12 +806,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_element_get_attribute`](../../docs/core_catalog/bindings/document.lm2#L34634)
+- [`document.dom\dom_element_get_attribute`](../../docs/core_catalog/bindings/document.lm2#L34634)
 
   **Call shape [`dom_element_get_attribute`](../../docs/core_catalog/bindings/document.lm2#L34634):**
 
   ```lm2
-  document\dom\libdom\dom_element_get_attribute(input_element input_name input_value)
+  document.dom\libdom\dom_element_get_attribute(input_element input_name input_value)
   ```
 
   **Implementation in header:** [element.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-110) · [LMX adapter: document.lm2:34623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34623)
@@ -824,12 +824,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_element_get_attribute_node`](../../docs/core_catalog/bindings/document.lm2#L34649)
+- [`document.dom\dom_element_get_attribute_node`](../../docs/core_catalog/bindings/document.lm2#L34649)
 
   **Call shape [`dom_element_get_attribute_node`](../../docs/core_catalog/bindings/document.lm2#L34649):**
 
   ```lm2
-  document\dom\libdom\dom_element_get_attribute_node(input_element input_name input_result)
+  document.dom\libdom\dom_element_get_attribute_node(input_element input_name input_result)
   ```
 
   **Implementation in header:** [element.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-139) · [LMX adapter: document.lm2:34639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34639)
@@ -842,12 +842,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_element_get_attribute_node_ns`](../../docs/core_catalog/bindings/document.lm2#L34585)
+- [`document.dom\dom_element_get_attribute_node_ns`](../../docs/core_catalog/bindings/document.lm2#L34585)
 
   **Call shape [`dom_element_get_attribute_node_ns`](../../docs/core_catalog/bindings/document.lm2#L34585):**
 
   ```lm2
-  document\dom\libdom\dom_element_get_attribute_node_ns(input_element input_namespace input_localname input_result)
+  document.dom\libdom\dom_element_get_attribute_node_ns(input_element input_namespace input_localname input_result)
   ```
 
   **Implementation in header:** [element.h:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-224) · [LMX adapter: document.lm2:34572](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34572)
@@ -860,12 +860,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_element_get_attribute_ns`](../../docs/core_catalog/bindings/document.lm2#L34567)
+- [`document.dom\dom_element_get_attribute_ns`](../../docs/core_catalog/bindings/document.lm2#L34567)
 
   **Call shape [`dom_element_get_attribute_ns`](../../docs/core_catalog/bindings/document.lm2#L34567):**
 
   ```lm2
-  document\dom\libdom\dom_element_get_attribute_ns(input_element input_namespace input_localname input_value)
+  document.dom\libdom\dom_element_get_attribute_ns(input_element input_namespace input_localname input_value)
   ```
 
   **Implementation in header:** [element.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-186) · [LMX adapter: document.lm2:34553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34553)
@@ -878,12 +878,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_element_get_classes`](../../docs/core_catalog/bindings/document.lm2#L34707)
+- [`document.dom\dom_element_get_classes`](../../docs/core_catalog/bindings/document.lm2#L34707)
 
   **Call shape [`dom_element_get_classes`](../../docs/core_catalog/bindings/document.lm2#L34707):**
 
   ```lm2
-  document\dom\libdom\dom_element_get_classes(input_element input_classes input_n_classes)
+  document.dom\libdom\dom_element_get_classes(input_element input_classes input_n_classes)
   ```
 
   **Implementation in header:** [element.h:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-327) · [LMX adapter: document.lm2:34697](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34697)
@@ -896,12 +896,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_element_get_elements_by_tag_name`](../../docs/core_catalog/bindings/document.lm2#L34664)
+- [`document.dom\dom_element_get_elements_by_tag_name`](../../docs/core_catalog/bindings/document.lm2#L34664)
 
   **Call shape [`dom_element_get_elements_by_tag_name`](../../docs/core_catalog/bindings/document.lm2#L34664):**
 
   ```lm2
-  document\dom\libdom\dom_element_get_elements_by_tag_name(input_element input_name input_result)
+  document.dom\libdom\dom_element_get_elements_by_tag_name(input_element input_name input_result)
   ```
 
   **Implementation in header:** [element.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-174) · [LMX adapter: document.lm2:34654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34654)
@@ -914,12 +914,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_element_get_elements_by_tag_name_ns`](../../docs/core_catalog/bindings/document.lm2#L34603)
+- [`document.dom\dom_element_get_elements_by_tag_name_ns`](../../docs/core_catalog/bindings/document.lm2#L34603)
 
   **Call shape [`dom_element_get_elements_by_tag_name_ns`](../../docs/core_catalog/bindings/document.lm2#L34603):**
 
   ```lm2
-  document\dom\libdom\dom_element_get_elements_by_tag_name_ns(input_element input_namespace input_localname input_result)
+  document.dom\libdom\dom_element_get_elements_by_tag_name_ns(input_element input_namespace input_localname input_result)
   ```
 
   **Implementation in header:** [element.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-249) · [LMX adapter: document.lm2:34590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34590)
@@ -932,12 +932,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_element_get_schema_type_info`](../../docs/core_catalog/bindings/document.lm2#L34720)
+- [`document.dom\dom_element_get_schema_type_info`](../../docs/core_catalog/bindings/document.lm2#L34720)
 
   **Call shape [`dom_element_get_schema_type_info`](../../docs/core_catalog/bindings/document.lm2#L34720):**
 
   ```lm2
-  document\dom\libdom\dom_element_get_schema_type_info(input_element input_result)
+  document.dom\libdom\dom_element_get_schema_type_info(input_element input_result)
   ```
 
   **Implementation in header:** [element.h:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-282) · [LMX adapter: document.lm2:34712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34712)
@@ -950,12 +950,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_element_get_tag_name`](../../docs/core_catalog/bindings/document.lm2#L34692)
+- [`document.dom\dom_element_get_tag_name`](../../docs/core_catalog/bindings/document.lm2#L34692)
 
   **Call shape [`dom_element_get_tag_name`](../../docs/core_catalog/bindings/document.lm2#L34692):**
 
   ```lm2
-  document\dom\libdom\dom_element_get_tag_name(input_element input_name)
+  document.dom\libdom\dom_element_get_tag_name(input_element input_name)
   ```
 
   **Implementation in header:** [element.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-101) · [LMX adapter: document.lm2:34684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34684)
@@ -968,12 +968,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_element_has_attribute`](../../docs/core_catalog/bindings/document.lm2#L34618)
+- [`document.dom\dom_element_has_attribute`](../../docs/core_catalog/bindings/document.lm2#L34618)
 
   **Call shape [`dom_element_has_attribute`](../../docs/core_catalog/bindings/document.lm2#L34618):**
 
   ```lm2
-  document\dom\libdom\dom_element_has_attribute(input_element input_name input_result)
+  document.dom\libdom\dom_element_has_attribute(input_element input_name input_result)
   ```
 
   **Implementation in header:** [element.h:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-261) · [LMX adapter: document.lm2:34608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34608)
@@ -986,12 +986,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_element_has_attribute_ns`](../../docs/core_catalog/bindings/document.lm2#L34548)
+- [`document.dom\dom_element_has_attribute_ns`](../../docs/core_catalog/bindings/document.lm2#L34548)
 
   **Call shape [`dom_element_has_attribute_ns`](../../docs/core_catalog/bindings/document.lm2#L34548):**
 
   ```lm2
-  document\dom\libdom\dom_element_has_attribute_ns(input_element input_namespace input_localname input_result)
+  document.dom\libdom\dom_element_has_attribute_ns(input_element input_namespace input_localname input_result)
   ```
 
   **Implementation in header:** [element.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-271) · [LMX adapter: document.lm2:34535](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34535)
@@ -1004,12 +1004,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_element_has_class`](../../docs/core_catalog/bindings/document.lm2#L34679)
+- [`document.dom\dom_element_has_class`](../../docs/core_catalog/bindings/document.lm2#L34679)
 
   **Call shape [`dom_element_has_class`](../../docs/core_catalog/bindings/document.lm2#L34679):**
 
   ```lm2
-  document\dom\libdom\dom_element_has_class(input_element input_name input_match)
+  document.dom\libdom\dom_element_has_class(input_element input_name input_match)
   ```
 
   **Implementation in header:** [element.h:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-338) · [LMX adapter: document.lm2:34669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34669)
@@ -1022,7 +1022,7 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_element_named_ancestor_node`](../../docs/core_catalog/bindings/document.lm2#L26805)
+- [`document.dom\dom_element_named_ancestor_node`](../../docs/core_catalog/bindings/document.lm2#L26805)
 
   Functions for implementing some libcss selection callbacks. Note that they don't take a reference to the returned element, as such they are UNSAFE if you require the returned element to live beyond the next time the DOM gets a chance to change.
 
@@ -1031,7 +1031,7 @@ A node links parents, children and siblings. Insertion and removal change the tr
   **Call shape [`dom_element_named_ancestor_node`](../../docs/core_catalog/bindings/document.lm2#L26805):**
 
   ```lm2
-  document\dom\libdom\dom_element_named_ancestor_node(input_element input_name input_ancestor)
+  document.dom\libdom\dom_element_named_ancestor_node(input_element input_name input_ancestor)
   ```
 
   <details>
@@ -1053,7 +1053,7 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_element_named_parent_node`](../../docs/core_catalog/bindings/document.lm2#L26820)
+- [`document.dom\dom_element_named_parent_node`](../../docs/core_catalog/bindings/document.lm2#L26820)
 
   Get a named parent node
 
@@ -1062,7 +1062,7 @@ A node links parents, children and siblings. Insertion and removal change the tr
   **Call shape [`dom_element_named_parent_node`](../../docs/core_catalog/bindings/document.lm2#L26820):**
 
   ```lm2
-  document\dom\libdom\dom_element_named_parent_node(input_element input_name input_parent)
+  document.dom\libdom\dom_element_named_parent_node(input_element input_name input_parent)
   ```
 
   <details>
@@ -1082,7 +1082,7 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_element_parent_node`](../../docs/core_catalog/bindings/document.lm2#L26834)
+- [`document.dom\dom_element_parent_node`](../../docs/core_catalog/bindings/document.lm2#L26834)
 
   Get a named parent node
 
@@ -1091,7 +1091,7 @@ A node links parents, children and siblings. Insertion and removal change the tr
   **Call shape [`dom_element_parent_node`](../../docs/core_catalog/bindings/document.lm2#L26834):**
 
   ```lm2
-  document\dom\libdom\dom_element_parent_node(input_element input_parent)
+  document.dom\libdom\dom_element_parent_node(input_element input_parent)
   ```
 
   <details>
@@ -1111,12 +1111,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_element_remove_attribute`](../../docs/core_catalog/bindings/document.lm2#L34452)
+- [`document.dom\dom_element_remove_attribute`](../../docs/core_catalog/bindings/document.lm2#L34452)
 
   **Call shape [`dom_element_remove_attribute`](../../docs/core_catalog/bindings/document.lm2#L34452):**
 
   ```lm2
-  document\dom\libdom\dom_element_remove_attribute(input_element input_name)
+  document.dom\libdom\dom_element_remove_attribute(input_element input_name)
   ```
 
   **Implementation in header:** [element.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-130) · [LMX adapter: document.lm2:34444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34444)
@@ -1129,12 +1129,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_element_remove_attribute_node`](../../docs/core_catalog/bindings/document.lm2#L34752)
+- [`document.dom\dom_element_remove_attribute_node`](../../docs/core_catalog/bindings/document.lm2#L34752)
 
   **Call shape [`dom_element_remove_attribute_node`](../../docs/core_catalog/bindings/document.lm2#L34752):**
 
   ```lm2
-  document\dom\libdom\dom_element_remove_attribute_node(input_element input_attr input_result)
+  document.dom\libdom\dom_element_remove_attribute_node(input_element input_attr input_result)
   ```
 
   **Implementation in header:** [element.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-161) · [LMX adapter: document.lm2:34741](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34741)
@@ -1147,12 +1147,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_element_remove_attribute_ns`](../../docs/core_catalog/bindings/document.lm2#L34496)
+- [`document.dom\dom_element_remove_attribute_ns`](../../docs/core_catalog/bindings/document.lm2#L34496)
 
   **Call shape [`dom_element_remove_attribute_ns`](../../docs/core_catalog/bindings/document.lm2#L34496):**
 
   ```lm2
-  document\dom\libdom\dom_element_remove_attribute_ns(input_element input_namespace input_localname)
+  document.dom\libdom\dom_element_remove_attribute_ns(input_element input_namespace input_localname)
   ```
 
   **Implementation in header:** [element.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-211) · [LMX adapter: document.lm2:34485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34485)
@@ -1165,12 +1165,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_element_set_attribute`](../../docs/core_catalog/bindings/document.lm2#L34481)
+- [`document.dom\dom_element_set_attribute`](../../docs/core_catalog/bindings/document.lm2#L34481)
 
   **Call shape [`dom_element_set_attribute`](../../docs/core_catalog/bindings/document.lm2#L34481):**
 
   ```lm2
-  document\dom\libdom\dom_element_set_attribute(input_element input_name input_value)
+  document.dom\libdom\dom_element_set_attribute(input_element input_name input_value)
   ```
 
   **Implementation in header:** [element.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-120) · [LMX adapter: document.lm2:34472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34472)
@@ -1183,12 +1183,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_element_set_attribute_node`](../../docs/core_catalog/bindings/document.lm2#L34762)
+- [`document.dom\dom_element_set_attribute_node`](../../docs/core_catalog/bindings/document.lm2#L34762)
 
   **Call shape [`dom_element_set_attribute_node`](../../docs/core_catalog/bindings/document.lm2#L34762):**
 
   ```lm2
-  document\dom\libdom\dom_element_set_attribute_node(input_element input_attr input_result)
+  document.dom\libdom\dom_element_set_attribute_node(input_element input_attr input_result)
   ```
 
   **Implementation in header:** [element.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-150) · [LMX adapter: document.lm2:34741](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34741)
@@ -1201,12 +1201,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_element_set_attribute_node_ns`](../../docs/core_catalog/bindings/document.lm2#L34772)
+- [`document.dom\dom_element_set_attribute_node_ns`](../../docs/core_catalog/bindings/document.lm2#L34772)
 
   **Call shape [`dom_element_set_attribute_node_ns`](../../docs/core_catalog/bindings/document.lm2#L34772):**
 
   ```lm2
-  document\dom\libdom\dom_element_set_attribute_node_ns(input_element input_attr input_result)
+  document.dom\libdom\dom_element_set_attribute_node_ns(input_element input_attr input_result)
   ```
 
   **Implementation in header:** [element.h:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-237) · [LMX adapter: document.lm2:34741](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34741)
@@ -1219,12 +1219,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_element_set_attribute_ns`](../../docs/core_catalog/bindings/document.lm2#L34530)
+- [`document.dom\dom_element_set_attribute_ns`](../../docs/core_catalog/bindings/document.lm2#L34530)
 
   **Call shape [`dom_element_set_attribute_ns`](../../docs/core_catalog/bindings/document.lm2#L34530):**
 
   ```lm2
-  document\dom\libdom\dom_element_set_attribute_ns(input_element input_namespace input_qname input_value)
+  document.dom\libdom\dom_element_set_attribute_ns(input_element input_namespace input_qname input_value)
   ```
 
   **Implementation in header:** [element.h:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-198) · [LMX adapter: document.lm2:34519](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34519)
@@ -1237,12 +1237,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_element_set_id_attribute`](../../docs/core_catalog/bindings/document.lm2#L34467)
+- [`document.dom\dom_element_set_id_attribute`](../../docs/core_catalog/bindings/document.lm2#L34467)
 
   **Call shape [`dom_element_set_id_attribute`](../../docs/core_catalog/bindings/document.lm2#L34467):**
 
   ```lm2
-  document\dom\libdom\dom_element_set_id_attribute(input_element input_name input_is_id)
+  document.dom\libdom\dom_element_set_id_attribute(input_element input_name input_is_id)
   ```
 
   **Implementation in header:** [element.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-292) · [LMX adapter: document.lm2:34457](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34457)
@@ -1255,12 +1255,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_element_set_id_attribute_node`](../../docs/core_catalog/bindings/document.lm2#L34736)
+- [`document.dom\dom_element_set_id_attribute_node`](../../docs/core_catalog/bindings/document.lm2#L34736)
 
   **Call shape [`dom_element_set_id_attribute_node`](../../docs/core_catalog/bindings/document.lm2#L34736):**
 
   ```lm2
-  document\dom\libdom\dom_element_set_id_attribute_node(input_element input_id_attr input_is_id)
+  document.dom\libdom\dom_element_set_id_attribute_node(input_element input_id_attr input_is_id)
   ```
 
   **Implementation in header:** [element.h:315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-315) · [LMX adapter: document.lm2:34725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34725)
@@ -1273,12 +1273,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_element_set_id_attribute_ns`](../../docs/core_catalog/bindings/document.lm2#L34514)
+- [`document.dom\dom_element_set_id_attribute_ns`](../../docs/core_catalog/bindings/document.lm2#L34514)
 
   **Call shape [`dom_element_set_id_attribute_ns`](../../docs/core_catalog/bindings/document.lm2#L34514):**
 
   ```lm2
-  document\dom\libdom\dom_element_set_id_attribute_ns(input_element input_namespace input_localname input_is_id)
+  document.dom\libdom\dom_element_set_id_attribute_ns(input_element input_namespace input_localname input_is_id)
   ```
 
   **Implementation in header:** [element.h:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-303) · [LMX adapter: document.lm2:34501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34501)
@@ -1291,12 +1291,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_namednodemap_get_length`](../../docs/core_catalog/bindings/document.lm2#L34970)
+- [`document.dom\dom_namednodemap_get_length`](../../docs/core_catalog/bindings/document.lm2#L34970)
 
   **Call shape [`dom_namednodemap_get_length`](../../docs/core_catalog/bindings/document.lm2#L34970):**
 
   ```lm2
-  document\dom\libdom\dom_namednodemap_get_length(input_map input_length)
+  document.dom\libdom\dom_namednodemap_get_length(input_map input_length)
   ```
 
   <a id="worked-capi_a47c62e8957481e9"></a>
@@ -1305,7 +1305,7 @@ A node links parents, children and siblings. Insertion and removal change the tr
   Call `dom_namednodemap_get_length` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :document\dom\libdom\dom_exception document\dom\libdom\dom_namednodemap_get_length(map length)
+  observed :document.dom\libdom\dom_exception document.dom\libdom\dom_namednodemap_get_length(map length)
   matched :int (observed = expectedStatus)
   ```
 
@@ -1321,12 +1321,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_namednodemap_ref`](../../docs/core_catalog/bindings/document.lm2#L35991)
+- [`document.dom\dom_namednodemap_ref`](../../docs/core_catalog/bindings/document.lm2#L35991)
 
   **Call shape [`dom_namednodemap_ref`](../../docs/core_catalog/bindings/document.lm2#L35991):**
 
   ```lm2
-  document\dom\libdom\dom_namednodemap_ref(input_map)
+  document.dom\libdom\dom_namednodemap_ref(input_map)
   ```
 
   **C implementation:** [namednodemap.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnamednodemap.c&lang=en#line-84)
@@ -1339,12 +1339,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_namednodemap_unref`](../../docs/core_catalog/bindings/document.lm2#L35996)
+- [`document.dom\dom_namednodemap_unref`](../../docs/core_catalog/bindings/document.lm2#L35996)
 
   **Call shape [`dom_namednodemap_unref`](../../docs/core_catalog/bindings/document.lm2#L35996):**
 
   ```lm2
-  document\dom\libdom\dom_namednodemap_unref(input_map)
+  document.dom\libdom\dom_namednodemap_unref(input_map)
   ```
 
   **C implementation:** [namednodemap.c:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnamednodemap.c&lang=en#line-98)
@@ -1365,12 +1365,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 | `data`, `result`, `text`, `content` | A name, namespace, text or property value. Get methods write the retrieved property through a result parameter; set methods receive its new value. |
 | `offset`, `count`, `length` | A position and character count in character data. Insert/delete/replace selects a text range; length receives the current length. |
 
-- [`document\dom\dom_characterdata_append_data`](../../docs/core_catalog/bindings/document.lm2#L33865)
+- [`document.dom\dom_characterdata_append_data`](../../docs/core_catalog/bindings/document.lm2#L33865)
 
   **Call shape [`dom_characterdata_append_data`](../../docs/core_catalog/bindings/document.lm2#L33865):**
 
   ```lm2
-  document\dom\libdom\dom_characterdata_append_data(input_cdata input_data)
+  document.dom\libdom\dom_characterdata_append_data(input_cdata input_data)
   ```
 
   **Implementation in header:** [characterdata.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fcharacterdata.h&lang=en#line-88) · [LMX adapter: document.lm2:33857](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33857)
@@ -1383,12 +1383,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_characterdata_delete_data`](../../docs/core_catalog/bindings/document.lm2#L33928)
+- [`document.dom\dom_characterdata_delete_data`](../../docs/core_catalog/bindings/document.lm2#L33928)
 
   **Call shape [`dom_characterdata_delete_data`](../../docs/core_catalog/bindings/document.lm2#L33928):**
 
   ```lm2
-  document\dom\libdom\dom_characterdata_delete_data(input_cdata input_offset input_count)
+  document.dom\libdom\dom_characterdata_delete_data(input_cdata input_offset input_count)
   ```
 
   **Implementation in header:** [characterdata.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fcharacterdata.h&lang=en#line-107) · [LMX adapter: document.lm2:33918](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33918)
@@ -1401,12 +1401,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_characterdata_get_data`](../../docs/core_catalog/bindings/document.lm2#L33898)
+- [`document.dom\dom_characterdata_get_data`](../../docs/core_catalog/bindings/document.lm2#L33898)
 
   **Call shape [`dom_characterdata_get_data`](../../docs/core_catalog/bindings/document.lm2#L33898):**
 
   ```lm2
-  document\dom\libdom\dom_characterdata_get_data(input_cdata input_data)
+  document.dom\libdom\dom_characterdata_get_data(input_cdata input_data)
   ```
 
   **Implementation in header:** [characterdata.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fcharacterdata.h&lang=en#line-48) · [LMX adapter: document.lm2:33890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33890)
@@ -1419,12 +1419,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_characterdata_get_length`](../../docs/core_catalog/bindings/document.lm2#L33885)
+- [`document.dom\dom_characterdata_get_length`](../../docs/core_catalog/bindings/document.lm2#L33885)
 
   **Call shape [`dom_characterdata_get_length`](../../docs/core_catalog/bindings/document.lm2#L33885):**
 
   ```lm2
-  document\dom\libdom\dom_characterdata_get_length(input_cdata input_length)
+  document.dom\libdom\dom_characterdata_get_length(input_cdata input_length)
   ```
 
   <a id="worked-capi_1194f2b573e84593"></a>
@@ -1433,7 +1433,7 @@ A node links parents, children and siblings. Insertion and removal change the tr
   Call `dom_characterdata_get_length` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :document\dom\libdom\dom_exception document\dom\libdom\dom_characterdata_get_length(cdata length)
+  observed :document.dom\libdom\dom_exception document.dom\libdom\dom_characterdata_get_length(cdata length)
   matched :int (observed = expectedStatus)
   ```
 
@@ -1449,12 +1449,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_characterdata_insert_data`](../../docs/core_catalog/bindings/document.lm2#L33913)
+- [`document.dom\dom_characterdata_insert_data`](../../docs/core_catalog/bindings/document.lm2#L33913)
 
   **Call shape [`dom_characterdata_insert_data`](../../docs/core_catalog/bindings/document.lm2#L33913):**
 
   ```lm2
-  document\dom\libdom\dom_characterdata_insert_data(input_cdata input_offset input_data)
+  document.dom\libdom\dom_characterdata_insert_data(input_cdata input_offset input_data)
   ```
 
   **Implementation in header:** [characterdata.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fcharacterdata.h&lang=en#line-97) · [LMX adapter: document.lm2:33903](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33903)
@@ -1467,12 +1467,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_characterdata_replace_data`](../../docs/core_catalog/bindings/document.lm2#L33945)
+- [`document.dom\dom_characterdata_replace_data`](../../docs/core_catalog/bindings/document.lm2#L33945)
 
   **Call shape [`dom_characterdata_replace_data`](../../docs/core_catalog/bindings/document.lm2#L33945):**
 
   ```lm2
-  document\dom\libdom\dom_characterdata_replace_data(input_cdata input_offset input_count input_data)
+  document.dom\libdom\dom_characterdata_replace_data(input_cdata input_offset input_count input_data)
   ```
 
   **Implementation in header:** [characterdata.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fcharacterdata.h&lang=en#line-118) · [LMX adapter: document.lm2:33933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33933)
@@ -1485,12 +1485,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_characterdata_set_data`](../../docs/core_catalog/bindings/document.lm2#L33872)
+- [`document.dom\dom_characterdata_set_data`](../../docs/core_catalog/bindings/document.lm2#L33872)
 
   **Call shape [`dom_characterdata_set_data`](../../docs/core_catalog/bindings/document.lm2#L33872):**
 
   ```lm2
-  document\dom\libdom\dom_characterdata_set_data(input_cdata input_data)
+  document.dom\libdom\dom_characterdata_set_data(input_cdata input_data)
   ```
 
   **Implementation in header:** [characterdata.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fcharacterdata.h&lang=en#line-57) · [LMX adapter: document.lm2:33857](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33857)
@@ -1503,12 +1503,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_characterdata_substring_data`](../../docs/core_catalog/bindings/document.lm2#L33962)
+- [`document.dom\dom_characterdata_substring_data`](../../docs/core_catalog/bindings/document.lm2#L33962)
 
   **Call shape [`dom_characterdata_substring_data`](../../docs/core_catalog/bindings/document.lm2#L33962):**
 
   ```lm2
-  document\dom\libdom\dom_characterdata_substring_data(input_cdata input_offset input_count input_data)
+  document.dom\libdom\dom_characterdata_substring_data(input_cdata input_offset input_count input_data)
   ```
 
   **Implementation in header:** [characterdata.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fcharacterdata.h&lang=en#line-75) · [LMX adapter: document.lm2:33950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33950)
@@ -1521,12 +1521,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_text_get_is_element_content_whitespace`](../../docs/core_catalog/bindings/document.lm2#L35449)
+- [`document.dom\dom_text_get_is_element_content_whitespace`](../../docs/core_catalog/bindings/document.lm2#L35449)
 
   **Call shape [`dom_text_get_is_element_content_whitespace`](../../docs/core_catalog/bindings/document.lm2#L35449):**
 
   ```lm2
-  document\dom\libdom\dom_text_get_is_element_content_whitespace(input_text input_result)
+  document.dom\libdom\dom_text_get_is_element_content_whitespace(input_text input_result)
   ```
 
   **Implementation in header:** [text.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Ftext.h&lang=en#line-42) · [LMX adapter: document.lm2:35441](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35441)
@@ -1539,12 +1539,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_text_get_whole_text`](../../docs/core_catalog/bindings/document.lm2#L35462)
+- [`document.dom\dom_text_get_whole_text`](../../docs/core_catalog/bindings/document.lm2#L35462)
 
   **Call shape [`dom_text_get_whole_text`](../../docs/core_catalog/bindings/document.lm2#L35462):**
 
   ```lm2
-  document\dom\libdom\dom_text_get_whole_text(input_text input_result)
+  document.dom\libdom\dom_text_get_whole_text(input_text input_result)
   ```
 
   **Implementation in header:** [text.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Ftext.h&lang=en#line-53) · [LMX adapter: document.lm2:35454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35454)
@@ -1557,12 +1557,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_text_replace_whole_text`](../../docs/core_catalog/bindings/document.lm2#L35436)
+- [`document.dom\dom_text_replace_whole_text`](../../docs/core_catalog/bindings/document.lm2#L35436)
 
   **Call shape [`dom_text_replace_whole_text`](../../docs/core_catalog/bindings/document.lm2#L35436):**
 
   ```lm2
-  document\dom\libdom\dom_text_replace_whole_text(input_text input_content input_result)
+  document.dom\libdom\dom_text_replace_whole_text(input_text input_content input_result)
   ```
 
   **Implementation in header:** [text.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Ftext.h&lang=en#line-61) · [LMX adapter: document.lm2:35425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35425)
@@ -1575,12 +1575,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_text_split_text`](../../docs/core_catalog/bindings/document.lm2#L35477)
+- [`document.dom\dom_text_split_text`](../../docs/core_catalog/bindings/document.lm2#L35477)
 
   **Call shape [`dom_text_split_text`](../../docs/core_catalog/bindings/document.lm2#L35477):**
 
   ```lm2
-  document\dom\libdom\dom_text_split_text(input_text input_offset input_result)
+  document.dom\libdom\dom_text_split_text(input_text input_offset input_result)
   ```
 
   **Implementation in header:** [text.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Ftext.h&lang=en#line-33) · [LMX adapter: document.lm2:35467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35467)
@@ -1601,12 +1601,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 | `value` | A name, namespace, text or property value. Get methods write the retrieved property through a result parameter; set methods receive its new value. |
 | `align`, `compact`, `size`, `width`, `type`, `color`, `face`, `height` | Properties of the specific HTML element; get reads and set changes them. During traversal, root/mask selects the root and node set, and cb/pw supplies a handler and state. |
 
-- [`document\dom\dom_html_base_font_element_get_color`](../../docs/core_catalog/bindings/document.lm2#L27705)
+- [`document.dom\dom_html_base_font_element_get_color`](../../docs/core_catalog/bindings/document.lm2#L27705)
 
   **Call shape [`dom_html_base_font_element_get_color`](../../docs/core_catalog/bindings/document.lm2#L27705):**
 
   ```lm2
-  document\dom\libdom\dom_html_base_font_element_get_color(input_element input_color)
+  document.dom\libdom\dom_html_base_font_element_get_color(input_element input_color)
   ```
 
   **Macro-generated implementation:** [html_basefont_element.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_basefont_element.c&lang=en#line-210) · [macro body: html_basefont_element.c:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_basefont_element.c&lang=en#line-174)
@@ -1619,12 +1619,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_base_font_element_get_face`](../../docs/core_catalog/bindings/document.lm2#L27717)
+- [`document.dom\dom_html_base_font_element_get_face`](../../docs/core_catalog/bindings/document.lm2#L27717)
 
   **Call shape [`dom_html_base_font_element_get_face`](../../docs/core_catalog/bindings/document.lm2#L27717):**
 
   ```lm2
-  document\dom\libdom\dom_html_base_font_element_get_face(input_element input_face)
+  document.dom\libdom\dom_html_base_font_element_get_face(input_element input_face)
   ```
 
   **Macro-generated implementation:** [html_basefont_element.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_basefont_element.c&lang=en#line-211) · [macro body: html_basefont_element.c:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_basefont_element.c&lang=en#line-174)
@@ -1637,14 +1637,14 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_base_font_element_get_size`](../../docs/core_catalog/bindings/document.lm2#L27692)
+- [`document.dom\dom_html_base_font_element_get_size`](../../docs/core_catalog/bindings/document.lm2#L27692)
 
   Get the width Property
 
   **Call shape [`dom_html_base_font_element_get_size`](../../docs/core_catalog/bindings/document.lm2#L27692):**
 
   ```lm2
-  document\dom\libdom\dom_html_base_font_element_get_size(input_element input_size)
+  document.dom\libdom\dom_html_base_font_element_get_size(input_element input_size)
   ```
 
   **C implementation:** [html_basefont_element.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_basefont_element.c&lang=en#line-92)
@@ -1657,12 +1657,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_base_font_element_set_color`](../../docs/core_catalog/bindings/document.lm2#L27667)
+- [`document.dom\dom_html_base_font_element_set_color`](../../docs/core_catalog/bindings/document.lm2#L27667)
 
   **Call shape [`dom_html_base_font_element_set_color`](../../docs/core_catalog/bindings/document.lm2#L27667):**
 
   ```lm2
-  document\dom\libdom\dom_html_base_font_element_set_color(input_element input_color)
+  document.dom\libdom\dom_html_base_font_element_set_color(input_element input_color)
   ```
 
   **Macro-generated implementation:** [html_basefont_element.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_basefont_element.c&lang=en#line-210) · [macro body: html_basefont_element.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_basefont_element.c&lang=en#line-191)
@@ -1675,12 +1675,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_base_font_element_set_face`](../../docs/core_catalog/bindings/document.lm2#L27679)
+- [`document.dom\dom_html_base_font_element_set_face`](../../docs/core_catalog/bindings/document.lm2#L27679)
 
   **Call shape [`dom_html_base_font_element_set_face`](../../docs/core_catalog/bindings/document.lm2#L27679):**
 
   ```lm2
-  document\dom\libdom\dom_html_base_font_element_set_face(input_element input_face)
+  document.dom\libdom\dom_html_base_font_element_set_face(input_element input_face)
   ```
 
   **Macro-generated implementation:** [html_basefont_element.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_basefont_element.c&lang=en#line-211) · [macro body: html_basefont_element.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_basefont_element.c&lang=en#line-191)
@@ -1693,14 +1693,14 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_base_font_element_set_size`](../../docs/core_catalog/bindings/document.lm2#L27730)
+- [`document.dom\dom_html_base_font_element_set_size`](../../docs/core_catalog/bindings/document.lm2#L27730)
 
   Set the width Property
 
   **Call shape [`dom_html_base_font_element_set_size`](../../docs/core_catalog/bindings/document.lm2#L27730):**
 
   ```lm2
-  document\dom\libdom\dom_html_base_font_element_set_size(input_element input_size)
+  document.dom\libdom\dom_html_base_font_element_set_size(input_element input_size)
   ```
 
   <a id="worked-capi_4f78f3014bcacf6b"></a>
@@ -1709,7 +1709,7 @@ A node links parents, children and siblings. Insertion and removal change the tr
   Call `dom_html_base_font_element_set_size` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :document\dom\libdom\dom_exception document\dom\libdom\dom_html_base_font_element_set_size(element size)
+  observed :document.dom\libdom\dom_exception document.dom\libdom\dom_html_base_font_element_set_size(element size)
   matched :int (observed = expectedStatus)
   ```
 
@@ -1725,12 +1725,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_br_element_get_clear`](../../docs/core_catalog/bindings/document.lm2#L27888)
+- [`document.dom\dom_html_br_element_get_clear`](../../docs/core_catalog/bindings/document.lm2#L27888)
 
   **Call shape [`dom_html_br_element_get_clear`](../../docs/core_catalog/bindings/document.lm2#L27888):**
 
   ```lm2
-  document\dom\libdom\dom_html_br_element_get_clear(input_ele input_clear)
+  document.dom\libdom\dom_html_br_element_get_clear(input_ele input_clear)
   ```
 
   **Macro-generated implementation:** [html_br_element.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_br_element.c&lang=en#line-188) · [macro body: html_br_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_br_element.c&lang=en#line-151)
@@ -1743,12 +1743,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_br_element_set_clear`](../../docs/core_catalog/bindings/document.lm2#L27876)
+- [`document.dom\dom_html_br_element_set_clear`](../../docs/core_catalog/bindings/document.lm2#L27876)
 
   **Call shape [`dom_html_br_element_set_clear`](../../docs/core_catalog/bindings/document.lm2#L27876):**
 
   ```lm2
-  document\dom\libdom\dom_html_br_element_set_clear(input_ele input_clear)
+  document.dom\libdom\dom_html_br_element_set_clear(input_ele input_clear)
   ```
 
   **Macro-generated implementation:** [html_br_element.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_br_element.c&lang=en#line-188) · [macro body: html_br_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_br_element.c&lang=en#line-168)
@@ -1761,12 +1761,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_canvas_element_get_height`](../../docs/core_catalog/bindings/document.lm2#L28066)
+- [`document.dom\dom_html_canvas_element_get_height`](../../docs/core_catalog/bindings/document.lm2#L28066)
 
   **Call shape [`dom_html_canvas_element_get_height`](../../docs/core_catalog/bindings/document.lm2#L28066):**
 
   ```lm2
-  document\dom\libdom\dom_html_canvas_element_get_height(input_object input_height)
+  document.dom\libdom\dom_html_canvas_element_get_height(input_object input_height)
   ```
 
   **C implementation:** [html_canvas_element.c:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_canvas_element.c&lang=en#line-184)
@@ -1779,14 +1779,14 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_canvas_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L28078)
+- [`document.dom\dom_html_canvas_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L28078)
 
   API functions
 
   **Call shape [`dom_html_canvas_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L28078):**
 
   ```lm2
-  document\dom\libdom\dom_html_canvas_element_get_width(input_object input_width)
+  document.dom\libdom\dom_html_canvas_element_get_width(input_object input_width)
   ```
 
   **C implementation:** [html_canvas_element.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_canvas_element.c&lang=en#line-152)
@@ -1799,12 +1799,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_canvas_element_set_height`](../../docs/core_catalog/bindings/document.lm2#L28043)
+- [`document.dom\dom_html_canvas_element_set_height`](../../docs/core_catalog/bindings/document.lm2#L28043)
 
   **Call shape [`dom_html_canvas_element_set_height`](../../docs/core_catalog/bindings/document.lm2#L28043):**
 
   ```lm2
-  document\dom\libdom\dom_html_canvas_element_set_height(input_object input_height)
+  document.dom\libdom\dom_html_canvas_element_set_height(input_object input_height)
   ```
 
   **C implementation:** [html_canvas_element.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_canvas_element.c&lang=en#line-206)
@@ -1817,12 +1817,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_canvas_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L28054)
+- [`document.dom\dom_html_canvas_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L28054)
 
   **Call shape [`dom_html_canvas_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L28054):**
 
   ```lm2
-  document\dom\libdom\dom_html_canvas_element_set_width(input_object input_width)
+  document.dom\libdom\dom_html_canvas_element_set_width(input_object input_width)
   ```
 
   **C implementation:** [html_canvas_element.c:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_canvas_element.c&lang=en#line-174)
@@ -1835,7 +1835,7 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_directory_element_get_compact`](../../docs/core_catalog/bindings/document.lm2#L28152)
+- [`document.dom\dom_html_directory_element_get_compact`](../../docs/core_catalog/bindings/document.lm2#L28152)
 
   Get the compact property
 
@@ -1844,7 +1844,7 @@ A node links parents, children and siblings. Insertion and removal change the tr
   **Call shape [`dom_html_directory_element_get_compact`](../../docs/core_catalog/bindings/document.lm2#L28152):**
 
   ```lm2
-  document\dom\libdom\dom_html_directory_element_get_compact(input_ele input_compact)
+  document.dom\libdom\dom_html_directory_element_get_compact(input_ele input_compact)
   ```
 
   **C implementation:** [html_directory_element.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_directory_element.c&lang=en#line-94)
@@ -1857,7 +1857,7 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_directory_element_set_compact`](../../docs/core_catalog/bindings/document.lm2#L28138)
+- [`document.dom\dom_html_directory_element_set_compact`](../../docs/core_catalog/bindings/document.lm2#L28138)
 
   Set the compact property
 
@@ -1866,7 +1866,7 @@ A node links parents, children and siblings. Insertion and removal change the tr
   **Call shape [`dom_html_directory_element_set_compact`](../../docs/core_catalog/bindings/document.lm2#L28138):**
 
   ```lm2
-  document\dom\libdom\dom_html_directory_element_set_compact(input_ele input_compact)
+  document.dom\libdom\dom_html_directory_element_set_compact(input_ele input_compact)
   ```
 
   **C implementation:** [html_directory_element.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_directory_element.c&lang=en#line-108)
@@ -1879,12 +1879,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_div_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L28176)
+- [`document.dom\dom_html_div_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L28176)
 
   **Call shape [`dom_html_div_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L28176):**
 
   ```lm2
-  document\dom\libdom\dom_html_div_element_get_align(input_element input_align)
+  document.dom\libdom\dom_html_div_element_get_align(input_element input_align)
   ```
 
   **Macro-generated implementation:** [html_div_element.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_div_element.c&lang=en#line-187) · [macro body: html_div_element.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_div_element.c&lang=en#line-150)
@@ -1897,12 +1897,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_div_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L28164)
+- [`document.dom\dom_html_div_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L28164)
 
   **Call shape [`dom_html_div_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L28164):**
 
   ```lm2
-  document\dom\libdom\dom_html_div_element_set_align(input_element input_align)
+  document.dom\libdom\dom_html_div_element_set_align(input_element input_align)
   ```
 
   **Macro-generated implementation:** [html_div_element.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_div_element.c&lang=en#line-187) · [macro body: html_div_element.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_div_element.c&lang=en#line-167)
@@ -1915,7 +1915,7 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_dlist_element_get_compact`](../../docs/core_catalog/bindings/document.lm2#L28204)
+- [`document.dom\dom_html_dlist_element_get_compact`](../../docs/core_catalog/bindings/document.lm2#L28204)
 
   Get the compact property
 
@@ -1924,7 +1924,7 @@ A node links parents, children and siblings. Insertion and removal change the tr
   **Call shape [`dom_html_dlist_element_get_compact`](../../docs/core_catalog/bindings/document.lm2#L28204):**
 
   ```lm2
-  document\dom\libdom\dom_html_dlist_element_get_compact(input_ele input_compact)
+  document.dom\libdom\dom_html_dlist_element_get_compact(input_ele input_compact)
   ```
 
   **C implementation:** [html_dlist_element.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_dlist_element.c&lang=en#line-94)
@@ -1937,7 +1937,7 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_dlist_element_set_compact`](../../docs/core_catalog/bindings/document.lm2#L28190)
+- [`document.dom\dom_html_dlist_element_set_compact`](../../docs/core_catalog/bindings/document.lm2#L28190)
 
   Set the compact property
 
@@ -1946,7 +1946,7 @@ A node links parents, children and siblings. Insertion and removal change the tr
   **Call shape [`dom_html_dlist_element_set_compact`](../../docs/core_catalog/bindings/document.lm2#L28190):**
 
   ```lm2
-  document\dom\libdom\dom_html_dlist_element_set_compact(input_ele input_compact)
+  document.dom\libdom\dom_html_dlist_element_set_compact(input_ele input_compact)
   ```
 
   **C implementation:** [html_dlist_element.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_dlist_element.c&lang=en#line-108)
@@ -1959,12 +1959,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_font_element_get_color`](../../docs/core_catalog/bindings/document.lm2#L28434)
+- [`document.dom\dom_html_font_element_get_color`](../../docs/core_catalog/bindings/document.lm2#L28434)
 
   **Call shape [`dom_html_font_element_get_color`](../../docs/core_catalog/bindings/document.lm2#L28434):**
 
   ```lm2
-  document\dom\libdom\dom_html_font_element_get_color(input_ele input_color)
+  document.dom\libdom\dom_html_font_element_get_color(input_ele input_color)
   ```
 
   **Macro-generated implementation:** [html_font_element.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_font_element.c&lang=en#line-188) · [macro body: html_font_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_font_element.c&lang=en#line-151)
@@ -1977,12 +1977,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_font_element_get_face`](../../docs/core_catalog/bindings/document.lm2#L28445)
+- [`document.dom\dom_html_font_element_get_face`](../../docs/core_catalog/bindings/document.lm2#L28445)
 
   **Call shape [`dom_html_font_element_get_face`](../../docs/core_catalog/bindings/document.lm2#L28445):**
 
   ```lm2
-  document\dom\libdom\dom_html_font_element_get_face(input_ele input_face)
+  document.dom\libdom\dom_html_font_element_get_face(input_ele input_face)
   ```
 
   **Macro-generated implementation:** [html_font_element.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_font_element.c&lang=en#line-189) · [macro body: html_font_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_font_element.c&lang=en#line-151)
@@ -1995,12 +1995,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_font_element_get_size`](../../docs/core_catalog/bindings/document.lm2#L28456)
+- [`document.dom\dom_html_font_element_get_size`](../../docs/core_catalog/bindings/document.lm2#L28456)
 
   **Call shape [`dom_html_font_element_get_size`](../../docs/core_catalog/bindings/document.lm2#L28456):**
 
   ```lm2
-  document\dom\libdom\dom_html_font_element_get_size(input_ele input_size)
+  document.dom\libdom\dom_html_font_element_get_size(input_ele input_size)
   ```
 
   **Macro-generated implementation:** [html_font_element.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_font_element.c&lang=en#line-190) · [macro body: html_font_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_font_element.c&lang=en#line-151)
@@ -2013,12 +2013,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_font_element_set_color`](../../docs/core_catalog/bindings/document.lm2#L28400)
+- [`document.dom\dom_html_font_element_set_color`](../../docs/core_catalog/bindings/document.lm2#L28400)
 
   **Call shape [`dom_html_font_element_set_color`](../../docs/core_catalog/bindings/document.lm2#L28400):**
 
   ```lm2
-  document\dom\libdom\dom_html_font_element_set_color(input_ele input_color)
+  document.dom\libdom\dom_html_font_element_set_color(input_ele input_color)
   ```
 
   **Macro-generated implementation:** [html_font_element.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_font_element.c&lang=en#line-188) · [macro body: html_font_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_font_element.c&lang=en#line-168)
@@ -2031,12 +2031,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_font_element_set_face`](../../docs/core_catalog/bindings/document.lm2#L28411)
+- [`document.dom\dom_html_font_element_set_face`](../../docs/core_catalog/bindings/document.lm2#L28411)
 
   **Call shape [`dom_html_font_element_set_face`](../../docs/core_catalog/bindings/document.lm2#L28411):**
 
   ```lm2
-  document\dom\libdom\dom_html_font_element_set_face(input_ele input_face)
+  document.dom\libdom\dom_html_font_element_set_face(input_ele input_face)
   ```
 
   **Macro-generated implementation:** [html_font_element.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_font_element.c&lang=en#line-189) · [macro body: html_font_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_font_element.c&lang=en#line-168)
@@ -2049,12 +2049,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_font_element_set_size`](../../docs/core_catalog/bindings/document.lm2#L28422)
+- [`document.dom\dom_html_font_element_set_size`](../../docs/core_catalog/bindings/document.lm2#L28422)
 
   **Call shape [`dom_html_font_element_set_size`](../../docs/core_catalog/bindings/document.lm2#L28422):**
 
   ```lm2
-  document\dom\libdom\dom_html_font_element_set_size(input_ele input_size)
+  document.dom\libdom\dom_html_font_element_set_size(input_ele input_size)
   ```
 
   **Macro-generated implementation:** [html_font_element.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_font_element.c&lang=en#line-190) · [macro body: html_font_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_font_element.c&lang=en#line-168)
@@ -2067,12 +2067,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_heading_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L28867)
+- [`document.dom\dom_html_heading_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L28867)
 
   **Call shape [`dom_html_heading_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L28867):**
 
   ```lm2
-  document\dom\libdom\dom_html_heading_element_get_align(input_element input_align)
+  document.dom\libdom\dom_html_heading_element_get_align(input_element input_align)
   ```
 
   **Macro-generated implementation:** [html_heading_element.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_heading_element.c&lang=en#line-187) · [macro body: html_heading_element.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_heading_element.c&lang=en#line-150)
@@ -2085,12 +2085,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_heading_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L28855)
+- [`document.dom\dom_html_heading_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L28855)
 
   **Call shape [`dom_html_heading_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L28855):**
 
   ```lm2
-  document\dom\libdom\dom_html_heading_element_set_align(input_element input_align)
+  document.dom\libdom\dom_html_heading_element_set_align(input_element input_align)
   ```
 
   **Macro-generated implementation:** [html_heading_element.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_heading_element.c&lang=en#line-187) · [macro body: html_heading_element.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_heading_element.c&lang=en#line-167)
@@ -2103,12 +2103,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_hr_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L28952)
+- [`document.dom\dom_html_hr_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L28952)
 
   **Call shape [`dom_html_hr_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L28952):**
 
   ```lm2
-  document\dom\libdom\dom_html_hr_element_get_align(input_element input_align)
+  document.dom\libdom\dom_html_hr_element_get_align(input_element input_align)
   ```
 
   **Macro-generated implementation:** [html_hr_element.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_hr_element.c&lang=en#line-216) · [macro body: html_hr_element.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_hr_element.c&lang=en#line-178)
@@ -2121,7 +2121,7 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_hr_element_get_no_shade`](../../docs/core_catalog/bindings/document.lm2#L28929)
+- [`document.dom\dom_html_hr_element_get_no_shade`](../../docs/core_catalog/bindings/document.lm2#L28929)
 
   Get the no_shade property
 
@@ -2130,7 +2130,7 @@ A node links parents, children and siblings. Insertion and removal change the tr
   **Call shape [`dom_html_hr_element_get_no_shade`](../../docs/core_catalog/bindings/document.lm2#L28929):**
 
   ```lm2
-  document\dom\libdom\dom_html_hr_element_get_no_shade(input_ele input_no_shade)
+  document.dom\libdom\dom_html_hr_element_get_no_shade(input_ele input_no_shade)
   ```
 
   **C implementation:** [html_hr_element.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_hr_element.c&lang=en#line-94)
@@ -2143,12 +2143,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_hr_element_get_size`](../../docs/core_catalog/bindings/document.lm2#L28963)
+- [`document.dom\dom_html_hr_element_get_size`](../../docs/core_catalog/bindings/document.lm2#L28963)
 
   **Call shape [`dom_html_hr_element_get_size`](../../docs/core_catalog/bindings/document.lm2#L28963):**
 
   ```lm2
-  document\dom\libdom\dom_html_hr_element_get_size(input_element input_size)
+  document.dom\libdom\dom_html_hr_element_get_size(input_element input_size)
   ```
 
   **Macro-generated implementation:** [html_hr_element.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_hr_element.c&lang=en#line-215) · [macro body: html_hr_element.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_hr_element.c&lang=en#line-178)
@@ -2161,12 +2161,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_hr_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L28941)
+- [`document.dom\dom_html_hr_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L28941)
 
   **Call shape [`dom_html_hr_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L28941):**
 
   ```lm2
-  document\dom\libdom\dom_html_hr_element_get_width(input_ele input_width)
+  document.dom\libdom\dom_html_hr_element_get_width(input_ele input_width)
   ```
 
   **Macro-generated implementation:** [html_hr_element.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_hr_element.c&lang=en#line-217) · [macro body: html_hr_element.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_hr_element.c&lang=en#line-178)
@@ -2179,12 +2179,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_hr_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L28915)
+- [`document.dom\dom_html_hr_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L28915)
 
   **Call shape [`dom_html_hr_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L28915):**
 
   ```lm2
-  document\dom\libdom\dom_html_hr_element_set_align(input_element input_align)
+  document.dom\libdom\dom_html_hr_element_set_align(input_element input_align)
   ```
 
   **Macro-generated implementation:** [html_hr_element.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_hr_element.c&lang=en#line-216) · [macro body: html_hr_element.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_hr_element.c&lang=en#line-195)
@@ -2197,7 +2197,7 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_hr_element_set_no_shade`](../../docs/core_catalog/bindings/document.lm2#L28881)
+- [`document.dom\dom_html_hr_element_set_no_shade`](../../docs/core_catalog/bindings/document.lm2#L28881)
 
   Set the no_shade property
 
@@ -2206,7 +2206,7 @@ A node links parents, children and siblings. Insertion and removal change the tr
   **Call shape [`dom_html_hr_element_set_no_shade`](../../docs/core_catalog/bindings/document.lm2#L28881):**
 
   ```lm2
-  document\dom\libdom\dom_html_hr_element_set_no_shade(input_ele input_no_shade)
+  document.dom\libdom\dom_html_hr_element_set_no_shade(input_ele input_no_shade)
   ```
 
   **C implementation:** [html_hr_element.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_hr_element.c&lang=en#line-108)
@@ -2219,12 +2219,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_hr_element_set_size`](../../docs/core_catalog/bindings/document.lm2#L28893)
+- [`document.dom\dom_html_hr_element_set_size`](../../docs/core_catalog/bindings/document.lm2#L28893)
 
   **Call shape [`dom_html_hr_element_set_size`](../../docs/core_catalog/bindings/document.lm2#L28893):**
 
   ```lm2
-  document\dom\libdom\dom_html_hr_element_set_size(input_ele input_size)
+  document.dom\libdom\dom_html_hr_element_set_size(input_ele input_size)
   ```
 
   **Macro-generated implementation:** [html_hr_element.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_hr_element.c&lang=en#line-215) · [macro body: html_hr_element.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_hr_element.c&lang=en#line-195)
@@ -2237,12 +2237,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_hr_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L28904)
+- [`document.dom\dom_html_hr_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L28904)
 
   **Call shape [`dom_html_hr_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L28904):**
 
   ```lm2
-  document\dom\libdom\dom_html_hr_element_set_width(input_ele input_width)
+  document.dom\libdom\dom_html_hr_element_set_width(input_ele input_width)
   ```
 
   **Macro-generated implementation:** [html_hr_element.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_hr_element.c&lang=en#line-217) · [macro body: html_hr_element.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_hr_element.c&lang=en#line-195)
@@ -2255,12 +2255,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_isindex_element_get_prompt`](../../docs/core_catalog/bindings/document.lm2#L29900)
+- [`document.dom\dom_html_isindex_element_get_prompt`](../../docs/core_catalog/bindings/document.lm2#L29900)
 
   **Call shape [`dom_html_isindex_element_get_prompt`](../../docs/core_catalog/bindings/document.lm2#L29900):**
 
   ```lm2
-  document\dom\libdom\dom_html_isindex_element_get_prompt(input_ele input_prompt)
+  document.dom\libdom\dom_html_isindex_element_get_prompt(input_ele input_prompt)
   ```
 
   **Macro-generated implementation:** [html_isindex_element.c:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_isindex_element.c&lang=en#line-184) · [macro body: html_isindex_element.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_isindex_element.c&lang=en#line-148)
@@ -2273,12 +2273,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_isindex_element_set_prompt`](../../docs/core_catalog/bindings/document.lm2#L29888)
+- [`document.dom\dom_html_isindex_element_set_prompt`](../../docs/core_catalog/bindings/document.lm2#L29888)
 
   **Call shape [`dom_html_isindex_element_set_prompt`](../../docs/core_catalog/bindings/document.lm2#L29888):**
 
   ```lm2
-  document\dom\libdom\dom_html_isindex_element_set_prompt(input_ele input_prompt)
+  document.dom\libdom\dom_html_isindex_element_set_prompt(input_ele input_prompt)
   ```
 
   **Macro-generated implementation:** [html_isindex_element.c:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_isindex_element.c&lang=en#line-184) · [macro body: html_isindex_element.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_isindex_element.c&lang=en#line-165)
@@ -2291,12 +2291,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_legend_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L30023)
+- [`document.dom\dom_html_legend_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L30023)
 
   **Call shape [`dom_html_legend_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L30023):**
 
   ```lm2
-  document\dom\libdom\dom_html_legend_element_get_access_key(input_element input_access_key)
+  document.dom\libdom\dom_html_legend_element_get_access_key(input_element input_access_key)
   ```
 
   **Macro-generated implementation:** [html_legend_element.c:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_legend_element.c&lang=en#line-222) · [macro body: html_legend_element.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_legend_element.c&lang=en#line-185)
@@ -2309,12 +2309,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_legend_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L30034)
+- [`document.dom\dom_html_legend_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L30034)
 
   **Call shape [`dom_html_legend_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L30034):**
 
   ```lm2
-  document\dom\libdom\dom_html_legend_element_get_align(input_element input_align)
+  document.dom\libdom\dom_html_legend_element_get_align(input_element input_align)
   ```
 
   **C implementation:** [html_legend_element.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_legend_element.c&lang=en#line-225)
@@ -2327,12 +2327,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_legend_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L29997)
+- [`document.dom\dom_html_legend_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L29997)
 
   **Call shape [`dom_html_legend_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L29997):**
 
   ```lm2
-  document\dom\libdom\dom_html_legend_element_set_access_key(input_element input_access_key)
+  document.dom\libdom\dom_html_legend_element_set_access_key(input_element input_access_key)
   ```
 
   **Macro-generated implementation:** [html_legend_element.c:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_legend_element.c&lang=en#line-222) · [macro body: html_legend_element.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_legend_element.c&lang=en#line-202)
@@ -2345,12 +2345,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_legend_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L29986)
+- [`document.dom\dom_html_legend_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L29986)
 
   **Call shape [`dom_html_legend_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L29986):**
 
   ```lm2
-  document\dom\libdom\dom_html_legend_element_set_align(input_ele input_align)
+  document.dom\libdom\dom_html_legend_element_set_align(input_ele input_align)
   ```
 
   **Macro-generated implementation:** [html_legend_element.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_legend_element.c&lang=en#line-223) · [macro body: html_legend_element.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_legend_element.c&lang=en#line-202)
@@ -2363,12 +2363,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_li_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L30084)
+- [`document.dom\dom_html_li_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L30084)
 
   **Call shape [`dom_html_li_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L30084):**
 
   ```lm2
-  document\dom\libdom\dom_html_li_element_get_type(input_ele input_type)
+  document.dom\libdom\dom_html_li_element_get_type(input_ele input_type)
   ```
 
   **Macro-generated implementation:** [html_li_element.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_li_element.c&lang=en#line-211) · [macro body: html_li_element.c:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_li_element.c&lang=en#line-174)
@@ -2381,14 +2381,14 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_li_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L30060)
+- [`document.dom\dom_html_li_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L30060)
 
   Get the value Property
 
   **Call shape [`dom_html_li_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L30060):**
 
   ```lm2
-  document\dom\libdom\dom_html_li_element_get_value(input_ele input_value)
+  document.dom\libdom\dom_html_li_element_get_value(input_ele input_value)
   ```
 
   **C implementation:** [html_li_element.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_li_element.c&lang=en#line-92)
@@ -2401,12 +2401,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_li_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L30072)
+- [`document.dom\dom_html_li_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L30072)
 
   **Call shape [`dom_html_li_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L30072):**
 
   ```lm2
-  document\dom\libdom\dom_html_li_element_set_type(input_ele input_type)
+  document.dom\libdom\dom_html_li_element_set_type(input_ele input_type)
   ```
 
   **Macro-generated implementation:** [html_li_element.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_li_element.c&lang=en#line-211) · [macro body: html_li_element.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_li_element.c&lang=en#line-191)
@@ -2419,14 +2419,14 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_li_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L30047)
+- [`document.dom\dom_html_li_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L30047)
 
   Set the value Property
 
   **Call shape [`dom_html_li_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L30047):**
 
   ```lm2
-  document\dom\libdom\dom_html_li_element_set_value(input_ele input_value)
+  document.dom\libdom\dom_html_li_element_set_value(input_ele input_value)
   ```
 
   **C implementation:** [html_li_element.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_li_element.c&lang=en#line-104)
@@ -2439,7 +2439,7 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_menu_element_get_compact`](../../docs/core_catalog/bindings/document.lm2#L30356)
+- [`document.dom\dom_html_menu_element_get_compact`](../../docs/core_catalog/bindings/document.lm2#L30356)
 
   Get the compact property
 
@@ -2448,7 +2448,7 @@ A node links parents, children and siblings. Insertion and removal change the tr
   **Call shape [`dom_html_menu_element_get_compact`](../../docs/core_catalog/bindings/document.lm2#L30356):**
 
   ```lm2
-  document\dom\libdom\dom_html_menu_element_get_compact(input_ele input_compact)
+  document.dom\libdom\dom_html_menu_element_get_compact(input_ele input_compact)
   ```
 
   **C implementation:** [html_menu_element.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_menu_element.c&lang=en#line-94)
@@ -2461,7 +2461,7 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_menu_element_set_compact`](../../docs/core_catalog/bindings/document.lm2#L30342)
+- [`document.dom\dom_html_menu_element_set_compact`](../../docs/core_catalog/bindings/document.lm2#L30342)
 
   Set the compact property
 
@@ -2470,7 +2470,7 @@ A node links parents, children and siblings. Insertion and removal change the tr
   **Call shape [`dom_html_menu_element_set_compact`](../../docs/core_catalog/bindings/document.lm2#L30342):**
 
   ```lm2
-  document\dom\libdom\dom_html_menu_element_set_compact(input_ele input_compact)
+  document.dom\libdom\dom_html_menu_element_set_compact(input_ele input_compact)
   ```
 
   **C implementation:** [html_menu_element.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_menu_element.c&lang=en#line-108)
@@ -2483,12 +2483,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_mod_element_get_cite`](../../docs/core_catalog/bindings/document.lm2#L30481)
+- [`document.dom\dom_html_mod_element_get_cite`](../../docs/core_catalog/bindings/document.lm2#L30481)
 
   **Call shape [`dom_html_mod_element_get_cite`](../../docs/core_catalog/bindings/document.lm2#L30481):**
 
   ```lm2
-  document\dom\libdom\dom_html_mod_element_get_cite(input_ele input_cite)
+  document.dom\libdom\dom_html_mod_element_get_cite(input_ele input_cite)
   ```
 
   **Macro-generated implementation:** [html_mod_element.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_mod_element.c&lang=en#line-188) · [macro body: html_mod_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_mod_element.c&lang=en#line-151)
@@ -2501,12 +2501,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_mod_element_get_date_time`](../../docs/core_catalog/bindings/document.lm2#L30492)
+- [`document.dom\dom_html_mod_element_get_date_time`](../../docs/core_catalog/bindings/document.lm2#L30492)
 
   **Call shape [`dom_html_mod_element_get_date_time`](../../docs/core_catalog/bindings/document.lm2#L30492):**
 
   ```lm2
-  document\dom\libdom\dom_html_mod_element_get_date_time(input_ele input_date_time)
+  document.dom\libdom\dom_html_mod_element_get_date_time(input_ele input_date_time)
   ```
 
   **Macro-generated implementation:** [html_mod_element.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_mod_element.c&lang=en#line-189) · [macro body: html_mod_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_mod_element.c&lang=en#line-151)
@@ -2519,12 +2519,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_mod_element_set_cite`](../../docs/core_catalog/bindings/document.lm2#L30458)
+- [`document.dom\dom_html_mod_element_set_cite`](../../docs/core_catalog/bindings/document.lm2#L30458)
 
   **Call shape [`dom_html_mod_element_set_cite`](../../docs/core_catalog/bindings/document.lm2#L30458):**
 
   ```lm2
-  document\dom\libdom\dom_html_mod_element_set_cite(input_ele input_cite)
+  document.dom\libdom\dom_html_mod_element_set_cite(input_ele input_cite)
   ```
 
   **Macro-generated implementation:** [html_mod_element.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_mod_element.c&lang=en#line-188) · [macro body: html_mod_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_mod_element.c&lang=en#line-168)
@@ -2537,12 +2537,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_mod_element_set_date_time`](../../docs/core_catalog/bindings/document.lm2#L30469)
+- [`document.dom\dom_html_mod_element_set_date_time`](../../docs/core_catalog/bindings/document.lm2#L30469)
 
   **Call shape [`dom_html_mod_element_set_date_time`](../../docs/core_catalog/bindings/document.lm2#L30469):**
 
   ```lm2
-  document\dom\libdom\dom_html_mod_element_set_date_time(input_ele input_date_time)
+  document.dom\libdom\dom_html_mod_element_set_date_time(input_ele input_date_time)
   ```
 
   **Macro-generated implementation:** [html_mod_element.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_mod_element.c&lang=en#line-189) · [macro body: html_mod_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_mod_element.c&lang=en#line-168)
@@ -2555,14 +2555,14 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_olist_element_get_compact`](../../docs/core_catalog/bindings/document.lm2#L30961)
+- [`document.dom\dom_html_olist_element_get_compact`](../../docs/core_catalog/bindings/document.lm2#L30961)
 
   Get the compact Property
 
   **Call shape [`dom_html_olist_element_get_compact`](../../docs/core_catalog/bindings/document.lm2#L30961):**
 
   ```lm2
-  document\dom\libdom\dom_html_olist_element_get_compact(input_ele input_compact)
+  document.dom\libdom\dom_html_olist_element_get_compact(input_ele input_compact)
   ```
 
   **C implementation:** [html_olist_element.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_olist_element.c&lang=en#line-92)
@@ -2575,14 +2575,14 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_olist_element_get_start`](../../docs/core_catalog/bindings/document.lm2#L30936)
+- [`document.dom\dom_html_olist_element_get_start`](../../docs/core_catalog/bindings/document.lm2#L30936)
 
   Get the start Property
 
   **Call shape [`dom_html_olist_element_get_start`](../../docs/core_catalog/bindings/document.lm2#L30936):**
 
   ```lm2
-  document\dom\libdom\dom_html_olist_element_get_start(input_ele input_start)
+  document.dom\libdom\dom_html_olist_element_get_start(input_ele input_start)
   ```
 
   **C implementation:** [html_olist_element.c:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_olist_element.c&lang=en#line-116)
@@ -2595,12 +2595,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_olist_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L30973)
+- [`document.dom\dom_html_olist_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L30973)
 
   **Call shape [`dom_html_olist_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L30973):**
 
   ```lm2
-  document\dom\libdom\dom_html_olist_element_get_type(input_ele input_type)
+  document.dom\libdom\dom_html_olist_element_get_type(input_ele input_type)
   ```
 
   **Macro-generated implementation:** [html_olist_element.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_olist_element.c&lang=en#line-235) · [macro body: html_olist_element.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_olist_element.c&lang=en#line-198)
@@ -2613,14 +2613,14 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_olist_element_set_compact`](../../docs/core_catalog/bindings/document.lm2#L30923)
+- [`document.dom\dom_html_olist_element_set_compact`](../../docs/core_catalog/bindings/document.lm2#L30923)
 
   Set the compact Property
 
   **Call shape [`dom_html_olist_element_set_compact`](../../docs/core_catalog/bindings/document.lm2#L30923):**
 
   ```lm2
-  document\dom\libdom\dom_html_olist_element_set_compact(input_ele input_compact)
+  document.dom\libdom\dom_html_olist_element_set_compact(input_ele input_compact)
   ```
 
   **C implementation:** [html_olist_element.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_olist_element.c&lang=en#line-104)
@@ -2633,14 +2633,14 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_olist_element_set_start`](../../docs/core_catalog/bindings/document.lm2#L30910)
+- [`document.dom\dom_html_olist_element_set_start`](../../docs/core_catalog/bindings/document.lm2#L30910)
 
   Set the start Property
 
   **Call shape [`dom_html_olist_element_set_start`](../../docs/core_catalog/bindings/document.lm2#L30910):**
 
   ```lm2
-  document\dom\libdom\dom_html_olist_element_set_start(input_ele input_start)
+  document.dom\libdom\dom_html_olist_element_set_start(input_ele input_start)
   ```
 
   **C implementation:** [html_olist_element.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_olist_element.c&lang=en#line-128)
@@ -2653,12 +2653,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_olist_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L30948)
+- [`document.dom\dom_html_olist_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L30948)
 
   **Call shape [`dom_html_olist_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L30948):**
 
   ```lm2
-  document\dom\libdom\dom_html_olist_element_set_type(input_ele input_type)
+  document.dom\libdom\dom_html_olist_element_set_type(input_ele input_type)
   ```
 
   **Macro-generated implementation:** [html_olist_element.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_olist_element.c&lang=en#line-235) · [macro body: html_olist_element.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_olist_element.c&lang=en#line-215)
@@ -2671,7 +2671,7 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_opt_group_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L31013)
+- [`document.dom\dom_html_opt_group_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L31013)
 
   Get the disabled property
 
@@ -2680,7 +2680,7 @@ A node links parents, children and siblings. Insertion and removal change the tr
   **Call shape [`dom_html_opt_group_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L31013):**
 
   ```lm2
-  document\dom\libdom\dom_html_opt_group_element_get_disabled(input_opt_group input_disabled)
+  document.dom\libdom\dom_html_opt_group_element_get_disabled(input_opt_group input_disabled)
   ```
 
   **C implementation:** [html_opt_group_element.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_opt_group_element.c&lang=en#line-97)
@@ -2693,12 +2693,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_opt_group_element_get_label`](../../docs/core_catalog/bindings/document.lm2#L31025)
+- [`document.dom\dom_html_opt_group_element_get_label`](../../docs/core_catalog/bindings/document.lm2#L31025)
 
   **Call shape [`dom_html_opt_group_element_get_label`](../../docs/core_catalog/bindings/document.lm2#L31025):**
 
   ```lm2
-  document\dom\libdom\dom_html_opt_group_element_get_label(input_opt_group input_label)
+  document.dom\libdom\dom_html_opt_group_element_get_label(input_opt_group input_label)
   ```
 
   **Macro-generated implementation:** [html_opt_group_element.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_opt_group_element.c&lang=en#line-218) · [macro body: html_opt_group_element.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_opt_group_element.c&lang=en#line-181)
@@ -2711,7 +2711,7 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_opt_group_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L30987)
+- [`document.dom\dom_html_opt_group_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L30987)
 
   Set the disabled property
 
@@ -2720,7 +2720,7 @@ A node links parents, children and siblings. Insertion and removal change the tr
   **Call shape [`dom_html_opt_group_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L30987):**
 
   ```lm2
-  document\dom\libdom\dom_html_opt_group_element_set_disabled(input_opt_group input_disabled)
+  document.dom\libdom\dom_html_opt_group_element_set_disabled(input_opt_group input_disabled)
   ```
 
   **C implementation:** [html_opt_group_element.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_opt_group_element.c&lang=en#line-111)
@@ -2733,12 +2733,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_opt_group_element_set_label`](../../docs/core_catalog/bindings/document.lm2#L30999)
+- [`document.dom\dom_html_opt_group_element_set_label`](../../docs/core_catalog/bindings/document.lm2#L30999)
 
   **Call shape [`dom_html_opt_group_element_set_label`](../../docs/core_catalog/bindings/document.lm2#L30999):**
 
   ```lm2
-  document\dom\libdom\dom_html_opt_group_element_set_label(input_opt_group input_label)
+  document.dom\libdom\dom_html_opt_group_element_set_label(input_opt_group input_label)
   ```
 
   **Macro-generated implementation:** [html_opt_group_element.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_opt_group_element.c&lang=en#line-218) · [macro body: html_opt_group_element.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_opt_group_element.c&lang=en#line-198)
@@ -2751,12 +2751,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_paragraph_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L31283)
+- [`document.dom\dom_html_paragraph_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L31283)
 
   **Call shape [`dom_html_paragraph_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L31283):**
 
   ```lm2
-  document\dom\libdom\dom_html_paragraph_element_get_align(input_element input_align)
+  document.dom\libdom\dom_html_paragraph_element_get_align(input_element input_align)
   ```
 
   **Macro-generated implementation:** [html_paragraph_element.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_paragraph_element.c&lang=en#line-187) · [macro body: html_paragraph_element.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_paragraph_element.c&lang=en#line-150)
@@ -2769,12 +2769,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_paragraph_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L31271)
+- [`document.dom\dom_html_paragraph_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L31271)
 
   **Call shape [`dom_html_paragraph_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L31271):**
 
   ```lm2
-  document\dom\libdom\dom_html_paragraph_element_set_align(input_element input_align)
+  document.dom\libdom\dom_html_paragraph_element_set_align(input_element input_align)
   ```
 
   **Macro-generated implementation:** [html_paragraph_element.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_paragraph_element.c&lang=en#line-187) · [macro body: html_paragraph_element.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_paragraph_element.c&lang=en#line-167)
@@ -2787,14 +2787,14 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_pre_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L31399)
+- [`document.dom\dom_html_pre_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L31399)
 
   Get the width Property
 
   **Call shape [`dom_html_pre_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L31399):**
 
   ```lm2
-  document\dom\libdom\dom_html_pre_element_get_width(input_element input_width)
+  document.dom\libdom\dom_html_pre_element_get_width(input_element input_width)
   ```
 
   **C implementation:** [html_pre_element.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_pre_element.c&lang=en#line-92)
@@ -2807,14 +2807,14 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_pre_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L31386)
+- [`document.dom\dom_html_pre_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L31386)
 
   Set the width Property
 
   **Call shape [`dom_html_pre_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L31386):**
 
   ```lm2
-  document\dom\libdom\dom_html_pre_element_set_width(input_element input_width)
+  document.dom\libdom\dom_html_pre_element_set_width(input_element input_width)
   ```
 
   **C implementation:** [html_pre_element.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_pre_element.c&lang=en#line-104)
@@ -2827,12 +2827,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_quote_element_get_cite`](../../docs/core_catalog/bindings/document.lm2#L31423)
+- [`document.dom\dom_html_quote_element_get_cite`](../../docs/core_catalog/bindings/document.lm2#L31423)
 
   **Call shape [`dom_html_quote_element_get_cite`](../../docs/core_catalog/bindings/document.lm2#L31423):**
 
   ```lm2
-  document\dom\libdom\dom_html_quote_element_get_cite(input_element input_cite)
+  document.dom\libdom\dom_html_quote_element_get_cite(input_element input_cite)
   ```
 
   **Macro-generated implementation:** [html_quote_element.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_quote_element.c&lang=en#line-187) · [macro body: html_quote_element.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_quote_element.c&lang=en#line-150)
@@ -2845,12 +2845,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_quote_element_set_cite`](../../docs/core_catalog/bindings/document.lm2#L31411)
+- [`document.dom\dom_html_quote_element_set_cite`](../../docs/core_catalog/bindings/document.lm2#L31411)
 
   **Call shape [`dom_html_quote_element_set_cite`](../../docs/core_catalog/bindings/document.lm2#L31411):**
 
   ```lm2
-  document\dom\libdom\dom_html_quote_element_set_cite(input_element input_cite)
+  document.dom\libdom\dom_html_quote_element_set_cite(input_element input_cite)
   ```
 
   **Macro-generated implementation:** [html_quote_element.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_quote_element.c&lang=en#line-187) · [macro body: html_quote_element.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_quote_element.c&lang=en#line-167)
@@ -2863,14 +2863,14 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_u_list_element_get_compact`](../../docs/core_catalog/bindings/document.lm2#L33496)
+- [`document.dom\dom_html_u_list_element_get_compact`](../../docs/core_catalog/bindings/document.lm2#L33496)
 
   Get the compact Property
 
   **Call shape [`dom_html_u_list_element_get_compact`](../../docs/core_catalog/bindings/document.lm2#L33496):**
 
   ```lm2
-  document\dom\libdom\dom_html_u_list_element_get_compact(input_ele input_compact)
+  document.dom\libdom\dom_html_u_list_element_get_compact(input_ele input_compact)
   ```
 
   **C implementation:** [html_ulist_element.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_ulist_element.c&lang=en#line-92)
@@ -2883,12 +2883,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_u_list_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L33508)
+- [`document.dom\dom_html_u_list_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L33508)
 
   **Call shape [`dom_html_u_list_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L33508):**
 
   ```lm2
-  document\dom\libdom\dom_html_u_list_element_get_type(input_ele input_type)
+  document.dom\libdom\dom_html_u_list_element_get_type(input_ele input_type)
   ```
 
   **Macro-generated implementation:** [html_ulist_element.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_ulist_element.c&lang=en#line-211) · [macro body: html_ulist_element.c:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_ulist_element.c&lang=en#line-174)
@@ -2901,14 +2901,14 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_u_list_element_set_compact`](../../docs/core_catalog/bindings/document.lm2#L33471)
+- [`document.dom\dom_html_u_list_element_set_compact`](../../docs/core_catalog/bindings/document.lm2#L33471)
 
   Set the compact Property
 
   **Call shape [`dom_html_u_list_element_set_compact`](../../docs/core_catalog/bindings/document.lm2#L33471):**
 
   ```lm2
-  document\dom\libdom\dom_html_u_list_element_set_compact(input_ele input_compact)
+  document.dom\libdom\dom_html_u_list_element_set_compact(input_ele input_compact)
   ```
 
   **C implementation:** [html_ulist_element.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_ulist_element.c&lang=en#line-104)
@@ -2921,12 +2921,12 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_u_list_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L33483)
+- [`document.dom\dom_html_u_list_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L33483)
 
   **Call shape [`dom_html_u_list_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L33483):**
 
   ```lm2
-  document\dom\libdom\dom_html_u_list_element_set_type(input_ele input_type)
+  document.dom\libdom\dom_html_u_list_element_set_type(input_ele input_type)
   ```
 
   **Macro-generated implementation:** [html_ulist_element.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_ulist_element.c&lang=en#line-211) · [macro body: html_ulist_element.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_ulist_element.c&lang=en#line-191)
@@ -2939,7 +2939,7 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\libdom_treewalk`](../../docs/core_catalog/bindings/document.lm2#L26607)
+- [`document.dom\libdom_treewalk`](../../docs/core_catalog/bindings/document.lm2#L26607)
 
   Walk a DOM subtree.
 
@@ -2948,7 +2948,7 @@ A node links parents, children and siblings. Insertion and removal change the tr
   **Call shape [`libdom_treewalk`](../../docs/core_catalog/bindings/document.lm2#L26607):**
 
   ```lm2
-  document\dom\libdom\libdom_treewalk(input_mask input_cb input_root input_pw)
+  document.dom\libdom\libdom_treewalk(input_mask input_cb input_root input_pw)
   ```
 
   <details>

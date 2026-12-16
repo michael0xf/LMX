@@ -92,7 +92,7 @@ class ReadingSpaceTests(unittest.TestCase):
                 validate_examples(changed, 'demo', root)
             text = '\n'.join(render_example(examples[0], 'html/reading/demo.ru.md', 'ru'))
             self.assertIn('```lmx\noperation(value)\n```', text)
-            self.assertIn('#line-1)', text)
+            self.assertNotIn('demo.lm2', text)  # Declaration provenance stays internal.
             self.assertIn('value — переданный аргумент.', text)
 
 

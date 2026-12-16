@@ -20,15 +20,15 @@ Network communication includes addressing, connection or datagram setup, transfe
 
 ## Related groups
 
-- [CAN communication](net-can.en.md) — `net\can`.
-- [Network service discovery](net-discovery.en.md) — `net\discovery`.
-- [DNS name resolution](net-dns.en.md) — `net\dns`.
-- [Network events](net-event.en.md) — `net\event`.
-- [HTTP requests](net-http.en.md) — `net\http`.
-- [Modbus communication](net-modbus.en.md) — `net\modbus`.
-- [MQTT messaging](net-mqtt.en.md) — `net\mqtt`.
-- [SSH connections](net-ssh.en.md) — `net\ssh`.
-- [TLS connections](net-tls.en.md) — `net\tls`.
+- [CAN communication](net-can.en.md) — `net.can`.
+- [Network service discovery](net-discovery.en.md) — `net.discovery`.
+- [DNS name resolution](net-dns.en.md) — `net.dns`.
+- [Network events](net-event.en.md) — `net.event`.
+- [HTTP requests](net-http.en.md) — `net.http`.
+- [Modbus communication](net-modbus.en.md) — `net.modbus`.
+- [MQTT messaging](net-mqtt.en.md) — `net.mqtt`.
+- [SSH connections](net-ssh.en.md) — `net.ssh`.
+- [TLS connections](net-tls.en.md) — `net.tls`.
 
 ## Operations by purpose
 
@@ -67,12 +67,12 @@ The following methods operate on the selected family’s state and data.
 | `recv`, `recv_arg`, `apiflags` | Recv installs a callback and its recv_arg user data. Apiflags controls netbuf reception, including whether to wait for data. |
 | `have_chksum`, `chksum` | Have_chksum indicates that the payload checksum has already been computed; chksum supplies its value. |
 
-- [`net\netconn_recv_udp_raw_netbuf`](../../docs/core_catalog/bindings/net.lm2#L20432)
+- [`net.netconn_recv_udp_raw_netbuf`](../../docs/core_catalog/bindings/net.lm2#L20432)
 
   **Call shape [`netconn_recv_udp_raw_netbuf`](../../docs/core_catalog/bindings/net.lm2#L20432):**
 
   ```lm2
-  net\lwip\netconn_recv_udp_raw_netbuf(input_conn input_new_buf)
+  net.lwip\netconn_recv_udp_raw_netbuf(input_conn input_new_buf)
   ```
 
   Source: [api.h:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-335) · [LMX adapter: net.lm2:20419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20419)
@@ -83,12 +83,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netconn_recv_udp_raw_netbuf_flags`](../../docs/core_catalog/bindings/net.lm2#L20447)
+- [`net.netconn_recv_udp_raw_netbuf_flags`](../../docs/core_catalog/bindings/net.lm2#L20447)
 
   **Call shape [`netconn_recv_udp_raw_netbuf_flags`](../../docs/core_catalog/bindings/net.lm2#L20447):**
 
   ```lm2
-  net\lwip\netconn_recv_udp_raw_netbuf_flags(input_conn input_new_buf input_apiflags)
+  net.lwip\netconn_recv_udp_raw_netbuf_flags(input_conn input_new_buf input_apiflags)
   ```
 
   Source: [api.h:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-336) · [LMX adapter: net.lm2:20437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20437)
@@ -99,7 +99,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\udp_bind`](../../docs/core_catalog/bindings/net.lm2#L22444)
+- [`net.udp_bind`](../../docs/core_catalog/bindings/net.lm2#L22444)
 
   **Result:** lwIP error code.
   - ERR_OK. Successful. No error occurred.
@@ -109,7 +109,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`udp_bind`](../../docs/core_catalog/bindings/net.lm2#L22444):**
 
   ```lm2
-  net\lwip\udp_bind(input_pcb input_ipaddr input_port)
+  net.lwip\udp_bind(input_pcb input_ipaddr input_port)
   ```
 
   <details>
@@ -129,7 +129,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\udp_connect`](../../docs/core_catalog/bindings/net.lm2#L22453)
+- [`net.udp_connect`](../../docs/core_catalog/bindings/net.lm2#L22453)
 
   **Result:** lwIP error code
 
@@ -140,7 +140,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`udp_connect`](../../docs/core_catalog/bindings/net.lm2#L22453):**
 
   ```lm2
-  net\lwip\udp_connect(input_pcb input_ipaddr input_port)
+  net.lwip\udp_connect(input_pcb input_ipaddr input_port)
   ```
 
   <details>
@@ -160,14 +160,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\udp_debug_print`](../../docs/core_catalog/bindings/net.lm2#L24163)
+- [`net.udp_debug_print`](../../docs/core_catalog/bindings/net.lm2#L24163)
 
   Print UDP header information for debug purposes.
 
   **Call shape [`udp_debug_print`](../../docs/core_catalog/bindings/net.lm2#L24163):**
 
   ```lm2
-  net\lwip\udp_debug_print(input_udphdr)
+  net.lwip\udp_debug_print(input_udphdr)
   ```
 
   <a id="worked-capi_2bf2071efba9a608"></a>
@@ -177,7 +177,7 @@ The following methods operate on the selected family’s state and data.
 
   ```lm2
   if: hasItem
-      net\lwip\udp_debug_print(udphdr)
+      net.lwip\udp_debug_print(udphdr)
       calls += 1
   ```
 
@@ -193,12 +193,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\udp_disconnect`](../../docs/core_catalog/bindings/net.lm2#L24183)
+- [`net.udp_disconnect`](../../docs/core_catalog/bindings/net.lm2#L24183)
 
   **Call shape [`udp_disconnect`](../../docs/core_catalog/bindings/net.lm2#L24183):**
 
   ```lm2
-  net\lwip\udp_disconnect(input_pcb)
+  net.lwip\udp_disconnect(input_pcb)
   ```
 
   **C implementation:** [udp.c:1133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-1133)
@@ -211,14 +211,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\udp_input`](../../docs/core_catalog/bindings/net.lm2#L21680)
+- [`net.udp_input`](../../docs/core_catalog/bindings/net.lm2#L21680)
 
   The following functions are the lower layer interface to UDP.
 
   **Call shape [`udp_input`](../../docs/core_catalog/bindings/net.lm2#L21680):**
 
   ```lm2
-  net\lwip\udp_input(input_p input_inp)
+  net.lwip\udp_input(input_p input_inp)
   ```
 
   <details>
@@ -243,12 +243,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\udp_recv`](../../docs/core_catalog/bindings/net.lm2#L22635)
+- [`net.udp_recv`](../../docs/core_catalog/bindings/net.lm2#L22635)
 
   **Call shape [`udp_recv`](../../docs/core_catalog/bindings/net.lm2#L22635):**
 
   ```lm2
-  net\lwip\udp_recv(input_pcb input_recv input_recv_arg)
+  net.lwip\udp_recv(input_pcb input_recv input_recv_arg)
   ```
 
   **C implementation:** [udp.c:1165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-1165)
@@ -261,12 +261,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\udp_remove`](../../docs/core_catalog/bindings/net.lm2#L24189)
+- [`net.udp_remove`](../../docs/core_catalog/bindings/net.lm2#L24189)
 
   **Call shape [`udp_remove`](../../docs/core_catalog/bindings/net.lm2#L24189):**
 
   ```lm2
-  net\lwip\udp_remove(input_pcb)
+  net.lwip\udp_remove(input_pcb)
   ```
 
   <details>
@@ -286,7 +286,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\udp_send`](../../docs/core_catalog/bindings/net.lm2#L22480)
+- [`net.udp_send`](../../docs/core_catalog/bindings/net.lm2#L22480)
 
   **Result:** lwIP error code.
   - ERR_OK. Successful. No error occurred.
@@ -298,7 +298,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`udp_send`](../../docs/core_catalog/bindings/net.lm2#L22480):**
 
   ```lm2
-  net\lwip\udp_send(input_pcb input_p)
+  net.lwip\udp_send(input_pcb input_p)
   ```
 
   <details>
@@ -318,12 +318,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\udp_send_chksum`](../../docs/core_catalog/bindings/net.lm2#L22622)
+- [`net.udp_send_chksum`](../../docs/core_catalog/bindings/net.lm2#L22622)
 
   **Call shape [`udp_send_chksum`](../../docs/core_catalog/bindings/net.lm2#L22622):**
 
   ```lm2
-  net\lwip\udp_send_chksum(input_pcb input_p input_have_chksum input_chksum)
+  net.lwip\udp_send_chksum(input_pcb input_p input_have_chksum input_chksum)
   ```
 
   **C implementation:** [udp.c:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-488)
@@ -336,14 +336,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\udp_sendto`](../../docs/core_catalog/bindings/net.lm2#L22498)
+- [`net.udp_sendto`](../../docs/core_catalog/bindings/net.lm2#L22498)
 
   **Result:** lwIP error code (@see udp_send for possible error codes)
 
   **Call shape [`udp_sendto`](../../docs/core_catalog/bindings/net.lm2#L22498):**
 
   ```lm2
-  net\lwip\udp_sendto(input_pcb input_p input_dst_ip input_dst_port)
+  net.lwip\udp_sendto(input_pcb input_p input_dst_ip input_dst_port)
   ```
 
   <details>
@@ -363,12 +363,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\udp_sendto_chksum`](../../docs/core_catalog/bindings/net.lm2#L22606)
+- [`net.udp_sendto_chksum`](../../docs/core_catalog/bindings/net.lm2#L22606)
 
   **Call shape [`udp_sendto_chksum`](../../docs/core_catalog/bindings/net.lm2#L22606):**
 
   ```lm2
-  net\lwip\udp_sendto_chksum(input_pcb input_p input_dst_ip input_dst_port input_have_chksum input_chksum)
+  net.lwip\udp_sendto_chksum(input_pcb input_p input_dst_ip input_dst_port input_have_chksum input_chksum)
   ```
 
   **C implementation:** [udp.c:533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-533)
@@ -381,14 +381,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\udp_sendto_if`](../../docs/core_catalog/bindings/net.lm2#L22586)
+- [`net.udp_sendto_if`](../../docs/core_catalog/bindings/net.lm2#L22586)
 
   **Result:** lwIP error code (@see udp_send for possible error codes)
 
   **Call shape [`udp_sendto_if`](../../docs/core_catalog/bindings/net.lm2#L22586):**
 
   ```lm2
-  net\lwip\udp_sendto_if(input_pcb input_p input_dst_ip input_dst_port input_netif)
+  net.lwip\udp_sendto_if(input_pcb input_p input_dst_ip input_dst_port input_netif)
   ```
 
   <details>
@@ -408,14 +408,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\udp_sendto_if_chksum`](../../docs/core_catalog/bindings/net.lm2#L22521)
+- [`net.udp_sendto_if_chksum`](../../docs/core_catalog/bindings/net.lm2#L22521)
 
   Same as udp_sendto_if(), but with checksum
 
   **Call shape [`udp_sendto_if_chksum`](../../docs/core_catalog/bindings/net.lm2#L22521):**
 
   ```lm2
-  net\lwip\udp_sendto_if_chksum(input_pcb input_p input_dst_ip input_dst_port input_netif input_have_chksum input_chksum)
+  net.lwip\udp_sendto_if_chksum(input_pcb input_p input_dst_ip input_dst_port input_netif input_have_chksum input_chksum)
   ```
 
   **C implementation:** [udp.c:636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-636)
@@ -428,12 +428,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\udp_sendto_if_src`](../../docs/core_catalog/bindings/net.lm2#L22566)
+- [`net.udp_sendto_if_src`](../../docs/core_catalog/bindings/net.lm2#L22566)
 
   **Call shape [`udp_sendto_if_src`](../../docs/core_catalog/bindings/net.lm2#L22566):**
 
   ```lm2
-  net\lwip\udp_sendto_if_src(input_pcb input_p input_dst_ip input_dst_port input_netif input_src_ip)
+  net.lwip\udp_sendto_if_src(input_pcb input_p input_dst_ip input_dst_port input_netif input_src_ip)
   ```
 
   **C implementation:** [udp.c:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-702)
@@ -446,14 +446,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\udp_sendto_if_src_chksum`](../../docs/core_catalog/bindings/net.lm2#L22546)
+- [`net.udp_sendto_if_src_chksum`](../../docs/core_catalog/bindings/net.lm2#L22546)
 
   Same as udp_sendto_if_src(), but with checksum
 
   **Call shape [`udp_sendto_if_src_chksum`](../../docs/core_catalog/bindings/net.lm2#L22546):**
 
   ```lm2
-  net\lwip\udp_sendto_if_src_chksum(input_pcb input_p input_dst_ip input_dst_port input_netif input_have_chksum input_chksum input_src_ip)
+  net.lwip\udp_sendto_if_src_chksum(input_pcb input_p input_dst_ip input_dst_port input_netif input_have_chksum input_chksum input_src_ip)
   ```
 
   **C implementation:** [udp.c:711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-711)
@@ -472,14 +472,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
 There are no arguments: udp_init prepares the UDP subsystem, and udp_new returns a new UDP PCB.
 
-- [`net\udp_init`](../../docs/core_catalog/bindings/net.lm2#L23302)
+- [`net.udp_init`](../../docs/core_catalog/bindings/net.lm2#L23302)
 
   Initialize this module.
 
   **Call shape [`udp_init`](../../docs/core_catalog/bindings/net.lm2#L23302):**
 
   ```lm2
-  net\lwip\udp_init()
+  net.lwip\udp_init()
   ```
 
   **C implementation:** [udp.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-87)
@@ -492,14 +492,14 @@ There are no arguments: udp_init prepares the UDP subsystem, and udp_new returns
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\udp_new`](../../docs/core_catalog/bindings/net.lm2#L23069)
+- [`net.udp_new`](../../docs/core_catalog/bindings/net.lm2#L23069)
 
   The following functions is the application layer interface to the UDP code.
 
   **Call shape [`udp_new`](../../docs/core_catalog/bindings/net.lm2#L23069):**
 
   ```lm2
-  net\lwip\udp_new()
+  net.lwip\udp_new()
   ```
 
   <a id="worked-capi_2e8dccff359f2ffa"></a>
@@ -508,7 +508,7 @@ There are no arguments: udp_init prepares the UDP subsystem, and udp_new returns
   Save the address returned by `udp_new` and check it before accessing the data.
 
   ```lm2
-  address :@net\lwip\struct_udp_pcb net\lwip\udp_new()
+  address :@net.lwip\struct_udp_pcb net.lwip\udp_new()
   hasAddress :int (address != 0)
   ```
 
@@ -536,14 +536,14 @@ Group membership determines which multicast messages an interface receives.
 | `iface`, `netif_addr`, `if_idx` | The membership interface, specified by its address or index. |
 | `ttl`, `opt`, `join_or_leave` | Ttl limits packet hops; opt enables multicast loopback. Join_or_leave selects joining or leaving the group. |
 
-- [`net\mcast_hops`](../../docs/core_catalog/bindings/net.lm2#L274)
+- [`net.mcast_hops`](../../docs/core_catalog/bindings/net.lm2#L274)
 
   Set the Multicast Time to Live (ttl) for a multicast transmission. If the TTL is 0, packets will only be seen by sockets on the local machine, and only when multicast loopback is enabled.
 
   **Call shape [`apr_mcast_hops`](../../docs/core_catalog/bindings/net.lm2#L274):**
 
   ```lm2
-  net\apr\mcast_hops(input_sock input_ttl)
+  net.apr\mcast_hops(input_sock input_ttl)
   ```
 
   **C implementation:** [multicast.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fmulticast.c&lang=en#line-265)
@@ -556,14 +556,14 @@ Group membership determines which multicast messages an interface receives.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`net\mcast_interface`](../../docs/core_catalog/bindings/net.lm2#L442)
+- [`net.mcast_interface`](../../docs/core_catalog/bindings/net.lm2#L442)
 
   Set the Interface to be used for outgoing Multicast Transmissions.
 
   **Call shape [`apr_mcast_interface`](../../docs/core_catalog/bindings/net.lm2#L442):**
 
   ```lm2
-  net\apr\mcast_interface(input_sock input_iface)
+  net.apr\mcast_interface(input_sock input_iface)
   ```
 
   **C implementation:** [multicast.c:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fmulticast.c&lang=en#line-284)
@@ -576,14 +576,14 @@ Group membership determines which multicast messages an interface receives.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`net\mcast_join`](../../docs/core_catalog/bindings/net.lm2#L513)
+- [`net.mcast_join`](../../docs/core_catalog/bindings/net.lm2#L513)
 
   Join a Multicast Group
 
   **Call shape [`apr_mcast_join`](../../docs/core_catalog/bindings/net.lm2#L513):**
 
   ```lm2
-  net\apr\mcast_join(input_sock input_join input_iface input_source)
+  net.apr\mcast_join(input_sock input_join input_iface input_source)
   ```
 
   **C implementation:** [multicast.c:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fmulticast.c&lang=en#line-241)
@@ -596,14 +596,14 @@ Group membership determines which multicast messages an interface receives.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`net\mcast_leave`](../../docs/core_catalog/bindings/net.lm2#L497)
+- [`net.mcast_leave`](../../docs/core_catalog/bindings/net.lm2#L497)
 
   Leave a Multicast Group. All arguments must be the same as apr_mcast_join.
 
   **Call shape [`apr_mcast_leave`](../../docs/core_catalog/bindings/net.lm2#L497):**
 
   ```lm2
-  net\apr\mcast_leave(input_sock input_addr input_iface input_source)
+  net.apr\mcast_leave(input_sock input_addr input_iface input_source)
   ```
 
   **C implementation:** [multicast.c:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fmulticast.c&lang=en#line-253)
@@ -616,14 +616,14 @@ Group membership determines which multicast messages an interface receives.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`net\mcast_loopback`](../../docs/core_catalog/bindings/net.lm2#L261)
+- [`net.mcast_loopback`](../../docs/core_catalog/bindings/net.lm2#L261)
 
   Toggle IP Multicast Loopback
 
   **Call shape [`apr_mcast_loopback`](../../docs/core_catalog/bindings/net.lm2#L261):**
 
   ```lm2
-  net\apr\mcast_loopback(input_sock input_opt)
+  net.apr\mcast_loopback(input_sock input_opt)
   ```
 
   <a id="worked-capi_ba2ca022e9b87077"></a>
@@ -632,7 +632,7 @@ Group membership determines which multicast messages an interface receives.
   Call `mcast_loopback` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :net\apr\apr_status_t net\apr\mcast_loopback(sock opt)
+  observed :net.apr\apr_status_t net.apr\mcast_loopback(sock opt)
   matched :int (observed = expectedStatus)
   ```
 
@@ -648,12 +648,12 @@ Group membership determines which multicast messages an interface receives.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`net\netconn_join_leave_group`](../../docs/core_catalog/bindings/net.lm2#L20360)
+- [`net.netconn_join_leave_group`](../../docs/core_catalog/bindings/net.lm2#L20360)
 
   **Call shape [`netconn_join_leave_group`](../../docs/core_catalog/bindings/net.lm2#L20360):**
 
   ```lm2
-  net\lwip\netconn_join_leave_group(input_conn input_multiaddr input_netif_addr input_join_or_leave)
+  net.lwip\netconn_join_leave_group(input_conn input_multiaddr input_netif_addr input_join_or_leave)
   ```
 
   Source: [api.h:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-354) · [LMX adapter: net.lm2:20350](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20350)
@@ -664,12 +664,12 @@ Group membership determines which multicast messages an interface receives.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netconn_join_leave_group_netif`](../../docs/core_catalog/bindings/net.lm2#L20397)
+- [`net.netconn_join_leave_group_netif`](../../docs/core_catalog/bindings/net.lm2#L20397)
 
   **Call shape [`netconn_join_leave_group_netif`](../../docs/core_catalog/bindings/net.lm2#L20397):**
 
   ```lm2
-  net\lwip\netconn_join_leave_group_netif(input_conn input_multiaddr input_if_idx input_join_or_leave)
+  net.lwip\netconn_join_leave_group_netif(input_conn input_multiaddr input_if_idx input_join_or_leave)
   ```
 
   Source: [api.h:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-356) · [LMX adapter: net.lm2:20386](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20386)
@@ -696,14 +696,14 @@ Creation and initialization prepare working state; reset returns it to the start
 | `privkey`, `privkey_len`, `privkey_pass`, `privkey_pass_len` | Private-key data and length; an encrypted key password is a separate byte array with its length. |
 | `cert_count`, `dest`, `ctx` | Cert_count sets the number of key/certificate pairs in a server configuration. Dest is the TLS session to initialize; ctx is the Mbed TLS network context to initialize. |
 
-- [`net\altcp_tls_alloc`](../../docs/core_catalog/bindings/net.lm2#L19653)
+- [`net.altcp_tls_alloc`](../../docs/core_catalog/bindings/net.lm2#L19653)
 
   altcp_allocator_t / `altcp_new`. 'arg' must contain a struct altcp_tls_config *.
 
   **Call shape [`altcp_tls_alloc`](../../docs/core_catalog/bindings/net.lm2#L19653):**
 
   ```lm2
-  net\lwip\altcp_tls_alloc(input_arg input_ip_type)
+  net.lwip\altcp_tls_alloc(input_arg input_ip_type)
   ```
 
   <details>
@@ -724,12 +724,12 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\altcp_tls_create_config_client`](../../docs/core_catalog/bindings/net.lm2#L19921)
+- [`net.altcp_tls_create_config_client`](../../docs/core_catalog/bindings/net.lm2#L19921)
 
   **Call shape [`altcp_tls_create_config_client`](../../docs/core_catalog/bindings/net.lm2#L19921):**
 
   ```lm2
-  net\lwip\altcp_tls_create_config_client(input_cert input_cert_len)
+  net.lwip\altcp_tls_create_config_client(input_cert input_cert_len)
   ```
 
   Source: [altcp_tls.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-92) · [LMX adapter: net.lm2:19913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19913) · [altcp_tls.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-95) · [LMX adapter: net.lm2:19913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19913)
@@ -740,12 +740,12 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\altcp_tls_create_config_client_2wayauth`](../../docs/core_catalog/bindings/net.lm2#L19947)
+- [`net.altcp_tls_create_config_client_2wayauth`](../../docs/core_catalog/bindings/net.lm2#L19947)
 
   **Call shape [`altcp_tls_create_config_client_2wayauth`](../../docs/core_catalog/bindings/net.lm2#L19947):**
 
   ```lm2
-  net\lwip\altcp_tls_create_config_client_2wayauth(input_ca input_ca_len input_privkey input_privkey_len input_privkey_pass input_privkey_pass_len input_cert input_cert_len)
+  net.lwip\altcp_tls_create_config_client_2wayauth(input_ca input_ca_len input_privkey input_privkey_len input_privkey_pass input_privkey_pass_len input_cert input_cert_len)
   ```
 
   Source: [altcp_tls.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-97) · [LMX adapter: net.lm2:19926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19926) · [altcp_tls.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-100) · [LMX adapter: net.lm2:19926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19926)
@@ -756,12 +756,12 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\altcp_tls_create_config_server`](../../docs/core_catalog/bindings/net.lm2#L24368)
+- [`net.altcp_tls_create_config_server`](../../docs/core_catalog/bindings/net.lm2#L24368)
 
   **Call shape [`altcp_tls_create_config_server`](../../docs/core_catalog/bindings/net.lm2#L24368):**
 
   ```lm2
-  net\lwip\altcp_tls_create_config_server(input_cert_count)
+  net.lwip\altcp_tls_create_config_server(input_cert_count)
   ```
 
   Source: [altcp_tls.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-70) · [LMX adapter: net.lm2:24363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24363) · [altcp_tls.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-73) · [LMX adapter: net.lm2:24363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24363)
@@ -772,14 +772,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\altcp_tls_create_config_server_privkey_cert`](../../docs/core_catalog/bindings/net.lm2#L19969)
+- [`net.altcp_tls_create_config_server_privkey_cert`](../../docs/core_catalog/bindings/net.lm2#L19969)
 
   altcp_tls_config_server_add_privkey_cert)
 
   **Call shape [`altcp_tls_create_config_server_privkey_cert`](../../docs/core_catalog/bindings/net.lm2#L19969):**
 
   ```lm2
-  net\lwip\altcp_tls_create_config_server_privkey_cert(input_privkey input_privkey_len input_privkey_pass input_privkey_pass_len input_cert input_cert_len)
+  net.lwip\altcp_tls_create_config_server_privkey_cert(input_privkey input_privkey_len input_privkey_pass input_privkey_pass_len input_cert input_cert_len)
   ```
 
   Source: [altcp_tls.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-83) · [LMX adapter: net.lm2:19952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19952) · [altcp_tls.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-88) · [LMX adapter: net.lm2:19952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19952)
@@ -790,12 +790,12 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\altcp_tls_init_session`](../../docs/core_catalog/bindings/net.lm2#L23663)
+- [`net.altcp_tls_init_session`](../../docs/core_catalog/bindings/net.lm2#L23663)
 
   **Call shape [`altcp_tls_init_session`](../../docs/core_catalog/bindings/net.lm2#L23663):**
 
   ```lm2
-  net\lwip\altcp_tls_init_session(input_dest)
+  net.lwip\altcp_tls_init_session(input_dest)
   ```
 
   Source: [altcp_tls.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-164) · [LMX adapter: net.lm2:23652](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23652) · [altcp_tls.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-168) · [LMX adapter: net.lm2:23652](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23652)
@@ -806,14 +806,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\altcp_tls_new`](../../docs/core_catalog/bindings/net.lm2#L20286)
+- [`net.altcp_tls_new`](../../docs/core_catalog/bindings/net.lm2#L20286)
 
   This standard allocator function creates an altcp pcb for TLS over TCP
 
   **Call shape [`altcp_tls_new`](../../docs/core_catalog/bindings/net.lm2#L20286):**
 
   ```lm2
-  net\lwip\altcp_tls_new(input_config input_ip_type)
+  net.lwip\altcp_tls_new(input_config input_ip_type)
   ```
 
   **C implementation:** [altcp_alloc.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp_alloc.c&lang=en#line-61)
@@ -826,14 +826,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\mbedtls_net_init`](../../docs/core_catalog/bindings/net.lm2#L26392)
+- [`net.mbedtls_net_init`](../../docs/core_catalog/bindings/net.lm2#L26392)
 
   Initialize a context Just makes the context ready to be used or freed safely.
 
   **Call shape [`mbedtls_net_init`](../../docs/core_catalog/bindings/net.lm2#L26392):**
 
   ```lm2
-  net\mbedtls\mbedtls_net_init(input_ctx)
+  net.mbedtls\mbedtls_net_init(input_ctx)
   ```
 
   <a id="worked-capi_8cd877f4e5b94e37"></a>
@@ -843,7 +843,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   ```lm2
   if: settingsChanged
-      net\mbedtls\mbedtls_net_init(ctx)
+      net.mbedtls\mbedtls_net_init(ctx)
       settingsChanged := 0
   ```
 
@@ -877,12 +877,12 @@ Settings control subsequent work; a callback connects an event to an application
 | `conn`, `from` | Conn is the ALTCP TLS connection; from holds a saved session to resume. |
 | `ctx` | The Mbed TLS network context to switch into blocking or nonblocking mode. |
 
-- [`net\altcp_tls_config_server_add_privkey_cert`](../../docs/core_catalog/bindings/net.lm2#L20258)
+- [`net.altcp_tls_config_server_add_privkey_cert`](../../docs/core_catalog/bindings/net.lm2#L20258)
 
   **Call shape [`altcp_tls_config_server_add_privkey_cert`](../../docs/core_catalog/bindings/net.lm2#L20258):**
 
   ```lm2
-  net\lwip\altcp_tls_config_server_add_privkey_cert(input_config input_privkey input_privkey_len input_privkey_pass input_privkey_pass_len input_cert input_cert_len)
+  net.lwip\altcp_tls_config_server_add_privkey_cert(input_config input_privkey input_privkey_len input_privkey_pass input_privkey_pass_len input_cert input_cert_len)
   ```
 
   Source: [altcp_tls.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-75) · [LMX adapter: net.lm2:20239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20239) · [altcp_tls.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-78) · [LMX adapter: net.lm2:20239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20239)
@@ -893,12 +893,12 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\altcp_tls_configure_alpn_protocols`](../../docs/core_catalog/bindings/net.lm2#L20234)
+- [`net.altcp_tls_configure_alpn_protocols`](../../docs/core_catalog/bindings/net.lm2#L20234)
 
   **Call shape [`altcp_tls_configure_alpn_protocols`](../../docs/core_catalog/bindings/net.lm2#L20234):**
 
   ```lm2
-  net\lwip\altcp_tls_configure_alpn_protocols(input_conf input_protos)
+  net.lwip\altcp_tls_configure_alpn_protocols(input_conf input_protos)
   ```
 
   Source: [altcp_tls.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-104) · [LMX adapter: net.lm2:20226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20226) · [altcp_tls.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-111) · [LMX adapter: net.lm2:20226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20226)
@@ -909,12 +909,12 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\altcp_tls_set_session`](../../docs/core_catalog/bindings/net.lm2#L20171)
+- [`net.altcp_tls_set_session`](../../docs/core_catalog/bindings/net.lm2#L20171)
 
   **Call shape [`altcp_tls_set_session`](../../docs/core_catalog/bindings/net.lm2#L20171):**
 
   ```lm2
-  net\lwip\altcp_tls_set_session(input_conn input_from)
+  net.lwip\altcp_tls_set_session(input_conn input_from)
   ```
 
   Source: [altcp_tls.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-177) · [LMX adapter: net.lm2:20164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20164) · [altcp_tls.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-182) · [LMX adapter: net.lm2:20164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20164)
@@ -925,7 +925,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\mbedtls_net_set_block`](../../docs/core_catalog/bindings/net.lm2#L26364)
+- [`net.mbedtls_net_set_block`](../../docs/core_catalog/bindings/net.lm2#L26364)
 
   Set the socket blocking
 
@@ -934,7 +934,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`mbedtls_net_set_block`](../../docs/core_catalog/bindings/net.lm2#L26364):**
 
   ```lm2
-  net\mbedtls\mbedtls_net_set_block(input_ctx)
+  net.mbedtls\mbedtls_net_set_block(input_ctx)
   ```
 
   <a id="worked-capi_8d04b65ac68cfe7e"></a>
@@ -943,7 +943,7 @@ Settings control subsequent work; a callback connects an event to an application
   Check whether `mbedtls_net_set_block` succeeded.
 
   ```lm2
-  int: status := net\mbedtls\mbedtls_net_set_block(ctx), succeeded := status = 0
+  int: status := net.mbedtls\mbedtls_net_set_block(ctx), succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -965,7 +965,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\mbedtls_net_set_nonblock`](../../docs/core_catalog/bindings/net.lm2#L26371)
+- [`net.mbedtls_net_set_nonblock`](../../docs/core_catalog/bindings/net.lm2#L26371)
 
   Set the socket non-blocking
 
@@ -974,7 +974,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`mbedtls_net_set_nonblock`](../../docs/core_catalog/bindings/net.lm2#L26371):**
 
   ```lm2
-  net\mbedtls\mbedtls_net_set_nonblock(input_ctx)
+  net.mbedtls\mbedtls_net_set_nonblock(input_ctx)
   ```
 
   **C implementation:** [net_sockets.c:436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=en#line-436)
@@ -1000,12 +1000,12 @@ The following methods operate on the selected family’s state and data.
 | `rw`, `timeout`, `usec` | Rw selects read/write readiness. Poll and recv_timeout use millisecond timeouts; net_usleep takes microseconds in usec. |
 | `public_key`, `secret_key` | Output objects for a Cute Net signing-key pair; sign_keygen fills both. |
 
-- [`net\altcp_tls_context`](../../docs/core_catalog/bindings/net.lm2#L23595)
+- [`net.altcp_tls_context`](../../docs/core_catalog/bindings/net.lm2#L23595)
 
   **Call shape [`altcp_tls_context`](../../docs/core_catalog/bindings/net.lm2#L23595):**
 
   ```lm2
-  net\lwip\altcp_tls_context(input_conn)
+  net.lwip\altcp_tls_context(input_conn)
   ```
 
   Source: [altcp_tls.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-147) · [LMX adapter: net.lm2:23590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23590) · [altcp_tls.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-151) · [LMX adapter: net.lm2:23590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23590)
@@ -1016,12 +1016,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\altcp_tls_wrap`](../../docs/core_catalog/bindings/net.lm2#L20272)
+- [`net.altcp_tls_wrap`](../../docs/core_catalog/bindings/net.lm2#L20272)
 
   **Call shape [`altcp_tls_wrap`](../../docs/core_catalog/bindings/net.lm2#L20272):**
 
   ```lm2
-  net\lwip\altcp_tls_wrap(input_config input_inner_pcb)
+  net.lwip\altcp_tls_wrap(input_config input_inner_pcb)
   ```
 
   Source: [altcp_tls.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-129) · [LMX adapter: net.lm2:20263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20263) · [altcp_tls.h:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-132) · [LMX adapter: net.lm2:20263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20263)
@@ -1032,7 +1032,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\cn_crypto_generate_key`](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_fcfea6b32cc1ad85)
+- [`net.cn_crypto_generate_key`](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_fcfea6b32cc1ad85)
 
   Generates a cryptography key in a cryptographically secure way.
 
@@ -1048,14 +1048,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\cn_crypto_sign_keygen`](../../docs/core_catalog/bindings/net.lm2#L3831)
+- [`net.cn_crypto_sign_keygen`](../../docs/core_catalog/bindings/net.lm2#L3831)
 
   Generates a cryptographically secure keypair, used for facilitating connect tokens.
 
   **Call shape [`cn_crypto_sign_keygen`](../../docs/core_catalog/bindings/net.lm2#L3831):**
 
   ```lm2
-  net\cute_net\cn_crypto_sign_keygen(input_public_key input_secret_key)
+  net.cute_net\cn_crypto_sign_keygen(input_public_key input_secret_key)
   ```
 
   **Implementation in header:** [cute_net.h:5402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-5402) · [LMX adapter: net.lm2:3823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3823)
@@ -1068,7 +1068,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\mbedtls_net_accept`](../../docs/core_catalog/bindings/net.lm2#L26332)
+- [`net.mbedtls_net_accept`](../../docs/core_catalog/bindings/net.lm2#L26332)
 
   Accept a connection from a remote client
 
@@ -1083,7 +1083,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_net_accept`](../../docs/core_catalog/bindings/net.lm2#L26332):**
 
   ```lm2
-  net\mbedtls\mbedtls_net_accept(input_bind_ctx input_client_ctx input_client_ip input_buf_size input_cip_len)
+  net.mbedtls\mbedtls_net_accept(input_bind_ctx input_client_ctx input_client_ip input_buf_size input_cip_len)
   ```
 
   **C implementation:** [net_sockets.c:315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=en#line-315)
@@ -1096,7 +1096,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\mbedtls_net_bind`](../../docs/core_catalog/bindings/net.lm2#L26294)
+- [`net.mbedtls_net_bind`](../../docs/core_catalog/bindings/net.lm2#L26294)
 
   Create a receiving socket on bind_ip:port in the chosen protocol. If bind_ip == NULL, all interfaces are bound.
 
@@ -1109,7 +1109,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_net_bind`](../../docs/core_catalog/bindings/net.lm2#L26294):**
 
   ```lm2
-  net\mbedtls\mbedtls_net_bind(input_ctx input_bind_ip input_port input_proto)
+  net.mbedtls\mbedtls_net_bind(input_ctx input_bind_ip input_port input_proto)
   ```
 
   <details>
@@ -1132,7 +1132,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\mbedtls_net_connect`](../../docs/core_catalog/bindings/net.lm2#L26311)
+- [`net.mbedtls_net_connect`](../../docs/core_catalog/bindings/net.lm2#L26311)
 
   Initiate a connection with host:port in the given protocol
 
@@ -1144,7 +1144,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_net_connect`](../../docs/core_catalog/bindings/net.lm2#L26311):**
 
   ```lm2
-  net\mbedtls\mbedtls_net_connect(input_ctx input_host input_port input_proto)
+  net.mbedtls\mbedtls_net_connect(input_ctx input_host input_port input_proto)
   ```
 
   <details>
@@ -1166,7 +1166,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\mbedtls_net_poll`](../../docs/core_catalog/bindings/net.lm2#L26352)
+- [`net.mbedtls_net_poll`](../../docs/core_catalog/bindings/net.lm2#L26352)
 
   Check and wait for the context to be ready for read/write
 
@@ -1176,7 +1176,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_net_poll`](../../docs/core_catalog/bindings/net.lm2#L26352):**
 
   ```lm2
-  net\mbedtls\mbedtls_net_poll(input_ctx input_rw input_timeout)
+  net.mbedtls\mbedtls_net_poll(input_ctx input_rw input_timeout)
   ```
 
   <a id="worked-capi_413f233c225db932"></a>
@@ -1186,7 +1186,7 @@ The following methods operate on the selected family’s state and data.
 
   ```lm2
   int:
-      observed := net\mbedtls\mbedtls_net_poll(ctx rw timeout)
+      observed := net.mbedtls\mbedtls_net_poll(ctx rw timeout)
       matches := observed = expected
   ```
 
@@ -1213,7 +1213,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\mbedtls_net_recv`](../../docs/core_catalog/bindings/net.lm2#L26255)
+- [`net.mbedtls_net_recv`](../../docs/core_catalog/bindings/net.lm2#L26255)
 
   Read at most 'len' characters. If no error occurs, the actual amount read is returned.
 
@@ -1224,7 +1224,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_net_recv`](../../docs/core_catalog/bindings/net.lm2#L26255):**
 
   ```lm2
-  net\mbedtls\mbedtls_net_recv(input_ctx input_buf input_len)
+  net.mbedtls\mbedtls_net_recv(input_ctx input_buf input_len)
   ```
 
   <details>
@@ -1244,7 +1244,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\mbedtls_net_recv_timeout`](../../docs/core_catalog/bindings/net.lm2#L26276)
+- [`net.mbedtls_net_recv_timeout`](../../docs/core_catalog/bindings/net.lm2#L26276)
 
   Read at most 'len' characters, blocking for at most 'timeout' seconds. If no error occurs, the actual amount read is returned.
 
@@ -1257,7 +1257,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_net_recv_timeout`](../../docs/core_catalog/bindings/net.lm2#L26276):**
 
   ```lm2
-  net\mbedtls\mbedtls_net_recv_timeout(input_ctx input_buf input_len input_timeout)
+  net.mbedtls\mbedtls_net_recv_timeout(input_ctx input_buf input_len input_timeout)
   ```
 
   <details>
@@ -1286,7 +1286,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\mbedtls_net_send`](../../docs/core_catalog/bindings/net.lm2#L26238)
+- [`net.mbedtls_net_send`](../../docs/core_catalog/bindings/net.lm2#L26238)
 
   Write at most 'len' characters. If no error occurs, the actual amount written is returned.
 
@@ -1297,7 +1297,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_net_send`](../../docs/core_catalog/bindings/net.lm2#L26238):**
 
   ```lm2
-  net\mbedtls\mbedtls_net_send(input_ctx input_buf input_len)
+  net.mbedtls\mbedtls_net_send(input_ctx input_buf input_len)
   ```
 
   <details>
@@ -1317,14 +1317,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\mbedtls_net_usleep`](../../docs/core_catalog/bindings/net.lm2#L26402)
+- [`net.mbedtls_net_usleep`](../../docs/core_catalog/bindings/net.lm2#L26402)
 
   Portable usleep helper
 
   **Call shape [`mbedtls_net_usleep`](../../docs/core_catalog/bindings/net.lm2#L26402):**
 
   ```lm2
-  net\mbedtls\mbedtls_net_usleep(input_usec)
+  net.mbedtls\mbedtls_net_usleep(input_usec)
   ```
 
   <details>
@@ -1351,12 +1351,12 @@ Completion operations close an exchange or release resources owned by an object.
 
 `conf` is an ALT TCP TLS configuration, `dest` is a saved TLS session, and `ctx` is an Mbed TLS network context. The corresponding free/close operation ends use of that object.
 
-- [`net\altcp_tls_free_config`](../../docs/core_catalog/bindings/net.lm2#L23647)
+- [`net.altcp_tls_free_config`](../../docs/core_catalog/bindings/net.lm2#L23647)
 
   **Call shape [`altcp_tls_free_config`](../../docs/core_catalog/bindings/net.lm2#L23647):**
 
   ```lm2
-  net\lwip\altcp_tls_free_config(input_conf)
+  net.lwip\altcp_tls_free_config(input_conf)
   ```
 
   Source: [altcp_tls.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-113) · [LMX adapter: net.lm2:23642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23642) · [altcp_tls.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-116) · [LMX adapter: net.lm2:23642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23642)
@@ -1367,12 +1367,12 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\altcp_tls_free_entropy`](../../docs/core_catalog/bindings/net.lm2#L23125)
+- [`net.altcp_tls_free_entropy`](../../docs/core_catalog/bindings/net.lm2#L23125)
 
   **Call shape [`altcp_tls_free_entropy`](../../docs/core_catalog/bindings/net.lm2#L23125):**
 
   ```lm2
-  net\lwip\altcp_tls_free_entropy()
+  net.lwip\altcp_tls_free_entropy()
   ```
 
   Source: [altcp_tls.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-118) · [LMX adapter: net.lm2:23115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115) · [altcp_tls.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-127) · [LMX adapter: net.lm2:23115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115)
@@ -1383,12 +1383,12 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\altcp_tls_free_session`](../../docs/core_catalog/bindings/net.lm2#L23657)
+- [`net.altcp_tls_free_session`](../../docs/core_catalog/bindings/net.lm2#L23657)
 
   **Call shape [`altcp_tls_free_session`](../../docs/core_catalog/bindings/net.lm2#L23657):**
 
   ```lm2
-  net\lwip\altcp_tls_free_session(input_dest)
+  net.lwip\altcp_tls_free_session(input_dest)
   ```
 
   Source: [altcp_tls.h:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-184) · [LMX adapter: net.lm2:23652](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23652) · [altcp_tls.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-188) · [LMX adapter: net.lm2:23652](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23652)
@@ -1399,14 +1399,14 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\mbedtls_net_close`](../../docs/core_catalog/bindings/net.lm2#L26380)
+- [`net.mbedtls_net_close`](../../docs/core_catalog/bindings/net.lm2#L26380)
 
   Closes down the connection and free associated data
 
   **Call shape [`mbedtls_net_close`](../../docs/core_catalog/bindings/net.lm2#L26380):**
 
   ```lm2
-  net\mbedtls\mbedtls_net_close(input_ctx)
+  net.mbedtls\mbedtls_net_close(input_ctx)
   ```
 
   <details>
@@ -1430,14 +1430,14 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\mbedtls_net_free`](../../docs/core_catalog/bindings/net.lm2#L26386)
+- [`net.mbedtls_net_free`](../../docs/core_catalog/bindings/net.lm2#L26386)
 
   Gracefully shutdown the connection and free associated data
 
   **Call shape [`mbedtls_net_free`](../../docs/core_catalog/bindings/net.lm2#L26386):**
 
   ```lm2
-  net\mbedtls\mbedtls_net_free(input_ctx)
+  net.mbedtls\mbedtls_net_free(input_ctx)
   ```
 
   <a id="worked-capi_6007b5bdcced1ee3"></a>
@@ -1447,7 +1447,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   ```lm2
   if: releasePending
-      net\mbedtls\mbedtls_net_free(ctx)
+      net.mbedtls\mbedtls_net_free(ctx)
       releasePending := 0
   ```
 
@@ -1483,12 +1483,12 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `conn`, `dest` | Conn is an active ALTCP TLS connection; get_session writes its session into dest. |
 | `data`, `byte_count` | Random_bytes fills data with byte_count random bytes. |
 
-- [`net\altcp_tls_get_session`](../../docs/core_catalog/bindings/net.lm2#L20160)
+- [`net.altcp_tls_get_session`](../../docs/core_catalog/bindings/net.lm2#L20160)
 
   **Call shape [`altcp_tls_get_session`](../../docs/core_catalog/bindings/net.lm2#L20160):**
 
   ```lm2
-  net\lwip\altcp_tls_get_session(input_conn input_dest)
+  net.lwip\altcp_tls_get_session(input_conn input_dest)
   ```
 
   Source: [altcp_tls.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-170) · [LMX adapter: net.lm2:20152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20152) · [altcp_tls.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-175) · [LMX adapter: net.lm2:20152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20152)
@@ -1499,14 +1499,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\cn_crypto_random_bytes`](../../docs/core_catalog/bindings/net.lm2#L3717)
+- [`net.cn_crypto_random_bytes`](../../docs/core_catalog/bindings/net.lm2#L3717)
 
   Fills a buffer in a cryptographically secure way (i.e. a slow way).
 
   **Call shape [`cn_crypto_random_bytes`](../../docs/core_catalog/bindings/net.lm2#L3717):**
 
   ```lm2
-  net\cute_net\cn_crypto_random_bytes(input_data input_byte_count)
+  net.cute_net\cn_crypto_random_bytes(input_data input_byte_count)
   ```
 
   <a id="worked-capi_289e8abe792de50c"></a>
@@ -1516,7 +1516,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   ```lm2
   if: hasItem
-      net\cute_net\cn_crypto_random_bytes(data byte_count)
+      net.cute_net\cn_crypto_random_bytes(data byte_count)
       calls += 1
   ```
 
@@ -1545,12 +1545,12 @@ Compression changes the representation of a transmitted block; a check value val
 | `outData`, `outLimit` | Output storage and its byte capacity. Compress/decompress returns the written length. |
 | `commandNumber` | The ENet command code whose protocol representation size is queried. |
 
-- [`net\enet_crc32`](../../docs/core_catalog/bindings/net.lm2#L9098)
+- [`net.enet_crc32`](../../docs/core_catalog/bindings/net.lm2#L9098)
 
   **Call shape [`enet_crc32`](../../docs/core_catalog/bindings/net.lm2#L9098):**
 
   ```lm2
-  net\enet\enet_crc32(input_arg1 input_arg2)
+  net.enet\enet_crc32(input_arg1 input_arg2)
   ```
 
   **C implementation:** [packet.c:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpacket.c&lang=en#line-138)
@@ -1563,12 +1563,12 @@ Compression changes the representation of a transmitted block; a check value val
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_protocol_command_size`](../../docs/core_catalog/bindings/net.lm2#L8450)
+- [`net.enet_protocol_command_size`](../../docs/core_catalog/bindings/net.lm2#L8450)
 
   **Call shape [`enet_protocol_command_size`](../../docs/core_catalog/bindings/net.lm2#L8450):**
 
   ```lm2
-  net\enet\enet_protocol_command_size(input_arg1)
+  net.enet\enet_protocol_command_size(input_arg1)
   ```
 
   <a id="worked-capi_b5516530af5164eb"></a>
@@ -1577,7 +1577,7 @@ Compression changes the representation of a transmitted block; a check value val
   Compare the result of `enet_protocol_command_size` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :size_t net\enet\enet_protocol_command_size(inputEnetUint81)
+  measured :size_t net.enet\enet_protocol_command_size(inputEnetUint81)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -1593,12 +1593,12 @@ Compression changes the representation of a transmitted block; a check value val
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_range_coder_compress`](../../docs/core_catalog/bindings/net.lm2#L9021)
+- [`net.enet_range_coder_compress`](../../docs/core_catalog/bindings/net.lm2#L9021)
 
   **Call shape [`enet_range_coder_compress`](../../docs/core_catalog/bindings/net.lm2#L9021):**
 
   ```lm2
-  net\enet\enet_range_coder_compress(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
+  net.enet\enet_range_coder_compress(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
   ```
 
   **C implementation:** [compress.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fcompress.c&lang=en#line-247)
@@ -1611,12 +1611,12 @@ Compression changes the representation of a transmitted block; a check value val
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_range_coder_create`](../../docs/core_catalog/bindings/net.lm2#L9141)
+- [`net.enet_range_coder_create`](../../docs/core_catalog/bindings/net.lm2#L9141)
 
   **Call shape [`enet_range_coder_create`](../../docs/core_catalog/bindings/net.lm2#L9141):**
 
   ```lm2
-  net\enet\enet_range_coder_create()
+  net.enet\enet_range_coder_create()
   ```
 
   **C implementation:** [compress.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fcompress.c&lang=en#line-49)
@@ -1629,12 +1629,12 @@ Compression changes the representation of a transmitted block; a check value val
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_range_coder_decompress`](../../docs/core_catalog/bindings/net.lm2#L9039)
+- [`net.enet_range_coder_decompress`](../../docs/core_catalog/bindings/net.lm2#L9039)
 
   **Call shape [`enet_range_coder_decompress`](../../docs/core_catalog/bindings/net.lm2#L9039):**
 
   ```lm2
-  net\enet\enet_range_coder_decompress(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+  net.enet\enet_range_coder_decompress(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   **C implementation:** [compress.c:499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fcompress.c&lang=en#line-499)
@@ -1647,12 +1647,12 @@ Compression changes the representation of a transmitted block; a check value val
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_range_coder_destroy`](../../docs/core_catalog/bindings/net.lm2#L9163)
+- [`net.enet_range_coder_destroy`](../../docs/core_catalog/bindings/net.lm2#L9163)
 
   **Call shape [`enet_range_coder_destroy`](../../docs/core_catalog/bindings/net.lm2#L9163):**
 
   ```lm2
-  net\enet\enet_range_coder_destroy(input_arg1)
+  net.enet\enet_range_coder_destroy(input_arg1)
   ```
 
   **C implementation:** [compress.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fcompress.c&lang=en#line-59)

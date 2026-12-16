@@ -177,9 +177,9 @@ Utensil: [каталог](../catalog/tensors_utensil.lmx), [тела](../binding
 
 | Профиль | Прямой адаптер | Поле для вызова с `CallRequest` |
 |---|---|---|
-| `liquidFloatMul` | `audio\dsp\liquid_dsp\matrixf_mul` | `MatrixBackendProfiles\liquidFloatMul\@MatrixNativeCallAPI\call` |
-| `liquidComplexFloatTranspose` | `audio\dsp\liquid_dsp\matrixcf_hermitian` | `MatrixBackendProfiles\liquidComplexFloatTranspose\@MatrixNativeCallAPI\call` |
-| `liquidComplexFloatAdjoint` | `audio\dsp\liquid_dsp\matrixcf_trans` | `MatrixBackendProfiles\liquidComplexFloatAdjoint\@MatrixNativeCallAPI\call` |
+| `liquidFloatMul` | `audio.dsp\liquid_dsp\matrixf_mul` | `MatrixBackendProfiles\liquidFloatMul\@MatrixNativeCallAPI\call` |
+| `liquidComplexFloatTranspose` | `audio.dsp\liquid_dsp\matrixcf_hermitian` | `MatrixBackendProfiles\liquidComplexFloatTranspose\@MatrixNativeCallAPI\call` |
+| `liquidComplexFloatAdjoint` | `audio.dsp\liquid_dsp\matrixcf_trans` | `MatrixBackendProfiles\liquidComplexFloatAdjoint\@MatrixNativeCallAPI\call` |
 
 Типы аргументов C и их порядок задаёт запись каталога. Перед вызовом `MatrixNativePrepared` поставщик проверяет соответствие запроса этой записи и выбранной сборке.
 

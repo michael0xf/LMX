@@ -6,7 +6,7 @@ Connections and options — the Apache APR-util, libpq and SQLite libraries.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `db\sql`.
+Group: `db.sql`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -28,14 +28,14 @@ Open a connection with database options, then configure encoding, limits and cal
 | `filename`, `ppDb`, `conninfo`, `params`, `flags`, `zVfs` | A SQLite path or libpq/APR connection settings. flags and zVfs select SQLite open mode/VFS; ppDb receives the connection. |
 | `arg1` | For sqlite3_close, arg1 is the connection; sqlite3_busy_timeout takes the connection and milliseconds (arg1, ms). For db_config, arg1 is the connection and op determines the following arguments. |
 
-- [`db\sql\PQclosePortal`](../../docs/core_catalog/bindings/db.lm2#L22289)
+- [`db.sql\PQclosePortal`](../../docs/core_catalog/bindings/db.lm2#L22289)
 
   PQclosePortal Close a previously created portal
 
   **Call shape [`PQclosePortal`](../../docs/core_catalog/bindings/db.lm2#L22289):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQclosePortal(input_conn input_portal)
+  db.sql\postgresql_libpq\PQclosePortal(input_conn input_portal)
   ```
 
   <details>
@@ -57,14 +57,14 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQconnectPoll`](../../docs/core_catalog/bindings/db.lm2#L23389)
+- [`db.sql\PQconnectPoll`](../../docs/core_catalog/bindings/db.lm2#L23389)
 
   ---------------- PQconnectPoll
 
   **Call shape [`PQconnectPoll`](../../docs/core_catalog/bindings/db.lm2#L23389):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQconnectPoll(input_conn)
+  db.sql\postgresql_libpq\PQconnectPoll(input_conn)
   ```
 
   <details>
@@ -106,14 +106,14 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQconnectStart`](../../docs/core_catalog/bindings/db.lm2#L21807)
+- [`db.sql\PQconnectStart`](../../docs/core_catalog/bindings/db.lm2#L21807)
 
   Asynchronous (non-blocking)
 
   **Call shape [`PQconnectStart`](../../docs/core_catalog/bindings/db.lm2#L21807):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQconnectStart(input_conninfo)
+  db.sql\postgresql_libpq\PQconnectStart(input_conninfo)
   ```
 
   <details>
@@ -149,7 +149,7 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQconnectdb`](../../docs/core_catalog/bindings/db.lm2#L21814)
+- [`db.sql\PQconnectdb`](../../docs/core_catalog/bindings/db.lm2#L21814)
 
   Synchronous (blocking)
 
@@ -176,7 +176,7 @@ Open a connection with database options, then configure encoding, limits and cal
   **Call shape [`PQconnectdb`](../../docs/core_catalog/bindings/db.lm2#L21814):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQconnectdb(input_conninfo)
+  db.sql\postgresql_libpq\PQconnectdb(input_conninfo)
   ```
 
   <details>
@@ -216,12 +216,12 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQconnectionNeedsPassword`](../../docs/core_catalog/bindings/db.lm2#L23698)
+- [`db.sql\PQconnectionNeedsPassword`](../../docs/core_catalog/bindings/db.lm2#L23698)
 
   **Call shape [`PQconnectionNeedsPassword`](../../docs/core_catalog/bindings/db.lm2#L23698):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQconnectionNeedsPassword(input_conn)
+  db.sql\postgresql_libpq\PQconnectionNeedsPassword(input_conn)
   ```
 
   **C implementation:** [fe-connect.c:7697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7697)
@@ -234,12 +234,12 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQconnectionUsedGSSAPI`](../../docs/core_catalog/bindings/db.lm2#L23703)
+- [`db.sql\PQconnectionUsedGSSAPI`](../../docs/core_catalog/bindings/db.lm2#L23703)
 
   **Call shape [`PQconnectionUsedGSSAPI`](../../docs/core_catalog/bindings/db.lm2#L23703):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQconnectionUsedGSSAPI(input_conn)
+  db.sql\postgresql_libpq\PQconnectionUsedGSSAPI(input_conn)
   ```
 
   **C implementation:** [fe-connect.c:7723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7723)
@@ -252,12 +252,12 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQconnectionUsedPassword`](../../docs/core_catalog/bindings/db.lm2#L23708)
+- [`db.sql\PQconnectionUsedPassword`](../../docs/core_catalog/bindings/db.lm2#L23708)
 
   **Call shape [`PQconnectionUsedPassword`](../../docs/core_catalog/bindings/db.lm2#L23708):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQconnectionUsedPassword(input_conn)
+  db.sql\postgresql_libpq\PQconnectionUsedPassword(input_conn)
   ```
 
   **C implementation:** [fe-connect.c:7712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7712)
@@ -270,14 +270,14 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQdefaultSSLKeyPassHook_OpenSSL`](../../docs/core_catalog/bindings/db.lm2#L23019)
+- [`db.sql\PQdefaultSSLKeyPassHook_OpenSSL`](../../docs/core_catalog/bindings/db.lm2#L23019)
 
   This is the default handler to return a client cert password from conn->sslpassword. Apps may install it explicitly if they want to prevent openssl from ever prompting on stdin.
 
   **Call shape [`PQdefaultSSLKeyPassHook_OpenSSL`](../../docs/core_catalog/bindings/db.lm2#L23019):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQdefaultSSLKeyPassHook_OpenSSL(input_buf input_size input_conn)
+  db.sql\postgresql_libpq\PQdefaultSSLKeyPassHook_OpenSSL(input_buf input_size input_conn)
   ```
 
   **C implementation — source variants:** [fe-secure-openssl.c:1936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure-openssl.c&lang=en#line-1936) · [fe-secure.c:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=en#line-497)
@@ -290,7 +290,7 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQfinish`](../../docs/core_catalog/bindings/db.lm2#L23572)
+- [`db.sql\PQfinish`](../../docs/core_catalog/bindings/db.lm2#L23572)
 
   close the current connection and free the PGconn data structure
 
@@ -317,7 +317,7 @@ Open a connection with database options, then configure encoding, limits and cal
   **Call shape [`PQfinish`](../../docs/core_catalog/bindings/db.lm2#L23572):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQfinish(input_conn)
+  db.sql\postgresql_libpq\PQfinish(input_conn)
   ```
 
   <details>
@@ -338,14 +338,14 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQinitOpenSSL`](../../docs/core_catalog/bindings/db.lm2#L21871)
+- [`db.sql\PQinitOpenSSL`](../../docs/core_catalog/bindings/db.lm2#L21871)
 
   More detailed way to tell libpq whether it needs to initialize OpenSSL
 
   **Call shape [`PQinitOpenSSL`](../../docs/core_catalog/bindings/db.lm2#L21871):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQinitOpenSSL(input_do_ssl input_do_crypto)
+  db.sql\postgresql_libpq\PQinitOpenSSL(input_do_ssl input_do_crypto)
   ```
 
   <details>
@@ -368,14 +368,14 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQreset`](../../docs/core_catalog/bindings/db.lm2#L23578)
+- [`db.sql\PQreset`](../../docs/core_catalog/bindings/db.lm2#L23578)
 
   Synchronous (blocking)
 
   **Call shape [`PQreset`](../../docs/core_catalog/bindings/db.lm2#L23578):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQreset(input_conn)
+  db.sql\postgresql_libpq\PQreset(input_conn)
   ```
 
   <details>
@@ -396,14 +396,14 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQresetPoll`](../../docs/core_catalog/bindings/db.lm2#L23395)
+- [`db.sql\PQresetPoll`](../../docs/core_catalog/bindings/db.lm2#L23395)
 
   PQresetPoll: resets the connection to the backend closes the existing connection and makes a new one
 
   **Call shape [`PQresetPoll`](../../docs/core_catalog/bindings/db.lm2#L23395):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQresetPoll(input_conn)
+  db.sql\postgresql_libpq\PQresetPoll(input_conn)
   ```
 
   **C implementation:** [fe-connect.c:5373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-5373)
@@ -416,14 +416,14 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQresetStart`](../../docs/core_catalog/bindings/db.lm2#L23470)
+- [`db.sql\PQresetStart`](../../docs/core_catalog/bindings/db.lm2#L23470)
 
   Asynchronous (non-blocking)
 
   **Call shape [`PQresetStart`](../../docs/core_catalog/bindings/db.lm2#L23470):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQresetStart(input_conn)
+  db.sql\postgresql_libpq\PQresetStart(input_conn)
   ```
 
   <details>
@@ -446,7 +446,7 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQsendClosePortal`](../../docs/core_catalog/bindings/db.lm2#L22269)
+- [`db.sql\PQsendClosePortal`](../../docs/core_catalog/bindings/db.lm2#L22269)
 
   PQsendClosePortal Submit a Close Portal command, but don't wait for it to finish
 
@@ -456,7 +456,7 @@ Open a connection with database options, then configure encoding, limits and cal
   **Call shape [`PQsendClosePortal`](../../docs/core_catalog/bindings/db.lm2#L22269):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQsendClosePortal(input_conn input_portal)
+  db.sql\postgresql_libpq\PQsendClosePortal(input_conn input_portal)
   ```
 
   <a id="worked-capi_1574e6bb85dda079"></a>
@@ -466,7 +466,7 @@ Open a connection with database options, then configure encoding, limits and cal
 
   ```lm2
   int:
-      observed := db\sql\postgresql_libpq\PQsendClosePortal(conn portal)
+      observed := db.sql\postgresql_libpq\PQsendClosePortal(conn portal)
       matches := observed = expected
   ```
 
@@ -482,12 +482,12 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQsetSSLKeyPassHook_OpenSSL`](../../docs/core_catalog/bindings/db.lm2#L21784)
+- [`db.sql\PQsetSSLKeyPassHook_OpenSSL`](../../docs/core_catalog/bindings/db.lm2#L21784)
 
   **Call shape [`PQsetSSLKeyPassHook_OpenSSL`](../../docs/core_catalog/bindings/db.lm2#L21784):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQsetSSLKeyPassHook_OpenSSL(input_hook)
+  db.sql\postgresql_libpq\PQsetSSLKeyPassHook_OpenSSL(input_hook)
   ```
 
   **C implementation — source variants:** [fe-secure-openssl.c:1960](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure-openssl.c&lang=en#line-1960) · [fe-secure.c:491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=en#line-491)
@@ -500,7 +500,7 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\dbd_close`](../../docs/core_catalog/bindings/db.lm2#L21072)
+- [`db.sql\dbd_close`](../../docs/core_catalog/bindings/db.lm2#L21072)
 
   apr_dbd_close: close a connection to a backend
 
@@ -509,7 +509,7 @@ Open a connection with database options, then configure encoding, limits and cal
   **Call shape [`apr_dbd_close`](../../docs/core_catalog/bindings/db.lm2#L21072):**
 
   ```lm2
-  db\sql\apr_util\dbd_close(input_driver input_handle)
+  db.sql\apr_util\dbd_close(input_driver input_handle)
   ```
 
   **C implementation:** [apr_dbd.c:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-276)
@@ -522,7 +522,7 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db\sql\dbd_open`](../../docs/core_catalog/bindings/db.lm2#L21206)
+- [`db.sql\dbd_open`](../../docs/core_catalog/bindings/db.lm2#L21206)
 
   apr_dbd_open: open a connection to a backend
 
@@ -532,7 +532,7 @@ Open a connection with database options, then configure encoding, limits and cal
   **Call shape [`apr_dbd_open`](../../docs/core_catalog/bindings/db.lm2#L21206):**
 
   ```lm2
-  db\sql\apr_util\dbd_open(input_driver input_pool input_params input_handle)
+  db.sql\apr_util\dbd_open(input_driver input_pool input_params input_handle)
   ```
 
   <details>
@@ -552,7 +552,7 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db\sql\dbd_open_ex`](../../docs/core_catalog/bindings/db.lm2#L21188)
+- [`db.sql\dbd_open_ex`](../../docs/core_catalog/bindings/db.lm2#L21188)
 
   apr_dbd_open_ex: open a connection to a backend
 
@@ -562,7 +562,7 @@ Open a connection with database options, then configure encoding, limits and cal
   **Call shape [`apr_dbd_open_ex`](../../docs/core_catalog/bindings/db.lm2#L21188):**
 
   ```lm2
-  db\sql\apr_util\dbd_open_ex(input_driver input_pool input_params input_handle input_error)
+  db.sql\apr_util\dbd_open_ex(input_driver input_pool input_params input_handle input_error)
   ```
 
   <details>
@@ -604,14 +604,14 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db\sql\close`](../../docs/core_catalog/bindings/db.lm2#L28372)
+- [`db.sql\close`](../../docs/core_catalog/bindings/db.lm2#L28372)
 
   Closing A Database Connection
 
   **Call shape [`sqlite3_close`](../../docs/core_catalog/bindings/db.lm2#L28372):**
 
   ```lm2
-  db\sql\sqlite3\close(input_arg1)
+  db.sql\sqlite3\close(input_arg1)
   ```
 
   <details>
@@ -651,12 +651,12 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\close_v2`](../../docs/core_catalog/bindings/db.lm2#L28378)
+- [`db.sql\close_v2`](../../docs/core_catalog/bindings/db.lm2#L28378)
 
   **Call shape [`sqlite3_close_v2`](../../docs/core_catalog/bindings/db.lm2#L28378):**
 
   ```lm2
-  db\sql\sqlite3\close_v2(input_arg1)
+  db.sql\sqlite3\close_v2(input_arg1)
   ```
 
   **C implementation:** [sqlite3.c:189736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-189736)
@@ -669,14 +669,14 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\open`](../../docs/core_catalog/bindings/db.lm2#L24497)
+- [`db.sql\open`](../../docs/core_catalog/bindings/db.lm2#L24497)
 
   Opening A New Database Connection
 
   **Call shape [`sqlite3_open`](../../docs/core_catalog/bindings/db.lm2#L24497):**
 
   ```lm2
-  db\sql\sqlite3\open(input_filename input_ppDb)
+  db.sql\sqlite3\open(input_filename input_ppDb)
   ```
 
   <details>
@@ -804,14 +804,14 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\open16`](../../docs/core_catalog/bindings/db.lm2#L24539)
+- [`db.sql\open16`](../../docs/core_catalog/bindings/db.lm2#L24539)
 
   * Open a new database handle.
 
   **Call shape [`sqlite3_open16`](../../docs/core_catalog/bindings/db.lm2#L24539):**
 
   ```lm2
-  db\sql\sqlite3\open16(input_filename input_ppDb)
+  db.sql\sqlite3\open16(input_filename input_ppDb)
   ```
 
   **C implementation:** [sqlite3.c:192124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-192124)
@@ -824,12 +824,12 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\open_v2`](../../docs/core_catalog/bindings/db.lm2#L24513)
+- [`db.sql\open_v2`](../../docs/core_catalog/bindings/db.lm2#L24513)
 
   **Call shape [`sqlite3_open_v2`](../../docs/core_catalog/bindings/db.lm2#L24513):**
 
   ```lm2
-  db\sql\sqlite3\open_v2(input_filename input_ppDb input_flags input_zVfs)
+  db.sql\sqlite3\open_v2(input_filename input_ppDb input_flags input_zVfs)
   ```
 
   **C implementation:** [sqlite3.c:192111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-192111)
@@ -851,12 +851,12 @@ Open a connection with database options, then configure encoding, limits and cal
 | `ms`, `varargs`, `encoding`, `op`, `N` | A timeout, encoding, option code or a particular database/file. For socket waiting, forRead/forWrite selects events and end_time sets the deadline. |
 | `arg1`, `arg2`, `arg3` | For sqlite3_close, arg1 is the connection; sqlite3_busy_timeout takes the connection and milliseconds (arg1, ms). For db_config, arg1 is the connection and op determines the following arguments. |
 
-- [`db\sql\PQclientEncoding`](../../docs/core_catalog/bindings/db.lm2#L23693)
+- [`db.sql\PQclientEncoding`](../../docs/core_catalog/bindings/db.lm2#L23693)
 
   **Call shape [`PQclientEncoding`](../../docs/core_catalog/bindings/db.lm2#L23693):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQclientEncoding(input_conn)
+  db.sql\postgresql_libpq\PQclientEncoding(input_conn)
   ```
 
   **C implementation:** [fe-connect.c:7734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7734)
@@ -869,14 +869,14 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQconninfo`](../../docs/core_catalog/bindings/db.lm2#L23563)
+- [`db.sql\PQconninfo`](../../docs/core_catalog/bindings/db.lm2#L23563)
 
   return the connection options used by a live connection
 
   **Call shape [`PQconninfo`](../../docs/core_catalog/bindings/db.lm2#L23563):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQconninfo(input_conn)
+  db.sql\postgresql_libpq\PQconninfo(input_conn)
   ```
 
   <details>
@@ -896,14 +896,14 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQconninfoFree`](../../docs/core_catalog/bindings/db.lm2#L23620)
+- [`db.sql\PQconninfoFree`](../../docs/core_catalog/bindings/db.lm2#L23620)
 
   free the data structure returned by PQconndefaults() or PQconninfoParse()
 
   **Call shape [`PQconninfoFree`](../../docs/core_catalog/bindings/db.lm2#L23620):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQconninfoFree(input_connOptions)
+  db.sql\postgresql_libpq\PQconninfoFree(input_connOptions)
   ```
 
   **C implementation:** [fe-connect.c:7465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7465)
@@ -916,14 +916,14 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQconninfoParse`](../../docs/core_catalog/bindings/db.lm2#L21979)
+- [`db.sql\PQconninfoParse`](../../docs/core_catalog/bindings/db.lm2#L21979)
 
   parse connection options in same way as PQconnectdb
 
   **Call shape [`PQconninfoParse`](../../docs/core_catalog/bindings/db.lm2#L21979):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQconninfoParse(input_conninfo input_errmsg)
+  db.sql\postgresql_libpq\PQconninfoParse(input_conninfo input_errmsg)
   ```
 
   <details>
@@ -969,12 +969,12 @@ Open a connection with database options, then configure encoding, limits and cal
       return: int
       run:
           error :@char 0
-          options :@db\sql\postgresql_libpq\PQconninfoOption db\sql\PQconninfoParse("host=localhost dbname=example user=reader", @error)
+          options :@db.sql\postgresql_libpq\PQconninfoOption db.sql\PQconninfoParse("host=localhost dbname=example user=reader", @error)
           int:
               databaseFound := 0
               userFound := 0
           Standard\assert(options != 0 && error = 0)
-          option :@db\sql\postgresql_libpq\PQconninfoOption options
+          option :@db.sql\postgresql_libpq\PQconninfoOption options
           while: option\keyword != 0
               if: Standard\strcmp(option\keyword, "dbname") = 0
                   databaseFound := option\val != 0 && Standard\strcmp(option\val, "example") = 0
@@ -982,10 +982,10 @@ Open a connection with database options, then configure encoding, limits and cal
                   userFound := option\val != 0 && Standard\strcmp(option\val, "reader") = 0
               option := LibpqNative\nextOption(option)
           Standard\assert(databaseFound && userFound)
-          db\sql\PQconninfoFree(options)
-          options := db\sql\PQconninfoParse("unknown_example_option=1", @error)
+          db.sql\PQconninfoFree(options)
+          options := db.sql\PQconninfoParse("unknown_example_option=1", @error)
           Standard\assert(options = 0 && error != 0)
-          db\sql\PQfreemem(error)
+          db.sql\PQfreemem(error)
           Standard\puts("PostgreSQL settings: database example, user reader; invalid option rejected")
           return: 0
   ```
@@ -994,14 +994,14 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_libpq_conninfo.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_libpq_conninfo.lm3&lang=en&ref=main#line-1)
 
-- [`db\sql\PQisBusy`](../../docs/core_catalog/bindings/db.lm2#L23452)
+- [`db.sql\PQisBusy`](../../docs/core_catalog/bindings/db.lm2#L23452)
 
   Routines for managing an asynchronous query
 
   **Call shape [`PQisBusy`](../../docs/core_catalog/bindings/db.lm2#L23452):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQisBusy(input_conn)
+  db.sql\postgresql_libpq\PQisBusy(input_conn)
   ```
 
   <details>
@@ -1022,12 +1022,12 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQoptions`](../../docs/core_catalog/bindings/db.lm2#L23767)
+- [`db.sql\PQoptions`](../../docs/core_catalog/bindings/db.lm2#L23767)
 
   **Call shape [`PQoptions`](../../docs/core_catalog/bindings/db.lm2#L23767):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQoptions(input_conn)
+  db.sql\postgresql_libpq\PQoptions(input_conn)
   ```
 
   **C implementation:** [fe-connect.c:7573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7573)
@@ -1040,12 +1040,12 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQsetClientEncoding`](../../docs/core_catalog/bindings/db.lm2#L22232)
+- [`db.sql\PQsetClientEncoding`](../../docs/core_catalog/bindings/db.lm2#L22232)
 
   **Call shape [`PQsetClientEncoding`](../../docs/core_catalog/bindings/db.lm2#L22232):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQsetClientEncoding(input_conn input_encoding)
+  db.sql\postgresql_libpq\PQsetClientEncoding(input_conn input_encoding)
   ```
 
   **C implementation:** [fe-connect.c:7742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7742)
@@ -1058,12 +1058,12 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQsslAttribute`](../../docs/core_catalog/bindings/db.lm2#L22221)
+- [`db.sql\PQsslAttribute`](../../docs/core_catalog/bindings/db.lm2#L22221)
 
   **Call shape [`PQsslAttribute`](../../docs/core_catalog/bindings/db.lm2#L22221):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQsslAttribute(input_conn input_attribute_name)
+  db.sql\postgresql_libpq\PQsslAttribute(input_conn input_attribute_name)
   ```
 
   **C implementation — source variants:** [fe-secure-openssl.c:1703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure-openssl.c&lang=en#line-1703) · [fe-secure.c:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=en#line-464)
@@ -1076,12 +1076,12 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQsslAttributeNames`](../../docs/core_catalog/bindings/db.lm2#L23404)
+- [`db.sql\PQsslAttributeNames`](../../docs/core_catalog/bindings/db.lm2#L23404)
 
   **Call shape [`PQsslAttributeNames`](../../docs/core_catalog/bindings/db.lm2#L23404):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQsslAttributeNames(input_conn)
+  db.sql\postgresql_libpq\PQsslAttributeNames(input_conn)
   ```
 
   **C implementation — source variants:** [fe-secure-openssl.c:1676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure-openssl.c&lang=en#line-1676) · [fe-secure.c:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=en#line-470)
@@ -1094,14 +1094,14 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQsslInUse`](../../docs/core_catalog/bindings/db.lm2#L23495)
+- [`db.sql\PQsslInUse`](../../docs/core_catalog/bindings/db.lm2#L23495)
 
   SSL information functions
 
   **Call shape [`PQsslInUse`](../../docs/core_catalog/bindings/db.lm2#L23495):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQsslInUse(input_conn)
+  db.sql\postgresql_libpq\PQsslInUse(input_conn)
   ```
 
   **C implementation:** [fe-secure.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=en#line-103)
@@ -1114,12 +1114,12 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQsslStruct`](../../docs/core_catalog/bindings/db.lm2#L22385)
+- [`db.sql\PQsslStruct`](../../docs/core_catalog/bindings/db.lm2#L22385)
 
   **Call shape [`PQsslStruct`](../../docs/core_catalog/bindings/db.lm2#L22385):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQsslStruct(input_conn input_struct_name)
+  db.sql\postgresql_libpq\PQsslStruct(input_conn input_struct_name)
   ```
 
   **C implementation — source variants:** [fe-secure-openssl.c:1666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure-openssl.c&lang=en#line-1666) · [fe-secure.c:458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=en#line-458)
@@ -1132,14 +1132,14 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\busy_handler`](../../docs/core_catalog/bindings/db.lm2#L27007)
+- [`db.sql\busy_handler`](../../docs/core_catalog/bindings/db.lm2#L27007)
 
   Register A Callback To Handle SQLITE_BUSY Errors
 
   **Call shape [`sqlite3_busy_handler`](../../docs/core_catalog/bindings/db.lm2#L27007):**
 
   ```lm2
-  db\sql\sqlite3\busy_handler(input_arg1 input_arg2 input_arg3)
+  db.sql\sqlite3\busy_handler(input_arg1 input_arg2 input_arg3)
   ```
 
   <details>
@@ -1180,14 +1180,14 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\busy_timeout`](../../docs/core_catalog/bindings/db.lm2#L26396)
+- [`db.sql\busy_timeout`](../../docs/core_catalog/bindings/db.lm2#L26396)
 
   Set A Busy Timeout
 
   **Call shape [`sqlite3_busy_timeout`](../../docs/core_catalog/bindings/db.lm2#L26396):**
 
   ```lm2
-  db\sql\sqlite3\busy_timeout(input_arg1 input_ms)
+  db.sql\sqlite3\busy_timeout(input_arg1 input_ms)
   ```
 
   <details>
@@ -1218,14 +1218,14 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\compileoption_get`](../../docs/core_catalog/bindings/db.lm2#L24331)
+- [`db.sql\compileoption_get`](../../docs/core_catalog/bindings/db.lm2#L24331)
 
   * Return the N-th compile-time option string. If N is out of range, * return a NULL pointer.
 
   **Call shape [`sqlite3_compileoption_get`](../../docs/core_catalog/bindings/db.lm2#L24331):**
 
   ```lm2
-  db\sql\sqlite3\compileoption_get(input_N)
+  db.sql\sqlite3\compileoption_get(input_N)
   ```
 
   <a id="worked-capi_5ef40bfcfae99a6b"></a>
@@ -1234,7 +1234,7 @@ Open a connection with database options, then configure encoding, limits and cal
   Save the address returned by `compileoption_get` and check it before accessing the data.
 
   ```lm2
-  const: address :@char db\sql\sqlite3\compileoption_get(N)
+  const: address :@char db.sql\sqlite3\compileoption_get(N)
   hasAddress :int (address != 0)
   ```
 
@@ -1250,14 +1250,14 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\compileoption_used`](../../docs/core_catalog/bindings/db.lm2#L24286)
+- [`db.sql\compileoption_used`](../../docs/core_catalog/bindings/db.lm2#L24286)
 
   Run-Time Library Compilation Options Diagnostics
 
   **Call shape [`sqlite3_compileoption_used`](../../docs/core_catalog/bindings/db.lm2#L24286):**
 
   ```lm2
-  db\sql\sqlite3\compileoption_used(input_zOptName)
+  db.sql\sqlite3\compileoption_used(input_zOptName)
   ```
 
   <details>
@@ -1291,7 +1291,7 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\config`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ef68998fd2592423)
+- [`db.sql\config`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ef68998fd2592423)
 
   Configuring The SQLite Library
 
@@ -1324,7 +1324,7 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\db_config`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_807cf0845ec7fe13)
+- [`db.sql\db_config`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_807cf0845ec7fe13)
 
   Configure database connections
 
@@ -1353,14 +1353,14 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\setlk_timeout`](../../docs/core_catalog/bindings/db.lm2#L26513)
+- [`db.sql\setlk_timeout`](../../docs/core_catalog/bindings/db.lm2#L26513)
 
   Set the Setlk Timeout
 
   **Call shape [`sqlite3_setlk_timeout`](../../docs/core_catalog/bindings/db.lm2#L26513):**
 
   ```lm2
-  db\sql\sqlite3\setlk_timeout(input_arg1 input_ms input_flags)
+  db.sql\sqlite3\setlk_timeout(input_arg1 input_ms input_flags)
   ```
 
   <details>
@@ -1400,14 +1400,14 @@ Open a connection with database options, then configure encoding, limits and cal
 | `N`, `zDbName`, `op`, `zDatabase`, `zJournal`, `zWal`, `sock`, `forRead` | A timeout, encoding, option code or a particular database/file. For socket waiting, forRead/forWrite selects events and end_time sets the deadline. |
 | `arg1`, `arg2`, `arg3`, `arg4`, `arg5` | For sqlite3_close, arg1 is the connection; sqlite3_busy_timeout takes the connection and milliseconds (arg1, ms). For db_config, arg1 is the connection and op determines the following arguments. |
 
-- [`db\sql\PQconndefaults`](../../docs/core_catalog/bindings/db.lm2#L23305)
+- [`db.sql\PQconndefaults`](../../docs/core_catalog/bindings/db.lm2#L23305)
 
   get info about connection options known to PQconnectdb
 
   **Call shape [`PQconndefaults`](../../docs/core_catalog/bindings/db.lm2#L23305):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQconndefaults()
+  db.sql\postgresql_libpq\PQconndefaults()
   ```
 
   <details>
@@ -1440,14 +1440,14 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQdb`](../../docs/core_catalog/bindings/db.lm2#L23747)
+- [`db.sql\PQdb`](../../docs/core_catalog/bindings/db.lm2#L23747)
 
   Accessor functions for PGconn objects
 
   **Call shape [`PQdb`](../../docs/core_catalog/bindings/db.lm2#L23747):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQdb(input_conn)
+  db.sql\postgresql_libpq\PQdb(input_conn)
   ```
 
   <details>
@@ -1467,14 +1467,14 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQgssEncInUse`](../../docs/core_catalog/bindings/db.lm2#L23446)
+- [`db.sql\PQgssEncInUse`](../../docs/core_catalog/bindings/db.lm2#L23446)
 
   Return true if GSSAPI encryption is in use
 
   **Call shape [`PQgssEncInUse`](../../docs/core_catalog/bindings/db.lm2#L23446):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQgssEncInUse(input_conn)
+  db.sql\postgresql_libpq\PQgssEncInUse(input_conn)
   ```
 
   <details>
@@ -1494,12 +1494,12 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQhost`](../../docs/core_catalog/bindings/db.lm2#L23757)
+- [`db.sql\PQhost`](../../docs/core_catalog/bindings/db.lm2#L23757)
 
   **Call shape [`PQhost`](../../docs/core_catalog/bindings/db.lm2#L23757):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQhost(input_conn)
+  db.sql\postgresql_libpq\PQhost(input_conn)
   ```
 
   **C implementation:** [fe-connect.c:7511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7511)
@@ -1512,12 +1512,12 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQhostaddr`](../../docs/core_catalog/bindings/db.lm2#L23762)
+- [`db.sql\PQhostaddr`](../../docs/core_catalog/bindings/db.lm2#L23762)
 
   **Call shape [`PQhostaddr`](../../docs/core_catalog/bindings/db.lm2#L23762):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQhostaddr(input_conn)
+  db.sql\postgresql_libpq\PQhostaddr(input_conn)
   ```
 
   **C implementation:** [fe-connect.c:7534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7534)
@@ -1530,12 +1530,12 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQpass`](../../docs/core_catalog/bindings/db.lm2#L23772)
+- [`db.sql\PQpass`](../../docs/core_catalog/bindings/db.lm2#L23772)
 
   **Call shape [`PQpass`](../../docs/core_catalog/bindings/db.lm2#L23772):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQpass(input_conn)
+  db.sql\postgresql_libpq\PQpass(input_conn)
   ```
 
   **C implementation:** [fe-connect.c:7494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7494)
@@ -1548,14 +1548,14 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQping`](../../docs/core_catalog/bindings/db.lm2#L21796)
+- [`db.sql\PQping`](../../docs/core_catalog/bindings/db.lm2#L21796)
 
   PQping
 
   **Call shape [`PQping`](../../docs/core_catalog/bindings/db.lm2#L21796):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQping(input_conninfo)
+  db.sql\postgresql_libpq\PQping(input_conninfo)
   ```
 
   <details>
@@ -1575,12 +1575,12 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQport`](../../docs/core_catalog/bindings/db.lm2#L23777)
+- [`db.sql\PQport`](../../docs/core_catalog/bindings/db.lm2#L23777)
 
   **Call shape [`PQport`](../../docs/core_catalog/bindings/db.lm2#L23777):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQport(input_conn)
+  db.sql\postgresql_libpq\PQport(input_conn)
   ```
 
   **C implementation:** [fe-connect.c:7547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7547)
@@ -1593,12 +1593,12 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQprotocolVersion`](../../docs/core_catalog/bindings/db.lm2#L23724)
+- [`db.sql\PQprotocolVersion`](../../docs/core_catalog/bindings/db.lm2#L23724)
 
   **Call shape [`PQprotocolVersion`](../../docs/core_catalog/bindings/db.lm2#L23724):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQprotocolVersion(input_conn)
+  db.sql\postgresql_libpq\PQprotocolVersion(input_conn)
   ```
 
   **C implementation:** [fe-connect.c:7614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7614)
@@ -1611,12 +1611,12 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQserverVersion`](../../docs/core_catalog/bindings/db.lm2#L23729)
+- [`db.sql\PQserverVersion`](../../docs/core_catalog/bindings/db.lm2#L23729)
 
   **Call shape [`PQserverVersion`](../../docs/core_catalog/bindings/db.lm2#L23729):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQserverVersion(input_conn)
+  db.sql\postgresql_libpq\PQserverVersion(input_conn)
   ```
 
   **C implementation:** [fe-connect.c:7634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7634)
@@ -1629,14 +1629,14 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQsetdbLogin`](../../docs/core_catalog/bindings/db.lm2#L21851)
+- [`db.sql\PQsetdbLogin`](../../docs/core_catalog/bindings/db.lm2#L21851)
 
   ---------------- PQsetdbLogin
 
   **Call shape [`PQsetdbLogin`](../../docs/core_catalog/bindings/db.lm2#L21851):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQsetdbLogin(input_pghost input_pgport input_pgoptions input_pgtty input_dbName input_login input_pwd)
+  db.sql\postgresql_libpq\PQsetdbLogin(input_pghost input_pgport input_pgoptions input_pgtty input_dbName input_login input_pwd)
   ```
 
   <details>
@@ -1663,7 +1663,7 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQsocket`](../../docs/core_catalog/bindings/db.lm2#L23737)
+- [`db.sql\PQsocket`](../../docs/core_catalog/bindings/db.lm2#L23737)
 
   In Windows, socket values are unsigned, and an invalid socket value (INVALID_SOCKET) is ~0, which equals -1 in comparisons (with no compiler warning). Ideally we would return an unsigned value for PQsocket() on Windows, but that would cause the function's return value to differ from Unix, so we just return -1 for invalid sockets. http://msdn.microsoft.com/en-us/library/windows/desktop/cc507522%28v=vs.85%29.aspx http://stackoverflow.com/questions/10817252/why-is-invalid-socket-defined-as-0-in-winsock2-h-c
 
@@ -1690,7 +1690,7 @@ Open a connection with database options, then configure encoding, limits and cal
   **Call shape [`PQsocket`](../../docs/core_catalog/bindings/db.lm2#L23737):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQsocket(input_conn)
+  db.sql\postgresql_libpq\PQsocket(input_conn)
   ```
 
   **C implementation:** [fe-connect.c:7670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7670)
@@ -1703,14 +1703,14 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQsocketPoll`](../../docs/core_catalog/bindings/db.lm2#L22024)
+- [`db.sql\PQsocketPoll`](../../docs/core_catalog/bindings/db.lm2#L22024)
 
   Poll a socket for reading and/or writing with an optional timeout
 
   **Call shape [`PQsocketPoll`](../../docs/core_catalog/bindings/db.lm2#L22024):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQsocketPoll(input_sock input_forRead input_forWrite input_end_time)
+  db.sql\postgresql_libpq\PQsocketPoll(input_sock input_forRead input_forWrite input_end_time)
   ```
 
   <details>
@@ -1738,7 +1738,7 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQstatus`](../../docs/core_catalog/bindings/db.lm2#L23661)
+- [`db.sql\PQstatus`](../../docs/core_catalog/bindings/db.lm2#L23661)
 
   **Upstream usage excerpt:**
 
@@ -1763,7 +1763,7 @@ Open a connection with database options, then configure encoding, limits and cal
   **Call shape [`PQstatus`](../../docs/core_catalog/bindings/db.lm2#L23661):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQstatus(input_conn)
+  db.sql\postgresql_libpq\PQstatus(input_conn)
   ```
 
   **C implementation:** [fe-connect.c:7581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7581)
@@ -1776,14 +1776,14 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQtty`](../../docs/core_catalog/bindings/db.lm2#L23783)
+- [`db.sql\PQtty`](../../docs/core_catalog/bindings/db.lm2#L23783)
 
   No longer does anything, but the function remains for API backwards compatibility.
 
   **Call shape [`PQtty`](../../docs/core_catalog/bindings/db.lm2#L23783):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQtty(input_conn)
+  db.sql\postgresql_libpq\PQtty(input_conn)
   ```
 
   **C implementation:** [fe-connect.c:7565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7565)
@@ -1796,12 +1796,12 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQuser`](../../docs/core_catalog/bindings/db.lm2#L23788)
+- [`db.sql\PQuser`](../../docs/core_catalog/bindings/db.lm2#L23788)
 
   **Call shape [`PQuser`](../../docs/core_catalog/bindings/db.lm2#L23788):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQuser(input_conn)
+  db.sql\postgresql_libpq\PQuser(input_conn)
   ```
 
   **C implementation:** [fe-connect.c:7486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7486)
@@ -1814,7 +1814,7 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\dbd_check_conn`](../../docs/core_catalog/bindings/db.lm2#L21242)
+- [`db.sql\dbd_check_conn`](../../docs/core_catalog/bindings/db.lm2#L21242)
 
   check_conn: check status of a database connection
 
@@ -1823,7 +1823,7 @@ Open a connection with database options, then configure encoding, limits and cal
   **Call shape [`apr_dbd_check_conn`](../../docs/core_catalog/bindings/db.lm2#L21242):**
 
   ```lm2
-  db\sql\apr_util\dbd_check_conn(input_driver input_pool input_handle)
+  db.sql\apr_util\dbd_check_conn(input_driver input_pool input_handle)
   ```
 
   **C implementation:** [apr_dbd.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-293)
@@ -1836,7 +1836,7 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db\sql\dbd_set_dbname`](../../docs/core_catalog/bindings/db.lm2#L21260)
+- [`db.sql\dbd_set_dbname`](../../docs/core_catalog/bindings/db.lm2#L21260)
 
   apr_dbd_set_dbname: select database name. May be a no-op if not supported.
 
@@ -1845,7 +1845,7 @@ Open a connection with database options, then configure encoding, limits and cal
   **Call shape [`apr_dbd_set_dbname`](../../docs/core_catalog/bindings/db.lm2#L21260):**
 
   ```lm2
-  db\sql\apr_util\dbd_set_dbname(input_driver input_pool input_handle input_name)
+  db.sql\apr_util\dbd_set_dbname(input_driver input_pool input_handle input_name)
   ```
 
   **C implementation:** [apr_dbd.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-300)
@@ -1858,14 +1858,14 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db\sql\context_db_handle`](../../docs/core_catalog/bindings/db.lm2#L28692)
+- [`db.sql\context_db_handle`](../../docs/core_catalog/bindings/db.lm2#L28692)
 
   Database Connection For Functions
 
   **Call shape [`sqlite3_context_db_handle`](../../docs/core_catalog/bindings/db.lm2#L28692):**
 
   ```lm2
-  db\sql\sqlite3\context_db_handle(input_arg1)
+  db.sql\sqlite3\context_db_handle(input_arg1)
   ```
 
   <details>
@@ -1896,14 +1896,14 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\create_filename`](../../docs/core_catalog/bindings/db.lm2#L24441)
+- [`db.sql\create_filename`](../../docs/core_catalog/bindings/db.lm2#L24441)
 
   Create and Destroy VFS Filenames
 
   **Call shape [`sqlite3_create_filename`](../../docs/core_catalog/bindings/db.lm2#L24441):**
 
   ```lm2
-  db\sql\sqlite3\create_filename(input_zDatabase input_zJournal input_zWal input_nParam input_azParam)
+  db.sql\sqlite3\create_filename(input_zDatabase input_zJournal input_zWal input_nParam input_azParam)
   ```
 
   <details>
@@ -1951,14 +1951,14 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\db_cacheflush`](../../docs/core_catalog/bindings/db.lm2#L28388)
+- [`db.sql\db_cacheflush`](../../docs/core_catalog/bindings/db.lm2#L28388)
 
   Flush caches to disk mid-transaction
 
   **Call shape [`sqlite3_db_cacheflush`](../../docs/core_catalog/bindings/db.lm2#L28388):**
 
   ```lm2
-  db\sql\sqlite3\db_cacheflush(input_arg1)
+  db.sql\sqlite3\db_cacheflush(input_arg1)
   ```
 
   <details>
@@ -1991,14 +1991,14 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\db_filename`](../../docs/core_catalog/bindings/db.lm2#L25263)
+- [`db.sql\db_filename`](../../docs/core_catalog/bindings/db.lm2#L25263)
 
   Return The Filename For A Database Connection
 
   **Call shape [`sqlite3_db_filename`](../../docs/core_catalog/bindings/db.lm2#L25263):**
 
   ```lm2
-  db\sql\sqlite3\db_filename(input_db input_zDbName)
+  db.sql\sqlite3\db_filename(input_db input_zDbName)
   ```
 
   <details>
@@ -2036,14 +2036,14 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\db_handle`](../../docs/core_catalog/bindings/db.lm2#L28945)
+- [`db.sql\db_handle`](../../docs/core_catalog/bindings/db.lm2#L28945)
 
   Find The Database Handle Of A Prepared Statement
 
   **Call shape [`sqlite3_db_handle`](../../docs/core_catalog/bindings/db.lm2#L28945):**
 
   ```lm2
-  db\sql\sqlite3\db_handle(input_arg1)
+  db.sql\sqlite3\db_handle(input_arg1)
   ```
 
   <details>
@@ -2070,14 +2070,14 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\db_mutex`](../../docs/core_catalog/bindings/db.lm2#L28481)
+- [`db.sql\db_mutex`](../../docs/core_catalog/bindings/db.lm2#L28481)
 
   Retrieve the mutex for a database connection
 
   **Call shape [`sqlite3_db_mutex`](../../docs/core_catalog/bindings/db.lm2#L28481):**
 
   ```lm2
-  db\sql\sqlite3\db_mutex(input_arg1)
+  db.sql\sqlite3\db_mutex(input_arg1)
   ```
 
   <details>
@@ -2101,14 +2101,14 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\db_name`](../../docs/core_catalog/bindings/db.lm2#L26428)
+- [`db.sql\db_name`](../../docs/core_catalog/bindings/db.lm2#L26428)
 
   Return The Schema Name For A Database Connection
 
   **Call shape [`sqlite3_db_name`](../../docs/core_catalog/bindings/db.lm2#L26428):**
 
   ```lm2
-  db\sql\sqlite3\db_name(input_db input_N)
+  db.sql\sqlite3\db_name(input_db input_N)
   ```
 
   <details>
@@ -2135,14 +2135,14 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\db_readonly`](../../docs/core_catalog/bindings/db.lm2#L25247)
+- [`db.sql\db_readonly`](../../docs/core_catalog/bindings/db.lm2#L25247)
 
   Determine if a database is read-only
 
   **Call shape [`sqlite3_db_readonly`](../../docs/core_catalog/bindings/db.lm2#L25247):**
 
   ```lm2
-  db\sql\sqlite3\db_readonly(input_db input_zDbName)
+  db.sql\sqlite3\db_readonly(input_db input_zDbName)
   ```
 
   <details>
@@ -2167,14 +2167,14 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\db_release_memory`](../../docs/core_catalog/bindings/db.lm2#L28398)
+- [`db.sql\db_release_memory`](../../docs/core_catalog/bindings/db.lm2#L28398)
 
   Free Memory Used By A Database Connection
 
   **Call shape [`sqlite3_db_release_memory`](../../docs/core_catalog/bindings/db.lm2#L28398):**
 
   ```lm2
-  db\sql\sqlite3\db_release_memory(input_arg1)
+  db.sql\sqlite3\db_release_memory(input_arg1)
   ```
 
   <details>
@@ -2201,14 +2201,14 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\db_status`](../../docs/core_catalog/bindings/db.lm2#L26615)
+- [`db.sql\db_status`](../../docs/core_catalog/bindings/db.lm2#L26615)
 
   Database Connection Status
 
   **Call shape [`sqlite3_db_status`](../../docs/core_catalog/bindings/db.lm2#L26615):**
 
   ```lm2
-  db\sql\sqlite3\db_status(input_arg1 input_op input_pCur input_pHiwtr input_resetFlg)
+  db.sql\sqlite3\db_status(input_arg1 input_op input_pCur input_pHiwtr input_resetFlg)
   ```
 
   <details>
@@ -2238,12 +2238,12 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\db_status64`](../../docs/core_catalog/bindings/db.lm2#L26661)
+- [`db.sql\db_status64`](../../docs/core_catalog/bindings/db.lm2#L26661)
 
   **Call shape [`sqlite3_db_status64`](../../docs/core_catalog/bindings/db.lm2#L26661):**
 
   ```lm2
-  db\sql\sqlite3\db_status64(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+  db.sql\sqlite3\db_status64(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   **C implementation:** [sqlite3.c:25511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-25511)
@@ -2256,14 +2256,14 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\enable_shared_cache`](../../docs/core_catalog/bindings/db.lm2#L24355)
+- [`db.sql\enable_shared_cache`](../../docs/core_catalog/bindings/db.lm2#L24355)
 
   Enable Or Disable Shared Pager Cache
 
   **Call shape [`sqlite3_enable_shared_cache`](../../docs/core_catalog/bindings/db.lm2#L24355):**
 
   ```lm2
-  db\sql\sqlite3\enable_shared_cache(input_arg1)
+  db.sql\sqlite3\enable_shared_cache(input_arg1)
   ```
 
   <details>
@@ -2307,14 +2307,14 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\filename_database`](../../docs/core_catalog/bindings/db.lm2#L29312)
+- [`db.sql\filename_database`](../../docs/core_catalog/bindings/db.lm2#L29312)
 
   Translate filenames
 
   **Call shape [`sqlite3_filename_database`](../../docs/core_catalog/bindings/db.lm2#L29312):**
 
   ```lm2
-  db\sql\sqlite3\filename_database(input_arg1)
+  db.sql\sqlite3\filename_database(input_arg1)
   ```
 
   <details>
@@ -2344,12 +2344,12 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\filename_journal`](../../docs/core_catalog/bindings/db.lm2#L29318)
+- [`db.sql\filename_journal`](../../docs/core_catalog/bindings/db.lm2#L29318)
 
   **Call shape [`sqlite3_filename_journal`](../../docs/core_catalog/bindings/db.lm2#L29318):**
 
   ```lm2
-  db\sql\sqlite3\filename_journal(input_arg1)
+  db.sql\sqlite3\filename_journal(input_arg1)
   ```
 
   **C implementation:** [sqlite3.c:193356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-193356)
@@ -2362,12 +2362,12 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\filename_wal`](../../docs/core_catalog/bindings/db.lm2#L29324)
+- [`db.sql\filename_wal`](../../docs/core_catalog/bindings/db.lm2#L29324)
 
   **Call shape [`sqlite3_filename_wal`](../../docs/core_catalog/bindings/db.lm2#L29324):**
 
   ```lm2
-  db\sql\sqlite3\filename_wal(input_arg1)
+  db.sql\sqlite3\filename_wal(input_arg1)
   ```
 
   <a id="worked-capi_81d7b9ac367ec0c9"></a>
@@ -2376,7 +2376,7 @@ Open a connection with database options, then configure encoding, limits and cal
   Save the address returned by `filename_wal` and check it before accessing the data.
 
   ```lm2
-  const: address :@char db\sql\sqlite3\filename_wal(inputSqlite3Filename1)
+  const: address :@char db.sql\sqlite3\filename_wal(inputSqlite3Filename1)
   hasAddress :int (address != 0)
   ```
 
@@ -2392,12 +2392,12 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\free_filename`](../../docs/core_catalog/bindings/db.lm2#L29333)
+- [`db.sql\free_filename`](../../docs/core_catalog/bindings/db.lm2#L29333)
 
   **Call shape [`sqlite3_free_filename`](../../docs/core_catalog/bindings/db.lm2#L29333):**
 
   ```lm2
-  db\sql\sqlite3\free_filename(input_arg1)
+  db.sql\sqlite3\free_filename(input_arg1)
   ```
 
   **C implementation:** [sqlite3.c:193279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-193279)
@@ -2410,14 +2410,14 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\hard_heap_limit64`](../../docs/core_catalog/bindings/db.lm2#L29347)
+- [`db.sql\hard_heap_limit64`](../../docs/core_catalog/bindings/db.lm2#L29347)
 
   * Set the hard heap-size limit for the library. An argument of zero * disables the hard heap limit. A negative argument is a no-op used * to obtain the return value without affecting the hard heap limit. * * The return value is the value of the hard heap limit just prior to * calling this interface. * * Setting the hard heap limit will also activate the soft heap limit * and constrain the soft heap limit to be no more than the hard heap * limit.
 
   **Call shape [`sqlite3_hard_heap_limit64`](../../docs/core_catalog/bindings/db.lm2#L29347):**
 
   ```lm2
-  db\sql\sqlite3\hard_heap_limit64(input_N)
+  db.sql\sqlite3\hard_heap_limit64(input_N)
   ```
 
   **C implementation:** [sqlite3.c:31963](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-31963)
@@ -2430,14 +2430,14 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\limit`](../../docs/core_catalog/bindings/db.lm2#L26496)
+- [`db.sql\limit`](../../docs/core_catalog/bindings/db.lm2#L26496)
 
   Run-time Limits
 
   **Call shape [`sqlite3_limit`](../../docs/core_catalog/bindings/db.lm2#L26496):**
 
   ```lm2
-  db\sql\sqlite3\limit(input_arg1 input_id input_newVal)
+  db.sql\sqlite3\limit(input_arg1 input_id input_newVal)
   ```
 
   <details>
@@ -2478,14 +2478,14 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\soft_heap_limit`](../../docs/core_catalog/bindings/db.lm2#L24342)
+- [`db.sql\soft_heap_limit`](../../docs/core_catalog/bindings/db.lm2#L24342)
 
   Deprecated Soft Heap Limit Interface DEPRECATED
 
   **Call shape [`sqlite3_soft_heap_limit`](../../docs/core_catalog/bindings/db.lm2#L24342):**
 
   ```lm2
-  db\sql\sqlite3\soft_heap_limit(input_N)
+  db.sql\sqlite3\soft_heap_limit(input_N)
   ```
 
   <details>
@@ -2507,14 +2507,14 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\soft_heap_limit64`](../../docs/core_catalog/bindings/db.lm2#L29356)
+- [`db.sql\soft_heap_limit64`](../../docs/core_catalog/bindings/db.lm2#L29356)
 
   Impose A Limit On Heap Size
 
   **Call shape [`sqlite3_soft_heap_limit64`](../../docs/core_catalog/bindings/db.lm2#L29356):**
 
   ```lm2
-  db\sql\sqlite3\soft_heap_limit64(input_N)
+  db.sql\sqlite3\soft_heap_limit64(input_N)
   ```
 
   <details>
@@ -2567,12 +2567,12 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\uri_boolean`](../../docs/core_catalog/bindings/db.lm2#L28018)
+- [`db.sql\uri_boolean`](../../docs/core_catalog/bindings/db.lm2#L28018)
 
   **Call shape [`sqlite3_uri_boolean`](../../docs/core_catalog/bindings/db.lm2#L28018):**
 
   ```lm2
-  db\sql\sqlite3\uri_boolean(input_z input_zParam input_bDefault)
+  db.sql\sqlite3\uri_boolean(input_z input_zParam input_bDefault)
   ```
 
   **C implementation:** [sqlite3.c:193320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-193320)
@@ -2585,12 +2585,12 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\uri_int64`](../../docs/core_catalog/bindings/db.lm2#L28034)
+- [`db.sql\uri_int64`](../../docs/core_catalog/bindings/db.lm2#L28034)
 
   **Call shape [`sqlite3_uri_int64`](../../docs/core_catalog/bindings/db.lm2#L28034):**
 
   ```lm2
-  db\sql\sqlite3\uri_int64(input_arg1 input_arg2 input_arg3)
+  db.sql\sqlite3\uri_int64(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [sqlite3.c:193329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-193329)
@@ -2603,12 +2603,12 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\uri_key`](../../docs/core_catalog/bindings/db.lm2#L28047)
+- [`db.sql\uri_key`](../../docs/core_catalog/bindings/db.lm2#L28047)
 
   **Call shape [`sqlite3_uri_key`](../../docs/core_catalog/bindings/db.lm2#L28047):**
 
   ```lm2
-  db\sql\sqlite3\uri_key(input_z input_N)
+  db.sql\sqlite3\uri_key(input_z input_N)
   ```
 
   **C implementation:** [sqlite3.c:193306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-193306)

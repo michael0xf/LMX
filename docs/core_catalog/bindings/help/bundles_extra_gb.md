@@ -12,7 +12,7 @@ LowercaseLetter:
     return: char
     run:
         code :char 65
-        return: os\gb\char_to_lower(code)
+        return: os.gb\char_to_lower(code)
 ```
 
 The result is 97, the code for a. This operation works on a single ASCII character.
@@ -62,7 +62,7 @@ GB_EXTERN u32 gb_adler32 ( void const * data , isize len )
 **Call shape [`gb_adler32`](../hash.lm2#L492):**
 
 ```lm2
-hash\gb\adler32(input_data input_len)
+hash.gb\adler32(input_data input_len)
 ```
 
 <details>
@@ -97,7 +97,7 @@ GB_DEF void gb_affinity_destroy ( gbAffinity * a )
 **Call shape [`gb_affinity_destroy`](../os.lm2#L2651):**
 
 ```lm2
-os\gb\affinity_destroy(input_a)
+os.gb\affinity_destroy(input_a)
 ```
 
 <a id="worked-capi_2f9649307cb2c4d9"></a>
@@ -107,7 +107,7 @@ Finish using the resource once, even when control reaches this code repeatedly.
 
 ```lm2
 if: releasePending
-    os\gb\affinity_destroy(a)
+    os.gb\affinity_destroy(a)
     releasePending := 0
 ```
 
@@ -140,7 +140,7 @@ GB_DEF void gb_affinity_init ( gbAffinity * a )
 **Call shape [`gb_affinity_init`](../os.lm2#L2658):**
 
 ```lm2
-os\gb\affinity_init(input_a)
+os.gb\affinity_init(input_a)
 ```
 
 **Implementation in header — source variants:** [gb.h:4951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4951) · [LMX adapter: os.lm2:2647](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2647) · [gb.h:5027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5027) · [LMX adapter: os.lm2:2647](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2647) · [gb.h:5085](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5085) · [LMX adapter: os.lm2:2647](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2647)
@@ -172,7 +172,7 @@ GB_DEF b32 gb_affinity_set ( gbAffinity * a , isize core , isize thread )
 **Call shape [`gb_affinity_set`](../os.lm2#L2393):**
 
 ```lm2
-os\gb\affinity_set(input_a input_core input_thread)
+os.gb\affinity_set(input_a input_core input_thread)
 ```
 
 **Implementation in header — source variants:** [gb.h:5005](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5005) · [LMX adapter: os.lm2:2385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2385) · [gb.h:5059](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5059) · [LMX adapter: os.lm2:2385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2385) · [gb.h:5155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5155) · [LMX adapter: os.lm2:2385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2385)
@@ -203,7 +203,7 @@ GB_DEF isize gb_affinity_thread_count_for_core ( gbAffinity * a , isize core )
 **Call shape [`gb_affinity_thread_count_for_core`](../os.lm2#L2380):**
 
 ```lm2
-os\gb\affinity_thread_count_for_core(input_a input_core)
+os.gb\affinity_thread_count_for_core(input_a input_core)
 ```
 
 **Implementation in header — source variants:** [gb.h:5021](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5021) · [LMX adapter: os.lm2:2373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2373) · [gb.h:5075](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5075) · [LMX adapter: os.lm2:2373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2373) · [gb.h:5159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5159) · [LMX adapter: os.lm2:2373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2373)
@@ -234,7 +234,7 @@ GB_DEF void * gb_align_forward ( void * ptr , isize alignment )
 **Call shape [`gb_align_forward`](../os.lm2#L2322):**
 
 ```lm2
-os\gb\align_forward(input_ptr input_alignment)
+os.gb\align_forward(input_ptr input_alignment)
 ```
 
 **Implementation in header:** [gb.h:3638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-3638) · [LMX adapter: os.lm2:2315](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2315)
@@ -265,7 +265,7 @@ GB_DEF void * gb_alloc ( gbAllocator a , isize size )
 **Call shape [`gb_alloc`](../os.lm2#L4739):**
 
 ```lm2
-os\memory\gb\alloc(input_a input_size)
+os.memory\gb\alloc(input_a input_size)
 ```
 
 **Implementation in header:** [gb.h:4032](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4032) · [LMX adapter: os.lm2:4732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4732)
@@ -299,7 +299,7 @@ GB_DEF void * gb_alloc_align ( gbAllocator a , isize size , isize alignment )
 **Call shape [`gb_alloc_align`](../os.lm2#L4753):**
 
 ```lm2
-os\memory\gb\alloc_align(input_a input_size input_alignment)
+os.memory\gb\alloc_align(input_a input_size input_alignment)
 ```
 
 **Implementation in header:** [gb.h:4031](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4031) · [LMX adapter: os.lm2:4744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4744)
@@ -333,7 +333,7 @@ GB_DEF void * gb_alloc_copy ( gbAllocator a , void const * src , isize size )
 **Call shape [`gb_alloc_copy`](../os.lm2#L4712):**
 
 ```lm2
-os\memory\gb\alloc_copy(input_a input_src input_size)
+os.memory\gb\alloc_copy(input_a input_src input_size)
 ```
 
 **Implementation in header:** [gb.h:4038](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4038) · [LMX adapter: os.lm2:4702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4702)
@@ -366,7 +366,7 @@ GB_DEF void * gb_alloc_copy_align ( gbAllocator a , void const * src , isize siz
 **Call shape [`gb_alloc_copy_align`](../os.lm2#L4727):**
 
 ```lm2
-os\memory\gb\alloc_copy_align(input_a input_src input_size input_alignment)
+os.memory\gb\alloc_copy_align(input_a input_src input_size input_alignment)
 ```
 
 **Implementation in header:** [gb.h:4041](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4041) · [LMX adapter: os.lm2:4717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4717)
@@ -397,7 +397,7 @@ GB_DEF char * gb_alloc_str ( gbAllocator a , char const * str )
 **Call shape [`gb_alloc_str`](../os.lm2#L4683):**
 
 ```lm2
-os\memory\gb\alloc_str(input_a input_str)
+os.memory\gb\alloc_str(input_a input_str)
 ```
 
 **Implementation in header:** [gb.h:4045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4045) · [LMX adapter: os.lm2:4676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4676)
@@ -429,7 +429,7 @@ GB_DEF char * gb_alloc_str_len ( gbAllocator a , char const * str , isize len )
 **Call shape [`gb_alloc_str_len`](../os.lm2#L4697):**
 
 ```lm2
-os\memory\gb\alloc_str_len(input_a input_str input_len)
+os.memory\gb\alloc_str_len(input_a input_str input_len)
 ```
 
 **Implementation in header:** [gb.h:4049](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4049) · [LMX adapter: os.lm2:4688](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4688)
@@ -459,7 +459,7 @@ GB_DEF gbAllocationHeader * gb_allocation_header ( void * data )
 **Call shape [`gb_allocation_header`](../os.lm2#L5054):**
 
 ```lm2
-os\memory\gb\allocation_header(input_data)
+os.memory\gb\allocation_header(input_data)
 ```
 
 **Implementation in header:** [gb.h:5530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5530) · [LMX adapter: os.lm2:5049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5049)
@@ -489,7 +489,7 @@ GB_DEF void gb_allocation_header_fill ( gbAllocationHeader * header , void * dat
 **Call shape [`gb_allocation_header_fill`](../os.lm2#L4922):**
 
 ```lm2
-os\memory\gb\allocation_header_fill(input_header input_data input_size)
+os.memory\gb\allocation_header_fill(input_header input_data input_size)
 ```
 
 **Implementation in header:** [gb.h:5538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5538) · [LMX adapter: os.lm2:4914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4914)
@@ -520,7 +520,7 @@ GB_DEF isize gb_arena_alignment_of ( gbArena * arena , isize alignment )
 **Call shape [`gb_arena_alignment_of`](../os.lm2#L4947):**
 
 ```lm2
-os\memory\gb\arena_alignment_of(input_arena input_alignment)
+os.memory\gb\arena_alignment_of(input_arena input_alignment)
 ```
 
 **Implementation in header:** [gb.h:5336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5336) · [LMX adapter: os.lm2:4940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4940)
@@ -552,7 +552,7 @@ GB_DEF gbAllocator gb_arena_allocator ( gbArena * arena )
 **Call shape [`gb_arena_allocator`](../os.lm2#L5065):**
 
 ```lm2
-os\memory\gb\arena_allocator(input_arena)
+os.memory\gb\arena_allocator(input_arena)
 ```
 
 **Implementation in header:** [gb.h:5361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5361) · [LMX adapter: os.lm2:5059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5059)
@@ -588,7 +588,7 @@ extern void * gb_arena_allocator_proc ( void * allocator_data , gbAllocationType
 **Call shape [`gb_arena_allocator_proc`](../os.lm2#L4837):**
 
 ```lm2
-os\memory\gb\arena_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
+os.memory\gb\arena_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
 ```
 
 Source: [gb.h:1178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1178) · [LMX adapter: os.lm2:4821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4821)
@@ -614,7 +614,7 @@ GB_DEF void gb_arena_check ( gbArena * arena )
 **Call shape [`gb_arena_check`](../os.lm2#L5073):**
 
 ```lm2
-os\memory\gb\arena_check(input_arena)
+os.memory\gb\arena_check(input_arena)
 ```
 
 **Implementation in header:** [gb.h:5354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5354) · [LMX adapter: os.lm2:5069](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5069)
@@ -642,7 +642,7 @@ GB_DEF void gb_arena_free ( gbArena * arena )
 **Call shape [`gb_arena_free`](../os.lm2#L5078):**
 
 ```lm2
-os\memory\gb\arena_free(input_arena)
+os.memory\gb\arena_free(input_arena)
 ```
 
 **Implementation in header:** [gb.h:5328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5328) · [LMX adapter: os.lm2:5069](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5069)
@@ -672,7 +672,7 @@ GB_DEF void gb_arena_init_from_allocator ( gbArena * arena , gbAllocator backing
 **Call shape [`gb_arena_init_from_allocator`](../os.lm2#L4935):**
 
 ```lm2
-os\memory\gb\arena_init_from_allocator(input_arena input_backing input_size)
+os.memory\gb\arena_init_from_allocator(input_arena input_backing input_size)
 ```
 
 **Implementation in header:** [gb.h:5317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5317) · [LMX adapter: os.lm2:4927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4927)
@@ -702,7 +702,7 @@ GB_DEF void gb_arena_init_from_memory ( gbArena * arena , void * start , isize s
 **Call shape [`gb_arena_init_from_memory`](../os.lm2#L4966):**
 
 ```lm2
-os\memory\gb\arena_init_from_memory(input_arena input_start input_size)
+os.memory\gb\arena_init_from_memory(input_arena input_start input_size)
 ```
 
 **Implementation in header:** [gb.h:5308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5308) · [LMX adapter: os.lm2:4958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4958)
@@ -732,7 +732,7 @@ GB_DEF void gb_arena_init_sub ( gbArena * arena , gbArena * parent_arena , isize
 **Call shape [`gb_arena_init_sub`](../os.lm2#L4978):**
 
 ```lm2
-os\memory\gb\arena_init_sub(input_arena input_parent_arena input_size)
+os.memory\gb\arena_init_sub(input_arena input_parent_arena input_size)
 ```
 
 **Implementation in header:** [gb.h:5325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5325) · [LMX adapter: os.lm2:4971](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4971)
@@ -763,7 +763,7 @@ GB_DEF isize gb_arena_size_remaining ( gbArena * arena , isize alignment )
 **Call shape [`gb_arena_size_remaining`](../os.lm2#L4953):**
 
 ```lm2
-os\memory\gb\arena_size_remaining(input_arena input_alignment)
+os.memory\gb\arena_size_remaining(input_arena input_alignment)
 ```
 
 **Implementation in header:** [gb.h:5349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5349) · [LMX adapter: os.lm2:4940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4940)
@@ -826,7 +826,7 @@ GB_DEF i32 gb_atomic32_compare_exchange ( gbAtomic32 volatile * a , i32 expected
 **Call shape [`gb_atomic32_compare_exchange`](../os.lm2#L11133):**
 
 ```lm2
-os\thread\gb\atomic32_compare_exchange(input_a input_expected input_desired)
+os.thread\gb\atomic32_compare_exchange(input_a input_expected input_desired)
 ```
 
 **Implementation in header — source variants:** [gb.h:4093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4093) · [LMX adapter: os.lm2:11125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11125) · [gb.h:4222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4222) · [LMX adapter: os.lm2:11125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11125)
@@ -857,7 +857,7 @@ GB_DEF i32 gb_atomic32_exchanged ( gbAtomic32 volatile * a , i32 desired )
 **Call shape [`gb_atomic32_exchanged`](../os.lm2#L11087):**
 
 ```lm2
-os\thread\gb\atomic32_exchanged(input_a input_desired)
+os.thread\gb\atomic32_exchanged(input_a input_desired)
 ```
 
 **Implementation in header — source variants:** [gb.h:4096](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4096) · [LMX adapter: os.lm2:11080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11080) · [gb.h:4232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4232) · [LMX adapter: os.lm2:11080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11080)
@@ -888,7 +888,7 @@ GB_DEF i32 gb_atomic32_fetch_add ( gbAtomic32 volatile * a , i32 operand )
 **Call shape [`gb_atomic32_fetch_add`](../os.lm2#L11098):**
 
 ```lm2
-os\thread\gb\atomic32_fetch_add(input_a input_operand)
+os.thread\gb\atomic32_fetch_add(input_a input_operand)
 ```
 
 **Implementation in header — source variants:** [gb.h:4099](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4099) · [LMX adapter: os.lm2:11091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11091) · [gb.h:4243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4243) · [LMX adapter: os.lm2:11091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11091)
@@ -919,7 +919,7 @@ GB_DEF i32 gb_atomic32_fetch_and ( gbAtomic32 volatile * a , i32 operand )
 **Call shape [`gb_atomic32_fetch_and`](../os.lm2#L11104):**
 
 ```lm2
-os\thread\gb\atomic32_fetch_and(input_a input_operand)
+os.thread\gb\atomic32_fetch_and(input_a input_operand)
 ```
 
 **Implementation in header — source variants:** [gb.h:4102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4102) · [LMX adapter: os.lm2:11091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11091) · [gb.h:4253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4253) · [LMX adapter: os.lm2:11091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11091)
@@ -950,7 +950,7 @@ GB_DEF i32 gb_atomic32_fetch_or ( gbAtomic32 volatile * a , i32 operand )
 **Call shape [`gb_atomic32_fetch_or`](../os.lm2#L11110):**
 
 ```lm2
-os\thread\gb\atomic32_fetch_or(input_a input_operand)
+os.thread\gb\atomic32_fetch_or(input_a input_operand)
 ```
 
 **Implementation in header — source variants:** [gb.h:4105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4105) · [LMX adapter: os.lm2:11091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11091) · [gb.h:4268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4268) · [LMX adapter: os.lm2:11091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11091)
@@ -980,7 +980,7 @@ GB_DEF i32 gb_atomic32_load ( gbAtomic32 const volatile * a )
 **Call shape [`gb_atomic32_load`](../os.lm2#L11368):**
 
 ```lm2
-os\thread\gb\atomic32_load(input_a)
+os.thread\gb\atomic32_load(input_a)
 ```
 
 **Implementation in header — source variants:** [gb.h:4090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4090) · [LMX adapter: os.lm2:11363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11363) · [gb.h:4219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4219) · [LMX adapter: os.lm2:11363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11363)
@@ -1011,7 +1011,7 @@ GB_DEF b32 gb_atomic32_spin_lock ( gbAtomic32 volatile * a , isize time_out )
 **Call shape [`gb_atomic32_spin_lock`](../os.lm2#L11146):**
 
 ```lm2
-os\thread\gb\atomic32_spin_lock(input_a input_time_out)
+os.thread\gb\atomic32_spin_lock(input_a input_time_out)
 ```
 
 **Implementation in header:** [gb.h:4422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4422) · [LMX adapter: os.lm2:11138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11138)
@@ -1039,7 +1039,7 @@ GB_DEF void gb_atomic32_spin_unlock ( gbAtomic32 volatile * a )
 **Call shape [`gb_atomic32_spin_unlock`](../os.lm2#L11386):**
 
 ```lm2
-os\thread\gb\atomic32_spin_unlock(input_a)
+os.thread\gb\atomic32_spin_unlock(input_a)
 ```
 
 **Implementation in header:** [gb.h:4432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4432) · [LMX adapter: os.lm2:11382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11382)
@@ -1068,7 +1068,7 @@ GB_DEF void gb_atomic32_store ( gbAtomic32 volatile * a , i32 value )
 **Call shape [`gb_atomic32_store`](../os.lm2#L11120):**
 
 ```lm2
-os\thread\gb\atomic32_store(input_a input_value)
+os.thread\gb\atomic32_store(input_a input_value)
 ```
 
 **Implementation in header — source variants:** [gb.h:4091](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4091) · [LMX adapter: os.lm2:11114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11114) · [gb.h:4220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4220) · [LMX adapter: os.lm2:11114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11114)
@@ -1098,7 +1098,7 @@ GB_DEF b32 gb_atomic32_try_acquire_lock ( gbAtomic32 volatile * a )
 **Call shape [`gb_atomic32_try_acquire_lock`](../os.lm2#L11378):**
 
 ```lm2
-os\thread\gb\atomic32_try_acquire_lock(input_a)
+os.thread\gb\atomic32_try_acquire_lock(input_a)
 ```
 
 **Implementation in header:** [gb.h:4453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4453) · [LMX adapter: os.lm2:11373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11373)
@@ -1130,7 +1130,7 @@ GB_DEF i64 gb_atomic64_compare_exchange ( gbAtomic64 volatile * a , i64 expected
 **Call shape [`gb_atomic64_compare_exchange`](../os.lm2#L11204):**
 
 ```lm2
-os\thread\gb\atomic64_compare_exchange(input_a input_expected input_desired)
+os.thread\gb\atomic64_compare_exchange(input_a input_expected input_desired)
 ```
 
 **Implementation in header — source variants:** [gb.h:4147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4147) · [LMX adapter: os.lm2:11196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11196) · [gb.h:4314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4314) · [LMX adapter: os.lm2:11196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11196)
@@ -1161,7 +1161,7 @@ GB_DEF i64 gb_atomic64_exchanged ( gbAtomic64 volatile * a , i64 desired )
 **Call shape [`gb_atomic64_exchanged`](../os.lm2#L11158):**
 
 ```lm2
-os\thread\gb\atomic64_exchanged(input_a input_desired)
+os.thread\gb\atomic64_exchanged(input_a input_desired)
 ```
 
 **Implementation in header — source variants:** [gb.h:4151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4151) · [LMX adapter: os.lm2:11151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11151) · [gb.h:4334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4334) · [LMX adapter: os.lm2:11151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11151)
@@ -1192,7 +1192,7 @@ GB_DEF i64 gb_atomic64_fetch_add ( gbAtomic64 volatile * a , i64 operand )
 **Call shape [`gb_atomic64_fetch_add`](../os.lm2#L11169):**
 
 ```lm2
-os\thread\gb\atomic64_fetch_add(input_a input_operand)
+os.thread\gb\atomic64_fetch_add(input_a input_operand)
 ```
 
 **Implementation in header — source variants:** [gb.h:4167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4167) · [LMX adapter: os.lm2:11162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11162) · [gb.h:4354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4354) · [LMX adapter: os.lm2:11162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11162)
@@ -1223,7 +1223,7 @@ GB_DEF i64 gb_atomic64_fetch_and ( gbAtomic64 volatile * a , i64 operand )
 **Call shape [`gb_atomic64_fetch_and`](../os.lm2#L11175):**
 
 ```lm2
-os\thread\gb\atomic64_fetch_and(input_a input_operand)
+os.thread\gb\atomic64_fetch_and(input_a input_operand)
 ```
 
 **Implementation in header — source variants:** [gb.h:4183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4183) · [LMX adapter: os.lm2:11162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11162) · [gb.h:4372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4372) · [LMX adapter: os.lm2:11162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11162)
@@ -1254,7 +1254,7 @@ GB_DEF i64 gb_atomic64_fetch_or ( gbAtomic64 volatile * a , i64 operand )
 **Call shape [`gb_atomic64_fetch_or`](../os.lm2#L11181):**
 
 ```lm2
-os\thread\gb\atomic64_fetch_or(input_a input_operand)
+os.thread\gb\atomic64_fetch_or(input_a input_operand)
 ```
 
 **Implementation in header — source variants:** [gb.h:4199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4199) · [LMX adapter: os.lm2:11162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11162) · [gb.h:4395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4395) · [LMX adapter: os.lm2:11162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11162)
@@ -1284,7 +1284,7 @@ GB_DEF i64 gb_atomic64_load ( gbAtomic64 const volatile * a )
 **Call shape [`gb_atomic64_load`](../os.lm2#L11396):**
 
 ```lm2
-os\thread\gb\atomic64_load(input_a)
+os.thread\gb\atomic64_load(input_a)
 ```
 
 **Implementation in header — source variants:** [gb.h:4109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4109) · [LMX adapter: os.lm2:11391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11391) · [gb.h:4284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4284) · [LMX adapter: os.lm2:11391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11391)
@@ -1315,7 +1315,7 @@ GB_DEF b32 gb_atomic64_spin_lock ( gbAtomic64 volatile * a , isize time_out )
 **Call shape [`gb_atomic64_spin_lock`](../os.lm2#L11217):**
 
 ```lm2
-os\thread\gb\atomic64_spin_lock(input_a input_time_out)
+os.thread\gb\atomic64_spin_lock(input_a input_time_out)
 ```
 
 **Implementation in header:** [gb.h:4437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4437) · [LMX adapter: os.lm2:11209](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11209)
@@ -1343,7 +1343,7 @@ GB_DEF void gb_atomic64_spin_unlock ( gbAtomic64 volatile * a )
 **Call shape [`gb_atomic64_spin_unlock`](../os.lm2#L11414):**
 
 ```lm2
-os\thread\gb\atomic64_spin_unlock(input_a)
+os.thread\gb\atomic64_spin_unlock(input_a)
 ```
 
 **Implementation in header:** [gb.h:4448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4448) · [LMX adapter: os.lm2:11410](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11410)
@@ -1372,7 +1372,7 @@ GB_DEF void gb_atomic64_store ( gbAtomic64 volatile * a , i64 value )
 **Call shape [`gb_atomic64_store`](../os.lm2#L11191):**
 
 ```lm2
-os\thread\gb\atomic64_store(input_a input_value)
+os.thread\gb\atomic64_store(input_a input_value)
 ```
 
 **Implementation in header — source variants:** [gb.h:4129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4129) · [LMX adapter: os.lm2:11185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11185) · [gb.h:4300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4300) · [LMX adapter: os.lm2:11185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11185)
@@ -1402,7 +1402,7 @@ GB_DEF b32 gb_atomic64_try_acquire_lock ( gbAtomic64 volatile * a )
 **Call shape [`gb_atomic64_try_acquire_lock`](../os.lm2#L11406):**
 
 ```lm2
-os\thread\gb\atomic64_try_acquire_lock(input_a)
+os.thread\gb\atomic64_try_acquire_lock(input_a)
 ```
 
 **Implementation in header:** [gb.h:4461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4461) · [LMX adapter: os.lm2:11401](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11401)
@@ -1434,7 +1434,7 @@ GB_DEF void * gb_atomic_ptr_compare_exchange ( gbAtomicPtr volatile * a , void *
 **Call shape [`gb_atomic_ptr_compare_exchange`](../os.lm2#L11288):**
 
 ```lm2
-os\thread\gb\atomic_ptr_compare_exchange(input_a input_expected input_desired)
+os.thread\gb\atomic_ptr_compare_exchange(input_a input_expected input_desired)
 ```
 
 **Implementation in header — source variants:** [gb.h:4479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4479) · [LMX adapter: os.lm2:11280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11280) · [gb.h:4512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4512) · [LMX adapter: os.lm2:11280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11280)
@@ -1465,7 +1465,7 @@ GB_DEF void * gb_atomic_ptr_exchanged ( gbAtomicPtr volatile * a , void * desire
 **Call shape [`gb_atomic_ptr_exchanged`](../os.lm2#L11242):**
 
 ```lm2
-os\thread\gb\atomic_ptr_exchanged(input_a input_desired)
+os.thread\gb\atomic_ptr_exchanged(input_a input_desired)
 ```
 
 **Implementation in header — source variants:** [gb.h:4482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4482) · [LMX adapter: os.lm2:11235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11235) · [gb.h:4515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4515) · [LMX adapter: os.lm2:11235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11235)
@@ -1496,7 +1496,7 @@ GB_DEF void * gb_atomic_ptr_fetch_add ( gbAtomicPtr volatile * a , void * operan
 **Call shape [`gb_atomic_ptr_fetch_add`](../os.lm2#L11253):**
 
 ```lm2
-os\thread\gb\atomic_ptr_fetch_add(input_a input_operand)
+os.thread\gb\atomic_ptr_fetch_add(input_a input_operand)
 ```
 
 **Implementation in header — source variants:** [gb.h:4485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4485) · [LMX adapter: os.lm2:11246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11246) · [gb.h:4518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4518) · [LMX adapter: os.lm2:11246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11246)
@@ -1527,7 +1527,7 @@ GB_DEF void * gb_atomic_ptr_fetch_and ( gbAtomicPtr volatile * a , void * operan
 **Call shape [`gb_atomic_ptr_fetch_and`](../os.lm2#L11259):**
 
 ```lm2
-os\thread\gb\atomic_ptr_fetch_and(input_a input_operand)
+os.thread\gb\atomic_ptr_fetch_and(input_a input_operand)
 ```
 
 **Implementation in header — source variants:** [gb.h:4488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4488) · [LMX adapter: os.lm2:11246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11246) · [gb.h:4521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4521) · [LMX adapter: os.lm2:11246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11246)
@@ -1558,7 +1558,7 @@ GB_DEF void * gb_atomic_ptr_fetch_or ( gbAtomicPtr volatile * a , void * operand
 **Call shape [`gb_atomic_ptr_fetch_or`](../os.lm2#L11265):**
 
 ```lm2
-os\thread\gb\atomic_ptr_fetch_or(input_a input_operand)
+os.thread\gb\atomic_ptr_fetch_or(input_a input_operand)
 ```
 
 **Implementation in header — source variants:** [gb.h:4491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4491) · [LMX adapter: os.lm2:11246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11246) · [gb.h:4524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4524) · [LMX adapter: os.lm2:11246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11246)
@@ -1588,7 +1588,7 @@ GB_DEF void * gb_atomic_ptr_load ( gbAtomicPtr const volatile * a )
 **Call shape [`gb_atomic_ptr_load`](../os.lm2#L11424):**
 
 ```lm2
-os\thread\gb\atomic_ptr_load(input_a)
+os.thread\gb\atomic_ptr_load(input_a)
 ```
 
 **Implementation in header — source variants:** [gb.h:4473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4473) · [LMX adapter: os.lm2:11419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11419) · [gb.h:4506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4506) · [LMX adapter: os.lm2:11419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11419)
@@ -1619,7 +1619,7 @@ GB_DEF b32 gb_atomic_ptr_spin_lock ( gbAtomicPtr volatile * a , isize time_out )
 **Call shape [`gb_atomic_ptr_spin_lock`](../os.lm2#L11230):**
 
 ```lm2
-os\thread\gb\atomic_ptr_spin_lock(input_a input_time_out)
+os.thread\gb\atomic_ptr_spin_lock(input_a input_time_out)
 ```
 
 **Implementation in header — source variants:** [gb.h:4494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4494) · [LMX adapter: os.lm2:11222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11222) · [gb.h:4527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4527) · [LMX adapter: os.lm2:11222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11222)
@@ -1647,7 +1647,7 @@ GB_DEF void gb_atomic_ptr_spin_unlock ( gbAtomicPtr volatile * a )
 **Call shape [`gb_atomic_ptr_spin_unlock`](../os.lm2#L11442):**
 
 ```lm2
-os\thread\gb\atomic_ptr_spin_unlock(input_a)
+os.thread\gb\atomic_ptr_spin_unlock(input_a)
 ```
 
 **Implementation in header — source variants:** [gb.h:4497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4497) · [LMX adapter: os.lm2:11438](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11438) · [gb.h:4530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4530) · [LMX adapter: os.lm2:11438](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11438)
@@ -1676,7 +1676,7 @@ GB_DEF void gb_atomic_ptr_store ( gbAtomicPtr volatile * a , void * value )
 **Call shape [`gb_atomic_ptr_store`](../os.lm2#L11275):**
 
 ```lm2
-os\thread\gb\atomic_ptr_store(input_a input_value)
+os.thread\gb\atomic_ptr_store(input_a input_value)
 ```
 
 **Implementation in header — source variants:** [gb.h:4476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4476) · [LMX adapter: os.lm2:11269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11269) · [gb.h:4509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4509) · [LMX adapter: os.lm2:11269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11269)
@@ -1706,7 +1706,7 @@ GB_DEF b32 gb_atomic_ptr_try_acquire_lock ( gbAtomicPtr volatile * a )
 **Call shape [`gb_atomic_ptr_try_acquire_lock`](../os.lm2#L11434):**
 
 ```lm2
-os\thread\gb\atomic_ptr_try_acquire_lock(input_a)
+os.thread\gb\atomic_ptr_try_acquire_lock(input_a)
 ```
 
 **Implementation in header — source variants:** [gb.h:4500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4500) · [LMX adapter: os.lm2:11429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11429) · [gb.h:4533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4533) · [LMX adapter: os.lm2:11429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11429)
@@ -1742,7 +1742,7 @@ GB_DEF isize gb_binary_search ( void const * base , isize count , isize size , v
 **Call shape [`gb_binary_search`](../os.lm2#L2223):**
 
 ```lm2
-os\gb\binary_search(input_base input_count input_size input_key input_compare_proc)
+os.gb\binary_search(input_base input_count input_size input_key input_compare_proc)
 ```
 
 **Implementation in header:** [gb.h:5954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5954) · [LMX adapter: os.lm2:2210](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2210)
@@ -1802,7 +1802,7 @@ GB_DEF char * gb_bprintf_va ( char const * fmt , va_list va )
 **Call shape [`gb_bprintf_va`](../text.lm2#L3272):**
 
 ```lm2
-text\gb\bprintf_va(input_fmt input_va)
+text.gb\bprintf_va(input_fmt input_va)
 ```
 
 **Implementation in header:** [gb.h:8252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8252) · [LMX adapter: text.lm2:3265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3265)
@@ -1833,7 +1833,7 @@ GB_DEF char const * gb_char_first_occurence ( char const * str , char c )
 **Call shape [`gb_char_first_occurence`](../os.lm2#L2181):**
 
 ```lm2
-os\gb\char_first_occurence(input_str input_c)
+os.gb\char_first_occurence(input_str input_c)
 ```
 
 **Implementation in header:** [gb.h:6260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6260) · [LMX adapter: os.lm2:2174](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2174)
@@ -1863,7 +1863,7 @@ GB_DEF b32 gb_char_is_alpha ( char c )
 **Call shape [`gb_char_is_alpha`](../os.lm2#L2030):**
 
 ```lm2
-os\gb\char_is_alpha(input_c)
+os.gb\char_is_alpha(input_c)
 ```
 
 **Implementation in header:** [gb.h:6040](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6040) · [LMX adapter: os.lm2:2025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2025)
@@ -1893,7 +1893,7 @@ GB_DEF b32 gb_char_is_alphanumeric ( char c )
 **Call shape [`gb_char_is_alphanumeric`](../os.lm2#L2035):**
 
 ```lm2
-os\gb\char_is_alphanumeric(input_c)
+os.gb\char_is_alphanumeric(input_c)
 ```
 
 <a id="worked-capi_b9545684c2539ab4"></a>
@@ -1904,9 +1904,9 @@ Collect the inputs of `char_is_alphanumeric` in one method description.
 ```lm2
 ReadCharIsAlphanumeric:
     c :char
-    return: os\gb\b32
+    return: os.gb\b32
     run:
-        return: os\gb\char_is_alphanumeric(c)
+        return: os.gb\char_is_alphanumeric(c)
 ```
 
 Calling `run` yields a `b32` value that another method of the same input type can receive.
@@ -1938,7 +1938,7 @@ GB_DEF b32 gb_char_is_digit ( char c )
 **Call shape [`gb_char_is_digit`](../os.lm2#L2040):**
 
 ```lm2
-os\gb\char_is_digit(input_c)
+os.gb\char_is_digit(input_c)
 ```
 
 **Implementation in header:** [gb.h:6026](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6026) · [LMX adapter: os.lm2:2025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2025)
@@ -1968,7 +1968,7 @@ GB_DEF b32 gb_char_is_hex_digit ( char c )
 **Call shape [`gb_char_is_hex_digit`](../os.lm2#L2045):**
 
 ```lm2
-os\gb\char_is_hex_digit(input_c)
+os.gb\char_is_hex_digit(input_c)
 ```
 
 **Implementation in header:** [gb.h:6032](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6032) · [LMX adapter: os.lm2:2025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2025)
@@ -1998,7 +1998,7 @@ GB_DEF b32 gb_char_is_space ( char c )
 **Call shape [`gb_char_is_space`](../os.lm2#L2050):**
 
 ```lm2
-os\gb\char_is_space(input_c)
+os.gb\char_is_space(input_c)
 ```
 
 **Implementation in header:** [gb.h:6015](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6015) · [LMX adapter: os.lm2:2025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2025)
@@ -2029,7 +2029,7 @@ GB_DEF char const * gb_char_last_occurence ( char const * str , char c )
 **Call shape [`gb_char_last_occurence`](../os.lm2#L2187):**
 
 ```lm2
-os\gb\char_last_occurence(input_str input_c)
+os.gb\char_last_occurence(input_str input_c)
 ```
 
 **Implementation in header:** [gb.h:6271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6271) · [LMX adapter: os.lm2:2174](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2174)
@@ -2061,7 +2061,7 @@ GB_DEF char gb_char_to_lower ( char c )
 **Call shape [`gb_char_to_lower`](../os.lm2#L2016):**
 
 ```lm2
-os\gb\char_to_lower(input_c)
+os.gb\char_to_lower(input_c)
 ```
 
 <details>
@@ -2098,7 +2098,7 @@ GB_DEF char gb_char_to_upper ( char c )
 **Call shape [`gb_char_to_upper`](../os.lm2#L2021):**
 
 ```lm2
-os\gb\char_to_upper(input_c)
+os.gb\char_to_upper(input_c)
 ```
 
 **Implementation in header:** [gb.h:6009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6009) · [LMX adapter: os.lm2:2010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2010)
@@ -2128,7 +2128,7 @@ GB_DEF isize gb_count_set_bits ( u64 mask )
 **Call shape [`gb_count_set_bits`](../os.lm2#L2793):**
 
 ```lm2
-os\gb\count_set_bits(input_mask)
+os.gb\count_set_bits(input_mask)
 ```
 
 <a id="worked-capi_4d253ce1e719ffe9"></a>
@@ -2138,10 +2138,10 @@ Collect the inputs of `count_set_bits` in one method description.
 
 ```lm2
 ReadCountSetBits:
-    mask :os\gb\u64
-    return: os\gb\isize
+    mask :os.gb\u64
+    return: os.gb\isize
     run:
-        return: os\gb\count_set_bits(mask)
+        return: os.gb\count_set_bits(mask)
 ```
 
 Calling `run` yields a `isize` value that another method of the same input type can receive.
@@ -2174,7 +2174,7 @@ GB_EXTERN u32 gb_crc32 ( void const * data , isize len )
 **Call shape [`gb_crc32`](../hash.lm2#L498):**
 
 ```lm2
-hash\gb\crc32(input_data input_len)
+hash.gb\crc32(input_data input_len)
 ```
 
 **Implementation in header:** [gb.h:7220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7220) · [LMX adapter: hash.lm2:484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-484)
@@ -2205,7 +2205,7 @@ GB_EXTERN u64 gb_crc64 ( void const * data , isize len )
 **Call shape [`gb_crc64`](../hash.lm2#L528):**
 
 ```lm2
-hash\gb\crc64(input_data input_len)
+hash.gb\crc64(input_data input_len)
 ```
 
 **Implementation in header:** [gb.h:7230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7230) · [LMX adapter: hash.lm2:521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-521)
@@ -2241,7 +2241,7 @@ GB_DEF void * gb_default_resize_align ( gbAllocator a , void * ptr , isize old_s
 **Call shape [`gb_default_resize_align`](../os.lm2#L2240):**
 
 ```lm2
-os\gb\default_resize_align(input_a input_ptr input_old_size input_new_size input_alignment)
+os.gb\default_resize_align(input_a input_ptr input_old_size input_new_size input_alignment)
 ```
 
 **Implementation in header:** [gb.h:4057](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4057) · [LMX adapter: os.lm2:2228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2228)
@@ -2271,7 +2271,7 @@ GB_DEF i32 gb_digit_to_int ( char c )
 **Call shape [`gb_digit_to_int`](../os.lm2#L2059):**
 
 ```lm2
-os\gb\digit_to_int(input_c)
+os.gb\digit_to_int(input_c)
 ```
 
 **Implementation in header:** [gb.h:6051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6051) · [LMX adapter: os.lm2:2054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2054)
@@ -2303,7 +2303,7 @@ GB_DEF gbDllHandle gb_dll_load ( char const * filepath )
 **Call shape [`gb_dll_load`](../os.lm2#L2075):**
 
 ```lm2
-os\gb\dll_load(input_filepath)
+os.gb\dll_load(input_filepath)
 ```
 
 <details>
@@ -2341,7 +2341,7 @@ GB_DEF gbDllProc gb_dll_proc_address ( gbDllHandle dll , char const * proc_name 
 **Call shape [`gb_dll_proc_address`](../os.lm2#L2252):**
 
 ```lm2
-os\gb\dll_proc_address(input_dll input_proc_name)
+os.gb\dll_proc_address(input_dll input_proc_name)
 ```
 
 **Implementation in header — source variants:** [gb.h:8661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8661) · [LMX adapter: os.lm2:2245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2245) · [gb.h:8671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8671) · [LMX adapter: os.lm2:2245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2245)
@@ -2369,7 +2369,7 @@ GB_DEF void gb_dll_unload ( gbDllHandle dll )
 **Call shape [`gb_dll_unload`](../os.lm2#L2112):**
 
 ```lm2
-os\gb\dll_unload(input_dll)
+os.gb\dll_unload(input_dll)
 ```
 
 **Implementation in header — source variants:** [gb.h:8660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8660) · [LMX adapter: os.lm2:2108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2108) · [gb.h:8670](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8670) · [LMX adapter: os.lm2:2108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2108)
@@ -2399,7 +2399,7 @@ GB_DEF u16 gb_endian_swap16 ( u16 i )
 **Call shape [`gb_endian_swap16`](../os.lm2#L2748):**
 
 ```lm2
-os\gb\endian_swap16(input_i)
+os.gb\endian_swap16(input_i)
 ```
 
 **Implementation in header:** [gb.h:9003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9003) · [LMX adapter: os.lm2:2743](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2743)
@@ -2429,7 +2429,7 @@ GB_DEF u32 gb_endian_swap32 ( u32 i )
 **Call shape [`gb_endian_swap32`](../os.lm2#L2766):**
 
 ```lm2
-os\gb\endian_swap32(input_i)
+os.gb\endian_swap32(input_i)
 ```
 
 **Implementation in header:** [gb.h:9007](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9007) · [LMX adapter: os.lm2:2761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2761)
@@ -2459,7 +2459,7 @@ GB_DEF u64 gb_endian_swap64 ( u64 i )
 **Call shape [`gb_endian_swap64`](../os.lm2#L2784):**
 
 ```lm2
-os\gb\endian_swap64(input_i)
+os.gb\endian_swap64(input_i)
 ```
 
 **Implementation in header:** [gb.h:9012](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9012) · [LMX adapter: os.lm2:2779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2779)
@@ -2487,7 +2487,7 @@ GB_DEF void gb_exit ( u32 code )
 **Call shape [`gb_exit`](../os.lm2#L2757):**
 
 ```lm2
-os\gb\exit(input_code)
+os.gb\exit(input_code)
 ```
 
 <a id="worked-capi_67bdb86ff98eddd6"></a>
@@ -2497,7 +2497,7 @@ Count calls to `exit` while processing the next item.
 
 ```lm2
 if: hasItem
-    os\gb\exit(code)
+    os.gb\exit(code)
     calls += 1
 ```
 
@@ -2530,7 +2530,7 @@ GB_DEF gbFileError gb_file_close ( gbFile * file )
 **Call shape [`gb_file_close`](../fs.lm2#L2284):**
 
 ```lm2
-fs\gb\file_close(input_file)
+fs.gb\file_close(input_file)
 ```
 
 **Implementation in header:** [gb.h:7714](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7714) · [LMX adapter: fs.lm2:2279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2279)
@@ -2562,7 +2562,7 @@ GB_DEF b32 gb_file_copy ( char const * existing_filename , char const * new_file
 **Call shape [`gb_file_copy`](../fs.lm2#L2064):**
 
 ```lm2
-fs\gb\file_copy(input_existing_filename input_new_filename input_fail_if_exists)
+fs.gb\file_copy(input_existing_filename input_new_filename input_fail_if_exists)
 ```
 
 **Implementation in header — source variants:** [gb.h:7931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7931) · [LMX adapter: fs.lm2:2056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2056) · [gb.h:7998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7998) · [LMX adapter: fs.lm2:2056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2056)
@@ -2593,7 +2593,7 @@ GB_DEF gbFileError gb_file_create ( gbFile * file , char const * filename )
 **Call shape [`gb_file_create`](../fs.lm2#L2090):**
 
 ```lm2
-fs\gb\file_create(input_file input_filename)
+fs.gb\file_create(input_file input_filename)
 ```
 
 **Implementation in header:** [gb.h:7794](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7794) · [LMX adapter: fs.lm2:2083](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2083)
@@ -2625,7 +2625,7 @@ GB_DEF b32 gb_file_exists ( char const * filepath )
 **Call shape [`gb_file_exists`](../fs.lm2#L2032):**
 
 ```lm2
-fs\gb\file_exists(input_filepath)
+fs.gb\file_exists(input_filepath)
 ```
 
 **Implementation in header — source variants:** [gb.h:7853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7853) · [LMX adapter: fs.lm2:2026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2026) · [gb.h:7901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7901) · [LMX adapter: fs.lm2:2026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2026)
@@ -2653,7 +2653,7 @@ GB_DEF void gb_file_free_contents ( gbFileContents * fc )
 **Call shape [`gb_file_free_contents`](../fs.lm2#L2312):**
 
 ```lm2
-fs\gb\file_free_contents(input_fc)
+fs.gb\file_free_contents(input_fc)
 ```
 
 **Implementation in header:** [gb.h:8063](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8063) · [LMX adapter: fs.lm2:2308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2308)
@@ -2683,7 +2683,7 @@ GB_DEF gbFile * const gb_file_get_standard ( gbFileStandardType std )
 **Call shape [`gb_file_get_standard`](../fs.lm2#L2051):**
 
 ```lm2
-fs\gb\file_get_standard(input_std)
+fs.gb\file_get_standard(input_std)
 ```
 
 <a id="worked-capi_a8680cfcf445858e"></a>
@@ -2693,10 +2693,10 @@ Collect the inputs of `file_get_standard` in one method description.
 
 ```lm2
 ReadFileGetStandard:
-    std :fs\gb\gbFileStandardType
-    return: const: @(fs\gb\gbFile)
+    std :fs.gb\gbFileStandardType
+    return: const: @(fs.gb\gbFile)
     run:
-        return: fs\gb\file_get_standard(std)
+        return: fs.gb\file_get_standard(std)
 ```
 
 Calling `run` yields a `gbFile_ptr_const` value that another method of the same input type can receive.
@@ -2728,7 +2728,7 @@ GB_DEF b32 gb_file_has_changed ( gbFile * file )
 **Call shape [`gb_file_has_changed`](../fs.lm2#L2266):**
 
 ```lm2
-fs\gb\file_has_changed(input_file)
+fs.gb\file_has_changed(input_file)
 ```
 
 **Implementation in header:** [gb.h:7806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7806) · [LMX adapter: fs.lm2:2261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2261)
@@ -2758,7 +2758,7 @@ GB_DEF gbFileTime gb_file_last_write_time ( char const * filepath )
 **Call shape [`gb_file_last_write_time`](../fs.lm2#L2041):**
 
 ```lm2
-fs\gb\file_last_write_time(input_filepath)
+fs.gb\file_last_write_time(input_filepath)
 ```
 
 **Implementation in header — source variants:** [gb.h:7909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7909) · [LMX adapter: fs.lm2:2036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2036) · [gb.h:7986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7986) · [LMX adapter: fs.lm2:2036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2036)
@@ -2789,7 +2789,7 @@ GB_DEF b32 gb_file_move ( char const * existing_filename , char const * new_file
 **Call shape [`gb_file_move`](../fs.lm2#L2013):**
 
 ```lm2
-fs\gb\file_move(input_existing_filename input_new_filename)
+fs.gb\file_move(input_existing_filename input_new_filename)
 ```
 
 **Implementation in header — source variants:** [gb.h:7950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7950) · [LMX adapter: fs.lm2:2007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2007) · [gb.h:8018](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8018) · [LMX adapter: fs.lm2:2007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2007)
@@ -2819,7 +2819,7 @@ GB_DEF char const * gb_file_name ( gbFile * file )
 **Call shape [`gb_file_name`](../fs.lm2#L2275):**
 
 ```lm2
-fs\gb\file_name(input_file)
+fs.gb\file_name(input_file)
 ```
 
 **Implementation in header:** [gb.h:7804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7804) · [LMX adapter: fs.lm2:2270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2270)
@@ -2852,7 +2852,7 @@ GB_DEF gbFileError gb_file_new ( gbFile * file , gbFileDescriptor fd , gbFileOpe
 **Call shape [`gb_file_new`](../fs.lm2#L2160):**
 
 ```lm2
-fs\gb\file_new(input_file input_fd input_ops input_filename)
+fs.gb\file_new(input_file input_fd input_ops input_filename)
 ```
 
 **Implementation in header:** [gb.h:7684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7684) · [LMX adapter: fs.lm2:2149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2149)
@@ -2883,7 +2883,7 @@ GB_DEF gbFileError gb_file_open ( gbFile * file , char const * filename )
 **Call shape [`gb_file_open`](../fs.lm2#L2096):**
 
 ```lm2
-fs\gb\file_open(input_file input_filename)
+fs.gb\file_open(input_file input_filename)
 ```
 
 **Implementation in header:** [gb.h:7799](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7799) · [LMX adapter: fs.lm2:2083](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2083)
@@ -2915,7 +2915,7 @@ GB_DEF gbFileError gb_file_open_mode ( gbFile * file , gbFileMode mode , char co
 **Call shape [`gb_file_open_mode`](../fs.lm2#L2174):**
 
 ```lm2
-fs\gb\file_open_mode(input_file input_mode input_filename)
+fs.gb\file_open_mode(input_file input_mode input_filename)
 ```
 
 **Implementation in header:** [gb.h:7701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7701) · [LMX adapter: fs.lm2:2165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2165)
@@ -2947,7 +2947,7 @@ GB_DEF b32 gb_file_read ( gbFile * file , void * buffer , isize size )
 **Call shape [`gb_file_read`](../fs.lm2#L2222):**
 
 ```lm2
-fs\gb\file_read(input_file input_buffer input_size)
+fs.gb\file_read(input_file input_buffer input_size)
 ```
 
 **Implementation in header:** [gb.h:7790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7790) · [LMX adapter: fs.lm2:2213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2213)
@@ -2980,7 +2980,7 @@ GB_DEF b32 gb_file_read_at ( gbFile * file , void * buffer , isize size , i64 of
 **Call shape [`gb_file_read_at`](../fs.lm2#L2238):**
 
 ```lm2
-fs\gb\file_read_at(input_file input_buffer input_size input_offset)
+fs.gb\file_read_at(input_file input_buffer input_size input_offset)
 ```
 
 **Implementation in header:** [gb.h:7754](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7754) · [LMX adapter: fs.lm2:2227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2227)
@@ -3014,7 +3014,7 @@ GB_DEF b32 gb_file_read_at_check ( gbFile * file , void * buffer , isize size , 
 **Call shape [`gb_file_read_at_check`](../fs.lm2#L2256):**
 
 ```lm2
-fs\gb\file_read_at_check(input_file input_buffer input_size input_offset input_bytes_read)
+fs.gb\file_read_at_check(input_file input_buffer input_size input_offset input_bytes_read)
 ```
 
 **Implementation in header:** [gb.h:7743](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7743) · [LMX adapter: fs.lm2:2243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2243)
@@ -3046,7 +3046,7 @@ GB_DEF gbFileContents gb_file_read_contents ( gbAllocator a , b32 zero_terminate
 **Call shape [`gb_file_read_contents`](../fs.lm2#L2078):**
 
 ```lm2
-fs\gb\file_read_contents(input_a input_zero_terminate input_filepath)
+fs.gb\file_read_contents(input_a input_zero_terminate input_filepath)
 ```
 
 **Implementation in header:** [gb.h:8040](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8040) · [LMX adapter: fs.lm2:2069](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2069)
@@ -3076,7 +3076,7 @@ GB_DEF b32 gb_file_remove ( char const * filename )
 **Call shape [`gb_file_remove`](../fs.lm2#L2022):**
 
 ```lm2
-fs\gb\file_remove(input_filename)
+fs.gb\file_remove(input_filename)
 ```
 
 **Implementation in header — source variants:** [gb.h:7969](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7969) · [LMX adapter: fs.lm2:2017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2017) · [gb.h:8025](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8025) · [LMX adapter: fs.lm2:2017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2017)
@@ -3107,7 +3107,7 @@ GB_DEF i64 gb_file_seek ( gbFile * file , i64 offset )
 **Call shape [`gb_file_seek`](../fs.lm2#L2197):**
 
 ```lm2
-fs\gb\file_seek(input_file input_offset)
+fs.gb\file_seek(input_file input_offset)
 ```
 
 **Implementation in header:** [gb.h:7762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7762) · [LMX adapter: fs.lm2:2190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2190)
@@ -3137,7 +3137,7 @@ GB_DEF i64 gb_file_seek_to_end ( gbFile * file )
 **Call shape [`gb_file_seek_to_end`](../fs.lm2#L2293):**
 
 ```lm2
-fs\gb\file_seek_to_end(input_file)
+fs.gb\file_seek_to_end(input_file)
 ```
 
 **Implementation in header:** [gb.h:7769](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7769) · [LMX adapter: fs.lm2:2288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2288)
@@ -3167,7 +3167,7 @@ GB_DEF i64 gb_file_size ( gbFile * file )
 **Call shape [`gb_file_size`](../fs.lm2#L2298):**
 
 ```lm2
-fs\gb\file_size(input_file)
+fs.gb\file_size(input_file)
 ```
 
 **Implementation in header — source variants:** [gb.h:7835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7835) · [LMX adapter: fs.lm2:2288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2288) · [gb.h:7885](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7885) · [LMX adapter: fs.lm2:2288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2288)
@@ -3198,7 +3198,7 @@ GB_DEF i64 gb_file_skip ( gbFile * file , i64 bytes )
 **Call shape [`gb_file_skip`](../fs.lm2#L2186):**
 
 ```lm2
-fs\gb\file_skip(input_file input_bytes)
+fs.gb\file_skip(input_file input_bytes)
 ```
 
 **Implementation in header:** [gb.h:7777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7777) · [LMX adapter: fs.lm2:2179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2179)
@@ -3228,7 +3228,7 @@ GB_DEF i64 gb_file_tell ( gbFile * file )
 **Call shape [`gb_file_tell`](../fs.lm2#L2303):**
 
 ```lm2
-fs\gb\file_tell(input_file)
+fs.gb\file_tell(input_file)
 ```
 
 **Implementation in header:** [gb.h:7784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7784) · [LMX adapter: fs.lm2:2288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2288)
@@ -3259,7 +3259,7 @@ GB_DEF gbFileError gb_file_truncate ( gbFile * file , i64 size )
 **Call shape [`gb_file_truncate`](../fs.lm2#L2208):**
 
 ```lm2
-fs\gb\file_truncate(input_file input_size)
+fs.gb\file_truncate(input_file input_size)
 ```
 
 **Implementation in header — source variants:** [gb.h:7841](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7841) · [LMX adapter: fs.lm2:2201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2201) · [gb.h:7894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7894) · [LMX adapter: fs.lm2:2201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2201)
@@ -3291,7 +3291,7 @@ GB_DEF b32 gb_file_write ( gbFile * file , void const * buffer , isize size )
 **Call shape [`gb_file_write`](../fs.lm2#L2110):**
 
 ```lm2
-fs\gb\file_write(input_file input_buffer input_size)
+fs.gb\file_write(input_file input_buffer input_size)
 ```
 
 **Implementation in header:** [gb.h:7791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7791) · [LMX adapter: fs.lm2:2101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2101)
@@ -3324,7 +3324,7 @@ GB_DEF b32 gb_file_write_at ( gbFile * file , void const * buffer , isize size ,
 **Call shape [`gb_file_write_at`](../fs.lm2#L2126):**
 
 ```lm2
-fs\gb\file_write_at(input_file input_buffer input_size input_offset)
+fs.gb\file_write_at(input_file input_buffer input_size input_offset)
 ```
 
 **Implementation in header:** [gb.h:7758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7758) · [LMX adapter: fs.lm2:2115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2115)
@@ -3358,7 +3358,7 @@ GB_DEF b32 gb_file_write_at_check ( gbFile * file , void const * buffer , isize 
 **Call shape [`gb_file_write_at_check`](../fs.lm2#L2144):**
 
 ```lm2
-fs\gb\file_write_at_check(input_file input_buffer input_size input_offset input_bytes_written)
+fs.gb\file_write_at_check(input_file input_buffer input_size input_offset input_bytes_written)
 ```
 
 **Implementation in header:** [gb.h:7748](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7748) · [LMX adapter: fs.lm2:2131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2131)
@@ -3389,7 +3389,7 @@ GB_EXTERN u32 gb_fnv32 ( void const * data , isize len )
 **Call shape [`gb_fnv32`](../hash.lm2#L504):**
 
 ```lm2
-hash\gb\fnv32(input_data input_len)
+hash.gb\fnv32(input_data input_len)
 ```
 
 **Implementation in header:** [gb.h:7240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7240) · [LMX adapter: hash.lm2:484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-484)
@@ -3420,7 +3420,7 @@ GB_EXTERN u32 gb_fnv32a ( void const * data , isize len )
 **Call shape [`gb_fnv32a`](../hash.lm2#L510):**
 
 ```lm2
-hash\gb\fnv32a(input_data input_len)
+hash.gb\fnv32a(input_data input_len)
 ```
 
 **Implementation in header:** [gb.h:7264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7264) · [LMX adapter: hash.lm2:484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-484)
@@ -3451,7 +3451,7 @@ GB_EXTERN u64 gb_fnv64 ( void const * data , isize len )
 **Call shape [`gb_fnv64`](../hash.lm2#L534):**
 
 ```lm2
-hash\gb\fnv64(input_data input_len)
+hash.gb\fnv64(input_data input_len)
 ```
 
 **Implementation in header:** [gb.h:7252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7252) · [LMX adapter: hash.lm2:521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-521)
@@ -3482,7 +3482,7 @@ GB_EXTERN u64 gb_fnv64a ( void const * data , isize len )
 **Call shape [`gb_fnv64a`](../hash.lm2#L540):**
 
 ```lm2
-hash\gb\fnv64a(input_data input_len)
+hash.gb\fnv64a(input_data input_len)
 ```
 
 **Implementation in header:** [gb.h:7276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7276) · [LMX adapter: hash.lm2:521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-521)
@@ -3544,7 +3544,7 @@ GB_DEF isize gb_fprintf_va ( gbFile * f , char const * fmt , va_list va )
 **Call shape [`gb_fprintf_va`](../text.lm2#L3507):**
 
 ```lm2
-text\gb\fprintf_va(input_f input_fmt input_va)
+text.gb\fprintf_va(input_f input_fmt input_va)
 ```
 
 **Implementation in header:** [gb.h:8244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8244) · [LMX adapter: text.lm2:3498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3498)
@@ -3573,7 +3573,7 @@ GB_DEF void gb_free ( gbAllocator a , void * ptr )
 **Call shape [`gb_free`](../os.lm2#L4764):**
 
 ```lm2
-os\memory\gb\free(input_a input_ptr)
+os.memory\gb\free(input_a input_ptr)
 ```
 
 **Implementation in header:** [gb.h:4033](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4033) · [LMX adapter: os.lm2:4758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4758)
@@ -3601,7 +3601,7 @@ GB_DEF void gb_free_all ( gbAllocator a )
 **Call shape [`gb_free_all`](../os.lm2#L4637):**
 
 ```lm2
-os\memory\gb\free_all(input_a)
+os.memory\gb\free_all(input_a)
 ```
 
 **Implementation in header:** [gb.h:4034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4034) · [LMX adapter: os.lm2:4633](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4633)
@@ -3633,7 +3633,7 @@ GB_DEF gbAllocator gb_free_list_allocator ( gbFreeList * fl )
 **Call shape [`gb_free_list_allocator`](../os.lm2#L5089):**
 
 ```lm2
-os\memory\gb\free_list_allocator(input_fl)
+os.memory\gb\free_list_allocator(input_fl)
 ```
 
 **Implementation in header:** [gb.h:5571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5571) · [LMX adapter: os.lm2:5083](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5083)
@@ -3669,7 +3669,7 @@ extern void * gb_free_list_allocator_proc ( void * allocator_data , gbAllocation
 **Call shape [`gb_free_list_allocator_proc`](../os.lm2#L4848):**
 
 ```lm2
-os\memory\gb\free_list_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
+os.memory\gb\free_list_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
 ```
 
 Source: [gb.h:1268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1268) · [LMX adapter: os.lm2:4821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4821)
@@ -3697,7 +3697,7 @@ GB_DEF void gb_free_list_init ( gbFreeList * fl , void * start , isize size )
 **Call shape [`gb_free_list_init`](../os.lm2#L5004):**
 
 ```lm2
-os\memory\gb\free_list_init(input_fl input_start input_size)
+os.memory\gb\free_list_init(input_fl input_start input_size)
 ```
 
 **Implementation in header:** [gb.h:5553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5553) · [LMX adapter: os.lm2:4996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4996)
@@ -3727,7 +3727,7 @@ GB_DEF void gb_free_list_init_from_allocator ( gbFreeList * fl , gbAllocator bac
 **Call shape [`gb_free_list_init_from_allocator`](../os.lm2#L4991):**
 
 ```lm2
-os\memory\gb\free_list_init_from_allocator(input_fl input_backing input_size)
+os.memory\gb\free_list_init_from_allocator(input_fl input_backing input_size)
 ```
 
 **Implementation in header:** [gb.h:5564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5564) · [LMX adapter: os.lm2:4983](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4983)
@@ -3757,7 +3757,7 @@ GB_DEF gbAllocator gb_heap_allocator ( void )
 **Call shape [`gb_heap_allocator`](../os.lm2#L5044):**
 
 ```lm2
-os\memory\gb\heap_allocator()
+os.memory\gb\heap_allocator()
 ```
 
 **Implementation in header:** [gb.h:4878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4878) · [LMX adapter: os.lm2:5037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5037)
@@ -3793,7 +3793,7 @@ extern void * gb_heap_allocator_proc ( void * allocator_data , gbAllocationType 
 **Call shape [`gb_heap_allocator_proc`](../os.lm2#L4859):**
 
 ```lm2
-os\memory\gb\heap_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
+os.memory\gb\heap_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
 ```
 
 Source: [gb.h:1145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1145) · [LMX adapter: os.lm2:4821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4821)
@@ -3821,7 +3821,7 @@ GB_DEF i32 gb_hex_digit_to_int ( char c )
 **Call shape [`gb_hex_digit_to_int`](../os.lm2#L2064):**
 
 ```lm2
-os\gb\hex_digit_to_int(input_c)
+os.gb\hex_digit_to_int(input_c)
 ```
 
 **Implementation in header:** [gb.h:6055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6055) · [LMX adapter: os.lm2:2054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2054)
@@ -3851,7 +3851,7 @@ GB_DEF void gb_i64_to_str ( i64 value , char * string , i32 base )
 **Call shape [`gb_i64_to_str`](../os.lm2#L2278):**
 
 ```lm2
-os\gb\i64_to_str(input_value input_string input_base)
+os.gb\i64_to_str(input_value input_string input_base)
 ```
 
 **Implementation in header:** [gb.h:6403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6403) · [LMX adapter: os.lm2:2270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2270)
@@ -3881,7 +3881,7 @@ char const * gb_ini_error_string ( gbIniError const err )
 **Call shape [`gb_ini_error_string`](../document.lm2#L22711):**
 
 ```lm2
-document\config\gb\ini_error_string(input_err)
+document.config\gb\ini_error_string(input_err)
 ```
 
 **Implementation in header:** [gb_ini.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb_ini.h&lang=en#line-245) · [LMX adapter: document.lm2:22706](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22706)
@@ -3913,7 +3913,7 @@ gbIniError gb_ini_parse ( char const * filename , gbIniHandler * handler_func , 
 **Call shape [`gb_ini_parse`](../document.lm2#L22725):**
 
 ```lm2
-document\config\gb\ini_parse(input_filename input_handler_func input_data)
+document.config\gb\ini_parse(input_filename input_handler_func input_data)
 ```
 
 **Implementation in header:** [gb_ini.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb_ini.h&lang=en#line-333) · [LMX adapter: document.lm2:22716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22716)
@@ -3945,7 +3945,7 @@ gbIniError gb_ini_parse_file ( FILE * file , gbIniHandler * handler_func , void 
 **Call shape [`gb_ini_parse_file`](../document.lm2#L22739):**
 
 ```lm2
-document\config\gb\ini_parse_file(input_file input_handler_func input_data)
+document.config\gb\ini_parse_file(input_file input_handler_func input_data)
 ```
 
 **Implementation in header:** [gb_ini.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb_ini.h&lang=en#line-347) · [LMX adapter: document.lm2:22730](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22730)
@@ -3977,7 +3977,7 @@ GB_DEF b32 gb_is_power_of_two ( isize x )
 **Call shape [`gb_is_power_of_two`](../os.lm2#L2169):**
 
 ```lm2
-os\gb\is_power_of_two(input_x)
+os.gb\is_power_of_two(input_x)
 ```
 
 <details>
@@ -4013,7 +4013,7 @@ GB_DEF void gb_key_state_update ( gbKeyState * s , b32 is_down )
 **Call shape [`gb_key_state_update`](../os.lm2#L2404):**
 
 ```lm2
-os\gb\key_state_update(input_s input_is_down)
+os.gb\key_state_update(input_s input_is_down)
 ```
 
 **Implementation in header:** [gb.h:9042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9042) · [LMX adapter: os.lm2:2398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2398)
@@ -4039,7 +4039,7 @@ GB_DEF void gb_lfence ( void )
 **Call shape [`gb_lfence`](../os.lm2#L2621):**
 
 ```lm2
-os\gb\lfence()
+os.gb\lfence()
 ```
 
 **Implementation in header:** [gb.h:4575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4575) · [LMX adapter: os.lm2:2617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2617)
@@ -4071,7 +4071,7 @@ GB_DEF void const * gb_memchr ( void const * data , u8 byte_value , isize size )
 **Call shape [`gb_memchr`](../os.lm2#L4664):**
 
 ```lm2
-os\memory\gb\memchr(input_data input_byte_value input_size)
+os.memory\gb\memchr(input_data input_byte_value input_size)
 ```
 
 **Implementation in header:** [gb.h:3994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-3994) · [LMX adapter: os.lm2:4655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4655)
@@ -4103,7 +4103,7 @@ GB_DEF i32 gb_memcompare ( void const * s1 , void const * s2 , isize size )
 **Call shape [`gb_memcompare`](../os.lm2#L4650):**
 
 ```lm2
-os\memory\gb\memcompare(input_s1 input_s2 input_size)
+os.memory\gb\memcompare(input_s1 input_s2 input_size)
 ```
 
 **Implementation in header:** [gb.h:3938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-3938) · [LMX adapter: os.lm2:4642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4642)
@@ -4135,7 +4135,7 @@ GB_DEF void * gb_memcopy ( void * dest , void const * source , isize size )
 **Call shape [`gb_memcopy`](../os.lm2#L4809):**
 
 ```lm2
-os\memory\gb\memcopy(input_dest input_source input_size)
+os.memory\gb\memcopy(input_dest input_source input_size)
 ```
 
 **Implementation in header:** [gb.h:3662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-3662) · [LMX adapter: os.lm2:4800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4800)
@@ -4167,7 +4167,7 @@ GB_DEF void * gb_memmove ( void * dest , void const * source , isize size )
 **Call shape [`gb_memmove`](../os.lm2#L4816):**
 
 ```lm2
-os\memory\gb\memmove(input_dest input_source input_size)
+os.memory\gb\memmove(input_dest input_source input_size)
 ```
 
 **Implementation in header:** [gb.h:3822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-3822) · [LMX adapter: os.lm2:4800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4800)
@@ -4199,7 +4199,7 @@ GB_DEF void const * gb_memrchr ( void const * data , u8 byte_value , isize size 
 **Call shape [`gb_memrchr`](../os.lm2#L4671):**
 
 ```lm2
-os\memory\gb\memrchr(input_data input_byte_value input_size)
+os.memory\gb\memrchr(input_data input_byte_value input_size)
 ```
 
 **Implementation in header:** [gb.h:4020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4020) · [LMX adapter: os.lm2:4655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4655)
@@ -4231,7 +4231,7 @@ GB_DEF void * gb_memset ( void * data , u8 byte_value , isize size )
 **Call shape [`gb_memset`](../os.lm2#L4909):**
 
 ```lm2
-os\memory\gb\memset(input_data input_byte_value input_size)
+os.memory\gb\memset(input_data input_byte_value input_size)
 ```
 
 **Implementation in header:** [gb.h:3869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-3869) · [LMX adapter: os.lm2:4900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4900)
@@ -4261,7 +4261,7 @@ GB_DEF void gb_memswap ( void * i , void * j , isize size )
 **Call shape [`gb_memswap`](../os.lm2#L4895):**
 
 ```lm2
-os\memory\gb\memswap(input_i input_j input_size)
+os.memory\gb\memswap(input_i input_j input_size)
 ```
 
 **Implementation in header:** [gb.h:3956](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-3956) · [LMX adapter: os.lm2:4888](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4888)
@@ -4287,7 +4287,7 @@ GB_DEF void gb_mfence ( void )
 **Call shape [`gb_mfence`](../os.lm2#L2626):**
 
 ```lm2
-os\gb\mfence()
+os.gb\mfence()
 ```
 
 **Implementation in header:** [gb.h:4551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4551) · [LMX adapter: os.lm2:2617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2617)
@@ -4320,7 +4320,7 @@ GB_EXTERN u32 gb_murmur32 ( void const * data , isize len )
 **Call shape [`gb_murmur32`](../hash.lm2#L517):**
 
 ```lm2
-hash\gb\murmur32(input_data input_len)
+hash.gb\murmur32(input_data input_len)
 ```
 
 **Implementation in header:** [gb.h:7288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7288) · [LMX adapter: hash.lm2:484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-484)
@@ -4352,7 +4352,7 @@ GB_EXTERN u32 gb_murmur32_seed ( void const * data , isize len , u32 seed )
 **Call shape [`gb_murmur32_seed`](../hash.lm2#L560):**
 
 ```lm2
-hash\gb\murmur32_seed(input_data input_len input_seed)
+hash.gb\murmur32_seed(input_data input_len input_seed)
 ```
 
 **Implementation in header:** [gb.h:7291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7291) · [LMX adapter: hash.lm2:551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-551)
@@ -4383,7 +4383,7 @@ GB_EXTERN u64 gb_murmur64 ( void const * data , isize len )
 **Call shape [`gb_murmur64`](../hash.lm2#L546):**
 
 ```lm2
-hash\gb\murmur64(input_data input_len)
+hash.gb\murmur64(input_data input_len)
 ```
 
 **Implementation in header:** [gb.h:7289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7289) · [LMX adapter: hash.lm2:521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-521)
@@ -4415,7 +4415,7 @@ GB_EXTERN u64 gb_murmur64_seed ( void const * data , isize len , u64 seed )
 **Call shape [`gb_murmur64_seed`](../hash.lm2#L574):**
 
 ```lm2
-hash\gb\murmur64_seed(input_data input_len input_seed)
+hash.gb\murmur64_seed(input_data input_len input_seed)
 ```
 
 **Implementation in header:** [gb.h:7338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7338) · [LMX adapter: hash.lm2:565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-565)
@@ -4443,7 +4443,7 @@ GB_DEF void gb_mutex_destroy ( gbMutex * m )
 **Call shape [`gb_mutex_destroy`](../os.lm2#L11460):**
 
 ```lm2
-os\thread\gb\mutex_destroy(input_m)
+os.thread\gb\mutex_destroy(input_m)
 ```
 
 **Implementation in header:** [gb.h:4622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4622) · [LMX adapter: os.lm2:11456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11456)
@@ -4471,7 +4471,7 @@ GB_DEF void gb_mutex_init ( gbMutex * m )
 **Call shape [`gb_mutex_init`](../os.lm2#L11465):**
 
 ```lm2
-os\thread\gb\mutex_init(input_m)
+os.thread\gb\mutex_init(input_m)
 ```
 
 **Implementation in header:** [gb.h:4612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4612) · [LMX adapter: os.lm2:11456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11456)
@@ -4499,7 +4499,7 @@ GB_DEF void gb_mutex_lock ( gbMutex * m )
 **Call shape [`gb_mutex_lock`](../os.lm2#L11470):**
 
 ```lm2
-os\thread\gb\mutex_lock(input_m)
+os.thread\gb\mutex_lock(input_m)
 ```
 
 **Implementation in header:** [gb.h:4630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4630) · [LMX adapter: os.lm2:11456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11456)
@@ -4529,7 +4529,7 @@ GB_DEF b32 gb_mutex_try_lock ( gbMutex * m )
 **Call shape [`gb_mutex_try_lock`](../os.lm2#L11452):**
 
 ```lm2
-os\thread\gb\mutex_try_lock(input_m)
+os.thread\gb\mutex_try_lock(input_m)
 ```
 
 **Implementation in header:** [gb.h:4638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4638) · [LMX adapter: os.lm2:11447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11447)
@@ -4557,7 +4557,7 @@ GB_DEF void gb_mutex_unlock ( gbMutex * m )
 **Call shape [`gb_mutex_unlock`](../os.lm2#L11475):**
 
 ```lm2
-os\thread\gb\mutex_unlock(input_m)
+os.thread\gb\mutex_unlock(input_m)
 ```
 
 **Implementation in header:** [gb.h:4646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4646) · [LMX adapter: os.lm2:11456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11456)
@@ -4587,7 +4587,7 @@ GB_DEF char const * gb_path_base_name ( char const * path )
 **Call shape [`gb_path_base_name`](../os.lm2#L6362):**
 
 ```lm2
-os\path\gb\path_base_name(input_path)
+os.path\gb\path_base_name(input_path)
 ```
 
 **Implementation in header:** [gb.h:8100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8100) · [LMX adapter: os.lm2:6357](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6357)
@@ -4617,7 +4617,7 @@ GB_DEF char const * gb_path_extension ( char const * path )
 **Call shape [`gb_path_extension`](../os.lm2#L6367):**
 
 ```lm2
-os\path\gb\path_extension(input_path)
+os.path\gb\path_extension(input_path)
 ```
 
 **Implementation in header:** [gb.h:8107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8107) · [LMX adapter: os.lm2:6357](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6357)
@@ -4648,7 +4648,7 @@ GB_DEF char * gb_path_get_full_name ( gbAllocator a , char const * path )
 **Call shape [`gb_path_get_full_name`](../os.lm2#L6398):**
 
 ```lm2
-os\path\gb\path_get_full_name(input_a input_path)
+os.path\gb\path_get_full_name(input_a input_path)
 ```
 
 **Implementation in header:** [gb.h:8120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8120) · [LMX adapter: os.lm2:6391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6391)
@@ -4678,7 +4678,7 @@ GB_DEF b32 gb_path_is_absolute ( char const * path )
 **Call shape [`gb_path_is_absolute`](../os.lm2#L6376):**
 
 ```lm2
-os\path\gb\path_is_absolute(input_path)
+os.path\gb\path_is_absolute(input_path)
 ```
 
 **Implementation in header:** [gb.h:8074](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8074) · [LMX adapter: os.lm2:6371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6371)
@@ -4708,7 +4708,7 @@ GB_DEF b32 gb_path_is_relative ( char const * path )
 **Call shape [`gb_path_is_relative`](../os.lm2#L6381):**
 
 ```lm2
-os\path\gb\path_is_relative(input_path)
+os.path\gb\path_is_relative(input_path)
 ```
 
 **Implementation in header:** [gb.h:8087](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8087) · [LMX adapter: os.lm2:6371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6371)
@@ -4738,7 +4738,7 @@ GB_DEF b32 gb_path_is_root ( char const * path )
 **Call shape [`gb_path_is_root`](../os.lm2#L6386):**
 
 ```lm2
-os\path\gb\path_is_root(input_path)
+os.path\gb\path_is_root(input_path)
 ```
 
 **Implementation in header:** [gb.h:8089](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8089) · [LMX adapter: os.lm2:6371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6371)
@@ -4766,7 +4766,7 @@ GB_DEF void gb_platform_destroy ( gbPlatform * p )
 **Call shape [`gb_platform_destroy`](../os.lm2#L2686):**
 
 ```lm2
-os\gb\platform_destroy(input_p)
+os.gb\platform_destroy(input_p)
 ```
 
 **Implementation in header — source variants:** [gb.h:9805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9805) · [LMX adapter: os.lm2:2682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682) · [gb.h:10624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10624) · [LMX adapter: os.lm2:2682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682)
@@ -4794,7 +4794,7 @@ GB_DEF void gb_platform_display ( gbPlatform * p )
 **Call shape [`gb_platform_display`](../os.lm2#L2691):**
 
 ```lm2
-os\gb\platform_display(input_p)
+os.gb\platform_display(input_p)
 ```
 
 **Implementation in header — source variants:** [gb.h:9782](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9782) · [LMX adapter: os.lm2:2682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682) · [gb.h:10605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10605) · [LMX adapter: os.lm2:2682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682)
@@ -4827,7 +4827,7 @@ GB_DEF char * gb_platform_get_clipboard_text ( gbPlatform * p , gbAllocator a )
 **Call shape [`gb_platform_get_clipboard_text`](../os.lm2#L2492):**
 
 ```lm2
-os\gb\platform_get_clipboard_text(input_p input_a)
+os.gb\platform_get_clipboard_text(input_p input_a)
 ```
 
 **Implementation in header — source variants:** [gb.h:10015](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10015) · [LMX adapter: os.lm2:2484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2484) · [gb.h:10665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10665) · [LMX adapter: os.lm2:2484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2484)
@@ -4857,7 +4857,7 @@ GB_DEF b32 gb_platform_has_clipboard_text ( gbPlatform * p )
 **Call shape [`gb_platform_has_clipboard_text`](../os.lm2#L2678):**
 
 ```lm2
-os\gb\platform_has_clipboard_text(input_p)
+os.gb\platform_has_clipboard_text(input_p)
 ```
 
 **Implementation in header — source variants:** [gb.h:9962](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9962) · [LMX adapter: os.lm2:2673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2673) · [gb.h:10656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10656) · [LMX adapter: os.lm2:2673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2673)
@@ -4885,7 +4885,7 @@ GB_DEF void gb_platform_hide_window ( gbPlatform * p )
 **Call shape [`gb_platform_hide_window`](../os.lm2#L2696):**
 
 ```lm2
-os\gb\platform_hide_window(input_p)
+os.gb\platform_hide_window(input_p)
 ```
 
 **Implementation in header — source variants:** [gb.h:9936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9936) · [LMX adapter: os.lm2:2682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682) · [gb.h:10702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10702) · [LMX adapter: os.lm2:2682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682)
@@ -4925,7 +4925,7 @@ GB_DEF b32 gb_platform_init_with_opengl ( gbPlatform * p , char const * window_t
 **Call shape [`gb_platform_init_with_opengl`](../os.lm2#L2479):**
 
 ```lm2
-os\gb\platform_init_with_opengl(input_p input_window_title input_width input_height input_window_flags input_major input_minor input_core input_compatible)
+os.gb\platform_init_with_opengl(input_p input_window_title input_width input_height input_window_flags input_major input_minor input_core input_compatible)
 ```
 
 **Implementation in header — source variants:** [gb.h:9547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9547) · [LMX adapter: os.lm2:2460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2460) · [gb.h:10283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10283) · [LMX adapter: os.lm2:2460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2460)
@@ -4961,7 +4961,7 @@ GB_DEF b32 gb_platform_init_with_software ( gbPlatform * p , char const * window
 **Call shape [`gb_platform_init_with_software`](../os.lm2#L2455):**
 
 ```lm2
-os\gb\platform_init_with_software(input_p input_window_title input_width input_height input_window_flags)
+os.gb\platform_init_with_software(input_p input_window_title input_width input_height input_window_flags)
 ```
 
 **Implementation in header — source variants:** [gb.h:9538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9538) · [LMX adapter: os.lm2:2442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2442) · [gb.h:10278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10278) · [LMX adapter: os.lm2:2442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2442)
@@ -4989,7 +4989,7 @@ GB_DEF void gb_platform_make_opengl_context_current ( gbPlatform * p )
 **Call shape [`gb_platform_make_opengl_context_current`](../os.lm2#L2701):**
 
 ```lm2
-os\gb\platform_make_opengl_context_current(input_p)
+os.gb\platform_make_opengl_context_current(input_p)
 ```
 
 **Implementation in header — source variants:** [gb.h:9925](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9925) · [LMX adapter: os.lm2:2682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682) · [gb.h:10694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10694) · [LMX adapter: os.lm2:2682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682)
@@ -5020,7 +5020,7 @@ GB_DEF void gb_platform_set_clipboard_text ( gbPlatform * p , char const * str )
 **Call shape [`gb_platform_set_clipboard_text`](../os.lm2#L2437):**
 
 ```lm2
-os\gb\platform_set_clipboard_text(input_p input_str)
+os.gb\platform_set_clipboard_text(input_p input_str)
 ```
 
 **Implementation in header — source variants:** [gb.h:9985](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9985) · [LMX adapter: os.lm2:2430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2430) · [gb.h:10661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10661) · [LMX adapter: os.lm2:2430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2430)
@@ -5051,7 +5051,7 @@ GB_DEF void gb_platform_set_controller_vibration ( gbPlatform * p , isize index 
 **Call shape [`gb_platform_set_controller_vibration`](../os.lm2#L2525):**
 
 ```lm2
-os\gb\platform_set_controller_vibration(input_p input_index input_left_motor input_right_motor)
+os.gb\platform_set_controller_vibration(input_p input_index input_left_motor input_right_motor)
 ```
 
 **Implementation in header — source variants:** [gb.h:9833](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9833) · [LMX adapter: os.lm2:2516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2516) · [gb.h:10652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10652) · [LMX adapter: os.lm2:2516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2516)
@@ -5081,7 +5081,7 @@ GB_DEF void gb_platform_set_mouse_position ( gbPlatform * p , i32 x , i32 y )
 **Call shape [`gb_platform_set_mouse_position`](../os.lm2#L2504):**
 
 ```lm2
-os\gb\platform_set_mouse_position(input_p input_x input_y)
+os.gb\platform_set_mouse_position(input_p input_x input_y)
 ```
 
 **Implementation in header — source variants:** [gb.h:9820](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9820) · [LMX adapter: os.lm2:2497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2497) · [gb.h:10644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10644) · [LMX adapter: os.lm2:2497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2497)
@@ -5111,7 +5111,7 @@ GB_DEF void gb_platform_set_window_position ( gbPlatform * p , i32 x , i32 y )
 **Call shape [`gb_platform_set_window_position`](../os.lm2#L2511):**
 
 ```lm2
-os\gb\platform_set_window_position(input_p input_x input_y)
+os.gb\platform_set_window_position(input_p input_x input_y)
 ```
 
 **Implementation in header — source variants:** [gb.h:9846](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9846) · [LMX adapter: os.lm2:2497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2497) · [gb.h:10670](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10670) · [LMX adapter: os.lm2:2497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2497)
@@ -5168,7 +5168,7 @@ GB_DEF void gb_platform_show_cursor ( gbPlatform * p , b32 show )
 **Call shape [`gb_platform_show_cursor`](../os.lm2#L2425):**
 
 ```lm2
-os\gb\platform_show_cursor(input_p input_show)
+os.gb\platform_show_cursor(input_p input_show)
 ```
 
 **Implementation in header — source variants:** [gb.h:9815](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9815) · [LMX adapter: os.lm2:2419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2419) · [gb.h:10636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10636) · [LMX adapter: os.lm2:2419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2419)
@@ -5196,7 +5196,7 @@ GB_DEF void gb_platform_show_window ( gbPlatform * p )
 **Call shape [`gb_platform_show_window`](../os.lm2#L2706):**
 
 ```lm2
-os\gb\platform_show_window(input_p)
+os.gb\platform_show_window(input_p)
 ```
 
 **Implementation in header — source variants:** [gb.h:9931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9931) · [LMX adapter: os.lm2:2682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682) · [gb.h:10698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10698) · [LMX adapter: os.lm2:2682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682)
@@ -5224,7 +5224,7 @@ GB_DEF void gb_platform_toggle_borderless ( gbPlatform * p )
 **Call shape [`gb_platform_toggle_borderless`](../os.lm2#L2711):**
 
 ```lm2
-os\gb\platform_toggle_borderless(input_p)
+os.gb\platform_toggle_borderless(input_p)
 ```
 
 **Implementation in header — source variants:** [gb.h:9910](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9910) · [LMX adapter: os.lm2:2682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682) · [gb.h:10690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10690) · [LMX adapter: os.lm2:2682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682)
@@ -5253,7 +5253,7 @@ GB_DEF void gb_platform_toggle_fullscreen ( gbPlatform * p , b32 fullscreen_desk
 **Call shape [`gb_platform_toggle_fullscreen`](../os.lm2#L2415):**
 
 ```lm2
-os\gb\platform_toggle_fullscreen(input_p input_fullscreen_desktop)
+os.gb\platform_toggle_fullscreen(input_p input_fullscreen_desktop)
 ```
 
 **Implementation in header — source variants:** [gb.h:9869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9869) · [LMX adapter: os.lm2:2409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2409) · [gb.h:10686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10686) · [LMX adapter: os.lm2:2409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2409)
@@ -5281,7 +5281,7 @@ GB_DEF void gb_platform_update ( gbPlatform * p )
 **Call shape [`gb_platform_update`](../os.lm2#L2716):**
 
 ```lm2
-os\gb\platform_update(input_p)
+os.gb\platform_update(input_p)
 ```
 
 **Implementation in header — source variants:** [gb.h:9604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9604) · [LMX adapter: os.lm2:2682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682) · [gb.h:10488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10488) · [LMX adapter: os.lm2:2682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682)
@@ -5312,7 +5312,7 @@ GB_DEF void * gb_pointer_add ( void * ptr , isize bytes )
 **Call shape [`gb_pointer_add`](../os.lm2#L2333):**
 
 ```lm2
-os\gb\pointer_add(input_ptr input_bytes)
+os.gb\pointer_add(input_ptr input_bytes)
 ```
 
 **Implementation in header:** [gb.h:3649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-3649) · [LMX adapter: os.lm2:2326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2326)
@@ -5343,7 +5343,7 @@ GB_DEF void const * gb_pointer_add_const ( void const * ptr , isize bytes )
 **Call shape [`gb_pointer_add_const`](../os.lm2#L2199):**
 
 ```lm2
-os\gb\pointer_add_const(input_ptr input_bytes)
+os.gb\pointer_add_const(input_ptr input_bytes)
 ```
 
 **Implementation in header:** [gb.h:3651](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-3651) · [LMX adapter: os.lm2:2192](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2192)
@@ -5374,7 +5374,7 @@ GB_DEF isize gb_pointer_diff ( void const * begin , void const * end )
 **Call shape [`gb_pointer_diff`](../os.lm2#L2103):**
 
 ```lm2
-os\gb\pointer_diff(input_begin input_end)
+os.gb\pointer_diff(input_begin input_end)
 ```
 
 **Implementation in header:** [gb.h:3653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-3653) · [LMX adapter: os.lm2:2097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2097)
@@ -5405,7 +5405,7 @@ GB_DEF void * gb_pointer_sub ( void * ptr , isize bytes )
 **Call shape [`gb_pointer_sub`](../os.lm2#L2339):**
 
 ```lm2
-os\gb\pointer_sub(input_ptr input_bytes)
+os.gb\pointer_sub(input_ptr input_bytes)
 ```
 
 **Implementation in header:** [gb.h:3650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-3650) · [LMX adapter: os.lm2:2326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2326)
@@ -5436,7 +5436,7 @@ GB_DEF void const * gb_pointer_sub_const ( void const * ptr , isize bytes )
 **Call shape [`gb_pointer_sub_const`](../os.lm2#L2205):**
 
 ```lm2
-os\gb\pointer_sub_const(input_ptr input_bytes)
+os.gb\pointer_sub_const(input_ptr input_bytes)
 ```
 
 **Implementation in header:** [gb.h:3652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-3652) · [LMX adapter: os.lm2:2192](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2192)
@@ -5468,7 +5468,7 @@ GB_DEF gbAllocator gb_pool_allocator ( gbPool * pool )
 **Call shape [`gb_pool_allocator`](../os.lm2#L5100):**
 
 ```lm2
-os\memory\gb\pool_allocator(input_pool)
+os.memory\gb\pool_allocator(input_pool)
 ```
 
 **Implementation in header:** [gb.h:5476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5476) · [LMX adapter: os.lm2:5094](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5094)
@@ -5504,7 +5504,7 @@ extern void * gb_pool_allocator_proc ( void * allocator_data , gbAllocationType 
 **Call shape [`gb_pool_allocator_proc`](../os.lm2#L4870):**
 
 ```lm2
-os\memory\gb\pool_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
+os.memory\gb\pool_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
 ```
 
 Source: [gb.h:1216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1216) · [LMX adapter: os.lm2:4821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4821)
@@ -5530,7 +5530,7 @@ GB_DEF void gb_pool_free ( gbPool * pool )
 **Call shape [`gb_pool_free`](../os.lm2#L5108):**
 
 ```lm2
-os\memory\gb\pool_free(input_pool)
+os.memory\gb\pool_free(input_pool)
 ```
 
 **Implementation in header:** [gb.h:5469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5469) · [LMX adapter: os.lm2:5104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5104)
@@ -5561,7 +5561,7 @@ GB_DEF void gb_pool_init ( gbPool * pool , gbAllocator backing , isize num_block
 **Call shape [`gb_pool_init`](../os.lm2#L5018):**
 
 ```lm2
-os\memory\gb\pool_init(input_pool input_backing input_num_blocks input_block_size)
+os.memory\gb\pool_init(input_pool input_backing input_num_blocks input_block_size)
 ```
 
 **Implementation in header:** [gb.h:5434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5434) · [LMX adapter: os.lm2:5009](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5009)
@@ -5593,7 +5593,7 @@ GB_DEF void gb_pool_init_align ( gbPool * pool , gbAllocator backing , isize num
 **Call shape [`gb_pool_init_align`](../os.lm2#L5033):**
 
 ```lm2
-os\memory\gb\pool_init_align(input_pool input_backing input_num_blocks input_block_size input_block_align)
+os.memory\gb\pool_init_align(input_pool input_backing input_num_blocks input_block_size input_block_align)
 ```
 
 **Implementation in header:** [gb.h:5438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5438) · [LMX adapter: os.lm2:5023](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5023)
@@ -5691,7 +5691,7 @@ GB_DEF isize gb_printf_err_va ( char const * fmt , va_list va )
 **Call shape [`gb_printf_err_va`](../text.lm2#L3255):**
 
 ```lm2
-text\gb\printf_err_va(input_fmt input_va)
+text.gb\printf_err_va(input_fmt input_va)
 ```
 
 **Implementation in header:** [gb.h:8240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8240) · [LMX adapter: text.lm2:3248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3248)
@@ -5722,7 +5722,7 @@ GB_DEF isize gb_printf_va ( char const * fmt , va_list va )
 **Call shape [`gb_printf_va`](../text.lm2#L3261):**
 
 ```lm2
-text\gb\printf_va(input_fmt input_va)
+text.gb\printf_va(input_fmt input_va)
 ```
 
 **Implementation in header:** [gb.h:8236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8236) · [LMX adapter: text.lm2:3248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3248)
@@ -5752,7 +5752,7 @@ extern void gb_radix_sort_u16 ( u16 * items , u16 * temp , isize count )
 **Call shape [`gb_radix_sort_u16`](../seq.lm2#L2362):**
 
 ```lm2
-seq\gb\radix_sort_u16(input_items input_temp input_count)
+seq.gb\radix_sort_u16(input_items input_temp input_count)
 ```
 
 Source: [gb.h:1331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1331) · [LMX adapter: seq.lm2:2355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2355)
@@ -5780,7 +5780,7 @@ extern void gb_radix_sort_u32 ( u32 * items , u32 * temp , isize count )
 **Call shape [`gb_radix_sort_u32`](../seq.lm2#L2374):**
 
 ```lm2
-seq\gb\radix_sort_u32(input_items input_temp input_count)
+seq.gb\radix_sort_u32(input_items input_temp input_count)
 ```
 
 Source: [gb.h:1332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1332) · [LMX adapter: seq.lm2:2367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2367)
@@ -5808,7 +5808,7 @@ extern void gb_radix_sort_u64 ( u64 * items , u64 * temp , isize count )
 **Call shape [`gb_radix_sort_u64`](../seq.lm2#L2386):**
 
 ```lm2
-seq\gb\radix_sort_u64(input_items input_temp input_count)
+seq.gb\radix_sort_u64(input_items input_temp input_count)
 ```
 
 Source: [gb.h:1333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1333) · [LMX adapter: seq.lm2:2379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2379)
@@ -5836,7 +5836,7 @@ extern void gb_radix_sort_u8 ( u8 * items , u8 * temp , isize count )
 **Call shape [`gb_radix_sort_u8`](../seq.lm2#L2398):**
 
 ```lm2
-seq\gb\radix_sort_u8(input_items input_temp input_count)
+seq.gb\radix_sort_u8(input_items input_temp input_count)
 ```
 
 Source: [gb.h:1330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1330) · [LMX adapter: seq.lm2:2391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2391)
@@ -5864,7 +5864,7 @@ GB_DEF isize gb_random_gen_isize ( gbRandom * r )
 **Call shape [`gb_random_gen_isize`](../random.lm2#L354):**
 
 ```lm2
-random\gb\random_gen_isize(input_r)
+random.gb\random_gen_isize(input_r)
 ```
 
 <a id="worked-capi_bb1d9da401702747"></a>
@@ -5874,10 +5874,10 @@ Collect the inputs of `random_gen_isize` in one method description.
 
 ```lm2
 ReadRandomGenIsize:
-    r :@random\gb\gbRandom
-    return: random\gb\isize
+    r :@random.gb\gbRandom
+    return: random.gb\isize
     run:
-        return: random\gb\random_gen_isize(r)
+        return: random.gb\random_gen_isize(r)
 ```
 
 Calling `run` yields a `isize` value that another method of the same input type can receive.
@@ -5909,7 +5909,7 @@ GB_DEF u32 gb_random_gen_u32 ( gbRandom * r )
 **Call shape [`gb_random_gen_u32`](../random.lm2#L363):**
 
 ```lm2
-random\gb\random_gen_u32(input_r)
+random.gb\random_gen_u32(input_r)
 ```
 
 **Implementation in header:** [gb.h:8875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8875) · [LMX adapter: random.lm2:358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-358)
@@ -5939,7 +5939,7 @@ GB_DEF u32 gb_random_gen_u32_unique ( gbRandom * r )
 **Call shape [`gb_random_gen_u32_unique`](../random.lm2#L368):**
 
 ```lm2
-random\gb\random_gen_u32_unique(input_r)
+random.gb\random_gen_u32_unique(input_r)
 ```
 
 **Implementation in header:** [gb.h:8890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8890) · [LMX adapter: random.lm2:358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-358)
@@ -5969,7 +5969,7 @@ GB_DEF u64 gb_random_gen_u64 ( gbRandom * r )
 **Call shape [`gb_random_gen_u64`](../random.lm2#L377):**
 
 ```lm2
-random\gb\random_gen_u64(input_r)
+random.gb\random_gen_u64(input_r)
 ```
 
 **Implementation in header:** [gb.h:8901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8901) · [LMX adapter: random.lm2:372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-372)
@@ -5999,7 +5999,7 @@ GB_DEF void gb_random_init ( gbRandom * r )
 **Call shape [`gb_random_init`](../random.lm2#L386):**
 
 ```lm2
-random\gb\random_init(input_r)
+random.gb\random_init(input_r)
 ```
 
 **Implementation in header:** [gb.h:8851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8851) · [LMX adapter: random.lm2:381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-381)
@@ -6031,7 +6031,7 @@ GB_DEF f64 gb_random_range_f64 ( gbRandom * r , f64 lower_inc , f64 higher_inc )
 **Call shape [`gb_random_range_f64`](../random.lm2#L318):**
 
 ```lm2
-random\gb\random_range_f64(input_r input_lower_inc input_higher_inc)
+random.gb\random_range_f64(input_r input_lower_inc input_higher_inc)
 ```
 
 **Implementation in header:** [gb.h:8959](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8959) · [LMX adapter: random.lm2:310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-310)
@@ -6063,7 +6063,7 @@ GB_DEF i64 gb_random_range_i64 ( gbRandom * r , i64 lower_inc , i64 higher_inc )
 **Call shape [`gb_random_range_i64`](../random.lm2#L331):**
 
 ```lm2
-random\gb\random_range_i64(input_r input_lower_inc input_higher_inc)
+random.gb\random_range_i64(input_r input_lower_inc input_higher_inc)
 ```
 
 **Implementation in header:** [gb.h:8914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8914) · [LMX adapter: random.lm2:323](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-323)
@@ -6095,7 +6095,7 @@ GB_DEF isize gb_random_range_isize ( gbRandom * r , isize lower_inc , isize high
 **Call shape [`gb_random_range_isize`](../random.lm2#L344):**
 
 ```lm2
-random\gb\random_range_isize(input_r input_lower_inc input_higher_inc)
+random.gb\random_range_isize(input_r input_lower_inc input_higher_inc)
 ```
 
 **Implementation in header:** [gb.h:8923](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8923) · [LMX adapter: random.lm2:336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-336)
@@ -6125,7 +6125,7 @@ GB_DEF u64 gb_rdtsc ( void )
 **Call shape [`gb_rdtsc`](../os.lm2#L2609):**
 
 ```lm2
-os\gb\rdtsc()
+os.gb\rdtsc()
 ```
 
 <details>
@@ -6165,7 +6165,7 @@ GB_DEF void * gb_resize ( gbAllocator a , void * ptr , isize old_size , isize ne
 **Call shape [`gb_resize`](../os.lm2#L4779):**
 
 ```lm2
-os\memory\gb\resize(input_a input_ptr input_old_size input_new_size)
+os.memory\gb\resize(input_a input_ptr input_old_size input_new_size)
 ```
 
 **Implementation in header:** [gb.h:4035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4035) · [LMX adapter: os.lm2:4769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4769)
@@ -6199,7 +6199,7 @@ GB_DEF void * gb_resize_align ( gbAllocator a , void * ptr , isize old_size , is
 **Call shape [`gb_resize_align`](../os.lm2#L4795):**
 
 ```lm2
-os\memory\gb\resize_align(input_a input_ptr input_old_size input_new_size input_alignment)
+os.memory\gb\resize_align(input_a input_ptr input_old_size input_new_size input_alignment)
 ```
 
 **Implementation in header:** [gb.h:4036](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4036) · [LMX adapter: os.lm2:4784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4784)
@@ -6229,7 +6229,7 @@ GB_DEF void gb_reverse ( void * base , isize count , isize size )
 **Call shape [`gb_reverse`](../os.lm2#L2361):**
 
 ```lm2
-os\gb\reverse(input_base input_count input_size)
+os.gb\reverse(input_base input_count input_size)
 ```
 
 **Implementation in header:** [gb.h:5985](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5985) · [LMX adapter: os.lm2:2354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2354)
@@ -6261,7 +6261,7 @@ GB_DEF gbAllocator gb_scratch_allocator ( gbScratchMemory * s )
 **Call shape [`gb_scratch_allocator`](../os.lm2#L2728):**
 
 ```lm2
-os\gb\scratch_allocator(input_s)
+os.gb\scratch_allocator(input_s)
 ```
 
 <a id="worked-capi_9ae8f54c876bbf9a"></a>
@@ -6271,10 +6271,10 @@ Collect the inputs of `scratch_allocator` in one method description.
 
 ```lm2
 ReadScratchAllocator:
-    s :@os\gb\gbScratchMemory
-    return: os\gb\gbAllocator
+    s :@os.gb\gbScratchMemory
+    return: os.gb\gbAllocator
     run:
-        return: os\gb\scratch_allocator(s)
+        return: os.gb\scratch_allocator(s)
 ```
 
 Calling `run` yields a `gbAllocator` value that another method of the same input type can receive.
@@ -6312,7 +6312,7 @@ extern void * gb_scratch_allocator_proc ( void * allocator_data , gbAllocationTy
 **Call shape [`gb_scratch_allocator_proc`](../os.lm2#L2299):**
 
 ```lm2
-os\gb\scratch_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
+os.gb\scratch_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
 ```
 
 Source: [gb.h:1289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1289) · [LMX adapter: os.lm2:2283](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2283)
@@ -6340,7 +6340,7 @@ GB_DEF void gb_scratch_memory_init ( gbScratchMemory * s , void * start , isize 
 **Call shape [`gb_scratch_memory_init`](../os.lm2#L2552):**
 
 ```lm2
-os\gb\scratch_memory_init(input_s input_start input_size)
+os.gb\scratch_memory_init(input_s input_start input_size)
 ```
 
 <a id="worked-capi_383a53f98977704b"></a>
@@ -6350,7 +6350,7 @@ Call `scratch_memory_init` only after a settings change.
 
 ```lm2
 if: settingsChanged
-    os\gb\scratch_memory_init(s start size)
+    os.gb\scratch_memory_init(s start size)
     settingsChanged := 0
 ```
 
@@ -6384,7 +6384,7 @@ GB_DEF b32 gb_scratch_memory_is_in_use ( gbScratchMemory * s , void * ptr )
 **Call shape [`gb_scratch_memory_is_in_use`](../os.lm2#L2538):**
 
 ```lm2
-os\gb\scratch_memory_is_in_use(input_s input_ptr)
+os.gb\scratch_memory_is_in_use(input_s input_ptr)
 ```
 
 **Implementation in header:** [gb.h:5707](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5707) · [LMX adapter: os.lm2:2530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2530)
@@ -6412,7 +6412,7 @@ GB_DEF void gb_semaphore_destroy ( gbSemaphore * s )
 **Call shape [`gb_semaphore_destroy`](../os.lm2#L11484):**
 
 ```lm2
-os\thread\gb\semaphore_destroy(input_s)
+os.thread\gb\semaphore_destroy(input_s)
 ```
 
 **Implementation in header — source variants:** [gb.h:4592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4592) · [LMX adapter: os.lm2:11480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11480) · [gb.h:4598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4598) · [LMX adapter: os.lm2:11480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11480) · [gb.h:4604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4604) · [LMX adapter: os.lm2:11480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11480)
@@ -6440,7 +6440,7 @@ GB_DEF void gb_semaphore_init ( gbSemaphore * s )
 **Call shape [`gb_semaphore_init`](../os.lm2#L11489):**
 
 ```lm2
-os\thread\gb\semaphore_init(input_s)
+os.thread\gb\semaphore_init(input_s)
 ```
 
 **Implementation in header — source variants:** [gb.h:4591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4591) · [LMX adapter: os.lm2:11480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11480) · [gb.h:4597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4597) · [LMX adapter: os.lm2:11480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11480) · [gb.h:4603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4603) · [LMX adapter: os.lm2:11480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11480)
@@ -6469,7 +6469,7 @@ GB_DEF void gb_semaphore_post ( gbSemaphore * s , i32 count )
 **Call shape [`gb_semaphore_post`](../os.lm2#L11299):**
 
 ```lm2
-os\thread\gb\semaphore_post(input_s input_count)
+os.thread\gb\semaphore_post(input_s input_count)
 ```
 
 **Implementation in header — source variants:** [gb.h:4593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4593) · [LMX adapter: os.lm2:11293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11293) · [gb.h:4599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4599) · [LMX adapter: os.lm2:11293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11293) · [gb.h:4605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4605) · [LMX adapter: os.lm2:11293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11293)
@@ -6497,7 +6497,7 @@ GB_DEF void gb_semaphore_release ( gbSemaphore * s )
 **Call shape [`gb_semaphore_release`](../os.lm2#L11494):**
 
 ```lm2
-os\thread\gb\semaphore_release(input_s)
+os.thread\gb\semaphore_release(input_s)
 ```
 
 **Implementation in header:** [gb.h:4588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4588) · [LMX adapter: os.lm2:11480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11480)
@@ -6525,7 +6525,7 @@ GB_DEF void gb_semaphore_wait ( gbSemaphore * s )
 **Call shape [`gb_semaphore_wait`](../os.lm2#L11499):**
 
 ```lm2
-os\thread\gb\semaphore_wait(input_s)
+os.thread\gb\semaphore_wait(input_s)
 ```
 
 **Implementation in header — source variants:** [gb.h:4594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4594) · [LMX adapter: os.lm2:11480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11480) · [gb.h:4600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4600) · [LMX adapter: os.lm2:11480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11480) · [gb.h:4606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4606) · [LMX adapter: os.lm2:11480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11480)
@@ -6554,7 +6554,7 @@ GB_DEF void gb_set_env ( char const * name , char const * value )
 **Call shape [`gb_set_env`](../os.lm2#L2092):**
 
 ```lm2
-os\gb\set_env(input_name input_value)
+os.gb\set_env(input_name input_value)
 ```
 
 **Implementation in header:** [gb.h:8984](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8984) · [LMX adapter: os.lm2:2087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2087)
@@ -6580,7 +6580,7 @@ GB_DEF void gb_sfence ( void )
 **Call shape [`gb_sfence`](../os.lm2#L2631):**
 
 ```lm2
-os\gb\sfence()
+os.gb\sfence()
 ```
 
 **Implementation in header:** [gb.h:4563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4563) · [LMX adapter: os.lm2:2617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2617)
@@ -6610,7 +6610,7 @@ GB_DEF void gb_shuffle ( void * base , isize count , isize size )
 **Call shape [`gb_shuffle`](../os.lm2#L2368):**
 
 ```lm2
-os\gb\shuffle(input_base input_count input_size)
+os.gb\shuffle(input_base input_count input_size)
 ```
 
 **Implementation in header:** [gb.h:5972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5972) · [LMX adapter: os.lm2:2354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2354)
@@ -6638,7 +6638,7 @@ GB_DEF void gb_sleep_ms ( u32 ms )
 **Call shape [`gb_sleep_ms`](../os.lm2#L2774):**
 
 ```lm2
-os\gb\sleep_ms(input_ms)
+os.gb\sleep_ms(input_ms)
 ```
 
 **Implementation in header — source variants:** [gb.h:8745](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8745) · [LMX adapter: os.lm2:2770](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2770) · [gb.h:8795](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8795) · [LMX adapter: os.lm2:2770](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2770)
@@ -6702,7 +6702,7 @@ GB_DEF isize gb_snprintf_va ( char * str , isize n , char const * fmt , va_list 
 **Call shape [`gb_snprintf_va`](../text.lm2#L3493):**
 
 ```lm2
-text\gb\snprintf_va(input_str input_n input_fmt input_va)
+text.gb\snprintf_va(input_str input_n input_fmt input_va)
 ```
 
 **Implementation in header:** [gb.h:8461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8461) · [LMX adapter: text.lm2:3482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3482)
@@ -6735,7 +6735,7 @@ GB_DEF void gb_sort ( void * base , isize count , isize size , gbCompareProc com
 **Call shape [`gb_sort`](../seq.lm2#L2350):**
 
 ```lm2
-seq\gb\sort(input_base input_count input_size input_compare_proc)
+seq.gb\sort(input_base input_count input_size input_compare_proc)
 ```
 
 **Implementation in header:** [gb.h:5862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5862) · [LMX adapter: seq.lm2:2340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2340)
@@ -6768,7 +6768,7 @@ GB_DEF void gb_str_concat ( char * dest , isize dest_len , char const * src_a , 
 **Call shape [`gb_str_concat`](../text.lm2#L3477):**
 
 ```lm2
-text\gb\str_concat(input_dest input_dest_len input_src_a input_src_a_len input_src_b input_src_b_len)
+text.gb\str_concat(input_dest input_dest_len input_src_a input_src_a_len input_src_b input_src_b_len)
 ```
 
 **Implementation in header:** [gb.h:6284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6284) · [LMX adapter: text.lm2:3463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3463)
@@ -6799,7 +6799,7 @@ GB_DEF b32 gb_str_has_prefix ( char const * str , char const * prefix )
 **Call shape [`gb_str_has_prefix`](../text.lm2#L3090):**
 
 ```lm2
-text\gb\str_has_prefix(input_str input_prefix)
+text.gb\str_has_prefix(input_str input_prefix)
 ```
 
 **Implementation in header:** [gb.h:6239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6239) · [LMX adapter: text.lm2:3084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3084)
@@ -6830,7 +6830,7 @@ GB_DEF b32 gb_str_has_suffix ( char const * str , char const * suffix )
 **Call shape [`gb_str_has_suffix`](../text.lm2#L3100):**
 
 ```lm2
-text\gb\str_has_suffix(input_str input_suffix)
+text.gb\str_has_suffix(input_str input_suffix)
 ```
 
 **Implementation in header:** [gb.h:6248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6248) · [LMX adapter: text.lm2:3094](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3094)
@@ -6861,7 +6861,7 @@ GB_DEF f32 gb_str_to_f32 ( char const * str , char * * end_ptr )
 **Call shape [`gb_str_to_f32`](../text.lm2#L3204):**
 
 ```lm2
-text\gb\str_to_f32(input_str input_end_ptr)
+text.gb\str_to_f32(input_str input_end_ptr)
 ```
 
 **Implementation in header:** [gb.h:6445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6445) · [LMX adapter: text.lm2:3197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3197)
@@ -6892,7 +6892,7 @@ GB_DEF f64 gb_str_to_f64 ( char const * str , char * * end_ptr )
 **Call shape [`gb_str_to_f64`](../text.lm2#L3215):**
 
 ```lm2
-text\gb\str_to_f64(input_str input_end_ptr)
+text.gb\str_to_f64(input_str input_end_ptr)
 ```
 
 **Implementation in header:** [gb.h:6451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6451) · [LMX adapter: text.lm2:3208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3208)
@@ -6924,7 +6924,7 @@ GB_DEF i64 gb_str_to_i64 ( char const * str , char * * end_ptr , i32 base )
 **Call shape [`gb_str_to_i64`](../text.lm2#L3229):**
 
 ```lm2
-text\gb\str_to_i64(input_str input_end_ptr input_base)
+text.gb\str_to_i64(input_str input_end_ptr input_base)
 ```
 
 **Implementation in header:** [gb.h:6379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6379) · [LMX adapter: text.lm2:3220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3220)
@@ -6954,7 +6954,7 @@ GB_DEF void gb_str_to_lower ( char * str )
 **Call shape [`gb_str_to_lower`](../text.lm2#L3526):**
 
 ```lm2
-text\gb\str_to_lower(input_str)
+text.gb\str_to_lower(input_str)
 ```
 
 **Implementation in header:** [gb.h:6068](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6068) · [LMX adapter: text.lm2:3521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3521)
@@ -6988,7 +6988,7 @@ GB_DEF u64 gb_str_to_u64 ( char const * str , char * * end_ptr , i32 base )
 **Call shape [`gb_str_to_u64`](../text.lm2#L3243):**
 
 ```lm2
-text\gb\str_to_u64(input_str input_end_ptr input_base)
+text.gb\str_to_u64(input_str input_end_ptr input_base)
 ```
 
 **Implementation in header:** [gb.h:6362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6362) · [LMX adapter: text.lm2:3233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3233)
@@ -7016,7 +7016,7 @@ GB_DEF void gb_str_to_upper ( char * str )
 **Call shape [`gb_str_to_upper`](../text.lm2#L3531):**
 
 ```lm2
-text\gb\str_to_upper(input_str)
+text.gb\str_to_upper(input_str)
 ```
 
 **Implementation in header:** [gb.h:6076](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6076) · [LMX adapter: text.lm2:3521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3521)
@@ -7047,7 +7047,7 @@ GB_DEF i32 gb_strcmp ( char const * s1 , char const * s2 )
 **Call shape [`gb_strcmp`](../text.lm2#L3080):**
 
 ```lm2
-text\gb\strcmp(input_s1 input_s2)
+text.gb\strcmp(input_s1 input_s2)
 ```
 
 **Implementation in header:** [gb.h:6149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6149) · [LMX adapter: text.lm2:3074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3074)
@@ -7078,7 +7078,7 @@ GB_DEF char * gb_strcpy ( char * dest , char const * source )
 **Call shape [`gb_strcpy`](../text.lm2#L3418):**
 
 ```lm2
-text\gb\strcpy(input_dest input_source)
+text.gb\strcpy(input_dest input_source)
 ```
 
 **Implementation in header:** [gb.h:6156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6156) · [LMX adapter: text.lm2:3411](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3411)
@@ -7108,7 +7108,7 @@ GB_DEF isize gb_string_allocation_size ( gbString const str )
 **Call shape [`gb_string_allocation_size`](../text.lm2#L3152):**
 
 ```lm2
-text\gb\string_allocation_size(input_str)
+text.gb\string_allocation_size(input_str)
 ```
 
 <a id="worked-capi_7ee94d32bf1689aa"></a>
@@ -7118,10 +7118,10 @@ Collect the inputs of `string_allocation_size` in one method description.
 
 ```lm2
 ReadStringAllocationSize:
-    const: str :text\gb\gbString
-    return: text\gb\isize
+    const: str :text.gb\gbString
+    return: text.gb\isize
     run:
-        return: text\gb\string_allocation_size(str)
+        return: text.gb\string_allocation_size(str)
 ```
 
 Calling `run` yields a `isize` value that another method of the same input type can receive.
@@ -7154,7 +7154,7 @@ GB_DEF gbString gb_string_append ( gbString str , gbString const other )
 **Call shape [`gb_string_append`](../text.lm2#L3394):**
 
 ```lm2
-text\gb\string_append(input_str input_other)
+text.gb\string_append(input_str input_other)
 ```
 
 **Implementation in header:** [gb.h:6594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6594) · [LMX adapter: text.lm2:3387](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3387)
@@ -7216,7 +7216,7 @@ GB_DEF gbString gb_string_append_length ( gbString str , void const * other , is
 **Call shape [`gb_string_append_length`](../text.lm2#L3382):**
 
 ```lm2
-text\gb\string_append_length(input_str input_other input_num_bytes)
+text.gb\string_append_length(input_str input_other input_num_bytes)
 ```
 
 **Implementation in header:** [gb.h:6596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6596) · [LMX adapter: text.lm2:3373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3373)
@@ -7247,7 +7247,7 @@ GB_DEF gbString gb_string_append_rune ( gbString str , Rune r )
 **Call shape [`gb_string_append_rune`](../text.lm2#L3334):**
 
 ```lm2
-text\gb\string_append_rune(input_str input_r)
+text.gb\string_append_rune(input_str input_r)
 ```
 
 **Implementation in header:** [gb.h:6616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6616) · [LMX adapter: text.lm2:3327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3327)
@@ -7278,7 +7278,7 @@ GB_DEF gbString gb_string_appendc ( gbString str , char const * other )
 **Call shape [`gb_string_appendc`](../text.lm2#L3368):**
 
 ```lm2
-text\gb\string_appendc(input_str input_other)
+text.gb\string_appendc(input_str input_other)
 ```
 
 **Implementation in header:** [gb.h:6612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6612) · [LMX adapter: text.lm2:3361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3361)
@@ -7309,7 +7309,7 @@ GB_DEF b32 gb_string_are_equal ( gbString const lhs , gbString const rhs )
 **Call shape [`gb_string_are_equal`](../text.lm2#L3143):**
 
 ```lm2
-text\gb\string_are_equal(input_lhs input_rhs)
+text.gb\string_are_equal(input_lhs input_rhs)
 ```
 
 **Implementation in header:** [gb.h:6691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6691) · [LMX adapter: text.lm2:3137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3137)
@@ -7339,7 +7339,7 @@ GB_DEF isize gb_string_available_space ( gbString const str )
 **Call shape [`gb_string_available_space`](../text.lm2#L3157):**
 
 ```lm2
-text\gb\string_available_space(input_str)
+text.gb\string_available_space(input_str)
 ```
 
 **Implementation in header:** [gb.h:6583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6583) · [LMX adapter: text.lm2:3147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3147)
@@ -7369,7 +7369,7 @@ GB_DEF isize gb_string_capacity ( gbString const str )
 **Call shape [`gb_string_capacity`](../text.lm2#L3162):**
 
 ```lm2
-text\gb\string_capacity(input_str)
+text.gb\string_capacity(input_str)
 ```
 
 **Implementation in header:** [gb.h:6581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6581) · [LMX adapter: text.lm2:3147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3147)
@@ -7397,7 +7397,7 @@ GB_DEF void gb_string_clear ( gbString str )
 **Call shape [`gb_string_clear`](../text.lm2#L3127):**
 
 ```lm2
-text\gb\string_clear(input_str)
+text.gb\string_clear(input_str)
 ```
 
 **Implementation in header:** [gb.h:6592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6592) · [LMX adapter: text.lm2:3123](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3123)
@@ -7428,7 +7428,7 @@ GB_DEF gbString gb_string_duplicate ( gbAllocator a , gbString const str )
 **Call shape [`gb_string_duplicate`](../text.lm2#L3310):**
 
 ```lm2
-text\gb\string_duplicate(input_a input_str)
+text.gb\string_duplicate(input_a input_str)
 ```
 
 **Implementation in header:** [gb.h:6578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6578) · [LMX adapter: text.lm2:3303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3303)
@@ -7456,7 +7456,7 @@ GB_DEF void gb_string_free ( gbString str )
 **Call shape [`gb_string_free`](../text.lm2#L3132):**
 
 ```lm2
-text\gb\string_free(input_str)
+text.gb\string_free(input_str)
 ```
 
 **Implementation in header:** [gb.h:6570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6570) · [LMX adapter: text.lm2:3123](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3123)
@@ -7486,7 +7486,7 @@ GB_DEF isize gb_string_length ( gbString const str )
 **Call shape [`gb_string_length`](../text.lm2#L3167):**
 
 ```lm2
-text\gb\string_length(input_str)
+text.gb\string_length(input_str)
 ```
 
 **Implementation in header:** [gb.h:6580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6580) · [LMX adapter: text.lm2:3147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3147)
@@ -7517,7 +7517,7 @@ GB_DEF gbString gb_string_make ( gbAllocator a , char const * str )
 **Call shape [`gb_string_make`](../text.lm2#L3284):**
 
 ```lm2
-text\gb\string_make(input_a input_str)
+text.gb\string_make(input_a input_str)
 ```
 
 **Implementation in header:** [gb.h:6542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6542) · [LMX adapter: text.lm2:3277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3277)
@@ -7539,12 +7539,12 @@ include: "../bindings/standard.lm2"
 MoreSystemsGbStringGrowth:
     return: int
     run:
-        caption :text\gb\gbString text\gb\string_make(os\memory\gb\heap_allocator() "Moon")
+        caption :text.gb\gbString text.gb\string_make(os.memory\gb\heap_allocator() "Moon")
         Standard\assert(caption != 0)
-        caption := text\gb\string_appendc(caption " base")
-        Standard\assert(caption != 0 && text\gb\string_length(caption) = 9)
+        caption := text.gb\string_appendc(caption " base")
+        Standard\assert(caption != 0 && text.gb\string_length(caption) = 9)
         Standard\assert(Standard\strcmp(caption "Moon base") = 0)
-        text\gb\string_free(caption)
+        text.gb\string_free(caption)
         Standard\puts("gb string = Moon base; length = 9")
         return: 0
 ```
@@ -7576,7 +7576,7 @@ GB_DEF gbString gb_string_make_length ( gbAllocator a , void const * str , isize
 **Call shape [`gb_string_make_length`](../text.lm2#L3298):**
 
 ```lm2
-text\gb\string_make_length(input_a input_str input_num_bytes)
+text.gb\string_make_length(input_a input_str input_num_bytes)
 ```
 
 **Implementation in header:** [gb.h:6547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6547) · [LMX adapter: text.lm2:3289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3289)
@@ -7607,7 +7607,7 @@ GB_DEF gbString gb_string_make_reserve ( gbAllocator a , isize capacity )
 **Call shape [`gb_string_make_reserve`](../text.lm2#L3322):**
 
 ```lm2
-text\gb\string_make_reserve(input_a input_capacity)
+text.gb\string_make_reserve(input_a input_capacity)
 ```
 
 **Implementation in header:** [gb.h:6521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6521) · [LMX adapter: text.lm2:3315](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3315)
@@ -7638,7 +7638,7 @@ GB_DEF gbString gb_string_make_space_for ( gbString str , isize add_len )
 **Call shape [`gb_string_make_space_for`](../text.lm2#L3406):**
 
 ```lm2
-text\gb\string_make_space_for(input_str input_add_len)
+text.gb\string_make_space_for(input_str input_add_len)
 ```
 
 **Implementation in header:** [gb.h:6655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6655) · [LMX adapter: text.lm2:3399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3399)
@@ -7669,7 +7669,7 @@ GB_DEF gbString gb_string_set ( gbString str , char const * cstr )
 **Call shape [`gb_string_set`](../text.lm2#L3346):**
 
 ```lm2
-text\gb\string_set(input_str input_cstr)
+text.gb\string_set(input_str input_cstr)
 ```
 
 **Implementation in header:** [gb.h:6637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6637) · [LMX adapter: text.lm2:3339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3339)
@@ -7700,7 +7700,7 @@ GB_DEF gbString gb_string_trim ( gbString str , char const * cut_set )
 **Call shape [`gb_string_trim`](../text.lm2#L3357):**
 
 ```lm2
-text\gb\string_trim(input_str input_cut_set)
+text.gb\string_trim(input_str input_cut_set)
 ```
 
 **Implementation in header:** [gb.h:6709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6709) · [LMX adapter: text.lm2:3350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3350)
@@ -7730,7 +7730,7 @@ GB_DEF gbString gb_string_trim_space ( gbString str )
 **Call shape [`gb_string_trim_space`](../text.lm2#L3119):**
 
 ```lm2
-text\gb\string_trim_space(input_str)
+text.gb\string_trim_space(input_str)
 ```
 
 **Implementation in header:** [gb.h:6734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6734) · [LMX adapter: text.lm2:3114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3114)
@@ -7762,7 +7762,7 @@ GB_DEF isize gb_strlcpy ( char * dest , char const * source , isize len )
 **Call shape [`gb_strlcpy`](../text.lm2#L3458):**
 
 ```lm2
-text\gb\strlcpy(input_dest input_source input_len)
+text.gb\strlcpy(input_dest input_source input_len)
 ```
 
 **Implementation in header:** [gb.h:6182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6182) · [LMX adapter: text.lm2:3449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3449)
@@ -7792,7 +7792,7 @@ GB_DEF isize gb_strlen ( char const * str )
 **Call shape [`gb_strlen`](../text.lm2#L3109):**
 
 ```lm2
-text\gb\strlen(input_str)
+text.gb\strlen(input_str)
 ```
 
 **Implementation in header:** [gb.h:6085](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6085) · [LMX adapter: text.lm2:3104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3104)
@@ -7824,7 +7824,7 @@ GB_DEF i32 gb_strncmp ( char const * s1 , char const * s2 , isize len )
 **Call shape [`gb_strncmp`](../text.lm2#L3180):**
 
 ```lm2
-text\gb\strncmp(input_s1 input_s2 input_len)
+text.gb\strncmp(input_s1 input_s2 input_len)
 ```
 
 **Implementation in header:** [gb.h:6217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6217) · [LMX adapter: text.lm2:3172](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3172)
@@ -7856,7 +7856,7 @@ GB_DEF char * gb_strncpy ( char * dest , char const * source , isize len )
 **Call shape [`gb_strncpy`](../text.lm2#L3445):**
 
 ```lm2
-text\gb\strncpy(input_dest input_source input_len)
+text.gb\strncpy(input_dest input_source input_len)
 ```
 
 **Implementation in header:** [gb.h:6166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6166) · [LMX adapter: text.lm2:3436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3436)
@@ -7887,7 +7887,7 @@ GB_DEF isize gb_strnlen ( char const * str , isize max_len )
 **Call shape [`gb_strnlen`](../text.lm2#L3192):**
 
 ```lm2
-text\gb\strnlen(input_str input_max_len)
+text.gb\strnlen(input_str input_max_len)
 ```
 
 **Implementation in header:** [gb.h:6107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6107) · [LMX adapter: text.lm2:3185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3185)
@@ -7917,7 +7917,7 @@ GB_DEF char * gb_strrev ( char * str )
 **Call shape [`gb_strrev`](../text.lm2#L3517):**
 
 ```lm2
-text\gb\strrev(input_str)
+text.gb\strrev(input_str)
 ```
 
 **Implementation in header:** [gb.h:6202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6202) · [LMX adapter: text.lm2:3512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3512)
@@ -7949,7 +7949,7 @@ GB_DEF char const * gb_strtok ( char * output , char const * src , char const * 
 **Call shape [`gb_strtok`](../text.lm2#L3431):**
 
 ```lm2
-text\gb\strtok(input_output input_src input_delimit)
+text.gb\strtok(input_output input_src input_delimit)
 ```
 
 **Implementation in header:** [gb.h:6230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6230) · [LMX adapter: text.lm2:3423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3423)
@@ -7977,7 +7977,7 @@ GB_DEF void gb_sync_destroy ( gbSync * s )
 **Call shape [`gb_sync_destroy`](../os.lm2#L11517):**
 
 ```lm2
-os\thread\gb\sync_destroy(input_s)
+os.thread\gb\sync_destroy(input_s)
 ```
 
 **Implementation in header:** [gb.h:4811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4811) · [LMX adapter: os.lm2:11513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11513)
@@ -8005,7 +8005,7 @@ GB_DEF void gb_sync_init ( gbSync * s )
 **Call shape [`gb_sync_init`](../os.lm2#L11522):**
 
 ```lm2
-os\thread\gb\sync_init(input_s)
+os.thread\gb\sync_init(input_s)
 ```
 
 **Implementation in header:** [gb.h:4804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4804) · [LMX adapter: os.lm2:11513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11513)
@@ -8035,7 +8035,7 @@ GB_DEF i32 gb_sync_reach ( gbSync * s )
 **Call shape [`gb_sync_reach`](../os.lm2#L11509):**
 
 ```lm2
-os\thread\gb\sync_reach(input_s)
+os.thread\gb\sync_reach(input_s)
 ```
 
 <a id="worked-capi_d2e04f9d115524eb"></a>
@@ -8045,10 +8045,10 @@ Collect the inputs of `sync_reach` in one method description.
 
 ```lm2
 ReadSyncReach:
-    s :@os\thread\gb\gbSync
-    return: os\thread\gb\i32
+    s :@os.thread\gb\gbSync
+    return: os.thread\gb\i32
     run:
-        return: os\thread\gb\sync_reach(s)
+        return: os.thread\gb\sync_reach(s)
 ```
 
 Calling `run` yields a `i32` value that another method of the same input type can receive.
@@ -8078,7 +8078,7 @@ GB_DEF void gb_sync_reach_and_wait ( gbSync * s )
 **Call shape [`gb_sync_reach_and_wait`](../os.lm2#L11527):**
 
 ```lm2
-os\thread\gb\sync_reach_and_wait(input_s)
+os.thread\gb\sync_reach_and_wait(input_s)
 ```
 
 **Implementation in header:** [gb.h:4851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4851) · [LMX adapter: os.lm2:11513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11513)
@@ -8106,7 +8106,7 @@ GB_DEF void gb_sync_release ( gbSync * s )
 **Call shape [`gb_sync_release`](../os.lm2#L11532):**
 
 ```lm2
-os\thread\gb\sync_release(input_s)
+os.thread\gb\sync_release(input_s)
 ```
 
 **Implementation in header:** [gb.h:4831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4831) · [LMX adapter: os.lm2:11513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11513)
@@ -8135,7 +8135,7 @@ GB_DEF void gb_sync_set_target ( gbSync * s , i32 count )
 **Call shape [`gb_sync_set_target`](../os.lm2#L11310):**
 
 ```lm2
-os\thread\gb\sync_set_target(input_s input_count)
+os.thread\gb\sync_set_target(input_s input_count)
 ```
 
 **Implementation in header:** [gb.h:4820](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4820) · [LMX adapter: os.lm2:11304](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11304)
@@ -8165,7 +8165,7 @@ GB_DEF gbTempArenaMemory gb_temp_arena_memory_begin ( gbArena * arena )
 **Call shape [`gb_temp_arena_memory_begin`](../os.lm2#L2668):**
 
 ```lm2
-os\gb\temp_arena_memory_begin(input_arena)
+os.gb\temp_arena_memory_begin(input_arena)
 ```
 
 **Implementation in header:** [gb.h:5410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5410) · [LMX adapter: os.lm2:2663](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2663)
@@ -8193,7 +8193,7 @@ GB_DEF void gb_temp_arena_memory_end ( gbTempArenaMemory tmp_mem )
 **Call shape [`gb_temp_arena_memory_end`](../os.lm2#L2121):**
 
 ```lm2
-os\gb\temp_arena_memory_end(input_tmp_mem)
+os.gb\temp_arena_memory_end(input_tmp_mem)
 ```
 
 **Implementation in header:** [gb.h:5418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5418) · [LMX adapter: os.lm2:2117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2117)
@@ -8221,7 +8221,7 @@ GB_DEF u32 gb_thread_current_id ( void )
 **Call shape [`gb_thread_current_id`](../os.lm2#L11358):**
 
 ```lm2
-os\thread\gb\thread_current_id()
+os.thread\gb\thread_current_id()
 ```
 
 **Implementation in header:** [gb.h:4742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4742) · [LMX adapter: os.lm2:11353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11353)
@@ -8249,7 +8249,7 @@ GB_DEF void gb_thread_destroy ( gbThread * t )
 **Call shape [`gb_thread_destroy`](../os.lm2#L11541):**
 
 ```lm2
-os\thread\gb\thread_destroy(input_t)
+os.thread\gb\thread_destroy(input_t)
 ```
 
 **Implementation in header:** [gb.h:4670](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4670) · [LMX adapter: os.lm2:11537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11537)
@@ -8277,7 +8277,7 @@ GB_DEF void gb_thread_init ( gbThread * t )
 **Call shape [`gb_thread_init`](../os.lm2#L11546):**
 
 ```lm2
-os\thread\gb\thread_init(input_t)
+os.thread\gb\thread_init(input_t)
 ```
 
 **Implementation in header:** [gb.h:4660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4660) · [LMX adapter: os.lm2:11537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11537)
@@ -8307,7 +8307,7 @@ GB_DEF b32 gb_thread_is_running ( gbThread const * t )
 **Call shape [`gb_thread_is_running`](../os.lm2#L11561):**
 
 ```lm2
-os\thread\gb\thread_is_running(input_t)
+os.thread\gb\thread_is_running(input_t)
 ```
 
 **Implementation in header:** [gb.h:4740](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4740) · [LMX adapter: os.lm2:11556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11556)
@@ -8335,7 +8335,7 @@ GB_DEF void gb_thread_join ( gbThread * t )
 **Call shape [`gb_thread_join`](../os.lm2#L11551):**
 
 ```lm2
-os\thread\gb\thread_join(input_t)
+os.thread\gb\thread_join(input_t)
 ```
 
 **Implementation in header:** [gb.h:4726](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4726) · [LMX adapter: os.lm2:11537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11537)
@@ -8364,7 +8364,7 @@ GB_DEF void gb_thread_set_name ( gbThread * t , char const * name )
 **Call shape [`gb_thread_set_name`](../os.lm2#L11321):**
 
 ```lm2
-os\thread\gb\thread_set_name(input_t input_name)
+os.thread\gb\thread_set_name(input_t input_name)
 ```
 
 **Implementation in header:** [gb.h:4768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4768) · [LMX adapter: os.lm2:11315](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11315)
@@ -8394,7 +8394,7 @@ GB_DEF void gb_thread_start ( gbThread * t , gbThreadProc * proc , void * data )
 **Call shape [`gb_thread_start`](../os.lm2#L11334):**
 
 ```lm2
-os\thread\gb\thread_start(input_t input_proc input_data)
+os.thread\gb\thread_start(input_t input_proc input_data)
 ```
 
 **Implementation in header:** [gb.h:4697](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4697) · [LMX adapter: os.lm2:11326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11326)
@@ -8425,7 +8425,7 @@ GB_DEF void gb_thread_start_with_stack ( gbThread * t , gbThreadProc * proc , vo
 **Call shape [`gb_thread_start_with_stack`](../os.lm2#L11349):**
 
 ```lm2
-os\thread\gb\thread_start_with_stack(input_t input_proc input_data input_stack_size)
+os.thread\gb\thread_start_with_stack(input_t input_proc input_data input_stack_size)
 ```
 
 **Implementation in header:** [gb.h:4699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4699) · [LMX adapter: os.lm2:11339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11339)
@@ -8453,7 +8453,7 @@ GB_DEF f64 gb_time_now ( void )
 **Call shape [`gb_time_now`](../os.lm2#L13905):**
 
 ```lm2
-os\time\gb\time_now()
+os.time\gb\time_now()
 ```
 
 **Implementation in header — source variants:** [gb.h:8719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8719) · [LMX adapter: os.lm2:13900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13900) · [gb.h:8752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8752) · [LMX adapter: os.lm2:13900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13900)
@@ -8483,7 +8483,7 @@ GB_DEF void gb_u64_to_str ( u64 value , char * string , i32 base )
 **Call shape [`gb_u64_to_str`](../os.lm2#L2591):**
 
 ```lm2
-os\gb\u64_to_str(input_value input_string input_base)
+os.gb\u64_to_str(input_value input_string input_base)
 ```
 
 **Implementation in header:** [gb.h:6429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6429) · [LMX adapter: os.lm2:2583](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2583)
@@ -8515,7 +8515,7 @@ GB_DEF u8 * gb_ucs2_to_utf8 ( u8 * buffer , isize len , u16 const * str )
 **Call shape [`gb_ucs2_to_utf8`](../os.lm2#L2578):**
 
 ```lm2
-os\gb\ucs2_to_utf8(input_buffer input_len input_str)
+os.gb\ucs2_to_utf8(input_buffer input_len input_str)
 ```
 
 **Implementation in header:** [gb.h:6810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6810) · [LMX adapter: os.lm2:2569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2569)
@@ -8545,7 +8545,7 @@ GB_DEF u8 * gb_ucs2_to_utf8_buf ( u16 const * str )
 **Call shape [`gb_ucs2_to_utf8_buf`](../os.lm2#L2738):**
 
 ```lm2
-os\gb\ucs2_to_utf8_buf(input_str)
+os.gb\ucs2_to_utf8_buf(input_str)
 ```
 
 **Implementation in header:** [gb.h:6854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6854) · [LMX adapter: os.lm2:2733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2733)
@@ -8573,7 +8573,7 @@ GB_DEF void gb_unset_env ( char const * name )
 **Call shape [`gb_unset_env`](../os.lm2#L2083):**
 
 ```lm2
-os\gb\unset_env(input_name)
+os.gb\unset_env(input_name)
 ```
 
 **Implementation in header:** [gb.h:8993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8993) · [LMX adapter: os.lm2:2079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2079)
@@ -8601,7 +8601,7 @@ GB_DEF u64 gb_utc_time_now ( void )
 **Call shape [`gb_utc_time_now`](../os.lm2#L2614):**
 
 ```lm2
-os\gb\utc_time_now()
+os.gb\utc_time_now()
 ```
 
 **Implementation in header — source variants:** [gb.h:8734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8734) · [LMX adapter: os.lm2:2603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2603) · [gb.h:8778](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8778) · [LMX adapter: os.lm2:2603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2603)
@@ -8632,7 +8632,7 @@ GB_DEF isize gb_utf8_codepoint_size ( u8 const * str , isize str_len )
 **Call shape [`gb_utf8_codepoint_size`](../text.lm2#L9746):**
 
 ```lm2
-text\unicode\gb\utf8_codepoint_size(input_str input_str_len)
+text.unicode\gb\utf8_codepoint_size(input_str input_str_len)
 ```
 
 **Implementation in header:** [gb.h:6958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6958) · [LMX adapter: text.lm2:9739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9739)
@@ -8664,7 +8664,7 @@ GB_DEF isize gb_utf8_decode ( u8 const * str , isize str_len , Rune * codepoint 
 **Call shape [`gb_utf8_decode`](../text.lm2#L9760):**
 
 ```lm2
-text\unicode\gb\utf8_decode(input_str input_str_len input_codepoint)
+text.unicode\gb\utf8_decode(input_str input_str_len input_codepoint)
 ```
 
 **Implementation in header:** [gb.h:6894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6894) · [LMX adapter: text.lm2:9751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9751)
@@ -8695,7 +8695,7 @@ GB_DEF isize gb_utf8_encode_rune ( u8 buf [ 4 ] , Rune r )
 **Call shape [`gb_utf8_encode_rune`](../text.lm2#L9772):**
 
 ```lm2
-text\unicode\gb\utf8_encode_rune(input_buf input_r)
+text.unicode\gb\utf8_encode_rune(input_buf input_r)
 ```
 
 **Implementation in header:** [gb.h:6967](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6967) · [LMX adapter: text.lm2:9765](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9765)
@@ -8727,7 +8727,7 @@ GB_DEF isize gb_utf8_strlen ( u8 const * str )
 **Call shape [`gb_utf8_strlen`](../text.lm2#L9783):**
 
 ```lm2
-text\unicode\gb\utf8_strlen(input_str)
+text.unicode\gb\utf8_strlen(input_str)
 ```
 
 <details>
@@ -8767,7 +8767,7 @@ GB_DEF isize gb_utf8_strnlen ( u8 const * str , isize max_len )
 **Call shape [`gb_utf8_strnlen`](../text.lm2#L9735):**
 
 ```lm2
-text\unicode\gb\utf8_strnlen(input_str input_max_len)
+text.unicode\gb\utf8_strnlen(input_str input_max_len)
 ```
 
 **Implementation in header:** [gb.h:6131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6131) · [LMX adapter: text.lm2:9728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9728)
@@ -8801,7 +8801,7 @@ GB_DEF u16 * gb_utf8_to_ucs2 ( u16 * buffer , isize len , u8 const * str )
 **Call shape [`gb_utf8_to_ucs2`](../text.lm2#L9723):**
 
 ```lm2
-text\unicode\gb\utf8_to_ucs2(input_buffer input_len input_str)
+text.unicode\gb\utf8_to_ucs2(input_buffer input_len input_str)
 ```
 
 <details>
@@ -8838,7 +8838,7 @@ GB_DEF u16 * gb_utf8_to_ucs2_buf ( u8 const * str )
 **Call shape [`gb_utf8_to_ucs2_buf`](../text.lm2#L9792):**
 
 ```lm2
-text\unicode\gb\utf8_to_ucs2_buf(input_str)
+text.unicode\gb\utf8_to_ucs2_buf(input_str)
 ```
 
 **Implementation in header:** [gb.h:6849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6849) · [LMX adapter: text.lm2:9787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9787)
@@ -8870,7 +8870,7 @@ GB_DEF gbVideoMode gb_video_mode ( i32 width , i32 height , i32 bits_per_pixel )
 **Call shape [`gb_video_mode`](../os.lm2#L2158):**
 
 ```lm2
-os\gb\video_mode(input_width input_height input_bits_per_pixel)
+os.gb\video_mode(input_width input_height input_bits_per_pixel)
 ```
 
 **Implementation in header:** [gb.h:10763](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10763) · [LMX adapter: os.lm2:2151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2151)
@@ -8898,7 +8898,7 @@ GB_DEF gbVideoMode gb_video_mode_get_desktop ( void )
 **Call shape [`gb_video_mode_get_desktop`](../os.lm2#L2600):**
 
 ```lm2
-os\gb\video_mode_get_desktop()
+os.gb\video_mode_get_desktop()
 ```
 
 <a id="worked-capi_8279e7a9a52a15c4"></a>
@@ -8908,9 +8908,9 @@ Collect the inputs of `video_mode_get_desktop` in one method description.
 
 ```lm2
 ReadVideoModeGetDesktop:
-    return: os\gb\gbVideoMode
+    return: os.gb\gbVideoMode
     run:
-        return: os\gb\video_mode_get_desktop()
+        return: os.gb\video_mode_get_desktop()
 ```
 
 Calling `run` yields a `gbVideoMode` value that another method of the same input type can receive.
@@ -8943,7 +8943,7 @@ GB_DEF isize gb_video_mode_get_fullscreen_modes ( gbVideoMode * modes , isize ma
 **Call shape [`gb_video_mode_get_fullscreen_modes`](../os.lm2#L2564):**
 
 ```lm2
-os\gb\video_mode_get_fullscreen_modes(input_modes input_max_mode_count)
+os.gb\video_mode_get_fullscreen_modes(input_modes input_max_mode_count)
 ```
 
 **Implementation in header — source variants:** [gb.h:9947](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9947) · [LMX adapter: os.lm2:2557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2557) · [gb.h:10736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10736) · [LMX adapter: os.lm2:2557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2557)
@@ -8973,7 +8973,7 @@ GB_DEF b32 gb_video_mode_is_valid ( gbVideoMode mode )
 **Call shape [`gb_video_mode_is_valid`](../os.lm2#L2131):**
 
 ```lm2
-os\gb\video_mode_is_valid(input_mode)
+os.gb\video_mode_is_valid(input_mode)
 ```
 
 <a id="worked-capi_c9110a952cdb67a9"></a>
@@ -8983,10 +8983,10 @@ Collect the inputs of `video_mode_is_valid` in one method description.
 
 ```lm2
 ReadVideoModeIsValid:
-    mode :os\gb\gbVideoMode
-    return: os\gb\b32
+    mode :os.gb\gbVideoMode
+    return: os.gb\b32
     run:
-        return: os\gb\video_mode_is_valid(mode)
+        return: os.gb\video_mode_is_valid(mode)
 ```
 
 Calling `run` yields a `b32` value that another method of the same input type can receive.
@@ -9021,7 +9021,7 @@ GB_DEF gbVirtualMemory gb_virtual_memory ( void * data , isize size )
 **Call shape [`gb_virtual_memory`](../os.lm2#L4883):**
 
 ```lm2
-os\memory\gb\virtual_memory(input_data input_size)
+os.memory\gb\virtual_memory(input_data input_size)
 ```
 
 <details>
@@ -9058,7 +9058,7 @@ GB_DEF isize gb_virtual_memory_page_size ( isize * alignment_out )
 **Call shape [`gb_virtual_memory_page_size`](../os.lm2#L5118):**
 
 ```lm2
-os\memory\gb\virtual_memory_page_size(input_alignment_out)
+os.memory\gb\virtual_memory_page_size(input_alignment_out)
 ```
 
 **Implementation in header — source variants:** [gb.h:5238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5238) · [LMX adapter: os.lm2:5113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5113) · [gb.h:5285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5285) · [LMX adapter: os.lm2:5113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5113)
@@ -9089,7 +9089,7 @@ GB_DEF gbVirtualMemory gb_vm_alloc ( void * addr , isize size )
 **Call shape [`gb_vm_alloc`](../os.lm2#L2311):**
 
 ```lm2
-os\gb\vm_alloc(input_addr input_size)
+os.gb\vm_alloc(input_addr input_size)
 ```
 
 **Implementation in header — source variants:** [gb.h:5190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5190) · [LMX adapter: os.lm2:2304](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2304) · [gb.h:5251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5251) · [LMX adapter: os.lm2:2304](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2304)
@@ -9119,7 +9119,7 @@ GB_DEF b32 gb_vm_free ( gbVirtualMemory vm )
 **Call shape [`gb_vm_free`](../os.lm2#L2141):**
 
 ```lm2
-os\gb\vm_free(input_vm)
+os.gb\vm_free(input_vm)
 ```
 
 **Implementation in header — source variants:** [gb.h:5198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5198) · [LMX adapter: os.lm2:2136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2136) · [gb.h:5259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5259) · [LMX adapter: os.lm2:2136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2136)
@@ -9149,7 +9149,7 @@ GB_DEF b32 gb_vm_purge ( gbVirtualMemory vm )
 **Call shape [`gb_vm_purge`](../os.lm2#L2146):**
 
 ```lm2
-os\gb\vm_purge(input_vm)
+os.gb\vm_purge(input_vm)
 ```
 
 **Implementation in header — source variants:** [gb.h:5232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5232) · [LMX adapter: os.lm2:2136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2136) · [gb.h:5280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5280) · [LMX adapter: os.lm2:2136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2136)
@@ -9181,7 +9181,7 @@ GB_DEF gbVirtualMemory gb_vm_trim ( gbVirtualMemory vm , isize lead_size , isize
 **Call shape [`gb_vm_trim`](../os.lm2#L2265):**
 
 ```lm2
-os\gb\vm_trim(input_vm input_lead_size input_size)
+os.gb\vm_trim(input_vm input_lead_size input_size)
 ```
 
 **Implementation in header — source variants:** [gb.h:5216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5216) · [LMX adapter: os.lm2:2257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2257) · [gb.h:5264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5264) · [LMX adapter: os.lm2:2257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2257)
@@ -9207,7 +9207,7 @@ GB_DEF void gb_yield ( void )
 **Call shape [`gb_yield`](../os.lm2#L2636):**
 
 ```lm2
-os\gb\yield()
+os.gb\yield()
 ```
 
 **Implementation in header:** [gb.h:8976](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8976) · [LMX adapter: os.lm2:2617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2617)
@@ -9235,7 +9235,7 @@ GB_DEF void gb_yield_thread ( void )
 **Call shape [`gb_yield_thread`](../os.lm2#L2642):**
 
 ```lm2
-os\gb\yield_thread()
+os.gb\yield_thread()
 ```
 
 **Implementation in header:** [gb.h:4539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4539) · [LMX adapter: os.lm2:2617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2617)
@@ -9264,7 +9264,7 @@ GB_DEF void gb_zero_size ( void * ptr , isize size )
 **Call shape [`gb_zero_size`](../os.lm2#L2349):**
 
 ```lm2
-os\gb\zero_size(input_ptr input_size)
+os.gb\zero_size(input_ptr input_size)
 ```
 
 **Implementation in header:** [gb.h:3655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-3655) · [LMX adapter: os.lm2:2343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2343)

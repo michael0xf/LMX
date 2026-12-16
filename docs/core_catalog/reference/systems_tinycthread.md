@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/systems_tinycthread.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [os\thread](../bindings/os.lm2#L12891).
+Адаптеры: [os.thread](../bindings/os.lm2#L12891).
 
 Версия: `v1.1`.
 Записей: **28**; кандидатов вызова: **24**; scalar prototypes: **2**.
 
-Пакеты: `os\thread`.
+Пакеты: `os.thread`.
 CMake: `LMX::tinycthread`.
 
 | Категория | Записи |

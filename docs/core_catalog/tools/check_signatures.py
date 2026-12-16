@@ -20,6 +20,8 @@ import build_adapter_drafts as adapters
 import signature_callbacks as callbacks
 import build_signatures as generator
 from lmx_declarations import inspection_line
+import package_notation
+from package_notation import package_path, source_path
 
 
 ENTRY_COLUMNS = ("symbol", "classification", "facade", "native", "callback",
@@ -281,7 +283,7 @@ def run(root, project):
                   eid + ": source candidate coverage differs")
             if row["facade"]:
                 parent = direct_binding["data_path"]
-                check(data["signatures"].get(row["facade"]) == parent and parent in binding_definitions,
+                check(data["signatures"].get(row["facade"]) == package_path(parent) and parent in binding_definitions,
                       eid + ": facade does not reference its actual binding DATA")
                 check(binding_index["entries"][eid]["data_path"] == parent,
                       eid + ": signature source differs from grouped binding index")
@@ -293,7 +295,7 @@ def run(root, project):
             if row["native"]:
                 shape_path = data["signatures"].get(row["native"])
                 if direct_binding is not None:
-                    check(shape_path == direct_binding["data_path"] and shape_path in binding_definitions,
+                    check(shape_path == package_path(direct_binding["data_path"]) and source_path(shape_path) in binding_definitions,
                           eid + ": native signature differs from actual native DATA")
                 else:
                     check(data["shapes"].get(shape_path) == expected_shape(plan["parameters"], plan["return"]), eid + ": source signature types/order differ")
@@ -397,10 +399,12 @@ def run(root, project):
         all_definitions.update(definitions)
         manual_signatures.update(signatures)
     for name, rhs in manual_signatures.items():
+        rhs = source_path(rhs)
         if re.fullmatch(r"[A-Za-z_]\w*(?:\\[A-Za-z_]\w*)*", rhs):
             check(rhs in all_definitions, name + ": handwritten DATA reference missing: " + rhs)
             counts["handwritten_signature_references"] += 1
     for name, rhs in generated_signatures.items():
+        rhs = source_path(rhs)
         check(bool(re.fullmatch(r"[A-Za-z_]\w*(?:\\[A-Za-z_]\w*)*", rhs)) and rhs in all_definitions,
               name + ": generated signature DATA reference missing: " + rhs)
         counts["generated_signature_references"] += 1
@@ -413,6 +417,7 @@ def run(root, project):
     check(counts["unspecified_source_declarations"] == 42,
           "C99 unspecified-prototype source count differs from the retained census")
     for path in (Path(__file__).resolve(), Path(callbacks.__file__).resolve(), Path(generator.__file__).resolve(),
+                 Path(package_notation.__file__).resolve(),
                  Path(adapters.__file__).resolve(), Path(catalog.__file__).resolve(),
                  Path(callbacks.census.__file__).resolve(), root / "types/c_abi_types.py"):
         inputs[path.relative_to(root).as_posix()] = sha(path.read_bytes())

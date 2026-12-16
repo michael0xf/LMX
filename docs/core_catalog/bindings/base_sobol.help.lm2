@@ -31,8 +31,8 @@ C99Help_base_sobol:
     ---
     Fixture:
         entry :[]char "capi_e2f2b23ce8df5e52"
-        adapter :[]char "random\\lmx_sobol_i4_bit_hi1"
-        call :[]char "random\\lmx_sobol_i4_bit_hi1"
+        adapter :[]char "random.lmx_sobol_i4_bit_hi1"
+        call :[]char "random.lmx_sobol_i4_bit_hi1"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
     ---
     Examples:
@@ -40,7 +40,7 @@ C99Help_base_sobol:
             n :int 1024
             return: int
             run:
-                return: random\lmx_sobol_i4_bit_hi1(n)
+                return: random.lmx_sobol_i4_bit_hi1(n)
     ---
     Tests:
         file :[]char "base_sobol.help.lm2"

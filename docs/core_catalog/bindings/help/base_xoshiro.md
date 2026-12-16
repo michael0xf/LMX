@@ -9,10 +9,10 @@ Start the xoshiro generator with the four state words `[1, 2, 3, 4]`. Request th
 
 ```lm2
 FirstDraw:
-    generator :@random\xoshiro\lmx_rng
+    generator :@random.xoshiro\lmx_rng
     return: uint64_t
     run:
-        return: random\xoshiro\lmx_rng_next(generator)
+        return: random.xoshiro\lmx_rng_next(generator)
 ```
 
 The result is 11520. The call advances the state, so repeating the sequence requires restoring all four words.
@@ -53,7 +53,7 @@ static inline double c99_gsl_rng_uniform ( lmx_rng * rng )
 **Call shape [`c99_gsl_rng_uniform`](../random.lm2#L3466):**
 
 ```lm2
-random\xoshiro\c99_gsl_rng_uniform(input_rng)
+random.xoshiro\c99_gsl_rng_uniform(input_rng)
 ```
 
 **Implementation in header:** [c99_gsl.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Fc99_gsl.h&lang=en#line-34) · [LMX adapter: random.lm2:3458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3458)
@@ -81,7 +81,7 @@ void lmx_rng_jump ( lmx_rng * rng )
 **Call shape [`lmx_rng_jump`](../random.lm2#L3492):**
 
 ```lm2
-random\xoshiro\lmx_rng_jump(input_rng)
+random.xoshiro\lmx_rng_jump(input_rng)
 ```
 
 **C implementation:** [scientific_rng.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fscientific_rng.c&lang=en#line-61)
@@ -111,7 +111,7 @@ void lmx_rng_jump_ce ( lmx_rng * rng , uint64_t c , uint32_t e )
 **Call shape [`lmx_rng_jump_ce`](../random.lm2#L3453):**
 
 ```lm2
-random\xoshiro\lmx_rng_jump_ce(input_rng input_c input_e)
+random.xoshiro\lmx_rng_jump_ce(input_rng input_c input_e)
 ```
 
 **C implementation:** [scientific_rng.c:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fscientific_rng.c&lang=en#line-164)
@@ -140,7 +140,7 @@ void lmx_rng_jump_n ( lmx_rng * rng , const uint64_t jump [ 4 ] )
 **Call shape [`lmx_rng_jump_n`](../random.lm2#L3426):**
 
 ```lm2
-random\xoshiro\lmx_rng_jump_n(input_rng input_jump)
+random.xoshiro\lmx_rng_jump_n(input_rng input_jump)
 ```
 
 **C implementation:** [scientific_rng.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fscientific_rng.c&lang=en#line-176)
@@ -168,7 +168,7 @@ void lmx_rng_long_jump ( lmx_rng * rng )
 **Call shape [`lmx_rng_long_jump`](../random.lm2#L3498):**
 
 ```lm2
-random\xoshiro\lmx_rng_long_jump(input_rng)
+random.xoshiro\lmx_rng_long_jump(input_rng)
 ```
 
 **C implementation:** [scientific_rng.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fscientific_rng.c&lang=en#line-93)
@@ -198,7 +198,7 @@ uint64_t lmx_rng_next ( lmx_rng * rng )
 **Call shape [`lmx_rng_next`](../random.lm2#L3483):**
 
 ```lm2
-random\xoshiro\lmx_rng_next(input_rng)
+random.xoshiro\lmx_rng_next(input_rng)
 ```
 
 **C implementation:** [scientific_rng.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fscientific_rng.c&lang=en#line-38)
@@ -229,7 +229,7 @@ void lmx_rng_seed ( lmx_rng * rng , uint64_t seed )
 **Call shape [`lmx_rng_seed`](../random.lm2#L3439):**
 
 ```lm2
-random\xoshiro\lmx_rng_seed(input_rng input_seed)
+random.xoshiro\lmx_rng_seed(input_rng input_seed)
 ```
 
 **C implementation:** [scientific_rng.c:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fscientific_rng.c&lang=en#line-228)
@@ -261,7 +261,7 @@ double lmx_rng_uniform ( lmx_rng * rng )
 **Call shape [`lmx_rng_uniform`](../random.lm2#L3473):**
 
 ```lm2
-random\xoshiro\lmx_rng_uniform(input_rng)
+random.xoshiro\lmx_rng_uniform(input_rng)
 ```
 
 **C implementation:** [scientific_rng.c:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fscientific_rng.c&lang=en#line-232)
@@ -282,15 +282,15 @@ include: "../bindings/random.lm2"
 RepeatableUniform:
     return: int
     run:
-        random\xoshiro\lmx_rng: a b
-        random\lmx_rng_seed(@a 2026)
-        random\lmx_rng_seed(@b 2026)
+        random.xoshiro\lmx_rng: a b
+        random.lmx_rng_seed(@a 2026)
+        random.lmx_rng_seed(@b 2026)
         first :double 0
         i :int 0
         while: i < 8
             double:
-                x := random\lmx_rng_uniform(@a)
-                y := random\lmx_rng_uniform(@b)
+                x := random.lmx_rng_uniform(@a)
+                y := random.lmx_rng_uniform(@b)
             Standard\assert(x = y && x >= 0 && x < 1)
             if: i = 0
                 first := x

@@ -9,10 +9,10 @@ Insert two disjoint rectangles into a spatial index, from (0, 0) to (1, 1) and f
 
 ```lm2
 IndexedObjects:
-    const: tree :@geo\rtree\struct_rtree
+    const: tree :@geo.rtree\struct_rtree
     return: size_t
     run:
-        return: geo\rtree\rtree_count(tree)
+        return: geo.rtree\rtree_count(tree)
 ```
 
 The count is 2. Each object contributes one entry regardless of its area.
@@ -57,7 +57,7 @@ struct rtree * rtree_clone ( struct rtree * tr )
 **Call shape [`rtree_clone`](../geo.lm2#L4247):**
 
 ```lm2
-geo\rtree\rtree_clone(input_tr)
+geo.rtree\rtree_clone(input_tr)
 ```
 
 <details>
@@ -96,7 +96,7 @@ size_t rtree_count ( const struct rtree * tr )
 **Call shape [`rtree_count`](../geo.lm2#L4236):**
 
 ```lm2
-geo\rtree\rtree_count(input_tr)
+geo.rtree\rtree_count(input_tr)
 ```
 
 **C implementation:** [rtree.c:627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-627)
@@ -131,7 +131,7 @@ bool rtree_delete ( struct rtree * tr , const double * min , const double * max 
 **Call shape [`rtree_delete`](../geo.lm2#L4163):**
 
 ```lm2
-geo\rtree\rtree_delete(input_tr input_min input_max input_data)
+geo.rtree\rtree_delete(input_tr input_min input_max input_data)
 ```
 
 <a id="worked-capi_7a3095ca44af00de"></a>
@@ -141,7 +141,7 @@ Record the answer from `rtree_delete` and count true results.
 
 ```lm2
 matches :int 0
-flag :native_bool geo\rtree\rtree_delete(tr min max data)
+flag :native_bool geo.rtree\rtree_delete(tr min max data)
 if: flag
     matches += 1
 ```
@@ -193,7 +193,7 @@ bool rtree_delete_with_comparator ( struct rtree * tr , const double * min , con
 **Call shape [`rtree_delete_with_comparator`](../geo.lm2#L4146):**
 
 ```lm2
-geo\rtree\rtree_delete_with_comparator(input_tr input_min input_max input_data input_compare input_udata)
+geo.rtree\rtree_delete_with_comparator(input_tr input_min input_max input_data input_compare input_udata)
 ```
 
 <details>
@@ -230,7 +230,7 @@ void rtree_free ( struct rtree * tr )
 **Call shape [`rtree_free`](../geo.lm2#L4256):**
 
 ```lm2
-geo\rtree\rtree_free(input_tr)
+geo.rtree\rtree_free(input_tr)
 ```
 
 **C implementation:** [rtree.c:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-544)
@@ -265,7 +265,7 @@ bool rtree_insert ( struct rtree * tr , const double * min , const double * max 
 **Call shape [`rtree_insert`](../geo.lm2#L4172):**
 
 ```lm2
-geo\rtree\rtree_insert(input_tr input_min input_max input_data)
+geo.rtree\rtree_insert(input_tr input_min input_max input_data)
 ```
 
 <details>
@@ -310,7 +310,7 @@ struct rtree * rtree_new ( void )
 **Call shape [`rtree_new`](../geo.lm2#L4224):**
 
 ```lm2
-geo\rtree\rtree_new()
+geo.rtree\rtree_new()
 ```
 
 <details>
@@ -350,7 +350,7 @@ struct rtree * rtree_new_with_allocator ( void * ( * malloc ) ( size_t ) , void 
 **Call shape [`rtree_new_with_allocator`](../geo.lm2#L4087):**
 
 ```lm2
-geo\rtree\rtree_new_with_allocator(input_malloc input_free)
+geo.rtree\rtree_new_with_allocator(input_malloc input_free)
 ```
 
 <details>
@@ -387,7 +387,7 @@ void rtree_opt_relaxed_atomics ( struct rtree * tr )
 **Call shape [`rtree_opt_relaxed_atomics`](../geo.lm2#L4262):**
 
 ```lm2
-geo\rtree\rtree_opt_relaxed_atomics(input_tr)
+geo.rtree\rtree_opt_relaxed_atomics(input_tr)
 ```
 
 **C implementation:** [rtree.c:809](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-809)
@@ -419,7 +419,7 @@ void rtree_rect ( struct rtree * tr , double * min , double * max )
 **Call shape [`rtree_rect`](../geo.lm2#L4197):**
 
 ```lm2
-geo\rtree\rtree_rect(input_tr input_min input_max)
+geo.rtree\rtree_rect(input_tr input_min input_max)
 ```
 
 **C implementation:** [rtree.c:801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-801)
@@ -451,7 +451,7 @@ void rtree_scan ( const struct rtree * tr , bool ( * iter ) ( const double * min
 **Call shape [`rtree_scan`](../geo.lm2#L4122):**
 
 ```lm2
-geo\rtree\rtree_scan(input_tr input_iter input_udata)
+geo.rtree\rtree_scan(input_tr input_iter input_udata)
 ```
 
 <details>
@@ -492,7 +492,7 @@ void rtree_search ( const struct rtree * tr , const double * min , const double 
 **Call shape [`rtree_search`](../geo.lm2#L4106):**
 
 ```lm2
-geo\rtree\rtree_search(input_tr input_min input_max input_iter input_udata)
+geo.rtree\rtree_search(input_tr input_min input_max input_iter input_udata)
 ```
 
 <details>
@@ -520,7 +520,7 @@ include: "../bindings/extensions/geospatial_rtree.lm2"
 RectangleSearch:
     return: int
     run:
-        tree :@geo\rtree\struct_rtree geo\rtree_new()
+        tree :@geo.rtree\struct_rtree geo.rtree_new()
         Standard\assert(tree != 0)
         [2]double:
             amin := [0, 0]
@@ -533,12 +533,12 @@ RectangleSearch:
             first := 7
             second := 9
         result :[2]int [0, 0]
-        Standard\assert(geo\rtree_insert(tree @amin[0] @amax[0] @first))
-        Standard\assert(geo\rtree_insert(tree @bmin[0] @bmax[0] @second))
-        Standard\assert(geo\rtree_count(tree) = 2)
-        geo\rtree_search(tree @qmin[0] @qmax[0] RtreeNative\collectMatchedIds() @result[0])
+        Standard\assert(geo.rtree_insert(tree @amin[0] @amax[0] @first))
+        Standard\assert(geo.rtree_insert(tree @bmin[0] @bmax[0] @second))
+        Standard\assert(geo.rtree_count(tree) = 2)
+        geo.rtree_search(tree @qmin[0] @qmax[0] RtreeNative\collectMatchedIds() @result[0])
         Standard\assert(result[0] = 1 && result[1] = 7)
-        geo\rtree_free(tree)
+        geo.rtree_free(tree)
         Standard\puts("R-tree: 2 objects; query matched ID 7")
         return: 0
 ```
@@ -570,7 +570,7 @@ void rtree_set_item_callbacks ( struct rtree * tr , bool ( * clone ) ( const voi
 **Call shape [`rtree_set_item_callbacks`](../geo.lm2#L4214):**
 
 ```lm2
-geo\rtree\rtree_set_item_callbacks(input_tr input_clone input_free)
+geo.rtree\rtree_set_item_callbacks(input_tr input_clone input_free)
 ```
 
 <details>
@@ -612,7 +612,7 @@ void rtree_set_udata ( struct rtree * tr , void * udata )
 **Call shape [`rtree_set_udata`](../geo.lm2#L4184):**
 
 ```lm2
-geo\rtree\rtree_set_udata(input_tr input_udata)
+geo.rtree\rtree_set_udata(input_tr input_udata)
 ```
 
 <details>

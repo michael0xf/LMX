@@ -34,8 +34,8 @@ C99Help_archives_lzma_sdk:
     ---
     Fixture:
         entry :[]char "capi_bbee104113a18a45"
-        adapter :[]char "archive\\CrcCalc"
-        call :[]char "archive\\CrcCalc"
+        adapter :[]char "archive.CrcCalc"
+        call :[]char "archive.CrcCalc"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "data"
@@ -50,9 +50,9 @@ C99Help_archives_lzma_sdk:
         usage:
             const: data :@
             size :size_t
-            return: archive\lzma_sdk\UInt32_Z7_FASTCALL
+            return: archive.lzma_sdk\UInt32_Z7_FASTCALL
             run:
-                return: archive\CrcCalc(data size)
+                return: archive.CrcCalc(data size)
     ---
     Tests:
         file :[]char "archives_lzma_sdk.help.lm2"
@@ -68,7 +68,7 @@ C99Help_archives_lzma_sdk:
             check:
                 const: input00_00 :@ data
                 input00_01 :size_t size
-                actual00 :archive\lzma_sdk\UInt32_Z7_FASTCALL C99Help_archives_lzma_sdk\Examples\usage\run(input00_00 input00_01)
+                actual00 :archive.lzma_sdk\UInt32_Z7_FASTCALL C99Help_archives_lzma_sdk\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (3421780262)
                     return: 0
                 return: 1

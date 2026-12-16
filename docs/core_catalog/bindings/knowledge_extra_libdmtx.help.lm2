@@ -32,8 +32,8 @@ C99Help_knowledge_extra_libdmtx:
     ---
     Fixture:
         entry :[]char "capi_8ce0865f63ab68ef"
-        adapter :[]char "image\\barcode\\dmtxVector2Mag"
-        call :[]char "image\\barcode\\dmtxVector2Mag"
+        adapter :[]char "image.barcode\\dmtxVector2Mag"
+        call :[]char "image.barcode\\dmtxVector2Mag"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "v"
@@ -41,10 +41,10 @@ C99Help_knowledge_extra_libdmtx:
     ---
     Examples:
         usage:
-            const: v :@image\barcode\libdmtx\DmtxVector2
+            const: v :@image.barcode\libdmtx\DmtxVector2
             return: double
             run:
-                return: image\barcode\dmtxVector2Mag(v)
+                return: image.barcode\dmtxVector2Mag(v)
     ---
     Tests:
         file :[]char "knowledge_extra_libdmtx.help.lm2"
@@ -54,10 +54,10 @@ C99Help_knowledge_extra_libdmtx:
         result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         oracle :[]char "The magnitude of vector (3,4) is 5."
         behavior:
-            const: v :@image\barcode\libdmtx\DmtxVector2
+            const: v :@image.barcode\libdmtx\DmtxVector2
             return: int
             check:
-                const: input00_00 :@image\barcode\libdmtx\DmtxVector2 v
+                const: input00_00 :@image.barcode\libdmtx\DmtxVector2 v
                 actual00 :double C99Help_knowledge_extra_libdmtx\Examples\usage\run(input00_00)
                 if: actual00 != (5.0)
                     return: 0

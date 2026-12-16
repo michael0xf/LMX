@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `document\netcdf`.
+Группа: `document.netcdf`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -26,7 +26,7 @@
 | `path`, `filename` | Имя объекта/атрибута или путь к файлу. При inq имя используется для поиска либо заполняется результатом, как указано в сигнатуре метода. |
 | `ncidp`, `mode`, `cmode`, `chunksizehintp`, `initialsz`, `initialsize`, `memory`, `size` | Режим создания/открытия и место для идентификатора файла; память с размером задаёт источник in-memory. Параллельное открытие получает MPI comm и info. |
 
-- [`document\netcdf\NC_RO_create`](../../docs/core_catalog/bindings/document.lm2#L70379)
+- [`document.netcdf\NC_RO_create`](../../docs/core_catalog/bindings/document.lm2#L70379)
 
   Уровни диспетчеризации, доступные read-only, могут использовать эти function для возврата NC_EPERM при всех попытках изменить файл.
 
@@ -35,7 +35,7 @@
   **Форма вызова [`NC_RO_create`](../../docs/core_catalog/bindings/document.lm2#L70379):**
 
   ```lm2
-  document\netcdf\netcdf\NC_RO_create(input_path input_cmode input_initialsz input_basepe input_chunksizehintp input_parameters input_arg7 input_arg8)
+  document.netcdf\netcdf\NC_RO_create(input_path input_cmode input_initialsz input_basepe input_chunksizehintp input_parameters input_arg7 input_arg8)
   ```
 
   <details>
@@ -55,12 +55,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\cdl_hdr_close`](../../docs/core_catalog/bindings/document.lm2#L78762)
+- [`document.netcdf\cdl_hdr_close`](../../docs/core_catalog/bindings/document.lm2#L78762)
 
   **Форма вызова [`cdl_hdr_close`](../../docs/core_catalog/bindings/document.lm2#L78762):**
 
   ```lm2
-  document\netcdf\pnetcdf\cdl_hdr_close(input_hid)
+  document.netcdf\pnetcdf\cdl_hdr_close(input_hid)
   ```
 
   **Реализация C:** [cdl_header_parser.c:659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fcdl_header_parser.c&lang=ru#line-659)
@@ -73,14 +73,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\cdl_hdr_open`](../../docs/core_catalog/bindings/document.lm2#L78902)
+- [`document.netcdf\cdl_hdr_open`](../../docs/core_catalog/bindings/document.lm2#L78902)
 
   Прототипы API-интерфейсов анализатора заголовков файлов CDF
 
   **Форма вызова [`cdl_hdr_open`](../../docs/core_catalog/bindings/document.lm2#L78902):**
 
   ```lm2
-  document\netcdf\pnetcdf\cdl_hdr_open(input_filename input_hid)
+  document.netcdf\pnetcdf\cdl_hdr_open(input_filename input_hid)
   ```
 
   <details>
@@ -100,7 +100,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc__create`](../../docs/core_catalog/bindings/document.lm2#L70482)
+- [`document.netcdf\nc__create`](../../docs/core_catalog/bindings/document.lm2#L70482)
 
   Создайте файл netCDF с некоторыми дополнительными parameter, управляющими классическим кэшированием файлов.
 
@@ -132,7 +132,7 @@
   **Форма вызова [`nc__create`](../../docs/core_catalog/bindings/document.lm2#L70482):**
 
   ```lm2
-  document\netcdf\netcdf\nc__create(input_path input_cmode input_initialsz input_chunksizehintp input_ncidp)
+  document.netcdf\netcdf\nc__create(input_path input_cmode input_initialsz input_chunksizehintp input_ncidp)
   ```
 
   <details>
@@ -154,7 +154,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc__create_mp`](../../docs/core_catalog/bindings/document.lm2#L70403)
+- [`document.netcdf\nc__create_mp`](../../docs/core_catalog/bindings/document.lm2#L70403)
 
   Следующие function были написаны для поддержки старых систем Cray. Современные системы HPC больше не используют эти function, а вместо этого используют function nc_open_par()/nc_create_par() . Эти function сохранены для обеспечения обратной совместимости. Эти function работают так, как заявлено, но вы можете использовать только "processor element" 0..
 
@@ -163,7 +163,7 @@
   **Форма вызова [`nc__create_mp`](../../docs/core_catalog/bindings/document.lm2#L70403):**
 
   ```lm2
-  document\netcdf\netcdf\nc__create_mp(input_path input_cmode input_initialsz input_basepe input_chunksizehintp input_ncidp)
+  document.netcdf\netcdf\nc__create_mp(input_path input_cmode input_initialsz input_basepe input_chunksizehintp input_ncidp)
   ```
 
   <details>
@@ -185,7 +185,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc__open`](../../docs/core_catalog/bindings/document.lm2#L70353)
+- [`document.netcdf\nc__open`](../../docs/core_catalog/bindings/document.lm2#L70353)
 
   **Результат:** ::NC_NOERR Нет ошибок.
 
@@ -198,7 +198,7 @@
   **Форма вызова [`nc__open`](../../docs/core_catalog/bindings/document.lm2#L70353):**
 
   ```lm2
-  document\netcdf\netcdf\nc__open(input_path input_mode input_chunksizehintp input_ncidp)
+  document.netcdf\netcdf\nc__open(input_path input_mode input_chunksizehintp input_ncidp)
   ```
 
   **Реализация C:** [dfile.c:751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-751)
@@ -211,7 +211,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc__open_mp`](../../docs/core_catalog/bindings/document.lm2#L70202)
+- [`document.netcdf\nc__open_mp`](../../docs/core_catalog/bindings/document.lm2#L70202)
 
   Откройте файл netCDF с дополнительными parameter для Cray.
 
@@ -220,7 +220,7 @@
   **Форма вызова [`nc__open_mp`](../../docs/core_catalog/bindings/document.lm2#L70202):**
 
   ```lm2
-  document\netcdf\netcdf\nc__open_mp(input_path input_mode input_basepe input_chunksizehintp input_ncidp)
+  document.netcdf\netcdf\nc__open_mp(input_path input_mode input_basepe input_chunksizehintp input_ncidp)
   ```
 
   <details>
@@ -240,7 +240,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_abort`](../../docs/core_catalog/bindings/document.lm2#L69754)
+- [`document.netcdf\nc_abort`](../../docs/core_catalog/bindings/document.lm2#L69754)
 
   **Результат:** ::NC_NOERR Нет ошибок.
 
@@ -272,7 +272,7 @@
   **Форма вызова [`nc_abort`](../../docs/core_catalog/bindings/document.lm2#L69754):**
 
   ```lm2
-  document\netcdf\netcdf\nc_abort(input_ncid)
+  document.netcdf\netcdf\nc_abort(input_ncid)
   ```
 
   **Реализация C:** [dfile.c:1277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-1277)
@@ -285,7 +285,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_close`](../../docs/core_catalog/bindings/document.lm2#L69762)
+- [`document.netcdf\nc_close`](../../docs/core_catalog/bindings/document.lm2#L69762)
 
   **Результат:** ::NC_NOERR Нет ошибок.
 
@@ -317,7 +317,7 @@
   **Форма вызова [`nc_close`](../../docs/core_catalog/bindings/document.lm2#L69762):**
 
   ```lm2
-  document\netcdf\netcdf\nc_close(input_ncid)
+  document.netcdf\netcdf\nc_close(input_ncid)
   ```
 
   **Реализация C:** [dfile.c:1330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-1330)
@@ -330,7 +330,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_create`](../../docs/core_catalog/bindings/document.lm2#L70276)
+- [`document.netcdf\nc_create`](../../docs/core_catalog/bindings/document.lm2#L70276)
 
   **Результат:** ::NC_NOERR Нет ошибок.
   ::NC_EEXIST Указание имени существующего файла, а также указание NC_NOCLOBBER.
@@ -356,7 +356,7 @@
   **Форма вызова [`nc_create`](../../docs/core_catalog/bindings/document.lm2#L70276):**
 
   ```lm2
-  document\netcdf\netcdf\nc_create(input_path input_cmode input_ncidp)
+  document.netcdf\netcdf\nc_create(input_path input_cmode input_ncidp)
   ```
 
   <details>
@@ -392,7 +392,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_create_mem`](../../docs/core_catalog/bindings/document.lm2#L70447)
+- [`document.netcdf\nc_create_mem`](../../docs/core_catalog/bindings/document.lm2#L70447)
 
   **Результат:** ::NC_NOERR Нет ошибок.
 
@@ -423,7 +423,7 @@
   **Форма вызова [`nc_create_mem`](../../docs/core_catalog/bindings/document.lm2#L70447):**
 
   ```lm2
-  document\netcdf\netcdf\nc_create_mem(input_path input_mode input_initialsize input_ncidp)
+  document.netcdf\netcdf\nc_create_mem(input_path input_mode input_initialsize input_ncidp)
   ```
 
   **Реализация C:** [dfile.c:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-546)
@@ -436,14 +436,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_delete`](../../docs/core_catalog/bindings/document.lm2#L69655)
+- [`document.netcdf\nc_delete`](../../docs/core_catalog/bindings/document.lm2#L69655)
 
   Удалить файл.
 
   **Форма вызова [`nc_delete`](../../docs/core_catalog/bindings/document.lm2#L69655):**
 
   ```lm2
-  document\netcdf\netcdf\nc_delete(input_path)
+  document.netcdf\netcdf\nc_delete(input_path)
   ```
 
   **Реализация C:** [nc3internal.c:1687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibsrc%2Fnc3internal.c&lang=ru#line-1687)
@@ -456,7 +456,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_delete_mp`](../../docs/core_catalog/bindings/document.lm2#L70059)
+- [`document.netcdf\nc_delete_mp`](../../docs/core_catalog/bindings/document.lm2#L70059)
 
   Это устаревшая форма nc_delete(), поддерживаемая для обратной совместимости.
 
@@ -467,7 +467,7 @@
   **Форма вызова [`nc_delete_mp`](../../docs/core_catalog/bindings/document.lm2#L70059):**
 
   ```lm2
-  document\netcdf\netcdf\nc_delete_mp(input_path input_basepe)
+  document.netcdf\netcdf\nc_delete_mp(input_path input_basepe)
   ```
 
   **Реализация C:** [nc3internal.c:1661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibsrc%2Fnc3internal.c&lang=ru#line-1661)
@@ -480,7 +480,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_open`](../../docs/core_catalog/bindings/document.lm2#L70324)
+- [`document.netcdf\nc_open`](../../docs/core_catalog/bindings/document.lm2#L70324)
 
   Откройте существующий файл netCDF.
 
@@ -509,7 +509,7 @@
   **Форма вызова [`nc_open`](../../docs/core_catalog/bindings/document.lm2#L70324):**
 
   ```lm2
-  document\netcdf\netcdf\nc_open(input_path input_mode input_ncidp)
+  document.netcdf\netcdf\nc_open(input_path input_mode input_ncidp)
   ```
 
   <details>
@@ -535,7 +535,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_open_mem`](../../docs/core_catalog/bindings/document.lm2#L70427)
+- [`document.netcdf\nc_open_mem`](../../docs/core_catalog/bindings/document.lm2#L70427)
 
   Рассматривайте блок memory как файл; read-only
 
@@ -572,7 +572,7 @@
   **Форма вызова [`nc_open_mem`](../../docs/core_catalog/bindings/document.lm2#L70427):**
 
   ```lm2
-  document\netcdf\netcdf\nc_open_mem(input_path input_mode input_size input_memory input_ncidp)
+  document.netcdf\netcdf\nc_open_mem(input_path input_mode input_size input_memory input_ncidp)
   ```
 
   **Реализация C:** [dfile.c:806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-806)
@@ -585,14 +585,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncabort`](../../docs/core_catalog/bindings/document.lm2#L69799)
+- [`document.netcdf\ncabort`](../../docs/core_catalog/bindings/document.lm2#L69799)
 
   **Результат:** 0 для успеха, -1 для неудачи.
 
   **Форма вызова [`ncabort`](../../docs/core_catalog/bindings/document.lm2#L69799):**
 
   ```lm2
-  document\netcdf\netcdf\ncabort(input_ncid)
+  document.netcdf\netcdf\ncabort(input_ncid)
   ```
 
   <a id="worked-capi_b335966267a3c2e3"></a>
@@ -601,7 +601,7 @@
   Проверим, успешно ли завершился вызов `ncabort`.
 
   ```lm2
-  int: status := document\netcdf\netcdf\ncabort(ncid), succeeded := status = 0
+  int: status := document.netcdf\netcdf\ncabort(ncid), succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -616,14 +616,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncclose`](../../docs/core_catalog/bindings/document.lm2#L69805)
+- [`document.netcdf\ncclose`](../../docs/core_catalog/bindings/document.lm2#L69805)
 
   **Результат:** 0 для успеха, -1 для неудачи.
 
   **Форма вызова [`ncclose`](../../docs/core_catalog/bindings/document.lm2#L69805):**
 
   ```lm2
-  document\netcdf\netcdf\ncclose(input_ncid)
+  document.netcdf\netcdf\ncclose(input_ncid)
   ```
 
   **Реализация C:** [dv2i.c:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-606)
@@ -636,14 +636,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nccreate`](../../docs/core_catalog/bindings/document.lm2#L70071)
+- [`document.netcdf\nccreate`](../../docs/core_catalog/bindings/document.lm2#L70071)
 
   **Результат:** ncid созданного файла.
 
   **Форма вызова [`nccreate`](../../docs/core_catalog/bindings/document.lm2#L70071):**
 
   ```lm2
-  document\netcdf\netcdf\nccreate(input_path input_cmode)
+  document.netcdf\netcdf\nccreate(input_path input_cmode)
   ```
 
   **Реализация C:** [dv2i.c:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-511)
@@ -656,14 +656,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncopen`](../../docs/core_catalog/bindings/document.lm2#L70083)
+- [`document.netcdf\ncopen`](../../docs/core_catalog/bindings/document.lm2#L70083)
 
   **Результат:** ncid созданного файла.
 
   **Форма вызова [`ncopen`](../../docs/core_catalog/bindings/document.lm2#L70083):**
 
   ```lm2
-  document\netcdf\netcdf\ncopen(input_path input_mode)
+  document.netcdf\netcdf\ncopen(input_path input_mode)
   ```
 
   **Реализация C:** [dv2i.c:536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-536)
@@ -683,7 +683,7 @@
 | `ncid` | Идентификатор файла/группы и, при работе с данными, переменной. Суффиксы in/out различают источник и назначение копирования. |
 | `fillmode`, `old_modep`, `h_minfree`, `v_align`, `v_minfree`, `r_align` | Режим заполнения и его прежнее значение; параметры enddef резервируют место заголовка/данных и выравнивают размещение переменных и записей. |
 
-- [`document\netcdf\NC_RO__enddef`](../../docs/core_catalog/bindings/document.lm2#L77134)
+- [`document.netcdf\NC_RO__enddef`](../../docs/core_catalog/bindings/document.lm2#L77134)
 
   Запрещен доступ read-only.
 
@@ -692,7 +692,7 @@
   **Форма вызова [`NC_RO__enddef`](../../docs/core_catalog/bindings/document.lm2#L77134):**
 
   ```lm2
-  document\netcdf\netcdf\NC_RO__enddef(input_ncid input_h_minfree input_v_align input_v_minfree input_r_align)
+  document.netcdf\netcdf\NC_RO__enddef(input_ncid input_h_minfree input_v_align input_v_minfree input_r_align)
   ```
 
   **Реализация C:** [dreadonly.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=ru#line-217)
@@ -705,7 +705,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\NC_RO_redef`](../../docs/core_catalog/bindings/document.lm2#L69740)
+- [`document.netcdf\NC_RO_redef`](../../docs/core_catalog/bindings/document.lm2#L69740)
 
   Запрещен доступ read-only.
 
@@ -714,7 +714,7 @@
   **Форма вызова [`NC_RO_redef`](../../docs/core_catalog/bindings/document.lm2#L69740):**
 
   ```lm2
-  document\netcdf\netcdf\NC_RO_redef(input_ncid)
+  document.netcdf\netcdf\NC_RO_redef(input_ncid)
   ```
 
   **Реализация C:** [dreadonly.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=ru#line-199)
@@ -727,7 +727,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\NC_RO_set_fill`](../../docs/core_catalog/bindings/document.lm2#L75058)
+- [`document.netcdf\NC_RO_set_fill`](../../docs/core_catalog/bindings/document.lm2#L75058)
 
   Запрещен доступ read-only.
 
@@ -736,7 +736,7 @@
   **Форма вызова [`NC_RO_set_fill`](../../docs/core_catalog/bindings/document.lm2#L75058):**
 
   ```lm2
-  document\netcdf\netcdf\NC_RO_set_fill(input_ncid input_fillmode input_old_modep)
+  document.netcdf\netcdf\NC_RO_set_fill(input_ncid input_fillmode input_old_modep)
   ```
 
   **Реализация C:** [dreadonly.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=ru#line-185)
@@ -749,7 +749,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\NC_RO_sync`](../../docs/core_catalog/bindings/document.lm2#L69747)
+- [`document.netcdf\NC_RO_sync`](../../docs/core_catalog/bindings/document.lm2#L69747)
 
   Запрещен доступ read-only.
 
@@ -758,7 +758,7 @@
   **Форма вызова [`NC_RO_sync`](../../docs/core_catalog/bindings/document.lm2#L69747):**
 
   ```lm2
-  document\netcdf\netcdf\NC_RO_sync(input_ncid)
+  document.netcdf\netcdf\NC_RO_sync(input_ncid)
   ```
 
   <a id="worked-capi_887618405f44f786"></a>
@@ -767,7 +767,7 @@
   Сверим ответ `NC_RO_sync` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := document\netcdf\netcdf\NC_RO_sync(ncid), matches := observed = expected
+  int: observed := document.netcdf\netcdf\NC_RO_sync(ncid), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -782,7 +782,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc__enddef`](../../docs/core_catalog/bindings/document.lm2#L77146)
+- [`document.netcdf\nc__enddef`](../../docs/core_catalog/bindings/document.lm2#L77146)
 
   Это когда-нибудь используется? Преобразование в форму parameter
 
@@ -799,7 +799,7 @@
   **Форма вызова [`nc__enddef`](../../docs/core_catalog/bindings/document.lm2#L77146):**
 
   ```lm2
-  document\netcdf\netcdf\nc__enddef(input_ncid input_h_minfree input_v_align input_v_minfree input_r_align)
+  document.netcdf\netcdf\nc__enddef(input_ncid input_h_minfree input_v_align input_v_minfree input_r_align)
   ```
 
   **Реализация C:** [dfile.c:1148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-1148)
@@ -812,7 +812,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_enddef`](../../docs/core_catalog/bindings/document.lm2#L69771)
+- [`document.netcdf\nc_enddef`](../../docs/core_catalog/bindings/document.lm2#L69771)
 
   **Результат:** ::NC_NOERR нет ошибки
 
@@ -842,7 +842,7 @@
   **Форма вызова [`nc_enddef`](../../docs/core_catalog/bindings/document.lm2#L69771):**
 
   ```lm2
-  document\netcdf\netcdf\nc_enddef(input_ncid)
+  document.netcdf\netcdf\nc_enddef(input_ncid)
   ```
 
   **Реализация C:** [dfile.c:1057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-1057)
@@ -855,7 +855,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_redef`](../../docs/core_catalog/bindings/document.lm2#L69780)
+- [`document.netcdf\nc_redef`](../../docs/core_catalog/bindings/document.lm2#L69780)
 
   **Результат:** ::NC_NOERR — ошибок нет.
 
@@ -889,7 +889,7 @@
   **Форма вызова [`nc_redef`](../../docs/core_catalog/bindings/document.lm2#L69780):**
 
   ```lm2
-  document\netcdf\netcdf\nc_redef(input_ncid)
+  document.netcdf\netcdf\nc_redef(input_ncid)
   ```
 
   **Реализация C:** [dfile.c:993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-993)
@@ -902,7 +902,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_set_fill`](../../docs/core_catalog/bindings/document.lm2#L75071)
+- [`document.netcdf\nc_set_fill`](../../docs/core_catalog/bindings/document.lm2#L75071)
 
   Установите режим заполнения (только классический или файлы offset с bit 64).
 
@@ -939,7 +939,7 @@
   **Форма вызова [`nc_set_fill`](../../docs/core_catalog/bindings/document.lm2#L75071):**
 
   ```lm2
-  document\netcdf\netcdf\nc_set_fill(input_ncid input_fillmode input_old_modep)
+  document.netcdf\netcdf\nc_set_fill(input_ncid input_fillmode input_old_modep)
   ```
 
   **Реализация C:** [dfile.c:1504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-1504)
@@ -952,7 +952,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_sync`](../../docs/core_catalog/bindings/document.lm2#L69793)
+- [`document.netcdf\nc_sync`](../../docs/core_catalog/bindings/document.lm2#L69793)
 
   **Результат:** ::NC_NOERR Нет ошибок.
 
@@ -961,7 +961,7 @@
   **Форма вызова [`nc_sync`](../../docs/core_catalog/bindings/document.lm2#L69793):**
 
   ```lm2
-  document\netcdf\netcdf\nc_sync(input_ncid)
+  document.netcdf\netcdf\nc_sync(input_ncid)
   ```
 
   **Реализация C:** [dfile.c:1225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-1225)
@@ -974,14 +974,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncendef`](../../docs/core_catalog/bindings/document.lm2#L69811)
+- [`document.netcdf\ncendef`](../../docs/core_catalog/bindings/document.lm2#L69811)
 
   **Результат:** 0 для успеха, -1 для неудачи.
 
   **Форма вызова [`ncendef`](../../docs/core_catalog/bindings/document.lm2#L69811):**
 
   ```lm2
-  document\netcdf\netcdf\ncendef(input_ncid)
+  document.netcdf\netcdf\ncendef(input_ncid)
   ```
 
   **Реализация C:** [dv2i.c:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-583)
@@ -994,14 +994,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncredef`](../../docs/core_catalog/bindings/document.lm2#L69817)
+- [`document.netcdf\ncredef`](../../docs/core_catalog/bindings/document.lm2#L69817)
 
   **Результат:** 0 для успеха, -1 для неудачи.
 
   **Форма вызова [`ncredef`](../../docs/core_catalog/bindings/document.lm2#L69817):**
 
   ```lm2
-  document\netcdf\netcdf\ncredef(input_ncid)
+  document.netcdf\netcdf\ncredef(input_ncid)
   ```
 
   **Реализация C:** [dv2i.c:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-560)
@@ -1014,14 +1014,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncsetfill`](../../docs/core_catalog/bindings/document.lm2#L69834)
+- [`document.netcdf\ncsetfill`](../../docs/core_catalog/bindings/document.lm2#L69834)
 
   **Результат:** oldmode для успеха или -1 для неудачи.
 
   **Форма вызова [`ncsetfill`](../../docs/core_catalog/bindings/document.lm2#L69834):**
 
   ```lm2
-  document\netcdf\netcdf\ncsetfill(input_ncid input_fillmode)
+  document.netcdf\netcdf\ncsetfill(input_ncid input_fillmode)
   ```
 
   **Реализация C:** [dv2i.c:1636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-1636)
@@ -1034,14 +1034,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncsync`](../../docs/core_catalog/bindings/document.lm2#L69823)
+- [`document.netcdf\ncsync`](../../docs/core_catalog/bindings/document.lm2#L69823)
 
   **Результат:** 0 для успеха, -1 для неудачи.
 
   **Форма вызова [`ncsync`](../../docs/core_catalog/bindings/document.lm2#L69823):**
 
   ```lm2
-  document\netcdf\netcdf\ncsync(input_ncid)
+  document.netcdf\netcdf\ncsync(input_ncid)
   ```
 
   **Реализация C:** [dv2i.c:677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-677)
@@ -1063,7 +1063,7 @@
 | `xtypep` | Тип хранимого или передаваемого значения. Аргументы с окончанием p возвращают идентификатор типа там, где метод его создаёт/запрашивает. |
 | `ndimsp`, `nattsp`, `nvarsp`, `formatp`, `unlimdimidp`, `modep`, `xtypep`, `dimidsp` | Места для сведений о файле/переменной: количества измерений, переменных и атрибутов, формат, тип и список измерений. |
 
-- [`document\netcdf\NC_NOTNC4_inq_ncid`](../../docs/core_catalog/bindings/document.lm2#L70807)
+- [`document.netcdf\NC_NOTNC4_inq_ncid`](../../docs/core_catalog/bindings/document.lm2#L70807)
 
   Не реализовано для таблицы отправки.
 
@@ -1072,7 +1072,7 @@
   **Форма вызова [`NC_NOTNC4_inq_ncid`](../../docs/core_catalog/bindings/document.lm2#L70807):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_inq_ncid(input_arg1 input_arg2 input_arg3)
+  document.netcdf\netcdf\NC_NOTNC4_inq_ncid(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [dnotnc4.c:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-576)
@@ -1085,14 +1085,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\cdl_hdr_inq_format`](../../docs/core_catalog/bindings/document.lm2#L94068)
+- [`document.netcdf\cdl_hdr_inq_format`](../../docs/core_catalog/bindings/document.lm2#L94068)
 
   Возвращает format ID открытого заголовочного файла CDL ID. 1: classic CDF-1 format 2: classic CDF-2 format 5: classic CDF-5 format
 
   **Форма вызова [`cdl_hdr_inq_format`](../../docs/core_catalog/bindings/document.lm2#L94068):**
 
   ```lm2
-  document\netcdf\pnetcdf\cdl_hdr_inq_format(input_hid input_format)
+  document.netcdf\pnetcdf\cdl_hdr_inq_format(input_hid input_format)
   ```
 
   **Реализация C:** [cdl_header_parser.c:792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fcdl_header_parser.c&lang=ru#line-792)
@@ -1105,14 +1105,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\cdl_hdr_inq_nattrs`](../../docs/core_catalog/bindings/document.lm2#L88620)
+- [`document.netcdf\cdl_hdr_inq_nattrs`](../../docs/core_catalog/bindings/document.lm2#L88620)
 
   Возвращает количество атрибутов данной переменной, указанное в ее ID, 'varid'..
 
   **Форма вызова [`cdl_hdr_inq_nattrs`](../../docs/core_catalog/bindings/document.lm2#L88620):**
 
   ```lm2
-  document\netcdf\pnetcdf\cdl_hdr_inq_nattrs(input_hid input_varid input_nattrs)
+  document.netcdf\pnetcdf\cdl_hdr_inq_nattrs(input_hid input_varid input_nattrs)
   ```
 
   **Реализация C:** [cdl_header_parser.c:861](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fcdl_header_parser.c&lang=ru#line-861)
@@ -1125,14 +1125,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\cdl_hdr_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L94080)
+- [`document.netcdf\cdl_hdr_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L94080)
 
   Возвращает количество измерений, определенное в заголовочном файле CDL.
 
   **Форма вызова [`cdl_hdr_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L94080):**
 
   ```lm2
-  document\netcdf\pnetcdf\cdl_hdr_inq_ndims(input_hid input_ndims)
+  document.netcdf\pnetcdf\cdl_hdr_inq_ndims(input_hid input_ndims)
   ```
 
   **Реализация C:** [cdl_header_parser.c:812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fcdl_header_parser.c&lang=ru#line-812)
@@ -1145,14 +1145,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\cdl_hdr_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L94092)
+- [`document.netcdf\cdl_hdr_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L94092)
 
   Возвращает количество переменных, определенных в файле CDL, указанное в его заголовке ID, 'hid'..
 
   **Форма вызова [`cdl_hdr_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L94092):**
 
   ```lm2
-  document\netcdf\pnetcdf\cdl_hdr_inq_nvars(input_hid input_nvars)
+  document.netcdf\pnetcdf\cdl_hdr_inq_nvars(input_hid input_nvars)
   ```
 
   **Реализация C:** [cdl_header_parser.c:936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fcdl_header_parser.c&lang=ru#line-936)
@@ -1165,7 +1165,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq`](../../docs/core_catalog/bindings/document.lm2#L76925)
+- [`document.netcdf\nc_inq`](../../docs/core_catalog/bindings/document.lm2#L76925)
 
   **Результат:** ::NC_NOERR Нет ошибок.
 
@@ -1192,7 +1192,7 @@
   **Форма вызова [`nc_inq`](../../docs/core_catalog/bindings/document.lm2#L76925):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq(input_ncid input_ndimsp input_nvarsp input_nattsp input_unlimdimidp)
+  document.netcdf\netcdf\nc_inq(input_ncid input_ndimsp input_nvarsp input_nattsp input_unlimdimidp)
   ```
 
   **Реализация C:** [dfile.c:1665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-1665)
@@ -1205,7 +1205,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_format`](../../docs/core_catalog/bindings/document.lm2#L76675)
+- [`document.netcdf\nc_inq_format`](../../docs/core_catalog/bindings/document.lm2#L76675)
 
   Добавлен 3.6.1  для возврата format файла netCDF.
 
@@ -1215,7 +1215,7 @@
   **Форма вызова [`nc_inq_format`](../../docs/core_catalog/bindings/document.lm2#L76675):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_format(input_ncid input_formatp)
+  document.netcdf\netcdf\nc_inq_format(input_ncid input_formatp)
   ```
 
   **Реализация C:** [dfile.c:1577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-1577)
@@ -1228,7 +1228,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_format_extended`](../../docs/core_catalog/bindings/document.lm2#L76805)
+- [`document.netcdf\nc_inq_format_extended`](../../docs/core_catalog/bindings/document.lm2#L76805)
 
   Добавлен в 4.3.1  для возврата дополнительной информации о format.
 
@@ -1239,7 +1239,7 @@
   **Форма вызова [`nc_inq_format_extended`](../../docs/core_catalog/bindings/document.lm2#L76805):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_format_extended(input_ncid input_formatp input_modep)
+  document.netcdf\netcdf\nc_inq_format_extended(input_ncid input_formatp input_modep)
   ```
 
   **Реализация C:** [dfile.c:1612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-1612)
@@ -1252,7 +1252,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_libvers`](../../docs/core_catalog/bindings/document.lm2#L77520)
+- [`document.netcdf\nc_inq_libvers`](../../docs/core_catalog/bindings/document.lm2#L77520)
 
   Верните версию библиотеки.
 
@@ -1261,7 +1261,7 @@
   **Форма вызова [`nc_inq_libvers`](../../docs/core_catalog/bindings/document.lm2#L77520):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_libvers()
+  document.netcdf\netcdf\nc_inq_libvers()
   ```
 
   <a id="worked-capi_9a20060c44cb1494"></a>
@@ -1270,7 +1270,7 @@
   Сохраним адрес, возвращённый `nc_inq_libvers`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: address :@char document\netcdf\netcdf\nc_inq_libvers()
+  const: address :@char document.netcdf\netcdf\nc_inq_libvers()
   hasAddress :int (address != 0)
   ```
 
@@ -1286,7 +1286,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_natts`](../../docs/core_catalog/bindings/document.lm2#L76689)
+- [`document.netcdf\nc_inq_natts`](../../docs/core_catalog/bindings/document.lm2#L76689)
 
   nc_inq_natts_example Пример
 
@@ -1315,7 +1315,7 @@
   **Форма вызова [`nc_inq_natts`](../../docs/core_catalog/bindings/document.lm2#L76689):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_natts(input_ncid input_nattsp)
+  document.netcdf\netcdf\nc_inq_natts(input_ncid input_nattsp)
   ```
 
   <details>
@@ -1335,7 +1335,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_ncid`](../../docs/core_catalog/bindings/document.lm2#L70855)
+- [`document.netcdf\nc_inq_ncid`](../../docs/core_catalog/bindings/document.lm2#L70855)
 
   Учитывая ncid и имя группы (NULL получает корневую группу), верните locid.
 
@@ -1347,7 +1347,7 @@
   **Форма вызова [`nc_inq_ncid`](../../docs/core_catalog/bindings/document.lm2#L70855):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_ncid(input_ncid input_name input_grp_ncid)
+  document.netcdf\netcdf\nc_inq_ncid(input_ncid input_name input_grp_ncid)
   ```
 
   **Реализация C:** [dgroup.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=ru#line-58)
@@ -1360,7 +1360,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L76703)
+- [`document.netcdf\nc_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L76703)
 
   Найдите количество измерений.
 
@@ -1370,7 +1370,7 @@
   **Форма вызова [`nc_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L76703):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_ndims(input_ncid input_ndimsp)
+  document.netcdf\netcdf\nc_inq_ndims(input_ncid input_ndimsp)
   ```
 
   <details>
@@ -1390,7 +1390,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L76716)
+- [`document.netcdf\nc_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L76716)
 
   Узнайте количество переменных в файле или группе.
 
@@ -1400,7 +1400,7 @@
   **Форма вызова [`nc_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L76716):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_nvars(input_ncid input_nvarsp)
+  document.netcdf\netcdf\nc_inq_nvars(input_ncid input_nvarsp)
   ```
 
   **Реализация C:** [dfile.c:1684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-1684)
@@ -1413,7 +1413,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_user_format`](../../docs/core_catalog/bindings/document.lm2#L76975)
+- [`document.netcdf\nc_inq_user_format`](../../docs/core_catalog/bindings/document.lm2#L76975)
 
   Узнайте о пользовательском format.
 
@@ -1423,7 +1423,7 @@
   **Форма вызова [`nc_inq_user_format`](../../docs/core_catalog/bindings/document.lm2#L76975):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_user_format(input_mode_flag input_dispatch_table input_magic_number)
+  document.netcdf\netcdf\nc_inq_user_format(input_mode_flag input_dispatch_table input_magic_number)
   ```
 
   **Реализация C:** [dfile.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-216)
@@ -1436,14 +1436,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncinquire`](../../docs/core_catalog/bindings/document.lm2#L76941)
+- [`document.netcdf\ncinquire`](../../docs/core_catalog/bindings/document.lm2#L76941)
 
   **Результат:** 0 для успеха, -1 для неудачи.
 
   **Форма вызова [`ncinquire`](../../docs/core_catalog/bindings/document.lm2#L76941):**
 
   ```lm2
-  document\netcdf\netcdf\ncinquire(input_ncid input_ndimsp input_nvarsp input_nattsp input_unlimdimp)
+  document.netcdf\netcdf\ncinquire(input_ncid input_ndimsp input_nvarsp input_nattsp input_unlimdimp)
   ```
 
   **Реализация C:** [dv2i.c:635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-635)
@@ -1456,14 +1456,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncrecinq`](../../docs/core_catalog/bindings/document.lm2#L76957)
+- [`document.netcdf\ncrecinq`](../../docs/core_catalog/bindings/document.lm2#L76957)
 
   **Результат:** oldmode для успеха или -1 для неудачи.
 
   **Форма вызова [`ncrecinq`](../../docs/core_catalog/bindings/document.lm2#L76957):**
 
   ```lm2
-  document\netcdf\netcdf\ncrecinq(input_ncid input_nrecvarsp input_recvaridsp input_recsizesp)
+  document.netcdf\netcdf\ncrecinq(input_ncid input_nrecvarsp input_recvaridsp input_recsizesp)
   ```
 
   **Реализация C:** [dv2i.c:1666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-1666)
@@ -1476,14 +1476,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncvarinq`](../../docs/core_catalog/bindings/document.lm2#L74993)
+- [`document.netcdf\ncvarinq`](../../docs/core_catalog/bindings/document.lm2#L74993)
 
   **Результат:** varid или -1 в случае сбоя.
 
   **Форма вызова [`ncvarinq`](../../docs/core_catalog/bindings/document.lm2#L74993):**
 
   ```lm2
-  document\netcdf\netcdf\ncvarinq(input_ncid input_varid input_name input_xtypep input_ndimsp input_dimidsp input_nattsp)
+  document.netcdf\netcdf\ncvarinq(input_ncid input_varid input_name input_xtypep input_ndimsp input_dimidsp input_nattsp)
   ```
 
   **Реализация C:** [dv2i.c:920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-920)
@@ -1503,7 +1503,7 @@
 | `key` | Имя объекта/атрибута или путь к файлу. При inq имя используется для поиска либо заполняется результатом, как указано в сигнатуре метода. |
 | `key`, `value`, `new_level`, `ncerr`, `format`, `old_formatp`, `mode_flag`, `dispatch_table` | Настройка runtime, уровень журнала или код ошибки; регистрация пользовательского формата задаёт режим, таблицу операций и начальные байты распознавания. |
 
-- [`document\netcdf\nc_def_user_format`](../../docs/core_catalog/bindings/document.lm2#L76575)
+- [`document.netcdf\nc_def_user_format`](../../docs/core_catalog/bindings/document.lm2#L76575)
 
   Добавьте обработку пользовательского format.
 
@@ -1513,7 +1513,7 @@
   **Форма вызова [`nc_def_user_format`](../../docs/core_catalog/bindings/document.lm2#L76575):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_user_format(input_mode_flag input_dispatch_table input_magic_number)
+  document.netcdf\netcdf\nc_def_user_format(input_mode_flag input_dispatch_table input_magic_number)
   ```
 
   <details>
@@ -1538,7 +1538,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_finalize`](../../docs/core_catalog/bindings/document.lm2#L77531)
+- [`document.netcdf\nc_finalize`](../../docs/core_catalog/bindings/document.lm2#L77531)
 
   Эту function можно вызвать, чтобы заставить библиотеку очистить глобальную memory, чтобы средства проверки memory не сообщали об ошибках. Однако это не обязательно.
 
@@ -1548,7 +1548,7 @@
   **Форма вызова [`nc_finalize`](../../docs/core_catalog/bindings/document.lm2#L77531):**
 
   ```lm2
-  document\netcdf\netcdf\nc_finalize()
+  document.netcdf\netcdf\nc_finalize()
   ```
 
   <details>
@@ -1576,14 +1576,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_initialize`](../../docs/core_catalog/bindings/document.lm2#L77537)
+- [`document.netcdf\nc_initialize`](../../docs/core_catalog/bindings/document.lm2#L77537)
 
   Эту function можно вызвать, чтобы заставить библиотеку инициализировать себя. Однако это не обязательно.
 
   **Форма вызова [`nc_initialize`](../../docs/core_catalog/bindings/document.lm2#L77537):**
 
   ```lm2
-  document\netcdf\netcdf\nc_initialize()
+  document.netcdf\netcdf\nc_initialize()
   ```
 
   **Реализация C:** [nc_initialize.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Fliblib%2Fnc_initialize.c&lang=ru#line-102)
@@ -1596,7 +1596,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_rc_get`](../../docs/core_catalog/bindings/document.lm2#L69633)
+- [`document.netcdf\nc_rc_get`](../../docs/core_catalog/bindings/document.lm2#L69633)
 
   Получите значение, соответствующее ключу | вернуть NULL; вызывающий абонент освобождает результат
 
@@ -1605,7 +1605,7 @@
   **Форма вызова [`nc_rc_get`](../../docs/core_catalog/bindings/document.lm2#L69633):**
 
   ```lm2
-  document\netcdf\netcdf\nc_rc_get(input_key)
+  document.netcdf\netcdf\nc_rc_get(input_key)
   ```
 
   <a id="worked-capi_d543c83e660c4612"></a>
@@ -1614,7 +1614,7 @@
   Сохраним адрес, возвращённый `nc_rc_get`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@char document\netcdf\netcdf\nc_rc_get(key)
+  address :@char document.netcdf\netcdf\nc_rc_get(key)
   hasAddress :int (address != 0)
   ```
 
@@ -1638,7 +1638,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_rc_set`](../../docs/core_catalog/bindings/document.lm2#L69645)
+- [`document.netcdf\nc_rc_set`](../../docs/core_catalog/bindings/document.lm2#L69645)
 
   Установить/перезаписать значение, соответствующее ключу
 
@@ -1647,7 +1647,7 @@
   **Форма вызова [`nc_rc_set`](../../docs/core_catalog/bindings/document.lm2#L69645):**
 
   ```lm2
-  document\netcdf\netcdf\nc_rc_set(input_key input_value)
+  document.netcdf\netcdf\nc_rc_set(input_key input_value)
   ```
 
   <details>
@@ -1668,14 +1668,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_set_default_format`](../../docs/core_catalog/bindings/document.lm2#L76661)
+- [`document.netcdf\nc_set_default_format`](../../docs/core_catalog/bindings/document.lm2#L76661)
 
   Установите format nc_create по умолчанию на NC_FORMAT_CLASSIC, NC_FORMAT_64BIT, NC_FORMAT_CDF5, NC_FORMAT_NETCDF4,  или NC_FORMAT_NETCDF4_CLASSIC.
 
   **Форма вызова [`nc_set_default_format`](../../docs/core_catalog/bindings/document.lm2#L76661):**
 
   ```lm2
-  document\netcdf\netcdf\nc_set_default_format(input_format input_old_formatp)
+  document.netcdf\netcdf\nc_set_default_format(input_format input_old_formatp)
   ```
 
   **Реализация C — варианты исходников:** [nc.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fnc.c&lang=ru#line-120) · [nc3internal.c:1124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibsrc%2Fnc3internal.c&lang=ru#line-1124)
@@ -1688,7 +1688,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_set_log_level`](../../docs/core_catalog/bindings/document.lm2#L70016)
+- [`document.netcdf\nc_set_log_level`](../../docs/core_catalog/bindings/document.lm2#L70016)
 
   Установите уровень журнала. 0 показывает только ошибки, 1 — только основные сообщения и т. д., а 5 показывает слишком много информации.
 
@@ -1697,7 +1697,7 @@
   **Форма вызова [`nc_set_log_level`](../../docs/core_catalog/bindings/document.lm2#L70016):**
 
   ```lm2
-  document\netcdf\netcdf\nc_set_log_level(input_new_level)
+  document.netcdf\netcdf\nc_set_log_level(input_new_level)
   ```
 
   <details>
@@ -1719,7 +1719,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_strerror`](../../docs/core_catalog/bindings/document.lm2#L69729)
+- [`document.netcdf\nc_strerror`](../../docs/core_catalog/bindings/document.lm2#L69729)
 
   Учитывая номер ошибки, вернуть сообщение об ошибке.
 
@@ -1743,7 +1743,7 @@
   **Форма вызова [`nc_strerror`](../../docs/core_catalog/bindings/document.lm2#L69729):**
 
   ```lm2
-  document\netcdf\netcdf\nc_strerror(input_ncerr)
+  document.netcdf\netcdf\nc_strerror(input_ncerr)
   ```
 
   <details>
@@ -1763,12 +1763,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\util_initialize`](../../docs/core_catalog/bindings/document.lm2#L77568)
+- [`document.netcdf\util_initialize`](../../docs/core_catalog/bindings/document.lm2#L77568)
 
   **Форма вызова [`util_initialize`](../../docs/core_catalog/bindings/document.lm2#L77568):**
 
   ```lm2
-  document\netcdf\netcdf\util_initialize()
+  document.netcdf\netcdf\util_initialize()
   ```
 
   **Реализация в заголовке:** [netcdf_vutils.h:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=ru#line-419) · [LMX adapter: document.lm2:77564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77564)

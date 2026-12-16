@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/control_extra_libcanard.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [net\can](../bindings/net.lm2#L1088).
+Адаптеры: [net.can](../bindings/net.lm2#L1088).
 
 Версия: `5.0.0`.
 Записей: **32**; кандидатов вызова: **26**; scalar prototypes: **0**.
 
-Пакеты: `net\can`.
+Пакеты: `net.can`.
 CMake: `LMX::canard`.
 
 | Категория | Записи |

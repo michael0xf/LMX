@@ -32,7 +32,7 @@
 | `tag`, `tag_must_mask`, `tag_must_val`, `tag_may_mask`, `tag_may_val` | Ожидаемый тег; маски и значения задают обязательные и допускаемые теги при обходе последовательности. |
 | `cb`, `ctx` | Callback для найденных элементов и передаваемые ему пользовательские данные. |
 
-- [`crypto\mbedtls_asn1_find_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L12226)
+- [`crypto.mbedtls_asn1_find_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L12226)
 
   Найдите конкретную запись named_data в последовательности или списке на основе OID.
 
@@ -41,7 +41,7 @@
   **Форма вызова [`mbedtls_asn1_find_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L12226):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_find_named_data(input_list input_oid input_len)
+  crypto.mbedtls\mbedtls_asn1_find_named_data(input_list input_oid input_len)
   ```
 
   **Реализация C:** [asn1parse.c:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=ru#line-453)
@@ -54,14 +54,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_asn1_free_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L21764)
+- [`crypto.mbedtls_asn1_free_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L21764)
 
   Бесплатная запись mbedtls_asn1_named_data
 
   **Форма вызова [`mbedtls_asn1_free_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L21764):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_free_named_data(input_entry)
+  crypto.mbedtls\mbedtls_asn1_free_named_data(input_entry)
   ```
 
   <details>
@@ -82,14 +82,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_asn1_free_named_data_list`](../../docs/core_catalog/bindings/crypto.lm2#L22727)
+- [`crypto.mbedtls_asn1_free_named_data_list`](../../docs/core_catalog/bindings/crypto.lm2#L22727)
 
   Освободите все записи в списке mbedtls_asn1_named_data.
 
   **Форма вызова [`mbedtls_asn1_free_named_data_list`](../../docs/core_catalog/bindings/crypto.lm2#L22727):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_free_named_data_list(input_head)
+  crypto.mbedtls\mbedtls_asn1_free_named_data_list(input_head)
   ```
 
   **Реализация C:** [asn1parse.c:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=ru#line-433)
@@ -102,14 +102,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_asn1_free_named_data_list_shallow`](../../docs/core_catalog/bindings/crypto.lm2#L21774)
+- [`crypto.mbedtls_asn1_free_named_data_list_shallow`](../../docs/core_catalog/bindings/crypto.lm2#L21774)
 
   Освободите все мелкие записи в списке mbedtls_asn1_named_data, но не освобождайте внутренние целевые pointer.
 
   **Форма вызова [`mbedtls_asn1_free_named_data_list_shallow`](../../docs/core_catalog/bindings/crypto.lm2#L21774):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_free_named_data_list_shallow(input_name)
+  crypto.mbedtls\mbedtls_asn1_free_named_data_list_shallow(input_name)
   ```
 
   **Реализация C:** [asn1parse.c:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=ru#line-445)
@@ -122,7 +122,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_asn1_get_alg`](../../docs/core_catalog/bindings/crypto.lm2#L20318)
+- [`crypto.mbedtls_asn1_get_alg`](../../docs/core_catalog/bindings/crypto.lm2#L20318)
 
   Получите последовательность AlgorithmIdentifier ASN.1 . Обновляет pointer сразу за полным AlgorithmIdentifier.
 
@@ -131,7 +131,7 @@
   **Форма вызова [`mbedtls_asn1_get_alg`](../../docs/core_catalog/bindings/crypto.lm2#L20318):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_get_alg(input_p input_end input_alg input_params)
+  crypto.mbedtls\mbedtls_asn1_get_alg(input_p input_end input_alg input_params)
   ```
 
   **Реализация C:** [asn1parse.c:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=ru#line-351)
@@ -144,7 +144,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_asn1_get_alg_null`](../../docs/core_catalog/bindings/crypto.lm2#L20298)
+- [`crypto.mbedtls_asn1_get_alg_null`](../../docs/core_catalog/bindings/crypto.lm2#L20298)
 
   Получите последовательность AlgorithmIdentifier ASN.1  с NULL или без параметров. Обновляет pointer сразу за полным AlgorithmIdentifier.
 
@@ -153,7 +153,7 @@
   **Форма вызова [`mbedtls_asn1_get_alg_null`](../../docs/core_catalog/bindings/crypto.lm2#L20298):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_get_alg_null(input_p input_end input_alg)
+  crypto.mbedtls\mbedtls_asn1_get_alg_null(input_p input_end input_alg)
   ```
 
   **Реализация C:** [asn1parse.c:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=ru#line-399)
@@ -166,7 +166,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_asn1_get_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L20280)
+- [`crypto.mbedtls_asn1_get_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L20280)
 
   Получите битовую строку ASN.1 tag и ее значение. Обновляет pointer сразу за полным тегом.
 
@@ -177,7 +177,7 @@
   **Форма вызова [`mbedtls_asn1_get_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L20280):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_get_bitstring(input_p input_end input_bs)
+  crypto.mbedtls\mbedtls_asn1_get_bitstring(input_p input_end input_bs)
   ```
 
   **Реализация C:** [asn1parse.c:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=ru#line-182)
@@ -190,7 +190,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_asn1_get_bitstring_null`](../../docs/core_catalog/bindings/crypto.lm2#L20400)
+- [`crypto.mbedtls_asn1_get_bitstring_null`](../../docs/core_catalog/bindings/crypto.lm2#L20400)
 
   Получите битовую string ASN.1 tag без неиспользуемых bit и ее значения. Обновляет pointer на начало string bit/октетов.
 
@@ -201,7 +201,7 @@
   **Форма вызова [`mbedtls_asn1_get_bitstring_null`](../../docs/core_catalog/bindings/crypto.lm2#L20400):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_get_bitstring_null(input_p input_end input_len)
+  crypto.mbedtls\mbedtls_asn1_get_bitstring_null(input_p input_end input_len)
   ```
 
   <details>
@@ -221,7 +221,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_asn1_get_bool`](../../docs/core_catalog/bindings/crypto.lm2#L20240)
+- [`crypto.mbedtls_asn1_get_bool`](../../docs/core_catalog/bindings/crypto.lm2#L20240)
 
   Получите boolean ASN.1 tag и его значение. Обновляет pointer сразу за полным тегом.
 
@@ -231,7 +231,7 @@
   **Форма вызова [`mbedtls_asn1_get_bool`](../../docs/core_catalog/bindings/crypto.lm2#L20240):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_get_bool(input_p input_end input_val)
+  crypto.mbedtls\mbedtls_asn1_get_bool(input_p input_end input_val)
   ```
 
   **Реализация C:** [asn1parse.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=ru#line-80)
@@ -244,7 +244,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_asn1_get_enum`](../../docs/core_catalog/bindings/crypto.lm2#L20251)
+- [`crypto.mbedtls_asn1_get_enum`](../../docs/core_catalog/bindings/crypto.lm2#L20251)
 
   Получите нумерованный тег ASN.1 tag и его значение. Обновляет pointer сразу за полным тегом.
 
@@ -255,7 +255,7 @@
   **Форма вызова [`mbedtls_asn1_get_enum`](../../docs/core_catalog/bindings/crypto.lm2#L20251):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_get_enum(input_p input_end input_val)
+  crypto.mbedtls\mbedtls_asn1_get_enum(input_p input_end input_val)
   ```
 
   **Реализация C:** [asn1parse.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=ru#line-155)
@@ -268,7 +268,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_asn1_get_int`](../../docs/core_catalog/bindings/crypto.lm2#L20262)
+- [`crypto.mbedtls_asn1_get_int`](../../docs/core_catalog/bindings/crypto.lm2#L20262)
 
   Получите integer ASN.1 tag и его значение. Обновляет pointer сразу за полным тегом.
 
@@ -279,7 +279,7 @@
   **Форма вызова [`mbedtls_asn1_get_int`](../../docs/core_catalog/bindings/crypto.lm2#L20262):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_get_int(input_p input_end input_val)
+  crypto.mbedtls\mbedtls_asn1_get_int(input_p input_end input_val)
   ```
 
   **Реализация C:** [asn1parse.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=ru#line-148)
@@ -292,7 +292,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_asn1_get_len`](../../docs/core_catalog/bindings/crypto.lm2#L20412)
+- [`crypto.mbedtls_asn1_get_len`](../../docs/core_catalog/bindings/crypto.lm2#L20412)
 
   Получите длину ASN.1 element. Обновляет pointer сразу за длиной.
 
@@ -303,7 +303,7 @@
   **Форма вызова [`mbedtls_asn1_get_len`](../../docs/core_catalog/bindings/crypto.lm2#L20412):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_get_len(input_p input_end input_len)
+  crypto.mbedtls\mbedtls_asn1_get_len(input_p input_end input_len)
   ```
 
   <a id="worked-capi_e01732b891deb179"></a>
@@ -312,7 +312,7 @@
   Проверим, успешно ли завершился вызов `mbedtls_asn1_get_len`.
 
   ```lm2
-  int: status := crypto\mbedtls\mbedtls_asn1_get_len(p end len), succeeded := status = 0
+  int: status := crypto.mbedtls\mbedtls_asn1_get_len(p end len), succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -334,7 +334,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_asn1_get_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L20365)
+- [`crypto.mbedtls_asn1_get_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L20365)
 
   Получите integer ASN.1 tag и его значение. Обновляет pointer сразу за полным тегом.
 
@@ -345,7 +345,7 @@
   **Форма вызова [`mbedtls_asn1_get_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L20365):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_get_mpi(input_p input_end input_X)
+  crypto.mbedtls\mbedtls_asn1_get_mpi(input_p input_end input_X)
   ```
 
   **Реализация C:** [asn1parse.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=ru#line-163)
@@ -358,7 +358,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_asn1_get_sequence_of`](../../docs/core_catalog/bindings/crypto.lm2#L20346)
+- [`crypto.mbedtls_asn1_get_sequence_of`](../../docs/core_catalog/bindings/crypto.lm2#L20346)
 
   Анализирует и разделяет ASN.1 "SEQUENCE OF <tag>". Обновляет pointer сразу за тегом полной последовательности.
 
@@ -371,7 +371,7 @@
   **Форма вызова [`mbedtls_asn1_get_sequence_of`](../../docs/core_catalog/bindings/crypto.lm2#L20346):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_get_sequence_of(input_p input_end input_cur input_tag)
+  crypto.mbedtls\mbedtls_asn1_get_sequence_of(input_p input_end input_cur input_tag)
   ```
 
   <details>
@@ -400,7 +400,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_asn1_get_tag`](../../docs/core_catalog/bindings/crypto.lm2#L20435)
+- [`crypto.mbedtls_asn1_get_tag`](../../docs/core_catalog/bindings/crypto.lm2#L20435)
 
   Получите тег и длину элемента. Проверьте наличие запрошенного тега. Обновляет pointer сразу за тегом и длиной.
 
@@ -412,7 +412,7 @@
   **Форма вызова [`mbedtls_asn1_get_tag`](../../docs/core_catalog/bindings/crypto.lm2#L20435):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_get_tag(input_p input_end input_len input_tag)
+  crypto.mbedtls\mbedtls_asn1_get_tag(input_p input_end input_len input_tag)
   ```
 
   **Реализация C:** [asn1parse.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=ru#line-61)
@@ -425,14 +425,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_asn1_sequence_free`](../../docs/core_catalog/bindings/crypto.lm2#L21785)
+- [`crypto.mbedtls_asn1_sequence_free`](../../docs/core_catalog/bindings/crypto.lm2#L21785)
 
   Освободите представление связанного списка, выделенного в heap, для последовательности ASN.1 , включая первый элемент.
 
   **Форма вызова [`mbedtls_asn1_sequence_free`](../../docs/core_catalog/bindings/crypto.lm2#L21785):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_sequence_free(input_seq)
+  crypto.mbedtls\mbedtls_asn1_sequence_free(input_seq)
   ```
 
   <details>
@@ -458,7 +458,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_asn1_store_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L19980)
+- [`crypto.mbedtls_asn1_store_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L19980)
 
   Создайте или найдите конкретную запись named_data для записи в последовательность или список на основе OID. Если его там еще нет, в начало списка добавляется новая запись.
 
@@ -468,7 +468,7 @@
   **Форма вызова [`mbedtls_asn1_store_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L19980):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_store_named_data(input_list input_oid input_oid_len input_val input_val_len)
+  crypto.mbedtls\mbedtls_asn1_store_named_data(input_list input_oid input_oid_len input_val input_val_len)
   ```
 
   <details>
@@ -490,7 +490,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_asn1_traverse_sequence_of`](../../docs/core_catalog/bindings/crypto.lm2#L20505)
+- [`crypto.mbedtls_asn1_traverse_sequence_of`](../../docs/core_catalog/bindings/crypto.lm2#L20505)
 
   Пройдите через контейнер ASN.1 SEQUENCE  и вызовите callback для каждой записи.
 
@@ -504,7 +504,7 @@
   **Форма вызова [`mbedtls_asn1_traverse_sequence_of`](../../docs/core_catalog/bindings/crypto.lm2#L20505):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_traverse_sequence_of(input_p input_end input_tag_must_mask input_tag_must_val input_tag_may_mask input_tag_may_val input_cb input_ctx)
+  crypto.mbedtls\mbedtls_asn1_traverse_sequence_of(input_p input_end input_tag_must_mask input_tag_must_val input_tag_may_mask input_tag_may_val input_cb input_ctx)
   ```
 
   <details>
@@ -566,7 +566,7 @@
 
 Результат — число записанных байтов либо отрицательный код ошибки. Следующий вызов продолжает запись с обновлённого `p`.
 
-- [`crypto\mbedtls_asn1_write_algorithm_identifier`](../../docs/core_catalog/bindings/crypto.lm2#L20071)
+- [`crypto.mbedtls_asn1_write_algorithm_identifier`](../../docs/core_catalog/bindings/crypto.lm2#L20071)
 
   Запишите последовательность AlgorithmIdentifier в format ASN.1 .
 
@@ -576,7 +576,7 @@
   **Форма вызова [`mbedtls_asn1_write_algorithm_identifier`](../../docs/core_catalog/bindings/crypto.lm2#L20071):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_algorithm_identifier(input_p input_start input_oid input_oid_len input_par_len)
+  crypto.mbedtls\mbedtls_asn1_write_algorithm_identifier(input_p input_start input_oid input_oid_len input_par_len)
   ```
 
   <details>
@@ -596,7 +596,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_asn1_write_algorithm_identifier_ext`](../../docs/core_catalog/bindings/crypto.lm2#L20093)
+- [`crypto.mbedtls_asn1_write_algorithm_identifier_ext`](../../docs/core_catalog/bindings/crypto.lm2#L20093)
 
   Запишите последовательность AlgorithmIdentifier в format ASN.1 .
 
@@ -606,7 +606,7 @@
   **Форма вызова [`mbedtls_asn1_write_algorithm_identifier_ext`](../../docs/core_catalog/bindings/crypto.lm2#L20093):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_algorithm_identifier_ext(input_p input_start input_oid input_oid_len input_par_len input_has_par)
+  crypto.mbedtls\mbedtls_asn1_write_algorithm_identifier_ext(input_p input_start input_oid input_oid_len input_par_len input_has_par)
   ```
 
   <details>
@@ -626,7 +626,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_asn1_write_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L20110)
+- [`crypto.mbedtls_asn1_write_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L20110)
 
   Запишите тег битовой строки (#MBEDTLS_ASN1_BIT_STRING) и значение в format ASN.1 .
 
@@ -636,7 +636,7 @@
   **Форма вызова [`mbedtls_asn1_write_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L20110):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_bitstring(input_p input_start input_buf input_bits)
+  crypto.mbedtls\mbedtls_asn1_write_bitstring(input_p input_start input_buf input_bits)
   ```
 
   <details>
@@ -656,7 +656,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_asn1_write_bool`](../../docs/core_catalog/bindings/crypto.lm2#L20162)
+- [`crypto.mbedtls_asn1_write_bool`](../../docs/core_catalog/bindings/crypto.lm2#L20162)
 
   Запишите boolean тег (#MBEDTLS_ASN1_BOOLEAN) и значение в format ASN.1 .
 
@@ -666,7 +666,7 @@
   **Форма вызова [`mbedtls_asn1_write_bool`](../../docs/core_catalog/bindings/crypto.lm2#L20162):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_bool(input_p input_start input_boolean)
+  crypto.mbedtls\mbedtls_asn1_write_bool(input_p input_start input_boolean)
   ```
 
   <details>
@@ -686,7 +686,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_asn1_write_enum`](../../docs/core_catalog/bindings/crypto.lm2#L20177)
+- [`crypto.mbedtls_asn1_write_enum`](../../docs/core_catalog/bindings/crypto.lm2#L20177)
 
   Напишите тег перечисления (#MBEDTLS_ASN1_ENUMERATED) и значение в format ASN.1 .
 
@@ -696,7 +696,7 @@
   **Форма вызова [`mbedtls_asn1_write_enum`](../../docs/core_catalog/bindings/crypto.lm2#L20177):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_enum(input_p input_start input_val)
+  crypto.mbedtls\mbedtls_asn1_write_enum(input_p input_start input_val)
   ```
 
   <details>
@@ -716,7 +716,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_asn1_write_ia5_string`](../../docs/core_catalog/bindings/crypto.lm2#L20030)
+- [`crypto.mbedtls_asn1_write_ia5_string`](../../docs/core_catalog/bindings/crypto.lm2#L20030)
 
   Запишите string в format ASN.1 , используя тег кодирования string IA5String (#MBEDTLS_ASN1_IA5_STRING).
 
@@ -726,7 +726,7 @@
   **Форма вызова [`mbedtls_asn1_write_ia5_string`](../../docs/core_catalog/bindings/crypto.lm2#L20030):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_ia5_string(input_p input_start input_text input_text_len)
+  crypto.mbedtls\mbedtls_asn1_write_ia5_string(input_p input_start input_text input_text_len)
   ```
 
   <details>
@@ -746,7 +746,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_asn1_write_int`](../../docs/core_catalog/bindings/crypto.lm2#L20186)
+- [`crypto.mbedtls_asn1_write_int`](../../docs/core_catalog/bindings/crypto.lm2#L20186)
 
   Напишите тег int (#MBEDTLS_ASN1_INTEGER) и значение в format ASN.1 .
 
@@ -756,7 +756,7 @@
   **Форма вызова [`mbedtls_asn1_write_int`](../../docs/core_catalog/bindings/crypto.lm2#L20186):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_int(input_p input_start input_val)
+  crypto.mbedtls\mbedtls_asn1_write_int(input_p input_start input_val)
   ```
 
   <details>
@@ -776,7 +776,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_asn1_write_len`](../../docs/core_catalog/bindings/crypto.lm2#L20451)
+- [`crypto.mbedtls_asn1_write_len`](../../docs/core_catalog/bindings/crypto.lm2#L20451)
 
   Запишите field длины в format ASN.1 .
 
@@ -786,7 +786,7 @@
   **Форма вызова [`mbedtls_asn1_write_len`](../../docs/core_catalog/bindings/crypto.lm2#L20451):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_len(input_p input_start input_len)
+  crypto.mbedtls\mbedtls_asn1_write_len(input_p input_start input_len)
   ```
 
   <a id="worked-capi_b433f1b00a1f97c1"></a>
@@ -796,7 +796,7 @@
 
   ```lm2
   int:
-      observed := crypto\mbedtls\mbedtls_asn1_write_len(p start len)
+      observed := crypto.mbedtls\mbedtls_asn1_write_len(p start len)
       matches := observed = expected
   ```
 
@@ -819,7 +819,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_asn1_write_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L20223)
+- [`crypto.mbedtls_asn1_write_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L20223)
 
   Запишите число произвольной точности (#MBEDTLS_ASN1_INTEGER) в format ASN.1 .
 
@@ -829,7 +829,7 @@
   **Форма вызова [`mbedtls_asn1_write_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L20223):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_mpi(input_p input_start input_X)
+  crypto.mbedtls\mbedtls_asn1_write_mpi(input_p input_start input_X)
   ```
 
   <details>
@@ -849,7 +849,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_asn1_write_named_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L20120)
+- [`crypto.mbedtls_asn1_write_named_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L20120)
 
   Эта function записывает именованный тег битовой строки (#MBEDTLS_ASN1_BIT_STRING) и значение в format ASN.1 .
 
@@ -859,7 +859,7 @@
   **Форма вызова [`mbedtls_asn1_write_named_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L20120):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_named_bitstring(input_p input_start input_buf input_bits)
+  crypto.mbedtls\mbedtls_asn1_write_named_bitstring(input_p input_start input_buf input_bits)
   ```
 
   <details>
@@ -881,7 +881,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_asn1_write_null`](../../docs/core_catalog/bindings/crypto.lm2#L19994)
+- [`crypto.mbedtls_asn1_write_null`](../../docs/core_catalog/bindings/crypto.lm2#L19994)
 
   Запишите тег NULL (#MBEDTLS_ASN1_NULL) с нулевыми данными в format ASN.1 .
 
@@ -891,7 +891,7 @@
   **Форма вызова [`mbedtls_asn1_write_null`](../../docs/core_catalog/bindings/crypto.lm2#L19994):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_null(input_p input_start)
+  crypto.mbedtls\mbedtls_asn1_write_null(input_p input_start)
   ```
 
   <details>
@@ -911,7 +911,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_asn1_write_octet_string`](../../docs/core_catalog/bindings/crypto.lm2#L20136)
+- [`crypto.mbedtls_asn1_write_octet_string`](../../docs/core_catalog/bindings/crypto.lm2#L20136)
 
   Запишите тег октетной string (#MBEDTLS_ASN1_OCTET_STRING) и значение в format ASN.1 .
 
@@ -921,7 +921,7 @@
   **Форма вызова [`mbedtls_asn1_write_octet_string`](../../docs/core_catalog/bindings/crypto.lm2#L20136):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_octet_string(input_p input_start input_buf input_size)
+  crypto.mbedtls\mbedtls_asn1_write_octet_string(input_p input_start input_buf input_size)
   ```
 
   <details>
@@ -941,7 +941,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_asn1_write_oid`](../../docs/core_catalog/bindings/crypto.lm2#L20012)
+- [`crypto.mbedtls_asn1_write_oid`](../../docs/core_catalog/bindings/crypto.lm2#L20012)
 
   Запишите тег OID (#MBEDTLS_ASN1_OID) и данные в format ASN.1 .
 
@@ -951,7 +951,7 @@
   **Форма вызова [`mbedtls_asn1_write_oid`](../../docs/core_catalog/bindings/crypto.lm2#L20012):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_oid(input_p input_start input_oid input_oid_len)
+  crypto.mbedtls\mbedtls_asn1_write_oid(input_p input_start input_oid input_oid_len)
   ```
 
   <details>
@@ -971,7 +971,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_asn1_write_printable_string`](../../docs/core_catalog/bindings/crypto.lm2#L20041)
+- [`crypto.mbedtls_asn1_write_printable_string`](../../docs/core_catalog/bindings/crypto.lm2#L20041)
 
   Запишите string в format ASN.1 , используя тег кодирования string PrintableString (#MBEDTLS_ASN1_PRINTABLE_STRING).
 
@@ -981,7 +981,7 @@
   **Форма вызова [`mbedtls_asn1_write_printable_string`](../../docs/core_catalog/bindings/crypto.lm2#L20041):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_printable_string(input_p input_start input_text input_text_len)
+  crypto.mbedtls\mbedtls_asn1_write_printable_string(input_p input_start input_text input_text_len)
   ```
 
   <details>
@@ -1001,7 +1001,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_asn1_write_raw_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L20146)
+- [`crypto.mbedtls_asn1_write_raw_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L20146)
 
   Запишите необработанные данные buffer.
 
@@ -1011,7 +1011,7 @@
   **Форма вызова [`mbedtls_asn1_write_raw_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L20146):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_raw_buffer(input_p input_start input_buf input_size)
+  crypto.mbedtls\mbedtls_asn1_write_raw_buffer(input_p input_start input_buf input_size)
   ```
 
   <details>
@@ -1031,7 +1031,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_asn1_write_tag`](../../docs/core_catalog/bindings/crypto.lm2#L20467)
+- [`crypto.mbedtls_asn1_write_tag`](../../docs/core_catalog/bindings/crypto.lm2#L20467)
 
   Напишите тег ASN.1  в format ASN.1 .
 
@@ -1041,7 +1041,7 @@
   **Форма вызова [`mbedtls_asn1_write_tag`](../../docs/core_catalog/bindings/crypto.lm2#L20467):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_tag(input_p input_start input_tag)
+  crypto.mbedtls\mbedtls_asn1_write_tag(input_p input_start input_tag)
   ```
 
   <details>
@@ -1061,7 +1061,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_asn1_write_tagged_string`](../../docs/core_catalog/bindings/crypto.lm2#L20207)
+- [`crypto.mbedtls_asn1_write_tagged_string`](../../docs/core_catalog/bindings/crypto.lm2#L20207)
 
   Запишите string в format ASN.1 , используя определенный тег кодировки string.
 
@@ -1071,7 +1071,7 @@
   **Форма вызова [`mbedtls_asn1_write_tagged_string`](../../docs/core_catalog/bindings/crypto.lm2#L20207):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_tagged_string(input_p input_start input_tag input_text input_text_len)
+  crypto.mbedtls\mbedtls_asn1_write_tagged_string(input_p input_start input_tag input_text input_text_len)
   ```
 
   <details>
@@ -1091,7 +1091,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_asn1_write_utf8_string`](../../docs/core_catalog/bindings/crypto.lm2#L20052)
+- [`crypto.mbedtls_asn1_write_utf8_string`](../../docs/core_catalog/bindings/crypto.lm2#L20052)
 
   Запишите string UTF8 в format ASN.1 , используя тег кодировки string UTF8String (#MBEDTLS_ASN1_UTF8_STRING).
 
@@ -1101,7 +1101,7 @@
   **Форма вызова [`mbedtls_asn1_write_utf8_string`](../../docs/core_catalog/bindings/crypto.lm2#L20052):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_utf8_string(input_p input_start input_text input_text_len)
+  crypto.mbedtls\mbedtls_asn1_write_utf8_string(input_p input_start input_text input_text_len)
   ```
 
   <details>
@@ -1136,7 +1136,7 @@
 | `der_data`, `der_len`, `buf`, `buf_len`, `buflen` | DER-вход и длина для записи PEM; `buf` — выход, `buf_len` — ёмкость. `pem_get_buffer` возвращает внутренний буфер, а `buflen` получает его длину. Для вывода `oid` `buf` — текстовый выход. |
 | `verbose` | Включает вывод результатов самопроверки. |
 
-- [`crypto\mbedtls_base64_decode`](../../docs/core_catalog/bindings/crypto.lm2#L20621)
+- [`crypto.mbedtls_base64_decode`](../../docs/core_catalog/bindings/crypto.lm2#L20621)
 
   Декодировать buffer в формате base64
 
@@ -1145,7 +1145,7 @@
   **Форма вызова [`mbedtls_base64_decode`](../../docs/core_catalog/bindings/crypto.lm2#L20621):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_base64_decode(input_dst input_dlen input_olen input_src input_slen)
+  crypto.mbedtls\mbedtls_base64_decode(input_dst input_dlen input_olen input_src input_slen)
   ```
 
   <details>
@@ -1165,7 +1165,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_base64_encode`](../../docs/core_catalog/bindings/crypto.lm2#L20634)
+- [`crypto.mbedtls_base64_encode`](../../docs/core_catalog/bindings/crypto.lm2#L20634)
 
   Закодировать buffer в format base64
 
@@ -1176,7 +1176,7 @@
   **Форма вызова [`mbedtls_base64_encode`](../../docs/core_catalog/bindings/crypto.lm2#L20634):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_base64_encode(input_dst input_dlen input_olen input_src input_slen)
+  crypto.mbedtls\mbedtls_base64_encode(input_dst input_dlen input_olen input_src input_slen)
   ```
 
   <details>
@@ -1215,14 +1215,14 @@
           size_t:
               required := 0
               written := 0
-          Standard\assert(crypto\mbedtls\mbedtls_base64_encode(0 0 @required @binary[0] 3) = MbedtlsNative\MBEDTLS_ERR_BASE64_BUFFER_TOO_SMALL())
+          Standard\assert(crypto.mbedtls\mbedtls_base64_encode(0 0 @required @binary[0] 3) = MbedtlsNative\MBEDTLS_ERR_BASE64_BUFFER_TOO_SMALL())
           Standard\assert(required = 5)
-          Standard\assert(crypto\mbedtls\mbedtls_base64_encode(@encoded[0] 5 @written @binary[0] 3) = 0)
+          Standard\assert(crypto.mbedtls\mbedtls_base64_encode(@encoded[0] 5 @written @binary[0] 3) = 0)
           Standard\assert(written = 4 && Standard\memcmp(@encoded[0] "AP9B" 5) = 0)
-          Standard\assert(crypto\mbedtls\mbedtls_base64_decode(@restored[0] 3 @written @encoded[0] 4) = 0)
+          Standard\assert(crypto.mbedtls\mbedtls_base64_decode(@restored[0] 3 @written @encoded[0] 4) = 0)
           Standard\assert(written = 3 && Standard\memcmp(@restored[0] @binary[0] 3) = 0)
           invalid :[]uchar [65 36 57 66]
-          Standard\assert(crypto\mbedtls\mbedtls_base64_decode(@restored[0] 3 @written @invalid[0] 4) = MbedtlsNative\MBEDTLS_ERR_BASE64_INVALID_CHARACTER())
+          Standard\assert(crypto.mbedtls\mbedtls_base64_decode(@restored[0] 3 @written @invalid[0] 4) = MbedtlsNative\MBEDTLS_ERR_BASE64_INVALID_CHARACTER())
           Standard\puts("Base64: 00 FF 41 -> AP9B -> 00 FF 41")
           return: 0
   ```
@@ -1231,7 +1231,7 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mbedtls_base64.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mbedtls_base64.lm3&lang=ru&ref=main#line-1)
 
-- [`crypto\mbedtls_base64_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10057)
+- [`crypto.mbedtls_base64_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10057)
 
   План осмотра
 
@@ -1240,7 +1240,7 @@
   **Форма вызова [`mbedtls_base64_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10057):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_base64_self_test(input_verbose)
+  crypto.mbedtls\mbedtls_base64_self_test(input_verbose)
   ```
 
   **Реализация C:** [base64.c:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbase64.c&lang=ru#line-277)
@@ -1253,7 +1253,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_oid_from_numeric_string`](../../docs/core_catalog/bindings/crypto.lm2#L13910)
+- [`crypto.mbedtls_oid_from_numeric_string`](../../docs/core_catalog/bindings/crypto.lm2#L13910)
 
   Переведите string, содержащую десятичное представление ASN.1 OID  в его закодированную форму (например, "1.2.840.113549" в "\x2A\x86\x48\x86\xF7\x0D"). В случае успеха эта function выделяет oid->buf из heap. Он должен быть освобожден вызывающей стороной с помощью mbedtls_free().
 
@@ -1264,7 +1264,7 @@
   **Форма вызова [`mbedtls_oid_from_numeric_string`](../../docs/core_catalog/bindings/crypto.lm2#L13910):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_from_numeric_string(input_oid input_oid_str input_size)
+  crypto.mbedtls\mbedtls_oid_from_numeric_string(input_oid input_oid_str input_size)
   ```
 
   <details>
@@ -1284,7 +1284,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_oid_get_attr_short_name`](../../docs/core_catalog/bindings/crypto.lm2#L12029)
+- [`crypto.mbedtls_oid_get_attr_short_name`](../../docs/core_catalog/bindings/crypto.lm2#L12029)
 
   Преобразуйте type атрибута X.509 OID в короткое имя (например, OID для общего имени X520 в "CN").
 
@@ -1293,7 +1293,7 @@
   **Форма вызова [`mbedtls_oid_get_attr_short_name`](../../docs/core_catalog/bindings/crypto.lm2#L12029):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_attr_short_name(input_oid input_short_name)
+  crypto.mbedtls\mbedtls_oid_get_attr_short_name(input_oid input_short_name)
   ```
 
   **Реализация через макрос:** [oid.c:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-259) · [тело макроса: oid.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-82)
@@ -1306,7 +1306,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_oid_get_certificate_policies`](../../docs/core_catalog/bindings/crypto.lm2#L12000)
+- [`crypto.mbedtls_oid_get_certificate_policies`](../../docs/core_catalog/bindings/crypto.lm2#L12000)
 
   Перевести политики сертификатов OID в описание.
 
@@ -1315,7 +1315,7 @@
   **Форма вызова [`mbedtls_oid_get_certificate_policies`](../../docs/core_catalog/bindings/crypto.lm2#L12000):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_certificate_policies(input_oid input_desc)
+  crypto.mbedtls\mbedtls_oid_get_certificate_policies(input_oid input_desc)
   ```
 
   **Реализация через макрос:** [oid.c:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-363) · [тело макроса: oid.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-82)
@@ -1328,7 +1328,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_oid_get_ec_grp`](../../docs/core_catalog/bindings/crypto.lm2#L12128)
+- [`crypto.mbedtls_oid_get_ec_grp`](../../docs/core_catalog/bindings/crypto.lm2#L12128)
 
   Перевести NamedCurve OID в идентификатор группы EC.
 
@@ -1337,7 +1337,7 @@
   **Форма вызова [`mbedtls_oid_get_ec_grp`](../../docs/core_catalog/bindings/crypto.lm2#L12128):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_ec_grp(input_oid input_grp_id)
+  crypto.mbedtls\mbedtls_oid_get_ec_grp(input_oid input_grp_id)
   ```
 
   **Реализация через макрос:** [oid.c:618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-618) · [тело макроса: oid.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-82)
@@ -1350,7 +1350,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_oid_get_ec_grp_algid`](../../docs/core_catalog/bindings/crypto.lm2#L12137)
+- [`crypto.mbedtls_oid_get_ec_grp_algid`](../../docs/core_catalog/bindings/crypto.lm2#L12137)
 
   Перевести AlgorithmIdentifier OID в идентификатор группы EC для кривых, которые непосредственно закодированы на этом уровне.
 
@@ -1359,7 +1359,7 @@
   **Форма вызова [`mbedtls_oid_get_ec_grp_algid`](../../docs/core_catalog/bindings/crypto.lm2#L12137):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_ec_grp_algid(input_oid input_grp_id)
+  crypto.mbedtls\mbedtls_oid_get_ec_grp_algid(input_oid input_grp_id)
   ```
 
   **Реализация через макрос:** [oid.c:655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-655) · [тело макроса: oid.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-82)
@@ -1372,7 +1372,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_oid_get_md_alg`](../../docs/core_catalog/bindings/crypto.lm2#L12151)
+- [`crypto.mbedtls_oid_get_md_alg`](../../docs/core_catalog/bindings/crypto.lm2#L12151)
 
   Перевести хэш-алгоритм OID в md_type
 
@@ -1381,7 +1381,7 @@
   **Форма вызова [`mbedtls_oid_get_md_alg`](../../docs/core_catalog/bindings/crypto.lm2#L12151):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_md_alg(input_oid input_md_alg)
+  crypto.mbedtls\mbedtls_oid_get_md_alg(input_oid input_md_alg)
   ```
 
   **Реализация через макрос:** [oid.c:795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-795) · [тело макроса: oid.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-82)
@@ -1394,7 +1394,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_oid_get_numeric_string`](../../docs/core_catalog/bindings/crypto.lm2#L11986)
+- [`crypto.mbedtls_oid_get_numeric_string`](../../docs/core_catalog/bindings/crypto.lm2#L11986)
 
   Переведите ASN.1 OID  в его числовое представление (например, "\x2A\x86\x48\x86\xF7\x0D" в "1.2.840.113549").
 
@@ -1403,7 +1403,7 @@
   **Форма вызова [`mbedtls_oid_get_numeric_string`](../../docs/core_catalog/bindings/crypto.lm2#L11986):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_numeric_string(input_buf input_size input_oid)
+  crypto.mbedtls\mbedtls_oid_get_numeric_string(input_buf input_size input_oid)
   ```
 
   <a id="worked-capi_24e946bc69923319"></a>
@@ -1413,7 +1413,7 @@
 
   ```lm2
   int:
-      observed := crypto\mbedtls\mbedtls_oid_get_numeric_string(buf size oid)
+      observed := crypto.mbedtls\mbedtls_oid_get_numeric_string(buf size oid)
       matches := observed = expected
   ```
 
@@ -1436,7 +1436,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_oid_get_oid_by_ec_grp`](../../docs/core_catalog/bindings/crypto.lm2#L10804)
+- [`crypto.mbedtls_oid_get_oid_by_ec_grp`](../../docs/core_catalog/bindings/crypto.lm2#L10804)
 
   Перевести идентификатор группы EC в NamedCurve OID
 
@@ -1445,7 +1445,7 @@
   **Форма вызова [`mbedtls_oid_get_oid_by_ec_grp`](../../docs/core_catalog/bindings/crypto.lm2#L10804):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_oid_by_ec_grp(input_grp_id input_oid input_olen)
+  crypto.mbedtls\mbedtls_oid_get_oid_by_ec_grp(input_grp_id input_oid input_olen)
   ```
 
   **Реализация через макрос:** [oid.c:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-619) · [тело макроса: oid.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-111)
@@ -1458,7 +1458,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_oid_get_oid_by_ec_grp_algid`](../../docs/core_catalog/bindings/crypto.lm2#L10813)
+- [`crypto.mbedtls_oid_get_oid_by_ec_grp_algid`](../../docs/core_catalog/bindings/crypto.lm2#L10813)
 
   Перевести идентификатор группы EC в AlgorithmIdentifier OID для кривых, которые непосредственно закодированы на этом уровне.
 
@@ -1467,7 +1467,7 @@
   **Форма вызова [`mbedtls_oid_get_oid_by_ec_grp_algid`](../../docs/core_catalog/bindings/crypto.lm2#L10813):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_oid_by_ec_grp_algid(input_grp_id input_oid input_olen)
+  crypto.mbedtls\mbedtls_oid_get_oid_by_ec_grp_algid(input_grp_id input_oid input_olen)
   ```
 
   **Реализация через макрос:** [oid.c:660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-660) · [тело макроса: oid.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-111)
@@ -1480,7 +1480,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_oid_get_oid_by_md`](../../docs/core_catalog/bindings/crypto.lm2#L10907)
+- [`crypto.mbedtls_oid_get_oid_by_md`](../../docs/core_catalog/bindings/crypto.lm2#L10907)
 
   Перевести md_type в хэш-алгоритм OID
 
@@ -1489,7 +1489,7 @@
   **Форма вызова [`mbedtls_oid_get_oid_by_md`](../../docs/core_catalog/bindings/crypto.lm2#L10907):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_oid_by_md(input_md_alg input_oid input_olen)
+  crypto.mbedtls\mbedtls_oid_get_oid_by_md(input_md_alg input_oid input_olen)
   ```
 
   **Реализация через макрос:** [oid.c:796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-796) · [тело макроса: oid.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-111)
@@ -1502,7 +1502,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_oid_get_oid_by_pk_alg`](../../docs/core_catalog/bindings/crypto.lm2#L10949)
+- [`crypto.mbedtls_oid_get_oid_by_pk_alg`](../../docs/core_catalog/bindings/crypto.lm2#L10949)
 
   Перевести pk_type в алгоритм PublicKeyAlgorithm OID
 
@@ -1511,7 +1511,7 @@
   **Форма вызова [`mbedtls_oid_get_oid_by_pk_alg`](../../docs/core_catalog/bindings/crypto.lm2#L10949):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_oid_by_pk_alg(input_pk_alg input_oid input_olen)
+  crypto.mbedtls\mbedtls_oid_get_oid_by_pk_alg(input_pk_alg input_oid input_olen)
   ```
 
   **Реализация через макрос:** [oid.c:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-528) · [тело макроса: oid.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-111)
@@ -1524,7 +1524,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_oid_get_oid_by_sig_alg`](../../docs/core_catalog/bindings/crypto.lm2#L10995)
+- [`crypto.mbedtls_oid_get_oid_by_sig_alg`](../../docs/core_catalog/bindings/crypto.lm2#L10995)
 
   Переведите md_type и pk_type в SignatureAlgorithm OID.
 
@@ -1533,7 +1533,7 @@
   **Форма вызова [`mbedtls_oid_get_oid_by_sig_alg`](../../docs/core_catalog/bindings/crypto.lm2#L10995):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_oid_by_sig_alg(input_pk_alg input_md_alg input_oid input_olen)
+  crypto.mbedtls\mbedtls_oid_get_oid_by_sig_alg(input_pk_alg input_md_alg input_oid input_olen)
   ```
 
   **Реализация через макрос:** [oid.c:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-490) · [тело макроса: oid.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-130)
@@ -1546,7 +1546,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_oid_get_pk_alg`](../../docs/core_catalog/bindings/crypto.lm2#L12210)
+- [`crypto.mbedtls_oid_get_pk_alg`](../../docs/core_catalog/bindings/crypto.lm2#L12210)
 
   Перевести PublicKeyAlgorithm OID в pk_type
 
@@ -1555,7 +1555,7 @@
   **Форма вызова [`mbedtls_oid_get_pk_alg`](../../docs/core_catalog/bindings/crypto.lm2#L12210):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_pk_alg(input_oid input_pk_alg)
+  crypto.mbedtls\mbedtls_oid_get_pk_alg(input_oid input_pk_alg)
   ```
 
   **Реализация через макрос:** [oid.c:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-527) · [тело макроса: oid.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-82)
@@ -1568,7 +1568,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_oid_get_sig_alg`](../../docs/core_catalog/bindings/crypto.lm2#L12196)
+- [`crypto.mbedtls_oid_get_sig_alg`](../../docs/core_catalog/bindings/crypto.lm2#L12196)
 
   Перевести SignatureAlgorithm OID в md_type и pk_type.
 
@@ -1577,7 +1577,7 @@
   **Форма вызова [`mbedtls_oid_get_sig_alg`](../../docs/core_catalog/bindings/crypto.lm2#L12196):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_sig_alg(input_oid input_md_alg input_pk_alg)
+  crypto.mbedtls\mbedtls_oid_get_sig_alg(input_oid input_md_alg input_pk_alg)
   ```
 
   **Реализация через макрос:** [oid.c:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-483) · [тело макроса: oid.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-95)
@@ -1590,7 +1590,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_oid_get_sig_alg_desc`](../../docs/core_catalog/bindings/crypto.lm2#L12016)
+- [`crypto.mbedtls_oid_get_sig_alg_desc`](../../docs/core_catalog/bindings/crypto.lm2#L12016)
 
   Перевести SignatureAlgorithm OID в описание
 
@@ -1599,7 +1599,7 @@
   **Форма вызова [`mbedtls_oid_get_sig_alg_desc`](../../docs/core_catalog/bindings/crypto.lm2#L12016):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_sig_alg_desc(input_oid input_desc)
+  crypto.mbedtls\mbedtls_oid_get_sig_alg_desc(input_oid input_desc)
   ```
 
   **Реализация через макрос:** [oid.c:476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-476) · [тело макроса: oid.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-68)
@@ -1612,7 +1612,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_oid_get_x509_ext_type`](../../docs/core_catalog/bindings/crypto.lm2#L12100)
+- [`crypto.mbedtls_oid_get_x509_ext_type`](../../docs/core_catalog/bindings/crypto.lm2#L12100)
 
   Преобразование расширения X.509 OID в локальные значения.
 
@@ -1621,7 +1621,7 @@
   **Форма вызова [`mbedtls_oid_get_x509_ext_type`](../../docs/core_catalog/bindings/crypto.lm2#L12100):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_x509_ext_type(input_oid input_ext_type)
+  crypto.mbedtls\mbedtls_oid_get_x509_ext_type(input_oid input_ext_type)
   ```
 
   **Реализация через макрос:** [oid.c:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-328) · [тело макроса: oid.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-82)
@@ -1634,14 +1634,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_pem_free`](../../docs/core_catalog/bindings/crypto.lm2#L22311)
+- [`crypto.mbedtls_pem_free`](../../docs/core_catalog/bindings/crypto.lm2#L22311)
 
   PEM освобождение контекстной memory
 
   **Форма вызова [`mbedtls_pem_free`](../../docs/core_catalog/bindings/crypto.lm2#L22311):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pem_free(input_ctx)
+  crypto.mbedtls\mbedtls_pem_free(input_ctx)
   ```
 
   **Реализация C:** [pem.c:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpem.c&lang=ru#line-485)
@@ -1654,7 +1654,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_pem_get_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L17490)
+- [`crypto.mbedtls_pem_get_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L17490)
 
   Получите pointer на декодированные двоичные данные в context PEM.
 
@@ -1663,7 +1663,7 @@
   **Форма вызова [`mbedtls_pem_get_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L17490):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pem_get_buffer(input_ctx input_buflen)
+  crypto.mbedtls\mbedtls_pem_get_buffer(input_ctx input_buflen)
   ```
 
   <details>
@@ -1683,14 +1683,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_pem_init`](../../docs/core_catalog/bindings/crypto.lm2#L22317)
+- [`crypto.mbedtls_pem_init`](../../docs/core_catalog/bindings/crypto.lm2#L22317)
 
   PEM Настройка context
 
   **Форма вызова [`mbedtls_pem_init`](../../docs/core_catalog/bindings/crypto.lm2#L22317):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pem_init(input_ctx)
+  crypto.mbedtls\mbedtls_pem_init(input_ctx)
   ```
 
   **Реализация C:** [pem.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpem.c&lang=ru#line-38)
@@ -1703,7 +1703,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_pem_read_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L17475)
+- [`crypto.mbedtls_pem_read_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L17475)
 
   Считайте buffer для информации PEM и сохраните полученные данные в указанные контекстные buffer.
 
@@ -1712,7 +1712,7 @@
   **Форма вызова [`mbedtls_pem_read_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L17475):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pem_read_buffer(input_ctx input_header input_footer input_data input_pwd input_pwdlen input_use_len)
+  crypto.mbedtls\mbedtls_pem_read_buffer(input_ctx input_header input_footer input_data input_pwd input_pwdlen input_use_len)
   ```
 
   <details>
@@ -1736,7 +1736,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_pem_write_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L10521)
+- [`crypto.mbedtls_pem_write_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L10521)
 
   Запишите buffer информации PEM из buffer, закодированного DER.
 
@@ -1746,7 +1746,7 @@
   **Форма вызова [`mbedtls_pem_write_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L10521):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pem_write_buffer(input_header input_footer input_der_data input_der_len input_buf input_buf_len input_olen)
+  crypto.mbedtls\mbedtls_pem_write_buffer(input_header input_footer input_der_data input_der_len input_buf input_buf_len input_olen)
   ```
 
   <details>
@@ -1768,12 +1768,12 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\base642bin`](../../docs/core_catalog/bindings/crypto.lm2#L5781)
+- [`crypto.base642bin`](../../docs/core_catalog/bindings/crypto.lm2#L5781)
 
   **Форма вызова [`sodium_base642bin`](../../docs/core_catalog/bindings/crypto.lm2#L5781):**
 
   ```lm2
-  crypto\libsodium\base642bin(input_bin input_bin_maxlen input_b64 input_b64_len input_ignore input_bin_len input_b64_end input_variant)
+  crypto.libsodium\base642bin(input_bin input_bin_maxlen input_b64 input_b64_len input_ignore input_bin_len input_b64_end input_variant)
   ```
 
   **Реализация C:** [codecs.c:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcodecs.c&lang=ru#line-276)
@@ -1786,12 +1786,12 @@
 
   [По теме: Как Base64 переносит binary data через текстовый канал](../read.html?doc=html/reading/base64.ru.md&lang=ru)
 
-- [`crypto\base64_encoded_len`](../../docs/core_catalog/bindings/crypto.lm2#L2404)
+- [`crypto.base64_encoded_len`](../../docs/core_catalog/bindings/crypto.lm2#L2404)
 
   **Форма вызова [`sodium_base64_encoded_len`](../../docs/core_catalog/bindings/crypto.lm2#L2404):**
 
   ```lm2
-  crypto\libsodium\base64_encoded_len(input_bin_len input_variant)
+  crypto.libsodium\base64_encoded_len(input_bin_len input_variant)
   ```
 
   **Реализация C:** [codecs.c:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcodecs.c&lang=ru#line-174)
@@ -1804,12 +1804,12 @@
 
   [По теме: Как Base64 переносит binary data через текстовый канал](../read.html?doc=html/reading/base64.ru.md&lang=ru)
 
-- [`crypto\bin2base64`](../../docs/core_catalog/bindings/crypto.lm2#L2323)
+- [`crypto.bin2base64`](../../docs/core_catalog/bindings/crypto.lm2#L2323)
 
   **Форма вызова [`sodium_bin2base64`](../../docs/core_catalog/bindings/crypto.lm2#L2323):**
 
   ```lm2
-  crypto\libsodium\bin2base64(input_b64 input_b64_maxlen input_bin input_bin_len input_variant)
+  crypto.libsodium\bin2base64(input_b64 input_b64_maxlen input_bin input_bin_len input_variant)
   ```
 
   **Реализация C:** [codecs.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcodecs.c&lang=ru#line-185)
@@ -1822,14 +1822,14 @@
 
   [По теме: Как Base64 переносит binary data через текстовый канал](../read.html?doc=html/reading/base64.ru.md&lang=ru)
 
-- [`crypto\bin2hex`](../../docs/core_catalog/bindings/crypto.lm2#L2305)
+- [`crypto.bin2hex`](../../docs/core_catalog/bindings/crypto.lm2#L2305)
 
   Получено из исходного кода CodesInChaos.
 
   **Форма вызова [`sodium_bin2hex`](../../docs/core_catalog/bindings/crypto.lm2#L2305):**
 
   ```lm2
-  crypto\libsodium\bin2hex(input_hex input_hex_maxlen input_bin input_bin_len)
+  crypto.libsodium\bin2hex(input_hex input_hex_maxlen input_bin input_bin_len)
   ```
 
   **Реализация C:** [codecs.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcodecs.c&lang=ru#line-15)
@@ -1842,12 +1842,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\bin2ip`](../../docs/core_catalog/bindings/crypto.lm2#L2574)
+- [`crypto.bin2ip`](../../docs/core_catalog/bindings/crypto.lm2#L2574)
 
   **Форма вызова [`sodium_bin2ip`](../../docs/core_catalog/bindings/crypto.lm2#L2574):**
 
   ```lm2
-  crypto\libsodium\bin2ip(input_ip input_ip_maxlen input_bin)
+  crypto.libsodium\bin2ip(input_ip input_ip_maxlen input_bin)
   ```
 
   **Реализация C:** [codecs.c:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcodecs.c&lang=ru#line-551)
@@ -1860,12 +1860,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\hex2bin`](../../docs/core_catalog/bindings/crypto.lm2#L5757)
+- [`crypto.hex2bin`](../../docs/core_catalog/bindings/crypto.lm2#L5757)
 
   **Форма вызова [`sodium_hex2bin`](../../docs/core_catalog/bindings/crypto.lm2#L5757):**
 
   ```lm2
-  crypto\libsodium\hex2bin(input_bin input_bin_maxlen input_hex input_hex_len input_ignore input_bin_len input_hex_end)
+  crypto.libsodium\hex2bin(input_bin input_bin_maxlen input_hex input_hex_len input_ignore input_bin_len input_hex_end)
   ```
 
   **Реализация C:** [codecs.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcodecs.c&lang=ru#line-42)
@@ -1878,12 +1878,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\ip2bin`](../../docs/core_catalog/bindings/crypto.lm2#L5735)
+- [`crypto.ip2bin`](../../docs/core_catalog/bindings/crypto.lm2#L5735)
 
   **Форма вызова [`sodium_ip2bin`](../../docs/core_catalog/bindings/crypto.lm2#L5735):**
 
   ```lm2
-  crypto\libsodium\ip2bin(input_bin input_ip input_ip_len_)
+  crypto.libsodium\ip2bin(input_bin input_ip input_ip_len_)
   ```
 
   **Реализация C:** [codecs.c:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcodecs.c&lang=ru#line-485)

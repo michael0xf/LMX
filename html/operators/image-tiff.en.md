@@ -6,7 +6,7 @@ TIFF images — the LibTIFF library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `image\tiff`.
+Group: `image.tiff`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -40,14 +40,14 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 | `TIFFReadRGBATile*`: `arg2`, `arg3`, `arg4` | Tile starting column, row and RGBA output array. |
 | `stop_on_error` | In Ext variants, stops decoding at the first error. |
 
-- [`image\tiff\TIFFReadRGBAImage`](../../docs/core_catalog/bindings/image.lm2#L78294)
+- [`image.tiff\TIFFReadRGBAImage`](../../docs/core_catalog/bindings/image.lm2#L78294)
 
   Read the specified image into an ABGR-format raster. Use bottom left origin for raster by default.
 
   **Call shape [`TIFFReadRGBAImage`](../../docs/core_catalog/bindings/image.lm2#L78294):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadRGBAImage(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+  image.tiff\libtiff\TIFFReadRGBAImage(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   **C implementation:** [tif_getimage.c:659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-659)
@@ -60,14 +60,14 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFReadRGBAImageOriented`](../../docs/core_catalog/bindings/image.lm2#L78329)
+- [`image.tiff\TIFFReadRGBAImageOriented`](../../docs/core_catalog/bindings/image.lm2#L78329)
 
   Read the specified image into an ABGR-format rastertaking in account specified orientation.
 
   **Call shape [`TIFFReadRGBAImageOriented`](../../docs/core_catalog/bindings/image.lm2#L78329):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadRGBAImageOriented(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
+  image.tiff\libtiff\TIFFReadRGBAImageOriented(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
   ```
 
   **C implementation:** [tif_getimage.c:634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-634)
@@ -80,14 +80,14 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFReadRGBAStrip`](../../docs/core_catalog/bindings/image.lm2#L78228)
+- [`image.tiff\TIFFReadRGBAStrip`](../../docs/core_catalog/bindings/image.lm2#L78228)
 
   Read a whole strip off data from the file, and convert to RGBA form. If this is the last strip, then it will only contain the portion of the strip that is actually within the image space. The result is organized in bottom to top form.
 
   **Call shape [`TIFFReadRGBAStrip`](../../docs/core_catalog/bindings/image.lm2#L78228):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadRGBAStrip(input_arg1 input_arg2 input_arg3)
+  image.tiff\libtiff\TIFFReadRGBAStrip(input_arg1 input_arg2 input_arg3)
   ```
 
   <a id="worked-capi_4c9231f42126911b"></a>
@@ -97,7 +97,7 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   ```lm2
   int:
-      observed := image\tiff\libtiff\TIFFReadRGBAStrip(inputTIFF1 inputUint32T2 inputUint32T3)
+      observed := image.tiff\libtiff\TIFFReadRGBAStrip(inputTIFF1 inputUint32T2 inputUint32T3)
       matches := observed = expected
   ```
 
@@ -113,12 +113,12 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFReadRGBAStripExt`](../../docs/core_catalog/bindings/image.lm2#L78244)
+- [`image.tiff\TIFFReadRGBAStripExt`](../../docs/core_catalog/bindings/image.lm2#L78244)
 
   **Call shape [`TIFFReadRGBAStripExt`](../../docs/core_catalog/bindings/image.lm2#L78244):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadRGBAStripExt(input_arg1 input_arg2 input_arg3 input_stop_on_error)
+  image.tiff\libtiff\TIFFReadRGBAStripExt(input_arg1 input_arg2 input_arg3 input_stop_on_error)
   ```
 
   **C implementation:** [tif_getimage.c:3432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-3432)
@@ -131,14 +131,14 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFReadRGBATile`](../../docs/core_catalog/bindings/image.lm2#L78276)
+- [`image.tiff\TIFFReadRGBATile`](../../docs/core_catalog/bindings/image.lm2#L78276)
 
   Read a whole tile off data from the file, and convert to RGBA form. The returned RGBA data is organized from bottom to top of tile, and may include zeroed areas if the tile extends off the image.
 
   **Call shape [`TIFFReadRGBATile`](../../docs/core_catalog/bindings/image.lm2#L78276):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadRGBATile(input_arg1 input_arg2 input_arg3 input_arg4)
+  image.tiff\libtiff\TIFFReadRGBATile(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [tif_getimage.c:3501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-3501)
@@ -151,12 +151,12 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFReadRGBATileExt`](../../docs/core_catalog/bindings/image.lm2#L78310)
+- [`image.tiff\TIFFReadRGBATileExt`](../../docs/core_catalog/bindings/image.lm2#L78310)
 
   **Call shape [`TIFFReadRGBATileExt`](../../docs/core_catalog/bindings/image.lm2#L78310):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadRGBATileExt(input_arg1 input_arg2 input_arg3 input_arg4 input_stop_on_error)
+  image.tiff\libtiff\TIFFReadRGBATileExt(input_arg1 input_arg2 input_arg3 input_arg4 input_stop_on_error)
   ```
 
   **C implementation:** [tif_getimage.c:3507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-3507)
@@ -180,14 +180,14 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 | `tile`; `x`, `y`, `z`, `s` | Tile index, or its origin and sample-plane index for planar channel storage. |
 | `buf`, `size` | Output storage and byte limit. ReadEncodedTile decodes the tile; ReadRawTile reads its stored bytes. |
 
-- [`image\tiff\TIFFIsTiled`](../../docs/core_catalog/bindings/image.lm2#L78763)
+- [`image.tiff\TIFFIsTiled`](../../docs/core_catalog/bindings/image.lm2#L78763)
 
   Return nonzero if file is organized in tiles; zero if organized as strips.
 
   **Call shape [`TIFFIsTiled`](../../docs/core_catalog/bindings/image.lm2#L78763):**
 
   ```lm2
-  image\tiff\libtiff\TIFFIsTiled(input_arg1)
+  image.tiff\libtiff\TIFFIsTiled(input_arg1)
   ```
 
   <a id="worked-capi_79772dcd77b41f63"></a>
@@ -196,7 +196,7 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
   Record the answer from `TIFFIsTiled` and count true results.
 
   ```lm2
-  int: matches := 0, flag := image\tiff\libtiff\TIFFIsTiled(inputTIFF1)
+  int: matches := 0, flag := image.tiff\libtiff\TIFFIsTiled(inputTIFF1)
   if: flag
       matches += 1
   ```
@@ -213,14 +213,14 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFReadEncodedTile`](../../docs/core_catalog/bindings/image.lm2#L78128)
+- [`image.tiff\TIFFReadEncodedTile`](../../docs/core_catalog/bindings/image.lm2#L78128)
 
   Read a tile of data and decompress the specified amount into the user-supplied buffer.
 
   **Call shape [`TIFFReadEncodedTile`](../../docs/core_catalog/bindings/image.lm2#L78128):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadEncodedTile(input_tif input_tile input_buf input_size)
+  image.tiff\libtiff\TIFFReadEncodedTile(input_tif input_tile input_buf input_size)
   ```
 
   **C implementation:** [tif_read.c:1039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_read.c&lang=en#line-1039)
@@ -233,14 +233,14 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFReadRawTile`](../../docs/core_catalog/bindings/image.lm2#L78137)
+- [`image.tiff\TIFFReadRawTile`](../../docs/core_catalog/bindings/image.lm2#L78137)
 
   Read a tile of data from the file.
 
   **Call shape [`TIFFReadRawTile`](../../docs/core_catalog/bindings/image.lm2#L78137):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadRawTile(input_tif input_tile input_buf input_size)
+  image.tiff\libtiff\TIFFReadRawTile(input_tif input_tile input_buf input_size)
   ```
 
   **C implementation:** [tif_read.c:1260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_read.c&lang=en#line-1260)
@@ -253,14 +253,14 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFReadTile`](../../docs/core_catalog/bindings/image.lm2#L77802)
+- [`image.tiff\TIFFReadTile`](../../docs/core_catalog/bindings/image.lm2#L77802)
 
   Read and decompress a tile of data. The tile is selected by the (x,y,z,s) coordinates.
 
   **Call shape [`TIFFReadTile`](../../docs/core_catalog/bindings/image.lm2#L77802):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadTile(input_tif input_buf input_x input_y input_z input_s)
+  image.tiff\libtiff\TIFFReadTile(input_tif input_buf input_x input_y input_z input_s)
   ```
 
   **C implementation:** [tif_read.c:1026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_read.c&lang=en#line-1026)
@@ -284,14 +284,14 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 | `strip` | Image strip index. |
 | `buf`, `size` | Output buffer and byte limit. Encoded decodes a strip; Raw returns stored bytes. |
 
-- [`image\tiff\TIFFReadEncodedStrip`](../../docs/core_catalog/bindings/image.lm2#L78078)
+- [`image.tiff\TIFFReadEncodedStrip`](../../docs/core_catalog/bindings/image.lm2#L78078)
 
   Read a strip of data and decompress the specified amount into the user-supplied buffer.
 
   **Call shape [`TIFFReadEncodedStrip`](../../docs/core_catalog/bindings/image.lm2#L78078):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadEncodedStrip(input_tif input_strip input_buf input_size)
+  image.tiff\libtiff\TIFFReadEncodedStrip(input_tif input_strip input_buf input_size)
   ```
 
   **C implementation:** [tif_read.c:570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_read.c&lang=en#line-570)
@@ -304,14 +304,14 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFReadRawStrip`](../../docs/core_catalog/bindings/image.lm2#L78087)
+- [`image.tiff\TIFFReadRawStrip`](../../docs/core_catalog/bindings/image.lm2#L78087)
 
   Read a strip of data from the file.
 
   **Call shape [`TIFFReadRawStrip`](../../docs/core_catalog/bindings/image.lm2#L78087):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadRawStrip(input_tif input_strip input_buf input_size)
+  image.tiff\libtiff\TIFFReadRawStrip(input_tif input_strip input_buf input_size)
   ```
 
   <a id="worked-capi_0a2a4603f90c33ba"></a>
@@ -321,13 +321,13 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   ```lm2
   ReadTIFFReadRawStrip:
-      tif :@image\tiff\libtiff\TIFF
+      tif :@image.tiff\libtiff\TIFF
       strip :uint32_t
       buf :@
-      size :image\tiff\libtiff\tmsize_t
-      return: image\tiff\libtiff\tmsize_t
+      size :image.tiff\libtiff\tmsize_t
+      return: image.tiff\libtiff\tmsize_t
       run:
-          return: image\tiff\libtiff\TIFFReadRawStrip(tif strip buf size)
+          return: image.tiff\libtiff\TIFFReadRawStrip(tif strip buf size)
   ```
 
   Calling `run` yields a `tmsize_t` value that another method of the same input type can receive.
@@ -354,14 +354,14 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 | `bp`, `size` | TIFF input work buffer and byte capacity. |
 | `strile`, `inbuf`, `insize`, `outbuf`, `outsize` | Strip/tile index, encoded input and decoding output buffer; both sizes are bytes. |
 
-- [`image\tiff\TIFFGetReadProc`](../../docs/core_catalog/bindings/image.lm2#L78623)
+- [`image.tiff\TIFFGetReadProc`](../../docs/core_catalog/bindings/image.lm2#L78623)
 
   Return pointer to file read method.
 
   **Call shape [`TIFFGetReadProc`](../../docs/core_catalog/bindings/image.lm2#L78623):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetReadProc(input_arg1)
+  image.tiff\libtiff\TIFFGetReadProc(input_arg1)
   ```
 
   **C implementation:** [tif_open.c:919](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-919)
@@ -374,12 +374,12 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFRasterScanlineSize`](../../docs/core_catalog/bindings/image.lm2#L78911)
+- [`image.tiff\TIFFRasterScanlineSize`](../../docs/core_catalog/bindings/image.lm2#L78911)
 
   **Call shape [`TIFFRasterScanlineSize`](../../docs/core_catalog/bindings/image.lm2#L78911):**
 
   ```lm2
-  image\tiff\libtiff\TIFFRasterScanlineSize(input_tif)
+  image.tiff\libtiff\TIFFRasterScanlineSize(input_tif)
   ```
 
   <a id="worked-capi_3d3392e9d73b2725"></a>
@@ -389,10 +389,10 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   ```lm2
   ReadTIFFRasterScanlineSize:
-      tif :@image\tiff\libtiff\TIFF
-      return: image\tiff\libtiff\tmsize_t
+      tif :@image.tiff\libtiff\TIFF
+      return: image.tiff\libtiff\tmsize_t
       run:
-          return: image\tiff\libtiff\TIFFRasterScanlineSize(tif)
+          return: image.tiff\libtiff\TIFFRasterScanlineSize(tif)
   ```
 
   Calling `run` yields a `tmsize_t` value that another method of the same input type can receive.
@@ -407,14 +407,14 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFRasterScanlineSize64`](../../docs/core_catalog/bindings/image.lm2#L78957)
+- [`image.tiff\TIFFRasterScanlineSize64`](../../docs/core_catalog/bindings/image.lm2#L78957)
 
   Return the number of bytes required to store a complete decoded and packed raster scanline (as opposed to the I/O size returned by TIFFScanlineSize which may be less if data is store as separate planes).
 
   **Call shape [`TIFFRasterScanlineSize64`](../../docs/core_catalog/bindings/image.lm2#L78957):**
 
   ```lm2
-  image\tiff\libtiff\TIFFRasterScanlineSize64(input_tif)
+  image.tiff\libtiff\TIFFRasterScanlineSize64(input_tif)
   ```
 
   **C implementation:** [tif_strip.c:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-391)
@@ -427,14 +427,14 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFReadBufferSetup`](../../docs/core_catalog/bindings/image.lm2#L77751)
+- [`image.tiff\TIFFReadBufferSetup`](../../docs/core_catalog/bindings/image.lm2#L77751)
 
   Setup the raw data buffer in preparation for reading a strip of raw data. If the buffer is specified as zero, then a buffer of appropriate size is allocated by the library. Otherwise, the client must guarantee that the buffer is large enough to hold any individual strip of raw data.
 
   **Call shape [`TIFFReadBufferSetup`](../../docs/core_catalog/bindings/image.lm2#L77751):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadBufferSetup(input_tif input_bp input_size)
+  image.tiff\libtiff\TIFFReadBufferSetup(input_tif input_bp input_size)
   ```
 
   **C implementation:** [tif_read.c:1486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_read.c&lang=en#line-1486)
@@ -447,14 +447,14 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFReadFromUserBuffer`](../../docs/core_catalog/bindings/image.lm2#L78188)
+- [`image.tiff\TIFFReadFromUserBuffer`](../../docs/core_catalog/bindings/image.lm2#L78188)
 
   Use the provided input buffer (inbuf, insize) and decompress it into (outbuf, outsize). This function replaces the use of TIFFReadEncodedStrip()/TIFFReadEncodedTile() when the user can provide the buffer for the input data, for example when he wants to avoid libtiff to read the strile offset/count values from the [Strip|Tile][Offsets/ByteCounts] array. inbuf content must be writable (if bit reversal is needed) Returns 1 in case of success, 0 otherwise.
 
   **Call shape [`TIFFReadFromUserBuffer`](../../docs/core_catalog/bindings/image.lm2#L78188):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadFromUserBuffer(input_tif input_strile input_inbuf input_insize input_outbuf input_outsize)
+  image.tiff\libtiff\TIFFReadFromUserBuffer(input_tif input_strile input_inbuf input_insize input_outbuf input_outsize)
   ```
 
   **C implementation:** [tif_read.c:1661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_read.c&lang=en#line-1661)
@@ -467,12 +467,12 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFReadScanline`](../../docs/core_catalog/bindings/image.lm2#L77775)
+- [`image.tiff\TIFFReadScanline`](../../docs/core_catalog/bindings/image.lm2#L77775)
 
   **Call shape [`TIFFReadScanline`](../../docs/core_catalog/bindings/image.lm2#L77775):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadScanline(input_tif input_buf input_row input_sample)
+  image.tiff\libtiff\TIFFReadScanline(input_tif input_buf input_row input_sample)
   ```
 
   **C implementation:** [tif_read.c:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_read.c&lang=en#line-489)
@@ -501,12 +501,12 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
           file :@Standard\File Standard\fopen("pixels.tif", "wb")
           Standard\assert(file != 0 && Standard\fwrite(@(TiffScanlineFixture\bytes[0]), 1, 124, file) = 124)
           Standard\assert(Standard\fclose(file) = 0)
-          tiffImage :@image\tiff\libtiff\TIFF image\tiff\TIFFOpen("pixels.tif", "r")
+          tiffImage :@image.tiff\libtiff\TIFF image.tiff\TIFFOpen("pixels.tif", "r")
           pixels :[2]uint8_t
-          Standard\assert(tiffImage != 0 && image\tiff\TIFFScanlineSize(tiffImage) = 2)
-          Standard\assert(image\tiff\TIFFReadScanline(tiffImage, @pixels[0], 0, 0) = 1)
+          Standard\assert(tiffImage != 0 && image.tiff\TIFFScanlineSize(tiffImage) = 2)
+          Standard\assert(image.tiff\TIFFReadScanline(tiffImage, @pixels[0], 0, 0) = 1)
           Standard\assert(pixels[0] = 0 && pixels[1] = 255)
-          image\tiff\TIFFClose(tiffImage)
+          image.tiff\TIFFClose(tiffImage)
           Standard\assert(Standard\remove("pixels.tif") = 0)
           Standard\puts("TIFF grayscale row: 0, 255")
           return: 0
@@ -527,14 +527,14 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 | `diroff` | Directory byte offset in the file. TIFFReadDirectory advances to the next directory. |
 | `infoarray` | Allowed-tag description for a custom directory. |
 
-- [`image\tiff\TIFFReadCustomDirectory`](../../docs/core_catalog/bindings/image.lm2#L77932)
+- [`image.tiff\TIFFReadCustomDirectory`](../../docs/core_catalog/bindings/image.lm2#L77932)
 
   Read custom directory from the arbitrary offset. The code is very similar to TIFFReadDirectory().
 
   **Call shape [`TIFFReadCustomDirectory`](../../docs/core_catalog/bindings/image.lm2#L77932):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadCustomDirectory(input_tif input_diroff input_infoarray)
+  image.tiff\libtiff\TIFFReadCustomDirectory(input_tif input_diroff input_infoarray)
   ```
 
   **C implementation:** [tif_dirread.c:5374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirread.c&lang=en#line-5374)
@@ -547,14 +547,14 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFReadDirectory`](../../docs/core_catalog/bindings/image.lm2#L78902)
+- [`image.tiff\TIFFReadDirectory`](../../docs/core_catalog/bindings/image.lm2#L78902)
 
   Read the next TIFF directory from a file and convert it to the internal format. We read directories sequentially.
 
   **Call shape [`TIFFReadDirectory`](../../docs/core_catalog/bindings/image.lm2#L78902):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadDirectory(input_tif)
+  image.tiff\libtiff\TIFFReadDirectory(input_tif)
   ```
 
   <a id="worked-capi_e9f0444ab9f7c29e"></a>
@@ -563,7 +563,7 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
   Compare the result of `TIFFReadDirectory` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := image\tiff\libtiff\TIFFReadDirectory(tif), matches := observed = expected
+  int: observed := image.tiff\libtiff\TIFFReadDirectory(tif), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -578,14 +578,14 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFReadEXIFDirectory`](../../docs/core_catalog/bindings/image.lm2#L77898)
+- [`image.tiff\TIFFReadEXIFDirectory`](../../docs/core_catalog/bindings/image.lm2#L77898)
 
   EXIF is important special case of custom IFD, so we have a special function to read it.
 
   **Call shape [`TIFFReadEXIFDirectory`](../../docs/core_catalog/bindings/image.lm2#L77898):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadEXIFDirectory(input_tif input_diroff)
+  image.tiff\libtiff\TIFFReadEXIFDirectory(input_tif input_diroff)
   ```
 
   **C implementation:** [tif_dirread.c:5560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirread.c&lang=en#line-5560)
@@ -598,14 +598,14 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFReadGPSDirectory`](../../docs/core_catalog/bindings/image.lm2#L77905)
+- [`image.tiff\TIFFReadGPSDirectory`](../../docs/core_catalog/bindings/image.lm2#L77905)
 
   --: EXIF-GPS custom directory reading as another special case of custom IFD.
 
   **Call shape [`TIFFReadGPSDirectory`](../../docs/core_catalog/bindings/image.lm2#L77905):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadGPSDirectory(input_tif input_diroff)
+  image.tiff\libtiff\TIFFReadGPSDirectory(input_tif input_diroff)
   ```
 
   **C implementation:** [tif_dirread.c:5568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirread.c&lang=en#line-5568)
@@ -628,12 +628,12 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 | `arg1`, `arg2` | Output chromaticity coordinates u′ and v′. |
 | `arg3` | Packed chromaticity index to decode. |
 
-- [`image\tiff\uv_decode`](../../docs/core_catalog/bindings/image.lm2#L78428)
+- [`image.tiff\uv_decode`](../../docs/core_catalog/bindings/image.lm2#L78428)
 
   **Call shape [`uv_decode`](../../docs/core_catalog/bindings/image.lm2#L78428):**
 
   ```lm2
-  image\tiff\libtiff\uv_decode(input_arg1 input_arg2 input_arg3)
+  image.tiff\libtiff\uv_decode(input_arg1 input_arg2 input_arg3)
   ```
 
   <a id="worked-capi_1487229d27c7dc59"></a>
@@ -643,7 +643,7 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   ```lm2
   int:
-      observed := image\tiff\libtiff\uv_decode(inputDouble1 inputDouble2 inputInt3)
+      observed := image.tiff\libtiff\uv_decode(inputDouble1 inputDouble2 inputInt3)
       matches := observed = expected
   ```
 
@@ -675,14 +675,14 @@ Before writing, set dimensions, sample types and data organization through tags.
 | `tile`; `x`, `y`, `z`, `s` | Tile index, or coordinates and sample-plane index. |
 | `data`, `cc`; `buf` | Input storage and byte count. WriteEncodedTile compresses samples; WriteRawTile writes already encoded bytes; WriteTile takes a full tile of samples. |
 
-- [`image\tiff\TIFFWriteEncodedTile`](../../docs/core_catalog/bindings/image.lm2#L78155)
+- [`image.tiff\TIFFWriteEncodedTile`](../../docs/core_catalog/bindings/image.lm2#L78155)
 
   Encode the supplied data and write it to the specified tile. There must be space for the data. The function clamps individual writes to a tile to the tile size, but does not (and can not) check that multiple writes to the same tile do not write more than tile size data.
 
   **Call shape [`TIFFWriteEncodedTile`](../../docs/core_catalog/bindings/image.lm2#L78155):**
 
   ```lm2
-  image\tiff\libtiff\TIFFWriteEncodedTile(input_tif input_tile input_data input_cc)
+  image.tiff\libtiff\TIFFWriteEncodedTile(input_tif input_tile input_data input_cc)
   ```
 
   <details>
@@ -704,14 +704,14 @@ Before writing, set dimensions, sample types and data organization through tags.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFWriteRawTile`](../../docs/core_catalog/bindings/image.lm2#L78165)
+- [`image.tiff\TIFFWriteRawTile`](../../docs/core_catalog/bindings/image.lm2#L78165)
 
   Write the supplied data to the specified strip. There must be space for the data; we don't check if strips overlap!
 
   **Call shape [`TIFFWriteRawTile`](../../docs/core_catalog/bindings/image.lm2#L78165):**
 
   ```lm2
-  image\tiff\libtiff\TIFFWriteRawTile(input_tif input_tile input_data input_cc)
+  image.tiff\libtiff\TIFFWriteRawTile(input_tif input_tile input_data input_cc)
   ```
 
   <a id="worked-capi_9c328cc646a8e45b"></a>
@@ -721,13 +721,13 @@ Before writing, set dimensions, sample types and data organization through tags.
 
   ```lm2
   ReadTIFFWriteRawTile:
-      tif :@image\tiff\libtiff\TIFF
+      tif :@image.tiff\libtiff\TIFF
       tile :uint32_t
       data :@
-      cc :image\tiff\libtiff\tmsize_t
-      return: image\tiff\libtiff\tmsize_t
+      cc :image.tiff\libtiff\tmsize_t
+      return: image.tiff\libtiff\tmsize_t
       run:
-          return: image\tiff\libtiff\TIFFWriteRawTile(tif tile data cc)
+          return: image.tiff\libtiff\TIFFWriteRawTile(tif tile data cc)
   ```
 
   Calling `run` yields a `tmsize_t` value that another method of the same input type can receive.
@@ -751,14 +751,14 @@ Before writing, set dimensions, sample types and data organization through tags.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFWriteTile`](../../docs/core_catalog/bindings/image.lm2#L77813)
+- [`image.tiff\TIFFWriteTile`](../../docs/core_catalog/bindings/image.lm2#L77813)
 
   Write and compress a tile of data. The tile is selected by the (x,y,z,s) coordinates.
 
   **Call shape [`TIFFWriteTile`](../../docs/core_catalog/bindings/image.lm2#L77813):**
 
   ```lm2
-  image\tiff\libtiff\TIFFWriteTile(input_tif input_buf input_x input_y input_z input_s)
+  image.tiff\libtiff\TIFFWriteTile(input_tif input_buf input_x input_y input_z input_s)
   ```
 
   **C implementation:** [tif_write.c:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=en#line-421)
@@ -782,14 +782,14 @@ Before writing, set dimensions, sample types and data organization through tags.
 | `strip` | Strip index to write. |
 | `data`, `cc` | Input storage and byte count. Encoded compresses samples; Raw writes already encoded data. |
 
-- [`image\tiff\TIFFWriteEncodedStrip`](../../docs/core_catalog/bindings/image.lm2#L78103)
+- [`image.tiff\TIFFWriteEncodedStrip`](../../docs/core_catalog/bindings/image.lm2#L78103)
 
   Encode the supplied data and write it to the specified strip.
 
   **Call shape [`TIFFWriteEncodedStrip`](../../docs/core_catalog/bindings/image.lm2#L78103):**
 
   ```lm2
-  image\tiff\libtiff\TIFFWriteEncodedStrip(input_tif input_strip input_data input_cc)
+  image.tiff\libtiff\TIFFWriteEncodedStrip(input_tif input_strip input_data input_cc)
   ```
 
   <details>
@@ -809,14 +809,14 @@ Before writing, set dimensions, sample types and data organization through tags.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFWriteRawStrip`](../../docs/core_catalog/bindings/image.lm2#L78112)
+- [`image.tiff\TIFFWriteRawStrip`](../../docs/core_catalog/bindings/image.lm2#L78112)
 
   Write the supplied data to the specified strip.
 
   **Call shape [`TIFFWriteRawStrip`](../../docs/core_catalog/bindings/image.lm2#L78112):**
 
   ```lm2
-  image\tiff\libtiff\TIFFWriteRawStrip(input_tif input_strip input_data input_cc)
+  image.tiff\libtiff\TIFFWriteRawStrip(input_tif input_strip input_data input_cc)
   ```
 
   <a id="worked-capi_dcf0dd20aa8c5a8c"></a>
@@ -826,13 +826,13 @@ Before writing, set dimensions, sample types and data organization through tags.
 
   ```lm2
   ReadTIFFWriteRawStrip:
-      tif :@image\tiff\libtiff\TIFF
+      tif :@image.tiff\libtiff\TIFF
       strip :uint32_t
       data :@
-      cc :image\tiff\libtiff\tmsize_t
-      return: image\tiff\libtiff\tmsize_t
+      cc :image.tiff\libtiff\tmsize_t
+      return: image.tiff\libtiff\tmsize_t
       run:
-          return: image\tiff\libtiff\TIFFWriteRawStrip(tif strip data cc)
+          return: image.tiff\libtiff\TIFFWriteRawStrip(tif strip data cc)
   ```
 
   Calling `run` yields a `tmsize_t` value that another method of the same input type can receive.
@@ -865,14 +865,14 @@ Before writing, set dimensions, sample types and data organization through tags.
 | `buf`, `row`, `sample` | Input scanline samples, row index and sample-plane index. |
 | `bp`, `size` | TIFF output work buffer and byte capacity. |
 
-- [`image\tiff\TIFFGetWriteProc`](../../docs/core_catalog/bindings/image.lm2#L78629)
+- [`image.tiff\TIFFGetWriteProc`](../../docs/core_catalog/bindings/image.lm2#L78629)
 
   Return pointer to file write method.
 
   **Call shape [`TIFFGetWriteProc`](../../docs/core_catalog/bindings/image.lm2#L78629):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetWriteProc(input_arg1)
+  image.tiff\libtiff\TIFFGetWriteProc(input_arg1)
   ```
 
   <a id="worked-capi_d7db1f3e93a3fddb"></a>
@@ -882,10 +882,10 @@ Before writing, set dimensions, sample types and data organization through tags.
 
   ```lm2
   ReadTIFFGetWriteProc:
-      inputTIFF1 :@image\tiff\libtiff\TIFF
-      return: image\tiff\libtiff\TIFFReadWriteProc
+      inputTIFF1 :@image.tiff\libtiff\TIFF
+      return: image.tiff\libtiff\TIFFReadWriteProc
       run:
-          return: image\tiff\libtiff\TIFFGetWriteProc(inputTIFF1)
+          return: image.tiff\libtiff\TIFFGetWriteProc(inputTIFF1)
   ```
 
   Calling `run` yields a `TIFFReadWriteProc` value that another method of the same input type can receive.
@@ -900,14 +900,14 @@ Before writing, set dimensions, sample types and data organization through tags.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFWriteBufferSetup`](../../docs/core_catalog/bindings/image.lm2#L77759)
+- [`image.tiff\TIFFWriteBufferSetup`](../../docs/core_catalog/bindings/image.lm2#L77759)
 
   Setup the raw data buffer used for encoding.
 
   **Call shape [`TIFFWriteBufferSetup`](../../docs/core_catalog/bindings/image.lm2#L77759):**
 
   ```lm2
-  image\tiff\libtiff\TIFFWriteBufferSetup(input_tif input_bp input_size)
+  image.tiff\libtiff\TIFFWriteBufferSetup(input_tif input_bp input_size)
   ```
 
   **C implementation:** [tif_write.c:713](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=en#line-713)
@@ -920,12 +920,12 @@ Before writing, set dimensions, sample types and data organization through tags.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFWriteScanline`](../../docs/core_catalog/bindings/image.lm2#L77783)
+- [`image.tiff\TIFFWriteScanline`](../../docs/core_catalog/bindings/image.lm2#L77783)
 
   **Call shape [`TIFFWriteScanline`](../../docs/core_catalog/bindings/image.lm2#L77783):**
 
   ```lm2
-  image\tiff\libtiff\TIFFWriteScanline(input_tif input_buf input_row input_sample)
+  image.tiff\libtiff\TIFFWriteScanline(input_tif input_buf input_row input_sample)
   ```
 
   **C implementation:** [tif_write.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=en#line-47)
@@ -948,14 +948,14 @@ Before writing, set dimensions, sample types and data organization through tags.
 | `arg1` | Open TIFF file with a prepared current directory. |
 | `TIFFWriteCustomDirectory`: `arg2` | Output storage for the written directory’s file offset. |
 
-- [`image\tiff\TIFFRewriteDirectory`](../../docs/core_catalog/bindings/image.lm2#L78783)
+- [`image.tiff\TIFFRewriteDirectory`](../../docs/core_catalog/bindings/image.lm2#L78783)
 
   Similar to TIFFWriteDirectory(), but if the directory has already been written once, it is relocated to the end of the file, in case it has changed in size. Note that this will result in the loss of the previously used directory space.
 
   **Call shape [`TIFFRewriteDirectory`](../../docs/core_catalog/bindings/image.lm2#L78783):**
 
   ```lm2
-  image\tiff\libtiff\TIFFRewriteDirectory(input_arg1)
+  image.tiff\libtiff\TIFFRewriteDirectory(input_arg1)
   ```
 
   **C implementation:** [tif_dirwrite.c:482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirwrite.c&lang=en#line-482)
@@ -968,12 +968,12 @@ Before writing, set dimensions, sample types and data organization through tags.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFWriteCustomDirectory`](../../docs/core_catalog/bindings/image.lm2#L77851)
+- [`image.tiff\TIFFWriteCustomDirectory`](../../docs/core_catalog/bindings/image.lm2#L77851)
 
   **Call shape [`TIFFWriteCustomDirectory`](../../docs/core_catalog/bindings/image.lm2#L77851):**
 
   ```lm2
-  image\tiff\libtiff\TIFFWriteCustomDirectory(input_arg1 input_arg2)
+  image.tiff\libtiff\TIFFWriteCustomDirectory(input_arg1 input_arg2)
   ```
 
   **C implementation:** [tif_dirwrite.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirwrite.c&lang=en#line-303)
@@ -986,14 +986,14 @@ Before writing, set dimensions, sample types and data organization through tags.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFWriteDirectory`](../../docs/core_catalog/bindings/image.lm2#L78795)
+- [`image.tiff\TIFFWriteDirectory`](../../docs/core_catalog/bindings/image.lm2#L78795)
 
   Write the contents of the current directory to the specified file. This routine doesn't handle overwriting a directory with auxiliary storage that's been changed.
 
   **Call shape [`TIFFWriteDirectory`](../../docs/core_catalog/bindings/image.lm2#L78795):**
 
   ```lm2
-  image\tiff\libtiff\TIFFWriteDirectory(input_arg1)
+  image.tiff\libtiff\TIFFWriteDirectory(input_arg1)
   ```
 
   <a id="worked-capi_a919531025ef3d06"></a>
@@ -1003,7 +1003,7 @@ Before writing, set dimensions, sample types and data organization through tags.
 
   ```lm2
   int:
-      observed := image\tiff\libtiff\TIFFWriteDirectory(inputTIFF1)
+      observed := image.tiff\libtiff\TIFFWriteDirectory(inputTIFF1)
       matches := observed = expected
   ```
 
@@ -1030,14 +1030,14 @@ Before writing, set dimensions, sample types and data organization through tags.
 | `off` | New write offset in file bytes. |
 | `TIFFWriteCheck`: `arg1`, `arg2`, `arg3` | TIFF file, tiled-writing flag and module name for diagnostics. |
 
-- [`image\tiff\TIFFFlush`](../../docs/core_catalog/bindings/image.lm2#L78889)
+- [`image.tiff\TIFFFlush`](../../docs/core_catalog/bindings/image.lm2#L78889)
 
   TIFF Library.
 
   **Call shape [`TIFFFlush`](../../docs/core_catalog/bindings/image.lm2#L78889):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFlush(input_tif)
+  image.tiff\libtiff\TIFFFlush(input_tif)
   ```
 
   <a id="worked-capi_f6195af5dbe83e48"></a>
@@ -1046,7 +1046,7 @@ Before writing, set dimensions, sample types and data organization through tags.
   Compare the result of `TIFFFlush` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := image\tiff\libtiff\TIFFFlush(tif), matches := observed = expected
+  int: observed := image.tiff\libtiff\TIFFFlush(tif), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1061,14 +1061,14 @@ Before writing, set dimensions, sample types and data organization through tags.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFFlushData`](../../docs/core_catalog/bindings/image.lm2#L78895)
+- [`image.tiff\TIFFFlushData`](../../docs/core_catalog/bindings/image.lm2#L78895)
 
   Flush buffered data to the file.
 
   **Call shape [`TIFFFlushData`](../../docs/core_catalog/bindings/image.lm2#L78895):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFlushData(input_tif)
+  image.tiff\libtiff\TIFFFlushData(input_tif)
   ```
 
   <details>
@@ -1092,14 +1092,14 @@ Before writing, set dimensions, sample types and data organization through tags.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFSetWriteOffset`](../../docs/core_catalog/bindings/image.lm2#L77917)
+- [`image.tiff\TIFFSetWriteOffset`](../../docs/core_catalog/bindings/image.lm2#L77917)
 
   Set the current write offset. This should only be used to set the offset to a known previous location (very carefully), or to 0 so that the next write gets appended to the end of the file.
 
   **Call shape [`TIFFSetWriteOffset`](../../docs/core_catalog/bindings/image.lm2#L77917):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetWriteOffset(input_tif input_off)
+  image.tiff\libtiff\TIFFSetWriteOffset(input_tif input_off)
   ```
 
   **C implementation:** [tif_write.c:1022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=en#line-1022)
@@ -1112,14 +1112,14 @@ Before writing, set dimensions, sample types and data organization through tags.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFWriteCheck`](../../docs/core_catalog/bindings/image.lm2#L77707)
+- [`image.tiff\TIFFWriteCheck`](../../docs/core_catalog/bindings/image.lm2#L77707)
 
   Verify file is writable and that the directory information is setup properly. In doing the latter we also "freeze" the state of the directory so that important information is not changed.
 
   **Call shape [`TIFFWriteCheck`](../../docs/core_catalog/bindings/image.lm2#L77707):**
 
   ```lm2
-  image\tiff\libtiff\TIFFWriteCheck(input_arg1 input_arg2 input_arg3)
+  image.tiff\libtiff\TIFFWriteCheck(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [tif_write.c:641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=en#line-641)
@@ -1142,12 +1142,12 @@ Before writing, set dimensions, sample types and data organization through tags.
 | `arg1`, `arg2` | Input chromaticity coordinates u′ and v′. |
 | `arg3` | Quantization mode: SGILOGENCODE_NODITHER or a dithering mode. The method returns a packed chromaticity index. |
 
-- [`image\tiff\uv_encode`](../../docs/core_catalog/bindings/image.lm2#L77373)
+- [`image.tiff\uv_encode`](../../docs/core_catalog/bindings/image.lm2#L77373)
 
   **Call shape [`uv_encode`](../../docs/core_catalog/bindings/image.lm2#L77373):**
 
   ```lm2
-  image\tiff\libtiff\uv_encode(input_arg1 input_arg2 input_arg3)
+  image.tiff\libtiff\uv_encode(input_arg1 input_arg2 input_arg3)
   ```
 
   <a id="worked-capi_1d060f56690b4b9b"></a>
@@ -1157,7 +1157,7 @@ Before writing, set dimensions, sample types and data organization through tags.
 
   ```lm2
   int:
-      observed := image\tiff\libtiff\uv_encode(inputDouble1 inputDouble2 inputInt3)
+      observed := image.tiff\libtiff\uv_encode(inputDouble1 inputDouble2 inputInt3)
       matches := observed = expected
   ```
 
@@ -1195,14 +1195,14 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 | `TIFFAccessTagMethods`/`TIFFGetTagList*`: `arg1`; `tag_index` | TIFF file; tag_index selects an entry in the extra-tag list. |
 | `opts`, `warn_about_unknown_tags` | Open options and whether unknown tags generate warnings. |
 
-- [`image\tiff\TIFFAccessTagMethods`](../../docs/core_catalog/bindings/image.lm2#L78806)
+- [`image.tiff\TIFFAccessTagMethods`](../../docs/core_catalog/bindings/image.lm2#L78806)
 
   * This provides read/write access to the TIFFTagMethods within the TIFF * structure to application code without giving access to the private * TIFF structure.
 
   **Call shape [`TIFFAccessTagMethods`](../../docs/core_catalog/bindings/image.lm2#L78806):**
 
   ```lm2
-  image\tiff\libtiff\TIFFAccessTagMethods(input_arg1)
+  image.tiff\libtiff\TIFFAccessTagMethods(input_arg1)
   ```
 
   **C implementation:** [tif_extension.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_extension.c&lang=en#line-58)
@@ -1215,12 +1215,12 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFFieldDataType`](../../docs/core_catalog/bindings/image.lm2#L79038)
+- [`image.tiff\TIFFFieldDataType`](../../docs/core_catalog/bindings/image.lm2#L79038)
 
   **Call shape [`TIFFFieldDataType`](../../docs/core_catalog/bindings/image.lm2#L79038):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFieldDataType(input_arg1)
+  image.tiff\libtiff\TIFFFieldDataType(input_arg1)
   ```
 
   **C implementation:** [tif_dirinfo.c:959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-959)
@@ -1233,12 +1233,12 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFFieldIsAnonymous`](../../docs/core_catalog/bindings/image.lm2#L79056)
+- [`image.tiff\TIFFFieldIsAnonymous`](../../docs/core_catalog/bindings/image.lm2#L79056)
 
   **Call shape [`TIFFFieldIsAnonymous`](../../docs/core_catalog/bindings/image.lm2#L79056):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFieldIsAnonymous(input_arg1)
+  image.tiff\libtiff\TIFFFieldIsAnonymous(input_arg1)
   ```
 
   **C implementation:** [tif_dirinfo.c:967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-967)
@@ -1251,12 +1251,12 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFFieldName`](../../docs/core_catalog/bindings/image.lm2#L79047)
+- [`image.tiff\TIFFFieldName`](../../docs/core_catalog/bindings/image.lm2#L79047)
 
   **Call shape [`TIFFFieldName`](../../docs/core_catalog/bindings/image.lm2#L79047):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFieldName(input_arg1)
+  image.tiff\libtiff\TIFFFieldName(input_arg1)
   ```
 
   **C implementation:** [tif_dirinfo.c:957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-957)
@@ -1269,12 +1269,12 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFFieldPassCount`](../../docs/core_catalog/bindings/image.lm2#L79061)
+- [`image.tiff\TIFFFieldPassCount`](../../docs/core_catalog/bindings/image.lm2#L79061)
 
   **Call shape [`TIFFFieldPassCount`](../../docs/core_catalog/bindings/image.lm2#L79061):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFieldPassCount(input_arg1)
+  image.tiff\libtiff\TIFFFieldPassCount(input_arg1)
   ```
 
   **C implementation:** [tif_dirinfo.c:961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-961)
@@ -1287,14 +1287,14 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFFieldSetGetCountSize`](../../docs/core_catalog/bindings/image.lm2#L79073)
+- [`image.tiff\TIFFFieldSetGetCountSize`](../../docs/core_catalog/bindings/image.lm2#L79073)
 
   Return size of count parameter of TIFFSetField() and TIFFGetField() and also if it is required: 0=none, 2=uint16_t, 4=uint32_t
 
   **Call shape [`TIFFFieldSetGetCountSize`](../../docs/core_catalog/bindings/image.lm2#L79073):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFieldSetGetCountSize(input_arg1)
+  image.tiff\libtiff\TIFFFieldSetGetCountSize(input_arg1)
   ```
 
   **C implementation:** [tif_dirinfo.c:815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-815)
@@ -1307,14 +1307,14 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFFieldSetGetSize`](../../docs/core_catalog/bindings/image.lm2#L79081)
+- [`image.tiff\TIFFFieldSetGetSize`](../../docs/core_catalog/bindings/image.lm2#L79081)
 
   Return internal storage size of TIFFSetGetFieldType in bytes. TIFFSetField() and TIFFGetField() have to provide the parameter accordingly. Replaces internal functions _TIFFDataSize() and _TIFFSetGetFieldSize() with now extern available function TIFFFieldSetGetSize().
 
   **Call shape [`TIFFFieldSetGetSize`](../../docs/core_catalog/bindings/image.lm2#L79081):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFieldSetGetSize(input_arg1)
+  image.tiff\libtiff\TIFFFieldSetGetSize(input_arg1)
   ```
 
   **C implementation:** [tif_dirinfo.c:731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-731)
@@ -1327,12 +1327,12 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFFieldTag`](../../docs/core_catalog/bindings/image.lm2#L79095)
+- [`image.tiff\TIFFFieldTag`](../../docs/core_catalog/bindings/image.lm2#L79095)
 
   **Call shape [`TIFFFieldTag`](../../docs/core_catalog/bindings/image.lm2#L79095):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFieldTag(input_arg1)
+  image.tiff\libtiff\TIFFFieldTag(input_arg1)
   ```
 
   **C implementation:** [tif_dirinfo.c:955](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-955)
@@ -1345,12 +1345,12 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFFieldWithName`](../../docs/core_catalog/bindings/image.lm2#L77660)
+- [`image.tiff\TIFFFieldWithName`](../../docs/core_catalog/bindings/image.lm2#L77660)
 
   **Call shape [`TIFFFieldWithName`](../../docs/core_catalog/bindings/image.lm2#L77660):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFieldWithName(input_arg1 input_arg2)
+  image.tiff\libtiff\TIFFFieldWithName(input_arg1 input_arg2)
   ```
 
   **C implementation:** [tif_dirinfo.c:944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-944)
@@ -1363,12 +1363,12 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFFieldWithTag`](../../docs/core_catalog/bindings/image.lm2#L77956)
+- [`image.tiff\TIFFFieldWithTag`](../../docs/core_catalog/bindings/image.lm2#L77956)
 
   **Call shape [`TIFFFieldWithTag`](../../docs/core_catalog/bindings/image.lm2#L77956):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFieldWithTag(input_arg1 input_arg2)
+  image.tiff\libtiff\TIFFFieldWithTag(input_arg1 input_arg2)
   ```
 
   **C implementation:** [tif_dirinfo.c:933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-933)
@@ -1381,12 +1381,12 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFFindField`](../../docs/core_catalog/bindings/image.lm2#L78061)
+- [`image.tiff\TIFFFindField`](../../docs/core_catalog/bindings/image.lm2#L78061)
 
   **Call shape [`TIFFFindField`](../../docs/core_catalog/bindings/image.lm2#L78061):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFindField(input_arg1 input_arg2 input_arg3)
+  image.tiff\libtiff\TIFFFindField(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [tif_dirinfo.c:881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-881)
@@ -1399,7 +1399,7 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFGetField`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_2b008a5394fb44b1)
+- [`image.tiff\TIFFGetField`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_2b008a5394fb44b1)
 
   **Call form `TIFFGetField`:** variadic arguments require a finite typed specialization
 
@@ -1413,7 +1413,7 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFGetFieldDefaulted`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_b4fcd502ccb905ce)
+- [`image.tiff\TIFFGetFieldDefaulted`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_b4fcd502ccb905ce)
 
   **Call form `TIFFGetFieldDefaulted`:** variadic arguments require a finite typed specialization
 
@@ -1427,14 +1427,14 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFGetTagListCount`](../../docs/core_catalog/bindings/image.lm2#L78733)
+- [`image.tiff\TIFFGetTagListCount`](../../docs/core_catalog/bindings/image.lm2#L78733)
 
   * Stuff, related to tag handling and creating custom tags.
 
   **Call shape [`TIFFGetTagListCount`](../../docs/core_catalog/bindings/image.lm2#L78733):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetTagListCount(input_arg1)
+  image.tiff\libtiff\TIFFGetTagListCount(input_arg1)
   ```
 
   <a id="worked-capi_1b9d32b0a518e2f2"></a>
@@ -1444,7 +1444,7 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   ```lm2
   int:
-      measured := image\tiff\libtiff\TIFFGetTagListCount(inputTIFF1)
+      measured := image.tiff\libtiff\TIFFGetTagListCount(inputTIFF1)
       atLeast16 := measured >= 16
   ```
 
@@ -1470,12 +1470,12 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFGetTagListEntry`](../../docs/core_catalog/bindings/image.lm2#L77691)
+- [`image.tiff\TIFFGetTagListEntry`](../../docs/core_catalog/bindings/image.lm2#L77691)
 
   **Call shape [`TIFFGetTagListEntry`](../../docs/core_catalog/bindings/image.lm2#L77691):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetTagListEntry(input_arg1 input_tag_index)
+  image.tiff\libtiff\TIFFGetTagListEntry(input_arg1 input_tag_index)
   ```
 
   **C implementation:** [tif_extension.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_extension.c&lang=en#line-42)
@@ -1488,12 +1488,12 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFMergeFieldInfo`](../../docs/core_catalog/bindings/image.lm2#L77625)
+- [`image.tiff\TIFFMergeFieldInfo`](../../docs/core_catalog/bindings/image.lm2#L77625)
 
   **Call shape [`TIFFMergeFieldInfo`](../../docs/core_catalog/bindings/image.lm2#L77625):**
 
   ```lm2
-  image\tiff\libtiff\TIFFMergeFieldInfo(input_arg1 input_arg2 input_arg3)
+  image.tiff\libtiff\TIFFMergeFieldInfo(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [tif_dirinfo.c:1244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-1244)
@@ -1506,14 +1506,14 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFOpenOptionsSetWarnAboutUnknownTags`](../../docs/core_catalog/bindings/image.lm2#L77508)
+- [`image.tiff\TIFFOpenOptionsSetWarnAboutUnknownTags`](../../docs/core_catalog/bindings/image.lm2#L77508)
 
   Whether a warning should be emitted when encountering a unknown tag. Default is FALSE since libtiff 4.7.1
 
   **Call shape [`TIFFOpenOptionsSetWarnAboutUnknownTags`](../../docs/core_catalog/bindings/image.lm2#L77508):**
 
   ```lm2
-  image\tiff\libtiff\TIFFOpenOptionsSetWarnAboutUnknownTags(input_opts input_warn_about_unknown_tags)
+  image.tiff\libtiff\TIFFOpenOptionsSetWarnAboutUnknownTags(input_opts input_warn_about_unknown_tags)
   ```
 
   **C implementation:** [tif_open.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-115)
@@ -1526,7 +1526,7 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFSetField`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_ab3690704a5f8f8a)
+- [`image.tiff\TIFFSetField`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_ab3690704a5f8f8a)
 
   **Call form `TIFFSetField`:** variadic arguments require a finite typed specialization
 
@@ -1540,12 +1540,12 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFSetTagExtender`](../../docs/core_catalog/bindings/image.lm2#L77230)
+- [`image.tiff\TIFFSetTagExtender`](../../docs/core_catalog/bindings/image.lm2#L77230)
 
   **Call shape [`TIFFSetTagExtender`](../../docs/core_catalog/bindings/image.lm2#L77230):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetTagExtender(input_arg1)
+  image.tiff\libtiff\TIFFSetTagExtender(input_arg1)
   ```
 
   **C implementation:** [tif_dir.c:1716](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1716)
@@ -1558,14 +1558,14 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFUnsetField`](../../docs/core_catalog/bindings/image.lm2#L77945)
+- [`image.tiff\TIFFUnsetField`](../../docs/core_catalog/bindings/image.lm2#L77945)
 
   Clear the contents of the field in the internal structure.
 
   **Call shape [`TIFFUnsetField`](../../docs/core_catalog/bindings/image.lm2#L77945):**
 
   ```lm2
-  image\tiff\libtiff\TIFFUnsetField(input_arg1 input_arg2)
+  image.tiff\libtiff\TIFFUnsetField(input_arg1 input_arg2)
   ```
 
   **C implementation:** [tif_dir.c:1181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1181)
@@ -1578,14 +1578,14 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFVGetField`](../../docs/core_catalog/bindings/image.lm2#L78393)
+- [`image.tiff\TIFFVGetField`](../../docs/core_catalog/bindings/image.lm2#L78393)
 
   Like TIFFGetField, but taking a varargs parameter list. This routine is useful for building higher-level interfaces on top of the library.
 
   **Call shape [`TIFFVGetField`](../../docs/core_catalog/bindings/image.lm2#L78393):**
 
   ```lm2
-  image\tiff\libtiff\TIFFVGetField(input_tif input_tag input_ap)
+  image.tiff\libtiff\TIFFVGetField(input_tif input_tag input_ap)
   ```
 
   **C implementation:** [tif_dir.c:1624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1624)
@@ -1598,14 +1598,14 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFVGetFieldDefaulted`](../../docs/core_catalog/bindings/image.lm2#L78401)
+- [`image.tiff\TIFFVGetFieldDefaulted`](../../docs/core_catalog/bindings/image.lm2#L78401)
 
   Like TIFFGetField, but return any default value if the tag is not present in the directory.
 
   **Call shape [`TIFFVGetFieldDefaulted`](../../docs/core_catalog/bindings/image.lm2#L78401):**
 
   ```lm2
-  image\tiff\libtiff\TIFFVGetFieldDefaulted(input_tif input_tag input_ap)
+  image.tiff\libtiff\TIFFVGetFieldDefaulted(input_tif input_tag input_ap)
   ```
 
   <details>
@@ -1627,14 +1627,14 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFVSetField`](../../docs/core_catalog/bindings/image.lm2#L78378)
+- [`image.tiff\TIFFVSetField`](../../docs/core_catalog/bindings/image.lm2#L78378)
 
   Like TIFFSetField, but taking a varargs parameter list. This routine is useful for building higher-level interfaces on top of the library.
 
   **Call shape [`TIFFVSetField`](../../docs/core_catalog/bindings/image.lm2#L78378):**
 
   ```lm2
-  image\tiff\libtiff\TIFFVSetField(input_arg1 input_arg2 input_arg3)
+  image.tiff\libtiff\TIFFVSetField(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [tif_dir.c:1226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1226)
@@ -1647,12 +1647,12 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFFieldReadCount`](../../docs/core_catalog/bindings/image.lm2#L79066)
+- [`image.tiff\TIFFFieldReadCount`](../../docs/core_catalog/bindings/image.lm2#L79066)
 
   **Call shape [`TIFFFieldReadCount`](../../docs/core_catalog/bindings/image.lm2#L79066):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFieldReadCount(input_arg1)
+  image.tiff\libtiff\TIFFFieldReadCount(input_arg1)
   ```
 
   **C implementation:** [tif_dirinfo.c:963](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-963)
@@ -1665,12 +1665,12 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFFieldWriteCount`](../../docs/core_catalog/bindings/image.lm2#L79086)
+- [`image.tiff\TIFFFieldWriteCount`](../../docs/core_catalog/bindings/image.lm2#L79086)
 
   **Call shape [`TIFFFieldWriteCount`](../../docs/core_catalog/bindings/image.lm2#L79086):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFieldWriteCount(input_arg1)
+  image.tiff\libtiff\TIFFFieldWriteCount(input_arg1)
   ```
 
   **C implementation:** [tif_dirinfo.c:965](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-965)
@@ -1697,14 +1697,14 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 | `TIFFPrintDirectory`: `arg2`, `arg3` | Output stream and flags selecting information to print. |
 | `strile`, `pbErr` | Strip/tile index for an offset query and output error flag. |
 
-- [`image\tiff\TIFFCheckpointDirectory`](../../docs/core_catalog/bindings/image.lm2#L78681)
+- [`image.tiff\TIFFCheckpointDirectory`](../../docs/core_catalog/bindings/image.lm2#L78681)
 
   Similar to TIFFWriteDirectory(), writes the directory out but leaves all data structures in memory so that it can be written again. This will make a partially written TIFF file readable before it is successfully completed/closed.
 
   **Call shape [`TIFFCheckpointDirectory`](../../docs/core_catalog/bindings/image.lm2#L78681):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCheckpointDirectory(input_arg1)
+  image.tiff\libtiff\TIFFCheckpointDirectory(input_arg1)
   ```
 
   **C implementation:** [tif_dirwrite.c:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirwrite.c&lang=en#line-292)
@@ -1717,12 +1717,12 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFCreateCustomDirectory`](../../docs/core_catalog/bindings/image.lm2#L77825)
+- [`image.tiff\TIFFCreateCustomDirectory`](../../docs/core_catalog/bindings/image.lm2#L77825)
 
   **Call shape [`TIFFCreateCustomDirectory`](../../docs/core_catalog/bindings/image.lm2#L77825):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCreateCustomDirectory(input_arg1 input_arg2)
+  image.tiff\libtiff\TIFFCreateCustomDirectory(input_arg1 input_arg2)
   ```
 
   **C implementation:** [tif_dir.c:1742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1742)
@@ -1735,14 +1735,14 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFCreateDirectory`](../../docs/core_catalog/bindings/image.lm2#L78687)
+- [`image.tiff\TIFFCreateDirectory`](../../docs/core_catalog/bindings/image.lm2#L78687)
 
   Setup for a new directory. Should we automatically call TIFFWriteDirectory() if the current one is dirty?
 
   **Call shape [`TIFFCreateDirectory`](../../docs/core_catalog/bindings/image.lm2#L78687):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCreateDirectory(input_arg1)
+  image.tiff\libtiff\TIFFCreateDirectory(input_arg1)
   ```
 
   <details>
@@ -1763,12 +1763,12 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFCreateEXIFDirectory`](../../docs/core_catalog/bindings/image.lm2#L78692)
+- [`image.tiff\TIFFCreateEXIFDirectory`](../../docs/core_catalog/bindings/image.lm2#L78692)
 
   **Call shape [`TIFFCreateEXIFDirectory`](../../docs/core_catalog/bindings/image.lm2#L78692):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCreateEXIFDirectory(input_arg1)
+  image.tiff\libtiff\TIFFCreateEXIFDirectory(input_arg1)
   ```
 
   **C implementation:** [tif_dir.c:1767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1767)
@@ -1781,14 +1781,14 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFCreateGPSDirectory`](../../docs/core_catalog/bindings/image.lm2#L78698)
+- [`image.tiff\TIFFCreateGPSDirectory`](../../docs/core_catalog/bindings/image.lm2#L78698)
 
   Creates the EXIF GPS custom directory
 
   **Call shape [`TIFFCreateGPSDirectory`](../../docs/core_catalog/bindings/image.lm2#L78698):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCreateGPSDirectory(input_arg1)
+  image.tiff\libtiff\TIFFCreateGPSDirectory(input_arg1)
   ```
 
   **C implementation:** [tif_dir.c:1777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1777)
@@ -1801,14 +1801,14 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFCurrentDirOffset`](../../docs/core_catalog/bindings/image.lm2#L78870)
+- [`image.tiff\TIFFCurrentDirOffset`](../../docs/core_catalog/bindings/image.lm2#L78870)
 
   Return file offset of the current directory.
 
   **Call shape [`TIFFCurrentDirOffset`](../../docs/core_catalog/bindings/image.lm2#L78870):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCurrentDirOffset(input_arg1)
+  image.tiff\libtiff\TIFFCurrentDirOffset(input_arg1)
   ```
 
   **C implementation:** [tif_dir.c:2260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-2260)
@@ -1821,14 +1821,14 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFCurrentDirectory`](../../docs/core_catalog/bindings/image.lm2#L78816)
+- [`image.tiff\TIFFCurrentDirectory`](../../docs/core_catalog/bindings/image.lm2#L78816)
 
   Return index of the current directory.
 
   **Call shape [`TIFFCurrentDirectory`](../../docs/core_catalog/bindings/image.lm2#L78816):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCurrentDirectory(input_arg1)
+  image.tiff\libtiff\TIFFCurrentDirectory(input_arg1)
   ```
 
   **C implementation:** [tif_open.c:876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-876)
@@ -1841,14 +1841,14 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFFreeDirectory`](../../docs/core_catalog/bindings/image.lm2#L78879)
+- [`image.tiff\TIFFFreeDirectory`](../../docs/core_catalog/bindings/image.lm2#L78879)
 
   Release storage associated with a directory.
 
   **Call shape [`TIFFFreeDirectory`](../../docs/core_catalog/bindings/image.lm2#L78879):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFreeDirectory(input_arg1)
+  image.tiff\libtiff\TIFFFreeDirectory(input_arg1)
   ```
 
   **C implementation:** [tif_dir.c:1659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1659)
@@ -1861,14 +1861,14 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFGetStrileOffset`](../../docs/core_catalog/bindings/image.lm2#L78024)
+- [`image.tiff\TIFFGetStrileOffset`](../../docs/core_catalog/bindings/image.lm2#L78024)
 
   Return the value of the TileOffsets/StripOffsets array for the specified tile/strile
 
   **Call shape [`TIFFGetStrileOffset`](../../docs/core_catalog/bindings/image.lm2#L78024):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetStrileOffset(input_tif input_strile)
+  image.tiff\libtiff\TIFFGetStrileOffset(input_tif input_strile)
   ```
 
   <a id="worked-capi_7875a8ce1a075a56"></a>
@@ -1877,7 +1877,7 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
   Compare the result of `TIFFGetStrileOffset` with a reference value `expected` of the same type.
 
   ```lm2
-  observed :uint64_t image\tiff\libtiff\TIFFGetStrileOffset(tif strile)
+  observed :uint64_t image.tiff\libtiff\TIFFGetStrileOffset(tif strile)
   matches :int (observed = expected)
   ```
 
@@ -1893,14 +1893,14 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFGetStrileOffsetWithErr`](../../docs/core_catalog/bindings/image.lm2#L78211)
+- [`image.tiff\TIFFGetStrileOffsetWithErr`](../../docs/core_catalog/bindings/image.lm2#L78211)
 
   Return the value of the TileOffsets/StripOffsets array for the specified tile/strile
 
   **Call shape [`TIFFGetStrileOffsetWithErr`](../../docs/core_catalog/bindings/image.lm2#L78211):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetStrileOffsetWithErr(input_tif input_strile input_pbErr)
+  image.tiff\libtiff\TIFFGetStrileOffsetWithErr(input_tif input_strile input_pbErr)
   ```
 
   **C implementation:** [tif_dirread.c:8514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirread.c&lang=en#line-8514)
@@ -1913,14 +1913,14 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFLastDirectory`](../../docs/core_catalog/bindings/image.lm2#L78775)
+- [`image.tiff\TIFFLastDirectory`](../../docs/core_catalog/bindings/image.lm2#L78775)
 
   Return an indication of whether or not we are at the last directory in the file.
 
   **Call shape [`TIFFLastDirectory`](../../docs/core_catalog/bindings/image.lm2#L78775):**
 
   ```lm2
-  image\tiff\libtiff\TIFFLastDirectory(input_arg1)
+  image.tiff\libtiff\TIFFLastDirectory(input_arg1)
   ```
 
   **C implementation:** [tif_dir.c:2266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-2266)
@@ -1933,14 +1933,14 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFPrintDirectory`](../../docs/core_catalog/bindings/image.lm2#L77721)
+- [`image.tiff\TIFFPrintDirectory`](../../docs/core_catalog/bindings/image.lm2#L77721)
 
   Print the contents of the current directory to the specified stdio file stream.
 
   **Call shape [`TIFFPrintDirectory`](../../docs/core_catalog/bindings/image.lm2#L77721):**
 
   ```lm2
-  image\tiff\libtiff\TIFFPrintDirectory(input_arg1 input_arg2 input_arg3)
+  image.tiff\libtiff\TIFFPrintDirectory(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [tif_print.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_print.c&lang=en#line-248)
@@ -1953,14 +1953,14 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFSetDirectory`](../../docs/core_catalog/bindings/image.lm2#L77864)
+- [`image.tiff\TIFFSetDirectory`](../../docs/core_catalog/bindings/image.lm2#L77864)
 
   Set the n-th directory as the current directory. NB: Directories are numbered starting at 0.
 
   **Call shape [`TIFFSetDirectory`](../../docs/core_catalog/bindings/image.lm2#L77864):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetDirectory(input_arg1 input_arg2)
+  image.tiff\libtiff\TIFFSetDirectory(input_arg1 input_arg2)
   ```
 
   **C implementation:** [tif_dir.c:2094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-2094)
@@ -1973,14 +1973,14 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFSetSubDirectory`](../../docs/core_catalog/bindings/image.lm2#L78415)
+- [`image.tiff\TIFFSetSubDirectory`](../../docs/core_catalog/bindings/image.lm2#L78415)
 
   Set the current directory to be the directory located at the specified file offset. This interface is used mainly to access directories linked with the SubIFD tag (e.g. thumbnail images).
 
   **Call shape [`TIFFSetSubDirectory`](../../docs/core_catalog/bindings/image.lm2#L78415):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetSubDirectory(input_arg1 input_arg2)
+  image.tiff\libtiff\TIFFSetSubDirectory(input_arg1 input_arg2)
   ```
 
   **C implementation:** [tif_dir.c:2190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-2190)
@@ -1993,14 +1993,14 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFUnlinkDirectory`](../../docs/core_catalog/bindings/image.lm2#L77872)
+- [`image.tiff\TIFFUnlinkDirectory`](../../docs/core_catalog/bindings/image.lm2#L77872)
 
   Unlink the specified directory from the directory chain.
 
   **Call shape [`TIFFUnlinkDirectory`](../../docs/core_catalog/bindings/image.lm2#L77872):**
 
   ```lm2
-  image\tiff\libtiff\TIFFUnlinkDirectory(input_arg1 input_arg2)
+  image.tiff\libtiff\TIFFUnlinkDirectory(input_arg1 input_arg2)
   ```
 
   <details>
@@ -2032,14 +2032,14 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 | `tif`; `arg1` in single-argument TIFF methods | Open TIFF file and its current image directory. |
 | `strile`, `pbErr` | Strip/tile index and output error flag when reading its size. Defer/Force controls when this TIFF’s tables are written. |
 
-- [`image\tiff\TIFFDeferStrileArrayWriting`](../../docs/core_catalog/bindings/image.lm2#L78707)
+- [`image.tiff\TIFFDeferStrileArrayWriting`](../../docs/core_catalog/bindings/image.lm2#L78707)
 
   This is an advanced writing function that must be used in a particular sequence, and generally together with TIFFForceStrileArrayWriting(), to make its intended effect. Its aim is to modify the location where the [Strip/Tile][Offsets/ByteCounts] arrays are located in the file. More precisely, when TIFFWriteCheck() will be called, the tag entries for those arrays will be written with type = count = offset = 0 as a temporary value.
 
   **Call shape [`TIFFDeferStrileArrayWriting`](../../docs/core_catalog/bindings/image.lm2#L78707):**
 
   ```lm2
-  image\tiff\libtiff\TIFFDeferStrileArrayWriting(input_arg1)
+  image.tiff\libtiff\TIFFDeferStrileArrayWriting(input_arg1)
   ```
 
   <details>
@@ -2073,14 +2073,14 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFForceStrileArrayWriting`](../../docs/core_catalog/bindings/image.lm2#L78721)
+- [`image.tiff\TIFFForceStrileArrayWriting`](../../docs/core_catalog/bindings/image.lm2#L78721)
 
   This is an advanced writing function that must be used in a particular sequence, and together with TIFFDeferStrileArrayWriting(), to make its intended effect. Its aim is to force the writing of the [Strip/Tile][Offsets/ByteCounts] arrays at the end of the file, when they have not yet been rewritten.
 
   **Call shape [`TIFFForceStrileArrayWriting`](../../docs/core_catalog/bindings/image.lm2#L78721):**
 
   ```lm2
-  image\tiff\libtiff\TIFFForceStrileArrayWriting(input_arg1)
+  image.tiff\libtiff\TIFFForceStrileArrayWriting(input_arg1)
   ```
 
   <details>
@@ -2110,14 +2110,14 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFGetStrileByteCount`](../../docs/core_catalog/bindings/image.lm2#L78017)
+- [`image.tiff\TIFFGetStrileByteCount`](../../docs/core_catalog/bindings/image.lm2#L78017)
 
   Return the value of the TileByteCounts/StripByteCounts array for the specified tile/strile
 
   **Call shape [`TIFFGetStrileByteCount`](../../docs/core_catalog/bindings/image.lm2#L78017):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetStrileByteCount(input_tif input_strile)
+  image.tiff\libtiff\TIFFGetStrileByteCount(input_tif input_strile)
   ```
 
   <a id="worked-capi_415a7315472816f7"></a>
@@ -2126,7 +2126,7 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
   Compare the result of `TIFFGetStrileByteCount` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :uint64_t image\tiff\libtiff\TIFFGetStrileByteCount(tif strile)
+  measured :uint64_t image.tiff\libtiff\TIFFGetStrileByteCount(tif strile)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -2142,14 +2142,14 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFGetStrileByteCountWithErr`](../../docs/core_catalog/bindings/image.lm2#L78203)
+- [`image.tiff\TIFFGetStrileByteCountWithErr`](../../docs/core_catalog/bindings/image.lm2#L78203)
 
   Return the value of the TileByteCounts/StripByteCounts array for the specified tile/strile
 
   **Call shape [`TIFFGetStrileByteCountWithErr`](../../docs/core_catalog/bindings/image.lm2#L78203):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetStrileByteCountWithErr(input_tif input_strile input_pbErr)
+  image.tiff\libtiff\TIFFGetStrileByteCountWithErr(input_tif input_strile input_pbErr)
   ```
 
   **C implementation:** [tif_dirread.c:8531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirread.c&lang=en#line-8531)
@@ -2177,14 +2177,14 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 | `TIFFDefaultTileSize`: `arg2`, `arg3` | Mutable tile width and height: the method adjusts proposed dimensions to suitable values. |
 | `request`, `nrows`, `strip` | Requested rows per strip, row count for a size calculation, or an existing strip index. Size methods return the required byte count. |
 
-- [`image\tiff\TIFFCheckTile`](../../docs/core_catalog/bindings/image.lm2#L78346)
+- [`image.tiff\TIFFCheckTile`](../../docs/core_catalog/bindings/image.lm2#L78346)
 
   Check an (x,y,z,s) coordinate against the image bounds.
 
   **Call shape [`TIFFCheckTile`](../../docs/core_catalog/bindings/image.lm2#L78346):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCheckTile(input_tif input_x input_y input_z input_s)
+  image.tiff\libtiff\TIFFCheckTile(input_tif input_x input_y input_z input_s)
   ```
 
   **C implementation:** [tif_tile.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=en#line-109)
@@ -2197,14 +2197,14 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFComputeStrip`](../../docs/core_catalog/bindings/image.lm2#L78259)
+- [`image.tiff\TIFFComputeStrip`](../../docs/core_catalog/bindings/image.lm2#L78259)
 
   Compute which strip a (row,sample) value is in.
 
   **Call shape [`TIFFComputeStrip`](../../docs/core_catalog/bindings/image.lm2#L78259):**
 
   ```lm2
-  image\tiff\libtiff\TIFFComputeStrip(input_arg1 input_arg2 input_arg3)
+  image.tiff\libtiff\TIFFComputeStrip(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [tif_strip.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-35)
@@ -2217,14 +2217,14 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFComputeTile`](../../docs/core_catalog/bindings/image.lm2#L78362)
+- [`image.tiff\TIFFComputeTile`](../../docs/core_catalog/bindings/image.lm2#L78362)
 
   Compute which tile an (x,y,z,s) value is in.
 
   **Call shape [`TIFFComputeTile`](../../docs/core_catalog/bindings/image.lm2#L78362):**
 
   ```lm2
-  image\tiff\libtiff\TIFFComputeTile(input_tif input_x input_y input_z input_s)
+  image.tiff\libtiff\TIFFComputeTile(input_tif input_x input_y input_z input_s)
   ```
 
   **C implementation:** [tif_tile.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=en#line-35)
@@ -2237,14 +2237,14 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFCurrentRow`](../../docs/core_catalog/bindings/image.lm2#L78842)
+- [`image.tiff\TIFFCurrentRow`](../../docs/core_catalog/bindings/image.lm2#L78842)
 
   Return current row being read/written.
 
   **Call shape [`TIFFCurrentRow`](../../docs/core_catalog/bindings/image.lm2#L78842):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCurrentRow(input_arg1)
+  image.tiff\libtiff\TIFFCurrentRow(input_arg1)
   ```
 
   **C implementation:** [tif_open.c:871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-871)
@@ -2257,14 +2257,14 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFCurrentStrip`](../../docs/core_catalog/bindings/image.lm2#L78848)
+- [`image.tiff\TIFFCurrentStrip`](../../docs/core_catalog/bindings/image.lm2#L78848)
 
   Return current strip.
 
   **Call shape [`TIFFCurrentStrip`](../../docs/core_catalog/bindings/image.lm2#L78848):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCurrentStrip(input_arg1)
+  image.tiff\libtiff\TIFFCurrentStrip(input_arg1)
   ```
 
   **C implementation:** [tif_open.c:881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-881)
@@ -2277,14 +2277,14 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFCurrentTile`](../../docs/core_catalog/bindings/image.lm2#L78941)
+- [`image.tiff\TIFFCurrentTile`](../../docs/core_catalog/bindings/image.lm2#L78941)
 
   Return current tile.
 
   **Call shape [`TIFFCurrentTile`](../../docs/core_catalog/bindings/image.lm2#L78941):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCurrentTile(input_tif)
+  image.tiff\libtiff\TIFFCurrentTile(input_tif)
   ```
 
   **C implementation:** [tif_open.c:886](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-886)
@@ -2297,14 +2297,14 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFDefaultStripSize`](../../docs/core_catalog/bindings/image.lm2#L78005)
+- [`image.tiff\TIFFDefaultStripSize`](../../docs/core_catalog/bindings/image.lm2#L78005)
 
   Compute a default strip size based on the image characteristics and a requested value. If the request is <1 then we choose a strip size according to certain heuristics.
 
   **Call shape [`TIFFDefaultStripSize`](../../docs/core_catalog/bindings/image.lm2#L78005):**
 
   ```lm2
-  image\tiff\libtiff\TIFFDefaultStripSize(input_tif input_request)
+  image.tiff\libtiff\TIFFDefaultStripSize(input_tif input_request)
   ```
 
   **C implementation:** [tif_strip.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-252)
@@ -2317,14 +2317,14 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFDefaultTileSize`](../../docs/core_catalog/bindings/image.lm2#L77839)
+- [`image.tiff\TIFFDefaultTileSize`](../../docs/core_catalog/bindings/image.lm2#L77839)
 
   Compute a default tile size based on the image characteristics and a requested value. If a request is <1 then we choose a size according to certain heuristics.
 
   **Call shape [`TIFFDefaultTileSize`](../../docs/core_catalog/bindings/image.lm2#L77839):**
 
   ```lm2
-  image\tiff\libtiff\TIFFDefaultTileSize(input_arg1 input_arg2 input_arg3)
+  image.tiff\libtiff\TIFFDefaultTileSize(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [tif_tile.c:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=en#line-260)
@@ -2337,14 +2337,14 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFGetSizeProc`](../../docs/core_catalog/bindings/image.lm2#L78649)
+- [`image.tiff\TIFFGetSizeProc`](../../docs/core_catalog/bindings/image.lm2#L78649)
 
   Return pointer to file size requesting method.
 
   **Call shape [`TIFFGetSizeProc`](../../docs/core_catalog/bindings/image.lm2#L78649):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetSizeProc(input_arg1)
+  image.tiff\libtiff\TIFFGetSizeProc(input_arg1)
   ```
 
   **C implementation:** [tif_open.c:939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-939)
@@ -2357,14 +2357,14 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFNumberOfDirectories`](../../docs/core_catalog/bindings/image.lm2#L78822)
+- [`image.tiff\TIFFNumberOfDirectories`](../../docs/core_catalog/bindings/image.lm2#L78822)
 
   Count the number of directories in a file.
 
   **Call shape [`TIFFNumberOfDirectories`](../../docs/core_catalog/bindings/image.lm2#L78822):**
 
   ```lm2
-  image\tiff\libtiff\TIFFNumberOfDirectories(input_arg1)
+  image.tiff\libtiff\TIFFNumberOfDirectories(input_arg1)
   ```
 
   **C implementation:** [tif_dir.c:2069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-2069)
@@ -2377,14 +2377,14 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFNumberOfStrips`](../../docs/core_catalog/bindings/image.lm2#L78854)
+- [`image.tiff\TIFFNumberOfStrips`](../../docs/core_catalog/bindings/image.lm2#L78854)
 
   Compute how many strips are in an image.
 
   **Call shape [`TIFFNumberOfStrips`](../../docs/core_catalog/bindings/image.lm2#L78854):**
 
   ```lm2
-  image\tiff\libtiff\TIFFNumberOfStrips(input_arg1)
+  image.tiff\libtiff\TIFFNumberOfStrips(input_arg1)
   ```
 
   **C implementation:** [tif_strip.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-76)
@@ -2397,14 +2397,14 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFNumberOfTiles`](../../docs/core_catalog/bindings/image.lm2#L78860)
+- [`image.tiff\TIFFNumberOfTiles`](../../docs/core_catalog/bindings/image.lm2#L78860)
 
   Compute how many tiles are in an image.
 
   **Call shape [`TIFFNumberOfTiles`](../../docs/core_catalog/bindings/image.lm2#L78860):**
 
   ```lm2
-  image\tiff\libtiff\TIFFNumberOfTiles(input_arg1)
+  image.tiff\libtiff\TIFFNumberOfTiles(input_arg1)
   ```
 
   **C implementation:** [tif_tile.c:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=en#line-146)
@@ -2417,12 +2417,12 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFRawStripSize`](../../docs/core_catalog/bindings/image.lm2#L78035)
+- [`image.tiff\TIFFRawStripSize`](../../docs/core_catalog/bindings/image.lm2#L78035)
 
   **Call shape [`TIFFRawStripSize`](../../docs/core_catalog/bindings/image.lm2#L78035):**
 
   ```lm2
-  image\tiff\libtiff\TIFFRawStripSize(input_tif input_strip)
+  image.tiff\libtiff\TIFFRawStripSize(input_tif input_strip)
   ```
 
   **C implementation:** [tif_strip.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-202)
@@ -2435,14 +2435,14 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFRawStripSize64`](../../docs/core_catalog/bindings/image.lm2#L78047)
+- [`image.tiff\TIFFRawStripSize64`](../../docs/core_catalog/bindings/image.lm2#L78047)
 
   Compute the # bytes in a raw strip.
 
   **Call shape [`TIFFRawStripSize64`](../../docs/core_catalog/bindings/image.lm2#L78047):**
 
   ```lm2
-  image\tiff\libtiff\TIFFRawStripSize64(input_tif input_strip)
+  image.tiff\libtiff\TIFFRawStripSize64(input_tif input_strip)
   ```
 
   **C implementation:** [tif_strip.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-187)
@@ -2455,12 +2455,12 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFScanlineSize`](../../docs/core_catalog/bindings/image.lm2#L78916)
+- [`image.tiff\TIFFScanlineSize`](../../docs/core_catalog/bindings/image.lm2#L78916)
 
   **Call shape [`TIFFScanlineSize`](../../docs/core_catalog/bindings/image.lm2#L78916):**
 
   ```lm2
-  image\tiff\libtiff\TIFFScanlineSize(input_tif)
+  image.tiff\libtiff\TIFFScanlineSize(input_tif)
   ```
 
   **C implementation:** [tif_strip.c:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-377)
@@ -2473,14 +2473,14 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFScanlineSize64`](../../docs/core_catalog/bindings/image.lm2#L78966)
+- [`image.tiff\TIFFScanlineSize64`](../../docs/core_catalog/bindings/image.lm2#L78966)
 
   Return the number of bytes to read/write in a call to one of the scanline-oriented i/o routines. Note that this number may be 1/samples-per-pixel if data is stored as separate planes. The ScanlineSize in case of YCbCrSubsampling is defined as the strip size divided by the strip height, i.e. the size of a pack of vertical subsampling lines divided by vertical subsampling. It should thus make sense when multiplied by a multiple of vertical subsampling.
 
   **Call shape [`TIFFScanlineSize64`](../../docs/core_catalog/bindings/image.lm2#L78966):**
 
   ```lm2
-  image\tiff\libtiff\TIFFScanlineSize64(input_tif)
+  image.tiff\libtiff\TIFFScanlineSize64(input_tif)
   ```
 
   **C implementation:** [tif_strip.c:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-291)
@@ -2493,12 +2493,12 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFSetupStrips`](../../docs/core_catalog/bindings/image.lm2#L78788)
+- [`image.tiff\TIFFSetupStrips`](../../docs/core_catalog/bindings/image.lm2#L78788)
 
   **Call shape [`TIFFSetupStrips`](../../docs/core_catalog/bindings/image.lm2#L78788):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetupStrips(input_arg1)
+  image.tiff\libtiff\TIFFSetupStrips(input_arg1)
   ```
 
   **C implementation:** [tif_write.c:587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=en#line-587)
@@ -2511,12 +2511,12 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFStripSize`](../../docs/core_catalog/bindings/image.lm2#L78921)
+- [`image.tiff\TIFFStripSize`](../../docs/core_catalog/bindings/image.lm2#L78921)
 
   **Call shape [`TIFFStripSize`](../../docs/core_catalog/bindings/image.lm2#L78921):**
 
   ```lm2
-  image\tiff\libtiff\TIFFStripSize(input_tif)
+  image.tiff\libtiff\TIFFStripSize(input_tif)
   ```
 
   **C implementation:** [tif_strip.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-238)
@@ -2529,14 +2529,14 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFStripSize64`](../../docs/core_catalog/bindings/image.lm2#L78972)
+- [`image.tiff\TIFFStripSize64`](../../docs/core_catalog/bindings/image.lm2#L78972)
 
   Compute the # bytes in a (row-aligned) strip.
 
   **Call shape [`TIFFStripSize64`](../../docs/core_catalog/bindings/image.lm2#L78972):**
 
   ```lm2
-  image\tiff\libtiff\TIFFStripSize64(input_tif)
+  image.tiff\libtiff\TIFFStripSize64(input_tif)
   ```
 
   <details>
@@ -2559,12 +2559,12 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFTileRowSize`](../../docs/core_catalog/bindings/image.lm2#L78926)
+- [`image.tiff\TIFFTileRowSize`](../../docs/core_catalog/bindings/image.lm2#L78926)
 
   **Call shape [`TIFFTileRowSize`](../../docs/core_catalog/bindings/image.lm2#L78926):**
 
   ```lm2
-  image\tiff\libtiff\TIFFTileRowSize(input_tif)
+  image.tiff\libtiff\TIFFTileRowSize(input_tif)
   ```
 
   **C implementation:** [tif_tile.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=en#line-215)
@@ -2577,14 +2577,14 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFTileRowSize64`](../../docs/core_catalog/bindings/image.lm2#L78978)
+- [`image.tiff\TIFFTileRowSize64`](../../docs/core_catalog/bindings/image.lm2#L78978)
 
   Compute the # bytes in each row of a tile.
 
   **Call shape [`TIFFTileRowSize64`](../../docs/core_catalog/bindings/image.lm2#L78978):**
 
   ```lm2
-  image\tiff\libtiff\TIFFTileRowSize64(input_tif)
+  image.tiff\libtiff\TIFFTileRowSize64(input_tif)
   ```
 
   **C implementation:** [tif_tile.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=en#line-178)
@@ -2597,12 +2597,12 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFTileSize`](../../docs/core_catalog/bindings/image.lm2#L78931)
+- [`image.tiff\TIFFTileSize`](../../docs/core_catalog/bindings/image.lm2#L78931)
 
   **Call shape [`TIFFTileSize`](../../docs/core_catalog/bindings/image.lm2#L78931):**
 
   ```lm2
-  image\tiff\libtiff\TIFFTileSize(input_tif)
+  image.tiff\libtiff\TIFFTileSize(input_tif)
   ```
 
   **C implementation:** [tif_tile.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=en#line-246)
@@ -2615,14 +2615,14 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFTileSize64`](../../docs/core_catalog/bindings/image.lm2#L78984)
+- [`image.tiff\TIFFTileSize64`](../../docs/core_catalog/bindings/image.lm2#L78984)
 
   Compute the # bytes in a row-aligned tile.
 
   **Call shape [`TIFFTileSize64`](../../docs/core_catalog/bindings/image.lm2#L78984):**
 
   ```lm2
-  image\tiff\libtiff\TIFFTileSize64(input_tif)
+  image.tiff\libtiff\TIFFTileSize64(input_tif)
   ```
 
   <a id="worked-capi_1f5dab2d7c1602eb"></a>
@@ -2631,7 +2631,7 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
   Compare the result of `TIFFTileSize64` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :uint64_t image\tiff\libtiff\TIFFTileSize64(tif)
+  measured :uint64_t image.tiff\libtiff\TIFFTileSize64(tif)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -2647,12 +2647,12 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFVStripSize`](../../docs/core_catalog/bindings/image.lm2#L77967)
+- [`image.tiff\TIFFVStripSize`](../../docs/core_catalog/bindings/image.lm2#L77967)
 
   **Call shape [`TIFFVStripSize`](../../docs/core_catalog/bindings/image.lm2#L77967):**
 
   ```lm2
-  image\tiff\libtiff\TIFFVStripSize(input_tif input_nrows)
+  image.tiff\libtiff\TIFFVStripSize(input_tif input_nrows)
   ```
 
   **C implementation:** [tif_strip.c:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-176)
@@ -2665,14 +2665,14 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFVStripSize64`](../../docs/core_catalog/bindings/image.lm2#L77985)
+- [`image.tiff\TIFFVStripSize64`](../../docs/core_catalog/bindings/image.lm2#L77985)
 
   Compute the # bytes in a variable height, row-aligned strip.
 
   **Call shape [`TIFFVStripSize64`](../../docs/core_catalog/bindings/image.lm2#L77985):**
 
   ```lm2
-  image\tiff\libtiff\TIFFVStripSize64(input_tif input_nrows)
+  image.tiff\libtiff\TIFFVStripSize64(input_tif input_nrows)
   ```
 
   **C implementation:** [tif_strip.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-171)
@@ -2685,12 +2685,12 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFVTileSize`](../../docs/core_catalog/bindings/image.lm2#L77973)
+- [`image.tiff\TIFFVTileSize`](../../docs/core_catalog/bindings/image.lm2#L77973)
 
   **Call shape [`TIFFVTileSize`](../../docs/core_catalog/bindings/image.lm2#L77973):**
 
   ```lm2
-  image\tiff\libtiff\TIFFVTileSize(input_tif input_nrows)
+  image.tiff\libtiff\TIFFVTileSize(input_tif input_nrows)
   ```
 
   **C implementation:** [tif_tile.c:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=en#line-231)
@@ -2703,14 +2703,14 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFVTileSize64`](../../docs/core_catalog/bindings/image.lm2#L77992)
+- [`image.tiff\TIFFVTileSize64`](../../docs/core_catalog/bindings/image.lm2#L77992)
 
   Compute the # bytes in a variable length, row-aligned tile.
 
   **Call shape [`TIFFVTileSize64`](../../docs/core_catalog/bindings/image.lm2#L77992):**
 
   ```lm2
-  image\tiff\libtiff\TIFFVTileSize64(input_tif input_nrows)
+  image.tiff\libtiff\TIFFVTileSize64(input_tif input_nrows)
   ```
 
   **C implementation:** [tif_tile.c:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=en#line-226)
@@ -2744,14 +2744,14 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 | `LogL10fromY`/`LogL16fromY`: `arg1`, `arg2`; `LogL*toY`: `arg1` | FromY takes luminance Y and quantization/dithering mode; ToY takes a packed LogL value and returns luminance. |
 | `LogLuv*fromXYZ`: `arg1`, `arg2`; `LogLuv*toXYZ`: `arg1`, `arg2` | FromXYZ takes an XYZ array and quantization/dithering mode and returns packed color. ToXYZ takes packed color and writes an XYZ output array. |
 
-- [`image\tiff\TIFFCIELabToRGBInit`](../../docs/core_catalog/bindings/image.lm2#L77452)
+- [`image.tiff\TIFFCIELabToRGBInit`](../../docs/core_catalog/bindings/image.lm2#L77452)
 
   Allocate conversion state structures and make look_up tables for the Yr,Yb,Yg <=> r,g,b conversions.
 
   **Call shape [`TIFFCIELabToRGBInit`](../../docs/core_catalog/bindings/image.lm2#L77452):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCIELabToRGBInit(input_arg1 input_arg2 input_arg3)
+  image.tiff\libtiff\TIFFCIELabToRGBInit(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [tif_color.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_color.c&lang=en#line-135)
@@ -2764,14 +2764,14 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFCIELabToXYZ`](../../docs/core_catalog/bindings/image.lm2#L77471)
+- [`image.tiff\TIFFCIELabToXYZ`](../../docs/core_catalog/bindings/image.lm2#L77471)
 
   Convert color value from the CIE L*a*b* 1976 space to CIE XYZ.
 
   **Call shape [`TIFFCIELabToXYZ`](../../docs/core_catalog/bindings/image.lm2#L77471):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCIELabToXYZ(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
+  image.tiff\libtiff\TIFFCIELabToXYZ(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
   ```
 
   **C implementation:** [tif_color.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_color.c&lang=en#line-43)
@@ -2784,12 +2784,12 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFRGBAImageBegin`](../../docs/core_catalog/bindings/image.lm2#L77552)
+- [`image.tiff\TIFFRGBAImageBegin`](../../docs/core_catalog/bindings/image.lm2#L77552)
 
   **Call shape [`TIFFRGBAImageBegin`](../../docs/core_catalog/bindings/image.lm2#L77552):**
 
   ```lm2
-  image\tiff\libtiff\TIFFRGBAImageBegin(input_arg1 input_arg2 input_arg3 input_arg4)
+  image.tiff\libtiff\TIFFRGBAImageBegin(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [tif_getimage.c:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-311)
@@ -2802,12 +2802,12 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFRGBAImageEnd`](../../docs/core_catalog/bindings/image.lm2#L79028)
+- [`image.tiff\TIFFRGBAImageEnd`](../../docs/core_catalog/bindings/image.lm2#L79028)
 
   **Call shape [`TIFFRGBAImageEnd`](../../docs/core_catalog/bindings/image.lm2#L79028):**
 
   ```lm2
-  image\tiff\libtiff\TIFFRGBAImageEnd(input_arg1)
+  image.tiff\libtiff\TIFFRGBAImageEnd(input_arg1)
   ```
 
   **C implementation:** [tif_getimage.c:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-254)
@@ -2820,12 +2820,12 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFRGBAImageGet`](../../docs/core_catalog/bindings/image.lm2#L77567)
+- [`image.tiff\TIFFRGBAImageGet`](../../docs/core_catalog/bindings/image.lm2#L77567)
 
   **Call shape [`TIFFRGBAImageGet`](../../docs/core_catalog/bindings/image.lm2#L77567):**
 
   ```lm2
-  image\tiff\libtiff\TIFFRGBAImageGet(input_arg1 input_arg2 input_arg3 input_arg4)
+  image.tiff\libtiff\TIFFRGBAImageGet(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [tif_getimage.c:590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-590)
@@ -2838,12 +2838,12 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFRGBAImageOK`](../../docs/core_catalog/bindings/image.lm2#L77611)
+- [`image.tiff\TIFFRGBAImageOK`](../../docs/core_catalog/bindings/image.lm2#L77611)
 
   **Call shape [`TIFFRGBAImageOK`](../../docs/core_catalog/bindings/image.lm2#L77611):**
 
   ```lm2
-  image\tiff\libtiff\TIFFRGBAImageOK(input_arg1 input_arg2)
+  image.tiff\libtiff\TIFFRGBAImageOK(input_arg1 input_arg2)
   ```
 
   **C implementation:** [tif_getimage.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-84)
@@ -2856,12 +2856,12 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFReverseBits`](../../docs/core_catalog/bindings/image.lm2#L78523)
+- [`image.tiff\TIFFReverseBits`](../../docs/core_catalog/bindings/image.lm2#L78523)
 
   **Call shape [`TIFFReverseBits`](../../docs/core_catalog/bindings/image.lm2#L78523):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReverseBits(input_cp input_n)
+  image.tiff\libtiff\TIFFReverseBits(input_cp input_n)
   ```
 
   **C implementation:** [tif_swab.c:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-310)
@@ -2874,12 +2874,12 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFSwabArrayOfDouble`](../../docs/core_catalog/bindings/image.lm2#L78439)
+- [`image.tiff\TIFFSwabArrayOfDouble`](../../docs/core_catalog/bindings/image.lm2#L78439)
 
   **Call shape [`TIFFSwabArrayOfDouble`](../../docs/core_catalog/bindings/image.lm2#L78439):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSwabArrayOfDouble(input_dp input_n)
+  image.tiff\libtiff\TIFFSwabArrayOfDouble(input_dp input_n)
   ```
 
   **C implementation:** [tif_swab.c:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-222)
@@ -2892,12 +2892,12 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFSwabArrayOfFloat`](../../docs/core_catalog/bindings/image.lm2#L78479)
+- [`image.tiff\TIFFSwabArrayOfFloat`](../../docs/core_catalog/bindings/image.lm2#L78479)
 
   **Call shape [`TIFFSwabArrayOfFloat`](../../docs/core_catalog/bindings/image.lm2#L78479):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSwabArrayOfFloat(input_fp input_n)
+  image.tiff\libtiff\TIFFSwabArrayOfFloat(input_fp input_n)
   ```
 
   **C implementation:** [tif_swab.c:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-180)
@@ -2910,12 +2910,12 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFSwabArrayOfLong`](../../docs/core_catalog/bindings/image.lm2#L78501)
+- [`image.tiff\TIFFSwabArrayOfLong`](../../docs/core_catalog/bindings/image.lm2#L78501)
 
   **Call shape [`TIFFSwabArrayOfLong`](../../docs/core_catalog/bindings/image.lm2#L78501):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSwabArrayOfLong(input_lp input_n)
+  image.tiff\libtiff\TIFFSwabArrayOfLong(input_lp input_n)
   ```
 
   **C implementation:** [tif_swab.c:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-117)
@@ -2928,12 +2928,12 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFSwabArrayOfLong8`](../../docs/core_catalog/bindings/image.lm2#L78512)
+- [`image.tiff\TIFFSwabArrayOfLong8`](../../docs/core_catalog/bindings/image.lm2#L78512)
 
   **Call shape [`TIFFSwabArrayOfLong8`](../../docs/core_catalog/bindings/image.lm2#L78512):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSwabArrayOfLong8(input_lp input_n)
+  image.tiff\libtiff\TIFFSwabArrayOfLong8(input_lp input_n)
   ```
 
   **C implementation:** [tif_swab.c:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-138)
@@ -2946,12 +2946,12 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFSwabArrayOfShort`](../../docs/core_catalog/bindings/image.lm2#L78490)
+- [`image.tiff\TIFFSwabArrayOfShort`](../../docs/core_catalog/bindings/image.lm2#L78490)
 
   **Call shape [`TIFFSwabArrayOfShort`](../../docs/core_catalog/bindings/image.lm2#L78490):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSwabArrayOfShort(input_wp input_n)
+  image.tiff\libtiff\TIFFSwabArrayOfShort(input_wp input_n)
   ```
 
   **C implementation:** [tif_swab.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-81)
@@ -2964,12 +2964,12 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFSwabArrayOfTriples`](../../docs/core_catalog/bindings/image.lm2#L78533)
+- [`image.tiff\TIFFSwabArrayOfTriples`](../../docs/core_catalog/bindings/image.lm2#L78533)
 
   **Call shape [`TIFFSwabArrayOfTriples`](../../docs/core_catalog/bindings/image.lm2#L78533):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSwabArrayOfTriples(input_tp input_n)
+  image.tiff\libtiff\TIFFSwabArrayOfTriples(input_tp input_n)
   ```
 
   **C implementation:** [tif_swab.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-99)
@@ -2982,12 +2982,12 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFSwabDouble`](../../docs/core_catalog/bindings/image.lm2#L79104)
+- [`image.tiff\TIFFSwabDouble`](../../docs/core_catalog/bindings/image.lm2#L79104)
 
   **Call shape [`TIFFSwabDouble`](../../docs/core_catalog/bindings/image.lm2#L79104):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSwabDouble(input_arg1)
+  image.tiff\libtiff\TIFFSwabDouble(input_arg1)
   ```
 
   **C implementation:** [tif_swab.c:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-201)
@@ -3000,12 +3000,12 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFSwabFloat`](../../docs/core_catalog/bindings/image.lm2#L79113)
+- [`image.tiff\TIFFSwabFloat`](../../docs/core_catalog/bindings/image.lm2#L79113)
 
   **Call shape [`TIFFSwabFloat`](../../docs/core_catalog/bindings/image.lm2#L79113):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSwabFloat(input_arg1)
+  image.tiff\libtiff\TIFFSwabFloat(input_arg1)
   ```
 
   **C implementation:** [tif_swab.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-165)
@@ -3018,12 +3018,12 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFSwabLong`](../../docs/core_catalog/bindings/image.lm2#L79132)
+- [`image.tiff\TIFFSwabLong`](../../docs/core_catalog/bindings/image.lm2#L79132)
 
   **Call shape [`TIFFSwabLong`](../../docs/core_catalog/bindings/image.lm2#L79132):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSwabLong(input_arg1)
+  image.tiff\libtiff\TIFFSwabLong(input_arg1)
   ```
 
   **C implementation:** [tif_swab.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-45)
@@ -3036,12 +3036,12 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFSwabLong8`](../../docs/core_catalog/bindings/image.lm2#L79141)
+- [`image.tiff\TIFFSwabLong8`](../../docs/core_catalog/bindings/image.lm2#L79141)
 
   **Call shape [`TIFFSwabLong8`](../../docs/core_catalog/bindings/image.lm2#L79141):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSwabLong8(input_arg1)
+  image.tiff\libtiff\TIFFSwabLong8(input_arg1)
   ```
 
   **C implementation:** [tif_swab.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-60)
@@ -3054,14 +3054,14 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFSwabShort`](../../docs/core_catalog/bindings/image.lm2#L79123)
+- [`image.tiff\TIFFSwabShort`](../../docs/core_catalog/bindings/image.lm2#L79123)
 
   TIFF Library Bit & Byte Swapping Support.
 
   **Call shape [`TIFFSwabShort`](../../docs/core_catalog/bindings/image.lm2#L79123):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSwabShort(input_arg1)
+  image.tiff\libtiff\TIFFSwabShort(input_arg1)
   ```
 
   <details>
@@ -3081,14 +3081,14 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFXYZToRGB`](../../docs/core_catalog/bindings/image.lm2#L77437)
+- [`image.tiff\TIFFXYZToRGB`](../../docs/core_catalog/bindings/image.lm2#L77437)
 
   Convert color value from the XYZ space to RGB.
 
   **Call shape [`TIFFXYZToRGB`](../../docs/core_catalog/bindings/image.lm2#L77437):**
 
   ```lm2
-  image\tiff\libtiff\TIFFXYZToRGB(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
+  image.tiff\libtiff\TIFFXYZToRGB(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
   ```
 
   **C implementation:** [tif_color.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_color.c&lang=en#line-89)
@@ -3101,14 +3101,14 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFYCbCrToRGBInit`](../../docs/core_catalog/bindings/image.lm2#L77581)
+- [`image.tiff\TIFFYCbCrToRGBInit`](../../docs/core_catalog/bindings/image.lm2#L77581)
 
   Initialize the YCbCr->RGB conversion tables. The conversion is done according to the 6.0 spec:
 
   **Call shape [`TIFFYCbCrToRGBInit`](../../docs/core_catalog/bindings/image.lm2#L77581):**
 
   ```lm2
-  image\tiff\libtiff\TIFFYCbCrToRGBInit(input_arg1 input_arg2 input_arg3)
+  image.tiff\libtiff\TIFFYCbCrToRGBInit(input_arg1 input_arg2 input_arg3)
   ```
 
   <details>
@@ -3138,12 +3138,12 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFYCbCrtoRGB`](../../docs/core_catalog/bindings/image.lm2#L77599)
+- [`image.tiff\TIFFYCbCrtoRGB`](../../docs/core_catalog/bindings/image.lm2#L77599)
 
   **Call shape [`TIFFYCbCrtoRGB`](../../docs/core_catalog/bindings/image.lm2#L77599):**
 
   ```lm2
-  image\tiff\libtiff\TIFFYCbCrtoRGB(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
+  image.tiff\libtiff\TIFFYCbCrtoRGB(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
   ```
 
   **C implementation:** [tif_color.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_color.c&lang=en#line-199)
@@ -3156,12 +3156,12 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\XYZtoRGB24`](../../docs/core_catalog/bindings/image.lm2#L78468)
+- [`image.tiff\XYZtoRGB24`](../../docs/core_catalog/bindings/image.lm2#L78468)
 
   **Call shape [`XYZtoRGB24`](../../docs/core_catalog/bindings/image.lm2#L78468):**
 
   ```lm2
-  image\tiff\libtiff\XYZtoRGB24(input_arg1 input_arg2)
+  image.tiff\libtiff\XYZtoRGB24(input_arg1 input_arg2)
   ```
 
   **C implementation:** [tif_luv.c:858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=en#line-858)
@@ -3174,12 +3174,12 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\LogL10fromY`](../../docs/core_catalog/bindings/image.lm2#L77385)
+- [`image.tiff\LogL10fromY`](../../docs/core_catalog/bindings/image.lm2#L77385)
 
   **Call shape [`LogL10fromY`](../../docs/core_catalog/bindings/image.lm2#L77385):**
 
   ```lm2
-  image\tiff\libtiff\LogL10fromY(input_arg1 input_arg2)
+  image.tiff\libtiff\LogL10fromY(input_arg1 input_arg2)
   ```
 
   **C implementation:** [tif_luv.c:888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=en#line-888)
@@ -3192,12 +3192,12 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\LogL10toY`](../../docs/core_catalog/bindings/image.lm2#L77261)
+- [`image.tiff\LogL10toY`](../../docs/core_catalog/bindings/image.lm2#L77261)
 
   **LMX example:**
 
   ```lm2
-  image\tiff\libtiff\LogL10toY(0)
+  image.tiff\libtiff\LogL10toY(0)
   ```
 
   Expected result — `0.0`.
@@ -3205,7 +3205,7 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
   **Call shape [`LogL10toY`](../../docs/core_catalog/bindings/image.lm2#L77261):**
 
   ```lm2
-  image\tiff\libtiff\LogL10toY(input_arg1)
+  image.tiff\libtiff\LogL10toY(input_arg1)
   ```
 
   **C implementation:** [tif_luv.c:878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=en#line-878)
@@ -3218,12 +3218,12 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\LogL16fromY`](../../docs/core_catalog/bindings/image.lm2#L77391)
+- [`image.tiff\LogL16fromY`](../../docs/core_catalog/bindings/image.lm2#L77391)
 
   **Call shape [`LogL16fromY`](../../docs/core_catalog/bindings/image.lm2#L77391):**
 
   ```lm2
-  image\tiff\libtiff\LogL16fromY(input_arg1 input_arg2)
+  image.tiff\libtiff\LogL16fromY(input_arg1 input_arg2)
   ```
 
   **C implementation:** [tif_luv.c:810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=en#line-810)
@@ -3236,12 +3236,12 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\LogL16toY`](../../docs/core_catalog/bindings/image.lm2#L77266)
+- [`image.tiff\LogL16toY`](../../docs/core_catalog/bindings/image.lm2#L77266)
 
   **Call shape [`LogL16toY`](../../docs/core_catalog/bindings/image.lm2#L77266):**
 
   ```lm2
-  image\tiff\libtiff\LogL16toY(input_arg1)
+  image.tiff\libtiff\LogL16toY(input_arg1)
   ```
 
   <a id="worked-capi_4fca2cdd7ed0edba"></a>
@@ -3251,7 +3251,7 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   ```lm2
   double:
-      observed := image\tiff\libtiff\LogL16toY(inputInt1)
+      observed := image.tiff\libtiff\LogL16toY(inputInt1)
       difference := observed - reference
   ```
 
@@ -3267,12 +3267,12 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\LogLuv24fromXYZ`](../../docs/core_catalog/bindings/image.lm2#L78451)
+- [`image.tiff\LogLuv24fromXYZ`](../../docs/core_catalog/bindings/image.lm2#L78451)
 
   **Call shape [`LogLuv24fromXYZ`](../../docs/core_catalog/bindings/image.lm2#L78451):**
 
   ```lm2
-  image\tiff\libtiff\LogLuv24fromXYZ(input_arg1 input_arg2)
+  image.tiff\libtiff\LogLuv24fromXYZ(input_arg1 input_arg2)
   ```
 
   **C implementation:** [tif_luv.c:1057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=en#line-1057)
@@ -3285,12 +3285,12 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\LogLuv24toXYZ`](../../docs/core_catalog/bindings/image.lm2#L78558)
+- [`image.tiff\LogLuv24toXYZ`](../../docs/core_catalog/bindings/image.lm2#L78558)
 
   **Call shape [`LogLuv24toXYZ`](../../docs/core_catalog/bindings/image.lm2#L78558):**
 
   ```lm2
-  image\tiff\libtiff\LogLuv24toXYZ(input_arg1 input_arg2)
+  image.tiff\libtiff\LogLuv24toXYZ(input_arg1 input_arg2)
   ```
 
   **C implementation:** [tif_luv.c:1027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=en#line-1027)
@@ -3303,12 +3303,12 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\LogLuv32fromXYZ`](../../docs/core_catalog/bindings/image.lm2#L78457)
+- [`image.tiff\LogLuv32fromXYZ`](../../docs/core_catalog/bindings/image.lm2#L78457)
 
   **Call shape [`LogLuv32fromXYZ`](../../docs/core_catalog/bindings/image.lm2#L78457):**
 
   ```lm2
-  image\tiff\libtiff\LogLuv32fromXYZ(input_arg1 input_arg2)
+  image.tiff\libtiff\LogLuv32fromXYZ(input_arg1 input_arg2)
   ```
 
   **C implementation:** [tif_luv.c:1198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=en#line-1198)
@@ -3321,12 +3321,12 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\LogLuv32toXYZ`](../../docs/core_catalog/bindings/image.lm2#L78564)
+- [`image.tiff\LogLuv32toXYZ`](../../docs/core_catalog/bindings/image.lm2#L78564)
 
   **Call shape [`LogLuv32toXYZ`](../../docs/core_catalog/bindings/image.lm2#L78564):**
 
   ```lm2
-  image\tiff\libtiff\LogLuv32toXYZ(input_arg1 input_arg2)
+  image.tiff\libtiff\LogLuv32toXYZ(input_arg1 input_arg2)
   ```
 
   **C implementation:** [tif_luv.c:1173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=en#line-1173)
@@ -3349,7 +3349,7 @@ BlackLuminance:
     return: double
     run:
         sample :int 0
-        return: image\tiff\libtiff\LogL10toY(sample)
+        return: image.tiff\libtiff\LogL10toY(sample)
 ```
 
 The result is 0.0. The reserved code is distinct from the positive levels of the logarithmic scale.
@@ -3381,14 +3381,14 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 | `handler`, `errorhandler_user_data`, `warnhandler_user_data` | Error/warning callback and data passed to it. |
 | `max_single_mem_alloc`, `max_cumulated_mem_alloc` | Single-allocation and cumulative-allocation limits in bytes. |
 
-- [`image\tiff\TIFFCleanup`](../../docs/core_catalog/bindings/image.lm2#L78995)
+- [`image.tiff\TIFFCleanup`](../../docs/core_catalog/bindings/image.lm2#L78995)
 
   Auxiliary function to free the TIFF structure. Given structure will be completely freed, so you should save opened file handle and pointer to the close procedure in external variables before calling _TIFFCleanup(), if you will need these ones to close the file.
 
   **Call shape [`TIFFCleanup`](../../docs/core_catalog/bindings/image.lm2#L78995):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCleanup(input_tif)
+  image.tiff\libtiff\TIFFCleanup(input_tif)
   ```
 
   **C implementation:** [tif_close.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_close.c&lang=en#line-44)
@@ -3401,12 +3401,12 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFClientOpen`](../../docs/core_catalog/bindings/image.lm2#L77305)
+- [`image.tiff\TIFFClientOpen`](../../docs/core_catalog/bindings/image.lm2#L77305)
 
   **Call shape [`TIFFClientOpen`](../../docs/core_catalog/bindings/image.lm2#L77305):**
 
   ```lm2
-  image\tiff\libtiff\TIFFClientOpen(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10)
+  image.tiff\libtiff\TIFFClientOpen(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10)
   ```
 
   **C implementation:** [tif_open.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-289)
@@ -3419,12 +3419,12 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFClientOpenExt`](../../docs/core_catalog/bindings/image.lm2#L77333)
+- [`image.tiff\TIFFClientOpenExt`](../../docs/core_catalog/bindings/image.lm2#L77333)
 
   **Call shape [`TIFFClientOpenExt`](../../docs/core_catalog/bindings/image.lm2#L77333):**
 
   ```lm2
-  image\tiff\libtiff\TIFFClientOpenExt(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10 input_opts)
+  image.tiff\libtiff\TIFFClientOpenExt(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10 input_opts)
   ```
 
   **C implementation:** [tif_open.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-300)
@@ -3437,14 +3437,14 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFClientdata`](../../docs/core_catalog/bindings/image.lm2#L78832)
+- [`image.tiff\TIFFClientdata`](../../docs/core_catalog/bindings/image.lm2#L78832)
 
   Return open file's clientdata.
 
   **Call shape [`TIFFClientdata`](../../docs/core_catalog/bindings/image.lm2#L78832):**
 
   ```lm2
-  image\tiff\libtiff\TIFFClientdata(input_arg1)
+  image.tiff\libtiff\TIFFClientdata(input_arg1)
   ```
 
   **C implementation:** [tif_open.c:835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-835)
@@ -3457,14 +3457,14 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFClose`](../../docs/core_catalog/bindings/image.lm2#L79001)
+- [`image.tiff\TIFFClose`](../../docs/core_catalog/bindings/image.lm2#L79001)
 
   Close a previously opened TIFF file.
 
   **Call shape [`TIFFClose`](../../docs/core_catalog/bindings/image.lm2#L79001):**
 
   ```lm2
-  image\tiff\libtiff\TIFFClose(input_tif)
+  image.tiff\libtiff\TIFFClose(input_tif)
   ```
 
   <details>
@@ -3486,12 +3486,12 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFFdOpen`](../../docs/core_catalog/bindings/image.lm2#L77404)
+- [`image.tiff\TIFFFdOpen`](../../docs/core_catalog/bindings/image.lm2#L77404)
 
   **Call shape [`TIFFFdOpen`](../../docs/core_catalog/bindings/image.lm2#L77404):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFdOpen(input_arg1 input_arg2 input_arg3)
+  image.tiff\libtiff\TIFFFdOpen(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation — source variants:** [tif_unix.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_unix.c&lang=en#line-210) · [tif_win32.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_win32.c&lang=en#line-209)
@@ -3504,12 +3504,12 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFFdOpenExt`](../../docs/core_catalog/bindings/image.lm2#L77419)
+- [`image.tiff\TIFFFdOpenExt`](../../docs/core_catalog/bindings/image.lm2#L77419)
 
   **Call shape [`TIFFFdOpenExt`](../../docs/core_catalog/bindings/image.lm2#L77419):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFdOpenExt(input_arg1 input_arg2 input_arg3 input_opts)
+  image.tiff\libtiff\TIFFFdOpenExt(input_arg1 input_arg2 input_arg3 input_opts)
   ```
 
   **C implementation — source variants:** [tif_unix.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_unix.c&lang=en#line-215) · [tif_win32.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_win32.c&lang=en#line-214)
@@ -3522,14 +3522,14 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFFileName`](../../docs/core_catalog/bindings/image.lm2#L78669)
+- [`image.tiff\TIFFFileName`](../../docs/core_catalog/bindings/image.lm2#L78669)
 
   Return open file's name.
 
   **Call shape [`TIFFFileName`](../../docs/core_catalog/bindings/image.lm2#L78669):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFileName(input_arg1)
+  image.tiff\libtiff\TIFFFileName(input_arg1)
   ```
 
   **C implementation:** [tif_open.c:805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-805)
@@ -3542,14 +3542,14 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFFileno`](../../docs/core_catalog/bindings/image.lm2#L78713)
+- [`image.tiff\TIFFFileno`](../../docs/core_catalog/bindings/image.lm2#L78713)
 
   Return open file's I/O descriptor.
 
   **Call shape [`TIFFFileno`](../../docs/core_catalog/bindings/image.lm2#L78713):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFileno(input_arg1)
+  image.tiff\libtiff\TIFFFileno(input_arg1)
   ```
 
   <a id="worked-capi_8529c80af56ed092"></a>
@@ -3559,7 +3559,7 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   ```lm2
   int:
-      descriptor := image\tiff\libtiff\TIFFFileno(tiff)
+      descriptor := image.tiff\libtiff\TIFFFileno(tiff)
       sameFileDescriptor := descriptor = original
   ```
 
@@ -3575,12 +3575,12 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFGetClientInfo`](../../docs/core_catalog/bindings/image.lm2#L77649)
+- [`image.tiff\TIFFGetClientInfo`](../../docs/core_catalog/bindings/image.lm2#L77649)
 
   **Call shape [`TIFFGetClientInfo`](../../docs/core_catalog/bindings/image.lm2#L77649):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetClientInfo(input_arg1 input_arg2)
+  image.tiff\libtiff\TIFFGetClientInfo(input_arg1 input_arg2)
   ```
 
   **C implementation:** [tif_extension.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_extension.c&lang=en#line-64)
@@ -3593,14 +3593,14 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFGetCloseProc`](../../docs/core_catalog/bindings/image.lm2#L78603)
+- [`image.tiff\TIFFGetCloseProc`](../../docs/core_catalog/bindings/image.lm2#L78603)
 
   Return pointer to file close method.
 
   **Call shape [`TIFFGetCloseProc`](../../docs/core_catalog/bindings/image.lm2#L78603):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetCloseProc(input_arg1)
+  image.tiff\libtiff\TIFFGetCloseProc(input_arg1)
   ```
 
   **C implementation:** [tif_open.c:934](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-934)
@@ -3613,14 +3613,14 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFGetMode`](../../docs/core_catalog/bindings/image.lm2#L78727)
+- [`image.tiff\TIFFGetMode`](../../docs/core_catalog/bindings/image.lm2#L78727)
 
   Return read/write mode.
 
   **Call shape [`TIFFGetMode`](../../docs/core_catalog/bindings/image.lm2#L78727):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetMode(input_arg1)
+  image.tiff\libtiff\TIFFGetMode(input_arg1)
   ```
 
   **C implementation:** [tif_open.c:850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-850)
@@ -3633,14 +3633,14 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFOpen`](../../docs/core_catalog/bindings/image.lm2#L77242)
+- [`image.tiff\TIFFOpen`](../../docs/core_catalog/bindings/image.lm2#L77242)
 
   Open a TIFF file for read/writing.
 
   **Call shape [`TIFFOpen`](../../docs/core_catalog/bindings/image.lm2#L77242):**
 
   ```lm2
-  image\tiff\libtiff\TIFFOpen(input_arg1 input_arg2)
+  image.tiff\libtiff\TIFFOpen(input_arg1 input_arg2)
   ```
 
   **C implementation — source variants:** [tif_unix.c:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_unix.c&lang=en#line-233) · [tif_win32.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_win32.c&lang=en#line-246)
@@ -3653,12 +3653,12 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFOpenExt`](../../docs/core_catalog/bindings/image.lm2#L77279)
+- [`image.tiff\TIFFOpenExt`](../../docs/core_catalog/bindings/image.lm2#L77279)
 
   **Call shape [`TIFFOpenExt`](../../docs/core_catalog/bindings/image.lm2#L77279):**
 
   ```lm2
-  image\tiff\libtiff\TIFFOpenExt(input_arg1 input_arg2 input_opts)
+  image.tiff\libtiff\TIFFOpenExt(input_arg1 input_arg2 input_opts)
   ```
 
   **C implementation — source variants:** [tif_unix.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_unix.c&lang=en#line-238) · [tif_win32.c:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_win32.c&lang=en#line-251)
@@ -3671,12 +3671,12 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFOpenOptionsAlloc`](../../docs/core_catalog/bindings/image.lm2#L78592)
+- [`image.tiff\TIFFOpenOptionsAlloc`](../../docs/core_catalog/bindings/image.lm2#L78592)
 
   **Call shape [`TIFFOpenOptionsAlloc`](../../docs/core_catalog/bindings/image.lm2#L78592):**
 
   ```lm2
-  image\tiff\libtiff\TIFFOpenOptionsAlloc()
+  image.tiff\libtiff\TIFFOpenOptionsAlloc()
   ```
 
   **C implementation:** [tif_open.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-80)
@@ -3689,12 +3689,12 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFOpenOptionsFree`](../../docs/core_catalog/bindings/image.lm2#L79019)
+- [`image.tiff\TIFFOpenOptionsFree`](../../docs/core_catalog/bindings/image.lm2#L79019)
 
   **Call shape [`TIFFOpenOptionsFree`](../../docs/core_catalog/bindings/image.lm2#L79019):**
 
   ```lm2
-  image\tiff\libtiff\TIFFOpenOptionsFree(input_arg1)
+  image.tiff\libtiff\TIFFOpenOptionsFree(input_arg1)
   ```
 
   **C implementation:** [tif_open.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-87)
@@ -3707,12 +3707,12 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFOpenOptionsSetErrorHandlerExtR`](../../docs/core_catalog/bindings/image.lm2#L77484)
+- [`image.tiff\TIFFOpenOptionsSetErrorHandlerExtR`](../../docs/core_catalog/bindings/image.lm2#L77484)
 
   **Call shape [`TIFFOpenOptionsSetErrorHandlerExtR`](../../docs/core_catalog/bindings/image.lm2#L77484):**
 
   ```lm2
-  image\tiff\libtiff\TIFFOpenOptionsSetErrorHandlerExtR(input_opts input_handler input_errorhandler_user_data)
+  image.tiff\libtiff\TIFFOpenOptionsSetErrorHandlerExtR(input_opts input_handler input_errorhandler_user_data)
   ```
 
   **C implementation:** [tif_open.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-121)
@@ -3725,14 +3725,14 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFOpenOptionsSetMaxCumulatedMemAlloc`](../../docs/core_catalog/bindings/image.lm2#L77522)
+- [`image.tiff\TIFFOpenOptionsSetMaxCumulatedMemAlloc`](../../docs/core_catalog/bindings/image.lm2#L77522)
 
   Define a limit in bytes for the cumulated memory allocations done by libtiff on a given TIFF handle. If max_cumulated_mem_alloc is set to 0, which is the default, no other limit that the underlying _TIFFmalloc() or TIFFOpenOptionsSetMaxSingleMemAlloc() will be applied.
 
   **Call shape [`TIFFOpenOptionsSetMaxCumulatedMemAlloc`](../../docs/core_catalog/bindings/image.lm2#L77522):**
 
   ```lm2
-  image\tiff\libtiff\TIFFOpenOptionsSetMaxCumulatedMemAlloc(input_opts input_max_cumulated_mem_alloc)
+  image.tiff\libtiff\TIFFOpenOptionsSetMaxCumulatedMemAlloc(input_opts input_max_cumulated_mem_alloc)
   ```
 
   **C implementation:** [tif_open.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-106)
@@ -3745,14 +3745,14 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFOpenOptionsSetMaxSingleMemAlloc`](../../docs/core_catalog/bindings/image.lm2#L77536)
+- [`image.tiff\TIFFOpenOptionsSetMaxSingleMemAlloc`](../../docs/core_catalog/bindings/image.lm2#L77536)
 
   Define a limit in bytes for a single memory allocation done by libtiff. If max_single_mem_alloc is set to 0, which is the default, no other limit that the underlying _TIFFmalloc() or TIFFOpenOptionsSetMaxCumulatedMemAlloc() will be applied.
 
   **Call shape [`TIFFOpenOptionsSetMaxSingleMemAlloc`](../../docs/core_catalog/bindings/image.lm2#L77536):**
 
   ```lm2
-  image\tiff\libtiff\TIFFOpenOptionsSetMaxSingleMemAlloc(input_opts input_max_single_mem_alloc)
+  image.tiff\libtiff\TIFFOpenOptionsSetMaxSingleMemAlloc(input_opts input_max_single_mem_alloc)
   ```
 
   **C implementation:** [tif_open.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-94)
@@ -3765,12 +3765,12 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFOpenOptionsSetWarningHandlerExtR`](../../docs/core_catalog/bindings/image.lm2#L77496)
+- [`image.tiff\TIFFOpenOptionsSetWarningHandlerExtR`](../../docs/core_catalog/bindings/image.lm2#L77496)
 
   **Call shape [`TIFFOpenOptionsSetWarningHandlerExtR`](../../docs/core_catalog/bindings/image.lm2#L77496):**
 
   ```lm2
-  image\tiff\libtiff\TIFFOpenOptionsSetWarningHandlerExtR(input_opts input_handler input_warnhandler_user_data)
+  image.tiff\libtiff\TIFFOpenOptionsSetWarningHandlerExtR(input_opts input_handler input_warnhandler_user_data)
   ```
 
   **C implementation:** [tif_open.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-129)
@@ -3783,14 +3783,14 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFOpenW`](../../docs/core_catalog/bindings/image.lm2#L77346)
+- [`image.tiff\TIFFOpenW`](../../docs/core_catalog/bindings/image.lm2#L77346)
 
   Open a TIFF file with a Unicode filename, for read/writing.
 
   **Call shape [`TIFFOpenW`](../../docs/core_catalog/bindings/image.lm2#L77346):**
 
   ```lm2
-  image\tiff\libtiff\TIFFOpenW(input_arg1 input_arg2)
+  image.tiff\libtiff\TIFFOpenW(input_arg1 input_arg2)
   ```
 
   **C implementation — source variants:** [tif_unix.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_unix.c&lang=en#line-279) · [tif_win32.c:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_win32.c&lang=en#line-302)
@@ -3803,12 +3803,12 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFOpenWExt`](../../docs/core_catalog/bindings/image.lm2#L77360)
+- [`image.tiff\TIFFOpenWExt`](../../docs/core_catalog/bindings/image.lm2#L77360)
 
   **Call shape [`TIFFOpenWExt`](../../docs/core_catalog/bindings/image.lm2#L77360):**
 
   ```lm2
-  image\tiff\libtiff\TIFFOpenWExt(input_arg1 input_arg2 input_opts)
+  image.tiff\libtiff\TIFFOpenWExt(input_arg1 input_arg2 input_opts)
   ```
 
   **C implementation — source variants:** [tif_unix.c:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_unix.c&lang=en#line-283) · [tif_win32.c:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_win32.c&lang=en#line-307)
@@ -3821,12 +3821,12 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFSetClientInfo`](../../docs/core_catalog/bindings/image.lm2#L77734)
+- [`image.tiff\TIFFSetClientInfo`](../../docs/core_catalog/bindings/image.lm2#L77734)
 
   **Call shape [`TIFFSetClientInfo`](../../docs/core_catalog/bindings/image.lm2#L77734):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetClientInfo(input_arg1 input_arg2 input_arg3)
+  image.tiff\libtiff\TIFFSetClientInfo(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [tif_extension.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_extension.c&lang=en#line-78)
@@ -3839,14 +3839,14 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFSetClientdata`](../../docs/core_catalog/bindings/image.lm2#L77885)
+- [`image.tiff\TIFFSetClientdata`](../../docs/core_catalog/bindings/image.lm2#L77885)
 
   Set open file's clientdata, and return previous value.
 
   **Call shape [`TIFFSetClientdata`](../../docs/core_catalog/bindings/image.lm2#L77885):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetClientdata(input_arg1 input_arg2)
+  image.tiff\libtiff\TIFFSetClientdata(input_arg1 input_arg2)
   ```
 
   **C implementation:** [tif_open.c:840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-840)
@@ -3859,14 +3859,14 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFSetFileName`](../../docs/core_catalog/bindings/image.lm2#L77638)
+- [`image.tiff\TIFFSetFileName`](../../docs/core_catalog/bindings/image.lm2#L77638)
 
   Set the file name.
 
   **Call shape [`TIFFSetFileName`](../../docs/core_catalog/bindings/image.lm2#L77638):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetFileName(input_arg1 input_arg2)
+  image.tiff\libtiff\TIFFSetFileName(input_arg1 input_arg2)
   ```
 
   **C implementation:** [tif_open.c:810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-810)
@@ -3879,14 +3879,14 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFSetFileno`](../../docs/core_catalog/bindings/image.lm2#L77673)
+- [`image.tiff\TIFFSetFileno`](../../docs/core_catalog/bindings/image.lm2#L77673)
 
   Set open file's I/O descriptor, and return previous value.
 
   **Call shape [`TIFFSetFileno`](../../docs/core_catalog/bindings/image.lm2#L77673):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetFileno(input_arg1 input_arg2)
+  image.tiff\libtiff\TIFFSetFileno(input_arg1 input_arg2)
   ```
 
   **C implementation:** [tif_open.c:825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-825)
@@ -3899,14 +3899,14 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFSetMode`](../../docs/core_catalog/bindings/image.lm2#L77680)
+- [`image.tiff\TIFFSetMode`](../../docs/core_catalog/bindings/image.lm2#L77680)
 
   Return read/write mode.
 
   **Call shape [`TIFFSetMode`](../../docs/core_catalog/bindings/image.lm2#L77680):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetMode(input_arg1 input_arg2)
+  image.tiff\libtiff\TIFFSetMode(input_arg1 input_arg2)
   ```
 
   **C implementation:** [tif_open.c:855](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-855)
@@ -3932,7 +3932,7 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 | `TIFFFindCODEC`/`TIFFIsCODECConfigured`: `arg1`; `TIFFRegisterCODEC`: `arg1`, `arg2`, `arg3` | Numeric compression-scheme code; registration additionally takes a name and codec initializer. |
 | `TIFFUnRegisterCODEC`: `arg1` | Previously registered codec description. Version and codec-list queries take no arguments. |
 
-- [`image\tiff\TIFFError`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_e592f8646a758913)
+- [`image.tiff\TIFFError`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_e592f8646a758913)
 
   **Call form `TIFFError`:** variadic arguments require a finite typed specialization
 
@@ -3946,7 +3946,7 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFErrorExt`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_44446e60d02774c0)
+- [`image.tiff\TIFFErrorExt`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_44446e60d02774c0)
 
   **Call form `TIFFErrorExt`:** variadic arguments require a finite typed specialization
 
@@ -3960,7 +3960,7 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFErrorExtR`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_41497ac628389a63)
+- [`image.tiff\TIFFErrorExtR`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_41497ac628389a63)
 
   **Call form `TIFFErrorExtR`:** variadic arguments require a finite typed specialization
 
@@ -3974,12 +3974,12 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFFindCODEC`](../../docs/core_catalog/bindings/image.lm2#L79162)
+- [`image.tiff\TIFFFindCODEC`](../../docs/core_catalog/bindings/image.lm2#L79162)
 
   **Call shape [`TIFFFindCODEC`](../../docs/core_catalog/bindings/image.lm2#L79162):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFindCODEC(input_arg1)
+  image.tiff\libtiff\TIFFFindCODEC(input_arg1)
   ```
 
   **C implementation:** [tif_compress.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_compress.c&lang=en#line-214)
@@ -3992,7 +3992,7 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFGetConfiguredCODECs`](../../docs/core_catalog/bindings/image.lm2#L78584)
+- [`image.tiff\TIFFGetConfiguredCODECs`](../../docs/core_catalog/bindings/image.lm2#L78584)
 
   Get list of configured codecs, both built-in and registered by user. Caller is responsible to free this structure.
 
@@ -4002,7 +4002,7 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
   **Call shape [`TIFFGetConfiguredCODECs`](../../docs/core_catalog/bindings/image.lm2#L78584):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetConfiguredCODECs()
+  image.tiff\libtiff\TIFFGetConfiguredCODECs()
   ```
 
   **C implementation:** [tif_compress.c:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_compress.c&lang=en#line-285)
@@ -4015,12 +4015,12 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFGetVersion`](../../docs/core_catalog/bindings/image.lm2#L78573)
+- [`image.tiff\TIFFGetVersion`](../../docs/core_catalog/bindings/image.lm2#L78573)
 
   **Call shape [`TIFFGetVersion`](../../docs/core_catalog/bindings/image.lm2#L78573):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetVersion()
+  image.tiff\libtiff\TIFFGetVersion()
   ```
 
   <a id="worked-capi_e431c40c18f4fcd4"></a>
@@ -4029,7 +4029,7 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
   Save the address returned by `TIFFGetVersion` and check it before accessing the data.
 
   ```lm2
-  const: address :@char image\tiff\libtiff\TIFFGetVersion()
+  const: address :@char image.tiff\libtiff\TIFFGetVersion()
   hasAddress :int (address != 0)
   ```
 
@@ -4045,7 +4045,7 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFIsCODECConfigured`](../../docs/core_catalog/bindings/image.lm2#L79153)
+- [`image.tiff\TIFFIsCODECConfigured`](../../docs/core_catalog/bindings/image.lm2#L79153)
 
   Check whether we have working codec for the specific coding scheme.
 
@@ -4055,7 +4055,7 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
   **Call shape [`TIFFIsCODECConfigured`](../../docs/core_catalog/bindings/image.lm2#L79153):**
 
   ```lm2
-  image\tiff\libtiff\TIFFIsCODECConfigured(input_arg1)
+  image.tiff\libtiff\TIFFIsCODECConfigured(input_arg1)
   ```
 
   **C implementation:** [tif_codec.c:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_codec.c&lang=en#line-146)
@@ -4068,12 +4068,12 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFRegisterCODEC`](../../docs/core_catalog/bindings/image.lm2#L78547)
+- [`image.tiff\TIFFRegisterCODEC`](../../docs/core_catalog/bindings/image.lm2#L78547)
 
   **Call shape [`TIFFRegisterCODEC`](../../docs/core_catalog/bindings/image.lm2#L78547):**
 
   ```lm2
-  image\tiff\libtiff\TIFFRegisterCODEC(input_arg1 input_arg2 input_arg3)
+  image.tiff\libtiff\TIFFRegisterCODEC(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [tif_compress.c:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_compress.c&lang=en#line-228)
@@ -4086,12 +4086,12 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFSetErrorHandler`](../../docs/core_catalog/bindings/image.lm2#L77215)
+- [`image.tiff\TIFFSetErrorHandler`](../../docs/core_catalog/bindings/image.lm2#L77215)
 
   **Call shape [`TIFFSetErrorHandler`](../../docs/core_catalog/bindings/image.lm2#L77215):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetErrorHandler(input_arg1)
+  image.tiff\libtiff\TIFFSetErrorHandler(input_arg1)
   ```
 
   **C implementation:** [tif_error.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_error.c&lang=en#line-32)
@@ -4104,12 +4104,12 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFSetErrorHandlerExt`](../../docs/core_catalog/bindings/image.lm2#L77200)
+- [`image.tiff\TIFFSetErrorHandlerExt`](../../docs/core_catalog/bindings/image.lm2#L77200)
 
   **Call shape [`TIFFSetErrorHandlerExt`](../../docs/core_catalog/bindings/image.lm2#L77200):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetErrorHandlerExt(input_arg1)
+  image.tiff\libtiff\TIFFSetErrorHandlerExt(input_arg1)
   ```
 
   **C implementation:** [tif_error.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_error.c&lang=en#line-39)
@@ -4122,12 +4122,12 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFSetWarningHandler`](../../docs/core_catalog/bindings/image.lm2#L77220)
+- [`image.tiff\TIFFSetWarningHandler`](../../docs/core_catalog/bindings/image.lm2#L77220)
 
   **Call shape [`TIFFSetWarningHandler`](../../docs/core_catalog/bindings/image.lm2#L77220):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetWarningHandler(input_arg1)
+  image.tiff\libtiff\TIFFSetWarningHandler(input_arg1)
   ```
 
   **C implementation:** [tif_warning.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_warning.c&lang=en#line-32)
@@ -4140,12 +4140,12 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFSetWarningHandlerExt`](../../docs/core_catalog/bindings/image.lm2#L77205)
+- [`image.tiff\TIFFSetWarningHandlerExt`](../../docs/core_catalog/bindings/image.lm2#L77205)
 
   **Call shape [`TIFFSetWarningHandlerExt`](../../docs/core_catalog/bindings/image.lm2#L77205):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetWarningHandlerExt(input_arg1)
+  image.tiff\libtiff\TIFFSetWarningHandlerExt(input_arg1)
   ```
 
   **C implementation:** [tif_warning.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_warning.c&lang=en#line-39)
@@ -4158,12 +4158,12 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFUnRegisterCODEC`](../../docs/core_catalog/bindings/image.lm2#L79010)
+- [`image.tiff\TIFFUnRegisterCODEC`](../../docs/core_catalog/bindings/image.lm2#L79010)
 
   **Call shape [`TIFFUnRegisterCODEC`](../../docs/core_catalog/bindings/image.lm2#L79010):**
 
   ```lm2
-  image\tiff\libtiff\TIFFUnRegisterCODEC(input_arg1)
+  image.tiff\libtiff\TIFFUnRegisterCODEC(input_arg1)
   ```
 
   **C implementation:** [tif_compress.c:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_compress.c&lang=en#line-256)
@@ -4176,7 +4176,7 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFWarning`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_fed3a927e75c05ae)
+- [`image.tiff\TIFFWarning`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_fed3a927e75c05ae)
 
   **Call form `TIFFWarning`:** variadic arguments require a finite typed specialization
 
@@ -4190,7 +4190,7 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFWarningExt`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_5b4acd641e597672)
+- [`image.tiff\TIFFWarningExt`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_5b4acd641e597672)
 
   **Call form `TIFFWarningExt`:** variadic arguments require a finite typed specialization
 
@@ -4204,7 +4204,7 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFWarningExtR`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_3800512ee49a1863)
+- [`image.tiff\TIFFWarningExtR`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_3800512ee49a1863)
 
   **Call form `TIFFWarningExtR`:** variadic arguments require a finite typed specialization
 
@@ -4229,14 +4229,14 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 | `TIFFDataWidth`: `arg1` | TIFF data type whose width in bytes is requested. |
 | `TIFFGetBitRevTable`: `arg1` | Selects a bit-reversal table or an identity byte table. |
 
-- [`image\tiff\TIFFDataWidth`](../../docs/core_catalog/bindings/image.lm2#L77190)
+- [`image.tiff\TIFFDataWidth`](../../docs/core_catalog/bindings/image.lm2#L77190)
 
   table of tag datatype widths within TIFF file.
 
   **Call shape [`TIFFDataWidth`](../../docs/core_catalog/bindings/image.lm2#L77190):**
 
   ```lm2
-  image\tiff\libtiff\TIFFDataWidth(input_arg1)
+  image.tiff\libtiff\TIFFDataWidth(input_arg1)
   ```
 
   <a id="worked-capi_b8fc4b2cb6320a09"></a>
@@ -4246,7 +4246,7 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   ```lm2
   int:
-      measured := image\tiff\libtiff\TIFFDataWidth(inputTIFFDataType1)
+      measured := image.tiff\libtiff\TIFFDataWidth(inputTIFFDataType1)
       atLeast16 := measured >= 16
   ```
 
@@ -4269,12 +4269,12 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFGetBitRevTable`](../../docs/core_catalog/bindings/image.lm2#L77252)
+- [`image.tiff\TIFFGetBitRevTable`](../../docs/core_catalog/bindings/image.lm2#L77252)
 
   **Call shape [`TIFFGetBitRevTable`](../../docs/core_catalog/bindings/image.lm2#L77252):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetBitRevTable(input_arg1)
+  image.tiff\libtiff\TIFFGetBitRevTable(input_arg1)
   ```
 
   **C implementation:** [tif_swab.c:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-305)
@@ -4287,12 +4287,12 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFGetMaxCompressionRatio`](../../docs/core_catalog/bindings/image.lm2#L78950)
+- [`image.tiff\TIFFGetMaxCompressionRatio`](../../docs/core_catalog/bindings/image.lm2#L78950)
 
   **Call shape [`TIFFGetMaxCompressionRatio`](../../docs/core_catalog/bindings/image.lm2#L78950):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetMaxCompressionRatio(input_tif)
+  image.tiff\libtiff\TIFFGetMaxCompressionRatio(input_tif)
   ```
 
   **C implementation:** [tif_compress.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_compress.c&lang=en#line-195)
@@ -4305,14 +4305,14 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFIsBigEndian`](../../docs/core_catalog/bindings/image.lm2#L78739)
+- [`image.tiff\TIFFIsBigEndian`](../../docs/core_catalog/bindings/image.lm2#L78739)
 
   Return nonzero if given file was written in big-endian order.
 
   **Call shape [`TIFFIsBigEndian`](../../docs/core_catalog/bindings/image.lm2#L78739):**
 
   ```lm2
-  image\tiff\libtiff\TIFFIsBigEndian(input_arg1)
+  image.tiff\libtiff\TIFFIsBigEndian(input_arg1)
   ```
 
   **C implementation:** [tif_open.c:906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-906)
@@ -4325,14 +4325,14 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFIsBigTIFF`](../../docs/core_catalog/bindings/image.lm2#L78745)
+- [`image.tiff\TIFFIsBigTIFF`](../../docs/core_catalog/bindings/image.lm2#L78745)
 
   Return nonzero if given file is BigTIFF style.
 
   **Call shape [`TIFFIsBigTIFF`](../../docs/core_catalog/bindings/image.lm2#L78745):**
 
   ```lm2
-  image\tiff\libtiff\TIFFIsBigTIFF(input_arg1)
+  image.tiff\libtiff\TIFFIsBigTIFF(input_arg1)
   ```
 
   **C implementation:** [tif_open.c:914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-914)
@@ -4345,14 +4345,14 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFIsByteSwapped`](../../docs/core_catalog/bindings/image.lm2#L78751)
+- [`image.tiff\TIFFIsByteSwapped`](../../docs/core_catalog/bindings/image.lm2#L78751)
 
   Return nonzero if the file has byte-swapped data.
 
   **Call shape [`TIFFIsByteSwapped`](../../docs/core_catalog/bindings/image.lm2#L78751):**
 
   ```lm2
-  image\tiff\libtiff\TIFFIsByteSwapped(input_arg1)
+  image.tiff\libtiff\TIFFIsByteSwapped(input_arg1)
   ```
 
   **C implementation:** [tif_open.c:891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-891)
@@ -4365,14 +4365,14 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFIsMSB2LSB`](../../docs/core_catalog/bindings/image.lm2#L78757)
+- [`image.tiff\TIFFIsMSB2LSB`](../../docs/core_catalog/bindings/image.lm2#L78757)
 
   Return nonzero if the data is returned in MSB-to-LSB bit order.
 
   **Call shape [`TIFFIsMSB2LSB`](../../docs/core_catalog/bindings/image.lm2#L78757):**
 
   ```lm2
-  image\tiff\libtiff\TIFFIsMSB2LSB(input_arg1)
+  image.tiff\libtiff\TIFFIsMSB2LSB(input_arg1)
   ```
 
   **C implementation:** [tif_open.c:901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-901)
@@ -4385,14 +4385,14 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFIsUpSampled`](../../docs/core_catalog/bindings/image.lm2#L78769)
+- [`image.tiff\TIFFIsUpSampled`](../../docs/core_catalog/bindings/image.lm2#L78769)
 
   Return nonzero if the data is returned up-sampled.
 
   **Call shape [`TIFFIsUpSampled`](../../docs/core_catalog/bindings/image.lm2#L78769):**
 
   ```lm2
-  image\tiff\libtiff\TIFFIsUpSampled(input_arg1)
+  image.tiff\libtiff\TIFFIsUpSampled(input_arg1)
   ```
 
   **C implementation:** [tif_open.c:896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-896)
@@ -4414,14 +4414,14 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 | --- | --- |
 | `arg1` | Open TIFF file whose seek, map or unmap callback is queried. |
 
-- [`image\tiff\TIFFGetMapFileProc`](../../docs/core_catalog/bindings/image.lm2#L78613)
+- [`image.tiff\TIFFGetMapFileProc`](../../docs/core_catalog/bindings/image.lm2#L78613)
 
   Return pointer to memory mapping method.
 
   **Call shape [`TIFFGetMapFileProc`](../../docs/core_catalog/bindings/image.lm2#L78613):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetMapFileProc(input_arg1)
+  image.tiff\libtiff\TIFFGetMapFileProc(input_arg1)
   ```
 
   **C implementation:** [tif_open.c:944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-944)
@@ -4434,14 +4434,14 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFGetSeekProc`](../../docs/core_catalog/bindings/image.lm2#L78639)
+- [`image.tiff\TIFFGetSeekProc`](../../docs/core_catalog/bindings/image.lm2#L78639)
 
   Return pointer to file seek method.
 
   **Call shape [`TIFFGetSeekProc`](../../docs/core_catalog/bindings/image.lm2#L78639):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetSeekProc(input_arg1)
+  image.tiff\libtiff\TIFFGetSeekProc(input_arg1)
   ```
 
   <a id="worked-capi_c19e78d8cd579d7f"></a>
@@ -4451,10 +4451,10 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   ```lm2
   ReadTIFFGetSeekProc:
-      inputTIFF1 :@image\tiff\libtiff\TIFF
-      return: image\tiff\libtiff\TIFFSeekProc
+      inputTIFF1 :@image.tiff\libtiff\TIFF
+      return: image.tiff\libtiff\TIFFSeekProc
       run:
-          return: image\tiff\libtiff\TIFFGetSeekProc(inputTIFF1)
+          return: image.tiff\libtiff\TIFFGetSeekProc(inputTIFF1)
   ```
 
   Calling `run` yields a `TIFFSeekProc` value that another method of the same input type can receive.
@@ -4469,14 +4469,14 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\tiff\TIFFGetUnmapFileProc`](../../docs/core_catalog/bindings/image.lm2#L78659)
+- [`image.tiff\TIFFGetUnmapFileProc`](../../docs/core_catalog/bindings/image.lm2#L78659)
 
   Return pointer to memory unmapping method.
 
   **Call shape [`TIFFGetUnmapFileProc`](../../docs/core_catalog/bindings/image.lm2#L78659):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetUnmapFileProc(input_arg1)
+  image.tiff\libtiff\TIFFGetUnmapFileProc(input_arg1)
   ```
 
   **C implementation:** [tif_open.c:949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-949)

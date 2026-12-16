@@ -35,8 +35,8 @@ C99Help_systems_tinycthread:
     ---
     Fixture:
         entry :[]char "capi_dd46ba538bf8ad27"
-        adapter :[]char "os\\thread\\thrd_equal"
-        call :[]char "os\\thread\\thrd_equal"
+        adapter :[]char "os.thread\\thrd_equal"
+        call :[]char "os.thread\\thrd_equal"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "thr0"
@@ -47,10 +47,10 @@ C99Help_systems_tinycthread:
     ---
     Examples:
         usage:
-            os\thread\tinycthread\thrd_t: thr0 thr1
+            os.thread\tinycthread\thrd_t: thr0 thr1
             return: int
             run:
-                return: os\thread\thrd_equal(thr0 thr1)
+                return: os.thread\thrd_equal(thr0 thr1)
     ---
     Tests:
         file :[]char "systems_tinycthread.help.lm2"
@@ -60,10 +60,10 @@ C99Help_systems_tinycthread:
         result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         oracle :[]char "Compare the identities of two distinct live or still-joinable native threads."
         behavior:
-            os\thread\tinycthread\thrd_t: thr0 thr1
+            os.thread\tinycthread\thrd_t: thr0 thr1
             return: int
             check:
-                os\thread\tinycthread\thrd_t:
+                os.thread\tinycthread\thrd_t:
                     input00_00 := thr0
                     input00_01 := thr1
                 actual00 :int C99Help_systems_tinycthread\Examples\usage\run(input00_00 input00_01)

@@ -27,12 +27,12 @@
 | `ipaddr`, `addr`, `acd_conflict_callback` | Ipaddr/addr — проверяемый IPv4-адрес. Acd_conflict_callback получает уведомления об обнаруженном конфликте адреса. |
 | `num_ntp_servers`, `ntp_server_addrs` | Массив адресов NTP-серверов, полученных через DHCP, и число адресов. |
 
-- [`net\acd_add`](../../docs/core_catalog/bindings/net.lm2#L21000)
+- [`net.acd_add`](../../docs/core_catalog/bindings/net.lm2#L21000)
 
   **Форма вызова [`acd_add`](../../docs/core_catalog/bindings/net.lm2#L21000):**
 
   ```lm2
-  net\lwip\acd_add(input_netif input_acd input_acd_conflict_callback)
+  net.lwip\acd_add(input_netif input_acd input_acd_conflict_callback)
   ```
 
   **Реализация C:** [acd.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Facd.c&lang=ru#line-118)
@@ -45,12 +45,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\acd_network_changed_link_down`](../../docs/core_catalog/bindings/net.lm2#L23816)
+- [`net.acd_network_changed_link_down`](../../docs/core_catalog/bindings/net.lm2#L23816)
 
   **Форма вызова [`acd_network_changed_link_down`](../../docs/core_catalog/bindings/net.lm2#L23816):**
 
   ```lm2
-  net\lwip\acd_network_changed_link_down(input_netif)
+  net.lwip\acd_network_changed_link_down(input_netif)
   ```
 
   **Реализация C:** [acd.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Facd.c&lang=ru#line-227)
@@ -63,12 +63,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\acd_remove`](../../docs/core_catalog/bindings/net.lm2#L20986)
+- [`net.acd_remove`](../../docs/core_catalog/bindings/net.lm2#L20986)
 
   **Форма вызова [`acd_remove`](../../docs/core_catalog/bindings/net.lm2#L20986):**
 
   ```lm2
-  net\lwip\acd_remove(input_netif input_acd)
+  net.lwip\acd_remove(input_netif input_acd)
   ```
 
   **Реализация C:** [acd.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Facd.c&lang=ru#line-152)
@@ -81,12 +81,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\acd_start`](../../docs/core_catalog/bindings/net.lm2#L21014)
+- [`net.acd_start`](../../docs/core_catalog/bindings/net.lm2#L21014)
 
   **Форма вызова [`acd_start`](../../docs/core_catalog/bindings/net.lm2#L21014):**
 
   ```lm2
-  net\lwip\acd_start(input_netif input_acd input_ipaddr)
+  net.lwip\acd_start(input_netif input_acd input_ipaddr)
   ```
 
   **Реализация C:** [acd.c:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Facd.c&lang=ru#line-182)
@@ -99,12 +99,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\acd_stop`](../../docs/core_catalog/bindings/net.lm2#L23544)
+- [`net.acd_stop`](../../docs/core_catalog/bindings/net.lm2#L23544)
 
   **Форма вызова [`acd_stop`](../../docs/core_catalog/bindings/net.lm2#L23544):**
 
   ```lm2
-  net\lwip\acd_stop(input_acd)
+  net.lwip\acd_stop(input_acd)
   ```
 
   **Реализация C:** [acd.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Facd.c&lang=ru#line-210)
@@ -117,14 +117,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\acd_tmr`](../../docs/core_catalog/bindings/net.lm2#L23120)
+- [`net.acd_tmr`](../../docs/core_catalog/bindings/net.lm2#L23120)
 
   Должен вызываться в цикле каждые ACD_TMR_INTERVAL миллисекунды.
 
   **Форма вызова [`acd_tmr`](../../docs/core_catalog/bindings/net.lm2#L23120):**
 
   ```lm2
-  net\lwip\acd_tmr()
+  net.lwip\acd_tmr()
   ```
 
   **Реализация C:** [acd.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Facd.c&lang=ru#line-240)
@@ -137,14 +137,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\autoip_accept_packet`](../../docs/core_catalog/bindings/net.lm2#L20688)
+- [`net.autoip_accept_packet`](../../docs/core_catalog/bindings/net.lm2#L20688)
 
   для внутреннего использования lwIP с помощью ip4.c
 
   **Форма вызова [`autoip_accept_packet`](../../docs/core_catalog/bindings/net.lm2#L20688):**
 
   ```lm2
-  net\lwip\autoip_accept_packet(input_netif input_addr)
+  net.lwip\autoip_accept_packet(input_netif input_addr)
   ```
 
   **Реализация C:** [autoip.c:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fautoip.c&lang=ru#line-372)
@@ -157,14 +157,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\autoip_network_changed_link_down`](../../docs/core_catalog/bindings/net.lm2#L23822)
+- [`net.autoip_network_changed_link_down`](../../docs/core_catalog/bindings/net.lm2#L23822)
 
   Обработать возможное изменение конфигурации сети: соединение отключено.
 
   **Форма вызова [`autoip_network_changed_link_down`](../../docs/core_catalog/bindings/net.lm2#L23822):**
 
   ```lm2
-  net\lwip\autoip_network_changed_link_down(input_netif)
+  net.lwip\autoip_network_changed_link_down(input_netif)
   ```
 
   <details>
@@ -184,14 +184,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\autoip_network_changed_link_up`](../../docs/core_catalog/bindings/net.lm2#L23828)
+- [`net.autoip_network_changed_link_up`](../../docs/core_catalog/bindings/net.lm2#L23828)
 
   Обработать возможное изменение конфигурации сети: подключиться
 
   **Форма вызова [`autoip_network_changed_link_up`](../../docs/core_catalog/bindings/net.lm2#L23828):**
 
   ```lm2
-  net\lwip\autoip_network_changed_link_up(input_netif)
+  net.lwip\autoip_network_changed_link_up(input_netif)
   ```
 
   <details>
@@ -211,12 +211,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\autoip_remove_struct`](../../docs/core_catalog/bindings/net.lm2#L23833)
+- [`net.autoip_remove_struct`](../../docs/core_catalog/bindings/net.lm2#L23833)
 
   **Форма вызова [`autoip_remove_struct`](../../docs/core_catalog/bindings/net.lm2#L23833):**
 
   ```lm2
-  net\lwip\autoip_remove_struct(input_netif)
+  net.lwip\autoip_remove_struct(input_netif)
   ```
 
   **Реализация C:** [autoip.c:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fautoip.c&lang=ru#line-119)
@@ -229,12 +229,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\autoip_set_struct`](../../docs/core_catalog/bindings/net.lm2#L21025)
+- [`net.autoip_set_struct`](../../docs/core_catalog/bindings/net.lm2#L21025)
 
   **Форма вызова [`autoip_set_struct`](../../docs/core_catalog/bindings/net.lm2#L21025):**
 
   ```lm2
-  net\lwip\autoip_set_struct(input_netif input_autoip)
+  net.lwip\autoip_set_struct(input_netif input_autoip)
   ```
 
   **Реализация C:** [autoip.c:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fautoip.c&lang=ru#line-98)
@@ -247,12 +247,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\autoip_start`](../../docs/core_catalog/bindings/net.lm2#L23748)
+- [`net.autoip_start`](../../docs/core_catalog/bindings/net.lm2#L23748)
 
   **Форма вызова [`autoip_start`](../../docs/core_catalog/bindings/net.lm2#L23748):**
 
   ```lm2
-  net\lwip\autoip_start(input_netif)
+  net.lwip\autoip_start(input_netif)
   ```
 
   **Реализация C:** [autoip.c:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fautoip.c&lang=ru#line-244)
@@ -265,12 +265,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\autoip_stop`](../../docs/core_catalog/bindings/net.lm2#L23753)
+- [`net.autoip_stop`](../../docs/core_catalog/bindings/net.lm2#L23753)
 
   **Форма вызова [`autoip_stop`](../../docs/core_catalog/bindings/net.lm2#L23753):**
 
   ```lm2
-  net\lwip\autoip_stop(input_netif)
+  net.lwip\autoip_stop(input_netif)
   ```
 
   **Реализация C:** [autoip.c:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fautoip.c&lang=ru#line-341)
@@ -283,14 +283,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\dhcp6_cleanup`](../../docs/core_catalog/bindings/net.lm2#L23839)
+- [`net.dhcp6_cleanup`](../../docs/core_catalog/bindings/net.lm2#L23839)
 
   Удалите структуру dhcp6, ранее установленную в netif, с помощью dhcp6_set_struct().
 
   **Форма вызова [`dhcp6_cleanup`](../../docs/core_catalog/bindings/net.lm2#L23839):**
 
   ```lm2
-  net\lwip\dhcp6_cleanup(input_netif)
+  net.lwip\dhcp6_cleanup(input_netif)
   ```
 
   **Реализация C:** [dhcp6.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fdhcp6.c&lang=ru#line-206)
@@ -303,12 +303,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\dhcp6_disable`](../../docs/core_catalog/bindings/net.lm2#L23844)
+- [`net.dhcp6_disable`](../../docs/core_catalog/bindings/net.lm2#L23844)
 
   **Форма вызова [`dhcp6_disable`](../../docs/core_catalog/bindings/net.lm2#L23844):**
 
   ```lm2
-  net\lwip\dhcp6_disable(input_netif)
+  net.lwip\dhcp6_disable(input_netif)
   ```
 
   **Реализация C:** [dhcp6.c:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fdhcp6.c&lang=ru#line-346)
@@ -321,12 +321,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\dhcp6_enable_stateful`](../../docs/core_catalog/bindings/net.lm2#L23758)
+- [`net.dhcp6_enable_stateful`](../../docs/core_catalog/bindings/net.lm2#L23758)
 
   **Форма вызова [`dhcp6_enable_stateful`](../../docs/core_catalog/bindings/net.lm2#L23758):**
 
   ```lm2
-  net\lwip\dhcp6_enable_stateful(input_netif)
+  net.lwip\dhcp6_enable_stateful(input_netif)
   ```
 
   **Реализация C:** [dhcp6.c:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fdhcp6.c&lang=ru#line-299)
@@ -339,12 +339,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\dhcp6_enable_stateless`](../../docs/core_catalog/bindings/net.lm2#L23763)
+- [`net.dhcp6_enable_stateless`](../../docs/core_catalog/bindings/net.lm2#L23763)
 
   **Форма вызова [`dhcp6_enable_stateless`](../../docs/core_catalog/bindings/net.lm2#L23763):**
 
   ```lm2
-  net\lwip\dhcp6_enable_stateless(input_netif)
+  net.lwip\dhcp6_enable_stateless(input_netif)
   ```
 
   **Реализация C:** [dhcp6.c:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fdhcp6.c&lang=ru#line-316)
@@ -357,14 +357,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\dhcp6_set_ntp_servers`](../../docs/core_catalog/bindings/net.lm2#L22965)
+- [`net.dhcp6_set_ntp_servers`](../../docs/core_catalog/bindings/net.lm2#L22965)
 
   Эта function должна существовать, иначе говоря, для добавления предлагаемых серверов NTP в движок NTP (или SNTP). См. LWIP_DHCP6_MAX_NTP_SERVERS.
 
   **Форма вызова [`dhcp6_set_ntp_servers`](../../docs/core_catalog/bindings/net.lm2#L22965):**
 
   ```lm2
-  net\lwip\dhcp6_set_ntp_servers(input_num_ntp_servers input_ntp_server_addrs)
+  net.lwip\dhcp6_set_ntp_servers(input_num_ntp_servers input_ntp_server_addrs)
   ```
 
   Источник: [dhcp6.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp6.h&lang=ru#line-90) · [LMX adapter: net.lm2:22957](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22957) · [dhcp6.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp6.h&lang=ru#line-93) · [LMX adapter: net.lm2:22957](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22957)
@@ -375,12 +375,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\dhcp6_set_struct`](../../docs/core_catalog/bindings/net.lm2#L21047)
+- [`net.dhcp6_set_struct`](../../docs/core_catalog/bindings/net.lm2#L21047)
 
   **Форма вызова [`dhcp6_set_struct`](../../docs/core_catalog/bindings/net.lm2#L21047):**
 
   ```lm2
-  net\lwip\dhcp6_set_struct(input_netif input_dhcp6)
+  net.lwip\dhcp6_set_struct(input_netif input_dhcp6)
   ```
 
   **Реализация C:** [dhcp6.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fdhcp6.c&lang=ru#line-185)
@@ -393,14 +393,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\dhcp6_tmr`](../../docs/core_catalog/bindings/net.lm2#L23131)
+- [`net.dhcp6_tmr`](../../docs/core_catalog/bindings/net.lm2#L23131)
 
   Обработка timeout DHCPv6 (эта function должна вызываться каждые 500 мс, см. `DHCP6_TIMER_MSECS`).
 
   **Форма вызова [`dhcp6_tmr`](../../docs/core_catalog/bindings/net.lm2#L23131):**
 
   ```lm2
-  net\lwip\dhcp6_tmr()
+  net.lwip\dhcp6_tmr()
   ```
 
   <details>
@@ -421,14 +421,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\dhcp_cleanup`](../../docs/core_catalog/bindings/net.lm2#L23850)
+- [`net.dhcp_cleanup`](../../docs/core_catalog/bindings/net.lm2#L23850)
 
   Удалите структуру dhcp, ранее установленную в netif, с помощью dhcp_set_struct().
 
   **Форма вызова [`dhcp_cleanup`](../../docs/core_catalog/bindings/net.lm2#L23850):**
 
   ```lm2
-  net\lwip\dhcp_cleanup(input_netif)
+  net.lwip\dhcp_cleanup(input_netif)
   ```
 
   **Реализация C:** [dhcp.c:778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=ru#line-778)
@@ -441,14 +441,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\dhcp_coarse_tmr`](../../docs/core_catalog/bindings/net.lm2#L23137)
+- [`net.dhcp_coarse_tmr`](../../docs/core_catalog/bindings/net.lm2#L23137)
 
   звонить каждую минуту
 
   **Форма вызова [`dhcp_coarse_tmr`](../../docs/core_catalog/bindings/net.lm2#L23137):**
 
   ```lm2
-  net\lwip\dhcp_coarse_tmr()
+  net.lwip\dhcp_coarse_tmr()
   ```
 
   <details>
@@ -469,14 +469,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\dhcp_fine_tmr`](../../docs/core_catalog/bindings/net.lm2#L23143)
+- [`net.dhcp_fine_tmr`](../../docs/core_catalog/bindings/net.lm2#L23143)
 
   звонить каждые полсекунды
 
   **Форма вызова [`dhcp_fine_tmr`](../../docs/core_catalog/bindings/net.lm2#L23143):**
 
   ```lm2
-  net\lwip\dhcp_fine_tmr()
+  net.lwip\dhcp_fine_tmr()
   ```
 
   <details>
@@ -499,12 +499,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\dhcp_inform`](../../docs/core_catalog/bindings/net.lm2#L23855)
+- [`net.dhcp_inform`](../../docs/core_catalog/bindings/net.lm2#L23855)
 
   **Форма вызова [`dhcp_inform`](../../docs/core_catalog/bindings/net.lm2#L23855):**
 
   ```lm2
-  net\lwip\dhcp_inform(input_netif)
+  net.lwip\dhcp_inform(input_netif)
   ```
 
   **Реализация C:** [dhcp.c:895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=ru#line-895)
@@ -517,14 +517,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\dhcp_network_changed_link_up`](../../docs/core_catalog/bindings/net.lm2#L23861)
+- [`net.dhcp_network_changed_link_up`](../../docs/core_catalog/bindings/net.lm2#L23861)
 
   Обработайте возможные изменения в конфигурации сети.
 
   **Форма вызова [`dhcp_network_changed_link_up`](../../docs/core_catalog/bindings/net.lm2#L23861):**
 
   ```lm2
-  net\lwip\dhcp_network_changed_link_up(input_netif)
+  net.lwip\dhcp_network_changed_link_up(input_netif)
   ```
 
   <details>
@@ -544,12 +544,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\dhcp_release`](../../docs/core_catalog/bindings/net.lm2#L23768)
+- [`net.dhcp_release`](../../docs/core_catalog/bindings/net.lm2#L23768)
 
   **Форма вызова [`dhcp_release`](../../docs/core_catalog/bindings/net.lm2#L23768):**
 
   ```lm2
-  net\lwip\dhcp_release(input_netif)
+  net.lwip\dhcp_release(input_netif)
   ```
 
   **Реализация C:** [dhcp.c:1401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=ru#line-1401)
@@ -562,12 +562,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\dhcp_release_and_stop`](../../docs/core_catalog/bindings/net.lm2#L23866)
+- [`net.dhcp_release_and_stop`](../../docs/core_catalog/bindings/net.lm2#L23866)
 
   **Форма вызова [`dhcp_release_and_stop`](../../docs/core_catalog/bindings/net.lm2#L23866):**
 
   ```lm2
-  net\lwip\dhcp_release_and_stop(input_netif)
+  net.lwip\dhcp_release_and_stop(input_netif)
   ```
 
   **Реализация C:** [dhcp.c:1326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=ru#line-1326)
@@ -580,12 +580,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\dhcp_renew`](../../docs/core_catalog/bindings/net.lm2#L23773)
+- [`net.dhcp_renew`](../../docs/core_catalog/bindings/net.lm2#L23773)
 
   **Форма вызова [`dhcp_renew`](../../docs/core_catalog/bindings/net.lm2#L23773):**
 
   ```lm2
-  net\lwip\dhcp_renew(input_netif)
+  net.lwip\dhcp_renew(input_netif)
   ```
 
   **Реализация C:** [dhcp.c:1158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=ru#line-1158)
@@ -598,14 +598,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\dhcp_set_ntp_servers`](../../docs/core_catalog/bindings/net.lm2#L22952)
+- [`net.dhcp_set_ntp_servers`](../../docs/core_catalog/bindings/net.lm2#L22952)
 
   Эта function должна существовать, иначе говоря, для добавления предлагаемых серверов NTP в движок NTP (или SNTP). См. LWIP_DHCP_MAX_NTP_SERVERS.
 
   **Форма вызова [`dhcp_set_ntp_servers`](../../docs/core_catalog/bindings/net.lm2#L22952):**
 
   ```lm2
-  net\lwip\dhcp_set_ntp_servers(input_num_ntp_servers input_ntp_server_addrs)
+  net.lwip\dhcp_set_ntp_servers(input_num_ntp_servers input_ntp_server_addrs)
   ```
 
   Источник: [dhcp.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp.h&lang=ru#line-141) · [LMX adapter: net.lm2:22944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22944) · [dhcp.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp.h&lang=ru#line-144) · [LMX adapter: net.lm2:22944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22944)
@@ -616,12 +616,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\dhcp_set_struct`](../../docs/core_catalog/bindings/net.lm2#L21036)
+- [`net.dhcp_set_struct`](../../docs/core_catalog/bindings/net.lm2#L21036)
 
   **Форма вызова [`dhcp_set_struct`](../../docs/core_catalog/bindings/net.lm2#L21036):**
 
   ```lm2
-  net\lwip\dhcp_set_struct(input_netif input_dhcp)
+  net.lwip\dhcp_set_struct(input_netif input_dhcp)
   ```
 
   **Реализация C:** [dhcp.c:757](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=ru#line-757)
@@ -634,7 +634,7 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\dhcp_start`](../../docs/core_catalog/bindings/net.lm2#L23779)
+- [`net.dhcp_start`](../../docs/core_catalog/bindings/net.lm2#L23779)
 
   **Результат:** error code lwIP
   - ERR_OK - Нет ошибки
@@ -643,7 +643,7 @@
   **Форма вызова [`dhcp_start`](../../docs/core_catalog/bindings/net.lm2#L23779):**
 
   ```lm2
-  net\lwip\dhcp_start(input_netif)
+  net.lwip\dhcp_start(input_netif)
   ```
 
   <a id="worked-capi_6894b861e4d9b024"></a>
@@ -652,7 +652,7 @@
   Вызовем `dhcp_start` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  observed :net\lwip\err_t net\lwip\dhcp_start(netif)
+  observed :net.lwip\err_t net.lwip\dhcp_start(netif)
   matched :int (observed = expectedStatus)
   ```
 
@@ -668,12 +668,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\dhcp_stop`](../../docs/core_catalog/bindings/net.lm2#L23871)
+- [`net.dhcp_stop`](../../docs/core_catalog/bindings/net.lm2#L23871)
 
   **Форма вызова [`dhcp_stop`](../../docs/core_catalog/bindings/net.lm2#L23871):**
 
   ```lm2
-  net\lwip\dhcp_stop(input_netif)
+  net.lwip\dhcp_stop(input_netif)
   ```
 
   **Реализация C:** [dhcp.c:1413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=ru#line-1413)
@@ -697,14 +697,14 @@
 | `hdr`, `p`, `q` | Hdr — полученный ARP-заголовок; p — входной пакет. Q — исходящий пакет, передаваемый после определения адреса соседа. |
 | `managed_addr_config`, `other_config`, `addr_idx`, `new_state`, `type` | Флаги IPv6 RA выбирают настройку DHCPv6. Addr_idx/new_state сообщают изменение адресного слота для MLD. Type задаёт вид записи ARP в netifapi. |
 
-- [`net\acd_arp_reply`](../../docs/core_catalog/bindings/net.lm2#L21059)
+- [`net.acd_arp_reply`](../../docs/core_catalog/bindings/net.lm2#L21059)
 
   Обрабатывает каждый входящий packet ARP, вызываемый etharp_input().
 
   **Форма вызова [`acd_arp_reply`](../../docs/core_catalog/bindings/net.lm2#L21059):**
 
   ```lm2
-  net\lwip\acd_arp_reply(input_netif input_hdr)
+  net.lwip\acd_arp_reply(input_netif input_hdr)
   ```
 
   **Реализация C:** [acd.c:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Facd.c&lang=ru#line-376)
@@ -717,14 +717,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\dhcp6_nd6_ra_trigger`](../../docs/core_catalog/bindings/net.lm2#L21212)
+- [`net.dhcp6_nd6_ra_trigger`](../../docs/core_catalog/bindings/net.lm2#L21212)
 
   Эта function вызывается из модуля nd6 при получении сообщения RA. Она запускает запросы DHCPv6 (если включено).
 
   **Форма вызова [`dhcp6_nd6_ra_trigger`](../../docs/core_catalog/bindings/net.lm2#L21212):**
 
   ```lm2
-  net\lwip\dhcp6_nd6_ra_trigger(input_netif input_managed_addr_config input_other_config)
+  net.lwip\dhcp6_nd6_ra_trigger(input_netif input_managed_addr_config input_other_config)
   ```
 
   **Реализация C:** [dhcp6.c:586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fdhcp6.c&lang=ru#line-586)
@@ -737,7 +737,7 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\etharp_acd_announce`](../../docs/core_catalog/bindings/net.lm2#L20731)
+- [`net.etharp_acd_announce`](../../docs/core_catalog/bindings/net.lm2#L20731)
 
   Отправьте packet запроса ARP, объявляющий ipaddr. Используется для отправки сообщений объявлений для обнаружения конфликта адресов.
 
@@ -746,7 +746,7 @@
   **Форма вызова [`etharp_acd_announce`](../../docs/core_catalog/bindings/net.lm2#L20731):**
 
   ```lm2
-  net\lwip\etharp_acd_announce(input_netif input_ipaddr)
+  net.lwip\etharp_acd_announce(input_netif input_ipaddr)
   ```
 
   **Реализация C:** [etharp.c:1243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=ru#line-1243)
@@ -759,7 +759,7 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\etharp_acd_probe`](../../docs/core_catalog/bindings/net.lm2#L20740)
+- [`net.etharp_acd_probe`](../../docs/core_catalog/bindings/net.lm2#L20740)
 
   Отправьте packet запроса ARP для проверки ipaddr. Используется для отправки тестовых сообщений для обнаружения конфликта адресов.
 
@@ -768,7 +768,7 @@
   **Форма вызова [`etharp_acd_probe`](../../docs/core_catalog/bindings/net.lm2#L20740):**
 
   ```lm2
-  net\lwip\etharp_acd_probe(input_netif input_ipaddr)
+  net.lwip\etharp_acd_probe(input_netif input_ipaddr)
   ```
 
   **Реализация C:** [etharp.c:1225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=ru#line-1225)
@@ -781,7 +781,7 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\etharp_add_static_entry`](../../docs/core_catalog/bindings/net.lm2#L19723)
+- [`net.etharp_add_static_entry`](../../docs/core_catalog/bindings/net.lm2#L19723)
 
   Добавьте новую статическую запись в таблицу ARP. Если запись для указанного адреса IP существует, эта запись перезаписывается. Если packet поставлены в очередь по указанному адресу IP, они отправляются.
 
@@ -790,7 +790,7 @@
   **Форма вызова [`etharp_add_static_entry`](../../docs/core_catalog/bindings/net.lm2#L19723):**
 
   ```lm2
-  net\lwip\etharp_add_static_entry(input_ipaddr input_ethaddr)
+  net.lwip\etharp_add_static_entry(input_ipaddr input_ethaddr)
   ```
 
   **Реализация C:** [etharp.c:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=ru#line-504)
@@ -803,14 +803,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\etharp_cleanup_netif`](../../docs/core_catalog/bindings/net.lm2#L23879)
+- [`net.etharp_cleanup_netif`](../../docs/core_catalog/bindings/net.lm2#L23879)
 
   Для сетевых интерфейсов Ethernet мы можем захотеть отправить "gratuitous ARP"; это packet ARP, отправленный узлом для того, чтобы заставить другие узлы спонтанно обновить запись в своем cache ARP. Из RFC 3220 "IP Mobility Support for IPv4"  раздела 4.6.
 
   **Форма вызова [`etharp_cleanup_netif`](../../docs/core_catalog/bindings/net.lm2#L23879):**
 
   ```lm2
-  net\lwip\etharp_cleanup_netif(input_netif)
+  net.lwip\etharp_cleanup_netif(input_netif)
   ```
 
   <details>
@@ -830,7 +830,7 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\etharp_get_entry`](../../docs/core_catalog/bindings/net.lm2#L22791)
+- [`net.etharp_get_entry`](../../docs/core_catalog/bindings/net.lm2#L22791)
 
   Возможность перебора стабильных записей таблицы ARP.
 
@@ -839,7 +839,7 @@
   **Форма вызова [`etharp_get_entry`](../../docs/core_catalog/bindings/net.lm2#L22791):**
 
   ```lm2
-  net\lwip\etharp_get_entry(input_i input_ipaddr input_netif input_eth_ret)
+  net.lwip\etharp_get_entry(input_i input_ipaddr input_netif input_eth_ret)
   ```
 
   **Реализация C:** [etharp.c:613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=ru#line-613)
@@ -852,14 +852,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\etharp_input`](../../docs/core_catalog/bindings/net.lm2#L21692)
+- [`net.etharp_input`](../../docs/core_catalog/bindings/net.lm2#L21692)
 
   Отвечает на запросы ARP к нам. После того как ARP ответит нам, добавьте запись в cache для отправки packet IP, находящихся в очереди. Обновляет cache с помощью отслеживаемых пар адресов.
 
   **Форма вызова [`etharp_input`](../../docs/core_catalog/bindings/net.lm2#L21692):**
 
   ```lm2
-  net\lwip\etharp_input(input_p input_netif)
+  net.lwip\etharp_input(input_p input_netif)
   ```
 
   <details>
@@ -881,7 +881,7 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\etharp_output`](../../docs/core_catalog/bindings/net.lm2#L21089)
+- [`net.etharp_output`](../../docs/core_catalog/bindings/net.lm2#L21089)
 
   Определите и заполните заголовок адреса Ethernet для исходящего packet IP.
 
@@ -890,7 +890,7 @@
   **Форма вызова [`etharp_output`](../../docs/core_catalog/bindings/net.lm2#L21089):**
 
   ```lm2
-  net\lwip\etharp_output(input_netif input_q input_ipaddr)
+  net.lwip\etharp_output(input_netif input_q input_ipaddr)
   ```
 
   <details>
@@ -912,7 +912,7 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\etharp_query`](../../docs/core_catalog/bindings/net.lm2#L20872)
+- [`net.etharp_query`](../../docs/core_catalog/bindings/net.lm2#L20872)
 
   Отправьте запрос ARP для данного адреса IP и/или поставьте packet в queue.
 
@@ -925,7 +925,7 @@
   **Форма вызова [`etharp_query`](../../docs/core_catalog/bindings/net.lm2#L20872):**
 
   ```lm2
-  net\lwip\etharp_query(input_netif input_ipaddr input_q)
+  net.lwip\etharp_query(input_netif input_ipaddr input_q)
   ```
 
   <details>
@@ -953,7 +953,7 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\etharp_remove_static_entry`](../../docs/core_catalog/bindings/net.lm2#L23398)
+- [`net.etharp_remove_static_entry`](../../docs/core_catalog/bindings/net.lm2#L23398)
 
   Удалите статическую запись из таблицы ARP, добавленную ранее с помощью вызова etharp_add_static_entry.
 
@@ -962,7 +962,7 @@
   **Форма вызова [`etharp_remove_static_entry`](../../docs/core_catalog/bindings/net.lm2#L23398):**
 
   ```lm2
-  net\lwip\etharp_remove_static_entry(input_ipaddr)
+  net.lwip\etharp_remove_static_entry(input_ipaddr)
   ```
 
   **Реализация C:** [etharp.c:530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=ru#line-530)
@@ -975,7 +975,7 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\etharp_request`](../../docs/core_catalog/bindings/net.lm2#L20749)
+- [`net.etharp_request`](../../docs/core_catalog/bindings/net.lm2#L20749)
 
   Отправьте packet запроса ARP с запросом ipaddr.
 
@@ -984,7 +984,7 @@
   **Форма вызова [`etharp_request`](../../docs/core_catalog/bindings/net.lm2#L20749):**
 
   ```lm2
-  net\lwip\etharp_request(input_netif input_ipaddr)
+  net.lwip\etharp_request(input_netif input_ipaddr)
   ```
 
   **Реализация C:** [etharp.c:1207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=ru#line-1207)
@@ -997,14 +997,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\etharp_tmr`](../../docs/core_catalog/bindings/net.lm2#L23162)
+- [`net.etharp_tmr`](../../docs/core_catalog/bindings/net.lm2#L23162)
 
   Очищает просроченные записи в таблице ARP.
 
   **Форма вызова [`etharp_tmr`](../../docs/core_catalog/bindings/net.lm2#L23162):**
 
   ```lm2
-  net\lwip\etharp_tmr()
+  net.lwip\etharp_tmr()
   ```
 
   <details>
@@ -1024,14 +1024,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\mib2_add_arp_entry`](../../docs/core_catalog/bindings/net.lm2#L20969)
+- [`net.mib2_add_arp_entry`](../../docs/core_catalog/bindings/net.lm2#L20969)
 
   ARP (для atTable и ipNetToMediaTable)
 
   **Форма вызова [`mib2_add_arp_entry`](../../docs/core_catalog/bindings/net.lm2#L20969):**
 
   ```lm2
-  net\lwip\mib2_add_arp_entry(input_ni input_ip)
+  net.lwip\mib2_add_arp_entry(input_ni input_ip)
   ```
 
   Источник: [snmp.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=ru#line-150) · [LMX adapter: net.lm2:20962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20962) · [snmp.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=ru#line-151) · [LMX adapter: net.lm2:20962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20962)
@@ -1042,12 +1042,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\mib2_remove_arp_entry`](../../docs/core_catalog/bindings/net.lm2#L20975)
+- [`net.mib2_remove_arp_entry`](../../docs/core_catalog/bindings/net.lm2#L20975)
 
   **Форма вызова [`mib2_remove_arp_entry`](../../docs/core_catalog/bindings/net.lm2#L20975):**
 
   ```lm2
-  net\lwip\mib2_remove_arp_entry(input_ni input_ip)
+  net.lwip\mib2_remove_arp_entry(input_ni input_ip)
   ```
 
   Источник: [snmp.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=ru#line-152) · [LMX adapter: net.lm2:20962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20962)
@@ -1058,14 +1058,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\nd6_adjust_mld_membership`](../../docs/core_catalog/bindings/net.lm2#L21173)
+- [`net.nd6_adjust_mld_membership`](../../docs/core_catalog/bindings/net.lm2#L21173)
 
   Состояние записи локального адреса IPv6 скоро изменится. При необходимости присоединитесь к группе многоадресной рассылки запрошенного узла для данного адреса или покиньте ее.
 
   **Форма вызова [`nd6_adjust_mld_membership`](../../docs/core_catalog/bindings/net.lm2#L21173):**
 
   ```lm2
-  net\lwip\nd6_adjust_mld_membership(input_netif input_addr_idx input_new_state)
+  net.lwip\nd6_adjust_mld_membership(input_netif input_addr_idx input_new_state)
   ```
 
   **Реализация C:** [nd6.c:2455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=ru#line-2455)
@@ -1078,14 +1078,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\nd6_cleanup_netif`](../../docs/core_catalog/bindings/net.lm2#L23897)
+- [`net.nd6_cleanup_netif`](../../docs/core_catalog/bindings/net.lm2#L23897)
 
   Удалите все префиксы, neighbor_cache и записи маршрутизатора указанного netif.
 
   **Форма вызова [`nd6_cleanup_netif`](../../docs/core_catalog/bindings/net.lm2#L23897):**
 
   ```lm2
-  net\lwip\nd6_cleanup_netif(input_netif)
+  net.lwip\nd6_cleanup_netif(input_netif)
   ```
 
   **Реализация C:** [nd6.c:2418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=ru#line-2418)
@@ -1098,14 +1098,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\nd6_clear_destination_cache`](../../docs/core_catalog/bindings/net.lm2#L23232)
+- [`net.nd6_clear_destination_cache`](../../docs/core_catalog/bindings/net.lm2#L23232)
 
   Очистите cache назначения.
 
   **Форма вызова [`nd6_clear_destination_cache`](../../docs/core_catalog/bindings/net.lm2#L23232):**
 
   ```lm2
-  net\lwip\nd6_clear_destination_cache()
+  net.lwip\nd6_clear_destination_cache()
   ```
 
   <details>
@@ -1125,7 +1125,7 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\nd6_find_route`](../../docs/core_catalog/bindings/net.lm2#L23434)
+- [`net.nd6_find_route`](../../docs/core_catalog/bindings/net.lm2#L23434)
 
   Найдите объявленный маршрутизатором маршрут до заданного пункта назначения. Этот маршрут может основываться на префиксе on-link или маршрутизаторе по умолчанию.
 
@@ -1134,7 +1134,7 @@
   **Форма вызова [`nd6_find_route`](../../docs/core_catalog/bindings/net.lm2#L23434):**
 
   ```lm2
-  net\lwip\nd6_find_route(input_ip6addr)
+  net.lwip\nd6_find_route(input_ip6addr)
   ```
 
   <a id="worked-capi_b1a9f029ea1ca89b"></a>
@@ -1143,7 +1143,7 @@
   Сохраним адрес, возвращённый `nd6_find_route`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@net\lwip\struct_netif net\lwip\nd6_find_route(ip6addr)
+  address :@net.lwip\struct_netif net.lwip\nd6_find_route(ip6addr)
   hasAddress :int (address != 0)
   ```
 
@@ -1166,7 +1166,7 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\nd6_get_destination_mtu`](../../docs/core_catalog/bindings/net.lm2#L19767)
+- [`net.nd6_get_destination_mtu`](../../docs/core_catalog/bindings/net.lm2#L19767)
 
   Получите путь MTU для пункта назначения.
 
@@ -1175,7 +1175,7 @@
   **Форма вызова [`nd6_get_destination_mtu`](../../docs/core_catalog/bindings/net.lm2#L19767):**
 
   ```lm2
-  net\lwip\nd6_get_destination_mtu(input_ip6addr input_netif)
+  net.lwip\nd6_get_destination_mtu(input_ip6addr input_netif)
   ```
 
   **Реализация C:** [nd6.c:2340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=ru#line-2340)
@@ -1188,14 +1188,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\nd6_input`](../../docs/core_catalog/bindings/net.lm2#L21673)
+- [`net.nd6_input`](../../docs/core_catalog/bindings/net.lm2#L21673)
 
   Обработать входящее сообщение об обнаружении соседа
 
   **Форма вызова [`nd6_input`](../../docs/core_catalog/bindings/net.lm2#L21673):**
 
   ```lm2
-  net\lwip\nd6_input(input_p input_inp)
+  net.lwip\nd6_input(input_p input_inp)
   ```
 
   **Реализация C:** [nd6.c:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=ru#line-342)
@@ -1208,14 +1208,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\nd6_reachability_hint`](../../docs/core_catalog/bindings/net.lm2#L23445)
+- [`net.nd6_reachability_hint`](../../docs/core_catalog/bindings/net.lm2#L23445)
 
   Предоставьте процессу обнаружения соседей подсказку о том, что пункт назначения доступен. Вызывается tcp_receive при получении или отправке ACK (согласно RFC). Это полезно, чтобы избежать отправки сообщений NS каждые 30 секунд.
 
   **Форма вызова [`nd6_reachability_hint`](../../docs/core_catalog/bindings/net.lm2#L23445):**
 
   ```lm2
-  net\lwip\nd6_reachability_hint(input_ip6addr)
+  net.lwip\nd6_reachability_hint(input_ip6addr)
   ```
 
   **Реализация C:** [nd6.c:2372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=ru#line-2372)
@@ -1228,14 +1228,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\nd6_restart_netif`](../../docs/core_catalog/bindings/net.lm2#L23903)
+- [`net.nd6_restart_netif`](../../docs/core_catalog/bindings/net.lm2#L23903)
 
   Netif был добавлен, настроен или повторно подключен (подключение)
 
   **Форма вызова [`nd6_restart_netif`](../../docs/core_catalog/bindings/net.lm2#L23903):**
 
   ```lm2
-  net\lwip\nd6_restart_netif(input_netif)
+  net.lwip\nd6_restart_netif(input_netif)
   ```
 
   **Реализация C:** [nd6.c:2482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=ru#line-2482)
@@ -1248,14 +1248,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\nd6_tmr`](../../docs/core_catalog/bindings/net.lm2#L23238)
+- [`net.nd6_tmr`](../../docs/core_catalog/bindings/net.lm2#L23238)
 
   Периодический таймер для function обнаружения соседей:
 
   **Форма вызова [`nd6_tmr`](../../docs/core_catalog/bindings/net.lm2#L23238):**
 
   ```lm2
-  net\lwip\nd6_tmr()
+  net.lwip\nd6_tmr()
   ```
 
   <details>
@@ -1280,12 +1280,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netifapi_arp_add`](../../docs/core_catalog/bindings/net.lm2#L19737)
+- [`net.netifapi_arp_add`](../../docs/core_catalog/bindings/net.lm2#L19737)
 
   **Форма вызова [`netifapi_arp_add`](../../docs/core_catalog/bindings/net.lm2#L19737):**
 
   ```lm2
-  net\lwip\netifapi_arp_add(input_ipaddr input_ethaddr input_type)
+  net.lwip\netifapi_arp_add(input_ipaddr input_ethaddr input_type)
   ```
 
   Источник: [netifapi.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=ru#line-65) · [LMX adapter: net.lm2:19728](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19728) · [netifapi.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=ru#line-66) · [LMX adapter: net.lm2:19728](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19728)
@@ -1296,12 +1296,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netifapi_arp_remove`](../../docs/core_catalog/bindings/net.lm2#L19692)
+- [`net.netifapi_arp_remove`](../../docs/core_catalog/bindings/net.lm2#L19692)
 
   **Форма вызова [`netifapi_arp_remove`](../../docs/core_catalog/bindings/net.lm2#L19692):**
 
   ```lm2
-  net\lwip\netifapi_arp_remove(input_ipaddr input_type)
+  net.lwip\netifapi_arp_remove(input_ipaddr input_type)
   ```
 
   Источник: [netifapi.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=ru#line-67) · [LMX adapter: net.lm2:19685](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19685) · [netifapi.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=ru#line-68) · [LMX adapter: net.lm2:19685](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19685)
@@ -1324,7 +1324,7 @@
 | `callback`, `fn`, `link_callback`, `remove_callback`, `status_callback`, `voidfunc`, `errtfunc`, `reason`, `args` | Callbacks обрабатывают изменения интерфейса; reason/args описывают конкретное событие. Netifapi_common вызывает voidfunc или errtfunc в сетевом контексте. |
 | `idx`, `index`, `name` | Idx/index выбирает интерфейс. Index_to_name записывает имя в name; name_to_index читает name и возвращает индекс результатом либо через index у netifapi. |
 
-- [`net\ethip6_output`](../../docs/core_catalog/bindings/net.lm2#L21105)
+- [`net.ethip6_output`](../../docs/core_catalog/bindings/net.lm2#L21105)
 
   Определите и заполните заголовок адреса Ethernet для исходящего packet IPv6.
 
@@ -1333,7 +1333,7 @@
   **Форма вызова [`ethip6_output`](../../docs/core_catalog/bindings/net.lm2#L21105):**
 
   ```lm2
-  net\lwip\ethip6_output(input_netif input_q input_ip6addr)
+  net.lwip\ethip6_output(input_netif input_q input_ip6addr)
   ```
 
   <details>
@@ -1357,7 +1357,7 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\ip4_route`](../../docs/core_catalog/bindings/net.lm2#L23369)
+- [`net.ip4_route`](../../docs/core_catalog/bindings/net.lm2#L23369)
 
   Находит соответствующий сетевой интерфейс для данного адреса IP. Он ищет список сетевых интерфейсов линейно. Соответствие обнаруживается, если замаскированный адрес IP сетевого интерфейса равен замаскированному адресу IP, указанному function.
 
@@ -1366,7 +1366,7 @@
   **Форма вызова [`ip4_route`](../../docs/core_catalog/bindings/net.lm2#L23369):**
 
   ```lm2
-  net\lwip\ip4_route(input_dest)
+  net.lwip\ip4_route(input_dest)
   ```
 
   <a id="worked-capi_16d7d9553fafaa51"></a>
@@ -1375,7 +1375,7 @@
   Сохраним адрес, возвращённый `ip4_route`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@net\lwip\struct_netif net\lwip\ip4_route(dest)
+  address :@net.lwip\struct_netif net.lwip\ip4_route(dest)
   hasAddress :int (address != 0)
   ```
 
@@ -1391,14 +1391,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\ip4_route_src`](../../docs/core_catalog/bindings/net.lm2#L23410)
+- [`net.ip4_route_src`](../../docs/core_catalog/bindings/net.lm2#L23410)
 
   Маршрутизация IPv4 на основе источника должна быть полностью реализована в LWIP_HOOK_IP4_ROUTE_SRC(). Эта function предоставляет только parameter.
 
   **Форма вызова [`ip4_route_src`](../../docs/core_catalog/bindings/net.lm2#L23410):**
 
   ```lm2
-  net\lwip\ip4_route_src(input_src input_dest)
+  net.lwip\ip4_route_src(input_src input_dest)
   ```
 
   **Реализация C:** [ip4.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=ru#line-129)
@@ -1411,12 +1411,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\ip4_set_default_multicast_netif`](../../docs/core_catalog/bindings/net.lm2#L23739)
+- [`net.ip4_set_default_multicast_netif`](../../docs/core_catalog/bindings/net.lm2#L23739)
 
   **Форма вызова [`ip4_set_default_multicast_netif`](../../docs/core_catalog/bindings/net.lm2#L23739):**
 
   ```lm2
-  net\lwip\ip4_set_default_multicast_netif(input_default_multicast_netif)
+  net.lwip\ip4_set_default_multicast_netif(input_default_multicast_netif)
   ```
 
   **Реализация C:** [ip4.c:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=ru#line-117)
@@ -1429,7 +1429,7 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\ip6_route`](../../docs/core_catalog/bindings/net.lm2#L23460)
+- [`net.ip6_route`](../../docs/core_catalog/bindings/net.lm2#L23460)
 
   Находит соответствующий сетевой интерфейс для данного адреса IPv6.
 
@@ -1438,7 +1438,7 @@
   **Форма вызова [`ip6_route`](../../docs/core_catalog/bindings/net.lm2#L23460):**
 
   ```lm2
-  net\lwip\ip6_route(input_src input_dest)
+  net.lwip\ip6_route(input_src input_dest)
   ```
 
   <details>
@@ -1460,14 +1460,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\mib2_add_ip4`](../../docs/core_catalog/bindings/net.lm2#L23950)
+- [`net.mib2_add_ip4`](../../docs/core_catalog/bindings/net.lm2#L23950)
 
   IP
 
   **Форма вызова [`mib2_add_ip4`](../../docs/core_catalog/bindings/net.lm2#L23950):**
 
   ```lm2
-  net\lwip\mib2_add_ip4(input_ni)
+  net.lwip\mib2_add_ip4(input_ni)
   ```
 
   Источник: [snmp.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=ru#line-158) · [LMX adapter: net.lm2:23945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23945) · [snmp.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=ru#line-160) · [LMX adapter: net.lm2:23945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23945)
@@ -1478,12 +1478,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\mib2_add_route_ip4`](../../docs/core_catalog/bindings/net.lm2#L22986)
+- [`net.mib2_add_route_ip4`](../../docs/core_catalog/bindings/net.lm2#L22986)
 
   **Форма вызова [`mib2_add_route_ip4`](../../docs/core_catalog/bindings/net.lm2#L22986):**
 
   ```lm2
-  net\lwip\mib2_add_route_ip4(input_dflt input_ni)
+  net.lwip\mib2_add_route_ip4(input_dflt input_ni)
   ```
 
   Источник: [snmp.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=ru#line-162) · [LMX adapter: net.lm2:22980](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22980)
@@ -1494,14 +1494,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\mib2_netif_added`](../../docs/core_catalog/bindings/net.lm2#L23956)
+- [`net.mib2_netif_added`](../../docs/core_catalog/bindings/net.lm2#L23956)
 
   сетевой интерфейс
 
   **Форма вызова [`mib2_netif_added`](../../docs/core_catalog/bindings/net.lm2#L23956):**
 
   ```lm2
-  net\lwip\mib2_netif_added(input_ni)
+  net.lwip\mib2_netif_added(input_ni)
   ```
 
   Источник: [snmp.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=ru#line-145) · [LMX adapter: net.lm2:23945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23945) · [snmp.h:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=ru#line-146) · [LMX adapter: net.lm2:23945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23945)
@@ -1512,12 +1512,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\mib2_netif_removed`](../../docs/core_catalog/bindings/net.lm2#L23961)
+- [`net.mib2_netif_removed`](../../docs/core_catalog/bindings/net.lm2#L23961)
 
   **Форма вызова [`mib2_netif_removed`](../../docs/core_catalog/bindings/net.lm2#L23961):**
 
   ```lm2
-  net\lwip\mib2_netif_removed(input_ni)
+  net.lwip\mib2_netif_removed(input_ni)
   ```
 
   Источник: [snmp.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=ru#line-147) · [LMX adapter: net.lm2:23945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23945)
@@ -1528,12 +1528,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\mib2_remove_ip4`](../../docs/core_catalog/bindings/net.lm2#L23966)
+- [`net.mib2_remove_ip4`](../../docs/core_catalog/bindings/net.lm2#L23966)
 
   **Форма вызова [`mib2_remove_ip4`](../../docs/core_catalog/bindings/net.lm2#L23966):**
 
   ```lm2
-  net\lwip\mib2_remove_ip4(input_ni)
+  net.lwip\mib2_remove_ip4(input_ni)
   ```
 
   Источник: [snmp.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=ru#line-161) · [LMX adapter: net.lm2:23945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23945)
@@ -1544,12 +1544,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\mib2_remove_route_ip4`](../../docs/core_catalog/bindings/net.lm2#L22992)
+- [`net.mib2_remove_route_ip4`](../../docs/core_catalog/bindings/net.lm2#L22992)
 
   **Форма вызова [`mib2_remove_route_ip4`](../../docs/core_catalog/bindings/net.lm2#L22992):**
 
   ```lm2
-  net\lwip\mib2_remove_route_ip4(input_dflt input_ni)
+  net.lwip\mib2_remove_route_ip4(input_dflt input_ni)
   ```
 
   Источник: [snmp.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=ru#line-163) · [LMX adapter: net.lm2:22980](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22980)
@@ -1560,14 +1560,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\mib2_udp_bind`](../../docs/core_catalog/bindings/net.lm2#L24173)
+- [`net.mib2_udp_bind`](../../docs/core_catalog/bindings/net.lm2#L24173)
 
   UDP
 
   **Форма вызова [`mib2_udp_bind`](../../docs/core_catalog/bindings/net.lm2#L24173):**
 
   ```lm2
-  net\lwip\mib2_udp_bind(input_pcb)
+  net.lwip\mib2_udp_bind(input_pcb)
   ```
 
   Источник: [snmp.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=ru#line-166) · [LMX adapter: net.lm2:24168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-24168) · [snmp.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=ru#line-168) · [LMX adapter: net.lm2:24168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-24168)
@@ -1578,12 +1578,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\mib2_udp_unbind`](../../docs/core_catalog/bindings/net.lm2#L24178)
+- [`net.mib2_udp_unbind`](../../docs/core_catalog/bindings/net.lm2#L24178)
 
   **Форма вызова [`mib2_udp_unbind`](../../docs/core_catalog/bindings/net.lm2#L24178):**
 
   ```lm2
-  net\lwip\mib2_udp_unbind(input_pcb)
+  net.lwip\mib2_udp_unbind(input_pcb)
   ```
 
   Источник: [snmp.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=ru#line-169) · [LMX adapter: net.lm2:24168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-24168)
@@ -1594,12 +1594,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netif_add`](../../docs/core_catalog/bindings/net.lm2#L20789)
+- [`net.netif_add`](../../docs/core_catalog/bindings/net.lm2#L20789)
 
   **Форма вызова [`netif_add`](../../docs/core_catalog/bindings/net.lm2#L20789):**
 
   ```lm2
-  net\lwip\netif_add(input_netif input_ipaddr input_netmask input_gw input_state input_init input_input)
+  net.lwip\netif_add(input_netif input_ipaddr input_netmask input_gw input_state input_init input_input)
   ```
 
   **Реализация C:** [netif.c:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-287)
@@ -1612,12 +1612,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netif_add_ext_callback`](../../docs/core_catalog/bindings/net.lm2#L19980)
+- [`net.netif_add_ext_callback`](../../docs/core_catalog/bindings/net.lm2#L19980)
 
   **Форма вызова [`netif_add_ext_callback`](../../docs/core_catalog/bindings/net.lm2#L19980):**
 
   ```lm2
-  net\lwip\netif_add_ext_callback(input_callback input_fn)
+  net.lwip\netif_add_ext_callback(input_callback input_fn)
   ```
 
   **Реализация C:** [netif.c:1797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-1797)
@@ -1630,12 +1630,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netif_alloc_client_data_id`](../../docs/core_catalog/bindings/net.lm2#L23106)
+- [`net.netif_alloc_client_data_id`](../../docs/core_catalog/bindings/net.lm2#L23106)
 
   **Форма вызова [`netif_alloc_client_data_id`](../../docs/core_catalog/bindings/net.lm2#L23106):**
 
   ```lm2
-  net\lwip\netif_alloc_client_data_id()
+  net.lwip\netif_alloc_client_data_id()
   ```
 
   **Реализация C:** [netif.c:1343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-1343)
@@ -1648,14 +1648,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netif_find`](../../docs/core_catalog/bindings/net.lm2#L18727)
+- [`net.netif_find`](../../docs/core_catalog/bindings/net.lm2#L18727)
 
   Возвращает сетевой интерфейс по его имени. Имя имеет вид "et0", где первые две буквы — это field "name" в structure netif, а цифра — в field num в той же structure.
 
   **Форма вызова [`netif_find`](../../docs/core_catalog/bindings/net.lm2#L18727):**
 
   ```lm2
-  net\lwip\netif_find(input_name)
+  net.lwip\netif_find(input_name)
   ```
 
   **Реализация C:** [netif.c:1757](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-1757)
@@ -1668,12 +1668,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netif_get_by_index`](../../docs/core_catalog/bindings/net.lm2#L24388)
+- [`net.netif_get_by_index`](../../docs/core_catalog/bindings/net.lm2#L24388)
 
   **Форма вызова [`netif_get_by_index`](../../docs/core_catalog/bindings/net.lm2#L24388):**
 
   ```lm2
-  net\lwip\netif_get_by_index(input_idx)
+  net.lwip\netif_get_by_index(input_idx)
   ```
 
   **Реализация C:** [netif.c:1732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-1732)
@@ -1686,12 +1686,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netif_get_loopif`](../../docs/core_catalog/bindings/net.lm2#L23050)
+- [`net.netif_get_loopif`](../../docs/core_catalog/bindings/net.lm2#L23050)
 
   **Форма вызова [`netif_get_loopif`](../../docs/core_catalog/bindings/net.lm2#L23050):**
 
   ```lm2
-  net\lwip\netif_get_loopif()
+  net.lwip\netif_get_loopif()
   ```
 
   **Реализация C:** [netif.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-147)
@@ -1704,12 +1704,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netif_index_to_name`](../../docs/core_catalog/bindings/net.lm2#L22928)
+- [`net.netif_index_to_name`](../../docs/core_catalog/bindings/net.lm2#L22928)
 
   **Форма вызова [`netif_index_to_name`](../../docs/core_catalog/bindings/net.lm2#L22928):**
 
   ```lm2
-  net\lwip\netif_index_to_name(input_idx input_name)
+  net.lwip\netif_index_to_name(input_idx input_name)
   ```
 
   **Реализация C:** [netif.c:1712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-1712)
@@ -1722,12 +1722,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netif_init`](../../docs/core_catalog/bindings/net.lm2#L23253)
+- [`net.netif_init`](../../docs/core_catalog/bindings/net.lm2#L23253)
 
   **Форма вызова [`netif_init`](../../docs/core_catalog/bindings/net.lm2#L23253):**
 
   ```lm2
-  net\lwip\netif_init()
+  net.lwip\netif_init()
   ```
 
   **Реализация C:** [netif.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-188)
@@ -1740,12 +1740,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netif_input`](../../docs/core_catalog/bindings/net.lm2#L21635)
+- [`net.netif_input`](../../docs/core_catalog/bindings/net.lm2#L21635)
 
   **Форма вызова [`netif_input`](../../docs/core_catalog/bindings/net.lm2#L21635):**
 
   ```lm2
-  net\lwip\netif_input(input_p input_inp)
+  net.lwip\netif_input(input_p input_inp)
   ```
 
   **Реализация C:** [netif.c:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-228)
@@ -1758,14 +1758,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netif_invoke_ext_callback`](../../docs/core_catalog/bindings/net.lm2#L20595)
+- [`net.netif_invoke_ext_callback`](../../docs/core_catalog/bindings/net.lm2#L20595)
 
   Вызвать расширенное событие состояния netif
 
   **Форма вызова [`netif_invoke_ext_callback`](../../docs/core_catalog/bindings/net.lm2#L20595):**
 
   ```lm2
-  net\lwip\netif_invoke_ext_callback(input_netif input_reason input_args)
+  net.lwip\netif_invoke_ext_callback(input_netif input_reason input_args)
   ```
 
   **Реализация C:** [netif.c:1847](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-1847)
@@ -1778,14 +1778,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netif_loop_output`](../../docs/core_catalog/bindings/net.lm2#L21072)
+- [`net.netif_loop_output`](../../docs/core_catalog/bindings/net.lm2#L21072)
 
   **Результат:** ERR_OK, если packet отправлен. ERR_MEM, если не удалось выделить pbuf, используемый для копирования packet.
 
   **Форма вызова [`netif_loop_output`](../../docs/core_catalog/bindings/net.lm2#L21072):**
 
   ```lm2
-  net\lwip\netif_loop_output(input_netif input_p)
+  net.lwip\netif_loop_output(input_netif input_p)
   ```
 
   **Реализация C:** [netif.c:1123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-1123)
@@ -1798,12 +1798,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netif_name_to_index`](../../docs/core_catalog/bindings/net.lm2#L18736)
+- [`net.netif_name_to_index`](../../docs/core_catalog/bindings/net.lm2#L18736)
 
   **Форма вызова [`netif_name_to_index`](../../docs/core_catalog/bindings/net.lm2#L18736):**
 
   ```lm2
-  net\lwip\netif_name_to_index(input_name)
+  net.lwip\netif_name_to_index(input_name)
   ```
 
   **Реализация C:** [netif.c:1693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-1693)
@@ -1816,14 +1816,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netif_poll`](../../docs/core_catalog/bindings/net.lm2#L23911)
+- [`net.netif_poll`](../../docs/core_catalog/bindings/net.lm2#L23911)
 
   Вызовите netif_poll() в основном цикле вашего приложения. Это сделано для предотвращения повторного входа в нереентерабельные function, такие как tcp_input(). packet, переданные в netif_loop_output(), помещаются в список, который передается в netif->input() с помощью netif_poll().
 
   **Форма вызова [`netif_poll`](../../docs/core_catalog/bindings/net.lm2#L23911):**
 
   ```lm2
-  net\lwip\netif_poll(input_netif)
+  net.lwip\netif_poll(input_netif)
   ```
 
   **Реализация C:** [netif.c:1254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-1254)
@@ -1836,14 +1836,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\netif_poll_all`](../../docs/core_catalog/bindings/net.lm2#L23259)
+- [`net.netif_poll_all`](../../docs/core_catalog/bindings/net.lm2#L23259)
 
   Вызывает netif_poll() для каждого нетифа в netif_list.
 
   **Форма вызова [`netif_poll_all`](../../docs/core_catalog/bindings/net.lm2#L23259):**
 
   ```lm2
-  net\lwip\netif_poll_all()
+  net.lwip\netif_poll_all()
   ```
 
   **Реализация C:** [netif.c:1324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-1324)
@@ -1856,12 +1856,12 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\netif_remove`](../../docs/core_catalog/bindings/net.lm2#L23916)
+- [`net.netif_remove`](../../docs/core_catalog/bindings/net.lm2#L23916)
 
   **Форма вызова [`netif_remove`](../../docs/core_catalog/bindings/net.lm2#L23916):**
 
   ```lm2
-  net\lwip\netif_remove(input_netif)
+  net.lwip\netif_remove(input_netif)
   ```
 
   **Реализация C:** [netif.c:766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-766)
@@ -1874,12 +1874,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netif_remove_ext_callback`](../../docs/core_catalog/bindings/net.lm2#L23534)
+- [`net.netif_remove_ext_callback`](../../docs/core_catalog/bindings/net.lm2#L23534)
 
   **Форма вызова [`netif_remove_ext_callback`](../../docs/core_catalog/bindings/net.lm2#L23534):**
 
   ```lm2
-  net\lwip\netif_remove_ext_callback(input_callback)
+  net.lwip\netif_remove_ext_callback(input_callback)
   ```
 
   **Реализация C:** [netif.c:1814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-1814)
@@ -1892,12 +1892,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netif_set_default`](../../docs/core_catalog/bindings/net.lm2#L23921)
+- [`net.netif_set_default`](../../docs/core_catalog/bindings/net.lm2#L23921)
 
   **Форма вызова [`netif_set_default`](../../docs/core_catalog/bindings/net.lm2#L23921):**
 
   ```lm2
-  net\lwip\netif_set_default(input_netif)
+  net.lwip\netif_set_default(input_netif)
   ```
 
   **Реализация C:** [netif.c:851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-851)
@@ -1910,12 +1910,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netif_set_down`](../../docs/core_catalog/bindings/net.lm2#L23926)
+- [`net.netif_set_down`](../../docs/core_catalog/bindings/net.lm2#L23926)
 
   **Форма вызова [`netif_set_down`](../../docs/core_catalog/bindings/net.lm2#L23926):**
 
   ```lm2
-  net\lwip\netif_set_down(input_netif)
+  net.lwip\netif_set_down(input_netif)
   ```
 
   **Реализация C:** [netif.c:951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-951)
@@ -1928,12 +1928,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netif_set_gw`](../../docs/core_catalog/bindings/net.lm2#L20717)
+- [`net.netif_set_gw`](../../docs/core_catalog/bindings/net.lm2#L20717)
 
   **Форма вызова [`netif_set_gw`](../../docs/core_catalog/bindings/net.lm2#L20717):**
 
   ```lm2
-  net\lwip\netif_set_gw(input_netif input_gw)
+  net.lwip\netif_set_gw(input_netif input_gw)
   ```
 
   <details>
@@ -1953,14 +1953,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netif_set_link_callback`](../../docs/core_catalog/bindings/net.lm2#L20608)
+- [`net.netif_set_link_callback`](../../docs/core_catalog/bindings/net.lm2#L20608)
 
   Спросить, активна ли ссылка
 
   **Форма вызова [`netif_set_link_callback`](../../docs/core_catalog/bindings/net.lm2#L20608):**
 
   ```lm2
-  net\lwip\netif_set_link_callback(input_netif input_link_callback)
+  net.lwip\netif_set_link_callback(input_netif input_link_callback)
   ```
 
   **Реализация C:** [netif.c:1096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-1096)
@@ -1973,12 +1973,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netif_set_link_down`](../../docs/core_catalog/bindings/net.lm2#L23931)
+- [`net.netif_set_link_down`](../../docs/core_catalog/bindings/net.lm2#L23931)
 
   **Форма вызова [`netif_set_link_down`](../../docs/core_catalog/bindings/net.lm2#L23931):**
 
   ```lm2
-  net\lwip\netif_set_link_down(input_netif)
+  net.lwip\netif_set_link_down(input_netif)
   ```
 
   **Реализация C:** [netif.c:1058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-1058)
@@ -1991,12 +1991,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netif_set_link_up`](../../docs/core_catalog/bindings/net.lm2#L23936)
+- [`net.netif_set_link_up`](../../docs/core_catalog/bindings/net.lm2#L23936)
 
   **Форма вызова [`netif_set_link_up`](../../docs/core_catalog/bindings/net.lm2#L23936):**
 
   ```lm2
-  net\lwip\netif_set_link_up(input_netif)
+  net.lwip\netif_set_link_up(input_netif)
   ```
 
   **Реализация C:** [netif.c:1020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-1020)
@@ -2009,12 +2009,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netif_set_netmask`](../../docs/core_catalog/bindings/net.lm2#L20769)
+- [`net.netif_set_netmask`](../../docs/core_catalog/bindings/net.lm2#L20769)
 
   **Форма вызова [`netif_set_netmask`](../../docs/core_catalog/bindings/net.lm2#L20769):**
 
   ```lm2
-  net\lwip\netif_set_netmask(input_netif input_netmask)
+  net.lwip\netif_set_netmask(input_netif input_netmask)
   ```
 
   <details>
@@ -2034,12 +2034,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netif_set_remove_callback`](../../docs/core_catalog/bindings/net.lm2#L20619)
+- [`net.netif_set_remove_callback`](../../docs/core_catalog/bindings/net.lm2#L20619)
 
   **Форма вызова [`netif_set_remove_callback`](../../docs/core_catalog/bindings/net.lm2#L20619):**
 
   ```lm2
-  net\lwip\netif_set_remove_callback(input_netif input_remove_callback)
+  net.lwip\netif_set_remove_callback(input_netif input_remove_callback)
   ```
 
   **Реализация C:** [netif.c:1005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-1005)
@@ -2052,12 +2052,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netif_set_status_callback`](../../docs/core_catalog/bindings/net.lm2#L20630)
+- [`net.netif_set_status_callback`](../../docs/core_catalog/bindings/net.lm2#L20630)
 
   **Форма вызова [`netif_set_status_callback`](../../docs/core_catalog/bindings/net.lm2#L20630):**
 
   ```lm2
-  net\lwip\netif_set_status_callback(input_netif input_status_callback)
+  net.lwip\netif_set_status_callback(input_netif input_status_callback)
   ```
 
   **Реализация C:** [netif.c:989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-989)
@@ -2070,12 +2070,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netif_set_up`](../../docs/core_catalog/bindings/net.lm2#L23941)
+- [`net.netif_set_up`](../../docs/core_catalog/bindings/net.lm2#L23941)
 
   **Форма вызова [`netif_set_up`](../../docs/core_catalog/bindings/net.lm2#L23941):**
 
   ```lm2
-  net\lwip\netif_set_up(input_netif)
+  net.lwip\netif_set_up(input_netif)
   ```
 
   **Реализация C:** [netif.c:873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-873)
@@ -2088,12 +2088,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netifapi_netif_add`](../../docs/core_catalog/bindings/net.lm2#L20808)
+- [`net.netifapi_netif_add`](../../docs/core_catalog/bindings/net.lm2#L20808)
 
   **Форма вызова [`netifapi_netif_add`](../../docs/core_catalog/bindings/net.lm2#L20808):**
 
   ```lm2
-  net\lwip\netifapi_netif_add(input_netif input_ipaddr input_netmask input_gw input_state input_init input_input)
+  net.lwip\netifapi_netif_add(input_netif input_ipaddr input_netmask input_gw input_state input_init input_input)
   ```
 
   Источник: [netifapi.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=ru#line-71) · [LMX adapter: net.lm2:20793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20793)
@@ -2104,12 +2104,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netifapi_netif_common`](../../docs/core_catalog/bindings/net.lm2#L20646)
+- [`net.netifapi_netif_common`](../../docs/core_catalog/bindings/net.lm2#L20646)
 
   **Форма вызова [`netifapi_netif_common`](../../docs/core_catalog/bindings/net.lm2#L20646):**
 
   ```lm2
-  net\lwip\netifapi_netif_common(input_netif input_voidfunc input_errtfunc)
+  net.lwip\netifapi_netif_common(input_netif input_voidfunc input_errtfunc)
   ```
 
   Источник: [netifapi.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=ru#line-82) · [LMX adapter: net.lm2:20635](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20635)
@@ -2120,12 +2120,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netifapi_netif_index_to_name`](../../docs/core_catalog/bindings/net.lm2#L22939)
+- [`net.netifapi_netif_index_to_name`](../../docs/core_catalog/bindings/net.lm2#L22939)
 
   **Форма вызова [`netifapi_netif_index_to_name`](../../docs/core_catalog/bindings/net.lm2#L22939):**
 
   ```lm2
-  net\lwip\netifapi_netif_index_to_name(input_index input_name)
+  net.lwip\netifapi_netif_index_to_name(input_index input_name)
   ```
 
   Источник: [netifapi.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=ru#line-87) · [LMX adapter: net.lm2:22932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22932) · [netifapi.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=ru#line-88) · [LMX adapter: net.lm2:22932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22932)
@@ -2136,12 +2136,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netifapi_netif_name_to_index`](../../docs/core_catalog/bindings/net.lm2#L19113)
+- [`net.netifapi_netif_name_to_index`](../../docs/core_catalog/bindings/net.lm2#L19113)
 
   **Форма вызова [`netifapi_netif_name_to_index`](../../docs/core_catalog/bindings/net.lm2#L19113):**
 
   ```lm2
-  net\lwip\netifapi_netif_name_to_index(input_name input_index)
+  net.lwip\netifapi_netif_name_to_index(input_name input_index)
   ```
 
   Источник: [netifapi.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=ru#line-85) · [LMX adapter: net.lm2:19106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19106) · [netifapi.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=ru#line-86) · [LMX adapter: net.lm2:19106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19106)
@@ -2152,12 +2152,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\raw_bind_netif`](../../docs/core_catalog/bindings/net.lm2#L22098)
+- [`net.raw_bind_netif`](../../docs/core_catalog/bindings/net.lm2#L22098)
 
   **Форма вызова [`raw_bind_netif`](../../docs/core_catalog/bindings/net.lm2#L22098):**
 
   ```lm2
-  net\lwip\raw_bind_netif(input_pcb input_netif)
+  net.lwip\raw_bind_netif(input_pcb input_netif)
   ```
 
   <details>
@@ -2177,12 +2177,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\tcp_bind_netif`](../../docs/core_catalog/bindings/net.lm2#L22292)
+- [`net.tcp_bind_netif`](../../docs/core_catalog/bindings/net.lm2#L22292)
 
   **Форма вызова [`tcp_bind_netif`](../../docs/core_catalog/bindings/net.lm2#L22292):**
 
   ```lm2
-  net\lwip\tcp_bind_netif(input_pcb input_netif)
+  net.lwip\tcp_bind_netif(input_pcb input_netif)
   ```
 
   **Реализация C:** [tcp.c:764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=ru#line-764)
@@ -2195,12 +2195,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\udp_bind_netif`](../../docs/core_catalog/bindings/net.lm2#L22464)
+- [`net.udp_bind_netif`](../../docs/core_catalog/bindings/net.lm2#L22464)
 
   **Форма вызова [`udp_bind_netif`](../../docs/core_catalog/bindings/net.lm2#L22464):**
 
   ```lm2
-  net\lwip\udp_bind_netif(input_pcb input_netif)
+  net.lwip\udp_bind_netif(input_pcb input_netif)
   ```
 
   <details>
@@ -2230,14 +2230,14 @@
 | `groupaddr`, `addr`, `dest`, `p` | Groupaddr/addr — multicast-группа. Input получает пакет p с интерфейсом inp; dest — адрес назначения IGMP-пакета. |
 | `igmp`, `name` | Stats_display_igmp печатает счётчики igmp с заданной подписью name. |
 
-- [`net\igmp_init`](../../docs/core_catalog/bindings/net.lm2#L23168)
+- [`net.igmp_init`](../../docs/core_catalog/bindings/net.lm2#L23168)
 
   Прототипы
 
   **Форма вызова [`igmp_init`](../../docs/core_catalog/bindings/net.lm2#L23168):**
 
   ```lm2
-  net\lwip\igmp_init()
+  net.lwip\igmp_init()
   ```
 
   <details>
@@ -2257,14 +2257,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\igmp_input`](../../docs/core_catalog/bindings/net.lm2#L21720)
+- [`net.igmp_input`](../../docs/core_catalog/bindings/net.lm2#L21720)
 
   Вызывается из ip_input(), если получен новый packet IGMP.
 
   **Форма вызова [`igmp_input`](../../docs/core_catalog/bindings/net.lm2#L21720):**
 
   ```lm2
-  net\lwip\igmp_input(input_p input_inp input_dest)
+  net.lwip\igmp_input(input_p input_inp input_dest)
   ```
 
   **Реализация C:** [igmp.c:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=ru#line-323)
@@ -2277,14 +2277,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\igmp_joingroup`](../../docs/core_catalog/bindings/net.lm2#L23380)
+- [`net.igmp_joingroup`](../../docs/core_catalog/bindings/net.lm2#L23380)
 
   **Результат:** ERR_OK, если группа была присоединена к сети, err_t в противном случае.
 
   **Форма вызова [`igmp_joingroup`](../../docs/core_catalog/bindings/net.lm2#L23380):**
 
   ```lm2
-  net\lwip\igmp_joingroup(input_ifaddr input_groupaddr)
+  net.lwip\igmp_joingroup(input_ifaddr input_groupaddr)
   ```
 
   **Реализация C:** [igmp.c:449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=ru#line-449)
@@ -2297,14 +2297,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\igmp_joingroup_netif`](../../docs/core_catalog/bindings/net.lm2#L20700)
+- [`net.igmp_joingroup_netif`](../../docs/core_catalog/bindings/net.lm2#L20700)
 
   **Результат:** ERR_OK, если группа была присоединена по сети, err_t в противном случае.
 
   **Форма вызова [`igmp_joingroup_netif`](../../docs/core_catalog/bindings/net.lm2#L20700):**
 
   ```lm2
-  net\lwip\igmp_joingroup_netif(input_netif input_groupaddr)
+  net.lwip\igmp_joingroup_netif(input_netif input_groupaddr)
   ```
 
   **Реализация C:** [igmp.c:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=ru#line-485)
@@ -2317,14 +2317,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\igmp_leavegroup`](../../docs/core_catalog/bindings/net.lm2#L23387)
+- [`net.igmp_leavegroup`](../../docs/core_catalog/bindings/net.lm2#L23387)
 
   **Результат:** ERR_OK, если группа осталась в сети, err_t в противном случае.
 
   **Форма вызова [`igmp_leavegroup`](../../docs/core_catalog/bindings/net.lm2#L23387):**
 
   ```lm2
-  net\lwip\igmp_leavegroup(input_ifaddr input_groupaddr)
+  net.lwip\igmp_leavegroup(input_ifaddr input_groupaddr)
   ```
 
   **Реализация C:** [igmp.c:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=ru#line-546)
@@ -2337,14 +2337,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\igmp_leavegroup_netif`](../../docs/core_catalog/bindings/net.lm2#L20707)
+- [`net.igmp_leavegroup_netif`](../../docs/core_catalog/bindings/net.lm2#L20707)
 
   **Результат:** ERR_OK, если группа осталась в нетифе, err_t в противном случае.
 
   **Форма вызова [`igmp_leavegroup_netif`](../../docs/core_catalog/bindings/net.lm2#L20707):**
 
   ```lm2
-  net\lwip\igmp_leavegroup_netif(input_netif input_groupaddr)
+  net.lwip\igmp_leavegroup_netif(input_netif input_groupaddr)
   ```
 
   **Реализация C:** [igmp.c:581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=ru#line-581)
@@ -2357,7 +2357,7 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\igmp_lookfor_group`](../../docs/core_catalog/bindings/net.lm2#L20676)
+- [`net.igmp_lookfor_group`](../../docs/core_catalog/bindings/net.lm2#L20676)
 
   Найдите группу в списке групп igmp netif.
 
@@ -2366,7 +2366,7 @@
   **Форма вызова [`igmp_lookfor_group`](../../docs/core_catalog/bindings/net.lm2#L20676):**
 
   ```lm2
-  net\lwip\igmp_lookfor_group(input_ifp input_addr)
+  net.lwip\igmp_lookfor_group(input_ifp input_addr)
   ```
 
   <a id="worked-capi_54f1c6edf2a1cf79"></a>
@@ -2375,7 +2375,7 @@
   Сохраним адрес, возвращённый `igmp_lookfor_group`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@net\lwip\struct_igmp_group net\lwip\igmp_lookfor_group(ifp addr)
+  address :@net.lwip\struct_igmp_group net.lwip\igmp_lookfor_group(ifp addr)
   hasAddress :int (address != 0)
   ```
 
@@ -2391,14 +2391,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\igmp_report_groups`](../../docs/core_catalog/bindings/net.lm2#L23885)
+- [`net.igmp_report_groups`](../../docs/core_catalog/bindings/net.lm2#L23885)
 
   Сообщить о членстве в IGMP для этого интерфейса
 
   **Форма вызова [`igmp_report_groups`](../../docs/core_catalog/bindings/net.lm2#L23885):**
 
   ```lm2
-  net\lwip\igmp_report_groups(input_netif)
+  net.lwip\igmp_report_groups(input_netif)
   ```
 
   **Реализация C:** [igmp.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=ru#line-192)
@@ -2411,14 +2411,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\igmp_start`](../../docs/core_catalog/bindings/net.lm2#L23785)
+- [`net.igmp_start`](../../docs/core_catalog/bindings/net.lm2#L23785)
 
   Запустить обработку IGMP на интерфейсе.
 
   **Форма вызова [`igmp_start`](../../docs/core_catalog/bindings/net.lm2#L23785):**
 
   ```lm2
-  net\lwip\igmp_start(input_netif)
+  net.lwip\igmp_start(input_netif)
   ```
 
   **Реализация C:** [igmp.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=ru#line-128)
@@ -2431,14 +2431,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\igmp_stop`](../../docs/core_catalog/bindings/net.lm2#L23791)
+- [`net.igmp_stop`](../../docs/core_catalog/bindings/net.lm2#L23791)
 
   Остановить обработку IGMP на интерфейсе.
 
   **Форма вызова [`igmp_stop`](../../docs/core_catalog/bindings/net.lm2#L23791):**
 
   ```lm2
-  net\lwip\igmp_stop(input_netif)
+  net.lwip\igmp_stop(input_netif)
   ```
 
   **Реализация C:** [igmp.c:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=ru#line-160)
@@ -2451,14 +2451,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\igmp_tmr`](../../docs/core_catalog/bindings/net.lm2#L23175)
+- [`net.igmp_tmr`](../../docs/core_catalog/bindings/net.lm2#L23175)
 
   function таймера igmp (как для NO_SYS=1 , так и для =0) должна вызываться каждые миллисекунды IGMP_TMR_INTERVAL (по умолчанию 100 мс).
 
   **Форма вызова [`igmp_tmr`](../../docs/core_catalog/bindings/net.lm2#L23175):**
 
   ```lm2
-  net\lwip\igmp_tmr()
+  net.lwip\igmp_tmr()
   ```
 
   **Реализация C:** [igmp.c:641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=ru#line-641)
@@ -2471,14 +2471,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\mld6_input`](../../docs/core_catalog/bindings/net.lm2#L21666)
+- [`net.mld6_input`](../../docs/core_catalog/bindings/net.lm2#L21666)
 
   Обработать входное сообщение MLD. Вызывается icmp6_input.
 
   **Форма вызова [`mld6_input`](../../docs/core_catalog/bindings/net.lm2#L21666):**
 
   ```lm2
-  net\lwip\mld6_input(input_p input_inp)
+  net.lwip\mld6_input(input_p input_inp)
   ```
 
   **Реализация C:** [mld6.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=ru#line-227)
@@ -2491,14 +2491,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\mld6_joingroup`](../../docs/core_catalog/bindings/net.lm2#L23472)
+- [`net.mld6_joingroup`](../../docs/core_catalog/bindings/net.lm2#L23472)
 
   **Результат:** ERR_OK, если группа была присоединена к сети, err_t в противном случае.
 
   **Форма вызова [`mld6_joingroup`](../../docs/core_catalog/bindings/net.lm2#L23472):**
 
   ```lm2
-  net\lwip\mld6_joingroup(input_srcaddr input_groupaddr)
+  net.lwip\mld6_joingroup(input_srcaddr input_groupaddr)
   ```
 
   **Реализация C:** [mld6.c:315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=ru#line-315)
@@ -2511,14 +2511,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\mld6_joingroup_netif`](../../docs/core_catalog/bindings/net.lm2#L20910)
+- [`net.mld6_joingroup_netif`](../../docs/core_catalog/bindings/net.lm2#L20910)
 
   **Результат:** ERR_OK, если группа была присоединена по сети, err_t в противном случае.
 
   **Форма вызова [`mld6_joingroup_netif`](../../docs/core_catalog/bindings/net.lm2#L20910):**
 
   ```lm2
-  net\lwip\mld6_joingroup_netif(input_netif input_groupaddr)
+  net.lwip\mld6_joingroup_netif(input_netif input_groupaddr)
   ```
 
   **Реализация C:** [mld6.c:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=ru#line-347)
@@ -2531,14 +2531,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\mld6_leavegroup`](../../docs/core_catalog/bindings/net.lm2#L23480)
+- [`net.mld6_leavegroup`](../../docs/core_catalog/bindings/net.lm2#L23480)
 
   **Результат:** ERR_OK, если группа осталась в сети, err_t в противном случае.
 
   **Форма вызова [`mld6_leavegroup`](../../docs/core_catalog/bindings/net.lm2#L23480):**
 
   ```lm2
-  net\lwip\mld6_leavegroup(input_srcaddr input_groupaddr)
+  net.lwip\mld6_leavegroup(input_srcaddr input_groupaddr)
   ```
 
   **Реализация C:** [mld6.c:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=ru#line-404)
@@ -2551,14 +2551,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\mld6_leavegroup_netif`](../../docs/core_catalog/bindings/net.lm2#L20917)
+- [`net.mld6_leavegroup_netif`](../../docs/core_catalog/bindings/net.lm2#L20917)
 
   **Результат:** ERR_OK, если группа осталась в нетифе, err_t в противном случае.
 
   **Форма вызова [`mld6_leavegroup_netif`](../../docs/core_catalog/bindings/net.lm2#L20917):**
 
   ```lm2
-  net\lwip\mld6_leavegroup_netif(input_netif input_groupaddr)
+  net.lwip\mld6_leavegroup_netif(input_netif input_groupaddr)
   ```
 
   **Реализация C:** [mld6.c:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=ru#line-437)
@@ -2571,7 +2571,7 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\mld6_lookfor_group`](../../docs/core_catalog/bindings/net.lm2#L20886)
+- [`net.mld6_lookfor_group`](../../docs/core_catalog/bindings/net.lm2#L20886)
 
   Найдите группу, к которой присоединились в нетифе.
 
@@ -2580,7 +2580,7 @@
   **Форма вызова [`mld6_lookfor_group`](../../docs/core_catalog/bindings/net.lm2#L20886):**
 
   ```lm2
-  net\lwip\mld6_lookfor_group(input_ifp input_addr)
+  net.lwip\mld6_lookfor_group(input_ifp input_addr)
   ```
 
   **Реализация C:** [mld6.c:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=ru#line-144)
@@ -2593,14 +2593,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\mld6_report_groups`](../../docs/core_catalog/bindings/net.lm2#L23891)
+- [`net.mld6_report_groups`](../../docs/core_catalog/bindings/net.lm2#L23891)
 
   Сообщить о членстве в MLD для этого интерфейса
 
   **Форма вызова [`mld6_report_groups`](../../docs/core_catalog/bindings/net.lm2#L23891):**
 
   ```lm2
-  net\lwip\mld6_report_groups(input_netif)
+  net.lwip\mld6_report_groups(input_netif)
   ```
 
   **Реализация C:** [mld6.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=ru#line-125)
@@ -2613,14 +2613,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\mld6_stop`](../../docs/core_catalog/bindings/net.lm2#L23797)
+- [`net.mld6_stop`](../../docs/core_catalog/bindings/net.lm2#L23797)
 
   Остановить обработку MLD на интерфейсе.
 
   **Форма вызова [`mld6_stop`](../../docs/core_catalog/bindings/net.lm2#L23797):**
 
   ```lm2
-  net\lwip\mld6_stop(input_netif)
+  net.lwip\mld6_stop(input_netif)
   ```
 
   **Реализация C:** [mld6.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=ru#line-96)
@@ -2633,14 +2633,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\mld6_tmr`](../../docs/core_catalog/bindings/net.lm2#L23226)
+- [`net.mld6_tmr`](../../docs/core_catalog/bindings/net.lm2#L23226)
 
   Периодический таймер для обработки MLD. Должен вызываться каждые MLD6_TMR_INTERVAL миллисекунды (100).
 
   **Форма вызова [`mld6_tmr`](../../docs/core_catalog/bindings/net.lm2#L23226):**
 
   ```lm2
-  net\lwip\mld6_tmr()
+  net.lwip\mld6_tmr()
   ```
 
   <details>
@@ -2660,12 +2660,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\stats_display_igmp`](../../docs/core_catalog/bindings/net.lm2#L22153)
+- [`net.stats_display_igmp`](../../docs/core_catalog/bindings/net.lm2#L22153)
 
   **Форма вызова [`stats_display_igmp`](../../docs/core_catalog/bindings/net.lm2#L22153):**
 
   ```lm2
-  net\lwip\stats_display_igmp(input_igmp input_name)
+  net.lwip\stats_display_igmp(input_igmp input_name)
   ```
 
   **Реализация C:** [stats.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fstats.c&lang=ru#line-83)

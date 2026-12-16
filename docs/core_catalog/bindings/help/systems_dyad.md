@@ -9,10 +9,10 @@ Read the sent-byte count immediately after `dyad_newStream`, before connecting o
 
 ```lm2
 NewStreamBytes:
-    stream :@net\dyad\dyad_Stream
+    stream :@net.dyad\dyad_Stream
     return: int
     run:
-        return: net\dyad\dyad_getBytesSent(stream)
+        return: net.dyad\dyad_getBytesSent(stream)
 ```
 
 The count is 0. It can serve as the starting point for measuring a later transfer.
@@ -76,7 +76,7 @@ The server uses TCP port 8000 until stopped. Example license — MIT.
 **Call shape [`dyad_addListener`](../net.lm2#L7978):**
 
 ```lm2
-net\dyad\dyad_addListener(input_stream input_event input_callback input_udata)
+net.dyad\dyad_addListener(input_stream input_event input_callback input_udata)
 ```
 
 **C implementation:** [dyad.c:884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-884)
@@ -106,7 +106,7 @@ dyad_PanicCallback dyad_atPanic ( dyad_PanicCallback func )
 **Call shape [`dyad_atPanic`](../net.lm2#L7856):**
 
 ```lm2
-net\dyad\dyad_atPanic(input_func)
+net.dyad\dyad_atPanic(input_func)
 ```
 
 **C implementation:** [dyad.c:859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-859)
@@ -134,7 +134,7 @@ void dyad_close ( dyad_Stream * stream )
 **Call shape [`dyad_close`](../net.lm2#L8095):**
 
 ```lm2
-net\dyad\dyad_close(input_stream)
+net.dyad\dyad_close(input_stream)
 ```
 
 **C implementation:** [dyad.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-922)
@@ -166,7 +166,7 @@ int dyad_connect ( dyad_Stream * stream , const char * host , int port )
 **Call shape [`dyad_connect`](../net.lm2#L7871):**
 
 ```lm2
-net\dyad\dyad_connect(input_stream input_host input_port)
+net.dyad\dyad_connect(input_stream input_host input_port)
 ```
 
 **C implementation:** [dyad.c:1010](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-1010)
@@ -214,7 +214,7 @@ The server needs TCP port 8000. Try paths `/`, `/date`, `/count` and `/ip`. Exam
 **Call shape [`dyad_end`](../net.lm2#L8101):**
 
 ```lm2
-net\dyad\dyad_end(input_stream)
+net.dyad\dyad_end(input_stream)
 ```
 
 **C implementation:** [dyad.c:941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-941)
@@ -264,7 +264,7 @@ The server needs TCP port 8000. Try paths `/`, `/date`, `/count` and `/ip`. Exam
 **Call shape [`dyad_getAddress`](../net.lm2#L8048):**
 
 ```lm2
-net\dyad\dyad_getAddress(input_stream)
+net.dyad\dyad_getAddress(input_stream)
 ```
 
 **C implementation:** [dyad.c:1134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-1134)
@@ -294,7 +294,7 @@ int dyad_getBytesReceived ( dyad_Stream * stream )
 **Call shape [`dyad_getBytesReceived`](../net.lm2#L8068):**
 
 ```lm2
-net\dyad\dyad_getBytesReceived(input_stream)
+net.dyad\dyad_getBytesReceived(input_stream)
 ```
 
 **C implementation:** [dyad.c:1149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-1149)
@@ -324,7 +324,7 @@ int dyad_getBytesSent ( dyad_Stream * stream )
 **Call shape [`dyad_getBytesSent`](../net.lm2#L8074):**
 
 ```lm2
-net\dyad\dyad_getBytesSent(input_stream)
+net.dyad\dyad_getBytesSent(input_stream)
 ```
 
 **C implementation:** [dyad.c:1144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-1144)
@@ -374,7 +374,7 @@ The server needs TCP port 8000. Try paths `/`, `/date`, `/count` and `/ip`. Exam
 **Call shape [`dyad_getPort`](../net.lm2#L8080):**
 
 ```lm2
-net\dyad\dyad_getPort(input_stream)
+net.dyad\dyad_getPort(input_stream)
 ```
 
 **C implementation:** [dyad.c:1139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-1139)
@@ -404,7 +404,7 @@ dyad_Socket dyad_getSocket ( dyad_Stream * stream )
 **Call shape [`dyad_getSocket`](../net.lm2#L8058):**
 
 ```lm2
-net\dyad\dyad_getSocket(input_stream)
+net.dyad\dyad_getSocket(input_stream)
 ```
 
 **C implementation:** [dyad.c:1154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-1154)
@@ -434,7 +434,7 @@ int dyad_getState ( dyad_Stream * stream )
 **Call shape [`dyad_getState`](../net.lm2#L8086):**
 
 ```lm2
-net\dyad\dyad_getState(input_stream)
+net.dyad\dyad_getState(input_stream)
 ```
 
 **C implementation:** [dyad.c:1129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-1129)
@@ -480,7 +480,7 @@ The server uses TCP port 8000 until stopped. Example license — MIT.
 **Call shape [`dyad_getStreamCount`](../net.lm2#L8012):**
 
 ```lm2
-net\dyad\dyad_getStreamCount()
+net.dyad\dyad_getStreamCount()
 ```
 
 **C implementation:** [dyad.c:844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-844)
@@ -508,7 +508,7 @@ double dyad_getTime ( void )
 **Call shape [`dyad_getTime`](../net.lm2#L8004):**
 
 ```lm2
-net\dyad\dyad_getTime()
+net.dyad\dyad_getTime()
 ```
 
 <a id="worked-capi_afb91618be6565a4"></a>
@@ -517,7 +517,7 @@ net\dyad\dyad_getTime()
 Measure how far the result of `dyad_getTime` lies from `reference`.
 
 ```lm2
-double: observed := net\dyad\dyad_getTime(), difference := observed - reference
+double: observed := net.dyad\dyad_getTime(), difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -547,7 +547,7 @@ const char * dyad_getVersion ( void )
 **Call shape [`dyad_getVersion`](../net.lm2#L7996):**
 
 ```lm2
-net\dyad\dyad_getVersion()
+net.dyad\dyad_getVersion()
 ```
 
 **C implementation:** [dyad.c:826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-826)
@@ -593,7 +593,7 @@ The server uses TCP port 8000 until stopped. Example license — MIT.
 **Call shape [`dyad_init`](../net.lm2#L8027):**
 
 ```lm2
-net\dyad\dyad_init()
+net.dyad\dyad_init()
 ```
 
 **C implementation:** [dyad.c:798](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-798)
@@ -616,18 +616,18 @@ MoreSystemsDyadListenerLifetime:
     return: int
     run:
         destroyed :int 0
-        net\dyad\dyad_init()
-        net\dyad\dyad_setUpdateTimeout(0)
-        @net\dyad\dyad_Stream:
-            first := net\dyad\dyad_newStream()
-            second := net\dyad\dyad_newStream()
-        Standard\assert(first != 0 && second != 0 && net\dyad\dyad_getStreamCount() = 2)
-        net\dyad\dyad_addListener(first DyadNative\DYAD_EVENT_DESTROY() DyadNative\destroyCallback() @destroyed)
-        net\dyad\dyad_addListener(second DyadNative\DYAD_EVENT_DESTROY() DyadNative\destroyCallback() @destroyed)
-        net\dyad\dyad_removeListener(second DyadNative\DYAD_EVENT_DESTROY() DyadNative\destroyCallback() @destroyed)
-        net\dyad\dyad_update()
-        Standard\assert(net\dyad\dyad_getStreamCount() = 0 && destroyed = 1)
-        net\dyad\dyad_shutdown()
+        net.dyad\dyad_init()
+        net.dyad\dyad_setUpdateTimeout(0)
+        @net.dyad\dyad_Stream:
+            first := net.dyad\dyad_newStream()
+            second := net.dyad\dyad_newStream()
+        Standard\assert(first != 0 && second != 0 && net.dyad\dyad_getStreamCount() = 2)
+        net.dyad\dyad_addListener(first DyadNative\DYAD_EVENT_DESTROY() DyadNative\destroyCallback() @destroyed)
+        net.dyad\dyad_addListener(second DyadNative\DYAD_EVENT_DESTROY() DyadNative\destroyCallback() @destroyed)
+        net.dyad\dyad_removeListener(second DyadNative\DYAD_EVENT_DESTROY() DyadNative\destroyCallback() @destroyed)
+        net.dyad\dyad_update()
+        Standard\assert(net.dyad\dyad_getStreamCount() = 0 && destroyed = 1)
+        net.dyad\dyad_shutdown()
         Standard\puts("Dyad: 2 streams released, 1 listener called")
         return: 0
 ```
@@ -678,7 +678,7 @@ The server uses TCP port 8000 until stopped. Example license — MIT.
 **Call shape [`dyad_listen`](../net.lm2#L7962):**
 
 ```lm2
-net\dyad\dyad_listen(input_stream input_port)
+net.dyad\dyad_listen(input_stream input_port)
 ```
 
 **C implementation:** [dyad.c:1005](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-1005)
@@ -711,7 +711,7 @@ int dyad_listenEx ( dyad_Stream * stream , const char * host , int port , int ba
 **Call shape [`dyad_listenEx`](../net.lm2#L7887):**
 
 ```lm2
-net\dyad\dyad_listenEx(input_stream input_host input_port input_backlog)
+net.dyad\dyad_listenEx(input_stream input_host input_port input_backlog)
 ```
 
 **C implementation:** [dyad.c:951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-951)
@@ -759,7 +759,7 @@ The server uses TCP port 8000 until stopped. Example license — MIT.
 **Call shape [`dyad_newStream`](../net.lm2#L8020):**
 
 ```lm2
-net\dyad\dyad_newStream()
+net.dyad\dyad_newStream()
 ```
 
 **C implementation:** [dyad.c:870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-870)
@@ -788,7 +788,7 @@ void dyad_removeAllListeners ( dyad_Stream * stream , int event )
 **Call shape [`dyad_removeAllListeners`](../net.lm2#L7939):**
 
 ```lm2
-net\dyad\dyad_removeAllListeners(input_stream input_event)
+net.dyad\dyad_removeAllListeners(input_stream input_event)
 ```
 
 **C implementation:** [dyad.c:908](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-908)
@@ -819,7 +819,7 @@ void dyad_removeListener ( dyad_Stream * stream , int event , dyad_Callback call
 **Call shape [`dyad_removeListener`](../net.lm2#L7987):**
 
 ```lm2
-net\dyad\dyad_removeListener(input_stream input_event input_callback input_udata)
+net.dyad\dyad_removeListener(input_stream input_event input_callback input_udata)
 ```
 
 **C implementation:** [dyad.c:895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-895)
@@ -848,7 +848,7 @@ void dyad_setNoDelay ( dyad_Stream * stream , int opt )
 **Call shape [`dyad_setNoDelay`](../net.lm2#L7950):**
 
 ```lm2
-net\dyad\dyad_setNoDelay(input_stream input_opt)
+net.dyad\dyad_setNoDelay(input_stream input_opt)
 ```
 
 **C implementation:** [dyad.c:1123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-1123)
@@ -876,7 +876,7 @@ void dyad_setTickInterval ( double seconds )
 **Call shape [`dyad_setTickInterval`](../net.lm2#L7841):**
 
 ```lm2
-net\dyad\dyad_setTickInterval(input_seconds)
+net.dyad\dyad_setTickInterval(input_seconds)
 ```
 
 **C implementation:** [dyad.c:849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-849)
@@ -905,7 +905,7 @@ void dyad_setTimeout ( dyad_Stream * stream , double seconds )
 **Call shape [`dyad_setTimeout`](../net.lm2#L7927):**
 
 ```lm2
-net\dyad\dyad_setTimeout(input_stream input_seconds)
+net.dyad\dyad_setTimeout(input_stream input_seconds)
 ```
 
 **C implementation:** [dyad.c:1118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-1118)
@@ -933,7 +933,7 @@ void dyad_setUpdateTimeout ( double seconds )
 **Call shape [`dyad_setUpdateTimeout`](../net.lm2#L7846):**
 
 ```lm2
-net\dyad\dyad_setUpdateTimeout(input_seconds)
+net.dyad\dyad_setUpdateTimeout(input_seconds)
 ```
 
 **C implementation:** [dyad.c:854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-854)
@@ -959,7 +959,7 @@ void dyad_shutdown ( void )
 **Call shape [`dyad_shutdown`](../net.lm2#L8032):**
 
 ```lm2
-net\dyad\dyad_shutdown()
+net.dyad\dyad_shutdown()
 ```
 
 **C implementation:** [dyad.c:812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-812)
@@ -1002,7 +1002,7 @@ The server uses TCP port 8000 until stopped. Example license — MIT.
 **Call shape [`dyad_update`](../net.lm2#L8037):**
 
 ```lm2
-net\dyad\dyad_update()
+net.dyad\dyad_update()
 ```
 
 **C implementation:** [dyad.c:677](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-677)
@@ -1032,7 +1032,7 @@ void dyad_vwritef ( dyad_Stream * stream , const char * fmt , va_list args )
 **Call shape [`dyad_vwritef`](../net.lm2#L7901):**
 
 ```lm2
-net\dyad\dyad_vwritef(input_stream input_fmt input_args)
+net.dyad\dyad_vwritef(input_stream input_fmt input_args)
 ```
 
 **C implementation:** [dyad.c:1048](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-1048)
@@ -1082,7 +1082,7 @@ The server uses TCP port 8000 until stopped. Example license — MIT.
 **Call shape [`dyad_write`](../net.lm2#L7915):**
 
 ```lm2
-net\dyad\dyad_write(input_stream input_data input_size)
+net.dyad\dyad_write(input_stream input_data input_size)
 ```
 
 **C implementation:** [dyad.c:1039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-1039)

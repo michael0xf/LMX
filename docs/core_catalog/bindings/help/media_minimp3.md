@@ -13,7 +13,7 @@ DetectMp3:
     return: int
     run:
         length :size_t 16
-        return: audio\minimp3\mp3dec_detect_buf(bytes length)
+        return: audio.minimp3\mp3dec_detect_buf(bytes length)
 ```
 
 Result −4 means there is neither an ID3 tag nor an MP3 audio frame. The buffer cannot be accepted as an MP3 start.
@@ -58,7 +58,7 @@ int mp3dec_decode_frame ( mp3dec_t * dec , const uint8_t * mp3 , int mp3_bytes ,
 **Call shape [`mp3dec_decode_frame`](../audio.lm2#L55677):**
 
 ```lm2
-audio\minimp3\mp3dec_decode_frame(input_dec input_mp3 input_mp3_bytes input_pcm input_info)
+audio.minimp3\mp3dec_decode_frame(input_dec input_mp3 input_mp3_bytes input_pcm input_info)
 ```
 
 **Implementation in header:** [minimp3.h:1802](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3.h&lang=en#line-1802) · [LMX adapter: audio.lm2:55661](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55661)
@@ -90,7 +90,7 @@ int mp3dec_detect ( const char * file_name )
 **Call shape [`mp3dec_detect`](../audio.lm2#L55402):**
 
 ```lm2
-audio\minimp3\mp3dec_detect(input_file_name)
+audio.minimp3\mp3dec_detect(input_file_name)
 ```
 
 **Implementation in header:** [minimp3_ex.h:1429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-1429) · [LMX adapter: audio.lm2:55396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55396)
@@ -123,7 +123,7 @@ int mp3dec_detect_buf ( const uint8_t * buf , size_t buf_size )
 **Call shape [`mp3dec_detect_buf`](../audio.lm2#L55453):**
 
 ```lm2
-audio\minimp3\mp3dec_detect_buf(input_buf input_buf_size)
+audio.minimp3\mp3dec_detect_buf(input_buf input_buf_size)
 ```
 
 **Implementation in header:** [minimp3_ex.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-285) · [LMX adapter: audio.lm2:55445](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55445)
@@ -155,7 +155,7 @@ int mp3dec_detect_cb ( mp3dec_io_t * io , uint8_t * buf , size_t buf_size )
 **Call shape [`mp3dec_detect_cb`](../audio.lm2#L55617):**
 
 ```lm2
-audio\minimp3\mp3dec_detect_cb(input_io input_buf input_buf_size)
+audio.minimp3\mp3dec_detect_cb(input_io input_buf input_buf_size)
 ```
 
 **Implementation in header:** [minimp3_ex.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-290) · [LMX adapter: audio.lm2:55608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55608)
@@ -185,7 +185,7 @@ int mp3dec_detect_w ( const wchar_t * file_name )
 **Call shape [`mp3dec_detect_w`](../audio.lm2#L55412):**
 
 ```lm2
-audio\minimp3\mp3dec_detect_w(input_file_name)
+audio.minimp3\mp3dec_detect_w(input_file_name)
 ```
 
 **Implementation in header:** [minimp3_ex.h:1483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-1483) · [LMX adapter: audio.lm2:55407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55407)
@@ -213,7 +213,7 @@ void mp3dec_ex_close ( mp3dec_ex_t * dec )
 **Call shape [`mp3dec_ex_close`](../audio.lm2#L55754):**
 
 ```lm2
-audio\minimp3\mp3dec_ex_close(input_dec)
+audio.minimp3\mp3dec_ex_close(input_dec)
 ```
 
 **Implementation in header — source variants:** [minimp3_ex.h:1466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-1466) · [LMX adapter: audio.lm2:55749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55749) · [minimp3_ex.h:1519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-1519) · [LMX adapter: audio.lm2:55749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55749)
@@ -245,7 +245,7 @@ int mp3dec_ex_open ( mp3dec_ex_t * dec , const char * file_name , int flags )
 **Call shape [`mp3dec_ex_open`](../audio.lm2#L55502):**
 
 ```lm2
-audio\minimp3\mp3dec_ex_open(input_dec input_file_name input_flags)
+audio.minimp3\mp3dec_ex_open(input_dec input_file_name input_flags)
 ```
 
 **Implementation in header:** [minimp3_ex.h:1456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-1456) · [LMX adapter: audio.lm2:55491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55491)
@@ -280,7 +280,7 @@ int mp3dec_ex_open_buf ( mp3dec_ex_t * dec , const uint8_t * buf , size_t buf_si
 **Call shape [`mp3dec_ex_open_buf`](../audio.lm2#L55521):**
 
 ```lm2
-audio\minimp3\mp3dec_ex_open_buf(input_dec input_buf input_buf_size input_flags)
+audio.minimp3\mp3dec_ex_open_buf(input_dec input_buf input_buf_size input_flags)
 ```
 
 **Implementation in header:** [minimp3_ex.h:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-737) · [LMX adapter: audio.lm2:55507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55507)
@@ -312,7 +312,7 @@ int mp3dec_ex_open_cb ( mp3dec_ex_t * dec , mp3dec_io_t * io , int flags )
 **Call shape [`mp3dec_ex_open_cb`](../audio.lm2#L55569):**
 
 ```lm2
-audio\minimp3\mp3dec_ex_open_cb(input_dec input_io input_flags)
+audio.minimp3\mp3dec_ex_open_cb(input_dec input_io input_flags)
 ```
 
 **Implementation in header:** [minimp3_ex.h:1064](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-1064) · [LMX adapter: audio.lm2:55558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55558)
@@ -344,7 +344,7 @@ int mp3dec_ex_open_w ( mp3dec_ex_t * dec , const wchar_t * file_name , int flags
 **Call shape [`mp3dec_ex_open_w`](../audio.lm2#L55537):**
 
 ```lm2
-audio\minimp3\mp3dec_ex_open_w(input_dec input_file_name input_flags)
+audio.minimp3\mp3dec_ex_open_w(input_dec input_file_name input_flags)
 ```
 
 **Implementation in header:** [minimp3_ex.h:1510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-1510) · [LMX adapter: audio.lm2:55526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55526)
@@ -376,7 +376,7 @@ size_t mp3dec_ex_read ( mp3dec_ex_t * dec , mp3d_sample_t * buf , size_t samples
 **Call shape [`mp3dec_ex_read`](../audio.lm2#L55553):**
 
 ```lm2
-audio\minimp3\mp3dec_ex_read(input_dec input_buf input_samples)
+audio.minimp3\mp3dec_ex_read(input_dec input_buf input_samples)
 ```
 
 **Implementation in header:** [minimp3_ex.h:1037](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-1037) · [LMX adapter: audio.lm2:55542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55542)
@@ -409,7 +409,7 @@ size_t mp3dec_ex_read_frame ( mp3dec_ex_t * dec , mp3d_sample_t * * buf , mp3dec
 **Call shape [`mp3dec_ex_read_frame`](../audio.lm2#L55589):**
 
 ```lm2
-audio\minimp3\mp3dec_ex_read_frame(input_dec input_buf input_frame_info input_max_samples)
+audio.minimp3\mp3dec_ex_read_frame(input_dec input_buf input_frame_info input_max_samples)
 ```
 
 **Implementation in header:** [minimp3_ex.h:937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-937) · [LMX adapter: audio.lm2:55574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55574)
@@ -440,7 +440,7 @@ int mp3dec_ex_seek ( mp3dec_ex_t * dec , uint64_t position )
 **Call shape [`mp3dec_ex_seek`](../audio.lm2#L55603):**
 
 ```lm2
-audio\minimp3\mp3dec_ex_seek(input_dec input_position)
+audio.minimp3\mp3dec_ex_seek(input_dec input_position)
 ```
 
 **Implementation in header:** [minimp3_ex.h:781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-781) · [LMX adapter: audio.lm2:55594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55594)
@@ -470,7 +470,7 @@ void mp3dec_f32_to_s16 ( const float * in , int16_t * out , int num_samples )
 **Call shape [`mp3dec_f32_to_s16`](../audio.lm2#L55440):**
 
 ```lm2
-audio\minimp3\mp3dec_f32_to_s16(input_in input_out input_num_samples)
+audio.minimp3\mp3dec_f32_to_s16(input_in input_out input_num_samples)
 ```
 
 **Implementation in header:** [minimp3.h:1899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3.h&lang=en#line-1899) · [LMX adapter: audio.lm2:55432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55432)
@@ -498,7 +498,7 @@ void mp3dec_init ( mp3dec_t * dec )
 **Call shape [`mp3dec_init`](../audio.lm2#L55763):**
 
 ```lm2
-audio\minimp3\mp3dec_init(input_dec)
+audio.minimp3\mp3dec_init(input_dec)
 ```
 
 **Implementation in header:** [minimp3.h:1786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3.h&lang=en#line-1786) · [LMX adapter: audio.lm2:55759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55759)
@@ -524,11 +524,11 @@ MoreSystemsMp3SilentFrame:
         frame[0] := 0xff
         frame[1] := 0xfb
         frame[2] := 0x90
-        decoder :audio\minimp3\mp3dec_t
-        info :audio\minimp3\mp3dec_frame_info_t
+        decoder :audio.minimp3\mp3dec_t
+        info :audio.minimp3\mp3dec_frame_info_t
         pcm :[2304]short
-        audio\minimp3\mp3dec_init(@decoder)
-        samples :int audio\minimp3\mp3dec_decode_frame(@decoder @frame[0] 417 @pcm[0] @info)
+        audio.minimp3\mp3dec_init(@decoder)
+        samples :int audio.minimp3\mp3dec_decode_frame(@decoder @frame[0] 417 @pcm[0] @info)
         Standard\assert(samples = 1152 && info\channels = 2 && info\hz = 44100)
         Standard\assert(info\frame_bytes = 417)
         i :int 0
@@ -566,7 +566,7 @@ int mp3dec_iterate ( const char * file_name , MP3D_ITERATE_CB callback , void * 
 **Call shape [`mp3dec_iterate`](../audio.lm2#L55427):**
 
 ```lm2
-audio\minimp3\mp3dec_iterate(input_file_name input_callback input_user_data)
+audio.minimp3\mp3dec_iterate(input_file_name input_callback input_user_data)
 ```
 
 **Implementation in header:** [minimp3_ex.h:1447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-1447) · [LMX adapter: audio.lm2:55417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55417)
@@ -601,7 +601,7 @@ int mp3dec_iterate_buf ( const uint8_t * buf , size_t buf_size , MP3D_ITERATE_CB
 **Call shape [`mp3dec_iterate_buf`](../audio.lm2#L55471):**
 
 ```lm2
-audio\minimp3\mp3dec_iterate_buf(input_buf input_buf_size input_callback input_user_data)
+audio.minimp3\mp3dec_iterate_buf(input_buf input_buf_size input_callback input_user_data)
 ```
 
 **Implementation in header:** [minimp3_ex.h:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-557) · [LMX adapter: audio.lm2:55458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55458)
@@ -635,7 +635,7 @@ int mp3dec_iterate_cb ( mp3dec_io_t * io , uint8_t * buf , size_t buf_size , MP3
 **Call shape [`mp3dec_iterate_cb`](../audio.lm2#L55636):**
 
 ```lm2
-audio\minimp3\mp3dec_iterate_cb(input_io input_buf input_buf_size input_callback input_user_data)
+audio.minimp3\mp3dec_iterate_cb(input_io input_buf input_buf_size input_callback input_user_data)
 ```
 
 **Implementation in header:** [minimp3_ex.h:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-597) · [LMX adapter: audio.lm2:55622](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55622)
@@ -667,7 +667,7 @@ int mp3dec_iterate_w ( const wchar_t * file_name , MP3D_ITERATE_CB callback , vo
 **Call shape [`mp3dec_iterate_w`](../audio.lm2#L55486):**
 
 ```lm2
-audio\minimp3\mp3dec_iterate_w(input_file_name input_callback input_user_data)
+audio.minimp3\mp3dec_iterate_w(input_file_name input_callback input_user_data)
 ```
 
 **Implementation in header:** [minimp3_ex.h:1501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-1501) · [LMX adapter: audio.lm2:55476](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55476)
@@ -701,7 +701,7 @@ int mp3dec_load ( mp3dec_t * dec , const char * file_name , mp3dec_file_info_t *
 **Call shape [`mp3dec_load`](../audio.lm2#L55656):**
 
 ```lm2
-audio\minimp3\mp3dec_load(input_dec input_file_name input_info input_progress_cb input_user_data)
+audio.minimp3\mp3dec_load(input_dec input_file_name input_info input_progress_cb input_user_data)
 ```
 
 **Implementation in header:** [minimp3_ex.h:1438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-1438) · [LMX adapter: audio.lm2:55641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55641)
@@ -738,7 +738,7 @@ int mp3dec_load_buf ( mp3dec_t * dec , const uint8_t * buf , size_t buf_size , m
 **Call shape [`mp3dec_load_buf`](../audio.lm2#L55700):**
 
 ```lm2
-audio\minimp3\mp3dec_load_buf(input_dec input_buf input_buf_size input_info input_progress_cb input_user_data)
+audio.minimp3\mp3dec_load_buf(input_dec input_buf input_buf_size input_info input_progress_cb input_user_data)
 ```
 
 **Implementation in header:** [minimp3_ex.h:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-329) · [LMX adapter: audio.lm2:55682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55682)
@@ -774,7 +774,7 @@ int mp3dec_load_cb ( mp3dec_t * dec , mp3dec_io_t * io , uint8_t * buf , size_t 
 **Call shape [`mp3dec_load_cb`](../audio.lm2#L55744):**
 
 ```lm2
-audio\minimp3\mp3dec_load_cb(input_dec input_io input_buf input_buf_size input_info input_progress_cb input_user_data)
+audio.minimp3\mp3dec_load_cb(input_dec input_io input_buf input_buf_size input_info input_progress_cb input_user_data)
 ```
 
 **Implementation in header:** [minimp3_ex.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-334) · [LMX adapter: audio.lm2:55725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55725)
@@ -808,7 +808,7 @@ int mp3dec_load_w ( mp3dec_t * dec , const wchar_t * file_name , mp3dec_file_inf
 **Call shape [`mp3dec_load_w`](../audio.lm2#L55720):**
 
 ```lm2
-audio\minimp3\mp3dec_load_w(input_dec input_file_name input_info input_progress_cb input_user_data)
+audio.minimp3\mp3dec_load_w(input_dec input_file_name input_info input_progress_cb input_user_data)
 ```
 
 **Implementation in header:** [minimp3_ex.h:1492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-1492) · [LMX adapter: audio.lm2:55705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55705)

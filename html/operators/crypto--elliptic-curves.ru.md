@@ -28,12 +28,12 @@
 | `p`, `q`, `r` | Кодированные точки Ristretto255 имеют 32 байта; add/sub читает `p`/`q` и записывает `r`, is_valid_point проверяет `p`. |
 | `x`, `y`, `z`, `s`, `comp`, `recip`, `neg` | Скаляр — 32 байта; reduce получает 64 байта и записывает 32. Арифметические функции и функции одного скаляра используют отдельный выходной буфер. |
 
-- [`crypto\crypto_core_ristretto255_add`](../../docs/core_catalog/bindings/crypto.lm2#L3795)
+- [`crypto.crypto_core_ristretto255_add`](../../docs/core_catalog/bindings/crypto.lm2#L3795)
 
   **Форма вызова [`crypto_core_ristretto255_add`](../../docs/core_catalog/bindings/crypto.lm2#L3795):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_add(input_r input_p input_q)
+  crypto.libsodium\crypto_core_ristretto255_add(input_r input_p input_q)
   ```
 
   **Реализация C:** [core_ristretto255.c:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=ru#line-23)
@@ -46,12 +46,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_core_ristretto255_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6860)
+- [`crypto.crypto_core_ristretto255_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6860)
 
   **Форма вызова [`crypto_core_ristretto255_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6860):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_bytes()
+  crypto.libsodium\crypto_core_ristretto255_bytes()
   ```
 
   **Реализация C:** [core_ristretto255.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=ru#line-135)
@@ -64,12 +64,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_core_ristretto255_is_valid_point`](../../docs/core_catalog/bindings/crypto.lm2#L2172)
+- [`crypto.crypto_core_ristretto255_is_valid_point`](../../docs/core_catalog/bindings/crypto.lm2#L2172)
 
   **Форма вызова [`crypto_core_ristretto255_is_valid_point`](../../docs/core_catalog/bindings/crypto.lm2#L2172):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_is_valid_point(input_p)
+  crypto.libsodium\crypto_core_ristretto255_is_valid_point(input_p)
   ```
 
   <a id="worked-capi_a1428480f3d53039"></a>
@@ -78,7 +78,7 @@
   Сохраним ответ `crypto_core_ristretto255_is_valid_point` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches := 0, flag := crypto\libsodium\crypto_core_ristretto255_is_valid_point(p)
+  int: matches := 0, flag := crypto.libsodium\crypto_core_ristretto255_is_valid_point(p)
   if: flag
       matches += 1
   ```
@@ -95,12 +95,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_core_ristretto255_nonreducedscalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6870)
+- [`crypto.crypto_core_ristretto255_nonreducedscalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6870)
 
   **Форма вызова [`crypto_core_ristretto255_nonreducedscalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6870):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_nonreducedscalarbytes()
+  crypto.libsodium\crypto_core_ristretto255_nonreducedscalarbytes()
   ```
 
   **Реализация C:** [core_ristretto255.c:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=ru#line-141)
@@ -113,12 +113,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_core_ristretto255_random`](../../docs/core_catalog/bindings/crypto.lm2#L8275)
+- [`crypto.crypto_core_ristretto255_random`](../../docs/core_catalog/bindings/crypto.lm2#L8275)
 
   **Форма вызова [`crypto_core_ristretto255_random`](../../docs/core_catalog/bindings/crypto.lm2#L8275):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_random(input_p)
+  crypto.libsodium\crypto_core_ristretto255_random(input_p)
   ```
 
   **Реализация C:** [core_ristretto255.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=ru#line-71)
@@ -131,12 +131,12 @@
 
   [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
-- [`crypto\crypto_core_ristretto255_scalar_add`](../../docs/core_catalog/bindings/crypto.lm2#L3847)
+- [`crypto.crypto_core_ristretto255_scalar_add`](../../docs/core_catalog/bindings/crypto.lm2#L3847)
 
   **Форма вызова [`crypto_core_ristretto255_scalar_add`](../../docs/core_catalog/bindings/crypto.lm2#L3847):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_scalar_add(input_z input_x input_y)
+  crypto.libsodium\crypto_core_ristretto255_scalar_add(input_z input_x input_y)
   ```
 
   **Реализация C:** [core_ristretto255.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=ru#line-107)
@@ -149,12 +149,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_core_ristretto255_scalar_complement`](../../docs/core_catalog/bindings/crypto.lm2#L3507)
+- [`crypto.crypto_core_ristretto255_scalar_complement`](../../docs/core_catalog/bindings/crypto.lm2#L3507)
 
   **Форма вызова [`crypto_core_ristretto255_scalar_complement`](../../docs/core_catalog/bindings/crypto.lm2#L3507):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_scalar_complement(input_comp input_s)
+  crypto.libsodium\crypto_core_ristretto255_scalar_complement(input_comp input_s)
   ```
 
   **Реализация C:** [core_ristretto255.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=ru#line-100)
@@ -167,12 +167,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_core_ristretto255_scalar_invert`](../../docs/core_catalog/bindings/crypto.lm2#L3639)
+- [`crypto.crypto_core_ristretto255_scalar_invert`](../../docs/core_catalog/bindings/crypto.lm2#L3639)
 
   **Форма вызова [`crypto_core_ristretto255_scalar_invert`](../../docs/core_catalog/bindings/crypto.lm2#L3639):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_scalar_invert(input_recip input_s)
+  crypto.libsodium\crypto_core_ristretto255_scalar_invert(input_recip input_s)
   ```
 
   **Реализация C:** [core_ristretto255.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=ru#line-86)
@@ -185,12 +185,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_core_ristretto255_scalar_mul`](../../docs/core_catalog/bindings/crypto.lm2#L3854)
+- [`crypto.crypto_core_ristretto255_scalar_mul`](../../docs/core_catalog/bindings/crypto.lm2#L3854)
 
   **Форма вызова [`crypto_core_ristretto255_scalar_mul`](../../docs/core_catalog/bindings/crypto.lm2#L3854):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_scalar_mul(input_z input_x input_y)
+  crypto.libsodium\crypto_core_ristretto255_scalar_mul(input_z input_x input_y)
   ```
 
   **Реализация C:** [core_ristretto255.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=ru#line-121)
@@ -203,12 +203,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_core_ristretto255_scalar_negate`](../../docs/core_catalog/bindings/crypto.lm2#L3545)
+- [`crypto.crypto_core_ristretto255_scalar_negate`](../../docs/core_catalog/bindings/crypto.lm2#L3545)
 
   **Форма вызова [`crypto_core_ristretto255_scalar_negate`](../../docs/core_catalog/bindings/crypto.lm2#L3545):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_scalar_negate(input_neg input_s)
+  crypto.libsodium\crypto_core_ristretto255_scalar_negate(input_neg input_s)
   ```
 
   **Реализация C:** [core_ristretto255.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=ru#line-93)
@@ -221,12 +221,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_core_ristretto255_scalar_random`](../../docs/core_catalog/bindings/crypto.lm2#L8341)
+- [`crypto.crypto_core_ristretto255_scalar_random`](../../docs/core_catalog/bindings/crypto.lm2#L8341)
 
   **Форма вызова [`crypto_core_ristretto255_scalar_random`](../../docs/core_catalog/bindings/crypto.lm2#L8341):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_scalar_random(input_r)
+  crypto.libsodium\crypto_core_ristretto255_scalar_random(input_r)
   ```
 
   **Реализация C:** [core_ristretto255.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=ru#line-80)
@@ -239,14 +239,14 @@
 
   [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
-- [`crypto\crypto_core_ristretto255_scalar_reduce`](../../docs/core_catalog/bindings/crypto.lm2#L3657)
+- [`crypto.crypto_core_ristretto255_scalar_reduce`](../../docs/core_catalog/bindings/crypto.lm2#L3657)
 
   Интервал `s`, из которого производится выборка, должен содержать не менее 317 bit, чтобы обеспечить почти единообразие `r` по сравнению с `L`.
 
   **Форма вызова [`crypto_core_ristretto255_scalar_reduce`](../../docs/core_catalog/bindings/crypto.lm2#L3657):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_scalar_reduce(input_r input_s)
+  crypto.libsodium\crypto_core_ristretto255_scalar_reduce(input_r input_s)
   ```
 
   **Реализация C:** [core_ristretto255.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=ru#line-128)
@@ -259,12 +259,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_core_ristretto255_scalar_sub`](../../docs/core_catalog/bindings/crypto.lm2#L3861)
+- [`crypto.crypto_core_ristretto255_scalar_sub`](../../docs/core_catalog/bindings/crypto.lm2#L3861)
 
   **Форма вызова [`crypto_core_ristretto255_scalar_sub`](../../docs/core_catalog/bindings/crypto.lm2#L3861):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_scalar_sub(input_z input_x input_y)
+  crypto.libsodium\crypto_core_ristretto255_scalar_sub(input_z input_x input_y)
   ```
 
   **Реализация C:** [core_ristretto255.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=ru#line-114)
@@ -277,12 +277,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_core_ristretto255_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6875)
+- [`crypto.crypto_core_ristretto255_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6875)
 
   **Форма вызова [`crypto_core_ristretto255_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6875):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_scalarbytes()
+  crypto.libsodium\crypto_core_ristretto255_scalarbytes()
   ```
 
   **Реализация C:** [core_ristretto255.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=ru#line-153)
@@ -295,12 +295,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_core_ristretto255_sub`](../../docs/core_catalog/bindings/crypto.lm2#L3802)
+- [`crypto.crypto_core_ristretto255_sub`](../../docs/core_catalog/bindings/crypto.lm2#L3802)
 
   **Форма вызова [`crypto_core_ristretto255_sub`](../../docs/core_catalog/bindings/crypto.lm2#L3802):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_sub(input_r input_p input_q)
+  crypto.libsodium\crypto_core_ristretto255_sub(input_r input_p input_q)
   ```
 
   **Реализация C:** [core_ristretto255.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=ru#line-43)
@@ -313,12 +313,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_core_ristretto255_from_hash`](../../docs/core_catalog/bindings/crypto.lm2#L3587)
+- [`crypto.crypto_core_ristretto255_from_hash`](../../docs/core_catalog/bindings/crypto.lm2#L3587)
 
   **Форма вызова [`crypto_core_ristretto255_from_hash`](../../docs/core_catalog/bindings/crypto.lm2#L3587):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_from_hash(input_p input_r)
+  crypto.libsodium\crypto_core_ristretto255_from_hash(input_p input_r)
   ```
 
   **Реализация C:** [core_ristretto255.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=ru#line-63)
@@ -331,12 +331,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_core_ristretto255_hashbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6865)
+- [`crypto.crypto_core_ristretto255_hashbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6865)
 
   **Форма вызова [`crypto_core_ristretto255_hashbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6865):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_hashbytes()
+  crypto.libsodium\crypto_core_ristretto255_hashbytes()
   ```
 
   **Реализация C:** [core_ristretto255.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=ru#line-147)
@@ -364,14 +364,14 @@
 | `pt`, `ctx`, `dst`, `src`, `radix`, `len`, `blen` | `pt` — точка для чтения, записи, проверки или освобождения; `ctx` — состояние возобновления. Копирование группы читает `src` и изменяет `dst`. `radix` задаёт основание строк координат; `len` ограничивает чтение TLS-представления, `blen` — ёмкость записи, в байтах. |
 | `verbose` | Ненулевое значение включает вывод результатов самопроверки. |
 
-- [`crypto\crypto_elligator_key_pair`](../../docs/core_catalog/bindings/crypto.lm2#L26445)
+- [`crypto.crypto_elligator_key_pair`](../../docs/core_catalog/bindings/crypto.lm2#L26445)
 
   Простое в использовании создание key pair
 
   **Форма вызова [`crypto_elligator_key_pair`](../../docs/core_catalog/bindings/crypto.lm2#L26445):**
 
   ```lm2
-  crypto\monocypher\crypto_elligator_key_pair(input_hidden input_secret_key input_seed)
+  crypto.monocypher\crypto_elligator_key_pair(input_hidden input_secret_key input_seed)
   ```
 
   **Реализация C:** [monocypher.c:2746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2746)
@@ -384,12 +384,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_elligator_map`](../../docs/core_catalog/bindings/crypto.lm2#L26184)
+- [`crypto.crypto_elligator_map`](../../docs/core_catalog/bindings/crypto.lm2#L26184)
 
   **Форма вызова [`crypto_elligator_map`](../../docs/core_catalog/bindings/crypto.lm2#L26184):**
 
   ```lm2
-  crypto\monocypher\crypto_elligator_map(input_curve input_hidden)
+  crypto.monocypher\crypto_elligator_map(input_curve input_hidden)
   ```
 
   **Реализация C:** [monocypher.c:2655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2655)
@@ -402,12 +402,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_elligator_rev`](../../docs/core_catalog/bindings/crypto.lm2#L26323)
+- [`crypto.crypto_elligator_rev`](../../docs/core_catalog/bindings/crypto.lm2#L26323)
 
   **Форма вызова [`crypto_elligator_rev`](../../docs/core_catalog/bindings/crypto.lm2#L26323):**
 
   ```lm2
-  crypto\monocypher\crypto_elligator_rev(input_hidden input_curve input_tweak)
+  crypto.monocypher\crypto_elligator_rev(input_hidden input_curve input_tweak)
   ```
 
   **Реализация C:** [monocypher.c:2715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2715)
@@ -420,7 +420,7 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecc_group_from_psa`](../../docs/core_catalog/bindings/crypto.lm2#L11784)
+- [`crypto.mbedtls_ecc_group_from_psa`](../../docs/core_catalog/bindings/crypto.lm2#L11784)
 
   Преобразуйте идентификатор кривой ECC из кодировки PSA в Mbed TLS.
 
@@ -430,7 +430,7 @@
   **Форма вызова [`mbedtls_ecc_group_from_psa`](../../docs/core_catalog/bindings/crypto.lm2#L11784):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecc_group_from_psa(input_family input_bits)
+  crypto.mbedtls\mbedtls_ecc_group_from_psa(input_family input_bits)
   ```
 
   **Реализация C:** [psa_util.c:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_util.c&lang=ru#line-262)
@@ -443,7 +443,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecc_group_to_psa`](../../docs/core_catalog/bindings/crypto.lm2#L10891)
+- [`crypto.mbedtls_ecc_group_to_psa`](../../docs/core_catalog/bindings/crypto.lm2#L10891)
 
   Преобразуйте идентификатор кривой ECC из кодировки Mbed TLS в PSA.
 
@@ -453,7 +453,7 @@
   **Форма вызова [`mbedtls_ecc_group_to_psa`](../../docs/core_catalog/bindings/crypto.lm2#L10891):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecc_group_to_psa(input_grpid input_bits)
+  crypto.mbedtls\mbedtls_ecc_group_to_psa(input_grpid input_bits)
   ```
 
   **Реализация C:** [psa_util.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_util.c&lang=ru#line-189)
@@ -466,7 +466,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecp_check_budget`](../../docs/core_catalog/bindings/crypto.lm2#L12406)
+- [`crypto.mbedtls_ecp_check_budget`](../../docs/core_catalog/bindings/crypto.lm2#L12406)
 
   Внутренний; для перезапускаемых function в других модулях. Проверьте и обновите базовый бюджет операций.
 
@@ -476,7 +476,7 @@
   **Форма вызова [`mbedtls_ecp_check_budget`](../../docs/core_catalog/bindings/crypto.lm2#L12406):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_check_budget(input_grp input_rs_ctx input_ops)
+  crypto.mbedtls\mbedtls_ecp_check_budget(input_grp input_rs_ctx input_ops)
   ```
 
   <details>
@@ -496,7 +496,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecp_check_privkey`](../../docs/core_catalog/bindings/crypto.lm2#L12349)
+- [`crypto.mbedtls_ecp_check_privkey`](../../docs/core_catalog/bindings/crypto.lm2#L12349)
 
   Эта function проверяет, что `mbedtls_mpi` является действительным private key для этой кривой.
 
@@ -507,7 +507,7 @@
   **Форма вызова [`mbedtls_ecp_check_privkey`](../../docs/core_catalog/bindings/crypto.lm2#L12349):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_check_privkey(input_grp input_d)
+  crypto.mbedtls\mbedtls_ecp_check_privkey(input_grp input_d)
   ```
 
   <details>
@@ -529,7 +529,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecp_check_pub_priv`](../../docs/core_catalog/bindings/crypto.lm2#L12491)
+- [`crypto.mbedtls_ecp_check_pub_priv`](../../docs/core_catalog/bindings/crypto.lm2#L12491)
 
   Эта function проверяет, что object пары ключей pub и `prv` имеют одну и ту же группу и одну и ту же общедоступную точку, а также что private key в prv соответствует public key.
 
@@ -540,7 +540,7 @@
   **Форма вызова [`mbedtls_ecp_check_pub_priv`](../../docs/core_catalog/bindings/crypto.lm2#L12491):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_check_pub_priv(input_pub input_prv input_f_rng input_p_rng)
+  crypto.mbedtls\mbedtls_ecp_check_pub_priv(input_pub input_prv input_f_rng input_p_rng)
   ```
 
   **Реализация C:** [ecp.c:3357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-3357)
@@ -553,7 +553,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecp_check_pubkey`](../../docs/core_catalog/bindings/crypto.lm2#L12281)
+- [`crypto.mbedtls_ecp_check_pubkey`](../../docs/core_catalog/bindings/crypto.lm2#L12281)
 
   Эта function проверяет, является ли точка действительным public key на этой кривой.
 
@@ -564,7 +564,7 @@
   **Форма вызова [`mbedtls_ecp_check_pubkey`](../../docs/core_catalog/bindings/crypto.lm2#L12281):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_check_pubkey(input_grp input_pt)
+  crypto.mbedtls\mbedtls_ecp_check_pubkey(input_grp input_pt)
   ```
 
   <details>
@@ -588,7 +588,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecp_copy`](../../docs/core_catalog/bindings/crypto.lm2#L16295)
+- [`crypto.mbedtls_ecp_copy`](../../docs/core_catalog/bindings/crypto.lm2#L16295)
 
   Эта function копирует содержимое точки `Q` в точку `P.`.
 
@@ -599,7 +599,7 @@
   **Форма вызова [`mbedtls_ecp_copy`](../../docs/core_catalog/bindings/crypto.lm2#L16295):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_copy(input_P input_Q)
+  crypto.mbedtls\mbedtls_ecp_copy(input_P input_Q)
   ```
 
   <details>
@@ -619,7 +619,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecp_curve_info_from_grp_id`](../../docs/core_catalog/bindings/crypto.lm2#L10291)
+- [`crypto.mbedtls_ecp_curve_info_from_grp_id`](../../docs/core_catalog/bindings/crypto.lm2#L10291)
 
   Эта function извлекает информацию о кривой из внутреннего идентификатора группы.
 
@@ -649,7 +649,7 @@
   **Форма вызова [`mbedtls_ecp_curve_info_from_grp_id`](../../docs/core_catalog/bindings/crypto.lm2#L10291):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_curve_info_from_grp_id(input_grp_id)
+  crypto.mbedtls\mbedtls_ecp_curve_info_from_grp_id(input_grp_id)
   ```
 
   <details>
@@ -669,7 +669,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecp_curve_info_from_name`](../../docs/core_catalog/bindings/crypto.lm2#L9952)
+- [`crypto.mbedtls_ecp_curve_info_from_name`](../../docs/core_catalog/bindings/crypto.lm2#L9952)
 
   Эта function извлекает информацию о кривой из удобочитаемого имени.
 
@@ -679,7 +679,7 @@
   **Форма вызова [`mbedtls_ecp_curve_info_from_name`](../../docs/core_catalog/bindings/crypto.lm2#L9952):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_curve_info_from_name(input_name)
+  crypto.mbedtls\mbedtls_ecp_curve_info_from_name(input_name)
   ```
 
   <details>
@@ -699,7 +699,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecp_curve_info_from_tls_id`](../../docs/core_catalog/bindings/crypto.lm2#L22810)
+- [`crypto.mbedtls_ecp_curve_info_from_tls_id`](../../docs/core_catalog/bindings/crypto.lm2#L22810)
 
   Эта function извлекает информацию о кривой из значения TLS NamedCurve.
 
@@ -709,7 +709,7 @@
   **Форма вызова [`mbedtls_ecp_curve_info_from_tls_id`](../../docs/core_catalog/bindings/crypto.lm2#L22810):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_curve_info_from_tls_id(input_tls_id)
+  crypto.mbedtls\mbedtls_ecp_curve_info_from_tls_id(input_tls_id)
   ```
 
   <details>
@@ -729,7 +729,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecp_curve_list`](../../docs/core_catalog/bindings/crypto.lm2#L20883)
+- [`crypto.mbedtls_ecp_curve_list`](../../docs/core_catalog/bindings/crypto.lm2#L20883)
 
   Эта function извлекает информацию, определенную в mbedtls_ecp_curve_info(), для всех поддерживаемых кривых.
 
@@ -738,7 +738,7 @@
   **Форма вызова [`mbedtls_ecp_curve_list`](../../docs/core_catalog/bindings/crypto.lm2#L20883):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_curve_list()
+  crypto.mbedtls\mbedtls_ecp_curve_list()
   ```
 
   <details>
@@ -760,7 +760,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecp_export`](../../docs/core_catalog/bindings/crypto.lm2#L12513)
+- [`crypto.mbedtls_ecp_export`](../../docs/core_catalog/bindings/crypto.lm2#L12513)
 
   Эта function экспортирует общие parameter пары ключей.
 
@@ -792,7 +792,7 @@
   **Форма вызова [`mbedtls_ecp_export`](../../docs/core_catalog/bindings/crypto.lm2#L12513):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_export(input_key input_grp input_d input_Q)
+  crypto.mbedtls\mbedtls_ecp_export(input_key input_grp input_d input_Q)
   ```
 
   <details>
@@ -816,7 +816,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecp_gen_key`](../../docs/core_catalog/bindings/crypto.lm2#L10875)
+- [`crypto.mbedtls_ecp_gen_key`](../../docs/core_catalog/bindings/crypto.lm2#L10875)
 
   Эта function генерирует ключ ECP.
 
@@ -826,7 +826,7 @@
   **Форма вызова [`mbedtls_ecp_gen_key`](../../docs/core_catalog/bindings/crypto.lm2#L10875):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_gen_key(input_grp_id input_key input_f_rng input_p_rng)
+  crypto.mbedtls\mbedtls_ecp_gen_key(input_grp_id input_key input_f_rng input_p_rng)
   ```
 
   **Реализация C:** [ecp.c:3160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-3160)
@@ -839,7 +839,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecp_gen_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L16089)
+- [`crypto.mbedtls_ecp_gen_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L16089)
 
   Эта function генерирует пару ключей ECP.
 
@@ -849,7 +849,7 @@
   **Форма вызова [`mbedtls_ecp_gen_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L16089):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_gen_keypair(input_grp input_d input_Q input_f_rng input_p_rng)
+  crypto.mbedtls\mbedtls_ecp_gen_keypair(input_grp input_d input_Q input_f_rng input_p_rng)
   ```
 
   <details>
@@ -869,7 +869,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecp_gen_keypair_base`](../../docs/core_catalog/bindings/crypto.lm2#L15921)
+- [`crypto.mbedtls_ecp_gen_keypair_base`](../../docs/core_catalog/bindings/crypto.lm2#L15921)
 
   Эта function генерирует пару ключей с настраиваемой базовой точкой.
 
@@ -879,7 +879,7 @@
   **Форма вызова [`mbedtls_ecp_gen_keypair_base`](../../docs/core_catalog/bindings/crypto.lm2#L15921):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_gen_keypair_base(input_grp input_G input_d input_Q input_f_rng input_p_rng)
+  crypto.mbedtls\mbedtls_ecp_gen_keypair_base(input_grp input_G input_d input_Q input_f_rng input_p_rng)
   ```
 
   <details>
@@ -899,7 +899,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecp_gen_privkey`](../../docs/core_catalog/bindings/crypto.lm2#L12425)
+- [`crypto.mbedtls_ecp_gen_privkey`](../../docs/core_catalog/bindings/crypto.lm2#L12425)
 
   Эта function генерирует private key.
 
@@ -909,7 +909,7 @@
   **Форма вызова [`mbedtls_ecp_gen_privkey`](../../docs/core_catalog/bindings/crypto.lm2#L12425):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_gen_privkey(input_grp input_d input_f_rng input_p_rng)
+  crypto.mbedtls\mbedtls_ecp_gen_privkey(input_grp input_d input_f_rng input_p_rng)
   ```
 
   <details>
@@ -929,14 +929,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecp_get_type`](../../docs/core_catalog/bindings/crypto.lm2#L21283)
+- [`crypto.mbedtls_ecp_get_type`](../../docs/core_catalog/bindings/crypto.lm2#L21283)
 
   Получить type кривой
 
   **Форма вызова [`mbedtls_ecp_get_type`](../../docs/core_catalog/bindings/crypto.lm2#L21283):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_get_type(input_grp)
+  crypto.mbedtls\mbedtls_ecp_get_type(input_grp)
   ```
 
   **Реализация C:** [ecp.c:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-488)
@@ -949,7 +949,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecp_group_a_is_minus_3`](../../docs/core_catalog/bindings/crypto.lm2#L21273)
+- [`crypto.mbedtls_ecp_group_a_is_minus_3`](../../docs/core_catalog/bindings/crypto.lm2#L21273)
 
   Эта function проверяет, равен ли parameter домена A кривой -3.
 
@@ -959,7 +959,7 @@
   **Форма вызова [`mbedtls_ecp_group_a_is_minus_3`](../../docs/core_catalog/bindings/crypto.lm2#L21273):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_group_a_is_minus_3(input_grp)
+  crypto.mbedtls\mbedtls_ecp_group_a_is_minus_3(input_grp)
   ```
 
   <details>
@@ -980,7 +980,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecp_group_copy`](../../docs/core_catalog/bindings/crypto.lm2#L15896)
+- [`crypto.mbedtls_ecp_group_copy`](../../docs/core_catalog/bindings/crypto.lm2#L15896)
 
   Эта function копирует содержимое группы `src` в группу `dst.`.
 
@@ -991,7 +991,7 @@
   **Форма вызова [`mbedtls_ecp_group_copy`](../../docs/core_catalog/bindings/crypto.lm2#L15896):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_group_copy(input_dst input_src)
+  crypto.mbedtls\mbedtls_ecp_group_copy(input_dst input_src)
   ```
 
   <details>
@@ -1011,14 +1011,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecp_group_free`](../../docs/core_catalog/bindings/crypto.lm2#L22052)
+- [`crypto.mbedtls_ecp_group_free`](../../docs/core_catalog/bindings/crypto.lm2#L22052)
 
   Эта function освобождает компоненты группы ECP.
 
   **Форма вызова [`mbedtls_ecp_group_free`](../../docs/core_catalog/bindings/crypto.lm2#L22052):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_group_free(input_grp)
+  crypto.mbedtls\mbedtls_ecp_group_free(input_grp)
   ```
 
   <details>
@@ -1040,14 +1040,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecp_group_init`](../../docs/core_catalog/bindings/crypto.lm2#L22058)
+- [`crypto.mbedtls_ecp_group_init`](../../docs/core_catalog/bindings/crypto.lm2#L22058)
 
   Эта function инициализирует групповой context ECP без загрузки каких-либо parameter домена.
 
   **Форма вызова [`mbedtls_ecp_group_init`](../../docs/core_catalog/bindings/crypto.lm2#L22058):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_group_init(input_grp)
+  crypto.mbedtls\mbedtls_ecp_group_init(input_grp)
   ```
 
   <details>
@@ -1069,7 +1069,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecp_group_load`](../../docs/core_catalog/bindings/crypto.lm2#L15881)
+- [`crypto.mbedtls_ecp_group_load`](../../docs/core_catalog/bindings/crypto.lm2#L15881)
 
   Эта function устанавливает групповой context ECP на основе стандартизированного набора parameter домена.
 
@@ -1080,7 +1080,7 @@
   **Форма вызова [`mbedtls_ecp_group_load`](../../docs/core_catalog/bindings/crypto.lm2#L15881):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_group_load(input_grp input_id)
+  crypto.mbedtls\mbedtls_ecp_group_load(input_grp input_id)
   ```
 
   <details>
@@ -1102,7 +1102,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecp_grp_id_list`](../../docs/core_catalog/bindings/crypto.lm2#L20894)
+- [`crypto.mbedtls_ecp_grp_id_list`](../../docs/core_catalog/bindings/crypto.lm2#L20894)
 
   Эта function извлекает список идентификаторов внутренних групп всех поддерживаемых кривых в порядке предпочтения.
 
@@ -1111,7 +1111,7 @@
   **Форма вызова [`mbedtls_ecp_grp_id_list`](../../docs/core_catalog/bindings/crypto.lm2#L20894):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_grp_id_list()
+  crypto.mbedtls\mbedtls_ecp_grp_id_list()
   ```
 
   <details>
@@ -1133,7 +1133,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecp_is_zero`](../../docs/core_catalog/bindings/crypto.lm2#L22087)
+- [`crypto.mbedtls_ecp_is_zero`](../../docs/core_catalog/bindings/crypto.lm2#L22087)
 
   Эта function проверяет, является ли точка точкой, находящейся на бесконечности.
 
@@ -1144,7 +1144,7 @@
   **Форма вызова [`mbedtls_ecp_is_zero`](../../docs/core_catalog/bindings/crypto.lm2#L22087):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_is_zero(input_pt)
+  crypto.mbedtls\mbedtls_ecp_is_zero(input_pt)
   ```
 
   <a id="worked-capi_f9de9a19508f4f61"></a>
@@ -1153,7 +1153,7 @@
   Сверим ответ `mbedtls_ecp_is_zero` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := crypto\mbedtls\mbedtls_ecp_is_zero(pt), matches := observed = expected
+  int: observed := crypto.mbedtls\mbedtls_ecp_is_zero(pt), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -1175,7 +1175,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecp_keypair_calc_public`](../../docs/core_catalog/bindings/crypto.lm2#L16239)
+- [`crypto.mbedtls_ecp_keypair_calc_public`](../../docs/core_catalog/bindings/crypto.lm2#L16239)
 
   Вычислите public key из private key в key pair.
 
@@ -1185,7 +1185,7 @@
   **Форма вызова [`mbedtls_ecp_keypair_calc_public`](../../docs/core_catalog/bindings/crypto.lm2#L16239):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_keypair_calc_public(input_key input_f_rng input_p_rng)
+  crypto.mbedtls\mbedtls_ecp_keypair_calc_public(input_key input_f_rng input_p_rng)
   ```
 
   **Реализация C:** [ecp.c:3395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-3395)
@@ -1198,14 +1198,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecp_keypair_free`](../../docs/core_catalog/bindings/crypto.lm2#L22069)
+- [`crypto.mbedtls_ecp_keypair_free`](../../docs/core_catalog/bindings/crypto.lm2#L22069)
 
   Эта function освобождает компоненты key pair.
 
   **Форма вызова [`mbedtls_ecp_keypair_free`](../../docs/core_catalog/bindings/crypto.lm2#L22069):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_keypair_free(input_key)
+  crypto.mbedtls\mbedtls_ecp_keypair_free(input_key)
   ```
 
   <details>
@@ -1227,7 +1227,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecp_keypair_get_group_id`](../../docs/core_catalog/bindings/crypto.lm2#L21296)
+- [`crypto.mbedtls_ecp_keypair_get_group_id`](../../docs/core_catalog/bindings/crypto.lm2#L21296)
 
   Запросите группу, к которой принадлежит key pair.
 
@@ -1257,7 +1257,7 @@
   **Форма вызова [`mbedtls_ecp_keypair_get_group_id`](../../docs/core_catalog/bindings/crypto.lm2#L21296):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_keypair_get_group_id(input_key)
+  crypto.mbedtls\mbedtls_ecp_keypair_get_group_id(input_key)
   ```
 
   **Реализация C:** [ecp.c:3404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-3404)
@@ -1270,14 +1270,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecp_keypair_init`](../../docs/core_catalog/bindings/crypto.lm2#L22075)
+- [`crypto.mbedtls_ecp_keypair_init`](../../docs/core_catalog/bindings/crypto.lm2#L22075)
 
   Эта function инициализирует key pair как недействительную.
 
   **Форма вызова [`mbedtls_ecp_keypair_init`](../../docs/core_catalog/bindings/crypto.lm2#L22075):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_keypair_init(input_key)
+  crypto.mbedtls\mbedtls_ecp_keypair_init(input_key)
   ```
 
   <details>
@@ -1297,7 +1297,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecp_mul`](../../docs/core_catalog/bindings/crypto.lm2#L16002)
+- [`crypto.mbedtls_ecp_mul`](../../docs/core_catalog/bindings/crypto.lm2#L16002)
 
   Эта function выполняет скалярное умножение точки на integer: `R` = `m` * `P.`.
 
@@ -1309,7 +1309,7 @@
   **Форма вызова [`mbedtls_ecp_mul`](../../docs/core_catalog/bindings/crypto.lm2#L16002):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_mul(input_grp input_R input_m input_P input_f_rng input_p_rng)
+  crypto.mbedtls\mbedtls_ecp_mul(input_grp input_R input_m input_P input_f_rng input_p_rng)
   ```
 
   <details>
@@ -1333,7 +1333,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecp_mul_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L15950)
+- [`crypto.mbedtls_ecp_mul_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L15950)
 
   Эта function выполняет перезапускаемый способ умножения точки на integer: `R` = `m` * `P` .
 
@@ -1346,7 +1346,7 @@
   **Форма вызова [`mbedtls_ecp_mul_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L15950):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_mul_restartable(input_grp input_R input_m input_P input_f_rng input_p_rng input_rs_ctx)
+  crypto.mbedtls\mbedtls_ecp_mul_restartable(input_grp input_R input_m input_P input_f_rng input_p_rng input_rs_ctx)
   ```
 
   <details>
@@ -1368,7 +1368,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecp_muladd`](../../docs/core_catalog/bindings/crypto.lm2#L15976)
+- [`crypto.mbedtls_ecp_muladd`](../../docs/core_catalog/bindings/crypto.lm2#L15976)
 
   Эта function выполняет умножение и сложение двух точек на integer: `R` = `m` * `P` + `n` * `Q`
 
@@ -1381,7 +1381,7 @@
   **Форма вызова [`mbedtls_ecp_muladd`](../../docs/core_catalog/bindings/crypto.lm2#L15976):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_muladd(input_grp input_R input_m input_P input_n input_Q)
+  crypto.mbedtls\mbedtls_ecp_muladd(input_grp input_R input_m input_P input_n input_Q)
   ```
 
   <details>
@@ -1408,7 +1408,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecp_muladd_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L16032)
+- [`crypto.mbedtls_ecp_muladd_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L16032)
 
   Эта function выполняет умножение и сложение двух точек на integer: `R` = `m` * `P` + `n` * `Q`  перезапускаемым способом.
 
@@ -1422,7 +1422,7 @@
   **Форма вызова [`mbedtls_ecp_muladd_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L16032):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_muladd_restartable(input_grp input_R input_m input_P input_n input_Q input_rs_ctx)
+  crypto.mbedtls\mbedtls_ecp_muladd_restartable(input_grp input_R input_m input_P input_n input_Q input_rs_ctx)
   ```
 
   <details>
@@ -1449,7 +1449,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecp_point_cmp`](../../docs/core_catalog/bindings/crypto.lm2#L21309)
+- [`crypto.mbedtls_ecp_point_cmp`](../../docs/core_catalog/bindings/crypto.lm2#L21309)
 
   Эта function сравнивает две точки.
 
@@ -1459,7 +1459,7 @@
   **Форма вызова [`mbedtls_ecp_point_cmp`](../../docs/core_catalog/bindings/crypto.lm2#L21309):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_point_cmp(input_P input_Q)
+  crypto.mbedtls\mbedtls_ecp_point_cmp(input_P input_Q)
   ```
 
   <details>
@@ -1481,7 +1481,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecp_point_free`](../../docs/core_catalog/bindings/crypto.lm2#L22104)
+- [`crypto.mbedtls_ecp_point_free`](../../docs/core_catalog/bindings/crypto.lm2#L22104)
 
   Эта function освобождает компоненты точки.
 
@@ -1508,7 +1508,7 @@
   **Форма вызова [`mbedtls_ecp_point_free`](../../docs/core_catalog/bindings/crypto.lm2#L22104):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_point_free(input_pt)
+  crypto.mbedtls\mbedtls_ecp_point_free(input_pt)
   ```
 
   <details>
@@ -1528,7 +1528,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecp_point_init`](../../docs/core_catalog/bindings/crypto.lm2#L22110)
+- [`crypto.mbedtls_ecp_point_init`](../../docs/core_catalog/bindings/crypto.lm2#L22110)
 
   Эта function инициализирует точку как ноль.
 
@@ -1555,7 +1555,7 @@
   **Форма вызова [`mbedtls_ecp_point_init`](../../docs/core_catalog/bindings/crypto.lm2#L22110):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_point_init(input_pt)
+  crypto.mbedtls\mbedtls_ecp_point_init(input_pt)
   ```
 
   <details>
@@ -1575,7 +1575,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecp_point_read_binary`](../../docs/core_catalog/bindings/crypto.lm2#L12390)
+- [`crypto.mbedtls_ecp_point_read_binary`](../../docs/core_catalog/bindings/crypto.lm2#L12390)
 
   Эта function импортирует точку из unsigned двоичных данных.
 
@@ -1587,7 +1587,7 @@
   **Форма вызова [`mbedtls_ecp_point_read_binary`](../../docs/core_catalog/bindings/crypto.lm2#L12390):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_point_read_binary(input_grp input_P input_buf input_ilen)
+  crypto.mbedtls\mbedtls_ecp_point_read_binary(input_grp input_P input_buf input_ilen)
   ```
 
   <details>
@@ -1611,7 +1611,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecp_point_read_string`](../../docs/core_catalog/bindings/crypto.lm2#L16280)
+- [`crypto.mbedtls_ecp_point_read_string`](../../docs/core_catalog/bindings/crypto.lm2#L16280)
 
   Эта function импортирует ненулевую точку из двух string ASCII.
 
@@ -1621,7 +1621,7 @@
   **Форма вызова [`mbedtls_ecp_point_read_string`](../../docs/core_catalog/bindings/crypto.lm2#L16280):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_point_read_string(input_P input_radix input_x input_y)
+  crypto.mbedtls\mbedtls_ecp_point_read_string(input_P input_radix input_x input_y)
   ```
 
   <details>
@@ -1641,7 +1641,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecp_point_write_binary`](../../docs/core_catalog/bindings/crypto.lm2#L12308)
+- [`crypto.mbedtls_ecp_point_write_binary`](../../docs/core_catalog/bindings/crypto.lm2#L12308)
 
   Эта function экспортирует точку в unsigned двоичные данные.
 
@@ -1653,7 +1653,7 @@
   **Форма вызова [`mbedtls_ecp_point_write_binary`](../../docs/core_catalog/bindings/crypto.lm2#L12308):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_point_write_binary(input_grp input_P input_format input_olen input_buf input_buflen)
+  crypto.mbedtls\mbedtls_ecp_point_write_binary(input_grp input_P input_format input_olen input_buf input_buflen)
   ```
 
   <details>
@@ -1673,7 +1673,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecp_read_key`](../../docs/core_catalog/bindings/crypto.lm2#L10834)
+- [`crypto.mbedtls_ecp_read_key`](../../docs/core_catalog/bindings/crypto.lm2#L10834)
 
   Эта function считывает private key эллиптической кривой.
 
@@ -1686,7 +1686,7 @@
   **Форма вызова [`mbedtls_ecp_read_key`](../../docs/core_catalog/bindings/crypto.lm2#L10834):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_read_key(input_grp_id input_key input_buf input_buflen)
+  crypto.mbedtls\mbedtls_ecp_read_key(input_grp_id input_key input_buf input_buflen)
   ```
 
   <details>
@@ -1711,14 +1711,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecp_restart_free`](../../docs/core_catalog/bindings/crypto.lm2#L22121)
+- [`crypto.mbedtls_ecp_restart_free`](../../docs/core_catalog/bindings/crypto.lm2#L22121)
 
   Освободите компоненты context перезапуска.
 
   **Форма вызова [`mbedtls_ecp_restart_free`](../../docs/core_catalog/bindings/crypto.lm2#L22121):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_restart_free(input_ctx)
+  crypto.mbedtls\mbedtls_ecp_restart_free(input_ctx)
   ```
 
   <details>
@@ -1740,14 +1740,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecp_restart_init`](../../docs/core_catalog/bindings/crypto.lm2#L22127)
+- [`crypto.mbedtls_ecp_restart_init`](../../docs/core_catalog/bindings/crypto.lm2#L22127)
 
   Инициализируйте context перезапуска.
 
   **Форма вызова [`mbedtls_ecp_restart_init`](../../docs/core_catalog/bindings/crypto.lm2#L22127):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_restart_init(input_ctx)
+  crypto.mbedtls\mbedtls_ecp_restart_init(input_ctx)
   ```
 
   <details>
@@ -1767,7 +1767,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecp_restart_is_enabled`](../../docs/core_catalog/bindings/crypto.lm2#L20760)
+- [`crypto.mbedtls_ecp_restart_is_enabled`](../../docs/core_catalog/bindings/crypto.lm2#L20760)
 
   Проверьте, включен ли перезапуск (max_ops != 0)
 
@@ -1776,7 +1776,7 @@
   **Форма вызова [`mbedtls_ecp_restart_is_enabled`](../../docs/core_catalog/bindings/crypto.lm2#L20760):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_restart_is_enabled()
+  crypto.mbedtls\mbedtls_ecp_restart_is_enabled()
   ```
 
   <details>
@@ -1796,7 +1796,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecp_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10120)
+- [`crypto.mbedtls_ecp_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10120)
 
   Процедура проверки ECP.
 
@@ -1806,7 +1806,7 @@
   **Форма вызова [`mbedtls_ecp_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10120):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_self_test(input_verbose)
+  crypto.mbedtls\mbedtls_ecp_self_test(input_verbose)
   ```
 
   <details>
@@ -1826,14 +1826,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecp_set_max_ops`](../../docs/core_catalog/bindings/crypto.lm2#L22798)
+- [`crypto.mbedtls_ecp_set_max_ops`](../../docs/core_catalog/bindings/crypto.lm2#L22798)
 
   Установите максимальное количество основных операций, выполняемых подряд.
 
   **Форма вызова [`mbedtls_ecp_set_max_ops`](../../docs/core_catalog/bindings/crypto.lm2#L22798):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_set_max_ops(input_max_ops)
+  crypto.mbedtls\mbedtls_ecp_set_max_ops(input_max_ops)
   ```
 
   <details>
@@ -1876,7 +1876,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecp_set_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L10856)
+- [`crypto.mbedtls_ecp_set_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L10856)
 
   Установите public key в object key pair.
 
@@ -1909,7 +1909,7 @@
   **Форма вызова [`mbedtls_ecp_set_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L10856):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_set_public_key(input_grp_id input_key input_Q)
+  crypto.mbedtls\mbedtls_ecp_set_public_key(input_grp_id input_key input_Q)
   ```
 
   <details>
@@ -1932,7 +1932,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecp_set_zero`](../../docs/core_catalog/bindings/crypto.lm2#L22095)
+- [`crypto.mbedtls_ecp_set_zero`](../../docs/core_catalog/bindings/crypto.lm2#L22095)
 
   Эта function устанавливает точку в бесконечность.
 
@@ -1943,7 +1943,7 @@
   **Форма вызова [`mbedtls_ecp_set_zero`](../../docs/core_catalog/bindings/crypto.lm2#L22095):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_set_zero(input_pt)
+  crypto.mbedtls\mbedtls_ecp_set_zero(input_pt)
   ```
 
   <details>
@@ -1963,7 +1963,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecp_tls_read_group`](../../docs/core_catalog/bindings/crypto.lm2#L15797)
+- [`crypto.mbedtls_ecp_tls_read_group`](../../docs/core_catalog/bindings/crypto.lm2#L15797)
 
   Эта function устанавливает групповой context ECP из record TLS ECParameters, как определено в RFC 4492, Section 5.4.
 
@@ -1975,7 +1975,7 @@
   **Форма вызова [`mbedtls_ecp_tls_read_group`](../../docs/core_catalog/bindings/crypto.lm2#L15797):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_tls_read_group(input_grp input_buf input_len)
+  crypto.mbedtls\mbedtls_ecp_tls_read_group(input_grp input_buf input_len)
   ```
 
   <details>
@@ -1997,7 +1997,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecp_tls_read_group_id`](../../docs/core_catalog/bindings/crypto.lm2#L15866)
+- [`crypto.mbedtls_ecp_tls_read_group_id`](../../docs/core_catalog/bindings/crypto.lm2#L15866)
 
   Эта function извлекает группу эллиптических кривых ID из record TLS ECParameters, как определено в RFC 4492, Section 5.4.
 
@@ -2009,7 +2009,7 @@
   **Форма вызова [`mbedtls_ecp_tls_read_group_id`](../../docs/core_catalog/bindings/crypto.lm2#L15866):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_tls_read_group_id(input_grp input_buf input_len)
+  crypto.mbedtls\mbedtls_ecp_tls_read_group_id(input_grp input_buf input_len)
   ```
 
   <details>
@@ -2031,7 +2031,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecp_tls_read_point`](../../docs/core_catalog/bindings/crypto.lm2#L12369)
+- [`crypto.mbedtls_ecp_tls_read_point`](../../docs/core_catalog/bindings/crypto.lm2#L12369)
 
   Эта function импортирует точку из record ECPoint TLS.
 
@@ -2042,7 +2042,7 @@
   **Форма вызова [`mbedtls_ecp_tls_read_point`](../../docs/core_catalog/bindings/crypto.lm2#L12369):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_tls_read_point(input_grp input_pt input_buf input_len)
+  crypto.mbedtls\mbedtls_ecp_tls_read_point(input_grp input_pt input_buf input_len)
   ```
 
   <details>
@@ -2066,7 +2066,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecp_tls_write_group`](../../docs/core_catalog/bindings/crypto.lm2#L12445)
+- [`crypto.mbedtls_ecp_tls_write_group`](../../docs/core_catalog/bindings/crypto.lm2#L12445)
 
   Эта function экспортирует эллиптическую кривую как record TLS ECParameters, как определено в RFC 4492, Section 5.4.
 
@@ -2077,7 +2077,7 @@
   **Форма вызова [`mbedtls_ecp_tls_write_group`](../../docs/core_catalog/bindings/crypto.lm2#L12445):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_tls_write_group(input_grp input_olen input_buf input_blen)
+  crypto.mbedtls\mbedtls_ecp_tls_write_group(input_grp input_olen input_buf input_blen)
   ```
 
   <details>
@@ -2097,7 +2097,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecp_tls_write_point`](../../docs/core_catalog/bindings/crypto.lm2#L12333)
+- [`crypto.mbedtls_ecp_tls_write_point`](../../docs/core_catalog/bindings/crypto.lm2#L12333)
 
   Эта function экспортирует точку как record TLS ECPoint, определенную в RFC 4492, Section 5.4.
 
@@ -2109,7 +2109,7 @@
   **Форма вызова [`mbedtls_ecp_tls_write_point`](../../docs/core_catalog/bindings/crypto.lm2#L12333):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_tls_write_point(input_grp input_pt input_format input_olen input_buf input_blen)
+  crypto.mbedtls\mbedtls_ecp_tls_write_point(input_grp input_pt input_format input_olen input_buf input_blen)
   ```
 
   <details>
@@ -2131,7 +2131,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecp_write_key`](../../docs/core_catalog/bindings/crypto.lm2#L16263)
+- [`crypto.mbedtls_ecp_write_key`](../../docs/core_catalog/bindings/crypto.lm2#L16263)
 
   Эта function экспортирует private key эллиптической кривой.
 
@@ -2142,7 +2142,7 @@
   **Форма вызова [`mbedtls_ecp_write_key`](../../docs/core_catalog/bindings/crypto.lm2#L16263):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_write_key(input_key input_buf input_buflen)
+  crypto.mbedtls\mbedtls_ecp_write_key(input_key input_buf input_buflen)
   ```
 
   <details>
@@ -2169,7 +2169,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecp_write_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L12534)
+- [`crypto.mbedtls_ecp_write_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L12534)
 
   Эта function экспортирует private key эллиптической кривой.
 
@@ -2180,7 +2180,7 @@
   **Форма вызова [`mbedtls_ecp_write_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L12534):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_write_key_ext(input_key input_olen input_buf input_buflen)
+  crypto.mbedtls\mbedtls_ecp_write_key_ext(input_key input_olen input_buf input_buflen)
   ```
 
   **Реализация C:** [ecp.c:3309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-3309)
@@ -2193,7 +2193,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecp_write_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L12469)
+- [`crypto.mbedtls_ecp_write_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L12469)
 
   Эта function экспортирует public key эллиптической кривой.
 
@@ -2225,7 +2225,7 @@
   **Форма вызова [`mbedtls_ecp_write_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L12469):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_write_public_key(input_key input_format input_olen input_buf input_buflen)
+  crypto.mbedtls\mbedtls_ecp_write_public_key(input_key input_format input_olen input_buf input_buflen)
   ```
 
   <details>

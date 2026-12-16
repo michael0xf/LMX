@@ -6,7 +6,7 @@ Vector and matrix calculations — the liquid-dsp library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `audio\dsp`.
+Group: `audio.dsp`.
 
 A dot product reduces a pair of vectors to one value; vector arithmetic retains a set of elements; matrix multiplication sums products over the shared dimension. The selected family specifies dimensions and real or complex types.
 
@@ -39,7 +39,7 @@ MatrixProduct:
 
 For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix. The common dimension `inner` is 3. Reserve room for eight numbers in `z`. The method returns a status code.
 
-[`audio\dsp\liquid_dsp\matrixf_mul`](../../docs/core_catalog/bindings/audio.lm2#L20091) · [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_87521c170ed40a54).
+[`audio.dsp\liquid_dsp\matrixf_mul`](../../docs/core_catalog/bindings/audio.lm2#L20091) · [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_87521c170ed40a54).
 
 <a id="purpose-vector-math"></a>
 ## Vector and matrix calculations
@@ -55,14 +55,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 | `_y` | Destination for the single real or complex dot-product result. |
 | `_select` | Selects the dot-product implementation. |
 
-- [`audio\dsp\dotprod_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6181)
+- [`audio.dsp\dotprod_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6181)
 
   Copy object including all internal objects and state
 
   **Call shape [`dotprod_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6181):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_cccf_copy(input__q)
+  audio.dsp\liquid_dsp\dotprod_cccf_copy(input__q)
   ```
 
   <a id="worked-capi_16df1114383b8a79"></a>
@@ -72,10 +72,10 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   ```lm2
   ReadDotprodCccfCopy:
-      _q :audio\dsp\liquid_dsp\dotprod_cccf
-      return: audio\dsp\liquid_dsp\dotprod_cccf
+      _q :audio.dsp\liquid_dsp\dotprod_cccf
+      return: audio.dsp\liquid_dsp\dotprod_cccf
       run:
-          return: audio\dsp\liquid_dsp\dotprod_cccf_copy(_q)
+          return: audio.dsp\liquid_dsp\dotprod_cccf_copy(_q)
   ```
 
   Calling `run` yields a `dotprod_cccf` value that another method of the same input type can receive.
@@ -90,14 +90,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dotprod_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L21063)
+- [`audio.dsp\dotprod_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L21063)
 
   Create vector dot product object
 
   **Call shape [`dotprod_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L21063):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_cccf_create(input__v input__n)
+  audio.dsp\liquid_dsp\dotprod_cccf_create(input__v input__n)
   ```
 
   **C implementation:** [dotprod.proto.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod.proto.c&lang=en#line-178)
@@ -110,14 +110,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dotprod_cccf_create_rev`](../../docs/core_catalog/bindings/audio.lm2#L21070)
+- [`audio.dsp\dotprod_cccf_create_rev`](../../docs/core_catalog/bindings/audio.lm2#L21070)
 
   Create vector dot product object with time-reversed coefficients
 
   **Call shape [`dotprod_cccf_create_rev`](../../docs/core_catalog/bindings/audio.lm2#L21070):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_cccf_create_rev(input__v input__n)
+  audio.dsp\liquid_dsp\dotprod_cccf_create_rev(input__v input__n)
   ```
 
   **C implementation:** [dotprod.proto.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod.proto.c&lang=en#line-185)
@@ -130,14 +130,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dotprod_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6191)
+- [`audio.dsp\dotprod_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6191)
 
   Destroy dotprod object, freeing all internal memory
 
   **Call shape [`dotprod_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6191):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_cccf_destroy(input__q)
+  audio.dsp\liquid_dsp\dotprod_cccf_destroy(input__q)
   ```
 
   **C implementation:** [dotprod.proto.c:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod.proto.c&lang=en#line-253)
@@ -150,14 +150,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dotprod_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L11030)
+- [`audio.dsp\dotprod_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L11030)
 
   Execute dot product on an input array
 
   **Call shape [`dotprod_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L11030):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_cccf_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\dotprod_cccf_execute(input__q input__x input__y)
   ```
 
   **C implementation:** [dotprod.proto.c:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod.proto.c&lang=en#line-313)
@@ -170,14 +170,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dotprod_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L6197)
+- [`audio.dsp\dotprod_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L6197)
 
   Print dotprod object internals to standard output
 
   **Call shape [`dotprod_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L6197):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_cccf_print(input__q)
+  audio.dsp\liquid_dsp\dotprod_cccf_print(input__q)
   ```
 
   **C implementation:** [dotprod.proto.c:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod.proto.c&lang=en#line-269)
@@ -190,14 +190,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dotprod_cccf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L11046)
+- [`audio.dsp\dotprod_cccf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L11046)
 
   Re-create dot product object of potentially a different length with different coefficients. If the length of the dot product object does not change, no memory reallocation is invoked.
 
   **Call shape [`dotprod_cccf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L11046):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_cccf_recreate(input__q input__v input__n)
+  audio.dsp\liquid_dsp\dotprod_cccf_recreate(input__q input__v input__n)
   ```
 
   **C implementation:** [dotprod.proto.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod.proto.c&lang=en#line-195)
@@ -210,14 +210,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dotprod_cccf_recreate_rev`](../../docs/core_catalog/bindings/audio.lm2#L11056)
+- [`audio.dsp\dotprod_cccf_recreate_rev`](../../docs/core_catalog/bindings/audio.lm2#L11056)
 
   Re-create dot product object of potentially a different length with different coefficients. If the length of the dot product object does not change, no memory reallocation is invoked. Filter coefficients are stored in reverse order.
 
   **Call shape [`dotprod_cccf_recreate_rev`](../../docs/core_catalog/bindings/audio.lm2#L11056):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_cccf_recreate_rev(input__q input__v input__n)
+  audio.dsp\liquid_dsp\dotprod_cccf_recreate_rev(input__q input__v input__n)
   ```
 
   **C implementation:** [dotprod.proto.c:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod.proto.c&lang=en#line-207)
@@ -230,14 +230,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dotprod_cccf_run`](../../docs/core_catalog/bindings/audio.lm2#L20927)
+- [`audio.dsp\dotprod_cccf_run`](../../docs/core_catalog/bindings/audio.lm2#L20927)
 
   Run dot product without creating object. This is less efficient than creating the object as it is an unoptimized portable implementation that doesn't take advantage of processor extensions. It is meant to provide a baseline for performance comparison and a convenient way to invoke a dot product operation when fast operation is not necessary.
 
   **Call shape [`dotprod_cccf_run`](../../docs/core_catalog/bindings/audio.lm2#L20927):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_cccf_run(input__v input__x input__n input__y)
+  audio.dsp\liquid_dsp\dotprod_cccf_run(input__v input__x input__n input__y)
   ```
 
   **C implementation:** [dotprod.proto.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod.proto.c&lang=en#line-67)
@@ -250,14 +250,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dotprod_cccf_run4`](../../docs/core_catalog/bindings/audio.lm2#L20937)
+- [`audio.dsp\dotprod_cccf_run4`](../../docs/core_catalog/bindings/audio.lm2#L20937)
 
   This provides the same unoptimized operation as the 'run()' method above, but with the loop unrolled by a factor of 4. It is marginally faster than 'run()' without unrolling the loop.
 
   **Call shape [`dotprod_cccf_run4`](../../docs/core_catalog/bindings/audio.lm2#L20937):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_cccf_run4(input__v input__x input__n input__y)
+  audio.dsp\liquid_dsp\dotprod_cccf_run4(input__v input__x input__n input__y)
   ```
 
   **C implementation:** [dotprod.proto.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod.proto.c&lang=en#line-89)
@@ -270,14 +270,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dotprod_cccf_runtime_select`](../../docs/core_catalog/bindings/audio.lm2#L11016)
+- [`audio.dsp\dotprod_cccf_runtime_select`](../../docs/core_catalog/bindings/audio.lm2#L11016)
 
   Select runtime execution method. This is set automatically during object creation; however pulling this to a public method allows the user to override automatic selection and simplifies internal testing.
 
   **Call shape [`dotprod_cccf_runtime_select`](../../docs/core_catalog/bindings/audio.lm2#L11016):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_cccf_runtime_select(input__q input__select)
+  audio.dsp\liquid_dsp\dotprod_cccf_runtime_select(input__q input__select)
   ```
 
   **C implementation:** [dotprod.proto.c:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod.proto.c&lang=en#line-276)
@@ -290,14 +290,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dotprod_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6208)
+- [`audio.dsp\dotprod_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6208)
 
   Copy object including all internal objects and state
 
   **Call shape [`dotprod_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6208):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_crcf_copy(input__q)
+  audio.dsp\liquid_dsp\dotprod_crcf_copy(input__q)
   ```
 
   **C implementation:** [dotprod.proto.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod.proto.c&lang=en#line-216)
@@ -310,14 +310,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\dotprod_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L19353)
+- [`audio.dsp\dotprod_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L19353)
 
   Create vector dot product object
 
   **Call shape [`dotprod_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L19353):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_crcf_create(input__v input__n)
+  audio.dsp\liquid_dsp\dotprod_crcf_create(input__v input__n)
   ```
 
   **C implementation:** [dotprod_crcf.av.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod_crcf.av.c&lang=en#line-131)
@@ -330,14 +330,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\dotprod_crcf_create_rev`](../../docs/core_catalog/bindings/audio.lm2#L19360)
+- [`audio.dsp\dotprod_crcf_create_rev`](../../docs/core_catalog/bindings/audio.lm2#L19360)
 
   Create vector dot product object with time-reversed coefficients
 
   **Call shape [`dotprod_crcf_create_rev`](../../docs/core_catalog/bindings/audio.lm2#L19360):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_crcf_create_rev(input__v input__n)
+  audio.dsp\liquid_dsp\dotprod_crcf_create_rev(input__v input__n)
   ```
 
   **C implementation:** [dotprod_crcf.av.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod_crcf.av.c&lang=en#line-137)
@@ -350,14 +350,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\dotprod_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6218)
+- [`audio.dsp\dotprod_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6218)
 
   Destroy dotprod object, freeing all internal memory
 
   **Call shape [`dotprod_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6218):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_crcf_destroy(input__q)
+  audio.dsp\liquid_dsp\dotprod_crcf_destroy(input__q)
   ```
 
   <details>
@@ -377,14 +377,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\dotprod_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L11110)
+- [`audio.dsp\dotprod_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L11110)
 
   Execute dot product on an input array
 
   **Call shape [`dotprod_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L11110):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_crcf_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\dotprod_crcf_execute(input__q input__x input__y)
   ```
 
   **C implementation:** [dotprod_crcf.av.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod_crcf.av.c&lang=en#line-187)
@@ -397,14 +397,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\dotprod_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L6224)
+- [`audio.dsp\dotprod_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L6224)
 
   Print dotprod object internals to standard output
 
   **Call shape [`dotprod_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L6224):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_crcf_print(input__q)
+  audio.dsp\liquid_dsp\dotprod_crcf_print(input__q)
   ```
 
   <details>
@@ -424,14 +424,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\dotprod_crcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L11086)
+- [`audio.dsp\dotprod_crcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L11086)
 
   Re-create dot product object of potentially a different length with different coefficients. If the length of the dot product object does not change, no memory reallocation is invoked.
 
   **Call shape [`dotprod_crcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L11086):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_crcf_recreate(input__q input__v input__n)
+  audio.dsp\liquid_dsp\dotprod_crcf_recreate(input__q input__v input__n)
   ```
 
   <details>
@@ -451,14 +451,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\dotprod_crcf_recreate_rev`](../../docs/core_catalog/bindings/audio.lm2#L11096)
+- [`audio.dsp\dotprod_crcf_recreate_rev`](../../docs/core_catalog/bindings/audio.lm2#L11096)
 
   Re-create dot product object of potentially a different length with different coefficients. If the length of the dot product object does not change, no memory reallocation is invoked. Filter coefficients are stored in reverse order.
 
   **Call shape [`dotprod_crcf_recreate_rev`](../../docs/core_catalog/bindings/audio.lm2#L11096):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_crcf_recreate_rev(input__q input__v input__n)
+  audio.dsp\liquid_dsp\dotprod_crcf_recreate_rev(input__q input__v input__n)
   ```
 
   <details>
@@ -478,14 +478,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\dotprod_crcf_run`](../../docs/core_catalog/bindings/audio.lm2#L19246)
+- [`audio.dsp\dotprod_crcf_run`](../../docs/core_catalog/bindings/audio.lm2#L19246)
 
   Run dot product without creating object. This is less efficient than creating the object as it is an unoptimized portable implementation that doesn't take advantage of processor extensions. It is meant to provide a baseline for performance comparison and a convenient way to invoke a dot product operation when fast operation is not necessary.
 
   **Call shape [`dotprod_crcf_run`](../../docs/core_catalog/bindings/audio.lm2#L19246):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_crcf_run(input__v input__x input__n input__y)
+  audio.dsp\liquid_dsp\dotprod_crcf_run(input__v input__x input__n input__y)
   ```
 
   **C implementation:** [dotprod_crcf.av.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod_crcf.av.c&lang=en#line-41)
@@ -498,14 +498,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\dotprod_crcf_run4`](../../docs/core_catalog/bindings/audio.lm2#L19256)
+- [`audio.dsp\dotprod_crcf_run4`](../../docs/core_catalog/bindings/audio.lm2#L19256)
 
   This provides the same unoptimized operation as the 'run()' method above, but with the loop unrolled by a factor of 4. It is marginally faster than 'run()' without unrolling the loop.
 
   **Call shape [`dotprod_crcf_run4`](../../docs/core_catalog/bindings/audio.lm2#L19256):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_crcf_run4(input__v input__x input__n input__y)
+  audio.dsp\liquid_dsp\dotprod_crcf_run4(input__v input__x input__n input__y)
   ```
 
   **C implementation:** [dotprod_crcf.av.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod_crcf.av.c&lang=en#line-59)
@@ -518,14 +518,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\dotprod_crcf_runtime_select`](../../docs/core_catalog/bindings/audio.lm2#L11070)
+- [`audio.dsp\dotprod_crcf_runtime_select`](../../docs/core_catalog/bindings/audio.lm2#L11070)
 
   Select runtime execution method. This is set automatically during object creation; however pulling this to a public method allows the user to override automatic selection and simplifies internal testing.
 
   **Call shape [`dotprod_crcf_runtime_select`](../../docs/core_catalog/bindings/audio.lm2#L11070):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_crcf_runtime_select(input__q input__select)
+  audio.dsp\liquid_dsp\dotprod_crcf_runtime_select(input__q input__select)
   ```
 
   **C implementation:** [dotprod.proto.c:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod.proto.c&lang=en#line-276)
@@ -538,14 +538,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\dotprod_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6235)
+- [`audio.dsp\dotprod_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6235)
 
   Copy object including all internal objects and state
 
   **Call shape [`dotprod_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6235):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_rrrf_copy(input__q)
+  audio.dsp\liquid_dsp\dotprod_rrrf_copy(input__q)
   ```
 
   **C implementation:** [dotprod.proto.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod.proto.c&lang=en#line-216)
@@ -558,14 +558,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dotprod_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L19372)
+- [`audio.dsp\dotprod_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L19372)
 
   Create vector dot product object
 
   **Call shape [`dotprod_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L19372):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_rrrf_create(input__v input__n)
+  audio.dsp\liquid_dsp\dotprod_rrrf_create(input__v input__n)
   ```
 
   **C implementation:** [dotprod_rrrf.av.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod_rrrf.av.c&lang=en#line-126)
@@ -578,14 +578,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dotprod_rrrf_create_rev`](../../docs/core_catalog/bindings/audio.lm2#L19379)
+- [`audio.dsp\dotprod_rrrf_create_rev`](../../docs/core_catalog/bindings/audio.lm2#L19379)
 
   Create vector dot product object with time-reversed coefficients
 
   **Call shape [`dotprod_rrrf_create_rev`](../../docs/core_catalog/bindings/audio.lm2#L19379):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_rrrf_create_rev(input__v input__n)
+  audio.dsp\liquid_dsp\dotprod_rrrf_create_rev(input__v input__n)
   ```
 
   **C implementation:** [dotprod_rrrf.av.c:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod_rrrf.av.c&lang=en#line-132)
@@ -598,14 +598,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dotprod_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6245)
+- [`audio.dsp\dotprod_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6245)
 
   Destroy dotprod object, freeing all internal memory
 
   **Call shape [`dotprod_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6245):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_rrrf_destroy(input__q)
+  audio.dsp\liquid_dsp\dotprod_rrrf_destroy(input__q)
   ```
 
   <details>
@@ -625,14 +625,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dotprod_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L11138)
+- [`audio.dsp\dotprod_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L11138)
 
   Execute dot product on an input array
 
   **Call shape [`dotprod_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L11138):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_rrrf_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\dotprod_rrrf_execute(input__q input__x input__y)
   ```
 
   <details>
@@ -668,11 +668,11 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
               weights := [0.25, 0.5, 0.25]
               samples := [2, 4, 6]
           result :float
-          filter :audio\dsp\liquid_dsp\dotprod_rrrf audio\dsp\dotprod_rrrf_create(@weights[0] 3)
+          filter :audio.dsp\liquid_dsp\dotprod_rrrf audio.dsp\dotprod_rrrf_create(@weights[0] 3)
           Standard\assert(filter != 0)
-          Standard\assert(audio\dsp\dotprod_rrrf_execute(filter @samples[0] @result) = LiquidDspNative\okay())
+          Standard\assert(audio.dsp\dotprod_rrrf_execute(filter @samples[0] @result) = LiquidDspNative\okay())
           Standard\assert(result = 4)
-          Standard\assert(audio\dsp\dotprod_rrrf_destroy(filter) = LiquidDspNative\okay())
+          Standard\assert(audio.dsp\dotprod_rrrf_destroy(filter) = LiquidDspNative\okay())
           Standard\puts("three-tap smoothed sample = 4")
           return: 0
   ```
@@ -681,14 +681,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_three_tap_smoothing.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_three_tap_smoothing.lm3&lang=en&ref=main#line-1)
 
-- [`audio\dsp\dotprod_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L6251)
+- [`audio.dsp\dotprod_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L6251)
 
   Print dotprod object internals to standard output
 
   **Call shape [`dotprod_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L6251):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_rrrf_print(input__q)
+  audio.dsp\liquid_dsp\dotprod_rrrf_print(input__q)
   ```
 
   <details>
@@ -708,14 +708,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dotprod_rrrf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L11154)
+- [`audio.dsp\dotprod_rrrf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L11154)
 
   Re-create dot product object of potentially a different length with different coefficients. If the length of the dot product object does not change, no memory reallocation is invoked.
 
   **Call shape [`dotprod_rrrf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L11154):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_rrrf_recreate(input__q input__v input__n)
+  audio.dsp\liquid_dsp\dotprod_rrrf_recreate(input__q input__v input__n)
   ```
 
   <details>
@@ -735,14 +735,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dotprod_rrrf_recreate_rev`](../../docs/core_catalog/bindings/audio.lm2#L11164)
+- [`audio.dsp\dotprod_rrrf_recreate_rev`](../../docs/core_catalog/bindings/audio.lm2#L11164)
 
   Re-create dot product object of potentially a different length with different coefficients. If the length of the dot product object does not change, no memory reallocation is invoked. Filter coefficients are stored in reverse order.
 
   **Call shape [`dotprod_rrrf_recreate_rev`](../../docs/core_catalog/bindings/audio.lm2#L11164):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_rrrf_recreate_rev(input__q input__v input__n)
+  audio.dsp\liquid_dsp\dotprod_rrrf_recreate_rev(input__q input__v input__n)
   ```
 
   <details>
@@ -762,14 +762,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dotprod_rrrf_run`](../../docs/core_catalog/bindings/audio.lm2#L19161)
+- [`audio.dsp\dotprod_rrrf_run`](../../docs/core_catalog/bindings/audio.lm2#L19161)
 
   Run dot product without creating object. This is less efficient than creating the object as it is an unoptimized portable implementation that doesn't take advantage of processor extensions. It is meant to provide a baseline for performance comparison and a convenient way to invoke a dot product operation when fast operation is not necessary.
 
   **Call shape [`dotprod_rrrf_run`](../../docs/core_catalog/bindings/audio.lm2#L19161):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_rrrf_run(input__v input__x input__n input__y)
+  audio.dsp\liquid_dsp\dotprod_rrrf_run(input__v input__x input__n input__y)
   ```
 
   <details>
@@ -792,14 +792,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dotprod_rrrf_run4`](../../docs/core_catalog/bindings/audio.lm2#L19171)
+- [`audio.dsp\dotprod_rrrf_run4`](../../docs/core_catalog/bindings/audio.lm2#L19171)
 
   This provides the same unoptimized operation as the 'run()' method above, but with the loop unrolled by a factor of 4. It is marginally faster than 'run()' without unrolling the loop.
 
   **Call shape [`dotprod_rrrf_run4`](../../docs/core_catalog/bindings/audio.lm2#L19171):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_rrrf_run4(input__v input__x input__n input__y)
+  audio.dsp\liquid_dsp\dotprod_rrrf_run4(input__v input__x input__n input__y)
   ```
 
   <details>
@@ -820,14 +820,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dotprod_rrrf_runtime_select`](../../docs/core_catalog/bindings/audio.lm2#L11124)
+- [`audio.dsp\dotprod_rrrf_runtime_select`](../../docs/core_catalog/bindings/audio.lm2#L11124)
 
   Select runtime execution method. This is set automatically during object creation; however pulling this to a public method allows the user to override automatic selection and simplifies internal testing.
 
   **Call shape [`dotprod_rrrf_runtime_select`](../../docs/core_catalog/bindings/audio.lm2#L11124):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_rrrf_runtime_select(input__q input__select)
+  audio.dsp\liquid_dsp\dotprod_rrrf_runtime_select(input__q input__select)
   ```
 
   **C implementation:** [dotprod.proto.c:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod.proto.c&lang=en#line-276)
@@ -840,14 +840,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_bdotprod`](../../docs/core_catalog/bindings/audio.lm2#L31326)
+- [`audio.dsp\liquid_bdotprod`](../../docs/core_catalog/bindings/audio.lm2#L31326)
 
   compute binary dot-product between two integers
 
   **Call shape [`liquid_bdotprod`](../../docs/core_catalog/bindings/audio.lm2#L31326):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_bdotprod(input__x input__y)
+  audio.dsp\liquid_dsp\liquid_bdotprod(input__x input__y)
   ```
 
   <details>
@@ -867,14 +867,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_bdotprod_uint16`](../../docs/core_catalog/bindings/audio.lm2#L31364)
+- [`audio.dsp\liquid_bdotprod_uint16`](../../docs/core_catalog/bindings/audio.lm2#L31364)
 
   compute binary dot products on 16-bit words
 
   **Call shape [`liquid_bdotprod_uint16`](../../docs/core_catalog/bindings/audio.lm2#L31364):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_bdotprod_uint16(input__x input__y)
+  audio.dsp\liquid_dsp\liquid_bdotprod_uint16(input__x input__y)
   ```
 
   **C implementation:** [byte_utilities.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fbyte_utilities.c&lang=en#line-115)
@@ -887,14 +887,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_bdotprod_uint32`](../../docs/core_catalog/bindings/audio.lm2#L31392)
+- [`audio.dsp\liquid_bdotprod_uint32`](../../docs/core_catalog/bindings/audio.lm2#L31392)
 
   compute binary dot products on 32-bit words
 
   **Call shape [`liquid_bdotprod_uint32`](../../docs/core_catalog/bindings/audio.lm2#L31392):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_bdotprod_uint32(input__x input__y)
+  audio.dsp\liquid_dsp\liquid_bdotprod_uint32(input__x input__y)
   ```
 
   **C implementation:** [byte_utilities.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fbyte_utilities.c&lang=en#line-121)
@@ -907,14 +907,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_bdotprod_uint8`](../../docs/core_catalog/bindings/audio.lm2#L31420)
+- [`audio.dsp\liquid_bdotprod_uint8`](../../docs/core_catalog/bindings/audio.lm2#L31420)
 
   compute binary dot products on 8-bit words
 
   **Call shape [`liquid_bdotprod_uint8`](../../docs/core_catalog/bindings/audio.lm2#L31420):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_bdotprod_uint8(input__x input__y)
+  audio.dsp\liquid_dsp\liquid_bdotprod_uint8(input__x input__y)
   ```
 
   **C implementation:** [byte_utilities.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fbyte_utilities.c&lang=en#line-109)
@@ -927,12 +927,12 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_sumsqcf`](../../docs/core_catalog/bindings/audio.lm2#L21081)
+- [`audio.dsp\liquid_sumsqcf`](../../docs/core_catalog/bindings/audio.lm2#L21081)
 
   **Call shape [`liquid_sumsqcf`](../../docs/core_catalog/bindings/audio.lm2#L21081):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_sumsqcf(input__v input__n)
+  audio.dsp\liquid_dsp\liquid_sumsqcf(input__v input__n)
   ```
 
   **C implementation — source variants:** [sumsq.avx.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fsumsq.avx.c&lang=en#line-150) · [sumsq.avx512f.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fsumsq.avx512f.c&lang=en#line-137) · [sumsq.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fsumsq.c&lang=en#line-65) · [sumsq.sse.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fsumsq.sse.c&lang=en#line-165)
@@ -945,14 +945,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_sumsqf`](../../docs/core_catalog/bindings/audio.lm2#L19391)
+- [`audio.dsp\liquid_sumsqf`](../../docs/core_catalog/bindings/audio.lm2#L19391)
 
   sum squared methods
 
   **Call shape [`liquid_sumsqf`](../../docs/core_catalog/bindings/audio.lm2#L19391):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_sumsqf(input__v input__n)
+  audio.dsp\liquid_dsp\liquid_sumsqf(input__v input__n)
   ```
 
   **C implementation — source variants:** [sumsq.avx.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fsumsq.avx.c&lang=en#line-137) · [sumsq.avx512f.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fsumsq.avx512f.c&lang=en#line-124) · [sumsq.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fsumsq.c&lang=en#line-36) · [sumsq.sse.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fsumsq.sse.c&lang=en#line-152)
@@ -975,14 +975,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 | `_c`, `_a`, `_b` | Scalar multiplier, offset or bounds. |
 | `_theta` | Complex-sample rotation angle in radians. |
 
-- [`audio\dsp\liquid_compare_float`](../../docs/core_catalog/bindings/audio.lm2#L5901)
+- [`audio.dsp\liquid_compare_float`](../../docs/core_catalog/bindings/audio.lm2#L5901)
 
   compare two values (e.g. qsort), single-precision float
 
   **Call shape [`liquid_compare_float`](../../docs/core_catalog/bindings/audio.lm2#L5901):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_compare_float(input__a input__b)
+  audio.dsp\liquid_dsp\liquid_compare_float(input__a input__b)
   ```
 
   <a id="worked-capi_9121422902cac25e"></a>
@@ -992,7 +992,7 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   ```lm2
   int:
-      observed := audio\dsp\liquid_dsp\liquid_compare_float(_a _b)
+      observed := audio.dsp\liquid_dsp\liquid_compare_float(_a _b)
       matches := observed = expected
   ```
 
@@ -1008,14 +1008,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_vectorcf_abs`](../../docs/core_catalog/bindings/audio.lm2#L21291)
+- [`audio.dsp\liquid_vectorcf_abs`](../../docs/core_catalog/bindings/audio.lm2#L21291)
 
   Compute absolute value of each element: y[i] = |x[i]|
 
   **Call shape [`liquid_vectorcf_abs`](../../docs/core_catalog/bindings/audio.lm2#L21291):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorcf_abs(input__x input__n input__y)
+  audio.dsp\liquid_dsp\liquid_vectorcf_abs(input__x input__n input__y)
   ```
 
   **C implementation:** [vector_trig.proto.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fvector%2Fsrc%2Fvector_trig.proto.c&lang=en#line-111)
@@ -1028,14 +1028,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_vectorcf_add`](../../docs/core_catalog/bindings/audio.lm2#L20966)
+- [`audio.dsp\liquid_vectorcf_add`](../../docs/core_catalog/bindings/audio.lm2#L20966)
 
   Add each element pointwise: z[i] = x[i] + y[i]
 
   **Call shape [`liquid_vectorcf_add`](../../docs/core_catalog/bindings/audio.lm2#L20966):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorcf_add(input__x input__y input__n input__z)
+  audio.dsp\liquid_dsp\liquid_vectorcf_add(input__x input__y input__n input__z)
   ```
 
   **C implementation:** [vector_add.proto.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fvector%2Fsrc%2Fvector_add.proto.c&lang=en#line-36)
@@ -1048,14 +1048,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_vectorcf_addscalar`](../../docs/core_catalog/bindings/audio.lm2#L21254)
+- [`audio.dsp\liquid_vectorcf_addscalar`](../../docs/core_catalog/bindings/audio.lm2#L21254)
 
   Add scalar to each element: y[i] = x[i] + c
 
   **Call shape [`liquid_vectorcf_addscalar`](../../docs/core_catalog/bindings/audio.lm2#L21254):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorcf_addscalar(input__x input__n input__c input__y)
+  audio.dsp\liquid_dsp\liquid_vectorcf_addscalar(input__x input__n input__c input__y)
   ```
 
   **C implementation:** [vector_add.proto.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fvector%2Fsrc%2Fvector_add.proto.c&lang=en#line-63)
@@ -1068,14 +1068,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_vectorcf_carg`](../../docs/core_catalog/bindings/audio.lm2#L21278)
+- [`audio.dsp\liquid_vectorcf_carg`](../../docs/core_catalog/bindings/audio.lm2#L21278)
 
   Compute angle of each element: theta[i] = arg{ x[i] }
 
   **Call shape [`liquid_vectorcf_carg`](../../docs/core_catalog/bindings/audio.lm2#L21278):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorcf_carg(input__x input__n input__theta)
+  audio.dsp\liquid_dsp\liquid_vectorcf_carg(input__x input__n input__theta)
   ```
 
   **C implementation:** [vector_trig.proto.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fvector%2Fsrc%2Fvector_trig.proto.c&lang=en#line-74)
@@ -1088,14 +1088,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_vectorcf_cexpj`](../../docs/core_catalog/bindings/audio.lm2#L19782)
+- [`audio.dsp\liquid_vectorcf_cexpj`](../../docs/core_catalog/bindings/audio.lm2#L19782)
 
   Compute complex phase rotation: x[i] = exp{j theta[i]}
 
   **Call shape [`liquid_vectorcf_cexpj`](../../docs/core_catalog/bindings/audio.lm2#L19782):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorcf_cexpj(input__theta input__n input__x)
+  audio.dsp\liquid_dsp\liquid_vectorcf_cexpj(input__theta input__n input__x)
   ```
 
   **C implementation:** [vector_trig.proto.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fvector%2Fsrc%2Fvector_trig.proto.c&lang=en#line-37)
@@ -1108,7 +1108,7 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_vectorcf_init`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b0bb096e16acb95b)
+- [`audio.dsp\liquid_vectorcf_init`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b0bb096e16acb95b)
 
   Initialize vector with scalar: x[i] = c (scalar)
 
@@ -1122,14 +1122,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_vectorcf_mul`](../../docs/core_catalog/bindings/audio.lm2#L20975)
+- [`audio.dsp\liquid_vectorcf_mul`](../../docs/core_catalog/bindings/audio.lm2#L20975)
 
   Multiply each element pointwise: z[i] = x[i] * y[i]
 
   **Call shape [`liquid_vectorcf_mul`](../../docs/core_catalog/bindings/audio.lm2#L20975):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorcf_mul(input__x input__y input__n input__z)
+  audio.dsp\liquid_dsp\liquid_vectorcf_mul(input__x input__y input__n input__z)
   ```
 
   **C implementation:** [vectorcf_mul.neon.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fvector%2Fsrc%2Fvectorcf_mul.neon.c&lang=en#line-37)
@@ -1142,14 +1142,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_vectorcf_mulscalar`](../../docs/core_catalog/bindings/audio.lm2#L21263)
+- [`audio.dsp\liquid_vectorcf_mulscalar`](../../docs/core_catalog/bindings/audio.lm2#L21263)
 
   Multiply each element with scalar: y[i] = x[i] * c
 
   **Call shape [`liquid_vectorcf_mulscalar`](../../docs/core_catalog/bindings/audio.lm2#L21263):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorcf_mulscalar(input__x input__n input__c input__y)
+  audio.dsp\liquid_dsp\liquid_vectorcf_mulscalar(input__x input__n input__c input__y)
   ```
 
   **C implementation:** [vectorcf_mul.neon.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fvector%2Fsrc%2Fvectorcf_mul.neon.c&lang=en#line-86)
@@ -1162,14 +1162,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_vectorcf_norm`](../../docs/core_catalog/bindings/audio.lm2#L21094)
+- [`audio.dsp\liquid_vectorcf_norm`](../../docs/core_catalog/bindings/audio.lm2#L21094)
 
   Compute l-2 norm: sqrt{ sum{ |x|^2 } }
 
   **Call shape [`liquid_vectorcf_norm`](../../docs/core_catalog/bindings/audio.lm2#L21094):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorcf_norm(input__x input__n)
+  audio.dsp\liquid_dsp\liquid_vectorcf_norm(input__x input__n)
   ```
 
   **C implementation:** [vector_norm.proto.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fvector%2Fsrc%2Fvector_norm.proto.c&lang=en#line-35)
@@ -1182,14 +1182,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_vectorcf_normalize`](../../docs/core_catalog/bindings/audio.lm2#L21365)
+- [`audio.dsp\liquid_vectorcf_normalize`](../../docs/core_catalog/bindings/audio.lm2#L21365)
 
   Scale vector elements by l-2 norm: y[i] = x[i]/norm(x)
 
   **Call shape [`liquid_vectorcf_normalize`](../../docs/core_catalog/bindings/audio.lm2#L21365):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorcf_normalize(input__x input__n input__y)
+  audio.dsp\liquid_dsp\liquid_vectorcf_normalize(input__x input__n input__y)
   ```
 
   **C implementation:** [vector_norm.proto.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fvector%2Fsrc%2Fvector_norm.proto.c&lang=en#line-68)
@@ -1202,7 +1202,7 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_vectorcf_pnorm`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0e38ab058af05a89)
+- [`audio.dsp\liquid_vectorcf_pnorm`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0e38ab058af05a89)
 
   Compute l-p norm: { sum{ |x|^p } }^(1/p)
 
@@ -1216,7 +1216,7 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_vectorcf_sumsq`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4a4efd7a166ac5e4)
+- [`audio.dsp\liquid_vectorcf_sumsq`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4a4efd7a166ac5e4)
 
   Compute sum of squares: sum{ |x|^2 }
 
@@ -1230,14 +1230,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_vectorf_abs`](../../docs/core_catalog/bindings/audio.lm2#L19605)
+- [`audio.dsp\liquid_vectorf_abs`](../../docs/core_catalog/bindings/audio.lm2#L19605)
 
   Compute absolute value of each element: y[i] = |x[i]|
 
   **Call shape [`liquid_vectorf_abs`](../../docs/core_catalog/bindings/audio.lm2#L19605):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorf_abs(input__x input__n input__y)
+  audio.dsp\liquid_dsp\liquid_vectorf_abs(input__x input__n input__y)
   ```
 
   **C implementation:** [vector_trig.proto.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fvector%2Fsrc%2Fvector_trig.proto.c&lang=en#line-111)
@@ -1250,14 +1250,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_vectorf_add`](../../docs/core_catalog/bindings/audio.lm2#L19200)
+- [`audio.dsp\liquid_vectorf_add`](../../docs/core_catalog/bindings/audio.lm2#L19200)
 
   Add each element pointwise: z[i] = x[i] + y[i]
 
   **Call shape [`liquid_vectorf_add`](../../docs/core_catalog/bindings/audio.lm2#L19200):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorf_add(input__x input__y input__n input__z)
+  audio.dsp\liquid_dsp\liquid_vectorf_add(input__x input__y input__n input__z)
   ```
 
   **C implementation:** [vector_add.proto.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fvector%2Fsrc%2Fvector_add.proto.c&lang=en#line-36)
@@ -1270,14 +1270,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_vectorf_addscalar`](../../docs/core_catalog/bindings/audio.lm2#L19460)
+- [`audio.dsp\liquid_vectorf_addscalar`](../../docs/core_catalog/bindings/audio.lm2#L19460)
 
   Add scalar to each element: y[i] = x[i] + c
 
   **Call shape [`liquid_vectorf_addscalar`](../../docs/core_catalog/bindings/audio.lm2#L19460):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorf_addscalar(input__x input__n input__c input__y)
+  audio.dsp\liquid_dsp\liquid_vectorf_addscalar(input__x input__n input__c input__y)
   ```
 
   **C implementation:** [vector_add.proto.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fvector%2Fsrc%2Fvector_add.proto.c&lang=en#line-63)
@@ -1290,14 +1290,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_vectorf_carg`](../../docs/core_catalog/bindings/audio.lm2#L19578)
+- [`audio.dsp\liquid_vectorf_carg`](../../docs/core_catalog/bindings/audio.lm2#L19578)
 
   Compute angle of each element: theta[i] = arg{ x[i] }
 
   **Call shape [`liquid_vectorf_carg`](../../docs/core_catalog/bindings/audio.lm2#L19578):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorf_carg(input__x input__n input__theta)
+  audio.dsp\liquid_dsp\liquid_vectorf_carg(input__x input__n input__theta)
   ```
 
   **C implementation:** [vector_trig.proto.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fvector%2Fsrc%2Fvector_trig.proto.c&lang=en#line-74)
@@ -1310,14 +1310,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_vectorf_cexpj`](../../docs/core_catalog/bindings/audio.lm2#L19565)
+- [`audio.dsp\liquid_vectorf_cexpj`](../../docs/core_catalog/bindings/audio.lm2#L19565)
 
   Compute complex phase rotation: x[i] = exp{j theta[i]}
 
   **Call shape [`liquid_vectorf_cexpj`](../../docs/core_catalog/bindings/audio.lm2#L19565):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorf_cexpj(input__theta input__n input__x)
+  audio.dsp\liquid_dsp\liquid_vectorf_cexpj(input__theta input__n input__x)
   ```
 
   **C implementation:** [vector_trig.proto.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fvector%2Fsrc%2Fvector_trig.proto.c&lang=en#line-37)
@@ -1330,7 +1330,7 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_vectorf_init`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a8644c103975aab8)
+- [`audio.dsp\liquid_vectorf_init`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a8644c103975aab8)
 
   Initialize vector with scalar: x[i] = c (scalar)
 
@@ -1344,14 +1344,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_vectorf_mul`](../../docs/core_catalog/bindings/audio.lm2#L19209)
+- [`audio.dsp\liquid_vectorf_mul`](../../docs/core_catalog/bindings/audio.lm2#L19209)
 
   Multiply each element pointwise: z[i] = x[i] * y[i]
 
   **Call shape [`liquid_vectorf_mul`](../../docs/core_catalog/bindings/audio.lm2#L19209):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorf_mul(input__x input__y input__n input__z)
+  audio.dsp\liquid_dsp\liquid_vectorf_mul(input__x input__y input__n input__z)
   ```
 
   <details>
@@ -1371,14 +1371,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_vectorf_mulscalar`](../../docs/core_catalog/bindings/audio.lm2#L19469)
+- [`audio.dsp\liquid_vectorf_mulscalar`](../../docs/core_catalog/bindings/audio.lm2#L19469)
 
   Multiply each element with scalar: y[i] = x[i] * c
 
   **Call shape [`liquid_vectorf_mulscalar`](../../docs/core_catalog/bindings/audio.lm2#L19469):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorf_mulscalar(input__x input__n input__c input__y)
+  audio.dsp\liquid_dsp\liquid_vectorf_mulscalar(input__x input__n input__c input__y)
   ```
 
   <details>
@@ -1398,14 +1398,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_vectorf_norm`](../../docs/core_catalog/bindings/audio.lm2#L19403)
+- [`audio.dsp\liquid_vectorf_norm`](../../docs/core_catalog/bindings/audio.lm2#L19403)
 
   Compute l-2 norm: sqrt{ sum{ |x|^2 } }
 
   **Call shape [`liquid_vectorf_norm`](../../docs/core_catalog/bindings/audio.lm2#L19403):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorf_norm(input__x input__n)
+  audio.dsp\liquid_dsp\liquid_vectorf_norm(input__x input__n)
   ```
 
   **C implementation:** [vector_norm.proto.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fvector%2Fsrc%2Fvector_norm.proto.c&lang=en#line-35)
@@ -1418,14 +1418,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_vectorf_normalize`](../../docs/core_catalog/bindings/audio.lm2#L19613)
+- [`audio.dsp\liquid_vectorf_normalize`](../../docs/core_catalog/bindings/audio.lm2#L19613)
 
   Scale vector elements by l-2 norm: y[i] = x[i]/norm(x)
 
   **Call shape [`liquid_vectorf_normalize`](../../docs/core_catalog/bindings/audio.lm2#L19613):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorf_normalize(input__x input__n input__y)
+  audio.dsp\liquid_dsp\liquid_vectorf_normalize(input__x input__n input__y)
   ```
 
   **C implementation:** [vector_norm.proto.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fvector%2Fsrc%2Fvector_norm.proto.c&lang=en#line-68)
@@ -1438,7 +1438,7 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_vectorf_pnorm`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7ef07890663f7be8)
+- [`audio.dsp\liquid_vectorf_pnorm`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7ef07890663f7be8)
 
   Compute l-p norm: { sum{ |x|^p } }^(1/p)
 
@@ -1452,7 +1452,7 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_vectorf_sumsq`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_97972fa471d7d59d)
+- [`audio.dsp\liquid_vectorf_sumsq`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_97972fa471d7d59d)
 
   Compute sum of squares: sum{ |x|^2 }
 
@@ -1474,14 +1474,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 | `_q` | Processing object with current settings and history; `copy` takes the original object, `reset` resets its state. |
 | `_level`, `_file`, `_line`, `_format`, `_ap` | Level, source position, format and prepared message argument list. |
 
-- [`audio\dsp\liquid_vlog`](../../docs/core_catalog/bindings/audio.lm2#L16582)
+- [`audio.dsp\liquid_vlog`](../../docs/core_catalog/bindings/audio.lm2#L16582)
 
   append a log message to the logger with variable arguments
 
   **Call shape [`liquid_vlog`](../../docs/core_catalog/bindings/audio.lm2#L16582):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vlog(input__q input__level input__file input__line input__format input__ap)
+  audio.dsp\liquid_dsp\liquid_vlog(input__q input__level input__file input__line input__format input__ap)
   ```
 
   <a id="worked-capi_7816f04ef38903c7"></a>
@@ -1491,7 +1491,7 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   ```lm2
   int:
-      observed := audio\dsp\liquid_dsp\liquid_vlog(_q _level _file _line _format _ap)
+      observed := audio.dsp\liquid_dsp\liquid_vlog(_q _level _file _line _format _ap)
       matches := observed = expected
   ```
 
@@ -1524,14 +1524,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 | `_A`, `_b`, `_n`, `_opts` | Coefficients of an order-`_n` square system, right-hand side and solver options. |
 | `_l`, `_u`, `_p` | Output lower/upper triangular factors and decomposition permutation. |
 
-- [`audio\dsp\matrix_add`](../../docs/core_catalog/bindings/audio.lm2#L18464)
+- [`audio.dsp\matrix_add`](../../docs/core_catalog/bindings/audio.lm2#L18464)
 
   Perform point-wise addition between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\). That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j}+\vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
 
   **Call shape [`matrix_add`](../../docs/core_catalog/bindings/audio.lm2#L18464):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_add(input__x input__y input__z input__r input__c)
+  audio.dsp\liquid_dsp\matrix_add(input__x input__y input__z input__r input__c)
   ```
 
   **C implementation:** [matrix.math.proto.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-37)
@@ -1544,14 +1544,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrix_aug`](../../docs/core_catalog/bindings/audio.lm2#L18928)
+- [`audio.dsp\matrix_aug`](../../docs/core_catalog/bindings/audio.lm2#L18928)
 
   Augment two matrices \(\vec{X}\) and \(\vec{Y}\), storing the result in \(\vec{Z}\) NOTE: _rz = _rx = _ry, _rx = _ry, and _cz = _cx + _cy
 
   **Call shape [`matrix_aug`](../../docs/core_catalog/bindings/audio.lm2#L18928):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_aug(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
+  audio.dsp\liquid_dsp\matrix_aug(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
   ```
 
   **C implementation:** [matrix.math.proto.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-135)
@@ -1564,14 +1564,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrix_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L18658)
+- [`audio.dsp\matrix_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L18658)
 
   Solve linear system of equations using conjugate gradient method.
 
   **Call shape [`matrix_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L18658):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_cgsolve(input__A input__n input__b input__x input__opts)
+  audio.dsp\liquid_dsp\matrix_cgsolve(input__A input__n input__b input__x input__opts)
   ```
 
   **C implementation:** [matrix.cgsolve.proto.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.cgsolve.proto.c&lang=en#line-45)
@@ -1584,14 +1584,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrix_chol`](../../docs/core_catalog/bindings/audio.lm2#L18610)
+- [`audio.dsp\matrix_chol`](../../docs/core_catalog/bindings/audio.lm2#L18610)
 
   Compute Cholesky decomposition of a symmetric/Hermitian positive-definite matrix as \( \vec{A} = \vec{L}\vec{L}^T \)
 
   **Call shape [`matrix_chol`](../../docs/core_catalog/bindings/audio.lm2#L18610):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_chol(input__a input__n input__l)
+  audio.dsp\liquid_dsp\matrix_chol(input__a input__n input__l)
   ```
 
   **C implementation:** [matrix.chol.proto.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.chol.proto.c&lang=en#line-37)
@@ -1604,14 +1604,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrix_det`](../../docs/core_catalog/bindings/audio.lm2#L18718)
+- [`audio.dsp\matrix_det`](../../docs/core_catalog/bindings/audio.lm2#L18718)
 
   Compute the determinant of a square matrix \(\vec{X}\)
 
   **Call shape [`matrix_det`](../../docs/core_catalog/bindings/audio.lm2#L18718):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_det(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrix_det(input__x input__r input__c)
   ```
 
   **C implementation:** [matrix.math.proto.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-189)
@@ -1624,14 +1624,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrix_div`](../../docs/core_catalog/bindings/audio.lm2#L18446)
+- [`audio.dsp\matrix_div`](../../docs/core_catalog/bindings/audio.lm2#L18446)
 
   Solve \(\vec{X} = \vec{Y} \vec{Z}\) for \(\vec{Z}\) for square matrices of size \(n\)
 
   **Call shape [`matrix_div`](../../docs/core_catalog/bindings/audio.lm2#L18446):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_div(input__x input__y input__z input__n)
+  audio.dsp\liquid_dsp\matrix_div(input__x input__y input__z input__n)
   ```
 
   **C implementation:** [matrix.math.proto.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-156)
@@ -1644,14 +1644,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrix_eye`](../../docs/core_catalog/bindings/audio.lm2#L18579)
+- [`audio.dsp\matrix_eye`](../../docs/core_catalog/bindings/audio.lm2#L18579)
 
   Generate the identity square matrix of size \(n\)
 
   **Call shape [`matrix_eye`](../../docs/core_catalog/bindings/audio.lm2#L18579):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_eye(input__x input__n)
+  audio.dsp\liquid_dsp\matrix_eye(input__x input__n)
   ```
 
   **C implementation:** [matrix.base.proto.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.base.proto.c&lang=en#line-47)
@@ -1664,14 +1664,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrix_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L18731)
+- [`audio.dsp\matrix_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L18731)
 
   Perform Gauss-Jordan elimination on matrix \(\vec{X}\)
 
   **Call shape [`matrix_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L18731):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_gjelim(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrix_gjelim(input__x input__r input__c)
   ```
 
   **C implementation:** [matrix.inv.proto.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.inv.proto.c&lang=en#line-79)
@@ -1684,14 +1684,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrix_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L18795)
+- [`audio.dsp\matrix_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L18795)
 
   Perform orthonormalization using the Gram-Schmidt algorithm
 
   **Call shape [`matrix_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L18795):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_gramschmidt(input__A input__r input__c input__v)
+  audio.dsp\liquid_dsp\matrix_gramschmidt(input__A input__r input__c input__v)
   ```
 
   **C implementation:** [matrix.gramschmidt.proto.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.gramschmidt.proto.c&lang=en#line-55)
@@ -1704,14 +1704,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrix_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L18739)
+- [`audio.dsp\matrix_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L18739)
 
   Compute the in-place Hermitian transpose of the matrix \(\vec{X}\)
 
   **Call shape [`matrix_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L18739):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_hermitian(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrix_hermitian(input__x input__r input__c)
   ```
 
   **C implementation:** [matrix.math.proto.c:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-231)
@@ -1724,14 +1724,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrix_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L18810)
+- [`audio.dsp\matrix_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L18810)
 
   Compute \(\vec{X}^H\vec{X}\) on a \(m \times n\) matrix. The result is a \(n \times n\) matrix.
 
   **Call shape [`matrix_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L18810):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_hermitian_mul(input__x input__m input__n input__xHx)
+  audio.dsp\liquid_dsp\matrix_hermitian_mul(input__x input__m input__n input__xHx)
   ```
 
   **C implementation:** [matrix.math.proto.c:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-349)
@@ -1744,14 +1744,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrix_inv`](../../docs/core_catalog/bindings/audio.lm2#L18747)
+- [`audio.dsp\matrix_inv`](../../docs/core_catalog/bindings/audio.lm2#L18747)
 
   Compute the inverse of a square matrix \(\vec{X}\)
 
   **Call shape [`matrix_inv`](../../docs/core_catalog/bindings/audio.lm2#L18747):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_inv(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrix_inv(input__x input__r input__c)
   ```
 
   **C implementation:** [matrix.inv.proto.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.inv.proto.c&lang=en#line-29)
@@ -1764,14 +1764,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrix_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L18668)
+- [`audio.dsp\matrix_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L18668)
 
   Solve linear system of \(n\) equations: \(\vec{A}\vec{x} = \vec{b}\)
 
   **Call shape [`matrix_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L18668):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_linsolve(input__A input__n input__b input__x input__opts)
+  audio.dsp\liquid_dsp\matrix_linsolve(input__A input__n input__b input__x input__opts)
   ```
 
   **C implementation:** [matrix.linsolve.proto.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.linsolve.proto.c&lang=en#line-37)
@@ -1784,14 +1784,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrix_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L18892)
+- [`audio.dsp\matrix_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L18892)
 
   Perform L/U/P decomposition using Crout's method
 
   **Call shape [`matrix_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L18892):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_ludecomp_crout(input__x input__rx input__cx input__l input__u input__p)
+  audio.dsp\liquid_dsp\matrix_ludecomp_crout(input__x input__rx input__cx input__l input__u input__p)
   ```
 
   **C implementation:** [matrix.ludecomp.proto.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.ludecomp.proto.c&lang=en#line-30)
@@ -1804,14 +1804,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrix_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L18903)
+- [`audio.dsp\matrix_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L18903)
 
   Perform L/U/P decomposition, Doolittle's method
 
   **Call shape [`matrix_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L18903):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_ludecomp_doolittle(input__x input__rx input__cx input__l input__u input__p)
+  audio.dsp\liquid_dsp\matrix_ludecomp_doolittle(input__x input__rx input__cx input__l input__u input__p)
   ```
 
   **C implementation:** [matrix.ludecomp.proto.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.ludecomp.proto.c&lang=en#line-85)
@@ -1824,14 +1824,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrix_mul`](../../docs/core_catalog/bindings/audio.lm2#L18943)
+- [`audio.dsp\matrix_mul`](../../docs/core_catalog/bindings/audio.lm2#L18943)
 
   Multiply two matrices \(\vec{X}\) and \(\vec{Y}\), storing the result in \(\vec{Z}\). NOTE: _rz = _rx, _cz = _cy, and _cx = _ry
 
   **Call shape [`matrix_mul`](../../docs/core_catalog/bindings/audio.lm2#L18943):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_mul(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
+  audio.dsp\liquid_dsp\matrix_mul(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
   ```
 
   **C implementation:** [matrix.math.proto.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-105)
@@ -1844,14 +1844,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrix_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L18840)
+- [`audio.dsp\matrix_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L18840)
 
   Compute \(\vec{X}\vec{X}^H\) on a \(m \times n\) matrix. The result is a \(m \times m\) matrix.
 
   **Call shape [`matrix_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L18840):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_mul_hermitian(input__x input__m input__n input__xxH)
+  audio.dsp\liquid_dsp\matrix_mul_hermitian(input__x input__m input__n input__xxH)
   ```
 
   **C implementation:** [matrix.math.proto.c:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-316)
@@ -1864,14 +1864,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrix_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L18855)
+- [`audio.dsp\matrix_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L18855)
 
   Compute \(\vec{X}\vec{X}^T\) on a \(m \times n\) matrix. The result is a \(m \times m\) matrix.
 
   **Call shape [`matrix_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L18855):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_mul_transpose(input__x input__m input__n input__xxT)
+  audio.dsp\liquid_dsp\matrix_mul_transpose(input__x input__m input__n input__xxT)
   ```
 
   **C implementation:** [matrix.math.proto.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-248)
@@ -1884,14 +1884,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrix_ones`](../../docs/core_catalog/bindings/audio.lm2#L18755)
+- [`audio.dsp\matrix_ones`](../../docs/core_catalog/bindings/audio.lm2#L18755)
 
   Generate the all-ones matrix of size \(n\)
 
   **Call shape [`matrix_ones`](../../docs/core_catalog/bindings/audio.lm2#L18755):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_ones(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrix_ones(input__x input__r input__c)
   ```
 
   **C implementation:** [matrix.base.proto.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.base.proto.c&lang=en#line-59)
@@ -1904,14 +1904,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrix_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L18476)
+- [`audio.dsp\matrix_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L18476)
 
   Perform point-wise division between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j}/\vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
 
   **Call shape [`matrix_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L18476):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_pdiv(input__x input__y input__z input__r input__c)
+  audio.dsp\liquid_dsp\matrix_pdiv(input__x input__y input__z input__r input__c)
   ```
 
   **C implementation:** [matrix.math.proto.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-91)
@@ -1924,14 +1924,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrix_pivot`](../../docs/core_catalog/bindings/audio.lm2#L18959)
+- [`audio.dsp\matrix_pivot`](../../docs/core_catalog/bindings/audio.lm2#L18959)
 
   Pivot on element \(\vec{X}_{i,j}\)
 
   **Call shape [`matrix_pivot`](../../docs/core_catalog/bindings/audio.lm2#L18959):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_pivot(input__x input__r input__c input__i input__j)
+  audio.dsp\liquid_dsp\matrix_pivot(input__x input__r input__c input__i input__j)
   ```
 
   **C implementation:** [matrix.inv.proto.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.inv.proto.c&lang=en#line-125)
@@ -1944,14 +1944,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrix_pmul`](../../docs/core_catalog/bindings/audio.lm2#L18488)
+- [`audio.dsp\matrix_pmul`](../../docs/core_catalog/bindings/audio.lm2#L18488)
 
   Perform point-wise multiplication between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j} \vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
 
   **Call shape [`matrix_pmul`](../../docs/core_catalog/bindings/audio.lm2#L18488):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_pmul(input__x input__y input__z input__r input__c)
+  audio.dsp\liquid_dsp\matrix_pmul(input__x input__y input__z input__r input__c)
   ```
 
   **C implementation:** [matrix.math.proto.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-73)
@@ -1964,14 +1964,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrix_print`](../../docs/core_catalog/bindings/audio.lm2#L18763)
+- [`audio.dsp\matrix_print`](../../docs/core_catalog/bindings/audio.lm2#L18763)
 
   Print array as matrix to stdout
 
   **Call shape [`matrix_print`](../../docs/core_catalog/bindings/audio.lm2#L18763):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_print(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrix_print(input__x input__r input__c)
   ```
 
   **C implementation:** [matrix.base.proto.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.base.proto.c&lang=en#line-31)
@@ -1984,14 +1984,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrix_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L18874)
+- [`audio.dsp\matrix_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L18874)
 
   Perform Q/R decomposition using the Gram-Schmidt algorithm such that \( \vec{A} = \vec{Q} \vec{R} \) and \( \vec{Q}^T \vec{Q} = \vec{I}_n \) and \(\vec{R\}\) is a diagonal \(m \times m\) matrix NOTE: all matrices are square
 
   **Call shape [`matrix_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L18874):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_qrdecomp_gramschmidt(input__a input__m input__n input__q input__r)
+  audio.dsp\liquid_dsp\matrix_qrdecomp_gramschmidt(input__a input__m input__n input__q input__r)
   ```
 
   **C implementation:** [matrix.qrdecomp.proto.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.qrdecomp.proto.c&lang=en#line-33)
@@ -2004,14 +2004,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrix_sub`](../../docs/core_catalog/bindings/audio.lm2#L18500)
+- [`audio.dsp\matrix_sub`](../../docs/core_catalog/bindings/audio.lm2#L18500)
 
   Perform point-wise subtraction between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j}-\vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
 
   **Call shape [`matrix_sub`](../../docs/core_catalog/bindings/audio.lm2#L18500):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_sub(input__x input__y input__z input__r input__c)
+  audio.dsp\liquid_dsp\matrix_sub(input__x input__y input__z input__r input__c)
   ```
 
   **C implementation:** [matrix.math.proto.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-55)
@@ -2024,14 +2024,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrix_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L18974)
+- [`audio.dsp\matrix_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L18974)
 
   Swap rows _r1 and _r2 of matrix \(\vec{X}\)
 
   **Call shape [`matrix_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L18974):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_swaprows(input__x input__r input__c input__r1 input__r2)
+  audio.dsp\liquid_dsp\matrix_swaprows(input__x input__r input__c input__r1 input__r2)
   ```
 
   <a id="worked-capi_893e6947463f6256"></a>
@@ -2041,7 +2041,7 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   ```lm2
   uint: rows := 2, columns := 3
-  status :int audio\dsp\liquid_dsp\matrix_swaprows(readings rows columns 0 1)
+  status :int audio.dsp\liquid_dsp\matrix_swaprows(readings rows columns 0 1)
   ```
 
   On success the status is zero. The first three elements of `readings` now hold the former second row and the next three hold the first.
@@ -2056,14 +2056,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrix_trans`](../../docs/core_catalog/bindings/audio.lm2#L18771)
+- [`audio.dsp\matrix_trans`](../../docs/core_catalog/bindings/audio.lm2#L18771)
 
   Compute the in-place transpose of the matrix \(\vec{X}\)
 
   **Call shape [`matrix_trans`](../../docs/core_catalog/bindings/audio.lm2#L18771):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_trans(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrix_trans(input__x input__r input__c)
   ```
 
   **C implementation:** [matrix.math.proto.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-216)
@@ -2076,14 +2076,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrix_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L18825)
+- [`audio.dsp\matrix_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L18825)
 
   Compute \(\vec{X}^T\vec{X}\) on a \(m \times n\) matrix. The result is a \(n \times n\) matrix.
 
   **Call shape [`matrix_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L18825):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_transpose_mul(input__x input__m input__n input__xTx)
+  audio.dsp\liquid_dsp\matrix_transpose_mul(input__x input__m input__n input__xTx)
   ```
 
   **C implementation:** [matrix.math.proto.c:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-282)
@@ -2096,14 +2096,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrix_zeros`](../../docs/core_catalog/bindings/audio.lm2#L18779)
+- [`audio.dsp\matrix_zeros`](../../docs/core_catalog/bindings/audio.lm2#L18779)
 
   Generate the all-zeros matrix of size \(n\)
 
   **Call shape [`matrix_zeros`](../../docs/core_catalog/bindings/audio.lm2#L18779):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_zeros(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrix_zeros(input__x input__r input__c)
   ```
 
   **C implementation:** [matrix.base.proto.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.base.proto.c&lang=en#line-70)
@@ -2116,14 +2116,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixc_add`](../../docs/core_catalog/bindings/audio.lm2#L20157)
+- [`audio.dsp\matrixc_add`](../../docs/core_catalog/bindings/audio.lm2#L20157)
 
   Perform point-wise addition between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\). That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j}+\vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
 
   **Call shape [`matrixc_add`](../../docs/core_catalog/bindings/audio.lm2#L20157):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_add(input__x input__y input__z input__r input__c)
+  audio.dsp\liquid_dsp\matrixc_add(input__x input__y input__z input__r input__c)
   ```
 
   **C implementation:** [matrix.math.proto.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-37)
@@ -2136,14 +2136,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixc_aug`](../../docs/core_catalog/bindings/audio.lm2#L20587)
+- [`audio.dsp\matrixc_aug`](../../docs/core_catalog/bindings/audio.lm2#L20587)
 
   Augment two matrices \(\vec{X}\) and \(\vec{Y}\), storing the result in \(\vec{Z}\) NOTE: _rz = _rx = _ry, _rx = _ry, and _cz = _cx + _cy
 
   **Call shape [`matrixc_aug`](../../docs/core_catalog/bindings/audio.lm2#L20587):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_aug(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
+  audio.dsp\liquid_dsp\matrixc_aug(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
   ```
 
   **C implementation:** [matrix.math.proto.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-135)
@@ -2156,14 +2156,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixc_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L20380)
+- [`audio.dsp\matrixc_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L20380)
 
   Solve linear system of equations using conjugate gradient method.
 
   **Call shape [`matrixc_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L20380):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_cgsolve(input__A input__n input__b input__x input__opts)
+  audio.dsp\liquid_dsp\matrixc_cgsolve(input__A input__n input__b input__x input__opts)
   ```
 
   **C implementation:** [matrix.cgsolve.proto.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.cgsolve.proto.c&lang=en#line-45)
@@ -2176,14 +2176,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixc_chol`](../../docs/core_catalog/bindings/audio.lm2#L20318)
+- [`audio.dsp\matrixc_chol`](../../docs/core_catalog/bindings/audio.lm2#L20318)
 
   Compute Cholesky decomposition of a symmetric/Hermitian positive-definite matrix as \( \vec{A} = \vec{L}\vec{L}^T \)
 
   **Call shape [`matrixc_chol`](../../docs/core_catalog/bindings/audio.lm2#L20318):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_chol(input__a input__n input__l)
+  audio.dsp\liquid_dsp\matrixc_chol(input__a input__n input__l)
   ```
 
   **C implementation:** [matrix.chol.proto.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.chol.proto.c&lang=en#line-37)
@@ -2196,14 +2196,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixc_det`](../../docs/core_catalog/bindings/audio.lm2#L20486)
+- [`audio.dsp\matrixc_det`](../../docs/core_catalog/bindings/audio.lm2#L20486)
 
   Compute the determinant of a square matrix \(\vec{X}\)
 
   **Call shape [`matrixc_det`](../../docs/core_catalog/bindings/audio.lm2#L20486):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_det(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrixc_det(input__x input__r input__c)
   ```
 
   **C implementation:** [matrix.math.proto.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-189)
@@ -2216,14 +2216,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixc_div`](../../docs/core_catalog/bindings/audio.lm2#L20208)
+- [`audio.dsp\matrixc_div`](../../docs/core_catalog/bindings/audio.lm2#L20208)
 
   Solve \(\vec{X} = \vec{Y} \vec{Z}\) for \(\vec{Z}\) for square matrices of size \(n\)
 
   **Call shape [`matrixc_div`](../../docs/core_catalog/bindings/audio.lm2#L20208):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_div(input__x input__y input__z input__n)
+  audio.dsp\liquid_dsp\matrixc_div(input__x input__y input__z input__n)
   ```
 
   **C implementation:** [matrix.math.proto.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-156)
@@ -2236,14 +2236,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixc_eye`](../../docs/core_catalog/bindings/audio.lm2#L20287)
+- [`audio.dsp\matrixc_eye`](../../docs/core_catalog/bindings/audio.lm2#L20287)
 
   Generate the identity square matrix of size \(n\)
 
   **Call shape [`matrixc_eye`](../../docs/core_catalog/bindings/audio.lm2#L20287):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_eye(input__x input__n)
+  audio.dsp\liquid_dsp\matrixc_eye(input__x input__n)
   ```
 
   **C implementation:** [matrix.base.proto.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.base.proto.c&lang=en#line-47)
@@ -2256,14 +2256,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixc_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L20425)
+- [`audio.dsp\matrixc_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L20425)
 
   Perform Gauss-Jordan elimination on matrix \(\vec{X}\)
 
   **Call shape [`matrixc_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L20425):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_gjelim(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrixc_gjelim(input__x input__r input__c)
   ```
 
   **C implementation:** [matrix.inv.proto.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.inv.proto.c&lang=en#line-79)
@@ -2276,14 +2276,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixc_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L20502)
+- [`audio.dsp\matrixc_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L20502)
 
   Perform orthonormalization using the Gram-Schmidt algorithm
 
   **Call shape [`matrixc_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L20502):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_gramschmidt(input__A input__r input__c input__v)
+  audio.dsp\liquid_dsp\matrixc_gramschmidt(input__A input__r input__c input__v)
   ```
 
   **C implementation:** [matrix.gramschmidt.proto.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.gramschmidt.proto.c&lang=en#line-55)
@@ -2296,14 +2296,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixc_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L20433)
+- [`audio.dsp\matrixc_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L20433)
 
   Compute the in-place Hermitian transpose of the matrix \(\vec{X}\)
 
   **Call shape [`matrixc_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L20433):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_hermitian(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrixc_hermitian(input__x input__r input__c)
   ```
 
   **C implementation:** [matrix.math.proto.c:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-231)
@@ -2316,14 +2316,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixc_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L20517)
+- [`audio.dsp\matrixc_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L20517)
 
   Compute \(\vec{X}^H\vec{X}\) on a \(m \times n\) matrix. The result is a \(n \times n\) matrix.
 
   **Call shape [`matrixc_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L20517):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_hermitian_mul(input__x input__m input__n input__xHx)
+  audio.dsp\liquid_dsp\matrixc_hermitian_mul(input__x input__m input__n input__xHx)
   ```
 
   **C implementation:** [matrix.math.proto.c:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-349)
@@ -2336,14 +2336,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixc_inv`](../../docs/core_catalog/bindings/audio.lm2#L20441)
+- [`audio.dsp\matrixc_inv`](../../docs/core_catalog/bindings/audio.lm2#L20441)
 
   Compute the inverse of a square matrix \(\vec{X}\)
 
   **Call shape [`matrixc_inv`](../../docs/core_catalog/bindings/audio.lm2#L20441):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_inv(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrixc_inv(input__x input__r input__c)
   ```
 
   **C implementation:** [matrix.inv.proto.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.inv.proto.c&lang=en#line-29)
@@ -2356,14 +2356,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixc_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L20390)
+- [`audio.dsp\matrixc_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L20390)
 
   Solve linear system of \(n\) equations: \(\vec{A}\vec{x} = \vec{b}\)
 
   **Call shape [`matrixc_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L20390):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_linsolve(input__A input__n input__b input__x input__opts)
+  audio.dsp\liquid_dsp\matrixc_linsolve(input__A input__n input__b input__x input__opts)
   ```
 
   **C implementation:** [matrix.linsolve.proto.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.linsolve.proto.c&lang=en#line-37)
@@ -2376,14 +2376,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixc_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L20639)
+- [`audio.dsp\matrixc_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L20639)
 
   Perform L/U/P decomposition using Crout's method
 
   **Call shape [`matrixc_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L20639):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_ludecomp_crout(input__x input__rx input__cx input__l input__u input__p)
+  audio.dsp\liquid_dsp\matrixc_ludecomp_crout(input__x input__rx input__cx input__l input__u input__p)
   ```
 
   **C implementation:** [matrix.ludecomp.proto.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.ludecomp.proto.c&lang=en#line-30)
@@ -2396,14 +2396,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixc_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L20650)
+- [`audio.dsp\matrixc_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L20650)
 
   Perform L/U/P decomposition, Doolittle's method
 
   **Call shape [`matrixc_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L20650):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_ludecomp_doolittle(input__x input__rx input__cx input__l input__u input__p)
+  audio.dsp\liquid_dsp\matrixc_ludecomp_doolittle(input__x input__rx input__cx input__l input__u input__p)
   ```
 
   **C implementation:** [matrix.ludecomp.proto.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.ludecomp.proto.c&lang=en#line-85)
@@ -2416,14 +2416,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixc_mul`](../../docs/core_catalog/bindings/audio.lm2#L20602)
+- [`audio.dsp\matrixc_mul`](../../docs/core_catalog/bindings/audio.lm2#L20602)
 
   Multiply two matrices \(\vec{X}\) and \(\vec{Y}\), storing the result in \(\vec{Z}\). NOTE: _rz = _rx, _cz = _cy, and _cx = _ry
 
   **Call shape [`matrixc_mul`](../../docs/core_catalog/bindings/audio.lm2#L20602):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_mul(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
+  audio.dsp\liquid_dsp\matrixc_mul(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
   ```
 
   **C implementation:** [matrix.math.proto.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-105)
@@ -2436,14 +2436,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixc_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L20547)
+- [`audio.dsp\matrixc_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L20547)
 
   Compute \(\vec{X}\vec{X}^H\) on a \(m \times n\) matrix. The result is a \(m \times m\) matrix.
 
   **Call shape [`matrixc_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L20547):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_mul_hermitian(input__x input__m input__n input__xxH)
+  audio.dsp\liquid_dsp\matrixc_mul_hermitian(input__x input__m input__n input__xxH)
   ```
 
   **C implementation:** [matrix.math.proto.c:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-316)
@@ -2456,14 +2456,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixc_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L20562)
+- [`audio.dsp\matrixc_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L20562)
 
   Compute \(\vec{X}\vec{X}^T\) on a \(m \times n\) matrix. The result is a \(m \times m\) matrix.
 
   **Call shape [`matrixc_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L20562):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_mul_transpose(input__x input__m input__n input__xxT)
+  audio.dsp\liquid_dsp\matrixc_mul_transpose(input__x input__m input__n input__xxT)
   ```
 
   **C implementation:** [matrix.math.proto.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-248)
@@ -2476,14 +2476,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixc_ones`](../../docs/core_catalog/bindings/audio.lm2#L20449)
+- [`audio.dsp\matrixc_ones`](../../docs/core_catalog/bindings/audio.lm2#L20449)
 
   Generate the all-ones matrix of size \(n\)
 
   **Call shape [`matrixc_ones`](../../docs/core_catalog/bindings/audio.lm2#L20449):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_ones(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrixc_ones(input__x input__r input__c)
   ```
 
   **C implementation:** [matrix.base.proto.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.base.proto.c&lang=en#line-59)
@@ -2496,14 +2496,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixc_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L20169)
+- [`audio.dsp\matrixc_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L20169)
 
   Perform point-wise division between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j}/\vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
 
   **Call shape [`matrixc_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L20169):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_pdiv(input__x input__y input__z input__r input__c)
+  audio.dsp\liquid_dsp\matrixc_pdiv(input__x input__y input__z input__r input__c)
   ```
 
   **C implementation:** [matrix.math.proto.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-91)
@@ -2516,14 +2516,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixc_pivot`](../../docs/core_catalog/bindings/audio.lm2#L20666)
+- [`audio.dsp\matrixc_pivot`](../../docs/core_catalog/bindings/audio.lm2#L20666)
 
   Pivot on element \(\vec{X}_{i,j}\)
 
   **Call shape [`matrixc_pivot`](../../docs/core_catalog/bindings/audio.lm2#L20666):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_pivot(input__x input__r input__c input__i input__j)
+  audio.dsp\liquid_dsp\matrixc_pivot(input__x input__r input__c input__i input__j)
   ```
 
   **C implementation:** [matrix.inv.proto.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.inv.proto.c&lang=en#line-125)
@@ -2536,14 +2536,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixc_pmul`](../../docs/core_catalog/bindings/audio.lm2#L20181)
+- [`audio.dsp\matrixc_pmul`](../../docs/core_catalog/bindings/audio.lm2#L20181)
 
   Perform point-wise multiplication between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j} \vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
 
   **Call shape [`matrixc_pmul`](../../docs/core_catalog/bindings/audio.lm2#L20181):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_pmul(input__x input__y input__z input__r input__c)
+  audio.dsp\liquid_dsp\matrixc_pmul(input__x input__y input__z input__r input__c)
   ```
 
   **C implementation:** [matrix.math.proto.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-73)
@@ -2556,14 +2556,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixc_print`](../../docs/core_catalog/bindings/audio.lm2#L20457)
+- [`audio.dsp\matrixc_print`](../../docs/core_catalog/bindings/audio.lm2#L20457)
 
   Print array as matrix to stdout
 
   **Call shape [`matrixc_print`](../../docs/core_catalog/bindings/audio.lm2#L20457):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_print(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrixc_print(input__x input__r input__c)
   ```
 
   **C implementation:** [matrix.base.proto.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.base.proto.c&lang=en#line-31)
@@ -2576,14 +2576,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixc_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L20621)
+- [`audio.dsp\matrixc_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L20621)
 
   Perform Q/R decomposition using the Gram-Schmidt algorithm such that \( \vec{A} = \vec{Q} \vec{R} \) and \( \vec{Q}^T \vec{Q} = \vec{I}_n \) and \(\vec{R\}\) is a diagonal \(m \times m\) matrix NOTE: all matrices are square
 
   **Call shape [`matrixc_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L20621):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_qrdecomp_gramschmidt(input__a input__m input__n input__q input__r)
+  audio.dsp\liquid_dsp\matrixc_qrdecomp_gramschmidt(input__a input__m input__n input__q input__r)
   ```
 
   **C implementation:** [matrix.qrdecomp.proto.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.qrdecomp.proto.c&lang=en#line-33)
@@ -2596,14 +2596,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixc_sub`](../../docs/core_catalog/bindings/audio.lm2#L20193)
+- [`audio.dsp\matrixc_sub`](../../docs/core_catalog/bindings/audio.lm2#L20193)
 
   Perform point-wise subtraction between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j}-\vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
 
   **Call shape [`matrixc_sub`](../../docs/core_catalog/bindings/audio.lm2#L20193):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_sub(input__x input__y input__z input__r input__c)
+  audio.dsp\liquid_dsp\matrixc_sub(input__x input__y input__z input__r input__c)
   ```
 
   **C implementation:** [matrix.math.proto.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-55)
@@ -2616,14 +2616,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixc_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L20681)
+- [`audio.dsp\matrixc_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L20681)
 
   Swap rows _r1 and _r2 of matrix \(\vec{X}\)
 
   **Call shape [`matrixc_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L20681):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_swaprows(input__x input__r input__c input__r1 input__r2)
+  audio.dsp\liquid_dsp\matrixc_swaprows(input__x input__r input__c input__r1 input__r2)
   ```
 
   **C implementation:** [matrix.inv.proto.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.inv.proto.c&lang=en#line-153)
@@ -2636,14 +2636,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixc_trans`](../../docs/core_catalog/bindings/audio.lm2#L20465)
+- [`audio.dsp\matrixc_trans`](../../docs/core_catalog/bindings/audio.lm2#L20465)
 
   Compute the in-place transpose of the matrix \(\vec{X}\)
 
   **Call shape [`matrixc_trans`](../../docs/core_catalog/bindings/audio.lm2#L20465):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_trans(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrixc_trans(input__x input__r input__c)
   ```
 
   **C implementation:** [matrix.math.proto.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-216)
@@ -2656,14 +2656,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixc_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L20532)
+- [`audio.dsp\matrixc_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L20532)
 
   Compute \(\vec{X}^T\vec{X}\) on a \(m \times n\) matrix. The result is a \(n \times n\) matrix.
 
   **Call shape [`matrixc_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L20532):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_transpose_mul(input__x input__m input__n input__xTx)
+  audio.dsp\liquid_dsp\matrixc_transpose_mul(input__x input__m input__n input__xTx)
   ```
 
   **C implementation:** [matrix.math.proto.c:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-282)
@@ -2676,14 +2676,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixc_zeros`](../../docs/core_catalog/bindings/audio.lm2#L20473)
+- [`audio.dsp\matrixc_zeros`](../../docs/core_catalog/bindings/audio.lm2#L20473)
 
   Generate the all-zeros matrix of size \(n\)
 
   **Call shape [`matrixc_zeros`](../../docs/core_catalog/bindings/audio.lm2#L20473):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_zeros(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrixc_zeros(input__x input__r input__c)
   ```
 
   **C implementation:** [matrix.base.proto.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.base.proto.c&lang=en#line-70)
@@ -2696,14 +2696,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixf_add`](../../docs/core_catalog/bindings/audio.lm2#L19035)
+- [`audio.dsp\matrixf_add`](../../docs/core_catalog/bindings/audio.lm2#L19035)
 
   Perform point-wise addition between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\). That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j}+\vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
 
   **Call shape [`matrixf_add`](../../docs/core_catalog/bindings/audio.lm2#L19035):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_add(input__x input__y input__z input__r input__c)
+  audio.dsp\liquid_dsp\matrixf_add(input__x input__y input__z input__r input__c)
   ```
 
   **C implementation:** [matrix.math.proto.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-37)
@@ -2716,14 +2716,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixf_aug`](../../docs/core_catalog/bindings/audio.lm2#L20076)
+- [`audio.dsp\matrixf_aug`](../../docs/core_catalog/bindings/audio.lm2#L20076)
 
   Augment two matrices \(\vec{X}\) and \(\vec{Y}\), storing the result in \(\vec{Z}\) NOTE: _rz = _rx = _ry, _rx = _ry, and _cz = _cx + _cy
 
   **Call shape [`matrixf_aug`](../../docs/core_catalog/bindings/audio.lm2#L20076):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_aug(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
+  audio.dsp\liquid_dsp\matrixf_aug(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
   ```
 
   **C implementation:** [matrix.math.proto.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-135)
@@ -2736,14 +2736,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixf_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L19646)
+- [`audio.dsp\matrixf_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L19646)
 
   Solve linear system of equations using conjugate gradient method.
 
   **Call shape [`matrixf_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L19646):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_cgsolve(input__A input__n input__b input__x input__opts)
+  audio.dsp\liquid_dsp\matrixf_cgsolve(input__A input__n input__b input__x input__opts)
   ```
 
   **C implementation:** [matrix.cgsolve.proto.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.cgsolve.proto.c&lang=en#line-45)
@@ -2756,14 +2756,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixf_chol`](../../docs/core_catalog/bindings/audio.lm2#L19534)
+- [`audio.dsp\matrixf_chol`](../../docs/core_catalog/bindings/audio.lm2#L19534)
 
   Compute Cholesky decomposition of a symmetric/Hermitian positive-definite matrix as \( \vec{A} = \vec{L}\vec{L}^T \)
 
   **Call shape [`matrixf_chol`](../../docs/core_catalog/bindings/audio.lm2#L19534):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_chol(input__a input__n input__l)
+  audio.dsp\liquid_dsp\matrixf_chol(input__a input__n input__l)
   ```
 
   **C implementation:** [matrix.chol.proto.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.chol.proto.c&lang=en#line-37)
@@ -2776,14 +2776,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixf_det`](../../docs/core_catalog/bindings/audio.lm2#L19835)
+- [`audio.dsp\matrixf_det`](../../docs/core_catalog/bindings/audio.lm2#L19835)
 
   Compute the determinant of a square matrix \(\vec{X}\)
 
   **Call shape [`matrixf_det`](../../docs/core_catalog/bindings/audio.lm2#L19835):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_det(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrixf_det(input__x input__r input__c)
   ```
 
   **C implementation:** [matrix.math.proto.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-189)
@@ -2796,14 +2796,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixf_div`](../../docs/core_catalog/bindings/audio.lm2#L19017)
+- [`audio.dsp\matrixf_div`](../../docs/core_catalog/bindings/audio.lm2#L19017)
 
   Solve \(\vec{X} = \vec{Y} \vec{Z}\) for \(\vec{Z}\) for square matrices of size \(n\)
 
   **Call shape [`matrixf_div`](../../docs/core_catalog/bindings/audio.lm2#L19017):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_div(input__x input__y input__z input__n)
+  audio.dsp\liquid_dsp\matrixf_div(input__x input__y input__z input__n)
   ```
 
   **C implementation:** [matrix.math.proto.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-156)
@@ -2816,14 +2816,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixf_eye`](../../docs/core_catalog/bindings/audio.lm2#L19415)
+- [`audio.dsp\matrixf_eye`](../../docs/core_catalog/bindings/audio.lm2#L19415)
 
   Generate the identity square matrix of size \(n\)
 
   **Call shape [`matrixf_eye`](../../docs/core_catalog/bindings/audio.lm2#L19415):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_eye(input__x input__n)
+  audio.dsp\liquid_dsp\matrixf_eye(input__x input__n)
   ```
 
   **C implementation:** [matrix.base.proto.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.base.proto.c&lang=en#line-47)
@@ -2836,14 +2836,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixf_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L19848)
+- [`audio.dsp\matrixf_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L19848)
 
   Perform Gauss-Jordan elimination on matrix \(\vec{X}\)
 
   **Call shape [`matrixf_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L19848):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_gjelim(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrixf_gjelim(input__x input__r input__c)
   ```
 
   **C implementation:** [matrix.inv.proto.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.inv.proto.c&lang=en#line-79)
@@ -2856,14 +2856,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixf_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L19912)
+- [`audio.dsp\matrixf_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L19912)
 
   Perform orthonormalization using the Gram-Schmidt algorithm
 
   **Call shape [`matrixf_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L19912):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_gramschmidt(input__A input__r input__c input__v)
+  audio.dsp\liquid_dsp\matrixf_gramschmidt(input__A input__r input__c input__v)
   ```
 
   **C implementation:** [matrix.gramschmidt.proto.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.gramschmidt.proto.c&lang=en#line-55)
@@ -2876,14 +2876,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixf_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L19856)
+- [`audio.dsp\matrixf_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L19856)
 
   Compute the in-place Hermitian transpose of the matrix \(\vec{X}\)
 
   **Call shape [`matrixf_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L19856):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_hermitian(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrixf_hermitian(input__x input__r input__c)
   ```
 
   **C implementation:** [matrix.math.proto.c:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-231)
@@ -2896,14 +2896,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixf_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L19927)
+- [`audio.dsp\matrixf_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L19927)
 
   Compute \(\vec{X}^H\vec{X}\) on a \(m \times n\) matrix. The result is a \(n \times n\) matrix.
 
   **Call shape [`matrixf_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L19927):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_hermitian_mul(input__x input__m input__n input__xHx)
+  audio.dsp\liquid_dsp\matrixf_hermitian_mul(input__x input__m input__n input__xHx)
   ```
 
   **C implementation:** [matrix.math.proto.c:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-349)
@@ -2916,14 +2916,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixf_inv`](../../docs/core_catalog/bindings/audio.lm2#L19864)
+- [`audio.dsp\matrixf_inv`](../../docs/core_catalog/bindings/audio.lm2#L19864)
 
   Compute the inverse of a square matrix \(\vec{X}\)
 
   **Call shape [`matrixf_inv`](../../docs/core_catalog/bindings/audio.lm2#L19864):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_inv(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrixf_inv(input__x input__r input__c)
   ```
 
   **C implementation:** [matrix.inv.proto.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.inv.proto.c&lang=en#line-29)
@@ -2936,14 +2936,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixf_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L19656)
+- [`audio.dsp\matrixf_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L19656)
 
   Solve linear system of \(n\) equations: \(\vec{A}\vec{x} = \vec{b}\)
 
   **Call shape [`matrixf_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L19656):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_linsolve(input__A input__n input__b input__x input__opts)
+  audio.dsp\liquid_dsp\matrixf_linsolve(input__A input__n input__b input__x input__opts)
   ```
 
   **C implementation:** [matrix.linsolve.proto.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.linsolve.proto.c&lang=en#line-37)
@@ -2956,14 +2956,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixf_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L20040)
+- [`audio.dsp\matrixf_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L20040)
 
   Perform L/U/P decomposition using Crout's method
 
   **Call shape [`matrixf_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L20040):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_ludecomp_crout(input__x input__rx input__cx input__l input__u input__p)
+  audio.dsp\liquid_dsp\matrixf_ludecomp_crout(input__x input__rx input__cx input__l input__u input__p)
   ```
 
   **C implementation:** [matrix.ludecomp.proto.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.ludecomp.proto.c&lang=en#line-30)
@@ -2976,14 +2976,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixf_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L20051)
+- [`audio.dsp\matrixf_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L20051)
 
   Perform L/U/P decomposition, Doolittle's method
 
   **Call shape [`matrixf_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L20051):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_ludecomp_doolittle(input__x input__rx input__cx input__l input__u input__p)
+  audio.dsp\liquid_dsp\matrixf_ludecomp_doolittle(input__x input__rx input__cx input__l input__u input__p)
   ```
 
   **C implementation:** [matrix.ludecomp.proto.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.ludecomp.proto.c&lang=en#line-85)
@@ -2996,14 +2996,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixf_mul`](../../docs/core_catalog/bindings/audio.lm2#L20091)
+- [`audio.dsp\matrixf_mul`](../../docs/core_catalog/bindings/audio.lm2#L20091)
 
   Multiply two matrices \(\vec{X}\) and \(\vec{Y}\), storing the result in \(\vec{Z}\). NOTE: _rz = _rx, _cz = _cy, and _cx = _ry
 
   **Call shape [`matrixf_mul`](../../docs/core_catalog/bindings/audio.lm2#L20091):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_mul(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
+  audio.dsp\liquid_dsp\matrixf_mul(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
   ```
 
   **C implementation:** [matrix.math.proto.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-105)
@@ -3016,14 +3016,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixf_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L19957)
+- [`audio.dsp\matrixf_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L19957)
 
   Compute \(\vec{X}\vec{X}^H\) on a \(m \times n\) matrix. The result is a \(m \times m\) matrix.
 
   **Call shape [`matrixf_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L19957):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_mul_hermitian(input__x input__m input__n input__xxH)
+  audio.dsp\liquid_dsp\matrixf_mul_hermitian(input__x input__m input__n input__xxH)
   ```
 
   **C implementation:** [matrix.math.proto.c:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-316)
@@ -3036,14 +3036,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixf_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L19972)
+- [`audio.dsp\matrixf_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L19972)
 
   Compute \(\vec{X}\vec{X}^T\) on a \(m \times n\) matrix. The result is a \(m \times m\) matrix.
 
   **Call shape [`matrixf_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L19972):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_mul_transpose(input__x input__m input__n input__xxT)
+  audio.dsp\liquid_dsp\matrixf_mul_transpose(input__x input__m input__n input__xxT)
   ```
 
   **C implementation:** [matrix.math.proto.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-248)
@@ -3056,14 +3056,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixf_ones`](../../docs/core_catalog/bindings/audio.lm2#L19872)
+- [`audio.dsp\matrixf_ones`](../../docs/core_catalog/bindings/audio.lm2#L19872)
 
   Generate the all-ones matrix of size \(n\)
 
   **Call shape [`matrixf_ones`](../../docs/core_catalog/bindings/audio.lm2#L19872):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_ones(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrixf_ones(input__x input__r input__c)
   ```
 
   **C implementation:** [matrix.base.proto.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.base.proto.c&lang=en#line-59)
@@ -3076,14 +3076,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixf_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L19047)
+- [`audio.dsp\matrixf_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L19047)
 
   Perform point-wise division between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j}/\vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
 
   **Call shape [`matrixf_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L19047):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_pdiv(input__x input__y input__z input__r input__c)
+  audio.dsp\liquid_dsp\matrixf_pdiv(input__x input__y input__z input__r input__c)
   ```
 
   **C implementation:** [matrix.math.proto.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-91)
@@ -3096,14 +3096,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixf_pivot`](../../docs/core_catalog/bindings/audio.lm2#L20107)
+- [`audio.dsp\matrixf_pivot`](../../docs/core_catalog/bindings/audio.lm2#L20107)
 
   Pivot on element \(\vec{X}_{i,j}\)
 
   **Call shape [`matrixf_pivot`](../../docs/core_catalog/bindings/audio.lm2#L20107):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_pivot(input__x input__r input__c input__i input__j)
+  audio.dsp\liquid_dsp\matrixf_pivot(input__x input__r input__c input__i input__j)
   ```
 
   **C implementation:** [matrix.inv.proto.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.inv.proto.c&lang=en#line-125)
@@ -3116,14 +3116,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixf_pmul`](../../docs/core_catalog/bindings/audio.lm2#L19059)
+- [`audio.dsp\matrixf_pmul`](../../docs/core_catalog/bindings/audio.lm2#L19059)
 
   Perform point-wise multiplication between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j} \vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
 
   **Call shape [`matrixf_pmul`](../../docs/core_catalog/bindings/audio.lm2#L19059):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_pmul(input__x input__y input__z input__r input__c)
+  audio.dsp\liquid_dsp\matrixf_pmul(input__x input__y input__z input__r input__c)
   ```
 
   **C implementation:** [matrix.math.proto.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-73)
@@ -3136,14 +3136,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixf_print`](../../docs/core_catalog/bindings/audio.lm2#L19880)
+- [`audio.dsp\matrixf_print`](../../docs/core_catalog/bindings/audio.lm2#L19880)
 
   Print array as matrix to stdout
 
   **Call shape [`matrixf_print`](../../docs/core_catalog/bindings/audio.lm2#L19880):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_print(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrixf_print(input__x input__r input__c)
   ```
 
   **C implementation:** [matrix.base.proto.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.base.proto.c&lang=en#line-31)
@@ -3156,14 +3156,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixf_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L19991)
+- [`audio.dsp\matrixf_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L19991)
 
   Perform Q/R decomposition using the Gram-Schmidt algorithm such that \( \vec{A} = \vec{Q} \vec{R} \) and \( \vec{Q}^T \vec{Q} = \vec{I}_n \) and \(\vec{R\}\) is a diagonal \(m \times m\) matrix NOTE: all matrices are square
 
   **Call shape [`matrixf_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L19991):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_qrdecomp_gramschmidt(input__a input__m input__n input__q input__r)
+  audio.dsp\liquid_dsp\matrixf_qrdecomp_gramschmidt(input__a input__m input__n input__q input__r)
   ```
 
   **C implementation:** [matrix.qrdecomp.proto.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.qrdecomp.proto.c&lang=en#line-33)
@@ -3176,14 +3176,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixf_sub`](../../docs/core_catalog/bindings/audio.lm2#L19071)
+- [`audio.dsp\matrixf_sub`](../../docs/core_catalog/bindings/audio.lm2#L19071)
 
   Perform point-wise subtraction between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j}-\vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
 
   **Call shape [`matrixf_sub`](../../docs/core_catalog/bindings/audio.lm2#L19071):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_sub(input__x input__y input__z input__r input__c)
+  audio.dsp\liquid_dsp\matrixf_sub(input__x input__y input__z input__r input__c)
   ```
 
   **C implementation:** [matrix.math.proto.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-55)
@@ -3196,14 +3196,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixf_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L20122)
+- [`audio.dsp\matrixf_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L20122)
 
   Swap rows _r1 and _r2 of matrix \(\vec{X}\)
 
   **Call shape [`matrixf_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L20122):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_swaprows(input__x input__r input__c input__r1 input__r2)
+  audio.dsp\liquid_dsp\matrixf_swaprows(input__x input__r input__c input__r1 input__r2)
   ```
 
   **C implementation:** [matrix.inv.proto.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.inv.proto.c&lang=en#line-153)
@@ -3216,14 +3216,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixf_trans`](../../docs/core_catalog/bindings/audio.lm2#L19888)
+- [`audio.dsp\matrixf_trans`](../../docs/core_catalog/bindings/audio.lm2#L19888)
 
   Compute the in-place transpose of the matrix \(\vec{X}\)
 
   **Call shape [`matrixf_trans`](../../docs/core_catalog/bindings/audio.lm2#L19888):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_trans(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrixf_trans(input__x input__r input__c)
   ```
 
   **C implementation:** [matrix.math.proto.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-216)
@@ -3236,14 +3236,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixf_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L19942)
+- [`audio.dsp\matrixf_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L19942)
 
   Compute \(\vec{X}^T\vec{X}\) on a \(m \times n\) matrix. The result is a \(n \times n\) matrix.
 
   **Call shape [`matrixf_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L19942):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_transpose_mul(input__x input__m input__n input__xTx)
+  audio.dsp\liquid_dsp\matrixf_transpose_mul(input__x input__m input__n input__xTx)
   ```
 
   **C implementation:** [matrix.math.proto.c:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-282)
@@ -3256,14 +3256,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixf_zeros`](../../docs/core_catalog/bindings/audio.lm2#L19896)
+- [`audio.dsp\matrixf_zeros`](../../docs/core_catalog/bindings/audio.lm2#L19896)
 
   Generate the all-zeros matrix of size \(n\)
 
   **Call shape [`matrixf_zeros`](../../docs/core_catalog/bindings/audio.lm2#L19896):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_zeros(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrixf_zeros(input__x input__r input__c)
   ```
 
   **C implementation:** [matrix.base.proto.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.base.proto.c&lang=en#line-70)
@@ -3286,14 +3286,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 | `_A`, `_b`, `_n`, `_opts` | Coefficients of an order-`_n` square system, right-hand side and solver options. |
 | `_l`, `_u`, `_p` | Output lower/upper triangular factors and decomposition permutation. |
 
-- [`audio\dsp\matrixcf_add`](../../docs/core_catalog/bindings/audio.lm2#L20728)
+- [`audio.dsp\matrixcf_add`](../../docs/core_catalog/bindings/audio.lm2#L20728)
 
   Perform point-wise addition between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\). That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j}+\vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
 
   **Call shape [`matrixcf_add`](../../docs/core_catalog/bindings/audio.lm2#L20728):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_add(input__x input__y input__z input__r input__c)
+  audio.dsp\liquid_dsp\matrixcf_add(input__x input__y input__z input__r input__c)
   ```
 
   **C implementation:** [matrix.math.proto.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-37)
@@ -3306,14 +3306,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixcf_aug`](../../docs/core_catalog/bindings/audio.lm2#L21718)
+- [`audio.dsp\matrixcf_aug`](../../docs/core_catalog/bindings/audio.lm2#L21718)
 
   Augment two matrices \(\vec{X}\) and \(\vec{Y}\), storing the result in \(\vec{Z}\) NOTE: _rz = _rx = _ry, _rx = _ry, and _cz = _cx + _cy
 
   **Call shape [`matrixcf_aug`](../../docs/core_catalog/bindings/audio.lm2#L21718):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_aug(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
+  audio.dsp\liquid_dsp\matrixcf_aug(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
   ```
 
   **C implementation:** [matrix.math.proto.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-135)
@@ -3326,14 +3326,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixcf_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L21383)
+- [`audio.dsp\matrixcf_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L21383)
 
   Solve linear system of equations using conjugate gradient method.
 
   **Call shape [`matrixcf_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L21383):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_cgsolve(input__A input__n input__b input__x input__opts)
+  audio.dsp\liquid_dsp\matrixcf_cgsolve(input__A input__n input__b input__x input__opts)
   ```
 
   **C implementation:** [matrix.cgsolve.proto.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.cgsolve.proto.c&lang=en#line-45)
@@ -3346,14 +3346,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixcf_chol`](../../docs/core_catalog/bindings/audio.lm2#L21307)
+- [`audio.dsp\matrixcf_chol`](../../docs/core_catalog/bindings/audio.lm2#L21307)
 
   Compute Cholesky decomposition of a symmetric/Hermitian positive-definite matrix as \( \vec{A} = \vec{L}\vec{L}^T \)
 
   **Call shape [`matrixcf_chol`](../../docs/core_catalog/bindings/audio.lm2#L21307):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_chol(input__a input__n input__l)
+  audio.dsp\liquid_dsp\matrixcf_chol(input__a input__n input__l)
   ```
 
   **C implementation:** [matrix.chol.proto.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.chol.proto.c&lang=en#line-37)
@@ -3366,14 +3366,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixcf_det`](../../docs/core_catalog/bindings/audio.lm2#L21569)
+- [`audio.dsp\matrixcf_det`](../../docs/core_catalog/bindings/audio.lm2#L21569)
 
   Compute the determinant of a square matrix \(\vec{X}\)
 
   **Call shape [`matrixcf_det`](../../docs/core_catalog/bindings/audio.lm2#L21569):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_det(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrixcf_det(input__x input__r input__c)
   ```
 
   **C implementation:** [matrix.math.proto.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-189)
@@ -3386,14 +3386,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixcf_div`](../../docs/core_catalog/bindings/audio.lm2#L20779)
+- [`audio.dsp\matrixcf_div`](../../docs/core_catalog/bindings/audio.lm2#L20779)
 
   Solve \(\vec{X} = \vec{Y} \vec{Z}\) for \(\vec{Z}\) for square matrices of size \(n\)
 
   **Call shape [`matrixcf_div`](../../docs/core_catalog/bindings/audio.lm2#L20779):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_div(input__x input__y input__z input__n)
+  audio.dsp\liquid_dsp\matrixcf_div(input__x input__y input__z input__n)
   ```
 
   **C implementation:** [matrix.math.proto.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-156)
@@ -3406,14 +3406,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixcf_eye`](../../docs/core_catalog/bindings/audio.lm2#L21113)
+- [`audio.dsp\matrixcf_eye`](../../docs/core_catalog/bindings/audio.lm2#L21113)
 
   Generate the identity square matrix of size \(n\)
 
   **Call shape [`matrixcf_eye`](../../docs/core_catalog/bindings/audio.lm2#L21113):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_eye(input__x input__n)
+  audio.dsp\liquid_dsp\matrixcf_eye(input__x input__n)
   ```
 
   **C implementation:** [matrix.base.proto.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.base.proto.c&lang=en#line-47)
@@ -3426,14 +3426,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixcf_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L21508)
+- [`audio.dsp\matrixcf_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L21508)
 
   Perform Gauss-Jordan elimination on matrix \(\vec{X}\)
 
   **Call shape [`matrixcf_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L21508):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_gjelim(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrixcf_gjelim(input__x input__r input__c)
   ```
 
   **C implementation:** [matrix.inv.proto.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.inv.proto.c&lang=en#line-79)
@@ -3446,14 +3446,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixcf_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L21585)
+- [`audio.dsp\matrixcf_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L21585)
 
   Perform orthonormalization using the Gram-Schmidt algorithm
 
   **Call shape [`matrixcf_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L21585):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_gramschmidt(input__A input__r input__c input__v)
+  audio.dsp\liquid_dsp\matrixcf_gramschmidt(input__A input__r input__c input__v)
   ```
 
   **C implementation:** [matrix.gramschmidt.proto.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.gramschmidt.proto.c&lang=en#line-55)
@@ -3466,14 +3466,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixcf_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L21516)
+- [`audio.dsp\matrixcf_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L21516)
 
   Compute the in-place Hermitian transpose of the matrix \(\vec{X}\)
 
   **Call shape [`matrixcf_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L21516):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_hermitian(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrixcf_hermitian(input__x input__r input__c)
   ```
 
   **C implementation:** [matrix.math.proto.c:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-231)
@@ -3486,14 +3486,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixcf_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L21600)
+- [`audio.dsp\matrixcf_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L21600)
 
   Compute \(\vec{X}^H\vec{X}\) on a \(m \times n\) matrix. The result is a \(n \times n\) matrix.
 
   **Call shape [`matrixcf_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L21600):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_hermitian_mul(input__x input__m input__n input__xHx)
+  audio.dsp\liquid_dsp\matrixcf_hermitian_mul(input__x input__m input__n input__xHx)
   ```
 
   **C implementation:** [matrix.math.proto.c:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-349)
@@ -3506,14 +3506,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixcf_inv`](../../docs/core_catalog/bindings/audio.lm2#L21524)
+- [`audio.dsp\matrixcf_inv`](../../docs/core_catalog/bindings/audio.lm2#L21524)
 
   Compute the inverse of a square matrix \(\vec{X}\)
 
   **Call shape [`matrixcf_inv`](../../docs/core_catalog/bindings/audio.lm2#L21524):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_inv(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrixcf_inv(input__x input__r input__c)
   ```
 
   **C implementation:** [matrix.inv.proto.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.inv.proto.c&lang=en#line-29)
@@ -3526,14 +3526,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixcf_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L21393)
+- [`audio.dsp\matrixcf_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L21393)
 
   Solve linear system of \(n\) equations: \(\vec{A}\vec{x} = \vec{b}\)
 
   **Call shape [`matrixcf_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L21393):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_linsolve(input__A input__n input__b input__x input__opts)
+  audio.dsp\liquid_dsp\matrixcf_linsolve(input__A input__n input__b input__x input__opts)
   ```
 
   **C implementation:** [matrix.linsolve.proto.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.linsolve.proto.c&lang=en#line-37)
@@ -3546,14 +3546,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixcf_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L21682)
+- [`audio.dsp\matrixcf_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L21682)
 
   Perform L/U/P decomposition using Crout's method
 
   **Call shape [`matrixcf_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L21682):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_ludecomp_crout(input__x input__rx input__cx input__l input__u input__p)
+  audio.dsp\liquid_dsp\matrixcf_ludecomp_crout(input__x input__rx input__cx input__l input__u input__p)
   ```
 
   **C implementation:** [matrix.ludecomp.proto.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.ludecomp.proto.c&lang=en#line-30)
@@ -3566,14 +3566,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixcf_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L21693)
+- [`audio.dsp\matrixcf_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L21693)
 
   Perform L/U/P decomposition, Doolittle's method
 
   **Call shape [`matrixcf_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L21693):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_ludecomp_doolittle(input__x input__rx input__cx input__l input__u input__p)
+  audio.dsp\liquid_dsp\matrixcf_ludecomp_doolittle(input__x input__rx input__cx input__l input__u input__p)
   ```
 
   **C implementation:** [matrix.ludecomp.proto.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.ludecomp.proto.c&lang=en#line-85)
@@ -3586,14 +3586,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixcf_mul`](../../docs/core_catalog/bindings/audio.lm2#L21733)
+- [`audio.dsp\matrixcf_mul`](../../docs/core_catalog/bindings/audio.lm2#L21733)
 
   Multiply two matrices \(\vec{X}\) and \(\vec{Y}\), storing the result in \(\vec{Z}\). NOTE: _rz = _rx, _cz = _cy, and _cx = _ry
 
   **Call shape [`matrixcf_mul`](../../docs/core_catalog/bindings/audio.lm2#L21733):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_mul(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
+  audio.dsp\liquid_dsp\matrixcf_mul(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
   ```
 
   **C implementation:** [matrix.math.proto.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-105)
@@ -3606,14 +3606,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixcf_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L21630)
+- [`audio.dsp\matrixcf_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L21630)
 
   Compute \(\vec{X}\vec{X}^H\) on a \(m \times n\) matrix. The result is a \(m \times m\) matrix.
 
   **Call shape [`matrixcf_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L21630):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_mul_hermitian(input__x input__m input__n input__xxH)
+  audio.dsp\liquid_dsp\matrixcf_mul_hermitian(input__x input__m input__n input__xxH)
   ```
 
   **C implementation:** [matrix.math.proto.c:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-316)
@@ -3626,14 +3626,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixcf_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L21645)
+- [`audio.dsp\matrixcf_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L21645)
 
   Compute \(\vec{X}\vec{X}^T\) on a \(m \times n\) matrix. The result is a \(m \times m\) matrix.
 
   **Call shape [`matrixcf_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L21645):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_mul_transpose(input__x input__m input__n input__xxT)
+  audio.dsp\liquid_dsp\matrixcf_mul_transpose(input__x input__m input__n input__xxT)
   ```
 
   **C implementation:** [matrix.math.proto.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-248)
@@ -3646,14 +3646,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixcf_ones`](../../docs/core_catalog/bindings/audio.lm2#L21532)
+- [`audio.dsp\matrixcf_ones`](../../docs/core_catalog/bindings/audio.lm2#L21532)
 
   Generate the all-ones matrix of size \(n\)
 
   **Call shape [`matrixcf_ones`](../../docs/core_catalog/bindings/audio.lm2#L21532):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_ones(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrixcf_ones(input__x input__r input__c)
   ```
 
   **C implementation:** [matrix.base.proto.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.base.proto.c&lang=en#line-59)
@@ -3666,14 +3666,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixcf_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L20740)
+- [`audio.dsp\matrixcf_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L20740)
 
   Perform point-wise division between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j}/\vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
 
   **Call shape [`matrixcf_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L20740):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_pdiv(input__x input__y input__z input__r input__c)
+  audio.dsp\liquid_dsp\matrixcf_pdiv(input__x input__y input__z input__r input__c)
   ```
 
   **C implementation:** [matrix.math.proto.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-91)
@@ -3686,14 +3686,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixcf_pivot`](../../docs/core_catalog/bindings/audio.lm2#L21749)
+- [`audio.dsp\matrixcf_pivot`](../../docs/core_catalog/bindings/audio.lm2#L21749)
 
   Pivot on element \(\vec{X}_{i,j}\)
 
   **Call shape [`matrixcf_pivot`](../../docs/core_catalog/bindings/audio.lm2#L21749):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_pivot(input__x input__r input__c input__i input__j)
+  audio.dsp\liquid_dsp\matrixcf_pivot(input__x input__r input__c input__i input__j)
   ```
 
   **C implementation:** [matrix.inv.proto.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.inv.proto.c&lang=en#line-125)
@@ -3706,14 +3706,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixcf_pmul`](../../docs/core_catalog/bindings/audio.lm2#L20752)
+- [`audio.dsp\matrixcf_pmul`](../../docs/core_catalog/bindings/audio.lm2#L20752)
 
   Perform point-wise multiplication between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j} \vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
 
   **Call shape [`matrixcf_pmul`](../../docs/core_catalog/bindings/audio.lm2#L20752):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_pmul(input__x input__y input__z input__r input__c)
+  audio.dsp\liquid_dsp\matrixcf_pmul(input__x input__y input__z input__r input__c)
   ```
 
   **C implementation:** [matrix.math.proto.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-73)
@@ -3726,14 +3726,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixcf_print`](../../docs/core_catalog/bindings/audio.lm2#L21540)
+- [`audio.dsp\matrixcf_print`](../../docs/core_catalog/bindings/audio.lm2#L21540)
 
   Print array as matrix to stdout
 
   **Call shape [`matrixcf_print`](../../docs/core_catalog/bindings/audio.lm2#L21540):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_print(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrixcf_print(input__x input__r input__c)
   ```
 
   **C implementation:** [matrix.base.proto.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.base.proto.c&lang=en#line-31)
@@ -3746,14 +3746,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixcf_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L21664)
+- [`audio.dsp\matrixcf_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L21664)
 
   Perform Q/R decomposition using the Gram-Schmidt algorithm such that \( \vec{A} = \vec{Q} \vec{R} \) and \( \vec{Q}^T \vec{Q} = \vec{I}_n \) and \(\vec{R\}\) is a diagonal \(m \times m\) matrix NOTE: all matrices are square
 
   **Call shape [`matrixcf_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L21664):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_qrdecomp_gramschmidt(input__a input__m input__n input__q input__r)
+  audio.dsp\liquid_dsp\matrixcf_qrdecomp_gramschmidt(input__a input__m input__n input__q input__r)
   ```
 
   **C implementation:** [matrix.qrdecomp.proto.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.qrdecomp.proto.c&lang=en#line-33)
@@ -3766,14 +3766,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixcf_sub`](../../docs/core_catalog/bindings/audio.lm2#L20764)
+- [`audio.dsp\matrixcf_sub`](../../docs/core_catalog/bindings/audio.lm2#L20764)
 
   Perform point-wise subtraction between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j}-\vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
 
   **Call shape [`matrixcf_sub`](../../docs/core_catalog/bindings/audio.lm2#L20764):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_sub(input__x input__y input__z input__r input__c)
+  audio.dsp\liquid_dsp\matrixcf_sub(input__x input__y input__z input__r input__c)
   ```
 
   **C implementation:** [matrix.math.proto.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-55)
@@ -3786,14 +3786,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixcf_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L21764)
+- [`audio.dsp\matrixcf_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L21764)
 
   Swap rows _r1 and _r2 of matrix \(\vec{X}\)
 
   **Call shape [`matrixcf_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L21764):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_swaprows(input__x input__r input__c input__r1 input__r2)
+  audio.dsp\liquid_dsp\matrixcf_swaprows(input__x input__r input__c input__r1 input__r2)
   ```
 
   <a id="worked-capi_285a09891566887a"></a>
@@ -3803,7 +3803,7 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   ```lm2
   uint: rows := 3, columns := 2
-  status :int audio\dsp\liquid_dsp\matrixcf_swaprows(samples rows columns 0 2)
+  status :int audio.dsp\liquid_dsp\matrixcf_swaprows(samples rows columns 0 2)
   ```
 
   Row numbers start at zero. Swapping rows 0 and 2 leaves the middle row intact. Zero in `status` means success.
@@ -3818,14 +3818,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixcf_trans`](../../docs/core_catalog/bindings/audio.lm2#L21548)
+- [`audio.dsp\matrixcf_trans`](../../docs/core_catalog/bindings/audio.lm2#L21548)
 
   Compute the in-place transpose of the matrix \(\vec{X}\)
 
   **Call shape [`matrixcf_trans`](../../docs/core_catalog/bindings/audio.lm2#L21548):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_trans(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrixcf_trans(input__x input__r input__c)
   ```
 
   **C implementation:** [matrix.math.proto.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-216)
@@ -3838,14 +3838,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixcf_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L21615)
+- [`audio.dsp\matrixcf_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L21615)
 
   Compute \(\vec{X}^T\vec{X}\) on a \(m \times n\) matrix. The result is a \(n \times n\) matrix.
 
   **Call shape [`matrixcf_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L21615):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_transpose_mul(input__x input__m input__n input__xTx)
+  audio.dsp\liquid_dsp\matrixcf_transpose_mul(input__x input__m input__n input__xTx)
   ```
 
   **C implementation:** [matrix.math.proto.c:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=en#line-282)
@@ -3858,14 +3858,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\matrixcf_zeros`](../../docs/core_catalog/bindings/audio.lm2#L21556)
+- [`audio.dsp\matrixcf_zeros`](../../docs/core_catalog/bindings/audio.lm2#L21556)
 
   Generate the all-zeros matrix of size \(n\)
 
   **Call shape [`matrixcf_zeros`](../../docs/core_catalog/bindings/audio.lm2#L21556):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_zeros(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrixcf_zeros(input__x input__r input__c)
   ```
 
   **C implementation:** [matrix.base.proto.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.base.proto.c&lang=en#line-70)
@@ -3888,14 +3888,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 | `_w`, `_roots` | Barycentric weights or output array of `_k−1` roots. |
 | `_a`, `_b`, `_c`, `_order_a`, `_order_b` | Polynomial factors with specified orders and the result coefficient array. |
 
-- [`audio\dsp\poly_findroots`](../../docs/core_catalog/bindings/audio.lm2#L18704)
+- [`audio.dsp\poly_findroots`](../../docs/core_catalog/bindings/audio.lm2#L18704)
 
   Find the complex roots of a polynomial. _p : polynomial coefficients, [size: _n x 1] _k : polynomial length
 
   **Call shape [`poly_findroots`](../../docs/core_catalog/bindings/audio.lm2#L18704):**
 
   ```lm2
-  audio\dsp\liquid_dsp\poly_findroots(input__poly input__n input__roots)
+  audio.dsp\liquid_dsp\poly_findroots(input__poly input__n input__roots)
   ```
 
   **C implementation:** [poly.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.c&lang=en#line-51)
@@ -3908,7 +3908,7 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\poly_findroots_bairstow`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_809342120ac699ce)
+- [`audio.dsp\poly_findroots_bairstow`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_809342120ac699ce)
 
   Find the complex roots of the polynomial using Bairstow's method.
 
@@ -3922,14 +3922,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\poly_fit`](../../docs/core_catalog/bindings/audio.lm2#L18566)
+- [`audio.dsp\poly_fit`](../../docs/core_catalog/bindings/audio.lm2#L18566)
 
   Perform least-squares polynomial fit on data set
 
   **Call shape [`poly_fit`](../../docs/core_catalog/bindings/audio.lm2#L18566):**
 
   ```lm2
-  audio\dsp\liquid_dsp\poly_fit(input__x input__y input__n input__p input__k)
+  audio.dsp\liquid_dsp\poly_fit(input__x input__y input__n input__p input__k)
   ```
 
   **C implementation:** [poly.common.proto.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.common.proto.c&lang=en#line-46)
@@ -3942,14 +3942,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\poly_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L18548)
+- [`audio.dsp\poly_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L18548)
 
   Perform Lagrange polynomial exact fit on data set
 
   **Call shape [`poly_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L18548):**
 
   ```lm2
-  audio\dsp\liquid_dsp\poly_fit_lagrange(input__x input__y input__n input__p)
+  audio.dsp\liquid_dsp\poly_fit_lagrange(input__x input__y input__n input__p)
   ```
 
   **C implementation:** [poly.lagrange.proto.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.lagrange.proto.c&lang=en#line-31)
@@ -3962,14 +3962,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\poly_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L18640)
+- [`audio.dsp\poly_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L18640)
 
   Compute Lagrange polynomial fit in the barycentric form.
 
   **Call shape [`poly_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L18640):**
 
   ```lm2
-  audio\dsp\liquid_dsp\poly_fit_lagrange_barycentric(input__x input__n input__w)
+  audio.dsp\liquid_dsp\poly_fit_lagrange_barycentric(input__x input__n input__w)
   ```
 
   **C implementation:** [poly.lagrange.proto.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.lagrange.proto.c&lang=en#line-104)
@@ -3982,14 +3982,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\poly_mul`](../../docs/core_catalog/bindings/audio.lm2#L18689)
+- [`audio.dsp\poly_mul`](../../docs/core_catalog/bindings/audio.lm2#L18689)
 
   Expand the multiplication of two polynomials \( (a[0] + a[1]x + a[2]x^2 + ...) (b[0] + b[1]x + b[2]x^2 + ...) \) as \( c[0] + c[1]x + c[2]x^2 + ... + c[n]x^n \) where order(c) = order(a) + order(b) + 1 and therefore length(c) = length(a) + length(b) - 1
 
   **Call shape [`poly_mul`](../../docs/core_catalog/bindings/audio.lm2#L18689):**
 
   ```lm2
-  audio\dsp\liquid_dsp\poly_mul(input__a input__order_a input__b input__order_b input__c)
+  audio.dsp\liquid_dsp\poly_mul(input__a input__order_a input__b input__order_b input__c)
   ```
 
   **C implementation:** [poly.expand.proto.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.expand.proto.c&lang=en#line-227)
@@ -4002,14 +4002,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\poly_val`](../../docs/core_catalog/bindings/audio.lm2#L18594)
+- [`audio.dsp\poly_val`](../../docs/core_catalog/bindings/audio.lm2#L18594)
 
   Evaluate polynomial _p at value _x
 
   **Call shape [`poly_val`](../../docs/core_catalog/bindings/audio.lm2#L18594):**
 
   ```lm2
-  audio\dsp\liquid_dsp\poly_val(input__p input__k input__x)
+  audio.dsp\liquid_dsp\poly_val(input__p input__k input__x)
   ```
 
   <a id="worked-capi_43017aeaa47925be"></a>
@@ -4019,7 +4019,7 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   ```lm2
   double:
-      observed := audio\dsp\liquid_dsp\poly_val(_p _k _x)
+      observed := audio.dsp\liquid_dsp\poly_val(_p _k _x)
       difference := observed - reference
   ```
 
@@ -4035,14 +4035,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\poly_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L18431)
+- [`audio.dsp\poly_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L18431)
 
   Perform Lagrange polynomial interpolation using the barycentric form of the weights.
 
   **Call shape [`poly_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L18431):**
 
   ```lm2
-  audio\dsp\liquid_dsp\poly_val_lagrange_barycentric(input__x input__y input__w input__x0 input__n)
+  audio.dsp\liquid_dsp\poly_val_lagrange_barycentric(input__x input__y input__w input__x0 input__n)
   ```
 
   **C implementation:** [poly.lagrange.proto.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.lagrange.proto.c&lang=en#line-129)
@@ -4055,14 +4055,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\polyc_findroots`](../../docs/core_catalog/bindings/audio.lm2#L20332)
+- [`audio.dsp\polyc_findroots`](../../docs/core_catalog/bindings/audio.lm2#L20332)
 
   Find the complex roots of a polynomial. _p : polynomial coefficients, [size: _n x 1] _k : polynomial length
 
   **Call shape [`polyc_findroots`](../../docs/core_catalog/bindings/audio.lm2#L20332):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyc_findroots(input__poly input__n input__roots)
+  audio.dsp\liquid_dsp\polyc_findroots(input__poly input__n input__roots)
   ```
 
   **C implementation:** [polyc.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpolyc.c&lang=en#line-51)
@@ -4075,7 +4075,7 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\polyc_findroots_bairstow`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9dc111f7a461d871)
+- [`audio.dsp\polyc_findroots_bairstow`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9dc111f7a461d871)
 
   Find the complex roots of the polynomial using Bairstow's method.
 
@@ -4089,14 +4089,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\polyc_fit`](../../docs/core_catalog/bindings/audio.lm2#L20242)
+- [`audio.dsp\polyc_fit`](../../docs/core_catalog/bindings/audio.lm2#L20242)
 
   Perform least-squares polynomial fit on data set
 
   **Call shape [`polyc_fit`](../../docs/core_catalog/bindings/audio.lm2#L20242):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyc_fit(input__x input__y input__n input__p input__k)
+  audio.dsp\liquid_dsp\polyc_fit(input__x input__y input__n input__p input__k)
   ```
 
   **C implementation:** [poly.common.proto.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.common.proto.c&lang=en#line-46)
@@ -4109,14 +4109,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\polyc_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L20274)
+- [`audio.dsp\polyc_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L20274)
 
   Perform Lagrange polynomial exact fit on data set
 
   **Call shape [`polyc_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L20274):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyc_fit_lagrange(input__x input__y input__n input__p)
+  audio.dsp\liquid_dsp\polyc_fit_lagrange(input__x input__y input__n input__p)
   ```
 
   **C implementation:** [poly.lagrange.proto.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.lagrange.proto.c&lang=en#line-31)
@@ -4129,14 +4129,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\polyc_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L20362)
+- [`audio.dsp\polyc_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L20362)
 
   Compute Lagrange polynomial fit in the barycentric form.
 
   **Call shape [`polyc_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L20362):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyc_fit_lagrange_barycentric(input__x input__n input__w)
+  audio.dsp\liquid_dsp\polyc_fit_lagrange_barycentric(input__x input__n input__w)
   ```
 
   **C implementation:** [poly.lagrange.proto.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.lagrange.proto.c&lang=en#line-104)
@@ -4149,14 +4149,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\polyc_mul`](../../docs/core_catalog/bindings/audio.lm2#L20411)
+- [`audio.dsp\polyc_mul`](../../docs/core_catalog/bindings/audio.lm2#L20411)
 
   Expand the multiplication of two polynomials \( (a[0] + a[1]x + a[2]x^2 + ...) (b[0] + b[1]x + b[2]x^2 + ...) \) as \( c[0] + c[1]x + c[2]x^2 + ... + c[n]x^n \) where order(c) = order(a) + order(b) + 1 and therefore length(c) = length(a) + length(b) - 1
 
   **Call shape [`polyc_mul`](../../docs/core_catalog/bindings/audio.lm2#L20411):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyc_mul(input__a input__order_a input__b input__order_b input__c)
+  audio.dsp\liquid_dsp\polyc_mul(input__a input__order_a input__b input__order_b input__c)
   ```
 
   **C implementation:** [poly.expand.proto.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.expand.proto.c&lang=en#line-227)
@@ -4169,14 +4169,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\polyc_val`](../../docs/core_catalog/bindings/audio.lm2#L20302)
+- [`audio.dsp\polyc_val`](../../docs/core_catalog/bindings/audio.lm2#L20302)
 
   Evaluate polynomial _p at value _x
 
   **Call shape [`polyc_val`](../../docs/core_catalog/bindings/audio.lm2#L20302):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyc_val(input__p input__k input__x)
+  audio.dsp\liquid_dsp\polyc_val(input__p input__k input__x)
   ```
 
   **C implementation:** [poly.common.proto.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.common.proto.c&lang=en#line-34)
@@ -4189,14 +4189,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\polyc_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L20139)
+- [`audio.dsp\polyc_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L20139)
 
   Perform Lagrange polynomial interpolation using the barycentric form of the weights.
 
   **Call shape [`polyc_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L20139):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyc_val_lagrange_barycentric(input__x input__y input__w input__x0 input__n)
+  audio.dsp\liquid_dsp\polyc_val_lagrange_barycentric(input__x input__y input__w input__x0 input__n)
   ```
 
   **C implementation:** [poly.lagrange.proto.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.lagrange.proto.c&lang=en#line-129)
@@ -4209,14 +4209,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\polycf_findroots`](../../docs/core_catalog/bindings/audio.lm2#L21321)
+- [`audio.dsp\polycf_findroots`](../../docs/core_catalog/bindings/audio.lm2#L21321)
 
   Find the complex roots of a polynomial. _p : polynomial coefficients, [size: _n x 1] _k : polynomial length
 
   **Call shape [`polycf_findroots`](../../docs/core_catalog/bindings/audio.lm2#L21321):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polycf_findroots(input__poly input__n input__roots)
+  audio.dsp\liquid_dsp\polycf_findroots(input__poly input__n input__roots)
   ```
 
   **C implementation:** [polycf.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpolycf.c&lang=en#line-51)
@@ -4229,7 +4229,7 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\polycf_findroots_bairstow`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_117a5fcd194c62d6)
+- [`audio.dsp\polycf_findroots_bairstow`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_117a5fcd194c62d6)
 
   Find the complex roots of the polynomial using Bairstow's method.
 
@@ -4243,14 +4243,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\polycf_fit`](../../docs/core_catalog/bindings/audio.lm2#L20893)
+- [`audio.dsp\polycf_fit`](../../docs/core_catalog/bindings/audio.lm2#L20893)
 
   Perform least-squares polynomial fit on data set
 
   **Call shape [`polycf_fit`](../../docs/core_catalog/bindings/audio.lm2#L20893):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polycf_fit(input__x input__y input__n input__p input__k)
+  audio.dsp\liquid_dsp\polycf_fit(input__x input__y input__n input__p input__k)
   ```
 
   **C implementation:** [poly.common.proto.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.common.proto.c&lang=en#line-46)
@@ -4263,14 +4263,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\polycf_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L20952)
+- [`audio.dsp\polycf_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L20952)
 
   Perform Lagrange polynomial exact fit on data set
 
   **Call shape [`polycf_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L20952):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polycf_fit_lagrange(input__x input__y input__n input__p)
+  audio.dsp\liquid_dsp\polycf_fit_lagrange(input__x input__y input__n input__p)
   ```
 
   **C implementation:** [poly.lagrange.proto.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.lagrange.proto.c&lang=en#line-31)
@@ -4283,14 +4283,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\polycf_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L21351)
+- [`audio.dsp\polycf_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L21351)
 
   Compute Lagrange polynomial fit in the barycentric form.
 
   **Call shape [`polycf_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L21351):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polycf_fit_lagrange_barycentric(input__x input__n input__w)
+  audio.dsp\liquid_dsp\polycf_fit_lagrange_barycentric(input__x input__n input__w)
   ```
 
   **C implementation:** [poly.lagrange.proto.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.lagrange.proto.c&lang=en#line-104)
@@ -4303,14 +4303,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\polycf_mul`](../../docs/core_catalog/bindings/audio.lm2#L21481)
+- [`audio.dsp\polycf_mul`](../../docs/core_catalog/bindings/audio.lm2#L21481)
 
   Expand the multiplication of two polynomials \( (a[0] + a[1]x + a[2]x^2 + ...) (b[0] + b[1]x + b[2]x^2 + ...) \) as \( c[0] + c[1]x + c[2]x^2 + ... + c[n]x^n \) where order(c) = order(a) + order(b) + 1 and therefore length(c) = length(a) + length(b) - 1
 
   **Call shape [`polycf_mul`](../../docs/core_catalog/bindings/audio.lm2#L21481):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polycf_mul(input__a input__order_a input__b input__order_b input__c)
+  audio.dsp\liquid_dsp\polycf_mul(input__a input__order_a input__b input__order_b input__c)
   ```
 
   **C implementation:** [poly.expand.proto.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.expand.proto.c&lang=en#line-227)
@@ -4323,14 +4323,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\polycf_val`](../../docs/core_catalog/bindings/audio.lm2#L21238)
+- [`audio.dsp\polycf_val`](../../docs/core_catalog/bindings/audio.lm2#L21238)
 
   Evaluate polynomial _p at value _x
 
   **Call shape [`polycf_val`](../../docs/core_catalog/bindings/audio.lm2#L21238):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polycf_val(input__p input__k input__x)
+  audio.dsp\liquid_dsp\polycf_val(input__p input__k input__x)
   ```
 
   **C implementation:** [poly.common.proto.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.common.proto.c&lang=en#line-34)
@@ -4343,14 +4343,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\polycf_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L20710)
+- [`audio.dsp\polycf_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L20710)
 
   Perform Lagrange polynomial interpolation using the barycentric form of the weights.
 
   **Call shape [`polycf_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L20710):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polycf_val_lagrange_barycentric(input__x input__y input__w input__x0 input__n)
+  audio.dsp\liquid_dsp\polycf_val_lagrange_barycentric(input__x input__y input__w input__x0 input__n)
   ```
 
   **C implementation:** [poly.lagrange.proto.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.lagrange.proto.c&lang=en#line-129)
@@ -4363,14 +4363,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\polyf_findroots`](../../docs/core_catalog/bindings/audio.lm2#L19769)
+- [`audio.dsp\polyf_findroots`](../../docs/core_catalog/bindings/audio.lm2#L19769)
 
   Find the complex roots of a polynomial. _p : polynomial coefficients, [size: _n x 1] _k : polynomial length
 
   **Call shape [`polyf_findroots`](../../docs/core_catalog/bindings/audio.lm2#L19769):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyf_findroots(input__poly input__n input__roots)
+  audio.dsp\liquid_dsp\polyf_findroots(input__poly input__n input__roots)
   ```
 
   **C implementation:** [polyf.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpolyf.c&lang=en#line-51)
@@ -4383,7 +4383,7 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\polyf_findroots_bairstow`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1fa607c128c66e8e)
+- [`audio.dsp\polyf_findroots_bairstow`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1fa607c128c66e8e)
 
   Find the complex roots of the polynomial using Bairstow's method.
 
@@ -4397,14 +4397,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\polyf_fit`](../../docs/core_catalog/bindings/audio.lm2#L19227)
+- [`audio.dsp\polyf_fit`](../../docs/core_catalog/bindings/audio.lm2#L19227)
 
   Perform least-squares polynomial fit on data set
 
   **Call shape [`polyf_fit`](../../docs/core_catalog/bindings/audio.lm2#L19227):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyf_fit(input__x input__y input__n input__p input__k)
+  audio.dsp\liquid_dsp\polyf_fit(input__x input__y input__n input__p input__k)
   ```
 
   **C implementation:** [poly.common.proto.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.common.proto.c&lang=en#line-46)
@@ -4417,14 +4417,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\polyf_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L19186)
+- [`audio.dsp\polyf_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L19186)
 
   Perform Lagrange polynomial exact fit on data set
 
   **Call shape [`polyf_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L19186):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyf_fit_lagrange(input__x input__y input__n input__p)
+  audio.dsp\liquid_dsp\polyf_fit_lagrange(input__x input__y input__n input__p)
   ```
 
   **C implementation:** [poly.lagrange.proto.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.lagrange.proto.c&lang=en#line-31)
@@ -4437,14 +4437,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\polyf_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L19592)
+- [`audio.dsp\polyf_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L19592)
 
   Compute Lagrange polynomial fit in the barycentric form.
 
   **Call shape [`polyf_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L19592):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyf_fit_lagrange_barycentric(input__x input__n input__w)
+  audio.dsp\liquid_dsp\polyf_fit_lagrange_barycentric(input__x input__n input__w)
   ```
 
   **C implementation:** [poly.lagrange.proto.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.lagrange.proto.c&lang=en#line-104)
@@ -4457,14 +4457,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\polyf_mul`](../../docs/core_catalog/bindings/audio.lm2#L19754)
+- [`audio.dsp\polyf_mul`](../../docs/core_catalog/bindings/audio.lm2#L19754)
 
   Expand the multiplication of two polynomials \( (a[0] + a[1]x + a[2]x^2 + ...) (b[0] + b[1]x + b[2]x^2 + ...) \) as \( c[0] + c[1]x + c[2]x^2 + ... + c[n]x^n \) where order(c) = order(a) + order(b) + 1 and therefore length(c) = length(a) + length(b) - 1
 
   **Call shape [`polyf_mul`](../../docs/core_catalog/bindings/audio.lm2#L19754):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyf_mul(input__a input__order_a input__b input__order_b input__c)
+  audio.dsp\liquid_dsp\polyf_mul(input__a input__order_a input__b input__order_b input__c)
   ```
 
   **C implementation:** [poly.expand.proto.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.expand.proto.c&lang=en#line-227)
@@ -4477,14 +4477,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\polyf_val`](../../docs/core_catalog/bindings/audio.lm2#L19444)
+- [`audio.dsp\polyf_val`](../../docs/core_catalog/bindings/audio.lm2#L19444)
 
   Evaluate polynomial _p at value _x
 
   **Call shape [`polyf_val`](../../docs/core_catalog/bindings/audio.lm2#L19444):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyf_val(input__p input__k input__x)
+  audio.dsp\liquid_dsp\polyf_val(input__p input__k input__x)
   ```
 
   **C implementation:** [poly.common.proto.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.common.proto.c&lang=en#line-34)
@@ -4497,14 +4497,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\polyf_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L19002)
+- [`audio.dsp\polyf_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L19002)
 
   Perform Lagrange polynomial interpolation using the barycentric form of the weights.
 
   **Call shape [`polyf_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L19002):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyf_val_lagrange_barycentric(input__x input__y input__w input__x0 input__n)
+  audio.dsp\liquid_dsp\polyf_val_lagrange_barycentric(input__x input__y input__w input__x0 input__n)
   ```
 
   **C implementation:** [poly.lagrange.proto.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.lagrange.proto.c&lang=en#line-129)
@@ -4527,14 +4527,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 | `_v` | Value to store in a sparse-matrix element. |
 | `_x`, `_y`, `_z`, `_A` | Selected operation’s matrices/vectors: `_z` is the binary matrix-operation result, `_y` the matrix–vector product output. |
 
-- [`audio\dsp\smatrixb_clear`](../../docs/core_catalog/bindings/audio.lm2#L29217)
+- [`audio.dsp\smatrixb_clear`](../../docs/core_catalog/bindings/audio.lm2#L29217)
 
   Zero all elements and retain allocated memory
 
   **Call shape [`smatrixb_clear`](../../docs/core_catalog/bindings/audio.lm2#L29217):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_clear(input__q)
+  audio.dsp\liquid_dsp\smatrixb_clear(input__q)
   ```
 
   **C implementation:** [smatrix.proto.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=en#line-257)
@@ -4547,14 +4547,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\smatrixb_create`](../../docs/core_catalog/bindings/audio.lm2#L30759)
+- [`audio.dsp\smatrixb_create`](../../docs/core_catalog/bindings/audio.lm2#L30759)
 
   Create \(M \times N\) sparse matrix, initialized with zeros
 
   **Call shape [`smatrixb_create`](../../docs/core_catalog/bindings/audio.lm2#L30759):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_create(input__m input__n)
+  audio.dsp\liquid_dsp\smatrixb_create(input__m input__n)
   ```
 
   **C implementation:** [smatrix.proto.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=en#line-70)
@@ -4567,14 +4567,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\smatrixb_create_array`](../../docs/core_catalog/bindings/audio.lm2#L22003)
+- [`audio.dsp\smatrixb_create_array`](../../docs/core_catalog/bindings/audio.lm2#L22003)
 
   Create \(M \times N\) sparse matrix, initialized on array
 
   **Call shape [`smatrixb_create_array`](../../docs/core_catalog/bindings/audio.lm2#L22003):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_create_array(input__x input__m input__n)
+  audio.dsp\liquid_dsp\smatrixb_create_array(input__x input__m input__n)
   ```
 
   **C implementation:** [smatrix.proto.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=en#line-115)
@@ -4587,14 +4587,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\smatrixb_delete`](../../docs/core_catalog/bindings/audio.lm2#L23108)
+- [`audio.dsp\smatrixb_delete`](../../docs/core_catalog/bindings/audio.lm2#L23108)
 
   Delete an element at index, freeing memory
 
   **Call shape [`smatrixb_delete`](../../docs/core_catalog/bindings/audio.lm2#L23108):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_delete(input__q input__m input__n)
+  audio.dsp\liquid_dsp\smatrixb_delete(input__q input__m input__n)
   ```
 
   **C implementation:** [smatrix.proto.c:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=en#line-364)
@@ -4607,14 +4607,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\smatrixb_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29223)
+- [`audio.dsp\smatrixb_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29223)
 
   Destroy object, freeing all internal memory
 
   **Call shape [`smatrixb_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29223):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_destroy(input__q)
+  audio.dsp\liquid_dsp\smatrixb_destroy(input__q)
   ```
 
   **C implementation:** [smatrix.proto.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=en#line-137)
@@ -4627,14 +4627,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\smatrixb_eye`](../../docs/core_catalog/bindings/audio.lm2#L29230)
+- [`audio.dsp\smatrixb_eye`](../../docs/core_catalog/bindings/audio.lm2#L29230)
 
   Initialize to identity matrix; set all diagonal elements to 1, all others to 0. This is done with both square and non-square matrices.
 
   **Call shape [`smatrixb_eye`](../../docs/core_catalog/bindings/audio.lm2#L29230):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_eye(input__q)
+  audio.dsp\liquid_dsp\smatrixb_eye(input__q)
   ```
 
   **C implementation:** [smatrix.proto.c:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=en#line-463)
@@ -4647,14 +4647,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\smatrixb_get`](../../docs/core_catalog/bindings/audio.lm2#L23129)
+- [`audio.dsp\smatrixb_get`](../../docs/core_catalog/bindings/audio.lm2#L23129)
 
   Get the value from matrix at specified row and column
 
   **Call shape [`smatrixb_get`](../../docs/core_catalog/bindings/audio.lm2#L23129):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_get(input__q input__m input__n)
+  audio.dsp\liquid_dsp\smatrixb_get(input__q input__m input__n)
   ```
 
   **C implementation:** [smatrix.proto.c:444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=en#line-444)
@@ -4667,14 +4667,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\smatrixb_insert`](../../docs/core_catalog/bindings/audio.lm2#L23145)
+- [`audio.dsp\smatrixb_insert`](../../docs/core_catalog/bindings/audio.lm2#L23145)
 
   Insert an element at index, allocating memory as necessary
 
   **Call shape [`smatrixb_insert`](../../docs/core_catalog/bindings/audio.lm2#L23145):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_insert(input__q input__m input__n input__v)
+  audio.dsp\liquid_dsp\smatrixb_insert(input__q input__m input__n input__v)
   ```
 
   **C implementation:** [smatrix.proto.c:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=en#line-311)
@@ -4687,14 +4687,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\smatrixb_isset`](../../docs/core_catalog/bindings/audio.lm2#L23116)
+- [`audio.dsp\smatrixb_isset`](../../docs/core_catalog/bindings/audio.lm2#L23116)
 
   Determine if value has been set (allocated memory)
 
   **Call shape [`smatrixb_isset`](../../docs/core_catalog/bindings/audio.lm2#L23116):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_isset(input__q input__m input__n)
+  audio.dsp\liquid_dsp\smatrixb_isset(input__q input__m input__n)
   ```
 
   **C implementation:** [smatrix.proto.c:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=en#line-292)
@@ -4707,14 +4707,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\smatrixb_mul`](../../docs/core_catalog/bindings/audio.lm2#L29260)
+- [`audio.dsp\smatrixb_mul`](../../docs/core_catalog/bindings/audio.lm2#L29260)
 
   Multiply two sparse matrices, \( \vec{Z} = \vec{X} \vec{Y} \)
 
   **Call shape [`smatrixb_mul`](../../docs/core_catalog/bindings/audio.lm2#L29260):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_mul(input__x input__y input__z)
+  audio.dsp\liquid_dsp\smatrixb_mul(input__x input__y input__z)
   ```
 
   **C implementation:** [smatrix.proto.c:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=en#line-477)
@@ -4727,14 +4727,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\smatrixb_mulf`](../../docs/core_catalog/bindings/audio.lm2#L23066)
+- [`audio.dsp\smatrixb_mulf`](../../docs/core_catalog/bindings/audio.lm2#L23066)
 
   smatrix cross methods
 
   **Call shape [`smatrixb_mulf`](../../docs/core_catalog/bindings/audio.lm2#L23066):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_mulf(input__A input__x input__mx input__nx input__y input__my input__ny)
+  audio.dsp\liquid_dsp\smatrixb_mulf(input__A input__x input__mx input__nx input__y input__my input__ny)
   ```
 
   <details>
@@ -4760,14 +4760,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\smatrixb_print`](../../docs/core_catalog/bindings/audio.lm2#L29236)
+- [`audio.dsp\smatrixb_print`](../../docs/core_catalog/bindings/audio.lm2#L29236)
 
   Print sparse matrix in compact form to stdout
 
   **Call shape [`smatrixb_print`](../../docs/core_catalog/bindings/audio.lm2#L29236):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_print(input__q)
+  audio.dsp\liquid_dsp\smatrixb_print(input__q)
   ```
 
   **C implementation:** [smatrix.proto.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=en#line-164)
@@ -4780,14 +4780,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\smatrixb_reset`](../../docs/core_catalog/bindings/audio.lm2#L29248)
+- [`audio.dsp\smatrixb_reset`](../../docs/core_catalog/bindings/audio.lm2#L29248)
 
   Zero all elements and clear memory
 
   **Call shape [`smatrixb_reset`](../../docs/core_catalog/bindings/audio.lm2#L29248):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_reset(input__q)
+  audio.dsp\liquid_dsp\smatrixb_reset(input__q)
   ```
 
   **C implementation:** [smatrix.proto.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=en#line-279)
@@ -4800,14 +4800,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\smatrixb_set`](../../docs/core_catalog/bindings/audio.lm2#L23154)
+- [`audio.dsp\smatrixb_set`](../../docs/core_catalog/bindings/audio.lm2#L23154)
 
   Set the value in matrix at specified row and column, allocating memory if needed
 
   **Call shape [`smatrixb_set`](../../docs/core_catalog/bindings/audio.lm2#L23154):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_set(input__q input__m input__n input__v)
+  audio.dsp\liquid_dsp\smatrixb_set(input__q input__m input__n input__v)
   ```
 
   **C implementation:** [smatrix.proto.c:414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=en#line-414)
@@ -4820,14 +4820,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\smatrixb_size`](../../docs/core_catalog/bindings/audio.lm2#L23094)
+- [`audio.dsp\smatrixb_size`](../../docs/core_catalog/bindings/audio.lm2#L23094)
 
   Get size of sparse matrix (number of rows and columns)
 
   **Call shape [`smatrixb_size`](../../docs/core_catalog/bindings/audio.lm2#L23094):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_size(input__q input__m input__n)
+  audio.dsp\liquid_dsp\smatrixb_size(input__q input__m input__n)
   ```
 
   <a id="worked-capi_a2a8b7d1bfef5641"></a>
@@ -4838,7 +4838,7 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
   ```lm2
   uint: rows := 0, columns := 0
   int:
-      status := audio\dsp\liquid_dsp\smatrixb_size(matrix @rows @columns)
+      status := audio.dsp\liquid_dsp\smatrixb_size(matrix @rows @columns)
       square := status = 0 && rows = columns
   ```
 
@@ -4854,14 +4854,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\smatrixb_vmul`](../../docs/core_catalog/bindings/audio.lm2#L23080)
+- [`audio.dsp\smatrixb_vmul`](../../docs/core_catalog/bindings/audio.lm2#L23080)
 
   Multiply sparse matrix by vector
 
   **Call shape [`smatrixb_vmul`](../../docs/core_catalog/bindings/audio.lm2#L23080):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_vmul(input__q input__x input__y)
+  audio.dsp\liquid_dsp\smatrixb_vmul(input__q input__x input__y)
   ```
 
   **C implementation:** [smatrix.proto.c:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=en#line-551)
@@ -4874,14 +4874,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\smatrixb_vmulf`](../../docs/core_catalog/bindings/audio.lm2#L23045)
+- [`audio.dsp\smatrixb_vmulf`](../../docs/core_catalog/bindings/audio.lm2#L23045)
 
   multiply sparse binary matrix by floating-point vector
 
   **Call shape [`smatrixb_vmulf`](../../docs/core_catalog/bindings/audio.lm2#L23045):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_vmulf(input__q input__x input__y)
+  audio.dsp\liquid_dsp\smatrixb_vmulf(input__q input__x input__y)
   ```
 
   <details>
@@ -4901,14 +4901,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\smatrixf_clear`](../../docs/core_catalog/bindings/audio.lm2#L29271)
+- [`audio.dsp\smatrixf_clear`](../../docs/core_catalog/bindings/audio.lm2#L29271)
 
   Zero all elements and retain allocated memory
 
   **Call shape [`smatrixf_clear`](../../docs/core_catalog/bindings/audio.lm2#L29271):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_clear(input__q)
+  audio.dsp\liquid_dsp\smatrixf_clear(input__q)
   ```
 
   **C implementation:** [smatrix.proto.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=en#line-257)
@@ -4921,14 +4921,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\smatrixf_create`](../../docs/core_catalog/bindings/audio.lm2#L30770)
+- [`audio.dsp\smatrixf_create`](../../docs/core_catalog/bindings/audio.lm2#L30770)
 
   Create \(M \times N\) sparse matrix, initialized with zeros
 
   **Call shape [`smatrixf_create`](../../docs/core_catalog/bindings/audio.lm2#L30770):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_create(input__m input__n)
+  audio.dsp\liquid_dsp\smatrixf_create(input__m input__n)
   ```
 
   **C implementation:** [smatrix.proto.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=en#line-70)
@@ -4941,14 +4941,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\smatrixf_create_array`](../../docs/core_catalog/bindings/audio.lm2#L19822)
+- [`audio.dsp\smatrixf_create_array`](../../docs/core_catalog/bindings/audio.lm2#L19822)
 
   Create \(M \times N\) sparse matrix, initialized on array
 
   **Call shape [`smatrixf_create_array`](../../docs/core_catalog/bindings/audio.lm2#L19822):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_create_array(input__x input__m input__n)
+  audio.dsp\liquid_dsp\smatrixf_create_array(input__x input__m input__n)
   ```
 
   **C implementation:** [smatrix.proto.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=en#line-115)
@@ -4961,14 +4961,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\smatrixf_delete`](../../docs/core_catalog/bindings/audio.lm2#L23209)
+- [`audio.dsp\smatrixf_delete`](../../docs/core_catalog/bindings/audio.lm2#L23209)
 
   Delete an element at index, freeing memory
 
   **Call shape [`smatrixf_delete`](../../docs/core_catalog/bindings/audio.lm2#L23209):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_delete(input__q input__m input__n)
+  audio.dsp\liquid_dsp\smatrixf_delete(input__q input__m input__n)
   ```
 
   **C implementation:** [smatrix.proto.c:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=en#line-364)
@@ -4981,14 +4981,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\smatrixf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29277)
+- [`audio.dsp\smatrixf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29277)
 
   Destroy object, freeing all internal memory
 
   **Call shape [`smatrixf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29277):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_destroy(input__q)
+  audio.dsp\liquid_dsp\smatrixf_destroy(input__q)
   ```
 
   **C implementation:** [smatrix.proto.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=en#line-137)
@@ -5001,14 +5001,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\smatrixf_eye`](../../docs/core_catalog/bindings/audio.lm2#L29284)
+- [`audio.dsp\smatrixf_eye`](../../docs/core_catalog/bindings/audio.lm2#L29284)
 
   Initialize to identity matrix; set all diagonal elements to 1, all others to 0. This is done with both square and non-square matrices.
 
   **Call shape [`smatrixf_eye`](../../docs/core_catalog/bindings/audio.lm2#L29284):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_eye(input__q)
+  audio.dsp\liquid_dsp\smatrixf_eye(input__q)
   ```
 
   **C implementation:** [smatrix.proto.c:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=en#line-463)
@@ -5021,14 +5021,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\smatrixf_get`](../../docs/core_catalog/bindings/audio.lm2#L23196)
+- [`audio.dsp\smatrixf_get`](../../docs/core_catalog/bindings/audio.lm2#L23196)
 
   Get the value from matrix at specified row and column
 
   **Call shape [`smatrixf_get`](../../docs/core_catalog/bindings/audio.lm2#L23196):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_get(input__q input__m input__n)
+  audio.dsp\liquid_dsp\smatrixf_get(input__q input__m input__n)
   ```
 
   **C implementation:** [smatrix.proto.c:444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=en#line-444)
@@ -5041,14 +5041,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\smatrixf_insert`](../../docs/core_catalog/bindings/audio.lm2#L23233)
+- [`audio.dsp\smatrixf_insert`](../../docs/core_catalog/bindings/audio.lm2#L23233)
 
   Insert an element at index, allocating memory as necessary
 
   **Call shape [`smatrixf_insert`](../../docs/core_catalog/bindings/audio.lm2#L23233):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_insert(input__q input__m input__n input__v)
+  audio.dsp\liquid_dsp\smatrixf_insert(input__q input__m input__n input__v)
   ```
 
   **C implementation:** [smatrix.proto.c:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=en#line-311)
@@ -5061,14 +5061,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\smatrixf_isset`](../../docs/core_catalog/bindings/audio.lm2#L23217)
+- [`audio.dsp\smatrixf_isset`](../../docs/core_catalog/bindings/audio.lm2#L23217)
 
   Determine if value has been set (allocated memory)
 
   **Call shape [`smatrixf_isset`](../../docs/core_catalog/bindings/audio.lm2#L23217):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_isset(input__q input__m input__n)
+  audio.dsp\liquid_dsp\smatrixf_isset(input__q input__m input__n)
   ```
 
   **C implementation:** [smatrix.proto.c:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=en#line-292)
@@ -5081,14 +5081,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\smatrixf_mul`](../../docs/core_catalog/bindings/audio.lm2#L29314)
+- [`audio.dsp\smatrixf_mul`](../../docs/core_catalog/bindings/audio.lm2#L29314)
 
   Multiply two sparse matrices, \( \vec{Z} = \vec{X} \vec{Y} \)
 
   **Call shape [`smatrixf_mul`](../../docs/core_catalog/bindings/audio.lm2#L29314):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_mul(input__x input__y input__z)
+  audio.dsp\liquid_dsp\smatrixf_mul(input__x input__y input__z)
   ```
 
   **C implementation:** [smatrix.proto.c:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=en#line-477)
@@ -5101,14 +5101,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\smatrixf_print`](../../docs/core_catalog/bindings/audio.lm2#L29290)
+- [`audio.dsp\smatrixf_print`](../../docs/core_catalog/bindings/audio.lm2#L29290)
 
   Print sparse matrix in compact form to stdout
 
   **Call shape [`smatrixf_print`](../../docs/core_catalog/bindings/audio.lm2#L29290):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_print(input__q)
+  audio.dsp\liquid_dsp\smatrixf_print(input__q)
   ```
 
   **C implementation:** [smatrix.proto.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=en#line-164)
@@ -5121,14 +5121,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\smatrixf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29302)
+- [`audio.dsp\smatrixf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29302)
 
   Zero all elements and clear memory
 
   **Call shape [`smatrixf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29302):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_reset(input__q)
+  audio.dsp\liquid_dsp\smatrixf_reset(input__q)
   ```
 
   **C implementation:** [smatrix.proto.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=en#line-279)
@@ -5141,14 +5141,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\smatrixf_set`](../../docs/core_catalog/bindings/audio.lm2#L23242)
+- [`audio.dsp\smatrixf_set`](../../docs/core_catalog/bindings/audio.lm2#L23242)
 
   Set the value in matrix at specified row and column, allocating memory if needed
 
   **Call shape [`smatrixf_set`](../../docs/core_catalog/bindings/audio.lm2#L23242):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_set(input__q input__m input__n input__v)
+  audio.dsp\liquid_dsp\smatrixf_set(input__q input__m input__n input__v)
   ```
 
   **C implementation:** [smatrix.proto.c:414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=en#line-414)
@@ -5161,14 +5161,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\smatrixf_size`](../../docs/core_catalog/bindings/audio.lm2#L23182)
+- [`audio.dsp\smatrixf_size`](../../docs/core_catalog/bindings/audio.lm2#L23182)
 
   Get size of sparse matrix (number of rows and columns)
 
   **Call shape [`smatrixf_size`](../../docs/core_catalog/bindings/audio.lm2#L23182):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_size(input__q input__m input__n)
+  audio.dsp\liquid_dsp\smatrixf_size(input__q input__m input__n)
   ```
 
   **C implementation:** [smatrix.proto.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=en#line-247)
@@ -5181,14 +5181,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\smatrixf_vmul`](../../docs/core_catalog/bindings/audio.lm2#L23168)
+- [`audio.dsp\smatrixf_vmul`](../../docs/core_catalog/bindings/audio.lm2#L23168)
 
   Multiply sparse matrix by vector
 
   **Call shape [`smatrixf_vmul`](../../docs/core_catalog/bindings/audio.lm2#L23168):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_vmul(input__q input__x input__y)
+  audio.dsp\liquid_dsp\smatrixf_vmul(input__q input__x input__y)
   ```
 
   **C implementation:** [smatrix.proto.c:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=en#line-551)
@@ -5201,14 +5201,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\smatrixi_clear`](../../docs/core_catalog/bindings/audio.lm2#L29325)
+- [`audio.dsp\smatrixi_clear`](../../docs/core_catalog/bindings/audio.lm2#L29325)
 
   Zero all elements and retain allocated memory
 
   **Call shape [`smatrixi_clear`](../../docs/core_catalog/bindings/audio.lm2#L29325):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_clear(input__q)
+  audio.dsp\liquid_dsp\smatrixi_clear(input__q)
   ```
 
   **C implementation:** [smatrix.proto.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=en#line-257)
@@ -5221,14 +5221,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\smatrixi_create`](../../docs/core_catalog/bindings/audio.lm2#L30781)
+- [`audio.dsp\smatrixi_create`](../../docs/core_catalog/bindings/audio.lm2#L30781)
 
   Create \(M \times N\) sparse matrix, initialized with zeros
 
   **Call shape [`smatrixi_create`](../../docs/core_catalog/bindings/audio.lm2#L30781):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_create(input__m input__n)
+  audio.dsp\liquid_dsp\smatrixi_create(input__m input__n)
   ```
 
   **C implementation:** [smatrix.proto.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=en#line-70)
@@ -5241,14 +5241,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\smatrixi_create_array`](../../docs/core_catalog/bindings/audio.lm2#L21778)
+- [`audio.dsp\smatrixi_create_array`](../../docs/core_catalog/bindings/audio.lm2#L21778)
 
   Create \(M \times N\) sparse matrix, initialized on array
 
   **Call shape [`smatrixi_create_array`](../../docs/core_catalog/bindings/audio.lm2#L21778):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_create_array(input__x input__m input__n)
+  audio.dsp\liquid_dsp\smatrixi_create_array(input__x input__m input__n)
   ```
 
   **C implementation:** [smatrix.proto.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=en#line-115)
@@ -5261,14 +5261,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\smatrixi_delete`](../../docs/core_catalog/bindings/audio.lm2#L23284)
+- [`audio.dsp\smatrixi_delete`](../../docs/core_catalog/bindings/audio.lm2#L23284)
 
   Delete an element at index, freeing memory
 
   **Call shape [`smatrixi_delete`](../../docs/core_catalog/bindings/audio.lm2#L23284):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_delete(input__q input__m input__n)
+  audio.dsp\liquid_dsp\smatrixi_delete(input__q input__m input__n)
   ```
 
   **C implementation:** [smatrix.proto.c:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=en#line-364)
@@ -5281,14 +5281,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\smatrixi_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29331)
+- [`audio.dsp\smatrixi_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29331)
 
   Destroy object, freeing all internal memory
 
   **Call shape [`smatrixi_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29331):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_destroy(input__q)
+  audio.dsp\liquid_dsp\smatrixi_destroy(input__q)
   ```
 
   **C implementation:** [smatrix.proto.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=en#line-137)
@@ -5301,14 +5301,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\smatrixi_eye`](../../docs/core_catalog/bindings/audio.lm2#L29338)
+- [`audio.dsp\smatrixi_eye`](../../docs/core_catalog/bindings/audio.lm2#L29338)
 
   Initialize to identity matrix; set all diagonal elements to 1, all others to 0. This is done with both square and non-square matrices.
 
   **Call shape [`smatrixi_eye`](../../docs/core_catalog/bindings/audio.lm2#L29338):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_eye(input__q)
+  audio.dsp\liquid_dsp\smatrixi_eye(input__q)
   ```
 
   **C implementation:** [smatrix.proto.c:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=en#line-463)
@@ -5321,14 +5321,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\smatrixi_get`](../../docs/core_catalog/bindings/audio.lm2#L23305)
+- [`audio.dsp\smatrixi_get`](../../docs/core_catalog/bindings/audio.lm2#L23305)
 
   Get the value from matrix at specified row and column
 
   **Call shape [`smatrixi_get`](../../docs/core_catalog/bindings/audio.lm2#L23305):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_get(input__q input__m input__n)
+  audio.dsp\liquid_dsp\smatrixi_get(input__q input__m input__n)
   ```
 
   **C implementation:** [smatrix.proto.c:444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=en#line-444)
@@ -5341,14 +5341,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\smatrixi_insert`](../../docs/core_catalog/bindings/audio.lm2#L23321)
+- [`audio.dsp\smatrixi_insert`](../../docs/core_catalog/bindings/audio.lm2#L23321)
 
   Insert an element at index, allocating memory as necessary
 
   **Call shape [`smatrixi_insert`](../../docs/core_catalog/bindings/audio.lm2#L23321):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_insert(input__q input__m input__n input__v)
+  audio.dsp\liquid_dsp\smatrixi_insert(input__q input__m input__n input__v)
   ```
 
   **C implementation:** [smatrix.proto.c:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=en#line-311)
@@ -5361,14 +5361,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\smatrixi_isset`](../../docs/core_catalog/bindings/audio.lm2#L23292)
+- [`audio.dsp\smatrixi_isset`](../../docs/core_catalog/bindings/audio.lm2#L23292)
 
   Determine if value has been set (allocated memory)
 
   **Call shape [`smatrixi_isset`](../../docs/core_catalog/bindings/audio.lm2#L23292):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_isset(input__q input__m input__n)
+  audio.dsp\liquid_dsp\smatrixi_isset(input__q input__m input__n)
   ```
 
   **C implementation:** [smatrix.proto.c:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=en#line-292)
@@ -5381,14 +5381,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\smatrixi_mul`](../../docs/core_catalog/bindings/audio.lm2#L29368)
+- [`audio.dsp\smatrixi_mul`](../../docs/core_catalog/bindings/audio.lm2#L29368)
 
   Multiply two sparse matrices, \( \vec{Z} = \vec{X} \vec{Y} \)
 
   **Call shape [`smatrixi_mul`](../../docs/core_catalog/bindings/audio.lm2#L29368):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_mul(input__x input__y input__z)
+  audio.dsp\liquid_dsp\smatrixi_mul(input__x input__y input__z)
   ```
 
   **C implementation:** [smatrix.proto.c:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=en#line-477)
@@ -5401,14 +5401,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\smatrixi_print`](../../docs/core_catalog/bindings/audio.lm2#L29344)
+- [`audio.dsp\smatrixi_print`](../../docs/core_catalog/bindings/audio.lm2#L29344)
 
   Print sparse matrix in compact form to stdout
 
   **Call shape [`smatrixi_print`](../../docs/core_catalog/bindings/audio.lm2#L29344):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_print(input__q)
+  audio.dsp\liquid_dsp\smatrixi_print(input__q)
   ```
 
   **C implementation:** [smatrix.proto.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=en#line-164)
@@ -5421,14 +5421,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\smatrixi_reset`](../../docs/core_catalog/bindings/audio.lm2#L29356)
+- [`audio.dsp\smatrixi_reset`](../../docs/core_catalog/bindings/audio.lm2#L29356)
 
   Zero all elements and clear memory
 
   **Call shape [`smatrixi_reset`](../../docs/core_catalog/bindings/audio.lm2#L29356):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_reset(input__q)
+  audio.dsp\liquid_dsp\smatrixi_reset(input__q)
   ```
 
   **C implementation:** [smatrix.proto.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=en#line-279)
@@ -5441,14 +5441,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\smatrixi_set`](../../docs/core_catalog/bindings/audio.lm2#L23330)
+- [`audio.dsp\smatrixi_set`](../../docs/core_catalog/bindings/audio.lm2#L23330)
 
   Set the value in matrix at specified row and column, allocating memory if needed
 
   **Call shape [`smatrixi_set`](../../docs/core_catalog/bindings/audio.lm2#L23330):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_set(input__q input__m input__n input__v)
+  audio.dsp\liquid_dsp\smatrixi_set(input__q input__m input__n input__v)
   ```
 
   **C implementation:** [smatrix.proto.c:414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=en#line-414)
@@ -5461,14 +5461,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\smatrixi_size`](../../docs/core_catalog/bindings/audio.lm2#L23270)
+- [`audio.dsp\smatrixi_size`](../../docs/core_catalog/bindings/audio.lm2#L23270)
 
   Get size of sparse matrix (number of rows and columns)
 
   **Call shape [`smatrixi_size`](../../docs/core_catalog/bindings/audio.lm2#L23270):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_size(input__q input__m input__n)
+  audio.dsp\liquid_dsp\smatrixi_size(input__q input__m input__n)
   ```
 
   **C implementation:** [smatrix.proto.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=en#line-247)
@@ -5481,14 +5481,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\smatrixi_vmul`](../../docs/core_catalog/bindings/audio.lm2#L23256)
+- [`audio.dsp\smatrixi_vmul`](../../docs/core_catalog/bindings/audio.lm2#L23256)
 
   Multiply sparse matrix by vector
 
   **Call shape [`smatrixi_vmul`](../../docs/core_catalog/bindings/audio.lm2#L23256):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_vmul(input__q input__x input__y)
+  audio.dsp\liquid_dsp\smatrixi_vmul(input__q input__x input__y)
   ```
 
   **C implementation:** [smatrix.proto.c:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=en#line-551)

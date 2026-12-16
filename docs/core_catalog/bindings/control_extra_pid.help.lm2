@@ -33,8 +33,8 @@ C99Help_control_extra_pid:
     ---
     Fixture:
         entry :[]char "capi_939f3e869425716a"
-        adapter :[]char "control\\PIDController_Update"
-        call :[]char "control\\PIDController_Update"
+        adapter :[]char "control.PIDController_Update"
+        call :[]char "control.PIDController_Update"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "pid"
@@ -50,11 +50,11 @@ C99Help_control_extra_pid:
     ---
     Examples:
         usage:
-            pid :@control\pid\PIDController
+            pid :@control.pid\PIDController
             float: setpoint measurement
             return: float
             run:
-                return: control\PIDController_Update(pid setpoint measurement)
+                return: control.PIDController_Update(pid setpoint measurement)
     ---
     Tests:
         file :[]char "control_extra_pid.help.lm2"
@@ -64,11 +64,11 @@ C99Help_control_extra_pid:
         result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         oracle :[]char "Update a proportional-only controller with gain 2, setpoint 3 and measurement 1."
         behavior:
-            pid :@control\pid\PIDController
+            pid :@control.pid\PIDController
             float: setpoint measurement
             return: int
             check:
-                input00_00 :@control\pid\PIDController pid
+                input00_00 :@control.pid\PIDController pid
                 float:
                     input00_01 := setpoint
                     input00_02 := measurement

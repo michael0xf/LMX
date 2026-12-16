@@ -9,13 +9,13 @@
 
 ```lm2
 ReadThreeBytes:
-    filesystem :@fs\spiffs\spiffs
-    file :fs\spiffs\spiffs_file
+    filesystem :@fs.spiffs\spiffs
+    file :fs.spiffs\spiffs_file
     buffer :@
-    return: fs\spiffs\s32_t
+    return: fs.spiffs\s32_t
     run:
-        count :fs\spiffs\s32_t 3
-        return: fs\spiffs\SPIFFS_read(filesystem file buffer count)
+        count :fs.spiffs\s32_t 3
+        return: fs.spiffs\SPIFFS_read(filesystem file buffer count)
 ```
 
 Функция возвращает 3, то есть фактически прочитанную длину. Буфер содержит буквы L, M и X.
@@ -61,7 +61,7 @@ u32_t SPIFFS_buffer_bytes_for_cache ( spiffs * fs , u32_t num_pages )
 **Форма вызова [`SPIFFS_buffer_bytes_for_cache`](../fs.lm2#L4230):**
 
 ```lm2
-fs\spiffs\SPIFFS_buffer_bytes_for_cache(input_fs input_num_pages)
+fs.spiffs\SPIFFS_buffer_bytes_for_cache(input_fs input_num_pages)
 ```
 
 **Реализация C:** [spiffs_hydrogen.c:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-20)
@@ -94,7 +94,7 @@ u32_t SPIFFS_buffer_bytes_for_filedescs ( spiffs * fs , u32_t num_descs )
 **Форма вызова [`SPIFFS_buffer_bytes_for_filedescs`](../fs.lm2#L4218):**
 
 ```lm2
-fs\spiffs\SPIFFS_buffer_bytes_for_filedescs(input_fs input_num_descs)
+fs.spiffs\SPIFFS_buffer_bytes_for_filedescs(input_fs input_num_descs)
 ```
 
 **Реализация C:** [spiffs_hydrogen.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-16)
@@ -127,7 +127,7 @@ s32_t SPIFFS_bytes_to_ix_map_entries ( spiffs * fs , u32_t bytes )
 **Форма вызова [`SPIFFS_bytes_to_ix_map_entries`](../fs.lm2#L4191):**
 
 ```lm2
-fs\spiffs\SPIFFS_bytes_to_ix_map_entries(input_fs input_bytes)
+fs.spiffs\SPIFFS_bytes_to_ix_map_entries(input_fs input_bytes)
 ```
 
 <a id="worked-capi_faad740fc7c28d8f"></a>
@@ -136,8 +136,8 @@ fs\spiffs\SPIFFS_bytes_to_ix_map_entries(input_fs input_bytes)
 Для участка файла длиной 4096 байт подготовлена таблица из 32 номеров страниц. Проверим её размер до заполнения.
 
 ```lm2
-byteCount :fs\spiffs\u32_t 4096
-entries :fs\spiffs\s32_t fs\spiffs\SPIFFS_bytes_to_ix_map_entries(volume byteCount)
+byteCount :fs.spiffs\u32_t 4096
+entries :fs.spiffs\s32_t fs.spiffs\SPIFFS_bytes_to_ix_map_entries(volume byteCount)
 fits :int (entries > 0 && entries <= 32)
 ```
 
@@ -172,7 +172,7 @@ s32_t SPIFFS_check ( spiffs * fs )
 **Форма вызова [`SPIFFS_check`](../fs.lm2#L4256):**
 
 ```lm2
-fs\spiffs\SPIFFS_check(input_fs)
+fs.spiffs\SPIFFS_check(input_fs)
 ```
 
 **Реализация C:** [spiffs_hydrogen.c:1147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-1147)
@@ -202,7 +202,7 @@ void SPIFFS_clearerr ( spiffs * fs )
 **Форма вызова [`SPIFFS_clearerr`](../fs.lm2#L4293):**
 
 ```lm2
-fs\spiffs\SPIFFS_clearerr(input_fs)
+fs.spiffs\SPIFFS_clearerr(input_fs)
 ```
 
 **Реализация C:** [spiffs_hydrogen.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-179)
@@ -235,7 +235,7 @@ s32_t SPIFFS_close ( spiffs * fs , spiffs_file fh )
 **Форма вызова [`SPIFFS_close`](../fs.lm2#L3954):**
 
 ```lm2
-fs\spiffs\SPIFFS_close(input_fs input_fh)
+fs.spiffs\SPIFFS_close(input_fs input_fh)
 ```
 
 **Реализация C:** [spiffs_hydrogen.c:894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-894)
@@ -267,7 +267,7 @@ s32_t SPIFFS_closedir ( spiffs_DIR * d )
 **Форма вызова [`SPIFFS_closedir`](../fs.lm2#L4310):**
 
 ```lm2
-fs\spiffs\SPIFFS_closedir(input_d)
+fs.spiffs\SPIFFS_closedir(input_d)
 ```
 
 **Реализация C:** [spiffs_hydrogen.c:1140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-1140)
@@ -301,7 +301,7 @@ s32_t SPIFFS_creat ( spiffs * fs , const char * path , spiffs_mode mode )
 **Форма вызова [`SPIFFS_creat`](../fs.lm2#L3876):**
 
 ```lm2
-fs\spiffs\SPIFFS_creat(input_fs input_path input_mode)
+fs.spiffs\SPIFFS_creat(input_fs input_path input_mode)
 ```
 
 **Реализация C:** [spiffs_hydrogen.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-184)
@@ -334,7 +334,7 @@ s32_t SPIFFS_eof ( spiffs * fs , spiffs_file fh )
 **Форма вызова [`SPIFFS_eof`](../fs.lm2#L3961):**
 
 ```lm2
-fs\spiffs\SPIFFS_eof(input_fs input_fh)
+fs.spiffs\SPIFFS_eof(input_fs input_fh)
 ```
 
 **Реализация C:** [spiffs_hydrogen.c:1238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-1238)
@@ -366,7 +366,7 @@ s32_t SPIFFS_errno ( spiffs * fs )
 **Форма вызова [`SPIFFS_errno`](../fs.lm2#L4262):**
 
 ```lm2
-fs\spiffs\SPIFFS_errno(input_fs)
+fs.spiffs\SPIFFS_errno(input_fs)
 ```
 
 **Реализация C:** [spiffs_hydrogen.c:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-175)
@@ -399,7 +399,7 @@ s32_t SPIFFS_fflush ( spiffs * fs , spiffs_file fh )
 **Форма вызова [`SPIFFS_fflush`](../fs.lm2#L3968):**
 
 ```lm2
-fs\spiffs\SPIFFS_fflush(input_fs input_fh)
+fs.spiffs\SPIFFS_fflush(input_fs input_fh)
 ```
 
 **Реализация C:** [spiffs_hydrogen.c:877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-877)
@@ -431,7 +431,7 @@ s32_t SPIFFS_format ( spiffs * fs )
 **Форма вызова [`SPIFFS_format`](../fs.lm2#L4268):**
 
 ```lm2
-fs\spiffs\SPIFFS_format(input_fs)
+fs.spiffs\SPIFFS_format(input_fs)
 ```
 
 <details>
@@ -473,7 +473,7 @@ s32_t SPIFFS_fremove ( spiffs * fs , spiffs_file fh )
 **Форма вызова [`SPIFFS_fremove`](../fs.lm2#L3975):**
 
 ```lm2
-fs\spiffs\SPIFFS_fremove(input_fs input_fh)
+fs.spiffs\SPIFFS_fremove(input_fs input_fh)
 ```
 
 **Реализация C:** [spiffs_hydrogen.c:694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-694)
@@ -507,7 +507,7 @@ s32_t SPIFFS_fstat ( spiffs * fs , spiffs_file fh , spiffs_stat * s )
 **Форма вызова [`SPIFFS_fstat`](../fs.lm2#L4090):**
 
 ```lm2
-fs\spiffs\SPIFFS_fstat(input_fs input_fh input_s)
+fs.spiffs\SPIFFS_fstat(input_fs input_fh input_s)
 ```
 
 **Реализация C:** [spiffs_hydrogen.c:817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-817)
@@ -541,7 +541,7 @@ s32_t SPIFFS_ftruncate ( spiffs * fs , spiffs_file fh , u32_t new_size )
 **Форма вызова [`SPIFFS_ftruncate`](../fs.lm2#L4126):**
 
 ```lm2
-fs\spiffs\SPIFFS_ftruncate(input_fs input_fh input_new_size)
+fs.spiffs\SPIFFS_ftruncate(input_fs input_fh input_new_size)
 ```
 
 **Реализация C:** [spiffs_hydrogen.c:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-729)
@@ -575,7 +575,7 @@ s32_t SPIFFS_fupdate_meta ( spiffs * fs , spiffs_file fh , const void * meta )
 **Форма вызова [`SPIFFS_fupdate_meta`](../fs.lm2#L4023):**
 
 ```lm2
-fs\spiffs\SPIFFS_fupdate_meta(input_fs input_fh input_meta)
+fs.spiffs\SPIFFS_fupdate_meta(input_fs input_fh input_meta)
 ```
 
 **Реализация C:** [spiffs_hydrogen.c:1011](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-1011)
@@ -608,7 +608,7 @@ s32_t SPIFFS_gc ( spiffs * fs , u32_t size )
 **Форма вызова [`SPIFFS_gc`](../fs.lm2#L4245):**
 
 ```lm2
-fs\spiffs\SPIFFS_gc(input_fs input_size)
+fs.spiffs\SPIFFS_gc(input_fs input_size)
 ```
 
 <details>
@@ -650,7 +650,7 @@ s32_t SPIFFS_gc_quick ( spiffs * fs , u16_t max_free_pages )
 **Форма вызова [`SPIFFS_gc_quick`](../fs.lm2#L4176):**
 
 ```lm2
-fs\spiffs\SPIFFS_gc_quick(input_fs input_max_free_pages)
+fs.spiffs\SPIFFS_gc_quick(input_fs input_max_free_pages)
 ```
 
 <details>
@@ -697,7 +697,7 @@ s32_t SPIFFS_info ( spiffs * fs , u32_t * total , u32_t * used )
 **Форма вызова [`SPIFFS_info`](../fs.lm2#L3941):**
 
 ```lm2
-fs\spiffs\SPIFFS_info(input_fs input_total input_used)
+fs.spiffs\SPIFFS_info(input_fs input_total input_used)
 ```
 
 **Реализация C:** [spiffs_hydrogen.c:1174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-1174)
@@ -734,7 +734,7 @@ s32_t SPIFFS_ix_map ( spiffs * fs , spiffs_file fh , spiffs_ix_map * map , u32_t
 **Форма вызова [`SPIFFS_ix_map`](../fs.lm2#L4075):**
 
 ```lm2
-fs\spiffs\SPIFFS_ix_map(input_fs input_fh input_map input_offset input_len input_map_buf)
+fs.spiffs\SPIFFS_ix_map(input_fs input_fh input_map input_offset input_len input_map_buf)
 ```
 
 <details>
@@ -780,7 +780,7 @@ s32_t SPIFFS_ix_map_entries_to_bytes ( spiffs * fs , u32_t map_page_ix_entries )
 **Форма вызова [`SPIFFS_ix_map_entries_to_bytes`](../fs.lm2#L4206):**
 
 ```lm2
-fs\spiffs\SPIFFS_ix_map_entries_to_bytes(input_fs input_map_page_ix_entries)
+fs.spiffs\SPIFFS_ix_map_entries_to_bytes(input_fs input_map_page_ix_entries)
 ```
 
 **Реализация C:** [spiffs_hydrogen.c:1422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-1422)
@@ -814,7 +814,7 @@ s32_t SPIFFS_ix_remap ( spiffs * fs , spiffs_file fh , u32_t offs )
 **Форма вызова [`SPIFFS_ix_remap`](../fs.lm2#L4141):**
 
 ```lm2
-fs\spiffs\SPIFFS_ix_remap(input_fs input_fh input_offs)
+fs.spiffs\SPIFFS_ix_remap(input_fs input_fh input_offs)
 ```
 
 **Реализация C:** [spiffs_hydrogen.c:1353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-1353)
@@ -847,7 +847,7 @@ s32_t SPIFFS_ix_unmap ( spiffs * fs , spiffs_file fh )
 **Форма вызова [`SPIFFS_ix_unmap`](../fs.lm2#L3985):**
 
 ```lm2
-fs\spiffs\SPIFFS_ix_unmap(input_fs input_fh)
+fs.spiffs\SPIFFS_ix_unmap(input_fs input_fh)
 ```
 
 **Реализация C:** [spiffs_hydrogen.c:1330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-1330)
@@ -882,7 +882,7 @@ s32_t SPIFFS_lseek ( spiffs * fs , spiffs_file fh , s32_t offs , int whence )
 **Форма вызова [`SPIFFS_lseek`](../fs.lm2#L4110):**
 
 ```lm2
-fs\spiffs\SPIFFS_lseek(input_fs input_fh input_offs input_whence)
+fs.spiffs\SPIFFS_lseek(input_fs input_fh input_offs input_whence)
 ```
 
 **Реализация C:** [spiffs_hydrogen.c:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-599)
@@ -921,7 +921,7 @@ s32_t SPIFFS_mount ( spiffs * fs , spiffs_config * config , u8_t * work , u8_t *
 **Форма вызова [`SPIFFS_mount`](../fs.lm2#L3903):**
 
 ```lm2
-fs\spiffs\SPIFFS_mount(input_fs input_config input_work input_fd_space input_fd_space_size input_cache input_cache_size input_check_cb_f)
+fs.spiffs\SPIFFS_mount(input_fs input_config input_work input_fd_space input_fd_space_size input_cache input_cache_size input_check_cb_f)
 ```
 
 **Реализация C:** [spiffs_hydrogen.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-71)
@@ -953,7 +953,7 @@ u8_t SPIFFS_mounted ( spiffs * fs )
 **Форма вызова [`SPIFFS_mounted`](../fs.lm2#L4284):**
 
 ```lm2
-fs\spiffs\SPIFFS_mounted(input_fs)
+fs.spiffs\SPIFFS_mounted(input_fs)
 ```
 
 **Реализация C:** [spiffs_hydrogen.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-26)
@@ -988,7 +988,7 @@ spiffs_file SPIFFS_open ( spiffs * fs , const char * path , spiffs_flags flags ,
 **Форма вызова [`SPIFFS_open`](../fs.lm2#L3861):**
 
 ```lm2
-fs\spiffs\SPIFFS_open(input_fs input_path input_flags input_mode)
+fs.spiffs\SPIFFS_open(input_fs input_path input_flags input_mode)
 ```
 
 **Реализация C:** [spiffs_hydrogen.c:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-209)
@@ -1023,7 +1023,7 @@ spiffs_file SPIFFS_open_by_dirent ( spiffs * fs , struct spiffs_dirent * e , spi
 **Форма вызова [`SPIFFS_open_by_dirent`](../fs.lm2#L3924):**
 
 ```lm2
-fs\spiffs\SPIFFS_open_by_dirent(input_fs input_e input_flags input_mode)
+fs.spiffs\SPIFFS_open_by_dirent(input_fs input_e input_flags input_mode)
 ```
 
 **Реализация C:** [spiffs_hydrogen.c:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-290)
@@ -1058,7 +1058,7 @@ spiffs_file SPIFFS_open_by_page ( spiffs * fs , spiffs_page_ix page_ix , spiffs_
 **Форма вызова [`SPIFFS_open_by_page`](../fs.lm2#L4161):**
 
 ```lm2
-fs\spiffs\SPIFFS_open_by_page(input_fs input_page_ix input_flags input_mode)
+fs.spiffs\SPIFFS_open_by_page(input_fs input_page_ix input_flags input_mode)
 ```
 
 **Реализация C:** [spiffs_hydrogen.c:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-323)
@@ -1092,7 +1092,7 @@ spiffs_DIR * SPIFFS_opendir ( spiffs * fs , const char * name , spiffs_DIR * d )
 **Форма вызова [`SPIFFS_opendir`](../fs.lm2#L3828):**
 
 ```lm2
-fs\spiffs\SPIFFS_opendir(input_fs input_name input_d)
+fs.spiffs\SPIFFS_opendir(input_fs input_name input_d)
 ```
 
 **Реализация C:** [spiffs_hydrogen.c:1045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-1045)
@@ -1124,7 +1124,7 @@ s32_t SPIFFS_probe_fs ( spiffs_config * config )
 **Форма вызова [`SPIFFS_probe_fs`](../fs.lm2#L4322):**
 
 ```lm2
-fs\spiffs\SPIFFS_probe_fs(input_config)
+fs.spiffs\SPIFFS_probe_fs(input_config)
 ```
 
 <details>
@@ -1176,7 +1176,7 @@ s32_t SPIFFS_read ( spiffs * fs , spiffs_file fh , void * buf , s32_t len )
 **Форма вызова [`SPIFFS_read`](../fs.lm2#L4041):**
 
 ```lm2
-fs\spiffs\SPIFFS_read(input_fs input_fh input_buf input_len)
+fs.spiffs\SPIFFS_read(input_fs input_fh input_buf input_len)
 ```
 
 **Реализация C:** [spiffs_hydrogen.c:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-424)
@@ -1209,7 +1209,7 @@ struct spiffs_dirent * SPIFFS_readdir ( spiffs_DIR * d , struct spiffs_dirent * 
 **Форма вызова [`SPIFFS_readdir`](../fs.lm2#L3769):**
 
 ```lm2
-fs\spiffs\SPIFFS_readdir(input_d input_e)
+fs.spiffs\SPIFFS_readdir(input_d input_e)
 ```
 
 **Реализация C:** [spiffs_hydrogen.c:1103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-1103)
@@ -1242,7 +1242,7 @@ s32_t SPIFFS_remove ( spiffs * fs , const char * path )
 **Форма вызова [`SPIFFS_remove`](../fs.lm2#L3782):**
 
 ```lm2
-fs\spiffs\SPIFFS_remove(input_fs input_path)
+fs.spiffs\SPIFFS_remove(input_fs input_path)
 ```
 
 **Реализация C:** [spiffs_hydrogen.c:651](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-651)
@@ -1276,7 +1276,7 @@ s32_t SPIFFS_rename ( spiffs * fs , const char * old , const char * newPath )
 **Форма вызова [`SPIFFS_rename`](../fs.lm2#L3796):**
 
 ```lm2
-fs\spiffs\SPIFFS_rename(input_fs input_old input_newPath)
+fs.spiffs\SPIFFS_rename(input_fs input_old input_newPath)
 ```
 
 **Реализация C:** [spiffs_hydrogen.c:915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-915)
@@ -1309,7 +1309,7 @@ s32_t SPIFFS_set_file_callback_func ( spiffs * fs , spiffs_file_callback cb_func
 **Форма вызова [`SPIFFS_set_file_callback_func`](../fs.lm2#L4008):**
 
 ```lm2
-fs\spiffs\SPIFFS_set_file_callback_func(input_fs input_cb_func)
+fs.spiffs\SPIFFS_set_file_callback_func(input_fs input_cb_func)
 ```
 
 <details>
@@ -1350,7 +1350,7 @@ s32_t SPIFFS_stat ( spiffs * fs , const char * path , spiffs_stat * s )
 **Форма вызова [`SPIFFS_stat`](../fs.lm2#L3843):**
 
 ```lm2
-fs\spiffs\SPIFFS_stat(input_fs input_path input_s)
+fs.spiffs\SPIFFS_stat(input_fs input_path input_s)
 ```
 
 **Реализация C:** [spiffs_hydrogen.c:795](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-795)
@@ -1383,7 +1383,7 @@ s32_t SPIFFS_tell ( spiffs * fs , spiffs_file fh )
 **Форма вызова [`SPIFFS_tell`](../fs.lm2#L3992):**
 
 ```lm2
-fs\spiffs\SPIFFS_tell(input_fs input_fh)
+fs.spiffs\SPIFFS_tell(input_fs input_fh)
 ```
 
 **Реализация C:** [spiffs_hydrogen.c:1262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-1262)
@@ -1413,7 +1413,7 @@ void SPIFFS_unmount ( spiffs * fs )
 **Форма вызова [`SPIFFS_unmount`](../fs.lm2#L4299):**
 
 ```lm2
-fs\spiffs\SPIFFS_unmount(input_fs)
+fs.spiffs\SPIFFS_unmount(input_fs)
 ```
 
 **Реализация C:** [spiffs_hydrogen.c:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-155)
@@ -1447,7 +1447,7 @@ s32_t SPIFFS_update_meta ( spiffs * fs , const char * name , const void * meta )
 **Форма вызова [`SPIFFS_update_meta`](../fs.lm2#L3811):**
 
 ```lm2
-fs\spiffs\SPIFFS_update_meta(input_fs input_name input_meta)
+fs.spiffs\SPIFFS_update_meta(input_fs input_name input_meta)
 ```
 
 **Реализация C:** [spiffs_hydrogen.c:971](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-971)
@@ -1479,7 +1479,7 @@ s32_t SPIFFS_vis ( spiffs * fs )
 **Форма вызова [`SPIFFS_vis`](../fs.lm2#L4274):**
 
 ```lm2
-fs\spiffs\SPIFFS_vis(input_fs)
+fs.spiffs\SPIFFS_vis(input_fs)
 ```
 
 **Реализация C:** [spiffs_hydrogen.c:1430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-1430)
@@ -1514,7 +1514,7 @@ s32_t SPIFFS_write ( spiffs * fs , spiffs_file fh , void * buf , s32_t len )
 **Форма вызова [`SPIFFS_write`](../fs.lm2#L4051):**
 
 ```lm2
-fs\spiffs\SPIFFS_write(input_fs input_fh input_buf input_len)
+fs.spiffs\SPIFFS_write(input_fs input_fh input_buf input_len)
 ```
 
 **Реализация C:** [spiffs_hydrogen.c:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-458)
@@ -1536,9 +1536,9 @@ include: "../bindings/extensions/storage_extra_spiffs.lm2"
 SpiffsRemount:
     return: int
     run:
-        filesystem :fs\spiffs\spiffs
-        options :fs\spiffs\spiffs_config
-        file :fs\spiffs\spiffs_file
+        filesystem :fs.spiffs\spiffs
+        options :fs.spiffs\spiffs_config
+        file :fs.spiffs\spiffs_file
         work :[512]uint8_t
         output :[6]char
         Standard\memset(@output[0], 0, 6)
@@ -1556,20 +1556,20 @@ SpiffsRemount:
         options\hal_read_f := SpiffsNative\readCallback()
         options\hal_write_f := SpiffsNative\writeCallback()
         options\hal_erase_f := SpiffsNative\eraseCallback()
-        Standard\assert(fs\SPIFFS_mount(@filesystem, @options, @work[0], descriptors, 4096, cache, 4096, 0) = SpiffsNative\SPIFFS_ERR_NOT_A_FS())
-        Standard\assert(fs\SPIFFS_format(@filesystem) = SpiffsNative\SPIFFS_OK())
-        Standard\assert(fs\SPIFFS_mount(@filesystem, @options, @work[0], descriptors, 4096, cache, 4096, 0) = SpiffsNative\SPIFFS_OK())
-        file := fs\SPIFFS_open(@filesystem, "sample", SpiffsNative\SPIFFS_CREAT() | SpiffsNative\SPIFFS_RDWR(), 0)
+        Standard\assert(fs.SPIFFS_mount(@filesystem, @options, @work[0], descriptors, 4096, cache, 4096, 0) = SpiffsNative\SPIFFS_ERR_NOT_A_FS())
+        Standard\assert(fs.SPIFFS_format(@filesystem) = SpiffsNative\SPIFFS_OK())
+        Standard\assert(fs.SPIFFS_mount(@filesystem, @options, @work[0], descriptors, 4096, cache, 4096, 0) = SpiffsNative\SPIFFS_OK())
+        file := fs.SPIFFS_open(@filesystem, "sample", SpiffsNative\SPIFFS_CREAT() | SpiffsNative\SPIFFS_RDWR(), 0)
         Standard\assert(file >= 0)
-        Standard\assert(fs\SPIFFS_write(@filesystem, file, "flash", 5) = 5)
-        Standard\assert(fs\SPIFFS_close(@filesystem, file) = SpiffsNative\SPIFFS_OK())
-        fs\SPIFFS_unmount(@filesystem)
-        Standard\assert(fs\SPIFFS_mount(@filesystem, @options, @work[0], descriptors, 4096, cache, 4096, 0) = SpiffsNative\SPIFFS_OK())
-        file := fs\SPIFFS_open(@filesystem, "sample", SpiffsNative\SPIFFS_RDONLY(), 0)
+        Standard\assert(fs.SPIFFS_write(@filesystem, file, "flash", 5) = 5)
+        Standard\assert(fs.SPIFFS_close(@filesystem, file) = SpiffsNative\SPIFFS_OK())
+        fs.SPIFFS_unmount(@filesystem)
+        Standard\assert(fs.SPIFFS_mount(@filesystem, @options, @work[0], descriptors, 4096, cache, 4096, 0) = SpiffsNative\SPIFFS_OK())
+        file := fs.SPIFFS_open(@filesystem, "sample", SpiffsNative\SPIFFS_RDONLY(), 0)
         Standard\assert(file >= 0)
-        Standard\assert(fs\SPIFFS_read(@filesystem, file, @output[0], 5) = 5 && Standard\strcmp(@output[0], "flash") = 0)
-        Standard\assert(fs\SPIFFS_close(@filesystem, file) = SpiffsNative\SPIFFS_OK())
-        fs\SPIFFS_unmount(@filesystem)
+        Standard\assert(fs.SPIFFS_read(@filesystem, file, @output[0], 5) = 5 && Standard\strcmp(@output[0], "flash") = 0)
+        Standard\assert(fs.SPIFFS_close(@filesystem, file) = SpiffsNative\SPIFFS_OK())
+        fs.SPIFFS_unmount(@filesystem)
         Standard\free(cache)
         Standard\free(descriptors)
         Standard\puts("SPIFFS after remount: flash")

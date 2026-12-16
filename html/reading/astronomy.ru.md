@@ -1,20 +1,6 @@
 <details>
-<summary>Связанные материалы (47)</summary>
+<summary>Связанные материалы (33)</summary>
 
-- [LMX adapter: orbit.lm2:100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-100)
-- [LMX adapter: orbit.lm2:120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-120)
-- [LMX adapter: orbit.lm2:134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-134)
-- [LMX adapter: orbit.lm2:146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-146)
-- [LMX adapter: orbit.lm2:159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-159)
-- [LMX adapter: orbit.lm2:178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-178)
-- [LMX adapter: orbit.lm2:191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-191)
-- [LMX adapter: orbit.lm2:207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-207)
-- [LMX adapter: orbit.lm2:220](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-220)
-- [LMX adapter: orbit.lm2:234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-234)
-- [LMX adapter: orbit.lm2:248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-248)
-- [LMX adapter: orbit.lm2:28](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-28)
-- [LMX adapter: orbit.lm2:39](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-39)
-- [LMX adapter: orbit.lm2:52](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-52)
 - [Исходник C: SGP4.h:251 (sgp4: dpper)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-251)
 - [Исходник C: SGP4.h:260 (sgp4: dscom)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-260)
 - [Исходник C: SGP4.h:263 (sgp4: dsinit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-263)
@@ -122,13 +108,13 @@ UTC удобно связывает вычисление с граждански
 ```lmx
 double: base day fraction
 int: year month date
-Standard\assert(astro\eraCal2jd(2000 1 1 @base @day) = 0)
+Standard\assert(astro.eraCal2jd(2000 1 1 @base @day) = 0)
 Standard\assert(base + day = 2451544.5)
 ```
 
 Midnight 2000-01-01 соответствует сумме 2451544.5.
 
-Пример и операции: [more\_science\_calendar\_julian\_day.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_calendar_julian_day.lm3&lang=ru#line-7) · [astro\\eraCal2jd](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fastro.lm2&lang=ru#line-3133).
+Полный пример: [more\_science\_calendar\_julian\_day.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_calendar_julian_day.lm3&lang=ru#line-7).
 
 <a id="reading-figure-4"></a>
 
@@ -154,13 +140,13 @@ Midnight 2000-01-01 соответствует сумме 2451544.5.
 base и day содержат two-part Julian date предыдущего call; outputs объявлены.
 
 ```lmx
-Standard\assert(astro\eraJd2cal(base day @year @month @date @fraction) = 0)
+Standard\assert(astro.eraJd2cal(base day @year @month @date @fraction) = 0)
 Standard\assert(year = 2000 && month = 1 && date = 1 && fraction = 0)
 ```
 
 Возвращаются year 2000, month 1, day 1, fraction 0.
 
-Пример и операции: [more\_science\_calendar\_julian\_day.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_calendar_julian_day.lm3&lang=ru#line-11) · [astro\\eraJd2cal](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fastro.lm2&lang=ru#line-2961).
+Полный пример: [more\_science\_calendar\_julian\_day.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_calendar_julian_day.lm3&lang=ru#line-11).
 
 <a id="reading-figure-5"></a>
 
@@ -179,14 +165,14 @@ Epoch — момент, к которому относятся исходные 
 line1 и line2 — TLE fixture 2000 года; tle, position и velocity выделены.
 
 ```lmx
-orbit\parseLines(@tle @line1[0] @line2[0])
-orbit\getRV(@tle 0 @position[0] @velocity[0])
+orbit.parseLines(@tle @line1[0] @line2[0])
+orbit.getRV(@tle 0 @position[0] @velocity[0])
 Standard\assert(tle\sgp4Error = 0)
 ```
 
 Argument 0 — время относительно epoch; это не текущая позиция спутника.
 
-Пример и операции: [more\_science\_satellite\_epoch\_state.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_satellite_epoch_state.lm3&lang=ru#line-18) · [orbit\\parseLines](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-256) · [orbit\\getRV](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-229).
+Полный пример: [more\_science\_satellite\_epoch\_state.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_satellite_epoch_state.lm3&lang=ru#line-18).
 
 <a id="reading-figure-6"></a>
 
@@ -768,22 +754,8 @@ Argument 0 — время относительно epoch; это не текущ
 3. USNO: Terrestrial Time (seconds) — перевод [TT = TAI + 32.184…](https://aa.usno.navy.mil/faq/TT#:~:text=TT%20%3D%20TAI%20%2B%2032.184).
 
 <details>
-<summary>Связанные материалы (47)</summary>
+<summary>Связанные материалы (33)</summary>
 
-- [LMX adapter: orbit.lm2:100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-100)
-- [LMX adapter: orbit.lm2:120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-120)
-- [LMX adapter: orbit.lm2:134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-134)
-- [LMX adapter: orbit.lm2:146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-146)
-- [LMX adapter: orbit.lm2:159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-159)
-- [LMX adapter: orbit.lm2:178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-178)
-- [LMX adapter: orbit.lm2:191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-191)
-- [LMX adapter: orbit.lm2:207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-207)
-- [LMX adapter: orbit.lm2:220](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-220)
-- [LMX adapter: orbit.lm2:234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-234)
-- [LMX adapter: orbit.lm2:248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-248)
-- [LMX adapter: orbit.lm2:28](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-28)
-- [LMX adapter: orbit.lm2:39](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-39)
-- [LMX adapter: orbit.lm2:52](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-52)
 - [Исходник C: SGP4.h:251 (sgp4: dpper)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-251)
 - [Исходник C: SGP4.h:260 (sgp4: dscom)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-260)
 - [Исходник C: SGP4.h:263 (sgp4: dsinit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-263)

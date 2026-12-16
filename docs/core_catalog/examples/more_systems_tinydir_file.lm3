@@ -8,8 +8,8 @@ MoreSystemsTinydirFile:
         Standard\assert(output != 0)
         Standard\assert(Standard\fputs("name,value\n" output) >= 0)
         Standard\assert(Standard\fclose(output) = 0)
-        file :os\path\tinydir\tinydir_file
-        Standard\assert(os\path\tinydir\tinydir_file_open(@file "report.csv") = 0)
+        file :os.path\tinydir\tinydir_file
+        Standard\assert(os.path\tinydir\tinydir_file_open(@file "report.csv") = 0)
         Standard\assert(file\is_reg != 0 && file\is_dir = 0)
         Standard\assert(Standard\strcmp(file\name "report.csv") = 0 && Standard\strcmp(file\extension "csv") = 0)
         Standard\assert(Standard\remove("report.csv") = 0)

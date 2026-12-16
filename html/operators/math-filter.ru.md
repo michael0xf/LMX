@@ -28,14 +28,14 @@
 | `kf`, `kfm` | Состояние фильтра и описание измерений, которые требуется инициализировать. |
 | `num_states`, `num_inputs`, `num_observations` | Размеры вектора состояния, управления и измерений; они определяют размеры матриц Q16.16. |
 
-- [`math\filter\kalman_filter_initialize`](../../docs/core_catalog/bindings/math.lm2#L1583)
+- [`math.filter\kalman_filter_initialize`](../../docs/core_catalog/bindings/math.lm2#L1583)
 
   Инициализирует фильтр Калмана
 
   **Форма вызова [`kalman_filter_initialize`](../../docs/core_catalog/bindings/math.lm2#L1583):**
 
   ```lm2
-  math\filter\fixkalman\kalman_filter_initialize(input_kf input_num_states input_num_inputs)
+  math.filter\fixkalman\kalman_filter_initialize(input_kf input_num_states input_num_inputs)
   ```
 
   **Реализация C:** [fixkalman.c:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=ru#line-297)
@@ -48,14 +48,14 @@
 
   [По теме: Как sensor fusion объединяет измерения в оценку состояния](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
-- [`math\filter\kalman_filter_initialize_uc`](../../docs/core_catalog/bindings/math.lm2#L1629)
+- [`math.filter\kalman_filter_initialize_uc`](../../docs/core_catalog/bindings/math.lm2#L1629)
 
   Инициализирует фильтр Калмана
 
   **Форма вызова [`kalman_filter_initialize_uc`](../../docs/core_catalog/bindings/math.lm2#L1629):**
 
   ```lm2
-  math\filter\fixkalman\kalman_filter_initialize_uc(input_kf input_num_states)
+  math.filter\fixkalman\kalman_filter_initialize_uc(input_kf input_num_states)
   ```
 
   <a id="worked-capi_406ef932083b3559"></a>
@@ -65,7 +65,7 @@
 
   ```lm2
   if: settingsChanged
-      math\filter\fixkalman\kalman_filter_initialize_uc(kf num_states)
+      math.filter\fixkalman\kalman_filter_initialize_uc(kf num_states)
       settingsChanged := 0
   ```
 
@@ -81,14 +81,14 @@
 
   [По теме: Как sensor fusion объединяет измерения в оценку состояния](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
-- [`math\filter\kalman_observation_initialize`](../../docs/core_catalog/bindings/math.lm2#L1555)
+- [`math.filter\kalman_observation_initialize`](../../docs/core_catalog/bindings/math.lm2#L1555)
 
   Устанавливает вектор измерения
 
   **Форма вызова [`kalman_observation_initialize`](../../docs/core_catalog/bindings/math.lm2#L1555):**
 
   ```lm2
-  math\filter\fixkalman\kalman_observation_initialize(input_kfm input_num_states input_num_observations)
+  math.filter\fixkalman\kalman_observation_initialize(input_kfm input_num_states input_num_observations)
   ```
 
   **Реализация C:** [fixkalman.c:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=ru#line-381)
@@ -112,14 +112,14 @@
 | `kfm` | Модель измерений: вектор `z`, матрица наблюдения `H` и ковариация шума `R`. |
 | `deltaT`, `lambda` | Интервал шага для временной модели и коэффициент настройки уверенности; значения передаются в Q16.16. |
 
-- [`math\filter\kalman_predict_x_uc`](../../docs/core_catalog/bindings/math.lm2#L1541)
+- [`math.filter\kalman_predict_x_uc`](../../docs/core_catalog/bindings/math.lm2#L1541)
 
   Выполняет шаг обновления/прогнозирования времени только вектора состояния.
 
   **Форма вызова [`kalman_predict_x_uc`](../../docs/core_catalog/bindings/math.lm2#L1541):**
 
   ```lm2
-  math\filter\fixkalman\kalman_predict_x_uc(input_kf)
+  math.filter\fixkalman\kalman_predict_x_uc(input_kf)
   ```
 
   <details>
@@ -140,14 +140,14 @@
 
   [По теме: Как sensor fusion объединяет измерения в оценку состояния](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
-- [`math\filter\kalman_predict_x`](../../docs/core_catalog/bindings/math.lm2#L1524)
+- [`math.filter\kalman_predict_x`](../../docs/core_catalog/bindings/math.lm2#L1524)
 
   Выполняет шаг обновления/прогнозирования времени только вектора состояния.
 
   **Форма вызова [`kalman_predict_x`](../../docs/core_catalog/bindings/math.lm2#L1524):**
 
   ```lm2
-  math\filter\fixkalman\kalman_predict_x(input_kf)
+  math.filter\fixkalman\kalman_predict_x(input_kf)
   ```
 
   <a id="worked-capi_1f78aa14d54ea612"></a>
@@ -157,7 +157,7 @@
 
   ```lm2
   if: hasItem
-      math\filter\fixkalman\kalman_predict_x(kf)
+      math.filter\fixkalman\kalman_predict_x(kf)
       calls += 1
   ```
 
@@ -181,14 +181,14 @@
 
   [По теме: Как sensor fusion объединяет измерения в оценку состояния](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
-- [`math\filter\kalman_predict_uc`](../../docs/core_catalog/bindings/math.lm2#L1802)
+- [`math.filter\kalman_predict_uc`](../../docs/core_catalog/bindings/math.lm2#L1802)
 
   Выполняет этап обновления/прогноза времени.
 
   **Форма вызова [`kalman_predict_uc`](../../docs/core_catalog/bindings/math.lm2#L1802):**
 
   ```lm2
-  math\filter\fixkalman\kalman_predict_uc(input_kf)
+  math.filter\fixkalman\kalman_predict_uc(input_kf)
   ```
 
   <details>
@@ -209,14 +209,14 @@
 
   [По теме: Как sensor fusion объединяет измерения в оценку состояния](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
-- [`math\filter\kalman_predict_tuned_uc`](../../docs/core_catalog/bindings/math.lm2#L1686)
+- [`math.filter\kalman_predict_tuned_uc`](../../docs/core_catalog/bindings/math.lm2#L1686)
 
   Выполняет этап обновления/прогноза времени.
 
   **Форма вызова [`kalman_predict_tuned_uc`](../../docs/core_catalog/bindings/math.lm2#L1686):**
 
   ```lm2
-  math\filter\fixkalman\kalman_predict_tuned_uc(input_kf input_lambda)
+  math.filter\fixkalman\kalman_predict_tuned_uc(input_kf input_lambda)
   ```
 
   <details>
@@ -237,14 +237,14 @@
 
   [По теме: Как sensor fusion объединяет измерения в оценку состояния](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
-- [`math\filter\kalman_predict_tuned`](../../docs/core_catalog/bindings/math.lm2#L1644)
+- [`math.filter\kalman_predict_tuned`](../../docs/core_catalog/bindings/math.lm2#L1644)
 
   Выполняет этап обновления/прогноза времени.
 
   **Форма вызова [`kalman_predict_tuned`](../../docs/core_catalog/bindings/math.lm2#L1644):**
 
   ```lm2
-  math\filter\fixkalman\kalman_predict_tuned(input_kf input_lambda)
+  math.filter\fixkalman\kalman_predict_tuned(input_kf input_lambda)
   ```
 
   <details>
@@ -265,14 +265,14 @@
 
   [По теме: Как sensor fusion объединяет измерения в оценку состояния](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
-- [`math\filter\kalman_predict_P_uc`](../../docs/core_catalog/bindings/math.lm2#L1535)
+- [`math.filter\kalman_predict_P_uc`](../../docs/core_catalog/bindings/math.lm2#L1535)
 
   Выполняет этап обновления/прогнозирования времени только ковариационной матрицы состояния.
 
   **Форма вызова [`kalman_predict_P_uc`](../../docs/core_catalog/bindings/math.lm2#L1535):**
 
   ```lm2
-  math\filter\fixkalman\kalman_predict_P_uc(input_kf)
+  math.filter\fixkalman\kalman_predict_P_uc(input_kf)
   ```
 
   <details>
@@ -293,14 +293,14 @@
 
   [По теме: Как sensor fusion объединяет измерения в оценку состояния](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
-- [`math\filter\kalman_predict_P_tuned_uc`](../../docs/core_catalog/bindings/math.lm2#L1616)
+- [`math.filter\kalman_predict_P_tuned_uc`](../../docs/core_catalog/bindings/math.lm2#L1616)
 
   Выполняет этап обновления/прогнозирования времени только ковариационной матрицы состояния.
 
   **Форма вызова [`kalman_predict_P_tuned_uc`](../../docs/core_catalog/bindings/math.lm2#L1616):**
 
   ```lm2
-  math\filter\fixkalman\kalman_predict_P_tuned_uc(input_kf input_lambda)
+  math.filter\fixkalman\kalman_predict_P_tuned_uc(input_kf input_lambda)
   ```
 
   <details>
@@ -321,14 +321,14 @@
 
   [По теме: Как sensor fusion объединяет измерения в оценку состояния](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
-- [`math\filter\kalman_predict_P_tuned`](../../docs/core_catalog/bindings/math.lm2#L1569)
+- [`math.filter\kalman_predict_P_tuned`](../../docs/core_catalog/bindings/math.lm2#L1569)
 
   Выполняет этап обновления/прогнозирования времени только ковариационной матрицы состояния.
 
   **Форма вызова [`kalman_predict_P_tuned`](../../docs/core_catalog/bindings/math.lm2#L1569):**
 
   ```lm2
-  math\filter\fixkalman\kalman_predict_P_tuned(input_kf input_lambda)
+  math.filter\fixkalman\kalman_predict_P_tuned(input_kf input_lambda)
   ```
 
   <details>
@@ -349,14 +349,14 @@
 
   [По теме: Как sensor fusion объединяет измерения в оценку состояния](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
-- [`math\filter\kalman_predict_P`](../../docs/core_catalog/bindings/math.lm2#L1518)
+- [`math.filter\kalman_predict_P`](../../docs/core_catalog/bindings/math.lm2#L1518)
 
   Выполняет этап обновления/прогнозирования времени только ковариационной матрицы состояния.
 
   **Форма вызова [`kalman_predict_P`](../../docs/core_catalog/bindings/math.lm2#L1518):**
 
   ```lm2
-  math\filter\fixkalman\kalman_predict_P(input_kf)
+  math.filter\fixkalman\kalman_predict_P(input_kf)
   ```
 
   <details>
@@ -377,14 +377,14 @@
 
   [По теме: Как sensor fusion объединяет измерения в оценку состояния](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
-- [`math\filter\kalman_predict`](../../docs/core_catalog/bindings/math.lm2#L1741)
+- [`math.filter\kalman_predict`](../../docs/core_catalog/bindings/math.lm2#L1741)
 
   Выполняет этап обновления/прогноза времени.
 
   **Форма вызова [`kalman_predict`](../../docs/core_catalog/bindings/math.lm2#L1741):**
 
   ```lm2
-  math\filter\fixkalman\kalman_predict(input_kf)
+  math.filter\fixkalman\kalman_predict(input_kf)
   ```
 
   <details>
@@ -405,14 +405,14 @@
 
   [По теме: Как sensor fusion объединяет измерения в оценку состояния](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
-- [`math\filter\kalman_cpredict_x_uc`](../../docs/core_catalog/bindings/math.lm2#L1603)
+- [`math.filter\kalman_cpredict_x_uc`](../../docs/core_catalog/bindings/math.lm2#L1603)
 
   Выполняет этап обновления/прогнозирования времени только вектора состояния с интегрированием.
 
   **Форма вызова [`kalman_cpredict_x_uc`](../../docs/core_catalog/bindings/math.lm2#L1603):**
 
   ```lm2
-  math\filter\fixkalman\kalman_cpredict_x_uc(input_kf input_deltaT)
+  math.filter\fixkalman\kalman_cpredict_x_uc(input_kf input_deltaT)
   ```
 
   <details>
@@ -435,14 +435,14 @@
 
   [По теме: Как sensor fusion объединяет измерения в оценку состояния](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
-- [`math\filter\kalman_cpredict_uc`](../../docs/core_catalog/bindings/math.lm2#L1672)
+- [`math.filter\kalman_cpredict_uc`](../../docs/core_catalog/bindings/math.lm2#L1672)
 
   Выполняет этап обновления/прогнозирования времени непрерывного фильтра с интеграцией.
 
   **Форма вызова [`kalman_cpredict_uc`](../../docs/core_catalog/bindings/math.lm2#L1672):**
 
   ```lm2
-  math\filter\fixkalman\kalman_cpredict_uc(input_kf input_deltaT)
+  math.filter\fixkalman\kalman_cpredict_uc(input_kf input_deltaT)
   ```
 
   <details>
@@ -463,14 +463,14 @@
 
   [По теме: Как sensor fusion объединяет измерения в оценку состояния](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
-- [`math\filter\kalman_cpredict_P_uc`](../../docs/core_catalog/bindings/math.lm2#L1596)
+- [`math.filter\kalman_cpredict_P_uc`](../../docs/core_catalog/bindings/math.lm2#L1596)
 
   Выполняет этап обновления/прогнозирования в непрерывном времени только для ковариационной матрицы состояния с интегрированием.
 
   **Форма вызова [`kalman_cpredict_P_uc`](../../docs/core_catalog/bindings/math.lm2#L1596):**
 
   ```lm2
-  math\filter\fixkalman\kalman_cpredict_P_uc(input_kf input_deltaT)
+  math.filter\fixkalman\kalman_cpredict_P_uc(input_kf input_deltaT)
   ```
 
   <details>
@@ -493,14 +493,14 @@
 
   [По теме: Как sensor fusion объединяет измерения в оценку состояния](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
-- [`math\filter\kalman_correct_uc`](../../docs/core_catalog/bindings/math.lm2#L1700)
+- [`math.filter\kalman_correct_uc`](../../docs/core_catalog/bindings/math.lm2#L1700)
 
   Выполняет этап обновления измерений.
 
   **Форма вызова [`kalman_correct_uc`](../../docs/core_catalog/bindings/math.lm2#L1700):**
 
   ```lm2
-  math\filter\fixkalman\kalman_correct_uc(input_kf input_kfm)
+  math.filter\fixkalman\kalman_correct_uc(input_kf input_kfm)
   ```
 
   **Реализация в заголовке:** [fixkalman.h:550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-550) · [LMX adapter: math.lm2:1691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1691)
@@ -513,14 +513,14 @@
 
   [По теме: Как sensor fusion объединяет измерения в оценку состояния](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
-- [`math\filter\kalman_correct`](../../docs/core_catalog/bindings/math.lm2#L1658)
+- [`math.filter\kalman_correct`](../../docs/core_catalog/bindings/math.lm2#L1658)
 
   Выполняет этап обновления измерений.
 
   **Форма вызова [`kalman_correct`](../../docs/core_catalog/bindings/math.lm2#L1658):**
 
   ```lm2
-  math\filter\fixkalman\kalman_correct(input_kf input_kfm)
+  math.filter\fixkalman\kalman_correct(input_kf input_kfm)
   ```
 
   **Реализация C:** [fixkalman.c:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=ru#line-680)
@@ -546,19 +546,19 @@
   ScalarMeasurementUpdate:
       return: int
       run:
-          filter :math\filter\fixkalman\kalman16_t
-          observation :math\filter\fixkalman\kalman16_observation_t
-          math\filter\kalman_filter_initialize(@filter 1 0)
-          math\filter\kalman_observation_initialize(@observation 1 1)
+          filter :math.filter\fixkalman\kalman16_t
+          observation :math.filter\fixkalman\kalman16_observation_t
+          math.filter\kalman_filter_initialize(@filter 1 0)
+          math.filter\kalman_observation_initialize(@observation 1 1)
           filter\x\data[0][0] := 10 * LibFixMathNative\one()
           filter\P\data[0][0] := 4 * LibFixMathNative\one()
           observation\z\data[0][0] := 14 * LibFixMathNative\one()
           observation\H\data[0][0] := LibFixMathNative\one()
           observation\R\data[0][0] := 4 * LibFixMathNative\one()
-          math\filter\kalman_correct(@filter @observation)
+          math.filter\kalman_correct(@filter @observation)
           Standard\assert(filter\x\errors = 0 && filter\P\errors = 0)
-          Standard\assert(math\fabs(number\fixed\fix16_to_dbl(filter\x\data[0][0]) - 12) < 0.001)
-          Standard\assert(math\fabs(number\fixed\fix16_to_dbl(filter\P\data[0][0]) - 2) < 0.001)
+          Standard\assert(math.fabs(number.fixed\fix16_to_dbl(filter\x\data[0][0]) - 12) < 0.001)
+          Standard\assert(math.fabs(number.fixed\fix16_to_dbl(filter\P\data[0][0]) - 2) < 0.001)
           Standard\puts("Kalman estimate = 12; variance = 2")
           return: 0
   ```
@@ -574,7 +574,7 @@
 
 **Аргументы:** `kf`, `kfm` — Фильтр или модель измерений, из которых получают матрицы. Возвращаемые адреса относятся к их внутренним данным: изменения этих матриц меняют модель.
 
-- [`math\filter\kalman_get_system_process_noise_uc`](../../docs/core_catalog/bindings/math.lm2#L1838)
+- [`math.filter\kalman_get_system_process_noise_uc`](../../docs/core_catalog/bindings/math.lm2#L1838)
 
   Получает pointer на вектор шума системного процесса.
 
@@ -583,7 +583,7 @@
   **Форма вызова [`kalman_get_system_process_noise_uc`](../../docs/core_catalog/bindings/math.lm2#L1838):**
 
   ```lm2
-  math\filter\fixkalman\kalman_get_system_process_noise_uc(input_kf)
+  math.filter\fixkalman\kalman_get_system_process_noise_uc(input_kf)
   ```
 
   **Реализация в заголовке:** [fixkalman.h:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-595) · [LMX adapter: math.lm2:1824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1824)
@@ -596,7 +596,7 @@
 
   [По теме: Как sensor fusion объединяет измерения в оценку состояния](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
-- [`math\filter\kalman_get_observation_process_noise`](../../docs/core_catalog/bindings/math.lm2#L1712)
+- [`math.filter\kalman_get_observation_process_noise`](../../docs/core_catalog/bindings/math.lm2#L1712)
 
   Получает pointer на матрицу шума процесса R.
 
@@ -605,7 +605,7 @@
   **Форма вызова [`kalman_get_observation_process_noise`](../../docs/core_catalog/bindings/math.lm2#L1712):**
 
   ```lm2
-  math\filter\fixkalman\kalman_get_observation_process_noise(input_kfm)
+  math.filter\fixkalman\kalman_get_observation_process_noise(input_kfm)
   ```
 
   **Реализация в заголовке:** [fixkalman.h:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-382) · [LMX adapter: math.lm2:1705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1705)
@@ -618,7 +618,7 @@
 
   [По теме: Как sensor fusion объединяет измерения в оценку состояния](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
-- [`math\filter\kalman_get_input_covariance`](../../docs/core_catalog/bindings/math.lm2#L1752)
+- [`math.filter\kalman_get_input_covariance`](../../docs/core_catalog/bindings/math.lm2#L1752)
 
   Получает pointer на входную ковариационную матрицу P.
 
@@ -627,7 +627,7 @@
   **Форма вызова [`kalman_get_input_covariance`](../../docs/core_catalog/bindings/math.lm2#L1752):**
 
   ```lm2
-  math\filter\fixkalman\kalman_get_input_covariance(input_kf)
+  math.filter\fixkalman\kalman_get_input_covariance(input_kf)
   ```
 
   **Реализация в заголовке:** [fixkalman.h:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-333) · [LMX adapter: math.lm2:1745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1745)
@@ -640,7 +640,7 @@
 
   [По теме: Как sensor fusion объединяет измерения в оценку состояния](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
-- [`math\filter\kalman_get_input_transition`](../../docs/core_catalog/bindings/math.lm2#L1759)
+- [`math.filter\kalman_get_input_transition`](../../docs/core_catalog/bindings/math.lm2#L1759)
 
   Получает pointer на входную матрицу перехода B.
 
@@ -649,7 +649,7 @@
   **Форма вызова [`kalman_get_input_transition`](../../docs/core_catalog/bindings/math.lm2#L1759):**
 
   ```lm2
-  math\filter\fixkalman\kalman_get_input_transition(input_kf)
+  math.filter\fixkalman\kalman_get_input_transition(input_kf)
   ```
 
   **Реализация в заголовке:** [fixkalman.h:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-322) · [LMX adapter: math.lm2:1745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1745)
@@ -662,7 +662,7 @@
 
   [По теме: Как sensor fusion объединяет измерения в оценку состояния](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
-- [`math\filter\kalman_get_input_vector`](../../docs/core_catalog/bindings/math.lm2#L1766)
+- [`math.filter\kalman_get_input_vector`](../../docs/core_catalog/bindings/math.lm2#L1766)
 
   Получает pointer на входной вектор u.
 
@@ -671,7 +671,7 @@
   **Форма вызова [`kalman_get_input_vector`](../../docs/core_catalog/bindings/math.lm2#L1766):**
 
   ```lm2
-  math\filter\fixkalman\kalman_get_input_vector(input_kf)
+  math.filter\fixkalman\kalman_get_input_vector(input_kf)
   ```
 
   <a id="worked-capi_dc9d63e9766d5445"></a>
@@ -680,7 +680,7 @@
   Сохраним адрес, возвращённый `kalman_get_input_vector`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@math\filter\fixkalman\LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16 math\filter\fixkalman\kalman_get_input_vector(kf)
+  address :@math.filter\fixkalman\LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16 math.filter\fixkalman\kalman_get_input_vector(kf)
   hasAddress :int (address != 0)
   ```
 
@@ -696,7 +696,7 @@
 
   [По теме: Как sensor fusion объединяет измерения в оценку состояния](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
-- [`math\filter\kalman_get_observation_transformation`](../../docs/core_catalog/bindings/math.lm2#L1730)
+- [`math.filter\kalman_get_observation_transformation`](../../docs/core_catalog/bindings/math.lm2#L1730)
 
   Получает pointer на матрицу преобразования измерений H.
 
@@ -705,7 +705,7 @@
   **Форма вызова [`kalman_get_observation_transformation`](../../docs/core_catalog/bindings/math.lm2#L1730):**
 
   ```lm2
-  math\filter\fixkalman\kalman_get_observation_transformation(input_kfm)
+  math.filter\fixkalman\kalman_get_observation_transformation(input_kfm)
   ```
 
   **Реализация в заголовке:** [fixkalman.h:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-371) · [LMX adapter: math.lm2:1723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1723)
@@ -718,7 +718,7 @@
 
   [По теме: Как sensor fusion объединяет измерения в оценку состояния](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
-- [`math\filter\kalman_get_observation_vector`](../../docs/core_catalog/bindings/math.lm2#L1719)
+- [`math.filter\kalman_get_observation_vector`](../../docs/core_catalog/bindings/math.lm2#L1719)
 
   Получает pointer на вектор измерения z.
 
@@ -727,7 +727,7 @@
   **Форма вызова [`kalman_get_observation_vector`](../../docs/core_catalog/bindings/math.lm2#L1719):**
 
   ```lm2
-  math\filter\fixkalman\kalman_get_observation_vector(input_kfm)
+  math.filter\fixkalman\kalman_get_observation_vector(input_kfm)
   ```
 
   **Реализация в заголовке:** [fixkalman.h:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-360) · [LMX adapter: math.lm2:1705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1705)
@@ -740,7 +740,7 @@
 
   [По теме: Как sensor fusion объединяет измерения в оценку состояния](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
-- [`math\filter\kalman_get_state_transition`](../../docs/core_catalog/bindings/math.lm2#L1773)
+- [`math.filter\kalman_get_state_transition`](../../docs/core_catalog/bindings/math.lm2#L1773)
 
   Получает pointer на матрицу перехода состояний A.
 
@@ -749,7 +749,7 @@
   **Форма вызова [`kalman_get_state_transition`](../../docs/core_catalog/bindings/math.lm2#L1773):**
 
   ```lm2
-  math\filter\fixkalman\kalman_get_state_transition(input_kf)
+  math.filter\fixkalman\kalman_get_state_transition(input_kf)
   ```
 
   **Реализация в заголовке:** [fixkalman.h:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-289) · [LMX adapter: math.lm2:1745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1745)
@@ -762,7 +762,7 @@
 
   [По теме: Как sensor fusion объединяет измерения в оценку состояния](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
-- [`math\filter\kalman_get_state_transition_uc`](../../docs/core_catalog/bindings/math.lm2#L1813)
+- [`math.filter\kalman_get_state_transition_uc`](../../docs/core_catalog/bindings/math.lm2#L1813)
 
   Получает pointer на матрицу перехода состояний A.
 
@@ -771,7 +771,7 @@
   **Форма вызова [`kalman_get_state_transition_uc`](../../docs/core_catalog/bindings/math.lm2#L1813):**
 
   ```lm2
-  math\filter\fixkalman\kalman_get_state_transition_uc(input_kf)
+  math.filter\fixkalman\kalman_get_state_transition_uc(input_kf)
   ```
 
   **Реализация в заголовке:** [fixkalman.h:573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-573) · [LMX adapter: math.lm2:1806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1806)
@@ -784,7 +784,7 @@
 
   [По теме: Как sensor fusion объединяет измерения в оценку состояния](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
-- [`math\filter\kalman_get_state_vector`](../../docs/core_catalog/bindings/math.lm2#L1780)
+- [`math.filter\kalman_get_state_vector`](../../docs/core_catalog/bindings/math.lm2#L1780)
 
   Получает pointer на вектор состояния x.
 
@@ -793,7 +793,7 @@
   **Форма вызова [`kalman_get_state_vector`](../../docs/core_catalog/bindings/math.lm2#L1780):**
 
   ```lm2
-  math\filter\fixkalman\kalman_get_state_vector(input_kf)
+  math.filter\fixkalman\kalman_get_state_vector(input_kf)
   ```
 
   **Реализация в заголовке:** [fixkalman.h:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-278) · [LMX adapter: math.lm2:1745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1745)
@@ -806,7 +806,7 @@
 
   [По теме: Как sensor fusion объединяет измерения в оценку состояния](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
-- [`math\filter\kalman_get_state_vector_uc`](../../docs/core_catalog/bindings/math.lm2#L1820)
+- [`math.filter\kalman_get_state_vector_uc`](../../docs/core_catalog/bindings/math.lm2#L1820)
 
   Получает pointer на вектор состояния x.
 
@@ -815,7 +815,7 @@
   **Форма вызова [`kalman_get_state_vector_uc`](../../docs/core_catalog/bindings/math.lm2#L1820):**
 
   ```lm2
-  math\filter\fixkalman\kalman_get_state_vector_uc(input_kf)
+  math.filter\fixkalman\kalman_get_state_vector_uc(input_kf)
   ```
 
   **Реализация в заголовке:** [fixkalman.h:562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-562) · [LMX adapter: math.lm2:1806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1806)
@@ -828,7 +828,7 @@
 
   [По теме: Как sensor fusion объединяет измерения в оценку состояния](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
-- [`math\filter\kalman_get_system_covariance`](../../docs/core_catalog/bindings/math.lm2#L1791)
+- [`math.filter\kalman_get_system_covariance`](../../docs/core_catalog/bindings/math.lm2#L1791)
 
   Получает pointer на ковариационную матрицу системы P.
 
@@ -837,7 +837,7 @@
   **Форма вызова [`kalman_get_system_covariance`](../../docs/core_catalog/bindings/math.lm2#L1791):**
 
   ```lm2
-  math\filter\fixkalman\kalman_get_system_covariance(input_kf)
+  math.filter\fixkalman\kalman_get_system_covariance(input_kf)
   ```
 
   **Реализация в заголовке:** [fixkalman.h:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-300) · [LMX adapter: math.lm2:1784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1784)
@@ -850,7 +850,7 @@
 
   [По теме: Как sensor fusion объединяет измерения в оценку состояния](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
-- [`math\filter\kalman_get_system_covariance_uc`](../../docs/core_catalog/bindings/math.lm2#L1831)
+- [`math.filter\kalman_get_system_covariance_uc`](../../docs/core_catalog/bindings/math.lm2#L1831)
 
   Получает pointer на ковариационную матрицу системы P.
 
@@ -859,7 +859,7 @@
   **Форма вызова [`kalman_get_system_covariance_uc`](../../docs/core_catalog/bindings/math.lm2#L1831):**
 
   ```lm2
-  math\filter\fixkalman\kalman_get_system_covariance_uc(input_kf)
+  math.filter\fixkalman\kalman_get_system_covariance_uc(input_kf)
   ```
 
   **Реализация в заголовке:** [fixkalman.h:584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-584) · [LMX adapter: math.lm2:1824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1824)
@@ -879,10 +879,10 @@
 
 ```lm2
 CurrentEstimate:
-    filter :@math\filter\fixkalman\kalman16_t
-    return: @math\filter\fixkalman\LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16
+    filter :@math.filter\fixkalman\kalman16_t
+    return: @math.filter\fixkalman\LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16
     run:
-        return: math\filter\fixkalman\kalman_get_state_vector(filter)
+        return: math.filter\fixkalman\kalman_get_state_vector(filter)
 ```
 
 Получаем указатель на столбец из двух чисел внутри фильтра. Он действителен, пока существует фильтр. Для сохранения старой оценки скопируйте значения.

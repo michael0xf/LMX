@@ -9,11 +9,11 @@
 
 ```lm2
 AscendingPair:
-    const: first :@number\real\libbf\bf_t
-    const: second :@number\real\libbf\bf_t
+    const: first :@number.real\libbf\bf_t
+    const: second :@number.real\libbf\bf_t
     return: int
     run:
-        order :int number\real\libbf\cmp(first second)
+        order :int number.real\libbf\cmp(first second)
         return: order < 0
 ```
 
@@ -62,7 +62,7 @@ int bf_acos ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
 **Форма вызова [`bf_acos`](../number.lm2#L16497):**
 
 ```lm2
-number\real\libbf\acos(input_r input_a input_prec input_flags)
+number.real\libbf\acos(input_r input_a input_prec input_flags)
 ```
 
 **Реализация C:** [libbf.c:5298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-5298)
@@ -96,7 +96,7 @@ int bf_add ( bf_t * r , const bf_t * a , const bf_t * b , limb_t prec , bf_flags
 **Форма вызова [`bf_add`](../number.lm2#L16629):**
 
 ```lm2
-number\real\libbf\add(input_r input_a input_b input_prec input_flags)
+number.real\libbf\add(input_r input_a input_b input_prec input_flags)
 ```
 
 **Реализация C:** [libbf.c:2225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2225)
@@ -117,23 +117,23 @@ include: "../bindings/extensions/numeric_extra_libbf.lm2"
 RetainTinyIncrement:
     return: int
     run:
-        context :number\real\libbf\bf_context_t
-        number\real\libbf\bf_t: one epsilon sum difference
-        number\real\context_init(@context LibBfNative\reallocator() 0)
-        number\real\init(@context @one)
-        number\real\init(@context @epsilon)
-        number\real\init(@context @sum)
-        number\real\init(@context @difference)
-        Standard\assert(number\real\set_ui(@one 1) = 0 && number\real\set_ui(@epsilon 1) = 0)
-        Standard\assert(number\real\mul_2exp(@epsilon, -100, 256, LibBfNative\roundToNearest()) = 0)
-        Standard\assert(number\real\add(@sum @one @epsilon 256 LibBfNative\roundToNearest()) = 0)
-        Standard\assert(number\real\sub(@difference @sum @one 256 LibBfNative\roundToNearest()) = 0)
-        Standard\assert(! number\real\is_zero(@difference) && number\real\cmp_eq(@difference @epsilon))
-        number\real\delete(@difference)
-        number\real\delete(@sum)
-        number\real\delete(@epsilon)
-        number\real\delete(@one)
-        number\real\context_end(@context)
+        context :number.real\libbf\bf_context_t
+        number.real\libbf\bf_t: one epsilon sum difference
+        number.real\context_init(@context LibBfNative\reallocator() 0)
+        number.real\init(@context @one)
+        number.real\init(@context @epsilon)
+        number.real\init(@context @sum)
+        number.real\init(@context @difference)
+        Standard\assert(number.real\set_ui(@one 1) = 0 && number.real\set_ui(@epsilon 1) = 0)
+        Standard\assert(number.real\mul_2exp(@epsilon, -100, 256, LibBfNative\roundToNearest()) = 0)
+        Standard\assert(number.real\add(@sum @one @epsilon 256 LibBfNative\roundToNearest()) = 0)
+        Standard\assert(number.real\sub(@difference @sum @one 256 LibBfNative\roundToNearest()) = 0)
+        Standard\assert(! number.real\is_zero(@difference) && number.real\cmp_eq(@difference @epsilon))
+        number.real\delete(@difference)
+        number.real\delete(@sum)
+        number.real\delete(@epsilon)
+        number.real\delete(@one)
+        number.real\context_end(@context)
         Standard\puts("256-bit real: (1 + 2^-100) - 1 = 2^-100")
         return: 0
 ```
@@ -167,7 +167,7 @@ int bf_add_si ( bf_t * r , const bf_t * a , int64_t b1 , limb_t prec , bf_flags_
 **Форма вызова [`bf_add_si`](../number.lm2#L16472):**
 
 ```lm2
-number\real\libbf\add_si(input_r input_a input_b1 input_prec input_flags)
+number.real\libbf\add_si(input_r input_a input_b1 input_prec input_flags)
 ```
 
 **Реализация C:** [libbf.c:2267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2267)
@@ -200,7 +200,7 @@ int bf_asin ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
 **Форма вызова [`bf_asin`](../number.lm2#L16505):**
 
 ```lm2
-number\real\libbf\asin(input_r input_a input_prec input_flags)
+number.real\libbf\asin(input_r input_a input_prec input_flags)
 ```
 
 **Реализация C:** [libbf.c:5257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-5257)
@@ -233,7 +233,7 @@ int bf_atan ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
 **Форма вызова [`bf_atan`](../number.lm2#L16513):**
 
 ```lm2
-number\real\libbf\atan(input_r input_a input_prec input_flags)
+number.real\libbf\atan(input_r input_a input_prec input_flags)
 ```
 
 **Реализация C:** [libbf.c:5136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-5136)
@@ -267,7 +267,7 @@ int bf_atan2 ( bf_t * r , const bf_t * y , const bf_t * x , limb_t prec , bf_fla
 **Форма вызова [`bf_atan2`](../number.lm2#L16689):**
 
 ```lm2
-number\real\libbf\atan2(input_r input_y input_x input_prec input_flags)
+number.real\libbf\atan2(input_r input_y input_x input_prec input_flags)
 ```
 
 **Реализация C:** [libbf.c:5220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-5220)
@@ -304,7 +304,7 @@ int bf_atof ( bf_t * a , const char * str , const char * * pnext , int radix , l
 **Форма вызова [`bf_atof`](../number.lm2#L16278):**
 
 ```lm2
-number\real\libbf\atof(input_a input_str input_pnext input_radix input_prec input_flags)
+number.real\libbf\atof(input_a input_str input_pnext input_radix input_prec input_flags)
 ```
 
 **Реализация C:** [libbf.c:3164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-3164)
@@ -342,7 +342,7 @@ int bf_atof2 ( bf_t * r , slimb_t * pexponent , const char * str , const char * 
 **Форма вызова [`bf_atof2`](../number.lm2#L16767):**
 
 ```lm2
-number\real\libbf\atof2(input_r input_pexponent input_str input_pnext input_radix input_prec input_flags)
+number.real\libbf\atof2(input_r input_pexponent input_str input_pnext input_radix input_prec input_flags)
 ```
 
 <details>
@@ -386,7 +386,7 @@ int bf_can_round ( const bf_t * a , slimb_t prec , bf_rnd_t rnd_mode , slimb_t k
 **Форма вызова [`bf_can_round`](../number.lm2#L17149):**
 
 ```lm2
-number\real\libbf\can_round(input_a input_prec input_rnd_mode input_k)
+number.real\libbf\can_round(input_a input_prec input_rnd_mode input_k)
 ```
 
 **Реализация C:** [libbf.c:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-649)
@@ -416,7 +416,7 @@ void bf_clear_cache ( bf_context_t * s )
 **Форма вызова [`bf_clear_cache`](../number.lm2#L17392):**
 
 ```lm2
-number\real\libbf\clear_cache(input_s)
+number.real\libbf\clear_cache(input_s)
 ```
 
 **Реализация C:** [libbf.c:4203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-4203)
@@ -449,7 +449,7 @@ int bf_cmp ( const bf_t * a , const bf_t * b )
 **Форма вызова [`bf_cmp`](../number.lm2#L17496):**
 
 ```lm2
-number\real\libbf\cmp(input_a input_b)
+number.real\libbf\cmp(input_a input_b)
 ```
 
 **Реализация C:** [libbf.c:806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-806)
@@ -480,10 +480,10 @@ static inline int bf_cmp_eq ( const bf_t * a , const bf_t * b )
 **Форма вызова [`bf_cmp_eq`](../number.lm2#L17502):**
 
 ```lm2
-number\real\libbf\cmp_eq(input_a input_b)
+number.real\libbf\cmp_eq(input_a input_b)
 ```
 
-**Реализация в заголовке:** [libbf.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-267) · [Адаптер LMX: number.lm2:17488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17488)
+**Реализация в заголовке:** [libbf.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-267) · [LMX adapter: number.lm2:17488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17488)
 
 Источник: [libbf.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-267) · [LMX adapter: number.lm2:17488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17488)
 
@@ -513,7 +513,7 @@ int bf_cmp_full ( const bf_t * a , const bf_t * b )
 **Форма вызова [`bf_cmp_full`](../number.lm2#L17509):**
 
 ```lm2
-number\real\libbf\cmp_full(input_a input_b)
+number.real\libbf\cmp_full(input_a input_b)
 ```
 
 **Реализация C:** [libbf.c:782](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-782)
@@ -544,10 +544,10 @@ static inline int bf_cmp_le ( const bf_t * a , const bf_t * b )
 **Форма вызова [`bf_cmp_le`](../number.lm2#L17515):**
 
 ```lm2
-number\real\libbf\cmp_le(input_a input_b)
+number.real\libbf\cmp_le(input_a input_b)
 ```
 
-**Реализация в заголовке:** [libbf.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-272) · [Адаптер LMX: number.lm2:17488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17488)
+**Реализация в заголовке:** [libbf.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-272) · [LMX adapter: number.lm2:17488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17488)
 
 Источник: [libbf.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-272) · [LMX adapter: number.lm2:17488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17488)
 
@@ -575,10 +575,10 @@ static inline int bf_cmp_lt ( const bf_t * a , const bf_t * b )
 **Форма вызова [`bf_cmp_lt`](../number.lm2#L17521):**
 
 ```lm2
-number\real\libbf\cmp_lt(input_a input_b)
+number.real\libbf\cmp_lt(input_a input_b)
 ```
 
-**Реализация в заголовке:** [libbf.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-277) · [Адаптер LMX: number.lm2:17488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17488)
+**Реализация в заголовке:** [libbf.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-277) · [LMX adapter: number.lm2:17488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17488)
 
 Источник: [libbf.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-277) · [LMX adapter: number.lm2:17488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17488)
 
@@ -608,7 +608,7 @@ int bf_cmpu ( const bf_t * a , const bf_t * b )
 **Форма вызова [`bf_cmpu`](../number.lm2#L17528):**
 
 ```lm2
-number\real\libbf\cmpu(input_a input_b)
+number.real\libbf\cmpu(input_a input_b)
 ```
 
 **Реализация C:** [libbf.c:756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-756)
@@ -642,7 +642,7 @@ int bf_const_log2 ( bf_t * T , limb_t prec , bf_flags_t flags )
 **Форма вызова [`bf_const_log2`](../number.lm2#L16360):**
 
 ```lm2
-number\real\libbf\const_log2(input_T input_prec input_flags)
+number.real\libbf\const_log2(input_T input_prec input_flags)
 ```
 
 **Реализация C:** [libbf.c:4184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-4184)
@@ -674,7 +674,7 @@ int bf_const_pi ( bf_t * T , limb_t prec , bf_flags_t flags )
 **Форма вызова [`bf_const_pi`](../number.lm2#L16367):**
 
 ```lm2
-number\real\libbf\const_pi(input_T input_prec input_flags)
+number.real\libbf\const_pi(input_T input_prec input_flags)
 ```
 
 **Реализация C:** [libbf.c:4198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-4198)
@@ -702,7 +702,7 @@ void bf_context_end ( bf_context_t * s )
 **Форма вызова [`bf_context_end`](../number.lm2#L17397):**
 
 ```lm2
-number\real\libbf\context_end(input_s)
+number.real\libbf\context_end(input_s)
 ```
 
 **Реализация C:** [libbf.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-197)
@@ -732,7 +732,7 @@ void bf_context_init ( bf_context_t * s , bf_realloc_func_t * realloc_func , voi
 **Форма вызова [`bf_context_init`](../number.lm2#L16161):**
 
 ```lm2
-number\real\libbf\context_init(input_s input_realloc_func input_realloc_opaque)
+number.real\libbf\context_init(input_s input_realloc_func input_realloc_opaque)
 ```
 
 **Реализация C:** [libbf.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-189)
@@ -765,7 +765,7 @@ int bf_cos ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
 **Форма вызова [`bf_cos`](../number.lm2#L16521):**
 
 ```lm2
-number\real\libbf\cos(input_r input_a input_prec input_flags)
+number.real\libbf\cos(input_r input_a input_prec input_flags)
 ```
 
 **Реализация C:** [libbf.c:4940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-4940)
@@ -793,10 +793,10 @@ static inline void bf_delete ( bf_t * r )
 **Форма вызова [`bf_delete`](../number.lm2#L17406):**
 
 ```lm2
-number\real\libbf\delete(input_r)
+number.real\libbf\delete(input_r)
 ```
 
-**Реализация в заголовке:** [libbf.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-220) · [Адаптер LMX: number.lm2:17402](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17402)
+**Реализация в заголовке:** [libbf.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-220) · [LMX adapter: number.lm2:17402](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17402)
 
 Источник: [libbf.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-220) · [LMX adapter: number.lm2:17402](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17402)
 
@@ -827,7 +827,7 @@ int bf_div ( bf_t * r , const bf_t * a , const bf_t * b , limb_t prec , bf_flags
 **Форма вызова [`bf_div`](../number.lm2#L16638):**
 
 ```lm2
-number\real\libbf\div(input_r input_a input_b input_prec input_flags)
+number.real\libbf\div(input_r input_a input_b input_prec input_flags)
 ```
 
 **Реализация C:** [libbf.c:2237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2237)
@@ -865,7 +865,7 @@ int bf_divrem ( bf_t * q , bf_t * r , const bf_t * a , const bf_t * b , limb_t p
 **Форма вызова [`bf_divrem`](../number.lm2#L16431):**
 
 ```lm2
-number\real\libbf\divrem(input_q input_r input_a input_b input_prec input_flags input_rnd_mode)
+number.real\libbf\divrem(input_q input_r input_a input_b input_prec input_flags input_rnd_mode)
 ```
 
 <details>
@@ -907,7 +907,7 @@ int bf_exp ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
 **Форма вызова [`bf_exp`](../number.lm2#L16529):**
 
 ```lm2
-number\real\libbf\exp(input_r input_a input_prec input_flags)
+number.real\libbf\exp(input_r input_a input_prec input_flags)
 ```
 
 **Реализация C:** [libbf.c:4397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-4397)
@@ -936,10 +936,10 @@ static inline void bf_free ( bf_context_t * s , void * ptr )
 **Форма вызова [`bf_free`](../number.lm2#L16133):**
 
 ```lm2
-number\real\libbf\free(input_s input_ptr)
+number.real\libbf\free(input_s input_ptr)
 ```
 
-**Реализация в заголовке:** [libbf.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-211) · [Адаптер LMX: number.lm2:16127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16127)
+**Реализация в заголовке:** [libbf.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-211) · [LMX adapter: number.lm2:16127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16127)
 
 Источник: [libbf.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-211) · [LMX adapter: number.lm2:16127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16127)
 
@@ -972,7 +972,7 @@ char * bf_ftoa ( size_t * plen , const bf_t * a , int radix , limb_t prec , bf_f
 **Форма вызова [`bf_ftoa`](../number.lm2#L17256):**
 
 ```lm2
-number\real\libbf\ftoa(input_plen input_a input_radix input_prec input_flags)
+number.real\libbf\ftoa(input_plen input_a input_radix input_prec input_flags)
 ```
 
 **Реализация C:** [libbf.c:3991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-3991)
@@ -1002,10 +1002,10 @@ static inline int bf_get_exp_bits ( bf_flags_t flags )
 **Форма вызова [`bf_get_exp_bits`](../number.lm2#L15889):**
 
 ```lm2
-number\real\libbf\get_exp_bits(input_flags)
+number.real\libbf\get_exp_bits(input_flags)
 ```
 
-**Реализация в заголовке:** [libbf.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-152) · [Адаптер LMX: number.lm2:15884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15884)
+**Реализация в заголовке:** [libbf.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-152) · [LMX adapter: number.lm2:15884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15884)
 
 Источник: [libbf.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-152) · [LMX adapter: number.lm2:15884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15884)
 
@@ -1034,7 +1034,7 @@ slimb_t bf_get_exp_min ( const bf_t * a )
 **Форма вызова [`bf_get_exp_min`](../number.lm2#L17484):**
 
 ```lm2
-number\real\libbf\get_exp_min(input_a)
+number.real\libbf\get_exp_min(input_a)
 ```
 
 **Реализация C:** [libbf.c:1639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-1639)
@@ -1066,7 +1066,7 @@ int bf_get_fft_size ( int * pdpl , int * pnb_mods , limb_t len )
 **Форма вызова [`bf_get_fft_size`](../number.lm2#L17206):**
 
 ```lm2
-number\real\libbf\get_fft_size(input_pdpl input_pnb_mods input_len)
+number.real\libbf\get_fft_size(input_pdpl input_pnb_mods input_len)
 ```
 
 <a id="worked-capi_191ddf7f12270312"></a>
@@ -1076,7 +1076,7 @@ number\real\libbf\get_fft_size(input_pdpl input_pnb_mods input_len)
 
 ```lm2
 int:
-    measured := number\real\libbf\get_fft_size(pdpl pnb_mods len)
+    measured := number.real\libbf\get_fft_size(pdpl pnb_mods len)
     atLeast16 := measured >= 16
 ```
 
@@ -1111,7 +1111,7 @@ int bf_get_float64 ( const bf_t * a , double * pres , bf_rnd_t rnd_mode )
 **Форма вызова [`bf_get_float64`](../number.lm2#L17132):**
 
 ```lm2
-number\real\libbf\get_float64(input_a input_pres input_rnd_mode)
+number.real\libbf\get_float64(input_a input_pres input_rnd_mode)
 ```
 
 **Реализация C:** [libbf.c:2452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2452)
@@ -1145,7 +1145,7 @@ int bf_get_int32 ( int * pres , const bf_t * a , int flags )
 **Форма вызова [`bf_get_int32`](../number.lm2#L17179):**
 
 ```lm2
-number\real\libbf\get_int32(input_pres input_a input_flags)
+number.real\libbf\get_int32(input_pres input_a input_flags)
 ```
 
 <details>
@@ -1186,7 +1186,7 @@ int bf_get_int64 ( int64_t * pres , const bf_t * a , int flags )
 **Форма вызова [`bf_get_int64`](../number.lm2#L17164):**
 
 ```lm2
-number\real\libbf\get_int64(input_pres input_a input_flags)
+number.real\libbf\get_int64(input_pres input_a input_flags)
 ```
 
 **Реализация C:** [libbf.c:2596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2596)
@@ -1219,7 +1219,7 @@ int bf_get_uint64 ( uint64_t * pres , const bf_t * a )
 **Форма вызова [`bf_get_uint64`](../number.lm2#L17307):**
 
 ```lm2
-number\real\libbf\get_uint64(input_pres input_a)
+number.real\libbf\get_uint64(input_pres input_a)
 ```
 
 **Реализация C:** [libbf.c:2657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2657)
@@ -1248,7 +1248,7 @@ void bf_init ( bf_context_t * s , bf_t * r )
 **Форма вызова [`bf_init`](../number.lm2#L16172):**
 
 ```lm2
-number\real\libbf\init(input_s input_r)
+number.real\libbf\init(input_s input_r)
 ```
 
 **Реализация C:** [libbf.c:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-202)
@@ -1278,10 +1278,10 @@ static inline int bf_is_finite ( const bf_t * a )
 **Форма вызова [`bf_is_finite`](../number.lm2#L17464):**
 
 ```lm2
-number\real\libbf\is_finite(input_a)
+number.real\libbf\is_finite(input_a)
 ```
 
-**Реализация в заголовке:** [libbf.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-234) · [Адаптер LMX: number.lm2:17459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17459)
+**Реализация в заголовке:** [libbf.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-234) · [LMX adapter: number.lm2:17459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17459)
 
 Источник: [libbf.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-234) · [LMX adapter: number.lm2:17459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17459)
 
@@ -1308,7 +1308,7 @@ static inline int bf_is_nan ( const bf_t * a )
 **Форма вызова [`bf_is_nan`](../number.lm2#L17469):**
 
 ```lm2
-number\real\libbf\is_nan(input_a)
+number.real\libbf\is_nan(input_a)
 ```
 
 <a id="worked-capi_b7b6b7def5381422"></a>
@@ -1317,12 +1317,12 @@ number\real\libbf\is_nan(input_a)
 Сверим ответ `is_nan` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed := number\real\libbf\is_nan(a), matches := observed = expected
+int: observed := number.real\libbf\is_nan(a), matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
-**Реализация в заголовке:** [libbf.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-239) · [Адаптер LMX: number.lm2:17459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17459)
+**Реализация в заголовке:** [libbf.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-239) · [LMX adapter: number.lm2:17459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17459)
 
 Источник: [libbf.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-239) · [LMX adapter: number.lm2:17459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17459)
 
@@ -1349,10 +1349,10 @@ static inline int bf_is_zero ( const bf_t * a )
 **Форма вызова [`bf_is_zero`](../number.lm2#L17474):**
 
 ```lm2
-number\real\libbf\is_zero(input_a)
+number.real\libbf\is_zero(input_a)
 ```
 
-**Реализация в заголовке:** [libbf.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-244) · [Адаптер LMX: number.lm2:17459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17459)
+**Реализация в заголовке:** [libbf.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-244) · [LMX adapter: number.lm2:17459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17459)
 
 Источник: [libbf.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-244) · [LMX adapter: number.lm2:17459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17459)
 
@@ -1381,7 +1381,7 @@ limb_t bf_isqrt ( limb_t a )
 **Форма вызова [`bf_isqrt`](../number.lm2#L15952):**
 
 ```lm2
-number\real\libbf\isqrt(input_a)
+number.real\libbf\isqrt(input_a)
 ```
 
 **Реализация C:** [libbf.c:1950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-1950)
@@ -1414,7 +1414,7 @@ int bf_log ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
 **Форма вызова [`bf_log`](../number.lm2#L16537):**
 
 ```lm2
-number\real\libbf\log(input_r input_a input_prec input_flags)
+number.real\libbf\log(input_r input_a input_prec input_flags)
 ```
 
 **Реализация C:** [libbf.c:4527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-4527)
@@ -1448,7 +1448,7 @@ int bf_logic_and ( bf_t * r , const bf_t * a , const bf_t * b )
 **Форма вызова [`bf_logic_and`](../number.lm2#L16596):**
 
 ```lm2
-number\real\libbf\logic_and(input_r input_a input_b)
+number.real\libbf\logic_and(input_r input_a input_b)
 ```
 
 **Реализация C:** [libbf.c:2440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2440)
@@ -1482,7 +1482,7 @@ int bf_logic_or ( bf_t * r , const bf_t * a , const bf_t * b )
 **Форма вызова [`bf_logic_or`](../number.lm2#L16604):**
 
 ```lm2
-number\real\libbf\logic_or(input_r input_a input_b)
+number.real\libbf\logic_or(input_r input_a input_b)
 ```
 
 **Реализация C:** [libbf.c:2428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2428)
@@ -1516,7 +1516,7 @@ int bf_logic_xor ( bf_t * r , const bf_t * a , const bf_t * b )
 **Форма вызова [`bf_logic_xor`](../number.lm2#L16612):**
 
 ```lm2
-number\real\libbf\logic_xor(input_r input_a input_b)
+number.real\libbf\logic_xor(input_r input_a input_b)
 ```
 
 **Реализация C:** [libbf.c:2434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2434)
@@ -1549,10 +1549,10 @@ static inline void * bf_malloc ( bf_context_t * s , size_t size )
 **Форма вызова [`bf_malloc`](../number.lm2#L16256):**
 
 ```lm2
-number\real\libbf\malloc(input_s input_size)
+number.real\libbf\malloc(input_s input_size)
 ```
 
-**Реализация в заголовке:** [libbf.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-206) · [Адаптер LMX: number.lm2:16248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16248)
+**Реализация в заголовке:** [libbf.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-206) · [LMX adapter: number.lm2:16248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16248)
 
 Источник: [libbf.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-205) · [LMX adapter: number.lm2:16248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16248) · [libbf.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-206) · [LMX adapter: number.lm2:16248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16248)
 
@@ -1580,10 +1580,10 @@ static inline slimb_t bf_max ( slimb_t a , slimb_t b )
 **Форма вызова [`bf_max`](../number.lm2#L17599):**
 
 ```lm2
-number\real\libbf\max(input_a input_b)
+number.real\libbf\max(input_a input_b)
 ```
 
-**Реализация в заголовке:** [libbf.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-178) · [Адаптер LMX: number.lm2:17593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17593)
+**Реализация в заголовке:** [libbf.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-178) · [LMX adapter: number.lm2:17593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17593)
 
 Источник: [libbf.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-178) · [LMX adapter: number.lm2:17593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17593)
 
@@ -1609,10 +1609,10 @@ static inline void bf_memcpy ( bf_t * r , const bf_t * a )
 **Форма вызова [`bf_memcpy`](../number.lm2#L16454):**
 
 ```lm2
-number\real\libbf\memcpy(input_r input_a)
+number.real\libbf\memcpy(input_r input_a)
 ```
 
-**Реализация в заголовке:** [libbf.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-249) · [Адаптер LMX: number.lm2:16448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16448)
+**Реализация в заголовке:** [libbf.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-249) · [LMX adapter: number.lm2:16448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16448)
 
 Источник: [libbf.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-249) · [LMX adapter: number.lm2:16448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16448)
 
@@ -1640,10 +1640,10 @@ static inline slimb_t bf_min ( slimb_t a , slimb_t b )
 **Форма вызова [`bf_min`](../number.lm2#L17605):**
 
 ```lm2
-number\real\libbf\min(input_a input_b)
+number.real\libbf\min(input_a input_b)
 ```
 
-**Реализация в заголовке:** [libbf.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-186) · [Адаптер LMX: number.lm2:17593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17593)
+**Реализация в заголовке:** [libbf.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-186) · [LMX adapter: number.lm2:17593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17593)
 
 Источник: [libbf.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-186) · [LMX adapter: number.lm2:17593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17593)
 
@@ -1671,7 +1671,7 @@ void bf_move ( bf_t * r , bf_t * a )
 **Форма вызова [`bf_move`](../number.lm2#L17426):**
 
 ```lm2
-number\real\libbf\move(input_r input_a)
+number.real\libbf\move(input_r input_a)
 ```
 
 **Реализация C:** [libbf.c:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-318)
@@ -1705,7 +1705,7 @@ int bf_mul ( bf_t * r , const bf_t * a , const bf_t * b , limb_t prec , bf_flags
 **Форма вызова [`bf_mul`](../number.lm2#L16647):**
 
 ```lm2
-number\real\libbf\mul(input_r input_a input_b input_prec input_flags)
+number.real\libbf\mul(input_r input_a input_b input_prec input_flags)
 ```
 
 **Реализация C:** [libbf.c:1541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-1541)
@@ -1740,7 +1740,7 @@ int bf_mul_2exp ( bf_t * r , slimb_t e , limb_t prec , bf_flags_t flags )
 **Форма вызова [`bf_mul_2exp`](../number.lm2#L16784):**
 
 ```lm2
-number\real\libbf\mul_2exp(input_r input_e input_prec input_flags)
+number.real\libbf\mul_2exp(input_r input_e input_prec input_flags)
 ```
 
 **Реализация C:** [libbf.c:1625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-1625)
@@ -1775,7 +1775,7 @@ slimb_t bf_mul_log2_radix ( slimb_t a1 , unsigned int radix , int is_inv , int i
 **Форма вызова [`bf_mul_log2_radix`](../number.lm2#L17359):**
 
 ```lm2
-number\real\libbf\mul_log2_radix(input_a1 input_radix input_is_inv input_is_ceil1)
+number.real\libbf\mul_log2_radix(input_a1 input_radix input_is_inv input_is_ceil1)
 ```
 
 **Реализация C:** [libbf.c:3334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-3334)
@@ -1812,7 +1812,7 @@ int bf_mul_pow_radix ( bf_t * r , const bf_t * T , limb_t radix , slimb_t expn ,
 **Форма вызова [`bf_mul_pow_radix`](../number.lm2#L16582):**
 
 ```lm2
-number\real\libbf\mul_pow_radix(input_r input_T input_radix input_expn input_prec input_flags)
+number.real\libbf\mul_pow_radix(input_r input_T input_radix input_expn input_prec input_flags)
 ```
 
 **Реализация C:** [libbf.c:2775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2775)
@@ -1846,7 +1846,7 @@ int bf_mul_si ( bf_t * r , const bf_t * a , int64_t b1 , limb_t prec , bf_flags_
 **Форма вызова [`bf_mul_si`](../number.lm2#L16481):**
 
 ```lm2
-number\real\libbf\mul_si(input_r input_a input_b1 input_prec input_flags)
+number.real\libbf\mul_si(input_r input_a input_b1 input_prec input_flags)
 ```
 
 **Реализация C:** [libbf.c:2255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2255)
@@ -1880,7 +1880,7 @@ int bf_mul_ui ( bf_t * r , const bf_t * a , uint64_t b1 , limb_t prec , bf_flags
 **Форма вызова [`bf_mul_ui`](../number.lm2#L16726):**
 
 ```lm2
-number\real\libbf\mul_ui(input_r input_a input_b1 input_prec input_flags)
+number.real\libbf\mul_ui(input_r input_a input_b1 input_prec input_flags)
 ```
 
 **Реализация C:** [libbf.c:2243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2243)
@@ -1908,10 +1908,10 @@ static inline void bf_neg ( bf_t * r )
 **Форма вызова [`bf_neg`](../number.lm2#L17411):**
 
 ```lm2
-number\real\libbf\neg(input_r)
+number.real\libbf\neg(input_r)
 ```
 
-**Реализация в заголовке:** [libbf.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-229) · [Адаптер LMX: number.lm2:17402](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17402)
+**Реализация в заголовке:** [libbf.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-229) · [LMX adapter: number.lm2:17402](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17402)
 
 Источник: [libbf.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-229) · [LMX adapter: number.lm2:17402](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17402)
 
@@ -1942,7 +1942,7 @@ int bf_normalize_and_round ( bf_t * r , limb_t prec1 , bf_flags_t flags )
 **Форма вызова [`bf_normalize_and_round`](../number.lm2#L16381):**
 
 ```lm2
-number\real\libbf\normalize_and_round(input_r input_prec1 input_flags)
+number.real\libbf\normalize_and_round(input_r input_prec1 input_flags)
 ```
 
 **Реализация C:** [libbf.c:610](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-610)
@@ -1978,7 +1978,7 @@ int bf_pow ( bf_t * r , const bf_t * x , const bf_t * y , limb_t prec , bf_flags
 **Форма вызова [`bf_pow`](../number.lm2#L16673):**
 
 ```lm2
-number\real\libbf\pow(input_r input_x input_y input_prec input_flags)
+number.real\libbf\pow(input_r input_x input_y input_prec input_flags)
 ```
 
 **Реализация C:** [libbf.c:4653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-4653)
@@ -2009,7 +2009,7 @@ void bf_print_str ( const char * str , const bf_t * a )
 **Форма вызова [`bf_print_str`](../number.lm2#L15977):**
 
 ```lm2
-number\real\libbf\print_str(input_str input_a)
+number.real\libbf\print_str(input_str input_a)
 ```
 
 **Реализация C:** [libbf.c:730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-730)
@@ -2041,10 +2041,10 @@ static inline void * bf_realloc ( bf_context_t * s , void * ptr , size_t size )
 **Форма вызова [`bf_realloc`](../number.lm2#L16147):**
 
 ```lm2
-number\real\libbf\realloc(input_s input_ptr input_size)
+number.real\libbf\realloc(input_s input_ptr input_size)
 ```
 
-**Реализация в заголовке:** [libbf.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-200) · [Адаптер LMX: number.lm2:16138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16138)
+**Реализация в заголовке:** [libbf.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-200) · [LMX adapter: number.lm2:16138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16138)
 
 Источник: [libbf.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-200) · [LMX adapter: number.lm2:16138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16138)
 
@@ -2076,7 +2076,7 @@ int bf_rem ( bf_t * r , const bf_t * a , const bf_t * b , limb_t prec , bf_flags
 **Форма вызова [`bf_rem`](../number.lm2#L16708):**
 
 ```lm2
-number\real\libbf\rem(input_r input_a input_b input_prec input_flags input_rnd_mode)
+number.real\libbf\rem(input_r input_a input_b input_prec input_flags input_rnd_mode)
 ```
 
 **Реализация C:** [libbf.c:1845](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-1845)
@@ -2112,7 +2112,7 @@ int bf_remquo ( slimb_t * pq , bf_t * r , const bf_t * a , const bf_t * b , limb
 **Форма вызова [`bf_remquo`](../number.lm2#L17294):**
 
 ```lm2
-number\real\libbf\remquo(input_pq input_r input_a input_b input_prec input_flags input_rnd_mode)
+number.real\libbf\remquo(input_pq input_r input_a input_b input_prec input_flags input_rnd_mode)
 ```
 
 **Реализация C:** [libbf.c:1866](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-1866)
@@ -2145,7 +2145,7 @@ int bf_resize ( bf_t * r , limb_t len )
 **Форма вызова [`bf_resize`](../number.lm2#L16345):**
 
 ```lm2
-number\real\libbf\resize(input_r input_len)
+number.real\libbf\resize(input_r input_len)
 ```
 
 <a id="worked-capi_0817dbcfc406c738"></a>
@@ -2154,7 +2154,7 @@ number\real\libbf\resize(input_r input_len)
 Сверим ответ `resize` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed := number\real\libbf\resize(r len), matches := observed = expected
+int: observed := number.real\libbf\resize(r len), matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -2189,7 +2189,7 @@ int bf_rint ( bf_t * r , int rnd_mode )
 **Форма вызова [`bf_rint`](../number.lm2#L16319):**
 
 ```lm2
-number\real\libbf\rint(input_r input_rnd_mode)
+number.real\libbf\rint(input_r input_rnd_mode)
 ```
 
 <details>
@@ -2230,7 +2230,7 @@ int bf_round ( bf_t * r , limb_t prec , bf_flags_t flags )
 **Форма вызова [`bf_round`](../number.lm2#L16395):**
 
 ```lm2
-number\real\libbf\round(input_r input_prec input_flags)
+number.real\libbf\round(input_r input_prec input_flags)
 ```
 
 **Реализация C:** [libbf.c:685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-685)
@@ -2263,7 +2263,7 @@ int bf_set ( bf_t * r , const bf_t * a )
 **Форма вызова [`bf_set`](../number.lm2#L16444):**
 
 ```lm2
-number\real\libbf\set(input_r input_a)
+number.real\libbf\set(input_r input_a)
 ```
 
 **Реализация C:** [libbf.c:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-303)
@@ -2293,10 +2293,10 @@ static inline bf_flags_t bf_set_exp_bits ( int n )
 **Форма вызова [`bf_set_exp_bits`](../number.lm2#L15930):**
 
 ```lm2
-number\real\libbf\set_exp_bits(input_n)
+number.real\libbf\set_exp_bits(input_n)
 ```
 
-**Реализация в заголовке:** [libbf.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-162) · [Адаптер LMX: number.lm2:15925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15925)
+**Реализация в заголовке:** [libbf.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-162) · [LMX adapter: number.lm2:15925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15925)
 
 Источник: [libbf.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-162) · [LMX adapter: number.lm2:15925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15925)
 
@@ -2324,7 +2324,7 @@ int bf_set_float64 ( bf_t * a , double d )
 **Форма вызова [`bf_set_float64`](../number.lm2#L16290):**
 
 ```lm2
-number\real\libbf\set_float64(input_a input_d)
+number.real\libbf\set_float64(input_a input_d)
 ```
 
 **Реализация C:** [libbf.c:2501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2501)
@@ -2353,7 +2353,7 @@ void bf_set_inf ( bf_t * r , int is_neg )
 **Форма вызова [`bf_set_inf`](../number.lm2#L16301):**
 
 ```lm2
-number\real\libbf\set_inf(input_r input_is_neg)
+number.real\libbf\set_inf(input_r input_is_neg)
 ```
 
 **Реализация C:** [libbf.c:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-295)
@@ -2381,7 +2381,7 @@ void bf_set_nan ( bf_t * r )
 **Форма вызова [`bf_set_nan`](../number.lm2#L17416):**
 
 ```lm2
-number\real\libbf\set_nan(input_r)
+number.real\libbf\set_nan(input_r)
 ```
 
 **Реализация C:** [libbf.c:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-281)
@@ -2414,7 +2414,7 @@ int bf_set_si ( bf_t * r , int64_t a )
 **Форма вызова [`bf_set_si`](../number.lm2#L16332):**
 
 ```lm2
-number\real\libbf\set_si(input_r input_a)
+number.real\libbf\set_si(input_r input_a)
 ```
 
 **Реализация C:** [libbf.c:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-268)
@@ -2447,7 +2447,7 @@ int bf_set_ui ( bf_t * r , uint64_t a )
 **Форма вызова [`bf_set_ui`](../number.lm2#L16797):**
 
 ```lm2
-number\real\libbf\set_ui(input_r input_a)
+number.real\libbf\set_ui(input_r input_a)
 ```
 
 **Реализация C:** [libbf.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-227)
@@ -2476,7 +2476,7 @@ void bf_set_zero ( bf_t * r , int is_neg )
 **Форма вызова [`bf_set_zero`](../number.lm2#L16307):**
 
 ```lm2
-number\real\libbf\set_zero(input_r input_is_neg)
+number.real\libbf\set_zero(input_r input_is_neg)
 ```
 
 **Реализация C:** [libbf.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-288)
@@ -2509,7 +2509,7 @@ int bf_sin ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
 **Форма вызова [`bf_sin`](../number.lm2#L16545):**
 
 ```lm2
-number\real\libbf\sin(input_r input_a input_prec input_flags)
+number.real\libbf\sin(input_r input_a input_prec input_flags)
 ```
 
 **Реализация C:** [libbf.c:4974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-4974)
@@ -2542,7 +2542,7 @@ int bf_sqrt ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
 **Форма вызова [`bf_sqrt`](../number.lm2#L16553):**
 
 ```lm2
-number\real\libbf\sqrt(input_r input_a input_prec input_flags)
+number.real\libbf\sqrt(input_r input_a input_prec input_flags)
 ```
 
 **Реализация C:** [libbf.c:2145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2145)
@@ -2576,7 +2576,7 @@ int bf_sqrtrem ( bf_t * r , bf_t * rem1 , const bf_t * a )
 **Форма вызова [`bf_sqrtrem`](../number.lm2#L16410):**
 
 ```lm2
-number\real\libbf\sqrtrem(input_r input_rem1 input_a)
+number.real\libbf\sqrtrem(input_r input_rem1 input_a)
 ```
 
 **Реализация C:** [libbf.c:2092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2092)
@@ -2610,7 +2610,7 @@ int bf_sub ( bf_t * r , const bf_t * a , const bf_t * b , limb_t prec , bf_flags
 **Форма вызова [`bf_sub`](../number.lm2#L16656):**
 
 ```lm2
-number\real\libbf\sub(input_r input_a input_b input_prec input_flags)
+number.real\libbf\sub(input_r input_a input_b input_prec input_flags)
 ```
 
 **Реализация C:** [libbf.c:2231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2231)
@@ -2643,7 +2643,7 @@ int bf_tan ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
 **Форма вызова [`bf_tan`](../number.lm2#L16561):**
 
 ```lm2
-number\real\libbf\tan(input_r input_a input_prec input_flags)
+number.real\libbf\tan(input_r input_a input_prec input_flags)
 ```
 
 **Реализация C:** [libbf.c:5018](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-5018)
@@ -2677,7 +2677,7 @@ int bfdec_add ( bfdec_t * r , const bfdec_t * a , const bfdec_t * b , limb_t pre
 **Форма вызова [`bfdec_add`](../number.lm2#L17033):**
 
 ```lm2
-number\real\libbf\bfdec_add(input_r input_a input_b input_prec input_flags)
+number.real\libbf\bfdec_add(input_r input_a input_b input_prec input_flags)
 ```
 
 **Реализация C:** [libbf.c:6709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-6709)
@@ -2711,7 +2711,7 @@ int bfdec_add_si ( bfdec_t * r , const bfdec_t * a , int64_t b1 , limb_t prec , 
 **Форма вызова [`bfdec_add_si`](../number.lm2#L16976):**
 
 ```lm2
-number\real\libbf\bfdec_add_si(input_r input_a input_b1 input_prec input_flags)
+number.real\libbf\bfdec_add_si(input_r input_a input_b1 input_prec input_flags)
 ```
 
 **Реализация C:** [libbf.c:6795](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-6795)
@@ -2745,7 +2745,7 @@ int bfdec_atof ( bfdec_t * r , const char * str , const char * * pnext , limb_t 
 **Форма вызова [`bfdec_atof`](../number.lm2#L16816):**
 
 ```lm2
-number\real\libbf\bfdec_atof(input_r input_str input_pnext input_prec input_flags)
+number.real\libbf\bfdec_atof(input_r input_str input_pnext input_prec input_flags)
 ```
 
 **Реализация C:** [libbf.c:7208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-7208)
@@ -2776,10 +2776,10 @@ static inline int bfdec_cmp ( const bfdec_t * a , const bfdec_t * b )
 **Форма вызова [`bfdec_cmp`](../number.lm2#L17558):**
 
 ```lm2
-number\real\libbf\bfdec_cmp(input_a input_b)
+number.real\libbf\bfdec_cmp(input_a input_b)
 ```
 
-**Реализация в заголовке:** [libbf.h:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-483) · [Адаптер LMX: number.lm2:17552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17552)
+**Реализация в заголовке:** [libbf.h:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-483) · [LMX adapter: number.lm2:17552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17552)
 
 Источник: [libbf.h:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-483) · [LMX adapter: number.lm2:17552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17552)
 
@@ -2807,10 +2807,10 @@ static inline int bfdec_cmp_eq ( const bfdec_t * a , const bfdec_t * b )
 **Форма вызова [`bfdec_cmp_eq`](../number.lm2#L17564):**
 
 ```lm2
-number\real\libbf\bfdec_cmp_eq(input_a input_b)
+number.real\libbf\bfdec_cmp_eq(input_a input_b)
 ```
 
-**Реализация в заголовке:** [libbf.h:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-487) · [Адаптер LMX: number.lm2:17552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17552)
+**Реализация в заголовке:** [libbf.h:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-487) · [LMX adapter: number.lm2:17552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17552)
 
 Источник: [libbf.h:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-487) · [LMX adapter: number.lm2:17552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17552)
 
@@ -2838,10 +2838,10 @@ static inline int bfdec_cmp_full ( const bfdec_t * a , const bfdec_t * b )
 **Форма вызова [`bfdec_cmp_full`](../number.lm2#L17570):**
 
 ```lm2
-number\real\libbf\bfdec_cmp_full(input_a input_b)
+number.real\libbf\bfdec_cmp_full(input_a input_b)
 ```
 
-**Реализация в заголовке:** [libbf.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-479) · [Адаптер LMX: number.lm2:17552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17552)
+**Реализация в заголовке:** [libbf.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-479) · [LMX adapter: number.lm2:17552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17552)
 
 Источник: [libbf.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-479) · [LMX adapter: number.lm2:17552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17552)
 
@@ -2869,10 +2869,10 @@ static inline int bfdec_cmp_le ( const bfdec_t * a , const bfdec_t * b )
 **Форма вызова [`bfdec_cmp_le`](../number.lm2#L17576):**
 
 ```lm2
-number\real\libbf\bfdec_cmp_le(input_a input_b)
+number.real\libbf\bfdec_cmp_le(input_a input_b)
 ```
 
-**Реализация в заголовке:** [libbf.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-491) · [Адаптер LMX: number.lm2:17552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17552)
+**Реализация в заголовке:** [libbf.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-491) · [LMX adapter: number.lm2:17552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17552)
 
 Источник: [libbf.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-491) · [LMX adapter: number.lm2:17552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17552)
 
@@ -2900,10 +2900,10 @@ static inline int bfdec_cmp_lt ( const bfdec_t * a , const bfdec_t * b )
 **Форма вызова [`bfdec_cmp_lt`](../number.lm2#L17582):**
 
 ```lm2
-number\real\libbf\bfdec_cmp_lt(input_a input_b)
+number.real\libbf\bfdec_cmp_lt(input_a input_b)
 ```
 
-**Реализация в заголовке:** [libbf.h:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-495) · [Адаптер LMX: number.lm2:17552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17552)
+**Реализация в заголовке:** [libbf.h:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-495) · [LMX adapter: number.lm2:17552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17552)
 
 Источник: [libbf.h:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-495) · [LMX adapter: number.lm2:17552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17552)
 
@@ -2931,10 +2931,10 @@ static inline int bfdec_cmpu ( const bfdec_t * a , const bfdec_t * b )
 **Форма вызова [`bfdec_cmpu`](../number.lm2#L17588):**
 
 ```lm2
-number\real\libbf\bfdec_cmpu(input_a input_b)
+number.real\libbf\bfdec_cmpu(input_a input_b)
 ```
 
-**Реализация в заголовке:** [libbf.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-475) · [Адаптер LMX: number.lm2:17552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17552)
+**Реализация в заголовке:** [libbf.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-475) · [LMX adapter: number.lm2:17552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17552)
 
 Источник: [libbf.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-475) · [LMX adapter: number.lm2:17552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17552)
 
@@ -2959,10 +2959,10 @@ static inline void bfdec_delete ( bfdec_t * r )
 **Форма вызова [`bfdec_delete`](../number.lm2#L17435):**
 
 ```lm2
-number\real\libbf\bfdec_delete(input_r)
+number.real\libbf\bfdec_delete(input_r)
 ```
 
-**Реализация в заголовке:** [libbf.h:422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-422) · [Адаптер LMX: number.lm2:17431](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17431)
+**Реализация в заголовке:** [libbf.h:422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-422) · [LMX adapter: number.lm2:17431](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17431)
 
 Источник: [libbf.h:422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-422) · [LMX adapter: number.lm2:17431](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17431)
 
@@ -2993,7 +2993,7 @@ int bfdec_div ( bfdec_t * r , const bfdec_t * a , const bfdec_t * b , limb_t pre
 **Форма вызова [`bfdec_div`](../number.lm2#L17042):**
 
 ```lm2
-number\real\libbf\bfdec_div(input_r input_a input_b input_prec input_flags)
+number.real\libbf\bfdec_div(input_r input_a input_b input_prec input_flags)
 ```
 
 **Реализация C:** [libbf.c:6901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-6901)
@@ -3031,7 +3031,7 @@ int bfdec_divrem ( bfdec_t * q , bfdec_t * r , const bfdec_t * a , const bfdec_t
 **Форма вызова [`bfdec_divrem`](../number.lm2#L16919):**
 
 ```lm2
-number\real\libbf\bfdec_divrem(input_q input_r input_a input_b input_prec input_flags input_rnd_mode)
+number.real\libbf\bfdec_divrem(input_q input_r input_a input_b input_prec input_flags input_rnd_mode)
 ```
 
 <details>
@@ -3075,7 +3075,7 @@ int bfdec_from_f ( bfdec_t * r , const bf_t * a , limb_t prec , bf_flags_t flags
 **Форма вызова [`bfdec_from_f`](../number.lm2#L16936):**
 
 ```lm2
-number\real\libbf\bfdec_from_f(input_r input_a input_prec input_flags)
+number.real\libbf\bfdec_from_f(input_r input_a input_prec input_flags)
 ```
 
 **Реализация C:** [libbf.c:7243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-7243)
@@ -3108,7 +3108,7 @@ char * bfdec_ftoa ( size_t * plen , const bfdec_t * a , limb_t prec , bf_flags_t
 **Форма вызова [`bfdec_ftoa`](../number.lm2#L17273):**
 
 ```lm2
-number\real\libbf\bfdec_ftoa(input_plen input_a input_prec input_flags)
+number.real\libbf\bfdec_ftoa(input_plen input_a input_prec input_flags)
 ```
 
 **Реализация C:** [libbf.c:7203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-7203)
@@ -3141,7 +3141,7 @@ int bfdec_get_int32 ( int * pres , const bfdec_t * a )
 **Форма вызова [`bfdec_get_int32`](../number.lm2#L17193):**
 
 ```lm2
-number\real\libbf\bfdec_get_int32(input_pres input_a)
+number.real\libbf\bfdec_get_int32(input_pres input_a)
 ```
 
 <a id="worked-capi_bbefd6dc01cb1250"></a>
@@ -3150,7 +3150,7 @@ number\real\libbf\bfdec_get_int32(input_pres input_a)
 Сверим ответ `bfdec_get_int32` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed := number\real\libbf\bfdec_get_int32(pres a), matches := observed = expected
+int: observed := number.real\libbf\bfdec_get_int32(pres a), matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -3183,10 +3183,10 @@ static inline void bfdec_init ( bf_context_t * s , bfdec_t * r )
 **Форма вызова [`bfdec_init`](../number.lm2#L16184):**
 
 ```lm2
-number\real\libbf\bfdec_init(input_s input_r)
+number.real\libbf\bfdec_init(input_s input_r)
 ```
 
-**Реализация в заголовке:** [libbf.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-418) · [Адаптер LMX: number.lm2:16177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16177)
+**Реализация в заголовке:** [libbf.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-418) · [LMX adapter: number.lm2:16177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16177)
 
 Источник: [libbf.h:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-416) · [LMX adapter: number.lm2:16177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16177) · [libbf.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-418) · [LMX adapter: number.lm2:16177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16177)
 
@@ -3213,10 +3213,10 @@ static inline int bfdec_is_finite ( const bfdec_t * a )
 **Форма вызова [`bfdec_is_finite`](../number.lm2#L17538):**
 
 ```lm2
-number\real\libbf\bfdec_is_finite(input_a)
+number.real\libbf\bfdec_is_finite(input_a)
 ```
 
-**Реализация в заголовке:** [libbf.h:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-432) · [Адаптер LMX: number.lm2:17533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17533)
+**Реализация в заголовке:** [libbf.h:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-432) · [LMX adapter: number.lm2:17533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17533)
 
 Источник: [libbf.h:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-432) · [LMX adapter: number.lm2:17533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17533)
 
@@ -3243,10 +3243,10 @@ static inline int bfdec_is_nan ( const bfdec_t * a )
 **Форма вызова [`bfdec_is_nan`](../number.lm2#L17543):**
 
 ```lm2
-number\real\libbf\bfdec_is_nan(input_a)
+number.real\libbf\bfdec_is_nan(input_a)
 ```
 
-**Реализация в заголовке:** [libbf.h:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-437) · [Адаптер LMX: number.lm2:17533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17533)
+**Реализация в заголовке:** [libbf.h:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-437) · [LMX adapter: number.lm2:17533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17533)
 
 Источник: [libbf.h:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-437) · [LMX adapter: number.lm2:17533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17533)
 
@@ -3273,10 +3273,10 @@ static inline int bfdec_is_zero ( const bfdec_t * a )
 **Форма вызова [`bfdec_is_zero`](../number.lm2#L17548):**
 
 ```lm2
-number\real\libbf\bfdec_is_zero(input_a)
+number.real\libbf\bfdec_is_zero(input_a)
 ```
 
-**Реализация в заголовке:** [libbf.h:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-442) · [Адаптер LMX: number.lm2:17533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17533)
+**Реализация в заголовке:** [libbf.h:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-442) · [LMX adapter: number.lm2:17533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17533)
 
 Источник: [libbf.h:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-442) · [LMX adapter: number.lm2:17533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17533)
 
@@ -3302,10 +3302,10 @@ static inline void bfdec_memcpy ( bfdec_t * r , const bfdec_t * a )
 **Форма вызова [`bfdec_memcpy`](../number.lm2#L16958):**
 
 ```lm2
-number\real\libbf\bfdec_memcpy(input_r input_a)
+number.real\libbf\bfdec_memcpy(input_r input_a)
 ```
 
-**Реализация в заголовке:** [libbf.h:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-447) · [Адаптер LMX: number.lm2:16952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16952)
+**Реализация в заголовке:** [libbf.h:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-447) · [LMX adapter: number.lm2:16952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16952)
 
 Источник: [libbf.h:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-447) · [LMX adapter: number.lm2:16952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16952)
 
@@ -3331,10 +3331,10 @@ static inline void bfdec_move ( bfdec_t * r , bfdec_t * a )
 **Форма вызова [`bfdec_move`](../number.lm2#L17454):**
 
 ```lm2
-number\real\libbf\bfdec_move(input_r input_a)
+number.real\libbf\bfdec_move(input_r input_a)
 ```
 
-**Реализация в заголовке:** [libbf.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-471) · [Адаптер LMX: number.lm2:17449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17449)
+**Реализация в заголовке:** [libbf.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-471) · [LMX adapter: number.lm2:17449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17449)
 
 Источник: [libbf.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-471) · [LMX adapter: number.lm2:17449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17449)
 
@@ -3365,7 +3365,7 @@ int bfdec_mul ( bfdec_t * r , const bfdec_t * a , const bfdec_t * b , limb_t pre
 **Форма вызова [`bfdec_mul`](../number.lm2#L17051):**
 
 ```lm2
-number\real\libbf\bfdec_mul(input_r input_a input_b input_prec input_flags)
+number.real\libbf\bfdec_mul(input_r input_a input_b input_prec input_flags)
 ```
 
 **Реализация C:** [libbf.c:6723](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-6723)
@@ -3399,7 +3399,7 @@ int bfdec_mul_si ( bfdec_t * r , const bfdec_t * a , int64_t b1 , limb_t prec , 
 **Форма вызова [`bfdec_mul_si`](../number.lm2#L16985):**
 
 ```lm2
-number\real\libbf\bfdec_mul_si(input_r input_a input_b1 input_prec input_flags)
+number.real\libbf\bfdec_mul_si(input_r input_a input_b1 input_prec input_flags)
 ```
 
 **Реализация C:** [libbf.c:6783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-6783)
@@ -3427,7 +3427,7 @@ static inline void bfdec_neg ( bfdec_t * r )
 **Форма вызова [`bfdec_neg`](../number.lm2#L17440):**
 
 ```lm2
-number\real\libbf\bfdec_neg(input_r)
+number.real\libbf\bfdec_neg(input_r)
 ```
 
 <a id="worked-capi_ec0d3338f87c168e"></a>
@@ -3437,13 +3437,13 @@ number\real\libbf\bfdec_neg(input_r)
 
 ```lm2
 if: hasItem
-    number\real\libbf\bfdec_neg(r)
+    number.real\libbf\bfdec_neg(r)
     calls += 1
 ```
 
 Переменную `calls` обнуляют до начала обработки. При пустой очереди счётчик не меняется.
 
-**Реализация в заголовке:** [libbf.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-427) · [Адаптер LMX: number.lm2:17431](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17431)
+**Реализация в заголовке:** [libbf.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-427) · [LMX adapter: number.lm2:17431](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17431)
 
 Источник: [libbf.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-427) · [LMX adapter: number.lm2:17431](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17431)
 
@@ -3474,7 +3474,7 @@ int bfdec_normalize_and_round ( bfdec_t * r , limb_t prec1 , bf_flags_t flags )
 **Форма вызова [`bfdec_normalize_and_round`](../number.lm2#L16884):**
 
 ```lm2
-number\real\libbf\bfdec_normalize_and_round(input_r input_prec1 input_flags)
+number.real\libbf\bfdec_normalize_and_round(input_r input_prec1 input_flags)
 ```
 
 **Реализация C:** [libbf.c:6509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-6509)
@@ -3508,7 +3508,7 @@ int bfdec_pow_ui ( bfdec_t * r , const bfdec_t * a , limb_t b )
 **Форма вызова [`bfdec_pow_ui`](../number.lm2#L17000):**
 
 ```lm2
-number\real\libbf\bfdec_pow_ui(input_r input_a input_b)
+number.real\libbf\bfdec_pow_ui(input_r input_a input_b)
 ```
 
 **Реализация C:** [libbf.c:7186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-7186)
@@ -3539,7 +3539,7 @@ void bfdec_print_str ( const char * str , const bfdec_t * a )
 **Форма вызова [`bfdec_print_str`](../number.lm2#L15989):**
 
 ```lm2
-number\real\libbf\bfdec_print_str(input_str input_a)
+number.real\libbf\bfdec_print_str(input_str input_a)
 ```
 
 **Реализация C:** [libbf.c:6252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-6252)
@@ -3574,7 +3574,7 @@ int bfdec_rem ( bfdec_t * r , const bfdec_t * a , const bfdec_t * b , limb_t pre
 **Форма вызова [`bfdec_rem`](../number.lm2#L17079):**
 
 ```lm2
-number\real\libbf\bfdec_rem(input_r input_a input_b input_prec input_flags input_rnd_mode)
+number.real\libbf\bfdec_rem(input_r input_a input_b input_prec input_flags input_rnd_mode)
 ```
 
 **Реализация C:** [libbf.c:7036](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-7036)
@@ -3605,10 +3605,10 @@ static inline int bfdec_resize ( bfdec_t * r , limb_t len )
 **Форма вызова [`bfdec_resize`](../number.lm2#L16869):**
 
 ```lm2
-number\real\libbf\bfdec_resize(input_r input_len)
+number.real\libbf\bfdec_resize(input_r input_len)
 ```
 
-**Реализация в заголовке:** [libbf.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-531) · [Адаптер LMX: number.lm2:16862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16862)
+**Реализация в заголовке:** [libbf.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-531) · [LMX adapter: number.lm2:16862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16862)
 
 Источник: [libbf.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-531) · [LMX adapter: number.lm2:16862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16862)
 
@@ -3638,7 +3638,7 @@ int bfdec_rint ( bfdec_t * r , int rnd_mode )
 **Форма вызова [`bfdec_rint`](../number.lm2#L16845):**
 
 ```lm2
-number\real\libbf\bfdec_rint(input_r input_rnd_mode)
+number.real\libbf\bfdec_rint(input_r input_rnd_mode)
 ```
 
 **Реализация C:** [libbf.c:7049](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-7049)
@@ -3672,7 +3672,7 @@ int bfdec_round ( bfdec_t * r , limb_t prec , bf_flags_t flags )
 **Форма вызова [`bfdec_round`](../number.lm2#L16898):**
 
 ```lm2
-number\real\libbf\bfdec_round(input_r input_prec input_flags)
+number.real\libbf\bfdec_round(input_r input_prec input_flags)
 ```
 
 **Реализация C:** [libbf.c:6501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-6501)
@@ -3703,10 +3703,10 @@ static inline int bfdec_set ( bfdec_t * r , const bfdec_t * a )
 **Форма вызова [`bfdec_set`](../number.lm2#L16948):**
 
 ```lm2
-number\real\libbf\bfdec_set(input_r input_a)
+number.real\libbf\bfdec_set(input_r input_a)
 ```
 
-**Реализация в заголовке:** [libbf.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-467) · [Адаптер LMX: number.lm2:16941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16941)
+**Реализация в заголовке:** [libbf.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-467) · [LMX adapter: number.lm2:16941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16941)
 
 Источник: [libbf.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-467) · [LMX adapter: number.lm2:16941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16941)
 
@@ -3732,10 +3732,10 @@ static inline void bfdec_set_inf ( bfdec_t * r , int is_neg )
 **Форма вызова [`bfdec_set_inf`](../number.lm2#L16827):**
 
 ```lm2
-number\real\libbf\bfdec_set_inf(input_r input_is_neg)
+number.real\libbf\bfdec_set_inf(input_r input_is_neg)
 ```
 
-**Реализация в заголовке:** [libbf.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-463) · [Адаптер LMX: number.lm2:16821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16821)
+**Реализация в заголовке:** [libbf.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-463) · [LMX adapter: number.lm2:16821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16821)
 
 Источник: [libbf.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-463) · [LMX adapter: number.lm2:16821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16821)
 
@@ -3760,10 +3760,10 @@ static inline void bfdec_set_nan ( bfdec_t * r )
 **Форма вызова [`bfdec_set_nan`](../number.lm2#L17445):**
 
 ```lm2
-number\real\libbf\bfdec_set_nan(input_r)
+number.real\libbf\bfdec_set_nan(input_r)
 ```
 
-**Реализация в заголовке:** [libbf.h:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-455) · [Адаптер LMX: number.lm2:17431](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17431)
+**Реализация в заголовке:** [libbf.h:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-455) · [LMX adapter: number.lm2:17431](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17431)
 
 Источник: [libbf.h:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-455) · [LMX adapter: number.lm2:17431](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17431)
 
@@ -3791,7 +3791,7 @@ int bfdec_set_si ( bfdec_t * r , int64_t a )
 **Форма вызова [`bfdec_set_si`](../number.lm2#L16857):**
 
 ```lm2
-number\real\libbf\bfdec_set_si(input_r input_a)
+number.real\libbf\bfdec_set_si(input_r input_a)
 ```
 
 **Реализация C:** [libbf.c:6570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-6570)
@@ -3822,7 +3822,7 @@ int bfdec_set_ui ( bfdec_t * r , uint64_t a )
 **Форма вызова [`bfdec_set_ui`](../number.lm2#L17091):**
 
 ```lm2
-number\real\libbf\bfdec_set_ui(input_r input_a)
+number.real\libbf\bfdec_set_ui(input_r input_a)
 ```
 
 **Реализация C:** [libbf.c:6538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-6538)
@@ -3851,10 +3851,10 @@ static inline void bfdec_set_zero ( bfdec_t * r , int is_neg )
 **Форма вызова [`bfdec_set_zero`](../number.lm2#L16833):**
 
 ```lm2
-number\real\libbf\bfdec_set_zero(input_r input_is_neg)
+number.real\libbf\bfdec_set_zero(input_r input_is_neg)
 ```
 
-**Реализация в заголовке:** [libbf.h:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-459) · [Адаптер LMX: number.lm2:16821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16821)
+**Реализация в заголовке:** [libbf.h:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-459) · [LMX adapter: number.lm2:16821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16821)
 
 Источник: [libbf.h:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-459) · [LMX adapter: number.lm2:16821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16821)
 
@@ -3884,7 +3884,7 @@ int bfdec_sqrt ( bfdec_t * r , const bfdec_t * a , limb_t prec , bf_flags_t flag
 **Форма вызова [`bfdec_sqrt`](../number.lm2#L17016):**
 
 ```lm2
-number\real\libbf\bfdec_sqrt(input_r input_a input_prec input_flags)
+number.real\libbf\bfdec_sqrt(input_r input_a input_prec input_flags)
 ```
 
 **Реализация C:** [libbf.c:7054](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-7054)
@@ -3918,7 +3918,7 @@ int bfdec_sub ( bfdec_t * r , const bfdec_t * a , const bfdec_t * b , limb_t pre
 **Форма вызова [`bfdec_sub`](../number.lm2#L17060):**
 
 ```lm2
-number\real\libbf\bfdec_sub(input_r input_a input_b input_prec input_flags)
+number.real\libbf\bfdec_sub(input_r input_a input_b input_prec input_flags)
 ```
 
 **Реализация C:** [libbf.c:6716](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-6716)
@@ -3953,7 +3953,7 @@ int bfdec_to_f ( bf_t * r , const bfdec_t * a , limb_t prec , bf_flags_t flags )
 **Форма вызова [`bfdec_to_f`](../number.lm2#L16743):**
 
 ```lm2
-number\real\libbf\bfdec_to_f(input_r input_a input_prec input_flags)
+number.real\libbf\bfdec_to_f(input_r input_a input_prec input_flags)
 ```
 
 **Реализация C:** [libbf.c:7217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-7217)
@@ -3985,10 +3985,10 @@ static inline int clamp_int ( int val , int min_val , int max_val )
 **Форма вызова [`clamp_int`](../number.lm2#L15941):**
 
 ```lm2
-number\real\libbf\clamp_int(input_val input_min_val input_max_val)
+number.real\libbf\clamp_int(input_val input_min_val input_max_val)
 ```
 
-**Реализация в заголовке:** [cutils.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-77) · [Адаптер LMX: number.lm2:15934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15934)
+**Реализация в заголовке:** [cutils.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-77) · [LMX adapter: number.lm2:15934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15934)
 
 Источник: [cutils.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-77) · [LMX adapter: number.lm2:15934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15934)
 
@@ -4017,7 +4017,7 @@ static inline int clz32 ( unsigned int a )
 **Форма вызова [`clz32`](../number.lm2#L17616):**
 
 ```lm2
-number\real\libbf\clz32(input_a)
+number.real\libbf\clz32(input_a)
 ```
 
 <a id="worked-capi_a78e57fb2a55e230"></a>
@@ -4027,12 +4027,12 @@ number\real\libbf\clz32(input_a)
 
 ```lm2
 value :uint 37
-digits :int (32 - number\real\libbf\clz32(value))
+digits :int (32 - number.real\libbf\clz32(value))
 ```
 
 Запись 100101 занимает шесть разрядов.
 
-**Реализация в заголовке:** [cutils.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-88) · [Адаптер LMX: number.lm2:17610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17610)
+**Реализация в заголовке:** [cutils.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-88) · [LMX adapter: number.lm2:17610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17610)
 
 Источник: [cutils.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-87) · [LMX adapter: number.lm2:17610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17610) · [cutils.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-88) · [LMX adapter: number.lm2:17610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17610)
 
@@ -4061,10 +4061,10 @@ static inline int clz64 ( uint64_t a )
 **Форма вызова [`clz64`](../number.lm2#L17633):**
 
 ```lm2
-number\real\libbf\clz64(input_a)
+number.real\libbf\clz64(input_a)
 ```
 
-**Реализация в заголовке:** [cutils.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-94) · [Адаптер LMX: number.lm2:17627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17627)
+**Реализация в заголовке:** [cutils.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-94) · [LMX adapter: number.lm2:17627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17627)
 
 Источник: [cutils.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-93) · [LMX adapter: number.lm2:17627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17627) · [cutils.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-94) · [LMX adapter: number.lm2:17627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17627)
 
@@ -4093,10 +4093,10 @@ static inline int ctz32 ( unsigned int a )
 **Форма вызова [`ctz32`](../number.lm2#L17622):**
 
 ```lm2
-number\real\libbf\ctz32(input_a)
+number.real\libbf\ctz32(input_a)
 ```
 
-**Реализация в заголовке:** [cutils.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-100) · [Адаптер LMX: number.lm2:17610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17610)
+**Реализация в заголовке:** [cutils.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-100) · [LMX adapter: number.lm2:17610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17610)
 
 Источник: [cutils.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-99) · [LMX adapter: number.lm2:17610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17610) · [cutils.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-100) · [LMX adapter: number.lm2:17610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17610)
 
@@ -4125,10 +4125,10 @@ static inline int ctz64 ( uint64_t a )
 **Форма вызова [`ctz64`](../number.lm2#L17639):**
 
 ```lm2
-number\real\libbf\ctz64(input_a)
+number.real\libbf\ctz64(input_a)
 ```
 
-**Реализация в заголовке:** [cutils.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-106) · [Адаптер LMX: number.lm2:17627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17627)
+**Реализация в заголовке:** [cutils.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-106) · [LMX adapter: number.lm2:17627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17627)
 
 Источник: [cutils.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-105) · [LMX adapter: number.lm2:17627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17627) · [cutils.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-106) · [LMX adapter: number.lm2:17627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17627)
 
@@ -4155,10 +4155,10 @@ static inline BOOL dbuf_error ( DynBuf * s )
 **Форма вызова [`dbuf_error`](../number.lm2#L17369):**
 
 ```lm2
-number\real\libbf\dbuf_error(input_s)
+number.real\libbf\dbuf_error(input_s)
 ```
 
-**Реализация в заголовке:** [cutils.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-168) · [Адаптер LMX: number.lm2:17364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17364)
+**Реализация в заголовке:** [cutils.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-168) · [LMX adapter: number.lm2:17364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17364)
 
 Источник: [cutils.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-168) · [LMX adapter: number.lm2:17364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17364)
 
@@ -4183,7 +4183,7 @@ void dbuf_free ( DynBuf * s )
 **Форма вызова [`dbuf_free`](../number.lm2#L17377):**
 
 ```lm2
-number\real\libbf\dbuf_free(input_s)
+number.real\libbf\dbuf_free(input_s)
 ```
 
 **Реализация C:** [cutils.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=ru#line-240)
@@ -4211,7 +4211,7 @@ void dbuf_init ( DynBuf * s )
 **Форма вызова [`dbuf_init`](../number.lm2#L17382):**
 
 ```lm2
-number\real\libbf\dbuf_init(input_s)
+number.real\libbf\dbuf_init(input_s)
 ```
 
 **Реализация C:** [cutils.c:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=ru#line-155)
@@ -4241,7 +4241,7 @@ void dbuf_init2 ( DynBuf * s , void * opaque , DynBufReallocFunc * realloc_func 
 **Форма вызова [`dbuf_init2`](../number.lm2#L16057):**
 
 ```lm2
-number\real\libbf\dbuf_init2(input_s input_opaque input_realloc_func)
+number.real\libbf\dbuf_init2(input_s input_opaque input_realloc_func)
 ```
 
 **Реализация C:** [cutils.c:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=ru#line-143)
@@ -4301,7 +4301,7 @@ int dbuf_put ( DynBuf * s , const uint8_t * data , size_t len )
 **Форма вызова [`dbuf_put`](../number.lm2#L16044):**
 
 ```lm2
-number\real\libbf\dbuf_put(input_s input_data input_len)
+number.real\libbf\dbuf_put(input_s input_data input_len)
 ```
 
 **Реализация C:** [cutils.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=ru#line-194)
@@ -4332,10 +4332,10 @@ static inline int dbuf_put_u16 ( DynBuf * s , uint16_t val )
 **Форма вызова [`dbuf_put_u16`](../number.lm2#L16098):**
 
 ```lm2
-number\real\libbf\dbuf_put_u16(input_s input_val)
+number.real\libbf\dbuf_put_u16(input_s input_val)
 ```
 
-**Реализация в заголовке:** [cutils.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-161) · [Адаптер LMX: number.lm2:16091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16091)
+**Реализация в заголовке:** [cutils.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-161) · [LMX adapter: number.lm2:16091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16091)
 
 Источник: [cutils.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-161) · [LMX adapter: number.lm2:16091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16091)
 
@@ -4363,10 +4363,10 @@ static inline int dbuf_put_u32 ( DynBuf * s , uint32_t val )
 **Форма вызова [`dbuf_put_u32`](../number.lm2#L16110):**
 
 ```lm2
-number\real\libbf\dbuf_put_u32(input_s input_val)
+number.real\libbf\dbuf_put_u32(input_s input_val)
 ```
 
-**Реализация в заголовке:** [cutils.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-157) · [Адаптер LMX: number.lm2:16103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16103)
+**Реализация в заголовке:** [cutils.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-157) · [LMX adapter: number.lm2:16103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16103)
 
 Источник: [cutils.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-157) · [LMX adapter: number.lm2:16103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16103)
 
@@ -4394,7 +4394,7 @@ int dbuf_putc ( DynBuf * s , uint8_t c )
 **Форма вызова [`dbuf_putc`](../number.lm2#L16122):**
 
 ```lm2
-number\real\libbf\dbuf_putc(input_s input_c)
+number.real\libbf\dbuf_putc(input_s input_c)
 ```
 
 **Реализация C:** [cutils.c:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=ru#line-205)
@@ -4425,7 +4425,7 @@ int dbuf_putstr ( DynBuf * s , const char * str )
 **Форма вызова [`dbuf_putstr`](../number.lm2#L16030):**
 
 ```lm2
-number\real\libbf\dbuf_putstr(input_s input_str)
+number.real\libbf\dbuf_putstr(input_s input_str)
 ```
 
 **Реализация C:** [cutils.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=ru#line-210)
@@ -4458,7 +4458,7 @@ int dbuf_realloc ( DynBuf * s , size_t new_size )
 **Форма вызова [`dbuf_realloc`](../number.lm2#L16070):**
 
 ```lm2
-number\real\libbf\dbuf_realloc(input_s input_new_size)
+number.real\libbf\dbuf_realloc(input_s input_new_size)
 ```
 
 **Реализация C:** [cutils.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=ru#line-161)
@@ -4491,7 +4491,7 @@ int dbuf_write ( DynBuf * s , size_t offset , const uint8_t * data , size_t len 
 **Форма вызова [`dbuf_write`](../number.lm2#L16086):**
 
 ```lm2
-number\real\libbf\dbuf_write(input_s input_offset input_data input_len)
+number.real\libbf\dbuf_write(input_s input_offset input_data input_len)
 ```
 
 **Реализация C:** [cutils.c:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=ru#line-182)
@@ -4521,10 +4521,10 @@ static inline uint32_t get_u16 ( const uint8_t * tab )
 **Форма вызова [`get_u16`](../number.lm2#L15899):**
 
 ```lm2
-number\real\libbf\get_u16(input_tab)
+number.real\libbf\get_u16(input_tab)
 ```
 
-**Реализация в заголовке:** [cutils.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-129) · [Адаптер LMX: number.lm2:15894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15894)
+**Реализация в заголовке:** [cutils.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-129) · [LMX adapter: number.lm2:15894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15894)
 
 Источник: [cutils.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-129) · [LMX adapter: number.lm2:15894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15894)
 
@@ -4551,10 +4551,10 @@ static inline uint32_t get_u32 ( const uint8_t * tab )
 **Форма вызова [`get_u32`](../number.lm2#L15904):**
 
 ```lm2
-number\real\libbf\get_u32(input_tab)
+number.real\libbf\get_u32(input_tab)
 ```
 
-**Реализация в заголовке:** [cutils.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-119) · [Адаптер LMX: number.lm2:15894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15894)
+**Реализация в заголовке:** [cutils.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-119) · [LMX adapter: number.lm2:15894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15894)
 
 Источник: [cutils.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-119) · [LMX adapter: number.lm2:15894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15894)
 
@@ -4582,10 +4582,10 @@ static inline int max_int ( int a , int b )
 **Форма вызова [`max_int`](../number.lm2#L15915):**
 
 ```lm2
-number\real\libbf\max_int(input_a input_b)
+number.real\libbf\max_int(input_a input_b)
 ```
 
-**Реализация в заголовке:** [cutils.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-61) · [Адаптер LMX: number.lm2:15909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15909)
+**Реализация в заголовке:** [cutils.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-61) · [LMX adapter: number.lm2:15909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15909)
 
 Источник: [cutils.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-61) · [LMX adapter: number.lm2:15909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15909)
 
@@ -4613,10 +4613,10 @@ static inline int min_int ( int a , int b )
 **Форма вызова [`min_int`](../number.lm2#L15921):**
 
 ```lm2
-number\real\libbf\min_int(input_a input_b)
+number.real\libbf\min_int(input_a input_b)
 ```
 
-**Реализация в заголовке:** [cutils.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-69) · [Адаптер LMX: number.lm2:15909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15909)
+**Реализация в заголовке:** [cutils.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-69) · [LMX adapter: number.lm2:15909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15909)
 
 Источник: [cutils.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-69) · [LMX adapter: number.lm2:15909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15909)
 
@@ -4647,7 +4647,7 @@ limb_t mp_add ( limb_t * res , const limb_t * op1 , const limb_t * op2 , limb_t 
 **Форма вызова [`mp_add`](../number.lm2#L17236):**
 
 ```lm2
-number\real\libbf\mp_add(input_res input_op1 input_op2 input_n input_carry)
+number.real\libbf\mp_add(input_res input_op1 input_op2 input_n input_carry)
 ```
 
 **Реализация C:** [libbf.c:1042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-1042)
@@ -4679,7 +4679,7 @@ limb_t mp_add_ui ( limb_t * tab , limb_t b , size_t n )
 **Форма вызова [`mp_add_ui`](../number.lm2#L17220):**
 
 ```lm2
-number\real\libbf\mp_add_ui(input_tab input_b input_n)
+number.real\libbf\mp_add_ui(input_tab input_b input_n)
 ```
 
 **Реализация C:** [libbf.c:1060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-1060)
@@ -4716,7 +4716,7 @@ int mp_mul ( bf_context_t * s , limb_t * result , const limb_t * op1 , limb_t op
 **Форма вызова [`mp_mul`](../number.lm2#L16226):**
 
 ```lm2
-number\real\libbf\mp_mul(input_s input_result input_op1 input_op1_size input_op2 input_op2_size)
+number.real\libbf\mp_mul(input_s input_result input_op1 input_op1_size input_op2 input_op2_size)
 ```
 
 **Реализация C:** [libbf.c:1194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-1194)
@@ -4748,7 +4748,7 @@ void mp_print_str ( const char * str , const limb_t * tab , limb_t n )
 **Форма вызова [`mp_print_str`](../number.lm2#L16003):**
 
 ```lm2
-number\real\libbf\mp_print_str(input_str input_tab input_n)
+number.real\libbf\mp_print_str(input_str input_tab input_n)
 ```
 
 **Реализация C:** [libbf.c:703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-703)
@@ -4783,7 +4783,7 @@ int mp_recip ( bf_context_t * s , limb_t * tabr , const limb_t * taba , limb_t n
 **Форма вызова [`mp_recip`](../number.lm2#L16203):**
 
 ```lm2
-number\real\libbf\mp_recip(input_s input_tabr input_taba input_n)
+number.real\libbf\mp_recip(input_s input_tabr input_taba input_n)
 ```
 
 <details>
@@ -4825,7 +4825,7 @@ int mp_sqrtrem ( bf_context_t * s , limb_t * tabs , limb_t * taba , limb_t n )
 **Форма вызова [`mp_sqrtrem`](../number.lm2#L16243):**
 
 ```lm2
-number\real\libbf\mp_sqrtrem(input_s input_tabs input_taba input_n)
+number.real\libbf\mp_sqrtrem(input_s input_tabs input_taba input_n)
 ```
 
 **Реализация C:** [libbf.c:2069](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2069)
@@ -4859,7 +4859,7 @@ char * pstrcat ( char * buf , int buf_size , const char * s )
 **Форма вызова [`pstrcat`](../number.lm2#L17106):**
 
 ```lm2
-number\real\libbf\pstrcat(input_buf input_buf_size input_s)
+number.real\libbf\pstrcat(input_buf input_buf_size input_s)
 ```
 
 **Реализация C:** [cutils.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=ru#line-48)
@@ -4889,7 +4889,7 @@ void pstrcpy ( char * buf , int buf_size , const char * str )
 **Форма вызова [`pstrcpy`](../number.lm2#L17118):**
 
 ```lm2
-number\real\libbf\pstrcpy(input_buf input_buf_size input_str)
+number.real\libbf\pstrcpy(input_buf input_buf_size input_str)
 ```
 
 **Реализация C:** [cutils.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=ru#line-30)
@@ -4918,10 +4918,10 @@ static inline void put_u16 ( uint8_t * tab , uint16_t val )
 **Форма вызова [`put_u16`](../number.lm2#L17331):**
 
 ```lm2
-number\real\libbf\put_u16(input_tab input_val)
+number.real\libbf\put_u16(input_tab input_val)
 ```
 
-**Реализация в заголовке:** [cutils.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-134) · [Адаптер LMX: number.lm2:17325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17325)
+**Реализация в заголовке:** [cutils.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-134) · [LMX adapter: number.lm2:17325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17325)
 
 Источник: [cutils.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-134) · [LMX adapter: number.lm2:17325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17325)
 
@@ -4947,10 +4947,10 @@ static inline void put_u32 ( uint8_t * tab , uint32_t val )
 **Форма вызова [`put_u32`](../number.lm2#L17342):**
 
 ```lm2
-number\real\libbf\put_u32(input_tab input_val)
+number.real\libbf\put_u32(input_tab input_val)
 ```
 
-**Реализация в заголовке:** [cutils.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-124) · [Адаптер LMX: number.lm2:17336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17336)
+**Реализация в заголовке:** [cutils.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-124) · [LMX adapter: number.lm2:17336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17336)
 
 Источник: [cutils.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-124) · [LMX adapter: number.lm2:17336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17336)
 
@@ -4979,7 +4979,7 @@ int strstart ( const char * str , const char * val , const char * * ptr )
 **Форма вызова [`strstart`](../number.lm2#L15965):**
 
 ```lm2
-number\real\libbf\strstart(input_str input_val input_ptr)
+number.real\libbf\strstart(input_str input_val input_ptr)
 ```
 
 **Реализация C:** [cutils.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=ru#line-57)
@@ -5013,7 +5013,7 @@ int unicode_from_utf8 ( const uint8_t * p , int max_len , const uint8_t * * pp )
 **Форма вызова [`unicode_from_utf8`](../number.lm2#L16018):**
 
 ```lm2
-number\real\libbf\unicode_from_utf8(input_p input_max_len input_pp)
+number.real\libbf\unicode_from_utf8(input_p input_max_len input_pp)
 ```
 
 **Реализация C:** [cutils.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=ru#line-104)
@@ -5046,7 +5046,7 @@ int unicode_to_utf8 ( uint8_t * buf , unsigned int c )
 **Форма вызова [`unicode_to_utf8`](../number.lm2#L17320):**
 
 ```lm2
-number\real\libbf\unicode_to_utf8(input_buf input_c)
+number.real\libbf\unicode_to_utf8(input_buf input_c)
 ```
 
 **Реализация C:** [cutils.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=ru#line-75)

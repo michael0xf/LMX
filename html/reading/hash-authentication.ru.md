@@ -1,24 +1,6 @@
 <details>
-<summary>Связанные материалы (66)</summary>
+<summary>Связанные материалы (48)</summary>
 
-- [LMX adapter: crypto.lm2:25783](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25783)
-- [LMX adapter: crypto.lm2:25798](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25798)
-- [LMX adapter: crypto.lm2:25810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25810)
-- [LMX adapter: crypto.lm2:25822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25822)
-- [LMX adapter: crypto.lm2:25838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25838)
-- [LMX adapter: crypto.lm2:25850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25850)
-- [LMX adapter: crypto.lm2:25865](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25865)
-- [LMX adapter: crypto.lm2:25877](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25877)
-- [LMX adapter: crypto.lm2:25892](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25892)
-- [LMX adapter: crypto.lm2:25904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25904)
-- [LMX adapter: crypto.lm2:25916](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25916)
-- [LMX adapter: crypto.lm2:25930](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25930)
-- [LMX adapter: crypto.lm2:26042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26042)
-- [LMX adapter: crypto.lm2:26081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26081)
-- [LMX adapter: crypto.lm2:26161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26161)
-- [LMX adapter: crypto.lm2:26376](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26376)
-- [LMX adapter: crypto.lm2:26390](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26390)
-- [LMX adapter: crypto.lm2:26426](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26426)
 - [Исходник C: monocypher.h:126 (monocypher: crypto\_blake2b)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-126)
 - [Исходник C: monocypher.h:129 (monocypher: crypto\_blake2b\_keyed)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-129)
 - [Исходник C: monocypher.h:144 (monocypher: crypto\_blake2b\_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-144)
@@ -150,12 +132,10 @@ SHA-1 и SHA-2 — разные hash families; SHA-2 включает, напр�
 После sodium initialization auth_key содержит 32 secret bytes; tag — writable buffer на 32 bytes; message имеет length bytes.
 
 ```lmx
-crypto\libsodium\crypto_auth(tag message length auth_key)
+crypto.libsodium\crypto_auth(tag message length auth_key)
 ```
 
 Status проверяется перед отправкой tag. Message остаётся открытым: MAC, Message Authentication Code, подтверждает знание secret key, не скрывая содержимое.
-
-Пример и операции: [crypto\\libsodium\\crypto\_auth](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4082).
 
 <a id="reading-figure-4"></a>
 
@@ -170,12 +150,10 @@ Status проверяется перед отправкой tag. Message ост�
 tag и message получены вместе; auth_key — тот же согласованный secret key.
 
 ```lmx
-crypto\libsodium\crypto_auth_verify(tag message length auth_key)
+crypto.libsodium\crypto_auth_verify(tag message length auth_key)
 ```
 
 0 означает успех, иной result — отказ проверки. Используют специальную verify operation, не заменяя её обычным сравнением strings.
-
-Пример и операции: [crypto\\libsodium\\crypto\_auth\_verify](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2478).
 
 <a id="reading-figure-5"></a>
 
@@ -194,12 +172,10 @@ crypto\libsodium\crypto_auth_verify(tag message length auth_key)
 digest вмещает 32 bytes; hash_key — отдельный 32-byte key для этой задачи, не auth_key. Message имеет length bytes.
 
 ```lmx
-crypto\libsodium\crypto_generichash(digest 32 message length hash_key 32)
+crypto.libsodium\crypto_generichash(digest 32 message length hash_key 32)
 ```
 
 Вызов использует keyed BLAKE2b через generic-hash API. Output length и наличие key входят в договор: это не взаимозаменяемая запись любого SHA или HMAC.
-
-Пример и операции: [crypto\\libsodium\\crypto\_generichash](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5585).
 
 <a id="reading-figure-6"></a>
 
@@ -880,26 +856,8 @@ crypto\libsodium\crypto_generichash(digest 32 message length hash_key 32)
 3. libsodium — Secret-key authentication — перевод [Эта операция не шифрует message…](https://doc.libsodium.org/secret-key_cryptography/secret-key_authentication#:~:text=This%20operation%20does%20not%20encrypt%20the%20message.).
 
 <details>
-<summary>Связанные материалы (66)</summary>
+<summary>Связанные материалы (48)</summary>
 
-- [LMX adapter: crypto.lm2:25783](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25783)
-- [LMX adapter: crypto.lm2:25798](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25798)
-- [LMX adapter: crypto.lm2:25810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25810)
-- [LMX adapter: crypto.lm2:25822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25822)
-- [LMX adapter: crypto.lm2:25838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25838)
-- [LMX adapter: crypto.lm2:25850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25850)
-- [LMX adapter: crypto.lm2:25865](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25865)
-- [LMX adapter: crypto.lm2:25877](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25877)
-- [LMX adapter: crypto.lm2:25892](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25892)
-- [LMX adapter: crypto.lm2:25904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25904)
-- [LMX adapter: crypto.lm2:25916](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25916)
-- [LMX adapter: crypto.lm2:25930](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25930)
-- [LMX adapter: crypto.lm2:26042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26042)
-- [LMX adapter: crypto.lm2:26081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26081)
-- [LMX adapter: crypto.lm2:26161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26161)
-- [LMX adapter: crypto.lm2:26376](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26376)
-- [LMX adapter: crypto.lm2:26390](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26390)
-- [LMX adapter: crypto.lm2:26426](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26426)
 - [Исходник C: monocypher.h:126 (monocypher: crypto\_blake2b)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-126)
 - [Исходник C: monocypher.h:129 (monocypher: crypto\_blake2b\_keyed)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-129)
 - [Исходник C: monocypher.h:144 (monocypher: crypto\_blake2b\_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-144)

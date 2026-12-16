@@ -32,8 +32,8 @@ C99Help_graphics_olive:
     ---
     Fixture:
         entry :[]char "capi_72a92ba9e6bc5650"
-        adapter :[]char "image\\olivec_in_bounds"
-        call :[]char "image\\olivec_in_bounds"
+        adapter :[]char "image.olivec_in_bounds"
+        call :[]char "image.olivec_in_bounds"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "oc"
@@ -49,11 +49,11 @@ C99Help_graphics_olive:
     ---
     Examples:
         usage:
-            oc :image\olive\Olivec_Canvas
+            oc :image.olive\Olivec_Canvas
             int: x y
             return: native_bool
             run:
-                return: image\olivec_in_bounds(oc x y)
+                return: image.olivec_in_bounds(oc x y)
     ---
     Tests:
         file :[]char "graphics_olive.help.lm2"
@@ -63,11 +63,11 @@ C99Help_graphics_olive:
         result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         oracle :[]char "The last valid coordinate (1,2) is inside a 2 by 3 canvas."
         behavior:
-            oc :image\olive\Olivec_Canvas
+            oc :image.olive\Olivec_Canvas
             int: x y
             return: int
             check:
-                input00_00 :image\olive\Olivec_Canvas oc
+                input00_00 :image.olive\Olivec_Canvas oc
                 int:
                     input00_01 := x
                     input00_02 := y

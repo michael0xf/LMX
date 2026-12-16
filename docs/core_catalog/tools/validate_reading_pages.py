@@ -78,7 +78,9 @@ def validate_source_footer(markdown, context, language):
     if build.LICENSE not in footer:
         raise ValueError("Reading page lacks its reuse notice in the footer")
     footer_lines = set(footer.splitlines())
-    for source in context["sources"][language]:
+    visible_sources=[source for source in context["sources"][language]
+                     if not build.is_adapter_source_url(source["url"])]
+    for source in visible_sources:
         label = build.md_text(build.related_material_label(source))
         if "- [" + label + "](" + source["url"] + ")" not in footer_lines:
             raise ValueError("Retained source URL or label is missing from the footer: " + source["url"])
@@ -89,7 +91,10 @@ def validate_source_footer(markdown, context, language):
         raise ValueError("Rights notices must follow all related-material links")
     if markdown.count(build.page_notice(language))!=1 or not markdown.rstrip().endswith(build.page_notice(language)):
         raise ValueError("The single page notice must follow the complete source list")
-    return len(context["sources"][language])
+    for href in re.findall(r"(?<!!)\[[^\n]*?\]\(([^\s()]+)\)", markdown):
+        if build.is_adapter_source_url(href):
+            raise ValueError("Adapter source link escaped into a reading page: " + href)
+    return len(visible_sources)
 
 
 def reader_targets(markdown, document):
@@ -259,6 +264,8 @@ def validate_reading_pages(project_root, *, expected_topics=71, expected_origins
     taxonomy = reading_links.load_reading_topics(project / "docs/core_catalog")
     if taxonomy is None or len(taxonomy["_leaves"]) != expected_topics:
         raise ValueError("Unexpected number of reading topics")
+    if (project / build.NAVIGATION_TITLES).read_bytes() != build.render_navigation_titles(taxonomy):
+        raise ValueError("Reader navigation aliases do not resolve to the current reading titles")
     content = build.load_content(project)
     build.validate_content(taxonomy, content, project)
     connections = build.load_connections(project, taxonomy, content)
@@ -373,7 +380,11 @@ def validate_reading_pages(project_root, *, expected_topics=71, expected_origins
             checked["documentation_navigation_copies"] += result["documentation_copies"]
             checked["documentation_backlinks"] += result["documentation_parents"] * result["documentation_copies"]
             checked["reading_backlinks"] += result["reading_parents"] * result["reading_copies"]
-            checked["retained_source_urls"] += validate_source_footer(markdown, leaf_context, language)
+            displayed = validate_source_footer(markdown, leaf_context, language)
+            retained = len(leaf_context["sources"][language])
+            checked["displayed_related_source_urls"] += displayed
+            checked["retained_source_urls"] += retained
+            checked["hidden_adapter_source_urls"] += retained - displayed
             checked["quote_paragraphs_with_immediate_sources"] += validate_quote_paragraphs(markdown, content[ident], language)
             for example in content[ident].get('examples', ()):
                 marker='<a id="reading-example-'+example['id']+'"></a>'

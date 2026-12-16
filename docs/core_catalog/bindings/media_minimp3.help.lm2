@@ -32,8 +32,8 @@ C99Help_media_minimp3:
     ---
     Fixture:
         entry :[]char "capi_7e39e65659d399ff"
-        adapter :[]char "audio\\mp3dec_detect_buf"
-        call :[]char "audio\\mp3dec_detect_buf"
+        adapter :[]char "audio.mp3dec_detect_buf"
+        call :[]char "audio.mp3dec_detect_buf"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "buf"
@@ -49,7 +49,7 @@ C99Help_media_minimp3:
             buf_size :size_t
             return: int
             run:
-                return: audio\mp3dec_detect_buf(buf buf_size)
+                return: audio.mp3dec_detect_buf(buf buf_size)
     ---
     Tests:
         file :[]char "media_minimp3.help.lm2"

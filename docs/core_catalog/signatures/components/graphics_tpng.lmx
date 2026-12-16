@@ -3,9 +3,9 @@
 
 C99Signatures_graphics_tpng:
     Facades:
-        tpng_get_rgba :: image\tpng\case\mixed_const_uint8_t_ptr_uint32_t_ref_uint32_t_ref_uint32_t\rawData_rawSize_w_h_to_ref_uint8_t
+        tpng_get_rgba :: image.tpng\case\mixed_const_uint8_t_ptr_uint32_t_ref_uint32_t_ref_uint32_t\rawData_rawSize_w_h_to_ref_uint8_t
     Native:
-        tpng_get_rgba :: image\tpng\case\mixed_const_uint8_t_ptr_uint32_t_ref_uint32_t_ref_uint32_t\rawData_rawSize_w_h_to_ref_uint8_t
+        tpng_get_rgba :: image.tpng\case\mixed_const_uint8_t_ptr_uint32_t_ref_uint32_t_ref_uint32_t\rawData_rawSize_w_h_to_ref_uint8_t
 
 C99SignatureIndex_graphics_tpng:
     format :[]char "lmx.named-c-contracts.v1"

@@ -45,14 +45,14 @@
 | `webp_data` | Описание входного массива байтов WebP-анимации. |
 | `arg1`, `arg2`, `arg3`, `arg4` | У WebPAnimDecoderNewInternal: данные WebP, настройки, версия ABI. У WebPGetFeaturesInternal: входные байты, их длина, выходные характеристики, версия ABI — в порядке arg1…arg4. |
 
-- [`image\WebPAnimDecoderDelete`](../../docs/core_catalog/bindings/image.lm2#L68003)
+- [`image.WebPAnimDecoderDelete`](../../docs/core_catalog/bindings/image.lm2#L68003)
 
   Удаляет object WebPAnimDecoder. parameter: dec - instance декодера (вход/выход), который необходимо удалить.
 
   **Форма вызова [`WebPAnimDecoderDelete`](../../docs/core_catalog/bindings/image.lm2#L68003):**
 
   ```lm2
-  image\libwebp\WebPAnimDecoderDelete(input_dec)
+  image.libwebp\WebPAnimDecoderDelete(input_dec)
   ```
 
   **Реализация C:** [anim_decode.c:473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fanim_decode.c&lang=ru#line-473)
@@ -65,7 +65,7 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPAnimDecoderGetInfo`](../../docs/core_catalog/bindings/image.lm2#L67420)
+- [`image.WebPAnimDecoderGetInfo`](../../docs/core_catalog/bindings/image.lm2#L67420)
 
   Получите глобальную информацию об анимации. parameter: dec - instance декодера (in), из которого нужно получить информацию. info — глобальная информация (out), полученная из анимации.
 
@@ -74,7 +74,7 @@
   **Форма вызова [`WebPAnimDecoderGetInfo`](../../docs/core_catalog/bindings/image.lm2#L67420):**
 
   ```lm2
-  image\libwebp\WebPAnimDecoderGetInfo(input_dec input_info)
+  image.libwebp\WebPAnimDecoderGetInfo(input_dec input_info)
   ```
 
   <a id="worked-capi_02dde58c9e069586"></a>
@@ -84,11 +84,11 @@
 
   ```lm2
   ReadWebPAnimDecoderGetInfo:
-      const: dec :@image\libwebp\WebPAnimDecoder
-      info :@image\libwebp\WebPAnimInfo
-      return: image\libwebp\WEBP_NODISCARD_int
+      const: dec :@image.libwebp\WebPAnimDecoder
+      info :@image.libwebp\WebPAnimInfo
+      return: image.libwebp\WEBP_NODISCARD_int
       run:
-          return: image\libwebp\WebPAnimDecoderGetInfo(dec info)
+          return: image.libwebp\WebPAnimDecoderGetInfo(dec info)
   ```
 
   При вызове `run` получим значение типа `WEBP_NODISCARD_int`. Его можно передать следующему методу с таким же типом входа.
@@ -103,7 +103,7 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPAnimDecoderNew`](../../docs/core_catalog/bindings/image.lm2#L67553)
+- [`image.WebPAnimDecoderNew`](../../docs/core_catalog/bindings/image.lm2#L67553)
 
   Создает и инициализирует object WebPAnimDecoder. parameter: битовый поток webp_data - (in) WebP. Это должно оставаться неизменным в течение всего срока существования выходного object WebPAnimDecoder. dec_options - (in) parameter декодирования. Можно передать NULL, чтобы выбрать разумные значения по умолчанию (в частности, будет выбран цветовой режим MODE_RGBA).
 
@@ -112,7 +112,7 @@
   **Форма вызова [`WebPAnimDecoderNew`](../../docs/core_catalog/bindings/image.lm2#L67553):**
 
   ```lm2
-  image\libwebp\WebPAnimDecoderNew(input_webp_data input_dec_options)
+  image.libwebp\WebPAnimDecoderNew(input_webp_data input_dec_options)
   ```
 
   **Реализация в заголовке:** [demux.h:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-291) · [LMX adapter: image.lm2:67539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-67539)
@@ -125,14 +125,14 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPAnimDecoderNewInternal`](../../docs/core_catalog/bindings/image.lm2#L67569)
+- [`image.WebPAnimDecoderNewInternal`](../../docs/core_catalog/bindings/image.lm2#L67569)
 
   Внутренняя точка входа с проверкой версии.
 
   **Форма вызова [`WebPAnimDecoderNewInternal`](../../docs/core_catalog/bindings/image.lm2#L67569):**
 
   ```lm2
-  image\libwebp\WebPAnimDecoderNewInternal(input_arg1 input_arg2 input_arg3)
+  image.libwebp\WebPAnimDecoderNewInternal(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [anim_decode.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fanim_decode.c&lang=ru#line-99)
@@ -145,14 +145,14 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPAnimDecoderReset`](../../docs/core_catalog/bindings/image.lm2#L68011)
+- [`image.WebPAnimDecoderReset`](../../docs/core_catalog/bindings/image.lm2#L68011)
 
   Сбрасывает object WebPAnimDecoder, чтобы следующий вызов WebPAnimDecoderGetNext() перезапустил декодирование с 1-го frame. Это будет полезно, когда все frame необходимо декодировать несколько раз (например, info.loop_count раз) без разрушения и воссоздания object 'dec'. parameter: dec - instance декодера (вход/выход), который необходимо сбросить.
 
   **Форма вызова [`WebPAnimDecoderReset`](../../docs/core_catalog/bindings/image.lm2#L68011):**
 
   ```lm2
-  image\libwebp\WebPAnimDecoderReset(input_dec)
+  image.libwebp\WebPAnimDecoderReset(input_dec)
   ```
 
   **Реализация C:** [anim_decode.c:458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fanim_decode.c&lang=ru#line-458)
@@ -165,7 +165,7 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPGetFeatures`](../../docs/core_catalog/bindings/image.lm2#L66423)
+- [`image.WebPGetFeatures`](../../docs/core_catalog/bindings/image.lm2#L66423)
 
   Извлеките function из битового потока. structure *features заполняется информацией, полученной из битового потока.
 
@@ -192,7 +192,7 @@
   **Форма вызова [`WebPGetFeatures`](../../docs/core_catalog/bindings/image.lm2#L66423):**
 
   ```lm2
-  image\libwebp\WebPGetFeatures(input_data input_data_size input_features)
+  image.libwebp\WebPGetFeatures(input_data input_data_size input_features)
   ```
 
   <details>
@@ -212,14 +212,14 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPGetFeaturesInternal`](../../docs/core_catalog/bindings/image.lm2#L66441)
+- [`image.WebPGetFeaturesInternal`](../../docs/core_catalog/bindings/image.lm2#L66441)
 
   Внутренняя, с проверкой версии, точка входа
 
   **Форма вызова [`WebPGetFeaturesInternal`](../../docs/core_catalog/bindings/image.lm2#L66441):**
 
   ```lm2
-  image\libwebp\WebPGetFeaturesInternal(input_arg1 input_arg2 input_arg3 input_arg4)
+  image.libwebp\WebPGetFeaturesInternal(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация C:** [webp_dec.c:810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=ru#line-810)
@@ -232,14 +232,14 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPGetInfo`](../../docs/core_catalog/bindings/image.lm2#L66510)
+- [`image.WebPGetInfo`](../../docs/core_catalog/bindings/image.lm2#L66510)
 
   Получите основную информацию заголовка: ширину, высоту.
 
   **Форма вызова [`WebPGetInfo`](../../docs/core_catalog/bindings/image.lm2#L66510):**
 
   ```lm2
-  image\libwebp\WebPGetInfo(input_data input_data_size input_width input_height)
+  image.libwebp\WebPGetInfo(input_data input_data_size input_width input_height)
   ```
 
   <details>
@@ -261,14 +261,14 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPIDecGetRGB`](../../docs/core_catalog/bindings/image.lm2#L67643)
+- [`image.WebPIDecGetRGB`](../../docs/core_catalog/bindings/image.lm2#L67643)
 
   Возвращает декодированное на данный момент изображение RGB/A. Возвращает NULL, если выходные параметры еще не инициализированы. type вывода RGB/A соответствует цветовому пространству, указанному во время вызова WebPINewDecoder() или WebPINewRGB(). *last_y — index последней декодированной строки в порядке растрового сканирования. Некоторые pointer (*last_y, *width и т. д.) могут иметь вид NULL, если соответствующая информация не требуется. Значения в этих pointer действительны только при успешном возврате (не NULL).
 
   **Форма вызова [`WebPIDecGetRGB`](../../docs/core_catalog/bindings/image.lm2#L67643):**
 
   ```lm2
-  image\libwebp\WebPIDecGetRGB(input_idec input_last_y input_width input_height input_stride)
+  image.libwebp\WebPIDecGetRGB(input_idec input_last_y input_width input_height input_stride)
   ```
 
   **Реализация C:** [idec_dec.c:877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=ru#line-877)
@@ -281,14 +281,14 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPIDecGetYUV`](../../docs/core_catalog/bindings/image.lm2#L67707)
+- [`image.WebPIDecGetYUV`](../../docs/core_catalog/bindings/image.lm2#L67707)
 
   Устаревшая версия WebPIDecGetYUVA() без альфа-версии: она будет игнорировать информацию об альфа-версии (если она присутствует). Сохранено для обратной совместимости.
 
   **Форма вызова [`WebPIDecGetYUV`](../../docs/core_catalog/bindings/image.lm2#L67707):**
 
   ```lm2
-  image\libwebp\WebPIDecGetYUV(input_idec input_last_y input_u input_v input_width input_height input_stride input_uv_stride)
+  image.libwebp\WebPIDecGetYUV(input_idec input_last_y input_u input_v input_width input_height input_stride input_uv_stride)
   ```
 
   **Реализация в заголовке:** [decode.h:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=ru#line-365) · [LMX adapter: image.lm2:67690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-67690)
@@ -301,14 +301,14 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPIDecGetYUVA`](../../docs/core_catalog/bindings/image.lm2#L67685)
+- [`image.WebPIDecGetYUVA`](../../docs/core_catalog/bindings/image.lm2#L67685)
 
   То же, что и выше, для получения изображения YUVA. Возвращает pointer на плоскость яркости или NULL в случае ошибки. Если информация об альфе отсутствует, будет возвращен pointer альфа «*a» NULL.
 
   **Форма вызова [`WebPIDecGetYUVA`](../../docs/core_catalog/bindings/image.lm2#L67685):**
 
   ```lm2
-  image\libwebp\WebPIDecGetYUVA(input_idec input_last_y input_u input_v input_a input_width input_height input_stride input_uv_stride input_a_stride)
+  image.libwebp\WebPIDecGetYUVA(input_idec input_last_y input_u input_v input_a input_width input_height input_stride input_uv_stride input_a_stride)
   ```
 
   **Реализация C:** [idec_dec.c:893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=ru#line-893)
@@ -321,12 +321,12 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbi_zlib_decode_malloc_guesssize_headerflag`](../../docs/core_catalog/bindings/image.lm2#L74259)
+- [`image.stbi_zlib_decode_malloc_guesssize_headerflag`](../../docs/core_catalog/bindings/image.lm2#L74259)
 
   **Форма вызова [`stbi_zlib_decode_malloc_guesssize_headerflag`](../../docs/core_catalog/bindings/image.lm2#L74259):**
 
   ```lm2
-  image\stb\stbi_zlib_decode_malloc_guesssize_headerflag(input_buffer input_len input_initial_size input_outlen input_parse_header)
+  image.stb\stbi_zlib_decode_malloc_guesssize_headerflag(input_buffer input_len input_initial_size input_outlen input_parse_header)
   ```
 
   **Реализация в заголовке:** [stb_image.h:4621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-4621) · [LMX adapter: image.lm2:74247](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74247)
@@ -339,12 +339,12 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbi_zlib_decode_noheader_buffer`](../../docs/core_catalog/bindings/image.lm2#L74870)
+- [`image.stbi_zlib_decode_noheader_buffer`](../../docs/core_catalog/bindings/image.lm2#L74870)
 
   **Форма вызова [`stbi_zlib_decode_noheader_buffer`](../../docs/core_catalog/bindings/image.lm2#L74870):**
 
   ```lm2
-  image\stb\stbi_zlib_decode_noheader_buffer(input_obuffer input_olen input_ibuffer input_ilen)
+  image.stb\stbi_zlib_decode_noheader_buffer(input_obuffer input_olen input_ibuffer input_ilen)
   ```
 
   **Реализация в заголовке:** [stb_image.h:4664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-4664) · [LMX adapter: image.lm2:74851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74851)
@@ -357,12 +357,12 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbi_zlib_decode_noheader_malloc`](../../docs/core_catalog/bindings/image.lm2#L74280)
+- [`image.stbi_zlib_decode_noheader_malloc`](../../docs/core_catalog/bindings/image.lm2#L74280)
 
   **Форма вызова [`stbi_zlib_decode_noheader_malloc`](../../docs/core_catalog/bindings/image.lm2#L74280):**
 
   ```lm2
-  image\stb\stbi_zlib_decode_noheader_malloc(input_buffer input_len input_outlen)
+  image.stb\stbi_zlib_decode_noheader_malloc(input_buffer input_len input_outlen)
   ```
 
   Источник: [stb_image.h:598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-598) · [LMX adapter: image.lm2:74264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74264) · [stb_image.h:598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-598) · [LMX adapter: image.lm2:74264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74264)
@@ -392,7 +392,7 @@
 | `output_stride`, `luma_stride`, `u_stride`, `v_stride`, `a_stride` | Шаг строки пикселей или отдельной плоскости в байтах. GetRGB/GetYUV возвращает шаг вместе с адресами готового результата; Into/New принимает шаг предоставленной памяти. |
 | `arg1`, `arg2` | У WebPInitDecBufferInternal/WebPInitDecoderConfigInternal: arg1 — заполняемое описание буфера/конфигурации, arg2 — версия ABI декодера. |
 
-- [`image\WebPAnimDecoderGetNext`](../../docs/core_catalog/bindings/image.lm2#L66838)
+- [`image.WebPAnimDecoderGetNext`](../../docs/core_catalog/bindings/image.lm2#L66838)
 
   Получите следующий frame из 'dec' на основе parameter, предоставленных WebPAnimDecoderNew(). Это будет полностью реконструированный холст размера canvas_width * 4 * canvas_height, а не только подпрямоугольник frame. Возвращенный buffer 'buf' действителен только до следующего вызова WebPAnimDecoderGetNext(), WebPAnimDecoderReset() или WebPAnimDecoderDelete(). parameter: dec - instance декодера (вход/выход), из которого должен быть получен следующий frame. buf — декодированный frame (out). timestamp — (out) timestamp frame в миллисекундах.
 
@@ -401,7 +401,7 @@
   **Форма вызова [`WebPAnimDecoderGetNext`](../../docs/core_catalog/bindings/image.lm2#L66838):**
 
   ```lm2
-  image\libwebp\WebPAnimDecoderGetNext(input_dec input_buf input_timestamp)
+  image.libwebp\WebPAnimDecoderGetNext(input_dec input_buf input_timestamp)
   ```
 
   **Реализация C:** [anim_decode.c:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fanim_decode.c&lang=ru#line-331)
@@ -414,7 +414,7 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPAnimDecoderHasMoreFrames`](../../docs/core_catalog/bindings/image.lm2#L68318)
+- [`image.WebPAnimDecoderHasMoreFrames`](../../docs/core_catalog/bindings/image.lm2#L68318)
 
   Проверьте, осталось ли еще frame для декодирования. parameter: dec - instance декодера (in), который необходимо проверить.
 
@@ -424,7 +424,7 @@
   **Форма вызова [`WebPAnimDecoderHasMoreFrames`](../../docs/core_catalog/bindings/image.lm2#L68318):**
 
   ```lm2
-  image\libwebp\WebPAnimDecoderHasMoreFrames(input_dec)
+  image.libwebp\WebPAnimDecoderHasMoreFrames(input_dec)
   ```
 
   <a id="worked-capi_dfcac8f66bb386c1"></a>
@@ -434,10 +434,10 @@
 
   ```lm2
   ReadWebPAnimDecoderHasMoreFrames:
-      const: dec :@image\libwebp\WebPAnimDecoder
-      return: image\libwebp\WEBP_NODISCARD_int
+      const: dec :@image.libwebp\WebPAnimDecoder
+      return: image.libwebp\WEBP_NODISCARD_int
       run:
-          return: image\libwebp\WebPAnimDecoderHasMoreFrames(dec)
+          return: image.libwebp\WebPAnimDecoderHasMoreFrames(dec)
   ```
 
   При вызове `run` получим значение типа `WEBP_NODISCARD_int`. Его можно передать следующему методу с таким же типом входа.
@@ -452,14 +452,14 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPIAppend`](../../docs/core_catalog/bindings/image.lm2#L67024)
+- [`image.WebPIAppend`](../../docs/core_catalog/bindings/image.lm2#L67024)
 
   Копирует и декодирует следующие доступные данные. Возвращает VP8_STATUS_OK, когда изображение успешно декодировано. Возвращает VP8_STATUS_SUSPENDED, если ожидается больше данных. В остальных случаях возвращает ошибку.
 
   **Форма вызова [`WebPIAppend`](../../docs/core_catalog/bindings/image.lm2#L67024):**
 
   ```lm2
-  image\libwebp\WebPIAppend(input_idec input_data input_data_size)
+  image.libwebp\WebPIAppend(input_idec input_data input_data_size)
   ```
 
   **Реализация C:** [idec_dec.c:804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=ru#line-804)
@@ -472,14 +472,14 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPIDecode`](../../docs/core_catalog/bindings/image.lm2#L66475)
+- [`image.WebPIDecode`](../../docs/core_catalog/bindings/image.lm2#L66475)
 
   Создайте экземпляр нового object инкрементного декодера с запрошенной конфигурацией. Битовый поток можно передать с помощью parameter 'data' и 'data_size', и в этом случае функции будут проанализированы и сохранены в config->input. В противном случае 'data' может быть NULL, и анализ не произойдет.
 
   **Форма вызова [`WebPIDecode`](../../docs/core_catalog/bindings/image.lm2#L66475):**
 
   ```lm2
-  image\libwebp\WebPIDecode(input_data input_data_size input_config)
+  image.libwebp\WebPIDecode(input_data input_data_size input_config)
   ```
 
   <details>
@@ -503,14 +503,14 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPIDecodedArea`](../../docs/core_catalog/bindings/image.lm2#L67661)
+- [`image.WebPIDecodedArea`](../../docs/core_catalog/bindings/image.lm2#L67661)
 
   Общий вызов для получения информации об отображаемой области. Если это не NULL, pointer влево/вправо/ширина/высота заполняются видимой прямоугольной областью. Возвращает NULL в случае, если object инкрементального декодера находится в недопустимом состоянии. В противном случае возвращает pointer на внутреннее представление. Эта structure доступна read-only, привязана к сроку службы WebPIDecoder и не должна изменяться.
 
   **Форма вызова [`WebPIDecodedArea`](../../docs/core_catalog/bindings/image.lm2#L67661):**
 
   ```lm2
-  image\libwebp\WebPIDecodedArea(input_idec input_left input_top input_width input_height)
+  image.libwebp\WebPIDecodedArea(input_idec input_left input_top input_width input_height)
   ```
 
   **Реализация C:** [idec_dec.c:861](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=ru#line-861)
@@ -523,14 +523,14 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPIDelete`](../../docs/core_catalog/bindings/image.lm2#L68187)
+- [`image.WebPIDelete`](../../docs/core_catalog/bindings/image.lm2#L68187)
 
   Удаляет object WebPIDecoder и связанную с ним memory. Всегда должен вызываться, если WebPINewDecoder, WebPINewRGB или WebPINewYUV завершились успешно.
 
   **Форма вызова [`WebPIDelete`](../../docs/core_catalog/bindings/image.lm2#L68187):**
 
   ```lm2
-  image\libwebp\WebPIDelete(input_idec)
+  image.libwebp\WebPIDelete(input_idec)
   ```
 
   **Реализация C:** [idec_dec.c:693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=ru#line-693)
@@ -543,14 +543,14 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPINewDecoder`](../../docs/core_catalog/bindings/image.lm2#L68154)
+- [`image.WebPINewDecoder`](../../docs/core_catalog/bindings/image.lm2#L68154)
 
   Создает новый инкрементный декодер с предоставленным parameter buffer. Этому output_buffer можно передать NULL, и в этом случае используется output buffer по умолчанию (с MODE_RGB). В противном случае сохраняется внутренняя ссылка на 'output_buffer', а это означает, что срок жизни 'output_buffer' должен быть больше, чем у возвращаемого object WebPIDecoder.
 
   **Форма вызова [`WebPINewDecoder`](../../docs/core_catalog/bindings/image.lm2#L68154):**
 
   ```lm2
-  image\libwebp\WebPINewDecoder(input_output_buffer)
+  image.libwebp\WebPINewDecoder(input_output_buffer)
   ```
 
   <details>
@@ -576,14 +576,14 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPINewRGB`](../../docs/core_catalog/bindings/image.lm2#L66239)
+- [`image.WebPINewRGB`](../../docs/core_catalog/bindings/image.lm2#L66239)
 
   Эта function выделяет и инициализирует object инкрементального декодера, который будет выводить выборки RGB/A, указанные 'csp', в предварительно выделенный buffer 'output_buffer'.
 
   **Форма вызова [`WebPINewRGB`](../../docs/core_catalog/bindings/image.lm2#L66239):**
 
   ```lm2
-  image\libwebp\WebPINewRGB(input_csp input_output_buffer input_output_buffer_size input_output_stride)
+  image.libwebp\WebPINewRGB(input_csp input_output_buffer input_output_buffer_size input_output_stride)
   ```
 
   <details>
@@ -605,14 +605,14 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPINewYUV`](../../docs/core_catalog/bindings/image.lm2#L67937)
+- [`image.WebPINewYUV`](../../docs/core_catalog/bindings/image.lm2#L67937)
 
   Устаревшая версия выше, без альфа-плоскости. Сохранено для обратной совместимости.
 
   **Форма вызова [`WebPINewYUV`](../../docs/core_catalog/bindings/image.lm2#L67937):**
 
   ```lm2
-  image\libwebp\WebPINewYUV(input_luma input_luma_size input_luma_stride input_u input_u_size input_u_stride input_v input_v_size input_v_stride)
+  image.libwebp\WebPINewYUV(input_luma input_luma_size input_luma_stride input_u input_u_size input_u_stride input_v input_v_size input_v_stride)
   ```
 
   **Реализация C:** [idec_dec.c:782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=ru#line-782)
@@ -625,14 +625,14 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPINewYUVA`](../../docs/core_catalog/bindings/image.lm2#L67910)
+- [`image.WebPINewYUVA`](../../docs/core_catalog/bindings/image.lm2#L67910)
 
   Эта function выделяет и инициализирует object инкрементального декодера, который будет выводить необработанные образцы яркости/цветности в предварительно выделенные плоскости, если они предоставлены. Плоскость яркости определяется pointer 'luma', размером 'luma_size' и stride 'luma_stride'. Аналогично, плоскость цветности-u задается parameter 'u', 'u_size'  и 'u_stride', а плоскость цветности-v — 'v' и 'v_size'.
 
   **Форма вызова [`WebPINewYUVA`](../../docs/core_catalog/bindings/image.lm2#L67910):**
 
   ```lm2
-  image\libwebp\WebPINewYUVA(input_luma input_luma_size input_luma_stride input_u input_u_size input_u_stride input_v input_v_size input_v_stride input_a input_a_size input_a_stride)
+  image.libwebp\WebPINewYUVA(input_luma input_luma_size input_luma_stride input_u input_u_size input_u_stride input_v input_v_size input_v_stride input_a input_a_size input_a_stride)
   ```
 
   <details>
@@ -656,14 +656,14 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPIUpdate`](../../docs/core_catalog/bindings/image.lm2#L67034)
+- [`image.WebPIUpdate`](../../docs/core_catalog/bindings/image.lm2#L67034)
 
   Вариант вышеуказанной function, который будет использоваться, когда buffer данных с самого начала содержит частичные данные. В этом случае buffer данных не копируется во внутреннюю memory. Обратите внимание, что значение pointer 'data' может меняться между вызовами WebPIUpdate, например, когда размер buffer данных изменяется для соответствия большим данным.
 
   **Форма вызова [`WebPIUpdate`](../../docs/core_catalog/bindings/image.lm2#L67034):**
 
   ```lm2
-  image\libwebp\WebPIUpdate(input_idec input_data input_data_size)
+  image.libwebp\WebPIUpdate(input_idec input_data input_data_size)
   ```
 
   **Реализация C:** [idec_dec.c:825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=ru#line-825)
@@ -676,14 +676,14 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPInitDecBuffer`](../../docs/core_catalog/bindings/image.lm2#L68131)
+- [`image.WebPInitDecBuffer`](../../docs/core_catalog/bindings/image.lm2#L68131)
 
   Инициализируйте structure как пустую. Должен быть вызван перед любым другим использованием. Возвращает false в случае несоответствия версий
 
   **Форма вызова [`WebPInitDecBuffer`](../../docs/core_catalog/bindings/image.lm2#L68131):**
 
   ```lm2
-  image\libwebp\WebPInitDecBuffer(input_buffer)
+  image.libwebp\WebPInitDecBuffer(input_buffer)
   ```
 
   **Реализация в заголовке:** [decode.h:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=ru#line-224) · [LMX adapter: image.lm2:68124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68124)
@@ -696,14 +696,14 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPInitDecBufferInternal`](../../docs/core_catalog/bindings/image.lm2#L66995)
+- [`image.WebPInitDecBufferInternal`](../../docs/core_catalog/bindings/image.lm2#L66995)
 
   Внутренняя, с проверкой версии, точка входа
 
   **Форма вызова [`WebPInitDecBufferInternal`](../../docs/core_catalog/bindings/image.lm2#L66995):**
 
   ```lm2
-  image\libwebp\WebPInitDecBufferInternal(input_arg1 input_arg2)
+  image.libwebp\WebPInitDecBufferInternal(input_arg1 input_arg2)
   ```
 
   <details>
@@ -723,14 +723,14 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPInitDecoderConfig`](../../docs/core_catalog/bindings/image.lm2#L68166)
+- [`image.WebPInitDecoderConfig`](../../docs/core_catalog/bindings/image.lm2#L68166)
 
   Инициализируйте конфигурацию как пустую. Эту function всегда следует вызывать первой, если не требуется вызывать WebPGetFeatures(). Возвращает false в случае несоответствующей версии.
 
   **Форма вызова [`WebPInitDecoderConfig`](../../docs/core_catalog/bindings/image.lm2#L68166):**
 
   ```lm2
-  image\libwebp\WebPInitDecoderConfig(input_config)
+  image.libwebp\WebPInitDecoderConfig(input_config)
   ```
 
   **Реализация в заголовке:** [decode.h:481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=ru#line-481) · [LMX adapter: image.lm2:68159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68159)
@@ -743,14 +743,14 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPInitDecoderConfigInternal`](../../docs/core_catalog/bindings/image.lm2#L67008)
+- [`image.WebPInitDecoderConfigInternal`](../../docs/core_catalog/bindings/image.lm2#L67008)
 
   Внутренняя, с проверкой версии, точка входа
 
   **Форма вызова [`WebPInitDecoderConfigInternal`](../../docs/core_catalog/bindings/image.lm2#L67008):**
 
   ```lm2
-  image\libwebp\WebPInitDecoderConfigInternal(input_arg1 input_arg2)
+  image.libwebp\WebPInitDecoderConfigInternal(input_arg1 input_arg2)
   ```
 
   <details>
@@ -770,12 +770,12 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPIsAlphaMode`](../../docs/core_catalog/bindings/image.lm2#L66197)
+- [`image.WebPIsAlphaMode`](../../docs/core_catalog/bindings/image.lm2#L66197)
 
   **Форма вызова [`WebPIsAlphaMode`](../../docs/core_catalog/bindings/image.lm2#L66197):**
 
   ```lm2
-  image\libwebp\WebPIsAlphaMode(input_mode)
+  image.libwebp\WebPIsAlphaMode(input_mode)
   ```
 
   **Реализация в заголовке:** [decode.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=ru#line-171) · [LMX adapter: image.lm2:66192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66192)
@@ -788,14 +788,14 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPIsPremultipliedMode`](../../docs/core_catalog/bindings/image.lm2#L66203)
+- [`image.WebPIsPremultipliedMode`](../../docs/core_catalog/bindings/image.lm2#L66203)
 
   Несколько полезных макросов:
 
   **Форма вызова [`WebPIsPremultipliedMode`](../../docs/core_catalog/bindings/image.lm2#L66203):**
 
   ```lm2
-  image\libwebp\WebPIsPremultipliedMode(input_mode)
+  image.libwebp\WebPIsPremultipliedMode(input_mode)
   ```
 
   **Реализация в заголовке:** [decode.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=ru#line-166) · [LMX adapter: image.lm2:66192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66192)
@@ -808,12 +808,12 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPIsRGBMode`](../../docs/core_catalog/bindings/image.lm2#L66208)
+- [`image.WebPIsRGBMode`](../../docs/core_catalog/bindings/image.lm2#L66208)
 
   **Форма вызова [`WebPIsRGBMode`](../../docs/core_catalog/bindings/image.lm2#L66208):**
 
   ```lm2
-  image\libwebp\WebPIsRGBMode(input_mode)
+  image.libwebp\WebPIsRGBMode(input_mode)
   ```
 
   **Реализация в заголовке:** [decode.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=ru#line-177) · [LMX adapter: image.lm2:66192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66192)
@@ -826,7 +826,7 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\spng_decode_row`](../../docs/core_catalog/bindings/image.lm2#L64855)
+- [`image.spng_decode_row`](../../docs/core_catalog/bindings/image.lm2#L64855)
 
   **Фрагмент исходного примера:**
 
@@ -851,7 +851,7 @@
   **Форма вызова [`spng_decode_row`](../../docs/core_catalog/bindings/image.lm2#L64855):**
 
   ```lm2
-  image\libspng\spng_decode_row(input_ctx input_out input_len)
+  image.libspng\spng_decode_row(input_ctx input_out input_len)
   ```
 
   **Реализация C:** [spng.c:3551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-3551)
@@ -864,14 +864,14 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\spng_decode_scanline`](../../docs/core_catalog/bindings/image.lm2#L64863)
+- [`image.spng_decode_scanline`](../../docs/core_catalog/bindings/image.lm2#L64863)
 
   Прогрессивное декодирование
 
   **Форма вызова [`spng_decode_scanline`](../../docs/core_catalog/bindings/image.lm2#L64863):**
 
   ```lm2
-  image\libspng\spng_decode_scanline(input_ctx input_out input_len)
+  image.libspng\spng_decode_scanline(input_ctx input_out input_len)
   ```
 
   **Реализация C:** [spng.c:3289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-3289)
@@ -884,14 +884,14 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbi_load_gif_from_memory`](../../docs/core_catalog/bindings/image.lm2#L75305)
+- [`image.stbi_load_gif_from_memory`](../../docs/core_catalog/bindings/image.lm2#L75305)
 
   для stbi_load_from_file pointer файла остается сразу после изображения
 
   **Форма вызова [`stbi_load_gif_from_memory`](../../docs/core_catalog/bindings/image.lm2#L75305):**
 
   ```lm2
-  image\stb\stbi_load_gif_from_memory(input_buffer input_len input_delays input_x input_y input_z input_comp input_req_comp)
+  image.stb\stbi_load_gif_from_memory(input_buffer input_len input_delays input_x input_y input_z input_comp input_req_comp)
   ```
 
   **Реализация в заголовке:** [stb_image.h:1502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1502) · [LMX adapter: image.lm2:75288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75288)
@@ -919,7 +919,7 @@
 | `x`, `y` | Выходные размеры изображения в stbi_load*. |
 | `infunc`, `dev`, `pool`, `sz_pool` | Callback чтения JPEG, его контекст и рабочая память с размером в байтах. pool сохраняется на время работы декодера jd. |
 
-- [`image\LoadBMP`](../../docs/core_catalog/bindings/image.lm2#L71876)
+- [`image.LoadBMP`](../../docs/core_catalog/bindings/image.lm2#L71876)
 
   Загрузите изображение BMP из файла.
 
@@ -928,7 +928,7 @@
   **Форма вызова [`SDL_LoadBMP`](../../docs/core_catalog/bindings/image.lm2#L71876):**
 
   ```lm2
-  image\sdl\LoadBMP(input_file)
+  image.sdl\LoadBMP(input_file)
   ```
 
   <a id="worked-capi_3a7bce868151416f"></a>
@@ -937,7 +937,7 @@
   Сохраним адрес, возвращённый `LoadBMP`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@image\sdl\SDL_Surface image\sdl\LoadBMP(file)
+  address :@image.sdl\SDL_Surface image.sdl\LoadBMP(file)
   hasAddress :int (address != 0)
   ```
 
@@ -968,7 +968,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`image\LoadBMP_IO`](../../docs/core_catalog/bindings/image.lm2#L72113)
+- [`image.LoadBMP_IO`](../../docs/core_catalog/bindings/image.lm2#L72113)
 
   Загрузите изображение BMP из доступного для поиска stream данных SDL.
 
@@ -977,7 +977,7 @@
   **Форма вызова [`SDL_LoadBMP_IO`](../../docs/core_catalog/bindings/image.lm2#L72113):**
 
   ```lm2
-  image\sdl\LoadBMP_IO(input_src input_closeio)
+  image.sdl\LoadBMP_IO(input_src input_closeio)
   ```
 
   <details>
@@ -1005,7 +1005,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`image\LoadPNG`](../../docs/core_catalog/bindings/image.lm2#L71883)
+- [`image.LoadPNG`](../../docs/core_catalog/bindings/image.lm2#L71883)
 
   Загрузите изображение PNG из файла.
 
@@ -1014,7 +1014,7 @@
   **Форма вызова [`SDL_LoadPNG`](../../docs/core_catalog/bindings/image.lm2#L71883):**
 
   ```lm2
-  image\sdl\LoadPNG(input_file)
+  image.sdl\LoadPNG(input_file)
   ```
 
   <details>
@@ -1044,7 +1044,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`image\LoadPNG_IO`](../../docs/core_catalog/bindings/image.lm2#L72121)
+- [`image.LoadPNG_IO`](../../docs/core_catalog/bindings/image.lm2#L72121)
 
   Загрузите изображение PNG из доступного для поиска stream данных SDL.
 
@@ -1053,7 +1053,7 @@
   **Форма вызова [`SDL_LoadPNG_IO`](../../docs/core_catalog/bindings/image.lm2#L72121):**
 
   ```lm2
-  image\sdl\LoadPNG_IO(input_src input_closeio)
+  image.sdl\LoadPNG_IO(input_src input_closeio)
   ```
 
   <details>
@@ -1083,7 +1083,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`image\LoadSurface`](../../docs/core_catalog/bindings/image.lm2#L71890)
+- [`image.LoadSurface`](../../docs/core_catalog/bindings/image.lm2#L71890)
 
   Загрузите изображение BMP или PNG из файла.
 
@@ -1092,7 +1092,7 @@
   **Форма вызова [`SDL_LoadSurface`](../../docs/core_catalog/bindings/image.lm2#L71890):**
 
   ```lm2
-  image\sdl\LoadSurface(input_file)
+  image.sdl\LoadSurface(input_file)
   ```
 
   <details>
@@ -1119,7 +1119,7 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\LoadSurface_IO`](../../docs/core_catalog/bindings/image.lm2#L72129)
+- [`image.LoadSurface_IO`](../../docs/core_catalog/bindings/image.lm2#L72129)
 
   Загрузите изображение BMP или PNG из доступного для поиска stream данных SDL.
 
@@ -1128,7 +1128,7 @@
   **Форма вызова [`SDL_LoadSurface_IO`](../../docs/core_catalog/bindings/image.lm2#L72129):**
 
   ```lm2
-  image\sdl\LoadSurface_IO(input_src input_closeio)
+  image.sdl\LoadSurface_IO(input_src input_closeio)
   ```
 
   <details>
@@ -1155,14 +1155,14 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\jd_prepare`](../../docs/core_catalog/bindings/image.lm2#L79751)
+- [`image.jd_prepare`](../../docs/core_catalog/bindings/image.lm2#L79751)
 
   function TJpgDec API
 
   **Форма вызова [`jd_prepare`](../../docs/core_catalog/bindings/image.lm2#L79751):**
 
   ```lm2
-  image\tjpgdec\jd_prepare(input_jd input_infunc input_pool input_sz_pool input_dev)
+  image.tjpgdec\jd_prepare(input_jd input_infunc input_pool input_sz_pool input_dev)
   ```
 
   **Реализация C:** [tjpgd.c:962](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftjpgdec%2Fsrc%2Ftjpgd.c&lang=ru#line-962)
@@ -1188,14 +1188,14 @@
   MoreSystemsJpegBlocks:
       return: int
       run:
-          decoder :image\tjpgdec\JDEC
+          decoder :image.tjpgdec\JDEC
           workspace :[4096]uchar
           TjpgNative\Transfer: io
           io\offset := 0
           io\pixels := 0
-          Standard\assert(image\tjpgdec\jd_prepare(@decoder TjpgNative\inputCallback() @workspace[0] 4096 @io) = TjpgNative\JDR_OK())
+          Standard\assert(image.tjpgdec\jd_prepare(@decoder TjpgNative\inputCallback() @workspace[0] 4096 @io) = TjpgNative\JDR_OK())
           Standard\assert(decoder\width = 8 && decoder\height = 8)
-          Standard\assert(image\tjpgdec\jd_decomp(@decoder TjpgNative\outputCallback() 0) = TjpgNative\JDR_OK())
+          Standard\assert(image.tjpgdec\jd_decomp(@decoder TjpgNative\outputCallback() 0) = TjpgNative\JDR_OK())
           Standard\assert(io\pixels = 64)
           Standard\puts("TJpgDec: 64 RGB pixels received")
           return: 0
@@ -1205,14 +1205,14 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_jpeg_blocks.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_jpeg_blocks.lm3&lang=ru&ref=main#line-1)
 
-- [`image\lodepng_decode24_file`](../../docs/core_catalog/bindings/image.lm2#L69325)
+- [`image.lodepng_decode24_file`](../../docs/core_catalog/bindings/image.lm2#L69325)
 
   То же, что lodepng_decode_file, но всегда декодирует в 24-битное необработанное изображение RGB.
 
   **Форма вызова [`lodepng_decode24_file`](../../docs/core_catalog/bindings/image.lm2#L69325):**
 
   ```lm2
-  image\lodepng\lodepng_decode24_file(input_out input_w input_h input_filename)
+  image.lodepng\lodepng_decode24_file(input_out input_w input_h input_filename)
   ```
 
   <details>
@@ -1232,7 +1232,7 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\lodepng_decode32_file`](../../docs/core_catalog/bindings/image.lm2#L69334)
+- [`image.lodepng_decode32_file`](../../docs/core_catalog/bindings/image.lm2#L69334)
 
   То же, что lodepng_decode_file, но всегда декодирует в 32-битное необработанное изображение RGBA.
 
@@ -1259,7 +1259,7 @@
   **Форма вызова [`lodepng_decode32_file`](../../docs/core_catalog/bindings/image.lm2#L69334):**
 
   ```lm2
-  image\lodepng\lodepng_decode32_file(input_out input_w input_h input_filename)
+  image.lodepng\lodepng_decode32_file(input_out input_w input_h input_filename)
   ```
 
   <details>
@@ -1279,14 +1279,14 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\lodepng_decode_file`](../../docs/core_catalog/bindings/image.lm2#L69355)
+- [`image.lodepng_decode_file`](../../docs/core_catalog/bindings/image.lm2#L69355)
 
   Загрузите PNG с диска из файла с заданным именем. То же, что и другие function декодирования, но вместо этого принимает на вход имя файла.
 
   **Форма вызова [`lodepng_decode_file`](../../docs/core_catalog/bindings/image.lm2#L69355):**
 
   ```lm2
-  image\lodepng\lodepng_decode_file(input_out input_w input_h input_filename input_colortype input_bitdepth)
+  image.lodepng\lodepng_decode_file(input_out input_w input_h input_filename input_colortype input_bitdepth)
   ```
 
   <details>
@@ -1306,7 +1306,7 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\lodepng_load_file`](../../docs/core_catalog/bindings/image.lm2#L69135)
+- [`image.lodepng_load_file`](../../docs/core_catalog/bindings/image.lm2#L69135)
 
   Загрузите файл с диска в buffer. function выделяет выходной buffer, и после использования его следует освободить.
 
@@ -1337,7 +1337,7 @@
   **Форма вызова [`lodepng_load_file`](../../docs/core_catalog/bindings/image.lm2#L69135):**
 
   ```lm2
-  image\lodepng\lodepng_load_file(input_out input_outsize input_filename)
+  image.lodepng\lodepng_load_file(input_out input_outsize input_filename)
   ```
 
   **Реализация C в исходном .cpp:** [lodepng.cpp:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-377)
@@ -1350,12 +1350,12 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbi_load_16_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L75182)
+- [`image.stbi_load_16_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L75182)
 
   **Форма вызова [`stbi_load_16_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L75182):**
 
   ```lm2
-  image\stb\stbi_load_16_from_callbacks(input_clbk input_user input_x input_y input_channels_in_file input_desired_channels)
+  image.stb\stbi_load_16_from_callbacks(input_clbk input_user input_x input_y input_channels_in_file input_desired_channels)
   ```
 
   **Реализация в заголовке:** [stb_image.h:1474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1474) · [LMX adapter: image.lm2:75169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75169)
@@ -1368,12 +1368,12 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbi_load_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L75165)
+- [`image.stbi_load_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L75165)
 
   **Форма вызова [`stbi_load_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L75165):**
 
   ```lm2
-  image\stb\stbi_load_from_callbacks(input_clbk input_user input_x input_y input_channels_in_file input_desired_channels)
+  image.stb\stbi_load_from_callbacks(input_clbk input_user input_x input_y input_channels_in_file input_desired_channels)
   ```
 
   **Реализация в заголовке:** [stb_image.h:1491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1491) · [LMX adapter: image.lm2:75152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75152)
@@ -1386,12 +1386,12 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbi_load_from_file`](../../docs/core_catalog/bindings/image.lm2#L74512)
+- [`image.stbi_load_from_file`](../../docs/core_catalog/bindings/image.lm2#L74512)
 
   **Форма вызова [`stbi_load_from_file`](../../docs/core_catalog/bindings/image.lm2#L74512):**
 
   ```lm2
-  image\stb\stbi_load_from_file(input_f input_x input_y input_channels_in_file input_desired_channels)
+  image.stb\stbi_load_from_file(input_f input_x input_y input_channels_in_file input_desired_channels)
   ```
 
   **Реализация в заголовке:** [stb_image.h:1434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1434) · [LMX adapter: image.lm2:74501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74501)
@@ -1404,12 +1404,12 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbi_load_from_file_16`](../../docs/core_catalog/bindings/image.lm2#L74527)
+- [`image.stbi_load_from_file_16`](../../docs/core_catalog/bindings/image.lm2#L74527)
 
   **Форма вызова [`stbi_load_from_file_16`](../../docs/core_catalog/bindings/image.lm2#L74527):**
 
   ```lm2
-  image\stb\stbi_load_from_file_16(input_f input_x input_y input_channels_in_file input_desired_channels)
+  image.stb\stbi_load_from_file_16(input_f input_x input_y input_channels_in_file input_desired_channels)
   ```
 
   **Реализация в заголовке:** [stb_image.h:1444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1444) · [LMX adapter: image.lm2:74516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74516)
@@ -1422,12 +1422,12 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbi_loadf_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L75148)
+- [`image.stbi_loadf_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L75148)
 
   **Форма вызова [`stbi_loadf_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L75148):**
 
   ```lm2
-  image\stb\stbi_loadf_from_callbacks(input_clbk input_user input_x input_y input_channels_in_file input_desired_channels)
+  image.stb\stbi_loadf_from_callbacks(input_clbk input_user input_x input_y input_channels_in_file input_desired_channels)
   ```
 
   **Реализация в заголовке:** [stb_image.h:1540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1540) · [LMX adapter: image.lm2:75135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75135)
@@ -1440,12 +1440,12 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbi_loadf_from_file`](../../docs/core_catalog/bindings/image.lm2#L74497)
+- [`image.stbi_loadf_from_file`](../../docs/core_catalog/bindings/image.lm2#L74497)
 
   **Форма вызова [`stbi_loadf_from_file`](../../docs/core_catalog/bindings/image.lm2#L74497):**
 
   ```lm2
-  image\stb\stbi_loadf_from_file(input_f input_x input_y input_channels_in_file input_desired_channels)
+  image.stb\stbi_loadf_from_file(input_f input_x input_y input_channels_in_file input_desired_channels)
   ```
 
   **Реализация в заголовке:** [stb_image.h:1561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1561) · [LMX adapter: image.lm2:74486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74486)
@@ -1465,13 +1465,13 @@
 
 ```lm2
 ReadJpegHeader:
-    decoder :@image\tjpgdec\JDEC
-    readBytes :image\tjpgdec\jd_prepare_infunc_callback
+    decoder :@image.tjpgdec\JDEC
+    readBytes :image.tjpgdec\jd_prepare_infunc_callback
     @: pool source
-    return: image\tjpgdec\JRESULT
+    return: image.tjpgdec\JRESULT
     run:
         capacity :size_t 4096
-        return: image\tjpgdec\jd_prepare(decoder readBytes pool capacity source)
+        return: image.tjpgdec\jd_prepare(decoder readBytes pool capacity source)
 ```
 
 До конца потока не найдено начало JPEG. Код `JDR_INP` (2) показывает, что продолжать декодирование нельзя.
@@ -1504,7 +1504,7 @@ ReadJpegHeader:
 | `flags`, `flag_true_if_should_flip`, `flag_true_if_should_unpremultiply` | Флаги декодирования и включение вертикального отражения/снятия premultiplied alpha в stb_image. |
 | `arg1`, `arg2` | У WebPAnimDecoderOptionsInitInternal: arg1 — заполняемые настройки анимации, arg2 — версия ABI. |
 
-- [`image\ReadSurfacePixel`](../../docs/core_catalog/bindings/image.lm2#L72416)
+- [`image.ReadSurfacePixel`](../../docs/core_catalog/bindings/image.lm2#L72416)
 
   Извлекает один пиксель с поверхности.
 
@@ -1513,7 +1513,7 @@ ReadJpegHeader:
   **Форма вызова [`SDL_ReadSurfacePixel`](../../docs/core_catalog/bindings/image.lm2#L72416):**
 
   ```lm2
-  image\sdl\ReadSurfacePixel(input_surface input_x input_y input_r input_g input_b input_a)
+  image.sdl\ReadSurfacePixel(input_surface input_x input_y input_r input_g input_b input_a)
   ```
 
   <details>
@@ -1539,7 +1539,7 @@ ReadJpegHeader:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\ReadSurfacePixelFloat`](../../docs/core_catalog/bindings/image.lm2#L72440)
+- [`image.ReadSurfacePixelFloat`](../../docs/core_catalog/bindings/image.lm2#L72440)
 
   Извлекает один пиксель с поверхности.
 
@@ -1548,7 +1548,7 @@ ReadJpegHeader:
   **Форма вызова [`SDL_ReadSurfacePixelFloat`](../../docs/core_catalog/bindings/image.lm2#L72440):**
 
   ```lm2
-  image\sdl\ReadSurfacePixelFloat(input_surface input_x input_y input_r input_g input_b input_a)
+  image.sdl\ReadSurfacePixelFloat(input_surface input_x input_y input_r input_g input_b input_a)
   ```
 
   <details>
@@ -1572,14 +1572,14 @@ ReadJpegHeader:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPAnimDecoderGetDemuxer`](../../docs/core_catalog/bindings/image.lm2#L68330)
+- [`image.WebPAnimDecoderGetDemuxer`](../../docs/core_catalog/bindings/image.lm2#L68330)
 
   Возьмите внутренний object демультиплексора. Получение object демультиплексора может быть полезно, если вы хотите использовать операции, доступные только через демультиплексор; например чтобы получить метаданные XMP/EXIF/ICC . Возвращенный object демультиплексора принадлежит 'dec' и действителен только до следующего вызова WebPAnimDecoderDelete().
 
   **Форма вызова [`WebPAnimDecoderGetDemuxer`](../../docs/core_catalog/bindings/image.lm2#L68330):**
 
   ```lm2
-  image\libwebp\WebPAnimDecoderGetDemuxer(input_dec)
+  image.libwebp\WebPAnimDecoderGetDemuxer(input_dec)
   ```
 
   <details>
@@ -1600,14 +1600,14 @@ ReadJpegHeader:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPAnimDecoderOptionsInit`](../../docs/core_catalog/bindings/image.lm2#L68025)
+- [`image.WebPAnimDecoderOptionsInit`](../../docs/core_catalog/bindings/image.lm2#L68025)
 
   Всегда следует вызывать для инициализации новой structure WebPAnimDecoderOptions перед изменением. Возвращает false в случае несоответствия версий. Прежде чем использовать object 'dec_options', WebPAnimDecoderOptionsInit() должен завершиться успешно.
 
   **Форма вызова [`WebPAnimDecoderOptionsInit`](../../docs/core_catalog/bindings/image.lm2#L68025):**
 
   ```lm2
-  image\libwebp\WebPAnimDecoderOptionsInit(input_dec_options)
+  image.libwebp\WebPAnimDecoderOptionsInit(input_dec_options)
   ```
 
   **Реализация в заголовке:** [demux.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-271) · [LMX adapter: image.lm2:68016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68016)
@@ -1620,14 +1620,14 @@ ReadJpegHeader:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPAnimDecoderOptionsInitInternal`](../../docs/core_catalog/bindings/image.lm2#L66818)
+- [`image.WebPAnimDecoderOptionsInitInternal`](../../docs/core_catalog/bindings/image.lm2#L66818)
 
   Внутренняя точка входа с проверкой версии.
 
   **Форма вызова [`WebPAnimDecoderOptionsInitInternal`](../../docs/core_catalog/bindings/image.lm2#L66818):**
 
   ```lm2
-  image\libwebp\WebPAnimDecoderOptionsInitInternal(input_arg1 input_arg2)
+  image.libwebp\WebPAnimDecoderOptionsInitInternal(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [anim_decode.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fanim_decode.c&lang=ru#line-64)
@@ -1640,14 +1640,14 @@ ReadJpegHeader:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPDecode`](../../docs/core_catalog/bindings/image.lm2#L66458)
+- [`image.WebPDecode`](../../docs/core_catalog/bindings/image.lm2#L66458)
 
   Неинкрементная версия. Эта версия декодирует сразу все данные с учетом 'config'. Возвращает статус декодирования (который должен быть VP8_STATUS_OK, если декодирование прошло успешно). Обратите внимание, что 'config' не может быть NULL.
 
   **Форма вызова [`WebPDecode`](../../docs/core_catalog/bindings/image.lm2#L66458):**
 
   ```lm2
-  image\libwebp\WebPDecode(input_data input_data_size input_config)
+  image.libwebp\WebPDecode(input_data input_data_size input_config)
   ```
 
   **Реализация C:** [webp_dec.c:822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=ru#line-822)
@@ -1660,14 +1660,14 @@ ReadJpegHeader:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPDecodeARGB`](../../docs/core_catalog/bindings/image.lm2#L66525)
+- [`image.WebPDecodeARGB`](../../docs/core_catalog/bindings/image.lm2#L66525)
 
   То же, что и WebPDecodeRGBA, но возвращает упорядоченные данные A, R, G, B, A, R, G, B....
 
   **Форма вызова [`WebPDecodeARGB`](../../docs/core_catalog/bindings/image.lm2#L66525):**
 
   ```lm2
-  image\libwebp\WebPDecodeARGB(input_data input_data_size input_width input_height)
+  image.libwebp\WebPDecodeARGB(input_data input_data_size input_width input_height)
   ```
 
   **Реализация C:** [webp_dec.c:656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=ru#line-656)
@@ -1680,12 +1680,12 @@ ReadJpegHeader:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPDecodeARGBInto`](../../docs/core_catalog/bindings/image.lm2#L66608)
+- [`image.WebPDecodeARGBInto`](../../docs/core_catalog/bindings/image.lm2#L66608)
 
   **Форма вызова [`WebPDecodeARGBInto`](../../docs/core_catalog/bindings/image.lm2#L66608):**
 
   ```lm2
-  image\libwebp\WebPDecodeARGBInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
+  image.libwebp\WebPDecodeARGBInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
   ```
 
   **Реализация C:** [webp_dec.c:570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=ru#line-570)
@@ -1698,14 +1698,14 @@ ReadJpegHeader:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPDecodeBGR`](../../docs/core_catalog/bindings/image.lm2#L66534)
+- [`image.WebPDecodeBGR`](../../docs/core_catalog/bindings/image.lm2#L66534)
 
   То же, что и WebPDecodeRGB, но возвращает упорядоченные данные B, G, R, B, G, R....
 
   **Форма вызова [`WebPDecodeBGR`](../../docs/core_catalog/bindings/image.lm2#L66534):**
 
   ```lm2
-  image\libwebp\WebPDecodeBGR(input_data input_data_size input_width input_height)
+  image.libwebp\WebPDecodeBGR(input_data input_data_size input_width input_height)
   ```
 
   **Реализация C:** [webp_dec.c:661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=ru#line-661)
@@ -1718,14 +1718,14 @@ ReadJpegHeader:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPDecodeBGRA`](../../docs/core_catalog/bindings/image.lm2#L66543)
+- [`image.WebPDecodeBGRA`](../../docs/core_catalog/bindings/image.lm2#L66543)
 
   То же, что и WebPDecodeRGBA, но возвращает упорядоченные данные B, G, R, A, B, G, R, A....
 
   **Форма вызова [`WebPDecodeBGRA`](../../docs/core_catalog/bindings/image.lm2#L66543):**
 
   ```lm2
-  image\libwebp\WebPDecodeBGRA(input_data input_data_size input_width input_height)
+  image.libwebp\WebPDecodeBGRA(input_data input_data_size input_width input_height)
   ```
 
   **Реализация C:** [webp_dec.c:666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=ru#line-666)
@@ -1738,12 +1738,12 @@ ReadJpegHeader:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPDecodeBGRAInto`](../../docs/core_catalog/bindings/image.lm2#L66618)
+- [`image.WebPDecodeBGRAInto`](../../docs/core_catalog/bindings/image.lm2#L66618)
 
   **Форма вызова [`WebPDecodeBGRAInto`](../../docs/core_catalog/bindings/image.lm2#L66618):**
 
   ```lm2
-  image\libwebp\WebPDecodeBGRAInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
+  image.libwebp\WebPDecodeBGRAInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
   ```
 
   **Реализация C:** [webp_dec.c:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=ru#line-580)
@@ -1756,12 +1756,12 @@ ReadJpegHeader:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPDecodeBGRInto`](../../docs/core_catalog/bindings/image.lm2#L66628)
+- [`image.WebPDecodeBGRInto`](../../docs/core_catalog/bindings/image.lm2#L66628)
 
   **Форма вызова [`WebPDecodeBGRInto`](../../docs/core_catalog/bindings/image.lm2#L66628):**
 
   ```lm2
-  image\libwebp\WebPDecodeBGRInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
+  image.libwebp\WebPDecodeBGRInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
   ```
 
   **Реализация C:** [webp_dec.c:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=ru#line-575)
@@ -1774,14 +1774,14 @@ ReadJpegHeader:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPDecodeRGB`](../../docs/core_catalog/bindings/image.lm2#L66553)
+- [`image.WebPDecodeRGB`](../../docs/core_catalog/bindings/image.lm2#L66553)
 
   То же, что и WebPDecodeRGBA, но возвращает упорядоченные данные R, G, B, R, G, B.... Если битовый поток содержит прозрачность, он игнорируется.
 
   **Форма вызова [`WebPDecodeRGB`](../../docs/core_catalog/bindings/image.lm2#L66553):**
 
   ```lm2
-  image\libwebp\WebPDecodeRGB(input_data input_data_size input_width input_height)
+  image.libwebp\WebPDecodeRGB(input_data input_data_size input_width input_height)
   ```
 
   **Реализация C:** [webp_dec.c:646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=ru#line-646)
@@ -1794,14 +1794,14 @@ ReadJpegHeader:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPDecodeRGBA`](../../docs/core_catalog/bindings/image.lm2#L66564)
+- [`image.WebPDecodeRGBA`](../../docs/core_catalog/bindings/image.lm2#L66564)
 
   Декодирует изображения WebP, на которые указывает 'data', и возвращает образцы RGBA вместе с размерами *ширины и *высоты. Выборки в memory располагаются в следующем порядке: R, G, B, A, R, G, B, A... в порядке сканирования (независимо от порядка байтов). Возвращенный pointer следует удалить, вызвав WebPFree(). Возвращает NULL в случае ошибки.
 
   **Форма вызова [`WebPDecodeRGBA`](../../docs/core_catalog/bindings/image.lm2#L66564):**
 
   ```lm2
-  image\libwebp\WebPDecodeRGBA(input_data input_data_size input_width input_height)
+  image.libwebp\WebPDecodeRGBA(input_data input_data_size input_width input_height)
   ```
 
   **Реализация C:** [webp_dec.c:651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=ru#line-651)
@@ -1814,14 +1814,14 @@ ReadJpegHeader:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPDecodeRGBAInto`](../../docs/core_catalog/bindings/image.lm2#L66641)
+- [`image.WebPDecodeRGBAInto`](../../docs/core_catalog/bindings/image.lm2#L66641)
 
   Эти пять function являются вариантами предыдущих и декодируют изображение непосредственно в заранее выделенный buffer 'output_buffer'. Максимальный объем памяти, доступный в этом buffer, обозначается 'output_buffer_size'. Если этого storage недостаточно (или произошла ошибка), возвращается NULL. В противном случае для удобства возвращается output_buffer. parameter 'output_stride' определяет расстояние (в byte) между строками развертки. Следовательно, ожидается, что output_buffer_size будет как минимум output_stride x высота изображения.
 
   **Форма вызова [`WebPDecodeRGBAInto`](../../docs/core_catalog/bindings/image.lm2#L66641):**
 
   ```lm2
-  image\libwebp\WebPDecodeRGBAInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
+  image.libwebp\WebPDecodeRGBAInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
   ```
 
   **Реализация C:** [webp_dec.c:565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=ru#line-565)
@@ -1834,14 +1834,14 @@ ReadJpegHeader:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPDecodeRGBInto`](../../docs/core_catalog/bindings/image.lm2#L66652)
+- [`image.WebPDecodeRGBInto`](../../docs/core_catalog/bindings/image.lm2#L66652)
 
   Варианты RGB и BGR. Здесь также информация о прозрачности, если она присутствует, будет удалена и проигнорирована.
 
   **Форма вызова [`WebPDecodeRGBInto`](../../docs/core_catalog/bindings/image.lm2#L66652):**
 
   ```lm2
-  image\libwebp\WebPDecodeRGBInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
+  image.libwebp\WebPDecodeRGBInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
   ```
 
   **Реализация C:** [webp_dec.c:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=ru#line-560)
@@ -1854,14 +1854,14 @@ ReadJpegHeader:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPDecodeYUV`](../../docs/core_catalog/bindings/image.lm2#L66589)
+- [`image.WebPDecodeYUV`](../../docs/core_catalog/bindings/image.lm2#L66589)
 
   Декодируйте изображения WebP, на которые указывает 'data', в format Y'UV(*).
 
   **Форма вызова [`WebPDecodeYUV`](../../docs/core_catalog/bindings/image.lm2#L66589):**
 
   ```lm2
-  image\libwebp\WebPDecodeYUV(input_data input_data_size input_width input_height input_u input_v input_stride input_uv_stride)
+  image.libwebp\WebPDecodeYUV(input_data input_data_size input_width input_height input_u input_v input_stride input_uv_stride)
   ```
 
   <details>
@@ -1881,14 +1881,14 @@ ReadJpegHeader:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPDecodeYUVInto`](../../docs/core_catalog/bindings/image.lm2#L66686)
+- [`image.WebPDecodeYUVInto`](../../docs/core_catalog/bindings/image.lm2#L66686)
 
   WebPDecodeYUVInto() — это вариант WebPDecodeYUV(), который работает непосредственно с предварительно выделенными buffer плоскостей яркости/цветности. Эта function требует передачи stride: одного для плоскости яркости и по одному для каждой из цветных. Размер каждого buffer плоскости передается как 'luma_size', 'u_size'  и 'v_size' соответственно. Возвращается pointer на плоскость яркости ('*luma') или NULL, если во время декодирования произошла ошибка (или если некоторые buffer оказались слишком маленькими).
 
   **Форма вызова [`WebPDecodeYUVInto`](../../docs/core_catalog/bindings/image.lm2#L66686):**
 
   ```lm2
-  image\libwebp\WebPDecodeYUVInto(input_data input_data_size input_luma input_luma_size input_luma_stride input_u input_u_size input_u_stride input_v input_v_size input_v_stride)
+  image.libwebp\WebPDecodeYUVInto(input_data input_data_size input_luma input_luma_size input_luma_stride input_u input_u_size input_u_stride input_v input_v_size input_v_stride)
   ```
 
   **Реализация C:** [webp_dec.c:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=ru#line-585)
@@ -1901,7 +1901,7 @@ ReadJpegHeader:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPGetDecoderVersion`](../../docs/core_catalog/bindings/image.lm2#L67954)
+- [`image.WebPGetDecoderVersion`](../../docs/core_catalog/bindings/image.lm2#L67954)
 
   Возвращает номер версии декодера, упакованный в шестнадцатеричном формате с использованием 8 бит для каждой основной/вспомогательной/версии. Например: v2.5.7 — 0x020507.
 
@@ -1928,7 +1928,7 @@ ReadJpegHeader:
   **Форма вызова [`WebPGetDecoderVersion`](../../docs/core_catalog/bindings/image.lm2#L67954):**
 
   ```lm2
-  image\libwebp\WebPGetDecoderVersion()
+  image.libwebp\WebPGetDecoderVersion()
   ```
 
   **Реализация C:** [vp8_dec.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fvp8_dec.c&lang=ru#line-36)
@@ -1941,14 +1941,14 @@ ReadJpegHeader:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPValidateDecoderConfig`](../../docs/core_catalog/bindings/image.lm2#L68364)
+- [`image.WebPValidateDecoderConfig`](../../docs/core_catalog/bindings/image.lm2#L68364)
 
   Возвращает true, если 'config' не NULL и все parameter конфигурации находятся в допустимых диапазонах.
 
   **Форма вызова [`WebPValidateDecoderConfig`](../../docs/core_catalog/bindings/image.lm2#L68364):**
 
   ```lm2
-  image\libwebp\WebPValidateDecoderConfig(input_config)
+  image.libwebp\WebPValidateDecoderConfig(input_config)
   ```
 
   **Реализация C:** [webp_dec.c:759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=ru#line-759)
@@ -1961,7 +1961,7 @@ ReadJpegHeader:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\bmp_decode`](../../docs/core_catalog/bindings/image.lm2#L64328)
+- [`image.bmp_decode`](../../docs/core_catalog/bindings/image.lm2#L64328)
 
   Раскодируйте BMP
 
@@ -1970,7 +1970,7 @@ ReadJpegHeader:
   **Форма вызова [`bmp_decode`](../../docs/core_catalog/bindings/image.lm2#L64328):**
 
   ```lm2
-  image\libnsbmp\bmp_decode(input_bmp)
+  image.libnsbmp\bmp_decode(input_bmp)
   ```
 
   <details>
@@ -2006,15 +2006,15 @@ ReadJpegHeader:
   NsbmpPixel:
       return: int
       run:
-          callbacks :image\libnsbmp\bmp_bitmap_callback_vt NsBmpNative\bitmapCallbacks()
-          bitmapImage :image\libnsbmp\bmp_image
-          Standard\assert(image\bmp_create(@bitmapImage, @callbacks) = NsBmpNative\BMP_OK())
-          Standard\assert(image\bmp_analyse(@bitmapImage, 58, @(BmpPixelFixture\bytes[0])) = NsBmpNative\BMP_OK())
+          callbacks :image.libnsbmp\bmp_bitmap_callback_vt NsBmpNative\bitmapCallbacks()
+          bitmapImage :image.libnsbmp\bmp_image
+          Standard\assert(image.bmp_create(@bitmapImage, @callbacks) = NsBmpNative\BMP_OK())
+          Standard\assert(image.bmp_analyse(@bitmapImage, 58, @(BmpPixelFixture\bytes[0])) = NsBmpNative\BMP_OK())
           Standard\assert(bitmapImage\width = 1 && bitmapImage\height = 1)
-          Standard\assert(image\bmp_decode(@bitmapImage) = NsBmpNative\BMP_OK())
+          Standard\assert(image.bmp_decode(@bitmapImage) = NsBmpNative\BMP_OK())
           pixel :@uint8_t NsBmpNative\pixelBuffer(bitmapImage\bitmap)
           Standard\assert(pixel[0] = 255 && pixel[1] = 0 && pixel[2] = 0 && pixel[3] = 255)
-          image\bmp_finalise(@bitmapImage)
+          image.bmp_finalise(@bitmapImage)
           Standard\puts("BMP 1 x 1: RGBA 255, 0, 0, 255")
           return: 0
   ```
@@ -2023,7 +2023,7 @@ ReadJpegHeader:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_nsbmp_pixel.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_nsbmp_pixel.lm3&lang=ru&ref=main#line-1)
 
-- [`image\bmp_decode_trans`](../../docs/core_catalog/bindings/image.lm2#L64272)
+- [`image.bmp_decode_trans`](../../docs/core_catalog/bindings/image.lm2#L64272)
 
   Декодируйте BMP с помощью "limited transparency".
 
@@ -2032,7 +2032,7 @@ ReadJpegHeader:
   **Форма вызова [`bmp_decode_trans`](../../docs/core_catalog/bindings/image.lm2#L64272):**
 
   ```lm2
-  image\libnsbmp\bmp_decode_trans(input_bmp input_transparent_colour)
+  image.libnsbmp\bmp_decode_trans(input_bmp input_transparent_colour)
   ```
 
   <details>
@@ -2056,14 +2056,14 @@ ReadJpegHeader:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\cp_inflate`](../../docs/core_catalog/bindings/image.lm2#L2380)
+- [`image.cp_inflate`](../../docs/core_catalog/bindings/image.lm2#L2380)
 
   верните 1 в случае успеха, 0 в случае неудачи.
 
   **Форма вызова [`cp_inflate`](../../docs/core_catalog/bindings/image.lm2#L2380):**
 
   ```lm2
-  image\cute_png\cp_inflate(input_in input_in_bytes input_out input_out_bytes)
+  image.cute_png\cp_inflate(input_in input_in_bytes input_out input_out_bytes)
   ```
 
   **Реализация в заголовке:** [cute_png.h:661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-661) · [LMX adapter: image.lm2:2368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2368)
@@ -2076,12 +2076,12 @@ ReadJpegHeader:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\cp_load_blank`](../../docs/core_catalog/bindings/image.lm2#L2270)
+- [`image.cp_load_blank`](../../docs/core_catalog/bindings/image.lm2#L2270)
 
   **Форма вызова [`cp_load_blank`](../../docs/core_catalog/bindings/image.lm2#L2270):**
 
   ```lm2
-  image\cute_png\cp_load_blank(input_w input_h)
+  image.cute_png\cp_load_blank(input_w input_h)
   ```
 
   **Реализация в заголовке:** [cute_png.h:1332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1332) · [LMX adapter: image.lm2:2264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2264)
@@ -2094,14 +2094,14 @@ ReadJpegHeader:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\cp_load_indexed_png`](../../docs/core_catalog/bindings/image.lm2#L2259)
+- [`image.cp_load_indexed_png`](../../docs/core_catalog/bindings/image.lm2#L2259)
 
   загружает индексированные (с палитрой) png-файлы, но не разделяет изображение на пиксели RGBA. Эти две function возвращают cp_indexed_image_t::pix как 0. В случае ошибок вызовите бесплатно cp_indexed_image_t::pix, когда закончите, или вызовите cp_free_indexed_png.
 
   **Форма вызова [`cp_load_indexed_png`](../../docs/core_catalog/bindings/image.lm2#L2259):**
 
   ```lm2
-  image\cute_png\cp_load_indexed_png(input_file_name)
+  image.cute_png\cp_load_indexed_png(input_file_name)
   ```
 
   **Реализация в заголовке:** [cute_png.h:1407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1407) · [LMX adapter: image.lm2:2251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2251)
@@ -2114,12 +2114,12 @@ ReadJpegHeader:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\cp_load_indexed_png_mem`](../../docs/core_catalog/bindings/image.lm2#L2326)
+- [`image.cp_load_indexed_png_mem`](../../docs/core_catalog/bindings/image.lm2#L2326)
 
   **Форма вызова [`cp_load_indexed_png_mem`](../../docs/core_catalog/bindings/image.lm2#L2326):**
 
   ```lm2
-  image\cute_png\cp_load_indexed_png_mem(input_png_data input_png_length)
+  image.cute_png\cp_load_indexed_png_mem(input_png_data input_png_length)
   ```
 
   **Реализация в заголовке:** [cute_png.h:1445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1445) · [LMX adapter: image.lm2:2319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2319)
@@ -2132,14 +2132,14 @@ ReadJpegHeader:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\cp_load_png`](../../docs/core_catalog/bindings/image.lm2#L2247)
+- [`image.cp_load_png`](../../docs/core_catalog/bindings/image.lm2#L2247)
 
   эти две function возвращают cp_image_t::pix как 0 в случае ошибок, вызовите бесплатно cp_image_t::pix после завершения или вызовите cp_free_png
 
   **Форма вызова [`cp_load_png`](../../docs/core_catalog/bindings/image.lm2#L2247):**
 
   ```lm2
-  image\cute_png\cp_load_png(input_file_name)
+  image.cute_png\cp_load_png(input_file_name)
   ```
 
   **Реализация в заголовке:** [cute_png.h:1341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1341) · [LMX adapter: image.lm2:2240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2240)
@@ -2152,12 +2152,12 @@ ReadJpegHeader:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\cp_load_png_mem`](../../docs/core_catalog/bindings/image.lm2#L2315)
+- [`image.cp_load_png_mem`](../../docs/core_catalog/bindings/image.lm2#L2315)
 
   **Форма вызова [`cp_load_png_mem`](../../docs/core_catalog/bindings/image.lm2#L2315):**
 
   ```lm2
-  image\cute_png\cp_load_png_mem(input_png_data input_png_length)
+  image.cute_png\cp_load_png_mem(input_png_data input_png_length)
   ```
 
   **Реализация в заголовке:** [cute_png.h:1217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1217) · [LMX adapter: image.lm2:2308](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2308)
@@ -2183,19 +2183,19 @@ ReadJpegHeader:
   MoreSystemsCutePngAlpha:
       return: int
       run:
-          pixels :image\cute_png\cp_image_t image\cute_png\cp_load_png_mem(@(SystemsFixtures\png[0]) length(SystemsFixtures\png))
+          pixels :image.cute_png\cp_image_t image.cute_png\cp_load_png_mem(@(SystemsFixtures\png[0]) length(SystemsFixtures\png))
           Standard\assert(pixels\pix != 0 && pixels\w = 2 && pixels\h = 1)
-          image\cute_png\cp_premultiply(@pixels)
+          image.cute_png\cp_premultiply(@pixels)
           Standard\assert(pixels\pix[0]\r = 255 && pixels\pix[0]\a = 255)
           Standard\assert(pixels\pix[1]\g = 128 && pixels\pix[1]\a = 128)
-          encoded :image\cute_png\cp_saved_png_t image\cute_png\cp_save_png_to_memory(@pixels)
+          encoded :image.cute_png\cp_saved_png_t image.cute_png\cp_save_png_to_memory(@pixels)
           Standard\assert(encoded\data != 0 && encoded\size > 0)
-          restored :image\cute_png\cp_image_t image\cute_png\cp_load_png_mem(encoded\data encoded\size)
+          restored :image.cute_png\cp_image_t image.cute_png\cp_load_png_mem(encoded\data encoded\size)
           Standard\assert(restored\pix != 0 && restored\w = 2 && restored\h = 1)
           Standard\assert(Standard\memcmp(restored\pix pixels\pix 8) = 0)
-          image\cute_png\cp_free_png(@restored)
+          image.cute_png\cp_free_png(@restored)
           Standard\free(encoded\data)
-          image\cute_png\cp_free_png(@pixels)
+          image.cute_png\cp_free_png(@pixels)
           Standard\puts("premultiplied green = 128; alpha = 128")
           return: 0
   ```
@@ -2204,14 +2204,14 @@ ReadJpegHeader:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_cute_png_alpha.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_cute_png_alpha.lm3&lang=ru&ref=main#line-1)
 
-- [`image\cp_load_png_wh`](../../docs/core_catalog/bindings/image.lm2#L2341)
+- [`image.cp_load_png_wh`](../../docs/core_catalog/bindings/image.lm2#L2341)
 
   Считывает w/h png без выполнения какой-либо другой распаковки или анализа.
 
   **Форма вызова [`cp_load_png_wh`](../../docs/core_catalog/bindings/image.lm2#L2341):**
 
   ```lm2
-  image\cute_png\cp_load_png_wh(input_png_data input_png_length input_w input_h)
+  image.cute_png\cp_load_png_wh(input_png_data input_png_length input_w input_h)
   ```
 
   **Реализация в заголовке:** [cute_png.h:1380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1380) · [LMX adapter: image.lm2:2331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2331)
@@ -2224,12 +2224,12 @@ ReadJpegHeader:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\jd_decomp`](../../docs/core_catalog/bindings/image.lm2#L79732)
+- [`image.jd_decomp`](../../docs/core_catalog/bindings/image.lm2#L79732)
 
   **Форма вызова [`jd_decomp`](../../docs/core_catalog/bindings/image.lm2#L79732):**
 
   ```lm2
-  image\tjpgdec\jd_decomp(input_jd input_outfunc input_scale)
+  image.tjpgdec\jd_decomp(input_jd input_outfunc input_scale)
   ```
 
   **Реализация C:** [tjpgd.c:1118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftjpgdec%2Fsrc%2Ftjpgd.c&lang=ru#line-1118)
@@ -2242,7 +2242,7 @@ ReadJpegHeader:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\lodepng_decode`](../../docs/core_catalog/bindings/image.lm2#L69430)
+- [`image.lodepng_decode`](../../docs/core_catalog/bindings/image.lm2#L69430)
 
   То же, что lodepng_decode_memory, но использует LodePNGState, чтобы разрешить пользовательские настройки и получить гораздо больше информации об изображении PNG и цветовом режиме.
 
@@ -2269,7 +2269,7 @@ ReadJpegHeader:
   **Форма вызова [`lodepng_decode`](../../docs/core_catalog/bindings/image.lm2#L69430):**
 
   ```lm2
-  image\lodepng\lodepng_decode(input_out input_w input_h input_state input_in input_insize)
+  image.lodepng\lodepng_decode(input_out input_w input_h input_state input_in input_insize)
   ```
 
   **Реализация C в исходном .cpp:** [lodepng.cpp:5532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-5532)
@@ -2282,14 +2282,14 @@ ReadJpegHeader:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\lodepng_decode24`](../../docs/core_catalog/bindings/image.lm2#L69373)
+- [`image.lodepng_decode24`](../../docs/core_catalog/bindings/image.lm2#L69373)
 
   То же, что lodepng_decode_memory, но всегда декодирует в 24-битное необработанное изображение RGB.
 
   **Форма вызова [`lodepng_decode24`](../../docs/core_catalog/bindings/image.lm2#L69373):**
 
   ```lm2
-  image\lodepng\lodepng_decode24(input_out input_w input_h input_in input_insize)
+  image.lodepng\lodepng_decode24(input_out input_w input_h input_in input_insize)
   ```
 
   **Реализация C в исходном .cpp:** [lodepng.cpp:5598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-5598)
@@ -2302,7 +2302,7 @@ ReadJpegHeader:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\lodepng_decode32`](../../docs/core_catalog/bindings/image.lm2#L69383)
+- [`image.lodepng_decode32`](../../docs/core_catalog/bindings/image.lm2#L69383)
 
   То же, что lodepng_decode_memory, но всегда декодирует в 32-битное необработанное изображение RGBA.
 
@@ -2329,7 +2329,7 @@ ReadJpegHeader:
   **Форма вызова [`lodepng_decode32`](../../docs/core_catalog/bindings/image.lm2#L69383):**
 
   ```lm2
-  image\lodepng\lodepng_decode32(input_out input_w input_h input_in input_insize)
+  image.lodepng\lodepng_decode32(input_out input_w input_h input_in input_insize)
   ```
 
   **Реализация C в исходном .cpp:** [lodepng.cpp:5594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-5594)
@@ -2342,7 +2342,7 @@ ReadJpegHeader:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\lodepng_decode_memory`](../../docs/core_catalog/bindings/image.lm2#L69409)
+- [`image.lodepng_decode_memory`](../../docs/core_catalog/bindings/image.lm2#L69409)
 
   Преобразует данные PNG в memory в необработанные данные пикселей. После декодирования его размер на w*h*(byte на пиксель) byte больше, чем изначально. Количество byte на пиксель зависит от типа цвета и разрядности. Должен быть освобожден после использования с free(*out). Примечание. Для цветов 16 (bit на канал) используется format с прямым порядком byte, как в PNG.
 
@@ -2351,7 +2351,7 @@ ReadJpegHeader:
   **Форма вызова [`lodepng_decode_memory`](../../docs/core_catalog/bindings/image.lm2#L69409):**
 
   ```lm2
-  image\lodepng\lodepng_decode_memory(input_out input_w input_h input_in input_insize input_colortype input_bitdepth)
+  image.lodepng\lodepng_decode_memory(input_out input_w input_h input_in input_insize input_colortype input_bitdepth)
   ```
 
   **Реализация C в исходном .cpp:** [lodepng.cpp:5577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-5577)
@@ -2364,12 +2364,12 @@ ReadJpegHeader:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\lodepng_decoder_settings_init`](../../docs/core_catalog/bindings/image.lm2#L69564)
+- [`image.lodepng_decoder_settings_init`](../../docs/core_catalog/bindings/image.lm2#L69564)
 
   **Форма вызова [`lodepng_decoder_settings_init`](../../docs/core_catalog/bindings/image.lm2#L69564):**
 
   ```lm2
-  image\lodepng\lodepng_decoder_settings_init(input_settings)
+  image.lodepng\lodepng_decoder_settings_init(input_settings)
   ```
 
   **Реализация C в исходном .cpp:** [lodepng.cpp:5626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-5626)
@@ -2382,14 +2382,14 @@ ReadJpegHeader:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\lodepng_inflate`](../../docs/core_catalog/bindings/image.lm2#L69202)
+- [`image.lodepng_inflate`](../../docs/core_catalog/bindings/image.lm2#L69202)
 
   Раздуть buffer. Накачивание — это этап декомпрессии сдувания. После использования buffer должен быть освобожден.
 
   **Форма вызова [`lodepng_inflate`](../../docs/core_catalog/bindings/image.lm2#L69202):**
 
   ```lm2
-  image\lodepng\lodepng_inflate(input_out input_outsize input_in input_insize input_settings)
+  image.lodepng\lodepng_inflate(input_out input_outsize input_in input_insize input_settings)
   ```
 
   **Реализация C в исходном .cpp:** [lodepng.cpp:1399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-1399)
@@ -2402,7 +2402,7 @@ ReadJpegHeader:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\njDecode`](../../docs/core_catalog/bindings/image.lm2#L70026)
+- [`image.njDecode`](../../docs/core_catalog/bindings/image.lm2#L70026)
 
   njDecode: декодировать изображение JPEG. Декодирует дамп memory файла JPEG во внутренние buffer. parameter: jpeg = pointer на дамп memory. размер = Размер файла JPEG.
 
@@ -2411,7 +2411,7 @@ ReadJpegHeader:
   **Форма вызова [`njDecode`](../../docs/core_catalog/bindings/image.lm2#L70026):**
 
   ```lm2
-  image\nanojpeg\njDecode(input_jpeg input_size)
+  image.nanojpeg\njDecode(input_jpeg input_size)
   ```
 
   **Реализация C:** [nanojpeg.c:881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=ru#line-881)
@@ -2424,7 +2424,7 @@ ReadJpegHeader:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\nsgif_frame_decode`](../../docs/core_catalog/bindings/image.lm2#L64514)
+- [`image.nsgif_frame_decode`](../../docs/core_catalog/bindings/image.lm2#L64514)
 
   Декодирует frame GIF.
 
@@ -2433,7 +2433,7 @@ ReadJpegHeader:
   **Форма вызова [`nsgif_frame_decode`](../../docs/core_catalog/bindings/image.lm2#L64514):**
 
   ```lm2
-  image\libnsgif\nsgif_frame_decode(input_gif input_frame input_bitmap)
+  image.libnsgif\nsgif_frame_decode(input_gif input_frame input_bitmap)
   ```
 
   <details>
@@ -2468,17 +2468,17 @@ ReadJpegHeader:
       return: int
       run:
           NsGifNative\BitmapCallbacks: callbacks := NsGifNative\bitmapCallbacks()
-          decoder :@image\libnsgif\nsgif_t
-          bitmap :@image\libnsgif\nsgif_bitmap_t
-          Standard\assert(image\nsgif_create(@callbacks, NsGifNative\NSGIF_BITMAP_FMT_R8G8B8A8(), @decoder) = NsGifNative\NSGIF_OK())
-          Standard\assert(image\nsgif_data_scan(decoder, 35, @(GifFrameFixture\bytes[0])) = NsGifNative\NSGIF_OK())
-          image\nsgif_data_complete(decoder)
-          const: info :@image\libnsgif\nsgif_info_t image\nsgif_get_info(decoder)
+          decoder :@image.libnsgif\nsgif_t
+          bitmap :@image.libnsgif\nsgif_bitmap_t
+          Standard\assert(image.nsgif_create(@callbacks, NsGifNative\NSGIF_BITMAP_FMT_R8G8B8A8(), @decoder) = NsGifNative\NSGIF_OK())
+          Standard\assert(image.nsgif_data_scan(decoder, 35, @(GifFrameFixture\bytes[0])) = NsGifNative\NSGIF_OK())
+          image.nsgif_data_complete(decoder)
+          const: info :@image.libnsgif\nsgif_info_t image.nsgif_get_info(decoder)
           Standard\assert(info != 0 && info\width = 1 && info\height = 1 && info\frame_count = 1)
-          Standard\assert(image\nsgif_frame_decode(decoder, 0, @bitmap) = NsGifNative\NSGIF_OK())
+          Standard\assert(image.nsgif_frame_decode(decoder, 0, @bitmap) = NsGifNative\NSGIF_OK())
           pixel :@uint8_t NsGifNative\pixelBuffer(bitmap)
           Standard\assert(pixel[0] = 255 && pixel[1] = 0 && pixel[2] = 0 && pixel[3] = 255)
-          image\nsgif_destroy(decoder)
+          image.nsgif_destroy(decoder)
           Standard\puts("GIF frame 0: RGBA 255, 0, 0, 255")
           return: 0
   ```
@@ -2487,14 +2487,14 @@ ReadJpegHeader:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_nsgif_frame.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_nsgif_frame.lm3&lang=ru&ref=main#line-1)
 
-- [`image\qoi_decode`](../../docs/core_catalog/bindings/image.lm2#L70624)
+- [`image.qoi_decode`](../../docs/core_catalog/bindings/image.lm2#L70624)
 
   Декодируйте изображение QOI из memory.
 
   **Форма вызова [`qoi_decode`](../../docs/core_catalog/bindings/image.lm2#L70624):**
 
   ```lm2
-  image\qoi\qoi_decode(input_data input_size input_desc input_channels)
+  image.qoi\qoi_decode(input_data input_size input_desc input_channels)
   ```
 
   <details>
@@ -2516,12 +2516,12 @@ ReadJpegHeader:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\spng_decode_chunks`](../../docs/core_catalog/bindings/image.lm2#L65388)
+- [`image.spng_decode_chunks`](../../docs/core_catalog/bindings/image.lm2#L65388)
 
   **Форма вызова [`spng_decode_chunks`](../../docs/core_catalog/bindings/image.lm2#L65388):**
 
   ```lm2
-  image\libspng\spng_decode_chunks(input_ctx)
+  image.libspng\spng_decode_chunks(input_ctx)
   ```
 
   **Реализация C:** [spng.c:3608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-3608)
@@ -2534,7 +2534,7 @@ ReadJpegHeader:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\spng_decode_image`](../../docs/core_catalog/bindings/image.lm2#L64881)
+- [`image.spng_decode_image`](../../docs/core_catalog/bindings/image.lm2#L64881)
 
   Декодировать
 
@@ -2561,7 +2561,7 @@ ReadJpegHeader:
   **Форма вызова [`spng_decode_image`](../../docs/core_catalog/bindings/image.lm2#L64881):**
 
   ```lm2
-  image\libspng\spng_decode_image(input_ctx input_out input_len input_fmt input_flags)
+  image.libspng\spng_decode_image(input_ctx input_out input_len input_fmt input_flags)
   ```
 
   **Реализация C:** [spng.c:3618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-3618)
@@ -2574,7 +2574,7 @@ ReadJpegHeader:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\spng_decoded_image_size`](../../docs/core_catalog/bindings/image.lm2#L64829)
+- [`image.spng_decoded_image_size`](../../docs/core_catalog/bindings/image.lm2#L64829)
 
   **Фрагмент исходного примера:**
 
@@ -2599,7 +2599,7 @@ ReadJpegHeader:
   **Форма вызова [`spng_decoded_image_size`](../../docs/core_catalog/bindings/image.lm2#L64829):**
 
   ```lm2
-  image\libspng\spng_decoded_image_size(input_ctx input_fmt input_len)
+  image.libspng\spng_decoded_image_size(input_ctx input_fmt input_len)
   ```
 
   **Реализация C:** [spng.c:5360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=ru#line-5360)
@@ -2612,12 +2612,12 @@ ReadJpegHeader:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbi_load`](../../docs/core_catalog/bindings/image.lm2#L74345)
+- [`image.stbi_load`](../../docs/core_catalog/bindings/image.lm2#L74345)
 
   **Форма вызова [`stbi_load`](../../docs/core_catalog/bindings/image.lm2#L74345):**
 
   ```lm2
-  image\stb\stbi_load(input_filename input_x input_y input_channels_in_file input_desired_channels)
+  image.stb\stbi_load(input_filename input_x input_y input_channels_in_file input_desired_channels)
   ```
 
   **Реализация в заголовке:** [stb_image.h:1424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1424) · [LMX adapter: image.lm2:74334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74334)
@@ -2630,12 +2630,12 @@ ReadJpegHeader:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbi_load_16`](../../docs/core_catalog/bindings/image.lm2#L74360)
+- [`image.stbi_load_16`](../../docs/core_catalog/bindings/image.lm2#L74360)
 
   **Форма вызова [`stbi_load_16`](../../docs/core_catalog/bindings/image.lm2#L74360):**
 
   ```lm2
-  image\stb\stbi_load_16(input_filename input_x input_y input_channels_in_file input_desired_channels)
+  image.stb\stbi_load_16(input_filename input_x input_y input_channels_in_file input_desired_channels)
   ```
 
   **Реализация в заголовке:** [stb_image.h:1454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1454) · [LMX adapter: image.lm2:74349](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74349)
@@ -2648,14 +2648,14 @@ ReadJpegHeader:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbi_load_16_from_memory`](../../docs/core_catalog/bindings/image.lm2#L75283)
+- [`image.stbi_load_16_from_memory`](../../docs/core_catalog/bindings/image.lm2#L75283)
 
   /////////////////////////////////
 
   **Форма вызова [`stbi_load_16_from_memory`](../../docs/core_catalog/bindings/image.lm2#L75283):**
 
   ```lm2
-  image\stb\stbi_load_16_from_memory(input_buffer input_len input_x input_y input_channels_in_file input_desired_channels)
+  image.stb\stbi_load_16_from_memory(input_buffer input_len input_x input_y input_channels_in_file input_desired_channels)
   ```
 
   <details>
@@ -2675,14 +2675,14 @@ ReadJpegHeader:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbi_load_from_memory`](../../docs/core_catalog/bindings/image.lm2#L75265)
+- [`image.stbi_load_from_memory`](../../docs/core_catalog/bindings/image.lm2#L75265)
 
   /////////////////////////////////
 
   **Форма вызова [`stbi_load_from_memory`](../../docs/core_catalog/bindings/image.lm2#L75265):**
 
   ```lm2
-  image\stb\stbi_load_from_memory(input_buffer input_len input_x input_y input_channels_in_file input_desired_channels)
+  image.stb\stbi_load_from_memory(input_buffer input_len input_x input_y input_channels_in_file input_desired_channels)
   ```
 
   <details>
@@ -2702,12 +2702,12 @@ ReadJpegHeader:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbi_loadf`](../../docs/core_catalog/bindings/image.lm2#L74330)
+- [`image.stbi_loadf`](../../docs/core_catalog/bindings/image.lm2#L74330)
 
   **Форма вызова [`stbi_loadf`](../../docs/core_catalog/bindings/image.lm2#L74330):**
 
   ```lm2
-  image\stb\stbi_loadf(input_filename input_x input_y input_channels_in_file input_desired_channels)
+  image.stb\stbi_loadf(input_filename input_x input_y input_channels_in_file input_desired_channels)
   ```
 
   **Реализация в заголовке:** [stb_image.h:1551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1551) · [LMX adapter: image.lm2:74319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74319)
@@ -2720,14 +2720,14 @@ ReadJpegHeader:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbi_loadf_from_memory`](../../docs/core_catalog/bindings/image.lm2#L75247)
+- [`image.stbi_loadf_from_memory`](../../docs/core_catalog/bindings/image.lm2#L75247)
 
   /////////////////////////////////
 
   **Форма вызова [`stbi_loadf_from_memory`](../../docs/core_catalog/bindings/image.lm2#L75247):**
 
   ```lm2
-  image\stb\stbi_loadf_from_memory(input_buffer input_len input_x input_y input_channels_in_file input_desired_channels)
+  image.stb\stbi_loadf_from_memory(input_buffer input_len input_x input_y input_channels_in_file input_desired_channels)
   ```
 
   <details>
@@ -2747,14 +2747,14 @@ ReadJpegHeader:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbi_set_flip_vertically_on_load`](../../docs/core_catalog/bindings/image.lm2#L73937)
+- [`image.stbi_set_flip_vertically_on_load`](../../docs/core_catalog/bindings/image.lm2#L73937)
 
   переверните изображение по вертикали, чтобы первый пиксель в выходном array был внизу слева
 
   **Форма вызова [`stbi_set_flip_vertically_on_load`](../../docs/core_catalog/bindings/image.lm2#L73937):**
 
   ```lm2
-  image\stb\stbi_set_flip_vertically_on_load(input_flag_true_if_should_flip)
+  image.stb\stbi_set_flip_vertically_on_load(input_flag_true_if_should_flip)
   ```
 
   **Реализация в заголовке:** [stb_image.h:1179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1179) · [LMX adapter: image.lm2:73932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73932)
@@ -2767,12 +2767,12 @@ ReadJpegHeader:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbi_set_flip_vertically_on_load_thread`](../../docs/core_catalog/bindings/image.lm2#L73942)
+- [`image.stbi_set_flip_vertically_on_load_thread`](../../docs/core_catalog/bindings/image.lm2#L73942)
 
   **Форма вызова [`stbi_set_flip_vertically_on_load_thread`](../../docs/core_catalog/bindings/image.lm2#L73942):**
 
   ```lm2
-  image\stb\stbi_set_flip_vertically_on_load_thread(input_flag_true_if_should_flip)
+  image.stb\stbi_set_flip_vertically_on_load_thread(input_flag_true_if_should_flip)
   ```
 
   **Реализация в заголовке:** [stb_image.h:1189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1189) · [LMX adapter: image.lm2:73932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73932)
@@ -2785,14 +2785,14 @@ ReadJpegHeader:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbi_set_unpremultiply_on_load`](../../docs/core_catalog/bindings/image.lm2#L73953)
+- [`image.stbi_set_unpremultiply_on_load`](../../docs/core_catalog/bindings/image.lm2#L73953)
 
   для format изображений, в которых явно указано, что у них предварительно умножена альфа, мы просто возвращаем цвета, хранящиеся в файле. установите этот flag, чтобы принудительно отменить предварительное умножение. результаты не определены, если переполнение без предварительного умножения.
 
   **Форма вызова [`stbi_set_unpremultiply_on_load`](../../docs/core_catalog/bindings/image.lm2#L73953):**
 
   ```lm2
-  image\stb\stbi_set_unpremultiply_on_load(input_flag_true_if_should_unpremultiply)
+  image.stb\stbi_set_unpremultiply_on_load(input_flag_true_if_should_unpremultiply)
   ```
 
   **Реализация в заголовке:** [stb_image.h:5077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-5077) · [LMX adapter: image.lm2:73946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73946)
@@ -2805,14 +2805,14 @@ ReadJpegHeader:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbi_set_unpremultiply_on_load_thread`](../../docs/core_catalog/bindings/image.lm2#L73962)
+- [`image.stbi_set_unpremultiply_on_load_thread`](../../docs/core_catalog/bindings/image.lm2#L73962)
 
   как указано выше, но применяется только к изображениям, загруженным в thread, вызывающий function. Эта function доступна только в том случае, если ваш compiler поддерживает локальные переменные thread; вызов его не сможет связать, если ваш compiler этого не сделает
 
   **Форма вызова [`stbi_set_unpremultiply_on_load_thread`](../../docs/core_catalog/bindings/image.lm2#L73962):**
 
   ```lm2
-  image\stb\stbi_set_unpremultiply_on_load_thread(input_flag_true_if_should_unpremultiply)
+  image.stb\stbi_set_unpremultiply_on_load_thread(input_flag_true_if_should_unpremultiply)
   ```
 
   **Реализация в заголовке:** [stb_image.h:5094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-5094) · [LMX adapter: image.lm2:73946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73946)
@@ -2825,12 +2825,12 @@ ReadJpegHeader:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbi_zlib_decode_buffer`](../../docs/core_catalog/bindings/image.lm2#L74862)
+- [`image.stbi_zlib_decode_buffer`](../../docs/core_catalog/bindings/image.lm2#L74862)
 
   **Форма вызова [`stbi_zlib_decode_buffer`](../../docs/core_catalog/bindings/image.lm2#L74862):**
 
   ```lm2
-  image\stb\stbi_zlib_decode_buffer(input_obuffer input_olen input_ibuffer input_ilen)
+  image.stb\stbi_zlib_decode_buffer(input_obuffer input_olen input_ibuffer input_ilen)
   ```
 
   Источник: [stb_image.h:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-596) · [LMX adapter: image.lm2:74851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74851) · [stb_image.h:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-596) · [LMX adapter: image.lm2:74851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74851)
@@ -2841,12 +2841,12 @@ ReadJpegHeader:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbi_zlib_decode_malloc`](../../docs/core_catalog/bindings/image.lm2#L74273)
+- [`image.stbi_zlib_decode_malloc`](../../docs/core_catalog/bindings/image.lm2#L74273)
 
   **Форма вызова [`stbi_zlib_decode_malloc`](../../docs/core_catalog/bindings/image.lm2#L74273):**
 
   ```lm2
-  image\stb\stbi_zlib_decode_malloc(input_buffer input_len input_outlen)
+  image.stb\stbi_zlib_decode_malloc(input_buffer input_len input_outlen)
   ```
 
   Источник: [stb_image.h:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-595) · [LMX adapter: image.lm2:74264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74264) · [stb_image.h:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-595) · [LMX adapter: image.lm2:74264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74264)
@@ -2857,14 +2857,14 @@ ReadJpegHeader:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbi_zlib_decode_malloc_guesssize`](../../docs/core_catalog/bindings/image.lm2#L74242)
+- [`image.stbi_zlib_decode_malloc_guesssize`](../../docs/core_catalog/bindings/image.lm2#L74242)
 
   Клиент ZLIB — используется PNG, доступен для других целей.
 
   **Форма вызова [`stbi_zlib_decode_malloc_guesssize`](../../docs/core_catalog/bindings/image.lm2#L74242):**
 
   ```lm2
-  image\stb\stbi_zlib_decode_malloc_guesssize(input_buffer input_len input_initial_size input_outlen)
+  image.stb\stbi_zlib_decode_malloc_guesssize(input_buffer input_len input_initial_size input_outlen)
   ```
 
   <a id="worked-capi_ea955e0063a4c42e"></a>
@@ -2873,7 +2873,7 @@ ReadJpegHeader:
   Сохраним адрес, возвращённый `stbi_zlib_decode_malloc_guesssize`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@char image\stb\stbi_zlib_decode_malloc_guesssize(buffer len initial_size outlen)
+  address :@char image.stb\stbi_zlib_decode_malloc_guesssize(buffer len initial_size outlen)
   hasAddress :int (address != 0)
   ```
 
@@ -2898,7 +2898,7 @@ ReadJpegHeader:
 WebpMajorVersion:
     return: int
     run:
-        version :int image\libwebp\WebPGetDecoderVersion()
+        version :int image.libwebp\WebPGetDecoderVersion()
         return: version >> 16
 ```
 
@@ -2921,7 +2921,7 @@ UnpackLetters:
     return: int
     run:
         int: packedBytes := 8, capacity := 3
-        return: image\cute_png\cp_inflate(block packedBytes letters capacity)
+        return: image.cute_png\cp_inflate(block packedBytes letters capacity)
 ```
 
 При результате 1 буфер `letters` содержит `abc`. Первые пять байтов исходного блока описывали способ хранения и длину.
@@ -2940,11 +2940,11 @@ UnpackLetters:
 ```lm2
 DecodeInvalidHeader:
     const: data :@
-    descriptor :@image\qoi\qoi_desc
+    descriptor :@image.qoi\qoi_desc
     return: @
     run:
         int: size := 22, channels := 4
-        return: image\qoi\qoi_decode(data size descriptor channels)
+        return: image.qoi\qoi_decode(data size descriptor channels)
 ```
 
 Без сигнатуры QOI декодер возвращает пустой указатель. После такого отказа размеры из `descriptor` использовать нельзя.
@@ -2962,12 +2962,12 @@ DecodeInvalidHeader:
 
 ```lm2
 PixelStorage:
-    decoder :@image\libspng\spng_ctx
+    decoder :@image.libspng\spng_ctx
     byteCount :@size_t
     return: int
     run:
         format :int 1
-        return: image\libspng\spng_decoded_image_size(decoder format byteCount)
+        return: image.libspng\spng_decoded_image_size(decoder format byteCount)
 ```
 
 При успехе функция вернёт 0, а в `byteCount` запишет 4. Размер выходного буфера читают только после проверки кода.
@@ -2991,14 +2991,14 @@ PixelStorage:
 | `desc`, `channels` | Выходное описание QOI и требуемое число цветовых каналов. |
 | `buffer` | Описание декодированного буфера WebP, память которого освобождает WebPFreeDecBuffer. |
 
-- [`image\WebPFreeDecBuffer`](../../docs/core_catalog/bindings/image.lm2#L68141)
+- [`image.WebPFreeDecBuffer`](../../docs/core_catalog/bindings/image.lm2#L68141)
 
   Освободите всю memory, связанную с buffer. Всегда должен вызываться последним.
 
   **Форма вызова [`WebPFreeDecBuffer`](../../docs/core_catalog/bindings/image.lm2#L68141):**
 
   ```lm2
-  image\libwebp\WebPFreeDecBuffer(input_buffer)
+  image.libwebp\WebPFreeDecBuffer(input_buffer)
   ```
 
   <details>
@@ -3020,7 +3020,7 @@ PixelStorage:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\bmp_analyse`](../../docs/core_catalog/bindings/image.lm2#L64257)
+- [`image.bmp_analyse`](../../docs/core_catalog/bindings/image.lm2#L64257)
 
   Проанализируйте BMP перед декодированием.
 
@@ -3029,7 +3029,7 @@ PixelStorage:
   **Форма вызова [`bmp_analyse`](../../docs/core_catalog/bindings/image.lm2#L64257):**
 
   ```lm2
-  image\libnsbmp\bmp_analyse(input_bmp input_size input_data)
+  image.libnsbmp\bmp_analyse(input_bmp input_size input_data)
   ```
 
   <a id="worked-capi_8759baff11e227d5"></a>
@@ -3039,12 +3039,12 @@ PixelStorage:
 
   ```lm2
   ReadBmpAnalyse:
-      bmp :@image\libnsbmp\bmp_image
+      bmp :@image.libnsbmp\bmp_image
       size :size_t
       data :@uint8_t
-      return: image\libnsbmp\bmp_result
+      return: image.libnsbmp\bmp_result
       run:
-          return: image\libnsbmp\bmp_analyse(bmp size data)
+          return: image.libnsbmp\bmp_analyse(bmp size data)
   ```
 
   При вызове `run` получим значение типа `bmp_result`. Его можно передать следующему методу с таким же типом входа.
@@ -3070,12 +3070,12 @@ PixelStorage:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\gd_open_gif`](../../docs/core_catalog/bindings/image.lm2#L2513)
+- [`image.gd_open_gif`](../../docs/core_catalog/bindings/image.lm2#L2513)
 
   **Форма вызова [`gd_open_gif`](../../docs/core_catalog/bindings/image.lm2#L2513):**
 
   ```lm2
-  image\gifdec\gd_open_gif(input_fname)
+  image.gifdec\gd_open_gif(input_fname)
   ```
 
   **Реализация C:** [gifdec.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=ru#line-41)
@@ -3104,16 +3104,16 @@ PixelStorage:
           file :@Standard\File Standard\fopen("pixel.gif" "wb")
           Standard\assert(file != 0 && Standard\fwrite(@(SystemsFixtures\gif[0]) 1 length(SystemsFixtures\gif) file) = length(SystemsFixtures\gif))
           Standard\assert(Standard\fclose(file) = 0)
-          gif :@image\gifdec\gd_GIF image\gifdec\gd_open_gif("pixel.gif")
+          gif :@image.gifdec\gd_GIF image.gifdec\gd_open_gif("pixel.gif")
           Standard\assert(gif != 0 && gif\width = 1 && gif\height = 1)
           rgb :[3]uchar
-          Standard\assert(image\gifdec\gd_get_frame(gif) = 1)
-          image\gifdec\gd_render_frame(gif @rgb[0])
+          Standard\assert(image.gifdec\gd_get_frame(gif) = 1)
+          image.gifdec\gd_render_frame(gif @rgb[0])
           Standard\assert(rgb[0] = 255 && rgb[1] = 0 && rgb[2] = 0)
-          Standard\assert(image\gifdec\gd_get_frame(gif) = 0)
-          image\gifdec\gd_rewind(gif)
-          Standard\assert(image\gifdec\gd_get_frame(gif) = 1)
-          image\gifdec\gd_close_gif(gif)
+          Standard\assert(image.gifdec\gd_get_frame(gif) = 0)
+          image.gifdec\gd_rewind(gif)
+          Standard\assert(image.gifdec\gd_get_frame(gif) = 1)
+          image.gifdec\gd_close_gif(gif)
           Standard\assert(Standard\remove("pixel.gif") = 0)
           Standard\puts("GIF: red frame, end, rewind")
           return: 0
@@ -3123,7 +3123,7 @@ PixelStorage:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_gif_single_frame.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_gif_single_frame.lm3&lang=ru&ref=main#line-1)
 
-- [`image\ico_analyse`](../../docs/core_catalog/bindings/image.lm2#L64302)
+- [`image.ico_analyse`](../../docs/core_catalog/bindings/image.lm2#L64302)
 
   Проанализируйте ICO перед декодированием.
 
@@ -3132,7 +3132,7 @@ PixelStorage:
   **Форма вызова [`ico_analyse`](../../docs/core_catalog/bindings/image.lm2#L64302):**
 
   ```lm2
-  image\libnsbmp\ico_analyse(input_ico input_size input_data)
+  image.libnsbmp\ico_analyse(input_ico input_size input_data)
   ```
 
   <details>
@@ -3156,7 +3156,7 @@ PixelStorage:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\qoi_read`](../../docs/core_catalog/bindings/image.lm2#L70607)
+- [`image.qoi_read`](../../docs/core_catalog/bindings/image.lm2#L70607)
 
   Считайте и декодируйте образ QOI из файловой системы. Если каналы — 0, используется количество каналов из заголовка файла. Если каналы 3 или 4, выходной format будет принудительно соответствовать этому количеству каналов.
 
@@ -3183,7 +3183,7 @@ PixelStorage:
   **Форма вызова [`qoi_read`](../../docs/core_catalog/bindings/image.lm2#L70607):**
 
   ```lm2
-  image\qoi\qoi_read(input_filename input_desc input_channels)
+  image.qoi\qoi_read(input_filename input_desc input_channels)
   ```
 
   <details>

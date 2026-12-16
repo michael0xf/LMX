@@ -6,7 +6,7 @@ GPU synchronization — the SDL 3 library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `image\gpu`.
+Group: `image.gpu`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -39,7 +39,7 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 | `srcName`, `dstName`, `texture`, `srcTarget`, `dstTarget`, `srcLevel`, `dstLevel`, `srcX`, `srcY`, `srcZ`, `dstX`, `dstY`, `dstZ`, `srcWidth`, `srcHeight`, `srcDepth` | Source/destination textures, mip levels and copied 3D regions. |
 | `pname`, `params`, `vsync` | Selected sync property or frame-swap synchronization interval. |
 
-- [`image\gpu\GetRenderVSync`](../../docs/core_catalog/bindings/image.lm2#L45272)
+- [`image.gpu\GetRenderVSync`](../../docs/core_catalog/bindings/image.lm2#L45272)
 
   Get VSync of the given renderer.
 
@@ -49,7 +49,7 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
   **Call shape [`SDL_GetRenderVSync`](../../docs/core_catalog/bindings/image.lm2#L45272):**
 
   ```lm2
-  image\gpu\sdl\GetRenderVSync(input_renderer input_vsync)
+  image.gpu\sdl\GetRenderVSync(input_renderer input_vsync)
   ```
 
   <details>
@@ -73,7 +73,7 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\QueryGPUFence`](../../docs/core_catalog/bindings/image.lm2#L43884)
+- [`image.gpu\QueryGPUFence`](../../docs/core_catalog/bindings/image.lm2#L43884)
 
   Checks the status of a fence.
 
@@ -82,7 +82,7 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
   **Call shape [`SDL_QueryGPUFence`](../../docs/core_catalog/bindings/image.lm2#L43884):**
 
   ```lm2
-  image\gpu\sdl\QueryGPUFence(input_device input_fence)
+  image.gpu\sdl\QueryGPUFence(input_device input_fence)
   ```
 
   <details>
@@ -104,14 +104,14 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\ReleaseGPUFence`](../../docs/core_catalog/bindings/image.lm2#L43895)
+- [`image.gpu\ReleaseGPUFence`](../../docs/core_catalog/bindings/image.lm2#L43895)
 
   Releases a fence obtained from SDL_SubmitGPUCommandBufferAndAcquireFence.
 
   **Call shape [`SDL_ReleaseGPUFence`](../../docs/core_catalog/bindings/image.lm2#L43895):**
 
   ```lm2
-  image\gpu\sdl\ReleaseGPUFence(input_device input_fence)
+  image.gpu\sdl\ReleaseGPUFence(input_device input_fence)
   ```
 
   <details>
@@ -135,7 +135,7 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\SetRenderVSync`](../../docs/core_catalog/bindings/image.lm2#L44701)
+- [`image.gpu\SetRenderVSync`](../../docs/core_catalog/bindings/image.lm2#L44701)
 
   Toggle VSync of the given renderer.
 
@@ -145,7 +145,7 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
   **Call shape [`SDL_SetRenderVSync`](../../docs/core_catalog/bindings/image.lm2#L44701):**
 
   ```lm2
-  image\gpu\sdl\SetRenderVSync(input_renderer input_vsync)
+  image.gpu\sdl\SetRenderVSync(input_renderer input_vsync)
   ```
 
   <details>
@@ -178,7 +178,7 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\SubmitGPUCommandBufferAndAcquireFence`](../../docs/core_catalog/bindings/image.lm2#L46410)
+- [`image.gpu\SubmitGPUCommandBufferAndAcquireFence`](../../docs/core_catalog/bindings/image.lm2#L46410)
 
   Submits a command buffer so its commands can be processed on the GPU, and acquires a fence associated with the command buffer.
 
@@ -188,7 +188,7 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
   **Call shape [`SDL_SubmitGPUCommandBufferAndAcquireFence`](../../docs/core_catalog/bindings/image.lm2#L46410):**
 
   ```lm2
-  image\gpu\sdl\SubmitGPUCommandBufferAndAcquireFence(input_command_buffer)
+  image.gpu\sdl\SubmitGPUCommandBufferAndAcquireFence(input_command_buffer)
   ```
 
   <details>
@@ -222,7 +222,7 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\WaitForGPUFences`](../../docs/core_catalog/bindings/image.lm2#L43832)
+- [`image.gpu\WaitForGPUFences`](../../docs/core_catalog/bindings/image.lm2#L43832)
 
   Blocks the thread until the given fences are signaled.
 
@@ -232,7 +232,7 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
   **Call shape [`SDL_WaitForGPUFences`](../../docs/core_catalog/bindings/image.lm2#L43832):**
 
   ```lm2
-  image\gpu\sdl\WaitForGPUFences(input_device input_wait_all input_fences input_num_fences)
+  image.gpu\sdl\WaitForGPUFences(input_device input_wait_all input_fences input_num_fences)
   ```
 
   <details>
@@ -255,7 +255,7 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\WaitForGPUIdle`](../../docs/core_catalog/bindings/image.lm2#L46484)
+- [`image.gpu\WaitForGPUIdle`](../../docs/core_catalog/bindings/image.lm2#L46484)
 
   Blocks the thread until the GPU is completely idle.
 
@@ -265,7 +265,7 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
   **Call shape [`SDL_WaitForGPUIdle`](../../docs/core_catalog/bindings/image.lm2#L46484):**
 
   ```lm2
-  image\gpu\sdl\WaitForGPUIdle(input_device)
+  image.gpu\sdl\WaitForGPUIdle(input_device)
   ```
 
   <a id="worked-capi_9d8d8e63618c2377"></a>
@@ -275,7 +275,7 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   ```lm2
   matches :int 0
-  flag :native_bool image\gpu\sdl\WaitForGPUIdle(device)
+  flag :native_bool image.gpu\sdl\WaitForGPUIdle(device)
   if: flag
       matches += 1
   ```
@@ -301,12 +301,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glAsyncCopyBufferSubDataNVX`](../../docs/core_catalog/bindings/image.lm2#L29684)
+- [`image.gpu\glAsyncCopyBufferSubDataNVX`](../../docs/core_catalog/bindings/image.lm2#L29684)
 
   **Call shape [`glAsyncCopyBufferSubDataNVX`](../../docs/core_catalog/bindings/image.lm2#L29684):**
 
   ```lm2
-  image\gpu\sdl\glAsyncCopyBufferSubDataNVX(input_waitSemaphoreCount input_waitSemaphoreArray input_fenceValueArray input_readGpu input_writeGpuMask input_readBuffer input_writeBuffer input_readOffset input_writeOffset input_size input_signalSemaphoreCount input_signalSemaphoreArray input_signalValueArray)
+  image.gpu\sdl\glAsyncCopyBufferSubDataNVX(input_waitSemaphoreCount input_waitSemaphoreArray input_fenceValueArray input_readGpu input_writeGpuMask input_readBuffer input_writeBuffer input_readOffset input_writeOffset input_size input_signalSemaphoreCount input_signalSemaphoreArray input_signalValueArray)
   ```
 
   Source: [SDL_opengl_glext.h:9817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9817) · [LMX adapter: image.lm2:29657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29657) · [gl.xml:7375](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L7375)
@@ -317,12 +317,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glAsyncCopyImageSubDataNVX`](../../docs/core_catalog/bindings/image.lm2#L29729)
+- [`image.gpu\glAsyncCopyImageSubDataNVX`](../../docs/core_catalog/bindings/image.lm2#L29729)
 
   **Call shape [`glAsyncCopyImageSubDataNVX`](../../docs/core_catalog/bindings/image.lm2#L29729):**
 
   ```lm2
-  image\gpu\sdl\glAsyncCopyImageSubDataNVX(input_waitSemaphoreCount input_waitSemaphoreArray input_waitValueArray input_srcGpu input_dstGpuMask input_srcName input_srcTarget input_srcLevel input_srcX input_srcY input_srcZ input_dstName input_dstTarget input_dstLevel input_dstX input_dstY input_dstZ input_srcWidth input_srcHeight input_srcDepth input_signalSemaphoreCount input_signalSemaphoreArray input_signalValueArray)
+  image.gpu\sdl\glAsyncCopyImageSubDataNVX(input_waitSemaphoreCount input_waitSemaphoreArray input_waitValueArray input_srcGpu input_dstGpuMask input_srcName input_srcTarget input_srcLevel input_srcX input_srcY input_srcZ input_dstName input_dstTarget input_dstLevel input_dstX input_dstY input_dstZ input_srcWidth input_srcHeight input_srcDepth input_signalSemaphoreCount input_signalSemaphoreArray input_signalValueArray)
   ```
 
   Source: [SDL_opengl_glext.h:9818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9818) · [LMX adapter: image.lm2:29689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29689) · [gl.xml:7391](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L7391)
@@ -333,12 +333,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glClientWaitSemaphoreui64NVX`](../../docs/core_catalog/bindings/image.lm2#L29652)
+- [`image.gpu\glClientWaitSemaphoreui64NVX`](../../docs/core_catalog/bindings/image.lm2#L29652)
 
   **Call shape [`glClientWaitSemaphoreui64NVX`](../../docs/core_catalog/bindings/image.lm2#L29652):**
 
   ```lm2
-  image\gpu\sdl\glClientWaitSemaphoreui64NVX(input_fenceObjectCount input_semaphoreArray input_fenceValueArray)
+  image.gpu\sdl\glClientWaitSemaphoreui64NVX(input_fenceObjectCount input_semaphoreArray input_fenceValueArray)
   ```
 
   Source: [SDL_opengl_glext.h:9846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9846) · [LMX adapter: image.lm2:29643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29643) · [gl.xml:8718](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L8718)
@@ -349,12 +349,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glClientWaitSync`](../../docs/core_catalog/bindings/image.lm2#L29781)
+- [`image.gpu\glClientWaitSync`](../../docs/core_catalog/bindings/image.lm2#L29781)
 
   **Call shape [`glClientWaitSync`](../../docs/core_catalog/bindings/image.lm2#L29781):**
 
   ```lm2
-  image\gpu\sdl\glClientWaitSync(input_sync input_flags input_timeout)
+  image.gpu\sdl\glClientWaitSync(input_sync input_flags input_timeout)
   ```
 
   Source: [SDL_opengl_glext.h:1777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1777) · [LMX adapter: image.lm2:29770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29770) · [glClientWaitSync.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glClientWaitSync.xml)
@@ -365,12 +365,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glClientWaitSyncAPPLE`](../../docs/core_catalog/bindings/image.lm2#L29810)
+- [`image.gpu\glClientWaitSyncAPPLE`](../../docs/core_catalog/bindings/image.lm2#L29810)
 
   **Call shape [`glClientWaitSyncAPPLE`](../../docs/core_catalog/bindings/image.lm2#L29810):**
 
   ```lm2
-  image\gpu\sdl\glClientWaitSyncAPPLE(input_sync input_flags input_timeout)
+  image.gpu\sdl\glClientWaitSyncAPPLE(input_sync input_flags input_timeout)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:1015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-1015) · [LMX adapter: image.lm2:29799](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29799) · [glClientWaitSync.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glClientWaitSync.xml)
@@ -381,12 +381,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glCreateProgressFenceNVX`](../../docs/core_catalog/bindings/image.lm2#L45994)
+- [`image.gpu\glCreateProgressFenceNVX`](../../docs/core_catalog/bindings/image.lm2#L45994)
 
   **Call shape [`glCreateProgressFenceNVX`](../../docs/core_catalog/bindings/image.lm2#L45994):**
 
   ```lm2
-  image\gpu\sdl\glCreateProgressFenceNVX()
+  image.gpu\sdl\glCreateProgressFenceNVX()
   ```
 
   Source: [SDL_opengl_glext.h:9843](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9843) · [LMX adapter: image.lm2:45984](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-45984)
@@ -397,12 +397,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glCreateSyncFromCLeventARB`](../../docs/core_catalog/bindings/image.lm2#L45880)
+- [`image.gpu\glCreateSyncFromCLeventARB`](../../docs/core_catalog/bindings/image.lm2#L45880)
 
   **Call shape [`glCreateSyncFromCLeventARB`](../../docs/core_catalog/bindings/image.lm2#L45880):**
 
   ```lm2
-  image\gpu\sdl\glCreateSyncFromCLeventARB(input_context input_event input_flags)
+  image.gpu\sdl\glCreateSyncFromCLeventARB(input_context input_event input_flags)
   ```
 
   Source: [SDL_opengl_glext.h:3265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3265) · [LMX adapter: image.lm2:45871](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-45871) · [gl.xml:10527](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L10527)
@@ -413,12 +413,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDeleteFencesAPPLE`](../../docs/core_catalog/bindings/image.lm2#L29338)
+- [`image.gpu\glDeleteFencesAPPLE`](../../docs/core_catalog/bindings/image.lm2#L29338)
 
   **Call shape [`glDeleteFencesAPPLE`](../../docs/core_catalog/bindings/image.lm2#L29338):**
 
   ```lm2
-  image\gpu\sdl\glDeleteFencesAPPLE(input_n input_fences)
+  image.gpu\sdl\glDeleteFencesAPPLE(input_n input_fences)
   ```
 
   Source: [SDL_opengl_glext.h:6156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6156) · [LMX adapter: image.lm2:29331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29331) · [gl.xml:10731](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L10731)
@@ -429,12 +429,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDeleteFencesNV`](../../docs/core_catalog/bindings/image.lm2#L29344)
+- [`image.gpu\glDeleteFencesNV`](../../docs/core_catalog/bindings/image.lm2#L29344)
 
   **Call shape [`glDeleteFencesNV`](../../docs/core_catalog/bindings/image.lm2#L29344):**
 
   ```lm2
-  image\gpu\sdl\glDeleteFencesNV(input_n input_fences)
+  image.gpu\sdl\glDeleteFencesNV(input_n input_fences)
   ```
 
   Source: [SDL_opengl_glext.h:10272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10272) · [LMX adapter: image.lm2:29331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29331) · [gl.xml:10736](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L10736)
@@ -445,12 +445,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDeleteSync`](../../docs/core_catalog/bindings/image.lm2#L8465)
+- [`image.gpu\glDeleteSync`](../../docs/core_catalog/bindings/image.lm2#L8465)
 
   **Call shape [`glDeleteSync`](../../docs/core_catalog/bindings/image.lm2#L8465):**
 
   ```lm2
-  image\gpu\sdl\glDeleteSync(input_sync)
+  image.gpu\sdl\glDeleteSync(input_sync)
   ```
 
   Source: [SDL_opengl_glext.h:1776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1776) · [LMX adapter: image.lm2:8460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8460) · [glDeleteSync.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDeleteSync.xml)
@@ -461,12 +461,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDeleteSyncAPPLE`](../../docs/core_catalog/bindings/image.lm2#L8483)
+- [`image.gpu\glDeleteSyncAPPLE`](../../docs/core_catalog/bindings/image.lm2#L8483)
 
   **Call shape [`glDeleteSyncAPPLE`](../../docs/core_catalog/bindings/image.lm2#L8483):**
 
   ```lm2
-  image\gpu\sdl\glDeleteSyncAPPLE(input_sync)
+  image.gpu\sdl\glDeleteSyncAPPLE(input_sync)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:1014](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-1014) · [LMX adapter: image.lm2:8478](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8478) · [glDeleteSync.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDeleteSync.xml)
@@ -477,12 +477,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFenceSync`](../../docs/core_catalog/bindings/image.lm2#L12175)
+- [`image.gpu\glFenceSync`](../../docs/core_catalog/bindings/image.lm2#L12175)
 
   **Call shape [`glFenceSync`](../../docs/core_catalog/bindings/image.lm2#L12175):**
 
   ```lm2
-  image\gpu\sdl\glFenceSync(input_condition input_flags)
+  image.gpu\sdl\glFenceSync(input_condition input_flags)
   ```
 
   Source: [SDL_opengl_glext.h:1774](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1774) · [LMX adapter: image.lm2:12165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-12165) · [glFenceSync.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glFenceSync.xml)
@@ -493,12 +493,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFenceSyncAPPLE`](../../docs/core_catalog/bindings/image.lm2#L12189)
+- [`image.gpu\glFenceSyncAPPLE`](../../docs/core_catalog/bindings/image.lm2#L12189)
 
   **Call shape [`glFenceSyncAPPLE`](../../docs/core_catalog/bindings/image.lm2#L12189):**
 
   ```lm2
-  image\gpu\sdl\glFenceSyncAPPLE(input_condition input_flags)
+  image.gpu\sdl\glFenceSyncAPPLE(input_condition input_flags)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:1012](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-1012) · [LMX adapter: image.lm2:12179](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-12179) · [glFenceSync.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glFenceSync.xml)
@@ -509,12 +509,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFinish`](../../docs/core_catalog/bindings/image.lm2#L46205)
+- [`image.gpu\glFinish`](../../docs/core_catalog/bindings/image.lm2#L46205)
 
   **Call shape [`glFinish`](../../docs/core_catalog/bindings/image.lm2#L46205):**
 
   ```lm2
-  image\gpu\sdl\glFinish()
+  image.gpu\sdl\glFinish()
   ```
 
   Source: [SDL_opengl.h:872](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-872) · [LMX adapter: image.lm2:46190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-46190)
@@ -525,12 +525,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFinishAsyncSGIX`](../../docs/core_catalog/bindings/image.lm2#L46353)
+- [`image.gpu\glFinishAsyncSGIX`](../../docs/core_catalog/bindings/image.lm2#L46353)
 
   **Call shape [`glFinishAsyncSGIX`](../../docs/core_catalog/bindings/image.lm2#L46353):**
 
   ```lm2
-  image\gpu\sdl\glFinishAsyncSGIX(input_markerp)
+  image.gpu\sdl\glFinishAsyncSGIX(input_markerp)
   ```
 
   Source: [SDL_opengl_glext.h:12582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-12582) · [LMX adapter: image.lm2:46348](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-46348) · [gl.xml:12155](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L12155)
@@ -541,12 +541,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFinishFenceAPPLE`](../../docs/core_catalog/bindings/image.lm2#L8870)
+- [`image.gpu\glFinishFenceAPPLE`](../../docs/core_catalog/bindings/image.lm2#L8870)
 
   **Call shape [`glFinishFenceAPPLE`](../../docs/core_catalog/bindings/image.lm2#L8870):**
 
   ```lm2
-  image\gpu\sdl\glFinishFenceAPPLE(input_fence)
+  image.gpu\sdl\glFinishFenceAPPLE(input_fence)
   ```
 
   Source: [SDL_opengl_glext.h:6160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6160) · [LMX adapter: image.lm2:8865](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8865) · [gl.xml:12159](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L12159)
@@ -557,12 +557,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFinishFenceNV`](../../docs/core_catalog/bindings/image.lm2#L8875)
+- [`image.gpu\glFinishFenceNV`](../../docs/core_catalog/bindings/image.lm2#L8875)
 
   **Call shape [`glFinishFenceNV`](../../docs/core_catalog/bindings/image.lm2#L8875):**
 
   ```lm2
-  image\gpu\sdl\glFinishFenceNV(input_fence)
+  image.gpu\sdl\glFinishFenceNV(input_fence)
   ```
 
   Source: [SDL_opengl_glext.h:10277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10277) · [LMX adapter: image.lm2:8865](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8865) · [gl.xml:12163](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L12163)
@@ -573,12 +573,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFinishObjectAPPLE`](../../docs/core_catalog/bindings/image.lm2#L18098)
+- [`image.gpu\glFinishObjectAPPLE`](../../docs/core_catalog/bindings/image.lm2#L18098)
 
   **Call shape [`glFinishObjectAPPLE`](../../docs/core_catalog/bindings/image.lm2#L18098):**
 
   ```lm2
-  image\gpu\sdl\glFinishObjectAPPLE(input_object input_name)
+  image.gpu\sdl\glFinishObjectAPPLE(input_object input_name)
   ```
 
   Source: [SDL_opengl_glext.h:6162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6162) · [LMX adapter: image.lm2:18091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-18091) · [gl.xml:12168](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L12168)
@@ -589,12 +589,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFinishTextureSUNX`](../../docs/core_catalog/bindings/image.lm2#L46077)
+- [`image.gpu\glFinishTextureSUNX`](../../docs/core_catalog/bindings/image.lm2#L46077)
 
   **Call shape [`glFinishTextureSUNX`](../../docs/core_catalog/bindings/image.lm2#L46077):**
 
   ```lm2
-  image\gpu\sdl\glFinishTextureSUNX()
+  image.gpu\sdl\glFinishTextureSUNX()
   ```
 
   Source: [SDL_opengl_glext.h:13027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-13027) · [LMX adapter: image.lm2:45997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-45997)
@@ -605,12 +605,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGenFencesAPPLE`](../../docs/core_catalog/bindings/image.lm2#L28876)
+- [`image.gpu\glGenFencesAPPLE`](../../docs/core_catalog/bindings/image.lm2#L28876)
 
   **Call shape [`glGenFencesAPPLE`](../../docs/core_catalog/bindings/image.lm2#L28876):**
 
   ```lm2
-  image\gpu\sdl\glGenFencesAPPLE(input_n input_fences)
+  image.gpu\sdl\glGenFencesAPPLE(input_n input_fences)
   ```
 
   Source: [SDL_opengl_glext.h:6155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6155) · [LMX adapter: image.lm2:28869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28869) · [gl.xml:12832](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L12832)
@@ -621,12 +621,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGenFencesNV`](../../docs/core_catalog/bindings/image.lm2#L28882)
+- [`image.gpu\glGenFencesNV`](../../docs/core_catalog/bindings/image.lm2#L28882)
 
   **Call shape [`glGenFencesNV`](../../docs/core_catalog/bindings/image.lm2#L28882):**
 
   ```lm2
-  image\gpu\sdl\glGenFencesNV(input_n input_fences)
+  image.gpu\sdl\glGenFencesNV(input_n input_fences)
   ```
 
   Source: [SDL_opengl_glext.h:10273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10273) · [LMX adapter: image.lm2:28869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28869) · [gl.xml:12837](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L12837)
@@ -637,12 +637,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetFenceivNV`](../../docs/core_catalog/bindings/image.lm2#L33734)
+- [`image.gpu\glGetFenceivNV`](../../docs/core_catalog/bindings/image.lm2#L33734)
 
   **Call shape [`glGetFenceivNV`](../../docs/core_catalog/bindings/image.lm2#L33734):**
 
   ```lm2
-  image\gpu\sdl\glGetFenceivNV(input_fence input_pname input_params)
+  image.gpu\sdl\glGetFenceivNV(input_fence input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:10276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10276) · [LMX adapter: image.lm2:33725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33725) · [gl.xml:13620](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L13620)
@@ -653,12 +653,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetSynciv`](../../docs/core_catalog/bindings/image.lm2#L29842)
+- [`image.gpu\glGetSynciv`](../../docs/core_catalog/bindings/image.lm2#L29842)
 
   **Call shape [`glGetSynciv`](../../docs/core_catalog/bindings/image.lm2#L29842):**
 
   ```lm2
-  image\gpu\sdl\glGetSynciv(input_sync input_pname input_count input_length input_values)
+  image.gpu\sdl\glGetSynciv(input_sync input_pname input_count input_length input_values)
   ```
 
   Source: [SDL_opengl_glext.h:1780](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1780) · [LMX adapter: image.lm2:29829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29829) · [glGetSync.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetSync.xml)
@@ -669,12 +669,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetSyncivAPPLE`](../../docs/core_catalog/bindings/image.lm2#L29859)
+- [`image.gpu\glGetSyncivAPPLE`](../../docs/core_catalog/bindings/image.lm2#L29859)
 
   **Call shape [`glGetSyncivAPPLE`](../../docs/core_catalog/bindings/image.lm2#L29859):**
 
   ```lm2
-  image\gpu\sdl\glGetSyncivAPPLE(input_sync input_pname input_count input_length input_values)
+  image.gpu\sdl\glGetSyncivAPPLE(input_sync input_pname input_count input_length input_values)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:1018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-1018) · [LMX adapter: image.lm2:29846](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29846) · [glGetSync.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetSync.xml)
@@ -685,12 +685,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glImportSyncEXT`](../../docs/core_catalog/bindings/image.lm2#L20324)
+- [`image.gpu\glImportSyncEXT`](../../docs/core_catalog/bindings/image.lm2#L20324)
 
   **Call shape [`glImportSyncEXT`](../../docs/core_catalog/bindings/image.lm2#L20324):**
 
   ```lm2
-  image\gpu\sdl\glImportSyncEXT(input_external_sync_type input_external_sync input_flags)
+  image.gpu\sdl\glImportSyncEXT(input_external_sync_type input_external_sync input_flags)
   ```
 
   Source: [SDL_opengl_glext.h:9384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9384) · [LMX adapter: image.lm2:20315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20315) · [gl.xml:16667](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L16667)
@@ -701,12 +701,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glIsFenceAPPLE`](../../docs/core_catalog/bindings/image.lm2#L8846)
+- [`image.gpu\glIsFenceAPPLE`](../../docs/core_catalog/bindings/image.lm2#L8846)
 
   **Call shape [`glIsFenceAPPLE`](../../docs/core_catalog/bindings/image.lm2#L8846):**
 
   ```lm2
-  image\gpu\sdl\glIsFenceAPPLE(input_fence)
+  image.gpu\sdl\glIsFenceAPPLE(input_fence)
   ```
 
   Source: [SDL_opengl_glext.h:6158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6158) · [LMX adapter: image.lm2:8841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8841) · [gl.xml:16919](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L16919)
@@ -717,12 +717,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glIsFenceNV`](../../docs/core_catalog/bindings/image.lm2#L8851)
+- [`image.gpu\glIsFenceNV`](../../docs/core_catalog/bindings/image.lm2#L8851)
 
   **Call shape [`glIsFenceNV`](../../docs/core_catalog/bindings/image.lm2#L8851):**
 
   ```lm2
-  image\gpu\sdl\glIsFenceNV(input_fence)
+  image.gpu\sdl\glIsFenceNV(input_fence)
   ```
 
   Source: [SDL_opengl_glext.h:10274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10274) · [LMX adapter: image.lm2:8841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8841) · [gl.xml:16923](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L16923)
@@ -733,12 +733,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glIsSync`](../../docs/core_catalog/bindings/image.lm2#L8456)
+- [`image.gpu\glIsSync`](../../docs/core_catalog/bindings/image.lm2#L8456)
 
   **Call shape [`glIsSync`](../../docs/core_catalog/bindings/image.lm2#L8456):**
 
   ```lm2
-  image\gpu\sdl\glIsSync(input_sync)
+  image.gpu\sdl\glIsSync(input_sync)
   ```
 
   Source: [SDL_opengl_glext.h:1775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1775) · [LMX adapter: image.lm2:8451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8451) · [glIsSync.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glIsSync.xml)
@@ -749,12 +749,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glIsSyncAPPLE`](../../docs/core_catalog/bindings/image.lm2#L8474)
+- [`image.gpu\glIsSyncAPPLE`](../../docs/core_catalog/bindings/image.lm2#L8474)
 
   **Call shape [`glIsSyncAPPLE`](../../docs/core_catalog/bindings/image.lm2#L8474):**
 
   ```lm2
-  image\gpu\sdl\glIsSyncAPPLE(input_sync)
+  image.gpu\sdl\glIsSyncAPPLE(input_sync)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:1013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-1013) · [LMX adapter: image.lm2:8469](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8469) · [glIsSync.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glIsSync.xml)
@@ -765,12 +765,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMulticastWaitSyncNV`](../../docs/core_catalog/bindings/image.lm2#L29966)
+- [`image.gpu\glMulticastWaitSyncNV`](../../docs/core_catalog/bindings/image.lm2#L29966)
 
   **Call shape [`glMulticastWaitSyncNV`](../../docs/core_catalog/bindings/image.lm2#L29966):**
 
   ```lm2
-  image\gpu\sdl\glMulticastWaitSyncNV(input_signalGpu input_waitGpuMask)
+  image.gpu\sdl\glMulticastWaitSyncNV(input_signalGpu input_waitGpuMask)
   ```
 
   Source: [SDL_opengl_glext.h:10454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10454) · [LMX adapter: image.lm2:29959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29959) · [gl.xml:19290](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L19290)
@@ -781,12 +781,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPollAsyncSGIX`](../../docs/core_catalog/bindings/image.lm2#L46358)
+- [`image.gpu\glPollAsyncSGIX`](../../docs/core_catalog/bindings/image.lm2#L46358)
 
   **Call shape [`glPollAsyncSGIX`](../../docs/core_catalog/bindings/image.lm2#L46358):**
 
   ```lm2
-  image\gpu\sdl\glPollAsyncSGIX(input_markerp)
+  image.gpu\sdl\glPollAsyncSGIX(input_markerp)
   ```
 
   Source: [SDL_opengl_glext.h:12583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-12583) · [LMX adapter: image.lm2:46348](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-46348) · [gl.xml:20461](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20461)
@@ -797,12 +797,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSetFenceAPPLE`](../../docs/core_catalog/bindings/image.lm2#L8880)
+- [`image.gpu\glSetFenceAPPLE`](../../docs/core_catalog/bindings/image.lm2#L8880)
 
   **Call shape [`glSetFenceAPPLE`](../../docs/core_catalog/bindings/image.lm2#L8880):**
 
   ```lm2
-  image\gpu\sdl\glSetFenceAPPLE(input_fence)
+  image.gpu\sdl\glSetFenceAPPLE(input_fence)
   ```
 
   Source: [SDL_opengl_glext.h:6157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6157) · [LMX adapter: image.lm2:8865](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8865) · [gl.xml:23402](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23402)
@@ -813,12 +813,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSetFenceNV`](../../docs/core_catalog/bindings/image.lm2#L30472)
+- [`image.gpu\glSetFenceNV`](../../docs/core_catalog/bindings/image.lm2#L30472)
 
   **Call shape [`glSetFenceNV`](../../docs/core_catalog/bindings/image.lm2#L30472):**
 
   ```lm2
-  image\gpu\sdl\glSetFenceNV(input_fence input_condition)
+  image.gpu\sdl\glSetFenceNV(input_fence input_condition)
   ```
 
   Source: [SDL_opengl_glext.h:10278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10278) · [LMX adapter: image.lm2:30465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-30465) · [gl.xml:23406](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23406)
@@ -829,12 +829,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSignalVkFenceNV`](../../docs/core_catalog/bindings/image.lm2#L8623)
+- [`image.gpu\glSignalVkFenceNV`](../../docs/core_catalog/bindings/image.lm2#L8623)
 
   **Call shape [`glSignalVkFenceNV`](../../docs/core_catalog/bindings/image.lm2#L8623):**
 
   ```lm2
-  image\gpu\sdl\glSignalVkFenceNV(input_vkFence)
+  image.gpu\sdl\glSignalVkFenceNV(input_vkFence)
   ```
 
   Source: [SDL_opengl_glext.h:10185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10185) · [LMX adapter: image.lm2:8618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8618) · [gl.xml:29722](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L29722)
@@ -845,12 +845,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSyncTextureINTEL`](../../docs/core_catalog/bindings/image.lm2#L9756)
+- [`image.gpu\glSyncTextureINTEL`](../../docs/core_catalog/bindings/image.lm2#L9756)
 
   **Call shape [`glSyncTextureINTEL`](../../docs/core_catalog/bindings/image.lm2#L9756):**
 
   ```lm2
-  image\gpu\sdl\glSyncTextureINTEL(input_texture)
+  image.gpu\sdl\glSyncTextureINTEL(input_texture)
   ```
 
   Source: [SDL_opengl_glext.h:9588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9588) · [LMX adapter: image.lm2:9741](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9741) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -861,12 +861,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTestFenceAPPLE`](../../docs/core_catalog/bindings/image.lm2#L8856)
+- [`image.gpu\glTestFenceAPPLE`](../../docs/core_catalog/bindings/image.lm2#L8856)
 
   **Call shape [`glTestFenceAPPLE`](../../docs/core_catalog/bindings/image.lm2#L8856):**
 
   ```lm2
-  image\gpu\sdl\glTestFenceAPPLE(input_fence)
+  image.gpu\sdl\glTestFenceAPPLE(input_fence)
   ```
 
   Source: [SDL_opengl_glext.h:6159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6159) · [LMX adapter: image.lm2:8841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8841) · [gl.xml:23845](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23845)
@@ -877,12 +877,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTestFenceNV`](../../docs/core_catalog/bindings/image.lm2#L8861)
+- [`image.gpu\glTestFenceNV`](../../docs/core_catalog/bindings/image.lm2#L8861)
 
   **Call shape [`glTestFenceNV`](../../docs/core_catalog/bindings/image.lm2#L8861):**
 
   ```lm2
-  image\gpu\sdl\glTestFenceNV(input_fence)
+  image.gpu\sdl\glTestFenceNV(input_fence)
   ```
 
   Source: [SDL_opengl_glext.h:10275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10275) · [LMX adapter: image.lm2:8841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8841) · [gl.xml:23849](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23849)
@@ -893,12 +893,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWaitSemaphoreEXT`](../../docs/core_catalog/bindings/image.lm2#L41898)
+- [`image.gpu\glWaitSemaphoreEXT`](../../docs/core_catalog/bindings/image.lm2#L41898)
 
   **Call shape [`glWaitSemaphoreEXT`](../../docs/core_catalog/bindings/image.lm2#L41898):**
 
   ```lm2
-  image\gpu\sdl\glWaitSemaphoreEXT(input_semaphore input_numBufferBarriers input_buffers input_numTextureBarriers input_textures input_srcLayouts)
+  image.gpu\sdl\glWaitSemaphoreEXT(input_semaphore input_numBufferBarriers input_buffers input_numTextureBarriers input_textures input_srcLayouts)
   ```
 
   Source: [SDL_opengl_glext.h:8401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8401) · [LMX adapter: image.lm2:41884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-41884) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -909,12 +909,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWaitSemaphoreui64NVX`](../../docs/core_catalog/bindings/image.lm2#L40014)
+- [`image.gpu\glWaitSemaphoreui64NVX`](../../docs/core_catalog/bindings/image.lm2#L40014)
 
   **Call shape [`glWaitSemaphoreui64NVX`](../../docs/core_catalog/bindings/image.lm2#L40014):**
 
   ```lm2
-  image\gpu\sdl\glWaitSemaphoreui64NVX(input_waitGpu input_fenceObjectCount input_semaphoreArray input_fenceValueArray)
+  image.gpu\sdl\glWaitSemaphoreui64NVX(input_waitGpu input_fenceObjectCount input_semaphoreArray input_fenceValueArray)
   ```
 
   Source: [SDL_opengl_glext.h:9845](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9845) · [LMX adapter: image.lm2:40003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-40003) · [gl.xml:29244](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L29244)
@@ -925,12 +925,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWaitSync`](../../docs/core_catalog/bindings/image.lm2#L29795)
+- [`image.gpu\glWaitSync`](../../docs/core_catalog/bindings/image.lm2#L29795)
 
   **Call shape [`glWaitSync`](../../docs/core_catalog/bindings/image.lm2#L29795):**
 
   ```lm2
-  image\gpu\sdl\glWaitSync(input_sync input_flags input_timeout)
+  image.gpu\sdl\glWaitSync(input_sync input_flags input_timeout)
   ```
 
   Source: [SDL_opengl_glext.h:1778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1778) · [LMX adapter: image.lm2:29785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29785) · [glWaitSync.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glWaitSync.xml)
@@ -941,12 +941,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWaitSyncAPPLE`](../../docs/core_catalog/bindings/image.lm2#L29824)
+- [`image.gpu\glWaitSyncAPPLE`](../../docs/core_catalog/bindings/image.lm2#L29824)
 
   **Call shape [`glWaitSyncAPPLE`](../../docs/core_catalog/bindings/image.lm2#L29824):**
 
   ```lm2
-  image\gpu\sdl\glWaitSyncAPPLE(input_sync input_flags input_timeout)
+  image.gpu\sdl\glWaitSyncAPPLE(input_sync input_flags input_timeout)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:1016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-1016) · [LMX adapter: image.lm2:29814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29814) · [glWaitSync.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glWaitSync.xml)
@@ -957,12 +957,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWaitVkSemaphoreNV`](../../docs/core_catalog/bindings/image.lm2#L8637)
+- [`image.gpu\glWaitVkSemaphoreNV`](../../docs/core_catalog/bindings/image.lm2#L8637)
 
   **Call shape [`glWaitVkSemaphoreNV`](../../docs/core_catalog/bindings/image.lm2#L8637):**
 
   ```lm2
-  image\gpu\sdl\glWaitVkSemaphoreNV(input_vkSemaphore)
+  image.gpu\sdl\glWaitVkSemaphoreNV(input_vkSemaphore)
   ```
 
   Source: [SDL_opengl_glext.h:10183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10183) · [LMX adapter: image.lm2:8627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8627) · [gl.xml:29714](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L29714)
@@ -982,12 +982,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 | --- | --- |
 | `barriers` | Mask of subsequent access types that must observe preceding GPU writes. |
 
-- [`image\gpu\glBlendBarrierKHR`](../../docs/core_catalog/bindings/image.lm2#L46017)
+- [`image.gpu\glBlendBarrierKHR`](../../docs/core_catalog/bindings/image.lm2#L46017)
 
   **Call shape [`glBlendBarrierKHR`](../../docs/core_catalog/bindings/image.lm2#L46017):**
 
   ```lm2
-  image\gpu\sdl\glBlendBarrierKHR()
+  image.gpu\sdl\glBlendBarrierKHR()
   ```
 
   Source: [SDL_opengl_glext.h:5256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5256) · [LMX adapter: image.lm2:45997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-45997)
@@ -998,12 +998,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBlendBarrierNV`](../../docs/core_catalog/bindings/image.lm2#L46022)
+- [`image.gpu\glBlendBarrierNV`](../../docs/core_catalog/bindings/image.lm2#L46022)
 
   **Call shape [`glBlendBarrierNV`](../../docs/core_catalog/bindings/image.lm2#L46022):**
 
   ```lm2
-  image\gpu\sdl\glBlendBarrierNV()
+  image.gpu\sdl\glBlendBarrierNV()
   ```
 
   <a id="worked-capi_b02965e9348bc565"></a>
@@ -1013,7 +1013,7 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   ```lm2
   if: hasItem
-      image\gpu\sdl\glBlendBarrierNV()
+      image.gpu\sdl\glBlendBarrierNV()
       calls += 1
   ```
 
@@ -1027,12 +1027,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFramebufferFetchBarrierEXT`](../../docs/core_catalog/bindings/image.lm2#L46097)
+- [`image.gpu\glFramebufferFetchBarrierEXT`](../../docs/core_catalog/bindings/image.lm2#L46097)
 
   **Call shape [`glFramebufferFetchBarrierEXT`](../../docs/core_catalog/bindings/image.lm2#L46097):**
 
   ```lm2
-  image\gpu\sdl\glFramebufferFetchBarrierEXT()
+  image.gpu\sdl\glFramebufferFetchBarrierEXT()
   ```
 
   Source: [SDL_opengl_glext.h:8455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8455) · [LMX adapter: image.lm2:45997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-45997)
@@ -1043,12 +1043,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFramebufferFetchBarrierQCOM`](../../docs/core_catalog/bindings/image.lm2#L46267)
+- [`image.gpu\glFramebufferFetchBarrierQCOM`](../../docs/core_catalog/bindings/image.lm2#L46267)
 
   **Call shape [`glFramebufferFetchBarrierQCOM`](../../docs/core_catalog/bindings/image.lm2#L46267):**
 
   ```lm2
-  image\gpu\sdl\glFramebufferFetchBarrierQCOM()
+  image.gpu\sdl\glFramebufferFetchBarrierQCOM()
   ```
 
   Source: [SDL_opengles2_gl2ext.h:3929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-3929) · [LMX adapter: image.lm2:46262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-46262)
@@ -1059,12 +1059,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMemoryBarrier`](../../docs/core_catalog/bindings/image.lm2#L4696)
+- [`image.gpu\glMemoryBarrier`](../../docs/core_catalog/bindings/image.lm2#L4696)
 
   **Call shape [`glMemoryBarrier`](../../docs/core_catalog/bindings/image.lm2#L4696):**
 
   ```lm2
-  image\gpu\sdl\glMemoryBarrier(input_barriers)
+  image.gpu\sdl\glMemoryBarrier(input_barriers)
   ```
 
   Source: [SDL_opengl_glext.h:2454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2454) · [LMX adapter: image.lm2:4691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-4691) · [glMemoryBarrier.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glMemoryBarrier.xml)
@@ -1075,12 +1075,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMemoryBarrierByRegion`](../../docs/core_catalog/bindings/image.lm2#L4701)
+- [`image.gpu\glMemoryBarrierByRegion`](../../docs/core_catalog/bindings/image.lm2#L4701)
 
   **Call shape [`glMemoryBarrierByRegion`](../../docs/core_catalog/bindings/image.lm2#L4701):**
 
   ```lm2
-  image\gpu\sdl\glMemoryBarrierByRegion(input_barriers)
+  image.gpu\sdl\glMemoryBarrierByRegion(input_barriers)
   ```
 
   Source: [SDL_opengl_glext.h:3115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3115) · [LMX adapter: image.lm2:4691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-4691) · [glMemoryBarrier.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glMemoryBarrier.xml)
@@ -1091,12 +1091,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMemoryBarrierEXT`](../../docs/core_catalog/bindings/image.lm2#L4706)
+- [`image.gpu\glMemoryBarrierEXT`](../../docs/core_catalog/bindings/image.lm2#L4706)
 
   **Call shape [`glMemoryBarrierEXT`](../../docs/core_catalog/bindings/image.lm2#L4706):**
 
   ```lm2
-  image\gpu\sdl\glMemoryBarrierEXT(input_barriers)
+  image.gpu\sdl\glMemoryBarrierEXT(input_barriers)
   ```
 
   Source: [SDL_opengl_glext.h:8524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8524) · [LMX adapter: image.lm2:4691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-4691) · [glMemoryBarrier.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glMemoryBarrier.xml)
@@ -1107,12 +1107,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMulticastBarrierNV`](../../docs/core_catalog/bindings/image.lm2#L46107)
+- [`image.gpu\glMulticastBarrierNV`](../../docs/core_catalog/bindings/image.lm2#L46107)
 
   **Call shape [`glMulticastBarrierNV`](../../docs/core_catalog/bindings/image.lm2#L46107):**
 
   ```lm2
-  image\gpu\sdl\glMulticastBarrierNV()
+  image.gpu\sdl\glMulticastBarrierNV()
   ```
 
   Source: [SDL_opengl_glext.h:10453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10453) · [LMX adapter: image.lm2:45997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-45997)
@@ -1123,12 +1123,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureBarrier`](../../docs/core_catalog/bindings/image.lm2#L46172)
+- [`image.gpu\glTextureBarrier`](../../docs/core_catalog/bindings/image.lm2#L46172)
 
   **Call shape [`glTextureBarrier`](../../docs/core_catalog/bindings/image.lm2#L46172):**
 
   ```lm2
-  image\gpu\sdl\glTextureBarrier()
+  image.gpu\sdl\glTextureBarrier()
   ```
 
   Source: [SDL_opengl_glext.h:3138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3138) · [LMX adapter: image.lm2:45997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-45997)
@@ -1139,12 +1139,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureBarrierNV`](../../docs/core_catalog/bindings/image.lm2#L46177)
+- [`image.gpu\glTextureBarrierNV`](../../docs/core_catalog/bindings/image.lm2#L46177)
 
   **Call shape [`glTextureBarrierNV`](../../docs/core_catalog/bindings/image.lm2#L46177):**
 
   ```lm2
-  image\gpu\sdl\glTextureBarrierNV()
+  image.gpu\sdl\glTextureBarrierNV()
   ```
 
   Source: [SDL_opengl_glext.h:11508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11508) · [LMX adapter: image.lm2:45997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-45997)
@@ -1169,12 +1169,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 | `timeout` | Keyed-mutex wait limit in milliseconds. |
 | `signalGpu`, `pname`, `params` | Signaling GPU, or selected semaphore property and value. |
 
-- [`image\gpu\glAcquireKeyedMutexWin32EXT`](../../docs/core_catalog/bindings/image.lm2#L40331)
+- [`image.gpu\glAcquireKeyedMutexWin32EXT`](../../docs/core_catalog/bindings/image.lm2#L40331)
 
   **Call shape [`glAcquireKeyedMutexWin32EXT`](../../docs/core_catalog/bindings/image.lm2#L40331):**
 
   ```lm2
-  image\gpu\sdl\glAcquireKeyedMutexWin32EXT(input_memory input_key input_timeout)
+  image.gpu\sdl\glAcquireKeyedMutexWin32EXT(input_memory input_key input_timeout)
   ```
 
   Source: [SDL_opengl_glext.h:9360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9360) · [LMX adapter: image.lm2:40322](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-40322) · [gl.xml:7330](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L7330)
@@ -1185,12 +1185,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glCreateSemaphoresNV`](../../docs/core_catalog/bindings/image.lm2#L29086)
+- [`image.gpu\glCreateSemaphoresNV`](../../docs/core_catalog/bindings/image.lm2#L29086)
 
   **Call shape [`glCreateSemaphoresNV`](../../docs/core_catalog/bindings/image.lm2#L29086):**
 
   ```lm2
-  image\gpu\sdl\glCreateSemaphoresNV(input_n input_semaphores)
+  image.gpu\sdl\glCreateSemaphoresNV(input_n input_semaphores)
   ```
 
   Source: [SDL_opengl_glext.h:11676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11676) · [LMX adapter: image.lm2:29079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29079) · [gl.xml:10491](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L10491)
@@ -1201,12 +1201,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDeleteSemaphoresEXT`](../../docs/core_catalog/bindings/image.lm2#L29502)
+- [`image.gpu\glDeleteSemaphoresEXT`](../../docs/core_catalog/bindings/image.lm2#L29502)
 
   **Call shape [`glDeleteSemaphoresEXT`](../../docs/core_catalog/bindings/image.lm2#L29502):**
 
   ```lm2
-  image\gpu\sdl\glDeleteSemaphoresEXT(input_n input_semaphores)
+  image.gpu\sdl\glDeleteSemaphoresEXT(input_n input_semaphores)
   ```
 
   Source: [SDL_opengl_glext.h:8397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8397) · [LMX adapter: image.lm2:29495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29495) · [gl.xml:10882](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L10882)
@@ -1217,12 +1217,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGenSemaphoresEXT`](../../docs/core_catalog/bindings/image.lm2#L29092)
+- [`image.gpu\glGenSemaphoresEXT`](../../docs/core_catalog/bindings/image.lm2#L29092)
 
   **Call shape [`glGenSemaphoresEXT`](../../docs/core_catalog/bindings/image.lm2#L29092):**
 
   ```lm2
-  image\gpu\sdl\glGenSemaphoresEXT(input_n input_semaphores)
+  image.gpu\sdl\glGenSemaphoresEXT(input_n input_semaphores)
   ```
 
   Source: [SDL_opengl_glext.h:8396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8396) · [LMX adapter: image.lm2:29079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29079) · [gl.xml:12958](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L12958)
@@ -1233,12 +1233,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetSemaphoreParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L34098)
+- [`image.gpu\glGetSemaphoreParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L34098)
 
   **Call shape [`glGetSemaphoreParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L34098):**
 
   ```lm2
-  image\gpu\sdl\glGetSemaphoreParameterivNV(input_semaphore input_pname input_params)
+  image.gpu\sdl\glGetSemaphoreParameterivNV(input_semaphore input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:11678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11678) · [LMX adapter: image.lm2:34089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-34089) · [gl.xml:15266](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L15266)
@@ -1249,12 +1249,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetSemaphoreParameterui64vEXT`](../../docs/core_catalog/bindings/image.lm2#L34489)
+- [`image.gpu\glGetSemaphoreParameterui64vEXT`](../../docs/core_catalog/bindings/image.lm2#L34489)
 
   **Call shape [`glGetSemaphoreParameterui64vEXT`](../../docs/core_catalog/bindings/image.lm2#L34489):**
 
   ```lm2
-  image\gpu\sdl\glGetSemaphoreParameterui64vEXT(input_semaphore input_pname input_params)
+  image.gpu\sdl\glGetSemaphoreParameterui64vEXT(input_semaphore input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:8400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8400) · [LMX adapter: image.lm2:34480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-34480) · [gl.xml:15272](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L15272)
@@ -1265,12 +1265,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glImportSemaphoreFdEXT`](../../docs/core_catalog/bindings/image.lm2#L31577)
+- [`image.gpu\glImportSemaphoreFdEXT`](../../docs/core_catalog/bindings/image.lm2#L31577)
 
   **Call shape [`glImportSemaphoreFdEXT`](../../docs/core_catalog/bindings/image.lm2#L31577):**
 
   ```lm2
-  image\gpu\sdl\glImportSemaphoreFdEXT(input_semaphore input_handleType input_fd)
+  image.gpu\sdl\glImportSemaphoreFdEXT(input_semaphore input_handleType input_fd)
   ```
 
   Source: [SDL_opengl_glext.h:8410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8410) · [LMX adapter: image.lm2:31568](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-31568) · [gl.xml:16649](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L16649)
@@ -1281,12 +1281,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glImportSemaphoreWin32HandleEXT`](../../docs/core_catalog/bindings/image.lm2#L33423)
+- [`image.gpu\glImportSemaphoreWin32HandleEXT`](../../docs/core_catalog/bindings/image.lm2#L33423)
 
   **Call shape [`glImportSemaphoreWin32HandleEXT`](../../docs/core_catalog/bindings/image.lm2#L33423):**
 
   ```lm2
-  image\gpu\sdl\glImportSemaphoreWin32HandleEXT(input_semaphore input_handleType input_handle)
+  image.gpu\sdl\glImportSemaphoreWin32HandleEXT(input_semaphore input_handleType input_handle)
   ```
 
   Source: [SDL_opengl_glext.h:8421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8421) · [LMX adapter: image.lm2:33414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33414) · [gl.xml:16655](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L16655)
@@ -1297,12 +1297,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glImportSemaphoreWin32NameEXT`](../../docs/core_catalog/bindings/image.lm2#L33299)
+- [`image.gpu\glImportSemaphoreWin32NameEXT`](../../docs/core_catalog/bindings/image.lm2#L33299)
 
   **Call shape [`glImportSemaphoreWin32NameEXT`](../../docs/core_catalog/bindings/image.lm2#L33299):**
 
   ```lm2
-  image\gpu\sdl\glImportSemaphoreWin32NameEXT(input_semaphore input_handleType input_name)
+  image.gpu\sdl\glImportSemaphoreWin32NameEXT(input_semaphore input_handleType input_name)
   ```
 
   Source: [SDL_opengl_glext.h:8422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8422) · [LMX adapter: image.lm2:33290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33290) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1313,12 +1313,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glIsSemaphoreEXT`](../../docs/core_catalog/bindings/image.lm2#L9638)
+- [`image.gpu\glIsSemaphoreEXT`](../../docs/core_catalog/bindings/image.lm2#L9638)
 
   **Call shape [`glIsSemaphoreEXT`](../../docs/core_catalog/bindings/image.lm2#L9638):**
 
   ```lm2
-  image\gpu\sdl\glIsSemaphoreEXT(input_semaphore)
+  image.gpu\sdl\glIsSemaphoreEXT(input_semaphore)
   ```
 
   <a id="worked-capi_30020007aced7bd3"></a>
@@ -1328,10 +1328,10 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   ```lm2
   ReadGlIsSemaphoreEXT:
-      semaphore :image\gpu\sdl\GLuint
-      return: image\gpu\sdl\GLAPI_GLboolean_APIENTRY
+      semaphore :image.gpu\sdl\GLuint
+      return: image.gpu\sdl\GLAPI_GLboolean_APIENTRY
       run:
-          return: image\gpu\sdl\glIsSemaphoreEXT(semaphore)
+          return: image.gpu\sdl\glIsSemaphoreEXT(semaphore)
   ```
 
   Calling `run` yields a `GLAPI_GLboolean_APIENTRY` value that another method of the same input type can receive.
@@ -1344,12 +1344,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glReleaseKeyedMutexWin32EXT`](../../docs/core_catalog/bindings/image.lm2#L40151)
+- [`image.gpu\glReleaseKeyedMutexWin32EXT`](../../docs/core_catalog/bindings/image.lm2#L40151)
 
   **Call shape [`glReleaseKeyedMutexWin32EXT`](../../docs/core_catalog/bindings/image.lm2#L40151):**
 
   ```lm2
-  image\gpu\sdl\glReleaseKeyedMutexWin32EXT(input_memory input_key)
+  image.gpu\sdl\glReleaseKeyedMutexWin32EXT(input_memory input_key)
   ```
 
   Source: [SDL_opengl_glext.h:9361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9361) · [LMX adapter: image.lm2:40144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-40144) · [gl.xml:22419](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L22419)
@@ -1360,12 +1360,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSemaphoreParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L34784)
+- [`image.gpu\glSemaphoreParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L34784)
 
   **Call shape [`glSemaphoreParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L34784):**
 
   ```lm2
-  image\gpu\sdl\glSemaphoreParameterivNV(input_semaphore input_pname input_params)
+  image.gpu\sdl\glSemaphoreParameterivNV(input_semaphore input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:11677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11677) · [LMX adapter: image.lm2:34775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-34775) · [gl.xml:23364](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23364)
@@ -1376,12 +1376,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSemaphoreParameterui64vEXT`](../../docs/core_catalog/bindings/image.lm2#L34898)
+- [`image.gpu\glSemaphoreParameterui64vEXT`](../../docs/core_catalog/bindings/image.lm2#L34898)
 
   **Call shape [`glSemaphoreParameterui64vEXT`](../../docs/core_catalog/bindings/image.lm2#L34898):**
 
   ```lm2
-  image\gpu\sdl\glSemaphoreParameterui64vEXT(input_semaphore input_pname input_params)
+  image.gpu\sdl\glSemaphoreParameterui64vEXT(input_semaphore input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:8399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8399) · [LMX adapter: image.lm2:34889](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-34889) · [gl.xml:23370](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23370)
@@ -1392,12 +1392,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSignalSemaphoreEXT`](../../docs/core_catalog/bindings/image.lm2#L41880)
+- [`image.gpu\glSignalSemaphoreEXT`](../../docs/core_catalog/bindings/image.lm2#L41880)
 
   **Call shape [`glSignalSemaphoreEXT`](../../docs/core_catalog/bindings/image.lm2#L41880):**
 
   ```lm2
-  image\gpu\sdl\glSignalSemaphoreEXT(input_semaphore input_numBufferBarriers input_buffers input_numTextureBarriers input_textures input_dstLayouts)
+  image.gpu\sdl\glSignalSemaphoreEXT(input_semaphore input_numBufferBarriers input_buffers input_numTextureBarriers input_textures input_dstLayouts)
   ```
 
   Source: [SDL_opengl_glext.h:8402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8402) · [LMX adapter: image.lm2:41866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-41866) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1408,12 +1408,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSignalSemaphoreui64NVX`](../../docs/core_catalog/bindings/image.lm2#L39999)
+- [`image.gpu\glSignalSemaphoreui64NVX`](../../docs/core_catalog/bindings/image.lm2#L39999)
 
   **Call shape [`glSignalSemaphoreui64NVX`](../../docs/core_catalog/bindings/image.lm2#L39999):**
 
   ```lm2
-  image\gpu\sdl\glSignalSemaphoreui64NVX(input_signalGpu input_fenceObjectCount input_semaphoreArray input_fenceValueArray)
+  image.gpu\sdl\glSignalSemaphoreui64NVX(input_signalGpu input_fenceObjectCount input_semaphoreArray input_fenceValueArray)
   ```
 
   Source: [SDL_opengl_glext.h:9844](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9844) · [LMX adapter: image.lm2:39988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-39988) · [gl.xml:23539](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23539)
@@ -1424,12 +1424,12 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSignalVkSemaphoreNV`](../../docs/core_catalog/bindings/image.lm2#L8632)
+- [`image.gpu\glSignalVkSemaphoreNV`](../../docs/core_catalog/bindings/image.lm2#L8632)
 
   **Call shape [`glSignalVkSemaphoreNV`](../../docs/core_catalog/bindings/image.lm2#L8632):**
 
   ```lm2
-  image\gpu\sdl\glSignalVkSemaphoreNV(input_vkSemaphore)
+  image.gpu\sdl\glSignalVkSemaphoreNV(input_vkSemaphore)
   ```
 
   Source: [SDL_opengl_glext.h:10184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10184) · [LMX adapter: image.lm2:8627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8627) · [gl.xml:29718](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L29718)
@@ -1452,7 +1452,7 @@ Flush submits queued commands; Finish waits for completion. These OpenGL variant
 | `renderer` | Device, renderer, window or display that owns the resource. Use a resource with the device that created it. |
 | `buffer`, `target`, `offset`, `size`, `length`, `pointer` | Buffer or client-memory address and range whose changes are published/checked; offsets and lengths are bytes. |
 
-- [`image\gpu\FlushRenderer`](../../docs/core_catalog/bindings/image.lm2#L46570)
+- [`image.gpu\FlushRenderer`](../../docs/core_catalog/bindings/image.lm2#L46570)
 
   Force the rendering context to flush any pending commands and state.
 
@@ -1462,7 +1462,7 @@ Flush submits queued commands; Finish waits for completion. These OpenGL variant
   **Call shape [`SDL_FlushRenderer`](../../docs/core_catalog/bindings/image.lm2#L46570):**
 
   ```lm2
-  image\gpu\sdl\FlushRenderer(input_renderer)
+  image.gpu\sdl\FlushRenderer(input_renderer)
   ```
 
   <a id="worked-capi_2e2474d3ab74699b"></a>
@@ -1472,7 +1472,7 @@ Flush submits queued commands; Finish waits for completion. These OpenGL variant
 
   ```lm2
   matches :int 0
-  flag :native_bool image\gpu\sdl\FlushRenderer(renderer)
+  flag :native_bool image.gpu\sdl\FlushRenderer(renderer)
   if: flag
       matches += 1
   ```
@@ -1518,12 +1518,12 @@ Flush submits queued commands; Finish waits for completion. These OpenGL variant
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\glFlush`](../../docs/core_catalog/bindings/image.lm2#L46210)
+- [`image.gpu\glFlush`](../../docs/core_catalog/bindings/image.lm2#L46210)
 
   **Call shape [`glFlush`](../../docs/core_catalog/bindings/image.lm2#L46210):**
 
   ```lm2
-  image\gpu\sdl\glFlush()
+  image.gpu\sdl\glFlush()
   ```
 
   Source: [SDL_opengl.h:874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-874) · [LMX adapter: image.lm2:46190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-46190)
@@ -1534,12 +1534,12 @@ Flush submits queued commands; Finish waits for completion. These OpenGL variant
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFlushMappedBufferRange`](../../docs/core_catalog/bindings/image.lm2#L20339)
+- [`image.gpu\glFlushMappedBufferRange`](../../docs/core_catalog/bindings/image.lm2#L20339)
 
   **Call shape [`glFlushMappedBufferRange`](../../docs/core_catalog/bindings/image.lm2#L20339):**
 
   ```lm2
-  image\gpu\sdl\glFlushMappedBufferRange(input_target input_offset input_length)
+  image.gpu\sdl\glFlushMappedBufferRange(input_target input_offset input_length)
   ```
 
   Source: [SDL_opengl_glext.h:1581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1581) · [LMX adapter: image.lm2:20329](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20329) · [glFlushMappedBufferRange.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glFlushMappedBufferRange.xml)
@@ -1550,12 +1550,12 @@ Flush submits queued commands; Finish waits for completion. These OpenGL variant
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFlushMappedBufferRangeAPPLE`](../../docs/core_catalog/bindings/image.lm2#L20367)
+- [`image.gpu\glFlushMappedBufferRangeAPPLE`](../../docs/core_catalog/bindings/image.lm2#L20367)
 
   **Call shape [`glFlushMappedBufferRangeAPPLE`](../../docs/core_catalog/bindings/image.lm2#L20367):**
 
   ```lm2
-  image\gpu\sdl\glFlushMappedBufferRangeAPPLE(input_target input_offset input_size)
+  image.gpu\sdl\glFlushMappedBufferRangeAPPLE(input_target input_offset input_size)
   ```
 
   Source: [SDL_opengl_glext.h:6192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6192) · [LMX adapter: image.lm2:20357](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20357) · [glFlushMappedBufferRange.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glFlushMappedBufferRange.xml)
@@ -1566,12 +1566,12 @@ Flush submits queued commands; Finish waits for completion. These OpenGL variant
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFlushMappedBufferRangeEXT`](../../docs/core_catalog/bindings/image.lm2#L20353)
+- [`image.gpu\glFlushMappedBufferRangeEXT`](../../docs/core_catalog/bindings/image.lm2#L20353)
 
   **Call shape [`glFlushMappedBufferRangeEXT`](../../docs/core_catalog/bindings/image.lm2#L20353):**
 
   ```lm2
-  image\gpu\sdl\glFlushMappedBufferRangeEXT(input_target input_offset input_length)
+  image.gpu\sdl\glFlushMappedBufferRangeEXT(input_target input_offset input_length)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:1532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-1532) · [LMX adapter: image.lm2:20343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20343) · [glFlushMappedBufferRange.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glFlushMappedBufferRange.xml)
@@ -1582,12 +1582,12 @@ Flush submits queued commands; Finish waits for completion. These OpenGL variant
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFlushMappedNamedBufferRange`](../../docs/core_catalog/bindings/image.lm2#L38421)
+- [`image.gpu\glFlushMappedNamedBufferRange`](../../docs/core_catalog/bindings/image.lm2#L38421)
 
   **Call shape [`glFlushMappedNamedBufferRange`](../../docs/core_catalog/bindings/image.lm2#L38421):**
 
   ```lm2
-  image\gpu\sdl\glFlushMappedNamedBufferRange(input_buffer input_offset input_length)
+  image.gpu\sdl\glFlushMappedNamedBufferRange(input_buffer input_offset input_length)
   ```
 
   Source: [SDL_opengl_glext.h:3034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3034) · [LMX adapter: image.lm2:38412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38412) · [glFlushMappedBufferRange.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glFlushMappedBufferRange.xml)
@@ -1598,12 +1598,12 @@ Flush submits queued commands; Finish waits for completion. These OpenGL variant
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFlushMappedNamedBufferRangeEXT`](../../docs/core_catalog/bindings/image.lm2#L38428)
+- [`image.gpu\glFlushMappedNamedBufferRangeEXT`](../../docs/core_catalog/bindings/image.lm2#L38428)
 
   **Call shape [`glFlushMappedNamedBufferRangeEXT`](../../docs/core_catalog/bindings/image.lm2#L38428):**
 
   ```lm2
-  image\gpu\sdl\glFlushMappedNamedBufferRangeEXT(input_buffer input_offset input_length)
+  image.gpu\sdl\glFlushMappedNamedBufferRangeEXT(input_buffer input_offset input_length)
   ```
 
   Source: [SDL_opengl_glext.h:7572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7572) · [LMX adapter: image.lm2:38412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38412) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1614,12 +1614,12 @@ Flush submits queued commands; Finish waits for completion. These OpenGL variant
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFlushPixelDataRangeNV`](../../docs/core_catalog/bindings/image.lm2#L6219)
+- [`image.gpu\glFlushPixelDataRangeNV`](../../docs/core_catalog/bindings/image.lm2#L6219)
 
   **Call shape [`glFlushPixelDataRangeNV`](../../docs/core_catalog/bindings/image.lm2#L6219):**
 
   ```lm2
-  image\gpu\sdl\glFlushPixelDataRangeNV(input_target)
+  image.gpu\sdl\glFlushPixelDataRangeNV(input_target)
   ```
 
   Source: [SDL_opengl_glext.h:11130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11130) · [LMX adapter: image.lm2:6202](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-6202)
@@ -1630,12 +1630,12 @@ Flush submits queued commands; Finish waits for completion. These OpenGL variant
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFlushRasterSGIX`](../../docs/core_catalog/bindings/image.lm2#L46082)
+- [`image.gpu\glFlushRasterSGIX`](../../docs/core_catalog/bindings/image.lm2#L46082)
 
   **Call shape [`glFlushRasterSGIX`](../../docs/core_catalog/bindings/image.lm2#L46082):**
 
   ```lm2
-  image\gpu\sdl\glFlushRasterSGIX()
+  image.gpu\sdl\glFlushRasterSGIX()
   ```
 
   Source: [SDL_opengl_glext.h:12653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-12653) · [LMX adapter: image.lm2:45997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-45997)
@@ -1646,12 +1646,12 @@ Flush submits queued commands; Finish waits for completion. These OpenGL variant
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFlushStaticDataIBM`](../../docs/core_catalog/bindings/image.lm2#L6224)
+- [`image.gpu\glFlushStaticDataIBM`](../../docs/core_catalog/bindings/image.lm2#L6224)
 
   **Call shape [`glFlushStaticDataIBM`](../../docs/core_catalog/bindings/image.lm2#L6224):**
 
   ```lm2
-  image\gpu\sdl\glFlushStaticDataIBM(input_target)
+  image.gpu\sdl\glFlushStaticDataIBM(input_target)
   ```
 
   Source: [SDL_opengl_glext.h:9484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9484) · [LMX adapter: image.lm2:6202](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-6202)
@@ -1662,12 +1662,12 @@ Flush submits queued commands; Finish waits for completion. These OpenGL variant
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFlushVertexArrayRangeAPPLE`](../../docs/core_catalog/bindings/image.lm2#L28737)
+- [`image.gpu\glFlushVertexArrayRangeAPPLE`](../../docs/core_catalog/bindings/image.lm2#L28737)
 
   **Call shape [`glFlushVertexArrayRangeAPPLE`](../../docs/core_catalog/bindings/image.lm2#L28737):**
 
   ```lm2
-  image\gpu\sdl\glFlushVertexArrayRangeAPPLE(input_length input_pointer)
+  image.gpu\sdl\glFlushVertexArrayRangeAPPLE(input_length input_pointer)
   ```
 
   Source: [SDL_opengl_glext.h:6281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6281) · [LMX adapter: image.lm2:28730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28730) · [gl.xml:12224](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L12224)
@@ -1678,12 +1678,12 @@ Flush submits queued commands; Finish waits for completion. These OpenGL variant
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFlushVertexArrayRangeNV`](../../docs/core_catalog/bindings/image.lm2#L46087)
+- [`image.gpu\glFlushVertexArrayRangeNV`](../../docs/core_catalog/bindings/image.lm2#L46087)
 
   **Call shape [`glFlushVertexArrayRangeNV`](../../docs/core_catalog/bindings/image.lm2#L46087):**
 
   ```lm2
-  image\gpu\sdl\glFlushVertexArrayRangeNV()
+  image.gpu\sdl\glFlushVertexArrayRangeNV()
   ```
 
   Source: [SDL_opengl_glext.h:11823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11823) · [LMX adapter: image.lm2:45997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-45997)

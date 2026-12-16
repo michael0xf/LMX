@@ -13,7 +13,7 @@ ResidualLength:
     return: double
     run:
         count :int 2
-        return: math\fit\cminpack\enorm(count residuals)
+        return: math.fit\cminpack\enorm(count residuals)
 ```
 
 Квадраты дают в сумме 25. Евклидова норма равна 5.
@@ -63,7 +63,7 @@ void chkder ( int m , int n , const double * x , double * fvec , double * fjac ,
 **Форма вызова [`chkder`](../math.lm2#L2464):**
 
 ```lm2
-math\fit\cminpack\chkder(input_m input_n input_x input_fvec input_fjac input_ldfjac input_xp input_fvecp input_mode input_err)
+math.fit\cminpack\chkder(input_m input_n input_x input_fvec input_fjac input_ldfjac input_xp input_fvecp input_mode input_err)
 ```
 
 **Реализация C:** [chkder.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fchkder.c&lang=ru#line-11)
@@ -96,7 +96,7 @@ void covar ( int n , double * r , int ldr , const int * ipvt , double tol , doub
 **Форма вызова [`covar`](../math.lm2#L2654):**
 
 ```lm2
-math\fit\cminpack\covar(input_n input_r input_ldr input_ipvt input_tol input_wa)
+math.fit\cminpack\covar(input_n input_r input_ldr input_ipvt input_tol input_wa)
 ```
 
 **Реализация C:** [covar.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fcovar.c&lang=ru#line-6)
@@ -133,7 +133,7 @@ int covar1 ( int m , int n , double fsumsq , double * r , int ldr , const int * 
 **Форма вызова [`covar1`](../math.lm2#L2487):**
 
 ```lm2
-math\fit\cminpack\covar1(input_m input_n input_fsumsq input_r input_ldr input_ipvt input_tol input_wa)
+math.fit\cminpack\covar1(input_m input_n input_fsumsq input_r input_ldr input_ipvt input_tol input_wa)
 ```
 
 **Реализация C:** [covar1.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fcovar1.c&lang=ru#line-12)
@@ -169,7 +169,7 @@ void dogleg ( int n , const double * r , int lr , const double * diag , const do
 **Форма вызова [`dogleg`](../math.lm2#L2438):**
 
 ```lm2
-math\fit\cminpack\dogleg(input_n input_r input_lr input_diag input_qtb input_delta input_x input_wa1 input_wa2)
+math.fit\cminpack\dogleg(input_n input_r input_lr input_diag input_qtb input_delta input_x input_wa1 input_wa2)
 ```
 
 **Реализация C:** [dogleg.c:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fdogleg.c&lang=ru#line-13)
@@ -199,7 +199,7 @@ double dpmpar ( int i )
 **Форма вызова [`dpmpar`](../math.lm2#L1975):**
 
 ```lm2
-math\fit\cminpack\dpmpar(input_i)
+math.fit\cminpack\dpmpar(input_i)
 ```
 
 <a id="worked-capi_aa549ecdc1e6355d"></a>
@@ -209,7 +209,7 @@ math\fit\cminpack\dpmpar(input_i)
 
 ```lm2
 parameter :int 1
-epsilon :double math\fit\cminpack\dpmpar(parameter)
+epsilon :double math.fit\cminpack\dpmpar(parameter)
 ```
 
 Для стандартной двойной точности получим около 2,22 × 10⁻¹⁶.
@@ -242,7 +242,7 @@ double enorm ( int n , const double * x )
 **Форма вызова [`enorm`](../math.lm2#L2416):**
 
 ```lm2
-math\fit\cminpack\enorm(input_n input_x)
+math.fit\cminpack\enorm(input_n input_x)
 ```
 
 **Реализация C:** [enorm.c:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fenorm.c&lang=ru#line-98)
@@ -283,7 +283,7 @@ int fdjac1 ( cminpack_func_nn fcn_nn , void * p , int n , double * x , const dou
 **Форма вызова [`fdjac1`](../math.lm2#L2105):**
 
 ```lm2
-math\fit\cminpack\fdjac1(input_fcn_nn input_p input_n input_x input_fvec input_fjac input_ldfjac input_ml input_mu input_epsfcn input_wa1 input_wa2)
+math.fit\cminpack\fdjac1(input_fcn_nn input_p input_n input_x input_fvec input_fjac input_ldfjac input_ml input_mu input_epsfcn input_wa1 input_wa2)
 ```
 
 Источник: [cminpack.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-334) · [LMX adapter: math.lm2:2081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2081)
@@ -320,7 +320,7 @@ int fdjac2 ( cminpack_func_mn fcn_mn , void * p , int m , int n , double * x , c
 **Форма вызова [`fdjac2`](../math.lm2#L2002):**
 
 ```lm2
-math\fit\cminpack\fdjac2(input_fcn_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_epsfcn input_wa)
+math.fit\cminpack\fdjac2(input_fcn_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_epsfcn input_wa)
 ```
 
 Источник: [cminpack.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-325) · [LMX adapter: math.lm2:1980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1980)
@@ -371,7 +371,7 @@ int hybrd ( cminpack_func_nn fcn_nn , void * p , int n , double * x , double * f
 **Форма вызова [`hybrd`](../math.lm2#L2155):**
 
 ```lm2
-math\fit\cminpack\hybrd(input_fcn_nn input_p input_n input_x input_fvec input_xtol input_maxfev input_ml input_mu input_epsfcn input_diag input_mode input_factor input_nprint input_nfev input_fjac input_ldfjac input_r input_lr input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
+math.fit\cminpack\hybrd(input_fcn_nn input_p input_n input_x input_fvec input_xtol input_maxfev input_ml input_mu input_epsfcn input_diag input_mode input_factor input_nprint input_nfev input_fjac input_ldfjac input_r input_lr input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
 ```
 
 Источник: [cminpack.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-223) · [LMX adapter: math.lm2:2110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2110)
@@ -406,7 +406,7 @@ int hybrd1 ( cminpack_func_nn fcn_nn , void * p , int n , double * x , double * 
 **Форма вызова [`hybrd1`](../math.lm2#L2178):**
 
 ```lm2
-math\fit\cminpack\hybrd1(input_fcn_nn input_p input_n input_x input_fvec input_tol input_wa input_lwa)
+math.fit\cminpack\hybrd1(input_fcn_nn input_p input_n input_x input_fvec input_tol input_wa input_lwa)
 ```
 
 <a id="worked-capi_2ba09feffb6cabc4"></a>
@@ -416,7 +416,7 @@ math\fit\cminpack\hybrd1(input_fcn_nn input_p input_n input_x input_fvec input_t
 
 ```lm2
 int:
-    observed := math\fit\cminpack\hybrd1(fcn_nn p n x fvec tol wa lwa)
+    observed := math.fit\cminpack\hybrd1(fcn_nn p n x fvec tol wa lwa)
     matches := observed = expected
 ```
 
@@ -442,10 +442,10 @@ NonlinearSquareRoot:
             x := [1]
             residual
         work :[8]double
-        status :int math\fit\hybrd1(CminpackNative\squareRootResidual() 0 1 @x[0] @residual[0] 1e-10 @work[0] 8)
+        status :int math.fit\hybrd1(CminpackNative\squareRootResidual() 0 1 @x[0] @residual[0] 1e-10 @work[0] 8)
         Standard\assert(status = 1)
-        Standard\assert(math\fabs(x[0] - math\sqrt(2.0)) < 1e-10)
-        Standard\assert(math\fabs(residual[0]) < 1e-12)
+        Standard\assert(math.fabs(x[0] - math.sqrt(2.0)) < 1e-10)
+        Standard\assert(math.fabs(residual[0]) < 1e-12)
         Standard\puts("root of x^2 - 2 = sqrt(2); residual < 1e-12")
         return: 0
 ```
@@ -496,7 +496,7 @@ int hybrj ( cminpack_funcder_nn fcnder_nn , void * p , int n , double * x , doub
 **Форма вызова [`hybrj`](../math.lm2#L2328):**
 
 ```lm2
-math\fit\cminpack\hybrj(input_fcnder_nn input_p input_n input_x input_fvec input_fjac input_ldfjac input_xtol input_maxfev input_diag input_mode input_factor input_nprint input_nfev input_njev input_r input_lr input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
+math.fit\cminpack\hybrj(input_fcnder_nn input_p input_n input_x input_fvec input_fjac input_ldfjac input_xtol input_maxfev input_diag input_mode input_factor input_nprint input_nfev input_njev input_r input_lr input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
 ```
 
 Источник: [cminpack.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-241) · [LMX adapter: math.lm2:2286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2286)
@@ -533,7 +533,7 @@ int hybrj1 ( cminpack_funcder_nn fcnder_nn , void * p , int n , double * x , dou
 **Форма вызова [`hybrj1`](../math.lm2#L2281):**
 
 ```lm2
-math\fit\cminpack\hybrj1(input_fcnder_nn input_p input_n input_x input_fvec input_fjac input_ldfjac input_tol input_wa input_lwa)
+math.fit\cminpack\hybrj1(input_fcnder_nn input_p input_n input_x input_fvec input_fjac input_ldfjac input_tol input_wa input_lwa)
 ```
 
 Источник: [cminpack.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-233) · [LMX adapter: math.lm2:2259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2259)
@@ -584,7 +584,7 @@ int lmder ( cminpack_funcder_mn fcnder_mn , void * p , int m , int n , double * 
 **Форма вызова [`lmder`](../math.lm2#L2254):**
 
 ```lm2
-math\fit\cminpack\lmder(input_fcnder_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_ftol input_xtol input_gtol input_maxfev input_diag input_mode input_factor input_nprint input_nfev input_njev input_ipvt input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
+math.fit\cminpack\lmder(input_fcnder_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_ftol input_xtol input_gtol input_maxfev input_diag input_mode input_factor input_nprint input_nfev input_njev input_ipvt input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
 ```
 
 Источник: [cminpack.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-282) · [LMX adapter: math.lm2:2213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2213)
@@ -623,7 +623,7 @@ int lmder1 ( cminpack_funcder_mn fcnder_mn , void * p , int m , int n , double *
 **Форма вызова [`lmder1`](../math.lm2#L2208):**
 
 ```lm2
-math\fit\cminpack\lmder1(input_fcnder_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_tol input_ipvt input_wa input_lwa)
+math.fit\cminpack\lmder1(input_fcnder_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_tol input_ipvt input_wa input_lwa)
 ```
 
 Источник: [cminpack.h:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-273) · [LMX adapter: math.lm2:2183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2183)
@@ -674,7 +674,7 @@ int lmdif ( cminpack_func_mn fcn_mn , void * p , int m , int n , double * x , do
 **Форма вызова [`lmdif`](../math.lm2#L2050):**
 
 ```lm2
-math\fit\cminpack\lmdif(input_fcn_mn input_p input_m input_n input_x input_fvec input_ftol input_xtol input_gtol input_maxfev input_epsfcn input_diag input_mode input_factor input_nprint input_nfev input_fjac input_ldfjac input_ipvt input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
+math.fit\cminpack\lmdif(input_fcn_mn input_p input_m input_n input_x input_fvec input_ftol input_xtol input_gtol input_maxfev input_epsfcn input_diag input_mode input_factor input_nprint input_nfev input_fjac input_ldfjac input_ipvt input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
 ```
 
 Источник: [cminpack.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-261) · [LMX adapter: math.lm2:2007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2007)
@@ -711,7 +711,7 @@ int lmdif1 ( cminpack_func_mn fcn_mn , void * p , int m , int n , double * x , d
 **Форма вызова [`lmdif1`](../math.lm2#L2076):**
 
 ```lm2
-math\fit\cminpack\lmdif1(input_fcn_mn input_p input_m input_n input_x input_fvec input_tol input_iwa input_wa input_lwa)
+math.fit\cminpack\lmdif1(input_fcn_mn input_p input_m input_n input_x input_fvec input_tol input_iwa input_wa input_lwa)
 ```
 
 Источник: [cminpack.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-252) · [LMX adapter: math.lm2:2055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2055)
@@ -748,7 +748,7 @@ void lmpar ( int n , double * r , int ldr , const int * ipvt , const double * di
 **Форма вызова [`lmpar`](../math.lm2#L2612):**
 
 ```lm2
-math\fit\cminpack\lmpar(input_n input_r input_ldr input_ipvt input_diag input_qtb input_delta input_par input_x input_sdiag input_wa1 input_wa2)
+math.fit\cminpack\lmpar(input_n input_r input_ldr input_ipvt input_diag input_qtb input_delta input_par input_x input_sdiag input_wa1 input_wa2)
 ```
 
 **Реализация C:** [lmpar.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Flmpar.c&lang=ru#line-11)
@@ -801,7 +801,7 @@ int lmstr ( cminpack_funcderstr_mn fcnderstr_mn , void * p , int m , int n , dou
 **Форма вызова [`lmstr`](../math.lm2#L2404):**
 
 ```lm2
-math\fit\cminpack\lmstr(input_fcnderstr_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_ftol input_xtol input_gtol input_maxfev input_diag input_mode input_factor input_nprint input_nfev input_njev input_ipvt input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
+math.fit\cminpack\lmstr(input_fcnderstr_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_ftol input_xtol input_gtol input_maxfev input_diag input_mode input_factor input_nprint input_nfev input_njev input_ipvt input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
 ```
 
 Источник: [cminpack.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-302) · [LMX adapter: math.lm2:2363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2363)
@@ -840,7 +840,7 @@ int lmstr1 ( cminpack_funcderstr_mn fcnderstr_mn , void * p , int m , int n , do
 **Форма вызова [`lmstr1`](../math.lm2#L2358):**
 
 ```lm2
-math\fit\cminpack\lmstr1(input_fcnderstr_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_tol input_ipvt input_wa input_lwa)
+math.fit\cminpack\lmstr1(input_fcnderstr_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_tol input_ipvt input_wa input_lwa)
 ```
 
 Источник: [cminpack.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-294) · [LMX adapter: math.lm2:2333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2333)
@@ -870,7 +870,7 @@ void qform ( int m , int n , double * q , int ldq , double * wa )
 **Форма вызова [`qform`](../math.lm2#L2564):**
 
 ```lm2
-math\fit\cminpack\qform(input_m input_n input_q input_ldq input_wa)
+math.fit\cminpack\qform(input_m input_n input_q input_ldq input_wa)
 ```
 
 **Реализация C:** [qform.c:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fqform.c&lang=ru#line-10)
@@ -907,7 +907,7 @@ void qrfac ( int m , int n , double * a , int lda , int pivot , int * ipvt , int
 **Форма вызова [`qrfac`](../math.lm2#L2548):**
 
 ```lm2
-math\fit\cminpack\qrfac(input_m input_n input_a input_lda input_pivot input_ipvt input_lipvt input_rdiag input_acnorm input_wa)
+math.fit\cminpack\qrfac(input_m input_n input_a input_lda input_pivot input_ipvt input_lipvt input_rdiag input_acnorm input_wa)
 ```
 
 **Реализация C:** [qrfac.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fqrfac.c&lang=ru#line-12)
@@ -943,7 +943,7 @@ void qrsolv ( int n , double * r , int ldr , const int * ipvt , const double * d
 **Форма вызова [`qrsolv`](../math.lm2#L2635):**
 
 ```lm2
-math\fit\cminpack\qrsolv(input_n input_r input_ldr input_ipvt input_diag input_qtb input_x input_sdiag input_wa)
+math.fit\cminpack\qrsolv(input_n input_r input_ldr input_ipvt input_diag input_qtb input_x input_sdiag input_wa)
 ```
 
 **Реализация C:** [qrsolv.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fqrsolv.c&lang=ru#line-6)
@@ -976,7 +976,7 @@ void r1mpyq ( int m , int n , double * a , int lda , const double * v , const do
 **Форма вызова [`r1mpyq`](../math.lm2#L2504):**
 
 ```lm2
-math\fit\cminpack\r1mpyq(input_m input_n input_a input_lda input_v input_w)
+math.fit\cminpack\r1mpyq(input_m input_n input_a input_lda input_v input_w)
 ```
 
 **Реализация C:** [r1mpyq.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fr1mpyq.c&lang=ru#line-11)
@@ -1011,7 +1011,7 @@ void r1updt ( int m , int n , double * s , int ls , const double * u , double * 
 **Форма вызова [`r1updt`](../math.lm2#L2525):**
 
 ```lm2
-math\fit\cminpack\r1updt(input_m input_n input_s input_ls input_u input_v input_w input_sing)
+math.fit\cminpack\r1updt(input_m input_n input_s input_ls input_u input_v input_w input_sing)
 ```
 
 **Реализация C:** [r1updt.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fr1updt.c&lang=ru#line-11)
@@ -1046,7 +1046,7 @@ void rwupdt ( int n , double * r , int ldr , const double * w , double * b , dou
 **Форма вызова [`rwupdt`](../math.lm2#L2584):**
 
 ```lm2
-math\fit\cminpack\rwupdt(input_n input_r input_ldr input_w input_b input_alpha input_cos input_sin)
+math.fit\cminpack\rwupdt(input_n input_r input_ldr input_w input_b input_alpha input_cos input_sin)
 ```
 
 **Реализация C:** [rwupdt.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Frwupdt.c&lang=ru#line-11)

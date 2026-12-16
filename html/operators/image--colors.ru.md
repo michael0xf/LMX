@@ -43,7 +43,7 @@ Red:
 | `colors`, `firstcolor`, `ncolors` | Массив цветов, первый изменяемый индекс и число записываемых цветов. |
 | `r`, `g`, `b`, `a` | Цвет или его компоненты. Отдельные каналы и упакованный цвет передаются в представлении, указанном в сигнатуре метода. |
 
-- [`image\CreatePalette`](../../docs/core_catalog/bindings/image.lm2#L71903)
+- [`image.CreatePalette`](../../docs/core_catalog/bindings/image.lm2#L71903)
 
   Создайте structure палитры с указанным количеством записей цвета.
 
@@ -52,7 +52,7 @@ Red:
   **Форма вызова [`SDL_CreatePalette`](../../docs/core_catalog/bindings/image.lm2#L71903):**
 
   ```lm2
-  image\sdl\CreatePalette(input_ncolors)
+  image.sdl\CreatePalette(input_ncolors)
   ```
 
   <details>
@@ -80,7 +80,7 @@ Red:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`image\CreateSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L73116)
+- [`image.CreateSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L73116)
 
   Создайте палитру и свяжите ее с поверхностью.
 
@@ -89,7 +89,7 @@ Red:
   **Форма вызова [`SDL_CreateSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L73116):**
 
   ```lm2
-  image\sdl\CreateSurfacePalette(input_surface)
+  image.sdl\CreateSurfacePalette(input_surface)
   ```
 
   <details>
@@ -119,14 +119,14 @@ Red:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\DestroyPalette`](../../docs/core_catalog/bindings/image.lm2#L73026)
+- [`image.DestroyPalette`](../../docs/core_catalog/bindings/image.lm2#L73026)
 
   Освободите палитру, созданную с помощью SDL_CreatePalette().
 
   **Форма вызова [`SDL_DestroyPalette`](../../docs/core_catalog/bindings/image.lm2#L73026):**
 
   ```lm2
-  image\sdl\DestroyPalette(input_palette)
+  image.sdl\DestroyPalette(input_palette)
   ```
 
   <details>
@@ -150,7 +150,7 @@ Red:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`image\GetSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L73123)
+- [`image.GetSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L73123)
 
   Получите палитру, используемую поверхностью.
 
@@ -159,7 +159,7 @@ Red:
   **Форма вызова [`SDL_GetSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L73123):**
 
   ```lm2
-  image\sdl\GetSurfacePalette(input_surface)
+  image.sdl\GetSurfacePalette(input_surface)
   ```
 
   <details>
@@ -183,7 +183,7 @@ Red:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\SetPaletteColors`](../../docs/core_catalog/bindings/image.lm2#L72146)
+- [`image.SetPaletteColors`](../../docs/core_catalog/bindings/image.lm2#L72146)
 
   Установите диапазон цветов в палитре.
 
@@ -192,7 +192,7 @@ Red:
   **Форма вызова [`SDL_SetPaletteColors`](../../docs/core_catalog/bindings/image.lm2#L72146):**
 
   ```lm2
-  image\sdl\SetPaletteColors(input_palette input_colors input_firstcolor input_ncolors)
+  image.sdl\SetPaletteColors(input_palette input_colors input_firstcolor input_ncolors)
   ```
 
   <details>
@@ -214,7 +214,7 @@ Red:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`image\SetSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L72537)
+- [`image.SetSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L72537)
 
   Установите палитру, используемую поверхностью.
 
@@ -223,7 +223,7 @@ Red:
   **Форма вызова [`SDL_SetSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L72537):**
 
   ```lm2
-  image\sdl\SetSurfacePalette(input_surface input_palette)
+  image.sdl\SetSurfacePalette(input_surface input_palette)
   ```
 
   <a id="worked-capi_eaf1c6c6cb2a0346"></a>
@@ -233,7 +233,7 @@ Red:
 
   ```lm2
   matches :int 0
-  flag :native_bool image\sdl\SetSurfacePalette(surface palette)
+  flag :native_bool image.sdl\SetSurfacePalette(surface palette)
   if: flag
       matches += 1
   ```
@@ -266,14 +266,14 @@ Red:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\cp_depallete_indexed_image`](../../docs/core_catalog/bindings/image.lm2#L2423)
+- [`image.cp_depallete_indexed_image`](../../docs/core_catalog/bindings/image.lm2#L2423)
 
   конвертирует изображение из палитры в стандартное изображение RGBA, бесплатно вызывая cp_image_t::pix после завершения
 
   **Форма вызова [`cp_depallete_indexed_image`](../../docs/core_catalog/bindings/image.lm2#L2423):**
 
   ```lm2
-  image\cute_png\cp_depallete_indexed_image(input_img)
+  image.cute_png\cp_depallete_indexed_image(input_img)
   ```
 
   **Реализация в заголовке:** [cute_png.h:1551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1551) · [LMX adapter: image.lm2:2417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2417)
@@ -286,14 +286,14 @@ Red:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\lodepng_has_palette_alpha`](../../docs/core_catalog/bindings/image.lm2#L69672)
+- [`image.lodepng_has_palette_alpha`](../../docs/core_catalog/bindings/image.lm2#L69672)
 
   возвращает true только в том случае, если существует палитра и в палитре есть значение с альфа < 255. Просматривает палитру, чтобы проверить это.
 
   **Форма вызова [`lodepng_has_palette_alpha`](../../docs/core_catalog/bindings/image.lm2#L69672):**
 
   ```lm2
-  image\lodepng\lodepng_has_palette_alpha(input_info)
+  image.lodepng\lodepng_has_palette_alpha(input_info)
   ```
 
   **Реализация C в исходном .cpp:** [lodepng.cpp:3071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3071)
@@ -306,14 +306,14 @@ Red:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\lodepng_is_palette_type`](../../docs/core_catalog/bindings/image.lm2#L69690)
+- [`image.lodepng_is_palette_type`](../../docs/core_catalog/bindings/image.lm2#L69690)
 
   у него есть палитра? (только цветотип 3)
 
   **Форма вызова [`lodepng_is_palette_type`](../../docs/core_catalog/bindings/image.lm2#L69690):**
 
   ```lm2
-  image\lodepng\lodepng_is_palette_type(input_info)
+  image.lodepng\lodepng_is_palette_type(input_info)
   ```
 
   **Реализация C в исходном .cpp:** [lodepng.cpp:3067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3067)
@@ -326,14 +326,14 @@ Red:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\lodepng_palette_add`](../../docs/core_catalog/bindings/image.lm2#L68992)
+- [`image.lodepng_palette_add`](../../docs/core_catalog/bindings/image.lm2#L68992)
 
   добавить цвет 1 в палитру
 
   **Форма вызова [`lodepng_palette_add`](../../docs/core_catalog/bindings/image.lm2#L68992):**
 
   ```lm2
-  image\lodepng\lodepng_palette_add(input_info input_r input_g input_b input_a)
+  image.lodepng\lodepng_palette_add(input_info input_r input_g input_b input_a)
   ```
 
   **Реализация C в исходном .cpp:** [lodepng.cpp:3033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3033)
@@ -346,12 +346,12 @@ Red:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\lodepng_palette_clear`](../../docs/core_catalog/bindings/image.lm2#L69537)
+- [`image.lodepng_palette_clear`](../../docs/core_catalog/bindings/image.lm2#L69537)
 
   **Форма вызова [`lodepng_palette_clear`](../../docs/core_catalog/bindings/image.lm2#L69537):**
 
   ```lm2
-  image\lodepng\lodepng_palette_clear(input_info)
+  image.lodepng\lodepng_palette_clear(input_info)
   ```
 
   **Реализация C в исходном .cpp:** [lodepng.cpp:3027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3027)
@@ -376,7 +376,7 @@ Red:
 | `info`, `color`, `source`, `dest` | Описание цветового режима; source/dest задают исходное и целевое описание при копировании. |
 | `w`, `h` | Ширина и высота в пикселях. Для преобразования отдельно задаются размеры входного и выходного изображения. |
 
-- [`image\GetMasksForPixelFormat`](../../docs/core_catalog/bindings/image.lm2#L71922)
+- [`image.GetMasksForPixelFormat`](../../docs/core_catalog/bindings/image.lm2#L71922)
 
   Преобразуйте один из перечисленных format пикселей в значение bpp и mask RGBA.
 
@@ -385,7 +385,7 @@ Red:
   **Форма вызова [`SDL_GetMasksForPixelFormat`](../../docs/core_catalog/bindings/image.lm2#L71922):**
 
   ```lm2
-  image\sdl\GetMasksForPixelFormat(input_format input_bpp input_Rmask input_Gmask input_Bmask input_Amask)
+  image.sdl\GetMasksForPixelFormat(input_format input_bpp input_Rmask input_Gmask input_Bmask input_Amask)
   ```
 
   <details>
@@ -409,7 +409,7 @@ Red:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\GetPixelFormatDetails`](../../docs/core_catalog/bindings/image.lm2#L71864)
+- [`image.GetPixelFormatDetails`](../../docs/core_catalog/bindings/image.lm2#L71864)
 
   Создайте structure SDL_PixelFormatDetails, соответствующую format пикселей.
 
@@ -418,7 +418,7 @@ Red:
   **Форма вызова [`SDL_GetPixelFormatDetails`](../../docs/core_catalog/bindings/image.lm2#L71864):**
 
   ```lm2
-  image\sdl\GetPixelFormatDetails(input_format)
+  image.sdl\GetPixelFormatDetails(input_format)
   ```
 
   <details>
@@ -442,7 +442,7 @@ Red:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\GetPixelFormatForMasks`](../../docs/core_catalog/bindings/image.lm2#L71977)
+- [`image.GetPixelFormatForMasks`](../../docs/core_catalog/bindings/image.lm2#L71977)
 
   Преобразуйте значение bpp и mask RGBA в перечислимый format пикселей.
 
@@ -451,7 +451,7 @@ Red:
   **Форма вызова [`SDL_GetPixelFormatForMasks`](../../docs/core_catalog/bindings/image.lm2#L71977):**
 
   ```lm2
-  image\sdl\GetPixelFormatForMasks(input_bpp input_Rmask input_Gmask input_Bmask input_Amask)
+  image.sdl\GetPixelFormatForMasks(input_bpp input_Rmask input_Gmask input_Bmask input_Amask)
   ```
 
   <details>
@@ -477,7 +477,7 @@ Red:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\GetPixelFormatName`](../../docs/core_catalog/bindings/image.lm2#L71852)
+- [`image.GetPixelFormatName`](../../docs/core_catalog/bindings/image.lm2#L71852)
 
   Получите удобочитаемое имя format пикселей.
 
@@ -486,7 +486,7 @@ Red:
   **Форма вызова [`SDL_GetPixelFormatName`](../../docs/core_catalog/bindings/image.lm2#L71852):**
 
   ```lm2
-  image\sdl\GetPixelFormatName(input_format)
+  image.sdl\GetPixelFormatName(input_format)
   ```
 
   <a id="worked-capi_008137ac04619b58"></a>
@@ -498,8 +498,8 @@ Red:
   PixelLabel:
       return: const: @char
       run:
-          format :image\sdl\SDL_PixelFormat 0x17101803
-          return: image\sdl\GetPixelFormatName(format)
+          format :image.sdl\SDL_PixelFormat 0x17101803
+          return: image.sdl\GetPixelFormatName(format)
   ```
 
   Код соответствует SDL_PIXELFORMAT_RGB24. Альфа-канала в этом формате нет.
@@ -523,12 +523,12 @@ Red:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\lodepng_color_mode_cleanup`](../../docs/core_catalog/bindings/image.lm2#L69526)
+- [`image.lodepng_color_mode_cleanup`](../../docs/core_catalog/bindings/image.lm2#L69526)
 
   **Форма вызова [`lodepng_color_mode_cleanup`](../../docs/core_catalog/bindings/image.lm2#L69526):**
 
   ```lm2
-  image\lodepng\lodepng_color_mode_cleanup(input_info)
+  image.lodepng\lodepng_color_mode_cleanup(input_info)
   ```
 
   **Реализация C в исходном .cpp:** [lodepng.cpp:2979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2979)
@@ -541,14 +541,14 @@ Red:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\lodepng_color_mode_copy`](../../docs/core_catalog/bindings/image.lm2#L68976)
+- [`image.lodepng_color_mode_copy`](../../docs/core_catalog/bindings/image.lm2#L68976)
 
   return value — это error code (0 означает отсутствие ошибки)
 
   **Форма вызова [`lodepng_color_mode_copy`](../../docs/core_catalog/bindings/image.lm2#L68976):**
 
   ```lm2
-  image\lodepng\lodepng_color_mode_copy(input_dest input_source)
+  image.lodepng\lodepng_color_mode_copy(input_dest input_source)
   ```
 
   **Реализация C в исходном .cpp:** [lodepng.cpp:2983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2983)
@@ -561,14 +561,14 @@ Red:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\lodepng_color_mode_init`](../../docs/core_catalog/bindings/image.lm2#L69532)
+- [`image.lodepng_color_mode_init`](../../docs/core_catalog/bindings/image.lm2#L69532)
 
   function инициализации, очистки и копирования для использования с этой структурой
 
   **Форма вызова [`lodepng_color_mode_init`](../../docs/core_catalog/bindings/image.lm2#L69532):**
 
   ```lm2
-  image\lodepng\lodepng_color_mode_init(input_info)
+  image.lodepng\lodepng_color_mode_init(input_info)
   ```
 
   **Реализация C в исходном .cpp:** [lodepng.cpp:2952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2952)
@@ -581,14 +581,14 @@ Red:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\lodepng_color_mode_make`](../../docs/core_catalog/bindings/image.lm2#L68849)
+- [`image.lodepng_color_mode_make`](../../docs/core_catalog/bindings/image.lm2#L68849)
 
   Создает временный LodePNGColorMode, который не требует очистки (без палитры).
 
   **Форма вызова [`lodepng_color_mode_make`](../../docs/core_catalog/bindings/image.lm2#L68849):**
 
   ```lm2
-  image\lodepng\lodepng_color_mode_make(input_colortype input_bitdepth)
+  image.lodepng\lodepng_color_mode_make(input_colortype input_bitdepth)
   ```
 
   **Реализация C в исходном .cpp:** [lodepng.cpp:2994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2994)
@@ -601,14 +601,14 @@ Red:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\lodepng_get_bpp`](../../docs/core_catalog/bindings/image.lm2#L69658)
+- [`image.lodepng_get_bpp`](../../docs/core_catalog/bindings/image.lm2#L69658)
 
   получить общее количество bit на пиксель на основе типа цвета и глубины цвета в структуре
 
   **Форма вызова [`lodepng_get_bpp`](../../docs/core_catalog/bindings/image.lm2#L69658):**
 
   ```lm2
-  image\lodepng\lodepng_get_bpp(input_info)
+  image.lodepng\lodepng_get_bpp(input_info)
   ```
 
   **Реализация C в исходном .cpp:** [lodepng.cpp:3051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3051)
@@ -621,14 +621,14 @@ Red:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\lodepng_get_channels`](../../docs/core_catalog/bindings/image.lm2#L69665)
+- [`image.lodepng_get_channels`](../../docs/core_catalog/bindings/image.lm2#L69665)
 
   получить количество используемых цветовых каналов на основе типа цвета в структуре. Если используется палитра, она считается каналом 1.
 
   **Форма вызова [`lodepng_get_channels`](../../docs/core_catalog/bindings/image.lm2#L69665):**
 
   ```lm2
-  image\lodepng\lodepng_get_channels(input_info)
+  image.lodepng\lodepng_get_channels(input_info)
   ```
 
   **Реализация C в исходном .cpp:** [lodepng.cpp:3055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3055)
@@ -641,14 +641,14 @@ Red:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\lodepng_get_raw_size`](../../docs/core_catalog/bindings/image.lm2#L69517)
+- [`image.lodepng_get_raw_size`](../../docs/core_catalog/bindings/image.lm2#L69517)
 
   Возвращает размер в byte buffer необработанного изображения с заданной шириной, высотой и цветовым режимом.
 
   **Форма вызова [`lodepng_get_raw_size`](../../docs/core_catalog/bindings/image.lm2#L69517):**
 
   ```lm2
-  image\lodepng\lodepng_get_raw_size(input_w input_h input_color)
+  image.lodepng\lodepng_get_raw_size(input_w input_h input_color)
   ```
 
   **Реализация C в исходном .cpp:** [lodepng.cpp:3091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3091)
@@ -668,10 +668,10 @@ Red:
 
 ```lm2
 PixelBits:
-    const: colorMode :@image\lodepng\LodePNGColorMode
+    const: colorMode :@image.lodepng\LodePNGColorMode
     return: uint
     run:
-        return: image\lodepng\lodepng_get_bpp(colorMode)
+        return: image.lodepng\lodepng_get_bpp(colorMode)
 ```
 
 Один пиксель требует 32 бита. Это четыре байта данных до сжатия.
@@ -701,7 +701,7 @@ PixelBits:
 | `rawSize`, `r_ptr`, `g_ptr`, `b_ptr`, `y_ptr`, `u_ptr`, `v_ptr`, `rgb_stride`, `rgb_step`, `y_stride`, `u_stride`, `v_stride`, `bufferlen` | Входная и выходная память. Плоскости RGB/YUV задаются отдельно; stride измеряет шаг строки, rgb_step — расстояние между соседними значениями одного канала. |
 | `pixelvalue`, `palette`, `gamma`, `linear`, `flag_true_if_should_convert` | Упакованный пиксель и палитра для извлечения компонентов либо коэффициенты и переключатель преобразования. |
 
-- [`image\ConvertPixels`](../../docs/core_catalog/bindings/image.lm2#L72051)
+- [`image.ConvertPixels`](../../docs/core_catalog/bindings/image.lm2#L72051)
 
   Скопируйте блок пикселей одного format в другой format.
 
@@ -710,7 +710,7 @@ PixelBits:
   **Форма вызова [`SDL_ConvertPixels`](../../docs/core_catalog/bindings/image.lm2#L72051):**
 
   ```lm2
-  image\sdl\ConvertPixels(input_width input_height input_src_format input_src input_src_pitch input_dst_format input_dst input_dst_pitch)
+  image.sdl\ConvertPixels(input_width input_height input_src_format input_src input_src_pitch input_dst_format input_dst input_dst_pitch)
   ```
 
   <details>
@@ -734,7 +734,7 @@ PixelBits:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\ConvertPixelsAndColorspace`](../../docs/core_catalog/bindings/image.lm2#L72026)
+- [`image.ConvertPixelsAndColorspace`](../../docs/core_catalog/bindings/image.lm2#L72026)
 
   Скопируйте блок пикселей одного format и цветового пространства в другой format и цветовое пространство.
 
@@ -743,7 +743,7 @@ PixelBits:
   **Форма вызова [`SDL_ConvertPixelsAndColorspace`](../../docs/core_catalog/bindings/image.lm2#L72026):**
 
   ```lm2
-  image\sdl\ConvertPixelsAndColorspace(input_width input_height input_src_format input_src_colorspace input_src_properties input_src input_src_pitch input_dst_format input_dst_colorspace input_dst_properties input_dst input_dst_pitch)
+  image.sdl\ConvertPixelsAndColorspace(input_width input_height input_src_format input_src_colorspace input_src_properties input_src input_src_pitch input_dst_format input_dst_colorspace input_dst_properties input_dst input_dst_pitch)
   ```
 
   <details>
@@ -767,7 +767,7 @@ PixelBits:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\ConvertSurface`](../../docs/core_catalog/bindings/image.lm2#L72203)
+- [`image.ConvertSurface`](../../docs/core_catalog/bindings/image.lm2#L72203)
 
   Скопируйте существующую поверхность на новую поверхность указанного format.
 
@@ -776,7 +776,7 @@ PixelBits:
   **Форма вызова [`SDL_ConvertSurface`](../../docs/core_catalog/bindings/image.lm2#L72203):**
 
   ```lm2
-  image\sdl\ConvertSurface(input_surface input_format)
+  image.sdl\ConvertSurface(input_surface input_format)
   ```
 
   <details>
@@ -807,7 +807,7 @@ PixelBits:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\ConvertSurfaceAndColorspace`](../../docs/core_catalog/bindings/image.lm2#L72224)
+- [`image.ConvertSurfaceAndColorspace`](../../docs/core_catalog/bindings/image.lm2#L72224)
 
   Скопируйте существующую поверхность на новую поверхность указанного format и цветового пространства.
 
@@ -816,7 +816,7 @@ PixelBits:
   **Форма вызова [`SDL_ConvertSurfaceAndColorspace`](../../docs/core_catalog/bindings/image.lm2#L72224):**
 
   ```lm2
-  image\sdl\ConvertSurfaceAndColorspace(input_surface input_format input_palette input_colorspace input_props)
+  image.sdl\ConvertSurfaceAndColorspace(input_surface input_format input_palette input_colorspace input_props)
   ```
 
   <details>
@@ -845,14 +845,14 @@ PixelBits:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\GetRGB`](../../docs/core_catalog/bindings/image.lm2#L71959)
+- [`image.GetRGB`](../../docs/core_catalog/bindings/image.lm2#L71959)
 
   Получите значения RGB из пикселя в указанном format.
 
   **Форма вызова [`SDL_GetRGB`](../../docs/core_catalog/bindings/image.lm2#L71959):**
 
   ```lm2
-  image\sdl\GetRGB(input_pixelvalue input_format input_palette input_r input_g input_b)
+  image.sdl\GetRGB(input_pixelvalue input_format input_palette input_r input_g input_b)
   ```
 
   <details>
@@ -881,14 +881,14 @@ PixelBits:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`image\GetRGBA`](../../docs/core_catalog/bindings/image.lm2#L71941)
+- [`image.GetRGBA`](../../docs/core_catalog/bindings/image.lm2#L71941)
 
   Получите значения RGBA из пикселя в указанном format.
 
   **Форма вызова [`SDL_GetRGBA`](../../docs/core_catalog/bindings/image.lm2#L71941):**
 
   ```lm2
-  image\sdl\GetRGBA(input_pixelvalue input_format input_palette input_r input_g input_b input_a)
+  image.sdl\GetRGBA(input_pixelvalue input_format input_palette input_r input_g input_b input_a)
   ```
 
   <details>
@@ -919,7 +919,7 @@ PixelBits:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`image\GetSurfaceAlphaMod`](../../docs/core_catalog/bindings/image.lm2#L72579)
+- [`image.GetSurfaceAlphaMod`](../../docs/core_catalog/bindings/image.lm2#L72579)
 
   Получите дополнительное значение альфа, используемое в операциях блитирования.
 
@@ -928,7 +928,7 @@ PixelBits:
   **Форма вызова [`SDL_GetSurfaceAlphaMod`](../../docs/core_catalog/bindings/image.lm2#L72579):**
 
   ```lm2
-  image\sdl\GetSurfaceAlphaMod(input_surface input_alpha)
+  image.sdl\GetSurfaceAlphaMod(input_surface input_alpha)
   ```
 
   <details>
@@ -953,7 +953,7 @@ PixelBits:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\MapRGB`](../../docs/core_catalog/bindings/image.lm2#L72912)
+- [`image.MapRGB`](../../docs/core_catalog/bindings/image.lm2#L72912)
 
   Сопоставьте тройку RGB со значением непрозрачного пикселя для данного format пикселей.
 
@@ -962,7 +962,7 @@ PixelBits:
   **Форма вызова [`SDL_MapRGB`](../../docs/core_catalog/bindings/image.lm2#L72912):**
 
   ```lm2
-  image\sdl\MapRGB(input_format input_palette input_r input_g input_b)
+  image.sdl\MapRGB(input_format input_palette input_r input_g input_b)
   ```
 
   <details>
@@ -999,7 +999,7 @@ PixelBits:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`image\MapRGBA`](../../docs/core_catalog/bindings/image.lm2#L72931)
+- [`image.MapRGBA`](../../docs/core_catalog/bindings/image.lm2#L72931)
 
   Сопоставьте четверку RGBA со значением пикселя для данного format пикселей.
 
@@ -1008,7 +1008,7 @@ PixelBits:
   **Форма вызова [`SDL_MapRGBA`](../../docs/core_catalog/bindings/image.lm2#L72931):**
 
   ```lm2
-  image\sdl\MapRGBA(input_format input_palette input_r input_g input_b input_a)
+  image.sdl\MapRGBA(input_format input_palette input_r input_g input_b input_a)
   ```
 
   <details>
@@ -1045,7 +1045,7 @@ PixelBits:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`image\MapSurfaceRGB`](../../docs/core_catalog/bindings/image.lm2#L72254)
+- [`image.MapSurfaceRGB`](../../docs/core_catalog/bindings/image.lm2#L72254)
 
   Сопоставьте тройку RGB со значением непрозрачного пикселя поверхности.
 
@@ -1054,7 +1054,7 @@ PixelBits:
   **Форма вызова [`SDL_MapSurfaceRGB`](../../docs/core_catalog/bindings/image.lm2#L72254):**
 
   ```lm2
-  image\sdl\MapSurfaceRGB(input_surface input_r input_g input_b)
+  image.sdl\MapSurfaceRGB(input_surface input_r input_g input_b)
   ```
 
   <details>
@@ -1086,7 +1086,7 @@ PixelBits:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\MapSurfaceRGBA`](../../docs/core_catalog/bindings/image.lm2#L72286)
+- [`image.MapSurfaceRGBA`](../../docs/core_catalog/bindings/image.lm2#L72286)
 
   Сопоставьте четверку RGBA со значением пикселя поверхности.
 
@@ -1095,7 +1095,7 @@ PixelBits:
   **Форма вызова [`SDL_MapSurfaceRGBA`](../../docs/core_catalog/bindings/image.lm2#L72286):**
 
   ```lm2
-  image\sdl\MapSurfaceRGBA(input_surface input_r input_g input_b input_a)
+  image.sdl\MapSurfaceRGBA(input_surface input_r input_g input_b input_a)
   ```
 
   <details>
@@ -1127,7 +1127,7 @@ PixelBits:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\PremultiplyAlpha`](../../docs/core_catalog/bindings/image.lm2#L72079)
+- [`image.PremultiplyAlpha`](../../docs/core_catalog/bindings/image.lm2#L72079)
 
   Предварительно умножьте альфу на блок пикселей.
 
@@ -1136,7 +1136,7 @@ PixelBits:
   **Форма вызова [`SDL_PremultiplyAlpha`](../../docs/core_catalog/bindings/image.lm2#L72079):**
 
   ```lm2
-  image\sdl\PremultiplyAlpha(input_width input_height input_src_format input_src input_src_pitch input_dst_format input_dst input_dst_pitch input_linear)
+  image.sdl\PremultiplyAlpha(input_width input_height input_src_format input_src input_src_pitch input_dst_format input_dst input_dst_pitch input_linear)
   ```
 
   <details>
@@ -1160,7 +1160,7 @@ PixelBits:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`image\PremultiplySurfaceAlpha`](../../docs/core_catalog/bindings/image.lm2#L72468)
+- [`image.PremultiplySurfaceAlpha`](../../docs/core_catalog/bindings/image.lm2#L72468)
 
   Предварительно умножьте альфу на поверхности.
 
@@ -1169,7 +1169,7 @@ PixelBits:
   **Форма вызова [`SDL_PremultiplySurfaceAlpha`](../../docs/core_catalog/bindings/image.lm2#L72468):**
 
   ```lm2
-  image\sdl\PremultiplySurfaceAlpha(input_surface input_linear)
+  image.sdl\PremultiplySurfaceAlpha(input_surface input_linear)
   ```
 
   <details>
@@ -1193,7 +1193,7 @@ PixelBits:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\SetSurfaceAlphaMod`](../../docs/core_catalog/bindings/image.lm2#L72238)
+- [`image.SetSurfaceAlphaMod`](../../docs/core_catalog/bindings/image.lm2#L72238)
 
   Установите дополнительное значение альфа, используемое в операциях копирования.
 
@@ -1202,7 +1202,7 @@ PixelBits:
   **Форма вызова [`SDL_SetSurfaceAlphaMod`](../../docs/core_catalog/bindings/image.lm2#L72238):**
 
   ```lm2
-  image\sdl\SetSurfaceAlphaMod(input_surface input_alpha)
+  image.sdl\SetSurfaceAlphaMod(input_surface input_alpha)
   ```
 
   <details>
@@ -1231,14 +1231,14 @@ PixelBits:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\SharpYuvComputeConversionMatrix`](../../docs/core_catalog/bindings/image.lm2#L67373)
+- [`image.SharpYuvComputeConversionMatrix`](../../docs/core_catalog/bindings/image.lm2#L67373)
 
   Заполняет 'matrix' для данного YUVColorSpace.
 
   **Форма вызова [`SharpYuvComputeConversionMatrix`](../../docs/core_catalog/bindings/image.lm2#L67373):**
 
   ```lm2
-  image\libwebp\SharpYuvComputeConversionMatrix(input_yuv_color_space input_matrix)
+  image.libwebp\SharpYuvComputeConversionMatrix(input_yuv_color_space input_matrix)
   ```
 
   **Реализация C:** [sharpyuv_csp.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsharpyuv%2Fsharpyuv_csp.c&lang=ru#line-22)
@@ -1251,14 +1251,14 @@ PixelBits:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\SharpYuvConvert`](../../docs/core_catalog/bindings/image.lm2#L66734)
+- [`image.SharpYuvConvert`](../../docs/core_catalog/bindings/image.lm2#L66734)
 
   Преобразует RGB в YUV420 с использованием алгоритма понижающей дискретизации, который минимизирует артефакты, вызванные субдискретизацией цветности. Это медленнее, чем стандартная понижающая дискретизация (усреднение значений 4 UV ). Предполагается, что изображение будет подвергнуто повышению дискретизации с использованием билинейного фильтра.
 
   **Форма вызова [`SharpYuvConvert`](../../docs/core_catalog/bindings/image.lm2#L66734):**
 
   ```lm2
-  image\libwebp\SharpYuvConvert(input_r_ptr input_g_ptr input_b_ptr input_rgb_step input_rgb_stride input_rgb_bit_depth input_y_ptr input_y_stride input_u_ptr input_u_stride input_v_ptr input_v_stride input_yuv_bit_depth input_width input_height input_yuv_matrix)
+  image.libwebp\SharpYuvConvert(input_r_ptr input_g_ptr input_b_ptr input_rgb_step input_rgb_stride input_rgb_bit_depth input_y_ptr input_y_stride input_u_ptr input_u_stride input_v_ptr input_v_stride input_yuv_bit_depth input_width input_height input_yuv_matrix)
   ```
 
   <details>
@@ -1284,12 +1284,12 @@ PixelBits:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\SharpYuvConvertWithOptions`](../../docs/core_catalog/bindings/image.lm2#L66770)
+- [`image.SharpYuvConvertWithOptions`](../../docs/core_catalog/bindings/image.lm2#L66770)
 
   **Форма вызова [`SharpYuvConvertWithOptions`](../../docs/core_catalog/bindings/image.lm2#L66770):**
 
   ```lm2
-  image\libwebp\SharpYuvConvertWithOptions(input_r_ptr input_g_ptr input_b_ptr input_rgb_step input_rgb_stride input_rgb_bit_depth input_y_ptr input_y_stride input_u_ptr input_u_stride input_v_ptr input_v_stride input_yuv_bit_depth input_width input_height input_options)
+  image.libwebp\SharpYuvConvertWithOptions(input_r_ptr input_g_ptr input_b_ptr input_rgb_step input_rgb_stride input_rgb_bit_depth input_y_ptr input_y_stride input_u_ptr input_u_stride input_v_ptr input_v_stride input_yuv_bit_depth input_width input_height input_options)
   ```
 
   **Реализация C:** [sharpyuv.c:510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsharpyuv%2Fsharpyuv.c&lang=ru#line-510)
@@ -1302,14 +1302,14 @@ PixelBits:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\SharpYuvGetConversionMatrix`](../../docs/core_catalog/bindings/image.lm2#L66187)
+- [`image.SharpYuvGetConversionMatrix`](../../docs/core_catalog/bindings/image.lm2#L66187)
 
   Возвращает pointer на матрицу для одного из предопределенных цветовых пространств.
 
   **Форма вызова [`SharpYuvGetConversionMatrix`](../../docs/core_catalog/bindings/image.lm2#L66187):**
 
   ```lm2
-  image\libwebp\SharpYuvGetConversionMatrix(input_matrix_type)
+  image.libwebp\SharpYuvGetConversionMatrix(input_matrix_type)
   ```
 
   <a id="worked-capi_5306b2a0a522c21d"></a>
@@ -1318,7 +1318,7 @@ PixelBits:
   Сохраним адрес, возвращённый `SharpYuvGetConversionMatrix`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: address :@image\libwebp\SharpYuvConversionMatrix image\libwebp\SharpYuvGetConversionMatrix(matrix_type)
+  const: address :@image.libwebp\SharpYuvConversionMatrix image.libwebp\SharpYuvGetConversionMatrix(matrix_type)
   hasAddress :int (address != 0)
   ```
 
@@ -1334,14 +1334,14 @@ PixelBits:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\SharpYuvGetVersion`](../../docs/core_catalog/bindings/image.lm2#L67947)
+- [`image.SharpYuvGetVersion`](../../docs/core_catalog/bindings/image.lm2#L67947)
 
   Возвращает номер версии библиотеки, упакованный в шестнадцатеричном формате. См. SHARPYUV_VERSION.
 
   **Форма вызова [`SharpYuvGetVersion`](../../docs/core_catalog/bindings/image.lm2#L67947):**
 
   ```lm2
-  image\libwebp\SharpYuvGetVersion()
+  image.libwebp\SharpYuvGetVersion()
   ```
 
   **Реализация C:** [sharpyuv.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsharpyuv%2Fsharpyuv.c&lang=ru#line-29)
@@ -1354,14 +1354,14 @@ PixelBits:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\SharpYuvOptionsInit`](../../docs/core_catalog/bindings/image.lm2#L67389)
+- [`image.SharpYuvOptionsInit`](../../docs/core_catalog/bindings/image.lm2#L67389)
 
   Всегда следует вызывать для инициализации новой structure SharpYuvOptions перед изменением. Перед использованием object 'options' необходимо, чтобы функция SharpYuvOptionsInit() завершилась успешно.
 
   **Форма вызова [`SharpYuvOptionsInit`](../../docs/core_catalog/bindings/image.lm2#L67389):**
 
   ```lm2
-  image\libwebp\SharpYuvOptionsInit(input_yuv_matrix input_options)
+  image.libwebp\SharpYuvOptionsInit(input_yuv_matrix input_options)
   ```
 
   **Реализация в заголовке:** [sharpyuv.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsharpyuv%2Fsharpyuv.h&lang=ru#line-163) · [LMX adapter: image.lm2:67378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-67378)
@@ -1374,14 +1374,14 @@ PixelBits:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\SharpYuvOptionsInitInternal`](../../docs/core_catalog/bindings/image.lm2#L67405)
+- [`image.SharpYuvOptionsInitInternal`](../../docs/core_catalog/bindings/image.lm2#L67405)
 
   Внутренняя, с проверкой версии, точка входа
 
   **Форма вызова [`SharpYuvOptionsInitInternal`](../../docs/core_catalog/bindings/image.lm2#L67405):**
 
   ```lm2
-  image\libwebp\SharpYuvOptionsInitInternal(input_arg1 input_arg2 input_arg3)
+  image.libwebp\SharpYuvOptionsInitInternal(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [sharpyuv.c:495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsharpyuv%2Fsharpyuv.c&lang=ru#line-495)
@@ -1394,14 +1394,14 @@ PixelBits:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\cp_premultiply`](../../docs/core_catalog/bindings/image.lm2#L2412)
+- [`image.cp_premultiply`](../../docs/core_catalog/bindings/image.lm2#L2412)
 
   Предварительно обработайте пиксели, чтобы преобразовать данные изображения в предварительно умноженный альфа-format. Ресурс: http://www.essentialmath.com/GDC2015/VanVerth_Jim_DoingMathwRGB.pdf
 
   **Форма вызова [`cp_premultiply`](../../docs/core_catalog/bindings/image.lm2#L2412):**
 
   ```lm2
-  image\cute_png\cp_premultiply(input_img)
+  image.cute_png\cp_premultiply(input_img)
   ```
 
   **Реализация в заголовке:** [cute_png.h:1654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1654) · [LMX adapter: image.lm2:2396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2396)
@@ -1414,14 +1414,14 @@ PixelBits:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\lodepng_can_have_alpha`](../../docs/core_catalog/bindings/image.lm2#L69652)
+- [`image.lodepng_can_have_alpha`](../../docs/core_catalog/bindings/image.lm2#L69652)
 
   Проверьте, указывает ли данная информация о цвете на возможность наличия непрозрачных пикселей в изображении PNG. Возвращает true, если изображение может иметь полупрозрачные или невидимые пиксели (оно все равно будет непрозрачным, если такие пиксели не используются). Возвращает false, если изображение может иметь только непрозрачные пиксели. Более подробно, он возвращает true только в том случае, если это type цвета с альфа-каналом или палитра с непрозрачными значениями, или если "key_defined" имеет значение true.
 
   **Форма вызова [`lodepng_can_have_alpha`](../../docs/core_catalog/bindings/image.lm2#L69652):**
 
   ```lm2
-  image\lodepng\lodepng_can_have_alpha(input_info)
+  image.lodepng\lodepng_can_have_alpha(input_info)
   ```
 
   **Реализация C в исходном .cpp:** [lodepng.cpp:3079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3079)
@@ -1434,14 +1434,14 @@ PixelBits:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\lodepng_convert`](../../docs/core_catalog/bindings/image.lm2#L69452)
+- [`image.lodepng_convert`](../../docs/core_catalog/bindings/image.lm2#L69452)
 
   Преобразует необработанный buffer из одного type цвета в другой type цвета на основе структур LodePNGColorMode для описания type входного и выходного цвета. См. справочное руководство в конце этого заголовочного файла, чтобы узнать, какие преобразования цветов поддерживаются. return value = error code LodePNG (0, если все прошло нормально, ошибка, если преобразование не поддерживается). Выходной buffer должен иметь размер (w * h * bpp + 7) / 8, , где bpp — это количество bit на пиксель выходного цветового type (lodepng_get_bpp).
 
   **Форма вызова [`lodepng_convert`](../../docs/core_catalog/bindings/image.lm2#L69452):**
 
   ```lm2
-  image\lodepng\lodepng_convert(input_out input_in input_mode_out input_mode_in input_w input_h)
+  image.lodepng\lodepng_convert(input_out input_in input_mode_out input_mode_in input_w input_h)
   ```
 
   <details>
@@ -1463,14 +1463,14 @@ PixelBits:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\lodepng_is_alpha_type`](../../docs/core_catalog/bindings/image.lm2#L69678)
+- [`image.lodepng_is_alpha_type`](../../docs/core_catalog/bindings/image.lm2#L69678)
 
   у него есть альфа-канал? (только цветотип 2 или 6)
 
   **Форма вызова [`lodepng_is_alpha_type`](../../docs/core_catalog/bindings/image.lm2#L69678):**
 
   ```lm2
-  image\lodepng\lodepng_is_alpha_type(input_info)
+  image.lodepng\lodepng_is_alpha_type(input_info)
   ```
 
   **Реализация C в исходном .cpp:** [lodepng.cpp:3063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3063)
@@ -1483,14 +1483,14 @@ PixelBits:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbi_convert_iphone_png_to_rgb`](../../docs/core_catalog/bindings/image.lm2#L73923)
+- [`image.stbi_convert_iphone_png_to_rgb`](../../docs/core_catalog/bindings/image.lm2#L73923)
 
   указать, следует ли нам обрабатывать изображения iPhone обратно в канонический format или просто передавать их через "as-is"
 
   **Форма вызова [`stbi_convert_iphone_png_to_rgb`](../../docs/core_catalog/bindings/image.lm2#L73923):**
 
   ```lm2
-  image\stb\stbi_convert_iphone_png_to_rgb(input_flag_true_if_should_convert)
+  image.stb\stbi_convert_iphone_png_to_rgb(input_flag_true_if_should_convert)
   ```
 
   **Реализация в заголовке:** [stb_image.h:5082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-5082) · [LMX adapter: image.lm2:73918](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73918)
@@ -1503,12 +1503,12 @@ PixelBits:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbi_convert_wchar_to_utf8`](../../docs/core_catalog/bindings/image.lm2#L74884)
+- [`image.stbi_convert_wchar_to_utf8`](../../docs/core_catalog/bindings/image.lm2#L74884)
 
   **Форма вызова [`stbi_convert_wchar_to_utf8`](../../docs/core_catalog/bindings/image.lm2#L74884):**
 
   ```lm2
-  image\stb\stbi_convert_wchar_to_utf8(input_buffer input_bufferlen input_input)
+  image.stb\stbi_convert_wchar_to_utf8(input_buffer input_bufferlen input_input)
   ```
 
   **Реализация в заголовке:** [stb_image.h:1389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1389) · [LMX adapter: image.lm2:74875](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74875)
@@ -1521,12 +1521,12 @@ PixelBits:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbi_hdr_to_ldr_gamma`](../../docs/core_catalog/bindings/image.lm2#L73895)
+- [`image.stbi_hdr_to_ldr_gamma`](../../docs/core_catalog/bindings/image.lm2#L73895)
 
   **Форма вызова [`stbi_hdr_to_ldr_gamma`](../../docs/core_catalog/bindings/image.lm2#L73895):**
 
   ```lm2
-  image\stb\stbi_hdr_to_ldr_gamma(input_gamma)
+  image.stb\stbi_hdr_to_ldr_gamma(input_gamma)
   ```
 
   **Реализация в заголовке:** [stb_image.h:1644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1644) · [LMX adapter: image.lm2:73891](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73891)
@@ -1539,12 +1539,12 @@ PixelBits:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbi_ldr_to_hdr_gamma`](../../docs/core_catalog/bindings/image.lm2#L73900)
+- [`image.stbi_ldr_to_hdr_gamma`](../../docs/core_catalog/bindings/image.lm2#L73900)
 
   **Форма вызова [`stbi_ldr_to_hdr_gamma`](../../docs/core_catalog/bindings/image.lm2#L73900):**
 
   ```lm2
-  image\stb\stbi_ldr_to_hdr_gamma(input_gamma)
+  image.stb\stbi_ldr_to_hdr_gamma(input_gamma)
   ```
 
   **Реализация в заголовке:** [stb_image.h:1638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1638) · [LMX adapter: image.lm2:73891](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73891)
@@ -1557,14 +1557,14 @@ PixelBits:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\stbvox_get_fragment_shader_alpha_only`](../../docs/core_catalog/bindings/image.lm2#L76029)
+- [`image.stbvox_get_fragment_shader_alpha_only`](../../docs/core_catalog/bindings/image.lm2#L76029)
 
   Возвращает фрагментный shader (в настоящее время только для GLSL). Вы можете переопределить расчеты освещения и запотевания, добавив данные в конец этих расчетов; дополнительную информацию см. в документации #define.
 
   **Форма вызова [`stbvox_get_fragment_shader_alpha_only`](../../docs/core_catalog/bindings/image.lm2#L76029):**
 
   ```lm2
-  image\stb\stbvox_get_fragment_shader_alpha_only()
+  image.stb\stbvox_get_fragment_shader_alpha_only()
   ```
 
   **Реализация в заголовке:** [stb_voxel_render.h:1981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-1981) · [LMX adapter: image.lm2:76016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76016)
@@ -1577,14 +1577,14 @@ PixelBits:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\tpng_get_rgba`](../../docs/core_catalog/bindings/image.lm2#L79793)
+- [`image.tpng_get_rgba`](../../docs/core_catalog/bindings/image.lm2#L79793)
 
   Возвращает buffer необработанных данных, содержащий 32-битный buffer данных RGBA. Должно быть освобождено.
 
   **Форма вызова [`tpng_get_rgba`](../../docs/core_catalog/bindings/image.lm2#L79793):**
 
   ```lm2
-  image\tpng\tpng_get_rgba(input_rawData input_rawSize input_w input_h)
+  image.tpng\tpng_get_rgba(input_rawData input_rawSize input_w input_h)
   ```
 
   **Реализация C:** [tpng.c:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftpng%2Ftpng.c&lang=ru#line-262)
@@ -1614,7 +1614,7 @@ PixelBits:
               width := 0
               height := 0
           expected :[]uchar [255 0 0 255 0 255 0 128]
-          rgba :@uchar image\tpng\tpng_get_rgba(@(SystemsFixtures\png[0]) length(SystemsFixtures\png) @width @height)
+          rgba :@uchar image.tpng\tpng_get_rgba(@(SystemsFixtures\png[0]) length(SystemsFixtures\png) @width @height)
           Standard\assert(rgba != 0 && width = 2 && height = 1)
           Standard\assert(Standard\memcmp(rgba @expected[0] 8) = 0)
           Standard\free(rgba)
@@ -1626,12 +1626,12 @@ PixelBits:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tpng_rgba.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tpng_rgba.lm3&lang=ru&ref=main#line-1)
 
-- [`image\stbi_convert_iphone_png_to_rgb_thread`](../../docs/core_catalog/bindings/image.lm2#L73928)
+- [`image.stbi_convert_iphone_png_to_rgb_thread`](../../docs/core_catalog/bindings/image.lm2#L73928)
 
   **Форма вызова [`stbi_convert_iphone_png_to_rgb_thread`](../../docs/core_catalog/bindings/image.lm2#L73928):**
 
   ```lm2
-  image\stb\stbi_convert_iphone_png_to_rgb_thread(input_flag_true_if_should_convert)
+  image.stb\stbi_convert_iphone_png_to_rgb_thread(input_flag_true_if_should_convert)
   ```
 
   **Реализация в заголовке:** [stb_image.h:5100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-5100) · [LMX adapter: image.lm2:73918](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73918)
@@ -1656,7 +1656,7 @@ TryPng:
     return: @uint8_t
     run:
         size :uint32_t 8
-        return: image\tpng\tpng_get_rgba(signature size width height)
+        return: image.tpng\tpng_get_rgba(signature size width height)
 ```
 
 Декодер вернёт пустой указатель и обнулит оба поля. Так размеры предыдущего изображения не попадут в результат.
@@ -1679,7 +1679,7 @@ TryPng:
 | `key`, `enabled` | Цветовой ключ и его включение: пиксели выбранного цвета исключаются при переносе. |
 | `colorspace` | Идентификатор цветового пространства поверхности. |
 
-- [`image\GetSurfaceColorKey`](../../docs/core_catalog/bindings/image.lm2#L72565)
+- [`image.GetSurfaceColorKey`](../../docs/core_catalog/bindings/image.lm2#L72565)
 
   Получите ключ цвета (прозрачный пиксель) для поверхности.
 
@@ -1688,7 +1688,7 @@ TryPng:
   **Форма вызова [`SDL_GetSurfaceColorKey`](../../docs/core_catalog/bindings/image.lm2#L72565):**
 
   ```lm2
-  image\sdl\GetSurfaceColorKey(input_surface input_key)
+  image.sdl\GetSurfaceColorKey(input_surface input_key)
   ```
 
   <details>
@@ -1717,7 +1717,7 @@ TryPng:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\GetSurfaceColorMod`](../../docs/core_catalog/bindings/image.lm2#L72595)
+- [`image.GetSurfaceColorMod`](../../docs/core_catalog/bindings/image.lm2#L72595)
 
   Получите дополнительное значение цвета, умноженное на операции блитирования.
 
@@ -1726,7 +1726,7 @@ TryPng:
   **Форма вызова [`SDL_GetSurfaceColorMod`](../../docs/core_catalog/bindings/image.lm2#L72595):**
 
   ```lm2
-  image\sdl\GetSurfaceColorMod(input_surface input_r input_g input_b)
+  image.sdl\GetSurfaceColorMod(input_surface input_r input_g input_b)
   ```
 
   <details>
@@ -1751,7 +1751,7 @@ TryPng:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\GetSurfaceColorspace`](../../docs/core_catalog/bindings/image.lm2#L73061)
+- [`image.GetSurfaceColorspace`](../../docs/core_catalog/bindings/image.lm2#L73061)
 
   Получите цветовое пространство, используемое поверхностью.
 
@@ -1760,7 +1760,7 @@ TryPng:
   **Форма вызова [`SDL_GetSurfaceColorspace`](../../docs/core_catalog/bindings/image.lm2#L73061):**
 
   ```lm2
-  image\sdl\GetSurfaceColorspace(input_surface)
+  image.sdl\GetSurfaceColorspace(input_surface)
   ```
 
   <details>
@@ -1786,7 +1786,7 @@ TryPng:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\SetSurfaceColorKey`](../../docs/core_catalog/bindings/image.lm2#L72484)
+- [`image.SetSurfaceColorKey`](../../docs/core_catalog/bindings/image.lm2#L72484)
 
   Установите цветовой ключ (прозрачный пиксель) на поверхности.
 
@@ -1795,7 +1795,7 @@ TryPng:
   **Форма вызова [`SDL_SetSurfaceColorKey`](../../docs/core_catalog/bindings/image.lm2#L72484):**
 
   ```lm2
-  image\sdl\SetSurfaceColorKey(input_surface input_enabled input_key)
+  image.sdl\SetSurfaceColorKey(input_surface input_enabled input_key)
   ```
 
   <details>
@@ -1825,7 +1825,7 @@ TryPng:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\SetSurfaceColorMod`](../../docs/core_catalog/bindings/image.lm2#L72269)
+- [`image.SetSurfaceColorMod`](../../docs/core_catalog/bindings/image.lm2#L72269)
 
   Установите дополнительное значение цвета, умноженное на операции блитирования.
 
@@ -1834,7 +1834,7 @@ TryPng:
   **Форма вызова [`SDL_SetSurfaceColorMod`](../../docs/core_catalog/bindings/image.lm2#L72269):**
 
   ```lm2
-  image\sdl\SetSurfaceColorMod(input_surface input_r input_g input_b)
+  image.sdl\SetSurfaceColorMod(input_surface input_r input_g input_b)
   ```
 
   <details>
@@ -1863,7 +1863,7 @@ TryPng:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\SetSurfaceColorspace`](../../docs/core_catalog/bindings/image.lm2#L72174)
+- [`image.SetSurfaceColorspace`](../../docs/core_catalog/bindings/image.lm2#L72174)
 
   Установите цветовое пространство, используемое поверхностью.
 
@@ -1872,7 +1872,7 @@ TryPng:
   **Форма вызова [`SDL_SetSurfaceColorspace`](../../docs/core_catalog/bindings/image.lm2#L72174):**
 
   ```lm2
-  image\sdl\SetSurfaceColorspace(input_surface input_colorspace)
+  image.sdl\SetSurfaceColorspace(input_surface input_colorspace)
   ```
 
   <details>
@@ -1898,7 +1898,7 @@ TryPng:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\SurfaceHasColorKey`](../../docs/core_catalog/bindings/image.lm2#L73097)
+- [`image.SurfaceHasColorKey`](../../docs/core_catalog/bindings/image.lm2#L73097)
 
   Возвращает, имеет ли поверхность цветовой ключ.
 
@@ -1907,7 +1907,7 @@ TryPng:
   **Форма вызова [`SDL_SurfaceHasColorKey`](../../docs/core_catalog/bindings/image.lm2#L73097):**
 
   ```lm2
-  image\sdl\SurfaceHasColorKey(input_surface)
+  image.sdl\SurfaceHasColorKey(input_surface)
   ```
 
   <a id="worked-capi_3ca8508bb4e2012a"></a>
@@ -1917,7 +1917,7 @@ TryPng:
 
   ```lm2
   matches :int 0
-  flag :native_bool image\sdl\SurfaceHasColorKey(surface)
+  flag :native_bool image.sdl\SurfaceHasColorKey(surface)
   if: flag
       matches += 1
   ```
@@ -1959,12 +1959,12 @@ TryPng:
 | `info`, `mode_in` | Описание цветового режима, по которому читаются пиксели или проверяется тип цвета. |
 | `stats` | Изменяемая статистика цветов, накапливаемая при анализе изображения. |
 
-- [`image\lodepng_color_stats_init`](../../docs/core_catalog/bindings/image.lm2#L69546)
+- [`image.lodepng_color_stats_init`](../../docs/core_catalog/bindings/image.lm2#L69546)
 
   **Форма вызова [`lodepng_color_stats_init`](../../docs/core_catalog/bindings/image.lm2#L69546):**
 
   ```lm2
-  image\lodepng\lodepng_color_stats_init(input_stats)
+  image.lodepng\lodepng_color_stats_init(input_stats)
   ```
 
   **Реализация C в исходном .cpp:** [lodepng.cpp:4015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-4015)
@@ -1977,14 +1977,14 @@ TryPng:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\lodepng_compute_color_stats`](../../docs/core_catalog/bindings/image.lm2#L69011)
+- [`image.lodepng_compute_color_stats`](../../docs/core_catalog/bindings/image.lm2#L69011)
 
   Получите LodePNGColorStats изображения. Статистика уже должна быть запущена. Возвращает error code (например, сбой выделения) или 0, если все в порядке.
 
   **Форма вызова [`lodepng_compute_color_stats`](../../docs/core_catalog/bindings/image.lm2#L69011):**
 
   ```lm2
-  image\lodepng\lodepng_compute_color_stats(input_stats input_image input_w input_h input_mode_in)
+  image.lodepng\lodepng_compute_color_stats(input_stats input_image input_w input_h input_mode_in)
   ```
 
   **Реализация C в исходном .cpp:** [lodepng.cpp:4050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-4050)
@@ -1997,14 +1997,14 @@ TryPng:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\njIsColor`](../../docs/core_catalog/bindings/image.lm2#L70058)
+- [`image.njIsColor`](../../docs/core_catalog/bindings/image.lm2#L70058)
 
   njIsColor: Возвращает 1, если последнее декодированное изображение является цветным (RGB), или 0, если это изображение в оттенках серого. Если njDecode() завершился неудачно, результат njGetWidth() не определен.
 
   **Форма вызова [`njIsColor`](../../docs/core_catalog/bindings/image.lm2#L70058):**
 
   ```lm2
-  image\nanojpeg\njIsColor()
+  image.nanojpeg\njIsColor()
   ```
 
   **Реализация C:** [nanojpeg.c:913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=ru#line-913)
@@ -2017,14 +2017,14 @@ TryPng:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\lodepng_is_greyscale_type`](../../docs/core_catalog/bindings/image.lm2#L69684)
+- [`image.lodepng_is_greyscale_type`](../../docs/core_catalog/bindings/image.lm2#L69684)
 
   это type оттенков серого? (только цветотип 0 или 4)
 
   **Форма вызова [`lodepng_is_greyscale_type`](../../docs/core_catalog/bindings/image.lm2#L69684):**
 
   ```lm2
-  image\lodepng\lodepng_is_greyscale_type(input_info)
+  image.lodepng\lodepng_is_greyscale_type(input_info)
   ```
 
   <a id="worked-capi_d1be6f62220fd214"></a>
@@ -2034,7 +2034,7 @@ TryPng:
 
   ```lm2
   matches :int 0
-  flag :uint image\lodepng\lodepng_is_greyscale_type(info)
+  flag :uint image.lodepng\lodepng_is_greyscale_type(info)
   if: flag
       matches += 1
   ```
@@ -2061,7 +2061,7 @@ TryPng:
 | `c1` | Адрес изменяемого упакованного цвета. Результат смешивания записывается сюда. |
 | `c2` | Накладываемый цвет вместе с его alpha. |
 
-- [`image\olivec_blend_color`](../../docs/core_catalog/bindings/image.lm2#L70507)
+- [`image.olivec_blend_color`](../../docs/core_catalog/bindings/image.lm2#L70507)
 
   TODO: пользовательские format пикселей. Возможно, мы сможем хранить информацию о format пикселей в Olivec_Canvas.
 
@@ -2087,7 +2087,7 @@ TryPng:
   **Форма вызова [`olivec_blend_color`](../../docs/core_catalog/bindings/image.lm2#L70507):**
 
   ```lm2
-  image\olive\olivec_blend_color(input_c1 input_c2)
+  image.olive\olivec_blend_color(input_c1 input_c2)
   ```
 
   <a id="worked-capi_b8fc14b5872f4673"></a>
@@ -2097,7 +2097,7 @@ TryPng:
 
   ```lm2
   if: hasItem
-      image\olive\olivec_blend_color(c1 c2)
+      image.olive\olivec_blend_color(c1 c2)
       calls += 1
   ```
 

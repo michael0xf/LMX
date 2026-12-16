@@ -1,36 +1,6 @@
 <details>
-<summary>Related materials (243)</summary>
+<summary>Related materials (213)</summary>
 
-- [LMX adapter: net.lm2:30090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30090)
-- [LMX adapter: net.lm2:30117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30117)
-- [LMX adapter: net.lm2:30138](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30138)
-- [LMX adapter: net.lm2:30151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30151)
-- [LMX adapter: net.lm2:30702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30702)
-- [LMX adapter: net.lm2:30717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30717)
-- [LMX adapter: net.lm2:30729](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30729)
-- [LMX adapter: net.lm2:30745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30745)
-- [LMX adapter: net.lm2:30760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30760)
-- [LMX adapter: net.lm2:30775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30775)
-- [LMX adapter: net.lm2:30787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30787)
-- [LMX adapter: net.lm2:30807](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30807)
-- [LMX adapter: net.lm2:30826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30826)
-- [LMX adapter: net.lm2:30851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30851)
-- [LMX adapter: net.lm2:30865](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30865)
-- [LMX adapter: net.lm2:30880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30880)
-- [LMX adapter: net.lm2:30902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30902)
-- [LMX adapter: net.lm2:30922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30922)
-- [LMX adapter: net.lm2:30939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30939)
-- [LMX adapter: net.lm2:30961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30961)
-- [LMX adapter: net.lm2:31126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31126)
-- [LMX adapter: net.lm2:31219](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31219)
-- [LMX adapter: net.lm2:31229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31229)
-- [LMX adapter: net.lm2:31250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31250)
-- [LMX adapter: net.lm2:31260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31260)
-- [LMX adapter: net.lm2:31270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31270)
-- [LMX adapter: net.lm2:31281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31281)
-- [LMX adapter: net.lm2:31297](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31297)
-- [LMX adapter: net.lm2:31307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31307)
-- [LMX description: systems\_libssh2.lmx:240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fsystems_libssh2.lmx&lang=en#line-240)
 - [C source: libssh2\_publickey.h:104 (libssh2: libssh2\_publickey\_remove\_ex)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_publickey.h&lang=en#line-104)
 - [C source: libssh2\_publickey.h:115 (libssh2: libssh2\_publickey\_list\_fetch)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_publickey.h&lang=en#line-115)
 - [C source: libssh2\_publickey.h:119 (libssh2: libssh2\_publickey\_list\_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_publickey.h&lang=en#line-119)
@@ -327,12 +297,10 @@ SSH commonly verifies a server through its host key and an agreed trust rule. TL
 handle is an open SFTP file after SSH-peer verification and authentication; buffer holds 1024 writable bytes.
 
 ```lmx
-net\ssh\libssh2\sftp_read(handle buffer 1024)
+net.ssh\libssh2\sftp_read(handle buffer 1024)
 ```
 
 A positive result is the actual byte count; zero means end of file. LIBSSH2_ERROR_EAGAIN means waiting for readiness and retrying according to the API.
-
-Example and operations: [net\\ssh\\libssh2\\sftp\_read](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30770).
 
 <a id="reading-figure-4"></a>
 
@@ -347,12 +315,10 @@ Example and operations: [net\\ssh\\libssh2\\sftp\_read](../read.html?doc=docs%2F
 handle is open for writing and data contains size bytes. This is an agreed step in the file-transfer protocol.
 
 ```lmx
-net\ssh\libssh2\sftp_write(handle data size)
+net.ssh\libssh2\sftp_write(handle data size)
 ```
 
 A positive result may be smaller than size. Continue after the accepted prefix, retaining the buffer for the lifetime required by the API during an unfinished write.
-
-Example and operations: [net\\ssh\\libssh2\\sftp\_write](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30712).
 
 <a id="reading-figure-5"></a>
 
@@ -371,12 +337,10 @@ SFTP, the SSH File Transfer Protocol, provides file operations inside an SSH cha
 All transfers are finished and handle must accept no new work.
 
 ```lmx
-net\ssh\libssh2\sftp_close_handle(handle)
+net.ssh\libssh2\sftp_close_handle(handle)
 ```
 
 Check the result: a nonblocking close may also need continuation after EAGAIN. Only a completed close finishes this protocol stage.
-
-Example and operations: [net\\ssh\\libssh2\\sftp\_close\_handle](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31287).
 
 <a id="reading-figure-6"></a>
 
@@ -2173,38 +2137,8 @@ Sources, translations and rights
 3. libssh2 — libssh2\_sftp\_read — [It returns LIBSSH2\_ERROR\_EAGAIN when it would otherwise block…](https://libssh2.org/libssh2_sftp_read.html#:~:text=It%20returns%20LIBSSH2_ERROR_EAGAIN%20when%20it%20would%20otherwise%20block.).
 
 <details>
-<summary>Related materials (243)</summary>
+<summary>Related materials (213)</summary>
 
-- [LMX adapter: net.lm2:30090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30090)
-- [LMX adapter: net.lm2:30117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30117)
-- [LMX adapter: net.lm2:30138](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30138)
-- [LMX adapter: net.lm2:30151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30151)
-- [LMX adapter: net.lm2:30702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30702)
-- [LMX adapter: net.lm2:30717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30717)
-- [LMX adapter: net.lm2:30729](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30729)
-- [LMX adapter: net.lm2:30745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30745)
-- [LMX adapter: net.lm2:30760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30760)
-- [LMX adapter: net.lm2:30775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30775)
-- [LMX adapter: net.lm2:30787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30787)
-- [LMX adapter: net.lm2:30807](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30807)
-- [LMX adapter: net.lm2:30826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30826)
-- [LMX adapter: net.lm2:30851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30851)
-- [LMX adapter: net.lm2:30865](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30865)
-- [LMX adapter: net.lm2:30880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30880)
-- [LMX adapter: net.lm2:30902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30902)
-- [LMX adapter: net.lm2:30922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30922)
-- [LMX adapter: net.lm2:30939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30939)
-- [LMX adapter: net.lm2:30961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30961)
-- [LMX adapter: net.lm2:31126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31126)
-- [LMX adapter: net.lm2:31219](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31219)
-- [LMX adapter: net.lm2:31229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31229)
-- [LMX adapter: net.lm2:31250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31250)
-- [LMX adapter: net.lm2:31260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31260)
-- [LMX adapter: net.lm2:31270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31270)
-- [LMX adapter: net.lm2:31281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31281)
-- [LMX adapter: net.lm2:31297](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31297)
-- [LMX adapter: net.lm2:31307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31307)
-- [LMX description: systems\_libssh2.lmx:240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fsystems_libssh2.lmx&lang=en#line-240)
 - [C source: libssh2\_publickey.h:104 (libssh2: libssh2\_publickey\_remove\_ex)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_publickey.h&lang=en#line-104)
 - [C source: libssh2\_publickey.h:115 (libssh2: libssh2\_publickey\_list\_fetch)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_publickey.h&lang=en#line-115)
 - [C source: libssh2\_publickey.h:119 (libssh2: libssh2\_publickey\_list\_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_publickey.h&lang=en#line-119)

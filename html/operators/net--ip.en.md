@@ -30,14 +30,14 @@ Input handling, routing and output connect a packet to the appropriate interface
 | `ip_options`, `optlen`, `netif_hint`, `value` | Ip_options holds optlen bytes of IPv4 options. Netif_hint supplies a routing hint. Value sets the IPv6 Router Alert value. |
 | `allocator`, `ip_type`, `type` | Allocator supplies ALTCP layer creation; ip_type/type selects IPv4, IPv6, or both families. |
 
-- [`net\altcp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L19666)
+- [`net.altcp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L19666)
 
   **Result:** a new altcp_pcb or NULL on error
 
   **Call shape [`altcp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L19666):**
 
   ```lm2
-  net\lwip\altcp_new_ip_type(input_allocator input_ip_type)
+  net.lwip\altcp_new_ip_type(input_allocator input_ip_type)
   ```
 
   **C implementation:** [altcp.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-189)
@@ -50,12 +50,12 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\altcp_tcp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L24397)
+- [`net.altcp_tcp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L24397)
 
   **Call shape [`altcp_tcp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L24397):**
 
   ```lm2
-  net\lwip\altcp_tcp_new_ip_type(input_ip_type)
+  net.lwip\altcp_tcp_new_ip_type(input_ip_type)
   ```
 
   **C implementation:** [altcp_tcp.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp_tcp.c&lang=en#line-195)
@@ -68,14 +68,14 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\ip4_debug_print`](../../docs/core_catalog/bindings/net.lm2#L24048)
+- [`net.ip4_debug_print`](../../docs/core_catalog/bindings/net.lm2#L24048)
 
   Print an IP header by using LWIP_DEBUGF
 
   **Call shape [`ip4_debug_print`](../../docs/core_catalog/bindings/net.lm2#L24048):**
 
   ```lm2
-  net\lwip\ip4_debug_print(input_p)
+  net.lwip\ip4_debug_print(input_p)
   ```
 
   **C implementation:** [ip4.c:1137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-1137)
@@ -88,7 +88,7 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\ip4_frag`](../../docs/core_catalog/bindings/net.lm2#L21735)
+- [`net.ip4_frag`](../../docs/core_catalog/bindings/net.lm2#L21735)
 
   Fragment an IP datagram if too large for the netif.
 
@@ -97,7 +97,7 @@ Input handling, routing and output connect a packet to the appropriate interface
   **Call shape [`ip4_frag`](../../docs/core_catalog/bindings/net.lm2#L21735):**
 
   ```lm2
-  net\lwip\ip4_frag(input_p input_netif input_dest)
+  net.lwip\ip4_frag(input_p input_netif input_dest)
   ```
 
   <details>
@@ -118,7 +118,7 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\ip4_input`](../../docs/core_catalog/bindings/net.lm2#L21612)
+- [`net.ip4_input`](../../docs/core_catalog/bindings/net.lm2#L21612)
 
   This function is called by the network interface device driver when an IP packet is received. The function does the basic checks of the IP header such as packet size being at least larger than the header size etc. If the packet was not destined for us, the packet is forwarded (using ip_forward). The IP checksum is always checked.
 
@@ -128,7 +128,7 @@ Input handling, routing and output connect a packet to the appropriate interface
   **Call shape [`ip4_input`](../../docs/core_catalog/bindings/net.lm2#L21612):**
 
   ```lm2
-  net\lwip\ip4_input(input_p input_inp)
+  net.lwip\ip4_input(input_p input_inp)
   ```
 
   <details>
@@ -148,7 +148,7 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\ip4_output`](../../docs/core_catalog/bindings/net.lm2#L21463)
+- [`net.ip4_output`](../../docs/core_catalog/bindings/net.lm2#L21463)
 
   Simple interface to ip_output_if. It finds the outgoing network interface and calls upon ip_output_if to do the actual work.
 
@@ -158,7 +158,7 @@ Input handling, routing and output connect a packet to the appropriate interface
   **Call shape [`ip4_output`](../../docs/core_catalog/bindings/net.lm2#L21463):**
 
   ```lm2
-  net\lwip\ip4_output(input_p input_src input_dest input_ttl input_tos input_proto)
+  net.lwip\ip4_output(input_p input_src input_dest input_ttl input_tos input_proto)
   ```
 
   **C implementation:** [ip4.c:1072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-1072)
@@ -171,7 +171,7 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\ip4_output_hinted`](../../docs/core_catalog/bindings/net.lm2#L21441)
+- [`net.ip4_output_hinted`](../../docs/core_catalog/bindings/net.lm2#L21441)
 
   Like ip_output, but takes and addr_hint pointer that is passed on to netif->addr_hint before calling ip_output_if.
 
@@ -181,7 +181,7 @@ Input handling, routing and output connect a packet to the appropriate interface
   **Call shape [`ip4_output_hinted`](../../docs/core_catalog/bindings/net.lm2#L21441):**
 
   ```lm2
-  net\lwip\ip4_output_hinted(input_p input_src input_dest input_ttl input_tos input_proto input_netif_hint)
+  net.lwip\ip4_output_hinted(input_p input_src input_dest input_ttl input_tos input_proto input_netif_hint)
   ```
 
   **C implementation:** [ip4.c:1109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-1109)
@@ -194,7 +194,7 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\ip4_output_if`](../../docs/core_catalog/bindings/net.lm2#L21367)
+- [`net.ip4_output_if`](../../docs/core_catalog/bindings/net.lm2#L21367)
 
   Sends an IP packet on a network interface. This function constructs the IP header and calculates the IP header checksum. If the source IP address is NULL, the IP address of the outgoing network interface is filled in as source address. If the destination IP address is LWIP_IP_HDRINCL, p is assumed to already include an IP header and p->payload points to it instead of the data.
 
@@ -205,7 +205,7 @@ Input handling, routing and output connect a packet to the appropriate interface
   **Call shape [`ip4_output_if`](../../docs/core_catalog/bindings/net.lm2#L21367):**
 
   ```lm2
-  net\lwip\ip4_output_if(input_p input_src input_dest input_ttl input_tos input_proto input_netif)
+  net.lwip\ip4_output_if(input_p input_src input_dest input_ttl input_tos input_proto input_netif)
   ```
 
   <details>
@@ -226,14 +226,14 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\ip4_output_if_opt`](../../docs/core_catalog/bindings/net.lm2#L21403)
+- [`net.ip4_output_if_opt`](../../docs/core_catalog/bindings/net.lm2#L21403)
 
   Same as ip_output_if() but with the possibility to include IP options:
 
   **Call shape [`ip4_output_if_opt`](../../docs/core_catalog/bindings/net.lm2#L21403):**
 
   ```lm2
-  net\lwip\ip4_output_if_opt(input_p input_src input_dest input_ttl input_tos input_proto input_netif input_ip_options input_optlen)
+  net.lwip\ip4_output_if_opt(input_p input_src input_dest input_ttl input_tos input_proto input_netif input_ip_options input_optlen)
   ```
 
   <details>
@@ -254,14 +254,14 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\ip4_output_if_opt_src`](../../docs/core_catalog/bindings/net.lm2#L21417)
+- [`net.ip4_output_if_opt_src`](../../docs/core_catalog/bindings/net.lm2#L21417)
 
   Same as ip_output_if_opt() but 'src' address is not replaced by netif address when it is 'any'.
 
   **Call shape [`ip4_output_if_opt_src`](../../docs/core_catalog/bindings/net.lm2#L21417):**
 
   ```lm2
-  net\lwip\ip4_output_if_opt_src(input_p input_src input_dest input_ttl input_tos input_proto input_netif input_ip_options input_optlen)
+  net.lwip\ip4_output_if_opt_src(input_p input_src input_dest input_ttl input_tos input_proto input_netif input_ip_options input_optlen)
   ```
 
   **C implementation:** [ip4.c:874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-874)
@@ -274,14 +274,14 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\ip4_output_if_src`](../../docs/core_catalog/bindings/net.lm2#L21379)
+- [`net.ip4_output_if_src`](../../docs/core_catalog/bindings/net.lm2#L21379)
 
   Same as ip_output_if() but 'src' address is not replaced by netif address when it is 'any'.
 
   **Call shape [`ip4_output_if_src`](../../docs/core_catalog/bindings/net.lm2#L21379):**
 
   ```lm2
-  net\lwip\ip4_output_if_src(input_p input_src input_dest input_ttl input_tos input_proto input_netif)
+  net.lwip\ip4_output_if_src(input_p input_src input_dest input_ttl input_tos input_proto input_netif)
   ```
 
   **C implementation:** [ip4.c:861](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-861)
@@ -294,7 +294,7 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\ip4_reass`](../../docs/core_catalog/bindings/net.lm2#L23993)
+- [`net.ip4_reass`](../../docs/core_catalog/bindings/net.lm2#L23993)
 
   Reassembles incoming IP fragments into an IP datagram.
 
@@ -303,7 +303,7 @@ Input handling, routing and output connect a packet to the appropriate interface
   **Call shape [`ip4_reass`](../../docs/core_catalog/bindings/net.lm2#L23993):**
 
   ```lm2
-  net\lwip\ip4_reass(input_p)
+  net.lwip\ip4_reass(input_p)
   ```
 
   <a id="worked-capi_469e5363547d7fd6"></a>
@@ -312,7 +312,7 @@ Input handling, routing and output connect a packet to the appropriate interface
   Save the address returned by `ip4_reass` and check it before accessing the data.
 
   ```lm2
-  address :@net\lwip\struct_pbuf net\lwip\ip4_reass(p)
+  address :@net.lwip\struct_pbuf net.lwip\ip4_reass(p)
   hasAddress :int (address != 0)
   ```
 
@@ -328,14 +328,14 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\ip6_debug_print`](../../docs/core_catalog/bindings/net.lm2#L24054)
+- [`net.ip6_debug_print`](../../docs/core_catalog/bindings/net.lm2#L24054)
 
   Print an IPv6 header by using LWIP_DEBUGF
 
   **Call shape [`ip6_debug_print`](../../docs/core_catalog/bindings/net.lm2#L24054):**
 
   ```lm2
-  net\lwip\ip6_debug_print(input_p)
+  net.lwip\ip6_debug_print(input_p)
   ```
 
   **C implementation:** [ip6.c:1454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=en#line-1454)
@@ -348,7 +348,7 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\ip6_frag`](../../docs/core_catalog/bindings/net.lm2#L21751)
+- [`net.ip6_frag`](../../docs/core_catalog/bindings/net.lm2#L21751)
 
   Fragment an IPv6 datagram if too large for the netif or path MTU.
 
@@ -357,7 +357,7 @@ Input handling, routing and output connect a packet to the appropriate interface
   **Call shape [`ip6_frag`](../../docs/core_catalog/bindings/net.lm2#L21751):**
 
   ```lm2
-  net\lwip\ip6_frag(input_p input_netif input_dest)
+  net.lwip\ip6_frag(input_p input_netif input_dest)
   ```
 
   <details>
@@ -378,7 +378,7 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\ip6_input`](../../docs/core_catalog/bindings/net.lm2#L21623)
+- [`net.ip6_input`](../../docs/core_catalog/bindings/net.lm2#L21623)
 
   This function is called by the network interface device driver when an IPv6 packet is received. The function does the basic checks of the IP header such as packet size being at least larger than the header size etc. If the packet was not destined for us, the packet is forwarded (using ip6_forward).
 
@@ -388,7 +388,7 @@ Input handling, routing and output connect a packet to the appropriate interface
   **Call shape [`ip6_input`](../../docs/core_catalog/bindings/net.lm2#L21623):**
 
   ```lm2
-  net\lwip\ip6_input(input_p input_inp)
+  net.lwip\ip6_input(input_p input_inp)
   ```
 
   <details>
@@ -408,7 +408,7 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\ip6_options_add_hbh_ra`](../../docs/core_catalog/bindings/net.lm2#L22039)
+- [`net.ip6_options_add_hbh_ra`](../../docs/core_catalog/bindings/net.lm2#L22039)
 
   Add a hop-by-hop options header with a router alert option and padding.
 
@@ -417,7 +417,7 @@ Input handling, routing and output connect a packet to the appropriate interface
   **Call shape [`ip6_options_add_hbh_ra`](../../docs/core_catalog/bindings/net.lm2#L22039):**
 
   ```lm2
-  net\lwip\ip6_options_add_hbh_ra(input_p input_nexth input_value)
+  net.lwip\ip6_options_add_hbh_ra(input_p input_nexth input_value)
   ```
 
   <details>
@@ -437,7 +437,7 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\ip6_output`](../../docs/core_catalog/bindings/net.lm2#L21549)
+- [`net.ip6_output`](../../docs/core_catalog/bindings/net.lm2#L21549)
 
   Simple interface to ip6_output_if. It finds the outgoing network interface and calls upon ip6_output_if to do the actual work.
 
@@ -447,7 +447,7 @@ Input handling, routing and output connect a packet to the appropriate interface
   **Call shape [`ip6_output`](../../docs/core_catalog/bindings/net.lm2#L21549):**
 
   ```lm2
-  net\lwip\ip6_output(input_p input_src input_dest input_hl input_tc input_nexth)
+  net.lwip\ip6_output(input_p input_src input_dest input_hl input_tc input_nexth)
   ```
 
   **C implementation:** [ip6.c:1292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=en#line-1292)
@@ -460,7 +460,7 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\ip6_output_hinted`](../../docs/core_catalog/bindings/net.lm2#L21487)
+- [`net.ip6_output_hinted`](../../docs/core_catalog/bindings/net.lm2#L21487)
 
   Like ip6_output, but takes and addr_hint pointer that is passed on to netif->addr_hint before calling ip6_output_if.
 
@@ -470,7 +470,7 @@ Input handling, routing and output connect a packet to the appropriate interface
   **Call shape [`ip6_output_hinted`](../../docs/core_catalog/bindings/net.lm2#L21487):**
 
   ```lm2
-  net\lwip\ip6_output_hinted(input_p input_src input_dest input_hl input_tc input_nexth input_netif_hint)
+  net.lwip\ip6_output_hinted(input_p input_src input_dest input_hl input_tc input_nexth input_netif_hint)
   ```
 
   **C implementation:** [ip6.c:1351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=en#line-1351)
@@ -483,7 +483,7 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\ip6_output_if`](../../docs/core_catalog/bindings/net.lm2#L21515)
+- [`net.ip6_output_if`](../../docs/core_catalog/bindings/net.lm2#L21515)
 
   Sends an IPv6 packet on a network interface. This function constructs the IPv6 header. If the source IPv6 address is NULL, the IPv6 "ANY" address is used as source (usually during network startup). If the source IPv6 address it IP6_ADDR_ANY, the most appropriate IPv6 address of the outgoing network interface is filled in as source address. If the destination IPv6 address is LWIP_IP_HDRINCL, p is assumed to already include an IPv6 header and p->payload points to it instead of the data.
 
@@ -494,7 +494,7 @@ Input handling, routing and output connect a packet to the appropriate interface
   **Call shape [`ip6_output_if`](../../docs/core_catalog/bindings/net.lm2#L21515):**
 
   ```lm2
-  net\lwip\ip6_output_if(input_p input_src input_dest input_hl input_tc input_nexth input_netif)
+  net.lwip\ip6_output_if(input_p input_src input_dest input_hl input_tc input_nexth input_netif)
   ```
 
   **C implementation:** [ip6.c:1150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=en#line-1150)
@@ -507,14 +507,14 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\ip6_output_if_src`](../../docs/core_catalog/bindings/net.lm2#L21527)
+- [`net.ip6_output_if_src`](../../docs/core_catalog/bindings/net.lm2#L21527)
 
   Same as ip6_output_if() but 'src' address is not replaced by netif address when it is 'any'.
 
   **Call shape [`ip6_output_if_src`](../../docs/core_catalog/bindings/net.lm2#L21527):**
 
   ```lm2
-  net\lwip\ip6_output_if_src(input_p input_src input_dest input_hl input_tc input_nexth input_netif)
+  net.lwip\ip6_output_if_src(input_p input_src input_dest input_hl input_tc input_nexth input_netif)
   ```
 
   **C implementation:** [ip6.c:1174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=en#line-1174)
@@ -527,7 +527,7 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\ip6_reass`](../../docs/core_catalog/bindings/net.lm2#L24000)
+- [`net.ip6_reass`](../../docs/core_catalog/bindings/net.lm2#L24000)
 
   Reassembles incoming IPv6 fragments into an IPv6 datagram.
 
@@ -537,7 +537,7 @@ Input handling, routing and output connect a packet to the appropriate interface
   **Call shape [`ip6_reass`](../../docs/core_catalog/bindings/net.lm2#L24000):**
 
   ```lm2
-  net\lwip\ip6_reass(input_p)
+  net.lwip\ip6_reass(input_p)
   ```
 
   **C implementation:** [ip6_frag.c:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6_frag.c&lang=en#line-274)
@@ -550,12 +550,12 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\ip6_reass_tmr`](../../docs/core_catalog/bindings/net.lm2#L23180)
+- [`net.ip6_reass_tmr`](../../docs/core_catalog/bindings/net.lm2#L23180)
 
   **Call shape [`ip6_reass_tmr`](../../docs/core_catalog/bindings/net.lm2#L23180):**
 
   ```lm2
-  net\lwip\ip6_reass_tmr()
+  net.lwip\ip6_reass_tmr()
   ```
 
   **C implementation:** [ip6_frag.c:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6_frag.c&lang=en#line-113)
@@ -568,12 +568,12 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\ip_input`](../../docs/core_catalog/bindings/net.lm2#L21629)
+- [`net.ip_input`](../../docs/core_catalog/bindings/net.lm2#L21629)
 
   **Call shape [`ip_input`](../../docs/core_catalog/bindings/net.lm2#L21629):**
 
   ```lm2
-  net\lwip\ip_input(input_p input_inp)
+  net.lwip\ip_input(input_p input_inp)
   ```
 
   **C implementation:** [ip.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fip.c&lang=en#line-154)
@@ -586,12 +586,12 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\ip_reass_init`](../../docs/core_catalog/bindings/net.lm2#L23185)
+- [`net.ip_reass_init`](../../docs/core_catalog/bindings/net.lm2#L23185)
 
   **Call shape [`ip_reass_init`](../../docs/core_catalog/bindings/net.lm2#L23185):**
 
   ```lm2
-  net\lwip\ip_reass_init()
+  net.lwip\ip_reass_init()
   ```
 
   Source: [ip4_frag.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4_frag.h&lang=en#line-70) · [LMX adapter: net.lm2:23115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115)
@@ -602,14 +602,14 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\ip_reass_tmr`](../../docs/core_catalog/bindings/net.lm2#L23191)
+- [`net.ip_reass_tmr`](../../docs/core_catalog/bindings/net.lm2#L23191)
 
   Reassembly timer base function for both NO_SYS == 0 and 1 (!).
 
   **Call shape [`ip_reass_tmr`](../../docs/core_catalog/bindings/net.lm2#L23191):**
 
   ```lm2
-  net\lwip\ip_reass_tmr()
+  net.lwip\ip_reass_tmr()
   ```
 
   <details>
@@ -629,12 +629,12 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\raw_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L24428)
+- [`net.raw_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L24428)
 
   **Call shape [`raw_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L24428):**
 
   ```lm2
-  net\lwip\raw_new_ip_type(input_type input_proto)
+  net.lwip\raw_new_ip_type(input_type input_proto)
   ```
 
   <details>
@@ -654,14 +654,14 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\tcp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L24439)
+- [`net.tcp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L24439)
 
   **Result:** a new tcp_pcb that initially is in state CLOSED
 
   **Call shape [`tcp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L24439):**
 
   ```lm2
-  net\lwip\tcp_new_ip_type(input_type)
+  net.lwip\tcp_new_ip_type(input_type)
   ```
 
   **C implementation:** [tcp.c:1971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-1971)
@@ -674,7 +674,7 @@ Input handling, routing and output connect a packet to the appropriate interface
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\udp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L24450)
+- [`net.udp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L24450)
 
   **Result:** The UDP PCB which was created. NULL if the PCB data structure
   could not be allocated.
@@ -682,7 +682,7 @@ Input handling, routing and output connect a packet to the appropriate interface
   **Call shape [`udp_new_ip_type`](../../docs/core_catalog/bindings/net.lm2#L24450):**
 
   ```lm2
-  net\lwip\udp_new_ip_type(input_type)
+  net.lwip\udp_new_ip_type(input_type)
   ```
 
   <details>
@@ -715,12 +715,12 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 | `l`, `layer`, `type`, `flags`, `apiflags`, `mtu` | L/layer reserves protocol-header space; type/flags selects packet storage. Apiflags controls netconn recv; mtu is the allowed IP-packet size for ICMPv6 Too Big. |
 | `chksum` | Fill_chksum updates the supplied checksum while copying. |
 
-- [`net\cn_client_free_packet`](../../docs/core_catalog/bindings/net.lm2#L3799)
+- [`net.cn_client_free_packet`](../../docs/core_catalog/bindings/net.lm2#L3799)
 
   **Call shape [`cn_client_free_packet`](../../docs/core_catalog/bindings/net.lm2#L3799):**
 
   ```lm2
-  net\cute_net\cn_client_free_packet(input_client input_packet)
+  net.cute_net\cn_client_free_packet(input_client input_packet)
   ```
 
   **Implementation in header:** [cute_net.h:9030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-9030) · [LMX adapter: net.lm2:3792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3792)
@@ -733,12 +733,12 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\cn_client_get_packet_loss_estimate`](../../docs/core_catalog/bindings/net.lm2#L4096)
+- [`net.cn_client_get_packet_loss_estimate`](../../docs/core_catalog/bindings/net.lm2#L4096)
 
   **Call shape [`cn_client_get_packet_loss_estimate`](../../docs/core_catalog/bindings/net.lm2#L4096):**
 
   ```lm2
-  net\cute_net\cn_client_get_packet_loss_estimate(input_client)
+  net.cute_net\cn_client_get_packet_loss_estimate(input_client)
   ```
 
   **Implementation in header:** [cute_net.h:9074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-9074) · [LMX adapter: net.lm2:4078](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4078)
@@ -751,14 +751,14 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\cn_client_pop_packet`](../../docs/core_catalog/bindings/net.lm2#L3818)
+- [`net.cn_client_pop_packet`](../../docs/core_catalog/bindings/net.lm2#L3818)
 
   Returns a packet from the server if one is available. You must free this packet when you're done by calling `cn_client_free_packet`.
 
   **Call shape [`cn_client_pop_packet`](../../docs/core_catalog/bindings/net.lm2#L3818):**
 
   ```lm2
-  net\cute_net\cn_client_pop_packet(input_client input_packet input_size input_was_sent_reliably)
+  net.cute_net\cn_client_pop_packet(input_client input_packet input_size input_was_sent_reliably)
   ```
 
   **Implementation in header:** [cute_net.h:9015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-9015) · [LMX adapter: net.lm2:3804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3804)
@@ -771,12 +771,12 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\cn_server_free_packet`](../../docs/core_catalog/bindings/net.lm2#L3983)
+- [`net.cn_server_free_packet`](../../docs/core_catalog/bindings/net.lm2#L3983)
 
   **Call shape [`cn_server_free_packet`](../../docs/core_catalog/bindings/net.lm2#L3983):**
 
   ```lm2
-  net\cute_net\cn_server_free_packet(input_server input_client_index input_data)
+  net.cute_net\cn_server_free_packet(input_server input_client_index input_data)
   ```
 
   **Implementation in header:** [cute_net.h:9276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-9276) · [LMX adapter: net.lm2:3975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3975)
@@ -789,12 +789,12 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\cn_server_get_packet_loss_estimate`](../../docs/core_catalog/bindings/net.lm2#L3940)
+- [`net.cn_server_get_packet_loss_estimate`](../../docs/core_catalog/bindings/net.lm2#L3940)
 
   **Call shape [`cn_server_get_packet_loss_estimate`](../../docs/core_catalog/bindings/net.lm2#L3940):**
 
   ```lm2
-  net\cute_net\cn_server_get_packet_loss_estimate(input_server input_client_index)
+  net.cute_net\cn_server_get_packet_loss_estimate(input_server input_client_index)
   ```
 
   **Implementation in header:** [cute_net.h:9316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-9316) · [LMX adapter: net.lm2:3921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3921)
@@ -807,7 +807,7 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_packet_create`](../../docs/core_catalog/bindings/net.lm2#L8665)
+- [`net.enet_packet_create`](../../docs/core_catalog/bindings/net.lm2#L8665)
 
   Creates a packet that may be sent to a peer.
 
@@ -816,7 +816,7 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
   **Call shape [`enet_packet_create`](../../docs/core_catalog/bindings/net.lm2#L8665):**
 
   ```lm2
-  net\enet\enet_packet_create(input_arg1 input_arg2 input_arg3)
+  net.enet\enet_packet_create(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [packet.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpacket.c&lang=en#line-20)
@@ -843,15 +843,15 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
       return: int
       run:
           first :[]uchar [1 2 3 4]
-          packet :@net\enet\ENetPacket net\enet\enet_packet_create(@first[0] 4 EnetNative\ENET_PACKET_FLAG_RELIABLE())
+          packet :@net.enet\ENetPacket net.enet\enet_packet_create(@first[0] 4 EnetNative\ENET_PACKET_FLAG_RELIABLE())
           Standard\assert(packet != 0 && packet\dataLength = 4)
-          Standard\assert(net\enet\enet_packet_resize(packet 6) = 0)
+          Standard\assert(net.enet\enet_packet_resize(packet 6) = 0)
           Standard\assert(packet\dataLength = 6 && Standard\memcmp(packet\data @first[0] 4) = 0)
           packet\data[4] := 5
           packet\data[5] := 6
           Standard\assert(packet\data[0] = 1 && packet\data[5] = 6)
           Standard\assert(packet\flags & EnetNative\ENET_PACKET_FLAG_RELIABLE())
-          net\enet\enet_packet_destroy(packet)
+          net.enet\enet_packet_destroy(packet)
           Standard\puts("ENet packet: 6 bytes, reliable flag preserved")
           return: 0
   ```
@@ -860,14 +860,14 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_enet_packet_resize.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_enet_packet_resize.lm3&lang=en&ref=main#line-1)
 
-- [`net\enet_packet_destroy`](../../docs/core_catalog/bindings/net.lm2#L9234)
+- [`net.enet_packet_destroy`](../../docs/core_catalog/bindings/net.lm2#L9234)
 
   Destroys the packet and deallocates its data.
 
   **Call shape [`enet_packet_destroy`](../../docs/core_catalog/bindings/net.lm2#L9234):**
 
   ```lm2
-  net\enet\enet_packet_destroy(input_arg1)
+  net.enet\enet_packet_destroy(input_arg1)
   ```
 
   **C implementation:** [packet.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpacket.c&lang=en#line-57)
@@ -880,7 +880,7 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_packet_resize`](../../docs/core_catalog/bindings/net.lm2#L8806)
+- [`net.enet_packet_resize`](../../docs/core_catalog/bindings/net.lm2#L8806)
 
   Attempts to resize the data in the packet to length specified in the dataLength parameter
 
@@ -889,7 +889,7 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
   **Call shape [`enet_packet_resize`](../../docs/core_catalog/bindings/net.lm2#L8806):**
 
   ```lm2
-  net\enet\enet_packet_resize(input_arg1 input_arg2)
+  net.enet\enet_packet_resize(input_arg1 input_arg2)
   ```
 
   <a id="worked-capi_f5b2ccadcaf39144"></a>
@@ -899,7 +899,7 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   ```lm2
   int:
-      status := net\enet\enet_packet_resize(inputENetPacket1 inputSizeT2)
+      status := net.enet\enet_packet_resize(inputENetPacket1 inputSizeT2)
       succeeded := status = 0
   ```
 
@@ -915,14 +915,14 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\icmp6_packet_too_big`](../../docs/core_catalog/bindings/net.lm2#L21905)
+- [`net.icmp6_packet_too_big`](../../docs/core_catalog/bindings/net.lm2#L21905)
 
   Send an icmpv6 'packet too big' packet.
 
   **Call shape [`icmp6_packet_too_big`](../../docs/core_catalog/bindings/net.lm2#L21905):**
 
   ```lm2
-  net\lwip\icmp6_packet_too_big(input_p input_mtu)
+  net.lwip\icmp6_packet_too_big(input_p input_mtu)
   ```
 
   <details>
@@ -943,12 +943,12 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netconn_recv_tcp_pbuf`](../../docs/core_catalog/bindings/net.lm2#L20471)
+- [`net.netconn_recv_tcp_pbuf`](../../docs/core_catalog/bindings/net.lm2#L20471)
 
   **Call shape [`netconn_recv_tcp_pbuf`](../../docs/core_catalog/bindings/net.lm2#L20471):**
 
   ```lm2
-  net\lwip\netconn_recv_tcp_pbuf(input_conn input_new_buf)
+  net.lwip\netconn_recv_tcp_pbuf(input_conn input_new_buf)
   ```
 
   Source: [api.h:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-337) · [LMX adapter: net.lm2:20464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20464)
@@ -959,12 +959,12 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netconn_recv_tcp_pbuf_flags`](../../docs/core_catalog/bindings/net.lm2#L20486)
+- [`net.netconn_recv_tcp_pbuf_flags`](../../docs/core_catalog/bindings/net.lm2#L20486)
 
   **Call shape [`netconn_recv_tcp_pbuf_flags`](../../docs/core_catalog/bindings/net.lm2#L20486):**
 
   ```lm2
-  net\lwip\netconn_recv_tcp_pbuf_flags(input_conn input_new_buf input_apiflags)
+  net.lwip\netconn_recv_tcp_pbuf_flags(input_conn input_new_buf input_apiflags)
   ```
 
   Source: [api.h:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-338) · [LMX adapter: net.lm2:20476](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20476)
@@ -975,7 +975,7 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\pbuf_alloc`](../../docs/core_catalog/bindings/net.lm2#L19542)
+- [`net.pbuf_alloc`](../../docs/core_catalog/bindings/net.lm2#L19542)
 
   Initializes the pbuf module. This call is empty for now, but may not be in future.
 
@@ -985,7 +985,7 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
   **Call shape [`pbuf_alloc`](../../docs/core_catalog/bindings/net.lm2#L19542):**
 
   ```lm2
-  net\lwip\pbuf_alloc(input_l input_length input_type)
+  net.lwip\pbuf_alloc(input_l input_length input_type)
   ```
 
   **C implementation:** [pbuf.c:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-226)
@@ -998,14 +998,14 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\pbuf_alloc_reference`](../../docs/core_catalog/bindings/net.lm2#L19633)
+- [`net.pbuf_alloc_reference`](../../docs/core_catalog/bindings/net.lm2#L19633)
 
   **Result:** the allocated pbuf.
 
   **Call shape [`pbuf_alloc_reference`](../../docs/core_catalog/bindings/net.lm2#L19633):**
 
   ```lm2
-  net\lwip\pbuf_alloc_reference(input_payload input_length input_type)
+  net.lwip\pbuf_alloc_reference(input_payload input_length input_type)
   ```
 
   **C implementation:** [pbuf.c:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-329)
@@ -1018,12 +1018,12 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\pbuf_alloced_custom`](../../docs/core_catalog/bindings/net.lm2#L19566)
+- [`net.pbuf_alloced_custom`](../../docs/core_catalog/bindings/net.lm2#L19566)
 
   **Call shape [`pbuf_alloced_custom`](../../docs/core_catalog/bindings/net.lm2#L19566):**
 
   ```lm2
-  net\lwip\pbuf_alloced_custom(input_l input_length input_type input_p input_payload_mem input_payload_mem_len)
+  net.lwip\pbuf_alloced_custom(input_l input_length input_type input_p input_payload_mem input_payload_mem_len)
   ```
 
   **C implementation:** [pbuf.c:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-365)
@@ -1036,12 +1036,12 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\pbuf_cat`](../../docs/core_catalog/bindings/net.lm2#L23976)
+- [`net.pbuf_cat`](../../docs/core_catalog/bindings/net.lm2#L23976)
 
   **Call shape [`pbuf_cat`](../../docs/core_catalog/bindings/net.lm2#L23976):**
 
   ```lm2
-  net\lwip\pbuf_cat(input_head input_tail)
+  net.lwip\pbuf_cat(input_head input_tail)
   ```
 
   **C implementation:** [pbuf.c:857](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-857)
@@ -1054,12 +1054,12 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\pbuf_chain`](../../docs/core_catalog/bindings/net.lm2#L23982)
+- [`net.pbuf_chain`](../../docs/core_catalog/bindings/net.lm2#L23982)
 
   **Call shape [`pbuf_chain`](../../docs/core_catalog/bindings/net.lm2#L23982):**
 
   ```lm2
-  net\lwip\pbuf_chain(input_head input_tail)
+  net.lwip\pbuf_chain(input_head input_tail)
   ```
 
   <details>
@@ -1084,7 +1084,7 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\pbuf_clen`](../../docs/core_catalog/bindings/net.lm2#L23525)
+- [`net.pbuf_clen`](../../docs/core_catalog/bindings/net.lm2#L23525)
 
   Count number of pbufs in a chain
 
@@ -1093,7 +1093,7 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
   **Call shape [`pbuf_clen`](../../docs/core_catalog/bindings/net.lm2#L23525):**
 
   ```lm2
-  net\lwip\pbuf_clen(input_p)
+  net.lwip\pbuf_clen(input_p)
   ```
 
   **C implementation:** [pbuf.c:813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-813)
@@ -1106,14 +1106,14 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\pbuf_clone`](../../docs/core_catalog/bindings/net.lm2#L19518)
+- [`net.pbuf_clone`](../../docs/core_catalog/bindings/net.lm2#L19518)
 
   **Result:** a new pbuf or NULL if allocation fails
 
   **Call shape [`pbuf_clone`](../../docs/core_catalog/bindings/net.lm2#L19518):**
 
   ```lm2
-  net\lwip\pbuf_clone(input_l input_type input_p)
+  net.lwip\pbuf_clone(input_l input_type input_p)
   ```
 
   **C implementation:** [pbuf.c:1346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1346)
@@ -1126,7 +1126,7 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\pbuf_coalesce`](../../docs/core_catalog/bindings/net.lm2#L21340)
+- [`net.pbuf_coalesce`](../../docs/core_catalog/bindings/net.lm2#L21340)
 
   **Result:** a new, single pbuf (p->next is NULL)
   or the old pbuf if allocation fails
@@ -1134,7 +1134,7 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
   **Call shape [`pbuf_coalesce`](../../docs/core_catalog/bindings/net.lm2#L21340):**
 
   ```lm2
-  net\lwip\pbuf_coalesce(input_p input_layer)
+  net.lwip\pbuf_coalesce(input_p input_layer)
   ```
 
   **C implementation:** [pbuf.c:1318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1318)
@@ -1147,7 +1147,7 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\pbuf_copy`](../../docs/core_catalog/bindings/net.lm2#L21563)
+- [`net.pbuf_copy`](../../docs/core_catalog/bindings/net.lm2#L21563)
 
   **Result:** ERR_OK if pbuf was copied
   ERR_ARG if one of the pbufs is NULL or p_to is not big
@@ -1157,7 +1157,7 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
   **Call shape [`pbuf_copy`](../../docs/core_catalog/bindings/net.lm2#L21563):**
 
   ```lm2
-  net\lwip\pbuf_copy(input_p_to input_p_from)
+  net.lwip\pbuf_copy(input_p_to input_p_from)
   ```
 
   **C implementation:** [pbuf.c:962](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-962)
@@ -1170,14 +1170,14 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\pbuf_copy_partial`](../../docs/core_catalog/bindings/net.lm2#L19853)
+- [`net.pbuf_copy_partial`](../../docs/core_catalog/bindings/net.lm2#L19853)
 
   **Result:** the number of bytes copied, or 0 on failure
 
   **Call shape [`pbuf_copy_partial`](../../docs/core_catalog/bindings/net.lm2#L19853):**
 
   ```lm2
-  net\lwip\pbuf_copy_partial(input_p input_dataptr input_len input_offset)
+  net.lwip\pbuf_copy_partial(input_p input_dataptr input_len input_offset)
   ```
 
   **C implementation:** [pbuf.c:1061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1061)
@@ -1190,7 +1190,7 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\pbuf_copy_partial_pbuf`](../../docs/core_catalog/bindings/net.lm2#L21580)
+- [`net.pbuf_copy_partial_pbuf`](../../docs/core_catalog/bindings/net.lm2#L21580)
 
   **Result:** ERR_OK if copy_len bytes were copied
   ERR_ARG if one of the pbufs is NULL or p_from is shorter than copy_len
@@ -1200,7 +1200,7 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
   **Call shape [`pbuf_copy_partial_pbuf`](../../docs/core_catalog/bindings/net.lm2#L21580):**
 
   ```lm2
-  net\lwip\pbuf_copy_partial_pbuf(input_p_to input_p_from input_copy_len input_offset)
+  net.lwip\pbuf_copy_partial_pbuf(input_p_to input_p_from input_copy_len input_offset)
   ```
 
   **C implementation:** [pbuf.c:989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-989)
@@ -1213,7 +1213,7 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\pbuf_dechain`](../../docs/core_catalog/bindings/net.lm2#L24007)
+- [`net.pbuf_dechain`](../../docs/core_catalog/bindings/net.lm2#L24007)
 
   Dechains the first pbuf from its succeeding pbufs in the chain.
 
@@ -1222,7 +1222,7 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
   **Call shape [`pbuf_dechain`](../../docs/core_catalog/bindings/net.lm2#L24007):**
 
   ```lm2
-  net\lwip\pbuf_dechain(input_p)
+  net.lwip\pbuf_dechain(input_p)
   ```
 
   <details>
@@ -1244,7 +1244,7 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\pbuf_fill_chksum`](../../docs/core_catalog/bindings/net.lm2#L21864)
+- [`net.pbuf_fill_chksum`](../../docs/core_catalog/bindings/net.lm2#L21864)
 
   Copies data into a single pbuf (*not* into a pbuf queue!) and updates the checksum while copying
 
@@ -1254,7 +1254,7 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
   **Call shape [`pbuf_fill_chksum`](../../docs/core_catalog/bindings/net.lm2#L21864):**
 
   ```lm2
-  net\lwip\pbuf_fill_chksum(input_p input_start_offset input_dataptr input_len input_chksum)
+  net.lwip\pbuf_fill_chksum(input_p input_start_offset input_dataptr input_len input_chksum)
   ```
 
   **C implementation:** [pbuf.c:1374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1374)
@@ -1267,7 +1267,7 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\pbuf_free`](../../docs/core_catalog/bindings/net.lm2#L24039)
+- [`net.pbuf_free`](../../docs/core_catalog/bindings/net.lm2#L24039)
 
   examples:
 
@@ -1277,7 +1277,7 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
   **Call shape [`pbuf_free`](../../docs/core_catalog/bindings/net.lm2#L24039):**
 
   ```lm2
-  net\lwip\pbuf_free(input_p)
+  net.lwip\pbuf_free(input_p)
   ```
 
   <details>
@@ -1307,14 +1307,14 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\pbuf_free_callback`](../../docs/core_catalog/bindings/net.lm2#L24017)
+- [`net.pbuf_free_callback`](../../docs/core_catalog/bindings/net.lm2#L24017)
 
   free pbufs or heap memory from another context without blocking
 
   **Call shape [`pbuf_free_callback`](../../docs/core_catalog/bindings/net.lm2#L24017):**
 
   ```lm2
-  net\lwip\pbuf_free_callback(input_p)
+  net.lwip\pbuf_free_callback(input_p)
   ```
 
   Source: [tcpip.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-95) · [LMX adapter: net.lm2:24011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24011) · [tcpip.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-96) · [LMX adapter: net.lm2:24011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24011)
@@ -1325,14 +1325,14 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\pbuf_free_ooseq`](../../docs/core_catalog/bindings/net.lm2#L23266)
+- [`net.pbuf_free_ooseq`](../../docs/core_catalog/bindings/net.lm2#L23266)
 
   Attempt to reclaim some memory from queued out-of-sequence TCP segments if we run out of pool pbufs. It's better to give priority to new packets if we're running out.
 
   **Call shape [`pbuf_free_ooseq`](../../docs/core_catalog/bindings/net.lm2#L23266):**
 
   ```lm2
-  net\lwip\pbuf_free_ooseq()
+  net.lwip\pbuf_free_ooseq()
   ```
 
   <details>
@@ -1353,14 +1353,14 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\pbuf_get_at`](../../docs/core_catalog/bindings/net.lm2#L19878)
+- [`net.pbuf_get_at`](../../docs/core_catalog/bindings/net.lm2#L19878)
 
   **Result:** byte at an offset into p OR ZERO IF 'offset' >= p->tot_len
 
   **Call shape [`pbuf_get_at`](../../docs/core_catalog/bindings/net.lm2#L19878):**
 
   ```lm2
-  net\lwip\pbuf_get_at(input_p input_offset)
+  net.lwip\pbuf_get_at(input_p input_offset)
   ```
 
   **C implementation:** [pbuf.c:1411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1411)
@@ -1373,7 +1373,7 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\pbuf_get_contiguous`](../../docs/core_catalog/bindings/net.lm2#L19836)
+- [`net.pbuf_get_contiguous`](../../docs/core_catalog/bindings/net.lm2#L19836)
 
   **Result:** - pointer into pbuf payload if that is already contiguous (no copy needed)
   - pointer to 'buffer' if data was not contiguous and had to be copied
@@ -1382,7 +1382,7 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
   **Call shape [`pbuf_get_contiguous`](../../docs/core_catalog/bindings/net.lm2#L19836):**
 
   ```lm2
-  net\lwip\pbuf_get_contiguous(input_p input_buffer input_bufsize input_len input_offset)
+  net.lwip\pbuf_get_contiguous(input_p input_buffer input_bufsize input_len input_offset)
   ```
 
   **C implementation:** [pbuf.c:1111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1111)
@@ -1395,7 +1395,7 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\pbuf_memcmp`](../../docs/core_catalog/bindings/net.lm2#L19895)
+- [`net.pbuf_memcmp`](../../docs/core_catalog/bindings/net.lm2#L19895)
 
   **Result:** zero if equal, nonzero otherwise
   (0xffff if p is too short, diffoffset+1 otherwise)
@@ -1403,7 +1403,7 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
   **Call shape [`pbuf_memcmp`](../../docs/core_catalog/bindings/net.lm2#L19895):**
 
   ```lm2
-  net\lwip\pbuf_memcmp(input_p input_offset input_s2 input_n)
+  net.lwip\pbuf_memcmp(input_p input_offset input_s2 input_n)
   ```
 
   **C implementation:** [pbuf.c:1474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1474)
@@ -1416,14 +1416,14 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\pbuf_memfind`](../../docs/core_catalog/bindings/net.lm2#L19815)
+- [`net.pbuf_memfind`](../../docs/core_catalog/bindings/net.lm2#L19815)
 
   **Result:** 0xFFFF if substr was not found in p or the index where it was found
 
   **Call shape [`pbuf_memfind`](../../docs/core_catalog/bindings/net.lm2#L19815):**
 
   ```lm2
-  net\lwip\pbuf_memfind(input_p input_mem input_mem_len input_start_offset)
+  net.lwip\pbuf_memfind(input_p input_mem input_mem_len input_start_offset)
   ```
 
   **C implementation:** [pbuf.c:1516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1516)
@@ -1436,12 +1436,12 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\pbuf_put_at`](../../docs/core_catalog/bindings/net.lm2#L21892)
+- [`net.pbuf_put_at`](../../docs/core_catalog/bindings/net.lm2#L21892)
 
   **Call shape [`pbuf_put_at`](../../docs/core_catalog/bindings/net.lm2#L21892):**
 
   ```lm2
-  net\lwip\pbuf_put_at(input_p input_offset input_data)
+  net.lwip\pbuf_put_at(input_p input_offset input_data)
   ```
 
   **C implementation:** [pbuf.c:1451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1451)
@@ -1454,12 +1454,12 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\pbuf_realloc`](../../docs/core_catalog/bindings/net.lm2#L21830)
+- [`net.pbuf_realloc`](../../docs/core_catalog/bindings/net.lm2#L21830)
 
   **Call shape [`pbuf_realloc`](../../docs/core_catalog/bindings/net.lm2#L21830):**
 
   ```lm2
-  net\lwip\pbuf_realloc(input_p input_size)
+  net.lwip\pbuf_realloc(input_p input_size)
   ```
 
   <details>
@@ -1482,12 +1482,12 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\pbuf_ref`](../../docs/core_catalog/bindings/net.lm2#L24059)
+- [`net.pbuf_ref`](../../docs/core_catalog/bindings/net.lm2#L24059)
 
   **Call shape [`pbuf_ref`](../../docs/core_catalog/bindings/net.lm2#L24059):**
 
   ```lm2
-  net\lwip\pbuf_ref(input_p)
+  net.lwip\pbuf_ref(input_p)
   ```
 
   **C implementation:** [pbuf.c:833](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-833)
@@ -1500,14 +1500,14 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\pbuf_skip`](../../docs/core_catalog/bindings/net.lm2#L21879)
+- [`net.pbuf_skip`](../../docs/core_catalog/bindings/net.lm2#L21879)
 
   **Result:** the pbuf in the queue where the offset is or NULL when the offset is too high
 
   **Call shape [`pbuf_skip`](../../docs/core_catalog/bindings/net.lm2#L21879):**
 
   ```lm2
-  net\lwip\pbuf_skip(input_in input_in_offset input_out_offset)
+  net.lwip\pbuf_skip(input_in input_in_offset input_out_offset)
   ```
 
   **C implementation:** [pbuf.c:1218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1218)
@@ -1520,14 +1520,14 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\pbuf_split_64k`](../../docs/core_catalog/bindings/net.lm2#L21595)
+- [`net.pbuf_split_64k`](../../docs/core_catalog/bindings/net.lm2#L21595)
 
   This method modifies a 'pbuf chain', so that its total length is smaller than 64K. The remainder of the original pbuf chain is stored in *rest. This function never creates new pbufs, but splits an existing chain in two parts. The tot_len of the modified packet queue will likely be smaller than 64K. 'packet queues' are not supported by this function.
 
   **Call shape [`pbuf_split_64k`](../../docs/core_catalog/bindings/net.lm2#L21595):**
 
   ```lm2
-  net\lwip\pbuf_split_64k(input_p input_rest)
+  net.lwip\pbuf_split_64k(input_p input_rest)
   ```
 
   **C implementation:** [pbuf.c:1153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1153)
@@ -1540,7 +1540,7 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\pbuf_strstr`](../../docs/core_catalog/bindings/net.lm2#L19798)
+- [`net.pbuf_strstr`](../../docs/core_catalog/bindings/net.lm2#L19798)
 
   Find occurrence of substr with length substr_len in pbuf p, start at offset start_offset WARNING: in contrast to strstr(), this one does not stop at the first \0 in the pbuf/source string!
 
@@ -1549,7 +1549,7 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
   **Call shape [`pbuf_strstr`](../../docs/core_catalog/bindings/net.lm2#L19798):**
 
   ```lm2
-  net\lwip\pbuf_strstr(input_p input_substr)
+  net.lwip\pbuf_strstr(input_p input_substr)
   ```
 
   **C implementation:** [pbuf.c:1543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1543)
@@ -1562,14 +1562,14 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\pbuf_take`](../../docs/core_catalog/bindings/net.lm2#L21227)
+- [`net.pbuf_take`](../../docs/core_catalog/bindings/net.lm2#L21227)
 
   **Result:** ERR_OK if successful, ERR_MEM if the pbuf is not big enough
 
   **Call shape [`pbuf_take`](../../docs/core_catalog/bindings/net.lm2#L21227):**
 
   ```lm2
-  net\lwip\pbuf_take(input_buf input_dataptr input_len)
+  net.lwip\pbuf_take(input_buf input_dataptr input_len)
   ```
 
   **C implementation:** [pbuf.c:1236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1236)
@@ -1582,14 +1582,14 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\pbuf_take_at`](../../docs/core_catalog/bindings/net.lm2#L21243)
+- [`net.pbuf_take_at`](../../docs/core_catalog/bindings/net.lm2#L21243)
 
   **Result:** ERR_OK if successful, ERR_MEM if the pbuf is not big enough
 
   **Call shape [`pbuf_take_at`](../../docs/core_catalog/bindings/net.lm2#L21243):**
 
   ```lm2
-  net\lwip\pbuf_take_at(input_buf input_dataptr input_len input_offset)
+  net.lwip\pbuf_take_at(input_buf input_dataptr input_len input_offset)
   ```
 
   **C implementation:** [pbuf.c:1280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1280)
@@ -1602,14 +1602,14 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\pbuf_try_get_at`](../../docs/core_catalog/bindings/net.lm2#L19866)
+- [`net.pbuf_try_get_at`](../../docs/core_catalog/bindings/net.lm2#L19866)
 
   **Result:** byte at an offset into p [0..0xFF] OR negative if 'offset' >= p->tot_len
 
   **Call shape [`pbuf_try_get_at`](../../docs/core_catalog/bindings/net.lm2#L19866):**
 
   ```lm2
-  net\lwip\pbuf_try_get_at(input_p input_offset)
+  net.lwip\pbuf_try_get_at(input_p input_offset)
   ```
 
   **C implementation:** [pbuf.c:1429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1429)
@@ -1631,14 +1631,14 @@ ICMP handles control replies and reports problems delivering IP packets.
 | `p`, `inp`, `c`, `t`, `pointer` | P holds the original packet; inp is its receiving interface. C/t selects the ICMP response reason. Pointer identifies the offending field within the packet for Parameter Problem. |
 | `str1`, `str2`, `len` | Stricmp compares two strings case-insensitively; strnicmp limits comparison to the first len characters. |
 
-- [`net\icmp6_dest_unreach`](../../docs/core_catalog/bindings/net.lm2#L21256)
+- [`net.icmp6_dest_unreach`](../../docs/core_catalog/bindings/net.lm2#L21256)
 
   Send an icmpv6 'destination unreachable' packet.
 
   **Call shape [`icmp6_dest_unreach`](../../docs/core_catalog/bindings/net.lm2#L21256):**
 
   ```lm2
-  net\lwip\icmp6_dest_unreach(input_p input_c)
+  net.lwip\icmp6_dest_unreach(input_p input_c)
   ```
 
   <details>
@@ -1659,14 +1659,14 @@ ICMP handles control replies and reports problems delivering IP packets.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\icmp6_input`](../../docs/core_catalog/bindings/net.lm2#L21652)
+- [`net.icmp6_input`](../../docs/core_catalog/bindings/net.lm2#L21652)
 
   Process an input ICMPv6 message. Called by ip6_input.
 
   **Call shape [`icmp6_input`](../../docs/core_catalog/bindings/net.lm2#L21652):**
 
   ```lm2
-  net\lwip\icmp6_input(input_p input_inp)
+  net.lwip\icmp6_input(input_p input_inp)
   ```
 
   <details>
@@ -1687,14 +1687,14 @@ ICMP handles control replies and reports problems delivering IP packets.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\icmp6_param_problem`](../../docs/core_catalog/bindings/net.lm2#L21271)
+- [`net.icmp6_param_problem`](../../docs/core_catalog/bindings/net.lm2#L21271)
 
   Send an icmpv6 'parameter problem' packet.
 
   **Call shape [`icmp6_param_problem`](../../docs/core_catalog/bindings/net.lm2#L21271):**
 
   ```lm2
-  net\lwip\icmp6_param_problem(input_p input_c input_pointer)
+  net.lwip\icmp6_param_problem(input_p input_c input_pointer)
   ```
 
   <details>
@@ -1716,14 +1716,14 @@ ICMP handles control replies and reports problems delivering IP packets.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\icmp6_time_exceeded`](../../docs/core_catalog/bindings/net.lm2#L21284)
+- [`net.icmp6_time_exceeded`](../../docs/core_catalog/bindings/net.lm2#L21284)
 
   Send an icmpv6 'time exceeded' packet.
 
   **Call shape [`icmp6_time_exceeded`](../../docs/core_catalog/bindings/net.lm2#L21284):**
 
   ```lm2
-  net\lwip\icmp6_time_exceeded(input_p input_c)
+  net.lwip\icmp6_time_exceeded(input_p input_c)
   ```
 
   <details>
@@ -1744,14 +1744,14 @@ ICMP handles control replies and reports problems delivering IP packets.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\icmp_dest_unreach`](../../docs/core_catalog/bindings/net.lm2#L21314)
+- [`net.icmp_dest_unreach`](../../docs/core_catalog/bindings/net.lm2#L21314)
 
   Send an icmp 'destination unreachable' packet, called from ip_input() if the transport layer protocol is unknown and from udp_input() if the local port is not bound.
 
   **Call shape [`icmp_dest_unreach`](../../docs/core_catalog/bindings/net.lm2#L21314):**
 
   ```lm2
-  net\lwip\icmp_dest_unreach(input_p input_t)
+  net.lwip\icmp_dest_unreach(input_p input_t)
   ```
 
   **C implementation:** [icmp.c:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Ficmp.c&lang=en#line-309)
@@ -1764,14 +1764,14 @@ ICMP handles control replies and reports problems delivering IP packets.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\icmp_input`](../../docs/core_catalog/bindings/net.lm2#L21659)
+- [`net.icmp_input`](../../docs/core_catalog/bindings/net.lm2#L21659)
 
   Processes ICMP input packets, called from ip_input().
 
   **Call shape [`icmp_input`](../../docs/core_catalog/bindings/net.lm2#L21659):**
 
   ```lm2
-  net\lwip\icmp_input(input_p input_inp)
+  net.lwip\icmp_input(input_p input_inp)
   ```
 
   <details>
@@ -1792,14 +1792,14 @@ ICMP handles control replies and reports problems delivering IP packets.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\icmp_time_exceeded`](../../docs/core_catalog/bindings/net.lm2#L21327)
+- [`net.icmp_time_exceeded`](../../docs/core_catalog/bindings/net.lm2#L21327)
 
   Send a 'time exceeded' packet, called from ip_forward() if TTL is 0.
 
   **Call shape [`icmp_time_exceeded`](../../docs/core_catalog/bindings/net.lm2#L21327):**
 
   ```lm2
-  net\lwip\icmp_time_exceeded(input_p input_t)
+  net.lwip\icmp_time_exceeded(input_p input_t)
   ```
 
   **C implementation:** [icmp.c:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Ficmp.c&lang=en#line-324)
@@ -1812,14 +1812,14 @@ ICMP handles control replies and reports problems delivering IP packets.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\lwip_stricmp`](../../docs/core_catalog/bindings/net.lm2#L18747)
+- [`net.lwip_stricmp`](../../docs/core_catalog/bindings/net.lm2#L18747)
 
   This can be #defined to stricmp() or strcasecmp() depending on your platform
 
   **Call shape [`lwip_stricmp`](../../docs/core_catalog/bindings/net.lm2#L18747):**
 
   ```lm2
-  net\lwip\lwip_stricmp(input_str1 input_str2)
+  net.lwip\lwip_stricmp(input_str1 input_str2)
   ```
 
   <a id="worked-capi_94ca03ca4947524c"></a>
@@ -1828,7 +1828,7 @@ ICMP handles control replies and reports problems delivering IP packets.
   Compare the host names Example.ORG and example.org ignoring ASCII case.
 
   ```lm2
-  int: order := net\lwip\lwip_stricmp(host canonical), sameHost := order = 0
+  int: order := net.lwip\lwip_stricmp(host canonical), sameHost := order = 0
   ```
 
   Both names identify the same host.
@@ -1843,14 +1843,14 @@ ICMP handles control replies and reports problems delivering IP packets.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\lwip_strnicmp`](../../docs/core_catalog/bindings/net.lm2#L18913)
+- [`net.lwip_strnicmp`](../../docs/core_catalog/bindings/net.lm2#L18913)
 
   This can be #defined to strnicmp() or strncasecmp() depending on your platform
 
   **Call shape [`lwip_strnicmp`](../../docs/core_catalog/bindings/net.lm2#L18913):**
 
   ```lm2
-  net\lwip\lwip_strnicmp(input_str1 input_str2 input_len)
+  net.lwip\lwip_strnicmp(input_str1 input_str2 input_len)
   ```
 
   **C implementation:** [def.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdef.c&lang=en#line-186)

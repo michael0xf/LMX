@@ -9,13 +9,13 @@
 
 ```lm2
 FixedPrediction:
-    network :ml\tinn\Tinn
+    network :ml.tinn\Tinn
     const: inputValues :@float
     const: target :@float
     return: float
     run:
         rate :float 0.0
-        return: ml\tinn\xttrain(network inputValues target rate)
+        return: ml.tinn\xttrain(network inputValues target rate)
 ```
 
 Предсказание равно 0,5, поэтому ошибка равна нулю.
@@ -56,7 +56,7 @@ Tinn xtbuild ( int nips , int nhid , int nops )
 **Форма вызова [`xtbuild`](../ml.lm2#L7496):**
 
 ```lm2
-ml\tinn\xtbuild(input_nips input_nhid input_nops)
+ml.tinn\xtbuild(input_nips input_nhid input_nops)
 ```
 
 **Реализация C:** [Tinn.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=ru#line-112)
@@ -84,7 +84,7 @@ void xtfree ( Tinn )
 **Форма вызова [`xtfree`](../ml.lm2#L7474):**
 
 ```lm2
-ml\tinn\xtfree(input_arg1)
+ml.tinn\xtfree(input_arg1)
 ```
 
 **Реализация C:** [Tinn.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=ru#line-161)
@@ -114,7 +114,7 @@ Tinn xtload ( const char * path )
 **Форма вызова [`xtload`](../ml.lm2#L7484):**
 
 ```lm2
-ml\tinn\xtload(input_path)
+ml.tinn\xtload(input_path)
 ```
 
 **Реализация C:** [Tinn.c:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=ru#line-143)
@@ -145,7 +145,7 @@ float * xtpredict ( Tinn , const float * in )
 **Форма вызова [`xtpredict`](../ml.lm2#L7519):**
 
 ```lm2
-ml\tinn\xtpredict(input_arg1 input_in)
+ml.tinn\xtpredict(input_arg1 input_in)
 ```
 
 **Реализация C:** [Tinn.c:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=ru#line-97)
@@ -167,20 +167,20 @@ include: "../bindings/math.lm2"
 TwoStageSigmoid:
     return: int
     run:
-        net :ml\tinn\Tinn ml\xtbuild(1 1 1)
+        net :ml.tinn\Tinn ml.xtbuild(1 1 1)
         Standard\assert(net\w != 0 && net\b != 0 && net\h != 0 && net\o != 0)
         net\w[0] := 0.5
         net\x[0] := 2
         net\b[0] := 0
         net\b[1] := -1
         input :[1]float [2]
-        const: out :@float ml\xtpredict(net @input[0])
+        const: out :@float ml.xtpredict(net @input[0])
         double:
-            hidden := 1 / (1 + math\exp(-1.0))
-            expected := 1 / (1 + math\exp(-(2 * hidden - 1)))
-        Standard\assert(math\fabs(net\h[0] - hidden) < 1e-6)
-        Standard\assert(math\fabs(out[0] - expected) < 1e-6)
-        ml\xtfree(net)
+            hidden := 1 / (1 + math.exp(-1.0))
+            expected := 1 / (1 + math.exp(-(2 * hidden - 1)))
+        Standard\assert(math.fabs(net\h[0] - hidden) < 1e-6)
+        Standard\assert(math.fabs(out[0] - expected) < 1e-6)
+        ml.xtfree(net)
         Standard\puts("hidden = 0.731059; output = 0.613516")
         return: 0
 ```
@@ -211,7 +211,7 @@ void xtprint ( const float * arr , const int size )
 **Форма вызова [`xtprint`](../ml.lm2#L7546):**
 
 ```lm2
-ml\tinn\xtprint(input_arr input_size)
+ml.tinn\xtprint(input_arr input_size)
 ```
 
 **Реализация C:** [Tinn.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=ru#line-170)
@@ -240,7 +240,7 @@ void xtsave ( Tinn , const char * path )
 **Форма вызова [`xtsave`](../ml.lm2#L7507):**
 
 ```lm2
-ml\tinn\xtsave(input_arg1 input_path)
+ml.tinn\xtsave(input_arg1 input_path)
 ```
 
 **Реализация C:** [Tinn.c:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=ru#line-131)
@@ -273,7 +273,7 @@ float xttrain ( Tinn , const float * in , const float * tg , float rate )
 **Форма вызова [`xttrain`](../ml.lm2#L7534):**
 
 ```lm2
-ml\tinn\xttrain(input_arg1 input_in input_tg input_rate)
+ml.tinn\xttrain(input_arg1 input_in input_tg input_rate)
 ```
 
 **Реализация C:** [Tinn.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=ru#line-104)

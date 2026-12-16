@@ -29,12 +29,12 @@
 | `crc`, `crc1`, `crc2`, `op` | Предыдущая сумма при продолжении расчёта; для combine передают суммы двух частей и длину второй части, чтобы получить сумму их конкатенации. |
 | `arg1`, `arg2`, `arg3` | В безымянных объявлениях zlib позиции crc32_combine/adler32_combine означают сумму первой части, сумму второй и длину второй части; в crc32/adler32 — начальную сумму, буфер и его длину. |
 
-- [`archive\CPU_IsSupported_CRC32`](../../docs/core_catalog/bindings/archive.lm2#L6540)
+- [`archive.CPU_IsSupported_CRC32`](../../docs/core_catalog/bindings/archive.lm2#L6540)
 
   **Форма вызова [`CPU_IsSupported_CRC32`](../../docs/core_catalog/bindings/archive.lm2#L6540):**
 
   ```lm2
-  archive\lzma_sdk\CPU_IsSupported_CRC32()
+  archive.lzma_sdk\CPU_IsSupported_CRC32()
   ```
 
   **Реализация C — варианты исходников:** [CpuArch.c:787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-787) · [CpuArch.c:825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-825)
@@ -47,14 +47,14 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`archive\Crc64GenerateTable`](../../docs/core_catalog/bindings/archive.lm2#L6625)
+- [`archive.Crc64GenerateTable`](../../docs/core_catalog/bindings/archive.lm2#L6625)
 
   внешний UInt64 g_Crc64Table[];
 
   **Форма вызова [`Crc64GenerateTable`](../../docs/core_catalog/bindings/archive.lm2#L6625):**
 
   ```lm2
-  archive\lzma_sdk\Crc64GenerateTable()
+  archive.lzma_sdk\Crc64GenerateTable()
   ```
 
   Источник: [XzCrc64.h:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzCrc64.h&lang=ru#line-13) · [LMX adapter: archive.lm2:6619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6619) · [XzCrc64.h:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzCrc64.h&lang=ru#line-15) · [LMX adapter: archive.lm2:6619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6619)
@@ -65,14 +65,14 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`archive\Crc64Update`](../../docs/core_catalog/bindings/archive.lm2#L4770)
+- [`archive.Crc64Update`](../../docs/core_catalog/bindings/archive.lm2#L4770)
 
   #define CRC64_UPDATE_BYTE(crc, b) (g_Crc64Table[((crc) ^ (b)) & 0xFF] ^ ((crc) >> 8))
 
   **Форма вызова [`Crc64Update`](../../docs/core_catalog/bindings/archive.lm2#L4770):**
 
   ```lm2
-  archive\lzma_sdk\Crc64Update(input_crc input_data input_size)
+  archive.lzma_sdk\Crc64Update(input_crc input_data input_size)
   ```
 
   Источник: [XzCrc64.h:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzCrc64.h&lang=ru#line-19) · [LMX adapter: archive.lm2:4760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4760) · [XzCrc64.h:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzCrc64.h&lang=ru#line-21) · [LMX adapter: archive.lm2:4760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4760)
@@ -83,12 +83,12 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`archive\CrcCalc`](../../docs/core_catalog/bindings/archive.lm2#L4809)
+- [`archive.CrcCalc`](../../docs/core_catalog/bindings/archive.lm2#L4809)
 
   **Форма вызова [`CrcCalc`](../../docs/core_catalog/bindings/archive.lm2#L4809):**
 
   ```lm2
-  archive\lzma_sdk\CrcCalc(input_data input_size)
+  archive.lzma_sdk\CrcCalc(input_data input_size)
   ```
 
   **Реализация C:** [7zCrc.c:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zCrc.c&lang=ru#line-298)
@@ -101,14 +101,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\CrcGenerateTable`](../../docs/core_catalog/bindings/archive.lm2#L6666)
+- [`archive.CrcGenerateTable`](../../docs/core_catalog/bindings/archive.lm2#L6666)
 
   Вызовите CrcGenerateTable один раз перед другими function CRC.
 
   **Форма вызова [`CrcGenerateTable`](../../docs/core_catalog/bindings/archive.lm2#L6666):**
 
   ```lm2
-  archive\lzma_sdk\CrcGenerateTable()
+  archive.lzma_sdk\CrcGenerateTable()
   ```
 
   <a id="worked-capi_191acfa161c0b61d"></a>
@@ -118,7 +118,7 @@
 
   ```lm2
   if: hasItem
-      archive\lzma_sdk\CrcGenerateTable()
+      archive.lzma_sdk\CrcGenerateTable()
       calls += 1
   ```
 
@@ -134,12 +134,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\CrcUpdate`](../../docs/core_catalog/bindings/archive.lm2#L4729)
+- [`archive.CrcUpdate`](../../docs/core_catalog/bindings/archive.lm2#L4729)
 
   **Форма вызова [`CrcUpdate`](../../docs/core_catalog/bindings/archive.lm2#L4729):**
 
   ```lm2
-  archive\lzma_sdk\CrcUpdate(input_crc input_data input_size)
+  archive.lzma_sdk\CrcUpdate(input_crc input_data input_size)
   ```
 
   Источник: [7zCrc.h:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zCrc.h&lang=ru#line-20) · [LMX adapter: archive.lm2:4720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4720)
@@ -150,12 +150,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\crc32_combine`](../../docs/core_catalog/bindings/archive.lm2#L12524)
+- [`archive.crc32_combine`](../../docs/core_catalog/bindings/archive.lm2#L12524)
 
   **Форма вызова [`crc32_combine`](../../docs/core_catalog/bindings/archive.lm2#L12524):**
 
   ```lm2
-  archive\zlib\crc32_combine(input_arg1 input_arg2 input_arg3)
+  archive.zlib\crc32_combine(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [crc32.c:981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcrc32.c&lang=ru#line-981)
@@ -185,13 +185,13 @@
               first := [49 50 51 52]
               second := [53 54 55 56 57]
               whole := [49 50 51 52 53 54 55 56 57]
-          archive\zlib\uLong:
-              left := archive\zlib\crc32(0 @first[0] 4)
-              right := archive\zlib\crc32(0 @second[0] 5)
-              combined := archive\crc32_combine(left right 5)
-          if: combined != archive\zlib\crc32(0 @whole[0] 9) || combined != 0xcbf43926
+          archive.zlib\uLong:
+              left := archive.zlib\crc32(0 @first[0] 4)
+              right := archive.zlib\crc32(0 @second[0] 5)
+              combined := archive.crc32_combine(left right 5)
+          if: combined != archive.zlib\crc32(0 @whole[0] 9) || combined != 0xcbf43926
               return: 1
-          if: archive\crc32_combine(left right 4) = combined
+          if: archive.crc32_combine(left right 4) = combined
               return: 1
           Standard\puts("zlib-combine-checksums: ok")
           return: 0
@@ -201,12 +201,12 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-combine-checksums.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-combine-checksums.lm3&lang=ru&ref=main#line-1)
 
-- [`archive\crc32_combine64`](../../docs/core_catalog/bindings/archive.lm2#L12504)
+- [`archive.crc32_combine64`](../../docs/core_catalog/bindings/archive.lm2#L12504)
 
   **Форма вызова [`crc32_combine64`](../../docs/core_catalog/bindings/archive.lm2#L12504):**
 
   ```lm2
-  archive\zlib\crc32_combine64(input_arg1 input_arg2 input_arg3)
+  archive.zlib\crc32_combine64(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [crc32.c:976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcrc32.c&lang=ru#line-976)
@@ -219,12 +219,12 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`archive\crc32_combine_gen`](../../docs/core_catalog/bindings/archive.lm2#L13020)
+- [`archive.crc32_combine_gen`](../../docs/core_catalog/bindings/archive.lm2#L13020)
 
   **Форма вызова [`crc32_combine_gen`](../../docs/core_catalog/bindings/archive.lm2#L13020):**
 
   ```lm2
-  archive\zlib\crc32_combine_gen(input_arg1)
+  archive.zlib\crc32_combine_gen(input_arg1)
   ```
 
   **Реализация C:** [crc32.c:964](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcrc32.c&lang=ru#line-964)
@@ -237,12 +237,12 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`archive\crc32_combine_gen64`](../../docs/core_catalog/bindings/archive.lm2#L13010)
+- [`archive.crc32_combine_gen64`](../../docs/core_catalog/bindings/archive.lm2#L13010)
 
   **Форма вызова [`crc32_combine_gen64`](../../docs/core_catalog/bindings/archive.lm2#L13010):**
 
   ```lm2
-  archive\zlib\crc32_combine_gen64(input_arg1)
+  archive.zlib\crc32_combine_gen64(input_arg1)
   ```
 
   **Реализация C:** [crc32.c:954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcrc32.c&lang=ru#line-954)
@@ -255,14 +255,14 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`archive\crc32_combine_op`](../../docs/core_catalog/bindings/archive.lm2#L12987)
+- [`archive.crc32_combine_op`](../../docs/core_catalog/bindings/archive.lm2#L12987)
 
   ZEXTERN uLong ZEXPORT crc32_combine_gen(z_off_t len2);
 
   **Форма вызова [`crc32_combine_op`](../../docs/core_catalog/bindings/archive.lm2#L12987):**
 
   ```lm2
-  archive\zlib\crc32_combine_op(input_crc1 input_crc2 input_op)
+  archive.zlib\crc32_combine_op(input_crc1 input_crc2 input_op)
   ```
 
   <details>
@@ -282,14 +282,14 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`archive\crc32_z`](../../docs/core_catalog/bindings/archive.lm2#L12484)
+- [`archive.crc32_z`](../../docs/core_catalog/bindings/archive.lm2#L12484)
 
   Обновите работающий CRC-32  с помощью byte buf[0..len-1] и верните обновленное значение CRC-32. A CRC-32 , которое находится в диапазоне 32-битного integer без знака. Если buf равен Z_NULL, эта function возвращает необходимое начальное значение crc. Предварительное и постобусловливание (дополнение до единицы) выполняется внутри этой function, поэтому приложение не должно выполнять его.
 
   **Форма вызова [`crc32_z`](../../docs/core_catalog/bindings/archive.lm2#L12484):**
 
   ```lm2
-  archive\zlib\crc32_z(input_crc input_buf input_len)
+  archive.zlib\crc32_z(input_crc input_buf input_len)
   ```
 
   <details>
@@ -316,14 +316,14 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`archive\get_crc_table`](../../docs/core_catalog/bindings/archive.lm2#L12965)
+- [`archive.get_crc_table`](../../docs/core_catalog/bindings/archive.lm2#L12965)
 
   ===================================================================== Эта function может использоваться ассемблерными версиями crc32() и для принудительной генерации таблиц CRC в многопоточном приложении.
 
   **Форма вызова [`get_crc_table`](../../docs/core_catalog/bindings/archive.lm2#L12965):**
 
   ```lm2
-  archive\zlib\get_crc_table()
+  archive.zlib\get_crc_table()
   ```
 
   **Реализация C:** [crc32.c:482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcrc32.c&lang=ru#line-482)
@@ -336,12 +336,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\crc32`](../../docs/core_catalog/bindings/archive.lm2#L8724)
+- [`archive.crc32`](../../docs/core_catalog/bindings/archive.lm2#L8724)
 
   **Форма вызова [`crc32`](../../docs/core_catalog/bindings/archive.lm2#L8724):**
 
   ```lm2
-  archive\miniz\crc32(input_crc input_ptr input_buf_len)
+  archive.miniz\crc32(input_crc input_ptr input_buf_len)
   ```
 
   **Реализация в заголовке:** [miniz.h:578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-578) · [LMX adapter: archive.lm2:8714](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8714)
@@ -354,14 +354,14 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`archive\mz_crc32`](../../docs/core_catalog/bindings/archive.lm2#L8733)
+- [`archive.mz_crc32`](../../docs/core_catalog/bindings/archive.lm2#L8733)
 
   mz_crc32() возвращает исходное значение CRC-32 , которое будет использоваться при вызове с ptr==NULL.
 
   **Форма вызова [`mz_crc32`](../../docs/core_catalog/bindings/archive.lm2#L8733):**
 
   ```lm2
-  archive\miniz\mz_crc32(input_crc input_ptr input_buf_len)
+  archive.miniz\mz_crc32(input_crc input_ptr input_buf_len)
   ```
 
   **Реализация C — варианты исходников:** [miniz.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=ru#line-70) · [miniz.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=ru#line-95)
@@ -374,12 +374,12 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`archive\z7_GetFunc_CrcUpdate`](../../docs/core_catalog/bindings/archive.lm2#L7533)
+- [`archive.z7_GetFunc_CrcUpdate`](../../docs/core_catalog/bindings/archive.lm2#L7533)
 
   **Форма вызова [`z7_GetFunc_CrcUpdate`](../../docs/core_catalog/bindings/archive.lm2#L7533):**
 
   ```lm2
-  archive\lzma_sdk\z7_GetFunc_CrcUpdate(input_algo)
+  archive.lzma_sdk\z7_GetFunc_CrcUpdate(input_algo)
   ```
 
   **Реализация C:** [7zCrc.c:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zCrc.c&lang=ru#line-377)
@@ -392,7 +392,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\zip_entry_crc32`](../../docs/core_catalog/bindings/archive.lm2#L789)
+- [`archive.zip_entry_crc32`](../../docs/core_catalog/bindings/archive.lm2#L789)
 
   Возвращает контрольную сумму CRC-32  текущей записи zip.
 
@@ -421,7 +421,7 @@
   **Форма вызова [`zip_entry_crc32`](../../docs/core_catalog/bindings/archive.lm2#L789):**
 
   ```lm2
-  archive\kuba_zip\zip_entry_crc32(input_zip)
+  archive.kuba_zip\zip_entry_crc32(input_zip)
   ```
 
   **Реализация C:** [zip.c:2393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2393)
@@ -434,14 +434,14 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`archive\zlib\crc32`](../../docs/core_catalog/bindings/archive.lm2#L12448)
+- [`archive.zlib\crc32`](../../docs/core_catalog/bindings/archive.lm2#L12448)
 
   ZEXTERN uLong ZEXPORT adler32_combine(uLong adler1, uLong adler2, z_off_t len2);
 
   **Форма вызова [`crc32`](../../docs/core_catalog/bindings/archive.lm2#L12448):**
 
   ```lm2
-  archive\zlib\crc32(input_crc input_buf input_len)
+  archive.zlib\crc32(input_crc input_buf input_len)
   ```
 
   <details>
@@ -469,10 +469,10 @@
 ```lm2
 BlockChecksum:
     const: digits :@
-    return: archive\lzma_sdk\UInt32_Z7_FASTCALL
+    return: archive.lzma_sdk\UInt32_Z7_FASTCALL
     run:
         byteCount :size_t 9
-        return: archive\lzma_sdk\CrcCalc(digits byteCount)
+        return: archive.lzma_sdk\CrcCalc(digits byteCount)
 ```
 
 Контрольная сумма равна `0xCBF43926`. Если захватить завершающий нулевой байт, изменится и сумма.
@@ -491,11 +491,11 @@ BlockChecksum:
 ```lm2
 ZipChecksum:
     const: bytes :@uchar
-    return: archive\miniz\mz_ulong
+    return: archive.miniz\mz_ulong
     run:
-        initial :archive\miniz\mz_ulong 0
+        initial :archive.miniz\mz_ulong 0
         count :size_t 9
-        return: archive\miniz\mz_crc32(initial bytes count)
+        return: archive.miniz\mz_crc32(initial bytes count)
 ```
 
 Контрольная сумма равна 3421780262. Включение завершающего нуля изменило бы объём входных данных.
@@ -515,12 +515,12 @@ ZipChecksum:
 | `adler` | Предыдущая сумма при продолжении расчёта; для combine передают суммы двух частей и длину второй части, чтобы получить сумму их конкатенации. |
 | `arg1`, `arg2`, `arg3` | В безымянных объявлениях zlib позиции crc32_combine/adler32_combine означают сумму первой части, сумму второй и длину второй части; в crc32/adler32 — начальную сумму, буфер и его длину. |
 
-- [`archive\adler32_combine`](../../docs/core_catalog/bindings/archive.lm2#L12517)
+- [`archive.adler32_combine`](../../docs/core_catalog/bindings/archive.lm2#L12517)
 
   **Форма вызова [`adler32_combine`](../../docs/core_catalog/bindings/archive.lm2#L12517):**
 
   ```lm2
-  archive\zlib\adler32_combine(input_arg1 input_arg2 input_arg3)
+  archive.zlib\adler32_combine(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [adler32.c:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fadler32.c&lang=ru#line-158)
@@ -533,12 +533,12 @@ ZipChecksum:
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`archive\adler32_combine64`](../../docs/core_catalog/bindings/archive.lm2#L12497)
+- [`archive.adler32_combine64`](../../docs/core_catalog/bindings/archive.lm2#L12497)
 
   **Форма вызова [`adler32_combine64`](../../docs/core_catalog/bindings/archive.lm2#L12497):**
 
   ```lm2
-  archive\zlib\adler32_combine64(input_arg1 input_arg2 input_arg3)
+  archive.zlib\adler32_combine64(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [adler32.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fadler32.c&lang=ru#line-162)
@@ -551,14 +551,14 @@ ZipChecksum:
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`archive\adler32_z`](../../docs/core_catalog/bindings/archive.lm2#L12466)
+- [`archive.adler32_z`](../../docs/core_catalog/bindings/archive.lm2#L12466)
 
   Обновите работающую контрольную сумму Adler-32 byte buf[0..len-1] и верните обновленную контрольную сумму. Значение Adler-32 находится в диапазоне 32-битного integer без знака. Если buf равен Z_NULL, эта function возвращает необходимое начальное значение контрольной суммы.
 
   **Форма вызова [`adler32_z`](../../docs/core_catalog/bindings/archive.lm2#L12466):**
 
   ```lm2
-  archive\zlib\adler32_z(input_adler input_buf input_len)
+  archive.zlib\adler32_z(input_adler input_buf input_len)
   ```
 
   <details>
@@ -587,12 +587,12 @@ ZipChecksum:
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`archive\adler32`](../../docs/core_catalog/bindings/archive.lm2#L8701)
+- [`archive.adler32`](../../docs/core_catalog/bindings/archive.lm2#L8701)
 
   **Форма вызова [`adler32`](../../docs/core_catalog/bindings/archive.lm2#L8701):**
 
   ```lm2
-  archive\miniz\adler32(input_adler input_ptr input_buf_len)
+  archive.miniz\adler32(input_adler input_ptr input_buf_len)
   ```
 
   **Реализация в заголовке:** [miniz.h:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-583) · [LMX adapter: archive.lm2:8691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8691)
@@ -605,14 +605,14 @@ ZipChecksum:
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`archive\mz_adler32`](../../docs/core_catalog/bindings/archive.lm2#L8710)
+- [`archive.mz_adler32`](../../docs/core_catalog/bindings/archive.lm2#L8710)
 
   mz_adler32() возвращает исходное значение adler-32, которое будет использоваться при вызове с ptr==NULL.
 
   **Форма вызова [`mz_adler32`](../../docs/core_catalog/bindings/archive.lm2#L8710):**
 
   ```lm2
-  archive\miniz\mz_adler32(input_adler input_ptr input_buf_len)
+  archive.miniz\mz_adler32(input_adler input_ptr input_buf_len)
   ```
 
   <details>
@@ -632,12 +632,12 @@ ZipChecksum:
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`archive\tdefl_get_adler32`](../../docs/core_catalog/bindings/archive.lm2#L10125)
+- [`archive.tdefl_get_adler32`](../../docs/core_catalog/bindings/archive.lm2#L10125)
 
   **Форма вызова [`tdefl_get_adler32`](../../docs/core_catalog/bindings/archive.lm2#L10125):**
 
   ```lm2
-  archive\miniz\tdefl_get_adler32(input_d)
+  archive.miniz\tdefl_get_adler32(input_d)
   ```
 
   <a id="worked-capi_f35053ed03415d0f"></a>
@@ -647,10 +647,10 @@ ZipChecksum:
 
   ```lm2
   ReadTdeflGetAdler32:
-      d :@archive\miniz\tdefl_compressor
-      return: archive\miniz\mz_uint32
+      d :@archive.miniz\tdefl_compressor
+      return: archive.miniz\mz_uint32
       run:
-          return: archive\miniz\tdefl_get_adler32(d)
+          return: archive.miniz\tdefl_get_adler32(d)
   ```
 
   При вызове `run` получим значение типа `mz_uint32`. Его можно передать следующему методу с таким же типом входа.
@@ -665,14 +665,14 @@ ZipChecksum:
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`archive\zlib\adler32`](../../docs/core_catalog/bindings/archive.lm2#L12433)
+- [`archive.zlib\adler32`](../../docs/core_catalog/bindings/archive.lm2#L12433)
 
   Функция вычисляет контрольную сумму. Её можно применять отдельно от сжатия данных.
 
   **Форма вызова [`adler32`](../../docs/core_catalog/bindings/archive.lm2#L12433):**
 
   ```lm2
-  archive\zlib\adler32(input_adler input_buf input_len)
+  archive.zlib\adler32(input_adler input_buf input_len)
   ```
 
   **Реализация C:** [adler32.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fadler32.c&lang=ru#line-128)
@@ -698,14 +698,14 @@ ZipChecksum:
       return: int
       run:
           message :[]uchar [87 105 107 105 112 101 100 105 97]
-          state :archive\zlib\uLong archive\zlib\adler32(0 0 0)
-          state := archive\zlib\adler32(state @message[0] 2)
-          prefix :archive\zlib\uLong state
-          if: archive\zlib\adler32(state @message[2] 0) != prefix
+          state :archive.zlib\uLong archive.zlib\adler32(0 0 0)
+          state := archive.zlib\adler32(state @message[0] 2)
+          prefix :archive.zlib\uLong state
+          if: archive.zlib\adler32(state @message[2] 0) != prefix
               return: 1
-          state := archive\zlib\adler32(state @message[2] 4)
-          state := archive\zlib\adler32(state @message[6] 3)
-          if: state != archive\zlib\adler32(1 @message[0] 9) || state != 0x11e60398
+          state := archive.zlib\adler32(state @message[2] 4)
+          state := archive.zlib\adler32(state @message[6] 3)
+          if: state != archive.zlib\adler32(1 @message[0] 9) || state != 0x11e60398
               return: 1
           Standard\puts("zlib-incremental-adler: ok")
           return: 0
@@ -722,14 +722,14 @@ ZipChecksum:
 | `input`, `length` | Байты, по которым вычисляется контрольная сумма, и их длина в байтах. Потоковый update добавляет эту порцию к ранее накопленному состоянию. |
 | `statePtr`, `seed`, `src_state`, `dst_state`, `hash`, `src`, `dst` | statePtr хранит потоковый хеш, seed задаёт начальное значение. copyState копирует состояние; canonical-преобразования переводят hash в переносимую байтовую запись и обратно. |
 
-- [`archive\XXH32`](../../docs/core_catalog/bindings/archive.lm2#L1541)
+- [`archive.XXH32`](../../docs/core_catalog/bindings/archive.lm2#L1541)
 
   Вычислите 32-битовый хеш последовательности "length" byte, хранящихся по адресу memory "input". Memory между input и input+length должна быть допустимой (выделенной и доступной для чтения). "seed" можно использовать для предсказуемого изменения результата. Скорость на Core 2 Duo @ 3 GHz (один thread, тест SMHasher): 5.4 GB/s
 
   **Форма вызова [`XXH32`](../../docs/core_catalog/bindings/archive.lm2#L1541):**
 
   ```lm2
-  archive\lz4\XXH32(input_input input_length input_seed)
+  archive.lz4\XXH32(input_input input_length input_seed)
   ```
 
   **Реализация C:** [xxhash.c:392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=ru#line-392)
@@ -742,14 +742,14 @@ ZipChecksum:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\XXH32_canonicalFromHash`](../../docs/core_catalog/bindings/archive.lm2#L2216)
+- [`archive.XXH32_canonicalFromHash`](../../docs/core_catalog/bindings/archive.lm2#L2216)
 
   type результатов XXH по умолчанию — это базовые unsigned bit 32 и 64. Каноническое представление соответствует удобочитаемому соглашению о записи, известному как big-endian (сначала большие цифры). Эти function позволяют преобразовывать результат хеширования в канонический format и обратно. Таким образом, хеш-значения могут быть записаны в файл или buffer, оставаясь сопоставимыми в разных системах.
 
   **Форма вызова [`XXH32_canonicalFromHash`](../../docs/core_catalog/bindings/archive.lm2#L2216):**
 
   ```lm2
-  archive\lz4\XXH32_canonicalFromHash(input_dst input_hash)
+  archive.lz4\XXH32_canonicalFromHash(input_dst input_hash)
   ```
 
   **Реализация C:** [xxhash.c:565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=ru#line-565)
@@ -762,12 +762,12 @@ ZipChecksum:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\XXH32_copyState`](../../docs/core_catalog/bindings/archive.lm2#L2241)
+- [`archive.XXH32_copyState`](../../docs/core_catalog/bindings/archive.lm2#L2241)
 
   **Форма вызова [`XXH32_copyState`](../../docs/core_catalog/bindings/archive.lm2#L2241):**
 
   ```lm2
-  archive\lz4\XXH32_copyState(input_dst_state input_src_state)
+  archive.lz4\XXH32_copyState(input_dst_state input_src_state)
   ```
 
   **Реализация C:** [xxhash.c:432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=ru#line-432)
@@ -780,14 +780,14 @@ ZipChecksum:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\XXH32_createState`](../../docs/core_catalog/bindings/archive.lm2#L2692)
+- [`archive.XXH32_createState`](../../docs/core_catalog/bindings/archive.lm2#L2692)
 
   ====== Потоковая передача хеша ======
 
   **Форма вызова [`XXH32_createState`](../../docs/core_catalog/bindings/archive.lm2#L2692):**
 
   ```lm2
-  archive\lz4\XXH32_createState()
+  archive.lz4\XXH32_createState()
   ```
 
   **Реализация C:** [xxhash.c:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=ru#line-422)
@@ -800,12 +800,12 @@ ZipChecksum:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\XXH32_digest`](../../docs/core_catalog/bindings/archive.lm2#L2910)
+- [`archive.XXH32_digest`](../../docs/core_catalog/bindings/archive.lm2#L2910)
 
   **Форма вызова [`XXH32_digest`](../../docs/core_catalog/bindings/archive.lm2#L2910):**
 
   ```lm2
-  archive\lz4\XXH32_digest(input_statePtr)
+  archive.lz4\XXH32_digest(input_statePtr)
   ```
 
   **Реализация C:** [xxhash.c:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=ru#line-546)
@@ -818,12 +818,12 @@ ZipChecksum:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\XXH32_freeState`](../../docs/core_catalog/bindings/archive.lm2#L2843)
+- [`archive.XXH32_freeState`](../../docs/core_catalog/bindings/archive.lm2#L2843)
 
   **Форма вызова [`XXH32_freeState`](../../docs/core_catalog/bindings/archive.lm2#L2843):**
 
   ```lm2
-  archive\lz4\XXH32_freeState(input_statePtr)
+  archive.lz4\XXH32_freeState(input_statePtr)
   ```
 
   **Реализация C:** [xxhash.c:426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=ru#line-426)
@@ -836,12 +836,12 @@ ZipChecksum:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\XXH32_hashFromCanonical`](../../docs/core_catalog/bindings/archive.lm2#L2899)
+- [`archive.XXH32_hashFromCanonical`](../../docs/core_catalog/bindings/archive.lm2#L2899)
 
   **Форма вызова [`XXH32_hashFromCanonical`](../../docs/core_catalog/bindings/archive.lm2#L2899):**
 
   ```lm2
-  archive\lz4\XXH32_hashFromCanonical(input_src)
+  archive.lz4\XXH32_hashFromCanonical(input_src)
   ```
 
   **Реализация C:** [xxhash.c:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=ru#line-572)
@@ -854,12 +854,12 @@ ZipChecksum:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\XXH32_reset`](../../docs/core_catalog/bindings/archive.lm2#L2253)
+- [`archive.XXH32_reset`](../../docs/core_catalog/bindings/archive.lm2#L2253)
 
   **Форма вызова [`XXH32_reset`](../../docs/core_catalog/bindings/archive.lm2#L2253):**
 
   ```lm2
-  archive\lz4\XXH32_reset(input_statePtr input_seed)
+  archive.lz4\XXH32_reset(input_statePtr input_seed)
   ```
 
   **Реализация C:** [xxhash.c:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=ru#line-437)
@@ -872,12 +872,12 @@ ZipChecksum:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\XXH32_update`](../../docs/core_catalog/bindings/archive.lm2#L2230)
+- [`archive.XXH32_update`](../../docs/core_catalog/bindings/archive.lm2#L2230)
 
   **Форма вызова [`XXH32_update`](../../docs/core_catalog/bindings/archive.lm2#L2230):**
 
   ```lm2
-  archive\lz4\XXH32_update(input_statePtr input_input input_length)
+  archive.lz4\XXH32_update(input_statePtr input_input input_length)
   ```
 
   **Реализация C:** [xxhash.c:515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=ru#line-515)
@@ -890,14 +890,14 @@ ZipChecksum:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\XXH64`](../../docs/core_catalog/bindings/archive.lm2#L1558)
+- [`archive.XXH64`](../../docs/core_catalog/bindings/archive.lm2#L1558)
 
   Вычислив 64-битный хэш последовательности длиной "len", хранящейся по адресу memory "input". "seed" , можно использовать для предсказуемого изменения результата. Эта function работает быстрее в системах с разрядностью 64, но медленнее в системах с разрядностью 32 (см. тест).
 
   **Форма вызова [`XXH64`](../../docs/core_catalog/bindings/archive.lm2#L1558):**
 
   ```lm2
-  archive\lz4\XXH64(input_input input_length input_seed)
+  archive.lz4\XXH64(input_input input_length input_seed)
   ```
 
   **Реализация C:** [xxhash.c:855](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=ru#line-855)
@@ -910,14 +910,14 @@ ZipChecksum:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\XXH64_canonicalFromHash`](../../docs/core_catalog/bindings/archive.lm2#L2265)
+- [`archive.XXH64_canonicalFromHash`](../../docs/core_catalog/bindings/archive.lm2#L2265)
 
   ====== Каноническое представление ======
 
   **Форма вызова [`XXH64_canonicalFromHash`](../../docs/core_catalog/bindings/archive.lm2#L2265):**
 
   ```lm2
-  archive\lz4\XXH64_canonicalFromHash(input_dst input_hash)
+  archive.lz4\XXH64_canonicalFromHash(input_dst input_hash)
   ```
 
   **Реализация C:** [xxhash.c:1018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=ru#line-1018)
@@ -930,12 +930,12 @@ ZipChecksum:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\XXH64_copyState`](../../docs/core_catalog/bindings/archive.lm2#L2290)
+- [`archive.XXH64_copyState`](../../docs/core_catalog/bindings/archive.lm2#L2290)
 
   **Форма вызова [`XXH64_copyState`](../../docs/core_catalog/bindings/archive.lm2#L2290):**
 
   ```lm2
-  archive\lz4\XXH64_copyState(input_dst_state input_src_state)
+  archive.lz4\XXH64_copyState(input_dst_state input_src_state)
   ```
 
   **Реализация C:** [xxhash.c:893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=ru#line-893)
@@ -948,14 +948,14 @@ ZipChecksum:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\XXH64_createState`](../../docs/core_catalog/bindings/archive.lm2#L2701)
+- [`archive.XXH64_createState`](../../docs/core_catalog/bindings/archive.lm2#L2701)
 
   ====== Потоковая передача хеша ======
 
   **Форма вызова [`XXH64_createState`](../../docs/core_catalog/bindings/archive.lm2#L2701):**
 
   ```lm2
-  archive\lz4\XXH64_createState()
+  archive.lz4\XXH64_createState()
   ```
 
   **Реализация C:** [xxhash.c:883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=ru#line-883)
@@ -968,12 +968,12 @@ ZipChecksum:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\XXH64_digest`](../../docs/core_catalog/bindings/archive.lm2#L2931)
+- [`archive.XXH64_digest`](../../docs/core_catalog/bindings/archive.lm2#L2931)
 
   **Форма вызова [`XXH64_digest`](../../docs/core_catalog/bindings/archive.lm2#L2931):**
 
   ```lm2
-  archive\lz4\XXH64_digest(input_statePtr)
+  archive.lz4\XXH64_digest(input_statePtr)
   ```
 
   **Реализация C:** [xxhash.c:1005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=ru#line-1005)
@@ -986,12 +986,12 @@ ZipChecksum:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\XXH64_freeState`](../../docs/core_catalog/bindings/archive.lm2#L2853)
+- [`archive.XXH64_freeState`](../../docs/core_catalog/bindings/archive.lm2#L2853)
 
   **Форма вызова [`XXH64_freeState`](../../docs/core_catalog/bindings/archive.lm2#L2853):**
 
   ```lm2
-  archive\lz4\XXH64_freeState(input_statePtr)
+  archive.lz4\XXH64_freeState(input_statePtr)
   ```
 
   **Реализация C:** [xxhash.c:887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=ru#line-887)
@@ -1004,12 +1004,12 @@ ZipChecksum:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\XXH64_hashFromCanonical`](../../docs/core_catalog/bindings/archive.lm2#L2920)
+- [`archive.XXH64_hashFromCanonical`](../../docs/core_catalog/bindings/archive.lm2#L2920)
 
   **Форма вызова [`XXH64_hashFromCanonical`](../../docs/core_catalog/bindings/archive.lm2#L2920):**
 
   ```lm2
-  archive\lz4\XXH64_hashFromCanonical(input_src)
+  archive.lz4\XXH64_hashFromCanonical(input_src)
   ```
 
   **Реализация C:** [xxhash.c:1025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=ru#line-1025)
@@ -1022,12 +1022,12 @@ ZipChecksum:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\XXH64_reset`](../../docs/core_catalog/bindings/archive.lm2#L2302)
+- [`archive.XXH64_reset`](../../docs/core_catalog/bindings/archive.lm2#L2302)
 
   **Форма вызова [`XXH64_reset`](../../docs/core_catalog/bindings/archive.lm2#L2302):**
 
   ```lm2
-  archive\lz4\XXH64_reset(input_statePtr input_seed)
+  archive.lz4\XXH64_reset(input_statePtr input_seed)
   ```
 
   **Реализация C:** [xxhash.c:898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=ru#line-898)
@@ -1040,12 +1040,12 @@ ZipChecksum:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\XXH64_update`](../../docs/core_catalog/bindings/archive.lm2#L2279)
+- [`archive.XXH64_update`](../../docs/core_catalog/bindings/archive.lm2#L2279)
 
   **Форма вызова [`XXH64_update`](../../docs/core_catalog/bindings/archive.lm2#L2279):**
 
   ```lm2
-  archive\lz4\XXH64_update(input_statePtr input_input input_length)
+  archive.lz4\XXH64_update(input_statePtr input_input input_length)
   ```
 
   **Реализация C:** [xxhash.c:971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=ru#line-971)
@@ -1058,14 +1058,14 @@ ZipChecksum:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\XXH_versionNumber`](../../docs/core_catalog/bindings/archive.lm2#L2724)
+- [`archive.XXH_versionNumber`](../../docs/core_catalog/bindings/archive.lm2#L2724)
 
   ************************************ Версия *************************************
 
   **Форма вызова [`XXH_versionNumber`](../../docs/core_catalog/bindings/archive.lm2#L2724):**
 
   ```lm2
-  archive\lz4\XXH_versionNumber()
+  archive.lz4\XXH_versionNumber()
   ```
 
   <a id="worked-capi_06f3187ba047c0ca"></a>
@@ -1074,7 +1074,7 @@ ZipChecksum:
   Проверим, совпадает ли числовая версия с сохранённой в `expectedVersion`.
 
   ```lm2
-  versionCode :uint archive\lz4\XXH_versionNumber()
+  versionCode :uint archive.lz4\XXH_versionNumber()
   sameVersion :int (versionCode = expectedVersion)
   ```
 
@@ -1097,12 +1097,12 @@ ZipChecksum:
 | `data`, `size` | Байты, по которым вычисляется контрольная сумма, и их длина в байтах. Потоковый update добавляет эту порцию к ранее накопленному состоянию. |
 | `p`, `digest`, `algo` | Состояние SHA, буфер итогового digest и идентификатор варианта алгоритма там, где операция его принимает. |
 
-- [`archive\CPU_IsSupported_SHA`](../../docs/core_catalog/bindings/archive.lm2#L6560)
+- [`archive.CPU_IsSupported_SHA`](../../docs/core_catalog/bindings/archive.lm2#L6560)
 
   **Форма вызова [`CPU_IsSupported_SHA`](../../docs/core_catalog/bindings/archive.lm2#L6560):**
 
   ```lm2
-  archive\lzma_sdk\CPU_IsSupported_SHA()
+  archive.lzma_sdk\CPU_IsSupported_SHA()
   ```
 
   **Реализация C:** [CpuArch.c:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-474)
@@ -1115,14 +1115,14 @@ ZipChecksum:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\CPU_IsSupported_SHA1`](../../docs/core_catalog/bindings/archive.lm2#L6566)
+- [`archive.CPU_IsSupported_SHA1`](../../docs/core_catalog/bindings/archive.lm2#L6566)
 
   BoolInt CPU_IsSupported_SHA3(void) {возврат z7_sysctlbyname_Get_BoolInt("hw.optional.armv8_2_sha3"); }
 
   **Форма вызова [`CPU_IsSupported_SHA1`](../../docs/core_catalog/bindings/archive.lm2#L6566):**
 
   ```lm2
-  archive\lzma_sdk\CPU_IsSupported_SHA1()
+  archive.lzma_sdk\CPU_IsSupported_SHA1()
   ```
 
   **Реализация C:** [CpuArch.c:853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-853)
@@ -1135,12 +1135,12 @@ ZipChecksum:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\CPU_IsSupported_SHA2`](../../docs/core_catalog/bindings/archive.lm2#L6571)
+- [`archive.CPU_IsSupported_SHA2`](../../docs/core_catalog/bindings/archive.lm2#L6571)
 
   **Форма вызова [`CPU_IsSupported_SHA2`](../../docs/core_catalog/bindings/archive.lm2#L6571):**
 
   ```lm2
-  archive\lzma_sdk\CPU_IsSupported_SHA2()
+  archive.lzma_sdk\CPU_IsSupported_SHA2()
   ```
 
   **Реализация C:** [CpuArch.c:854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-854)
@@ -1153,12 +1153,12 @@ ZipChecksum:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\CPU_IsSupported_SHA512`](../../docs/core_catalog/bindings/archive.lm2#L6576)
+- [`archive.CPU_IsSupported_SHA512`](../../docs/core_catalog/bindings/archive.lm2#L6576)
 
   **Форма вызова [`CPU_IsSupported_SHA512`](../../docs/core_catalog/bindings/archive.lm2#L6576):**
 
   ```lm2
-  archive\lzma_sdk\CPU_IsSupported_SHA512()
+  archive.lzma_sdk\CPU_IsSupported_SHA512()
   ```
 
   **Реализация C — варианты исходников:** [CpuArch.c:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-488) · [CpuArch.c:835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-835)
@@ -1171,14 +1171,14 @@ ZipChecksum:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Sha256Prepare`](../../docs/core_catalog/bindings/archive.lm2#L6652)
+- [`archive.Sha256Prepare`](../../docs/core_catalog/bindings/archive.lm2#L6652)
 
   вызовите Sha256Prepare() один раз при запуске программы. Он подготавливает все поддерживаемые реализации и определяет самую быструю реализацию.
 
   **Форма вызова [`Sha256Prepare`](../../docs/core_catalog/bindings/archive.lm2#L6652):**
 
   ```lm2
-  archive\lzma_sdk\Sha256Prepare()
+  archive.lzma_sdk\Sha256Prepare()
   ```
 
   Источник: [Sha256.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSha256.h&lang=ru#line-77) · [LMX adapter: archive.lm2:6636](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6636) · [Sha256.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSha256.h&lang=ru#line-82) · [LMX adapter: archive.lm2:6636](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6636)
@@ -1189,12 +1189,12 @@ ZipChecksum:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Sha256_Final`](../../docs/core_catalog/bindings/archive.lm2#L5691)
+- [`archive.Sha256_Final`](../../docs/core_catalog/bindings/archive.lm2#L5691)
 
   **Форма вызова [`Sha256_Final`](../../docs/core_catalog/bindings/archive.lm2#L5691):**
 
   ```lm2
-  archive\lzma_sdk\Sha256_Final(input_p input_digest)
+  archive.lzma_sdk\Sha256_Final(input_p input_digest)
   ```
 
   Источник: [Sha256.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSha256.h&lang=ru#line-70) · [LMX adapter: archive.lm2:5685](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5685)
@@ -1205,12 +1205,12 @@ ZipChecksum:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Sha256_Init`](../../docs/core_catalog/bindings/archive.lm2#L7248)
+- [`archive.Sha256_Init`](../../docs/core_catalog/bindings/archive.lm2#L7248)
 
   **Форма вызова [`Sha256_Init`](../../docs/core_catalog/bindings/archive.lm2#L7248):**
 
   ```lm2
-  archive\lzma_sdk\Sha256_Init(input_p)
+  archive.lzma_sdk\Sha256_Init(input_p)
   ```
 
   Источник: [Sha256.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSha256.h&lang=ru#line-68) · [LMX adapter: archive.lm2:7244](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7244)
@@ -1221,12 +1221,12 @@ ZipChecksum:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Sha256_InitState`](../../docs/core_catalog/bindings/archive.lm2#L7253)
+- [`archive.Sha256_InitState`](../../docs/core_catalog/bindings/archive.lm2#L7253)
 
   **Форма вызова [`Sha256_InitState`](../../docs/core_catalog/bindings/archive.lm2#L7253):**
 
   ```lm2
-  archive\lzma_sdk\Sha256_InitState(input_p)
+  archive.lzma_sdk\Sha256_InitState(input_p)
   ```
 
   Источник: [Sha256.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSha256.h&lang=ru#line-67) · [LMX adapter: archive.lm2:7244](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7244)
@@ -1237,7 +1237,7 @@ ZipChecksum:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Sha256_SetFunction`](../../docs/core_catalog/bindings/archive.lm2#L5719)
+- [`archive.Sha256_SetFunction`](../../docs/core_catalog/bindings/archive.lm2#L5719)
 
   Sha256_SetFunction()
 
@@ -1246,7 +1246,7 @@ ZipChecksum:
   **Форма вызова [`Sha256_SetFunction`](../../docs/core_catalog/bindings/archive.lm2#L5719):**
 
   ```lm2
-  archive\lzma_sdk\Sha256_SetFunction(input_p input_algo)
+  archive.lzma_sdk\Sha256_SetFunction(input_p input_algo)
   ```
 
   <a id="worked-capi_ff5051eb8ecbf20d"></a>
@@ -1256,11 +1256,11 @@ ZipChecksum:
 
   ```lm2
   ReadSha256SetFunction:
-      p :@archive\lzma_sdk\CSha256
+      p :@archive.lzma_sdk\CSha256
       algo :uint
-      return: archive\lzma_sdk\BoolInt
+      return: archive.lzma_sdk\BoolInt
       run:
-          return: archive\lzma_sdk\Sha256_SetFunction(p algo)
+          return: archive.lzma_sdk\Sha256_SetFunction(p algo)
   ```
 
   При вызове `run` получим значение типа `BoolInt`. Его можно передать следующему методу с таким же типом входа.
@@ -1273,12 +1273,12 @@ ZipChecksum:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Sha256_Update`](../../docs/core_catalog/bindings/archive.lm2#L5704)
+- [`archive.Sha256_Update`](../../docs/core_catalog/bindings/archive.lm2#L5704)
 
   **Форма вызова [`Sha256_Update`](../../docs/core_catalog/bindings/archive.lm2#L5704):**
 
   ```lm2
-  archive\lzma_sdk\Sha256_Update(input_p input_data input_size)
+  archive.lzma_sdk\Sha256_Update(input_p input_data input_size)
   ```
 
   Источник: [Sha256.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSha256.h&lang=ru#line-69) · [LMX adapter: archive.lm2:5696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5696)

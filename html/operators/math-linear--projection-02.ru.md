@@ -28,7 +28,7 @@
 | `eye`, `center` | Положение камеры и точка, на которую она смотрит: два вектора из трёх координат. |
 | `dir`, `up` | Направление взгляда вместо целевой точки и направление вверх. |
 
-- [`math\linear\glms_look_anyup_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L26789)
+- [`math.linear\glms_look_anyup_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L26789)
 
   настройте матрицу вида с левой системой координат и пространством отсечения [0, 1].
 
@@ -37,7 +37,7 @@
   **Форма вызова [`glms_look_anyup_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L26789):**
 
   ```lm2
-  math\linear\cglm\glms_look_anyup_lh_zo(input_eye input_dir)
+  math.linear\cglm\glms_look_anyup_lh_zo(input_eye input_dir)
   ```
 
   <a id="worked-capi_09740d3b64c3e7a9"></a>
@@ -47,11 +47,11 @@
 
   ```lm2
   ReadGlmsLookAnyupLhZo:
-      eye :math\linear\cglm\vec3s
-      dir :math\linear\cglm\vec3s
-      return: math\linear\cglm\mat4s
+      eye :math.linear\cglm\vec3s
+      dir :math.linear\cglm\vec3s
+      return: math.linear\cglm\mat4s
       run:
-          return: math\linear\cglm\glms_look_anyup_lh_zo(eye dir)
+          return: math.linear\cglm\glms_look_anyup_lh_zo(eye dir)
   ```
 
   При вызове `run` получим значение типа `mat4s`. Его можно передать следующему методу с таким же типом входа.
@@ -73,7 +73,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_look_anyup_rh_no`](../../docs/core_catalog/bindings/math.lm2#L26797)
+- [`math.linear\glms_look_anyup_rh_no`](../../docs/core_catalog/bindings/math.lm2#L26797)
 
   настройте матрицу вида с правой системой координат и пространством отсечения [-1, 1].
 
@@ -82,7 +82,7 @@
   **Форма вызова [`glms_look_anyup_rh_no`](../../docs/core_catalog/bindings/math.lm2#L26797):**
 
   ```lm2
-  math\linear\cglm\glms_look_anyup_rh_no(input_eye input_dir)
+  math.linear\cglm\glms_look_anyup_rh_no(input_eye input_dir)
   ```
 
   <details>
@@ -102,7 +102,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_look_anyup_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L26805)
+- [`math.linear\glms_look_anyup_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L26805)
 
   настройте матрицу вида с правой системой координат и пространством отсечения [0, 1].
 
@@ -111,7 +111,7 @@
   **Форма вызова [`glms_look_anyup_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L26805):**
 
   ```lm2
-  math\linear\cglm\glms_look_anyup_rh_zo(input_eye input_dir)
+  math.linear\cglm\glms_look_anyup_rh_zo(input_eye input_dir)
   ```
 
   <details>
@@ -131,7 +131,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_look_lh_no`](../../docs/core_catalog/bindings/math.lm2#L26827)
+- [`math.linear\glms_look_lh_no`](../../docs/core_catalog/bindings/math.lm2#L26827)
 
   настройте матрицу вида с левой системой координат и пространством отсечения [-1, 1].
 
@@ -140,7 +140,7 @@
   **Форма вызова [`glms_look_lh_no`](../../docs/core_catalog/bindings/math.lm2#L26827):**
 
   ```lm2
-  math\linear\cglm\glms_look_lh_no(input_eye input_dir input_up)
+  math.linear\cglm\glms_look_lh_no(input_eye input_dir input_up)
   ```
 
   <details>
@@ -162,7 +162,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_look_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L26836)
+- [`math.linear\glms_look_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L26836)
 
   настройте матрицу вида с левой системой координат и пространством отсечения [0, 1].
 
@@ -171,7 +171,7 @@
   **Форма вызова [`glms_look_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L26836):**
 
   ```lm2
-  math\linear\cglm\glms_look_lh_zo(input_eye input_dir input_up)
+  math.linear\cglm\glms_look_lh_zo(input_eye input_dir input_up)
   ```
 
   <details>
@@ -193,7 +193,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_look_rh_no`](../../docs/core_catalog/bindings/math.lm2#L26845)
+- [`math.linear\glms_look_rh_no`](../../docs/core_catalog/bindings/math.lm2#L26845)
 
   настройте матрицу вида с правой системой координат и пространством отсечения [-1, 1].
 
@@ -202,7 +202,7 @@
   **Форма вызова [`glms_look_rh_no`](../../docs/core_catalog/bindings/math.lm2#L26845):**
 
   ```lm2
-  math\linear\cglm\glms_look_rh_no(input_eye input_dir input_up)
+  math.linear\cglm\glms_look_rh_no(input_eye input_dir input_up)
   ```
 
   <details>
@@ -224,7 +224,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_look_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L26854)
+- [`math.linear\glms_look_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L26854)
 
   настройте матрицу вида с правой системой координат и пространством отсечения [0, 1].
 
@@ -233,7 +233,7 @@
   **Форма вызова [`glms_look_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L26854):**
 
   ```lm2
-  math\linear\cglm\glms_look_rh_zo(input_eye input_dir input_up)
+  math.linear\cglm\glms_look_rh_zo(input_eye input_dir input_up)
   ```
 
   <details>
@@ -255,7 +255,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_lookat`](../../docs/core_catalog/bindings/math.lm2#L26725)
+- [`math.linear\glms_lookat`](../../docs/core_catalog/bindings/math.lm2#L26725)
 
   настроить матрицу просмотра
 
@@ -264,7 +264,7 @@
   **Форма вызова [`glms_lookat`](../../docs/core_catalog/bindings/math.lm2#L26725):**
 
   ```lm2
-  math\linear\cglm\glms_lookat(input_eye input_center input_up)
+  math.linear\cglm\glms_lookat(input_eye input_center input_up)
   ```
 
   <details>
@@ -284,7 +284,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_lookat_lh_no`](../../docs/core_catalog/bindings/math.lm2#L26734)
+- [`math.linear\glms_lookat_lh_no`](../../docs/core_catalog/bindings/math.lm2#L26734)
 
   настройте матрицу вида с левой системой координат и пространством отсечения [-1, 1].
 
@@ -293,7 +293,7 @@
   **Форма вызова [`glms_lookat_lh_no`](../../docs/core_catalog/bindings/math.lm2#L26734):**
 
   ```lm2
-  math\linear\cglm\glms_lookat_lh_no(input_eye input_center input_up)
+  math.linear\cglm\glms_lookat_lh_no(input_eye input_center input_up)
   ```
 
   <details>
@@ -313,7 +313,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_lookat_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L26743)
+- [`math.linear\glms_lookat_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L26743)
 
   настройте матрицу вида с левой системой координат и пространством отсечения [0, 1].
 
@@ -322,7 +322,7 @@
   **Форма вызова [`glms_lookat_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L26743):**
 
   ```lm2
-  math\linear\cglm\glms_lookat_lh_zo(input_eye input_center input_up)
+  math.linear\cglm\glms_lookat_lh_zo(input_eye input_center input_up)
   ```
 
   <details>
@@ -342,7 +342,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_lookat_rh_no`](../../docs/core_catalog/bindings/math.lm2#L26752)
+- [`math.linear\glms_lookat_rh_no`](../../docs/core_catalog/bindings/math.lm2#L26752)
 
   настройте матрицу вида с правой системой координат и пространством отсечения [-1, 1].
 
@@ -351,7 +351,7 @@
   **Форма вызова [`glms_lookat_rh_no`](../../docs/core_catalog/bindings/math.lm2#L26752):**
 
   ```lm2
-  math\linear\cglm\glms_lookat_rh_no(input_eye input_center input_up)
+  math.linear\cglm\glms_lookat_rh_no(input_eye input_center input_up)
   ```
 
   <details>
@@ -371,7 +371,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_lookat_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L26761)
+- [`math.linear\glms_lookat_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L26761)
 
   настройте матрицу вида с правой системой координат и пространством отсечения [0, 1].
 
@@ -380,7 +380,7 @@
   **Форма вызова [`glms_lookat_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L26761):**
 
   ```lm2
-  math\linear\cglm\glms_lookat_rh_zo(input_eye input_center input_up)
+  math.linear\cglm\glms_lookat_rh_zo(input_eye input_center input_up)
   ```
 
   <details>
@@ -409,7 +409,7 @@
 | `aspect` | Вертикальный угол обзора в радианах и отношение ширины к высоте. |
 | `box`, `padding`, `size` | `box` содержит минимальный и максимальный углы AABB; `padding` расширяет границы. `size` задаёт размер объёма в формах `_default_s`. |
 
-- [`math\linear\glms_ortho`](../../docs/core_catalog/bindings/math.lm2#L9202)
+- [`math.linear\glms_ortho`](../../docs/core_catalog/bindings/math.lm2#L9202)
 
   настроить матрицу ортогональной проекции
 
@@ -418,7 +418,7 @@
   **Форма вызова [`glms_ortho`](../../docs/core_catalog/bindings/math.lm2#L9202):**
 
   ```lm2
-  math\linear\cglm\glms_ortho(input_left input_right input_bottom input_top input_nearZ input_farZ)
+  math.linear\cglm\glms_ortho(input_left input_right input_bottom input_top input_nearZ input_farZ)
   ```
 
   **Реализация в заголовке:** [cam.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fcam.h&lang=ru#line-127) · [LMX adapter: math.lm2:9130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9130)
@@ -431,7 +431,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_ortho_aabb`](../../docs/core_catalog/bindings/math.lm2#L27155)
+- [`math.linear\glms_ortho_aabb`](../../docs/core_catalog/bindings/math.lm2#L27155)
 
   настроить матрицу ортогональной проекции, используя ограничивающую рамку
 
@@ -440,7 +440,7 @@
   **Форма вызова [`glms_ortho_aabb`](../../docs/core_catalog/bindings/math.lm2#L27155):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb(input_box)
+  math.linear\cglm\glms_ortho_aabb(input_box)
   ```
 
   <a id="worked-capi_cb08f8681bfadbe0"></a>
@@ -450,10 +450,10 @@
 
   ```lm2
   ReadGlmsOrthoAabb:
-      box :@[]math\linear\cglm\vec3s
-      return: math\linear\cglm\mat4s
+      box :@[]math.linear\cglm\vec3s
+      return: math.linear\cglm\mat4s
       run:
-          return: math\linear\cglm\glms_ortho_aabb(box)
+          return: math.linear\cglm\glms_ortho_aabb(box)
   ```
 
   При вызове `run` получим значение типа `mat4s`. Его можно передать следующему методу с таким же типом входа.
@@ -475,7 +475,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_ortho_aabb_lh_no`](../../docs/core_catalog/bindings/math.lm2#L27163)
+- [`math.linear\glms_ortho_aabb_lh_no`](../../docs/core_catalog/bindings/math.lm2#L27163)
 
   настройте матрицу ортогональной проекции, используя ограничивающую рамку с левой системой координат и пространством отсечения [-1, 1].
 
@@ -484,7 +484,7 @@
   **Форма вызова [`glms_ortho_aabb_lh_no`](../../docs/core_catalog/bindings/math.lm2#L27163):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_lh_no(input_box)
+  math.linear\cglm\glms_ortho_aabb_lh_no(input_box)
   ```
 
   <details>
@@ -504,7 +504,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_ortho_aabb_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L27171)
+- [`math.linear\glms_ortho_aabb_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L27171)
 
   настройте матрицу ортогональной проекции, используя ограничивающую рамку с левой системой координат и пространством отсечения [0, 1].
 
@@ -513,7 +513,7 @@
   **Форма вызова [`glms_ortho_aabb_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L27171):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_lh_zo(input_box)
+  math.linear\cglm\glms_ortho_aabb_lh_zo(input_box)
   ```
 
   <details>
@@ -533,7 +533,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_ortho_aabb_p`](../../docs/core_catalog/bindings/math.lm2#L21854)
+- [`math.linear\glms_ortho_aabb_p`](../../docs/core_catalog/bindings/math.lm2#L21854)
 
   настроить матрицу ортогональной проекции, используя ограничивающую рамку
 
@@ -542,7 +542,7 @@
   **Форма вызова [`glms_ortho_aabb_p`](../../docs/core_catalog/bindings/math.lm2#L21854):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_p(input_box input_padding)
+  math.linear\cglm\glms_ortho_aabb_p(input_box input_padding)
   ```
 
   <details>
@@ -562,7 +562,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_ortho_aabb_p_lh_no`](../../docs/core_catalog/bindings/math.lm2#L21863)
+- [`math.linear\glms_ortho_aabb_p_lh_no`](../../docs/core_catalog/bindings/math.lm2#L21863)
 
   настройте матрицу ортогональной проекции, используя ограничивающую рамку с левой системой координат и пространством отсечения [-1, 1].
 
@@ -571,7 +571,7 @@
   **Форма вызова [`glms_ortho_aabb_p_lh_no`](../../docs/core_catalog/bindings/math.lm2#L21863):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_p_lh_no(input_box input_padding)
+  math.linear\cglm\glms_ortho_aabb_p_lh_no(input_box input_padding)
   ```
 
   <details>
@@ -591,7 +591,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_ortho_aabb_p_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L21872)
+- [`math.linear\glms_ortho_aabb_p_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L21872)
 
   настройте матрицу ортогональной проекции, используя ограничивающую рамку с левой системой координат и пространством отсечения [0, 1].
 
@@ -600,7 +600,7 @@
   **Форма вызова [`glms_ortho_aabb_p_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L21872):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_p_lh_zo(input_box input_padding)
+  math.linear\cglm\glms_ortho_aabb_p_lh_zo(input_box input_padding)
   ```
 
   <details>
@@ -620,7 +620,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_ortho_aabb_p_rh_no`](../../docs/core_catalog/bindings/math.lm2#L21881)
+- [`math.linear\glms_ortho_aabb_p_rh_no`](../../docs/core_catalog/bindings/math.lm2#L21881)
 
   настройте матрицу ортогональной проекции, используя ограничивающую рамку с правой системой координат и пространством отсечения [-1, 1].
 
@@ -629,7 +629,7 @@
   **Форма вызова [`glms_ortho_aabb_p_rh_no`](../../docs/core_catalog/bindings/math.lm2#L21881):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_p_rh_no(input_box input_padding)
+  math.linear\cglm\glms_ortho_aabb_p_rh_no(input_box input_padding)
   ```
 
   <details>
@@ -649,7 +649,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_ortho_aabb_p_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L21890)
+- [`math.linear\glms_ortho_aabb_p_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L21890)
 
   настройте матрицу ортогональной проекции, используя ограничивающую рамку с правой системой координат и пространством отсечения [0, 1].
 
@@ -658,7 +658,7 @@
   **Форма вызова [`glms_ortho_aabb_p_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L21890):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_p_rh_zo(input_box input_padding)
+  math.linear\cglm\glms_ortho_aabb_p_rh_zo(input_box input_padding)
   ```
 
   <details>
@@ -678,7 +678,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_ortho_aabb_pz`](../../docs/core_catalog/bindings/math.lm2#L21898)
+- [`math.linear\glms_ortho_aabb_pz`](../../docs/core_catalog/bindings/math.lm2#L21898)
 
   настроить матрицу ортогональной проекции, используя ограничивающую рамку
 
@@ -687,7 +687,7 @@
   **Форма вызова [`glms_ortho_aabb_pz`](../../docs/core_catalog/bindings/math.lm2#L21898):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_pz(input_box input_padding)
+  math.linear\cglm\glms_ortho_aabb_pz(input_box input_padding)
   ```
 
   <details>
@@ -707,7 +707,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_ortho_aabb_pz_lh_no`](../../docs/core_catalog/bindings/math.lm2#L21907)
+- [`math.linear\glms_ortho_aabb_pz_lh_no`](../../docs/core_catalog/bindings/math.lm2#L21907)
 
   настройте матрицу ортогональной проекции, используя ограничивающую рамку с левой системой координат и пространством отсечения [-1, 1].
 
@@ -716,7 +716,7 @@
   **Форма вызова [`glms_ortho_aabb_pz_lh_no`](../../docs/core_catalog/bindings/math.lm2#L21907):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_pz_lh_no(input_box input_padding)
+  math.linear\cglm\glms_ortho_aabb_pz_lh_no(input_box input_padding)
   ```
 
   <details>
@@ -736,7 +736,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_ortho_aabb_pz_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L21916)
+- [`math.linear\glms_ortho_aabb_pz_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L21916)
 
   настройте матрицу ортогональной проекции, используя ограничивающую рамку с левой системой координат и пространством отсечения [0, 1].
 
@@ -745,7 +745,7 @@
   **Форма вызова [`glms_ortho_aabb_pz_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L21916):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_pz_lh_zo(input_box input_padding)
+  math.linear\cglm\glms_ortho_aabb_pz_lh_zo(input_box input_padding)
   ```
 
   <details>
@@ -765,7 +765,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_ortho_aabb_pz_rh_no`](../../docs/core_catalog/bindings/math.lm2#L21925)
+- [`math.linear\glms_ortho_aabb_pz_rh_no`](../../docs/core_catalog/bindings/math.lm2#L21925)
 
   настройте матрицу ортогональной проекции, используя ограничивающую рамку с правой системой координат и пространством отсечения [-1, 1].
 
@@ -774,7 +774,7 @@
   **Форма вызова [`glms_ortho_aabb_pz_rh_no`](../../docs/core_catalog/bindings/math.lm2#L21925):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_pz_rh_no(input_box input_padding)
+  math.linear\cglm\glms_ortho_aabb_pz_rh_no(input_box input_padding)
   ```
 
   <details>
@@ -794,7 +794,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_ortho_aabb_pz_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L21934)
+- [`math.linear\glms_ortho_aabb_pz_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L21934)
 
   настройте матрицу ортогональной проекции, используя ограничивающую рамку с правой системой координат и пространством отсечения [0, 1].
 
@@ -803,7 +803,7 @@
   **Форма вызова [`glms_ortho_aabb_pz_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L21934):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_pz_rh_zo(input_box input_padding)
+  math.linear\cglm\glms_ortho_aabb_pz_rh_zo(input_box input_padding)
   ```
 
   <details>
@@ -823,7 +823,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_ortho_aabb_rh_no`](../../docs/core_catalog/bindings/math.lm2#L27179)
+- [`math.linear\glms_ortho_aabb_rh_no`](../../docs/core_catalog/bindings/math.lm2#L27179)
 
   настройте матрицу ортогональной проекции, используя ограничивающую рамку с правой системой координат и пространством отсечения [-1, 1].
 
@@ -832,7 +832,7 @@
   **Форма вызова [`glms_ortho_aabb_rh_no`](../../docs/core_catalog/bindings/math.lm2#L27179):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_rh_no(input_box)
+  math.linear\cglm\glms_ortho_aabb_rh_no(input_box)
   ```
 
   <details>
@@ -852,7 +852,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_ortho_aabb_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L27187)
+- [`math.linear\glms_ortho_aabb_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L27187)
 
   настройте матрицу ортогональной проекции, используя ограничивающую рамку с правой системой координат и пространством отсечения [0, 1].
 
@@ -861,7 +861,7 @@
   **Форма вызова [`glms_ortho_aabb_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L27187):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_rh_zo(input_box)
+  math.linear\cglm\glms_ortho_aabb_rh_zo(input_box)
   ```
 
   <details>
@@ -881,7 +881,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_ortho_default`](../../docs/core_catalog/bindings/math.lm2#L8915)
+- [`math.linear\glms_ortho_default`](../../docs/core_catalog/bindings/math.lm2#L8915)
 
   настроить матрицу ортогональной проекции единицы
 
@@ -890,7 +890,7 @@
   **Форма вызова [`glms_ortho_default`](../../docs/core_catalog/bindings/math.lm2#L8915):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_default(input_aspect)
+  math.linear\cglm\glms_ortho_default(input_aspect)
   ```
 
   **Реализация в заголовке:** [cam.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fcam.h&lang=ru#line-217) · [LMX adapter: math.lm2:8908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-8908)
@@ -903,7 +903,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_ortho_default_lh_no`](../../docs/core_catalog/bindings/math.lm2#L8922)
+- [`math.linear\glms_ortho_default_lh_no`](../../docs/core_catalog/bindings/math.lm2#L8922)
 
   настройте единичную матрицу ортогональной проекции с левой системой координат и пространством отсечения [-1, 1].
 
@@ -912,7 +912,7 @@
   **Форма вызова [`glms_ortho_default_lh_no`](../../docs/core_catalog/bindings/math.lm2#L8922):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_default_lh_no(input_aspect)
+  math.linear\cglm\glms_ortho_default_lh_no(input_aspect)
   ```
 
   **Реализация в заголовке:** [ortho_lh_no.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fortho_lh_no.h&lang=ru#line-131) · [LMX adapter: math.lm2:8908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-8908)
@@ -925,7 +925,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_ortho_default_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L8929)
+- [`math.linear\glms_ortho_default_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L8929)
 
   настройте единичную матрицу ортогональной проекции с левой системой координат и пространством отсечения [0, 1].
 
@@ -934,7 +934,7 @@
   **Форма вызова [`glms_ortho_default_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L8929):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_default_lh_zo(input_aspect)
+  math.linear\cglm\glms_ortho_default_lh_zo(input_aspect)
   ```
 
   **Реализация в заголовке:** [ortho_lh_zo.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fortho_lh_zo.h&lang=ru#line-131) · [LMX adapter: math.lm2:8908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-8908)
@@ -947,7 +947,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_ortho_default_rh_no`](../../docs/core_catalog/bindings/math.lm2#L8936)
+- [`math.linear\glms_ortho_default_rh_no`](../../docs/core_catalog/bindings/math.lm2#L8936)
 
   настройте единичную матрицу ортогональной проекции с правой системой координат и пространством отсечения [-1, 1].
 
@@ -956,7 +956,7 @@
   **Форма вызова [`glms_ortho_default_rh_no`](../../docs/core_catalog/bindings/math.lm2#L8936):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_default_rh_no(input_aspect)
+  math.linear\cglm\glms_ortho_default_rh_no(input_aspect)
   ```
 
   **Реализация в заголовке:** [ortho_rh_no.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fortho_rh_no.h&lang=ru#line-131) · [LMX adapter: math.lm2:8908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-8908)
@@ -969,7 +969,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_ortho_default_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L8943)
+- [`math.linear\glms_ortho_default_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L8943)
 
   настройте единичную матрицу ортогональной проекции с правой системой координат и пространством отсечения [0, 1].
 
@@ -978,7 +978,7 @@
   **Форма вызова [`glms_ortho_default_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L8943):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_default_rh_zo(input_aspect)
+  math.linear\cglm\glms_ortho_default_rh_zo(input_aspect)
   ```
 
   **Реализация в заголовке:** [ortho_rh_zo.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fortho_rh_zo.h&lang=ru#line-131) · [LMX adapter: math.lm2:8908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-8908)
@@ -991,7 +991,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_ortho_default_s`](../../docs/core_catalog/bindings/math.lm2#L8868)
+- [`math.linear\glms_ortho_default_s`](../../docs/core_catalog/bindings/math.lm2#L8868)
 
   настроить матрицу ортогональной проекции с заданным размером CUBE
 
@@ -1000,7 +1000,7 @@
   **Форма вызова [`glms_ortho_default_s`](../../docs/core_catalog/bindings/math.lm2#L8868):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_default_s(input_aspect input_size)
+  math.linear\cglm\glms_ortho_default_s(input_aspect input_size)
   ```
 
   **Реализация в заголовке:** [cam.h:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fcam.h&lang=ru#line-238) · [LMX adapter: math.lm2:8860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-8860)
@@ -1013,7 +1013,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_ortho_default_s_lh_no`](../../docs/core_catalog/bindings/math.lm2#L8877)
+- [`math.linear\glms_ortho_default_s_lh_no`](../../docs/core_catalog/bindings/math.lm2#L8877)
 
   настроить матрицу ортогональной проекции с заданным размером CUBE с левой системой координат и пространством отсечения [-1, 1].
 
@@ -1022,7 +1022,7 @@
   **Форма вызова [`glms_ortho_default_s_lh_no`](../../docs/core_catalog/bindings/math.lm2#L8877):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_default_s_lh_no(input_aspect input_size)
+  math.linear\cglm\glms_ortho_default_s_lh_no(input_aspect input_size)
   ```
 
   **Реализация в заголовке:** [ortho_lh_no.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fortho_lh_no.h&lang=ru#line-148) · [LMX adapter: math.lm2:8860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-8860)
@@ -1035,7 +1035,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_ortho_default_s_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L8886)
+- [`math.linear\glms_ortho_default_s_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L8886)
 
   настроить матрицу ортогональной проекции с заданным размером CUBE с левой системой координат и пространством отсечения [0, 1].
 
@@ -1044,7 +1044,7 @@
   **Форма вызова [`glms_ortho_default_s_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L8886):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_default_s_lh_zo(input_aspect input_size)
+  math.linear\cglm\glms_ortho_default_s_lh_zo(input_aspect input_size)
   ```
 
   **Реализация в заголовке:** [ortho_lh_zo.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fortho_lh_zo.h&lang=ru#line-148) · [LMX adapter: math.lm2:8860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-8860)
@@ -1057,7 +1057,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_ortho_default_s_rh_no`](../../docs/core_catalog/bindings/math.lm2#L8895)
+- [`math.linear\glms_ortho_default_s_rh_no`](../../docs/core_catalog/bindings/math.lm2#L8895)
 
   настроить матрицу ортогональной проекции с заданным размером CUBE с правой системой координат и пространством отсечения [-1, 1].
 
@@ -1066,7 +1066,7 @@
   **Форма вызова [`glms_ortho_default_s_rh_no`](../../docs/core_catalog/bindings/math.lm2#L8895):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_default_s_rh_no(input_aspect input_size)
+  math.linear\cglm\glms_ortho_default_s_rh_no(input_aspect input_size)
   ```
 
   **Реализация в заголовке:** [ortho_rh_no.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fortho_rh_no.h&lang=ru#line-148) · [LMX adapter: math.lm2:8860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-8860)
@@ -1079,7 +1079,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_ortho_default_s_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L8904)
+- [`math.linear\glms_ortho_default_s_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L8904)
 
   настроить матрицу ортогональной проекции с заданным размером CUBE с правой системой координат и пространством отсечения [0, 1].
 
@@ -1088,7 +1088,7 @@
   **Форма вызова [`glms_ortho_default_s_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L8904):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_default_s_rh_zo(input_aspect input_size)
+  math.linear\cglm\glms_ortho_default_s_rh_zo(input_aspect input_size)
   ```
 
   **Реализация в заголовке:** [ortho_rh_zo.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fortho_rh_zo.h&lang=ru#line-148) · [LMX adapter: math.lm2:8860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-8860)
@@ -1101,7 +1101,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_ortho_lh_no`](../../docs/core_catalog/bindings/math.lm2#L9214)
+- [`math.linear\glms_ortho_lh_no`](../../docs/core_catalog/bindings/math.lm2#L9214)
 
   настройте матрицу ортогональной проекции с левой системой координат и пространством отсечения [-1, 1].
 
@@ -1110,7 +1110,7 @@
   **Форма вызова [`glms_ortho_lh_no`](../../docs/core_catalog/bindings/math.lm2#L9214):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_lh_no(input_left input_right input_bottom input_top input_nearZ input_farZ)
+  math.linear\cglm\glms_ortho_lh_no(input_left input_right input_bottom input_top input_nearZ input_farZ)
   ```
 
   **Реализация в заголовке:** [ortho_lh_no.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fortho_lh_no.h&lang=ru#line-45) · [LMX adapter: math.lm2:9130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9130)
@@ -1123,7 +1123,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_ortho_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L9226)
+- [`math.linear\glms_ortho_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L9226)
 
   настройте матрицу ортогональной проекции с левой системой координат и пространством отсечения [0, 1].
 
@@ -1132,7 +1132,7 @@
   **Форма вызова [`glms_ortho_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L9226):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_lh_zo(input_left input_right input_bottom input_top input_nearZ input_farZ)
+  math.linear\cglm\glms_ortho_lh_zo(input_left input_right input_bottom input_top input_nearZ input_farZ)
   ```
 
   **Реализация в заголовке:** [ortho_lh_zo.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fortho_lh_zo.h&lang=ru#line-45) · [LMX adapter: math.lm2:9130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9130)
@@ -1145,7 +1145,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_ortho_rh_no`](../../docs/core_catalog/bindings/math.lm2#L9238)
+- [`math.linear\glms_ortho_rh_no`](../../docs/core_catalog/bindings/math.lm2#L9238)
 
   настройте матрицу ортогональной проекции с правой системой координат и пространством отсечения [-1, 1].
 
@@ -1154,7 +1154,7 @@
   **Форма вызова [`glms_ortho_rh_no`](../../docs/core_catalog/bindings/math.lm2#L9238):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_rh_no(input_left input_right input_bottom input_top input_nearZ input_farZ)
+  math.linear\cglm\glms_ortho_rh_no(input_left input_right input_bottom input_top input_nearZ input_farZ)
   ```
 
   **Реализация в заголовке:** [ortho_rh_no.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fortho_rh_no.h&lang=ru#line-45) · [LMX adapter: math.lm2:9130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9130)
@@ -1167,7 +1167,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_ortho_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L9250)
+- [`math.linear\glms_ortho_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L9250)
 
   настройте матрицу ортогональной проекции с правой системой координат и пространством отсечения [0, 1].
 
@@ -1176,7 +1176,7 @@
   **Форма вызова [`glms_ortho_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L9250):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_rh_zo(input_left input_right input_bottom input_top input_nearZ input_farZ)
+  math.linear\cglm\glms_ortho_rh_zo(input_left input_right input_bottom input_top input_nearZ input_farZ)
   ```
 
   **Реализация в заголовке:** [ortho_rh_zo.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fortho_rh_zo.h&lang=ru#line-45) · [LMX adapter: math.lm2:9130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9130)
@@ -1198,14 +1198,14 @@
 | `nearZ`, `farZ`, `top`, `bottom`, `left`, `right`, `dest` | Выходные места для расстояний до плоскостей или массива параметров разложения. |
 | `fovy` | Вертикальный угол обзора в радианах при вычислении размеров плоскостей. |
 
-- [`math\linear\glms_persp_aspect`](../../docs/core_catalog/bindings/math.lm2#L12660)
+- [`math.linear\glms_persp_aspect`](../../docs/core_catalog/bindings/math.lm2#L12660)
 
   возвращает соотношение сторон перспективной проекции
 
   **Форма вызова [`glms_persp_aspect`](../../docs/core_catalog/bindings/math.lm2#L12660):**
 
   ```lm2
-  math\linear\cglm\glms_persp_aspect(input_proj)
+  math.linear\cglm\glms_persp_aspect(input_proj)
   ```
 
   **Реализация в заголовке:** [cam.h:613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fcam.h&lang=ru#line-613) · [LMX adapter: math.lm2:12654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12654)
@@ -1218,14 +1218,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_persp_aspect_lh_no`](../../docs/core_catalog/bindings/math.lm2#L12666)
+- [`math.linear\glms_persp_aspect_lh_no`](../../docs/core_catalog/bindings/math.lm2#L12666)
 
   возвращает соотношение сторон перспективной проекции с левой системой координат и пространством отсечения [-1, 1].
 
   **Форма вызова [`glms_persp_aspect_lh_no`](../../docs/core_catalog/bindings/math.lm2#L12666):**
 
   ```lm2
-  math\linear\cglm\glms_persp_aspect_lh_no(input_proj)
+  math.linear\cglm\glms_persp_aspect_lh_no(input_proj)
   ```
 
   **Реализация в заголовке:** [persp_lh_no.h:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_no.h&lang=ru#line-291) · [LMX adapter: math.lm2:12654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12654)
@@ -1238,14 +1238,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_persp_aspect_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L12672)
+- [`math.linear\glms_persp_aspect_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L12672)
 
   возвращает соотношение сторон перспективной проекции с левой системой координат и пространством отсечения [0, 1].
 
   **Форма вызова [`glms_persp_aspect_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L12672):**
 
   ```lm2
-  math\linear\cglm\glms_persp_aspect_lh_zo(input_proj)
+  math.linear\cglm\glms_persp_aspect_lh_zo(input_proj)
   ```
 
   **Реализация в заголовке:** [persp_lh_zo.h:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_zo.h&lang=ru#line-291) · [LMX adapter: math.lm2:12654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12654)
@@ -1258,14 +1258,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_persp_aspect_rh_no`](../../docs/core_catalog/bindings/math.lm2#L12678)
+- [`math.linear\glms_persp_aspect_rh_no`](../../docs/core_catalog/bindings/math.lm2#L12678)
 
   возвращает соотношение сторон перспективной проекции с правой системой координат и пространством отсечения [-1, 1].
 
   **Форма вызова [`glms_persp_aspect_rh_no`](../../docs/core_catalog/bindings/math.lm2#L12678):**
 
   ```lm2
-  math\linear\cglm\glms_persp_aspect_rh_no(input_proj)
+  math.linear\cglm\glms_persp_aspect_rh_no(input_proj)
   ```
 
   **Реализация в заголовке:** [persp_rh_no.h:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_no.h&lang=ru#line-291) · [LMX adapter: math.lm2:12654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12654)
@@ -1278,14 +1278,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_persp_aspect_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L12684)
+- [`math.linear\glms_persp_aspect_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L12684)
 
   возвращает соотношение сторон перспективной проекции с правой системой координат и пространством отсечения [0, 1].
 
   **Форма вызова [`glms_persp_aspect_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L12684):**
 
   ```lm2
-  math\linear\cglm\glms_persp_aspect_rh_zo(input_proj)
+  math.linear\cglm\glms_persp_aspect_rh_zo(input_proj)
   ```
 
   **Реализация в заголовке:** [persp_rh_zo.h:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_zo.h&lang=ru#line-291) · [LMX adapter: math.lm2:12654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12654)
@@ -1298,14 +1298,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_persp_decomp`](../../docs/core_catalog/bindings/math.lm2#L18732)
+- [`math.linear\glms_persp_decomp`](../../docs/core_catalog/bindings/math.lm2#L18732)
 
   разлагает усеченные значения перспективной проекции.
 
   **Форма вызова [`glms_persp_decomp`](../../docs/core_catalog/bindings/math.lm2#L18732):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp(input_proj input_nearZ input_farZ input_top input_bottom input_left input_right)
+  math.linear\cglm\glms_persp_decomp(input_proj input_nearZ input_farZ input_top input_bottom input_left input_right)
   ```
 
   **Реализация в заголовке:** [cam.h:436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fcam.h&lang=ru#line-436) · [LMX adapter: math.lm2:18720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18720)
@@ -1318,14 +1318,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_persp_decomp_far`](../../docs/core_catalog/bindings/math.lm2#L18503)
+- [`math.linear\glms_persp_decomp_far`](../../docs/core_catalog/bindings/math.lm2#L18503)
 
   разлагает далеко значение перспективной проекции.
 
   **Форма вызова [`glms_persp_decomp_far`](../../docs/core_catalog/bindings/math.lm2#L18503):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_far(input_proj input_farZ)
+  math.linear\cglm\glms_persp_decomp_far(input_proj input_farZ)
   ```
 
   **Реализация в заголовке:** [cam.h:552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fcam.h&lang=ru#line-552) · [LMX adapter: math.lm2:18496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18496)
@@ -1338,14 +1338,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_persp_decomp_far_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18510)
+- [`math.linear\glms_persp_decomp_far_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18510)
 
   разлагает дальнее значение перспективной проекции с левой системой координат и пространством отсечения [-1, 1].
 
   **Форма вызова [`glms_persp_decomp_far_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18510):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_far_lh_no(input_proj input_farZ)
+  math.linear\cglm\glms_persp_decomp_far_lh_no(input_proj input_farZ)
   ```
 
   **Реализация в заголовке:** [persp_lh_no.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_no.h&lang=ru#line-248) · [LMX adapter: math.lm2:18496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18496)
@@ -1358,14 +1358,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_persp_decomp_far_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18517)
+- [`math.linear\glms_persp_decomp_far_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18517)
 
   разлагает дальнее значение перспективной проекции с левой системой координат и пространством отсечения [0, 1].
 
   **Форма вызова [`glms_persp_decomp_far_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18517):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_far_lh_zo(input_proj input_farZ)
+  math.linear\cglm\glms_persp_decomp_far_lh_zo(input_proj input_farZ)
   ```
 
   **Реализация в заголовке:** [persp_lh_zo.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_zo.h&lang=ru#line-248) · [LMX adapter: math.lm2:18496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18496)
@@ -1378,14 +1378,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_persp_decomp_far_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18524)
+- [`math.linear\glms_persp_decomp_far_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18524)
 
   разлагает дальнее значение перспективной проекции с правой системой координат и пространством отсечения [-1, 1].
 
   **Форма вызова [`glms_persp_decomp_far_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18524):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_far_rh_no(input_proj input_farZ)
+  math.linear\cglm\glms_persp_decomp_far_rh_no(input_proj input_farZ)
   ```
 
   **Реализация в заголовке:** [persp_rh_no.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_no.h&lang=ru#line-248) · [LMX adapter: math.lm2:18496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18496)
@@ -1398,14 +1398,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_persp_decomp_far_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18531)
+- [`math.linear\glms_persp_decomp_far_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18531)
 
   разлагает дальнее значение перспективной проекции с правой системой координат и пространством отсечения [0, 1].
 
   **Форма вызова [`glms_persp_decomp_far_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18531):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_far_rh_zo(input_proj input_farZ)
+  math.linear\cglm\glms_persp_decomp_far_rh_zo(input_proj input_farZ)
   ```
 
   **Реализация в заголовке:** [persp_rh_zo.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_zo.h&lang=ru#line-248) · [LMX adapter: math.lm2:18496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18496)
@@ -1418,14 +1418,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_persp_decomp_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18745)
+- [`math.linear\glms_persp_decomp_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18745)
 
   разлагает усеченные значения перспективной проекции. с левой системой координат и пространством отсечения [-1, 1].
 
   **Форма вызова [`glms_persp_decomp_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18745):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_lh_no(input_proj input_nearZ input_farZ input_top input_bottom input_left input_right)
+  math.linear\cglm\glms_persp_decomp_lh_no(input_proj input_nearZ input_farZ input_top input_bottom input_left input_right)
   ```
 
   **Реализация в заголовке:** [persp_lh_no.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_no.h&lang=ru#line-162) · [LMX adapter: math.lm2:18720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18720)
@@ -1438,14 +1438,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_persp_decomp_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18758)
+- [`math.linear\glms_persp_decomp_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18758)
 
   разлагает усеченные значения перспективной проекции. с левой системой координат и пространством отсечения [0, 1].
 
   **Форма вызова [`glms_persp_decomp_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18758):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_lh_zo(input_proj input_nearZ input_farZ input_top input_bottom input_left input_right)
+  math.linear\cglm\glms_persp_decomp_lh_zo(input_proj input_nearZ input_farZ input_top input_bottom input_left input_right)
   ```
 
   **Реализация в заголовке:** [persp_lh_zo.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_zo.h&lang=ru#line-162) · [LMX adapter: math.lm2:18720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18720)
@@ -1458,14 +1458,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_persp_decomp_near`](../../docs/core_catalog/bindings/math.lm2#L18542)
+- [`math.linear\glms_persp_decomp_near`](../../docs/core_catalog/bindings/math.lm2#L18542)
 
   разлагается вблизи значения перспективной проекции.
 
   **Форма вызова [`glms_persp_decomp_near`](../../docs/core_catalog/bindings/math.lm2#L18542):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_near(input_proj input_nearZ)
+  math.linear\cglm\glms_persp_decomp_near(input_proj input_nearZ)
   ```
 
   **Реализация в заголовке:** [cam.h:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fcam.h&lang=ru#line-572) · [LMX adapter: math.lm2:18535](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18535)
@@ -1478,14 +1478,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_persp_decomp_near_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18549)
+- [`math.linear\glms_persp_decomp_near_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18549)
 
   разлагает близкое значение перспективной проекции с левой системой координат и пространством отсечения [-1, 1].
 
   **Форма вызова [`glms_persp_decomp_near_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18549):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_near_lh_no(input_proj input_nearZ)
+  math.linear\cglm\glms_persp_decomp_near_lh_no(input_proj input_nearZ)
   ```
 
   **Реализация в заголовке:** [persp_lh_no.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_no.h&lang=ru#line-262) · [LMX adapter: math.lm2:18535](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18535)
@@ -1498,14 +1498,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_persp_decomp_near_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18556)
+- [`math.linear\glms_persp_decomp_near_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18556)
 
   разлагает близкое значение перспективной проекции с левой системой координат и пространством отсечения [0, 1].
 
   **Форма вызова [`glms_persp_decomp_near_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18556):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_near_lh_zo(input_proj input_nearZ)
+  math.linear\cglm\glms_persp_decomp_near_lh_zo(input_proj input_nearZ)
   ```
 
   **Реализация в заголовке:** [persp_lh_zo.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_zo.h&lang=ru#line-262) · [LMX adapter: math.lm2:18535](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18535)
@@ -1518,14 +1518,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_persp_decomp_near_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18563)
+- [`math.linear\glms_persp_decomp_near_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18563)
 
   разлагает близкое значение перспективной проекции с правой системой координат и пространством отсечения [-1, 1].
 
   **Форма вызова [`glms_persp_decomp_near_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18563):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_near_rh_no(input_proj input_nearZ)
+  math.linear\cglm\glms_persp_decomp_near_rh_no(input_proj input_nearZ)
   ```
 
   **Реализация в заголовке:** [persp_rh_no.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_no.h&lang=ru#line-262) · [LMX adapter: math.lm2:18535](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18535)
@@ -1538,14 +1538,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_persp_decomp_near_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18570)
+- [`math.linear\glms_persp_decomp_near_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18570)
 
   разлагает близкое значение перспективной проекции с правой системой координат и пространством отсечения [0, 1].
 
   **Форма вызова [`glms_persp_decomp_near_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18570):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_near_rh_zo(input_proj input_nearZ)
+  math.linear\cglm\glms_persp_decomp_near_rh_zo(input_proj input_nearZ)
   ```
 
   **Реализация в заголовке:** [persp_rh_zo.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_zo.h&lang=ru#line-262) · [LMX adapter: math.lm2:18535](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18535)
@@ -1558,14 +1558,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_persp_decomp_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18771)
+- [`math.linear\glms_persp_decomp_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18771)
 
   разлагает усеченные значения перспективной проекции. с правой системой координат и пространством отсечения [-1, 1].
 
   **Форма вызова [`glms_persp_decomp_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18771):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_rh_no(input_proj input_nearZ input_farZ input_top input_bottom input_left input_right)
+  math.linear\cglm\glms_persp_decomp_rh_no(input_proj input_nearZ input_farZ input_top input_bottom input_left input_right)
   ```
 
   **Реализация в заголовке:** [persp_rh_no.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_no.h&lang=ru#line-162) · [LMX adapter: math.lm2:18720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18720)
@@ -1578,14 +1578,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_persp_decomp_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18784)
+- [`math.linear\glms_persp_decomp_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18784)
 
   разлагает усеченные значения перспективной проекции. с правой системой координат и пространством отсечения [0, 1].
 
   **Форма вызова [`glms_persp_decomp_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18784):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_rh_zo(input_proj input_nearZ input_farZ input_top input_bottom input_left input_right)
+  math.linear\cglm\glms_persp_decomp_rh_zo(input_proj input_nearZ input_farZ input_top input_bottom input_left input_right)
   ```
 
   **Реализация в заголовке:** [persp_rh_zo.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_zo.h&lang=ru#line-162) · [LMX adapter: math.lm2:18720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18720)
@@ -1598,14 +1598,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_persp_decomp_x`](../../docs/core_catalog/bindings/math.lm2#L18583)
+- [`math.linear\glms_persp_decomp_x`](../../docs/core_catalog/bindings/math.lm2#L18583)
 
   разлагает левые и правые значения перспективной проекции. x означает ось x (левая/правая ось)
 
   **Форма вызова [`glms_persp_decomp_x`](../../docs/core_catalog/bindings/math.lm2#L18583):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_x(input_proj input_left input_right)
+  math.linear\cglm\glms_persp_decomp_x(input_proj input_left input_right)
   ```
 
   **Реализация в заголовке:** [cam.h:482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fcam.h&lang=ru#line-482) · [LMX adapter: math.lm2:18575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18575)
@@ -1618,14 +1618,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_persp_decomp_x_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18592)
+- [`math.linear\glms_persp_decomp_x_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18592)
 
   разлагает левые и правые значения перспективной проекции с помощью левой системы координат и пространства отсечения [-1, 1]. x означает ось x (левая/правая ось)
 
   **Форма вызова [`glms_persp_decomp_x_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18592):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_x_lh_no(input_proj input_left input_right)
+  math.linear\cglm\glms_persp_decomp_x_lh_no(input_proj input_left input_right)
   ```
 
   **Реализация в заголовке:** [persp_lh_no.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_no.h&lang=ru#line-196) · [LMX adapter: math.lm2:18575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18575)
@@ -1638,14 +1638,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_persp_decomp_x_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18601)
+- [`math.linear\glms_persp_decomp_x_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18601)
 
   разлагает левые и правые значения перспективной проекции с помощью левой системы координат и пространства отсечения [0, 1]. x означает ось x (левая/правая ось)
 
   **Форма вызова [`glms_persp_decomp_x_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18601):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_x_lh_zo(input_proj input_left input_right)
+  math.linear\cglm\glms_persp_decomp_x_lh_zo(input_proj input_left input_right)
   ```
 
   **Реализация в заголовке:** [persp_lh_zo.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_zo.h&lang=ru#line-196) · [LMX adapter: math.lm2:18575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18575)
@@ -1658,14 +1658,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_persp_decomp_x_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18610)
+- [`math.linear\glms_persp_decomp_x_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18610)
 
   разлагает левые и правые значения перспективной проекции с помощью правой системы координат и пространства отсечения [-1, 1]. x означает ось x (левая/правая ось)
 
   **Форма вызова [`glms_persp_decomp_x_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18610):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_x_rh_no(input_proj input_left input_right)
+  math.linear\cglm\glms_persp_decomp_x_rh_no(input_proj input_left input_right)
   ```
 
   **Реализация в заголовке:** [persp_rh_no.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_no.h&lang=ru#line-196) · [LMX adapter: math.lm2:18575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18575)
@@ -1678,14 +1678,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_persp_decomp_x_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18619)
+- [`math.linear\glms_persp_decomp_x_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18619)
 
   разлагает левые и правые значения перспективной проекции с помощью правой системы координат и пространства отсечения [0, 1]. x означает ось x (левая/правая ось)
 
   **Форма вызова [`glms_persp_decomp_x_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18619):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_x_rh_zo(input_proj input_left input_right)
+  math.linear\cglm\glms_persp_decomp_x_rh_zo(input_proj input_left input_right)
   ```
 
   **Реализация в заголовке:** [persp_rh_zo.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_zo.h&lang=ru#line-196) · [LMX adapter: math.lm2:18575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18575)
@@ -1698,14 +1698,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_persp_decomp_y`](../../docs/core_catalog/bindings/math.lm2#L18679)
+- [`math.linear\glms_persp_decomp_y`](../../docs/core_catalog/bindings/math.lm2#L18679)
 
   разлагает верхние и нижние значения перспективной проекции. y означает ось y (верхняя/нижняя ось)
 
   **Форма вызова [`glms_persp_decomp_y`](../../docs/core_catalog/bindings/math.lm2#L18679):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_y(input_proj input_top input_bottom)
+  math.linear\cglm\glms_persp_decomp_y(input_proj input_top input_bottom)
   ```
 
   **Реализация в заголовке:** [cam.h:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fcam.h&lang=ru#line-506) · [LMX adapter: math.lm2:18671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18671)
@@ -1718,14 +1718,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_persp_decomp_y_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18688)
+- [`math.linear\glms_persp_decomp_y_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18688)
 
   разлагает верхние и нижние значения перспективной проекции с использованием левой системы координат и пространства отсечения [-1, 1]. y обозначает ось y (верхняя/нижняя ось)
 
   **Форма вызова [`glms_persp_decomp_y_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18688):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_y_lh_no(input_proj input_top input_bottom)
+  math.linear\cglm\glms_persp_decomp_y_lh_no(input_proj input_top input_bottom)
   ```
 
   **Реализация в заголовке:** [persp_lh_no.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_no.h&lang=ru#line-214) · [LMX adapter: math.lm2:18671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18671)
@@ -1738,14 +1738,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_persp_decomp_y_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18697)
+- [`math.linear\glms_persp_decomp_y_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18697)
 
   разлагает верхние и нижние значения перспективной проекции с использованием левой системы координат и пространства отсечения [0, 1]. y обозначает ось y (верхняя/нижняя ось)
 
   **Форма вызова [`glms_persp_decomp_y_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18697):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_y_lh_zo(input_proj input_top input_bottom)
+  math.linear\cglm\glms_persp_decomp_y_lh_zo(input_proj input_top input_bottom)
   ```
 
   **Реализация в заголовке:** [persp_lh_zo.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_zo.h&lang=ru#line-214) · [LMX adapter: math.lm2:18671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18671)
@@ -1758,14 +1758,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_persp_decomp_y_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18706)
+- [`math.linear\glms_persp_decomp_y_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18706)
 
   разлагает верхние и нижние значения перспективной проекции с помощью правой системы координат и пространства отсечения [-1, 1]. y обозначает ось y (верхняя/нижняя ось)
 
   **Форма вызова [`glms_persp_decomp_y_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18706):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_y_rh_no(input_proj input_top input_bottom)
+  math.linear\cglm\glms_persp_decomp_y_rh_no(input_proj input_top input_bottom)
   ```
 
   **Реализация в заголовке:** [persp_rh_no.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_no.h&lang=ru#line-214) · [LMX adapter: math.lm2:18671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18671)
@@ -1778,14 +1778,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_persp_decomp_y_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18715)
+- [`math.linear\glms_persp_decomp_y_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18715)
 
   разлагает верхние и нижние значения перспективной проекции с помощью правой системы координат и пространства отсечения [0, 1]. y обозначает ось y (верхняя/нижняя ось)
 
   **Форма вызова [`glms_persp_decomp_y_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18715):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_y_rh_zo(input_proj input_top input_bottom)
+  math.linear\cglm\glms_persp_decomp_y_rh_zo(input_proj input_top input_bottom)
   ```
 
   **Реализация в заголовке:** [persp_rh_zo.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_zo.h&lang=ru#line-214) · [LMX adapter: math.lm2:18671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18671)
@@ -1798,14 +1798,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_persp_decomp_z`](../../docs/core_catalog/bindings/math.lm2#L18631)
+- [`math.linear\glms_persp_decomp_z`](../../docs/core_catalog/bindings/math.lm2#L18631)
 
   разлагает ближние и дальние значения перспективной проекции. z означает ось z (ближняя/дальняя ось)
 
   **Форма вызова [`glms_persp_decomp_z`](../../docs/core_catalog/bindings/math.lm2#L18631):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_z(input_proj input_nearZ input_farZ)
+  math.linear\cglm\glms_persp_decomp_z(input_proj input_nearZ input_farZ)
   ```
 
   **Реализация в заголовке:** [cam.h:530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fcam.h&lang=ru#line-530) · [LMX adapter: math.lm2:18623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18623)
@@ -1818,14 +1818,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_persp_decomp_z_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18640)
+- [`math.linear\glms_persp_decomp_z_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18640)
 
   разлагает ближние и дальние значения перспективной проекции с левой системой координат и пространством отсечения [-1, 1]. z обозначает ось z (ближняя/дальняя ось)
 
   **Форма вызова [`glms_persp_decomp_z_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18640):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_z_lh_no(input_proj input_nearZ input_farZ)
+  math.linear\cglm\glms_persp_decomp_z_lh_no(input_proj input_nearZ input_farZ)
   ```
 
   **Реализация в заголовке:** [persp_lh_no.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_no.h&lang=ru#line-232) · [LMX adapter: math.lm2:18623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18623)
@@ -1838,14 +1838,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_persp_decomp_z_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18649)
+- [`math.linear\glms_persp_decomp_z_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18649)
 
   разлагает ближние и дальние значения перспективной проекции с левой системой координат и пространством отсечения [0, 1]. z обозначает ось z (ближняя/дальняя ось)
 
   **Форма вызова [`glms_persp_decomp_z_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18649):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_z_lh_zo(input_proj input_nearZ input_farZ)
+  math.linear\cglm\glms_persp_decomp_z_lh_zo(input_proj input_nearZ input_farZ)
   ```
 
   **Реализация в заголовке:** [persp_lh_zo.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_zo.h&lang=ru#line-232) · [LMX adapter: math.lm2:18623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18623)
@@ -1858,14 +1858,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_persp_decomp_z_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18658)
+- [`math.linear\glms_persp_decomp_z_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18658)
 
   разлагает ближние и дальние значения перспективной проекции с правой системой координат и пространством отсечения [-1, 1]. z обозначает ось z (ближняя/дальняя ось)
 
   **Форма вызова [`glms_persp_decomp_z_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18658):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_z_rh_no(input_proj input_nearZ input_farZ)
+  math.linear\cglm\glms_persp_decomp_z_rh_no(input_proj input_nearZ input_farZ)
   ```
 
   **Реализация в заголовке:** [persp_rh_no.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_no.h&lang=ru#line-232) · [LMX adapter: math.lm2:18623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18623)
@@ -1878,14 +1878,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_persp_decomp_z_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18667)
+- [`math.linear\glms_persp_decomp_z_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18667)
 
   разлагает ближние и дальние значения перспективной проекции с правой системой координат и пространством отсечения [0, 1]. z обозначает ось z (ближняя/дальняя ось)
 
   **Форма вызова [`glms_persp_decomp_z_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18667):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_z_rh_zo(input_proj input_nearZ input_farZ)
+  math.linear\cglm\glms_persp_decomp_z_rh_zo(input_proj input_nearZ input_farZ)
   ```
 
   **Реализация в заголовке:** [persp_rh_zo.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_zo.h&lang=ru#line-232) · [LMX adapter: math.lm2:18623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18623)
@@ -1898,14 +1898,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_persp_decompv`](../../docs/core_catalog/bindings/math.lm2#L18459)
+- [`math.linear\glms_persp_decompv`](../../docs/core_catalog/bindings/math.lm2#L18459)
 
   разлагает усеченные значения перспективной проекции. это позволяет легко получить все значения одновременно
 
   **Форма вызова [`glms_persp_decompv`](../../docs/core_catalog/bindings/math.lm2#L18459):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decompv(input_proj input_dest)
+  math.linear\cglm\glms_persp_decompv(input_proj input_dest)
   ```
 
   **Реализация в заголовке:** [cam.h:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fcam.h&lang=ru#line-460) · [LMX adapter: math.lm2:18452](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18452)
@@ -1918,14 +1918,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_persp_decompv_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18467)
+- [`math.linear\glms_persp_decompv_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18467)
 
   разлагает усеченные значения перспективной проекции. это позволяет легко получить все значения одновременно с помощью левой системы координат и пространства отсечения [-1, 1].
 
   **Форма вызова [`glms_persp_decompv_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18467):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decompv_lh_no(input_proj input_dest)
+  math.linear\cglm\glms_persp_decompv_lh_no(input_proj input_dest)
   ```
 
   **Реализация в заголовке:** [persp_lh_no.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_no.h&lang=ru#line-180) · [LMX adapter: math.lm2:18452](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18452)
@@ -1938,14 +1938,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_persp_decompv_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18475)
+- [`math.linear\glms_persp_decompv_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18475)
 
   разлагает усеченные значения перспективной проекции. это позволяет легко получить все значения одновременно с помощью левой системы координат и пространства отсечения [0, 1].
 
   **Форма вызова [`glms_persp_decompv_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18475):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decompv_lh_zo(input_proj input_dest)
+  math.linear\cglm\glms_persp_decompv_lh_zo(input_proj input_dest)
   ```
 
   **Реализация в заголовке:** [persp_lh_zo.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_zo.h&lang=ru#line-180) · [LMX adapter: math.lm2:18452](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18452)
@@ -1958,14 +1958,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_persp_decompv_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18483)
+- [`math.linear\glms_persp_decompv_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18483)
 
   разлагает усеченные значения перспективной проекции. это позволяет легко получить все значения одновременно с помощью правой системы координат и пространства отсечения [-1, 1].
 
   **Форма вызова [`glms_persp_decompv_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18483):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decompv_rh_no(input_proj input_dest)
+  math.linear\cglm\glms_persp_decompv_rh_no(input_proj input_dest)
   ```
 
   **Реализация в заголовке:** [persp_rh_no.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_no.h&lang=ru#line-180) · [LMX adapter: math.lm2:18452](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18452)
@@ -1978,14 +1978,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_persp_decompv_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18491)
+- [`math.linear\glms_persp_decompv_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18491)
 
   разлагает усеченные значения перспективной проекции. это позволяет легко получить все значения одновременно с помощью правой системы координат и пространства отсечения [0, 1].
 
   **Форма вызова [`glms_persp_decompv_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18491):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decompv_rh_zo(input_proj input_dest)
+  math.linear\cglm\glms_persp_decompv_rh_zo(input_proj input_dest)
   ```
 
   **Реализация в заголовке:** [persp_rh_zo.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_zo.h&lang=ru#line-180) · [LMX adapter: math.lm2:18452](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18452)
@@ -1998,14 +1998,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_persp_fovy`](../../docs/core_catalog/bindings/math.lm2#L12690)
+- [`math.linear\glms_persp_fovy`](../../docs/core_catalog/bindings/math.lm2#L12690)
 
   возвращает угол field зрения по оси Y (в радианах)
 
   **Форма вызова [`glms_persp_fovy`](../../docs/core_catalog/bindings/math.lm2#L12690):**
 
   ```lm2
-  math\linear\cglm\glms_persp_fovy(input_proj)
+  math.linear\cglm\glms_persp_fovy(input_proj)
   ```
 
   <details>
@@ -2026,14 +2026,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_persp_fovy_lh_no`](../../docs/core_catalog/bindings/math.lm2#L12697)
+- [`math.linear\glms_persp_fovy_lh_no`](../../docs/core_catalog/bindings/math.lm2#L12697)
 
   возвращает угол field зрения по оси Y (в радианах) с левой системой координат и пространством отсечения [-1, 1].
 
   **Форма вызова [`glms_persp_fovy_lh_no`](../../docs/core_catalog/bindings/math.lm2#L12697):**
 
   ```lm2
-  math\linear\cglm\glms_persp_fovy_lh_no(input_proj)
+  math.linear\cglm\glms_persp_fovy_lh_no(input_proj)
   ```
 
   <details>
@@ -2054,14 +2054,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_persp_fovy_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L12704)
+- [`math.linear\glms_persp_fovy_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L12704)
 
   возвращает угол field зрения по оси Y (в радианах) с левой системой координат и пространством отсечения [0, 1].
 
   **Форма вызова [`glms_persp_fovy_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L12704):**
 
   ```lm2
-  math\linear\cglm\glms_persp_fovy_lh_zo(input_proj)
+  math.linear\cglm\glms_persp_fovy_lh_zo(input_proj)
   ```
 
   <details>
@@ -2082,14 +2082,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_persp_fovy_rh_no`](../../docs/core_catalog/bindings/math.lm2#L12711)
+- [`math.linear\glms_persp_fovy_rh_no`](../../docs/core_catalog/bindings/math.lm2#L12711)
 
   возвращает угол field зрения по оси Y (в радианах) с правой системой координат и пространством отсечения [-1, 1].
 
   **Форма вызова [`glms_persp_fovy_rh_no`](../../docs/core_catalog/bindings/math.lm2#L12711):**
 
   ```lm2
-  math\linear\cglm\glms_persp_fovy_rh_no(input_proj)
+  math.linear\cglm\glms_persp_fovy_rh_no(input_proj)
   ```
 
   <details>
@@ -2110,14 +2110,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_persp_fovy_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L12718)
+- [`math.linear\glms_persp_fovy_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L12718)
 
   возвращает угол field зрения по оси Y (в радианах) с правой системой координат и пространством отсечения [0, 1].
 
   **Форма вызова [`glms_persp_fovy_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L12718):**
 
   ```lm2
-  math\linear\cglm\glms_persp_fovy_rh_zo(input_proj)
+  math.linear\cglm\glms_persp_fovy_rh_zo(input_proj)
   ```
 
   <details>
@@ -2138,7 +2138,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_persp_sizes`](../../docs/core_catalog/bindings/math.lm2#L18411)
+- [`math.linear\glms_persp_sizes`](../../docs/core_catalog/bindings/math.lm2#L18411)
 
   возвращает размеры ближней и дальней плоскостей перспективной проекции
 
@@ -2147,7 +2147,7 @@
   **Форма вызова [`glms_persp_sizes`](../../docs/core_catalog/bindings/math.lm2#L18411):**
 
   ```lm2
-  math\linear\cglm\glms_persp_sizes(input_proj input_fovy)
+  math.linear\cglm\glms_persp_sizes(input_proj input_fovy)
   ```
 
   <a id="worked-capi_dbf22ce736f6e7ae"></a>
@@ -2157,11 +2157,11 @@
 
   ```lm2
   ReadGlmsPerspSizes:
-      proj :math\linear\cglm\mat4s
+      proj :math.linear\cglm\mat4s
       fovy :float
-      return: math\linear\cglm\vec4s
+      return: math.linear\cglm\vec4s
       run:
-          return: math\linear\cglm\glms_persp_sizes(proj fovy)
+          return: math.linear\cglm\glms_persp_sizes(proj fovy)
   ```
 
   При вызове `run` получим значение типа `vec4s`. Его можно передать следующему методу с таким же типом входа.
@@ -2176,7 +2176,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_persp_sizes_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18420)
+- [`math.linear\glms_persp_sizes_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18420)
 
   возвращает размеры ближней и дальней плоскостей перспективной проекции с левой системой координат и пространством отсечения [-1, 1].
 
@@ -2185,7 +2185,7 @@
   **Форма вызова [`glms_persp_sizes_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18420):**
 
   ```lm2
-  math\linear\cglm\glms_persp_sizes_lh_no(input_proj input_fovy)
+  math.linear\cglm\glms_persp_sizes_lh_no(input_proj input_fovy)
   ```
 
   **Реализация в заголовке:** [persp_lh_no.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_no.h&lang=ru#line-306) · [LMX adapter: math.lm2:18402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18402)
@@ -2198,7 +2198,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_persp_sizes_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18429)
+- [`math.linear\glms_persp_sizes_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18429)
 
   возвращает размеры ближней и дальней плоскостей перспективной проекции с левой системой координат и пространством отсечения [0, 1].
 
@@ -2207,7 +2207,7 @@
   **Форма вызова [`glms_persp_sizes_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18429):**
 
   ```lm2
-  math\linear\cglm\glms_persp_sizes_lh_zo(input_proj input_fovy)
+  math.linear\cglm\glms_persp_sizes_lh_zo(input_proj input_fovy)
   ```
 
   **Реализация в заголовке:** [persp_lh_zo.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_zo.h&lang=ru#line-306) · [LMX adapter: math.lm2:18402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18402)
@@ -2220,7 +2220,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_persp_sizes_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18438)
+- [`math.linear\glms_persp_sizes_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18438)
 
   возвращает размеры ближней и дальней плоскостей перспективной проекции с правой системой координат и пространством отсечения [-1, 1].
 
@@ -2229,7 +2229,7 @@
   **Форма вызова [`glms_persp_sizes_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18438):**
 
   ```lm2
-  math\linear\cglm\glms_persp_sizes_rh_no(input_proj input_fovy)
+  math.linear\cglm\glms_persp_sizes_rh_no(input_proj input_fovy)
   ```
 
   **Реализация в заголовке:** [persp_rh_no.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_no.h&lang=ru#line-306) · [LMX adapter: math.lm2:18402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18402)
@@ -2242,7 +2242,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_persp_sizes_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18447)
+- [`math.linear\glms_persp_sizes_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18447)
 
   возвращает размеры ближней и дальней плоскостей перспективной проекции с правой системой координат и пространством отсечения [0, 1].
 
@@ -2251,7 +2251,7 @@
   **Форма вызова [`glms_persp_sizes_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18447):**
 
   ```lm2
-  math\linear\cglm\glms_persp_sizes_rh_zo(input_proj input_fovy)
+  math.linear\cglm\glms_persp_sizes_rh_zo(input_proj input_fovy)
   ```
 
   **Реализация в заголовке:** [persp_rh_zo.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_zo.h&lang=ru#line-306) · [LMX adapter: math.lm2:18402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18402)
@@ -2273,14 +2273,14 @@
 | `fovy`, `aspect` | Вертикальный угол обзора в радианах и отношение ширины к высоте. |
 | `proj`, `deltaFar` | Готовая матрица проекции и изменение расстояния до дальней плоскости в `persp_move_far`. |
 
-- [`math\linear\glms_persp_move_far`](../../docs/core_catalog/bindings/math.lm2#L18366)
+- [`math.linear\glms_persp_move_far`](../../docs/core_catalog/bindings/math.lm2#L18366)
 
   Расширить дальнее расстояние матрицы перспективной проекции
 
   **Форма вызова [`glms_persp_move_far`](../../docs/core_catalog/bindings/math.lm2#L18366):**
 
   ```lm2
-  math\linear\cglm\glms_persp_move_far(input_proj input_deltaFar)
+  math.linear\cglm\glms_persp_move_far(input_proj input_deltaFar)
   ```
 
   <details>
@@ -2302,14 +2302,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_persp_move_far_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18374)
+- [`math.linear\glms_persp_move_far_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18374)
 
   расширить матрицу перспективной проекции на дальнее расстояние с помощью левой системы координат и пространства отсечения [-1, 1].
 
   **Форма вызова [`glms_persp_move_far_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18374):**
 
   ```lm2
-  math\linear\cglm\glms_persp_move_far_lh_no(input_proj input_deltaFar)
+  math.linear\cglm\glms_persp_move_far_lh_no(input_proj input_deltaFar)
   ```
 
   <details>
@@ -2331,14 +2331,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_persp_move_far_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18382)
+- [`math.linear\glms_persp_move_far_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18382)
 
   расширить матрицу перспективной проекции на дальнее расстояние с помощью левой системы координат и пространства отсечения [0, 1].
 
   **Форма вызова [`glms_persp_move_far_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18382):**
 
   ```lm2
-  math\linear\cglm\glms_persp_move_far_lh_zo(input_proj input_deltaFar)
+  math.linear\cglm\glms_persp_move_far_lh_zo(input_proj input_deltaFar)
   ```
 
   <details>
@@ -2360,14 +2360,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_persp_move_far_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18390)
+- [`math.linear\glms_persp_move_far_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18390)
 
   Расширьте дальнее расстояние матрицы перспективной проекции с помощью правой системы координат и пространства отсечения [-1, 1].
 
   **Форма вызова [`glms_persp_move_far_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18390):**
 
   ```lm2
-  math\linear\cglm\glms_persp_move_far_rh_no(input_proj input_deltaFar)
+  math.linear\cglm\glms_persp_move_far_rh_no(input_proj input_deltaFar)
   ```
 
   <details>
@@ -2387,14 +2387,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_persp_move_far_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18398)
+- [`math.linear\glms_persp_move_far_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18398)
 
   Расширьте дальнее расстояние матрицы перспективной проекции с помощью правой системы координат и пространства отсечения [0, 1].
 
   **Форма вызова [`glms_persp_move_far_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18398):**
 
   ```lm2
-  math\linear\cglm\glms_persp_move_far_rh_zo(input_proj input_deltaFar)
+  math.linear\cglm\glms_persp_move_far_rh_zo(input_proj input_deltaFar)
   ```
 
   <details>
@@ -2416,7 +2416,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_perspective`](../../docs/core_catalog/bindings/math.lm2#L9030)
+- [`math.linear\glms_perspective`](../../docs/core_catalog/bindings/math.lm2#L9030)
 
   настроить матрицу перспективной проекции
 
@@ -2425,7 +2425,7 @@
   **Форма вызова [`glms_perspective`](../../docs/core_catalog/bindings/math.lm2#L9030):**
 
   ```lm2
-  math\linear\cglm\glms_perspective(input_fovy input_aspect input_nearZ input_farZ)
+  math.linear\cglm\glms_perspective(input_fovy input_aspect input_nearZ input_farZ)
   ```
 
   **Реализация в заголовке:** [cam.h:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fcam.h&lang=ru#line-261) · [LMX adapter: math.lm2:9020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9020)
@@ -2438,7 +2438,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_perspective_default`](../../docs/core_catalog/bindings/math.lm2#L8950)
+- [`math.linear\glms_perspective_default`](../../docs/core_catalog/bindings/math.lm2#L8950)
 
   настроить матрицу перспективной проекции со значениями ближнего/дальнего угла по умолчанию и значениями угла
 
@@ -2447,7 +2447,7 @@
   **Форма вызова [`glms_perspective_default`](../../docs/core_catalog/bindings/math.lm2#L8950):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_default(input_aspect)
+  math.linear\cglm\glms_perspective_default(input_aspect)
   ```
 
   **Реализация в заголовке:** [cam.h:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fcam.h&lang=ru#line-308) · [LMX adapter: math.lm2:8908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-8908)
@@ -2460,7 +2460,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_perspective_default_lh_no`](../../docs/core_catalog/bindings/math.lm2#L8958)
+- [`math.linear\glms_perspective_default_lh_no`](../../docs/core_catalog/bindings/math.lm2#L8958)
 
   настройте матрицу перспективной проекции со значениями ближнего/дальнего угла по умолчанию и значениями угла с левой системой координат и пространством отсечения [-1, 1].
 
@@ -2469,7 +2469,7 @@
   **Форма вызова [`glms_perspective_default_lh_no`](../../docs/core_catalog/bindings/math.lm2#L8958):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_default_lh_no(input_aspect)
+  math.linear\cglm\glms_perspective_default_lh_no(input_aspect)
   ```
 
   **Реализация в заголовке:** [persp_lh_no.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_no.h&lang=ru#line-119) · [LMX adapter: math.lm2:8908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-8908)
@@ -2482,7 +2482,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_perspective_default_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L8966)
+- [`math.linear\glms_perspective_default_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L8966)
 
   настройте матрицу перспективной проекции со значениями ближнего/дальнего угла по умолчанию и значениями угла с левой системой координат и пространством отсечения [0, 1].
 
@@ -2491,7 +2491,7 @@
   **Форма вызова [`glms_perspective_default_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L8966):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_default_lh_zo(input_aspect)
+  math.linear\cglm\glms_perspective_default_lh_zo(input_aspect)
   ```
 
   **Реализация в заголовке:** [persp_lh_zo.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_zo.h&lang=ru#line-119) · [LMX adapter: math.lm2:8908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-8908)
@@ -2504,7 +2504,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_perspective_default_rh_no`](../../docs/core_catalog/bindings/math.lm2#L8974)
+- [`math.linear\glms_perspective_default_rh_no`](../../docs/core_catalog/bindings/math.lm2#L8974)
 
   настроить матрицу перспективной проекции со значениями ближнего/дальнего угла по умолчанию и значениями угла с правой системой координат и пространством отсечения [-1, 1].
 
@@ -2513,7 +2513,7 @@
   **Форма вызова [`glms_perspective_default_rh_no`](../../docs/core_catalog/bindings/math.lm2#L8974):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_default_rh_no(input_aspect)
+  math.linear\cglm\glms_perspective_default_rh_no(input_aspect)
   ```
 
   **Реализация в заголовке:** [persp_rh_no.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_no.h&lang=ru#line-119) · [LMX adapter: math.lm2:8908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-8908)
@@ -2526,7 +2526,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_perspective_default_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L8982)
+- [`math.linear\glms_perspective_default_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L8982)
 
   настроить матрицу перспективной проекции со значениями ближнего/дальнего угла по умолчанию и значениями угла с правой системой координат и пространством отсечения [0, 1].
 
@@ -2535,7 +2535,7 @@
   **Форма вызова [`glms_perspective_default_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L8982):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_default_rh_zo(input_aspect)
+  math.linear\cglm\glms_perspective_default_rh_zo(input_aspect)
   ```
 
   **Реализация в заголовке:** [persp_rh_zo.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_zo.h&lang=ru#line-119) · [LMX adapter: math.lm2:8908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-8908)
@@ -2548,7 +2548,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_perspective_lh_no`](../../docs/core_catalog/bindings/math.lm2#L9040)
+- [`math.linear\glms_perspective_lh_no`](../../docs/core_catalog/bindings/math.lm2#L9040)
 
   настройте матрицу перспективной проекции с левой системой координат и пространством отсечения [-1, 1].
 
@@ -2557,7 +2557,7 @@
   **Форма вызова [`glms_perspective_lh_no`](../../docs/core_catalog/bindings/math.lm2#L9040):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_lh_no(input_fovy input_aspect input_nearZ input_farZ)
+  math.linear\cglm\glms_perspective_lh_no(input_fovy input_aspect input_nearZ input_farZ)
   ```
 
   **Реализация в заголовке:** [persp_lh_no.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_no.h&lang=ru#line-80) · [LMX adapter: math.lm2:9020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9020)
@@ -2570,7 +2570,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_perspective_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L9050)
+- [`math.linear\glms_perspective_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L9050)
 
   настройте матрицу перспективной проекции с левой системой координат и пространством отсечения [0, 1].
 
@@ -2579,7 +2579,7 @@
   **Форма вызова [`glms_perspective_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L9050):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_lh_zo(input_fovy input_aspect input_nearZ input_farZ)
+  math.linear\cglm\glms_perspective_lh_zo(input_fovy input_aspect input_nearZ input_farZ)
   ```
 
   **Реализация в заголовке:** [persp_lh_zo.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_zo.h&lang=ru#line-80) · [LMX adapter: math.lm2:9020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9020)
@@ -2592,14 +2592,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_perspective_resize`](../../docs/core_catalog/bindings/math.lm2#L18322)
+- [`math.linear\glms_perspective_resize`](../../docs/core_catalog/bindings/math.lm2#L18322)
 
   изменить размер матрицы перспективы по соотношению сторон (ширина/высота). Это позволяет очень легко изменить размер матрицы проекта при повторном использовании окна/окна просмотра.
 
   **Форма вызова [`glms_perspective_resize`](../../docs/core_catalog/bindings/math.lm2#L18322):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_resize(input_proj input_aspect)
+  math.linear\cglm\glms_perspective_resize(input_proj input_aspect)
   ```
 
   <a id="worked-capi_b527f48e4bbd3e13"></a>
@@ -2609,11 +2609,11 @@
 
   ```lm2
   ReadGlmsPerspectiveResize:
-      proj :math\linear\cglm\mat4s
+      proj :math.linear\cglm\mat4s
       aspect :float
-      return: math\linear\cglm\mat4s
+      return: math.linear\cglm\mat4s
       run:
-          return: math\linear\cglm\glms_perspective_resize(proj aspect)
+          return: math.linear\cglm\glms_perspective_resize(proj aspect)
   ```
 
   При вызове `run` получим значение типа `mat4s`. Его можно передать следующему методу с таким же типом входа.
@@ -2635,14 +2635,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_perspective_resize_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18330)
+- [`math.linear\glms_perspective_resize_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18330)
 
   изменить размер матрицы перспективы по соотношению сторон (ширина/высота). Это позволяет очень легко изменить размер матрицы проекта, когда окно/окно просмотра повторно используется с левой системой координат и пространством клипа [-1, 1].
 
   **Форма вызова [`glms_perspective_resize_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18330):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_resize_lh_no(input_proj input_aspect)
+  math.linear\cglm\glms_perspective_resize_lh_no(input_proj input_aspect)
   ```
 
   <details>
@@ -2662,14 +2662,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_perspective_resize_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18338)
+- [`math.linear\glms_perspective_resize_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18338)
 
   изменить размер матрицы перспективы по соотношению сторон (ширина/высота). Это позволяет очень легко изменить размер матрицы проекта, когда окно/окно просмотра повторно используется с левой системой координат и пространством клипа [0, 1].
 
   **Форма вызова [`glms_perspective_resize_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18338):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_resize_lh_zo(input_proj input_aspect)
+  math.linear\cglm\glms_perspective_resize_lh_zo(input_proj input_aspect)
   ```
 
   <details>
@@ -2689,14 +2689,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_perspective_resize_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18346)
+- [`math.linear\glms_perspective_resize_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18346)
 
   изменить размер матрицы перспективы по соотношению сторон (ширина/высота). Это позволяет очень легко изменить размер матрицы проекта, когда окно/окно просмотра повторно используется с правой системой координат и пространством клипа [-1, 1].
 
   **Форма вызова [`glms_perspective_resize_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18346):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_resize_rh_no(input_proj input_aspect)
+  math.linear\cglm\glms_perspective_resize_rh_no(input_proj input_aspect)
   ```
 
   <details>
@@ -2716,14 +2716,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_perspective_resize_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18354)
+- [`math.linear\glms_perspective_resize_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18354)
 
   изменить размер матрицы перспективы по соотношению сторон (ширина/высота). Это позволяет очень легко изменить размер матрицы проекта, когда окно/окно просмотра повторно используется с правой системой координат и пространством клипа [0, 1].
 
   **Форма вызова [`glms_perspective_resize_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18354):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_resize_rh_zo(input_proj input_aspect)
+  math.linear\cglm\glms_perspective_resize_rh_zo(input_proj input_aspect)
   ```
 
   <details>
@@ -2743,7 +2743,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_perspective_rh_no`](../../docs/core_catalog/bindings/math.lm2#L9060)
+- [`math.linear\glms_perspective_rh_no`](../../docs/core_catalog/bindings/math.lm2#L9060)
 
   настройте матрицу перспективной проекции с правой системой координат и пространством отсечения [-1, 1].
 
@@ -2752,7 +2752,7 @@
   **Форма вызова [`glms_perspective_rh_no`](../../docs/core_catalog/bindings/math.lm2#L9060):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_rh_no(input_fovy input_aspect input_nearZ input_farZ)
+  math.linear\cglm\glms_perspective_rh_no(input_fovy input_aspect input_nearZ input_farZ)
   ```
 
   **Реализация в заголовке:** [persp_rh_no.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_no.h&lang=ru#line-80) · [LMX adapter: math.lm2:9020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9020)
@@ -2765,7 +2765,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_perspective_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L9070)
+- [`math.linear\glms_perspective_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L9070)
 
   настройте матрицу перспективной проекции с правой системой координат и пространством отсечения [0, 1].
 
@@ -2774,7 +2774,7 @@
   **Форма вызова [`glms_perspective_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L9070):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_rh_zo(input_fovy input_aspect input_nearZ input_farZ)
+  math.linear\cglm\glms_perspective_rh_zo(input_fovy input_aspect input_nearZ input_farZ)
   ```
 
   **Реализация в заголовке:** [persp_rh_zo.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_zo.h&lang=ru#line-80) · [LMX adapter: math.lm2:9020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9020)
@@ -2796,7 +2796,7 @@
 | `m`, `invMat` | Матрица преобразования 4 × 4; `invMat` передаётся уже обращённой. |
 | `vp` | Viewport `[x, y, width, height]`. |
 
-- [`math\linear\glms_project`](../../docs/core_catalog/bindings/math.lm2#L22293)
+- [`math.linear\glms_project`](../../docs/core_catalog/bindings/math.lm2#L22293)
 
   сопоставить координаты object с координатами окна
 
@@ -2805,7 +2805,7 @@
   **Форма вызова [`glms_project`](../../docs/core_catalog/bindings/math.lm2#L22293):**
 
   ```lm2
-  math\linear\cglm\glms_project(input_pos input_m input_vp)
+  math.linear\cglm\glms_project(input_pos input_m input_vp)
   ```
 
   <details>
@@ -2830,7 +2830,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_project_no`](../../docs/core_catalog/bindings/math.lm2#L22302)
+- [`math.linear\glms_project_no`](../../docs/core_catalog/bindings/math.lm2#L22302)
 
   сопоставить координаты object с координатами окна
 
@@ -2839,7 +2839,7 @@
   **Форма вызова [`glms_project_no`](../../docs/core_catalog/bindings/math.lm2#L22302):**
 
   ```lm2
-  math\linear\cglm\glms_project_no(input_pos input_m input_vp)
+  math.linear\cglm\glms_project_no(input_pos input_m input_vp)
   ```
 
   <details>
@@ -2861,7 +2861,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_project_z`](../../docs/core_catalog/bindings/math.lm2#L22228)
+- [`math.linear\glms_project_z`](../../docs/core_catalog/bindings/math.lm2#L22228)
 
   сопоставить координату z object с координатами окна
 
@@ -2870,7 +2870,7 @@
   **Форма вызова [`glms_project_z`](../../docs/core_catalog/bindings/math.lm2#L22228):**
 
   ```lm2
-  math\linear\cglm\glms_project_z(input_v input_m)
+  math.linear\cglm\glms_project_z(input_v input_m)
   ```
 
   <a id="worked-capi_2626947d4b191f63"></a>
@@ -2880,7 +2880,7 @@
 
   ```lm2
   float:
-      observed := math\linear\cglm\glms_project_z(v m)
+      observed := math.linear\cglm\glms_project_z(v m)
       difference := observed - reference
   ```
 
@@ -2908,7 +2908,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_project_z_no`](../../docs/core_catalog/bindings/math.lm2#L22236)
+- [`math.linear\glms_project_z_no`](../../docs/core_catalog/bindings/math.lm2#L22236)
 
   сопоставить координату z object с координатами окна
 
@@ -2917,7 +2917,7 @@
   **Форма вызова [`glms_project_z_no`](../../docs/core_catalog/bindings/math.lm2#L22236):**
 
   ```lm2
-  math\linear\cglm\glms_project_z_no(input_v input_m)
+  math.linear\cglm\glms_project_z_no(input_v input_m)
   ```
 
   <details>
@@ -2939,7 +2939,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_project_z_zo`](../../docs/core_catalog/bindings/math.lm2#L22244)
+- [`math.linear\glms_project_z_zo`](../../docs/core_catalog/bindings/math.lm2#L22244)
 
   сопоставить координату z object с координатами окна
 
@@ -2948,7 +2948,7 @@
   **Форма вызова [`glms_project_z_zo`](../../docs/core_catalog/bindings/math.lm2#L22244):**
 
   ```lm2
-  math\linear\cglm\glms_project_z_zo(input_v input_m)
+  math.linear\cglm\glms_project_z_zo(input_v input_m)
   ```
 
   <details>
@@ -2970,7 +2970,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_project_zo`](../../docs/core_catalog/bindings/math.lm2#L22311)
+- [`math.linear\glms_project_zo`](../../docs/core_catalog/bindings/math.lm2#L22311)
 
   сопоставить координаты object с координатами окна
 
@@ -2979,7 +2979,7 @@
   **Форма вызова [`glms_project_zo`](../../docs/core_catalog/bindings/math.lm2#L22311):**
 
   ```lm2
-  math\linear\cglm\glms_project_zo(input_pos input_m input_vp)
+  math.linear\cglm\glms_project_zo(input_pos input_m input_vp)
   ```
 
   <details>
@@ -3001,7 +3001,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_unproject`](../../docs/core_catalog/bindings/math.lm2#L22320)
+- [`math.linear\glms_unproject`](../../docs/core_catalog/bindings/math.lm2#L22320)
 
   отображает указанные координаты viewport в указанное пространство [1] матрица должна содержать матрицу проекции.
 
@@ -3010,7 +3010,7 @@
   **Форма вызова [`glms_unproject`](../../docs/core_catalog/bindings/math.lm2#L22320):**
 
   ```lm2
-  math\linear\cglm\glms_unproject(input_pos input_m input_vp)
+  math.linear\cglm\glms_unproject(input_pos input_m input_vp)
   ```
 
   <details>
@@ -3042,7 +3042,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_unprojecti`](../../docs/core_catalog/bindings/math.lm2#L22260)
+- [`math.linear\glms_unprojecti`](../../docs/core_catalog/bindings/math.lm2#L22260)
 
   отображает указанные координаты viewport в указанное пространство [1] матрица должна содержать матрицу проекции.
 
@@ -3051,7 +3051,7 @@
   **Форма вызова [`glms_unprojecti`](../../docs/core_catalog/bindings/math.lm2#L22260):**
 
   ```lm2
-  math\linear\cglm\glms_unprojecti(input_pos input_invMat input_vp)
+  math.linear\cglm\glms_unprojecti(input_pos input_invMat input_vp)
   ```
 
   <details>
@@ -3081,7 +3081,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_unprojecti_no`](../../docs/core_catalog/bindings/math.lm2#L22269)
+- [`math.linear\glms_unprojecti_no`](../../docs/core_catalog/bindings/math.lm2#L22269)
 
   отображает указанные координаты viewport в указанное пространство [1] матрица должна содержать матрицу проекции.
 
@@ -3090,7 +3090,7 @@
   **Форма вызова [`glms_unprojecti_no`](../../docs/core_catalog/bindings/math.lm2#L22269):**
 
   ```lm2
-  math\linear\cglm\glms_unprojecti_no(input_pos input_invMat input_vp)
+  math.linear\cglm\glms_unprojecti_no(input_pos input_invMat input_vp)
   ```
 
   <details>
@@ -3120,7 +3120,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_unprojecti_zo`](../../docs/core_catalog/bindings/math.lm2#L22278)
+- [`math.linear\glms_unprojecti_zo`](../../docs/core_catalog/bindings/math.lm2#L22278)
 
   отображает указанные координаты viewport в указанное пространство [1] матрица должна содержать матрицу проекции.
 
@@ -3129,7 +3129,7 @@
   **Форма вызова [`glms_unprojecti_zo`](../../docs/core_catalog/bindings/math.lm2#L22278):**
 
   ```lm2
-  math\linear\cglm\glms_unprojecti_zo(input_pos input_invMat input_vp)
+  math.linear\cglm\glms_unprojecti_zo(input_pos input_invMat input_vp)
   ```
 
   <details>

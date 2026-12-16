@@ -32,15 +32,15 @@ C99Help_core_helpers_tlsf:
     ---
     Fixture:
         entry :[]char "capi_3fc7eeb5bb58776d"
-        adapter :[]char "os\\memory\\tlsf_align_size"
-        call :[]char "os\\memory\\tlsf_align_size"
+        adapter :[]char "os.memory\\tlsf_align_size"
+        call :[]char "os.memory\\tlsf_align_size"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
     ---
     Examples:
         usage:
             return: size_t
             run:
-                return: os\memory\tlsf_align_size()
+                return: os.memory\tlsf_align_size()
     ---
     Tests:
         file :[]char "core_helpers_tlsf.help.lm2"

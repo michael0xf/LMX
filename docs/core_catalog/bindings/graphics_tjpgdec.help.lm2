@@ -33,8 +33,8 @@ C99Help_graphics_tjpgdec:
     ---
     Fixture:
         entry :[]char "capi_2d369764c2d816c7"
-        adapter :[]char "image\\jd_prepare"
-        call :[]char "image\\jd_prepare"
+        adapter :[]char "image.jd_prepare"
+        call :[]char "image.jd_prepare"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "jd"
@@ -55,14 +55,14 @@ C99Help_graphics_tjpgdec:
     ---
     Examples:
         usage:
-            jd :@image\tjpgdec\JDEC
-            infunc :image\tjpgdec\jd_prepare_infunc_callback
+            jd :@image.tjpgdec\JDEC
+            infunc :image.tjpgdec\jd_prepare_infunc_callback
             pool :@
             sz_pool :size_t
             dev :@
-            return: image\tjpgdec\JRESULT
+            return: image.tjpgdec\JRESULT
             run:
-                return: image\jd_prepare(jd infunc pool sz_pool dev)
+                return: image.jd_prepare(jd infunc pool sz_pool dev)
     ---
     Tests:
         file :[]char "graphics_tjpgdec.help.lm2"
@@ -72,19 +72,19 @@ C99Help_graphics_tjpgdec:
         result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         oracle :[]char "A 16-byte zero stream reaches EOF before an SOI marker and returns JDR_INP."
         behavior:
-            jd :@image\tjpgdec\JDEC
-            infunc :image\tjpgdec\jd_prepare_infunc_callback
+            jd :@image.tjpgdec\JDEC
+            infunc :image.tjpgdec\jd_prepare_infunc_callback
             pool :@
             sz_pool :size_t
             dev :@
             return: int
             check:
-                input00_00 :@image\tjpgdec\JDEC jd
-                input00_01 :image\tjpgdec\jd_prepare_infunc_callback infunc
+                input00_00 :@image.tjpgdec\JDEC jd
+                input00_01 :image.tjpgdec\jd_prepare_infunc_callback infunc
                 input00_02 :@ pool
                 input00_03 :size_t sz_pool
                 input00_04 :@ dev
-                actual00 :image\tjpgdec\JRESULT C99Help_graphics_tjpgdec\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04)
+                actual00 :image.tjpgdec\JRESULT C99Help_graphics_tjpgdec\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04)
                 if: actual00 != (2)
                     return: 0
                 return: 1

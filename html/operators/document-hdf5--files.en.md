@@ -6,7 +6,7 @@ Files and drivers — the HDF5 library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `document\hdf5`.
+Group: `document.hdf5`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -27,7 +27,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 | `es_id` | An event set or asynchronous request; wait/cancel reports state and counts of pending/not-cancelled operations. Timeout bounds the wait as specified by HDF5. |
 | `flags`, `scope`, `file_info`, `config_ptr`, `intent`, `buf_ptr`, `buf_len` | Open/flush mode, file information and cache settings. A file-image buffer is accompanied by its length. |
 
-- [`document\hdf5\H5Fclear_elink_file_cache`](../../docs/core_catalog/bindings/document.lm2#L41865)
+- [`document.hdf5\H5Fclear_elink_file_cache`](../../docs/core_catalog/bindings/document.lm2#L41865)
 
   ------------------------------------------------------------------------- Function: H5Fclear_elink_file_cache
 
@@ -38,7 +38,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5Fclear_elink_file_cache`](../../docs/core_catalog/bindings/document.lm2#L41865):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fclear_elink_file_cache(input_file_id)
+  document.hdf5\hdf5\H5Fclear_elink_file_cache(input_file_id)
   ```
 
   <details>
@@ -60,7 +60,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Fclose`](../../docs/core_catalog/bindings/document.lm2#L41873)
+- [`document.hdf5\H5Fclose`](../../docs/core_catalog/bindings/document.lm2#L41873)
 
   file_id) by flushing all data to storage.
 
@@ -71,7 +71,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5Fclose`](../../docs/core_catalog/bindings/document.lm2#L41873):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fclose(input_file_id)
+  document.hdf5\hdf5\H5Fclose(input_file_id)
   ```
 
   <details>
@@ -136,7 +136,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Fclose_async`](../../docs/core_catalog/bindings/document.lm2#L44545)
+- [`document.hdf5\H5Fclose_async`](../../docs/core_catalog/bindings/document.lm2#L44545)
 
   ------------------------------------------------------------------------- Function: H5Fclose_async
 
@@ -147,7 +147,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5Fclose_async`](../../docs/core_catalog/bindings/document.lm2#L44545):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fclose_async(input_app_file input_app_func input_app_line input_file_id input_es_id)
+  document.hdf5\hdf5\H5Fclose_async(input_app_file input_app_func input_app_line input_file_id input_es_id)
   ```
 
   <details>
@@ -167,7 +167,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Fcreate`](../../docs/core_catalog/bindings/document.lm2#L45330)
+- [`document.hdf5\H5Fcreate`](../../docs/core_catalog/bindings/document.lm2#L45330)
 
   H5Fcreate() is the primary function for creating HDF5 files; it creates a new HDF5 file with the specified name and property lists.
 
@@ -182,7 +182,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5Fcreate`](../../docs/core_catalog/bindings/document.lm2#L45330):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fcreate(input_filename input_flags input_fcpl_id input_fapl_id)
+  document.hdf5\hdf5\H5Fcreate(input_filename input_flags input_fcpl_id input_fapl_id)
   ```
 
   <details>
@@ -280,7 +280,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Fcreate_async`](../../docs/core_catalog/bindings/document.lm2#L43577)
+- [`document.hdf5\H5Fcreate_async`](../../docs/core_catalog/bindings/document.lm2#L43577)
 
   ------------------------------------------------------------------------- Function: H5Fcreate_async
 
@@ -291,7 +291,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5Fcreate_async`](../../docs/core_catalog/bindings/document.lm2#L43577):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fcreate_async(input_app_file input_app_func input_app_line input_filename input_flags input_fcpl_id input_fapl_id input_es_id)
+  document.hdf5\hdf5\H5Fcreate_async(input_app_file input_app_func input_app_line input_filename input_flags input_fcpl_id input_fapl_id input_es_id)
   ```
 
   <details>
@@ -313,7 +313,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Fflush`](../../docs/core_catalog/bindings/document.lm2#L45862)
+- [`document.hdf5\H5Fflush`](../../docs/core_catalog/bindings/document.lm2#L45862)
 
   H5Fflush() causes all buffers associated with a file to be immediately flushed to storage without removing the data from the cache.
 
@@ -326,7 +326,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5Fflush`](../../docs/core_catalog/bindings/document.lm2#L45862):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fflush(input_object_id input_scope)
+  document.hdf5\hdf5\H5Fflush(input_object_id input_scope)
   ```
 
   <details>
@@ -369,7 +369,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Fflush_async`](../../docs/core_catalog/bindings/document.lm2#L43602)
+- [`document.hdf5\H5Fflush_async`](../../docs/core_catalog/bindings/document.lm2#L43602)
 
   ------------------------------------------------------------------------- Function: H5Fflush_async
 
@@ -381,7 +381,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5Fflush_async`](../../docs/core_catalog/bindings/document.lm2#L43602):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fflush_async(input_app_file input_app_func input_app_line input_object_id input_scope input_es_id)
+  document.hdf5\hdf5\H5Fflush_async(input_app_file input_app_func input_app_line input_object_id input_scope input_es_id)
   ```
 
   <details>
@@ -401,7 +401,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Fformat_convert`](../../docs/core_catalog/bindings/document.lm2#L41823)
+- [`document.hdf5\H5Fformat_convert`](../../docs/core_catalog/bindings/document.lm2#L41823)
 
   Internal API routines
 
@@ -412,7 +412,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5Fformat_convert`](../../docs/core_catalog/bindings/document.lm2#L41823):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fformat_convert(input_fid)
+  document.hdf5\hdf5\H5Fformat_convert(input_fid)
   ```
 
   <details>
@@ -437,7 +437,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Fget_access_plist`](../../docs/core_catalog/bindings/document.lm2#L41835)
+- [`document.hdf5\H5Fget_access_plist`](../../docs/core_catalog/bindings/document.lm2#L41835)
 
   ------------------------------------------------------------------------- Function: H5Fget_access_plist
 
@@ -451,7 +451,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5Fget_access_plist`](../../docs/core_catalog/bindings/document.lm2#L41835):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_access_plist(input_file_id)
+  document.hdf5\hdf5\H5Fget_access_plist(input_file_id)
   ```
 
   <details>
@@ -477,7 +477,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Fget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L41843)
+- [`document.hdf5\H5Fget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L41843)
 
   ------------------------------------------------------------------------- Function: H5Fget_create_plist
 
@@ -491,7 +491,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5Fget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L41843):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_create_plist(input_file_id)
+  document.hdf5\hdf5\H5Fget_create_plist(input_file_id)
   ```
 
   <details>
@@ -513,7 +513,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Fget_dset_no_attrs_hint`](../../docs/core_catalog/bindings/document.lm2#L53735)
+- [`document.hdf5\H5Fget_dset_no_attrs_hint`](../../docs/core_catalog/bindings/document.lm2#L53735)
 
   H5Fget_dset_no_attrs_hint() retrieves the no dataset attributes hint setting for the file specified by the file identifier \p file_id. This setting is used to inform the library to create minimized dataset object headers when `true.`
 
@@ -522,7 +522,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5Fget_dset_no_attrs_hint`](../../docs/core_catalog/bindings/document.lm2#L53735):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_dset_no_attrs_hint(input_file_id input_minimize)
+  document.hdf5\hdf5\H5Fget_dset_no_attrs_hint(input_file_id input_minimize)
   ```
 
   <details>
@@ -544,7 +544,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Fget_eoa`](../../docs/core_catalog/bindings/document.lm2#L53342)
+- [`document.hdf5\H5Fget_eoa`](../../docs/core_catalog/bindings/document.lm2#L53342)
 
   H5Fget_eoa() retrieves the file's EOA and returns it in the parameter eoa.
 
@@ -553,7 +553,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5Fget_eoa`](../../docs/core_catalog/bindings/document.lm2#L53342):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_eoa(input_file_id input_eoa)
+  document.hdf5\hdf5\H5Fget_eoa(input_file_id input_eoa)
   ```
 
   <details>
@@ -573,7 +573,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Fget_file_image`](../../docs/core_catalog/bindings/document.lm2#L52858)
+- [`document.hdf5\H5Fget_file_image`](../../docs/core_catalog/bindings/document.lm2#L52858)
 
   H5Fget_file_image() retrieves a copy of the image of an existing, open file. This routine can be used with files opened using the SEC2 (or POSIX), STDIO, and Core (or Memory) virtual file drivers (VFDs).
 
@@ -582,7 +582,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5Fget_file_image`](../../docs/core_catalog/bindings/document.lm2#L52858):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_file_image(input_file_id input_buf_ptr input_buf_len)
+  document.hdf5\hdf5\H5Fget_file_image(input_file_id input_buf_ptr input_buf_len)
   ```
 
   <details>
@@ -628,7 +628,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Fget_fileno`](../../docs/core_catalog/bindings/document.lm2#L54768)
+- [`document.hdf5\H5Fget_fileno`](../../docs/core_catalog/bindings/document.lm2#L54768)
 
   H5Fget_fileno() retrieves a file number for a file specified by the file identifier `file_id` and the pointer `fnumber` to the file number.
 
@@ -637,7 +637,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5Fget_fileno`](../../docs/core_catalog/bindings/document.lm2#L54768):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_fileno(input_file_id input_fileno)
+  document.hdf5\hdf5\H5Fget_fileno(input_file_id input_fileno)
   ```
 
   <details>
@@ -664,7 +664,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Fget_filesize`](../../docs/core_catalog/bindings/document.lm2#L53456)
+- [`document.hdf5\H5Fget_filesize`](../../docs/core_catalog/bindings/document.lm2#L53456)
 
   H5Fget_filesize() returns the size of the HDF5 file specified by file_id.
 
@@ -673,7 +673,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5Fget_filesize`](../../docs/core_catalog/bindings/document.lm2#L53456):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_filesize(input_file_id input_size)
+  document.hdf5\hdf5\H5Fget_filesize(input_file_id input_size)
   ```
 
   <details>
@@ -698,7 +698,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Fget_free_sections`](../../docs/core_catalog/bindings/document.lm2#L45846)
+- [`document.hdf5\H5Fget_free_sections`](../../docs/core_catalog/bindings/document.lm2#L45846)
 
   H5Fget_free_sections() retrieves free-space section information for the free-space manager with type that is associated with file file_id. If type is #H5FD_MEM_DEFAULT, this routine retrieves free-space section information for all the free-space managers in the file.
 
@@ -708,7 +708,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5Fget_free_sections`](../../docs/core_catalog/bindings/document.lm2#L45846):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_free_sections(input_file_id input_type input_nsects input_sect_info)
+  document.hdf5\hdf5\H5Fget_free_sections(input_file_id input_type input_nsects input_sect_info)
   ```
 
   <details>
@@ -752,7 +752,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Fget_freespace`](../../docs/core_catalog/bindings/document.lm2#L41929)
+- [`document.hdf5\H5Fget_freespace`](../../docs/core_catalog/bindings/document.lm2#L41929)
 
   ------------------------------------------------------------------------- Function: H5Fget_freespace
 
@@ -763,7 +763,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5Fget_freespace`](../../docs/core_catalog/bindings/document.lm2#L41929):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_freespace(input_file_id)
+  document.hdf5\hdf5\H5Fget_freespace(input_file_id)
   ```
 
   <details>
@@ -783,7 +783,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Fget_info1`](../../docs/core_catalog/bindings/document.lm2#L52455)
+- [`document.hdf5\H5Fget_info1`](../../docs/core_catalog/bindings/document.lm2#L52455)
 
   H5Fget_info1() returns global information for the file associated with the object identifier `obj_id` in the H5F_info1_t `struct` named `file_info.`
 
@@ -792,7 +792,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5Fget_info1`](../../docs/core_catalog/bindings/document.lm2#L52455):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_info1(input_obj_id input_file_info)
+  document.hdf5\hdf5\H5Fget_info1(input_obj_id input_file_info)
   ```
 
   <details>
@@ -836,7 +836,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Fget_info2`](../../docs/core_catalog/bindings/document.lm2#L52471)
+- [`document.hdf5\H5Fget_info2`](../../docs/core_catalog/bindings/document.lm2#L52471)
 
   H5Fget_info2() returns global information for the file associated with the object identifier `obj_id` in the H5F_info2_t `struct` named `file_info.`
 
@@ -845,7 +845,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5Fget_info2`](../../docs/core_catalog/bindings/document.lm2#L52471):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_info2(input_obj_id input_file_info)
+  document.hdf5\hdf5\H5Fget_info2(input_obj_id input_file_info)
   ```
 
   <details>
@@ -891,7 +891,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Fget_intent`](../../docs/core_catalog/bindings/document.lm2#L54374)
+- [`document.hdf5\H5Fget_intent`](../../docs/core_catalog/bindings/document.lm2#L54374)
 
   Given the identifier of an open file, `file_id`, H5Fget_intent() retrieves the intended access mode" flag passed with H5Fopen() when the file was opened.
 
@@ -900,7 +900,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5Fget_intent`](../../docs/core_catalog/bindings/document.lm2#L54374):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_intent(input_file_id input_intent)
+  document.hdf5\hdf5\H5Fget_intent(input_file_id input_intent)
   ```
 
   <details>
@@ -929,7 +929,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Fget_mdc_config`](../../docs/core_catalog/bindings/document.lm2#L51889)
+- [`document.hdf5\H5Fget_mdc_config`](../../docs/core_catalog/bindings/document.lm2#L51889)
 
   H5AC-cache-config-t "here". H5Fget_mdc_config() loads the current metadata cache configuration into the instance of H5AC_cache_config_t pointed to by the `config_ptr` parameter.\n The fields of the H5AC_cache_config_t structure are shown below: H5ACpublic.h H5AC_cache_config_t_snip \click4more
 
@@ -938,7 +938,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5Fget_mdc_config`](../../docs/core_catalog/bindings/document.lm2#L51889):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_mdc_config(input_file_id input_config_ptr)
+  document.hdf5\hdf5\H5Fget_mdc_config(input_file_id input_config_ptr)
   ```
 
   <details>
@@ -961,7 +961,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Fget_mdc_hit_rate`](../../docs/core_catalog/bindings/document.lm2#L53312)
+- [`document.hdf5\H5Fget_mdc_hit_rate`](../../docs/core_catalog/bindings/document.lm2#L53312)
 
   hit_rate_ptr is undefined if the API call fails H5Fget_mdc_hit_rate() queries the metadata cache of the target file to obtain its hit rate {(cache hits / (cache hits + cache misses))} since the last time hit rate statistics were reset. If the cache has not been accessed since the last time the hit rate stats were reset, the hit rate is defined to be 0.0.
 
@@ -970,7 +970,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5Fget_mdc_hit_rate`](../../docs/core_catalog/bindings/document.lm2#L53312):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_mdc_hit_rate(input_file_id input_hit_rate_ptr)
+  document.hdf5\hdf5\H5Fget_mdc_hit_rate(input_file_id input_hit_rate_ptr)
   ```
 
   <details>
@@ -997,7 +997,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Fget_mdc_image_info`](../../docs/core_catalog/bindings/document.lm2#L53358)
+- [`document.hdf5\H5Fget_mdc_image_info`](../../docs/core_catalog/bindings/document.lm2#L53358)
 
   H5Fget_mdc_image_info() returns information about a cache image if it exists.
 
@@ -1006,7 +1006,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5Fget_mdc_image_info`](../../docs/core_catalog/bindings/document.lm2#L53358):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_mdc_image_info(input_file_id input_image_addr input_image_size)
+  document.hdf5\hdf5\H5Fget_mdc_image_info(input_file_id input_image_addr input_image_size)
   ```
 
   <details>
@@ -1039,7 +1039,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Fget_mdc_logging_status`](../../docs/core_catalog/bindings/document.lm2#L53924)
+- [`document.hdf5\H5Fget_mdc_logging_status`](../../docs/core_catalog/bindings/document.lm2#L53924)
 
   The metadata cache is a central part of the HDF5 library through which all \Emph{file metadata} reads and writes take place. File metadata is normally invisible to the user and is used by the library for purposes such as locating and indexing data. File metadata should not be confused with user metadata, which consists of attributes created by users and attached to HDF5 objects such as datasets via H5A API calls.
 
@@ -1048,7 +1048,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5Fget_mdc_logging_status`](../../docs/core_catalog/bindings/document.lm2#L53924):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_mdc_logging_status(input_file_id input_is_enabled input_is_currently_logging)
+  document.hdf5\hdf5\H5Fget_mdc_logging_status(input_file_id input_is_enabled input_is_currently_logging)
   ```
 
   <details>
@@ -1090,7 +1090,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Fget_mdc_size`](../../docs/core_catalog/bindings/document.lm2#L54286)
+- [`document.hdf5\H5Fget_mdc_size`](../../docs/core_catalog/bindings/document.lm2#L54286)
 
   H5Fget_mdc_size() queries the metadata cache of the target file for the desired size information, and returns this information in the locations indicated by the pointer parameters. If any pointer parameter is NULL, the associated data is not returned.
 
@@ -1099,7 +1099,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5Fget_mdc_size`](../../docs/core_catalog/bindings/document.lm2#L54286):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_mdc_size(input_file_id input_max_size_ptr input_min_clean_size_ptr input_cur_size_ptr input_cur_num_entries_ptr)
+  document.hdf5\hdf5\H5Fget_mdc_size(input_file_id input_max_size_ptr input_min_clean_size_ptr input_cur_size_ptr input_cur_num_entries_ptr)
   ```
 
   <details>
@@ -1128,7 +1128,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Fget_metadata_read_retry_info`](../../docs/core_catalog/bindings/document.lm2#L52503)
+- [`document.hdf5\H5Fget_metadata_read_retry_info`](../../docs/core_catalog/bindings/document.lm2#L52503)
 
   \Bold{Failure Modes:} When the input identifier is not a file identifier. When the pointer to the output structure is NULL. When the memory allocation for `retries` failed.
 
@@ -1137,7 +1137,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5Fget_metadata_read_retry_info`](../../docs/core_catalog/bindings/document.lm2#L52503):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_metadata_read_retry_info(input_file_id input_info)
+  document.hdf5\hdf5\H5Fget_metadata_read_retry_info(input_file_id input_info)
   ```
 
   <details>
@@ -1224,7 +1224,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Fget_mpi_atomicity`](../../docs/core_catalog/bindings/document.lm2#L53719)
+- [`document.hdf5\H5Fget_mpi_atomicity`](../../docs/core_catalog/bindings/document.lm2#L53719)
 
   1 -- MPI file access is set to atomic mode. 0 -- MPI file access is set to nonatomic mode. H5Fget_mpi_atomicity() retrieves the current consistency semantics mode for data access for the file `file_id.`
 
@@ -1233,7 +1233,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5Fget_mpi_atomicity`](../../docs/core_catalog/bindings/document.lm2#L53719):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_mpi_atomicity(input_file_id input_flag)
+  document.hdf5\hdf5\H5Fget_mpi_atomicity(input_file_id input_flag)
   ```
 
   <details>
@@ -1258,7 +1258,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Fget_name`](../../docs/core_catalog/bindings/document.lm2#L53028)
+- [`document.hdf5\H5Fget_name`](../../docs/core_catalog/bindings/document.lm2#L53028)
 
   H5Fget_name() retrieves the name of the file to which the object \p obj_id belongs. The object can be a file, group, dataset, attribute, or named datatype.
 
@@ -1268,7 +1268,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5Fget_name`](../../docs/core_catalog/bindings/document.lm2#L53028):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_name(input_obj_id input_name input_size)
+  document.hdf5\hdf5\H5Fget_name(input_obj_id input_name input_size)
   ```
 
   <details>
@@ -1297,7 +1297,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Fget_obj_count`](../../docs/core_catalog/bindings/document.lm2#L55410)
+- [`document.hdf5\H5Fget_obj_count`](../../docs/core_catalog/bindings/document.lm2#L55410)
 
   Given the identifier of an open file, file_id, and the desired object types, types, H5Fget_obj_count() returns the number of open object identifiers for the file.
 
@@ -1313,7 +1313,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5Fget_obj_count`](../../docs/core_catalog/bindings/document.lm2#L55410):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_obj_count(input_file_id input_types)
+  document.hdf5\hdf5\H5Fget_obj_count(input_file_id input_types)
   ```
 
   <details>
@@ -1358,7 +1358,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Fget_obj_ids`](../../docs/core_catalog/bindings/document.lm2#L55999)
+- [`document.hdf5\H5Fget_obj_ids`](../../docs/core_catalog/bindings/document.lm2#L55999)
 
   ------------------------------------------------------------------------- obj_id_list Given the file identifier `file_id` and the type of objects to be identified, types, H5Fget_obj_ids() returns the list of identifiers for all open HDF5 objects fitting the specified criteria.
 
@@ -1368,7 +1368,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5Fget_obj_ids`](../../docs/core_catalog/bindings/document.lm2#L55999):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_obj_ids(input_file_id input_types input_max_objs input_obj_id_list)
+  document.hdf5\hdf5\H5Fget_obj_ids(input_file_id input_types input_max_objs input_obj_id_list)
   ```
 
   <details>
@@ -1404,7 +1404,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Fget_page_buffering_stats`](../../docs/core_catalog/bindings/document.lm2#L55741)
+- [`document.hdf5\H5Fget_page_buffering_stats`](../../docs/core_catalog/bindings/document.lm2#L55741)
 
   H5Fget_page_buffering_stats() retrieves page buffering statistics such as the number of metadata and raw data accesses (`accesses`), hits (`hits`), misses (`misses`), evictions (`evictions`), and accesses that bypass the page buffer (`bypasses`).
 
@@ -1413,7 +1413,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5Fget_page_buffering_stats`](../../docs/core_catalog/bindings/document.lm2#L55741):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_page_buffering_stats(input_file_id input_accesses input_hits input_misses input_evictions input_bypasses)
+  document.hdf5\hdf5\H5Fget_page_buffering_stats(input_file_id input_accesses input_hits input_misses input_evictions input_bypasses)
   ```
 
   <details>
@@ -1433,7 +1433,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Fget_vfd_handle`](../../docs/core_catalog/bindings/document.lm2#L50993)
+- [`document.hdf5\H5Fget_vfd_handle`](../../docs/core_catalog/bindings/document.lm2#L50993)
 
   Given the file identifier `file_id` and the file access property list `fapl_id`, H5Fget_vfd_handle() returns a pointer to the file handle from the low-level file driver currently being used by the HDF5 library for file I/O.
 
@@ -1442,7 +1442,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5Fget_vfd_handle`](../../docs/core_catalog/bindings/document.lm2#L50993):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_vfd_handle(input_file_id input_fapl input_file_handle)
+  document.hdf5\hdf5\H5Fget_vfd_handle(input_file_id input_fapl input_file_handle)
   ```
 
   <details>
@@ -1467,7 +1467,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Fincrement_filesize`](../../docs/core_catalog/bindings/document.lm2#L51230)
+- [`document.hdf5\H5Fincrement_filesize`](../../docs/core_catalog/bindings/document.lm2#L51230)
 
   H5Fincrement_filesize() sets the file's EOA to the maximum of (EOA, EOF) + `increment.` The EOA is the end-of-file address stored in the file's superblock while EOF is the file's actual end-of-file.
 
@@ -1480,7 +1480,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5Fincrement_filesize`](../../docs/core_catalog/bindings/document.lm2#L51230):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fincrement_filesize(input_file_id input_increment)
+  document.hdf5\hdf5\H5Fincrement_filesize(input_file_id input_increment)
   ```
 
   <details>
@@ -1505,7 +1505,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Fis_accessible`](../../docs/core_catalog/bindings/document.lm2#L45160)
+- [`document.hdf5\H5Fis_accessible`](../../docs/core_catalog/bindings/document.lm2#L45160)
 
   H5Fis_accessible() checks if the file specified by \p container_name can be opened with the file access property list fapl_id.
 
@@ -1519,7 +1519,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5Fis_accessible`](../../docs/core_catalog/bindings/document.lm2#L45160):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fis_accessible(input_container_name input_fapl_id)
+  document.hdf5\hdf5\H5Fis_accessible(input_container_name input_fapl_id)
   ```
 
   <details>
@@ -1549,7 +1549,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Fis_hdf5`](../../docs/core_catalog/bindings/document.lm2#L41311)
+- [`document.hdf5\H5Fis_hdf5`](../../docs/core_catalog/bindings/document.lm2#L41311)
 
   H5Fis_hdf5() determines whether a file is in the HDF5 format.
 
@@ -1562,7 +1562,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5Fis_hdf5`](../../docs/core_catalog/bindings/document.lm2#L41311):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fis_hdf5(input_file_name)
+  document.hdf5\hdf5\H5Fis_hdf5(input_file_name)
   ```
 
   <details>
@@ -1594,7 +1594,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Fmount`](../../docs/core_catalog/bindings/document.lm2#L49132)
+- [`document.hdf5\H5Fmount`](../../docs/core_catalog/bindings/document.lm2#L49132)
 
   H5Fmount() mounts the file specified by `child` onto the object specified by `loc` and `name` using the mount properties `plist` If the object specified by `loc` is a dataset, named datatype or attribute, then the file will be mounted at the location where the attribute, dataset, or named datatype is attached.
 
@@ -1607,7 +1607,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5Fmount`](../../docs/core_catalog/bindings/document.lm2#L49132):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fmount(input_loc_id input_name input_child input_plist)
+  document.hdf5\hdf5\H5Fmount(input_loc_id input_name input_child input_plist)
   ```
 
   <details>
@@ -1640,7 +1640,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Fopen`](../../docs/core_catalog/bindings/document.lm2#L45290)
+- [`document.hdf5\H5Fopen`](../../docs/core_catalog/bindings/document.lm2#L45290)
 
   {it is neither tested nor supported} for use in applications. \fapl_id H5Fopen() is the primary function for accessing existing HDF5 files. This function opens the named file in the specified access mode and with the specified access property list.
 
@@ -1655,7 +1655,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5Fopen`](../../docs/core_catalog/bindings/document.lm2#L45290):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fopen(input_filename input_flags input_fapl_id)
+  document.hdf5\hdf5\H5Fopen(input_filename input_flags input_fapl_id)
   ```
 
   <details>
@@ -1755,7 +1755,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Fopen_async`](../../docs/core_catalog/bindings/document.lm2#L43550)
+- [`document.hdf5\H5Fopen_async`](../../docs/core_catalog/bindings/document.lm2#L43550)
 
   ------------------------------------------------------------------------- Function: H5Fopen_async
 
@@ -1767,7 +1767,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5Fopen_async`](../../docs/core_catalog/bindings/document.lm2#L43550):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fopen_async(input_app_file input_app_func input_app_line input_filename input_flags input_access_plist input_es_id)
+  document.hdf5\hdf5\H5Fopen_async(input_app_file input_app_func input_app_line input_filename input_flags input_access_plist input_es_id)
   ```
 
   <details>
@@ -1789,7 +1789,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Freopen`](../../docs/core_catalog/bindings/document.lm2#L41853)
+- [`document.hdf5\H5Freopen`](../../docs/core_catalog/bindings/document.lm2#L41853)
 
   H5Freopen() returns a new file identifier for an already-open HDF5 file, as specified by `file_id.` Both identifiers share caches and other information. The only difference between the identifiers is that the new identifier is not mounted anywhere and no files are mounted on it.
 
@@ -1804,7 +1804,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5Freopen`](../../docs/core_catalog/bindings/document.lm2#L41853):**
 
   ```lm2
-  document\hdf5\hdf5\H5Freopen(input_file_id)
+  document.hdf5\hdf5\H5Freopen(input_file_id)
   ```
 
   <details>
@@ -1841,7 +1841,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Freopen_async`](../../docs/core_catalog/bindings/document.lm2#L44566)
+- [`document.hdf5\H5Freopen_async`](../../docs/core_catalog/bindings/document.lm2#L44566)
 
   ------------------------------------------------------------------------- Function: H5Freopen_async
 
@@ -1853,7 +1853,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5Freopen_async`](../../docs/core_catalog/bindings/document.lm2#L44566):**
 
   ```lm2
-  document\hdf5\hdf5\H5Freopen_async(input_app_file input_app_func input_app_line input_file_id input_es_id)
+  document.hdf5\hdf5\H5Freopen_async(input_app_file input_app_func input_app_line input_file_id input_es_id)
   ```
 
   <details>
@@ -1875,7 +1875,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Freset_mdc_hit_rate_stats`](../../docs/core_catalog/bindings/document.lm2#L41882)
+- [`document.hdf5\H5Freset_mdc_hit_rate_stats`](../../docs/core_catalog/bindings/document.lm2#L41882)
 
   H5Freset_mdc_hit_rate_stats() resets the hit rate statistics counters in the metadata cache associated with the specified file.
 
@@ -1886,7 +1886,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5Freset_mdc_hit_rate_stats`](../../docs/core_catalog/bindings/document.lm2#L41882):**
 
   ```lm2
-  document\hdf5\hdf5\H5Freset_mdc_hit_rate_stats(input_file_id)
+  document.hdf5\hdf5\H5Freset_mdc_hit_rate_stats(input_file_id)
   ```
 
   <a id="worked-capi_32ea39a0d9208496"></a>
@@ -1895,7 +1895,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Check the HDF5 status after `H5Freset_mdc_hit_rate_stats`.
 
   ```lm2
-  status :document\hdf5\hdf5\herr_t document\hdf5\hdf5\H5Freset_mdc_hit_rate_stats(file_id)
+  status :document.hdf5\hdf5\herr_t document.hdf5\hdf5\H5Freset_mdc_hit_rate_stats(file_id)
   failed :int (status < 0)
   ```
 
@@ -1942,7 +1942,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Freset_page_buffering_stats`](../../docs/core_catalog/bindings/document.lm2#L41891)
+- [`document.hdf5\H5Freset_page_buffering_stats`](../../docs/core_catalog/bindings/document.lm2#L41891)
 
   ------------------------------------------------------------------------- Function: H5Freset_page_buffering_stats
 
@@ -1953,7 +1953,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5Freset_page_buffering_stats`](../../docs/core_catalog/bindings/document.lm2#L41891):**
 
   ```lm2
-  document\hdf5\hdf5\H5Freset_page_buffering_stats(input_file_id)
+  document.hdf5\hdf5\H5Freset_page_buffering_stats(input_file_id)
   ```
 
   <details>
@@ -1973,7 +1973,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Fset_dset_no_attrs_hint`](../../docs/core_catalog/bindings/document.lm2#L51693)
+- [`document.hdf5\H5Fset_dset_no_attrs_hint`](../../docs/core_catalog/bindings/document.lm2#L51693)
 
   H5Fset_dset_no_attrs_hint() sets the no dataset attributes hint setting for the file specified by the file identifier `file_id.` If the boolean flag `minimize` is set to `true`, then the library will create minimized dataset object headers in the file. {All} files that refer to the same file-on-disk will be affected by the most recent setting, regardless of the file identifier/handle (e.g., as returned by H5Fopen()).
 
@@ -1986,7 +1986,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5Fset_dset_no_attrs_hint`](../../docs/core_catalog/bindings/document.lm2#L51693):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fset_dset_no_attrs_hint(input_file_id input_minimize)
+  document.hdf5\hdf5\H5Fset_dset_no_attrs_hint(input_file_id input_minimize)
   ```
 
   <details>
@@ -2018,7 +2018,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Fset_latest_format`](../../docs/core_catalog/bindings/document.lm2#L51675)
+- [`document.hdf5\H5Fset_latest_format`](../../docs/core_catalog/bindings/document.lm2#L51675)
 
   ------------------------------------------------------------------------- Function: H5Fset_latest_format
 
@@ -2031,7 +2031,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5Fset_latest_format`](../../docs/core_catalog/bindings/document.lm2#L51675):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fset_latest_format(input_file_id input_latest_format)
+  document.hdf5\hdf5\H5Fset_latest_format(input_file_id input_latest_format)
   ```
 
   <details>
@@ -2077,7 +2077,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Fset_libver_bounds`](../../docs/core_catalog/bindings/document.lm2#L45807)
+- [`document.hdf5\H5Fset_libver_bounds`](../../docs/core_catalog/bindings/document.lm2#L45807)
 
   H5Fset_libver_bounds() enables the switch of version bounds setting for an open file associated with `file_id.`
 
@@ -2090,7 +2090,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5Fset_libver_bounds`](../../docs/core_catalog/bindings/document.lm2#L45807):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fset_libver_bounds(input_file_id input_low input_high)
+  document.hdf5\hdf5\H5Fset_libver_bounds(input_file_id input_low input_high)
   ```
 
   <details>
@@ -2124,7 +2124,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Fset_mdc_config`](../../docs/core_catalog/bindings/document.lm2#L53077)
+- [`document.hdf5\H5Fset_mdc_config`](../../docs/core_catalog/bindings/document.lm2#L53077)
 
   H5AC-cache-config-t "here". H5Fset_mdc_config() attempts to configure the file's metadata cache according configuration supplied in `config_ptr.` H5ACpublic.h H5AC_cache_config_t_snip \click4more
 
@@ -2137,7 +2137,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5Fset_mdc_config`](../../docs/core_catalog/bindings/document.lm2#L53077):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fset_mdc_config(input_file_id input_config_ptr)
+  document.hdf5\hdf5\H5Fset_mdc_config(input_file_id input_config_ptr)
   ```
 
   <details>
@@ -2164,7 +2164,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Fset_mpi_atomicity`](../../docs/core_catalog/bindings/document.lm2#L51661)
+- [`document.hdf5\H5Fset_mpi_atomicity`](../../docs/core_catalog/bindings/document.lm2#L51661)
 
   `1` -- Sets MPI file access to atomic mode. `0` -- Sets MPI file access to nonatomic mode. Motivation H5Fset_mpi_atomicity() is applicable only in parallel environments using MPI I/O. The function is one of the tools used to ensure sequential consistency. This means that a set of operations will behave as though they were performed in a serial order consistent with the program order.
 
@@ -2178,7 +2178,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5Fset_mpi_atomicity`](../../docs/core_catalog/bindings/document.lm2#L51661):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fset_mpi_atomicity(input_file_id input_flag)
+  document.hdf5\hdf5\H5Fset_mpi_atomicity(input_file_id input_flag)
   ```
 
   <details>
@@ -2242,7 +2242,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Fstart_mdc_logging`](../../docs/core_catalog/bindings/document.lm2#L41899)
+- [`document.hdf5\H5Fstart_mdc_logging`](../../docs/core_catalog/bindings/document.lm2#L41899)
 
   ------------------------------------------------------------------------- Function: H5Fstart_mdc_logging
 
@@ -2253,7 +2253,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5Fstart_mdc_logging`](../../docs/core_catalog/bindings/document.lm2#L41899):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fstart_mdc_logging(input_file_id)
+  document.hdf5\hdf5\H5Fstart_mdc_logging(input_file_id)
   ```
 
   <details>
@@ -2274,7 +2274,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Fstart_swmr_write`](../../docs/core_catalog/bindings/document.lm2#L41909)
+- [`document.hdf5\H5Fstart_swmr_write`](../../docs/core_catalog/bindings/document.lm2#L41909)
 
   Check that the file is opened with write access (#H5F_ACC_RDWR).
 
@@ -2285,7 +2285,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5Fstart_swmr_write`](../../docs/core_catalog/bindings/document.lm2#L41909):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fstart_swmr_write(input_file_id)
+  document.hdf5\hdf5\H5Fstart_swmr_write(input_file_id)
   ```
 
   <details>
@@ -2342,7 +2342,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Fstop_mdc_logging`](../../docs/core_catalog/bindings/document.lm2#L41917)
+- [`document.hdf5\H5Fstop_mdc_logging`](../../docs/core_catalog/bindings/document.lm2#L41917)
 
   ------------------------------------------------------------------------- Function: H5Fstop_mdc_logging
 
@@ -2353,7 +2353,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5Fstop_mdc_logging`](../../docs/core_catalog/bindings/document.lm2#L41917):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fstop_mdc_logging(input_file_id)
+  document.hdf5\hdf5\H5Fstop_mdc_logging(input_file_id)
   ```
 
   <details>
@@ -2375,7 +2375,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Funmount`](../../docs/core_catalog/bindings/document.lm2#L47024)
+- [`document.hdf5\H5Funmount`](../../docs/core_catalog/bindings/document.lm2#L47024)
 
   Given a mount point, H5Funmount() dissociates the mount point's file from the file mounted there. This function does not close either file.
 
@@ -2388,7 +2388,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5Funmount`](../../docs/core_catalog/bindings/document.lm2#L47024):**
 
   ```lm2
-  document\hdf5\hdf5\H5Funmount(input_loc_id input_name)
+  document.hdf5\hdf5\H5Funmount(input_loc_id input_name)
   ```
 
   <details>
@@ -2426,7 +2426,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5free_memory`](../../docs/core_catalog/bindings/document.lm2#L58318)
+- [`document.hdf5\H5free_memory`](../../docs/core_catalog/bindings/document.lm2#L58318)
 
   H5free_memory() frees the memory that has been allocated by the caller with H5allocate_memory() or by the HDF5 library on behalf of the caller.
 
@@ -2439,7 +2439,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5free_memory`](../../docs/core_catalog/bindings/document.lm2#L58318):**
 
   ```lm2
-  document\hdf5\hdf5\H5free_memory(input_mem)
+  document.hdf5\hdf5\H5free_memory(input_mem)
   ```
 
   <details>
@@ -2506,7 +2506,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 | `dxpl_id`, `fapl_id` | Property lists for creation, access and data transfer. Supply the class required by the argument: for example, fapl controls file access and dxpl dataset transfer. |
 | `file`, `bufs`, `count`, `offsets`, `element_sizes`, `size`, `addr`, `buf` | A file-driver object and physical I/O ranges. Vector variants take parallel address, size and buffer arrays with a shared count. |
 
-- [`document\hdf5\H5FDalloc`](../../docs/core_catalog/bindings/document.lm2#L56279)
+- [`document.hdf5\H5FDalloc`](../../docs/core_catalog/bindings/document.lm2#L56279)
 
   ------------------------------------------------------------------------- Function: H5FDalloc
 
@@ -2519,7 +2519,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5FDalloc`](../../docs/core_catalog/bindings/document.lm2#L56279):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDalloc(input_file input_type input_dxpl_id input_size)
+  document.hdf5\hdf5\H5FDalloc(input_file input_type input_dxpl_id input_size)
   ```
 
   <details>
@@ -2564,7 +2564,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5FDclose`](../../docs/core_catalog/bindings/document.lm2#L58359)
+- [`document.hdf5\H5FDclose`](../../docs/core_catalog/bindings/document.lm2#L58359)
 
   ------------------------------------------------------------------------- Function: H5FDclose
 
@@ -2575,7 +2575,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5FDclose`](../../docs/core_catalog/bindings/document.lm2#L58359):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDclose(input_file)
+  document.hdf5\hdf5\H5FDclose(input_file)
   ```
 
   <details>
@@ -2599,7 +2599,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5FDcmp`](../../docs/core_catalog/bindings/document.lm2#L58412)
+- [`document.hdf5\H5FDcmp`](../../docs/core_catalog/bindings/document.lm2#L58412)
 
   ------------------------------------------------------------------------- Function: H5FDcmp
 
@@ -2618,7 +2618,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5FDcmp`](../../docs/core_catalog/bindings/document.lm2#L58412):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDcmp(input_f1 input_f2)
+  document.hdf5\hdf5\H5FDcmp(input_f1 input_f2)
   ```
 
   <details>
@@ -2640,7 +2640,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5FDctl`](../../docs/core_catalog/bindings/document.lm2#L56573)
+- [`document.hdf5\H5FDctl`](../../docs/core_catalog/bindings/document.lm2#L56573)
 
   ------------------------------------------------------------------------- Function: H5FDctl
 
@@ -2651,7 +2651,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5FDctl`](../../docs/core_catalog/bindings/document.lm2#L56573):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDctl(input_file input_op_code input_flags input_input input_output)
+  document.hdf5\hdf5\H5FDctl(input_file input_op_code input_flags input_input input_output)
   ```
 
   <details>
@@ -2680,7 +2680,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5FDdelete`](../../docs/core_catalog/bindings/document.lm2#L45188)
+- [`document.hdf5\H5FDdelete`](../../docs/core_catalog/bindings/document.lm2#L45188)
 
   ------------------------------------------------------------------------- Function: H5FDdelete
 
@@ -2691,7 +2691,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5FDdelete`](../../docs/core_catalog/bindings/document.lm2#L45188):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDdelete(input_name input_fapl_id)
+  document.hdf5\hdf5\H5FDdelete(input_name input_fapl_id)
   ```
 
   <details>
@@ -2711,7 +2711,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5FDdriver_query`](../../docs/core_catalog/bindings/document.lm2#L54754)
+- [`document.hdf5\H5FDdriver_query`](../../docs/core_catalog/bindings/document.lm2#L54754)
 
   Queries a virtual file driver (VFD) for feature flags. Takes a VFD hid_t so it can be used before the file is opened. For example, this could be used to check if a VFD supports SWMR.
 
@@ -2720,7 +2720,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5FDdriver_query`](../../docs/core_catalog/bindings/document.lm2#L54754):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDdriver_query(input_driver_id input_flags)
+  document.hdf5\hdf5\H5FDdriver_query(input_driver_id input_flags)
   ```
 
   <details>
@@ -2744,7 +2744,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5FDflush`](../../docs/core_catalog/bindings/document.lm2#L56466)
+- [`document.hdf5\H5FDflush`](../../docs/core_catalog/bindings/document.lm2#L56466)
 
   ------------------------------------------------------------------------- Function: H5FDflush
 
@@ -2755,7 +2755,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5FDflush`](../../docs/core_catalog/bindings/document.lm2#L56466):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDflush(input_file input_dxpl_id input_closing)
+  document.hdf5\hdf5\H5FDflush(input_file input_dxpl_id input_closing)
   ```
 
   <details>
@@ -2776,7 +2776,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5FDfree`](../../docs/core_catalog/bindings/document.lm2#L56212)
+- [`document.hdf5\H5FDfree`](../../docs/core_catalog/bindings/document.lm2#L56212)
 
   ------------------------------------------------------------------------- Function: H5FDfree
 
@@ -2787,7 +2787,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5FDfree`](../../docs/core_catalog/bindings/document.lm2#L56212):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDfree(input_file input_type input_dxpl_id input_addr input_size)
+  document.hdf5\hdf5\H5FDfree(input_file input_type input_dxpl_id input_addr input_size)
   ```
 
   <details>
@@ -2812,7 +2812,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5FDget_eoa`](../../docs/core_catalog/bindings/document.lm2#L56162)
+- [`document.hdf5\H5FDget_eoa`](../../docs/core_catalog/bindings/document.lm2#L56162)
 
   ------------------------------------------------------------------------- Function: H5FDget_eoa
 
@@ -2824,7 +2824,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5FDget_eoa`](../../docs/core_catalog/bindings/document.lm2#L56162):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDget_eoa(input_file input_type)
+  document.hdf5\hdf5\H5FDget_eoa(input_file input_type)
   ```
 
   <details>
@@ -2845,7 +2845,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5FDget_eof`](../../docs/core_catalog/bindings/document.lm2#L56172)
+- [`document.hdf5\H5FDget_eof`](../../docs/core_catalog/bindings/document.lm2#L56172)
 
   ------------------------------------------------------------------------- Function: H5FDget_eof
 
@@ -2858,7 +2858,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5FDget_eof`](../../docs/core_catalog/bindings/document.lm2#L56172):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDget_eof(input_file input_type)
+  document.hdf5\hdf5\H5FDget_eof(input_file input_type)
   ```
 
   <details>
@@ -2888,12 +2888,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5FDget_vfd_handle`](../../docs/core_catalog/bindings/document.lm2#L56490)
+- [`document.hdf5\H5FDget_vfd_handle`](../../docs/core_catalog/bindings/document.lm2#L56490)
 
   **Call shape [`H5FDget_vfd_handle`](../../docs/core_catalog/bindings/document.lm2#L56490):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDget_vfd_handle(input_file input_fapl input_file_handle)
+  document.hdf5\hdf5\H5FDget_vfd_handle(input_file input_fapl input_file_handle)
   ```
 
   **C implementation:** [H5FD.c:2842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-2842)
@@ -2906,7 +2906,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5FDis_driver_registered_by_name`](../../docs/core_catalog/bindings/document.lm2#L41300)
+- [`document.hdf5\H5FDis_driver_registered_by_name`](../../docs/core_catalog/bindings/document.lm2#L41300)
 
   ------------------------------------------------------------------------- Function: H5FDis_driver_registered_by_name
 
@@ -2919,7 +2919,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5FDis_driver_registered_by_name`](../../docs/core_catalog/bindings/document.lm2#L41300):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDis_driver_registered_by_name(input_driver_name)
+  document.hdf5\hdf5\H5FDis_driver_registered_by_name(input_driver_name)
   ```
 
   <details>
@@ -2940,7 +2940,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5FDis_driver_registered_by_value`](../../docs/core_catalog/bindings/document.lm2#L41119)
+- [`document.hdf5\H5FDis_driver_registered_by_value`](../../docs/core_catalog/bindings/document.lm2#L41119)
 
   ------------------------------------------------------------------------- Function: H5FDis_driver_registered_by_value
 
@@ -2953,7 +2953,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5FDis_driver_registered_by_value`](../../docs/core_catalog/bindings/document.lm2#L41119):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDis_driver_registered_by_value(input_driver_value)
+  document.hdf5\hdf5\H5FDis_driver_registered_by_value(input_driver_value)
   ```
 
   <details>
@@ -2974,7 +2974,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5FDlock`](../../docs/core_catalog/bindings/document.lm2#L56553)
+- [`document.hdf5\H5FDlock`](../../docs/core_catalog/bindings/document.lm2#L56553)
 
   ------------------------------------------------------------------------- Function: H5FDlock
 
@@ -2985,7 +2985,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5FDlock`](../../docs/core_catalog/bindings/document.lm2#L56553):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDlock(input_file input_rw)
+  document.hdf5\hdf5\H5FDlock(input_file input_rw)
   ```
 
   <details>
@@ -3005,7 +3005,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5FDonion_get_revision_count`](../../docs/core_catalog/bindings/document.lm2#L45241)
+- [`document.hdf5\H5FDonion_get_revision_count`](../../docs/core_catalog/bindings/document.lm2#L45241)
 
   -------------------------------------------------------------------------- H5FDonion_get_revision_count() returns the number of revisions for an onion file. It takes the file name and file access property list that is set for the onion VFD driver.
 
@@ -3014,7 +3014,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5FDonion_get_revision_count`](../../docs/core_catalog/bindings/document.lm2#L45241):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDonion_get_revision_count(input_filename input_fapl_id input_revision_count)
+  document.hdf5\hdf5\H5FDonion_get_revision_count(input_filename input_fapl_id input_revision_count)
   ```
 
   <a id="worked-capi_9c739aa2e1a64c96"></a>
@@ -3023,7 +3023,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Check the HDF5 status after `H5FDonion_get_revision_count`.
 
   ```lm2
-  status :document\hdf5\hdf5\herr_t document\hdf5\hdf5\H5FDonion_get_revision_count(filename fapl_id revision_count)
+  status :document.hdf5\hdf5\herr_t document.hdf5\hdf5\H5FDonion_get_revision_count(filename fapl_id revision_count)
   failed :int (status < 0)
   ```
 
@@ -3046,7 +3046,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5FDopen`](../../docs/core_catalog/bindings/document.lm2#L45309)
+- [`document.hdf5\H5FDopen`](../../docs/core_catalog/bindings/document.lm2#L45309)
 
   ------------------------------------------------------------------------- Function: H5FDopen
 
@@ -3059,7 +3059,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5FDopen`](../../docs/core_catalog/bindings/document.lm2#L45309):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDopen(input_name input_flags input_fapl_id input_maxaddr)
+  document.hdf5\hdf5\H5FDopen(input_name input_flags input_fapl_id input_maxaddr)
   ```
 
   <details>
@@ -3118,12 +3118,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5FDquery`](../../docs/core_catalog/bindings/document.lm2#L57907)
+- [`document.hdf5\H5FDquery`](../../docs/core_catalog/bindings/document.lm2#L57907)
 
   **Call shape [`H5FDquery`](../../docs/core_catalog/bindings/document.lm2#L57907):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDquery(input_f input_flags)
+  document.hdf5\hdf5\H5FDquery(input_f input_flags)
   ```
 
   **C implementation:** [H5FD.c:1179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-1179)
@@ -3136,12 +3136,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5FDread`](../../docs/core_catalog/bindings/document.lm2#L56259)
+- [`document.hdf5\H5FDread`](../../docs/core_catalog/bindings/document.lm2#L56259)
 
   **Call shape [`H5FDread`](../../docs/core_catalog/bindings/document.lm2#L56259):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDread(input_file input_type input_dxpl_id input_addr input_size input_buf)
+  document.hdf5\hdf5\H5FDread(input_file input_type input_dxpl_id input_addr input_size input_buf)
   ```
 
   **C implementation:** [H5FD.c:1618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-1618)
@@ -3154,7 +3154,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5FDread_from_selection`](../../docs/core_catalog/bindings/document.lm2#L56402)
+- [`document.hdf5\H5FDread_from_selection`](../../docs/core_catalog/bindings/document.lm2#L56402)
 
   ------------------------------------------------------------------------- Purpose: This is similar to H5FDread_selection() with the exception noted below.
 
@@ -3171,7 +3171,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5FDread_from_selection`](../../docs/core_catalog/bindings/document.lm2#L56402):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDread_from_selection(input_file input_type input_dxpl_id input_count input_mem_space_ids input_file_space_ids input_offsets input_element_sizes input_bufs)
+  document.hdf5\hdf5\H5FDread_from_selection(input_file input_type input_dxpl_id input_count input_mem_space_ids input_file_space_ids input_offsets input_element_sizes input_bufs)
   ```
 
   <details>
@@ -3215,12 +3215,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5FDread_selection`](../../docs/core_catalog/bindings/document.lm2#L56431)
+- [`document.hdf5\H5FDread_selection`](../../docs/core_catalog/bindings/document.lm2#L56431)
 
   **Call shape [`H5FDread_selection`](../../docs/core_catalog/bindings/document.lm2#L56431):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDread_selection(input_file input_type input_dxpl_id input_count input_mem_spaces input_file_spaces input_offsets input_element_sizes input_bufs)
+  document.hdf5\hdf5\H5FDread_selection(input_file input_type input_dxpl_id input_count input_mem_spaces input_file_spaces input_offsets input_element_sizes input_bufs)
   ```
 
   **C implementation:** [H5FD.c:1884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-1884)
@@ -3233,12 +3233,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5FDread_vector`](../../docs/core_catalog/bindings/document.lm2#L56514)
+- [`document.hdf5\H5FDread_vector`](../../docs/core_catalog/bindings/document.lm2#L56514)
 
   **Call shape [`H5FDread_vector`](../../docs/core_catalog/bindings/document.lm2#L56514):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDread_vector(input_file input_dxpl_id input_count input_types input_addrs input_sizes input_bufs)
+  document.hdf5\hdf5\H5FDread_vector(input_file input_dxpl_id input_count input_types input_addrs input_sizes input_bufs)
   ```
 
   **C implementation:** [H5FD.c:1717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-1717)
@@ -3251,12 +3251,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5FDread_vector_from_selection`](../../docs/core_catalog/bindings/document.lm2#L56449)
+- [`document.hdf5\H5FDread_vector_from_selection`](../../docs/core_catalog/bindings/document.lm2#L56449)
 
   **Call shape [`H5FDread_vector_from_selection`](../../docs/core_catalog/bindings/document.lm2#L56449):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDread_vector_from_selection(input_file input_type input_dxpl_id input_count input_mem_spaces input_file_spaces input_offsets input_element_sizes input_bufs)
+  document.hdf5\hdf5\H5FDread_vector_from_selection(input_file input_type input_dxpl_id input_count input_mem_spaces input_file_spaces input_offsets input_element_sizes input_bufs)
   ```
 
   **C implementation:** [H5FD.c:2080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-2080)
@@ -3269,7 +3269,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5FDregister`](../../docs/core_catalog/bindings/document.lm2#L58396)
+- [`document.hdf5\H5FDregister`](../../docs/core_catalog/bindings/document.lm2#L58396)
 
   ------------------------------------------------------------------------- Function: H5FDregister
 
@@ -3284,7 +3284,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5FDregister`](../../docs/core_catalog/bindings/document.lm2#L58396):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDregister(input_cls)
+  document.hdf5\hdf5\H5FDregister(input_cls)
   ```
 
   <details>
@@ -3307,7 +3307,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5FDset_eoa`](../../docs/core_catalog/bindings/document.lm2#L56190)
+- [`document.hdf5\H5FDset_eoa`](../../docs/core_catalog/bindings/document.lm2#L56190)
 
   ------------------------------------------------------------------------- Function: H5FDset_eoa
 
@@ -3319,7 +3319,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5FDset_eoa`](../../docs/core_catalog/bindings/document.lm2#L56190):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDset_eoa(input_file input_type input_eoa)
+  document.hdf5\hdf5\H5FDset_eoa(input_file input_type input_eoa)
   ```
 
   <details>
@@ -3350,7 +3350,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5FDsubfiling_get_file_mapping`](../../docs/core_catalog/bindings/document.lm2#L54031)
+- [`document.hdf5\H5FDsubfiling_get_file_mapping`](../../docs/core_catalog/bindings/document.lm2#L54031)
 
   H5FDsubfiling_get_file_mapping() retrieves the names of all physical subfiles that collectively make up a logical HDF5 file using the subfiling Virtual File Driver (VFD). The subfiling VFD distributes file data across multiple subfiles to improve parallel I/O performance, particularly systems where metadata operations can become a bottleneck.
 
@@ -3368,7 +3368,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5FDsubfiling_get_file_mapping`](../../docs/core_catalog/bindings/document.lm2#L54031):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDsubfiling_get_file_mapping(input_file_id input_filenames input_len)
+  document.hdf5\hdf5\H5FDsubfiling_get_file_mapping(input_file_id input_filenames input_len)
   ```
 
   <details>
@@ -3422,7 +3422,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5FDtruncate`](../../docs/core_catalog/bindings/document.lm2#L56476)
+- [`document.hdf5\H5FDtruncate`](../../docs/core_catalog/bindings/document.lm2#L56476)
 
   ------------------------------------------------------------------------- Function: H5FDtruncate
 
@@ -3433,7 +3433,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5FDtruncate`](../../docs/core_catalog/bindings/document.lm2#L56476):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDtruncate(input_file input_dxpl_id input_closing)
+  document.hdf5\hdf5\H5FDtruncate(input_file input_dxpl_id input_closing)
   ```
 
   <details>
@@ -3453,7 +3453,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5FDunlock`](../../docs/core_catalog/bindings/document.lm2#L58367)
+- [`document.hdf5\H5FDunlock`](../../docs/core_catalog/bindings/document.lm2#L58367)
 
   ------------------------------------------------------------------------- Function: H5FDunlock
 
@@ -3464,7 +3464,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5FDunlock`](../../docs/core_catalog/bindings/document.lm2#L58367):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDunlock(input_file)
+  document.hdf5\hdf5\H5FDunlock(input_file)
   ```
 
   <details>
@@ -3484,7 +3484,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5FDunregister`](../../docs/core_catalog/bindings/document.lm2#L41596)
+- [`document.hdf5\H5FDunregister`](../../docs/core_catalog/bindings/document.lm2#L41596)
 
   ------------------------------------------------------------------------- Function: H5FDunregister
 
@@ -3495,7 +3495,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5FDunregister`](../../docs/core_catalog/bindings/document.lm2#L41596):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDunregister(input_driver_id)
+  document.hdf5\hdf5\H5FDunregister(input_driver_id)
   ```
 
   <details>
@@ -3518,7 +3518,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5FDwrite`](../../docs/core_catalog/bindings/document.lm2#L56237)
+- [`document.hdf5\H5FDwrite`](../../docs/core_catalog/bindings/document.lm2#L56237)
 
   ------------------------------------------------------------------------- Function: H5FDwrite
 
@@ -3529,7 +3529,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5FDwrite`](../../docs/core_catalog/bindings/document.lm2#L56237):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDwrite(input_file input_type input_dxpl_id input_addr input_size input_buf)
+  document.hdf5\hdf5\H5FDwrite(input_file input_type input_dxpl_id input_addr input_size input_buf)
   ```
 
   <details>
@@ -3552,7 +3552,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5FDwrite_from_selection`](../../docs/core_catalog/bindings/document.lm2#L56313)
+- [`document.hdf5\H5FDwrite_from_selection`](../../docs/core_catalog/bindings/document.lm2#L56313)
 
   ------------------------------------------------------------------------- Purpose: This is similar to H5FDwrite_selection() with the exception noted below.
 
@@ -3567,7 +3567,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5FDwrite_from_selection`](../../docs/core_catalog/bindings/document.lm2#L56313):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDwrite_from_selection(input_file input_type input_dxpl_id input_count input_mem_space_ids input_file_space_ids input_offsets input_element_sizes input_bufs)
+  document.hdf5\hdf5\H5FDwrite_from_selection(input_file input_type input_dxpl_id input_count input_mem_space_ids input_file_space_ids input_offsets input_element_sizes input_bufs)
   ```
 
   <details>
@@ -3611,7 +3611,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5FDwrite_selection`](../../docs/core_catalog/bindings/document.lm2#L56345)
+- [`document.hdf5\H5FDwrite_selection`](../../docs/core_catalog/bindings/document.lm2#L56345)
 
   ------------------------------------------------------------------------- Function: H5FDwrite_selection
 
@@ -3626,7 +3626,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5FDwrite_selection`](../../docs/core_catalog/bindings/document.lm2#L56345):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDwrite_selection(input_file input_type input_dxpl_id input_count input_mem_spaces input_file_spaces input_offsets input_element_sizes input_bufs)
+  document.hdf5\hdf5\H5FDwrite_selection(input_file input_type input_dxpl_id input_count input_mem_spaces input_file_spaces input_offsets input_element_sizes input_bufs)
   ```
 
   <details>
@@ -3669,12 +3669,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5FDwrite_vector`](../../docs/core_catalog/bindings/document.lm2#L56538)
+- [`document.hdf5\H5FDwrite_vector`](../../docs/core_catalog/bindings/document.lm2#L56538)
 
   **Call shape [`H5FDwrite_vector`](../../docs/core_catalog/bindings/document.lm2#L56538):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDwrite_vector(input_file input_dxpl_id input_count input_types input_addrs input_sizes input_bufs)
+  document.hdf5\hdf5\H5FDwrite_vector(input_file input_dxpl_id input_count input_types input_addrs input_sizes input_bufs)
   ```
 
   **C implementation:** [H5FD.c:1792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-1792)
@@ -3687,7 +3687,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5FDwrite_vector_from_selection`](../../docs/core_catalog/bindings/document.lm2#L56367)
+- [`document.hdf5\H5FDwrite_vector_from_selection`](../../docs/core_catalog/bindings/document.lm2#L56367)
 
   ------------------------------------------------------------------------- Purpose: This is similar to H5FDwrite_selection() with the exception noted below.
 
@@ -3702,7 +3702,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5FDwrite_vector_from_selection`](../../docs/core_catalog/bindings/document.lm2#L56367):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDwrite_vector_from_selection(input_file input_type input_dxpl_id input_count input_mem_spaces input_file_spaces input_offsets input_element_sizes input_bufs)
+  document.hdf5\hdf5\H5FDwrite_vector_from_selection(input_file input_type input_dxpl_id input_count input_mem_spaces input_file_spaces input_offsets input_element_sizes input_bufs)
   ```
 
   <details>
@@ -3747,7 +3747,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Fdelete`](../../docs/core_catalog/bindings/document.lm2#L45174)
+- [`document.hdf5\H5Fdelete`](../../docs/core_catalog/bindings/document.lm2#L45174)
 
   H5Fdelete() deletes an HDF5 file `filename` with a file access property list `fapl_id.` The `fapl_id` should be configured with the same VOL connector or VFD that was used to open the file.
 
@@ -3760,7 +3760,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5Fdelete`](../../docs/core_catalog/bindings/document.lm2#L45174):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fdelete(input_filename input_fapl_id)
+  document.hdf5\hdf5\H5Fdelete(input_filename input_fapl_id)
   ```
 
   <details>
@@ -3821,12 +3821,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 | `req`, `es_id` | An event set or asynchronous request; wait/cancel reports state and counts of pending/not-cancelled operations. Timeout bounds the wait as specified by HDF5. |
 | `connector_id`, `req`, `obj`, `args`, `loc_params`, `dset`, `attr`, `dt` | A VOL connector, its object and operation arguments. Loc_params selects an object by the connector’s addressing mode; req receives an asynchronous request where one is created. |
 
-- [`document\hdf5\H5VLattr_close`](../../docs/core_catalog/bindings/document.lm2#L57025)
+- [`document.hdf5\H5VLattr_close`](../../docs/core_catalog/bindings/document.lm2#L57025)
 
   **Call shape [`H5VLattr_close`](../../docs/core_catalog/bindings/document.lm2#L57025):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLattr_close(input_attr input_connector_id input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLattr_close(input_attr input_connector_id input_dxpl_id input_req)
   ```
 
   **C implementation:** [H5VLcallback.c:1894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-1894)
@@ -3839,14 +3839,14 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLattr_create`](../../docs/core_catalog/bindings/document.lm2#L57564)
+- [`document.hdf5\H5VLattr_create`](../../docs/core_catalog/bindings/document.lm2#L57564)
 
   Public wrappers for attribute callbacks
 
   **Call shape [`H5VLattr_create`](../../docs/core_catalog/bindings/document.lm2#L57564):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLattr_create(input_obj input_loc_params input_connector_id input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLattr_create(input_obj input_loc_params input_connector_id input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id input_dxpl_id input_req)
   ```
 
   **C implementation:** [H5VLcallback.c:1113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-1113)
@@ -3859,12 +3859,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLattr_get`](../../docs/core_catalog/bindings/document.lm2#L57099)
+- [`document.hdf5\H5VLattr_get`](../../docs/core_catalog/bindings/document.lm2#L57099)
 
   **Call shape [`H5VLattr_get`](../../docs/core_catalog/bindings/document.lm2#L57099):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLattr_get(input_obj input_connector_id input_args input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLattr_get(input_obj input_connector_id input_args input_dxpl_id input_req)
   ```
 
   **C implementation:** [H5VLcallback.c:1530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-1530)
@@ -3877,12 +3877,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLattr_open`](../../docs/core_catalog/bindings/document.lm2#L57609)
+- [`document.hdf5\H5VLattr_open`](../../docs/core_catalog/bindings/document.lm2#L57609)
 
   **Call shape [`H5VLattr_open`](../../docs/core_catalog/bindings/document.lm2#L57609):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLattr_open(input_obj input_loc_params input_connector_id input_name input_aapl_id input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLattr_open(input_obj input_loc_params input_connector_id input_name input_aapl_id input_dxpl_id input_req)
   ```
 
   **C implementation:** [H5VLcallback.c:1221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-1221)
@@ -3895,12 +3895,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLattr_optional`](../../docs/core_catalog/bindings/document.lm2#L57291)
+- [`document.hdf5\H5VLattr_optional`](../../docs/core_catalog/bindings/document.lm2#L57291)
 
   **Call shape [`H5VLattr_optional`](../../docs/core_catalog/bindings/document.lm2#L57291):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLattr_optional(input_obj input_connector_id input_args input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLattr_optional(input_obj input_connector_id input_args input_dxpl_id input_req)
   ```
 
   **C implementation:** [H5VLcallback.c:1745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-1745)
@@ -3913,7 +3913,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLattr_optional_op`](../../docs/core_catalog/bindings/document.lm2#L44902)
+- [`document.hdf5\H5VLattr_optional_op`](../../docs/core_catalog/bindings/document.lm2#L44902)
 
   ------------------------------------------------------------------------- Function: H5VLattr_optional_op
 
@@ -3925,7 +3925,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5VLattr_optional_op`](../../docs/core_catalog/bindings/document.lm2#L44902):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLattr_optional_op(input_app_file input_app_func input_app_line input_attr_id input_args input_dxpl_id input_es_id)
+  document.hdf5\hdf5\H5VLattr_optional_op(input_app_file input_app_func input_app_line input_attr_id input_args input_dxpl_id input_es_id)
   ```
 
   <details>
@@ -3945,12 +3945,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLattr_read`](../../docs/core_catalog/bindings/document.lm2#L57010)
+- [`document.hdf5\H5VLattr_read`](../../docs/core_catalog/bindings/document.lm2#L57010)
 
   **Call shape [`H5VLattr_read`](../../docs/core_catalog/bindings/document.lm2#L57010):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLattr_read(input_attr input_connector_id input_dtype_id input_buf input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLattr_read(input_attr input_connector_id input_dtype_id input_buf input_dxpl_id input_req)
   ```
 
   **C implementation:** [H5VLcallback.c:1324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-1324)
@@ -3963,12 +3963,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLattr_specific`](../../docs/core_catalog/bindings/document.lm2#L57710)
+- [`document.hdf5\H5VLattr_specific`](../../docs/core_catalog/bindings/document.lm2#L57710)
 
   **Call shape [`H5VLattr_specific`](../../docs/core_catalog/bindings/document.lm2#L57710):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLattr_specific(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLattr_specific(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
   ```
 
   **C implementation:** [H5VLcallback.c:1639](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-1639)
@@ -3981,12 +3981,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLattr_write`](../../docs/core_catalog/bindings/document.lm2#L56990)
+- [`document.hdf5\H5VLattr_write`](../../docs/core_catalog/bindings/document.lm2#L56990)
 
   **Call shape [`H5VLattr_write`](../../docs/core_catalog/bindings/document.lm2#L56990):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLattr_write(input_attr input_connector_id input_dtype_id input_buf input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLattr_write(input_attr input_connector_id input_dtype_id input_buf input_dxpl_id input_req)
   ```
 
   **C implementation:** [H5VLcallback.c:1427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-1427)
@@ -3999,12 +3999,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLblob_get`](../../docs/core_catalog/bindings/document.lm2#L56908)
+- [`document.hdf5\H5VLblob_get`](../../docs/core_catalog/bindings/document.lm2#L56908)
 
   **Call shape [`H5VLblob_get`](../../docs/core_catalog/bindings/document.lm2#L56908):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLblob_get(input_obj input_connector_id input_blob_id input_buf input_size input_ctx)
+  document.hdf5\hdf5\H5VLblob_get(input_obj input_connector_id input_blob_id input_buf input_size input_ctx)
   ```
 
   **C implementation:** [H5VLcallback.c:7570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-7570)
@@ -4017,7 +4017,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLblob_optional`](../../docs/core_catalog/bindings/document.lm2#L57410)
+- [`document.hdf5\H5VLblob_optional`](../../docs/core_catalog/bindings/document.lm2#L57410)
 
   ------------------------------------------------------------------------- Function: H5VLblob_optional
 
@@ -4028,7 +4028,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5VLblob_optional`](../../docs/core_catalog/bindings/document.lm2#L57410):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLblob_optional(input_obj input_connector_id input_blob_id input_args)
+  document.hdf5\hdf5\H5VLblob_optional(input_obj input_connector_id input_blob_id input_args)
   ```
 
   <a id="worked-capi_dda2e41447b4a1c3"></a>
@@ -4037,7 +4037,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Check the HDF5 status after `H5VLblob_optional`.
 
   ```lm2
-  status :document\hdf5\hdf5\herr_t document\hdf5\hdf5\H5VLblob_optional(obj connector_id blob_id givenArgs)
+  status :document.hdf5\hdf5\herr_t document.hdf5\hdf5\H5VLblob_optional(obj connector_id blob_id givenArgs)
   failed :int (status < 0)
   ```
 
@@ -4060,7 +4060,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLblob_put`](../../docs/core_catalog/bindings/document.lm2#L56930)
+- [`document.hdf5\H5VLblob_put`](../../docs/core_catalog/bindings/document.lm2#L56930)
 
   Public wrappers for blob callbacks
 
@@ -4071,7 +4071,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5VLblob_put`](../../docs/core_catalog/bindings/document.lm2#L56930):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLblob_put(input_obj input_connector_id input_buf input_size input_blob_id input_ctx)
+  document.hdf5\hdf5\H5VLblob_put(input_obj input_connector_id input_buf input_size input_blob_id input_ctx)
   ```
 
   <details>
@@ -4094,7 +4094,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLblob_specific`](../../docs/core_catalog/bindings/document.lm2#L57391)
+- [`document.hdf5\H5VLblob_specific`](../../docs/core_catalog/bindings/document.lm2#L57391)
 
   ------------------------------------------------------------------------- Function: H5VLblob_specific
 
@@ -4105,7 +4105,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5VLblob_specific`](../../docs/core_catalog/bindings/document.lm2#L57391):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLblob_specific(input_obj input_connector_id input_blob_id input_args)
+  document.hdf5\hdf5\H5VLblob_specific(input_obj input_connector_id input_blob_id input_args)
   ```
 
   <details>
@@ -4125,12 +4125,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLdataset_close`](../../docs/core_catalog/bindings/document.lm2#L57039)
+- [`document.hdf5\H5VLdataset_close`](../../docs/core_catalog/bindings/document.lm2#L57039)
 
   **Call shape [`H5VLdataset_close`](../../docs/core_catalog/bindings/document.lm2#L57039):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLdataset_close(input_dset input_connector_id input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLdataset_close(input_dset input_connector_id input_dxpl_id input_req)
   ```
 
   **C implementation:** [H5VLcallback.c:2842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-2842)
@@ -4143,14 +4143,14 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLdataset_create`](../../docs/core_catalog/bindings/document.lm2#L57515)
+- [`document.hdf5\H5VLdataset_create`](../../docs/core_catalog/bindings/document.lm2#L57515)
 
   Public wrappers for dataset callbacks
 
   **Call shape [`H5VLdataset_create`](../../docs/core_catalog/bindings/document.lm2#L57515):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLdataset_create(input_obj input_loc_params input_connector_id input_name input_lcpl_id input_type_id input_space_id input_dcpl_id input_dapl_id input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLdataset_create(input_obj input_loc_params input_connector_id input_name input_lcpl_id input_type_id input_space_id input_dcpl_id input_dapl_id input_dxpl_id input_req)
   ```
 
   **C implementation:** [H5VLcallback.c:2003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-2003)
@@ -4163,12 +4163,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLdataset_get`](../../docs/core_catalog/bindings/document.lm2#L57117)
+- [`document.hdf5\H5VLdataset_get`](../../docs/core_catalog/bindings/document.lm2#L57117)
 
   **Call shape [`H5VLdataset_get`](../../docs/core_catalog/bindings/document.lm2#L57117):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLdataset_get(input_dset input_connector_id input_args input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLdataset_get(input_dset input_connector_id input_args input_dxpl_id input_req)
   ```
 
   **C implementation:** [H5VLcallback.c:2478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-2478)
@@ -4181,12 +4181,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLdataset_open`](../../docs/core_catalog/bindings/document.lm2#L57629)
+- [`document.hdf5\H5VLdataset_open`](../../docs/core_catalog/bindings/document.lm2#L57629)
 
   **Call shape [`H5VLdataset_open`](../../docs/core_catalog/bindings/document.lm2#L57629):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLdataset_open(input_obj input_loc_params input_connector_id input_name input_dapl_id input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLdataset_open(input_obj input_loc_params input_connector_id input_name input_dapl_id input_dxpl_id input_req)
   ```
 
   **C implementation:** [H5VLcallback.c:2111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-2111)
@@ -4199,12 +4199,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLdataset_optional`](../../docs/core_catalog/bindings/document.lm2#L57301)
+- [`document.hdf5\H5VLdataset_optional`](../../docs/core_catalog/bindings/document.lm2#L57301)
 
   **Call shape [`H5VLdataset_optional`](../../docs/core_catalog/bindings/document.lm2#L57301):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLdataset_optional(input_obj input_connector_id input_args input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLdataset_optional(input_obj input_connector_id input_args input_dxpl_id input_req)
   ```
 
   **C implementation:** [H5VLcallback.c:2687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-2687)
@@ -4217,7 +4217,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLdataset_optional_op`](../../docs/core_catalog/bindings/document.lm2#L44925)
+- [`document.hdf5\H5VLdataset_optional_op`](../../docs/core_catalog/bindings/document.lm2#L44925)
 
   ------------------------------------------------------------------------- Function: H5VLdataset_optional_op
 
@@ -4229,7 +4229,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5VLdataset_optional_op`](../../docs/core_catalog/bindings/document.lm2#L44925):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLdataset_optional_op(input_app_file input_app_func input_app_line input_dset_id input_args input_dxpl_id input_es_id)
+  document.hdf5\hdf5\H5VLdataset_optional_op(input_app_file input_app_func input_app_line input_dset_id input_args input_dxpl_id input_es_id)
   ```
 
   <details>
@@ -4249,12 +4249,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLdataset_read`](../../docs/core_catalog/bindings/document.lm2#L58155)
+- [`document.hdf5\H5VLdataset_read`](../../docs/core_catalog/bindings/document.lm2#L58155)
 
   **Call shape [`H5VLdataset_read`](../../docs/core_catalog/bindings/document.lm2#L58155):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLdataset_read(input_count input_dset input_connector_id input_mem_type_id input_mem_space_id input_file_space_id input_plist_id input_buf input_req)
+  document.hdf5\hdf5\H5VLdataset_read(input_count input_dset input_connector_id input_mem_type_id input_mem_space_id input_file_space_id input_plist_id input_buf input_req)
   ```
 
   **C implementation:** [H5VLcallback.c:2230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-2230)
@@ -4267,12 +4267,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLdataset_specific`](../../docs/core_catalog/bindings/document.lm2#L57135)
+- [`document.hdf5\H5VLdataset_specific`](../../docs/core_catalog/bindings/document.lm2#L57135)
 
   **Call shape [`H5VLdataset_specific`](../../docs/core_catalog/bindings/document.lm2#L57135):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLdataset_specific(input_obj input_connector_id input_args input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLdataset_specific(input_obj input_connector_id input_args input_dxpl_id input_req)
   ```
 
   **C implementation:** [H5VLcallback.c:2583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-2583)
@@ -4285,12 +4285,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLdataset_write`](../../docs/core_catalog/bindings/document.lm2#L58128)
+- [`document.hdf5\H5VLdataset_write`](../../docs/core_catalog/bindings/document.lm2#L58128)
 
   **Call shape [`H5VLdataset_write`](../../docs/core_catalog/bindings/document.lm2#L58128):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLdataset_write(input_count input_dset input_connector_id input_mem_type_id input_mem_space_id input_file_space_id input_plist_id input_buf input_req)
+  document.hdf5\hdf5\H5VLdataset_write(input_count input_dset input_connector_id input_mem_type_id input_mem_space_id input_file_space_id input_plist_id input_buf input_req)
   ```
 
   **C implementation:** [H5VLcallback.c:2361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-2361)
@@ -4303,12 +4303,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLdatatype_close`](../../docs/core_catalog/bindings/document.lm2#L57053)
+- [`document.hdf5\H5VLdatatype_close`](../../docs/core_catalog/bindings/document.lm2#L57053)
 
   **Call shape [`H5VLdatatype_close`](../../docs/core_catalog/bindings/document.lm2#L57053):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLdatatype_close(input_dt input_connector_id input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLdatatype_close(input_dt input_connector_id input_dxpl_id input_req)
   ```
 
   **C implementation:** [H5VLcallback.c:3564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-3564)
@@ -4321,14 +4321,14 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLdatatype_commit`](../../docs/core_catalog/bindings/document.lm2#L57588)
+- [`document.hdf5\H5VLdatatype_commit`](../../docs/core_catalog/bindings/document.lm2#L57588)
 
   Public wrappers for named datatype callbacks
 
   **Call shape [`H5VLdatatype_commit`](../../docs/core_catalog/bindings/document.lm2#L57588):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLdatatype_commit(input_obj input_loc_params input_connector_id input_name input_type_id input_lcpl_id input_tcpl_id input_tapl_id input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLdatatype_commit(input_obj input_loc_params input_connector_id input_name input_type_id input_lcpl_id input_tcpl_id input_tapl_id input_dxpl_id input_req)
   ```
 
   **C implementation:** [H5VLcallback.c:2949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-2949)
@@ -4341,12 +4341,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLdatatype_get`](../../docs/core_catalog/bindings/document.lm2#L57153)
+- [`document.hdf5\H5VLdatatype_get`](../../docs/core_catalog/bindings/document.lm2#L57153)
 
   **Call shape [`H5VLdatatype_get`](../../docs/core_catalog/bindings/document.lm2#L57153):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLdatatype_get(input_dt input_connector_id input_args input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLdatatype_get(input_dt input_connector_id input_args input_dxpl_id input_req)
   ```
 
   **C implementation:** [H5VLcallback.c:3162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-3162)
@@ -4359,12 +4359,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLdatatype_open`](../../docs/core_catalog/bindings/document.lm2#L57669)
+- [`document.hdf5\H5VLdatatype_open`](../../docs/core_catalog/bindings/document.lm2#L57669)
 
   **Call shape [`H5VLdatatype_open`](../../docs/core_catalog/bindings/document.lm2#L57669):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLdatatype_open(input_obj input_loc_params input_connector_id input_name input_tapl_id input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLdatatype_open(input_obj input_loc_params input_connector_id input_name input_tapl_id input_dxpl_id input_req)
   ```
 
   **C implementation:** [H5VLcallback.c:3057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-3057)
@@ -4377,12 +4377,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLdatatype_optional`](../../docs/core_catalog/bindings/document.lm2#L57311)
+- [`document.hdf5\H5VLdatatype_optional`](../../docs/core_catalog/bindings/document.lm2#L57311)
 
   **Call shape [`H5VLdatatype_optional`](../../docs/core_catalog/bindings/document.lm2#L57311):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLdatatype_optional(input_obj input_connector_id input_args input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLdatatype_optional(input_obj input_connector_id input_args input_dxpl_id input_req)
   ```
 
   **C implementation:** [H5VLcallback.c:3415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-3415)
@@ -4395,7 +4395,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLdatatype_optional_op`](../../docs/core_catalog/bindings/document.lm2#L44994)
+- [`document.hdf5\H5VLdatatype_optional_op`](../../docs/core_catalog/bindings/document.lm2#L44994)
 
   ------------------------------------------------------------------------- Function: H5VLdatatype_optional_op
 
@@ -4407,7 +4407,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5VLdatatype_optional_op`](../../docs/core_catalog/bindings/document.lm2#L44994):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLdatatype_optional_op(input_app_file input_app_func input_app_line input_type_id input_args input_dxpl_id input_es_id)
+  document.hdf5\hdf5\H5VLdatatype_optional_op(input_app_file input_app_func input_app_line input_type_id input_args input_dxpl_id input_es_id)
   ```
 
   <details>
@@ -4427,12 +4427,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLdatatype_specific`](../../docs/core_catalog/bindings/document.lm2#L57171)
+- [`document.hdf5\H5VLdatatype_specific`](../../docs/core_catalog/bindings/document.lm2#L57171)
 
   **Call shape [`H5VLdatatype_specific`](../../docs/core_catalog/bindings/document.lm2#L57171):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLdatatype_specific(input_obj input_connector_id input_args input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLdatatype_specific(input_obj input_connector_id input_args input_dxpl_id input_req)
   ```
 
   **C implementation:** [H5VLcallback.c:3267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-3267)
@@ -4455,12 +4455,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 | `req`, `es_id` | An event set or asynchronous request; wait/cancel reports state and counts of pending/not-cancelled operations. Timeout bounds the wait as specified by HDF5. |
 | `req`, `connector_id`, `args`, `obj`, `loc_params`, `file`, `grp` | A VOL connector, its object and operation arguments. Loc_params selects an object by the connector’s addressing mode; req receives an asynchronous request where one is created. |
 
-- [`document\hdf5\H5VLfile_close`](../../docs/core_catalog/bindings/document.lm2#L57067)
+- [`document.hdf5\H5VLfile_close`](../../docs/core_catalog/bindings/document.lm2#L57067)
 
   **Call shape [`H5VLfile_close`](../../docs/core_catalog/bindings/document.lm2#L57067):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLfile_close(input_file input_connector_id input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLfile_close(input_file input_connector_id input_dxpl_id input_req)
   ```
 
   **C implementation:** [H5VLcallback.c:4382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-4382)
@@ -4473,14 +4473,14 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLfile_create`](../../docs/core_catalog/bindings/document.lm2#L45349)
+- [`document.hdf5\H5VLfile_create`](../../docs/core_catalog/bindings/document.lm2#L45349)
 
   Public wrappers for file callbacks
 
   **Call shape [`H5VLfile_create`](../../docs/core_catalog/bindings/document.lm2#L45349):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLfile_create(input_name input_flags input_fcpl_id input_fapl_id input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLfile_create(input_name input_flags input_fcpl_id input_fapl_id input_dxpl_id input_req)
   ```
 
   **C implementation:** [H5VLcallback.c:3664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-3664)
@@ -4493,12 +4493,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLfile_get`](../../docs/core_catalog/bindings/document.lm2#L57189)
+- [`document.hdf5\H5VLfile_get`](../../docs/core_catalog/bindings/document.lm2#L57189)
 
   **Call shape [`H5VLfile_get`](../../docs/core_catalog/bindings/document.lm2#L57189):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLfile_get(input_file input_connector_id input_args input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLfile_get(input_file input_connector_id input_args input_dxpl_id input_req)
   ```
 
   **C implementation:** [H5VLcallback.c:3994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-3994)
@@ -4511,12 +4511,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLfile_open`](../../docs/core_catalog/bindings/document.lm2#L45366)
+- [`document.hdf5\H5VLfile_open`](../../docs/core_catalog/bindings/document.lm2#L45366)
 
   **Call shape [`H5VLfile_open`](../../docs/core_catalog/bindings/document.lm2#L45366):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLfile_open(input_name input_flags input_fapl_id input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLfile_open(input_name input_flags input_fapl_id input_dxpl_id input_req)
   ```
 
   **C implementation:** [H5VLcallback.c:3890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-3890)
@@ -4529,12 +4529,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLfile_optional`](../../docs/core_catalog/bindings/document.lm2#L57321)
+- [`document.hdf5\H5VLfile_optional`](../../docs/core_catalog/bindings/document.lm2#L57321)
 
   **Call shape [`H5VLfile_optional`](../../docs/core_catalog/bindings/document.lm2#L57321):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLfile_optional(input_obj input_connector_id input_args input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLfile_optional(input_obj input_connector_id input_args input_dxpl_id input_req)
   ```
 
   **C implementation:** [H5VLcallback.c:4233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-4233)
@@ -4547,7 +4547,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLfile_optional_op`](../../docs/core_catalog/bindings/document.lm2#L44948)
+- [`document.hdf5\H5VLfile_optional_op`](../../docs/core_catalog/bindings/document.lm2#L44948)
 
   ------------------------------------------------------------------------- Function: H5VLfile_optional_op
 
@@ -4559,7 +4559,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5VLfile_optional_op`](../../docs/core_catalog/bindings/document.lm2#L44948):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLfile_optional_op(input_app_file input_app_func input_app_line input_file_id input_args input_dxpl_id input_es_id)
+  document.hdf5\hdf5\H5VLfile_optional_op(input_app_file input_app_func input_app_line input_file_id input_args input_dxpl_id input_es_id)
   ```
 
   <details>
@@ -4579,12 +4579,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLfile_specific`](../../docs/core_catalog/bindings/document.lm2#L57207)
+- [`document.hdf5\H5VLfile_specific`](../../docs/core_catalog/bindings/document.lm2#L57207)
 
   **Call shape [`H5VLfile_specific`](../../docs/core_catalog/bindings/document.lm2#L57207):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLfile_specific(input_obj input_connector_id input_args input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLfile_specific(input_obj input_connector_id input_args input_dxpl_id input_req)
   ```
 
   **C implementation:** [H5VLcallback.c:4132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-4132)
@@ -4597,12 +4597,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLgroup_close`](../../docs/core_catalog/bindings/document.lm2#L57081)
+- [`document.hdf5\H5VLgroup_close`](../../docs/core_catalog/bindings/document.lm2#L57081)
 
   **Call shape [`H5VLgroup_close`](../../docs/core_catalog/bindings/document.lm2#L57081):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLgroup_close(input_grp input_connector_id input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLgroup_close(input_grp input_connector_id input_dxpl_id input_req)
   ```
 
   **C implementation:** [H5VLcallback.c:5057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-5057)
@@ -4615,14 +4615,14 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLgroup_create`](../../docs/core_catalog/bindings/document.lm2#L57539)
+- [`document.hdf5\H5VLgroup_create`](../../docs/core_catalog/bindings/document.lm2#L57539)
 
   Public wrappers for group callbacks
 
   **Call shape [`H5VLgroup_create`](../../docs/core_catalog/bindings/document.lm2#L57539):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLgroup_create(input_obj input_loc_params input_connector_id input_name input_lcpl_id input_gcpl_id input_gapl_id input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLgroup_create(input_obj input_loc_params input_connector_id input_name input_lcpl_id input_gcpl_id input_gapl_id input_dxpl_id input_req)
   ```
 
   **C implementation:** [H5VLcallback.c:4488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-4488)
@@ -4635,12 +4635,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLgroup_get`](../../docs/core_catalog/bindings/document.lm2#L57225)
+- [`document.hdf5\H5VLgroup_get`](../../docs/core_catalog/bindings/document.lm2#L57225)
 
   **Call shape [`H5VLgroup_get`](../../docs/core_catalog/bindings/document.lm2#L57225):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLgroup_get(input_obj input_connector_id input_args input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLgroup_get(input_obj input_connector_id input_args input_dxpl_id input_req)
   ```
 
   **C implementation:** [H5VLcallback.c:4698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-4698)
@@ -4653,12 +4653,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLgroup_open`](../../docs/core_catalog/bindings/document.lm2#L57649)
+- [`document.hdf5\H5VLgroup_open`](../../docs/core_catalog/bindings/document.lm2#L57649)
 
   **Call shape [`H5VLgroup_open`](../../docs/core_catalog/bindings/document.lm2#L57649):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLgroup_open(input_obj input_loc_params input_connector_id input_name input_gapl_id input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLgroup_open(input_obj input_loc_params input_connector_id input_name input_gapl_id input_dxpl_id input_req)
   ```
 
   **C implementation:** [H5VLcallback.c:4595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-4595)
@@ -4671,12 +4671,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLgroup_optional`](../../docs/core_catalog/bindings/document.lm2#L57331)
+- [`document.hdf5\H5VLgroup_optional`](../../docs/core_catalog/bindings/document.lm2#L57331)
 
   **Call shape [`H5VLgroup_optional`](../../docs/core_catalog/bindings/document.lm2#L57331):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLgroup_optional(input_obj input_connector_id input_args input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLgroup_optional(input_obj input_connector_id input_args input_dxpl_id input_req)
   ```
 
   **C implementation:** [H5VLcallback.c:4907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-4907)
@@ -4689,7 +4689,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLgroup_optional_op`](../../docs/core_catalog/bindings/document.lm2#L44971)
+- [`document.hdf5\H5VLgroup_optional_op`](../../docs/core_catalog/bindings/document.lm2#L44971)
 
   ------------------------------------------------------------------------- Function: H5VLgroup_optional_op
 
@@ -4701,7 +4701,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5VLgroup_optional_op`](../../docs/core_catalog/bindings/document.lm2#L44971):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLgroup_optional_op(input_app_file input_app_func input_app_line input_group_id input_args input_dxpl_id input_es_id)
+  document.hdf5\hdf5\H5VLgroup_optional_op(input_app_file input_app_func input_app_line input_group_id input_args input_dxpl_id input_es_id)
   ```
 
   <details>
@@ -4721,12 +4721,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLgroup_specific`](../../docs/core_catalog/bindings/document.lm2#L57243)
+- [`document.hdf5\H5VLgroup_specific`](../../docs/core_catalog/bindings/document.lm2#L57243)
 
   **Call shape [`H5VLgroup_specific`](../../docs/core_catalog/bindings/document.lm2#L57243):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLgroup_specific(input_obj input_connector_id input_args input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLgroup_specific(input_obj input_connector_id input_args input_dxpl_id input_req)
   ```
 
   **C implementation:** [H5VLcallback.c:4801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-4801)
@@ -4739,12 +4739,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLlink_copy`](../../docs/core_catalog/bindings/document.lm2#L57845)
+- [`document.hdf5\H5VLlink_copy`](../../docs/core_catalog/bindings/document.lm2#L57845)
 
   **Call shape [`H5VLlink_copy`](../../docs/core_catalog/bindings/document.lm2#L57845):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLlink_copy(input_src_obj input_loc_params1 input_dst_obj input_loc_params2 input_connector_id input_lcpl_id input_lapl_id input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLlink_copy(input_src_obj input_loc_params1 input_dst_obj input_loc_params2 input_connector_id input_lcpl_id input_lapl_id input_dxpl_id input_req)
   ```
 
   **C implementation:** [H5VLcallback.c:5287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-5287)
@@ -4757,14 +4757,14 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLlink_create`](../../docs/core_catalog/bindings/document.lm2#L56680)
+- [`document.hdf5\H5VLlink_create`](../../docs/core_catalog/bindings/document.lm2#L56680)
 
   Public wrappers for link callbacks
 
   **Call shape [`H5VLlink_create`](../../docs/core_catalog/bindings/document.lm2#L56680):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLlink_create(input_args input_obj input_loc_params input_connector_id input_lcpl_id input_lapl_id input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLlink_create(input_args input_obj input_loc_params input_connector_id input_lcpl_id input_lapl_id input_dxpl_id input_req)
   ```
 
   **C implementation:** [H5VLcallback.c:5176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-5176)
@@ -4777,12 +4777,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLlink_get`](../../docs/core_catalog/bindings/document.lm2#L57730)
+- [`document.hdf5\H5VLlink_get`](../../docs/core_catalog/bindings/document.lm2#L57730)
 
   **Call shape [`H5VLlink_get`](../../docs/core_catalog/bindings/document.lm2#L57730):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLlink_get(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLlink_get(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
   ```
 
   **C implementation:** [H5VLcallback.c:5509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-5509)
@@ -4795,12 +4795,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLlink_move`](../../docs/core_catalog/bindings/document.lm2#L57858)
+- [`document.hdf5\H5VLlink_move`](../../docs/core_catalog/bindings/document.lm2#L57858)
 
   **Call shape [`H5VLlink_move`](../../docs/core_catalog/bindings/document.lm2#L57858):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLlink_move(input_src_obj input_loc_params1 input_dst_obj input_loc_params2 input_connector_id input_lcpl_id input_lapl_id input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLlink_move(input_src_obj input_loc_params1 input_dst_obj input_loc_params2 input_connector_id input_lcpl_id input_lapl_id input_dxpl_id input_req)
   ```
 
   **C implementation:** [H5VLcallback.c:5404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-5404)
@@ -4813,12 +4813,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLlink_optional`](../../docs/core_catalog/bindings/document.lm2#L57811)
+- [`document.hdf5\H5VLlink_optional`](../../docs/core_catalog/bindings/document.lm2#L57811)
 
   **Call shape [`H5VLlink_optional`](../../docs/core_catalog/bindings/document.lm2#L57811):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLlink_optional(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLlink_optional(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
   ```
 
   **C implementation:** [H5VLcallback.c:5723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-5723)
@@ -4831,7 +4831,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLlink_optional_op`](../../docs/core_catalog/bindings/document.lm2#L43997)
+- [`document.hdf5\H5VLlink_optional_op`](../../docs/core_catalog/bindings/document.lm2#L43997)
 
   ------------------------------------------------------------------------- Function: H5VLlink_optional_op
 
@@ -4843,7 +4843,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5VLlink_optional_op`](../../docs/core_catalog/bindings/document.lm2#L43997):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLlink_optional_op(input_app_file input_app_func input_app_line input_loc_id input_name input_lapl_id input_args input_dxpl_id input_es_id)
+  document.hdf5\hdf5\H5VLlink_optional_op(input_app_file input_app_func input_app_line input_loc_id input_name input_lapl_id input_args input_dxpl_id input_es_id)
   ```
 
   <details>
@@ -4863,12 +4863,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLlink_specific`](../../docs/core_catalog/bindings/document.lm2#L57750)
+- [`document.hdf5\H5VLlink_specific`](../../docs/core_catalog/bindings/document.lm2#L57750)
 
   **Call shape [`H5VLlink_specific`](../../docs/core_catalog/bindings/document.lm2#L57750):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLlink_specific(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLlink_specific(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
   ```
 
   **C implementation:** [H5VLcallback.c:5617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-5617)
@@ -4881,7 +4881,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLobject`](../../docs/core_catalog/bindings/document.lm2#L42243)
+- [`document.hdf5\H5VLobject`](../../docs/core_catalog/bindings/document.lm2#L42243)
 
   --------------------------------------------------------------------------- Function: H5VLobject
 
@@ -4893,7 +4893,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5VLobject`](../../docs/core_catalog/bindings/document.lm2#L42243):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLobject(input_obj_id)
+  document.hdf5\hdf5\H5VLobject(input_obj_id)
   ```
 
   <a id="worked-capi_d60bf58590b56047"></a>
@@ -4902,7 +4902,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Save the address returned by `H5VLobject` and check it before accessing the data.
 
   ```lm2
-  address :@ document\hdf5\hdf5\H5VLobject(obj_id)
+  address :@ document.hdf5\hdf5\H5VLobject(obj_id)
   hasAddress :int (address != 0)
   ```
 
@@ -4929,12 +4929,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLobject_copy`](../../docs/core_catalog/bindings/document.lm2#L57489)
+- [`document.hdf5\H5VLobject_copy`](../../docs/core_catalog/bindings/document.lm2#L57489)
 
   **Call shape [`H5VLobject_copy`](../../docs/core_catalog/bindings/document.lm2#L57489):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLobject_copy(input_src_obj input_loc_params1 input_src_name input_dst_obj input_loc_params2 input_dst_name input_connector_id input_ocpypl_id input_lcpl_id input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLobject_copy(input_src_obj input_loc_params1 input_src_name input_dst_obj input_loc_params2 input_dst_name input_connector_id input_ocpypl_id input_lcpl_id input_dxpl_id input_req)
   ```
 
   **C implementation:** [H5VLcallback.c:6002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-6002)
@@ -4947,12 +4947,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLobject_get`](../../docs/core_catalog/bindings/document.lm2#L57770)
+- [`document.hdf5\H5VLobject_get`](../../docs/core_catalog/bindings/document.lm2#L57770)
 
   **Call shape [`H5VLobject_get`](../../docs/core_catalog/bindings/document.lm2#L57770):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLobject_get(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLobject_get(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
   ```
 
   **C implementation:** [H5VLcallback.c:6109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-6109)
@@ -4965,7 +4965,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLobject_is_native`](../../docs/core_catalog/bindings/document.lm2#L53749)
+- [`document.hdf5\H5VLobject_is_native`](../../docs/core_catalog/bindings/document.lm2#L53749)
 
   --------------------------------------------------------------------------- Function: H5VLobject_is_native
 
@@ -4978,7 +4978,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5VLobject_is_native`](../../docs/core_catalog/bindings/document.lm2#L53749):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLobject_is_native(input_obj_id input_is_native)
+  document.hdf5\hdf5\H5VLobject_is_native(input_obj_id input_is_native)
   ```
 
   <details>
@@ -5001,14 +5001,14 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLobject_open`](../../docs/core_catalog/bindings/document.lm2#L57690)
+- [`document.hdf5\H5VLobject_open`](../../docs/core_catalog/bindings/document.lm2#L57690)
 
   Public wrappers for object callbacks
 
   **Call shape [`H5VLobject_open`](../../docs/core_catalog/bindings/document.lm2#L57690):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLobject_open(input_obj input_loc_params input_connector_id input_opened_type input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLobject_open(input_obj input_loc_params input_connector_id input_opened_type input_dxpl_id input_req)
   ```
 
   **C implementation:** [H5VLcallback.c:5888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-5888)
@@ -5021,12 +5021,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLobject_optional`](../../docs/core_catalog/bindings/document.lm2#L57822)
+- [`document.hdf5\H5VLobject_optional`](../../docs/core_catalog/bindings/document.lm2#L57822)
 
   **Call shape [`H5VLobject_optional`](../../docs/core_catalog/bindings/document.lm2#L57822):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLobject_optional(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLobject_optional(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
   ```
 
   **C implementation:** [H5VLcallback.c:6323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-6323)
@@ -5039,7 +5039,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLobject_optional_op`](../../docs/core_catalog/bindings/document.lm2#L44014)
+- [`document.hdf5\H5VLobject_optional_op`](../../docs/core_catalog/bindings/document.lm2#L44014)
 
   ------------------------------------------------------------------------- Function: H5VLobject_optional_op
 
@@ -5051,7 +5051,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5VLobject_optional_op`](../../docs/core_catalog/bindings/document.lm2#L44014):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLobject_optional_op(input_app_file input_app_func input_app_line input_loc_id input_name input_lapl_id input_args input_dxpl_id input_es_id)
+  document.hdf5\hdf5\H5VLobject_optional_op(input_app_file input_app_func input_app_line input_loc_id input_name input_lapl_id input_args input_dxpl_id input_es_id)
   ```
 
   <details>
@@ -5071,12 +5071,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLobject_specific`](../../docs/core_catalog/bindings/document.lm2#L57790)
+- [`document.hdf5\H5VLobject_specific`](../../docs/core_catalog/bindings/document.lm2#L57790)
 
   **Call shape [`H5VLobject_specific`](../../docs/core_catalog/bindings/document.lm2#L57790):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLobject_specific(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLobject_specific(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
   ```
 
   **C implementation:** [H5VLcallback.c:6217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-6217)
@@ -5102,7 +5102,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 | `connector_id`, `obj`, `req`, `args` | A VOL connector, its object and operation arguments. Loc_params selects an object by the connector’s addressing mode; req receives an asynchronous request where one is created. |
 | `subcls`, `token`, `info`, `state`, `wrap_ctx`, `op_name`, `context`, `token_str` | Connector information/state, wrapping context and an object token. Cap_flags describes capabilities; op_name/op_val registers or locates an optional operation. |
 
-- [`document\hdf5\H5VLclose`](../../docs/core_catalog/bindings/document.lm2#L41541)
+- [`document.hdf5\H5VLclose`](../../docs/core_catalog/bindings/document.lm2#L41541)
 
   H5VLclose() closes a VOL connector identifier. This does not affect the file access property lists which have been defined to use this VOL connector or files which are already opened under this connector.
 
@@ -5116,7 +5116,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5VLclose`](../../docs/core_catalog/bindings/document.lm2#L41541):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLclose(input_connector_id)
+  document.hdf5\hdf5\H5VLclose(input_connector_id)
   ```
 
   <details>
@@ -5144,7 +5144,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLclose_lib_context`](../../docs/core_catalog/bindings/document.lm2#L58306)
+- [`document.hdf5\H5VLclose_lib_context`](../../docs/core_catalog/bindings/document.lm2#L58306)
 
   Closes the internal state of the HDF5 library, undoing the effects of H5VLopen_lib_context(). This function must be called as a \em pair with H5VLopen_lib_context(). It can be invoked before, after, or independently of H5VLfree_lib_state().
 
@@ -5153,7 +5153,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5VLclose_lib_context`](../../docs/core_catalog/bindings/document.lm2#L58306):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLclose_lib_context(input_context)
+  document.hdf5\hdf5\H5VLclose_lib_context(input_context)
   ```
 
   <details>
@@ -5175,7 +5175,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLcmp_connector_cls`](../../docs/core_catalog/bindings/document.lm2#L58004)
+- [`document.hdf5\H5VLcmp_connector_cls`](../../docs/core_catalog/bindings/document.lm2#L58004)
 
   Helper routines for VOL connector authors
 
@@ -5188,7 +5188,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5VLcmp_connector_cls`](../../docs/core_catalog/bindings/document.lm2#L58004):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLcmp_connector_cls(input_cmp input_connector_id1 input_connector_id2)
+  document.hdf5\hdf5\H5VLcmp_connector_cls(input_cmp input_connector_id1 input_connector_id2)
   ```
 
   <details>
@@ -5214,7 +5214,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLcmp_connector_info`](../../docs/core_catalog/bindings/document.lm2#L57988)
+- [`document.hdf5\H5VLcmp_connector_info`](../../docs/core_catalog/bindings/document.lm2#L57988)
 
   --------------------------------------------------------------------------- Function: H5VLcmp_connector_info
 
@@ -5229,7 +5229,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5VLcmp_connector_info`](../../docs/core_catalog/bindings/document.lm2#L57988):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLcmp_connector_info(input_cmp input_connector_id input_info1 input_info2)
+  document.hdf5\hdf5\H5VLcmp_connector_info(input_cmp input_connector_id input_info1 input_info2)
   ```
 
   <details>
@@ -5251,7 +5251,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLconnector_info_to_str`](../../docs/core_catalog/bindings/document.lm2#L45404)
+- [`document.hdf5\H5VLconnector_info_to_str`](../../docs/core_catalog/bindings/document.lm2#L45404)
 
   --------------------------------------------------------------------------- Function: H5VLconnector_info_to_str
 
@@ -5263,7 +5263,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5VLconnector_info_to_str`](../../docs/core_catalog/bindings/document.lm2#L45404):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLconnector_info_to_str(input_info input_connector_id input_str)
+  document.hdf5\hdf5\H5VLconnector_info_to_str(input_info input_connector_id input_str)
   ```
 
   <details>
@@ -5283,12 +5283,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLconnector_str_to_info`](../../docs/core_catalog/bindings/document.lm2#L45223)
+- [`document.hdf5\H5VLconnector_str_to_info`](../../docs/core_catalog/bindings/document.lm2#L45223)
 
   **Call shape [`H5VLconnector_str_to_info`](../../docs/core_catalog/bindings/document.lm2#L45223):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLconnector_str_to_info(input_str input_connector_id input_info)
+  document.hdf5\hdf5\H5VLconnector_str_to_info(input_str input_connector_id input_info)
   ```
 
   **C implementation:** [H5VLcallback.c:739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-739)
@@ -5301,7 +5301,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLcopy_connector_info`](../../docs/core_catalog/bindings/document.lm2#L53972)
+- [`document.hdf5\H5VLcopy_connector_info`](../../docs/core_catalog/bindings/document.lm2#L53972)
 
   Public wrappers for info fields and callbacks
 
@@ -5313,7 +5313,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5VLcopy_connector_info`](../../docs/core_catalog/bindings/document.lm2#L53972):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLcopy_connector_info(input_connector_id input_dst_vol_info input_src_vol_info)
+  document.hdf5\hdf5\H5VLcopy_connector_info(input_connector_id input_dst_vol_info input_src_vol_info)
   ```
 
   <details>
@@ -5336,12 +5336,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLfind_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L43389)
+- [`document.hdf5\H5VLfind_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L43389)
 
   **Call shape [`H5VLfind_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L43389):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLfind_opt_operation(input_subcls input_op_name input_op_val)
+  document.hdf5\hdf5\H5VLfind_opt_operation(input_subcls input_op_name input_op_val)
   ```
 
   **C implementation:** [H5VL.c:981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=en#line-981)
@@ -5354,7 +5354,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLfree_connector_info`](../../docs/core_catalog/bindings/document.lm2#L51855)
+- [`document.hdf5\H5VLfree_connector_info`](../../docs/core_catalog/bindings/document.lm2#L51855)
 
   --------------------------------------------------------------------------- Function: H5VLfree_connector_info
 
@@ -5366,7 +5366,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5VLfree_connector_info`](../../docs/core_catalog/bindings/document.lm2#L51855):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLfree_connector_info(input_connector_id input_vol_info)
+  document.hdf5\hdf5\H5VLfree_connector_info(input_connector_id input_vol_info)
   ```
 
   <details>
@@ -5386,7 +5386,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLfree_lib_state`](../../docs/core_catalog/bindings/document.lm2#L58330)
+- [`document.hdf5\H5VLfree_lib_state`](../../docs/core_catalog/bindings/document.lm2#L58330)
 
   --------------------------------------------------------------------------- Function: H5VLfree_lib_state
 
@@ -5398,7 +5398,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5VLfree_lib_state`](../../docs/core_catalog/bindings/document.lm2#L58330):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLfree_lib_state(input_state)
+  document.hdf5\hdf5\H5VLfree_lib_state(input_state)
   ```
 
   <details>
@@ -5424,7 +5424,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLfree_wrap_ctx`](../../docs/core_catalog/bindings/document.lm2#L56809)
+- [`document.hdf5\H5VLfree_wrap_ctx`](../../docs/core_catalog/bindings/document.lm2#L56809)
 
   --------------------------------------------------------------------------- Function: H5VLfree_wrap_ctx
 
@@ -5436,7 +5436,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5VLfree_wrap_ctx`](../../docs/core_catalog/bindings/document.lm2#L56809):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLfree_wrap_ctx(input_wrap_ctx input_connector_id)
+  document.hdf5\hdf5\H5VLfree_wrap_ctx(input_wrap_ctx input_connector_id)
   ```
 
   <details>
@@ -5456,12 +5456,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLget_cap_flags`](../../docs/core_catalog/bindings/document.lm2#L54580)
+- [`document.hdf5\H5VLget_cap_flags`](../../docs/core_catalog/bindings/document.lm2#L54580)
 
   **Call shape [`H5VLget_cap_flags`](../../docs/core_catalog/bindings/document.lm2#L54580):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLget_cap_flags(input_connector_id input_cap_flags)
+  document.hdf5\hdf5\H5VLget_cap_flags(input_connector_id input_cap_flags)
   ```
 
   **C implementation:** [H5VLcallback.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-300)
@@ -5474,7 +5474,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLget_connector_id`](../../docs/core_catalog/bindings/document.lm2#L42218)
+- [`document.hdf5\H5VLget_connector_id`](../../docs/core_catalog/bindings/document.lm2#L42218)
 
   ------------------------------------------------------------------------- Function: H5VLget_connector_id
 
@@ -5488,7 +5488,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5VLget_connector_id`](../../docs/core_catalog/bindings/document.lm2#L42218):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLget_connector_id(input_obj_id)
+  document.hdf5\hdf5\H5VLget_connector_id(input_obj_id)
   ```
 
   <a id="worked-capi_b8519af9c2a2e174"></a>
@@ -5498,10 +5498,10 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   ```lm2
   ReadH5VLgetConnectorId:
-      obj_id :document\hdf5\hdf5\hid_t
-      return: document\hdf5\hdf5\hid_t
+      obj_id :document.hdf5\hdf5\hid_t
+      return: document.hdf5\hdf5\hid_t
       run:
-          return: document\hdf5\hdf5\H5VLget_connector_id(obj_id)
+          return: document.hdf5\hdf5\H5VLget_connector_id(obj_id)
   ```
 
   Calling `run` yields a `hid_t` value that another method of the same input type can receive.
@@ -5523,7 +5523,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLget_connector_id_by_name`](../../docs/core_catalog/bindings/document.lm2#L41325)
+- [`document.hdf5\H5VLget_connector_id_by_name`](../../docs/core_catalog/bindings/document.lm2#L41325)
 
   H5VLget_connector_id_by_name() retrieves the identifier for a registered VOL connector with the name `name.` The identifier must be closed with H5VLclose() when no longer in use.
 
@@ -5541,7 +5541,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5VLget_connector_id_by_name`](../../docs/core_catalog/bindings/document.lm2#L41325):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLget_connector_id_by_name(input_name)
+  document.hdf5\hdf5\H5VLget_connector_id_by_name(input_name)
   ```
 
   <details>
@@ -5566,7 +5566,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLget_connector_id_by_value`](../../docs/core_catalog/bindings/document.lm2#L41230)
+- [`document.hdf5\H5VLget_connector_id_by_value`](../../docs/core_catalog/bindings/document.lm2#L41230)
 
   H5VLget_connector_id_by_value() retrieves the identifier for a registered VOL connector with the value `connector_value.` The identifier will need to be closed by H5VLclose().
 
@@ -5584,7 +5584,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5VLget_connector_id_by_value`](../../docs/core_catalog/bindings/document.lm2#L41230):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLget_connector_id_by_value(input_connector_value)
+  document.hdf5\hdf5\H5VLget_connector_id_by_value(input_connector_value)
   ```
 
   <details>
@@ -5618,7 +5618,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLget_connector_name`](../../docs/core_catalog/bindings/document.lm2#L52992)
+- [`document.hdf5\H5VLget_connector_name`](../../docs/core_catalog/bindings/document.lm2#L52992)
 
   H5VLget_connector_name() retrieves up to `size` elements of the VOL name `name` associated with the object or file identifier \p id.
 
@@ -5627,7 +5627,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5VLget_connector_name`](../../docs/core_catalog/bindings/document.lm2#L52992):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLget_connector_name(input_id input_name input_size)
+  document.hdf5\hdf5\H5VLget_connector_name(input_id input_name input_size)
   ```
 
   <details>
@@ -5651,7 +5651,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLget_file_type`](../../docs/core_catalog/bindings/document.lm2#L56946)
+- [`document.hdf5\H5VLget_file_type`](../../docs/core_catalog/bindings/document.lm2#L56946)
 
   ------------------------------------------------------------------------- Function: H5VLget_file_type
 
@@ -5662,7 +5662,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5VLget_file_type`](../../docs/core_catalog/bindings/document.lm2#L56946):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLget_file_type(input_file_obj input_connector_id input_dtype_id)
+  document.hdf5\hdf5\H5VLget_file_type(input_file_obj input_connector_id input_dtype_id)
   ```
 
   <details>
@@ -5683,7 +5683,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLget_object`](../../docs/core_catalog/bindings/document.lm2#L56772)
+- [`document.hdf5\H5VLget_object`](../../docs/core_catalog/bindings/document.lm2#L56772)
 
   Pass-through callbacks
 
@@ -5695,7 +5695,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5VLget_object`](../../docs/core_catalog/bindings/document.lm2#L56772):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLget_object(input_obj input_connector_id)
+  document.hdf5\hdf5\H5VLget_object(input_obj input_connector_id)
   ```
 
   <details>
@@ -5718,12 +5718,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLget_value`](../../docs/core_catalog/bindings/document.lm2#L52707)
+- [`document.hdf5\H5VLget_value`](../../docs/core_catalog/bindings/document.lm2#L52707)
 
   **Call shape [`H5VLget_value`](../../docs/core_catalog/bindings/document.lm2#L52707):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLget_value(input_connector_id input_conn_value)
+  document.hdf5\hdf5\H5VLget_value(input_connector_id input_conn_value)
   ```
 
   **C implementation:** [H5VLcallback.c:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-330)
@@ -5736,12 +5736,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLget_wrap_ctx`](../../docs/core_catalog/bindings/document.lm2#L57445)
+- [`document.hdf5\H5VLget_wrap_ctx`](../../docs/core_catalog/bindings/document.lm2#L57445)
 
   **Call shape [`H5VLget_wrap_ctx`](../../docs/core_catalog/bindings/document.lm2#L57445):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLget_wrap_ctx(input_obj input_connector_id input_wrap_ctx)
+  document.hdf5\hdf5\H5VLget_wrap_ctx(input_obj input_connector_id input_wrap_ctx)
   ```
 
   **C implementation:** [H5VLcallback.c:812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-812)
@@ -5754,7 +5754,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLinitialize`](../../docs/core_catalog/bindings/document.lm2#L41572)
+- [`document.hdf5\H5VLinitialize`](../../docs/core_catalog/bindings/document.lm2#L41572)
 
   Public wrappers for generic callbacks
 
@@ -5766,7 +5766,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5VLinitialize`](../../docs/core_catalog/bindings/document.lm2#L41572):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLinitialize(input_connector_id input_vipl_id)
+  document.hdf5\hdf5\H5VLinitialize(input_connector_id input_vipl_id)
   ```
 
   <details>
@@ -5789,12 +5789,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLintrospect_get_cap_flags`](../../docs/core_catalog/bindings/document.lm2#L45418)
+- [`document.hdf5\H5VLintrospect_get_cap_flags`](../../docs/core_catalog/bindings/document.lm2#L45418)
 
   **Call shape [`H5VLintrospect_get_cap_flags`](../../docs/core_catalog/bindings/document.lm2#L45418):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLintrospect_get_cap_flags(input_info input_connector_id input_cap_flags)
+  document.hdf5\hdf5\H5VLintrospect_get_cap_flags(input_info input_connector_id input_cap_flags)
   ```
 
   **C implementation:** [H5VLcallback.c:6575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-6575)
@@ -5807,14 +5807,14 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLintrospect_get_conn_cls`](../../docs/core_catalog/bindings/document.lm2#L56827)
+- [`document.hdf5\H5VLintrospect_get_conn_cls`](../../docs/core_catalog/bindings/document.lm2#L56827)
 
   Public wrappers for connector/container introspection callbacks
 
   **Call shape [`H5VLintrospect_get_conn_cls`](../../docs/core_catalog/bindings/document.lm2#L56827):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLintrospect_get_conn_cls(input_obj input_connector_id input_lvl input_conn_cls)
+  document.hdf5\hdf5\H5VLintrospect_get_conn_cls(input_obj input_connector_id input_lvl input_conn_cls)
   ```
 
   **C implementation:** [H5VLcallback.c:6497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-6497)
@@ -5827,12 +5827,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLintrospect_opt_query`](../../docs/core_catalog/bindings/document.lm2#L56864)
+- [`document.hdf5\H5VLintrospect_opt_query`](../../docs/core_catalog/bindings/document.lm2#L56864)
 
   **Call shape [`H5VLintrospect_opt_query`](../../docs/core_catalog/bindings/document.lm2#L56864):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLintrospect_opt_query(input_obj input_connector_id input_subcls input_opt_type input_flags)
+  document.hdf5\hdf5\H5VLintrospect_opt_query(input_obj input_connector_id input_subcls input_opt_type input_flags)
   ```
 
   **C implementation:** [H5VLcallback.c:6683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-6683)
@@ -5845,7 +5845,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLis_connector_registered_by_name`](../../docs/core_catalog/bindings/document.lm2#L41338)
+- [`document.hdf5\H5VLis_connector_registered_by_name`](../../docs/core_catalog/bindings/document.lm2#L41338)
 
   H5VLis_connector_registered_by_name() tests whether a VOL class has been registered or not, according to the supplied connector name name.
 
@@ -5860,7 +5860,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5VLis_connector_registered_by_name`](../../docs/core_catalog/bindings/document.lm2#L41338):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLis_connector_registered_by_name(input_name)
+  document.hdf5\hdf5\H5VLis_connector_registered_by_name(input_name)
   ```
 
   <details>
@@ -5886,7 +5886,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLis_connector_registered_by_value`](../../docs/core_catalog/bindings/document.lm2#L41243)
+- [`document.hdf5\H5VLis_connector_registered_by_value`](../../docs/core_catalog/bindings/document.lm2#L41243)
 
   H5VLis_connector_registered_by_value() tests whether a VOL class has been registered, according to the supplied connector value \p connector_value.
 
@@ -5901,7 +5901,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5VLis_connector_registered_by_value`](../../docs/core_catalog/bindings/document.lm2#L41243):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLis_connector_registered_by_value(input_connector_value)
+  document.hdf5\hdf5\H5VLis_connector_registered_by_value(input_connector_value)
   ```
 
   <details>
@@ -5936,7 +5936,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLnative_addr_to_token`](../../docs/core_catalog/bindings/document.lm2#L50451)
+- [`document.hdf5\H5VLnative_addr_to_token`](../../docs/core_catalog/bindings/document.lm2#L50451)
 
   This API call maps pre-VOL haddr_t native file format addresses to the more generic H5O_token_t tokens used by the VOL.
 
@@ -5949,7 +5949,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5VLnative_addr_to_token`](../../docs/core_catalog/bindings/document.lm2#L50451):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLnative_addr_to_token(input_loc_id input_addr input_token)
+  document.hdf5\hdf5\H5VLnative_addr_to_token(input_loc_id input_addr input_token)
   ```
 
   <details>
@@ -5974,7 +5974,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLnative_token_to_addr`](../../docs/core_catalog/bindings/document.lm2#L46003)
+- [`document.hdf5\H5VLnative_token_to_addr`](../../docs/core_catalog/bindings/document.lm2#L46003)
 
   This API call maps generic H5O_token_t tokens used by the VOL to pre-VOL haddr_t native file format addresses.
 
@@ -5987,7 +5987,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5VLnative_token_to_addr`](../../docs/core_catalog/bindings/document.lm2#L46003):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLnative_token_to_addr(input_loc_id input_token input_addr)
+  document.hdf5\hdf5\H5VLnative_token_to_addr(input_loc_id input_token input_addr)
   ```
 
   <details>
@@ -6012,7 +6012,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLopen_lib_context`](../../docs/core_catalog/bindings/document.lm2#L58497)
+- [`document.hdf5\H5VLopen_lib_context`](../../docs/core_catalog/bindings/document.lm2#L58497)
 
   Opens a new internal context for the HDF5 library. The context returned (via the OUT parameter) must be passed to H5VLclose_lib_context() to conclude the library's context and release resources.
 
@@ -6022,7 +6022,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5VLopen_lib_context`](../../docs/core_catalog/bindings/document.lm2#L58497):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLopen_lib_context(input_context)
+  document.hdf5\hdf5\H5VLopen_lib_context(input_context)
   ```
 
   <details>
@@ -6044,14 +6044,14 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLoptional`](../../docs/core_catalog/bindings/document.lm2#L57342)
+- [`document.hdf5\H5VLoptional`](../../docs/core_catalog/bindings/document.lm2#L57342)
 
   Public wrappers for generic 'optional' callback
 
   **Call shape [`H5VLoptional`](../../docs/core_catalog/bindings/document.lm2#L57342):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLoptional(input_obj input_connector_id input_args input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLoptional(input_obj input_connector_id input_args input_dxpl_id input_req)
   ```
 
   **C implementation:** [H5VLcallback.c:8223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-8223)
@@ -6064,14 +6064,14 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLquery_optional`](../../docs/core_catalog/bindings/document.lm2#L46391)
+- [`document.hdf5\H5VLquery_optional`](../../docs/core_catalog/bindings/document.lm2#L46391)
 
   **Result:** \herr_t
 
   **Call shape [`H5VLquery_optional`](../../docs/core_catalog/bindings/document.lm2#L46391):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLquery_optional(input_obj_id input_subcls input_opt_type input_flags)
+  document.hdf5\hdf5\H5VLquery_optional(input_obj_id input_subcls input_opt_type input_flags)
   ```
 
   <details>
@@ -6091,7 +6091,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLregister_connector`](../../docs/core_catalog/bindings/document.lm2#L57969)
+- [`document.hdf5\H5VLregister_connector`](../../docs/core_catalog/bindings/document.lm2#L57969)
 
   H5VLregister_connector() registers a new VOL connector as a member of the virtual object layer class. This VOL connector identifier is good until the library is closed or the connector is unregistered.
 
@@ -6108,7 +6108,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5VLregister_connector`](../../docs/core_catalog/bindings/document.lm2#L57969):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLregister_connector(input_cls input_vipl_id)
+  document.hdf5\hdf5\H5VLregister_connector(input_cls input_vipl_id)
   ```
 
   <details>
@@ -6153,7 +6153,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLregister_connector_by_name`](../../docs/core_catalog/bindings/document.lm2#L45145)
+- [`document.hdf5\H5VLregister_connector_by_name`](../../docs/core_catalog/bindings/document.lm2#L45145)
 
   H5VLregister_connector_by_name() registers a new VOL connector with the name `connector_name` as a member of the virtual object layer class. This VOL connector identifier is good until the library is closed or the connector is unregistered.
 
@@ -6170,7 +6170,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5VLregister_connector_by_name`](../../docs/core_catalog/bindings/document.lm2#L45145):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLregister_connector_by_name(input_connector_name input_vipl_id)
+  document.hdf5\hdf5\H5VLregister_connector_by_name(input_connector_name input_vipl_id)
   ```
 
   <details>
@@ -6211,7 +6211,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLregister_connector_by_value`](../../docs/core_catalog/bindings/document.lm2#L43359)
+- [`document.hdf5\H5VLregister_connector_by_value`](../../docs/core_catalog/bindings/document.lm2#L43359)
 
   H5VLregister_connector_by_value() registers a new VOL connector with value connector_value as a member of the virtual object layer class. This VOL connector identifier is good until the library is closed or the connector is unregistered.
 
@@ -6228,7 +6228,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5VLregister_connector_by_value`](../../docs/core_catalog/bindings/document.lm2#L43359):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLregister_connector_by_value(input_connector_value input_vipl_id)
+  document.hdf5\hdf5\H5VLregister_connector_by_value(input_connector_value input_vipl_id)
   ```
 
   <details>
@@ -6278,14 +6278,14 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLregister_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L43397)
+- [`document.hdf5\H5VLregister_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L43397)
 
   User-defined optional operations
 
   **Call shape [`H5VLregister_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L43397):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLregister_opt_operation(input_subcls input_op_name input_op_val)
+  document.hdf5\hdf5\H5VLregister_opt_operation(input_subcls input_op_name input_op_val)
   ```
 
   **C implementation:** [H5VL.c:943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=en#line-943)
@@ -6298,12 +6298,12 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLrequest_cancel`](../../docs/core_catalog/bindings/document.lm2#L57373)
+- [`document.hdf5\H5VLrequest_cancel`](../../docs/core_catalog/bindings/document.lm2#L57373)
 
   **Call shape [`H5VLrequest_cancel`](../../docs/core_catalog/bindings/document.lm2#L57373):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLrequest_cancel(input_req input_connector_id input_status)
+  document.hdf5\hdf5\H5VLrequest_cancel(input_req input_connector_id input_status)
   ```
 
   **C implementation:** [H5VLcallback.c:7009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-7009)
@@ -6316,7 +6316,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLrequest_free`](../../docs/core_catalog/bindings/document.lm2#L56795)
+- [`document.hdf5\H5VLrequest_free`](../../docs/core_catalog/bindings/document.lm2#L56795)
 
   ------------------------------------------------------------------------- Function: H5VLrequest_free
 
@@ -6328,7 +6328,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5VLrequest_free`](../../docs/core_catalog/bindings/document.lm2#L56795):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLrequest_free(input_req input_connector_id)
+  document.hdf5\hdf5\H5VLrequest_free(input_req input_connector_id)
   ```
 
   <details>
@@ -6348,7 +6348,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLrequest_notify`](../../docs/core_catalog/bindings/document.lm2#L56846)
+- [`document.hdf5\H5VLrequest_notify`](../../docs/core_catalog/bindings/document.lm2#L56846)
 
   ------------------------------------------------------------------------- Function: H5VLrequest_notify
 
@@ -6360,7 +6360,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5VLrequest_notify`](../../docs/core_catalog/bindings/document.lm2#L56846):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLrequest_notify(input_req input_connector_id input_cb input_ctx)
+  document.hdf5\hdf5\H5VLrequest_notify(input_req input_connector_id input_cb input_ctx)
   ```
 
   <details>
@@ -6381,7 +6381,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLrequest_optional`](../../docs/core_catalog/bindings/document.lm2#L57261)
+- [`document.hdf5\H5VLrequest_optional`](../../docs/core_catalog/bindings/document.lm2#L57261)
 
   ------------------------------------------------------------------------- Function: H5VLrequest_optional
 
@@ -6393,7 +6393,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5VLrequest_optional`](../../docs/core_catalog/bindings/document.lm2#L57261):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLrequest_optional(input_req input_connector_id input_args)
+  document.hdf5\hdf5\H5VLrequest_optional(input_req input_connector_id input_args)
   ```
 
   <details>
@@ -6413,7 +6413,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLrequest_optional_op`](../../docs/core_catalog/bindings/document.lm2#L57272)
+- [`document.hdf5\H5VLrequest_optional_op`](../../docs/core_catalog/bindings/document.lm2#L57272)
 
   ------------------------------------------------------------------------- Function: H5VLrequest_optional_op
 
@@ -6425,7 +6425,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5VLrequest_optional_op`](../../docs/core_catalog/bindings/document.lm2#L57272):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLrequest_optional_op(input_req input_connector_id input_args)
+  document.hdf5\hdf5\H5VLrequest_optional_op(input_req input_connector_id input_args)
   ```
 
   <details>
@@ -6445,7 +6445,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLrequest_specific`](../../docs/core_catalog/bindings/document.lm2#L57359)
+- [`document.hdf5\H5VLrequest_specific`](../../docs/core_catalog/bindings/document.lm2#L57359)
 
   ------------------------------------------------------------------------- Function: H5VLrequest_specific
 
@@ -6457,7 +6457,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5VLrequest_specific`](../../docs/core_catalog/bindings/document.lm2#L57359):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLrequest_specific(input_req input_connector_id input_args)
+  document.hdf5\hdf5\H5VLrequest_specific(input_req input_connector_id input_args)
   ```
 
   <details>
@@ -6477,14 +6477,14 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLrequest_wait`](../../docs/core_catalog/bindings/document.lm2#L57462)
+- [`document.hdf5\H5VLrequest_wait`](../../docs/core_catalog/bindings/document.lm2#L57462)
 
   Public wrappers for asynchronous request callbacks
 
   **Call shape [`H5VLrequest_wait`](../../docs/core_catalog/bindings/document.lm2#L57462):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLrequest_wait(input_req input_connector_id input_timeout input_status)
+  document.hdf5\hdf5\H5VLrequest_wait(input_req input_connector_id input_timeout input_status)
   ```
 
   **C implementation:** [H5VLcallback.c:6792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-6792)
@@ -6497,7 +6497,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLrestore_lib_state`](../../docs/core_catalog/bindings/document.lm2#L41417)
+- [`document.hdf5\H5VLrestore_lib_state`](../../docs/core_catalog/bindings/document.lm2#L41417)
 
   --------------------------------------------------------------------------- Function: H5VLrestore_lib_state
 
@@ -6509,7 +6509,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5VLrestore_lib_state`](../../docs/core_catalog/bindings/document.lm2#L41417):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLrestore_lib_state(input_state)
+  document.hdf5\hdf5\H5VLrestore_lib_state(input_state)
   ```
 
   <details>
@@ -6532,14 +6532,14 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLretrieve_lib_state`](../../docs/core_catalog/bindings/document.lm2#L58507)
+- [`document.hdf5\H5VLretrieve_lib_state`](../../docs/core_catalog/bindings/document.lm2#L58507)
 
   Library context and state routines
 
   **Call shape [`H5VLretrieve_lib_state`](../../docs/core_catalog/bindings/document.lm2#L58507):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLretrieve_lib_state(input_state)
+  document.hdf5\hdf5\H5VLretrieve_lib_state(input_state)
   ```
 
   **C implementation:** [H5VL.c:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=en#line-752)
@@ -6552,7 +6552,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLterminate`](../../docs/core_catalog/bindings/document.lm2#L41549)
+- [`document.hdf5\H5VLterminate`](../../docs/core_catalog/bindings/document.lm2#L41549)
 
   ------------------------------------------------------------------------- Function: H5VLterminate
 
@@ -6564,7 +6564,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5VLterminate`](../../docs/core_catalog/bindings/document.lm2#L41549):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLterminate(input_connector_id)
+  document.hdf5\hdf5\H5VLterminate(input_connector_id)
   ```
 
   <details>
@@ -6584,7 +6584,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLtoken_cmp`](../../docs/core_catalog/bindings/document.lm2#L57431)
+- [`document.hdf5\H5VLtoken_cmp`](../../docs/core_catalog/bindings/document.lm2#L57431)
 
   Public wrappers for token callbacks
 
@@ -6599,7 +6599,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5VLtoken_cmp`](../../docs/core_catalog/bindings/document.lm2#L57431):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLtoken_cmp(input_obj input_connector_id input_token1 input_token2 input_cmp_value)
+  document.hdf5\hdf5\H5VLtoken_cmp(input_obj input_connector_id input_token1 input_token2 input_cmp_value)
   ```
 
   <details>
@@ -6624,7 +6624,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLtoken_from_str`](../../docs/core_catalog/bindings/document.lm2#L56717)
+- [`document.hdf5\H5VLtoken_from_str`](../../docs/core_catalog/bindings/document.lm2#L56717)
 
   --------------------------------------------------------------------------- Function: H5VLtoken_from_str
 
@@ -6636,7 +6636,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5VLtoken_from_str`](../../docs/core_catalog/bindings/document.lm2#L56717):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLtoken_from_str(input_obj input_obj_type input_connector_id input_token_str input_token)
+  document.hdf5\hdf5\H5VLtoken_from_str(input_obj input_obj_type input_connector_id input_token_str input_token)
   ```
 
   <details>
@@ -6656,7 +6656,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLtoken_to_str`](../../docs/core_catalog/bindings/document.lm2#L56757)
+- [`document.hdf5\H5VLtoken_to_str`](../../docs/core_catalog/bindings/document.lm2#L56757)
 
   --------------------------------------------------------------------------- Function: H5VLtoken_to_str
 
@@ -6668,7 +6668,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5VLtoken_to_str`](../../docs/core_catalog/bindings/document.lm2#L56757):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLtoken_to_str(input_obj input_obj_type input_connector_id input_token input_token_str)
+  document.hdf5\hdf5\H5VLtoken_to_str(input_obj input_obj_type input_connector_id input_token input_token_str)
   ```
 
   <details>
@@ -6688,7 +6688,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLunregister_connector`](../../docs/core_catalog/bindings/document.lm2#L41559)
+- [`document.hdf5\H5VLunregister_connector`](../../docs/core_catalog/bindings/document.lm2#L41559)
 
   H5VLunregister_connector() removes a VOL connector identifier from the library. This does not affect the file access property lists which have been defined to use the VOL connector or any files which are already opened with this connector.
 
@@ -6702,7 +6702,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5VLunregister_connector`](../../docs/core_catalog/bindings/document.lm2#L41559):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLunregister_connector(input_connector_id)
+  document.hdf5\hdf5\H5VLunregister_connector(input_connector_id)
   ```
 
   <details>
@@ -6736,7 +6736,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLunregister_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L43375)
+- [`document.hdf5\H5VLunregister_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L43375)
 
   --------------------------------------------------------------------------- Function: H5VLunregister_opt_operation
 
@@ -6748,7 +6748,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5VLunregister_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L43375):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLunregister_opt_operation(input_subcls input_op_name)
+  document.hdf5\hdf5\H5VLunregister_opt_operation(input_subcls input_op_name)
   ```
 
   <details>
@@ -6768,7 +6768,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLunwrap_object`](../../docs/core_catalog/bindings/document.lm2#L56781)
+- [`document.hdf5\H5VLunwrap_object`](../../docs/core_catalog/bindings/document.lm2#L56781)
 
   --------------------------------------------------------------------------- Function: H5VLunwrap_object
 
@@ -6780,7 +6780,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5VLunwrap_object`](../../docs/core_catalog/bindings/document.lm2#L56781):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLunwrap_object(input_obj input_connector_id)
+  document.hdf5\hdf5\H5VLunwrap_object(input_obj input_connector_id)
   ```
 
   <details>
@@ -6800,7 +6800,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLwrap_object`](../../docs/core_catalog/bindings/document.lm2#L56736)
+- [`document.hdf5\H5VLwrap_object`](../../docs/core_catalog/bindings/document.lm2#L56736)
 
   --------------------------------------------------------------------------- Function: H5VLwrap_object
 
@@ -6812,7 +6812,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5VLwrap_object`](../../docs/core_catalog/bindings/document.lm2#L56736):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLwrap_object(input_obj input_obj_type input_connector_id input_wrap_ctx)
+  document.hdf5\hdf5\H5VLwrap_object(input_obj input_obj_type input_connector_id input_wrap_ctx)
   ```
 
   <details>
@@ -6832,7 +6832,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5VLwrap_register`](../../docs/core_catalog/bindings/document.lm2#L56696)
+- [`document.hdf5\H5VLwrap_register`](../../docs/core_catalog/bindings/document.lm2#L56696)
 
   --------------------------------------------------------------------------- Function: H5VLwrap_register
 
@@ -6846,7 +6846,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   **Call shape [`H5VLwrap_register`](../../docs/core_catalog/bindings/document.lm2#L56696):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLwrap_register(input_obj input_type)
+  document.hdf5\hdf5\H5VLwrap_register(input_obj input_type)
   ```
 
   <details>

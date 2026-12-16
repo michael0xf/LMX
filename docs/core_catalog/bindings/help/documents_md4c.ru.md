@@ -9,13 +9,13 @@
 
 ```lm2
 ReadHeading:
-    const: markdown :@document\markup\md4c\MD_CHAR
-    const: parser :@document\markup\md4c\MD_PARSER
+    const: markdown :@document.markup\md4c\MD_CHAR
+    const: parser :@document.markup\md4c\MD_PARSER
     events :@
     return: int
     run:
-        length :document\markup\md4c\MD_SIZE 3
-        return: document\markup\md4c\md_parse(markdown length parser events)
+        length :document.markup\md4c\MD_SIZE 3
+        return: document.markup\md4c\md_parse(markdown length parser events)
 ```
 
 Код 0 означает успешное завершение. Пять событий открывают документ и заголовок, передают текст H и закрывают обе структуры.
@@ -81,7 +81,7 @@ if(ret != 0) {
 **Форма вызова [`md_html`](../document.lm2#L68106):**
 
 ```lm2
-document\markup\md4c\md_html(input_input input_input_size input_process_output input_userdata input_parser_flags input_renderer_flags)
+document.markup\md4c\md_html(input_input input_input_size input_process_output input_userdata input_parser_flags input_renderer_flags)
 ```
 
 <details>
@@ -122,7 +122,7 @@ Md4CHtml:
         markdown :[]char "Hello **world** & friends.\n\0"
         Md4cNative\OutputBuffer: output
         Standard\memset(@output, 0, sizeof(output))
-        Standard\assert(document\markup\md_html(@markdown[0], (cast: (document\markup\md4c\MD_SIZE) Standard\strlen(@markdown[0])), Md4cNative\outputCallback(), @output, 0, 0) = 0)
+        Standard\assert(document.markup\md_html(@markdown[0], (cast: (document.markup\md4c\MD_SIZE) Standard\strlen(@markdown[0])), Md4cNative\outputCallback(), @output, 0, 0) = 0)
         Standard\assert(Standard\strcmp(@(output\text[0]), "<p>Hello <strong>world</strong> &amp; friends.</p>\n") = 0)
         Standard\puts("<p>Hello <strong>world</strong> &amp; friends.</p>")
         return: 0
@@ -158,7 +158,7 @@ int md_parse ( const MD_CHAR * text , MD_SIZE size , const MD_PARSER * parser , 
 **Форма вызова [`md_parse`](../document.lm2#L68126):**
 
 ```lm2
-document\markup\md4c\md_parse(input_text input_size input_parser input_userdata)
+document.markup\md4c\md_parse(input_text input_size input_parser input_userdata)
 ```
 
 <details>

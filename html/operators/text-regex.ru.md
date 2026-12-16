@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `text\regex`.
+Группа: `text.regex`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -31,12 +31,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 | `arg1`, `arg2`, `arg3` | Pattern_info получает code, код свойства и место результата (arg1–3); config — код свойства и место результата (arg1/arg2). Jit_compile получает code и флаги, а match_data_create_from_pattern — code и general context. |
 | `arg1`, `arg2`, `arg3`, `arg4`, `arg5`, `arg6` | Pattern_convert получает исходный шаблон, длину и флаги (arg1–3), возвращает преобразованный шаблон и длину через arg4/arg5; arg6 — convert context. Set_* получает compile context и значение настройки либо callback. |
 
-- [`text\regex\pcre2_compile_16`](../../docs/core_catalog/bindings/text.lm2#L3969)
+- [`text.regex\pcre2_compile_16`](../../docs/core_catalog/bindings/text.lm2#L3969)
 
   **Форма вызова [`pcre2_compile_16`](../../docs/core_catalog/bindings/text.lm2#L3969):**
 
   ```lm2
-  text\regex\pcre2\pcre2_compile_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
+  text.regex\pcre2\pcre2_compile_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
   ```
 
   **Реализация C:** [pcre2_compile.c:10308 (pcre2_compile)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_compile.c&lang=ru#line-10308)
@@ -49,12 +49,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_compile_32`](../../docs/core_catalog/bindings/text.lm2#L4011)
+- [`text.regex\pcre2_compile_32`](../../docs/core_catalog/bindings/text.lm2#L4011)
 
   **Форма вызова [`pcre2_compile_32`](../../docs/core_catalog/bindings/text.lm2#L4011):**
 
   ```lm2
-  text\regex\pcre2\pcre2_compile_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
+  text.regex\pcre2\pcre2_compile_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
   ```
 
   **Реализация C:** [pcre2_compile.c:10308 (pcre2_compile)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_compile.c&lang=ru#line-10308)
@@ -67,12 +67,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_compile_8`](../../docs/core_catalog/bindings/text.lm2#L4053)
+- [`text.regex\pcre2_compile_8`](../../docs/core_catalog/bindings/text.lm2#L4053)
 
   **Форма вызова [`pcre2_compile_8`](../../docs/core_catalog/bindings/text.lm2#L4053):**
 
   ```lm2
-  text\regex\pcre2\pcre2_compile_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
+  text.regex\pcre2\pcre2_compile_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
   ```
 
   **Реализация C:** [pcre2_compile.c:10308 (pcre2_compile)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_compile.c&lang=ru#line-10308)
@@ -100,16 +100,16 @@ PCRE2 сначала компилирует шаблон с выбранными
       run:
           error :int
           offset :size_t
-          pattern :@text\regex\pcre2\pcre2_code_8 text\regex\pcre2_compile_8((cast: (text\regex\pcre2\PCRE2_SPTR8) "^([a-z]+)=([0-9]+)$"), Pcre2Native\PCRE2_ZERO_TERMINATED(), 0, @error, @offset, 0)
+          pattern :@text.regex\pcre2\pcre2_code_8 text.regex\pcre2_compile_8((cast: (text.regex\pcre2\PCRE2_SPTR8) "^([a-z]+)=([0-9]+)$"), Pcre2Native\PCRE2_ZERO_TERMINATED(), 0, @error, @offset, 0)
           Standard\assert(pattern != 0)
-          match :@text\regex\pcre2\pcre2_match_data_8 text\regex\pcre2_match_data_create_from_pattern_8(pattern, 0)
+          match :@text.regex\pcre2\pcre2_match_data_8 text.regex\pcre2_match_data_create_from_pattern_8(pattern, 0)
           Standard\assert(match != 0)
-          Standard\assert(text\regex\pcre2_match_8(pattern, (cast: (text\regex\pcre2\PCRE2_SPTR8) "item=42"), 7, 0, 0, match, 0) = 3)
-          bounds :@size_t text\regex\pcre2_get_ovector_pointer_8(match)
+          Standard\assert(text.regex\pcre2_match_8(pattern, (cast: (text.regex\pcre2\PCRE2_SPTR8) "item=42"), 7, 0, 0, match, 0) = 3)
+          bounds :@size_t text.regex\pcre2_get_ovector_pointer_8(match)
           Standard\assert(bounds[2] = 0 && bounds[3] = 4 && bounds[4] = 5 && bounds[5] = 7)
-          Standard\assert(text\regex\pcre2_match_8(pattern, (cast: (text\regex\pcre2\PCRE2_SPTR8) "item=x"), 6, 0, 0, match, 0) = Pcre2Native\PCRE2_ERROR_NOMATCH())
-          text\regex\pcre2_match_data_free_8(match)
-          text\regex\pcre2_code_free_8(pattern)
+          Standard\assert(text.regex\pcre2_match_8(pattern, (cast: (text.regex\pcre2\PCRE2_SPTR8) "item=x"), 6, 0, 0, match, 0) = Pcre2Native\PCRE2_ERROR_NOMATCH())
+          text.regex\pcre2_match_data_free_8(match)
+          text.regex\pcre2_code_free_8(pattern)
           Standard\puts("capture groups: item, 42; invalid record rejected")
           return: 0
   ```
@@ -118,12 +118,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_pcre2_capture.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_pcre2_capture.lm3&lang=ru&ref=main#line-1)
 
-- [`text\regex\pcre2_compile_context_copy_16`](../../docs/core_catalog/bindings/text.lm2#L6098)
+- [`text.regex\pcre2_compile_context_copy_16`](../../docs/core_catalog/bindings/text.lm2#L6098)
 
   **Форма вызова [`pcre2_compile_context_copy_16`](../../docs/core_catalog/bindings/text.lm2#L6098):**
 
   ```lm2
-  text\regex\pcre2\pcre2_compile_context_copy_16(input_arg1)
+  text.regex\pcre2\pcre2_compile_context_copy_16(input_arg1)
   ```
 
   **Реализация C:** [pcre2_context.c:243 (pcre2_compile_context_copy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-243)
@@ -136,12 +136,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_compile_context_copy_32`](../../docs/core_catalog/bindings/text.lm2#L6116)
+- [`text.regex\pcre2_compile_context_copy_32`](../../docs/core_catalog/bindings/text.lm2#L6116)
 
   **Форма вызова [`pcre2_compile_context_copy_32`](../../docs/core_catalog/bindings/text.lm2#L6116):**
 
   ```lm2
-  text\regex\pcre2\pcre2_compile_context_copy_32(input_arg1)
+  text.regex\pcre2\pcre2_compile_context_copy_32(input_arg1)
   ```
 
   **Реализация C:** [pcre2_context.c:243 (pcre2_compile_context_copy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-243)
@@ -154,12 +154,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_compile_context_copy_8`](../../docs/core_catalog/bindings/text.lm2#L6134)
+- [`text.regex\pcre2_compile_context_copy_8`](../../docs/core_catalog/bindings/text.lm2#L6134)
 
   **Форма вызова [`pcre2_compile_context_copy_8`](../../docs/core_catalog/bindings/text.lm2#L6134):**
 
   ```lm2
-  text\regex\pcre2\pcre2_compile_context_copy_8(input_arg1)
+  text.regex\pcre2\pcre2_compile_context_copy_8(input_arg1)
   ```
 
   **Реализация C:** [pcre2_context.c:243 (pcre2_compile_context_copy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-243)
@@ -172,12 +172,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_compile_context_create_16`](../../docs/core_catalog/bindings/text.lm2#L6230)
+- [`text.regex\pcre2_compile_context_create_16`](../../docs/core_catalog/bindings/text.lm2#L6230)
 
   **Форма вызова [`pcre2_compile_context_create_16`](../../docs/core_catalog/bindings/text.lm2#L6230):**
 
   ```lm2
-  text\regex\pcre2\pcre2_compile_context_create_16(input_arg1)
+  text.regex\pcre2\pcre2_compile_context_create_16(input_arg1)
   ```
 
   **Реализация C:** [pcre2_context.c:148 (pcre2_compile_context_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-148)
@@ -190,12 +190,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_compile_context_create_32`](../../docs/core_catalog/bindings/text.lm2#L6289)
+- [`text.regex\pcre2_compile_context_create_32`](../../docs/core_catalog/bindings/text.lm2#L6289)
 
   **Форма вызова [`pcre2_compile_context_create_32`](../../docs/core_catalog/bindings/text.lm2#L6289):**
 
   ```lm2
-  text\regex\pcre2\pcre2_compile_context_create_32(input_arg1)
+  text.regex\pcre2\pcre2_compile_context_create_32(input_arg1)
   ```
 
   **Реализация C:** [pcre2_context.c:148 (pcre2_compile_context_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-148)
@@ -208,12 +208,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_compile_context_create_8`](../../docs/core_catalog/bindings/text.lm2#L6348)
+- [`text.regex\pcre2_compile_context_create_8`](../../docs/core_catalog/bindings/text.lm2#L6348)
 
   **Форма вызова [`pcre2_compile_context_create_8`](../../docs/core_catalog/bindings/text.lm2#L6348):**
 
   ```lm2
-  text\regex\pcre2\pcre2_compile_context_create_8(input_arg1)
+  text.regex\pcre2\pcre2_compile_context_create_8(input_arg1)
   ```
 
   **Реализация C:** [pcre2_context.c:148 (pcre2_compile_context_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-148)
@@ -226,12 +226,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_compile_context_free_16`](../../docs/core_catalog/bindings/text.lm2#L6106)
+- [`text.regex\pcre2_compile_context_free_16`](../../docs/core_catalog/bindings/text.lm2#L6106)
 
   **Форма вызова [`pcre2_compile_context_free_16`](../../docs/core_catalog/bindings/text.lm2#L6106):**
 
   ```lm2
-  text\regex\pcre2\pcre2_compile_context_free_16(input_arg1)
+  text.regex\pcre2\pcre2_compile_context_free_16(input_arg1)
   ```
 
   **Реализация C:** [pcre2_context.c:291 (pcre2_compile_context_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-291)
@@ -244,12 +244,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_compile_context_free_32`](../../docs/core_catalog/bindings/text.lm2#L6124)
+- [`text.regex\pcre2_compile_context_free_32`](../../docs/core_catalog/bindings/text.lm2#L6124)
 
   **Форма вызова [`pcre2_compile_context_free_32`](../../docs/core_catalog/bindings/text.lm2#L6124):**
 
   ```lm2
-  text\regex\pcre2\pcre2_compile_context_free_32(input_arg1)
+  text.regex\pcre2\pcre2_compile_context_free_32(input_arg1)
   ```
 
   **Реализация C:** [pcre2_context.c:291 (pcre2_compile_context_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-291)
@@ -262,12 +262,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_compile_context_free_8`](../../docs/core_catalog/bindings/text.lm2#L6142)
+- [`text.regex\pcre2_compile_context_free_8`](../../docs/core_catalog/bindings/text.lm2#L6142)
 
   **Форма вызова [`pcre2_compile_context_free_8`](../../docs/core_catalog/bindings/text.lm2#L6142):**
 
   ```lm2
-  text\regex\pcre2\pcre2_compile_context_free_8(input_arg1)
+  text.regex\pcre2\pcre2_compile_context_free_8(input_arg1)
   ```
 
   **Реализация C:** [pcre2_context.c:291 (pcre2_compile_context_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-291)
@@ -280,12 +280,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_config_16`](../../docs/core_catalog/bindings/text.lm2#L5926)
+- [`text.regex\pcre2_config_16`](../../docs/core_catalog/bindings/text.lm2#L5926)
 
   **Форма вызова [`pcre2_config_16`](../../docs/core_catalog/bindings/text.lm2#L5926):**
 
   ```lm2
-  text\regex\pcre2\pcre2_config_16(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_config_16(input_arg1 input_arg2)
   ```
 
   **Реализация C — варианты исходников:** [pcre2_config.c:71 (pcre2_config)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_config.c&lang=ru#line-71) · [pcre2test.c:2952 (pcre2_config)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2test.c&lang=ru#line-2952)
@@ -298,12 +298,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_config_32`](../../docs/core_catalog/bindings/text.lm2#L5932)
+- [`text.regex\pcre2_config_32`](../../docs/core_catalog/bindings/text.lm2#L5932)
 
   **Форма вызова [`pcre2_config_32`](../../docs/core_catalog/bindings/text.lm2#L5932):**
 
   ```lm2
-  text\regex\pcre2\pcre2_config_32(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_config_32(input_arg1 input_arg2)
   ```
 
   **Реализация C — варианты исходников:** [pcre2_config.c:71 (pcre2_config)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_config.c&lang=ru#line-71) · [pcre2test.c:2952 (pcre2_config)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2test.c&lang=ru#line-2952)
@@ -316,12 +316,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_config_8`](../../docs/core_catalog/bindings/text.lm2#L5938)
+- [`text.regex\pcre2_config_8`](../../docs/core_catalog/bindings/text.lm2#L5938)
 
   **Форма вызова [`pcre2_config_8`](../../docs/core_catalog/bindings/text.lm2#L5938):**
 
   ```lm2
-  text\regex\pcre2\pcre2_config_8(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_config_8(input_arg1 input_arg2)
   ```
 
   **Реализация C — варианты исходников:** [pcre2_config.c:71 (pcre2_config)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_config.c&lang=ru#line-71) · [pcre2test.c:2952 (pcre2_config)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2test.c&lang=ru#line-2952)
@@ -334,12 +334,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_converted_pattern_free_16`](../../docs/core_catalog/bindings/text.lm2#L5983)
+- [`text.regex\pcre2_converted_pattern_free_16`](../../docs/core_catalog/bindings/text.lm2#L5983)
 
   **Форма вызова [`pcre2_converted_pattern_free_16`](../../docs/core_catalog/bindings/text.lm2#L5983):**
 
   ```lm2
-  text\regex\pcre2\pcre2_converted_pattern_free_16(input_arg1)
+  text.regex\pcre2\pcre2_converted_pattern_free_16(input_arg1)
   ```
 
   **Реализация C:** [pcre2_convert.c:1253 (pcre2_converted_pattern_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_convert.c&lang=ru#line-1253)
@@ -352,12 +352,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_converted_pattern_free_32`](../../docs/core_catalog/bindings/text.lm2#L5997)
+- [`text.regex\pcre2_converted_pattern_free_32`](../../docs/core_catalog/bindings/text.lm2#L5997)
 
   **Форма вызова [`pcre2_converted_pattern_free_32`](../../docs/core_catalog/bindings/text.lm2#L5997):**
 
   ```lm2
-  text\regex\pcre2\pcre2_converted_pattern_free_32(input_arg1)
+  text.regex\pcre2\pcre2_converted_pattern_free_32(input_arg1)
   ```
 
   **Реализация C:** [pcre2_convert.c:1253 (pcre2_converted_pattern_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_convert.c&lang=ru#line-1253)
@@ -370,12 +370,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_converted_pattern_free_8`](../../docs/core_catalog/bindings/text.lm2#L6011)
+- [`text.regex\pcre2_converted_pattern_free_8`](../../docs/core_catalog/bindings/text.lm2#L6011)
 
   **Форма вызова [`pcre2_converted_pattern_free_8`](../../docs/core_catalog/bindings/text.lm2#L6011):**
 
   ```lm2
-  text\regex\pcre2\pcre2_converted_pattern_free_8(input_arg1)
+  text.regex\pcre2\pcre2_converted_pattern_free_8(input_arg1)
   ```
 
   **Реализация C:** [pcre2_convert.c:1253 (pcre2_converted_pattern_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_convert.c&lang=ru#line-1253)
@@ -388,12 +388,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_jit_compile_16`](../../docs/core_catalog/bindings/text.lm2#L4672)
+- [`text.regex\pcre2_jit_compile_16`](../../docs/core_catalog/bindings/text.lm2#L4672)
 
   **Форма вызова [`pcre2_jit_compile_16`](../../docs/core_catalog/bindings/text.lm2#L4672):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_compile_16(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_jit_compile_16(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_jit_compile.c:14304 (pcre2_jit_compile)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_jit_compile.c&lang=ru#line-14304)
@@ -406,12 +406,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_jit_compile_32`](../../docs/core_catalog/bindings/text.lm2#L4684)
+- [`text.regex\pcre2_jit_compile_32`](../../docs/core_catalog/bindings/text.lm2#L4684)
 
   **Форма вызова [`pcre2_jit_compile_32`](../../docs/core_catalog/bindings/text.lm2#L4684):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_compile_32(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_jit_compile_32(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_jit_compile.c:14304 (pcre2_jit_compile)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_jit_compile.c&lang=ru#line-14304)
@@ -424,12 +424,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_jit_compile_8`](../../docs/core_catalog/bindings/text.lm2#L4696)
+- [`text.regex\pcre2_jit_compile_8`](../../docs/core_catalog/bindings/text.lm2#L4696)
 
   **Форма вызова [`pcre2_jit_compile_8`](../../docs/core_catalog/bindings/text.lm2#L4696):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_compile_8(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_jit_compile_8(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_jit_compile.c:14304 (pcre2_jit_compile)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_jit_compile.c&lang=ru#line-14304)
@@ -442,12 +442,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_match_data_create_from_pattern_16`](../../docs/core_catalog/bindings/text.lm2#L4318)
+- [`text.regex\pcre2_match_data_create_from_pattern_16`](../../docs/core_catalog/bindings/text.lm2#L4318)
 
   **Форма вызова [`pcre2_match_data_create_from_pattern_16`](../../docs/core_catalog/bindings/text.lm2#L4318):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_data_create_from_pattern_16(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_match_data_create_from_pattern_16(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_match_data.c:81 (pcre2_match_data_create_from_pattern)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=ru#line-81)
@@ -460,12 +460,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_match_data_create_from_pattern_32`](../../docs/core_catalog/bindings/text.lm2#L4473)
+- [`text.regex\pcre2_match_data_create_from_pattern_32`](../../docs/core_catalog/bindings/text.lm2#L4473)
 
   **Форма вызова [`pcre2_match_data_create_from_pattern_32`](../../docs/core_catalog/bindings/text.lm2#L4473):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_data_create_from_pattern_32(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_match_data_create_from_pattern_32(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_match_data.c:81 (pcre2_match_data_create_from_pattern)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=ru#line-81)
@@ -478,12 +478,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_match_data_create_from_pattern_8`](../../docs/core_catalog/bindings/text.lm2#L4628)
+- [`text.regex\pcre2_match_data_create_from_pattern_8`](../../docs/core_catalog/bindings/text.lm2#L4628)
 
   **Форма вызова [`pcre2_match_data_create_from_pattern_8`](../../docs/core_catalog/bindings/text.lm2#L4628):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_data_create_from_pattern_8(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_match_data_create_from_pattern_8(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_match_data.c:81 (pcre2_match_data_create_from_pattern)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=ru#line-81)
@@ -496,12 +496,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_pattern_convert_16`](../../docs/core_catalog/bindings/text.lm2#L3991)
+- [`text.regex\pcre2_pattern_convert_16`](../../docs/core_catalog/bindings/text.lm2#L3991)
 
   **Форма вызова [`pcre2_pattern_convert_16`](../../docs/core_catalog/bindings/text.lm2#L3991):**
 
   ```lm2
-  text\regex\pcre2\pcre2_pattern_convert_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
+  text.regex\pcre2\pcre2_pattern_convert_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
   ```
 
   **Реализация C:** [pcre2_convert.c:1117 (pcre2_pattern_convert)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_convert.c&lang=ru#line-1117)
@@ -514,12 +514,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_pattern_convert_32`](../../docs/core_catalog/bindings/text.lm2#L4033)
+- [`text.regex\pcre2_pattern_convert_32`](../../docs/core_catalog/bindings/text.lm2#L4033)
 
   **Форма вызова [`pcre2_pattern_convert_32`](../../docs/core_catalog/bindings/text.lm2#L4033):**
 
   ```lm2
-  text\regex\pcre2\pcre2_pattern_convert_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
+  text.regex\pcre2\pcre2_pattern_convert_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
   ```
 
   **Реализация C:** [pcre2_convert.c:1117 (pcre2_pattern_convert)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_convert.c&lang=ru#line-1117)
@@ -532,12 +532,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_pattern_convert_8`](../../docs/core_catalog/bindings/text.lm2#L4075)
+- [`text.regex\pcre2_pattern_convert_8`](../../docs/core_catalog/bindings/text.lm2#L4075)
 
   **Форма вызова [`pcre2_pattern_convert_8`](../../docs/core_catalog/bindings/text.lm2#L4075):**
 
   ```lm2
-  text\regex\pcre2\pcre2_pattern_convert_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
+  text.regex\pcre2\pcre2_pattern_convert_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
   ```
 
   **Реализация C:** [pcre2_convert.c:1117 (pcre2_pattern_convert)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_convert.c&lang=ru#line-1117)
@@ -550,12 +550,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_pattern_info_16`](../../docs/core_catalog/bindings/text.lm2#L4332)
+- [`text.regex\pcre2_pattern_info_16`](../../docs/core_catalog/bindings/text.lm2#L4332)
 
   **Форма вызова [`pcre2_pattern_info_16`](../../docs/core_catalog/bindings/text.lm2#L4332):**
 
   ```lm2
-  text\regex\pcre2\pcre2_pattern_info_16(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_pattern_info_16(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [pcre2_pattern_info.c:62 (pcre2_pattern_info)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_pattern_info.c&lang=ru#line-62)
@@ -568,12 +568,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_pattern_info_32`](../../docs/core_catalog/bindings/text.lm2#L4487)
+- [`text.regex\pcre2_pattern_info_32`](../../docs/core_catalog/bindings/text.lm2#L4487)
 
   **Форма вызова [`pcre2_pattern_info_32`](../../docs/core_catalog/bindings/text.lm2#L4487):**
 
   ```lm2
-  text\regex\pcre2\pcre2_pattern_info_32(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_pattern_info_32(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [pcre2_pattern_info.c:62 (pcre2_pattern_info)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_pattern_info.c&lang=ru#line-62)
@@ -586,12 +586,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_pattern_info_8`](../../docs/core_catalog/bindings/text.lm2#L4642)
+- [`text.regex\pcre2_pattern_info_8`](../../docs/core_catalog/bindings/text.lm2#L4642)
 
   **Форма вызова [`pcre2_pattern_info_8`](../../docs/core_catalog/bindings/text.lm2#L4642):**
 
   ```lm2
-  text\regex\pcre2\pcre2_pattern_info_8(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_pattern_info_8(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [pcre2_pattern_info.c:62 (pcre2_pattern_info)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_pattern_info.c&lang=ru#line-62)
@@ -604,12 +604,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_compile_extra_options_16`](../../docs/core_catalog/bindings/text.lm2#L4758)
+- [`text.regex\pcre2_set_compile_extra_options_16`](../../docs/core_catalog/bindings/text.lm2#L4758)
 
   **Форма вызова [`pcre2_set_compile_extra_options_16`](../../docs/core_catalog/bindings/text.lm2#L4758):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_compile_extra_options_16(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_compile_extra_options_16(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_context.c:396 (pcre2_set_compile_extra_options)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-396)
@@ -622,12 +622,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_compile_extra_options_32`](../../docs/core_catalog/bindings/text.lm2#L4844)
+- [`text.regex\pcre2_set_compile_extra_options_32`](../../docs/core_catalog/bindings/text.lm2#L4844)
 
   **Форма вызова [`pcre2_set_compile_extra_options_32`](../../docs/core_catalog/bindings/text.lm2#L4844):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_compile_extra_options_32(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_compile_extra_options_32(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_context.c:396 (pcre2_set_compile_extra_options)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-396)
@@ -640,12 +640,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_compile_extra_options_8`](../../docs/core_catalog/bindings/text.lm2#L4930)
+- [`text.regex\pcre2_set_compile_extra_options_8`](../../docs/core_catalog/bindings/text.lm2#L4930)
 
   **Форма вызова [`pcre2_set_compile_extra_options_8`](../../docs/core_catalog/bindings/text.lm2#L4930):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_compile_extra_options_8(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_compile_extra_options_8(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_context.c:396 (pcre2_set_compile_extra_options)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-396)
@@ -658,12 +658,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_compile_recursion_guard_16`](../../docs/core_catalog/bindings/text.lm2#L4722)
+- [`text.regex\pcre2_set_compile_recursion_guard_16`](../../docs/core_catalog/bindings/text.lm2#L4722)
 
   **Форма вызова [`pcre2_set_compile_recursion_guard_16`](../../docs/core_catalog/bindings/text.lm2#L4722):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_compile_recursion_guard_16(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_set_compile_recursion_guard_16(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [pcre2_context.c:403 (pcre2_set_compile_recursion_guard)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-403)
@@ -676,12 +676,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_compile_recursion_guard_32`](../../docs/core_catalog/bindings/text.lm2#L4808)
+- [`text.regex\pcre2_set_compile_recursion_guard_32`](../../docs/core_catalog/bindings/text.lm2#L4808)
 
   **Форма вызова [`pcre2_set_compile_recursion_guard_32`](../../docs/core_catalog/bindings/text.lm2#L4808):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_compile_recursion_guard_32(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_set_compile_recursion_guard_32(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [pcre2_context.c:403 (pcre2_set_compile_recursion_guard)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-403)
@@ -694,12 +694,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_compile_recursion_guard_8`](../../docs/core_catalog/bindings/text.lm2#L4894)
+- [`text.regex\pcre2_set_compile_recursion_guard_8`](../../docs/core_catalog/bindings/text.lm2#L4894)
 
   **Форма вызова [`pcre2_set_compile_recursion_guard_8`](../../docs/core_catalog/bindings/text.lm2#L4894):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_compile_recursion_guard_8(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_set_compile_recursion_guard_8(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [pcre2_context.c:403 (pcre2_set_compile_recursion_guard)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-403)
@@ -712,12 +712,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_max_pattern_compiled_length_16`](../../docs/core_catalog/bindings/text.lm2#L4734)
+- [`text.regex\pcre2_set_max_pattern_compiled_length_16`](../../docs/core_catalog/bindings/text.lm2#L4734)
 
   **Форма вызова [`pcre2_set_max_pattern_compiled_length_16`](../../docs/core_catalog/bindings/text.lm2#L4734):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_max_pattern_compiled_length_16(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_max_pattern_compiled_length_16(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_context.c:356 (pcre2_set_max_pattern_compiled_length)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-356)
@@ -730,12 +730,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_max_pattern_compiled_length_32`](../../docs/core_catalog/bindings/text.lm2#L4820)
+- [`text.regex\pcre2_set_max_pattern_compiled_length_32`](../../docs/core_catalog/bindings/text.lm2#L4820)
 
   **Форма вызова [`pcre2_set_max_pattern_compiled_length_32`](../../docs/core_catalog/bindings/text.lm2#L4820):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_max_pattern_compiled_length_32(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_max_pattern_compiled_length_32(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_context.c:356 (pcre2_set_max_pattern_compiled_length)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-356)
@@ -748,12 +748,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_max_pattern_compiled_length_8`](../../docs/core_catalog/bindings/text.lm2#L4906)
+- [`text.regex\pcre2_set_max_pattern_compiled_length_8`](../../docs/core_catalog/bindings/text.lm2#L4906)
 
   **Форма вызова [`pcre2_set_max_pattern_compiled_length_8`](../../docs/core_catalog/bindings/text.lm2#L4906):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_max_pattern_compiled_length_8(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_max_pattern_compiled_length_8(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_context.c:356 (pcre2_set_max_pattern_compiled_length)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-356)
@@ -766,12 +766,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_max_pattern_length_16`](../../docs/core_catalog/bindings/text.lm2#L4740)
+- [`text.regex\pcre2_set_max_pattern_length_16`](../../docs/core_catalog/bindings/text.lm2#L4740)
 
   **Форма вызова [`pcre2_set_max_pattern_length_16`](../../docs/core_catalog/bindings/text.lm2#L4740):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_max_pattern_length_16(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_max_pattern_length_16(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_context.c:349 (pcre2_set_max_pattern_length)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-349)
@@ -784,12 +784,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_max_pattern_length_32`](../../docs/core_catalog/bindings/text.lm2#L4826)
+- [`text.regex\pcre2_set_max_pattern_length_32`](../../docs/core_catalog/bindings/text.lm2#L4826)
 
   **Форма вызова [`pcre2_set_max_pattern_length_32`](../../docs/core_catalog/bindings/text.lm2#L4826):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_max_pattern_length_32(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_max_pattern_length_32(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_context.c:349 (pcre2_set_max_pattern_length)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-349)
@@ -802,12 +802,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_max_pattern_length_8`](../../docs/core_catalog/bindings/text.lm2#L4912)
+- [`text.regex\pcre2_set_max_pattern_length_8`](../../docs/core_catalog/bindings/text.lm2#L4912)
 
   **Форма вызова [`pcre2_set_max_pattern_length_8`](../../docs/core_catalog/bindings/text.lm2#L4912):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_max_pattern_length_8(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_max_pattern_length_8(input_arg1 input_arg2)
   ```
 
   <a id="worked-capi_fe4106436edcfb85"></a>
@@ -817,7 +817,7 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   ```lm2
   int:
-      observed := text\regex\pcre2\pcre2_set_max_pattern_length_8(inputPcre2CompileContext81 inputSizeT2)
+      observed := text.regex\pcre2\pcre2_set_max_pattern_length_8(inputPcre2CompileContext81 inputSizeT2)
       matches := observed = expected
   ```
 
@@ -833,12 +833,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_newline_16`](../../docs/core_catalog/bindings/text.lm2#L4770)
+- [`text.regex\pcre2_set_newline_16`](../../docs/core_catalog/bindings/text.lm2#L4770)
 
   **Форма вызова [`pcre2_set_newline_16`](../../docs/core_catalog/bindings/text.lm2#L4770):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_newline_16(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_newline_16(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_context.c:363 (pcre2_set_newline)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-363)
@@ -851,12 +851,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_newline_32`](../../docs/core_catalog/bindings/text.lm2#L4856)
+- [`text.regex\pcre2_set_newline_32`](../../docs/core_catalog/bindings/text.lm2#L4856)
 
   **Форма вызова [`pcre2_set_newline_32`](../../docs/core_catalog/bindings/text.lm2#L4856):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_newline_32(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_newline_32(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_context.c:363 (pcre2_set_newline)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-363)
@@ -869,12 +869,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_newline_8`](../../docs/core_catalog/bindings/text.lm2#L4942)
+- [`text.regex\pcre2_set_newline_8`](../../docs/core_catalog/bindings/text.lm2#L4942)
 
   **Форма вызова [`pcre2_set_newline_8`](../../docs/core_catalog/bindings/text.lm2#L4942):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_newline_8(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_newline_8(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_context.c:363 (pcre2_set_newline)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-363)
@@ -898,12 +898,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 | --- | --- |
 | `arg1`, `arg2` | У match_context_create arg1 — general context, у copy/free — match context. Set_match_limit получает match context в arg1 и предел шагов поиска в arg2. |
 
-- [`text\regex\pcre2_match_context_copy_16`](../../docs/core_catalog/bindings/text.lm2#L6416)
+- [`text.regex\pcre2_match_context_copy_16`](../../docs/core_catalog/bindings/text.lm2#L6416)
 
   **Форма вызова [`pcre2_match_context_copy_16`](../../docs/core_catalog/bindings/text.lm2#L6416):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_context_copy_16(input_arg1)
+  text.regex\pcre2\pcre2_match_context_copy_16(input_arg1)
   ```
 
   **Реализация C:** [pcre2_context.c:255 (pcre2_match_context_copy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-255)
@@ -916,12 +916,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_match_context_copy_32`](../../docs/core_catalog/bindings/text.lm2#L6434)
+- [`text.regex\pcre2_match_context_copy_32`](../../docs/core_catalog/bindings/text.lm2#L6434)
 
   **Форма вызова [`pcre2_match_context_copy_32`](../../docs/core_catalog/bindings/text.lm2#L6434):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_context_copy_32(input_arg1)
+  text.regex\pcre2\pcre2_match_context_copy_32(input_arg1)
   ```
 
   **Реализация C:** [pcre2_context.c:255 (pcre2_match_context_copy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-255)
@@ -934,12 +934,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_match_context_copy_8`](../../docs/core_catalog/bindings/text.lm2#L6452)
+- [`text.regex\pcre2_match_context_copy_8`](../../docs/core_catalog/bindings/text.lm2#L6452)
 
   **Форма вызова [`pcre2_match_context_copy_8`](../../docs/core_catalog/bindings/text.lm2#L6452):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_context_copy_8(input_arg1)
+  text.regex\pcre2\pcre2_match_context_copy_8(input_arg1)
   ```
 
   **Реализация C:** [pcre2_context.c:255 (pcre2_match_context_copy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-255)
@@ -952,12 +952,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_match_context_create_16`](../../docs/core_catalog/bindings/text.lm2#L6248)
+- [`text.regex\pcre2_match_context_create_16`](../../docs/core_catalog/bindings/text.lm2#L6248)
 
   **Форма вызова [`pcre2_match_context_create_16`](../../docs/core_catalog/bindings/text.lm2#L6248):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_context_create_16(input_arg1)
+  text.regex\pcre2\pcre2_match_context_create_16(input_arg1)
   ```
 
   **Реализация C:** [pcre2_context.c:184 (pcre2_match_context_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-184)
@@ -970,12 +970,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_match_context_create_32`](../../docs/core_catalog/bindings/text.lm2#L6307)
+- [`text.regex\pcre2_match_context_create_32`](../../docs/core_catalog/bindings/text.lm2#L6307)
 
   **Форма вызова [`pcre2_match_context_create_32`](../../docs/core_catalog/bindings/text.lm2#L6307):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_context_create_32(input_arg1)
+  text.regex\pcre2\pcre2_match_context_create_32(input_arg1)
   ```
 
   **Реализация C:** [pcre2_context.c:184 (pcre2_match_context_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-184)
@@ -988,12 +988,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_match_context_create_8`](../../docs/core_catalog/bindings/text.lm2#L6366)
+- [`text.regex\pcre2_match_context_create_8`](../../docs/core_catalog/bindings/text.lm2#L6366)
 
   **Форма вызова [`pcre2_match_context_create_8`](../../docs/core_catalog/bindings/text.lm2#L6366):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_context_create_8(input_arg1)
+  text.regex\pcre2\pcre2_match_context_create_8(input_arg1)
   ```
 
   **Реализация C:** [pcre2_context.c:184 (pcre2_match_context_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-184)
@@ -1006,12 +1006,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_match_context_free_16`](../../docs/core_catalog/bindings/text.lm2#L6424)
+- [`text.regex\pcre2_match_context_free_16`](../../docs/core_catalog/bindings/text.lm2#L6424)
 
   **Форма вызова [`pcre2_match_context_free_16`](../../docs/core_catalog/bindings/text.lm2#L6424):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_context_free_16(input_arg1)
+  text.regex\pcre2\pcre2_match_context_free_16(input_arg1)
   ```
 
   **Реализация C:** [pcre2_context.c:299 (pcre2_match_context_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-299)
@@ -1024,12 +1024,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_match_context_free_32`](../../docs/core_catalog/bindings/text.lm2#L6442)
+- [`text.regex\pcre2_match_context_free_32`](../../docs/core_catalog/bindings/text.lm2#L6442)
 
   **Форма вызова [`pcre2_match_context_free_32`](../../docs/core_catalog/bindings/text.lm2#L6442):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_context_free_32(input_arg1)
+  text.regex\pcre2\pcre2_match_context_free_32(input_arg1)
   ```
 
   **Реализация C:** [pcre2_context.c:299 (pcre2_match_context_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-299)
@@ -1042,12 +1042,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_match_context_free_8`](../../docs/core_catalog/bindings/text.lm2#L6460)
+- [`text.regex\pcre2_match_context_free_8`](../../docs/core_catalog/bindings/text.lm2#L6460)
 
   **Форма вызова [`pcre2_match_context_free_8`](../../docs/core_catalog/bindings/text.lm2#L6460):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_context_free_8(input_arg1)
+  text.regex\pcre2\pcre2_match_context_free_8(input_arg1)
   ```
 
   **Реализация C:** [pcre2_context.c:299 (pcre2_match_context_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-299)
@@ -1060,12 +1060,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_match_limit_16`](../../docs/core_catalog/bindings/text.lm2#L5157)
+- [`text.regex\pcre2_set_match_limit_16`](../../docs/core_catalog/bindings/text.lm2#L5157)
 
   **Форма вызова [`pcre2_set_match_limit_16`](../../docs/core_catalog/bindings/text.lm2#L5157):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_match_limit_16(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_match_limit_16(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_context.c:484 (pcre2_set_match_limit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-484)
@@ -1078,12 +1078,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_match_limit_32`](../../docs/core_catalog/bindings/text.lm2#L5273)
+- [`text.regex\pcre2_set_match_limit_32`](../../docs/core_catalog/bindings/text.lm2#L5273)
 
   **Форма вызова [`pcre2_set_match_limit_32`](../../docs/core_catalog/bindings/text.lm2#L5273):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_match_limit_32(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_match_limit_32(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_context.c:484 (pcre2_set_match_limit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-484)
@@ -1096,12 +1096,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_match_limit_8`](../../docs/core_catalog/bindings/text.lm2#L5389)
+- [`text.regex\pcre2_set_match_limit_8`](../../docs/core_catalog/bindings/text.lm2#L5389)
 
   **Форма вызова [`pcre2_set_match_limit_8`](../../docs/core_catalog/bindings/text.lm2#L5389):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_match_limit_8(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_match_limit_8(input_arg1 input_arg2)
   ```
 
   <a id="worked-capi_dafba33fdb91c090"></a>
@@ -1111,7 +1111,7 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   ```lm2
   int:
-      observed := text\regex\pcre2\pcre2_set_match_limit_8(inputPcre2MatchContext81 inputUint32T2)
+      observed := text.regex\pcre2\pcre2_set_match_limit_8(inputPcre2MatchContext81 inputUint32T2)
       matches := observed = expected
   ```
 
@@ -1133,12 +1133,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 | --- | --- |
 | `arg1`, `arg2` | У match_data_create arg1 — число пар смещений, arg2 — general context. Free и запросы размера принимают match data в arg1. |
 
-- [`text\regex\pcre2_get_match_data_heapframes_size_16`](../../docs/core_catalog/bindings/text.lm2#L6488)
+- [`text.regex\pcre2_get_match_data_heapframes_size_16`](../../docs/core_catalog/bindings/text.lm2#L6488)
 
   **Форма вызова [`pcre2_get_match_data_heapframes_size_16`](../../docs/core_catalog/bindings/text.lm2#L6488):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_match_data_heapframes_size_16(input_arg1)
+  text.regex\pcre2\pcre2_get_match_data_heapframes_size_16(input_arg1)
   ```
 
   **Реализация C:** [pcre2_match_data.c:179 (pcre2_get_match_data_heapframes_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=ru#line-179)
@@ -1151,12 +1151,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_get_match_data_heapframes_size_32`](../../docs/core_catalog/bindings/text.lm2#L6543)
+- [`text.regex\pcre2_get_match_data_heapframes_size_32`](../../docs/core_catalog/bindings/text.lm2#L6543)
 
   **Форма вызова [`pcre2_get_match_data_heapframes_size_32`](../../docs/core_catalog/bindings/text.lm2#L6543):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_match_data_heapframes_size_32(input_arg1)
+  text.regex\pcre2\pcre2_get_match_data_heapframes_size_32(input_arg1)
   ```
 
   **Реализация C:** [pcre2_match_data.c:179 (pcre2_get_match_data_heapframes_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=ru#line-179)
@@ -1169,12 +1169,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_get_match_data_heapframes_size_8`](../../docs/core_catalog/bindings/text.lm2#L6598)
+- [`text.regex\pcre2_get_match_data_heapframes_size_8`](../../docs/core_catalog/bindings/text.lm2#L6598)
 
   **Форма вызова [`pcre2_get_match_data_heapframes_size_8`](../../docs/core_catalog/bindings/text.lm2#L6598):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_match_data_heapframes_size_8(input_arg1)
+  text.regex\pcre2\pcre2_get_match_data_heapframes_size_8(input_arg1)
   ```
 
   **Реализация C:** [pcre2_match_data.c:179 (pcre2_get_match_data_heapframes_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=ru#line-179)
@@ -1187,12 +1187,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_get_match_data_size_16`](../../docs/core_catalog/bindings/text.lm2#L6493)
+- [`text.regex\pcre2_get_match_data_size_16`](../../docs/core_catalog/bindings/text.lm2#L6493)
 
   **Форма вызова [`pcre2_get_match_data_size_16`](../../docs/core_catalog/bindings/text.lm2#L6493):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_match_data_size_16(input_arg1)
+  text.regex\pcre2\pcre2_get_match_data_size_16(input_arg1)
   ```
 
   **Реализация C:** [pcre2_match_data.c:166 (pcre2_get_match_data_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=ru#line-166)
@@ -1205,12 +1205,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_get_match_data_size_32`](../../docs/core_catalog/bindings/text.lm2#L6548)
+- [`text.regex\pcre2_get_match_data_size_32`](../../docs/core_catalog/bindings/text.lm2#L6548)
 
   **Форма вызова [`pcre2_get_match_data_size_32`](../../docs/core_catalog/bindings/text.lm2#L6548):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_match_data_size_32(input_arg1)
+  text.regex\pcre2\pcre2_get_match_data_size_32(input_arg1)
   ```
 
   **Реализация C:** [pcre2_match_data.c:166 (pcre2_get_match_data_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=ru#line-166)
@@ -1223,12 +1223,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_get_match_data_size_8`](../../docs/core_catalog/bindings/text.lm2#L6603)
+- [`text.regex\pcre2_get_match_data_size_8`](../../docs/core_catalog/bindings/text.lm2#L6603)
 
   **Форма вызова [`pcre2_get_match_data_size_8`](../../docs/core_catalog/bindings/text.lm2#L6603):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_match_data_size_8(input_arg1)
+  text.regex\pcre2\pcre2_get_match_data_size_8(input_arg1)
   ```
 
   <a id="worked-capi_007a864eb88ddccb"></a>
@@ -1237,7 +1237,7 @@ PCRE2 сначала компилирует шаблон с выбранными
   Сравним результат `pcre2_get_match_data_size_8` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :size_t text\regex\pcre2\pcre2_get_match_data_size_8(inputPcre2MatchData81)
+  measured :size_t text.regex\pcre2\pcre2_get_match_data_size_8(inputPcre2MatchData81)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -1253,12 +1253,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_match_data_create_16`](../../docs/core_catalog/bindings/text.lm2#L5950)
+- [`text.regex\pcre2_match_data_create_16`](../../docs/core_catalog/bindings/text.lm2#L5950)
 
   **Форма вызова [`pcre2_match_data_create_16`](../../docs/core_catalog/bindings/text.lm2#L5950):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_data_create_16(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_match_data_create_16(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_match_data.c:54 (pcre2_match_data_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=ru#line-54)
@@ -1271,12 +1271,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_match_data_create_32`](../../docs/core_catalog/bindings/text.lm2#L5962)
+- [`text.regex\pcre2_match_data_create_32`](../../docs/core_catalog/bindings/text.lm2#L5962)
 
   **Форма вызова [`pcre2_match_data_create_32`](../../docs/core_catalog/bindings/text.lm2#L5962):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_data_create_32(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_match_data_create_32(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_match_data.c:54 (pcre2_match_data_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=ru#line-54)
@@ -1289,12 +1289,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_match_data_create_8`](../../docs/core_catalog/bindings/text.lm2#L5974)
+- [`text.regex\pcre2_match_data_create_8`](../../docs/core_catalog/bindings/text.lm2#L5974)
 
   **Форма вызова [`pcre2_match_data_create_8`](../../docs/core_catalog/bindings/text.lm2#L5974):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_data_create_8(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_match_data_create_8(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_match_data.c:54 (pcre2_match_data_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=ru#line-54)
@@ -1307,12 +1307,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_match_data_free_16`](../../docs/core_catalog/bindings/text.lm2#L6515)
+- [`text.regex\pcre2_match_data_free_16`](../../docs/core_catalog/bindings/text.lm2#L6515)
 
   **Форма вызова [`pcre2_match_data_free_16`](../../docs/core_catalog/bindings/text.lm2#L6515):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_data_free_16(input_arg1)
+  text.regex\pcre2\pcre2_match_data_free_16(input_arg1)
   ```
 
   **Реализация C:** [pcre2_match_data.c:97 (pcre2_match_data_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=ru#line-97)
@@ -1325,12 +1325,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_match_data_free_32`](../../docs/core_catalog/bindings/text.lm2#L6570)
+- [`text.regex\pcre2_match_data_free_32`](../../docs/core_catalog/bindings/text.lm2#L6570)
 
   **Форма вызова [`pcre2_match_data_free_32`](../../docs/core_catalog/bindings/text.lm2#L6570):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_data_free_32(input_arg1)
+  text.regex\pcre2\pcre2_match_data_free_32(input_arg1)
   ```
 
   **Реализация C:** [pcre2_match_data.c:97 (pcre2_match_data_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=ru#line-97)
@@ -1343,12 +1343,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_match_data_free_8`](../../docs/core_catalog/bindings/text.lm2#L6625)
+- [`text.regex\pcre2_match_data_free_8`](../../docs/core_catalog/bindings/text.lm2#L6625)
 
   **Форма вызова [`pcre2_match_data_free_8`](../../docs/core_catalog/bindings/text.lm2#L6625):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_data_free_8(input_arg1)
+  text.regex\pcre2\pcre2_match_data_free_8(input_arg1)
   ```
 
   **Реализация C:** [pcre2_match_data.c:97 (pcre2_match_data_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=ru#line-97)
@@ -1368,12 +1368,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 | `arg1`, `arg2`, `arg3`, `arg4`, `arg5` | В pcre2_match/dfa_match/jit_match: скомпилированный code, входная строка, её длина, начальная позиция и флаги поиска. Длина/позиция измеряются в кодовых единицах. |
 | `arg6`, `arg7`, `arg8`, `arg9` | Arg6 — match data для результата, arg7 — match context. У dfa_match arg8/arg9 дополнительно задают целочисленный рабочий массив и его число элементов. |
 
-- [`text\regex\pcre2_dfa_match_16`](../../docs/core_catalog/bindings/text.lm2#L4229)
+- [`text.regex\pcre2_dfa_match_16`](../../docs/core_catalog/bindings/text.lm2#L4229)
 
   **Форма вызова [`pcre2_dfa_match_16`](../../docs/core_catalog/bindings/text.lm2#L4229):**
 
   ```lm2
-  text\regex\pcre2\pcre2_dfa_match_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9)
+  text.regex\pcre2\pcre2_dfa_match_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9)
   ```
 
   **Реализация C:** [pcre2_dfa_match.c:3370 (pcre2_dfa_match)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_dfa_match.c&lang=ru#line-3370)
@@ -1386,12 +1386,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_dfa_match_32`](../../docs/core_catalog/bindings/text.lm2#L4384)
+- [`text.regex\pcre2_dfa_match_32`](../../docs/core_catalog/bindings/text.lm2#L4384)
 
   **Форма вызова [`pcre2_dfa_match_32`](../../docs/core_catalog/bindings/text.lm2#L4384):**
 
   ```lm2
-  text\regex\pcre2\pcre2_dfa_match_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9)
+  text.regex\pcre2\pcre2_dfa_match_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9)
   ```
 
   **Реализация C:** [pcre2_dfa_match.c:3370 (pcre2_dfa_match)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_dfa_match.c&lang=ru#line-3370)
@@ -1404,12 +1404,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_dfa_match_8`](../../docs/core_catalog/bindings/text.lm2#L4539)
+- [`text.regex\pcre2_dfa_match_8`](../../docs/core_catalog/bindings/text.lm2#L4539)
 
   **Форма вызова [`pcre2_dfa_match_8`](../../docs/core_catalog/bindings/text.lm2#L4539):**
 
   ```lm2
-  text\regex\pcre2\pcre2_dfa_match_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9)
+  text.regex\pcre2\pcre2_dfa_match_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9)
   ```
 
   **Реализация C:** [pcre2_dfa_match.c:3370 (pcre2_dfa_match)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_dfa_match.c&lang=ru#line-3370)
@@ -1422,12 +1422,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_jit_match_16`](../../docs/core_catalog/bindings/text.lm2#L4280)
+- [`text.regex\pcre2_jit_match_16`](../../docs/core_catalog/bindings/text.lm2#L4280)
 
   **Форма вызова [`pcre2_jit_match_16`](../../docs/core_catalog/bindings/text.lm2#L4280):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_match_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
+  text.regex\pcre2\pcre2_jit_match_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
   ```
 
   Источник: [pcre2.h.in:1026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.in&lang=ru#line-1026) · [LMX adapter: text.lm2:4264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-4264) · [pcre2_jit_match_inc.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_jit_match_inc.h&lang=ru#line-91) · [LMX adapter: text.lm2:4264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-4264)
@@ -1438,12 +1438,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_jit_match_32`](../../docs/core_catalog/bindings/text.lm2#L4405)
+- [`text.regex\pcre2_jit_match_32`](../../docs/core_catalog/bindings/text.lm2#L4405)
 
   **Форма вызова [`pcre2_jit_match_32`](../../docs/core_catalog/bindings/text.lm2#L4405):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_match_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
+  text.regex\pcre2\pcre2_jit_match_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
   ```
 
   Источник: [pcre2.h.in:1030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.in&lang=ru#line-1030) · [LMX adapter: text.lm2:4389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-4389) · [pcre2_jit_match_inc.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_jit_match_inc.h&lang=ru#line-91) · [LMX adapter: text.lm2:4389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-4389)
@@ -1454,12 +1454,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_jit_match_8`](../../docs/core_catalog/bindings/text.lm2#L4590)
+- [`text.regex\pcre2_jit_match_8`](../../docs/core_catalog/bindings/text.lm2#L4590)
 
   **Форма вызова [`pcre2_jit_match_8`](../../docs/core_catalog/bindings/text.lm2#L4590):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_match_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
+  text.regex\pcre2\pcre2_jit_match_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
   ```
 
   Источник: [pcre2.h.in:1022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.in&lang=ru#line-1022) · [LMX adapter: text.lm2:4574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-4574) · [pcre2_jit_match_inc.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_jit_match_inc.h&lang=ru#line-91) · [LMX adapter: text.lm2:4574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-4574)
@@ -1470,12 +1470,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_match_16`](../../docs/core_catalog/bindings/text.lm2#L4291)
+- [`text.regex\pcre2_match_16`](../../docs/core_catalog/bindings/text.lm2#L4291)
 
   **Форма вызова [`pcre2_match_16`](../../docs/core_catalog/bindings/text.lm2#L4291):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
+  text.regex\pcre2\pcre2_match_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
   ```
 
   **Реализация C:** [pcre2_match.c:6973 (pcre2_match)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match.c&lang=ru#line-6973)
@@ -1488,12 +1488,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_match_32`](../../docs/core_catalog/bindings/text.lm2#L4416)
+- [`text.regex\pcre2_match_32`](../../docs/core_catalog/bindings/text.lm2#L4416)
 
   **Форма вызова [`pcre2_match_32`](../../docs/core_catalog/bindings/text.lm2#L4416):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
+  text.regex\pcre2\pcre2_match_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
   ```
 
   **Реализация C:** [pcre2_match.c:6973 (pcre2_match)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match.c&lang=ru#line-6973)
@@ -1506,12 +1506,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_match_8`](../../docs/core_catalog/bindings/text.lm2#L4601)
+- [`text.regex\pcre2_match_8`](../../docs/core_catalog/bindings/text.lm2#L4601)
 
   **Форма вызова [`pcre2_match_8`](../../docs/core_catalog/bindings/text.lm2#L4601):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
+  text.regex\pcre2\pcre2_match_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
   ```
 
   **Реализация C:** [pcre2_match.c:6973 (pcre2_match)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match.c&lang=ru#line-6973)
@@ -1524,12 +1524,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_next_match_16`](../../docs/core_catalog/bindings/text.lm2#L5469)
+- [`text.regex\pcre2_next_match_16`](../../docs/core_catalog/bindings/text.lm2#L5469)
 
   **Форма вызова [`pcre2_next_match_16`](../../docs/core_catalog/bindings/text.lm2#L5469):**
 
   ```lm2
-  text\regex\pcre2\pcre2_next_match_16(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_next_match_16(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [pcre2_match_next.c:97 (pcre2_next_match)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_next.c&lang=ru#line-97)
@@ -1542,12 +1542,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_next_match_32`](../../docs/core_catalog/bindings/text.lm2#L5589)
+- [`text.regex\pcre2_next_match_32`](../../docs/core_catalog/bindings/text.lm2#L5589)
 
   **Форма вызова [`pcre2_next_match_32`](../../docs/core_catalog/bindings/text.lm2#L5589):**
 
   ```lm2
-  text\regex\pcre2\pcre2_next_match_32(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_next_match_32(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [pcre2_match_next.c:97 (pcre2_next_match)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_next.c&lang=ru#line-97)
@@ -1560,12 +1560,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_next_match_8`](../../docs/core_catalog/bindings/text.lm2#L5709)
+- [`text.regex\pcre2_next_match_8`](../../docs/core_catalog/bindings/text.lm2#L5709)
 
   **Форма вызова [`pcre2_next_match_8`](../../docs/core_catalog/bindings/text.lm2#L5709):**
 
   ```lm2
-  text\regex\pcre2\pcre2_next_match_8(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_next_match_8(input_arg1 input_arg2 input_arg3)
   ```
 
   <a id="worked-capi_973b8559d04fec29"></a>
@@ -1575,7 +1575,7 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   ```lm2
   int:
-      observed := text\regex\pcre2\pcre2_next_match_8(inputPcre2MatchData81 inputSizeT2 inputUint32T3)
+      observed := text.regex\pcre2\pcre2_next_match_8(inputPcre2MatchData81 inputSizeT2 inputUint32T3)
       matches := observed = expected
   ```
 
@@ -1591,12 +1591,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_regexec`](../../docs/core_catalog/bindings/text.lm2#L4660)
+- [`text.regex\pcre2_regexec`](../../docs/core_catalog/bindings/text.lm2#L4660)
 
   **Форма вызова [`pcre2_regexec`](../../docs/core_catalog/bindings/text.lm2#L4660):**
 
   ```lm2
-  text\regex\pcre2\pcre2_regexec(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+  text.regex\pcre2\pcre2_regexec(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   **Реализация C:** [pcre2posix.c:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2posix.c&lang=ru#line-355)
@@ -1615,12 +1615,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 | --- | --- |
 | `arg1`, `arg2`, `arg3`, `arg4` | У substring_*_byname arg1 — match data, arg2 — имя группы; copy/get возвращают текст через arg3 и длину через arg4. Nametable_scan использует code и имя, затем возвращает границы записей таблицы. |
 
-- [`text\regex\pcre2_substring_copy_byname_16`](../../docs/core_catalog/bindings/text.lm2#L5411)
+- [`text.regex\pcre2_substring_copy_byname_16`](../../docs/core_catalog/bindings/text.lm2#L5411)
 
   **Форма вызова [`pcre2_substring_copy_byname_16`](../../docs/core_catalog/bindings/text.lm2#L5411):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_copy_byname_16(input_arg1 input_arg2 input_arg3 input_arg4)
+  text.regex\pcre2\pcre2_substring_copy_byname_16(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация C:** [pcre2_substring.c:69 (pcre2_substring_copy_byname)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=ru#line-69)
@@ -1633,12 +1633,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_substring_copy_byname_32`](../../docs/core_catalog/bindings/text.lm2#L5531)
+- [`text.regex\pcre2_substring_copy_byname_32`](../../docs/core_catalog/bindings/text.lm2#L5531)
 
   **Форма вызова [`pcre2_substring_copy_byname_32`](../../docs/core_catalog/bindings/text.lm2#L5531):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_copy_byname_32(input_arg1 input_arg2 input_arg3 input_arg4)
+  text.regex\pcre2\pcre2_substring_copy_byname_32(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация C:** [pcre2_substring.c:69 (pcre2_substring_copy_byname)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=ru#line-69)
@@ -1651,12 +1651,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_substring_copy_byname_8`](../../docs/core_catalog/bindings/text.lm2#L5651)
+- [`text.regex\pcre2_substring_copy_byname_8`](../../docs/core_catalog/bindings/text.lm2#L5651)
 
   **Форма вызова [`pcre2_substring_copy_byname_8`](../../docs/core_catalog/bindings/text.lm2#L5651):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_copy_byname_8(input_arg1 input_arg2 input_arg3 input_arg4)
+  text.regex\pcre2\pcre2_substring_copy_byname_8(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация C:** [pcre2_substring.c:69 (pcre2_substring_copy_byname)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=ru#line-69)
@@ -1669,12 +1669,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_substring_get_byname_16`](../../docs/core_catalog/bindings/text.lm2#L5427)
+- [`text.regex\pcre2_substring_get_byname_16`](../../docs/core_catalog/bindings/text.lm2#L5427)
 
   **Форма вызова [`pcre2_substring_get_byname_16`](../../docs/core_catalog/bindings/text.lm2#L5427):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_get_byname_16(input_arg1 input_arg2 input_arg3 input_arg4)
+  text.regex\pcre2\pcre2_substring_get_byname_16(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация C:** [pcre2_substring.c:157 (pcre2_substring_get_byname)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=ru#line-157)
@@ -1687,12 +1687,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_substring_get_byname_32`](../../docs/core_catalog/bindings/text.lm2#L5547)
+- [`text.regex\pcre2_substring_get_byname_32`](../../docs/core_catalog/bindings/text.lm2#L5547)
 
   **Форма вызова [`pcre2_substring_get_byname_32`](../../docs/core_catalog/bindings/text.lm2#L5547):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_get_byname_32(input_arg1 input_arg2 input_arg3 input_arg4)
+  text.regex\pcre2\pcre2_substring_get_byname_32(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация C:** [pcre2_substring.c:157 (pcre2_substring_get_byname)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=ru#line-157)
@@ -1705,12 +1705,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_substring_get_byname_8`](../../docs/core_catalog/bindings/text.lm2#L5667)
+- [`text.regex\pcre2_substring_get_byname_8`](../../docs/core_catalog/bindings/text.lm2#L5667)
 
   **Форма вызова [`pcre2_substring_get_byname_8`](../../docs/core_catalog/bindings/text.lm2#L5667):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_get_byname_8(input_arg1 input_arg2 input_arg3 input_arg4)
+  text.regex\pcre2\pcre2_substring_get_byname_8(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация C:** [pcre2_substring.c:157 (pcre2_substring_get_byname)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=ru#line-157)
@@ -1723,12 +1723,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_substring_length_byname_16`](../../docs/core_catalog/bindings/text.lm2#L5441)
+- [`text.regex\pcre2_substring_length_byname_16`](../../docs/core_catalog/bindings/text.lm2#L5441)
 
   **Форма вызова [`pcre2_substring_length_byname_16`](../../docs/core_catalog/bindings/text.lm2#L5441):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_length_byname_16(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_substring_length_byname_16(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [pcre2_substring.c:265 (pcre2_substring_length_byname)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=ru#line-265)
@@ -1741,12 +1741,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_substring_length_byname_32`](../../docs/core_catalog/bindings/text.lm2#L5561)
+- [`text.regex\pcre2_substring_length_byname_32`](../../docs/core_catalog/bindings/text.lm2#L5561)
 
   **Форма вызова [`pcre2_substring_length_byname_32`](../../docs/core_catalog/bindings/text.lm2#L5561):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_length_byname_32(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_substring_length_byname_32(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [pcre2_substring.c:265 (pcre2_substring_length_byname)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=ru#line-265)
@@ -1759,12 +1759,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_substring_length_byname_8`](../../docs/core_catalog/bindings/text.lm2#L5681)
+- [`text.regex\pcre2_substring_length_byname_8`](../../docs/core_catalog/bindings/text.lm2#L5681)
 
   **Форма вызова [`pcre2_substring_length_byname_8`](../../docs/core_catalog/bindings/text.lm2#L5681):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_length_byname_8(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_substring_length_byname_8(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [pcre2_substring.c:265 (pcre2_substring_length_byname)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=ru#line-265)
@@ -1777,12 +1777,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_substring_nametable_scan_16`](../../docs/core_catalog/bindings/text.lm2#L4204)
+- [`text.regex\pcre2_substring_nametable_scan_16`](../../docs/core_catalog/bindings/text.lm2#L4204)
 
   **Форма вызова [`pcre2_substring_nametable_scan_16`](../../docs/core_catalog/bindings/text.lm2#L4204):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_nametable_scan_16(input_arg1 input_arg2 input_arg3 input_arg4)
+  text.regex\pcre2\pcre2_substring_nametable_scan_16(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация C:** [pcre2_substring.c:487 (pcre2_substring_nametable_scan)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=ru#line-487)
@@ -1795,12 +1795,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_substring_nametable_scan_32`](../../docs/core_catalog/bindings/text.lm2#L4359)
+- [`text.regex\pcre2_substring_nametable_scan_32`](../../docs/core_catalog/bindings/text.lm2#L4359)
 
   **Форма вызова [`pcre2_substring_nametable_scan_32`](../../docs/core_catalog/bindings/text.lm2#L4359):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_nametable_scan_32(input_arg1 input_arg2 input_arg3 input_arg4)
+  text.regex\pcre2\pcre2_substring_nametable_scan_32(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация C:** [pcre2_substring.c:487 (pcre2_substring_nametable_scan)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=ru#line-487)
@@ -1813,12 +1813,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_substring_nametable_scan_8`](../../docs/core_catalog/bindings/text.lm2#L4514)
+- [`text.regex\pcre2_substring_nametable_scan_8`](../../docs/core_catalog/bindings/text.lm2#L4514)
 
   **Форма вызова [`pcre2_substring_nametable_scan_8`](../../docs/core_catalog/bindings/text.lm2#L4514):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_nametable_scan_8(input_arg1 input_arg2 input_arg3 input_arg4)
+  text.regex\pcre2\pcre2_substring_nametable_scan_8(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация C:** [pcre2_substring.c:487 (pcre2_substring_nametable_scan)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=ru#line-487)
@@ -1831,12 +1831,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_substring_number_from_name_16`](../../docs/core_catalog/bindings/text.lm2#L4189)
+- [`text.regex\pcre2_substring_number_from_name_16`](../../docs/core_catalog/bindings/text.lm2#L4189)
 
   **Форма вызова [`pcre2_substring_number_from_name_16`](../../docs/core_catalog/bindings/text.lm2#L4189):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_number_from_name_16(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_substring_number_from_name_16(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_substring.c:548 (pcre2_substring_number_from_name)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=ru#line-548)
@@ -1849,12 +1849,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_substring_number_from_name_32`](../../docs/core_catalog/bindings/text.lm2#L4344)
+- [`text.regex\pcre2_substring_number_from_name_32`](../../docs/core_catalog/bindings/text.lm2#L4344)
 
   **Форма вызова [`pcre2_substring_number_from_name_32`](../../docs/core_catalog/bindings/text.lm2#L4344):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_number_from_name_32(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_substring_number_from_name_32(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_substring.c:548 (pcre2_substring_number_from_name)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=ru#line-548)
@@ -1867,12 +1867,12 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_substring_number_from_name_8`](../../docs/core_catalog/bindings/text.lm2#L4499)
+- [`text.regex\pcre2_substring_number_from_name_8`](../../docs/core_catalog/bindings/text.lm2#L4499)
 
   **Форма вызова [`pcre2_substring_number_from_name_8`](../../docs/core_catalog/bindings/text.lm2#L4499):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_number_from_name_8(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_substring_number_from_name_8(input_arg1 input_arg2)
   ```
 
   <a id="worked-capi_5cae0161a2c56c27"></a>
@@ -1882,7 +1882,7 @@ PCRE2 сначала компилирует шаблон с выбранными
 
   ```lm2
   int:
-      groupNumber := text\regex\pcre2\pcre2_substring_number_from_name_8(pattern groupName)
+      groupNumber := text.regex\pcre2\pcre2_substring_number_from_name_8(pattern groupName)
       found := groupNumber > 0
   ```
 
@@ -1909,12 +1909,12 @@ Substitute применяет шаблон и формирует строку з
 | `arg8`, `arg9`, `arg10`, `arg11` | В pcre2_substitute arg8/arg9 — строка замены и её длина, arg10 — выходной буфер, arg11 — его ёмкость на входе и длина результата на выходе, в кодовых единицах. |
 | `arg1`, `arg2`, `arg3` | В set_substitute_* arg1 — match context, arg2 — обработчик замены или регистра, arg3 — передаваемое ему пользовательское состояние. |
 
-- [`text\regex\pcre2_set_substitute_callout_16`](../../docs/core_catalog/bindings/text.lm2#L5106)
+- [`text.regex\pcre2_set_substitute_callout_16`](../../docs/core_catalog/bindings/text.lm2#L5106)
 
   **Форма вызова [`pcre2_set_substitute_callout_16`](../../docs/core_catalog/bindings/text.lm2#L5106):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_substitute_callout_16(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_set_substitute_callout_16(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [pcre2_context.c:456 (pcre2_set_substitute_callout)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-456)
@@ -1927,12 +1927,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_substitute_callout_32`](../../docs/core_catalog/bindings/text.lm2#L5222)
+- [`text.regex\pcre2_set_substitute_callout_32`](../../docs/core_catalog/bindings/text.lm2#L5222)
 
   **Форма вызова [`pcre2_set_substitute_callout_32`](../../docs/core_catalog/bindings/text.lm2#L5222):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_substitute_callout_32(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_set_substitute_callout_32(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [pcre2_context.c:456 (pcre2_set_substitute_callout)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-456)
@@ -1945,12 +1945,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_substitute_callout_8`](../../docs/core_catalog/bindings/text.lm2#L5338)
+- [`text.regex\pcre2_set_substitute_callout_8`](../../docs/core_catalog/bindings/text.lm2#L5338)
 
   **Форма вызова [`pcre2_set_substitute_callout_8`](../../docs/core_catalog/bindings/text.lm2#L5338):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_substitute_callout_8(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_set_substitute_callout_8(input_arg1 input_arg2 input_arg3)
   ```
 
   <a id="worked-capi_b56faff9bfddc8d7"></a>
@@ -1960,7 +1960,7 @@ Substitute применяет шаблон и формирует строку з
 
   ```lm2
   int:
-      observed := text\regex\pcre2\pcre2_set_substitute_callout_8(inputPcre2MatchContext81 inputPcre2SetSubstituteCallout8Arg2Callback2 arg3)
+      observed := text.regex\pcre2\pcre2_set_substitute_callout_8(inputPcre2MatchContext81 inputPcre2SetSubstituteCallout8Arg2Callback2 arg3)
       matches := observed = expected
   ```
 
@@ -1976,12 +1976,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_substitute_case_callout_16`](../../docs/core_catalog/bindings/text.lm2#L5121)
+- [`text.regex\pcre2_set_substitute_case_callout_16`](../../docs/core_catalog/bindings/text.lm2#L5121)
 
   **Форма вызова [`pcre2_set_substitute_case_callout_16`](../../docs/core_catalog/bindings/text.lm2#L5121):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_substitute_case_callout_16(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_set_substitute_case_callout_16(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [pcre2_context.c:466 (pcre2_set_substitute_case_callout)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-466)
@@ -1994,12 +1994,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_substitute_case_callout_32`](../../docs/core_catalog/bindings/text.lm2#L5237)
+- [`text.regex\pcre2_set_substitute_case_callout_32`](../../docs/core_catalog/bindings/text.lm2#L5237)
 
   **Форма вызова [`pcre2_set_substitute_case_callout_32`](../../docs/core_catalog/bindings/text.lm2#L5237):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_substitute_case_callout_32(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_set_substitute_case_callout_32(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [pcre2_context.c:466 (pcre2_set_substitute_case_callout)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-466)
@@ -2012,12 +2012,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_substitute_case_callout_8`](../../docs/core_catalog/bindings/text.lm2#L5353)
+- [`text.regex\pcre2_set_substitute_case_callout_8`](../../docs/core_catalog/bindings/text.lm2#L5353)
 
   **Форма вызова [`pcre2_set_substitute_case_callout_8`](../../docs/core_catalog/bindings/text.lm2#L5353):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_substitute_case_callout_8(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_set_substitute_case_callout_8(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [pcre2_context.c:466 (pcre2_set_substitute_case_callout)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-466)
@@ -2030,12 +2030,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_substitute_16`](../../docs/core_catalog/bindings/text.lm2#L4259)
+- [`text.regex\pcre2_substitute_16`](../../docs/core_catalog/bindings/text.lm2#L4259)
 
   **Форма вызова [`pcre2_substitute_16`](../../docs/core_catalog/bindings/text.lm2#L4259):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substitute_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10 input_arg11)
+  text.regex\pcre2\pcre2_substitute_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10 input_arg11)
   ```
 
   **Реализация C:** [pcre2_substitute.c:743 (pcre2_substitute)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substitute.c&lang=ru#line-743)
@@ -2048,12 +2048,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_substitute_32`](../../docs/core_catalog/bindings/text.lm2#L4446)
+- [`text.regex\pcre2_substitute_32`](../../docs/core_catalog/bindings/text.lm2#L4446)
 
   **Форма вызова [`pcre2_substitute_32`](../../docs/core_catalog/bindings/text.lm2#L4446):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substitute_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10 input_arg11)
+  text.regex\pcre2\pcre2_substitute_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10 input_arg11)
   ```
 
   **Реализация C:** [pcre2_substitute.c:743 (pcre2_substitute)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substitute.c&lang=ru#line-743)
@@ -2066,12 +2066,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_substitute_8`](../../docs/core_catalog/bindings/text.lm2#L4569)
+- [`text.regex\pcre2_substitute_8`](../../docs/core_catalog/bindings/text.lm2#L4569)
 
   **Форма вызова [`pcre2_substitute_8`](../../docs/core_catalog/bindings/text.lm2#L4569):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substitute_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10 input_arg11)
+  text.regex\pcre2\pcre2_substitute_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10 input_arg11)
   ```
 
   **Реализация C:** [pcre2_substitute.c:743 (pcre2_substitute)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substitute.c&lang=ru#line-743)
@@ -2096,12 +2096,12 @@ Substitute применяет шаблон и формирует строку з
 | `arg1`, `arg2`, `arg3`, `arg4`, `arg5` | Serialize_encode получает массив code, их число, места для байтов/размера и general context (arg1–5); decode — массив назначения, число, байты и context (arg1–4). |
 | `arg1` | У code_copy/free arg1 — скомпилированный шаблон; у serialize_free/get_number_of_codes — сериализованные байты. |
 
-- [`text\regex\pcre2_code_copy_16`](../../docs/core_catalog/bindings/text.lm2#L6026)
+- [`text.regex\pcre2_code_copy_16`](../../docs/core_catalog/bindings/text.lm2#L6026)
 
   **Форма вызова [`pcre2_code_copy_16`](../../docs/core_catalog/bindings/text.lm2#L6026):**
 
   ```lm2
-  text\regex\pcre2\pcre2_code_copy_16(input_arg1)
+  text.regex\pcre2\pcre2_code_copy_16(input_arg1)
   ```
 
   **Реализация C:** [pcre2_compile.c:1132 (pcre2_code_copy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_compile.c&lang=ru#line-1132)
@@ -2114,12 +2114,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_code_copy_32`](../../docs/core_catalog/bindings/text.lm2#L6041)
+- [`text.regex\pcre2_code_copy_32`](../../docs/core_catalog/bindings/text.lm2#L6041)
 
   **Форма вызова [`pcre2_code_copy_32`](../../docs/core_catalog/bindings/text.lm2#L6041):**
 
   ```lm2
-  text\regex\pcre2\pcre2_code_copy_32(input_arg1)
+  text.regex\pcre2\pcre2_code_copy_32(input_arg1)
   ```
 
   **Реализация C:** [pcre2_compile.c:1132 (pcre2_code_copy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_compile.c&lang=ru#line-1132)
@@ -2132,12 +2132,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_code_copy_8`](../../docs/core_catalog/bindings/text.lm2#L6056)
+- [`text.regex\pcre2_code_copy_8`](../../docs/core_catalog/bindings/text.lm2#L6056)
 
   **Форма вызова [`pcre2_code_copy_8`](../../docs/core_catalog/bindings/text.lm2#L6056):**
 
   ```lm2
-  text\regex\pcre2\pcre2_code_copy_8(input_arg1)
+  text.regex\pcre2\pcre2_code_copy_8(input_arg1)
   ```
 
   **Реализация C:** [pcre2_compile.c:1132 (pcre2_code_copy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_compile.c&lang=ru#line-1132)
@@ -2150,12 +2150,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_code_copy_with_tables_16`](../../docs/core_catalog/bindings/text.lm2#L6031)
+- [`text.regex\pcre2_code_copy_with_tables_16`](../../docs/core_catalog/bindings/text.lm2#L6031)
 
   **Форма вызова [`pcre2_code_copy_with_tables_16`](../../docs/core_catalog/bindings/text.lm2#L6031):**
 
   ```lm2
-  text\regex\pcre2\pcre2_code_copy_with_tables_16(input_arg1)
+  text.regex\pcre2\pcre2_code_copy_with_tables_16(input_arg1)
   ```
 
   **Реализация C:** [pcre2_compile.c:1166 (pcre2_code_copy_with_tables)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_compile.c&lang=ru#line-1166)
@@ -2168,12 +2168,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_code_copy_with_tables_32`](../../docs/core_catalog/bindings/text.lm2#L6046)
+- [`text.regex\pcre2_code_copy_with_tables_32`](../../docs/core_catalog/bindings/text.lm2#L6046)
 
   **Форма вызова [`pcre2_code_copy_with_tables_32`](../../docs/core_catalog/bindings/text.lm2#L6046):**
 
   ```lm2
-  text\regex\pcre2\pcre2_code_copy_with_tables_32(input_arg1)
+  text.regex\pcre2\pcre2_code_copy_with_tables_32(input_arg1)
   ```
 
   **Реализация C:** [pcre2_compile.c:1166 (pcre2_code_copy_with_tables)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_compile.c&lang=ru#line-1166)
@@ -2186,12 +2186,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_code_copy_with_tables_8`](../../docs/core_catalog/bindings/text.lm2#L6061)
+- [`text.regex\pcre2_code_copy_with_tables_8`](../../docs/core_catalog/bindings/text.lm2#L6061)
 
   **Форма вызова [`pcre2_code_copy_with_tables_8`](../../docs/core_catalog/bindings/text.lm2#L6061):**
 
   ```lm2
-  text\regex\pcre2\pcre2_code_copy_with_tables_8(input_arg1)
+  text.regex\pcre2\pcre2_code_copy_with_tables_8(input_arg1)
   ```
 
   **Реализация C:** [pcre2_compile.c:1166 (pcre2_code_copy_with_tables)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_compile.c&lang=ru#line-1166)
@@ -2204,12 +2204,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_code_free_16`](../../docs/core_catalog/bindings/text.lm2#L6070)
+- [`text.regex\pcre2_code_free_16`](../../docs/core_catalog/bindings/text.lm2#L6070)
 
   **Форма вызова [`pcre2_code_free_16`](../../docs/core_catalog/bindings/text.lm2#L6070):**
 
   ```lm2
-  text\regex\pcre2\pcre2_code_free_16(input_arg1)
+  text.regex\pcre2\pcre2_code_free_16(input_arg1)
   ```
 
   **Реализация C:** [pcre2_compile.c:1201 (pcre2_code_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_compile.c&lang=ru#line-1201)
@@ -2222,12 +2222,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_code_free_32`](../../docs/core_catalog/bindings/text.lm2#L6079)
+- [`text.regex\pcre2_code_free_32`](../../docs/core_catalog/bindings/text.lm2#L6079)
 
   **Форма вызова [`pcre2_code_free_32`](../../docs/core_catalog/bindings/text.lm2#L6079):**
 
   ```lm2
-  text\regex\pcre2\pcre2_code_free_32(input_arg1)
+  text.regex\pcre2\pcre2_code_free_32(input_arg1)
   ```
 
   **Реализация C:** [pcre2_compile.c:1201 (pcre2_code_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_compile.c&lang=ru#line-1201)
@@ -2240,12 +2240,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_code_free_8`](../../docs/core_catalog/bindings/text.lm2#L6088)
+- [`text.regex\pcre2_code_free_8`](../../docs/core_catalog/bindings/text.lm2#L6088)
 
   **Форма вызова [`pcre2_code_free_8`](../../docs/core_catalog/bindings/text.lm2#L6088):**
 
   ```lm2
-  text\regex\pcre2\pcre2_code_free_8(input_arg1)
+  text.regex\pcre2\pcre2_code_free_8(input_arg1)
   ```
 
   **Реализация C:** [pcre2_compile.c:1201 (pcre2_code_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_compile.c&lang=ru#line-1201)
@@ -2258,12 +2258,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_serialize_decode_16`](../../docs/core_catalog/bindings/text.lm2#L5825)
+- [`text.regex\pcre2_serialize_decode_16`](../../docs/core_catalog/bindings/text.lm2#L5825)
 
   **Форма вызова [`pcre2_serialize_decode_16`](../../docs/core_catalog/bindings/text.lm2#L5825):**
 
   ```lm2
-  text\regex\pcre2\pcre2_serialize_decode_16(input_arg1 input_arg2 input_arg3 input_arg4)
+  text.regex\pcre2\pcre2_serialize_decode_16(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация C:** [pcre2_serialize.c:161 (pcre2_serialize_decode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_serialize.c&lang=ru#line-161)
@@ -2276,12 +2276,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_serialize_decode_32`](../../docs/core_catalog/bindings/text.lm2#L5841)
+- [`text.regex\pcre2_serialize_decode_32`](../../docs/core_catalog/bindings/text.lm2#L5841)
 
   **Форма вызова [`pcre2_serialize_decode_32`](../../docs/core_catalog/bindings/text.lm2#L5841):**
 
   ```lm2
-  text\regex\pcre2\pcre2_serialize_decode_32(input_arg1 input_arg2 input_arg3 input_arg4)
+  text.regex\pcre2\pcre2_serialize_decode_32(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация C:** [pcre2_serialize.c:161 (pcre2_serialize_decode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_serialize.c&lang=ru#line-161)
@@ -2294,12 +2294,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_serialize_decode_8`](../../docs/core_catalog/bindings/text.lm2#L5857)
+- [`text.regex\pcre2_serialize_decode_8`](../../docs/core_catalog/bindings/text.lm2#L5857)
 
   **Форма вызова [`pcre2_serialize_decode_8`](../../docs/core_catalog/bindings/text.lm2#L5857):**
 
   ```lm2
-  text\regex\pcre2\pcre2_serialize_decode_8(input_arg1 input_arg2 input_arg3 input_arg4)
+  text.regex\pcre2\pcre2_serialize_decode_8(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация C:** [pcre2_serialize.c:161 (pcre2_serialize_decode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_serialize.c&lang=ru#line-161)
@@ -2312,12 +2312,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_serialize_encode_16`](../../docs/core_catalog/bindings/text.lm2#L5773)
+- [`text.regex\pcre2_serialize_encode_16`](../../docs/core_catalog/bindings/text.lm2#L5773)
 
   **Форма вызова [`pcre2_serialize_encode_16`](../../docs/core_catalog/bindings/text.lm2#L5773):**
 
   ```lm2
-  text\regex\pcre2\pcre2_serialize_encode_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+  text.regex\pcre2\pcre2_serialize_encode_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   **Реализация C:** [pcre2_serialize.c:70 (pcre2_serialize_encode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_serialize.c&lang=ru#line-70)
@@ -2330,12 +2330,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_serialize_encode_32`](../../docs/core_catalog/bindings/text.lm2#L5791)
+- [`text.regex\pcre2_serialize_encode_32`](../../docs/core_catalog/bindings/text.lm2#L5791)
 
   **Форма вызова [`pcre2_serialize_encode_32`](../../docs/core_catalog/bindings/text.lm2#L5791):**
 
   ```lm2
-  text\regex\pcre2\pcre2_serialize_encode_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+  text.regex\pcre2\pcre2_serialize_encode_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   **Реализация C:** [pcre2_serialize.c:70 (pcre2_serialize_encode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_serialize.c&lang=ru#line-70)
@@ -2348,12 +2348,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_serialize_encode_8`](../../docs/core_catalog/bindings/text.lm2#L5809)
+- [`text.regex\pcre2_serialize_encode_8`](../../docs/core_catalog/bindings/text.lm2#L5809)
 
   **Форма вызова [`pcre2_serialize_encode_8`](../../docs/core_catalog/bindings/text.lm2#L5809):**
 
   ```lm2
-  text\regex\pcre2\pcre2_serialize_encode_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+  text.regex\pcre2\pcre2_serialize_encode_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   **Реализация C:** [pcre2_serialize.c:70 (pcre2_serialize_encode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_serialize.c&lang=ru#line-70)
@@ -2366,12 +2366,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_serialize_free_16`](../../docs/core_catalog/bindings/text.lm2#L6673)
+- [`text.regex\pcre2_serialize_free_16`](../../docs/core_catalog/bindings/text.lm2#L6673)
 
   **Форма вызова [`pcre2_serialize_free_16`](../../docs/core_catalog/bindings/text.lm2#L6673):**
 
   ```lm2
-  text\regex\pcre2\pcre2_serialize_free_16(input_arg1)
+  text.regex\pcre2\pcre2_serialize_free_16(input_arg1)
   ```
 
   **Реализация C:** [pcre2_serialize.c:286 (pcre2_serialize_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_serialize.c&lang=ru#line-286)
@@ -2384,12 +2384,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_serialize_free_32`](../../docs/core_catalog/bindings/text.lm2#L6678)
+- [`text.regex\pcre2_serialize_free_32`](../../docs/core_catalog/bindings/text.lm2#L6678)
 
   **Форма вызова [`pcre2_serialize_free_32`](../../docs/core_catalog/bindings/text.lm2#L6678):**
 
   ```lm2
-  text\regex\pcre2\pcre2_serialize_free_32(input_arg1)
+  text.regex\pcre2\pcre2_serialize_free_32(input_arg1)
   ```
 
   **Реализация C:** [pcre2_serialize.c:286 (pcre2_serialize_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_serialize.c&lang=ru#line-286)
@@ -2402,12 +2402,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_serialize_free_8`](../../docs/core_catalog/bindings/text.lm2#L6683)
+- [`text.regex\pcre2_serialize_free_8`](../../docs/core_catalog/bindings/text.lm2#L6683)
 
   **Форма вызова [`pcre2_serialize_free_8`](../../docs/core_catalog/bindings/text.lm2#L6683):**
 
   ```lm2
-  text\regex\pcre2\pcre2_serialize_free_8(input_arg1)
+  text.regex\pcre2\pcre2_serialize_free_8(input_arg1)
   ```
 
   **Реализация C:** [pcre2_serialize.c:286 (pcre2_serialize_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_serialize.c&lang=ru#line-286)
@@ -2420,12 +2420,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_serialize_get_number_of_codes_16`](../../docs/core_catalog/bindings/text.lm2#L3939)
+- [`text.regex\pcre2_serialize_get_number_of_codes_16`](../../docs/core_catalog/bindings/text.lm2#L3939)
 
   **Форма вызова [`pcre2_serialize_get_number_of_codes_16`](../../docs/core_catalog/bindings/text.lm2#L3939):**
 
   ```lm2
-  text\regex\pcre2\pcre2_serialize_get_number_of_codes_16(input_arg1)
+  text.regex\pcre2\pcre2_serialize_get_number_of_codes_16(input_arg1)
   ```
 
   **Реализация C:** [pcre2_serialize.c:268 (pcre2_serialize_get_number_of_codes)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_serialize.c&lang=ru#line-268)
@@ -2438,12 +2438,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_serialize_get_number_of_codes_32`](../../docs/core_catalog/bindings/text.lm2#L3944)
+- [`text.regex\pcre2_serialize_get_number_of_codes_32`](../../docs/core_catalog/bindings/text.lm2#L3944)
 
   **Форма вызова [`pcre2_serialize_get_number_of_codes_32`](../../docs/core_catalog/bindings/text.lm2#L3944):**
 
   ```lm2
-  text\regex\pcre2\pcre2_serialize_get_number_of_codes_32(input_arg1)
+  text.regex\pcre2\pcre2_serialize_get_number_of_codes_32(input_arg1)
   ```
 
   **Реализация C:** [pcre2_serialize.c:268 (pcre2_serialize_get_number_of_codes)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_serialize.c&lang=ru#line-268)
@@ -2456,12 +2456,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_serialize_get_number_of_codes_8`](../../docs/core_catalog/bindings/text.lm2#L3949)
+- [`text.regex\pcre2_serialize_get_number_of_codes_8`](../../docs/core_catalog/bindings/text.lm2#L3949)
 
   **Форма вызова [`pcre2_serialize_get_number_of_codes_8`](../../docs/core_catalog/bindings/text.lm2#L3949):**
 
   ```lm2
-  text\regex\pcre2\pcre2_serialize_get_number_of_codes_8(input_arg1)
+  text.regex\pcre2\pcre2_serialize_get_number_of_codes_8(input_arg1)
   ```
 
   <a id="worked-capi_5be393a8d5a237f2"></a>
@@ -2470,7 +2470,7 @@ Substitute применяет шаблон и формирует строку з
   Сравним результат `pcre2_serialize_get_number_of_codes_8` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :int32_t text\regex\pcre2\pcre2_serialize_get_number_of_codes_8(inputUint8TPtr1)
+  measured :int32_t text.regex\pcre2\pcre2_serialize_get_number_of_codes_8(inputUint8TPtr1)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -2492,12 +2492,12 @@ Substitute применяет шаблон и формирует строку з
 | --- | --- |
 | `arg1`, `arg2`, `arg3`, `arg4` | В set_* arg1 — соответствующий compile/match/general context, следующие позиции задают параметр или callback с его данными. General_context_create получает malloc, free и memory_data (arg1–3). |
 
-- [`text\regex\pcre2_convert_context_copy_16`](../../docs/core_catalog/bindings/text.lm2#L6153)
+- [`text.regex\pcre2_convert_context_copy_16`](../../docs/core_catalog/bindings/text.lm2#L6153)
 
   **Форма вызова [`pcre2_convert_context_copy_16`](../../docs/core_catalog/bindings/text.lm2#L6153):**
 
   ```lm2
-  text\regex\pcre2\pcre2_convert_context_copy_16(input_arg1)
+  text.regex\pcre2\pcre2_convert_context_copy_16(input_arg1)
   ```
 
   **Реализация C:** [pcre2_context.c:267 (pcre2_convert_context_copy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-267)
@@ -2510,12 +2510,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_convert_context_copy_32`](../../docs/core_catalog/bindings/text.lm2#L6173)
+- [`text.regex\pcre2_convert_context_copy_32`](../../docs/core_catalog/bindings/text.lm2#L6173)
 
   **Форма вызова [`pcre2_convert_context_copy_32`](../../docs/core_catalog/bindings/text.lm2#L6173):**
 
   ```lm2
-  text\regex\pcre2\pcre2_convert_context_copy_32(input_arg1)
+  text.regex\pcre2\pcre2_convert_context_copy_32(input_arg1)
   ```
 
   **Реализация C:** [pcre2_context.c:267 (pcre2_convert_context_copy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-267)
@@ -2528,12 +2528,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_convert_context_copy_8`](../../docs/core_catalog/bindings/text.lm2#L6193)
+- [`text.regex\pcre2_convert_context_copy_8`](../../docs/core_catalog/bindings/text.lm2#L6193)
 
   **Форма вызова [`pcre2_convert_context_copy_8`](../../docs/core_catalog/bindings/text.lm2#L6193):**
 
   ```lm2
-  text\regex\pcre2\pcre2_convert_context_copy_8(input_arg1)
+  text.regex\pcre2\pcre2_convert_context_copy_8(input_arg1)
   ```
 
   **Реализация C:** [pcre2_context.c:267 (pcre2_convert_context_copy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-267)
@@ -2546,12 +2546,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_convert_context_create_16`](../../docs/core_catalog/bindings/text.lm2#L6239)
+- [`text.regex\pcre2_convert_context_create_16`](../../docs/core_catalog/bindings/text.lm2#L6239)
 
   **Форма вызова [`pcre2_convert_context_create_16`](../../docs/core_catalog/bindings/text.lm2#L6239):**
 
   ```lm2
-  text\regex\pcre2\pcre2_convert_context_create_16(input_arg1)
+  text.regex\pcre2\pcre2_convert_context_create_16(input_arg1)
   ```
 
   **Реализация C:** [pcre2_context.c:214 (pcre2_convert_context_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-214)
@@ -2564,12 +2564,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_convert_context_create_32`](../../docs/core_catalog/bindings/text.lm2#L6298)
+- [`text.regex\pcre2_convert_context_create_32`](../../docs/core_catalog/bindings/text.lm2#L6298)
 
   **Форма вызова [`pcre2_convert_context_create_32`](../../docs/core_catalog/bindings/text.lm2#L6298):**
 
   ```lm2
-  text\regex\pcre2\pcre2_convert_context_create_32(input_arg1)
+  text.regex\pcre2\pcre2_convert_context_create_32(input_arg1)
   ```
 
   **Реализация C:** [pcre2_context.c:214 (pcre2_convert_context_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-214)
@@ -2582,12 +2582,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_convert_context_create_8`](../../docs/core_catalog/bindings/text.lm2#L6357)
+- [`text.regex\pcre2_convert_context_create_8`](../../docs/core_catalog/bindings/text.lm2#L6357)
 
   **Форма вызова [`pcre2_convert_context_create_8`](../../docs/core_catalog/bindings/text.lm2#L6357):**
 
   ```lm2
-  text\regex\pcre2\pcre2_convert_context_create_8(input_arg1)
+  text.regex\pcre2\pcre2_convert_context_create_8(input_arg1)
   ```
 
   **Реализация C:** [pcre2_context.c:214 (pcre2_convert_context_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-214)
@@ -2600,12 +2600,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_convert_context_free_16`](../../docs/core_catalog/bindings/text.lm2#L6162)
+- [`text.regex\pcre2_convert_context_free_16`](../../docs/core_catalog/bindings/text.lm2#L6162)
 
   **Форма вызова [`pcre2_convert_context_free_16`](../../docs/core_catalog/bindings/text.lm2#L6162):**
 
   ```lm2
-  text\regex\pcre2\pcre2_convert_context_free_16(input_arg1)
+  text.regex\pcre2\pcre2_convert_context_free_16(input_arg1)
   ```
 
   **Реализация C:** [pcre2_context.c:307 (pcre2_convert_context_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-307)
@@ -2618,12 +2618,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_convert_context_free_32`](../../docs/core_catalog/bindings/text.lm2#L6182)
+- [`text.regex\pcre2_convert_context_free_32`](../../docs/core_catalog/bindings/text.lm2#L6182)
 
   **Форма вызова [`pcre2_convert_context_free_32`](../../docs/core_catalog/bindings/text.lm2#L6182):**
 
   ```lm2
-  text\regex\pcre2\pcre2_convert_context_free_32(input_arg1)
+  text.regex\pcre2\pcre2_convert_context_free_32(input_arg1)
   ```
 
   **Реализация C:** [pcre2_context.c:307 (pcre2_convert_context_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-307)
@@ -2636,12 +2636,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_convert_context_free_8`](../../docs/core_catalog/bindings/text.lm2#L6202)
+- [`text.regex\pcre2_convert_context_free_8`](../../docs/core_catalog/bindings/text.lm2#L6202)
 
   **Форма вызова [`pcre2_convert_context_free_8`](../../docs/core_catalog/bindings/text.lm2#L6202):**
 
   ```lm2
-  text\regex\pcre2\pcre2_convert_context_free_8(input_arg1)
+  text.regex\pcre2\pcre2_convert_context_free_8(input_arg1)
   ```
 
   **Реализация C:** [pcre2_context.c:307 (pcre2_convert_context_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-307)
@@ -2654,12 +2654,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_general_context_copy_16`](../../docs/core_catalog/bindings/text.lm2#L6212)
+- [`text.regex\pcre2_general_context_copy_16`](../../docs/core_catalog/bindings/text.lm2#L6212)
 
   **Форма вызова [`pcre2_general_context_copy_16`](../../docs/core_catalog/bindings/text.lm2#L6212):**
 
   ```lm2
-  text\regex\pcre2\pcre2_general_context_copy_16(input_arg1)
+  text.regex\pcre2\pcre2_general_context_copy_16(input_arg1)
   ```
 
   **Реализация C:** [pcre2_context.c:231 (pcre2_general_context_copy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-231)
@@ -2672,12 +2672,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_general_context_copy_32`](../../docs/core_catalog/bindings/text.lm2#L6271)
+- [`text.regex\pcre2_general_context_copy_32`](../../docs/core_catalog/bindings/text.lm2#L6271)
 
   **Форма вызова [`pcre2_general_context_copy_32`](../../docs/core_catalog/bindings/text.lm2#L6271):**
 
   ```lm2
-  text\regex\pcre2\pcre2_general_context_copy_32(input_arg1)
+  text.regex\pcre2\pcre2_general_context_copy_32(input_arg1)
   ```
 
   **Реализация C:** [pcre2_context.c:231 (pcre2_general_context_copy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-231)
@@ -2690,12 +2690,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_general_context_copy_8`](../../docs/core_catalog/bindings/text.lm2#L6330)
+- [`text.regex\pcre2_general_context_copy_8`](../../docs/core_catalog/bindings/text.lm2#L6330)
 
   **Форма вызова [`pcre2_general_context_copy_8`](../../docs/core_catalog/bindings/text.lm2#L6330):**
 
   ```lm2
-  text\regex\pcre2\pcre2_general_context_copy_8(input_arg1)
+  text.regex\pcre2\pcre2_general_context_copy_8(input_arg1)
   ```
 
   **Реализация C:** [pcre2_context.c:231 (pcre2_general_context_copy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-231)
@@ -2708,12 +2708,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_general_context_create_16`](../../docs/core_catalog/bindings/text.lm2#L4149)
+- [`text.regex\pcre2_general_context_create_16`](../../docs/core_catalog/bindings/text.lm2#L4149)
 
   **Форма вызова [`pcre2_general_context_create_16`](../../docs/core_catalog/bindings/text.lm2#L4149):**
 
   ```lm2
-  text\regex\pcre2\pcre2_general_context_create_16(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_general_context_create_16(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [pcre2_context.c:111 (pcre2_general_context_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-111)
@@ -2726,12 +2726,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_general_context_create_32`](../../docs/core_catalog/bindings/text.lm2#L4163)
+- [`text.regex\pcre2_general_context_create_32`](../../docs/core_catalog/bindings/text.lm2#L4163)
 
   **Форма вызова [`pcre2_general_context_create_32`](../../docs/core_catalog/bindings/text.lm2#L4163):**
 
   ```lm2
-  text\regex\pcre2\pcre2_general_context_create_32(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_general_context_create_32(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [pcre2_context.c:111 (pcre2_general_context_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-111)
@@ -2744,12 +2744,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_general_context_create_8`](../../docs/core_catalog/bindings/text.lm2#L4177)
+- [`text.regex\pcre2_general_context_create_8`](../../docs/core_catalog/bindings/text.lm2#L4177)
 
   **Форма вызова [`pcre2_general_context_create_8`](../../docs/core_catalog/bindings/text.lm2#L4177):**
 
   ```lm2
-  text\regex\pcre2\pcre2_general_context_create_8(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_general_context_create_8(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [pcre2_context.c:111 (pcre2_general_context_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-111)
@@ -2762,12 +2762,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_general_context_free_16`](../../docs/core_catalog/bindings/text.lm2#L6256)
+- [`text.regex\pcre2_general_context_free_16`](../../docs/core_catalog/bindings/text.lm2#L6256)
 
   **Форма вызова [`pcre2_general_context_free_16`](../../docs/core_catalog/bindings/text.lm2#L6256):**
 
   ```lm2
-  text\regex\pcre2\pcre2_general_context_free_16(input_arg1)
+  text.regex\pcre2\pcre2_general_context_free_16(input_arg1)
   ```
 
   **Реализация C:** [pcre2_context.c:283 (pcre2_general_context_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-283)
@@ -2780,12 +2780,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_general_context_free_32`](../../docs/core_catalog/bindings/text.lm2#L6315)
+- [`text.regex\pcre2_general_context_free_32`](../../docs/core_catalog/bindings/text.lm2#L6315)
 
   **Форма вызова [`pcre2_general_context_free_32`](../../docs/core_catalog/bindings/text.lm2#L6315):**
 
   ```lm2
-  text\regex\pcre2\pcre2_general_context_free_32(input_arg1)
+  text.regex\pcre2\pcre2_general_context_free_32(input_arg1)
   ```
 
   **Реализация C:** [pcre2_context.c:283 (pcre2_general_context_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-283)
@@ -2798,12 +2798,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_general_context_free_8`](../../docs/core_catalog/bindings/text.lm2#L6374)
+- [`text.regex\pcre2_general_context_free_8`](../../docs/core_catalog/bindings/text.lm2#L6374)
 
   **Форма вызова [`pcre2_general_context_free_8`](../../docs/core_catalog/bindings/text.lm2#L6374):**
 
   ```lm2
-  text\regex\pcre2\pcre2_general_context_free_8(input_arg1)
+  text.regex\pcre2\pcre2_general_context_free_8(input_arg1)
   ```
 
   **Реализация C:** [pcre2_context.c:283 (pcre2_general_context_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-283)
@@ -2816,12 +2816,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_maketables_16`](../../docs/core_catalog/bindings/text.lm2#L6221)
+- [`text.regex\pcre2_maketables_16`](../../docs/core_catalog/bindings/text.lm2#L6221)
 
   **Форма вызова [`pcre2_maketables_16`](../../docs/core_catalog/bindings/text.lm2#L6221):**
 
   ```lm2
-  text\regex\pcre2\pcre2_maketables_16(input_arg1)
+  text.regex\pcre2\pcre2_maketables_16(input_arg1)
   ```
 
   **Реализация C:** [pcre2_maketables.c:81 (pcre2_maketables)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_maketables.c&lang=ru#line-81)
@@ -2834,12 +2834,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_maketables_32`](../../docs/core_catalog/bindings/text.lm2#L6280)
+- [`text.regex\pcre2_maketables_32`](../../docs/core_catalog/bindings/text.lm2#L6280)
 
   **Форма вызова [`pcre2_maketables_32`](../../docs/core_catalog/bindings/text.lm2#L6280):**
 
   ```lm2
-  text\regex\pcre2\pcre2_maketables_32(input_arg1)
+  text.regex\pcre2\pcre2_maketables_32(input_arg1)
   ```
 
   **Реализация C:** [pcre2_maketables.c:81 (pcre2_maketables)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_maketables.c&lang=ru#line-81)
@@ -2852,12 +2852,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_maketables_8`](../../docs/core_catalog/bindings/text.lm2#L6339)
+- [`text.regex\pcre2_maketables_8`](../../docs/core_catalog/bindings/text.lm2#L6339)
 
   **Форма вызова [`pcre2_maketables_8`](../../docs/core_catalog/bindings/text.lm2#L6339):**
 
   ```lm2
-  text\regex\pcre2\pcre2_maketables_8(input_arg1)
+  text.regex\pcre2\pcre2_maketables_8(input_arg1)
   ```
 
   **Реализация C:** [pcre2_maketables.c:81 (pcre2_maketables)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_maketables.c&lang=ru#line-81)
@@ -2870,12 +2870,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_maketables_free_16`](../../docs/core_catalog/bindings/text.lm2#L5025)
+- [`text.regex\pcre2_maketables_free_16`](../../docs/core_catalog/bindings/text.lm2#L5025)
 
   **Форма вызова [`pcre2_maketables_free_16`](../../docs/core_catalog/bindings/text.lm2#L5025):**
 
   ```lm2
-  text\regex\pcre2\pcre2_maketables_free_16(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_maketables_free_16(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_maketables.c:168 (pcre2_maketables_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_maketables.c&lang=ru#line-168)
@@ -2888,12 +2888,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_maketables_free_32`](../../docs/core_catalog/bindings/text.lm2#L5036)
+- [`text.regex\pcre2_maketables_free_32`](../../docs/core_catalog/bindings/text.lm2#L5036)
 
   **Форма вызова [`pcre2_maketables_free_32`](../../docs/core_catalog/bindings/text.lm2#L5036):**
 
   ```lm2
-  text\regex\pcre2\pcre2_maketables_free_32(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_maketables_free_32(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_maketables.c:168 (pcre2_maketables_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_maketables.c&lang=ru#line-168)
@@ -2906,12 +2906,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_maketables_free_8`](../../docs/core_catalog/bindings/text.lm2#L5047)
+- [`text.regex\pcre2_maketables_free_8`](../../docs/core_catalog/bindings/text.lm2#L5047)
 
   **Форма вызова [`pcre2_maketables_free_8`](../../docs/core_catalog/bindings/text.lm2#L5047):**
 
   ```lm2
-  text\regex\pcre2\pcre2_maketables_free_8(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_maketables_free_8(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_maketables.c:168 (pcre2_maketables_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_maketables.c&lang=ru#line-168)
@@ -2924,12 +2924,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_bsr_16`](../../docs/core_catalog/bindings/text.lm2#L4752)
+- [`text.regex\pcre2_set_bsr_16`](../../docs/core_catalog/bindings/text.lm2#L4752)
 
   **Форма вызова [`pcre2_set_bsr_16`](../../docs/core_catalog/bindings/text.lm2#L4752):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_bsr_16(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_bsr_16(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_context.c:334 (pcre2_set_bsr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-334)
@@ -2942,12 +2942,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_bsr_32`](../../docs/core_catalog/bindings/text.lm2#L4838)
+- [`text.regex\pcre2_set_bsr_32`](../../docs/core_catalog/bindings/text.lm2#L4838)
 
   **Форма вызова [`pcre2_set_bsr_32`](../../docs/core_catalog/bindings/text.lm2#L4838):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_bsr_32(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_bsr_32(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_context.c:334 (pcre2_set_bsr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-334)
@@ -2960,12 +2960,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_bsr_8`](../../docs/core_catalog/bindings/text.lm2#L4924)
+- [`text.regex\pcre2_set_bsr_8`](../../docs/core_catalog/bindings/text.lm2#L4924)
 
   **Форма вызова [`pcre2_set_bsr_8`](../../docs/core_catalog/bindings/text.lm2#L4924):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_bsr_8(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_bsr_8(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_context.c:334 (pcre2_set_bsr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-334)
@@ -2978,12 +2978,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_callout_16`](../../docs/core_catalog/bindings/text.lm2#L5075)
+- [`text.regex\pcre2_set_callout_16`](../../docs/core_catalog/bindings/text.lm2#L5075)
 
   **Форма вызова [`pcre2_set_callout_16`](../../docs/core_catalog/bindings/text.lm2#L5075):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_callout_16(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_set_callout_16(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [pcre2_context.c:447 (pcre2_set_callout)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-447)
@@ -2996,12 +2996,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_callout_32`](../../docs/core_catalog/bindings/text.lm2#L5191)
+- [`text.regex\pcre2_set_callout_32`](../../docs/core_catalog/bindings/text.lm2#L5191)
 
   **Форма вызова [`pcre2_set_callout_32`](../../docs/core_catalog/bindings/text.lm2#L5191):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_callout_32(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_set_callout_32(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [pcre2_context.c:447 (pcre2_set_callout)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-447)
@@ -3014,12 +3014,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_callout_8`](../../docs/core_catalog/bindings/text.lm2#L5307)
+- [`text.regex\pcre2_set_callout_8`](../../docs/core_catalog/bindings/text.lm2#L5307)
 
   **Форма вызова [`pcre2_set_callout_8`](../../docs/core_catalog/bindings/text.lm2#L5307):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_callout_8(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_set_callout_8(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [pcre2_context.c:447 (pcre2_set_callout)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-447)
@@ -3032,12 +3032,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_character_tables_16`](../../docs/core_catalog/bindings/text.lm2#L4708)
+- [`text.regex\pcre2_set_character_tables_16`](../../docs/core_catalog/bindings/text.lm2#L4708)
 
   **Форма вызова [`pcre2_set_character_tables_16`](../../docs/core_catalog/bindings/text.lm2#L4708):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_character_tables_16(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_character_tables_16(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_context.c:326 (pcre2_set_character_tables)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-326)
@@ -3050,12 +3050,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_character_tables_32`](../../docs/core_catalog/bindings/text.lm2#L4794)
+- [`text.regex\pcre2_set_character_tables_32`](../../docs/core_catalog/bindings/text.lm2#L4794)
 
   **Форма вызова [`pcre2_set_character_tables_32`](../../docs/core_catalog/bindings/text.lm2#L4794):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_character_tables_32(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_character_tables_32(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_context.c:326 (pcre2_set_character_tables)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-326)
@@ -3068,12 +3068,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_character_tables_8`](../../docs/core_catalog/bindings/text.lm2#L4880)
+- [`text.regex\pcre2_set_character_tables_8`](../../docs/core_catalog/bindings/text.lm2#L4880)
 
   **Форма вызова [`pcre2_set_character_tables_8`](../../docs/core_catalog/bindings/text.lm2#L4880):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_character_tables_8(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_character_tables_8(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_context.c:326 (pcre2_set_character_tables)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-326)
@@ -3086,12 +3086,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_depth_limit_16`](../../docs/core_catalog/bindings/text.lm2#L5145)
+- [`text.regex\pcre2_set_depth_limit_16`](../../docs/core_catalog/bindings/text.lm2#L5145)
 
   **Форма вызова [`pcre2_set_depth_limit_16`](../../docs/core_catalog/bindings/text.lm2#L5145):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_depth_limit_16(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_depth_limit_16(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_context.c:491 (pcre2_set_depth_limit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-491)
@@ -3104,12 +3104,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_depth_limit_32`](../../docs/core_catalog/bindings/text.lm2#L5261)
+- [`text.regex\pcre2_set_depth_limit_32`](../../docs/core_catalog/bindings/text.lm2#L5261)
 
   **Форма вызова [`pcre2_set_depth_limit_32`](../../docs/core_catalog/bindings/text.lm2#L5261):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_depth_limit_32(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_depth_limit_32(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_context.c:491 (pcre2_set_depth_limit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-491)
@@ -3122,12 +3122,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_depth_limit_8`](../../docs/core_catalog/bindings/text.lm2#L5377)
+- [`text.regex\pcre2_set_depth_limit_8`](../../docs/core_catalog/bindings/text.lm2#L5377)
 
   **Форма вызова [`pcre2_set_depth_limit_8`](../../docs/core_catalog/bindings/text.lm2#L5377):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_depth_limit_8(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_depth_limit_8(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_context.c:491 (pcre2_set_depth_limit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-491)
@@ -3140,12 +3140,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_glob_escape_16`](../../docs/core_catalog/bindings/text.lm2#L4967)
+- [`text.regex\pcre2_set_glob_escape_16`](../../docs/core_catalog/bindings/text.lm2#L4967)
 
   **Форма вызова [`pcre2_set_glob_escape_16`](../../docs/core_catalog/bindings/text.lm2#L4967):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_glob_escape_16(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_glob_escape_16(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_context.c:548 (pcre2_set_glob_escape)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-548)
@@ -3158,12 +3158,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_glob_escape_32`](../../docs/core_catalog/bindings/text.lm2#L4987)
+- [`text.regex\pcre2_set_glob_escape_32`](../../docs/core_catalog/bindings/text.lm2#L4987)
 
   **Форма вызова [`pcre2_set_glob_escape_32`](../../docs/core_catalog/bindings/text.lm2#L4987):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_glob_escape_32(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_glob_escape_32(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_context.c:548 (pcre2_set_glob_escape)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-548)
@@ -3176,12 +3176,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_glob_escape_8`](../../docs/core_catalog/bindings/text.lm2#L5007)
+- [`text.regex\pcre2_set_glob_escape_8`](../../docs/core_catalog/bindings/text.lm2#L5007)
 
   **Форма вызова [`pcre2_set_glob_escape_8`](../../docs/core_catalog/bindings/text.lm2#L5007):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_glob_escape_8(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_glob_escape_8(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_context.c:548 (pcre2_set_glob_escape)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-548)
@@ -3194,12 +3194,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_glob_separator_16`](../../docs/core_catalog/bindings/text.lm2#L4974)
+- [`text.regex\pcre2_set_glob_separator_16`](../../docs/core_catalog/bindings/text.lm2#L4974)
 
   **Форма вызова [`pcre2_set_glob_separator_16`](../../docs/core_catalog/bindings/text.lm2#L4974):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_glob_separator_16(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_glob_separator_16(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_context.c:529 (pcre2_set_glob_separator)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-529)
@@ -3212,12 +3212,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_glob_separator_32`](../../docs/core_catalog/bindings/text.lm2#L4994)
+- [`text.regex\pcre2_set_glob_separator_32`](../../docs/core_catalog/bindings/text.lm2#L4994)
 
   **Форма вызова [`pcre2_set_glob_separator_32`](../../docs/core_catalog/bindings/text.lm2#L4994):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_glob_separator_32(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_glob_separator_32(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_context.c:529 (pcre2_set_glob_separator)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-529)
@@ -3230,12 +3230,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_glob_separator_8`](../../docs/core_catalog/bindings/text.lm2#L5014)
+- [`text.regex\pcre2_set_glob_separator_8`](../../docs/core_catalog/bindings/text.lm2#L5014)
 
   **Форма вызова [`pcre2_set_glob_separator_8`](../../docs/core_catalog/bindings/text.lm2#L5014):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_glob_separator_8(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_glob_separator_8(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_context.c:529 (pcre2_set_glob_separator)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-529)
@@ -3248,12 +3248,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_heap_limit_16`](../../docs/core_catalog/bindings/text.lm2#L5151)
+- [`text.regex\pcre2_set_heap_limit_16`](../../docs/core_catalog/bindings/text.lm2#L5151)
 
   **Форма вызова [`pcre2_set_heap_limit_16`](../../docs/core_catalog/bindings/text.lm2#L5151):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_heap_limit_16(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_heap_limit_16(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_context.c:477 (pcre2_set_heap_limit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-477)
@@ -3266,12 +3266,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_heap_limit_32`](../../docs/core_catalog/bindings/text.lm2#L5267)
+- [`text.regex\pcre2_set_heap_limit_32`](../../docs/core_catalog/bindings/text.lm2#L5267)
 
   **Форма вызова [`pcre2_set_heap_limit_32`](../../docs/core_catalog/bindings/text.lm2#L5267):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_heap_limit_32(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_heap_limit_32(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_context.c:477 (pcre2_set_heap_limit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-477)
@@ -3284,12 +3284,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_heap_limit_8`](../../docs/core_catalog/bindings/text.lm2#L5383)
+- [`text.regex\pcre2_set_heap_limit_8`](../../docs/core_catalog/bindings/text.lm2#L5383)
 
   **Форма вызова [`pcre2_set_heap_limit_8`](../../docs/core_catalog/bindings/text.lm2#L5383):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_heap_limit_8(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_heap_limit_8(input_arg1 input_arg2)
   ```
 
   <a id="worked-capi_569b3ecf5fe62978"></a>
@@ -3299,7 +3299,7 @@ Substitute применяет шаблон и формирует строку з
 
   ```lm2
   int:
-      observed := text\regex\pcre2\pcre2_set_heap_limit_8(inputPcre2MatchContext81 inputUint32T2)
+      observed := text.regex\pcre2\pcre2_set_heap_limit_8(inputPcre2MatchContext81 inputUint32T2)
       matches := observed = expected
   ```
 
@@ -3315,12 +3315,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_max_varlookbehind_16`](../../docs/core_catalog/bindings/text.lm2#L4764)
+- [`text.regex\pcre2_set_max_varlookbehind_16`](../../docs/core_catalog/bindings/text.lm2#L4764)
 
   **Форма вызова [`pcre2_set_max_varlookbehind_16`](../../docs/core_catalog/bindings/text.lm2#L4764):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_max_varlookbehind_16(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_max_varlookbehind_16(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_context.c:382 (pcre2_set_max_varlookbehind)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-382)
@@ -3333,12 +3333,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_max_varlookbehind_32`](../../docs/core_catalog/bindings/text.lm2#L4850)
+- [`text.regex\pcre2_set_max_varlookbehind_32`](../../docs/core_catalog/bindings/text.lm2#L4850)
 
   **Форма вызова [`pcre2_set_max_varlookbehind_32`](../../docs/core_catalog/bindings/text.lm2#L4850):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_max_varlookbehind_32(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_max_varlookbehind_32(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_context.c:382 (pcre2_set_max_varlookbehind)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-382)
@@ -3351,12 +3351,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_max_varlookbehind_8`](../../docs/core_catalog/bindings/text.lm2#L4936)
+- [`text.regex\pcre2_set_max_varlookbehind_8`](../../docs/core_catalog/bindings/text.lm2#L4936)
 
   **Форма вызова [`pcre2_set_max_varlookbehind_8`](../../docs/core_catalog/bindings/text.lm2#L4936):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_max_varlookbehind_8(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_max_varlookbehind_8(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_context.c:382 (pcre2_set_max_varlookbehind)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-382)
@@ -3369,12 +3369,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_offset_limit_16`](../../docs/core_catalog/bindings/text.lm2#L5133)
+- [`text.regex\pcre2_set_offset_limit_16`](../../docs/core_catalog/bindings/text.lm2#L5133)
 
   **Форма вызова [`pcre2_set_offset_limit_16`](../../docs/core_catalog/bindings/text.lm2#L5133):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_offset_limit_16(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_offset_limit_16(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_context.c:498 (pcre2_set_offset_limit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-498)
@@ -3387,12 +3387,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_offset_limit_32`](../../docs/core_catalog/bindings/text.lm2#L5249)
+- [`text.regex\pcre2_set_offset_limit_32`](../../docs/core_catalog/bindings/text.lm2#L5249)
 
   **Форма вызова [`pcre2_set_offset_limit_32`](../../docs/core_catalog/bindings/text.lm2#L5249):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_offset_limit_32(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_offset_limit_32(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_context.c:498 (pcre2_set_offset_limit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-498)
@@ -3405,12 +3405,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_offset_limit_8`](../../docs/core_catalog/bindings/text.lm2#L5365)
+- [`text.regex\pcre2_set_offset_limit_8`](../../docs/core_catalog/bindings/text.lm2#L5365)
 
   **Форма вызова [`pcre2_set_offset_limit_8`](../../docs/core_catalog/bindings/text.lm2#L5365):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_offset_limit_8(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_offset_limit_8(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_context.c:498 (pcre2_set_offset_limit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-498)
@@ -3423,12 +3423,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_optimize_16`](../../docs/core_catalog/bindings/text.lm2#L4776)
+- [`text.regex\pcre2_set_optimize_16`](../../docs/core_catalog/bindings/text.lm2#L4776)
 
   **Форма вызова [`pcre2_set_optimize_16`](../../docs/core_catalog/bindings/text.lm2#L4776):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_optimize_16(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_optimize_16(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_context.c:412 (pcre2_set_optimize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-412)
@@ -3441,12 +3441,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_optimize_32`](../../docs/core_catalog/bindings/text.lm2#L4862)
+- [`text.regex\pcre2_set_optimize_32`](../../docs/core_catalog/bindings/text.lm2#L4862)
 
   **Форма вызова [`pcre2_set_optimize_32`](../../docs/core_catalog/bindings/text.lm2#L4862):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_optimize_32(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_optimize_32(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_context.c:412 (pcre2_set_optimize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-412)
@@ -3459,12 +3459,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_optimize_8`](../../docs/core_catalog/bindings/text.lm2#L4948)
+- [`text.regex\pcre2_set_optimize_8`](../../docs/core_catalog/bindings/text.lm2#L4948)
 
   **Форма вызова [`pcre2_set_optimize_8`](../../docs/core_catalog/bindings/text.lm2#L4948):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_optimize_8(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_optimize_8(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_context.c:412 (pcre2_set_optimize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-412)
@@ -3477,12 +3477,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_parens_nest_limit_16`](../../docs/core_catalog/bindings/text.lm2#L4782)
+- [`text.regex\pcre2_set_parens_nest_limit_16`](../../docs/core_catalog/bindings/text.lm2#L4782)
 
   **Форма вызова [`pcre2_set_parens_nest_limit_16`](../../docs/core_catalog/bindings/text.lm2#L4782):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_parens_nest_limit_16(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_parens_nest_limit_16(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_context.c:389 (pcre2_set_parens_nest_limit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-389)
@@ -3495,12 +3495,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_parens_nest_limit_32`](../../docs/core_catalog/bindings/text.lm2#L4868)
+- [`text.regex\pcre2_set_parens_nest_limit_32`](../../docs/core_catalog/bindings/text.lm2#L4868)
 
   **Форма вызова [`pcre2_set_parens_nest_limit_32`](../../docs/core_catalog/bindings/text.lm2#L4868):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_parens_nest_limit_32(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_parens_nest_limit_32(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_context.c:389 (pcre2_set_parens_nest_limit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-389)
@@ -3513,12 +3513,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_parens_nest_limit_8`](../../docs/core_catalog/bindings/text.lm2#L4954)
+- [`text.regex\pcre2_set_parens_nest_limit_8`](../../docs/core_catalog/bindings/text.lm2#L4954)
 
   **Форма вызова [`pcre2_set_parens_nest_limit_8`](../../docs/core_catalog/bindings/text.lm2#L4954):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_parens_nest_limit_8(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_parens_nest_limit_8(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_context.c:389 (pcre2_set_parens_nest_limit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-389)
@@ -3531,12 +3531,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_recursion_limit_16`](../../docs/core_catalog/bindings/text.lm2#L5163)
+- [`text.regex\pcre2_set_recursion_limit_16`](../../docs/core_catalog/bindings/text.lm2#L5163)
 
   **Форма вызова [`pcre2_set_recursion_limit_16`](../../docs/core_catalog/bindings/text.lm2#L5163):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_recursion_limit_16(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_recursion_limit_16(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_context.c:508 (pcre2_set_recursion_limit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-508)
@@ -3549,12 +3549,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_recursion_limit_32`](../../docs/core_catalog/bindings/text.lm2#L5279)
+- [`text.regex\pcre2_set_recursion_limit_32`](../../docs/core_catalog/bindings/text.lm2#L5279)
 
   **Форма вызова [`pcre2_set_recursion_limit_32`](../../docs/core_catalog/bindings/text.lm2#L5279):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_recursion_limit_32(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_recursion_limit_32(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_context.c:508 (pcre2_set_recursion_limit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-508)
@@ -3567,12 +3567,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_recursion_limit_8`](../../docs/core_catalog/bindings/text.lm2#L5395)
+- [`text.regex\pcre2_set_recursion_limit_8`](../../docs/core_catalog/bindings/text.lm2#L5395)
 
   **Форма вызова [`pcre2_set_recursion_limit_8`](../../docs/core_catalog/bindings/text.lm2#L5395):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_recursion_limit_8(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_recursion_limit_8(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [pcre2_context.c:508 (pcre2_set_recursion_limit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-508)
@@ -3585,12 +3585,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_recursion_memory_management_16`](../../docs/core_catalog/bindings/text.lm2#L5091)
+- [`text.regex\pcre2_set_recursion_memory_management_16`](../../docs/core_catalog/bindings/text.lm2#L5091)
 
   **Форма вызова [`pcre2_set_recursion_memory_management_16`](../../docs/core_catalog/bindings/text.lm2#L5091):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_recursion_memory_management_16(input_arg1 input_arg2 input_arg3 input_arg4)
+  text.regex\pcre2\pcre2_set_recursion_memory_management_16(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация C:** [pcre2_context.c:514 (pcre2_set_recursion_memory_management)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-514)
@@ -3603,12 +3603,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_recursion_memory_management_32`](../../docs/core_catalog/bindings/text.lm2#L5207)
+- [`text.regex\pcre2_set_recursion_memory_management_32`](../../docs/core_catalog/bindings/text.lm2#L5207)
 
   **Форма вызова [`pcre2_set_recursion_memory_management_32`](../../docs/core_catalog/bindings/text.lm2#L5207):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_recursion_memory_management_32(input_arg1 input_arg2 input_arg3 input_arg4)
+  text.regex\pcre2\pcre2_set_recursion_memory_management_32(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация C:** [pcre2_context.c:514 (pcre2_set_recursion_memory_management)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-514)
@@ -3621,12 +3621,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_set_recursion_memory_management_8`](../../docs/core_catalog/bindings/text.lm2#L5323)
+- [`text.regex\pcre2_set_recursion_memory_management_8`](../../docs/core_catalog/bindings/text.lm2#L5323)
 
   **Форма вызова [`pcre2_set_recursion_memory_management_8`](../../docs/core_catalog/bindings/text.lm2#L5323):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_recursion_memory_management_8(input_arg1 input_arg2 input_arg3 input_arg4)
+  text.regex\pcre2\pcre2_set_recursion_memory_management_8(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация C:** [pcre2_context.c:514 (pcre2_set_recursion_memory_management)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=ru#line-514)
@@ -3645,12 +3645,12 @@ Substitute применяет шаблон и формирует строку з
 | --- | --- |
 | `arg1`, `arg2`, `arg3` | Jit_stack_create получает начальную/максимальную ёмкость и general context (arg1–3); jit_stack_assign — match context, callback выбора стека и его данные. Jit_stack_free принимает стек в arg1. |
 
-- [`text\regex\pcre2_jit_free_unused_memory_16`](../../docs/core_catalog/bindings/text.lm2#L6261)
+- [`text.regex\pcre2_jit_free_unused_memory_16`](../../docs/core_catalog/bindings/text.lm2#L6261)
 
   **Форма вызова [`pcre2_jit_free_unused_memory_16`](../../docs/core_catalog/bindings/text.lm2#L6261):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_free_unused_memory_16(input_arg1)
+  text.regex\pcre2\pcre2_jit_free_unused_memory_16(input_arg1)
   ```
 
   Источник: [pcre2.h.in:1026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.in&lang=ru#line-1026) · [LMX adapter: text.lm2:6252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-6252) · [pcre2_jit_misc_inc.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_jit_misc_inc.h&lang=ru#line-107) · [LMX adapter: text.lm2:6252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-6252)
@@ -3661,12 +3661,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_jit_free_unused_memory_32`](../../docs/core_catalog/bindings/text.lm2#L6320)
+- [`text.regex\pcre2_jit_free_unused_memory_32`](../../docs/core_catalog/bindings/text.lm2#L6320)
 
   **Форма вызова [`pcre2_jit_free_unused_memory_32`](../../docs/core_catalog/bindings/text.lm2#L6320):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_free_unused_memory_32(input_arg1)
+  text.regex\pcre2\pcre2_jit_free_unused_memory_32(input_arg1)
   ```
 
   Источник: [pcre2.h.in:1030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.in&lang=ru#line-1030) · [LMX adapter: text.lm2:6311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-6311) · [pcre2_jit_misc_inc.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_jit_misc_inc.h&lang=ru#line-107) · [LMX adapter: text.lm2:6311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-6311)
@@ -3677,12 +3677,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_jit_free_unused_memory_8`](../../docs/core_catalog/bindings/text.lm2#L6379)
+- [`text.regex\pcre2_jit_free_unused_memory_8`](../../docs/core_catalog/bindings/text.lm2#L6379)
 
   **Форма вызова [`pcre2_jit_free_unused_memory_8`](../../docs/core_catalog/bindings/text.lm2#L6379):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_free_unused_memory_8(input_arg1)
+  text.regex\pcre2\pcre2_jit_free_unused_memory_8(input_arg1)
   ```
 
   Источник: [pcre2.h.in:1022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.in&lang=ru#line-1022) · [LMX adapter: text.lm2:6370](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-6370) · [pcre2_jit_misc_inc.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_jit_misc_inc.h&lang=ru#line-107) · [LMX adapter: text.lm2:6370](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-6370)
@@ -3693,12 +3693,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_jit_stack_assign_16`](../../docs/core_catalog/bindings/text.lm2#L5060)
+- [`text.regex\pcre2_jit_stack_assign_16`](../../docs/core_catalog/bindings/text.lm2#L5060)
 
   **Форма вызова [`pcre2_jit_stack_assign_16`](../../docs/core_catalog/bindings/text.lm2#L5060):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_stack_assign_16(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_jit_stack_assign_16(input_arg1 input_arg2 input_arg3)
   ```
 
   Источник: [pcre2.h.in:1026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.in&lang=ru#line-1026) · [LMX adapter: text.lm2:5052](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-5052) · [pcre2_jit_misc_inc.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_jit_misc_inc.h&lang=ru#line-166) · [LMX adapter: text.lm2:5052](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-5052)
@@ -3709,12 +3709,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_jit_stack_assign_32`](../../docs/core_catalog/bindings/text.lm2#L5176)
+- [`text.regex\pcre2_jit_stack_assign_32`](../../docs/core_catalog/bindings/text.lm2#L5176)
 
   **Форма вызова [`pcre2_jit_stack_assign_32`](../../docs/core_catalog/bindings/text.lm2#L5176):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_stack_assign_32(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_jit_stack_assign_32(input_arg1 input_arg2 input_arg3)
   ```
 
   Источник: [pcre2.h.in:1030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.in&lang=ru#line-1030) · [LMX adapter: text.lm2:5168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-5168) · [pcre2_jit_misc_inc.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_jit_misc_inc.h&lang=ru#line-166) · [LMX adapter: text.lm2:5168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-5168)
@@ -3725,12 +3725,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_jit_stack_assign_8`](../../docs/core_catalog/bindings/text.lm2#L5292)
+- [`text.regex\pcre2_jit_stack_assign_8`](../../docs/core_catalog/bindings/text.lm2#L5292)
 
   **Форма вызова [`pcre2_jit_stack_assign_8`](../../docs/core_catalog/bindings/text.lm2#L5292):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_stack_assign_8(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_jit_stack_assign_8(input_arg1 input_arg2 input_arg3)
   ```
 
   Источник: [pcre2.h.in:1022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.in&lang=ru#line-1022) · [LMX adapter: text.lm2:5284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-5284) · [pcre2_jit_misc_inc.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_jit_misc_inc.h&lang=ru#line-166) · [LMX adapter: text.lm2:5284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-5284)
@@ -3741,12 +3741,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_jit_stack_create_16`](../../docs/core_catalog/bindings/text.lm2#L5888)
+- [`text.regex\pcre2_jit_stack_create_16`](../../docs/core_catalog/bindings/text.lm2#L5888)
 
   **Форма вызова [`pcre2_jit_stack_create_16`](../../docs/core_catalog/bindings/text.lm2#L5888):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_stack_create_16(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_jit_stack_create_16(input_arg1 input_arg2 input_arg3)
   ```
 
   Источник: [pcre2.h.in:1026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.in&lang=ru#line-1026) · [LMX adapter: text.lm2:5880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-5880) · [pcre2_jit_misc_inc.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_jit_misc_inc.h&lang=ru#line-126) · [LMX adapter: text.lm2:5880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-5880)
@@ -3757,12 +3757,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_jit_stack_create_32`](../../docs/core_catalog/bindings/text.lm2#L5901)
+- [`text.regex\pcre2_jit_stack_create_32`](../../docs/core_catalog/bindings/text.lm2#L5901)
 
   **Форма вызова [`pcre2_jit_stack_create_32`](../../docs/core_catalog/bindings/text.lm2#L5901):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_stack_create_32(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_jit_stack_create_32(input_arg1 input_arg2 input_arg3)
   ```
 
   Источник: [pcre2.h.in:1030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.in&lang=ru#line-1030) · [LMX adapter: text.lm2:5893](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-5893) · [pcre2_jit_misc_inc.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_jit_misc_inc.h&lang=ru#line-126) · [LMX adapter: text.lm2:5893](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-5893)
@@ -3773,12 +3773,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_jit_stack_create_8`](../../docs/core_catalog/bindings/text.lm2#L5914)
+- [`text.regex\pcre2_jit_stack_create_8`](../../docs/core_catalog/bindings/text.lm2#L5914)
 
   **Форма вызова [`pcre2_jit_stack_create_8`](../../docs/core_catalog/bindings/text.lm2#L5914):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_stack_create_8(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_jit_stack_create_8(input_arg1 input_arg2 input_arg3)
   ```
 
   Источник: [pcre2.h.in:1022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.in&lang=ru#line-1022) · [LMX adapter: text.lm2:5906](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-5906) · [pcre2_jit_misc_inc.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_jit_misc_inc.h&lang=ru#line-126) · [LMX adapter: text.lm2:5906](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-5906)
@@ -3789,12 +3789,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_jit_stack_free_16`](../../docs/core_catalog/bindings/text.lm2#L6388)
+- [`text.regex\pcre2_jit_stack_free_16`](../../docs/core_catalog/bindings/text.lm2#L6388)
 
   **Форма вызова [`pcre2_jit_stack_free_16`](../../docs/core_catalog/bindings/text.lm2#L6388):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_stack_free_16(input_arg1)
+  text.regex\pcre2\pcre2_jit_stack_free_16(input_arg1)
   ```
 
   Источник: [pcre2.h.in:1026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.in&lang=ru#line-1026) · [LMX adapter: text.lm2:6384](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-6384) · [pcre2_jit_misc_inc.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_jit_misc_inc.h&lang=ru#line-188) · [LMX adapter: text.lm2:6384](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-6384)
@@ -3805,12 +3805,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_jit_stack_free_32`](../../docs/core_catalog/bindings/text.lm2#L6397)
+- [`text.regex\pcre2_jit_stack_free_32`](../../docs/core_catalog/bindings/text.lm2#L6397)
 
   **Форма вызова [`pcre2_jit_stack_free_32`](../../docs/core_catalog/bindings/text.lm2#L6397):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_stack_free_32(input_arg1)
+  text.regex\pcre2\pcre2_jit_stack_free_32(input_arg1)
   ```
 
   Источник: [pcre2.h.in:1030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.in&lang=ru#line-1030) · [LMX adapter: text.lm2:6393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-6393) · [pcre2_jit_misc_inc.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_jit_misc_inc.h&lang=ru#line-188) · [LMX adapter: text.lm2:6393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-6393)
@@ -3821,12 +3821,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_jit_stack_free_8`](../../docs/core_catalog/bindings/text.lm2#L6406)
+- [`text.regex\pcre2_jit_stack_free_8`](../../docs/core_catalog/bindings/text.lm2#L6406)
 
   **Форма вызова [`pcre2_jit_stack_free_8`](../../docs/core_catalog/bindings/text.lm2#L6406):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_stack_free_8(input_arg1)
+  text.regex\pcre2\pcre2_jit_stack_free_8(input_arg1)
   ```
 
   <a id="worked-capi_870bfbc9073975bf"></a>
@@ -3836,7 +3836,7 @@ Substitute применяет шаблон и формирует строку з
 
   ```lm2
   if: releasePending
-      text\regex\pcre2\pcre2_jit_stack_free_8(inputPcre2JitStack81)
+      text.regex\pcre2\pcre2_jit_stack_free_8(inputPcre2JitStack81)
       releasePending := 0
   ```
 
@@ -3856,12 +3856,12 @@ Substitute применяет шаблон и формирует строку з
 | --- | --- |
 | `arg1`, `arg2`, `arg3`, `arg4` | Substring_bynumber получает match data и номер группы, затем буфер/длину результата. Callout_enumerate получает code, callback и данные; get_error_message — код ошибки, буфер и ёмкость. |
 
-- [`text\regex\pcre2_callout_enumerate_16`](../../docs/core_catalog/bindings/text.lm2#L4306)
+- [`text.regex\pcre2_callout_enumerate_16`](../../docs/core_catalog/bindings/text.lm2#L4306)
 
   **Форма вызова [`pcre2_callout_enumerate_16`](../../docs/core_catalog/bindings/text.lm2#L4306):**
 
   ```lm2
-  text\regex\pcre2\pcre2_callout_enumerate_16(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_callout_enumerate_16(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [pcre2_pattern_info.c:266 (pcre2_callout_enumerate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_pattern_info.c&lang=ru#line-266)
@@ -3874,12 +3874,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_callout_enumerate_32`](../../docs/core_catalog/bindings/text.lm2#L4461)
+- [`text.regex\pcre2_callout_enumerate_32`](../../docs/core_catalog/bindings/text.lm2#L4461)
 
   **Форма вызова [`pcre2_callout_enumerate_32`](../../docs/core_catalog/bindings/text.lm2#L4461):**
 
   ```lm2
-  text\regex\pcre2\pcre2_callout_enumerate_32(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_callout_enumerate_32(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [pcre2_pattern_info.c:266 (pcre2_callout_enumerate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_pattern_info.c&lang=ru#line-266)
@@ -3892,12 +3892,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_callout_enumerate_8`](../../docs/core_catalog/bindings/text.lm2#L4616)
+- [`text.regex\pcre2_callout_enumerate_8`](../../docs/core_catalog/bindings/text.lm2#L4616)
 
   **Форма вызова [`pcre2_callout_enumerate_8`](../../docs/core_catalog/bindings/text.lm2#L4616):**
 
   ```lm2
-  text\regex\pcre2\pcre2_callout_enumerate_8(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_callout_enumerate_8(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [pcre2_pattern_info.c:266 (pcre2_callout_enumerate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_pattern_info.c&lang=ru#line-266)
@@ -3910,12 +3910,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_get_error_message_16`](../../docs/core_catalog/bindings/text.lm2#L4089)
+- [`text.regex\pcre2_get_error_message_16`](../../docs/core_catalog/bindings/text.lm2#L4089)
 
   **Форма вызова [`pcre2_get_error_message_16`](../../docs/core_catalog/bindings/text.lm2#L4089):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_error_message_16(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_get_error_message_16(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [pcre2_error.c:333 (pcre2_get_error_message)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_error.c&lang=ru#line-333)
@@ -3928,12 +3928,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_get_error_message_32`](../../docs/core_catalog/bindings/text.lm2#L4103)
+- [`text.regex\pcre2_get_error_message_32`](../../docs/core_catalog/bindings/text.lm2#L4103)
 
   **Форма вызова [`pcre2_get_error_message_32`](../../docs/core_catalog/bindings/text.lm2#L4103):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_error_message_32(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_get_error_message_32(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [pcre2_error.c:333 (pcre2_get_error_message)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_error.c&lang=ru#line-333)
@@ -3946,12 +3946,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_get_error_message_8`](../../docs/core_catalog/bindings/text.lm2#L4117)
+- [`text.regex\pcre2_get_error_message_8`](../../docs/core_catalog/bindings/text.lm2#L4117)
 
   **Форма вызова [`pcre2_get_error_message_8`](../../docs/core_catalog/bindings/text.lm2#L4117):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_error_message_8(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_get_error_message_8(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [pcre2_error.c:333 (pcre2_get_error_message)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_error.c&lang=ru#line-333)
@@ -3964,12 +3964,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_get_mark_16`](../../docs/core_catalog/bindings/text.lm2#L6470)
+- [`text.regex\pcre2_get_mark_16`](../../docs/core_catalog/bindings/text.lm2#L6470)
 
   **Форма вызова [`pcre2_get_mark_16`](../../docs/core_catalog/bindings/text.lm2#L6470):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_mark_16(input_arg1)
+  text.regex\pcre2\pcre2_get_mark_16(input_arg1)
   ```
 
   **Реализация C:** [pcre2_match_data.c:118 (pcre2_get_mark)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=ru#line-118)
@@ -3982,12 +3982,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_get_mark_32`](../../docs/core_catalog/bindings/text.lm2#L6525)
+- [`text.regex\pcre2_get_mark_32`](../../docs/core_catalog/bindings/text.lm2#L6525)
 
   **Форма вызова [`pcre2_get_mark_32`](../../docs/core_catalog/bindings/text.lm2#L6525):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_mark_32(input_arg1)
+  text.regex\pcre2\pcre2_get_mark_32(input_arg1)
   ```
 
   **Реализация C:** [pcre2_match_data.c:118 (pcre2_get_mark)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=ru#line-118)
@@ -4000,12 +4000,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_get_mark_8`](../../docs/core_catalog/bindings/text.lm2#L6580)
+- [`text.regex\pcre2_get_mark_8`](../../docs/core_catalog/bindings/text.lm2#L6580)
 
   **Форма вызова [`pcre2_get_mark_8`](../../docs/core_catalog/bindings/text.lm2#L6580):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_mark_8(input_arg1)
+  text.regex\pcre2\pcre2_get_mark_8(input_arg1)
   ```
 
   **Реализация C:** [pcre2_match_data.c:118 (pcre2_get_mark)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=ru#line-118)
@@ -4018,12 +4018,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_get_ovector_count_16`](../../docs/core_catalog/bindings/text.lm2#L6507)
+- [`text.regex\pcre2_get_ovector_count_16`](../../docs/core_catalog/bindings/text.lm2#L6507)
 
   **Форма вызова [`pcre2_get_ovector_count_16`](../../docs/core_catalog/bindings/text.lm2#L6507):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_ovector_count_16(input_arg1)
+  text.regex\pcre2\pcre2_get_ovector_count_16(input_arg1)
   ```
 
   <a id="worked-capi_1f2a32b07aed4bd4"></a>
@@ -4032,7 +4032,7 @@ Substitute применяет шаблон и формирует строку з
   Сравним результат `pcre2_get_ovector_count_16` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :uint32_t text\regex\pcre2\pcre2_get_ovector_count_16(inputPcre2MatchData161)
+  measured :uint32_t text.regex\pcre2\pcre2_get_ovector_count_16(inputPcre2MatchData161)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -4048,12 +4048,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_get_ovector_count_32`](../../docs/core_catalog/bindings/text.lm2#L6562)
+- [`text.regex\pcre2_get_ovector_count_32`](../../docs/core_catalog/bindings/text.lm2#L6562)
 
   **Форма вызова [`pcre2_get_ovector_count_32`](../../docs/core_catalog/bindings/text.lm2#L6562):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_ovector_count_32(input_arg1)
+  text.regex\pcre2\pcre2_get_ovector_count_32(input_arg1)
   ```
 
   **Реализация C:** [pcre2_match_data.c:142 (pcre2_get_ovector_count)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=ru#line-142)
@@ -4066,12 +4066,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_get_ovector_count_8`](../../docs/core_catalog/bindings/text.lm2#L6617)
+- [`text.regex\pcre2_get_ovector_count_8`](../../docs/core_catalog/bindings/text.lm2#L6617)
 
   **Форма вызова [`pcre2_get_ovector_count_8`](../../docs/core_catalog/bindings/text.lm2#L6617):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_ovector_count_8(input_arg1)
+  text.regex\pcre2\pcre2_get_ovector_count_8(input_arg1)
   ```
 
   **Реализация C:** [pcre2_match_data.c:142 (pcre2_get_ovector_count)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=ru#line-142)
@@ -4084,12 +4084,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_get_ovector_pointer_16`](../../docs/core_catalog/bindings/text.lm2#L6479)
+- [`text.regex\pcre2_get_ovector_pointer_16`](../../docs/core_catalog/bindings/text.lm2#L6479)
 
   **Форма вызова [`pcre2_get_ovector_pointer_16`](../../docs/core_catalog/bindings/text.lm2#L6479):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_ovector_pointer_16(input_arg1)
+  text.regex\pcre2\pcre2_get_ovector_pointer_16(input_arg1)
   ```
 
   **Реализация C:** [pcre2_match_data.c:130 (pcre2_get_ovector_pointer)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=ru#line-130)
@@ -4102,12 +4102,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_get_ovector_pointer_32`](../../docs/core_catalog/bindings/text.lm2#L6534)
+- [`text.regex\pcre2_get_ovector_pointer_32`](../../docs/core_catalog/bindings/text.lm2#L6534)
 
   **Форма вызова [`pcre2_get_ovector_pointer_32`](../../docs/core_catalog/bindings/text.lm2#L6534):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_ovector_pointer_32(input_arg1)
+  text.regex\pcre2\pcre2_get_ovector_pointer_32(input_arg1)
   ```
 
   **Реализация C:** [pcre2_match_data.c:130 (pcre2_get_ovector_pointer)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=ru#line-130)
@@ -4120,12 +4120,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_get_ovector_pointer_8`](../../docs/core_catalog/bindings/text.lm2#L6589)
+- [`text.regex\pcre2_get_ovector_pointer_8`](../../docs/core_catalog/bindings/text.lm2#L6589)
 
   **Форма вызова [`pcre2_get_ovector_pointer_8`](../../docs/core_catalog/bindings/text.lm2#L6589):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_ovector_pointer_8(input_arg1)
+  text.regex\pcre2\pcre2_get_ovector_pointer_8(input_arg1)
   ```
 
   **Реализация C:** [pcre2_match_data.c:130 (pcre2_get_ovector_pointer)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=ru#line-130)
@@ -4138,12 +4138,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_get_startchar_16`](../../docs/core_catalog/bindings/text.lm2#L6498)
+- [`text.regex\pcre2_get_startchar_16`](../../docs/core_catalog/bindings/text.lm2#L6498)
 
   **Форма вызова [`pcre2_get_startchar_16`](../../docs/core_catalog/bindings/text.lm2#L6498):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_startchar_16(input_arg1)
+  text.regex\pcre2\pcre2_get_startchar_16(input_arg1)
   ```
 
   **Реализация C:** [pcre2_match_data.c:154 (pcre2_get_startchar)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=ru#line-154)
@@ -4156,12 +4156,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_get_startchar_32`](../../docs/core_catalog/bindings/text.lm2#L6553)
+- [`text.regex\pcre2_get_startchar_32`](../../docs/core_catalog/bindings/text.lm2#L6553)
 
   **Форма вызова [`pcre2_get_startchar_32`](../../docs/core_catalog/bindings/text.lm2#L6553):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_startchar_32(input_arg1)
+  text.regex\pcre2\pcre2_get_startchar_32(input_arg1)
   ```
 
   **Реализация C:** [pcre2_match_data.c:154 (pcre2_get_startchar)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=ru#line-154)
@@ -4174,12 +4174,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_get_startchar_8`](../../docs/core_catalog/bindings/text.lm2#L6608)
+- [`text.regex\pcre2_get_startchar_8`](../../docs/core_catalog/bindings/text.lm2#L6608)
 
   **Форма вызова [`pcre2_get_startchar_8`](../../docs/core_catalog/bindings/text.lm2#L6608):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_startchar_8(input_arg1)
+  text.regex\pcre2\pcre2_get_startchar_8(input_arg1)
   ```
 
   **Реализация C:** [pcre2_match_data.c:154 (pcre2_get_startchar)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=ru#line-154)
@@ -4192,7 +4192,7 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_regcomp`](../../docs/core_catalog/bindings/text.lm2#L5875)
+- [`text.regex\pcre2_regcomp`](../../docs/core_catalog/bindings/text.lm2#L5875)
 
   function. Фактический код находится в function с именами pcre2_xxx для уникальности. Имена POSIX предоставляются в виде макросов для совместимости API с function регулярных выражений POSIX. Это сделано для того, чтобы гарантировать, что они всегда связаны с библиотекой PCRE2, а не случайно откуда-то еще (regex_t в других местах отличается по размеру).
 
@@ -4201,7 +4201,7 @@ Substitute применяет шаблон и формирует строку з
   **Форма вызова [`pcre2_regcomp`](../../docs/core_catalog/bindings/text.lm2#L5875):**
 
   ```lm2
-  text\regex\pcre2\pcre2_regcomp(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_regcomp(input_arg1 input_arg2 input_arg3)
   ```
 
   <details>
@@ -4222,14 +4222,14 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_regerror`](../../docs/core_catalog/bindings/text.lm2#L4135)
+- [`text.regex\pcre2_regerror`](../../docs/core_catalog/bindings/text.lm2#L4135)
 
   ********************************************** Перевести error code в string * ***********************************************
 
   **Форма вызова [`pcre2_regerror`](../../docs/core_catalog/bindings/text.lm2#L4135):**
 
   ```lm2
-  text\regex\pcre2\pcre2_regerror(input_arg1 input_arg2 input_arg3 input_arg4)
+  text.regex\pcre2\pcre2_regerror(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация C:** [pcre2posix.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2posix.c&lang=ru#line-199)
@@ -4242,14 +4242,14 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_regfree`](../../docs/core_catalog/bindings/text.lm2#L6664)
+- [`text.regex\pcre2_regfree`](../../docs/core_catalog/bindings/text.lm2#L6664)
 
   ********************************************** Свободное хранилище, хранимое с помощью регулярного выражения * ***********************************************
 
   **Форма вызова [`pcre2_regfree`](../../docs/core_catalog/bindings/text.lm2#L6664):**
 
   ```lm2
-  text\regex\pcre2\pcre2_regfree(input_arg1)
+  text.regex\pcre2\pcre2_regfree(input_arg1)
   ```
 
   **Реализация C:** [pcre2posix.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2posix.c&lang=ru#line-255)
@@ -4262,12 +4262,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_substring_copy_bynumber_16`](../../docs/core_catalog/bindings/text.lm2#L5485)
+- [`text.regex\pcre2_substring_copy_bynumber_16`](../../docs/core_catalog/bindings/text.lm2#L5485)
 
   **Форма вызова [`pcre2_substring_copy_bynumber_16`](../../docs/core_catalog/bindings/text.lm2#L5485):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_copy_bynumber_16(input_arg1 input_arg2 input_arg3 input_arg4)
+  text.regex\pcre2\pcre2_substring_copy_bynumber_16(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация C:** [pcre2_substring.c:117 (pcre2_substring_copy_bynumber)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=ru#line-117)
@@ -4280,12 +4280,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_substring_copy_bynumber_32`](../../docs/core_catalog/bindings/text.lm2#L5605)
+- [`text.regex\pcre2_substring_copy_bynumber_32`](../../docs/core_catalog/bindings/text.lm2#L5605)
 
   **Форма вызова [`pcre2_substring_copy_bynumber_32`](../../docs/core_catalog/bindings/text.lm2#L5605):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_copy_bynumber_32(input_arg1 input_arg2 input_arg3 input_arg4)
+  text.regex\pcre2\pcre2_substring_copy_bynumber_32(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация C:** [pcre2_substring.c:117 (pcre2_substring_copy_bynumber)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=ru#line-117)
@@ -4298,12 +4298,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_substring_copy_bynumber_8`](../../docs/core_catalog/bindings/text.lm2#L5725)
+- [`text.regex\pcre2_substring_copy_bynumber_8`](../../docs/core_catalog/bindings/text.lm2#L5725)
 
   **Форма вызова [`pcre2_substring_copy_bynumber_8`](../../docs/core_catalog/bindings/text.lm2#L5725):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_copy_bynumber_8(input_arg1 input_arg2 input_arg3 input_arg4)
+  text.regex\pcre2\pcre2_substring_copy_bynumber_8(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация C:** [pcre2_substring.c:117 (pcre2_substring_copy_bynumber)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=ru#line-117)
@@ -4316,12 +4316,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_substring_free_16`](../../docs/core_catalog/bindings/text.lm2#L5988)
+- [`text.regex\pcre2_substring_free_16`](../../docs/core_catalog/bindings/text.lm2#L5988)
 
   **Форма вызова [`pcre2_substring_free_16`](../../docs/core_catalog/bindings/text.lm2#L5988):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_free_16(input_arg1)
+  text.regex\pcre2\pcre2_substring_free_16(input_arg1)
   ```
 
   **Реализация C:** [pcre2_substring.c:238 (pcre2_substring_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=ru#line-238)
@@ -4334,12 +4334,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_substring_free_32`](../../docs/core_catalog/bindings/text.lm2#L6002)
+- [`text.regex\pcre2_substring_free_32`](../../docs/core_catalog/bindings/text.lm2#L6002)
 
   **Форма вызова [`pcre2_substring_free_32`](../../docs/core_catalog/bindings/text.lm2#L6002):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_free_32(input_arg1)
+  text.regex\pcre2\pcre2_substring_free_32(input_arg1)
   ```
 
   **Реализация C:** [pcre2_substring.c:238 (pcre2_substring_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=ru#line-238)
@@ -4352,12 +4352,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_substring_free_8`](../../docs/core_catalog/bindings/text.lm2#L6016)
+- [`text.regex\pcre2_substring_free_8`](../../docs/core_catalog/bindings/text.lm2#L6016)
 
   **Форма вызова [`pcre2_substring_free_8`](../../docs/core_catalog/bindings/text.lm2#L6016):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_free_8(input_arg1)
+  text.regex\pcre2\pcre2_substring_free_8(input_arg1)
   ```
 
   **Реализация C:** [pcre2_substring.c:238 (pcre2_substring_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=ru#line-238)
@@ -4370,12 +4370,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_substring_get_bynumber_16`](../../docs/core_catalog/bindings/text.lm2#L5501)
+- [`text.regex\pcre2_substring_get_bynumber_16`](../../docs/core_catalog/bindings/text.lm2#L5501)
 
   **Форма вызова [`pcre2_substring_get_bynumber_16`](../../docs/core_catalog/bindings/text.lm2#L5501):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_get_bynumber_16(input_arg1 input_arg2 input_arg3 input_arg4)
+  text.regex\pcre2\pcre2_substring_get_bynumber_16(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация C:** [pcre2_substring.c:205 (pcre2_substring_get_bynumber)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=ru#line-205)
@@ -4388,12 +4388,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_substring_get_bynumber_32`](../../docs/core_catalog/bindings/text.lm2#L5621)
+- [`text.regex\pcre2_substring_get_bynumber_32`](../../docs/core_catalog/bindings/text.lm2#L5621)
 
   **Форма вызова [`pcre2_substring_get_bynumber_32`](../../docs/core_catalog/bindings/text.lm2#L5621):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_get_bynumber_32(input_arg1 input_arg2 input_arg3 input_arg4)
+  text.regex\pcre2\pcre2_substring_get_bynumber_32(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация C:** [pcre2_substring.c:205 (pcre2_substring_get_bynumber)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=ru#line-205)
@@ -4406,12 +4406,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_substring_get_bynumber_8`](../../docs/core_catalog/bindings/text.lm2#L5741)
+- [`text.regex\pcre2_substring_get_bynumber_8`](../../docs/core_catalog/bindings/text.lm2#L5741)
 
   **Форма вызова [`pcre2_substring_get_bynumber_8`](../../docs/core_catalog/bindings/text.lm2#L5741):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_get_bynumber_8(input_arg1 input_arg2 input_arg3 input_arg4)
+  text.regex\pcre2\pcre2_substring_get_bynumber_8(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация C:** [pcre2_substring.c:205 (pcre2_substring_get_bynumber)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=ru#line-205)
@@ -4424,12 +4424,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_substring_length_bynumber_16`](../../docs/core_catalog/bindings/text.lm2#L5515)
+- [`text.regex\pcre2_substring_length_bynumber_16`](../../docs/core_catalog/bindings/text.lm2#L5515)
 
   **Форма вызова [`pcre2_substring_length_bynumber_16`](../../docs/core_catalog/bindings/text.lm2#L5515):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_length_bynumber_16(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_substring_length_bynumber_16(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [pcre2_substring.c:313 (pcre2_substring_length_bynumber)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=ru#line-313)
@@ -4442,12 +4442,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_substring_length_bynumber_32`](../../docs/core_catalog/bindings/text.lm2#L5635)
+- [`text.regex\pcre2_substring_length_bynumber_32`](../../docs/core_catalog/bindings/text.lm2#L5635)
 
   **Форма вызова [`pcre2_substring_length_bynumber_32`](../../docs/core_catalog/bindings/text.lm2#L5635):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_length_bynumber_32(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_substring_length_bynumber_32(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [pcre2_substring.c:313 (pcre2_substring_length_bynumber)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=ru#line-313)
@@ -4460,12 +4460,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_substring_length_bynumber_8`](../../docs/core_catalog/bindings/text.lm2#L5755)
+- [`text.regex\pcre2_substring_length_bynumber_8`](../../docs/core_catalog/bindings/text.lm2#L5755)
 
   **Форма вызова [`pcre2_substring_length_bynumber_8`](../../docs/core_catalog/bindings/text.lm2#L5755):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_length_bynumber_8(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_substring_length_bynumber_8(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [pcre2_substring.c:313 (pcre2_substring_length_bynumber)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=ru#line-313)
@@ -4478,12 +4478,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_substring_list_free_16`](../../docs/core_catalog/bindings/text.lm2#L6634)
+- [`text.regex\pcre2_substring_list_free_16`](../../docs/core_catalog/bindings/text.lm2#L6634)
 
   **Форма вызова [`pcre2_substring_list_free_16`](../../docs/core_catalog/bindings/text.lm2#L6634):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_list_free_16(input_arg1)
+  text.regex\pcre2\pcre2_substring_list_free_16(input_arg1)
   ```
 
   **Реализация C:** [pcre2_substring.c:452 (pcre2_substring_list_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=ru#line-452)
@@ -4496,12 +4496,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_substring_list_free_32`](../../docs/core_catalog/bindings/text.lm2#L6643)
+- [`text.regex\pcre2_substring_list_free_32`](../../docs/core_catalog/bindings/text.lm2#L6643)
 
   **Форма вызова [`pcre2_substring_list_free_32`](../../docs/core_catalog/bindings/text.lm2#L6643):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_list_free_32(input_arg1)
+  text.regex\pcre2\pcre2_substring_list_free_32(input_arg1)
   ```
 
   **Реализация C:** [pcre2_substring.c:452 (pcre2_substring_list_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=ru#line-452)
@@ -4514,12 +4514,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_substring_list_free_8`](../../docs/core_catalog/bindings/text.lm2#L6652)
+- [`text.regex\pcre2_substring_list_free_8`](../../docs/core_catalog/bindings/text.lm2#L6652)
 
   **Форма вызова [`pcre2_substring_list_free_8`](../../docs/core_catalog/bindings/text.lm2#L6652):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_list_free_8(input_arg1)
+  text.regex\pcre2\pcre2_substring_list_free_8(input_arg1)
   ```
 
   **Реализация C:** [pcre2_substring.c:452 (pcre2_substring_list_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=ru#line-452)
@@ -4532,12 +4532,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_substring_list_get_16`](../../docs/core_catalog/bindings/text.lm2#L5455)
+- [`text.regex\pcre2_substring_list_get_16`](../../docs/core_catalog/bindings/text.lm2#L5455)
 
   **Форма вызова [`pcre2_substring_list_get_16`](../../docs/core_catalog/bindings/text.lm2#L5455):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_list_get_16(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_substring_list_get_16(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [pcre2_substring.c:379 (pcre2_substring_list_get)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=ru#line-379)
@@ -4550,12 +4550,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_substring_list_get_32`](../../docs/core_catalog/bindings/text.lm2#L5575)
+- [`text.regex\pcre2_substring_list_get_32`](../../docs/core_catalog/bindings/text.lm2#L5575)
 
   **Форма вызова [`pcre2_substring_list_get_32`](../../docs/core_catalog/bindings/text.lm2#L5575):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_list_get_32(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_substring_list_get_32(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [pcre2_substring.c:379 (pcre2_substring_list_get)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=ru#line-379)
@@ -4568,12 +4568,12 @@ Substitute применяет шаблон и формирует строку з
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text\regex\pcre2_substring_list_get_8`](../../docs/core_catalog/bindings/text.lm2#L5695)
+- [`text.regex\pcre2_substring_list_get_8`](../../docs/core_catalog/bindings/text.lm2#L5695)
 
   **Форма вызова [`pcre2_substring_list_get_8`](../../docs/core_catalog/bindings/text.lm2#L5695):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_list_get_8(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_substring_list_get_8(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [pcre2_substring.c:379 (pcre2_substring_list_get)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=ru#line-379)
@@ -4593,10 +4593,10 @@ Substitute применяет шаблон и формирует строку з
 
 ```lm2
 CaptureCapacity:
-    matchData :@text\regex\pcre2\pcre2_match_data_8
+    matchData :@text.regex\pcre2\pcre2_match_data_8
     return: uint32_t
     run:
-        pairs :uint32_t text\regex\pcre2\pcre2_get_ovector_count_8(matchData)
+        pairs :uint32_t text.regex\pcre2\pcre2_get_ovector_count_8(matchData)
         return: pairs - 1
 ```
 

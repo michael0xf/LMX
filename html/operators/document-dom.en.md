@@ -6,7 +6,7 @@ DOM document trees — the LibDOM library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `document\dom`.
+Group: `document.dom`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -40,7 +40,7 @@ A streaming parser consumes HTML or XML chunks and builds a DOM document. Signal
 | `data` | A name, namespace, text or property value. Get methods write the retrieved property through a result parameter; set methods receive its new value. |
 | `parser`, `data`, `params`, `len`, `source`, `length`, `fragment`, `pause` | The parser and an input-text chunk with its byte length; params/enc sets options and encoding, and fragment selects document-fragment construction. |
 
-- [`document\dom\dom_hubbub_fragment_parser_create`](../../docs/core_catalog/bindings/document.lm2#L33570)
+- [`document.dom\dom_hubbub_fragment_parser_create`](../../docs/core_catalog/bindings/document.lm2#L33570)
 
   Create a Hubbub parser instance for a document fragment
 
@@ -49,7 +49,7 @@ A streaming parser consumes HTML or XML chunks and builds a DOM document. Signal
   **Call shape [`dom_hubbub_fragment_parser_create`](../../docs/core_catalog/bindings/document.lm2#L33570):**
 
   ```lm2
-  document\dom\libdom\dom_hubbub_fragment_parser_create(input_params input_document input_parser input_fragment)
+  document.dom\libdom\dom_hubbub_fragment_parser_create(input_params input_document input_parser input_fragment)
   ```
 
   <details>
@@ -69,7 +69,7 @@ A streaming parser consumes HTML or XML chunks and builds a DOM document. Signal
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_hubbub_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L35846)
+- [`document.dom\dom_hubbub_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L35846)
 
   Notify parser that datastream is empty
 
@@ -80,7 +80,7 @@ A streaming parser consumes HTML or XML chunks and builds a DOM document. Signal
   **Call shape [`dom_hubbub_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L35846):**
 
   ```lm2
-  document\dom\libdom\dom_hubbub_parser_completed(input_parser)
+  document.dom\libdom\dom_hubbub_parser_completed(input_parser)
   ```
 
   <details>
@@ -100,7 +100,7 @@ A streaming parser consumes HTML or XML chunks and builds a DOM document. Signal
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_hubbub_parser_create`](../../docs/core_catalog/bindings/document.lm2#L33586)
+- [`document.dom\dom_hubbub_parser_create`](../../docs/core_catalog/bindings/document.lm2#L33586)
 
   Create a Hubbub parser instance
 
@@ -109,7 +109,7 @@ A streaming parser consumes HTML or XML chunks and builds a DOM document. Signal
   **Call shape [`dom_hubbub_parser_create`](../../docs/core_catalog/bindings/document.lm2#L33586):**
 
   ```lm2
-  document\dom\libdom\dom_hubbub_parser_create(input_params input_parser input_document)
+  document.dom\libdom\dom_hubbub_parser_create(input_params input_parser input_document)
   ```
 
   **C implementation:** [parser.c:750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=en#line-750)
@@ -122,14 +122,14 @@ A streaming parser consumes HTML or XML chunks and builds a DOM document. Signal
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_hubbub_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L35855)
+- [`document.dom\dom_hubbub_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L35855)
 
   Destroy a Hubbub parser instance
 
   **Call shape [`dom_hubbub_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L35855):**
 
   ```lm2
-  document\dom\libdom\dom_hubbub_parser_destroy(input_parser)
+  document.dom\libdom\dom_hubbub_parser_destroy(input_parser)
   ```
 
   **C implementation:** [parser.c:997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=en#line-997)
@@ -142,7 +142,7 @@ A streaming parser consumes HTML or XML chunks and builds a DOM document. Signal
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_hubbub_parser_get_encoding`](../../docs/core_catalog/bindings/document.lm2#L33600)
+- [`document.dom\dom_hubbub_parser_get_encoding`](../../docs/core_catalog/bindings/document.lm2#L33600)
 
   Retrieve the document's encoding
 
@@ -151,7 +151,7 @@ A streaming parser consumes HTML or XML chunks and builds a DOM document. Signal
   **Call shape [`dom_hubbub_parser_get_encoding`](../../docs/core_catalog/bindings/document.lm2#L33600):**
 
   ```lm2
-  document\dom\libdom\dom_hubbub_parser_get_encoding(input_parser input_source)
+  document.dom\libdom\dom_hubbub_parser_get_encoding(input_parser input_source)
   ```
 
   <details>
@@ -171,14 +171,14 @@ A streaming parser consumes HTML or XML chunks and builds a DOM document. Signal
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_hubbub_parser_insert_chunk`](../../docs/core_catalog/bindings/document.lm2#L33538)
+- [`document.dom\dom_hubbub_parser_insert_chunk`](../../docs/core_catalog/bindings/document.lm2#L33538)
 
   insert data into the parse stream but do not parse it
 
   **Call shape [`dom_hubbub_parser_insert_chunk`](../../docs/core_catalog/bindings/document.lm2#L33538):**
 
   ```lm2
-  document\dom\libdom\dom_hubbub_parser_insert_chunk(input_parser input_data input_length)
+  document.dom\libdom\dom_hubbub_parser_insert_chunk(input_parser input_data input_length)
   ```
 
   **C implementation:** [parser.c:982](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=en#line-982)
@@ -191,7 +191,7 @@ A streaming parser consumes HTML or XML chunks and builds a DOM document. Signal
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_hubbub_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L33524)
+- [`document.dom\dom_hubbub_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L33524)
 
   Parse a chunk of data
 
@@ -201,7 +201,7 @@ A streaming parser consumes HTML or XML chunks and builds a DOM document. Signal
   **Call shape [`dom_hubbub_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L33524):**
 
   ```lm2
-  document\dom\libdom\dom_hubbub_parser_parse_chunk(input_parser input_data input_len)
+  document.dom\libdom\dom_hubbub_parser_parse_chunk(input_parser input_data input_len)
   ```
 
   <details>
@@ -221,7 +221,7 @@ A streaming parser consumes HTML or XML chunks and builds a DOM document. Signal
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_hubbub_parser_pause`](../../docs/core_catalog/bindings/document.lm2#L33552)
+- [`document.dom\dom_hubbub_parser_pause`](../../docs/core_catalog/bindings/document.lm2#L33552)
 
   Set the Parse pause state.
 
@@ -231,7 +231,7 @@ A streaming parser consumes HTML or XML chunks and builds a DOM document. Signal
   **Call shape [`dom_hubbub_parser_pause`](../../docs/core_catalog/bindings/document.lm2#L33552):**
 
   ```lm2
-  document\dom\libdom\dom_hubbub_parser_pause(input_parser input_pause)
+  document.dom\libdom\dom_hubbub_parser_pause(input_parser input_pause)
   ```
 
   **C implementation:** [parser.c:1079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=en#line-1079)
@@ -244,7 +244,7 @@ A streaming parser consumes HTML or XML chunks and builds a DOM document. Signal
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_xml_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L35943)
+- [`document.dom\dom_xml_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L35943)
 
   Notify parser that datastream is empty
 
@@ -255,7 +255,7 @@ A streaming parser consumes HTML or XML chunks and builds a DOM document. Signal
   **Call shape [`dom_xml_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L35943):**
 
   ```lm2
-  document\dom\libdom\dom_xml_parser_completed(input_parser)
+  document.dom\libdom\dom_xml_parser_completed(input_parser)
   ```
 
   <a id="worked-capi_76fc9df448c63c6b"></a>
@@ -265,10 +265,10 @@ A streaming parser consumes HTML or XML chunks and builds a DOM document. Signal
 
   ```lm2
   ReadDomXmlParserCompleted:
-      parser :@document\dom\libdom\dom_xml_parser
-      return: document\dom\libdom\dom_xml_error
+      parser :@document.dom\libdom\dom_xml_parser
+      return: document.dom\libdom\dom_xml_error
       run:
-          return: document\dom\libdom\dom_xml_parser_completed(parser)
+          return: document.dom\libdom\dom_xml_parser_completed(parser)
   ```
 
   Calling `run` yields a `dom_xml_error` value that another method of the same input type can receive.
@@ -283,7 +283,7 @@ A streaming parser consumes HTML or XML chunks and builds a DOM document. Signal
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_xml_parser_create`](../../docs/core_catalog/bindings/document.lm2#L26529)
+- [`document.dom\dom_xml_parser_create`](../../docs/core_catalog/bindings/document.lm2#L26529)
 
   Create an XML parser instance
 
@@ -294,7 +294,7 @@ A streaming parser consumes HTML or XML chunks and builds a DOM document. Signal
   **Call shape [`dom_xml_parser_create`](../../docs/core_catalog/bindings/document.lm2#L26529):**
 
   ```lm2
-  document\dom\libdom\dom_xml_parser_create(input_enc input_int_enc input_msg input_mctx input_document)
+  document.dom\libdom\dom_xml_parser_create(input_enc input_int_enc input_msg input_mctx input_document)
   ```
 
   **C implementation:** [expat_xmlparser.c:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fxml%2Fexpat_xmlparser.c&lang=en#line-479)
@@ -307,14 +307,14 @@ A streaming parser consumes HTML or XML chunks and builds a DOM document. Signal
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_xml_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L35952)
+- [`document.dom\dom_xml_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L35952)
 
   Destroy an XML parser instance
 
   **Call shape [`dom_xml_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L35952):**
 
   ```lm2
-  document\dom\libdom\dom_xml_parser_destroy(input_parser)
+  document.dom\libdom\dom_xml_parser_destroy(input_parser)
   ```
 
   **C implementation:** [expat_xmlparser.c:566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fxml%2Fexpat_xmlparser.c&lang=en#line-566)
@@ -327,7 +327,7 @@ A streaming parser consumes HTML or XML chunks and builds a DOM document. Signal
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_xml_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L33772)
+- [`document.dom\dom_xml_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L33772)
 
   Parse a chunk of data
 
@@ -336,7 +336,7 @@ A streaming parser consumes HTML or XML chunks and builds a DOM document. Signal
   **Call shape [`dom_xml_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L33772):**
 
   ```lm2
-  document\dom\libdom\dom_xml_parser_parse_chunk(input_parser input_data input_len)
+  document.dom\libdom\dom_xml_parser_parse_chunk(input_parser input_data input_len)
   ```
 
   **C implementation:** [expat_xmlparser.c:584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fxml%2Fexpat_xmlparser.c&lang=en#line-584)
@@ -359,7 +359,7 @@ An attribute has a name, value and owning element. Namespace and type queries de
 | `a`, `attr` | The DOM document, node or specialized element whose content/property is processed. Its type determines the available operations. |
 | `value`, `result` | A name, namespace, text or property value. Get methods write the retrieved property through a result parameter; set methods receive its new value. |
 
-- [`document\dom\dom_attr_get_bool`](../../docs/core_catalog/bindings/document.lm2#L26703)
+- [`document.dom\dom_attr_get_bool`](../../docs/core_catalog/bindings/document.lm2#L26703)
 
   Get the bool value of this attribute
 
@@ -370,7 +370,7 @@ An attribute has a name, value and owning element. Namespace and type queries de
   **Call shape [`dom_attr_get_bool`](../../docs/core_catalog/bindings/document.lm2#L26703):**
 
   ```lm2
-  document\dom\libdom\dom_attr_get_bool(input_a input_value)
+  document.dom\libdom\dom_attr_get_bool(input_a input_value)
   ```
 
   **C implementation:** [attr.c:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=en#line-341)
@@ -383,7 +383,7 @@ An attribute has a name, value and owning element. Namespace and type queries de
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_attr_get_integer`](../../docs/core_catalog/bindings/document.lm2#L26717)
+- [`document.dom\dom_attr_get_integer`](../../docs/core_catalog/bindings/document.lm2#L26717)
 
   Get the integer value of this attribute
 
@@ -394,7 +394,7 @@ An attribute has a name, value and owning element. Namespace and type queries de
   **Call shape [`dom_attr_get_integer`](../../docs/core_catalog/bindings/document.lm2#L26717):**
 
   ```lm2
-  document\dom\libdom\dom_attr_get_integer(input_a input_value)
+  document.dom\libdom\dom_attr_get_integer(input_a input_value)
   ```
 
   **C implementation:** [attr.c:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=en#line-207)
@@ -407,12 +407,12 @@ An attribute has a name, value and owning element. Namespace and type queries de
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_attr_get_name`](../../docs/core_catalog/bindings/document.lm2#L33818)
+- [`document.dom\dom_attr_get_name`](../../docs/core_catalog/bindings/document.lm2#L33818)
 
   **Call shape [`dom_attr_get_name`](../../docs/core_catalog/bindings/document.lm2#L33818):**
 
   ```lm2
-  document\dom\libdom\dom_attr_get_name(input_attr input_result)
+  document.dom\libdom\dom_attr_get_name(input_attr input_result)
   ```
 
   **Implementation in header:** [attr.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=en#line-53) · [LMX adapter: document.lm2:33810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33810)
@@ -425,12 +425,12 @@ An attribute has a name, value and owning element. Namespace and type queries de
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_attr_get_schema_type_info`](../../docs/core_catalog/bindings/document.lm2#L33852)
+- [`document.dom\dom_attr_get_schema_type_info`](../../docs/core_catalog/bindings/document.lm2#L33852)
 
   **Call shape [`dom_attr_get_schema_type_info`](../../docs/core_catalog/bindings/document.lm2#L33852):**
 
   ```lm2
-  document\dom\libdom\dom_attr_get_schema_type_info(input_attr input_result)
+  document.dom\libdom\dom_attr_get_schema_type_info(input_attr input_result)
   ```
 
   **Implementation in header:** [attr.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=en#line-95) · [LMX adapter: document.lm2:33844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33844)
@@ -443,7 +443,7 @@ An attribute has a name, value and owning element. Namespace and type queries de
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_attr_get_short`](../../docs/core_catalog/bindings/document.lm2#L26731)
+- [`document.dom\dom_attr_get_short`](../../docs/core_catalog/bindings/document.lm2#L26731)
 
   Get the short value of this attribute
 
@@ -454,7 +454,7 @@ An attribute has a name, value and owning element. Namespace and type queries de
   **Call shape [`dom_attr_get_short`](../../docs/core_catalog/bindings/document.lm2#L26731):**
 
   ```lm2
-  document\dom\libdom\dom_attr_get_short(input_a input_value)
+  document.dom\libdom\dom_attr_get_short(input_a input_value)
   ```
 
   **C implementation:** [attr.c:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=en#line-274)
@@ -467,12 +467,12 @@ An attribute has a name, value and owning element. Namespace and type queries de
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_attr_get_specified`](../../docs/core_catalog/bindings/document.lm2#L33798)
+- [`document.dom\dom_attr_get_specified`](../../docs/core_catalog/bindings/document.lm2#L33798)
 
   **Call shape [`dom_attr_get_specified`](../../docs/core_catalog/bindings/document.lm2#L33798):**
 
   ```lm2
-  document\dom\libdom\dom_attr_get_specified(input_attr input_result)
+  document.dom\libdom\dom_attr_get_specified(input_attr input_result)
   ```
 
   **Implementation in header:** [attr.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=en#line-61) · [LMX adapter: document.lm2:33790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33790)
@@ -485,7 +485,7 @@ An attribute has a name, value and owning element. Namespace and type queries de
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_attr_get_type`](../../docs/core_catalog/bindings/document.lm2#L35638)
+- [`document.dom\dom_attr_get_type`](../../docs/core_catalog/bindings/document.lm2#L35638)
 
   Following are our implementation specific APIs.
 
@@ -494,7 +494,7 @@ An attribute has a name, value and owning element. Namespace and type queries de
   **Call shape [`dom_attr_get_type`](../../docs/core_catalog/bindings/document.lm2#L35638):**
 
   ```lm2
-  document\dom\libdom\dom_attr_get_type(input_a)
+  document.dom\libdom\dom_attr_get_type(input_a)
   ```
 
   <a id="worked-capi_122ba09db486eb7e"></a>
@@ -504,10 +504,10 @@ An attribute has a name, value and owning element. Namespace and type queries de
 
   ```lm2
   ReadDomAttrGetType:
-      a :@document\dom\libdom\dom_attr
-      return: document\dom\libdom\dom_attr_type
+      a :@document.dom\libdom\dom_attr
+      return: document.dom\libdom\dom_attr_type
       run:
-          return: document\dom\libdom\dom_attr_get_type(a)
+          return: document.dom\libdom\dom_attr_get_type(a)
   ```
 
   Calling `run` yields a `dom_attr_type` value that another method of the same input type can receive.
@@ -550,12 +550,12 @@ An attribute has a name, value and owning element. Namespace and type queries de
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_attr_get_value`](../../docs/core_catalog/bindings/document.lm2#L33825)
+- [`document.dom\dom_attr_get_value`](../../docs/core_catalog/bindings/document.lm2#L33825)
 
   **Call shape [`dom_attr_get_value`](../../docs/core_catalog/bindings/document.lm2#L33825):**
 
   ```lm2
-  document\dom\libdom\dom_attr_get_value(input_attr input_result)
+  document.dom\libdom\dom_attr_get_value(input_attr input_result)
   ```
 
   **Implementation in header:** [attr.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=en#line-70) · [LMX adapter: document.lm2:33810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33810)
@@ -568,12 +568,12 @@ An attribute has a name, value and owning element. Namespace and type queries de
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_attr_is_id`](../../docs/core_catalog/bindings/document.lm2#L33805)
+- [`document.dom\dom_attr_is_id`](../../docs/core_catalog/bindings/document.lm2#L33805)
 
   **Call shape [`dom_attr_is_id`](../../docs/core_catalog/bindings/document.lm2#L33805):**
 
   ```lm2
-  document\dom\libdom\dom_attr_is_id(input_attr input_result)
+  document.dom\libdom\dom_attr_is_id(input_attr input_result)
   ```
 
   **Implementation in header:** [attr.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=en#line-104) · [LMX adapter: document.lm2:33790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33790)
@@ -586,14 +586,14 @@ An attribute has a name, value and owning element. Namespace and type queries de
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_attr_mark_readonly`](../../docs/core_catalog/bindings/document.lm2#L35647)
+- [`document.dom\dom_attr_mark_readonly`](../../docs/core_catalog/bindings/document.lm2#L35647)
 
   Make a attribute node readonly
 
   **Call shape [`dom_attr_mark_readonly`](../../docs/core_catalog/bindings/document.lm2#L35647):**
 
   ```lm2
-  document\dom\libdom\dom_attr_mark_readonly(input_a)
+  document.dom\libdom\dom_attr_mark_readonly(input_a)
   ```
 
   <details>
@@ -613,7 +613,7 @@ An attribute has a name, value and owning element. Namespace and type queries de
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_attr_set_bool`](../../docs/core_catalog/bindings/document.lm2#L26689)
+- [`document.dom\dom_attr_set_bool`](../../docs/core_catalog/bindings/document.lm2#L26689)
 
   Set the bool value of this attribute
 
@@ -625,7 +625,7 @@ An attribute has a name, value and owning element. Namespace and type queries de
   **Call shape [`dom_attr_set_bool`](../../docs/core_catalog/bindings/document.lm2#L26689):**
 
   ```lm2
-  document\dom\libdom\dom_attr_set_bool(input_a input_value)
+  document.dom\libdom\dom_attr_set_bool(input_a input_value)
   ```
 
   **C implementation:** [attr.c:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=en#line-361)
@@ -638,7 +638,7 @@ An attribute has a name, value and owning element. Namespace and type queries de
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_attr_set_integer`](../../docs/core_catalog/bindings/document.lm2#L26746)
+- [`document.dom\dom_attr_set_integer`](../../docs/core_catalog/bindings/document.lm2#L26746)
 
   Set the integer value of this attribute
 
@@ -650,7 +650,7 @@ An attribute has a name, value and owning element. Namespace and type queries de
   **Call shape [`dom_attr_set_integer`](../../docs/core_catalog/bindings/document.lm2#L26746):**
 
   ```lm2
-  document\dom\libdom\dom_attr_set_integer(input_a input_value)
+  document.dom\libdom\dom_attr_set_integer(input_a input_value)
   ```
 
   **C implementation:** [attr.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=en#line-227)
@@ -663,7 +663,7 @@ An attribute has a name, value and owning element. Namespace and type queries de
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_attr_set_short`](../../docs/core_catalog/bindings/document.lm2#L26761)
+- [`document.dom\dom_attr_set_short`](../../docs/core_catalog/bindings/document.lm2#L26761)
 
   Set the short value of this attribute
 
@@ -675,7 +675,7 @@ An attribute has a name, value and owning element. Namespace and type queries de
   **Call shape [`dom_attr_set_short`](../../docs/core_catalog/bindings/document.lm2#L26761):**
 
   ```lm2
-  document\dom\libdom\dom_attr_set_short(input_a input_value)
+  document.dom\libdom\dom_attr_set_short(input_a input_value)
   ```
 
   **C implementation:** [attr.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=en#line-294)
@@ -688,12 +688,12 @@ An attribute has a name, value and owning element. Namespace and type queries de
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_attr_set_value`](../../docs/core_catalog/bindings/document.lm2#L33785)
+- [`document.dom\dom_attr_set_value`](../../docs/core_catalog/bindings/document.lm2#L33785)
 
   **Call shape [`dom_attr_set_value`](../../docs/core_catalog/bindings/document.lm2#L33785):**
 
   ```lm2
-  document\dom\libdom\dom_attr_set_value(input_attr input_value)
+  document.dom\libdom\dom_attr_set_value(input_attr input_value)
   ```
 
   **Implementation in header:** [attr.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=en#line-78) · [LMX adapter: document.lm2:33777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33777)
@@ -706,7 +706,7 @@ An attribute has a name, value and owning element. Namespace and type queries de
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_namespace_finalise`](../../docs/core_catalog/bindings/document.lm2#L35584)
+- [`document.dom\dom_namespace_finalise`](../../docs/core_catalog/bindings/document.lm2#L35584)
 
   Optional client-callable namespace cleanup function
 
@@ -715,7 +715,7 @@ An attribute has a name, value and owning element. Namespace and type queries de
   **Call shape [`dom_namespace_finalise`](../../docs/core_catalog/bindings/document.lm2#L35584):**
 
   ```lm2
-  document\dom\libdom\dom_namespace_finalise()
+  document.dom\libdom\dom_namespace_finalise()
   ```
 
   <details>
@@ -747,7 +747,7 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 | `str`, `s1`, `s2`, `source`, `len`, `ptr`, `chr`, `i1` | DOM strings and comparison/copy ranges. UTF-8 and substring operations use the units specified by each string method; ascii_only restricts case conversion to ASCII. |
 | `list`, `col`, `index`, `name`, `length` | A collection, item index/name and length-result storage. Classes with n_classes is an array of the element’s class names. |
 
-- [`document\dom\dom_html_collection_get_length`](../../docs/core_catalog/bindings/document.lm2#L28108)
+- [`document.dom\dom_html_collection_get_length`](../../docs/core_catalog/bindings/document.lm2#L28108)
 
   Get the length of this dom_html_collection
 
@@ -756,7 +756,7 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
   **Call shape [`dom_html_collection_get_length`](../../docs/core_catalog/bindings/document.lm2#L28108):**
 
   ```lm2
-  document\dom\libdom\dom_html_collection_get_length(input_col input_len)
+  document.dom\libdom\dom_html_collection_get_length(input_col input_len)
   ```
 
   **C implementation:** [html_collection.c:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_collection.c&lang=en#line-116)
@@ -769,7 +769,7 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_collection_item`](../../docs/core_catalog/bindings/document.lm2#L28124)
+- [`document.dom\dom_html_collection_item`](../../docs/core_catalog/bindings/document.lm2#L28124)
 
   Get the node with certain index
 
@@ -778,7 +778,7 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
   **Call shape [`dom_html_collection_item`](../../docs/core_catalog/bindings/document.lm2#L28124):**
 
   ```lm2
-  document\dom\libdom\dom_html_collection_item(input_col input_index input_node)
+  document.dom\libdom\dom_html_collection_item(input_col input_index input_node)
   ```
 
   **C implementation:** [html_collection.c:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_collection.c&lang=en#line-160)
@@ -791,7 +791,7 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_collection_named_item`](../../docs/core_catalog/bindings/document.lm2#L28094)
+- [`document.dom\dom_html_collection_named_item`](../../docs/core_catalog/bindings/document.lm2#L28094)
 
   Get the node in the collection according name
 
@@ -800,7 +800,7 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
   **Call shape [`dom_html_collection_named_item`](../../docs/core_catalog/bindings/document.lm2#L28094):**
 
   ```lm2
-  document\dom\libdom\dom_html_collection_named_item(input_col input_name input_node)
+  document.dom\libdom\dom_html_collection_named_item(input_col input_name input_node)
   ```
 
   **C implementation:** [html_collection.c:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_collection.c&lang=en#line-212)
@@ -813,14 +813,14 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_collection_ref`](../../docs/core_catalog/bindings/document.lm2#L35692)
+- [`document.dom\dom_html_collection_ref`](../../docs/core_catalog/bindings/document.lm2#L35692)
 
   Claim a reference on this collection
 
   **Call shape [`dom_html_collection_ref`](../../docs/core_catalog/bindings/document.lm2#L35692):**
 
   ```lm2
-  document\dom\libdom\dom_html_collection_ref(input_col)
+  document.dom\libdom\dom_html_collection_ref(input_col)
   ```
 
   **C implementation:** [html_collection.c:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_collection.c&lang=en#line-292)
@@ -833,14 +833,14 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_collection_unref`](../../docs/core_catalog/bindings/document.lm2#L35698)
+- [`document.dom\dom_html_collection_unref`](../../docs/core_catalog/bindings/document.lm2#L35698)
 
   Relese a reference on this collection
 
   **Call shape [`dom_html_collection_unref`](../../docs/core_catalog/bindings/document.lm2#L35698):**
 
   ```lm2
-  document\dom\libdom\dom_html_collection_unref(input_col)
+  document.dom\libdom\dom_html_collection_unref(input_col)
   ```
 
   **C implementation:** [html_collection.c:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_collection.c&lang=en#line-305)
@@ -853,7 +853,7 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_string_at`](../../docs/core_catalog/bindings/document.lm2#L33738)
+- [`document.dom\dom_string_at`](../../docs/core_catalog/bindings/document.lm2#L33738)
 
   Get the UCS-4 character at position index, the index should be in [0, length), and length can be get by calling dom_string_length
 
@@ -862,7 +862,7 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
   **Call shape [`dom_string_at`](../../docs/core_catalog/bindings/document.lm2#L33738):**
 
   ```lm2
-  document\dom\libdom\dom_string_at(input_str input_index input_ch)
+  document.dom\libdom\dom_string_at(input_str input_index input_ch)
   ```
 
   <details>
@@ -882,14 +882,14 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_string_byte_length`](../../docs/core_catalog/bindings/document.lm2#L35626)
+- [`document.dom\dom_string_byte_length`](../../docs/core_catalog/bindings/document.lm2#L35626)
 
   Get the byte length of this dom_string
 
   **Call shape [`dom_string_byte_length`](../../docs/core_catalog/bindings/document.lm2#L35626):**
 
   ```lm2
-  document\dom\libdom\dom_string_byte_length(input_str)
+  document.dom\libdom\dom_string_byte_length(input_str)
   ```
 
   **C implementation:** [string.c:910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-910)
@@ -902,7 +902,7 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_string_caseless_isequal`](../../docs/core_catalog/bindings/document.lm2#L35597)
+- [`document.dom\dom_string_caseless_isequal`](../../docs/core_catalog/bindings/document.lm2#L35597)
 
   Case insensitively compare two DOM strings
 
@@ -911,7 +911,7 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
   **Call shape [`dom_string_caseless_isequal`](../../docs/core_catalog/bindings/document.lm2#L35597):**
 
   ```lm2
-  document\dom\libdom\dom_string_caseless_isequal(input_s1 input_s2)
+  document.dom\libdom\dom_string_caseless_isequal(input_s1 input_s2)
   ```
 
   **C implementation:** [string.c:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-254)
@@ -924,7 +924,7 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_string_caseless_lwc_isequal`](../../docs/core_catalog/bindings/document.lm2#L26637)
+- [`document.dom\dom_string_caseless_lwc_isequal`](../../docs/core_catalog/bindings/document.lm2#L26637)
 
   Case insensitively compare DOM string and lwc_string
 
@@ -935,7 +935,7 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
   **Call shape [`dom_string_caseless_lwc_isequal`](../../docs/core_catalog/bindings/document.lm2#L26637):**
 
   ```lm2
-  document\dom\libdom\dom_string_caseless_lwc_isequal(input_s1 input_s2)
+  document.dom\libdom\dom_string_caseless_lwc_isequal(input_s1 input_s2)
   ```
 
   <details>
@@ -955,7 +955,7 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_string_concat`](../../docs/core_catalog/bindings/document.lm2#L33647)
+- [`document.dom\dom_string_concat`](../../docs/core_catalog/bindings/document.lm2#L33647)
 
   Concatenate two dom strings
 
@@ -967,7 +967,7 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
   **Call shape [`dom_string_concat`](../../docs/core_catalog/bindings/document.lm2#L33647):**
 
   ```lm2
-  document\dom\libdom\dom_string_concat(input_s1 input_s2 input_result)
+  document.dom\libdom\dom_string_concat(input_s1 input_s2 input_result)
   ```
 
   **C implementation:** [string.c:544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-544)
@@ -993,15 +993,15 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
   DomUnicodeString:
       return: int
       run:
-          @document\dom\libdom\dom_string: first second joined
-          Standard\assert(document\dom\dom_string_create((cast: (const: @uint8_t) "α"), 2, @first) = DomNative\DOM_NO_ERR())
-          Standard\assert(document\dom\dom_string_create((cast: (const: @uint8_t) "beta"), 4, @second) = DomNative\DOM_NO_ERR())
-          Standard\assert(document\dom\dom_string_concat(first, second, @joined) = DomNative\DOM_NO_ERR())
-          Standard\assert(document\dom\dom_string_length(joined) = 5 && document\dom\dom_string_byte_length(joined) = 6)
-          Standard\assert(Standard\memcmp(document\dom\dom_string_data(joined), "αbeta", 6) = 0)
-          document\dom\dom_string_unref(joined)
-          document\dom\dom_string_unref(second)
-          document\dom\dom_string_unref(first)
+          @document.dom\libdom\dom_string: first second joined
+          Standard\assert(document.dom\dom_string_create((cast: (const: @uint8_t) "α"), 2, @first) = DomNative\DOM_NO_ERR())
+          Standard\assert(document.dom\dom_string_create((cast: (const: @uint8_t) "beta"), 4, @second) = DomNative\DOM_NO_ERR())
+          Standard\assert(document.dom\dom_string_concat(first, second, @joined) = DomNative\DOM_NO_ERR())
+          Standard\assert(document.dom\dom_string_length(joined) = 5 && document.dom\dom_string_byte_length(joined) = 6)
+          Standard\assert(Standard\memcmp(document.dom\dom_string_data(joined), "αbeta", 6) = 0)
+          document.dom\dom_string_unref(joined)
+          document.dom\dom_string_unref(second)
+          document.dom\dom_string_unref(first)
           Standard\puts("DOM string: 5 characters, 6 UTF-8 bytes")
           return: 0
   ```
@@ -1010,7 +1010,7 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_dom_unicode_string.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_dom_unicode_string.lm3&lang=en&ref=main#line-1)
 
-- [`document\dom\dom_string_create`](../../docs/core_catalog/bindings/document.lm2#L26578)
+- [`document.dom\dom_string_create`](../../docs/core_catalog/bindings/document.lm2#L26578)
 
   Create a DOM string from a string of characters
 
@@ -1025,7 +1025,7 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
   **Call shape [`dom_string_create`](../../docs/core_catalog/bindings/document.lm2#L26578):**
 
   ```lm2
-  document\dom\libdom\dom_string_create(input_ptr input_len input_str)
+  document.dom\libdom\dom_string_create(input_ptr input_len input_str)
   ```
 
   **C implementation:** [string.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-89)
@@ -1038,7 +1038,7 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_string_create_interned`](../../docs/core_catalog/bindings/document.lm2#L26589)
+- [`document.dom\dom_string_create_interned`](../../docs/core_catalog/bindings/document.lm2#L26589)
 
   Create an interned DOM string from a string of characters
 
@@ -1053,7 +1053,7 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
   **Call shape [`dom_string_create_interned`](../../docs/core_catalog/bindings/document.lm2#L26589):**
 
   ```lm2
-  document\dom\libdom\dom_string_create_interned(input_ptr input_len input_str)
+  document.dom\libdom\dom_string_create_interned(input_ptr input_len input_str)
   ```
 
   **C implementation:** [string.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-137)
@@ -1066,7 +1066,7 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_string_data`](../../docs/core_catalog/bindings/document.lm2#L35616)
+- [`document.dom\dom_string_data`](../../docs/core_catalog/bindings/document.lm2#L35616)
 
   Get the raw character data of the dom_string.
 
@@ -1075,7 +1075,7 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
   **Call shape [`dom_string_data`](../../docs/core_catalog/bindings/document.lm2#L35616):**
 
   ```lm2
-  document\dom\libdom\dom_string_data(input_str)
+  document.dom\libdom\dom_string_data(input_str)
   ```
 
   **C implementation:** [string.c:896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-896)
@@ -1088,14 +1088,14 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_string_destroy`](../../docs/core_catalog/bindings/document.lm2#L35924)
+- [`document.dom\dom_string_destroy`](../../docs/core_catalog/bindings/document.lm2#L35924)
 
   Destroy a DOM string
 
   **Call shape [`dom_string_destroy`](../../docs/core_catalog/bindings/document.lm2#L35924):**
 
   ```lm2
-  document\dom\libdom\dom_string_destroy(input_str)
+  document.dom\libdom\dom_string_destroy(input_str)
   ```
 
   **C implementation:** [string.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-57)
@@ -1108,7 +1108,7 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_string_hash`](../../docs/core_catalog/bindings/document.lm2#L35908)
+- [`document.dom\dom_string_hash`](../../docs/core_catalog/bindings/document.lm2#L35908)
 
   Calculate a hash value from a dom string
 
@@ -1117,7 +1117,7 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
   **Call shape [`dom_string_hash`](../../docs/core_catalog/bindings/document.lm2#L35908):**
 
   ```lm2
-  document\dom\libdom\dom_string_hash(input_str)
+  document.dom\libdom\dom_string_hash(input_str)
   ```
 
   **C implementation:** [string.c:850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-850)
@@ -1130,7 +1130,7 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_string_index`](../../docs/core_catalog/bindings/document.lm2#L33713)
+- [`document.dom\dom_string_index`](../../docs/core_catalog/bindings/document.lm2#L33713)
 
   Get the index of the first occurrence of a character in a dom string
 
@@ -1139,7 +1139,7 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
   **Call shape [`dom_string_index`](../../docs/core_catalog/bindings/document.lm2#L33713):**
 
   ```lm2
-  document\dom\libdom\dom_string_index(input_str input_chr)
+  document.dom\libdom\dom_string_index(input_str input_chr)
   ```
 
   **C implementation:** [string.c:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-391)
@@ -1152,7 +1152,7 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_string_insert`](../../docs/core_catalog/bindings/document.lm2#L33666)
+- [`document.dom\dom_string_insert`](../../docs/core_catalog/bindings/document.lm2#L33666)
 
   Insert data into a dom string at the given location
 
@@ -1166,7 +1166,7 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
   **Call shape [`dom_string_insert`](../../docs/core_catalog/bindings/document.lm2#L33666):**
 
   ```lm2
-  document\dom\libdom\dom_string_insert(input_target input_source input_offset input_result)
+  document.dom\libdom\dom_string_insert(input_target input_source input_offset input_result)
   ```
 
   **C implementation:** [string.c:661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-661)
@@ -1179,7 +1179,7 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_string_intern`](../../docs/core_catalog/bindings/document.lm2#L33699)
+- [`document.dom\dom_string_intern`](../../docs/core_catalog/bindings/document.lm2#L33699)
 
   Obtain an interned representation of a dom string
 
@@ -1188,7 +1188,7 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
   **Call shape [`dom_string_intern`](../../docs/core_catalog/bindings/document.lm2#L33699):**
 
   ```lm2
-  document\dom\libdom\dom_string_intern(input_str input_lwcstr)
+  document.dom\libdom\dom_string_intern(input_str input_lwcstr)
   ```
 
   <details>
@@ -1208,7 +1208,7 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_string_isequal`](../../docs/core_catalog/bindings/document.lm2#L35605)
+- [`document.dom\dom_string_isequal`](../../docs/core_catalog/bindings/document.lm2#L35605)
 
   Case sensitively compare two DOM strings
 
@@ -1217,7 +1217,7 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
   **Call shape [`dom_string_isequal`](../../docs/core_catalog/bindings/document.lm2#L35605):**
 
   ```lm2
-  document\dom\libdom\dom_string_isequal(input_s1 input_s2)
+  document.dom\libdom\dom_string_isequal(input_s1 input_s2)
   ```
 
   **C implementation:** [string.c:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-207)
@@ -1230,7 +1230,7 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_string_length`](../../docs/core_catalog/bindings/document.lm2#L35915)
+- [`document.dom\dom_string_length`](../../docs/core_catalog/bindings/document.lm2#L35915)
 
   Get the length, in characters, of a dom string
 
@@ -1239,7 +1239,7 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
   **Call shape [`dom_string_length`](../../docs/core_catalog/bindings/document.lm2#L35915):**
 
   ```lm2
-  document\dom\libdom\dom_string_length(input_str)
+  document.dom\libdom\dom_string_length(input_str)
   ```
 
   <a id="worked-capi_5d0f532024de640c"></a>
@@ -1248,7 +1248,7 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
   Compare the result of `dom_string_length` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :uint32_t document\dom\libdom\dom_string_length(str)
+  measured :uint32_t document.dom\libdom\dom_string_length(str)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -1264,7 +1264,7 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_string_lwc_isequal`](../../docs/core_catalog/bindings/document.lm2#L26645)
+- [`document.dom\dom_string_lwc_isequal`](../../docs/core_catalog/bindings/document.lm2#L26645)
 
   Case sensitively compare DOM string and lwc_string
 
@@ -1275,7 +1275,7 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
   **Call shape [`dom_string_lwc_isequal`](../../docs/core_catalog/bindings/document.lm2#L26645):**
 
   ```lm2
-  document\dom\libdom\dom_string_lwc_isequal(input_s1 input_s2)
+  document.dom\libdom\dom_string_lwc_isequal(input_s1 input_s2)
   ```
 
   <details>
@@ -1295,14 +1295,14 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_string_ref`](../../docs/core_catalog/bindings/document.lm2#L35897)
+- [`document.dom\dom_string_ref`](../../docs/core_catalog/bindings/document.lm2#L35897)
 
   Claim a reference on a DOM string
 
   **Call shape [`dom_string_ref`](../../docs/core_catalog/bindings/document.lm2#L35897):**
 
   ```lm2
-  document\dom\libdom\dom_string_ref(input_str)
+  document.dom\libdom\dom_string_ref(input_str)
   ```
 
   **Implementation in header:** [string.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=en#line-25) · [LMX adapter: document.lm2:35891](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35891)
@@ -1315,7 +1315,7 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_string_replace`](../../docs/core_catalog/bindings/document.lm2#L33685)
+- [`document.dom\dom_string_replace`](../../docs/core_catalog/bindings/document.lm2#L33685)
 
   Replace a section of a dom string
 
@@ -1327,7 +1327,7 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
   **Call shape [`dom_string_replace`](../../docs/core_catalog/bindings/document.lm2#L33685):**
 
   ```lm2
-  document\dom\libdom\dom_string_replace(input_target input_source input_i1 input_i2 input_result)
+  document.dom\libdom\dom_string_replace(input_target input_source input_i1 input_i2 input_result)
   ```
 
   **C implementation:** [string.c:754](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-754)
@@ -1340,7 +1340,7 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_string_rindex`](../../docs/core_catalog/bindings/document.lm2#L33721)
+- [`document.dom\dom_string_rindex`](../../docs/core_catalog/bindings/document.lm2#L33721)
 
   Get the index of the last occurrence of a character in a dom string
 
@@ -1349,7 +1349,7 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
   **Call shape [`dom_string_rindex`](../../docs/core_catalog/bindings/document.lm2#L33721):**
 
   ```lm2
-  document\dom\libdom\dom_string_rindex(input_str input_chr)
+  document.dom\libdom\dom_string_rindex(input_str input_chr)
   ```
 
   **C implementation:** [string.c:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-428)
@@ -1362,7 +1362,7 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_string_substr`](../../docs/core_catalog/bindings/document.lm2#L33756)
+- [`document.dom\dom_string_substr`](../../docs/core_catalog/bindings/document.lm2#L33756)
 
   Extract a substring from a dom string
 
@@ -1374,7 +1374,7 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
   **Call shape [`dom_string_substr`](../../docs/core_catalog/bindings/document.lm2#L33756):**
 
   ```lm2
-  document\dom\libdom\dom_string_substr(input_str input_i1 input_i2 input_result)
+  document.dom\libdom\dom_string_substr(input_str input_i1 input_i2 input_result)
   ```
 
   **C implementation:** [string.c:600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-600)
@@ -1387,7 +1387,7 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_string_tolower`](../../docs/core_catalog/bindings/document.lm2#L33616)
+- [`document.dom\dom_string_tolower`](../../docs/core_catalog/bindings/document.lm2#L33616)
 
   Generate an lowercase version of the given string
 
@@ -1396,7 +1396,7 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
   **Call shape [`dom_string_tolower`](../../docs/core_catalog/bindings/document.lm2#L33616):**
 
   ```lm2
-  document\dom\libdom\dom_string_tolower(input_source input_ascii_only input_lower)
+  document.dom\libdom\dom_string_tolower(input_source input_ascii_only input_lower)
   ```
 
   <details>
@@ -1418,7 +1418,7 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_string_toupper`](../../docs/core_catalog/bindings/document.lm2#L33631)
+- [`document.dom\dom_string_toupper`](../../docs/core_catalog/bindings/document.lm2#L33631)
 
   Generate an uppercase version of the given string
 
@@ -1427,7 +1427,7 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
   **Call shape [`dom_string_toupper`](../../docs/core_catalog/bindings/document.lm2#L33631):**
 
   ```lm2
-  document\dom\libdom\dom_string_toupper(input_source input_ascii_only input_upper)
+  document.dom\libdom\dom_string_toupper(input_source input_ascii_only input_upper)
   ```
 
   <details>
@@ -1449,14 +1449,14 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_string_unref`](../../docs/core_catalog/bindings/document.lm2#L35930)
+- [`document.dom\dom_string_unref`](../../docs/core_catalog/bindings/document.lm2#L35930)
 
   Release a reference on a DOM string
 
   **Call shape [`dom_string_unref`](../../docs/core_catalog/bindings/document.lm2#L35930):**
 
   ```lm2
-  document\dom\libdom\dom_string_unref(input_str)
+  document.dom\libdom\dom_string_unref(input_str)
   ```
 
   **Implementation in header:** [string.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=en#line-36) · [LMX adapter: document.lm2:35919](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35919)
@@ -1469,12 +1469,12 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_tokenlist_add`](../../docs/core_catalog/bindings/document.lm2#L35502)
+- [`document.dom\dom_tokenlist_add`](../../docs/core_catalog/bindings/document.lm2#L35502)
 
   **Call shape [`dom_tokenlist_add`](../../docs/core_catalog/bindings/document.lm2#L35502):**
 
   ```lm2
-  document\dom\libdom\dom_tokenlist_add(input_list input_value)
+  document.dom\libdom\dom_tokenlist_add(input_list input_value)
   ```
 
   **C implementation:** [tokenlist.c:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Ftokenlist.c&lang=en#line-490)
@@ -1487,12 +1487,12 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_tokenlist_contains`](../../docs/core_catalog/bindings/document.lm2#L35530)
+- [`document.dom\dom_tokenlist_contains`](../../docs/core_catalog/bindings/document.lm2#L35530)
 
   **Call shape [`dom_tokenlist_contains`](../../docs/core_catalog/bindings/document.lm2#L35530):**
 
   ```lm2
-  document\dom\libdom\dom_tokenlist_contains(input_list input_value input_contains)
+  document.dom\libdom\dom_tokenlist_contains(input_list input_value input_contains)
   ```
 
   **C implementation:** [tokenlist.c:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Ftokenlist.c&lang=en#line-460)
@@ -1505,12 +1505,12 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_tokenlist_create`](../../docs/core_catalog/bindings/document.lm2#L34788)
+- [`document.dom\dom_tokenlist_create`](../../docs/core_catalog/bindings/document.lm2#L34788)
 
   **Call shape [`dom_tokenlist_create`](../../docs/core_catalog/bindings/document.lm2#L34788):**
 
   ```lm2
-  document\dom\libdom\dom_tokenlist_create(input_ele input_attr input_list)
+  document.dom\libdom\dom_tokenlist_create(input_ele input_attr input_list)
   ```
 
   **C implementation:** [tokenlist.c:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Ftokenlist.c&lang=en#line-284)
@@ -1523,12 +1523,12 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_tokenlist_get_length`](../../docs/core_catalog/bindings/document.lm2#L35542)
+- [`document.dom\dom_tokenlist_get_length`](../../docs/core_catalog/bindings/document.lm2#L35542)
 
   **Call shape [`dom_tokenlist_get_length`](../../docs/core_catalog/bindings/document.lm2#L35542):**
 
   ```lm2
-  document\dom\libdom\dom_tokenlist_get_length(input_list input_length)
+  document.dom\libdom\dom_tokenlist_get_length(input_list input_length)
   ```
 
   **C implementation:** [tokenlist.c:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Ftokenlist.c&lang=en#line-381)
@@ -1541,12 +1541,12 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_tokenlist_get_value`](../../docs/core_catalog/bindings/document.lm2#L35489)
+- [`document.dom\dom_tokenlist_get_value`](../../docs/core_catalog/bindings/document.lm2#L35489)
 
   **Call shape [`dom_tokenlist_get_value`](../../docs/core_catalog/bindings/document.lm2#L35489):**
 
   ```lm2
-  document\dom\libdom\dom_tokenlist_get_value(input_list input_value)
+  document.dom\libdom\dom_tokenlist_get_value(input_list input_value)
   ```
 
   **C implementation:** [tokenlist.c:429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Ftokenlist.c&lang=en#line-429)
@@ -1559,12 +1559,12 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_tokenlist_ref`](../../docs/core_catalog/bindings/document.lm2#L36030)
+- [`document.dom\dom_tokenlist_ref`](../../docs/core_catalog/bindings/document.lm2#L36030)
 
   **Call shape [`dom_tokenlist_ref`](../../docs/core_catalog/bindings/document.lm2#L36030):**
 
   ```lm2
-  document\dom\libdom\dom_tokenlist_ref(input_list)
+  document.dom\libdom\dom_tokenlist_ref(input_list)
   ```
 
   **C implementation:** [tokenlist.c:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Ftokenlist.c&lang=en#line-331)
@@ -1577,12 +1577,12 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_tokenlist_remove`](../../docs/core_catalog/bindings/document.lm2#L35509)
+- [`document.dom\dom_tokenlist_remove`](../../docs/core_catalog/bindings/document.lm2#L35509)
 
   **Call shape [`dom_tokenlist_remove`](../../docs/core_catalog/bindings/document.lm2#L35509):**
 
   ```lm2
-  document\dom\libdom\dom_tokenlist_remove(input_list input_value)
+  document.dom\libdom\dom_tokenlist_remove(input_list input_value)
   ```
 
   **C implementation:** [tokenlist.c:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Ftokenlist.c&lang=en#line-522)
@@ -1595,12 +1595,12 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_tokenlist_set_value`](../../docs/core_catalog/bindings/document.lm2#L35515)
+- [`document.dom\dom_tokenlist_set_value`](../../docs/core_catalog/bindings/document.lm2#L35515)
 
   **Call shape [`dom_tokenlist_set_value`](../../docs/core_catalog/bindings/document.lm2#L35515):**
 
   ```lm2
-  document\dom\libdom\dom_tokenlist_set_value(input_list input_value)
+  document.dom\libdom\dom_tokenlist_set_value(input_list input_value)
   ```
 
   **C implementation:** [tokenlist.c:444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Ftokenlist.c&lang=en#line-444)
@@ -1613,12 +1613,12 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_tokenlist_unref`](../../docs/core_catalog/bindings/document.lm2#L36035)
+- [`document.dom\dom_tokenlist_unref`](../../docs/core_catalog/bindings/document.lm2#L36035)
 
   **Call shape [`dom_tokenlist_unref`](../../docs/core_catalog/bindings/document.lm2#L36035):**
 
   ```lm2
-  document\dom\libdom\dom_tokenlist_unref(input_list)
+  document.dom\libdom\dom_tokenlist_unref(input_list)
   ```
 
   **C implementation:** [tokenlist.c:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Ftokenlist.c&lang=en#line-344)
@@ -1638,10 +1638,10 @@ Create the DOM string `LMX` and measure its byte length before copying.
 
 ```lm2
 DomTextBytes:
-    const: text :@document\dom\libdom\dom_string
+    const: text :@document.dom\libdom\dom_string
     return: size_t
     run:
-        return: document\dom\libdom\dom_string_byte_length(text)
+        return: document.dom\libdom\dom_string_byte_length(text)
 ```
 
 The result is 3 bytes. Other alphabets can need more bytes than letters. Release the reference with `dom_string_unref`.
@@ -1663,7 +1663,7 @@ A listener holds an event handler. Register it on a target for an event type and
 | `namespace` | A name, namespace, text or property value. Get methods write the retrieved property through a result parameter; set methods receive its new value. |
 | `listener`, `et`, `type`, `capture`, `event`, `namespace`, `evt`, `handler` | An event target, listener and event type. Capture selects the phase; handler receives the event and pw, while success receives dispatch’s result. |
 
-- [`document\dom\dom_event_listener_create`](../../docs/core_catalog/bindings/document.lm2#L26623)
+- [`document.dom\dom_event_listener_create`](../../docs/core_catalog/bindings/document.lm2#L26623)
 
   Create an EventListener
 
@@ -1672,7 +1672,7 @@ A listener holds an event handler. Register it on a target for an event type and
   **Call shape [`dom_event_listener_create`](../../docs/core_catalog/bindings/document.lm2#L26623):**
 
   ```lm2
-  document\dom\libdom\dom_event_listener_create(input_handler input_pw input_listener)
+  document.dom\libdom\dom_event_listener_create(input_handler input_pw input_listener)
   ```
 
   **C implementation:** [event_listener.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fevents%2Fevent_listener.c&lang=en#line-22)
@@ -1685,14 +1685,14 @@ A listener holds an event handler. Register it on a target for an event type and
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_event_listener_ref`](../../docs/core_catalog/bindings/document.lm2#L35657)
+- [`document.dom\dom_event_listener_ref`](../../docs/core_catalog/bindings/document.lm2#L35657)
 
   Claim a new reference on the listener object
 
   **Call shape [`dom_event_listener_ref`](../../docs/core_catalog/bindings/document.lm2#L35657):**
 
   ```lm2
-  document\dom\libdom\dom_event_listener_ref(input_listener)
+  document.dom\libdom\dom_event_listener_ref(input_listener)
   ```
 
   <a id="worked-capi_c9fc7253b6267b89"></a>
@@ -1702,7 +1702,7 @@ A listener holds an event handler. Register it on a target for an event type and
 
   ```lm2
   if: hasItem
-      document\dom\libdom\dom_event_listener_ref(listener)
+      document.dom\libdom\dom_event_listener_ref(listener)
       calls += 1
   ```
 
@@ -1718,14 +1718,14 @@ A listener holds an event handler. Register it on a target for an event type and
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_event_listener_unref`](../../docs/core_catalog/bindings/document.lm2#L35663)
+- [`document.dom\dom_event_listener_unref`](../../docs/core_catalog/bindings/document.lm2#L35663)
 
   Release a reference on the listener object
 
   **Call shape [`dom_event_listener_unref`](../../docs/core_catalog/bindings/document.lm2#L35663):**
 
   ```lm2
-  document\dom\libdom\dom_event_listener_unref(input_listener)
+  document.dom\libdom\dom_event_listener_unref(input_listener)
   ```
 
   **C implementation:** [event_listener.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fevents%2Fevent_listener.c&lang=en#line-53)
@@ -1738,12 +1738,12 @@ A listener holds an event handler. Register it on a target for an event type and
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_event_target_add_event_listener`](../../docs/core_catalog/bindings/document.lm2#L26881)
+- [`document.dom\dom_event_target_add_event_listener`](../../docs/core_catalog/bindings/document.lm2#L26881)
 
   **Call shape [`dom_event_target_add_event_listener`](../../docs/core_catalog/bindings/document.lm2#L26881):**
 
   ```lm2
-  document\dom\libdom\dom_event_target_add_event_listener(input_et input_type input_listener input_capture)
+  document.dom\libdom\dom_event_target_add_event_listener(input_et input_type input_listener input_capture)
   ```
 
   **Implementation in header:** [event_target.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_target.h&lang=en#line-48) · [LMX adapter: document.lm2:26869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26869)
@@ -1756,12 +1756,12 @@ A listener holds an event handler. Register it on a target for an event type and
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_event_target_add_event_listener_ns`](../../docs/core_catalog/bindings/document.lm2#L26853)
+- [`document.dom\dom_event_target_add_event_listener_ns`](../../docs/core_catalog/bindings/document.lm2#L26853)
 
   **Call shape [`dom_event_target_add_event_listener_ns`](../../docs/core_catalog/bindings/document.lm2#L26853):**
 
   ```lm2
-  document\dom\libdom\dom_event_target_add_event_listener_ns(input_et input_namespace input_type input_listener input_capture)
+  document.dom\libdom\dom_event_target_add_event_listener_ns(input_et input_namespace input_type input_listener input_capture)
   ```
 
   **Implementation in header:** [event_target.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_target.h&lang=en#line-82) · [LMX adapter: document.lm2:26839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26839)
@@ -1774,12 +1774,12 @@ A listener holds an event handler. Register it on a target for an event type and
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_event_target_dispatch_event`](../../docs/core_catalog/bindings/document.lm2#L26904)
+- [`document.dom\dom_event_target_dispatch_event`](../../docs/core_catalog/bindings/document.lm2#L26904)
 
   **Call shape [`dom_event_target_dispatch_event`](../../docs/core_catalog/bindings/document.lm2#L26904):**
 
   ```lm2
-  document\dom\libdom\dom_event_target_dispatch_event(input_et input_evt input_success)
+  document.dom\libdom\dom_event_target_dispatch_event(input_et input_evt input_success)
   ```
 
   **Implementation in header:** [event_target.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_target.h&lang=en#line-72) · [LMX adapter: document.lm2:26895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26895)
@@ -1792,12 +1792,12 @@ A listener holds an event handler. Register it on a target for an event type and
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_event_target_remove_event_listener`](../../docs/core_catalog/bindings/document.lm2#L26890)
+- [`document.dom\dom_event_target_remove_event_listener`](../../docs/core_catalog/bindings/document.lm2#L26890)
 
   **Call shape [`dom_event_target_remove_event_listener`](../../docs/core_catalog/bindings/document.lm2#L26890):**
 
   ```lm2
-  document\dom\libdom\dom_event_target_remove_event_listener(input_et input_type input_listener input_capture)
+  document.dom\libdom\dom_event_target_remove_event_listener(input_et input_type input_listener input_capture)
   ```
 
   **Implementation in header:** [event_target.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_target.h&lang=en#line-60) · [LMX adapter: document.lm2:26869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26869)
@@ -1810,12 +1810,12 @@ A listener holds an event handler. Register it on a target for an event type and
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_event_target_remove_event_listener_ns`](../../docs/core_catalog/bindings/document.lm2#L26864)
+- [`document.dom\dom_event_target_remove_event_listener_ns`](../../docs/core_catalog/bindings/document.lm2#L26864)
 
   **Call shape [`dom_event_target_remove_event_listener_ns`](../../docs/core_catalog/bindings/document.lm2#L26864):**
 
   ```lm2
-  document\dom\libdom\dom_event_target_remove_event_listener_ns(input_et input_namespace input_type input_listener input_capture)
+  document.dom\libdom\dom_event_target_remove_event_listener_ns(input_et input_namespace input_type input_listener input_capture)
   ```
 
   **Implementation in header:** [event_target.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_target.h&lang=en#line-96) · [LMX adapter: document.lm2:26839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26839)
@@ -1828,12 +1828,12 @@ A listener holds an event handler. Register it on a target for an event type and
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_script_element_get_event`](../../docs/core_catalog/bindings/document.lm2#L31619)
+- [`document.dom\dom_html_script_element_get_event`](../../docs/core_catalog/bindings/document.lm2#L31619)
 
   **Call shape [`dom_html_script_element_get_event`](../../docs/core_catalog/bindings/document.lm2#L31619):**
 
   ```lm2
-  document\dom\libdom\dom_html_script_element_get_event(input_element input_event)
+  document.dom\libdom\dom_html_script_element_get_event(input_element input_event)
   ```
 
   **Macro-generated implementation:** [html_script_element.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=en#line-190) · [macro body: html_script_element.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=en#line-152)
@@ -1846,12 +1846,12 @@ A listener holds an event handler. Register it on a target for an event type and
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_script_element_set_event`](../../docs/core_catalog/bindings/document.lm2#L31501)
+- [`document.dom\dom_html_script_element_set_event`](../../docs/core_catalog/bindings/document.lm2#L31501)
 
   **Call shape [`dom_html_script_element_set_event`](../../docs/core_catalog/bindings/document.lm2#L31501):**
 
   ```lm2
-  document\dom\libdom\dom_html_script_element_set_event(input_ele input_event)
+  document.dom\libdom\dom_html_script_element_set_event(input_ele input_event)
   ```
 
   **Macro-generated implementation:** [html_script_element.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=en#line-190) · [macro body: html_script_element.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=en#line-169)

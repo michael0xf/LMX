@@ -6,7 +6,7 @@ Network events — the Apache APR and Libevent libraries.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `net\event`.
+Group: `net.event`.
 
 An event loop waits for sockets, timers and signals and invokes registered handlers. An event base owns registrations; the application adds events, runs the loop and removes registrations before releasing their data.
 
@@ -42,14 +42,14 @@ Settings control subsequent work; a callback connects an event to an application
 
 `lev` is the listener. `cb` and `arg` set the new-connection callback and its user data; `errorcb` handles listener errors. Enable/disable takes only lev.
 
-- [`net\event\evconnlistener_disable`](../../docs/core_catalog/bindings/net.lm2#L15055)
+- [`net.event\evconnlistener_disable`](../../docs/core_catalog/bindings/net.lm2#L15055)
 
   Stop listening for connections on an evconnlistener.
 
   **Call shape [`evconnlistener_disable`](../../docs/core_catalog/bindings/net.lm2#L15055):**
 
   ```lm2
-  net\event\libevent\evconnlistener_disable(input_lev)
+  net.event\libevent\evconnlistener_disable(input_lev)
   ```
 
   **C implementation:** [listener.c:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=en#line-307)
@@ -62,14 +62,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evconnlistener_enable`](../../docs/core_catalog/bindings/net.lm2#L15061)
+- [`net.event\evconnlistener_enable`](../../docs/core_catalog/bindings/net.lm2#L15061)
 
   Re-enable an evconnlistener that has been disabled.
 
   **Call shape [`evconnlistener_enable`](../../docs/core_catalog/bindings/net.lm2#L15061):**
 
   ```lm2
-  net\event\libevent\evconnlistener_enable(input_lev)
+  net.event\libevent\evconnlistener_enable(input_lev)
   ```
 
   <a id="worked-capi_b5d470def06317ef"></a>
@@ -79,7 +79,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   ```lm2
   int:
-      observed := net\event\libevent\evconnlistener_enable(lev)
+      observed := net.event\libevent\evconnlistener_enable(lev)
       matches := observed = expected
   ```
 
@@ -95,14 +95,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evconnlistener_set_cb`](../../docs/core_catalog/bindings/net.lm2#L12159)
+- [`net.event\evconnlistener_set_cb`](../../docs/core_catalog/bindings/net.lm2#L12159)
 
   Change the callback on the listener to cb and its user_data to arg.
 
   **Call shape [`evconnlistener_set_cb`](../../docs/core_catalog/bindings/net.lm2#L12159):**
 
   ```lm2
-  net\event\libevent\evconnlistener_set_cb(input_lev input_cb input_arg)
+  net.event\libevent\evconnlistener_set_cb(input_lev input_cb input_arg)
   ```
 
   **C implementation:** [listener.c:370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=en#line-370)
@@ -115,14 +115,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evconnlistener_set_error_cb`](../../docs/core_catalog/bindings/net.lm2#L12171)
+- [`net.event\evconnlistener_set_error_cb`](../../docs/core_catalog/bindings/net.lm2#L12171)
 
   Set an evconnlistener's error callback.
 
   **Call shape [`evconnlistener_set_error_cb`](../../docs/core_catalog/bindings/net.lm2#L12171):**
 
   ```lm2
-  net\event\libevent\evconnlistener_set_error_cb(input_lev input_errorcb)
+  net.event\libevent\evconnlistener_set_error_cb(input_lev input_errorcb)
   ```
 
   **C implementation:** [listener.c:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=en#line-385)
@@ -141,14 +141,14 @@ Completion operations close an exchange or release resources owned by an object.
 
 `lev` is the listener to release. `sock` is the socket to close or mark close-on-exec.
 
-- [`net\event\evconnlistener_free`](../../docs/core_catalog/bindings/net.lm2#L15080)
+- [`net.event\evconnlistener_free`](../../docs/core_catalog/bindings/net.lm2#L15080)
 
   Disable and deallocate an evconnlistener.
 
   **Call shape [`evconnlistener_free`](../../docs/core_catalog/bindings/net.lm2#L15080):**
 
   ```lm2
-  net\event\libevent\evconnlistener_free(input_lev)
+  net.event\libevent\evconnlistener_free(input_lev)
   ```
 
   **C implementation:** [listener.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=en#line-270)
@@ -161,7 +161,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evutil_closesocket`](../../docs/core_catalog/bindings/net.lm2#L10114)
+- [`net.event\evutil_closesocket`](../../docs/core_catalog/bindings/net.lm2#L10114)
 
   Do the platform-specific call needed to close a socket returned from socket() or accept().
 
@@ -171,7 +171,7 @@ Completion operations close an exchange or release resources owned by an object.
   **Call shape [`evutil_closesocket`](../../docs/core_catalog/bindings/net.lm2#L10114):**
 
   ```lm2
-  net\event\libevent\evutil_closesocket(input_sock)
+  net.event\libevent\evutil_closesocket(input_sock)
   ```
 
   <a id="worked-capi_685c0cf74515b762"></a>
@@ -180,7 +180,7 @@ Completion operations close an exchange or release resources owned by an object.
   Check whether `evutil_closesocket` succeeded.
 
   ```lm2
-  int: status := net\event\libevent\evutil_closesocket(sock), succeeded := status = 0
+  int: status := net.event\libevent\evutil_closesocket(sock), succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -195,7 +195,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\event\evutil_make_socket_closeonexec`](../../docs/core_catalog/bindings/net.lm2#L10143)
+- [`net.event\evutil_make_socket_closeonexec`](../../docs/core_catalog/bindings/net.lm2#L10143)
 
   Do platform-specific operations as needed to close a socket upon a successful execution of one of the exec*() functions.
 
@@ -204,7 +204,7 @@ Completion operations close an exchange or release resources owned by an object.
   **Call shape [`evutil_make_socket_closeonexec`](../../docs/core_catalog/bindings/net.lm2#L10143):**
 
   ```lm2
-  net\event\libevent\evutil_make_socket_closeonexec(input_sock)
+  net.event\libevent\evutil_make_socket_closeonexec(input_sock)
   ```
 
   **C implementation:** [evutil.c:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-420)
@@ -223,14 +223,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 `lev` selects the listener whose event base or socket is queried; `sock` selects the socket whose error code is requested.
 
-- [`net\event\evconnlistener_get_base`](../../docs/core_catalog/bindings/net.lm2#L15071)
+- [`net.event\evconnlistener_get_base`](../../docs/core_catalog/bindings/net.lm2#L15071)
 
   Return an evconnlistener's associated event_base.
 
   **Call shape [`evconnlistener_get_base`](../../docs/core_catalog/bindings/net.lm2#L15071):**
 
   ```lm2
-  net\event\libevent\evconnlistener_get_base(input_lev)
+  net.event\libevent\evconnlistener_get_base(input_lev)
   ```
 
   **C implementation:** [listener.c:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=en#line-352)
@@ -243,14 +243,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evconnlistener_get_fd`](../../docs/core_catalog/bindings/net.lm2#L15045)
+- [`net.event\evconnlistener_get_fd`](../../docs/core_catalog/bindings/net.lm2#L15045)
 
   Return the socket that an evconnlistner is listening on.
 
   **Call shape [`evconnlistener_get_fd`](../../docs/core_catalog/bindings/net.lm2#L15045):**
 
   ```lm2
-  net\event\libevent\evconnlistener_get_fd(input_lev)
+  net.event\libevent\evconnlistener_get_fd(input_lev)
   ```
 
   **C implementation:** [listener.c:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=en#line-334)
@@ -263,14 +263,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evutil_socket_geterror`](../../docs/core_catalog/bindings/net.lm2#L10164)
+- [`net.event\evutil_socket_geterror`](../../docs/core_catalog/bindings/net.lm2#L10164)
 
   Return the most recent socket error to occur on sock.
 
   **Call shape [`evutil_socket_geterror`](../../docs/core_catalog/bindings/net.lm2#L10164):**
 
   ```lm2
-  net\event\libevent\evutil_socket_geterror(input_sock)
+  net.event\libevent\evutil_socket_geterror(input_sock)
   ```
 
   <a id="worked-capi_6777fe67208c8787"></a>
@@ -280,7 +280,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   ```lm2
   int:
-      observed := net\event\libevent\evutil_socket_geterror(sock)
+      observed := net.event\libevent\evutil_socket_geterror(sock)
       matches := observed = expected
   ```
 
@@ -302,14 +302,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
 `base` services the listener; `cb` receives connections and `ptr` user data. New takes an existing `fd`, while new_bind takes `sa` with size `socklen`. `flags` and `backlog` select behavior and the pending-connection queue.
 
-- [`net\event\evconnlistener_new`](../../docs/core_catalog/bindings/net.lm2#L12568)
+- [`net.event\evconnlistener_new`](../../docs/core_catalog/bindings/net.lm2#L12568)
 
   Allocate a new evconnlistener object to listen for incoming TCP connections on a given file descriptor.
 
   **Call shape [`evconnlistener_new`](../../docs/core_catalog/bindings/net.lm2#L12568):**
 
   ```lm2
-  net\event\libevent\evconnlistener_new(input_base input_cb input_ptr input_flags input_backlog input_fd)
+  net.event\libevent\evconnlistener_new(input_base input_cb input_ptr input_flags input_backlog input_fd)
   ```
 
   <a id="worked-capi_73d6553b008a99e0"></a>
@@ -318,7 +318,7 @@ Creation and initialization prepare working state; reset returns it to the start
   Save the address returned by `evconnlistener_new` and check it before accessing the data.
 
   ```lm2
-  address :@net\event\libevent\struct_evconnlistener net\event\libevent\evconnlistener_new(base cb ptr flags backlog fd)
+  address :@net.event\libevent\struct_evconnlistener net.event\libevent\evconnlistener_new(base cb ptr flags backlog fd)
   hasAddress :int (address != 0)
   ```
 
@@ -334,14 +334,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evconnlistener_new_bind`](../../docs/core_catalog/bindings/net.lm2#L12593)
+- [`net.event\evconnlistener_new_bind`](../../docs/core_catalog/bindings/net.lm2#L12593)
 
   Allocate a new evconnlistener object to listen for incoming TCP connections on a given address.
 
   **Call shape [`evconnlistener_new_bind`](../../docs/core_catalog/bindings/net.lm2#L12593):**
 
   ```lm2
-  net\event\libevent\evconnlistener_new_bind(input_base input_cb input_ptr input_flags input_backlog input_sa input_socklen)
+  net.event\libevent\evconnlistener_new_bind(input_base input_cb input_ptr input_flags input_backlog input_sa input_socklen)
   ```
 
   **C implementation:** [listener.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=en#line-211)
@@ -363,7 +363,7 @@ The following methods operate on the selected family’s state and data.
 | `sock`, `errcode` | Sock is the socket to configure. Errcode is converted to an error message. |
 | `d`, `type`, `protocol`, `sv` | Socketpair creates two sockets of domain d, type, and protocol; sv receives both descriptors. |
 
-- [`net\event\evutil_make_listen_socket_ipv6only`](../../docs/core_catalog/bindings/net.lm2#L10121)
+- [`net.event\evutil_make_listen_socket_ipv6only`](../../docs/core_catalog/bindings/net.lm2#L10121)
 
   Set ipv6 only bind socket option to make listener work only in ipv6 sockets.
 
@@ -372,7 +372,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`evutil_make_listen_socket_ipv6only`](../../docs/core_catalog/bindings/net.lm2#L10121):**
 
   ```lm2
-  net\event\libevent\evutil_make_listen_socket_ipv6only(input_sock)
+  net.event\libevent\evutil_make_listen_socket_ipv6only(input_sock)
   ```
 
   <details>
@@ -394,7 +394,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\event\evutil_make_listen_socket_reuseable`](../../docs/core_catalog/bindings/net.lm2#L10128)
+- [`net.event\evutil_make_listen_socket_reuseable`](../../docs/core_catalog/bindings/net.lm2#L10128)
 
   Do platform-specific operations to make a listener socket reusable.
 
@@ -403,7 +403,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`evutil_make_listen_socket_reuseable`](../../docs/core_catalog/bindings/net.lm2#L10128):**
 
   ```lm2
-  net\event\libevent\evutil_make_listen_socket_reuseable(input_sock)
+  net.event\libevent\evutil_make_listen_socket_reuseable(input_sock)
   ```
 
   <details>
@@ -427,7 +427,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\event\evutil_make_listen_socket_reuseable_port`](../../docs/core_catalog/bindings/net.lm2#L10135)
+- [`net.event\evutil_make_listen_socket_reuseable_port`](../../docs/core_catalog/bindings/net.lm2#L10135)
 
   Do platform-specific operations to make a listener port reusable.
 
@@ -436,7 +436,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`evutil_make_listen_socket_reuseable_port`](../../docs/core_catalog/bindings/net.lm2#L10135):**
 
   ```lm2
-  net\event\libevent\evutil_make_listen_socket_reuseable_port(input_sock)
+  net.event\libevent\evutil_make_listen_socket_reuseable_port(input_sock)
   ```
 
   <details>
@@ -459,7 +459,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\event\evutil_make_socket_nonblocking`](../../docs/core_catalog/bindings/net.lm2#L10150)
+- [`net.event\evutil_make_socket_nonblocking`](../../docs/core_catalog/bindings/net.lm2#L10150)
 
   Do platform-specific operations as needed to make a socket nonblocking.
 
@@ -468,7 +468,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`evutil_make_socket_nonblocking`](../../docs/core_catalog/bindings/net.lm2#L10150):**
 
   ```lm2
-  net\event\libevent\evutil_make_socket_nonblocking(input_sock)
+  net.event\libevent\evutil_make_socket_nonblocking(input_sock)
   ```
 
   <a id="worked-capi_43587dccae11997f"></a>
@@ -478,7 +478,7 @@ The following methods operate on the selected family’s state and data.
 
   ```lm2
   int:
-      status := net\event\libevent\evutil_make_socket_nonblocking(sock)
+      status := net.event\libevent\evutil_make_socket_nonblocking(sock)
       succeeded := status = 0
   ```
 
@@ -494,7 +494,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\event\evutil_make_tcp_listen_socket_deferred`](../../docs/core_catalog/bindings/net.lm2#L10158)
+- [`net.event\evutil_make_tcp_listen_socket_deferred`](../../docs/core_catalog/bindings/net.lm2#L10158)
 
   Do platform-specific operations, if possible, to make a tcp listener socket defer accept()s until there is data to read.
 
@@ -504,7 +504,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`evutil_make_tcp_listen_socket_deferred`](../../docs/core_catalog/bindings/net.lm2#L10158):**
 
   ```lm2
-  net\event\libevent\evutil_make_tcp_listen_socket_deferred(input_sock)
+  net.event\libevent\evutil_make_tcp_listen_socket_deferred(input_sock)
   ```
 
   <details>
@@ -526,14 +526,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\event\evutil_socket_error_to_string`](../../docs/core_catalog/bindings/net.lm2#L10207)
+- [`net.event\evutil_socket_error_to_string`](../../docs/core_catalog/bindings/net.lm2#L10207)
 
   Convert a socket error to a string.
 
   **Call shape [`evutil_socket_error_to_string`](../../docs/core_catalog/bindings/net.lm2#L10207):**
 
   ```lm2
-  net\event\libevent\evutil_socket_error_to_string(input_errcode)
+  net.event\libevent\evutil_socket_error_to_string(input_errcode)
   ```
 
   <details>
@@ -553,14 +553,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\event\evutil_socketpair`](../../docs/core_catalog/bindings/net.lm2#L10616)
+- [`net.event\evutil_socketpair`](../../docs/core_catalog/bindings/net.lm2#L10616)
 
   Create two new sockets that are connected to each other.
 
   **Call shape [`evutil_socketpair`](../../docs/core_catalog/bindings/net.lm2#L10616):**
 
   ```lm2
-  net\event\libevent\evutil_socketpair(input_d input_type input_protocol input_sv)
+  net.event\libevent\evutil_socketpair(input_d input_type input_protocol input_sv)
   ```
 
   <details>
@@ -598,7 +598,7 @@ A timeout determines the next handler invocation or the completion of a pending 
 | `base`, `duration`, `ev`, `timer`, `tp` | Base is the event loop. Duration supplies a common timeout as timeval; ev selects the timer to remove. Gettime writes monotonic time into tp using base or timer. |
 | `evbuf`, `tag`, `tv`, `need_tag`, `ptv` | Marshal appends tv to evbuf under tag; unmarshal expects need_tag and writes the time value into ptv. |
 
-- [`net\event\wait_for_io_or_timeout`](../../docs/core_catalog/bindings/net.lm2#L9595)
+- [`net.event\wait_for_io_or_timeout`](../../docs/core_catalog/bindings/net.lm2#L9595)
 
   Wait for IO to occur or timeout.
 
@@ -607,7 +607,7 @@ A timeout determines the next handler invocation or the completion of a pending 
   **Call shape [`apr_wait_for_io_or_timeout`](../../docs/core_catalog/bindings/net.lm2#L9595):**
 
   ```lm2
-  net\event\apr\wait_for_io_or_timeout(input_f input_s input_for_read)
+  net.event\apr\wait_for_io_or_timeout(input_f input_s input_for_read)
   ```
 
   <details>
@@ -628,14 +628,14 @@ A timeout determines the next handler invocation or the completion of a pending 
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`net\event\base_init_common_timeout`](../../docs/core_catalog/bindings/net.lm2#L12844)
+- [`net.event\base_init_common_timeout`](../../docs/core_catalog/bindings/net.lm2#L12844)
 
   Prepare an event_base to use a large number of timeouts with the same duration.
 
   **Call shape [`event_base_init_common_timeout`](../../docs/core_catalog/bindings/net.lm2#L12844):**
 
   ```lm2
-  net\event\libevent\base_init_common_timeout(input_base input_duration)
+  net.event\libevent\base_init_common_timeout(input_base input_duration)
   ```
 
   <details>
@@ -668,14 +668,14 @@ A timeout determines the next handler invocation or the completion of a pending 
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\gettime_monotonic`](../../docs/core_catalog/bindings/net.lm2#L12950)
+- [`net.event\gettime_monotonic`](../../docs/core_catalog/bindings/net.lm2#L12950)
 
   Query the current monotonic time from a the timer for a struct event_base.
 
   **Call shape [`event_gettime_monotonic`](../../docs/core_catalog/bindings/net.lm2#L12950):**
 
   ```lm2
-  net\event\libevent\gettime_monotonic(input_base input_tp)
+  net.event\libevent\gettime_monotonic(input_base input_tp)
   ```
 
   <details>
@@ -695,7 +695,7 @@ A timeout determines the next handler invocation or the completion of a pending 
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\remove_timer`](../../docs/core_catalog/bindings/net.lm2#L15218)
+- [`net.event\remove_timer`](../../docs/core_catalog/bindings/net.lm2#L15218)
 
   Remove a timer from a pending event without removing the event itself.
 
@@ -704,7 +704,7 @@ A timeout determines the next handler invocation or the completion of a pending 
   **Call shape [`event_remove_timer`](../../docs/core_catalog/bindings/net.lm2#L15218):**
 
   ```lm2
-  net\event\libevent\remove_timer(input_ev)
+  net.event\libevent\remove_timer(input_ev)
   ```
 
   <a id="worked-capi_49cb31e91471149a"></a>
@@ -713,7 +713,7 @@ A timeout determines the next handler invocation or the completion of a pending 
   Check whether `remove_timer` succeeded.
 
   ```lm2
-  int: status := net\event\libevent\remove_timer(ev), succeeded := status = 0
+  int: status := net.event\libevent\remove_timer(ev), succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -736,12 +736,12 @@ A timeout determines the next handler invocation or the completion of a pending 
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evtag_marshal_timeval`](../../docs/core_catalog/bindings/net.lm2#L11648)
+- [`net.event\evtag_marshal_timeval`](../../docs/core_catalog/bindings/net.lm2#L11648)
 
   **Call shape [`evtag_marshal_timeval`](../../docs/core_catalog/bindings/net.lm2#L11648):**
 
   ```lm2
-  net\event\libevent\evtag_marshal_timeval(input_evbuf input_tag input_tv)
+  net.event\libevent\evtag_marshal_timeval(input_evbuf input_tag input_tv)
   ```
 
   **C implementation:** [event_tagging.c:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-312)
@@ -754,12 +754,12 @@ A timeout determines the next handler invocation or the completion of a pending 
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evtag_unmarshal_timeval`](../../docs/core_catalog/bindings/net.lm2#L11636)
+- [`net.event\evtag_unmarshal_timeval`](../../docs/core_catalog/bindings/net.lm2#L11636)
 
   **Call shape [`evtag_unmarshal_timeval`](../../docs/core_catalog/bindings/net.lm2#L11636):**
 
   ```lm2
-  net\event\libevent\evtag_unmarshal_timeval(input_evbuf input_need_tag input_ptv)
+  net.event\libevent\evtag_unmarshal_timeval(input_evbuf input_need_tag input_ptv)
   ```
 
   **C implementation:** [event_tagging.c:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-585)
@@ -772,14 +772,14 @@ A timeout determines the next handler invocation or the completion of a pending 
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evutil_gettime_monotonic`](../../docs/core_catalog/bindings/net.lm2#L14108)
+- [`net.event\evutil_gettime_monotonic`](../../docs/core_catalog/bindings/net.lm2#L14108)
 
   Query the current monotonic time from a struct evutil_monotonic_timer previously configured with evutil_configure_monotonic_time(). Monotonic time is guaranteed never to run in reverse, but is not necessarily epoch- based, or relative to any other definite point. Use it to make reliable measurements of elapsed time between events even when the system time may be changed.
 
   **Call shape [`evutil_gettime_monotonic`](../../docs/core_catalog/bindings/net.lm2#L14108):**
 
   ```lm2
-  net\event\libevent\evutil_gettime_monotonic(input_timer input_tp)
+  net.event\libevent\evutil_gettime_monotonic(input_timer input_tp)
   ```
 
   <details>
@@ -802,14 +802,14 @@ A timeout determines the next handler invocation or the completion of a pending 
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evutil_monotonic_timer_free`](../../docs/core_catalog/bindings/net.lm2#L15666)
+- [`net.event\evutil_monotonic_timer_free`](../../docs/core_catalog/bindings/net.lm2#L15666)
 
   Free a struct evutil_monotonic_timer that was allocated using evutil_monotonic_timer_new().
 
   **Call shape [`evutil_monotonic_timer_free`](../../docs/core_catalog/bindings/net.lm2#L15666):**
 
   ```lm2
-  net\event\libevent\evutil_monotonic_timer_free(input_timer)
+  net.event\libevent\evutil_monotonic_timer_free(input_timer)
   ```
 
   <details>
@@ -829,14 +829,14 @@ A timeout determines the next handler invocation or the completion of a pending 
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evutil_monotonic_timer_new`](../../docs/core_catalog/bindings/net.lm2#L14341)
+- [`net.event\evutil_monotonic_timer_new`](../../docs/core_catalog/bindings/net.lm2#L14341)
 
   Allocate a new struct evutil_monotonic_timer for use with the evutil_configure_monotonic_time() and evutil_gettime_monotonic() functions. You must configure the timer with evutil_configure_monotonic_time() before using it.
 
   **Call shape [`evutil_monotonic_timer_new`](../../docs/core_catalog/bindings/net.lm2#L14341):**
 
   ```lm2
-  net\event\libevent\evutil_monotonic_timer_new()
+  net.event\libevent\evutil_monotonic_timer_new()
   ```
 
   <details>
@@ -863,14 +863,14 @@ Registration connects a system signal with handling inside the event loop.
 
 `base` is the event loop; `sig` is the signal number whose registered events are to be activated.
 
-- [`net\event\base_active_by_signal`](../../docs/core_catalog/bindings/net.lm2#L12757)
+- [`net.event\base_active_by_signal`](../../docs/core_catalog/bindings/net.lm2#L12757)
 
   Activates all pending signals with a given signal number
 
   **Call shape [`event_base_active_by_signal`](../../docs/core_catalog/bindings/net.lm2#L12757):**
 
   ```lm2
-  net\event\libevent\base_active_by_signal(input_base input_sig)
+  net.event\libevent\base_active_by_signal(input_base input_sig)
   ```
 
   <a id="worked-capi_62734ad1bcca81ce"></a>
@@ -880,7 +880,7 @@ Registration connects a system signal with handling inside the event loop.
 
   ```lm2
   if: hasItem
-      net\event\libevent\base_active_by_signal(base sig)
+      net.event\libevent\base_active_by_signal(base sig)
       calls += 1
   ```
 
@@ -921,7 +921,7 @@ The following methods operate on the selected family’s state and data.
 | `key`, `data`, `data_size` | Add_meta stores hook data under key; find_meta returns its pointer through data. Data_size supplies or receives the byte length. |
 | `req_new`, `req_new_arg`, `req_free`, `req_marshal`, `req_unmarshal`, `rpl_new`, `rpl_new_arg`, `rpl_free`, `rpl_clear`, `rpl_complete`, `rpl_marshal`, `rpl_unmarshal` | Paired req_*/rpl_* callbacks create, encode, decode, and release request/response objects. Req_new_arg/rpl_new_arg is passed to their constructors; rpl_complete tests response completeness, and rpl_clear clears it before decoding. |
 
-- [`net\event\evrpc_add_hook`](../../docs/core_catalog/bindings/net.lm2#L10669)
+- [`net.event\evrpc_add_hook`](../../docs/core_catalog/bindings/net.lm2#L10669)
 
   adds a processing hook to either an rpc base or rpc pool
 
@@ -930,7 +930,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`evrpc_add_hook`](../../docs/core_catalog/bindings/net.lm2#L10669):**
 
   ```lm2
-  net\event\libevent\evrpc_add_hook(input_vbase input_hook_type input_cb input_cb_arg)
+  net.event\libevent\evrpc_add_hook(input_vbase input_hook_type input_cb input_cb_arg)
   ```
 
   <details>
@@ -957,14 +957,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evrpc_hook_add_meta`](../../docs/core_catalog/bindings/net.lm2#L10632)
+- [`net.event\evrpc_hook_add_meta`](../../docs/core_catalog/bindings/net.lm2#L10632)
 
   adds meta data to request
 
   **Call shape [`evrpc_hook_add_meta`](../../docs/core_catalog/bindings/net.lm2#L10632):**
 
   ```lm2
-  net\event\libevent\evrpc_hook_add_meta(input_ctx input_key input_data input_data_size)
+  net.event\libevent\evrpc_hook_add_meta(input_ctx input_key input_data input_data_size)
   ```
 
   <details>
@@ -988,7 +988,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evrpc_hook_find_meta`](../../docs/core_catalog/bindings/net.lm2#L10650)
+- [`net.event\evrpc_hook_find_meta`](../../docs/core_catalog/bindings/net.lm2#L10650)
 
   retrieves meta data previously associated
 
@@ -997,7 +997,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`evrpc_hook_find_meta`](../../docs/core_catalog/bindings/net.lm2#L10650):**
 
   ```lm2
-  net\event\libevent\evrpc_hook_find_meta(input_ctx input_key input_data input_data_size)
+  net.event\libevent\evrpc_hook_find_meta(input_ctx input_key input_data input_data_size)
   ```
 
   <details>
@@ -1018,7 +1018,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evrpc_make_request`](../../docs/core_catalog/bindings/net.lm2#L15634)
+- [`net.event\evrpc_make_request`](../../docs/core_catalog/bindings/net.lm2#L15634)
 
   Makes an RPC request based on the provided context.
 
@@ -1027,7 +1027,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`evrpc_make_request`](../../docs/core_catalog/bindings/net.lm2#L15634):**
 
   ```lm2
-  net\event\libevent\evrpc_make_request(input_ctx)
+  net.event\libevent\evrpc_make_request(input_ctx)
   ```
 
   <a id="worked-capi_966dce0f7cbcc8fa"></a>
@@ -1036,7 +1036,7 @@ The following methods operate on the selected family’s state and data.
   Check whether `evrpc_make_request` succeeded.
 
   ```lm2
-  int: status := net\event\libevent\evrpc_make_request(ctx), succeeded := status = 0
+  int: status := net.event\libevent\evrpc_make_request(ctx), succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -1062,14 +1062,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evrpc_make_request_ctx`](../../docs/core_catalog/bindings/net.lm2#L14002)
+- [`net.event\evrpc_make_request_ctx`](../../docs/core_catalog/bindings/net.lm2#L14002)
 
   use EVRPC_GENERATE instead
 
   **Call shape [`evrpc_make_request_ctx`](../../docs/core_catalog/bindings/net.lm2#L14002):**
 
   ```lm2
-  net\event\libevent\evrpc_make_request_ctx(input_pool input_request input_reply input_rpcname input_req_marshal input_rpl_clear input_rpl_unmarshal input_cb input_cbarg)
+  net.event\libevent\evrpc_make_request_ctx(input_pool input_request input_reply input_rpcname input_req_marshal input_rpl_clear input_rpl_unmarshal input_cb input_cbarg)
   ```
 
   **C implementation:** [evrpc.c:823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-823)
@@ -1082,14 +1082,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evrpc_pool_add_connection`](../../docs/core_catalog/bindings/net.lm2#L14043)
+- [`net.event\evrpc_pool_add_connection`](../../docs/core_catalog/bindings/net.lm2#L14043)
 
   Adds a connection over which rpc can be dispatched to the pool.
 
   **Call shape [`evrpc_pool_add_connection`](../../docs/core_catalog/bindings/net.lm2#L14043):**
 
   ```lm2
-  net\event\libevent\evrpc_pool_add_connection(input_pool input_evcon)
+  net.event\libevent\evrpc_pool_add_connection(input_pool input_evcon)
   ```
 
   <details>
@@ -1112,14 +1112,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evrpc_pool_remove_connection`](../../docs/core_catalog/bindings/net.lm2#L14050)
+- [`net.event\evrpc_pool_remove_connection`](../../docs/core_catalog/bindings/net.lm2#L14050)
 
   Removes a connection from the pool.
 
   **Call shape [`evrpc_pool_remove_connection`](../../docs/core_catalog/bindings/net.lm2#L14050):**
 
   ```lm2
-  net\event\libevent\evrpc_pool_remove_connection(input_pool input_evcon)
+  net.event\libevent\evrpc_pool_remove_connection(input_pool input_evcon)
   ```
 
   <details>
@@ -1139,14 +1139,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evrpc_register_generic`](../../docs/core_catalog/bindings/net.lm2#L13939)
+- [`net.event\evrpc_register_generic`](../../docs/core_catalog/bindings/net.lm2#L13939)
 
   Function for registering a generic RPC with the RPC base.
 
   **Call shape [`evrpc_register_generic`](../../docs/core_catalog/bindings/net.lm2#L13939):**
 
   ```lm2
-  net\event\libevent\evrpc_register_generic(input_base input_name input_callback input_cbarg input_req_new input_req_new_arg input_req_free input_req_unmarshal input_rpl_new input_rpl_new_arg input_rpl_free input_rpl_complete input_rpl_marshal)
+  net.event\libevent\evrpc_register_generic(input_base input_name input_callback input_cbarg input_req_new input_req_new_arg input_req_free input_req_unmarshal input_rpl_new input_rpl_new_arg input_rpl_free input_rpl_complete input_rpl_marshal)
   ```
 
   <details>
@@ -1168,14 +1168,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evrpc_register_rpc`](../../docs/core_catalog/bindings/net.lm2#L13958)
+- [`net.event\evrpc_register_rpc`](../../docs/core_catalog/bindings/net.lm2#L13958)
 
   Low level function for registering an RPC with a server.
 
   **Call shape [`evrpc_register_rpc`](../../docs/core_catalog/bindings/net.lm2#L13958):**
 
   ```lm2
-  net\event\libevent\evrpc_register_rpc(input_arg1 input_arg2 input_arg3 input_arg4)
+  net.event\libevent\evrpc_register_rpc(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   <details>
@@ -1197,7 +1197,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evrpc_remove_hook`](../../docs/core_catalog/bindings/net.lm2#L10685)
+- [`net.event\evrpc_remove_hook`](../../docs/core_catalog/bindings/net.lm2#L10685)
 
   removes a previously added hook
 
@@ -1206,7 +1206,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`evrpc_remove_hook`](../../docs/core_catalog/bindings/net.lm2#L10685):**
 
   ```lm2
-  net\event\libevent\evrpc_remove_hook(input_vbase input_hook_type input_handle)
+  net.event\libevent\evrpc_remove_hook(input_vbase input_hook_type input_handle)
   ```
 
   <details>
@@ -1228,14 +1228,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evrpc_request_done`](../../docs/core_catalog/bindings/net.lm2#L15622)
+- [`net.event\evrpc_request_done`](../../docs/core_catalog/bindings/net.lm2#L15622)
 
   completes the server response to an rpc request
 
   **Call shape [`evrpc_request_done`](../../docs/core_catalog/bindings/net.lm2#L15622):**
 
   ```lm2
-  net\event\libevent\evrpc_request_done(input_req)
+  net.event\libevent\evrpc_request_done(input_req)
   ```
 
   **C implementation:** [evrpc.c:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-404)
@@ -1248,14 +1248,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evrpc_resume_request`](../../docs/core_catalog/bindings/net.lm2#L10699)
+- [`net.event\evrpc_resume_request`](../../docs/core_catalog/bindings/net.lm2#L10699)
 
   resume a paused request
 
   **Call shape [`evrpc_resume_request`](../../docs/core_catalog/bindings/net.lm2#L10699):**
 
   ```lm2
-  net\event\libevent\evrpc_resume_request(input_vbase input_ctx input_res)
+  net.event\libevent\evrpc_resume_request(input_vbase input_ctx input_res)
   ```
 
   **C implementation:** [evrpc.c:779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-779)
@@ -1268,14 +1268,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evrpc_send_request_generic`](../../docs/core_catalog/bindings/net.lm2#L14031)
+- [`net.event\evrpc_send_request_generic`](../../docs/core_catalog/bindings/net.lm2#L14031)
 
   Function for sending a generic RPC request.
 
   **Call shape [`evrpc_send_request_generic`](../../docs/core_catalog/bindings/net.lm2#L14031):**
 
   ```lm2
-  net\event\libevent\evrpc_send_request_generic(input_pool input_request input_reply input_cb input_cb_arg input_rpcname input_req_marshal input_rpl_clear input_rpl_unmarshal)
+  net.event\libevent\evrpc_send_request_generic(input_pool input_request input_reply input_cb input_cb_arg input_rpcname input_req_marshal input_rpl_clear input_rpl_unmarshal)
   ```
 
   <details>
@@ -1297,7 +1297,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evrpc_unregister_rpc`](../../docs/core_catalog/bindings/net.lm2#L13900)
+- [`net.event\evrpc_unregister_rpc`](../../docs/core_catalog/bindings/net.lm2#L13900)
 
   Unregisters an already registered RPC
 
@@ -1306,7 +1306,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`evrpc_unregister_rpc`](../../docs/core_catalog/bindings/net.lm2#L13900):**
 
   ```lm2
-  net\event\libevent\evrpc_unregister_rpc(input_base input_name)
+  net.event\libevent\evrpc_unregister_rpc(input_base input_name)
   ```
 
   <details>
@@ -1332,14 +1332,14 @@ Completion operations close an exchange or release resources owned by an object.
 
 `base` is the RPC server to release; `pool` is the client RPC connection pool to release.
 
-- [`net\event\evrpc_free`](../../docs/core_catalog/bindings/net.lm2#L15587)
+- [`net.event\evrpc_free`](../../docs/core_catalog/bindings/net.lm2#L15587)
 
   Frees the evrpc base
 
   **Call shape [`evrpc_free`](../../docs/core_catalog/bindings/net.lm2#L15587):**
 
   ```lm2
-  net\event\libevent\evrpc_free(input_base)
+  net.event\libevent\evrpc_free(input_base)
   ```
 
   <a id="worked-capi_585cd8a103801b75"></a>
@@ -1349,7 +1349,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   ```lm2
   if: releasePending
-      net\event\libevent\evrpc_free(base)
+      net.event\libevent\evrpc_free(base)
       releasePending := 0
   ```
 
@@ -1374,14 +1374,14 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evrpc_pool_free`](../../docs/core_catalog/bindings/net.lm2#L15597)
+- [`net.event\evrpc_pool_free`](../../docs/core_catalog/bindings/net.lm2#L15597)
 
   frees an rpc connection pool
 
   **Call shape [`evrpc_pool_free`](../../docs/core_catalog/bindings/net.lm2#L15597):**
 
   ```lm2
-  net\event\libevent\evrpc_pool_free(input_pool)
+  net.event\libevent\evrpc_pool_free(input_pool)
   ```
 
   <details>
@@ -1407,12 +1407,12 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 `req` selects the RPC call whose request/reply is returned. `ctx` selects the hook whose HTTP connection is returned, or the request wrapper whose pool is returned.
 
-- [`net\event\evrpc_get_reply`](../../docs/core_catalog/bindings/net.lm2#L15607)
+- [`net.event\evrpc_get_reply`](../../docs/core_catalog/bindings/net.lm2#L15607)
 
   **Call shape [`evrpc_get_reply`](../../docs/core_catalog/bindings/net.lm2#L15607):**
 
   ```lm2
-  net\event\libevent\evrpc_get_reply(input_req)
+  net.event\libevent\evrpc_get_reply(input_req)
   ```
 
   **C implementation:** [evrpc.c:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-468)
@@ -1425,14 +1425,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evrpc_get_request`](../../docs/core_catalog/bindings/net.lm2#L15613)
+- [`net.event\evrpc_get_request`](../../docs/core_catalog/bindings/net.lm2#L15613)
 
   accessors for request and reply
 
   **Call shape [`evrpc_get_request`](../../docs/core_catalog/bindings/net.lm2#L15613):**
 
   ```lm2
-  net\event\libevent\evrpc_get_request(input_req)
+  net.event\libevent\evrpc_get_request(input_req)
   ```
 
   **C implementation:** [evrpc.c:462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-462)
@@ -1445,7 +1445,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evrpc_hook_get_connection`](../../docs/core_catalog/bindings/net.lm2#L14404)
+- [`net.event\evrpc_hook_get_connection`](../../docs/core_catalog/bindings/net.lm2#L14404)
 
   returns the connection object associated with the request
 
@@ -1455,7 +1455,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`evrpc_hook_get_connection`](../../docs/core_catalog/bindings/net.lm2#L14404):**
 
   ```lm2
-  net\event\libevent\evrpc_hook_get_connection(input_ctx)
+  net.event\libevent\evrpc_hook_get_connection(input_ctx)
   ```
 
   <a id="worked-capi_a984b15c8d7cbf8d"></a>
@@ -1464,7 +1464,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Save the address returned by `evrpc_hook_get_connection` and check it before accessing the data.
 
   ```lm2
-  address :@net\event\libevent\struct_evhttp_connection net\event\libevent\evrpc_hook_get_connection(ctx)
+  address :@net.event\libevent\struct_evhttp_connection net.event\libevent\evrpc_hook_get_connection(ctx)
   hasAddress :int (address != 0)
   ```
 
@@ -1480,14 +1480,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evrpc_request_get_pool`](../../docs/core_catalog/bindings/net.lm2#L15645)
+- [`net.event\evrpc_request_get_pool`](../../docs/core_catalog/bindings/net.lm2#L15645)
 
   accessors for obscure and undocumented functionality
 
   **Call shape [`evrpc_request_get_pool`](../../docs/core_catalog/bindings/net.lm2#L15645):**
 
   ```lm2
-  net\event\libevent\evrpc_request_get_pool(input_ctx)
+  net.event\libevent\evrpc_request_get_pool(input_ctx)
   ```
 
   **C implementation:** [evrpc.c:1152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-1152)
@@ -1506,7 +1506,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
 `server` is the HTTP server used to create an RPC server; `base` is the event loop of a new client RPC pool.
 
-- [`net\event\evrpc_init`](../../docs/core_catalog/bindings/net.lm2#L15385)
+- [`net.event\evrpc_init`](../../docs/core_catalog/bindings/net.lm2#L15385)
 
   Creates a new rpc base from which RPC requests can be received
 
@@ -1515,7 +1515,7 @@ Creation and initialization prepare working state; reset returns it to the start
   **Call shape [`evrpc_init`](../../docs/core_catalog/bindings/net.lm2#L15385):**
 
   ```lm2
-  net\event\libevent\evrpc_init(input_server)
+  net.event\libevent\evrpc_init(input_server)
   ```
 
   <a id="worked-capi_6b81032c41204fcf"></a>
@@ -1524,7 +1524,7 @@ Creation and initialization prepare working state; reset returns it to the start
   Save the address returned by `evrpc_init` and check it before accessing the data.
 
   ```lm2
-  address :@net\event\libevent\struct_evrpc_base net\event\libevent\evrpc_init(server)
+  address :@net.event\libevent\struct_evrpc_base net.event\libevent\evrpc_init(server)
   hasAddress :int (address != 0)
   ```
 
@@ -1547,7 +1547,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evrpc_pool_new`](../../docs/core_catalog/bindings/net.lm2#L15331)
+- [`net.event\evrpc_pool_new`](../../docs/core_catalog/bindings/net.lm2#L15331)
 
   creates an rpc connection pool
 
@@ -1557,7 +1557,7 @@ Creation and initialization prepare working state; reset returns it to the start
   **Call shape [`evrpc_pool_new`](../../docs/core_catalog/bindings/net.lm2#L15331):**
 
   ```lm2
-  net\event\libevent\evrpc_pool_new(input_base)
+  net.event\libevent\evrpc_pool_new(input_base)
   ```
 
   <details>
@@ -1589,14 +1589,14 @@ Settings control subsequent work; a callback connects an event to an application
 | `pool`, `timeout_in_secs`, `ctx` | Pool is the client pool; timeout_in_secs sets the request timeout in seconds. Set_pool associates request wrapper ctx with pool. |
 | `cb`, `cb_arg` | Cb receives status, request, reply, and cb_arg when the call completes. |
 
-- [`net\event\evrpc_pool_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L13973)
+- [`net.event\evrpc_pool_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L13973)
 
   Sets the timeout in secs after which a request has to complete. The RPC is completely aborted if it does not complete by then. Setting the timeout to 0 means that it never timeouts and can be used to implement callback type RPCs.
 
   **Call shape [`evrpc_pool_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L13973):**
 
   ```lm2
-  net\event\libevent\evrpc_pool_set_timeout(input_pool input_timeout_in_secs)
+  net.event\libevent\evrpc_pool_set_timeout(input_pool input_timeout_in_secs)
   ```
 
   <a id="worked-capi_e49265ae8f42a141"></a>
@@ -1606,7 +1606,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   ```lm2
   if: settingsChanged
-      net\event\libevent\evrpc_pool_set_timeout(pool timeout_in_secs)
+      net.event\libevent\evrpc_pool_set_timeout(pool timeout_in_secs)
       settingsChanged := 0
   ```
 
@@ -1632,12 +1632,12 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evrpc_request_set_cb`](../../docs/core_catalog/bindings/net.lm2#L14065)
+- [`net.event\evrpc_request_set_cb`](../../docs/core_catalog/bindings/net.lm2#L14065)
 
   **Call shape [`evrpc_request_set_cb`](../../docs/core_catalog/bindings/net.lm2#L14065):**
 
   ```lm2
-  net\event\libevent\evrpc_request_set_cb(input_ctx input_cb input_cb_arg)
+  net.event\libevent\evrpc_request_set_cb(input_ctx input_cb input_cb_arg)
   ```
 
   **C implementation:** [evrpc.c:1165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-1165)
@@ -1650,12 +1650,12 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evrpc_request_set_pool`](../../docs/core_catalog/bindings/net.lm2#L14077)
+- [`net.event\evrpc_request_set_pool`](../../docs/core_catalog/bindings/net.lm2#L14077)
 
   **Call shape [`evrpc_request_set_pool`](../../docs/core_catalog/bindings/net.lm2#L14077):**
 
   ```lm2
-  net\event\libevent\evrpc_request_set_pool(input_ctx input_pool)
+  net.event\libevent\evrpc_request_set_pool(input_ctx input_pool)
   ```
 
   **C implementation:** [evrpc.c:1158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-1158)

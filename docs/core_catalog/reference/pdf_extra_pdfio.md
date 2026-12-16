@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/pdf_extra_pdfio.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\pdf](../bindings/document.lm2#L97798).
+Адаптеры: [document.pdf](../bindings/document.lm2#L97798).
 
 Версия: `1.6.6`.
 Записей: **223**; кандидатов вызова: **218**; scalar prototypes: **0**.
 
-Пакеты: `document\pdf`.
+Пакеты: `document.pdf`.
 CMake: `LMX::pdfio`.
 
 | Категория | Записи |

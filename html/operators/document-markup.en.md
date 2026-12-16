@@ -6,7 +6,7 @@ Document markup — the Expat, ezXML, Gumbo, MD4C and yxml libraries.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `document\markup`.
+Group: `document.markup`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -34,12 +34,12 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 | `len`, `isFinal`, `s`, `buffer`, `text`, `size`, `buffer_length`, `userdata` | An input-text chunk and byte length; isFinal ends the Expat stream. MD4C delivers HTML output chunks to process_output with userdata. |
 | `encoding`, `namespaceSeparator`, `handler`, `memsuite` | Event callbacks and their state, encoding and Expat’s namespace-name separator. Memsuite supplies compatible parser allocators. |
 
-- [`document\markup\XML_ExternalEntityParserCreate`](../../docs/core_catalog/bindings/document.lm2#L67225)
+- [`document.markup\XML_ExternalEntityParserCreate`](../../docs/core_catalog/bindings/document.lm2#L67225)
 
   **Call shape [`XML_ExternalEntityParserCreate`](../../docs/core_catalog/bindings/document.lm2#L67225):**
 
   ```lm2
-  document\markup\expat\XML_ExternalEntityParserCreate(input_parser input_context input_encoding)
+  document.markup\expat\XML_ExternalEntityParserCreate(input_parser input_context input_encoding)
   ```
 
   **C implementation:** [xmlparse.c:1719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-1719)
@@ -52,12 +52,12 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_Parse`](../../docs/core_catalog/bindings/document.lm2#L66942)
+- [`document.markup\XML_Parse`](../../docs/core_catalog/bindings/document.lm2#L66942)
 
   **Call shape [`XML_Parse`](../../docs/core_catalog/bindings/document.lm2#L66942):**
 
   ```lm2
-  document\markup\expat\XML_Parse(input_parser input_s input_len input_isFinal)
+  document.markup\expat\XML_Parse(input_parser input_s input_len input_isFinal)
   ```
 
   **C implementation:** [xmlparse.c:2346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2346)
@@ -83,17 +83,17 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
   ExpatEvents:
       return: int
       run:
-          parser :document\markup\expat\XML_Parser document\markup\XML_ParserCreate(0)
+          parser :document.markup\expat\XML_Parser document.markup\XML_ParserCreate(0)
           ExpatNative\Events: events
           Standard\memset(@events, 0, sizeof(events))
           Standard\assert(parser != 0)
-          document\markup\XML_SetUserData(parser, @events)
-          document\markup\XML_SetElementHandler(parser, ExpatNative\startCallback(), ExpatNative\endCallback())
-          document\markup\XML_SetCharacterDataHandler(parser, ExpatNative\textCallback())
-          Standard\assert(document\markup\XML_Parse(parser, "<root><value>4", 14, ExpatNative\XML_FALSE()) = ExpatNative\XML_STATUS_OK())
-          Standard\assert(document\markup\XML_Parse(parser, "2</value></root>", 16, ExpatNative\XML_TRUE()) = ExpatNative\XML_STATUS_OK())
+          document.markup\XML_SetUserData(parser, @events)
+          document.markup\XML_SetElementHandler(parser, ExpatNative\startCallback(), ExpatNative\endCallback())
+          document.markup\XML_SetCharacterDataHandler(parser, ExpatNative\textCallback())
+          Standard\assert(document.markup\XML_Parse(parser, "<root><value>4", 14, ExpatNative\XML_FALSE()) = ExpatNative\XML_STATUS_OK())
+          Standard\assert(document.markup\XML_Parse(parser, "2</value></root>", 16, ExpatNative\XML_TRUE()) = ExpatNative\XML_STATUS_OK())
           Standard\assert(events\starts = 2 && events\depth = 0 && Standard\strcmp(@(events\text[0]), "42") = 0)
-          document\markup\XML_ParserFree(parser)
+          document.markup\XML_ParserFree(parser)
           Standard\puts("Expat: 2 elements, text 42")
           return: 0
   ```
@@ -102,12 +102,12 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_expat_events.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_expat_events.lm3&lang=en&ref=main#line-1)
 
-- [`document\markup\XML_Parse64`](../../docs/core_catalog/bindings/document.lm2#L66958)
+- [`document.markup\XML_Parse64`](../../docs/core_catalog/bindings/document.lm2#L66958)
 
   **Call shape [`XML_Parse64`](../../docs/core_catalog/bindings/document.lm2#L66958):**
 
   ```lm2
-  document\markup\expat\XML_Parse64(input_parser input_s input_len input_isFinal)
+  document.markup\expat\XML_Parse64(input_parser input_s input_len input_isFinal)
   ```
 
   **C implementation:** [xmlparse.c:2357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2357)
@@ -120,12 +120,12 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_ParseBuffer`](../../docs/core_catalog/bindings/document.lm2#L67121)
+- [`document.markup\XML_ParseBuffer`](../../docs/core_catalog/bindings/document.lm2#L67121)
 
   **Call shape [`XML_ParseBuffer`](../../docs/core_catalog/bindings/document.lm2#L67121):**
 
   ```lm2
-  document\markup\expat\XML_ParseBuffer(input_parser input_len input_isFinal)
+  document.markup\expat\XML_ParseBuffer(input_parser input_len input_isFinal)
   ```
 
   **C implementation:** [xmlparse.c:2606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2606)
@@ -138,7 +138,7 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_ParseBuffer64`](../../docs/core_catalog/bindings/document.lm2#L67265)
+- [`document.markup\XML_ParseBuffer64`](../../docs/core_catalog/bindings/document.lm2#L67265)
 
   **Upstream usage excerpt:**
 
@@ -163,7 +163,7 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
   **Call shape [`XML_ParseBuffer64`](../../docs/core_catalog/bindings/document.lm2#L67265):**
 
   ```lm2
-  document\markup\expat\XML_ParseBuffer64(input_parser input_len input_isFinal)
+  document.markup\expat\XML_ParseBuffer64(input_parser input_len input_isFinal)
   ```
 
   **C implementation:** [xmlparse.c:2619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2619)
@@ -176,7 +176,7 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_ParserCreate`](../../docs/core_catalog/bindings/document.lm2#L67351)
+- [`document.markup\XML_ParserCreate`](../../docs/core_catalog/bindings/document.lm2#L67351)
 
   **Upstream usage excerpt:**
 
@@ -201,7 +201,7 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
   **Call shape [`XML_ParserCreate`](../../docs/core_catalog/bindings/document.lm2#L67351):**
 
   ```lm2
-  document\markup\expat\XML_ParserCreate(input_encoding)
+  document.markup\expat\XML_ParserCreate(input_encoding)
   ```
 
   **C implementation:** [xmlparse.c:1083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-1083)
@@ -214,12 +214,12 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_ParserCreateNS`](../../docs/core_catalog/bindings/document.lm2#L67299)
+- [`document.markup\XML_ParserCreateNS`](../../docs/core_catalog/bindings/document.lm2#L67299)
 
   **Call shape [`XML_ParserCreateNS`](../../docs/core_catalog/bindings/document.lm2#L67299):**
 
   ```lm2
-  document\markup\expat\XML_ParserCreateNS(input_encoding input_namespaceSeparator)
+  document.markup\expat\XML_ParserCreateNS(input_encoding input_namespaceSeparator)
   ```
 
   **C implementation:** [xmlparse.c:1088](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-1088)
@@ -232,12 +232,12 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_ParserCreate_MM`](../../docs/core_catalog/bindings/document.lm2#L67315)
+- [`document.markup\XML_ParserCreate_MM`](../../docs/core_catalog/bindings/document.lm2#L67315)
 
   **Call shape [`XML_ParserCreate_MM`](../../docs/core_catalog/bindings/document.lm2#L67315):**
 
   ```lm2
-  document\markup\expat\XML_ParserCreate_MM(input_encoding input_memsuite input_namespaceSeparator)
+  document.markup\expat\XML_ParserCreate_MM(input_encoding input_memsuite input_namespaceSeparator)
   ```
 
   **C implementation:** [xmlparse.c:1313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-1313)
@@ -250,7 +250,7 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_ParserFree`](../../docs/core_catalog/bindings/document.lm2#L66571)
+- [`document.markup\XML_ParserFree`](../../docs/core_catalog/bindings/document.lm2#L66571)
 
   **Upstream usage excerpt:**
 
@@ -275,7 +275,7 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
   **Call shape [`XML_ParserFree`](../../docs/core_catalog/bindings/document.lm2#L66571):**
 
   ```lm2
-  document\markup\expat\XML_ParserFree(input_parser)
+  document.markup\expat\XML_ParserFree(input_parser)
   ```
 
   **C implementation:** [xmlparse.c:1904](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-1904)
@@ -288,12 +288,12 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_ParserReset`](../../docs/core_catalog/bindings/document.lm2#L67198)
+- [`document.markup\XML_ParserReset`](../../docs/core_catalog/bindings/document.lm2#L67198)
 
   **Call shape [`XML_ParserReset`](../../docs/core_catalog/bindings/document.lm2#L67198):**
 
   ```lm2
-  document\markup\expat\XML_ParserReset(input_parser input_encoding)
+  document.markup\expat\XML_ParserReset(input_parser input_encoding)
   ```
 
   **C implementation:** [xmlparse.c:1626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-1626)
@@ -306,12 +306,12 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_ResumeParser`](../../docs/core_catalog/bindings/document.lm2#L66507)
+- [`document.markup\XML_ResumeParser`](../../docs/core_catalog/bindings/document.lm2#L66507)
 
   **Call shape [`XML_ResumeParser`](../../docs/core_catalog/bindings/document.lm2#L66507):**
 
   ```lm2
-  document\markup\expat\XML_ResumeParser(input_parser)
+  document.markup\expat\XML_ResumeParser(input_parser)
   ```
 
   **C implementation:** [xmlparse.c:2881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2881)
@@ -324,12 +324,12 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_SetReparseDeferralEnabled`](../../docs/core_catalog/bindings/document.lm2#L66610)
+- [`document.markup\XML_SetReparseDeferralEnabled`](../../docs/core_catalog/bindings/document.lm2#L66610)
 
   **Call shape [`XML_SetReparseDeferralEnabled`](../../docs/core_catalog/bindings/document.lm2#L66610):**
 
   ```lm2
-  document\markup\expat\XML_SetReparseDeferralEnabled(input_parser input_enabled)
+  document.markup\expat\XML_SetReparseDeferralEnabled(input_parser input_enabled)
   ```
 
   **C implementation:** [xmlparse.c:3440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3440)
@@ -342,12 +342,12 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_SetUnparsedEntityDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66915)
+- [`document.markup\XML_SetUnparsedEntityDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66915)
 
   **Call shape [`XML_SetUnparsedEntityDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66915):**
 
   ```lm2
-  document\markup\expat\XML_SetUnparsedEntityDeclHandler(input_parser input_handler)
+  document.markup\expat\XML_SetUnparsedEntityDeclHandler(input_parser input_handler)
   ```
 
   **C implementation:** [xmlparse.c:2164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2164)
@@ -360,7 +360,7 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_StopParser`](../../docs/core_catalog/bindings/document.lm2#L66621)
+- [`document.markup\XML_StopParser`](../../docs/core_catalog/bindings/document.lm2#L66621)
 
   **Upstream usage excerpt:**
 
@@ -385,7 +385,7 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
   **Call shape [`XML_StopParser`](../../docs/core_catalog/bindings/document.lm2#L66621):**
 
   ```lm2
-  document\markup\expat\XML_StopParser(input_parser input_resumable)
+  document.markup\expat\XML_StopParser(input_parser input_resumable)
   ```
 
   **C implementation:** [xmlparse.c:2845](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2845)
@@ -398,12 +398,12 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_UseParserAsHandlerArg`](../../docs/core_catalog/bindings/document.lm2#L66576)
+- [`document.markup\XML_UseParserAsHandlerArg`](../../docs/core_catalog/bindings/document.lm2#L66576)
 
   **Call shape [`XML_UseParserAsHandlerArg`](../../docs/core_catalog/bindings/document.lm2#L66576):**
 
   ```lm2
-  document\markup\expat\XML_UseParserAsHandlerArg(input_parser)
+  document.markup\expat\XML_UseParserAsHandlerArg(input_parser)
   ```
 
   **C implementation:** [xmlparse.c:1984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-1984)
@@ -416,14 +416,14 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\ezxml_parse_fd`](../../docs/core_catalog/bindings/document.lm2#L67624)
+- [`document.markup\ezxml_parse_fd`](../../docs/core_catalog/bindings/document.lm2#L67624)
 
   A wrapper for ezxml_parse_str() that accepts a file descriptor. First attempts to mem map the file. Failing that, reads the file into memory. Returns NULL on failure.
 
   **Call shape [`ezxml_parse_fd`](../../docs/core_catalog/bindings/document.lm2#L67624):**
 
   ```lm2
-  document\markup\ezxml\ezxml_parse_fd(input_fd)
+  document.markup\ezxml\ezxml_parse_fd(input_fd)
   ```
 
   **C implementation:** [ezxml.c:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-626)
@@ -436,14 +436,14 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\ezxml_parse_file`](../../docs/core_catalog/bindings/document.lm2#L67562)
+- [`document.markup\ezxml_parse_file`](../../docs/core_catalog/bindings/document.lm2#L67562)
 
   a wrapper for ezxml_parse_fd() that accepts a file name
 
   **Call shape [`ezxml_parse_file`](../../docs/core_catalog/bindings/document.lm2#L67562):**
 
   ```lm2
-  document\markup\ezxml\ezxml_parse_file(input_file)
+  document.markup\ezxml\ezxml_parse_file(input_file)
   ```
 
   <a id="worked-capi_465a455d60beba97"></a>
@@ -454,9 +454,9 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
   ```lm2
   ReadEzxmlParseFile:
       const: file :@char
-      return: document\markup\ezxml\ezxml_t
+      return: document.markup\ezxml\ezxml_t
       run:
-          return: document\markup\ezxml\ezxml_parse_file(file)
+          return: document.markup\ezxml\ezxml_parse_file(file)
   ```
 
   Calling `run` yields a `ezxml_t` value that another method of the same input type can receive.
@@ -478,14 +478,14 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\ezxml_parse_fp`](../../docs/core_catalog/bindings/document.lm2#L67772)
+- [`document.markup\ezxml_parse_fp`](../../docs/core_catalog/bindings/document.lm2#L67772)
 
   Wrapper for ezxml_parse_str() that accepts a file stream. Reads the entire stream into memory and then parses it. For xml files, use ezxml_parse_file() or ezxml_parse_fd()
 
   **Call shape [`ezxml_parse_fp`](../../docs/core_catalog/bindings/document.lm2#L67772):**
 
   ```lm2
-  document\markup\ezxml\ezxml_parse_fp(input_fp)
+  document.markup\ezxml\ezxml_parse_fp(input_fp)
   ```
 
   **C implementation:** [ezxml.c:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-605)
@@ -498,14 +498,14 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\ezxml_parse_str`](../../docs/core_catalog/bindings/document.lm2#L67760)
+- [`document.markup\ezxml_parse_str`](../../docs/core_catalog/bindings/document.lm2#L67760)
 
   Given a string of xml data and its length, parses it and creates an ezxml structure. For efficiency, modifies the data by adding null terminators and decoding ampersand sequences. If you don't want this, copy the data and pass in the copy. Returns NULL on failure.
 
   **Call shape [`ezxml_parse_str`](../../docs/core_catalog/bindings/document.lm2#L67760):**
 
   ```lm2
-  document\markup\ezxml\ezxml_parse_str(input_s input_len)
+  document.markup\ezxml\ezxml_parse_str(input_s input_len)
   ```
 
   <details>
@@ -525,14 +525,14 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\gumbo_parse`](../../docs/core_catalog/bindings/document.lm2#L67904)
+- [`document.markup\gumbo_parse`](../../docs/core_catalog/bindings/document.lm2#L67904)
 
   Parses a buffer of UTF8 text into an GumboNode parse tree. The buffer must live at least as long as the parse tree, as some fields (eg. original_text) point directly into the original buffer.
 
   **Call shape [`gumbo_parse`](../../docs/core_catalog/bindings/document.lm2#L67904):**
 
   ```lm2
-  document\markup\gumbo\gumbo_parse(input_buffer)
+  document.markup\gumbo\gumbo_parse(input_buffer)
   ```
 
   <details>
@@ -565,17 +565,17 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
   GumboHtml:
       return: int
       run:
-          output :@document\markup\gumbo\GumboOutput document\markup\gumbo_parse("<p id='notice'>A&amp;B</p>")
+          output :@document.markup\gumbo\GumboOutput document.markup\gumbo_parse("<p id='notice'>A&amp;B</p>")
           Standard\assert(output != 0 && output\root\v\element\tag = GumboNative\GUMBO_TAG_HTML())
           @GumboNative\Node:
               body := (cast: (@(GumboNative\Node)) output\root\v\element\children\data[1])
               paragraph := (cast: (@(GumboNative\Node)) body\v\element\children\data[0])
               text := (cast: (@(GumboNative\Node)) paragraph\v\element\children\data[0])
           Standard\assert(body\v\element\tag = GumboNative\GUMBO_TAG_BODY() && paragraph\v\element\tag = GumboNative\GUMBO_TAG_P())
-          id :@document\markup\gumbo\GumboAttribute document\markup\gumbo_get_attribute(@(paragraph\v\element\attributes), "id")
+          id :@document.markup\gumbo\GumboAttribute document.markup\gumbo_get_attribute(@(paragraph\v\element\attributes), "id")
           Standard\assert(id != 0 && Standard\strcmp(id\value, "notice") = 0)
           Standard\assert(text\type = GumboNative\GUMBO_NODE_TEXT() && Standard\strcmp(text\v\text\text, "A&B") = 0)
-          document\markup\gumbo_destroy_output(GumboNative\defaultOptions(), output)
+          document.markup\gumbo_destroy_output(GumboNative\defaultOptions(), output)
           Standard\puts("paragraph notice: A&B")
           return: 0
   ```
@@ -584,7 +584,7 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_gumbo_html.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_gumbo_html.lm3&lang=en&ref=main#line-1)
 
-- [`document\markup\gumbo_parse_with_options`](../../docs/core_catalog/bindings/document.lm2#L67957)
+- [`document.markup\gumbo_parse_with_options`](../../docs/core_catalog/bindings/document.lm2#L67957)
 
   Extended version of gumbo_parse that takes an explicit options structure, buffer, and length.
 
@@ -610,7 +610,7 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
   **Call shape [`gumbo_parse_with_options`](../../docs/core_catalog/bindings/document.lm2#L67957):**
 
   ```lm2
-  document\markup\gumbo\gumbo_parse_with_options(input_options input_buffer input_buffer_length)
+  document.markup\gumbo\gumbo_parse_with_options(input_options input_buffer input_buffer_length)
   ```
 
   **C implementation:** [parser.c:4071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fparser.c&lang=en#line-4071)
@@ -623,14 +623,14 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\markup\md_parse`](../../docs/core_catalog/bindings/document.lm2#L68126)
+- [`document.markup\md_parse`](../../docs/core_catalog/bindings/document.lm2#L68126)
 
   Parse the Markdown document stored in the string 'text' of size 'size'. The parser provides callbacks to be called during the parsing so the caller can render the document on the screen or convert the Markdown to another format.
 
   **Call shape [`md_parse`](../../docs/core_catalog/bindings/document.lm2#L68126):**
 
   ```lm2
-  document\markup\md4c\md_parse(input_text input_size input_parser input_userdata)
+  document.markup\md4c\md_parse(input_text input_size input_parser input_userdata)
   ```
 
   <details>
@@ -656,12 +656,12 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Explore: How lightweight markup helps write connected documents](../read.html?doc=html/reading/markdown.en.md&lang=en)
 
-- [`document\markup\yxml_parse`](../../docs/core_catalog/bindings/document.lm2#L68170)
+- [`document.markup\yxml_parse`](../../docs/core_catalog/bindings/document.lm2#L68170)
 
   **Call shape [`yxml_parse`](../../docs/core_catalog/bindings/document.lm2#L68170):**
 
   ```lm2
-  document\markup\yxml\yxml_parse(input_arg1 input_arg2)
+  document.markup\yxml\yxml_parse(input_arg1 input_arg2)
   ```
 
   **C implementation:** [yxml.c:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=en#line-335)
@@ -692,29 +692,29 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
           invalidBytes :[]char "<a></b>\0"
           const: invalid :@char @invalidBytes[0]
           stack :@char Standard\malloc(512)
-          parser :document\markup\yxml\yxml_t
-          event :document\markup\yxml\yxml_ret_t
+          parser :document.markup\yxml\yxml_t
+          event :document.markup\yxml\yxml_ret_t
           int:
               starts := 0
               ends := 0
               rejected := 0
           i :size_t 0
           Standard\assert(stack != 0)
-          document\markup\yxml_init(@parser, stack, 512)
+          document.markup\yxml_init(@parser, stack, 512)
           while: input[i] != 0
-              event := document\markup\yxml_parse(@parser, input[i])
+              event := document.markup\yxml_parse(@parser, input[i])
               Standard\assert(event >= 0)
               if: event = YxmlNative\YXML_ELEMSTART()
                   starts := starts + 1
               if: event = YxmlNative\YXML_ELEMEND()
                   ends := ends + 1
               i := i + 1
-          Standard\assert(document\markup\yxml_eof(@parser) = YxmlNative\YXML_OK())
+          Standard\assert(document.markup\yxml_eof(@parser) = YxmlNative\YXML_OK())
           Standard\assert(starts = 3 && ends = 3)
-          document\markup\yxml_init(@parser, stack, 512)
+          document.markup\yxml_init(@parser, stack, 512)
           i := 0
           while: invalid[i] != 0
-              event := document\markup\yxml_parse(@parser, invalid[i])
+              event := document.markup\yxml_parse(@parser, invalid[i])
               if: event < 0
                   rejected := 1
                   break
@@ -736,13 +736,13 @@ Pass the three bytes `# H` to MD4C. Configure the parser callbacks to collect ev
 
 ```lm2
 ReadHeading:
-    const: markdown :@document\markup\md4c\MD_CHAR
-    const: parser :@document\markup\md4c\MD_PARSER
+    const: markdown :@document.markup\md4c\MD_CHAR
+    const: parser :@document.markup\md4c\MD_PARSER
     events :@
     return: int
     run:
-        length :document\markup\md4c\MD_SIZE 3
-        return: document\markup\md4c\md_parse(markdown length parser events)
+        length :document.markup\md4c\MD_SIZE 3
+        return: document.markup\md4c\md_parse(markdown length parser events)
 ```
 
 Result 0 means success. Five events open the document and heading, deliver H and close the two structures.
@@ -763,12 +763,12 @@ An ezXML tree supports finding or adding child elements. Expat reports attribute
 | `xml`, `parser` | The selected library’s parser or parsed document. Options configures Gumbo and is also used when releasing output. |
 | `name`, `off` | An ezXML element/attribute name/value, same-name child index and insertion target; off specifies text position for insertion. |
 
-- [`document\markup\XML_GetFeatureList`](../../docs/core_catalog/bindings/document.lm2#L67332)
+- [`document.markup\XML_GetFeatureList`](../../docs/core_catalog/bindings/document.lm2#L67332)
 
   **Call shape [`XML_GetFeatureList`](../../docs/core_catalog/bindings/document.lm2#L67332):**
 
   ```lm2
-  document\markup\expat\XML_GetFeatureList()
+  document.markup\expat\XML_GetFeatureList()
   ```
 
   **C implementation:** [xmlparse.c:3272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3272)
@@ -781,12 +781,12 @@ An ezXML tree supports finding or adding child elements. Expat reports attribute
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_SetAttlistDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66597)
+- [`document.markup\XML_SetAttlistDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66597)
 
   **Call shape [`XML_SetAttlistDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66597):**
 
   ```lm2
-  document\markup\expat\XML_SetAttlistDeclHandler(input_parser input_attdecl)
+  document.markup\expat\XML_SetAttlistDeclHandler(input_parser input_attdecl)
   ```
 
   **C implementation:** [xmlparse.c:2247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2247)
@@ -799,14 +799,14 @@ An ezXML tree supports finding or adding child elements. Expat reports attribute
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\ezxml_add_child`](../../docs/core_catalog/bindings/document.lm2#L67704)
+- [`document.markup\ezxml_add_child`](../../docs/core_catalog/bindings/document.lm2#L67704)
 
   Adds a child tag. off is the offset of the child tag relative to the start of the parent tag's character content. Returns the child tag.
 
   **Call shape [`ezxml_add_child`](../../docs/core_catalog/bindings/document.lm2#L67704):**
 
   ```lm2
-  document\markup\ezxml\ezxml_add_child(input_xml input_name input_off)
+  document.markup\ezxml\ezxml_add_child(input_xml input_name input_off)
   ```
 
   **C implementation:** [ezxml.c:892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-892)
@@ -839,26 +839,26 @@ An ezXML tree supports finding or adding child elements. Expat reports attribute
               titleText := "A & B\0"
               expectedBytes := "<note id=\"7\"><title>A &amp; B</title></note>\0"
           const: expected :@char @expectedBytes[0]
-          root :document\markup\ezxml\ezxml_t document\markup\ezxml_new(@rootName[0])
+          root :document.markup\ezxml\ezxml_t document.markup\ezxml_new(@rootName[0])
           Standard\assert(root != 0)
-          Standard\assert(document\markup\ezxml_set_attr(root, @idKey[0], @idValue[0]) = root)
-          title :document\markup\ezxml\ezxml_t document\markup\ezxml_add_child(root, @titleName[0], 0)
+          Standard\assert(document.markup\ezxml_set_attr(root, @idKey[0], @idValue[0]) = root)
+          title :document.markup\ezxml\ezxml_t document.markup\ezxml_add_child(root, @titleName[0], 0)
           Standard\assert(title != 0)
-          Standard\assert(document\markup\ezxml_set_txt(title, @titleText[0]) = title)
-          encoded :@char document\markup\ezxml_toxml(root)
+          Standard\assert(document.markup\ezxml_set_txt(title, @titleText[0]) = title)
+          encoded :@char document.markup\ezxml_toxml(root)
           Standard\assert(encoded != 0 && Standard\strcmp(encoded, expected) = 0)
-          restored :document\markup\ezxml\ezxml_t document\markup\ezxml_parse_str(encoded, Standard\strlen(encoded))
+          restored :document.markup\ezxml\ezxml_t document.markup\ezxml_parse_str(encoded, Standard\strlen(encoded))
           Standard\assert(restored != 0)
-          const: error :@char document\markup\ezxml_error(restored)
+          const: error :@char document.markup\ezxml_error(restored)
           Standard\assert(error[0] = 0)
-          Standard\assert(Standard\strcmp(document\markup\ezxml_attr(restored, @idKey[0]), "7") = 0)
-          again :@char document\markup\ezxml_toxml(restored)
+          Standard\assert(Standard\strcmp(document.markup\ezxml_attr(restored, @idKey[0]), "7") = 0)
+          again :@char document.markup\ezxml_toxml(restored)
           Standard\assert(again != 0 && Standard\strcmp(again, expected) = 0)
           Standard\puts(again)
           Standard\free(again)
-          document\markup\ezxml_free(restored)
+          document.markup\ezxml_free(restored)
           Standard\free(encoded)
-          document\markup\ezxml_free(root)
+          document.markup\ezxml_free(root)
           return: 0
   ```
 
@@ -866,14 +866,14 @@ An ezXML tree supports finding or adding child elements. Expat reports attribute
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_ezxml_roundtrip.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_ezxml_roundtrip.lm3&lang=en&ref=main#line-1)
 
-- [`document\markup\ezxml_child`](../../docs/core_catalog/bindings/document.lm2#L67649)
+- [`document.markup\ezxml_child`](../../docs/core_catalog/bindings/document.lm2#L67649)
 
   returns the first child tag (one level deeper) with the given name or NULL if not found
 
   **Call shape [`ezxml_child`](../../docs/core_catalog/bindings/document.lm2#L67649):**
 
   ```lm2
-  document\markup\ezxml\ezxml_child(input_xml input_name)
+  document.markup\ezxml\ezxml_child(input_xml input_name)
   ```
 
   <a id="worked-capi_992928b90745f64e"></a>
@@ -883,11 +883,11 @@ An ezXML tree supports finding or adding child elements. Expat reports attribute
 
   ```lm2
   ReadEzxmlChild:
-      xml :document\markup\ezxml\ezxml_t
+      xml :document.markup\ezxml\ezxml_t
       const: name :@char
-      return: document\markup\ezxml\ezxml_t
+      return: document.markup\ezxml\ezxml_t
       run:
-          return: document\markup\ezxml\ezxml_child(xml name)
+          return: document.markup\ezxml\ezxml_child(xml name)
   ```
 
   Calling `run` yields a `ezxml_t` value that another method of the same input type can receive.
@@ -915,12 +915,12 @@ Expat handlers receive parsing events, while position and error queries describe
 | `handler`, `start`, `end`, `userData`, `encodingHandlerData`, `arg`, `encoding` | Event callbacks and their state, encoding and Expat’s namespace-name separator. Memsuite supplies compatible parser allocators. |
 | `property`, `value`, `activationThresholdBytes`, `maximumAmplificationFactor`, `hash_salt`, `entropy`, `parsing`, `do_nst` | A parser property/value, amplification limit, hash salt and DTD/namespace settings. ThresholdBytes counts input bytes. |
 
-- [`document\markup\XML_DefaultCurrent`](../../docs/core_catalog/bindings/document.lm2#L66566)
+- [`document.markup\XML_DefaultCurrent`](../../docs/core_catalog/bindings/document.lm2#L66566)
 
   **Call shape [`XML_DefaultCurrent`](../../docs/core_catalog/bindings/document.lm2#L66566):**
 
   ```lm2
-  document\markup\expat\XML_DefaultCurrent(input_parser)
+  document.markup\expat\XML_DefaultCurrent(input_parser)
   ```
 
   **C implementation:** [xmlparse.c:3119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3119)
@@ -933,12 +933,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_SetAllocTrackerActivationThreshold`](../../docs/core_catalog/bindings/document.lm2#L67278)
+- [`document.markup\XML_SetAllocTrackerActivationThreshold`](../../docs/core_catalog/bindings/document.lm2#L67278)
 
   **Call shape [`XML_SetAllocTrackerActivationThreshold`](../../docs/core_catalog/bindings/document.lm2#L67278):**
 
   ```lm2
-  document\markup\expat\XML_SetAllocTrackerActivationThreshold(input_parser input_activationThresholdBytes)
+  document.markup\expat\XML_SetAllocTrackerActivationThreshold(input_parser input_activationThresholdBytes)
   ```
 
   **C implementation:** [xmlparse.c:3417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3417)
@@ -951,12 +951,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_SetAllocTrackerMaximumAmplification`](../../docs/core_catalog/bindings/document.lm2#L67080)
+- [`document.markup\XML_SetAllocTrackerMaximumAmplification`](../../docs/core_catalog/bindings/document.lm2#L67080)
 
   **Call shape [`XML_SetAllocTrackerMaximumAmplification`](../../docs/core_catalog/bindings/document.lm2#L67080):**
 
   ```lm2
-  document\markup\expat\XML_SetAllocTrackerMaximumAmplification(input_parser input_maximumAmplificationFactor)
+  document.markup\expat\XML_SetAllocTrackerMaximumAmplification(input_parser input_maximumAmplificationFactor)
   ```
 
   **C implementation:** [xmlparse.c:3393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3393)
@@ -969,12 +969,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_SetBase`](../../docs/core_catalog/bindings/document.lm2#L67186)
+- [`document.markup\XML_SetBase`](../../docs/core_catalog/bindings/document.lm2#L67186)
 
   **Call shape [`XML_SetBase`](../../docs/core_catalog/bindings/document.lm2#L67186):**
 
   ```lm2
-  document\markup\expat\XML_SetBase(input_parser input_base)
+  document.markup\expat\XML_SetBase(input_parser input_base)
   ```
 
   **C implementation:** [xmlparse.c:2026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2026)
@@ -987,12 +987,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_SetBillionLaughsAttackProtectionActivationThreshold`](../../docs/core_catalog/bindings/document.lm2#L67285)
+- [`document.markup\XML_SetBillionLaughsAttackProtectionActivationThreshold`](../../docs/core_catalog/bindings/document.lm2#L67285)
 
   **Call shape [`XML_SetBillionLaughsAttackProtectionActivationThreshold`](../../docs/core_catalog/bindings/document.lm2#L67285):**
 
   ```lm2
-  document\markup\expat\XML_SetBillionLaughsAttackProtectionActivationThreshold(input_parser input_activationThresholdBytes)
+  document.markup\expat\XML_SetBillionLaughsAttackProtectionActivationThreshold(input_parser input_activationThresholdBytes)
   ```
 
   **C implementation:** [xmlparse.c:3365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3365)
@@ -1005,12 +1005,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_SetBillionLaughsAttackProtectionMaximumAmplification`](../../docs/core_catalog/bindings/document.lm2#L67086)
+- [`document.markup\XML_SetBillionLaughsAttackProtectionMaximumAmplification`](../../docs/core_catalog/bindings/document.lm2#L67086)
 
   **Call shape [`XML_SetBillionLaughsAttackProtectionMaximumAmplification`](../../docs/core_catalog/bindings/document.lm2#L67086):**
 
   ```lm2
-  document\markup\expat\XML_SetBillionLaughsAttackProtectionMaximumAmplification(input_parser input_maximumAmplificationFactor)
+  document.markup\expat\XML_SetBillionLaughsAttackProtectionMaximumAmplification(input_parser input_maximumAmplificationFactor)
   ```
 
   **C implementation:** [xmlparse.c:3341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3341)
@@ -1023,12 +1023,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_SetCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L66818)
+- [`document.markup\XML_SetCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L66818)
 
   **Call shape [`XML_SetCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L66818):**
 
   ```lm2
-  document\markup\expat\XML_SetCdataSectionHandler(input_parser input_start input_end)
+  document.markup\expat\XML_SetCdataSectionHandler(input_parser input_start input_end)
   ```
 
   **C implementation:** [xmlparse.c:2102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2102)
@@ -1041,12 +1041,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_SetCharacterDataHandler`](../../docs/core_catalog/bindings/document.lm2#L66644)
+- [`document.markup\XML_SetCharacterDataHandler`](../../docs/core_catalog/bindings/document.lm2#L66644)
 
   **Call shape [`XML_SetCharacterDataHandler`](../../docs/core_catalog/bindings/document.lm2#L66644):**
 
   ```lm2
-  document\markup\expat\XML_SetCharacterDataHandler(input_parser input_handler)
+  document.markup\expat\XML_SetCharacterDataHandler(input_parser input_handler)
   ```
 
   **C implementation:** [xmlparse.c:2082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2082)
@@ -1059,12 +1059,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_SetCommentHandler`](../../docs/core_catalog/bindings/document.lm2#L66655)
+- [`document.markup\XML_SetCommentHandler`](../../docs/core_catalog/bindings/document.lm2#L66655)
 
   **Call shape [`XML_SetCommentHandler`](../../docs/core_catalog/bindings/document.lm2#L66655):**
 
   ```lm2
-  document\markup\expat\XML_SetCommentHandler(input_parser input_handler)
+  document.markup\expat\XML_SetCommentHandler(input_parser input_handler)
   ```
 
   **C implementation:** [xmlparse.c:2096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2096)
@@ -1077,12 +1077,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_SetDefaultHandler`](../../docs/core_catalog/bindings/document.lm2#L66666)
+- [`document.markup\XML_SetDefaultHandler`](../../docs/core_catalog/bindings/document.lm2#L66666)
 
   **Call shape [`XML_SetDefaultHandler`](../../docs/core_catalog/bindings/document.lm2#L66666):**
 
   ```lm2
-  document\markup\expat\XML_SetDefaultHandler(input_parser input_handler)
+  document.markup\expat\XML_SetDefaultHandler(input_parser input_handler)
   ```
 
   **C implementation:** [xmlparse.c:2126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2126)
@@ -1095,12 +1095,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_SetDefaultHandlerExpand`](../../docs/core_catalog/bindings/document.lm2#L66672)
+- [`document.markup\XML_SetDefaultHandlerExpand`](../../docs/core_catalog/bindings/document.lm2#L66672)
 
   **Call shape [`XML_SetDefaultHandlerExpand`](../../docs/core_catalog/bindings/document.lm2#L66672):**
 
   ```lm2
-  document\markup\expat\XML_SetDefaultHandlerExpand(input_parser input_handler)
+  document.markup\expat\XML_SetDefaultHandlerExpand(input_parser input_handler)
   ```
 
   **C implementation:** [xmlparse.c:2134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2134)
@@ -1113,12 +1113,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_SetDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66842)
+- [`document.markup\XML_SetDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66842)
 
   **Call shape [`XML_SetDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66842):**
 
   ```lm2
-  document\markup\expat\XML_SetDoctypeDeclHandler(input_parser input_start input_end)
+  document.markup\expat\XML_SetDoctypeDeclHandler(input_parser input_start input_end)
   ```
 
   **C implementation:** [xmlparse.c:2142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2142)
@@ -1131,7 +1131,7 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_SetElementDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66683)
+- [`document.markup\XML_SetElementDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66683)
 
   **Upstream usage excerpt:**
 
@@ -1156,7 +1156,7 @@ Expat handlers receive parsing events, while position and error queries describe
   **Call shape [`XML_SetElementDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66683):**
 
   ```lm2
-  document\markup\expat\XML_SetElementDeclHandler(input_parser input_eldecl)
+  document.markup\expat\XML_SetElementDeclHandler(input_parser input_eldecl)
   ```
 
   **C implementation:** [xmlparse.c:2241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2241)
@@ -1169,7 +1169,7 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_SetElementHandler`](../../docs/core_catalog/bindings/document.lm2#L66866)
+- [`document.markup\XML_SetElementHandler`](../../docs/core_catalog/bindings/document.lm2#L66866)
 
   **Upstream usage excerpt:**
 
@@ -1194,7 +1194,7 @@ Expat handlers receive parsing events, while position and error queries describe
   **Call shape [`XML_SetElementHandler`](../../docs/core_catalog/bindings/document.lm2#L66866):**
 
   ```lm2
-  document\markup\expat\XML_SetElementHandler(input_parser input_start input_end)
+  document.markup\expat\XML_SetElementHandler(input_parser input_start input_end)
   ```
 
   **C implementation:** [xmlparse.c:2061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2061)
@@ -1207,12 +1207,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_SetEncoding`](../../docs/core_catalog/bindings/document.lm2#L67210)
+- [`document.markup\XML_SetEncoding`](../../docs/core_catalog/bindings/document.lm2#L67210)
 
   **Call shape [`XML_SetEncoding`](../../docs/core_catalog/bindings/document.lm2#L67210):**
 
   ```lm2
-  document\markup\expat\XML_SetEncoding(input_parser input_encoding)
+  document.markup\expat\XML_SetEncoding(input_parser input_encoding)
   ```
 
   **C implementation:** [xmlparse.c:1693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-1693)
@@ -1225,12 +1225,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_SetEndCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L66694)
+- [`document.markup\XML_SetEndCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L66694)
 
   **Call shape [`XML_SetEndCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L66694):**
 
   ```lm2
-  document\markup\expat\XML_SetEndCdataSectionHandler(input_parser input_end)
+  document.markup\expat\XML_SetEndCdataSectionHandler(input_parser input_end)
   ```
 
   **C implementation:** [xmlparse.c:2119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2119)
@@ -1243,12 +1243,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_SetEndDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66705)
+- [`document.markup\XML_SetEndDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66705)
 
   **Call shape [`XML_SetEndDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66705):**
 
   ```lm2
-  document\markup\expat\XML_SetEndDoctypeDeclHandler(input_parser input_end)
+  document.markup\expat\XML_SetEndDoctypeDeclHandler(input_parser input_end)
   ```
 
   **C implementation:** [xmlparse.c:2158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2158)
@@ -1261,12 +1261,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_SetEndElementHandler`](../../docs/core_catalog/bindings/document.lm2#L66716)
+- [`document.markup\XML_SetEndElementHandler`](../../docs/core_catalog/bindings/document.lm2#L66716)
 
   **Call shape [`XML_SetEndElementHandler`](../../docs/core_catalog/bindings/document.lm2#L66716):**
 
   ```lm2
-  document\markup\expat\XML_SetEndElementHandler(input_parser input_handler)
+  document.markup\expat\XML_SetEndElementHandler(input_parser input_handler)
   ```
 
   **C implementation:** [xmlparse.c:2076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2076)
@@ -1279,12 +1279,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_SetEndNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66727)
+- [`document.markup\XML_SetEndNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66727)
 
   **Call shape [`XML_SetEndNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66727):**
 
   ```lm2
-  document\markup\expat\XML_SetEndNamespaceDeclHandler(input_parser input_end)
+  document.markup\expat\XML_SetEndNamespaceDeclHandler(input_parser input_end)
   ```
 
   **C implementation:** [xmlparse.c:2194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2194)
@@ -1297,12 +1297,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_SetEntityDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66738)
+- [`document.markup\XML_SetEntityDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66738)
 
   **Call shape [`XML_SetEntityDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66738):**
 
   ```lm2
-  document\markup\expat\XML_SetEntityDeclHandler(input_parser input_handler)
+  document.markup\expat\XML_SetEntityDeclHandler(input_parser input_handler)
   ```
 
   **C implementation:** [xmlparse.c:2253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2253)
@@ -1315,12 +1315,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_SetExternalEntityRefHandler`](../../docs/core_catalog/bindings/document.lm2#L66749)
+- [`document.markup\XML_SetExternalEntityRefHandler`](../../docs/core_catalog/bindings/document.lm2#L66749)
 
   **Call shape [`XML_SetExternalEntityRefHandler`](../../docs/core_catalog/bindings/document.lm2#L66749):**
 
   ```lm2
-  document\markup\expat\XML_SetExternalEntityRefHandler(input_parser input_handler)
+  document.markup\expat\XML_SetExternalEntityRefHandler(input_parser input_handler)
   ```
 
   **C implementation:** [xmlparse.c:2208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2208)
@@ -1333,12 +1333,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_SetExternalEntityRefHandlerArg`](../../docs/core_catalog/bindings/document.lm2#L67132)
+- [`document.markup\XML_SetExternalEntityRefHandlerArg`](../../docs/core_catalog/bindings/document.lm2#L67132)
 
   **Call shape [`XML_SetExternalEntityRefHandlerArg`](../../docs/core_catalog/bindings/document.lm2#L67132):**
 
   ```lm2
-  document\markup\expat\XML_SetExternalEntityRefHandlerArg(input_parser input_arg)
+  document.markup\expat\XML_SetExternalEntityRefHandlerArg(input_parser input_arg)
   ```
 
   **C implementation:** [xmlparse.c:2215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2215)
@@ -1351,7 +1351,7 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_SetHashSalt`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_e3adcb4782dc1a7e)
+- [`document.markup\XML_SetHashSalt`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_e3adcb4782dc1a7e)
 
   DEPRECATED since Expat 2.8.0.
 
@@ -1367,12 +1367,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_SetHashSalt16Bytes`](../../docs/core_catalog/bindings/document.lm2#L66970)
+- [`document.markup\XML_SetHashSalt16Bytes`](../../docs/core_catalog/bindings/document.lm2#L66970)
 
   **Call shape [`XML_SetHashSalt16Bytes`](../../docs/core_catalog/bindings/document.lm2#L66970):**
 
   ```lm2
-  document\markup\expat\XML_SetHashSalt16Bytes(input_parser input_entropy)
+  document.markup\expat\XML_SetHashSalt16Bytes(input_parser input_entropy)
   ```
 
   <a id="worked-capi_b6cc821d0286eb16"></a>
@@ -1382,11 +1382,11 @@ Expat handlers receive parsing events, while position and error queries describe
 
   ```lm2
   ReadXMLSetHashSalt16Bytes:
-      parser :document\markup\expat\XML_Parser
+      parser :document.markup\expat\XML_Parser
       const: entropy :@[]uint8_t
-      return: document\markup\expat\XML_Bool
+      return: document.markup\expat\XML_Bool
       run:
-          return: document\markup\expat\XML_SetHashSalt16Bytes(parser entropy)
+          return: document.markup\expat\XML_SetHashSalt16Bytes(parser entropy)
   ```
 
   Calling `run` yields a `XML_Bool` value that another method of the same input type can receive.
@@ -1401,12 +1401,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_SetNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66890)
+- [`document.markup\XML_SetNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66890)
 
   **Call shape [`XML_SetNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66890):**
 
   ```lm2
-  document\markup\expat\XML_SetNamespaceDeclHandler(input_parser input_start input_end)
+  document.markup\expat\XML_SetNamespaceDeclHandler(input_parser input_start input_end)
   ```
 
   **C implementation:** [xmlparse.c:2177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2177)
@@ -1419,12 +1419,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_SetNotStandaloneHandler`](../../docs/core_catalog/bindings/document.lm2#L66761)
+- [`document.markup\XML_SetNotStandaloneHandler`](../../docs/core_catalog/bindings/document.lm2#L66761)
 
   **Call shape [`XML_SetNotStandaloneHandler`](../../docs/core_catalog/bindings/document.lm2#L66761):**
 
   ```lm2
-  document\markup\expat\XML_SetNotStandaloneHandler(input_parser input_handler)
+  document.markup\expat\XML_SetNotStandaloneHandler(input_parser input_handler)
   ```
 
   **C implementation:** [xmlparse.c:2201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2201)
@@ -1437,12 +1437,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_SetNotationDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66772)
+- [`document.markup\XML_SetNotationDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66772)
 
   **Call shape [`XML_SetNotationDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66772):**
 
   ```lm2
-  document\markup\expat\XML_SetNotationDeclHandler(input_parser input_handler)
+  document.markup\expat\XML_SetNotationDeclHandler(input_parser input_handler)
   ```
 
   **C implementation:** [xmlparse.c:2171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2171)
@@ -1455,12 +1455,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_SetParamEntityParsing`](../../docs/core_catalog/bindings/document.lm2#L66983)
+- [`document.markup\XML_SetParamEntityParsing`](../../docs/core_catalog/bindings/document.lm2#L66983)
 
   **Call shape [`XML_SetParamEntityParsing`](../../docs/core_catalog/bindings/document.lm2#L66983):**
 
   ```lm2
-  document\markup\expat\XML_SetParamEntityParsing(input_parser input_parsing)
+  document.markup\expat\XML_SetParamEntityParsing(input_parser input_parsing)
   ```
 
   **C implementation:** [xmlparse.c:2265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2265)
@@ -1473,12 +1473,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_SetProcessingInstructionHandler`](../../docs/core_catalog/bindings/document.lm2#L66783)
+- [`document.markup\XML_SetProcessingInstructionHandler`](../../docs/core_catalog/bindings/document.lm2#L66783)
 
   **Call shape [`XML_SetProcessingInstructionHandler`](../../docs/core_catalog/bindings/document.lm2#L66783):**
 
   ```lm2
-  document\markup\expat\XML_SetProcessingInstructionHandler(input_parser input_handler)
+  document.markup\expat\XML_SetProcessingInstructionHandler(input_parser input_handler)
   ```
 
   **C implementation:** [xmlparse.c:2089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2089)
@@ -1491,12 +1491,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_SetPropertyBool`](../../docs/core_catalog/bindings/document.lm2#L66997)
+- [`document.markup\XML_SetPropertyBool`](../../docs/core_catalog/bindings/document.lm2#L66997)
 
   **Call shape [`XML_SetPropertyBool`](../../docs/core_catalog/bindings/document.lm2#L66997):**
 
   ```lm2
-  document\markup\expat\XML_SetPropertyBool(input_parser input_property input_value)
+  document.markup\expat\XML_SetPropertyBool(input_parser input_property input_value)
   ```
 
   **C implementation:** [xmlparse.c:3447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3447)
@@ -1509,12 +1509,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_SetPropertyDouble`](../../docs/core_catalog/bindings/document.lm2#L67011)
+- [`document.markup\XML_SetPropertyDouble`](../../docs/core_catalog/bindings/document.lm2#L67011)
 
   **Call shape [`XML_SetPropertyDouble`](../../docs/core_catalog/bindings/document.lm2#L67011):**
 
   ```lm2
-  document\markup\expat\XML_SetPropertyDouble(input_parser input_property input_value)
+  document.markup\expat\XML_SetPropertyDouble(input_parser input_property input_value)
   ```
 
   **C implementation:** [xmlparse.c:3470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3470)
@@ -1527,12 +1527,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_SetPropertyUInt64`](../../docs/core_catalog/bindings/document.lm2#L67067)
+- [`document.markup\XML_SetPropertyUInt64`](../../docs/core_catalog/bindings/document.lm2#L67067)
 
   **Call shape [`XML_SetPropertyUInt64`](../../docs/core_catalog/bindings/document.lm2#L67067):**
 
   ```lm2
-  document\markup\expat\XML_SetPropertyUInt64(input_parser input_property input_value)
+  document.markup\expat\XML_SetPropertyUInt64(input_parser input_property input_value)
   ```
 
   **C implementation:** [xmlparse.c:3499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3499)
@@ -1545,12 +1545,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_SetReturnNSTriplet`](../../docs/core_catalog/bindings/document.lm2#L67097)
+- [`document.markup\XML_SetReturnNSTriplet`](../../docs/core_catalog/bindings/document.lm2#L67097)
 
   **Call shape [`XML_SetReturnNSTriplet`](../../docs/core_catalog/bindings/document.lm2#L67097):**
 
   ```lm2
-  document\markup\expat\XML_SetReturnNSTriplet(input_parser input_do_nst)
+  document.markup\expat\XML_SetReturnNSTriplet(input_parser input_do_nst)
   ```
 
   **C implementation:** [xmlparse.c:2006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2006)
@@ -1563,12 +1563,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_SetSkippedEntityHandler`](../../docs/core_catalog/bindings/document.lm2#L66794)
+- [`document.markup\XML_SetSkippedEntityHandler`](../../docs/core_catalog/bindings/document.lm2#L66794)
 
   **Call shape [`XML_SetSkippedEntityHandler`](../../docs/core_catalog/bindings/document.lm2#L66794):**
 
   ```lm2
-  document\markup\expat\XML_SetSkippedEntityHandler(input_parser input_handler)
+  document.markup\expat\XML_SetSkippedEntityHandler(input_parser input_handler)
   ```
 
   **C implementation:** [xmlparse.c:2225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2225)
@@ -1581,12 +1581,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_SetStartCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L66805)
+- [`document.markup\XML_SetStartCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L66805)
 
   **Call shape [`XML_SetStartCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L66805):**
 
   ```lm2
-  document\markup\expat\XML_SetStartCdataSectionHandler(input_parser input_start)
+  document.markup\expat\XML_SetStartCdataSectionHandler(input_parser input_start)
   ```
 
   **C implementation:** [xmlparse.c:2112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2112)
@@ -1599,12 +1599,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_SetStartDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66829)
+- [`document.markup\XML_SetStartDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66829)
 
   **Call shape [`XML_SetStartDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66829):**
 
   ```lm2
-  document\markup\expat\XML_SetStartDoctypeDeclHandler(input_parser input_start)
+  document.markup\expat\XML_SetStartDoctypeDeclHandler(input_parser input_start)
   ```
 
   **C implementation:** [xmlparse.c:2151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2151)
@@ -1617,12 +1617,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_SetStartElementHandler`](../../docs/core_catalog/bindings/document.lm2#L66853)
+- [`document.markup\XML_SetStartElementHandler`](../../docs/core_catalog/bindings/document.lm2#L66853)
 
   **Call shape [`XML_SetStartElementHandler`](../../docs/core_catalog/bindings/document.lm2#L66853):**
 
   ```lm2
-  document\markup\expat\XML_SetStartElementHandler(input_parser input_handler)
+  document.markup\expat\XML_SetStartElementHandler(input_parser input_handler)
   ```
 
   **C implementation:** [xmlparse.c:2070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2070)
@@ -1635,12 +1635,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_SetStartNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66877)
+- [`document.markup\XML_SetStartNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66877)
 
   **Call shape [`XML_SetStartNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66877):**
 
   ```lm2
-  document\markup\expat\XML_SetStartNamespaceDeclHandler(input_parser input_start)
+  document.markup\expat\XML_SetStartNamespaceDeclHandler(input_parser input_start)
   ```
 
   **C implementation:** [xmlparse.c:2187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2187)
@@ -1653,12 +1653,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_SetUnknownEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L66904)
+- [`document.markup\XML_SetUnknownEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L66904)
 
   **Call shape [`XML_SetUnknownEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L66904):**
 
   ```lm2
-  document\markup\expat\XML_SetUnknownEncodingHandler(input_parser input_handler input_encodingHandlerData)
+  document.markup\expat\XML_SetUnknownEncodingHandler(input_parser input_handler input_encodingHandlerData)
   ```
 
   **C implementation:** [xmlparse.c:2232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2232)
@@ -1671,7 +1671,7 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_SetUserData`](../../docs/core_catalog/bindings/document.lm2#L67152)
+- [`document.markup\XML_SetUserData`](../../docs/core_catalog/bindings/document.lm2#L67152)
 
   **Upstream usage excerpt:**
 
@@ -1696,7 +1696,7 @@ Expat handlers receive parsing events, while position and error queries describe
   **Call shape [`XML_SetUserData`](../../docs/core_catalog/bindings/document.lm2#L67152):**
 
   ```lm2
-  document\markup\expat\XML_SetUserData(input_parser input_userData)
+  document.markup\expat\XML_SetUserData(input_parser input_userData)
   ```
 
   **C implementation:** [xmlparse.c:2016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2016)
@@ -1709,12 +1709,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_SetXmlDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66927)
+- [`document.markup\XML_SetXmlDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66927)
 
   **Call shape [`XML_SetXmlDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66927):**
 
   ```lm2
-  document\markup\expat\XML_SetXmlDeclHandler(input_parser input_xmldecl)
+  document.markup\expat\XML_SetXmlDeclHandler(input_parser input_xmldecl)
   ```
 
   **C implementation:** [xmlparse.c:2259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2259)
@@ -1727,12 +1727,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_UseForeignDTD`](../../docs/core_catalog/bindings/document.lm2#L66633)
+- [`document.markup\XML_UseForeignDTD`](../../docs/core_catalog/bindings/document.lm2#L66633)
 
   **Call shape [`XML_UseForeignDTD`](../../docs/core_catalog/bindings/document.lm2#L66633):**
 
   ```lm2
-  document\markup\expat\XML_UseForeignDTD(input_parser input_useDTD)
+  document.markup\expat\XML_UseForeignDTD(input_parser input_useDTD)
   ```
 
   **C implementation:** [xmlparse.c:1990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-1990)
@@ -1752,7 +1752,7 @@ Expat handlers receive parsing events, while position and error queries describe
 | `parser` | The selected library’s parser or parsed document. Options configures Gumbo and is also used when releasing output. |
 | `code`, `status` | An error code to describe as text, or storage for the current XML_ParsingStatus. |
 
-- [`document\markup\XML_ErrorString`](../../docs/core_catalog/bindings/document.lm2#L66586)
+- [`document.markup\XML_ErrorString`](../../docs/core_catalog/bindings/document.lm2#L66586)
 
   **Upstream usage excerpt:**
 
@@ -1777,7 +1777,7 @@ Expat handlers receive parsing events, while position and error queries describe
   **Call shape [`XML_ErrorString`](../../docs/core_catalog/bindings/document.lm2#L66586):**
 
   ```lm2
-  document\markup\expat\XML_ErrorString(input_code)
+  document.markup\expat\XML_ErrorString(input_code)
   ```
 
   **C implementation:** [xmlparse.c:3134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3134)
@@ -1790,12 +1790,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_ExpatVersion`](../../docs/core_catalog/bindings/document.lm2#L67340)
+- [`document.markup\XML_ExpatVersion`](../../docs/core_catalog/bindings/document.lm2#L67340)
 
   **Call shape [`XML_ExpatVersion`](../../docs/core_catalog/bindings/document.lm2#L67340):**
 
   ```lm2
-  document\markup\expat\XML_ExpatVersion()
+  document.markup\expat\XML_ExpatVersion()
   ```
 
   **C implementation:** [xmlparse.c:3242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3242)
@@ -1808,12 +1808,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_ExpatVersionInfo`](../../docs/core_catalog/bindings/document.lm2#L67324)
+- [`document.markup\XML_ExpatVersionInfo`](../../docs/core_catalog/bindings/document.lm2#L67324)
 
   **Call shape [`XML_ExpatVersionInfo`](../../docs/core_catalog/bindings/document.lm2#L67324):**
 
   ```lm2
-  document\markup\expat\XML_ExpatVersionInfo()
+  document.markup\expat\XML_ExpatVersionInfo()
   ```
 
   **C implementation:** [xmlparse.c:3261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3261)
@@ -1826,7 +1826,7 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_GetCurrentByteCount`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_3c8b73831a16ce0a)
+- [`document.markup\XML_GetCurrentByteCount`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_3c8b73831a16ce0a)
 
   DEPRECATED since Expat 2.9.0.
 
@@ -1842,12 +1842,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_GetCurrentByteCount64`](../../docs/core_catalog/bindings/document.lm2#L66548)
+- [`document.markup\XML_GetCurrentByteCount64`](../../docs/core_catalog/bindings/document.lm2#L66548)
 
   **Call shape [`XML_GetCurrentByteCount64`](../../docs/core_catalog/bindings/document.lm2#L66548):**
 
   ```lm2
-  document\markup\expat\XML_GetCurrentByteCount64(input_parser)
+  document.markup\expat\XML_GetCurrentByteCount64(input_parser)
   ```
 
   <a id="worked-capi_fa19884b4c447a37"></a>
@@ -1856,7 +1856,7 @@ Expat handlers receive parsing events, while position and error queries describe
   Compare the result of `XML_GetCurrentByteCount64` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :uint64_t document\markup\expat\XML_GetCurrentByteCount64(parser)
+  measured :uint64_t document.markup\expat\XML_GetCurrentByteCount64(parser)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -1872,7 +1872,7 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_GetCurrentByteIndex`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_2e5126f02e2cb4ea)
+- [`document.markup\XML_GetCurrentByteIndex`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_2e5126f02e2cb4ea)
 
   DEPRECATED since Expat 2.9.0.
 
@@ -1888,12 +1888,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_GetCurrentByteIndex64`](../../docs/core_catalog/bindings/document.lm2#L66530)
+- [`document.markup\XML_GetCurrentByteIndex64`](../../docs/core_catalog/bindings/document.lm2#L66530)
 
   **Call shape [`XML_GetCurrentByteIndex64`](../../docs/core_catalog/bindings/document.lm2#L66530):**
 
   ```lm2
-  document\markup\expat\XML_GetCurrentByteIndex64(input_parser)
+  document.markup\expat\XML_GetCurrentByteIndex64(input_parser)
   ```
 
   **C implementation:** [xmlparse.c:2938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2938)
@@ -1906,7 +1906,7 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_GetCurrentColumnNumber`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_8f61b7318e3fdeca)
+- [`document.markup\XML_GetCurrentColumnNumber`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_8f61b7318e3fdeca)
 
   DEPRECATED since Expat 2.9.0.
 
@@ -1922,12 +1922,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_GetCurrentColumnNumber64`](../../docs/core_catalog/bindings/document.lm2#L66553)
+- [`document.markup\XML_GetCurrentColumnNumber64`](../../docs/core_catalog/bindings/document.lm2#L66553)
 
   **Call shape [`XML_GetCurrentColumnNumber64`](../../docs/core_catalog/bindings/document.lm2#L66553):**
 
   ```lm2
-  document\markup\expat\XML_GetCurrentColumnNumber64(input_parser)
+  document.markup\expat\XML_GetCurrentColumnNumber64(input_parser)
   ```
 
   **C implementation:** [xmlparse.c:3055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3055)
@@ -1940,7 +1940,7 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_GetCurrentLineNumber`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_1ad544854b5b006b)
+- [`document.markup\XML_GetCurrentLineNumber`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_1ad544854b5b006b)
 
   DEPRECATED since Expat 2.9.0.
 
@@ -1956,7 +1956,7 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_GetCurrentLineNumber64`](../../docs/core_catalog/bindings/document.lm2#L66558)
+- [`document.markup\XML_GetCurrentLineNumber64`](../../docs/core_catalog/bindings/document.lm2#L66558)
 
   **Upstream usage excerpt:**
 
@@ -1981,7 +1981,7 @@ Expat handlers receive parsing events, while position and error queries describe
   **Call shape [`XML_GetCurrentLineNumber64`](../../docs/core_catalog/bindings/document.lm2#L66558):**
 
   ```lm2
-  document\markup\expat\XML_GetCurrentLineNumber64(input_parser)
+  document.markup\expat\XML_GetCurrentLineNumber64(input_parser)
   ```
 
   **C implementation:** [xmlparse.c:3032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3032)
@@ -1994,7 +1994,7 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_GetErrorCode`](../../docs/core_catalog/bindings/document.lm2#L66498)
+- [`document.markup\XML_GetErrorCode`](../../docs/core_catalog/bindings/document.lm2#L66498)
 
   **Upstream usage excerpt:**
 
@@ -2019,7 +2019,7 @@ Expat handlers receive parsing events, while position and error queries describe
   **Call shape [`XML_GetErrorCode`](../../docs/core_catalog/bindings/document.lm2#L66498):**
 
   ```lm2
-  document\markup\expat\XML_GetErrorCode(input_parser)
+  document.markup\expat\XML_GetErrorCode(input_parser)
   ```
 
   **C implementation:** [xmlparse.c:2931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2931)
@@ -2032,12 +2032,12 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_GetParsingStatus`](../../docs/core_catalog/bindings/document.lm2#L67174)
+- [`document.markup\XML_GetParsingStatus`](../../docs/core_catalog/bindings/document.lm2#L67174)
 
   **Call shape [`XML_GetParsingStatus`](../../docs/core_catalog/bindings/document.lm2#L67174):**
 
   ```lm2
-  document\markup\expat\XML_GetParsingStatus(input_parser input_status)
+  document.markup\expat\XML_GetParsingStatus(input_parser input_status)
   ```
 
   **C implementation:** [xmlparse.c:2923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2923)
@@ -2057,10 +2057,10 @@ Parse XML with `<root>`, `<item/>` and `</root>` on three lines and no trailing 
 
 ```lm2
 XmlLine:
-    parser :document\markup\expat\XML_Parser
+    parser :document.markup\expat\XML_Parser
     return: uint64_t
     run:
-        return: document\markup\expat\XML_GetCurrentLineNumber64(parser)
+        return: document.markup\expat\XML_GetCurrentLineNumber64(parser)
 ```
 
 Line numbering starts at one. The current line after the closing tag is 3.
@@ -2079,7 +2079,7 @@ Line numbering starts at one. The current line after the closing tag is 3.
 | `size`, `len` | An input-text chunk and byte length; isFinal ends the Expat stream. MD4C delivers HTML output chunks to process_output with userdata. |
 | `property`, `value`, `ptr`, `offset`, `model` | Memory/content model allocated by the parser, or a queried property. Offset receives the current input-context position. |
 
-- [`document\markup\XML_FreeContentModel`](../../docs/core_catalog/bindings/document.lm2#L67163)
+- [`document.markup\XML_FreeContentModel`](../../docs/core_catalog/bindings/document.lm2#L67163)
 
   **Upstream usage excerpt:**
 
@@ -2104,7 +2104,7 @@ Line numbering starts at one. The current line after the closing tag is 3.
   **Call shape [`XML_FreeContentModel`](../../docs/core_catalog/bindings/document.lm2#L67163):**
 
   ```lm2
-  document\markup\expat\XML_FreeContentModel(input_parser input_model)
+  document.markup\expat\XML_FreeContentModel(input_parser input_model)
   ```
 
   **C implementation:** [xmlparse.c:3078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3078)
@@ -2117,12 +2117,12 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_GetBase`](../../docs/core_catalog/bindings/document.lm2#L66539)
+- [`document.markup\XML_GetBase`](../../docs/core_catalog/bindings/document.lm2#L66539)
 
   **Call shape [`XML_GetBase`](../../docs/core_catalog/bindings/document.lm2#L66539):**
 
   ```lm2
-  document\markup\expat\XML_GetBase(input_parser)
+  document.markup\expat\XML_GetBase(input_parser)
   ```
 
   **C implementation:** [xmlparse.c:2040](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2040)
@@ -2135,7 +2135,7 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_GetBuffer`](../../docs/core_catalog/bindings/document.lm2#L67108)
+- [`document.markup\XML_GetBuffer`](../../docs/core_catalog/bindings/document.lm2#L67108)
 
   **Upstream usage excerpt:**
 
@@ -2160,7 +2160,7 @@ Line numbering starts at one. The current line after the closing tag is 3.
   **Call shape [`XML_GetBuffer`](../../docs/core_catalog/bindings/document.lm2#L67108):**
 
   ```lm2
-  document\markup\expat\XML_GetBuffer(input_parser input_len)
+  document.markup\expat\XML_GetBuffer(input_parser input_len)
   ```
 
   **C implementation:** [xmlparse.c:2725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2725)
@@ -2173,12 +2173,12 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_GetBuffer64`](../../docs/core_catalog/bindings/document.lm2#L67251)
+- [`document.markup\XML_GetBuffer64`](../../docs/core_catalog/bindings/document.lm2#L67251)
 
   **Call shape [`XML_GetBuffer64`](../../docs/core_catalog/bindings/document.lm2#L67251):**
 
   ```lm2
-  document\markup\expat\XML_GetBuffer64(input_parser input_len)
+  document.markup\expat\XML_GetBuffer64(input_parser input_len)
   ```
 
   **C implementation:** [xmlparse.c:2738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2738)
@@ -2191,12 +2191,12 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_GetIdAttributeIndex`](../../docs/core_catalog/bindings/document.lm2#L66516)
+- [`document.markup\XML_GetIdAttributeIndex`](../../docs/core_catalog/bindings/document.lm2#L66516)
 
   **Call shape [`XML_GetIdAttributeIndex`](../../docs/core_catalog/bindings/document.lm2#L66516):**
 
   ```lm2
-  document\markup\expat\XML_GetIdAttributeIndex(input_parser)
+  document.markup\expat\XML_GetIdAttributeIndex(input_parser)
   ```
 
   **C implementation:** [xmlparse.c:2054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2054)
@@ -2209,7 +2209,7 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_GetInputContext`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_bac70aff323f748c)
+- [`document.markup\XML_GetInputContext`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_bac70aff323f748c)
 
   DEPRECATED since Expat 2.9.0.
 
@@ -2225,12 +2225,12 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_GetInputContext64`](../../docs/core_catalog/bindings/document.lm2#L67239)
+- [`document.markup\XML_GetInputContext64`](../../docs/core_catalog/bindings/document.lm2#L67239)
 
   **Call shape [`XML_GetInputContext64`](../../docs/core_catalog/bindings/document.lm2#L67239):**
 
   ```lm2
-  document\markup\expat\XML_GetInputContext64(input_parser input_offset input_size)
+  document.markup\expat\XML_GetInputContext64(input_parser input_offset input_size)
   ```
 
   **C implementation:** [xmlparse.c:2979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2979)
@@ -2243,12 +2243,12 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_GetPropertyBool`](../../docs/core_catalog/bindings/document.lm2#L67025)
+- [`document.markup\XML_GetPropertyBool`](../../docs/core_catalog/bindings/document.lm2#L67025)
 
   **Call shape [`XML_GetPropertyBool`](../../docs/core_catalog/bindings/document.lm2#L67025):**
 
   ```lm2
-  document\markup\expat\XML_GetPropertyBool(input_parser input_property input_value)
+  document.markup\expat\XML_GetPropertyBool(input_parser input_property input_value)
   ```
 
   **C implementation:** [xmlparse.c:3529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3529)
@@ -2261,12 +2261,12 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_GetPropertyDouble`](../../docs/core_catalog/bindings/document.lm2#L67039)
+- [`document.markup\XML_GetPropertyDouble`](../../docs/core_catalog/bindings/document.lm2#L67039)
 
   **Call shape [`XML_GetPropertyDouble`](../../docs/core_catalog/bindings/document.lm2#L67039):**
 
   ```lm2
-  document\markup\expat\XML_GetPropertyDouble(input_parser input_property input_value)
+  document.markup\expat\XML_GetPropertyDouble(input_parser input_property input_value)
   ```
 
   **C implementation:** [xmlparse.c:3556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3556)
@@ -2279,12 +2279,12 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_GetPropertyUInt64`](../../docs/core_catalog/bindings/document.lm2#L67053)
+- [`document.markup\XML_GetPropertyUInt64`](../../docs/core_catalog/bindings/document.lm2#L67053)
 
   **Call shape [`XML_GetPropertyUInt64`](../../docs/core_catalog/bindings/document.lm2#L67053):**
 
   ```lm2
-  document\markup\expat\XML_GetPropertyUInt64(input_parser input_property input_value)
+  document.markup\expat\XML_GetPropertyUInt64(input_parser input_property input_value)
   ```
 
   **C implementation:** [xmlparse.c:3585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3585)
@@ -2297,12 +2297,12 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_GetSpecifiedAttributeCount`](../../docs/core_catalog/bindings/document.lm2#L66521)
+- [`document.markup\XML_GetSpecifiedAttributeCount`](../../docs/core_catalog/bindings/document.lm2#L66521)
 
   **Call shape [`XML_GetSpecifiedAttributeCount`](../../docs/core_catalog/bindings/document.lm2#L66521):**
 
   ```lm2
-  document\markup\expat\XML_GetSpecifiedAttributeCount(input_parser)
+  document.markup\expat\XML_GetSpecifiedAttributeCount(input_parser)
   ```
 
   <a id="worked-capi_7ecae66ef4559ba7"></a>
@@ -2312,7 +2312,7 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   ```lm2
   int:
-      measured := document\markup\expat\XML_GetSpecifiedAttributeCount(parser)
+      measured := document.markup\expat\XML_GetSpecifiedAttributeCount(parser)
       atLeast16 := measured >= 16
   ```
 
@@ -2328,12 +2328,12 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_MemFree`](../../docs/core_catalog/bindings/document.lm2#L67142)
+- [`document.markup\XML_MemFree`](../../docs/core_catalog/bindings/document.lm2#L67142)
 
   **Call shape [`XML_MemFree`](../../docs/core_catalog/bindings/document.lm2#L67142):**
 
   ```lm2
-  document\markup\expat\XML_MemFree(input_parser input_ptr)
+  document.markup\expat\XML_MemFree(input_parser input_ptr)
   ```
 
   **C implementation:** [xmlparse.c:3108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3108)
@@ -2346,7 +2346,7 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_MemMalloc`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_d7a9b4b51bc49ae8)
+- [`document.markup\XML_MemMalloc`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_d7a9b4b51bc49ae8)
 
   **Call form `XML_MemMalloc`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -2360,7 +2360,7 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\XML_MemRealloc`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_7bd378b9cde779d8)
+- [`document.markup\XML_MemRealloc`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_7bd378b9cde779d8)
 
   **Call form `XML_MemRealloc`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -2382,14 +2382,14 @@ Line numbering starts at one. The current line after the closing tag is 3.
 | `s`, `input`, `input_size`, `userdata`, `process_output` | An input-text chunk and byte length; isFinal ends the Expat stream. MD4C delivers HTML output chunks to process_output with userdata. |
 | `name`, `attr`, `value`, `txt`, `idx`, `off`, `dest`, `target` | An ezXML element/attribute name/value, same-name child index and insertion target; off specifies text position for insertion. |
 
-- [`document\markup\ezxml_attr`](../../docs/core_catalog/bindings/document.lm2#L67637)
+- [`document.markup\ezxml_attr`](../../docs/core_catalog/bindings/document.lm2#L67637)
 
   returns the value of the requested tag attribute, or NULL if not found
 
   **Call shape [`ezxml_attr`](../../docs/core_catalog/bindings/document.lm2#L67637):**
 
   ```lm2
-  document\markup\ezxml\ezxml_attr(input_xml input_attr)
+  document.markup\ezxml\ezxml_attr(input_xml input_attr)
   ```
 
   <details>
@@ -2409,14 +2409,14 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\ezxml_cut`](../../docs/core_catalog/bindings/document.lm2#L67583)
+- [`document.markup\ezxml_cut`](../../docs/core_catalog/bindings/document.lm2#L67583)
 
   removes a tag along with its subtags without freeing its memory
 
   **Call shape [`ezxml_cut`](../../docs/core_catalog/bindings/document.lm2#L67583):**
 
   ```lm2
-  document\markup\ezxml\ezxml_cut(input_xml)
+  document.markup\ezxml\ezxml_cut(input_xml)
   ```
 
   <a id="worked-capi_23e3cb58bf89e52b"></a>
@@ -2426,10 +2426,10 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   ```lm2
   ReadEzxmlCut:
-      xml :document\markup\ezxml\ezxml_t
-      return: document\markup\ezxml\ezxml_t
+      xml :document.markup\ezxml\ezxml_t
+      return: document.markup\ezxml\ezxml_t
       run:
-          return: document\markup\ezxml\ezxml_cut(xml)
+          return: document.markup\ezxml\ezxml_cut(xml)
   ```
 
   Calling `run` yields a `ezxml_t` value that another method of the same input type can receive.
@@ -2444,14 +2444,14 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\ezxml_error`](../../docs/core_catalog/bindings/document.lm2#L67593)
+- [`document.markup\ezxml_error`](../../docs/core_catalog/bindings/document.lm2#L67593)
 
   returns parser error message or empty string if none
 
   **Call shape [`ezxml_error`](../../docs/core_catalog/bindings/document.lm2#L67593):**
 
   ```lm2
-  document\markup\ezxml\ezxml_error(input_xml)
+  document.markup\ezxml\ezxml_error(input_xml)
   ```
 
   <details>
@@ -2471,14 +2471,14 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\ezxml_free`](../../docs/core_catalog/bindings/document.lm2#L67612)
+- [`document.markup\ezxml_free`](../../docs/core_catalog/bindings/document.lm2#L67612)
 
   frees the memory allocated for an ezxml structure
 
   **Call shape [`ezxml_free`](../../docs/core_catalog/bindings/document.lm2#L67612):**
 
   ```lm2
-  document\markup\ezxml\ezxml_free(input_xml)
+  document.markup\ezxml\ezxml_free(input_xml)
   ```
 
   <details>
@@ -2498,7 +2498,7 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\ezxml_get`](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_e15635c914c8e95e)
+- [`document.markup\ezxml_get`](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_e15635c914c8e95e)
 
   Traverses the ezxml sturcture to retrieve a specific subtag. Takes a variable length list of tag names and indexes. The argument list must be terminated by either an index of -1 or an empty string tag name. Example: title = ezxml_get(library, "shelf", 0, "book", 2, "title", -1); This retrieves the title of the 3rd book on the 1st shelf of library. Returns NULL if not found.
 
@@ -2514,14 +2514,14 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\ezxml_idx`](../../docs/core_catalog/bindings/document.lm2#L67732)
+- [`document.markup\ezxml_idx`](../../docs/core_catalog/bindings/document.lm2#L67732)
 
   Returns the Nth tag with the same name in the same section at the same depth or NULL if not found. An index of 0 returns the tag given.
 
   **Call shape [`ezxml_idx`](../../docs/core_catalog/bindings/document.lm2#L67732):**
 
   ```lm2
-  document\markup\ezxml\ezxml_idx(input_xml input_idx)
+  document.markup\ezxml\ezxml_idx(input_xml input_idx)
   ```
 
   <details>
@@ -2542,14 +2542,14 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\ezxml_insert`](../../docs/core_catalog/bindings/document.lm2#L67718)
+- [`document.markup\ezxml_insert`](../../docs/core_catalog/bindings/document.lm2#L67718)
 
   inserts an existing tag into an ezxml structure
 
   **Call shape [`ezxml_insert`](../../docs/core_catalog/bindings/document.lm2#L67718):**
 
   ```lm2
-  document\markup\ezxml\ezxml_insert(input_xml input_dest input_off)
+  document.markup\ezxml\ezxml_insert(input_xml input_dest input_off)
   ```
 
   **C implementation:** [ezxml.c:849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-849)
@@ -2562,14 +2562,14 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\ezxml_new`](../../docs/core_catalog/bindings/document.lm2#L67572)
+- [`document.markup\ezxml_new`](../../docs/core_catalog/bindings/document.lm2#L67572)
 
   returns a new empty ezxml structure with the given root tag name
 
   **Call shape [`ezxml_new`](../../docs/core_catalog/bindings/document.lm2#L67572):**
 
   ```lm2
-  document\markup\ezxml\ezxml_new(input_name)
+  document.markup\ezxml\ezxml_new(input_name)
   ```
 
   **C implementation:** [ezxml.c:834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-834)
@@ -2582,14 +2582,14 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\ezxml_pi`](../../docs/core_catalog/bindings/document.lm2#L67661)
+- [`document.markup\ezxml_pi`](../../docs/core_catalog/bindings/document.lm2#L67661)
 
   returns a NULL terminated array of processing instructions for the given target
 
   **Call shape [`ezxml_pi`](../../docs/core_catalog/bindings/document.lm2#L67661):**
 
   ```lm2
-  document\markup\ezxml\ezxml_pi(input_xml input_target)
+  document.markup\ezxml\ezxml_pi(input_xml input_target)
   ```
 
   <details>
@@ -2610,14 +2610,14 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\ezxml_set_attr`](../../docs/core_catalog/bindings/document.lm2#L67688)
+- [`document.markup\ezxml_set_attr`](../../docs/core_catalog/bindings/document.lm2#L67688)
 
   Sets the given tag attribute or adds a new attribute if not found. A value of NULL will remove the specified attribute. Returns the tag given.
 
   **Call shape [`ezxml_set_attr`](../../docs/core_catalog/bindings/document.lm2#L67688):**
 
   ```lm2
-  document\markup\ezxml\ezxml_set_attr(input_xml input_name input_value)
+  document.markup\ezxml\ezxml_set_attr(input_xml input_name input_value)
   ```
 
   **C implementation:** [ezxml.c:918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-918)
@@ -2630,14 +2630,14 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\ezxml_set_flag`](../../docs/core_catalog/bindings/document.lm2#L67745)
+- [`document.markup\ezxml_set_flag`](../../docs/core_catalog/bindings/document.lm2#L67745)
 
   sets a flag for the given tag and returns the tag
 
   **Call shape [`ezxml_set_flag`](../../docs/core_catalog/bindings/document.lm2#L67745):**
 
   ```lm2
-  document\markup\ezxml\ezxml_set_flag(input_xml input_flag)
+  document.markup\ezxml\ezxml_set_flag(input_xml input_flag)
   ```
 
   **C implementation:** [ezxml.c:959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-959)
@@ -2650,14 +2650,14 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\ezxml_set_txt`](../../docs/core_catalog/bindings/document.lm2#L67673)
+- [`document.markup\ezxml_set_txt`](../../docs/core_catalog/bindings/document.lm2#L67673)
 
   sets the character content for the given tag and returns the tag
 
   **Call shape [`ezxml_set_txt`](../../docs/core_catalog/bindings/document.lm2#L67673):**
 
   ```lm2
-  document\markup\ezxml\ezxml_set_txt(input_xml input_txt)
+  document.markup\ezxml\ezxml_set_txt(input_xml input_txt)
   ```
 
   **C implementation:** [ezxml.c:907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-907)
@@ -2670,14 +2670,14 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\ezxml_toxml`](../../docs/core_catalog/bindings/document.lm2#L67603)
+- [`document.markup\ezxml_toxml`](../../docs/core_catalog/bindings/document.lm2#L67603)
 
   Converts an ezxml structure back to xml. Returns a string of xml data that must be freed.
 
   **Call shape [`ezxml_toxml`](../../docs/core_catalog/bindings/document.lm2#L67603):**
 
   ```lm2
-  document\markup\ezxml\ezxml_toxml(input_xml)
+  document.markup\ezxml\ezxml_toxml(input_xml)
   ```
 
   **C implementation:** [ezxml.c:745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-745)
@@ -2690,7 +2690,7 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\md_html`](../../docs/core_catalog/bindings/document.lm2#L68106)
+- [`document.markup\md_html`](../../docs/core_catalog/bindings/document.lm2#L68106)
 
   Render Markdown into HTML.
 
@@ -2717,7 +2717,7 @@ Line numbering starts at one. The current line after the closing tag is 3.
   **Call shape [`md_html`](../../docs/core_catalog/bindings/document.lm2#L68106):**
 
   ```lm2
-  document\markup\md4c\md_html(input_input input_input_size input_process_output input_userdata input_parser_flags input_renderer_flags)
+  document.markup\md4c\md_html(input_input input_input_size input_process_output input_userdata input_parser_flags input_renderer_flags)
   ```
 
   <details>
@@ -2765,7 +2765,7 @@ Line numbering starts at one. The current line after the closing tag is 3.
           markdown :[]char "Hello **world** & friends.\n\0"
           Md4cNative\OutputBuffer: output
           Standard\memset(@output, 0, sizeof(output))
-          Standard\assert(document\markup\md_html(@markdown[0], (cast: (document\markup\md4c\MD_SIZE) Standard\strlen(@markdown[0])), Md4cNative\outputCallback(), @output, 0, 0) = 0)
+          Standard\assert(document.markup\md_html(@markdown[0], (cast: (document.markup\md4c\MD_SIZE) Standard\strlen(@markdown[0])), Md4cNative\outputCallback(), @output, 0, 0) = 0)
           Standard\assert(Standard\strcmp(@(output\text[0]), "<p>Hello <strong>world</strong> &amp; friends.</p>\n") = 0)
           Standard\puts("<p>Hello <strong>world</strong> &amp; friends.</p>")
           return: 0
@@ -2775,14 +2775,14 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_md4c_html.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_md4c_html.lm3&lang=en&ref=main#line-1)
 
-- [`document\markup\yxml_eof`](../../docs/core_catalog/bindings/document.lm2#L68199)
+- [`document.markup\yxml_eof`](../../docs/core_catalog/bindings/document.lm2#L68199)
 
   May be called after the last character has been given to yxml_parse(). Returns YXML_OK if the XML document is valid, YXML_EEOF otherwise. Using this function isn't really necessary, but can be used to detect documents that don't end correctly. In particular, an error is returned when the XML document did not contain a (complete) root element, or when the document ended while in a comment or processing instruction.
 
   **Call shape [`yxml_eof`](../../docs/core_catalog/bindings/document.lm2#L68199):**
 
   ```lm2
-  document\markup\yxml\yxml_eof(input_arg1)
+  document.markup\yxml\yxml_eof(input_arg1)
   ```
 
   **C implementation:** [yxml.c:1053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=en#line-1053)
@@ -2795,12 +2795,12 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\yxml_init`](../../docs/core_catalog/bindings/document.lm2#L68184)
+- [`document.markup\yxml_init`](../../docs/core_catalog/bindings/document.lm2#L68184)
 
   **Call shape [`yxml_init`](../../docs/core_catalog/bindings/document.lm2#L68184):**
 
   ```lm2
-  document\markup\yxml\yxml_init(input_arg1 input_arg2 input_arg3)
+  document.markup\yxml\yxml_init(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [yxml.c:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=en#line-324)
@@ -2813,14 +2813,14 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\markup\yxml_symlen`](../../docs/core_catalog/bindings/document.lm2#L68157)
+- [`document.markup\yxml_symlen`](../../docs/core_catalog/bindings/document.lm2#L68157)
 
   Returns the length of the element name (x->elem), attribute name (x->attr), or PI name (x->pi). This function should ONLY be used directly after the YXML_ELEMSTART, YXML_ATTRSTART or YXML_PISTART (respectively) tokens have been returned by yxml_parse(), calling this at any other time may not give the correct results. This function should also NOT be used on strings other than x->elem, x->attr or x->pi.
 
   **Call shape [`yxml_symlen`](../../docs/core_catalog/bindings/document.lm2#L68157):**
 
   ```lm2
-  document\markup\yxml\yxml_symlen(input_x input_s)
+  document.markup\yxml\yxml_symlen(input_x input_s)
   ```
 
   **Implementation in header:** [yxml.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=en#line-156) · [LMX adapter: document.lm2:68147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68147)
@@ -2840,11 +2840,11 @@ Look up attribute `id` on `<root/>` using a C string for the name. The document 
 
 ```lm2
 OptionalIdentifier:
-    root :document\markup\ezxml\ezxml_t
+    root :document.markup\ezxml\ezxml_t
     const: attribute :@char
     return: const: @char
     run:
-        return: document\markup\ezxml\ezxml_attr(root attribute)
+        return: document.markup\ezxml\ezxml_attr(root attribute)
 ```
 
 The null result distinguishes a missing attribute from an explicit empty string.
@@ -2862,11 +2862,11 @@ Pause XML parsing at the opening event for `<root>`. Pass the parser’s current
 
 ```lm2
 RootNameLength:
-    parser :@document\markup\yxml\yxml_t
+    parser :@document.markup\yxml\yxml_t
     const: elementName :@char
     return: size_t
     run:
-        return: document\markup\yxml\yxml_symlen(parser elementName)
+        return: document.markup\yxml\yxml_symlen(parser elementName)
 ```
 
 The name `root` occupies 4 bytes. Measure it before advancing the parser to the next event.
@@ -2887,7 +2887,7 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
 | `options`, `output` | The selected library’s parser or parsed document. Options configures Gumbo and is also used when releasing output. |
 | `tagname`, `str1`, `str2`, `tag`, `name`, `attrs`, `text`, `length` | A Gumbo tag/attribute name or string range. A vector contains parsed-tree elements; element identifies the item to find. |
 
-- [`document\markup\gumbo_destroy_output`](../../docs/core_catalog/bindings/document.lm2#L67970)
+- [`document.markup\gumbo_destroy_output`](../../docs/core_catalog/bindings/document.lm2#L67970)
 
   Release the memory used for the parse tree & parse errors.
 
@@ -2909,7 +2909,7 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
   **Call shape [`gumbo_destroy_output`](../../docs/core_catalog/bindings/document.lm2#L67970):**
 
   ```lm2
-  document\markup\gumbo\gumbo_destroy_output(input_options input_output)
+  document.markup\gumbo\gumbo_destroy_output(input_options input_output)
   ```
 
   **C implementation:** [parser.c:4177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fparser.c&lang=en#line-4177)
@@ -2922,14 +2922,14 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\markup\gumbo_get_attribute`](../../docs/core_catalog/bindings/document.lm2#L67984)
+- [`document.markup\gumbo_get_attribute`](../../docs/core_catalog/bindings/document.lm2#L67984)
 
   Given a vector of GumboAttributes, look up the one with the specified name and return it, or NULL if no such attribute exists. This uses a case-insensitive match, as HTML is case-insensitive.
 
   **Call shape [`gumbo_get_attribute`](../../docs/core_catalog/bindings/document.lm2#L67984):**
 
   ```lm2
-  document\markup\gumbo\gumbo_get_attribute(input_attrs input_name)
+  document.markup\gumbo\gumbo_get_attribute(input_attrs input_name)
   ```
 
   **C implementation:** [attribute.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fattribute.c&lang=en#line-28)
@@ -2942,14 +2942,14 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\markup\gumbo_normalize_svg_tagname`](../../docs/core_catalog/bindings/document.lm2#L68030)
+- [`document.markup\gumbo_normalize_svg_tagname`](../../docs/core_catalog/bindings/document.lm2#L68030)
 
   Fixes the case of SVG elements that are not all lowercase. http://www.whatwg.org/specs/web-apps/current-work/multipage/tree-construction.html#parsing-main-inforeign This is not done at parse time because there's no place to store a mutated tag name. tag_name is an enum (which will be TAG_UNKNOWN for most SVG tags without special handling), while original_tag_name is a pointer into the original buffer.
 
   **Call shape [`gumbo_normalize_svg_tagname`](../../docs/core_catalog/bindings/document.lm2#L68030):**
 
   ```lm2
-  document\markup\gumbo\gumbo_normalize_svg_tagname(input_tagname)
+  document.markup\gumbo\gumbo_normalize_svg_tagname(input_tagname)
   ```
 
   <details>
@@ -2969,14 +2969,14 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\markup\gumbo_normalized_tagname`](../../docs/core_catalog/bindings/document.lm2#L67892)
+- [`document.markup\gumbo_normalized_tagname`](../../docs/core_catalog/bindings/document.lm2#L67892)
 
   Returns the normalized (usually all-lowercased, except for foreign content) tag name for an GumboTag enum. Return value is static data owned by the library.
 
   **Call shape [`gumbo_normalized_tagname`](../../docs/core_catalog/bindings/document.lm2#L67892):**
 
   ```lm2
-  document\markup\gumbo\gumbo_normalized_tagname(input_tag)
+  document.markup\gumbo\gumbo_normalized_tagname(input_tag)
   ```
 
   **C implementation:** [tag.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Ftag.c&lang=en#line-35)
@@ -2989,14 +2989,14 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\markup\gumbo_string_equals`](../../docs/core_catalog/bindings/document.lm2#L68009)
+- [`document.markup\gumbo_string_equals`](../../docs/core_catalog/bindings/document.lm2#L68009)
 
   Compares two GumboStringPieces, and returns true if they're equal or false otherwise.
 
   **Call shape [`gumbo_string_equals`](../../docs/core_catalog/bindings/document.lm2#L68009):**
 
   ```lm2
-  document\markup\gumbo\gumbo_string_equals(input_str1 input_str2)
+  document.markup\gumbo\gumbo_string_equals(input_str1 input_str2)
   ```
 
   **C implementation:** [string_piece.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fstring_piece.c&lang=en#line-30)
@@ -3009,14 +3009,14 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\markup\gumbo_string_equals_ignore_case`](../../docs/core_catalog/bindings/document.lm2#L68016)
+- [`document.markup\gumbo_string_equals_ignore_case`](../../docs/core_catalog/bindings/document.lm2#L68016)
 
   Compares two GumboStringPieces ignoring case, and returns true if they're equal or false otherwise.
 
   **Call shape [`gumbo_string_equals_ignore_case`](../../docs/core_catalog/bindings/document.lm2#L68016):**
 
   ```lm2
-  document\markup\gumbo\gumbo_string_equals_ignore_case(input_str1 input_str2)
+  document.markup\gumbo\gumbo_string_equals_ignore_case(input_str1 input_str2)
   ```
 
   **C implementation:** [string_piece.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fstring_piece.c&lang=en#line-36)
@@ -3029,14 +3029,14 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\markup\gumbo_tag_enum`](../../docs/core_catalog/bindings/document.lm2#L67915)
+- [`document.markup\gumbo_tag_enum`](../../docs/core_catalog/bindings/document.lm2#L67915)
 
   Converts a tag name string (which may be in upper or mixed case) to a tag enum. The `tag` version expects `tagname` to be NULL-terminated
 
   **Call shape [`gumbo_tag_enum`](../../docs/core_catalog/bindings/document.lm2#L67915):**
 
   ```lm2
-  document\markup\gumbo\gumbo_tag_enum(input_tagname)
+  document.markup\gumbo\gumbo_tag_enum(input_tagname)
   ```
 
   <a id="worked-capi_1e16ec3fea535930"></a>
@@ -3047,9 +3047,9 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
   ```lm2
   ReadGumboTagEnum:
       const: tagname :@char
-      return: document\markup\gumbo\GumboTag
+      return: document.markup\gumbo\GumboTag
       run:
-          return: document\markup\gumbo\gumbo_tag_enum(tagname)
+          return: document.markup\gumbo\gumbo_tag_enum(tagname)
   ```
 
   Calling `run` yields a `GumboTag` value that another method of the same input type can receive.
@@ -3064,14 +3064,14 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\markup\gumbo_tag_from_original_text`](../../docs/core_catalog/bindings/document.lm2#L67997)
+- [`document.markup\gumbo_tag_from_original_text`](../../docs/core_catalog/bindings/document.lm2#L67997)
 
   Extracts the tag name from the original_text field of an element or token by stripping off </> characters and attributes and adjusting the passed-in GumboStringPiece appropriately. The tag name is in the original case and shares a buffer with the original text, to simplify memory management. Behavior is undefined if a string-piece that doesn't represent an HTML tag (<tagname> or </tagname>) is passed in. If the string piece is completely empty (NULL data pointer), then this function will exit successfully as a no-op.
 
   **Call shape [`gumbo_tag_from_original_text`](../../docs/core_catalog/bindings/document.lm2#L67997):**
 
   ```lm2
-  document\markup\gumbo\gumbo_tag_from_original_text(input_text)
+  document.markup\gumbo\gumbo_tag_from_original_text(input_text)
   ```
 
   **C implementation:** [tag.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Ftag.c&lang=en#line-40)
@@ -3084,12 +3084,12 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\markup\gumbo_tagn_enum`](../../docs/core_catalog/bindings/document.lm2#L67927)
+- [`document.markup\gumbo_tagn_enum`](../../docs/core_catalog/bindings/document.lm2#L67927)
 
   **Call shape [`gumbo_tagn_enum`](../../docs/core_catalog/bindings/document.lm2#L67927):**
 
   ```lm2
-  document\markup\gumbo\gumbo_tagn_enum(input_tagname input_length)
+  document.markup\gumbo\gumbo_tagn_enum(input_tagname input_length)
   ```
 
   **C implementation:** [tag.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Ftag.c&lang=en#line-80)
@@ -3102,14 +3102,14 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\markup\gumbo_vector_index_of`](../../docs/core_catalog/bindings/document.lm2#L67941)
+- [`document.markup\gumbo_vector_index_of`](../../docs/core_catalog/bindings/document.lm2#L67941)
 
   Returns the first index at which an element appears in this vector (testing by pointer equality), or -1 if it never does.
 
   **Call shape [`gumbo_vector_index_of`](../../docs/core_catalog/bindings/document.lm2#L67941):**
 
   ```lm2
-  document\markup\gumbo\gumbo_vector_index_of(input_vector input_element)
+  document.markup\gumbo\gumbo_vector_index_of(input_vector input_element)
   ```
 
   **C implementation:** [vector.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fvector.c&lang=en#line-85)
@@ -3129,11 +3129,11 @@ Two text slices occupy different addresses. Each holds the three bytes `abc`. Se
 
 ```lm2
 SameText:
-    const: first :@document\markup\gumbo\GumboStringPiece
-    const: second :@document\markup\gumbo\GumboStringPiece
+    const: first :@document.markup\gumbo\GumboStringPiece
+    const: second :@document.markup\gumbo\GumboStringPiece
     return: native_bool
     run:
-        return: document\markup\gumbo\gumbo_string_equals(first second)
+        return: document.markup\gumbo\gumbo_string_equals(first second)
 ```
 
 The comparison returns true because the lengths and contents match.

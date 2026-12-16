@@ -13,7 +13,7 @@ UnpackLetters:
     return: int
     run:
         int: packedBytes := 8, capacity := 3
-        return: image\cute_png\cp_inflate(block packedBytes letters capacity)
+        return: image.cute_png\cp_inflate(block packedBytes letters capacity)
 ```
 
 On a return value of 1, `letters` contains `abc`. The first five input bytes described the block and its length.
@@ -63,7 +63,7 @@ int cp_default_save_atlas ( const char * out_path_image , const char * out_path_
 **Call shape [`cp_default_save_atlas`](../image.lm2#L2291):**
 
 ```lm2
-image\cute_png\cp_default_save_atlas(input_out_path_image input_out_path_atlas_txt input_atlas input_imgs input_img_count input_names)
+image.cute_png\cp_default_save_atlas(input_out_path_image input_out_path_atlas_txt input_atlas input_imgs input_img_count input_names)
 ```
 
 **Implementation in header:** [cute_png.h:1909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1909) · [LMX adapter: image.lm2:2275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2275)
@@ -95,7 +95,7 @@ cp_image_t cp_depallete_indexed_image ( cp_indexed_image_t * img )
 **Call shape [`cp_depallete_indexed_image`](../image.lm2#L2423):**
 
 ```lm2
-image\cute_png\cp_depallete_indexed_image(input_img)
+image.cute_png\cp_depallete_indexed_image(input_img)
 ```
 
 **Implementation in header:** [cute_png.h:1551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1551) · [LMX adapter: image.lm2:2417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2417)
@@ -123,7 +123,7 @@ void cp_flip_image_horizontal ( cp_image_t * img )
 **Call shape [`cp_flip_image_horizontal`](../image.lm2#L2400):**
 
 ```lm2
-image\cute_png\cp_flip_image_horizontal(input_img)
+image.cute_png\cp_flip_image_horizontal(input_img)
 ```
 
 **Implementation in header:** [cute_png.h:1359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1359) · [LMX adapter: image.lm2:2396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2396)
@@ -151,7 +151,7 @@ void cp_free_indexed_png ( cp_indexed_image_t * img )
 **Call shape [`cp_free_indexed_png`](../image.lm2#L2431):**
 
 ```lm2
-image\cute_png\cp_free_indexed_png(input_img)
+image.cute_png\cp_free_indexed_png(input_img)
 ```
 
 **Implementation in header:** [cute_png.h:1544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1544) · [LMX adapter: image.lm2:2427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2427)
@@ -179,7 +179,7 @@ void cp_free_png ( cp_image_t * img )
 **Call shape [`cp_free_png`](../image.lm2#L2405):**
 
 ```lm2
-image\cute_png\cp_free_png(input_img)
+image.cute_png\cp_free_png(input_img)
 ```
 
 **Implementation in header:** [cute_png.h:1352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1352) · [LMX adapter: image.lm2:2396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2396)
@@ -214,7 +214,7 @@ int cp_inflate ( void * in , int in_bytes , void * out , int out_bytes )
 **Call shape [`cp_inflate`](../image.lm2#L2380):**
 
 ```lm2
-image\cute_png\cp_inflate(input_in input_in_bytes input_out input_out_bytes)
+image.cute_png\cp_inflate(input_in input_in_bytes input_out input_out_bytes)
 ```
 
 **Implementation in header:** [cute_png.h:661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-661) · [LMX adapter: image.lm2:2368](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2368)
@@ -245,7 +245,7 @@ cp_image_t cp_load_blank ( int w , int h )
 **Call shape [`cp_load_blank`](../image.lm2#L2270):**
 
 ```lm2
-image\cute_png\cp_load_blank(input_w input_h)
+image.cute_png\cp_load_blank(input_w input_h)
 ```
 
 **Implementation in header:** [cute_png.h:1332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1332) · [LMX adapter: image.lm2:2264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2264)
@@ -277,7 +277,7 @@ cp_indexed_image_t cp_load_indexed_png ( const char * file_name )
 **Call shape [`cp_load_indexed_png`](../image.lm2#L2259):**
 
 ```lm2
-image\cute_png\cp_load_indexed_png(input_file_name)
+image.cute_png\cp_load_indexed_png(input_file_name)
 ```
 
 **Implementation in header:** [cute_png.h:1407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1407) · [LMX adapter: image.lm2:2251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2251)
@@ -308,7 +308,7 @@ cp_indexed_image_t cp_load_indexed_png_mem ( const void * png_data , int png_len
 **Call shape [`cp_load_indexed_png_mem`](../image.lm2#L2326):**
 
 ```lm2
-image\cute_png\cp_load_indexed_png_mem(input_png_data input_png_length)
+image.cute_png\cp_load_indexed_png_mem(input_png_data input_png_length)
 ```
 
 **Implementation in header:** [cute_png.h:1445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1445) · [LMX adapter: image.lm2:2319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2319)
@@ -340,7 +340,7 @@ cp_image_t cp_load_png ( const char * file_name )
 **Call shape [`cp_load_png`](../image.lm2#L2247):**
 
 ```lm2
-image\cute_png\cp_load_png(input_file_name)
+image.cute_png\cp_load_png(input_file_name)
 ```
 
 **Implementation in header:** [cute_png.h:1341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1341) · [LMX adapter: image.lm2:2240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2240)
@@ -371,7 +371,7 @@ cp_image_t cp_load_png_mem ( const void * png_data , int png_length )
 **Call shape [`cp_load_png_mem`](../image.lm2#L2315):**
 
 ```lm2
-image\cute_png\cp_load_png_mem(input_png_data input_png_length)
+image.cute_png\cp_load_png_mem(input_png_data input_png_length)
 ```
 
 **Implementation in header:** [cute_png.h:1217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1217) · [LMX adapter: image.lm2:2308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2308)
@@ -393,19 +393,19 @@ include: "fixtures/more_systems_media.lm3"
 MoreSystemsCutePngAlpha:
     return: int
     run:
-        pixels :image\cute_png\cp_image_t image\cute_png\cp_load_png_mem(@(SystemsFixtures\png[0]) length(SystemsFixtures\png))
+        pixels :image.cute_png\cp_image_t image.cute_png\cp_load_png_mem(@(SystemsFixtures\png[0]) length(SystemsFixtures\png))
         Standard\assert(pixels\pix != 0 && pixels\w = 2 && pixels\h = 1)
-        image\cute_png\cp_premultiply(@pixels)
+        image.cute_png\cp_premultiply(@pixels)
         Standard\assert(pixels\pix[0]\r = 255 && pixels\pix[0]\a = 255)
         Standard\assert(pixels\pix[1]\g = 128 && pixels\pix[1]\a = 128)
-        encoded :image\cute_png\cp_saved_png_t image\cute_png\cp_save_png_to_memory(@pixels)
+        encoded :image.cute_png\cp_saved_png_t image.cute_png\cp_save_png_to_memory(@pixels)
         Standard\assert(encoded\data != 0 && encoded\size > 0)
-        restored :image\cute_png\cp_image_t image\cute_png\cp_load_png_mem(encoded\data encoded\size)
+        restored :image.cute_png\cp_image_t image.cute_png\cp_load_png_mem(encoded\data encoded\size)
         Standard\assert(restored\pix != 0 && restored\w = 2 && restored\h = 1)
         Standard\assert(Standard\memcmp(restored\pix pixels\pix 8) = 0)
-        image\cute_png\cp_free_png(@restored)
+        image.cute_png\cp_free_png(@restored)
         Standard\free(encoded\data)
-        image\cute_png\cp_free_png(@pixels)
+        image.cute_png\cp_free_png(@pixels)
         Standard\puts("premultiplied green = 128; alpha = 128")
         return: 0
 ```
@@ -438,7 +438,7 @@ void cp_load_png_wh ( const void * png_data , int png_length , int * w , int * h
 **Call shape [`cp_load_png_wh`](../image.lm2#L2341):**
 
 ```lm2
-image\cute_png\cp_load_png_wh(input_png_data input_png_length input_w input_h)
+image.cute_png\cp_load_png_wh(input_png_data input_png_length input_w input_h)
 ```
 
 **Implementation in header:** [cute_png.h:1380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1380) · [LMX adapter: image.lm2:2331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2331)
@@ -474,7 +474,7 @@ cp_image_t cp_make_atlas ( int atlasWidth , int atlasHeight , const cp_image_t *
 **Call shape [`cp_make_atlas`](../image.lm2#L2363):**
 
 ```lm2
-image\cute_png\cp_make_atlas(input_atlasWidth input_atlasHeight input_pngs input_png_count input_imgs_out)
+image.cute_png\cp_make_atlas(input_atlasWidth input_atlasHeight input_pngs input_png_count input_imgs_out)
 ```
 
 <a id="worked-capi_51dcaf983d581812"></a>
@@ -485,12 +485,12 @@ Collect the inputs of `cp_make_atlas` in one method description.
 ```lm2
 ReadCpMakeAtlas:
     int: atlasWidth atlasHeight
-    const: pngs :@image\cute_png\cp_image_t
+    const: pngs :@image.cute_png\cp_image_t
     png_count :int
-    imgs_out :@image\cute_png\cp_atlas_image_t
-    return: image\cute_png\cp_image_t
+    imgs_out :@image.cute_png\cp_atlas_image_t
+    return: image.cute_png\cp_image_t
     run:
-        return: image\cute_png\cp_make_atlas(atlasWidth atlasHeight pngs png_count imgs_out)
+        return: image.cute_png\cp_make_atlas(atlasWidth atlasHeight pngs png_count imgs_out)
 ```
 
 Calling `run` yields a `cp_image_t` value that another method of the same input type can receive.
@@ -522,7 +522,7 @@ void cp_premultiply ( cp_image_t * img )
 **Call shape [`cp_premultiply`](../image.lm2#L2412):**
 
 ```lm2
-image\cute_png\cp_premultiply(input_img)
+image.cute_png\cp_premultiply(input_img)
 ```
 
 **Implementation in header:** [cute_png.h:1654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1654) · [LMX adapter: image.lm2:2396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2396)
@@ -553,7 +553,7 @@ int cp_save_png ( const char * file_name , const cp_image_t * img )
 **Call shape [`cp_save_png`](../image.lm2#L2303):**
 
 ```lm2
-image\cute_png\cp_save_png(input_file_name input_img)
+image.cute_png\cp_save_png(input_file_name input_img)
 ```
 
 **Implementation in header:** [cute_png.h:1058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1058) · [LMX adapter: image.lm2:2296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2296)
@@ -585,7 +585,7 @@ cp_saved_png_t cp_save_png_to_memory ( const cp_image_t * img )
 **Call shape [`cp_save_png_to_memory`](../image.lm2#L2391):**
 
 ```lm2
-image\cute_png\cp_save_png_to_memory(input_img)
+image.cute_png\cp_save_png_to_memory(input_img)
 ```
 
 **Implementation in header:** [cute_png.h:1020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1020) · [LMX adapter: image.lm2:2385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2385)

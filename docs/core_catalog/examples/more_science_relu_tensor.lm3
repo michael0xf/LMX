@@ -25,7 +25,7 @@ ReluTensor:
             inputs := [@input]
             outputs := [@output]
         NnablaNative\ReluContext: local
-        operation :ml\nnabla\nnabla_c_runtime\rt_function_t
+        operation :ml.nnabla\nnabla_c_runtime\rt_function_t
         Standard\memset(@local 0 sizeof(local))
         Standard\memset(@operation 0 sizeof(operation))
         operation\num_of_inputs := 1
@@ -33,12 +33,12 @@ ReluTensor:
         operation\num_of_outputs := 1
         operation\outputs := @outputs[0]
         operation\local_context := @local
-        Standard\assert(ml\nnabla\allocate_relu_local_context(@operation) = NnablaNative\success())
-        Standard\assert(ml\nnabla\exec_relu(@operation) = NnablaNative\success())
+        Standard\assert(ml.nnabla\allocate_relu_local_context(@operation) = NnablaNative\success())
+        Standard\assert(ml.nnabla\exec_relu(@operation) = NnablaNative\success())
         i :int 0
         while: i < 4
             Standard\assert(result[i] = expected[i])
             i := i + 1
-        Standard\assert(ml\nnabla\free_relu_local_context(@operation) = NnablaNative\success())
+        Standard\assert(ml.nnabla\free_relu_local_context(@operation) = NnablaNative\success())
         Standard\puts("NNabla ReLU = [0, 0, 3, 0]")
         return: 0

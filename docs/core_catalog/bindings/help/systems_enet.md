@@ -9,10 +9,10 @@ Initialize an ENet list with `enet_list_clear` and insert three distinct nodes. 
 
 ```lm2
 QueuedItems:
-    queue :@net\enet\ENetList
+    queue :@net.enet\ENetList
     return: size_t
     run:
-        return: net\enet\enet_list_size(queue)
+        return: net.enet\enet_list_size(queue)
 ```
 
 The function counts 3 nodes, excluding the list’s sentinel.
@@ -63,7 +63,7 @@ ENET_API int enet_address_get_host ( const ENetAddress * address , char * hostNa
 **Call shape [`enet_address_get_host`](../net.lm2#L9055):**
 
 ```lm2
-net\enet\enet_address_get_host(input_address input_hostName input_nameLength)
+net.enet\enet_address_get_host(input_address input_hostName input_nameLength)
 ```
 
 **C implementation — source variants:** [unix.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-192) · [win32.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-121)
@@ -99,7 +99,7 @@ ENET_API int enet_address_get_host_ip ( const ENetAddress * address , char * hos
 **Call shape [`enet_address_get_host_ip`](../net.lm2#L9064):**
 
 ```lm2
-net\enet\enet_address_get_host_ip(input_address input_hostName input_nameLength)
+net.enet\enet_address_get_host_ip(input_address input_hostName input_nameLength)
 ```
 
 **C implementation — source variants:** [unix.c:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-172) · [win32.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-105)
@@ -134,7 +134,7 @@ the address of the given hostName in address on success
 **Call shape [`enet_address_set_host`](../net.lm2#L8680):**
 
 ```lm2
-net\enet\enet_address_set_host(input_address input_hostName)
+net.enet\enet_address_set_host(input_address input_hostName)
 ```
 
 **C implementation — source variants:** [unix.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-117) · [win32.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-90)
@@ -169,7 +169,7 @@ the address of the given hostName in address on success
 **Call shape [`enet_address_set_host_ip`](../net.lm2#L8689):**
 
 ```lm2
-net\enet\enet_address_set_host_ip(input_address input_hostName)
+net.enet\enet_address_set_host_ip(input_address input_hostName)
 ```
 
 **C implementation — source variants:** [unix.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-104) · [win32.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-64)
@@ -200,7 +200,7 @@ ENET_API enet_uint32 enet_crc32 ( const ENetBuffer * , size_t )
 **Call shape [`enet_crc32`](../net.lm2#L9098):**
 
 ```lm2
-net\enet\enet_crc32(input_arg1 input_arg2)
+net.enet\enet_crc32(input_arg1 input_arg2)
 ```
 
 **C implementation:** [packet.c:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpacket.c&lang=en#line-138)
@@ -228,7 +228,7 @@ ENET_API void enet_deinitialize ( void )
 **Call shape [`enet_deinitialize`](../net.lm2#L9149):**
 
 ```lm2
-net\enet\enet_deinitialize()
+net.enet\enet_deinitialize()
 ```
 
 **C implementation — source variants:** [unix.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-73) · [win32.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-38)
@@ -256,7 +256,7 @@ extern void enet_free ( void * )
 **Call shape [`enet_free`](../net.lm2#L9158):**
 
 ```lm2
-net\enet\enet_free(input_arg1)
+net.enet\enet_free(input_arg1)
 ```
 
 **C implementation:** [callbacks.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fcallbacks.c&lang=en#line-49)
@@ -288,7 +288,7 @@ ENET_API void enet_host_bandwidth_limit ( ENetHost * , enet_uint32 , enet_uint32
 **Call shape [`enet_host_bandwidth_limit`](../net.lm2#L8703):**
 
 ```lm2
-net\enet\enet_host_bandwidth_limit(input_arg1 input_arg2 input_arg3)
+net.enet\enet_host_bandwidth_limit(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [host.c:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fhost.c&lang=en#line-331)
@@ -316,7 +316,7 @@ extern void enet_host_bandwidth_throttle ( ENetHost * )
 **Call shape [`enet_host_bandwidth_throttle`](../net.lm2#L9183):**
 
 ```lm2
-net\enet\enet_host_bandwidth_throttle(input_arg1)
+net.enet\enet_host_bandwidth_throttle(input_arg1)
 ```
 
 **C implementation:** [host.c:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fhost.c&lang=en#line-339)
@@ -348,7 +348,7 @@ ENET_API void enet_host_broadcast ( ENetHost * , enet_uint8 , ENetPacket * )
 **Call shape [`enet_host_broadcast`](../net.lm2#L8717):**
 
 ```lm2
-net\enet\enet_host_broadcast(input_arg1 input_arg2 input_arg3)
+net.enet\enet_host_broadcast(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [host.c:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fhost.c&lang=en#line-272)
@@ -379,7 +379,7 @@ ENET_API void enet_host_channel_limit ( ENetHost * , size_t )
 **Call shape [`enet_host_channel_limit`](../net.lm2#L8792):**
 
 ```lm2
-net\enet\enet_host_channel_limit(input_arg1 input_arg2)
+net.enet\enet_host_channel_limit(input_arg1 input_arg2)
 ```
 
 <a id="worked-capi_031a97569f2c730e"></a>
@@ -389,7 +389,7 @@ Count calls to `enet_host_channel_limit` while processing the next item.
 
 ```lm2
 if: hasItem
-    net\enet\enet_host_channel_limit(inputENetHost1 inputSizeT2)
+    net.enet\enet_host_channel_limit(inputENetHost1 inputSizeT2)
     calls += 1
 ```
 
@@ -427,7 +427,7 @@ ENET_API int enet_host_check_events ( ENetHost * , ENetEvent * )
 **Call shape [`enet_host_check_events`](../net.lm2#L8731):**
 
 ```lm2
-net\enet\enet_host_check_events(input_arg1 input_arg2)
+net.enet\enet_host_check_events(input_arg1 input_arg2)
 ```
 
 **C implementation:** [protocol.c:1769](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fprotocol.c&lang=en#line-1769)
@@ -458,7 +458,7 @@ ENET_API void enet_host_compress ( ENetHost * , const ENetCompressor * )
 **Call shape [`enet_host_compress`](../net.lm2#L8779):**
 
 ```lm2
-net\enet\enet_host_compress(input_arg1 input_arg2)
+net.enet\enet_host_compress(input_arg1 input_arg2)
 ```
 
 **C implementation:** [host.c:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fhost.c&lang=en#line-295)
@@ -490,7 +490,7 @@ ENET_API int enet_host_compress_with_range_coder ( ENetHost * host )
 **Call shape [`enet_host_compress_with_range_coder`](../net.lm2#L9206):**
 
 ```lm2
-net\enet\enet_host_compress_with_range_coder(input_host)
+net.enet\enet_host_compress_with_range_coder(input_host)
 ```
 
 **C implementation:** [compress.c:638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fcompress.c&lang=en#line-638)
@@ -525,7 +525,7 @@ ENET_API ENetPeer * enet_host_connect ( ENetHost * , const ENetAddress * , size_
 **Call shape [`enet_host_connect`](../net.lm2#L8767):**
 
 ```lm2
-net\enet\enet_host_connect(input_arg1 input_arg2 input_arg3 input_arg4)
+net.enet\enet_host_connect(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [host.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fhost.c&lang=en#line-184)
@@ -561,7 +561,7 @@ ENET_API ENetHost * enet_host_create ( const ENetAddress * , size_t , size_t , e
 **Call shape [`enet_host_create`](../net.lm2#L9086):**
 
 ```lm2
-net\enet\enet_host_create(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+net.enet\enet_host_create(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 <details>
@@ -601,7 +601,7 @@ ENET_API void enet_host_destroy ( ENetHost * )
 **Call shape [`enet_host_destroy`](../net.lm2#L9189):**
 
 ```lm2
-net\enet\enet_host_destroy(input_arg1)
+net.enet\enet_host_destroy(input_arg1)
 ```
 
 **C implementation:** [host.c:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fhost.c&lang=en#line-141)
@@ -631,7 +631,7 @@ ENET_API void enet_host_flush ( ENetHost * )
 **Call shape [`enet_host_flush`](../net.lm2#L9195):**
 
 ```lm2
-net\enet\enet_host_flush(input_arg1)
+net.enet\enet_host_flush(input_arg1)
 ```
 
 <details>
@@ -668,7 +668,7 @@ extern enet_uint32 enet_host_random ( ENetHost * )
 **Call shape [`enet_host_random`](../net.lm2#L9174):**
 
 ```lm2
-net\enet\enet_host_random(input_arg1)
+net.enet\enet_host_random(input_arg1)
 ```
 
 **C implementation:** [host.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fhost.c&lang=en#line-165)
@@ -696,7 +696,7 @@ extern enet_uint32 enet_host_random_seed ( void )
 **Call shape [`enet_host_random_seed`](../net.lm2#L9117):**
 
 ```lm2
-net\enet\enet_host_random_seed()
+net.enet\enet_host_random_seed()
 ```
 
 **C implementation — source variants:** [unix.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-78) · [win32.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-46)
@@ -732,7 +732,7 @@ ENET_API int enet_host_service ( ENetHost * , ENetEvent * , enet_uint32 )
 **Call shape [`enet_host_service`](../net.lm2#L8748):**
 
 ```lm2
-net\enet\enet_host_service(input_arg1 input_arg2 input_arg3)
+net.enet\enet_host_service(input_arg1 input_arg2 input_arg3)
 ```
 
 <details>
@@ -769,7 +769,7 @@ ENET_API int enet_initialize ( void )
 **Call shape [`enet_initialize`](../net.lm2#L9133):**
 
 ```lm2
-net\enet\enet_initialize()
+net.enet\enet_initialize()
 ```
 
 **C implementation — source variants:** [unix.c:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-67) · [win32.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-16)
@@ -802,7 +802,7 @@ ENET_API int enet_initialize_with_callbacks ( ENetVersion version , const ENetCa
 **Call shape [`enet_initialize_with_callbacks`](../net.lm2#L8648):**
 
 ```lm2
-net\enet\enet_initialize_with_callbacks(input_version input_inits)
+net.enet\enet_initialize_with_callbacks(input_version input_inits)
 ```
 
 **C implementation:** [callbacks.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fcallbacks.c&lang=en#line-11)
@@ -832,7 +832,7 @@ ENET_API ENetVersion enet_linked_version ( void )
 **Call shape [`enet_linked_version`](../net.lm2#L9109):**
 
 ```lm2
-net\enet\enet_linked_version()
+net.enet\enet_linked_version()
 ```
 
 <a id="worked-capi_e9f8f3732a9cfb93"></a>
@@ -842,9 +842,9 @@ Collect the inputs of `enet_linked_version` in one method description.
 
 ```lm2
 ReadEnetLinkedVersion:
-    return: net\enet\ENetVersion
+    return: net.enet\ENetVersion
     run:
-        return: net\enet\enet_linked_version()
+        return: net.enet\enet_linked_version()
 ```
 
 Calling `run` yields a `ENetVersion` value that another method of the same input type can receive.
@@ -874,7 +874,7 @@ extern void enet_list_clear ( ENetList * )
 **Call shape [`enet_list_clear`](../net.lm2#L9224):**
 
 ```lm2
-net\enet\enet_list_clear(input_arg1)
+net.enet\enet_list_clear(input_arg1)
 ```
 
 **C implementation:** [list.c:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Flist.c&lang=en#line-14)
@@ -905,7 +905,7 @@ extern ENetListIterator enet_list_insert ( ENetListIterator , void * )
 **Call shape [`enet_list_insert`](../net.lm2#L8462):**
 
 ```lm2
-net\enet\enet_list_insert(input_arg1 input_arg2)
+net.enet\enet_list_insert(input_arg1 input_arg2)
 ```
 
 **C implementation:** [list.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Flist.c&lang=en#line-21)
@@ -937,7 +937,7 @@ extern ENetListIterator enet_list_move ( ENetListIterator , void * , void * )
 **Call shape [`enet_list_move`](../net.lm2#L8475):**
 
 ```lm2
-net\enet\enet_list_move(input_arg1 input_arg2 input_arg3)
+net.enet\enet_list_move(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [list.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Flist.c&lang=en#line-44)
@@ -967,7 +967,7 @@ extern void * enet_list_remove ( ENetListIterator )
 **Call shape [`enet_list_remove`](../net.lm2#L8411):**
 
 ```lm2
-net\enet\enet_list_remove(input_arg1)
+net.enet\enet_list_remove(input_arg1)
 ```
 
 **C implementation:** [list.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Flist.c&lang=en#line-35)
@@ -997,7 +997,7 @@ extern size_t enet_list_size ( ENetList * )
 **Call shape [`enet_list_size`](../net.lm2#L9216):**
 
 ```lm2
-net\enet\enet_list_size(input_arg1)
+net.enet\enet_list_size(input_arg1)
 ```
 
 **C implementation:** [list.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Flist.c&lang=en#line-62)
@@ -1027,7 +1027,7 @@ extern void * enet_malloc ( size_t )
 **Call shape [`enet_malloc`](../net.lm2#L9291):**
 
 ```lm2
-net\enet\enet_malloc(input_arg1)
+net.enet\enet_malloc(input_arg1)
 ```
 
 **C implementation:** [callbacks.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fcallbacks.c&lang=en#line-38)
@@ -1061,7 +1061,7 @@ ENET_API ENetPacket * enet_packet_create ( const void * , size_t , enet_uint32 )
 **Call shape [`enet_packet_create`](../net.lm2#L8665):**
 
 ```lm2
-net\enet\enet_packet_create(input_arg1 input_arg2 input_arg3)
+net.enet\enet_packet_create(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [packet.c:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpacket.c&lang=en#line-20)
@@ -1084,15 +1084,15 @@ MoreSystemsEnetPacketResize:
     return: int
     run:
         first :[]uchar [1 2 3 4]
-        packet :@net\enet\ENetPacket net\enet\enet_packet_create(@first[0] 4 EnetNative\ENET_PACKET_FLAG_RELIABLE())
+        packet :@net.enet\ENetPacket net.enet\enet_packet_create(@first[0] 4 EnetNative\ENET_PACKET_FLAG_RELIABLE())
         Standard\assert(packet != 0 && packet\dataLength = 4)
-        Standard\assert(net\enet\enet_packet_resize(packet 6) = 0)
+        Standard\assert(net.enet\enet_packet_resize(packet 6) = 0)
         Standard\assert(packet\dataLength = 6 && Standard\memcmp(packet\data @first[0] 4) = 0)
         packet\data[4] := 5
         packet\data[5] := 6
         Standard\assert(packet\data[0] = 1 && packet\data[5] = 6)
         Standard\assert(packet\flags & EnetNative\ENET_PACKET_FLAG_RELIABLE())
-        net\enet\enet_packet_destroy(packet)
+        net.enet\enet_packet_destroy(packet)
         Standard\puts("ENet packet: 6 bytes, reliable flag preserved")
         return: 0
 ```
@@ -1122,7 +1122,7 @@ ENET_API void enet_packet_destroy ( ENetPacket * )
 **Call shape [`enet_packet_destroy`](../net.lm2#L9234):**
 
 ```lm2
-net\enet\enet_packet_destroy(input_arg1)
+net.enet\enet_packet_destroy(input_arg1)
 ```
 
 **C implementation:** [packet.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpacket.c&lang=en#line-57)
@@ -1155,7 +1155,7 @@ ENET_API int enet_packet_resize ( ENetPacket * , size_t )
 **Call shape [`enet_packet_resize`](../net.lm2#L8806):**
 
 ```lm2
-net\enet\enet_packet_resize(input_arg1 input_arg2)
+net.enet\enet_packet_resize(input_arg1 input_arg2)
 ```
 
 <a id="worked-capi_f5b2ccadcaf39144"></a>
@@ -1165,7 +1165,7 @@ Check whether `enet_packet_resize` succeeded.
 
 ```lm2
 int:
-    status := net\enet\enet_packet_resize(inputENetPacket1 inputSizeT2)
+    status := net.enet\enet_packet_resize(inputENetPacket1 inputSizeT2)
     succeeded := status = 0
 ```
 
@@ -1199,7 +1199,7 @@ ENET_API void enet_peer_disconnect ( ENetPeer * , enet_uint32 )
 **Call shape [`enet_peer_disconnect`](../net.lm2#L8831):**
 
 ```lm2
-net\enet\enet_peer_disconnect(input_arg1 input_arg2)
+net.enet\enet_peer_disconnect(input_arg1 input_arg2)
 ```
 
 **C implementation:** [peer.c:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-538)
@@ -1230,7 +1230,7 @@ ENET_API void enet_peer_disconnect_later ( ENetPeer * , enet_uint32 )
 **Call shape [`enet_peer_disconnect_later`](../net.lm2#L8839):**
 
 ```lm2
-net\enet\enet_peer_disconnect_later(input_arg1 input_arg2)
+net.enet\enet_peer_disconnect_later(input_arg1 input_arg2)
 ```
 
 **C implementation:** [peer.c:592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-592)
@@ -1261,7 +1261,7 @@ ENET_API void enet_peer_disconnect_now ( ENetPeer * , enet_uint32 )
 **Call shape [`enet_peer_disconnect_now`](../net.lm2#L8848):**
 
 ```lm2
-net\enet\enet_peer_disconnect_now(input_arg1 input_arg2)
+net.enet\enet_peer_disconnect_now(input_arg1 input_arg2)
 ```
 
 **C implementation:** [peer.c:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-507)
@@ -1291,7 +1291,7 @@ extern void enet_peer_dispatch_incoming_reliable_commands ( ENetPeer * , ENetCha
 **Call shape [`enet_peer_dispatch_incoming_reliable_commands`](../net.lm2#L8909):**
 
 ```lm2
-net\enet\enet_peer_dispatch_incoming_reliable_commands(input_arg1 input_arg2 input_arg3)
+net.enet\enet_peer_dispatch_incoming_reliable_commands(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [peer.c:808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-808)
@@ -1321,7 +1321,7 @@ extern void enet_peer_dispatch_incoming_unreliable_commands ( ENetPeer * , ENetC
 **Call shape [`enet_peer_dispatch_incoming_unreliable_commands`](../net.lm2#L8917):**
 
 ```lm2
-net\enet\enet_peer_dispatch_incoming_unreliable_commands(input_arg1 input_arg2 input_arg3)
+net.enet\enet_peer_dispatch_incoming_unreliable_commands(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [peer.c:725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-725)
@@ -1351,7 +1351,7 @@ extern int enet_peer_has_outgoing_commands ( ENetPeer * )
 **Call shape [`enet_peer_has_outgoing_commands`](../net.lm2#L9245):**
 
 ```lm2
-net\enet\enet_peer_has_outgoing_commands(input_arg1)
+net.enet\enet_peer_has_outgoing_commands(input_arg1)
 ```
 
 **C implementation:** [peer.c:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-575)
@@ -1379,7 +1379,7 @@ extern void enet_peer_on_connect ( ENetPeer * )
 **Call shape [`enet_peer_on_connect`](../net.lm2#L9254):**
 
 ```lm2
-net\enet\enet_peer_on_connect(input_arg1)
+net.enet\enet_peer_on_connect(input_arg1)
 ```
 
 **C implementation:** [peer.c:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-353)
@@ -1407,7 +1407,7 @@ extern void enet_peer_on_disconnect ( ENetPeer * )
 **Call shape [`enet_peer_on_disconnect`](../net.lm2#L9260):**
 
 ```lm2
-net\enet\enet_peer_on_disconnect(input_arg1)
+net.enet\enet_peer_on_disconnect(input_arg1)
 ```
 
 **C implementation:** [peer.c:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-365)
@@ -1437,7 +1437,7 @@ ENET_API void enet_peer_ping ( ENetPeer * )
 **Call shape [`enet_peer_ping`](../net.lm2#L9268):**
 
 ```lm2
-net\enet\enet_peer_ping(input_arg1)
+net.enet\enet_peer_ping(input_arg1)
 ```
 
 **C implementation:** [peer.c:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-446)
@@ -1468,7 +1468,7 @@ ENET_API void enet_peer_ping_interval ( ENetPeer * , enet_uint32 )
 **Call shape [`enet_peer_ping_interval`](../net.lm2#L8855):**
 
 ```lm2
-net\enet\enet_peer_ping_interval(input_arg1 input_arg2)
+net.enet\enet_peer_ping_interval(input_arg1 input_arg2)
 ```
 
 <details>
@@ -1509,7 +1509,7 @@ extern ENetAcknowledgement * enet_peer_queue_acknowledgement ( ENetPeer * , cons
 **Call shape [`enet_peer_queue_acknowledgement`](../net.lm2#L8967):**
 
 ```lm2
-net\enet\enet_peer_queue_acknowledgement(input_arg1 input_arg2 input_arg3)
+net.enet\enet_peer_queue_acknowledgement(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [peer.c:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-605)
@@ -1544,7 +1544,7 @@ extern ENetIncomingCommand * enet_peer_queue_incoming_command ( ENetPeer * , con
 **Call shape [`enet_peer_queue_incoming_command`](../net.lm2#L8951):**
 
 ```lm2
-net\enet\enet_peer_queue_incoming_command(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
+net.enet\enet_peer_queue_incoming_command(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
 ```
 
 **C implementation:** [peer.c:847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-847)
@@ -1578,7 +1578,7 @@ extern ENetOutgoingCommand * enet_peer_queue_outgoing_command ( ENetPeer * , con
 **Call shape [`enet_peer_queue_outgoing_command`](../net.lm2#L8987):**
 
 ```lm2
-net\enet\enet_peer_queue_outgoing_command(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+net.enet\enet_peer_queue_outgoing_command(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 **C implementation:** [peer.c:706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-706)
@@ -1611,7 +1611,7 @@ ENET_API ENetPacket * enet_peer_receive ( ENetPeer * , enet_uint8 * channelID )
 **Call shape [`enet_peer_receive`](../net.lm2#L9001):**
 
 ```lm2
-net\enet\enet_peer_receive(input_arg1 input_channelID)
+net.enet\enet_peer_receive(input_arg1 input_channelID)
 ```
 
 <a id="worked-capi_289a493a5e43989a"></a>
@@ -1620,7 +1620,7 @@ net\enet\enet_peer_receive(input_arg1 input_channelID)
 Save the address returned by `enet_peer_receive` and check it before accessing the data.
 
 ```lm2
-address :@net\enet\ENetPacket net\enet\enet_peer_receive(inputENetPeer1 channelID)
+address :@net.enet\ENetPacket net.enet\enet_peer_receive(inputENetPeer1 channelID)
 hasAddress :int (address != 0)
 ```
 
@@ -1653,7 +1653,7 @@ ENET_API void enet_peer_reset ( ENetPeer * )
 **Call shape [`enet_peer_reset`](../net.lm2#L9275):**
 
 ```lm2
-net\enet\enet_peer_reset(input_arg1)
+net.enet\enet_peer_reset(input_arg1)
 ```
 
 **C implementation:** [peer.c:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-382)
@@ -1681,7 +1681,7 @@ extern void enet_peer_reset_queues ( ENetPeer * )
 **Call shape [`enet_peer_reset_queues`](../net.lm2#L9281):**
 
 ```lm2
-net\enet\enet_peer_reset_queues(input_arg1)
+net.enet\enet_peer_reset_queues(input_arg1)
 ```
 
 **C implementation:** [peer.c:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-316)
@@ -1716,7 +1716,7 @@ ENET_API int enet_peer_send ( ENetPeer * , enet_uint8 , ENetPacket * )
 **Call shape [`enet_peer_send`](../net.lm2#L8895):**
 
 ```lm2
-net\enet\enet_peer_send(input_arg1 input_arg2 input_arg3)
+net.enet\enet_peer_send(input_arg1 input_arg2 input_arg3)
 ```
 
 <details>
@@ -1756,7 +1756,7 @@ extern void enet_peer_setup_outgoing_command ( ENetPeer * , ENetOutgoingCommand 
 **Call shape [`enet_peer_setup_outgoing_command`](../net.lm2#L8930):**
 
 ```lm2
-net\enet\enet_peer_setup_outgoing_command(input_arg1 input_arg2)
+net.enet\enet_peer_setup_outgoing_command(input_arg1 input_arg2)
 ```
 
 **C implementation:** [peer.c:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-637)
@@ -1787,7 +1787,7 @@ extern int enet_peer_throttle ( ENetPeer * , enet_uint32 )
 **Call shape [`enet_peer_throttle`](../net.lm2#L8819):**
 
 ```lm2
-net\enet\enet_peer_throttle(input_arg1 input_arg2)
+net.enet\enet_peer_throttle(input_arg1 input_arg2)
 ```
 
 **C implementation:** [peer.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-62)
@@ -1820,7 +1820,7 @@ ENET_API void enet_peer_throttle_configure ( ENetPeer * , enet_uint32 , enet_uin
 **Call shape [`enet_peer_throttle_configure`](../net.lm2#L8870):**
 
 ```lm2
-net\enet\enet_peer_throttle_configure(input_arg1 input_arg2 input_arg3 input_arg4)
+net.enet\enet_peer_throttle_configure(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 <details>
@@ -1885,7 +1885,7 @@ ENET_API void enet_peer_timeout ( ENetPeer * , enet_uint32 , enet_uint32 , enet_
 **Call shape [`enet_peer_timeout`](../net.lm2#L8879):**
 
 ```lm2
-net\enet\enet_peer_timeout(input_arg1 input_arg2 input_arg3 input_arg4)
+net.enet\enet_peer_timeout(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 <details>
@@ -1929,7 +1929,7 @@ extern size_t enet_protocol_command_size ( enet_uint8 )
 **Call shape [`enet_protocol_command_size`](../net.lm2#L8450):**
 
 ```lm2
-net\enet\enet_protocol_command_size(input_arg1)
+net.enet\enet_protocol_command_size(input_arg1)
 ```
 
 <a id="worked-capi_b5516530af5164eb"></a>
@@ -1938,7 +1938,7 @@ net\enet\enet_protocol_command_size(input_arg1)
 Compare the result of `enet_protocol_command_size` with a threshold of 16, including the boundary.
 
 ```lm2
-measured :size_t net\enet\enet_protocol_command_size(inputEnetUint81)
+measured :size_t net.enet\enet_protocol_command_size(inputEnetUint81)
 atLeast16 :int (measured >= 16)
 ```
 
@@ -1976,7 +1976,7 @@ ENET_API size_t enet_range_coder_compress ( void * , const ENetBuffer * , size_t
 **Call shape [`enet_range_coder_compress`](../net.lm2#L9021):**
 
 ```lm2
-net\enet\enet_range_coder_compress(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
+net.enet\enet_range_coder_compress(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
 ```
 
 **C implementation:** [compress.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fcompress.c&lang=en#line-247)
@@ -2004,7 +2004,7 @@ ENET_API void * enet_range_coder_create ( void )
 **Call shape [`enet_range_coder_create`](../net.lm2#L9141):**
 
 ```lm2
-net\enet\enet_range_coder_create()
+net.enet\enet_range_coder_create()
 ```
 
 **C implementation:** [compress.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fcompress.c&lang=en#line-49)
@@ -2038,7 +2038,7 @@ ENET_API size_t enet_range_coder_decompress ( void * , const enet_uint8 * , size
 **Call shape [`enet_range_coder_decompress`](../net.lm2#L9039):**
 
 ```lm2
-net\enet\enet_range_coder_decompress(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+net.enet\enet_range_coder_decompress(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 **C implementation:** [compress.c:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fcompress.c&lang=en#line-499)
@@ -2066,7 +2066,7 @@ ENET_API void enet_range_coder_destroy ( void * )
 **Call shape [`enet_range_coder_destroy`](../net.lm2#L9163):**
 
 ```lm2
-net\enet\enet_range_coder_destroy(input_arg1)
+net.enet\enet_range_coder_destroy(input_arg1)
 ```
 
 **C implementation:** [compress.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fcompress.c&lang=en#line-59)
@@ -2097,7 +2097,7 @@ ENET_API ENetSocket enet_socket_accept ( ENetSocket , ENetAddress * )
 **Call shape [`enet_socket_accept`](../net.lm2#L8539):**
 
 ```lm2
-net\enet\enet_socket_accept(input_arg1 input_arg2)
+net.enet\enet_socket_accept(input_arg1 input_arg2)
 ```
 
 **C implementation — source variants:** [unix.c:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-404) · [win32.c:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-287)
@@ -2128,7 +2128,7 @@ ENET_API int enet_socket_bind ( ENetSocket , const ENetAddress * )
 **Call shape [`enet_socket_bind`](../net.lm2#L8594):**
 
 ```lm2
-net\enet\enet_socket_bind(input_arg1 input_arg2)
+net.enet\enet_socket_bind(input_arg1 input_arg2)
 ```
 
 **C implementation — source variants:** [unix.c:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-248) · [win32.c:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-143)
@@ -2159,7 +2159,7 @@ ENET_API int enet_socket_connect ( ENetSocket , const ENetAddress * )
 **Call shape [`enet_socket_connect`](../net.lm2#L8600):**
 
 ```lm2
-net\enet\enet_socket_connect(input_arg1 input_arg2)
+net.enet\enet_socket_connect(input_arg1 input_arg2)
 ```
 
 **C implementation — source variants:** [unix.c:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-385) · [win32.c:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-268)
@@ -2189,7 +2189,7 @@ ENET_API ENetSocket enet_socket_create ( ENetSocketType )
 **Call shape [`enet_socket_create`](../net.lm2#L8421):**
 
 ```lm2
-net\enet\enet_socket_create(input_arg1)
+net.enet\enet_socket_create(input_arg1)
 ```
 
 **C implementation — source variants:** [unix.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-294) · [win32.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-189)
@@ -2217,7 +2217,7 @@ ENET_API void enet_socket_destroy ( ENetSocket )
 **Call shape [`enet_socket_destroy`](../net.lm2#L8430):**
 
 ```lm2
-net\enet\enet_socket_destroy(input_arg1)
+net.enet\enet_socket_destroy(input_arg1)
 ```
 
 **C implementation — source variants:** [unix.c:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-433) · [win32.c:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-316)
@@ -2248,7 +2248,7 @@ ENET_API int enet_socket_get_address ( ENetSocket , ENetAddress * )
 **Call shape [`enet_socket_get_address`](../net.lm2#L8550):**
 
 ```lm2
-net\enet\enet_socket_get_address(input_arg1 input_arg2)
+net.enet\enet_socket_get_address(input_arg1 input_arg2)
 ```
 
 **C implementation — source variants:** [unix.c:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-273) · [win32.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-168)
@@ -2280,7 +2280,7 @@ ENET_API int enet_socket_get_option ( ENetSocket , ENetSocketOption , int * )
 **Call shape [`enet_socket_get_option`](../net.lm2#L8503):**
 
 ```lm2
-net\enet\enet_socket_get_option(input_arg1 input_arg2 input_arg3)
+net.enet\enet_socket_get_option(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation — source variants:** [unix.c:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-362) · [win32.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-246)
@@ -2311,7 +2311,7 @@ ENET_API int enet_socket_listen ( ENetSocket , int )
 **Call shape [`enet_socket_listen`](../net.lm2#L8527):**
 
 ```lm2
-net\enet\enet_socket_listen(input_arg1 input_arg2)
+net.enet\enet_socket_listen(input_arg1 input_arg2)
 ```
 
 **C implementation — source variants:** [unix.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-288) · [win32.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-183)
@@ -2344,7 +2344,7 @@ ENET_API int enet_socket_receive ( ENetSocket , ENetAddress * , ENetBuffer * , s
 **Call shape [`enet_socket_receive`](../net.lm2#L8567):**
 
 ```lm2
-net\enet\enet_socket_receive(input_arg1 input_arg2 input_arg3 input_arg4)
+net.enet\enet_socket_receive(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation — source variants:** [unix.c:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-480) · [win32.c:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-360)
@@ -2377,7 +2377,7 @@ ENET_API int enet_socket_send ( ENetSocket , const ENetAddress * , const ENetBuf
 **Call shape [`enet_socket_send`](../net.lm2#L8617):**
 
 ```lm2
-net\enet\enet_socket_send(input_arg1 input_arg2 input_arg3 input_arg4)
+net.enet\enet_socket_send(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation — source variants:** [unix.c:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-440) · [win32.c:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-323)
@@ -2409,7 +2409,7 @@ ENET_API int enet_socket_set_option ( ENetSocket , ENetSocketOption , int )
 **Call shape [`enet_socket_set_option`](../net.lm2#L8489):**
 
 ```lm2
-net\enet\enet_socket_set_option(input_arg1 input_arg2 input_arg3)
+net.enet\enet_socket_set_option(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation — source variants:** [unix.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-300) · [win32.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-195)
@@ -2440,7 +2440,7 @@ ENET_API int enet_socket_shutdown ( ENetSocket , ENetSocketShutdown )
 **Call shape [`enet_socket_shutdown`](../net.lm2#L8515):**
 
 ```lm2
-net\enet\enet_socket_shutdown(input_arg1 input_arg2)
+net.enet\enet_socket_shutdown(input_arg1 input_arg2)
 ```
 
 **C implementation — source variants:** [unix.c:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-427) · [win32.c:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-310)
@@ -2472,7 +2472,7 @@ ENET_API int enet_socket_wait ( ENetSocket , enet_uint32 * , enet_uint32 )
 **Call shape [`enet_socket_wait`](../net.lm2#L8631):**
 
 ```lm2
-net\enet\enet_socket_wait(input_arg1 input_arg2 input_arg3)
+net.enet\enet_socket_wait(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation — source variants:** [unix.c:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-536) · [win32.c:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-416)
@@ -2505,7 +2505,7 @@ ENET_API int enet_socketset_select ( ENetSocket , ENetSocketSet * , ENetSocketSe
 **Call shape [`enet_socketset_select`](../net.lm2#L8582):**
 
 ```lm2
-net\enet\enet_socketset_select(input_arg1 input_arg2 input_arg3 input_arg4)
+net.enet\enet_socketset_select(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation — source variants:** [unix.c:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-525) · [win32.c:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-405)
@@ -2535,7 +2535,7 @@ ENET_API enet_uint32 enet_time_get ( void )
 **Call shape [`enet_time_get`](../net.lm2#L9123):**
 
 ```lm2
-net\enet\enet_time_get()
+net.enet\enet_time_get()
 ```
 
 <a id="worked-capi_ba04ff619bdb43b3"></a>
@@ -2545,9 +2545,9 @@ Collect the inputs of `enet_time_get` in one method description.
 
 ```lm2
 ReadEnetTimeGet:
-    return: net\enet\enet_uint32
+    return: net.enet\enet_uint32
     run:
-        return: net\enet\enet_time_get()
+        return: net.enet\enet_time_get()
 ```
 
 Calling `run` yields a `enet_uint32` value that another method of the same input type can receive.
@@ -2579,7 +2579,7 @@ ENET_API void enet_time_set ( enet_uint32 )
 **Call shape [`enet_time_set`](../net.lm2#L8440):**
 
 ```lm2
-net\enet\enet_time_set(input_arg1)
+net.enet\enet_time_set(input_arg1)
 ```
 
 **C implementation — source variants:** [unix.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-94) · [win32.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-58)

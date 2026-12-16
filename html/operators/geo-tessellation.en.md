@@ -6,7 +6,7 @@ Tessellation — the libtess2 library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `geo\tessellation`.
+Group: `geo.tessellation`.
 
 Tessellation turns contours into vertices and element indexes. Create a tessellator, add contours, choose the winding rule and output type, then read the vertex and element arrays before releasing the object.
 
@@ -27,14 +27,14 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 | `vertexSize`, `normal` | Output vertex coordinate count (2/3) and plane normal; a null pointer requests normal calculation. |
 | `option`, `value` | Algorithm option and 0/1 to disable/enable it. |
 
-- [`geo\tessellation\tessAddContour`](../../docs/core_catalog/bindings/geo.lm2#L5354)
+- [`geo.tessellation\tessAddContour`](../../docs/core_catalog/bindings/geo.lm2#L5354)
 
   tessAddContour() - Adds a contour to be tesselated. The type of the vertex coordinates is assumed to be TESSreal. Parameters: tess - pointer to tesselator object. size - number of coordinates per vertex. Must be 2 or 3. pointer - pointer to the first coordinate of the first vertex in the array. stride - defines offset in bytes between consecutive vertices. count - number of vertices in contour.
 
   **Call shape [`tessAddContour`](../../docs/core_catalog/bindings/geo.lm2#L5354):**
 
   ```lm2
-  geo\tessellation\libtess2\tessAddContour(input_tess input_size input_pointer input_stride input_count)
+  geo.tessellation\libtess2\tessAddContour(input_tess input_size input_pointer input_stride input_count)
   ```
 
   **C implementation:** [tess.c:927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=en#line-927)
@@ -47,14 +47,14 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\tessellation\tessDeleteTess`](../../docs/core_catalog/bindings/geo.lm2#L5475)
+- [`geo.tessellation\tessDeleteTess`](../../docs/core_catalog/bindings/geo.lm2#L5475)
 
   tessDeleteTess() - Deletes a tesselator. Parameters: tess - pointer to tesselator object to be deleted.
 
   **Call shape [`tessDeleteTess`](../../docs/core_catalog/bindings/geo.lm2#L5475):**
 
   ```lm2
-  geo\tessellation\libtess2\tessDeleteTess(input_tess)
+  geo.tessellation\libtess2\tessDeleteTess(input_tess)
   ```
 
   **C implementation:** [tess.c:665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=en#line-665)
@@ -67,14 +67,14 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\tessellation\tessGetElementCount`](../../docs/core_catalog/bindings/geo.lm2#L5428)
+- [`geo.tessellation\tessGetElementCount`](../../docs/core_catalog/bindings/geo.lm2#L5428)
 
   tessGetElementCount() - Returns number of elements in the the tesselated output.
 
   **Call shape [`tessGetElementCount`](../../docs/core_catalog/bindings/geo.lm2#L5428):**
 
   ```lm2
-  geo\tessellation\libtess2\tessGetElementCount(input_tess)
+  geo.tessellation\libtess2\tessGetElementCount(input_tess)
   ```
 
   **C implementation:** [tess.c:1119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=en#line-1119)
@@ -87,14 +87,14 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\tessellation\tessGetElements`](../../docs/core_catalog/bindings/geo.lm2#L5446)
+- [`geo.tessellation\tessGetElements`](../../docs/core_catalog/bindings/geo.lm2#L5446)
 
   tessGetElements() - Returns pointer to the first element.
 
   **Call shape [`tessGetElements`](../../docs/core_catalog/bindings/geo.lm2#L5446):**
 
   ```lm2
-  geo\tessellation\libtess2\tessGetElements(input_tess)
+  geo.tessellation\libtess2\tessGetElements(input_tess)
   ```
 
   **C implementation:** [tess.c:1124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=en#line-1124)
@@ -107,14 +107,14 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\tessellation\tessGetStatus`](../../docs/core_catalog/bindings/geo.lm2#L5417)
+- [`geo.tessellation\tessGetStatus`](../../docs/core_catalog/bindings/geo.lm2#L5417)
 
   Return the success or failure status. If tessTesselate fails (or will fail, e.g. after invalid data is passed to tessAddContour), this can indicate more specifically why. It can also be checked after tessAddContour to see whether to bail out early.
 
   **Call shape [`tessGetStatus`](../../docs/core_catalog/bindings/geo.lm2#L5417):**
 
   ```lm2
-  geo\tessellation\libtess2\tessGetStatus(input_tess)
+  geo.tessellation\libtess2\tessGetStatus(input_tess)
   ```
 
   **C implementation:** [tess.c:1129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=en#line-1129)
@@ -127,14 +127,14 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\tessellation\tessGetVertexCount`](../../docs/core_catalog/bindings/geo.lm2#L5435)
+- [`geo.tessellation\tessGetVertexCount`](../../docs/core_catalog/bindings/geo.lm2#L5435)
 
   tessGetVertexCount() - Returns number of vertices in the tesselated output.
 
   **Call shape [`tessGetVertexCount`](../../docs/core_catalog/bindings/geo.lm2#L5435):**
 
   ```lm2
-  geo\tessellation\libtess2\tessGetVertexCount(input_tess)
+  geo.tessellation\libtess2\tessGetVertexCount(input_tess)
   ```
 
   <a id="worked-capi_26428dc780dcabde"></a>
@@ -144,7 +144,7 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   ```lm2
   int:
-      measured := geo\tessellation\libtess2\tessGetVertexCount(tess)
+      measured := geo.tessellation\libtess2\tessGetVertexCount(tess)
       atLeast16 := measured >= 16
   ```
 
@@ -160,14 +160,14 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\tessellation\tessGetVertexIndices`](../../docs/core_catalog/bindings/geo.lm2#L5455)
+- [`geo.tessellation\tessGetVertexIndices`](../../docs/core_catalog/bindings/geo.lm2#L5455)
 
   tessGetVertexIndices() - Returns pointer to first vertex index. Vertex indices can be used to map the generated vertices to the original vertices. Every point added using tessAddContour() will get a new index starting at 0. New vertices generated at the intersections of segments are assigned value TESS_UNDEF.
 
   **Call shape [`tessGetVertexIndices`](../../docs/core_catalog/bindings/geo.lm2#L5455):**
 
   ```lm2
-  geo\tessellation\libtess2\tessGetVertexIndices(input_tess)
+  geo.tessellation\libtess2\tessGetVertexIndices(input_tess)
   ```
 
   **C implementation:** [tess.c:1114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=en#line-1114)
@@ -180,14 +180,14 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\tessellation\tessGetVertices`](../../docs/core_catalog/bindings/geo.lm2#L5466)
+- [`geo.tessellation\tessGetVertices`](../../docs/core_catalog/bindings/geo.lm2#L5466)
 
   tessGetVertices() - Returns pointer to first coordinate of first vertex.
 
   **Call shape [`tessGetVertices`](../../docs/core_catalog/bindings/geo.lm2#L5466):**
 
   ```lm2
-  geo\tessellation\libtess2\tessGetVertices(input_tess)
+  geo.tessellation\libtess2\tessGetVertices(input_tess)
   ```
 
   **C implementation:** [tess.c:1109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=en#line-1109)
@@ -200,7 +200,7 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\tessellation\tessNewTess`](../../docs/core_catalog/bindings/geo.lm2#L5403)
+- [`geo.tessellation\tessNewTess`](../../docs/core_catalog/bindings/geo.lm2#L5403)
 
   Example use:
 
@@ -209,7 +209,7 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
   **Call shape [`tessNewTess`](../../docs/core_catalog/bindings/geo.lm2#L5403):**
 
   ```lm2
-  geo\tessellation\libtess2\tessNewTess(input_alloc)
+  geo.tessellation\libtess2\tessNewTess(input_alloc)
   ```
 
   <details>
@@ -232,14 +232,14 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\tessellation\tessSetOption`](../../docs/core_catalog/bindings/geo.lm2#L5369)
+- [`geo.tessellation\tessSetOption`](../../docs/core_catalog/bindings/geo.lm2#L5369)
 
   tessSetOption() - Toggles optional tessellation parameters Parameters: option - one of TessOption value - 1 if enabled, 0 if disabled.
 
   **Call shape [`tessSetOption`](../../docs/core_catalog/bindings/geo.lm2#L5369):**
 
   ```lm2
-  geo\tessellation\libtess2\tessSetOption(input_tess input_option input_value)
+  geo.tessellation\libtess2\tessSetOption(input_tess input_option input_value)
   ```
 
   **C implementation:** [tess.c:999](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=en#line-999)
@@ -252,7 +252,7 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\tessellation\tessTesselate`](../../docs/core_catalog/bindings/geo.lm2#L5391)
+- [`geo.tessellation\tessTesselate`](../../docs/core_catalog/bindings/geo.lm2#L5391)
 
   tessTesselate() - tesselate contours. Parameters: tess - pointer to tesselator object. windingRule - winding rules used for tesselation, must be one of TessWindingRule. elementType - defines the tesselation result element type, must be one of TessElementType. polySize - defines maximum vertices per polygons if output is polygons. vertexSize - defines the number of coordinates in tesselation result vertex, must be 2 or 3. normal - defines the normal of the input contours, of null the normal is calculated automatically.
 
@@ -262,7 +262,7 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
   **Call shape [`tessTesselate`](../../docs/core_catalog/bindings/geo.lm2#L5391):**
 
   ```lm2
-  geo\tessellation\libtess2\tessTesselate(input_tess input_windingRule input_elementType input_polySize input_vertexSize input_normal)
+  geo.tessellation\libtess2\tessTesselate(input_tess input_windingRule input_elementType input_polySize input_vertexSize input_normal)
   ```
 
   **C implementation:** [tess.c:1013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=en#line-1013)
@@ -289,14 +289,14 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
       return: int
       run:
           contour :[8]float [0, 0, 2, 0, 2, 2, 0, 2]
-          tess :@geo\tessellation\libtess2\TESStesselator geo\tessellation\tessNewTess(0)
+          tess :@geo.tessellation\libtess2\TESStesselator geo.tessellation\tessNewTess(0)
           Standard\assert(tess != 0)
-          geo\tessellation\tessAddContour(tess 2 @contour[0] 2 * sizeof(float) 4)
-          Standard\assert(geo\tessellation\tessTesselate(tess LibTess2Native\oddWinding() LibTess2Native\polygonElements() 3 2 0))
-          count :int geo\tessellation\tessGetElementCount(tess)
+          geo.tessellation\tessAddContour(tess 2 @contour[0] 2 * sizeof(float) 4)
+          Standard\assert(geo.tessellation\tessTesselate(tess LibTess2Native\oddWinding() LibTess2Native\polygonElements() 3 2 0))
+          count :int geo.tessellation\tessGetElementCount(tess)
           Standard\assert(count = 2)
-          const: vertices :@float geo\tessellation\tessGetVertices(tess)
-          const: indices :@int geo\tessellation\tessGetElements(tess)
+          const: vertices :@float geo.tessellation\tessGetVertices(tess)
+          const: indices :@int geo.tessellation\tessGetElements(tess)
           area :double 0
           i :int 0
           while: i < count
@@ -310,10 +310,10 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
                   uy := vertices[2 * b + 1] - vertices[2 * a + 1]
                   vx := vertices[2 * third] - vertices[2 * a]
                   vy := vertices[2 * third + 1] - vertices[2 * a + 1]
-              area := area + 0.5 * math\fabs(ux * vy - uy * vx)
+              area := area + 0.5 * math.fabs(ux * vy - uy * vx)
               i := i + 1
-          Standard\assert(math\fabs(area - 4) < 1e-6)
-          geo\tessellation\tessDeleteTess(tess)
+          Standard\assert(math.fabs(area - 4) < 1e-6)
+          geo.tessellation\tessDeleteTess(tess)
           Standard\puts("square triangulation = 2 triangles; total area = 4")
           return: 0
   ```
@@ -329,10 +329,10 @@ Supply the contour (0, 0), (1, 0), (0, 1). Use `tessTesselate` to make three-ver
 
 ```lm2
 TriangleCount:
-    mesh :@geo\tessellation\libtess2\TESStesselator
+    mesh :@geo.tessellation\libtess2\TESStesselator
     return: int
     run:
-        return: geo\tessellation\libtess2\tessGetElementCount(mesh)
+        return: geo.tessellation\libtess2\tessGetElementCount(mesh)
 ```
 
 The contour is already triangular. Three vertices produce one element.

@@ -9,10 +9,10 @@ Compile the regular expression `(a)(b)`. Each group captures a part of the match
 
 ```lm2
 MatchSlots:
-    const: expression :@seq\stc\cregex
+    const: expression :@seq.stc\cregex
     return: int
     run:
-        captures :int seq\stc\cregex_captures(expression)
+        captures :int seq.stc\cregex_captures(expression)
         return: captures + 1
 ```
 
@@ -58,7 +58,7 @@ _c_LINKC void GetSystemTimeAsFileTime ( struct _FILETIME * )
 **Call shape [`GetSystemTimeAsFileTime`](../seq.lm2#L6973):**
 
 ```lm2
-seq\stc\GetSystemTimeAsFileTime(input_arg1)
+seq.stc\GetSystemTimeAsFileTime(input_arg1)
 ```
 
 Source: [coroutine.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=en#line-375) · [LMX adapter: seq.lm2:6968](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6968)
@@ -86,7 +86,7 @@ _c_LINKC void Sleep ( unsigned long )
 **Call shape [`Sleep`](../seq.lm2#L7058):**
 
 ```lm2
-seq\stc\Sleep(input_arg1)
+seq.stc\Sleep(input_arg1)
 ```
 
 Source: [coroutine.h:376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=en#line-376) · [LMX adapter: seq.lm2:7053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-7053)
@@ -117,7 +117,7 @@ STC_INLINE size_t c_basehash_n ( const void * key , isize len )
 **Call shape [`c_basehash_n`](../seq.lm2#L6002):**
 
 ```lm2
-seq\stc\c_basehash_n(input_key input_len)
+seq.stc\c_basehash_n(input_key input_len)
 ```
 
 **Implementation in header:** [common.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcommon.h&lang=en#line-240) · [LMX adapter: seq.lm2:5994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5994)
@@ -148,7 +148,7 @@ STC_INLINE size_t c_hash_n ( const void * key , isize len )
 **Call shape [`c_hash_n`](../seq.lm2#L6008):**
 
 ```lm2
-seq\stc\c_hash_n(input_key input_len)
+seq.stc\c_hash_n(input_key input_len)
 ```
 
 **Implementation in header:** [common.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcommon.h&lang=en#line-254) · [LMX adapter: seq.lm2:5994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5994)
@@ -178,7 +178,7 @@ STC_INLINE size_t c_hash_str ( const char * str )
 **Call shape [`c_hash_str`](../seq.lm2#L5724):**
 
 ```lm2
-seq\stc\c_hash_str(input_str)
+seq.stc\c_hash_str(input_str)
 ```
 
 **Implementation in header:** [common.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcommon.h&lang=en#line-263) · [LMX adapter: seq.lm2:5719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5719)
@@ -210,7 +210,7 @@ STC_INLINE isize c_next_pow2 ( isize n )
 **Call shape [`c_next_pow2`](../seq.lm2#L5860):**
 
 ```lm2
-seq\stc\c_next_pow2(input_n)
+seq.stc\c_next_pow2(input_n)
 ```
 
 **Implementation in header:** [common.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcommon.h&lang=en#line-285) · [LMX adapter: seq.lm2:5854](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5854)
@@ -242,7 +242,7 @@ STC_INLINE int c_popcount ( uintptr_t x )
 **Call shape [`c_popcount`](../seq.lm2#L7048):**
 
 ```lm2
-seq\stc\c_popcount(input_x)
+seq.stc\c_popcount(input_x)
 ```
 
 <a id="worked-capi_661e888bfe3d7e20"></a>
@@ -251,7 +251,7 @@ seq\stc\c_popcount(input_x)
 Compare the result of `c_popcount` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured := seq\stc\c_popcount(x), atLeast16 := measured >= 16
+int: measured := seq.stc\c_popcount(x), atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -317,7 +317,7 @@ STC_INLINE char * c_strnstrn ( const char * str , isize slen , const char * need
 **Call shape [`c_strnstrn`](../seq.lm2#L5951):**
 
 ```lm2
-seq\stc\c_strnstrn(input_str input_slen input_needle input_nlen)
+seq.stc\c_strnstrn(input_str input_slen input_needle input_nlen)
 ```
 
 **Implementation in header:** [common.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcommon.h&lang=en#line-296) · [LMX adapter: seq.lm2:5940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5940)
@@ -347,7 +347,7 @@ STC_INLINE cbits cbits_clone ( cbits other )
 **Call shape [`cbits_clone`](../seq.lm2#L5685):**
 
 ```lm2
-seq\stc\cbits_clone(input_other)
+seq.stc\cbits_clone(input_other)
 ```
 
 **Implementation in header:** [cbits.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=en#line-169) · [LMX adapter: seq.lm2:5680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5680)
@@ -378,7 +378,7 @@ STC_INLINE cbits * cbits_copy ( cbits * self , const cbits * other )
 **Call shape [`cbits_copy`](../seq.lm2#L6237):**
 
 ```lm2
-seq\stc\cbits_copy(input_self input_other)
+seq.stc\cbits_copy(input_self input_other)
 ```
 
 **Implementation in header:** [cbits.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=en#line-175) · [LMX adapter: seq.lm2:6230](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6230)
@@ -406,7 +406,7 @@ STC_INLINE void cbits_drop ( cbits * self )
 **Call shape [`cbits_drop`](../seq.lm2#L6734):**
 
 ```lm2
-seq\stc\cbits_drop(input_self)
+seq.stc\cbits_drop(input_self)
 ```
 
 **Implementation in header:** [cbits.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=en#line-158) · [LMX adapter: seq.lm2:6730](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6730)
@@ -436,7 +436,7 @@ STC_INLINE cbits cbits_move ( cbits * self )
 **Call shape [`cbits_move`](../seq.lm2#L6726):**
 
 ```lm2
-seq\stc\cbits_move(input_self)
+seq.stc\cbits_move(input_self)
 ```
 
 **Implementation in header:** [cbits.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=en#line-203) · [LMX adapter: seq.lm2:6721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6721)
@@ -468,7 +468,7 @@ STC_INLINE bool cbits_resize ( cbits * self , const isize size , const bool valu
 **Call shape [`cbits_resize`](../seq.lm2#L6203):**
 
 ```lm2
-seq\stc\cbits_resize(input_self input_size input_value)
+seq.stc\cbits_resize(input_self input_size input_value)
 ```
 
 **Implementation in header:** [cbits.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=en#line-184) · [LMX adapter: seq.lm2:6194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6194)
@@ -497,7 +497,7 @@ STC_INLINE void cbits_set_all ( cbits * self , const bool value )
 **Call shape [`cbits_set_all`](../seq.lm2#L6214):**
 
 ```lm2
-seq\stc\cbits_set_all(input_self input_value)
+seq.stc\cbits_set_all(input_self input_value)
 ```
 
 **Implementation in header:** [cbits.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=en#line-251) · [LMX adapter: seq.lm2:6208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6208)
@@ -526,7 +526,7 @@ STC_INLINE void cbits_set_pattern ( cbits * self , const uintptr_t pattern )
 **Call shape [`cbits_set_pattern`](../seq.lm2#L6225):**
 
 ```lm2
-seq\stc\cbits_set_pattern(input_self input_pattern)
+seq.stc\cbits_set_pattern(input_self input_pattern)
 ```
 
 **Implementation in header:** [cbits.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=en#line-254) · [LMX adapter: seq.lm2:6219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6219)
@@ -556,7 +556,7 @@ STC_INLINE isize cbits_size ( const cbits * self )
 **Call shape [`cbits_size`](../seq.lm2#L6776):**
 
 ```lm2
-seq\stc\cbits_size(input_self)
+seq.stc\cbits_size(input_self)
 ```
 
 <a id="worked-capi_19dd638b323e7de6"></a>
@@ -566,10 +566,10 @@ Collect the inputs of `cbits_size` in one method description.
 
 ```lm2
 ReadCbitsSize:
-    const: self :@seq\stc\cbits
-    return: seq\stc\isize
+    const: self :@seq.stc\cbits
+    return: seq.stc\isize
     run:
-        return: seq\stc\cbits_size(self)
+        return: seq.stc\cbits_size(self)
 ```
 
 Calling `run` yields a `isize` value that another method of the same input type can receive.
@@ -602,7 +602,7 @@ STC_INLINE cbits * cbits_take ( cbits * self , cbits other )
 **Call shape [`cbits_take`](../seq.lm2#L6189):**
 
 ```lm2
-seq\stc\cbits_take(input_self input_other)
+seq.stc\cbits_take(input_self input_other)
 ```
 
 **Implementation in header:** [cbits.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=en#line-161) · [LMX adapter: seq.lm2:6182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6182)
@@ -633,7 +633,7 @@ STC_INLINE cbits cbits_with_pattern ( const isize size , const uintptr_t pattern
 **Call shape [`cbits_with_pattern`](../seq.lm2#L5989):**
 
 ```lm2
-seq\stc\cbits_with_pattern(input_size input_pattern)
+seq.stc\cbits_with_pattern(input_size input_pattern)
 ```
 
 **Implementation in header:** [cbits.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=en#line-215) · [LMX adapter: seq.lm2:5982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5982)
@@ -664,7 +664,7 @@ STC_INLINE cbits cbits_with_size ( const isize size , const bool value )
 **Call shape [`cbits_with_size`](../seq.lm2#L5977):**
 
 ```lm2
-seq\stc\cbits_with_size(input_size input_value)
+seq.stc\cbits_with_size(input_size input_value)
 ```
 
 **Implementation in header:** [cbits.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=en#line-209) · [LMX adapter: seq.lm2:5970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5970)
@@ -694,7 +694,7 @@ static inline cco_timer cco_make_timer_sec ( double sec )
 **Call shape [`cco_make_timer_sec`](../seq.lm2#L5819):**
 
 ```lm2
-seq\stc\cco_make_timer_sec(input_sec)
+seq.stc\cco_make_timer_sec(input_sec)
 ```
 
 **Implementation in header:** [coroutine.h:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=en#line-405) · [LMX adapter: seq.lm2:5814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5814)
@@ -722,7 +722,7 @@ static inline void cco_restart_timer ( cco_timer * tm )
 **Call shape [`cco_restart_timer`](../seq.lm2#L6766):**
 
 ```lm2
-seq\stc\cco_restart_timer(input_tm)
+seq.stc\cco_restart_timer(input_tm)
 ```
 
 **Implementation in header:** [coroutine.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=en#line-415) · [LMX adapter: seq.lm2:6762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6762)
@@ -750,7 +750,7 @@ static inline void cco_sleep_sec ( double sec )
 **Call shape [`cco_sleep_sec`](../seq.lm2#L5827):**
 
 ```lm2
-seq\stc\cco_sleep_sec(input_sec)
+seq.stc\cco_sleep_sec(input_sec)
 ```
 
 **Implementation in header — source variants:** [coroutine.h:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=en#line-384) · [LMX adapter: seq.lm2:5823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5823) · [coroutine.h:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=en#line-395) · [LMX adapter: seq.lm2:5823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5823)
@@ -779,7 +779,7 @@ static inline void cco_start_timer_sec ( cco_timer * tm , double sec )
 **Call shape [`cco_start_timer_sec`](../seq.lm2#L6248):**
 
 ```lm2
-seq\stc\cco_start_timer_sec(input_tm input_sec)
+seq.stc\cco_start_timer_sec(input_tm input_sec)
 ```
 
 **Implementation in header:** [coroutine.h:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=en#line-410) · [LMX adapter: seq.lm2:6242](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6242)
@@ -809,7 +809,7 @@ extern int cco_taskrunner ( struct cco_taskrunner * co )
 **Call shape [`cco_taskrunner`](../seq.lm2#L6983):**
 
 ```lm2
-seq\stc\cco_taskrunner(input_co)
+seq.stc\cco_taskrunner(input_co)
 ```
 
 **Implementation in header:** [coroutine.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=en#line-258) · [LMX adapter: seq.lm2:6978](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6978)
@@ -839,7 +839,7 @@ static inline double cco_time ( void )
 **Call shape [`cco_time`](../seq.lm2#L6690):**
 
 ```lm2
-seq\stc\cco_time()
+seq.stc\cco_time()
 ```
 
 <a id="worked-capi_5dce750745df44fd"></a>
@@ -848,7 +848,7 @@ seq\stc\cco_time()
 Measure how far the result of `cco_time` lies from `reference`.
 
 ```lm2
-double: observed := seq\stc\cco_time(), difference := observed - reference
+double: observed := seq.stc\cco_time(), difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -880,7 +880,7 @@ static inline double cco_timer_elapsed_sec ( cco_timer * tm )
 **Call shape [`cco_timer_elapsed_sec`](../seq.lm2#L6744):**
 
 ```lm2
-seq\stc\cco_timer_elapsed_sec(input_tm)
+seq.stc\cco_timer_elapsed_sec(input_tm)
 ```
 
 **Implementation in header:** [coroutine.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=en#line-423) · [LMX adapter: seq.lm2:6739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6739)
@@ -910,7 +910,7 @@ static inline bool cco_timer_expired ( cco_timer * tm )
 **Call shape [`cco_timer_expired`](../seq.lm2#L6758):**
 
 ```lm2
-seq\stc\cco_timer_expired(input_tm)
+seq.stc\cco_timer_expired(input_tm)
 ```
 
 **Implementation in header:** [coroutine.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=en#line-419) · [LMX adapter: seq.lm2:6753](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6753)
@@ -940,7 +940,7 @@ static inline double cco_timer_remaining_sec ( cco_timer * tm )
 **Call shape [`cco_timer_remaining_sec`](../seq.lm2#L6749):**
 
 ```lm2
-seq\stc\cco_timer_remaining_sec(input_tm)
+seq.stc\cco_timer_remaining_sec(input_tm)
 ```
 
 **Implementation in header:** [coroutine.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=en#line-427) · [LMX adapter: seq.lm2:6739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6739)
@@ -976,7 +976,7 @@ an ambiguous long option; ':' if an option argument is missing
 **Call shape [`coption_get`](../seq.lm2#L6379):**
 
 ```lm2
-seq\stc\coption_get(input_opt input_argc input_argv input_shortopts input_longopts)
+seq.stc\coption_get(input_opt input_argc input_argv input_shortopts input_longopts)
 ```
 
 **Implementation in header:** [coption.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoption.h&lang=en#line-108) · [LMX adapter: seq.lm2:6362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6362)
@@ -1004,7 +1004,7 @@ static inline coption coption_init ( void )
 **Call shape [`coption_init`](../seq.lm2#L6681):**
 
 ```lm2
-seq\stc\coption_init()
+seq.stc\coption_init()
 ```
 
 **Implementation in header:** [coption.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoption.h&lang=en#line-89) · [LMX adapter: seq.lm2:6676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6676)
@@ -1036,7 +1036,7 @@ static void coption_permute_ ( char * argv [ ] , int j , int n )
 **Call shape [`coption_permute_`](../seq.lm2#L5874):**
 
 ```lm2
-seq\stc\coption_permute_(input_argv input_j input_n)
+seq.stc\coption_permute_(input_argv input_j input_n)
 ```
 
 **Implementation in header:** [coption.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoption.h&lang=en#line-95) · [LMX adapter: seq.lm2:5865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5865)
@@ -1066,7 +1066,7 @@ STC_INLINE crand32 crand32_from ( uint32_t seed )
 **Call shape [`crand32_from`](../seq.lm2#L7011):**
 
 ```lm2
-seq\stc\crand32_from(input_seed)
+seq.stc\crand32_from(input_seed)
 ```
 
 **Implementation in header:** [random.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=en#line-185) · [LMX adapter: seq.lm2:7006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-7006)
@@ -1097,7 +1097,7 @@ STC_INLINE crand32_uniform_dist crand32_make_uniform ( int32_t low , int32_t hig
 **Call shape [`crand32_make_uniform`](../seq.lm2#L5838):**
 
 ```lm2
-seq\stc\crand32_make_uniform(input_low input_high)
+seq.stc\crand32_make_uniform(input_low input_high)
 ```
 
 **Implementation in header:** [random.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=en#line-202) · [LMX adapter: seq.lm2:5832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5832)
@@ -1125,7 +1125,7 @@ STC_INLINE double crand32_real ( void )
 **Call shape [`crand32_real`](../seq.lm2#L6695):**
 
 ```lm2
-seq\stc\crand32_real()
+seq.stc\crand32_real()
 ```
 
 <a id="worked-capi_69c44d1a57682945"></a>
@@ -1134,7 +1134,7 @@ seq\stc\crand32_real()
 Measure how far the result of `crand32_real` lies from `reference`.
 
 ```lm2
-double: observed := seq\stc\crand32_real(), difference := observed - reference
+double: observed := seq.stc\crand32_real(), difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -1167,7 +1167,7 @@ STC_INLINE double crand32_real_r ( crand32 * rng , uint32_t stream )
 **Call shape [`crand32_real_r`](../seq.lm2#L6401):**
 
 ```lm2
-seq\stc\crand32_real_r(input_rng input_stream)
+seq.stc\crand32_real_r(input_rng input_stream)
 ```
 
 **Implementation in header:** [random.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=en#line-174) · [LMX adapter: seq.lm2:6394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6394)
@@ -1195,7 +1195,7 @@ STC_INLINE void crand32_seed ( uint32_t seed )
 **Call shape [`crand32_seed`](../seq.lm2#L7019):**
 
 ```lm2
-seq\stc\crand32_seed(input_seed)
+seq.stc\crand32_seed(input_seed)
 ```
 
 **Implementation in header:** [random.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=en#line-182) · [LMX adapter: seq.lm2:7015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-7015)
@@ -1224,7 +1224,7 @@ STC_INLINE void crand32_seed_r ( crand32 * rng , uint32_t seed )
 **Call shape [`crand32_seed_r`](../seq.lm2#L6390):**
 
 ```lm2
-seq\stc\crand32_seed_r(input_rng input_seed)
+seq.stc\crand32_seed_r(input_rng input_seed)
 ```
 
 **Implementation in header:** [random.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=en#line-156) · [LMX adapter: seq.lm2:6384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6384)
@@ -1252,7 +1252,7 @@ STC_INLINE uint32_t crand32_uint ( void )
 **Call shape [`crand32_uint`](../seq.lm2#L6708):**
 
 ```lm2
-seq\stc\crand32_uint()
+seq.stc\crand32_uint()
 ```
 
 **Implementation in header:** [random.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=en#line-188) · [LMX adapter: seq.lm2:6703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6703)
@@ -1285,7 +1285,7 @@ STC_INLINE uint32_t crand32_uint_r ( crand32 * rng , uint32_t stream )
 **Call shape [`crand32_uint_r`](../seq.lm2#L6413):**
 
 ```lm2
-seq\stc\crand32_uint_r(input_rng input_stream)
+seq.stc\crand32_uint_r(input_rng input_stream)
 ```
 
 **Implementation in header:** [random.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=en#line-165) · [LMX adapter: seq.lm2:6405](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6405)
@@ -1315,7 +1315,7 @@ STC_INLINE int64_t crand32_uniform ( crand32_uniform_dist * d )
 **Call shape [`crand32_uniform`](../seq.lm2#L6914):**
 
 ```lm2
-seq\stc\crand32_uniform(input_d)
+seq.stc\crand32_uniform(input_d)
 ```
 
 **Implementation in header:** [random.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=en#line-217) · [LMX adapter: seq.lm2:6908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6908)
@@ -1347,7 +1347,7 @@ STC_INLINE int32_t crand32_uniform_r ( crand32 * rng , uint32_t stream , crand32
 **Call shape [`crand32_uniform_r`](../seq.lm2#L6428):**
 
 ```lm2
-seq\stc\crand32_uniform_r(input_rng input_stream input_d)
+seq.stc\crand32_uniform_r(input_rng input_stream input_d)
 ```
 
 **Implementation in header:** [random.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=en#line-209) · [LMX adapter: seq.lm2:6418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6418)
@@ -1377,7 +1377,7 @@ STC_INLINE crand64 crand64_from ( uint64_t seed )
 **Call shape [`crand64_from`](../seq.lm2#L7029):**
 
 ```lm2
-seq\stc\crand64_from(input_seed)
+seq.stc\crand64_from(input_seed)
 ```
 
 **Implementation in header:** [random.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=en#line-102) · [LMX adapter: seq.lm2:7024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-7024)
@@ -1408,7 +1408,7 @@ STC_INLINE crand64_uniform_dist crand64_make_uniform ( int64_t low , int64_t hig
 **Call shape [`crand64_make_uniform`](../seq.lm2#L5849):**
 
 ```lm2
-seq\stc\crand64_make_uniform(input_low input_high)
+seq.stc\crand64_make_uniform(input_low input_high)
 ```
 
 **Implementation in header:** [random.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=en#line-119) · [LMX adapter: seq.lm2:5843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5843)
@@ -1438,7 +1438,7 @@ STC_API double crand64_normal ( crand64_normal_dist * d )
 **Call shape [`crand64_normal`](../seq.lm2#L6924):**
 
 ```lm2
-seq\stc\crand64_normal(input_d)
+seq.stc\crand64_normal(input_d)
 ```
 
 **Implementation in header:** [random.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=en#line-246) · [LMX adapter: seq.lm2:6919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6919)
@@ -1470,7 +1470,7 @@ STC_API double crand64_normal_r ( crand64 * rng , uint64_t stream , crand64_norm
 **Call shape [`crand64_normal_r`](../seq.lm2#L6476):**
 
 ```lm2
-seq\stc\crand64_normal_r(input_rng input_stream input_d)
+seq.stc\crand64_normal_r(input_rng input_stream input_d)
 ```
 
 **Implementation in header:** [random.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=en#line-230) · [LMX adapter: seq.lm2:6467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6467)
@@ -1498,7 +1498,7 @@ STC_INLINE double crand64_real ( void )
 **Call shape [`crand64_real`](../seq.lm2#L6700):**
 
 ```lm2
-seq\stc\crand64_real()
+seq.stc\crand64_real()
 ```
 
 **Implementation in header:** [random.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=en#line-108) · [LMX adapter: seq.lm2:6684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6684)
@@ -1529,7 +1529,7 @@ STC_INLINE double crand64_real_r ( crand64 * rng , uint64_t stream )
 **Call shape [`crand64_real_r`](../seq.lm2#L6450):**
 
 ```lm2
-seq\stc\crand64_real_r(input_rng input_stream)
+seq.stc\crand64_real_r(input_rng input_stream)
 ```
 
 **Implementation in header:** [random.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=en#line-91) · [LMX adapter: seq.lm2:6443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6443)
@@ -1557,7 +1557,7 @@ STC_INLINE void crand64_seed ( uint64_t seed )
 **Call shape [`crand64_seed`](../seq.lm2#L7037):**
 
 ```lm2
-seq\stc\crand64_seed(input_seed)
+seq.stc\crand64_seed(input_seed)
 ```
 
 **Implementation in header:** [random.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=en#line-99) · [LMX adapter: seq.lm2:7033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-7033)
@@ -1586,7 +1586,7 @@ STC_INLINE void crand64_seed_r ( crand64 * rng , uint64_t seed )
 **Call shape [`crand64_seed_r`](../seq.lm2#L6439):**
 
 ```lm2
-seq\stc\crand64_seed_r(input_rng input_seed)
+seq.stc\crand64_seed_r(input_rng input_seed)
 ```
 
 **Implementation in header:** [random.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=en#line-73) · [LMX adapter: seq.lm2:6433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6433)
@@ -1614,7 +1614,7 @@ STC_INLINE uint64_t crand64_uint ( void )
 **Call shape [`crand64_uint`](../seq.lm2#L6716):**
 
 ```lm2
-seq\stc\crand64_uint()
+seq.stc\crand64_uint()
 ```
 
 **Implementation in header:** [random.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=en#line-105) · [LMX adapter: seq.lm2:6711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6711)
@@ -1647,7 +1647,7 @@ STC_INLINE uint64_t crand64_uint_r ( crand64 * rng , uint64_t stream )
 **Call shape [`crand64_uint_r`](../seq.lm2#L6462):**
 
 ```lm2
-seq\stc\crand64_uint_r(input_rng input_stream)
+seq.stc\crand64_uint_r(input_rng input_stream)
 ```
 
 **Implementation in header:** [random.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=en#line-82) · [LMX adapter: seq.lm2:6454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6454)
@@ -1677,7 +1677,7 @@ STC_INLINE int64_t crand64_uniform ( crand64_uniform_dist * d )
 **Call shape [`crand64_uniform`](../seq.lm2#L6935):**
 
 ```lm2
-seq\stc\crand64_uniform(input_d)
+seq.stc\crand64_uniform(input_d)
 ```
 
 **Implementation in header:** [random.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=en#line-149) · [LMX adapter: seq.lm2:6929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6929)
@@ -1709,7 +1709,7 @@ STC_INLINE int64_t crand64_uniform_r ( crand64 * rng , uint64_t stream , crand64
 **Call shape [`crand64_uniform_r`](../seq.lm2#L6491):**
 
 ```lm2
-seq\stc\crand64_uniform_r(input_rng input_stream input_d)
+seq.stc\crand64_uniform_r(input_rng input_stream input_d)
 ```
 
 **Implementation in header:** [random.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=en#line-139) · [LMX adapter: seq.lm2:6481](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6481)
@@ -1741,7 +1741,7 @@ int cregex_captures ( const cregex * re )
 **Call shape [`cregex_captures`](../seq.lm2#L6787):**
 
 ```lm2
-seq\stc\cregex_captures(input_re)
+seq.stc\cregex_captures(input_re)
 ```
 
 **C implementation:** [cregex_prv.c:1283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fpriv%2Fcregex_prv.c&lang=en#line-1283)
@@ -1772,7 +1772,7 @@ STC_INLINE int cregex_compile ( cregex * re , const char * pattern )
 **Call shape [`cregex_compile`](../seq.lm2#L6503):**
 
 ```lm2
-seq\stc\cregex_compile(input_re input_pattern)
+seq.stc\cregex_compile(input_re input_pattern)
 ```
 
 **Implementation in header:** [cregex.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-95) · [LMX adapter: seq.lm2:6496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6496)
@@ -1806,7 +1806,7 @@ int cregex_compile_pro ( cregex * re , const char * pattern , int cflags )
 **Call shape [`cregex_compile_pro`](../seq.lm2#L6518):**
 
 ```lm2
-seq\stc\cregex_compile_pro(input_re input_pattern input_cflags)
+seq.stc\cregex_compile_pro(input_re input_pattern input_cflags)
 ```
 
 <details>
@@ -1844,7 +1844,7 @@ void cregex_drop ( cregex * re )
 **Call shape [`cregex_drop`](../seq.lm2#L6945):**
 
 ```lm2
-seq\stc\cregex_drop(input_re)
+seq.stc\cregex_drop(input_re)
 ```
 
 **C implementation:** [cregex_prv.c:1340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fpriv%2Fcregex_prv.c&lang=en#line-1340)
@@ -1874,7 +1874,7 @@ STC_INLINE cregex cregex_from ( const char * pattern )
 **Call shape [`cregex_from`](../seq.lm2#L5706):**
 
 ```lm2
-seq\stc\cregex_from(input_pattern)
+seq.stc\cregex_from(input_pattern)
 ```
 
 **Implementation in header:** [cregex.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-104) · [LMX adapter: seq.lm2:5701](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5701)
@@ -1905,7 +1905,7 @@ STC_INLINE bool cregex_is_match ( const cregex * re , const char * input )
 **Call shape [`cregex_is_match`](../seq.lm2#L6260):**
 
 ```lm2
-seq\stc\cregex_is_match(input_re input_input)
+seq.stc\cregex_is_match(input_re input_input)
 ```
 
 <a id="worked-capi_a445887439b85bbc"></a>
@@ -1915,7 +1915,7 @@ Record the answer from `cregex_is_match` and count true results.
 
 ```lm2
 matches :int 0
-flag :native_bool seq\stc\cregex_is_match(re input)
+flag :native_bool seq.stc\cregex_is_match(re input)
 if: flag
     matches += 1
 ```
@@ -1952,7 +1952,7 @@ STC_INLINE cregex cregex_make ( const char * pattern , int cflags )
 **Call shape [`cregex_make`](../seq.lm2#L5923):**
 
 ```lm2
-seq\stc\cregex_make(input_pattern input_cflags)
+seq.stc\cregex_make(input_pattern input_cflags)
 ```
 
 **Implementation in header:** [cregex.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-99) · [LMX adapter: seq.lm2:5915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5915)
@@ -1984,7 +1984,7 @@ STC_INLINE int cregex_match ( const cregex * re , const char * input , csview ma
 **Call shape [`cregex_match`](../seq.lm2#L6288):**
 
 ```lm2
-seq\stc\cregex_match(input_re input_input input_match)
+seq.stc\cregex_match(input_re input_input input_match)
 ```
 
 **Implementation in header:** [cregex.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-120) · [LMX adapter: seq.lm2:6279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6279)
@@ -2018,7 +2018,7 @@ int cregex_match_aio ( const char * pattern , const char * input , csview match 
 **Call shape [`cregex_match_aio`](../seq.lm2#L5888):**
 
 ```lm2
-seq\stc\cregex_match_aio(input_pattern input_input input_match)
+seq.stc\cregex_match_aio(input_pattern input_input input_match)
 ```
 
 **C implementation:** [cregex_prv.c:1298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fpriv%2Fcregex_prv.c&lang=en#line-1298)
@@ -2050,7 +2050,7 @@ STC_INLINE int cregex_match_next ( const cregex * re , const char * input , csvi
 **Call shape [`cregex_match_next`](../seq.lm2#L6296):**
 
 ```lm2
-seq\stc\cregex_match_next(input_re input_input input_match)
+seq.stc\cregex_match_next(input_re input_input input_match)
 ```
 
 **Implementation in header:** [cregex.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-134) · [LMX adapter: seq.lm2:6279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6279)
@@ -2082,7 +2082,7 @@ STC_INLINE int cregex_match_next_sv ( const cregex * re , csview input , csview 
 **Call shape [`cregex_match_next_sv`](../seq.lm2#L6350):**
 
 ```lm2
-seq\stc\cregex_match_next_sv(input_re input_input input_match)
+seq.stc\cregex_match_next_sv(input_re input_input input_match)
 ```
 
 **Implementation in header:** [cregex.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-126) · [LMX adapter: seq.lm2:6340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6340)
@@ -2117,7 +2117,7 @@ int cregex_match_pro ( const cregex * re , const char * input , csview match [ ]
 **Call shape [`cregex_match_pro`](../seq.lm2#L6313):**
 
 ```lm2
-seq\stc\cregex_match_pro(input_re input_input input_match input_mflags)
+seq.stc\cregex_match_pro(input_re input_input input_match input_mflags)
 ```
 
 **C implementation:** [cregex_prv.c:1288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fpriv%2Fcregex_prv.c&lang=en#line-1288)
@@ -2149,7 +2149,7 @@ STC_INLINE int cregex_match_sv ( const cregex * re , csview input , csview match
 **Call shape [`cregex_match_sv`](../seq.lm2#L6357):**
 
 ```lm2
-seq\stc\cregex_match_sv(input_re input_input input_match)
+seq.stc\cregex_match_sv(input_re input_input input_match)
 ```
 
 **Implementation in header:** [cregex.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-115) · [LMX adapter: seq.lm2:6340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6340)
@@ -2183,7 +2183,7 @@ STC_INLINE cstr cregex_replace ( const cregex * re , const char * input , const 
 **Call shape [`cregex_replace`](../seq.lm2#L6274):**
 
 ```lm2
-seq\stc\cregex_replace(input_re input_input input_replace)
+seq.stc\cregex_replace(input_re input_input input_replace)
 ```
 
 **Implementation in header:** [cregex.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-147) · [LMX adapter: seq.lm2:6265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6265)
@@ -2215,7 +2215,7 @@ STC_INLINE cstr cregex_replace_aio ( const char * pattern , const char * input ,
 **Call shape [`cregex_replace_aio`](../seq.lm2#L5697):**
 
 ```lm2
-seq\stc\cregex_replace_aio(input_pattern input_input input_replace)
+seq.stc\cregex_replace_aio(input_pattern input_input input_replace)
 ```
 
 **Implementation in header:** [cregex.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-157) · [LMX adapter: seq.lm2:5690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5690)
@@ -2252,7 +2252,7 @@ cstr cregex_replace_aio_pro ( const char * pattern , csview input , const char *
 **Call shape [`cregex_replace_aio_pro`](../seq.lm2#L5910):**
 
 ```lm2
-seq\stc\cregex_replace_aio_pro(input_pattern input_input input_replace input_count input_transform input_crflags)
+seq.stc\cregex_replace_aio_pro(input_pattern input_input input_replace input_count input_transform input_crflags)
 ```
 
 **C implementation:** [cregex_prv.c:1329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fpriv%2Fcregex_prv.c&lang=en#line-1329)
@@ -2289,7 +2289,7 @@ cstr cregex_replace_pro ( const cregex * re , csview input , const char * replac
 **Call shape [`cregex_replace_pro`](../seq.lm2#L6335):**
 
 ```lm2
-seq\stc\cregex_replace_pro(input_re input_input input_replace input_count input_transform input_rflags)
+seq.stc\cregex_replace_pro(input_re input_input input_replace input_count input_transform input_rflags)
 ```
 
 **C implementation:** [cregex_prv.c:1307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fpriv%2Fcregex_prv.c&lang=en#line-1307)
@@ -2322,7 +2322,7 @@ csview_iter csview_advance ( csview_iter it , isize u8pos )
 **Call shape [`csview_advance`](../seq.lm2#L6177):**
 
 ```lm2
-seq\stc\csview_advance(input_it input_u8pos)
+seq.stc\csview_advance(input_it input_u8pos)
 ```
 
 **Implementation in header:** [csview.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-183) · [LMX adapter: seq.lm2:6169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6169)
@@ -2354,7 +2354,7 @@ STC_INLINE csview_iter csview_begin ( const csview * self )
 **Call shape [`csview_begin`](../seq.lm2#L6798):**
 
 ```lm2
-seq\stc\csview_begin(input_self)
+seq.stc\csview_begin(input_self)
 ```
 
 **Implementation in header:** [csview.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-109) · [LMX adapter: seq.lm2:6792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6792)
@@ -2382,7 +2382,7 @@ STC_INLINE void csview_clear ( csview * self )
 **Call shape [`csview_clear`](../seq.lm2#L6954):**
 
 ```lm2
-seq\stc\csview_clear(input_self)
+seq.stc\csview_clear(input_self)
 ```
 
 **Implementation in header:** [csview.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-48) · [LMX adapter: seq.lm2:6950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6950)
@@ -2415,7 +2415,7 @@ STC_INLINE int csview_cmp ( const csview * x , const csview * y )
 **Call shape [`csview_cmp`](../seq.lm2#L6823):**
 
 ```lm2
-seq\stc\csview_cmp(input_x input_y)
+seq.stc\csview_cmp(input_x input_y)
 ```
 
 **Implementation in header:** [csview.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-143) · [LMX adapter: seq.lm2:6816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6816)
@@ -2446,7 +2446,7 @@ STC_INLINE bool csview_contains ( csview sv , const char * str )
 **Call shape [`csview_contains`](../seq.lm2#L6031):**
 
 ```lm2
-seq\stc\csview_contains(input_sv input_str)
+seq.stc\csview_contains(input_sv input_str)
 ```
 
 **Implementation in header:** [csview.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-69) · [LMX adapter: seq.lm2:6024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6024)
@@ -2476,7 +2476,7 @@ STC_INLINE csview_iter csview_end ( const csview * self )
 **Call shape [`csview_end`](../seq.lm2#L6803):**
 
 ```lm2
-seq\stc\csview_end(input_self)
+seq.stc\csview_end(input_self)
 ```
 
 **Implementation in header:** [csview.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-114) · [LMX adapter: seq.lm2:6792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6792)
@@ -2507,7 +2507,7 @@ STC_INLINE bool csview_ends_with ( csview sv , const char * str )
 **Call shape [`csview_ends_with`](../seq.lm2#L6037):**
 
 ```lm2
-seq\stc\csview_ends_with(input_sv input_str)
+seq.stc\csview_ends_with(input_sv input_str)
 ```
 
 **Implementation in header:** [csview.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-77) · [LMX adapter: seq.lm2:6024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6024)
@@ -2538,7 +2538,7 @@ STC_INLINE bool csview_eq ( const csview * x , const csview * y )
 **Call shape [`csview_eq`](../seq.lm2#L6839):**
 
 ```lm2
-seq\stc\csview_eq(input_x input_y)
+seq.stc\csview_eq(input_x input_y)
 ```
 
 **Implementation in header:** [csview.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-149) · [LMX adapter: seq.lm2:6833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6833)
@@ -2569,7 +2569,7 @@ STC_INLINE bool csview_equals ( csview sv , const char * str )
 **Call shape [`csview_equals`](../seq.lm2#L6043):**
 
 ```lm2
-seq\stc\csview_equals(input_sv input_str)
+seq.stc\csview_equals(input_sv input_str)
 ```
 
 **Implementation in header:** [csview.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-55) · [LMX adapter: seq.lm2:6024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6024)
@@ -2600,7 +2600,7 @@ STC_INLINE bool csview_equals_sv ( csview sv1 , csview sv2 )
 **Call shape [`csview_equals_sv`](../seq.lm2#L5764):**
 
 ```lm2
-seq\stc\csview_equals_sv(input_sv1 input_sv2)
+seq.stc\csview_equals_sv(input_sv1 input_sv2)
 ```
 
 **Implementation in header:** [csview.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-52) · [LMX adapter: seq.lm2:5758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5758)
@@ -2631,7 +2631,7 @@ STC_INLINE isize csview_find ( csview sv , const char * str )
 **Call shape [`csview_find`](../seq.lm2#L6020):**
 
 ```lm2
-seq\stc\csview_find(input_sv input_str)
+seq.stc\csview_find(input_sv input_str)
 ```
 
 **Implementation in header:** [csview.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-66) · [LMX adapter: seq.lm2:6013](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6013)
@@ -2662,7 +2662,7 @@ STC_INLINE isize csview_find_sv ( csview sv , csview search )
 **Call shape [`csview_find_sv`](../seq.lm2#L5781):**
 
 ```lm2
-seq\stc\csview_find_sv(input_sv input_search)
+seq.stc\csview_find_sv(input_sv input_search)
 ```
 
 **Implementation in header:** [csview.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-61) · [LMX adapter: seq.lm2:5775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5775)
@@ -2692,7 +2692,7 @@ STC_INLINE csview csview_from ( const char * str )
 **Call shape [`csview_from`](../seq.lm2#L5715):**
 
 ```lm2
-seq\stc\csview_from(input_str)
+seq.stc\csview_from(input_str)
 ```
 
 **Implementation in header:** [csview.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-43) · [LMX adapter: seq.lm2:5710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5710)
@@ -2722,7 +2722,7 @@ STC_INLINE size_t csview_hash ( const csview * self )
 **Call shape [`csview_hash`](../seq.lm2#L6812):**
 
 ```lm2
-seq\stc\csview_hash(input_self)
+seq.stc\csview_hash(input_self)
 ```
 
 **Implementation in header:** [csview.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-58) · [LMX adapter: seq.lm2:6807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6807)
@@ -2753,7 +2753,7 @@ STC_INLINE int csview_icmp ( const csview * x , const csview * y )
 **Call shape [`csview_icmp`](../seq.lm2#L6829):**
 
 ```lm2
-seq\stc\csview_icmp(input_x input_y)
+seq.stc\csview_icmp(input_x input_y)
 ```
 
 **Implementation in header:** [csview.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-163) · [LMX adapter: seq.lm2:6816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6816)
@@ -2784,7 +2784,7 @@ STC_INLINE bool csview_iends_with ( csview sv , const char * str )
 **Call shape [`csview_iends_with`](../seq.lm2#L6049):**
 
 ```lm2
-seq\stc\csview_iends_with(input_sv input_str)
+seq.stc\csview_iends_with(input_sv input_str)
 ```
 
 **Implementation in header:** [csview.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-171) · [LMX adapter: seq.lm2:6024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6024)
@@ -2815,7 +2815,7 @@ STC_INLINE bool csview_ieq ( const csview * x , const csview * y )
 **Call shape [`csview_ieq`](../seq.lm2#L6845):**
 
 ```lm2
-seq\stc\csview_ieq(input_x input_y)
+seq.stc\csview_ieq(input_x input_y)
 ```
 
 **Implementation in header:** [csview.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-160) · [LMX adapter: seq.lm2:6833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6833)
@@ -2846,7 +2846,7 @@ STC_INLINE bool csview_iequals ( csview sv , const char * str )
 **Call shape [`csview_iequals`](../seq.lm2#L6055):**
 
 ```lm2
-seq\stc\csview_iequals(input_sv input_str)
+seq.stc\csview_iequals(input_sv input_str)
 ```
 
 **Implementation in header:** [csview.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-157) · [LMX adapter: seq.lm2:6024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6024)
@@ -2879,7 +2879,7 @@ STC_INLINE bool csview_iequals_sv ( csview sv1 , csview sv2 )
 **Call shape [`csview_iequals_sv`](../seq.lm2#L5771):**
 
 ```lm2
-seq\stc\csview_iequals_sv(input_sv1 input_sv2)
+seq.stc\csview_iequals_sv(input_sv1 input_sv2)
 ```
 
 **Implementation in header:** [csview.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-154) · [LMX adapter: seq.lm2:5758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5758)
@@ -2909,7 +2909,7 @@ STC_INLINE bool csview_is_empty ( csview sv )
 **Call shape [`csview_is_empty`](../seq.lm2#L5804):**
 
 ```lm2
-seq\stc\csview_is_empty(input_sv)
+seq.stc\csview_is_empty(input_sv)
 ```
 
 **Implementation in header:** [csview.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-50) · [LMX adapter: seq.lm2:5799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5799)
@@ -2940,7 +2940,7 @@ STC_INLINE bool csview_istarts_with ( csview sv , const char * str )
 **Call shape [`csview_istarts_with`](../seq.lm2#L6061):**
 
 ```lm2
-seq\stc\csview_istarts_with(input_sv input_str)
+seq.stc\csview_istarts_with(input_sv input_str)
 ```
 
 **Implementation in header:** [csview.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-166) · [LMX adapter: seq.lm2:6024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6024)
@@ -2968,7 +2968,7 @@ STC_INLINE void csview_next ( csview_iter * it )
 **Call shape [`csview_next`](../seq.lm2#L6963):**
 
 ```lm2
-seq\stc\csview_next(input_it)
+seq.stc\csview_next(input_it)
 ```
 
 **Implementation in header:** [csview.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-117) · [LMX adapter: seq.lm2:6959](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6959)
@@ -2998,7 +2998,7 @@ STC_INLINE isize csview_size ( csview sv )
 **Call shape [`csview_size`](../seq.lm2#L5790):**
 
 ```lm2
-seq\stc\csview_size(input_sv)
+seq.stc\csview_size(input_sv)
 ```
 
 <a id="worked-capi_b94c8d68fe07fb64"></a>
@@ -3008,10 +3008,10 @@ Collect the inputs of `csview_size` in one method description.
 
 ```lm2
 ReadCsviewSize:
-    sv :seq\stc\csview
-    return: seq\stc\isize
+    sv :seq.stc\csview
+    return: seq.stc\isize
     run:
-        return: seq\stc\csview_size(sv)
+        return: seq.stc\csview_size(sv)
 ```
 
 Calling `run` yields a `isize` value that another method of the same input type can receive.
@@ -3045,7 +3045,7 @@ STC_INLINE csview csview_slice ( csview sv , isize p1 , isize p2 )
 **Call shape [`csview_slice`](../seq.lm2#L6128):**
 
 ```lm2
-seq\stc\csview_slice(input_sv input_p1 input_p2)
+seq.stc\csview_slice(input_sv input_p1 input_p2)
 ```
 
 **Implementation in header:** [csview.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-89) · [LMX adapter: seq.lm2:6120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6120)
@@ -3076,7 +3076,7 @@ STC_INLINE bool csview_starts_with ( csview sv , const char * str )
 **Call shape [`csview_starts_with`](../seq.lm2#L6067):**
 
 ```lm2
-seq\stc\csview_starts_with(input_sv input_str)
+seq.stc\csview_starts_with(input_sv input_str)
 ```
 
 **Implementation in header:** [csview.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-72) · [LMX adapter: seq.lm2:6024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6024)
@@ -3108,7 +3108,7 @@ STC_INLINE csview csview_subview ( csview sv , isize pos , isize len )
 **Call shape [`csview_subview`](../seq.lm2#L6140):**
 
 ```lm2
-seq\stc\csview_subview(input_sv input_pos input_len)
+seq.stc\csview_subview(input_sv input_pos input_len)
 ```
 
 **Implementation in header:** [csview.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-82) · [LMX adapter: seq.lm2:6132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6132)
@@ -3140,7 +3140,7 @@ csview csview_subview_pro ( csview sv , isize pos , isize n )
 **Call shape [`csview_subview_pro`](../seq.lm2#L6152):**
 
 ```lm2
-seq\stc\csview_subview_pro(input_sv input_pos input_n)
+seq.stc\csview_subview_pro(input_sv input_pos input_n)
 ```
 
 **Implementation in header:** [csview.h:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-193) · [LMX adapter: seq.lm2:6144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6144)
@@ -3171,7 +3171,7 @@ STC_INLINE csview csview_tail ( csview sv , isize len )
 **Call shape [`csview_tail`](../seq.lm2#L6093):**
 
 ```lm2
-seq\stc\csview_tail(input_sv input_len)
+seq.stc\csview_tail(input_sv input_len)
 ```
 
 **Implementation in header:** [csview.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-105) · [LMX adapter: seq.lm2:6086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6086)
@@ -3203,7 +3203,7 @@ csview csview_token ( csview sv , const char * sep , isize * pos )
 **Call shape [`csview_token`](../seq.lm2#L6081):**
 
 ```lm2
-seq\stc\csview_token(input_sv input_sep input_pos)
+seq.stc\csview_token(input_sv input_sep input_pos)
 ```
 
 **Implementation in header:** [csview.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-204) · [LMX adapter: seq.lm2:6072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6072)
@@ -3233,7 +3233,7 @@ STC_INLINE csview csview_trim ( csview sv )
 **Call shape [`csview_trim`](../seq.lm2#L5744):**
 
 ```lm2
-seq\stc\csview_trim(input_sv)
+seq.stc\csview_trim(input_sv)
 ```
 
 **Implementation in header:** [csview.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-102) · [LMX adapter: seq.lm2:5739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5739)
@@ -3255,11 +3255,11 @@ StcStringView:
     return: int
     run:
         input :[]char "  color=blue  \0"
-        text :seq\stc\csview seq\csview_trim(seq\csview_from(@input[0]))
-        split :seq\stc\isize seq\csview_find(text, "=")
+        text :seq.stc\csview seq.csview_trim(seq.csview_from(@input[0]))
+        split :seq.stc\isize seq.csview_find(text, "=")
         Standard\assert(split = 5)
-        value :seq\stc\csview seq\csview_subview(text, split + 1, text\size - split - 1)
-        Standard\assert(value\size = 4 && seq\csview_equals(value, "blue"))
+        value :seq.stc\csview seq.csview_subview(text, split + 1, text\size - split - 1)
+        Standard\assert(value\size = 4 && seq.csview_equals(value, "blue"))
         Standard\assert(Standard\strcmp(@input[0], "  color=blue  ") = 0)
         Standard\puts("color: blue")
         return: 0
@@ -3290,7 +3290,7 @@ STC_INLINE csview csview_trim_end ( csview sv )
 **Call shape [`csview_trim_end`](../seq.lm2#L5749):**
 
 ```lm2
-seq\stc\csview_trim_end(input_sv)
+seq.stc\csview_trim_end(input_sv)
 ```
 
 **Implementation in header:** [csview.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-99) · [LMX adapter: seq.lm2:5739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5739)
@@ -3320,7 +3320,7 @@ STC_INLINE csview csview_trim_start ( csview sv )
 **Call shape [`csview_trim_start`](../seq.lm2#L5754):**
 
 ```lm2
-seq\stc\csview_trim_start(input_sv)
+seq.stc\csview_trim_start(input_sv)
 ```
 
 **Implementation in header:** [csview.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-96) · [LMX adapter: seq.lm2:5739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5739)
@@ -3351,7 +3351,7 @@ csview_iter csview_u8_at ( csview sv , isize u8pos )
 **Call shape [`csview_u8_at`](../seq.lm2#L6115):**
 
 ```lm2
-seq\stc\csview_u8_at(input_sv input_u8pos)
+seq.stc\csview_u8_at(input_sv input_u8pos)
 ```
 
 **Implementation in header:** [csview.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-231) · [LMX adapter: seq.lm2:6108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6108)
@@ -3385,7 +3385,7 @@ STC_INLINE csview csview_u8_from ( const char * str , isize u8pos , isize u8len 
 **Call shape [`csview_u8_from`](../seq.lm2#L5965):**
 
 ```lm2
-seq\stc\csview_u8_from(input_str input_u8pos input_u8len)
+seq.stc\csview_u8_from(input_str input_u8pos input_u8len)
 ```
 
 **Implementation in header:** [csview.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-124) · [LMX adapter: seq.lm2:5956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5956)
@@ -3415,7 +3415,7 @@ STC_INLINE isize csview_u8_size ( csview sv )
 **Call shape [`csview_u8_size`](../seq.lm2#L5795):**
 
 ```lm2
-seq\stc\csview_u8_size(input_sv)
+seq.stc\csview_u8_size(input_sv)
 ```
 
 **Implementation in header:** [csview.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-127) · [LMX adapter: seq.lm2:5785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5785)
@@ -3447,7 +3447,7 @@ csview csview_u8_subview ( csview sv , isize u8pos , isize u8len )
 **Call shape [`csview_u8_subview`](../seq.lm2#L6164):**
 
 ```lm2
-seq\stc\csview_u8_subview(input_sv input_u8pos input_u8len)
+seq.stc\csview_u8_subview(input_sv input_u8pos input_u8len)
 ```
 
 **Implementation in header:** [csview.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-213) · [LMX adapter: seq.lm2:6156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6156)
@@ -3478,7 +3478,7 @@ csview csview_u8_tail ( csview sv , isize u8len )
 **Call shape [`csview_u8_tail`](../seq.lm2#L6104):**
 
 ```lm2
-seq\stc\csview_u8_tail(input_sv input_u8len)
+seq.stc\csview_u8_tail(input_sv input_u8len)
 ```
 
 **Implementation in header:** [csview.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-223) · [LMX adapter: seq.lm2:6097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6097)
@@ -3508,7 +3508,7 @@ STC_INLINE bool csview_u8_valid ( csview sv )
 **Call shape [`csview_u8_valid`](../seq.lm2#L5809):**
 
 ```lm2
-seq\stc\csview_u8_valid(input_sv)
+seq.stc\csview_u8_valid(input_sv)
 ```
 
 **Implementation in header:** [csview.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-130) · [LMX adapter: seq.lm2:5799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5799)
@@ -3539,7 +3539,7 @@ STC_INLINE csview csview_with_n ( const char * str , isize n )
 **Call shape [`csview_with_n`](../seq.lm2#L5935):**
 
 ```lm2
-seq\stc\csview_with_n(input_str input_n)
+seq.stc\csview_with_n(input_str input_n)
 ```
 
 **Implementation in header:** [csview.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-45) · [LMX adapter: seq.lm2:5928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5928)
@@ -3570,7 +3570,7 @@ STC_INLINE zsview_iter zsview_advance ( zsview_iter it , isize u8pos )
 **Call shape [`zsview_advance`](../seq.lm2#L6672):**
 
 ```lm2
-seq\stc\zsview_advance(input_it input_u8pos)
+seq.stc\zsview_advance(input_it input_u8pos)
 ```
 
 **Implementation in header:** [zsview.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-132) · [LMX adapter: seq.lm2:6665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6665)
@@ -3602,7 +3602,7 @@ STC_INLINE zsview_iter zsview_begin ( const zsview * self )
 **Call shape [`zsview_begin`](../seq.lm2#L6866):**
 
 ```lm2
-seq\stc\zsview_begin(input_self)
+seq.stc\zsview_begin(input_self)
 ```
 
 **Implementation in header:** [zsview.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-118) · [LMX adapter: seq.lm2:6860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6860)
@@ -3630,7 +3630,7 @@ STC_INLINE void zsview_clear ( zsview * self )
 **Call shape [`zsview_clear`](../seq.lm2#L6992):**
 
 ```lm2
-seq\stc\zsview_clear(input_self)
+seq.stc\zsview_clear(input_self)
 ```
 
 **Implementation in header:** [zsview.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-40) · [LMX adapter: seq.lm2:6988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6988)
@@ -3661,7 +3661,7 @@ STC_INLINE int zsview_cmp ( const zsview * x , const zsview * y )
 **Call shape [`zsview_cmp`](../seq.lm2#L6881):**
 
 ```lm2
-seq\stc\zsview_cmp(input_x input_y)
+seq.stc\zsview_cmp(input_x input_y)
 ```
 
 **Implementation in header:** [zsview.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-144) · [LMX adapter: seq.lm2:6875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6875)
@@ -3692,7 +3692,7 @@ STC_INLINE bool zsview_contains ( zsview zs , const char * str )
 **Call shape [`zsview_contains`](../seq.lm2#L6541):**
 
 ```lm2
-seq\stc\zsview_contains(input_zs input_str)
+seq.stc\zsview_contains(input_zs input_str)
 ```
 
 **Implementation in header:** [zsview.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-56) · [LMX adapter: seq.lm2:6534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6534)
@@ -3722,7 +3722,7 @@ STC_INLINE zsview_iter zsview_end ( const zsview * self )
 **Call shape [`zsview_end`](../seq.lm2#L6871):**
 
 ```lm2
-seq\stc\zsview_end(input_self)
+seq.stc\zsview_end(input_self)
 ```
 
 **Implementation in header:** [zsview.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-122) · [LMX adapter: seq.lm2:6860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6860)
@@ -3753,7 +3753,7 @@ STC_INLINE bool zsview_ends_with ( zsview zs , const char * str )
 **Call shape [`zsview_ends_with`](../seq.lm2#L6547):**
 
 ```lm2
-seq\stc\zsview_ends_with(input_zs input_str)
+seq.stc\zsview_ends_with(input_zs input_str)
 ```
 
 **Implementation in header:** [zsview.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-64) · [LMX adapter: seq.lm2:6534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6534)
@@ -3784,7 +3784,7 @@ STC_INLINE bool zsview_eq ( const zsview * x , const zsview * y )
 **Call shape [`zsview_eq`](../seq.lm2#L6897):**
 
 ```lm2
-seq\stc\zsview_eq(input_x input_y)
+seq.stc\zsview_eq(input_x input_y)
 ```
 
 **Implementation in header:** [zsview.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-147) · [LMX adapter: seq.lm2:6891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6891)
@@ -3815,7 +3815,7 @@ STC_INLINE bool zsview_equals ( zsview zs , const char * str )
 **Call shape [`zsview_equals`](../seq.lm2#L6553):**
 
 ```lm2
-seq\stc\zsview_equals(input_zs input_str)
+seq.stc\zsview_equals(input_zs input_str)
 ```
 
 **Implementation in header:** [zsview.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-46) · [LMX adapter: seq.lm2:6534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6534)
@@ -3846,7 +3846,7 @@ STC_INLINE isize zsview_find ( zsview zs , const char * search )
 **Call shape [`zsview_find`](../seq.lm2#L6530):**
 
 ```lm2
-seq\stc\zsview_find(input_zs input_search)
+seq.stc\zsview_find(input_zs input_search)
 ```
 
 **Implementation in header:** [zsview.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-51) · [LMX adapter: seq.lm2:6523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6523)
@@ -3878,7 +3878,7 @@ STC_INLINE zsview zsview_from ( const char * str )
 **Call shape [`zsview_from`](../seq.lm2#L5734):**
 
 ```lm2
-seq\stc\zsview_from(input_str)
+seq.stc\zsview_from(input_str)
 ```
 
 **Implementation in header:** [zsview.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-38) · [LMX adapter: seq.lm2:5728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5728)
@@ -3909,7 +3909,7 @@ STC_INLINE zsview zsview_from_pos ( zsview zs , isize pos )
 **Call shape [`zsview_from_pos`](../seq.lm2#L6601):**
 
 ```lm2
-seq\stc\zsview_from_pos(input_zs input_pos)
+seq.stc\zsview_from_pos(input_zs input_pos)
 ```
 
 **Implementation in header:** [zsview.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-69) · [LMX adapter: seq.lm2:6594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6594)
@@ -3941,7 +3941,7 @@ STC_INLINE size_t zsview_hash ( const zsview * self )
 **Call shape [`zsview_hash`](../seq.lm2#L6856):**
 
 ```lm2
-seq\stc\zsview_hash(input_self)
+seq.stc\zsview_hash(input_self)
 ```
 
 **Implementation in header:** [zsview.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-141) · [LMX adapter: seq.lm2:6850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6850)
@@ -3972,7 +3972,7 @@ STC_INLINE int zsview_icmp ( const zsview * x , const zsview * y )
 **Call shape [`zsview_icmp`](../seq.lm2#L6887):**
 
 ```lm2
-seq\stc\zsview_icmp(input_x input_y)
+seq.stc\zsview_icmp(input_x input_y)
 ```
 
 **Implementation in header:** [zsview.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-150) · [LMX adapter: seq.lm2:6875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6875)
@@ -4003,7 +4003,7 @@ STC_INLINE bool zsview_iends_with ( zsview zs , const char * str )
 **Call shape [`zsview_iends_with`](../seq.lm2#L6559):**
 
 ```lm2
-seq\stc\zsview_iends_with(input_zs input_str)
+seq.stc\zsview_iends_with(input_zs input_str)
 ```
 
 **Implementation in header:** [zsview.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-164) · [LMX adapter: seq.lm2:6534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6534)
@@ -4034,7 +4034,7 @@ STC_INLINE bool zsview_ieq ( const zsview * x , const zsview * y )
 **Call shape [`zsview_ieq`](../seq.lm2#L6903):**
 
 ```lm2
-seq\stc\zsview_ieq(input_x input_y)
+seq.stc\zsview_ieq(input_x input_y)
 ```
 
 **Implementation in header:** [zsview.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-153) · [LMX adapter: seq.lm2:6891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6891)
@@ -4067,7 +4067,7 @@ STC_INLINE bool zsview_iequals ( zsview zs , const char * str )
 **Call shape [`zsview_iequals`](../seq.lm2#L6566):**
 
 ```lm2
-seq\stc\zsview_iequals(input_zs input_str)
+seq.stc\zsview_iequals(input_zs input_str)
 ```
 
 **Implementation in header:** [zsview.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-158) · [LMX adapter: seq.lm2:6534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6534)
@@ -4097,7 +4097,7 @@ STC_INLINE bool zsview_is_empty ( zsview zs )
 **Call shape [`zsview_is_empty`](../seq.lm2#L7091):**
 
 ```lm2
-seq\stc\zsview_is_empty(input_zs)
+seq.stc\zsview_is_empty(input_zs)
 ```
 
 **Implementation in header:** [zsview.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-44) · [LMX adapter: seq.lm2:7086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-7086)
@@ -4128,7 +4128,7 @@ STC_INLINE bool zsview_istarts_with ( zsview zs , const char * str )
 **Call shape [`zsview_istarts_with`](../seq.lm2#L6572):**
 
 ```lm2
-seq\stc\zsview_istarts_with(input_zs input_str)
+seq.stc\zsview_istarts_with(input_zs input_str)
 ```
 
 **Implementation in header:** [zsview.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-161) · [LMX adapter: seq.lm2:6534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6534)
@@ -4156,7 +4156,7 @@ STC_INLINE void zsview_next ( zsview_iter * it )
 **Call shape [`zsview_next`](../seq.lm2#L7001):**
 
 ```lm2
-seq\stc\zsview_next(input_it)
+seq.stc\zsview_next(input_it)
 ```
 
 **Implementation in header:** [zsview.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-126) · [LMX adapter: seq.lm2:6997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6997)
@@ -4186,7 +4186,7 @@ STC_INLINE isize zsview_size ( zsview zs )
 **Call shape [`zsview_size`](../seq.lm2#L7077):**
 
 ```lm2
-seq\stc\zsview_size(input_zs)
+seq.stc\zsview_size(input_zs)
 ```
 
 **Implementation in header:** [zsview.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-43) · [LMX adapter: seq.lm2:7072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-7072)
@@ -4217,7 +4217,7 @@ STC_INLINE bool zsview_starts_with ( zsview zs , const char * str )
 **Call shape [`zsview_starts_with`](../seq.lm2#L6578):**
 
 ```lm2
-seq\stc\zsview_starts_with(input_zs input_str)
+seq.stc\zsview_starts_with(input_zs input_str)
 ```
 
 **Implementation in header:** [zsview.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-59) · [LMX adapter: seq.lm2:6534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6534)
@@ -4249,7 +4249,7 @@ STC_INLINE csview zsview_subview ( zsview zs , isize pos , isize len )
 **Call shape [`zsview_subview`](../seq.lm2#L6648):**
 
 ```lm2
-seq\stc\zsview_subview(input_zs input_pos input_len)
+seq.stc\zsview_subview(input_zs input_pos input_len)
 ```
 
 **Implementation in header:** [zsview.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-74) · [LMX adapter: seq.lm2:6640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6640)
@@ -4279,7 +4279,7 @@ STC_INLINE csview zsview_sv ( zsview zs )
 **Call shape [`zsview_sv`](../seq.lm2#L7068):**
 
 ```lm2
-seq\stc\zsview_sv(input_zs)
+seq.stc\zsview_sv(input_zs)
 ```
 
 **Implementation in header:** [zsview.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-41) · [LMX adapter: seq.lm2:7063](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-7063)
@@ -4310,7 +4310,7 @@ STC_INLINE zsview zsview_tail ( zsview zs , isize len )
 **Call shape [`zsview_tail`](../seq.lm2#L6590):**
 
 ```lm2
-seq\stc\zsview_tail(input_zs input_len)
+seq.stc\zsview_tail(input_zs input_len)
 ```
 
 **Implementation in header:** [zsview.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-80) · [LMX adapter: seq.lm2:6583](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6583)
@@ -4341,7 +4341,7 @@ STC_INLINE zsview_iter zsview_u8_at ( zsview zs , isize u8pos )
 **Call shape [`zsview_u8_at`](../seq.lm2#L6635):**
 
 ```lm2
-seq\stc\zsview_u8_at(input_zs input_u8pos)
+seq.stc\zsview_u8_at(input_zs input_u8pos)
 ```
 
 **Implementation in header:** [zsview.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-103) · [LMX adapter: seq.lm2:6628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6628)
@@ -4374,7 +4374,7 @@ STC_INLINE zsview zsview_u8_from_pos ( zsview zs , isize u8pos )
 **Call shape [`zsview_u8_from_pos`](../seq.lm2#L6624):**
 
 ```lm2
-seq\stc\zsview_u8_from_pos(input_zs input_u8pos)
+seq.stc\zsview_u8_from_pos(input_zs input_u8pos)
 ```
 
 **Implementation in header:** [zsview.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-89) · [LMX adapter: seq.lm2:6616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6616)
@@ -4404,7 +4404,7 @@ STC_INLINE isize zsview_u8_size ( zsview zs )
 **Call shape [`zsview_u8_size`](../seq.lm2#L7082):**
 
 ```lm2
-seq\stc\zsview_u8_size(input_zs)
+seq.stc\zsview_u8_size(input_zs)
 ```
 
 **Implementation in header:** [zsview.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-110) · [LMX adapter: seq.lm2:7072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-7072)
@@ -4436,7 +4436,7 @@ STC_INLINE csview zsview_u8_subview ( zsview zs , isize u8pos , isize u8len )
 **Call shape [`zsview_u8_subview`](../seq.lm2#L6660):**
 
 ```lm2
-seq\stc\zsview_u8_subview(input_zs input_u8pos input_u8len)
+seq.stc\zsview_u8_subview(input_zs input_u8pos input_u8len)
 ```
 
 **Implementation in header:** [zsview.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-100) · [LMX adapter: seq.lm2:6652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6652)
@@ -4467,7 +4467,7 @@ STC_INLINE zsview zsview_u8_tail ( zsview zs , isize u8len )
 **Call shape [`zsview_u8_tail`](../seq.lm2#L6612):**
 
 ```lm2
-seq\stc\zsview_u8_tail(input_zs input_u8len)
+seq.stc\zsview_u8_tail(input_zs input_u8len)
 ```
 
 **Implementation in header:** [zsview.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-92) · [LMX adapter: seq.lm2:6605](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6605)
@@ -4497,7 +4497,7 @@ STC_INLINE bool zsview_u8_valid ( zsview zs )
 **Call shape [`zsview_u8_valid`](../seq.lm2#L7096):**
 
 ```lm2
-seq\stc\zsview_u8_valid(input_zs)
+seq.stc\zsview_u8_valid(input_zs)
 ```
 
 **Implementation in header:** [zsview.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-113) · [LMX adapter: seq.lm2:7086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-7086)

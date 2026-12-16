@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `image\tiff`.
+Группа: `image.tiff`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -40,14 +40,14 @@ TIFF можно читать построчно, полосами или пли�
 | `TIFFReadRGBATile*`: `arg2`, `arg3`, `arg4` | Колонка, строка начала плитки и выходной массив её RGBA-пикселей. |
 | `stop_on_error` | В вариантах Ext включает остановку декодирования при первой ошибке. |
 
-- [`image\tiff\TIFFReadRGBAImage`](../../docs/core_catalog/bindings/image.lm2#L78294)
+- [`image.tiff\TIFFReadRGBAImage`](../../docs/core_catalog/bindings/image.lm2#L78294)
 
   Считайте указанное изображение в растр format ABGR. По умолчанию используйте нижнее левое начало координат для растра.
 
   **Форма вызова [`TIFFReadRGBAImage`](../../docs/core_catalog/bindings/image.lm2#L78294):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadRGBAImage(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+  image.tiff\libtiff\TIFFReadRGBAImage(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   **Реализация C:** [tif_getimage.c:659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=ru#line-659)
@@ -60,14 +60,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFReadRGBAImageOriented`](../../docs/core_catalog/bindings/image.lm2#L78329)
+- [`image.tiff\TIFFReadRGBAImageOriented`](../../docs/core_catalog/bindings/image.lm2#L78329)
 
   Считайте указанное изображение в растр format ABGR с учетом указанной ориентации.
 
   **Форма вызова [`TIFFReadRGBAImageOriented`](../../docs/core_catalog/bindings/image.lm2#L78329):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadRGBAImageOriented(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
+  image.tiff\libtiff\TIFFReadRGBAImageOriented(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
   ```
 
   **Реализация C:** [tif_getimage.c:634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=ru#line-634)
@@ -80,14 +80,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFReadRGBAStrip`](../../docs/core_catalog/bindings/image.lm2#L78228)
+- [`image.tiff\TIFFReadRGBAStrip`](../../docs/core_catalog/bindings/image.lm2#L78228)
 
   Считайте все данные из файла и преобразуйте их в форму RGBA. Если это последняя полоса, то она будет содержать только ту часть полосы, которая фактически находится в пространстве изображения. Результат организован снизу вверх.
 
   **Форма вызова [`TIFFReadRGBAStrip`](../../docs/core_catalog/bindings/image.lm2#L78228):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadRGBAStrip(input_arg1 input_arg2 input_arg3)
+  image.tiff\libtiff\TIFFReadRGBAStrip(input_arg1 input_arg2 input_arg3)
   ```
 
   <a id="worked-capi_4c9231f42126911b"></a>
@@ -97,7 +97,7 @@ TIFF можно читать построчно, полосами или пли�
 
   ```lm2
   int:
-      observed := image\tiff\libtiff\TIFFReadRGBAStrip(inputTIFF1 inputUint32T2 inputUint32T3)
+      observed := image.tiff\libtiff\TIFFReadRGBAStrip(inputTIFF1 inputUint32T2 inputUint32T3)
       matches := observed = expected
   ```
 
@@ -113,12 +113,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFReadRGBAStripExt`](../../docs/core_catalog/bindings/image.lm2#L78244)
+- [`image.tiff\TIFFReadRGBAStripExt`](../../docs/core_catalog/bindings/image.lm2#L78244)
 
   **Форма вызова [`TIFFReadRGBAStripExt`](../../docs/core_catalog/bindings/image.lm2#L78244):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadRGBAStripExt(input_arg1 input_arg2 input_arg3 input_stop_on_error)
+  image.tiff\libtiff\TIFFReadRGBAStripExt(input_arg1 input_arg2 input_arg3 input_stop_on_error)
   ```
 
   **Реализация C:** [tif_getimage.c:3432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=ru#line-3432)
@@ -131,14 +131,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFReadRGBATile`](../../docs/core_catalog/bindings/image.lm2#L78276)
+- [`image.tiff\TIFFReadRGBATile`](../../docs/core_catalog/bindings/image.lm2#L78276)
 
   Считайте данные из файла целиком и преобразуйте их в форму RGBA. Возвращенные данные RGBA организованы снизу вверх по плитке и могут включать обнуленные области, если плитка выходит за пределы изображения.
 
   **Форма вызова [`TIFFReadRGBATile`](../../docs/core_catalog/bindings/image.lm2#L78276):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadRGBATile(input_arg1 input_arg2 input_arg3 input_arg4)
+  image.tiff\libtiff\TIFFReadRGBATile(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация C:** [tif_getimage.c:3501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=ru#line-3501)
@@ -151,12 +151,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFReadRGBATileExt`](../../docs/core_catalog/bindings/image.lm2#L78310)
+- [`image.tiff\TIFFReadRGBATileExt`](../../docs/core_catalog/bindings/image.lm2#L78310)
 
   **Форма вызова [`TIFFReadRGBATileExt`](../../docs/core_catalog/bindings/image.lm2#L78310):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadRGBATileExt(input_arg1 input_arg2 input_arg3 input_arg4 input_stop_on_error)
+  image.tiff\libtiff\TIFFReadRGBATileExt(input_arg1 input_arg2 input_arg3 input_arg4 input_stop_on_error)
   ```
 
   **Реализация C:** [tif_getimage.c:3507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=ru#line-3507)
@@ -180,14 +180,14 @@ TIFF можно читать построчно, полосами или пли�
 | `tile`; `x`, `y`, `z`, `s` | Номер плитки либо координаты её начала и номер цветовой плоскости при раздельном хранении каналов. |
 | `buf`, `size` | Выходная память и предел читаемых байтов. ReadEncodedTile декодирует плитку, ReadRawTile читает её сохранённые байты. |
 
-- [`image\tiff\TIFFIsTiled`](../../docs/core_catalog/bindings/image.lm2#L78763)
+- [`image.tiff\TIFFIsTiled`](../../docs/core_catalog/bindings/image.lm2#L78763)
 
   Возвращает ненулевое значение, если файл организован в виде плиток; ноль, если они организованы в виде полос.
 
   **Форма вызова [`TIFFIsTiled`](../../docs/core_catalog/bindings/image.lm2#L78763):**
 
   ```lm2
-  image\tiff\libtiff\TIFFIsTiled(input_arg1)
+  image.tiff\libtiff\TIFFIsTiled(input_arg1)
   ```
 
   <a id="worked-capi_79772dcd77b41f63"></a>
@@ -196,7 +196,7 @@ TIFF можно читать построчно, полосами или пли�
   Сохраним ответ `TIFFIsTiled` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches := 0, flag := image\tiff\libtiff\TIFFIsTiled(inputTIFF1)
+  int: matches := 0, flag := image.tiff\libtiff\TIFFIsTiled(inputTIFF1)
   if: flag
       matches += 1
   ```
@@ -213,14 +213,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFReadEncodedTile`](../../docs/core_catalog/bindings/image.lm2#L78128)
+- [`image.tiff\TIFFReadEncodedTile`](../../docs/core_catalog/bindings/image.lm2#L78128)
 
   Считайте фрагмент данных и распакуйте указанный объем в предоставленный пользователем buffer.
 
   **Форма вызова [`TIFFReadEncodedTile`](../../docs/core_catalog/bindings/image.lm2#L78128):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadEncodedTile(input_tif input_tile input_buf input_size)
+  image.tiff\libtiff\TIFFReadEncodedTile(input_tif input_tile input_buf input_size)
   ```
 
   **Реализация C:** [tif_read.c:1039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_read.c&lang=ru#line-1039)
@@ -233,14 +233,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFReadRawTile`](../../docs/core_catalog/bindings/image.lm2#L78137)
+- [`image.tiff\TIFFReadRawTile`](../../docs/core_catalog/bindings/image.lm2#L78137)
 
   Считайте фрагмент данных из файла.
 
   **Форма вызова [`TIFFReadRawTile`](../../docs/core_catalog/bindings/image.lm2#L78137):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadRawTile(input_tif input_tile input_buf input_size)
+  image.tiff\libtiff\TIFFReadRawTile(input_tif input_tile input_buf input_size)
   ```
 
   **Реализация C:** [tif_read.c:1260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_read.c&lang=ru#line-1260)
@@ -253,14 +253,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFReadTile`](../../docs/core_catalog/bindings/image.lm2#L77802)
+- [`image.tiff\TIFFReadTile`](../../docs/core_catalog/bindings/image.lm2#L77802)
 
   Прочитайте и распакуйте фрагмент данных. Плитка выбирается по координатам (x,y,z,s).
 
   **Форма вызова [`TIFFReadTile`](../../docs/core_catalog/bindings/image.lm2#L77802):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadTile(input_tif input_buf input_x input_y input_z input_s)
+  image.tiff\libtiff\TIFFReadTile(input_tif input_buf input_x input_y input_z input_s)
   ```
 
   **Реализация C:** [tif_read.c:1026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_read.c&lang=ru#line-1026)
@@ -284,14 +284,14 @@ TIFF можно читать построчно, полосами или пли�
 | `strip` | Номер полосы изображения. |
 | `buf`, `size` | Выходной буфер и предел чтения в байтах. Encoded декодирует полосу, Raw возвращает сохранённые байты. |
 
-- [`image\tiff\TIFFReadEncodedStrip`](../../docs/core_catalog/bindings/image.lm2#L78078)
+- [`image.tiff\TIFFReadEncodedStrip`](../../docs/core_catalog/bindings/image.lm2#L78078)
 
   Считайте полосу данных и распакуйте указанный объем в предоставленный пользователем buffer.
 
   **Форма вызова [`TIFFReadEncodedStrip`](../../docs/core_catalog/bindings/image.lm2#L78078):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadEncodedStrip(input_tif input_strip input_buf input_size)
+  image.tiff\libtiff\TIFFReadEncodedStrip(input_tif input_strip input_buf input_size)
   ```
 
   **Реализация C:** [tif_read.c:570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_read.c&lang=ru#line-570)
@@ -304,14 +304,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFReadRawStrip`](../../docs/core_catalog/bindings/image.lm2#L78087)
+- [`image.tiff\TIFFReadRawStrip`](../../docs/core_catalog/bindings/image.lm2#L78087)
 
   Прочитайте полосу данных из файла.
 
   **Форма вызова [`TIFFReadRawStrip`](../../docs/core_catalog/bindings/image.lm2#L78087):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadRawStrip(input_tif input_strip input_buf input_size)
+  image.tiff\libtiff\TIFFReadRawStrip(input_tif input_strip input_buf input_size)
   ```
 
   <a id="worked-capi_0a2a4603f90c33ba"></a>
@@ -321,13 +321,13 @@ TIFF можно читать построчно, полосами или пли�
 
   ```lm2
   ReadTIFFReadRawStrip:
-      tif :@image\tiff\libtiff\TIFF
+      tif :@image.tiff\libtiff\TIFF
       strip :uint32_t
       buf :@
-      size :image\tiff\libtiff\tmsize_t
-      return: image\tiff\libtiff\tmsize_t
+      size :image.tiff\libtiff\tmsize_t
+      return: image.tiff\libtiff\tmsize_t
       run:
-          return: image\tiff\libtiff\TIFFReadRawStrip(tif strip buf size)
+          return: image.tiff\libtiff\TIFFReadRawStrip(tif strip buf size)
   ```
 
   При вызове `run` получим значение типа `tmsize_t`. Его можно передать следующему методу с таким же типом входа.
@@ -354,14 +354,14 @@ TIFF можно читать построчно, полосами или пли�
 | `bp`, `size` | Рабочий входной буфер TIFF и его ёмкость в байтах. |
 | `strile`, `inbuf`, `insize`, `outbuf`, `outsize` | Номер полосы/плитки, её входные закодированные байты и выходной буфер декодирования; оба размера задаются в байтах. |
 
-- [`image\tiff\TIFFGetReadProc`](../../docs/core_catalog/bindings/image.lm2#L78623)
+- [`image.tiff\TIFFGetReadProc`](../../docs/core_catalog/bindings/image.lm2#L78623)
 
   Возвращает pointer на method чтения файла.
 
   **Форма вызова [`TIFFGetReadProc`](../../docs/core_catalog/bindings/image.lm2#L78623):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetReadProc(input_arg1)
+  image.tiff\libtiff\TIFFGetReadProc(input_arg1)
   ```
 
   **Реализация C:** [tif_open.c:919](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-919)
@@ -374,12 +374,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFRasterScanlineSize`](../../docs/core_catalog/bindings/image.lm2#L78911)
+- [`image.tiff\TIFFRasterScanlineSize`](../../docs/core_catalog/bindings/image.lm2#L78911)
 
   **Форма вызова [`TIFFRasterScanlineSize`](../../docs/core_catalog/bindings/image.lm2#L78911):**
 
   ```lm2
-  image\tiff\libtiff\TIFFRasterScanlineSize(input_tif)
+  image.tiff\libtiff\TIFFRasterScanlineSize(input_tif)
   ```
 
   <a id="worked-capi_3d3392e9d73b2725"></a>
@@ -389,10 +389,10 @@ TIFF можно читать построчно, полосами или пли�
 
   ```lm2
   ReadTIFFRasterScanlineSize:
-      tif :@image\tiff\libtiff\TIFF
-      return: image\tiff\libtiff\tmsize_t
+      tif :@image.tiff\libtiff\TIFF
+      return: image.tiff\libtiff\tmsize_t
       run:
-          return: image\tiff\libtiff\TIFFRasterScanlineSize(tif)
+          return: image.tiff\libtiff\TIFFRasterScanlineSize(tif)
   ```
 
   При вызове `run` получим значение типа `tmsize_t`. Его можно передать следующему методу с таким же типом входа.
@@ -407,14 +407,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFRasterScanlineSize64`](../../docs/core_catalog/bindings/image.lm2#L78957)
+- [`image.tiff\TIFFRasterScanlineSize64`](../../docs/core_catalog/bindings/image.lm2#L78957)
 
   Возвращает количество byte, необходимое для хранения полной декодированной и упакованной растровой строки (в отличие от размера ввода-вывода, возвращаемого TIFFScanlineSize, который может быть меньше, если данные хранятся в отдельных плоскостях).
 
   **Форма вызова [`TIFFRasterScanlineSize64`](../../docs/core_catalog/bindings/image.lm2#L78957):**
 
   ```lm2
-  image\tiff\libtiff\TIFFRasterScanlineSize64(input_tif)
+  image.tiff\libtiff\TIFFRasterScanlineSize64(input_tif)
   ```
 
   **Реализация C:** [tif_strip.c:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=ru#line-391)
@@ -427,14 +427,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFReadBufferSetup`](../../docs/core_catalog/bindings/image.lm2#L77751)
+- [`image.tiff\TIFFReadBufferSetup`](../../docs/core_catalog/bindings/image.lm2#L77751)
 
   Настройте buffer необработанных данных для подготовки к чтению полосы необработанных данных. Если buffer указан как ноль, то библиотека выделяет buffer соответствующего размера. В противном случае клиент должен гарантировать, что buffer достаточно велик для хранения любой отдельной полосы необработанных данных.
 
   **Форма вызова [`TIFFReadBufferSetup`](../../docs/core_catalog/bindings/image.lm2#L77751):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadBufferSetup(input_tif input_bp input_size)
+  image.tiff\libtiff\TIFFReadBufferSetup(input_tif input_bp input_size)
   ```
 
   **Реализация C:** [tif_read.c:1486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_read.c&lang=ru#line-1486)
@@ -447,14 +447,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFReadFromUserBuffer`](../../docs/core_catalog/bindings/image.lm2#L78188)
+- [`image.tiff\TIFFReadFromUserBuffer`](../../docs/core_catalog/bindings/image.lm2#L78188)
 
   Используйте предоставленный input buffer (inbuf, insize) и распакуйте его в (outbuf, outsize). Эта function заменяет использование TIFFReadEncodedStrip()/TIFFReadEncodedTile(), когда пользователь может предоставить buffer для входных данных, например, когда он хочет избежать чтения libtiff значений offset/счета строк из array [Strip|Tile][Offsets/ByteCounts]. Содержимое inbuf должно быть доступно для записи (если требуется перестановка bit). Возвращает 1 в случае успеха, 0 в противном случае.
 
   **Форма вызова [`TIFFReadFromUserBuffer`](../../docs/core_catalog/bindings/image.lm2#L78188):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadFromUserBuffer(input_tif input_strile input_inbuf input_insize input_outbuf input_outsize)
+  image.tiff\libtiff\TIFFReadFromUserBuffer(input_tif input_strile input_inbuf input_insize input_outbuf input_outsize)
   ```
 
   **Реализация C:** [tif_read.c:1661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_read.c&lang=ru#line-1661)
@@ -467,12 +467,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFReadScanline`](../../docs/core_catalog/bindings/image.lm2#L77775)
+- [`image.tiff\TIFFReadScanline`](../../docs/core_catalog/bindings/image.lm2#L77775)
 
   **Форма вызова [`TIFFReadScanline`](../../docs/core_catalog/bindings/image.lm2#L77775):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadScanline(input_tif input_buf input_row input_sample)
+  image.tiff\libtiff\TIFFReadScanline(input_tif input_buf input_row input_sample)
   ```
 
   **Реализация C:** [tif_read.c:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_read.c&lang=ru#line-489)
@@ -501,12 +501,12 @@ TIFF можно читать построчно, полосами или пли�
           file :@Standard\File Standard\fopen("pixels.tif", "wb")
           Standard\assert(file != 0 && Standard\fwrite(@(TiffScanlineFixture\bytes[0]), 1, 124, file) = 124)
           Standard\assert(Standard\fclose(file) = 0)
-          tiffImage :@image\tiff\libtiff\TIFF image\tiff\TIFFOpen("pixels.tif", "r")
+          tiffImage :@image.tiff\libtiff\TIFF image.tiff\TIFFOpen("pixels.tif", "r")
           pixels :[2]uint8_t
-          Standard\assert(tiffImage != 0 && image\tiff\TIFFScanlineSize(tiffImage) = 2)
-          Standard\assert(image\tiff\TIFFReadScanline(tiffImage, @pixels[0], 0, 0) = 1)
+          Standard\assert(tiffImage != 0 && image.tiff\TIFFScanlineSize(tiffImage) = 2)
+          Standard\assert(image.tiff\TIFFReadScanline(tiffImage, @pixels[0], 0, 0) = 1)
           Standard\assert(pixels[0] = 0 && pixels[1] = 255)
-          image\tiff\TIFFClose(tiffImage)
+          image.tiff\TIFFClose(tiffImage)
           Standard\assert(Standard\remove("pixels.tif") = 0)
           Standard\puts("TIFF grayscale row: 0, 255")
           return: 0
@@ -527,14 +527,14 @@ TIFF можно читать построчно, полосами или пли�
 | `diroff` | Смещение каталога в файле в байтах. Обычный TIFFReadDirectory переходит к следующему каталогу. |
 | `infoarray` | Описание допустимых тегов пользовательского каталога. |
 
-- [`image\tiff\TIFFReadCustomDirectory`](../../docs/core_catalog/bindings/image.lm2#L77932)
+- [`image.tiff\TIFFReadCustomDirectory`](../../docs/core_catalog/bindings/image.lm2#L77932)
 
   Считайте пользовательский каталог по произвольному offset. Код очень похож на TIFFReadDirectory().
 
   **Форма вызова [`TIFFReadCustomDirectory`](../../docs/core_catalog/bindings/image.lm2#L77932):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadCustomDirectory(input_tif input_diroff input_infoarray)
+  image.tiff\libtiff\TIFFReadCustomDirectory(input_tif input_diroff input_infoarray)
   ```
 
   **Реализация C:** [tif_dirread.c:5374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirread.c&lang=ru#line-5374)
@@ -547,14 +547,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFReadDirectory`](../../docs/core_catalog/bindings/image.lm2#L78902)
+- [`image.tiff\TIFFReadDirectory`](../../docs/core_catalog/bindings/image.lm2#L78902)
 
   Считайте следующий каталог TIFF из файла и преобразуйте его во внутренний format. Читаем каталоги последовательно.
 
   **Форма вызова [`TIFFReadDirectory`](../../docs/core_catalog/bindings/image.lm2#L78902):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadDirectory(input_tif)
+  image.tiff\libtiff\TIFFReadDirectory(input_tif)
   ```
 
   <a id="worked-capi_e9f0444ab9f7c29e"></a>
@@ -563,7 +563,7 @@ TIFF можно читать построчно, полосами или пли�
   Сверим ответ `TIFFReadDirectory` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := image\tiff\libtiff\TIFFReadDirectory(tif), matches := observed = expected
+  int: observed := image.tiff\libtiff\TIFFReadDirectory(tif), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -578,14 +578,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFReadEXIFDirectory`](../../docs/core_catalog/bindings/image.lm2#L77898)
+- [`image.tiff\TIFFReadEXIFDirectory`](../../docs/core_catalog/bindings/image.lm2#L77898)
 
   EXIF — это важный частный случай пользовательского IFD, поэтому у нас есть специальная function для его чтения.
 
   **Форма вызова [`TIFFReadEXIFDirectory`](../../docs/core_catalog/bindings/image.lm2#L77898):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadEXIFDirectory(input_tif input_diroff)
+  image.tiff\libtiff\TIFFReadEXIFDirectory(input_tif input_diroff)
   ```
 
   **Реализация C:** [tif_dirread.c:5560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirread.c&lang=ru#line-5560)
@@ -598,14 +598,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFReadGPSDirectory`](../../docs/core_catalog/bindings/image.lm2#L77905)
+- [`image.tiff\TIFFReadGPSDirectory`](../../docs/core_catalog/bindings/image.lm2#L77905)
 
   --: EXIF-GPS Чтение пользовательского каталога как еще один частный случай пользовательского IFD.
 
   **Форма вызова [`TIFFReadGPSDirectory`](../../docs/core_catalog/bindings/image.lm2#L77905):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadGPSDirectory(input_tif input_diroff)
+  image.tiff\libtiff\TIFFReadGPSDirectory(input_tif input_diroff)
   ```
 
   **Реализация C:** [tif_dirread.c:5568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirread.c&lang=ru#line-5568)
@@ -628,12 +628,12 @@ TIFF можно читать построчно, полосами или пли�
 | `arg1`, `arg2` | Выходные координаты цветности u′ и v′. |
 | `arg3` | Упакованный индекс цветности для декодирования. |
 
-- [`image\tiff\uv_decode`](../../docs/core_catalog/bindings/image.lm2#L78428)
+- [`image.tiff\uv_decode`](../../docs/core_catalog/bindings/image.lm2#L78428)
 
   **Форма вызова [`uv_decode`](../../docs/core_catalog/bindings/image.lm2#L78428):**
 
   ```lm2
-  image\tiff\libtiff\uv_decode(input_arg1 input_arg2 input_arg3)
+  image.tiff\libtiff\uv_decode(input_arg1 input_arg2 input_arg3)
   ```
 
   <a id="worked-capi_1487229d27c7dc59"></a>
@@ -643,7 +643,7 @@ TIFF можно читать построчно, полосами или пли�
 
   ```lm2
   int:
-      observed := image\tiff\libtiff\uv_decode(inputDouble1 inputDouble2 inputInt3)
+      observed := image.tiff\libtiff\uv_decode(inputDouble1 inputDouble2 inputInt3)
       matches := observed = expected
   ```
 
@@ -675,14 +675,14 @@ TIFF можно читать построчно, полосами или пли�
 | `tile`; `x`, `y`, `z`, `s` | Номер плитки либо координаты и номер цветовой плоскости. |
 | `data`, `cc`; `buf` | Входная память и число байтов. WriteEncodedTile сжимает исходные отсчёты, WriteRawTile записывает уже закодированные байты; WriteTile принимает полную плитку отсчётов. |
 
-- [`image\tiff\TIFFWriteEncodedTile`](../../docs/core_catalog/bindings/image.lm2#L78155)
+- [`image.tiff\TIFFWriteEncodedTile`](../../docs/core_catalog/bindings/image.lm2#L78155)
 
   Закодируйте предоставленные данные и запишите их в указанную плитку. Должно быть место для данных. function ограничивает отдельные записи в плитку размером плитки, но не проверяет (и не может) проверить, что множественные записи в одну и ту же плитку не записывают больше данных, чем размер плитки.
 
   **Форма вызова [`TIFFWriteEncodedTile`](../../docs/core_catalog/bindings/image.lm2#L78155):**
 
   ```lm2
-  image\tiff\libtiff\TIFFWriteEncodedTile(input_tif input_tile input_data input_cc)
+  image.tiff\libtiff\TIFFWriteEncodedTile(input_tif input_tile input_data input_cc)
   ```
 
   <details>
@@ -702,14 +702,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFWriteRawTile`](../../docs/core_catalog/bindings/image.lm2#L78165)
+- [`image.tiff\TIFFWriteRawTile`](../../docs/core_catalog/bindings/image.lm2#L78165)
 
   Запишите предоставленные данные в указанную полосу. Должно быть место для данных; мы не проверяем, перекрываются ли полосы!
 
   **Форма вызова [`TIFFWriteRawTile`](../../docs/core_catalog/bindings/image.lm2#L78165):**
 
   ```lm2
-  image\tiff\libtiff\TIFFWriteRawTile(input_tif input_tile input_data input_cc)
+  image.tiff\libtiff\TIFFWriteRawTile(input_tif input_tile input_data input_cc)
   ```
 
   <a id="worked-capi_9c328cc646a8e45b"></a>
@@ -719,13 +719,13 @@ TIFF можно читать построчно, полосами или пли�
 
   ```lm2
   ReadTIFFWriteRawTile:
-      tif :@image\tiff\libtiff\TIFF
+      tif :@image.tiff\libtiff\TIFF
       tile :uint32_t
       data :@
-      cc :image\tiff\libtiff\tmsize_t
-      return: image\tiff\libtiff\tmsize_t
+      cc :image.tiff\libtiff\tmsize_t
+      return: image.tiff\libtiff\tmsize_t
       run:
-          return: image\tiff\libtiff\TIFFWriteRawTile(tif tile data cc)
+          return: image.tiff\libtiff\TIFFWriteRawTile(tif tile data cc)
   ```
 
   При вызове `run` получим значение типа `tmsize_t`. Его можно передать следующему методу с таким же типом входа.
@@ -747,14 +747,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFWriteTile`](../../docs/core_catalog/bindings/image.lm2#L77813)
+- [`image.tiff\TIFFWriteTile`](../../docs/core_catalog/bindings/image.lm2#L77813)
 
   Запишите и сжимайте фрагмент данных. Плитка выбирается по координатам (x,y,z,s).
 
   **Форма вызова [`TIFFWriteTile`](../../docs/core_catalog/bindings/image.lm2#L77813):**
 
   ```lm2
-  image\tiff\libtiff\TIFFWriteTile(input_tif input_buf input_x input_y input_z input_s)
+  image.tiff\libtiff\TIFFWriteTile(input_tif input_buf input_x input_y input_z input_s)
   ```
 
   **Реализация C:** [tif_write.c:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=ru#line-421)
@@ -778,14 +778,14 @@ TIFF можно читать построчно, полосами или пли�
 | `strip` | Номер записываемой полосы. |
 | `data`, `cc` | Входная память и число байтов. Encoded сжимает исходные отсчёты, Raw записывает готовые закодированные данные. |
 
-- [`image\tiff\TIFFWriteEncodedStrip`](../../docs/core_catalog/bindings/image.lm2#L78103)
+- [`image.tiff\TIFFWriteEncodedStrip`](../../docs/core_catalog/bindings/image.lm2#L78103)
 
   Закодируйте предоставленные данные и запишите их в указанную полосу.
 
   **Форма вызова [`TIFFWriteEncodedStrip`](../../docs/core_catalog/bindings/image.lm2#L78103):**
 
   ```lm2
-  image\tiff\libtiff\TIFFWriteEncodedStrip(input_tif input_strip input_data input_cc)
+  image.tiff\libtiff\TIFFWriteEncodedStrip(input_tif input_strip input_data input_cc)
   ```
 
   <details>
@@ -805,14 +805,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFWriteRawStrip`](../../docs/core_catalog/bindings/image.lm2#L78112)
+- [`image.tiff\TIFFWriteRawStrip`](../../docs/core_catalog/bindings/image.lm2#L78112)
 
   Запишите предоставленные данные в указанную полосу.
 
   **Форма вызова [`TIFFWriteRawStrip`](../../docs/core_catalog/bindings/image.lm2#L78112):**
 
   ```lm2
-  image\tiff\libtiff\TIFFWriteRawStrip(input_tif input_strip input_data input_cc)
+  image.tiff\libtiff\TIFFWriteRawStrip(input_tif input_strip input_data input_cc)
   ```
 
   <a id="worked-capi_dcf0dd20aa8c5a8c"></a>
@@ -822,13 +822,13 @@ TIFF можно читать построчно, полосами или пли�
 
   ```lm2
   ReadTIFFWriteRawStrip:
-      tif :@image\tiff\libtiff\TIFF
+      tif :@image.tiff\libtiff\TIFF
       strip :uint32_t
       data :@
-      cc :image\tiff\libtiff\tmsize_t
-      return: image\tiff\libtiff\tmsize_t
+      cc :image.tiff\libtiff\tmsize_t
+      return: image.tiff\libtiff\tmsize_t
       run:
-          return: image\tiff\libtiff\TIFFWriteRawStrip(tif strip data cc)
+          return: image.tiff\libtiff\TIFFWriteRawStrip(tif strip data cc)
   ```
 
   При вызове `run` получим значение типа `tmsize_t`. Его можно передать следующему методу с таким же типом входа.
@@ -861,14 +861,14 @@ TIFF можно читать построчно, полосами или пли�
 | `buf`, `row`, `sample` | Входные отсчёты строки, номер строки и цветовой плоскости. |
 | `bp`, `size` | Рабочий выходной буфер TIFF и его ёмкость в байтах. |
 
-- [`image\tiff\TIFFGetWriteProc`](../../docs/core_catalog/bindings/image.lm2#L78629)
+- [`image.tiff\TIFFGetWriteProc`](../../docs/core_catalog/bindings/image.lm2#L78629)
 
   Возвращает pointer на method записи файла.
 
   **Форма вызова [`TIFFGetWriteProc`](../../docs/core_catalog/bindings/image.lm2#L78629):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetWriteProc(input_arg1)
+  image.tiff\libtiff\TIFFGetWriteProc(input_arg1)
   ```
 
   <a id="worked-capi_d7db1f3e93a3fddb"></a>
@@ -878,10 +878,10 @@ TIFF можно читать построчно, полосами или пли�
 
   ```lm2
   ReadTIFFGetWriteProc:
-      inputTIFF1 :@image\tiff\libtiff\TIFF
-      return: image\tiff\libtiff\TIFFReadWriteProc
+      inputTIFF1 :@image.tiff\libtiff\TIFF
+      return: image.tiff\libtiff\TIFFReadWriteProc
       run:
-          return: image\tiff\libtiff\TIFFGetWriteProc(inputTIFF1)
+          return: image.tiff\libtiff\TIFFGetWriteProc(inputTIFF1)
   ```
 
   При вызове `run` получим значение типа `TIFFReadWriteProc`. Его можно передать следующему методу с таким же типом входа.
@@ -896,14 +896,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFWriteBufferSetup`](../../docs/core_catalog/bindings/image.lm2#L77759)
+- [`image.tiff\TIFFWriteBufferSetup`](../../docs/core_catalog/bindings/image.lm2#L77759)
 
   Настройте buffer необработанных данных, используемый для кодирования.
 
   **Форма вызова [`TIFFWriteBufferSetup`](../../docs/core_catalog/bindings/image.lm2#L77759):**
 
   ```lm2
-  image\tiff\libtiff\TIFFWriteBufferSetup(input_tif input_bp input_size)
+  image.tiff\libtiff\TIFFWriteBufferSetup(input_tif input_bp input_size)
   ```
 
   **Реализация C:** [tif_write.c:713](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=ru#line-713)
@@ -916,12 +916,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFWriteScanline`](../../docs/core_catalog/bindings/image.lm2#L77783)
+- [`image.tiff\TIFFWriteScanline`](../../docs/core_catalog/bindings/image.lm2#L77783)
 
   **Форма вызова [`TIFFWriteScanline`](../../docs/core_catalog/bindings/image.lm2#L77783):**
 
   ```lm2
-  image\tiff\libtiff\TIFFWriteScanline(input_tif input_buf input_row input_sample)
+  image.tiff\libtiff\TIFFWriteScanline(input_tif input_buf input_row input_sample)
   ```
 
   **Реализация C:** [tif_write.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=ru#line-47)
@@ -944,14 +944,14 @@ TIFF можно читать построчно, полосами или пли�
 | `arg1` | Открытый TIFF-файл с подготовленным текущим каталогом. |
 | `TIFFWriteCustomDirectory`: `arg2` | Выходное место для смещения записанного каталога в файле. |
 
-- [`image\tiff\TIFFRewriteDirectory`](../../docs/core_catalog/bindings/image.lm2#L78783)
+- [`image.tiff\TIFFRewriteDirectory`](../../docs/core_catalog/bindings/image.lm2#L78783)
 
   Аналогично TIFFWriteDirectory(), но если каталог уже был записан один раз, он перемещается в конец файла, если его размер изменился. Обратите внимание, что это приведет к потере ранее использованного пространства каталога.
 
   **Форма вызова [`TIFFRewriteDirectory`](../../docs/core_catalog/bindings/image.lm2#L78783):**
 
   ```lm2
-  image\tiff\libtiff\TIFFRewriteDirectory(input_arg1)
+  image.tiff\libtiff\TIFFRewriteDirectory(input_arg1)
   ```
 
   **Реализация C:** [tif_dirwrite.c:482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirwrite.c&lang=ru#line-482)
@@ -964,12 +964,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFWriteCustomDirectory`](../../docs/core_catalog/bindings/image.lm2#L77851)
+- [`image.tiff\TIFFWriteCustomDirectory`](../../docs/core_catalog/bindings/image.lm2#L77851)
 
   **Форма вызова [`TIFFWriteCustomDirectory`](../../docs/core_catalog/bindings/image.lm2#L77851):**
 
   ```lm2
-  image\tiff\libtiff\TIFFWriteCustomDirectory(input_arg1 input_arg2)
+  image.tiff\libtiff\TIFFWriteCustomDirectory(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [tif_dirwrite.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirwrite.c&lang=ru#line-303)
@@ -982,14 +982,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFWriteDirectory`](../../docs/core_catalog/bindings/image.lm2#L78795)
+- [`image.tiff\TIFFWriteDirectory`](../../docs/core_catalog/bindings/image.lm2#L78795)
 
   Записать содержимое текущего каталога в указанный файл. Эта процедура не обрабатывает перезапись каталога с измененной дополнительной памятью.
 
   **Форма вызова [`TIFFWriteDirectory`](../../docs/core_catalog/bindings/image.lm2#L78795):**
 
   ```lm2
-  image\tiff\libtiff\TIFFWriteDirectory(input_arg1)
+  image.tiff\libtiff\TIFFWriteDirectory(input_arg1)
   ```
 
   <a id="worked-capi_a919531025ef3d06"></a>
@@ -999,7 +999,7 @@ TIFF можно читать построчно, полосами или пли�
 
   ```lm2
   int:
-      observed := image\tiff\libtiff\TIFFWriteDirectory(inputTIFF1)
+      observed := image.tiff\libtiff\TIFFWriteDirectory(inputTIFF1)
       matches := observed = expected
   ```
 
@@ -1026,14 +1026,14 @@ TIFF можно читать построчно, полосами или пли�
 | `off` | Новое смещение записи в файле в байтах. |
 | `TIFFWriteCheck`: `arg1`, `arg2`, `arg3` | TIFF-файл, признак записи плитками и имя модуля для диагностического сообщения. |
 
-- [`image\tiff\TIFFFlush`](../../docs/core_catalog/bindings/image.lm2#L78889)
+- [`image.tiff\TIFFFlush`](../../docs/core_catalog/bindings/image.lm2#L78889)
 
   Библиотека TIFF.
 
   **Форма вызова [`TIFFFlush`](../../docs/core_catalog/bindings/image.lm2#L78889):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFlush(input_tif)
+  image.tiff\libtiff\TIFFFlush(input_tif)
   ```
 
   <a id="worked-capi_f6195af5dbe83e48"></a>
@@ -1042,7 +1042,7 @@ TIFF можно читать построчно, полосами или пли�
   Сверим ответ `TIFFFlush` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := image\tiff\libtiff\TIFFFlush(tif), matches := observed = expected
+  int: observed := image.tiff\libtiff\TIFFFlush(tif), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -1057,14 +1057,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFFlushData`](../../docs/core_catalog/bindings/image.lm2#L78895)
+- [`image.tiff\TIFFFlushData`](../../docs/core_catalog/bindings/image.lm2#L78895)
 
   Сбросить буферизованные данные в файл.
 
   **Форма вызова [`TIFFFlushData`](../../docs/core_catalog/bindings/image.lm2#L78895):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFlushData(input_tif)
+  image.tiff\libtiff\TIFFFlushData(input_tif)
   ```
 
   <details>
@@ -1085,14 +1085,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFSetWriteOffset`](../../docs/core_catalog/bindings/image.lm2#L77917)
+- [`image.tiff\TIFFSetWriteOffset`](../../docs/core_catalog/bindings/image.lm2#L77917)
 
   Установите текущее offset записи. Это следует использовать только для установки offset к известному предыдущему местоположению (очень осторожно) или к 0, чтобы следующая запись добавлялась в конец файла.
 
   **Форма вызова [`TIFFSetWriteOffset`](../../docs/core_catalog/bindings/image.lm2#L77917):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetWriteOffset(input_tif input_off)
+  image.tiff\libtiff\TIFFSetWriteOffset(input_tif input_off)
   ```
 
   **Реализация C:** [tif_write.c:1022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=ru#line-1022)
@@ -1105,14 +1105,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFWriteCheck`](../../docs/core_catalog/bindings/image.lm2#L77707)
+- [`image.tiff\TIFFWriteCheck`](../../docs/core_catalog/bindings/image.lm2#L77707)
 
   Убедитесь, что файл доступен для записи и что информация о каталоге настроена правильно. При выполнении последнего мы также "freeze" состояние каталога, чтобы важная информация не менялась.
 
   **Форма вызова [`TIFFWriteCheck`](../../docs/core_catalog/bindings/image.lm2#L77707):**
 
   ```lm2
-  image\tiff\libtiff\TIFFWriteCheck(input_arg1 input_arg2 input_arg3)
+  image.tiff\libtiff\TIFFWriteCheck(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [tif_write.c:641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=ru#line-641)
@@ -1135,12 +1135,12 @@ TIFF можно читать построчно, полосами или пли�
 | `arg1`, `arg2` | Входные координаты цветности u′ и v′. |
 | `arg3` | Режим квантования: SGILOGENCODE_NODITHER либо вариант с dithering. Метод возвращает упакованный индекс цветности. |
 
-- [`image\tiff\uv_encode`](../../docs/core_catalog/bindings/image.lm2#L77373)
+- [`image.tiff\uv_encode`](../../docs/core_catalog/bindings/image.lm2#L77373)
 
   **Форма вызова [`uv_encode`](../../docs/core_catalog/bindings/image.lm2#L77373):**
 
   ```lm2
-  image\tiff\libtiff\uv_encode(input_arg1 input_arg2 input_arg3)
+  image.tiff\libtiff\uv_encode(input_arg1 input_arg2 input_arg3)
   ```
 
   <a id="worked-capi_1d060f56690b4b9b"></a>
@@ -1150,7 +1150,7 @@ TIFF можно читать построчно, полосами или пли�
 
   ```lm2
   int:
-      observed := image\tiff\libtiff\uv_encode(inputDouble1 inputDouble2 inputInt3)
+      observed := image.tiff\libtiff\uv_encode(inputDouble1 inputDouble2 inputInt3)
       matches := observed = expected
   ```
 
@@ -1188,14 +1188,14 @@ TIFF можно читать построчно, полосами или пли�
 | `TIFFAccessTagMethods`/`TIFFGetTagList*`: `arg1`; `tag_index` | TIFF-файл; tag_index выбирает запись в списке дополнительных тегов. |
 | `opts`, `warn_about_unknown_tags` | Настройки открытия и включение предупреждений о неизвестных тегах. |
 
-- [`image\tiff\TIFFAccessTagMethods`](../../docs/core_catalog/bindings/image.lm2#L78806)
+- [`image.tiff\TIFFAccessTagMethods`](../../docs/core_catalog/bindings/image.lm2#L78806)
 
   * Это обеспечивает доступ для чтения/записи к TIFFTagMethods в structure TIFF * для кода приложения без предоставления доступа к частной * structure TIFF.
 
   **Форма вызова [`TIFFAccessTagMethods`](../../docs/core_catalog/bindings/image.lm2#L78806):**
 
   ```lm2
-  image\tiff\libtiff\TIFFAccessTagMethods(input_arg1)
+  image.tiff\libtiff\TIFFAccessTagMethods(input_arg1)
   ```
 
   **Реализация C:** [tif_extension.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_extension.c&lang=ru#line-58)
@@ -1208,12 +1208,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFFieldDataType`](../../docs/core_catalog/bindings/image.lm2#L79038)
+- [`image.tiff\TIFFFieldDataType`](../../docs/core_catalog/bindings/image.lm2#L79038)
 
   **Форма вызова [`TIFFFieldDataType`](../../docs/core_catalog/bindings/image.lm2#L79038):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFieldDataType(input_arg1)
+  image.tiff\libtiff\TIFFFieldDataType(input_arg1)
   ```
 
   **Реализация C:** [tif_dirinfo.c:959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=ru#line-959)
@@ -1226,12 +1226,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFFieldIsAnonymous`](../../docs/core_catalog/bindings/image.lm2#L79056)
+- [`image.tiff\TIFFFieldIsAnonymous`](../../docs/core_catalog/bindings/image.lm2#L79056)
 
   **Форма вызова [`TIFFFieldIsAnonymous`](../../docs/core_catalog/bindings/image.lm2#L79056):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFieldIsAnonymous(input_arg1)
+  image.tiff\libtiff\TIFFFieldIsAnonymous(input_arg1)
   ```
 
   **Реализация C:** [tif_dirinfo.c:967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=ru#line-967)
@@ -1244,12 +1244,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFFieldName`](../../docs/core_catalog/bindings/image.lm2#L79047)
+- [`image.tiff\TIFFFieldName`](../../docs/core_catalog/bindings/image.lm2#L79047)
 
   **Форма вызова [`TIFFFieldName`](../../docs/core_catalog/bindings/image.lm2#L79047):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFieldName(input_arg1)
+  image.tiff\libtiff\TIFFFieldName(input_arg1)
   ```
 
   **Реализация C:** [tif_dirinfo.c:957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=ru#line-957)
@@ -1262,12 +1262,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFFieldPassCount`](../../docs/core_catalog/bindings/image.lm2#L79061)
+- [`image.tiff\TIFFFieldPassCount`](../../docs/core_catalog/bindings/image.lm2#L79061)
 
   **Форма вызова [`TIFFFieldPassCount`](../../docs/core_catalog/bindings/image.lm2#L79061):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFieldPassCount(input_arg1)
+  image.tiff\libtiff\TIFFFieldPassCount(input_arg1)
   ```
 
   **Реализация C:** [tif_dirinfo.c:961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=ru#line-961)
@@ -1280,14 +1280,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFFieldSetGetCountSize`](../../docs/core_catalog/bindings/image.lm2#L79073)
+- [`image.tiff\TIFFFieldSetGetCountSize`](../../docs/core_catalog/bindings/image.lm2#L79073)
 
   Возвращает размер parameter count функций TIFFSetField() и TIFFGetField(), а также, если это необходимо: 0=none, 2=uint16_t, 4=uint32_t
 
   **Форма вызова [`TIFFFieldSetGetCountSize`](../../docs/core_catalog/bindings/image.lm2#L79073):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFieldSetGetCountSize(input_arg1)
+  image.tiff\libtiff\TIFFFieldSetGetCountSize(input_arg1)
   ```
 
   **Реализация C:** [tif_dirinfo.c:815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=ru#line-815)
@@ -1300,14 +1300,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFFieldSetGetSize`](../../docs/core_catalog/bindings/image.lm2#L79081)
+- [`image.tiff\TIFFFieldSetGetSize`](../../docs/core_catalog/bindings/image.lm2#L79081)
 
   Возвращает размер внутренней памяти TIFFSetGetFieldType в byte. TIFFSetField() и TIFFGetField() должны предоставить соответствующий parameter. Заменяет внутренние function _TIFFDataSize() и _TIFFSetGetFieldSize() на доступную теперь внешнюю function TIFFFieldSetGetSize().
 
   **Форма вызова [`TIFFFieldSetGetSize`](../../docs/core_catalog/bindings/image.lm2#L79081):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFieldSetGetSize(input_arg1)
+  image.tiff\libtiff\TIFFFieldSetGetSize(input_arg1)
   ```
 
   **Реализация C:** [tif_dirinfo.c:731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=ru#line-731)
@@ -1320,12 +1320,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFFieldTag`](../../docs/core_catalog/bindings/image.lm2#L79095)
+- [`image.tiff\TIFFFieldTag`](../../docs/core_catalog/bindings/image.lm2#L79095)
 
   **Форма вызова [`TIFFFieldTag`](../../docs/core_catalog/bindings/image.lm2#L79095):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFieldTag(input_arg1)
+  image.tiff\libtiff\TIFFFieldTag(input_arg1)
   ```
 
   **Реализация C:** [tif_dirinfo.c:955](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=ru#line-955)
@@ -1338,12 +1338,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFFieldWithName`](../../docs/core_catalog/bindings/image.lm2#L77660)
+- [`image.tiff\TIFFFieldWithName`](../../docs/core_catalog/bindings/image.lm2#L77660)
 
   **Форма вызова [`TIFFFieldWithName`](../../docs/core_catalog/bindings/image.lm2#L77660):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFieldWithName(input_arg1 input_arg2)
+  image.tiff\libtiff\TIFFFieldWithName(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [tif_dirinfo.c:944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=ru#line-944)
@@ -1356,12 +1356,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFFieldWithTag`](../../docs/core_catalog/bindings/image.lm2#L77956)
+- [`image.tiff\TIFFFieldWithTag`](../../docs/core_catalog/bindings/image.lm2#L77956)
 
   **Форма вызова [`TIFFFieldWithTag`](../../docs/core_catalog/bindings/image.lm2#L77956):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFieldWithTag(input_arg1 input_arg2)
+  image.tiff\libtiff\TIFFFieldWithTag(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [tif_dirinfo.c:933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=ru#line-933)
@@ -1374,12 +1374,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFFindField`](../../docs/core_catalog/bindings/image.lm2#L78061)
+- [`image.tiff\TIFFFindField`](../../docs/core_catalog/bindings/image.lm2#L78061)
 
   **Форма вызова [`TIFFFindField`](../../docs/core_catalog/bindings/image.lm2#L78061):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFindField(input_arg1 input_arg2 input_arg3)
+  image.tiff\libtiff\TIFFFindField(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [tif_dirinfo.c:881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=ru#line-881)
@@ -1392,7 +1392,7 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFGetField`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_2b008a5394fb44b1)
+- [`image.tiff\TIFFGetField`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_2b008a5394fb44b1)
 
   **Форма вызова `TIFFGetField`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -1406,7 +1406,7 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFGetFieldDefaulted`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_b4fcd502ccb905ce)
+- [`image.tiff\TIFFGetFieldDefaulted`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_b4fcd502ccb905ce)
 
   **Форма вызова `TIFFGetFieldDefaulted`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -1420,14 +1420,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFGetTagListCount`](../../docs/core_catalog/bindings/image.lm2#L78733)
+- [`image.tiff\TIFFGetTagListCount`](../../docs/core_catalog/bindings/image.lm2#L78733)
 
   * Материалы, связанные с обработкой тегов и созданием пользовательских тегов.
 
   **Форма вызова [`TIFFGetTagListCount`](../../docs/core_catalog/bindings/image.lm2#L78733):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetTagListCount(input_arg1)
+  image.tiff\libtiff\TIFFGetTagListCount(input_arg1)
   ```
 
   <a id="worked-capi_1b9d32b0a518e2f2"></a>
@@ -1437,7 +1437,7 @@ TIFF можно читать построчно, полосами или пли�
 
   ```lm2
   int:
-      measured := image\tiff\libtiff\TIFFGetTagListCount(inputTIFF1)
+      measured := image.tiff\libtiff\TIFFGetTagListCount(inputTIFF1)
       atLeast16 := measured >= 16
   ```
 
@@ -1462,12 +1462,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFGetTagListEntry`](../../docs/core_catalog/bindings/image.lm2#L77691)
+- [`image.tiff\TIFFGetTagListEntry`](../../docs/core_catalog/bindings/image.lm2#L77691)
 
   **Форма вызова [`TIFFGetTagListEntry`](../../docs/core_catalog/bindings/image.lm2#L77691):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetTagListEntry(input_arg1 input_tag_index)
+  image.tiff\libtiff\TIFFGetTagListEntry(input_arg1 input_tag_index)
   ```
 
   **Реализация C:** [tif_extension.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_extension.c&lang=ru#line-42)
@@ -1480,12 +1480,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFMergeFieldInfo`](../../docs/core_catalog/bindings/image.lm2#L77625)
+- [`image.tiff\TIFFMergeFieldInfo`](../../docs/core_catalog/bindings/image.lm2#L77625)
 
   **Форма вызова [`TIFFMergeFieldInfo`](../../docs/core_catalog/bindings/image.lm2#L77625):**
 
   ```lm2
-  image\tiff\libtiff\TIFFMergeFieldInfo(input_arg1 input_arg2 input_arg3)
+  image.tiff\libtiff\TIFFMergeFieldInfo(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [tif_dirinfo.c:1244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=ru#line-1244)
@@ -1498,14 +1498,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFOpenOptionsSetWarnAboutUnknownTags`](../../docs/core_catalog/bindings/image.lm2#L77508)
+- [`image.tiff\TIFFOpenOptionsSetWarnAboutUnknownTags`](../../docs/core_catalog/bindings/image.lm2#L77508)
 
   Должно ли выдаваться предупреждение при обнаружении неизвестного тега. По умолчанию — FALSE, поскольку libtiff 4.7.1.
 
   **Форма вызова [`TIFFOpenOptionsSetWarnAboutUnknownTags`](../../docs/core_catalog/bindings/image.lm2#L77508):**
 
   ```lm2
-  image\tiff\libtiff\TIFFOpenOptionsSetWarnAboutUnknownTags(input_opts input_warn_about_unknown_tags)
+  image.tiff\libtiff\TIFFOpenOptionsSetWarnAboutUnknownTags(input_opts input_warn_about_unknown_tags)
   ```
 
   **Реализация C:** [tif_open.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-115)
@@ -1518,7 +1518,7 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFSetField`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_ab3690704a5f8f8a)
+- [`image.tiff\TIFFSetField`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_ab3690704a5f8f8a)
 
   **Форма вызова `TIFFSetField`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -1532,12 +1532,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFSetTagExtender`](../../docs/core_catalog/bindings/image.lm2#L77230)
+- [`image.tiff\TIFFSetTagExtender`](../../docs/core_catalog/bindings/image.lm2#L77230)
 
   **Форма вызова [`TIFFSetTagExtender`](../../docs/core_catalog/bindings/image.lm2#L77230):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetTagExtender(input_arg1)
+  image.tiff\libtiff\TIFFSetTagExtender(input_arg1)
   ```
 
   **Реализация C:** [tif_dir.c:1716](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=ru#line-1716)
@@ -1550,14 +1550,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFUnsetField`](../../docs/core_catalog/bindings/image.lm2#L77945)
+- [`image.tiff\TIFFUnsetField`](../../docs/core_catalog/bindings/image.lm2#L77945)
 
   Очистите содержимое field во внутренней structure.
 
   **Форма вызова [`TIFFUnsetField`](../../docs/core_catalog/bindings/image.lm2#L77945):**
 
   ```lm2
-  image\tiff\libtiff\TIFFUnsetField(input_arg1 input_arg2)
+  image.tiff\libtiff\TIFFUnsetField(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [tif_dir.c:1181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=ru#line-1181)
@@ -1570,14 +1570,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFVGetField`](../../docs/core_catalog/bindings/image.lm2#L78393)
+- [`image.tiff\TIFFVGetField`](../../docs/core_catalog/bindings/image.lm2#L78393)
 
   Как TIFFGetField, но принимает список parameter с переменным числом аргументов. Эта процедура полезна для создания интерфейсов более высокого уровня поверх библиотеки.
 
   **Форма вызова [`TIFFVGetField`](../../docs/core_catalog/bindings/image.lm2#L78393):**
 
   ```lm2
-  image\tiff\libtiff\TIFFVGetField(input_tif input_tag input_ap)
+  image.tiff\libtiff\TIFFVGetField(input_tif input_tag input_ap)
   ```
 
   **Реализация C:** [tif_dir.c:1624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=ru#line-1624)
@@ -1590,14 +1590,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFVGetFieldDefaulted`](../../docs/core_catalog/bindings/image.lm2#L78401)
+- [`image.tiff\TIFFVGetFieldDefaulted`](../../docs/core_catalog/bindings/image.lm2#L78401)
 
   Аналогично TIFFGetField, но возвращает любое значение по умолчанию, если тег отсутствует в каталоге.
 
   **Форма вызова [`TIFFVGetFieldDefaulted`](../../docs/core_catalog/bindings/image.lm2#L78401):**
 
   ```lm2
-  image\tiff\libtiff\TIFFVGetFieldDefaulted(input_tif input_tag input_ap)
+  image.tiff\libtiff\TIFFVGetFieldDefaulted(input_tif input_tag input_ap)
   ```
 
   <details>
@@ -1617,14 +1617,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFVSetField`](../../docs/core_catalog/bindings/image.lm2#L78378)
+- [`image.tiff\TIFFVSetField`](../../docs/core_catalog/bindings/image.lm2#L78378)
 
   Подобно TIFFSetField, но принимает список parameter с переменным числом аргументов. Эта процедура полезна для создания интерфейсов более высокого уровня поверх библиотеки.
 
   **Форма вызова [`TIFFVSetField`](../../docs/core_catalog/bindings/image.lm2#L78378):**
 
   ```lm2
-  image\tiff\libtiff\TIFFVSetField(input_arg1 input_arg2 input_arg3)
+  image.tiff\libtiff\TIFFVSetField(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [tif_dir.c:1226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=ru#line-1226)
@@ -1637,12 +1637,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFFieldReadCount`](../../docs/core_catalog/bindings/image.lm2#L79066)
+- [`image.tiff\TIFFFieldReadCount`](../../docs/core_catalog/bindings/image.lm2#L79066)
 
   **Форма вызова [`TIFFFieldReadCount`](../../docs/core_catalog/bindings/image.lm2#L79066):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFieldReadCount(input_arg1)
+  image.tiff\libtiff\TIFFFieldReadCount(input_arg1)
   ```
 
   **Реализация C:** [tif_dirinfo.c:963](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=ru#line-963)
@@ -1655,12 +1655,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFFieldWriteCount`](../../docs/core_catalog/bindings/image.lm2#L79086)
+- [`image.tiff\TIFFFieldWriteCount`](../../docs/core_catalog/bindings/image.lm2#L79086)
 
   **Форма вызова [`TIFFFieldWriteCount`](../../docs/core_catalog/bindings/image.lm2#L79086):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFieldWriteCount(input_arg1)
+  image.tiff\libtiff\TIFFFieldWriteCount(input_arg1)
   ```
 
   **Реализация C:** [tif_dirinfo.c:965](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=ru#line-965)
@@ -1687,14 +1687,14 @@ TIFF можно читать построчно, полосами или пли�
 | `TIFFPrintDirectory`: `arg2`, `arg3` | Выходной поток и флаги состава печатаемой информации. |
 | `strile`, `pbErr` | Номер полосы/плитки для запроса её смещения и выходной признак ошибки. |
 
-- [`image\tiff\TIFFCheckpointDirectory`](../../docs/core_catalog/bindings/image.lm2#L78681)
+- [`image.tiff\TIFFCheckpointDirectory`](../../docs/core_catalog/bindings/image.lm2#L78681)
 
   Подобно TIFFWriteDirectory(), записывает каталог, но оставляет все structure данных в memory, чтобы их можно было записать снова. Это сделает частично записанный файл TIFF доступным для чтения до его успешного завершения/закрытия.
 
   **Форма вызова [`TIFFCheckpointDirectory`](../../docs/core_catalog/bindings/image.lm2#L78681):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCheckpointDirectory(input_arg1)
+  image.tiff\libtiff\TIFFCheckpointDirectory(input_arg1)
   ```
 
   **Реализация C:** [tif_dirwrite.c:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirwrite.c&lang=ru#line-292)
@@ -1707,12 +1707,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFCreateCustomDirectory`](../../docs/core_catalog/bindings/image.lm2#L77825)
+- [`image.tiff\TIFFCreateCustomDirectory`](../../docs/core_catalog/bindings/image.lm2#L77825)
 
   **Форма вызова [`TIFFCreateCustomDirectory`](../../docs/core_catalog/bindings/image.lm2#L77825):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCreateCustomDirectory(input_arg1 input_arg2)
+  image.tiff\libtiff\TIFFCreateCustomDirectory(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [tif_dir.c:1742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=ru#line-1742)
@@ -1725,14 +1725,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFCreateDirectory`](../../docs/core_catalog/bindings/image.lm2#L78687)
+- [`image.tiff\TIFFCreateDirectory`](../../docs/core_catalog/bindings/image.lm2#L78687)
 
   Настройка нового каталога. Должны ли мы автоматически вызывать TIFFWriteDirectory(), если текущий грязный?
 
   **Форма вызова [`TIFFCreateDirectory`](../../docs/core_catalog/bindings/image.lm2#L78687):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCreateDirectory(input_arg1)
+  image.tiff\libtiff\TIFFCreateDirectory(input_arg1)
   ```
 
   <details>
@@ -1752,12 +1752,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFCreateEXIFDirectory`](../../docs/core_catalog/bindings/image.lm2#L78692)
+- [`image.tiff\TIFFCreateEXIFDirectory`](../../docs/core_catalog/bindings/image.lm2#L78692)
 
   **Форма вызова [`TIFFCreateEXIFDirectory`](../../docs/core_catalog/bindings/image.lm2#L78692):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCreateEXIFDirectory(input_arg1)
+  image.tiff\libtiff\TIFFCreateEXIFDirectory(input_arg1)
   ```
 
   **Реализация C:** [tif_dir.c:1767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=ru#line-1767)
@@ -1770,14 +1770,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFCreateGPSDirectory`](../../docs/core_catalog/bindings/image.lm2#L78698)
+- [`image.tiff\TIFFCreateGPSDirectory`](../../docs/core_catalog/bindings/image.lm2#L78698)
 
   Создает каталог EXIF GPS custom.
 
   **Форма вызова [`TIFFCreateGPSDirectory`](../../docs/core_catalog/bindings/image.lm2#L78698):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCreateGPSDirectory(input_arg1)
+  image.tiff\libtiff\TIFFCreateGPSDirectory(input_arg1)
   ```
 
   **Реализация C:** [tif_dir.c:1777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=ru#line-1777)
@@ -1790,14 +1790,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFCurrentDirOffset`](../../docs/core_catalog/bindings/image.lm2#L78870)
+- [`image.tiff\TIFFCurrentDirOffset`](../../docs/core_catalog/bindings/image.lm2#L78870)
 
   Возвращает offset файла текущего каталога.
 
   **Форма вызова [`TIFFCurrentDirOffset`](../../docs/core_catalog/bindings/image.lm2#L78870):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCurrentDirOffset(input_arg1)
+  image.tiff\libtiff\TIFFCurrentDirOffset(input_arg1)
   ```
 
   **Реализация C:** [tif_dir.c:2260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=ru#line-2260)
@@ -1810,14 +1810,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFCurrentDirectory`](../../docs/core_catalog/bindings/image.lm2#L78816)
+- [`image.tiff\TIFFCurrentDirectory`](../../docs/core_catalog/bindings/image.lm2#L78816)
 
   Возвращает index текущего каталога.
 
   **Форма вызова [`TIFFCurrentDirectory`](../../docs/core_catalog/bindings/image.lm2#L78816):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCurrentDirectory(input_arg1)
+  image.tiff\libtiff\TIFFCurrentDirectory(input_arg1)
   ```
 
   **Реализация C:** [tif_open.c:876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-876)
@@ -1830,14 +1830,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFFreeDirectory`](../../docs/core_catalog/bindings/image.lm2#L78879)
+- [`image.tiff\TIFFFreeDirectory`](../../docs/core_catalog/bindings/image.lm2#L78879)
 
   Освободите storage, связанное с каталогом.
 
   **Форма вызова [`TIFFFreeDirectory`](../../docs/core_catalog/bindings/image.lm2#L78879):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFreeDirectory(input_arg1)
+  image.tiff\libtiff\TIFFFreeDirectory(input_arg1)
   ```
 
   **Реализация C:** [tif_dir.c:1659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=ru#line-1659)
@@ -1850,14 +1850,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFGetStrileOffset`](../../docs/core_catalog/bindings/image.lm2#L78024)
+- [`image.tiff\TIFFGetStrileOffset`](../../docs/core_catalog/bindings/image.lm2#L78024)
 
   Возвращает значение array TileOffsets/StripOffsets для указанного тайла/полосы.
 
   **Форма вызова [`TIFFGetStrileOffset`](../../docs/core_catalog/bindings/image.lm2#L78024):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetStrileOffset(input_tif input_strile)
+  image.tiff\libtiff\TIFFGetStrileOffset(input_tif input_strile)
   ```
 
   <a id="worked-capi_7875a8ce1a075a56"></a>
@@ -1866,7 +1866,7 @@ TIFF можно читать построчно, полосами или пли�
   Сверим ответ `TIFFGetStrileOffset` с контрольным значением `expected` того же типа.
 
   ```lm2
-  observed :uint64_t image\tiff\libtiff\TIFFGetStrileOffset(tif strile)
+  observed :uint64_t image.tiff\libtiff\TIFFGetStrileOffset(tif strile)
   matches :int (observed = expected)
   ```
 
@@ -1882,14 +1882,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFGetStrileOffsetWithErr`](../../docs/core_catalog/bindings/image.lm2#L78211)
+- [`image.tiff\TIFFGetStrileOffsetWithErr`](../../docs/core_catalog/bindings/image.lm2#L78211)
 
   Возвращает значение array TileOffsets/StripOffsets для указанного тайла/полосы.
 
   **Форма вызова [`TIFFGetStrileOffsetWithErr`](../../docs/core_catalog/bindings/image.lm2#L78211):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetStrileOffsetWithErr(input_tif input_strile input_pbErr)
+  image.tiff\libtiff\TIFFGetStrileOffsetWithErr(input_tif input_strile input_pbErr)
   ```
 
   **Реализация C:** [tif_dirread.c:8514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirread.c&lang=ru#line-8514)
@@ -1902,14 +1902,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFLastDirectory`](../../docs/core_catalog/bindings/image.lm2#L78775)
+- [`image.tiff\TIFFLastDirectory`](../../docs/core_catalog/bindings/image.lm2#L78775)
 
   Возвращает указание того, находимся ли мы в последнем каталоге файла.
 
   **Форма вызова [`TIFFLastDirectory`](../../docs/core_catalog/bindings/image.lm2#L78775):**
 
   ```lm2
-  image\tiff\libtiff\TIFFLastDirectory(input_arg1)
+  image.tiff\libtiff\TIFFLastDirectory(input_arg1)
   ```
 
   **Реализация C:** [tif_dir.c:2266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=ru#line-2266)
@@ -1922,14 +1922,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFPrintDirectory`](../../docs/core_catalog/bindings/image.lm2#L77721)
+- [`image.tiff\TIFFPrintDirectory`](../../docs/core_catalog/bindings/image.lm2#L77721)
 
   Распечатайте содержимое текущего каталога в указанный файловый stream stdio.
 
   **Форма вызова [`TIFFPrintDirectory`](../../docs/core_catalog/bindings/image.lm2#L77721):**
 
   ```lm2
-  image\tiff\libtiff\TIFFPrintDirectory(input_arg1 input_arg2 input_arg3)
+  image.tiff\libtiff\TIFFPrintDirectory(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [tif_print.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_print.c&lang=ru#line-248)
@@ -1942,14 +1942,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFSetDirectory`](../../docs/core_catalog/bindings/image.lm2#L77864)
+- [`image.tiff\TIFFSetDirectory`](../../docs/core_catalog/bindings/image.lm2#L77864)
 
   Установите n-й каталог в качестве текущего каталога. NB: Номера каталогов начинаются с 0.
 
   **Форма вызова [`TIFFSetDirectory`](../../docs/core_catalog/bindings/image.lm2#L77864):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetDirectory(input_arg1 input_arg2)
+  image.tiff\libtiff\TIFFSetDirectory(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [tif_dir.c:2094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=ru#line-2094)
@@ -1962,14 +1962,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFSetSubDirectory`](../../docs/core_catalog/bindings/image.lm2#L78415)
+- [`image.tiff\TIFFSetSubDirectory`](../../docs/core_catalog/bindings/image.lm2#L78415)
 
   Установите текущий каталог как каталог, расположенный по указанному offset файла. Этот интерфейс используется в основном для доступа к каталогам, связанным с тегом SubIFD (например, миниатюрам изображений).
 
   **Форма вызова [`TIFFSetSubDirectory`](../../docs/core_catalog/bindings/image.lm2#L78415):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetSubDirectory(input_arg1 input_arg2)
+  image.tiff\libtiff\TIFFSetSubDirectory(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [tif_dir.c:2190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=ru#line-2190)
@@ -1982,14 +1982,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFUnlinkDirectory`](../../docs/core_catalog/bindings/image.lm2#L77872)
+- [`image.tiff\TIFFUnlinkDirectory`](../../docs/core_catalog/bindings/image.lm2#L77872)
 
   Отсоедините указанный каталог от цепочки каталогов. Примечание. Первый каталог начинается с номера dirn=1. Это отличается от TIFFSetDirectory(), где первый каталог начинается с нуля.
 
   **Форма вызова [`TIFFUnlinkDirectory`](../../docs/core_catalog/bindings/image.lm2#L77872):**
 
   ```lm2
-  image\tiff\libtiff\TIFFUnlinkDirectory(input_arg1 input_arg2)
+  image.tiff\libtiff\TIFFUnlinkDirectory(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [tif_dir.c:2274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=ru#line-2274)
@@ -2012,14 +2012,14 @@ TIFF можно читать построчно, полосами или пли�
 | `tif`; `arg1` у одноаргументных TIFF-методов | Открытый TIFF-файл и его текущий каталог изображения. |
 | `strile`, `pbErr` | Номер полосы/плитки и выходной признак ошибки при чтении её размера. Методы Defer/Force управляют моментом записи таблиц для данного TIFF. |
 
-- [`image\tiff\TIFFDeferStrileArrayWriting`](../../docs/core_catalog/bindings/image.lm2#L78707)
+- [`image.tiff\TIFFDeferStrileArrayWriting`](../../docs/core_catalog/bindings/image.lm2#L78707)
 
   Это расширенная function записи, которую необходимо использовать в определенной последовательности и обычно вместе с TIFFForceStrileArrayWriting(), чтобы добиться желаемого эффекта. Его цель — изменить расположение array [Strip/Tile][Offsets/ByteCounts] в файле. Точнее, при вызове TIFFWriteCheck() записи тегов для этих array будут записаны с type = count = offset = 0 в качестве временного значения.
 
   **Форма вызова [`TIFFDeferStrileArrayWriting`](../../docs/core_catalog/bindings/image.lm2#L78707):**
 
   ```lm2
-  image\tiff\libtiff\TIFFDeferStrileArrayWriting(input_arg1)
+  image.tiff\libtiff\TIFFDeferStrileArrayWriting(input_arg1)
   ```
 
   <details>
@@ -2044,14 +2044,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFForceStrileArrayWriting`](../../docs/core_catalog/bindings/image.lm2#L78721)
+- [`image.tiff\TIFFForceStrileArrayWriting`](../../docs/core_catalog/bindings/image.lm2#L78721)
 
   Это расширенная function записи, которую необходимо использовать в определенной последовательности и вместе с TIFFDeferStrileArrayWriting(), чтобы добиться желаемого эффекта. Его цель — принудительно записать array [Strip/Tile][Offsets/ByteCounts] в конец файла, когда они еще не были перезаписаны.
 
   **Форма вызова [`TIFFForceStrileArrayWriting`](../../docs/core_catalog/bindings/image.lm2#L78721):**
 
   ```lm2
-  image\tiff\libtiff\TIFFForceStrileArrayWriting(input_arg1)
+  image.tiff\libtiff\TIFFForceStrileArrayWriting(input_arg1)
   ```
 
   <details>
@@ -2074,14 +2074,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFGetStrileByteCount`](../../docs/core_catalog/bindings/image.lm2#L78017)
+- [`image.tiff\TIFFGetStrileByteCount`](../../docs/core_catalog/bindings/image.lm2#L78017)
 
   Возвращает значение array TileByteCounts/StripByteCounts для указанного тайла/строки.
 
   **Форма вызова [`TIFFGetStrileByteCount`](../../docs/core_catalog/bindings/image.lm2#L78017):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetStrileByteCount(input_tif input_strile)
+  image.tiff\libtiff\TIFFGetStrileByteCount(input_tif input_strile)
   ```
 
   <a id="worked-capi_415a7315472816f7"></a>
@@ -2090,7 +2090,7 @@ TIFF можно читать построчно, полосами или пли�
   Сравним результат `TIFFGetStrileByteCount` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :uint64_t image\tiff\libtiff\TIFFGetStrileByteCount(tif strile)
+  measured :uint64_t image.tiff\libtiff\TIFFGetStrileByteCount(tif strile)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -2106,14 +2106,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFGetStrileByteCountWithErr`](../../docs/core_catalog/bindings/image.lm2#L78203)
+- [`image.tiff\TIFFGetStrileByteCountWithErr`](../../docs/core_catalog/bindings/image.lm2#L78203)
 
   Возвращает значение array TileByteCounts/StripByteCounts для указанного тайла/строки.
 
   **Форма вызова [`TIFFGetStrileByteCountWithErr`](../../docs/core_catalog/bindings/image.lm2#L78203):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetStrileByteCountWithErr(input_tif input_strile input_pbErr)
+  image.tiff\libtiff\TIFFGetStrileByteCountWithErr(input_tif input_strile input_pbErr)
   ```
 
   **Реализация C:** [tif_dirread.c:8531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirread.c&lang=ru#line-8531)
@@ -2141,14 +2141,14 @@ TIFF можно читать построчно, полосами или пли�
 | `TIFFDefaultTileSize`: `arg2`, `arg3` | Изменяемые ширина и высота плитки: метод приводит предложенные размеры к подходящим значениям. |
 | `request`, `nrows`, `strip` | Желаемый размер полосы в строках, число строк для расчёта объёма либо номер уже записанной полосы. Методы Size возвращают требуемое число байтов. |
 
-- [`image\tiff\TIFFCheckTile`](../../docs/core_catalog/bindings/image.lm2#L78346)
+- [`image.tiff\TIFFCheckTile`](../../docs/core_catalog/bindings/image.lm2#L78346)
 
   Проверьте координату (x,y,z,s) по границам изображения.
 
   **Форма вызова [`TIFFCheckTile`](../../docs/core_catalog/bindings/image.lm2#L78346):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCheckTile(input_tif input_x input_y input_z input_s)
+  image.tiff\libtiff\TIFFCheckTile(input_tif input_x input_y input_z input_s)
   ```
 
   **Реализация C:** [tif_tile.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=ru#line-109)
@@ -2161,14 +2161,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFComputeStrip`](../../docs/core_catalog/bindings/image.lm2#L78259)
+- [`image.tiff\TIFFComputeStrip`](../../docs/core_catalog/bindings/image.lm2#L78259)
 
   Вычислите, в какой полосе находится значение (строка, выборка).
 
   **Форма вызова [`TIFFComputeStrip`](../../docs/core_catalog/bindings/image.lm2#L78259):**
 
   ```lm2
-  image\tiff\libtiff\TIFFComputeStrip(input_arg1 input_arg2 input_arg3)
+  image.tiff\libtiff\TIFFComputeStrip(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [tif_strip.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=ru#line-35)
@@ -2181,14 +2181,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFComputeTile`](../../docs/core_catalog/bindings/image.lm2#L78362)
+- [`image.tiff\TIFFComputeTile`](../../docs/core_catalog/bindings/image.lm2#L78362)
 
   Вычислите, в какой плитке находится значение (x,y,z,s).
 
   **Форма вызова [`TIFFComputeTile`](../../docs/core_catalog/bindings/image.lm2#L78362):**
 
   ```lm2
-  image\tiff\libtiff\TIFFComputeTile(input_tif input_x input_y input_z input_s)
+  image.tiff\libtiff\TIFFComputeTile(input_tif input_x input_y input_z input_s)
   ```
 
   **Реализация C:** [tif_tile.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=ru#line-35)
@@ -2201,14 +2201,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFCurrentRow`](../../docs/core_catalog/bindings/image.lm2#L78842)
+- [`image.tiff\TIFFCurrentRow`](../../docs/core_catalog/bindings/image.lm2#L78842)
 
   Возвращает текущую строку, читаемую/записываемую.
 
   **Форма вызова [`TIFFCurrentRow`](../../docs/core_catalog/bindings/image.lm2#L78842):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCurrentRow(input_arg1)
+  image.tiff\libtiff\TIFFCurrentRow(input_arg1)
   ```
 
   **Реализация C:** [tif_open.c:871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-871)
@@ -2221,14 +2221,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFCurrentStrip`](../../docs/core_catalog/bindings/image.lm2#L78848)
+- [`image.tiff\TIFFCurrentStrip`](../../docs/core_catalog/bindings/image.lm2#L78848)
 
   Возвратная токовая полоса.
 
   **Форма вызова [`TIFFCurrentStrip`](../../docs/core_catalog/bindings/image.lm2#L78848):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCurrentStrip(input_arg1)
+  image.tiff\libtiff\TIFFCurrentStrip(input_arg1)
   ```
 
   **Реализация C:** [tif_open.c:881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-881)
@@ -2241,14 +2241,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFCurrentTile`](../../docs/core_catalog/bindings/image.lm2#L78941)
+- [`image.tiff\TIFFCurrentTile`](../../docs/core_catalog/bindings/image.lm2#L78941)
 
   Вернуть текущую плитку.
 
   **Форма вызова [`TIFFCurrentTile`](../../docs/core_catalog/bindings/image.lm2#L78941):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCurrentTile(input_tif)
+  image.tiff\libtiff\TIFFCurrentTile(input_tif)
   ```
 
   **Реализация C:** [tif_open.c:886](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-886)
@@ -2261,14 +2261,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFDefaultStripSize`](../../docs/core_catalog/bindings/image.lm2#L78005)
+- [`image.tiff\TIFFDefaultStripSize`](../../docs/core_catalog/bindings/image.lm2#L78005)
 
   Вычислите размер полосы по умолчанию на основе характеристик изображения и запрошенного значения. Если запрос <1, то размер полосы выбираем согласно определенной эвристике.
 
   **Форма вызова [`TIFFDefaultStripSize`](../../docs/core_catalog/bindings/image.lm2#L78005):**
 
   ```lm2
-  image\tiff\libtiff\TIFFDefaultStripSize(input_tif input_request)
+  image.tiff\libtiff\TIFFDefaultStripSize(input_tif input_request)
   ```
 
   **Реализация C:** [tif_strip.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=ru#line-252)
@@ -2281,14 +2281,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFDefaultTileSize`](../../docs/core_catalog/bindings/image.lm2#L77839)
+- [`image.tiff\TIFFDefaultTileSize`](../../docs/core_catalog/bindings/image.lm2#L77839)
 
   Вычислите размер плитки по умолчанию на основе характеристик изображения и запрошенного значения. Если запрос <1, то мы выбираем размер согласно определенной эвристике.
 
   **Форма вызова [`TIFFDefaultTileSize`](../../docs/core_catalog/bindings/image.lm2#L77839):**
 
   ```lm2
-  image\tiff\libtiff\TIFFDefaultTileSize(input_arg1 input_arg2 input_arg3)
+  image.tiff\libtiff\TIFFDefaultTileSize(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [tif_tile.c:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=ru#line-260)
@@ -2301,14 +2301,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFGetSizeProc`](../../docs/core_catalog/bindings/image.lm2#L78649)
+- [`image.tiff\TIFFGetSizeProc`](../../docs/core_catalog/bindings/image.lm2#L78649)
 
   Возвращает pointer на method запроса размера файла.
 
   **Форма вызова [`TIFFGetSizeProc`](../../docs/core_catalog/bindings/image.lm2#L78649):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetSizeProc(input_arg1)
+  image.tiff\libtiff\TIFFGetSizeProc(input_arg1)
   ```
 
   **Реализация C:** [tif_open.c:939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-939)
@@ -2321,14 +2321,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFNumberOfDirectories`](../../docs/core_catalog/bindings/image.lm2#L78822)
+- [`image.tiff\TIFFNumberOfDirectories`](../../docs/core_catalog/bindings/image.lm2#L78822)
 
   Подсчитайте количество каталогов в файле.
 
   **Форма вызова [`TIFFNumberOfDirectories`](../../docs/core_catalog/bindings/image.lm2#L78822):**
 
   ```lm2
-  image\tiff\libtiff\TIFFNumberOfDirectories(input_arg1)
+  image.tiff\libtiff\TIFFNumberOfDirectories(input_arg1)
   ```
 
   **Реализация C:** [tif_dir.c:2069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=ru#line-2069)
@@ -2341,14 +2341,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFNumberOfStrips`](../../docs/core_catalog/bindings/image.lm2#L78854)
+- [`image.tiff\TIFFNumberOfStrips`](../../docs/core_catalog/bindings/image.lm2#L78854)
 
   Вычислите, сколько полосок в изображении.
 
   **Форма вызова [`TIFFNumberOfStrips`](../../docs/core_catalog/bindings/image.lm2#L78854):**
 
   ```lm2
-  image\tiff\libtiff\TIFFNumberOfStrips(input_arg1)
+  image.tiff\libtiff\TIFFNumberOfStrips(input_arg1)
   ```
 
   **Реализация C:** [tif_strip.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=ru#line-76)
@@ -2361,14 +2361,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFNumberOfTiles`](../../docs/core_catalog/bindings/image.lm2#L78860)
+- [`image.tiff\TIFFNumberOfTiles`](../../docs/core_catalog/bindings/image.lm2#L78860)
 
   Вычислите, сколько плиток в изображении.
 
   **Форма вызова [`TIFFNumberOfTiles`](../../docs/core_catalog/bindings/image.lm2#L78860):**
 
   ```lm2
-  image\tiff\libtiff\TIFFNumberOfTiles(input_arg1)
+  image.tiff\libtiff\TIFFNumberOfTiles(input_arg1)
   ```
 
   **Реализация C:** [tif_tile.c:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=ru#line-146)
@@ -2381,12 +2381,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFRawStripSize`](../../docs/core_catalog/bindings/image.lm2#L78035)
+- [`image.tiff\TIFFRawStripSize`](../../docs/core_catalog/bindings/image.lm2#L78035)
 
   **Форма вызова [`TIFFRawStripSize`](../../docs/core_catalog/bindings/image.lm2#L78035):**
 
   ```lm2
-  image\tiff\libtiff\TIFFRawStripSize(input_tif input_strip)
+  image.tiff\libtiff\TIFFRawStripSize(input_tif input_strip)
   ```
 
   **Реализация C:** [tif_strip.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=ru#line-202)
@@ -2399,14 +2399,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFRawStripSize64`](../../docs/core_catalog/bindings/image.lm2#L78047)
+- [`image.tiff\TIFFRawStripSize64`](../../docs/core_catalog/bindings/image.lm2#L78047)
 
   Вычислите # byte в необработанной полосе.
 
   **Форма вызова [`TIFFRawStripSize64`](../../docs/core_catalog/bindings/image.lm2#L78047):**
 
   ```lm2
-  image\tiff\libtiff\TIFFRawStripSize64(input_tif input_strip)
+  image.tiff\libtiff\TIFFRawStripSize64(input_tif input_strip)
   ```
 
   **Реализация C:** [tif_strip.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=ru#line-187)
@@ -2419,12 +2419,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFScanlineSize`](../../docs/core_catalog/bindings/image.lm2#L78916)
+- [`image.tiff\TIFFScanlineSize`](../../docs/core_catalog/bindings/image.lm2#L78916)
 
   **Форма вызова [`TIFFScanlineSize`](../../docs/core_catalog/bindings/image.lm2#L78916):**
 
   ```lm2
-  image\tiff\libtiff\TIFFScanlineSize(input_tif)
+  image.tiff\libtiff\TIFFScanlineSize(input_tif)
   ```
 
   **Реализация C:** [tif_strip.c:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=ru#line-377)
@@ -2437,14 +2437,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFScanlineSize64`](../../docs/core_catalog/bindings/image.lm2#L78966)
+- [`image.tiff\TIFFScanlineSize64`](../../docs/core_catalog/bindings/image.lm2#L78966)
 
   Возвращает количество byte для чтения/записи при вызове одной из процедур ввода-вывода, ориентированных на строку сканирования. Обратите внимание, что это число может быть 1/выборок на пиксель, если данные хранятся в виде отдельных плоскостей. ScanlineSize в случае YCbCrSubsampling определяется как размер полосы, разделенный на высоту полосы, т. е. размер пакета вертикальных строк подвыборки, разделенный на вертикальную подвыборку. Таким образом, это должно иметь смысл при умножении на кратное значение вертикальной подвыборки.
 
   **Форма вызова [`TIFFScanlineSize64`](../../docs/core_catalog/bindings/image.lm2#L78966):**
 
   ```lm2
-  image\tiff\libtiff\TIFFScanlineSize64(input_tif)
+  image.tiff\libtiff\TIFFScanlineSize64(input_tif)
   ```
 
   **Реализация C:** [tif_strip.c:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=ru#line-291)
@@ -2457,12 +2457,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFSetupStrips`](../../docs/core_catalog/bindings/image.lm2#L78788)
+- [`image.tiff\TIFFSetupStrips`](../../docs/core_catalog/bindings/image.lm2#L78788)
 
   **Форма вызова [`TIFFSetupStrips`](../../docs/core_catalog/bindings/image.lm2#L78788):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetupStrips(input_arg1)
+  image.tiff\libtiff\TIFFSetupStrips(input_arg1)
   ```
 
   **Реализация C:** [tif_write.c:587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=ru#line-587)
@@ -2475,12 +2475,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFStripSize`](../../docs/core_catalog/bindings/image.lm2#L78921)
+- [`image.tiff\TIFFStripSize`](../../docs/core_catalog/bindings/image.lm2#L78921)
 
   **Форма вызова [`TIFFStripSize`](../../docs/core_catalog/bindings/image.lm2#L78921):**
 
   ```lm2
-  image\tiff\libtiff\TIFFStripSize(input_tif)
+  image.tiff\libtiff\TIFFStripSize(input_tif)
   ```
 
   **Реализация C:** [tif_strip.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=ru#line-238)
@@ -2493,14 +2493,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFStripSize64`](../../docs/core_catalog/bindings/image.lm2#L78972)
+- [`image.tiff\TIFFStripSize64`](../../docs/core_catalog/bindings/image.lm2#L78972)
 
   Вычислите # byte в полосе (выровненной по строкам).
 
   **Форма вызова [`TIFFStripSize64`](../../docs/core_catalog/bindings/image.lm2#L78972):**
 
   ```lm2
-  image\tiff\libtiff\TIFFStripSize64(input_tif)
+  image.tiff\libtiff\TIFFStripSize64(input_tif)
   ```
 
   <details>
@@ -2520,12 +2520,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFTileRowSize`](../../docs/core_catalog/bindings/image.lm2#L78926)
+- [`image.tiff\TIFFTileRowSize`](../../docs/core_catalog/bindings/image.lm2#L78926)
 
   **Форма вызова [`TIFFTileRowSize`](../../docs/core_catalog/bindings/image.lm2#L78926):**
 
   ```lm2
-  image\tiff\libtiff\TIFFTileRowSize(input_tif)
+  image.tiff\libtiff\TIFFTileRowSize(input_tif)
   ```
 
   **Реализация C:** [tif_tile.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=ru#line-215)
@@ -2538,14 +2538,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFTileRowSize64`](../../docs/core_catalog/bindings/image.lm2#L78978)
+- [`image.tiff\TIFFTileRowSize64`](../../docs/core_catalog/bindings/image.lm2#L78978)
 
   Вычислите # byte в каждой строке плитки.
 
   **Форма вызова [`TIFFTileRowSize64`](../../docs/core_catalog/bindings/image.lm2#L78978):**
 
   ```lm2
-  image\tiff\libtiff\TIFFTileRowSize64(input_tif)
+  image.tiff\libtiff\TIFFTileRowSize64(input_tif)
   ```
 
   **Реализация C:** [tif_tile.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=ru#line-178)
@@ -2558,12 +2558,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFTileSize`](../../docs/core_catalog/bindings/image.lm2#L78931)
+- [`image.tiff\TIFFTileSize`](../../docs/core_catalog/bindings/image.lm2#L78931)
 
   **Форма вызова [`TIFFTileSize`](../../docs/core_catalog/bindings/image.lm2#L78931):**
 
   ```lm2
-  image\tiff\libtiff\TIFFTileSize(input_tif)
+  image.tiff\libtiff\TIFFTileSize(input_tif)
   ```
 
   **Реализация C:** [tif_tile.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=ru#line-246)
@@ -2576,14 +2576,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFTileSize64`](../../docs/core_catalog/bindings/image.lm2#L78984)
+- [`image.tiff\TIFFTileSize64`](../../docs/core_catalog/bindings/image.lm2#L78984)
 
   Вычислите # byte в плитке, выровненной по строкам.
 
   **Форма вызова [`TIFFTileSize64`](../../docs/core_catalog/bindings/image.lm2#L78984):**
 
   ```lm2
-  image\tiff\libtiff\TIFFTileSize64(input_tif)
+  image.tiff\libtiff\TIFFTileSize64(input_tif)
   ```
 
   <a id="worked-capi_1f5dab2d7c1602eb"></a>
@@ -2592,7 +2592,7 @@ TIFF можно читать построчно, полосами или пли�
   Сравним результат `TIFFTileSize64` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :uint64_t image\tiff\libtiff\TIFFTileSize64(tif)
+  measured :uint64_t image.tiff\libtiff\TIFFTileSize64(tif)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -2608,12 +2608,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFVStripSize`](../../docs/core_catalog/bindings/image.lm2#L77967)
+- [`image.tiff\TIFFVStripSize`](../../docs/core_catalog/bindings/image.lm2#L77967)
 
   **Форма вызова [`TIFFVStripSize`](../../docs/core_catalog/bindings/image.lm2#L77967):**
 
   ```lm2
-  image\tiff\libtiff\TIFFVStripSize(input_tif input_nrows)
+  image.tiff\libtiff\TIFFVStripSize(input_tif input_nrows)
   ```
 
   **Реализация C:** [tif_strip.c:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=ru#line-176)
@@ -2626,14 +2626,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFVStripSize64`](../../docs/core_catalog/bindings/image.lm2#L77985)
+- [`image.tiff\TIFFVStripSize64`](../../docs/core_catalog/bindings/image.lm2#L77985)
 
   Вычислите # byte в полосе переменной высоты с выравниванием по строкам.
 
   **Форма вызова [`TIFFVStripSize64`](../../docs/core_catalog/bindings/image.lm2#L77985):**
 
   ```lm2
-  image\tiff\libtiff\TIFFVStripSize64(input_tif input_nrows)
+  image.tiff\libtiff\TIFFVStripSize64(input_tif input_nrows)
   ```
 
   **Реализация C:** [tif_strip.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=ru#line-171)
@@ -2646,12 +2646,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFVTileSize`](../../docs/core_catalog/bindings/image.lm2#L77973)
+- [`image.tiff\TIFFVTileSize`](../../docs/core_catalog/bindings/image.lm2#L77973)
 
   **Форма вызова [`TIFFVTileSize`](../../docs/core_catalog/bindings/image.lm2#L77973):**
 
   ```lm2
-  image\tiff\libtiff\TIFFVTileSize(input_tif input_nrows)
+  image.tiff\libtiff\TIFFVTileSize(input_tif input_nrows)
   ```
 
   **Реализация C:** [tif_tile.c:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=ru#line-231)
@@ -2664,14 +2664,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFVTileSize64`](../../docs/core_catalog/bindings/image.lm2#L77992)
+- [`image.tiff\TIFFVTileSize64`](../../docs/core_catalog/bindings/image.lm2#L77992)
 
   Вычислите # byte в плитке переменной длины с выравниванием по строкам.
 
   **Форма вызова [`TIFFVTileSize64`](../../docs/core_catalog/bindings/image.lm2#L77992):**
 
   ```lm2
-  image\tiff\libtiff\TIFFVTileSize64(input_tif input_nrows)
+  image.tiff\libtiff\TIFFVTileSize64(input_tif input_nrows)
   ```
 
   **Реализация C:** [tif_tile.c:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=ru#line-226)
@@ -2705,14 +2705,14 @@ TIFF можно читать построчно, полосами или пли�
 | `LogL10fromY`/`LogL16fromY`: `arg1`, `arg2`; `LogL*toY`: `arg1` | FromY принимает яркость Y и режим quantization/dithering; ToY принимает упакованное LogL-значение и возвращает яркость. |
 | `LogLuv*fromXYZ`: `arg1`, `arg2`; `LogLuv*toXYZ`: `arg1`, `arg2` | FromXYZ принимает массив XYZ и режим quantization/dithering, возвращая упакованный цвет. ToXYZ принимает упакованный цвет и записывает выходной массив XYZ. |
 
-- [`image\tiff\TIFFCIELabToRGBInit`](../../docs/core_catalog/bindings/image.lm2#L77452)
+- [`image.tiff\TIFFCIELabToRGBInit`](../../docs/core_catalog/bindings/image.lm2#L77452)
 
   Выделите structure состояний преобразования и создайте таблицы look_up для преобразований Yr,Yb,Yg <=> r,g,b.
 
   **Форма вызова [`TIFFCIELabToRGBInit`](../../docs/core_catalog/bindings/image.lm2#L77452):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCIELabToRGBInit(input_arg1 input_arg2 input_arg3)
+  image.tiff\libtiff\TIFFCIELabToRGBInit(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [tif_color.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_color.c&lang=ru#line-135)
@@ -2725,14 +2725,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFCIELabToXYZ`](../../docs/core_catalog/bindings/image.lm2#L77471)
+- [`image.tiff\TIFFCIELabToXYZ`](../../docs/core_catalog/bindings/image.lm2#L77471)
 
   Преобразование значения цвета из пространства CIE L*a*b* 1976 в CIE XYZ..
 
   **Форма вызова [`TIFFCIELabToXYZ`](../../docs/core_catalog/bindings/image.lm2#L77471):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCIELabToXYZ(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
+  image.tiff\libtiff\TIFFCIELabToXYZ(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
   ```
 
   **Реализация C:** [tif_color.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_color.c&lang=ru#line-43)
@@ -2745,12 +2745,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFRGBAImageBegin`](../../docs/core_catalog/bindings/image.lm2#L77552)
+- [`image.tiff\TIFFRGBAImageBegin`](../../docs/core_catalog/bindings/image.lm2#L77552)
 
   **Форма вызова [`TIFFRGBAImageBegin`](../../docs/core_catalog/bindings/image.lm2#L77552):**
 
   ```lm2
-  image\tiff\libtiff\TIFFRGBAImageBegin(input_arg1 input_arg2 input_arg3 input_arg4)
+  image.tiff\libtiff\TIFFRGBAImageBegin(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация C:** [tif_getimage.c:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=ru#line-311)
@@ -2763,12 +2763,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFRGBAImageEnd`](../../docs/core_catalog/bindings/image.lm2#L79028)
+- [`image.tiff\TIFFRGBAImageEnd`](../../docs/core_catalog/bindings/image.lm2#L79028)
 
   **Форма вызова [`TIFFRGBAImageEnd`](../../docs/core_catalog/bindings/image.lm2#L79028):**
 
   ```lm2
-  image\tiff\libtiff\TIFFRGBAImageEnd(input_arg1)
+  image.tiff\libtiff\TIFFRGBAImageEnd(input_arg1)
   ```
 
   **Реализация C:** [tif_getimage.c:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=ru#line-254)
@@ -2781,12 +2781,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFRGBAImageGet`](../../docs/core_catalog/bindings/image.lm2#L77567)
+- [`image.tiff\TIFFRGBAImageGet`](../../docs/core_catalog/bindings/image.lm2#L77567)
 
   **Форма вызова [`TIFFRGBAImageGet`](../../docs/core_catalog/bindings/image.lm2#L77567):**
 
   ```lm2
-  image\tiff\libtiff\TIFFRGBAImageGet(input_arg1 input_arg2 input_arg3 input_arg4)
+  image.tiff\libtiff\TIFFRGBAImageGet(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация C:** [tif_getimage.c:590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=ru#line-590)
@@ -2799,12 +2799,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFRGBAImageOK`](../../docs/core_catalog/bindings/image.lm2#L77611)
+- [`image.tiff\TIFFRGBAImageOK`](../../docs/core_catalog/bindings/image.lm2#L77611)
 
   **Форма вызова [`TIFFRGBAImageOK`](../../docs/core_catalog/bindings/image.lm2#L77611):**
 
   ```lm2
-  image\tiff\libtiff\TIFFRGBAImageOK(input_arg1 input_arg2)
+  image.tiff\libtiff\TIFFRGBAImageOK(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [tif_getimage.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=ru#line-84)
@@ -2817,12 +2817,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFReverseBits`](../../docs/core_catalog/bindings/image.lm2#L78523)
+- [`image.tiff\TIFFReverseBits`](../../docs/core_catalog/bindings/image.lm2#L78523)
 
   **Форма вызова [`TIFFReverseBits`](../../docs/core_catalog/bindings/image.lm2#L78523):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReverseBits(input_cp input_n)
+  image.tiff\libtiff\TIFFReverseBits(input_cp input_n)
   ```
 
   **Реализация C:** [tif_swab.c:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=ru#line-310)
@@ -2835,12 +2835,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFSwabArrayOfDouble`](../../docs/core_catalog/bindings/image.lm2#L78439)
+- [`image.tiff\TIFFSwabArrayOfDouble`](../../docs/core_catalog/bindings/image.lm2#L78439)
 
   **Форма вызова [`TIFFSwabArrayOfDouble`](../../docs/core_catalog/bindings/image.lm2#L78439):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSwabArrayOfDouble(input_dp input_n)
+  image.tiff\libtiff\TIFFSwabArrayOfDouble(input_dp input_n)
   ```
 
   **Реализация C:** [tif_swab.c:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=ru#line-222)
@@ -2853,12 +2853,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFSwabArrayOfFloat`](../../docs/core_catalog/bindings/image.lm2#L78479)
+- [`image.tiff\TIFFSwabArrayOfFloat`](../../docs/core_catalog/bindings/image.lm2#L78479)
 
   **Форма вызова [`TIFFSwabArrayOfFloat`](../../docs/core_catalog/bindings/image.lm2#L78479):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSwabArrayOfFloat(input_fp input_n)
+  image.tiff\libtiff\TIFFSwabArrayOfFloat(input_fp input_n)
   ```
 
   **Реализация C:** [tif_swab.c:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=ru#line-180)
@@ -2871,12 +2871,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFSwabArrayOfLong`](../../docs/core_catalog/bindings/image.lm2#L78501)
+- [`image.tiff\TIFFSwabArrayOfLong`](../../docs/core_catalog/bindings/image.lm2#L78501)
 
   **Форма вызова [`TIFFSwabArrayOfLong`](../../docs/core_catalog/bindings/image.lm2#L78501):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSwabArrayOfLong(input_lp input_n)
+  image.tiff\libtiff\TIFFSwabArrayOfLong(input_lp input_n)
   ```
 
   **Реализация C:** [tif_swab.c:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=ru#line-117)
@@ -2889,12 +2889,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFSwabArrayOfLong8`](../../docs/core_catalog/bindings/image.lm2#L78512)
+- [`image.tiff\TIFFSwabArrayOfLong8`](../../docs/core_catalog/bindings/image.lm2#L78512)
 
   **Форма вызова [`TIFFSwabArrayOfLong8`](../../docs/core_catalog/bindings/image.lm2#L78512):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSwabArrayOfLong8(input_lp input_n)
+  image.tiff\libtiff\TIFFSwabArrayOfLong8(input_lp input_n)
   ```
 
   **Реализация C:** [tif_swab.c:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=ru#line-138)
@@ -2907,12 +2907,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFSwabArrayOfShort`](../../docs/core_catalog/bindings/image.lm2#L78490)
+- [`image.tiff\TIFFSwabArrayOfShort`](../../docs/core_catalog/bindings/image.lm2#L78490)
 
   **Форма вызова [`TIFFSwabArrayOfShort`](../../docs/core_catalog/bindings/image.lm2#L78490):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSwabArrayOfShort(input_wp input_n)
+  image.tiff\libtiff\TIFFSwabArrayOfShort(input_wp input_n)
   ```
 
   **Реализация C:** [tif_swab.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=ru#line-81)
@@ -2925,12 +2925,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFSwabArrayOfTriples`](../../docs/core_catalog/bindings/image.lm2#L78533)
+- [`image.tiff\TIFFSwabArrayOfTriples`](../../docs/core_catalog/bindings/image.lm2#L78533)
 
   **Форма вызова [`TIFFSwabArrayOfTriples`](../../docs/core_catalog/bindings/image.lm2#L78533):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSwabArrayOfTriples(input_tp input_n)
+  image.tiff\libtiff\TIFFSwabArrayOfTriples(input_tp input_n)
   ```
 
   **Реализация C:** [tif_swab.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=ru#line-99)
@@ -2943,12 +2943,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFSwabDouble`](../../docs/core_catalog/bindings/image.lm2#L79104)
+- [`image.tiff\TIFFSwabDouble`](../../docs/core_catalog/bindings/image.lm2#L79104)
 
   **Форма вызова [`TIFFSwabDouble`](../../docs/core_catalog/bindings/image.lm2#L79104):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSwabDouble(input_arg1)
+  image.tiff\libtiff\TIFFSwabDouble(input_arg1)
   ```
 
   **Реализация C:** [tif_swab.c:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=ru#line-201)
@@ -2961,12 +2961,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFSwabFloat`](../../docs/core_catalog/bindings/image.lm2#L79113)
+- [`image.tiff\TIFFSwabFloat`](../../docs/core_catalog/bindings/image.lm2#L79113)
 
   **Форма вызова [`TIFFSwabFloat`](../../docs/core_catalog/bindings/image.lm2#L79113):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSwabFloat(input_arg1)
+  image.tiff\libtiff\TIFFSwabFloat(input_arg1)
   ```
 
   **Реализация C:** [tif_swab.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=ru#line-165)
@@ -2979,12 +2979,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFSwabLong`](../../docs/core_catalog/bindings/image.lm2#L79132)
+- [`image.tiff\TIFFSwabLong`](../../docs/core_catalog/bindings/image.lm2#L79132)
 
   **Форма вызова [`TIFFSwabLong`](../../docs/core_catalog/bindings/image.lm2#L79132):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSwabLong(input_arg1)
+  image.tiff\libtiff\TIFFSwabLong(input_arg1)
   ```
 
   **Реализация C:** [tif_swab.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=ru#line-45)
@@ -2997,12 +2997,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFSwabLong8`](../../docs/core_catalog/bindings/image.lm2#L79141)
+- [`image.tiff\TIFFSwabLong8`](../../docs/core_catalog/bindings/image.lm2#L79141)
 
   **Форма вызова [`TIFFSwabLong8`](../../docs/core_catalog/bindings/image.lm2#L79141):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSwabLong8(input_arg1)
+  image.tiff\libtiff\TIFFSwabLong8(input_arg1)
   ```
 
   **Реализация C:** [tif_swab.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=ru#line-60)
@@ -3015,14 +3015,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFSwabShort`](../../docs/core_catalog/bindings/image.lm2#L79123)
+- [`image.tiff\TIFFSwabShort`](../../docs/core_catalog/bindings/image.lm2#L79123)
 
   TIFF Поддержка замены bit и byte библиотеки.
 
   **Форма вызова [`TIFFSwabShort`](../../docs/core_catalog/bindings/image.lm2#L79123):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSwabShort(input_arg1)
+  image.tiff\libtiff\TIFFSwabShort(input_arg1)
   ```
 
   <details>
@@ -3042,14 +3042,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFXYZToRGB`](../../docs/core_catalog/bindings/image.lm2#L77437)
+- [`image.tiff\TIFFXYZToRGB`](../../docs/core_catalog/bindings/image.lm2#L77437)
 
   Преобразуйте значение цвета из пространства XYZ в RGB.
 
   **Форма вызова [`TIFFXYZToRGB`](../../docs/core_catalog/bindings/image.lm2#L77437):**
 
   ```lm2
-  image\tiff\libtiff\TIFFXYZToRGB(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
+  image.tiff\libtiff\TIFFXYZToRGB(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
   ```
 
   **Реализация C:** [tif_color.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_color.c&lang=ru#line-89)
@@ -3062,14 +3062,14 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFYCbCrToRGBInit`](../../docs/core_catalog/bindings/image.lm2#L77581)
+- [`image.tiff\TIFFYCbCrToRGBInit`](../../docs/core_catalog/bindings/image.lm2#L77581)
 
   Инициализируйте таблицы преобразования YCbCr->RGB. Преобразование производится согласно спецификации 6.0:
 
   **Форма вызова [`TIFFYCbCrToRGBInit`](../../docs/core_catalog/bindings/image.lm2#L77581):**
 
   ```lm2
-  image\tiff\libtiff\TIFFYCbCrToRGBInit(input_arg1 input_arg2 input_arg3)
+  image.tiff\libtiff\TIFFYCbCrToRGBInit(input_arg1 input_arg2 input_arg3)
   ```
 
   <details>
@@ -3093,12 +3093,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFYCbCrtoRGB`](../../docs/core_catalog/bindings/image.lm2#L77599)
+- [`image.tiff\TIFFYCbCrtoRGB`](../../docs/core_catalog/bindings/image.lm2#L77599)
 
   **Форма вызова [`TIFFYCbCrtoRGB`](../../docs/core_catalog/bindings/image.lm2#L77599):**
 
   ```lm2
-  image\tiff\libtiff\TIFFYCbCrtoRGB(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
+  image.tiff\libtiff\TIFFYCbCrtoRGB(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
   ```
 
   **Реализация C:** [tif_color.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_color.c&lang=ru#line-199)
@@ -3111,12 +3111,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\XYZtoRGB24`](../../docs/core_catalog/bindings/image.lm2#L78468)
+- [`image.tiff\XYZtoRGB24`](../../docs/core_catalog/bindings/image.lm2#L78468)
 
   **Форма вызова [`XYZtoRGB24`](../../docs/core_catalog/bindings/image.lm2#L78468):**
 
   ```lm2
-  image\tiff\libtiff\XYZtoRGB24(input_arg1 input_arg2)
+  image.tiff\libtiff\XYZtoRGB24(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [tif_luv.c:858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=ru#line-858)
@@ -3129,12 +3129,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\LogL10fromY`](../../docs/core_catalog/bindings/image.lm2#L77385)
+- [`image.tiff\LogL10fromY`](../../docs/core_catalog/bindings/image.lm2#L77385)
 
   **Форма вызова [`LogL10fromY`](../../docs/core_catalog/bindings/image.lm2#L77385):**
 
   ```lm2
-  image\tiff\libtiff\LogL10fromY(input_arg1 input_arg2)
+  image.tiff\libtiff\LogL10fromY(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [tif_luv.c:888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=ru#line-888)
@@ -3147,12 +3147,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\LogL10toY`](../../docs/core_catalog/bindings/image.lm2#L77261)
+- [`image.tiff\LogL10toY`](../../docs/core_catalog/bindings/image.lm2#L77261)
 
   **Пример LMX:**
 
   ```lm2
-  image\tiff\libtiff\LogL10toY(0)
+  image.tiff\libtiff\LogL10toY(0)
   ```
 
   Ожидаемый результат — `0.0`.
@@ -3160,7 +3160,7 @@ TIFF можно читать построчно, полосами или пли�
   **Форма вызова [`LogL10toY`](../../docs/core_catalog/bindings/image.lm2#L77261):**
 
   ```lm2
-  image\tiff\libtiff\LogL10toY(input_arg1)
+  image.tiff\libtiff\LogL10toY(input_arg1)
   ```
 
   **Реализация C:** [tif_luv.c:878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=ru#line-878)
@@ -3173,12 +3173,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\LogL16fromY`](../../docs/core_catalog/bindings/image.lm2#L77391)
+- [`image.tiff\LogL16fromY`](../../docs/core_catalog/bindings/image.lm2#L77391)
 
   **Форма вызова [`LogL16fromY`](../../docs/core_catalog/bindings/image.lm2#L77391):**
 
   ```lm2
-  image\tiff\libtiff\LogL16fromY(input_arg1 input_arg2)
+  image.tiff\libtiff\LogL16fromY(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [tif_luv.c:810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=ru#line-810)
@@ -3191,12 +3191,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\LogL16toY`](../../docs/core_catalog/bindings/image.lm2#L77266)
+- [`image.tiff\LogL16toY`](../../docs/core_catalog/bindings/image.lm2#L77266)
 
   **Форма вызова [`LogL16toY`](../../docs/core_catalog/bindings/image.lm2#L77266):**
 
   ```lm2
-  image\tiff\libtiff\LogL16toY(input_arg1)
+  image.tiff\libtiff\LogL16toY(input_arg1)
   ```
 
   <a id="worked-capi_4fca2cdd7ed0edba"></a>
@@ -3206,7 +3206,7 @@ TIFF можно читать построчно, полосами или пли�
 
   ```lm2
   double:
-      observed := image\tiff\libtiff\LogL16toY(inputInt1)
+      observed := image.tiff\libtiff\LogL16toY(inputInt1)
       difference := observed - reference
   ```
 
@@ -3222,12 +3222,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\LogLuv24fromXYZ`](../../docs/core_catalog/bindings/image.lm2#L78451)
+- [`image.tiff\LogLuv24fromXYZ`](../../docs/core_catalog/bindings/image.lm2#L78451)
 
   **Форма вызова [`LogLuv24fromXYZ`](../../docs/core_catalog/bindings/image.lm2#L78451):**
 
   ```lm2
-  image\tiff\libtiff\LogLuv24fromXYZ(input_arg1 input_arg2)
+  image.tiff\libtiff\LogLuv24fromXYZ(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [tif_luv.c:1057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=ru#line-1057)
@@ -3240,12 +3240,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\LogLuv24toXYZ`](../../docs/core_catalog/bindings/image.lm2#L78558)
+- [`image.tiff\LogLuv24toXYZ`](../../docs/core_catalog/bindings/image.lm2#L78558)
 
   **Форма вызова [`LogLuv24toXYZ`](../../docs/core_catalog/bindings/image.lm2#L78558):**
 
   ```lm2
-  image\tiff\libtiff\LogLuv24toXYZ(input_arg1 input_arg2)
+  image.tiff\libtiff\LogLuv24toXYZ(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [tif_luv.c:1027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=ru#line-1027)
@@ -3258,12 +3258,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\LogLuv32fromXYZ`](../../docs/core_catalog/bindings/image.lm2#L78457)
+- [`image.tiff\LogLuv32fromXYZ`](../../docs/core_catalog/bindings/image.lm2#L78457)
 
   **Форма вызова [`LogLuv32fromXYZ`](../../docs/core_catalog/bindings/image.lm2#L78457):**
 
   ```lm2
-  image\tiff\libtiff\LogLuv32fromXYZ(input_arg1 input_arg2)
+  image.tiff\libtiff\LogLuv32fromXYZ(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [tif_luv.c:1198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=ru#line-1198)
@@ -3276,12 +3276,12 @@ TIFF можно читать построчно, полосами или пли�
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\LogLuv32toXYZ`](../../docs/core_catalog/bindings/image.lm2#L78564)
+- [`image.tiff\LogLuv32toXYZ`](../../docs/core_catalog/bindings/image.lm2#L78564)
 
   **Форма вызова [`LogLuv32toXYZ`](../../docs/core_catalog/bindings/image.lm2#L78564):**
 
   ```lm2
-  image\tiff\libtiff\LogLuv32toXYZ(input_arg1 input_arg2)
+  image.tiff\libtiff\LogLuv32toXYZ(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [tif_luv.c:1173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=ru#line-1173)
@@ -3304,7 +3304,7 @@ BlackLuminance:
     return: double
     run:
         sample :int 0
-        return: image\tiff\libtiff\LogL10toY(sample)
+        return: image.tiff\libtiff\LogL10toY(sample)
 ```
 
 Получим 0,0. Этот код учитывается отдельно от положительных уровней логарифмической шкалы.
@@ -3336,14 +3336,14 @@ BlackLuminance:
 | `handler`, `errorhandler_user_data`, `warnhandler_user_data` | Обработчик ошибки/предупреждения и данные, которые ему будут передаваться. |
 | `max_single_mem_alloc`, `max_cumulated_mem_alloc` | Предел одной операции выделения памяти и суммарного выделения, в байтах. |
 
-- [`image\tiff\TIFFCleanup`](../../docs/core_catalog/bindings/image.lm2#L78995)
+- [`image.tiff\TIFFCleanup`](../../docs/core_catalog/bindings/image.lm2#L78995)
 
   Вспомогательная function для освобождения structure TIFF. Данная structure будет полностью освобождена, поэтому вам следует сохранить handle открытого файла и pointer на процедуру закрытия во внешних переменных перед вызовом _TIFFCleanup(), если они вам понадобятся для закрытия файла.
 
   **Форма вызова [`TIFFCleanup`](../../docs/core_catalog/bindings/image.lm2#L78995):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCleanup(input_tif)
+  image.tiff\libtiff\TIFFCleanup(input_tif)
   ```
 
   **Реализация C:** [tif_close.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_close.c&lang=ru#line-44)
@@ -3356,12 +3356,12 @@ BlackLuminance:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFClientOpen`](../../docs/core_catalog/bindings/image.lm2#L77305)
+- [`image.tiff\TIFFClientOpen`](../../docs/core_catalog/bindings/image.lm2#L77305)
 
   **Форма вызова [`TIFFClientOpen`](../../docs/core_catalog/bindings/image.lm2#L77305):**
 
   ```lm2
-  image\tiff\libtiff\TIFFClientOpen(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10)
+  image.tiff\libtiff\TIFFClientOpen(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10)
   ```
 
   **Реализация C:** [tif_open.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-289)
@@ -3374,12 +3374,12 @@ BlackLuminance:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFClientOpenExt`](../../docs/core_catalog/bindings/image.lm2#L77333)
+- [`image.tiff\TIFFClientOpenExt`](../../docs/core_catalog/bindings/image.lm2#L77333)
 
   **Форма вызова [`TIFFClientOpenExt`](../../docs/core_catalog/bindings/image.lm2#L77333):**
 
   ```lm2
-  image\tiff\libtiff\TIFFClientOpenExt(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10 input_opts)
+  image.tiff\libtiff\TIFFClientOpenExt(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10 input_opts)
   ```
 
   **Реализация C:** [tif_open.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-300)
@@ -3392,14 +3392,14 @@ BlackLuminance:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFClientdata`](../../docs/core_catalog/bindings/image.lm2#L78832)
+- [`image.tiff\TIFFClientdata`](../../docs/core_catalog/bindings/image.lm2#L78832)
 
   Вернуть клиентские данные открытого файла.
 
   **Форма вызова [`TIFFClientdata`](../../docs/core_catalog/bindings/image.lm2#L78832):**
 
   ```lm2
-  image\tiff\libtiff\TIFFClientdata(input_arg1)
+  image.tiff\libtiff\TIFFClientdata(input_arg1)
   ```
 
   **Реализация C:** [tif_open.c:835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-835)
@@ -3412,14 +3412,14 @@ BlackLuminance:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFClose`](../../docs/core_catalog/bindings/image.lm2#L79001)
+- [`image.tiff\TIFFClose`](../../docs/core_catalog/bindings/image.lm2#L79001)
 
   Закройте ранее открытый файл TIFF.
 
   **Форма вызова [`TIFFClose`](../../docs/core_catalog/bindings/image.lm2#L79001):**
 
   ```lm2
-  image\tiff\libtiff\TIFFClose(input_tif)
+  image.tiff\libtiff\TIFFClose(input_tif)
   ```
 
   <details>
@@ -3440,12 +3440,12 @@ BlackLuminance:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFFdOpen`](../../docs/core_catalog/bindings/image.lm2#L77404)
+- [`image.tiff\TIFFFdOpen`](../../docs/core_catalog/bindings/image.lm2#L77404)
 
   **Форма вызова [`TIFFFdOpen`](../../docs/core_catalog/bindings/image.lm2#L77404):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFdOpen(input_arg1 input_arg2 input_arg3)
+  image.tiff\libtiff\TIFFFdOpen(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C — варианты исходников:** [tif_unix.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_unix.c&lang=ru#line-210) · [tif_win32.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_win32.c&lang=ru#line-209)
@@ -3458,12 +3458,12 @@ BlackLuminance:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFFdOpenExt`](../../docs/core_catalog/bindings/image.lm2#L77419)
+- [`image.tiff\TIFFFdOpenExt`](../../docs/core_catalog/bindings/image.lm2#L77419)
 
   **Форма вызова [`TIFFFdOpenExt`](../../docs/core_catalog/bindings/image.lm2#L77419):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFdOpenExt(input_arg1 input_arg2 input_arg3 input_opts)
+  image.tiff\libtiff\TIFFFdOpenExt(input_arg1 input_arg2 input_arg3 input_opts)
   ```
 
   **Реализация C — варианты исходников:** [tif_unix.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_unix.c&lang=ru#line-215) · [tif_win32.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_win32.c&lang=ru#line-214)
@@ -3476,14 +3476,14 @@ BlackLuminance:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFFileName`](../../docs/core_catalog/bindings/image.lm2#L78669)
+- [`image.tiff\TIFFFileName`](../../docs/core_catalog/bindings/image.lm2#L78669)
 
   Вернуть имя открытого файла.
 
   **Форма вызова [`TIFFFileName`](../../docs/core_catalog/bindings/image.lm2#L78669):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFileName(input_arg1)
+  image.tiff\libtiff\TIFFFileName(input_arg1)
   ```
 
   **Реализация C:** [tif_open.c:805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-805)
@@ -3496,14 +3496,14 @@ BlackLuminance:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFFileno`](../../docs/core_catalog/bindings/image.lm2#L78713)
+- [`image.tiff\TIFFFileno`](../../docs/core_catalog/bindings/image.lm2#L78713)
 
   Возвращает descriptor ввода-вывода открытого файла.
 
   **Форма вызова [`TIFFFileno`](../../docs/core_catalog/bindings/image.lm2#L78713):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFileno(input_arg1)
+  image.tiff\libtiff\TIFFFileno(input_arg1)
   ```
 
   <a id="worked-capi_8529c80af56ed092"></a>
@@ -3513,7 +3513,7 @@ BlackLuminance:
 
   ```lm2
   int:
-      descriptor := image\tiff\libtiff\TIFFFileno(tiff)
+      descriptor := image.tiff\libtiff\TIFFFileno(tiff)
       sameFileDescriptor := descriptor = original
   ```
 
@@ -3529,12 +3529,12 @@ BlackLuminance:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFGetClientInfo`](../../docs/core_catalog/bindings/image.lm2#L77649)
+- [`image.tiff\TIFFGetClientInfo`](../../docs/core_catalog/bindings/image.lm2#L77649)
 
   **Форма вызова [`TIFFGetClientInfo`](../../docs/core_catalog/bindings/image.lm2#L77649):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetClientInfo(input_arg1 input_arg2)
+  image.tiff\libtiff\TIFFGetClientInfo(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [tif_extension.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_extension.c&lang=ru#line-64)
@@ -3547,14 +3547,14 @@ BlackLuminance:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFGetCloseProc`](../../docs/core_catalog/bindings/image.lm2#L78603)
+- [`image.tiff\TIFFGetCloseProc`](../../docs/core_catalog/bindings/image.lm2#L78603)
 
   Возвращает pointer на method закрытия файла.
 
   **Форма вызова [`TIFFGetCloseProc`](../../docs/core_catalog/bindings/image.lm2#L78603):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetCloseProc(input_arg1)
+  image.tiff\libtiff\TIFFGetCloseProc(input_arg1)
   ```
 
   **Реализация C:** [tif_open.c:934](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-934)
@@ -3567,14 +3567,14 @@ BlackLuminance:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFGetMode`](../../docs/core_catalog/bindings/image.lm2#L78727)
+- [`image.tiff\TIFFGetMode`](../../docs/core_catalog/bindings/image.lm2#L78727)
 
   Вернитесь в режим чтения/записи.
 
   **Форма вызова [`TIFFGetMode`](../../docs/core_catalog/bindings/image.lm2#L78727):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetMode(input_arg1)
+  image.tiff\libtiff\TIFFGetMode(input_arg1)
   ```
 
   **Реализация C:** [tif_open.c:850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-850)
@@ -3587,14 +3587,14 @@ BlackLuminance:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFOpen`](../../docs/core_catalog/bindings/image.lm2#L77242)
+- [`image.tiff\TIFFOpen`](../../docs/core_catalog/bindings/image.lm2#L77242)
 
   Откройте файл TIFF для чтения/записи.
 
   **Форма вызова [`TIFFOpen`](../../docs/core_catalog/bindings/image.lm2#L77242):**
 
   ```lm2
-  image\tiff\libtiff\TIFFOpen(input_arg1 input_arg2)
+  image.tiff\libtiff\TIFFOpen(input_arg1 input_arg2)
   ```
 
   **Реализация C — варианты исходников:** [tif_unix.c:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_unix.c&lang=ru#line-233) · [tif_win32.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_win32.c&lang=ru#line-246)
@@ -3607,12 +3607,12 @@ BlackLuminance:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFOpenExt`](../../docs/core_catalog/bindings/image.lm2#L77279)
+- [`image.tiff\TIFFOpenExt`](../../docs/core_catalog/bindings/image.lm2#L77279)
 
   **Форма вызова [`TIFFOpenExt`](../../docs/core_catalog/bindings/image.lm2#L77279):**
 
   ```lm2
-  image\tiff\libtiff\TIFFOpenExt(input_arg1 input_arg2 input_opts)
+  image.tiff\libtiff\TIFFOpenExt(input_arg1 input_arg2 input_opts)
   ```
 
   **Реализация C — варианты исходников:** [tif_unix.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_unix.c&lang=ru#line-238) · [tif_win32.c:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_win32.c&lang=ru#line-251)
@@ -3625,12 +3625,12 @@ BlackLuminance:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFOpenOptionsAlloc`](../../docs/core_catalog/bindings/image.lm2#L78592)
+- [`image.tiff\TIFFOpenOptionsAlloc`](../../docs/core_catalog/bindings/image.lm2#L78592)
 
   **Форма вызова [`TIFFOpenOptionsAlloc`](../../docs/core_catalog/bindings/image.lm2#L78592):**
 
   ```lm2
-  image\tiff\libtiff\TIFFOpenOptionsAlloc()
+  image.tiff\libtiff\TIFFOpenOptionsAlloc()
   ```
 
   **Реализация C:** [tif_open.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-80)
@@ -3643,12 +3643,12 @@ BlackLuminance:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFOpenOptionsFree`](../../docs/core_catalog/bindings/image.lm2#L79019)
+- [`image.tiff\TIFFOpenOptionsFree`](../../docs/core_catalog/bindings/image.lm2#L79019)
 
   **Форма вызова [`TIFFOpenOptionsFree`](../../docs/core_catalog/bindings/image.lm2#L79019):**
 
   ```lm2
-  image\tiff\libtiff\TIFFOpenOptionsFree(input_arg1)
+  image.tiff\libtiff\TIFFOpenOptionsFree(input_arg1)
   ```
 
   **Реализация C:** [tif_open.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-87)
@@ -3661,12 +3661,12 @@ BlackLuminance:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFOpenOptionsSetErrorHandlerExtR`](../../docs/core_catalog/bindings/image.lm2#L77484)
+- [`image.tiff\TIFFOpenOptionsSetErrorHandlerExtR`](../../docs/core_catalog/bindings/image.lm2#L77484)
 
   **Форма вызова [`TIFFOpenOptionsSetErrorHandlerExtR`](../../docs/core_catalog/bindings/image.lm2#L77484):**
 
   ```lm2
-  image\tiff\libtiff\TIFFOpenOptionsSetErrorHandlerExtR(input_opts input_handler input_errorhandler_user_data)
+  image.tiff\libtiff\TIFFOpenOptionsSetErrorHandlerExtR(input_opts input_handler input_errorhandler_user_data)
   ```
 
   **Реализация C:** [tif_open.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-121)
@@ -3679,14 +3679,14 @@ BlackLuminance:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFOpenOptionsSetMaxCumulatedMemAlloc`](../../docs/core_catalog/bindings/image.lm2#L77522)
+- [`image.tiff\TIFFOpenOptionsSetMaxCumulatedMemAlloc`](../../docs/core_catalog/bindings/image.lm2#L77522)
 
   Определите ограничение в byte для совокупного выделения memory, выполняемого libtiff для данного handle TIFF. Если для max_cumulated_mem_alloc установлено значение 0, которое является значением по умолчанию, никакие другие ограничения базового _TIFFmalloc() или TIFFOpenOptionsSetMaxSingleMemAlloc() не будут применяться.
 
   **Форма вызова [`TIFFOpenOptionsSetMaxCumulatedMemAlloc`](../../docs/core_catalog/bindings/image.lm2#L77522):**
 
   ```lm2
-  image\tiff\libtiff\TIFFOpenOptionsSetMaxCumulatedMemAlloc(input_opts input_max_cumulated_mem_alloc)
+  image.tiff\libtiff\TIFFOpenOptionsSetMaxCumulatedMemAlloc(input_opts input_max_cumulated_mem_alloc)
   ```
 
   **Реализация C:** [tif_open.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-106)
@@ -3699,14 +3699,14 @@ BlackLuminance:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFOpenOptionsSetMaxSingleMemAlloc`](../../docs/core_catalog/bindings/image.lm2#L77536)
+- [`image.tiff\TIFFOpenOptionsSetMaxSingleMemAlloc`](../../docs/core_catalog/bindings/image.lm2#L77536)
 
   Определите ограничение в byte для одного memory allocation, выполняемого libtiff. Если для max_single_mem_alloc установлено значение 0, которое является значением по умолчанию, никакие другие ограничения базового _TIFFmalloc() или TIFFOpenOptionsSetMaxCumulatedMemAlloc() применяться не будут.
 
   **Форма вызова [`TIFFOpenOptionsSetMaxSingleMemAlloc`](../../docs/core_catalog/bindings/image.lm2#L77536):**
 
   ```lm2
-  image\tiff\libtiff\TIFFOpenOptionsSetMaxSingleMemAlloc(input_opts input_max_single_mem_alloc)
+  image.tiff\libtiff\TIFFOpenOptionsSetMaxSingleMemAlloc(input_opts input_max_single_mem_alloc)
   ```
 
   **Реализация C:** [tif_open.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-94)
@@ -3719,12 +3719,12 @@ BlackLuminance:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFOpenOptionsSetWarningHandlerExtR`](../../docs/core_catalog/bindings/image.lm2#L77496)
+- [`image.tiff\TIFFOpenOptionsSetWarningHandlerExtR`](../../docs/core_catalog/bindings/image.lm2#L77496)
 
   **Форма вызова [`TIFFOpenOptionsSetWarningHandlerExtR`](../../docs/core_catalog/bindings/image.lm2#L77496):**
 
   ```lm2
-  image\tiff\libtiff\TIFFOpenOptionsSetWarningHandlerExtR(input_opts input_handler input_warnhandler_user_data)
+  image.tiff\libtiff\TIFFOpenOptionsSetWarningHandlerExtR(input_opts input_handler input_warnhandler_user_data)
   ```
 
   **Реализация C:** [tif_open.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-129)
@@ -3737,14 +3737,14 @@ BlackLuminance:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFOpenW`](../../docs/core_catalog/bindings/image.lm2#L77346)
+- [`image.tiff\TIFFOpenW`](../../docs/core_catalog/bindings/image.lm2#L77346)
 
   Откройте файл TIFF с именем файла в Юникоде для чтения/записи.
 
   **Форма вызова [`TIFFOpenW`](../../docs/core_catalog/bindings/image.lm2#L77346):**
 
   ```lm2
-  image\tiff\libtiff\TIFFOpenW(input_arg1 input_arg2)
+  image.tiff\libtiff\TIFFOpenW(input_arg1 input_arg2)
   ```
 
   **Реализация C — варианты исходников:** [tif_unix.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_unix.c&lang=ru#line-279) · [tif_win32.c:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_win32.c&lang=ru#line-302)
@@ -3757,12 +3757,12 @@ BlackLuminance:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFOpenWExt`](../../docs/core_catalog/bindings/image.lm2#L77360)
+- [`image.tiff\TIFFOpenWExt`](../../docs/core_catalog/bindings/image.lm2#L77360)
 
   **Форма вызова [`TIFFOpenWExt`](../../docs/core_catalog/bindings/image.lm2#L77360):**
 
   ```lm2
-  image\tiff\libtiff\TIFFOpenWExt(input_arg1 input_arg2 input_opts)
+  image.tiff\libtiff\TIFFOpenWExt(input_arg1 input_arg2 input_opts)
   ```
 
   **Реализация C — варианты исходников:** [tif_unix.c:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_unix.c&lang=ru#line-283) · [tif_win32.c:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_win32.c&lang=ru#line-307)
@@ -3775,12 +3775,12 @@ BlackLuminance:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFSetClientInfo`](../../docs/core_catalog/bindings/image.lm2#L77734)
+- [`image.tiff\TIFFSetClientInfo`](../../docs/core_catalog/bindings/image.lm2#L77734)
 
   **Форма вызова [`TIFFSetClientInfo`](../../docs/core_catalog/bindings/image.lm2#L77734):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetClientInfo(input_arg1 input_arg2 input_arg3)
+  image.tiff\libtiff\TIFFSetClientInfo(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [tif_extension.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_extension.c&lang=ru#line-78)
@@ -3793,14 +3793,14 @@ BlackLuminance:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFSetClientdata`](../../docs/core_catalog/bindings/image.lm2#L77885)
+- [`image.tiff\TIFFSetClientdata`](../../docs/core_catalog/bindings/image.lm2#L77885)
 
   Установите клиентские данные открытого файла и верните предыдущее значение.
 
   **Форма вызова [`TIFFSetClientdata`](../../docs/core_catalog/bindings/image.lm2#L77885):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetClientdata(input_arg1 input_arg2)
+  image.tiff\libtiff\TIFFSetClientdata(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [tif_open.c:840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-840)
@@ -3813,14 +3813,14 @@ BlackLuminance:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFSetFileName`](../../docs/core_catalog/bindings/image.lm2#L77638)
+- [`image.tiff\TIFFSetFileName`](../../docs/core_catalog/bindings/image.lm2#L77638)
 
   Установите имя файла.
 
   **Форма вызова [`TIFFSetFileName`](../../docs/core_catalog/bindings/image.lm2#L77638):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetFileName(input_arg1 input_arg2)
+  image.tiff\libtiff\TIFFSetFileName(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [tif_open.c:810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-810)
@@ -3833,14 +3833,14 @@ BlackLuminance:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFSetFileno`](../../docs/core_catalog/bindings/image.lm2#L77673)
+- [`image.tiff\TIFFSetFileno`](../../docs/core_catalog/bindings/image.lm2#L77673)
 
   Установите descriptor ввода-вывода открытого файла и верните предыдущее значение.
 
   **Форма вызова [`TIFFSetFileno`](../../docs/core_catalog/bindings/image.lm2#L77673):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetFileno(input_arg1 input_arg2)
+  image.tiff\libtiff\TIFFSetFileno(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [tif_open.c:825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-825)
@@ -3853,14 +3853,14 @@ BlackLuminance:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFSetMode`](../../docs/core_catalog/bindings/image.lm2#L77680)
+- [`image.tiff\TIFFSetMode`](../../docs/core_catalog/bindings/image.lm2#L77680)
 
   Вернитесь в режим чтения/записи.
 
   **Форма вызова [`TIFFSetMode`](../../docs/core_catalog/bindings/image.lm2#L77680):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetMode(input_arg1 input_arg2)
+  image.tiff\libtiff\TIFFSetMode(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [tif_open.c:855](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-855)
@@ -3886,7 +3886,7 @@ BlackLuminance:
 | `TIFFFindCODEC`/`TIFFIsCODECConfigured`: `arg1`; `TIFFRegisterCODEC`: `arg1`, `arg2`, `arg3` | Числовой код схемы сжатия; регистрация дополнительно принимает имя и метод инициализации codec. |
 | `TIFFUnRegisterCODEC`: `arg1` | Описание ранее зарегистрированного codec. Запросы версии и списка codec не принимают аргументов. |
 
-- [`image\tiff\TIFFError`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_e592f8646a758913)
+- [`image.tiff\TIFFError`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_e592f8646a758913)
 
   **Форма вызова `TIFFError`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -3900,7 +3900,7 @@ BlackLuminance:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFErrorExt`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_44446e60d02774c0)
+- [`image.tiff\TIFFErrorExt`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_44446e60d02774c0)
 
   **Форма вызова `TIFFErrorExt`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -3914,7 +3914,7 @@ BlackLuminance:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFErrorExtR`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_41497ac628389a63)
+- [`image.tiff\TIFFErrorExtR`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_41497ac628389a63)
 
   **Форма вызова `TIFFErrorExtR`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -3928,12 +3928,12 @@ BlackLuminance:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFFindCODEC`](../../docs/core_catalog/bindings/image.lm2#L79162)
+- [`image.tiff\TIFFFindCODEC`](../../docs/core_catalog/bindings/image.lm2#L79162)
 
   **Форма вызова [`TIFFFindCODEC`](../../docs/core_catalog/bindings/image.lm2#L79162):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFindCODEC(input_arg1)
+  image.tiff\libtiff\TIFFFindCODEC(input_arg1)
   ```
 
   **Реализация C:** [tif_compress.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_compress.c&lang=ru#line-214)
@@ -3946,7 +3946,7 @@ BlackLuminance:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFGetConfiguredCODECs`](../../docs/core_catalog/bindings/image.lm2#L78584)
+- [`image.tiff\TIFFGetConfiguredCODECs`](../../docs/core_catalog/bindings/image.lm2#L78584)
 
   Получить список настроенных кодеков, как встроенных, так и зарегистрированных пользователем. Вызывающая сторона несет ответственность за освобождение этой structure.
 
@@ -3955,7 +3955,7 @@ BlackLuminance:
   **Форма вызова [`TIFFGetConfiguredCODECs`](../../docs/core_catalog/bindings/image.lm2#L78584):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetConfiguredCODECs()
+  image.tiff\libtiff\TIFFGetConfiguredCODECs()
   ```
 
   **Реализация C:** [tif_compress.c:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_compress.c&lang=ru#line-285)
@@ -3968,12 +3968,12 @@ BlackLuminance:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFGetVersion`](../../docs/core_catalog/bindings/image.lm2#L78573)
+- [`image.tiff\TIFFGetVersion`](../../docs/core_catalog/bindings/image.lm2#L78573)
 
   **Форма вызова [`TIFFGetVersion`](../../docs/core_catalog/bindings/image.lm2#L78573):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetVersion()
+  image.tiff\libtiff\TIFFGetVersion()
   ```
 
   <a id="worked-capi_e431c40c18f4fcd4"></a>
@@ -3982,7 +3982,7 @@ BlackLuminance:
   Сохраним адрес, возвращённый `TIFFGetVersion`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: address :@char image\tiff\libtiff\TIFFGetVersion()
+  const: address :@char image.tiff\libtiff\TIFFGetVersion()
   hasAddress :int (address != 0)
   ```
 
@@ -3998,7 +3998,7 @@ BlackLuminance:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFIsCODECConfigured`](../../docs/core_catalog/bindings/image.lm2#L79153)
+- [`image.tiff\TIFFIsCODECConfigured`](../../docs/core_catalog/bindings/image.lm2#L79153)
 
   Проверяем, есть ли у нас рабочий кодек для конкретной схемы кодирования.
 
@@ -4007,7 +4007,7 @@ BlackLuminance:
   **Форма вызова [`TIFFIsCODECConfigured`](../../docs/core_catalog/bindings/image.lm2#L79153):**
 
   ```lm2
-  image\tiff\libtiff\TIFFIsCODECConfigured(input_arg1)
+  image.tiff\libtiff\TIFFIsCODECConfigured(input_arg1)
   ```
 
   **Реализация C:** [tif_codec.c:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_codec.c&lang=ru#line-146)
@@ -4020,12 +4020,12 @@ BlackLuminance:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFRegisterCODEC`](../../docs/core_catalog/bindings/image.lm2#L78547)
+- [`image.tiff\TIFFRegisterCODEC`](../../docs/core_catalog/bindings/image.lm2#L78547)
 
   **Форма вызова [`TIFFRegisterCODEC`](../../docs/core_catalog/bindings/image.lm2#L78547):**
 
   ```lm2
-  image\tiff\libtiff\TIFFRegisterCODEC(input_arg1 input_arg2 input_arg3)
+  image.tiff\libtiff\TIFFRegisterCODEC(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [tif_compress.c:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_compress.c&lang=ru#line-228)
@@ -4038,12 +4038,12 @@ BlackLuminance:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFSetErrorHandler`](../../docs/core_catalog/bindings/image.lm2#L77215)
+- [`image.tiff\TIFFSetErrorHandler`](../../docs/core_catalog/bindings/image.lm2#L77215)
 
   **Форма вызова [`TIFFSetErrorHandler`](../../docs/core_catalog/bindings/image.lm2#L77215):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetErrorHandler(input_arg1)
+  image.tiff\libtiff\TIFFSetErrorHandler(input_arg1)
   ```
 
   **Реализация C:** [tif_error.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_error.c&lang=ru#line-32)
@@ -4056,12 +4056,12 @@ BlackLuminance:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFSetErrorHandlerExt`](../../docs/core_catalog/bindings/image.lm2#L77200)
+- [`image.tiff\TIFFSetErrorHandlerExt`](../../docs/core_catalog/bindings/image.lm2#L77200)
 
   **Форма вызова [`TIFFSetErrorHandlerExt`](../../docs/core_catalog/bindings/image.lm2#L77200):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetErrorHandlerExt(input_arg1)
+  image.tiff\libtiff\TIFFSetErrorHandlerExt(input_arg1)
   ```
 
   **Реализация C:** [tif_error.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_error.c&lang=ru#line-39)
@@ -4074,12 +4074,12 @@ BlackLuminance:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFSetWarningHandler`](../../docs/core_catalog/bindings/image.lm2#L77220)
+- [`image.tiff\TIFFSetWarningHandler`](../../docs/core_catalog/bindings/image.lm2#L77220)
 
   **Форма вызова [`TIFFSetWarningHandler`](../../docs/core_catalog/bindings/image.lm2#L77220):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetWarningHandler(input_arg1)
+  image.tiff\libtiff\TIFFSetWarningHandler(input_arg1)
   ```
 
   **Реализация C:** [tif_warning.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_warning.c&lang=ru#line-32)
@@ -4092,12 +4092,12 @@ BlackLuminance:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFSetWarningHandlerExt`](../../docs/core_catalog/bindings/image.lm2#L77205)
+- [`image.tiff\TIFFSetWarningHandlerExt`](../../docs/core_catalog/bindings/image.lm2#L77205)
 
   **Форма вызова [`TIFFSetWarningHandlerExt`](../../docs/core_catalog/bindings/image.lm2#L77205):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetWarningHandlerExt(input_arg1)
+  image.tiff\libtiff\TIFFSetWarningHandlerExt(input_arg1)
   ```
 
   **Реализация C:** [tif_warning.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_warning.c&lang=ru#line-39)
@@ -4110,12 +4110,12 @@ BlackLuminance:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFUnRegisterCODEC`](../../docs/core_catalog/bindings/image.lm2#L79010)
+- [`image.tiff\TIFFUnRegisterCODEC`](../../docs/core_catalog/bindings/image.lm2#L79010)
 
   **Форма вызова [`TIFFUnRegisterCODEC`](../../docs/core_catalog/bindings/image.lm2#L79010):**
 
   ```lm2
-  image\tiff\libtiff\TIFFUnRegisterCODEC(input_arg1)
+  image.tiff\libtiff\TIFFUnRegisterCODEC(input_arg1)
   ```
 
   **Реализация C:** [tif_compress.c:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_compress.c&lang=ru#line-256)
@@ -4128,7 +4128,7 @@ BlackLuminance:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFWarning`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_fed3a927e75c05ae)
+- [`image.tiff\TIFFWarning`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_fed3a927e75c05ae)
 
   **Форма вызова `TIFFWarning`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -4142,7 +4142,7 @@ BlackLuminance:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFWarningExt`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_5b4acd641e597672)
+- [`image.tiff\TIFFWarningExt`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_5b4acd641e597672)
 
   **Форма вызова `TIFFWarningExt`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -4156,7 +4156,7 @@ BlackLuminance:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFWarningExtR`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_3800512ee49a1863)
+- [`image.tiff\TIFFWarningExtR`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_3800512ee49a1863)
 
   **Форма вызова `TIFFWarningExtR`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -4181,14 +4181,14 @@ BlackLuminance:
 | `TIFFDataWidth`: `arg1` | Тип TIFF-данных, ширина которого запрашивается в байтах. |
 | `TIFFGetBitRevTable`: `arg1` | Выбор таблицы обращения порядка битов либо тождественной таблицы байтов. |
 
-- [`image\tiff\TIFFDataWidth`](../../docs/core_catalog/bindings/image.lm2#L77190)
+- [`image.tiff\TIFFDataWidth`](../../docs/core_catalog/bindings/image.lm2#L77190)
 
   таблица ширины datatype тегов в файле TIFF.
 
   **Форма вызова [`TIFFDataWidth`](../../docs/core_catalog/bindings/image.lm2#L77190):**
 
   ```lm2
-  image\tiff\libtiff\TIFFDataWidth(input_arg1)
+  image.tiff\libtiff\TIFFDataWidth(input_arg1)
   ```
 
   <a id="worked-capi_b8fc4b2cb6320a09"></a>
@@ -4198,7 +4198,7 @@ BlackLuminance:
 
   ```lm2
   int:
-      measured := image\tiff\libtiff\TIFFDataWidth(inputTIFFDataType1)
+      measured := image.tiff\libtiff\TIFFDataWidth(inputTIFFDataType1)
       atLeast16 := measured >= 16
   ```
 
@@ -4221,12 +4221,12 @@ BlackLuminance:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFGetBitRevTable`](../../docs/core_catalog/bindings/image.lm2#L77252)
+- [`image.tiff\TIFFGetBitRevTable`](../../docs/core_catalog/bindings/image.lm2#L77252)
 
   **Форма вызова [`TIFFGetBitRevTable`](../../docs/core_catalog/bindings/image.lm2#L77252):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetBitRevTable(input_arg1)
+  image.tiff\libtiff\TIFFGetBitRevTable(input_arg1)
   ```
 
   **Реализация C:** [tif_swab.c:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=ru#line-305)
@@ -4239,12 +4239,12 @@ BlackLuminance:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFGetMaxCompressionRatio`](../../docs/core_catalog/bindings/image.lm2#L78950)
+- [`image.tiff\TIFFGetMaxCompressionRatio`](../../docs/core_catalog/bindings/image.lm2#L78950)
 
   **Форма вызова [`TIFFGetMaxCompressionRatio`](../../docs/core_catalog/bindings/image.lm2#L78950):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetMaxCompressionRatio(input_tif)
+  image.tiff\libtiff\TIFFGetMaxCompressionRatio(input_tif)
   ```
 
   **Реализация C:** [tif_compress.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_compress.c&lang=ru#line-195)
@@ -4257,14 +4257,14 @@ BlackLuminance:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFIsBigEndian`](../../docs/core_catalog/bindings/image.lm2#L78739)
+- [`image.tiff\TIFFIsBigEndian`](../../docs/core_catalog/bindings/image.lm2#L78739)
 
   Возвращает ненулевое значение, если данный файл был записан в порядке обратного байта.
 
   **Форма вызова [`TIFFIsBigEndian`](../../docs/core_catalog/bindings/image.lm2#L78739):**
 
   ```lm2
-  image\tiff\libtiff\TIFFIsBigEndian(input_arg1)
+  image.tiff\libtiff\TIFFIsBigEndian(input_arg1)
   ```
 
   **Реализация C:** [tif_open.c:906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-906)
@@ -4277,14 +4277,14 @@ BlackLuminance:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFIsBigTIFF`](../../docs/core_catalog/bindings/image.lm2#L78745)
+- [`image.tiff\TIFFIsBigTIFF`](../../docs/core_catalog/bindings/image.lm2#L78745)
 
   Возвращает ненулевое значение, если данный файл имеет стиль BigTIFF.
 
   **Форма вызова [`TIFFIsBigTIFF`](../../docs/core_catalog/bindings/image.lm2#L78745):**
 
   ```lm2
-  image\tiff\libtiff\TIFFIsBigTIFF(input_arg1)
+  image.tiff\libtiff\TIFFIsBigTIFF(input_arg1)
   ```
 
   **Реализация C:** [tif_open.c:914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-914)
@@ -4297,14 +4297,14 @@ BlackLuminance:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFIsByteSwapped`](../../docs/core_catalog/bindings/image.lm2#L78751)
+- [`image.tiff\TIFFIsByteSwapped`](../../docs/core_catalog/bindings/image.lm2#L78751)
 
   Возвращайте ненулевое значение, если в файле есть данные с перестановкой byte.
 
   **Форма вызова [`TIFFIsByteSwapped`](../../docs/core_catalog/bindings/image.lm2#L78751):**
 
   ```lm2
-  image\tiff\libtiff\TIFFIsByteSwapped(input_arg1)
+  image.tiff\libtiff\TIFFIsByteSwapped(input_arg1)
   ```
 
   **Реализация C:** [tif_open.c:891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-891)
@@ -4317,14 +4317,14 @@ BlackLuminance:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFIsMSB2LSB`](../../docs/core_catalog/bindings/image.lm2#L78757)
+- [`image.tiff\TIFFIsMSB2LSB`](../../docs/core_catalog/bindings/image.lm2#L78757)
 
   Возвращает ненулевое значение, если данные возвращаются в порядке bit от MSB до LSB.
 
   **Форма вызова [`TIFFIsMSB2LSB`](../../docs/core_catalog/bindings/image.lm2#L78757):**
 
   ```lm2
-  image\tiff\libtiff\TIFFIsMSB2LSB(input_arg1)
+  image.tiff\libtiff\TIFFIsMSB2LSB(input_arg1)
   ```
 
   **Реализация C:** [tif_open.c:901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-901)
@@ -4337,14 +4337,14 @@ BlackLuminance:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFIsUpSampled`](../../docs/core_catalog/bindings/image.lm2#L78769)
+- [`image.tiff\TIFFIsUpSampled`](../../docs/core_catalog/bindings/image.lm2#L78769)
 
   Возвращайте ненулевое значение, если данные возвращаются с повышенной выборкой.
 
   **Форма вызова [`TIFFIsUpSampled`](../../docs/core_catalog/bindings/image.lm2#L78769):**
 
   ```lm2
-  image\tiff\libtiff\TIFFIsUpSampled(input_arg1)
+  image.tiff\libtiff\TIFFIsUpSampled(input_arg1)
   ```
 
   **Реализация C:** [tif_open.c:896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-896)
@@ -4366,14 +4366,14 @@ BlackLuminance:
 | --- | --- |
 | `arg1` | Открытый TIFF-файл, у которого запрашивается обработчик seek, map или unmap. |
 
-- [`image\tiff\TIFFGetMapFileProc`](../../docs/core_catalog/bindings/image.lm2#L78613)
+- [`image.tiff\TIFFGetMapFileProc`](../../docs/core_catalog/bindings/image.lm2#L78613)
 
   Возвращает pointer на method отображения memory.
 
   **Форма вызова [`TIFFGetMapFileProc`](../../docs/core_catalog/bindings/image.lm2#L78613):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetMapFileProc(input_arg1)
+  image.tiff\libtiff\TIFFGetMapFileProc(input_arg1)
   ```
 
   **Реализация C:** [tif_open.c:944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-944)
@@ -4386,14 +4386,14 @@ BlackLuminance:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFGetSeekProc`](../../docs/core_catalog/bindings/image.lm2#L78639)
+- [`image.tiff\TIFFGetSeekProc`](../../docs/core_catalog/bindings/image.lm2#L78639)
 
   Возвращает pointer на method поиска файла.
 
   **Форма вызова [`TIFFGetSeekProc`](../../docs/core_catalog/bindings/image.lm2#L78639):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetSeekProc(input_arg1)
+  image.tiff\libtiff\TIFFGetSeekProc(input_arg1)
   ```
 
   <a id="worked-capi_c19e78d8cd579d7f"></a>
@@ -4403,10 +4403,10 @@ BlackLuminance:
 
   ```lm2
   ReadTIFFGetSeekProc:
-      inputTIFF1 :@image\tiff\libtiff\TIFF
-      return: image\tiff\libtiff\TIFFSeekProc
+      inputTIFF1 :@image.tiff\libtiff\TIFF
+      return: image.tiff\libtiff\TIFFSeekProc
       run:
-          return: image\tiff\libtiff\TIFFGetSeekProc(inputTIFF1)
+          return: image.tiff\libtiff\TIFFGetSeekProc(inputTIFF1)
   ```
 
   При вызове `run` получим значение типа `TIFFSeekProc`. Его можно передать следующему методу с таким же типом входа.
@@ -4421,14 +4421,14 @@ BlackLuminance:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\tiff\TIFFGetUnmapFileProc`](../../docs/core_catalog/bindings/image.lm2#L78659)
+- [`image.tiff\TIFFGetUnmapFileProc`](../../docs/core_catalog/bindings/image.lm2#L78659)
 
   Возвращает pointer на method разображения memory.
 
   **Форма вызова [`TIFFGetUnmapFileProc`](../../docs/core_catalog/bindings/image.lm2#L78659):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetUnmapFileProc(input_arg1)
+  image.tiff\libtiff\TIFFGetUnmapFileProc(input_arg1)
   ```
 
   **Реализация C:** [tif_open.c:949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-949)

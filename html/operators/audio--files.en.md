@@ -30,14 +30,14 @@ The file interface manages a container and read position. Audio lengths and posi
 | `onRead`, `onSeek`, `onTell`, `pUserData`, `onChunk`, `pChunkUserData` | Read/seek/tell and chunk-processing callbacks with their respective user data. |
 | `flags`, `pAllocationCallbacks` | Opening flags and memory-allocation callbacks. |
 
-- [`audio\drwav_alaw_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4213)
+- [`audio.drwav_alaw_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4213)
 
   Low-level function for converting A-law samples to IEEE 32-bit floating point samples.
 
   **Call shape [`drwav_alaw_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4213):**
 
   ```lm2
-  audio\dr_wav\drwav_alaw_to_f32(input_pOut input_pIn input_sampleCount)
+  audio.dr_wav\drwav_alaw_to_f32(input_pOut input_pIn input_sampleCount)
   ```
 
   **Implementation in header:** [dr_wav.h:7689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-7689) · [LMX adapter: audio.lm2:4204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4204)
@@ -50,14 +50,14 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drwav_alaw_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3824)
+- [`audio.drwav_alaw_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3824)
 
   Low-level function for converting A-law samples to signed 16-bit PCM samples.
 
   **Call shape [`drwav_alaw_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3824):**
 
   ```lm2
-  audio\dr_wav\drwav_alaw_to_s16(input_pOut input_pIn input_sampleCount)
+  audio.dr_wav\drwav_alaw_to_s16(input_pOut input_pIn input_sampleCount)
   ```
 
   **Implementation in header:** [dr_wav.h:7258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-7258) · [LMX adapter: audio.lm2:3815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3815)
@@ -70,14 +70,14 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drwav_alaw_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3905)
+- [`audio.drwav_alaw_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3905)
 
   Low-level function for converting A-law samples to signed 32-bit PCM samples.
 
   **Call shape [`drwav_alaw_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3905):**
 
   ```lm2
-  audio\dr_wav\drwav_alaw_to_s32(input_pOut input_pIn input_sampleCount)
+  audio.dr_wav\drwav_alaw_to_s32(input_pOut input_pIn input_sampleCount)
   ```
 
   **Implementation in header:** [dr_wav.h:8137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8137) · [LMX adapter: audio.lm2:3896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3896)
@@ -90,12 +90,12 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drwav_bytes_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4323)
+- [`audio.drwav_bytes_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4323)
 
   **Call shape [`drwav_bytes_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4323):**
 
   ```lm2
-  audio\dr_wav\drwav_bytes_to_f32(input_data)
+  audio.dr_wav\drwav_bytes_to_f32(input_data)
   ```
 
   **Implementation in header:** [dr_wav.h:8594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8594) · [LMX adapter: audio.lm2:4318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4318)
@@ -108,12 +108,12 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drwav_bytes_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L4268)
+- [`audio.drwav_bytes_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L4268)
 
   **Call shape [`drwav_bytes_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L4268):**
 
   ```lm2
-  audio\dr_wav\drwav_bytes_to_s16(input_data)
+  audio.dr_wav\drwav_bytes_to_s16(input_data)
   ```
 
   **Implementation in header:** [dr_wav.h:8584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8584) · [LMX adapter: audio.lm2:4263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4263)
@@ -126,12 +126,12 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drwav_bytes_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L4277)
+- [`audio.drwav_bytes_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L4277)
 
   **Call shape [`drwav_bytes_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L4277):**
 
   ```lm2
-  audio\dr_wav\drwav_bytes_to_s32(input_data)
+  audio.dr_wav\drwav_bytes_to_s32(input_data)
   ```
 
   **Implementation in header:** [dr_wav.h:8605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8605) · [LMX adapter: audio.lm2:4272](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4272)
@@ -144,12 +144,12 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drwav_bytes_to_s64`](../../docs/core_catalog/bindings/audio.lm2#L4286)
+- [`audio.drwav_bytes_to_s64`](../../docs/core_catalog/bindings/audio.lm2#L4286)
 
   **Call shape [`drwav_bytes_to_s64`](../../docs/core_catalog/bindings/audio.lm2#L4286):**
 
   ```lm2
-  audio\dr_wav\drwav_bytes_to_s64(input_data)
+  audio.dr_wav\drwav_bytes_to_s64(input_data)
   ```
 
   **Implementation in header:** [dr_wav.h:8617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8617) · [LMX adapter: audio.lm2:4281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4281)
@@ -162,14 +162,14 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drwav_bytes_to_u16`](../../docs/core_catalog/bindings/audio.lm2#L4296)
+- [`audio.drwav_bytes_to_u16`](../../docs/core_catalog/bindings/audio.lm2#L4296)
 
   Converts bytes from a wav stream to a sized type of native endian.
 
   **Call shape [`drwav_bytes_to_u16`](../../docs/core_catalog/bindings/audio.lm2#L4296):**
 
   ```lm2
-  audio\dr_wav\drwav_bytes_to_u16(input_data)
+  audio.dr_wav\drwav_bytes_to_u16(input_data)
   ```
 
   <a id="worked-capi_2a94760335a88863"></a>
@@ -179,10 +179,10 @@ The file interface manages a container and read position. Audio lengths and posi
 
   ```lm2
   ReadDrwavBytesToU16:
-      const: data :@audio\dr_wav\drwav_uint8
-      return: audio\dr_wav\drwav_uint16
+      const: data :@audio.dr_wav\drwav_uint8
+      return: audio.dr_wav\drwav_uint16
       run:
-          return: audio\dr_wav\drwav_bytes_to_u16(data)
+          return: audio.dr_wav\drwav_bytes_to_u16(data)
   ```
 
   Calling `run` yields a `drwav_uint16` value that another method of the same input type can receive.
@@ -197,12 +197,12 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drwav_bytes_to_u32`](../../docs/core_catalog/bindings/audio.lm2#L4305)
+- [`audio.drwav_bytes_to_u32`](../../docs/core_catalog/bindings/audio.lm2#L4305)
 
   **Call shape [`drwav_bytes_to_u32`](../../docs/core_catalog/bindings/audio.lm2#L4305):**
 
   ```lm2
-  audio\dr_wav\drwav_bytes_to_u32(input_data)
+  audio.dr_wav\drwav_bytes_to_u32(input_data)
   ```
 
   **Implementation in header:** [dr_wav.h:8589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8589) · [LMX adapter: audio.lm2:4300](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4300)
@@ -215,12 +215,12 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drwav_bytes_to_u64`](../../docs/core_catalog/bindings/audio.lm2#L4314)
+- [`audio.drwav_bytes_to_u64`](../../docs/core_catalog/bindings/audio.lm2#L4314)
 
   **Call shape [`drwav_bytes_to_u64`](../../docs/core_catalog/bindings/audio.lm2#L4314):**
 
   ```lm2
-  audio\dr_wav\drwav_bytes_to_u64(input_data)
+  audio.dr_wav\drwav_bytes_to_u64(input_data)
   ```
 
   **Implementation in header:** [dr_wav.h:8610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8610) · [LMX adapter: audio.lm2:4309](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4309)
@@ -233,14 +233,14 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drwav_f32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3796)
+- [`audio.drwav_f32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3796)
 
   Low-level function for converting IEEE 32-bit floating point samples to signed 16-bit PCM samples.
 
   **Call shape [`drwav_f32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3796):**
 
   ```lm2
-  audio\dr_wav\drwav_f32_to_s16(input_pOut input_pIn input_sampleCount)
+  audio.dr_wav\drwav_f32_to_s16(input_pOut input_pIn input_sampleCount)
   ```
 
   **Implementation in header:** [dr_wav.h:7224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-7224) · [LMX adapter: audio.lm2:3787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3787)
@@ -253,14 +253,14 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drwav_f32_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3877)
+- [`audio.drwav_f32_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3877)
 
   Low-level function for converting IEEE 32-bit floating point samples to signed 32-bit PCM samples.
 
   **Call shape [`drwav_f32_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3877):**
 
   ```lm2
-  audio\dr_wav\drwav_f32_to_s32(input_pOut input_pIn input_sampleCount)
+  audio.dr_wav\drwav_f32_to_s32(input_pOut input_pIn input_sampleCount)
   ```
 
   **Implementation in header:** [dr_wav.h:8103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8103) · [LMX adapter: audio.lm2:3868](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3868)
@@ -273,14 +273,14 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drwav_f64_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4171)
+- [`audio.drwav_f64_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4171)
 
   Low-level function for converting IEEE 64-bit floating point samples to IEEE 32-bit floating point samples.
 
   **Call shape [`drwav_f64_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4171):**
 
   ```lm2
-  audio\dr_wav\drwav_f64_to_f32(input_pOut input_pIn input_sampleCount)
+  audio.dr_wav\drwav_f64_to_f32(input_pOut input_pIn input_sampleCount)
   ```
 
   **Implementation in header:** [dr_wav.h:7676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-7676) · [LMX adapter: audio.lm2:4162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4162)
@@ -293,14 +293,14 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drwav_f64_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3782)
+- [`audio.drwav_f64_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3782)
 
   Low-level function for converting IEEE 64-bit floating point samples to signed 16-bit PCM samples.
 
   **Call shape [`drwav_f64_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3782):**
 
   ```lm2
-  audio\dr_wav\drwav_f64_to_s16(input_pOut input_pIn input_sampleCount)
+  audio.dr_wav\drwav_f64_to_s16(input_pOut input_pIn input_sampleCount)
   ```
 
   **Implementation in header:** [dr_wav.h:7241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-7241) · [LMX adapter: audio.lm2:3773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3773)
@@ -313,14 +313,14 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drwav_f64_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3863)
+- [`audio.drwav_f64_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3863)
 
   Low-level function for converting IEEE 64-bit floating point samples to signed 32-bit PCM samples.
 
   **Call shape [`drwav_f64_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3863):**
 
   ```lm2
-  audio\dr_wav\drwav_f64_to_s32(input_pOut input_pIn input_sampleCount)
+  audio.dr_wav\drwav_f64_to_s32(input_pOut input_pIn input_sampleCount)
   ```
 
   **Implementation in header:** [dr_wav.h:8120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8120) · [LMX adapter: audio.lm2:3854](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3854)
@@ -333,12 +333,12 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drwav_fmt_get_format`](../../docs/core_catalog/bindings/audio.lm2#L4258)
+- [`audio.drwav_fmt_get_format`](../../docs/core_catalog/bindings/audio.lm2#L4258)
 
   **Call shape [`drwav_fmt_get_format`](../../docs/core_catalog/bindings/audio.lm2#L4258):**
 
   ```lm2
-  audio\dr_wav\drwav_fmt_get_format(input_pFMT)
+  audio.dr_wav\drwav_fmt_get_format(input_pFMT)
   ```
 
   **Implementation in header:** [dr_wav.h:3157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-3157) · [LMX adapter: audio.lm2:4252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4252)
@@ -351,14 +351,14 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drwav_fourcc_equal`](../../docs/core_catalog/bindings/audio.lm2#L3204)
+- [`audio.drwav_fourcc_equal`](../../docs/core_catalog/bindings/audio.lm2#L3204)
 
   Compares a four-character-code for the purpose of checking the type of a RIFF chunk.
 
   **Call shape [`drwav_fourcc_equal`](../../docs/core_catalog/bindings/audio.lm2#L3204):**
 
   ```lm2
-  audio\dr_wav\drwav_fourcc_equal(input_a input_b)
+  audio.dr_wav\drwav_fourcc_equal(input_a input_b)
   ```
 
   **Implementation in header:** [dr_wav.h:8635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8635) · [LMX adapter: audio.lm2:3196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3196)
@@ -371,14 +371,14 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drwav_free`](../../docs/core_catalog/bindings/audio.lm2#L3170)
+- [`audio.drwav_free`](../../docs/core_catalog/bindings/audio.lm2#L3170)
 
   Frees data that was allocated internally by dr_wav.
 
   **Call shape [`drwav_free`](../../docs/core_catalog/bindings/audio.lm2#L3170):**
 
   ```lm2
-  audio\dr_wav\drwav_free(input_p input_pAllocationCallbacks)
+  audio.dr_wav\drwav_free(input_p input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [dr_wav.h:8570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8570) · [LMX adapter: audio.lm2:3162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3162)
@@ -391,14 +391,14 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drwav_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L4045)
+- [`audio.drwav_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L4045)
 
   Retrieves the current read position in pcm frames.
 
   **Call shape [`drwav_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L4045):**
 
   ```lm2
-  audio\dr_wav\drwav_get_cursor_in_pcm_frames(input_pWav input_pCursor)
+  audio.dr_wav\drwav_get_cursor_in_pcm_frames(input_pWav input_pCursor)
   ```
 
   **Implementation in header:** [dr_wav.h:6252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-6252) · [LMX adapter: audio.lm2:4036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4036)
@@ -411,14 +411,14 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drwav_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L4057)
+- [`audio.drwav_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L4057)
 
   Retrieves the length of the file.
 
   **Call shape [`drwav_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L4057):**
 
   ```lm2
-  audio\dr_wav\drwav_get_length_in_pcm_frames(input_pWav input_pLength)
+  audio.dr_wav\drwav_get_length_in_pcm_frames(input_pWav input_pLength)
   ```
 
   **Implementation in header:** [dr_wav.h:6269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-6269) · [LMX adapter: audio.lm2:4049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4049)
@@ -431,14 +431,14 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drwav_guid_equal`](../../docs/core_catalog/bindings/audio.lm2#L2916)
+- [`audio.drwav_guid_equal`](../../docs/core_catalog/bindings/audio.lm2#L2916)
 
   Compares a GUID for the purpose of checking the type of a Wave64 chunk.
 
   **Call shape [`drwav_guid_equal`](../../docs/core_catalog/bindings/audio.lm2#L2916):**
 
   ```lm2
-  audio\dr_wav\drwav_guid_equal(input_a input_b)
+  audio.dr_wav\drwav_guid_equal(input_a input_b)
   ```
 
   **Implementation in header:** [dr_wav.h:8623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8623) · [LMX adapter: audio.lm2:2909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2909)
@@ -451,14 +451,14 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drwav_init`](../../docs/core_catalog/bindings/audio.lm2#L3579)
+- [`audio.drwav_init`](../../docs/core_catalog/bindings/audio.lm2#L3579)
 
   Initializes a pre-allocated drwav object for reading.
 
   **Call shape [`drwav_init`](../../docs/core_catalog/bindings/audio.lm2#L3579):**
 
   ```lm2
-  audio\dr_wav\drwav_init(input_pWav input_onRead input_onSeek input_onTell input_pUserData input_pAllocationCallbacks)
+  audio.dr_wav\drwav_init(input_pWav input_onRead input_onSeek input_onTell input_pUserData input_pAllocationCallbacks)
   ```
 
   <details>
@@ -502,12 +502,12 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drwav_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L3529)
+- [`audio.drwav_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L3529)
 
   **Call shape [`drwav_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L3529):**
 
   ```lm2
-  audio\dr_wav\drwav_init_ex(input_pWav input_onRead input_onSeek input_onTell input_onChunk input_pReadSeekTellUserData input_pChunkUserData input_flags input_pAllocationCallbacks)
+  audio.dr_wav\drwav_init_ex(input_pWav input_onRead input_onSeek input_onTell input_onChunk input_pReadSeekTellUserData input_pChunkUserData input_flags input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [dr_wav.h:4024](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-4024) · [LMX adapter: audio.lm2:3504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3504)
@@ -520,14 +520,14 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drwav_init_file`](../../docs/core_catalog/bindings/audio.lm2#L3261)
+- [`audio.drwav_init_file`](../../docs/core_catalog/bindings/audio.lm2#L3261)
 
   Helper for initializing a wave file for reading using stdio.
 
   **Call shape [`drwav_init_file`](../../docs/core_catalog/bindings/audio.lm2#L3261):**
 
   ```lm2
-  audio\dr_wav\drwav_init_file(input_pWav input_filename input_pAllocationCallbacks)
+  audio.dr_wav\drwav_init_file(input_pWav input_filename input_pAllocationCallbacks)
   ```
 
   <details>
@@ -549,12 +549,12 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drwav_init_file_ex`](../../docs/core_catalog/bindings/audio.lm2#L3227)
+- [`audio.drwav_init_file_ex`](../../docs/core_catalog/bindings/audio.lm2#L3227)
 
   **Call shape [`drwav_init_file_ex`](../../docs/core_catalog/bindings/audio.lm2#L3227):**
 
   ```lm2
-  audio\dr_wav\drwav_init_file_ex(input_pWav input_filename input_onChunk input_pChunkUserData input_flags input_pAllocationCallbacks)
+  audio.dr_wav\drwav_init_file_ex(input_pWav input_filename input_onChunk input_pChunkUserData input_flags input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [dr_wav.h:5484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-5484) · [LMX adapter: audio.lm2:3209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3209)
@@ -567,12 +567,12 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drwav_init_file_ex_w`](../../docs/core_catalog/bindings/audio.lm2#L3407)
+- [`audio.drwav_init_file_ex_w`](../../docs/core_catalog/bindings/audio.lm2#L3407)
 
   **Call shape [`drwav_init_file_ex_w`](../../docs/core_catalog/bindings/audio.lm2#L3407):**
 
   ```lm2
-  audio\dr_wav\drwav_init_file_ex_w(input_pWav input_filename input_onChunk input_pChunkUserData input_flags input_pAllocationCallbacks)
+  audio.dr_wav\drwav_init_file_ex_w(input_pWav input_filename input_onChunk input_pChunkUserData input_flags input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [dr_wav.h:5501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-5501) · [LMX adapter: audio.lm2:3389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3389)
@@ -585,12 +585,12 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drwav_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L3440)
+- [`audio.drwav_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L3440)
 
   **Call shape [`drwav_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L3440):**
 
   ```lm2
-  audio\dr_wav\drwav_init_file_w(input_pWav input_filename input_pAllocationCallbacks)
+  audio.dr_wav\drwav_init_file_w(input_pWav input_filename input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [dr_wav.h:5496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-5496) · [LMX adapter: audio.lm2:3430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3430)
@@ -603,12 +603,12 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drwav_init_file_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L3245)
+- [`audio.drwav_init_file_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L3245)
 
   **Call shape [`drwav_init_file_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L3245):**
 
   ```lm2
-  audio\dr_wav\drwav_init_file_with_metadata(input_pWav input_filename input_flags input_pAllocationCallbacks)
+  audio.dr_wav\drwav_init_file_with_metadata(input_pWav input_filename input_flags input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [dr_wav.h:5513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-5513) · [LMX adapter: audio.lm2:3232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3232)
@@ -621,12 +621,12 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drwav_init_file_with_metadata_w`](../../docs/core_catalog/bindings/audio.lm2#L3425)
+- [`audio.drwav_init_file_with_metadata_w`](../../docs/core_catalog/bindings/audio.lm2#L3425)
 
   **Call shape [`drwav_init_file_with_metadata_w`](../../docs/core_catalog/bindings/audio.lm2#L3425):**
 
   ```lm2
-  audio\dr_wav\drwav_init_file_with_metadata_w(input_pWav input_filename input_flags input_pAllocationCallbacks)
+  audio.dr_wav\drwav_init_file_with_metadata_w(input_pWav input_filename input_flags input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [dr_wav.h:5525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-5525) · [LMX adapter: audio.lm2:3412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3412)
@@ -639,14 +639,14 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drwav_init_memory`](../../docs/core_catalog/bindings/audio.lm2#L3384)
+- [`audio.drwav_init_memory`](../../docs/core_catalog/bindings/audio.lm2#L3384)
 
   Helper for initializing a loader from a pre-allocated memory buffer.
 
   **Call shape [`drwav_init_memory`](../../docs/core_catalog/bindings/audio.lm2#L3384):**
 
   ```lm2
-  audio\dr_wav\drwav_init_memory(input_pWav input_data input_dataSize input_pAllocationCallbacks)
+  audio.dr_wav\drwav_init_memory(input_pWav input_data input_dataSize input_pAllocationCallbacks)
   ```
 
   <details>
@@ -669,12 +669,12 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drwav_init_memory_ex`](../../docs/core_catalog/bindings/audio.lm2#L3346)
+- [`audio.drwav_init_memory_ex`](../../docs/core_catalog/bindings/audio.lm2#L3346)
 
   **Call shape [`drwav_init_memory_ex`](../../docs/core_catalog/bindings/audio.lm2#L3346):**
 
   ```lm2
-  audio\dr_wav\drwav_init_memory_ex(input_pWav input_data input_dataSize input_onChunk input_pChunkUserData input_flags input_pAllocationCallbacks)
+  audio.dr_wav\drwav_init_memory_ex(input_pWav input_data input_dataSize input_onChunk input_pChunkUserData input_flags input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [dr_wav.h:5764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-5764) · [LMX adapter: audio.lm2:3326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3326)
@@ -687,12 +687,12 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drwav_init_memory_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L3366)
+- [`audio.drwav_init_memory_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L3366)
 
   **Call shape [`drwav_init_memory_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L3366):**
 
   ```lm2
-  audio\dr_wav\drwav_init_memory_with_metadata(input_pWav input_data input_dataSize input_flags input_pAllocationCallbacks)
+  audio.dr_wav\drwav_init_memory_with_metadata(input_pWav input_data input_dataSize input_flags input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [dr_wav.h:5781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-5781) · [LMX adapter: audio.lm2:3351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3351)
@@ -705,12 +705,12 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drwav_init_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L3555)
+- [`audio.drwav_init_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L3555)
 
   **Call shape [`drwav_init_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L3555):**
 
   ```lm2
-  audio\dr_wav\drwav_init_with_metadata(input_pWav input_onRead input_onSeek input_onTell input_pUserData input_flags input_pAllocationCallbacks)
+  audio.dr_wav\drwav_init_with_metadata(input_pWav input_onRead input_onSeek input_onTell input_pUserData input_flags input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [dr_wav.h:4033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-4033) · [LMX adapter: audio.lm2:3534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3534)
@@ -723,14 +723,14 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drwav_mulaw_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4221)
+- [`audio.drwav_mulaw_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4221)
 
   Low-level function for converting u-law samples to IEEE 32-bit floating point samples.
 
   **Call shape [`drwav_mulaw_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4221):**
 
   ```lm2
-  audio\dr_wav\drwav_mulaw_to_f32(input_pOut input_pIn input_sampleCount)
+  audio.dr_wav\drwav_mulaw_to_f32(input_pOut input_pIn input_sampleCount)
   ```
 
   **Implementation in header:** [dr_wav.h:7702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-7702) · [LMX adapter: audio.lm2:4204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4204)
@@ -743,14 +743,14 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drwav_mulaw_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3832)
+- [`audio.drwav_mulaw_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3832)
 
   Low-level function for converting u-law samples to signed 16-bit PCM samples.
 
   **Call shape [`drwav_mulaw_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3832):**
 
   ```lm2
-  audio\dr_wav\drwav_mulaw_to_s16(input_pOut input_pIn input_sampleCount)
+  audio.dr_wav\drwav_mulaw_to_s16(input_pOut input_pIn input_sampleCount)
   ```
 
   **Implementation in header:** [dr_wav.h:7266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-7266) · [LMX adapter: audio.lm2:3815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3815)
@@ -763,14 +763,14 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drwav_mulaw_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3913)
+- [`audio.drwav_mulaw_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3913)
 
   Low-level function for converting u-law samples to signed 32-bit PCM samples.
 
   **Call shape [`drwav_mulaw_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3913):**
 
   ```lm2
-  audio\dr_wav\drwav_mulaw_to_s32(input_pOut input_pIn input_sampleCount)
+  audio.dr_wav\drwav_mulaw_to_s32(input_pOut input_pIn input_sampleCount)
   ```
 
   **Implementation in header:** [dr_wav.h:8150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8150) · [LMX adapter: audio.lm2:3896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3896)
@@ -783,14 +783,14 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drwav_s16_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4185)
+- [`audio.drwav_s16_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4185)
 
   Low-level function for converting signed 16-bit PCM samples to IEEE 32-bit floating point samples.
 
   **Call shape [`drwav_s16_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4185):**
 
   ```lm2
-  audio\dr_wav\drwav_s16_to_f32(input_pOut input_pIn input_sampleCount)
+  audio.dr_wav\drwav_s16_to_f32(input_pOut input_pIn input_sampleCount)
   ```
 
   **Implementation in header:** [dr_wav.h:7638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-7638) · [LMX adapter: audio.lm2:4176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4176)
@@ -803,14 +803,14 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drwav_s16_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3891)
+- [`audio.drwav_s16_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3891)
 
   Low-level function for converting signed 16-bit PCM samples to signed 32-bit PCM samples.
 
   **Call shape [`drwav_s16_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3891):**
 
   ```lm2
-  audio\dr_wav\drwav_s16_to_s32(input_pOut input_pIn input_sampleCount)
+  audio.dr_wav\drwav_s16_to_s32(input_pOut input_pIn input_sampleCount)
   ```
 
   **Implementation in header:** [dr_wav.h:8077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8077) · [LMX adapter: audio.lm2:3882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3882)
@@ -823,14 +823,14 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drwav_s24_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4230)
+- [`audio.drwav_s24_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4230)
 
   Low-level function for converting packed signed 24-bit PCM samples in native byte order to IEEE 32-bit floating point samples.
 
   **Call shape [`drwav_s24_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4230):**
 
   ```lm2
-  audio\dr_wav\drwav_s24_to_f32(input_pOut input_pIn input_sampleCount)
+  audio.dr_wav\drwav_s24_to_f32(input_pOut input_pIn input_sampleCount)
   ```
 
   **Implementation in header:** [dr_wav.h:7651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-7651) · [LMX adapter: audio.lm2:4204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4204)
@@ -843,14 +843,14 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drwav_s24_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3841)
+- [`audio.drwav_s24_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3841)
 
   Low-level function for converting packed signed 24-bit PCM samples in native byte order to signed 16-bit PCM samples.
 
   **Call shape [`drwav_s24_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3841):**
 
   ```lm2
-  audio\dr_wav\drwav_s24_to_s16(input_pOut input_pIn input_sampleCount)
+  audio.dr_wav\drwav_s24_to_s16(input_pOut input_pIn input_sampleCount)
   ```
 
   **Implementation in header:** [dr_wav.h:7205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-7205) · [LMX adapter: audio.lm2:3815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3815)
@@ -863,14 +863,14 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drwav_s24_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3922)
+- [`audio.drwav_s24_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3922)
 
   Low-level function for converting packed signed 24-bit PCM samples in native byte order to signed 32-bit PCM samples.
 
   **Call shape [`drwav_s24_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3922):**
 
   ```lm2
-  audio\dr_wav\drwav_s24_to_s32(input_pOut input_pIn input_sampleCount)
+  audio.dr_wav\drwav_s24_to_s32(input_pOut input_pIn input_sampleCount)
   ```
 
   **Implementation in header:** [dr_wav.h:8090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8090) · [LMX adapter: audio.lm2:3896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3896)
@@ -883,14 +883,14 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drwav_s32_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4199)
+- [`audio.drwav_s32_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4199)
 
   Low-level function for converting signed 32-bit PCM samples to IEEE 32-bit floating point samples.
 
   **Call shape [`drwav_s32_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4199):**
 
   ```lm2
-  audio\dr_wav\drwav_s32_to_f32(input_pOut input_pIn input_sampleCount)
+  audio.dr_wav\drwav_s32_to_f32(input_pOut input_pIn input_sampleCount)
   ```
 
   **Implementation in header:** [dr_wav.h:7664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-7664) · [LMX adapter: audio.lm2:4190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4190)
@@ -903,14 +903,14 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drwav_s32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3810)
+- [`audio.drwav_s32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3810)
 
   Low-level function for converting signed 32-bit PCM samples to signed 16-bit PCM samples.
 
   **Call shape [`drwav_s32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3810):**
 
   ```lm2
-  audio\dr_wav\drwav_s32_to_s16(input_pOut input_pIn input_sampleCount)
+  audio.dr_wav\drwav_s32_to_s16(input_pOut input_pIn input_sampleCount)
   ```
 
   **Implementation in header:** [dr_wav.h:7213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-7213) · [LMX adapter: audio.lm2:3801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3801)
@@ -923,14 +923,14 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drwav_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L3593)
+- [`audio.drwav_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L3593)
 
   Seeks to the given PCM frame.
 
   **Call shape [`drwav_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L3593):**
 
   ```lm2
-  audio\dr_wav\drwav_seek_to_pcm_frame(input_pWav input_targetFrameIndex)
+  audio.dr_wav\drwav_seek_to_pcm_frame(input_pWav input_targetFrameIndex)
   ```
 
   <details>
@@ -950,14 +950,14 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drwav_take_ownership_of_metadata`](../../docs/core_catalog/bindings/audio.lm2#L4345)
+- [`audio.drwav_take_ownership_of_metadata`](../../docs/core_catalog/bindings/audio.lm2#L4345)
 
   Take ownership of the metadata objects that were allocated via one of the init_with_metadata() function calls. The init_with_metdata functions perform a single heap allocation for this metadata.
 
   **Call shape [`drwav_take_ownership_of_metadata`](../../docs/core_catalog/bindings/audio.lm2#L4345):**
 
   ```lm2
-  audio\dr_wav\drwav_take_ownership_of_metadata(input_pWav)
+  audio.dr_wav\drwav_take_ownership_of_metadata(input_pWav)
   ```
 
   <details>
@@ -979,14 +979,14 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drwav_u8_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4238)
+- [`audio.drwav_u8_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4238)
 
   Low-level function for converting unsigned 8-bit PCM samples to IEEE 32-bit floating point samples.
 
   **Call shape [`drwav_u8_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4238):**
 
   ```lm2
-  audio\dr_wav\drwav_u8_to_f32(input_pOut input_pIn input_sampleCount)
+  audio.dr_wav\drwav_u8_to_f32(input_pOut input_pIn input_sampleCount)
   ```
 
   **Implementation in header:** [dr_wav.h:7625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-7625) · [LMX adapter: audio.lm2:4204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4204)
@@ -999,14 +999,14 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drwav_u8_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3849)
+- [`audio.drwav_u8_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3849)
 
   Low-level function for converting unsigned 8-bit PCM samples to signed 16-bit PCM samples.
 
   **Call shape [`drwav_u8_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3849):**
 
   ```lm2
-  audio\dr_wav\drwav_u8_to_s16(input_pOut input_pIn input_sampleCount)
+  audio.dr_wav\drwav_u8_to_s16(input_pOut input_pIn input_sampleCount)
   ```
 
   **Implementation in header:** [dr_wav.h:7184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-7184) · [LMX adapter: audio.lm2:3815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3815)
@@ -1019,14 +1019,14 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drwav_u8_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3930)
+- [`audio.drwav_u8_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3930)
 
   Low-level function for converting unsigned 8-bit PCM samples to signed 32-bit PCM samples.
 
   **Call shape [`drwav_u8_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3930):**
 
   ```lm2
-  audio\dr_wav\drwav_u8_to_s32(input_pOut input_pIn input_sampleCount)
+  audio.dr_wav\drwav_u8_to_s32(input_pOut input_pIn input_sampleCount)
   ```
 
   **Implementation in header:** [dr_wav.h:8064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8064) · [LMX adapter: audio.lm2:3896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3896)
@@ -1039,14 +1039,14 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drwav_uninit`](../../docs/core_catalog/bindings/audio.lm2#L4334)
+- [`audio.drwav_uninit`](../../docs/core_catalog/bindings/audio.lm2#L4334)
 
   Uninitializes the given drwav object.
 
   **Call shape [`drwav_uninit`](../../docs/core_catalog/bindings/audio.lm2#L4334):**
 
   ```lm2
-  audio\dr_wav\drwav_uninit(input_pWav)
+  audio.dr_wav\drwav_uninit(input_pWav)
   ```
 
   <details>
@@ -1066,14 +1066,14 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drwav_version`](../../docs/core_catalog/bindings/audio.lm2#L4357)
+- [`audio.drwav_version`](../../docs/core_catalog/bindings/audio.lm2#L4357)
 
   Flags to pass into drwav_init_ex(), etc.
 
   **Call shape [`drwav_version`](../../docs/core_catalog/bindings/audio.lm2#L4357):**
 
   ```lm2
-  audio\dr_wav\drwav_version(input_pMajor input_pMinor input_pRevision)
+  audio.dr_wav\drwav_version(input_pMajor input_pMinor input_pRevision)
   ```
 
   **Implementation in header:** [dr_wav.h:1492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1492) · [LMX adapter: audio.lm2:4350](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4350)
@@ -1086,12 +1086,12 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drwav_version_string`](../../docs/core_catalog/bindings/audio.lm2#L4247)
+- [`audio.drwav_version_string`](../../docs/core_catalog/bindings/audio.lm2#L4247)
 
   **Call shape [`drwav_version_string`](../../docs/core_catalog/bindings/audio.lm2#L4247):**
 
   ```lm2
-  audio\dr_wav\drwav_version_string()
+  audio.dr_wav\drwav_version_string()
   ```
 
   **Implementation in header:** [dr_wav.h:1507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1507) · [LMX adapter: audio.lm2:4242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4242)
@@ -1111,10 +1111,10 @@ The two bytes of a WAV sample are stored low byte first. Read hexadecimal bytes 
 
 ```lm2
 WaveSample:
-    const: bytes :@audio\dr_wav\drwav_uint8
-    return: audio\dr_wav\drwav_int16
+    const: bytes :@audio.dr_wav\drwav_uint8
+    return: audio.dr_wav\drwav_int16
     run:
-        return: audio\dr_wav\drwav_bytes_to_s16(bytes)
+        return: audio.dr_wav\drwav_bytes_to_s16(bytes)
 ```
 
 The result is `0x1234`, or 4660, in a signed 16-bit sample.
@@ -1135,12 +1135,12 @@ The result is `0x1234`, or 4660, in a signed 16-bit sample.
 | `offset`, `origin`, `pCursor` | Byte offset, seek origin and destination for the current position. |
 | `ppData`, `pSize`, `pInfo` | Whole-file read result and size, or file information. |
 
-- [`audio\ma_default_vfs_init`](../../docs/core_catalog/bindings/audio.lm2#L44688)
+- [`audio.ma_default_vfs_init`](../../docs/core_catalog/bindings/audio.lm2#L44688)
 
   **Call shape [`ma_default_vfs_init`](../../docs/core_catalog/bindings/audio.lm2#L44688):**
 
   ```lm2
-  audio\miniaudio\ma_default_vfs_init(input_pVFS input_pAllocationCallbacks)
+  audio.miniaudio\ma_default_vfs_init(input_pVFS input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [miniaudio.h:61959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-61959) · [LMX adapter: audio.lm2:44679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44679)
@@ -1153,12 +1153,12 @@ The result is `0x1234`, or 4660, in a signed 16-bit sample.
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_vfs_close`](../../docs/core_catalog/bindings/audio.lm2#L49377)
+- [`audio.ma_vfs_close`](../../docs/core_catalog/bindings/audio.lm2#L49377)
 
   **Call shape [`ma_vfs_close`](../../docs/core_catalog/bindings/audio.lm2#L49377):**
 
   ```lm2
-  audio\miniaudio\ma_vfs_close(input_pVFS input_file)
+  audio.miniaudio\ma_vfs_close(input_pVFS input_file)
   ```
 
   <a id="worked-capi_deea74e2c4b8925c"></a>
@@ -1168,11 +1168,11 @@ The result is `0x1234`, or 4660, in a signed 16-bit sample.
 
   ```lm2
   CloseTrack:
-      filesystem :@audio\miniaudio\ma_vfs
-      file :audio\miniaudio\ma_vfs_file
-      return: audio\miniaudio\ma_result
+      filesystem :@audio.miniaudio\ma_vfs
+      file :audio.miniaudio\ma_vfs_file
+      return: audio.miniaudio\ma_result
       run:
-          return: audio\miniaudio\ma_vfs_close(filesystem file)
+          return: audio.miniaudio\ma_vfs_close(filesystem file)
   ```
 
   Status 0 means success. The closed file must no longer be passed to a read operation.
@@ -1187,12 +1187,12 @@ The result is `0x1234`, or 4660, in a signed 16-bit sample.
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_vfs_info`](../../docs/core_catalog/bindings/audio.lm2#L49447)
+- [`audio.ma_vfs_info`](../../docs/core_catalog/bindings/audio.lm2#L49447)
 
   **Call shape [`ma_vfs_info`](../../docs/core_catalog/bindings/audio.lm2#L49447):**
 
   ```lm2
-  audio\miniaudio\ma_vfs_info(input_pVFS input_file input_pInfo)
+  audio.miniaudio\ma_vfs_info(input_pVFS input_file input_pInfo)
   ```
 
   **Implementation in header:** [miniaudio.h:61251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-61251) · [LMX adapter: audio.lm2:49437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49437)
@@ -1205,12 +1205,12 @@ The result is `0x1234`, or 4660, in a signed 16-bit sample.
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_vfs_open`](../../docs/core_catalog/bindings/audio.lm2#L49225)
+- [`audio.ma_vfs_open`](../../docs/core_catalog/bindings/audio.lm2#L49225)
 
   **Call shape [`ma_vfs_open`](../../docs/core_catalog/bindings/audio.lm2#L49225):**
 
   ```lm2
-  audio\miniaudio\ma_vfs_open(input_pVFS input_pFilePath input_openMode input_pFile)
+  audio.miniaudio\ma_vfs_open(input_pVFS input_pFilePath input_openMode input_pFile)
   ```
 
   **Implementation in header:** [miniaudio.h:61108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-61108) · [LMX adapter: audio.lm2:49212](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49212)
@@ -1223,12 +1223,12 @@ The result is `0x1234`, or 4660, in a signed 16-bit sample.
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_vfs_open_and_read_file`](../../docs/core_catalog/bindings/audio.lm2#L49307)
+- [`audio.ma_vfs_open_and_read_file`](../../docs/core_catalog/bindings/audio.lm2#L49307)
 
   **Call shape [`ma_vfs_open_and_read_file`](../../docs/core_catalog/bindings/audio.lm2#L49307):**
 
   ```lm2
-  audio\miniaudio\ma_vfs_open_and_read_file(input_pVFS input_pFilePath input_ppData input_pSize input_pAllocationCallbacks)
+  audio.miniaudio\ma_vfs_open_and_read_file(input_pVFS input_pFilePath input_ppData input_pSize input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [miniaudio.h:62116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-62116) · [LMX adapter: audio.lm2:49292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49292)
@@ -1241,12 +1241,12 @@ The result is `0x1234`, or 4660, in a signed 16-bit sample.
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_vfs_open_w`](../../docs/core_catalog/bindings/audio.lm2#L49325)
+- [`audio.ma_vfs_open_w`](../../docs/core_catalog/bindings/audio.lm2#L49325)
 
   **Call shape [`ma_vfs_open_w`](../../docs/core_catalog/bindings/audio.lm2#L49325):**
 
   ```lm2
-  audio\miniaudio\ma_vfs_open_w(input_pVFS input_pFilePath input_openMode input_pFile)
+  audio.miniaudio\ma_vfs_open_w(input_pVFS input_pFilePath input_openMode input_pFile)
   ```
 
   **Implementation in header:** [miniaudio.h:61129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-61129) · [LMX adapter: audio.lm2:49312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49312)
@@ -1259,12 +1259,12 @@ The result is `0x1234`, or 4660, in a signed 16-bit sample.
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_vfs_read`](../../docs/core_catalog/bindings/audio.lm2#L49432)
+- [`audio.ma_vfs_read`](../../docs/core_catalog/bindings/audio.lm2#L49432)
 
   **Call shape [`ma_vfs_read`](../../docs/core_catalog/bindings/audio.lm2#L49432):**
 
   ```lm2
-  audio\miniaudio\ma_vfs_read(input_pVFS input_file input_pDst input_sizeInBytes input_pBytesRead)
+  audio.miniaudio\ma_vfs_read(input_pVFS input_file input_pDst input_sizeInBytes input_pBytesRead)
   ```
 
   **Implementation in header:** [miniaudio.h:61165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-61165) · [LMX adapter: audio.lm2:49418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49418)
@@ -1277,12 +1277,12 @@ The result is `0x1234`, or 4660, in a signed 16-bit sample.
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_vfs_seek`](../../docs/core_catalog/bindings/audio.lm2#L49413)
+- [`audio.ma_vfs_seek`](../../docs/core_catalog/bindings/audio.lm2#L49413)
 
   **Call shape [`ma_vfs_seek`](../../docs/core_catalog/bindings/audio.lm2#L49413):**
 
   ```lm2
-  audio\miniaudio\ma_vfs_seek(input_pVFS input_file input_offset input_origin)
+  audio.miniaudio\ma_vfs_seek(input_pVFS input_file input_offset input_origin)
   ```
 
   **Implementation in header:** [miniaudio.h:61215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-61215) · [LMX adapter: audio.lm2:49401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49401)
@@ -1295,12 +1295,12 @@ The result is `0x1234`, or 4660, in a signed 16-bit sample.
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_vfs_tell`](../../docs/core_catalog/bindings/audio.lm2#L49462)
+- [`audio.ma_vfs_tell`](../../docs/core_catalog/bindings/audio.lm2#L49462)
 
   **Call shape [`ma_vfs_tell`](../../docs/core_catalog/bindings/audio.lm2#L49462):**
 
   ```lm2
-  audio\miniaudio\ma_vfs_tell(input_pVFS input_file input_pCursor)
+  audio.miniaudio\ma_vfs_tell(input_pVFS input_file input_pCursor)
   ```
 
   **Implementation in header:** [miniaudio.h:61230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-61230) · [LMX adapter: audio.lm2:49452](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49452)
@@ -1313,12 +1313,12 @@ The result is `0x1234`, or 4660, in a signed 16-bit sample.
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_vfs_write`](../../docs/core_catalog/bindings/audio.lm2#L49396)
+- [`audio.ma_vfs_write`](../../docs/core_catalog/bindings/audio.lm2#L49396)
 
   **Call shape [`ma_vfs_write`](../../docs/core_catalog/bindings/audio.lm2#L49396):**
 
   ```lm2
-  audio\miniaudio\ma_vfs_write(input_pVFS input_file input_pSrc input_sizeInBytes input_pBytesWritten)
+  audio.miniaudio\ma_vfs_write(input_pVFS input_file input_pSrc input_sizeInBytes input_pBytesWritten)
   ```
 
   **Implementation in header:** [miniaudio.h:61196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-61196) · [LMX adapter: audio.lm2:49382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49382)

@@ -34,8 +34,8 @@ C99Help_geospatial_geodesic:
     ---
     Fixture:
         entry :[]char "capi_526003efb9fc7595"
-        adapter :[]char "geo\\geod_geninverse"
-        call :[]char "geo\\geod_geninverse"
+        adapter :[]char "geo.geod_geninverse"
+        call :[]char "geo.geod_geninverse"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "g"
@@ -79,16 +79,16 @@ C99Help_geospatial_geodesic:
             meaning :[]char "Admitted null double pointer; area is not requested."
     ---
     Contracts:
-        ObserveDistanceMeters :: (const: input0 :@geo\geodesic\struct_geod_geodesic; double: input1 input2 input3 input4; @double: input5 input6 input7 input8 input9 input10 input11; nativeResult :geo\geodesic\double_GEOD_DLL; return: double)
+        ObserveDistanceMeters :: (const: input0 :@geo.geodesic\struct_geod_geodesic; double: input1 input2 input3 input4; @double: input5 input6 input7 input8 input9 input10 input11; nativeResult :geo.geodesic\double_GEOD_DLL; return: double)
     ---
     Examples:
         usage:
-            const: g :@geo\geodesic\struct_geod_geodesic
+            const: g :@geo.geodesic\struct_geod_geodesic
             double: lat1 lon1 lat2 lon2
             @double: ps12 pazi1 pazi2 pm12 pM12 pM21 pS12
-            return: geo\geodesic\double_GEOD_DLL
+            return: geo.geodesic\double_GEOD_DLL
             run:
-                return: geo\geod_geninverse(g lat1 lon1 lat2 lon2 ps12 pazi1 pazi2 pm12 pM12 pM21 pS12)
+                return: geo.geod_geninverse(g lat1 lon1 lat2 lon2 ps12 pazi1 pazi2 pm12 pM12 pM21 pS12)
     ---
     Tests:
         file :[]char "geospatial_geodesic.help.lm2"
@@ -103,7 +103,7 @@ C99Help_geospatial_geodesic:
             resultType :[]char "double"
             expected :[]char "0.0"
         behavior:
-            const: g :@geo\geodesic\struct_geod_geodesic
+            const: g :@geo.geodesic\struct_geod_geodesic
             double: lat1 lon1 lat2 lon2
             @double: ps12 pazi1 pazi2 pm12 pM12 pM21 pS12
             observeDistanceMeters :@C99Help_geospatial_geodesic\Contracts\ObserveDistanceMeters
@@ -111,7 +111,7 @@ C99Help_geospatial_geodesic:
             check:
                 throws: copy(@(observeDistanceMeters\throws))
                 savedDistanceMeters :@C99Help_geospatial_geodesic\Contracts\ObserveDistanceMeters observeDistanceMeters
-                const: input00_00 :@geo\geodesic\struct_geod_geodesic g
+                const: input00_00 :@geo.geodesic\struct_geod_geodesic g
                 double:
                     input00_01 := lat1
                     input00_02 := lon1
@@ -125,7 +125,7 @@ C99Help_geospatial_geodesic:
                     input00_09 := pM12
                     input00_10 := pM21
                     input00_11 := pS12
-                actual00 :geo\geodesic\double_GEOD_DLL C99Help_geospatial_geodesic\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05 input00_06 input00_07 input00_08 input00_09 input00_10 input00_11)
+                actual00 :geo.geodesic\double_GEOD_DLL C99Help_geospatial_geodesic\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05 input00_06 input00_07 input00_08 input00_09 input00_10 input00_11)
                 if: actual00 != (0.0)
                     return: 0
                 observed0DistanceMeters :double savedDistanceMeters(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05 input00_06 input00_07 input00_08 input00_09 input00_10 input00_11 actual00)

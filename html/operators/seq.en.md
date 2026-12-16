@@ -47,7 +47,7 @@ Order:
         return: seq\mapMany((prices; quantities; discounts), @(OrderLine\amount))
 ```
 
-[LMX example](../../docs/spec/examples/sequences/map_many.lm3) · [`seq\mapMany`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L50)
+[LMX example](../../docs/spec/examples/sequences/map_many.lm3) · [`seq.mapMany`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L50)
 
 The first call to `amount` receives `10`, `2` and `1`. The first line costs `10 × 2 − 1 = 19` and the second costs `20 × 3 − 4 = 56`. There is no third quantity, so `Order\totals()` returns two records with values `19` and `56`.
 
@@ -55,132 +55,132 @@ If any list is empty, the result is empty. Passing an empty group of lists raise
 
 | Method | Form | Action |
 | --- | --- | --- |
-| [`seq\filter`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L80) | `filter(items, accepts)` | Keep elements accepted by a predicate in source order and storage profile. |
-| [`seq\foldl`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L108) | `foldl(items, seed, step)` | Accumulate from left to right starting with the supplied seed. |
-| [`seq\groupBy`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L259) | `groupBy(items, keyOf, sameKey)` | Group elements by keys while preserving group and element order. Defaults: `keyOf` — `0`, `sameKey` — `0`. |
-| [`seq\map`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L68) | `map(items, transform)` | Apply a method to each element in order and collect the results. |
-| [`seq\mapMany`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L50) | `mapMany(sources, transform)` | Pass one element per source to the method and collect the results. |
-| [`seq\scanl`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L167) | `scanl(items, seed, step)` | Return the seed and every intermediate left-to-right accumulation result. |
-| [`seq\transpose`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L218) | `transpose(rows)` | Transpose a rectangular Structure of rows. |
-| [`seq\traverse`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L193) | `traverse(items, next)` | Collect present Maybe results and stop at the first absence. |
-| [`seq\zip`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L132) | `zip(first, second)` | Pair corresponding elements up to the shorter sequence's length. |
-| [`seq\zipWith`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L154) | `zipWith(first, second, combine)` | Apply a binary method to corresponding elements of two sequences. |
+| [`seq.filter`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L80) | `filter(items, accepts)` | Keep elements accepted by a predicate in source order and storage profile. |
+| [`seq.foldl`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L108) | `foldl(items, seed, step)` | Accumulate from left to right starting with the supplied seed. |
+| [`seq.groupBy`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L259) | `groupBy(items, keyOf, sameKey)` | Group elements by keys while preserving group and element order. Defaults: `keyOf` — `0`, `sameKey` — `0`. |
+| [`seq.map`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L68) | `map(items, transform)` | Apply a method to each element in order and collect the results. |
+| [`seq.mapMany`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L50) | `mapMany(sources, transform)` | Pass one element per source to the method and collect the results. |
+| [`seq.scanl`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L167) | `scanl(items, seed, step)` | Return the seed and every intermediate left-to-right accumulation result. |
+| [`seq.transpose`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L218) | `transpose(rows)` | Transpose a rectangular Structure of rows. |
+| [`seq.traverse`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L193) | `traverse(items, next)` | Collect present Maybe results and stop at the first absence. |
+| [`seq.zip`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L132) | `zip(first, second)` | Pair corresponding elements up to the shorter sequence's length. |
+| [`seq.zipWith`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L154) | `zipWith(first, second, combine)` | Apply a binary method to corresponding elements of two sequences. |
 
 ### Values and continuations
 
 | Method | Form | Action |
 | --- | --- | --- |
-| [`seq\bind`](../../docs/spec/patterns/LMX_Fn_Receivers/src/containers.lmx#L91) (Array) | `bind(input, next)` | Apply a method to elements and concatenate its result sequences by one level. |
-| [`seq\list`](../../docs/spec/patterns/LMX_Fn_Receivers/src/containers.lmx#L83) | `list(values)` | Create a shallow sequence copy in a reference Array. |
+| [`seq.bind`](../../docs/spec/patterns/LMX_Fn_Receivers/src/containers.lmx#L91) (Array) | `bind(input, next)` | Apply a method to elements and concatenate its result sequences by one level. |
+| [`seq.list`](../../docs/spec/patterns/LMX_Fn_Receivers/src/containers.lmx#L83) | `list(values)` | Create a shallow sequence copy in a reference Array. |
 
 ### Search, comparison and retry
 
 | Method | Form | Action |
 | --- | --- | --- |
-| [`seq\findFirst`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreComparisonGroups.lmx#L9) | `findFirst(items, accepts)` | Return Maybe containing the first element accepted by the predicate. |
+| [`seq.findFirst`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreComparisonGroups.lmx#L9) | `findFirst(items, accepts)` | Return Maybe containing the first element accepted by the predicate. |
 
 ### Sorting and distinct values
 
 | Method | Form | Action |
 | --- | --- | --- |
-| [`seq\sort`](../../docs/spec/patterns/LMX_Fn_Receivers/src/corePerlExamples.lmx#L15) | `sort(items, compare)` | Create a stably sorted sequence under the supplied comparison. |
-| [`seq\unique`](../../docs/spec/patterns/LMX_Fn_Receivers/src/corePerlExamples.lmx#L77) | `unique(items, same)` | Retain first occurrences of distinct values in source order. Defaults: `same` — `0`. |
+| [`seq.sort`](../../docs/spec/patterns/LMX_Fn_Receivers/src/corePerlExamples.lmx#L15) | `sort(items, compare)` | Create a stably sorted sequence under the supplied comparison. |
+| [`seq.unique`](../../docs/spec/patterns/LMX_Fn_Receivers/src/corePerlExamples.lmx#L77) | `unique(items, same)` | Retain first occurrences of distinct values in source order. Defaults: `same` — `0`. |
 
 ### Partitioning, accumulation and sets
 
 | Method | Form | Action |
 | --- | --- | --- |
-| [`seq\adjoin`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L487) | `adjoin(items, value, same)` | Prepend a value to a fresh Array when it is absent from the source. Defaults: `same` — `0`. |
-| [`seq\chunks`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L161) | `chunks(items, size, strict)` | Split a sequence into nonoverlapping chunks of the specified size. Defaults: `strict` — `0`. |
-| [`seq\collect`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L453) | `collect(next, limit)` | Collect producer values until Stop or the supplied limit. Defaults: `limit` — `-1`. |
-| [`seq\cycle`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L391) | `cycle(items, count, rejectNegative)` | Repeat a sequence a specified finite number of times. Defaults: `rejectNegative` — `0`. |
-| [`seq\difference`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L525) | `difference(first, second, same)` | Retain unique values from the first source that are absent from the second. Defaults: `same` — `0`. |
-| [`seq\drop`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L39) | `drop(items, count)` | Create the suffix after the specified number of elements. |
-| [`seq\dropWhile`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L75) | `dropWhile(items, accepts)` | Return the suffix beginning with the first element rejected by the predicate. |
-| [`seq\enumerate`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L111) | `enumerate(items, start)` | Pair elements with successive indices starting at the specified number. Defaults: `start` — `0`. |
-| [`seq\filterMap`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L278) | `filterMap(items, transform)` | Transform elements to Maybe and collect present values. |
-| [`seq\findMap`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L284) | `findMap(items, transform)` | Return the first present Maybe produced by the transform. |
-| [`seq\foldr`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L233) | `foldr(items, seed, step)` | Accumulate right to left, passing each element and accumulator to the step. |
-| [`seq\groupAdjacent`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L336) | `groupAdjacent(items, keyOf, sameKey)` | Group adjacent elements having the same key. Defaults: `keyOf` — `0`, `sameKey` — `0`. |
-| [`seq\includes`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L478) | `includes(items, value, same)` | Check for a value under the selected equality. Defaults: `same` — `0`. |
-| [`seq\intersection`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L522) | `intersection(first, second, same)` | Retain unique values from the first source that occur in the second. Defaults: `same` — `0`. |
-| [`seq\intersperse`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L174) | `intersperse(items, separator)` | Insert the supplied separator between adjacent elements. |
-| [`seq\isSubset`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L537) | `isSubset(first, second, same)` | Check whether every distinct value in the first source occurs in the second. Defaults: `same` — `0`. |
-| [`seq\join`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L201) (Array) | `join(parts, separator)` | Join sequence parts with the supplied separator. |
-| [`seq\mapAccumL`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L322) | `mapAccumL(items, seed, step)` | Transform elements left to right while passing state between steps. |
-| [`seq\mapAccumR`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L325) | `mapAccumR(items, seed, step)` | Transform elements right to left while retaining original output positions. |
-| [`seq\mapWhile`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L281) | `mapWhile(items, transform)` | Transform elements to Maybe until the first absent result. |
-| [`seq\partition`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L88) | `partition(items, accepts)` | Partition elements stably into two groups according to a predicate. |
-| [`seq\replicate`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L374) | `replicate(value, count)` | Create the specified count of a ready value record; references retain their shared target. |
-| [`seq\scanr`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L236) | `scanr(items, seed, step)` | Return right-to-left accumulation results, including the seed at the end. |
-| [`seq\span`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L79) | `span(items, accepts)` | Obtain an accepted prefix and remaining suffix in one predicate pass. |
-| [`seq\splitAt`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L42) | `splitAt(items, count)` | Split a sequence at one validated position and return both parts. |
-| [`seq\starmap`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L406) | `starmap(rows, operation)` | Use each row as the argument vector of one method call. |
-| [`seq\symmetricDifference`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L528) | `symmetricDifference(first, second, same)` | Collect values present in exactly one of the two sources. Defaults: `same` — `0`. |
-| [`seq\take`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L36) | `take(items, count)` | Create a prefix of the requested count clamped to source length. |
-| [`seq\takeWhile`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L71) | `takeWhile(items, accepts)` | Take the longest initial segment accepted by the predicate. |
-| [`seq\union`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L519) | `union(first, second, same)` | Collect unique values from the first source, then the second. Defaults: `same` — `0`. |
-| [`seq\unzip`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L213) | `unzip(pairs)` | Split a sequence of pairs into two sequences. |
-| [`seq\windows`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L135) | `windows(items, width, step, partial)` | Obtain windows of the specified width and step; partial permits a final short window. Defaults: `width` — `2`, `step` — `1`, `partial` — `0`. |
-| [`seq\zipLongest`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L426) | `zipLongest(first, second, fill)` | Pair sequences up to the longer length, padding missing elements with the supplied value. |
+| [`seq.adjoin`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L487) | `adjoin(items, value, same)` | Prepend a value to a fresh Array when it is absent from the source. Defaults: `same` — `0`. |
+| [`seq.chunks`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L161) | `chunks(items, size, strict)` | Split a sequence into nonoverlapping chunks of the specified size. Defaults: `strict` — `0`. |
+| [`seq.collect`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L453) | `collect(next, limit)` | Collect producer values until Stop or the supplied limit. Defaults: `limit` — `-1`. |
+| [`seq.cycle`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L391) | `cycle(items, count, rejectNegative)` | Repeat a sequence a specified finite number of times. Defaults: `rejectNegative` — `0`. |
+| [`seq.difference`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L525) | `difference(first, second, same)` | Retain unique values from the first source that are absent from the second. Defaults: `same` — `0`. |
+| [`seq.drop`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L39) | `drop(items, count)` | Create the suffix after the specified number of elements. |
+| [`seq.dropWhile`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L75) | `dropWhile(items, accepts)` | Return the suffix beginning with the first element rejected by the predicate. |
+| [`seq.enumerate`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L111) | `enumerate(items, start)` | Pair elements with successive indices starting at the specified number. Defaults: `start` — `0`. |
+| [`seq.filterMap`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L278) | `filterMap(items, transform)` | Transform elements to Maybe and collect present values. |
+| [`seq.findMap`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L284) | `findMap(items, transform)` | Return the first present Maybe produced by the transform. |
+| [`seq.foldr`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L233) | `foldr(items, seed, step)` | Accumulate right to left, passing each element and accumulator to the step. |
+| [`seq.groupAdjacent`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L336) | `groupAdjacent(items, keyOf, sameKey)` | Group adjacent elements having the same key. Defaults: `keyOf` — `0`, `sameKey` — `0`. |
+| [`seq.includes`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L478) | `includes(items, value, same)` | Check for a value under the selected equality. Defaults: `same` — `0`. |
+| [`seq.intersection`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L522) | `intersection(first, second, same)` | Retain unique values from the first source that occur in the second. Defaults: `same` — `0`. |
+| [`seq.intersperse`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L174) | `intersperse(items, separator)` | Insert the supplied separator between adjacent elements. |
+| [`seq.isSubset`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L537) | `isSubset(first, second, same)` | Check whether every distinct value in the first source occurs in the second. Defaults: `same` — `0`. |
+| [`seq.join`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L201) (Array) | `join(parts, separator)` | Join sequence parts with the supplied separator. |
+| [`seq.mapAccumL`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L322) | `mapAccumL(items, seed, step)` | Transform elements left to right while passing state between steps. |
+| [`seq.mapAccumR`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L325) | `mapAccumR(items, seed, step)` | Transform elements right to left while retaining original output positions. |
+| [`seq.mapWhile`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L281) | `mapWhile(items, transform)` | Transform elements to Maybe until the first absent result. |
+| [`seq.partition`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L88) | `partition(items, accepts)` | Partition elements stably into two groups according to a predicate. |
+| [`seq.replicate`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L374) | `replicate(value, count)` | Create the specified count of a ready value record; references retain their shared target. |
+| [`seq.scanr`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L236) | `scanr(items, seed, step)` | Return right-to-left accumulation results, including the seed at the end. |
+| [`seq.span`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L79) | `span(items, accepts)` | Obtain an accepted prefix and remaining suffix in one predicate pass. |
+| [`seq.splitAt`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L42) | `splitAt(items, count)` | Split a sequence at one validated position and return both parts. |
+| [`seq.starmap`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L406) | `starmap(rows, operation)` | Use each row as the argument vector of one method call. |
+| [`seq.symmetricDifference`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L528) | `symmetricDifference(first, second, same)` | Collect values present in exactly one of the two sources. Defaults: `same` — `0`. |
+| [`seq.take`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L36) | `take(items, count)` | Create a prefix of the requested count clamped to source length. |
+| [`seq.takeWhile`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L71) | `takeWhile(items, accepts)` | Take the longest initial segment accepted by the predicate. |
+| [`seq.union`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L519) | `union(first, second, same)` | Collect unique values from the first source, then the second. Defaults: `same` — `0`. |
+| [`seq.unzip`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L213) | `unzip(pairs)` | Split a sequence of pairs into two sequences. |
+| [`seq.windows`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L135) | `windows(items, width, step, partial)` | Obtain windows of the specified width and step; partial permits a final short window. Defaults: `width` — `2`, `step` — `1`, `partial` — `0`. |
+| [`seq.zipLongest`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L426) | `zipLongest(first, second, fill)` | Pair sequences up to the longer length, padding missing elements with the supplied value. |
 
 ### Value and field processing
 
 | Method | Form | Action |
 | --- | --- | --- |
-| [`seq\findField`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardObjects.lmx#L180) | `findField(source, label, occurrence)` | Return Maybe containing the specified occurrence of a named field. |
-| [`seq\getField`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardObjects.lmx#L209) | `getField(source, label, occurrence)` | Obtain the specified field occurrence's record; absence raises FxIndex. |
-| [`seq\hasField`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardObjects.lmx#L201) | `hasField(source, label, occurrence)` | Check whether the specified occurrence of a named field exists. |
+| [`seq.findField`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardObjects.lmx#L180) | `findField(source, label, occurrence)` | Return Maybe containing the specified occurrence of a named field. |
+| [`seq.getField`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardObjects.lmx#L209) | `getField(source, label, occurrence)` | Obtain the specified field occurrence's record; absence raises FxIndex. |
+| [`seq.hasField`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardObjects.lmx#L201) | `hasField(source, label, occurrence)` | Check whether the specified occurrence of a named field exists. |
 
 ### Array filling
 
 | Method | Form | Action |
 | --- | --- | --- |
-| [`seq\fill`](../../docs/spec/patterns/LMX_Fn_Receivers/src/fill.lmx#L5) | `fill(target, value)` | Write the supplied value to every element of an existing Array, retaining length and identity. |
+| [`seq.fill`](../../docs/spec/patterns/LMX_Fn_Receivers/src/fill.lmx#L5) | `fill(target, value)` | Write the supplied value to every element of an existing Array, retaining length and identity. |
 
 ### Final elements
 
 | Method | Form | Action |
 | --- | --- | --- |
-| [`seq\last`](../../docs/spec/patterns/LMX_Fn_Receivers/src/last.lmx#L5) | `last(items, count)` | Create an Array of the last min(count, length) elements in their original order. |
+| [`seq.last`](../../docs/spec/patterns/LMX_Fn_Receivers/src/last.lmx#L5) | `last(items, count)` | Create an Array of the last min(count, length) elements in their original order. |
 
 ### Binary search
 
 | Method | Form | Action |
 | --- | --- | --- |
-| [`seq\lowerBound`](../../docs/spec/patterns/LMX_Fn_Receivers/src/lowerBound.lmx#L6) | `lowerBound(items, needle, less)` | Use binary search to find the first element for which less(element, needle) is false. |
+| [`seq.lowerBound`](../../docs/spec/patterns/LMX_Fn_Receivers/src/lowerBound.lmx#L6) | `lowerBound(items, needle, less)` | Use binary search to find the first element for which less(element, needle) is false. |
 
 ### Sequence and text profiles
 
 | Method | Form | Action |
 | --- | --- | --- |
-| [`seq\format`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequence_profiles.lmx#L50) (profile) | `format(value, profile, arguments)` | Format a value under an explicitly selected profile. `arguments` defaults to the empty group `()`. |
-| [`seq\parse`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequence_profiles.lmx#L59) (profile) | `parse(source, profile, arguments)` | Parse a source under an explicitly selected profile and result contract. `arguments` defaults to the empty group `()`. |
-| [`seq\range`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequence_profiles.lmx#L17) (profile) | `range(start, stop, step, profile)` | Build a range using a profile that defines the Array type, ordering, validation and stepping. |
+| [`seq.format`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequence_profiles.lmx#L50) (profile) | `format(value, profile, arguments)` | Format a value under an explicitly selected profile. `arguments` defaults to the empty group `()`. |
+| [`seq.parse`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequence_profiles.lmx#L59) (profile) | `parse(source, profile, arguments)` | Parse a source under an explicitly selected profile and result contract. `arguments` defaults to the empty group `()`. |
+| [`seq.range`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequence_profiles.lmx#L17) (profile) | `range(start, stop, step, profile)` | Build a range using a profile that defines the Array type, ordering, validation and stepping. |
 
 ### Ranges, slices and search
 
 | Method | Form | Action |
 | --- | --- | --- |
-| [`seq\all`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences.lmx#L182) | `all(items, accepts)` | Test elements in order until the first false result. |
-| [`seq\any`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences.lmx#L161) | `any(items, accepts)` | Test elements in order until the first true result. |
-| [`seq\compress`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences.lmx#L128) | `compress(source, mask)` | Select elements using a Boolean mask of equal length. |
-| [`seq\concat`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences.lmx#L80) | `concat(parts)` | Concatenate sequences by one level. |
-| [`seq\count`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences.lmx#L224) | `count(items, accepts)` | Count elements accepted by the predicate. |
-| [`seq\index`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences.lmx#L203) | `index(items, accepts)` | Return Maybe containing the first element index accepted by the predicate. |
-| [`seq\range`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences.lmx#L9) | `range(start, stop, step)` | Build a half-open range with the specified start, stop and step. Defaults: `step` — `1`. |
-| [`seq\reverse`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences.lmx#L65) | `reverse(source)` | Create a reversed container while retaining reference target addresses. |
-| [`seq\slice`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences.lmx#L50) | `slice(source, begin, end)` | Create a validated half-open slice retaining the source storage profile. |
+| [`seq.all`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences.lmx#L182) | `all(items, accepts)` | Test elements in order until the first false result. |
+| [`seq.any`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences.lmx#L161) | `any(items, accepts)` | Test elements in order until the first true result. |
+| [`seq.compress`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences.lmx#L128) | `compress(source, mask)` | Select elements using a Boolean mask of equal length. |
+| [`seq.concat`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences.lmx#L80) | `concat(parts)` | Concatenate sequences by one level. |
+| [`seq.count`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences.lmx#L224) | `count(items, accepts)` | Count elements accepted by the predicate. |
+| [`seq.index`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences.lmx#L203) | `index(items, accepts)` | Return Maybe containing the first element index accepted by the predicate. |
+| [`seq.range`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences.lmx#L9) | `range(start, stop, step)` | Build a half-open range with the specified start, stop and step. Defaults: `step` — `1`. |
+| [`seq.reverse`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences.lmx#L65) | `reverse(source)` | Create a reversed container while retaining reference target addresses. |
+| [`seq.slice`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences.lmx#L50) | `slice(source, begin, end)` | Create a validated half-open slice retaining the source storage profile. |
 
 ### Range updates
 
 | Method | Form | Action |
 | --- | --- | --- |
-| [`seq\append`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences_mutation.lmx#L91) | `append(target, values)` | Append values and return the same target. |
-| [`seq\deleteAt`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences_mutation.lmx#L111) | `deleteAt(target, begin, end)` | Delete the specified range and return the same target. |
-| [`seq\insert`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences_mutation.lmx#L102) | `insert(target, position, values)` | Insert values at the specified position and return the same target. |
-| [`seq\replaceRange`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences_mutation.lmx#L13) | `replaceRange(target, begin, end, values)` | Replace a range with overlap-safe handling and return the same target. |
-| [`seq\splice`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences_mutation.lmx#L75) | `splice(target, begin, end, values)` | Replace a range and return removed elements in a fresh shallow container. |
+| [`seq.append`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences_mutation.lmx#L91) | `append(target, values)` | Append values and return the same target. |
+| [`seq.deleteAt`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences_mutation.lmx#L111) | `deleteAt(target, begin, end)` | Delete the specified range and return the same target. |
+| [`seq.insert`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences_mutation.lmx#L102) | `insert(target, position, values)` | Insert values at the specified position and return the same target. |
+| [`seq.replaceRange`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences_mutation.lmx#L13) | `replaceRange(target, begin, end, values)` | Replace a range with overlap-safe handling and return the same target. |
+| [`seq.splice`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences_mutation.lmx#L75) | `splice(target, begin, end, values)` | Replace a range and return removed elements in a fresh shallow container. |
 
 [Complete method contracts](../../docs/core_catalog/core/inventory.lmx)
 
@@ -212,7 +212,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 | `key`, `name`, `val`, `default_value` | A key/property name, value and fallback for a missing key. In APR hash, klen specifies key length; hi is the current iterator position. |
 | `p`, `src`, `dst`, `nelts`, `first`, `second`, `overlay`, `base` | Copy/merge source and destination, array dimensions and comparison/merge/cleanup callbacks. Pool controls APR-container lifetime. |
 
-- [`seq\ClearProperty`](../../docs/core_catalog/bindings/seq.lm2#L5107)
+- [`seq.ClearProperty`](../../docs/core_catalog/bindings/seq.lm2#L5107)
 
   Clear a property from a group of properties.
 
@@ -222,7 +222,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   **Call shape [`SDL_ClearProperty`](../../docs/core_catalog/bindings/seq.lm2#L5107):**
 
   ```lm2
-  seq\sdl\ClearProperty(input_props input_name)
+  seq.sdl\ClearProperty(input_props input_name)
   ```
 
   <details>
@@ -244,7 +244,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`seq\CopyProperties`](../../docs/core_catalog/bindings/seq.lm2#L5064)
+- [`seq.CopyProperties`](../../docs/core_catalog/bindings/seq.lm2#L5064)
 
   Copy a group of properties.
 
@@ -254,7 +254,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   **Call shape [`SDL_CopyProperties`](../../docs/core_catalog/bindings/seq.lm2#L5064):**
 
   ```lm2
-  seq\sdl\CopyProperties(input_src input_dst)
+  seq.sdl\CopyProperties(input_src input_dst)
   ```
 
   <details>
@@ -283,7 +283,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`seq\CreateProperties`](../../docs/core_catalog/bindings/seq.lm2#L5371)
+- [`seq.CreateProperties`](../../docs/core_catalog/bindings/seq.lm2#L5371)
 
   Create a group of properties.
 
@@ -293,7 +293,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   **Call shape [`SDL_CreateProperties`](../../docs/core_catalog/bindings/seq.lm2#L5371):**
 
   ```lm2
-  seq\sdl\CreateProperties()
+  seq.sdl\CreateProperties()
   ```
 
   <details>
@@ -319,14 +319,14 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`seq\DestroyProperties`](../../docs/core_catalog/bindings/seq.lm2#L5046)
+- [`seq.DestroyProperties`](../../docs/core_catalog/bindings/seq.lm2#L5046)
 
   Destroy a group of properties.
 
   **Call shape [`SDL_DestroyProperties`](../../docs/core_catalog/bindings/seq.lm2#L5046):**
 
   ```lm2
-  seq\sdl\DestroyProperties(input_props)
+  seq.sdl\DestroyProperties(input_props)
   ```
 
   <details>
@@ -355,7 +355,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`seq\EnumerateProperties`](../../docs/core_catalog/bindings/seq.lm2#L5080)
+- [`seq.EnumerateProperties`](../../docs/core_catalog/bindings/seq.lm2#L5080)
 
   Enumerate the properties contained in a group of properties.
 
@@ -365,7 +365,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   **Call shape [`SDL_EnumerateProperties`](../../docs/core_catalog/bindings/seq.lm2#L5080):**
 
   ```lm2
-  seq\sdl\EnumerateProperties(input_props input_callback input_userdata)
+  seq.sdl\EnumerateProperties(input_props input_callback input_userdata)
   ```
 
   <details>
@@ -390,7 +390,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`seq\GetBooleanProperty`](../../docs/core_catalog/bindings/seq.lm2#L5222)
+- [`seq.GetBooleanProperty`](../../docs/core_catalog/bindings/seq.lm2#L5222)
 
   Get a boolean property from a group of properties.
 
@@ -400,7 +400,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   **Call shape [`SDL_GetBooleanProperty`](../../docs/core_catalog/bindings/seq.lm2#L5222):**
 
   ```lm2
-  seq\sdl\GetBooleanProperty(input_props input_name input_default_value)
+  seq.sdl\GetBooleanProperty(input_props input_name input_default_value)
   ```
 
   <details>
@@ -429,7 +429,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`seq\GetFloatProperty`](../../docs/core_catalog/bindings/seq.lm2#L5191)
+- [`seq.GetFloatProperty`](../../docs/core_catalog/bindings/seq.lm2#L5191)
 
   Get a floating point property from a group of properties.
 
@@ -439,7 +439,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   **Call shape [`SDL_GetFloatProperty`](../../docs/core_catalog/bindings/seq.lm2#L5191):**
 
   ```lm2
-  seq\sdl\GetFloatProperty(input_props input_name input_default_value)
+  seq.sdl\GetFloatProperty(input_props input_name input_default_value)
   ```
 
   <details>
@@ -468,7 +468,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`seq\GetGlobalProperties`](../../docs/core_catalog/bindings/seq.lm2#L5378)
+- [`seq.GetGlobalProperties`](../../docs/core_catalog/bindings/seq.lm2#L5378)
 
   Get the global SDL properties.
 
@@ -478,7 +478,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   **Call shape [`SDL_GetGlobalProperties`](../../docs/core_catalog/bindings/seq.lm2#L5378):**
 
   ```lm2
-  seq\sdl\GetGlobalProperties()
+  seq.sdl\GetGlobalProperties()
   ```
 
   <details>
@@ -500,7 +500,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`seq\GetNumberProperty`](../../docs/core_catalog/bindings/seq.lm2#L5131)
+- [`seq.GetNumberProperty`](../../docs/core_catalog/bindings/seq.lm2#L5131)
 
   Get a number property from a group of properties.
 
@@ -510,7 +510,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   **Call shape [`SDL_GetNumberProperty`](../../docs/core_catalog/bindings/seq.lm2#L5131):**
 
   ```lm2
-  seq\sdl\GetNumberProperty(input_props input_name input_default_value)
+  seq.sdl\GetNumberProperty(input_props input_name input_default_value)
   ```
 
   <details>
@@ -539,7 +539,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`seq\GetPointerProperty`](../../docs/core_catalog/bindings/seq.lm2#L5253)
+- [`seq.GetPointerProperty`](../../docs/core_catalog/bindings/seq.lm2#L5253)
 
   Get a pointer property from a group of properties.
 
@@ -549,7 +549,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   **Call shape [`SDL_GetPointerProperty`](../../docs/core_catalog/bindings/seq.lm2#L5253):**
 
   ```lm2
-  seq\sdl\GetPointerProperty(input_props input_name input_default_value)
+  seq.sdl\GetPointerProperty(input_props input_name input_default_value)
   ```
 
   <details>
@@ -589,7 +589,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`seq\GetPropertyType`](../../docs/core_catalog/bindings/seq.lm2#L5094)
+- [`seq.GetPropertyType`](../../docs/core_catalog/bindings/seq.lm2#L5094)
 
   Get the type of a property in a group of properties.
 
@@ -599,7 +599,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   **Call shape [`SDL_GetPropertyType`](../../docs/core_catalog/bindings/seq.lm2#L5094):**
 
   ```lm2
-  seq\sdl\GetPropertyType(input_props input_name)
+  seq.sdl\GetPropertyType(input_props input_name)
   ```
 
   <details>
@@ -623,7 +623,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`seq\HasProperty`](../../docs/core_catalog/bindings/seq.lm2#L5115)
+- [`seq.HasProperty`](../../docs/core_catalog/bindings/seq.lm2#L5115)
 
   Return whether a property exists in a group of properties.
 
@@ -632,7 +632,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   **Call shape [`SDL_HasProperty`](../../docs/core_catalog/bindings/seq.lm2#L5115):**
 
   ```lm2
-  seq\sdl\HasProperty(input_props input_name)
+  seq.sdl\HasProperty(input_props input_name)
   ```
 
   <a id="worked-capi_41335ad8b39f8ea0"></a>
@@ -642,7 +642,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   ```lm2
   matches :int 0
-  flag :native_bool seq\sdl\HasProperty(props name)
+  flag :native_bool seq.sdl\HasProperty(props name)
   if: flag
       matches += 1
   ```
@@ -670,7 +670,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`seq\LockProperties`](../../docs/core_catalog/bindings/seq.lm2#L5037)
+- [`seq.LockProperties`](../../docs/core_catalog/bindings/seq.lm2#L5037)
 
   Lock a group of properties.
 
@@ -680,7 +680,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   **Call shape [`SDL_LockProperties`](../../docs/core_catalog/bindings/seq.lm2#L5037):**
 
   ```lm2
-  seq\sdl\LockProperties(input_props)
+  seq.sdl\LockProperties(input_props)
   ```
 
   <details>
@@ -713,14 +713,14 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`seq\UnlockProperties`](../../docs/core_catalog/bindings/seq.lm2#L5052)
+- [`seq.UnlockProperties`](../../docs/core_catalog/bindings/seq.lm2#L5052)
 
   Unlock a group of properties.
 
   **Call shape [`SDL_UnlockProperties`](../../docs/core_catalog/bindings/seq.lm2#L5052):**
 
   ```lm2
-  seq\sdl\UnlockProperties(input_props)
+  seq.sdl\UnlockProperties(input_props)
   ```
 
   <details>
@@ -744,7 +744,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`seq\array_append`](../../docs/core_catalog/bindings/seq.lm2#L321)
+- [`seq.array_append`](../../docs/core_catalog/bindings/seq.lm2#L321)
 
   Append one array to the end of another, creating a new array in the process.
 
@@ -753,7 +753,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   **Call shape [`apr_array_append`](../../docs/core_catalog/bindings/seq.lm2#L321):**
 
   ```lm2
-  seq\apr\array_append(input_p input_first input_second)
+  seq.apr\array_append(input_p input_first input_second)
   ```
 
   **C implementation:** [apr_tables.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=en#line-213)
@@ -766,14 +766,14 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\array_cat`](../../docs/core_catalog/bindings/seq.lm2#L137)
+- [`seq.array_cat`](../../docs/core_catalog/bindings/seq.lm2#L137)
 
   Concatenate two arrays together.
 
   **Call shape [`apr_array_cat`](../../docs/core_catalog/bindings/seq.lm2#L137):**
 
   ```lm2
-  seq\apr\array_cat(input_dst input_src)
+  seq.apr\array_cat(input_dst input_src)
   ```
 
   **C implementation:** [apr_tables.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=en#line-143)
@@ -786,14 +786,14 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\array_clear`](../../docs/core_catalog/bindings/seq.lm2#L597)
+- [`seq.array_clear`](../../docs/core_catalog/bindings/seq.lm2#L597)
 
   Remove all elements from an array. As the underlying storage is allocated from a pool, no memory is freed by this operation, but is available for reuse.
 
   **Call shape [`apr_array_clear`](../../docs/core_catalog/bindings/seq.lm2#L597):**
 
   ```lm2
-  seq\apr\array_clear(input_arr)
+  seq.apr\array_clear(input_arr)
   ```
 
   **C implementation:** [apr_tables.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=en#line-93)
@@ -806,7 +806,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\array_copy`](../../docs/core_catalog/bindings/seq.lm2#L279)
+- [`seq.array_copy`](../../docs/core_catalog/bindings/seq.lm2#L279)
 
   Copy the entire array. The alternate apr_array_copy_hdr() copies only the header, and arranges for the elements to be copied if (and only if) the code subsequently does a push or arraycat.
 
@@ -815,7 +815,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   **Call shape [`apr_array_copy`](../../docs/core_catalog/bindings/seq.lm2#L279):**
 
   ```lm2
-  seq\apr\array_copy(input_p input_arr)
+  seq.apr\array_copy(input_p input_arr)
   ```
 
   **C implementation:** [apr_tables.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=en#line-168)
@@ -828,7 +828,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\array_copy_hdr`](../../docs/core_catalog/bindings/seq.lm2#L288)
+- [`seq.array_copy_hdr`](../../docs/core_catalog/bindings/seq.lm2#L288)
 
   Copy the headers of the array, and arrange for the elements to be copied if and only if the code subsequently does a push or arraycat. The alternate apr_array_copy() copies the *entire* array.
 
@@ -837,7 +837,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   **Call shape [`apr_array_copy_hdr`](../../docs/core_catalog/bindings/seq.lm2#L288):**
 
   ```lm2
-  seq\apr\array_copy_hdr(input_p input_arr)
+  seq.apr\array_copy_hdr(input_p input_arr)
   ```
 
   **C implementation:** [apr_tables.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=en#line-199)
@@ -850,7 +850,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\array_make`](../../docs/core_catalog/bindings/seq.lm2#L247)
+- [`seq.array_make`](../../docs/core_catalog/bindings/seq.lm2#L247)
 
   Create an array.
 
@@ -859,7 +859,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   **Call shape [`apr_array_make`](../../docs/core_catalog/bindings/seq.lm2#L247):**
 
   ```lm2
-  seq\apr\array_make(input_p input_nelts input_elt_size)
+  seq.apr\array_make(input_p input_nelts input_elt_size)
   ```
 
   **C implementation:** [apr_tables.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=en#line-83)
@@ -872,7 +872,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\array_pop`](../../docs/core_catalog/bindings/seq.lm2#L579)
+- [`seq.array_pop`](../../docs/core_catalog/bindings/seq.lm2#L579)
 
   Remove an element from an array (as a first-in, last-out stack). If there are no elements in the array, NULL is returned.
 
@@ -881,7 +881,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   **Call shape [`apr_array_pop`](../../docs/core_catalog/bindings/seq.lm2#L579):**
 
   ```lm2
-  seq\apr\array_pop(input_arr)
+  seq.apr\array_pop(input_arr)
   ```
 
   **C implementation:** [apr_tables.c:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=en#line-98)
@@ -894,7 +894,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\array_push`](../../docs/core_catalog/bindings/seq.lm2#L587)
+- [`seq.array_push`](../../docs/core_catalog/bindings/seq.lm2#L587)
 
   Add a new element to an array (as a first-in, last-out stack). If there are no free spots in the array, then this function will allocate new space for the new element.
 
@@ -903,7 +903,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   **Call shape [`apr_array_push`](../../docs/core_catalog/bindings/seq.lm2#L587):**
 
   ```lm2
-  seq\apr\array_push(input_arr)
+  seq.apr\array_push(input_arr)
   ```
 
   **C implementation:** [apr_tables.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=en#line-107)
@@ -916,7 +916,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\is_empty_array`](../../docs/core_catalog/bindings/seq.lm2#L697)
+- [`seq.is_empty_array`](../../docs/core_catalog/bindings/seq.lm2#L697)
 
   Determine if the array is empty (either NULL or having no elements).
 
@@ -925,7 +925,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   **Call shape [`apr_is_empty_array`](../../docs/core_catalog/bindings/seq.lm2#L697):**
 
   ```lm2
-  seq\apr\is_empty_array(input_a)
+  seq.apr\is_empty_array(input_a)
   ```
 
   **C implementation:** [apr_tables.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=en#line-78)
@@ -938,7 +938,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\is_empty_table`](../../docs/core_catalog/bindings/seq.lm2#L709)
+- [`seq.is_empty_table`](../../docs/core_catalog/bindings/seq.lm2#L709)
 
   Determine if the table is empty (either NULL or having no elements).
 
@@ -947,7 +947,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   **Call shape [`apr_is_empty_table`](../../docs/core_catalog/bindings/seq.lm2#L709):**
 
   ```lm2
-  seq\apr\is_empty_table(input_t)
+  seq.apr\is_empty_table(input_t)
   ```
 
   **C implementation:** [apr_tables.c:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=en#line-395)
@@ -960,14 +960,14 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\table_add`](../../docs/core_catalog/bindings/seq.lm2#L476)
+- [`seq.table_add`](../../docs/core_catalog/bindings/seq.lm2#L476)
 
   Add data to a table, regardless of whether there is another element with the same key. When adding data, this function makes a copy of both the key and the value.
 
   **Call shape [`apr_table_add`](../../docs/core_catalog/bindings/seq.lm2#L476):**
 
   ```lm2
-  seq\apr\table_add(input_t input_key input_val)
+  seq.apr\table_add(input_t input_key input_val)
   ```
 
   **C implementation:** [apr_tables.c:790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=en#line-790)
@@ -980,14 +980,14 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\table_addn`](../../docs/core_catalog/bindings/seq.lm2#L486)
+- [`seq.table_addn`](../../docs/core_catalog/bindings/seq.lm2#L486)
 
   Add data to a table, regardless of whether there is another element with the same key. When adding data, this function does not make a copy of the key or the value, so care should be taken to ensure that the values will not change after they have been added.
 
   **Call shape [`apr_table_addn`](../../docs/core_catalog/bindings/seq.lm2#L486):**
 
   ```lm2
-  seq\apr\table_addn(input_t input_key input_val)
+  seq.apr\table_addn(input_t input_key input_val)
   ```
 
   **C implementation:** [apr_tables.c:810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=en#line-810)
@@ -1000,14 +1000,14 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\table_clear`](../../docs/core_catalog/bindings/seq.lm2#L685)
+- [`seq.table_clear`](../../docs/core_catalog/bindings/seq.lm2#L685)
 
   Delete all of the elements from a table.
 
   **Call shape [`apr_table_clear`](../../docs/core_catalog/bindings/seq.lm2#L685):**
 
   ```lm2
-  seq\apr\table_clear(input_t)
+  seq.apr\table_clear(input_t)
   ```
 
   **C implementation:** [apr_tables.c:465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=en#line-465)
@@ -1020,7 +1020,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\table_clone`](../../docs/core_catalog/bindings/seq.lm2#L389)
+- [`seq.table_clone`](../../docs/core_catalog/bindings/seq.lm2#L389)
 
   Create a new table whose contents are deep copied from the given table. A deep copy operation copies all fields, and makes copies of dynamically allocated memory pointed to by the fields.
 
@@ -1029,7 +1029,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   **Call shape [`apr_table_clone`](../../docs/core_catalog/bindings/seq.lm2#L389):**
 
   ```lm2
-  seq\apr\table_clone(input_p input_t)
+  seq.apr\table_clone(input_p input_t)
   ```
 
   **C implementation:** [apr_tables.c:434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=en#line-434)
@@ -1042,14 +1042,14 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\table_compress`](../../docs/core_catalog/bindings/seq.lm2#L552)
+- [`seq.table_compress`](../../docs/core_catalog/bindings/seq.lm2#L552)
 
   Eliminate redundant entries in a table by either overwriting or merging duplicates.
 
   **Call shape [`apr_table_compress`](../../docs/core_catalog/bindings/seq.lm2#L552):**
 
   ```lm2
-  seq\apr\table_compress(input_t input_flags)
+  seq.apr\table_compress(input_t input_flags)
   ```
 
   <details>
@@ -1070,7 +1070,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\table_copy`](../../docs/core_catalog/bindings/seq.lm2#L397)
+- [`seq.table_copy`](../../docs/core_catalog/bindings/seq.lm2#L397)
 
   Create a new table and copy another table into it.
 
@@ -1079,7 +1079,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   **Call shape [`apr_table_copy`](../../docs/core_catalog/bindings/seq.lm2#L397):**
 
   ```lm2
-  seq\apr\table_copy(input_p input_t)
+  seq.apr\table_copy(input_p input_t)
   ```
 
   <details>
@@ -1099,7 +1099,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\table_do`](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_bd5e5f28cadf9be7)
+- [`seq.table_do`](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_bd5e5f28cadf9be7)
 
   Iterate over a table running the provided function once for every element in the table. The varargs array must be a list of zero or more (char *) keys followed by a NULL pointer. If zero keys are given, the `comp` function will be invoked for every element in the table. Otherwise, the function is invoked only for those elements matching the keys specified.
 
@@ -1130,7 +1130,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\table_elts`](../../docs/core_catalog/bindings/seq.lm2#L720)
+- [`seq.table_elts`](../../docs/core_catalog/bindings/seq.lm2#L720)
 
   Get the elements from a table.
 
@@ -1139,7 +1139,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   **Call shape [`apr_table_elts`](../../docs/core_catalog/bindings/seq.lm2#L720):**
 
   ```lm2
-  seq\apr\table_elts(input_t)
+  seq.apr\table_elts(input_t)
   ```
 
   **C implementation:** [apr_tables.c:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=en#line-390)
@@ -1152,7 +1152,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\table_get`](../../docs/core_catalog/bindings/seq.lm2#L566)
+- [`seq.table_get`](../../docs/core_catalog/bindings/seq.lm2#L566)
 
   Get the value associated with a given key from the table. After this call, the data is still in the table.
 
@@ -1161,7 +1161,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   **Call shape [`apr_table_get`](../../docs/core_catalog/bindings/seq.lm2#L566):**
 
   ```lm2
-  seq\apr\table_get(input_t input_key)
+  seq.apr\table_get(input_t input_key)
   ```
 
   **C implementation:** [apr_tables.c:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=en#line-471)
@@ -1174,7 +1174,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\table_getm`](../../docs/core_catalog/bindings/seq.lm2#L414)
+- [`seq.table_getm`](../../docs/core_catalog/bindings/seq.lm2#L414)
 
   Get values associated with a given key from the table. If more than one value exists, return a comma separated list of values. After this call, the data is still in the table.
 
@@ -1183,7 +1183,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   **Call shape [`apr_table_getm`](../../docs/core_catalog/bindings/seq.lm2#L414):**
 
   ```lm2
-  seq\apr\table_getm(input_p input_t input_key)
+  seq.apr\table_getm(input_p input_t input_key)
   ```
 
   **C implementation:** [apr_tables.c:1280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=en#line-1280)
@@ -1196,7 +1196,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\table_make`](../../docs/core_catalog/bindings/seq.lm2#L232)
+- [`seq.table_make`](../../docs/core_catalog/bindings/seq.lm2#L232)
 
   Make a new table.
 
@@ -1205,7 +1205,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   **Call shape [`apr_table_make`](../../docs/core_catalog/bindings/seq.lm2#L232):**
 
   ```lm2
-  seq\apr\table_make(input_p input_nelts)
+  seq.apr\table_make(input_p input_nelts)
   ```
 
   <details>
@@ -1225,14 +1225,14 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\table_merge`](../../docs/core_catalog/bindings/seq.lm2#L496)
+- [`seq.table_merge`](../../docs/core_catalog/bindings/seq.lm2#L496)
 
   Add data to a table by merging the value with data that has already been stored. The merging is done by concatenating the two values, separated by the string ", ". If the key is not found, then this function acts like apr_table_add()
 
   **Call shape [`apr_table_merge`](../../docs/core_catalog/bindings/seq.lm2#L496):**
 
   ```lm2
-  seq\apr\table_merge(input_t input_key input_val)
+  seq.apr\table_merge(input_t input_key input_val)
   ```
 
   **C implementation:** [apr_tables.c:698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=en#line-698)
@@ -1245,14 +1245,14 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\table_mergen`](../../docs/core_catalog/bindings/seq.lm2#L506)
+- [`seq.table_mergen`](../../docs/core_catalog/bindings/seq.lm2#L506)
 
   Add data to a table by merging the value with data that has already been stored. The merging is done by concatenating the two values, separated by the string ", ". If the key is not found, then this function acts like apr_table_addn()
 
   **Call shape [`apr_table_mergen`](../../docs/core_catalog/bindings/seq.lm2#L506):**
 
   ```lm2
-  seq\apr\table_mergen(input_t input_key input_val)
+  seq.apr\table_mergen(input_t input_key input_val)
   ```
 
   **C implementation:** [apr_tables.c:735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=en#line-735)
@@ -1265,14 +1265,14 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\table_overlap`](../../docs/core_catalog/bindings/seq.lm2#L539)
+- [`seq.table_overlap`](../../docs/core_catalog/bindings/seq.lm2#L539)
 
   Conceptually, apr_table_overlap does this:
 
   **Call shape [`apr_table_overlap`](../../docs/core_catalog/bindings/seq.lm2#L539):**
 
   ```lm2
-  seq\apr\table_overlap(input_a input_b input_flags)
+  seq.apr\table_overlap(input_a input_b input_flags)
   ```
 
   <details>
@@ -1313,7 +1313,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\table_overlay`](../../docs/core_catalog/bindings/seq.lm2#L429)
+- [`seq.table_overlay`](../../docs/core_catalog/bindings/seq.lm2#L429)
 
   Merge two tables into one new table.
 
@@ -1322,7 +1322,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   **Call shape [`apr_table_overlay`](../../docs/core_catalog/bindings/seq.lm2#L429):**
 
   ```lm2
-  seq\apr\table_overlay(input_p input_overlay input_base)
+  seq.apr\table_overlay(input_p input_overlay input_base)
   ```
 
   **C implementation:** [apr_tables.c:843](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=en#line-843)
@@ -1335,14 +1335,14 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\table_set`](../../docs/core_catalog/bindings/seq.lm2#L515)
+- [`seq.table_set`](../../docs/core_catalog/bindings/seq.lm2#L515)
 
   Add a key/value pair to a table. If another element already exists with the same key, this will overwrite the old data. When adding data, this function makes a copy of both the key and the value.
 
   **Call shape [`apr_table_set`](../../docs/core_catalog/bindings/seq.lm2#L515):**
 
   ```lm2
-  seq\apr\table_set(input_t input_key input_val)
+  seq.apr\table_set(input_t input_key input_val)
   ```
 
   **C implementation:** [apr_tables.c:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=en#line-500)
@@ -1355,14 +1355,14 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\table_setn`](../../docs/core_catalog/bindings/seq.lm2#L524)
+- [`seq.table_setn`](../../docs/core_catalog/bindings/seq.lm2#L524)
 
   Add a key/value pair to a table. If another element already exists with the same key, this will overwrite the old data.
 
   **Call shape [`apr_table_setn`](../../docs/core_catalog/bindings/seq.lm2#L524):**
 
   ```lm2
-  seq\apr\table_setn(input_t input_key input_val)
+  seq.apr\table_setn(input_t input_key input_val)
   ```
 
   <details>
@@ -1384,14 +1384,14 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\table_unset`](../../docs/core_catalog/bindings/seq.lm2#L462)
+- [`seq.table_unset`](../../docs/core_catalog/bindings/seq.lm2#L462)
 
   Remove data from the table.
 
   **Call shape [`apr_table_unset`](../../docs/core_catalog/bindings/seq.lm2#L462):**
 
   ```lm2
-  seq\apr\table_unset(input_t input_key)
+  seq.apr\table_unset(input_t input_key)
   ```
 
   **C implementation:** [apr_tables.c:644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=en#line-644)
@@ -1404,7 +1404,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\table_vdo`](../../docs/core_catalog/bindings/seq.lm2#L450)
+- [`seq.table_vdo`](../../docs/core_catalog/bindings/seq.lm2#L450)
 
   Iterate over a table running the provided function once for every element in the table. The `vp` varargs parameter must be a list of zero or more (char *) keys followed by a NULL pointer. If zero keys are given, the `comp` function will be invoked for every element in the table. Otherwise, the function is invoked only for those elements matching the keys specified.
 
@@ -1414,7 +1414,7 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   **Call shape [`apr_table_vdo`](../../docs/core_catalog/bindings/seq.lm2#L450):**
 
   ```lm2
-  seq\apr\table_vdo(input_comp input_rec input_t input_vp)
+  seq.apr\table_vdo(input_comp input_rec input_t input_vp)
   ```
 
   <details>
@@ -1448,7 +1448,7 @@ A hash table associates keys with values. APR supports iteration and table mergi
 | `name`, `value`, `key`, `ke`, `hi`, `klen`, `len`, `val` | A key/property name, value and fallback for a missing key. In APR hash, klen specifies key length; hi is the current iterator position. |
 | `p`, `pool`, `size`, `overlay`, `base`, `hash_func`, `merger`, `cleanup` | Copy/merge source and destination, array dimensions and comparison/merge/cleanup callbacks. Pool controls APR-container lifetime. |
 
-- [`seq\SetBooleanProperty`](../../docs/core_catalog/bindings/seq.lm2#L5237)
+- [`seq.SetBooleanProperty`](../../docs/core_catalog/bindings/seq.lm2#L5237)
 
   Set a boolean property in a group of properties.
 
@@ -1458,7 +1458,7 @@ A hash table associates keys with values. APR supports iteration and table mergi
   **Call shape [`SDL_SetBooleanProperty`](../../docs/core_catalog/bindings/seq.lm2#L5237):**
 
   ```lm2
-  seq\sdl\SetBooleanProperty(input_props input_name input_value)
+  seq.sdl\SetBooleanProperty(input_props input_name input_value)
   ```
 
   <details>
@@ -1482,7 +1482,7 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`seq\SetFloatProperty`](../../docs/core_catalog/bindings/seq.lm2#L5206)
+- [`seq.SetFloatProperty`](../../docs/core_catalog/bindings/seq.lm2#L5206)
 
   Set a floating point property in a group of properties.
 
@@ -1492,7 +1492,7 @@ A hash table associates keys with values. APR supports iteration and table mergi
   **Call shape [`SDL_SetFloatProperty`](../../docs/core_catalog/bindings/seq.lm2#L5206):**
 
   ```lm2
-  seq\sdl\SetFloatProperty(input_props input_name input_value)
+  seq.sdl\SetFloatProperty(input_props input_name input_value)
   ```
 
   <details>
@@ -1516,7 +1516,7 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`seq\SetNumberProperty`](../../docs/core_catalog/bindings/seq.lm2#L5146)
+- [`seq.SetNumberProperty`](../../docs/core_catalog/bindings/seq.lm2#L5146)
 
   Set an integer property in a group of properties.
 
@@ -1526,7 +1526,7 @@ A hash table associates keys with values. APR supports iteration and table mergi
   **Call shape [`SDL_SetNumberProperty`](../../docs/core_catalog/bindings/seq.lm2#L5146):**
 
   ```lm2
-  seq\sdl\SetNumberProperty(input_props input_name input_value)
+  seq.sdl\SetNumberProperty(input_props input_name input_value)
   ```
 
   <details>
@@ -1550,7 +1550,7 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`seq\SetPointerProperty`](../../docs/core_catalog/bindings/seq.lm2#L5268)
+- [`seq.SetPointerProperty`](../../docs/core_catalog/bindings/seq.lm2#L5268)
 
   Set a pointer property in a group of properties.
 
@@ -1560,7 +1560,7 @@ A hash table associates keys with values. APR supports iteration and table mergi
   **Call shape [`SDL_SetPointerProperty`](../../docs/core_catalog/bindings/seq.lm2#L5268):**
 
   ```lm2
-  seq\sdl\SetPointerProperty(input_props input_name input_value)
+  seq.sdl\SetPointerProperty(input_props input_name input_value)
   ```
 
   <details>
@@ -1590,7 +1590,7 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`seq\SetPointerPropertyWithCleanup`](../../docs/core_catalog/bindings/seq.lm2#L5290)
+- [`seq.SetPointerPropertyWithCleanup`](../../docs/core_catalog/bindings/seq.lm2#L5290)
 
   Set a pointer property in a group of properties with a cleanup function that is called when the property is deleted.
 
@@ -1600,7 +1600,7 @@ A hash table associates keys with values. APR supports iteration and table mergi
   **Call shape [`SDL_SetPointerPropertyWithCleanup`](../../docs/core_catalog/bindings/seq.lm2#L5290):**
 
   ```lm2
-  seq\sdl\SetPointerPropertyWithCleanup(input_props input_name input_value input_cleanup input_userdata)
+  seq.sdl\SetPointerPropertyWithCleanup(input_props input_name input_value input_cleanup input_userdata)
   ```
 
   <details>
@@ -1634,7 +1634,7 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`seq\SetStringProperty`](../../docs/core_catalog/bindings/seq.lm2#L5175)
+- [`seq.SetStringProperty`](../../docs/core_catalog/bindings/seq.lm2#L5175)
 
   Set a string property in a group of properties.
 
@@ -1644,7 +1644,7 @@ A hash table associates keys with values. APR supports iteration and table mergi
   **Call shape [`SDL_SetStringProperty`](../../docs/core_catalog/bindings/seq.lm2#L5175):**
 
   ```lm2
-  seq\sdl\SetStringProperty(input_props input_name input_value)
+  seq.sdl\SetStringProperty(input_props input_name input_value)
   ```
 
   <details>
@@ -1671,7 +1671,7 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`seq\bucket_file_set_buf_size`](../../docs/core_catalog/bindings/seq.lm2#L1148)
+- [`seq.bucket_file_set_buf_size`](../../docs/core_catalog/bindings/seq.lm2#L1148)
 
   Set the size of the read buffer allocated by a FILE bucket (default is `APR_BUCKET_BUFF_SIZE`) memory-mapping is disabled only) Relevant/used only when memory-mapping is disabled (@see apr_bucket_file_enable_mmap)
 
@@ -1680,7 +1680,7 @@ A hash table associates keys with values. APR supports iteration and table mergi
   **Call shape [`apr_bucket_file_set_buf_size`](../../docs/core_catalog/bindings/seq.lm2#L1148):**
 
   ```lm2
-  seq\apr_util\bucket_file_set_buf_size(input_b input_size)
+  seq.apr_util\bucket_file_set_buf_size(input_b input_size)
   ```
 
   **C implementation:** [apr_buckets_file.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_file.c&lang=en#line-199)
@@ -1693,14 +1693,14 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`seq\hash_clear`](../../docs/core_catalog/bindings/seq.lm2#L663)
+- [`seq.hash_clear`](../../docs/core_catalog/bindings/seq.lm2#L663)
 
   Clear any key/value pairs in the hash table.
 
   **Call shape [`apr_hash_clear`](../../docs/core_catalog/bindings/seq.lm2#L663):**
 
   ```lm2
-  seq\apr\hash_clear(input_ht)
+  seq.apr\hash_clear(input_ht)
   ```
 
   **C implementation:** [apr_hash.c:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_hash.c&lang=en#line-407)
@@ -1713,7 +1713,7 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`seq\hash_copy`](../../docs/core_catalog/bindings/seq.lm2#L335)
+- [`seq.hash_copy`](../../docs/core_catalog/bindings/seq.lm2#L335)
 
   Make a copy of a hash table Makes a shallow copy
 
@@ -1722,7 +1722,7 @@ A hash table associates keys with values. APR supports iteration and table mergi
   **Call shape [`apr_hash_copy`](../../docs/core_catalog/bindings/seq.lm2#L335):**
 
   ```lm2
-  seq\apr\hash_copy(input_pool input_h)
+  seq.apr\hash_copy(input_pool input_h)
   ```
 
   **C implementation:** [apr_hash.c:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_hash.c&lang=en#line-324)
@@ -1735,7 +1735,7 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`seq\hash_count`](../../docs/core_catalog/bindings/seq.lm2#L654)
+- [`seq.hash_count`](../../docs/core_catalog/bindings/seq.lm2#L654)
 
   Get the number of key/value pairs in the hash table.
 
@@ -1744,7 +1744,7 @@ A hash table associates keys with values. APR supports iteration and table mergi
   **Call shape [`apr_hash_count`](../../docs/core_catalog/bindings/seq.lm2#L654):**
 
   ```lm2
-  seq\apr\hash_count(input_ht)
+  seq.apr\hash_count(input_ht)
   ```
 
   **C implementation:** [apr_hash.c:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_hash.c&lang=en#line-402)
@@ -1757,7 +1757,7 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`seq\hash_do`](../../docs/core_catalog/bindings/seq.lm2#L154)
+- [`seq.hash_do`](../../docs/core_catalog/bindings/seq.lm2#L154)
 
   Iterate over a hash table running the provided function once for every element in the hash table. The `comp` function will be invoked for every element in the hash table.
 
@@ -1767,7 +1767,7 @@ A hash table associates keys with values. APR supports iteration and table mergi
   **Call shape [`apr_hash_do`](../../docs/core_catalog/bindings/seq.lm2#L154):**
 
   ```lm2
-  seq\apr\hash_do(input_comp input_rec input_ht)
+  seq.apr\hash_do(input_comp input_rec input_ht)
   ```
 
   <details>
@@ -1787,7 +1787,7 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`seq\hash_first`](../../docs/core_catalog/bindings/seq.lm2#L264)
+- [`seq.hash_first`](../../docs/core_catalog/bindings/seq.lm2#L264)
 
   Start iterating over the entries in a hash table. There is no restriction on adding or deleting hash entries during an iteration (although the results may be unpredictable unless all you do is delete the current entry) and multiple iterations can be in progress at the same time.
 
@@ -1812,7 +1812,7 @@ A hash table associates keys with values. APR supports iteration and table mergi
   **Call shape [`apr_hash_first`](../../docs/core_catalog/bindings/seq.lm2#L264):**
 
   ```lm2
-  seq\apr\hash_first(input_p input_ht)
+  seq.apr\hash_first(input_p input_ht)
   ```
 
   <details>
@@ -1832,7 +1832,7 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`seq\hash_get`](../../docs/core_catalog/bindings/seq.lm2#L187)
+- [`seq.hash_get`](../../docs/core_catalog/bindings/seq.lm2#L187)
 
   Look up the value associated with a key in a hash table.
 
@@ -1841,7 +1841,7 @@ A hash table associates keys with values. APR supports iteration and table mergi
   **Call shape [`apr_hash_get`](../../docs/core_catalog/bindings/seq.lm2#L187):**
 
   ```lm2
-  seq\apr\hash_get(input_ht input_key input_klen)
+  seq.apr\hash_get(input_ht input_key input_klen)
   ```
 
   **C implementation:** [apr_hash.c:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_hash.c&lang=en#line-362)
@@ -1854,7 +1854,7 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`seq\hash_make`](../../docs/core_catalog/bindings/seq.lm2#L675)
+- [`seq.hash_make`](../../docs/core_catalog/bindings/seq.lm2#L675)
 
   Create a hash table.
 
@@ -1863,7 +1863,7 @@ A hash table associates keys with values. APR supports iteration and table mergi
   **Call shape [`apr_hash_make`](../../docs/core_catalog/bindings/seq.lm2#L675):**
 
   ```lm2
-  seq\apr\hash_make(input_pool)
+  seq.apr\hash_make(input_pool)
   ```
 
   **C implementation:** [apr_hash.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_hash.c&lang=en#line-96)
@@ -1876,7 +1876,7 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`seq\hash_make_custom`](../../docs/core_catalog/bindings/seq.lm2#L218)
+- [`seq.hash_make_custom`](../../docs/core_catalog/bindings/seq.lm2#L218)
 
   Create a hash table with a custom hash function
 
@@ -1885,7 +1885,7 @@ A hash table associates keys with values. APR supports iteration and table mergi
   **Call shape [`apr_hash_make_custom`](../../docs/core_catalog/bindings/seq.lm2#L218):**
 
   ```lm2
-  seq\apr\hash_make_custom(input_pool input_hash_func)
+  seq.apr\hash_make_custom(input_pool input_hash_func)
   ```
 
   **C implementation:** [apr_hash.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_hash.c&lang=en#line-114)
@@ -1898,7 +1898,7 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`seq\hash_merge`](../../docs/core_catalog/bindings/seq.lm2#L374)
+- [`seq.hash_merge`](../../docs/core_catalog/bindings/seq.lm2#L374)
 
   Merge two hash tables into one new hash table. If the same key is present in both tables, call the supplied merge function to produce a merged value for the key in the new table. Both hash tables must use the same hash function.
 
@@ -1907,7 +1907,7 @@ A hash table associates keys with values. APR supports iteration and table mergi
   **Call shape [`apr_hash_merge`](../../docs/core_catalog/bindings/seq.lm2#L374):**
 
   ```lm2
-  seq\apr\hash_merge(input_p input_h1 input_h2 input_merger input_data)
+  seq.apr\hash_merge(input_p input_h1 input_h2 input_merger input_data)
   ```
 
   **C implementation:** [apr_hash.c:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_hash.c&lang=en#line-421)
@@ -1920,7 +1920,7 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`seq\hash_next`](../../docs/core_catalog/bindings/seq.lm2#L609)
+- [`seq.hash_next`](../../docs/core_catalog/bindings/seq.lm2#L609)
 
   Continue iterating over the entries in a hash table.
 
@@ -1930,7 +1930,7 @@ A hash table associates keys with values. APR supports iteration and table mergi
   **Call shape [`apr_hash_next`](../../docs/core_catalog/bindings/seq.lm2#L609):**
 
   ```lm2
-  seq\apr\hash_next(input_hi)
+  seq.apr\hash_next(input_hi)
   ```
 
   **C implementation:** [apr_hash.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_hash.c&lang=en#line-127)
@@ -1943,7 +1943,7 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`seq\hash_overlay`](../../docs/core_catalog/bindings/seq.lm2#L351)
+- [`seq.hash_overlay`](../../docs/core_catalog/bindings/seq.lm2#L351)
 
   Merge two hash tables into one new hash table. The values of the overlay hash override the values of the base if both have the same key. Both hash tables must use the same hash function.
 
@@ -1952,7 +1952,7 @@ A hash table associates keys with values. APR supports iteration and table mergi
   **Call shape [`apr_hash_overlay`](../../docs/core_catalog/bindings/seq.lm2#L351):**
 
   ```lm2
-  seq\apr\hash_overlay(input_p input_overlay input_base)
+  seq.apr\hash_overlay(input_p input_overlay input_base)
   ```
 
   **C implementation:** [apr_hash.c:414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_hash.c&lang=en#line-414)
@@ -1965,14 +1965,14 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`seq\hash_set`](../../docs/core_catalog/bindings/seq.lm2#L204)
+- [`seq.hash_set`](../../docs/core_catalog/bindings/seq.lm2#L204)
 
   Associate a value with a key in a hash table. If the value is NULL the hash entry is deleted. The key is stored as is, and so must have a lifetime at least as long as the hash table's pool.
 
   **Call shape [`apr_hash_set`](../../docs/core_catalog/bindings/seq.lm2#L204):**
 
   ```lm2
-  seq\apr\hash_set(input_ht input_key input_klen input_val)
+  seq.apr\hash_set(input_ht input_key input_klen input_val)
   ```
 
   **C implementation:** [apr_hash.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_hash.c&lang=en#line-374)
@@ -1985,14 +1985,14 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`seq\hash_this`](../../docs/core_catalog/bindings/seq.lm2#L171)
+- [`seq.hash_this`](../../docs/core_catalog/bindings/seq.lm2#L171)
 
   Get the current entry's details from the iteration state. The return pointers should point to a variable that will be set to the corresponding data, or they may be NULL if the data isn't interesting.
 
   **Call shape [`apr_hash_this`](../../docs/core_catalog/bindings/seq.lm2#L171):**
 
   ```lm2
-  seq\apr\hash_this(input_hi input_key input_klen input_val)
+  seq.apr\hash_this(input_hi input_key input_klen input_val)
   ```
 
   **C implementation:** [apr_hash.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_hash.c&lang=en#line-155)
@@ -2005,7 +2005,7 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`seq\hash_this_key`](../../docs/core_catalog/bindings/seq.lm2#L631)
+- [`seq.hash_this_key`](../../docs/core_catalog/bindings/seq.lm2#L631)
 
   Get the current entry's key from the iteration state.
 
@@ -2014,7 +2014,7 @@ A hash table associates keys with values. APR supports iteration and table mergi
   **Call shape [`apr_hash_this_key`](../../docs/core_catalog/bindings/seq.lm2#L631):**
 
   ```lm2
-  seq\apr\hash_this_key(input_hi)
+  seq.apr\hash_this_key(input_hi)
   ```
 
   **C implementation:** [apr_hash.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_hash.c&lang=en#line-165)
@@ -2027,7 +2027,7 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`seq\hash_this_key_len`](../../docs/core_catalog/bindings/seq.lm2#L620)
+- [`seq.hash_this_key_len`](../../docs/core_catalog/bindings/seq.lm2#L620)
 
   Get the current entry's key length from the iteration state.
 
@@ -2036,7 +2036,7 @@ A hash table associates keys with values. APR supports iteration and table mergi
   **Call shape [`apr_hash_this_key_len`](../../docs/core_catalog/bindings/seq.lm2#L620):**
 
   ```lm2
-  seq\apr\hash_this_key_len(input_hi)
+  seq.apr\hash_this_key_len(input_hi)
   ```
 
   <a id="worked-capi_7c0ae68a74e0cf63"></a>
@@ -2046,10 +2046,10 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   ```lm2
   ReadHashThisKeyLen:
-      hi :@seq\apr\apr_hash_index_t
-      return: seq\apr\apr_ssize_t
+      hi :@seq.apr\apr_hash_index_t
+      return: seq.apr\apr_ssize_t
       run:
-          return: seq\apr\hash_this_key_len(hi)
+          return: seq.apr\hash_this_key_len(hi)
   ```
 
   Calling `run` yields a `apr_ssize_t` value that another method of the same input type can receive.
@@ -2064,7 +2064,7 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`seq\hash_this_val`](../../docs/core_catalog/bindings/seq.lm2#L642)
+- [`seq.hash_this_val`](../../docs/core_catalog/bindings/seq.lm2#L642)
 
   Get the current entry's value from the iteration state.
 
@@ -2073,7 +2073,7 @@ A hash table associates keys with values. APR supports iteration and table mergi
   **Call shape [`apr_hash_this_val`](../../docs/core_catalog/bindings/seq.lm2#L642):**
 
   ```lm2
-  seq\apr\hash_this_val(input_hi)
+  seq.apr\hash_this_val(input_hi)
   ```
 
   **C implementation:** [apr_hash.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_hash.c&lang=en#line-181)
@@ -2086,14 +2086,14 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`seq\hashfunc_default`](../../docs/core_catalog/bindings/seq.lm2#L125)
+- [`seq.hashfunc_default`](../../docs/core_catalog/bindings/seq.lm2#L125)
 
   The default hash function.
 
   **Call shape [`apr_hashfunc_default`](../../docs/core_catalog/bindings/seq.lm2#L125):**
 
   ```lm2
-  seq\apr\hashfunc_default(input_key input_klen)
+  seq.apr\hashfunc_default(input_key input_klen)
   ```
 
   **C implementation:** [apr_hash.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_hash.c&lang=en#line-270)
@@ -2106,14 +2106,14 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`seq\bgzf_set_cache_size`](../../docs/core_catalog/bindings/seq.lm2#L3138)
+- [`seq.bgzf_set_cache_size`](../../docs/core_catalog/bindings/seq.lm2#L3138)
 
   Set the cache size. Only effective when compiled with -DBGZF_CACHE.
 
   **Call shape [`bgzf_set_cache_size`](../../docs/core_catalog/bindings/seq.lm2#L3138):**
 
   ```lm2
-  seq\klib\bgzf_set_cache_size(input_fp input_size)
+  seq.klib\bgzf_set_cache_size(input_fp input_size)
   ```
 
   **C implementation:** [bgzf.c:455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=en#line-455)
@@ -2126,14 +2126,14 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\c_basehash_n`](../../docs/core_catalog/bindings/seq.lm2#L6002)
+- [`seq.c_basehash_n`](../../docs/core_catalog/bindings/seq.lm2#L6002)
 
   General functions
 
   **Call shape [`c_basehash_n`](../../docs/core_catalog/bindings/seq.lm2#L6002):**
 
   ```lm2
-  seq\stc\c_basehash_n(input_key input_len)
+  seq.stc\c_basehash_n(input_key input_len)
   ```
 
   **Implementation in header:** [common.h:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcommon.h&lang=en#line-240) · [LMX adapter: seq.lm2:5994](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5994)
@@ -2146,12 +2146,12 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`seq\c_hash_n`](../../docs/core_catalog/bindings/seq.lm2#L6008)
+- [`seq.c_hash_n`](../../docs/core_catalog/bindings/seq.lm2#L6008)
 
   **Call shape [`c_hash_n`](../../docs/core_catalog/bindings/seq.lm2#L6008):**
 
   ```lm2
-  seq\stc\c_hash_n(input_key input_len)
+  seq.stc\c_hash_n(input_key input_len)
   ```
 
   **Implementation in header:** [common.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcommon.h&lang=en#line-254) · [LMX adapter: seq.lm2:5994](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5994)
@@ -2164,12 +2164,12 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`seq\c_hash_str`](../../docs/core_catalog/bindings/seq.lm2#L5724)
+- [`seq.c_hash_str`](../../docs/core_catalog/bindings/seq.lm2#L5724)
 
   **Call shape [`c_hash_str`](../../docs/core_catalog/bindings/seq.lm2#L5724):**
 
   ```lm2
-  seq\stc\c_hash_str(input_str)
+  seq.stc\c_hash_str(input_str)
   ```
 
   **Implementation in header:** [common.h:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcommon.h&lang=en#line-263) · [LMX adapter: seq.lm2:5719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5719)
@@ -2182,12 +2182,12 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`seq\cbits_set_all`](../../docs/core_catalog/bindings/seq.lm2#L6214)
+- [`seq.cbits_set_all`](../../docs/core_catalog/bindings/seq.lm2#L6214)
 
   **Call shape [`cbits_set_all`](../../docs/core_catalog/bindings/seq.lm2#L6214):**
 
   ```lm2
-  seq\stc\cbits_set_all(input_self input_value)
+  seq.stc\cbits_set_all(input_self input_value)
   ```
 
   **Implementation in header:** [cbits.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=en#line-251) · [LMX adapter: seq.lm2:6208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6208)
@@ -2200,12 +2200,12 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\cbits_set_pattern`](../../docs/core_catalog/bindings/seq.lm2#L6225)
+- [`seq.cbits_set_pattern`](../../docs/core_catalog/bindings/seq.lm2#L6225)
 
   **Call shape [`cbits_set_pattern`](../../docs/core_catalog/bindings/seq.lm2#L6225):**
 
   ```lm2
-  seq\stc\cbits_set_pattern(input_self input_pattern)
+  seq.stc\cbits_set_pattern(input_self input_pattern)
   ```
 
   **Implementation in header:** [cbits.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=en#line-254) · [LMX adapter: seq.lm2:6219](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6219)
@@ -2218,12 +2218,12 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\csview_hash`](../../docs/core_catalog/bindings/seq.lm2#L6812)
+- [`seq.csview_hash`](../../docs/core_catalog/bindings/seq.lm2#L6812)
 
   **Call shape [`csview_hash`](../../docs/core_catalog/bindings/seq.lm2#L6812):**
 
   ```lm2
-  seq\stc\csview_hash(input_self)
+  seq.stc\csview_hash(input_self)
   ```
 
   **Implementation in header:** [csview.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-58) · [LMX adapter: seq.lm2:6807](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6807)
@@ -2236,14 +2236,14 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`seq\ke_set_default_func`](../../docs/core_catalog/bindings/seq.lm2#L4081)
+- [`seq.ke_set_default_func`](../../docs/core_catalog/bindings/seq.lm2#L4081)
 
   set default math functions
 
   **Call shape [`ke_set_default_func`](../../docs/core_catalog/bindings/seq.lm2#L4081):**
 
   ```lm2
-  seq\klib\ke_set_default_func(input_ke)
+  seq.klib\ke_set_default_func(input_ke)
   ```
 
   **C implementation:** [kexpr.c:494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=en#line-494)
@@ -2256,14 +2256,14 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\ke_set_int`](../../docs/core_catalog/bindings/seq.lm2#L3589)
+- [`seq.ke_set_int`](../../docs/core_catalog/bindings/seq.lm2#L3589)
 
   set a variable to integer value and return the occurrence of the variable
 
   **Call shape [`ke_set_int`](../../docs/core_catalog/bindings/seq.lm2#L3589):**
 
   ```lm2
-  seq\klib\ke_set_int(input_ke input_var input_x)
+  seq.klib\ke_set_int(input_ke input_var input_x)
   ```
 
   **C implementation:** [kexpr.c:432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=en#line-432)
@@ -2276,14 +2276,14 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\ke_set_real`](../../docs/core_catalog/bindings/seq.lm2#L3574)
+- [`seq.ke_set_real`](../../docs/core_catalog/bindings/seq.lm2#L3574)
 
   set a variable to real value and return the occurrence of the variable
 
   **Call shape [`ke_set_real`](../../docs/core_catalog/bindings/seq.lm2#L3574):**
 
   ```lm2
-  seq\klib\ke_set_real(input_ke input_var input_x)
+  seq.klib\ke_set_real(input_ke input_var input_x)
   ```
 
   **C implementation:** [kexpr.c:444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=en#line-444)
@@ -2296,14 +2296,14 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\ke_set_real_func1`](../../docs/core_catalog/bindings/seq.lm2#L3604)
+- [`seq.ke_set_real_func1`](../../docs/core_catalog/bindings/seq.lm2#L3604)
 
   set a user-defined function
 
   **Call shape [`ke_set_real_func1`](../../docs/core_catalog/bindings/seq.lm2#L3604):**
 
   ```lm2
-  seq\klib\ke_set_real_func1(input_ke input_name input_func)
+  seq.klib\ke_set_real_func1(input_ke input_name input_func)
   ```
 
   **C implementation:** [kexpr.c:472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=en#line-472)
@@ -2316,12 +2316,12 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\ke_set_real_func2`](../../docs/core_catalog/bindings/seq.lm2#L3618)
+- [`seq.ke_set_real_func2`](../../docs/core_catalog/bindings/seq.lm2#L3618)
 
   **Call shape [`ke_set_real_func2`](../../docs/core_catalog/bindings/seq.lm2#L3618):**
 
   ```lm2
-  seq\klib\ke_set_real_func2(input_ke input_name input_func)
+  seq.klib\ke_set_real_func2(input_ke input_name input_func)
   ```
 
   **C implementation:** [kexpr.c:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=en#line-483)
@@ -2334,14 +2334,14 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\ke_set_str`](../../docs/core_catalog/bindings/seq.lm2#L3559)
+- [`seq.ke_set_str`](../../docs/core_catalog/bindings/seq.lm2#L3559)
 
   set a variable to string value and return the occurrence of the variable
 
   **Call shape [`ke_set_str`](../../docs/core_catalog/bindings/seq.lm2#L3559):**
 
   ```lm2
-  seq\klib\ke_set_str(input_ke input_var input_x)
+  seq.klib\ke_set_str(input_ke input_var input_x)
   ```
 
   **C implementation:** [kexpr.c:456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=en#line-456)
@@ -2354,12 +2354,12 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\kh_hash_bytes`](../../docs/core_catalog/bindings/seq.lm2#L2944)
+- [`seq.kh_hash_bytes`](../../docs/core_catalog/bindings/seq.lm2#L2944)
 
   **Call shape [`kh_hash_bytes`](../../docs/core_catalog/bindings/seq.lm2#L2944):**
 
   ```lm2
-  seq\klib\kh_hash_bytes(input_len input_s)
+  seq.klib\kh_hash_bytes(input_len input_s)
   ```
 
   **Implementation in header:** [khashl.h:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=en#line-474) · [LMX adapter: seq.lm2:2937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2937)
@@ -2372,12 +2372,12 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`seq\kh_hash_str`](../../docs/core_catalog/bindings/seq.lm2#L2664)
+- [`seq.kh_hash_str`](../../docs/core_catalog/bindings/seq.lm2#L2664)
 
   **Call shape [`kh_hash_str`](../../docs/core_catalog/bindings/seq.lm2#L2664):**
 
   ```lm2
-  seq\klib\kh_hash_str(input_s)
+  seq.klib\kh_hash_str(input_s)
   ```
 
   **Implementation in header:** [khashl.h:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=en#line-466) · [LMX adapter: seq.lm2:2659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2659)
@@ -2390,14 +2390,14 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`seq\kh_hash_uint32`](../../docs/core_catalog/bindings/seq.lm2#L2685)
+- [`seq.kh_hash_uint32`](../../docs/core_catalog/bindings/seq.lm2#L2685)
 
   *********************************** Common hash and equality functions * ************************************
 
   **Call shape [`kh_hash_uint32`](../../docs/core_catalog/bindings/seq.lm2#L2685):**
 
   ```lm2
-  seq\klib\kh_hash_uint32(input_x)
+  seq.klib\kh_hash_uint32(input_x)
   ```
 
   **Implementation in header:** [khashl.h:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=en#line-448) · [LMX adapter: seq.lm2:2679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2679)
@@ -2410,12 +2410,12 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`seq\kh_hash_uint64`](../../docs/core_catalog/bindings/seq.lm2#L2674)
+- [`seq.kh_hash_uint64`](../../docs/core_catalog/bindings/seq.lm2#L2674)
 
   **Call shape [`kh_hash_uint64`](../../docs/core_catalog/bindings/seq.lm2#L2674):**
 
   ```lm2
-  seq\klib\kh_hash_uint64(input_x)
+  seq.klib\kh_hash_uint64(input_x)
   ```
 
   **Implementation in header:** [khashl.h:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=en#line-457) · [LMX adapter: seq.lm2:2669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2669)
@@ -2428,14 +2428,14 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`seq\stbds_hash_bytes`](../../docs/core_catalog/bindings/seq.lm2#L5535)
+- [`seq.stbds_hash_bytes`](../../docs/core_catalog/bindings/seq.lm2#L5535)
 
   these are the hash functions used internally if you want to test them or use them for other purposes
 
   **Call shape [`stbds_hash_bytes`](../../docs/core_catalog/bindings/seq.lm2#L5535):**
 
   ```lm2
-  seq\stb\stbds_hash_bytes(input_p input_len input_seed)
+  seq.stb\stbds_hash_bytes(input_p input_len input_seed)
   ```
 
   **Implementation in header:** [stb_ds.h:1173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=en#line-1173) · [LMX adapter: seq.lm2:5526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5526)
@@ -2448,12 +2448,12 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\stbds_hash_string`](../../docs/core_catalog/bindings/seq.lm2#L5562)
+- [`seq.stbds_hash_string`](../../docs/core_catalog/bindings/seq.lm2#L5562)
 
   **Call shape [`stbds_hash_string`](../../docs/core_catalog/bindings/seq.lm2#L5562):**
 
   ```lm2
-  seq\stb\stbds_hash_string(input_str input_seed)
+  seq.stb\stbds_hash_string(input_str input_seed)
   ```
 
   **Implementation in header:** [stb_ds.h:1072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=en#line-1072) · [LMX adapter: seq.lm2:5555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5555)
@@ -2466,14 +2466,14 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\zsview_hash`](../../docs/core_catalog/bindings/seq.lm2#L6856)
+- [`seq.zsview_hash`](../../docs/core_catalog/bindings/seq.lm2#L6856)
 
   ---- Container helper functions ----
 
   **Call shape [`zsview_hash`](../../docs/core_catalog/bindings/seq.lm2#L6856):**
 
   ```lm2
-  seq\stc\zsview_hash(input_self)
+  seq.stc\zsview_hash(input_self)
   ```
 
   **Implementation in header:** [zsview.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-141) · [LMX adapter: seq.lm2:6850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6850)
@@ -2493,10 +2493,10 @@ Store values under `alpha` and `beta` in an APR hash table. Use non-null values 
 
 ```lm2
 DictionarySize:
-    dictionary :@seq\apr\apr_hash_t
+    dictionary :@seq.apr\apr_hash_t
     return: uint
     run:
-        return: seq\apr\hash_count(dictionary)
+        return: seq.apr\hash_count(dictionary)
 ```
 
 Two distinct keys give two entries. Replacing a value at an existing key will leave the count unchanged.
@@ -2518,7 +2518,7 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 | `data`, `resource`, `pool`, `free_func`, `datap`, `queue_capacity`, `min`, `smax` | The transferred item/resource, queue/pool capacity and wait time. Con/de creates and destroys a resource using params. |
 | `buf`, `key`, `mp`, `nbyte`, `length`, `size`, `sizep`, `p` | A buffer/memory pool with its size, list key/value or clone source item. Sizep/keyp/valuep receive the corresponding container item information. |
 
-- [`seq\bucket_heap_create`](../../docs/core_catalog/bindings/seq.lm2#L1050)
+- [`seq.bucket_heap_create`](../../docs/core_catalog/bindings/seq.lm2#L1050)
 
   Create a bucket referring to memory on the heap. If the caller asks for the data to be copied, this function always allocates 4K of memory so that more data can be added to the bucket without requiring another allocation. Therefore not all the data may be put into the bucket. If copying is not requested then the bucket takes over responsibility for free()ing the memory.
 
@@ -2527,7 +2527,7 @@ A queue transfers elements between producers and consumers. Blocking and try ope
   **Call shape [`apr_bucket_heap_create`](../../docs/core_catalog/bindings/seq.lm2#L1050):**
 
   ```lm2
-  seq\apr_util\bucket_heap_create(input_buf input_nbyte input_free_func input_list)
+  seq.apr_util\bucket_heap_create(input_buf input_nbyte input_free_func input_list)
   ```
 
   **C implementation:** [apr_buckets_heap.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_heap.c&lang=en#line-76)
@@ -2540,7 +2540,7 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\bucket_heap_make`](../../docs/core_catalog/bindings/seq.lm2#L1475)
+- [`seq.bucket_heap_make`](../../docs/core_catalog/bindings/seq.lm2#L1475)
 
   Make the bucket passed in a bucket refer to heap data
 
@@ -2549,7 +2549,7 @@ A queue transfers elements between producers and consumers. Blocking and try ope
   **Call shape [`apr_bucket_heap_make`](../../docs/core_catalog/bindings/seq.lm2#L1475):**
 
   ```lm2
-  seq\apr_util\bucket_heap_make(input_b input_buf input_nbyte input_free_func)
+  seq.apr_util\bucket_heap_make(input_b input_buf input_nbyte input_free_func)
   ```
 
   **C implementation:** [apr_buckets_heap.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_heap.c&lang=en#line-43)
@@ -2562,7 +2562,7 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\bucket_pool_create`](../../docs/core_catalog/bindings/seq.lm2#L1093)
+- [`seq.bucket_pool_create`](../../docs/core_catalog/bindings/seq.lm2#L1093)
 
   Create a bucket referring to memory allocated from a pool.
 
@@ -2571,7 +2571,7 @@ A queue transfers elements between producers and consumers. Blocking and try ope
   **Call shape [`apr_bucket_pool_create`](../../docs/core_catalog/bindings/seq.lm2#L1093):**
 
   ```lm2
-  seq\apr_util\bucket_pool_create(input_buf input_length input_pool input_list)
+  seq.apr_util\bucket_pool_create(input_buf input_length input_pool input_list)
   ```
 
   **C implementation:** [apr_buckets_pool.c:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_pool.c&lang=en#line-122)
@@ -2584,7 +2584,7 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Explore: How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en)
 
-- [`seq\bucket_pool_make`](../../docs/core_catalog/bindings/seq.lm2#L1493)
+- [`seq.bucket_pool_make`](../../docs/core_catalog/bindings/seq.lm2#L1493)
 
   Make the bucket passed in a bucket refer to pool data
 
@@ -2593,7 +2593,7 @@ A queue transfers elements between producers and consumers. Blocking and try ope
   **Call shape [`apr_bucket_pool_make`](../../docs/core_catalog/bindings/seq.lm2#L1493):**
 
   ```lm2
-  seq\apr_util\bucket_pool_make(input_b input_buf input_length input_pool)
+  seq.apr_util\bucket_pool_make(input_b input_buf input_length input_pool)
   ```
 
   **C implementation:** [apr_buckets_pool.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_pool.c&lang=en#line-93)
@@ -2606,14 +2606,14 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Explore: How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en)
 
-- [`seq\queue_create`](../../docs/core_catalog/bindings/seq.lm2#L1866)
+- [`seq.queue_create`](../../docs/core_catalog/bindings/seq.lm2#L1866)
 
   create a FIFO queue
 
   **Call shape [`apr_queue_create`](../../docs/core_catalog/bindings/seq.lm2#L1866):**
 
   ```lm2
-  seq\apr_util\queue_create(input_queue input_queue_capacity input_a)
+  seq.apr_util\queue_create(input_queue input_queue_capacity input_a)
   ```
 
   **C implementation:** [apr_queue.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_queue.c&lang=en#line-101)
@@ -2626,14 +2626,14 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\queue_interrupt_all`](../../docs/core_catalog/bindings/seq.lm2#L2046)
+- [`seq.queue_interrupt_all`](../../docs/core_catalog/bindings/seq.lm2#L2046)
 
   interrupt all the threads blocking on this queue.
 
   **Call shape [`apr_queue_interrupt_all`](../../docs/core_catalog/bindings/seq.lm2#L2046):**
 
   ```lm2
-  seq\apr_util\queue_interrupt_all(input_queue)
+  seq.apr_util\queue_interrupt_all(input_queue)
   ```
 
   **C implementation:** [apr_queue.c:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_queue.c&lang=en#line-362)
@@ -2646,7 +2646,7 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\queue_pop`](../../docs/core_catalog/bindings/seq.lm2#L1766)
+- [`seq.queue_pop`](../../docs/core_catalog/bindings/seq.lm2#L1766)
 
   pop/get an object from the queue, blocking if the queue is already empty
 
@@ -2657,7 +2657,7 @@ A queue transfers elements between producers and consumers. Blocking and try ope
   **Call shape [`apr_queue_pop`](../../docs/core_catalog/bindings/seq.lm2#L1766):**
 
   ```lm2
-  seq\apr_util\queue_pop(input_queue input_data)
+  seq.apr_util\queue_pop(input_queue input_data)
   ```
 
   **C implementation:** [apr_queue.c:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_queue.c&lang=en#line-261)
@@ -2670,7 +2670,7 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\queue_push`](../../docs/core_catalog/bindings/seq.lm2#L1742)
+- [`seq.queue_push`](../../docs/core_catalog/bindings/seq.lm2#L1742)
 
   push/add an object to the queue, blocking if the queue is already full
 
@@ -2681,7 +2681,7 @@ A queue transfers elements between producers and consumers. Blocking and try ope
   **Call shape [`apr_queue_push`](../../docs/core_catalog/bindings/seq.lm2#L1742):**
 
   ```lm2
-  seq\apr_util\queue_push(input_queue input_data)
+  seq.apr_util\queue_push(input_queue input_data)
   ```
 
   **C implementation:** [apr_queue.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_queue.c&lang=en#line-148)
@@ -2694,7 +2694,7 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\queue_size`](../../docs/core_catalog/bindings/seq.lm2#L2063)
+- [`seq.queue_size`](../../docs/core_catalog/bindings/seq.lm2#L2063)
 
   returns the size of the queue.
 
@@ -2703,7 +2703,7 @@ A queue transfers elements between producers and consumers. Blocking and try ope
   **Call shape [`apr_queue_size`](../../docs/core_catalog/bindings/seq.lm2#L2063):**
 
   ```lm2
-  seq\apr_util\queue_size(input_queue)
+  seq.apr_util\queue_size(input_queue)
   ```
 
   <a id="worked-capi_abec617f584ee888"></a>
@@ -2712,7 +2712,7 @@ A queue transfers elements between producers and consumers. Blocking and try ope
   Compare the result of `queue_size` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :uint seq\apr_util\queue_size(queue)
+  measured :uint seq.apr_util\queue_size(queue)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -2736,14 +2736,14 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\queue_term`](../../docs/core_catalog/bindings/seq.lm2#L2052)
+- [`seq.queue_term`](../../docs/core_catalog/bindings/seq.lm2#L2052)
 
   terminate the queue, sending an interrupt to all the blocking threads
 
   **Call shape [`apr_queue_term`](../../docs/core_catalog/bindings/seq.lm2#L2052):**
 
   ```lm2
-  seq\apr_util\queue_term(input_queue)
+  seq.apr_util\queue_term(input_queue)
   ```
 
   **C implementation:** [apr_queue.c:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_queue.c&lang=en#line-379)
@@ -2756,7 +2756,7 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\queue_trypop`](../../docs/core_catalog/bindings/seq.lm2#L1775)
+- [`seq.queue_trypop`](../../docs/core_catalog/bindings/seq.lm2#L1775)
 
   pop/get an object to the queue, returning immediately if the queue is empty
 
@@ -2768,7 +2768,7 @@ A queue transfers elements between producers and consumers. Blocking and try ope
   **Call shape [`apr_queue_trypop`](../../docs/core_catalog/bindings/seq.lm2#L1775):**
 
   ```lm2
-  seq\apr_util\queue_trypop(input_queue input_data)
+  seq.apr_util\queue_trypop(input_queue input_data)
   ```
 
   **C implementation:** [apr_queue.c:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_queue.c&lang=en#line-325)
@@ -2781,7 +2781,7 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\queue_trypush`](../../docs/core_catalog/bindings/seq.lm2#L1751)
+- [`seq.queue_trypush`](../../docs/core_catalog/bindings/seq.lm2#L1751)
 
   push/add an object to the queue, returning immediately if the queue is full
 
@@ -2793,7 +2793,7 @@ A queue transfers elements between producers and consumers. Blocking and try ope
   **Call shape [`apr_queue_trypush`](../../docs/core_catalog/bindings/seq.lm2#L1751):**
 
   ```lm2
-  seq\apr_util\queue_trypush(input_queue input_data)
+  seq.apr_util\queue_trypush(input_queue input_data)
   ```
 
   **C implementation:** [apr_queue.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_queue.c&lang=en#line-211)
@@ -2806,14 +2806,14 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\reslist_acquire`](../../docs/core_catalog/bindings/seq.lm2#L1837)
+- [`seq.reslist_acquire`](../../docs/core_catalog/bindings/seq.lm2#L1837)
 
   Retrieve a resource from the list, creating a new one if necessary. If we have met our maximum number of resources, we will block until one becomes available.
 
   **Call shape [`apr_reslist_acquire`](../../docs/core_catalog/bindings/seq.lm2#L1837):**
 
   ```lm2
-  seq\apr_util\reslist_acquire(input_reslist input_resource)
+  seq.apr_util\reslist_acquire(input_reslist input_resource)
   ```
 
   **C implementation:** [apr_reslist.c:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_reslist.c&lang=en#line-330)
@@ -2826,14 +2826,14 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\reslist_acquired_count`](../../docs/core_catalog/bindings/seq.lm2#L2094)
+- [`seq.reslist_acquired_count`](../../docs/core_catalog/bindings/seq.lm2#L2094)
 
   Return the number of outstanding resources.
 
   **Call shape [`apr_reslist_acquired_count`](../../docs/core_catalog/bindings/seq.lm2#L2094):**
 
   ```lm2
-  seq\apr_util\reslist_acquired_count(input_reslist)
+  seq.apr_util\reslist_acquired_count(input_reslist)
   ```
 
   **C implementation:** [apr_reslist.c:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_reslist.c&lang=en#line-439)
@@ -2846,14 +2846,14 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\reslist_cleanup_order_set`](../../docs/core_catalog/bindings/seq.lm2#L1802)
+- [`seq.reslist_cleanup_order_set`](../../docs/core_catalog/bindings/seq.lm2#L1802)
 
   Set reslist cleanup order. If APR_RESLIST_CLEANUP_FIRST is used the destructors will be called before child pools of the pool used to create the reslist are destroyed. This allows to explicitly destroy the child pools inside reslist destructors.
 
   **Call shape [`apr_reslist_cleanup_order_set`](../../docs/core_catalog/bindings/seq.lm2#L1802):**
 
   ```lm2
-  seq\apr_util\reslist_cleanup_order_set(input_reslist input_mode)
+  seq.apr_util\reslist_cleanup_order_set(input_reslist input_mode)
   ```
 
   **C implementation:** [apr_reslist.c:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_reslist.c&lang=en#line-470)
@@ -2866,14 +2866,14 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\reslist_create`](../../docs/core_catalog/bindings/seq.lm2#L1896)
+- [`seq.reslist_create`](../../docs/core_catalog/bindings/seq.lm2#L1896)
 
   Create a new resource list with the following parameters: If APR has been compiled without thread support, hmax will be automatically set to 1 and values of min and smax will be forced to 1 for any non-zero value.
 
   **Call shape [`apr_reslist_create`](../../docs/core_catalog/bindings/seq.lm2#L1896):**
 
   ```lm2
-  seq\apr_util\reslist_create(input_reslist input_min input_smax input_hmax input_ttl input_con input_de input_params input_pool)
+  seq.apr_util\reslist_create(input_reslist input_min input_smax input_hmax input_ttl input_con input_de input_params input_pool)
   ```
 
   **C implementation:** [apr_reslist.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_reslist.c&lang=en#line-255)
@@ -2886,14 +2886,14 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\reslist_destroy`](../../docs/core_catalog/bindings/seq.lm2#L2077)
+- [`seq.reslist_destroy`](../../docs/core_catalog/bindings/seq.lm2#L2077)
 
   Destroy the given resource list and all resources controlled by this list. FIXME: Should this block until all resources become available, or maybe just destroy all the free ones, or maybe destroy them even though they might be in use by something else? Currently it will abort if there are resources that haven't been released, so there is an assumption that all resources have been released to the list before calling this function.
 
   **Call shape [`apr_reslist_destroy`](../../docs/core_catalog/bindings/seq.lm2#L2077):**
 
   ```lm2
-  seq\apr_util\reslist_destroy(input_reslist)
+  seq.apr_util\reslist_destroy(input_reslist)
   ```
 
   **C implementation:** [apr_reslist.c:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_reslist.c&lang=en#line-325)
@@ -2906,14 +2906,14 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`seq\reslist_invalidate`](../../docs/core_catalog/bindings/seq.lm2#L1816)
+- [`seq.reslist_invalidate`](../../docs/core_catalog/bindings/seq.lm2#L1816)
 
   Invalidate a resource in the pool - e.g. a database connection that returns a "lost connection" error and can't be restored. Use this instead of apr_reslist_release if the resource is bad.
 
   **Call shape [`apr_reslist_invalidate`](../../docs/core_catalog/bindings/seq.lm2#L1816):**
 
   ```lm2
-  seq\apr_util\reslist_invalidate(input_reslist input_resource)
+  seq.apr_util\reslist_invalidate(input_reslist input_resource)
   ```
 
   **C implementation:** [apr_reslist.c:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_reslist.c&lang=en#line-454)
@@ -2926,14 +2926,14 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\reslist_maintain`](../../docs/core_catalog/bindings/seq.lm2#L2084)
+- [`seq.reslist_maintain`](../../docs/core_catalog/bindings/seq.lm2#L2084)
 
   Perform routine maintenance on the resource list. This call may instantiate new resources or expire old resources.
 
   **Call shape [`apr_reslist_maintain`](../../docs/core_catalog/bindings/seq.lm2#L2084):**
 
   ```lm2
-  seq\apr_util\reslist_maintain(input_reslist)
+  seq.apr_util\reslist_maintain(input_reslist)
   ```
 
   **C implementation:** [apr_reslist.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_reslist.c&lang=en#line-178)
@@ -2946,14 +2946,14 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\reslist_release`](../../docs/core_catalog/bindings/seq.lm2#L1823)
+- [`seq.reslist_release`](../../docs/core_catalog/bindings/seq.lm2#L1823)
 
   Return a resource back to the list of available resources.
 
   **Call shape [`apr_reslist_release`](../../docs/core_catalog/bindings/seq.lm2#L1823):**
 
   ```lm2
-  seq\apr_util\reslist_release(input_reslist input_resource)
+  seq.apr_util\reslist_release(input_reslist input_resource)
   ```
 
   **C implementation:** [apr_reslist.c:414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_reslist.c&lang=en#line-414)
@@ -2966,14 +2966,14 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\reslist_timeout_set`](../../docs/core_catalog/bindings/seq.lm2#L1787)
+- [`seq.reslist_timeout_set`](../../docs/core_catalog/bindings/seq.lm2#L1787)
 
   Set the timeout the acquire will wait for a free resource when the maximum number of resources is exceeded.
 
   **Call shape [`apr_reslist_timeout_set`](../../docs/core_catalog/bindings/seq.lm2#L1787):**
 
   ```lm2
-  seq\apr_util\reslist_timeout_set(input_reslist input_timeout)
+  seq.apr_util\reslist_timeout_set(input_reslist input_timeout)
   ```
 
   **C implementation:** [apr_reslist.c:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_reslist.c&lang=en#line-433)
@@ -2986,12 +2986,12 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\kmp_alloc`](../../docs/core_catalog/bindings/seq.lm2#L3898)
+- [`seq.kmp_alloc`](../../docs/core_catalog/bindings/seq.lm2#L3898)
 
   **Call shape [`kmp_alloc`](../../docs/core_catalog/bindings/seq.lm2#L3898):**
 
   ```lm2
-  seq\klib\kmp_alloc(input_mp)
+  seq.klib\kmp_alloc(input_mp)
   ```
 
   **C implementation:** [kmempool.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmempool.c&lang=en#line-51)
@@ -3004,12 +3004,12 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\kmp_destroy`](../../docs/core_catalog/bindings/seq.lm2#L3915)
+- [`seq.kmp_destroy`](../../docs/core_catalog/bindings/seq.lm2#L3915)
 
   **Call shape [`kmp_destroy`](../../docs/core_catalog/bindings/seq.lm2#L3915):**
 
   ```lm2
-  seq\klib\kmp_destroy(input_mp)
+  seq.klib\kmp_destroy(input_mp)
   ```
 
   **C implementation:** [kmempool.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmempool.c&lang=en#line-42)
@@ -3022,12 +3022,12 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\kmp_free`](../../docs/core_catalog/bindings/seq.lm2#L3907)
+- [`seq.kmp_free`](../../docs/core_catalog/bindings/seq.lm2#L3907)
 
   **Call shape [`kmp_free`](../../docs/core_catalog/bindings/seq.lm2#L3907):**
 
   ```lm2
-  seq\klib\kmp_free(input_mp input_p)
+  seq.klib\kmp_free(input_mp input_p)
   ```
 
   **C implementation:** [kmempool.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmempool.c&lang=en#line-65)
@@ -3040,12 +3040,12 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\kmp_init`](../../docs/core_catalog/bindings/seq.lm2#L4194)
+- [`seq.kmp_init`](../../docs/core_catalog/bindings/seq.lm2#L4194)
 
   **Call shape [`kmp_init`](../../docs/core_catalog/bindings/seq.lm2#L4194):**
 
   ```lm2
-  seq\klib\kmp_init(input_sz)
+  seq.klib\kmp_init(input_sz)
   ```
 
   **C implementation:** [kmempool.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmempool.c&lang=en#line-37)
@@ -3058,12 +3058,12 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\kt_forpool`](../../docs/core_catalog/bindings/seq.lm2#L3215)
+- [`seq.kt_forpool`](../../docs/core_catalog/bindings/seq.lm2#L3215)
 
   **Call shape [`kt_forpool`](../../docs/core_catalog/bindings/seq.lm2#L3215):**
 
   ```lm2
-  seq\klib\kt_forpool(input__fp input_func input_data input_n)
+  seq.klib\kt_forpool(input__fp input_func input_data input_n)
   ```
 
   **C implementation:** [kthread.c:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkthread.c&lang=en#line-158)
@@ -3076,12 +3076,12 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\kt_forpool_destroy`](../../docs/core_catalog/bindings/seq.lm2#L3838)
+- [`seq.kt_forpool_destroy`](../../docs/core_catalog/bindings/seq.lm2#L3838)
 
   **Call shape [`kt_forpool_destroy`](../../docs/core_catalog/bindings/seq.lm2#L3838):**
 
   ```lm2
-  seq\klib\kt_forpool_destroy(input__fp)
+  seq.klib\kt_forpool_destroy(input__fp)
   ```
 
   **C implementation:** [kthread.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkthread.c&lang=en#line-145)
@@ -3094,12 +3094,12 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\kt_forpool_init`](../../docs/core_catalog/bindings/seq.lm2#L2654)
+- [`seq.kt_forpool_init`](../../docs/core_catalog/bindings/seq.lm2#L2654)
 
   **Call shape [`kt_forpool_init`](../../docs/core_catalog/bindings/seq.lm2#L2654):**
 
   ```lm2
-  seq\klib\kt_forpool_init(input_n_threads)
+  seq.klib\kt_forpool_init(input_n_threads)
   ```
 
   **C implementation:** [kthread.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkthread.c&lang=en#line-126)
@@ -3112,7 +3112,7 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\ncproplistadd`](../../docs/core_catalog/bindings/seq.lm2#L4861)
+- [`seq.ncproplistadd`](../../docs/core_catalog/bindings/seq.lm2#L4861)
 
   Insert properties
 
@@ -3121,7 +3121,7 @@ A queue transfers elements between producers and consumers. Blocking and try ope
   **Call shape [`ncproplistadd`](../../docs/core_catalog/bindings/seq.lm2#L4861):**
 
   ```lm2
-  seq\netcdf\ncproplistadd(input_plist input_key input_value)
+  seq.netcdf\ncproplistadd(input_plist input_key input_value)
   ```
 
   <details>
@@ -3141,7 +3141,7 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`seq\ncproplistaddbytes`](../../docs/core_catalog/bindings/seq.lm2#L4824)
+- [`seq.ncproplistaddbytes`](../../docs/core_catalog/bindings/seq.lm2#L4824)
 
   Insert an instance of type NCP_BYTES
 
@@ -3150,7 +3150,7 @@ A queue transfers elements between producers and consumers. Blocking and try ope
   **Call shape [`ncproplistaddbytes`](../../docs/core_catalog/bindings/seq.lm2#L4824):**
 
   ```lm2
-  seq\netcdf\ncproplistaddbytes(input_plist input_key input_value input_size)
+  seq.netcdf\ncproplistaddbytes(input_plist input_key input_value input_size)
   ```
 
   <details>
@@ -3171,7 +3171,7 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`seq\ncproplistaddx`](../../docs/core_catalog/bindings/seq.lm2#L4845)
+- [`seq.ncproplistaddx`](../../docs/core_catalog/bindings/seq.lm2#L4845)
 
   Add instance of a complex type
 
@@ -3180,7 +3180,7 @@ A queue transfers elements between producers and consumers. Blocking and try ope
   **Call shape [`ncproplistaddx`](../../docs/core_catalog/bindings/seq.lm2#L4845):**
 
   ```lm2
-  seq\netcdf\ncproplistaddx(input_plist input_key input_value input_size input_userdata input_typefcn)
+  seq.netcdf\ncproplistaddx(input_plist input_key input_value input_size input_userdata input_typefcn)
   ```
 
   <details>
@@ -3202,14 +3202,14 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`seq\ncproplistclone`](../../docs/core_catalog/bindings/seq.lm2#L4892)
+- [`seq.ncproplistclone`](../../docs/core_catalog/bindings/seq.lm2#L4892)
 
   clone; keys are copies and values are copied using the NCPtypefcn
 
   **Call shape [`ncproplistclone`](../../docs/core_catalog/bindings/seq.lm2#L4892):**
 
   ```lm2
-  seq\netcdf\ncproplistclone(input_src input_clone)
+  seq.netcdf\ncproplistclone(input_src input_clone)
   ```
 
   <details>
@@ -3229,7 +3229,7 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`seq\ncproplistfree`](../../docs/core_catalog/bindings/seq.lm2#L4935)
+- [`seq.ncproplistfree`](../../docs/core_catalog/bindings/seq.lm2#L4935)
 
   Reclaim memory used by a property list
 
@@ -3238,7 +3238,7 @@ A queue transfers elements between producers and consumers. Blocking and try ope
   **Call shape [`ncproplistfree`](../../docs/core_catalog/bindings/seq.lm2#L4935):**
 
   ```lm2
-  seq\netcdf\ncproplistfree(input_arg1)
+  seq.netcdf\ncproplistfree(input_arg1)
   ```
 
   **C implementation:** [ncproplist.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=en#line-123)
@@ -3251,7 +3251,7 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`seq\ncproplistget`](../../docs/core_catalog/bindings/seq.lm2#L4879)
+- [`seq.ncproplistget`](../../docs/core_catalog/bindings/seq.lm2#L4879)
 
   Lookup key and return value.
 
@@ -3262,7 +3262,7 @@ A queue transfers elements between producers and consumers. Blocking and try ope
   **Call shape [`ncproplistget`](../../docs/core_catalog/bindings/seq.lm2#L4879):**
 
   ```lm2
-  seq\netcdf\ncproplistget(input_arg1 input_key input_datap input_sizep)
+  seq.netcdf\ncproplistget(input_arg1 input_key input_datap input_sizep)
   ```
 
   <details>
@@ -3282,7 +3282,7 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`seq\ncproplistith`](../../docs/core_catalog/bindings/seq.lm2#L4912)
+- [`seq.ncproplistith`](../../docs/core_catalog/bindings/seq.lm2#L4912)
 
   get the ith key+value
 
@@ -3291,7 +3291,7 @@ A queue transfers elements between producers and consumers. Blocking and try ope
   **Call shape [`ncproplistith`](../../docs/core_catalog/bindings/seq.lm2#L4912):**
 
   ```lm2
-  seq\netcdf\ncproplistith(input_arg1 input_i input_keyp input_valuep input_sizep)
+  seq.netcdf\ncproplistith(input_arg1 input_i input_keyp input_valuep input_sizep)
   ```
 
   <details>
@@ -3311,7 +3311,7 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`seq\ncproplistnew`](../../docs/core_catalog/bindings/seq.lm2#L4923)
+- [`seq.ncproplistnew`](../../docs/core_catalog/bindings/seq.lm2#L4923)
 
   Create, free, etc.
 
@@ -3320,7 +3320,7 @@ A queue transfers elements between producers and consumers. Blocking and try ope
   **Call shape [`ncproplistnew`](../../docs/core_catalog/bindings/seq.lm2#L4923):**
 
   ```lm2
-  seq\netcdf\ncproplistnew()
+  seq.netcdf\ncproplistnew()
   ```
 
   <details>
@@ -3349,7 +3349,7 @@ Sorting orders elements through comparison or key digits. Binary search requires
 | --- | --- |
 | `base`, `count`, `size`, `compare`, `items`, `temp`, `nmemb`, `key` | An array, element count/size, workspace and comparison with user context. Key is the search value in an ordered array. |
 
-- [`seq\bsearch`](../../docs/core_catalog/bindings/seq.lm2#L5308)
+- [`seq.bsearch`](../../docs/core_catalog/bindings/seq.lm2#L5308)
 
   Perform a binary search on a previously sorted array.
 
@@ -3359,7 +3359,7 @@ Sorting orders elements through comparison or key digits. Binary search requires
   **Call shape [`SDL_bsearch`](../../docs/core_catalog/bindings/seq.lm2#L5308):**
 
   ```lm2
-  seq\sdl\bsearch(input_key input_base input_nmemb input_size input_compare)
+  seq.sdl\bsearch(input_key input_base input_nmemb input_size input_compare)
   ```
 
   <details>
@@ -3414,7 +3414,7 @@ Sorting orders elements through comparison or key digits. Binary search requires
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`seq\bsearch_r`](../../docs/core_catalog/bindings/seq.lm2#L5328)
+- [`seq.bsearch_r`](../../docs/core_catalog/bindings/seq.lm2#L5328)
 
   Perform a binary search on a previously sorted array, passing a userdata pointer to the compare function.
 
@@ -3424,7 +3424,7 @@ Sorting orders elements through comparison or key digits. Binary search requires
   **Call shape [`SDL_bsearch_r`](../../docs/core_catalog/bindings/seq.lm2#L5328):**
 
   ```lm2
-  seq\sdl\bsearch_r(input_key input_base input_nmemb input_size input_compare input_userdata)
+  seq.sdl\bsearch_r(input_key input_base input_nmemb input_size input_compare input_userdata)
   ```
 
   <details>
@@ -3489,14 +3489,14 @@ Sorting orders elements through comparison or key digits. Binary search requires
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`seq\qsort`](../../docs/core_catalog/bindings/seq.lm2#L5343)
+- [`seq.qsort`](../../docs/core_catalog/bindings/seq.lm2#L5343)
 
   Sort an array.
 
   **Call shape [`SDL_qsort`](../../docs/core_catalog/bindings/seq.lm2#L5343):**
 
   ```lm2
-  seq\sdl\qsort(input_base input_nmemb input_size input_compare)
+  seq.sdl\qsort(input_base input_nmemb input_size input_compare)
   ```
 
   <details>
@@ -3550,14 +3550,14 @@ Sorting orders elements through comparison or key digits. Binary search requires
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`seq\qsort_r`](../../docs/core_catalog/bindings/seq.lm2#L5360)
+- [`seq.qsort_r`](../../docs/core_catalog/bindings/seq.lm2#L5360)
 
   Sort an array, passing a userdata pointer to the compare function.
 
   **Call shape [`SDL_qsort_r`](../../docs/core_catalog/bindings/seq.lm2#L5360):**
 
   ```lm2
-  seq\sdl\qsort_r(input_base input_nmemb input_size input_compare input_userdata)
+  seq.sdl\qsort_r(input_base input_nmemb input_size input_compare input_userdata)
   ```
 
   <details>
@@ -3617,12 +3617,12 @@ Sorting orders elements through comparison or key digits. Binary search requires
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`seq\radix_sort_u16`](../../docs/core_catalog/bindings/seq.lm2#L2362)
+- [`seq.radix_sort_u16`](../../docs/core_catalog/bindings/seq.lm2#L2362)
 
   **Call shape [`gb_radix_sort_u16`](../../docs/core_catalog/bindings/seq.lm2#L2362):**
 
   ```lm2
-  seq\gb\radix_sort_u16(input_items input_temp input_count)
+  seq.gb\radix_sort_u16(input_items input_temp input_count)
   ```
 
   Source: [gb.h:1331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1331) · [LMX adapter: seq.lm2:2355](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2355)
@@ -3633,12 +3633,12 @@ Sorting orders elements through comparison or key digits. Binary search requires
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\radix_sort_u32`](../../docs/core_catalog/bindings/seq.lm2#L2374)
+- [`seq.radix_sort_u32`](../../docs/core_catalog/bindings/seq.lm2#L2374)
 
   **Call shape [`gb_radix_sort_u32`](../../docs/core_catalog/bindings/seq.lm2#L2374):**
 
   ```lm2
-  seq\gb\radix_sort_u32(input_items input_temp input_count)
+  seq.gb\radix_sort_u32(input_items input_temp input_count)
   ```
 
   Source: [gb.h:1332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1332) · [LMX adapter: seq.lm2:2367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2367)
@@ -3649,12 +3649,12 @@ Sorting orders elements through comparison or key digits. Binary search requires
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\radix_sort_u64`](../../docs/core_catalog/bindings/seq.lm2#L2386)
+- [`seq.radix_sort_u64`](../../docs/core_catalog/bindings/seq.lm2#L2386)
 
   **Call shape [`gb_radix_sort_u64`](../../docs/core_catalog/bindings/seq.lm2#L2386):**
 
   ```lm2
-  seq\gb\radix_sort_u64(input_items input_temp input_count)
+  seq.gb\radix_sort_u64(input_items input_temp input_count)
   ```
 
   Source: [gb.h:1333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1333) · [LMX adapter: seq.lm2:2379](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2379)
@@ -3665,12 +3665,12 @@ Sorting orders elements through comparison or key digits. Binary search requires
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\radix_sort_u8`](../../docs/core_catalog/bindings/seq.lm2#L2398)
+- [`seq.radix_sort_u8`](../../docs/core_catalog/bindings/seq.lm2#L2398)
 
   **Call shape [`gb_radix_sort_u8`](../../docs/core_catalog/bindings/seq.lm2#L2398):**
 
   ```lm2
-  seq\gb\radix_sort_u8(input_items input_temp input_count)
+  seq.gb\radix_sort_u8(input_items input_temp input_count)
   ```
 
   Source: [gb.h:1330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1330) · [LMX adapter: seq.lm2:2391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2391)
@@ -3681,14 +3681,14 @@ Sorting orders elements through comparison or key digits. Binary search requires
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\sort`](../../docs/core_catalog/bindings/seq.lm2#L2350)
+- [`seq.sort`](../../docs/core_catalog/bindings/seq.lm2#L2350)
 
   Better sorting algorithms NOTE(bill): Uses quick sort for large arrays but insertion sort for small
 
   **Call shape [`gb_sort`](../../docs/core_catalog/bindings/seq.lm2#L2350):**
 
   ```lm2
-  seq\gb\sort(input_base input_count input_size input_compare_proc)
+  seq.gb\sort(input_base input_count input_size input_compare_proc)
   ```
 
   **Implementation in header:** [gb.h:5862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5862) · [LMX adapter: seq.lm2:2340](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2340)
@@ -3701,12 +3701,12 @@ Sorting orders elements through comparison or key digits. Binary search requires
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\kson_by_index`](../../docs/core_catalog/bindings/seq.lm2#L3522)
+- [`seq.kson_by_index`](../../docs/core_catalog/bindings/seq.lm2#L3522)
 
   **Call shape [`kson_by_index`](../../docs/core_catalog/bindings/seq.lm2#L3522):**
 
   ```lm2
-  seq\klib\kson_by_index(input_p input_i)
+  seq.klib\kson_by_index(input_p input_i)
   ```
 
   **Implementation in header:** [kson.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.h&lang=en#line-58) · [LMX adapter: seq.lm2:3515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3515)
@@ -3719,12 +3719,12 @@ Sorting orders elements through comparison or key digits. Binary search requires
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\kson_by_key`](../../docs/core_catalog/bindings/seq.lm2#L3510)
+- [`seq.kson_by_key`](../../docs/core_catalog/bindings/seq.lm2#L3510)
 
   **Call shape [`kson_by_key`](../../docs/core_catalog/bindings/seq.lm2#L3510):**
 
   ```lm2
-  seq\klib\kson_by_key(input_p input_key)
+  seq.klib\kson_by_key(input_p input_key)
   ```
 
   **Implementation in header:** [kson.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.h&lang=en#line-46) · [LMX adapter: seq.lm2:3503](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3503)
@@ -3737,7 +3737,7 @@ Sorting orders elements through comparison or key digits. Binary search requires
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\kson_by_path`](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_6a6994a7b0ac0713)
+- [`seq.kson_by_path`](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_6a6994a7b0ac0713)
 
   **Call form `kson_by_path`:** variadic arguments require a finite typed specialization
 
@@ -3751,12 +3751,12 @@ Sorting orders elements through comparison or key digits. Binary search requires
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\kson_destroy`](../../docs/core_catalog/bindings/seq.lm2#L4136)
+- [`seq.kson_destroy`](../../docs/core_catalog/bindings/seq.lm2#L4136)
 
   **Call shape [`kson_destroy`](../../docs/core_catalog/bindings/seq.lm2#L4136):**
 
   ```lm2
-  seq\klib\kson_destroy(input_kson)
+  seq.klib\kson_destroy(input_kson)
   ```
 
   **C implementation:** [kson.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.c&lang=en#line-111)
@@ -3769,12 +3769,12 @@ Sorting orders elements through comparison or key digits. Binary search requires
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\kson_format`](../../docs/core_catalog/bindings/seq.lm2#L3996)
+- [`seq.kson_format`](../../docs/core_catalog/bindings/seq.lm2#L3996)
 
   **Call shape [`kson_format`](../../docs/core_catalog/bindings/seq.lm2#L3996):**
 
   ```lm2
-  seq\klib\kson_format(input_root)
+  seq.klib\kson_format(input_root)
   ```
 
   **C implementation:** [kson.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.c&lang=en#line-186)
@@ -3787,12 +3787,12 @@ Sorting orders elements through comparison or key digits. Binary search requires
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\kson_parse`](../../docs/core_catalog/bindings/seq.lm2#L2522)
+- [`seq.kson_parse`](../../docs/core_catalog/bindings/seq.lm2#L2522)
 
   **Call shape [`kson_parse`](../../docs/core_catalog/bindings/seq.lm2#L2522):**
 
   ```lm2
-  seq\klib\kson_parse(input_json)
+  seq.klib\kson_parse(input_json)
   ```
 
   <a id="worked-capi_0425f146f2569bbb"></a>
@@ -3801,7 +3801,7 @@ Sorting orders elements through comparison or key digits. Binary search requires
   Save the address returned by `kson_parse` and check it before accessing the data.
 
   ```lm2
-  address :@seq\klib\kson_t seq\klib\kson_parse(json)
+  address :@seq.klib\kson_t seq.klib\kson_parse(json)
   hasAddress :int (address != 0)
   ```
 
@@ -3817,12 +3817,12 @@ Sorting orders elements through comparison or key digits. Binary search requires
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\lmx_ea_bsearch`](../../docs/core_catalog/bindings/seq.lm2#L2259)
+- [`seq.lmx_ea_bsearch`](../../docs/core_catalog/bindings/seq.lm2#L2259)
 
   **Call shape [`lmx_ea_bsearch`](../../docs/core_catalog/bindings/seq.lm2#L2259):**
 
   ```lm2
-  seq\ea_libc\lmx_ea_bsearch(input_key input_base input_count input_size input_compare)
+  seq.ea_libc\lmx_ea_bsearch(input_key input_base input_count input_size input_compare)
   ```
 
   **C implementation:** [bsearch.c:49 (bsearch)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fbsearch.c&lang=en#line-49)
@@ -3835,12 +3835,12 @@ Sorting orders elements through comparison or key digits. Binary search requires
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\lmx_ea_heapsort`](../../docs/core_catalog/bindings/seq.lm2#L2275)
+- [`seq.lmx_ea_heapsort`](../../docs/core_catalog/bindings/seq.lm2#L2275)
 
   **Call shape [`lmx_ea_heapsort`](../../docs/core_catalog/bindings/seq.lm2#L2275):**
 
   ```lm2
-  seq\ea_libc\lmx_ea_heapsort(input_base input_count input_size input_compare)
+  seq.ea_libc\lmx_ea_heapsort(input_base input_count input_size input_compare)
   ```
 
   **C implementation:** [heapsort.c:142 (heapsort)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fheapsort.c&lang=en#line-142)
@@ -3853,12 +3853,12 @@ Sorting orders elements through comparison or key digits. Binary search requires
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\lmx_ea_heapsort_r`](../../docs/core_catalog/bindings/seq.lm2#L2307)
+- [`seq.lmx_ea_heapsort_r`](../../docs/core_catalog/bindings/seq.lm2#L2307)
 
   **Call shape [`lmx_ea_heapsort_r`](../../docs/core_catalog/bindings/seq.lm2#L2307):**
 
   ```lm2
-  seq\ea_libc\lmx_ea_heapsort_r(input_base input_count input_size input_context input_compare)
+  seq.ea_libc\lmx_ea_heapsort_r(input_base input_count input_size input_context input_compare)
   ```
 
   **C implementation:** [heapsort_r.c:142 (heapsort_r)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fheapsort_r.c&lang=en#line-142)
@@ -3871,12 +3871,12 @@ Sorting orders elements through comparison or key digits. Binary search requires
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\lmx_ea_qsort`](../../docs/core_catalog/bindings/seq.lm2#L2289)
+- [`seq.lmx_ea_qsort`](../../docs/core_catalog/bindings/seq.lm2#L2289)
 
   **Call shape [`lmx_ea_qsort`](../../docs/core_catalog/bindings/seq.lm2#L2289):**
 
   ```lm2
-  seq\ea_libc\lmx_ea_qsort(input_base input_count input_size input_compare)
+  seq.ea_libc\lmx_ea_qsort(input_base input_count input_size input_compare)
   ```
 
   **C implementation:** [qsort.c:255 (qsort)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fqsort.c&lang=en#line-255)
@@ -3889,12 +3889,12 @@ Sorting orders elements through comparison or key digits. Binary search requires
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`seq\lmx_ea_qsort_r`](../../docs/core_catalog/bindings/seq.lm2#L2323)
+- [`seq.lmx_ea_qsort_r`](../../docs/core_catalog/bindings/seq.lm2#L2323)
 
   **Call shape [`lmx_ea_qsort_r`](../../docs/core_catalog/bindings/seq.lm2#L2323):**
 
   ```lm2
-  seq\ea_libc\lmx_ea_qsort_r(input_base input_count input_size input_context input_compare)
+  seq.ea_libc\lmx_ea_qsort_r(input_base input_count input_size input_context input_compare)
   ```
 
   Source: [lmx_ea_libc.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-61) · [LMX adapter: seq.lm2:2311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2311)
@@ -3916,12 +3916,12 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 | `ku`, `ke`, `err`, `n`, `_s`, `b`, `q`, `y` | A parsed expression and its value/type, or numeric arrays and algorithm settings. Eps/max_iter specifies tolerance/iteration limit; err receives a parse error. |
 | `fd`, `url`, `buf`, `nbytes`, `offset`, `whence` | A stream source, byte buffer and length for support I/O; offset/whence sets the read position. |
 
-- [`seq\cco_make_timer_sec`](../../docs/core_catalog/bindings/seq.lm2#L5819)
+- [`seq.cco_make_timer_sec`](../../docs/core_catalog/bindings/seq.lm2#L5819)
 
   **Call shape [`cco_make_timer_sec`](../../docs/core_catalog/bindings/seq.lm2#L5819):**
 
   ```lm2
-  seq\stc\cco_make_timer_sec(input_sec)
+  seq.stc\cco_make_timer_sec(input_sec)
   ```
 
   **Implementation in header:** [coroutine.h:405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=en#line-405) · [LMX adapter: seq.lm2:5814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5814)
@@ -3934,12 +3934,12 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\kbi_DNAcount64`](../../docs/core_catalog/bindings/seq.lm2#L3793)
+- [`seq.kbi_DNAcount64`](../../docs/core_catalog/bindings/seq.lm2#L3793)
 
   **Call shape [`kbi_DNAcount64`](../../docs/core_catalog/bindings/seq.lm2#L3793):**
 
   ```lm2
-  seq\klib\kbi_DNAcount64(input_y input_c)
+  seq.klib\kbi_DNAcount64(input_y input_c)
   ```
 
   **Implementation in header:** [kbit.h:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbit.h&lang=en#line-13) · [LMX adapter: seq.lm2:3786](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3786)
@@ -3952,12 +3952,12 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\kbi_popcount64`](../../docs/core_catalog/bindings/seq.lm2#L4213)
+- [`seq.kbi_popcount64`](../../docs/core_catalog/bindings/seq.lm2#L4213)
 
   **Call shape [`kbi_popcount64`](../../docs/core_catalog/bindings/seq.lm2#L4213):**
 
   ```lm2
-  seq\klib\kbi_popcount64(input_y)
+  seq.klib\kbi_popcount64(input_y)
   ```
 
   <a id="worked-capi_b4d0dbe3a1b44fd8"></a>
@@ -3966,7 +3966,7 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
   Compare the result of `kbi_popcount64` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :uint64_t seq\klib\kbi_popcount64(y)
+  measured :uint64_t seq.klib\kbi_popcount64(y)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -3982,7 +3982,7 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\ke_core_sstq`](../../docs/core_catalog/bindings/seq.lm2#L3033)
+- [`seq.ke_core_sstq`](../../docs/core_catalog/bindings/seq.lm2#L3033)
 
   Compute eigenvalues and eigenvectors for a tridiagonal matrix
 
@@ -3991,7 +3991,7 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
   **Call shape [`ke_core_sstq`](../../docs/core_catalog/bindings/seq.lm2#L3033):**
 
   ```lm2
-  seq\klib\ke_core_sstq(input_n input_b input_c input_q input_cal_ev input_eps input_l)
+  seq.klib\ke_core_sstq(input_n input_b input_c input_q input_cal_ev input_eps input_l)
   ```
 
   **C implementation:** [keigen.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkeigen.c&lang=en#line-79)
@@ -4004,14 +4004,14 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\ke_core_strq`](../../docs/core_catalog/bindings/seq.lm2#L3011)
+- [`seq.ke_core_strq`](../../docs/core_catalog/bindings/seq.lm2#L3011)
 
   Transform a real symmetric matrix to a tridiagonal matrix
 
   **Call shape [`ke_core_strq`](../../docs/core_catalog/bindings/seq.lm2#L3011):**
 
   ```lm2
-  seq\klib\ke_core_strq(input_n input_q input_b input_c)
+  seq.klib\ke_core_strq(input_n input_q input_b input_c)
   ```
 
   **C implementation:** [keigen.c:5](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkeigen.c&lang=en#line-5)
@@ -4024,14 +4024,14 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\ke_destroy`](../../docs/core_catalog/bindings/seq.lm2#L4090)
+- [`seq.ke_destroy`](../../docs/core_catalog/bindings/seq.lm2#L4090)
 
   free memory allocated during parsing
 
   **Call shape [`ke_destroy`](../../docs/core_catalog/bindings/seq.lm2#L4090):**
 
   ```lm2
-  seq\klib\ke_destroy(input_ke)
+  seq.klib\ke_destroy(input_ke)
   ```
 
   **C implementation:** [kexpr.c:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=en#line-421)
@@ -4044,7 +4044,7 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\ke_eigen_sd`](../../docs/core_catalog/bindings/seq.lm2#L2997)
+- [`seq.ke_eigen_sd`](../../docs/core_catalog/bindings/seq.lm2#L2997)
 
   Compute eigenvalues/vectors for a dense symmetric matrix
 
@@ -4053,7 +4053,7 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
   **Call shape [`ke_eigen_sd`](../../docs/core_catalog/bindings/seq.lm2#L2997):**
 
   ```lm2
-  seq\klib\ke_eigen_sd(input_n input_a input_v input_cal_ev input_eps input_max_iter)
+  seq.klib\ke_eigen_sd(input_n input_a input_v input_cal_ev input_eps input_max_iter)
   ```
 
   **C implementation:** [keigen.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkeigen.c&lang=en#line-175)
@@ -4066,14 +4066,14 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\ke_eval`](../../docs/core_catalog/bindings/seq.lm2#L3485)
+- [`seq.ke_eval`](../../docs/core_catalog/bindings/seq.lm2#L3485)
 
   evaluate expression; return error code; final value is returned via pointers
 
   **Call shape [`ke_eval`](../../docs/core_catalog/bindings/seq.lm2#L3485):**
 
   ```lm2
-  seq\klib\ke_eval(input_ke input__i input__r input__s input_ret_type)
+  seq.klib\ke_eval(input_ke input__i input__r input__s input_ret_type)
   ```
 
   **C implementation:** [kexpr.c:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=en#line-366)
@@ -4086,12 +4086,12 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\ke_eval_int`](../../docs/core_catalog/bindings/seq.lm2#L3466)
+- [`seq.ke_eval_int`](../../docs/core_catalog/bindings/seq.lm2#L3466)
 
   **Call shape [`ke_eval_int`](../../docs/core_catalog/bindings/seq.lm2#L3466):**
 
   ```lm2
-  seq\klib\ke_eval_int(input_ke input_err)
+  seq.klib\ke_eval_int(input_ke input_err)
   ```
 
   **C implementation:** [kexpr.c:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=en#line-401)
@@ -4104,12 +4104,12 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\ke_eval_real`](../../docs/core_catalog/bindings/seq.lm2#L3455)
+- [`seq.ke_eval_real`](../../docs/core_catalog/bindings/seq.lm2#L3455)
 
   **Call shape [`ke_eval_real`](../../docs/core_catalog/bindings/seq.lm2#L3455):**
 
   ```lm2
-  seq\klib\ke_eval_real(input_ke input_err)
+  seq.klib\ke_eval_real(input_ke input_err)
   ```
 
   **C implementation:** [kexpr.c:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=en#line-411)
@@ -4122,14 +4122,14 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\ke_parse`](../../docs/core_catalog/bindings/seq.lm2#L2767)
+- [`seq.ke_parse`](../../docs/core_catalog/bindings/seq.lm2#L2767)
 
   parse an expression and return errors in $err
 
   **Call shape [`ke_parse`](../../docs/core_catalog/bindings/seq.lm2#L2767):**
 
   ```lm2
-  seq\klib\ke_parse(input__s input_err)
+  seq.klib\ke_parse(input__s input_err)
   ```
 
   **C implementation:** [kexpr.c:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=en#line-354)
@@ -4142,14 +4142,14 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\ke_print`](../../docs/core_catalog/bindings/seq.lm2#L3987)
+- [`seq.ke_print`](../../docs/core_catalog/bindings/seq.lm2#L3987)
 
   print the expression in Reverse Polish notation (RPN)
 
   **Call shape [`ke_print`](../../docs/core_catalog/bindings/seq.lm2#L3987):**
 
   ```lm2
-  seq\klib\ke_print(input_ke)
+  seq.klib\ke_print(input_ke)
   ```
 
   **C implementation:** [kexpr.c:517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=en#line-517)
@@ -4162,14 +4162,14 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\ke_unset`](../../docs/core_catalog/bindings/seq.lm2#L4071)
+- [`seq.ke_unset`](../../docs/core_catalog/bindings/seq.lm2#L4071)
 
   mark all variable as unset
 
   **Call shape [`ke_unset`](../../docs/core_catalog/bindings/seq.lm2#L4071):**
 
   ```lm2
-  seq\klib\ke_unset(input_e)
+  seq.klib\ke_unset(input_e)
   ```
 
   **C implementation:** [kexpr.c:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=en#line-508)
@@ -4182,12 +4182,12 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\kurl_buflen`](../../docs/core_catalog/bindings/seq.lm2#L3726)
+- [`seq.kurl_buflen`](../../docs/core_catalog/bindings/seq.lm2#L3726)
 
   **Call shape [`kurl_buflen`](../../docs/core_catalog/bindings/seq.lm2#L3726):**
 
   ```lm2
-  seq\klib\kurl_buflen(input_ku input_len)
+  seq.klib\kurl_buflen(input_ku input_len)
   ```
 
   **C implementation:** [kurl.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=en#line-209)
@@ -4200,12 +4200,12 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\kurl_close`](../../docs/core_catalog/bindings/seq.lm2#L4173)
+- [`seq.kurl_close`](../../docs/core_catalog/bindings/seq.lm2#L4173)
 
   **Call shape [`kurl_close`](../../docs/core_catalog/bindings/seq.lm2#L4173):**
 
   ```lm2
-  seq\klib\kurl_close(input_ku)
+  seq.klib\kurl_close(input_ku)
   ```
 
   **C implementation:** [kurl.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=en#line-127)
@@ -4218,12 +4218,12 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\kurl_destroy`](../../docs/core_catalog/bindings/seq.lm2#L3829)
+- [`seq.kurl_destroy`](../../docs/core_catalog/bindings/seq.lm2#L3829)
 
   **Call shape [`kurl_destroy`](../../docs/core_catalog/bindings/seq.lm2#L3829):**
 
   ```lm2
-  seq\klib\kurl_destroy()
+  seq.klib\kurl_destroy()
   ```
 
   **C implementation:** [kurl.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=en#line-48)
@@ -4236,12 +4236,12 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\kurl_dopen`](../../docs/core_catalog/bindings/seq.lm2#L2623)
+- [`seq.kurl_dopen`](../../docs/core_catalog/bindings/seq.lm2#L2623)
 
   **Call shape [`kurl_dopen`](../../docs/core_catalog/bindings/seq.lm2#L2623):**
 
   ```lm2
-  seq\klib\kurl_dopen(input_fd)
+  seq.klib\kurl_dopen(input_fd)
   ```
 
   **C implementation:** [kurl.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=en#line-195)
@@ -4254,12 +4254,12 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\kurl_eof`](../../docs/core_catalog/bindings/seq.lm2#L4006)
+- [`seq.kurl_eof`](../../docs/core_catalog/bindings/seq.lm2#L4006)
 
   **Call shape [`kurl_eof`](../../docs/core_catalog/bindings/seq.lm2#L4006):**
 
   ```lm2
-  seq\klib\kurl_eof(input_ku)
+  seq.klib\kurl_eof(input_ku)
   ```
 
   **C implementation:** [kurl.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=en#line-281)
@@ -4272,12 +4272,12 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\kurl_error`](../../docs/core_catalog/bindings/seq.lm2#L4011)
+- [`seq.kurl_error`](../../docs/core_catalog/bindings/seq.lm2#L4011)
 
   **Call shape [`kurl_error`](../../docs/core_catalog/bindings/seq.lm2#L4011):**
 
   ```lm2
-  seq\klib\kurl_error(input_ku)
+  seq.klib\kurl_error(input_ku)
   ```
 
   **C implementation:** [kurl.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=en#line-293)
@@ -4290,12 +4290,12 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\kurl_fileno`](../../docs/core_catalog/bindings/seq.lm2#L4016)
+- [`seq.kurl_fileno`](../../docs/core_catalog/bindings/seq.lm2#L4016)
 
   **Call shape [`kurl_fileno`](../../docs/core_catalog/bindings/seq.lm2#L4016):**
 
   ```lm2
-  seq\klib\kurl_fileno(input_ku)
+  seq.klib\kurl_fileno(input_ku)
   ```
 
   **C implementation:** [kurl.c:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=en#line-287)
@@ -4308,12 +4308,12 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\kurl_init`](../../docs/core_catalog/bindings/seq.lm2#L3814)
+- [`seq.kurl_init`](../../docs/core_catalog/bindings/seq.lm2#L3814)
 
   **Call shape [`kurl_init`](../../docs/core_catalog/bindings/seq.lm2#L3814):**
 
   ```lm2
-  seq\klib\kurl_init()
+  seq.klib\kurl_init()
   ```
 
   **C implementation:** [kurl.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=en#line-43)
@@ -4326,12 +4326,12 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\kurl_open`](../../docs/core_catalog/bindings/seq.lm2#L2815)
+- [`seq.kurl_open`](../../docs/core_catalog/bindings/seq.lm2#L2815)
 
   **Call shape [`kurl_open`](../../docs/core_catalog/bindings/seq.lm2#L2815):**
 
   ```lm2
-  seq\klib\kurl_open(input_url input_opt)
+  seq.klib\kurl_open(input_url input_opt)
   ```
 
   **C implementation:** [kurl.c:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=en#line-141)
@@ -4344,12 +4344,12 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\kurl_read`](../../docs/core_catalog/bindings/seq.lm2#L3754)
+- [`seq.kurl_read`](../../docs/core_catalog/bindings/seq.lm2#L3754)
 
   **Call shape [`kurl_read`](../../docs/core_catalog/bindings/seq.lm2#L3754):**
 
   ```lm2
-  seq\klib\kurl_read(input_ku input_buf input_nbytes)
+  seq.klib\kurl_read(input_ku input_buf input_nbytes)
   ```
 
   **C implementation:** [kurl.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=en#line-219)
@@ -4362,12 +4362,12 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\kurl_seek`](../../docs/core_catalog/bindings/seq.lm2#L3740)
+- [`seq.kurl_seek`](../../docs/core_catalog/bindings/seq.lm2#L3740)
 
   **Call shape [`kurl_seek`](../../docs/core_catalog/bindings/seq.lm2#L3740):**
 
   ```lm2
-  seq\klib\kurl_seek(input_ku input_offset input_whence)
+  seq.klib\kurl_seek(input_ku input_offset input_whence)
   ```
 
   **C implementation:** [kurl.c:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=en#line-241)
@@ -4380,12 +4380,12 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\kurl_tell`](../../docs/core_catalog/bindings/seq.lm2#L4025)
+- [`seq.kurl_tell`](../../docs/core_catalog/bindings/seq.lm2#L4025)
 
   **Call shape [`kurl_tell`](../../docs/core_catalog/bindings/seq.lm2#L4025):**
 
   ```lm2
-  seq\klib\kurl_tell(input_ku)
+  seq.klib\kurl_tell(input_ku)
   ```
 
   **C implementation:** [kurl.c:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=en#line-275)
@@ -4407,12 +4407,12 @@ Generators retain state between samples, distributions transform random values, 
 | --- | --- |
 | `hp`, `rng`, `seed`, `hd`, `stream`, `d`, `r`, `he` | Generator/distribution state and seed, or HMM parameters and an observation sequence. Low/high sets the sampling range; matrix dimensions are separate arguments. |
 
-- [`seq\calloc2`](../../docs/core_catalog/bindings/seq.lm2#L2645)
+- [`seq.calloc2`](../../docs/core_catalog/bindings/seq.lm2#L2645)
 
   **Call shape [`calloc2`](../../docs/core_catalog/bindings/seq.lm2#L2645):**
 
   ```lm2
-  seq\klib\calloc2(input_n_row input_n_col input_size)
+  seq.klib\calloc2(input_n_row input_n_col input_size)
   ```
 
   **Implementation in header:** [khmm.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-97) · [LMX adapter: seq.lm2:2638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2638)
@@ -4425,12 +4425,12 @@ Generators retain state between samples, distributions transform random values, 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\crand32_from`](../../docs/core_catalog/bindings/seq.lm2#L7011)
+- [`seq.crand32_from`](../../docs/core_catalog/bindings/seq.lm2#L7011)
 
   **Call shape [`crand32_from`](../../docs/core_catalog/bindings/seq.lm2#L7011):**
 
   ```lm2
-  seq\stc\crand32_from(input_seed)
+  seq.stc\crand32_from(input_seed)
   ```
 
   **Implementation in header:** [random.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=en#line-185) · [LMX adapter: seq.lm2:7006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-7006)
@@ -4443,12 +4443,12 @@ Generators retain state between samples, distributions transform random values, 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\crand32_make_uniform`](../../docs/core_catalog/bindings/seq.lm2#L5838)
+- [`seq.crand32_make_uniform`](../../docs/core_catalog/bindings/seq.lm2#L5838)
 
   **Call shape [`crand32_make_uniform`](../../docs/core_catalog/bindings/seq.lm2#L5838):**
 
   ```lm2
-  seq\stc\crand32_make_uniform(input_low input_high)
+  seq.stc\crand32_make_uniform(input_low input_high)
   ```
 
   **Implementation in header:** [random.h:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=en#line-202) · [LMX adapter: seq.lm2:5832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5832)
@@ -4461,12 +4461,12 @@ Generators retain state between samples, distributions transform random values, 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\crand32_real`](../../docs/core_catalog/bindings/seq.lm2#L6695)
+- [`seq.crand32_real`](../../docs/core_catalog/bindings/seq.lm2#L6695)
 
   **Call shape [`crand32_real`](../../docs/core_catalog/bindings/seq.lm2#L6695):**
 
   ```lm2
-  seq\stc\crand32_real()
+  seq.stc\crand32_real()
   ```
 
   <a id="worked-capi_69c44d1a57682945"></a>
@@ -4475,7 +4475,7 @@ Generators retain state between samples, distributions transform random values, 
   Measure how far the result of `crand32_real` lies from `reference`.
 
   ```lm2
-  double: observed := seq\stc\crand32_real(), difference := observed - reference
+  double: observed := seq.stc\crand32_real(), difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -4490,12 +4490,12 @@ Generators retain state between samples, distributions transform random values, 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\crand32_real_r`](../../docs/core_catalog/bindings/seq.lm2#L6401)
+- [`seq.crand32_real_r`](../../docs/core_catalog/bindings/seq.lm2#L6401)
 
   **Call shape [`crand32_real_r`](../../docs/core_catalog/bindings/seq.lm2#L6401):**
 
   ```lm2
-  seq\stc\crand32_real_r(input_rng input_stream)
+  seq.stc\crand32_real_r(input_rng input_stream)
   ```
 
   **Implementation in header:** [random.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=en#line-174) · [LMX adapter: seq.lm2:6394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6394)
@@ -4508,12 +4508,12 @@ Generators retain state between samples, distributions transform random values, 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\crand32_seed`](../../docs/core_catalog/bindings/seq.lm2#L7019)
+- [`seq.crand32_seed`](../../docs/core_catalog/bindings/seq.lm2#L7019)
 
   **Call shape [`crand32_seed`](../../docs/core_catalog/bindings/seq.lm2#L7019):**
 
   ```lm2
-  seq\stc\crand32_seed(input_seed)
+  seq.stc\crand32_seed(input_seed)
   ```
 
   **Implementation in header:** [random.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=en#line-182) · [LMX adapter: seq.lm2:7015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-7015)
@@ -4526,12 +4526,12 @@ Generators retain state between samples, distributions transform random values, 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\crand32_seed_r`](../../docs/core_catalog/bindings/seq.lm2#L6390)
+- [`seq.crand32_seed_r`](../../docs/core_catalog/bindings/seq.lm2#L6390)
 
   **Call shape [`crand32_seed_r`](../../docs/core_catalog/bindings/seq.lm2#L6390):**
 
   ```lm2
-  seq\stc\crand32_seed_r(input_rng input_seed)
+  seq.stc\crand32_seed_r(input_rng input_seed)
   ```
 
   **Implementation in header:** [random.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=en#line-156) · [LMX adapter: seq.lm2:6384](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6384)
@@ -4544,12 +4544,12 @@ Generators retain state between samples, distributions transform random values, 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\crand32_uint`](../../docs/core_catalog/bindings/seq.lm2#L6708)
+- [`seq.crand32_uint`](../../docs/core_catalog/bindings/seq.lm2#L6708)
 
   **Call shape [`crand32_uint`](../../docs/core_catalog/bindings/seq.lm2#L6708):**
 
   ```lm2
-  seq\stc\crand32_uint()
+  seq.stc\crand32_uint()
   ```
 
   **Implementation in header:** [random.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=en#line-188) · [LMX adapter: seq.lm2:6703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6703)
@@ -4562,14 +4562,14 @@ Generators retain state between samples, distributions transform random values, 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\crand32_uint_r`](../../docs/core_catalog/bindings/seq.lm2#L6413)
+- [`seq.crand32_uint_r`](../../docs/core_catalog/bindings/seq.lm2#L6413)
 
   Minimum period length 2^32 per stream. 2^31 streams (odd numbers only)
 
   **Call shape [`crand32_uint_r`](../../docs/core_catalog/bindings/seq.lm2#L6413):**
 
   ```lm2
-  seq\stc\crand32_uint_r(input_rng input_stream)
+  seq.stc\crand32_uint_r(input_rng input_stream)
   ```
 
   **Implementation in header:** [random.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=en#line-165) · [LMX adapter: seq.lm2:6405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6405)
@@ -4582,12 +4582,12 @@ Generators retain state between samples, distributions transform random values, 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\crand32_uniform`](../../docs/core_catalog/bindings/seq.lm2#L6914)
+- [`seq.crand32_uniform`](../../docs/core_catalog/bindings/seq.lm2#L6914)
 
   **Call shape [`crand32_uniform`](../../docs/core_catalog/bindings/seq.lm2#L6914):**
 
   ```lm2
-  seq\stc\crand32_uniform(input_d)
+  seq.stc\crand32_uniform(input_d)
   ```
 
   **Implementation in header:** [random.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=en#line-217) · [LMX adapter: seq.lm2:6908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6908)
@@ -4600,12 +4600,12 @@ Generators retain state between samples, distributions transform random values, 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\crand32_uniform_r`](../../docs/core_catalog/bindings/seq.lm2#L6428)
+- [`seq.crand32_uniform_r`](../../docs/core_catalog/bindings/seq.lm2#L6428)
 
   **Call shape [`crand32_uniform_r`](../../docs/core_catalog/bindings/seq.lm2#L6428):**
 
   ```lm2
-  seq\stc\crand32_uniform_r(input_rng input_stream input_d)
+  seq.stc\crand32_uniform_r(input_rng input_stream input_d)
   ```
 
   **Implementation in header:** [random.h:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=en#line-209) · [LMX adapter: seq.lm2:6418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6418)
@@ -4618,12 +4618,12 @@ Generators retain state between samples, distributions transform random values, 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\crand64_from`](../../docs/core_catalog/bindings/seq.lm2#L7029)
+- [`seq.crand64_from`](../../docs/core_catalog/bindings/seq.lm2#L7029)
 
   **Call shape [`crand64_from`](../../docs/core_catalog/bindings/seq.lm2#L7029):**
 
   ```lm2
-  seq\stc\crand64_from(input_seed)
+  seq.stc\crand64_from(input_seed)
   ```
 
   **Implementation in header:** [random.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=en#line-102) · [LMX adapter: seq.lm2:7024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-7024)
@@ -4636,12 +4636,12 @@ Generators retain state between samples, distributions transform random values, 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\crand64_make_uniform`](../../docs/core_catalog/bindings/seq.lm2#L5849)
+- [`seq.crand64_make_uniform`](../../docs/core_catalog/bindings/seq.lm2#L5849)
 
   **Call shape [`crand64_make_uniform`](../../docs/core_catalog/bindings/seq.lm2#L5849):**
 
   ```lm2
-  seq\stc\crand64_make_uniform(input_low input_high)
+  seq.stc\crand64_make_uniform(input_low input_high)
   ```
 
   **Implementation in header:** [random.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=en#line-119) · [LMX adapter: seq.lm2:5843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5843)
@@ -4654,12 +4654,12 @@ Generators retain state between samples, distributions transform random values, 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\crand64_normal`](../../docs/core_catalog/bindings/seq.lm2#L6924)
+- [`seq.crand64_normal`](../../docs/core_catalog/bindings/seq.lm2#L6924)
 
   **Call shape [`crand64_normal`](../../docs/core_catalog/bindings/seq.lm2#L6924):**
 
   ```lm2
-  seq\stc\crand64_normal(input_d)
+  seq.stc\crand64_normal(input_d)
   ```
 
   **Implementation in header:** [random.h:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=en#line-246) · [LMX adapter: seq.lm2:6919](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6919)
@@ -4672,12 +4672,12 @@ Generators retain state between samples, distributions transform random values, 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\crand64_normal_r`](../../docs/core_catalog/bindings/seq.lm2#L6476)
+- [`seq.crand64_normal_r`](../../docs/core_catalog/bindings/seq.lm2#L6476)
 
   **Call shape [`crand64_normal_r`](../../docs/core_catalog/bindings/seq.lm2#L6476):**
 
   ```lm2
-  seq\stc\crand64_normal_r(input_rng input_stream input_d)
+  seq.stc\crand64_normal_r(input_rng input_stream input_d)
   ```
 
   **Implementation in header:** [random.h:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=en#line-230) · [LMX adapter: seq.lm2:6467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6467)
@@ -4690,12 +4690,12 @@ Generators retain state between samples, distributions transform random values, 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\crand64_real`](../../docs/core_catalog/bindings/seq.lm2#L6700)
+- [`seq.crand64_real`](../../docs/core_catalog/bindings/seq.lm2#L6700)
 
   **Call shape [`crand64_real`](../../docs/core_catalog/bindings/seq.lm2#L6700):**
 
   ```lm2
-  seq\stc\crand64_real()
+  seq.stc\crand64_real()
   ```
 
   **Implementation in header:** [random.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=en#line-108) · [LMX adapter: seq.lm2:6684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6684)
@@ -4708,12 +4708,12 @@ Generators retain state between samples, distributions transform random values, 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\crand64_real_r`](../../docs/core_catalog/bindings/seq.lm2#L6450)
+- [`seq.crand64_real_r`](../../docs/core_catalog/bindings/seq.lm2#L6450)
 
   **Call shape [`crand64_real_r`](../../docs/core_catalog/bindings/seq.lm2#L6450):**
 
   ```lm2
-  seq\stc\crand64_real_r(input_rng input_stream)
+  seq.stc\crand64_real_r(input_rng input_stream)
   ```
 
   **Implementation in header:** [random.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=en#line-91) · [LMX adapter: seq.lm2:6443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6443)
@@ -4726,12 +4726,12 @@ Generators retain state between samples, distributions transform random values, 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\crand64_seed`](../../docs/core_catalog/bindings/seq.lm2#L7037)
+- [`seq.crand64_seed`](../../docs/core_catalog/bindings/seq.lm2#L7037)
 
   **Call shape [`crand64_seed`](../../docs/core_catalog/bindings/seq.lm2#L7037):**
 
   ```lm2
-  seq\stc\crand64_seed(input_seed)
+  seq.stc\crand64_seed(input_seed)
   ```
 
   **Implementation in header:** [random.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=en#line-99) · [LMX adapter: seq.lm2:7033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-7033)
@@ -4744,12 +4744,12 @@ Generators retain state between samples, distributions transform random values, 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\crand64_seed_r`](../../docs/core_catalog/bindings/seq.lm2#L6439)
+- [`seq.crand64_seed_r`](../../docs/core_catalog/bindings/seq.lm2#L6439)
 
   **Call shape [`crand64_seed_r`](../../docs/core_catalog/bindings/seq.lm2#L6439):**
 
   ```lm2
-  seq\stc\crand64_seed_r(input_rng input_seed)
+  seq.stc\crand64_seed_r(input_rng input_seed)
   ```
 
   **Implementation in header:** [random.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=en#line-73) · [LMX adapter: seq.lm2:6433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6433)
@@ -4762,12 +4762,12 @@ Generators retain state between samples, distributions transform random values, 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\crand64_uint`](../../docs/core_catalog/bindings/seq.lm2#L6716)
+- [`seq.crand64_uint`](../../docs/core_catalog/bindings/seq.lm2#L6716)
 
   **Call shape [`crand64_uint`](../../docs/core_catalog/bindings/seq.lm2#L6716):**
 
   ```lm2
-  seq\stc\crand64_uint()
+  seq.stc\crand64_uint()
   ```
 
   **Implementation in header:** [random.h:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=en#line-105) · [LMX adapter: seq.lm2:6711](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6711)
@@ -4780,14 +4780,14 @@ Generators retain state between samples, distributions transform random values, 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\crand64_uint_r`](../../docs/core_catalog/bindings/seq.lm2#L6462)
+- [`seq.crand64_uint_r`](../../docs/core_catalog/bindings/seq.lm2#L6462)
 
   Minimum period length 2^64 per stream. 2^63 streams (odd numbers only)
 
   **Call shape [`crand64_uint_r`](../../docs/core_catalog/bindings/seq.lm2#L6462):**
 
   ```lm2
-  seq\stc\crand64_uint_r(input_rng input_stream)
+  seq.stc\crand64_uint_r(input_rng input_stream)
   ```
 
   **Implementation in header:** [random.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=en#line-82) · [LMX adapter: seq.lm2:6454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6454)
@@ -4800,12 +4800,12 @@ Generators retain state between samples, distributions transform random values, 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\crand64_uniform`](../../docs/core_catalog/bindings/seq.lm2#L6935)
+- [`seq.crand64_uniform`](../../docs/core_catalog/bindings/seq.lm2#L6935)
 
   **Call shape [`crand64_uniform`](../../docs/core_catalog/bindings/seq.lm2#L6935):**
 
   ```lm2
-  seq\stc\crand64_uniform(input_d)
+  seq.stc\crand64_uniform(input_d)
   ```
 
   **Implementation in header:** [random.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=en#line-149) · [LMX adapter: seq.lm2:6929](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6929)
@@ -4818,12 +4818,12 @@ Generators retain state between samples, distributions transform random values, 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\crand64_uniform_r`](../../docs/core_catalog/bindings/seq.lm2#L6491)
+- [`seq.crand64_uniform_r`](../../docs/core_catalog/bindings/seq.lm2#L6491)
 
   **Call shape [`crand64_uniform_r`](../../docs/core_catalog/bindings/seq.lm2#L6491):**
 
   ```lm2
-  seq\stc\crand64_uniform_r(input_rng input_stream input_d)
+  seq.stc\crand64_uniform_r(input_rng input_stream input_d)
   ```
 
   **Implementation in header:** [random.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=en#line-139) · [LMX adapter: seq.lm2:6481](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6481)
@@ -4836,14 +4836,14 @@ Generators retain state between samples, distributions transform random values, 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\hmm_Q`](../../docs/core_catalog/bindings/seq.lm2#L3384)
+- [`seq.hmm_Q`](../../docs/core_catalog/bindings/seq.lm2#L3384)
 
   the Q function that should be maximized in EM
 
   **Call shape [`hmm_Q`](../../docs/core_catalog/bindings/seq.lm2#L3384):**
 
   ```lm2
-  seq\klib\hmm_Q(input_hp input_he)
+  seq.klib\hmm_Q(input_hp input_he)
   ```
 
   <details>
@@ -4863,12 +4863,12 @@ Generators retain state between samples, distributions transform random values, 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\hmm_Q0`](../../docs/core_catalog/bindings/seq.lm2#L3443)
+- [`seq.hmm_Q0`](../../docs/core_catalog/bindings/seq.lm2#L3443)
 
   **Call shape [`hmm_Q0`](../../docs/core_catalog/bindings/seq.lm2#L3443):**
 
   ```lm2
-  seq\klib\hmm_Q0(input_hp input_he)
+  seq.klib\hmm_Q0(input_hp input_he)
   ```
 
   **C implementation:** [khmm.c:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-326)
@@ -4881,14 +4881,14 @@ Generators retain state between samples, distributions transform random values, 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\hmm_Viterbi`](../../docs/core_catalog/bindings/seq.lm2#L3399)
+- [`seq.hmm_Viterbi`](../../docs/core_catalog/bindings/seq.lm2#L3399)
 
   Viterbi, forward and backward algorithms
 
   **Call shape [`hmm_Viterbi`](../../docs/core_catalog/bindings/seq.lm2#L3399):**
 
   ```lm2
-  seq\klib\hmm_Viterbi(input_hp input_hd)
+  seq.klib\hmm_Viterbi(input_hp input_hd)
   ```
 
   <details>
@@ -4908,14 +4908,14 @@ Generators retain state between samples, distributions transform random values, 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\hmm_add_expect`](../../docs/core_catalog/bindings/seq.lm2#L3320)
+- [`seq.hmm_add_expect`](../../docs/core_catalog/bindings/seq.lm2#L3320)
 
   add he0 counts to he1 counts
 
   **Call shape [`hmm_add_expect`](../../docs/core_catalog/bindings/seq.lm2#L3320):**
 
   ```lm2
-  seq\klib\hmm_add_expect(input_he0 input_he1)
+  seq.klib\hmm_add_expect(input_he0 input_he1)
   ```
 
   <details>
@@ -4935,14 +4935,14 @@ Generators retain state between samples, distributions transform random values, 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\hmm_backward`](../../docs/core_catalog/bindings/seq.lm2#L3412)
+- [`seq.hmm_backward`](../../docs/core_catalog/bindings/seq.lm2#L3412)
 
   backward algorithm
 
   **Call shape [`hmm_backward`](../../docs/core_catalog/bindings/seq.lm2#L3412):**
 
   ```lm2
-  seq\klib\hmm_backward(input_hp input_hd)
+  seq.klib\hmm_backward(input_hp input_hd)
   ```
 
   **C implementation:** [khmm.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-210)
@@ -4955,12 +4955,12 @@ Generators retain state between samples, distributions transform random values, 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\hmm_delete_data`](../../docs/core_catalog/bindings/seq.lm2#L4035)
+- [`seq.hmm_delete_data`](../../docs/core_catalog/bindings/seq.lm2#L4035)
 
   **Call shape [`hmm_delete_data`](../../docs/core_catalog/bindings/seq.lm2#L4035):**
 
   ```lm2
-  seq\klib\hmm_delete_data(input_hd)
+  seq.klib\hmm_delete_data(input_hd)
   ```
 
   **C implementation:** [khmm.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-46)
@@ -4973,12 +4973,12 @@ Generators retain state between samples, distributions transform random values, 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\hmm_delete_exp`](../../docs/core_catalog/bindings/seq.lm2#L4044)
+- [`seq.hmm_delete_exp`](../../docs/core_catalog/bindings/seq.lm2#L4044)
 
   **Call shape [`hmm_delete_exp`](../../docs/core_catalog/bindings/seq.lm2#L4044):**
 
   ```lm2
-  seq\klib\hmm_delete_exp(input_he)
+  seq.klib\hmm_delete_exp(input_he)
   ```
 
   **C implementation:** [khmm.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-71)
@@ -4991,12 +4991,12 @@ Generators retain state between samples, distributions transform random values, 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\hmm_delete_par`](../../docs/core_catalog/bindings/seq.lm2#L4054)
+- [`seq.hmm_delete_par`](../../docs/core_catalog/bindings/seq.lm2#L4054)
 
   **Call shape [`hmm_delete_par`](../../docs/core_catalog/bindings/seq.lm2#L4054):**
 
   ```lm2
-  seq\klib\hmm_delete_par(input_hp)
+  seq.klib\hmm_delete_par(input_hp)
   ```
 
   **C implementation:** [khmm.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-24)
@@ -5009,14 +5009,14 @@ Generators retain state between samples, distributions transform random values, 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\hmm_expect`](../../docs/core_catalog/bindings/seq.lm2#L3349)
+- [`seq.hmm_expect`](../../docs/core_catalog/bindings/seq.lm2#L3349)
 
   expected counts of transitions and emissions
 
   **Call shape [`hmm_expect`](../../docs/core_catalog/bindings/seq.lm2#L3349):**
 
   ```lm2
-  seq\klib\hmm_expect(input_hp input_hd)
+  seq.klib\hmm_expect(input_hp input_hd)
   ```
 
   <details>
@@ -5036,14 +5036,14 @@ Generators retain state between samples, distributions transform random values, 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\hmm_forward`](../../docs/core_catalog/bindings/seq.lm2#L3421)
+- [`seq.hmm_forward`](../../docs/core_catalog/bindings/seq.lm2#L3421)
 
   forward algorithm
 
   **Call shape [`hmm_forward`](../../docs/core_catalog/bindings/seq.lm2#L3421):**
 
   ```lm2
-  seq\klib\hmm_forward(input_hp input_hd)
+  seq.klib\hmm_forward(input_hp input_hd)
   ```
 
   **C implementation:** [khmm.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-145)
@@ -5056,14 +5056,14 @@ Generators retain state between samples, distributions transform random values, 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\hmm_lk`](../../docs/core_catalog/bindings/seq.lm2#L3965)
+- [`seq.hmm_lk`](../../docs/core_catalog/bindings/seq.lm2#L3965)
 
   log-likelihood of the observations (natural based)
 
   **Call shape [`hmm_lk`](../../docs/core_catalog/bindings/seq.lm2#L3965):**
 
   ```lm2
-  seq\klib\hmm_lk(input_hd)
+  seq.klib\hmm_lk(input_hd)
   ```
 
   <details>
@@ -5083,14 +5083,14 @@ Generators retain state between samples, distributions transform random values, 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\hmm_new_data`](../../docs/core_catalog/bindings/seq.lm2#L2932)
+- [`seq.hmm_new_data`](../../docs/core_catalog/bindings/seq.lm2#L2932)
 
   initialize and destroy hmm_data_t
 
   **Call shape [`hmm_new_data`](../../docs/core_catalog/bindings/seq.lm2#L2932):**
 
   ```lm2
-  seq\klib\hmm_new_data(input_L input_seq input_hp)
+  seq.klib\hmm_new_data(input_L input_seq input_hp)
   ```
 
   <details>
@@ -5110,14 +5110,14 @@ Generators retain state between samples, distributions transform random values, 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\hmm_new_exp`](../../docs/core_catalog/bindings/seq.lm2#L3977)
+- [`seq.hmm_new_exp`](../../docs/core_catalog/bindings/seq.lm2#L3977)
 
   initialize and destroy hmm_exp_t
 
   **Call shape [`hmm_new_exp`](../../docs/core_catalog/bindings/seq.lm2#L3977):**
 
   ```lm2
-  seq\klib\hmm_new_exp(input_hp)
+  seq.klib\hmm_new_exp(input_hp)
   ```
 
   <details>
@@ -5137,14 +5137,14 @@ Generators retain state between samples, distributions transform random values, 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\hmm_new_par`](../../docs/core_catalog/bindings/seq.lm2#L2634)
+- [`seq.hmm_new_par`](../../docs/core_catalog/bindings/seq.lm2#L2634)
 
   initialize and destroy hmm_par_t
 
   **Call shape [`hmm_new_par`](../../docs/core_catalog/bindings/seq.lm2#L2634):**
 
   ```lm2
-  seq\klib\hmm_new_par(input_m input_n)
+  seq.klib\hmm_new_par(input_m input_n)
   ```
 
   <details>
@@ -5164,14 +5164,14 @@ Generators retain state between samples, distributions transform random values, 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\hmm_post_decode`](../../docs/core_catalog/bindings/seq.lm2#L3430)
+- [`seq.hmm_post_decode`](../../docs/core_catalog/bindings/seq.lm2#L3430)
 
   posterior decoding
 
   **Call shape [`hmm_post_decode`](../../docs/core_catalog/bindings/seq.lm2#L3430):**
 
   ```lm2
-  seq\klib\hmm_post_decode(input_hp input_hd)
+  seq.klib\hmm_post_decode(input_hp input_hd)
   ```
 
   **C implementation:** [khmm.c:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-264)
@@ -5184,14 +5184,14 @@ Generators retain state between samples, distributions transform random values, 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\hmm_post_state`](../../docs/core_catalog/bindings/seq.lm2#L3369)
+- [`seq.hmm_post_state`](../../docs/core_catalog/bindings/seq.lm2#L3369)
 
   posterior probability at the position on the sequence
 
   **Call shape [`hmm_post_state`](../../docs/core_catalog/bindings/seq.lm2#L3369):**
 
   ```lm2
-  seq\klib\hmm_post_state(input_hp input_hd input_u input_prob)
+  seq.klib\hmm_post_state(input_hp input_hd input_u input_prob)
   ```
 
   <details>
@@ -5211,14 +5211,14 @@ Generators retain state between samples, distributions transform random values, 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\hmm_pre_backward`](../../docs/core_catalog/bindings/seq.lm2#L4061)
+- [`seq.hmm_pre_backward`](../../docs/core_catalog/bindings/seq.lm2#L4061)
 
   precalculate hp->ae
 
   **Call shape [`hmm_pre_backward`](../../docs/core_catalog/bindings/seq.lm2#L4061):**
 
   ```lm2
-  seq\klib\hmm_pre_backward(input_hp)
+  seq.klib\hmm_pre_backward(input_hp)
   ```
 
   **C implementation:** [khmm.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-194)
@@ -5231,14 +5231,14 @@ Generators retain state between samples, distributions transform random values, 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\hmm_simulate`](../../docs/core_catalog/bindings/seq.lm2#L3334)
+- [`seq.hmm_simulate`](../../docs/core_catalog/bindings/seq.lm2#L3334)
 
   simulate sequences
 
   **Call shape [`hmm_simulate`](../../docs/core_catalog/bindings/seq.lm2#L3334):**
 
   ```lm2
-  seq\klib\hmm_simulate(input_hp input_L)
+  seq.klib\hmm_simulate(input_hp input_L)
   ```
 
   <details>
@@ -5258,12 +5258,12 @@ Generators retain state between samples, distributions transform random values, 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\kr_drand_r`](../../docs/core_catalog/bindings/seq.lm2#L4110)
+- [`seq.kr_drand_r`](../../docs/core_catalog/bindings/seq.lm2#L4110)
 
   **Call shape [`kr_drand_r`](../../docs/core_catalog/bindings/seq.lm2#L4110):**
 
   ```lm2
-  seq\klib\kr_drand_r(input_r)
+  seq.klib\kr_drand_r(input_r)
   ```
 
   **Implementation in header:** [krng.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=en#line-47) · [LMX adapter: seq.lm2:4105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4105)
@@ -5276,12 +5276,12 @@ Generators retain state between samples, distributions transform random values, 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\kr_rand_r`](../../docs/core_catalog/bindings/seq.lm2#L4119)
+- [`seq.kr_rand_r`](../../docs/core_catalog/bindings/seq.lm2#L4119)
 
   **Call shape [`kr_rand_r`](../../docs/core_catalog/bindings/seq.lm2#L4119):**
 
   ```lm2
-  seq\klib\kr_rand_r(input_r)
+  seq.klib\kr_rand_r(input_r)
   ```
 
   **Implementation in header:** [krng.h:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=en#line-16) · [LMX adapter: seq.lm2:4114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4114)
@@ -5294,12 +5294,12 @@ Generators retain state between samples, distributions transform random values, 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\kr_srand_r`](../../docs/core_catalog/bindings/seq.lm2#L3659)
+- [`seq.kr_srand_r`](../../docs/core_catalog/bindings/seq.lm2#L3659)
 
   **Call shape [`kr_srand_r`](../../docs/core_catalog/bindings/seq.lm2#L3659):**
 
   ```lm2
-  seq\klib\kr_srand_r(input_r input_seed)
+  seq.klib\kr_srand_r(input_r input_seed)
   ```
 
   **Implementation in header:** [krng.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=en#line-41) · [LMX adapter: seq.lm2:3653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3653)
@@ -5312,14 +5312,14 @@ Generators retain state between samples, distributions transform random values, 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq\stbds_rand_seed`](../../docs/core_catalog/bindings/seq.lm2#L5623)
+- [`seq.stbds_rand_seed`](../../docs/core_catalog/bindings/seq.lm2#L5623)
 
   for security against attackers, seed the library with a random number, at least time() but stronger is better
 
   **Call shape [`stbds_rand_seed`](../../docs/core_catalog/bindings/seq.lm2#L5623):**
 
   ```lm2
-  seq\stb\stbds_rand_seed(input_seed)
+  seq.stb\stbds_rand_seed(input_seed)
   ```
 
   **Implementation in header:** [stb_ds.h:907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=en#line-907) · [LMX adapter: seq.lm2:5618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5618)

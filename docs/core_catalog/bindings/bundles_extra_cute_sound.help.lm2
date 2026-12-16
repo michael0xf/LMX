@@ -33,8 +33,8 @@ C99Help_bundles_extra_cute_sound:
     ---
     Fixture:
         entry :[]char "capi_148441c4effa8003"
-        adapter :[]char "audio\\cs_get_channel_count"
-        call :[]char "audio\\cs_get_channel_count"
+        adapter :[]char "audio.cs_get_channel_count"
+        call :[]char "audio.cs_get_channel_count"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "audio"
@@ -42,10 +42,10 @@ C99Help_bundles_extra_cute_sound:
     ---
     Examples:
         usage:
-            const: audio :@audio\cute_sound\cs_audio_source_t
+            const: audio :@audio.cute_sound\cs_audio_source_t
             return: int
             run:
-                return: audio\cs_get_channel_count(audio)
+                return: audio.cs_get_channel_count(audio)
     ---
     Tests:
         file :[]char "bundles_extra_cute_sound.help.lm2"
@@ -55,10 +55,10 @@ C99Help_bundles_extra_cute_sound:
         result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         oracle :[]char "Inspect the channel count of a prepared mono PCM source."
         behavior:
-            const: audio :@audio\cute_sound\cs_audio_source_t
+            const: audio :@audio.cute_sound\cs_audio_source_t
             return: int
             check:
-                const: input00_00 :@audio\cute_sound\cs_audio_source_t audio
+                const: input00_00 :@audio.cute_sound\cs_audio_source_t audio
                 actual00 :int C99Help_bundles_extra_cute_sound\Examples\usage\run(input00_00)
                 if: actual00 != (1)
                     return: 0

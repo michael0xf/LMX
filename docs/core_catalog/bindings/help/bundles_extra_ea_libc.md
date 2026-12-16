@@ -12,7 +12,7 @@ DistanceFromOrigin:
     return: int
     run:
         coordinate :int -17
-        return: math\ea_libc\lmx_ea_abs(coordinate)
+        return: math.ea_libc\lmx_ea_abs(coordinate)
 ```
 
 The absolute value is 17. A point at 17 has the same distance.
@@ -55,7 +55,7 @@ int lmx_ea_abs ( int value )
 **LMX example:**
 
 ```lm2
-math\ea_libc\lmx_ea_abs(-17)
+math.ea_libc\lmx_ea_abs(-17)
 ```
 
 Expected result — `17`.
@@ -63,7 +63,7 @@ Expected result — `17`.
 **Call shape [`lmx_ea_abs`](../math.lm2#L1296):**
 
 ```lm2
-math\ea_libc\lmx_ea_abs(input_value)
+math.ea_libc\lmx_ea_abs(input_value)
 ```
 
 **C implementation:** [abs.c:32 (abs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fabs.c&lang=en#line-32)
@@ -97,7 +97,7 @@ void * lmx_ea_bsearch ( const void * key , const void * base , size_t count , si
 **Call shape [`lmx_ea_bsearch`](../seq.lm2#L2259):**
 
 ```lm2
-seq\ea_libc\lmx_ea_bsearch(input_key input_base input_count input_size input_compare)
+seq.ea_libc\lmx_ea_bsearch(input_key input_base input_count input_size input_compare)
 ```
 
 **C implementation:** [bsearch.c:49 (bsearch)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fbsearch.c&lang=en#line-49)
@@ -128,7 +128,7 @@ void * lmx_ea_calloc ( size_t count , size_t size )
 **Call shape [`lmx_ea_calloc`](../os.lm2#L4612):**
 
 ```lm2
-os\memory\ea_libc\lmx_ea_calloc(input_count input_size)
+os.memory\ea_libc\lmx_ea_calloc(input_count input_size)
 ```
 
 **C implementation:** [calloc.c:11 (calloc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fcalloc.c&lang=en#line-11)
@@ -159,7 +159,7 @@ div_t lmx_ea_div ( int a , int b )
 **Call shape [`lmx_ea_div`](../math.lm2#L1287):**
 
 ```lm2
-math\ea_libc\lmx_ea_div(input_a input_b)
+math.ea_libc\lmx_ea_div(input_a input_b)
 ```
 
 **C implementation:** [div.c:35 (div)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fdiv.c&lang=en#line-35)
@@ -189,7 +189,7 @@ double lmx_ea_fabs ( double value )
 **Call shape [`lmx_ea_fabs`](../math.lm2#L1266):**
 
 ```lm2
-math\ea_libc\lmx_ea_fabs(input_value)
+math.ea_libc\lmx_ea_fabs(input_value)
 ```
 
 **C implementation:** [fabs.c:4 (fabs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fmath%2Ffabs.c&lang=en#line-4)
@@ -219,7 +219,7 @@ float lmx_ea_fabsf ( float value )
 **Call shape [`lmx_ea_fabsf`](../math.lm2#L1276):**
 
 ```lm2
-math\ea_libc\lmx_ea_fabsf(input_value)
+math.ea_libc\lmx_ea_fabsf(input_value)
 ```
 
 **C implementation:** [fabsf.c:4 (fabsf)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fmath%2Ffabsf.c&lang=en#line-4)
@@ -249,7 +249,7 @@ int lmx_ea_fls ( int value )
 **Call shape [`lmx_ea_fls`](../math.lm2#L1301):**
 
 ```lm2
-math\ea_libc\lmx_ea_fls(input_value)
+math.ea_libc\lmx_ea_fls(input_value)
 ```
 
 **C implementation — source variants:** [fls.c:36 (fls)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Ffls.c&lang=en#line-36) · [fls.c:66 (fls)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Ffls.c&lang=en#line-66)
@@ -279,7 +279,7 @@ int lmx_ea_flsl ( long value )
 **Call shape [`lmx_ea_flsl`](../math.lm2#L1350):**
 
 ```lm2
-math\ea_libc\lmx_ea_flsl(input_value)
+math.ea_libc\lmx_ea_flsl(input_value)
 ```
 
 **C implementation — source variants:** [flsl.c:36 (flsl)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Fflsl.c&lang=en#line-36) · [flsl.c:66 (flsl)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Fflsl.c&lang=en#line-66)
@@ -309,7 +309,7 @@ int lmx_ea_flsll ( long long value )
 **Call shape [`lmx_ea_flsll`](../math.lm2#L1379):**
 
 ```lm2
-math\ea_libc\lmx_ea_flsll(input_value)
+math.ea_libc\lmx_ea_flsll(input_value)
 ```
 
 **C implementation — source variants:** [flsll.c:36 (flsll)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Fflsll.c&lang=en#line-36) · [flsll.c:66 (flsll)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Fflsll.c&lang=en#line-66)
@@ -342,7 +342,7 @@ int lmx_ea_heapsort ( void * base , size_t count , size_t size , int ( * compare
 **Call shape [`lmx_ea_heapsort`](../seq.lm2#L2275):**
 
 ```lm2
-seq\ea_libc\lmx_ea_heapsort(input_base input_count input_size input_compare)
+seq.ea_libc\lmx_ea_heapsort(input_base input_count input_size input_compare)
 ```
 
 **C implementation:** [heapsort.c:142 (heapsort)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fheapsort.c&lang=en#line-142)
@@ -376,7 +376,7 @@ int lmx_ea_heapsort_r ( void * base , size_t count , size_t size , void * contex
 **Call shape [`lmx_ea_heapsort_r`](../seq.lm2#L2307):**
 
 ```lm2
-seq\ea_libc\lmx_ea_heapsort_r(input_base input_count input_size input_context input_compare)
+seq.ea_libc\lmx_ea_heapsort_r(input_base input_count input_size input_context input_compare)
 ```
 
 **C implementation:** [heapsort_r.c:142 (heapsort_r)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fheapsort_r.c&lang=en#line-142)
@@ -406,7 +406,7 @@ intmax_t lmx_ea_imaxabs ( intmax_t value )
 **Call shape [`lmx_ea_imaxabs`](../math.lm2#L1321):**
 
 ```lm2
-math\ea_libc\lmx_ea_imaxabs(input_value)
+math.ea_libc\lmx_ea_imaxabs(input_value)
 ```
 
 **C implementation:** [imaxabs.c:29 (imaxabs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fimaxabs.c&lang=en#line-29)
@@ -437,7 +437,7 @@ imaxdiv_t lmx_ea_imaxdiv ( intmax_t a , intmax_t b )
 **Call shape [`lmx_ea_imaxdiv`](../math.lm2#L1312):**
 
 ```lm2
-math\ea_libc\lmx_ea_imaxdiv(input_a input_b)
+math.ea_libc\lmx_ea_imaxdiv(input_a input_b)
 ```
 
 **C implementation:** [imaxdiv.c:30 (imaxdiv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fimaxdiv.c&lang=en#line-30)
@@ -467,7 +467,7 @@ int lmx_ea_isalnum ( int ch )
 **Call shape [`lmx_ea_isalnum`](../text.lm2#L1423):**
 
 ```lm2
-text\ea_libc\lmx_ea_isalnum(input_ch)
+text.ea_libc\lmx_ea_isalnum(input_ch)
 ```
 
 **C implementation:** [isalnum.c:5 (isalnum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisalnum.c&lang=en#line-5)
@@ -497,7 +497,7 @@ int lmx_ea_isalpha ( int ch )
 **Call shape [`lmx_ea_isalpha`](../text.lm2#L1428):**
 
 ```lm2
-text\ea_libc\lmx_ea_isalpha(input_ch)
+text.ea_libc\lmx_ea_isalpha(input_ch)
 ```
 
 **C implementation:** [isalpha.c:5 (isalpha)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisalpha.c&lang=en#line-5)
@@ -527,7 +527,7 @@ int lmx_ea_isascii ( int ch )
 **Call shape [`lmx_ea_isascii`](../text.lm2#L1433):**
 
 ```lm2
-text\ea_libc\lmx_ea_isascii(input_ch)
+text.ea_libc\lmx_ea_isascii(input_ch)
 ```
 
 **C implementation:** [isascii.c:5 (isascii)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisascii.c&lang=en#line-5)
@@ -557,7 +557,7 @@ int lmx_ea_isblank ( int ch )
 **Call shape [`lmx_ea_isblank`](../text.lm2#L1438):**
 
 ```lm2
-text\ea_libc\lmx_ea_isblank(input_ch)
+text.ea_libc\lmx_ea_isblank(input_ch)
 ```
 
 **C implementation:** [isblank.c:5 (isblank)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisblank.c&lang=en#line-5)
@@ -587,7 +587,7 @@ int lmx_ea_iscntrl ( int ch )
 **Call shape [`lmx_ea_iscntrl`](../text.lm2#L1443):**
 
 ```lm2
-text\ea_libc\lmx_ea_iscntrl(input_ch)
+text.ea_libc\lmx_ea_iscntrl(input_ch)
 ```
 
 **C implementation:** [iscntrl.c:5 (iscntrl)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fiscntrl.c&lang=en#line-5)
@@ -617,7 +617,7 @@ int lmx_ea_isdigit ( int ch )
 **Call shape [`lmx_ea_isdigit`](../text.lm2#L1448):**
 
 ```lm2
-text\ea_libc\lmx_ea_isdigit(input_ch)
+text.ea_libc\lmx_ea_isdigit(input_ch)
 ```
 
 **C implementation:** [isdigit.c:5 (isdigit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisdigit.c&lang=en#line-5)
@@ -647,7 +647,7 @@ int lmx_ea_isgraph ( int ch )
 **Call shape [`lmx_ea_isgraph`](../text.lm2#L1453):**
 
 ```lm2
-text\ea_libc\lmx_ea_isgraph(input_ch)
+text.ea_libc\lmx_ea_isgraph(input_ch)
 ```
 
 **C implementation:** [isgraph.c:5 (isgraph)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisgraph.c&lang=en#line-5)
@@ -677,7 +677,7 @@ int lmx_ea_islower ( int ch )
 **Call shape [`lmx_ea_islower`](../text.lm2#L1458):**
 
 ```lm2
-text\ea_libc\lmx_ea_islower(input_ch)
+text.ea_libc\lmx_ea_islower(input_ch)
 ```
 
 **C implementation:** [islower.c:5 (islower)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fislower.c&lang=en#line-5)
@@ -707,7 +707,7 @@ int lmx_ea_isprint ( int ch )
 **Call shape [`lmx_ea_isprint`](../text.lm2#L1463):**
 
 ```lm2
-text\ea_libc\lmx_ea_isprint(input_ch)
+text.ea_libc\lmx_ea_isprint(input_ch)
 ```
 
 **C implementation:** [isprint.c:5 (isprint)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisprint.c&lang=en#line-5)
@@ -737,7 +737,7 @@ int lmx_ea_ispunct ( int ch )
 **Call shape [`lmx_ea_ispunct`](../text.lm2#L1468):**
 
 ```lm2
-text\ea_libc\lmx_ea_ispunct(input_ch)
+text.ea_libc\lmx_ea_ispunct(input_ch)
 ```
 
 **C implementation:** [ispunct.c:5 (ispunct)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fispunct.c&lang=en#line-5)
@@ -767,7 +767,7 @@ int lmx_ea_isspace ( int ch )
 **Call shape [`lmx_ea_isspace`](../text.lm2#L1473):**
 
 ```lm2
-text\ea_libc\lmx_ea_isspace(input_ch)
+text.ea_libc\lmx_ea_isspace(input_ch)
 ```
 
 **C implementation:** [isspace.c:5 (isspace)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisspace.c&lang=en#line-5)
@@ -797,7 +797,7 @@ int lmx_ea_isupper ( int ch )
 **Call shape [`lmx_ea_isupper`](../text.lm2#L1478):**
 
 ```lm2
-text\ea_libc\lmx_ea_isupper(input_ch)
+text.ea_libc\lmx_ea_isupper(input_ch)
 ```
 
 **C implementation:** [isupper.c:5 (isupper)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisupper.c&lang=en#line-5)
@@ -827,7 +827,7 @@ int lmx_ea_iswalnum ( lmx_ea_wint_t codepoint )
 **Call shape [`lmx_ea_iswalnum`](../text.lm2#L9578):**
 
 ```lm2
-text\unicode\ea_libc\lmx_ea_iswalnum(input_codepoint)
+text.unicode\ea_libc\lmx_ea_iswalnum(input_codepoint)
 ```
 
 <a id="worked-capi_6eeefe0602ba068d"></a>
@@ -836,9 +836,9 @@ text\unicode\ea_libc\lmx_ea_iswalnum(input_codepoint)
 Test whether the digit “7” is allowed in a field limited to letters and digits. Its code point is 55.
 
 ```lm2
-point :text\unicode\ea_libc\lmx_ea_wint_t 55
+point :text.unicode\ea_libc\lmx_ea_wint_t 55
 int:
-    classification := text\unicode\ea_libc\lmx_ea_iswalnum(point)
+    classification := text.unicode\ea_libc\lmx_ea_iswalnum(point)
     allowed := classification != 0
 ```
 
@@ -871,7 +871,7 @@ int lmx_ea_iswalpha ( lmx_ea_wint_t codepoint )
 **Call shape [`lmx_ea_iswalpha`](../text.lm2#L9584):**
 
 ```lm2
-text\unicode\ea_libc\lmx_ea_iswalpha(input_codepoint)
+text.unicode\ea_libc\lmx_ea_iswalpha(input_codepoint)
 ```
 
 **C implementation:** [iswalpha.c:7 (iswalpha)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswalpha.c&lang=en#line-7)
@@ -901,7 +901,7 @@ int lmx_ea_iswblank ( lmx_ea_wint_t codepoint )
 **Call shape [`lmx_ea_iswblank`](../text.lm2#L9590):**
 
 ```lm2
-text\unicode\ea_libc\lmx_ea_iswblank(input_codepoint)
+text.unicode\ea_libc\lmx_ea_iswblank(input_codepoint)
 ```
 
 **C implementation:** [iswblank.c:4 (iswblank)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswblank.c&lang=en#line-4)
@@ -931,7 +931,7 @@ int lmx_ea_iswcntrl ( lmx_ea_wint_t codepoint )
 **Call shape [`lmx_ea_iswcntrl`](../text.lm2#L9596):**
 
 ```lm2
-text\unicode\ea_libc\lmx_ea_iswcntrl(input_codepoint)
+text.unicode\ea_libc\lmx_ea_iswcntrl(input_codepoint)
 ```
 
 **C implementation:** [iswcntrl.c:3 (iswcntrl)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswcntrl.c&lang=en#line-3)
@@ -961,7 +961,7 @@ int lmx_ea_iswdigit ( lmx_ea_wint_t codepoint )
 **Call shape [`lmx_ea_iswdigit`](../text.lm2#L9602):**
 
 ```lm2
-text\unicode\ea_libc\lmx_ea_iswdigit(input_codepoint)
+text.unicode\ea_libc\lmx_ea_iswdigit(input_codepoint)
 ```
 
 **C implementation:** [iswdigit.c:3 (iswdigit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswdigit.c&lang=en#line-3)
@@ -991,7 +991,7 @@ int lmx_ea_iswgraph ( lmx_ea_wint_t codepoint )
 **Call shape [`lmx_ea_iswgraph`](../text.lm2#L9608):**
 
 ```lm2
-text\unicode\ea_libc\lmx_ea_iswgraph(input_codepoint)
+text.unicode\ea_libc\lmx_ea_iswgraph(input_codepoint)
 ```
 
 **C implementation:** [iswgraph.c:3 (iswgraph)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswgraph.c&lang=en#line-3)
@@ -1021,7 +1021,7 @@ int lmx_ea_iswlower ( lmx_ea_wint_t codepoint )
 **Call shape [`lmx_ea_iswlower`](../text.lm2#L9614):**
 
 ```lm2
-text\unicode\ea_libc\lmx_ea_iswlower(input_codepoint)
+text.unicode\ea_libc\lmx_ea_iswlower(input_codepoint)
 ```
 
 **C implementation:** [iswlower.c:3 (iswlower)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswlower.c&lang=en#line-3)
@@ -1051,7 +1051,7 @@ int lmx_ea_iswprint ( lmx_ea_wint_t codepoint )
 **Call shape [`lmx_ea_iswprint`](../text.lm2#L9620):**
 
 ```lm2
-text\unicode\ea_libc\lmx_ea_iswprint(input_codepoint)
+text.unicode\ea_libc\lmx_ea_iswprint(input_codepoint)
 ```
 
 **C implementation:** [iswprint.c:10 (iswprint)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswprint.c&lang=en#line-10)
@@ -1081,7 +1081,7 @@ int lmx_ea_iswpunct ( lmx_ea_wint_t codepoint )
 **Call shape [`lmx_ea_iswpunct`](../text.lm2#L9626):**
 
 ```lm2
-text\unicode\ea_libc\lmx_ea_iswpunct(input_codepoint)
+text.unicode\ea_libc\lmx_ea_iswpunct(input_codepoint)
 ```
 
 **C implementation:** [iswpunct.c:7 (iswpunct)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswpunct.c&lang=en#line-7)
@@ -1111,7 +1111,7 @@ int lmx_ea_iswspace ( lmx_ea_wint_t codepoint )
 **Call shape [`lmx_ea_iswspace`](../text.lm2#L9632):**
 
 ```lm2
-text\unicode\ea_libc\lmx_ea_iswspace(input_codepoint)
+text.unicode\ea_libc\lmx_ea_iswspace(input_codepoint)
 ```
 
 **C implementation:** [iswspace.c:8 (iswspace)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswspace.c&lang=en#line-8)
@@ -1141,7 +1141,7 @@ int lmx_ea_iswupper ( lmx_ea_wint_t codepoint )
 **Call shape [`lmx_ea_iswupper`](../text.lm2#L9638):**
 
 ```lm2
-text\unicode\ea_libc\lmx_ea_iswupper(input_codepoint)
+text.unicode\ea_libc\lmx_ea_iswupper(input_codepoint)
 ```
 
 **C implementation:** [iswupper.c:3 (iswupper)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswupper.c&lang=en#line-3)
@@ -1171,7 +1171,7 @@ int lmx_ea_iswxdigit ( lmx_ea_wint_t codepoint )
 **Call shape [`lmx_ea_iswxdigit`](../text.lm2#L9644):**
 
 ```lm2
-text\unicode\ea_libc\lmx_ea_iswxdigit(input_codepoint)
+text.unicode\ea_libc\lmx_ea_iswxdigit(input_codepoint)
 ```
 
 **C implementation:** [iswxdigit.c:3 (iswxdigit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswxdigit.c&lang=en#line-3)
@@ -1201,7 +1201,7 @@ int lmx_ea_isxdigit ( int ch )
 **Call shape [`lmx_ea_isxdigit`](../text.lm2#L1483):**
 
 ```lm2
-text\ea_libc\lmx_ea_isxdigit(input_ch)
+text.ea_libc\lmx_ea_isxdigit(input_ch)
 ```
 
 **C implementation:** [isxdigit.c:5 (isxdigit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisxdigit.c&lang=en#line-5)
@@ -1231,7 +1231,7 @@ long lmx_ea_labs ( long value )
 **Call shape [`lmx_ea_labs`](../math.lm2#L1341):**
 
 ```lm2
-math\ea_libc\lmx_ea_labs(input_value)
+math.ea_libc\lmx_ea_labs(input_value)
 ```
 
 **C implementation:** [labs.c:32 (labs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Flabs.c&lang=en#line-32)
@@ -1262,7 +1262,7 @@ ldiv_t lmx_ea_ldiv ( long a , long b )
 **Call shape [`lmx_ea_ldiv`](../math.lm2#L1332):**
 
 ```lm2
-math\ea_libc\lmx_ea_ldiv(input_a input_b)
+math.ea_libc\lmx_ea_ldiv(input_a input_b)
 ```
 
 **C implementation:** [ldiv.c:35 (ldiv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fldiv.c&lang=en#line-35)
@@ -1292,7 +1292,7 @@ long long lmx_ea_llabs ( long long value )
 **Call shape [`lmx_ea_llabs`](../math.lm2#L1370):**
 
 ```lm2
-math\ea_libc\lmx_ea_llabs(input_value)
+math.ea_libc\lmx_ea_llabs(input_value)
 ```
 
 **C implementation:** [llabs.c:29 (llabs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fllabs.c&lang=en#line-29)
@@ -1323,7 +1323,7 @@ lldiv_t lmx_ea_lldiv ( long long a , long long b )
 **Call shape [`lmx_ea_lldiv`](../math.lm2#L1361):**
 
 ```lm2
-math\ea_libc\lmx_ea_lldiv(input_a input_b)
+math.ea_libc\lmx_ea_lldiv(input_a input_b)
 ```
 
 **C implementation:** [lldiv.c:30 (lldiv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Flldiv.c&lang=en#line-30)
@@ -1355,7 +1355,7 @@ void * lmx_ea_memchr ( const void * src , int value , size_t n )
 **Call shape [`lmx_ea_memchr`](../os.lm2#L4543):**
 
 ```lm2
-os\memory\ea_libc\lmx_ea_memchr(input_src input_value input_n)
+os.memory\ea_libc\lmx_ea_memchr(input_src input_value input_n)
 ```
 
 **C implementation:** [memchr.c:13 (memchr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fmemchr.c&lang=en#line-13)
@@ -1387,7 +1387,7 @@ int lmx_ea_memcmp ( const void * a , const void * b , size_t n )
 **Call shape [`lmx_ea_memcmp`](../os.lm2#L4529):**
 
 ```lm2
-os\memory\ea_libc\lmx_ea_memcmp(input_a input_b input_n)
+os.memory\ea_libc\lmx_ea_memcmp(input_a input_b input_n)
 ```
 
 **C implementation:** [memcmp.c:3 (memcmp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fmemcmp.c&lang=en#line-3)
@@ -1419,7 +1419,7 @@ void * lmx_ea_memcpy ( void * dst , const void * src , size_t n )
 **Call shape [`lmx_ea_memcpy`](../os.lm2#L4580):**
 
 ```lm2
-os\memory\ea_libc\lmx_ea_memcpy(input_dst input_src input_n)
+os.memory\ea_libc\lmx_ea_memcpy(input_dst input_src input_n)
 ```
 
 **C implementation:** [memcpy.c:49 (memcpy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fmemcpy.c&lang=en#line-49)
@@ -1452,7 +1452,7 @@ void * lmx_ea_memmem ( const void * hay , size_t hay_n , const void * needle , s
 **Call shape [`lmx_ea_memmem`](../os.lm2#L4566):**
 
 ```lm2
-os\memory\ea_libc\lmx_ea_memmem(input_hay input_hay_n input_needle input_needle_n)
+os.memory\ea_libc\lmx_ea_memmem(input_hay input_hay_n input_needle input_needle_n)
 ```
 
 **C implementation:** [memmem.c:34 (memmem)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fmemmem.c&lang=en#line-34)
@@ -1484,7 +1484,7 @@ void * lmx_ea_memmove ( void * dst , const void * src , size_t n )
 **Call shape [`lmx_ea_memmove`](../os.lm2#L4587):**
 
 ```lm2
-os\memory\ea_libc\lmx_ea_memmove(input_dst input_src input_n)
+os.memory\ea_libc\lmx_ea_memmove(input_dst input_src input_n)
 ```
 
 **C implementation:** [memmove.c:3 (memmove)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fmemmove.c&lang=en#line-3)
@@ -1516,7 +1516,7 @@ void * lmx_ea_memrchr ( const void * src , int value , size_t n )
 **Call shape [`lmx_ea_memrchr`](../os.lm2#L4550):**
 
 ```lm2
-os\memory\ea_libc\lmx_ea_memrchr(input_src input_value input_n)
+os.memory\ea_libc\lmx_ea_memrchr(input_src input_value input_n)
 ```
 
 **C implementation:** [memrchr.c:7 (__memrchr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fmemrchr.c&lang=en#line-7)
@@ -1548,7 +1548,7 @@ void * lmx_ea_memset ( void * dst , int value , size_t n )
 **Call shape [`lmx_ea_memset`](../os.lm2#L4601):**
 
 ```lm2
-os\memory\ea_libc\lmx_ea_memset(input_dst input_value input_n)
+os.memory\ea_libc\lmx_ea_memset(input_dst input_value input_n)
 ```
 
 **C implementation:** [memset.c:7 (memset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fmemset.c&lang=en#line-7)
@@ -1579,7 +1579,7 @@ void lmx_ea_qsort ( void * base , size_t count , size_t size , int ( * compare )
 **Call shape [`lmx_ea_qsort`](../seq.lm2#L2289):**
 
 ```lm2
-seq\ea_libc\lmx_ea_qsort(input_base input_count input_size input_compare)
+seq.ea_libc\lmx_ea_qsort(input_base input_count input_size input_compare)
 ```
 
 **C implementation:** [qsort.c:255 (qsort)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fqsort.c&lang=en#line-255)
@@ -1611,7 +1611,7 @@ void lmx_ea_qsort_r ( void * base , size_t count , size_t size , void * context 
 **Call shape [`lmx_ea_qsort_r`](../seq.lm2#L2323):**
 
 ```lm2
-seq\ea_libc\lmx_ea_qsort_r(input_base input_count input_size input_context input_compare)
+seq.ea_libc\lmx_ea_qsort_r(input_base input_count input_size input_context input_compare)
 ```
 
 Source: [lmx_ea_libc.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-61) · [LMX adapter: seq.lm2:2311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2311)
@@ -1637,7 +1637,7 @@ int lmx_ea_rand ( void )
 **Call shape [`lmx_ea_rand`](../random.lm2#L278):**
 
 ```lm2
-random\ea_libc\lmx_ea_rand()
+random.ea_libc\lmx_ea_rand()
 ```
 
 **C implementation:** [rand.c:85 (rand)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Frand.c&lang=en#line-85)
@@ -1667,7 +1667,7 @@ int lmx_ea_rand_r ( unsigned int * state )
 **Call shape [`lmx_ea_rand_r`](../random.lm2#L288):**
 
 ```lm2
-random\ea_libc\lmx_ea_rand_r(input_state)
+random.ea_libc\lmx_ea_rand_r(input_state)
 ```
 
 **C implementation:** [rand.c:76 (rand_r)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Frand.c&lang=en#line-76)
@@ -1695,7 +1695,7 @@ void lmx_ea_srand ( unsigned int seed )
 **Call shape [`lmx_ea_srand`](../random.lm2#L297):**
 
 ```lm2
-random\ea_libc\lmx_ea_srand(input_seed)
+random.ea_libc\lmx_ea_srand(input_seed)
 ```
 
 **C implementation:** [rand.c:90 (srand)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Frand.c&lang=en#line-90)
@@ -1726,7 +1726,7 @@ char * lmx_ea_strchr ( const char * s , int c )
 **Call shape [`lmx_ea_strchr`](../text.lm2#L1535):**
 
 ```lm2
-text\ea_libc\lmx_ea_strchr(input_s input_c)
+text.ea_libc\lmx_ea_strchr(input_s input_c)
 ```
 
 **C implementation:** [strchr.c:7 (strchr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrchr.c&lang=en#line-7)
@@ -1757,7 +1757,7 @@ char * lmx_ea_strchrnul ( const char * s , int c )
 **Call shape [`lmx_ea_strchrnul`](../text.lm2#L1541):**
 
 ```lm2
-text\ea_libc\lmx_ea_strchrnul(input_s input_c)
+text.ea_libc\lmx_ea_strchrnul(input_s input_c)
 ```
 
 **C implementation:** [strchrnul.c:13 (__strchrnul)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrchrnul.c&lang=en#line-13)
@@ -1788,7 +1788,7 @@ int lmx_ea_strcmp ( const char * a , const char * b )
 **Call shape [`lmx_ea_strcmp`](../text.lm2#L1349):**
 
 ```lm2
-text\ea_libc\lmx_ea_strcmp(input_a input_b)
+text.ea_libc\lmx_ea_strcmp(input_a input_b)
 ```
 
 **C implementation:** [strcmp.c:12 (strcmp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrcmp.c&lang=en#line-12)
@@ -1819,7 +1819,7 @@ int lmx_ea_strcoll ( const char * a , const char * b )
 **Call shape [`lmx_ea_strcoll`](../text.lm2#L1355):**
 
 ```lm2
-text\ea_libc\lmx_ea_strcoll(input_a input_b)
+text.ea_libc\lmx_ea_strcoll(input_a input_b)
 ```
 
 **C implementation:** [strcoll.c:3 (strcoll)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrcoll.c&lang=en#line-3)
@@ -1850,7 +1850,7 @@ size_t lmx_ea_strcspn ( const char * s , const char * reject )
 **Call shape [`lmx_ea_strcspn`](../text.lm2#L1395):**
 
 ```lm2
-text\ea_libc\lmx_ea_strcspn(input_s input_reject)
+text.ea_libc\lmx_ea_strcspn(input_s input_reject)
 ```
 
 **C implementation:** [strcspn.c:8 (strcspn)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrcspn.c&lang=en#line-8)
@@ -1873,11 +1873,11 @@ MoreSystemsEaOverlapMove:
     return: int
     run:
         buffer :[]char "prefix:value"
-        prefix :size_t text\ea_libc\lmx_ea_strcspn(@buffer[0] ":")
+        prefix :size_t text.ea_libc\lmx_ea_strcspn(@buffer[0] ":")
         Standard\assert(prefix = 6)
-        remaining :size_t (text\ea_libc\lmx_ea_strlen(@buffer[0]) - prefix)
-        Standard\assert(os\memory\ea_libc\lmx_ea_memmove(@buffer[0] @buffer[prefix + 1] remaining) = @buffer[0])
-        Standard\assert(text\ea_libc\lmx_ea_strlen(@buffer[0]) = 5 && Standard\strcmp(@buffer[0] "value") = 0)
+        remaining :size_t (text.ea_libc\lmx_ea_strlen(@buffer[0]) - prefix)
+        Standard\assert(os.memory\ea_libc\lmx_ea_memmove(@buffer[0] @buffer[prefix + 1] remaining) = @buffer[0])
+        Standard\assert(text.ea_libc\lmx_ea_strlen(@buffer[0]) = 5 && Standard\strcmp(@buffer[0] "value") = 0)
         Standard\puts("overlapping move: prefix:value -> value")
         return: 0
 ```
@@ -1907,7 +1907,7 @@ char * lmx_ea_strdup ( const char * s )
 **Call shape [`lmx_ea_strdup`](../text.lm2#L1404):**
 
 ```lm2
-text\ea_libc\lmx_ea_strdup(input_s)
+text.ea_libc\lmx_ea_strdup(input_s)
 ```
 
 **C implementation:** [strdup.c:42 (strdup)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrdup.c&lang=en#line-42)
@@ -1937,7 +1937,7 @@ size_t lmx_ea_strlen ( const char * s )
 **Call shape [`lmx_ea_strlen`](../text.lm2#L1413):**
 
 ```lm2
-text\ea_libc\lmx_ea_strlen(input_s)
+text.ea_libc\lmx_ea_strlen(input_s)
 ```
 
 **C implementation:** [strlen.c:77 (strlen)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrlen.c&lang=en#line-77)
@@ -1969,7 +1969,7 @@ int lmx_ea_strncmp ( const char * a , const char * b , size_t n )
 **Call shape [`lmx_ea_strncmp`](../text.lm2#L1511):**
 
 ```lm2
-text\ea_libc\lmx_ea_strncmp(input_a input_b input_n)
+text.ea_libc\lmx_ea_strncmp(input_a input_b input_n)
 ```
 
 **C implementation:** [strncmp.c:12 (strncmp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrncmp.c&lang=en#line-12)
@@ -2000,7 +2000,7 @@ char * lmx_ea_strndup ( const char * s , size_t n )
 **Call shape [`lmx_ea_strndup`](../text.lm2#L1597):**
 
 ```lm2
-text\ea_libc\lmx_ea_strndup(input_s input_n)
+text.ea_libc\lmx_ea_strndup(input_s input_n)
 ```
 
 **C implementation:** [strndup.c:41 (strndup)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrndup.c&lang=en#line-41)
@@ -2031,7 +2031,7 @@ size_t lmx_ea_strnlen ( const char * s , size_t max_n )
 **Call shape [`lmx_ea_strnlen`](../text.lm2#L1586):**
 
 ```lm2
-text\ea_libc\lmx_ea_strnlen(input_s input_max_n)
+text.ea_libc\lmx_ea_strnlen(input_s input_max_n)
 ```
 
 **C implementation:** [strnlen.c:21 (strnlen)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrnlen.c&lang=en#line-21)
@@ -2063,7 +2063,7 @@ char * lmx_ea_strnstr ( const char * s , const char * needle , size_t n )
 **Call shape [`lmx_ea_strnstr`](../text.lm2#L1523):**
 
 ```lm2
-text\ea_libc\lmx_ea_strnstr(input_s input_needle input_n)
+text.ea_libc\lmx_ea_strnstr(input_s input_needle input_n)
 ```
 
 **C implementation:** [strnstr.c:48 (strnstr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrnstr.c&lang=en#line-48)
@@ -2094,7 +2094,7 @@ char * lmx_ea_strpbrk ( const char * s , const char * accept )
 **Call shape [`lmx_ea_strpbrk`](../text.lm2#L1365):**
 
 ```lm2
-text\ea_libc\lmx_ea_strpbrk(input_s input_accept)
+text.ea_libc\lmx_ea_strpbrk(input_s input_accept)
 ```
 
 **C implementation:** [strpbrk.c:3 (strpbrk)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrpbrk.c&lang=en#line-3)
@@ -2125,7 +2125,7 @@ char * lmx_ea_strrchr ( const char * s , int c )
 **Call shape [`lmx_ea_strrchr`](../text.lm2#L1547):**
 
 ```lm2
-text\ea_libc\lmx_ea_strrchr(input_s input_c)
+text.ea_libc\lmx_ea_strrchr(input_s input_c)
 ```
 
 **C implementation:** [strrchr.c:7 (strrchr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrrchr.c&lang=en#line-7)
@@ -2156,7 +2156,7 @@ size_t lmx_ea_strspn ( const char * s , const char * accept )
 **Call shape [`lmx_ea_strspn`](../text.lm2#L1375):**
 
 ```lm2
-text\ea_libc\lmx_ea_strspn(input_s input_accept)
+text.ea_libc\lmx_ea_strspn(input_s input_accept)
 ```
 
 **C implementation:** [strspn.c:7 (strspn)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrspn.c&lang=en#line-7)
@@ -2187,7 +2187,7 @@ char * lmx_ea_strstr ( const char * s , const char * needle )
 **Call shape [`lmx_ea_strstr`](../text.lm2#L1385):**
 
 ```lm2
-text\ea_libc\lmx_ea_strstr(input_s input_needle)
+text.ea_libc\lmx_ea_strstr(input_s input_needle)
 ```
 
 **C implementation:** [strstr.c:38 (strstr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrstr.c&lang=en#line-38)
@@ -2218,7 +2218,7 @@ char * lmx_ea_strtok ( char * s , const char * delimiters )
 **Call shape [`lmx_ea_strtok`](../text.lm2#L1609):**
 
 ```lm2
-text\ea_libc\lmx_ea_strtok(input_s input_delimiters)
+text.ea_libc\lmx_ea_strtok(input_s input_delimiters)
 ```
 
 **C implementation:** [strtok.c:103 (strtok)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrtok.c&lang=en#line-103)
@@ -2250,7 +2250,7 @@ char * lmx_ea_strtok_r ( char * s , const char * delimiters , char * * state )
 **Call shape [`lmx_ea_strtok_r`](../text.lm2#L1623):**
 
 ```lm2
-text\ea_libc\lmx_ea_strtok_r(input_s input_delimiters input_state)
+text.ea_libc\lmx_ea_strtok_r(input_s input_delimiters input_state)
 ```
 
 **C implementation:** [strtok.c:43 (__strtok_r)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrtok.c&lang=en#line-43)
@@ -2282,7 +2282,7 @@ long long lmx_ea_strtoll ( const char * s , char * * end , int base )
 **Call shape [`lmx_ea_strtoll`](../text.lm2#L1561):**
 
 ```lm2
-text\ea_libc\lmx_ea_strtoll(input_s input_end input_base)
+text.ea_libc\lmx_ea_strtoll(input_s input_end input_base)
 ```
 
 **C implementation:** [strtoll.c:43 (strtoll)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fstrtoll.c&lang=en#line-43)
@@ -2314,7 +2314,7 @@ unsigned long long lmx_ea_strtoull ( const char * s , char * * end , int base )
 **Call shape [`lmx_ea_strtoull`](../text.lm2#L1574):**
 
 ```lm2
-text\ea_libc\lmx_ea_strtoull(input_s input_end input_base)
+text.ea_libc\lmx_ea_strtoull(input_s input_end input_base)
 ```
 
 **C implementation:** [strtoull.c:44 (strtoull)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fstrtoull.c&lang=en#line-44)
@@ -2344,7 +2344,7 @@ int lmx_ea_toascii ( int ch )
 **Call shape [`lmx_ea_toascii`](../text.lm2#L1488):**
 
 ```lm2
-text\ea_libc\lmx_ea_toascii(input_ch)
+text.ea_libc\lmx_ea_toascii(input_ch)
 ```
 
 **C implementation:** [toascii.c:5 (toascii)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Ftoascii.c&lang=en#line-5)
@@ -2374,7 +2374,7 @@ int lmx_ea_tolower ( int ch )
 **Call shape [`lmx_ea_tolower`](../text.lm2#L1493):**
 
 ```lm2
-text\ea_libc\lmx_ea_tolower(input_ch)
+text.ea_libc\lmx_ea_tolower(input_ch)
 ```
 
 **C implementation:** [tolower.c:5 (tolower)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Ftolower.c&lang=en#line-5)
@@ -2404,7 +2404,7 @@ int lmx_ea_toupper ( int ch )
 **Call shape [`lmx_ea_toupper`](../text.lm2#L1498):**
 
 ```lm2
-text\ea_libc\lmx_ea_toupper(input_ch)
+text.ea_libc\lmx_ea_toupper(input_ch)
 ```
 
 **C implementation:** [toupper.c:5 (toupper)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Ftoupper.c&lang=en#line-5)
@@ -2434,7 +2434,7 @@ lmx_ea_wint_t lmx_ea_towlower ( lmx_ea_wint_t codepoint )
 **Call shape [`lmx_ea_towlower`](../text.lm2#L9562):**
 
 ```lm2
-text\unicode\ea_libc\lmx_ea_towlower(input_codepoint)
+text.unicode\ea_libc\lmx_ea_towlower(input_codepoint)
 ```
 
 **C implementation:** [towlower.c:4 (towlower)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Ftowlower.c&lang=en#line-4)
@@ -2464,7 +2464,7 @@ lmx_ea_wint_t lmx_ea_towupper ( lmx_ea_wint_t codepoint )
 **Call shape [`lmx_ea_towupper`](../text.lm2#L9568):**
 
 ```lm2
-text\unicode\ea_libc\lmx_ea_towupper(input_codepoint)
+text.unicode\ea_libc\lmx_ea_towupper(input_codepoint)
 ```
 
 **C implementation:** [towupper.c:4 (towupper)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Ftowupper.c&lang=en#line-4)
@@ -2495,7 +2495,7 @@ int lmx_ea_wcswidth ( const lmx_ea_wchar_t * text , size_t count )
 **Call shape [`lmx_ea_wcswidth`](../text.lm2#L9656):**
 
 ```lm2
-text\unicode\ea_libc\lmx_ea_wcswidth(input_text input_count)
+text.unicode\ea_libc\lmx_ea_wcswidth(input_text input_count)
 ```
 
 **C implementation:** [wcswidth.c:3 (wcswidth)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fwcswidth.c&lang=en#line-3)
@@ -2525,7 +2525,7 @@ int lmx_ea_wcwidth ( lmx_ea_wchar_t codepoint )
 **Call shape [`lmx_ea_wcwidth`](../text.lm2#L9551):**
 
 ```lm2
-text\unicode\ea_libc\lmx_ea_wcwidth(input_codepoint)
+text.unicode\ea_libc\lmx_ea_wcwidth(input_codepoint)
 ```
 
 **C implementation:** [wcwidth.c:14 (wcwidth)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fwcwidth.c&lang=en#line-14)

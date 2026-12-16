@@ -64,7 +64,7 @@
 
   const introductionUrl = entryUrl("introduction", lang);
   const title = known ? t(entries[key][2], entries[key][3]) : t("Document reader", "Просмотр документа");
-  const navigationLinks = `<span class="site-footer-links"><a class="back-link">${t("Back", "Назад")}</a><span class="separator">·</span><a class="project-documents-link">${t("Project documents LMX", "Документы проекта LMX")}</a><span class="navigation-ancestors"></span><span class="github-source-row" hidden><span class="separator">·</span><a class="github-source-link">Git</a></span><span class="viewer-version">v54</span></span>`;
+  const navigationLinks = `<span class="site-footer-links"><a class="back-link">${t("Back", "Назад")}</a><span class="separator">·</span><a class="project-documents-link">${t("Project documents LMX", "Документы проекта LMX")}</a><span class="navigation-ancestors"></span><span class="github-source-row" hidden><span class="separator">·</span><a class="github-source-link">Git</a></span><span class="viewer-version">v55</span></span>`;
   document.title = title + " · LMX";
   document.body.insertAdjacentHTML("beforeend", `
     <canvas class="fractal-background" data-fractal-background aria-hidden="true"></canvas>
@@ -160,7 +160,7 @@
   }
 
   function loadNavigationTrail() {
-    if (!navigationTrailRequest) navigationTrailRequest = import(new URL("navigation-trail.mjs?v=52", htmlDir).href)
+    if (!navigationTrailRequest) navigationTrailRequest = import(new URL("navigation-trail.mjs?v=55", htmlDir).href)
       .then(module => {
         navigationTrail = module;
         renderNavigationAncestors();
@@ -559,7 +559,7 @@
   let highlighting;
   function loadHighlighting() {
     if (!highlighting) {
-      highlighting = import(new URL("../lmx-dev/js-parser/highlight.mjs", htmlDir).href).catch(error => {
+      highlighting = import(new URL("../lmx-dev/js-parser/highlight.mjs?v=55", htmlDir).href).catch(error => {
         console.warn("LMX highlighting could not be loaded", error);
         return null;
       });
@@ -805,9 +805,9 @@
     return width && height ? { width, height } : null;
   }
 
-  // Reading SVGs paint at intrinsic size (max-width: none). Without a reserved
-  // box they start at 0×0, then jump the page when decoded — often scrolling
-  // unread text out of view. Read the SVG first, set width/height, then show.
+  // Reserve the SVG's natural dimensions before showing it. CSS keeps this
+  // size on roomy screens and shrinks it proportionally to the text column.
+  // The reserved aspect ratio prevents image decoding from moving unread text.
   async function showReadingIllustration(image, url) {
     image.classList.add("reading-illustration");
     image.closest("p")?.classList.add("reading-figure");

@@ -41,8 +41,8 @@ C99Help_text_paths_cwalk:
     ---
     Fixture:
         entry :[]char "capi_1470bbef0221734d"
-        adapter :[]char "os\\path\\cwk_path_normalize"
-        call :[]char "os\\path\\cwk_path_normalize"
+        adapter :[]char "os.path\\cwk_path_normalize"
+        call :[]char "os.path\\cwk_path_normalize"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "path"
@@ -65,7 +65,7 @@ C99Help_text_paths_cwalk:
             buffer_size :size_t
             return: size_t
             run:
-                return: os\path\cwk_path_normalize(path buffer buffer_size)
+                return: os.path\cwk_path_normalize(path buffer buffer_size)
     ---
     Tests:
         file :[]char "text_paths_cwalk.help.lm2"
@@ -146,7 +146,7 @@ C99Help_text_paths_cwalk:
             line :int 1
             role :[]char "Source of this example and its expected behavior; not the LMX test entry."
             note :[]char "Current local adapter-layout guidance; native declarations and behavioral evidence are recorded separately. This document is not an upstream C source."
-            sha256 :[]char "3ce377727af41ddbaf22446d28f304b3f7eb8185f2adf3bb082932f7840b3687"
+            sha256 :[]char "bcc1407643be2aeb3d87f0f35c1de362d145c165ce170fffcee8535ccba885d3"
         upstream000:
             url :[]char "https://likle.github.io/cwalk/reference/cwk_path_normalize.html"
             review :[]char "Primary upstream page read during this help review; the retained pinned source remains authoritative."

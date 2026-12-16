@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/acoustic_quiet.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [audio\modem](../bindings/audio.lm2#L55873).
+Адаптеры: [audio.modem](../bindings/audio.lm2#L55873).
 
 Версия: `pinned snapshot 2019-11-15`.
 Записей: **82**; кандидатов вызова: **82**; scalar prototypes: **0**.
 
-Пакеты: `audio\modem`.
+Пакеты: `audio.modem`.
 CMake: `LMX::quiet`.
 
 | Категория | Записи |

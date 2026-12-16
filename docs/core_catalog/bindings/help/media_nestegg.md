@@ -13,7 +13,7 @@ DetectWebm:
     return: int
     run:
         length :size_t 4
-        return: video\nestegg\nestegg_sniff_webm(header length)
+        return: video.nestegg\nestegg_sniff_webm(header length)
 ```
 
 The result is 0 because the required EBML header at the start of a WebM file is missing.
@@ -54,7 +54,7 @@ void nestegg_destroy ( nestegg * context )
 **Call shape [`nestegg_destroy`](../video.lm2#L2870):**
 
 ```lm2
-video\nestegg\nestegg_destroy(input_context)
+video.nestegg\nestegg_destroy(input_context)
 ```
 
 **C implementation:** [nestegg.c:2755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-2755)
@@ -88,7 +88,7 @@ int nestegg_duration ( nestegg * context , uint64_t * duration )
 **Call shape [`nestegg_duration`](../video.lm2#L2589):**
 
 ```lm2
-video\nestegg\nestegg_duration(input_context input_duration)
+video.nestegg\nestegg_duration(input_context input_duration)
 ```
 
 **C implementation:** [nestegg.c:2765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-2765)
@@ -118,7 +118,7 @@ void nestegg_free_packet ( nestegg_packet * packet )
 **Call shape [`nestegg_free_packet`](../video.lm2#L2903):**
 
 ```lm2
-video\nestegg\nestegg_free_packet(input_packet)
+video.nestegg\nestegg_free_packet(input_packet)
 ```
 
 **C implementation:** [nestegg.c:3761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3761)
@@ -156,7 +156,7 @@ int nestegg_get_cue_point ( nestegg * context , unsigned int cluster_num , int64
 **Call shape [`nestegg_get_cue_point`](../video.lm2#L2705):**
 
 ```lm2
-video\nestegg\nestegg_get_cue_point(input_context input_cluster_num input_max_offset input_start_pos input_end_pos input_tstamp)
+video.nestegg\nestegg_get_cue_point(input_context input_cluster_num input_max_offset input_start_pos input_end_pos input_tstamp)
 ```
 
 **C implementation:** [nestegg.c:2803](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-2803)
@@ -189,7 +189,7 @@ int nestegg_has_cues ( nestegg * context )
 **Call shape [`nestegg_has_cues`](../video.lm2#L2854):**
 
 ```lm2
-video\nestegg\nestegg_has_cues(input_context)
+video.nestegg\nestegg_has_cues(input_context)
 ```
 
 **C implementation:** [nestegg.c:3953](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3953)
@@ -225,7 +225,7 @@ int nestegg_init ( nestegg * * context , nestegg_io io , nestegg_log callback , 
 **Call shape [`nestegg_init`](../video.lm2#L2842):**
 
 ```lm2
-video\nestegg\nestegg_init(input_context input_io input_callback input_max_offset)
+video.nestegg\nestegg_init(input_context input_io input_callback input_max_offset)
 ```
 
 **C implementation:** [nestegg.c:2675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-2675)
@@ -259,7 +259,7 @@ int nestegg_offset_seek ( nestegg * context , uint64_t offset )
 **Call shape [`nestegg_offset_seek`](../video.lm2#L2665):**
 
 ```lm2
-video\nestegg\nestegg_offset_seek(input_context input_offset)
+video.nestegg\nestegg_offset_seek(input_context input_offset)
 ```
 
 **C implementation:** [nestegg.c:2869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-2869)
@@ -295,7 +295,7 @@ int nestegg_packet_additional_data ( nestegg_packet * packet , unsigned int id ,
 **Call shape [`nestegg_packet_additional_data`](../video.lm2#L2527):**
 
 ```lm2
-video\nestegg\nestegg_packet_additional_data(input_packet input_id input_data input_length)
+video.nestegg\nestegg_packet_additional_data(input_packet input_id input_data input_length)
 ```
 
 **C implementation:** [nestegg.c:3854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3854)
@@ -329,7 +329,7 @@ int nestegg_packet_count ( nestegg_packet * packet , unsigned int * count )
 **Call shape [`nestegg_packet_count`](../video.lm2#L2466):**
 
 ```lm2
-video\nestegg\nestegg_packet_count(input_packet input_count)
+video.nestegg\nestegg_packet_count(input_packet input_count)
 ```
 
 **C implementation:** [nestegg.c:3829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3829)
@@ -365,7 +365,7 @@ int nestegg_packet_data ( nestegg_packet * packet , unsigned int item , unsigned
 **Call shape [`nestegg_packet_data`](../video.lm2#L2545):**
 
 ```lm2
-video\nestegg\nestegg_packet_data(input_packet input_item input_data input_length)
+video.nestegg\nestegg_packet_data(input_packet input_item input_data input_length)
 ```
 
 **C implementation:** [nestegg.c:3836](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3836)
@@ -399,7 +399,7 @@ int nestegg_packet_discard_padding ( nestegg_packet * packet , int64_t * discard
 **Call shape [`nestegg_packet_discard_padding`](../video.lm2#L2424):**
 
 ```lm2
-video\nestegg\nestegg_packet_discard_padding(input_packet input_discard_padding)
+video.nestegg\nestegg_packet_discard_padding(input_packet input_discard_padding)
 ```
 
 **C implementation:** [nestegg.c:3804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3804)
@@ -433,7 +433,7 @@ int nestegg_packet_duration ( nestegg_packet * packet , uint64_t * duration )
 **Call shape [`nestegg_packet_duration`](../video.lm2#L2493):**
 
 ```lm2
-video\nestegg\nestegg_packet_duration(input_packet input_duration)
+video.nestegg\nestegg_packet_duration(input_packet input_duration)
 ```
 
 **C implementation:** [nestegg.c:3795](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3795)
@@ -473,7 +473,7 @@ encryption and parition information read from packet.
 **Call shape [`nestegg_packet_encryption`](../video.lm2#L2886):**
 
 ```lm2
-video\nestegg\nestegg_packet_encryption(input_packet)
+video.nestegg\nestegg_packet_encryption(input_packet)
 ```
 
 **C implementation:** [nestegg.c:3875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3875)
@@ -507,7 +507,7 @@ int nestegg_packet_end_offset ( nestegg_packet * packet , int64_t * end_offset )
 **Call shape [`nestegg_packet_end_offset`](../video.lm2#L2439):**
 
 ```lm2
-video\nestegg\nestegg_packet_end_offset(input_packet input_end_offset)
+video.nestegg\nestegg_packet_end_offset(input_packet input_end_offset)
 ```
 
 **C implementation:** [nestegg.c:3822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3822)
@@ -542,7 +542,7 @@ int nestegg_packet_has_keyframe ( nestegg_packet * packet )
 **Call shape [`nestegg_packet_has_keyframe`](../video.lm2#L2894):**
 
 ```lm2
-video\nestegg\nestegg_packet_has_keyframe(input_packet)
+video.nestegg\nestegg_packet_has_keyframe(input_packet)
 ```
 
 **C implementation:** [nestegg.c:3775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3775)
@@ -577,7 +577,7 @@ int nestegg_packet_iv ( nestegg_packet * packet , unsigned char const * * iv , s
 **Call shape [`nestegg_packet_iv`](../video.lm2#L2393):**
 
 ```lm2
-video\nestegg\nestegg_packet_iv(input_packet input_iv input_length)
+video.nestegg\nestegg_packet_iv(input_packet input_iv input_length)
 ```
 
 **C implementation:** [nestegg.c:3900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3900)
@@ -612,7 +612,7 @@ int nestegg_packet_offsets ( nestegg_packet * packet , uint32_t const * * partit
 **Call shape [`nestegg_packet_offsets`](../video.lm2#L2410):**
 
 ```lm2
-video\nestegg\nestegg_packet_offsets(input_packet input_partition_offsets input_num_offsets)
+video.nestegg\nestegg_packet_offsets(input_packet input_partition_offsets input_num_offsets)
 ```
 
 **C implementation:** [nestegg.c:3924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3924)
@@ -646,7 +646,7 @@ int nestegg_packet_reference_block ( nestegg_packet * packet , int64_t * referen
 **Call shape [`nestegg_packet_reference_block`](../video.lm2#L2452):**
 
 ```lm2
-video\nestegg\nestegg_packet_reference_block(input_packet input_reference_block)
+video.nestegg\nestegg_packet_reference_block(input_packet input_reference_block)
 ```
 
 **C implementation:** [nestegg.c:3813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3813)
@@ -680,7 +680,7 @@ int nestegg_packet_track ( nestegg_packet * packet , unsigned int * track )
 **Call shape [`nestegg_packet_track`](../video.lm2#L2479):**
 
 ```lm2
-video\nestegg\nestegg_packet_track(input_packet input_track)
+video.nestegg\nestegg_packet_track(input_packet input_track)
 ```
 
 **C implementation:** [nestegg.c:3781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3781)
@@ -714,7 +714,7 @@ int nestegg_packet_tstamp ( nestegg_packet * packet , uint64_t * tstamp )
 **Call shape [`nestegg_packet_tstamp`](../video.lm2#L2506):**
 
 ```lm2
-video\nestegg\nestegg_packet_tstamp(input_packet input_tstamp)
+video.nestegg\nestegg_packet_tstamp(input_packet input_tstamp)
 ```
 
 **C implementation:** [nestegg.c:3788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3788)
@@ -749,7 +749,7 @@ int nestegg_read_last_packet ( nestegg * context , unsigned int track , nestegg_
 **Call shape [`nestegg_read_last_packet`](../video.lm2#L2753):**
 
 ```lm2
-video\nestegg\nestegg_read_last_packet(input_context input_track input_packet)
+video.nestegg\nestegg_read_last_packet(input_context input_track input_packet)
 ```
 
 **C implementation:** [nestegg.c:3684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3684)
@@ -784,7 +784,7 @@ int nestegg_read_packet ( nestegg * context , nestegg_packet * * packet )
 **Call shape [`nestegg_read_packet`](../video.lm2#L2561):**
 
 ```lm2
-video\nestegg\nestegg_read_packet(input_context input_packet)
+video.nestegg\nestegg_read_packet(input_context input_packet)
 ```
 
 **C implementation:** [nestegg.c:3444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3444)
@@ -817,7 +817,7 @@ int nestegg_read_reset ( nestegg * context )
 **Call shape [`nestegg_read_reset`](../video.lm2#L2861):**
 
 ```lm2
-video\nestegg\nestegg_read_reset(input_context)
+video.nestegg\nestegg_read_reset(input_context)
 ```
 
 <a id="worked-capi_e6da36f56a9a2c5a"></a>
@@ -826,7 +826,7 @@ video\nestegg\nestegg_read_reset(input_context)
 Compare the result of `nestegg_read_reset` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := video\nestegg\nestegg_read_reset(context), matches := observed = expected
+int: observed := video.nestegg\nestegg_read_reset(context), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -862,7 +862,7 @@ int nestegg_read_total_frames_count ( nestegg * context , uint64_t * frames_out 
 **Call shape [`nestegg_read_total_frames_count`](../video.lm2#L2603):**
 
 ```lm2
-video\nestegg\nestegg_read_total_frames_count(input_context input_frames_out)
+video.nestegg\nestegg_read_total_frames_count(input_context input_frames_out)
 ```
 
 **C implementation:** [nestegg.c:4235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-4235)
@@ -896,7 +896,7 @@ int nestegg_sniff_mkv ( unsigned char const * buffer , size_t length )
 **Call shape [`nestegg_sniff_mkv`](../video.lm2#L2368):**
 
 ```lm2
-video\nestegg\nestegg_sniff_mkv(input_buffer input_length)
+video.nestegg\nestegg_sniff_mkv(input_buffer input_length)
 ```
 
 **C implementation:** [nestegg.c:3981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3981)
@@ -930,7 +930,7 @@ int nestegg_sniff_webm ( unsigned char const * buffer , size_t length )
 **Call shape [`nestegg_sniff_webm`](../video.lm2#L2376):**
 
 ```lm2
-video\nestegg\nestegg_sniff_webm(input_buffer input_length)
+video.nestegg\nestegg_sniff_webm(input_buffer input_length)
 ```
 
 **C implementation:** [nestegg.c:3976](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3976)
@@ -952,9 +952,9 @@ MoreSystemsWebmSignature:
     return: int
     run:
         header :[]uchar [0x1a 0x45 0xdf 0xa3 0x87 0x42 0x82 0x84 119 101 98 109]
-        Standard\assert(video\nestegg\nestegg_sniff_webm(@header[0] 12) = 1)
-        Standard\assert(video\nestegg\nestegg_sniff_mkv(@header[0] 12) = 0)
-        Standard\assert(video\nestegg\nestegg_sniff_webm(@header[0] 4) = 0)
+        Standard\assert(video.nestegg\nestegg_sniff_webm(@header[0] 12) = 1)
+        Standard\assert(video.nestegg\nestegg_sniff_mkv(@header[0] 12) = 0)
+        Standard\assert(video.nestegg\nestegg_sniff_webm(@header[0] 4) = 0)
         Standard\puts("EBML DocType: WebM accepted, Matroska rejected")
         return: 0
 ```
@@ -989,7 +989,7 @@ int nestegg_track_audio_params ( nestegg * context , unsigned int track , nesteg
 **Call shape [`nestegg_track_audio_params`](../video.lm2#L2721):**
 
 ```lm2
-video\nestegg\nestegg_track_audio_params(input_context input_track input_params)
+video.nestegg\nestegg_track_audio_params(input_context input_track input_params)
 ```
 
 **C implementation:** [nestegg.c:3280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3280)
@@ -1026,7 +1026,7 @@ int nestegg_track_codec_data ( nestegg * context , unsigned int track , unsigned
 **Call shape [`nestegg_track_codec_data`](../video.lm2#L2823):**
 
 ```lm2
-video\nestegg\nestegg_track_codec_data(input_context input_track input_item input_data input_length)
+video.nestegg\nestegg_track_codec_data(input_context input_track input_item input_data input_length)
 ```
 
 **C implementation:** [nestegg.c:3065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3065)
@@ -1061,7 +1061,7 @@ int nestegg_track_codec_data_count ( nestegg * context , unsigned int track , un
 **Call shape [`nestegg_track_codec_data_count`](../video.lm2#L2770):**
 
 ```lm2
-video\nestegg\nestegg_track_codec_data_count(input_context input_track input_count)
+video.nestegg\nestegg_track_codec_data_count(input_context input_track input_count)
 ```
 
 **C implementation:** [nestegg.c:3013](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3013)
@@ -1100,7 +1100,7 @@ int nestegg_track_codec_id ( nestegg * context , unsigned int track )
 **Call shape [`nestegg_track_codec_id`](../video.lm2#L2632):**
 
 ```lm2
-video\nestegg\nestegg_track_codec_id(input_context input_track)
+video.nestegg\nestegg_track_codec_id(input_context input_track)
 ```
 
 **C implementation:** [nestegg.c:2956](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-2956)
@@ -1136,7 +1136,7 @@ int nestegg_track_content_enc_key_id ( nestegg * context , unsigned int track , 
 **Call shape [`nestegg_track_content_enc_key_id`](../video.lm2#L2684):**
 
 ```lm2
-video\nestegg\nestegg_track_content_enc_key_id(input_context input_track input_content_enc_key_id input_content_enc_key_id_length)
+video.nestegg\nestegg_track_content_enc_key_id(input_context input_track input_content_enc_key_id input_content_enc_key_id_length)
 ```
 
 **C implementation:** [nestegg.c:3347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3347)
@@ -1170,7 +1170,7 @@ int nestegg_track_count ( nestegg * context , unsigned int * tracks )
 **Call shape [`nestegg_track_count`](../video.lm2#L2575):**
 
 ```lm2
-video\nestegg\nestegg_track_count(input_context input_tracks)
+video.nestegg\nestegg_track_count(input_context input_tracks)
 ```
 
 **C implementation:** [nestegg.c:2796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-2796)
@@ -1205,7 +1205,7 @@ int nestegg_track_default_duration ( nestegg * context , unsigned int track , ui
 **Call shape [`nestegg_track_default_duration`](../video.lm2#L2787):**
 
 ```lm2
-video\nestegg\nestegg_track_default_duration(input_context input_track input_duration)
+video.nestegg\nestegg_track_default_duration(input_context input_track input_duration)
 ```
 
 **C implementation:** [nestegg.c:3419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3419)
@@ -1240,7 +1240,7 @@ int nestegg_track_encoding ( nestegg * context , unsigned int track )
 **Call shape [`nestegg_track_encoding`](../video.lm2#L2641):**
 
 ```lm2
-video\nestegg\nestegg_track_encoding(input_context input_track)
+video.nestegg\nestegg_track_encoding(input_context input_track)
 ```
 
 **C implementation:** [nestegg.c:3317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3317)
@@ -1275,7 +1275,7 @@ int nestegg_track_seek ( nestegg * context , unsigned int track , uint64_t tstam
 **Call shape [`nestegg_track_seek`](../video.lm2#L2804):**
 
 ```lm2
-video\nestegg\nestegg_track_seek(input_context input_track input_tstamp)
+video.nestegg\nestegg_track_seek(input_context input_track input_tstamp)
 ```
 
 **C implementation:** [nestegg.c:2888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-2888)
@@ -1311,7 +1311,7 @@ int nestegg_track_type ( nestegg * context , unsigned int track )
 **Call shape [`nestegg_track_type`](../video.lm2#L2650):**
 
 ```lm2
-video\nestegg\nestegg_track_type(input_context input_track)
+video.nestegg\nestegg_track_type(input_context input_track)
 ```
 
 **C implementation:** [nestegg.c:2934](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-2934)
@@ -1346,7 +1346,7 @@ int nestegg_track_video_params ( nestegg * context , unsigned int track , nesteg
 **Call shape [`nestegg_track_video_params`](../video.lm2#L2737):**
 
 ```lm2
-video\nestegg\nestegg_track_video_params(input_context input_track input_params)
+video.nestegg\nestegg_track_video_params(input_context input_track input_params)
 ```
 
 **C implementation:** [nestegg.c:3146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3146)
@@ -1380,7 +1380,7 @@ int nestegg_tstamp_scale ( nestegg * context , uint64_t * scale )
 **Call shape [`nestegg_tstamp_scale`](../video.lm2#L2616):**
 
 ```lm2
-video\nestegg\nestegg_tstamp_scale(input_context input_scale)
+video.nestegg\nestegg_tstamp_scale(input_context input_scale)
 ```
 
 <details>

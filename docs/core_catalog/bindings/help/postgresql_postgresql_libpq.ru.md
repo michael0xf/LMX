@@ -13,7 +13,7 @@ FirstCharacter:
     return: int
     run:
         encoding :int 6
-        return: db\sql\postgresql_libpq\PQmblen(text encoding)
+        return: db.sql\postgresql_libpq\PQmblen(text encoding)
 ```
 
 Знак евро занимает 3 байта. На столько можно продвинуться в корректной строке до следующего символа.
@@ -58,7 +58,7 @@ extern int PQbackendPID ( const PGconn * conn )
 **Форма вызова [`PQbackendPID`](../db.lm2#L23688):**
 
 ```lm2
-db\sql\postgresql_libpq\PQbackendPID(input_conn)
+db.sql\postgresql_libpq\PQbackendPID(input_conn)
 ```
 
 **Реализация C:** [fe-connect.c:7680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7680)
@@ -88,7 +88,7 @@ extern int PQbinaryTuples ( const PGresult * res )
 **Форма вызова [`PQbinaryTuples`](../db.lm2#L23818):**
 
 ```lm2
-db\sql\postgresql_libpq\PQbinaryTuples(input_res)
+db.sql\postgresql_libpq\PQbinaryTuples(input_res)
 ```
 
 **Реализация C:** [fe-exec.c:3528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3528)
@@ -122,7 +122,7 @@ extern int PQcancel ( PGcancel * cancel , char * errbuf , int errbufsize )
 **Форма вызова [`PQcancel`](../db.lm2#L22054):**
 
 ```lm2
-db\sql\postgresql_libpq\PQcancel(input_cancel input_errbuf input_errbufsize)
+db.sql\postgresql_libpq\PQcancel(input_cancel input_errbuf input_errbufsize)
 ```
 
 <details>
@@ -172,7 +172,7 @@ extern int PQcancelBlocking ( PGcancelConn * cancelConn )
 **Форма вызова [`PQcancelBlocking`](../db.lm2#L23357):**
 
 ```lm2
-db\sql\postgresql_libpq\PQcancelBlocking(input_cancelConn)
+db.sql\postgresql_libpq\PQcancelBlocking(input_cancelConn)
 ```
 
 <details>
@@ -214,7 +214,7 @@ extern PGcancelConn * PQcancelCreate ( PGconn * conn )
 **Форма вызова [`PQcancelCreate`](../db.lm2#L23532):**
 
 ```lm2
-db\sql\postgresql_libpq\PQcancelCreate(input_conn)
+db.sql\postgresql_libpq\PQcancelCreate(input_conn)
 ```
 
 <details>
@@ -257,7 +257,7 @@ extern char * PQcancelErrorMessage ( const PGcancelConn * cancelConn )
 **Форма вызова [`PQcancelErrorMessage`](../db.lm2#L23651):**
 
 ```lm2
-db\sql\postgresql_libpq\PQcancelErrorMessage(input_cancelConn)
+db.sql\postgresql_libpq\PQcancelErrorMessage(input_cancelConn)
 ```
 
 <details>
@@ -294,7 +294,7 @@ extern void PQcancelFinish ( PGcancelConn * cancelConn )
 **Форма вызова [`PQcancelFinish`](../db.lm2#L23372):**
 
 ```lm2
-db\sql\postgresql_libpq\PQcancelFinish(input_cancelConn)
+db.sql\postgresql_libpq\PQcancelFinish(input_cancelConn)
 ```
 
 <details>
@@ -333,7 +333,7 @@ extern PostgresPollingStatusType PQcancelPoll ( PGcancelConn * cancelConn )
 **Форма вызова [`PQcancelPoll`](../db.lm2#L23347):**
 
 ```lm2
-db\sql\postgresql_libpq\PQcancelPoll(input_cancelConn)
+db.sql\postgresql_libpq\PQcancelPoll(input_cancelConn)
 ```
 
 <details>
@@ -372,7 +372,7 @@ extern void PQcancelReset ( PGcancelConn * cancelConn )
 **Форма вызова [`PQcancelReset`](../db.lm2#L23378):**
 
 ```lm2
-db\sql\postgresql_libpq\PQcancelReset(input_cancelConn)
+db.sql\postgresql_libpq\PQcancelReset(input_cancelConn)
 ```
 
 <details>
@@ -411,7 +411,7 @@ extern int PQcancelSocket ( const PGcancelConn * cancelConn )
 **Форма вызова [`PQcancelSocket`](../db.lm2#L23641):**
 
 ```lm2
-db\sql\postgresql_libpq\PQcancelSocket(input_cancelConn)
+db.sql\postgresql_libpq\PQcancelSocket(input_cancelConn)
 ```
 
 <details>
@@ -450,7 +450,7 @@ extern int PQcancelStart ( PGcancelConn * cancelConn )
 **Форма вызова [`PQcancelStart`](../db.lm2#L23363):**
 
 ```lm2
-db\sql\postgresql_libpq\PQcancelStart(input_cancelConn)
+db.sql\postgresql_libpq\PQcancelStart(input_cancelConn)
 ```
 
 <details>
@@ -491,7 +491,7 @@ extern ConnStatusType PQcancelStatus ( const PGcancelConn * cancelConn )
 **Форма вызова [`PQcancelStatus`](../db.lm2#L23631):**
 
 ```lm2
-db\sql\postgresql_libpq\PQcancelStatus(input_cancelConn)
+db.sql\postgresql_libpq\PQcancelStatus(input_cancelConn)
 ```
 
 <details>
@@ -532,7 +532,7 @@ extern PGresult * PQchangePassword ( PGconn * conn , const char * user , const c
 **Форма вызова [`PQchangePassword`](../db.lm2#L22414):**
 
 ```lm2
-db\sql\postgresql_libpq\PQchangePassword(input_conn input_user input_passwd)
+db.sql\postgresql_libpq\PQchangePassword(input_conn input_user input_passwd)
 ```
 
 <details>
@@ -595,7 +595,7 @@ if (PQresultStatus(res) != PGRES_TUPLES_OK)
 **Форма вызова [`PQclear`](../db.lm2#L23610):**
 
 ```lm2
-db\sql\postgresql_libpq\PQclear(input_res)
+db.sql\postgresql_libpq\PQclear(input_res)
 ```
 
 <details>
@@ -632,7 +632,7 @@ extern int PQclientEncoding ( const PGconn * conn )
 **Форма вызова [`PQclientEncoding`](../db.lm2#L23693):**
 
 ```lm2
-db\sql\postgresql_libpq\PQclientEncoding(input_conn)
+db.sql\postgresql_libpq\PQclientEncoding(input_conn)
 ```
 
 **Реализация C:** [fe-connect.c:7734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7734)
@@ -665,7 +665,7 @@ extern PGresult * PQclosePortal ( PGconn * conn , const char * portal )
 **Форма вызова [`PQclosePortal`](../db.lm2#L22289):**
 
 ```lm2
-db\sql\postgresql_libpq\PQclosePortal(input_conn input_portal)
+db.sql\postgresql_libpq\PQclosePortal(input_conn input_portal)
 ```
 
 <details>
@@ -705,7 +705,7 @@ extern PGresult * PQclosePrepared ( PGconn * conn , const char * stmt )
 **Форма вызова [`PQclosePrepared`](../db.lm2#L22355):**
 
 ```lm2
-db\sql\postgresql_libpq\PQclosePrepared(input_conn input_stmt)
+db.sql\postgresql_libpq\PQclosePrepared(input_conn input_stmt)
 ```
 
 <details>
@@ -745,7 +745,7 @@ extern char * PQcmdStatus ( PGresult * res )
 **Форма вызова [`PQcmdStatus`](../db.lm2#L23594):**
 
 ```lm2
-db\sql\postgresql_libpq\PQcmdStatus(input_res)
+db.sql\postgresql_libpq\PQcmdStatus(input_res)
 ```
 
 **Реализация C:** [fe-exec.c:3783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3783)
@@ -777,7 +777,7 @@ extern char * PQcmdTuples ( PGresult * res )
 **Форма вызова [`PQcmdTuples`](../db.lm2#L23601):**
 
 ```lm2
-db\sql\postgresql_libpq\PQcmdTuples(input_res)
+db.sql\postgresql_libpq\PQcmdTuples(input_res)
 ```
 
 <details>
@@ -814,7 +814,7 @@ extern PQconninfoOption * PQconndefaults ( void )
 **Форма вызова [`PQconndefaults`](../db.lm2#L23305):**
 
 ```lm2
-db\sql\postgresql_libpq\PQconndefaults()
+db.sql\postgresql_libpq\PQconndefaults()
 ```
 
 <details>
@@ -860,7 +860,7 @@ extern PostgresPollingStatusType PQconnectPoll ( PGconn * conn )
 **Форма вызова [`PQconnectPoll`](../db.lm2#L23389):**
 
 ```lm2
-db\sql\postgresql_libpq\PQconnectPoll(input_conn)
+db.sql\postgresql_libpq\PQconnectPoll(input_conn)
 ```
 
 <details>
@@ -912,7 +912,7 @@ extern PGconn * PQconnectStart ( const char * conninfo )
 **Форма вызова [`PQconnectStart`](../db.lm2#L21807):**
 
 ```lm2
-db\sql\postgresql_libpq\PQconnectStart(input_conninfo)
+db.sql\postgresql_libpq\PQconnectStart(input_conninfo)
 ```
 
 <details>
@@ -961,7 +961,7 @@ extern PGconn * PQconnectStartParams ( const char * const * keywords , const cha
 **Форма вызова [`PQconnectStartParams`](../db.lm2#L21930):**
 
 ```lm2
-db\sql\postgresql_libpq\PQconnectStartParams(input_keywords input_values input_expand_dbname)
+db.sql\postgresql_libpq\PQconnectStartParams(input_keywords input_values input_expand_dbname)
 ```
 
 <details>
@@ -1026,7 +1026,7 @@ if (PQstatus(conn) != CONNECTION_OK)
 **Форма вызова [`PQconnectdb`](../db.lm2#L21814):**
 
 ```lm2
-db\sql\postgresql_libpq\PQconnectdb(input_conninfo)
+db.sql\postgresql_libpq\PQconnectdb(input_conninfo)
 ```
 
 <details>
@@ -1080,7 +1080,7 @@ extern PGconn * PQconnectdbParams ( const char * const * keywords , const char *
 **Форма вызова [`PQconnectdbParams`](../db.lm2#L21938):**
 
 ```lm2
-db\sql\postgresql_libpq\PQconnectdbParams(input_keywords input_values input_expand_dbname)
+db.sql\postgresql_libpq\PQconnectdbParams(input_keywords input_values input_expand_dbname)
 ```
 
 <details>
@@ -1130,7 +1130,7 @@ extern int PQconnectionNeedsPassword ( const PGconn * conn )
 **Форма вызова [`PQconnectionNeedsPassword`](../db.lm2#L23698):**
 
 ```lm2
-db\sql\postgresql_libpq\PQconnectionNeedsPassword(input_conn)
+db.sql\postgresql_libpq\PQconnectionNeedsPassword(input_conn)
 ```
 
 **Реализация C:** [fe-connect.c:7697](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7697)
@@ -1160,7 +1160,7 @@ extern int PQconnectionUsedGSSAPI ( const PGconn * conn )
 **Форма вызова [`PQconnectionUsedGSSAPI`](../db.lm2#L23703):**
 
 ```lm2
-db\sql\postgresql_libpq\PQconnectionUsedGSSAPI(input_conn)
+db.sql\postgresql_libpq\PQconnectionUsedGSSAPI(input_conn)
 ```
 
 **Реализация C:** [fe-connect.c:7723](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7723)
@@ -1190,7 +1190,7 @@ extern int PQconnectionUsedPassword ( const PGconn * conn )
 **Форма вызова [`PQconnectionUsedPassword`](../db.lm2#L23708):**
 
 ```lm2
-db\sql\postgresql_libpq\PQconnectionUsedPassword(input_conn)
+db.sql\postgresql_libpq\PQconnectionUsedPassword(input_conn)
 ```
 
 **Реализация C:** [fe-connect.c:7712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7712)
@@ -1222,7 +1222,7 @@ extern PQconninfoOption * PQconninfo ( PGconn * conn )
 **Форма вызова [`PQconninfo`](../db.lm2#L23563):**
 
 ```lm2
-db\sql\postgresql_libpq\PQconninfo(input_conn)
+db.sql\postgresql_libpq\PQconninfo(input_conn)
 ```
 
 <details>
@@ -1259,7 +1259,7 @@ extern void PQconninfoFree ( PQconninfoOption * connOptions )
 **Форма вызова [`PQconninfoFree`](../db.lm2#L23620):**
 
 ```lm2
-db\sql\postgresql_libpq\PQconninfoFree(input_connOptions)
+db.sql\postgresql_libpq\PQconninfoFree(input_connOptions)
 ```
 
 **Реализация C:** [fe-connect.c:7465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7465)
@@ -1292,7 +1292,7 @@ extern PQconninfoOption * PQconninfoParse ( const char * conninfo , char * * err
 **Форма вызова [`PQconninfoParse`](../db.lm2#L21979):**
 
 ```lm2
-db\sql\postgresql_libpq\PQconninfoParse(input_conninfo input_errmsg)
+db.sql\postgresql_libpq\PQconninfoParse(input_conninfo input_errmsg)
 ```
 
 <details>
@@ -1329,12 +1329,12 @@ LibpqConninfo:
     return: int
     run:
         error :@char 0
-        options :@db\sql\postgresql_libpq\PQconninfoOption db\sql\PQconninfoParse("host=localhost dbname=example user=reader", @error)
+        options :@db.sql\postgresql_libpq\PQconninfoOption db.sql\PQconninfoParse("host=localhost dbname=example user=reader", @error)
         int:
             databaseFound := 0
             userFound := 0
         Standard\assert(options != 0 && error = 0)
-        option :@db\sql\postgresql_libpq\PQconninfoOption options
+        option :@db.sql\postgresql_libpq\PQconninfoOption options
         while: option\keyword != 0
             if: Standard\strcmp(option\keyword, "dbname") = 0
                 databaseFound := option\val != 0 && Standard\strcmp(option\val, "example") = 0
@@ -1342,10 +1342,10 @@ LibpqConninfo:
                 userFound := option\val != 0 && Standard\strcmp(option\val, "reader") = 0
             option := LibpqNative\nextOption(option)
         Standard\assert(databaseFound && userFound)
-        db\sql\PQconninfoFree(options)
-        options := db\sql\PQconninfoParse("unknown_example_option=1", @error)
+        db.sql\PQconninfoFree(options)
+        options := db.sql\PQconninfoParse("unknown_example_option=1", @error)
         Standard\assert(options = 0 && error != 0)
-        db\sql\PQfreemem(error)
+        db.sql\PQfreemem(error)
         Standard\puts("PostgreSQL settings: database example, user reader; invalid option rejected")
         return: 0
 ```
@@ -1397,7 +1397,7 @@ while ((notify = PQnotifies(conn)) != NULL)
 **Форма вызова [`PQconsumeInput`](../db.lm2#L23414):**
 
 ```lm2
-db\sql\postgresql_libpq\PQconsumeInput(input_conn)
+db.sql\postgresql_libpq\PQconsumeInput(input_conn)
 ```
 
 **Реализация C:** [fe-exec.c:2001](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2001)
@@ -1430,7 +1430,7 @@ extern PGresult * PQcopyResult ( const PGresult * src , int flags )
 **Форма вызова [`PQcopyResult`](../db.lm2#L23179):**
 
 ```lm2
-db\sql\postgresql_libpq\PQcopyResult(input_src input_flags)
+db.sql\postgresql_libpq\PQcopyResult(input_src input_flags)
 ```
 
 <details>
@@ -1482,7 +1482,7 @@ extern char * PQdb ( const PGconn * conn )
 **Форма вызова [`PQdb`](../db.lm2#L23747):**
 
 ```lm2
-db\sql\postgresql_libpq\PQdb(input_conn)
+db.sql\postgresql_libpq\PQdb(input_conn)
 ```
 
 <details>
@@ -1521,7 +1521,7 @@ extern int PQdefaultAuthDataHook ( PGauthData type , PGconn * conn , void * data
 **Форма вызова [`PQdefaultAuthDataHook`](../db.lm2#L21903):**
 
 ```lm2
-db\sql\postgresql_libpq\PQdefaultAuthDataHook(input_type input_conn input_data)
+db.sql\postgresql_libpq\PQdefaultAuthDataHook(input_type input_conn input_data)
 ```
 
 **Реализация C:** [fe-auth.c:1603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-auth.c&lang=ru#line-1603)
@@ -1555,7 +1555,7 @@ extern int PQdefaultSSLKeyPassHook_OpenSSL ( char * buf , int size , PGconn * co
 **Форма вызова [`PQdefaultSSLKeyPassHook_OpenSSL`](../db.lm2#L23019):**
 
 ```lm2
-db\sql\postgresql_libpq\PQdefaultSSLKeyPassHook_OpenSSL(input_buf input_size input_conn)
+db.sql\postgresql_libpq\PQdefaultSSLKeyPassHook_OpenSSL(input_buf input_size input_conn)
 ```
 
 **Реализация C — варианты исходников:** [fe-secure-openssl.c:1936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure-openssl.c&lang=ru#line-1936) · [fe-secure.c:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=ru#line-497)
@@ -1588,7 +1588,7 @@ extern PGresult * PQdescribePortal ( PGconn * conn , const char * portal )
 **Форма вызова [`PQdescribePortal`](../db.lm2#L22296):**
 
 ```lm2
-db\sql\postgresql_libpq\PQdescribePortal(input_conn input_portal)
+db.sql\postgresql_libpq\PQdescribePortal(input_conn input_portal)
 ```
 
 <details>
@@ -1629,7 +1629,7 @@ extern PGresult * PQdescribePrepared ( PGconn * conn , const char * stmt )
 **Форма вызова [`PQdescribePrepared`](../db.lm2#L22362):**
 
 ```lm2
-db\sql\postgresql_libpq\PQdescribePrepared(input_conn input_stmt)
+db.sql\postgresql_libpq\PQdescribePrepared(input_conn input_stmt)
 ```
 
 <details>
@@ -1675,7 +1675,7 @@ extern void PQdisplayTuples ( const PGresult * res , FILE * fp , int fillAlign ,
 **Форма вызова [`PQdisplayTuples`](../db.lm2#L23233):**
 
 ```lm2
-db\sql\postgresql_libpq\PQdisplayTuples(input_res input_fp input_fillAlign input_fieldSep input_printHeader input_quiet)
+db.sql\postgresql_libpq\PQdisplayTuples(input_res input_fp input_fillAlign input_fieldSep input_printHeader input_quiet)
 ```
 
 **Реализация C:** [fe-print.c:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-print.c&lang=ru#line-605)
@@ -1708,7 +1708,7 @@ extern int PQdsplen ( const char * s , int encoding )
 **Форма вызова [`PQdsplen`](../db.lm2#L21951):**
 
 ```lm2
-db\sql\postgresql_libpq\PQdsplen(input_s input_encoding)
+db.sql\postgresql_libpq\PQdsplen(input_s input_encoding)
 ```
 
 <details>
@@ -1748,7 +1748,7 @@ extern char * PQencryptPassword ( const char * passwd , const char * user )
 **Форма вызова [`PQencryptPassword`](../db.lm2#L21835):**
 
 ```lm2
-db\sql\postgresql_libpq\PQencryptPassword(input_passwd input_user)
+db.sql\postgresql_libpq\PQencryptPassword(input_passwd input_user)
 ```
 
 <details>
@@ -1790,7 +1790,7 @@ extern char * PQencryptPasswordConn ( PGconn * conn , const char * passwd , cons
 **Форма вызова [`PQencryptPasswordConn`](../db.lm2#L22429):**
 
 ```lm2
-db\sql\postgresql_libpq\PQencryptPasswordConn(input_conn input_passwd input_user input_algorithm)
+db.sql\postgresql_libpq\PQencryptPasswordConn(input_conn input_passwd input_user input_algorithm)
 ```
 
 <details>
@@ -1834,7 +1834,7 @@ extern int PQendcopy ( PGconn * conn )
 **Форма вызова [`PQendcopy`](../db.lm2#L23422):**
 
 ```lm2
-db\sql\postgresql_libpq\PQendcopy(input_conn)
+db.sql\postgresql_libpq\PQendcopy(input_conn)
 ```
 
 <details>
@@ -1873,7 +1873,7 @@ extern int PQenterPipelineMode ( PGconn * conn )
 **Форма вызова [`PQenterPipelineMode`](../db.lm2#L23428):**
 
 ```lm2
-db\sql\postgresql_libpq\PQenterPipelineMode(input_conn)
+db.sql\postgresql_libpq\PQenterPipelineMode(input_conn)
 ```
 
 <details>
@@ -1920,7 +1920,7 @@ extern int PQenv2encoding ( void )
 **Форма вызова [`PQenv2encoding`](../db.lm2#L23275):**
 
 ```lm2
-db\sql\postgresql_libpq\PQenv2encoding()
+db.sql\postgresql_libpq\PQenv2encoding()
 ```
 
 <details>
@@ -1977,7 +1977,7 @@ if (PQresultStatus(res) != PGRES_TUPLES_OK)
 **Форма вызова [`PQerrorMessage`](../db.lm2#L23752):**
 
 ```lm2
-db\sql\postgresql_libpq\PQerrorMessage(input_conn)
+db.sql\postgresql_libpq\PQerrorMessage(input_conn)
 ```
 
 **Реализация C:** [fe-connect.c:7644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7644)
@@ -2009,7 +2009,7 @@ extern unsigned char * PQescapeBytea ( const unsigned char * from , size_t from_
 **Форма вызова [`PQescapeBytea`](../db.lm2#L22008):**
 
 ```lm2
-db\sql\postgresql_libpq\PQescapeBytea(input_from input_from_length input_to_length)
+db.sql\postgresql_libpq\PQescapeBytea(input_from input_from_length input_to_length)
 ```
 
 **Реализация C:** [fe-exec.c:4606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4606)
@@ -2042,7 +2042,7 @@ extern unsigned char * PQescapeByteaConn ( PGconn * conn , const unsigned char *
 **Форма вызова [`PQescapeByteaConn`](../db.lm2#L22629):**
 
 ```lm2
-db\sql\postgresql_libpq\PQescapeByteaConn(input_conn input_from input_from_length input_to_length)
+db.sql\postgresql_libpq\PQescapeByteaConn(input_conn input_from input_from_length input_to_length)
 ```
 
 **Реализация C:** [fe-exec.c:4590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4590)
@@ -2074,7 +2074,7 @@ extern char * PQescapeIdentifier ( PGconn * conn , const char * str , size_t len
 **Форма вызова [`PQescapeIdentifier`](../db.lm2#L22606):**
 
 ```lm2
-db\sql\postgresql_libpq\PQescapeIdentifier(input_conn input_str input_len)
+db.sql\postgresql_libpq\PQescapeIdentifier(input_conn input_str input_len)
 ```
 
 **Реализация C:** [fe-exec.c:4419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4419)
@@ -2106,7 +2106,7 @@ extern char * PQescapeLiteral ( PGconn * conn , const char * str , size_t len )
 **Форма вызова [`PQescapeLiteral`](../db.lm2#L22613):**
 
 ```lm2
-db\sql\postgresql_libpq\PQescapeLiteral(input_conn input_str input_len)
+db.sql\postgresql_libpq\PQescapeLiteral(input_conn input_str input_len)
 ```
 
 **Реализация C:** [fe-exec.c:4413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4413)
@@ -2140,7 +2140,7 @@ extern size_t PQescapeString ( char * to , const char * from , size_t length )
 **Форма вызова [`PQescapeString`](../db.lm2#L23003):**
 
 ```lm2
-db\sql\postgresql_libpq\PQescapeString(input_to input_from input_length)
+db.sql\postgresql_libpq\PQescapeString(input_to input_from input_length)
 ```
 
 **Реализация C:** [fe-exec.c:4230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4230)
@@ -2176,7 +2176,7 @@ extern size_t PQescapeStringConn ( PGconn * conn , char * to , const char * from
 **Форма вызова [`PQescapeStringConn`](../db.lm2#L22872):**
 
 ```lm2
-db\sql\postgresql_libpq\PQescapeStringConn(input_conn input_to input_from input_length input_error)
+db.sql\postgresql_libpq\PQescapeStringConn(input_conn input_to input_from input_length input_error)
 ```
 
 **Реализация C:** [fe-exec.c:4208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4208)
@@ -2229,7 +2229,7 @@ if (PQresultStatus(res) != PGRES_TUPLES_OK)
 **Форма вызова [`PQexec`](../db.lm2#L22322):**
 
 ```lm2
-db\sql\postgresql_libpq\PQexec(input_conn input_query)
+db.sql\postgresql_libpq\PQexec(input_conn input_query)
 ```
 
 <details>
@@ -2299,7 +2299,7 @@ res = PQexecParams(conn,
 **Форма вызова [`PQexecParams`](../db.lm2#L22592):**
 
 ```lm2
-db\sql\postgresql_libpq\PQexecParams(input_conn input_command input_nParams input_paramTypes input_paramValues input_paramLengths input_paramFormats input_resultFormat)
+db.sql\postgresql_libpq\PQexecParams(input_conn input_command input_nParams input_paramTypes input_paramValues input_paramLengths input_paramFormats input_resultFormat)
 ```
 
 **Реализация C:** [fe-exec.c:2293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2293)
@@ -2337,7 +2337,7 @@ extern PGresult * PQexecPrepared ( PGconn * conn , const char * stmtName , int n
 **Форма вызова [`PQexecPrepared`](../db.lm2#L22539):**
 
 ```lm2
-db\sql\postgresql_libpq\PQexecPrepared(input_conn input_stmtName input_nParams input_paramValues input_paramLengths input_paramFormats input_resultFormat)
+db.sql\postgresql_libpq\PQexecPrepared(input_conn input_stmtName input_nParams input_paramValues input_paramLengths input_paramFormats input_resultFormat)
 ```
 
 **Реализация C:** [fe-exec.c:2340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2340)
@@ -2369,7 +2369,7 @@ extern int PQexitPipelineMode ( PGconn * conn )
 **Форма вызова [`PQexitPipelineMode`](../db.lm2#L23434):**
 
 ```lm2
-db\sql\postgresql_libpq\PQexitPipelineMode(input_conn)
+db.sql\postgresql_libpq\PQexitPipelineMode(input_conn)
 ```
 
 <details>
@@ -2409,7 +2409,7 @@ extern int PQfformat ( const PGresult * res , int field_num )
 **Форма вызова [`PQfformat`](../db.lm2#L23113):**
 
 ```lm2
-db\sql\postgresql_libpq\PQfformat(input_res input_field_num)
+db.sql\postgresql_libpq\PQfformat(input_res input_field_num)
 ```
 
 **Реализация C:** [fe-exec.c:3739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3739)
@@ -2459,7 +2459,7 @@ main(int argc, char **argv)
 **Форма вызова [`PQfinish`](../db.lm2#L23572):**
 
 ```lm2
-db\sql\postgresql_libpq\PQfinish(input_conn)
+db.sql\postgresql_libpq\PQfinish(input_conn)
 ```
 
 <details>
@@ -2499,7 +2499,7 @@ extern int PQfireResultCreateEvents ( PGconn * conn , PGresult * res )
 **Форма вызова [`PQfireResultCreateEvents`](../db.lm2#L22853):**
 
 ```lm2
-db\sql\postgresql_libpq\PQfireResultCreateEvents(input_conn input_res)
+db.sql\postgresql_libpq\PQfireResultCreateEvents(input_conn input_res)
 ```
 
 <details>
@@ -2540,7 +2540,7 @@ extern int PQflush ( PGconn * conn )
 **Форма вызова [`PQflush`](../db.lm2#L23440):**
 
 ```lm2
-db\sql\postgresql_libpq\PQflush(input_conn)
+db.sql\postgresql_libpq\PQflush(input_conn)
 ```
 
 <details>
@@ -2578,7 +2578,7 @@ extern int PQfmod ( const PGresult * res , int field_num )
 **Форма вызова [`PQfmod`](../db.lm2#L23119):**
 
 ```lm2
-db\sql\postgresql_libpq\PQfmod(input_res input_field_num)
+db.sql\postgresql_libpq\PQfmod(input_res input_field_num)
 ```
 
 **Реализация C:** [fe-exec.c:3772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3772)
@@ -2616,7 +2616,7 @@ extern PGresult * PQfn ( PGconn * conn , int fnid , int * result_buf , int * res
 **Форма вызова [`PQfn`](../db.lm2#L22813):**
 
 ```lm2
-db\sql\postgresql_libpq\PQfn(input_conn input_fnid input_result_buf input_result_len input_result_is_int input_args input_nargs)
+db.sql\postgresql_libpq\PQfn(input_conn input_fnid input_result_buf input_result_len input_result_is_int input_args input_nargs)
 ```
 
 <details>
@@ -2684,7 +2684,7 @@ for (i = 0; i < PQntuples(res); i++)
 **Форма вызова [`PQfname`](../db.lm2#L23143):**
 
 ```lm2
-db\sql\postgresql_libpq\PQfname(input_res input_field_num)
+db.sql\postgresql_libpq\PQfname(input_res input_field_num)
 ```
 
 **Реализация C:** [fe-exec.c:3598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3598)
@@ -2737,7 +2737,7 @@ for (i = 0; i < PQntuples(res); i++)
 **Форма вызова [`PQfnumber`](../db.lm2#L23084):**
 
 ```lm2
-db\sql\postgresql_libpq\PQfnumber(input_res input_field_name)
+db.sql\postgresql_libpq\PQfnumber(input_res input_field_name)
 ```
 
 <details>
@@ -2777,7 +2777,7 @@ extern void PQfreeCancel ( PGcancel * cancel )
 **Форма вызова [`PQfreeCancel`](../db.lm2#L23336):**
 
 ```lm2
-db\sql\postgresql_libpq\PQfreeCancel(input_cancel)
+db.sql\postgresql_libpq\PQfreeCancel(input_cancel)
 ```
 
 <details>
@@ -2834,7 +2834,7 @@ fprintf(stderr, "Done.\n");
 **Форма вызова [`PQfreemem`](../db.lm2#L23326):**
 
 ```lm2
-db\sql\postgresql_libpq\PQfreemem(input_ptr)
+db.sql\postgresql_libpq\PQfreemem(input_ptr)
 ```
 
 <details>
@@ -2874,7 +2874,7 @@ extern int PQfsize ( const PGresult * res , int field_num )
 **Форма вызова [`PQfsize`](../db.lm2#L23125):**
 
 ```lm2
-db\sql\postgresql_libpq\PQfsize(input_res input_field_num)
+db.sql\postgresql_libpq\PQfsize(input_res input_field_num)
 ```
 
 **Реализация C:** [fe-exec.c:3761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3761)
@@ -2905,7 +2905,7 @@ extern Oid PQftable ( const PGresult * res , int field_num )
 **Форма вызова [`PQftable`](../db.lm2#L23096):**
 
 ```lm2
-db\sql\postgresql_libpq\PQftable(input_res input_field_num)
+db.sql\postgresql_libpq\PQftable(input_res input_field_num)
 ```
 
 **Реализация C:** [fe-exec.c:3717](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3717)
@@ -2936,7 +2936,7 @@ extern int PQftablecol ( const PGresult * res , int field_num )
 **Форма вызова [`PQftablecol`](../db.lm2#L23131):**
 
 ```lm2
-db\sql\postgresql_libpq\PQftablecol(input_res input_field_num)
+db.sql\postgresql_libpq\PQftablecol(input_res input_field_num)
 ```
 
 **Реализация C:** [fe-exec.c:3728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3728)
@@ -2967,7 +2967,7 @@ extern Oid PQftype ( const PGresult * res , int field_num )
 **Форма вызова [`PQftype`](../db.lm2#L23102):**
 
 ```lm2
-db\sql\postgresql_libpq\PQftype(input_res input_field_num)
+db.sql\postgresql_libpq\PQftype(input_res input_field_num)
 ```
 
 **Реализация C:** [fe-exec.c:3750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3750)
@@ -2997,7 +2997,7 @@ extern int PQfullProtocolVersion ( const PGconn * conn )
 **Форма вызова [`PQfullProtocolVersion`](../db.lm2#L23713):**
 
 ```lm2
-db\sql\postgresql_libpq\PQfullProtocolVersion(input_conn)
+db.sql\postgresql_libpq\PQfullProtocolVersion(input_conn)
 ```
 
 <a id="worked-capi_020b185303706717"></a>
@@ -3007,7 +3007,7 @@ db\sql\postgresql_libpq\PQfullProtocolVersion(input_conn)
 
 ```lm2
 int:
-    versionCode := db\sql\postgresql_libpq\PQfullProtocolVersion(conn)
+    versionCode := db.sql\postgresql_libpq\PQfullProtocolVersion(conn)
     sameVersion := versionCode = expectedVersion
 ```
 
@@ -3038,7 +3038,7 @@ extern PQauthDataHook_type PQgetAuthDataHook ( void )
 **Форма вызова [`PQgetAuthDataHook`](../db.lm2#L23257):**
 
 ```lm2
-db\sql\postgresql_libpq\PQgetAuthDataHook()
+db.sql\postgresql_libpq\PQgetAuthDataHook()
 ```
 
 **Реализация C:** [fe-auth.c:1591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-auth.c&lang=ru#line-1591)
@@ -3070,7 +3070,7 @@ extern PGcancel * PQgetCancel ( PGconn * conn )
 **Форма вызова [`PQgetCancel`](../db.lm2#L23522):**
 
 ```lm2
-db\sql\postgresql_libpq\PQgetCancel(input_conn)
+db.sql\postgresql_libpq\PQgetCancel(input_conn)
 ```
 
 <details>
@@ -3113,7 +3113,7 @@ extern int PQgetCopyData ( PGconn * conn , char * * buffer , int async )
 **Форма вызова [`PQgetCopyData`](../db.lm2#L22924):**
 
 ```lm2
-db\sql\postgresql_libpq\PQgetCopyData(input_conn input_buffer input_async)
+db.sql\postgresql_libpq\PQgetCopyData(input_conn input_buffer input_async)
 ```
 
 <details>
@@ -3151,7 +3151,7 @@ extern pg_usec_time_t PQgetCurrentTimeUSec ( void )
 **Форма вызова [`PQgetCurrentTimeUSec`](../db.lm2#L23296):**
 
 ```lm2
-db\sql\postgresql_libpq\PQgetCurrentTimeUSec()
+db.sql\postgresql_libpq\PQgetCurrentTimeUSec()
 ```
 
 <details>
@@ -3192,7 +3192,7 @@ extern PGresult * PQgetResult ( PGconn * conn )
 **Форма вызова [`PQgetResult`](../db.lm2#L23553):**
 
 ```lm2
-db\sql\postgresql_libpq\PQgetResult(input_conn)
+db.sql\postgresql_libpq\PQgetResult(input_conn)
 ```
 
 <details>
@@ -3229,7 +3229,7 @@ extern PQsslKeyPassHook_OpenSSL_type PQgetSSLKeyPassHook_OpenSSL ( void )
 **Форма вызова [`PQgetSSLKeyPassHook_OpenSSL`](../db.lm2#L23266):**
 
 ```lm2
-db\sql\postgresql_libpq\PQgetSSLKeyPassHook_OpenSSL()
+db.sql\postgresql_libpq\PQgetSSLKeyPassHook_OpenSSL()
 ```
 
 **Реализация C — варианты исходников:** [fe-secure-openssl.c:1954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure-openssl.c&lang=ru#line-1954) · [fe-secure.c:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=ru#line-485)
@@ -3261,7 +3261,7 @@ extern void * PQgetgssctx ( PGconn * conn )
 **Форма вызова [`PQgetgssctx`](../db.lm2#L23505):**
 
 ```lm2
-db\sql\postgresql_libpq\PQgetgssctx(input_conn)
+db.sql\postgresql_libpq\PQgetgssctx(input_conn)
 ```
 
 **Реализация C — варианты исходников:** [fe-secure-gssapi.c:766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure-gssapi.c&lang=ru#line-766) · [fe-secure.c:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=ru#line-507)
@@ -3295,7 +3295,7 @@ extern int PQgetisnull ( const PGresult * res , int tup_num , int field_num )
 **Форма вызова [`PQgetisnull`](../db.lm2#L23193):**
 
 ```lm2
-db\sql\postgresql_libpq\PQgetisnull(input_res input_tup_num input_field_num)
+db.sql\postgresql_libpq\PQgetisnull(input_res input_tup_num input_field_num)
 ```
 
 **Реализация C:** [fe-exec.c:3932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3932)
@@ -3349,7 +3349,7 @@ printf(" b = (%d bytes) ", blen);
 **Форма вызова [`PQgetlength`](../db.lm2#L23201):**
 
 ```lm2
-db\sql\postgresql_libpq\PQgetlength(input_res input_tup_num input_field_num)
+db.sql\postgresql_libpq\PQgetlength(input_res input_tup_num input_field_num)
 ```
 
 **Реализация C:** [fe-exec.c:3918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3918)
@@ -3383,7 +3383,7 @@ extern int PQgetline ( PGconn * conn , char * buffer , int length )
 **Форма вызова [`PQgetline`](../db.lm2#L22909):**
 
 ```lm2
-db\sql\postgresql_libpq\PQgetline(input_conn input_buffer input_length)
+db.sql\postgresql_libpq\PQgetline(input_conn input_buffer input_length)
 ```
 
 <details>
@@ -3438,7 +3438,7 @@ extern int PQgetlineAsync ( PGconn * conn , char * buffer , int bufsize )
 **Форма вызова [`PQgetlineAsync`](../db.lm2#L22892):**
 
 ```lm2
-db\sql\postgresql_libpq\PQgetlineAsync(input_conn input_buffer input_bufsize)
+db.sql\postgresql_libpq\PQgetlineAsync(input_conn input_buffer input_bufsize)
 ```
 
 <details>
@@ -3481,7 +3481,7 @@ extern void * PQgetssl ( PGconn * conn )
 **Форма вызова [`PQgetssl`](../db.lm2#L23512):**
 
 ```lm2
-db\sql\postgresql_libpq\PQgetssl(input_conn)
+db.sql\postgresql_libpq\PQgetssl(input_conn)
 ```
 
 **Реализация C — варианты исходников:** [fe-secure-openssl.c:1658](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure-openssl.c&lang=ru#line-1658) · [fe-secure.c:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=ru#line-452)
@@ -3535,7 +3535,7 @@ res = PQexec(conn, "CLOSE myportal");
 **Форма вызова [`PQgetvalue`](../db.lm2#L23214):**
 
 ```lm2
-db\sql\postgresql_libpq\PQgetvalue(input_res input_tup_num input_field_num)
+db.sql\postgresql_libpq\PQgetvalue(input_res input_tup_num input_field_num)
 ```
 
 **Реализация C:** [fe-exec.c:3907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3907)
@@ -3567,7 +3567,7 @@ extern int PQgssEncInUse ( PGconn * conn )
 **Форма вызова [`PQgssEncInUse`](../db.lm2#L23446):**
 
 ```lm2
-db\sql\postgresql_libpq\PQgssEncInUse(input_conn)
+db.sql\postgresql_libpq\PQgssEncInUse(input_conn)
 ```
 
 <details>
@@ -3604,7 +3604,7 @@ extern char * PQhost ( const PGconn * conn )
 **Форма вызова [`PQhost`](../db.lm2#L23757):**
 
 ```lm2
-db\sql\postgresql_libpq\PQhost(input_conn)
+db.sql\postgresql_libpq\PQhost(input_conn)
 ```
 
 **Реализация C:** [fe-connect.c:7511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7511)
@@ -3634,7 +3634,7 @@ extern char * PQhostaddr ( const PGconn * conn )
 **Форма вызова [`PQhostaddr`](../db.lm2#L23762):**
 
 ```lm2
-db\sql\postgresql_libpq\PQhostaddr(input_conn)
+db.sql\postgresql_libpq\PQhostaddr(input_conn)
 ```
 
 **Реализация C:** [fe-connect.c:7534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7534)
@@ -3665,7 +3665,7 @@ extern void PQinitOpenSSL ( int do_ssl , int do_crypto )
 **Форма вызова [`PQinitOpenSSL`](../db.lm2#L21871):**
 
 ```lm2
-db\sql\postgresql_libpq\PQinitOpenSSL(input_do_ssl input_do_crypto)
+db.sql\postgresql_libpq\PQinitOpenSSL(input_do_ssl input_do_crypto)
 ```
 
 <details>
@@ -3702,7 +3702,7 @@ extern void PQinitSSL ( int do_init )
 **Форма вызова [`PQinitSSL`](../db.lm2#L21861):**
 
 ```lm2
-db\sql\postgresql_libpq\PQinitSSL(input_do_init)
+db.sql\postgresql_libpq\PQinitSSL(input_do_init)
 ```
 
 <a id="worked-capi_6c1fe25e5e449290"></a>
@@ -3712,7 +3712,7 @@ db\sql\postgresql_libpq\PQinitSSL(input_do_init)
 
 ```lm2
 if: settingsChanged
-    db\sql\postgresql_libpq\PQinitSSL(do_init)
+    db.sql\postgresql_libpq\PQinitSSL(do_init)
     settingsChanged := 0
 ```
 
@@ -3755,7 +3755,7 @@ extern void * PQinstanceData ( const PGconn * conn , PGEventProc proc )
 **Форма вызова [`PQinstanceData`](../db.lm2#L23032):**
 
 ```lm2
-db\sql\postgresql_libpq\PQinstanceData(input_conn input_proc)
+db.sql\postgresql_libpq\PQinstanceData(input_conn input_proc)
 ```
 
 <details>
@@ -3794,7 +3794,7 @@ extern int PQisBusy ( PGconn * conn )
 **Форма вызова [`PQisBusy`](../db.lm2#L23452):**
 
 ```lm2
-db\sql\postgresql_libpq\PQisBusy(input_conn)
+db.sql\postgresql_libpq\PQisBusy(input_conn)
 ```
 
 <details>
@@ -3833,7 +3833,7 @@ extern int PQisnonblocking ( const PGconn * conn )
 **Форма вызова [`PQisnonblocking`](../db.lm2#L23719):**
 
 ```lm2
-db\sql\postgresql_libpq\PQisnonblocking(input_conn)
+db.sql\postgresql_libpq\PQisnonblocking(input_conn)
 ```
 
 **Реализация C:** [fe-exec.c:4014](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4014)
@@ -3863,7 +3863,7 @@ extern int PQisthreadsafe ( void )
 **Форма вызова [`PQisthreadsafe`](../db.lm2#L23281):**
 
 ```lm2
-db\sql\postgresql_libpq\PQisthreadsafe()
+db.sql\postgresql_libpq\PQisthreadsafe()
 ```
 
 **Реализация C:** [fe-exec.c:4023](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4023)
@@ -3893,7 +3893,7 @@ extern int PQlibVersion ( void )
 **Форма вызова [`PQlibVersion`](../db.lm2#L23287):**
 
 ```lm2
-db\sql\postgresql_libpq\PQlibVersion()
+db.sql\postgresql_libpq\PQlibVersion()
 ```
 
 <details>
@@ -3933,7 +3933,7 @@ extern PGresult * PQmakeEmptyPGresult ( PGconn * conn , ExecStatusType status )
 **Форма вызова [`PQmakeEmptyPGresult`](../db.lm2#L22067):**
 
 ```lm2
-db\sql\postgresql_libpq\PQmakeEmptyPGresult(input_conn input_status)
+db.sql\postgresql_libpq\PQmakeEmptyPGresult(input_conn input_status)
 ```
 
 <details>
@@ -3976,7 +3976,7 @@ extern int PQmblen ( const char * s , int encoding )
 **Форма вызова [`PQmblen`](../db.lm2#L21958):**
 
 ```lm2
-db\sql\postgresql_libpq\PQmblen(input_s input_encoding)
+db.sql\postgresql_libpq\PQmblen(input_s input_encoding)
 ```
 
 <details>
@@ -4016,7 +4016,7 @@ extern int PQmblenBounded ( const char * s , int encoding )
 **Форма вызова [`PQmblenBounded`](../db.lm2#L21965):**
 
 ```lm2
-db\sql\postgresql_libpq\PQmblenBounded(input_s input_encoding)
+db.sql\postgresql_libpq\PQmblenBounded(input_s input_encoding)
 ```
 
 <details>
@@ -4073,7 +4073,7 @@ for (i = 0; i < PQntuples(res); i++)
 **Форма вызова [`PQnfields`](../db.lm2#L23823):**
 
 ```lm2
-db\sql\postgresql_libpq\PQnfields(input_res)
+db.sql\postgresql_libpq\PQnfields(input_res)
 ```
 
 **Реализация C:** [fe-exec.c:3520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3520)
@@ -4125,7 +4125,7 @@ while ((notify = PQnotifies(conn)) != NULL)
 **Форма вызова [`PQnotifies`](../db.lm2#L23542):**
 
 ```lm2
-db\sql\postgresql_libpq\PQnotifies(input_conn)
+db.sql\postgresql_libpq\PQnotifies(input_conn)
 ```
 
 <a id="worked-capi_1c54b57dc0028e9e"></a>
@@ -4134,7 +4134,7 @@ db\sql\postgresql_libpq\PQnotifies(input_conn)
 Сохраним адрес, возвращённый `PQnotifies`, и проверим его перед обращением к данным.
 
 ```lm2
-address :@db\sql\postgresql_libpq\PGnotify db\sql\postgresql_libpq\PQnotifies(conn)
+address :@db.sql\postgresql_libpq\PGnotify db.sql\postgresql_libpq\PQnotifies(conn)
 hasAddress :int (address != 0)
 ```
 
@@ -4182,7 +4182,7 @@ extern int PQnparams ( const PGresult * res )
 **Форма вызова [`PQnparams`](../db.lm2#L23829):**
 
 ```lm2
-db\sql\postgresql_libpq\PQnparams(input_res)
+db.sql\postgresql_libpq\PQnparams(input_res)
 ```
 
 **Реализация C:** [fe-exec.c:3946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3946)
@@ -4232,7 +4232,7 @@ PQclear(res);
 **Форма вызова [`PQntuples`](../db.lm2#L23834):**
 
 ```lm2
-db\sql\postgresql_libpq\PQntuples(input_res)
+db.sql\postgresql_libpq\PQntuples(input_res)
 ```
 
 **Реализация C:** [fe-exec.c:3512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3512)
@@ -4264,7 +4264,7 @@ extern char * PQoidStatus ( const PGresult * res )
 **Форма вызова [`PQoidStatus`](../db.lm2#L23844):**
 
 ```lm2
-db\sql\postgresql_libpq\PQoidStatus(input_res)
+db.sql\postgresql_libpq\PQoidStatus(input_res)
 ```
 
 <details>
@@ -4303,7 +4303,7 @@ extern Oid PQoidValue ( const PGresult * res )
 **Форма вызова [`PQoidValue`](../db.lm2#L23809):**
 
 ```lm2
-db\sql\postgresql_libpq\PQoidValue(input_res)
+db.sql\postgresql_libpq\PQoidValue(input_res)
 ```
 
 <details>
@@ -4340,7 +4340,7 @@ extern char * PQoptions ( const PGconn * conn )
 **Форма вызова [`PQoptions`](../db.lm2#L23767):**
 
 ```lm2
-db\sql\postgresql_libpq\PQoptions(input_conn)
+db.sql\postgresql_libpq\PQoptions(input_conn)
 ```
 
 **Реализация C:** [fe-connect.c:7573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7573)
@@ -4371,7 +4371,7 @@ extern const char * PQparameterStatus ( const PGconn * conn , const char * param
 **Форма вызова [`PQparameterStatus`](../db.lm2#L23044):**
 
 ```lm2
-db\sql\postgresql_libpq\PQparameterStatus(input_conn input_paramName)
+db.sql\postgresql_libpq\PQparameterStatus(input_conn input_paramName)
 ```
 
 **Реализация C:** [fe-connect.c:7599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7599)
@@ -4404,7 +4404,7 @@ extern Oid PQparamtype ( const PGresult * res , int param_num )
 **Форма вызова [`PQparamtype`](../db.lm2#L23166):**
 
 ```lm2
-db\sql\postgresql_libpq\PQparamtype(input_res input_param_num)
+db.sql\postgresql_libpq\PQparamtype(input_res input_param_num)
 ```
 
 **Реализация C:** [fe-exec.c:3957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3957)
@@ -4434,7 +4434,7 @@ extern char * PQpass ( const PGconn * conn )
 **Форма вызова [`PQpass`](../db.lm2#L23772):**
 
 ```lm2
-db\sql\postgresql_libpq\PQpass(input_conn)
+db.sql\postgresql_libpq\PQpass(input_conn)
 ```
 
 **Реализация C:** [fe-connect.c:7494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7494)
@@ -4466,7 +4466,7 @@ extern PGPing PQping ( const char * conninfo )
 **Форма вызова [`PQping`](../db.lm2#L21796):**
 
 ```lm2
-db\sql\postgresql_libpq\PQping(input_conninfo)
+db.sql\postgresql_libpq\PQping(input_conninfo)
 ```
 
 <details>
@@ -4507,7 +4507,7 @@ extern PGPing PQpingParams ( const char * const * keywords , const char * const 
 **Форма вызова [`PQpingParams`](../db.lm2#L21917):**
 
 ```lm2
-db\sql\postgresql_libpq\PQpingParams(input_keywords input_values input_expand_dbname)
+db.sql\postgresql_libpq\PQpingParams(input_keywords input_values input_expand_dbname)
 ```
 
 <details>
@@ -4544,7 +4544,7 @@ extern PGpipelineStatus PQpipelineStatus ( const PGconn * conn )
 **Форма вызова [`PQpipelineStatus`](../db.lm2#L23679):**
 
 ```lm2
-db\sql\postgresql_libpq\PQpipelineStatus(input_conn)
+db.sql\postgresql_libpq\PQpipelineStatus(input_conn)
 ```
 
 **Реализация C:** [fe-connect.c:7688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7688)
@@ -4576,7 +4576,7 @@ extern int PQpipelineSync ( PGconn * conn )
 **Форма вызова [`PQpipelineSync`](../db.lm2#L23458):**
 
 ```lm2
-db\sql\postgresql_libpq\PQpipelineSync(input_conn)
+db.sql\postgresql_libpq\PQpipelineSync(input_conn)
 ```
 
 **Реализация C:** [fe-exec.c:3303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3303)
@@ -4606,7 +4606,7 @@ extern char * PQport ( const PGconn * conn )
 **Форма вызова [`PQport`](../db.lm2#L23777):**
 
 ```lm2
-db\sql\postgresql_libpq\PQport(input_conn)
+db.sql\postgresql_libpq\PQport(input_conn)
 ```
 
 **Реализация C:** [fe-connect.c:7547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7547)
@@ -4642,7 +4642,7 @@ extern PGresult * PQprepare ( PGconn * conn , const char * stmtName , const char
 **Форма вызова [`PQprepare`](../db.lm2#L22467):**
 
 ```lm2
-db\sql\postgresql_libpq\PQprepare(input_conn input_stmtName input_query input_nParams input_paramTypes)
+db.sql\postgresql_libpq\PQprepare(input_conn input_stmtName input_query input_nParams input_paramTypes)
 ```
 
 <details>
@@ -4683,7 +4683,7 @@ extern void PQprint ( FILE * fout , const PGresult * res , const PQprintOpt * po
 **Форма вызова [`PQprint`](../db.lm2#L22039):**
 
 ```lm2
-db\sql\postgresql_libpq\PQprint(input_fout input_res input_po)
+db.sql\postgresql_libpq\PQprint(input_fout input_res input_po)
 ```
 
 <details>
@@ -4728,7 +4728,7 @@ extern void PQprintTuples ( const PGresult * res , FILE * fout , int PrintAttNam
 **Форма вызова [`PQprintTuples`](../db.lm2#L23248):**
 
 ```lm2
-db\sql\postgresql_libpq\PQprintTuples(input_res input_fout input_PrintAttNames input_TerseOutput input_colWidth)
+db.sql\postgresql_libpq\PQprintTuples(input_res input_fout input_PrintAttNames input_TerseOutput input_colWidth)
 ```
 
 **Реализация C:** [fe-print.c:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-print.c&lang=ru#line-702)
@@ -4758,7 +4758,7 @@ extern int PQprotocolVersion ( const PGconn * conn )
 **Форма вызова [`PQprotocolVersion`](../db.lm2#L23724):**
 
 ```lm2
-db\sql\postgresql_libpq\PQprotocolVersion(input_conn)
+db.sql\postgresql_libpq\PQprotocolVersion(input_conn)
 ```
 
 **Реализация C:** [fe-connect.c:7614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7614)
@@ -4792,7 +4792,7 @@ extern int PQputCopyData ( PGconn * conn , const char * buffer , int nbytes )
 **Форма вызова [`PQputCopyData`](../db.lm2#L22482):**
 
 ```lm2
-db\sql\postgresql_libpq\PQputCopyData(input_conn input_buffer input_nbytes)
+db.sql\postgresql_libpq\PQputCopyData(input_conn input_buffer input_nbytes)
 ```
 
 <details>
@@ -4834,7 +4834,7 @@ extern int PQputCopyEnd ( PGconn * conn , const char * errormsg )
 **Форма вызова [`PQputCopyEnd`](../db.lm2#L22244):**
 
 ```lm2
-db\sql\postgresql_libpq\PQputCopyEnd(input_conn input_errormsg)
+db.sql\postgresql_libpq\PQputCopyEnd(input_conn input_errormsg)
 ```
 
 <details>
@@ -4876,7 +4876,7 @@ extern int PQputline ( PGconn * conn , const char * string )
 **Форма вызова [`PQputline`](../db.lm2#L22374):**
 
 ```lm2
-db\sql\postgresql_libpq\PQputline(input_conn input_string)
+db.sql\postgresql_libpq\PQputline(input_conn input_string)
 ```
 
 <details>
@@ -4917,7 +4917,7 @@ extern int PQputnbytes ( PGconn * conn , const char * buffer , int nbytes )
 **Форма вызова [`PQputnbytes`](../db.lm2#L22490):**
 
 ```lm2
-db\sql\postgresql_libpq\PQputnbytes(input_conn input_buffer input_nbytes)
+db.sql\postgresql_libpq\PQputnbytes(input_conn input_buffer input_nbytes)
 ```
 
 **Реализация C:** [fe-exec.c:2945](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2945)
@@ -4952,7 +4952,7 @@ extern int PQregisterEventProc ( PGconn * conn , PGEventProc proc , const char *
 **Форма вызова [`PQregisterEventProc`](../db.lm2#L22152):**
 
 ```lm2
-db\sql\postgresql_libpq\PQregisterEventProc(input_conn input_proc input_name input_passThrough)
+db.sql\postgresql_libpq\PQregisterEventProc(input_conn input_proc input_name input_passThrough)
 ```
 
 <details>
@@ -4998,7 +4998,7 @@ extern pgthreadlock_t PQregisterThreadLock ( pgthreadlock_t newhandler )
 **Форма вызова [`PQregisterThreadLock`](../db.lm2#L23316):**
 
 ```lm2
-db\sql\postgresql_libpq\PQregisterThreadLock(input_newhandler)
+db.sql\postgresql_libpq\PQregisterThreadLock(input_newhandler)
 ```
 
 **Реализация C:** [fe-connect.c:8302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-8302)
@@ -5030,7 +5030,7 @@ extern int PQrequestCancel ( PGconn * conn )
 **Форма вызова [`PQrequestCancel`](../db.lm2#L23464):**
 
 ```lm2
-db\sql\postgresql_libpq\PQrequestCancel(input_conn)
+db.sql\postgresql_libpq\PQrequestCancel(input_conn)
 ```
 
 <details>
@@ -5073,7 +5073,7 @@ extern char * PQresStatus ( ExecStatusType status )
 **Форма вызова [`PQresStatus`](../db.lm2#L21764):**
 
 ```lm2
-db\sql\postgresql_libpq\PQresStatus(input_status)
+db.sql\postgresql_libpq\PQresStatus(input_status)
 ```
 
 **Реализация C:** [fe-exec.c:3450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3450)
@@ -5103,7 +5103,7 @@ extern void PQreset ( PGconn * conn )
 **Форма вызова [`PQreset`](../db.lm2#L23578):**
 
 ```lm2
-db\sql\postgresql_libpq\PQreset(input_conn)
+db.sql\postgresql_libpq\PQreset(input_conn)
 ```
 
 <details>
@@ -5142,7 +5142,7 @@ extern PostgresPollingStatusType PQresetPoll ( PGconn * conn )
 **Форма вызова [`PQresetPoll`](../db.lm2#L23395):**
 
 ```lm2
-db\sql\postgresql_libpq\PQresetPoll(input_conn)
+db.sql\postgresql_libpq\PQresetPoll(input_conn)
 ```
 
 **Реализация C:** [fe-connect.c:5373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-5373)
@@ -5174,7 +5174,7 @@ extern int PQresetStart ( PGconn * conn )
 **Форма вызова [`PQresetStart`](../db.lm2#L23470):**
 
 ```lm2
-db\sql\postgresql_libpq\PQresetStart(input_conn)
+db.sql\postgresql_libpq\PQresetStart(input_conn)
 ```
 
 <details>
@@ -5215,7 +5215,7 @@ extern void * PQresultAlloc ( PGresult * res , size_t nBytes )
 **Форма вызова [`PQresultAlloc`](../db.lm2#L22988):**
 
 ```lm2
-db\sql\postgresql_libpq\PQresultAlloc(input_res input_nBytes)
+db.sql\postgresql_libpq\PQresultAlloc(input_res input_nBytes)
 ```
 
 <details>
@@ -5253,7 +5253,7 @@ extern char * PQresultErrorField ( const PGresult * res , int fieldcode )
 **Форма вызова [`PQresultErrorField`](../db.lm2#L23154):**
 
 ```lm2
-db\sql\postgresql_libpq\PQresultErrorField(input_res input_fieldcode)
+db.sql\postgresql_libpq\PQresultErrorField(input_res input_fieldcode)
 ```
 
 **Реализация C:** [fe-exec.c:3497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3497)
@@ -5283,7 +5283,7 @@ extern char * PQresultErrorMessage ( const PGresult * res )
 **Форма вызова [`PQresultErrorMessage`](../db.lm2#L23849):**
 
 ```lm2
-db\sql\postgresql_libpq\PQresultErrorMessage(input_res)
+db.sql\postgresql_libpq\PQresultErrorMessage(input_res)
 ```
 
 **Реализация C:** [fe-exec.c:3458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3458)
@@ -5316,7 +5316,7 @@ extern void * PQresultInstanceData ( const PGresult * result , PGEventProc proc 
 **Форма вызова [`PQresultInstanceData`](../db.lm2#L23057):**
 
 ```lm2
-db\sql\postgresql_libpq\PQresultInstanceData(input_result input_proc)
+db.sql\postgresql_libpq\PQresultInstanceData(input_result input_proc)
 ```
 
 <details>
@@ -5355,7 +5355,7 @@ extern size_t PQresultMemorySize ( const PGresult * res )
 **Форма вызова [`PQresultMemorySize`](../db.lm2#L23859):**
 
 ```lm2
-db\sql\postgresql_libpq\PQresultMemorySize(input_res)
+db.sql\postgresql_libpq\PQresultMemorySize(input_res)
 ```
 
 <a id="worked-capi_0c74532658c20014"></a>
@@ -5364,7 +5364,7 @@ db\sql\postgresql_libpq\PQresultMemorySize(input_res)
 Сравним результат `PQresultMemorySize` с порогом 16, включая саму границу.
 
 ```lm2
-measured :size_t db\sql\postgresql_libpq\PQresultMemorySize(res)
+measured :size_t db.sql\postgresql_libpq\PQresultMemorySize(res)
 atLeast16 :int (measured >= 16)
 ```
 
@@ -5401,7 +5401,7 @@ extern int PQresultSetInstanceData ( PGresult * result , PGEventProc proc , void
 **Форма вызова [`PQresultSetInstanceData`](../db.lm2#L22939):**
 
 ```lm2
-db\sql\postgresql_libpq\PQresultSetInstanceData(input_result input_proc input_data)
+db.sql\postgresql_libpq\PQresultSetInstanceData(input_result input_proc input_data)
 ```
 
 <details>
@@ -5461,7 +5461,7 @@ if (PQresultStatus(res) != PGRES_TUPLES_OK)
 **Форма вызова [`PQresultStatus`](../db.lm2#L23799):**
 
 ```lm2
-db\sql\postgresql_libpq\PQresultStatus(input_res)
+db.sql\postgresql_libpq\PQresultStatus(input_res)
 ```
 
 <details>
@@ -5500,7 +5500,7 @@ extern char * PQresultVerboseErrorMessage ( const PGresult * res , PGVerbosity v
 **Форма вызова [`PQresultVerboseErrorMessage`](../db.lm2#L23071):**
 
 ```lm2
-db\sql\postgresql_libpq\PQresultVerboseErrorMessage(input_res input_verbosity input_show_context)
+db.sql\postgresql_libpq\PQresultVerboseErrorMessage(input_res input_verbosity input_show_context)
 ```
 
 **Реализация C:** [fe-exec.c:3466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3466)
@@ -5533,7 +5533,7 @@ extern int PQsendClosePortal ( PGconn * conn , const char * portal )
 **Форма вызова [`PQsendClosePortal`](../db.lm2#L22269):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsendClosePortal(input_conn input_portal)
+db.sql\postgresql_libpq\PQsendClosePortal(input_conn input_portal)
 ```
 
 <a id="worked-capi_1574e6bb85dda079"></a>
@@ -5543,7 +5543,7 @@ db\sql\postgresql_libpq\PQsendClosePortal(input_conn input_portal)
 
 ```lm2
 int:
-    observed := db\sql\postgresql_libpq\PQsendClosePortal(conn portal)
+    observed := db.sql\postgresql_libpq\PQsendClosePortal(conn portal)
     matches := observed = expected
 ```
 
@@ -5579,7 +5579,7 @@ extern int PQsendClosePrepared ( PGconn * conn , const char * stmt )
 **Форма вызова [`PQsendClosePrepared`](../db.lm2#L22335):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsendClosePrepared(input_conn input_stmt)
+db.sql\postgresql_libpq\PQsendClosePrepared(input_conn input_stmt)
 ```
 
 **Реализация C:** [fe-exec.c:2573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2573)
@@ -5612,7 +5612,7 @@ extern int PQsendDescribePortal ( PGconn * conn , const char * portal )
 **Форма вызова [`PQsendDescribePortal`](../db.lm2#L22277):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsendDescribePortal(input_conn input_portal)
+db.sql\postgresql_libpq\PQsendDescribePortal(input_conn input_portal)
 ```
 
 <a id="worked-capi_5769a7bbf6a50c23"></a>
@@ -5622,7 +5622,7 @@ db\sql\postgresql_libpq\PQsendDescribePortal(input_conn input_portal)
 
 ```lm2
 int:
-    observed := db\sql\postgresql_libpq\PQsendDescribePortal(conn portal)
+    observed := db.sql\postgresql_libpq\PQsendDescribePortal(conn portal)
     matches := observed = expected
 ```
 
@@ -5658,7 +5658,7 @@ extern int PQsendDescribePrepared ( PGconn * conn , const char * stmt )
 **Форма вызова [`PQsendDescribePrepared`](../db.lm2#L22343):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsendDescribePrepared(input_conn input_stmt)
+db.sql\postgresql_libpq\PQsendDescribePrepared(input_conn input_stmt)
 ```
 
 **Реализация C:** [fe-exec.c:2508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2508)
@@ -5690,7 +5690,7 @@ extern int PQsendFlushRequest ( PGconn * conn )
 **Форма вызова [`PQsendFlushRequest`](../db.lm2#L23477):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsendFlushRequest(input_conn)
+db.sql\postgresql_libpq\PQsendFlushRequest(input_conn)
 ```
 
 **Реализация C:** [fe-exec.c:3402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3402)
@@ -5722,7 +5722,7 @@ extern int PQsendPipelineSync ( PGconn * conn )
 **Форма вызова [`PQsendPipelineSync`](../db.lm2#L23483):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsendPipelineSync(input_conn)
+db.sql\postgresql_libpq\PQsendPipelineSync(input_conn)
 ```
 
 **Реализация C:** [fe-exec.c:3313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3313)
@@ -5758,7 +5758,7 @@ extern int PQsendPrepare ( PGconn * conn , const char * stmtName , const char * 
 **Форма вызова [`PQsendPrepare`](../db.lm2#L22449):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsendPrepare(input_conn input_stmtName input_query input_nParams input_paramTypes)
+db.sql\postgresql_libpq\PQsendPrepare(input_conn input_stmtName input_query input_nParams input_paramTypes)
 ```
 
 **Реализация C:** [fe-exec.c:1553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-1553)
@@ -5793,7 +5793,7 @@ PQsendQueryContinue — это неэкспортируемая версия, к
 **Форма вызова [`PQsendQuery`](../db.lm2#L22310):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsendQuery(input_conn input_query)
+db.sql\postgresql_libpq\PQsendQuery(input_conn input_query)
 ```
 
 <a id="worked-capi_21d3c3e6b8fb80da"></a>
@@ -5803,7 +5803,7 @@ db\sql\postgresql_libpq\PQsendQuery(input_conn input_query)
 
 ```lm2
 int:
-    observed := db\sql\postgresql_libpq\PQsendQuery(conn query)
+    observed := db.sql\postgresql_libpq\PQsendQuery(conn query)
     matches := observed = expected
 ```
 
@@ -5852,7 +5852,7 @@ extern int PQsendQueryParams ( PGconn * conn , const char * command , int nParam
 **Форма вызова [`PQsendQueryParams`](../db.lm2#L22566):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsendQueryParams(input_conn input_command input_nParams input_paramTypes input_paramValues input_paramLengths input_paramFormats input_resultFormat)
+db.sql\postgresql_libpq\PQsendQueryParams(input_conn input_command input_nParams input_paramTypes input_paramValues input_paramLengths input_paramFormats input_resultFormat)
 ```
 
 **Реализация C:** [fe-exec.c:1509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-1509)
@@ -5890,7 +5890,7 @@ extern int PQsendQueryPrepared ( PGconn * conn , const char * stmtName , int nPa
 **Форма вызова [`PQsendQueryPrepared`](../db.lm2#L22515):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsendQueryPrepared(input_conn input_stmtName input_nParams input_paramValues input_paramLengths input_paramFormats input_resultFormat)
+db.sql\postgresql_libpq\PQsendQueryPrepared(input_conn input_stmtName input_nParams input_paramValues input_paramLengths input_paramFormats input_resultFormat)
 ```
 
 **Реализация C:** [fe-exec.c:1650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-1650)
@@ -5920,7 +5920,7 @@ extern int PQserverVersion ( const PGconn * conn )
 **Форма вызова [`PQserverVersion`](../db.lm2#L23729):**
 
 ```lm2
-db\sql\postgresql_libpq\PQserverVersion(input_conn)
+db.sql\postgresql_libpq\PQserverVersion(input_conn)
 ```
 
 **Реализация C:** [fe-connect.c:7634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7634)
@@ -5948,7 +5948,7 @@ extern void PQsetAuthDataHook ( PQauthDataHook_type hook )
 **Форма вызова [`PQsetAuthDataHook`](../db.lm2#L21774):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsetAuthDataHook(input_hook)
+db.sql\postgresql_libpq\PQsetAuthDataHook(input_hook)
 ```
 
 **Реализация C:** [fe-auth.c:1597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-auth.c&lang=ru#line-1597)
@@ -5981,7 +5981,7 @@ extern int PQsetChunkedRowsMode ( PGconn * conn , int chunkSize )
 **Форма вызова [`PQsetChunkedRowsMode`](../db.lm2#L22654):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsetChunkedRowsMode(input_conn input_chunkSize)
+db.sql\postgresql_libpq\PQsetChunkedRowsMode(input_conn input_chunkSize)
 ```
 
 **Реализация C:** [fe-exec.c:1982](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-1982)
@@ -6012,7 +6012,7 @@ extern int PQsetClientEncoding ( PGconn * conn , const char * encoding )
 **Форма вызова [`PQsetClientEncoding`](../db.lm2#L22232):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsetClientEncoding(input_conn input_encoding)
+db.sql\postgresql_libpq\PQsetClientEncoding(input_conn input_encoding)
 ```
 
 **Реализация C:** [fe-connect.c:7742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7742)
@@ -6045,7 +6045,7 @@ extern PGContextVisibility PQsetErrorContextVisibility ( PGconn * conn , PGConte
 **Форма вызова [`PQsetErrorContextVisibility`](../db.lm2#L22135):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsetErrorContextVisibility(input_conn input_show_context)
+db.sql\postgresql_libpq\PQsetErrorContextVisibility(input_conn input_show_context)
 ```
 
 **Реализация C:** [fe-connect.c:7796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7796)
@@ -6078,7 +6078,7 @@ extern PGVerbosity PQsetErrorVerbosity ( PGconn * conn , PGVerbosity verbosity )
 **Форма вызова [`PQsetErrorVerbosity`](../db.lm2#L22180):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsetErrorVerbosity(input_conn input_verbosity)
+db.sql\postgresql_libpq\PQsetErrorVerbosity(input_conn input_verbosity)
 ```
 
 **Реализация C:** [fe-connect.c:7784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7784)
@@ -6112,7 +6112,7 @@ extern int PQsetInstanceData ( PGconn * conn , PGEventProc proc , void * data )
 **Форма вызова [`PQsetInstanceData`](../db.lm2#L22167):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsetInstanceData(input_conn input_proc input_data)
+db.sql\postgresql_libpq\PQsetInstanceData(input_conn input_proc input_data)
 ```
 
 <details>
@@ -6152,7 +6152,7 @@ extern PQnoticeProcessor PQsetNoticeProcessor ( PGconn * conn , PQnoticeProcesso
 **Форма вызова [`PQsetNoticeProcessor`](../db.lm2#L22194):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsetNoticeProcessor(input_conn input_proc input_arg)
+db.sql\postgresql_libpq\PQsetNoticeProcessor(input_conn input_proc input_arg)
 ```
 
 **Реализация C:** [fe-connect.c:7825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7825)
@@ -6186,7 +6186,7 @@ extern PQnoticeReceiver PQsetNoticeReceiver ( PGconn * conn , PQnoticeReceiver p
 **Форма вызова [`PQsetNoticeReceiver`](../db.lm2#L22209):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsetNoticeReceiver(input_conn input_proc input_arg)
+db.sql\postgresql_libpq\PQsetNoticeReceiver(input_conn input_proc input_arg)
 ```
 
 **Реализация C:** [fe-connect.c:7808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7808)
@@ -6220,7 +6220,7 @@ extern int PQsetResultAttrs ( PGresult * res , int numAttributes , PGresAttDesc 
 **Форма вызова [`PQsetResultAttrs`](../db.lm2#L22975):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsetResultAttrs(input_res input_numAttributes input_attDescs)
+db.sql\postgresql_libpq\PQsetResultAttrs(input_res input_numAttributes input_attDescs)
 ```
 
 <details>
@@ -6255,7 +6255,7 @@ extern void PQsetSSLKeyPassHook_OpenSSL ( PQsslKeyPassHook_OpenSSL_type hook )
 **Форма вызова [`PQsetSSLKeyPassHook_OpenSSL`](../db.lm2#L21784):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsetSSLKeyPassHook_OpenSSL(input_hook)
+db.sql\postgresql_libpq\PQsetSSLKeyPassHook_OpenSSL(input_hook)
 ```
 
 **Реализация C — варианты исходников:** [fe-secure-openssl.c:1960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure-openssl.c&lang=ru#line-1960) · [fe-secure.c:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=ru#line-491)
@@ -6287,7 +6287,7 @@ extern int PQsetSingleRowMode ( PGconn * conn )
 **Форма вызова [`PQsetSingleRowMode`](../db.lm2#L23489):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsetSingleRowMode(input_conn)
+db.sql\postgresql_libpq\PQsetSingleRowMode(input_conn)
 ```
 
 **Реализация C:** [fe-exec.c:1965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-1965)
@@ -6318,7 +6318,7 @@ extern void PQsetTraceFlags ( PGconn * conn , int flags )
 **Форма вызова [`PQsetTraceFlags`](../db.lm2#L22697):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsetTraceFlags(input_conn input_flags)
+db.sql\postgresql_libpq\PQsetTraceFlags(input_conn input_flags)
 ```
 
 <details>
@@ -6363,7 +6363,7 @@ extern PGconn * PQsetdbLogin ( const char * pghost , const char * pgport , const
 **Форма вызова [`PQsetdbLogin`](../db.lm2#L21851):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsetdbLogin(input_pghost input_pgport input_pgoptions input_pgtty input_dbName input_login input_pwd)
+db.sql\postgresql_libpq\PQsetdbLogin(input_pghost input_pgport input_pgoptions input_pgtty input_dbName input_login input_pwd)
 ```
 
 <details>
@@ -6408,7 +6408,7 @@ extern int PQsetnonblocking ( PGconn * conn , int arg )
 **Форма вызова [`PQsetnonblocking`](../db.lm2#L22642):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsetnonblocking(input_conn input_arg)
+db.sql\postgresql_libpq\PQsetnonblocking(input_conn input_arg)
 ```
 
 <details>
@@ -6453,7 +6453,7 @@ extern int PQsetvalue ( PGresult * res , int tup_num , int field_num , char * va
 **Форма вызова [`PQsetvalue`](../db.lm2#L22959):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsetvalue(input_res input_tup_num input_field_num input_value input_len)
+db.sql\postgresql_libpq\PQsetvalue(input_res input_tup_num input_field_num input_value input_len)
 ```
 
 **Реализация C:** [fe-exec.c:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-453)
@@ -6505,7 +6505,7 @@ FD_SET(sock, &input_mask);
 **Форма вызова [`PQsocket`](../db.lm2#L23737):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsocket(input_conn)
+db.sql\postgresql_libpq\PQsocket(input_conn)
 ```
 
 **Реализация C:** [fe-connect.c:7670](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7670)
@@ -6540,7 +6540,7 @@ extern int PQsocketPoll ( int sock , int forRead , int forWrite , pg_usec_time_t
 **Форма вызова [`PQsocketPoll`](../db.lm2#L22024):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsocketPoll(input_sock input_forRead input_forWrite input_end_time)
+db.sql\postgresql_libpq\PQsocketPoll(input_sock input_forRead input_forWrite input_end_time)
 ```
 
 <details>
@@ -6582,7 +6582,7 @@ extern const char * PQsslAttribute ( PGconn * conn , const char * attribute_name
 **Форма вызова [`PQsslAttribute`](../db.lm2#L22221):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsslAttribute(input_conn input_attribute_name)
+db.sql\postgresql_libpq\PQsslAttribute(input_conn input_attribute_name)
 ```
 
 **Реализация C — варианты исходников:** [fe-secure-openssl.c:1703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure-openssl.c&lang=ru#line-1703) · [fe-secure.c:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=ru#line-464)
@@ -6612,7 +6612,7 @@ extern const char * const * PQsslAttributeNames ( PGconn * conn )
 **Форма вызова [`PQsslAttributeNames`](../db.lm2#L23404):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsslAttributeNames(input_conn)
+db.sql\postgresql_libpq\PQsslAttributeNames(input_conn)
 ```
 
 **Реализация C — варианты исходников:** [fe-secure-openssl.c:1676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure-openssl.c&lang=ru#line-1676) · [fe-secure.c:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=ru#line-470)
@@ -6644,7 +6644,7 @@ extern int PQsslInUse ( PGconn * conn )
 **Форма вызова [`PQsslInUse`](../db.lm2#L23495):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsslInUse(input_conn)
+db.sql\postgresql_libpq\PQsslInUse(input_conn)
 ```
 
 **Реализация C:** [fe-secure.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=ru#line-103)
@@ -6675,7 +6675,7 @@ extern void * PQsslStruct ( PGconn * conn , const char * struct_name )
 **Форма вызова [`PQsslStruct`](../db.lm2#L22385):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsslStruct(input_conn input_struct_name)
+db.sql\postgresql_libpq\PQsslStruct(input_conn input_struct_name)
 ```
 
 **Реализация C — варианты исходников:** [fe-secure-openssl.c:1666](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure-openssl.c&lang=ru#line-1666) · [fe-secure.c:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=ru#line-458)
@@ -6725,7 +6725,7 @@ res = PQexec(conn,
 **Форма вызова [`PQstatus`](../db.lm2#L23661):**
 
 ```lm2
-db\sql\postgresql_libpq\PQstatus(input_conn)
+db.sql\postgresql_libpq\PQstatus(input_conn)
 ```
 
 **Реализация C:** [fe-connect.c:7581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7581)
@@ -6756,7 +6756,7 @@ extern void PQtrace ( PGconn * conn , FILE * debug_port )
 **Форма вызова [`PQtrace`](../db.lm2#L22840):**
 
 ```lm2
-db\sql\postgresql_libpq\PQtrace(input_conn input_debug_port)
+db.sql\postgresql_libpq\PQtrace(input_conn input_debug_port)
 ```
 
 <details>
@@ -6793,7 +6793,7 @@ extern PGTransactionStatusType PQtransactionStatus ( const PGconn * conn )
 **Форма вызова [`PQtransactionStatus`](../db.lm2#L23670):**
 
 ```lm2
-db\sql\postgresql_libpq\PQtransactionStatus(input_conn)
+db.sql\postgresql_libpq\PQtransactionStatus(input_conn)
 ```
 
 **Реализация C:** [fe-connect.c:7589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7589)
@@ -6825,7 +6825,7 @@ extern char * PQtty ( const PGconn * conn )
 **Форма вызова [`PQtty`](../db.lm2#L23783):**
 
 ```lm2
-db\sql\postgresql_libpq\PQtty(input_conn)
+db.sql\postgresql_libpq\PQtty(input_conn)
 ```
 
 **Реализация C:** [fe-connect.c:7565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7565)
@@ -6858,7 +6858,7 @@ extern unsigned char * PQunescapeBytea ( const unsigned char * strtext , size_t 
 **Форма вызова [`PQunescapeBytea`](../db.lm2#L21994):**
 
 ```lm2
-db\sql\postgresql_libpq\PQunescapeBytea(input_strtext input_retbuflen)
+db.sql\postgresql_libpq\PQunescapeBytea(input_strtext input_retbuflen)
 ```
 
 <details>
@@ -6896,7 +6896,7 @@ extern void PQuntrace ( PGconn * conn )
 **Форма вызова [`PQuntrace`](../db.lm2#L23584):**
 
 ```lm2
-db\sql\postgresql_libpq\PQuntrace(input_conn)
+db.sql\postgresql_libpq\PQuntrace(input_conn)
 ```
 
 **Реализация C:** [fe-trace.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-trace.c&lang=ru#line-49)
@@ -6926,7 +6926,7 @@ extern char * PQuser ( const PGconn * conn )
 **Форма вызова [`PQuser`](../db.lm2#L23788):**
 
 ```lm2
-db\sql\postgresql_libpq\PQuser(input_conn)
+db.sql\postgresql_libpq\PQuser(input_conn)
 ```
 
 **Реализация C:** [fe-connect.c:7486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7486)
@@ -6959,7 +6959,7 @@ extern int lo_close ( PGconn * conn , int fd )
 **Форма вызова [`lo_close`](../db.lm2#L22666):**
 
 ```lm2
-db\sql\postgresql_libpq\lo_close(input_conn input_fd)
+db.sql\postgresql_libpq\lo_close(input_conn input_fd)
 ```
 
 <details>
@@ -6999,7 +6999,7 @@ extern Oid lo_creat ( PGconn * conn , int mode )
 **Форма вызова [`lo_creat`](../db.lm2#L22709):**
 
 ```lm2
-db\sql\postgresql_libpq\lo_creat(input_conn input_mode)
+db.sql\postgresql_libpq\lo_creat(input_conn input_mode)
 ```
 
 <details>
@@ -7039,7 +7039,7 @@ extern Oid lo_create ( PGconn * conn , Oid lobjId )
 **Форма вызова [`lo_create`](../db.lm2#L22080):**
 
 ```lm2
-db\sql\postgresql_libpq\lo_create(input_conn input_lobjId)
+db.sql\postgresql_libpq\lo_create(input_conn input_lobjId)
 ```
 
 <details>
@@ -7080,7 +7080,7 @@ extern int lo_export ( PGconn * conn , Oid lobjId , const char * filename )
 **Форма вызова [`lo_export`](../db.lm2#L22107):**
 
 ```lm2
-db\sql\postgresql_libpq\lo_export(input_conn input_lobjId input_filename)
+db.sql\postgresql_libpq\lo_export(input_conn input_lobjId input_filename)
 ```
 
 **Реализация C:** [fe-lobj.c:748](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-748)
@@ -7113,7 +7113,7 @@ extern Oid lo_import ( PGconn * conn , const char * filename )
 **Форма вызова [`lo_import`](../db.lm2#L22256):**
 
 ```lm2
-db\sql\postgresql_libpq\lo_import(input_conn input_filename)
+db.sql\postgresql_libpq\lo_import(input_conn input_filename)
 ```
 
 <details>
@@ -7154,7 +7154,7 @@ extern Oid lo_import_with_oid ( PGconn * conn , const char * filename , Oid lobj
 **Форма вызова [`lo_import_with_oid`](../db.lm2#L22400):**
 
 ```lm2
-db\sql\postgresql_libpq\lo_import_with_oid(input_conn input_filename input_lobjId)
+db.sql\postgresql_libpq\lo_import_with_oid(input_conn input_filename input_lobjId)
 ```
 
 <details>
@@ -7196,7 +7196,7 @@ extern int lo_lseek ( PGconn * conn , int fd , int offset , int whence )
 **Форма вызова [`lo_lseek`](../db.lm2#L22773):**
 
 ```lm2
-db\sql\postgresql_libpq\lo_lseek(input_conn input_fd input_offset input_whence)
+db.sql\postgresql_libpq\lo_lseek(input_conn input_fd input_offset input_whence)
 ```
 
 **Реализация C:** [fe-lobj.c:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-344)
@@ -7231,7 +7231,7 @@ extern int64_t lo_lseek64 ( PGconn * conn , int fd , int64_t offset , int whence
 **Форма вызова [`lo_lseek64`](../db.lm2#L22758):**
 
 ```lm2
-db\sql\postgresql_libpq\lo_lseek64(input_conn input_fd input_offset input_whence)
+db.sql\postgresql_libpq\lo_lseek64(input_conn input_fd input_offset input_whence)
 ```
 
 **Реализация C:** [fe-lobj.c:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-385)
@@ -7265,7 +7265,7 @@ extern int lo_open ( PGconn * conn , Oid lobjId , int mode )
 **Форма вызова [`lo_open`](../db.lm2#L22122):**
 
 ```lm2
-db\sql\postgresql_libpq\lo_open(input_conn input_lobjId input_mode)
+db.sql\postgresql_libpq\lo_open(input_conn input_lobjId input_mode)
 ```
 
 <details>
@@ -7309,7 +7309,7 @@ extern int lo_read ( PGconn * conn , int fd , char * buf , size_t len )
 **Форма вызова [`lo_read`](../db.lm2#L22790):**
 
 ```lm2
-db\sql\postgresql_libpq\lo_read(input_conn input_fd input_buf input_len)
+db.sql\postgresql_libpq\lo_read(input_conn input_fd input_buf input_len)
 ```
 
 <details>
@@ -7350,7 +7350,7 @@ extern int lo_tell ( PGconn * conn , int fd )
 **Форма вызова [`lo_tell`](../db.lm2#L22673):**
 
 ```lm2
-db\sql\postgresql_libpq\lo_tell(input_conn input_fd)
+db.sql\postgresql_libpq\lo_tell(input_conn input_fd)
 ```
 
 <a id="worked-capi_41757a893ccf2860"></a>
@@ -7359,7 +7359,7 @@ db\sql\postgresql_libpq\lo_tell(input_conn input_fd)
 Сверим ответ `lo_tell` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed := db\sql\postgresql_libpq\lo_tell(conn fd), matches := observed = expected
+int: observed := db.sql\postgresql_libpq\lo_tell(conn fd), matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -7394,7 +7394,7 @@ extern int64_t lo_tell64 ( PGconn * conn , int fd )
 **Форма вызова [`lo_tell64`](../db.lm2#L22685):**
 
 ```lm2
-db\sql\postgresql_libpq\lo_tell64(input_conn input_fd)
+db.sql\postgresql_libpq\lo_tell64(input_conn input_fd)
 ```
 
 **Реализация C:** [fe-lobj.c:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-548)
@@ -7428,7 +7428,7 @@ extern int lo_truncate ( PGconn * conn , int fd , size_t len )
 **Форма вызова [`lo_truncate`](../db.lm2#L22828):**
 
 ```lm2
-db\sql\postgresql_libpq\lo_truncate(input_conn input_fd input_len)
+db.sql\postgresql_libpq\lo_truncate(input_conn input_fd input_len)
 ```
 
 <details>
@@ -7469,7 +7469,7 @@ extern int lo_truncate64 ( PGconn * conn , int fd , int64_t len )
 **Форма вызова [`lo_truncate64`](../db.lm2#L22741):**
 
 ```lm2
-db\sql\postgresql_libpq\lo_truncate64(input_conn input_fd input_len)
+db.sql\postgresql_libpq\lo_truncate64(input_conn input_fd input_len)
 ```
 
 <details>
@@ -7509,7 +7509,7 @@ extern int lo_unlink ( PGconn * conn , Oid lobjId )
 **Форма вызова [`lo_unlink`](../db.lm2#L22092):**
 
 ```lm2
-db\sql\postgresql_libpq\lo_unlink(input_conn input_lobjId)
+db.sql\postgresql_libpq\lo_unlink(input_conn input_lobjId)
 ```
 
 **Реализация C:** [fe-lobj.c:589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-589)
@@ -7544,7 +7544,7 @@ extern int lo_write ( PGconn * conn , int fd , const char * buf , size_t len )
 **Форма вызова [`lo_write`](../db.lm2#L22726):**
 
 ```lm2
-db\sql\postgresql_libpq\lo_write(input_conn input_fd input_buf input_len)
+db.sql\postgresql_libpq\lo_write(input_conn input_fd input_buf input_len)
 ```
 
 <details>
@@ -7583,7 +7583,7 @@ extern int pg_char_to_encoding ( const char * name )
 **Форма вызова [`pg_char_to_encoding`](../db.lm2#L21824):**
 
 ```lm2
-db\sql\postgresql_libpq\pg_char_to_encoding(input_name)
+db.sql\postgresql_libpq\pg_char_to_encoding(input_name)
 ```
 
 <details>
@@ -7622,7 +7622,7 @@ extern const char * pg_encoding_to_char ( int encoding )
 **Форма вызова [`pg_encoding_to_char`](../db.lm2#L21889):**
 
 ```lm2
-db\sql\postgresql_libpq\pg_encoding_to_char(input_encoding)
+db.sql\postgresql_libpq\pg_encoding_to_char(input_encoding)
 ```
 
 **Реализация C:** [encnames.c:590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Fcommon%2Fencnames.c&lang=ru#line-590)
@@ -7652,7 +7652,7 @@ extern int pg_valid_server_encoding_id ( int encoding )
 **Форма вызова [`pg_valid_server_encoding_id`](../db.lm2#L21880):**
 
 ```lm2
-db\sql\postgresql_libpq\pg_valid_server_encoding_id(input_encoding)
+db.sql\postgresql_libpq\pg_valid_server_encoding_id(input_encoding)
 ```
 
 **Реализация C:** [encnames.c:516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Fcommon%2Fencnames.c&lang=ru#line-516)

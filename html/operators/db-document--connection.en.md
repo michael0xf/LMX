@@ -6,7 +6,7 @@ Clients, servers and connection options — the MongoDB C Driver library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `db\document`.
+Group: `db.document`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -23,12 +23,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 | --- | --- |
 | `uri`, `option`, `value`, `key`, `fallback`, `uri_string`, `hostname`, `port` | A database/collection name or connection address and settings. URI methods read or change an option; fallback is used when that value is absent. |
 
-- [`db\document\mongoc_uri_copy`](../../docs/core_catalog/bindings/db.lm2#L10414)
+- [`db.document\mongoc_uri_copy`](../../docs/core_catalog/bindings/db.lm2#L10414)
 
   **Call shape [`mongoc_uri_copy`](../../docs/core_catalog/bindings/db.lm2#L10414):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_copy(input_uri)
+  db.document\mongo_c_driver\mongoc_uri_copy(input_uri)
   ```
 
   **C implementation:** [mongoc-uri.c:2782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-2782)
@@ -41,7 +41,7 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_uri_destroy`](../../docs/core_catalog/bindings/db.lm2#L11532)
+- [`db.document\mongoc_uri_destroy`](../../docs/core_catalog/bindings/db.lm2#L11532)
 
   **Upstream usage excerpt:**
 
@@ -64,7 +64,7 @@ A URI specifies addresses and connection options. Create a client or client pool
   **Call shape [`mongoc_uri_destroy`](../../docs/core_catalog/bindings/db.lm2#L11532):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_destroy(input_uri)
+  db.document\mongo_c_driver\mongoc_uri_destroy(input_uri)
   ```
 
   **C implementation:** [mongoc-uri.c:2757](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-2757)
@@ -77,12 +77,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_uri_get_appname`](../../docs/core_catalog/bindings/db.lm2#L10252)
+- [`db.document\mongoc_uri_get_appname`](../../docs/core_catalog/bindings/db.lm2#L10252)
 
   **Call shape [`mongoc_uri_get_appname`](../../docs/core_catalog/bindings/db.lm2#L10252):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_appname(input_uri)
+  db.document\mongo_c_driver\mongoc_uri_get_appname(input_uri)
   ```
 
   **C implementation:** [mongoc-uri.c:2618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-2618)
@@ -95,12 +95,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_uri_get_auth_mechanism`](../../docs/core_catalog/bindings/db.lm2#L10258)
+- [`db.document\mongoc_uri_get_auth_mechanism`](../../docs/core_catalog/bindings/db.lm2#L10258)
 
   **Call shape [`mongoc_uri_get_auth_mechanism`](../../docs/core_catalog/bindings/db.lm2#L10258):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_auth_mechanism(input_uri)
+  db.document\mongo_c_driver\mongoc_uri_get_auth_mechanism(input_uri)
   ```
 
   **C implementation:** [mongoc-uri.c:2156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-2156)
@@ -113,12 +113,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_uri_get_auth_source`](../../docs/core_catalog/bindings/db.lm2#L10264)
+- [`db.document\mongoc_uri_get_auth_source`](../../docs/core_catalog/bindings/db.lm2#L10264)
 
   **Call shape [`mongoc_uri_get_auth_source`](../../docs/core_catalog/bindings/db.lm2#L10264):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_auth_source(input_uri)
+  db.document\mongo_c_driver\mongoc_uri_get_auth_source(input_uri)
   ```
 
   **C implementation:** [mongoc-uri.c:2541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-2541)
@@ -131,12 +131,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_uri_get_compressors`](../../docs/core_catalog/bindings/db.lm2#L10332)
+- [`db.document\mongoc_uri_get_compressors`](../../docs/core_catalog/bindings/db.lm2#L10332)
 
   **Call shape [`mongoc_uri_get_compressors`](../../docs/core_catalog/bindings/db.lm2#L10332):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_compressors(input_uri)
+  db.document\mongo_c_driver\mongoc_uri_get_compressors(input_uri)
   ```
 
   **C implementation:** [mongoc-uri.c:2673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-2673)
@@ -149,12 +149,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_uri_get_hosts`](../../docs/core_catalog/bindings/db.lm2#L10354)
+- [`db.document\mongoc_uri_get_hosts`](../../docs/core_catalog/bindings/db.lm2#L10354)
 
   **Call shape [`mongoc_uri_get_hosts`](../../docs/core_catalog/bindings/db.lm2#L10354):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_hosts(input_uri)
+  db.document\mongo_c_driver\mongoc_uri_get_hosts(input_uri)
   ```
 
   **C implementation:** [mongoc-uri.c:2125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-2125)
@@ -167,12 +167,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_uri_get_mechanism_properties`](../../docs/core_catalog/bindings/db.lm2#L2098)
+- [`db.document\mongoc_uri_get_mechanism_properties`](../../docs/core_catalog/bindings/db.lm2#L2098)
 
   **Call shape [`mongoc_uri_get_mechanism_properties`](../../docs/core_catalog/bindings/db.lm2#L2098):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_mechanism_properties(input_uri input_properties)
+  db.document\mongo_c_driver\mongoc_uri_get_mechanism_properties(input_uri input_properties)
   ```
 
   **C implementation:** [mongoc-uri.c:2190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-2190)
@@ -185,7 +185,7 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_uri_get_option_as_bool`](../../docs/core_catalog/bindings/db.lm2#L2057)
+- [`db.document\mongoc_uri_get_option_as_bool`](../../docs/core_catalog/bindings/db.lm2#L2057)
 
   --------------------------------------------------------------------------
 
@@ -196,7 +196,7 @@ A URI specifies addresses and connection options. Create a client or client pool
   **Call shape [`mongoc_uri_get_option_as_bool`](../../docs/core_catalog/bindings/db.lm2#L2057):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_option_as_bool(input_uri input_option input_fallback)
+  db.document\mongo_c_driver\mongoc_uri_get_option_as_bool(input_uri input_option input_fallback)
   ```
 
   <a id="worked-capi_ba3364b07a9d07c4"></a>
@@ -206,7 +206,7 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   ```lm2
   matches :int 0
-  flag :native_bool db\document\mongo_c_driver\mongoc_uri_get_option_as_bool(uri option fallback)
+  flag :native_bool db.document\mongo_c_driver\mongoc_uri_get_option_as_bool(uri option fallback)
   if: flag
       matches += 1
   ```
@@ -236,7 +236,7 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_uri_get_option_as_int32`](../../docs/core_catalog/bindings/db.lm2#L2021)
+- [`db.document\mongoc_uri_get_option_as_int32`](../../docs/core_catalog/bindings/db.lm2#L2021)
 
   --------------------------------------------------------------------------
 
@@ -248,7 +248,7 @@ A URI specifies addresses and connection options. Create a client or client pool
   **Call shape [`mongoc_uri_get_option_as_int32`](../../docs/core_catalog/bindings/db.lm2#L2021):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_option_as_int32(input_uri input_option input_fallback)
+  db.document\mongo_c_driver\mongoc_uri_get_option_as_int32(input_uri input_option input_fallback)
   ```
 
   <details>
@@ -278,7 +278,7 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_uri_get_option_as_int64`](../../docs/core_catalog/bindings/db.lm2#L2039)
+- [`db.document\mongoc_uri_get_option_as_int64`](../../docs/core_catalog/bindings/db.lm2#L2039)
 
   --------------------------------------------------------------------------
 
@@ -290,7 +290,7 @@ A URI specifies addresses and connection options. Create a client or client pool
   **Call shape [`mongoc_uri_get_option_as_int64`](../../docs/core_catalog/bindings/db.lm2#L2039):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_option_as_int64(input_uri input_option input_fallback)
+  db.document\mongo_c_driver\mongoc_uri_get_option_as_int64(input_uri input_option input_fallback)
   ```
 
   <details>
@@ -321,7 +321,7 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_uri_get_option_as_utf8`](../../docs/core_catalog/bindings/db.lm2#L2003)
+- [`db.document\mongoc_uri_get_option_as_utf8`](../../docs/core_catalog/bindings/db.lm2#L2003)
 
   --------------------------------------------------------------------------
 
@@ -332,7 +332,7 @@ A URI specifies addresses and connection options. Create a client or client pool
   **Call shape [`mongoc_uri_get_option_as_utf8`](../../docs/core_catalog/bindings/db.lm2#L2003):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_option_as_utf8(input_uri input_option input_fallback)
+  db.document\mongo_c_driver\mongoc_uri_get_option_as_utf8(input_uri input_option input_fallback)
   ```
 
   <details>
@@ -358,12 +358,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_uri_get_options`](../../docs/core_catalog/bindings/db.lm2#L10344)
+- [`db.document\mongoc_uri_get_options`](../../docs/core_catalog/bindings/db.lm2#L10344)
 
   **Call shape [`mongoc_uri_get_options`](../../docs/core_catalog/bindings/db.lm2#L10344):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_options(input_uri)
+  db.document\mongo_c_driver\mongoc_uri_get_options(input_uri)
   ```
 
   **C implementation:** [mongoc-uri.c:2749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-2749)
@@ -376,12 +376,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_uri_get_password`](../../docs/core_catalog/bindings/db.lm2#L10276)
+- [`db.document\mongoc_uri_get_password`](../../docs/core_catalog/bindings/db.lm2#L10276)
 
   **Call shape [`mongoc_uri_get_password`](../../docs/core_catalog/bindings/db.lm2#L10276):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_password(input_uri)
+  db.document\mongo_c_driver\mongoc_uri_get_password(input_uri)
   ```
 
   **C implementation:** [mongoc-uri.c:2476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-2476)
@@ -394,12 +394,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_uri_get_replica_set`](../../docs/core_catalog/bindings/db.lm2#L10282)
+- [`db.document\mongoc_uri_get_replica_set`](../../docs/core_catalog/bindings/db.lm2#L10282)
 
   **Call shape [`mongoc_uri_get_replica_set`](../../docs/core_catalog/bindings/db.lm2#L10282):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_replica_set(input_uri)
+  db.document\mongo_c_driver\mongoc_uri_get_replica_set(input_uri)
   ```
 
   **C implementation:** [mongoc-uri.c:2133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-2133)
@@ -412,12 +412,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_uri_get_srv_hostname`](../../docs/core_catalog/bindings/db.lm2#L10294)
+- [`db.document\mongoc_uri_get_srv_hostname`](../../docs/core_catalog/bindings/db.lm2#L10294)
 
   **Call shape [`mongoc_uri_get_srv_hostname`](../../docs/core_catalog/bindings/db.lm2#L10294):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_srv_hostname(input_uri)
+  db.document\mongo_c_driver\mongoc_uri_get_srv_hostname(input_uri)
   ```
 
   **C implementation:** [mongoc-uri.c:2717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-2717)
@@ -430,12 +430,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_uri_get_srv_service_name`](../../docs/core_catalog/bindings/db.lm2#L10300)
+- [`db.document\mongoc_uri_get_srv_service_name`](../../docs/core_catalog/bindings/db.lm2#L10300)
 
   **Call shape [`mongoc_uri_get_srv_service_name`](../../docs/core_catalog/bindings/db.lm2#L10300):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_srv_service_name(input_uri)
+  db.document\mongo_c_driver\mongoc_uri_get_srv_service_name(input_uri)
   ```
 
   **C implementation:** [mongoc-uri.c:2733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-2733)
@@ -448,12 +448,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_uri_get_string`](../../docs/core_catalog/bindings/db.lm2#L10306)
+- [`db.document\mongoc_uri_get_string`](../../docs/core_catalog/bindings/db.lm2#L10306)
 
   **Call shape [`mongoc_uri_get_string`](../../docs/core_catalog/bindings/db.lm2#L10306):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_string(input_uri)
+  db.document\mongo_c_driver\mongoc_uri_get_string(input_uri)
   ```
 
   **C implementation:** [mongoc-uri.c:2822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-2822)
@@ -466,12 +466,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_uri_get_tls`](../../docs/core_catalog/bindings/db.lm2#L10322)
+- [`db.document\mongoc_uri_get_tls`](../../docs/core_catalog/bindings/db.lm2#L10322)
 
   **Call shape [`mongoc_uri_get_tls`](../../docs/core_catalog/bindings/db.lm2#L10322):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_tls(input_uri)
+  db.document\mongo_c_driver\mongoc_uri_get_tls(input_uri)
   ```
 
   **C implementation:** [mongoc-uri.c:2902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-2902)
@@ -484,12 +484,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_uri_get_username`](../../docs/core_catalog/bindings/db.lm2#L10312)
+- [`db.document\mongoc_uri_get_username`](../../docs/core_catalog/bindings/db.lm2#L10312)
 
   **Call shape [`mongoc_uri_get_username`](../../docs/core_catalog/bindings/db.lm2#L10312):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_username(input_uri)
+  db.document\mongo_c_driver\mongoc_uri_get_username(input_uri)
   ```
 
   **C implementation:** [mongoc-uri.c:2446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-2446)
@@ -502,12 +502,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_uri_has_option`](../../docs/core_catalog/bindings/db.lm2#L1986)
+- [`db.document\mongoc_uri_has_option`](../../docs/core_catalog/bindings/db.lm2#L1986)
 
   **Call shape [`mongoc_uri_has_option`](../../docs/core_catalog/bindings/db.lm2#L1986):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_has_option(input_uri input_key)
+  db.document\mongo_c_driver\mongoc_uri_has_option(input_uri input_key)
   ```
 
   **C implementation:** [mongoc-uri.c:683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-683)
@@ -520,12 +520,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_uri_new`](../../docs/core_catalog/bindings/db.lm2#L1216)
+- [`db.document\mongoc_uri_new`](../../docs/core_catalog/bindings/db.lm2#L1216)
 
   **Call shape [`mongoc_uri_new`](../../docs/core_catalog/bindings/db.lm2#L1216):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_new(input_uri_string)
+  db.document\mongo_c_driver\mongoc_uri_new(input_uri_string)
   ```
 
   **C implementation:** [mongoc-uri.c:2414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-2414)
@@ -538,12 +538,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_uri_new_for_host_port`](../../docs/core_catalog/bindings/db.lm2#L1401)
+- [`db.document\mongoc_uri_new_for_host_port`](../../docs/core_catalog/bindings/db.lm2#L1401)
 
   **Call shape [`mongoc_uri_new_for_host_port`](../../docs/core_catalog/bindings/db.lm2#L1401):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_new_for_host_port(input_hostname input_port)
+  db.document\mongo_c_driver\mongoc_uri_new_for_host_port(input_hostname input_port)
   ```
 
   **C implementation:** [mongoc-uri.c:2429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-2429)
@@ -556,12 +556,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_uri_option_is_bool`](../../docs/core_catalog/bindings/db.lm2#L1172)
+- [`db.document\mongoc_uri_option_is_bool`](../../docs/core_catalog/bindings/db.lm2#L1172)
 
   **Call shape [`mongoc_uri_option_is_bool`](../../docs/core_catalog/bindings/db.lm2#L1172):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_option_is_bool(input_key)
+  db.document\mongo_c_driver\mongoc_uri_option_is_bool(input_key)
   ```
 
   **C implementation:** [mongoc-uri.c:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-708)
@@ -574,12 +574,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_uri_option_is_int32`](../../docs/core_catalog/bindings/db.lm2#L1177)
+- [`db.document\mongoc_uri_option_is_int32`](../../docs/core_catalog/bindings/db.lm2#L1177)
 
   **Call shape [`mongoc_uri_option_is_int32`](../../docs/core_catalog/bindings/db.lm2#L1177):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_option_is_int32(input_key)
+  db.document\mongo_c_driver\mongoc_uri_option_is_int32(input_key)
   ```
 
   **C implementation:** [mongoc-uri.c:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-690)
@@ -592,12 +592,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_uri_option_is_int64`](../../docs/core_catalog/bindings/db.lm2#L1182)
+- [`db.document\mongoc_uri_option_is_int64`](../../docs/core_catalog/bindings/db.lm2#L1182)
 
   **Call shape [`mongoc_uri_option_is_int64`](../../docs/core_catalog/bindings/db.lm2#L1182):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_option_is_int64(input_key)
+  db.document\mongo_c_driver\mongoc_uri_option_is_int64(input_key)
   ```
 
   **C implementation:** [mongoc-uri.c:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-702)
@@ -610,12 +610,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_uri_option_is_utf8`](../../docs/core_catalog/bindings/db.lm2#L1187)
+- [`db.document\mongoc_uri_option_is_utf8`](../../docs/core_catalog/bindings/db.lm2#L1187)
 
   **Call shape [`mongoc_uri_option_is_utf8`](../../docs/core_catalog/bindings/db.lm2#L1187):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_option_is_utf8(input_key)
+  db.document\mongo_c_driver\mongoc_uri_option_is_utf8(input_key)
   ```
 
   **C implementation:** [mongoc-uri.c:731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-731)
@@ -628,12 +628,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_uri_set_appname`](../../docs/core_catalog/bindings/db.lm2#L7599)
+- [`db.document\mongoc_uri_set_appname`](../../docs/core_catalog/bindings/db.lm2#L7599)
 
   **Call shape [`mongoc_uri_set_appname`](../../docs/core_catalog/bindings/db.lm2#L7599):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_set_appname(input_uri input_value)
+  db.document\mongo_c_driver\mongoc_uri_set_appname(input_uri input_value)
   ```
 
   **C implementation:** [mongoc-uri.c:2627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-2627)
@@ -646,12 +646,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_uri_set_auth_mechanism`](../../docs/core_catalog/bindings/db.lm2#L7606)
+- [`db.document\mongoc_uri_set_auth_mechanism`](../../docs/core_catalog/bindings/db.lm2#L7606)
 
   **Call shape [`mongoc_uri_set_auth_mechanism`](../../docs/core_catalog/bindings/db.lm2#L7606):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_set_auth_mechanism(input_uri input_value)
+  db.document\mongo_c_driver\mongoc_uri_set_auth_mechanism(input_uri input_value)
   ```
 
   **C implementation:** [mongoc-uri.c:2171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-2171)
@@ -664,12 +664,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_uri_set_auth_source`](../../docs/core_catalog/bindings/db.lm2#L7613)
+- [`db.document\mongoc_uri_set_auth_source`](../../docs/core_catalog/bindings/db.lm2#L7613)
 
   **Call shape [`mongoc_uri_set_auth_source`](../../docs/core_catalog/bindings/db.lm2#L7613):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_set_auth_source(input_uri input_value)
+  db.document\mongo_c_driver\mongoc_uri_set_auth_source(input_uri input_value)
   ```
 
   **C implementation:** [mongoc-uri.c:2594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-2594)
@@ -682,12 +682,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_uri_set_compressors`](../../docs/core_catalog/bindings/db.lm2#L7620)
+- [`db.document\mongoc_uri_set_compressors`](../../docs/core_catalog/bindings/db.lm2#L7620)
 
   **Call shape [`mongoc_uri_set_compressors`](../../docs/core_catalog/bindings/db.lm2#L7620):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_set_compressors(input_uri input_value)
+  db.document\mongo_c_driver\mongoc_uri_set_compressors(input_uri input_value)
   ```
 
   **C implementation:** [mongoc-uri.c:2645](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-2645)
@@ -700,12 +700,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_uri_set_mechanism_properties`](../../docs/core_catalog/bindings/db.lm2#L7712)
+- [`db.document\mongoc_uri_set_mechanism_properties`](../../docs/core_catalog/bindings/db.lm2#L7712)
 
   **Call shape [`mongoc_uri_set_mechanism_properties`](../../docs/core_catalog/bindings/db.lm2#L7712):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_set_mechanism_properties(input_uri input_properties)
+  db.document\mongo_c_driver\mongoc_uri_set_mechanism_properties(input_uri input_properties)
   ```
 
   **C implementation:** [mongoc-uri.c:2213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-2213)
@@ -718,7 +718,7 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_uri_set_option_as_bool`](../../docs/core_catalog/bindings/db.lm2#L7698)
+- [`db.document\mongoc_uri_set_option_as_bool`](../../docs/core_catalog/bindings/db.lm2#L7698)
 
   --------------------------------------------------------------------------
 
@@ -729,7 +729,7 @@ A URI specifies addresses and connection options. Create a client or client pool
   **Call shape [`mongoc_uri_set_option_as_bool`](../../docs/core_catalog/bindings/db.lm2#L7698):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_set_option_as_bool(input_uri input_option input_value)
+  db.document\mongo_c_driver\mongoc_uri_set_option_as_bool(input_uri input_option input_value)
   ```
 
   <details>
@@ -764,7 +764,7 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_uri_set_option_as_int32`](../../docs/core_catalog/bindings/db.lm2#L7662)
+- [`db.document\mongoc_uri_set_option_as_int32`](../../docs/core_catalog/bindings/db.lm2#L7662)
 
   --------------------------------------------------------------------------
 
@@ -775,7 +775,7 @@ A URI specifies addresses and connection options. Create a client or client pool
   **Call shape [`mongoc_uri_set_option_as_int32`](../../docs/core_catalog/bindings/db.lm2#L7662):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_set_option_as_int32(input_uri input_option input_value)
+  db.document\mongo_c_driver\mongoc_uri_set_option_as_int32(input_uri input_option input_value)
   ```
 
   <details>
@@ -810,7 +810,7 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_uri_set_option_as_int64`](../../docs/core_catalog/bindings/db.lm2#L7680)
+- [`db.document\mongoc_uri_set_option_as_int64`](../../docs/core_catalog/bindings/db.lm2#L7680)
 
   --------------------------------------------------------------------------
 
@@ -821,7 +821,7 @@ A URI specifies addresses and connection options. Create a client or client pool
   **Call shape [`mongoc_uri_set_option_as_int64`](../../docs/core_catalog/bindings/db.lm2#L7680):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_set_option_as_int64(input_uri input_option input_value)
+  db.document\mongo_c_driver\mongoc_uri_set_option_as_int64(input_uri input_option input_value)
   ```
 
   <details>
@@ -856,7 +856,7 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_uri_set_option_as_utf8`](../../docs/core_catalog/bindings/db.lm2#L7644)
+- [`db.document\mongoc_uri_set_option_as_utf8`](../../docs/core_catalog/bindings/db.lm2#L7644)
 
   --------------------------------------------------------------------------
 
@@ -867,7 +867,7 @@ A URI specifies addresses and connection options. Create a client or client pool
   **Call shape [`mongoc_uri_set_option_as_utf8`](../../docs/core_catalog/bindings/db.lm2#L7644):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_set_option_as_utf8(input_uri input_option input_value)
+  db.document\mongo_c_driver\mongoc_uri_set_option_as_utf8(input_uri input_option input_value)
   ```
 
   <details>
@@ -906,12 +906,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_uri_set_password`](../../docs/core_catalog/bindings/db.lm2#L7575)
+- [`db.document\mongoc_uri_set_password`](../../docs/core_catalog/bindings/db.lm2#L7575)
 
   **Call shape [`mongoc_uri_set_password`](../../docs/core_catalog/bindings/db.lm2#L7575):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_set_password(input_uri input_password)
+  db.document\mongo_c_driver\mongoc_uri_set_password(input_uri input_password)
   ```
 
   **C implementation:** [mongoc-uri.c:2484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-2484)
@@ -924,12 +924,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_uri_set_username`](../../docs/core_catalog/bindings/db.lm2#L7587)
+- [`db.document\mongoc_uri_set_username`](../../docs/core_catalog/bindings/db.lm2#L7587)
 
   **Call shape [`mongoc_uri_set_username`](../../docs/core_catalog/bindings/db.lm2#L7587):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_set_username(input_uri input_username)
+  db.document\mongo_c_driver\mongoc_uri_set_username(input_uri input_username)
   ```
 
   **C implementation:** [mongoc-uri.c:2454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-2454)
@@ -942,12 +942,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_uri_unescape`](../../docs/core_catalog/bindings/db.lm2#L1163)
+- [`db.document\mongoc_uri_unescape`](../../docs/core_catalog/bindings/db.lm2#L1163)
 
   **Call shape [`mongoc_uri_unescape`](../../docs/core_catalog/bindings/db.lm2#L1163):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_unescape(input_escaped_string)
+  db.document\mongo_c_driver\mongoc_uri_unescape(input_escaped_string)
   ```
 
   **C implementation:** [mongoc-uri.c:2830](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-2830)
@@ -970,12 +970,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 | `opts` | Execution options and read/write-acknowledgment settings. Supply the operation’s options document or prepared read/write-concern object. |
 | `max_pool_size`, `appname`, `api`, `name`, `version`, `platform` | Pool limit, application name, Server API version and client-driver metadata. A custom wait handler receives its user_data. |
 
-- [`db\document\mongoc_client_pool_append_metadata`](../../docs/core_catalog/bindings/db.lm2#L4609)
+- [`db.document\mongoc_client_pool_append_metadata`](../../docs/core_catalog/bindings/db.lm2#L4609)
 
   **Call shape [`mongoc_client_pool_append_metadata`](../../docs/core_catalog/bindings/db.lm2#L4609):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_pool_append_metadata(input_pool input_name input_version input_platform)
+  db.document\mongo_c_driver\mongoc_client_pool_append_metadata(input_pool input_name input_version input_platform)
   ```
 
   **C implementation:** [mongoc-client-pool.c:716](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-pool.c&lang=en#line-716)
@@ -988,12 +988,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_pool_destroy`](../../docs/core_catalog/bindings/db.lm2#L10925)
+- [`db.document\mongoc_client_pool_destroy`](../../docs/core_catalog/bindings/db.lm2#L10925)
 
   **Call shape [`mongoc_client_pool_destroy`](../../docs/core_catalog/bindings/db.lm2#L10925):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_pool_destroy(input_pool)
+  db.document\mongo_c_driver\mongoc_client_pool_destroy(input_pool)
   ```
 
   **C implementation:** [mongoc-client-pool.c:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-pool.c&lang=en#line-236)
@@ -1006,12 +1006,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_pool_max_size`](../../docs/core_catalog/bindings/db.lm2#L4726)
+- [`db.document\mongoc_client_pool_max_size`](../../docs/core_catalog/bindings/db.lm2#L4726)
 
   **Call shape [`mongoc_client_pool_max_size`](../../docs/core_catalog/bindings/db.lm2#L4726):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_pool_max_size(input_pool input_max_pool_size)
+  db.document\mongo_c_driver\mongoc_client_pool_max_size(input_pool input_max_pool_size)
   ```
 
   <a id="worked-capi_973c7be0a802fbd5"></a>
@@ -1021,7 +1021,7 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   ```lm2
   if: hasItem
-      db\document\mongo_c_driver\mongoc_client_pool_max_size(pool max_pool_size)
+      db.document\mongo_c_driver\mongoc_client_pool_max_size(pool max_pool_size)
       calls += 1
   ```
 
@@ -1037,12 +1037,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_pool_new`](../../docs/core_catalog/bindings/db.lm2#L10394)
+- [`db.document\mongoc_client_pool_new`](../../docs/core_catalog/bindings/db.lm2#L10394)
 
   **Call shape [`mongoc_client_pool_new`](../../docs/core_catalog/bindings/db.lm2#L10394):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_pool_new(input_uri)
+  db.document\mongo_c_driver\mongoc_client_pool_new(input_uri)
   ```
 
   **C implementation:** [mongoc-client-pool.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-pool.c&lang=en#line-130)
@@ -1055,12 +1055,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_pool_pop`](../../docs/core_catalog/bindings/db.lm2#L10912)
+- [`db.document\mongoc_client_pool_pop`](../../docs/core_catalog/bindings/db.lm2#L10912)
 
   **Call shape [`mongoc_client_pool_pop`](../../docs/core_catalog/bindings/db.lm2#L10912):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_pool_pop(input_pool)
+  db.document\mongo_c_driver\mongoc_client_pool_pop(input_pool)
   ```
 
   **C implementation:** [mongoc-client-pool.c:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-pool.c&lang=en#line-317)
@@ -1073,12 +1073,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_pool_push`](../../docs/core_catalog/bindings/db.lm2#L4715)
+- [`db.document\mongoc_client_pool_push`](../../docs/core_catalog/bindings/db.lm2#L4715)
 
   **Call shape [`mongoc_client_pool_push`](../../docs/core_catalog/bindings/db.lm2#L4715):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_pool_push(input_pool input_client)
+  db.document\mongo_c_driver\mongoc_client_pool_push(input_pool input_client)
   ```
 
   **C implementation:** [mongoc-client-pool.c:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-pool.c&lang=en#line-443)
@@ -1091,12 +1091,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_pool_set_appname`](../../docs/core_catalog/bindings/db.lm2#L4595)
+- [`db.document\mongoc_client_pool_set_appname`](../../docs/core_catalog/bindings/db.lm2#L4595)
 
   **Call shape [`mongoc_client_pool_set_appname`](../../docs/core_catalog/bindings/db.lm2#L4595):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_pool_set_appname(input_pool input_appname)
+  db.document\mongo_c_driver\mongoc_client_pool_set_appname(input_pool input_appname)
   ```
 
   **C implementation:** [mongoc-client-pool.c:644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-pool.c&lang=en#line-644)
@@ -1109,12 +1109,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_pool_set_server_api`](../../docs/core_catalog/bindings/db.lm2#L4649)
+- [`db.document\mongoc_client_pool_set_server_api`](../../docs/core_catalog/bindings/db.lm2#L4649)
 
   **Call shape [`mongoc_client_pool_set_server_api`](../../docs/core_catalog/bindings/db.lm2#L4649):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_pool_set_server_api(input_pool input_api input_error)
+  db.document\mongo_c_driver\mongoc_client_pool_set_server_api(input_pool input_api input_error)
   ```
 
   **C implementation:** [mongoc-client-pool.c:668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-pool.c&lang=en#line-668)
@@ -1127,12 +1127,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_pool_set_ssl_opts`](../../docs/core_catalog/bindings/db.lm2#L4661)
+- [`db.document\mongoc_client_pool_set_ssl_opts`](../../docs/core_catalog/bindings/db.lm2#L4661)
 
   **Call shape [`mongoc_client_pool_set_ssl_opts`](../../docs/core_catalog/bindings/db.lm2#L4661):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_pool_set_ssl_opts(input_pool input_opts)
+  db.document\mongo_c_driver\mongoc_client_pool_set_ssl_opts(input_pool input_opts)
   ```
 
   **C implementation:** [mongoc-client-pool.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-pool.c&lang=en#line-78)
@@ -1145,12 +1145,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_pool_try_pop`](../../docs/core_catalog/bindings/db.lm2#L10917)
+- [`db.document\mongoc_client_pool_try_pop`](../../docs/core_catalog/bindings/db.lm2#L10917)
 
   **Call shape [`mongoc_client_pool_try_pop`](../../docs/core_catalog/bindings/db.lm2#L10917):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_pool_try_pop(input_pool)
+  db.document\mongo_c_driver\mongoc_client_pool_try_pop(input_pool)
   ```
 
   **C implementation:** [mongoc-client-pool.c:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-pool.c&lang=en#line-368)
@@ -1174,12 +1174,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 | `opts`, `read_prefs` | Execution options and read/write-acknowledgment settings. Supply the operation’s options document or prepared read/write-concern object. |
 | `appname`, `api`, `name`, `version`, `platform`, `n`, `usleep_func`, `user_data` | Pool limit, application name, Server API version and client-driver metadata. A custom wait handler receives its user_data. |
 
-- [`db\document\mongoc_client_append_metadata`](../../docs/core_catalog/bindings/db.lm2#L4883)
+- [`db.document\mongoc_client_append_metadata`](../../docs/core_catalog/bindings/db.lm2#L4883)
 
   **Call shape [`mongoc_client_append_metadata`](../../docs/core_catalog/bindings/db.lm2#L4883):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_append_metadata(input_client input_name input_version input_platform)
+  db.document\mongo_c_driver\mongoc_client_append_metadata(input_client input_name input_version input_platform)
   ```
 
   **C implementation:** [mongoc-client.c:2829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-2829)
@@ -1192,7 +1192,7 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_command_simple`](../../docs/core_catalog/bindings/db.lm2#L4979)
+- [`db.document\mongoc_client_command_simple`](../../docs/core_catalog/bindings/db.lm2#L4979)
 
   **Upstream usage excerpt:**
 
@@ -1217,7 +1217,7 @@ A URI specifies addresses and connection options. Create a client or client pool
   **Call shape [`mongoc_client_command_simple`](../../docs/core_catalog/bindings/db.lm2#L4979):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_command_simple(input_client input_db_name input_command input_read_prefs input_reply input_error)
+  db.document\mongo_c_driver\mongoc_client_command_simple(input_client input_db_name input_command input_read_prefs input_reply input_error)
   ```
 
   **C implementation:** [mongoc-client.c:1810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-1810)
@@ -1230,12 +1230,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_command_simple_with_server_id`](../../docs/core_catalog/bindings/db.lm2#L4930)
+- [`db.document\mongoc_client_command_simple_with_server_id`](../../docs/core_catalog/bindings/db.lm2#L4930)
 
   **Call shape [`mongoc_client_command_simple_with_server_id`](../../docs/core_catalog/bindings/db.lm2#L4930):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_command_simple_with_server_id(input_client input_db_name input_command input_read_prefs input_server_id input_reply input_error)
+  db.document\mongo_c_driver\mongoc_client_command_simple_with_server_id(input_client input_db_name input_command input_read_prefs input_server_id input_reply input_error)
   ```
 
   **C implementation:** [mongoc-client.c:2144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-2144)
@@ -1248,12 +1248,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5007)
+- [`db.document\mongoc_client_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5007)
 
   **Call shape [`mongoc_client_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5007):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_command_with_opts(input_client input_db_name input_command input_read_prefs input_opts input_reply input_error)
+  db.document\mongo_c_driver\mongoc_client_command_with_opts(input_client input_db_name input_command input_read_prefs input_opts input_reply input_error)
   ```
 
   **C implementation:** [mongoc-client.c:2120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-2120)
@@ -1266,7 +1266,7 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_destroy`](../../docs/core_catalog/bindings/db.lm2#L10970)
+- [`db.document\mongoc_client_destroy`](../../docs/core_catalog/bindings/db.lm2#L10970)
 
   --------------------------------------------------------------------------
 
@@ -1294,7 +1294,7 @@ A URI specifies addresses and connection options. Create a client or client pool
   **Call shape [`mongoc_client_destroy`](../../docs/core_catalog/bindings/db.lm2#L10970):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_destroy(input_client)
+  db.document\mongo_c_driver\mongoc_client_destroy(input_client)
   ```
 
   <details>
@@ -1321,12 +1321,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_get_server_description`](../../docs/core_catalog/bindings/db.lm2#L5324)
+- [`db.document\mongoc_client_get_server_description`](../../docs/core_catalog/bindings/db.lm2#L5324)
 
   **Call shape [`mongoc_client_get_server_description`](../../docs/core_catalog/bindings/db.lm2#L5324):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_get_server_description(input_client input_server_id)
+  db.document\mongo_c_driver\mongoc_client_get_server_description(input_client input_server_id)
   ```
 
   **C implementation:** [mongoc-client.c:2413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-2413)
@@ -1339,12 +1339,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_get_server_descriptions`](../../docs/core_catalog/bindings/db.lm2#L1828)
+- [`db.document\mongoc_client_get_server_descriptions`](../../docs/core_catalog/bindings/db.lm2#L1828)
 
   **Call shape [`mongoc_client_get_server_descriptions`](../../docs/core_catalog/bindings/db.lm2#L1828):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_get_server_descriptions(input_client input_n)
+  db.document\mongo_c_driver\mongoc_client_get_server_descriptions(input_client input_n)
   ```
 
   **C implementation:** [mongoc-client.c:2428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-2428)
@@ -1357,7 +1357,7 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_get_uri`](../../docs/core_catalog/bindings/db.lm2#L9594)
+- [`db.document\mongoc_client_get_uri`](../../docs/core_catalog/bindings/db.lm2#L9594)
 
   --------------------------------------------------------------------------
 
@@ -1371,7 +1371,7 @@ A URI specifies addresses and connection options. Create a client or client pool
   **Call shape [`mongoc_client_get_uri`](../../docs/core_catalog/bindings/db.lm2#L9594):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_get_uri(input_client)
+  db.document\mongo_c_driver\mongoc_client_get_uri(input_client)
   ```
 
   <a id="worked-capi_a0315974fcd064d7"></a>
@@ -1380,7 +1380,7 @@ A URI specifies addresses and connection options. Create a client or client pool
   Save the address returned by `mongoc_client_get_uri` and check it before accessing the data.
 
   ```lm2
-  const: address :@db\document\mongo_c_driver\mongoc_uri_t db\document\mongo_c_driver\mongoc_client_get_uri(client)
+  const: address :@db.document\mongo_c_driver\mongoc_uri_t db.document\mongo_c_driver\mongoc_client_get_uri(client)
   hasAddress :int (address != 0)
   ```
 
@@ -1405,12 +1405,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_new`](../../docs/core_catalog/bindings/db.lm2#L1207)
+- [`db.document\mongoc_client_new`](../../docs/core_catalog/bindings/db.lm2#L1207)
 
   **Call shape [`mongoc_client_new`](../../docs/core_catalog/bindings/db.lm2#L1207):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_new(input_uri_string)
+  db.document\mongo_c_driver\mongoc_client_new(input_uri_string)
   ```
 
   **C implementation:** [mongoc-client.c:950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-950)
@@ -1423,7 +1423,7 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_new_from_uri`](../../docs/core_catalog/bindings/db.lm2#L10404)
+- [`db.document\mongoc_client_new_from_uri`](../../docs/core_catalog/bindings/db.lm2#L10404)
 
   **Upstream usage excerpt:**
 
@@ -1448,7 +1448,7 @@ A URI specifies addresses and connection options. Create a client or client pool
   **Call shape [`mongoc_client_new_from_uri`](../../docs/core_catalog/bindings/db.lm2#L10404):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_new_from_uri(input_uri)
+  db.document\mongo_c_driver\mongoc_client_new_from_uri(input_uri)
   ```
 
   **C implementation:** [mongoc-client.c:1052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-1052)
@@ -1461,12 +1461,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_read_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5024)
+- [`db.document\mongoc_client_read_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5024)
 
   **Call shape [`mongoc_client_read_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5024):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_read_command_with_opts(input_client input_db_name input_command input_read_prefs input_opts input_reply input_error)
+  db.document\mongo_c_driver\mongoc_client_read_command_with_opts(input_client input_db_name input_command input_read_prefs input_opts input_reply input_error)
   ```
 
   **C implementation:** [mongoc-client.c:2049](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-2049)
@@ -1479,12 +1479,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_read_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5040)
+- [`db.document\mongoc_client_read_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5040)
 
   **Call shape [`mongoc_client_read_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5040):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_read_write_command_with_opts(input_client input_db_name input_command input_read_prefs input_opts input_reply input_error)
+  db.document\mongo_c_driver\mongoc_client_read_write_command_with_opts(input_client input_db_name input_command input_read_prefs input_opts input_reply input_error)
   ```
 
   **C implementation:** [mongoc-client.c:2096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-2096)
@@ -1497,12 +1497,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_reset`](../../docs/core_catalog/bindings/db.lm2#L10976)
+- [`db.document\mongoc_client_reset`](../../docs/core_catalog/bindings/db.lm2#L10976)
 
   **Call shape [`mongoc_client_reset`](../../docs/core_catalog/bindings/db.lm2#L10976):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_reset(input_client)
+  db.document\mongo_c_driver\mongoc_client_reset(input_client)
   ```
 
   **C implementation:** [mongoc-client.c:2689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-2689)
@@ -1515,12 +1515,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_select_server`](../../docs/core_catalog/bindings/db.lm2#L5112)
+- [`db.document\mongoc_client_select_server`](../../docs/core_catalog/bindings/db.lm2#L5112)
 
   **Call shape [`mongoc_client_select_server`](../../docs/core_catalog/bindings/db.lm2#L5112):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_select_server(input_client input_for_writes input_prefs input_error)
+  db.document\mongo_c_driver\mongoc_client_select_server(input_client input_for_writes input_prefs input_error)
   ```
 
   **C implementation:** [mongoc-client.c:2453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-2453)
@@ -1533,7 +1533,7 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_set_appname`](../../docs/core_catalog/bindings/db.lm2#L4836)
+- [`db.document\mongoc_client_set_appname`](../../docs/core_catalog/bindings/db.lm2#L4836)
 
   **Upstream usage excerpt:**
 
@@ -1558,7 +1558,7 @@ A URI specifies addresses and connection options. Create a client or client pool
   **Call shape [`mongoc_client_set_appname`](../../docs/core_catalog/bindings/db.lm2#L4836):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_set_appname(input_client input_appname)
+  db.document\mongo_c_driver\mongoc_client_set_appname(input_client input_appname)
   ```
 
   **C implementation:** [mongoc-client.c:2524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-2524)
@@ -1571,12 +1571,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_set_server_api`](../../docs/core_catalog/bindings/db.lm2#L5219)
+- [`db.document\mongoc_client_set_server_api`](../../docs/core_catalog/bindings/db.lm2#L5219)
 
   **Call shape [`mongoc_client_set_server_api`](../../docs/core_catalog/bindings/db.lm2#L5219):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_set_server_api(input_client input_api input_error)
+  db.document\mongo_c_driver\mongoc_client_set_server_api(input_client input_api input_error)
   ```
 
   **C implementation:** [mongoc-client.c:2737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-2737)
@@ -1589,12 +1589,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_set_ssl_opts`](../../docs/core_catalog/bindings/db.lm2#L5251)
+- [`db.document\mongoc_client_set_ssl_opts`](../../docs/core_catalog/bindings/db.lm2#L5251)
 
   **Call shape [`mongoc_client_set_ssl_opts`](../../docs/core_catalog/bindings/db.lm2#L5251):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_set_ssl_opts(input_client input_opts)
+  db.document\mongo_c_driver\mongoc_client_set_ssl_opts(input_client input_opts)
   ```
 
   **C implementation:** [mongoc-client.c:1006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-1006)
@@ -1607,12 +1607,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_set_usleep_impl`](../../docs/core_catalog/bindings/db.lm2#L5093)
+- [`db.document\mongoc_client_set_usleep_impl`](../../docs/core_catalog/bindings/db.lm2#L5093)
 
   **Call shape [`mongoc_client_set_usleep_impl`](../../docs/core_catalog/bindings/db.lm2#L5093):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_set_usleep_impl(input_client input_usleep_func input_user_data)
+  db.document\mongo_c_driver\mongoc_client_set_usleep_impl(input_client input_usleep_func input_user_data)
   ```
 
   **C implementation:** [mongoc-util.c:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-util.c&lang=en#line-110)
@@ -1625,12 +1625,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_watch`](../../docs/core_catalog/bindings/db.lm2#L5159)
+- [`db.document\mongoc_client_watch`](../../docs/core_catalog/bindings/db.lm2#L5159)
 
   **Call shape [`mongoc_client_watch`](../../docs/core_catalog/bindings/db.lm2#L5159):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_watch(input_client input_pipeline input_opts)
+  db.document\mongo_c_driver\mongoc_client_watch(input_client input_pipeline input_opts)
   ```
 
   **C implementation:** [mongoc-client.c:2715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-2715)
@@ -1643,12 +1643,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L4954)
+- [`db.document\mongoc_client_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L4954)
 
   **Call shape [`mongoc_client_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L4954):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_write_command_with_opts(input_client input_db_name input_command input_opts input_reply input_error)
+  db.document\mongo_c_driver\mongoc_client_write_command_with_opts(input_client input_db_name input_command input_opts input_reply input_error)
   ```
 
   **C implementation:** [mongoc-client.c:2073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-2073)
@@ -1669,7 +1669,7 @@ A URI specifies addresses and connection options. Create a client or client pool
 | `opt_timer` | A credential-acquisition callback, its user data and token-service request settings. |
 | `description`, `api`, `version`, `sds`, `strict`, `n` | A server description or Server API setting; an array of descriptions has an element count, and strict enables strict API mode. |
 
-- [`db\document\gcp_identity_token_from_gcp_server`](../../docs/core_catalog/bindings/db.lm2#L2288)
+- [`db.document\gcp_identity_token_from_gcp_server`](../../docs/core_catalog/bindings/db.lm2#L2288)
 
   Like `gcp_access_token_from_gcp_server`, but requests an identity token.
 
@@ -1679,7 +1679,7 @@ A URI specifies addresses and connection options. Create a client or client pool
   **Call shape [`gcp_identity_token_from_gcp_server`](../../docs/core_catalog/bindings/db.lm2#L2288):**
 
   ```lm2
-  db\document\mongo_c_driver\gcp_identity_token_from_gcp_server(input_out input_audience input_opt_timer input_error)
+  db.document\mongo_c_driver\gcp_identity_token_from_gcp_server(input_out input_audience input_opt_timer input_error)
   ```
 
   <details>
@@ -1699,12 +1699,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_server_api_copy`](../../docs/core_catalog/bindings/db.lm2#L9990)
+- [`db.document\mongoc_server_api_copy`](../../docs/core_catalog/bindings/db.lm2#L9990)
 
   **Call shape [`mongoc_server_api_copy`](../../docs/core_catalog/bindings/db.lm2#L9990):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_api_copy(input_api)
+  db.document\mongo_c_driver\mongoc_server_api_copy(input_api)
   ```
 
   **C implementation:** [mongoc-server-api.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-api.c&lang=en#line-58)
@@ -1717,12 +1717,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_server_api_destroy`](../../docs/core_catalog/bindings/db.lm2#L11301)
+- [`db.document\mongoc_server_api_destroy`](../../docs/core_catalog/bindings/db.lm2#L11301)
 
   **Call shape [`mongoc_server_api_destroy`](../../docs/core_catalog/bindings/db.lm2#L11301):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_api_destroy(input_api)
+  db.document\mongo_c_driver\mongoc_server_api_destroy(input_api)
   ```
 
   **C implementation:** [mongoc-server-api.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-api.c&lang=en#line-75)
@@ -1735,12 +1735,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_server_api_get_strict`](../../docs/core_catalog/bindings/db.lm2#L9981)
+- [`db.document\mongoc_server_api_get_strict`](../../docs/core_catalog/bindings/db.lm2#L9981)
 
   **Call shape [`mongoc_server_api_get_strict`](../../docs/core_catalog/bindings/db.lm2#L9981):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_api_get_strict(input_api)
+  db.document\mongo_c_driver\mongoc_server_api_get_strict(input_api)
   ```
 
   **C implementation:** [mongoc-server-api.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-api.c&lang=en#line-106)
@@ -1753,12 +1753,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_server_api_get_version`](../../docs/core_catalog/bindings/db.lm2#L9967)
+- [`db.document\mongoc_server_api_get_version`](../../docs/core_catalog/bindings/db.lm2#L9967)
 
   **Call shape [`mongoc_server_api_get_version`](../../docs/core_catalog/bindings/db.lm2#L9967):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_api_get_version(input_api)
+  db.document\mongo_c_driver\mongoc_server_api_get_version(input_api)
   ```
 
   <a id="worked-capi_48788b4fbe8ce1e4"></a>
@@ -1768,10 +1768,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   ```lm2
   ReadMongocServerApiGetVersion:
-      const: api :@db\document\mongo_c_driver\mongoc_server_api_t
-      return: db\document\mongo_c_driver\mongoc_server_api_version_t
+      const: api :@db.document\mongo_c_driver\mongoc_server_api_t
+      return: db.document\mongo_c_driver\mongoc_server_api_version_t
       run:
-          return: db\document\mongo_c_driver\mongoc_server_api_get_version(api)
+          return: db.document\mongo_c_driver\mongoc_server_api_get_version(api)
   ```
 
   Calling `run` yields a `mongoc_server_api_version_t` value that another method of the same input type can receive.
@@ -1786,12 +1786,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_server_api_new`](../../docs/core_catalog/bindings/db.lm2#L8033)
+- [`db.document\mongoc_server_api_new`](../../docs/core_catalog/bindings/db.lm2#L8033)
 
   **Call shape [`mongoc_server_api_new`](../../docs/core_catalog/bindings/db.lm2#L8033):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_api_new(input_version)
+  db.document\mongo_c_driver\mongoc_server_api_new(input_version)
   ```
 
   **C implementation:** [mongoc-server-api.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-api.c&lang=en#line-45)
@@ -1804,12 +1804,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_server_api_strict`](../../docs/core_catalog/bindings/db.lm2#L7073)
+- [`db.document\mongoc_server_api_strict`](../../docs/core_catalog/bindings/db.lm2#L7073)
 
   **Call shape [`mongoc_server_api_strict`](../../docs/core_catalog/bindings/db.lm2#L7073):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_api_strict(input_api input_strict)
+  db.document\mongo_c_driver\mongoc_server_api_strict(input_api input_strict)
   ```
 
   **C implementation:** [mongoc-server-api.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-api.c&lang=en#line-85)
@@ -1822,12 +1822,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_server_api_version_from_string`](../../docs/core_catalog/bindings/db.lm2#L1365)
+- [`db.document\mongoc_server_api_version_from_string`](../../docs/core_catalog/bindings/db.lm2#L1365)
 
   **Call shape [`mongoc_server_api_version_from_string`](../../docs/core_catalog/bindings/db.lm2#L1365):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_api_version_from_string(input_version input_out)
+  db.document\mongo_c_driver\mongoc_server_api_version_from_string(input_version input_out)
   ```
 
   **C implementation:** [mongoc-server-api.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-api.c&lang=en#line-34)
@@ -1840,12 +1840,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_server_api_version_to_string`](../../docs/core_catalog/bindings/db.lm2#L8024)
+- [`db.document\mongoc_server_api_version_to_string`](../../docs/core_catalog/bindings/db.lm2#L8024)
 
   **Call shape [`mongoc_server_api_version_to_string`](../../docs/core_catalog/bindings/db.lm2#L8024):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_api_version_to_string(input_version)
+  db.document\mongo_c_driver\mongoc_server_api_version_to_string(input_version)
   ```
 
   **C implementation:** [mongoc-server-api.c:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-api.c&lang=en#line-23)
@@ -1858,7 +1858,7 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_server_description_compressor_id`](../../docs/core_catalog/bindings/db.lm2#L10016)
+- [`db.document\mongoc_server_description_compressor_id`](../../docs/core_catalog/bindings/db.lm2#L10016)
 
   --------------------------------------------------------------------------
 
@@ -1869,7 +1869,7 @@ A URI specifies addresses and connection options. Create a client or client pool
   **Call shape [`mongoc_server_description_compressor_id`](../../docs/core_catalog/bindings/db.lm2#L10016):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_description_compressor_id(input_description)
+  db.document\mongo_c_driver\mongoc_server_description_compressor_id(input_description)
   ```
 
   <details>
@@ -1891,7 +1891,7 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_server_description_destroy`](../../docs/core_catalog/bindings/db.lm2#L11312)
+- [`db.document\mongoc_server_description_destroy`](../../docs/core_catalog/bindings/db.lm2#L11312)
 
   --------------------------------------------------------------------------
 
@@ -1905,7 +1905,7 @@ A URI specifies addresses and connection options. Create a client or client pool
   **Call shape [`mongoc_server_description_destroy`](../../docs/core_catalog/bindings/db.lm2#L11312):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_description_destroy(input_description)
+  db.document\mongo_c_driver\mongoc_server_description_destroy(input_description)
   ```
 
   <details>
@@ -1928,7 +1928,7 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_server_description_hello_response`](../../docs/core_catalog/bindings/db.lm2#L10048)
+- [`db.document\mongoc_server_description_hello_response`](../../docs/core_catalog/bindings/db.lm2#L10048)
 
   --------------------------------------------------------------------------
 
@@ -1939,7 +1939,7 @@ A URI specifies addresses and connection options. Create a client or client pool
   **Call shape [`mongoc_server_description_hello_response`](../../docs/core_catalog/bindings/db.lm2#L10048):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_description_hello_response(input_description)
+  db.document\mongo_c_driver\mongoc_server_description_hello_response(input_description)
   ```
 
   <details>
@@ -1961,7 +1961,7 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_server_description_host`](../../docs/core_catalog/bindings/db.lm2#L10061)
+- [`db.document\mongoc_server_description_host`](../../docs/core_catalog/bindings/db.lm2#L10061)
 
   --------------------------------------------------------------------------
 
@@ -1972,7 +1972,7 @@ A URI specifies addresses and connection options. Create a client or client pool
   **Call shape [`mongoc_server_description_host`](../../docs/core_catalog/bindings/db.lm2#L10061):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_description_host(input_description)
+  db.document\mongo_c_driver\mongoc_server_description_host(input_description)
   ```
 
   <details>
@@ -1994,7 +1994,7 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_server_description_id`](../../docs/core_catalog/bindings/db.lm2#L10084)
+- [`db.document\mongoc_server_description_id`](../../docs/core_catalog/bindings/db.lm2#L10084)
 
   --------------------------------------------------------------------------
 
@@ -2005,7 +2005,7 @@ A URI specifies addresses and connection options. Create a client or client pool
   **Call shape [`mongoc_server_description_id`](../../docs/core_catalog/bindings/db.lm2#L10084):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_description_id(input_description)
+  db.document\mongo_c_driver\mongoc_server_description_id(input_description)
   ```
 
   <details>
@@ -2027,12 +2027,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_server_description_last_update_time`](../../docs/core_catalog/bindings/db.lm2#L10026)
+- [`db.document\mongoc_server_description_last_update_time`](../../docs/core_catalog/bindings/db.lm2#L10026)
 
   **Call shape [`mongoc_server_description_last_update_time`](../../docs/core_catalog/bindings/db.lm2#L10026):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_description_last_update_time(input_description)
+  db.document\mongo_c_driver\mongoc_server_description_last_update_time(input_description)
   ```
 
   **C implementation:** [mongoc-server-description.c:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-description.c&lang=en#line-304)
@@ -2045,14 +2045,14 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_server_description_new_copy`](../../docs/core_catalog/bindings/db.lm2#L10072)
+- [`db.document\mongoc_server_description_new_copy`](../../docs/core_catalog/bindings/db.lm2#L10072)
 
   -------------------------------------------------------------------------
 
   **Call shape [`mongoc_server_description_new_copy`](../../docs/core_catalog/bindings/db.lm2#L10072):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_description_new_copy(input_description)
+  db.document\mongo_c_driver\mongoc_server_description_new_copy(input_description)
   ```
 
   <details>
@@ -2076,7 +2076,7 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_server_description_round_trip_time`](../../docs/core_catalog/bindings/db.lm2#L10035)
+- [`db.document\mongoc_server_description_round_trip_time`](../../docs/core_catalog/bindings/db.lm2#L10035)
 
   --------------------------------------------------------------------------
 
@@ -2087,7 +2087,7 @@ A URI specifies addresses and connection options. Create a client or client pool
   **Call shape [`mongoc_server_description_round_trip_time`](../../docs/core_catalog/bindings/db.lm2#L10035):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_description_round_trip_time(input_description)
+  db.document\mongo_c_driver\mongoc_server_description_round_trip_time(input_description)
   ```
 
   <details>
@@ -2110,7 +2110,7 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_server_description_type`](../../docs/core_catalog/bindings/db.lm2#L10003)
+- [`db.document\mongoc_server_description_type`](../../docs/core_catalog/bindings/db.lm2#L10003)
 
   --------------------------------------------------------------------------
 
@@ -2121,7 +2121,7 @@ A URI specifies addresses and connection options. Create a client or client pool
   **Call shape [`mongoc_server_description_type`](../../docs/core_catalog/bindings/db.lm2#L10003):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_description_type(input_description)
+  db.document\mongo_c_driver\mongoc_server_description_type(input_description)
   ```
 
   <details>
@@ -2144,12 +2144,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_server_descriptions_destroy_all`](../../docs/core_catalog/bindings/db.lm2#L7851)
+- [`db.document\mongoc_server_descriptions_destroy_all`](../../docs/core_catalog/bindings/db.lm2#L7851)
 
   **Call shape [`mongoc_server_descriptions_destroy_all`](../../docs/core_catalog/bindings/db.lm2#L7851):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_descriptions_destroy_all(input_sds input_n)
+  db.document\mongo_c_driver\mongoc_server_descriptions_destroy_all(input_sds input_n)
   ```
 
   **C implementation:** [mongoc-client.c:2440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-2440)
@@ -2162,12 +2162,12 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_ssl_opt_get_default`](../../docs/core_catalog/bindings/db.lm2#L8130)
+- [`db.document\mongoc_ssl_opt_get_default`](../../docs/core_catalog/bindings/db.lm2#L8130)
 
   **Call shape [`mongoc_ssl_opt_get_default`](../../docs/core_catalog/bindings/db.lm2#L8130):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_ssl_opt_get_default()
+  db.document\mongo_c_driver\mongoc_ssl_opt_get_default()
   ```
 
   **C implementation:** [mongoc-ssl.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-ssl.c&lang=en#line-56)

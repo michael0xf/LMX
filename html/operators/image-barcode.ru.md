@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `image\barcode`.
+Группа: `image.barcode`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -34,7 +34,7 @@
 | `x`, `y`, `channel` | Координаты пикселя и выбираемый цветовой канал. |
 | `prop`, `value`, `scale`, `sizeIdx`, `symbolFormat`, `bReaderProgramming`, `headerBytes`, `style` | Выбранное свойство и значение, поля/масштаб кода, формат символа и настройки декодирования. sizeIdx выбирает размер символа из таблицы библиотеки. |
 
-- [`image\barcode\dmtxDecodeCreate`](../../docs/core_catalog/bindings/image.lm2#L771)
+- [`image.barcode\dmtxDecodeCreate`](../../docs/core_catalog/bindings/image.lm2#L771)
 
   dmtxdecode.c
 
@@ -43,7 +43,7 @@
   **Форма вызова [`dmtxDecodeCreate`](../../docs/core_catalog/bindings/image.lm2#L771):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxDecodeCreate(input_img input_scale)
+  image.barcode\libdmtx\dmtxDecodeCreate(input_img input_scale)
   ```
 
   <details>
@@ -63,12 +63,12 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxDecodeCreateDiagnostic`](../../docs/core_catalog/bindings/image.lm2#L668)
+- [`image.barcode\dmtxDecodeCreateDiagnostic`](../../docs/core_catalog/bindings/image.lm2#L668)
 
   **Форма вызова [`dmtxDecodeCreateDiagnostic`](../../docs/core_catalog/bindings/image.lm2#L668):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxDecodeCreateDiagnostic(input_dec input_totalBytes input_headerBytes input_style)
+  image.barcode\libdmtx\dmtxDecodeCreateDiagnostic(input_dec input_totalBytes input_headerBytes input_style)
   ```
 
   **Реализация C:** [dmtxdecode.c:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-492)
@@ -81,7 +81,7 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxDecodeSetProp`](../../docs/core_catalog/bindings/image.lm2#L521)
+- [`image.barcode\dmtxDecodeSetProp`](../../docs/core_catalog/bindings/image.lm2#L521)
 
   Установить свойство поведения декодирования
 
@@ -90,7 +90,7 @@
   **Форма вызова [`dmtxDecodeSetProp`](../../docs/core_catalog/bindings/image.lm2#L521):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxDecodeSetProp(input_dec input_prop input_value)
+  image.barcode\libdmtx\dmtxDecodeSetProp(input_dec input_prop input_value)
   ```
 
   **Реализация C:** [dmtxdecode.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-96)
@@ -103,7 +103,7 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxEncodeCreate`](../../docs/core_catalog/bindings/image.lm2#L1057)
+- [`image.barcode\dmtxEncodeCreate`](../../docs/core_catalog/bindings/image.lm2#L1057)
 
   dmtxencode.c
 
@@ -112,7 +112,7 @@
   **Форма вызова [`dmtxEncodeCreate`](../../docs/core_catalog/bindings/image.lm2#L1057):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxEncodeCreate()
+  image.barcode\libdmtx\dmtxEncodeCreate()
   ```
 
   <details>
@@ -132,12 +132,12 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxEncodeDataMatrix`](../../docs/core_catalog/bindings/image.lm2#L729)
+- [`image.barcode\dmtxEncodeDataMatrix`](../../docs/core_catalog/bindings/image.lm2#L729)
 
   **Форма вызова [`dmtxEncodeDataMatrix`](../../docs/core_catalog/bindings/image.lm2#L729):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxEncodeDataMatrix(input_enc input_n input_s input_bReaderProgramming)
+  image.barcode\libdmtx\dmtxEncodeDataMatrix(input_enc input_n input_s input_bReaderProgramming)
   ```
 
   Источник: [dmtx.h:564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-564) · [LMX adapter: image.lm2:718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-718) · [dmtx.h:564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-564) · [LMX adapter: image.lm2:718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-718)
@@ -162,20 +162,20 @@
       return: int
       run:
           input :[]char "box-42\0"
-          encoder :@image\barcode\libdmtx\DmtxEncode image\barcode\dmtxEncodeCreate()
+          encoder :@image.barcode\libdmtx\DmtxEncode image.barcode\dmtxEncodeCreate()
           Standard\assert(encoder != 0)
-          Standard\assert(image\barcode\dmtxEncodeDataMatrix(encoder, 6, (cast: (@uchar) @input[0]), DmtxNative\DmtxFalse()) = DmtxNative\DmtxPass())
-          decoder :@image\barcode\libdmtx\DmtxDecode image\barcode\dmtxDecodeCreate(encoder\image, 1)
+          Standard\assert(image.barcode\dmtxEncodeDataMatrix(encoder, 6, (cast: (@uchar) @input[0]), DmtxNative\DmtxFalse()) = DmtxNative\DmtxPass())
+          decoder :@image.barcode\libdmtx\DmtxDecode image.barcode\dmtxDecodeCreate(encoder\image, 1)
           Standard\assert(decoder != 0)
-          limit :image\barcode\libdmtx\DmtxTime image\barcode\dmtxTimeAdd(image\barcode\dmtxTimeNow(), 2000)
-          region :@image\barcode\libdmtx\DmtxRegion image\barcode\dmtxRegionFindNext(decoder, @limit)
+          limit :image.barcode\libdmtx\DmtxTime image.barcode\dmtxTimeAdd(image.barcode\dmtxTimeNow(), 2000)
+          region :@image.barcode\libdmtx\DmtxRegion image.barcode\dmtxRegionFindNext(decoder, @limit)
           Standard\assert(region != 0)
-          message :@image\barcode\libdmtx\DmtxMessage image\barcode\dmtxDecodeMatrixRegion(decoder, region, DmtxNative\DmtxUndefined())
+          message :@image.barcode\libdmtx\DmtxMessage image.barcode\dmtxDecodeMatrixRegion(decoder, region, DmtxNative\DmtxUndefined())
           Standard\assert(message != 0 && message\outputIdx = 6 && Standard\memcmp(message\output, @input[0], 6) = 0)
-          Standard\assert(image\barcode\dmtxMessageDestroy(@message) = DmtxNative\DmtxPass())
-          Standard\assert(image\barcode\dmtxRegionDestroy(@region) = DmtxNative\DmtxPass())
-          Standard\assert(image\barcode\dmtxDecodeDestroy(@decoder) = DmtxNative\DmtxPass())
-          Standard\assert(image\barcode\dmtxEncodeDestroy(@encoder) = DmtxNative\DmtxPass())
+          Standard\assert(image.barcode\dmtxMessageDestroy(@message) = DmtxNative\DmtxPass())
+          Standard\assert(image.barcode\dmtxRegionDestroy(@region) = DmtxNative\DmtxPass())
+          Standard\assert(image.barcode\dmtxDecodeDestroy(@decoder) = DmtxNative\DmtxPass())
+          Standard\assert(image.barcode\dmtxEncodeDestroy(@encoder) = DmtxNative\DmtxPass())
           Standard\puts("Data Matrix: box-42")
           return: 0
   ```
@@ -184,7 +184,7 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_dmtx_roundtrip.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_dmtx_roundtrip.lm3&lang=ru&ref=main#line-1)
 
-- [`image\barcode\dmtxEncodeDataMosaic`](../../docs/core_catalog/bindings/image.lm2#L713)
+- [`image.barcode\dmtxEncodeDataMosaic`](../../docs/core_catalog/bindings/image.lm2#L713)
 
   Преобразование сообщения в изображение мозаики данных
 
@@ -193,7 +193,7 @@
   **Форма вызова [`dmtxEncodeDataMosaic`](../../docs/core_catalog/bindings/image.lm2#L713):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxEncodeDataMosaic(input_enc input_n input_s)
+  image.barcode\libdmtx\dmtxEncodeDataMosaic(input_enc input_n input_s)
   ```
 
   <details>
@@ -215,7 +215,7 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxEncodeDestroy`](../../docs/core_catalog/bindings/image.lm2#L1159)
+- [`image.barcode\dmtxEncodeDestroy`](../../docs/core_catalog/bindings/image.lm2#L1159)
 
   Деинициализация структуры кодирования
 
@@ -224,7 +224,7 @@
   **Форма вызова [`dmtxEncodeDestroy`](../../docs/core_catalog/bindings/image.lm2#L1159):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxEncodeDestroy(input_enc)
+  image.barcode\libdmtx\dmtxEncodeDestroy(input_enc)
   ```
 
   **Реализация C:** [dmtxencode.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=ru#line-67)
@@ -237,7 +237,7 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxEncodeGetProp`](../../docs/core_catalog/bindings/image.lm2#L682)
+- [`image.barcode\dmtxEncodeGetProp`](../../docs/core_catalog/bindings/image.lm2#L682)
 
   Получить свойство поведения кодирования
 
@@ -246,7 +246,7 @@
   **Форма вызова [`dmtxEncodeGetProp`](../../docs/core_catalog/bindings/image.lm2#L682):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxEncodeGetProp(input_enc input_prop)
+  image.barcode\libdmtx\dmtxEncodeGetProp(input_enc input_prop)
   ```
 
   <a id="worked-capi_95e595b61076b3d5"></a>
@@ -256,7 +256,7 @@
 
   ```lm2
   int:
-      observed := image\barcode\libdmtx\dmtxEncodeGetProp(enc prop)
+      observed := image.barcode\libdmtx\dmtxEncodeGetProp(enc prop)
       matches := observed = expected
   ```
 
@@ -272,7 +272,7 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxEncodeSetProp`](../../docs/core_catalog/bindings/image.lm2#L697)
+- [`image.barcode\dmtxEncodeSetProp`](../../docs/core_catalog/bindings/image.lm2#L697)
 
   Установить свойство поведения кодирования
 
@@ -281,7 +281,7 @@
   **Форма вызова [`dmtxEncodeSetProp`](../../docs/core_catalog/bindings/image.lm2#L697):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxEncodeSetProp(input_enc input_prop input_value)
+  image.barcode\libdmtx\dmtxEncodeSetProp(input_enc input_prop input_value)
   ```
 
   **Реализация C:** [dmtxencode.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=ru#line-96)
@@ -294,7 +294,7 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxImageCreate`](../../docs/core_catalog/bindings/image.lm2#L1029)
+- [`image.barcode\dmtxImageCreate`](../../docs/core_catalog/bindings/image.lm2#L1029)
 
   dmtximage.c
 
@@ -303,7 +303,7 @@
   **Форма вызова [`dmtxImageCreate`](../../docs/core_catalog/bindings/image.lm2#L1029):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxImageCreate(input_pxl input_width input_height input_pack)
+  image.barcode\libdmtx\dmtxImageCreate(input_pxl input_width input_height input_pack)
   ```
 
   <details>
@@ -323,7 +323,7 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxImageGetByteOffset`](../../docs/core_catalog/bindings/image.lm2#L812)
+- [`image.barcode\dmtxImageGetByteOffset`](../../docs/core_catalog/bindings/image.lm2#L812)
 
   Возвращает offset пикселей для изображения
 
@@ -332,7 +332,7 @@
   **Форма вызова [`dmtxImageGetByteOffset`](../../docs/core_catalog/bindings/image.lm2#L812):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxImageGetByteOffset(input_img input_x input_y)
+  image.barcode\libdmtx\dmtxImageGetByteOffset(input_img input_x input_y)
   ```
 
   **Реализация C:** [dmtximage.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-255)
@@ -345,12 +345,12 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxImageSetChannel`](../../docs/core_catalog/bindings/image.lm2#L784)
+- [`image.barcode\dmtxImageSetChannel`](../../docs/core_catalog/bindings/image.lm2#L784)
 
   **Форма вызова [`dmtxImageSetChannel`](../../docs/core_catalog/bindings/image.lm2#L784):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxImageSetChannel(input_img input_channelStart input_bitsPerChannel)
+  image.barcode\libdmtx\dmtxImageSetChannel(input_img input_channelStart input_bitsPerChannel)
   ```
 
   **Реализация C:** [dmtximage.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-168)
@@ -363,12 +363,12 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxImageSetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L843)
+- [`image.barcode\dmtxImageSetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L843)
 
   **Форма вызова [`dmtxImageSetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L843):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxImageSetPixelValue(input_img input_x input_y input_channel input_value)
+  image.barcode\libdmtx\dmtxImageSetPixelValue(input_img input_x input_y input_channel input_value)
   ```
 
   **Реализация C:** [dmtximage.c:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-319)
@@ -381,7 +381,7 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxImageSetProp`](../../docs/core_catalog/bindings/image.lm2#L798)
+- [`image.barcode\dmtxImageSetProp`](../../docs/core_catalog/bindings/image.lm2#L798)
 
   Установить свойство изображения
 
@@ -390,7 +390,7 @@
   **Форма вызова [`dmtxImageSetProp`](../../docs/core_catalog/bindings/image.lm2#L798):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxImageSetProp(input_img input_prop input_value)
+  image.barcode\libdmtx\dmtxImageSetProp(input_img input_prop input_value)
   ```
 
   **Реализация C:** [dmtximage.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-190)
@@ -403,7 +403,7 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxMessageCreate`](../../docs/core_catalog/bindings/image.lm2#L281)
+- [`image.barcode\dmtxMessageCreate`](../../docs/core_catalog/bindings/image.lm2#L281)
 
   dmtxmessage.c
 
@@ -412,7 +412,7 @@
   **Форма вызова [`dmtxMessageCreate`](../../docs/core_catalog/bindings/image.lm2#L281):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMessageCreate(input_sizeIdx input_symbolFormat)
+  image.barcode\libdmtx\dmtxMessageCreate(input_sizeIdx input_symbolFormat)
   ```
 
   <details>
@@ -432,7 +432,7 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxRegionCreate`](../../docs/core_catalog/bindings/image.lm2#L1099)
+- [`image.barcode\dmtxRegionCreate`](../../docs/core_catalog/bindings/image.lm2#L1099)
 
   dmtxregion.c
 
@@ -441,7 +441,7 @@
   **Форма вызова [`dmtxRegionCreate`](../../docs/core_catalog/bindings/image.lm2#L1099):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxRegionCreate(input_reg)
+  image.barcode\libdmtx\dmtxRegionCreate(input_reg)
   ```
 
   <details>
@@ -474,7 +474,7 @@
 | `x`, `y`, `channel` | Координаты пикселя и выбираемый цветовой канал. |
 | `prop`, `value`, `sizeIdx`, `fix` | Выбранное свойство и значение, поля/масштаб кода, формат символа и настройки декодирования. sizeIdx выбирает размер символа из таблицы библиотеки. |
 
-- [`image\barcode\dmtxDecodeDestroy`](../../docs/core_catalog/bindings/image.lm2#L1147)
+- [`image.barcode\dmtxDecodeDestroy`](../../docs/core_catalog/bindings/image.lm2#L1147)
 
   Деинициализация структуры декодирования
 
@@ -483,7 +483,7 @@
   **Форма вызова [`dmtxDecodeDestroy`](../../docs/core_catalog/bindings/image.lm2#L1147):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxDecodeDestroy(input_dec)
+  image.barcode\libdmtx\dmtxDecodeDestroy(input_dec)
   ```
 
   **Реализация C:** [dmtxdecode.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-73)
@@ -496,7 +496,7 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxDecodeGetCache`](../../docs/core_catalog/bindings/image.lm2#L549)
+- [`image.barcode\dmtxDecodeGetCache`](../../docs/core_catalog/bindings/image.lm2#L549)
 
   Возвращает ххх
 
@@ -505,7 +505,7 @@
   **Форма вызова [`dmtxDecodeGetCache`](../../docs/core_catalog/bindings/image.lm2#L549):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxDecodeGetCache(input_dec input_x input_y)
+  image.barcode\libdmtx\dmtxDecodeGetCache(input_dec input_x input_y)
   ```
 
   **Реализация C:** [dmtxdecode.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-205)
@@ -518,12 +518,12 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxDecodeGetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L565)
+- [`image.barcode\dmtxDecodeGetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L565)
 
   **Форма вызова [`dmtxDecodeGetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L565):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxDecodeGetPixelValue(input_dec input_x input_y input_channel input_value)
+  image.barcode\libdmtx\dmtxDecodeGetPixelValue(input_dec input_x input_y input_channel input_value)
   ```
 
   **Реализация C:** [dmtxdecode.c:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-228)
@@ -536,7 +536,7 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxDecodeGetProp`](../../docs/core_catalog/bindings/image.lm2#L506)
+- [`image.barcode\dmtxDecodeGetProp`](../../docs/core_catalog/bindings/image.lm2#L506)
 
   Получить свойство поведения декодирования
 
@@ -545,7 +545,7 @@
   **Форма вызова [`dmtxDecodeGetProp`](../../docs/core_catalog/bindings/image.lm2#L506):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxDecodeGetProp(input_dec input_prop)
+  image.barcode\libdmtx\dmtxDecodeGetProp(input_dec input_prop)
   ```
 
   <a id="worked-capi_13f85e5700306751"></a>
@@ -555,7 +555,7 @@
 
   ```lm2
   int:
-      observed := image\barcode\libdmtx\dmtxDecodeGetProp(dec prop)
+      observed := image.barcode\libdmtx\dmtxDecodeGetProp(dec prop)
       matches := observed = expected
   ```
 
@@ -571,7 +571,7 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxDecodeMatrixRegion`](../../docs/core_catalog/bindings/image.lm2#L611)
+- [`image.barcode\dmtxDecodeMatrixRegion`](../../docs/core_catalog/bindings/image.lm2#L611)
 
   Преобразование подходящей области Data Matrix в декодированное сообщение.
 
@@ -580,7 +580,7 @@
   **Форма вызова [`dmtxDecodeMatrixRegion`](../../docs/core_catalog/bindings/image.lm2#L611):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxDecodeMatrixRegion(input_dec input_reg input_fix)
+  image.barcode\libdmtx\dmtxDecodeMatrixRegion(input_dec input_reg input_fix)
   ```
 
   **Реализация C:** [dmtxdecode.c:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-331)
@@ -593,7 +593,7 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxDecodeMosaicRegion`](../../docs/core_catalog/bindings/image.lm2#L621)
+- [`image.barcode\dmtxDecodeMosaicRegion`](../../docs/core_catalog/bindings/image.lm2#L621)
 
   Преобразование подходящей области мозаики данных в декодированное сообщение.
 
@@ -602,7 +602,7 @@
   **Форма вызова [`dmtxDecodeMosaicRegion`](../../docs/core_catalog/bindings/image.lm2#L621):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxDecodeMosaicRegion(input_dec input_reg input_fix)
+  image.barcode\libdmtx\dmtxDecodeMosaicRegion(input_dec input_reg input_fix)
   ```
 
   **Реализация C:** [dmtxdecode.c:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-428)
@@ -615,7 +615,7 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxDecodePopulatedArray`](../../docs/core_catalog/bindings/image.lm2#L415)
+- [`image.barcode\dmtxDecodePopulatedArray`](../../docs/core_catalog/bindings/image.lm2#L415)
 
   Удалена часть function dmtxDecodeMatrixRegion для анализа собственного array.
 
@@ -624,7 +624,7 @@
   **Форма вызова [`dmtxDecodePopulatedArray`](../../docs/core_catalog/bindings/image.lm2#L415):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxDecodePopulatedArray(input_sizeIdx input_msg input_fix)
+  image.barcode\libdmtx\dmtxDecodePopulatedArray(input_sizeIdx input_msg input_fix)
   ```
 
   <details>
@@ -645,7 +645,7 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxRegionScanPixel`](../../docs/core_catalog/bindings/image.lm2#L535)
+- [`image.barcode\dmtxRegionScanPixel`](../../docs/core_catalog/bindings/image.lm2#L535)
 
   Сканируйте отдельный пиксель на наличие края штрих-кода
 
@@ -654,7 +654,7 @@
   **Форма вызова [`dmtxRegionScanPixel`](../../docs/core_catalog/bindings/image.lm2#L535):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxRegionScanPixel(input_dec input_x input_y)
+  image.barcode\libdmtx\dmtxRegionScanPixel(input_dec input_x input_y)
   ```
 
   **Реализация C:** [dmtxregion.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=ru#line-147)
@@ -679,7 +679,7 @@
 | `sizeIdx`, `attribute`, `blockIdx` | Размер символа, запрашиваемый атрибут и номер блока данных. |
 | `mapping`, `row`, `col`, `rows`, `cols` | Карта модулей символа, координаты модуля и размеры карты. |
 
-- [`image\barcode\dmtxGetBlockDataSize`](../../docs/core_catalog/bindings/image.lm2#L269)
+- [`image.barcode\dmtxGetBlockDataSize`](../../docs/core_catalog/bindings/image.lm2#L269)
 
   Получить размер данных для определенного размера символа и номера блока
 
@@ -688,7 +688,7 @@
   **Форма вызова [`dmtxGetBlockDataSize`](../../docs/core_catalog/bindings/image.lm2#L269):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxGetBlockDataSize(input_sizeIdx input_blockIdx)
+  image.barcode\libdmtx\dmtxGetBlockDataSize(input_sizeIdx input_blockIdx)
   ```
 
   <a id="worked-capi_1ae0e69ff7a5d2c0"></a>
@@ -698,7 +698,7 @@
 
   ```lm2
   int:
-      measured := image\barcode\libdmtx\dmtxGetBlockDataSize(sizeIdx blockIdx)
+      measured := image.barcode\libdmtx\dmtxGetBlockDataSize(sizeIdx blockIdx)
       atLeast16 := measured >= 16
   ```
 
@@ -714,7 +714,7 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxGetSymbolAttribute`](../../docs/core_catalog/bindings/image.lm2#L245)
+- [`image.barcode\dmtxGetSymbolAttribute`](../../docs/core_catalog/bindings/image.lm2#L245)
 
   Получить свойство на основе размера символа
 
@@ -723,7 +723,7 @@
   **Форма вызова [`dmtxGetSymbolAttribute`](../../docs/core_catalog/bindings/image.lm2#L245):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxGetSymbolAttribute(input_attribute input_sizeIdx)
+  image.barcode\libdmtx\dmtxGetSymbolAttribute(input_attribute input_sizeIdx)
   ```
 
   **Реализация C:** [dmtxsymbol.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxsymbol.c&lang=ru#line-47)
@@ -736,14 +736,14 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxSymbolModuleStatus`](../../docs/core_catalog/bindings/image.lm2#L874)
+- [`image.barcode\dmtxSymbolModuleStatus`](../../docs/core_catalog/bindings/image.lm2#L874)
 
   dmtxsymbol.c
 
   **Форма вызова [`dmtxSymbolModuleStatus`](../../docs/core_catalog/bindings/image.lm2#L874):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxSymbolModuleStatus(input_mapping input_sizeIdx input_row input_col)
+  image.barcode\libdmtx\dmtxSymbolModuleStatus(input_mapping input_sizeIdx input_row input_col)
   ```
 
   <details>
@@ -763,7 +763,7 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\getSizeIdxFromSymbolDimension`](../../docs/core_catalog/bindings/image.lm2#L257)
+- [`image.barcode\getSizeIdxFromSymbolDimension`](../../docs/core_catalog/bindings/image.lm2#L257)
 
   Получить index символа из строк и столбцов
 
@@ -772,7 +772,7 @@
   **Форма вызова [`getSizeIdxFromSymbolDimension`](../../docs/core_catalog/bindings/image.lm2#L257):**
 
   ```lm2
-  image\barcode\libdmtx\getSizeIdxFromSymbolDimension(input_rows input_cols)
+  image.barcode\libdmtx\getSizeIdxFromSymbolDimension(input_rows input_cols)
   ```
 
   **Реализация C:** [dmtxsymbol.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxsymbol.c&lang=ru#line-26)
@@ -801,12 +801,12 @@
 | `vOut` | Вектор назначения для арифметического результата. |
 | `s` | Скалярный множитель вектора. |
 
-- [`image\barcode\dmtxVector2Add`](../../docs/core_catalog/bindings/image.lm2#L988)
+- [`image.barcode\dmtxVector2Add`](../../docs/core_catalog/bindings/image.lm2#L988)
 
   **Форма вызова [`dmtxVector2Add`](../../docs/core_catalog/bindings/image.lm2#L988):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxVector2Add(input_vOut input_v1 input_v2)
+  image.barcode\libdmtx\dmtxVector2Add(input_vOut input_v1 input_v2)
   ```
 
   **Реализация C:** [dmtxvector2.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=ru#line-35)
@@ -819,14 +819,14 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxVector2AddTo`](../../docs/core_catalog/bindings/image.lm2#L955)
+- [`image.barcode\dmtxVector2AddTo`](../../docs/core_catalog/bindings/image.lm2#L955)
 
   dmtxvector2.c
 
   **Форма вызова [`dmtxVector2AddTo`](../../docs/core_catalog/bindings/image.lm2#L955):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxVector2AddTo(input_v1 input_v2)
+  image.barcode\libdmtx\dmtxVector2AddTo(input_v1 input_v2)
   ```
 
   **Реализация C:** [dmtxvector2.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=ru#line-22)
@@ -839,12 +839,12 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxVector2Cross`](../../docs/core_catalog/bindings/image.lm2#L1120)
+- [`image.barcode\dmtxVector2Cross`](../../docs/core_catalog/bindings/image.lm2#L1120)
 
   **Форма вызова [`dmtxVector2Cross`](../../docs/core_catalog/bindings/image.lm2#L1120):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxVector2Cross(input_v1 input_v2)
+  image.barcode\libdmtx\dmtxVector2Cross(input_v1 input_v2)
   ```
 
   **Реализация C:** [dmtxvector2.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=ru#line-97)
@@ -857,12 +857,12 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxVector2Dot`](../../docs/core_catalog/bindings/image.lm2#L1126)
+- [`image.barcode\dmtxVector2Dot`](../../docs/core_catalog/bindings/image.lm2#L1126)
 
   **Форма вызова [`dmtxVector2Dot`](../../docs/core_catalog/bindings/image.lm2#L1126):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxVector2Dot(input_v1 input_v2)
+  image.barcode\libdmtx\dmtxVector2Dot(input_v1 input_v2)
   ```
 
   **Реализация C:** [dmtxvector2.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=ru#line-126)
@@ -875,12 +875,12 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxVector2Mag`](../../docs/core_catalog/bindings/image.lm2#L1135)
+- [`image.barcode\dmtxVector2Mag`](../../docs/core_catalog/bindings/image.lm2#L1135)
 
   **Форма вызова [`dmtxVector2Mag`](../../docs/core_catalog/bindings/image.lm2#L1135):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxVector2Mag(input_v)
+  image.barcode\libdmtx\dmtxVector2Mag(input_v)
   ```
 
   **Реализация C:** [dmtxvector2.c:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=ru#line-136)
@@ -893,12 +893,12 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxVector2Norm`](../../docs/core_catalog/bindings/image.lm2#L1109)
+- [`image.barcode\dmtxVector2Norm`](../../docs/core_catalog/bindings/image.lm2#L1109)
 
   **Форма вызова [`dmtxVector2Norm`](../../docs/core_catalog/bindings/image.lm2#L1109):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxVector2Norm(input_v)
+  image.barcode\libdmtx\dmtxVector2Norm(input_v)
   ```
 
   <a id="worked-capi_9dba7c51be2d0216"></a>
@@ -907,7 +907,7 @@
   Вектор edge идёт вдоль стороны штрихкода и имеет координаты 3 и 4. Приведём его длину к единице.
 
   ```lm2
-  original :double image\barcode\libdmtx\dmtxVector2Norm(edge)
+  original :double image.barcode\libdmtx\dmtxVector2Norm(edge)
   usable :int (original > 0.0)
   ```
 
@@ -923,12 +923,12 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxVector2Scale`](../../docs/core_catalog/bindings/image.lm2#L975)
+- [`image.barcode\dmtxVector2Scale`](../../docs/core_catalog/bindings/image.lm2#L975)
 
   **Форма вызова [`dmtxVector2Scale`](../../docs/core_catalog/bindings/image.lm2#L975):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxVector2Scale(input_vOut input_v input_s)
+  image.barcode\libdmtx\dmtxVector2Scale(input_vOut input_v input_s)
   ```
 
   **Реализация C:** [dmtxvector2.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=ru#line-85)
@@ -941,12 +941,12 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxVector2ScaleBy`](../../docs/core_catalog/bindings/image.lm2#L900)
+- [`image.barcode\dmtxVector2ScaleBy`](../../docs/core_catalog/bindings/image.lm2#L900)
 
   **Форма вызова [`dmtxVector2ScaleBy`](../../docs/core_catalog/bindings/image.lm2#L900):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxVector2ScaleBy(input_v input_s)
+  image.barcode\libdmtx\dmtxVector2ScaleBy(input_v input_s)
   ```
 
   **Реализация C:** [dmtxvector2.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=ru#line-72)
@@ -959,12 +959,12 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxVector2Sub`](../../docs/core_catalog/bindings/image.lm2#L995)
+- [`image.barcode\dmtxVector2Sub`](../../docs/core_catalog/bindings/image.lm2#L995)
 
   **Форма вызова [`dmtxVector2Sub`](../../docs/core_catalog/bindings/image.lm2#L995):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxVector2Sub(input_vOut input_v1 input_v2)
+  image.barcode\libdmtx\dmtxVector2Sub(input_vOut input_v1 input_v2)
   ```
 
   **Реализация C:** [dmtxvector2.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=ru#line-60)
@@ -977,12 +977,12 @@
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxVector2SubFrom`](../../docs/core_catalog/bindings/image.lm2#L961)
+- [`image.barcode\dmtxVector2SubFrom`](../../docs/core_catalog/bindings/image.lm2#L961)
 
   **Форма вызова [`dmtxVector2SubFrom`](../../docs/core_catalog/bindings/image.lm2#L961):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxVector2SubFrom(input_v1 input_v2)
+  image.barcode\libdmtx\dmtxVector2SubFrom(input_v1 input_v2)
   ```
 
   **Реализация C:** [dmtxvector2.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=ru#line-47)
@@ -1002,10 +1002,10 @@
 
 ```lm2
 EdgeLength:
-    const: edge :@image\barcode\libdmtx\DmtxVector2
+    const: edge :@image.barcode\libdmtx\DmtxVector2
     return: double
     run:
-        return: image\barcode\libdmtx\dmtxVector2Mag(edge)
+        return: image.barcode\libdmtx\dmtxVector2Mag(edge)
 ```
 
 Длина ребра равна 5 пикселям. При таком измерении учитываются оба направления смещения.
@@ -1028,7 +1028,7 @@ EdgeLength:
 | `angle` | Угол поворота в радианах. |
 | `tx`, `ty`, `sx`, `sy`, `shx`, `shy`, `b0`, `b1`, `sz` | Перенос, масштаб, сдвиг и коэффициенты перспективного преобразования. |
 
-- [`image\barcode\dmtxMatrix3Copy`](../../docs/core_catalog/bindings/image.lm2#L182)
+- [`image.barcode\dmtxMatrix3Copy`](../../docs/core_catalog/bindings/image.lm2#L182)
 
   dmtxmatrix3.c
 
@@ -1037,7 +1037,7 @@ EdgeLength:
   **Форма вызова [`dmtxMatrix3Copy`](../../docs/core_catalog/bindings/image.lm2#L182):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3Copy(input_m0 input_m1)
+  image.barcode\libdmtx\dmtxMatrix3Copy(input_m0 input_m1)
   ```
 
   <details>
@@ -1057,7 +1057,7 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxMatrix3Identity`](../../docs/core_catalog/bindings/image.lm2#L213)
+- [`image.barcode\dmtxMatrix3Identity`](../../docs/core_catalog/bindings/image.lm2#L213)
 
   Сгенерируйте матрицу преобразования идентичности
 
@@ -1076,7 +1076,7 @@ EdgeLength:
   **Форма вызова [`dmtxMatrix3Identity`](../../docs/core_catalog/bindings/image.lm2#L213):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3Identity(input_m)
+  image.barcode\libdmtx\dmtxMatrix3Identity(input_m)
   ```
 
   **Реализация C:** [dmtxmatrix3.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-49)
@@ -1089,7 +1089,7 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxMatrix3LineSkewSide`](../../docs/core_catalog/bindings/image.lm2#L352)
+- [`image.barcode\dmtxMatrix3LineSkewSide`](../../docs/core_catalog/bindings/image.lm2#L352)
 
   Создать преобразование перекоса боковой линии
 
@@ -1098,7 +1098,7 @@ EdgeLength:
   **Форма вызова [`dmtxMatrix3LineSkewSide`](../../docs/core_catalog/bindings/image.lm2#L352):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3LineSkewSide(input_m input_b0 input_b1 input_sz)
+  image.barcode\libdmtx\dmtxMatrix3LineSkewSide(input_m input_b0 input_b1 input_sz)
   ```
 
   **Реализация C:** [dmtxmatrix3.c:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-232)
@@ -1111,7 +1111,7 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxMatrix3LineSkewSideInv`](../../docs/core_catalog/bindings/image.lm2#L362)
+- [`image.barcode\dmtxMatrix3LineSkewSideInv`](../../docs/core_catalog/bindings/image.lm2#L362)
 
   Создать преобразование перекоса боковой линии (обратное)
 
@@ -1120,7 +1120,7 @@ EdgeLength:
   **Форма вызова [`dmtxMatrix3LineSkewSideInv`](../../docs/core_catalog/bindings/image.lm2#L362):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3LineSkewSideInv(input_m input_b0 input_b1 input_sz)
+  image.barcode\libdmtx\dmtxMatrix3LineSkewSideInv(input_m input_b0 input_b1 input_sz)
   ```
 
   **Реализация C:** [dmtxmatrix3.c:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-251)
@@ -1133,7 +1133,7 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxMatrix3LineSkewTop`](../../docs/core_catalog/bindings/image.lm2#L374)
+- [`image.barcode\dmtxMatrix3LineSkewTop`](../../docs/core_catalog/bindings/image.lm2#L374)
 
   Создать преобразование перекоса верхней линии
 
@@ -1156,7 +1156,7 @@ EdgeLength:
   **Форма вызова [`dmtxMatrix3LineSkewTop`](../../docs/core_catalog/bindings/image.lm2#L374):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3LineSkewTop(input_m input_b0 input_b1 input_sz)
+  image.barcode\libdmtx\dmtxMatrix3LineSkewTop(input_m input_b0 input_b1 input_sz)
   ```
 
   **Реализация C:** [dmtxmatrix3.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-194)
@@ -1169,7 +1169,7 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxMatrix3LineSkewTopInv`](../../docs/core_catalog/bindings/image.lm2#L384)
+- [`image.barcode\dmtxMatrix3LineSkewTopInv`](../../docs/core_catalog/bindings/image.lm2#L384)
 
   Создать преобразование перекоса верхней строки (обратное)
 
@@ -1178,7 +1178,7 @@ EdgeLength:
   **Форма вызова [`dmtxMatrix3LineSkewTopInv`](../../docs/core_catalog/bindings/image.lm2#L384):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3LineSkewTopInv(input_m input_b0 input_b1 input_sz)
+  image.barcode\libdmtx\dmtxMatrix3LineSkewTopInv(input_m input_b0 input_b1 input_sz)
   ```
 
   **Реализация C:** [dmtxmatrix3.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-213)
@@ -1191,7 +1191,7 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxMatrix3Multiply`](../../docs/core_catalog/bindings/image.lm2#L202)
+- [`image.barcode\dmtxMatrix3Multiply`](../../docs/core_catalog/bindings/image.lm2#L202)
 
   Умножьте две матрицы, чтобы создать третью
 
@@ -1200,7 +1200,7 @@ EdgeLength:
   **Форма вызова [`dmtxMatrix3Multiply`](../../docs/core_catalog/bindings/image.lm2#L202):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3Multiply(input_mOut input_m0 input_m1)
+  image.barcode\libdmtx\dmtxMatrix3Multiply(input_mOut input_m0 input_m1)
   ```
 
   **Реализация C:** [dmtxmatrix3.c:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-269)
@@ -1213,7 +1213,7 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxMatrix3MultiplyBy`](../../docs/core_catalog/bindings/image.lm2#L190)
+- [`image.barcode\dmtxMatrix3MultiplyBy`](../../docs/core_catalog/bindings/image.lm2#L190)
 
   Умножьте две матрицы на месте
 
@@ -1222,7 +1222,7 @@ EdgeLength:
   **Форма вызова [`dmtxMatrix3MultiplyBy`](../../docs/core_catalog/bindings/image.lm2#L190):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3MultiplyBy(input_m0 input_m1)
+  image.barcode\libdmtx\dmtxMatrix3MultiplyBy(input_m0 input_m1)
   ```
 
   **Реализация C:** [dmtxmatrix3.c:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-292)
@@ -1235,7 +1235,7 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxMatrix3Print`](../../docs/core_catalog/bindings/image.lm2#L220)
+- [`image.barcode\dmtxMatrix3Print`](../../docs/core_catalog/bindings/image.lm2#L220)
 
   Распечатать содержимое матрицы в STDOUT
 
@@ -1244,7 +1244,7 @@ EdgeLength:
   **Форма вызова [`dmtxMatrix3Print`](../../docs/core_catalog/bindings/image.lm2#L220):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3Print(input_m)
+  image.barcode\libdmtx\dmtxMatrix3Print(input_m)
   ```
 
   <a id="worked-capi_a127f70923637aac"></a>
@@ -1254,7 +1254,7 @@ EdgeLength:
 
   ```lm2
   if: hasItem
-      image\barcode\libdmtx\dmtxMatrix3Print(m)
+      image.barcode\libdmtx\dmtxMatrix3Print(m)
       calls += 1
   ```
 
@@ -1270,7 +1270,7 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxMatrix3Rotate`](../../docs/core_catalog/bindings/image.lm2#L295)
+- [`image.barcode\dmtxMatrix3Rotate`](../../docs/core_catalog/bindings/image.lm2#L295)
 
   Создать преобразование поворота
 
@@ -1286,7 +1286,7 @@ EdgeLength:
   **Форма вызова [`dmtxMatrix3Rotate`](../../docs/core_catalog/bindings/image.lm2#L295):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3Rotate(input_m input_angle)
+  image.barcode\libdmtx\dmtxMatrix3Rotate(input_m input_angle)
   ```
 
   **Реализация C:** [dmtxmatrix3.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-105)
@@ -1299,7 +1299,7 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxMatrix3Scale`](../../docs/core_catalog/bindings/image.lm2#L323)
+- [`image.barcode\dmtxMatrix3Scale`](../../docs/core_catalog/bindings/image.lm2#L323)
 
   Сгенерируйте матрицу преобразования масштаба
 
@@ -1319,7 +1319,7 @@ EdgeLength:
   **Форма вызова [`dmtxMatrix3Scale`](../../docs/core_catalog/bindings/image.lm2#L323):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3Scale(input_m input_sx input_sy)
+  image.barcode\libdmtx\dmtxMatrix3Scale(input_m input_sx input_sy)
   ```
 
   **Реализация C:** [dmtxmatrix3.c:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-141)
@@ -1332,7 +1332,7 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxMatrix3Shear`](../../docs/core_catalog/bindings/image.lm2#L309)
+- [`image.barcode\dmtxMatrix3Shear`](../../docs/core_catalog/bindings/image.lm2#L309)
 
   Сгенерируйте матрицу преобразования сдвига
 
@@ -1345,7 +1345,7 @@ EdgeLength:
   **Форма вызова [`dmtxMatrix3Shear`](../../docs/core_catalog/bindings/image.lm2#L309):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3Shear(input_m input_shx input_shy)
+  image.barcode\libdmtx\dmtxMatrix3Shear(input_m input_shx input_shy)
   ```
 
   **Реализация C:** [dmtxmatrix3.c:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-160)
@@ -1358,7 +1358,7 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxMatrix3Translate`](../../docs/core_catalog/bindings/image.lm2#L337)
+- [`image.barcode\dmtxMatrix3Translate`](../../docs/core_catalog/bindings/image.lm2#L337)
 
   Сгенерируйте матрицу преобразования перевода
 
@@ -1378,7 +1378,7 @@ EdgeLength:
   **Форма вызова [`dmtxMatrix3Translate`](../../docs/core_catalog/bindings/image.lm2#L337):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3Translate(input_m input_tx input_ty)
+  image.barcode\libdmtx\dmtxMatrix3Translate(input_m input_tx input_ty)
   ```
 
   **Реализация C:** [dmtxmatrix3.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-78)
@@ -1391,7 +1391,7 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxMatrix3VMultiply`](../../docs/core_catalog/bindings/image.lm2#L915)
+- [`image.barcode\dmtxMatrix3VMultiply`](../../docs/core_catalog/bindings/image.lm2#L915)
 
   Умножьте вектор и матрицу
 
@@ -1400,7 +1400,7 @@ EdgeLength:
   **Форма вызова [`dmtxMatrix3VMultiply`](../../docs/core_catalog/bindings/image.lm2#L915):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3VMultiply(input_vOut input_vIn input_m)
+  image.barcode\libdmtx\dmtxMatrix3VMultiply(input_vOut input_vIn input_m)
   ```
 
   **Реализация C:** [dmtxmatrix3.c:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-308)
@@ -1413,7 +1413,7 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxMatrix3VMultiplyBy`](../../docs/core_catalog/bindings/image.lm2#L888)
+- [`image.barcode\dmtxMatrix3VMultiplyBy`](../../docs/core_catalog/bindings/image.lm2#L888)
 
   Умножьте вектор и матрицу на месте
 
@@ -1422,7 +1422,7 @@ EdgeLength:
   **Форма вызова [`dmtxMatrix3VMultiplyBy`](../../docs/core_catalog/bindings/image.lm2#L888):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3VMultiplyBy(input_v input_m)
+  image.barcode\libdmtx\dmtxMatrix3VMultiplyBy(input_v input_m)
   ```
 
   **Реализация C:** [dmtxmatrix3.c:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-332)
@@ -1445,7 +1445,7 @@ EdgeLength:
 | `t`, `msec` | Исходный момент и добавляемое число миллисекунд. |
 | `timeout` | Предельный момент завершения поиска. |
 
-- [`image\barcode\dmtxTimeAdd`](../../docs/core_catalog/bindings/image.lm2#L398)
+- [`image.barcode\dmtxTimeAdd`](../../docs/core_catalog/bindings/image.lm2#L398)
 
   Добавьте миллисекунды ко времени t
 
@@ -1454,7 +1454,7 @@ EdgeLength:
   **Форма вызова [`dmtxTimeAdd`](../../docs/core_catalog/bindings/image.lm2#L398):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxTimeAdd(input_t input_msec)
+  image.barcode\libdmtx\dmtxTimeAdd(input_t input_msec)
   ```
 
   **Реализация C:** [dmtxtime.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxtime.c&lang=ru#line-109)
@@ -1467,7 +1467,7 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxTimeExceeded`](../../docs/core_catalog/bindings/image.lm2#L232)
+- [`image.barcode\dmtxTimeExceeded`](../../docs/core_catalog/bindings/image.lm2#L232)
 
   Определить, превышен ли полученный timeout
 
@@ -1476,7 +1476,7 @@ EdgeLength:
   **Форма вызова [`dmtxTimeExceeded`](../../docs/core_catalog/bindings/image.lm2#L232):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxTimeExceeded(input_timeout)
+  image.barcode\libdmtx\dmtxTimeExceeded(input_timeout)
   ```
 
   <a id="worked-capi_349fde8f40c73756"></a>
@@ -1486,7 +1486,7 @@ EdgeLength:
 
   ```lm2
   int:
-      observed := image\barcode\libdmtx\dmtxTimeExceeded(timeout)
+      observed := image.barcode\libdmtx\dmtxTimeExceeded(timeout)
       matches := observed = expected
   ```
 
@@ -1502,14 +1502,14 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxTimeNow`](../../docs/core_catalog/bindings/image.lm2#L1047)
+- [`image.barcode\dmtxTimeNow`](../../docs/core_catalog/bindings/image.lm2#L1047)
 
   dmtxtime.c
 
   **Форма вызова [`dmtxTimeNow`](../../docs/core_catalog/bindings/image.lm2#L1047):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxTimeNow()
+  image.barcode\libdmtx\dmtxTimeNow()
   ```
 
   **Реализация C — варианты исходников:** [dmtxtime.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxtime.c&lang=ru#line-30) · [dmtxtime.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxtime.c&lang=ru#line-56) · [dmtxtime.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxtime.c&lang=ru#line-85)
@@ -1533,7 +1533,7 @@ EdgeLength:
 | `x`, `y`, `channel` | Координаты пикселя и выбираемый цветовой канал. |
 | `prop`, `value`, `margin` | Выбранное свойство и значение, поля/масштаб кода, формат символа и настройки декодирования. sizeIdx выбирает размер символа из таблицы библиотеки. |
 
-- [`image\barcode\dmtxImageContainsFloat`](../../docs/core_catalog/bindings/image.lm2#L744)
+- [`image.barcode\dmtxImageContainsFloat`](../../docs/core_catalog/bindings/image.lm2#L744)
 
   Проверьте, содержит ли изображение координату, выраженную в числах с плавающей запятой.
 
@@ -1542,7 +1542,7 @@ EdgeLength:
   **Форма вызова [`dmtxImageContainsFloat`](../../docs/core_catalog/bindings/image.lm2#L744):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxImageContainsFloat(input_img input_x input_y)
+  image.barcode\libdmtx\dmtxImageContainsFloat(input_img input_x input_y)
   ```
 
   **Реализация C:** [dmtximage.c:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-387)
@@ -1555,7 +1555,7 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxImageContainsInt`](../../docs/core_catalog/bindings/image.lm2#L828)
+- [`image.barcode\dmtxImageContainsInt`](../../docs/core_catalog/bindings/image.lm2#L828)
 
   Проверьте, содержит ли изображение координату, выраженную в integer.
 
@@ -1564,7 +1564,7 @@ EdgeLength:
   **Форма вызова [`dmtxImageContainsInt`](../../docs/core_catalog/bindings/image.lm2#L828):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxImageContainsInt(input_img input_margin input_x input_y)
+  image.barcode\libdmtx\dmtxImageContainsInt(input_img input_margin input_x input_y)
   ```
 
   **Реализация C:** [dmtximage.c:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-368)
@@ -1577,7 +1577,7 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxImageDestroy`](../../docs/core_catalog/bindings/image.lm2#L1171)
+- [`image.barcode\dmtxImageDestroy`](../../docs/core_catalog/bindings/image.lm2#L1171)
 
   Бесплатная memory изображений libdmtx
 
@@ -1586,7 +1586,7 @@ EdgeLength:
   **Форма вызова [`dmtxImageDestroy`](../../docs/core_catalog/bindings/image.lm2#L1171):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxImageDestroy(input_img)
+  image.barcode\libdmtx\dmtxImageDestroy(input_img)
   ```
 
   **Реализация C:** [dmtximage.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-151)
@@ -1599,12 +1599,12 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxImageGetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L859)
+- [`image.barcode\dmtxImageGetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L859)
 
   **Форма вызова [`dmtxImageGetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L859):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxImageGetPixelValue(input_img input_x input_y input_channel input_value)
+  image.barcode\libdmtx\dmtxImageGetPixelValue(input_img input_x input_y input_channel input_value)
   ```
 
   **Реализация C:** [dmtximage.c:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-274)
@@ -1617,7 +1617,7 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxImageGetProp`](../../docs/core_catalog/bindings/image.lm2#L758)
+- [`image.barcode\dmtxImageGetProp`](../../docs/core_catalog/bindings/image.lm2#L758)
 
   Получить ширину изображения
 
@@ -1626,7 +1626,7 @@ EdgeLength:
   **Форма вызова [`dmtxImageGetProp`](../../docs/core_catalog/bindings/image.lm2#L758):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxImageGetProp(input_img input_prop)
+  image.barcode\libdmtx\dmtxImageGetProp(input_img input_prop)
   ```
 
   <a id="worked-capi_dbf5a3fce9eee00e"></a>
@@ -1636,7 +1636,7 @@ EdgeLength:
 
   ```lm2
   int:
-      observed := image\barcode\libdmtx\dmtxImageGetProp(img prop)
+      observed := image.barcode\libdmtx\dmtxImageGetProp(img prop)
       matches := observed = expected
   ```
 
@@ -1663,14 +1663,14 @@ EdgeLength:
 | `length`, `value` | Число используемых байтов и добавляемый байт. |
 | `passFail`, `prefix` | Место для признака успеха и префикс диагностической печати. |
 
-- [`image\barcode\dmtxByteListBuild`](../../docs/core_catalog/bindings/image.lm2#L492)
+- [`image.barcode\dmtxByteListBuild`](../../docs/core_catalog/bindings/image.lm2#L492)
 
   dmtxbytelist.c
 
   **Форма вызова [`dmtxByteListBuild`](../../docs/core_catalog/bindings/image.lm2#L492):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxByteListBuild(input_storage input_capacity)
+  image.barcode\libdmtx\dmtxByteListBuild(input_storage input_capacity)
   ```
 
   **Реализация C:** [dmtxbytelist.c:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxbytelist.c&lang=ru#line-21)
@@ -1683,12 +1683,12 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxByteListClear`](../../docs/core_catalog/bindings/image.lm2#L1087)
+- [`image.barcode\dmtxByteListClear`](../../docs/core_catalog/bindings/image.lm2#L1087)
 
   **Форма вызова [`dmtxByteListClear`](../../docs/core_catalog/bindings/image.lm2#L1087):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxByteListClear(input_list)
+  image.barcode\libdmtx\dmtxByteListClear(input_list)
   ```
 
   **Реализация C:** [dmtxbytelist.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxbytelist.c&lang=ru#line-56)
@@ -1701,12 +1701,12 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxByteListCopy`](../../docs/core_catalog/bindings/image.lm2#L479)
+- [`image.barcode\dmtxByteListCopy`](../../docs/core_catalog/bindings/image.lm2#L479)
 
   **Форма вызова [`dmtxByteListCopy`](../../docs/core_catalog/bindings/image.lm2#L479):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxByteListCopy(input_dst input_src input_passFail)
+  image.barcode\libdmtx\dmtxByteListCopy(input_dst input_src input_passFail)
   ```
 
   **Реализация C:** [dmtxbytelist.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxbytelist.c&lang=ru#line-77)
@@ -1719,12 +1719,12 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxByteListHasCapacity`](../../docs/core_catalog/bindings/image.lm2#L1079)
+- [`image.barcode\dmtxByteListHasCapacity`](../../docs/core_catalog/bindings/image.lm2#L1079)
 
   **Форма вызова [`dmtxByteListHasCapacity`](../../docs/core_catalog/bindings/image.lm2#L1079):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxByteListHasCapacity(input_list)
+  image.barcode\libdmtx\dmtxByteListHasCapacity(input_list)
   ```
 
   <a id="worked-capi_be0ed761f58da80f"></a>
@@ -1734,10 +1734,10 @@ EdgeLength:
 
   ```lm2
   ReadDmtxByteListHasCapacity:
-      list :@image\barcode\libdmtx\DmtxByteList
-      return: image\barcode\libdmtx\DmtxBoolean
+      list :@image.barcode\libdmtx\DmtxByteList
+      return: image.barcode\libdmtx\DmtxBoolean
       run:
-          return: image\barcode\libdmtx\dmtxByteListHasCapacity(list)
+          return: image.barcode\libdmtx\dmtxByteListHasCapacity(list)
   ```
 
   При вызове `run` получим значение типа `DmtxBoolean`. Его можно передать следующему методу с таким же типом входа.
@@ -1752,12 +1752,12 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxByteListInit`](../../docs/core_catalog/bindings/image.lm2#L443)
+- [`image.barcode\dmtxByteListInit`](../../docs/core_catalog/bindings/image.lm2#L443)
 
   **Форма вызова [`dmtxByteListInit`](../../docs/core_catalog/bindings/image.lm2#L443):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxByteListInit(input_list input_length input_value input_passFail)
+  image.barcode\libdmtx\dmtxByteListInit(input_list input_length input_value input_passFail)
   ```
 
   **Реализация C:** [dmtxbytelist.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxbytelist.c&lang=ru#line-37)
@@ -1770,12 +1770,12 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxByteListPop`](../../docs/core_catalog/bindings/image.lm2#L455)
+- [`image.barcode\dmtxByteListPop`](../../docs/core_catalog/bindings/image.lm2#L455)
 
   **Форма вызова [`dmtxByteListPop`](../../docs/core_catalog/bindings/image.lm2#L455):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxByteListPop(input_list input_passFail)
+  image.barcode\libdmtx\dmtxByteListPop(input_list input_passFail)
   ```
 
   **Реализация C:** [dmtxbytelist.c:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxbytelist.c&lang=ru#line-119)
@@ -1788,12 +1788,12 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxByteListPrint`](../../docs/core_catalog/bindings/image.lm2#L466)
+- [`image.barcode\dmtxByteListPrint`](../../docs/core_catalog/bindings/image.lm2#L466)
 
   **Форма вызова [`dmtxByteListPrint`](../../docs/core_catalog/bindings/image.lm2#L466):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxByteListPrint(input_list input_prefix)
+  image.barcode\libdmtx\dmtxByteListPrint(input_list input_prefix)
   ```
 
   **Реализация C:** [dmtxbytelist.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxbytelist.c&lang=ru#line-131)
@@ -1806,12 +1806,12 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxByteListPush`](../../docs/core_catalog/bindings/image.lm2#L428)
+- [`image.barcode\dmtxByteListPush`](../../docs/core_catalog/bindings/image.lm2#L428)
 
   **Форма вызова [`dmtxByteListPush`](../../docs/core_catalog/bindings/image.lm2#L428):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxByteListPush(input_list input_value input_passFail)
+  image.barcode\libdmtx\dmtxByteListPush(input_list input_value input_passFail)
   ```
 
   **Реализация C:** [dmtxbytelist.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxbytelist.c&lang=ru#line-101)
@@ -1835,12 +1835,12 @@ EdgeLength:
 | `q`, `point` | Точка, относительно которой измеряется расстояние, или выходная точка на луче. |
 | `t` | Параметр положения вдоль луча. |
 
-- [`image\barcode\dmtxDistanceAlongRay2`](../../docs/core_catalog/bindings/image.lm2#L1007)
+- [`image.barcode\dmtxDistanceAlongRay2`](../../docs/core_catalog/bindings/image.lm2#L1007)
 
   **Форма вызова [`dmtxDistanceAlongRay2`](../../docs/core_catalog/bindings/image.lm2#L1007):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxDistanceAlongRay2(input_r input_q)
+  image.barcode\libdmtx\dmtxDistanceAlongRay2(input_r input_q)
   ```
 
   **Реализация C:** [dmtxvector2.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=ru#line-161)
@@ -1853,12 +1853,12 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxDistanceFromRay2`](../../docs/core_catalog/bindings/image.lm2#L1013)
+- [`image.barcode\dmtxDistanceFromRay2`](../../docs/core_catalog/bindings/image.lm2#L1013)
 
   **Форма вызова [`dmtxDistanceFromRay2`](../../docs/core_catalog/bindings/image.lm2#L1013):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxDistanceFromRay2(input_r input_q)
+  image.barcode\libdmtx\dmtxDistanceFromRay2(input_r input_q)
   ```
 
   <a id="worked-capi_9bf6be919f125d2d"></a>
@@ -1868,7 +1868,7 @@ EdgeLength:
 
   ```lm2
   double:
-      observed := image\barcode\libdmtx\dmtxDistanceFromRay2(r q)
+      observed := image.barcode\libdmtx\dmtxDistanceFromRay2(r q)
       difference := observed - reference
   ```
 
@@ -1884,12 +1884,12 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxPointAlongRay2`](../../docs/core_catalog/bindings/image.lm2#L929)
+- [`image.barcode\dmtxPointAlongRay2`](../../docs/core_catalog/bindings/image.lm2#L929)
 
   **Форма вызова [`dmtxPointAlongRay2`](../../docs/core_catalog/bindings/image.lm2#L929):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxPointAlongRay2(input_point input_r input_t)
+  image.barcode\libdmtx\dmtxPointAlongRay2(input_point input_r input_t)
   ```
 
   **Реализация C:** [dmtxvector2.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=ru#line-200)
@@ -1902,12 +1902,12 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxRay2Intersect`](../../docs/core_catalog/bindings/image.lm2#L942)
+- [`image.barcode\dmtxRay2Intersect`](../../docs/core_catalog/bindings/image.lm2#L942)
 
   **Форма вызова [`dmtxRay2Intersect`](../../docs/core_catalog/bindings/image.lm2#L942):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxRay2Intersect(input_point input_p0 input_p1)
+  image.barcode\libdmtx\dmtxRay2Intersect(input_point input_p0 input_p1)
   ```
 
   **Реализация C:** [dmtxvector2.c:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=ru#line-180)
@@ -1931,7 +1931,7 @@ EdgeLength:
 | `p00`, `p01`, `p10`, `p11` | Четыре угла области для обновления её геометрии. |
 | `timeout`, `constraint` | Ограничение времени либо детерминированное ограничение объёма поиска. |
 
-- [`image\barcode\dmtxRegionDestroy`](../../docs/core_catalog/bindings/image.lm2#L1195)
+- [`image.barcode\dmtxRegionDestroy`](../../docs/core_catalog/bindings/image.lm2#L1195)
 
   Уничтожить структуру региона
 
@@ -1940,7 +1940,7 @@ EdgeLength:
   **Форма вызова [`dmtxRegionDestroy`](../../docs/core_catalog/bindings/image.lm2#L1195):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxRegionDestroy(input_reg)
+  image.barcode\libdmtx\dmtxRegionDestroy(input_reg)
   ```
 
   <a id="worked-capi_447baded7695bb22"></a>
@@ -1950,10 +1950,10 @@ EdgeLength:
 
   ```lm2
   ReadDmtxRegionDestroy:
-      reg :@@image\barcode\libdmtx\DmtxRegion
-      return: image\barcode\libdmtx\DmtxPassFail
+      reg :@@image.barcode\libdmtx\DmtxRegion
+      return: image.barcode\libdmtx\DmtxPassFail
       run:
-          return: image\barcode\libdmtx\dmtxRegionDestroy(reg)
+          return: image.barcode\libdmtx\dmtxRegionDestroy(reg)
   ```
 
   При вызове `run` получим значение типа `DmtxPassFail`. Его можно передать следующему методу с таким же типом входа.
@@ -1968,7 +1968,7 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxRegionFindNext`](../../docs/core_catalog/bindings/image.lm2#L652)
+- [`image.barcode\dmtxRegionFindNext`](../../docs/core_catalog/bindings/image.lm2#L652)
 
   Найти следующий регион штрих-кода
 
@@ -1977,7 +1977,7 @@ EdgeLength:
   **Форма вызова [`dmtxRegionFindNext`](../../docs/core_catalog/bindings/image.lm2#L652):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxRegionFindNext(input_dec input_timeout)
+  image.barcode\libdmtx\dmtxRegionFindNext(input_dec input_timeout)
   ```
 
   **Реализация C:** [dmtxregion.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=ru#line-64)
@@ -1990,7 +1990,7 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxRegionFindNextDeterministic`](../../docs/core_catalog/bindings/image.lm2#L638)
+- [`image.barcode\dmtxRegionFindNextDeterministic`](../../docs/core_catalog/bindings/image.lm2#L638)
 
   Найти следующий регион штрих-кода
 
@@ -1999,7 +1999,7 @@ EdgeLength:
   **Форма вызова [`dmtxRegionFindNextDeterministic`](../../docs/core_catalog/bindings/image.lm2#L638):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxRegionFindNextDeterministic(input_dec input_constraint)
+  image.barcode\libdmtx\dmtxRegionFindNextDeterministic(input_dec input_constraint)
   ```
 
   **Реализация C:** [dmtxregion.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=ru#line-94)
@@ -2012,12 +2012,12 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxRegionUpdateCorners`](../../docs/core_catalog/bindings/image.lm2#L594)
+- [`image.barcode\dmtxRegionUpdateCorners`](../../docs/core_catalog/bindings/image.lm2#L594)
 
   **Форма вызова [`dmtxRegionUpdateCorners`](../../docs/core_catalog/bindings/image.lm2#L594):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxRegionUpdateCorners(input_dec input_reg input_p00 input_p10 input_p11 input_p01)
+  image.barcode\libdmtx\dmtxRegionUpdateCorners(input_dec input_reg input_p00 input_p10 input_p11 input_p01)
   ```
 
   **Реализация C:** [dmtxregion.c:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=ru#line-427)
@@ -2030,12 +2030,12 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxRegionUpdateXfrms`](../../docs/core_catalog/bindings/image.lm2#L577)
+- [`image.barcode\dmtxRegionUpdateXfrms`](../../docs/core_catalog/bindings/image.lm2#L577)
 
   **Форма вызова [`dmtxRegionUpdateXfrms`](../../docs/core_catalog/bindings/image.lm2#L577):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxRegionUpdateXfrms(input_dec input_reg)
+  image.barcode\libdmtx\dmtxRegionUpdateXfrms(input_dec input_reg)
   ```
 
   **Реализация C:** [dmtxregion.c:530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=ru#line-530)
@@ -2057,12 +2057,12 @@ EdgeLength:
 | --- | --- |
 | `msg` | Сообщение Data Matrix для освобождения или проверки признака программирования считывателя. Запрос версии не принимает аргументов. |
 
-- [`image\barcode\dmtxHasReaderProgramming`](../../docs/core_catalog/bindings/image.lm2#L1038)
+- [`image.barcode\dmtxHasReaderProgramming`](../../docs/core_catalog/bindings/image.lm2#L1038)
 
   **Форма вызова [`dmtxHasReaderProgramming`](../../docs/core_catalog/bindings/image.lm2#L1038):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxHasReaderProgramming()
+  image.barcode\libdmtx\dmtxHasReaderProgramming()
   ```
 
   **Реализация C:** [dmtx.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.c&lang=ru#line-95)
@@ -2075,7 +2075,7 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxMessageDestroy`](../../docs/core_catalog/bindings/image.lm2#L1183)
+- [`image.barcode\dmtxMessageDestroy`](../../docs/core_catalog/bindings/image.lm2#L1183)
 
   Свободная memory, ранее выделенная для сообщения
 
@@ -2084,7 +2084,7 @@ EdgeLength:
   **Форма вызова [`dmtxMessageDestroy`](../../docs/core_catalog/bindings/image.lm2#L1183):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMessageDestroy(input_msg)
+  image.barcode\libdmtx\dmtxMessageDestroy(input_msg)
   ```
 
   **Реализация C:** [dmtxmessage.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmessage.c&lang=ru#line-81)
@@ -2097,14 +2097,14 @@ EdgeLength:
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image\barcode\dmtxVersion`](../../docs/core_catalog/bindings/image.lm2#L1069)
+- [`image.barcode\dmtxVersion`](../../docs/core_catalog/bindings/image.lm2#L1069)
 
   Используйте #include, чтобы объединить отдельные исходные файлы .c в один объединенный файл во время предварительной обработки. Это позволяет организовать проект в файлах с одинаковой функциональностью, сохраняя при этом чистое namespace. В частности, внутренние function могут быть статическими без потери возможности доступа к ним "externally" из других исходных файлов в этом списке.
 
   **Форма вызова [`dmtxVersion`](../../docs/core_catalog/bindings/image.lm2#L1069):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxVersion()
+  image.barcode\libdmtx\dmtxVersion()
   ```
 
   <a id="worked-capi_55b1ffb777e83f32"></a>
@@ -2113,7 +2113,7 @@ EdgeLength:
   Сохраним адрес, возвращённый `dmtxVersion`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@char image\barcode\libdmtx\dmtxVersion()
+  address :@char image.barcode\libdmtx\dmtxVersion()
   hasAddress :int (address != 0)
   ```
 

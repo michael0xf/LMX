@@ -33,15 +33,15 @@ C99Help_graphics_sokol:
     ---
     Fixture:
         entry :[]char "capi_e48bd3f1f2923583"
-        adapter :[]char "image\\gpu\\sargs_num_args"
-        call :[]char "image\\gpu\\sargs_num_args"
+        adapter :[]char "image.gpu\\sargs_num_args"
+        call :[]char "image.gpu\\sargs_num_args"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
     ---
     Examples:
         usage:
             return: int
             run:
-                return: image\gpu\sargs_num_args()
+                return: image.gpu\sargs_num_args()
     ---
     Tests:
         file :[]char "graphics_sokol.help.lm2"

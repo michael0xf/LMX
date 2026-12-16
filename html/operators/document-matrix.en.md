@@ -6,7 +6,7 @@ Matrix files — the Matio library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `document\matrix`.
+Group: `document.matrix`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -27,7 +27,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 | `matvar`, `mat`, `index`, `name`, `fields`, `field_name`, `field_index`, `fieldname` | A MAT file, variable or selected cell/struct element. Select a field by name/index and a cell by index. |
 | `start`, `stride`, `edge`, `data`, `rank`, `dims`, `opt`, `compress` | Array shape and selection: start/stride/edge specifies per-axis origin, stride and element count. Class_type/data_type describes value class/representation; compress selects write compression. |
 
-- [`document\matrix\Mat_VarAddStructField`](../../docs/core_catalog/bindings/document.lm2#L69089)
+- [`document.matrix\Mat_VarAddStructField`](../../docs/core_catalog/bindings/document.lm2#L69089)
 
   Adds a field to a structure
 
@@ -36,7 +36,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   **Call shape [`Mat_VarAddStructField`](../../docs/core_catalog/bindings/document.lm2#L69089):**
 
   ```lm2
-  document\matrix\matio\Mat_VarAddStructField(input_matvar input_fieldname)
+  document.matrix\matio\Mat_VarAddStructField(input_matvar input_fieldname)
   ```
 
   <details>
@@ -60,14 +60,14 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_VarCalloc`](../../docs/core_catalog/bindings/document.lm2#L69159)
+- [`document.matrix\Mat_VarCalloc`](../../docs/core_catalog/bindings/document.lm2#L69159)
 
   MAT variable functions
 
   **Call shape [`Mat_VarCalloc`](../../docs/core_catalog/bindings/document.lm2#L69159):**
 
   ```lm2
-  document\matrix\matio\Mat_VarCalloc()
+  document.matrix\matio\Mat_VarCalloc()
   ```
 
   <details>
@@ -87,7 +87,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_VarCreate`](../../docs/core_catalog/bindings/document.lm2#L68601)
+- [`document.matrix\Mat_VarCreate`](../../docs/core_catalog/bindings/document.lm2#L68601)
 
   Creates a MAT Variable with the given name and (optionally) data
 
@@ -109,7 +109,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   **Call shape [`Mat_VarCreate`](../../docs/core_catalog/bindings/document.lm2#L68601):**
 
   ```lm2
-  document\matrix\matio\Mat_VarCreate(input_name input_class_type input_data_type input_rank input_dims input_data input_opt)
+  document.matrix\matio\Mat_VarCreate(input_name input_class_type input_data_type input_rank input_dims input_data input_opt)
   ```
 
   <details>
@@ -144,7 +144,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_VarCreateStruct`](../../docs/core_catalog/bindings/document.lm2#L68654)
+- [`document.matrix\Mat_VarCreateStruct`](../../docs/core_catalog/bindings/document.lm2#L68654)
 
   Creates a structure MATLAB variable with the given name and fields
 
@@ -153,7 +153,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   **Call shape [`Mat_VarCreateStruct`](../../docs/core_catalog/bindings/document.lm2#L68654):**
 
   ```lm2
-  document\matrix\matio\Mat_VarCreateStruct(input_name input_rank input_dims input_fields input_nfields)
+  document.matrix\matio\Mat_VarCreateStruct(input_name input_rank input_dims input_fields input_nfields)
   ```
 
   **C implementation:** [matvar_struct.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-91)
@@ -166,7 +166,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_VarCreateStruct2`](../../docs/core_catalog/bindings/document.lm2#L68634)
+- [`document.matrix\Mat_VarCreateStruct2`](../../docs/core_catalog/bindings/document.lm2#L68634)
 
   Creates a structure MATLAB variable with the given name and fields
 
@@ -175,7 +175,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   **Call shape [`Mat_VarCreateStruct2`](../../docs/core_catalog/bindings/document.lm2#L68634):**
 
   ```lm2
-  document\matrix\matio\Mat_VarCreateStruct2(input_name input_rank input_dims input_fields)
+  document.matrix\matio\Mat_VarCreateStruct2(input_name input_rank input_dims input_fields)
   ```
 
   **C implementation:** [matvar_struct.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-107)
@@ -188,7 +188,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_VarDelete`](../../docs/core_catalog/bindings/document.lm2#L68924)
+- [`document.matrix\Mat_VarDelete`](../../docs/core_catalog/bindings/document.lm2#L68924)
 
   Deletes a variable from a file
 
@@ -197,7 +197,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   **Call shape [`Mat_VarDelete`](../../docs/core_catalog/bindings/document.lm2#L68924):**
 
   ```lm2
-  document\matrix\matio\Mat_VarDelete(input_mat input_name)
+  document.matrix\matio\Mat_VarDelete(input_mat input_name)
   ```
 
   **C implementation:** [mat.c:1597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-1597)
@@ -210,7 +210,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_VarDuplicate`](../../docs/core_catalog/bindings/document.lm2#L68819)
+- [`document.matrix\Mat_VarDuplicate`](../../docs/core_catalog/bindings/document.lm2#L68819)
 
   Duplicates a matvar_t structure
 
@@ -219,7 +219,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   **Call shape [`Mat_VarDuplicate`](../../docs/core_catalog/bindings/document.lm2#L68819):**
 
   ```lm2
-  document\matrix\matio\Mat_VarDuplicate(input_in input_opt)
+  document.matrix\matio\Mat_VarDuplicate(input_in input_opt)
   ```
 
   <details>
@@ -239,14 +239,14 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_VarFree`](../../docs/core_catalog/bindings/document.lm2#L69306)
+- [`document.matrix\Mat_VarFree`](../../docs/core_catalog/bindings/document.lm2#L69306)
 
   Frees all the allocated memory associated with the structure
 
   **Call shape [`Mat_VarFree`](../../docs/core_catalog/bindings/document.lm2#L69306):**
 
   ```lm2
-  document\matrix\matio\Mat_VarFree(input_matvar)
+  document.matrix\matio\Mat_VarFree(input_matvar)
   ```
 
   <details>
@@ -267,7 +267,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_VarGetCell`](../../docs/core_catalog/bindings/document.lm2#L68832)
+- [`document.matrix\Mat_VarGetCell`](../../docs/core_catalog/bindings/document.lm2#L68832)
 
   Returns a pointer to the Cell array at a specific index
 
@@ -276,7 +276,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   **Call shape [`Mat_VarGetCell`](../../docs/core_catalog/bindings/document.lm2#L68832):**
 
   ```lm2
-  document\matrix\matio\Mat_VarGetCell(input_matvar input_index)
+  document.matrix\matio\Mat_VarGetCell(input_matvar input_index)
   ```
 
   <details>
@@ -297,7 +297,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_VarGetCells`](../../docs/core_catalog/bindings/document.lm2#L68784)
+- [`document.matrix\Mat_VarGetCells`](../../docs/core_catalog/bindings/document.lm2#L68784)
 
   Indexes a cell array
 
@@ -306,7 +306,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   **Call shape [`Mat_VarGetCells`](../../docs/core_catalog/bindings/document.lm2#L68784):**
 
   ```lm2
-  document\matrix\matio\Mat_VarGetCells(input_matvar input_start input_stride input_edge)
+  document.matrix\matio\Mat_VarGetCells(input_matvar input_start input_stride input_edge)
   ```
 
   <details>
@@ -332,7 +332,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_VarGetCellsLinear`](../../docs/core_catalog/bindings/document.lm2#L68860)
+- [`document.matrix\Mat_VarGetCellsLinear`](../../docs/core_catalog/bindings/document.lm2#L68860)
 
   Indexes a cell array
 
@@ -341,7 +341,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   **Call shape [`Mat_VarGetCellsLinear`](../../docs/core_catalog/bindings/document.lm2#L68860):**
 
   ```lm2
-  document\matrix\matio\Mat_VarGetCellsLinear(input_matvar input_start input_stride input_edge)
+  document.matrix\matio\Mat_VarGetCellsLinear(input_matvar input_start input_stride input_edge)
   ```
 
   <details>
@@ -365,7 +365,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_VarGetClassName`](../../docs/core_catalog/bindings/document.lm2#L69245)
+- [`document.matrix\Mat_VarGetClassName`](../../docs/core_catalog/bindings/document.lm2#L69245)
 
   Returns the MCOS class name for an opaque/object variable
 
@@ -374,7 +374,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   **Call shape [`Mat_VarGetClassName`](../../docs/core_catalog/bindings/document.lm2#L69245):**
 
   ```lm2
-  document\matrix\matio\Mat_VarGetClassName(input_matvar)
+  document.matrix\matio\Mat_VarGetClassName(input_matvar)
   ```
 
   **C implementation:** [mat.c:2649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2649)
@@ -387,7 +387,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_VarGetNumberOfFields`](../../docs/core_catalog/bindings/document.lm2#L69223)
+- [`document.matrix\Mat_VarGetNumberOfFields`](../../docs/core_catalog/bindings/document.lm2#L69223)
 
   Returns the number of fields in a structure variable
 
@@ -396,7 +396,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   **Call shape [`Mat_VarGetNumberOfFields`](../../docs/core_catalog/bindings/document.lm2#L69223):**
 
   ```lm2
-  document\matrix\matio\Mat_VarGetNumberOfFields(input_matvar)
+  document.matrix\matio\Mat_VarGetNumberOfFields(input_matvar)
   ```
 
   <details>
@@ -416,7 +416,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_VarGetSize`](../../docs/core_catalog/bindings/document.lm2#L69212)
+- [`document.matrix\Mat_VarGetSize`](../../docs/core_catalog/bindings/document.lm2#L69212)
 
   Calculates the size of a matlab variable in bytes
 
@@ -425,7 +425,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   **Call shape [`Mat_VarGetSize`](../../docs/core_catalog/bindings/document.lm2#L69212):**
 
   ```lm2
-  document\matrix\matio\Mat_VarGetSize(input_matvar)
+  document.matrix\matio\Mat_VarGetSize(input_matvar)
   ```
 
   <a id="worked-capi_566426dd470ad09a"></a>
@@ -435,10 +435,10 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   ```lm2
   ReadMatVarGetSize:
-      const: matvar :@document\matrix\matio\matvar_t
-      return: document\matrix\matio\EXTERN_size_t
+      const: matvar :@document.matrix\matio\matvar_t
+      return: document.matrix\matio\EXTERN_size_t
       run:
-          return: document\matrix\matio\Mat_VarGetSize(matvar)
+          return: document.matrix\matio\Mat_VarGetSize(matvar)
   ```
 
   Calling `run` yields a `EXTERN_size_t` value that another method of the same input type can receive.
@@ -453,7 +453,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_VarGetStructField`](../../docs/core_catalog/bindings/document.lm2#L68895)
+- [`document.matrix\Mat_VarGetStructField`](../../docs/core_catalog/bindings/document.lm2#L68895)
 
   Finds a field of a structure
 
@@ -462,7 +462,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   **Call shape [`Mat_VarGetStructField`](../../docs/core_catalog/bindings/document.lm2#L68895):**
 
   ```lm2
-  document\matrix\matio\Mat_VarGetStructField(input_matvar input_name_or_index input_opt input_index)
+  document.matrix\matio\Mat_VarGetStructField(input_matvar input_name_or_index input_opt input_index)
   ```
 
   <details>
@@ -482,7 +482,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_VarGetStructFieldByIndex`](../../docs/core_catalog/bindings/document.lm2#L68910)
+- [`document.matrix\Mat_VarGetStructFieldByIndex`](../../docs/core_catalog/bindings/document.lm2#L68910)
 
   Finds a field of a structure by the field's index
 
@@ -491,7 +491,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   **Call shape [`Mat_VarGetStructFieldByIndex`](../../docs/core_catalog/bindings/document.lm2#L68910):**
 
   ```lm2
-  document\matrix\matio\Mat_VarGetStructFieldByIndex(input_matvar input_field_index input_index)
+  document.matrix\matio\Mat_VarGetStructFieldByIndex(input_matvar input_field_index input_index)
   ```
 
   <details>
@@ -511,7 +511,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_VarGetStructFieldByName`](../../docs/core_catalog/bindings/document.lm2#L68768)
+- [`document.matrix\Mat_VarGetStructFieldByName`](../../docs/core_catalog/bindings/document.lm2#L68768)
 
   Finds a field of a structure by the field's name
 
@@ -520,7 +520,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   **Call shape [`Mat_VarGetStructFieldByName`](../../docs/core_catalog/bindings/document.lm2#L68768):**
 
   ```lm2
-  document\matrix\matio\Mat_VarGetStructFieldByName(input_matvar input_field_name input_index)
+  document.matrix\matio\Mat_VarGetStructFieldByName(input_matvar input_field_name input_index)
   ```
 
   <details>
@@ -540,7 +540,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_VarGetStructFieldnames`](../../docs/core_catalog/bindings/document.lm2#L69234)
+- [`document.matrix\Mat_VarGetStructFieldnames`](../../docs/core_catalog/bindings/document.lm2#L69234)
 
   Returns the fieldnames of a structure variable
 
@@ -549,7 +549,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   **Call shape [`Mat_VarGetStructFieldnames`](../../docs/core_catalog/bindings/document.lm2#L69234):**
 
   ```lm2
-  document\matrix\matio\Mat_VarGetStructFieldnames(input_matvar)
+  document.matrix\matio\Mat_VarGetStructFieldnames(input_matvar)
   ```
 
   <details>
@@ -570,7 +570,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_VarGetStructs`](../../docs/core_catalog/bindings/document.lm2#L68802)
+- [`document.matrix\Mat_VarGetStructs`](../../docs/core_catalog/bindings/document.lm2#L68802)
 
   Indexes a structure
 
@@ -579,7 +579,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   **Call shape [`Mat_VarGetStructs`](../../docs/core_catalog/bindings/document.lm2#L68802):**
 
   ```lm2
-  document\matrix\matio\Mat_VarGetStructs(input_matvar input_start input_stride input_edge input_copy_fields)
+  document.matrix\matio\Mat_VarGetStructs(input_matvar input_start input_stride input_edge input_copy_fields)
   ```
 
   <details>
@@ -606,7 +606,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_VarGetStructsLinear`](../../docs/core_catalog/bindings/document.lm2#L68877)
+- [`document.matrix\Mat_VarGetStructsLinear`](../../docs/core_catalog/bindings/document.lm2#L68877)
 
   Indexes a structure
 
@@ -615,7 +615,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   **Call shape [`Mat_VarGetStructsLinear`](../../docs/core_catalog/bindings/document.lm2#L68877):**
 
   ```lm2
-  document\matrix\matio\Mat_VarGetStructsLinear(input_matvar input_start input_stride input_edge input_copy_fields)
+  document.matrix\matio\Mat_VarGetStructsLinear(input_matvar input_start input_stride input_edge input_copy_fields)
   ```
 
   <details>
@@ -640,14 +640,14 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_VarPrint`](../../docs/core_catalog/bindings/document.lm2#L68844)
+- [`document.matrix\Mat_VarPrint`](../../docs/core_catalog/bindings/document.lm2#L68844)
 
   Prints the variable information
 
   **Call shape [`Mat_VarPrint`](../../docs/core_catalog/bindings/document.lm2#L68844):**
 
   ```lm2
-  document\matrix\matio\Mat_VarPrint(input_matvar input_printdata)
+  document.matrix\matio\Mat_VarPrint(input_matvar input_printdata)
   ```
 
   <details>
@@ -667,7 +667,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_VarRead`](../../docs/core_catalog/bindings/document.lm2#L68937)
+- [`document.matrix\Mat_VarRead`](../../docs/core_catalog/bindings/document.lm2#L68937)
 
   Reads the variable with the given name from a MAT file
 
@@ -677,7 +677,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   **Call shape [`Mat_VarRead`](../../docs/core_catalog/bindings/document.lm2#L68937):**
 
   ```lm2
-  document\matrix\matio\Mat_VarRead(input_mat input_name)
+  document.matrix\matio\Mat_VarRead(input_mat input_name)
   ```
 
   <details>
@@ -697,7 +697,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_VarReadData`](../../docs/core_catalog/bindings/document.lm2#L69041)
+- [`document.matrix\Mat_VarReadData`](../../docs/core_catalog/bindings/document.lm2#L69041)
 
   Reads MAT variable data from a file
 
@@ -706,7 +706,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   **Call shape [`Mat_VarReadData`](../../docs/core_catalog/bindings/document.lm2#L69041):**
 
   ```lm2
-  document\matrix\matio\Mat_VarReadData(input_mat input_matvar input_data input_start input_stride input_edge)
+  document.matrix\matio\Mat_VarReadData(input_mat input_matvar input_data input_start input_stride input_edge)
   ```
 
   <details>
@@ -727,7 +727,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_VarReadDataAll`](../../docs/core_catalog/bindings/document.lm2#L68985)
+- [`document.matrix\Mat_VarReadDataAll`](../../docs/core_catalog/bindings/document.lm2#L68985)
 
   Reads all the data for a matlab variable
 
@@ -736,7 +736,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   **Call shape [`Mat_VarReadDataAll`](../../docs/core_catalog/bindings/document.lm2#L68985):**
 
   ```lm2
-  document\matrix\matio\Mat_VarReadDataAll(input_mat input_matvar)
+  document.matrix\matio\Mat_VarReadDataAll(input_mat input_matvar)
   ```
 
   <details>
@@ -756,7 +756,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_VarReadDataLinear`](../../docs/core_catalog/bindings/document.lm2#L69061)
+- [`document.matrix\Mat_VarReadDataLinear`](../../docs/core_catalog/bindings/document.lm2#L69061)
 
   Reads a subset of a MAT variable using a 1-D indexing
 
@@ -765,7 +765,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   **Call shape [`Mat_VarReadDataLinear`](../../docs/core_catalog/bindings/document.lm2#L69061):**
 
   ```lm2
-  document\matrix\matio\Mat_VarReadDataLinear(input_mat input_matvar input_data input_start input_stride input_edge)
+  document.matrix\matio\Mat_VarReadDataLinear(input_mat input_matvar input_data input_start input_stride input_edge)
   ```
 
   <details>
@@ -786,7 +786,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_VarReadInfo`](../../docs/core_catalog/bindings/document.lm2#L68945)
+- [`document.matrix\Mat_VarReadInfo`](../../docs/core_catalog/bindings/document.lm2#L68945)
 
   Reads the information of a variable with the given name from a MAT file
 
@@ -796,7 +796,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   **Call shape [`Mat_VarReadInfo`](../../docs/core_catalog/bindings/document.lm2#L68945):**
 
   ```lm2
-  document\matrix\matio\Mat_VarReadInfo(input_mat input_name)
+  document.matrix\matio\Mat_VarReadInfo(input_mat input_name)
   ```
 
   <details>
@@ -818,7 +818,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_VarReadNext`](../../docs/core_catalog/bindings/document.lm2#L69288)
+- [`document.matrix\Mat_VarReadNext`](../../docs/core_catalog/bindings/document.lm2#L69288)
 
   Reads the next variable in a MAT file
 
@@ -828,7 +828,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   **Call shape [`Mat_VarReadNext`](../../docs/core_catalog/bindings/document.lm2#L69288):**
 
   ```lm2
-  document\matrix\matio\Mat_VarReadNext(input_mat)
+  document.matrix\matio\Mat_VarReadNext(input_mat)
   ```
 
   <details>
@@ -848,7 +848,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_VarReadNextInfo`](../../docs/core_catalog/bindings/document.lm2#L69295)
+- [`document.matrix\Mat_VarReadNextInfo`](../../docs/core_catalog/bindings/document.lm2#L69295)
 
   Reads the information of the next variable in a MAT file
 
@@ -858,7 +858,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   **Call shape [`Mat_VarReadNextInfo`](../../docs/core_catalog/bindings/document.lm2#L69295):**
 
   ```lm2
-  document\matrix\matio\Mat_VarReadNextInfo(input_mat)
+  document.matrix\matio\Mat_VarReadNextInfo(input_mat)
   ```
 
   <details>
@@ -880,7 +880,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_VarReadNextInfoPredicate`](../../docs/core_catalog/bindings/document.lm2#L68961)
+- [`document.matrix\Mat_VarReadNextInfoPredicate`](../../docs/core_catalog/bindings/document.lm2#L68961)
 
   Reads the information of the next variable in a filtered MAT file
 
@@ -890,7 +890,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   **Call shape [`Mat_VarReadNextInfoPredicate`](../../docs/core_catalog/bindings/document.lm2#L68961):**
 
   ```lm2
-  document\matrix\matio\Mat_VarReadNextInfoPredicate(input_mat input_pred input_user_data)
+  document.matrix\matio\Mat_VarReadNextInfoPredicate(input_mat input_pred input_user_data)
   ```
 
   <details>
@@ -914,7 +914,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_VarReadNextPredicate`](../../docs/core_catalog/bindings/document.lm2#L68971)
+- [`document.matrix\Mat_VarReadNextPredicate`](../../docs/core_catalog/bindings/document.lm2#L68971)
 
   Reads the next variable in a filtered MAT file
 
@@ -924,7 +924,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   **Call shape [`Mat_VarReadNextPredicate`](../../docs/core_catalog/bindings/document.lm2#L68971):**
 
   ```lm2
-  document\matrix\matio\Mat_VarReadNextPredicate(input_mat input_pred input_user_data)
+  document.matrix\matio\Mat_VarReadNextPredicate(input_mat input_pred input_user_data)
   ```
 
   <details>
@@ -946,7 +946,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_VarSetCell`](../../docs/core_catalog/bindings/document.lm2#L69123)
+- [`document.matrix\Mat_VarSetCell`](../../docs/core_catalog/bindings/document.lm2#L69123)
 
   Sets the element of the cell array at the specific index
 
@@ -956,7 +956,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   **Call shape [`Mat_VarSetCell`](../../docs/core_catalog/bindings/document.lm2#L69123):**
 
   ```lm2
-  document\matrix\matio\Mat_VarSetCell(input_matvar input_index input_cell)
+  document.matrix\matio\Mat_VarSetCell(input_matvar input_index input_cell)
   ```
 
   <details>
@@ -976,7 +976,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_VarSetStructFieldByIndex`](../../docs/core_catalog/bindings/document.lm2#L69140)
+- [`document.matrix\Mat_VarSetStructFieldByIndex`](../../docs/core_catalog/bindings/document.lm2#L69140)
 
   Sets the structure field to the given variable
 
@@ -985,7 +985,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   **Call shape [`Mat_VarSetStructFieldByIndex`](../../docs/core_catalog/bindings/document.lm2#L69140):**
 
   ```lm2
-  document\matrix\matio\Mat_VarSetStructFieldByIndex(input_matvar input_field_index input_index input_field)
+  document.matrix\matio\Mat_VarSetStructFieldByIndex(input_matvar input_field_index input_index input_field)
   ```
 
   <details>
@@ -1007,7 +1007,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_VarSetStructFieldByName`](../../docs/core_catalog/bindings/document.lm2#L69107)
+- [`document.matrix\Mat_VarSetStructFieldByName`](../../docs/core_catalog/bindings/document.lm2#L69107)
 
   Sets the structure field to the given variable
 
@@ -1016,7 +1016,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   **Call shape [`Mat_VarSetStructFieldByName`](../../docs/core_catalog/bindings/document.lm2#L69107):**
 
   ```lm2
-  document\matrix\matio\Mat_VarSetStructFieldByName(input_matvar input_field_name input_index input_field)
+  document.matrix\matio\Mat_VarSetStructFieldByName(input_matvar input_field_name input_index input_field)
   ```
 
   <details>
@@ -1037,7 +1037,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_VarWrite`](../../docs/core_catalog/bindings/document.lm2#L69002)
+- [`document.matrix\Mat_VarWrite`](../../docs/core_catalog/bindings/document.lm2#L69002)
 
   Writes the given MAT variable to a MAT file
 
@@ -1046,7 +1046,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   **Call shape [`Mat_VarWrite`](../../docs/core_catalog/bindings/document.lm2#L69002):**
 
   ```lm2
-  document\matrix\matio\Mat_VarWrite(input_mat input_matvar input_compress)
+  document.matrix\matio\Mat_VarWrite(input_mat input_matvar input_compress)
   ```
 
   <details>
@@ -1082,19 +1082,19 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
       run:
           dimensions :[2]size_t [2, 2]
           values :[4]double [1, 2, 3, 4]
-          file :@document\matrix\matio\mat_t document\matrix\Mat_CreateVer("matrix.mat", "Example matrix", MatioNative\MAT_FT_MAT5())
+          file :@document.matrix\matio\mat_t document.matrix\Mat_CreateVer("matrix.mat", "Example matrix", MatioNative\MAT_FT_MAT5())
           Standard\assert(file != 0)
-          variable :@document\matrix\matio\matvar_t document\matrix\Mat_VarCreate("samples", MatioNative\MAT_C_DOUBLE(), MatioNative\MAT_T_DOUBLE(), 2, @dimensions[0], @values[0], 0)
-          Standard\assert(variable != 0 && document\matrix\Mat_VarWrite(file, variable, MatioNative\MAT_COMPRESSION_NONE()) = 0)
-          document\matrix\Mat_VarFree(variable)
-          Standard\assert(document\matrix\Mat_Close(file) = 0)
-          file := document\matrix\Mat_Open("matrix.mat", MatioNative\MAT_ACC_RDONLY())
+          variable :@document.matrix\matio\matvar_t document.matrix\Mat_VarCreate("samples", MatioNative\MAT_C_DOUBLE(), MatioNative\MAT_T_DOUBLE(), 2, @dimensions[0], @values[0], 0)
+          Standard\assert(variable != 0 && document.matrix\Mat_VarWrite(file, variable, MatioNative\MAT_COMPRESSION_NONE()) = 0)
+          document.matrix\Mat_VarFree(variable)
+          Standard\assert(document.matrix\Mat_Close(file) = 0)
+          file := document.matrix\Mat_Open("matrix.mat", MatioNative\MAT_ACC_RDONLY())
           Standard\assert(file != 0)
-          variable := document\matrix\Mat_VarRead(file, "samples")
+          variable := document.matrix\Mat_VarRead(file, "samples")
           Standard\assert(variable != 0 && variable\rank = 2 && variable\dims[0] = 2 && variable\dims[1] = 2)
           Standard\assert(variable\class_type = MatioNative\MAT_C_DOUBLE() && Standard\memcmp(variable\data, @values[0], 4 * sizeof(values[0])) = 0)
-          document\matrix\Mat_VarFree(variable)
-          Standard\assert(document\matrix\Mat_Close(file) = 0)
+          document.matrix\Mat_VarFree(variable)
+          Standard\assert(document.matrix\Mat_Close(file) = 0)
           Standard\assert(Standard\remove("matrix.mat") = 0)
           Standard\puts("MAT samples: 2 x 2 matrix restored")
           return: 0
@@ -1104,7 +1104,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_matio_matrix.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_matio_matrix.lm3&lang=en&ref=main#line-1)
 
-- [`document\matrix\Mat_VarWriteAppend`](../../docs/core_catalog/bindings/document.lm2#L69021)
+- [`document.matrix\Mat_VarWriteAppend`](../../docs/core_catalog/bindings/document.lm2#L69021)
 
   Writes/appends the given MAT variable to a version 7.3 MAT file
 
@@ -1113,7 +1113,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   **Call shape [`Mat_VarWriteAppend`](../../docs/core_catalog/bindings/document.lm2#L69021):**
 
   ```lm2
-  document\matrix\matio\Mat_VarWriteAppend(input_mat input_matvar input_compress input_dim)
+  document.matrix\matio\Mat_VarWriteAppend(input_mat input_matvar input_compress input_dim)
   ```
 
   <details>
@@ -1135,7 +1135,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_VarWriteData`](../../docs/core_catalog/bindings/document.lm2#L68752)
+- [`document.matrix\Mat_VarWriteData`](../../docs/core_catalog/bindings/document.lm2#L68752)
 
   Writes the given data to the MAT variable
 
@@ -1144,7 +1144,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   **Call shape [`Mat_VarWriteData`](../../docs/core_catalog/bindings/document.lm2#L68752):**
 
   ```lm2
-  document\matrix\matio\Mat_VarWriteData(input_mat input_matvar input_data input_start input_stride input_edge)
+  document.matrix\matio\Mat_VarWriteData(input_mat input_matvar input_data input_start input_stride input_edge)
   ```
 
   <details>
@@ -1168,7 +1168,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_VarWriteInfo`](../../docs/core_catalog/bindings/document.lm2#L68732)
+- [`document.matrix\Mat_VarWriteInfo`](../../docs/core_catalog/bindings/document.lm2#L68732)
 
   Writes the given MAT variable to a MAT file
 
@@ -1177,7 +1177,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   **Call shape [`Mat_VarWriteInfo`](../../docs/core_catalog/bindings/document.lm2#L68732):**
 
   ```lm2
-  document\matrix\matio\Mat_VarWriteInfo(input_mat input_matvar)
+  document.matrix\matio\Mat_VarWriteInfo(input_mat input_matvar)
   ```
 
   <details>
@@ -1213,7 +1213,7 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 | `rank`, `dims`, `index`, `matname`, `subs`, `mode`, `hdr_str`, `mat_file_ver` | File path/mode, header and MAT version. Rank/dims/index/subs converts linear and multidimensional indices; major/minor/release receives the library version. |
 | `format`, `varargs`, `level`, `prog_name`, `helpstr`, `log_func`, `verb`, `s` | A diagnostic-message format and values, output level and program name. Log_func supplies a custom MATIO message handler. |
 
-- [`document\matrix\Mat_CalcSingleSubscript`](../../docs/core_catalog/bindings/document.lm2#L68669)
+- [`document.matrix\Mat_CalcSingleSubscript`](../../docs/core_catalog/bindings/document.lm2#L68669)
 
   Other functions
 
@@ -1222,7 +1222,7 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
   **Call shape [`Mat_CalcSingleSubscript`](../../docs/core_catalog/bindings/document.lm2#L68669):**
 
   ```lm2
-  document\matrix\matio\Mat_CalcSingleSubscript(input_rank input_dims input_subs)
+  document.matrix\matio\Mat_CalcSingleSubscript(input_rank input_dims input_subs)
   ```
 
   <details>
@@ -1251,7 +1251,7 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_CalcSingleSubscript2`](../../docs/core_catalog/bindings/document.lm2#L68702)
+- [`document.matrix\Mat_CalcSingleSubscript2`](../../docs/core_catalog/bindings/document.lm2#L68702)
 
   Calculate a single subscript from a set of subscript values
 
@@ -1260,7 +1260,7 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
   **Call shape [`Mat_CalcSingleSubscript2`](../../docs/core_catalog/bindings/document.lm2#L68702):**
 
   ```lm2
-  document\matrix\matio\Mat_CalcSingleSubscript2(input_rank input_dims input_subs input_index)
+  document.matrix\matio\Mat_CalcSingleSubscript2(input_rank input_dims input_subs input_index)
   ```
 
   <details>
@@ -1287,7 +1287,7 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_CalcSubscripts`](../../docs/core_catalog/bindings/document.lm2#L68685)
+- [`document.matrix\Mat_CalcSubscripts`](../../docs/core_catalog/bindings/document.lm2#L68685)
 
   Calculate a set of subscript values from a single(linear) subscript
 
@@ -1296,7 +1296,7 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
   **Call shape [`Mat_CalcSubscripts`](../../docs/core_catalog/bindings/document.lm2#L68685):**
 
   ```lm2
-  document\matrix\matio\Mat_CalcSubscripts(input_rank input_dims input_index)
+  document.matrix\matio\Mat_CalcSubscripts(input_rank input_dims input_index)
   ```
 
   <details>
@@ -1325,7 +1325,7 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_CalcSubscripts2`](../../docs/core_catalog/bindings/document.lm2#L68718)
+- [`document.matrix\Mat_CalcSubscripts2`](../../docs/core_catalog/bindings/document.lm2#L68718)
 
   Calculate a set of subscript values from a single(linear) subscript
 
@@ -1334,7 +1334,7 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
   **Call shape [`Mat_CalcSubscripts2`](../../docs/core_catalog/bindings/document.lm2#L68718):**
 
   ```lm2
-  document\matrix\matio\Mat_CalcSubscripts2(input_rank input_dims input_index)
+  document.matrix\matio\Mat_CalcSubscripts2(input_rank input_dims input_index)
   ```
 
   <details>
@@ -1363,7 +1363,7 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_Close`](../../docs/core_catalog/bindings/document.lm2#L69270)
+- [`document.matrix\Mat_Close`](../../docs/core_catalog/bindings/document.lm2#L69270)
 
   Closes an open Matlab MAT file
 
@@ -1372,7 +1372,7 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
   **Call shape [`Mat_Close`](../../docs/core_catalog/bindings/document.lm2#L69270):**
 
   ```lm2
-  document\matrix\matio\Mat_Close(input_mat)
+  document.matrix\matio\Mat_Close(input_mat)
   ```
 
   <details>
@@ -1392,7 +1392,7 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_CreateVer`](../../docs/core_catalog/bindings/document.lm2#L68572)
+- [`document.matrix\Mat_CreateVer`](../../docs/core_catalog/bindings/document.lm2#L68572)
 
   Create new Matlab MAT file
 
@@ -1402,7 +1402,7 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
   **Call shape [`Mat_CreateVer`](../../docs/core_catalog/bindings/document.lm2#L68572):**
 
   ```lm2
-  document\matrix\matio\Mat_CreateVer(input_matname input_hdr_str input_mat_file_ver)
+  document.matrix\matio\Mat_CreateVer(input_matname input_hdr_str input_mat_file_ver)
   ```
 
   <details>
@@ -1429,7 +1429,7 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_Critical`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_764572380f522dcf)
+- [`document.matrix\Mat_Critical`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_764572380f522dcf)
 
   **Call form `Mat_Critical`:** variadic arguments require a finite typed specialization
 
@@ -1443,7 +1443,7 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_DebugMessage`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_92577a2fdaafba24)
+- [`document.matrix\Mat_DebugMessage`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_92577a2fdaafba24)
 
   **Call form `Mat_DebugMessage`:** variadic arguments require a finite typed specialization
 
@@ -1457,7 +1457,7 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_Error`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_726c9349a840d28c)
+- [`document.matrix\Mat_Error`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_726c9349a840d28c)
 
   **Call form `Mat_Error`:** variadic arguments require a finite typed specialization
 
@@ -1471,7 +1471,7 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_GetDir`](../../docs/core_catalog/bindings/document.lm2#L69075)
+- [`document.matrix\Mat_GetDir`](../../docs/core_catalog/bindings/document.lm2#L69075)
 
   Gets a list of the variables of a MAT file
 
@@ -1480,7 +1480,7 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
   **Call shape [`Mat_GetDir`](../../docs/core_catalog/bindings/document.lm2#L69075):**
 
   ```lm2
-  document\matrix\matio\Mat_GetDir(input_mat input_n)
+  document.matrix\matio\Mat_GetDir(input_mat input_n)
   ```
 
   <details>
@@ -1500,7 +1500,7 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_GetFileAccessMode`](../../docs/core_catalog/bindings/document.lm2#L69171)
+- [`document.matrix\Mat_GetFileAccessMode`](../../docs/core_catalog/bindings/document.lm2#L69171)
 
   Gets the file access mode of the given MAT file
 
@@ -1509,7 +1509,7 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
   **Call shape [`Mat_GetFileAccessMode`](../../docs/core_catalog/bindings/document.lm2#L69171):**
 
   ```lm2
-  document\matrix\matio\Mat_GetFileAccessMode(input_mat)
+  document.matrix\matio\Mat_GetFileAccessMode(input_mat)
   ```
 
   <details>
@@ -1529,7 +1529,7 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_GetFilename`](../../docs/core_catalog/bindings/document.lm2#L69193)
+- [`document.matrix\Mat_GetFilename`](../../docs/core_catalog/bindings/document.lm2#L69193)
 
   Gets the filename for the given MAT file
 
@@ -1538,7 +1538,7 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
   **Call shape [`Mat_GetFilename`](../../docs/core_catalog/bindings/document.lm2#L69193):**
 
   ```lm2
-  document\matrix\matio\Mat_GetFilename(input_mat)
+  document.matrix\matio\Mat_GetFilename(input_mat)
   ```
 
   <details>
@@ -1558,7 +1558,7 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_GetHeader`](../../docs/core_catalog/bindings/document.lm2#L69200)
+- [`document.matrix\Mat_GetHeader`](../../docs/core_catalog/bindings/document.lm2#L69200)
 
   Gets the header for the given MAT file
 
@@ -1567,7 +1567,7 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
   **Call shape [`Mat_GetHeader`](../../docs/core_catalog/bindings/document.lm2#L69200):**
 
   ```lm2
-  document\matrix\matio\Mat_GetHeader(input_mat)
+  document.matrix\matio\Mat_GetHeader(input_mat)
   ```
 
   <details>
@@ -1587,14 +1587,14 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_GetLibraryVersion`](../../docs/core_catalog/bindings/document.lm2#L69258)
+- [`document.matrix\Mat_GetLibraryVersion`](../../docs/core_catalog/bindings/document.lm2#L69258)
 
   Library function
 
   **Call shape [`Mat_GetLibraryVersion`](../../docs/core_catalog/bindings/document.lm2#L69258):**
 
   ```lm2
-  document\matrix\matio\Mat_GetLibraryVersion(input_major input_minor input_release)
+  document.matrix\matio\Mat_GetLibraryVersion(input_major input_minor input_release)
   ```
 
   <details>
@@ -1616,7 +1616,7 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_GetVersion`](../../docs/core_catalog/bindings/document.lm2#L69182)
+- [`document.matrix\Mat_GetVersion`](../../docs/core_catalog/bindings/document.lm2#L69182)
 
   Gets the version of the given MAT file
 
@@ -1625,7 +1625,7 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
   **Call shape [`Mat_GetVersion`](../../docs/core_catalog/bindings/document.lm2#L69182):**
 
   ```lm2
-  document\matrix\matio\Mat_GetVersion(input_mat)
+  document.matrix\matio\Mat_GetVersion(input_mat)
   ```
 
   <details>
@@ -1645,7 +1645,7 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_Help`](../../docs/core_catalog/bindings/document.lm2#L68497)
+- [`document.matrix\Mat_Help`](../../docs/core_catalog/bindings/document.lm2#L68497)
 
   Prints a helpstring to stdout and exits with status EXIT_SUCCESS (typically 0)
 
@@ -1659,7 +1659,7 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
   **Call shape [`Mat_Help`](../../docs/core_catalog/bindings/document.lm2#L68497):**
 
   ```lm2
-  document\matrix\matio\Mat_Help(input_helpstr)
+  document.matrix\matio\Mat_Help(input_helpstr)
   ```
 
   <details>
@@ -1680,14 +1680,14 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_LogClose`](../../docs/core_catalog/bindings/document.lm2#L69150)
+- [`document.matrix\Mat_LogClose`](../../docs/core_catalog/bindings/document.lm2#L69150)
 
   Closes the logging system
 
   **Call shape [`Mat_LogClose`](../../docs/core_catalog/bindings/document.lm2#L69150):**
 
   ```lm2
-  document\matrix\matio\Mat_LogClose()
+  document.matrix\matio\Mat_LogClose()
   ```
 
   **C implementation:** [io.c:434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=en#line-434)
@@ -1700,7 +1700,7 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_LogInit`](../../docs/core_catalog/bindings/document.lm2#L68486)
+- [`document.matrix\Mat_LogInit`](../../docs/core_catalog/bindings/document.lm2#L68486)
 
   Initializes the logging system
 
@@ -1709,7 +1709,7 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
   **Call shape [`Mat_LogInit`](../../docs/core_catalog/bindings/document.lm2#L68486):**
 
   ```lm2
-  document\matrix\matio\Mat_LogInit(input_prog_name)
+  document.matrix\matio\Mat_LogInit(input_prog_name)
   ```
 
   **C implementation:** [io.c:450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=en#line-450)
@@ -1722,7 +1722,7 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_LogInitFunc`](../../docs/core_catalog/bindings/document.lm2#L68556)
+- [`document.matrix\Mat_LogInitFunc`](../../docs/core_catalog/bindings/document.lm2#L68556)
 
   Initializes the logging system
 
@@ -1731,7 +1731,7 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
   **Call shape [`Mat_LogInitFunc`](../../docs/core_catalog/bindings/document.lm2#L68556):**
 
   ```lm2
-  document\matrix\matio\Mat_LogInitFunc(input_prog_name input_log_func)
+  document.matrix\matio\Mat_LogInitFunc(input_prog_name input_log_func)
   ```
 
   **C implementation:** [io.c:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=en#line-471)
@@ -1744,7 +1744,7 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_Message`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_34106572540ce0cb)
+- [`document.matrix\Mat_Message`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_34106572540ce0cb)
 
   **Call form `Mat_Message`:** variadic arguments require a finite typed specialization
 
@@ -1758,7 +1758,7 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_Open`](../../docs/core_catalog/bindings/document.lm2#L68616)
+- [`document.matrix\Mat_Open`](../../docs/core_catalog/bindings/document.lm2#L68616)
 
   Opens an existing Matlab MAT file
 
@@ -1768,7 +1768,7 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
   **Call shape [`Mat_Open`](../../docs/core_catalog/bindings/document.lm2#L68616):**
 
   ```lm2
-  document\matrix\matio\Mat_Open(input_matname input_mode)
+  document.matrix\matio\Mat_Open(input_matname input_mode)
   ```
 
   <details>
@@ -1788,7 +1788,7 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_Rewind`](../../docs/core_catalog/bindings/document.lm2#L69277)
+- [`document.matrix\Mat_Rewind`](../../docs/core_catalog/bindings/document.lm2#L69277)
 
   Rewinds a Matlab MAT file to the first variable
 
@@ -1797,7 +1797,7 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
   **Call shape [`Mat_Rewind`](../../docs/core_catalog/bindings/document.lm2#L69277):**
 
   ```lm2
-  document\matrix\matio\Mat_Rewind(input_mat)
+  document.matrix\matio\Mat_Rewind(input_mat)
   ```
 
   <details>
@@ -1817,14 +1817,14 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_SetDebug`](../../docs/core_catalog/bindings/document.lm2#L68531)
+- [`document.matrix\Mat_SetDebug`](../../docs/core_catalog/bindings/document.lm2#L68531)
 
   Set debug parameter
 
   **Call shape [`Mat_SetDebug`](../../docs/core_catalog/bindings/document.lm2#L68531):**
 
   ```lm2
-  document\matrix\matio\Mat_SetDebug(input_d)
+  document.matrix\matio\Mat_SetDebug(input_d)
   ```
 
   <details>
@@ -1845,14 +1845,14 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_SetVerbose`](../../docs/core_catalog/bindings/document.lm2#L68542)
+- [`document.matrix\Mat_SetVerbose`](../../docs/core_catalog/bindings/document.lm2#L68542)
 
   io.c
 
   **Call shape [`Mat_SetVerbose`](../../docs/core_catalog/bindings/document.lm2#L68542):**
 
   ```lm2
-  document\matrix\matio\Mat_SetVerbose(input_verb input_s)
+  document.matrix\matio\Mat_SetVerbose(input_verb input_s)
   ```
 
   <details>
@@ -1875,7 +1875,7 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_SizeOf`](../../docs/core_catalog/bindings/document.lm2#L68509)
+- [`document.matrix\Mat_SizeOf`](../../docs/core_catalog/bindings/document.lm2#L68509)
 
   Calculate the size of MAT data types
 
@@ -1884,7 +1884,7 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
   **Call shape [`Mat_SizeOf`](../../docs/core_catalog/bindings/document.lm2#L68509):**
 
   ```lm2
-  document\matrix\matio\Mat_SizeOf(input_data_type)
+  document.matrix\matio\Mat_SizeOf(input_data_type)
   ```
 
   <a id="worked-capi_3ded817195ca9354"></a>
@@ -1894,10 +1894,10 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   ```lm2
   ReadMatSizeOf:
-      data_type :document\matrix\matio\enum_matio_types
-      return: document\matrix\matio\EXTERN_size_t
+      data_type :document.matrix\matio\enum_matio_types
+      return: document.matrix\matio\EXTERN_size_t
       run:
-          return: document\matrix\matio\Mat_SizeOf(data_type)
+          return: document.matrix\matio\Mat_SizeOf(data_type)
   ```
 
   Calling `run` yields a `EXTERN_size_t` value that another method of the same input type can receive.
@@ -1912,7 +1912,7 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_SizeOfClass`](../../docs/core_catalog/bindings/document.lm2#L68521)
+- [`document.matrix\Mat_SizeOfClass`](../../docs/core_catalog/bindings/document.lm2#L68521)
 
   Returns the size of a Matlab Class
 
@@ -1921,7 +1921,7 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
   **Call shape [`Mat_SizeOfClass`](../../docs/core_catalog/bindings/document.lm2#L68521):**
 
   ```lm2
-  document\matrix\matio\Mat_SizeOfClass(input_class_type)
+  document.matrix\matio\Mat_SizeOfClass(input_class_type)
   ```
 
   <details>
@@ -1941,7 +1941,7 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_VerbMessage`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_48e5e6df4d812756)
+- [`document.matrix\Mat_VerbMessage`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_48e5e6df4d812756)
 
   **Call form `Mat_VerbMessage`:** variadic arguments require a finite typed specialization
 
@@ -1955,7 +1955,7 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\matrix\Mat_Warning`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_73704d8df1bc3a3e)
+- [`document.matrix\Mat_Warning`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_73704d8df1bc3a3e)
 
   **Call form `Mat_Warning`:** variadic arguments require a finite typed specialization
 
@@ -1978,10 +1978,10 @@ A matrix has two rows and three columns. Pass dimensions `[2, 3]` and one-based 
 LastMatrixOffset:
     const: dimensions :@int
     const: indices :@int
-    return: document\matrix\matio\EXTERN_int
+    return: document.matrix\matio\EXTERN_int
     run:
         rank :int 2
-        return: document\matrix\matio\Mat_CalcSingleSubscript(rank dimensions indices)
+        return: document.matrix\matio\Mat_CalcSingleSubscript(rank dimensions indices)
 ```
 
 The linear offset starts at zero, so the sixth element has offset 5.

@@ -12,7 +12,7 @@ DecodeHalf:
     return: float
     run:
         bits :uint16_t 0x3E00
-        return: number\float\fp16\lmx_fp16_ieee_to_float(bits)
+        return: number.float\fp16\lmx_fp16_ieee_to_float(bits)
 ```
 
 The value is 1.5. Converting the pattern as an ordinary integer would produce a different number.
@@ -57,7 +57,7 @@ static inline uint16_t fp16_alt_from_fp32_value ( float f )
 **Call shape [`fp16_alt_from_fp32_value`](../number.lm2#L12922):**
 
 ```lm2
-number\float\fp16\fp16_alt_from_fp32_value(input_f)
+number.float\fp16\fp16_alt_from_fp32_value(input_f)
 ```
 
 <details>
@@ -97,7 +97,7 @@ static inline uint32_t fp16_alt_to_fp32_bits ( uint16_t h )
 **Call shape [`fp16_alt_to_fp32_bits`](../number.lm2#L12988):**
 
 ```lm2
-number\float\fp16\fp16_alt_to_fp32_bits(input_h)
+number.float\fp16\fp16_alt_to_fp32_bits(input_h)
 ```
 
 <details>
@@ -136,7 +136,7 @@ static inline float fp16_alt_to_fp32_value ( uint16_t h )
 **Call shape [`fp16_alt_to_fp32_value`](../number.lm2#L12970):**
 
 ```lm2
-number\float\fp16\fp16_alt_to_fp32_value(input_h)
+number.float\fp16\fp16_alt_to_fp32_value(input_h)
 ```
 
 <details>
@@ -176,7 +176,7 @@ static inline uint16_t fp16_ieee_from_fp32_value ( float f )
 **Call shape [`fp16_ieee_from_fp32_value`](../number.lm2#L12929):**
 
 ```lm2
-number\float\fp16\fp16_ieee_from_fp32_value(input_f)
+number.float\fp16\fp16_ieee_from_fp32_value(input_f)
 ```
 
 <details>
@@ -205,8 +205,8 @@ include: "../bindings/number.lm2"
 HalfPrecisionStorage:
     return: int
     run:
-        stored :uint16_t number\float\fp16_ieee_from_fp32_value(1.5)
-        restored :float number\float\fp16_ieee_to_fp32_value(stored)
+        stored :uint16_t number.float\fp16_ieee_from_fp32_value(1.5)
+        restored :float number.float\fp16_ieee_to_fp32_value(stored)
         Standard\assert(stored = 0x3E00)
         Standard\assert(restored = 1.5)
         Standard\puts("binary16 = 0x3E00; restored = 1.5")
@@ -240,7 +240,7 @@ static inline uint32_t fp16_ieee_to_fp32_bits ( uint16_t h )
 **Call shape [`fp16_ieee_to_fp32_bits`](../number.lm2#L12995):**
 
 ```lm2
-number\float\fp16\fp16_ieee_to_fp32_bits(input_h)
+number.float\fp16\fp16_ieee_to_fp32_bits(input_h)
 ```
 
 <details>
@@ -279,7 +279,7 @@ static inline float fp16_ieee_to_fp32_value ( uint16_t h )
 **Call shape [`fp16_ieee_to_fp32_value`](../number.lm2#L12977):**
 
 ```lm2
-number\float\fp16\fp16_ieee_to_fp32_value(input_h)
+number.float\fp16\fp16_ieee_to_fp32_value(input_h)
 ```
 
 <a id="worked-capi_489e42148ed8b5b6"></a>
@@ -289,7 +289,7 @@ Read a 16-bit IEEE 754 pixel value as a float.
 
 ```lm2
 bits :uint16_t 0x3800
-intensity :float number\float\fp16\fp16_ieee_to_fp32_value(bits)
+intensity :float number.float\fp16\fp16_ieee_to_fp32_value(bits)
 ```
 
 The pattern 0x3800 represents 0.5, half of full intensity.
@@ -329,7 +329,7 @@ uint16_t lmx_fp16_alt_from_float ( float value )
 **Call shape [`lmx_fp16_alt_from_float`](../number.lm2#L12938):**
 
 ```lm2
-number\float\fp16\lmx_fp16_alt_from_float(input_value)
+number.float\fp16\lmx_fp16_alt_from_float(input_value)
 ```
 
 **C implementation:** [lmx_fp16.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnumeric_extra%2Fsrc%2Flmx_fp16.c&lang=en#line-6)
@@ -359,7 +359,7 @@ float lmx_fp16_alt_to_float ( uint16_t encoded )
 **Call shape [`lmx_fp16_alt_to_float`](../number.lm2#L12953):**
 
 ```lm2
-number\float\fp16\lmx_fp16_alt_to_float(input_encoded)
+number.float\fp16\lmx_fp16_alt_to_float(input_encoded)
 ```
 
 **C implementation:** [lmx_fp16.c:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnumeric_extra%2Fsrc%2Flmx_fp16.c&lang=en#line-5)
@@ -389,7 +389,7 @@ uint16_t lmx_fp16_ieee_from_float ( float value )
 **Call shape [`lmx_fp16_ieee_from_float`](../number.lm2#L12943):**
 
 ```lm2
-number\float\fp16\lmx_fp16_ieee_from_float(input_value)
+number.float\fp16\lmx_fp16_ieee_from_float(input_value)
 ```
 
 **C implementation:** [lmx_fp16.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnumeric_extra%2Fsrc%2Flmx_fp16.c&lang=en#line-4)
@@ -421,7 +421,7 @@ float lmx_fp16_ieee_to_float ( uint16_t encoded )
 **Call shape [`lmx_fp16_ieee_to_float`](../number.lm2#L12959):**
 
 ```lm2
-number\float\fp16\lmx_fp16_ieee_to_float(input_encoded)
+number.float\fp16\lmx_fp16_ieee_to_float(input_encoded)
 ```
 
 **C implementation:** [lmx_fp16.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnumeric_extra%2Fsrc%2Flmx_fp16.c&lang=en#line-3)

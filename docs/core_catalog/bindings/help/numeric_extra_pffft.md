@@ -13,7 +13,7 @@ PaddingToPowerOfTwo:
     run:
         int:
             samples := 17
-            length := math\transform\pffft\pffft_next_power_of_two(samples)
+            length := math.transform\pffft\pffft_next_power_of_two(samples)
         return: length - samples
 ```
 
@@ -63,7 +63,7 @@ PFFASTCONV_EXPORT int pffastconv_apply ( PFFASTCONV_Setup * s , const float * in
 **Call shape [`pffastconv_apply`](../math.lm2#L39481):**
 
 ```lm2
-math\transform\pffft\pffastconv_apply(input_s input_input input_inputLen input_output input_applyFlush)
+math.transform\pffft\pffastconv_apply(input_s input_input input_inputLen input_output input_applyFlush)
 ```
 
 <details>
@@ -117,7 +117,7 @@ PFFASTCONV_EXPORT void pffastconv_destroy_setup ( PFFASTCONV_Setup * )
 **Call shape [`pffastconv_destroy_setup`](../math.lm2#L39882):**
 
 ```lm2
-math\transform\pffft\pffastconv_destroy_setup(input_arg1)
+math.transform\pffft\pffastconv_destroy_setup(input_arg1)
 ```
 
 **C implementation:** [pffastconv.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffastconv.c&lang=en#line-128)
@@ -145,7 +145,7 @@ PFFASTCONV_EXPORT void pffastconv_free ( void * )
 **Call shape [`pffastconv_free`](../math.lm2#L39862):**
 
 ```lm2
-math\transform\pffft\pffastconv_free(input_arg1)
+math.transform\pffft\pffastconv_free(input_arg1)
 ```
 
 **C implementation:** [pffastconv.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffastconv.c&lang=en#line-32)
@@ -177,7 +177,7 @@ PFFASTCONV_EXPORT void * pffastconv_malloc ( size_t nb_bytes )
 **Call shape [`pffastconv_malloc`](../math.lm2#L39911):**
 
 ```lm2
-math\transform\pffft\pffastconv_malloc(input_nb_bytes)
+math.transform\pffft\pffastconv_malloc(input_nb_bytes)
 ```
 
 **C implementation:** [pffastconv.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffastconv.c&lang=en#line-27)
@@ -212,7 +212,7 @@ PFFASTCONV_EXPORT PFFASTCONV_Setup * pffastconv_new_setup ( const float * filter
 **Call shape [`pffastconv_new_setup`](../math.lm2#L39389):**
 
 ```lm2
-math\transform\pffft\pffastconv_new_setup(input_filterCoeffs input_filterLen input_blockLen input_flags)
+math.transform\pffft\pffastconv_new_setup(input_filterCoeffs input_filterLen input_blockLen input_flags)
 ```
 
 <details>
@@ -276,7 +276,7 @@ PFFFT_EXPORT void pffft_aligned_free ( void * )
 **Call shape [`pffft_aligned_free`](../math.lm2#L39867):**
 
 ```lm2
-math\transform\pffft\pffft_aligned_free(input_arg1)
+math.transform\pffft\pffft_aligned_free(input_arg1)
 ```
 
 **C implementation:** [pffft_common.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=en#line-48)
@@ -308,7 +308,7 @@ PFFFT_EXPORT void * pffft_aligned_malloc ( size_t nb_bytes )
 **Call shape [`pffft_aligned_malloc`](../math.lm2#L39918):**
 
 ```lm2
-math\transform\pffft\pffft_aligned_malloc(input_nb_bytes)
+math.transform\pffft\pffft_aligned_malloc(input_nb_bytes)
 ```
 
 **C implementation:** [pffft_common.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=en#line-47)
@@ -336,7 +336,7 @@ PFFFT_EXPORT void pffft_destroy_setup ( PFFFT_Setup * )
 **Call shape [`pffft_destroy_setup`](../math.lm2#L39900):**
 
 ```lm2
-math\transform\pffft\pffft_destroy_setup(input_arg1)
+math.transform\pffft\pffft_destroy_setup(input_arg1)
 ```
 
 **Implementation in header:** [pffft_priv_impl.h:2200 (FUNC_DESTROY)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2200) · [LMX adapter: math.lm2:39896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39896)
@@ -368,7 +368,7 @@ PFFFT_EXPORT int pffft_is_power_of_two ( int N )
 **Call shape [`pffft_is_power_of_two`](../math.lm2#L39350):**
 
 ```lm2
-math\transform\pffft\pffft_is_power_of_two(input_N)
+math.transform\pffft\pffft_is_power_of_two(input_N)
 ```
 
 <a id="worked-capi_188a6ab40bb54de2"></a>
@@ -381,7 +381,7 @@ BlockLength:
     return: int
     run:
         samples :int 768
-        return: math\transform\pffft\pffft_is_power_of_two(samples)
+        return: math.transform\pffft\pffft_is_power_of_two(samples)
 ```
 
 The result is 0. The length falls between 512 and 1,024.
@@ -416,7 +416,7 @@ PFFFT_EXPORT int pffft_is_valid_size ( int N , pffft_transform_t cplx )
 **Call shape [`pffft_is_valid_size`](../math.lm2#L39403):**
 
 ```lm2
-math\transform\pffft\pffft_is_valid_size(input_N input_cplx)
+math.transform\pffft\pffft_is_valid_size(input_N input_cplx)
 ```
 
 **Implementation in header:** [pffft_priv_impl.h:91 (FUNC_IS_VALID_SIZE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-91) · [LMX adapter: math.lm2:39394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39394)
@@ -448,7 +448,7 @@ PFFFT_EXPORT int pffft_min_fft_size ( pffft_transform_t transform )
 **Call shape [`pffft_min_fft_size`](../math.lm2#L39847):**
 
 ```lm2
-math\transform\pffft\pffft_min_fft_size(input_transform)
+math.transform\pffft\pffft_min_fft_size(input_transform)
 ```
 
 <a id="worked-capi_9e60a93b1dd3493c"></a>
@@ -458,7 +458,7 @@ Compare the result of `pffft_min_fft_size` with a threshold of 16, including the
 
 ```lm2
 int:
-    measured := math\transform\pffft\pffft_min_fft_size(transform)
+    measured := math.transform\pffft\pffft_min_fft_size(transform)
     atLeast16 := measured >= 16
 ```
 
@@ -495,7 +495,7 @@ PFFFT_EXPORT int pffft_nearest_transform_size ( int N , pffft_transform_t cplx ,
 **Call shape [`pffft_nearest_transform_size`](../math.lm2#L39452):**
 
 ```lm2
-math\transform\pffft\pffft_nearest_transform_size(input_N input_cplx input_higher)
+math.transform\pffft\pffft_nearest_transform_size(input_N input_cplx input_higher)
 ```
 
 **Implementation in header:** [pffft_priv_impl.h:100 (FUNC_NEAREST_SIZE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-100) · [LMX adapter: math.lm2:39441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39441)
@@ -528,7 +528,7 @@ PFFFT_EXPORT PFFFT_Setup * pffft_new_setup ( int N , pffft_transform_t transform
 **Call shape [`pffft_new_setup`](../math.lm2#L39436):**
 
 ```lm2
-math\transform\pffft\pffft_new_setup(input_N input_transform)
+math.transform\pffft\pffft_new_setup(input_N input_transform)
 ```
 
 **Implementation in header:** [pffft_priv_impl.h:2147 (FUNC_NEW_SETUP)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2147) · [LMX adapter: math.lm2:39427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39427)
@@ -560,7 +560,7 @@ PFFFT_EXPORT int pffft_next_power_of_two ( int N )
 **Call shape [`pffft_next_power_of_two`](../math.lm2#L39356):**
 
 ```lm2
-math\transform\pffft\pffft_next_power_of_two(input_N)
+math.transform\pffft\pffft_next_power_of_two(input_N)
 ```
 
 **C implementation:** [pffft_common.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=en#line-49)
@@ -590,7 +590,7 @@ PFFFT_EXPORT const char * pffft_simd_arch ( void )
 **Call shape [`pffft_simd_arch`](../math.lm2#L39827):**
 
 ```lm2
-math\transform\pffft\pffft_simd_arch()
+math.transform\pffft\pffft_simd_arch()
 ```
 
 **Implementation in header:** [pffft_priv_impl.h:116 (FUNC_SIMD_ARCH)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-116) · [LMX adapter: math.lm2:39821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39821)
@@ -620,7 +620,7 @@ PFFFT_EXPORT int pffft_simd_size ( void )
 **Call shape [`pffft_simd_size`](../math.lm2#L39836):**
 
 ```lm2
-math\transform\pffft\pffft_simd_size()
+math.transform\pffft\pffft_simd_size()
 ```
 
 **Implementation in header:** [pffft_priv_impl.h:76 (FUNC_SIMD_SIZE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-76) · [LMX adapter: math.lm2:39830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39830)
@@ -654,7 +654,7 @@ PFFFT_EXPORT void pffft_transform ( const PFFFT_Setup * setup , const float * in
 **Call shape [`pffft_transform`](../math.lm2#L39804):**
 
 ```lm2
-math\transform\pffft\pffft_transform(input_setup input_input input_output input_work input_direction)
+math.transform\pffft\pffft_transform(input_setup input_input input_output input_work input_direction)
 ```
 
 <details>
@@ -718,7 +718,7 @@ PFFFT_EXPORT void pffft_transform_ordered ( const PFFFT_Setup * setup , const fl
 **Call shape [`pffft_transform_ordered`](../math.lm2#L39817):**
 
 ```lm2
-math\transform\pffft\pffft_transform_ordered(input_setup input_input input_output input_work input_direction)
+math.transform\pffft\pffft_transform_ordered(input_setup input_input input_output input_work input_direction)
 ```
 
 <details>
@@ -746,31 +746,31 @@ include: "../bindings/extensions/numeric_extra_pffft.lm2"
 RealFftRoundtrip:
     return: int
     run:
-        plan :@math\transform\pffft\PFFFT_Setup math\transform\pffft_new_setup(32 PffftNative\realTransform())
+        plan :@math.transform\pffft\PFFFT_Setup math.transform\pffft_new_setup(32 PffftNative\realTransform())
         @float:
-            input := math\transform\pffft_aligned_malloc(32 * sizeof(float))
-            spectrum := math\transform\pffft_aligned_malloc(32 * sizeof(float))
-            output := math\transform\pffft_aligned_malloc(32 * sizeof(float))
+            input := math.transform\pffft_aligned_malloc(32 * sizeof(float))
+            spectrum := math.transform\pffft_aligned_malloc(32 * sizeof(float))
+            output := math.transform\pffft_aligned_malloc(32 * sizeof(float))
         Standard\assert(plan != 0 && input != 0 && spectrum != 0 && output != 0)
         i :int 0
         while: i < 32
             input[i] := 1
             i := i + 1
-        math\transform\pffft_transform_ordered(plan input spectrum 0 PffftNative\forward())
-        Standard\assert(math\fabsf(spectrum[0] - 32) < 1e-5)
+        math.transform\pffft_transform_ordered(plan input spectrum 0 PffftNative\forward())
+        Standard\assert(math.fabsf(spectrum[0] - 32) < 1e-5)
         i := 1
         while: i < 32
-            Standard\assert(math\fabsf(spectrum[i]) < 1e-5)
+            Standard\assert(math.fabsf(spectrum[i]) < 1e-5)
             i := i + 1
-        math\transform\pffft_transform_ordered(plan spectrum output 0 PffftNative\backward())
+        math.transform\pffft_transform_ordered(plan spectrum output 0 PffftNative\backward())
         i := 0
         while: i < 32
-            Standard\assert(math\fabsf(output[i] / 32 - 1) < 1e-5)
+            Standard\assert(math.fabsf(output[i] / 32 - 1) < 1e-5)
             i := i + 1
-        math\transform\pffft_aligned_free(output)
-        math\transform\pffft_aligned_free(spectrum)
-        math\transform\pffft_aligned_free(input)
-        math\transform\pffft_destroy_setup(plan)
+        math.transform\pffft_aligned_free(output)
+        math.transform\pffft_aligned_free(spectrum)
+        math.transform\pffft_aligned_free(input)
+        math.transform\pffft_destroy_setup(plan)
         Standard\puts("DC = 32; inverse / 32 restores 32 unit samples")
         return: 0
 ```
@@ -805,7 +805,7 @@ PFFFT_EXPORT int pffft_zconvert_zp ( const PFFFT_Setup * setup , const float * i
 **Call shape [`pffft_zconvert_zp`](../math.lm2#L39763):**
 
 ```lm2
-math\transform\pffft\pffft_zconvert_zp(input_setup input_in input_out input_scaling)
+math.transform\pffft\pffft_zconvert_zp(input_setup input_in input_out input_scaling)
 ```
 
 <details>
@@ -859,7 +859,7 @@ PFFFT_EXPORT void pffft_zconvolve ( const PFFFT_Setup * setup , const float * df
 **Call shape [`pffft_zconvolve`](../math.lm2#L39668):**
 
 ```lm2
-math\transform\pffft\pffft_zconvolve(input_setup input_dft_a input_dft_b input_dft_ab)
+math.transform\pffft\pffft_zconvolve(input_setup input_dft_a input_dft_b input_dft_ab)
 ```
 
 <details>
@@ -902,7 +902,7 @@ PFFFT_EXPORT void pffft_zconvolve_accumulate ( const PFFFT_Setup * setup , const
 **Call shape [`pffft_zconvolve_accumulate`](../math.lm2#L39709):**
 
 ```lm2
-math\transform\pffft\pffft_zconvolve_accumulate(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
+math.transform\pffft\pffft_zconvolve_accumulate(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
 ```
 
 <details>
@@ -947,7 +947,7 @@ PFFFT_EXPORT void PFFFT_DEPRECATED pffft_zconvolve_no_accu ( const PFFFT_Setup *
 **Call shape [`pffft_zconvolve_no_accu`](../math.lm2#L39741):**
 
 ```lm2
-math\transform\pffft\pffft_zconvolve_no_accu(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
+math.transform\pffft\pffft_zconvolve_no_accu(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
 ```
 
 <details>
@@ -988,7 +988,7 @@ PFFFT_EXPORT void pffft_zconvolve_scale ( const PFFFT_Setup * setup , const floa
 **Call shape [`pffft_zconvolve_scale`](../math.lm2#L39723):**
 
 ```lm2
-math\transform\pffft\pffft_zconvolve_scale(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
+math.transform\pffft\pffft_zconvolve_scale(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
 ```
 
 <details>
@@ -1032,7 +1032,7 @@ PFFFT_EXPORT int pffft_zconvolve_zp ( const PFFFT_Setup * setup , const float * 
 **Call shape [`pffft_zconvolve_zp`](../math.lm2#L39688):**
 
 ```lm2
-math\transform\pffft\pffft_zconvolve_zp(input_setup input_dft_x input_dft_hzp input_dft_ab)
+math.transform\pffft\pffft_zconvolve_zp(input_setup input_dft_x input_dft_hzp input_dft_ab)
 ```
 
 <details>
@@ -1073,7 +1073,7 @@ PFFFT_EXPORT void pffft_zreorder ( const PFFFT_Setup * setup , const float * inp
 **Call shape [`pffft_zreorder`](../math.lm2#L39782):**
 
 ```lm2
-math\transform\pffft\pffft_zreorder(input_setup input_input input_output input_direction)
+math.transform\pffft\pffft_zreorder(input_setup input_input input_output input_direction)
 ```
 
 <details>
@@ -1113,7 +1113,7 @@ PFFFT_EXPORT void pffftd_aligned_free ( void * )
 **Call shape [`pffftd_aligned_free`](../math.lm2#L39872):**
 
 ```lm2
-math\transform\pffft\pffftd_aligned_free(input_arg1)
+math.transform\pffft\pffftd_aligned_free(input_arg1)
 ```
 
 **C implementation:** [pffft_common.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=en#line-53)
@@ -1145,7 +1145,7 @@ PFFFT_EXPORT void * pffftd_aligned_malloc ( size_t nb_bytes )
 **Call shape [`pffftd_aligned_malloc`](../math.lm2#L39925):**
 
 ```lm2
-math\transform\pffft\pffftd_aligned_malloc(input_nb_bytes)
+math.transform\pffft\pffftd_aligned_malloc(input_nb_bytes)
 ```
 
 **C implementation:** [pffft_common.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=en#line-52)
@@ -1173,7 +1173,7 @@ PFFFT_EXPORT void pffftd_destroy_setup ( PFFFTD_Setup * )
 **Call shape [`pffftd_destroy_setup`](../math.lm2#L39891):**
 
 ```lm2
-math\transform\pffft\pffftd_destroy_setup(input_arg1)
+math.transform\pffft\pffftd_destroy_setup(input_arg1)
 ```
 
 **Implementation in header:** [pffft_priv_impl.h:2200 (FUNC_DESTROY)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2200) · [LMX adapter: math.lm2:39887](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39887)
@@ -1205,7 +1205,7 @@ PFFFT_EXPORT int pffftd_is_power_of_two ( int N )
 **Call shape [`pffftd_is_power_of_two`](../math.lm2#L39362):**
 
 ```lm2
-math\transform\pffft\pffftd_is_power_of_two(input_N)
+math.transform\pffft\pffftd_is_power_of_two(input_N)
 ```
 
 **C implementation:** [pffft_common.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=en#line-55)
@@ -1238,7 +1238,7 @@ PFFFT_EXPORT int pffftd_is_valid_size ( int N , pffft_transform_t cplx )
 **Call shape [`pffftd_is_valid_size`](../math.lm2#L39410):**
 
 ```lm2
-math\transform\pffft\pffftd_is_valid_size(input_N input_cplx)
+math.transform\pffft\pffftd_is_valid_size(input_N input_cplx)
 ```
 
 **Implementation in header:** [pffft_priv_impl.h:91 (FUNC_IS_VALID_SIZE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-91) · [LMX adapter: math.lm2:39394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39394)
@@ -1270,7 +1270,7 @@ PFFFT_EXPORT int pffftd_min_fft_size ( pffft_transform_t transform )
 **Call shape [`pffftd_min_fft_size`](../math.lm2#L39853):**
 
 ```lm2
-math\transform\pffft\pffftd_min_fft_size(input_transform)
+math.transform\pffft\pffftd_min_fft_size(input_transform)
 ```
 
 **Implementation in header:** [pffft_priv_impl.h:78 (FUNC_MIN_FFT_SIZE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-78) · [LMX adapter: math.lm2:39841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39841)
@@ -1304,7 +1304,7 @@ PFFFT_EXPORT int pffftd_nearest_transform_size ( int N , pffft_transform_t cplx 
 **Call shape [`pffftd_nearest_transform_size`](../math.lm2#L39461):**
 
 ```lm2
-math\transform\pffft\pffftd_nearest_transform_size(input_N input_cplx input_higher)
+math.transform\pffft\pffftd_nearest_transform_size(input_N input_cplx input_higher)
 ```
 
 **Implementation in header:** [pffft_priv_impl.h:100 (FUNC_NEAREST_SIZE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-100) · [LMX adapter: math.lm2:39441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39441)
@@ -1337,7 +1337,7 @@ PFFFT_EXPORT PFFFTD_Setup * pffftd_new_setup ( int N , pffft_transform_t transfo
 **Call shape [`pffftd_new_setup`](../math.lm2#L39423):**
 
 ```lm2
-math\transform\pffft\pffftd_new_setup(input_N input_transform)
+math.transform\pffft\pffftd_new_setup(input_N input_transform)
 ```
 
 **Implementation in header:** [pffft_priv_impl.h:2147 (FUNC_NEW_SETUP)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2147) · [LMX adapter: math.lm2:39414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39414)
@@ -1369,7 +1369,7 @@ PFFFT_EXPORT int pffftd_next_power_of_two ( int N )
 **Call shape [`pffftd_next_power_of_two`](../math.lm2#L39368):**
 
 ```lm2
-math\transform\pffft\pffftd_next_power_of_two(input_N)
+math.transform\pffft\pffftd_next_power_of_two(input_N)
 ```
 
 <a id="worked-capi_7485ae620a95019d"></a>
@@ -1382,7 +1382,7 @@ TransformLength:
     return: int
     run:
         samples :int 1000
-        return: math\transform\pffft\pffftd_next_power_of_two(samples)
+        return: math.transform\pffft\pffftd_next_power_of_two(samples)
 ```
 
 The result is 1,024. Padding the block takes 24 zeros.
@@ -1470,7 +1470,7 @@ PFFFT_EXPORT void pffftd_transform ( const PFFFTD_Setup * setup , const double *
 **Call shape [`pffftd_transform`](../math.lm2#L39636):**
 
 ```lm2
-math\transform\pffft\pffftd_transform(input_setup input_input input_output input_work input_direction)
+math.transform\pffft\pffftd_transform(input_setup input_input input_output input_work input_direction)
 ```
 
 <details>
@@ -1521,7 +1521,7 @@ PFFFT_EXPORT void pffftd_transform_ordered ( const PFFFTD_Setup * setup , const 
 **Call shape [`pffftd_transform_ordered`](../math.lm2#L39649):**
 
 ```lm2
-math\transform\pffft\pffftd_transform_ordered(input_setup input_input input_output input_work input_direction)
+math.transform\pffft\pffftd_transform_ordered(input_setup input_input input_output input_work input_direction)
 ```
 
 <details>
@@ -1563,7 +1563,7 @@ PFFFT_EXPORT int pffftd_zconvert_zp ( const PFFFTD_Setup * setup , const double 
 **Call shape [`pffftd_zconvert_zp`](../math.lm2#L39595):**
 
 ```lm2
-math\transform\pffft\pffftd_zconvert_zp(input_setup input_in input_out input_scaling)
+math.transform\pffft\pffftd_zconvert_zp(input_setup input_in input_out input_scaling)
 ```
 
 <details>
@@ -1617,7 +1617,7 @@ PFFFT_EXPORT void pffftd_zconvolve ( const PFFFTD_Setup * setup , const double *
 **Call shape [`pffftd_zconvolve`](../math.lm2#L39500):**
 
 ```lm2
-math\transform\pffft\pffftd_zconvolve(input_setup input_dft_a input_dft_b input_dft_ab)
+math.transform\pffft\pffftd_zconvolve(input_setup input_dft_a input_dft_b input_dft_ab)
 ```
 
 <details>
@@ -1660,7 +1660,7 @@ PFFFT_EXPORT void pffftd_zconvolve_accumulate ( const PFFFTD_Setup * setup , con
 **Call shape [`pffftd_zconvolve_accumulate`](../math.lm2#L39541):**
 
 ```lm2
-math\transform\pffft\pffftd_zconvolve_accumulate(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
+math.transform\pffft\pffftd_zconvolve_accumulate(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
 ```
 
 <details>
@@ -1705,7 +1705,7 @@ PFFFT_EXPORT void PFFFT_DEPRECATED pffftd_zconvolve_no_accu ( const PFFFTD_Setup
 **Call shape [`pffftd_zconvolve_no_accu`](../math.lm2#L39573):**
 
 ```lm2
-math\transform\pffft\pffftd_zconvolve_no_accu(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
+math.transform\pffft\pffftd_zconvolve_no_accu(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
 ```
 
 <details>
@@ -1746,7 +1746,7 @@ PFFFT_EXPORT void pffftd_zconvolve_scale ( const PFFFTD_Setup * setup , const do
 **Call shape [`pffftd_zconvolve_scale`](../math.lm2#L39555):**
 
 ```lm2
-math\transform\pffft\pffftd_zconvolve_scale(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
+math.transform\pffft\pffftd_zconvolve_scale(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
 ```
 
 <details>
@@ -1790,7 +1790,7 @@ PFFFT_EXPORT int pffftd_zconvolve_zp ( const PFFFTD_Setup * setup , const double
 **Call shape [`pffftd_zconvolve_zp`](../math.lm2#L39520):**
 
 ```lm2
-math\transform\pffft\pffftd_zconvolve_zp(input_setup input_dft_x input_dft_hzp input_dft_ab)
+math.transform\pffft\pffftd_zconvolve_zp(input_setup input_dft_x input_dft_hzp input_dft_ab)
 ```
 
 <details>
@@ -1831,7 +1831,7 @@ PFFFT_EXPORT void pffftd_zreorder ( const PFFFTD_Setup * setup , const double * 
 **Call shape [`pffftd_zreorder`](../math.lm2#L39614):**
 
 ```lm2
-math\transform\pffft\pffftd_zreorder(input_setup input_input input_output input_direction)
+math.transform\pffft\pffftd_zreorder(input_setup input_input input_output input_direction)
 ```
 
 <details>

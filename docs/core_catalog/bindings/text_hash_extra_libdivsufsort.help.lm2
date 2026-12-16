@@ -36,8 +36,8 @@ C99Help_text_hash_extra_libdivsufsort:
     ---
     Fixture:
         entry :[]char "capi_c8c7c525f1a33517"
-        adapter :[]char "text\\search\\sa_search"
-        call :[]char "text\\search\\sa_search"
+        adapter :[]char "text.search\\sa_search"
+        call :[]char "text.search\\sa_search"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "T"
@@ -65,20 +65,20 @@ C99Help_text_hash_extra_libdivsufsort:
             meaning :[]char "A writable native saidx_t output slot for the left search boundary."
     ---
     Contracts:
-        ObserveLeft :: (const: input0 :@text\search\libdivsufsort\sauchar_t; input1 :text\search\libdivsufsort\saidx_t; const: input2 :@text\search\libdivsufsort\sauchar_t; input3 :text\search\libdivsufsort\saidx_t; const: input4 :@text\search\libdivsufsort\saidx_t; input5 :text\search\libdivsufsort\saidx_t; input6 :@text\search\libdivsufsort\saidx_t; nativeResult :text\search\libdivsufsort\saidx_t; return: int32_t)
+        ObserveLeft :: (const: input0 :@text.search\libdivsufsort\sauchar_t; input1 :text.search\libdivsufsort\saidx_t; const: input2 :@text.search\libdivsufsort\sauchar_t; input3 :text.search\libdivsufsort\saidx_t; const: input4 :@text.search\libdivsufsort\saidx_t; input5 :text.search\libdivsufsort\saidx_t; input6 :@text.search\libdivsufsort\saidx_t; nativeResult :text.search\libdivsufsort\saidx_t; return: int32_t)
     ---
     Examples:
         usage:
-            const: T :@text\search\libdivsufsort\sauchar_t
-            Tsize :text\search\libdivsufsort\saidx_t
-            const: P :@text\search\libdivsufsort\sauchar_t
-            Psize :text\search\libdivsufsort\saidx_t
-            const: SA :@text\search\libdivsufsort\saidx_t
-            SAsize :text\search\libdivsufsort\saidx_t
-            left :@text\search\libdivsufsort\saidx_t
-            return: text\search\libdivsufsort\saidx_t
+            const: T :@text.search\libdivsufsort\sauchar_t
+            Tsize :text.search\libdivsufsort\saidx_t
+            const: P :@text.search\libdivsufsort\sauchar_t
+            Psize :text.search\libdivsufsort\saidx_t
+            const: SA :@text.search\libdivsufsort\saidx_t
+            SAsize :text.search\libdivsufsort\saidx_t
+            left :@text.search\libdivsufsort\saidx_t
+            return: text.search\libdivsufsort\saidx_t
             run:
-                return: text\search\sa_search(T Tsize P Psize SA SAsize left)
+                return: text.search\sa_search(T Tsize P Psize SA SAsize left)
     ---
     Tests:
         file :[]char "text_hash_extra_libdivsufsort.help.lm2"
@@ -93,26 +93,26 @@ C99Help_text_hash_extra_libdivsufsort:
             resultType :[]char "int32_t"
             expected :[]char "1"
         behavior:
-            const: T :@text\search\libdivsufsort\sauchar_t
-            Tsize :text\search\libdivsufsort\saidx_t
-            const: P :@text\search\libdivsufsort\sauchar_t
-            Psize :text\search\libdivsufsort\saidx_t
-            const: SA :@text\search\libdivsufsort\saidx_t
-            SAsize :text\search\libdivsufsort\saidx_t
-            left :@text\search\libdivsufsort\saidx_t
+            const: T :@text.search\libdivsufsort\sauchar_t
+            Tsize :text.search\libdivsufsort\saidx_t
+            const: P :@text.search\libdivsufsort\sauchar_t
+            Psize :text.search\libdivsufsort\saidx_t
+            const: SA :@text.search\libdivsufsort\saidx_t
+            SAsize :text.search\libdivsufsort\saidx_t
+            left :@text.search\libdivsufsort\saidx_t
             observeLeft :@C99Help_text_hash_extra_libdivsufsort\Contracts\ObserveLeft
             return: int
             check:
                 throws: copy(@(observeLeft\throws))
                 savedLeft :@C99Help_text_hash_extra_libdivsufsort\Contracts\ObserveLeft observeLeft
-                const: input00_00 :@text\search\libdivsufsort\sauchar_t T
-                input00_01 :text\search\libdivsufsort\saidx_t Tsize
-                const: input00_02 :@text\search\libdivsufsort\sauchar_t P
-                input00_03 :text\search\libdivsufsort\saidx_t Psize
-                const: input00_04 :@text\search\libdivsufsort\saidx_t SA
-                input00_05 :text\search\libdivsufsort\saidx_t SAsize
-                input00_06 :@text\search\libdivsufsort\saidx_t left
-                actual00 :text\search\libdivsufsort\saidx_t C99Help_text_hash_extra_libdivsufsort\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05 input00_06)
+                const: input00_00 :@text.search\libdivsufsort\sauchar_t T
+                input00_01 :text.search\libdivsufsort\saidx_t Tsize
+                const: input00_02 :@text.search\libdivsufsort\sauchar_t P
+                input00_03 :text.search\libdivsufsort\saidx_t Psize
+                const: input00_04 :@text.search\libdivsufsort\saidx_t SA
+                input00_05 :text.search\libdivsufsort\saidx_t SAsize
+                input00_06 :@text.search\libdivsufsort\saidx_t left
+                actual00 :text.search\libdivsufsort\saidx_t C99Help_text_hash_extra_libdivsufsort\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05 input00_06)
                 if: actual00 != (2)
                     return: 0
                 observed0Left :int32_t savedLeft(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05 input00_06 actual00)

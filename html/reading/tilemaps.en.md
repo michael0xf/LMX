@@ -83,17 +83,17 @@ Thin lines mark cells, thick boundaries mark chunks, and the inner frame marks t
 json defines a 2 × 1 map with layer [1,2], 16 × 16 tiles and no tilesets.
 
 ```lmx
-map :@document\map\cute_tiled\cute_tiled_map_t document\map\cute_tiled\cute_tiled_load_map_from_memory(@json[0] Standard\strlen(@json[0]) 0)
+map :@document.map\cute_tiled\cute_tiled_map_t document.map\cute_tiled\cute_tiled_load_map_from_memory(@json[0] Standard\strlen(@json[0]) 0)
 Standard\assert(map != 0 && map\width = 2 && map\height = 1)
 Standard\assert(map\tilewidth = 16 && map\tileheight = 16)
 Standard\assert(map\layers != 0 && map\layers\data_count = 2)
 Standard\assert(map\layers\data[0] = 1 && map\layers\data[1] = 2)
-document\map\cute_tiled\cute_tiled_free_map(map)
+document.map\cute_tiled\cute_tiled_free_map(map)
 ```
 
 This checks map structure; without a tileset, IDs do not yet provide images.
 
-Example and operations: [more\_systems\_tiled\_map.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tiled_map.lm3&lang=en#line-8) · [document\\map\\cute\_tiled\\cute\_tiled\_load\_map\_from\_memory](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66071) · [document\\map\\cute\_tiled\\cute\_tiled\_free\_map](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66111).
+Full example: [more\_systems\_tiled\_map.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tiled_map.lm3&lang=en#line-8).
 
 <a id="reading-figure-4"></a>
 
@@ -119,14 +119,14 @@ The 2 × 1 map stores [1, 2] in its layer, with each cell measuring 16 × 16 pix
 The illustrative rectangles measure 4 × 4, 4 × 4, 8 × 2 and 8 × 2.
 
 ```lmx
-image\stbrp_init_target(@context 8 8 @nodes[0] 8)
-if: image\stbrp_pack_rects(@context @items[0] 4) != 1
+image.stbrp_init_target(@context 8 8 @nodes[0] 8)
+if: image.stbrp_pack_rects(@context @items[0] 4) != 1
     return: 1
 ```
 
 Packing places images; a GID selects a tile. These are different decisions.
 
-Example and operations: [stb-pack-atlas.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fstb-pack-atlas.lm3&lang=en#line-19) · [image\\stbrp\_init\_target](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75496) · [image\\stbrp\_pack\_rects](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75511).
+Full example: [stb-pack-atlas.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fstb-pack-atlas.lm3&lang=en#line-19).
 
 <a id="reading-figure-5"></a>
 
@@ -145,16 +145,16 @@ Each tileset has a firstgid, the first GID assigned to that set. With firstgid 6
 first is (0,0,10,8), second is (6,3,10,10), and overlap is declared.
 
 ```lmx
-Standard\assert(image\sdl\GetRectIntersection(@first @second @overlap))
+Standard\assert(image.sdl\GetRectIntersection(@first @second @overlap))
 Standard\assert(overlap\x = 6 && overlap\y = 3 && overlap\w = 4 && overlap\h = 5)
 second\x := 20
-Standard\assert(image\sdl\HasRectIntersection(@first @second) = 0)
-Standard\assert(image\sdl\GetRectIntersection(@first @second @overlap) = 0)
+Standard\assert(image.sdl\HasRectIntersection(@first @second) = 0)
+Standard\assert(image.sdl\GetRectIntersection(@first @second @overlap) = 0)
 ```
 
 Rectangle intersection helps clip a map to its viewport.
 
-Example and operations: [more\_systems\_sdl\_rect\_intersection.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_sdl_rect_intersection.lm3&lang=en#line-16) · [image\\sdl\\GetRectIntersection](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72990) · [image\\sdl\\HasRectIntersection](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73193).
+Full example: [more\_systems\_sdl\_rect\_intersection.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_sdl_rect_intersection.lm3&lang=en#line-16).
 
 <a id="reading-figure-6"></a>
 

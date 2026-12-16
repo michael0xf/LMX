@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `net\event`.
+Группа: `net.event`.
 
 Асинхронный resolver связывают с базой событий, задают серверы DNS и отправляют запрос. Результат приходит в callback; отмена запроса и освобождение resolver завершают соответствующие ресурсы.
 
@@ -28,7 +28,7 @@
 | `hosts_fname`, `filename`, `flags`, `domain`, `ndots`, `option`, `val` | Hosts_fname/filename выбирает hosts/resolv.conf. Domain дополняет список поиска; ndots задаёт порог точек для поиска. Option/val задаёт настройку; flags выбирает читаемые разделы конфигурации. |
 | `fn`, `port`, `ai`, `err` | Fn задаёт callback журнала, генерации байтов или ID запроса — по setter. Port/ai — освобождаемый DNS server port либо addrinfo; err преобразуется в сообщение. |
 
-- [`net\event\bufferevent_socket_get_dns_error`](../../docs/core_catalog/bindings/net.lm2#L14771)
+- [`net.event\bufferevent_socket_get_dns_error`](../../docs/core_catalog/bindings/net.lm2#L14771)
 
   Возвращает error code последней неудачной попытки поиска DNS, предпринятой bufferevent_socket_connect_hostname().
 
@@ -37,7 +37,7 @@
   **Форма вызова [`bufferevent_socket_get_dns_error`](../../docs/core_catalog/bindings/net.lm2#L14771):**
 
   ```lm2
-  net\event\libevent\bufferevent_socket_get_dns_error(input_bev)
+  net.event\libevent\bufferevent_socket_get_dns_error(input_bev)
   ```
 
   <details>
@@ -57,14 +57,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_base_clear_host_addresses`](../../docs/core_catalog/bindings/net.lm2#L15127)
+- [`net.event\evdns_base_clear_host_addresses`](../../docs/core_catalog/bindings/net.lm2#L15127)
 
   Удалите все записи хостов, которые были загружены в event_base через evdns_base_load_hosts или через event_base_resolv_conf_parse.
 
   **Форма вызова [`evdns_base_clear_host_addresses`](../../docs/core_catalog/bindings/net.lm2#L15127):**
 
   ```lm2
-  net\event\libevent\evdns_base_clear_host_addresses(input_base)
+  net.event\libevent\evdns_base_clear_host_addresses(input_base)
   ```
 
   **Реализация C:** [evdns.c:4173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-4173)
@@ -77,7 +77,7 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_base_clear_nameservers_and_suspend`](../../docs/core_catalog/bindings/net.lm2#L15103)
+- [`net.event\evdns_base_clear_nameservers_and_suspend`](../../docs/core_catalog/bindings/net.lm2#L15103)
 
   Удалите все настроенные серверы имен и приостановите все ожидающие разрешения.
 
@@ -86,7 +86,7 @@
   **Форма вызова [`evdns_base_clear_nameservers_and_suspend`](../../docs/core_catalog/bindings/net.lm2#L15103):**
 
   ```lm2
-  net\event\libevent\evdns_base_clear_nameservers_and_suspend(input_base)
+  net.event\libevent\evdns_base_clear_nameservers_and_suspend(input_base)
   ```
 
   <details>
@@ -110,7 +110,7 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_base_config_windows_nameservers`](../../docs/core_catalog/bindings/net.lm2#L15092)
+- [`net.event\evdns_base_config_windows_nameservers`](../../docs/core_catalog/bindings/net.lm2#L15092)
 
   Получите информацию о сервере имен с помощью Windows API.
 
@@ -119,7 +119,7 @@
   **Форма вызова [`evdns_base_config_windows_nameservers`](../../docs/core_catalog/bindings/net.lm2#L15092):**
 
   ```lm2
-  net\event\libevent\evdns_base_config_windows_nameservers(input_arg1)
+  net.event\libevent\evdns_base_config_windows_nameservers(input_arg1)
   ```
 
   <details>
@@ -141,7 +141,7 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_base_count_nameservers`](../../docs/core_catalog/bindings/net.lm2#L15110)
+- [`net.event\evdns_base_count_nameservers`](../../docs/core_catalog/bindings/net.lm2#L15110)
 
   Получите количество настроенных серверов имен.
 
@@ -150,7 +150,7 @@
   **Форма вызова [`evdns_base_count_nameservers`](../../docs/core_catalog/bindings/net.lm2#L15110):**
 
   ```lm2
-  net\event\libevent\evdns_base_count_nameservers(input_base)
+  net.event\libevent\evdns_base_count_nameservers(input_base)
   ```
 
   <a id="worked-capi_34eb19bbe7fc2b7f"></a>
@@ -160,7 +160,7 @@
 
   ```lm2
   int:
-      measured := net\event\libevent\evdns_base_count_nameservers(base)
+      measured := net.event\libevent\evdns_base_count_nameservers(base)
       atLeast16 := measured >= 16
   ```
 
@@ -187,14 +187,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_base_free`](../../docs/core_catalog/bindings/net.lm2#L12300)
+- [`net.event\evdns_base_free`](../../docs/core_catalog/bindings/net.lm2#L12300)
 
   Завершите работу асинхронного преобразователя DNS и завершите все активные запросы.
 
   **Форма вызова [`evdns_base_free`](../../docs/core_catalog/bindings/net.lm2#L12300):**
 
   ```lm2
-  net\event\libevent\evdns_base_free(input_base input_fail_requests)
+  net.event\libevent\evdns_base_free(input_base input_fail_requests)
   ```
 
   <details>
@@ -216,7 +216,7 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_base_get_nameserver_addr`](../../docs/core_catalog/bindings/net.lm2#L12336)
+- [`net.event\evdns_base_get_nameserver_addr`](../../docs/core_catalog/bindings/net.lm2#L12336)
 
   Получите адрес настроенного сервера имен 'idx'th.
 
@@ -225,7 +225,7 @@
   **Форма вызова [`evdns_base_get_nameserver_addr`](../../docs/core_catalog/bindings/net.lm2#L12336):**
 
   ```lm2
-  net\event\libevent\evdns_base_get_nameserver_addr(input_base input_idx input_sa input_len)
+  net.event\libevent\evdns_base_get_nameserver_addr(input_base input_idx input_sa input_len)
   ```
 
   **Реализация C:** [evdns.c:2691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-2691)
@@ -238,14 +238,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_base_load_hosts`](../../docs/core_catalog/bindings/net.lm2#L12195)
+- [`net.event\evdns_base_load_hosts`](../../docs/core_catalog/bindings/net.lm2#L12195)
 
   Загрузите файл в стиле /etc/hosts из 'hosts_fname' в 'base'.
 
   **Форма вызова [`evdns_base_load_hosts`](../../docs/core_catalog/bindings/net.lm2#L12195):**
 
   ```lm2
-  net\event\libevent\evdns_base_load_hosts(input_base input_hosts_fname)
+  net.event\libevent\evdns_base_load_hosts(input_base input_hosts_fname)
   ```
 
   <details>
@@ -271,7 +271,7 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_base_nameserver_add`](../../docs/core_catalog/bindings/net.lm2#L12419)
+- [`net.event\evdns_base_nameserver_add`](../../docs/core_catalog/bindings/net.lm2#L12419)
 
   Добавьте сервер имен.
 
@@ -280,7 +280,7 @@
   **Форма вызова [`evdns_base_nameserver_add`](../../docs/core_catalog/bindings/net.lm2#L12419):**
 
   ```lm2
-  net\event\libevent\evdns_base_nameserver_add(input_base input_address)
+  net.event\libevent\evdns_base_nameserver_add(input_base input_address)
   ```
 
   <details>
@@ -305,7 +305,7 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_base_nameserver_ip_add`](../../docs/core_catalog/bindings/net.lm2#L12208)
+- [`net.event\evdns_base_nameserver_ip_add`](../../docs/core_catalog/bindings/net.lm2#L12208)
 
   Добавьте сервер имен по строковому адресу.
 
@@ -314,7 +314,7 @@
   **Форма вызова [`evdns_base_nameserver_ip_add`](../../docs/core_catalog/bindings/net.lm2#L12208):**
 
   ```lm2
-  net\event\libevent\evdns_base_nameserver_ip_add(input_base input_ip_as_string)
+  net.event\libevent\evdns_base_nameserver_ip_add(input_base input_ip_as_string)
   ```
 
   <details>
@@ -345,14 +345,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_base_nameserver_sockaddr_add`](../../docs/core_catalog/bindings/net.lm2#L12393)
+- [`net.event\evdns_base_nameserver_sockaddr_add`](../../docs/core_catalog/bindings/net.lm2#L12393)
 
   Добавьте сервер имен с помощью sockaddr.
 
   **Форма вызова [`evdns_base_nameserver_sockaddr_add`](../../docs/core_catalog/bindings/net.lm2#L12393):**
 
   ```lm2
-  net\event\libevent\evdns_base_nameserver_sockaddr_add(input_base input_sa input_len input_flags)
+  net.event\libevent\evdns_base_nameserver_sockaddr_add(input_base input_sa input_len input_flags)
   ```
 
   **Реализация C:** [evdns.c:2679](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-2679)
@@ -365,7 +365,7 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_base_new`](../../docs/core_catalog/bindings/net.lm2#L12770)
+- [`net.event\evdns_base_new`](../../docs/core_catalog/bindings/net.lm2#L12770)
 
   Инициализируйте асинхронную библиотеку DNS.
 
@@ -374,7 +374,7 @@
   **Форма вызова [`evdns_base_new`](../../docs/core_catalog/bindings/net.lm2#L12770):**
 
   ```lm2
-  net\event\libevent\evdns_base_new(input_event_base input_initialize_nameservers)
+  net.event\libevent\evdns_base_new(input_event_base input_initialize_nameservers)
   ```
 
   <details>
@@ -396,7 +396,7 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_base_resolv_conf_parse`](../../docs/core_catalog/bindings/net.lm2#L12317)
+- [`net.event\evdns_base_resolv_conf_parse`](../../docs/core_catalog/bindings/net.lm2#L12317)
 
   Разберите файл resolv.conf.
 
@@ -405,7 +405,7 @@
   **Форма вызова [`evdns_base_resolv_conf_parse`](../../docs/core_catalog/bindings/net.lm2#L12317):**
 
   ```lm2
-  net\event\libevent\evdns_base_resolv_conf_parse(input_base input_flags input_filename)
+  net.event\libevent\evdns_base_resolv_conf_parse(input_base input_flags input_filename)
   ```
 
   <details>
@@ -433,7 +433,7 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_base_resume`](../../docs/core_catalog/bindings/net.lm2#L15117)
+- [`net.event\evdns_base_resume`](../../docs/core_catalog/bindings/net.lm2#L15117)
 
   Возобновите нормальную работу и продолжайте выполнение всех приостановленных запросов на разрешение.
 
@@ -442,7 +442,7 @@
   **Форма вызова [`evdns_base_resume`](../../docs/core_catalog/bindings/net.lm2#L15117):**
 
   ```lm2
-  net\event\libevent\evdns_base_resume(input_base)
+  net.event\libevent\evdns_base_resume(input_base)
   ```
 
   <details>
@@ -466,14 +466,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_base_search_add`](../../docs/core_catalog/bindings/net.lm2#L12183)
+- [`net.event\evdns_base_search_add`](../../docs/core_catalog/bindings/net.lm2#L12183)
 
   Добавить домен в список поисковых доменов
 
   **Форма вызова [`evdns_base_search_add`](../../docs/core_catalog/bindings/net.lm2#L12183):**
 
   ```lm2
-  net\event\libevent\evdns_base_search_add(input_base input_domain)
+  net.event\libevent\evdns_base_search_add(input_base input_domain)
   ```
 
   <details>
@@ -493,14 +493,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_base_search_clear`](../../docs/core_catalog/bindings/net.lm2#L15133)
+- [`net.event\evdns_base_search_clear`](../../docs/core_catalog/bindings/net.lm2#L15133)
 
   Очистите список поисковых доменов.
 
   **Форма вызова [`evdns_base_search_clear`](../../docs/core_catalog/bindings/net.lm2#L15133):**
 
   ```lm2
-  net\event\libevent\evdns_base_search_clear(input_base)
+  net.event\libevent\evdns_base_search_clear(input_base)
   ```
 
   <details>
@@ -520,14 +520,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_base_search_ndots_set`](../../docs/core_catalog/bindings/net.lm2#L12287)
+- [`net.event\evdns_base_search_ndots_set`](../../docs/core_catalog/bindings/net.lm2#L12287)
 
   Установите parameter 'ndots' для поиска.
 
   **Форма вызова [`evdns_base_search_ndots_set`](../../docs/core_catalog/bindings/net.lm2#L12287):**
 
   ```lm2
-  net\event\libevent\evdns_base_search_ndots_set(input_base input_ndots)
+  net.event\libevent\evdns_base_search_ndots_set(input_base input_ndots)
   ```
 
   <details>
@@ -549,7 +549,7 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_base_set_option`](../../docs/core_catalog/bindings/net.lm2#L12223)
+- [`net.event\evdns_base_set_option`](../../docs/core_catalog/bindings/net.lm2#L12223)
 
   Установите значение параметра конфигурации.
 
@@ -558,7 +558,7 @@
   **Форма вызова [`evdns_base_set_option`](../../docs/core_catalog/bindings/net.lm2#L12223):**
 
   ```lm2
-  net\event\libevent\evdns_base_set_option(input_base input_option input_val)
+  net.event\libevent\evdns_base_set_option(input_base input_option input_val)
   ```
 
   <details>
@@ -584,7 +584,7 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_clear_nameservers_and_suspend`](../../docs/core_catalog/bindings/net.lm2#L14212)
+- [`net.event\evdns_clear_nameservers_and_suspend`](../../docs/core_catalog/bindings/net.lm2#L14212)
 
   Удалите все настроенные серверы имен и приостановите все ожидающие разрешения.
 
@@ -593,7 +593,7 @@
   **Форма вызова [`evdns_clear_nameservers_and_suspend`](../../docs/core_catalog/bindings/net.lm2#L14212):**
 
   ```lm2
-  net\event\libevent\evdns_clear_nameservers_and_suspend()
+  net.event\libevent\evdns_clear_nameservers_and_suspend()
   ```
 
   <details>
@@ -617,14 +617,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_close_server_port`](../../docs/core_catalog/bindings/net.lm2#L15154)
+- [`net.event\evdns_close_server_port`](../../docs/core_catalog/bindings/net.lm2#L15154)
 
   Закройте порт сервера DNS и освободите связанные structure.
 
   **Форма вызова [`evdns_close_server_port`](../../docs/core_catalog/bindings/net.lm2#L15154):**
 
   ```lm2
-  net\event\libevent\evdns_close_server_port(input_port)
+  net.event\libevent\evdns_close_server_port(input_port)
   ```
 
   <details>
@@ -644,12 +644,12 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_config_windows_nameservers`](../../docs/core_catalog/bindings/net.lm2#L14217)
+- [`net.event\evdns_config_windows_nameservers`](../../docs/core_catalog/bindings/net.lm2#L14217)
 
   **Форма вызова [`evdns_config_windows_nameservers`](../../docs/core_catalog/bindings/net.lm2#L14217):**
 
   ```lm2
-  net\event\libevent\evdns_config_windows_nameservers()
+  net.event\libevent\evdns_config_windows_nameservers()
   ```
 
   **Реализация C:** [evdns.c:3954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-3954)
@@ -662,7 +662,7 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_count_nameservers`](../../docs/core_catalog/bindings/net.lm2#L14224)
+- [`net.event\evdns_count_nameservers`](../../docs/core_catalog/bindings/net.lm2#L14224)
 
   Получите количество настроенных серверов имен.
 
@@ -671,7 +671,7 @@
   **Форма вызова [`evdns_count_nameservers`](../../docs/core_catalog/bindings/net.lm2#L14224):**
 
   ```lm2
-  net\event\libevent\evdns_count_nameservers()
+  net.event\libevent\evdns_count_nameservers()
   ```
 
   <details>
@@ -695,7 +695,7 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_err_to_string`](../../docs/core_catalog/bindings/net.lm2#L10192)
+- [`net.event\evdns_err_to_string`](../../docs/core_catalog/bindings/net.lm2#L10192)
 
   Преобразуйте error code DNS в string.
 
@@ -704,7 +704,7 @@
   **Форма вызова [`evdns_err_to_string`](../../docs/core_catalog/bindings/net.lm2#L10192):**
 
   ```lm2
-  net\event\libevent\evdns_err_to_string(input_err)
+  net.event\libevent\evdns_err_to_string(input_err)
   ```
 
   **Реализация C:** [evdns.c:4067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-4067)
@@ -717,14 +717,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_get_global_base`](../../docs/core_catalog/bindings/net.lm2#L14295)
+- [`net.event\evdns_get_global_base`](../../docs/core_catalog/bindings/net.lm2#L14295)
 
   Верните глобальный evdns_base, созданный event_init() и используемый другими устаревшими function.
 
   **Форма вызова [`evdns_get_global_base`](../../docs/core_catalog/bindings/net.lm2#L14295):**
 
   ```lm2
-  net\event\libevent\evdns_get_global_base()
+  net.event\libevent\evdns_get_global_base()
   ```
 
   <details>
@@ -744,7 +744,7 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_init`](../../docs/core_catalog/bindings/net.lm2#L14231)
+- [`net.event\evdns_init`](../../docs/core_catalog/bindings/net.lm2#L14231)
 
   Инициализируйте асинхронную библиотеку DNS.
 
@@ -753,7 +753,7 @@
   **Форма вызова [`evdns_init`](../../docs/core_catalog/bindings/net.lm2#L14231):**
 
   ```lm2
-  net\event\libevent\evdns_init()
+  net.event\libevent\evdns_init()
   ```
 
   <details>
@@ -777,7 +777,7 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_nameserver_add`](../../docs/core_catalog/bindings/net.lm2#L15678)
+- [`net.event\evdns_nameserver_add`](../../docs/core_catalog/bindings/net.lm2#L15678)
 
   Добавьте сервер имен.
 
@@ -786,7 +786,7 @@
   **Форма вызова [`evdns_nameserver_add`](../../docs/core_catalog/bindings/net.lm2#L15678):**
 
   ```lm2
-  net\event\libevent\evdns_nameserver_add(input_address)
+  net.event\libevent\evdns_nameserver_add(input_address)
   ```
 
   <details>
@@ -811,7 +811,7 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_nameserver_ip_add`](../../docs/core_catalog/bindings/net.lm2#L9964)
+- [`net.event\evdns_nameserver_ip_add`](../../docs/core_catalog/bindings/net.lm2#L9964)
 
   Добавьте сервер имен.
 
@@ -820,7 +820,7 @@
   **Форма вызова [`evdns_nameserver_ip_add`](../../docs/core_catalog/bindings/net.lm2#L9964):**
 
   ```lm2
-  net\event\libevent\evdns_nameserver_ip_add(input_ip_as_string)
+  net.event\libevent\evdns_nameserver_ip_add(input_ip_as_string)
   ```
 
   <details>
@@ -844,7 +844,7 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_resolv_conf_parse`](../../docs/core_catalog/bindings/net.lm2#L10534)
+- [`net.event\evdns_resolv_conf_parse`](../../docs/core_catalog/bindings/net.lm2#L10534)
 
   Разберите файл resolv.conf.
 
@@ -853,7 +853,7 @@
   **Форма вызова [`evdns_resolv_conf_parse`](../../docs/core_catalog/bindings/net.lm2#L10534):**
 
   ```lm2
-  net\event\libevent\evdns_resolv_conf_parse(input_flags input_filename)
+  net.event\libevent\evdns_resolv_conf_parse(input_flags input_filename)
   ```
 
   <details>
@@ -881,7 +881,7 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_resume`](../../docs/core_catalog/bindings/net.lm2#L14238)
+- [`net.event\evdns_resume`](../../docs/core_catalog/bindings/net.lm2#L14238)
 
   Возобновите нормальную работу и продолжайте выполнение всех приостановленных запросов на разрешение.
 
@@ -890,7 +890,7 @@
   **Форма вызова [`evdns_resume`](../../docs/core_catalog/bindings/net.lm2#L14238):**
 
   ```lm2
-  net\event\libevent\evdns_resume()
+  net.event\libevent\evdns_resume()
   ```
 
   <details>
@@ -914,14 +914,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_search_add`](../../docs/core_catalog/bindings/net.lm2#L9942)
+- [`net.event\evdns_search_add`](../../docs/core_catalog/bindings/net.lm2#L9942)
 
   Добавить домен в список поисковых доменов
 
   **Форма вызова [`evdns_search_add`](../../docs/core_catalog/bindings/net.lm2#L9942):**
 
   ```lm2
-  net\event\libevent\evdns_search_add(input_domain)
+  net.event\libevent\evdns_search_add(input_domain)
   ```
 
   <details>
@@ -941,14 +941,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_search_clear`](../../docs/core_catalog/bindings/net.lm2#L14366)
+- [`net.event\evdns_search_clear`](../../docs/core_catalog/bindings/net.lm2#L14366)
 
   Очистите список поисковых доменов.
 
   **Форма вызова [`evdns_search_clear`](../../docs/core_catalog/bindings/net.lm2#L14366):**
 
   ```lm2
-  net\event\libevent\evdns_search_clear()
+  net.event\libevent\evdns_search_clear()
   ```
 
   <details>
@@ -968,14 +968,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_search_ndots_set`](../../docs/core_catalog/bindings/net.lm2#L10022)
+- [`net.event\evdns_search_ndots_set`](../../docs/core_catalog/bindings/net.lm2#L10022)
 
   Установите parameter 'ndots' для поиска.
 
   **Форма вызова [`evdns_search_ndots_set`](../../docs/core_catalog/bindings/net.lm2#L10022):**
 
   ```lm2
-  net\event\libevent\evdns_search_ndots_set(input_ndots)
+  net.event\libevent\evdns_search_ndots_set(input_ndots)
   ```
 
   <details>
@@ -997,14 +997,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_set_log_fn`](../../docs/core_catalog/bindings/net.lm2#L10045)
+- [`net.event\evdns_set_log_fn`](../../docs/core_catalog/bindings/net.lm2#L10045)
 
   Установите callback для обработки сообщений журнала DNS. Если этот callback не установлен, сообщения журнала evdns обрабатываются с помощью обычной системы журналирования Libevent.
 
   **Форма вызова [`evdns_set_log_fn`](../../docs/core_catalog/bindings/net.lm2#L10045):**
 
   ```lm2
-  net\event\libevent\evdns_set_log_fn(input_fn)
+  net.event\libevent\evdns_set_log_fn(input_fn)
   ```
 
   **Реализация C:** [evdns.c:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-439)
@@ -1017,7 +1017,7 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_set_option`](../../docs/core_catalog/bindings/net.lm2#L10232)
+- [`net.event\evdns_set_option`](../../docs/core_catalog/bindings/net.lm2#L10232)
 
   Установите значение параметра конфигурации.
 
@@ -1026,7 +1026,7 @@
   **Форма вызова [`evdns_set_option`](../../docs/core_catalog/bindings/net.lm2#L10232):**
 
   ```lm2
-  net\event\libevent\evdns_set_option(input_option input_val input_flags)
+  net.event\libevent\evdns_set_option(input_option input_val input_flags)
   ```
 
   <details>
@@ -1050,14 +1050,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_set_random_bytes_fn`](../../docs/core_catalog/bindings/net.lm2#L10057)
+- [`net.event\evdns_set_random_bytes_fn`](../../docs/core_catalog/bindings/net.lm2#L10057)
 
   Установите callback, используемый для генерации случайных byte. По умолчанию мы используем ту же function, что и evdns_set_transaction_id_fn, для генерации byte по два за раз. Если здесь указана function, она также используется для генерации transaction IDs.
 
   **Форма вызова [`evdns_set_random_bytes_fn`](../../docs/core_catalog/bindings/net.lm2#L10057):**
 
   ```lm2
-  net\event\libevent\evdns_set_random_bytes_fn(input_fn)
+  net.event\libevent\evdns_set_random_bytes_fn(input_fn)
   ```
 
   <details>
@@ -1077,14 +1077,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_set_transaction_id_fn`](../../docs/core_catalog/bindings/net.lm2#L10069)
+- [`net.event\evdns_set_transaction_id_fn`](../../docs/core_catalog/bindings/net.lm2#L10069)
 
   Установите callback, который будет вызываться для генерации transaction IDs. По умолчанию мы выбираем transaction IDs на основе текущего времени, что плохо для безопасности.
 
   **Форма вызова [`evdns_set_transaction_id_fn`](../../docs/core_catalog/bindings/net.lm2#L10069):**
 
   ```lm2
-  net\event\libevent\evdns_set_transaction_id_fn(input_fn)
+  net.event\libevent\evdns_set_transaction_id_fn(input_fn)
   ```
 
   **Реализация C:** [evdns.c:1322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-1322)
@@ -1097,14 +1097,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_shutdown`](../../docs/core_catalog/bindings/net.lm2#L10217)
+- [`net.event\evdns_shutdown`](../../docs/core_catalog/bindings/net.lm2#L10217)
 
   Завершите работу асинхронного преобразователя DNS и завершите все активные запросы.
 
   **Форма вызова [`evdns_shutdown`](../../docs/core_catalog/bindings/net.lm2#L10217):**
 
   ```lm2
-  net\event\libevent\evdns_shutdown(input_fail_requests)
+  net.event\libevent\evdns_shutdown(input_fail_requests)
   ```
 
   <details>
@@ -1128,14 +1128,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evutil_freeaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L15655)
+- [`net.event\evutil_freeaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L15655)
 
   Освободите storage, выделенное evutil_getaddrinfo или evdns_getaddrinfo.
 
   **Форма вызова [`evutil_freeaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L15655):**
 
   ```lm2
-  net\event\libevent\evutil_freeaddrinfo(input_ai)
+  net.event\libevent\evutil_freeaddrinfo(input_ai)
   ```
 
   **Реализация C:** [evutil.c:1577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-1577)
@@ -1159,14 +1159,14 @@
 | `section`, `type`, `dns_class`, `datalen`, `is_name`, `data` | Add_reply выбирает секцию, type и class записи; data содержит datalen байтов либо DNS-имя при is_name. |
 | `sa`, `addr_len`, `err` | Get_requesting_addr записывает адрес отправителя в sa ёмкостью addr_len байтов. Respond отправляет ответ с DNS-кодом err. |
 
-- [`net\event\evdns_add_server_port`](../../docs/core_catalog/bindings/net.lm2#L10501)
+- [`net.event\evdns_add_server_port`](../../docs/core_catalog/bindings/net.lm2#L10501)
 
   Как evdns_server_new_with_base.
 
   **Форма вызова [`evdns_add_server_port`](../../docs/core_catalog/bindings/net.lm2#L10501):**
 
   ```lm2
-  net\event\libevent\evdns_add_server_port(input_socket input_flags input_callback input_user_data)
+  net.event\libevent\evdns_add_server_port(input_socket input_flags input_callback input_user_data)
   ```
 
   <details>
@@ -1186,7 +1186,7 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_add_server_port_with_base`](../../docs/core_catalog/bindings/net.lm2#L12648)
+- [`net.event\evdns_add_server_port_with_base`](../../docs/core_catalog/bindings/net.lm2#L12648)
 
   Создайте новый порт сервера DNS.
 
@@ -1195,7 +1195,7 @@
   **Форма вызова [`evdns_add_server_port_with_base`](../../docs/core_catalog/bindings/net.lm2#L12648):**
 
   ```lm2
-  net\event\libevent\evdns_add_server_port_with_base(input_base input_socket input_flags input_callback input_user_data)
+  net.event\libevent\evdns_add_server_port_with_base(input_base input_socket input_flags input_callback input_user_data)
   ```
 
   <details>
@@ -1215,14 +1215,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_server_request_add_a_reply`](../../docs/core_catalog/bindings/net.lm2#L12454)
+- [`net.event\evdns_server_request_add_a_reply`](../../docs/core_catalog/bindings/net.lm2#L12454)
 
   экспортированная function
 
   **Форма вызова [`evdns_server_request_add_a_reply`](../../docs/core_catalog/bindings/net.lm2#L12454):**
 
   ```lm2
-  net\event\libevent\evdns_server_request_add_a_reply(input_req input_name input_n input_addrs input_ttl)
+  net.event\libevent\evdns_server_request_add_a_reply(input_req input_name input_n input_addrs input_ttl)
   ```
 
   **Реализация C:** [evdns.c:1851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-1851)
@@ -1235,14 +1235,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_server_request_add_aaaa_reply`](../../docs/core_catalog/bindings/net.lm2#L12464)
+- [`net.event\evdns_server_request_add_aaaa_reply`](../../docs/core_catalog/bindings/net.lm2#L12464)
 
   экспортированная function
 
   **Форма вызова [`evdns_server_request_add_aaaa_reply`](../../docs/core_catalog/bindings/net.lm2#L12464):**
 
   ```lm2
-  net\event\libevent\evdns_server_request_add_aaaa_reply(input_req input_name input_n input_addrs input_ttl)
+  net.event\libevent\evdns_server_request_add_aaaa_reply(input_req input_name input_n input_addrs input_ttl)
   ```
 
   **Реализация C:** [evdns.c:1860](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-1860)
@@ -1255,14 +1255,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_server_request_add_cname_reply`](../../docs/core_catalog/bindings/net.lm2#L12435)
+- [`net.event\evdns_server_request_add_cname_reply`](../../docs/core_catalog/bindings/net.lm2#L12435)
 
   экспортированная function
 
   **Форма вызова [`evdns_server_request_add_cname_reply`](../../docs/core_catalog/bindings/net.lm2#L12435):**
 
   ```lm2
-  net\event\libevent\evdns_server_request_add_cname_reply(input_req input_name input_cname input_ttl)
+  net.event\libevent\evdns_server_request_add_cname_reply(input_req input_name input_cname input_ttl)
   ```
 
   **Реализация C:** [evdns.c:1893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-1893)
@@ -1275,14 +1275,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_server_request_add_ptr_reply`](../../docs/core_catalog/bindings/net.lm2#L12529)
+- [`net.event\evdns_server_request_add_ptr_reply`](../../docs/core_catalog/bindings/net.lm2#L12529)
 
   экспортированная function
 
   **Форма вызова [`evdns_server_request_add_ptr_reply`](../../docs/core_catalog/bindings/net.lm2#L12529):**
 
   ```lm2
-  net\event\libevent\evdns_server_request_add_ptr_reply(input_req input_in input_inaddr_name input_hostname input_ttl)
+  net.event\libevent\evdns_server_request_add_ptr_reply(input_req input_in input_inaddr_name input_hostname input_ttl)
   ```
 
   **Реализация C:** [evdns.c:1869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-1869)
@@ -1295,14 +1295,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_server_request_add_reply`](../../docs/core_catalog/bindings/net.lm2#L12511)
+- [`net.event\evdns_server_request_add_reply`](../../docs/core_catalog/bindings/net.lm2#L12511)
 
   function для добавления ответа к обрабатываемому ответу DNS.
 
   **Форма вызова [`evdns_server_request_add_reply`](../../docs/core_catalog/bindings/net.lm2#L12511):**
 
   ```lm2
-  net\event\libevent\evdns_server_request_add_reply(input_req input_section input_name input_type input_dns_class input_ttl input_datalen input_is_name input_data)
+  net.event\libevent\evdns_server_request_add_reply(input_req input_section input_name input_type input_dns_class input_ttl input_datalen input_is_name input_data)
   ```
 
   <details>
@@ -1322,14 +1322,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_server_request_drop`](../../docs/core_catalog/bindings/net.lm2#L15165)
+- [`net.event\evdns_server_request_drop`](../../docs/core_catalog/bindings/net.lm2#L15165)
 
   Освободите запрос DNS без отправки ответа.
 
   **Форма вызова [`evdns_server_request_drop`](../../docs/core_catalog/bindings/net.lm2#L15165):**
 
   ```lm2
-  net\event\libevent\evdns_server_request_drop(input_req)
+  net.event\libevent\evdns_server_request_drop(input_req)
   ```
 
   <a id="worked-capi_ac091d22e584d78b"></a>
@@ -1339,7 +1339,7 @@
 
   ```lm2
   int:
-      observed := net\event\libevent\evdns_server_request_drop(req)
+      observed := net.event\libevent\evdns_server_request_drop(req)
       matches := observed = expected
   ```
 
@@ -1362,14 +1362,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_server_request_get_requesting_addr`](../../docs/core_catalog/bindings/net.lm2#L12544)
+- [`net.event\evdns_server_request_get_requesting_addr`](../../docs/core_catalog/bindings/net.lm2#L12544)
 
   Получите адрес, с которого был сделан запрос DNS.
 
   **Форма вызова [`evdns_server_request_get_requesting_addr`](../../docs/core_catalog/bindings/net.lm2#L12544):**
 
   ```lm2
-  net\event\libevent\evdns_server_request_get_requesting_addr(input_req input_sa input_addr_len)
+  net.event\libevent\evdns_server_request_get_requesting_addr(input_req input_sa input_addr_len)
   ```
 
   <details>
@@ -1389,14 +1389,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_server_request_respond`](../../docs/core_catalog/bindings/net.lm2#L12477)
+- [`net.event\evdns_server_request_respond`](../../docs/core_catalog/bindings/net.lm2#L12477)
 
   Отправьте ответ на запрос DNS и освободите structure запроса.
 
   **Форма вызова [`evdns_server_request_respond`](../../docs/core_catalog/bindings/net.lm2#L12477):**
 
   ```lm2
-  net\event\libevent\evdns_server_request_respond(input_req input_err)
+  net.event\libevent\evdns_server_request_respond(input_req input_err)
   ```
 
   <details>
@@ -1416,14 +1416,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_server_request_set_flags`](../../docs/core_catalog/bindings/net.lm2#L12488)
+- [`net.event\evdns_server_request_set_flags`](../../docs/core_catalog/bindings/net.lm2#L12488)
 
   Устанавливает некоторые flag в ответе, который мы создаем. Позволяет устанавливать flag AA или RD.
 
   **Форма вызова [`evdns_server_request_set_flags`](../../docs/core_catalog/bindings/net.lm2#L12488):**
 
   ```lm2
-  net\event\libevent\evdns_server_request_set_flags(input_req input_flags)
+  net.event\libevent\evdns_server_request_set_flags(input_req input_flags)
   ```
 
   <details>
@@ -1452,7 +1452,7 @@
 | `base`, `dns_base`, `name`, `in`, `nodename`, `servname`, `hints_in`, `flags` | Base/dns_base выбирает resolver. Name/nodename и servname задают имя/службу, in — адрес обратного поиска. Hints_in ограничивает семейство и тип адресов; flags задаёт режим разрешения. |
 | `callback`, `ptr`, `cb`, `arg`, `res`, `req` | Асинхронный callback/cb получает результат и ptr/arg. Evutil_getaddrinfo возвращает список через res. Req — handle запроса для отмены. |
 
-- [`net\event\evdns_base_resolve_ipv4`](../../docs/core_catalog/bindings/net.lm2#L12264)
+- [`net.event\evdns_base_resolve_ipv4`](../../docs/core_catalog/bindings/net.lm2#L12264)
 
   Найдите record A для заданного имени.
 
@@ -1461,7 +1461,7 @@
   **Форма вызова [`evdns_base_resolve_ipv4`](../../docs/core_catalog/bindings/net.lm2#L12264):**
 
   ```lm2
-  net\event\libevent\evdns_base_resolve_ipv4(input_base input_name input_flags input_callback input_ptr)
+  net.event\libevent\evdns_base_resolve_ipv4(input_base input_name input_flags input_callback input_ptr)
   ```
 
   <details>
@@ -1483,7 +1483,7 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_base_resolve_ipv6`](../../docs/core_catalog/bindings/net.lm2#L12275)
+- [`net.event\evdns_base_resolve_ipv6`](../../docs/core_catalog/bindings/net.lm2#L12275)
 
   Найдите record AAAA по заданному имени.
 
@@ -1492,7 +1492,7 @@
   **Форма вызова [`evdns_base_resolve_ipv6`](../../docs/core_catalog/bindings/net.lm2#L12275):**
 
   ```lm2
-  net\event\libevent\evdns_base_resolve_ipv6(input_base input_name input_flags input_callback input_ptr)
+  net.event\libevent\evdns_base_resolve_ipv6(input_base input_name input_flags input_callback input_ptr)
   ```
 
   <details>
@@ -1514,7 +1514,7 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_base_resolve_reverse`](../../docs/core_catalog/bindings/net.lm2#L12376)
+- [`net.event\evdns_base_resolve_reverse`](../../docs/core_catalog/bindings/net.lm2#L12376)
 
   Найдите record PTR для заданного адреса IP.
 
@@ -1523,7 +1523,7 @@
   **Форма вызова [`evdns_base_resolve_reverse`](../../docs/core_catalog/bindings/net.lm2#L12376):**
 
   ```lm2
-  net\event\libevent\evdns_base_resolve_reverse(input_base input_in input_flags input_callback input_ptr)
+  net.event\libevent\evdns_base_resolve_reverse(input_base input_in input_flags input_callback input_ptr)
   ```
 
   <details>
@@ -1543,7 +1543,7 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_base_resolve_reverse_ipv6`](../../docs/core_catalog/bindings/net.lm2#L12356)
+- [`net.event\evdns_base_resolve_reverse_ipv6`](../../docs/core_catalog/bindings/net.lm2#L12356)
 
   Найдите record PTR для данного адреса IPv6.
 
@@ -1552,7 +1552,7 @@
   **Форма вызова [`evdns_base_resolve_reverse_ipv6`](../../docs/core_catalog/bindings/net.lm2#L12356):**
 
   ```lm2
-  net\event\libevent\evdns_base_resolve_reverse_ipv6(input_base input_in input_flags input_callback input_ptr)
+  net.event\libevent\evdns_base_resolve_reverse_ipv6(input_base input_in input_flags input_callback input_ptr)
   ```
 
   <details>
@@ -1572,14 +1572,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_cancel_request`](../../docs/core_catalog/bindings/net.lm2#L12405)
+- [`net.event\evdns_cancel_request`](../../docs/core_catalog/bindings/net.lm2#L12405)
 
   Отменяет ожидающий запрос разрешения DNS.
 
   **Форма вызова [`evdns_cancel_request`](../../docs/core_catalog/bindings/net.lm2#L12405):**
 
   ```lm2
-  net\event\libevent\evdns_cancel_request(input_base input_req)
+  net.event\libevent\evdns_cancel_request(input_base input_req)
   ```
 
   <details>
@@ -1601,14 +1601,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L12244)
+- [`net.event\evdns_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L12244)
 
   Сделайте неблокирующий запрос getaddrinfo, используя dns_base в 'dns_base'.
 
   **Форма вызова [`evdns_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L12244):**
 
   ```lm2
-  net\event\libevent\evdns_getaddrinfo(input_dns_base input_nodename input_servname input_hints_in input_cb input_arg)
+  net.event\libevent\evdns_getaddrinfo(input_dns_base input_nodename input_servname input_hints_in input_cb input_arg)
   ```
 
   <details>
@@ -1636,14 +1636,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_getaddrinfo_cancel`](../../docs/core_catalog/bindings/net.lm2#L15144)
+- [`net.event\evdns_getaddrinfo_cancel`](../../docs/core_catalog/bindings/net.lm2#L15144)
 
   Отмените незавершенное задание evdns_getaddrinfo. Его нельзя вызывать после вызова callback getaddrinfo. Решения будут отменены, а callback будет вызван с ошибкой EVUTIL_EAI_CANCEL.
 
   **Форма вызова [`evdns_getaddrinfo_cancel`](../../docs/core_catalog/bindings/net.lm2#L15144):**
 
   ```lm2
-  net\event\libevent\evdns_getaddrinfo_cancel(input_req)
+  net.event\libevent\evdns_getaddrinfo_cancel(input_req)
   ```
 
   <a id="worked-capi_3b87e7b31e4110b3"></a>
@@ -1653,7 +1653,7 @@
 
   ```lm2
   if: hasItem
-      net\event\libevent\evdns_getaddrinfo_cancel(req)
+      net.event\libevent\evdns_getaddrinfo_cancel(req)
       calls += 1
   ```
 
@@ -1669,7 +1669,7 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_resolve_ipv4`](../../docs/core_catalog/bindings/net.lm2#L10327)
+- [`net.event\evdns_resolve_ipv4`](../../docs/core_catalog/bindings/net.lm2#L10327)
 
   Найдите record A для заданного имени.
 
@@ -1678,7 +1678,7 @@
   **Форма вызова [`evdns_resolve_ipv4`](../../docs/core_catalog/bindings/net.lm2#L10327):**
 
   ```lm2
-  net\event\libevent\evdns_resolve_ipv4(input_name input_flags input_callback input_ptr)
+  net.event\libevent\evdns_resolve_ipv4(input_name input_flags input_callback input_ptr)
   ```
 
   <details>
@@ -1700,7 +1700,7 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_resolve_ipv6`](../../docs/core_catalog/bindings/net.lm2#L10337)
+- [`net.event\evdns_resolve_ipv6`](../../docs/core_catalog/bindings/net.lm2#L10337)
 
   Найдите record AAAA по заданному имени.
 
@@ -1709,7 +1709,7 @@
   **Форма вызова [`evdns_resolve_ipv6`](../../docs/core_catalog/bindings/net.lm2#L10337):**
 
   ```lm2
-  net\event\libevent\evdns_resolve_ipv6(input_name input_flags input_callback input_ptr)
+  net.event\libevent\evdns_resolve_ipv6(input_name input_flags input_callback input_ptr)
   ```
 
   <details>
@@ -1729,7 +1729,7 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_resolve_reverse`](../../docs/core_catalog/bindings/net.lm2#L10835)
+- [`net.event\evdns_resolve_reverse`](../../docs/core_catalog/bindings/net.lm2#L10835)
 
   Найдите record PTR для заданного адреса IP.
 
@@ -1738,7 +1738,7 @@
   **Форма вызова [`evdns_resolve_reverse`](../../docs/core_catalog/bindings/net.lm2#L10835):**
 
   ```lm2
-  net\event\libevent\evdns_resolve_reverse(input_in input_flags input_callback input_ptr)
+  net.event\libevent\evdns_resolve_reverse(input_in input_flags input_callback input_ptr)
   ```
 
   <details>
@@ -1760,7 +1760,7 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evdns_resolve_reverse_ipv6`](../../docs/core_catalog/bindings/net.lm2#L10817)
+- [`net.event\evdns_resolve_reverse_ipv6`](../../docs/core_catalog/bindings/net.lm2#L10817)
 
   Найдите record PTR для данного адреса IPv6.
 
@@ -1769,7 +1769,7 @@
   **Форма вызова [`evdns_resolve_reverse_ipv6`](../../docs/core_catalog/bindings/net.lm2#L10817):**
 
   ```lm2
-  net\event\libevent\evdns_resolve_reverse_ipv6(input_in input_flags input_callback input_ptr)
+  net.event\libevent\evdns_resolve_reverse_ipv6(input_in input_flags input_callback input_ptr)
   ```
 
   <details>
@@ -1791,14 +1791,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\event\evutil_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L10250)
+- [`net.event\evutil_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L10250)
 
   Эта function клонирует getaddrinfo для систем, в которых его нет. Полную информацию см. в разделе RFC 3493,  6.1.
 
   **Форма вызова [`evutil_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L10250):**
 
   ```lm2
-  net\event\libevent\evutil_getaddrinfo(input_nodename input_servname input_hints_in input_res)
+  net.event\libevent\evutil_getaddrinfo(input_nodename input_servname input_hints_in input_res)
   ```
 
   <details>

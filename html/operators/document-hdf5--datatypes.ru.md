@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `document\hdf5`.
+Группа: `document.hdf5`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -25,7 +25,7 @@
 | `size`, `prec`, `offset`, `spos`, `epos`, `esize`, `mpos`, `msize` | Размер, точность и размещение полей типа: позиции/размеры знака, экспоненты и мантиссы, порядок байтов и параметры строк. Get читает параметр типа, set меняет его. |
 | `lock_count`, `acquired`, `count`, `num_threads` | Состояние блокировки H5TS: число захватов, признак успешного получения и количество потоков. |
 
-- [`document\hdf5\H5TSmutex_acquire`](../../docs/core_catalog/bindings/document.lm2#L58204)
+- [`document.hdf5\H5TSmutex_acquire`](../../docs/core_catalog/bindings/document.lm2#L58204)
 
   HDF5 процедуры lock глобальной библиотеки
 
@@ -36,7 +36,7 @@
   **Форма вызова [`H5TSmutex_acquire`](../../docs/core_catalog/bindings/document.lm2#L58204):**
 
   ```lm2
-  document\hdf5\hdf5\H5TSmutex_acquire(input_lock_count input_acquired)
+  document.hdf5\hdf5\H5TSmutex_acquire(input_lock_count input_acquired)
   ```
 
   <details>
@@ -62,7 +62,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5TSmutex_get_attempt_count`](../../docs/core_catalog/bindings/document.lm2#L58537)
+- [`document.hdf5\H5TSmutex_get_attempt_count`](../../docs/core_catalog/bindings/document.lm2#L58537)
 
   ------------------------------------------------------------------------- function: H5TSmutex_get_attempt_count
 
@@ -75,7 +75,7 @@
   **Форма вызова [`H5TSmutex_get_attempt_count`](../../docs/core_catalog/bindings/document.lm2#L58537):**
 
   ```lm2
-  document\hdf5\hdf5\H5TSmutex_get_attempt_count(input_count)
+  document.hdf5\hdf5\H5TSmutex_get_attempt_count(input_count)
   ```
 
   <a id="worked-capi_1b56109f4d003fe2"></a>
@@ -84,7 +84,7 @@
   Проверим ответ HDF5 после `H5TSmutex_get_attempt_count`.
 
   ```lm2
-  status :document\hdf5\hdf5\herr_t document\hdf5\hdf5\H5TSmutex_get_attempt_count(count)
+  status :document.hdf5\hdf5\herr_t document.hdf5\hdf5\H5TSmutex_get_attempt_count(count)
   failed :int (status < 0)
   ```
 
@@ -107,7 +107,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5TSmutex_release`](../../docs/core_catalog/bindings/document.lm2#L58549)
+- [`document.hdf5\H5TSmutex_release`](../../docs/core_catalog/bindings/document.lm2#L58549)
 
   ------------------------------------------------------------------------- function: H5TSmutex_release
 
@@ -117,7 +117,7 @@
   **Форма вызова [`H5TSmutex_release`](../../docs/core_catalog/bindings/document.lm2#L58549):**
 
   ```lm2
-  document\hdf5\hdf5\H5TSmutex_release(input_lock_count)
+  document.hdf5\hdf5\H5TSmutex_release(input_lock_count)
   ```
 
   <details>
@@ -142,7 +142,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5TSset_internal_threads`](../../docs/core_catalog/bindings/document.lm2#L58631)
+- [`document.hdf5\H5TSset_internal_threads`](../../docs/core_catalog/bindings/document.lm2#L58631)
 
   H5TSset_internal_threads() направляет библиотеку HDF5 к нашим thread num_threads для ускорения распараллеливаемых операций.
 
@@ -154,7 +154,7 @@
   **Форма вызова [`H5TSset_internal_threads`](../../docs/core_catalog/bindings/document.lm2#L58631):**
 
   ```lm2
-  document\hdf5\hdf5\H5TSset_internal_threads(input_num_threads)
+  document.hdf5\hdf5\H5TSset_internal_threads(input_num_threads)
   ```
 
   <details>
@@ -210,7 +210,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tset_cset`](../../docs/core_catalog/bindings/document.lm2#L46263)
+- [`document.hdf5\H5Tset_cset`](../../docs/core_catalog/bindings/document.lm2#L46263)
 
   H5Tset_cset() устанавливает набор символов, который будет использоваться в dataset со строковым или символьным datatype.
 
@@ -223,7 +223,7 @@
   **Форма вызова [`H5Tset_cset`](../../docs/core_catalog/bindings/document.lm2#L46263):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tset_cset(input_type_id input_cset)
+  document.hdf5\hdf5\H5Tset_cset(input_type_id input_cset)
   ```
 
   <details>
@@ -256,7 +256,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tset_ebias`](../../docs/core_catalog/bindings/document.lm2#L54892)
+- [`document.hdf5\H5Tset_ebias`](../../docs/core_catalog/bindings/document.lm2#L54892)
 
   H5Tset_ebias() устанавливает смещение экспоненты для type с плавающей запятой.
 
@@ -269,7 +269,7 @@
   **Форма вызова [`H5Tset_ebias`](../../docs/core_catalog/bindings/document.lm2#L54892):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tset_ebias(input_type_id input_ebias)
+  document.hdf5\hdf5\H5Tset_ebias(input_type_id input_ebias)
   ```
 
   <details>
@@ -294,7 +294,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tset_fields`](../../docs/core_catalog/bindings/document.lm2#L55293)
+- [`document.hdf5\H5Tset_fields`](../../docs/core_catalog/bindings/document.lm2#L55293)
 
   H5Tset_fields() устанавливает расположение и размеры различных битовых field с плавающей запятой. Позиции field представляют собой позиции bit в значимой области datatype. bit нумеруются, начиная с нулевого младшего bit.
 
@@ -307,7 +307,7 @@
   **Форма вызова [`H5Tset_fields`](../../docs/core_catalog/bindings/document.lm2#L55293):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tset_fields(input_type_id input_spos input_epos input_esize input_mpos input_msize)
+  document.hdf5\hdf5\H5Tset_fields(input_type_id input_spos input_epos input_esize input_mpos input_msize)
   ```
 
   <details>
@@ -341,7 +341,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tset_inpad`](../../docs/core_catalog/bindings/document.lm2#L46328)
+- [`document.hdf5\H5Tset_inpad`](../../docs/core_catalog/bindings/document.lm2#L46328)
 
   H5Tset_inpad() Если какие-либо внутренние bit type с плавающей запятой не используются (то есть те значащие bit, которые не являются частью знака, экспоненты или мантиссы), то H5Tset_inpad() будет заполнен в соответствии со значением свойства дополнения inpad. Допустимые type заполнения: это H5T_pad_t_snip.
 
@@ -354,7 +354,7 @@
   **Форма вызова [`H5Tset_inpad`](../../docs/core_catalog/bindings/document.lm2#L46328):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tset_inpad(input_type_id input_pad)
+  document.hdf5\hdf5\H5Tset_inpad(input_type_id input_pad)
   ```
 
   <details>
@@ -379,7 +379,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tset_norm`](../../docs/core_catalog/bindings/document.lm2#L46294)
+- [`document.hdf5\H5Tset_norm`](../../docs/core_catalog/bindings/document.lm2#L46294)
 
   H5Tset_norm() устанавливает нормализацию мантиссы datatype с плавающей запятой. Допустимые type нормализации: этот H5T_norm_t_snip.
 
@@ -392,7 +392,7 @@
   **Форма вызова [`H5Tset_norm`](../../docs/core_catalog/bindings/document.lm2#L46294):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tset_norm(input_type_id input_norm)
+  document.hdf5\hdf5\H5Tset_norm(input_type_id input_norm)
   ```
 
   <details>
@@ -417,7 +417,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tset_offset`](../../docs/core_catalog/bindings/document.lm2#L54909)
+- [`document.hdf5\H5Tset_offset`](../../docs/core_catalog/bindings/document.lm2#L54909)
 
   H5Tset_offset() устанавливает битовое offset первого значимого bit.
 
@@ -439,7 +439,7 @@
   **Форма вызова [`H5Tset_offset`](../../docs/core_catalog/bindings/document.lm2#L54909):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tset_offset(input_type_id input_offset)
+  document.hdf5\hdf5\H5Tset_offset(input_type_id input_offset)
   ```
 
   <details>
@@ -478,7 +478,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tset_order`](../../docs/core_catalog/bindings/document.lm2#L46311)
+- [`document.hdf5\H5Tset_order`](../../docs/core_catalog/bindings/document.lm2#L46311)
 
   H5Tset_order() устанавливает byte order datatype.\n byte order в настоящее время может быть установлен на любое из следующих значений: это H5T_order_t_snip #H5T_ORDER_MIXED (3)  является допустимым значением для порядка только тогда, когда оно возвращается function H5Tget_order(); его нельзя установить с помощью H5Tset_order().
 
@@ -491,7 +491,7 @@
   **Форма вызова [`H5Tset_order`](../../docs/core_catalog/bindings/document.lm2#L46311):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tset_order(input_type_id input_order)
+  document.hdf5\hdf5\H5Tset_order(input_type_id input_order)
   ```
 
   <details>
@@ -533,7 +533,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tset_pad`](../../docs/core_catalog/bindings/document.lm2#L46344)
+- [`document.hdf5\H5Tset_pad`](../../docs/core_catalog/bindings/document.lm2#L46344)
 
   H5Tset_pad() устанавливает type заполнения младших и старших bit. Доступные значения: \padding_type.
 
@@ -546,7 +546,7 @@
   **Форма вызова [`H5Tset_pad`](../../docs/core_catalog/bindings/document.lm2#L46344):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tset_pad(input_type_id input_lsb input_msb)
+  document.hdf5\hdf5\H5Tset_pad(input_type_id input_lsb input_msb)
   ```
 
   <details>
@@ -571,7 +571,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tset_precision`](../../docs/core_catalog/bindings/document.lm2#L54924)
+- [`document.hdf5\H5Tset_precision`](../../docs/core_catalog/bindings/document.lm2#L54924)
 
   H5Tset_precision() устанавливает точность atomic datatype. Точность — это количество значащих bit, которое, если не присутствует дополнение, в 8 раз превышает значение, возвращаемое функцией H5Tget_size().
 
@@ -584,7 +584,7 @@
   **Форма вызова [`H5Tset_precision`](../../docs/core_catalog/bindings/document.lm2#L54924):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tset_precision(input_type_id input_prec)
+  document.hdf5\hdf5\H5Tset_precision(input_type_id input_prec)
   ```
 
   <details>
@@ -629,7 +629,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tset_sign`](../../docs/core_catalog/bindings/document.lm2#L46359)
+- [`document.hdf5\H5Tset_sign`](../../docs/core_catalog/bindings/document.lm2#L46359)
 
   H5Tset_sign() устанавливает свойство знака для integer type: \sign_prop
 
@@ -642,7 +642,7 @@
   **Форма вызова [`H5Tset_sign`](../../docs/core_catalog/bindings/document.lm2#L46359):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tset_sign(input_type_id input_sign)
+  document.hdf5\hdf5\H5Tset_sign(input_type_id input_sign)
   ```
 
   <details>
@@ -667,7 +667,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tset_size`](../../docs/core_catalog/bindings/document.lm2#L54938)
+- [`document.hdf5\H5Tset_size`](../../docs/core_catalog/bindings/document.lm2#L54938)
 
   H5Tset_size() устанавливает общий размер `size` в byte для datatype.
 
@@ -680,7 +680,7 @@
   **Форма вызова [`H5Tset_size`](../../docs/core_catalog/bindings/document.lm2#L54938):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tset_size(input_type_id input_size)
+  document.hdf5\hdf5\H5Tset_size(input_type_id input_size)
   ```
 
   <details>
@@ -739,7 +739,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tset_strpad`](../../docs/core_catalog/bindings/document.lm2#L46374)
+- [`document.hdf5\H5Tset_strpad`](../../docs/core_catalog/bindings/document.lm2#L46374)
 
   H5Tset_strpad() определяет type заполнения, используемый для строкового datatype.
 
@@ -752,7 +752,7 @@
   **Форма вызова [`H5Tset_strpad`](../../docs/core_catalog/bindings/document.lm2#L46374):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tset_strpad(input_type_id input_strpad)
+  document.hdf5\hdf5\H5Tset_strpad(input_type_id input_strpad)
   ```
 
   <details>
@@ -788,7 +788,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tset_tag`](../../docs/core_catalog/bindings/document.lm2#L47183)
+- [`document.hdf5\H5Tset_tag`](../../docs/core_catalog/bindings/document.lm2#L47183)
 
   H5Tset_tag() помечает непрозрачный datatype `type` описательным идентификатором ASCII, `tag.`.
 
@@ -801,7 +801,7 @@
   **Форма вызова [`H5Tset_tag`](../../docs/core_catalog/bindings/document.lm2#L47183):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tset_tag(input_type input_tag)
+  document.hdf5\hdf5\H5Tset_tag(input_type input_tag)
   ```
 
   <details>
@@ -843,7 +843,7 @@
 | `name`, `ndims`, `dim`, `member_id`, `parent_id`, `value` | Размерности array-типа, номер/имя поля compound либо имя и значение enum. Два type IDs задают сравниваемые типы. |
 | `src_id`, `dst_id`, `pers`, `func`, `nelmts`, `buf`, `background`, `pcdata` | Исходный/целевой тип преобразования, число элементов и изменяемый буфер. Background предоставляет дополнительную память; func/pcdata задают зарегистрированный конвертер и его состояние. |
 
-- [`document\hdf5\H5Tarray_create1`](../../docs/core_catalog/bindings/document.lm2#L51544)
+- [`document.hdf5\H5Tarray_create1`](../../docs/core_catalog/bindings/document.lm2#L51544)
 
   H5Tarray_create1() создает новый object datatype array.\n\n base_id — это datatype каждого элемента array, т. е. числа в каждой позиции array.
 
@@ -852,7 +852,7 @@
   **Форма вызова [`H5Tarray_create1`](../../docs/core_catalog/bindings/document.lm2#L51544):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tarray_create1(input_base_id input_ndims input_dim input_perm)
+  document.hdf5\hdf5\H5Tarray_create1(input_base_id input_ndims input_dim input_perm)
   ```
 
   <details>
@@ -880,7 +880,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tarray_create2`](../../docs/core_catalog/bindings/document.lm2#L55776)
+- [`document.hdf5\H5Tarray_create2`](../../docs/core_catalog/bindings/document.lm2#L55776)
 
   H5Tarray_create2() создает новый object datatype array.\n\n base_id — это datatype каждого элемента array, т. е. числа в каждой позиции array.
 
@@ -889,7 +889,7 @@
   **Форма вызова [`H5Tarray_create2`](../../docs/core_catalog/bindings/document.lm2#L55776):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tarray_create2(input_base_id input_ndims input_dim)
+  document.hdf5\hdf5\H5Tarray_create2(input_base_id input_ndims input_dim)
   ```
 
   <details>
@@ -911,7 +911,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tclose`](../../docs/core_catalog/bindings/document.lm2#L42976)
+- [`document.hdf5\H5Tclose`](../../docs/core_catalog/bindings/document.lm2#L42976)
 
   ------------------------------------------------------------------------- function: H5Tclose
 
@@ -922,7 +922,7 @@
   **Форма вызова [`H5Tclose`](../../docs/core_catalog/bindings/document.lm2#L42976):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tclose(input_type_id)
+  document.hdf5\hdf5\H5Tclose(input_type_id)
   ```
 
   <details>
@@ -942,7 +942,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tclose_async`](../../docs/core_catalog/bindings/document.lm2#L44686)
+- [`document.hdf5\H5Tclose_async`](../../docs/core_catalog/bindings/document.lm2#L44686)
 
   ------------------------------------------------------------------------- function: H5Tclose_async
 
@@ -953,7 +953,7 @@
   **Форма вызова [`H5Tclose_async`](../../docs/core_catalog/bindings/document.lm2#L44686):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tclose_async(input_app_file input_app_func input_app_line input_type_id input_es_id)
+  document.hdf5\hdf5\H5Tclose_async(input_app_file input_app_func input_app_line input_type_id input_es_id)
   ```
 
   <details>
@@ -973,7 +973,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tcommit1`](../../docs/core_catalog/bindings/document.lm2#L48968)
+- [`document.hdf5\H5Tcommit1`](../../docs/core_catalog/bindings/document.lm2#L48968)
 
   H5Tcommit1() фиксирует временный datatype (не immutable) в файл, превращая его в именованный datatype.
 
@@ -986,7 +986,7 @@
   **Форма вызова [`H5Tcommit1`](../../docs/core_catalog/bindings/document.lm2#L48968):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tcommit1(input_loc_id input_name input_type_id)
+  document.hdf5\hdf5\H5Tcommit1(input_loc_id input_name input_type_id)
   ```
 
   <details>
@@ -1028,7 +1028,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tcommit2`](../../docs/core_catalog/bindings/document.lm2#L49238)
+- [`document.hdf5\H5Tcommit2`](../../docs/core_catalog/bindings/document.lm2#L49238)
 
   H5Tcommit2() сохраняет временный datatype как immutable зафиксированный datatype в файле. datatype, указанный `dtype_id`, фиксируется в файле с именем name в расположении, указанном `loc_id`, и со списками свойств создания и доступа к datatype `tcpl_id` и `tapl_id` соответственно.
 
@@ -1041,7 +1041,7 @@
   **Форма вызова [`H5Tcommit2`](../../docs/core_catalog/bindings/document.lm2#L49238):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tcommit2(input_loc_id input_name input_type_id input_lcpl_id input_tcpl_id input_tapl_id)
+  document.hdf5\hdf5\H5Tcommit2(input_loc_id input_name input_type_id input_lcpl_id input_tcpl_id input_tapl_id)
   ```
 
   <details>
@@ -1078,7 +1078,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tcommit_anon`](../../docs/core_catalog/bindings/document.lm2#L42159)
+- [`document.hdf5\H5Tcommit_anon`](../../docs/core_catalog/bindings/document.lm2#L42159)
 
   H5Tcommit_anon() явно включает списки свойств, что обеспечивает больший контроль над процессом создания и свойствами нового именованного datatype. H5Tcommit() всегда использует свойства по умолчанию. H5Tcommit_anon() не предоставляет имя нового именованного datatype и не связывает его с файловой structure HDF5; эти действия должны выполняться отдельно посредством вызова H5Olink(), который обеспечивает больший контроль над связыванием.
 
@@ -1089,7 +1089,7 @@
   **Форма вызова [`H5Tcommit_anon`](../../docs/core_catalog/bindings/document.lm2#L42159):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tcommit_anon(input_loc_id input_type_id input_tcpl_id input_tapl_id)
+  document.hdf5\hdf5\H5Tcommit_anon(input_loc_id input_type_id input_tcpl_id input_tapl_id)
   ```
 
   <details>
@@ -1122,7 +1122,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tcommit_async`](../../docs/core_catalog/bindings/document.lm2#L44070)
+- [`document.hdf5\H5Tcommit_async`](../../docs/core_catalog/bindings/document.lm2#L44070)
 
   ------------------------------------------------------------------------- function: H5Tcommit_async
 
@@ -1133,7 +1133,7 @@
   **Форма вызова [`H5Tcommit_async`](../../docs/core_catalog/bindings/document.lm2#L44070):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tcommit_async(input_app_file input_app_func input_app_line input_loc_id input_name input_type_id input_lcpl_id input_tcpl_id input_tapl_id input_es_id)
+  document.hdf5\hdf5\H5Tcommit_async(input_app_file input_app_func input_app_line input_loc_id input_name input_type_id input_lcpl_id input_tcpl_id input_tapl_id input_es_id)
   ```
 
   <details>
@@ -1153,7 +1153,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tcommitted`](../../docs/core_catalog/bindings/document.lm2#L43019)
+- [`document.hdf5\H5Tcommitted`](../../docs/core_catalog/bindings/document.lm2#L43019)
 
   Добавлен 1.8.0 Фортран API.
 
@@ -1164,7 +1164,7 @@
   **Форма вызова [`H5Tcommitted`](../../docs/core_catalog/bindings/document.lm2#L43019):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tcommitted(input_type_id)
+  document.hdf5\hdf5\H5Tcommitted(input_type_id)
   ```
 
   <details>
@@ -1189,7 +1189,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tconvert`](../../docs/core_catalog/bindings/document.lm2#L51034)
+- [`document.hdf5\H5Tconvert`](../../docs/core_catalog/bindings/document.lm2#L51034)
 
   --------------------------------------------------------- H5Tconvert() преобразует элементы `nelmts` из исходного datatype, указанного `src_id`, в целевой datatype `dst_id.`. Исходные элементы упаковываются в `buf`, а при возврате целевые элементы будут упакованы в `buf.`. То есть преобразование выполняется в место.
 
@@ -1202,7 +1202,7 @@
   **Форма вызова [`H5Tconvert`](../../docs/core_catalog/bindings/document.lm2#L51034):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tconvert(input_src_id input_dst_id input_nelmts input_buf input_background input_plist_id)
+  document.hdf5\hdf5\H5Tconvert(input_src_id input_dst_id input_nelmts input_buf input_background input_plist_id)
   ```
 
   <details>
@@ -1239,7 +1239,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tcopy`](../../docs/core_catalog/bindings/document.lm2#L42867)
+- [`document.hdf5\H5Tcopy`](../../docs/core_catalog/bindings/document.lm2#L42867)
 
   ------------------------------------------------------------------------- function: H5Tcopy
 
@@ -1254,7 +1254,7 @@
   **Форма вызова [`H5Tcopy`](../../docs/core_catalog/bindings/document.lm2#L42867):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tcopy(input_type_id)
+  document.hdf5\hdf5\H5Tcopy(input_type_id)
   ```
 
   <details>
@@ -1275,7 +1275,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tcreate`](../../docs/core_catalog/bindings/document.lm2#L43303)
+- [`document.hdf5\H5Tcreate`](../../docs/core_catalog/bindings/document.lm2#L43303)
 
   H5Tcreate() создает новый datatype указанного class с указанным количеством byte. Эта function используется только со следующими class datatype: - #H5T_COMPOUND - #H5T_OPAQUE - #H5T_ENUM - #H5T_STRING
 
@@ -1295,7 +1295,7 @@
   **Форма вызова [`H5Tcreate`](../../docs/core_catalog/bindings/document.lm2#L43303):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tcreate(input_type input_size)
+  document.hdf5\hdf5\H5Tcreate(input_type input_size)
   ```
 
   <details>
@@ -1334,7 +1334,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tenum_create`](../../docs/core_catalog/bindings/document.lm2#L41482)
+- [`document.hdf5\H5Tenum_create`](../../docs/core_catalog/bindings/document.lm2#L41482)
 
   H5Tenum_create() создает новый datatype перечисления на основе указанного базового datatype dtype_id, который должен быть integer datatype.
 
@@ -1349,7 +1349,7 @@
   **Форма вызова [`H5Tenum_create`](../../docs/core_catalog/bindings/document.lm2#L41482):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tenum_create(input_base_id)
+  document.hdf5\hdf5\H5Tenum_create(input_base_id)
   ```
 
   <a id="worked-capi_9bc7c4fba3113347"></a>
@@ -1359,10 +1359,10 @@
 
   ```lm2
   ReadH5TenumCreate:
-      base_id :document\hdf5\hdf5\hid_t
-      return: document\hdf5\hdf5\hid_t
+      base_id :document.hdf5\hdf5\hid_t
+      return: document.hdf5\hdf5\hid_t
       run:
-          return: document\hdf5\hdf5\H5Tenum_create(base_id)
+          return: document.hdf5\hdf5\H5Tenum_create(base_id)
   ```
 
   При вызове `run` получим значение типа `hid_t`. Его можно передать следующему методу с таким же типом входа.
@@ -1391,7 +1391,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tenum_insert`](../../docs/core_catalog/bindings/document.lm2#L48809)
+- [`document.hdf5\H5Tenum_insert`](../../docs/core_catalog/bindings/document.lm2#L48809)
 
   H5Tenum_insert() вставляет новый элемент datatype перечисления в datatype перечисления.
 
@@ -1406,7 +1406,7 @@
   **Форма вызова [`H5Tenum_insert`](../../docs/core_catalog/bindings/document.lm2#L48809):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tenum_insert(input_type input_name input_value)
+  document.hdf5\hdf5\H5Tenum_insert(input_type input_name input_value)
   ```
 
   <details>
@@ -1439,7 +1439,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tfind`](../../docs/core_catalog/bindings/document.lm2#L51010)
+- [`document.hdf5\H5Tfind`](../../docs/core_catalog/bindings/document.lm2#L51010)
 
   H5Tfind() находит function преобразования, которая может обрабатывать преобразование type `src_id` в type `dst_id.`. argument `pcdata` — это pointer на pointer на данные преобразования type, который был создан и инициализирован function мягкого преобразования type этого пути, когда function преобразования была установлена на пути.
 
@@ -1449,7 +1449,7 @@
   **Форма вызова [`H5Tfind`](../../docs/core_catalog/bindings/document.lm2#L51010):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tfind(input_src_id input_dst_id input_pcdata)
+  document.hdf5\hdf5\H5Tfind(input_src_id input_dst_id input_pcdata)
   ```
 
   **Реализация C:** [H5T.c:3636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=ru#line-3636)
@@ -1462,7 +1462,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tinsert`](../../docs/core_catalog/bindings/document.lm2#L50129)
+- [`document.hdf5\H5Tinsert`](../../docs/core_catalog/bindings/document.lm2#L50129)
 
   H5Tinsert() добавляет еще один элемент к составному datatype, указанному type_id.
 
@@ -1479,7 +1479,7 @@
   **Форма вызова [`H5Tinsert`](../../docs/core_catalog/bindings/document.lm2#L50129):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tinsert(input_parent_id input_name input_offset input_member_id)
+  document.hdf5\hdf5\H5Tinsert(input_parent_id input_name input_offset input_member_id)
   ```
 
   <details>
@@ -1508,7 +1508,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tlock`](../../docs/core_catalog/bindings/document.lm2#L42992)
+- [`document.hdf5\H5Tlock`](../../docs/core_catalog/bindings/document.lm2#L42992)
 
   ------------------------------------------------------------------------- function: H5Tlock
 
@@ -1519,7 +1519,7 @@
   **Форма вызова [`H5Tlock`](../../docs/core_catalog/bindings/document.lm2#L42992):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tlock(input_type_id)
+  document.hdf5\hdf5\H5Tlock(input_type_id)
   ```
 
   <details>
@@ -1542,7 +1542,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Topen1`](../../docs/core_catalog/bindings/document.lm2#L46986)
+- [`document.hdf5\H5Topen1`](../../docs/core_catalog/bindings/document.lm2#L46986)
 
   H5Topen1() открывает именованный datatype в месте, указанном loc_id, и возвращает идентификатор datatype. `loc_id` может быть идентификатором файла или группы. Идентификатор в конечном итоге должен быть закрыт путем вызова H5Tclose() для освобождения ресурсов.
 
@@ -1557,7 +1557,7 @@
   **Форма вызова [`H5Topen1`](../../docs/core_catalog/bindings/document.lm2#L46986):**
 
   ```lm2
-  document\hdf5\hdf5\H5Topen1(input_loc_id input_name)
+  document.hdf5\hdf5\H5Topen1(input_loc_id input_name)
   ```
 
   <details>
@@ -1588,7 +1588,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Topen2`](../../docs/core_catalog/bindings/document.lm2#L48952)
+- [`document.hdf5\H5Topen2`](../../docs/core_catalog/bindings/document.lm2#L48952)
 
   ---------------------------------------------------------- H5Topen2() открывает зафиксированный datatype в месте, указанном `loc_id`, и возвращает идентификатор datatype. \p loc_id — это идентификатор файла или группы. Идентификатор в конечном итоге должен быть закрыт путем вызова H5Tclose() для освобождения ресурсов.
 
@@ -1603,7 +1603,7 @@
   **Форма вызова [`H5Topen2`](../../docs/core_catalog/bindings/document.lm2#L48952):**
 
   ```lm2
-  document\hdf5\hdf5\H5Topen2(input_loc_id input_name input_tapl_id)
+  document.hdf5\hdf5\H5Topen2(input_loc_id input_name input_tapl_id)
   ```
 
   <details>
@@ -1630,7 +1630,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Topen_async`](../../docs/core_catalog/bindings/document.lm2#L44280)
+- [`document.hdf5\H5Topen_async`](../../docs/core_catalog/bindings/document.lm2#L44280)
 
   ------------------------------------------------------------------------- function: H5Topen_async
 
@@ -1643,7 +1643,7 @@
   **Форма вызова [`H5Topen_async`](../../docs/core_catalog/bindings/document.lm2#L44280):**
 
   ```lm2
-  document\hdf5\hdf5\H5Topen_async(input_app_file input_app_func input_app_line input_loc_id input_name input_tapl_id input_es_id)
+  document.hdf5\hdf5\H5Topen_async(input_app_file input_app_func input_app_line input_loc_id input_name input_tapl_id input_es_id)
   ```
 
   <details>
@@ -1663,7 +1663,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tpack`](../../docs/core_catalog/bindings/document.lm2#L43000)
+- [`document.hdf5\H5Tpack`](../../docs/core_catalog/bindings/document.lm2#L43000)
 
   ------------------------------------------------------------------------- function: H5Tpack
 
@@ -1674,7 +1674,7 @@
   **Форма вызова [`H5Tpack`](../../docs/core_catalog/bindings/document.lm2#L43000):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tpack(input_type_id)
+  document.hdf5\hdf5\H5Tpack(input_type_id)
   ```
 
   <details>
@@ -1694,7 +1694,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tregister`](../../docs/core_catalog/bindings/document.lm2#L43327)
+- [`document.hdf5\H5Tregister`](../../docs/core_catalog/bindings/document.lm2#L43327)
 
   H5Tregister() регистрирует function жесткого или мягкого преобразования для пути преобразования datatype. parameter `pers` указывает, является ли function преобразования жесткой (#H5T_PERS_HARD) или мягкой (#H5T_PERS_SOFT). Пользовательские function, использующие приведение compiler, обозначаются как \Emph{hard}; другие определяемые пользователем function преобразования, зарегистрированные в библиотеке HDF5 (с помощью H5Tregister() ), обозначаются как \Emph{soft}. Библиотека HDF5 также имеет собственные function аппаратного и программного преобразования.
 
@@ -1707,7 +1707,7 @@
   **Форма вызова [`H5Tregister`](../../docs/core_catalog/bindings/document.lm2#L43327):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tregister(input_pers input_name input_src_id input_dst_id input_func)
+  document.hdf5\hdf5\H5Tregister(input_pers input_name input_src_id input_dst_id input_func)
   ```
 
   <details>
@@ -1748,7 +1748,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tunregister`](../../docs/core_catalog/bindings/document.lm2#L43341)
+- [`document.hdf5\H5Tunregister`](../../docs/core_catalog/bindings/document.lm2#L43341)
 
   H5Tunregister() удаляет критерии соответствия function преобразования, такие как мягкое или жесткое преобразование, type источника и назначения, а также function преобразования.
 
@@ -1763,7 +1763,7 @@
   **Форма вызова [`H5Tunregister`](../../docs/core_catalog/bindings/document.lm2#L43341):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tunregister(input_pers input_name input_src_id input_dst_id input_func)
+  document.hdf5\hdf5\H5Tunregister(input_pers input_name input_src_id input_dst_id input_func)
   ```
 
   <details>
@@ -1797,7 +1797,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tvlen_create`](../../docs/core_catalog/bindings/document.lm2#L41490)
+- [`document.hdf5\H5Tvlen_create`](../../docs/core_catalog/bindings/document.lm2#L41490)
 
   ------------------------------------------------------------------------- function: H5Tvlen_create
 
@@ -1809,7 +1809,7 @@
   **Форма вызова [`H5Tvlen_create`](../../docs/core_catalog/bindings/document.lm2#L41490):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tvlen_create(input_base_id)
+  document.hdf5\hdf5\H5Tvlen_create(input_base_id)
   ```
 
   <details>
@@ -1841,7 +1841,7 @@
 | `size`, `spos`, `epos`, `esize`, `mpos`, `msize` | Размер, точность и размещение полей типа: позиции/размеры знака, экспоненты и мантиссы, порядок байтов и параметры строк. Get читает параметр типа, set меняет его. |
 | `membno`, `name`, `value`, `dims`, `type1_id`, `type2_id` | Размерности array-типа, номер/имя поля compound либо имя и значение enum. Два type IDs задают сравниваемые типы. |
 
-- [`document\hdf5\H5Tcompiler_conv`](../../docs/core_catalog/bindings/document.lm2#L42718)
+- [`document.hdf5\H5Tcompiler_conv`](../../docs/core_catalog/bindings/document.lm2#L42718)
 
   ------------------------------------------------------------------------- function: H5Tcompiler_conv
 
@@ -1854,7 +1854,7 @@
   **Форма вызова [`H5Tcompiler_conv`](../../docs/core_catalog/bindings/document.lm2#L42718):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tcompiler_conv(input_src_id input_dst_id)
+  document.hdf5\hdf5\H5Tcompiler_conv(input_src_id input_dst_id)
   ```
 
   <details>
@@ -1875,7 +1875,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tcomplex_create`](../../docs/core_catalog/bindings/document.lm2#L41503)
+- [`document.hdf5\H5Tcomplex_create`](../../docs/core_catalog/bindings/document.lm2#L41503)
 
   ------------------------------------------------------------------------- function: H5Tcomplex_create
 
@@ -1887,7 +1887,7 @@
   **Форма вызова [`H5Tcomplex_create`](../../docs/core_catalog/bindings/document.lm2#L41503):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tcomplex_create(input_base_type_id)
+  document.hdf5\hdf5\H5Tcomplex_create(input_base_type_id)
   ```
 
   <details>
@@ -1907,7 +1907,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tdecode1`](../../docs/core_catalog/bindings/document.lm2#L41393)
+- [`document.hdf5\H5Tdecode1`](../../docs/core_catalog/bindings/document.lm2#L41393)
 
   H5Tdecode1() Учитывая описание object datatype в двоичном виде в buffer, H5Tdecode() реконструирует object datatype HDF5 и возвращает для него новый handle object. Бинарное описание object кодируется с помощью H5Tencode(). Пользователь несет ответственность за передачу правильного buffer.
 
@@ -1922,7 +1922,7 @@
   **Форма вызова [`H5Tdecode1`](../../docs/core_catalog/bindings/document.lm2#L41393):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tdecode1(input_buf)
+  document.hdf5\hdf5\H5Tdecode1(input_buf)
   ```
 
   <details>
@@ -1954,7 +1954,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tdecode2`](../../docs/core_catalog/bindings/document.lm2#L45435)
+- [`document.hdf5\H5Tdecode2`](../../docs/core_catalog/bindings/document.lm2#L45435)
 
   H5Tdecode2() Учитывая описание object datatype в двоичном виде в buffer, H5Tdecode2() реконструирует object datatype HDF5 и возвращает для него новый handle object. Бинарное описание object кодируется с помощью H5Tencode(). Пользователь несет ответственность за передачу правильного buffer.
 
@@ -1969,7 +1969,7 @@
   **Форма вызова [`H5Tdecode2`](../../docs/core_catalog/bindings/document.lm2#L45435):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tdecode2(input_buf input_buf_size)
+  document.hdf5\hdf5\H5Tdecode2(input_buf input_buf_size)
   ```
 
   <details>
@@ -1996,7 +1996,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tdetect_class`](../../docs/core_catalog/bindings/document.lm2#L46215)
+- [`document.hdf5\H5Tdetect_class`](../../docs/core_catalog/bindings/document.lm2#L46215)
 
   H5Tdetect_class() определяет, содержит ли datatype, указанный в type_id, какие-либо datatype class datatype, указанного в `dtype_class.`.
 
@@ -2009,7 +2009,7 @@
   **Форма вызова [`H5Tdetect_class`](../../docs/core_catalog/bindings/document.lm2#L46215):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tdetect_class(input_type_id input_cls)
+  document.hdf5\hdf5\H5Tdetect_class(input_type_id input_cls)
   ```
 
   <details>
@@ -2039,7 +2039,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tencode`](../../docs/core_catalog/bindings/document.lm2#L52765)
+- [`document.hdf5\H5Tencode`](../../docs/core_catalog/bindings/document.lm2#L52765)
 
   H5Tencode() Учитывая идентификатор datatype, H5Tencode() преобразует описание datatype в двоичную форму в buffer. Используя эту двоичную форму в buffer, object datatype можно восстановить с помощью H5Tdecode(), чтобы вернуть новый handle object (`hid_t`) для этого datatype.
 
@@ -2054,7 +2054,7 @@
   **Форма вызова [`H5Tencode`](../../docs/core_catalog/bindings/document.lm2#L52765):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tencode(input_obj_id input_buf input_nalloc)
+  document.hdf5\hdf5\H5Tencode(input_obj_id input_buf input_nalloc)
   ```
 
   <details>
@@ -2086,7 +2086,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tenum_nameof`](../../docs/core_catalog/bindings/document.lm2#L50397)
+- [`document.hdf5\H5Tenum_nameof`](../../docs/core_catalog/bindings/document.lm2#L50397)
 
   H5Tenum_nameof() находит имя символа, соответствующее указанному `value` datatype перечисления `type.`.
 
@@ -2095,7 +2095,7 @@
   **Форма вызова [`H5Tenum_nameof`](../../docs/core_catalog/bindings/document.lm2#L50397):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tenum_nameof(input_type input_value input_name input_size)
+  document.hdf5\hdf5\H5Tenum_nameof(input_type input_value input_name input_size)
   ```
 
   <details>
@@ -2117,7 +2117,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tenum_valueof`](../../docs/core_catalog/bindings/document.lm2#L49630)
+- [`document.hdf5\H5Tenum_valueof`](../../docs/core_catalog/bindings/document.lm2#L49630)
 
   H5Tenum_valueof() находит значение, соответствующее указанному имени datatype перечисления `dtype_id.`.
 
@@ -2126,7 +2126,7 @@
   **Форма вызова [`H5Tenum_valueof`](../../docs/core_catalog/bindings/document.lm2#L49630):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tenum_valueof(input_type input_name input_value)
+  document.hdf5\hdf5\H5Tenum_valueof(input_type input_name input_value)
   ```
 
   <details>
@@ -2150,7 +2150,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tequal`](../../docs/core_catalog/bindings/document.lm2#L42853)
+- [`document.hdf5\H5Tequal`](../../docs/core_catalog/bindings/document.lm2#L42853)
 
   ------------------------------------------------------------------------- function: H5Tequal
 
@@ -2163,7 +2163,7 @@
   **Форма вызова [`H5Tequal`](../../docs/core_catalog/bindings/document.lm2#L42853):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tequal(input_type1_id input_type2_id)
+  document.hdf5\hdf5\H5Tequal(input_type1_id input_type2_id)
   ```
 
   <details>
@@ -2183,7 +2183,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tflush`](../../docs/core_catalog/bindings/document.lm2#L42984)
+- [`document.hdf5\H5Tflush`](../../docs/core_catalog/bindings/document.lm2#L42984)
 
   type_id для немедленного сброса на диск без удаления данных из cache.
 
@@ -2196,7 +2196,7 @@
   **Форма вызова [`H5Tflush`](../../docs/core_catalog/bindings/document.lm2#L42984):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tflush(input_type_id)
+  document.hdf5\hdf5\H5Tflush(input_type_id)
   ```
 
   <details>
@@ -2229,7 +2229,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tget_array_dims1`](../../docs/core_catalog/bindings/document.lm2#L51375)
+- [`document.hdf5\H5Tget_array_dims1`](../../docs/core_catalog/bindings/document.lm2#L51375)
 
   H5Tget_array_dims1() возвращает размеры измерений и перестановки измерений указанного object datatype array.
 
@@ -2238,7 +2238,7 @@
   **Форма вызова [`H5Tget_array_dims1`](../../docs/core_catalog/bindings/document.lm2#L51375):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_array_dims1(input_type_id input_dims input_perm)
+  document.hdf5\hdf5\H5Tget_array_dims1(input_type_id input_dims input_perm)
   ```
 
   <details>
@@ -2264,7 +2264,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tget_array_dims2`](../../docs/core_catalog/bindings/document.lm2#L51307)
+- [`document.hdf5\H5Tget_array_dims2`](../../docs/core_catalog/bindings/document.lm2#L51307)
 
   H5Tget_array_dims2() возвращает размеры указанного object datatype array в array `dims.`.
 
@@ -2273,7 +2273,7 @@
   **Форма вызова [`H5Tget_array_dims2`](../../docs/core_catalog/bindings/document.lm2#L51307):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_array_dims2(input_type_id input_dims)
+  document.hdf5\hdf5\H5Tget_array_dims2(input_type_id input_dims)
   ```
 
   <details>
@@ -2293,7 +2293,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tget_array_ndims`](../../docs/core_catalog/bindings/document.lm2#L43040)
+- [`document.hdf5\H5Tget_array_ndims`](../../docs/core_catalog/bindings/document.lm2#L43040)
 
   ------------------------------------------------------------------------- function: H5Tget_array_ndims
 
@@ -2305,7 +2305,7 @@
   **Форма вызова [`H5Tget_array_ndims`](../../docs/core_catalog/bindings/document.lm2#L43040):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_array_ndims(input_type_id)
+  document.hdf5\hdf5\H5Tget_array_ndims(input_type_id)
   ```
 
   <details>
@@ -2325,7 +2325,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tget_class`](../../docs/core_catalog/bindings/document.lm2#L42888)
+- [`document.hdf5\H5Tget_class`](../../docs/core_catalog/bindings/document.lm2#L42888)
 
   это H5T_class_t_snip
 
@@ -2338,7 +2338,7 @@
   **Форма вызова [`H5Tget_class`](../../docs/core_catalog/bindings/document.lm2#L42888):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_class(input_type_id)
+  document.hdf5\hdf5\H5Tget_class(input_type_id)
   ```
 
   <details>
@@ -2367,7 +2367,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L42876)
+- [`document.hdf5\H5Tget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L42876)
 
   ------------------------------------------------------------------------- function: H5Tget_create_plist
 
@@ -2380,7 +2380,7 @@
   **Форма вызова [`H5Tget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L42876):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_create_plist(input_type_id)
+  document.hdf5\hdf5\H5Tget_create_plist(input_type_id)
   ```
 
   <details>
@@ -2402,7 +2402,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tget_cset`](../../docs/core_catalog/bindings/document.lm2#L42900)
+- [`document.hdf5\H5Tget_cset`](../../docs/core_catalog/bindings/document.lm2#L42900)
 
   ------------------------------------------------------------------------- function: H5Tget_cset
 
@@ -2415,7 +2415,7 @@
   **Форма вызова [`H5Tget_cset`](../../docs/core_catalog/bindings/document.lm2#L42900):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_cset(input_type_id)
+  document.hdf5\hdf5\H5Tget_cset(input_type_id)
   ```
 
   <details>
@@ -2437,7 +2437,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tget_ebias`](../../docs/core_catalog/bindings/document.lm2#L43067)
+- [`document.hdf5\H5Tget_ebias`](../../docs/core_catalog/bindings/document.lm2#L43067)
 
   ------------------------------------------------------------------------- function: H5Tget_ebias
 
@@ -2450,7 +2450,7 @@
   **Форма вызова [`H5Tget_ebias`](../../docs/core_catalog/bindings/document.lm2#L43067):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_ebias(input_type_id)
+  document.hdf5\hdf5\H5Tget_ebias(input_type_id)
   ```
 
   <details>
@@ -2470,7 +2470,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tget_fields`](../../docs/core_catalog/bindings/document.lm2#L54306)
+- [`document.hdf5\H5Tget_fields`](../../docs/core_catalog/bindings/document.lm2#L54306)
 
   H5Tget_fields() извлекает информацию о местоположении различных битовых field datatype с плавающей запятой. Позиции field представляют собой позиции bit в значимой области datatype. bit нумеруются, начиная с нулевого младшего bit. Любой (или даже все) argument может быть null pointer.
 
@@ -2479,7 +2479,7 @@
   **Форма вызова [`H5Tget_fields`](../../docs/core_catalog/bindings/document.lm2#L54306):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_fields(input_type_id input_spos input_epos input_esize input_mpos input_msize)
+  document.hdf5\hdf5\H5Tget_fields(input_type_id input_spos input_epos input_esize input_mpos input_msize)
   ```
 
   <details>
@@ -2499,7 +2499,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tget_inpad`](../../docs/core_catalog/bindings/document.lm2#L42940)
+- [`document.hdf5\H5Tget_inpad`](../../docs/core_catalog/bindings/document.lm2#L42940)
 
   это H5T_pad_t_snip
 
@@ -2512,7 +2512,7 @@
   **Форма вызова [`H5Tget_inpad`](../../docs/core_catalog/bindings/document.lm2#L42940):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_inpad(input_type_id)
+  document.hdf5\hdf5\H5Tget_inpad(input_type_id)
   ```
 
   <details>
@@ -2537,7 +2537,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tget_member_class`](../../docs/core_catalog/bindings/document.lm2#L55625)
+- [`document.hdf5\H5Tget_member_class`](../../docs/core_catalog/bindings/document.lm2#L55625)
 
   Учитывая составной datatype, `dtype_id`, H5Tget_member_class()  возвращает class datatype элемента, указанного `member_no.`.
 
@@ -2552,7 +2552,7 @@
   **Форма вызова [`H5Tget_member_class`](../../docs/core_catalog/bindings/document.lm2#L55625):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_member_class(input_type_id input_membno)
+  document.hdf5\hdf5\H5Tget_member_class(input_type_id input_membno)
   ```
 
   <details>
@@ -2580,7 +2580,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tget_member_index`](../../docs/core_catalog/bindings/document.lm2#L47169)
+- [`document.hdf5\H5Tget_member_index`](../../docs/core_catalog/bindings/document.lm2#L47169)
 
   H5Tget_member_index() извлекает index field составного datatype или элемента datatype перечисления.
 
@@ -2594,7 +2594,7 @@
   **Форма вызова [`H5Tget_member_index`](../../docs/core_catalog/bindings/document.lm2#L47169):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_member_index(input_type_id input_name)
+  document.hdf5\hdf5\H5Tget_member_index(input_type_id input_name)
   ```
 
   <details>
@@ -2623,7 +2623,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tget_member_name`](../../docs/core_catalog/bindings/document.lm2#L55641)
+- [`document.hdf5\H5Tget_member_name`](../../docs/core_catalog/bindings/document.lm2#L55641)
 
   H5Tget_member_name() извлекает имя field составного datatype или элемента datatype перечисления.
 
@@ -2638,7 +2638,7 @@
   **Форма вызова [`H5Tget_member_name`](../../docs/core_catalog/bindings/document.lm2#L55641):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_member_name(input_type_id input_membno)
+  document.hdf5\hdf5\H5Tget_member_name(input_type_id input_membno)
   ```
 
   <details>
@@ -2667,7 +2667,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tget_member_offset`](../../docs/core_catalog/bindings/document.lm2#L55657)
+- [`document.hdf5\H5Tget_member_offset`](../../docs/core_catalog/bindings/document.lm2#L55657)
 
   H5Tget_member_offset() извлекает offset в byte начала field внутри составного datatype относительно начала данных составного datatype.
 
@@ -2682,7 +2682,7 @@
   **Форма вызова [`H5Tget_member_offset`](../../docs/core_catalog/bindings/document.lm2#L55657):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_member_offset(input_type_id input_membno)
+  document.hdf5\hdf5\H5Tget_member_offset(input_type_id input_membno)
   ```
 
   <details>
@@ -2711,7 +2711,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tget_member_type`](../../docs/core_catalog/bindings/document.lm2#L55609)
+- [`document.hdf5\H5Tget_member_type`](../../docs/core_catalog/bindings/document.lm2#L55609)
 
   H5Tget_member_type() возвращает datatype указанного элемента. Вызывающий должен вызвать H5Tclose(), чтобы освободить ресурсы, связанные с type.
 
@@ -2726,7 +2726,7 @@
   **Форма вызова [`H5Tget_member_type`](../../docs/core_catalog/bindings/document.lm2#L55609):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_member_type(input_type_id input_membno)
+  document.hdf5\hdf5\H5Tget_member_type(input_type_id input_membno)
   ```
 
   <details>
@@ -2753,7 +2753,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tget_member_value`](../../docs/core_catalog/bindings/document.lm2#L55833)
+- [`document.hdf5\H5Tget_member_value`](../../docs/core_catalog/bindings/document.lm2#L55833)
 
   H5Tget_member_value() возвращает значение member datatype перечисления `member_no.`.
 
@@ -2762,7 +2762,7 @@
   **Форма вызова [`H5Tget_member_value`](../../docs/core_catalog/bindings/document.lm2#L55833):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_member_value(input_type_id input_membno input_value)
+  document.hdf5\hdf5\H5Tget_member_value(input_type_id input_membno input_value)
   ```
 
   <details>
@@ -2786,7 +2786,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tget_native_type`](../../docs/core_catalog/bindings/document.lm2#L46278)
+- [`document.hdf5\H5Tget_native_type`](../../docs/core_catalog/bindings/document.lm2#L46278)
 
   H5Tget_native_type() возвращает эквивалентный идентификатор собственного datatype для datatype, указанного `type_id.`.
 
@@ -2801,7 +2801,7 @@
   **Форма вызова [`H5Tget_native_type`](../../docs/core_catalog/bindings/document.lm2#L46278):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_native_type(input_type_id input_direction)
+  document.hdf5\hdf5\H5Tget_native_type(input_type_id input_direction)
   ```
 
   <details>
@@ -2888,7 +2888,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tget_nmembers`](../../docs/core_catalog/bindings/document.lm2#L43048)
+- [`document.hdf5\H5Tget_nmembers`](../../docs/core_catalog/bindings/document.lm2#L43048)
 
   ------------------------------------------------------------------------- function: H5Tget_nmembers
 
@@ -2903,7 +2903,7 @@
   **Форма вызова [`H5Tget_nmembers`](../../docs/core_catalog/bindings/document.lm2#L43048):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_nmembers(input_type_id)
+  document.hdf5\hdf5\H5Tget_nmembers(input_type_id)
   ```
 
   <details>
@@ -2923,7 +2923,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tget_norm`](../../docs/core_catalog/bindings/document.lm2#L42912)
+- [`document.hdf5\H5Tget_norm`](../../docs/core_catalog/bindings/document.lm2#L42912)
 
   ------------------------------------------------------------------------- function: H5Tget_norm
 
@@ -2936,7 +2936,7 @@
   **Форма вызова [`H5Tget_norm`](../../docs/core_catalog/bindings/document.lm2#L42912):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_norm(input_type_id)
+  document.hdf5\hdf5\H5Tget_norm(input_type_id)
   ```
 
   <details>
@@ -2956,7 +2956,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tget_offset`](../../docs/core_catalog/bindings/document.lm2#L43056)
+- [`document.hdf5\H5Tget_offset`](../../docs/core_catalog/bindings/document.lm2#L43056)
 
   ------------------------------------------------------------------------- function: H5Tget_offset
 
@@ -2977,7 +2977,7 @@
   **Форма вызова [`H5Tget_offset`](../../docs/core_catalog/bindings/document.lm2#L43056):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_offset(input_type_id)
+  document.hdf5\hdf5\H5Tget_offset(input_type_id)
   ```
 
   <details>
@@ -3001,7 +3001,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tget_order`](../../docs/core_catalog/bindings/document.lm2#L42928)
+- [`document.hdf5\H5Tget_order`](../../docs/core_catalog/bindings/document.lm2#L42928)
 
   это H5T_order_t_snip member составного datatype не обязательно должны иметь одинаковый byte order. Если member составного datatype имеют более одного byte order с прямым byte order, с прямым byte order или VAX, H5Tget_order() вернет #H5T_ORDER_MIXED для составного datatype. Однако byte order #H5T_ORDER_NONE будет игнорироваться; например, если один или несколько member составного datatype имеют byte order #H5T_ORDER_NONE, а все остальные member имеют byte order #H5T_ORDER_LE, H5Tget_order() , для составного datatype будет возвращен #H5T_ORDER_LE.
 
@@ -3013,7 +3013,7 @@
   **Форма вызова [`H5Tget_order`](../../docs/core_catalog/bindings/document.lm2#L42928):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_order(input_type_id)
+  document.hdf5\hdf5\H5Tget_order(input_type_id)
   ```
 
   <details>
@@ -3038,7 +3038,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tget_pad`](../../docs/core_catalog/bindings/document.lm2#L52695)
+- [`document.hdf5\H5Tget_pad`](../../docs/core_catalog/bindings/document.lm2#L52695)
 
   H5Tget_pad() извлекает type заполнения для наименьшего и наиболее значимого bit заполнения. Допустимые type заполнения: это H5T_pad_t_snip.
 
@@ -3047,7 +3047,7 @@
   **Форма вызова [`H5Tget_pad`](../../docs/core_catalog/bindings/document.lm2#L52695):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_pad(input_type_id input_lsb input_msb)
+  document.hdf5\hdf5\H5Tget_pad(input_type_id input_lsb input_msb)
   ```
 
   <details>
@@ -3067,7 +3067,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tget_precision`](../../docs/core_catalog/bindings/document.lm2#L43075)
+- [`document.hdf5\H5Tget_precision`](../../docs/core_catalog/bindings/document.lm2#L43075)
 
   ------------------------------------------------------------------------- function: H5Tget_precision
 
@@ -3080,7 +3080,7 @@
   **Форма вызова [`H5Tget_precision`](../../docs/core_catalog/bindings/document.lm2#L43075):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_precision(input_type_id)
+  document.hdf5\hdf5\H5Tget_precision(input_type_id)
   ```
 
   <details>
@@ -3100,7 +3100,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tget_sign`](../../docs/core_catalog/bindings/document.lm2#L42952)
+- [`document.hdf5\H5Tget_sign`](../../docs/core_catalog/bindings/document.lm2#L42952)
 
   это H5T_sign_t_snip
 
@@ -3112,7 +3112,7 @@
   **Форма вызова [`H5Tget_sign`](../../docs/core_catalog/bindings/document.lm2#L42952):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_sign(input_type_id)
+  document.hdf5\hdf5\H5Tget_sign(input_type_id)
   ```
 
   <details>
@@ -3137,7 +3137,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tget_size`](../../docs/core_catalog/bindings/document.lm2#L43087)
+- [`document.hdf5\H5Tget_size`](../../docs/core_catalog/bindings/document.lm2#L43087)
 
   Для atomic datatype, datatype array, составных datatype и других datatype постоянного размера возвращаемое значение — это размер фактического datatype в byte.
 
@@ -3150,7 +3150,7 @@
   **Форма вызова [`H5Tget_size`](../../docs/core_catalog/bindings/document.lm2#L43087):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_size(input_type_id)
+  document.hdf5\hdf5\H5Tget_size(input_type_id)
   ```
 
   <a id="worked-capi_95c876bbc59e84bd"></a>
@@ -3159,7 +3159,7 @@
   Сравним результат `H5Tget_size` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :size_t document\hdf5\hdf5\H5Tget_size(type_id)
+  measured :size_t document.hdf5\hdf5\H5Tget_size(type_id)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -3191,7 +3191,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tget_strpad`](../../docs/core_catalog/bindings/document.lm2#L42964)
+- [`document.hdf5\H5Tget_strpad`](../../docs/core_catalog/bindings/document.lm2#L42964)
 
   ------------------------------------------------------------------------- function: H5Tget_strpad
 
@@ -3204,7 +3204,7 @@
   **Форма вызова [`H5Tget_strpad`](../../docs/core_catalog/bindings/document.lm2#L42964):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_strpad(input_type_id)
+  document.hdf5\hdf5\H5Tget_strpad(input_type_id)
   ```
 
   <details>
@@ -3224,7 +3224,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tget_super`](../../docs/core_catalog/bindings/document.lm2#L42840)
+- [`document.hdf5\H5Tget_super`](../../docs/core_catalog/bindings/document.lm2#L42840)
 
   type_id является производным. В случае type перечисления return value является integer type.
 
@@ -3237,7 +3237,7 @@
   **Форма вызова [`H5Tget_super`](../../docs/core_catalog/bindings/document.lm2#L42840):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_super(input_type)
+  document.hdf5\hdf5\H5Tget_super(input_type)
   ```
 
   <details>
@@ -3264,7 +3264,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tget_tag`](../../docs/core_catalog/bindings/document.lm2#L43099)
+- [`document.hdf5\H5Tget_tag`](../../docs/core_catalog/bindings/document.lm2#L43099)
 
   type.
 
@@ -3275,7 +3275,7 @@
   **Форма вызова [`H5Tget_tag`](../../docs/core_catalog/bindings/document.lm2#L43099):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_tag(input_type)
+  document.hdf5\hdf5\H5Tget_tag(input_type)
   ```
 
   <details>
@@ -3302,7 +3302,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Tis_variable_str`](../../docs/core_catalog/bindings/document.lm2#L43028)
+- [`document.hdf5\H5Tis_variable_str`](../../docs/core_catalog/bindings/document.lm2#L43028)
 
   положительное значение, если указанный datatype является string переменной длины. 0, если указанный datatype не является string переменной длины. Отрицательное значение, если function завершается с ошибкой.
 
@@ -3313,7 +3313,7 @@
   **Форма вызова [`H5Tis_variable_str`](../../docs/core_catalog/bindings/document.lm2#L43028):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tis_variable_str(input_type_id)
+  document.hdf5\hdf5\H5Tis_variable_str(input_type_id)
   ```
 
   <details>
@@ -3342,7 +3342,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Treclaim`](../../docs/core_catalog/bindings/document.lm2#L50782)
+- [`document.hdf5\H5Treclaim`](../../docs/core_catalog/bindings/document.lm2#L50782)
 
   H5Treclaim() освобождает buffer memory, созданные для хранения datatype VL. Он освобождает только данные переменной длины в выделенном фрагменте, определенном в dataspace, указанном `space_id.`. Список свойств передачи dataset `plist_id` необходим для поиска правильного распределения и/или освобождения method для данных переменной длины в buffer.
 
@@ -3355,7 +3355,7 @@
   **Форма вызова [`H5Treclaim`](../../docs/core_catalog/bindings/document.lm2#L50782):**
 
   ```lm2
-  document\hdf5\hdf5\H5Treclaim(input_type_id input_space_id input_plist_id input_buf)
+  document.hdf5\hdf5\H5Treclaim(input_type_id input_space_id input_plist_id input_buf)
   ```
 
   <details>
@@ -3380,7 +3380,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Trefresh`](../../docs/core_catalog/bindings/document.lm2#L43008)
+- [`document.hdf5\H5Trefresh`](../../docs/core_catalog/bindings/document.lm2#L43008)
 
   ------------------------------------------------------------------------- function: H5Trefresh
 
@@ -3391,7 +3391,7 @@
   **Форма вызова [`H5Trefresh`](../../docs/core_catalog/bindings/document.lm2#L43008):**
 
   ```lm2
-  document\hdf5\hdf5\H5Trefresh(input_type_id)
+  document.hdf5\hdf5\H5Trefresh(input_type_id)
   ```
 
   <details>

@@ -9,10 +9,10 @@
 
 ```lm2
 PendingOutput:
-    decoder :@archive\heatshrink\heatshrink_decoder
-    return: archive\heatshrink\HSD_finish_res
+    decoder :@archive.heatshrink\heatshrink_decoder
+    return: archive.heatshrink\HSD_finish_res
     run:
-        return: archive\heatshrink\heatshrink_decoder_finish(decoder)
+        return: archive.heatshrink\heatshrink_decoder_finish(decoder)
 ```
 
 Код `MORE` (1) означает, что ещё есть выходные данные. Заберите их через `heatshrink_decoder_poll` до повторной проверки.
@@ -55,7 +55,7 @@ heatshrink_decoder * heatshrink_decoder_alloc ( uint16_t input_buffer_size , uin
 **Форма вызова [`heatshrink_decoder_alloc`](../archive.lm2#L161):**
 
 ```lm2
-archive\heatshrink\heatshrink_decoder_alloc(input_input_buffer_size input_expansion_buffer_sz2 input_lookahead_sz2)
+archive.heatshrink\heatshrink_decoder_alloc(input_input_buffer_size input_expansion_buffer_sz2 input_lookahead_sz2)
 ```
 
 **Реализация C:** [heatshrink_decoder.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.c&lang=ru#line-49)
@@ -87,7 +87,7 @@ HSD_finish_res heatshrink_decoder_finish ( heatshrink_decoder * hsd )
 **Форма вызова [`heatshrink_decoder_finish`](../archive.lm2#L174):**
 
 ```lm2
-archive\heatshrink\heatshrink_decoder_finish(input_hsd)
+archive.heatshrink\heatshrink_decoder_finish(input_hsd)
 ```
 
 **Реализация C:** [heatshrink_decoder.c:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.c&lang=ru#line-337)
@@ -117,7 +117,7 @@ void heatshrink_decoder_free ( heatshrink_decoder * hsd )
 **Форма вызова [`heatshrink_decoder_free`](../archive.lm2#L184):**
 
 ```lm2
-archive\heatshrink\heatshrink_decoder_free(input_hsd)
+archive.heatshrink\heatshrink_decoder_free(input_hsd)
 ```
 
 **Реализация C:** [heatshrink_decoder.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.c&lang=ru#line-72)
@@ -152,7 +152,7 @@ HSD_poll_res heatshrink_decoder_poll ( heatshrink_decoder * hsd , uint8_t * out_
 **Форма вызова [`heatshrink_decoder_poll`](../archive.lm2#L108):**
 
 ```lm2
-archive\heatshrink\heatshrink_decoder_poll(input_hsd input_out_buf input_out_buf_size input_output_size)
+archive.heatshrink\heatshrink_decoder_poll(input_hsd input_out_buf input_out_buf_size input_output_size)
 ```
 
 **Реализация C:** [heatshrink_decoder.c:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.c&lang=ru#line-135)
@@ -182,7 +182,7 @@ void heatshrink_decoder_reset ( heatshrink_decoder * hsd )
 **Форма вызова [`heatshrink_decoder_reset`](../archive.lm2#L191):**
 
 ```lm2
-archive\heatshrink\heatshrink_decoder_reset(input_hsd)
+archive.heatshrink\heatshrink_decoder_reset(input_hsd)
 ```
 
 **Реализация C:** [heatshrink_decoder.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.c&lang=ru#line-80)
@@ -217,7 +217,7 @@ HSD_sink_res heatshrink_decoder_sink ( heatshrink_decoder * hsd , uint8_t * in_b
 **Форма вызова [`heatshrink_decoder_sink`](../archive.lm2#L90):**
 
 ```lm2
-archive\heatshrink\heatshrink_decoder_sink(input_hsd input_in_buf input_size input_input_size)
+archive.heatshrink\heatshrink_decoder_sink(input_hsd input_in_buf input_size input_input_size)
 ```
 
 <details>
@@ -257,7 +257,7 @@ heatshrink_encoder * heatshrink_encoder_alloc ( uint8_t window_sz2 , uint8_t loo
 **Форма вызова [`heatshrink_encoder_alloc`](../archive.lm2#L233):**
 
 ```lm2
-archive\heatshrink\heatshrink_encoder_alloc(input_window_sz2 input_lookahead_sz2)
+archive.heatshrink\heatshrink_encoder_alloc(input_window_sz2 input_lookahead_sz2)
 ```
 
 **Реализация C:** [heatshrink_encoder.c:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.c&lang=ru#line-70)
@@ -289,7 +289,7 @@ HSE_finish_res heatshrink_encoder_finish ( heatshrink_encoder * hse )
 **Форма вызова [`heatshrink_encoder_finish`](../archive.lm2#L204):**
 
 ```lm2
-archive\heatshrink\heatshrink_encoder_finish(input_hse)
+archive.heatshrink\heatshrink_encoder_finish(input_hse)
 ```
 
 **Реализация C:** [heatshrink_encoder.c:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.c&lang=ru#line-252)
@@ -319,7 +319,7 @@ void heatshrink_encoder_free ( heatshrink_encoder * hse )
 **Форма вызова [`heatshrink_encoder_free`](../archive.lm2#L214):**
 
 ```lm2
-archive\heatshrink\heatshrink_encoder_free(input_hse)
+archive.heatshrink\heatshrink_encoder_free(input_hse)
 ```
 
 **Реализация C:** [heatshrink_encoder.c:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.c&lang=ru#line-106)
@@ -354,7 +354,7 @@ HSE_poll_res heatshrink_encoder_poll ( heatshrink_encoder * hse , uint8_t * out_
 **Форма вызова [`heatshrink_encoder_poll`](../archive.lm2#L145):**
 
 ```lm2
-archive\heatshrink\heatshrink_encoder_poll(input_hse input_out_buf input_out_buf_size input_output_size)
+archive.heatshrink\heatshrink_encoder_poll(input_hse input_out_buf input_out_buf_size input_output_size)
 ```
 
 **Реализация C:** [heatshrink_encoder.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.c&lang=ru#line-190)
@@ -384,7 +384,7 @@ void heatshrink_encoder_reset ( heatshrink_encoder * hse )
 **Форма вызова [`heatshrink_encoder_reset`](../archive.lm2#L221):**
 
 ```lm2
-archive\heatshrink\heatshrink_encoder_reset(input_hse)
+archive.heatshrink\heatshrink_encoder_reset(input_hse)
 ```
 
 **Реализация C:** [heatshrink_encoder.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.c&lang=ru#line-118)
@@ -419,7 +419,7 @@ HSE_sink_res heatshrink_encoder_sink ( heatshrink_encoder * hse , uint8_t * in_b
 **Форма вызова [`heatshrink_encoder_sink`](../archive.lm2#L127):**
 
 ```lm2
-archive\heatshrink\heatshrink_encoder_sink(input_hse input_in_buf input_size input_input_size)
+archive.heatshrink\heatshrink_encoder_sink(input_hse input_in_buf input_size input_input_size)
 ```
 
 **Реализация C:** [heatshrink_encoder.c:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.c&lang=ru#line-137)
@@ -443,8 +443,8 @@ HeatshrinkRoundtrip:
     run:
         input :[]char "abababababababababababababababab\0"
         [64]uint8_t: compressed restored
-        encoder :@archive\heatshrink\heatshrink_encoder archive\heatshrink_encoder_alloc(8, 4)
-        decoder :@archive\heatshrink\heatshrink_decoder archive\heatshrink_decoder_alloc(64, 8, 4)
+        encoder :@archive.heatshrink\heatshrink_encoder archive.heatshrink_encoder_alloc(8, 4)
+        decoder :@archive.heatshrink\heatshrink_decoder archive.heatshrink_decoder_alloc(64, 8, 4)
         size_t:
             accepted
             produced
@@ -452,29 +452,29 @@ HeatshrinkRoundtrip:
             decoded := 0
         finished :int 0
         Standard\assert(encoder != 0 && decoder != 0)
-        Standard\assert(archive\heatshrink_encoder_sink(encoder, (cast: (@uint8_t) @input[0]), 32, @accepted) = HeatshrinkNative\HSER_SINK_OK() && accepted = 32)
+        Standard\assert(archive.heatshrink_encoder_sink(encoder, (cast: (@uint8_t) @input[0]), 32, @accepted) = HeatshrinkNative\HSER_SINK_OK() && accepted = 32)
         while: !finished
-            finish :archive\heatshrink\HSE_finish_res archive\heatshrink_encoder_finish(encoder)
+            finish :archive.heatshrink\HSE_finish_res archive.heatshrink_encoder_finish(encoder)
             Standard\assert(finish >= 0)
-            poll :archive\heatshrink\HSE_poll_res HeatshrinkNative\HSER_POLL_MORE()
+            poll :archive.heatshrink\HSE_poll_res HeatshrinkNative\HSER_POLL_MORE()
             while: poll = HeatshrinkNative\HSER_POLL_MORE()
                 Standard\assert(encoded < 64)
-                poll := archive\heatshrink_encoder_poll(encoder, @compressed[encoded], 64 - encoded, @produced)
+                poll := archive.heatshrink_encoder_poll(encoder, @compressed[encoded], 64 - encoded, @produced)
                 Standard\assert(poll >= 0)
                 encoded := encoded + produced
             finished := finish = HeatshrinkNative\HSER_FINISH_DONE()
         Standard\assert(encoded < 32)
-        Standard\assert(archive\heatshrink_decoder_sink(decoder, @compressed[0], encoded, @accepted) = HeatshrinkNative\HSDR_SINK_OK() && accepted = encoded)
-        decodePoll :archive\heatshrink\HSD_poll_res HeatshrinkNative\HSDR_POLL_MORE()
+        Standard\assert(archive.heatshrink_decoder_sink(decoder, @compressed[0], encoded, @accepted) = HeatshrinkNative\HSDR_SINK_OK() && accepted = encoded)
+        decodePoll :archive.heatshrink\HSD_poll_res HeatshrinkNative\HSDR_POLL_MORE()
         while: decodePoll = HeatshrinkNative\HSDR_POLL_MORE()
             Standard\assert(decoded < 64)
-            decodePoll := archive\heatshrink_decoder_poll(decoder, @restored[decoded], 64 - decoded, @produced)
+            decodePoll := archive.heatshrink_decoder_poll(decoder, @restored[decoded], 64 - decoded, @produced)
             Standard\assert(decodePoll >= 0)
             decoded := decoded + produced
-        Standard\assert(archive\heatshrink_decoder_finish(decoder) = HeatshrinkNative\HSDR_FINISH_DONE())
+        Standard\assert(archive.heatshrink_decoder_finish(decoder) = HeatshrinkNative\HSDR_FINISH_DONE())
         Standard\assert(decoded = 32 && Standard\memcmp(@input[0], @restored[0], 32) = 0)
-        archive\heatshrink_decoder_free(decoder)
-        archive\heatshrink_encoder_free(encoder)
+        archive.heatshrink_decoder_free(decoder)
+        archive.heatshrink_encoder_free(encoder)
         Standard\puts("heatshrink: compressed and restored 32 bytes")
         return: 0
 ```

@@ -6,7 +6,7 @@ Opening, creation and closing — the netCDF and PnetCDF libraries.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `document\netcdf`.
+Group: `document.netcdf`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -26,7 +26,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 | `path`, `filename` | An object/attribute name or file path. For inq operations, a name is either a lookup key or a returned value as defined by the method signature. |
 | `ncidp`, `mode`, `cmode`, `chunksizehintp`, `initialsz`, `initialsize`, `memory`, `size` | Create/open mode and file-ID result storage; memory plus size supplies an in-memory source. Parallel opening takes MPI comm and info. |
 
-- [`document\netcdf\NC_RO_create`](../../docs/core_catalog/bindings/document.lm2#L70379)
+- [`document.netcdf\NC_RO_create`](../../docs/core_catalog/bindings/document.lm2#L70379)
 
   Read-only dispatch layers can use these functions to return NC_EPERM to all attempts to modify a file.
 
@@ -35,7 +35,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
   **Call shape [`NC_RO_create`](../../docs/core_catalog/bindings/document.lm2#L70379):**
 
   ```lm2
-  document\netcdf\netcdf\NC_RO_create(input_path input_cmode input_initialsz input_basepe input_chunksizehintp input_parameters input_arg7 input_arg8)
+  document.netcdf\netcdf\NC_RO_create(input_path input_cmode input_initialsz input_basepe input_chunksizehintp input_parameters input_arg7 input_arg8)
   ```
 
   <details>
@@ -55,12 +55,12 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\cdl_hdr_close`](../../docs/core_catalog/bindings/document.lm2#L78762)
+- [`document.netcdf\cdl_hdr_close`](../../docs/core_catalog/bindings/document.lm2#L78762)
 
   **Call shape [`cdl_hdr_close`](../../docs/core_catalog/bindings/document.lm2#L78762):**
 
   ```lm2
-  document\netcdf\pnetcdf\cdl_hdr_close(input_hid)
+  document.netcdf\pnetcdf\cdl_hdr_close(input_hid)
   ```
 
   **C implementation:** [cdl_header_parser.c:659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fcdl_header_parser.c&lang=en#line-659)
@@ -73,14 +73,14 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\cdl_hdr_open`](../../docs/core_catalog/bindings/document.lm2#L78902)
+- [`document.netcdf\cdl_hdr_open`](../../docs/core_catalog/bindings/document.lm2#L78902)
 
   Prototypes for CDF file header parser APIs
 
   **Call shape [`cdl_hdr_open`](../../docs/core_catalog/bindings/document.lm2#L78902):**
 
   ```lm2
-  document\netcdf\pnetcdf\cdl_hdr_open(input_filename input_hid)
+  document.netcdf\pnetcdf\cdl_hdr_open(input_filename input_hid)
   ```
 
   <details>
@@ -101,7 +101,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc__create`](../../docs/core_catalog/bindings/document.lm2#L70482)
+- [`document.netcdf\nc__create`](../../docs/core_catalog/bindings/document.lm2#L70482)
 
   Create a netCDF file with some extra parameters controlling classic file caching.
 
@@ -138,7 +138,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
   **Call shape [`nc__create`](../../docs/core_catalog/bindings/document.lm2#L70482):**
 
   ```lm2
-  document\netcdf\netcdf\nc__create(input_path input_cmode input_initialsz input_chunksizehintp input_ncidp)
+  document.netcdf\netcdf\nc__create(input_path input_cmode input_initialsz input_chunksizehintp input_ncidp)
   ```
 
   <details>
@@ -161,7 +161,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc__create_mp`](../../docs/core_catalog/bindings/document.lm2#L70403)
+- [`document.netcdf\nc__create_mp`](../../docs/core_catalog/bindings/document.lm2#L70403)
 
   The following functions were written to accommodate the old Cray systems. Modern HPC systems do not use these functions any more, but use the nc_open_par()/nc_create_par() functions instead. These functions are retained for backward compatibibility. These functions work as advertised, but you can only use "processor element" 0.
 
@@ -170,7 +170,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
   **Call shape [`nc__create_mp`](../../docs/core_catalog/bindings/document.lm2#L70403):**
 
   ```lm2
-  document\netcdf\netcdf\nc__create_mp(input_path input_cmode input_initialsz input_basepe input_chunksizehintp input_ncidp)
+  document.netcdf\netcdf\nc__create_mp(input_path input_cmode input_initialsz input_basepe input_chunksizehintp input_ncidp)
   ```
 
   <details>
@@ -194,7 +194,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc__open`](../../docs/core_catalog/bindings/document.lm2#L70353)
+- [`document.netcdf\nc__open`](../../docs/core_catalog/bindings/document.lm2#L70353)
 
   **Result:** ::NC_NOERR No error.
 
@@ -208,7 +208,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
   **Call shape [`nc__open`](../../docs/core_catalog/bindings/document.lm2#L70353):**
 
   ```lm2
-  document\netcdf\netcdf\nc__open(input_path input_mode input_chunksizehintp input_ncidp)
+  document.netcdf\netcdf\nc__open(input_path input_mode input_chunksizehintp input_ncidp)
   ```
 
   **C implementation:** [dfile.c:751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-751)
@@ -221,7 +221,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc__open_mp`](../../docs/core_catalog/bindings/document.lm2#L70202)
+- [`document.netcdf\nc__open_mp`](../../docs/core_catalog/bindings/document.lm2#L70202)
 
   Open a netCDF file with extra parameters for Cray.
 
@@ -230,7 +230,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
   **Call shape [`nc__open_mp`](../../docs/core_catalog/bindings/document.lm2#L70202):**
 
   ```lm2
-  document\netcdf\netcdf\nc__open_mp(input_path input_mode input_basepe input_chunksizehintp input_ncidp)
+  document.netcdf\netcdf\nc__open_mp(input_path input_mode input_basepe input_chunksizehintp input_ncidp)
   ```
 
   <details>
@@ -252,7 +252,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_abort`](../../docs/core_catalog/bindings/document.lm2#L69754)
+- [`document.netcdf\nc_abort`](../../docs/core_catalog/bindings/document.lm2#L69754)
 
   **Result:** ::NC_NOERR No error.
 
@@ -285,7 +285,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
   **Call shape [`nc_abort`](../../docs/core_catalog/bindings/document.lm2#L69754):**
 
   ```lm2
-  document\netcdf\netcdf\nc_abort(input_ncid)
+  document.netcdf\netcdf\nc_abort(input_ncid)
   ```
 
   **C implementation:** [dfile.c:1277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1277)
@@ -298,7 +298,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_close`](../../docs/core_catalog/bindings/document.lm2#L69762)
+- [`document.netcdf\nc_close`](../../docs/core_catalog/bindings/document.lm2#L69762)
 
   **Result:** ::NC_NOERR No error.
 
@@ -332,7 +332,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
   **Call shape [`nc_close`](../../docs/core_catalog/bindings/document.lm2#L69762):**
 
   ```lm2
-  document\netcdf\netcdf\nc_close(input_ncid)
+  document.netcdf\netcdf\nc_close(input_ncid)
   ```
 
   **C implementation:** [dfile.c:1330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1330)
@@ -345,7 +345,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_create`](../../docs/core_catalog/bindings/document.lm2#L70276)
+- [`document.netcdf\nc_create`](../../docs/core_catalog/bindings/document.lm2#L70276)
 
   **Result:** ::NC_NOERR No error.
   ::NC_EEXIST Specifying a file name of a file that exists and also specifying NC_NOCLOBBER.
@@ -373,7 +373,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
   **Call shape [`nc_create`](../../docs/core_catalog/bindings/document.lm2#L70276):**
 
   ```lm2
-  document\netcdf\netcdf\nc_create(input_path input_cmode input_ncidp)
+  document.netcdf\netcdf\nc_create(input_path input_cmode input_ncidp)
   ```
 
   <details>
@@ -424,7 +424,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_create_mem`](../../docs/core_catalog/bindings/document.lm2#L70447)
+- [`document.netcdf\nc_create_mem`](../../docs/core_catalog/bindings/document.lm2#L70447)
 
   **Result:** ::NC_NOERR No error.
 
@@ -456,7 +456,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
   **Call shape [`nc_create_mem`](../../docs/core_catalog/bindings/document.lm2#L70447):**
 
   ```lm2
-  document\netcdf\netcdf\nc_create_mem(input_path input_mode input_initialsize input_ncidp)
+  document.netcdf\netcdf\nc_create_mem(input_path input_mode input_initialsize input_ncidp)
   ```
 
   **C implementation:** [dfile.c:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-546)
@@ -469,14 +469,14 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_delete`](../../docs/core_catalog/bindings/document.lm2#L69655)
+- [`document.netcdf\nc_delete`](../../docs/core_catalog/bindings/document.lm2#L69655)
 
   Delete a file.
 
   **Call shape [`nc_delete`](../../docs/core_catalog/bindings/document.lm2#L69655):**
 
   ```lm2
-  document\netcdf\netcdf\nc_delete(input_path)
+  document.netcdf\netcdf\nc_delete(input_path)
   ```
 
   **C implementation:** [nc3internal.c:1687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibsrc%2Fnc3internal.c&lang=en#line-1687)
@@ -489,7 +489,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_delete_mp`](../../docs/core_catalog/bindings/document.lm2#L70059)
+- [`document.netcdf\nc_delete_mp`](../../docs/core_catalog/bindings/document.lm2#L70059)
 
   This is an obsolete form of nc_delete(), supported for backwards compatibility.
 
@@ -500,7 +500,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
   **Call shape [`nc_delete_mp`](../../docs/core_catalog/bindings/document.lm2#L70059):**
 
   ```lm2
-  document\netcdf\netcdf\nc_delete_mp(input_path input_basepe)
+  document.netcdf\netcdf\nc_delete_mp(input_path input_basepe)
   ```
 
   **C implementation:** [nc3internal.c:1661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibsrc%2Fnc3internal.c&lang=en#line-1661)
@@ -513,7 +513,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_open`](../../docs/core_catalog/bindings/document.lm2#L70324)
+- [`document.netcdf\nc_open`](../../docs/core_catalog/bindings/document.lm2#L70324)
 
   Open an existing netCDF file.
 
@@ -544,7 +544,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
   **Call shape [`nc_open`](../../docs/core_catalog/bindings/document.lm2#L70324):**
 
   ```lm2
-  document\netcdf\netcdf\nc_open(input_path input_mode input_ncidp)
+  document.netcdf\netcdf\nc_open(input_path input_mode input_ncidp)
   ```
 
   <details>
@@ -578,7 +578,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_open_mem`](../../docs/core_catalog/bindings/document.lm2#L70427)
+- [`document.netcdf\nc_open_mem`](../../docs/core_catalog/bindings/document.lm2#L70427)
 
   Treat a memory block as a file; read-only
 
@@ -617,7 +617,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
   **Call shape [`nc_open_mem`](../../docs/core_catalog/bindings/document.lm2#L70427):**
 
   ```lm2
-  document\netcdf\netcdf\nc_open_mem(input_path input_mode input_size input_memory input_ncidp)
+  document.netcdf\netcdf\nc_open_mem(input_path input_mode input_size input_memory input_ncidp)
   ```
 
   **C implementation:** [dfile.c:806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-806)
@@ -630,14 +630,14 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncabort`](../../docs/core_catalog/bindings/document.lm2#L69799)
+- [`document.netcdf\ncabort`](../../docs/core_catalog/bindings/document.lm2#L69799)
 
   **Result:** 0 for success, -1 for failure.
 
   **Call shape [`ncabort`](../../docs/core_catalog/bindings/document.lm2#L69799):**
 
   ```lm2
-  document\netcdf\netcdf\ncabort(input_ncid)
+  document.netcdf\netcdf\ncabort(input_ncid)
   ```
 
   <a id="worked-capi_b335966267a3c2e3"></a>
@@ -646,7 +646,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
   Check whether `ncabort` succeeded.
 
   ```lm2
-  int: status := document\netcdf\netcdf\ncabort(ncid), succeeded := status = 0
+  int: status := document.netcdf\netcdf\ncabort(ncid), succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -661,14 +661,14 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncclose`](../../docs/core_catalog/bindings/document.lm2#L69805)
+- [`document.netcdf\ncclose`](../../docs/core_catalog/bindings/document.lm2#L69805)
 
   **Result:** 0 for success, -1 for failure.
 
   **Call shape [`ncclose`](../../docs/core_catalog/bindings/document.lm2#L69805):**
 
   ```lm2
-  document\netcdf\netcdf\ncclose(input_ncid)
+  document.netcdf\netcdf\ncclose(input_ncid)
   ```
 
   **C implementation:** [dv2i.c:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-606)
@@ -681,14 +681,14 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nccreate`](../../docs/core_catalog/bindings/document.lm2#L70071)
+- [`document.netcdf\nccreate`](../../docs/core_catalog/bindings/document.lm2#L70071)
 
   **Result:** the ncid of the created file.
 
   **Call shape [`nccreate`](../../docs/core_catalog/bindings/document.lm2#L70071):**
 
   ```lm2
-  document\netcdf\netcdf\nccreate(input_path input_cmode)
+  document.netcdf\netcdf\nccreate(input_path input_cmode)
   ```
 
   **C implementation:** [dv2i.c:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-511)
@@ -701,14 +701,14 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncopen`](../../docs/core_catalog/bindings/document.lm2#L70083)
+- [`document.netcdf\ncopen`](../../docs/core_catalog/bindings/document.lm2#L70083)
 
   **Result:** the ncid of the created file.
 
   **Call shape [`ncopen`](../../docs/core_catalog/bindings/document.lm2#L70083):**
 
   ```lm2
-  document\netcdf\netcdf\ncopen(input_path input_mode)
+  document.netcdf\netcdf\ncopen(input_path input_mode)
   ```
 
   **C implementation:** [dv2i.c:536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-536)
@@ -728,7 +728,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 | `ncid` | A file/group ID and, for data operations, a variable ID. In/out suffixes distinguish copy source and destination. |
 | `fillmode`, `old_modep`, `h_minfree`, `v_align`, `v_minfree`, `r_align` | Fill mode and its previous value; enddef settings reserve header/data space and align variable/record placement. |
 
-- [`document\netcdf\NC_RO__enddef`](../../docs/core_catalog/bindings/document.lm2#L77134)
+- [`document.netcdf\NC_RO__enddef`](../../docs/core_catalog/bindings/document.lm2#L77134)
 
   Not allowed for read-only access.
 
@@ -737,7 +737,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
   **Call shape [`NC_RO__enddef`](../../docs/core_catalog/bindings/document.lm2#L77134):**
 
   ```lm2
-  document\netcdf\netcdf\NC_RO__enddef(input_ncid input_h_minfree input_v_align input_v_minfree input_r_align)
+  document.netcdf\netcdf\NC_RO__enddef(input_ncid input_h_minfree input_v_align input_v_minfree input_r_align)
   ```
 
   **C implementation:** [dreadonly.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=en#line-217)
@@ -750,7 +750,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\NC_RO_redef`](../../docs/core_catalog/bindings/document.lm2#L69740)
+- [`document.netcdf\NC_RO_redef`](../../docs/core_catalog/bindings/document.lm2#L69740)
 
   Not allowed for read-only access.
 
@@ -759,7 +759,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
   **Call shape [`NC_RO_redef`](../../docs/core_catalog/bindings/document.lm2#L69740):**
 
   ```lm2
-  document\netcdf\netcdf\NC_RO_redef(input_ncid)
+  document.netcdf\netcdf\NC_RO_redef(input_ncid)
   ```
 
   **C implementation:** [dreadonly.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=en#line-199)
@@ -772,7 +772,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\NC_RO_set_fill`](../../docs/core_catalog/bindings/document.lm2#L75058)
+- [`document.netcdf\NC_RO_set_fill`](../../docs/core_catalog/bindings/document.lm2#L75058)
 
   Not allowed for read-only access.
 
@@ -781,7 +781,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
   **Call shape [`NC_RO_set_fill`](../../docs/core_catalog/bindings/document.lm2#L75058):**
 
   ```lm2
-  document\netcdf\netcdf\NC_RO_set_fill(input_ncid input_fillmode input_old_modep)
+  document.netcdf\netcdf\NC_RO_set_fill(input_ncid input_fillmode input_old_modep)
   ```
 
   **C implementation:** [dreadonly.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=en#line-185)
@@ -794,7 +794,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\NC_RO_sync`](../../docs/core_catalog/bindings/document.lm2#L69747)
+- [`document.netcdf\NC_RO_sync`](../../docs/core_catalog/bindings/document.lm2#L69747)
 
   Not allowed for read-only access.
 
@@ -803,7 +803,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
   **Call shape [`NC_RO_sync`](../../docs/core_catalog/bindings/document.lm2#L69747):**
 
   ```lm2
-  document\netcdf\netcdf\NC_RO_sync(input_ncid)
+  document.netcdf\netcdf\NC_RO_sync(input_ncid)
   ```
 
   <a id="worked-capi_887618405f44f786"></a>
@@ -812,7 +812,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
   Compare the result of `NC_RO_sync` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := document\netcdf\netcdf\NC_RO_sync(ncid), matches := observed = expected
+  int: observed := document.netcdf\netcdf\NC_RO_sync(ncid), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -827,7 +827,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc__enddef`](../../docs/core_catalog/bindings/document.lm2#L77146)
+- [`document.netcdf\nc__enddef`](../../docs/core_catalog/bindings/document.lm2#L77146)
 
   Is this ever used? Convert to parameter form
 
@@ -844,7 +844,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
   **Call shape [`nc__enddef`](../../docs/core_catalog/bindings/document.lm2#L77146):**
 
   ```lm2
-  document\netcdf\netcdf\nc__enddef(input_ncid input_h_minfree input_v_align input_v_minfree input_r_align)
+  document.netcdf\netcdf\nc__enddef(input_ncid input_h_minfree input_v_align input_v_minfree input_r_align)
   ```
 
   **C implementation:** [dfile.c:1148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1148)
@@ -857,7 +857,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_enddef`](../../docs/core_catalog/bindings/document.lm2#L69771)
+- [`document.netcdf\nc_enddef`](../../docs/core_catalog/bindings/document.lm2#L69771)
 
   **Result:** ::NC_NOERR no error
 
@@ -888,7 +888,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
   **Call shape [`nc_enddef`](../../docs/core_catalog/bindings/document.lm2#L69771):**
 
   ```lm2
-  document\netcdf\netcdf\nc_enddef(input_ncid)
+  document.netcdf\netcdf\nc_enddef(input_ncid)
   ```
 
   **C implementation:** [dfile.c:1057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1057)
@@ -901,7 +901,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_redef`](../../docs/core_catalog/bindings/document.lm2#L69780)
+- [`document.netcdf\nc_redef`](../../docs/core_catalog/bindings/document.lm2#L69780)
 
   **Result:** ::NC_NOERR No error.
 
@@ -937,7 +937,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
   **Call shape [`nc_redef`](../../docs/core_catalog/bindings/document.lm2#L69780):**
 
   ```lm2
-  document\netcdf\netcdf\nc_redef(input_ncid)
+  document.netcdf\netcdf\nc_redef(input_ncid)
   ```
 
   **C implementation:** [dfile.c:993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-993)
@@ -950,7 +950,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_set_fill`](../../docs/core_catalog/bindings/document.lm2#L75071)
+- [`document.netcdf\nc_set_fill`](../../docs/core_catalog/bindings/document.lm2#L75071)
 
   Set the fill mode (classic or 64-bit offset files only).
 
@@ -991,7 +991,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
   **Call shape [`nc_set_fill`](../../docs/core_catalog/bindings/document.lm2#L75071):**
 
   ```lm2
-  document\netcdf\netcdf\nc_set_fill(input_ncid input_fillmode input_old_modep)
+  document.netcdf\netcdf\nc_set_fill(input_ncid input_fillmode input_old_modep)
   ```
 
   **C implementation:** [dfile.c:1504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1504)
@@ -1004,7 +1004,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_sync`](../../docs/core_catalog/bindings/document.lm2#L69793)
+- [`document.netcdf\nc_sync`](../../docs/core_catalog/bindings/document.lm2#L69793)
 
   **Result:** ::NC_NOERR No error.
 
@@ -1013,7 +1013,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
   **Call shape [`nc_sync`](../../docs/core_catalog/bindings/document.lm2#L69793):**
 
   ```lm2
-  document\netcdf\netcdf\nc_sync(input_ncid)
+  document.netcdf\netcdf\nc_sync(input_ncid)
   ```
 
   **C implementation:** [dfile.c:1225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1225)
@@ -1026,14 +1026,14 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncendef`](../../docs/core_catalog/bindings/document.lm2#L69811)
+- [`document.netcdf\ncendef`](../../docs/core_catalog/bindings/document.lm2#L69811)
 
   **Result:** 0 for success, -1 for failure.
 
   **Call shape [`ncendef`](../../docs/core_catalog/bindings/document.lm2#L69811):**
 
   ```lm2
-  document\netcdf\netcdf\ncendef(input_ncid)
+  document.netcdf\netcdf\ncendef(input_ncid)
   ```
 
   **C implementation:** [dv2i.c:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-583)
@@ -1046,14 +1046,14 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncredef`](../../docs/core_catalog/bindings/document.lm2#L69817)
+- [`document.netcdf\ncredef`](../../docs/core_catalog/bindings/document.lm2#L69817)
 
   **Result:** 0 for success, -1 for failure.
 
   **Call shape [`ncredef`](../../docs/core_catalog/bindings/document.lm2#L69817):**
 
   ```lm2
-  document\netcdf\netcdf\ncredef(input_ncid)
+  document.netcdf\netcdf\ncredef(input_ncid)
   ```
 
   **C implementation:** [dv2i.c:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-560)
@@ -1066,14 +1066,14 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncsetfill`](../../docs/core_catalog/bindings/document.lm2#L69834)
+- [`document.netcdf\ncsetfill`](../../docs/core_catalog/bindings/document.lm2#L69834)
 
   **Result:** oldmode for success or -1 for failure.
 
   **Call shape [`ncsetfill`](../../docs/core_catalog/bindings/document.lm2#L69834):**
 
   ```lm2
-  document\netcdf\netcdf\ncsetfill(input_ncid input_fillmode)
+  document.netcdf\netcdf\ncsetfill(input_ncid input_fillmode)
   ```
 
   **C implementation:** [dv2i.c:1636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-1636)
@@ -1086,14 +1086,14 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncsync`](../../docs/core_catalog/bindings/document.lm2#L69823)
+- [`document.netcdf\ncsync`](../../docs/core_catalog/bindings/document.lm2#L69823)
 
   **Result:** 0 for success, -1 for failure.
 
   **Call shape [`ncsync`](../../docs/core_catalog/bindings/document.lm2#L69823):**
 
   ```lm2
-  document\netcdf\netcdf\ncsync(input_ncid)
+  document.netcdf\netcdf\ncsync(input_ncid)
   ```
 
   **C implementation:** [dv2i.c:677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-677)
@@ -1115,7 +1115,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 | `xtypep` | The stored/transferred value’s type. Arguments ending in p return a type ID where the method creates or queries one. |
 | `ndimsp`, `nattsp`, `nvarsp`, `formatp`, `unlimdimidp`, `modep`, `xtypep`, `dimidsp` | File/variable information outputs: dimension, variable and attribute counts, format, type and dimension list. |
 
-- [`document\netcdf\NC_NOTNC4_inq_ncid`](../../docs/core_catalog/bindings/document.lm2#L70807)
+- [`document.netcdf\NC_NOTNC4_inq_ncid`](../../docs/core_catalog/bindings/document.lm2#L70807)
 
   Not implemented for a dispatch table.
 
@@ -1124,7 +1124,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
   **Call shape [`NC_NOTNC4_inq_ncid`](../../docs/core_catalog/bindings/document.lm2#L70807):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_inq_ncid(input_arg1 input_arg2 input_arg3)
+  document.netcdf\netcdf\NC_NOTNC4_inq_ncid(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [dnotnc4.c:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-576)
@@ -1137,14 +1137,14 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\cdl_hdr_inq_format`](../../docs/core_catalog/bindings/document.lm2#L94068)
+- [`document.netcdf\cdl_hdr_inq_format`](../../docs/core_catalog/bindings/document.lm2#L94068)
 
   Returns the format ID of an opened CDL header file ID. 1: classic CDF-1 format 2: classic CDF-2 format 5: classic CDF-5 format
 
   **Call shape [`cdl_hdr_inq_format`](../../docs/core_catalog/bindings/document.lm2#L94068):**
 
   ```lm2
-  document\netcdf\pnetcdf\cdl_hdr_inq_format(input_hid input_format)
+  document.netcdf\pnetcdf\cdl_hdr_inq_format(input_hid input_format)
   ```
 
   **C implementation:** [cdl_header_parser.c:792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fcdl_header_parser.c&lang=en#line-792)
@@ -1157,14 +1157,14 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\cdl_hdr_inq_nattrs`](../../docs/core_catalog/bindings/document.lm2#L88620)
+- [`document.netcdf\cdl_hdr_inq_nattrs`](../../docs/core_catalog/bindings/document.lm2#L88620)
 
   Returns the number of attributes of a given variable, specified by its ID, 'varid'.
 
   **Call shape [`cdl_hdr_inq_nattrs`](../../docs/core_catalog/bindings/document.lm2#L88620):**
 
   ```lm2
-  document\netcdf\pnetcdf\cdl_hdr_inq_nattrs(input_hid input_varid input_nattrs)
+  document.netcdf\pnetcdf\cdl_hdr_inq_nattrs(input_hid input_varid input_nattrs)
   ```
 
   **C implementation:** [cdl_header_parser.c:861](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fcdl_header_parser.c&lang=en#line-861)
@@ -1177,14 +1177,14 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\cdl_hdr_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L94080)
+- [`document.netcdf\cdl_hdr_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L94080)
 
   Returns the number of dimensions defined in the CDL header file.
 
   **Call shape [`cdl_hdr_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L94080):**
 
   ```lm2
-  document\netcdf\pnetcdf\cdl_hdr_inq_ndims(input_hid input_ndims)
+  document.netcdf\pnetcdf\cdl_hdr_inq_ndims(input_hid input_ndims)
   ```
 
   **C implementation:** [cdl_header_parser.c:812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fcdl_header_parser.c&lang=en#line-812)
@@ -1197,14 +1197,14 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\cdl_hdr_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L94092)
+- [`document.netcdf\cdl_hdr_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L94092)
 
   Returns the number of variables defined in the CDL file, specified by its header ID, 'hid'.
 
   **Call shape [`cdl_hdr_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L94092):**
 
   ```lm2
-  document\netcdf\pnetcdf\cdl_hdr_inq_nvars(input_hid input_nvars)
+  document.netcdf\pnetcdf\cdl_hdr_inq_nvars(input_hid input_nvars)
   ```
 
   **C implementation:** [cdl_header_parser.c:936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fcdl_header_parser.c&lang=en#line-936)
@@ -1217,7 +1217,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq`](../../docs/core_catalog/bindings/document.lm2#L76925)
+- [`document.netcdf\nc_inq`](../../docs/core_catalog/bindings/document.lm2#L76925)
 
   **Result:** ::NC_NOERR No error.
 
@@ -1245,7 +1245,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
   **Call shape [`nc_inq`](../../docs/core_catalog/bindings/document.lm2#L76925):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq(input_ncid input_ndimsp input_nvarsp input_nattsp input_unlimdimidp)
+  document.netcdf\netcdf\nc_inq(input_ncid input_ndimsp input_nvarsp input_nattsp input_unlimdimidp)
   ```
 
   **C implementation:** [dfile.c:1665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1665)
@@ -1258,7 +1258,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_format`](../../docs/core_catalog/bindings/document.lm2#L76675)
+- [`document.netcdf\nc_inq_format`](../../docs/core_catalog/bindings/document.lm2#L76675)
 
   Added in 3.6.1 to return format of netCDF file.
 
@@ -1268,7 +1268,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
   **Call shape [`nc_inq_format`](../../docs/core_catalog/bindings/document.lm2#L76675):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_format(input_ncid input_formatp)
+  document.netcdf\netcdf\nc_inq_format(input_ncid input_formatp)
   ```
 
   **C implementation:** [dfile.c:1577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1577)
@@ -1281,7 +1281,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_format_extended`](../../docs/core_catalog/bindings/document.lm2#L76805)
+- [`document.netcdf\nc_inq_format_extended`](../../docs/core_catalog/bindings/document.lm2#L76805)
 
   Added in 4.3.1 to return additional format info
 
@@ -1292,7 +1292,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
   **Call shape [`nc_inq_format_extended`](../../docs/core_catalog/bindings/document.lm2#L76805):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_format_extended(input_ncid input_formatp input_modep)
+  document.netcdf\netcdf\nc_inq_format_extended(input_ncid input_formatp input_modep)
   ```
 
   **C implementation:** [dfile.c:1612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1612)
@@ -1305,7 +1305,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_libvers`](../../docs/core_catalog/bindings/document.lm2#L77520)
+- [`document.netcdf\nc_inq_libvers`](../../docs/core_catalog/bindings/document.lm2#L77520)
 
   Return the library version.
 
@@ -1315,7 +1315,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
   **Call shape [`nc_inq_libvers`](../../docs/core_catalog/bindings/document.lm2#L77520):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_libvers()
+  document.netcdf\netcdf\nc_inq_libvers()
   ```
 
   <a id="worked-capi_9a20060c44cb1494"></a>
@@ -1324,7 +1324,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
   Save the address returned by `nc_inq_libvers` and check it before accessing the data.
 
   ```lm2
-  const: address :@char document\netcdf\netcdf\nc_inq_libvers()
+  const: address :@char document.netcdf\netcdf\nc_inq_libvers()
   hasAddress :int (address != 0)
   ```
 
@@ -1340,7 +1340,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_natts`](../../docs/core_catalog/bindings/document.lm2#L76689)
+- [`document.netcdf\nc_inq_natts`](../../docs/core_catalog/bindings/document.lm2#L76689)
 
   nc_inq_natts_example Example
 
@@ -1369,7 +1369,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
   **Call shape [`nc_inq_natts`](../../docs/core_catalog/bindings/document.lm2#L76689):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_natts(input_ncid input_nattsp)
+  document.netcdf\netcdf\nc_inq_natts(input_ncid input_nattsp)
   ```
 
   <details>
@@ -1389,7 +1389,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_ncid`](../../docs/core_catalog/bindings/document.lm2#L70855)
+- [`document.netcdf\nc_inq_ncid`](../../docs/core_catalog/bindings/document.lm2#L70855)
 
   Given an ncid and group name (NULL gets root group), return locid.
 
@@ -1401,7 +1401,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
   **Call shape [`nc_inq_ncid`](../../docs/core_catalog/bindings/document.lm2#L70855):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_ncid(input_ncid input_name input_grp_ncid)
+  document.netcdf\netcdf\nc_inq_ncid(input_ncid input_name input_grp_ncid)
   ```
 
   **C implementation:** [dgroup.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-58)
@@ -1414,7 +1414,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L76703)
+- [`document.netcdf\nc_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L76703)
 
   Find the number of dimensions.
 
@@ -1424,7 +1424,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
   **Call shape [`nc_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L76703):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_ndims(input_ncid input_ndimsp)
+  document.netcdf\netcdf\nc_inq_ndims(input_ncid input_ndimsp)
   ```
 
   <details>
@@ -1449,7 +1449,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L76716)
+- [`document.netcdf\nc_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L76716)
 
   Learn the number of variables in a file or group.
 
@@ -1459,7 +1459,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
   **Call shape [`nc_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L76716):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_nvars(input_ncid input_nvarsp)
+  document.netcdf\netcdf\nc_inq_nvars(input_ncid input_nvarsp)
   ```
 
   **C implementation:** [dfile.c:1684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1684)
@@ -1472,7 +1472,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_user_format`](../../docs/core_catalog/bindings/document.lm2#L76975)
+- [`document.netcdf\nc_inq_user_format`](../../docs/core_catalog/bindings/document.lm2#L76975)
 
   Inquire about user-defined format.
 
@@ -1482,7 +1482,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
   **Call shape [`nc_inq_user_format`](../../docs/core_catalog/bindings/document.lm2#L76975):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_user_format(input_mode_flag input_dispatch_table input_magic_number)
+  document.netcdf\netcdf\nc_inq_user_format(input_mode_flag input_dispatch_table input_magic_number)
   ```
 
   **C implementation:** [dfile.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-216)
@@ -1495,14 +1495,14 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncinquire`](../../docs/core_catalog/bindings/document.lm2#L76941)
+- [`document.netcdf\ncinquire`](../../docs/core_catalog/bindings/document.lm2#L76941)
 
   **Result:** 0 for success, -1 for failure.
 
   **Call shape [`ncinquire`](../../docs/core_catalog/bindings/document.lm2#L76941):**
 
   ```lm2
-  document\netcdf\netcdf\ncinquire(input_ncid input_ndimsp input_nvarsp input_nattsp input_unlimdimp)
+  document.netcdf\netcdf\ncinquire(input_ncid input_ndimsp input_nvarsp input_nattsp input_unlimdimp)
   ```
 
   **C implementation:** [dv2i.c:635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-635)
@@ -1515,14 +1515,14 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncrecinq`](../../docs/core_catalog/bindings/document.lm2#L76957)
+- [`document.netcdf\ncrecinq`](../../docs/core_catalog/bindings/document.lm2#L76957)
 
   **Result:** oldmode for success or -1 for failure.
 
   **Call shape [`ncrecinq`](../../docs/core_catalog/bindings/document.lm2#L76957):**
 
   ```lm2
-  document\netcdf\netcdf\ncrecinq(input_ncid input_nrecvarsp input_recvaridsp input_recsizesp)
+  document.netcdf\netcdf\ncrecinq(input_ncid input_nrecvarsp input_recvaridsp input_recsizesp)
   ```
 
   **C implementation:** [dv2i.c:1666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-1666)
@@ -1535,14 +1535,14 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncvarinq`](../../docs/core_catalog/bindings/document.lm2#L74993)
+- [`document.netcdf\ncvarinq`](../../docs/core_catalog/bindings/document.lm2#L74993)
 
   **Result:** varid or -1 for failure.
 
   **Call shape [`ncvarinq`](../../docs/core_catalog/bindings/document.lm2#L74993):**
 
   ```lm2
-  document\netcdf\netcdf\ncvarinq(input_ncid input_varid input_name input_xtypep input_ndimsp input_dimidsp input_nattsp)
+  document.netcdf\netcdf\ncvarinq(input_ncid input_varid input_name input_xtypep input_ndimsp input_dimidsp input_nattsp)
   ```
 
   **C implementation:** [dv2i.c:920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-920)
@@ -1562,7 +1562,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 | `key` | An object/attribute name or file path. For inq operations, a name is either a lookup key or a returned value as defined by the method signature. |
 | `key`, `value`, `new_level`, `ncerr`, `format`, `old_formatp`, `mode_flag`, `dispatch_table` | A runtime setting, log level or error code; user-format registration supplies mode, dispatch table and identifying initial bytes. |
 
-- [`document\netcdf\nc_def_user_format`](../../docs/core_catalog/bindings/document.lm2#L76575)
+- [`document.netcdf\nc_def_user_format`](../../docs/core_catalog/bindings/document.lm2#L76575)
 
   Add handling of user-defined format.
 
@@ -1572,7 +1572,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
   **Call shape [`nc_def_user_format`](../../docs/core_catalog/bindings/document.lm2#L76575):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_user_format(input_mode_flag input_dispatch_table input_magic_number)
+  document.netcdf\netcdf\nc_def_user_format(input_mode_flag input_dispatch_table input_magic_number)
   ```
 
   <details>
@@ -1606,7 +1606,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_finalize`](../../docs/core_catalog/bindings/document.lm2#L77531)
+- [`document.netcdf\nc_finalize`](../../docs/core_catalog/bindings/document.lm2#L77531)
 
   This function may be called to force the library to cleanup global memory so that memory checkers will not report errors. It is not required, however.
 
@@ -1616,7 +1616,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
   **Call shape [`nc_finalize`](../../docs/core_catalog/bindings/document.lm2#L77531):**
 
   ```lm2
-  document\netcdf\netcdf\nc_finalize()
+  document.netcdf\netcdf\nc_finalize()
   ```
 
   <details>
@@ -1649,14 +1649,14 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_initialize`](../../docs/core_catalog/bindings/document.lm2#L77537)
+- [`document.netcdf\nc_initialize`](../../docs/core_catalog/bindings/document.lm2#L77537)
 
   This function may be called to force the library to initialize itself. It is not required, however.
 
   **Call shape [`nc_initialize`](../../docs/core_catalog/bindings/document.lm2#L77537):**
 
   ```lm2
-  document\netcdf\netcdf\nc_initialize()
+  document.netcdf\netcdf\nc_initialize()
   ```
 
   **C implementation:** [nc_initialize.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Fliblib%2Fnc_initialize.c&lang=en#line-102)
@@ -1669,7 +1669,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_rc_get`](../../docs/core_catalog/bindings/document.lm2#L69633)
+- [`document.netcdf\nc_rc_get`](../../docs/core_catalog/bindings/document.lm2#L69633)
 
   Get the value corresponding to key | return NULL; caller frees result
 
@@ -1679,7 +1679,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
   **Call shape [`nc_rc_get`](../../docs/core_catalog/bindings/document.lm2#L69633):**
 
   ```lm2
-  document\netcdf\netcdf\nc_rc_get(input_key)
+  document.netcdf\netcdf\nc_rc_get(input_key)
   ```
 
   <a id="worked-capi_d543c83e660c4612"></a>
@@ -1688,7 +1688,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
   Save the address returned by `nc_rc_get` and check it before accessing the data.
 
   ```lm2
-  address :@char document\netcdf\netcdf\nc_rc_get(key)
+  address :@char document.netcdf\netcdf\nc_rc_get(key)
   hasAddress :int (address != 0)
   ```
 
@@ -1715,7 +1715,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_rc_set`](../../docs/core_catalog/bindings/document.lm2#L69645)
+- [`document.netcdf\nc_rc_set`](../../docs/core_catalog/bindings/document.lm2#L69645)
 
   Set/overwrite the value corresponding to key
 
@@ -1725,7 +1725,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
   **Call shape [`nc_rc_set`](../../docs/core_catalog/bindings/document.lm2#L69645):**
 
   ```lm2
-  document\netcdf\netcdf\nc_rc_set(input_key input_value)
+  document.netcdf\netcdf\nc_rc_set(input_key input_value)
   ```
 
   <details>
@@ -1746,14 +1746,14 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_set_default_format`](../../docs/core_catalog/bindings/document.lm2#L76661)
+- [`document.netcdf\nc_set_default_format`](../../docs/core_catalog/bindings/document.lm2#L76661)
 
   Set the default nc_create format to NC_FORMAT_CLASSIC, NC_FORMAT_64BIT, NC_FORMAT_CDF5, NC_FORMAT_NETCDF4, or NC_FORMAT_NETCDF4_CLASSIC
 
   **Call shape [`nc_set_default_format`](../../docs/core_catalog/bindings/document.lm2#L76661):**
 
   ```lm2
-  document\netcdf\netcdf\nc_set_default_format(input_format input_old_formatp)
+  document.netcdf\netcdf\nc_set_default_format(input_format input_old_formatp)
   ```
 
   **C implementation — source variants:** [nc.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fnc.c&lang=en#line-120) · [nc3internal.c:1124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibsrc%2Fnc3internal.c&lang=en#line-1124)
@@ -1766,7 +1766,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_set_log_level`](../../docs/core_catalog/bindings/document.lm2#L70016)
+- [`document.netcdf\nc_set_log_level`](../../docs/core_catalog/bindings/document.lm2#L70016)
 
   Set the log level. 0 shows only errors, 1 only major messages, etc., to 5, which shows way too much information.
 
@@ -1775,7 +1775,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
   **Call shape [`nc_set_log_level`](../../docs/core_catalog/bindings/document.lm2#L70016):**
 
   ```lm2
-  document\netcdf\netcdf\nc_set_log_level(input_new_level)
+  document.netcdf\netcdf\nc_set_log_level(input_new_level)
   ```
 
   <details>
@@ -1800,7 +1800,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_strerror`](../../docs/core_catalog/bindings/document.lm2#L69729)
+- [`document.netcdf\nc_strerror`](../../docs/core_catalog/bindings/document.lm2#L69729)
 
   Given an error number, return an error message.
 
@@ -1826,7 +1826,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
   **Call shape [`nc_strerror`](../../docs/core_catalog/bindings/document.lm2#L69729):**
 
   ```lm2
-  document\netcdf\netcdf\nc_strerror(input_ncerr)
+  document.netcdf\netcdf\nc_strerror(input_ncerr)
   ```
 
   <details>
@@ -1849,12 +1849,12 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\util_initialize`](../../docs/core_catalog/bindings/document.lm2#L77568)
+- [`document.netcdf\util_initialize`](../../docs/core_catalog/bindings/document.lm2#L77568)
 
   **Call shape [`util_initialize`](../../docs/core_catalog/bindings/document.lm2#L77568):**
 
   ```lm2
-  document\netcdf\netcdf\util_initialize()
+  document.netcdf\netcdf\util_initialize()
   ```
 
   **Implementation in header:** [netcdf_vutils.h:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-419) · [LMX adapter: document.lm2:77564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77564)

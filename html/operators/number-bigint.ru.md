@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `number\bigint`.
+Группа: `number.bigint`.
 
 Длинные целые и рациональные числа имеют собственное хранилище. Инициализируйте входы и назначение, выполните преобразование или арифметику, затем освободите каждый созданный объект. Размер текстового буфера определяется выбранным основанием записи.
 
@@ -41,14 +41,14 @@
 | `str`, `end`, `radix`, `limit` | Текст, позиция окончания разбора, основание записи и вместимость выходного буфера. |
 | `prec`, `round` | Число дробных знаков и режим округления при десятичном представлении. |
 
-- [`number\bigint\MP_DENOM_P`](../../docs/core_catalog/bindings/number.lm2#L1210)
+- [`number.bigint\MP_DENOM_P`](../../docs/core_catalog/bindings/number.lm2#L1210)
 
   Вернуть pointer на знаменатель.
 
   **Форма вызова [`MP_DENOM_P`](../../docs/core_catalog/bindings/number.lm2#L1210):**
 
   ```lm2
-  number\bigint\imath\MP_DENOM_P(input_Q)
+  number.bigint\imath\MP_DENOM_P(input_Q)
   ```
 
   **Реализация в заголовке:** [imrat.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=ru#line-47) · [LMX adapter: number.lm2:1204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-1204)
@@ -61,14 +61,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\MP_NUMER_P`](../../docs/core_catalog/bindings/number.lm2#L1216)
+- [`number.bigint\MP_NUMER_P`](../../docs/core_catalog/bindings/number.lm2#L1216)
 
   Вернуть pointer на числитель.
 
   **Форма вызова [`MP_NUMER_P`](../../docs/core_catalog/bindings/number.lm2#L1216):**
 
   ```lm2
-  number\bigint\imath\MP_NUMER_P(input_Q)
+  number.bigint\imath\MP_NUMER_P(input_Q)
   ```
 
   **Реализация в заголовке:** [imrat.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=ru#line-44) · [LMX adapter: number.lm2:1204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-1204)
@@ -81,14 +81,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_rat_decimal_len`](../../docs/core_catalog/bindings/number.lm2#L629)
+- [`number.bigint\mp_rat_decimal_len`](../../docs/core_catalog/bindings/number.lm2#L629)
 
   Сообщает длину в byte buffer, необходимого для преобразования `r` с помощью function `mp_rat_to_decimal()` с указанными `radix` и `prec`. Оценка размера buffer может немного превышать фактическую требуемую емкость.
 
   **Форма вызова [`mp_rat_decimal_len`](../../docs/core_catalog/bindings/number.lm2#L629):**
 
   ```lm2
-  number\bigint\imath\mp_rat_decimal_len(input_r input_radix input_prec)
+  number.bigint\imath\mp_rat_decimal_len(input_r input_radix input_prec)
   ```
 
   **Реализация C:** [imrat.c:642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-642)
@@ -101,14 +101,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_rat_decompose`](../../docs/core_catalog/bindings/number.lm2#L521)
+- [`number.bigint\mp_rat_decompose`](../../docs/core_catalog/bindings/number.lm2#L521)
 
   Устанавливает `ipart` в целую часть `r`, а `fpart` в разность `r - ipart`. Если `r < 0`, то знаки `ipart` и `fpart` также будут отрицательными, если только они не равны нулю.
 
   **Форма вызова [`mp_rat_decompose`](../../docs/core_catalog/bindings/number.lm2#L521):**
 
   ```lm2
-  number\bigint\imath\mp_rat_decompose(input_r input_ipart input_fpart)
+  number.bigint\imath\mp_rat_decompose(input_r input_ipart input_fpart)
   ```
 
   <details>
@@ -130,14 +130,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_rat_denom`](../../docs/core_catalog/bindings/number.lm2#L437)
+- [`number.bigint\mp_rat_denom`](../../docs/core_catalog/bindings/number.lm2#L437)
 
   Устанавливает `z` в копию знаменателя `r`.
 
   **Форма вызова [`mp_rat_denom`](../../docs/core_catalog/bindings/number.lm2#L437):**
 
   ```lm2
-  number\bigint\imath\mp_rat_denom(input_r input_z)
+  number.bigint\imath\mp_rat_denom(input_r input_z)
   ```
 
   **Реализация C:** [imrat.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-173)
@@ -150,14 +150,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_rat_denom_ref`](../../docs/core_catalog/bindings/number.lm2#L1336)
+- [`number.bigint\mp_rat_denom_ref`](../../docs/core_catalog/bindings/number.lm2#L1336)
 
   Возвращает pointer на знаменатель `r`.
 
   **Форма вызова [`mp_rat_denom_ref`](../../docs/core_catalog/bindings/number.lm2#L1336):**
 
   ```lm2
-  number\bigint\imath\mp_rat_denom_ref(input_r)
+  number.bigint\imath\mp_rat_denom_ref(input_r)
   ```
 
   **Реализация C:** [imrat.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-177)
@@ -170,14 +170,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_rat_numer`](../../docs/core_catalog/bindings/number.lm2#L445)
+- [`number.bigint\mp_rat_numer`](../../docs/core_catalog/bindings/number.lm2#L445)
 
   Устанавливает `z` в копию числителя `r`.
 
   **Форма вызова [`mp_rat_numer`](../../docs/core_catalog/bindings/number.lm2#L445):**
 
   ```lm2
-  number\bigint\imath\mp_rat_numer(input_r input_z)
+  number.bigint\imath\mp_rat_numer(input_r input_z)
   ```
 
   **Реализация C:** [imrat.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-167)
@@ -190,14 +190,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_rat_numer_ref`](../../docs/core_catalog/bindings/number.lm2#L1342)
+- [`number.bigint\mp_rat_numer_ref`](../../docs/core_catalog/bindings/number.lm2#L1342)
 
   Возвращает pointer на числитель `r`.
 
   **Форма вызова [`mp_rat_numer_ref`](../../docs/core_catalog/bindings/number.lm2#L1342):**
 
   ```lm2
-  number\bigint\imath\mp_rat_numer_ref(input_r)
+  number.bigint\imath\mp_rat_numer_ref(input_r)
   ```
 
   <a id="worked-capi_34578fcb3935d52c"></a>
@@ -207,10 +207,10 @@
 
   ```lm2
   ReadMpRatNumerRef:
-      r :number\bigint\imath\mp_rat
-      return: number\bigint\imath\mp_int
+      r :number.bigint\imath\mp_rat
+      return: number.bigint\imath\mp_int
       run:
-          return: number\bigint\imath\mp_rat_numer_ref(r)
+          return: number.bigint\imath\mp_rat_numer_ref(r)
   ```
 
   При вызове `run` получим значение типа `mp_int`. Его можно передать следующему методу с таким же типом входа.
@@ -225,14 +225,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_rat_read_cdecimal`](../../docs/core_catalog/bindings/number.lm2#L579)
+- [`number.bigint\mp_rat_read_cdecimal`](../../docs/core_catalog/bindings/number.lm2#L579)
 
   Устанавливает `r` в значение, представленное string с нулевым завершением `str` в format `"z.ffff"`, включая flag знака. Он возвращает `MP_UNDEF`, если эффективный знаменатель равен нулю. Если `end` не NULL, то `*end` устанавливается так, чтобы указывать на первый неиспользуемый символ в string после анализа.
 
   **Форма вызова [`mp_rat_read_cdecimal`](../../docs/core_catalog/bindings/number.lm2#L579):**
 
   ```lm2
-  number\bigint\imath\mp_rat_read_cdecimal(input_r input_radix input_str input_end)
+  number.bigint\imath\mp_rat_read_cdecimal(input_r input_radix input_str input_end)
   ```
 
   **Реализация C:** [imrat.c:721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-721)
@@ -245,14 +245,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_rat_read_cstring`](../../docs/core_catalog/bindings/number.lm2#L590)
+- [`number.bigint\mp_rat_read_cstring`](../../docs/core_catalog/bindings/number.lm2#L590)
 
   Устанавливает `r` в значение, представленное string с нулевым завершением `str` в format `"n/d"`, включая flag знака. Он возвращает `MP_UNDEF`, если закодированный знаменатель имеет нулевое значение. Если `end` не NULL, то `*end` устанавливается так, чтобы указывать на первый неиспользуемый символ в string после анализа.
 
   **Форма вызова [`mp_rat_read_cstring`](../../docs/core_catalog/bindings/number.lm2#L590):**
 
   ```lm2
-  number\bigint\imath\mp_rat_read_cstring(input_r input_radix input_str input_end)
+  number.bigint\imath\mp_rat_read_cstring(input_r input_radix input_str input_end)
   ```
 
   **Реализация C:** [imrat.c:659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-659)
@@ -265,14 +265,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_rat_read_decimal`](../../docs/core_catalog/bindings/number.lm2#L551)
+- [`number.bigint\mp_rat_read_decimal`](../../docs/core_catalog/bindings/number.lm2#L551)
 
   Устанавливает `r` в значение, представленное string с нулевым завершением `str` в format `"z.ffff"`, включая flag знака. Он возвращает `MP_UNDEF`, если эффективный знаменатель равен нулю.
 
   **Форма вызова [`mp_rat_read_decimal`](../../docs/core_catalog/bindings/number.lm2#L551):**
 
   ```lm2
-  number\bigint\imath\mp_rat_read_decimal(input_r input_radix input_str)
+  number.bigint\imath\mp_rat_read_decimal(input_r input_radix input_str)
   ```
 
   **Реализация C:** [imrat.c:717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-717)
@@ -285,14 +285,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_rat_read_string`](../../docs/core_catalog/bindings/number.lm2#L560)
+- [`number.bigint\mp_rat_read_string`](../../docs/core_catalog/bindings/number.lm2#L560)
 
   Устанавливает `r` в значение, представленное string с нулевым завершением `str` в format `"n/d"`, включая flag знака. Он возвращает `MP_UNDEF`, если закодированный знаменатель имеет нулевое значение.
 
   **Форма вызова [`mp_rat_read_string`](../../docs/core_catalog/bindings/number.lm2#L560):**
 
   ```lm2
-  number\bigint\imath\mp_rat_read_string(input_r input_radix input_str)
+  number.bigint\imath\mp_rat_read_string(input_r input_radix input_str)
   ```
 
   **Реализация C:** [imrat.c:655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-655)
@@ -305,14 +305,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_rat_read_ustring`](../../docs/core_catalog/bindings/number.lm2#L600)
+- [`number.bigint\mp_rat_read_ustring`](../../docs/core_catalog/bindings/number.lm2#L600)
 
   Устанавливает `r` в значение, представленное string с нулевым завершением `str`, имеющей один из следующих format, каждый из которых имеет необязательный flag ведущего знака:
 
   **Форма вызова [`mp_rat_read_ustring`](../../docs/core_catalog/bindings/number.lm2#L600):**
 
   ```lm2
-  number\bigint\imath\mp_rat_read_ustring(input_r input_radix input_str input_end)
+  number.bigint\imath\mp_rat_read_ustring(input_r input_radix input_str input_end)
   ```
 
   <details>
@@ -338,14 +338,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_rat_set`](../../docs/core_catalog/bindings/number.lm2#L462)
+- [`number.bigint\mp_rat_set`](../../docs/core_catalog/bindings/number.lm2#L462)
 
   Устанавливает значение `r` в соотношении подписанного `numer` к подписанному `denom`. Он возвращает `MP_UNDEF`, если `denom` равен нулю.
 
   **Форма вызова [`mp_rat_set`](../../docs/core_catalog/bindings/number.lm2#L462):**
 
   ```lm2
-  number\bigint\imath\mp_rat_set(input_r input_numer input_denom)
+  number.bigint\imath\mp_rat_set(input_r input_numer input_denom)
   ```
 
   <details>
@@ -367,14 +367,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_rat_set_uvalue`](../../docs/core_catalog/bindings/number.lm2#L728)
+- [`number.bigint\mp_rat_set_uvalue`](../../docs/core_catalog/bindings/number.lm2#L728)
 
   Устанавливает значение `r` как отношение unsigned `numer` к unsigned `denom`. Он возвращает `MP_UNDEF`, если `denom` равен нулю.
 
   **Форма вызова [`mp_rat_set_uvalue`](../../docs/core_catalog/bindings/number.lm2#L728):**
 
   ```lm2
-  number\bigint\imath\mp_rat_set_uvalue(input_r input_numer input_denom)
+  number.bigint\imath\mp_rat_set_uvalue(input_r input_numer input_denom)
   ```
 
   **Реализация C:** [imrat.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-139)
@@ -387,14 +387,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_rat_set_value`](../../docs/core_catalog/bindings/number.lm2#L700)
+- [`number.bigint\mp_rat_set_value`](../../docs/core_catalog/bindings/number.lm2#L700)
 
   Устанавливает значение `r` в соотношении подписанного `numer` к подписанному `denom`. Он возвращает `MP_UNDEF`, если `denom` равен нулю.
 
   **Форма вызова [`mp_rat_set_value`](../../docs/core_catalog/bindings/number.lm2#L700):**
 
   ```lm2
-  number\bigint\imath\mp_rat_set_value(input_r input_numer input_denom)
+  number.bigint\imath\mp_rat_set_value(input_r input_numer input_denom)
   ```
 
   **Реализация C:** [imrat.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-124)
@@ -407,14 +407,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_rat_string_len`](../../docs/core_catalog/bindings/number.lm2#L535)
+- [`number.bigint\mp_rat_string_len`](../../docs/core_catalog/bindings/number.lm2#L535)
 
   Сообщает минимальное количество символов, необходимое для представления `r` как string с нулевым завершением в заданном `radix`. Требуется `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
 
   **Форма вызова [`mp_rat_string_len`](../../docs/core_catalog/bindings/number.lm2#L535):**
 
   ```lm2
-  number\bigint\imath\mp_rat_string_len(input_r input_radix)
+  number.bigint\imath\mp_rat_string_len(input_r input_radix)
   ```
 
   **Реализация C:** [imrat.c:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-626)
@@ -427,14 +427,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_rat_to_decimal`](../../docs/core_catalog/bindings/number.lm2#L651)
+- [`number.bigint\mp_rat_to_decimal`](../../docs/core_catalog/bindings/number.lm2#L651)
 
   Преобразует значение `r` в string в формате десятичной точки с указанным основанием, записывая не более `limit` byte данных в заданный output buffer. Он генерирует цифры точности `prec` и требует `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
 
   **Форма вызова [`mp_rat_to_decimal`](../../docs/core_catalog/bindings/number.lm2#L651):**
 
   ```lm2
-  number\bigint\imath\mp_rat_to_decimal(input_r input_radix input_prec input_round input_str input_limit)
+  number.bigint\imath\mp_rat_to_decimal(input_r input_radix input_prec input_round input_str input_limit)
   ```
 
   <details>
@@ -469,14 +469,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_rat_to_ints`](../../docs/core_catalog/bindings/number.lm2#L743)
+- [`number.bigint\mp_rat_to_ints`](../../docs/core_catalog/bindings/number.lm2#L743)
 
   Сообщает, могут ли числитель и знаменатель `r` быть представлены в виде небольших целых чисел со знаком, и если да, то сохраняет соответствующие значения в `num` и `den`. Он возвращает `MP_RANGE`, если любой из них не может быть представлен таким образом.
 
   **Форма вызова [`mp_rat_to_ints`](../../docs/core_catalog/bindings/number.lm2#L743):**
 
   ```lm2
-  number\bigint\imath\mp_rat_to_ints(input_r input_num input_den)
+  number.bigint\imath\mp_rat_to_ints(input_r input_num input_den)
   ```
 
   **Реализация C:** [imrat.c:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-477)
@@ -489,14 +489,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_rat_to_string`](../../docs/core_catalog/bindings/number.lm2#L670)
+- [`number.bigint\mp_rat_to_string`](../../docs/core_catalog/bindings/number.lm2#L670)
 
   Преобразует `r` в string с нулевым завершением format `"n/d"` с `n` и `d` в указанном основании и записывает не более `limit` byte в заданный output buffer `str`. Выходные данные числителя включают flag знака, если `r` отрицательный. Требуется `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
 
   **Форма вызова [`mp_rat_to_string`](../../docs/core_catalog/bindings/number.lm2#L670):**
 
   ```lm2
-  number\bigint\imath\mp_rat_to_string(input_r input_radix input_str input_limit)
+  number.bigint\imath\mp_rat_to_string(input_r input_radix input_str input_limit)
   ```
 
   **Реализация C:** [imrat.c:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-488)
@@ -519,14 +519,14 @@
 | `radix`, `order`, `endian`, `nails`, `count` | Основание текста либо порядок слов/байтов, пропускаемые старшие биты слова и число слов двоичного представления. |
 | `stream` | Поток для чтения или записи текстового представления. |
 
-- [`number\bigint\mp_error_string`](../../docs/core_catalog/bindings/number.lm2#L1412)
+- [`number.bigint\mp_error_string`](../../docs/core_catalog/bindings/number.lm2#L1412)
 
   Возвращает pointer на короткую, удобочитаемую string с нулевым завершением, описывающую `res`. Возвращаемая string статически выделяется и не может быть освобождена вызывающей стороной.
 
   **Форма вызова [`mp_error_string`](../../docs/core_catalog/bindings/number.lm2#L1412):**
 
   ```lm2
-  number\bigint\imath\mp_error_string(input_res)
+  number.bigint\imath\mp_error_string(input_res)
   ```
 
   **Реализация C:** [imath.c:1630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-1630)
@@ -539,14 +539,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\error_to_string`](../../docs/core_catalog/bindings/number.lm2#L2855)
+- [`number.bigint\error_to_string`](../../docs/core_catalog/bindings/number.lm2#L2855)
 
   error code в string char*
 
   **Форма вызова [`mp_error_to_string`](../../docs/core_catalog/bindings/number.lm2#L2855):**
 
   ```lm2
-  number\bigint\libtommath\error_to_string(input_code)
+  number.bigint\libtommath\error_to_string(input_code)
   ```
 
   <details>
@@ -566,7 +566,7 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\export`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_0fc6532b84edda47)
+- [`number.bigint\export`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_0fc6532b84edda47)
 
   экспортировать двоичные данные
 
@@ -582,14 +582,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\fread`](../../docs/core_catalog/bindings/number.lm2#L2608)
+- [`number.bigint\fread`](../../docs/core_catalog/bindings/number.lm2#L2608)
 
   прочитать bigint из файлового stream в ASCII
 
   **Форма вызова [`mp_fread`](../../docs/core_catalog/bindings/number.lm2#L2608):**
 
   ```lm2
-  number\bigint\libtommath\fread(input_a input_radix input_stream)
+  number.bigint\libtommath\fread(input_a input_radix input_stream)
   ```
 
   **Реализация C:** [bn_mp_fread.c:8](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_fread.c&lang=ru#line-8)
@@ -602,14 +602,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\from_sbin`](../../docs/core_catalog/bindings/number.lm2#L2438)
+- [`number.bigint\from_sbin`](../../docs/core_catalog/bindings/number.lm2#L2438)
 
   чтение ячейки со знаком, обратный порядок byte, первый byte 0==положительный или 1==отрицательный
 
   **Форма вызова [`mp_from_sbin`](../../docs/core_catalog/bindings/number.lm2#L2438):**
 
   ```lm2
-  number\bigint\libtommath\from_sbin(input_a input_buf input_size)
+  number.bigint\libtommath\from_sbin(input_a input_buf input_size)
   ```
 
   **Реализация C:** [bn_mp_from_sbin.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_from_sbin.c&lang=ru#line-7)
@@ -622,14 +622,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\from_ubin`](../../docs/core_catalog/bindings/number.lm2#L2446)
+- [`number.bigint\from_ubin`](../../docs/core_catalog/bindings/number.lm2#L2446)
 
   читает unsigned array char, предполагает, что старший бит сохраняется первым [с прямым порядком байтов]
 
   **Форма вызова [`mp_from_ubin`](../../docs/core_catalog/bindings/number.lm2#L2446):**
 
   ```lm2
-  number\bigint\libtommath\from_ubin(input_a input_buf input_size)
+  number.bigint\libtommath\from_ubin(input_a input_buf input_size)
   ```
 
   **Реализация C:** [bn_mp_from_ubin.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_from_ubin.c&lang=ru#line-7)
@@ -642,12 +642,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\fwrite`](../../docs/core_catalog/bindings/number.lm2#L1786)
+- [`number.bigint\fwrite`](../../docs/core_catalog/bindings/number.lm2#L1786)
 
   **Форма вызова [`mp_fwrite`](../../docs/core_catalog/bindings/number.lm2#L1786):**
 
   ```lm2
-  number\bigint\libtommath\fwrite(input_a input_radix input_stream)
+  number.bigint\libtommath\fwrite(input_a input_radix input_stream)
   ```
 
   **Реализация C:** [bn_mp_fwrite.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_fwrite.c&lang=ru#line-7)
@@ -660,7 +660,7 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\get_bit`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_32cab9aadde67e17)
+- [`number.bigint\get_bit`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_32cab9aadde67e17)
 
   Проверяет bit в позиции b и возвращает MP_YES, если bit равен 1, MP_NO , если это 0, и MP_VAL в случае ошибки.
 
@@ -676,14 +676,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\get_double`](../../docs/core_catalog/bindings/number.lm2#L2877)
+- [`number.bigint\get_double`](../../docs/core_catalog/bindings/number.lm2#L2877)
 
   получить и установить дубли
 
   **Форма вызова [`mp_get_double`](../../docs/core_catalog/bindings/number.lm2#L2877):**
 
   ```lm2
-  number\bigint\libtommath\get_double(input_a)
+  number.bigint\libtommath\get_double(input_a)
   ```
 
   **Реализация C:** [bn_mp_get_double.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_get_double.c&lang=ru#line-6)
@@ -696,14 +696,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\get_i32`](../../docs/core_catalog/bindings/number.lm2#L2903)
+- [`number.bigint\get_i32`](../../docs/core_catalog/bindings/number.lm2#L2903)
 
   получить integer, установить integer и инициализировать integer (int32_t)
 
   **Форма вызова [`mp_get_i32`](../../docs/core_catalog/bindings/number.lm2#L2903):**
 
   ```lm2
-  number\bigint\libtommath\get_i32(input_a)
+  number.bigint\libtommath\get_i32(input_a)
   ```
 
   **Реализация через макрос:** [bn_mp_get_i32.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_get_i32.c&lang=ru#line-6) · [тело макроса: tommath_private.h:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=ru#line-302) · [LMX adapter: number.lm2:2897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-2897)
@@ -716,14 +716,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\get_i64`](../../docs/core_catalog/bindings/number.lm2#L2913)
+- [`number.bigint\get_i64`](../../docs/core_catalog/bindings/number.lm2#L2913)
 
   получить integer, установить integer и инициализировать integer (int64_t)
 
   **Форма вызова [`mp_get_i64`](../../docs/core_catalog/bindings/number.lm2#L2913):**
 
   ```lm2
-  number\bigint\libtommath\get_i64(input_a)
+  number.bigint\libtommath\get_i64(input_a)
   ```
 
   **Реализация через макрос:** [bn_mp_get_i64.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_get_i64.c&lang=ru#line-6) · [тело макроса: tommath_private.h:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=ru#line-302) · [LMX adapter: number.lm2:2907](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-2907)
@@ -736,7 +736,7 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\get_int`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_08da9e5ced56110e)
+- [`number.bigint\get_int`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_08da9e5ced56110e)
 
   получить integer, установить integer и инициализировать integer (устарело)
 
@@ -752,14 +752,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\get_l`](../../docs/core_catalog/bindings/number.lm2#L2923)
+- [`number.bigint\get_l`](../../docs/core_catalog/bindings/number.lm2#L2923)
 
   получить integer, установить integer (длинное)
 
   **Форма вызова [`mp_get_l`](../../docs/core_catalog/bindings/number.lm2#L2923):**
 
   ```lm2
-  number\bigint\libtommath\get_l(input_a)
+  number.bigint\libtommath\get_l(input_a)
   ```
 
   **Реализация через макрос:** [bn_mp_get_l.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_get_l.c&lang=ru#line-6) · [тело макроса: tommath_private.h:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=ru#line-302) · [LMX adapter: number.lm2:2917](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-2917)
@@ -772,7 +772,7 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\get_ll`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_98c2e1e97bce49da)
+- [`number.bigint\get_ll`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_98c2e1e97bce49da)
 
   получить integer, установить integer (длинное длинное)
 
@@ -788,7 +788,7 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\get_long`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_e22a4119a07b9d1e)
+- [`number.bigint\get_long`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_e22a4119a07b9d1e)
 
   **Форма вызова `mp_get_long`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -802,7 +802,7 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\get_long_long`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_d8e24dc8034caa63)
+- [`number.bigint\get_long_long`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_d8e24dc8034caa63)
 
   **Форма вызова `mp_get_long_long`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -816,14 +816,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\get_mag_u32`](../../docs/core_catalog/bindings/number.lm2#L2982)
+- [`number.bigint\get_mag_u32`](../../docs/core_catalog/bindings/number.lm2#L2982)
 
   получить величину
 
   **Форма вызова [`mp_get_mag_u32`](../../docs/core_catalog/bindings/number.lm2#L2982):**
 
   ```lm2
-  number\bigint\libtommath\get_mag_u32(input_a)
+  number.bigint\libtommath\get_mag_u32(input_a)
   ```
 
   **Реализация через макрос:** [bn_mp_get_mag_u32.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_get_mag_u32.c&lang=ru#line-6) · [тело макроса: tommath_private.h:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=ru#line-289) · [LMX adapter: number.lm2:2976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-2976)
@@ -836,12 +836,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\get_mag_u64`](../../docs/core_catalog/bindings/number.lm2#L2991)
+- [`number.bigint\get_mag_u64`](../../docs/core_catalog/bindings/number.lm2#L2991)
 
   **Форма вызова [`mp_get_mag_u64`](../../docs/core_catalog/bindings/number.lm2#L2991):**
 
   ```lm2
-  number\bigint\libtommath\get_mag_u64(input_a)
+  number.bigint\libtommath\get_mag_u64(input_a)
   ```
 
   **Реализация через макрос:** [bn_mp_get_mag_u64.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_get_mag_u64.c&lang=ru#line-6) · [тело макроса: tommath_private.h:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=ru#line-289) · [LMX adapter: number.lm2:2986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-2986)
@@ -854,12 +854,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\get_mag_ul`](../../docs/core_catalog/bindings/number.lm2#L3000)
+- [`number.bigint\get_mag_ul`](../../docs/core_catalog/bindings/number.lm2#L3000)
 
   **Форма вызова [`mp_get_mag_ul`](../../docs/core_catalog/bindings/number.lm2#L3000):**
 
   ```lm2
-  number\bigint\libtommath\get_mag_ul(input_a)
+  number.bigint\libtommath\get_mag_ul(input_a)
   ```
 
   **Реализация через макрос:** [bn_mp_get_mag_ul.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_get_mag_ul.c&lang=ru#line-6) · [тело макроса: tommath_private.h:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=ru#line-289) · [LMX adapter: number.lm2:2995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-2995)
@@ -872,7 +872,7 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\get_mag_ull`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_80db944468b6045c)
+- [`number.bigint\get_mag_ull`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_80db944468b6045c)
 
   **Форма вызова `mp_get_mag_ull`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -886,7 +886,7 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\import`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_c6f34384de7490a4)
+- [`number.bigint\import`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_c6f34384de7490a4)
 
   импортировать двоичные данные
 
@@ -902,14 +902,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_binary_len`](../../docs/core_catalog/bindings/number.lm2#L1142)
+- [`number.bigint\mp_int_binary_len`](../../docs/core_catalog/bindings/number.lm2#L1142)
 
   Возвращает количество byte, представляющих `z` в дополнительном двоичном файле 2.
 
   **Форма вызова [`mp_int_binary_len`](../../docs/core_catalog/bindings/number.lm2#L1142):**
 
   ```lm2
-  number\bigint\imath\mp_int_binary_len(input_z)
+  number.bigint\imath\mp_int_binary_len(input_z)
   ```
 
   <a id="worked-capi_4d775b35e5bd191f"></a>
@@ -919,10 +919,10 @@
 
   ```lm2
   ReadMpIntBinaryLen:
-      z :number\bigint\imath\mp_int
-      return: number\bigint\imath\mp_size
+      z :number.bigint\imath\mp_int
+      return: number.bigint\imath\mp_size
       run:
-          return: number\bigint\imath\mp_int_binary_len(z)
+          return: number.bigint\imath\mp_int_binary_len(z)
   ```
 
   При вызове `run` получим значение типа `mp_size`. Его можно передать следующему методу с таким же типом входа.
@@ -937,14 +937,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_read_binary`](../../docs/core_catalog/bindings/number.lm2#L384)
+- [`number.bigint\mp_int_read_binary`](../../docs/core_catalog/bindings/number.lm2#L384)
 
   Считывает двоичное значение, дополняющее 2, из `buf` в `z`, где `len` — длина buffer. Содержимое `buf` может быть перезаписано во время обработки, однако оно будет восстановлено при возврате function.
 
   **Форма вызова [`mp_int_read_binary`](../../docs/core_catalog/bindings/number.lm2#L384):**
 
   ```lm2
-  number\bigint\imath\mp_int_read_binary(input_z input_buf input_len)
+  number.bigint\imath\mp_int_read_binary(input_z input_buf input_len)
   ```
 
   **Реализация C:** [imath.c:1555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-1555)
@@ -957,14 +957,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_read_cstring`](../../docs/core_catalog/bindings/number.lm2#L79)
+- [`number.bigint\mp_int_read_cstring`](../../docs/core_catalog/bindings/number.lm2#L79)
 
   Считывает string цифр ASCII в указанном `radix` из `str` с нулевым завершением, предоставленного в `z`. Для значений `radix > 10` принимаются буквы `A`..`Z`  или `a`..`z` a. Буквы интерпретируются без учета регистра.
 
   **Форма вызова [`mp_int_read_cstring`](../../docs/core_catalog/bindings/number.lm2#L79):**
 
   ```lm2
-  number\bigint\imath\mp_int_read_cstring(input_z input_radix input_str input_end)
+  number.bigint\imath\mp_int_read_cstring(input_z input_radix input_str input_end)
   ```
 
   <details>
@@ -988,14 +988,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_read_string`](../../docs/core_catalog/bindings/number.lm2#L59)
+- [`number.bigint\mp_int_read_string`](../../docs/core_catalog/bindings/number.lm2#L59)
 
   Считывает string цифр ASCII в указанном `radix` из `str` с нулевым завершением, предоставленного в `z`. Для значений `radix > 10` принимаются буквы `A`..`Z`  или `a`..`z` a. Буквы интерпретируются без учета регистра.
 
   **Форма вызова [`mp_int_read_string`](../../docs/core_catalog/bindings/number.lm2#L59):**
 
   ```lm2
-  number\bigint\imath\mp_int_read_string(input_z input_radix input_str)
+  number.bigint\imath\mp_int_read_string(input_z input_radix input_str)
   ```
 
   <details>
@@ -1021,14 +1021,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_read_unsigned`](../../docs/core_catalog/bindings/number.lm2#L394)
+- [`number.bigint\mp_int_read_unsigned`](../../docs/core_catalog/bindings/number.lm2#L394)
 
   Считывает unsigned двоичное значение из `buf` в `z`, где `len` — длина buffer. Содержимое `buf` не изменяется во время обработки.
 
   **Форма вызова [`mp_int_read_unsigned`](../../docs/core_catalog/bindings/number.lm2#L394):**
 
   ```lm2
-  number\bigint\imath\mp_int_read_unsigned(input_z input_buf input_len)
+  number.bigint\imath\mp_int_read_unsigned(input_z input_buf input_len)
   ```
 
   **Реализация C:** [imath.c:1606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-1606)
@@ -1041,14 +1041,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_set_uvalue`](../../docs/core_catalog/bindings/number.lm2#L337)
+- [`number.bigint\mp_int_set_uvalue`](../../docs/core_catalog/bindings/number.lm2#L337)
 
   Устанавливает `z` в значение указанного unsigned `value`.
 
   **Форма вызова [`mp_int_set_uvalue`](../../docs/core_catalog/bindings/number.lm2#L337):**
 
   ```lm2
-  number\bigint\imath\mp_int_set_uvalue(input_z input_uvalue)
+  number.bigint\imath\mp_int_set_uvalue(input_z input_uvalue)
   ```
 
   **Реализация C:** [imath.c:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-411)
@@ -1061,14 +1061,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_set_value`](../../docs/core_catalog/bindings/number.lm2#L133)
+- [`number.bigint\mp_int_set_value`](../../docs/core_catalog/bindings/number.lm2#L133)
 
   Устанавливает `z` в значение указанного `value` со знаком.
 
   **Форма вызова [`mp_int_set_value`](../../docs/core_catalog/bindings/number.lm2#L133):**
 
   ```lm2
-  number\bigint\imath\mp_int_set_value(input_z input_value)
+  number.bigint\imath\mp_int_set_value(input_z input_value)
   ```
 
   **Реализация C:** [imath.c:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-403)
@@ -1081,14 +1081,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_string_len`](../../docs/core_catalog/bindings/number.lm2#L41)
+- [`number.bigint\mp_int_string_len`](../../docs/core_catalog/bindings/number.lm2#L41)
 
   Сообщает минимальное количество символов, необходимое для представления `z` как string с нулевым завершением в заданном `radix`. Требуется `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
 
   **Форма вызова [`mp_int_string_len`](../../docs/core_catalog/bindings/number.lm2#L41):**
 
   ```lm2
-  number\bigint\imath\mp_int_string_len(input_z input_radix)
+  number.bigint\imath\mp_int_string_len(input_z input_radix)
   ```
 
   **Реализация C:** [imath.c:1454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-1454)
@@ -1101,14 +1101,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_to_binary`](../../docs/core_catalog/bindings/number.lm2#L411)
+- [`number.bigint\mp_int_to_binary`](../../docs/core_catalog/bindings/number.lm2#L411)
 
   Преобразует `z` в дополнительный двоичный файл 2, записывая не более byte `limit` в заданный `buf`. Возвращает `MP_TRUNC`, если предел buffer слишком мал, чтобы вместить все значение. Если это произойдет, содержимое buf будет фактически мусором, поскольку function использует buffer как scratch space.
 
   **Форма вызова [`mp_int_to_binary`](../../docs/core_catalog/bindings/number.lm2#L411):**
 
   ```lm2
-  number\bigint\imath\mp_int_to_binary(input_z input_buf input_limit)
+  number.bigint\imath\mp_int_to_binary(input_z input_buf input_limit)
   ```
 
   <details>
@@ -1130,14 +1130,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_to_int`](../../docs/core_catalog/bindings/number.lm2#L352)
+- [`number.bigint\mp_int_to_int`](../../docs/core_catalog/bindings/number.lm2#L352)
 
   Возвращает `MP_OK`, если `z` можно представить как `mp_small`, иначе `MP_RANGE`. Если `out` не равен NULL, `*out` , то для `MP_OK` устанавливается значение `z`.
 
   **Форма вызова [`mp_int_to_int`](../../docs/core_catalog/bindings/number.lm2#L352):**
 
   ```lm2
-  number\bigint\imath\mp_int_to_int(input_z input_out)
+  number.bigint\imath\mp_int_to_int(input_z input_out)
   ```
 
   **Реализация C:** [imath.c:1357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-1357)
@@ -1150,14 +1150,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_to_string`](../../docs/core_catalog/bindings/number.lm2#L98)
+- [`number.bigint\mp_int_to_string`](../../docs/core_catalog/bindings/number.lm2#L98)
 
   Преобразует `z` в string символов с нулевым завершением в указанном `radix`, записывая не более символов `limit` в `str`, включая завершающее значение NUL. Ведущий `-` используется для обозначения отрицательного значения.
 
   **Форма вызова [`mp_int_to_string`](../../docs/core_catalog/bindings/number.lm2#L98):**
 
   ```lm2
-  number\bigint\imath\mp_int_to_string(input_z input_radix input_str input_limit)
+  number.bigint\imath\mp_int_to_string(input_z input_radix input_str input_limit)
   ```
 
   <details>
@@ -1178,14 +1178,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_to_uint`](../../docs/core_catalog/bindings/number.lm2#L367)
+- [`number.bigint\mp_int_to_uint`](../../docs/core_catalog/bindings/number.lm2#L367)
 
   Возвращает `MP_OK`, если `z` можно представить как `mp_usmall` или `MP_RANGE`. Если `out` не равен NULL, `*out` , то для `MP_OK` устанавливается значение `z`.
 
   **Форма вызова [`mp_int_to_uint`](../../docs/core_catalog/bindings/number.lm2#L367):**
 
   ```lm2
-  number\bigint\imath\mp_int_to_uint(input_z input_out)
+  number.bigint\imath\mp_int_to_uint(input_z input_out)
   ```
 
   **Реализация C:** [imath.c:1381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-1381)
@@ -1198,14 +1198,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_to_unsigned`](../../docs/core_catalog/bindings/number.lm2#L423)
+- [`number.bigint\mp_int_to_unsigned`](../../docs/core_catalog/bindings/number.lm2#L423)
 
   Преобразует величину `z` в unsigned двоичный формат, записывая не более byte `limit` в заданный `buf`. Знак `z` игнорируется, но `z` не изменяется. Возвращает `MP_TRUNC`, если предел buffer слишком мал, чтобы вместить все значение. Если это произойдет, содержимое `buf` будет фактически мусором, поскольку function использует buffer в качестве scratch space во время преобразования.
 
   **Форма вызова [`mp_int_to_unsigned`](../../docs/core_catalog/bindings/number.lm2#L423):**
 
   ```lm2
-  number\bigint\imath\mp_int_to_unsigned(input_z input_buf input_limit)
+  number.bigint\imath\mp_int_to_unsigned(input_z input_buf input_limit)
   ```
 
   <details>
@@ -1225,14 +1225,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_unsigned_len`](../../docs/core_catalog/bindings/number.lm2#L1156)
+- [`number.bigint\mp_int_unsigned_len`](../../docs/core_catalog/bindings/number.lm2#L1156)
 
   Возвращает количество byte, необходимое для представления `z` как unsigned двоичного значения в базе 256.
 
   **Форма вызова [`mp_int_unsigned_len`](../../docs/core_catalog/bindings/number.lm2#L1156):**
 
   ```lm2
-  number\bigint\imath\mp_int_unsigned_len(input_z)
+  number.bigint\imath\mp_int_unsigned_len(input_z)
   ```
 
   **Реализация C:** [imath.c:1624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-1624)
@@ -1245,14 +1245,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\pack`](../../docs/core_catalog/bindings/number.lm2#L1772)
+- [`number.bigint\pack`](../../docs/core_catalog/bindings/number.lm2#L1772)
 
   на основе GMP mpz_export. см. http://gmplib.org/manual/Integer-Import-and-Export.html
 
   **Форма вызова [`mp_pack`](../../docs/core_catalog/bindings/number.lm2#L1772):**
 
   ```lm2
-  number\bigint\libtommath\pack(input_rop input_maxcount input_written input_order input_size input_endian input_nails input_op)
+  number.bigint\libtommath\pack(input_rop input_maxcount input_written input_order input_size input_endian input_nails input_op)
   ```
 
   **Реализация C:** [bn_mp_pack.c:9](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_pack.c&lang=ru#line-9)
@@ -1265,14 +1265,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\pack_count`](../../docs/core_catalog/bindings/number.lm2#L2408)
+- [`number.bigint\pack_count`](../../docs/core_catalog/bindings/number.lm2#L2408)
 
   упаковать двоичные данные
 
   **Форма вызова [`mp_pack_count`](../../docs/core_catalog/bindings/number.lm2#L2408):**
 
   ```lm2
-  number\bigint\libtommath\pack_count(input_a input_nails input_size)
+  number.bigint\libtommath\pack_count(input_a input_nails input_size)
   ```
 
   **Реализация C:** [bn_mp_pack_count.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_pack_count.c&lang=ru#line-6)
@@ -1285,14 +1285,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\read_radix`](../../docs/core_catalog/bindings/number.lm2#L2423)
+- [`number.bigint\read_radix`](../../docs/core_catalog/bindings/number.lm2#L2423)
 
   прочитать string [ASCII] в заданном основании
 
   **Форма вызова [`mp_read_radix`](../../docs/core_catalog/bindings/number.lm2#L2423):**
 
   ```lm2
-  number\bigint\libtommath\read_radix(input_a input_str input_radix)
+  number.bigint\libtommath\read_radix(input_a input_str input_radix)
   ```
 
   **Реализация C:** [bn_mp_read_radix.c:9](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_read_radix.c&lang=ru#line-9)
@@ -1305,7 +1305,7 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\read_signed_bin`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_a9c9a7811d664895)
+- [`number.bigint\read_signed_bin`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_a9c9a7811d664895)
 
   **Форма вызова `mp_read_signed_bin`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -1319,7 +1319,7 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\read_unsigned_bin`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_a9efc5ed0670483a)
+- [`number.bigint\read_unsigned_bin`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_a9efc5ed0670483a)
 
   **Форма вызова `mp_read_unsigned_bin`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -1333,14 +1333,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\set`](../../docs/core_catalog/bindings/number.lm2#L2654)
+- [`number.bigint\set`](../../docs/core_catalog/bindings/number.lm2#L2654)
 
   устанавливается на одну unsigned цифру, до MP_DIGIT_MAX
 
   **Форма вызова [`mp_set`](../../docs/core_catalog/bindings/number.lm2#L2654):**
 
   ```lm2
-  number\bigint\libtommath\set(input_a input_b)
+  number.bigint\libtommath\set(input_a input_b)
   ```
 
   <details>
@@ -1360,12 +1360,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\set_double`](../../docs/core_catalog/bindings/number.lm2#L2458)
+- [`number.bigint\set_double`](../../docs/core_catalog/bindings/number.lm2#L2458)
 
   **Форма вызова [`mp_set_double`](../../docs/core_catalog/bindings/number.lm2#L2458):**
 
   ```lm2
-  number\bigint\libtommath\set_double(input_a input_b)
+  number.bigint\libtommath\set_double(input_a input_b)
   ```
 
   **Реализация C:** [bn_mp_set_double.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_set_double.c&lang=ru#line-7)
@@ -1378,12 +1378,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\set_i32`](../../docs/core_catalog/bindings/number.lm2#L2543)
+- [`number.bigint\set_i32`](../../docs/core_catalog/bindings/number.lm2#L2543)
 
   **Форма вызова [`mp_set_i32`](../../docs/core_catalog/bindings/number.lm2#L2543):**
 
   ```lm2
-  number\bigint\libtommath\set_i32(input_a input_b)
+  number.bigint\libtommath\set_i32(input_a input_b)
   ```
 
   **Реализация через макрос:** [bn_mp_set_i32.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_set_i32.c&lang=ru#line-6) · [тело макроса: tommath_private.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=ru#line-271) · [LMX adapter: number.lm2:2537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-2537)
@@ -1396,12 +1396,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\set_i64`](../../docs/core_catalog/bindings/number.lm2#L2565)
+- [`number.bigint\set_i64`](../../docs/core_catalog/bindings/number.lm2#L2565)
 
   **Форма вызова [`mp_set_i64`](../../docs/core_catalog/bindings/number.lm2#L2565):**
 
   ```lm2
-  number\bigint\libtommath\set_i64(input_a input_b)
+  number.bigint\libtommath\set_i64(input_a input_b)
   ```
 
   **Реализация через макрос:** [bn_mp_set_i64.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_set_i64.c&lang=ru#line-6) · [тело макроса: tommath_private.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=ru#line-271) · [LMX adapter: number.lm2:2559](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-2559)
@@ -1414,7 +1414,7 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\set_int`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_5144b5e315e767c4)
+- [`number.bigint\set_int`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_5144b5e315e767c4)
 
   **Форма вызова `mp_set_int`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -1428,12 +1428,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\set_l`](../../docs/core_catalog/bindings/number.lm2#L2630)
+- [`number.bigint\set_l`](../../docs/core_catalog/bindings/number.lm2#L2630)
 
   **Форма вызова [`mp_set_l`](../../docs/core_catalog/bindings/number.lm2#L2630):**
 
   ```lm2
-  number\bigint\libtommath\set_l(input_a input_b)
+  number.bigint\libtommath\set_l(input_a input_b)
   ```
 
   **Реализация через макрос:** [bn_mp_set_l.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_set_l.c&lang=ru#line-6) · [тело макроса: tommath_private.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=ru#line-271) · [LMX adapter: number.lm2:2624](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-2624)
@@ -1446,7 +1446,7 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\set_ll`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_fca3e4b3bec760a3)
+- [`number.bigint\set_ll`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_fca3e4b3bec760a3)
 
   **Форма вызова `mp_set_ll`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -1460,7 +1460,7 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\set_long`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_fe203695bb62caa7)
+- [`number.bigint\set_long`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_fe203695bb62caa7)
 
   **Форма вызова `mp_set_long`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -1474,7 +1474,7 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\set_long_long`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_cfef607d4d87abd1)
+- [`number.bigint\set_long_long`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_cfef607d4d87abd1)
 
   **Форма вызова `mp_set_long_long`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -1488,14 +1488,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\set_u32`](../../docs/core_catalog/bindings/number.lm2#L2798)
+- [`number.bigint\set_u32`](../../docs/core_catalog/bindings/number.lm2#L2798)
 
   получить integer, установить integer и инициализировать integer, ведет себя как дополнение к двум отрицательным числам (uint32_t)
 
   **Форма вызова [`mp_set_u32`](../../docs/core_catalog/bindings/number.lm2#L2798):**
 
   ```lm2
-  number\bigint\libtommath\set_u32(input_a input_b)
+  number.bigint\libtommath\set_u32(input_a input_b)
   ```
 
   **Реализация через макрос:** [bn_mp_set_u32.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_set_u32.c&lang=ru#line-6) · [тело макроса: tommath_private.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=ru#line-257) · [LMX adapter: number.lm2:2791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-2791)
@@ -1508,14 +1508,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\set_u64`](../../docs/core_catalog/bindings/number.lm2#L2821)
+- [`number.bigint\set_u64`](../../docs/core_catalog/bindings/number.lm2#L2821)
 
   получить integer, установить integer и инициализировать integer, ведет себя как дополнение к двум отрицательным числам (uint64_t)
 
   **Форма вызова [`mp_set_u64`](../../docs/core_catalog/bindings/number.lm2#L2821):**
 
   ```lm2
-  number\bigint\libtommath\set_u64(input_a input_b)
+  number.bigint\libtommath\set_u64(input_a input_b)
   ```
 
   **Реализация через макрос:** [bn_mp_set_u64.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_set_u64.c&lang=ru#line-6) · [тело макроса: tommath_private.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=ru#line-257) · [LMX adapter: number.lm2:2814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-2814)
@@ -1528,14 +1528,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\set_ul`](../../docs/core_catalog/bindings/number.lm2#L2844)
+- [`number.bigint\set_ul`](../../docs/core_catalog/bindings/number.lm2#L2844)
 
   получить integer, установить integer (длинное без знака)
 
   **Форма вызова [`mp_set_ul`](../../docs/core_catalog/bindings/number.lm2#L2844):**
 
   ```lm2
-  number\bigint\libtommath\set_ul(input_a input_b)
+  number.bigint\libtommath\set_ul(input_a input_b)
   ```
 
   **Реализация через макрос:** [bn_mp_set_ul.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_set_ul.c&lang=ru#line-6) · [тело макроса: tommath_private.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=ru#line-257) · [LMX adapter: number.lm2:2837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-2837)
@@ -1548,7 +1548,7 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\set_ull`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_65d0c1ad7749ee64)
+- [`number.bigint\set_ull`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_65d0c1ad7749ee64)
 
   получить integer, установить integer (длинное без знака)
 
@@ -1564,14 +1564,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\to_radix`](../../docs/core_catalog/bindings/number.lm2#L1991)
+- [`number.bigint\to_radix`](../../docs/core_catalog/bindings/number.lm2#L1991)
 
   хранит большое число в виде string ASCII в заданном основании (2..64)
 
   **Форма вызова [`mp_to_radix`](../../docs/core_catalog/bindings/number.lm2#L1991):**
 
   ```lm2
-  number\bigint\libtommath\to_radix(input_a input_str input_maxlen input_written input_radix)
+  number.bigint\libtommath\to_radix(input_a input_str input_maxlen input_written input_radix)
   ```
 
   <details>
@@ -1591,14 +1591,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\to_sbin`](../../docs/core_catalog/bindings/number.lm2#L2385)
+- [`number.bigint\to_sbin`](../../docs/core_catalog/bindings/number.lm2#L2385)
 
   хранить в подписанном format [big endian]
 
   **Форма вызова [`mp_to_sbin`](../../docs/core_catalog/bindings/number.lm2#L2385):**
 
   ```lm2
-  number\bigint\libtommath\to_sbin(input_a input_buf input_maxlen input_written)
+  number.bigint\libtommath\to_sbin(input_a input_buf input_maxlen input_written)
   ```
 
   **Реализация C:** [bn_mp_to_sbin.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_to_sbin.c&lang=ru#line-7)
@@ -1611,7 +1611,7 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\to_signed_bin`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_73221b50acdfd89c)
+- [`number.bigint\to_signed_bin`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_73221b50acdfd89c)
 
   **Форма вызова `mp_to_signed_bin`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -1625,7 +1625,7 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\to_signed_bin_n`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_129283116da75af2)
+- [`number.bigint\to_signed_bin_n`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_129283116da75af2)
 
   **Форма вызова `mp_to_signed_bin_n`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -1639,14 +1639,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\to_ubin`](../../docs/core_catalog/bindings/number.lm2#L2394)
+- [`number.bigint\to_ubin`](../../docs/core_catalog/bindings/number.lm2#L2394)
 
   хранить в unsigned format [с прямым порядком байтов]
 
   **Форма вызова [`mp_to_ubin`](../../docs/core_catalog/bindings/number.lm2#L2394):**
 
   ```lm2
-  number\bigint\libtommath\to_ubin(input_a input_buf input_maxlen input_written)
+  number.bigint\libtommath\to_ubin(input_a input_buf input_maxlen input_written)
   ```
 
   **Реализация C:** [bn_mp_to_ubin.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_to_ubin.c&lang=ru#line-7)
@@ -1659,7 +1659,7 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\to_unsigned_bin`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_dadc010eca5339ea)
+- [`number.bigint\to_unsigned_bin`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_dadc010eca5339ea)
 
   **Форма вызова `mp_to_unsigned_bin`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -1673,7 +1673,7 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\to_unsigned_bin_n`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_0ffb1d8448bd98fb)
+- [`number.bigint\to_unsigned_bin_n`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_0ffb1d8448bd98fb)
 
   **Форма вызова `mp_to_unsigned_bin_n`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -1687,7 +1687,7 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\toradix`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_c63dea798718a2c4)
+- [`number.bigint\toradix`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_c63dea798718a2c4)
 
   **Форма вызова `mp_toradix`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -1701,7 +1701,7 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\toradix_n`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_cae0ffc1e379c7a2)
+- [`number.bigint\toradix_n`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_cae0ffc1e379c7a2)
 
   **Форма вызова `mp_toradix_n`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -1715,14 +1715,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\unpack`](../../docs/core_catalog/bindings/number.lm2#L2775)
+- [`number.bigint\unpack`](../../docs/core_catalog/bindings/number.lm2#L2775)
 
   распаковать двоичные данные
 
   **Форма вызова [`mp_unpack`](../../docs/core_catalog/bindings/number.lm2#L2775):**
 
   ```lm2
-  number\bigint\libtommath\unpack(input_rop input_count input_order input_size input_endian input_nails input_op)
+  number.bigint\libtommath\unpack(input_rop input_count input_order input_size input_endian input_nails input_op)
   ```
 
   <details>
@@ -1752,12 +1752,12 @@
 | `uv`, `v`, `n`, `d` | Малое целое либо числитель/знаменатель для сравнения с рациональным числом. |
 | `ret` | Место для результата проверки в формах с отдельным выходом. |
 
-- [`number\bigint\MP_SIGN`](../../docs/core_catalog/bindings/number.lm2#L788)
+- [`number.bigint\MP_SIGN`](../../docs/core_catalog/bindings/number.lm2#L788)
 
   **Форма вызова [`MP_SIGN`](../../docs/core_catalog/bindings/number.lm2#L788):**
 
   ```lm2
-  number\bigint\imath\MP_SIGN(input_Z)
+  number.bigint\imath\MP_SIGN(input_Z)
   ```
 
   **Реализация в заголовке:** [imath.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=ru#line-69) · [LMX adapter: number.lm2:782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-782)
@@ -1770,14 +1770,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\clamp`](../../docs/core_catalog/bindings/number.lm2#L3056)
+- [`number.bigint\clamp`](../../docs/core_catalog/bindings/number.lm2#L3056)
 
   обрезать неиспользуемые цифры
 
   **Форма вызова [`mp_clamp`](../../docs/core_catalog/bindings/number.lm2#L3056):**
 
   ```lm2
-  number\bigint\libtommath\clamp(input_a)
+  number.bigint\libtommath\clamp(input_a)
   ```
 
   <details>
@@ -1799,14 +1799,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\cmp`](../../docs/core_catalog/bindings/number.lm2#L3011)
+- [`number.bigint\cmp`](../../docs/core_catalog/bindings/number.lm2#L3011)
 
   сравнить а и б
 
   **Форма вызова [`mp_cmp`](../../docs/core_catalog/bindings/number.lm2#L3011):**
 
   ```lm2
-  number\bigint\libtommath\cmp(input_a input_b)
+  number.bigint\libtommath\cmp(input_a input_b)
   ```
 
   <details>
@@ -1826,14 +1826,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\cmp_d`](../../docs/core_catalog/bindings/number.lm2#L1909)
+- [`number.bigint\cmp_d`](../../docs/core_catalog/bindings/number.lm2#L1909)
 
   сравнить с одной цифрой
 
   **Форма вызова [`mp_cmp_d`](../../docs/core_catalog/bindings/number.lm2#L1909):**
 
   ```lm2
-  number\bigint\libtommath\cmp_d(input_a input_b)
+  number.bigint\libtommath\cmp_d(input_a input_b)
   ```
 
   <details>
@@ -1853,14 +1853,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\cmp_mag`](../../docs/core_catalog/bindings/number.lm2#L3018)
+- [`number.bigint\cmp_mag`](../../docs/core_catalog/bindings/number.lm2#L3018)
 
   сравнить |а| до |b|
 
   **Форма вызова [`mp_cmp_mag`](../../docs/core_catalog/bindings/number.lm2#L3018):**
 
   ```lm2
-  number\bigint\libtommath\cmp_mag(input_a input_b)
+  number.bigint\libtommath\cmp_mag(input_a input_b)
   ```
 
   <details>
@@ -1880,14 +1880,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_compare`](../../docs/core_catalog/bindings/number.lm2#L847)
+- [`number.bigint\mp_int_compare`](../../docs/core_catalog/bindings/number.lm2#L847)
 
   Возвращает компаратор `a` и `b`.
 
   **Форма вызова [`mp_int_compare`](../../docs/core_catalog/bindings/number.lm2#L847):**
 
   ```lm2
-  number\bigint\imath\mp_int_compare(input_a input_b)
+  number.bigint\imath\mp_int_compare(input_a input_b)
   ```
 
   **Реализация C:** [imath.c:939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-939)
@@ -1900,14 +1900,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_compare_unsigned`](../../docs/core_catalog/bindings/number.lm2#L857)
+- [`number.bigint\mp_int_compare_unsigned`](../../docs/core_catalog/bindings/number.lm2#L857)
 
   Возвращает компаратор величин `a` и `b`, независимо от их знаков. Ни `a`, ни `b` не изменяются при сравнении.
 
   **Форма вызова [`mp_int_compare_unsigned`](../../docs/core_catalog/bindings/number.lm2#L857):**
 
   ```lm2
-  number\bigint\imath\mp_int_compare_unsigned(input_a input_b)
+  number.bigint\imath\mp_int_compare_unsigned(input_a input_b)
   ```
 
   **Реализация C:** [imath.c:960](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-960)
@@ -1920,14 +1920,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_compare_uvalue`](../../docs/core_catalog/bindings/number.lm2#L316)
+- [`number.bigint\mp_int_compare_uvalue`](../../docs/core_catalog/bindings/number.lm2#L316)
 
   Возвращает компаратор `z` и unsigned значения `uv`.
 
   **Форма вызова [`mp_int_compare_uvalue`](../../docs/core_catalog/bindings/number.lm2#L316):**
 
   ```lm2
-  number\bigint\imath\mp_int_compare_uvalue(input_z input_uv)
+  number.bigint\imath\mp_int_compare_uvalue(input_z input_uv)
   ```
 
   **Реализация C:** [imath.c:991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-991)
@@ -1940,14 +1940,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_compare_value`](../../docs/core_catalog/bindings/number.lm2#L146)
+- [`number.bigint\mp_int_compare_value`](../../docs/core_catalog/bindings/number.lm2#L146)
 
   Возвращает компаратор `z` и значения со знаком `v`.
 
   **Форма вызова [`mp_int_compare_value`](../../docs/core_catalog/bindings/number.lm2#L146):**
 
   ```lm2
-  number\bigint\imath\mp_int_compare_value(input_z input_v)
+  number.bigint\imath\mp_int_compare_value(input_z input_v)
   ```
 
   **Реализация C:** [imath.c:978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-978)
@@ -1960,14 +1960,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_compare_zero`](../../docs/core_catalog/bindings/number.lm2#L1113)
+- [`number.bigint\mp_int_compare_zero`](../../docs/core_catalog/bindings/number.lm2#L1113)
 
   Возвращает компаратор `z` и нуля.
 
   **Форма вызова [`mp_int_compare_zero`](../../docs/core_catalog/bindings/number.lm2#L1113):**
 
   ```lm2
-  number\bigint\imath\mp_int_compare_zero(input_z)
+  number.bigint\imath\mp_int_compare_zero(input_z)
   ```
 
   **Реализация C:** [imath.c:966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-966)
@@ -1980,14 +1980,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_is_even`](../../docs/core_catalog/bindings/number.lm2#L1167)
+- [`number.bigint\mp_int_is_even`](../../docs/core_catalog/bindings/number.lm2#L1167)
 
   Сообщает, является ли `z` четным, имея остаток 0 при делении на 2.
 
   **Форма вызова [`mp_int_is_even`](../../docs/core_catalog/bindings/number.lm2#L1167):**
 
   ```lm2
-  number\bigint\imath\mp_int_is_even(input_z)
+  number.bigint\imath\mp_int_is_even(input_z)
   ```
 
   **Реализация в заголовке:** [imath.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=ru#line-111) · [LMX adapter: number.lm2:1160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-1160)
@@ -2000,14 +2000,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_is_odd`](../../docs/core_catalog/bindings/number.lm2#L1174)
+- [`number.bigint\mp_int_is_odd`](../../docs/core_catalog/bindings/number.lm2#L1174)
 
   Сообщает, является ли `z` нечетным, имея остаток 1 при делении на 2.
 
   **Форма вызова [`mp_int_is_odd`](../../docs/core_catalog/bindings/number.lm2#L1174):**
 
   ```lm2
-  number\bigint\imath\mp_int_is_odd(input_z)
+  number.bigint\imath\mp_int_is_odd(input_z)
   ```
 
   <a id="worked-capi_dfac7ebaa3ab30bf"></a>
@@ -2017,7 +2017,7 @@
 
   ```lm2
   matches :int 0
-  flag :native_bool number\bigint\imath\mp_int_is_odd(z)
+  flag :native_bool number.bigint\imath\mp_int_is_odd(z)
   if: flag
       matches += 1
   ```
@@ -2034,14 +2034,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_is_pow2`](../../docs/core_catalog/bindings/number.lm2#L1120)
+- [`number.bigint\mp_int_is_pow2`](../../docs/core_catalog/bindings/number.lm2#L1120)
 
   Возвращает `k >= 0` так, что `z` — это `2^k`, если такой `k` существует. Если такого `k` не существует, function возвращает -1.
 
   **Форма вызова [`mp_int_is_pow2`](../../docs/core_catalog/bindings/number.lm2#L1120):**
 
   ```lm2
-  number\bigint\imath\mp_int_is_pow2(input_z)
+  number.bigint\imath\mp_int_is_pow2(input_z)
   ```
 
   **Реализация C:** [imath.c:1300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-1300)
@@ -2054,14 +2054,14 @@
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\bigint\is_square`](../../docs/core_catalog/bindings/number.lm2#L2250)
+- [`number.bigint\is_square`](../../docs/core_catalog/bindings/number.lm2#L2250)
 
   число квадратное?
 
   **Форма вызова [`mp_is_square`](../../docs/core_catalog/bindings/number.lm2#L2250):**
 
   ```lm2
-  number\bigint\libtommath\is_square(input_arg input_ret)
+  number.bigint\libtommath\is_square(input_arg input_ret)
   ```
 
   <details>
@@ -2081,14 +2081,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\iseven`](../../docs/core_catalog/bindings/number.lm2#L2939)
+- [`number.bigint\iseven`](../../docs/core_catalog/bindings/number.lm2#L2939)
 
   ---> Основные манипуляции <---
 
   **Форма вызова [`mp_iseven`](../../docs/core_catalog/bindings/number.lm2#L2939):**
 
   ```lm2
-  number\bigint\libtommath\iseven(input_a)
+  number.bigint\libtommath\iseven(input_a)
   ```
 
   **Реализация C:** [bn_mp_iseven.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_iseven.c&lang=ru#line-6)
@@ -2101,12 +2101,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\isodd`](../../docs/core_catalog/bindings/number.lm2#L2944)
+- [`number.bigint\isodd`](../../docs/core_catalog/bindings/number.lm2#L2944)
 
   **Форма вызова [`mp_isodd`](../../docs/core_catalog/bindings/number.lm2#L2944):**
 
   ```lm2
-  number\bigint\libtommath\isodd(input_a)
+  number.bigint\libtommath\isodd(input_a)
   ```
 
   **Реализация C:** [bn_mp_isodd.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_isodd.c&lang=ru#line-6)
@@ -2119,14 +2119,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_rat_compare`](../../docs/core_catalog/bindings/number.lm2#L1227)
+- [`number.bigint\mp_rat_compare`](../../docs/core_catalog/bindings/number.lm2#L1227)
 
   Возвращает компаратор `a` и `b`.
 
   **Форма вызова [`mp_rat_compare`](../../docs/core_catalog/bindings/number.lm2#L1227):**
 
   ```lm2
-  number\bigint\imath\mp_rat_compare(input_a input_b)
+  number.bigint\imath\mp_rat_compare(input_a input_b)
   ```
 
   **Реализация C:** [imrat.c:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-400)
@@ -2139,14 +2139,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_rat_compare_unsigned`](../../docs/core_catalog/bindings/number.lm2#L1235)
+- [`number.bigint\mp_rat_compare_unsigned`](../../docs/core_catalog/bindings/number.lm2#L1235)
 
   Возвращает компаратор величин `a` и `b`, независимо от их знаков. Ни `a`, ни `b` не изменяются при сравнении.
 
   **Форма вызова [`mp_rat_compare_unsigned`](../../docs/core_catalog/bindings/number.lm2#L1235):**
 
   ```lm2
-  number\bigint\imath\mp_rat_compare_unsigned(input_a input_b)
+  number.bigint\imath\mp_rat_compare_unsigned(input_a input_b)
   ```
 
   **Реализация C:** [imrat.c:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-422)
@@ -2159,14 +2159,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_rat_compare_value`](../../docs/core_catalog/bindings/number.lm2#L713)
+- [`number.bigint\mp_rat_compare_value`](../../docs/core_catalog/bindings/number.lm2#L713)
 
   Возвращает компаратор `r` и signed отношения `n / d`. Он возвращает `MP_UNDEF`, если `d` равен нулю.
 
   **Форма вызова [`mp_rat_compare_value`](../../docs/core_catalog/bindings/number.lm2#L713):**
 
   ```lm2
-  number\bigint\imath\mp_rat_compare_value(input_r input_n input_d)
+  number.bigint\imath\mp_rat_compare_value(input_r input_n input_d)
   ```
 
   **Реализация C:** [imrat.c:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-454)
@@ -2179,14 +2179,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_rat_compare_zero`](../../docs/core_catalog/bindings/number.lm2#L1326)
+- [`number.bigint\mp_rat_compare_zero`](../../docs/core_catalog/bindings/number.lm2#L1326)
 
   Возвращает компаратор `r` и нуля.
 
   **Форма вызова [`mp_rat_compare_zero`](../../docs/core_catalog/bindings/number.lm2#L1326):**
 
   ```lm2
-  number\bigint\imath\mp_rat_compare_zero(input_r)
+  number.bigint\imath\mp_rat_compare_zero(input_r)
   ```
 
   **Реализация C:** [imrat.c:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-452)
@@ -2199,14 +2199,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_rat_is_integer`](../../docs/core_catalog/bindings/number.lm2#L1378)
+- [`number.bigint\mp_rat_is_integer`](../../docs/core_catalog/bindings/number.lm2#L1378)
 
   Сообщает, является ли `r` integer с каноническим знаменателем 1.
 
   **Форма вызова [`mp_rat_is_integer`](../../docs/core_catalog/bindings/number.lm2#L1378):**
 
   ```lm2
-  number\bigint\imath\mp_rat_is_integer(input_r)
+  number.bigint\imath\mp_rat_is_integer(input_r)
   ```
 
   **Реализация C:** [imrat.c:473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-473)
@@ -2219,14 +2219,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_rat_sign`](../../docs/core_catalog/bindings/number.lm2#L1368)
+- [`number.bigint\mp_rat_sign`](../../docs/core_catalog/bindings/number.lm2#L1368)
 
   Сообщает знак `r`.
 
   **Форма вызова [`mp_rat_sign`](../../docs/core_catalog/bindings/number.lm2#L1368):**
 
   ```lm2
-  number\bigint\imath\mp_rat_sign(input_r)
+  number.bigint\imath\mp_rat_sign(input_r)
   ```
 
   **Реализация C:** [imrat.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-179)
@@ -2239,7 +2239,7 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\signed_bin_size`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_4947d9db285bfb16)
+- [`number.bigint\signed_bin_size`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_4947d9db285bfb16)
 
   **Форма вызова `mp_signed_bin_size`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -2253,14 +2253,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\signed_rsh`](../../docs/core_catalog/bindings/number.lm2#L1880)
+- [`number.bigint\signed_rsh`](../../docs/core_catalog/bindings/number.lm2#L1880)
 
   сдвиг вправо на определенное количество bit с расширением знака
 
   **Форма вызова [`mp_signed_rsh`](../../docs/core_catalog/bindings/number.lm2#L1880):**
 
   ```lm2
-  number\bigint\libtommath\signed_rsh(input_a input_b input_c)
+  number.bigint\libtommath\signed_rsh(input_a input_b input_c)
   ```
 
   **Реализация C:** [bn_mp_signed_rsh.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_signed_rsh.c&lang=ru#line-7)
@@ -2280,10 +2280,10 @@
 
 ```lm2
 PositiveInteger:
-    integerValue :number\bigint\imath\mp_int
+    integerValue :number.bigint\imath\mp_int
     return: int
     run:
-        sign :int number\bigint\imath\mp_int_compare_zero(integerValue)
+        sign :int number.bigint\imath\mp_int_compare_zero(integerValue)
         return: sign > 0
 ```
 
@@ -2310,14 +2310,14 @@ PositiveInteger:
 | `c`, `q`, `r` | Обычное назначение `c`; деление отдельно записывает частное `q` и остаток `r`. |
 | `value`, `p2` | Малое целое значение либо степень двойки для смешанной арифметики. |
 
-- [`number\bigint\abs`](../../docs/core_catalog/bindings/number.lm2#L2302)
+- [`number.bigint\abs`](../../docs/core_catalog/bindings/number.lm2#L2302)
 
   б = |а|
 
   **Форма вызова [`mp_abs`](../../docs/core_catalog/bindings/number.lm2#L2302):**
 
   ```lm2
-  number\bigint\libtommath\abs(input_a input_b)
+  number.bigint\libtommath\abs(input_a input_b)
   ```
 
   <details>
@@ -2339,14 +2339,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\add`](../../docs/core_catalog/bindings/number.lm2#L2088)
+- [`number.bigint\add`](../../docs/core_catalog/bindings/number.lm2#L2088)
 
   в = а + б
 
   **Форма вызова [`mp_add`](../../docs/core_catalog/bindings/number.lm2#L2088):**
 
   ```lm2
-  number\bigint\libtommath\add(input_a input_b input_c)
+  number.bigint\libtommath\add(input_a input_b input_c)
   ```
 
   <details>
@@ -2366,14 +2366,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\add_d`](../../docs/core_catalog/bindings/number.lm2#L1939)
+- [`number.bigint\add_d`](../../docs/core_catalog/bindings/number.lm2#L1939)
 
   в = а + б
 
   **Форма вызова [`mp_add_d`](../../docs/core_catalog/bindings/number.lm2#L1939):**
 
   ```lm2
-  number\bigint\libtommath\add_d(input_a input_b input_c)
+  number.bigint\libtommath\add_d(input_a input_b input_c)
   ```
 
   <details>
@@ -2393,14 +2393,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\addmod`](../../docs/core_catalog/bindings/number.lm2#L2020)
+- [`number.bigint\addmod`](../../docs/core_catalog/bindings/number.lm2#L2020)
 
   d = a + b (по модулю c)
 
   **Форма вызова [`mp_addmod`](../../docs/core_catalog/bindings/number.lm2#L2020):**
 
   ```lm2
-  number\bigint\libtommath\addmod(input_a input_b input_c input_d)
+  number.bigint\libtommath\addmod(input_a input_b input_c input_d)
   ```
 
   **Реализация C:** [bn_mp_addmod.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_addmod.c&lang=ru#line-7)
@@ -2413,14 +2413,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\decr`](../../docs/core_catalog/bindings/number.lm2#L3029)
+- [`number.bigint\decr`](../../docs/core_catalog/bindings/number.lm2#L3029)
 
   Уменьшите "a" на единицу, например "a--". Меняет ввод!
 
   **Форма вызова [`mp_decr`](../../docs/core_catalog/bindings/number.lm2#L3029):**
 
   ```lm2
-  number\bigint\libtommath\decr(input_a)
+  number.bigint\libtommath\decr(input_a)
   ```
 
   <a id="worked-capi_4f3c05bc6a799252"></a>
@@ -2430,10 +2430,10 @@ PositiveInteger:
 
   ```lm2
   ReadDecr:
-      a :@number\bigint\libtommath\mp_int
-      return: number\bigint\libtommath\mp_err
+      a :@number.bigint\libtommath\mp_int
+      return: number.bigint\libtommath\mp_err
       run:
-          return: number\bigint\libtommath\decr(a)
+          return: number.bigint\libtommath\decr(a)
   ```
 
   При вызове `run` получим значение типа `mp_err`. Его можно передать следующему методу с таким же типом входа.
@@ -2448,14 +2448,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\div`](../../docs/core_catalog/bindings/number.lm2#L2196)
+- [`number.bigint\div`](../../docs/core_catalog/bindings/number.lm2#L2196)
 
   a/b => cb + d == а
 
   **Форма вызова [`mp_div`](../../docs/core_catalog/bindings/number.lm2#L2196):**
 
   ```lm2
-  number\bigint\libtommath\div(input_a input_b input_c input_d)
+  number.bigint\libtommath\div(input_a input_b input_c input_d)
   ```
 
   **Реализация C — варианты исходников:** [bn_mp_div.c:9](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_div.c&lang=ru#line-9) · [bn_mp_div.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_div.c&lang=ru#line-86)
@@ -2468,14 +2468,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\div_2`](../../docs/core_catalog/bindings/number.lm2#L2323)
+- [`number.bigint\div_2`](../../docs/core_catalog/bindings/number.lm2#L2323)
 
   б = а/2
 
   **Форма вызова [`mp_div_2`](../../docs/core_catalog/bindings/number.lm2#L2323):**
 
   ```lm2
-  number\bigint\libtommath\div_2(input_a input_b)
+  number.bigint\libtommath\div_2(input_a input_b)
   ```
 
   **Реализация C:** [bn_mp_div_2.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_div_2.c&lang=ru#line-7)
@@ -2488,14 +2488,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\div_2d`](../../docs/core_catalog/bindings/number.lm2#L1896)
+- [`number.bigint\div_2d`](../../docs/core_catalog/bindings/number.lm2#L1896)
 
   c = a / 2**b, реализовано как c = a >> b
 
   **Форма вызова [`mp_div_2d`](../../docs/core_catalog/bindings/number.lm2#L1896):**
 
   ```lm2
-  number\bigint\libtommath\div_2d(input_a input_b input_c input_d)
+  number.bigint\libtommath\div_2d(input_a input_b input_c input_d)
   ```
 
   <details>
@@ -2515,7 +2515,7 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\div_3`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_3f7d19478fbf95a1)
+- [`number.bigint\div_3`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_3f7d19478fbf95a1)
 
   а/3 => 3c + d == а
 
@@ -2531,14 +2531,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\div_d`](../../docs/core_catalog/bindings/number.lm2#L1972)
+- [`number.bigint\div_d`](../../docs/core_catalog/bindings/number.lm2#L1972)
 
   a/b => cb + d == а
 
   **Форма вызова [`mp_div_d`](../../docs/core_catalog/bindings/number.lm2#L1972):**
 
   ```lm2
-  number\bigint\libtommath\div_d(input_a input_b input_c input_d)
+  number.bigint\libtommath\div_d(input_a input_b input_c input_d)
   ```
 
   <details>
@@ -2558,14 +2558,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\incr`](../../docs/core_catalog/bindings/number.lm2#L3035)
+- [`number.bigint\incr`](../../docs/core_catalog/bindings/number.lm2#L3035)
 
   Увеличьте "a" на единицу, например "a++". Меняет ввод!
 
   **Форма вызова [`mp_incr`](../../docs/core_catalog/bindings/number.lm2#L3035):**
 
   ```lm2
-  number\bigint\libtommath\incr(input_a)
+  number.bigint\libtommath\incr(input_a)
   ```
 
   **Реализация C:** [bn_mp_incr.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_incr.c&lang=ru#line-7)
@@ -2578,14 +2578,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_abs`](../../docs/core_catalog/bindings/number.lm2#L996)
+- [`number.bigint\mp_int_abs`](../../docs/core_catalog/bindings/number.lm2#L996)
 
   Устанавливает `c` в абсолютное значение `a`.
 
   **Форма вызова [`mp_int_abs`](../../docs/core_catalog/bindings/number.lm2#L996):**
 
   ```lm2
-  number\bigint\imath\mp_int_abs(input_a input_c)
+  number.bigint\imath\mp_int_abs(input_a input_c)
   ```
 
   **Реализация C:** [imath.c:476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-476)
@@ -2598,14 +2598,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_add`](../../docs/core_catalog/bindings/number.lm2#L872)
+- [`number.bigint\mp_int_add`](../../docs/core_catalog/bindings/number.lm2#L872)
 
   Устанавливает `c` в сумму `a` и `b`.
 
   **Форма вызова [`mp_int_add`](../../docs/core_catalog/bindings/number.lm2#L872):**
 
   ```lm2
-  number\bigint\imath\mp_int_add(input_a input_b input_c)
+  number.bigint\imath\mp_int_add(input_a input_b input_c)
   ```
 
   **Реализация C:** [imath.c:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-497)
@@ -2618,14 +2618,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_add_value`](../../docs/core_catalog/bindings/number.lm2#L179)
+- [`number.bigint\mp_int_add_value`](../../docs/core_catalog/bindings/number.lm2#L179)
 
   Устанавливает `c` в сумму `a` и `value`.
 
   **Форма вызова [`mp_int_add_value`](../../docs/core_catalog/bindings/number.lm2#L179):**
 
   ```lm2
-  number\bigint\imath\mp_int_add_value(input_a input_value input_c)
+  number.bigint\imath\mp_int_add_value(input_a input_value input_c)
   ```
 
   **Реализация C:** [imath.c:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-554)
@@ -2638,14 +2638,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_div`](../../docs/core_catalog/bindings/number.lm2#L983)
+- [`number.bigint\mp_int_div`](../../docs/core_catalog/bindings/number.lm2#L983)
 
   Устанавливает `q` и `r` в частное и остаток от `a / b`, так что уравнение `a == b*q + r` удовлетворяется и `0 <= |r| < |b|`. Деление по степеням 2 обнаруживается и эффективно обрабатывается.
 
   **Форма вызова [`mp_int_div`](../../docs/core_catalog/bindings/number.lm2#L983):**
 
   ```lm2
-  number\bigint\imath\mp_int_div(input_a input_b input_q input_r)
+  number.bigint\imath\mp_int_div(input_a input_b input_q input_r)
   ```
 
   <details>
@@ -2665,14 +2665,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_div_pow2`](../../docs/core_catalog/bindings/number.lm2#L247)
+- [`number.bigint\mp_int_div_pow2`](../../docs/core_catalog/bindings/number.lm2#L247)
 
   Устанавливает `q` и `r` в частное и остаток от `a / 2^p2`. Это особый случай деления на степени двойки, который более эффективен, чем обычное деление. Обратите внимание, что `mp_int_div()` автоматически обрабатывает этот случай. Эта function предназначена для случаев, когда у вас есть только показатель степени.
 
   **Форма вызова [`mp_int_div_pow2`](../../docs/core_catalog/bindings/number.lm2#L247):**
 
   ```lm2
-  number\bigint\imath\mp_int_div_pow2(input_a input_p2 input_q input_r)
+  number.bigint\imath\mp_int_div_pow2(input_a input_p2 input_q input_r)
   ```
 
   **Реализация C:** [imath.c:850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-850)
@@ -2685,14 +2685,14 @@ PositiveInteger:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_div_value`](../../docs/core_catalog/bindings/number.lm2#L286)
+- [`number.bigint\mp_int_div_value`](../../docs/core_catalog/bindings/number.lm2#L286)
 
   Устанавливает `q` и `*r` в частное и остаток от `a / value`. Деление по степеням 2 обнаруживается и эффективно обрабатывается. Остаток закреплен за `0 <= *r < b`. Любой из `q` или `r` может быть NULL.
 
   **Форма вызова [`mp_int_div_value`](../../docs/core_catalog/bindings/number.lm2#L286):**
 
   ```lm2
-  number\bigint\imath\mp_int_div_value(input_a input_value input_q input_r)
+  number.bigint\imath\mp_int_div_value(input_a input_value input_q input_r)
   ```
 
   **Реализация C:** [imath.c:836](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-836)
@@ -2705,14 +2705,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_mod`](../../docs/core_catalog/bindings/number.lm2#L1074)
+- [`number.bigint\mp_int_mod`](../../docs/core_catalog/bindings/number.lm2#L1074)
 
   Устанавливает `c` в остаток `a / m`. Он возвращает `MP_UNDEF`, если `m == 0`, или `MP_RANGE`, если `m < 0`. В противном случае остаток закрепляется за `0 <= c < m`.
 
   **Форма вызова [`mp_int_mod`](../../docs/core_catalog/bindings/number.lm2#L1074):**
 
   ```lm2
-  number\bigint\imath\mp_int_mod(input_a input_m input_c)
+  number.bigint\imath\mp_int_mod(input_a input_m input_c)
   ```
 
   **Реализация C:** [imath.c:819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-819)
@@ -2725,14 +2725,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_mod_value`](../../docs/core_catalog/bindings/number.lm2#L302)
+- [`number.bigint\mp_int_mod_value`](../../docs/core_catalog/bindings/number.lm2#L302)
 
   Устанавливает `*r` в остаток `a / value`. Остаток закреплен за `0 <= r < value`.
 
   **Форма вызова [`mp_int_mod_value`](../../docs/core_catalog/bindings/number.lm2#L302):**
 
   ```lm2
-  number\bigint\imath\mp_int_mod_value(input_a input_value input_r)
+  number.bigint\imath\mp_int_mod_value(input_a input_value input_r)
   ```
 
   **Реализация в заголовке:** [imath.h:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=ru#line-228) · [LMX adapter: number.lm2:291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-291)
@@ -2745,14 +2745,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_mul`](../../docs/core_catalog/bindings/number.lm2#L916)
+- [`number.bigint\mp_int_mul`](../../docs/core_catalog/bindings/number.lm2#L916)
 
   Устанавливает `c` в продукт `a` и `b`.
 
   **Форма вызова [`mp_int_mul`](../../docs/core_catalog/bindings/number.lm2#L916):**
 
   ```lm2
-  number\bigint\imath\mp_int_mul(input_a input_b input_c)
+  number.bigint\imath\mp_int_mul(input_a input_b input_c)
   ```
 
   **Реализация C:** [imath.c:625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-625)
@@ -2765,14 +2765,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_mul_pow2`](../../docs/core_catalog/bindings/number.lm2#L163)
+- [`number.bigint\mp_int_mul_pow2`](../../docs/core_catalog/bindings/number.lm2#L163)
 
   Устанавливает `c` в продукт `a` и `2^p2`. Требуется `p2 >= 0`.
 
   **Форма вызова [`mp_int_mul_pow2`](../../docs/core_catalog/bindings/number.lm2#L163):**
 
   ```lm2
-  number\bigint\imath\mp_int_mul_pow2(input_a input_p2 input_c)
+  number.bigint\imath\mp_int_mul_pow2(input_a input_p2 input_c)
   ```
 
   **Реализация C:** [imath.c:684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-684)
@@ -2785,14 +2785,14 @@ PositiveInteger:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_mul_value`](../../docs/core_catalog/bindings/number.lm2#L189)
+- [`number.bigint\mp_int_mul_value`](../../docs/core_catalog/bindings/number.lm2#L189)
 
   Устанавливает `c` в продукт `a` и `value`.
 
   **Форма вызова [`mp_int_mul_value`](../../docs/core_catalog/bindings/number.lm2#L189):**
 
   ```lm2
-  number\bigint\imath\mp_int_mul_value(input_a input_value input_c)
+  number.bigint\imath\mp_int_mul_value(input_a input_value input_c)
   ```
 
   **Реализация C:** [imath.c:675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-675)
@@ -2805,14 +2805,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_multiply_threshold`](../../docs/core_catalog/bindings/number.lm2#L1431)
+- [`number.bigint\mp_int_multiply_threshold`](../../docs/core_catalog/bindings/number.lm2#L1431)
 
   Устанавливает количество цифр, ниже которого при умножении будет использоваться стандартный алгоритм квадратичного умножения "schoolbook", а не алгоритм Карацубы-Офмана. Требуется `ndigits >= sizeof(mp_word)`.
 
   **Форма вызова [`mp_int_multiply_threshold`](../../docs/core_catalog/bindings/number.lm2#L1431):**
 
   ```lm2
-  number\bigint\imath\mp_int_multiply_threshold(input_ndigits)
+  number.bigint\imath\mp_int_multiply_threshold(input_ndigits)
   ```
 
   **Реализация C:** [imath.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-166)
@@ -2825,14 +2825,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_neg`](../../docs/core_catalog/bindings/number.lm2#L1015)
+- [`number.bigint\mp_int_neg`](../../docs/core_catalog/bindings/number.lm2#L1015)
 
   Устанавливает `c` в аддитивную инверсию (отрицание) `a`.
 
   **Форма вызова [`mp_int_neg`](../../docs/core_catalog/bindings/number.lm2#L1015):**
 
   ```lm2
-  number\bigint\imath\mp_int_neg(input_a input_c)
+  number.bigint\imath\mp_int_neg(input_a input_c)
   ```
 
   **Реализация C:** [imath.c:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-486)
@@ -2845,14 +2845,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_sqr`](../../docs/core_catalog/bindings/number.lm2#L1024)
+- [`number.bigint\mp_int_sqr`](../../docs/core_catalog/bindings/number.lm2#L1024)
 
   Устанавливает `c` в квадрат `a`.
 
   **Форма вызова [`mp_int_sqr`](../../docs/core_catalog/bindings/number.lm2#L1024):**
 
   ```lm2
-  number\bigint\imath\mp_int_sqr(input_a input_c)
+  number.bigint\imath\mp_int_sqr(input_a input_c)
   ```
 
   **Реализация C:** [imath.c:697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-697)
@@ -2865,14 +2865,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_sub`](../../docs/core_catalog/bindings/number.lm2#L927)
+- [`number.bigint\mp_int_sub`](../../docs/core_catalog/bindings/number.lm2#L927)
 
   Устанавливает `c` на разницу `a` минус `b`.
 
   **Форма вызова [`mp_int_sub`](../../docs/core_catalog/bindings/number.lm2#L927):**
 
   ```lm2
-  number\bigint\imath\mp_int_sub(input_a input_b input_c)
+  number.bigint\imath\mp_int_sub(input_a input_b input_c)
   ```
 
   **Реализация C:** [imath.c:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-563)
@@ -2885,14 +2885,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_sub_value`](../../docs/core_catalog/bindings/number.lm2#L199)
+- [`number.bigint\mp_int_sub_value`](../../docs/core_catalog/bindings/number.lm2#L199)
 
   Устанавливает `c` на разницу `a` минус `value`.
 
   **Форма вызова [`mp_int_sub_value`](../../docs/core_catalog/bindings/number.lm2#L199):**
 
   ```lm2
-  number\bigint\imath\mp_int_sub_value(input_a input_value input_c)
+  number.bigint\imath\mp_int_sub_value(input_a input_value input_c)
   ```
 
   **Реализация C:** [imath.c:616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-616)
@@ -2905,14 +2905,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_zero`](../../docs/core_catalog/bindings/number.lm2#L1199)
+- [`number.bigint\mp_int_zero`](../../docs/core_catalog/bindings/number.lm2#L1199)
 
   Устанавливает `z` в ноль. Выделенное storage `z` не изменяется.
 
   **Форма вызова [`mp_int_zero`](../../docs/core_catalog/bindings/number.lm2#L1199):**
 
   ```lm2
-  number\bigint\imath\mp_int_zero(input_z)
+  number.bigint\imath\mp_int_zero(input_z)
   ```
 
   **Реализация C:** [imath.c:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-468)
@@ -2925,14 +2925,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mod`](../../docs/core_catalog/bindings/number.lm2#L2128)
+- [`number.bigint\mod`](../../docs/core_catalog/bindings/number.lm2#L2128)
 
   c = a mod b, 0 <= c < b
 
   **Форма вызова [`mp_mod`](../../docs/core_catalog/bindings/number.lm2#L2128):**
 
   ```lm2
-  number\bigint\libtommath\mod(input_a input_b input_c)
+  number.bigint\libtommath\mod(input_a input_b input_c)
   ```
 
   <details>
@@ -2952,14 +2952,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mod_2d`](../../docs/core_catalog/bindings/number.lm2#L1856)
+- [`number.bigint\mod_2d`](../../docs/core_catalog/bindings/number.lm2#L1856)
 
   c = мод 2**b
 
   **Форма вызова [`mp_mod_2d`](../../docs/core_catalog/bindings/number.lm2#L1856):**
 
   ```lm2
-  number\bigint\libtommath\mod_2d(input_a input_b input_c)
+  number.bigint\libtommath\mod_2d(input_a input_b input_c)
   ```
 
   <details>
@@ -2979,14 +2979,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mod_d`](../../docs/core_catalog/bindings/number.lm2#L1924)
+- [`number.bigint\mod_d`](../../docs/core_catalog/bindings/number.lm2#L1924)
 
   c = a mod b, 0 <= c < b
 
   **Форма вызова [`mp_mod_d`](../../docs/core_catalog/bindings/number.lm2#L1924):**
 
   ```lm2
-  number\bigint\libtommath\mod_d(input_a input_b input_c)
+  number.bigint\libtommath\mod_d(input_a input_b input_c)
   ```
 
   **Реализация C:** [bn_mp_mod_d.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_mod_d.c&lang=ru#line-6)
@@ -2999,14 +2999,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mul`](../../docs/core_catalog/bindings/number.lm2#L2136)
+- [`number.bigint\mul`](../../docs/core_catalog/bindings/number.lm2#L2136)
 
   в = а * б
 
   **Форма вызова [`mp_mul`](../../docs/core_catalog/bindings/number.lm2#L2136):**
 
   ```lm2
-  number\bigint\libtommath\mul(input_a input_b input_c)
+  number.bigint\libtommath\mul(input_a input_b input_c)
   ```
 
   <details>
@@ -3026,14 +3026,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mul_2`](../../docs/core_catalog/bindings/number.lm2#L2330)
+- [`number.bigint\mul_2`](../../docs/core_catalog/bindings/number.lm2#L2330)
 
   б = а*2
 
   **Форма вызова [`mp_mul_2`](../../docs/core_catalog/bindings/number.lm2#L2330):**
 
   ```lm2
-  number\bigint\libtommath\mul_2(input_a input_b)
+  number.bigint\libtommath\mul_2(input_a input_b)
   ```
 
   **Реализация C:** [bn_mp_mul_2.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_mul_2.c&lang=ru#line-7)
@@ -3046,14 +3046,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mul_2d`](../../docs/core_catalog/bindings/number.lm2#L1864)
+- [`number.bigint\mul_2d`](../../docs/core_catalog/bindings/number.lm2#L1864)
 
   c = a * 2**b, реализовано как c = a << b
 
   **Форма вызова [`mp_mul_2d`](../../docs/core_catalog/bindings/number.lm2#L1864):**
 
   ```lm2
-  number\bigint\libtommath\mul_2d(input_a input_b input_c)
+  number.bigint\libtommath\mul_2d(input_a input_b input_c)
   ```
 
   <details>
@@ -3073,14 +3073,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mul_d`](../../docs/core_catalog/bindings/number.lm2#L1947)
+- [`number.bigint\mul_d`](../../docs/core_catalog/bindings/number.lm2#L1947)
 
   в = а * б
 
   **Форма вызова [`mp_mul_d`](../../docs/core_catalog/bindings/number.lm2#L1947):**
 
   ```lm2
-  number\bigint\libtommath\mul_d(input_a input_b input_c)
+  number.bigint\libtommath\mul_d(input_a input_b input_c)
   ```
 
   <details>
@@ -3100,14 +3100,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mulmod`](../../docs/core_catalog/bindings/number.lm2#L2029)
+- [`number.bigint\mulmod`](../../docs/core_catalog/bindings/number.lm2#L2029)
 
   d = a * b (модуль c)
 
   **Форма вызова [`mp_mulmod`](../../docs/core_catalog/bindings/number.lm2#L2029):**
 
   ```lm2
-  number\bigint\libtommath\mulmod(input_a input_b input_c input_d)
+  number.bigint\libtommath\mulmod(input_a input_b input_c input_d)
   ```
 
   **Реализация C:** [bn_mp_mulmod.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_mulmod.c&lang=ru#line-7)
@@ -3120,14 +3120,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\neg`](../../docs/core_catalog/bindings/number.lm2#L2337)
+- [`number.bigint\neg`](../../docs/core_catalog/bindings/number.lm2#L2337)
 
   б = -а
 
   **Форма вызова [`mp_neg`](../../docs/core_catalog/bindings/number.lm2#L2337):**
 
   ```lm2
-  number\bigint\libtommath\neg(input_a input_b)
+  number.bigint\libtommath\neg(input_a input_b)
   ```
 
   **Реализация C:** [bn_mp_neg.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_neg.c&lang=ru#line-7)
@@ -3140,14 +3140,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\sqr`](../../docs/core_catalog/bindings/number.lm2#L2344)
+- [`number.bigint\sqr`](../../docs/core_catalog/bindings/number.lm2#L2344)
 
   б = а*а
 
   **Форма вызова [`mp_sqr`](../../docs/core_catalog/bindings/number.lm2#L2344):**
 
   ```lm2
-  number\bigint\libtommath\sqr(input_a input_b)
+  number.bigint\libtommath\sqr(input_a input_b)
   ```
 
   <details>
@@ -3167,14 +3167,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\sub`](../../docs/core_catalog/bindings/number.lm2#L2160)
+- [`number.bigint\sub`](../../docs/core_catalog/bindings/number.lm2#L2160)
 
   в = а - б
 
   **Форма вызова [`mp_sub`](../../docs/core_catalog/bindings/number.lm2#L2160):**
 
   ```lm2
-  number\bigint\libtommath\sub(input_a input_b input_c)
+  number.bigint\libtommath\sub(input_a input_b input_c)
   ```
 
   <details>
@@ -3194,14 +3194,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\sub_d`](../../docs/core_catalog/bindings/number.lm2#L1955)
+- [`number.bigint\sub_d`](../../docs/core_catalog/bindings/number.lm2#L1955)
 
   в = а - б
 
   **Форма вызова [`mp_sub_d`](../../docs/core_catalog/bindings/number.lm2#L1955):**
 
   ```lm2
-  number\bigint\libtommath\sub_d(input_a input_b input_c)
+  number.bigint\libtommath\sub_d(input_a input_b input_c)
   ```
 
   <details>
@@ -3221,14 +3221,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\submod`](../../docs/core_catalog/bindings/number.lm2#L2038)
+- [`number.bigint\submod`](../../docs/core_catalog/bindings/number.lm2#L2038)
 
   d = a - b (по модулю c)
 
   **Форма вызова [`mp_submod`](../../docs/core_catalog/bindings/number.lm2#L2038):**
 
   ```lm2
-  number\bigint\libtommath\submod(input_a input_b input_c input_d)
+  number.bigint\libtommath\submod(input_a input_b input_c input_d)
   ```
 
   **Реализация C:** [bn_mp_submod.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_submod.c&lang=ru#line-7)
@@ -3241,7 +3241,7 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\tc_div_2d`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_29a3ec7f5530c3d9)
+- [`number.bigint\tc_div_2d`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_29a3ec7f5530c3d9)
 
   сдвиг вправо с расширением знака
 
@@ -3257,14 +3257,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\zero`](../../docs/core_catalog/bindings/number.lm2#L3068)
+- [`number.bigint\zero`](../../docs/core_catalog/bindings/number.lm2#L3068)
 
   установить на ноль
 
   **Форма вызова [`mp_zero`](../../docs/core_catalog/bindings/number.lm2#L3068):**
 
   ```lm2
-  number\bigint\libtommath\zero(input_a)
+  number.bigint\libtommath\zero(input_a)
   ```
 
   **Реализация C:** [bn_mp_zero.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_zero.c&lang=ru#line-7)
@@ -3285,14 +3285,14 @@ PositiveInteger:
 | `a`, `b` | Входные рациональные числа; в формах `_int` второй операнд — целое число. |
 | `c`, `r` | Результат арифметики; `reduce` сокращает `r` на месте. |
 
-- [`number\bigint\mp_rat_abs`](../../docs/core_catalog/bindings/number.lm2#L1282)
+- [`number.bigint\mp_rat_abs`](../../docs/core_catalog/bindings/number.lm2#L1282)
 
   Устанавливает `c` в абсолютное значение `a`.
 
   **Форма вызова [`mp_rat_abs`](../../docs/core_catalog/bindings/number.lm2#L1282):**
 
   ```lm2
-  number\bigint\imath\mp_rat_abs(input_a input_c)
+  number.bigint\imath\mp_rat_abs(input_a input_c)
   ```
 
   **Реализация C:** [imrat.c:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-197)
@@ -3305,14 +3305,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_rat_add`](../../docs/core_catalog/bindings/number.lm2#L1247)
+- [`number.bigint\mp_rat_add`](../../docs/core_catalog/bindings/number.lm2#L1247)
 
   Устанавливает `c` в сумму `a` и `b`.
 
   **Форма вызова [`mp_rat_add`](../../docs/core_catalog/bindings/number.lm2#L1247):**
 
   ```lm2
-  number\bigint\imath\mp_rat_add(input_a input_b input_c)
+  number.bigint\imath\mp_rat_add(input_a input_b input_c)
   ```
 
   **Реализация C:** [imrat.c:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-239)
@@ -3337,20 +3337,20 @@ PositiveInteger:
   ExactFractionSum:
       return: int
       run:
-          number\bigint\imath\mp_rat:
-              a := number\bigint\mp_rat_alloc()
-              b := number\bigint\mp_rat_alloc()
-              sum := number\bigint\mp_rat_alloc()
+          number.bigint\imath\mp_rat:
+              a := number.bigint\mp_rat_alloc()
+              b := number.bigint\mp_rat_alloc()
+              sum := number.bigint\mp_rat_alloc()
           Standard\assert(a != 0 && b != 0 && sum != 0)
           text :[32]char
-          Standard\assert(number\bigint\mp_rat_set_value(a 1 6) = ImathNative\okay())
-          Standard\assert(number\bigint\mp_rat_set_value(b 1 3) = ImathNative\okay())
-          Standard\assert(number\bigint\mp_rat_add(a b sum) = ImathNative\okay())
-          Standard\assert(number\bigint\mp_rat_to_string(sum 10 @text[0] 32) = ImathNative\okay())
+          Standard\assert(number.bigint\mp_rat_set_value(a 1 6) = ImathNative\okay())
+          Standard\assert(number.bigint\mp_rat_set_value(b 1 3) = ImathNative\okay())
+          Standard\assert(number.bigint\mp_rat_add(a b sum) = ImathNative\okay())
+          Standard\assert(number.bigint\mp_rat_to_string(sum 10 @text[0] 32) = ImathNative\okay())
           Standard\assert(Standard\strcmp(@text[0] "1/2") = 0)
-          number\bigint\mp_rat_free(sum)
-          number\bigint\mp_rat_free(b)
-          number\bigint\mp_rat_free(a)
+          number.bigint\mp_rat_free(sum)
+          number.bigint\mp_rat_free(b)
+          number.bigint\mp_rat_free(a)
           Standard\puts("1/6 + 1/3 = 1/2")
           return: 0
   ```
@@ -3359,14 +3359,14 @@ PositiveInteger:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_exact_fraction_sum.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_exact_fraction_sum.lm3&lang=ru&ref=main#line-1)
 
-- [`number\bigint\mp_rat_add_int`](../../docs/core_catalog/bindings/number.lm2#L478)
+- [`number.bigint\mp_rat_add_int`](../../docs/core_catalog/bindings/number.lm2#L478)
 
   Устанавливает `c` в сумму `a` и integer `b`.
 
   **Форма вызова [`mp_rat_add_int`](../../docs/core_catalog/bindings/number.lm2#L478):**
 
   ```lm2
-  number\bigint\imath\mp_rat_add_int(input_a input_b input_c)
+  number.bigint\imath\mp_rat_add_int(input_a input_b input_c)
   ```
 
   **Реализация C:** [imrat.c:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-291)
@@ -3379,14 +3379,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_rat_div`](../../docs/core_catalog/bindings/number.lm2#L1255)
+- [`number.bigint\mp_rat_div`](../../docs/core_catalog/bindings/number.lm2#L1255)
 
   Устанавливает для `c` соотношение `a / b`, если это соотношение определено. Он возвращает `MP_UNDEF`, если `b` равен нулю.
 
   **Форма вызова [`mp_rat_div`](../../docs/core_catalog/bindings/number.lm2#L1255):**
 
   ```lm2
-  number\bigint\imath\mp_rat_div(input_a input_b input_c)
+  number.bigint\imath\mp_rat_div(input_a input_b input_c)
   ```
 
   **Реализация C:** [imrat.c:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-263)
@@ -3399,14 +3399,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_rat_div_int`](../../docs/core_catalog/bindings/number.lm2#L487)
+- [`number.bigint\mp_rat_div_int`](../../docs/core_catalog/bindings/number.lm2#L487)
 
   Устанавливает для `c` соотношение `a / b`, если это соотношение определено. Он возвращает `MP_UNDEF`, если `b` равен нулю.
 
   **Форма вызова [`mp_rat_div_int`](../../docs/core_catalog/bindings/number.lm2#L487):**
 
   ```lm2
-  number\bigint\imath\mp_rat_div_int(input_a input_b input_c)
+  number.bigint\imath\mp_rat_div_int(input_a input_b input_c)
   ```
 
   **Реализация C:** [imrat.c:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-324)
@@ -3419,14 +3419,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_rat_mul`](../../docs/core_catalog/bindings/number.lm2#L1263)
+- [`number.bigint\mp_rat_mul`](../../docs/core_catalog/bindings/number.lm2#L1263)
 
   Устанавливает `c` в продукт `a` и `b`.
 
   **Форма вызова [`mp_rat_mul`](../../docs/core_catalog/bindings/number.lm2#L1263):**
 
   ```lm2
-  number\bigint\imath\mp_rat_mul(input_a input_b input_c)
+  number.bigint\imath\mp_rat_mul(input_a input_b input_c)
   ```
 
   **Реализация C:** [imrat.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-247)
@@ -3439,14 +3439,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_rat_mul_int`](../../docs/core_catalog/bindings/number.lm2#L496)
+- [`number.bigint\mp_rat_mul_int`](../../docs/core_catalog/bindings/number.lm2#L496)
 
   Устанавливает `c` в произведение `a` и integer `b`.
 
   **Форма вызова [`mp_rat_mul_int`](../../docs/core_catalog/bindings/number.lm2#L496):**
 
   ```lm2
-  number\bigint\imath\mp_rat_mul_int(input_a input_b input_c)
+  number.bigint\imath\mp_rat_mul_int(input_a input_b input_c)
   ```
 
   **Реализация C:** [imrat.c:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-311)
@@ -3459,14 +3459,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_rat_neg`](../../docs/core_catalog/bindings/number.lm2#L1297)
+- [`number.bigint\mp_rat_neg`](../../docs/core_catalog/bindings/number.lm2#L1297)
 
   Устанавливает `c` в абсолютное значение `a`.
 
   **Форма вызова [`mp_rat_neg`](../../docs/core_catalog/bindings/number.lm2#L1297):**
 
   ```lm2
-  number\bigint\imath\mp_rat_neg(input_a input_c)
+  number.bigint\imath\mp_rat_neg(input_a input_c)
   ```
 
   **Реализация C:** [imrat.c:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-208)
@@ -3479,14 +3479,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_rat_recip`](../../docs/core_catalog/bindings/number.lm2#L1304)
+- [`number.bigint\mp_rat_recip`](../../docs/core_catalog/bindings/number.lm2#L1304)
 
   Устанавливает `c` в значение, обратное `a`, если обратное значение определено. Он возвращает `MP_UNDEF`, если `a` равен нулю.
 
   **Форма вызова [`mp_rat_recip`](../../docs/core_catalog/bindings/number.lm2#L1304):**
 
   ```lm2
-  number\bigint\imath\mp_rat_recip(input_a input_c)
+  number.bigint\imath\mp_rat_recip(input_a input_c)
   ```
 
   **Реализация C:** [imrat.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-219)
@@ -3499,14 +3499,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_rat_sub`](../../docs/core_catalog/bindings/number.lm2#L1271)
+- [`number.bigint\mp_rat_sub`](../../docs/core_catalog/bindings/number.lm2#L1271)
 
   Устанавливает `c` на разницу `a` минус `b`.
 
   **Форма вызова [`mp_rat_sub`](../../docs/core_catalog/bindings/number.lm2#L1271):**
 
   ```lm2
-  number\bigint\imath\mp_rat_sub(input_a input_b input_c)
+  number.bigint\imath\mp_rat_sub(input_a input_b input_c)
   ```
 
   **Реализация C:** [imrat.c:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-243)
@@ -3519,14 +3519,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_rat_sub_int`](../../docs/core_catalog/bindings/number.lm2#L505)
+- [`number.bigint\mp_rat_sub_int`](../../docs/core_catalog/bindings/number.lm2#L505)
 
   Устанавливает `c` на разницу `a` минус integer `b`.
 
   **Форма вызова [`mp_rat_sub_int`](../../docs/core_catalog/bindings/number.lm2#L505):**
 
   ```lm2
-  number\bigint\imath\mp_rat_sub_int(input_a input_b input_c)
+  number.bigint\imath\mp_rat_sub_int(input_a input_b input_c)
   ```
 
   **Реализация C:** [imrat.c:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-301)
@@ -3539,14 +3539,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_rat_zero`](../../docs/core_catalog/bindings/number.lm2#L1400)
+- [`number.bigint\mp_rat_zero`](../../docs/core_catalog/bindings/number.lm2#L1400)
 
   Устанавливает `r` в ноль. Выделенное storage `r` не изменяется.
 
   **Форма вызова [`mp_rat_zero`](../../docs/core_catalog/bindings/number.lm2#L1400):**
 
   ```lm2
-  number\bigint\imath\mp_rat_zero(input_r)
+  number.bigint\imath\mp_rat_zero(input_r)
   ```
 
   <a id="worked-capi_6b770423b24a6e73"></a>
@@ -3556,7 +3556,7 @@ PositiveInteger:
 
   ```lm2
   if: hasItem
-      number\bigint\imath\mp_rat_zero(r)
+      number.bigint\imath\mp_rat_zero(r)
       calls += 1
   ```
 
@@ -3580,14 +3580,14 @@ PositiveInteger:
 | `a`, `b` | Целые операнды логической операции; в shift-формах `b` задаёт число битов. |
 | `c`, `z` | Место для результата; операции без отдельного назначения меняют переданное число. |
 
-- [`number\bigint\and`](../../docs/core_catalog/bindings/number.lm2#L2096)
+- [`number.bigint\and`](../../docs/core_catalog/bindings/number.lm2#L2096)
 
   два дополнения и
 
   **Форма вызова [`mp_and`](../../docs/core_catalog/bindings/number.lm2#L2096):**
 
   ```lm2
-  number\bigint\libtommath\and(input_a input_b input_c)
+  number.bigint\libtommath\and(input_a input_b input_c)
   ```
 
   **Реализация C:** [bn_mp_and.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_and.c&lang=ru#line-7)
@@ -3600,14 +3600,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\cnt_lsb`](../../docs/core_catalog/bindings/number.lm2#L2887)
+- [`number.bigint\cnt_lsb`](../../docs/core_catalog/bindings/number.lm2#L2887)
 
   Подсчитывает количество младших разрядов, которые равны нулю перед первым нулевым bit.
 
   **Форма вызова [`mp_cnt_lsb`](../../docs/core_catalog/bindings/number.lm2#L2887):**
 
   ```lm2
-  number\bigint\libtommath\cnt_lsb(input_a)
+  number.bigint\libtommath\cnt_lsb(input_a)
   ```
 
   **Реализация C:** [bn_mp_cnt_lsb.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_cnt_lsb.c&lang=ru#line-11)
@@ -3620,14 +3620,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\complement`](../../docs/core_catalog/bindings/number.lm2#L2309)
+- [`number.bigint\complement`](../../docs/core_catalog/bindings/number.lm2#L2309)
 
   b = ~a (побитовое нет, два дополнения)
 
   **Форма вызова [`mp_complement`](../../docs/core_catalog/bindings/number.lm2#L2309):**
 
   ```lm2
-  number\bigint\libtommath\complement(input_a input_b)
+  number.bigint\libtommath\complement(input_a input_b)
   ```
 
   <details>
@@ -3647,14 +3647,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\count_bits`](../../docs/core_catalog/bindings/number.lm2#L2893)
+- [`number.bigint\count_bits`](../../docs/core_catalog/bindings/number.lm2#L2893)
 
   ---> преобразование системы счисления <---
 
   **Форма вызова [`mp_count_bits`](../../docs/core_catalog/bindings/number.lm2#L2893):**
 
   ```lm2
-  number\bigint\libtommath\count_bits(input_a)
+  number.bigint\libtommath\count_bits(input_a)
   ```
 
   <details>
@@ -3674,14 +3674,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_count_bits`](../../docs/core_catalog/bindings/number.lm2#L1149)
+- [`number.bigint\mp_int_count_bits`](../../docs/core_catalog/bindings/number.lm2#L1149)
 
   Возвращает количество значащих bit в `z`.
 
   **Форма вызова [`mp_int_count_bits`](../../docs/core_catalog/bindings/number.lm2#L1149):**
 
   ```lm2
-  number\bigint\imath\mp_int_count_bits(input_z)
+  number.bigint\imath\mp_int_count_bits(input_z)
   ```
 
   <a id="worked-capi_4035b2b0b90684c3"></a>
@@ -3691,10 +3691,10 @@ PositiveInteger:
 
   ```lm2
   ReadMpIntCountBits:
-      z :number\bigint\imath\mp_int
-      return: number\bigint\imath\mp_size
+      z :number.bigint\imath\mp_int
+      return: number.bigint\imath\mp_size
       run:
-          return: number\bigint\imath\mp_int_count_bits(z)
+          return: number.bigint\imath\mp_int_count_bits(z)
   ```
 
   При вызове `run` получим значение типа `mp_size`. Его можно передать следующему методу с таким же типом входа.
@@ -3709,14 +3709,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\lshd`](../../docs/core_catalog/bindings/number.lm2#L2502)
+- [`number.bigint\lshd`](../../docs/core_catalog/bindings/number.lm2#L2502)
 
   сдвиг влево на цифры "b"
 
   **Форма вызова [`mp_lshd`](../../docs/core_catalog/bindings/number.lm2#L2502):**
 
   ```lm2
-  number\bigint\libtommath\lshd(input_a input_b)
+  number.bigint\libtommath\lshd(input_a input_b)
   ```
 
   <details>
@@ -3736,14 +3736,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\or`](../../docs/core_catalog/bindings/number.lm2#L2144)
+- [`number.bigint\or`](../../docs/core_catalog/bindings/number.lm2#L2144)
 
   два дополнения или
 
   **Форма вызова [`mp_or`](../../docs/core_catalog/bindings/number.lm2#L2144):**
 
   ```lm2
-  number\bigint\libtommath\or(input_a input_b input_c)
+  number.bigint\libtommath\or(input_a input_b input_c)
   ```
 
   **Реализация C:** [bn_mp_or.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_or.c&lang=ru#line-7)
@@ -3756,14 +3756,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\rshd`](../../docs/core_catalog/bindings/number.lm2#L2521)
+- [`number.bigint\rshd`](../../docs/core_catalog/bindings/number.lm2#L2521)
 
   сдвиг вправо на цифры "b"
 
   **Форма вызова [`mp_rshd`](../../docs/core_catalog/bindings/number.lm2#L2521):**
 
   ```lm2
-  number\bigint\libtommath\rshd(input_a input_b)
+  number.bigint\libtommath\rshd(input_a input_b)
   ```
 
   <details>
@@ -3783,7 +3783,7 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\tc_and`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_2b330026a0a322c8)
+- [`number.bigint\tc_and`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_2b330026a0a322c8)
 
   c = a AND b (двоичное дополнение)
 
@@ -3799,7 +3799,7 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\tc_or`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_9b41d7077a18fb99)
+- [`number.bigint\tc_or`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_9b41d7077a18fb99)
 
   c = a OR b (двоичное дополнение)
 
@@ -3815,7 +3815,7 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\tc_xor`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_daec448a93946ab0)
+- [`number.bigint\tc_xor`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_daec448a93946ab0)
 
   c = a XOR b (двоичное дополнение)
 
@@ -3831,14 +3831,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\xor`](../../docs/core_catalog/bindings/number.lm2#L2168)
+- [`number.bigint\xor`](../../docs/core_catalog/bindings/number.lm2#L2168)
 
   два дополнения XOR
 
   **Форма вызова [`mp_xor`](../../docs/core_catalog/bindings/number.lm2#L2168):**
 
   ```lm2
-  number\bigint\libtommath\xor(input_a input_b input_c)
+  number.bigint\libtommath\xor(input_a input_b input_c)
   ```
 
   **Реализация C:** [bn_mp_xor.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_xor.c&lang=ru#line-7)
@@ -3856,14 +3856,14 @@ PositiveInteger:
 
 **Аргументы:** `ndigits` — Число машинных цифр, задающее стандартную вместимость вновь создаваемых чисел imath.
 
-- [`number\bigint\mp_int_default_precision`](../../docs/core_catalog/bindings/number.lm2#L1424)
+- [`number.bigint\mp_int_default_precision`](../../docs/core_catalog/bindings/number.lm2#L1424)
 
   Устанавливает количество цифр по умолчанию, выделенное для `mp_int`, созданного `mp_int_init_size()` с помощью `prec == 0`. Распределения округляются до кратных этому значению. `MP_DEFAULT_PREC` — значение по умолчанию. Требуется `ndigits > 0`.
 
   **Форма вызова [`mp_int_default_precision`](../../docs/core_catalog/bindings/number.lm2#L1424):**
 
   ```lm2
-  number\bigint\imath\mp_int_default_precision(input_ndigits)
+  number.bigint\imath\mp_int_default_precision(input_ndigits)
   ```
 
   <a id="worked-capi_c4a5d88c5d657b33"></a>
@@ -3873,7 +3873,7 @@ PositiveInteger:
 
   ```lm2
   if: hasItem
-      number\bigint\imath\mp_int_default_precision(ndigits)
+      number.bigint\imath\mp_int_default_precision(ndigits)
       calls += 1
   ```
 
@@ -3898,14 +3898,14 @@ PositiveInteger:
 | `c`, `ret` | Место для результата. |
 | `fast` | Выбор ускоренного алгоритма в форме, принимающей этот параметр. |
 
-- [`number\bigint\op_2expt`](../../docs/core_catalog/bindings/number.lm2#L2510)
+- [`number.bigint\op_2expt`](../../docs/core_catalog/bindings/number.lm2#L2510)
 
   вычисляет a = 2**b
 
   **Форма вызова [`mp_2expt`](../../docs/core_catalog/bindings/number.lm2#L2510):**
 
   ```lm2
-  number\bigint\libtommath\op_2expt(input_a input_b)
+  number.bigint\libtommath\op_2expt(input_a input_b)
   ```
 
   <details>
@@ -3939,13 +3939,13 @@ PositiveInteger:
   HundredBitInteger:
       return: int
       run:
-          value :number\bigint\libtommath\mp_int
+          value :number.bigint\libtommath\mp_int
           text :[32]char
-          Standard\assert(number\bigint\init(@value) = LibTomMathNative\okay())
-          Standard\assert(number\bigint\op_2expt(@value 100) = LibTomMathNative\okay())
-          Standard\assert(number\bigint\to_radix(@value @text[0] 32 0 10) = LibTomMathNative\okay())
+          Standard\assert(number.bigint\init(@value) = LibTomMathNative\okay())
+          Standard\assert(number.bigint\op_2expt(@value 100) = LibTomMathNative\okay())
+          Standard\assert(number.bigint\to_radix(@value @text[0] 32 0 10) = LibTomMathNative\okay())
           Standard\assert(Standard\strcmp(@text[0] "1267650600228229401496703205376") = 0)
-          number\bigint\clear(@value)
+          number.bigint\clear(@value)
           Standard\puts("2^100 = 1267650600228229401496703205376")
           return: 0
   ```
@@ -3954,7 +3954,7 @@ PositiveInteger:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_hundred_bit_integer.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_hundred_bit_integer.lm3&lang=ru&ref=main#line-1)
 
-- [`number\bigint\expt_d`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_e51991dbf753d87d)
+- [`number.bigint\expt_d`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_e51991dbf753d87d)
 
   **Форма вызова `mp_expt_d`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -3968,7 +3968,7 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\expt_d_ex`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_faa180432200c00b)
+- [`number.bigint\expt_d_ex`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_faa180432200c00b)
 
   **Форма вызова `mp_expt_d_ex`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -3982,14 +3982,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\expt_n`](../../docs/core_catalog/bindings/number.lm2#L1848)
+- [`number.bigint\expt_n`](../../docs/core_catalog/bindings/number.lm2#L1848)
 
   с = а**б
 
   **Форма вызова [`mp_expt_n`](../../docs/core_catalog/bindings/number.lm2#L1848):**
 
   ```lm2
-  number\bigint\libtommath\expt_n(input_a input_b input_c)
+  number.bigint\libtommath\expt_n(input_a input_b input_c)
   ```
 
   <details>
@@ -4009,7 +4009,7 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\expt_u32`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_e96d4cc438076720)
+- [`number.bigint\expt_u32`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_e96d4cc438076720)
 
   **Форма вызова `mp_expt_u32`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -4023,14 +4023,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_expt`](../../docs/core_catalog/bindings/number.lm2#L215)
+- [`number.bigint\mp_int_expt`](../../docs/core_catalog/bindings/number.lm2#L215)
 
   Устанавливает для `c` значение `a`, возведенное в степень `b`. Он возвращает `MP_RANGE`, если `b < 0`.
 
   **Форма вызова [`mp_int_expt`](../../docs/core_catalog/bindings/number.lm2#L215):**
 
   ```lm2
-  number\bigint\imath\mp_int_expt(input_a input_b input_c)
+  number.bigint\imath\mp_int_expt(input_a input_b input_c)
   ```
 
   **Реализация C:** [imath.c:865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-865)
@@ -4043,14 +4043,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_expt_full`](../../docs/core_catalog/bindings/number.lm2#L883)
+- [`number.bigint\mp_int_expt_full`](../../docs/core_catalog/bindings/number.lm2#L883)
 
   Устанавливает для `c` значение `a`, возведенное в степень `b`. Он возвращает `MP_RANGE`), если `b < 0`.
 
   **Форма вызова [`mp_int_expt_full`](../../docs/core_catalog/bindings/number.lm2#L883):**
 
   ```lm2
-  number\bigint\imath\mp_int_expt_full(input_a input_b input_c)
+  number.bigint\imath\mp_int_expt_full(input_a input_b input_c)
   ```
 
   **Реализация C:** [imath.c:913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-913)
@@ -4063,14 +4063,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_expt_value`](../../docs/core_catalog/bindings/number.lm2#L777)
+- [`number.bigint\mp_int_expt_value`](../../docs/core_catalog/bindings/number.lm2#L777)
 
   Устанавливает для `c` значение `a`, возведенное в степень `b`. Он возвращает `MP_RANGE`, если `b < 0`.
 
   **Форма вызова [`mp_int_expt_value`](../../docs/core_catalog/bindings/number.lm2#L777):**
 
   ```lm2
-  number\bigint\imath\mp_int_expt_value(input_a input_b input_c)
+  number.bigint\imath\mp_int_expt_value(input_a input_b input_c)
   ```
 
   **Реализация C:** [imath.c:889](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-889)
@@ -4083,14 +4083,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_root`](../../docs/core_catalog/bindings/number.lm2#L226)
+- [`number.bigint\mp_int_root`](../../docs/core_catalog/bindings/number.lm2#L226)
 
   Устанавливает для `c` наибольшее integer, не меньшее `b`-го корня из `a`, используя алгоритм поиска корня Ньютона. Он возвращает `MP_UNDEF`, если `a < 0` и `b` четные.
 
   **Форма вызова [`mp_int_root`](../../docs/core_catalog/bindings/number.lm2#L226):**
 
   ```lm2
-  number\bigint\imath\mp_int_root(input_a input_b input_c)
+  number.bigint\imath\mp_int_root(input_a input_b input_c)
   ```
 
   <details>
@@ -4110,14 +4110,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_sqrt`](../../docs/core_catalog/bindings/number.lm2#L1034)
+- [`number.bigint\mp_int_sqrt`](../../docs/core_catalog/bindings/number.lm2#L1034)
 
   Устанавливает для `c` наибольшее integer, не меньшее квадратного корня из `a`. Это частный случай `mp_int_root()`.
 
   **Форма вызова [`mp_int_sqrt`](../../docs/core_catalog/bindings/number.lm2#L1034):**
 
   ```lm2
-  number\bigint\imath\mp_int_sqrt(input_a input_c)
+  number.bigint\imath\mp_int_sqrt(input_a input_c)
   ```
 
   <a id="worked-capi_329d8178587c8d73"></a>
@@ -4127,11 +4127,11 @@ PositiveInteger:
 
   ```lm2
   ReadMpIntSqrt:
-      a :number\bigint\imath\mp_int
-      c :number\bigint\imath\mp_int
-      return: number\bigint\imath\mp_result
+      a :number.bigint\imath\mp_int
+      c :number.bigint\imath\mp_int
+      return: number.bigint\imath\mp_result
       run:
-          return: number\bigint\imath\mp_int_sqrt(a c)
+          return: number.bigint\imath\mp_int_sqrt(a c)
   ```
 
   При вызове `run` получим значение типа `mp_result`. Его можно передать следующему методу с таким же типом входа.
@@ -4146,14 +4146,14 @@ PositiveInteger:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\bigint\log_n`](../../docs/core_catalog/bindings/number.lm2#L1801)
+- [`number.bigint\log_n`](../../docs/core_catalog/bindings/number.lm2#L1801)
 
   integer логарифм по основанию integer
 
   **Форма вызова [`mp_log_n`](../../docs/core_catalog/bindings/number.lm2#L1801):**
 
   ```lm2
-  number\bigint\libtommath\log_n(input_a input_base input_c)
+  number.bigint\libtommath\log_n(input_a input_base input_c)
   ```
 
   **Реализация C:** [bn_mp_log_n.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_log_n.c&lang=ru#line-6)
@@ -4166,7 +4166,7 @@ PositiveInteger:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\bigint\log_u32`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_77d4ecf2485fd4db)
+- [`number.bigint\log_u32`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_77d4ecf2485fd4db)
 
   **Форма вызова `mp_log_u32`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -4180,7 +4180,7 @@ PositiveInteger:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\bigint\n_root`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_d91ded948cc87e45)
+- [`number.bigint\n_root`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_d91ded948cc87e45)
 
   **Форма вызова `mp_n_root`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -4194,7 +4194,7 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\n_root_ex`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_c0e5e0c8808e062d)
+- [`number.bigint\n_root_ex`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_c0e5e0c8808e062d)
 
   **Форма вызова `mp_n_root_ex`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -4208,14 +4208,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_rat_expt`](../../docs/core_catalog/bindings/number.lm2#L685)
+- [`number.bigint\mp_rat_expt`](../../docs/core_catalog/bindings/number.lm2#L685)
 
   Устанавливает для `c` значение `a`, возведенное в степень `b`. Он возвращает `MP_RANGE`, если `b < 0`.
 
   **Форма вызова [`mp_rat_expt`](../../docs/core_catalog/bindings/number.lm2#L685):**
 
   ```lm2
-  number\bigint\imath\mp_rat_expt(input_a input_b input_c)
+  number.bigint\imath\mp_rat_expt(input_a input_b input_c)
   ```
 
   **Реализация C:** [imrat.c:340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-340)
@@ -4228,14 +4228,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\root_n`](../../docs/core_catalog/bindings/number.lm2#L1872)
+- [`number.bigint\root_n`](../../docs/core_catalog/bindings/number.lm2#L1872)
 
   находит один из корней b-й степени a, такой что |c|**b <= |a|
 
   **Форма вызова [`mp_root_n`](../../docs/core_catalog/bindings/number.lm2#L1872):**
 
   ```lm2
-  number\bigint\libtommath\root_n(input_a input_b input_c)
+  number.bigint\libtommath\root_n(input_a input_b input_c)
   ```
 
   <details>
@@ -4261,7 +4261,7 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\root_u32`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_0b572148d32896ad)
+- [`number.bigint\root_u32`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_0b572148d32896ad)
 
   **Форма вызова `mp_root_u32`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -4275,14 +4275,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\sqrt`](../../docs/core_catalog/bindings/number.lm2#L2368)
+- [`number.bigint\sqrt`](../../docs/core_catalog/bindings/number.lm2#L2368)
 
   специальный алгоритм sqrt
 
   **Форма вызова [`mp_sqrt`](../../docs/core_catalog/bindings/number.lm2#L2368):**
 
   ```lm2
-  number\bigint\libtommath\sqrt(input_arg input_ret)
+  number.bigint\libtommath\sqrt(input_arg input_ret)
   ```
 
   <details>
@@ -4318,14 +4318,14 @@ PositiveInteger:
 | `t`, `size`, `flags` | Число раундов проверки простоты, требуемая разрядность и свойства генерируемого простого числа. |
 | `mu`, `rho` | Заранее подготовленные коэффициенты редукции Barrett/Montgomery. |
 
-- [`number\bigint\dr_is_modulus`](../../docs/core_catalog/bindings/number.lm2#L2933)
+- [`number.bigint\dr_is_modulus`](../../docs/core_catalog/bindings/number.lm2#L2933)
 
   возвращает 1, если a является допустимым модулем DR
 
   **Форма вызова [`mp_dr_is_modulus`](../../docs/core_catalog/bindings/number.lm2#L2933):**
 
   ```lm2
-  number\bigint\libtommath\dr_is_modulus(input_a)
+  number.bigint\libtommath\dr_is_modulus(input_a)
   ```
 
   <details>
@@ -4345,14 +4345,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\dr_reduce`](../../docs/core_catalog/bindings/number.lm2#L2725)
+- [`number.bigint\dr_reduce`](../../docs/core_catalog/bindings/number.lm2#L2725)
 
   уменьшает по модулю n, используя method уменьшенного основания
 
   **Форма вызова [`mp_dr_reduce`](../../docs/core_catalog/bindings/number.lm2#L2725):**
 
   ```lm2
-  number\bigint\libtommath\dr_reduce(input_x input_n input_k)
+  number.bigint\libtommath\dr_reduce(input_x input_n input_k)
   ```
 
   <details>
@@ -4382,14 +4382,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\dr_setup`](../../docs/core_catalog/bindings/number.lm2#L2276)
+- [`number.bigint\dr_setup`](../../docs/core_catalog/bindings/number.lm2#L2276)
 
   устанавливает значение "d", необходимое для mp_dr_reduce
 
   **Форма вызова [`mp_dr_setup`](../../docs/core_catalog/bindings/number.lm2#L2276):**
 
   ```lm2
-  number\bigint\libtommath\dr_setup(input_a input_d)
+  number.bigint\libtommath\dr_setup(input_a input_d)
   ```
 
   <details>
@@ -4409,14 +4409,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\exptmod`](../../docs/core_catalog/bindings/number.lm2#L2006)
+- [`number.bigint\exptmod`](../../docs/core_catalog/bindings/number.lm2#L2006)
 
   Y = G**X (мод. P)
 
   **Форма вызова [`mp_exptmod`](../../docs/core_catalog/bindings/number.lm2#L2006):**
 
   ```lm2
-  number\bigint\libtommath\exptmod(input_G input_X input_P input_Y)
+  number.bigint\libtommath\exptmod(input_G input_X input_P input_Y)
   ```
 
   <details>
@@ -4436,14 +4436,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\exteuclid`](../../docs/core_catalog/bindings/number.lm2#L2212)
+- [`number.bigint\exteuclid`](../../docs/core_catalog/bindings/number.lm2#L2212)
 
   выдает такое значение, что U1*a + U2*b = U3
 
   **Форма вызова [`mp_exteuclid`](../../docs/core_catalog/bindings/number.lm2#L2212):**
 
   ```lm2
-  number\bigint\libtommath\exteuclid(input_a input_b input_U1 input_U2 input_U3)
+  number.bigint\libtommath\exteuclid(input_a input_b input_U1 input_U2 input_U3)
   ```
 
   <details>
@@ -4463,14 +4463,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\gcd`](../../docs/core_catalog/bindings/number.lm2#L2104)
+- [`number.bigint\gcd`](../../docs/core_catalog/bindings/number.lm2#L2104)
 
   в = (а, б)
 
   **Форма вызова [`mp_gcd`](../../docs/core_catalog/bindings/number.lm2#L2104):**
 
   ```lm2
-  number\bigint\libtommath\gcd(input_a input_b input_c)
+  number.bigint\libtommath\gcd(input_a input_b input_c)
   ```
 
   <details>
@@ -4490,14 +4490,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_divisible_value`](../../docs/core_catalog/bindings/number.lm2#L112)
+- [`number.bigint\mp_int_divisible_value`](../../docs/core_catalog/bindings/number.lm2#L112)
 
   Сообщает, делится ли `a` на `v`.
 
   **Форма вызова [`mp_int_divisible_value`](../../docs/core_catalog/bindings/number.lm2#L112):**
 
   ```lm2
-  number\bigint\imath\mp_int_divisible_value(input_a input_v)
+  number.bigint\imath\mp_int_divisible_value(input_a input_v)
   ```
 
   <a id="worked-capi_931e35ff38e82c55"></a>
@@ -4507,7 +4507,7 @@ PositiveInteger:
 
   ```lm2
   matches :int 0
-  flag :native_bool number\bigint\imath\mp_int_divisible_value(a v)
+  flag :native_bool number.bigint\imath\mp_int_divisible_value(a v)
   if: flag
       matches += 1
   ```
@@ -4524,14 +4524,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_egcd`](../../docs/core_catalog/bindings/number.lm2#L947)
+- [`number.bigint\mp_int_egcd`](../../docs/core_catalog/bindings/number.lm2#L947)
 
   Устанавливает для `c` наибольший общий делитель `a` и `b`, а для `x` и `y` — значения, удовлетворяющие тождеству Безу `gcd(a, b) = ax + by`.
 
   **Форма вызова [`mp_int_egcd`](../../docs/core_catalog/bindings/number.lm2#L947):**
 
   ```lm2
-  number\bigint\imath\mp_int_egcd(input_a input_b input_c input_x input_y)
+  number.bigint\imath\mp_int_egcd(input_a input_b input_c input_x input_y)
   ```
 
   <details>
@@ -4553,14 +4553,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_exptmod`](../../docs/core_catalog/bindings/number.lm2#L965)
+- [`number.bigint\mp_int_exptmod`](../../docs/core_catalog/bindings/number.lm2#L965)
 
   Устанавливает для `c` значение `a`, возведенное в степень `b`, уменьшенное по модулю `m`. Он возвращает `MP_RANGE`, если `b < 0`, или `MP_UNDEF`, если `m == 0`.
 
   **Форма вызова [`mp_int_exptmod`](../../docs/core_catalog/bindings/number.lm2#L965):**
 
   ```lm2
-  number\bigint\imath\mp_int_exptmod(input_a input_b input_m input_c)
+  number.bigint\imath\mp_int_exptmod(input_a input_b input_m input_c)
   ```
 
   **Реализация C:** [imath.c:1001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-1001)
@@ -4573,14 +4573,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_exptmod_bvalue`](../../docs/core_catalog/bindings/number.lm2#L762)
+- [`number.bigint\mp_int_exptmod_bvalue`](../../docs/core_catalog/bindings/number.lm2#L762)
 
   Устанавливает для `c` значение `value`, возведенное в степень `b` по модулю `m`. Он возвращает `MP_RANGE`, если `b < 0`, или `MP_UNDEF`, если `m == 0`.
 
   **Форма вызова [`mp_int_exptmod_bvalue`](../../docs/core_catalog/bindings/number.lm2#L762):**
 
   ```lm2
-  number\bigint\imath\mp_int_exptmod_bvalue(input_value input_b input_m input_c)
+  number.bigint\imath\mp_int_exptmod_bvalue(input_value input_b input_m input_c)
   ```
 
   **Реализация C:** [imath.c:1039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-1039)
@@ -4593,14 +4593,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_exptmod_evalue`](../../docs/core_catalog/bindings/number.lm2#L266)
+- [`number.bigint\mp_int_exptmod_evalue`](../../docs/core_catalog/bindings/number.lm2#L266)
 
   Устанавливает для `c` значение `a`, возведенное в степень `value` по модулю `m`. Он возвращает `MP_RANGE`, если `value < 0`, или `MP_UNDEF`, если `m == 0`.
 
   **Форма вызова [`mp_int_exptmod_evalue`](../../docs/core_catalog/bindings/number.lm2#L266):**
 
   ```lm2
-  number\bigint\imath\mp_int_exptmod_evalue(input_a input_value input_m input_c)
+  number.bigint\imath\mp_int_exptmod_evalue(input_a input_value input_m input_c)
   ```
 
   **Реализация C:** [imath.c:1030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-1030)
@@ -4613,14 +4613,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_exptmod_known`](../../docs/core_catalog/bindings/number.lm2#L834)
+- [`number.bigint\mp_int_exptmod_known`](../../docs/core_catalog/bindings/number.lm2#L834)
 
   Устанавливает `c` в значение `a`, возведенное в степень `b`, уменьшенное по модулю `m`, с учетом заранее вычисленной константы приведения `mu`, определенной для алгоритма модульного приведения Барретта.
 
   **Форма вызова [`mp_int_exptmod_known`](../../docs/core_catalog/bindings/number.lm2#L834):**
 
   ```lm2
-  number\bigint\imath\mp_int_exptmod_known(input_a input_b input_m input_mu input_c)
+  number.bigint\imath\mp_int_exptmod_known(input_a input_b input_m input_mu input_c)
   ```
 
   <details>
@@ -4640,14 +4640,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_gcd`](../../docs/core_catalog/bindings/number.lm2#L894)
+- [`number.bigint\mp_int_gcd`](../../docs/core_catalog/bindings/number.lm2#L894)
 
   Устанавливает `c` как наибольший общий делитель `a` и `b`.
 
   **Форма вызова [`mp_int_gcd`](../../docs/core_catalog/bindings/number.lm2#L894):**
 
   ```lm2
-  number\bigint\imath\mp_int_gcd(input_a input_b input_c)
+  number.bigint\imath\mp_int_gcd(input_a input_b input_c)
   ```
 
   <details>
@@ -4669,14 +4669,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_invmod`](../../docs/core_catalog/bindings/number.lm2#L1062)
+- [`number.bigint\mp_int_invmod`](../../docs/core_catalog/bindings/number.lm2#L1062)
 
   Устанавливает `c` в мультипликативное значение, обратное `a` по модулю `m`, если он существует. Вычисляется наименьший неотрицательный представитель class конгруэнтности.
 
   **Форма вызова [`mp_int_invmod`](../../docs/core_catalog/bindings/number.lm2#L1062):**
 
   ```lm2
-  number\bigint\imath\mp_int_invmod(input_a input_m input_c)
+  number.bigint\imath\mp_int_invmod(input_a input_m input_c)
   ```
 
   <details>
@@ -4696,14 +4696,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_lcm`](../../docs/core_catalog/bindings/number.lm2#L905)
+- [`number.bigint\mp_int_lcm`](../../docs/core_catalog/bindings/number.lm2#L905)
 
   Устанавливает `c` как наименьшее общее кратное `a` и `b`.
 
   **Форма вызова [`mp_int_lcm`](../../docs/core_catalog/bindings/number.lm2#L905):**
 
   ```lm2
-  number\bigint\imath\mp_int_lcm(input_a input_b input_c)
+  number.bigint\imath\mp_int_lcm(input_a input_b input_c)
   ```
 
   <details>
@@ -4723,14 +4723,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_redux_const`](../../docs/core_catalog/bindings/number.lm2#L1088)
+- [`number.bigint\mp_int_redux_const`](../../docs/core_catalog/bindings/number.lm2#L1088)
 
   Устанавливает `c` в константу уменьшения Барретта по модулю `m`. Требуется, чтобы `c` и `m` указывали на разные местоположения.
 
   **Форма вызова [`mp_int_redux_const`](../../docs/core_catalog/bindings/number.lm2#L1088):**
 
   ```lm2
-  number\bigint\imath\mp_int_redux_const(input_m input_c)
+  number.bigint\imath\mp_int_redux_const(input_m input_c)
   ```
 
   **Реализация C:** [imath.c:1076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-1076)
@@ -4743,14 +4743,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\invmod`](../../docs/core_catalog/bindings/number.lm2#L2112)
+- [`number.bigint\invmod`](../../docs/core_catalog/bindings/number.lm2#L2112)
 
   c = 1/a (мод b)
 
   **Форма вызова [`mp_invmod`](../../docs/core_catalog/bindings/number.lm2#L2112):**
 
   ```lm2
-  number\bigint\libtommath\invmod(input_a input_b input_c)
+  number.bigint\libtommath\invmod(input_a input_b input_c)
   ```
 
   <details>
@@ -4770,7 +4770,7 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\jacobi`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_07e0ef36e514c2ef)
+- [`number.bigint\jacobi`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_07e0ef36e514c2ef)
 
   вычисляет Якоби c = (a | n) (или Лежандра, если b простое число)
 
@@ -4786,14 +4786,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\kronecker`](../../docs/core_catalog/bindings/number.lm2#L2052)
+- [`number.bigint\kronecker`](../../docs/core_catalog/bindings/number.lm2#L2052)
 
   вычисляет символ Кронекера c = (a | p) (как jacobi(), но с {a,p} в Z
 
   **Форма вызова [`mp_kronecker`](../../docs/core_catalog/bindings/number.lm2#L2052):**
 
   ```lm2
-  number\bigint\libtommath\kronecker(input_a input_p input_c)
+  number.bigint\libtommath\kronecker(input_a input_p input_c)
   ```
 
   <details>
@@ -4815,14 +4815,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\lcm`](../../docs/core_catalog/bindings/number.lm2#L2120)
+- [`number.bigint\lcm`](../../docs/core_catalog/bindings/number.lm2#L2120)
 
   c = [a, b] или (a*b)/(a, b)
 
   **Форма вызова [`mp_lcm`](../../docs/core_catalog/bindings/number.lm2#L2120):**
 
   ```lm2
-  number\bigint\libtommath\lcm(input_a input_b input_c)
+  number.bigint\libtommath\lcm(input_a input_b input_c)
   ```
 
   <details>
@@ -4842,14 +4842,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\montgomery_calc_normalization`](../../docs/core_catalog/bindings/number.lm2#L2675)
+- [`number.bigint\montgomery_calc_normalization`](../../docs/core_catalog/bindings/number.lm2#L2675)
 
   вычисляет a = B**n mod b без деления и умножения, что полезно для нормализации чисел в системе Монтгомери.
 
   **Форма вызова [`mp_montgomery_calc_normalization`](../../docs/core_catalog/bindings/number.lm2#L2675):**
 
   ```lm2
-  number\bigint\libtommath\montgomery_calc_normalization(input_a input_b)
+  number.bigint\libtommath\montgomery_calc_normalization(input_a input_b)
   ```
 
   <details>
@@ -4871,14 +4871,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\montgomery_reduce`](../../docs/core_catalog/bindings/number.lm2#L2711)
+- [`number.bigint\montgomery_reduce`](../../docs/core_catalog/bindings/number.lm2#L2711)
 
   вычисляет x/R == x (mod N) с помощью сокращения Монтгомери
 
   **Форма вызова [`mp_montgomery_reduce`](../../docs/core_catalog/bindings/number.lm2#L2711):**
 
   ```lm2
-  number\bigint\libtommath\montgomery_reduce(input_x input_n input_rho)
+  number.bigint\libtommath\montgomery_reduce(input_x input_n input_rho)
   ```
 
   <details>
@@ -4898,14 +4898,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\montgomery_setup`](../../docs/core_catalog/bindings/number.lm2#L2289)
+- [`number.bigint\montgomery_setup`](../../docs/core_catalog/bindings/number.lm2#L2289)
 
   настраивает редукцию Монтгомери
 
   **Форма вызова [`mp_montgomery_setup`](../../docs/core_catalog/bindings/number.lm2#L2289):**
 
   ```lm2
-  number\bigint\libtommath\montgomery_setup(input_n input_rho)
+  number.bigint\libtommath\montgomery_setup(input_n input_rho)
   ```
 
   <details>
@@ -4925,14 +4925,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\prime_fermat`](../../docs/core_catalog/bindings/number.lm2#L2066)
+- [`number.bigint\prime_fermat`](../../docs/core_catalog/bindings/number.lm2#L2066)
 
   выполняет один тест Ферма "a" с использованием базы "b". Устанавливает результат 0, если составной, или 1, если вероятно простое число.
 
   **Форма вызова [`mp_prime_fermat`](../../docs/core_catalog/bindings/number.lm2#L2066):**
 
   ```lm2
-  number\bigint\libtommath\prime_fermat(input_a input_b input_result)
+  number.bigint\libtommath\prime_fermat(input_a input_b input_result)
   ```
 
   <details>
@@ -4956,14 +4956,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\prime_frobenius_underwood`](../../docs/core_catalog/bindings/number.lm2#L2226)
+- [`number.bigint\prime_frobenius_underwood`](../../docs/core_catalog/bindings/number.lm2#L2226)
 
   выполняет один тест Фробениуса "a", как описано Полом Андервудом. Устанавливает результат 0, если составной, или 1, если вероятно простое число.
 
   **Форма вызова [`mp_prime_frobenius_underwood`](../../docs/core_catalog/bindings/number.lm2#L2226):**
 
   ```lm2
-  number\bigint\libtommath\prime_frobenius_underwood(input_N input_result)
+  number.bigint\libtommath\prime_frobenius_underwood(input_N input_result)
   ```
 
   <details>
@@ -4985,7 +4985,7 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\prime_is_divisible`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_3643562065c28013)
+- [`number.bigint\prime_is_divisible`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_3643562065c28013)
 
   result=1, если a делится на одно из первых простых чисел PRIME_SIZE
 
@@ -5001,14 +5001,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\prime_is_prime`](../../docs/core_catalog/bindings/number.lm2#L1832)
+- [`number.bigint\prime_is_prime`](../../docs/core_catalog/bindings/number.lm2#L1832)
 
   выполняет t случайных раундов Миллера-Рабина на "a" дополнительно к базам 2 и 3.
 
   **Форма вызова [`mp_prime_is_prime`](../../docs/core_catalog/bindings/number.lm2#L1832):**
 
   ```lm2
-  number\bigint\libtommath\prime_is_prime(input_a input_t input_result)
+  number.bigint\libtommath\prime_is_prime(input_a input_t input_result)
   ```
 
   <details>
@@ -5030,14 +5030,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\prime_miller_rabin`](../../docs/core_catalog/bindings/number.lm2#L2074)
+- [`number.bigint\prime_miller_rabin`](../../docs/core_catalog/bindings/number.lm2#L2074)
 
   выполняет один тест Миллера-Рабина "a" с использованием базы "b". Устанавливает результат 0, если составной, или 1, если вероятно простое число.
 
   **Форма вызова [`mp_prime_miller_rabin`](../../docs/core_catalog/bindings/number.lm2#L2074):**
 
   ```lm2
-  number\bigint\libtommath\prime_miller_rabin(input_a input_b input_result)
+  number.bigint\libtommath\prime_miller_rabin(input_a input_b input_result)
   ```
 
   <details>
@@ -5060,14 +5060,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\prime_next_prime`](../../docs/core_catalog/bindings/number.lm2#L2579)
+- [`number.bigint\prime_next_prime`](../../docs/core_catalog/bindings/number.lm2#L2579)
 
   находит следующее простое число после числа "a", используя "t" испытания Миллера-Рабина.
 
   **Форма вызова [`mp_prime_next_prime`](../../docs/core_catalog/bindings/number.lm2#L2579):**
 
   ```lm2
-  number\bigint\libtommath\prime_next_prime(input_a input_t input_bbs_style)
+  number.bigint\libtommath\prime_next_prime(input_a input_t input_bbs_style)
   ```
 
   <details>
@@ -5087,14 +5087,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\prime_rabin_miller_trials`](../../docs/core_catalog/bindings/number.lm2#L1747)
+- [`number.bigint\prime_rabin_miller_trials`](../../docs/core_catalog/bindings/number.lm2#L1747)
 
   Это дает [для заданного размера bit] необходимое количество попыток, при котором Миллер-Рабин дает вероятность отказа ниже, чем 2^-96.
 
   **Пример LMX:**
 
   ```lm2
-  number\bigint\libtommath\prime_rabin_miller_trials(2048)
+  number.bigint\libtommath\prime_rabin_miller_trials(2048)
   ```
 
   Ожидаемый результат — `6`.
@@ -5102,7 +5102,7 @@ PositiveInteger:
   **Форма вызова [`mp_prime_rabin_miller_trials`](../../docs/core_catalog/bindings/number.lm2#L1747):**
 
   ```lm2
-  number\bigint\libtommath\prime_rabin_miller_trials(input_size)
+  number.bigint\libtommath\prime_rabin_miller_trials(input_size)
   ```
 
   <details>
@@ -5122,12 +5122,12 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\prime_rand`](../../docs/core_catalog/bindings/number.lm2#L2593)
+- [`number.bigint\prime_rand`](../../docs/core_catalog/bindings/number.lm2#L2593)
 
   **Форма вызова [`mp_prime_rand`](../../docs/core_catalog/bindings/number.lm2#L2593):**
 
   ```lm2
-  number\bigint\libtommath\prime_rand(input_a input_t input_size input_flags)
+  number.bigint\libtommath\prime_rand(input_a input_t input_size input_flags)
   ```
 
   **Реализация C:** [bn_mp_prime_rand.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_prime_rand.c&lang=ru#line-139)
@@ -5140,7 +5140,7 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\prime_random_ex`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_0363f1f66d54e477)
+- [`number.bigint\prime_random_ex`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_0363f1f66d54e477)
 
   создает действительно случайное простое число заданного размера (в bit),
 
@@ -5169,14 +5169,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\prime_strong_lucas_selfridge`](../../docs/core_catalog/bindings/number.lm2#L2238)
+- [`number.bigint\prime_strong_lucas_selfridge`](../../docs/core_catalog/bindings/number.lm2#L2238)
 
   выполняет один сильный тест Лукаса-Селфриджа "a". Устанавливает результат 0, если составной, или 1, если вероятно простое число.
 
   **Форма вызова [`mp_prime_strong_lucas_selfridge`](../../docs/core_catalog/bindings/number.lm2#L2238):**
 
   ```lm2
-  number\bigint\libtommath\prime_strong_lucas_selfridge(input_a input_result)
+  number.bigint\libtommath\prime_strong_lucas_selfridge(input_a input_result)
   ```
 
   **Реализация C:** [bn_mp_prime_strong_lucas_selfridge.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_prime_strong_lucas_selfridge.c&lang=ru#line-57)
@@ -5189,14 +5189,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\reduce`](../../docs/core_catalog/bindings/number.lm2#L2752)
+- [`number.bigint\reduce`](../../docs/core_catalog/bindings/number.lm2#L2752)
 
   Сокращение Барретта: вычисляет a (mod b) с заранее вычисленным значением c.
 
   **Форма вызова [`mp_reduce`](../../docs/core_catalog/bindings/number.lm2#L2752):**
 
   ```lm2
-  number\bigint\libtommath\reduce(input_x input_m input_mu)
+  number.bigint\libtommath\reduce(input_x input_m input_mu)
   ```
 
   <details>
@@ -5219,14 +5219,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\reduce_2k`](../../docs/core_catalog/bindings/number.lm2#L2697)
+- [`number.bigint\reduce_2k`](../../docs/core_catalog/bindings/number.lm2#L2697)
 
   уменьшает a по модулю b, где b имеет вид 2**p - k [0 <= a]
 
   **Форма вызова [`mp_reduce_2k`](../../docs/core_catalog/bindings/number.lm2#L2697):**
 
   ```lm2
-  number\bigint\libtommath\reduce_2k(input_a input_n input_d)
+  number.bigint\libtommath\reduce_2k(input_a input_n input_d)
   ```
 
   <details>
@@ -5246,14 +5246,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\reduce_2k_l`](../../docs/core_catalog/bindings/number.lm2#L2739)
+- [`number.bigint\reduce_2k_l`](../../docs/core_catalog/bindings/number.lm2#L2739)
 
   уменьшает a по модулю b, где b имеет вид 2**p - k [0 <= a]
 
   **Форма вызова [`mp_reduce_2k_l`](../../docs/core_catalog/bindings/number.lm2#L2739):**
 
   ```lm2
-  number\bigint\libtommath\reduce_2k_l(input_a input_n input_d)
+  number.bigint\libtommath\reduce_2k_l(input_a input_n input_d)
   ```
 
   <details>
@@ -5273,14 +5273,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\reduce_2k_setup`](../../docs/core_catalog/bindings/number.lm2#L2264)
+- [`number.bigint\reduce_2k_setup`](../../docs/core_catalog/bindings/number.lm2#L2264)
 
   определяет значение k для уменьшения на 2k
 
   **Форма вызова [`mp_reduce_2k_setup`](../../docs/core_catalog/bindings/number.lm2#L2264):**
 
   ```lm2
-  number\bigint\libtommath\reduce_2k_setup(input_a input_d)
+  number.bigint\libtommath\reduce_2k_setup(input_a input_d)
   ```
 
   <details>
@@ -5300,14 +5300,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\reduce_2k_setup_l`](../../docs/core_catalog/bindings/number.lm2#L2356)
+- [`number.bigint\reduce_2k_setup_l`](../../docs/core_catalog/bindings/number.lm2#L2356)
 
   определяет значение k для уменьшения на 2k
 
   **Форма вызова [`mp_reduce_2k_setup_l`](../../docs/core_catalog/bindings/number.lm2#L2356):**
 
   ```lm2
-  number\bigint\libtommath\reduce_2k_setup_l(input_a input_d)
+  number.bigint\libtommath\reduce_2k_setup_l(input_a input_d)
   ```
 
   <details>
@@ -5327,14 +5327,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\reduce_is_2k`](../../docs/core_catalog/bindings/number.lm2#L2950)
+- [`number.bigint\reduce_is_2k`](../../docs/core_catalog/bindings/number.lm2#L2950)
 
   возвращает true, если a можно уменьшить с помощью mp_reduce_2k
 
   **Форма вызова [`mp_reduce_is_2k`](../../docs/core_catalog/bindings/number.lm2#L2950):**
 
   ```lm2
-  number\bigint\libtommath\reduce_is_2k(input_a)
+  number.bigint\libtommath\reduce_is_2k(input_a)
   ```
 
   <details>
@@ -5354,14 +5354,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\reduce_is_2k_l`](../../docs/core_catalog/bindings/number.lm2#L2956)
+- [`number.bigint\reduce_is_2k_l`](../../docs/core_catalog/bindings/number.lm2#L2956)
 
   возвращает true, если a можно уменьшить с помощью mp_reduce_2k_l
 
   **Форма вызова [`mp_reduce_is_2k_l`](../../docs/core_catalog/bindings/number.lm2#L2956):**
 
   ```lm2
-  number\bigint\libtommath\reduce_is_2k_l(input_a)
+  number.bigint\libtommath\reduce_is_2k_l(input_a)
   ```
 
   <details>
@@ -5381,14 +5381,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\reduce_setup`](../../docs/core_catalog/bindings/number.lm2#L2682)
+- [`number.bigint\reduce_setup`](../../docs/core_catalog/bindings/number.lm2#L2682)
 
   используется для настройки уменьшения Барретта для данного модуля b
 
   **Форма вызова [`mp_reduce_setup`](../../docs/core_catalog/bindings/number.lm2#L2682):**
 
   ```lm2
-  number\bigint\libtommath\reduce_setup(input_a input_b)
+  number.bigint\libtommath\reduce_setup(input_a input_b)
   ```
 
   <details>
@@ -5408,14 +5408,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\sqrmod`](../../docs/core_catalog/bindings/number.lm2#L2152)
+- [`number.bigint\sqrmod`](../../docs/core_catalog/bindings/number.lm2#L2152)
 
   с = а * а (мод b)
 
   **Форма вызова [`mp_sqrmod`](../../docs/core_catalog/bindings/number.lm2#L2152):**
 
   ```lm2
-  number\bigint\libtommath\sqrmod(input_a input_b input_c)
+  number.bigint\libtommath\sqrmod(input_a input_b input_c)
   ```
 
   **Реализация C:** [bn_mp_sqrmod.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_sqrmod.c&lang=ru#line-7)
@@ -5428,14 +5428,14 @@ PositiveInteger:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\sqrtmod_prime`](../../docs/core_catalog/bindings/number.lm2#L2181)
+- [`number.bigint\sqrtmod_prime`](../../docs/core_catalog/bindings/number.lm2#L2181)
 
   специальный sqrt (мод прайм)
 
   **Форма вызова [`mp_sqrtmod_prime`](../../docs/core_catalog/bindings/number.lm2#L2181):**
 
   ```lm2
-  number\bigint\libtommath\sqrtmod_prime(input_n input_prime input_ret)
+  number.bigint\libtommath\sqrtmod_prime(input_n input_prime input_ret)
   ```
 
   <details>
@@ -5466,7 +5466,7 @@ PrimalityRounds:
     return: int
     run:
         bitCount :int 2048
-        return: number\bigint\libtommath\prime_rabin_miller_trials(bitCount)
+        return: number.bigint\libtommath\prime_rabin_miller_trials(bitCount)
 ```
 
 Результат 6 задаёт число раундов. Само число на простоту проверяет отдельная операция.
@@ -5482,14 +5482,14 @@ PrimalityRounds:
 
 **Аргументы:** `r` — Рациональное число, сокращаемое на месте до канонической формы.
 
-- [`number\bigint\mp_rat_reduce`](../../docs/core_catalog/bindings/number.lm2#L1358)
+- [`number.bigint\mp_rat_reduce`](../../docs/core_catalog/bindings/number.lm2#L1358)
 
   Сокращает `r` на месте до наименьших значений и канонической формы.
 
   **Форма вызова [`mp_rat_reduce`](../../docs/core_catalog/bindings/number.lm2#L1358):**
 
   ```lm2
-  number\bigint\imath\mp_rat_reduce(input_r)
+  number.bigint\imath\mp_rat_reduce(input_r)
   ```
 
   <a id="worked-capi_6729cd18774009a5"></a>
@@ -5499,10 +5499,10 @@ PrimalityRounds:
 
   ```lm2
   ReadMpRatReduce:
-      r :number\bigint\imath\mp_rat
-      return: number\bigint\imath\mp_result
+      r :number.bigint\imath\mp_rat
+      return: number.bigint\imath\mp_result
       run:
-          return: number\bigint\imath\mp_rat_reduce(r)
+          return: number.bigint\imath\mp_rat_reduce(r)
   ```
 
   При вызове `run` получим значение типа `mp_result`. Его можно передать следующему методу с таким же типом входа.
@@ -5532,14 +5532,14 @@ PrimalityRounds:
 | `a`, `digits` | Назначение для случайного целого и число машинных цифр результата. |
 | `r`, `source` | Объект/функция источника случайных данных, выбираемые конкретной формой. |
 
-- [`number\bigint\rand`](../../docs/core_catalog/bindings/number.lm2#L2471)
+- [`number.bigint\rand`](../../docs/core_catalog/bindings/number.lm2#L2471)
 
   создает псевдослучайный mp_int заданного размера
 
   **Форма вызова [`mp_rand`](../../docs/core_catalog/bindings/number.lm2#L2471):**
 
   ```lm2
-  number\bigint\libtommath\rand(input_a input_digits)
+  number.bigint\libtommath\rand(input_a input_digits)
   ```
 
   **Реализация C:** [bn_mp_rand.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_rand.c&lang=ru#line-13)
@@ -5552,7 +5552,7 @@ PrimalityRounds:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\rand_digit`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_5b82b6295ee2ce15)
+- [`number.bigint\rand_digit`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_5b82b6295ee2ce15)
 
   создает псевдослучайный маленький int заданного размера
 
@@ -5568,14 +5568,14 @@ PrimalityRounds:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\rand_source`](../../docs/core_catalog/bindings/number.lm2#L2866)
+- [`number.bigint\rand_source`](../../docs/core_catalog/bindings/number.lm2#L2866)
 
   использовать собственный источник случайных данных вместо источника, предоставленного платформой
 
   **Форма вызова [`mp_rand_source`](../../docs/core_catalog/bindings/number.lm2#L2866):**
 
   ```lm2
-  number\bigint\libtommath\rand_source(input_source)
+  number.bigint\libtommath\rand_source(input_source)
   ```
 
   <a id="worked-capi_12ca1caf1f2a83a0"></a>
@@ -5585,7 +5585,7 @@ PrimalityRounds:
 
   ```lm2
   if: hasItem
-      number\bigint\libtommath\rand_source(source)
+      number.bigint\libtommath\rand_source(source)
       calls += 1
   ```
 
@@ -5615,12 +5615,12 @@ PrimalityRounds:
 | `size`, `prec` | Резервируемая вместимость в машинных цифрах, а не десятичных знаках. |
 | `value`, `uvalue` | Начальное знаковое либо беззнаковое малое целое. |
 
-- [`number\bigint\MP_ALLOC`](../../docs/core_catalog/bindings/number.lm2#L798)
+- [`number.bigint\MP_ALLOC`](../../docs/core_catalog/bindings/number.lm2#L798)
 
   **Форма вызова [`MP_ALLOC`](../../docs/core_catalog/bindings/number.lm2#L798):**
 
   ```lm2
-  number\bigint\imath\MP_ALLOC(input_Z)
+  number.bigint\imath\MP_ALLOC(input_Z)
   ```
 
   **Реализация в заголовке:** [imath.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=ru#line-67) · [LMX adapter: number.lm2:792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-792)
@@ -5633,12 +5633,12 @@ PrimalityRounds:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\MP_DIGITS`](../../docs/core_catalog/bindings/number.lm2#L814)
+- [`number.bigint\MP_DIGITS`](../../docs/core_catalog/bindings/number.lm2#L814)
 
   **Форма вызова [`MP_DIGITS`](../../docs/core_catalog/bindings/number.lm2#L814):**
 
   ```lm2
-  number\bigint\imath\MP_DIGITS(input_Z)
+  number.bigint\imath\MP_DIGITS(input_Z)
   ```
 
   **Реализация в заголовке:** [imath.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=ru#line-66) · [LMX adapter: number.lm2:808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-808)
@@ -5651,12 +5651,12 @@ PrimalityRounds:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\MP_USED`](../../docs/core_catalog/bindings/number.lm2#L804)
+- [`number.bigint\MP_USED`](../../docs/core_catalog/bindings/number.lm2#L804)
 
   **Форма вызова [`MP_USED`](../../docs/core_catalog/bindings/number.lm2#L804):**
 
   ```lm2
-  number\bigint\imath\MP_USED(input_Z)
+  number.bigint\imath\MP_USED(input_Z)
   ```
 
   **Реализация в заголовке:** [imath.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=ru#line-68) · [LMX adapter: number.lm2:792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-792)
@@ -5669,14 +5669,14 @@ PrimalityRounds:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\clear`](../../docs/core_catalog/bindings/number.lm2#L3062)
+- [`number.bigint\clear`](../../docs/core_catalog/bindings/number.lm2#L3062)
 
   освободить бигнум
 
   **Форма вызова [`mp_clear`](../../docs/core_catalog/bindings/number.lm2#L3062):**
 
   ```lm2
-  number\bigint\libtommath\clear(input_a)
+  number.bigint\libtommath\clear(input_a)
   ```
 
   <details>
@@ -5696,7 +5696,7 @@ PrimalityRounds:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\clear_multi`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_b740e224d8a03aea)
+- [`number.bigint\clear_multi`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_b740e224d8a03aea)
 
   очистить серию argument, оканчивающуюся нулем
 
@@ -5712,14 +5712,14 @@ PrimalityRounds:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\copy`](../../docs/core_catalog/bindings/number.lm2#L2316)
+- [`number.bigint\copy`](../../docs/core_catalog/bindings/number.lm2#L2316)
 
   копия, б = а
 
   **Форма вызова [`mp_copy`](../../docs/core_catalog/bindings/number.lm2#L2316):**
 
   ```lm2
-  number\bigint\libtommath\copy(input_a input_b)
+  number.bigint\libtommath\copy(input_a input_b)
   ```
 
   **Реализация C:** [bn_mp_copy.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_copy.c&lang=ru#line-7)
@@ -5732,14 +5732,14 @@ PrimalityRounds:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\exch`](../../docs/core_catalog/bindings/number.lm2#L3078)
+- [`number.bigint\exch`](../../docs/core_catalog/bindings/number.lm2#L3078)
 
   поменять два целых числа
 
   **Форма вызова [`mp_exch`](../../docs/core_catalog/bindings/number.lm2#L3078):**
 
   ```lm2
-  number\bigint\libtommath\exch(input_a input_b)
+  number.bigint\libtommath\exch(input_a input_b)
   ```
 
   <details>
@@ -5759,14 +5759,14 @@ PrimalityRounds:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\grow`](../../docs/core_catalog/bindings/number.lm2#L2483)
+- [`number.bigint\grow`](../../docs/core_catalog/bindings/number.lm2#L2483)
 
   вырастить int до заданного размера
 
   **Форма вызова [`mp_grow`](../../docs/core_catalog/bindings/number.lm2#L2483):**
 
   ```lm2
-  number\bigint\libtommath\grow(input_a input_size)
+  number.bigint\libtommath\grow(input_a input_size)
   ```
 
   <details>
@@ -5786,14 +5786,14 @@ PrimalityRounds:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\init`](../../docs/core_catalog/bindings/number.lm2#L3041)
+- [`number.bigint\init`](../../docs/core_catalog/bindings/number.lm2#L3041)
 
   инициализировать большое число
 
   **Форма вызова [`mp_init`](../../docs/core_catalog/bindings/number.lm2#L3041):**
 
   ```lm2
-  number\bigint\libtommath\init(input_a)
+  number.bigint\libtommath\init(input_a)
   ```
 
   <details>
@@ -5813,14 +5813,14 @@ PrimalityRounds:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\init_copy`](../../docs/core_catalog/bindings/number.lm2#L2667)
+- [`number.bigint\init_copy`](../../docs/core_catalog/bindings/number.lm2#L2667)
 
   инициализации и копии, a = b
 
   **Форма вызова [`mp_init_copy`](../../docs/core_catalog/bindings/number.lm2#L2667):**
 
   ```lm2
-  number\bigint\libtommath\init_copy(input_a input_b)
+  number.bigint\libtommath\init_copy(input_a input_b)
   ```
 
   <details>
@@ -5840,12 +5840,12 @@ PrimalityRounds:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\init_i32`](../../docs/core_catalog/bindings/number.lm2#L2533)
+- [`number.bigint\init_i32`](../../docs/core_catalog/bindings/number.lm2#L2533)
 
   **Форма вызова [`mp_init_i32`](../../docs/core_catalog/bindings/number.lm2#L2533):**
 
   ```lm2
-  number\bigint\libtommath\init_i32(input_a input_b)
+  number.bigint\libtommath\init_i32(input_a input_b)
   ```
 
   **Реализация через макрос:** [bn_mp_init_i32.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init_i32.c&lang=ru#line-6) · [тело макроса: tommath_private.h:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=ru#line-278) · [LMX adapter: number.lm2:2526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-2526)
@@ -5858,12 +5858,12 @@ PrimalityRounds:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\init_i64`](../../docs/core_catalog/bindings/number.lm2#L2555)
+- [`number.bigint\init_i64`](../../docs/core_catalog/bindings/number.lm2#L2555)
 
   **Форма вызова [`mp_init_i64`](../../docs/core_catalog/bindings/number.lm2#L2555):**
 
   ```lm2
-  number\bigint\libtommath\init_i64(input_a input_b)
+  number.bigint\libtommath\init_i64(input_a input_b)
   ```
 
   **Реализация через макрос:** [bn_mp_init_i64.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init_i64.c&lang=ru#line-6) · [тело макроса: tommath_private.h:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=ru#line-278) · [LMX adapter: number.lm2:2548](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-2548)
@@ -5876,12 +5876,12 @@ PrimalityRounds:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\init_l`](../../docs/core_catalog/bindings/number.lm2#L2620)
+- [`number.bigint\init_l`](../../docs/core_catalog/bindings/number.lm2#L2620)
 
   **Форма вызова [`mp_init_l`](../../docs/core_catalog/bindings/number.lm2#L2620):**
 
   ```lm2
-  number\bigint\libtommath\init_l(input_a input_b)
+  number.bigint\libtommath\init_l(input_a input_b)
   ```
 
   **Реализация через макрос:** [bn_mp_init_l.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init_l.c&lang=ru#line-6) · [тело макроса: tommath_private.h:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=ru#line-278) · [LMX adapter: number.lm2:2613](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-2613)
@@ -5894,7 +5894,7 @@ PrimalityRounds:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\init_ll`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_599af3be7720a827)
+- [`number.bigint\init_ll`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_599af3be7720a827)
 
   **Форма вызова `mp_init_ll`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -5908,7 +5908,7 @@ PrimalityRounds:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\init_multi`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_d55bf0188cd67d83)
+- [`number.bigint\init_multi`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_d55bf0188cd67d83)
 
   инициализировать серию argument, завершающуюся нулем
 
@@ -5924,14 +5924,14 @@ PrimalityRounds:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\init_set`](../../docs/core_catalog/bindings/number.lm2#L2643)
+- [`number.bigint\init_set`](../../docs/core_catalog/bindings/number.lm2#L2643)
 
   инициализировать и установить цифру
 
   **Форма вызова [`mp_init_set`](../../docs/core_catalog/bindings/number.lm2#L2643):**
 
   ```lm2
-  number\bigint\libtommath\init_set(input_a input_b)
+  number.bigint\libtommath\init_set(input_a input_b)
   ```
 
   **Реализация C:** [bn_mp_init_set.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init_set.c&lang=ru#line-7)
@@ -5944,7 +5944,7 @@ PrimalityRounds:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\init_set_int`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_31a7332a96b2a366)
+- [`number.bigint\init_set_int`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_31a7332a96b2a366)
 
   **Форма вызова `mp_init_set_int`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -5958,14 +5958,14 @@ PrimalityRounds:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\init_size`](../../docs/core_catalog/bindings/number.lm2#L2490)
+- [`number.bigint\init_size`](../../docs/core_catalog/bindings/number.lm2#L2490)
 
   инициализировать заданное количество цифр
 
   **Форма вызова [`mp_init_size`](../../docs/core_catalog/bindings/number.lm2#L2490):**
 
   ```lm2
-  number\bigint\libtommath\init_size(input_a input_size)
+  number.bigint\libtommath\init_size(input_a input_size)
   ```
 
   <details>
@@ -5985,12 +5985,12 @@ PrimalityRounds:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\init_u32`](../../docs/core_catalog/bindings/number.lm2#L2787)
+- [`number.bigint\init_u32`](../../docs/core_catalog/bindings/number.lm2#L2787)
 
   **Форма вызова [`mp_init_u32`](../../docs/core_catalog/bindings/number.lm2#L2787):**
 
   ```lm2
-  number\bigint\libtommath\init_u32(input_a input_b)
+  number.bigint\libtommath\init_u32(input_a input_b)
   ```
 
   **Реализация через макрос:** [bn_mp_init_u32.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init_u32.c&lang=ru#line-6) · [тело макроса: tommath_private.h:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=ru#line-278) · [LMX adapter: number.lm2:2780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-2780)
@@ -6003,12 +6003,12 @@ PrimalityRounds:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\init_u64`](../../docs/core_catalog/bindings/number.lm2#L2810)
+- [`number.bigint\init_u64`](../../docs/core_catalog/bindings/number.lm2#L2810)
 
   **Форма вызова [`mp_init_u64`](../../docs/core_catalog/bindings/number.lm2#L2810):**
 
   ```lm2
-  number\bigint\libtommath\init_u64(input_a input_b)
+  number.bigint\libtommath\init_u64(input_a input_b)
   ```
 
   **Реализация через макрос:** [bn_mp_init_u64.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init_u64.c&lang=ru#line-6) · [тело макроса: tommath_private.h:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=ru#line-278) · [LMX adapter: number.lm2:2803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-2803)
@@ -6021,12 +6021,12 @@ PrimalityRounds:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\init_ul`](../../docs/core_catalog/bindings/number.lm2#L2833)
+- [`number.bigint\init_ul`](../../docs/core_catalog/bindings/number.lm2#L2833)
 
   **Форма вызова [`mp_init_ul`](../../docs/core_catalog/bindings/number.lm2#L2833):**
 
   ```lm2
-  number\bigint\libtommath\init_ul(input_a input_b)
+  number.bigint\libtommath\init_ul(input_a input_b)
   ```
 
   **Реализация через макрос:** [bn_mp_init_ul.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init_ul.c&lang=ru#line-6) · [тело макроса: tommath_private.h:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=ru#line-278) · [LMX adapter: number.lm2:2826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-2826)
@@ -6039,7 +6039,7 @@ PrimalityRounds:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\init_ull`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_c355d766de326d31)
+- [`number.bigint\init_ull`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_c355d766de326d31)
 
   **Форма вызова `mp_init_ull`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -6053,14 +6053,14 @@ PrimalityRounds:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_alloc`](../../docs/core_catalog/bindings/number.lm2#L1442)
+- [`number.bigint\mp_int_alloc`](../../docs/core_catalog/bindings/number.lm2#L1442)
 
   Выделяет в heap новый `mpz_t` с нулевым значением, возвращая NULL в случае ошибки. Единственная возможная ошибка — нехватка memory.
 
   **Форма вызова [`mp_int_alloc`](../../docs/core_catalog/bindings/number.lm2#L1442):**
 
   ```lm2
-  number\bigint\imath\mp_int_alloc()
+  number.bigint\imath\mp_int_alloc()
   ```
 
   **Реализация C:** [imath.c:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-338)
@@ -6073,14 +6073,14 @@ PrimalityRounds:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_clear`](../../docs/core_catalog/bindings/number.lm2#L1184)
+- [`number.bigint\mp_int_clear`](../../docs/core_catalog/bindings/number.lm2#L1184)
 
   Освобождает storage, используемое `z`.
 
   **Форма вызова [`mp_int_clear`](../../docs/core_catalog/bindings/number.lm2#L1184):**
 
   ```lm2
-  number\bigint\imath\mp_int_clear(input_z)
+  number.bigint\imath\mp_int_clear(input_z)
   ```
 
   **Реализация C:** [imath.c:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-419)
@@ -6093,14 +6093,14 @@ PrimalityRounds:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_copy`](../../docs/core_catalog/bindings/number.lm2#L1006)
+- [`number.bigint\mp_int_copy`](../../docs/core_catalog/bindings/number.lm2#L1006)
 
   Заменяет значение `c` копией значения `a`. Новая memory не выделяется, если `a` не имеет более значащих цифр, чем выделено `c`.
 
   **Форма вызова [`mp_int_copy`](../../docs/core_catalog/bindings/number.lm2#L1006):**
 
   ```lm2
-  number\bigint\imath\mp_int_copy(input_a input_c)
+  number.bigint\imath\mp_int_copy(input_a input_c)
   ```
 
   **Реализация C:** [imath.c:436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-436)
@@ -6113,14 +6113,14 @@ PrimalityRounds:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_free`](../../docs/core_catalog/bindings/number.lm2#L1192)
+- [`number.bigint\mp_int_free`](../../docs/core_catalog/bindings/number.lm2#L1192)
 
   Освобождает storage, используемое `z`, а также сам `z`. Это следует использовать только для `z`, выделенного `mp_int_alloc()`.
 
   **Форма вызова [`mp_int_free`](../../docs/core_catalog/bindings/number.lm2#L1192):**
 
   ```lm2
-  number\bigint\imath\mp_int_free(input_z)
+  number.bigint\imath\mp_int_free(input_z)
   ```
 
   **Реализация C:** [imath.c:429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-429)
@@ -6133,14 +6133,14 @@ PrimalityRounds:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_init`](../../docs/core_catalog/bindings/number.lm2#L1131)
+- [`number.bigint\mp_int_init`](../../docs/core_catalog/bindings/number.lm2#L1131)
 
   Инициализирует `z` с точностью в один разряд и устанавливает его значение в ноль. function не может завершиться ошибкой, кроме случая `z == NULL`.
 
   **Форма вызова [`mp_int_init`](../../docs/core_catalog/bindings/number.lm2#L1131):**
 
   ```lm2
-  number\bigint\imath\mp_int_init(input_z)
+  number.bigint\imath\mp_int_init(input_z)
   ```
 
   **Реализация C:** [imath.c:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-326)
@@ -6153,14 +6153,14 @@ PrimalityRounds:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_init_copy`](../../docs/core_catalog/bindings/number.lm2#L1102)
+- [`number.bigint\mp_int_init_copy`](../../docs/core_catalog/bindings/number.lm2#L1102)
 
   Инициализирует `z` как копию уже инициализированного значения в `old`. Новая копия не использует общее storage с оригиналом.
 
   **Форма вызова [`mp_int_init_copy`](../../docs/core_catalog/bindings/number.lm2#L1102):**
 
   ```lm2
-  number\bigint\imath\mp_int_init_copy(input_z input_old)
+  number.bigint\imath\mp_int_init_copy(input_z input_old)
   ```
 
   **Реализация C:** [imath.c:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-368)
@@ -6173,14 +6173,14 @@ PrimalityRounds:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_init_size`](../../docs/core_catalog/bindings/number.lm2#L27)
+- [`number.bigint\mp_int_init_size`](../../docs/core_catalog/bindings/number.lm2#L27)
 
   Инициализирует `z`, используя не менее `prec` цифр памяти, и устанавливает его в ноль. Если `prec` равен нулю, используется точность по умолчанию. В любом случае размер округляется до ближайшего кратного размера слова.
 
   **Форма вызова [`mp_int_init_size`](../../docs/core_catalog/bindings/number.lm2#L27):**
 
   ```lm2
-  number\bigint\imath\mp_int_init_size(input_z input_prec)
+  number.bigint\imath\mp_int_init_size(input_z input_prec)
   ```
 
   **Реализация C:** [imath.c:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-346)
@@ -6193,14 +6193,14 @@ PrimalityRounds:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_init_uvalue`](../../docs/core_catalog/bindings/number.lm2#L329)
+- [`number.bigint\mp_int_init_uvalue`](../../docs/core_catalog/bindings/number.lm2#L329)
 
   Инициализирует `z` указанным unsigned `value` с точностью по умолчанию.
 
   **Форма вызова [`mp_int_init_uvalue`](../../docs/core_catalog/bindings/number.lm2#L329):**
 
   ```lm2
-  number\bigint\imath\mp_int_init_uvalue(input_z input_uvalue)
+  number.bigint\imath\mp_int_init_uvalue(input_z input_uvalue)
   ```
 
   **Реализация C:** [imath.c:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-395)
@@ -6213,14 +6213,14 @@ PrimalityRounds:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_init_value`](../../docs/core_catalog/bindings/number.lm2#L125)
+- [`number.bigint\mp_int_init_value`](../../docs/core_catalog/bindings/number.lm2#L125)
 
   Инициализирует `z` указанным знаком `value` с точностью по умолчанию.
 
   **Форма вызова [`mp_int_init_value`](../../docs/core_catalog/bindings/number.lm2#L125):**
 
   ```lm2
-  number\bigint\imath\mp_int_init_value(input_z input_value)
+  number.bigint\imath\mp_int_init_value(input_z input_value)
   ```
 
   **Реализация C:** [imath.c:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-387)
@@ -6233,14 +6233,14 @@ PrimalityRounds:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_int_swap`](../../docs/core_catalog/bindings/number.lm2#L1046)
+- [`number.bigint\mp_int_swap`](../../docs/core_catalog/bindings/number.lm2#L1046)
 
   Меняет местами значения и storage между `a` и `c`.
 
   **Форма вызова [`mp_int_swap`](../../docs/core_catalog/bindings/number.lm2#L1046):**
 
   ```lm2
-  number\bigint\imath\mp_int_swap(input_a input_c)
+  number.bigint\imath\mp_int_swap(input_a input_c)
   ```
 
   **Реализация C:** [imath.c:456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-456)
@@ -6253,14 +6253,14 @@ PrimalityRounds:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\radix_size`](../../docs/core_catalog/bindings/number.lm2#L1815)
+- [`number.bigint\radix_size`](../../docs/core_catalog/bindings/number.lm2#L1815)
 
   возвращает размер представления ASCII
 
   **Форма вызова [`mp_radix_size`](../../docs/core_catalog/bindings/number.lm2#L1815):**
 
   ```lm2
-  number\bigint\libtommath\radix_size(input_a input_radix input_size)
+  number.bigint\libtommath\radix_size(input_a input_radix input_size)
   ```
 
   **Реализация C:** [bn_mp_radix_size.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_radix_size.c&lang=ru#line-7)
@@ -6273,14 +6273,14 @@ PrimalityRounds:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\sbin_size`](../../docs/core_catalog/bindings/number.lm2#L2966)
+- [`number.bigint\sbin_size`](../../docs/core_catalog/bindings/number.lm2#L2966)
 
   получить размер подписанного эквивалента
 
   **Форма вызова [`mp_sbin_size`](../../docs/core_catalog/bindings/number.lm2#L2966):**
 
   ```lm2
-  number\bigint\libtommath\sbin_size(input_a)
+  number.bigint\libtommath\sbin_size(input_a)
   ```
 
   <a id="worked-capi_64f7b3ffed7be063"></a>
@@ -6289,7 +6289,7 @@ PrimalityRounds:
   Сравним результат `sbin_size` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :size_t number\bigint\libtommath\sbin_size(a)
+  measured :size_t number.bigint\libtommath\sbin_size(a)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -6305,14 +6305,14 @@ PrimalityRounds:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\shrink`](../../docs/core_catalog/bindings/number.lm2#L3047)
+- [`number.bigint\shrink`](../../docs/core_catalog/bindings/number.lm2#L3047)
 
   для бигнума требуется термоусадочный плунжер
 
   **Форма вызова [`mp_shrink`](../../docs/core_catalog/bindings/number.lm2#L3047):**
 
   ```lm2
-  number\bigint\libtommath\shrink(input_a)
+  number.bigint\libtommath\shrink(input_a)
   ```
 
   <details>
@@ -6332,14 +6332,14 @@ PrimalityRounds:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\ubin_size`](../../docs/core_catalog/bindings/number.lm2#L2972)
+- [`number.bigint\ubin_size`](../../docs/core_catalog/bindings/number.lm2#L2972)
 
   получить размер unsigned эквивалента
 
   **Форма вызова [`mp_ubin_size`](../../docs/core_catalog/bindings/number.lm2#L2972):**
 
   ```lm2
-  number\bigint\libtommath\ubin_size(input_a)
+  number.bigint\libtommath\ubin_size(input_a)
   ```
 
   **Реализация C:** [bn_mp_ubin_size.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_ubin_size.c&lang=ru#line-7)
@@ -6352,7 +6352,7 @@ PrimalityRounds:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\unsigned_bin_size`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_191d70292c07264e)
+- [`number.bigint\unsigned_bin_size`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_191d70292c07264e)
 
   **Форма вызова `mp_unsigned_bin_size`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -6374,14 +6374,14 @@ PrimalityRounds:
 | `r`, `a`, `c`, `old` | Рациональное число для управления памятью, источник копирования или два обмениваемых объекта. |
 | `n_prec`, `d_prec` | Резервируемое число машинных цифр числителя и знаменателя. |
 
-- [`number\bigint\mp_rat_alloc`](../../docs/core_catalog/bindings/number.lm2#L1452)
+- [`number.bigint\mp_rat_alloc`](../../docs/core_catalog/bindings/number.lm2#L1452)
 
   Выделяет в heap новый `mpq_t` с нулевым значением, возвращая NULL в случае ошибки. Единственная возможная ошибка — нехватка memory.
 
   **Форма вызова [`mp_rat_alloc`](../../docs/core_catalog/bindings/number.lm2#L1452):**
 
   ```lm2
-  number\bigint\imath\mp_rat_alloc()
+  number.bigint\imath\mp_rat_alloc()
   ```
 
   **Реализация C:** [imrat.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-61)
@@ -6394,14 +6394,14 @@ PrimalityRounds:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_rat_clear`](../../docs/core_catalog/bindings/number.lm2#L1387)
+- [`number.bigint\mp_rat_clear`](../../docs/core_catalog/bindings/number.lm2#L1387)
 
   Освобождает storage, используемое `r`.
 
   **Форма вызова [`mp_rat_clear`](../../docs/core_catalog/bindings/number.lm2#L1387):**
 
   ```lm2
-  number\bigint\imath\mp_rat_clear(input_r)
+  number.bigint\imath\mp_rat_clear(input_r)
   ```
 
   **Реализация C:** [imrat.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-154)
@@ -6414,14 +6414,14 @@ PrimalityRounds:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_rat_copy`](../../docs/core_catalog/bindings/number.lm2#L1290)
+- [`number.bigint\mp_rat_copy`](../../docs/core_catalog/bindings/number.lm2#L1290)
 
   Устанавливает `c` в копию значения `a`. Новая memory не выделяется, если только терм `a` не имеет более значащих цифр, чем выделенный соответствующий терм `c`.
 
   **Форма вызова [`mp_rat_copy`](../../docs/core_catalog/bindings/number.lm2#L1290):**
 
   ```lm2
-  number\bigint\imath\mp_rat_copy(input_a input_c)
+  number.bigint\imath\mp_rat_copy(input_a input_c)
   ```
 
   **Реализация C:** [imrat.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-181)
@@ -6434,14 +6434,14 @@ PrimalityRounds:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_rat_free`](../../docs/core_catalog/bindings/number.lm2#L1394)
+- [`number.bigint\mp_rat_free`](../../docs/core_catalog/bindings/number.lm2#L1394)
 
   Освобождает storage, используемое `r`, а также сам `r`. Это следует использовать только для `r`, выделенного `mp_rat_alloc()`.
 
   **Форма вызова [`mp_rat_free`](../../docs/core_catalog/bindings/number.lm2#L1394):**
 
   ```lm2
-  number\bigint\imath\mp_rat_free(input_r)
+  number.bigint\imath\mp_rat_free(input_r)
   ```
 
   **Реализация C:** [imrat.c:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-159)
@@ -6454,14 +6454,14 @@ PrimalityRounds:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_rat_init`](../../docs/core_catalog/bindings/number.lm2#L1352)
+- [`number.bigint\mp_rat_init`](../../docs/core_catalog/bindings/number.lm2#L1352)
 
   Инициализирует `r` с точностью до цифры 1 и устанавливает ее в ноль. Эта function не может завершиться ошибкой, если `r` не равен NULL.
 
   **Форма вызова [`mp_rat_init`](../../docs/core_catalog/bindings/number.lm2#L1352):**
 
   ```lm2
-  number\bigint\imath\mp_rat_init(input_r)
+  number.bigint\imath\mp_rat_init(input_r)
   ```
 
   **Реализация C:** [imrat.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-49)
@@ -6474,14 +6474,14 @@ PrimalityRounds:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_rat_init_copy`](../../docs/core_catalog/bindings/number.lm2#L1316)
+- [`number.bigint\mp_rat_init_copy`](../../docs/core_catalog/bindings/number.lm2#L1316)
 
   Инициализирует `r` как копию уже инициализированного значения в `old`. Новая копия не использует общее storage с оригиналом.
 
   **Форма вызова [`mp_rat_init_copy`](../../docs/core_catalog/bindings/number.lm2#L1316):**
 
   ```lm2
-  number\bigint\imath\mp_rat_init_copy(input_r input_old)
+  number.bigint\imath\mp_rat_init_copy(input_r input_old)
   ```
 
   **Реализация C:** [imrat.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-90)
@@ -6494,14 +6494,14 @@ PrimalityRounds:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\bigint\mp_rat_init_size`](../../docs/core_catalog/bindings/number.lm2#L615)
+- [`number.bigint\mp_rat_init_size`](../../docs/core_catalog/bindings/number.lm2#L615)
 
   Инициализирует `r`, используя не менее `n_prec` цифр для хранения числителя и `d_prec` цифр для хранения знаменателя, а также нулевое значение.
 
   **Форма вызова [`mp_rat_init_size`](../../docs/core_catalog/bindings/number.lm2#L615):**
 
   ```lm2
-  number\bigint\imath\mp_rat_init_size(input_r input_n_prec input_d_prec)
+  number.bigint\imath\mp_rat_init_size(input_r input_n_prec input_d_prec)
   ```
 
   <a id="worked-capi_99022c396b0b89b3"></a>
@@ -6511,12 +6511,12 @@ PrimalityRounds:
 
   ```lm2
   ReadMpRatInitSize:
-      r :number\bigint\imath\mp_rat
-      n_prec :number\bigint\imath\mp_size
-      d_prec :number\bigint\imath\mp_size
-      return: number\bigint\imath\mp_result
+      r :number.bigint\imath\mp_rat
+      n_prec :number.bigint\imath\mp_size
+      d_prec :number.bigint\imath\mp_size
+      return: number.bigint\imath\mp_result
       run:
-          return: number\bigint\imath\mp_rat_init_size(r n_prec d_prec)
+          return: number.bigint\imath\mp_rat_init_size(r n_prec d_prec)
   ```
 
   При вызове `run` получим значение типа `mp_result`. Его можно передать следующему методу с таким же типом входа.

@@ -81,9 +81,9 @@ SqrtExampleClient:
 | [`math.min`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx#L117) | `min(first, second)` | Select the lesser of two values, retaining the first on a tie. |
 | [`math.minMax`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx#L131) | `minMax(first, second)` | Return both original values in nondecreasing order. |
 | [`math.minimum`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx#L66) | `minimum(items)` | Return the first minimum value; an empty source raises SequenceSize. |
-| [`math.product`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx#L38) | `product(items, initial)` | Multiply numeric elements starting from the `initial` record. The default `(1 record)` points to `{int 1}`; see [`call\record`](call.en.md). |
+| [`math.product`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx#L38) | `product(items, initial)` | Multiply numeric elements starting from the `initial` record. The default `(1 record)` points to `{int 1}`; see [`call.record`](call.en.md). |
 | [`math.sign`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx#L150) | `sign(value)` | Return int -1, 0 or 1 for the sign of an ordered numeric value. |
-| [`math.sum`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx#L30) | `sum(items, initial)` | Sum numeric elements starting from the `initial` record. The default `(0 record)` points to `{int 0}`; see [`call\record`](call.en.md). |
+| [`math.sum`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx#L30) | `sum(items, initial)` | Sum numeric elements starting from the `initial` record. The default `(0 record)` points to `{int 0}`; see [`call.record`](call.en.md). |
 
 [Complete method contracts](../../docs/core_catalog/core/inventory.lmx)
 
@@ -107,12 +107,12 @@ SqrtExampleClient:
 
 **Arguments:** `v`, `x` — Order `v` and real argument `x` of the Struve function.
 
-- [`math\struve`](../../docs/core_catalog/bindings/math.lm2#L221)
+- [`math.struve`](../../docs/core_catalog/bindings/math.lm2#L221)
 
   **Call shape [`lmx_cephes_struve`](../../docs/core_catalog/bindings/math.lm2#L221):**
 
   ```lm2
-  math\cephes\struve(input_v input_x)
+  math.cephes\struve(input_v input_x)
   ```
 
   <a id="worked-capi_e6aa6da07e327a33"></a>
@@ -121,7 +121,7 @@ SqrtExampleClient:
   Measure how far the result of `struve` lies from `reference`.
 
   ```lm2
-  double: observed := math\cephes\struve(v x), difference := observed - reference
+  double: observed := math.cephes\struve(v x), difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -146,7 +146,7 @@ Comparison establishes the order of values; classification checks properties suc
 | `x` | Number tested for finiteness, NaN or sign. In `copysign`, `x` supplies the magnitude. |
 | `y` | In `copysign`, `y` supplies the result sign. |
 
-- [`math\copysign`](../../docs/core_catalog/bindings/math.lm2#L36808)
+- [`math.copysign`](../../docs/core_catalog/bindings/math.lm2#L36808)
 
   Copy the sign of one floating-point value to another.
 
@@ -156,7 +156,7 @@ Comparison establishes the order of values; classification checks properties suc
   **Call shape [`SDL_copysign`](../../docs/core_catalog/bindings/math.lm2#L36808):**
 
   ```lm2
-  math\sdl\copysign(input_x input_y)
+  math.sdl\copysign(input_x input_y)
   ```
 
   <a id="worked-capi_ed9461aaa7f3b238"></a>
@@ -169,7 +169,7 @@ Comparison establishes the order of values; classification checks properties suc
       return: double
       run:
           double: speed := 4.5, direction := -1.0
-          return: math\sdl\copysign(speed direction)
+          return: math.sdl\copysign(speed direction)
   ```
 
   The velocity along this axis is −4.5 m/s.
@@ -205,7 +205,7 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\copysignf`](../../docs/core_catalog/bindings/math.lm2#L36988)
+- [`math.copysignf`](../../docs/core_catalog/bindings/math.lm2#L36988)
 
   Copy the sign of one floating-point value to another.
 
@@ -215,7 +215,7 @@ Comparison establishes the order of values; classification checks properties suc
   **Call shape [`SDL_copysignf`](../../docs/core_catalog/bindings/math.lm2#L36988):**
 
   ```lm2
-  math\sdl\copysignf(input_x input_y)
+  math.sdl\copysignf(input_x input_y)
   ```
 
   <details>
@@ -249,7 +249,7 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\isinf`](../../docs/core_catalog/bindings/math.lm2#L36778)
+- [`math.isinf`](../../docs/core_catalog/bindings/math.lm2#L36778)
 
   Return whether the value is infinity.
 
@@ -258,7 +258,7 @@ Comparison establishes the order of values; classification checks properties suc
   **Call shape [`SDL_isinf`](../../docs/core_catalog/bindings/math.lm2#L36778):**
 
   ```lm2
-  math\sdl\isinf(input_x)
+  math.sdl\isinf(input_x)
   ```
 
   <details>
@@ -282,7 +282,7 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\isinff`](../../docs/core_catalog/bindings/math.lm2#L36958)
+- [`math.isinff`](../../docs/core_catalog/bindings/math.lm2#L36958)
 
   Return whether the value is infinity.
 
@@ -291,7 +291,7 @@ Comparison establishes the order of values; classification checks properties suc
   **Call shape [`SDL_isinff`](../../docs/core_catalog/bindings/math.lm2#L36958):**
 
   ```lm2
-  math\sdl\isinff(input_x)
+  math.sdl\isinff(input_x)
   ```
 
   <details>
@@ -315,7 +315,7 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\isnan`](../../docs/core_catalog/bindings/math.lm2#L36785)
+- [`math.isnan`](../../docs/core_catalog/bindings/math.lm2#L36785)
 
   Return whether the value is NaN.
 
@@ -324,7 +324,7 @@ Comparison establishes the order of values; classification checks properties suc
   **Call shape [`SDL_isnan`](../../docs/core_catalog/bindings/math.lm2#L36785):**
 
   ```lm2
-  math\sdl\isnan(input_x)
+  math.sdl\isnan(input_x)
   ```
 
   <a id="worked-capi_44585ec9065a82ba"></a>
@@ -337,7 +337,7 @@ Comparison establishes the order of values; classification checks properties suc
       return: int
       run:
           sample :double 0.0
-          return: math\sdl\isnan(sample)
+          return: math.sdl\isnan(sample)
   ```
 
   The function returns 0. The sample can be included in the calculation.
@@ -363,7 +363,7 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\isnanf`](../../docs/core_catalog/bindings/math.lm2#L36965)
+- [`math.isnanf`](../../docs/core_catalog/bindings/math.lm2#L36965)
 
   Return whether the value is NaN.
 
@@ -372,7 +372,7 @@ Comparison establishes the order of values; classification checks properties suc
   **Call shape [`SDL_isnanf`](../../docs/core_catalog/bindings/math.lm2#L36965):**
 
   ```lm2
-  math\sdl\isnanf(input_x)
+  math.sdl\isnanf(input_x)
   ```
 
   <details>
@@ -396,12 +396,12 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\isfinite`](../../docs/core_catalog/bindings/math.lm2#L475)
+- [`math.isfinite`](../../docs/core_catalog/bindings/math.lm2#L475)
 
   **Call shape [`lmx_cephes_isfinite`](../../docs/core_catalog/bindings/math.lm2#L475):**
 
   ```lm2
-  math\cephes\isfinite(input_x)
+  math.cephes\isfinite(input_x)
   ```
 
   <a id="worked-capi_df723c3806466f09"></a>
@@ -414,7 +414,7 @@ Comparison establishes the order of values; classification checks properties suc
       return: int
       run:
           reading :double 23.5
-          return: math\cephes\isfinite(reading)
+          return: math.cephes\isfinite(reading)
   ```
 
   A nonzero result says the reading is finite.
@@ -429,12 +429,12 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\cephes\isnan`](../../docs/core_catalog/bindings/math.lm2#L480)
+- [`math.cephes\isnan`](../../docs/core_catalog/bindings/math.lm2#L480)
 
   **Call shape [`lmx_cephes_isnan`](../../docs/core_catalog/bindings/math.lm2#L480):**
 
   ```lm2
-  math\cephes\isnan(input_x)
+  math.cephes\isnan(input_x)
   ```
 
   **C implementation:** [isnan.c:119 (isnan)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fisnan.c&lang=en#line-119)
@@ -447,12 +447,12 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\signbit`](../../docs/core_catalog/bindings/math.lm2#L485)
+- [`math.signbit`](../../docs/core_catalog/bindings/math.lm2#L485)
 
   **Call shape [`lmx_cephes_signbit`](../../docs/core_catalog/bindings/math.lm2#L485):**
 
   ```lm2
-  math\cephes\signbit(input_x)
+  math.cephes\signbit(input_x)
   ```
 
   **C implementation:** [isnan.c:78 (signbit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fisnan.c&lang=en#line-78)
@@ -475,7 +475,7 @@ Comparison establishes the order of values; classification checks properties suc
 | `a`, `b` | Integer dividend `a` and divisor `b`; `div` forms return quotient and remainder. |
 | `aa`, `bb`, `xx`, `yy0` | `aa` and `bb` are positive beta-distribution parameters; `xx` is the [0, 1] evaluation point for `incbet`, and `yy0` the [0, 1] probability for inverse `incbi`. |
 
-- [`math\abs`](../../docs/core_catalog/bindings/math.lm2#L37029)
+- [`math.abs`](../../docs/core_catalog/bindings/math.lm2#L37029)
 
   Compute the absolute value of `x`.
 
@@ -484,7 +484,7 @@ Comparison establishes the order of values; classification checks properties suc
   **Call shape [`SDL_abs`](../../docs/core_catalog/bindings/math.lm2#L37029):**
 
   ```lm2
-  math\sdl\abs(input_x)
+  math.sdl\abs(input_x)
   ```
 
   <a id="worked-capi_5fb4d4a0b7cbe300"></a>
@@ -497,7 +497,7 @@ Comparison establishes the order of values; classification checks properties suc
       return: int
       run:
           difference :int -7
-          return: math\sdl\abs(difference)
+          return: math.sdl\abs(difference)
   ```
 
   The distance is seven floors.
@@ -521,7 +521,7 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\fabs`](../../docs/core_catalog/bindings/math.lm2#L36711)
+- [`math.fabs`](../../docs/core_catalog/bindings/math.lm2#L36711)
 
   Compute the absolute value of `x`
 
@@ -530,7 +530,7 @@ Comparison establishes the order of values; classification checks properties suc
   **Call shape [`SDL_fabs`](../../docs/core_catalog/bindings/math.lm2#L36711):**
 
   ```lm2
-  math\sdl\fabs(input_x)
+  math.sdl\fabs(input_x)
   ```
 
   <a id="worked-capi_e6199f465e4bc162"></a>
@@ -543,7 +543,7 @@ Comparison establishes the order of values; classification checks properties suc
       return: double
       run:
           coordinate :double -2.75
-          return: math\sdl\fabs(coordinate)
+          return: math.sdl\fabs(coordinate)
   ```
 
   Its distance from the origin is 2.75 m.
@@ -576,7 +576,7 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\fabsf`](../../docs/core_catalog/bindings/math.lm2#L36891)
+- [`math.fabsf`](../../docs/core_catalog/bindings/math.lm2#L36891)
 
   Compute the absolute value of `x`
 
@@ -585,7 +585,7 @@ Comparison establishes the order of values; classification checks properties suc
   **Call shape [`SDL_fabsf`](../../docs/core_catalog/bindings/math.lm2#L36891):**
 
   ```lm2
-  math\sdl\fabsf(input_x)
+  math.sdl\fabsf(input_x)
   ```
 
   <details>
@@ -616,7 +616,7 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\fmod`](../../docs/core_catalog/bindings/math.lm2#L36816)
+- [`math.fmod`](../../docs/core_catalog/bindings/math.lm2#L36816)
 
   Return the floating-point remainder of `x / y`
 
@@ -625,7 +625,7 @@ Comparison establishes the order of values; classification checks properties suc
   **Call shape [`SDL_fmod`](../../docs/core_catalog/bindings/math.lm2#L36816):**
 
   ```lm2
-  math\sdl\fmod(input_x input_y)
+  math.sdl\fmod(input_x input_y)
   ```
 
   <a id="worked-capi_611bc1b2246ea11b"></a>
@@ -638,7 +638,7 @@ Comparison establishes the order of values; classification checks properties suc
       return: double
       run:
           double: elapsed := 53.5, period := 24.0
-          return: math\sdl\fmod(elapsed period)
+          return: math.sdl\fmod(elapsed period)
   ```
 
   Two full days leave 5.5 hours, or half past five in the morning.
@@ -679,7 +679,7 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\fmodf`](../../docs/core_catalog/bindings/math.lm2#L36996)
+- [`math.fmodf`](../../docs/core_catalog/bindings/math.lm2#L36996)
 
   Return the floating-point remainder of `x / y`
 
@@ -688,7 +688,7 @@ Comparison establishes the order of values; classification checks properties suc
   **Call shape [`SDL_fmodf`](../../docs/core_catalog/bindings/math.lm2#L36996):**
 
   ```lm2
-  math\sdl\fmodf(input_x input_y)
+  math.sdl\fmodf(input_x input_y)
   ```
 
   <details>
@@ -727,7 +727,7 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\modf`](../../docs/core_catalog/bindings/math.lm2#L37057)
+- [`math.modf`](../../docs/core_catalog/bindings/math.lm2#L37057)
 
   Split `x` into integer and fractional parts
 
@@ -736,7 +736,7 @@ Comparison establishes the order of values; classification checks properties suc
   **Call shape [`SDL_modf`](../../docs/core_catalog/bindings/math.lm2#L37057):**
 
   ```lm2
-  math\sdl\modf(input_x input_y)
+  math.sdl\modf(input_x input_y)
   ```
 
   <details>
@@ -765,7 +765,7 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\modff`](../../docs/core_catalog/bindings/math.lm2#L37085)
+- [`math.modff`](../../docs/core_catalog/bindings/math.lm2#L37085)
 
   Split `x` into integer and fractional parts
 
@@ -774,7 +774,7 @@ Comparison establishes the order of values; classification checks properties suc
   **Call shape [`SDL_modff`](../../docs/core_catalog/bindings/math.lm2#L37085):**
 
   ```lm2
-  math\sdl\modff(input_x input_y)
+  math.sdl\modff(input_x input_y)
   ```
 
   <details>
@@ -803,12 +803,12 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\cephes\fabs`](../../docs/core_catalog/bindings/math.lm2#L326)
+- [`math.cephes\fabs`](../../docs/core_catalog/bindings/math.lm2#L326)
 
   **Call shape [`lmx_cephes_fabs`](../../docs/core_catalog/bindings/math.lm2#L326):**
 
   ```lm2
-  math\cephes\fabs(input_x)
+  math.cephes\fabs(input_x)
   ```
 
   **C implementation:** [fabs.c:32 (fabs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ffabs.c&lang=en#line-32)
@@ -821,12 +821,12 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\incbet`](../../docs/core_catalog/bindings/math.lm2#L57)
+- [`math.incbet`](../../docs/core_catalog/bindings/math.lm2#L57)
 
   **Call shape [`lmx_cephes_incbet`](../../docs/core_catalog/bindings/math.lm2#L57):**
 
   ```lm2
-  math\cephes\incbet(input_aa input_bb input_xx)
+  math.cephes\incbet(input_aa input_bb input_xx)
   ```
 
   **C implementation:** [incbet.c:90 (incbet)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fincbet.c&lang=en#line-90)
@@ -839,12 +839,12 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\incbi`](../../docs/core_catalog/bindings/math.lm2#L68)
+- [`math.incbi`](../../docs/core_catalog/bindings/math.lm2#L68)
 
   **Call shape [`lmx_cephes_incbi`](../../docs/core_catalog/bindings/math.lm2#L68):**
 
   ```lm2
-  math\cephes\incbi(input_aa input_bb input_yy0)
+  math.cephes\incbi(input_aa input_bb input_yy0)
   ```
 
   **C implementation:** [incbi.c:62 (incbi)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fincbi.c&lang=en#line-62)
@@ -857,12 +857,12 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\lmx_ea_abs`](../../docs/core_catalog/bindings/math.lm2#L1296)
+- [`math.lmx_ea_abs`](../../docs/core_catalog/bindings/math.lm2#L1296)
 
   **LMX example:**
 
   ```lm2
-  math\ea_libc\lmx_ea_abs(-17)
+  math.ea_libc\lmx_ea_abs(-17)
   ```
 
   Expected result — `17`.
@@ -870,7 +870,7 @@ Comparison establishes the order of values; classification checks properties suc
   **Call shape [`lmx_ea_abs`](../../docs/core_catalog/bindings/math.lm2#L1296):**
 
   ```lm2
-  math\ea_libc\lmx_ea_abs(input_value)
+  math.ea_libc\lmx_ea_abs(input_value)
   ```
 
   **C implementation:** [abs.c:32 (abs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fabs.c&lang=en#line-32)
@@ -883,12 +883,12 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`math\lmx_ea_div`](../../docs/core_catalog/bindings/math.lm2#L1287)
+- [`math.lmx_ea_div`](../../docs/core_catalog/bindings/math.lm2#L1287)
 
   **Call shape [`lmx_ea_div`](../../docs/core_catalog/bindings/math.lm2#L1287):**
 
   ```lm2
-  math\ea_libc\lmx_ea_div(input_a input_b)
+  math.ea_libc\lmx_ea_div(input_a input_b)
   ```
 
   **C implementation:** [div.c:35 (div)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fdiv.c&lang=en#line-35)
@@ -901,12 +901,12 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`math\lmx_ea_fabs`](../../docs/core_catalog/bindings/math.lm2#L1266)
+- [`math.lmx_ea_fabs`](../../docs/core_catalog/bindings/math.lm2#L1266)
 
   **Call shape [`lmx_ea_fabs`](../../docs/core_catalog/bindings/math.lm2#L1266):**
 
   ```lm2
-  math\ea_libc\lmx_ea_fabs(input_value)
+  math.ea_libc\lmx_ea_fabs(input_value)
   ```
 
   **C implementation:** [fabs.c:4 (fabs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fmath%2Ffabs.c&lang=en#line-4)
@@ -919,12 +919,12 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`math\lmx_ea_fabsf`](../../docs/core_catalog/bindings/math.lm2#L1276)
+- [`math.lmx_ea_fabsf`](../../docs/core_catalog/bindings/math.lm2#L1276)
 
   **Call shape [`lmx_ea_fabsf`](../../docs/core_catalog/bindings/math.lm2#L1276):**
 
   ```lm2
-  math\ea_libc\lmx_ea_fabsf(input_value)
+  math.ea_libc\lmx_ea_fabsf(input_value)
   ```
 
   **C implementation:** [fabsf.c:4 (fabsf)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fmath%2Ffabsf.c&lang=en#line-4)
@@ -937,12 +937,12 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`math\lmx_ea_imaxabs`](../../docs/core_catalog/bindings/math.lm2#L1321)
+- [`math.lmx_ea_imaxabs`](../../docs/core_catalog/bindings/math.lm2#L1321)
 
   **Call shape [`lmx_ea_imaxabs`](../../docs/core_catalog/bindings/math.lm2#L1321):**
 
   ```lm2
-  math\ea_libc\lmx_ea_imaxabs(input_value)
+  math.ea_libc\lmx_ea_imaxabs(input_value)
   ```
 
   **C implementation:** [imaxabs.c:29 (imaxabs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fimaxabs.c&lang=en#line-29)
@@ -955,12 +955,12 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`math\lmx_ea_imaxdiv`](../../docs/core_catalog/bindings/math.lm2#L1312)
+- [`math.lmx_ea_imaxdiv`](../../docs/core_catalog/bindings/math.lm2#L1312)
 
   **Call shape [`lmx_ea_imaxdiv`](../../docs/core_catalog/bindings/math.lm2#L1312):**
 
   ```lm2
-  math\ea_libc\lmx_ea_imaxdiv(input_a input_b)
+  math.ea_libc\lmx_ea_imaxdiv(input_a input_b)
   ```
 
   **C implementation:** [imaxdiv.c:30 (imaxdiv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fimaxdiv.c&lang=en#line-30)
@@ -973,12 +973,12 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`math\lmx_ea_labs`](../../docs/core_catalog/bindings/math.lm2#L1341)
+- [`math.lmx_ea_labs`](../../docs/core_catalog/bindings/math.lm2#L1341)
 
   **Call shape [`lmx_ea_labs`](../../docs/core_catalog/bindings/math.lm2#L1341):**
 
   ```lm2
-  math\ea_libc\lmx_ea_labs(input_value)
+  math.ea_libc\lmx_ea_labs(input_value)
   ```
 
   **C implementation:** [labs.c:32 (labs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Flabs.c&lang=en#line-32)
@@ -991,12 +991,12 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`math\lmx_ea_ldiv`](../../docs/core_catalog/bindings/math.lm2#L1332)
+- [`math.lmx_ea_ldiv`](../../docs/core_catalog/bindings/math.lm2#L1332)
 
   **Call shape [`lmx_ea_ldiv`](../../docs/core_catalog/bindings/math.lm2#L1332):**
 
   ```lm2
-  math\ea_libc\lmx_ea_ldiv(input_a input_b)
+  math.ea_libc\lmx_ea_ldiv(input_a input_b)
   ```
 
   **C implementation:** [ldiv.c:35 (ldiv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fldiv.c&lang=en#line-35)
@@ -1009,12 +1009,12 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`math\lmx_ea_llabs`](../../docs/core_catalog/bindings/math.lm2#L1370)
+- [`math.lmx_ea_llabs`](../../docs/core_catalog/bindings/math.lm2#L1370)
 
   **Call shape [`lmx_ea_llabs`](../../docs/core_catalog/bindings/math.lm2#L1370):**
 
   ```lm2
-  math\ea_libc\lmx_ea_llabs(input_value)
+  math.ea_libc\lmx_ea_llabs(input_value)
   ```
 
   **C implementation:** [llabs.c:29 (llabs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fllabs.c&lang=en#line-29)
@@ -1027,12 +1027,12 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`math\lmx_ea_lldiv`](../../docs/core_catalog/bindings/math.lm2#L1361)
+- [`math.lmx_ea_lldiv`](../../docs/core_catalog/bindings/math.lm2#L1361)
 
   **Call shape [`lmx_ea_lldiv`](../../docs/core_catalog/bindings/math.lm2#L1361):**
 
   ```lm2
-  math\ea_libc\lmx_ea_lldiv(input_a input_b)
+  math.ea_libc\lmx_ea_lldiv(input_a input_b)
   ```
 
   **C implementation:** [lldiv.c:30 (lldiv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Flldiv.c&lang=en#line-30)
@@ -1055,7 +1055,7 @@ DistanceFromOrigin:
     return: int
     run:
         coordinate :int -17
-        return: math\ea_libc\lmx_ea_abs(coordinate)
+        return: math.ea_libc\lmx_ea_abs(coordinate)
 ```
 
 The absolute value is 17. A point at 17 has the same distance.
@@ -1071,7 +1071,7 @@ The absolute value is 17. A point at 17 has the same distance.
 
 **Arguments:** `value`, `x` — Integer word whose bits are counted or whose neighboring power of two is found.
 
-- [`math\HasExactlyOneBitSet32`](../../docs/core_catalog/bindings/math.lm2#L36657)
+- [`math.HasExactlyOneBitSet32`](../../docs/core_catalog/bindings/math.lm2#L36657)
 
   Determine if a unsigned 32-bit value has exactly one bit set.
 
@@ -1080,7 +1080,7 @@ The absolute value is 17. A point at 17 has the same distance.
   **Call shape [`SDL_HasExactlyOneBitSet32`](../../docs/core_catalog/bindings/math.lm2#L36657):**
 
   ```lm2
-  math\sdl\HasExactlyOneBitSet32(input_x)
+  math.sdl\HasExactlyOneBitSet32(input_x)
   ```
 
   <a id="worked-capi_26e10e247ede6e87"></a>
@@ -1090,7 +1090,7 @@ The absolute value is 17. A point at 17 has the same distance.
 
   ```lm2
   matches :int 0
-  flag :native_bool math\sdl\HasExactlyOneBitSet32(x)
+  flag :native_bool math.sdl\HasExactlyOneBitSet32(x)
   if: flag
       matches += 1
   ```
@@ -1124,7 +1124,7 @@ The absolute value is 17. A point at 17 has the same distance.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\MostSignificantBitIndex32`](../../docs/core_catalog/bindings/math.lm2#L36646)
+- [`math.MostSignificantBitIndex32`](../../docs/core_catalog/bindings/math.lm2#L36646)
 
   Get the index of the most significant (set) bit in a 32-bit number.
 
@@ -1133,7 +1133,7 @@ The absolute value is 17. A point at 17 has the same distance.
   **Call shape [`SDL_MostSignificantBitIndex32`](../../docs/core_catalog/bindings/math.lm2#L36646):**
 
   ```lm2
-  math\sdl\MostSignificantBitIndex32(input_x)
+  math.sdl\MostSignificantBitIndex32(input_x)
   ```
 
   <details>
@@ -1162,12 +1162,12 @@ The absolute value is 17. A point at 17 has the same distance.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\lmx_ea_fls`](../../docs/core_catalog/bindings/math.lm2#L1301)
+- [`math.lmx_ea_fls`](../../docs/core_catalog/bindings/math.lm2#L1301)
 
   **Call shape [`lmx_ea_fls`](../../docs/core_catalog/bindings/math.lm2#L1301):**
 
   ```lm2
-  math\ea_libc\lmx_ea_fls(input_value)
+  math.ea_libc\lmx_ea_fls(input_value)
   ```
 
   **C implementation — source variants:** [fls.c:36 (fls)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Ffls.c&lang=en#line-36) · [fls.c:66 (fls)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Ffls.c&lang=en#line-66)
@@ -1180,12 +1180,12 @@ The absolute value is 17. A point at 17 has the same distance.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`math\lmx_ea_flsl`](../../docs/core_catalog/bindings/math.lm2#L1350)
+- [`math.lmx_ea_flsl`](../../docs/core_catalog/bindings/math.lm2#L1350)
 
   **Call shape [`lmx_ea_flsl`](../../docs/core_catalog/bindings/math.lm2#L1350):**
 
   ```lm2
-  math\ea_libc\lmx_ea_flsl(input_value)
+  math.ea_libc\lmx_ea_flsl(input_value)
   ```
 
   **C implementation — source variants:** [flsl.c:36 (flsl)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Fflsl.c&lang=en#line-36) · [flsl.c:66 (flsl)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Fflsl.c&lang=en#line-66)
@@ -1198,12 +1198,12 @@ The absolute value is 17. A point at 17 has the same distance.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`math\lmx_ea_flsll`](../../docs/core_catalog/bindings/math.lm2#L1379)
+- [`math.lmx_ea_flsll`](../../docs/core_catalog/bindings/math.lm2#L1379)
 
   **Call shape [`lmx_ea_flsll`](../../docs/core_catalog/bindings/math.lm2#L1379):**
 
   ```lm2
-  math\ea_libc\lmx_ea_flsll(input_value)
+  math.ea_libc\lmx_ea_flsll(input_value)
   ```
 
   **C implementation — source variants:** [flsll.c:36 (flsll)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Fflsll.c&lang=en#line-36) · [flsll.c:66 (flsll)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Fflsll.c&lang=en#line-66)
@@ -1226,7 +1226,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 | `x` | Number to round. |
 | `n`, `pw2` | Integer power-of-two exponent in `ldexp`: result is `x × 2^n`. |
 
-- [`math\ceil`](../../docs/core_catalog/bindings/math.lm2#L36690)
+- [`math.ceil`](../../docs/core_catalog/bindings/math.lm2#L36690)
 
   Compute the ceiling of `x`.
 
@@ -1235,7 +1235,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   **Call shape [`SDL_ceil`](../../docs/core_catalog/bindings/math.lm2#L36690):**
 
   ```lm2
-  math\sdl\ceil(input_x)
+  math.sdl\ceil(input_x)
   ```
 
   <a id="worked-capi_917272fa6c63ad0c"></a>
@@ -1248,7 +1248,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
       return: double
       run:
           boxes :double 4.2
-          return: math\sdl\ceil(boxes)
+          return: math.sdl\ceil(boxes)
   ```
 
   Five boxes hold the entire order.
@@ -1288,7 +1288,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\ceilf`](../../docs/core_catalog/bindings/math.lm2#L36870)
+- [`math.ceilf`](../../docs/core_catalog/bindings/math.lm2#L36870)
 
   Compute the ceiling of `x`.
 
@@ -1297,7 +1297,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   **Call shape [`SDL_ceilf`](../../docs/core_catalog/bindings/math.lm2#L36870):**
 
   ```lm2
-  math\sdl\ceilf(input_x)
+  math.sdl\ceilf(input_x)
   ```
 
   <details>
@@ -1335,7 +1335,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\floor`](../../docs/core_catalog/bindings/math.lm2#L36718)
+- [`math.floor`](../../docs/core_catalog/bindings/math.lm2#L36718)
 
   Compute the floor of `x`.
 
@@ -1344,7 +1344,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   **Call shape [`SDL_floor`](../../docs/core_catalog/bindings/math.lm2#L36718):**
 
   ```lm2
-  math\sdl\floor(input_x)
+  math.sdl\floor(input_x)
   ```
 
   <a id="worked-capi_b9f89a07fda81d6d"></a>
@@ -1357,7 +1357,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
       return: double
       run:
           hours :double 3.75
-          return: math\sdl\floor(hours)
+          return: math.sdl\floor(hours)
   ```
 
   Three full hours elapsed.
@@ -1397,7 +1397,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\floorf`](../../docs/core_catalog/bindings/math.lm2#L36898)
+- [`math.floorf`](../../docs/core_catalog/bindings/math.lm2#L36898)
 
   Compute the floor of `x`.
 
@@ -1406,7 +1406,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   **Call shape [`SDL_floorf`](../../docs/core_catalog/bindings/math.lm2#L36898):**
 
   ```lm2
-  math\sdl\floorf(input_x)
+  math.sdl\floorf(input_x)
   ```
 
   <details>
@@ -1444,7 +1444,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\lround`](../../docs/core_catalog/bindings/math.lm2#L36796)
+- [`math.lround`](../../docs/core_catalog/bindings/math.lm2#L36796)
 
   Round `x` to the nearest integer representable as a long
 
@@ -1453,7 +1453,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   **Call shape [`SDL_lround`](../../docs/core_catalog/bindings/math.lm2#L36796):**
 
   ```lm2
-  math\sdl\lround(input_x)
+  math.sdl\lround(input_x)
   ```
 
   <details>
@@ -1492,7 +1492,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\lroundf`](../../docs/core_catalog/bindings/math.lm2#L36976)
+- [`math.lroundf`](../../docs/core_catalog/bindings/math.lm2#L36976)
 
   Round `x` to the nearest integer representable as a long
 
@@ -1501,7 +1501,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   **Call shape [`SDL_lroundf`](../../docs/core_catalog/bindings/math.lm2#L36976):**
 
   ```lm2
-  math\sdl\lroundf(input_x)
+  math.sdl\lroundf(input_x)
   ```
 
   <details>
@@ -1540,7 +1540,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\round`](../../docs/core_catalog/bindings/math.lm2#L36739)
+- [`math.round`](../../docs/core_catalog/bindings/math.lm2#L36739)
 
   Round `x` to the nearest integer.
 
@@ -1549,7 +1549,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   **Call shape [`SDL_round`](../../docs/core_catalog/bindings/math.lm2#L36739):**
 
   ```lm2
-  math\sdl\round(input_x)
+  math.sdl\round(input_x)
   ```
 
   <a id="worked-capi_b0647afa0df71da8"></a>
@@ -1562,7 +1562,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
       return: double
       run:
           coordinate :double 12.7
-          return: math\sdl\round(coordinate)
+          return: math.sdl\round(coordinate)
   ```
 
   The nearest grid point is 13.
@@ -1603,7 +1603,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\roundf`](../../docs/core_catalog/bindings/math.lm2#L36919)
+- [`math.roundf`](../../docs/core_catalog/bindings/math.lm2#L36919)
 
   Round `x` to the nearest integer.
 
@@ -1612,7 +1612,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   **Call shape [`SDL_roundf`](../../docs/core_catalog/bindings/math.lm2#L36919):**
 
   ```lm2
-  math\sdl\roundf(input_x)
+  math.sdl\roundf(input_x)
   ```
 
   <details>
@@ -1651,7 +1651,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\scalbn`](../../docs/core_catalog/bindings/math.lm2#L37043)
+- [`math.scalbn`](../../docs/core_catalog/bindings/math.lm2#L37043)
 
   Scale `x` by an integer power of two.
 
@@ -1660,7 +1660,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   **Call shape [`SDL_scalbn`](../../docs/core_catalog/bindings/math.lm2#L37043):**
 
   ```lm2
-  math\sdl\scalbn(input_x input_n)
+  math.sdl\scalbn(input_x input_n)
   ```
 
   <a id="worked-capi_93f288959ec9b25e"></a>
@@ -1674,7 +1674,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
       run:
           width :double 640.0
           exponent :int -2
-          return: math\sdl\scalbn(width exponent)
+          return: math.sdl\scalbn(width exponent)
   ```
 
   The new width is 160 pixels.
@@ -1710,7 +1710,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\scalbnf`](../../docs/core_catalog/bindings/math.lm2#L37071)
+- [`math.scalbnf`](../../docs/core_catalog/bindings/math.lm2#L37071)
 
   Scale `x` by an integer power of two.
 
@@ -1719,7 +1719,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   **Call shape [`SDL_scalbnf`](../../docs/core_catalog/bindings/math.lm2#L37071):**
 
   ```lm2
-  math\sdl\scalbnf(input_x input_n)
+  math.sdl\scalbnf(input_x input_n)
   ```
 
   <details>
@@ -1753,7 +1753,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\trunc`](../../docs/core_catalog/bindings/math.lm2#L36767)
+- [`math.trunc`](../../docs/core_catalog/bindings/math.lm2#L36767)
 
   Truncate `x` to an integer.
 
@@ -1762,7 +1762,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   **Call shape [`SDL_trunc`](../../docs/core_catalog/bindings/math.lm2#L36767):**
 
   ```lm2
-  math\sdl\trunc(input_x)
+  math.sdl\trunc(input_x)
   ```
 
   <a id="worked-capi_eddaa15f2df2010e"></a>
@@ -1775,7 +1775,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
       return: double
       run:
           displacement :double -3.8
-          return: math\sdl\trunc(displacement)
+          return: math.sdl\trunc(displacement)
   ```
 
   Discarding the fractional part gives −3.
@@ -1816,7 +1816,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\truncf`](../../docs/core_catalog/bindings/math.lm2#L36947)
+- [`math.truncf`](../../docs/core_catalog/bindings/math.lm2#L36947)
 
   Truncate `x` to an integer.
 
@@ -1825,7 +1825,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   **Call shape [`SDL_truncf`](../../docs/core_catalog/bindings/math.lm2#L36947):**
 
   ```lm2
-  math\sdl\truncf(input_x)
+  math.sdl\truncf(input_x)
   ```
 
   <details>
@@ -1864,12 +1864,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\cephes\ceil`](../../docs/core_catalog/bindings/math.lm2#L266)
+- [`math.cephes\ceil`](../../docs/core_catalog/bindings/math.lm2#L266)
 
   **Call shape [`lmx_cephes_ceil`](../../docs/core_catalog/bindings/math.lm2#L266):**
 
   ```lm2
-  math\cephes\ceil(input_x)
+  math.cephes\ceil(input_x)
   ```
 
   **C implementation:** [floor.c:109 (ceil)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ffloor.c&lang=en#line-109)
@@ -1882,12 +1882,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`math\cephes\floor`](../../docs/core_catalog/bindings/math.lm2#L331)
+- [`math.cephes\floor`](../../docs/core_catalog/bindings/math.lm2#L331)
 
   **Call shape [`lmx_cephes_floor`](../../docs/core_catalog/bindings/math.lm2#L331):**
 
   ```lm2
-  math\cephes\floor(input_x)
+  math.cephes\floor(input_x)
   ```
 
   **C implementation:** [floor.c:166 (floor)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ffloor.c&lang=en#line-166)
@@ -1900,12 +1900,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`math\frexp`](../../docs/core_catalog/bindings/math.lm2#L684)
+- [`math.frexp`](../../docs/core_catalog/bindings/math.lm2#L684)
 
   **Call shape [`lmx_cephes_frexp`](../../docs/core_catalog/bindings/math.lm2#L684):**
 
   ```lm2
-  math\cephes\frexp(input_x input_pw2)
+  math.cephes\frexp(input_x input_pw2)
   ```
 
   **C implementation:** [floor.c:252 (frexp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ffloor.c&lang=en#line-252)
@@ -1918,12 +1918,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`math\ldexp`](../../docs/core_catalog/bindings/math.lm2#L611)
+- [`math.ldexp`](../../docs/core_catalog/bindings/math.lm2#L611)
 
   **Call shape [`lmx_cephes_ldexp`](../../docs/core_catalog/bindings/math.lm2#L611):**
 
   ```lm2
-  math\cephes\ldexp(input_x input_pw2)
+  math.cephes\ldexp(input_x input_pw2)
   ```
 
   <a id="worked-capi_5a478906bb005183"></a>
@@ -1937,7 +1937,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
       run:
           fraction :double 0.75
           shift :int 4
-          return: math\cephes\ldexp(fraction shift)
+          return: math.cephes\ldexp(fraction shift)
   ```
 
   The result is 12.
@@ -1952,12 +1952,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`math\cephes\round`](../../docs/core_catalog/bindings/math.lm2#L421)
+- [`math.cephes\round`](../../docs/core_catalog/bindings/math.lm2#L421)
 
   **Call shape [`lmx_cephes_round`](../../docs/core_catalog/bindings/math.lm2#L421):**
 
   ```lm2
-  math\cephes\round(input_x)
+  math.cephes\round(input_x)
   ```
 
   **C implementation:** [round.c:42 (round)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fround.c&lang=en#line-42)
@@ -1979,7 +1979,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 | `y` | The y coordinate in `atan2(y, x)`, or the second leg length in `hypot(x, y)`. |
 | `d`, `m`, `s` | Degrees, arcminutes and arcseconds converted to radians by `radian`. |
 
-- [`math\acos`](../../docs/core_catalog/bindings/math.lm2#L36669)
+- [`math.acos`](../../docs/core_catalog/bindings/math.lm2#L36669)
 
   Compute the arc cosine of `x`.
 
@@ -1988,7 +1988,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   **Call shape [`SDL_acos`](../../docs/core_catalog/bindings/math.lm2#L36669):**
 
   ```lm2
-  math\sdl\acos(input_x)
+  math.sdl\acos(input_x)
   ```
 
   <a id="worked-capi_ee6b6391b1d342b7"></a>
@@ -2001,7 +2001,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
       return: double
       run:
           cosine :double 0.0
-          return: math\sdl\acos(cosine)
+          return: math.sdl\acos(cosine)
   ```
 
   The result is π/2 radians. The directions are perpendicular.
@@ -2043,7 +2043,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\acosf`](../../docs/core_catalog/bindings/math.lm2#L36849)
+- [`math.acosf`](../../docs/core_catalog/bindings/math.lm2#L36849)
 
   Compute the arc cosine of `x`.
 
@@ -2052,7 +2052,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   **Call shape [`SDL_acosf`](../../docs/core_catalog/bindings/math.lm2#L36849):**
 
   ```lm2
-  math\sdl\acosf(input_x)
+  math.sdl\acosf(input_x)
   ```
 
   <details>
@@ -2092,7 +2092,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\asin`](../../docs/core_catalog/bindings/math.lm2#L36676)
+- [`math.asin`](../../docs/core_catalog/bindings/math.lm2#L36676)
 
   Compute the arc sine of `x`.
 
@@ -2101,7 +2101,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   **Call shape [`SDL_asin`](../../docs/core_catalog/bindings/math.lm2#L36676):**
 
   ```lm2
-  math\sdl\asin(input_x)
+  math.sdl\asin(input_x)
   ```
 
   <a id="worked-capi_ff02207003697789"></a>
@@ -2114,7 +2114,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
       return: double
       run:
           ratio :double 0.5
-          return: math\sdl\asin(ratio)
+          return: math.sdl\asin(ratio)
   ```
 
   The angle is π/6 radians, or 30°.
@@ -2156,7 +2156,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\asinf`](../../docs/core_catalog/bindings/math.lm2#L36856)
+- [`math.asinf`](../../docs/core_catalog/bindings/math.lm2#L36856)
 
   Compute the arc sine of `x`.
 
@@ -2165,7 +2165,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   **Call shape [`SDL_asinf`](../../docs/core_catalog/bindings/math.lm2#L36856):**
 
   ```lm2
-  math\sdl\asinf(input_x)
+  math.sdl\asinf(input_x)
   ```
 
   <details>
@@ -2205,7 +2205,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\atan`](../../docs/core_catalog/bindings/math.lm2#L36683)
+- [`math.atan`](../../docs/core_catalog/bindings/math.lm2#L36683)
 
   Compute the arc tangent of `x`.
 
@@ -2214,7 +2214,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   **Call shape [`SDL_atan`](../../docs/core_catalog/bindings/math.lm2#L36683):**
 
   ```lm2
-  math\sdl\atan(input_x)
+  math.sdl\atan(input_x)
   ```
 
   <a id="worked-capi_8373998da5266bba"></a>
@@ -2227,7 +2227,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
       return: double
       run:
           gradient :double 1.0
-          return: math\sdl\atan(gradient)
+          return: math.sdl\atan(gradient)
   ```
 
   The incline is π/4 radians, or 45°.
@@ -2273,7 +2273,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\atan2`](../../docs/core_catalog/bindings/math.lm2#L36837)
+- [`math.atan2`](../../docs/core_catalog/bindings/math.lm2#L36837)
 
   Compute the arc tangent of `y / x`, using the signs of x and y to adjust the result's quadrant.
 
@@ -2283,7 +2283,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   **Call shape [`SDL_atan2`](../../docs/core_catalog/bindings/math.lm2#L36837):**
 
   ```lm2
-  math\sdl\atan2(input_y input_x)
+  math.sdl\atan2(input_y input_x)
   ```
 
   <a id="worked-capi_7c1b6e066586510d"></a>
@@ -2296,7 +2296,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
       return: double
       run:
           double: vertical := 1.0, horizontal := 1.0
-          return: math\sdl\atan2(vertical horizontal)
+          return: math.sdl\atan2(vertical horizontal)
   ```
 
   Its angle above the horizontal is π/4, about 0.7854 radians.
@@ -2341,7 +2341,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\atan2f`](../../docs/core_catalog/bindings/math.lm2#L37017)
+- [`math.atan2f`](../../docs/core_catalog/bindings/math.lm2#L37017)
 
   Compute the arc tangent of `y / x`, using the signs of x and y to adjust the result's quadrant.
 
@@ -2351,7 +2351,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   **Call shape [`SDL_atan2f`](../../docs/core_catalog/bindings/math.lm2#L37017):**
 
   ```lm2
-  math\sdl\atan2f(input_y input_x)
+  math.sdl\atan2f(input_y input_x)
   ```
 
   <details>
@@ -2394,7 +2394,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\atanf`](../../docs/core_catalog/bindings/math.lm2#L36863)
+- [`math.atanf`](../../docs/core_catalog/bindings/math.lm2#L36863)
 
   Compute the arc tangent of `x`.
 
@@ -2403,7 +2403,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   **Call shape [`SDL_atanf`](../../docs/core_catalog/bindings/math.lm2#L36863):**
 
   ```lm2
-  math\sdl\atanf(input_x)
+  math.sdl\atanf(input_x)
   ```
 
   <details>
@@ -2445,7 +2445,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\cos`](../../docs/core_catalog/bindings/math.lm2#L36697)
+- [`math.cos`](../../docs/core_catalog/bindings/math.lm2#L36697)
 
   Compute the cosine of `x`.
 
@@ -2454,7 +2454,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   **Call shape [`SDL_cos`](../../docs/core_catalog/bindings/math.lm2#L36697):**
 
   ```lm2
-  math\sdl\cos(input_x)
+  math.sdl\cos(input_x)
   ```
 
   <a id="worked-capi_05ceb9666eb3abe4"></a>
@@ -2463,7 +2463,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Project an eight-metre ray inclined at 60° onto the horizontal axis. Supply the angle in radians.
 
   ```lm2
-  double: angle := 1.0471975512, metres := 8.0 * math\sdl\cos(angle)
+  double: angle := 1.0471975512, metres := 8.0 * math.sdl\cos(angle)
   ```
 
   The cosine is 0.5, so the projection is four metres.
@@ -2503,7 +2503,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\cosf`](../../docs/core_catalog/bindings/math.lm2#L36877)
+- [`math.cosf`](../../docs/core_catalog/bindings/math.lm2#L36877)
 
   Compute the cosine of `x`.
 
@@ -2512,7 +2512,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   **Call shape [`SDL_cosf`](../../docs/core_catalog/bindings/math.lm2#L36877):**
 
   ```lm2
-  math\sdl\cosf(input_x)
+  math.sdl\cosf(input_x)
   ```
 
   <details>
@@ -2550,7 +2550,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\sin`](../../docs/core_catalog/bindings/math.lm2#L36746)
+- [`math.sin`](../../docs/core_catalog/bindings/math.lm2#L36746)
 
   Compute the sine of `x`.
 
@@ -2559,7 +2559,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   **Call shape [`SDL_sin`](../../docs/core_catalog/bindings/math.lm2#L36746):**
 
   ```lm2
-  math\sdl\sin(input_x)
+  math.sdl\sin(input_x)
   ```
 
   <details>
@@ -2597,7 +2597,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\sinf`](../../docs/core_catalog/bindings/math.lm2#L36926)
+- [`math.sinf`](../../docs/core_catalog/bindings/math.lm2#L36926)
 
   Compute the sine of `x`.
 
@@ -2606,7 +2606,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   **Call shape [`SDL_sinf`](../../docs/core_catalog/bindings/math.lm2#L36926):**
 
   ```lm2
-  math\sdl\sinf(input_x)
+  math.sdl\sinf(input_x)
   ```
 
   <details>
@@ -2644,7 +2644,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\tan`](../../docs/core_catalog/bindings/math.lm2#L36760)
+- [`math.tan`](../../docs/core_catalog/bindings/math.lm2#L36760)
 
   Compute the tangent of `x`.
 
@@ -2653,7 +2653,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   **Call shape [`SDL_tan`](../../docs/core_catalog/bindings/math.lm2#L36760):**
 
   ```lm2
-  math\sdl\tan(input_x)
+  math.sdl\tan(input_x)
   ```
 
   <details>
@@ -2693,7 +2693,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\tanf`](../../docs/core_catalog/bindings/math.lm2#L36940)
+- [`math.tanf`](../../docs/core_catalog/bindings/math.lm2#L36940)
 
   Compute the tangent of `x`.
 
@@ -2702,7 +2702,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   **Call shape [`SDL_tanf`](../../docs/core_catalog/bindings/math.lm2#L36940):**
 
   ```lm2
-  math\sdl\tanf(input_x)
+  math.sdl\tanf(input_x)
   ```
 
   <details>
@@ -2742,12 +2742,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\cephes\acos`](../../docs/core_catalog/bindings/math.lm2#L236)
+- [`math.cephes\acos`](../../docs/core_catalog/bindings/math.lm2#L236)
 
   **Call shape [`lmx_cephes_acos`](../../docs/core_catalog/bindings/math.lm2#L236):**
 
   ```lm2
-  math\cephes\acos(input_x)
+  math.cephes\acos(input_x)
   ```
 
   **C implementation:** [asin.c:306 (acos)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fasin.c&lang=en#line-306)
@@ -2760,12 +2760,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`math\acosh`](../../docs/core_catalog/bindings/math.lm2#L241)
+- [`math.acosh`](../../docs/core_catalog/bindings/math.lm2#L241)
 
   **Call shape [`lmx_cephes_acosh`](../../docs/core_catalog/bindings/math.lm2#L241):**
 
   ```lm2
-  math\cephes\acosh(input_x)
+  math.cephes\acosh(input_x)
   ```
 
   **C implementation:** [acosh.c:137 (acosh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Facosh.c&lang=en#line-137)
@@ -2778,12 +2778,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`math\cephes\asin`](../../docs/core_catalog/bindings/math.lm2#L246)
+- [`math.cephes\asin`](../../docs/core_catalog/bindings/math.lm2#L246)
 
   **Call shape [`lmx_cephes_asin`](../../docs/core_catalog/bindings/math.lm2#L246):**
 
   ```lm2
-  math\cephes\asin(input_x)
+  math.cephes\asin(input_x)
   ```
 
   **C implementation:** [asin.c:255 (asin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fasin.c&lang=en#line-255)
@@ -2796,12 +2796,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`math\asinh`](../../docs/core_catalog/bindings/math.lm2#L494)
+- [`math.asinh`](../../docs/core_catalog/bindings/math.lm2#L494)
 
   **Call shape [`lmx_cephes_asinh`](../../docs/core_catalog/bindings/math.lm2#L494):**
 
   ```lm2
-  math\cephes\asinh(input_xx)
+  math.cephes\asinh(input_xx)
   ```
 
   **C implementation:** [asinh.c:123 (asinh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fasinh.c&lang=en#line-123)
@@ -2814,12 +2814,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`math\cephes\atan`](../../docs/core_catalog/bindings/math.lm2#L251)
+- [`math.cephes\atan`](../../docs/core_catalog/bindings/math.lm2#L251)
 
   **Call shape [`lmx_cephes_atan`](../../docs/core_catalog/bindings/math.lm2#L251):**
 
   ```lm2
-  math\cephes\atan(input_x)
+  math.cephes\atan(input_x)
   ```
 
   **C implementation:** [atan.c:191 (atan)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fatan.c&lang=en#line-191)
@@ -2832,12 +2832,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`math\cephes\atan2`](../../docs/core_catalog/bindings/math.lm2#L538)
+- [`math.cephes\atan2`](../../docs/core_catalog/bindings/math.lm2#L538)
 
   **Call shape [`lmx_cephes_atan2`](../../docs/core_catalog/bindings/math.lm2#L538):**
 
   ```lm2
-  math\cephes\atan2(input_y input_x)
+  math.cephes\atan2(input_y input_x)
   ```
 
   **C implementation:** [atan.c:250 (atan2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fatan.c&lang=en#line-250)
@@ -2850,12 +2850,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`math\atanh`](../../docs/core_catalog/bindings/math.lm2#L256)
+- [`math.atanh`](../../docs/core_catalog/bindings/math.lm2#L256)
 
   **Call shape [`lmx_cephes_atanh`](../../docs/core_catalog/bindings/math.lm2#L256):**
 
   ```lm2
-  math\cephes\atanh(input_x)
+  math.cephes\atanh(input_x)
   ```
 
   **C implementation:** [atanh.c:125 (atanh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fatanh.c&lang=en#line-125)
@@ -2868,12 +2868,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`math\cephes\cos`](../../docs/core_catalog/bindings/math.lm2#L271)
+- [`math.cephes\cos`](../../docs/core_catalog/bindings/math.lm2#L271)
 
   **Call shape [`lmx_cephes_cos`](../../docs/core_catalog/bindings/math.lm2#L271):**
 
   ```lm2
-  math\cephes\cos(input_x)
+  math.cephes\cos(input_x)
   ```
 
   **C implementation:** [sin.c:297 (cos)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fsin.c&lang=en#line-297)
@@ -2886,12 +2886,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`math\cosdg`](../../docs/core_catalog/bindings/math.lm2#L276)
+- [`math.cosdg`](../../docs/core_catalog/bindings/math.lm2#L276)
 
   **Call shape [`lmx_cephes_cosdg`](../../docs/core_catalog/bindings/math.lm2#L276):**
 
   ```lm2
-  math\cephes\cosdg(input_x)
+  math.cephes\cosdg(input_x)
   ```
 
   <a id="worked-capi_3b1a44b875dcf302"></a>
@@ -2904,7 +2904,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
       return: double
       run:
           degrees :double 60.0
-          return: math\cephes\cosdg(degrees) * 8.0
+          return: math.cephes\cosdg(degrees) * 8.0
   ```
 
   The projection is 4 m.
@@ -2919,12 +2919,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\cosh`](../../docs/core_catalog/bindings/math.lm2#L281)
+- [`math.cosh`](../../docs/core_catalog/bindings/math.lm2#L281)
 
   **Call shape [`lmx_cephes_cosh`](../../docs/core_catalog/bindings/math.lm2#L281):**
 
   ```lm2
-  math\cephes\cosh(input_x)
+  math.cephes\cosh(input_x)
   ```
 
   **C implementation:** [cosh.c:58 (cosh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcosh.c&lang=en#line-58)
@@ -2937,12 +2937,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`math\cosm1`](../../docs/core_catalog/bindings/math.lm2#L286)
+- [`math.cosm1`](../../docs/core_catalog/bindings/math.lm2#L286)
 
   **Call shape [`lmx_cephes_cosm1`](../../docs/core_catalog/bindings/math.lm2#L286):**
 
   ```lm2
-  math\cephes\cosm1(input_x)
+  math.cephes\cosm1(input_x)
   ```
 
   **C implementation:** [unity.c:128 (cosm1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Funity.c&lang=en#line-128)
@@ -2955,12 +2955,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\cot`](../../docs/core_catalog/bindings/math.lm2#L291)
+- [`math.cot`](../../docs/core_catalog/bindings/math.lm2#L291)
 
   **Call shape [`lmx_cephes_cot`](../../docs/core_catalog/bindings/math.lm2#L291):**
 
   ```lm2
-  math\cephes\cot(input_x)
+  math.cephes\cot(input_x)
   ```
 
   **C implementation:** [tan.c:219 (cot)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ftan.c&lang=en#line-219)
@@ -2973,12 +2973,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\cotdg`](../../docs/core_catalog/bindings/math.lm2#L296)
+- [`math.cotdg`](../../docs/core_catalog/bindings/math.lm2#L296)
 
   **Call shape [`lmx_cephes_cotdg`](../../docs/core_catalog/bindings/math.lm2#L296):**
 
   ```lm2
-  math\cephes\cotdg(input_x)
+  math.cephes\cotdg(input_x)
   ```
 
   **C implementation:** [tandg.c:171 (cotdg)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ftandg.c&lang=en#line-171)
@@ -2991,12 +2991,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\hypot`](../../docs/core_catalog/bindings/math.lm2#L504)
+- [`math.hypot`](../../docs/core_catalog/bindings/math.lm2#L504)
 
   **Call shape [`lmx_cephes_hypot`](../../docs/core_catalog/bindings/math.lm2#L504):**
 
   ```lm2
-  math\cephes\hypot(input_x input_y)
+  math.cephes\hypot(input_x input_y)
   ```
 
   <a id="worked-capi_20a89ab2d387434d"></a>
@@ -3009,7 +3009,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
       return: double
       run:
           double: width := 12.0, height := 5.0
-          return: math\cephes\hypot(width height)
+          return: math.cephes\hypot(width height)
   ```
 
   The diagonal measures 13 cm.
@@ -3024,12 +3024,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\radian`](../../docs/core_catalog/bindings/math.lm2#L186)
+- [`math.radian`](../../docs/core_catalog/bindings/math.lm2#L186)
 
   **Call shape [`lmx_cephes_radian`](../../docs/core_catalog/bindings/math.lm2#L186):**
 
   ```lm2
-  math\cephes\radian(input_d input_m input_s)
+  math.cephes\radian(input_d input_m input_s)
   ```
 
   <a id="worked-capi_b34f901217b6203d"></a>
@@ -3045,7 +3045,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
               degrees := 90.0
               minutes := 0.0
               seconds := 0.0
-          return: math\cephes\radian(degrees minutes seconds)
+          return: math.cephes\radian(degrees minutes seconds)
   ```
 
   A quarter turn is π/2, about 1.5708 radians.
@@ -3060,12 +3060,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\cephes\sin`](../../docs/core_catalog/bindings/math.lm2#L426)
+- [`math.cephes\sin`](../../docs/core_catalog/bindings/math.lm2#L426)
 
   **Call shape [`lmx_cephes_sin`](../../docs/core_catalog/bindings/math.lm2#L426):**
 
   ```lm2
-  math\cephes\sin(input_x)
+  math.cephes\sin(input_x)
   ```
 
   **C implementation:** [sin.c:217 (sin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fsin.c&lang=en#line-217)
@@ -3078,12 +3078,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`math\sindg`](../../docs/core_catalog/bindings/math.lm2#L431)
+- [`math.sindg`](../../docs/core_catalog/bindings/math.lm2#L431)
 
   **Call shape [`lmx_cephes_sindg`](../../docs/core_catalog/bindings/math.lm2#L431):**
 
   ```lm2
-  math\cephes\sindg(input_x)
+  math.cephes\sindg(input_x)
   ```
 
   <a id="worked-capi_e5fb67267e74e3fb"></a>
@@ -3096,7 +3096,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
       return: double
       run:
           degrees :double 30.0
-          return: math\cephes\sindg(degrees) * 6.0
+          return: math.cephes\sindg(degrees) * 6.0
   ```
 
   The sine is 0.5, so the height is 3 m.
@@ -3111,12 +3111,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\sinh`](../../docs/core_catalog/bindings/math.lm2#L436)
+- [`math.sinh`](../../docs/core_catalog/bindings/math.lm2#L436)
 
   **Call shape [`lmx_cephes_sinh`](../../docs/core_catalog/bindings/math.lm2#L436):**
 
   ```lm2
-  math\cephes\sinh(input_x)
+  math.cephes\sinh(input_x)
   ```
 
   **C implementation:** [sinh.c:111 (sinh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fsinh.c&lang=en#line-111)
@@ -3129,12 +3129,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`math\cephes\tan`](../../docs/core_catalog/bindings/math.lm2#L446)
+- [`math.cephes\tan`](../../docs/core_catalog/bindings/math.lm2#L446)
 
   **Call shape [`lmx_cephes_tan`](../../docs/core_catalog/bindings/math.lm2#L446):**
 
   ```lm2
-  math\cephes\tan(input_x)
+  math.cephes\tan(input_x)
   ```
 
   **C implementation:** [tan.c:199 (tan)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ftan.c&lang=en#line-199)
@@ -3147,12 +3147,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`math\tandg`](../../docs/core_catalog/bindings/math.lm2#L451)
+- [`math.tandg`](../../docs/core_catalog/bindings/math.lm2#L451)
 
   **Call shape [`lmx_cephes_tandg`](../../docs/core_catalog/bindings/math.lm2#L451):**
 
   ```lm2
-  math\cephes\tandg(input_x)
+  math.cephes\tandg(input_x)
   ```
 
   <a id="worked-capi_7997c922227d0171"></a>
@@ -3165,7 +3165,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
       return: double
       run:
           degrees :double 45.0
-          return: math\cephes\tandg(degrees) * 3.0
+          return: math.cephes\tandg(degrees) * 3.0
   ```
 
   The tangent of 45° is 1, so the rise is 3 m.
@@ -3180,12 +3180,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\tanh`](../../docs/core_catalog/bindings/math.lm2#L456)
+- [`math.tanh`](../../docs/core_catalog/bindings/math.lm2#L456)
 
   **Call shape [`lmx_cephes_tanh`](../../docs/core_catalog/bindings/math.lm2#L456):**
 
   ```lm2
-  math\cephes\tanh(input_x)
+  math.cephes\tanh(input_x)
   ```
 
   **C implementation:** [tanh.c:107 (tanh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ftanh.c&lang=en#line-107)
@@ -3209,7 +3209,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 | `ret`, `err` | `ret` receives overflow-checked addition/multiplication; `err` receives a hypergeometric-function error estimate. |
 | `sign`, `type` | In `expx2`, negative `sign` selects `exp(−x²)`; otherwise the result is `exp(x²)`. `type` selects the convergence adjustment in `hyp2f0`. |
 
-- [`math\exp`](../../docs/core_catalog/bindings/math.lm2#L36704)
+- [`math.exp`](../../docs/core_catalog/bindings/math.lm2#L36704)
 
   Compute the exponential of `x`.
 
@@ -3218,7 +3218,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   **Call shape [`SDL_exp`](../../docs/core_catalog/bindings/math.lm2#L36704):**
 
   ```lm2
-  math\sdl\exp(input_x)
+  math.sdl\exp(input_x)
   ```
 
   <a id="worked-capi_1a35528d0998d0fe"></a>
@@ -3231,7 +3231,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
       return: double
       run:
           exponent :double -1.0
-          return: math\sdl\exp(exponent)
+          return: math.sdl\exp(exponent)
   ```
 
   About 0.3679 of the initial value remains.
@@ -3275,7 +3275,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\expf`](../../docs/core_catalog/bindings/math.lm2#L36884)
+- [`math.expf`](../../docs/core_catalog/bindings/math.lm2#L36884)
 
   Compute the exponential of `x`.
 
@@ -3284,7 +3284,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   **Call shape [`SDL_expf`](../../docs/core_catalog/bindings/math.lm2#L36884):**
 
   ```lm2
-  math\sdl\expf(input_x)
+  math.sdl\expf(input_x)
   ```
 
   <details>
@@ -3326,7 +3326,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\log`](../../docs/core_catalog/bindings/math.lm2#L36725)
+- [`math.log`](../../docs/core_catalog/bindings/math.lm2#L36725)
 
   Compute the natural logarithm of `x`.
 
@@ -3335,7 +3335,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   **Call shape [`SDL_log`](../../docs/core_catalog/bindings/math.lm2#L36725):**
 
   ```lm2
-  math\sdl\log(input_x)
+  math.sdl\log(input_x)
   ```
 
   <a id="worked-capi_825ccdf3542c4810"></a>
@@ -3348,7 +3348,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
       return: double
       run:
           ratio :double 2.0
-          return: math\sdl\log(ratio)
+          return: math.sdl\log(ratio)
   ```
 
   Doubling takes about 0.6931 time units.
@@ -3390,7 +3390,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\log10`](../../docs/core_catalog/bindings/math.lm2#L36732)
+- [`math.log10`](../../docs/core_catalog/bindings/math.lm2#L36732)
 
   Compute the base-10 logarithm of `x`.
 
@@ -3399,7 +3399,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   **Call shape [`SDL_log10`](../../docs/core_catalog/bindings/math.lm2#L36732):**
 
   ```lm2
-  math\sdl\log10(input_x)
+  math.sdl\log10(input_x)
   ```
 
   <details>
@@ -3439,7 +3439,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\log10f`](../../docs/core_catalog/bindings/math.lm2#L36905)
+- [`math.log10f`](../../docs/core_catalog/bindings/math.lm2#L36905)
 
   Compute the base-10 logarithm of `x`.
 
@@ -3448,7 +3448,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   **Call shape [`SDL_log10f`](../../docs/core_catalog/bindings/math.lm2#L36905):**
 
   ```lm2
-  math\sdl\log10f(input_x)
+  math.sdl\log10f(input_x)
   ```
 
   <details>
@@ -3488,7 +3488,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\logf`](../../docs/core_catalog/bindings/math.lm2#L36912)
+- [`math.logf`](../../docs/core_catalog/bindings/math.lm2#L36912)
 
   Compute the natural logarithm of `x`.
 
@@ -3497,7 +3497,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   **Call shape [`SDL_logf`](../../docs/core_catalog/bindings/math.lm2#L36912):**
 
   ```lm2
-  math\sdl\logf(input_x)
+  math.sdl\logf(input_x)
   ```
 
   <details>
@@ -3536,7 +3536,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\pow`](../../docs/core_catalog/bindings/math.lm2#L36824)
+- [`math.pow`](../../docs/core_catalog/bindings/math.lm2#L36824)
 
   Raise `x` to the power `y`
 
@@ -3545,7 +3545,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   **Call shape [`SDL_pow`](../../docs/core_catalog/bindings/math.lm2#L36824):**
 
   ```lm2
-  math\sdl\pow(input_x input_y)
+  math.sdl\pow(input_x input_y)
   ```
 
   <a id="worked-capi_5c9cb8ccd0e102ae"></a>
@@ -3558,7 +3558,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
       return: double
       run:
           double: factor := 1.5, periods := 2.0
-          return: math\sdl\pow(factor periods)
+          return: math.sdl\pow(factor periods)
   ```
 
   It ends up at 2.25 times its original value.
@@ -3601,7 +3601,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\powf`](../../docs/core_catalog/bindings/math.lm2#L37004)
+- [`math.powf`](../../docs/core_catalog/bindings/math.lm2#L37004)
 
   Raise `x` to the power `y`
 
@@ -3610,7 +3610,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   **Call shape [`SDL_powf`](../../docs/core_catalog/bindings/math.lm2#L37004):**
 
   ```lm2
-  math\sdl\powf(input_x input_y)
+  math.sdl\powf(input_x input_y)
   ```
 
   <details>
@@ -3651,7 +3651,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\size_add_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L37100)
+- [`math.size_add_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L37100)
 
   Add two integers, checking for overflow.
 
@@ -3660,7 +3660,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   **Call shape [`SDL_size_add_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L37100):**
 
   ```lm2
-  math\sdl\size_add_check_overflow(input_a input_b input_ret)
+  math.sdl\size_add_check_overflow(input_a input_b input_ret)
   ```
 
   <details>
@@ -3686,14 +3686,14 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\size_add_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L37109)
+- [`math.size_add_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L37109)
 
   This needs to be wrapped in an inline rather than being a direct #define, the same as the call to __builtin_mul_overflow() above.
 
   **Call shape [`SDL_size_add_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L37109):**
 
   ```lm2
-  math\sdl\size_add_check_overflow_builtin(input_a input_b input_ret)
+  math.sdl\size_add_check_overflow_builtin(input_a input_b input_ret)
   ```
 
   **Implementation in header:** [SDL_stdinc.h:6147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-6147) · [LMX adapter: math.lm2:37090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37090)
@@ -3706,7 +3706,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\size_mul_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L37118)
+- [`math.size_mul_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L37118)
 
   Multiply two integers, checking for overflow.
 
@@ -3715,7 +3715,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   **Call shape [`SDL_size_mul_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L37118):**
 
   ```lm2
-  math\sdl\size_mul_check_overflow(input_a input_b input_ret)
+  math.sdl\size_mul_check_overflow(input_a input_b input_ret)
   ```
 
   <details>
@@ -3741,14 +3741,14 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\size_mul_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L37127)
+- [`math.size_mul_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L37127)
 
   This needs to be wrapped in an inline rather than being a direct #define, because __builtin_mul_overflow() is type-generic, but we want to be consistent about interpreting a and b as size_t.
 
   **Call shape [`SDL_size_mul_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L37127):**
 
   ```lm2
-  math\sdl\size_mul_check_overflow_builtin(input_a input_b input_ret)
+  math.sdl\size_mul_check_overflow_builtin(input_a input_b input_ret)
   ```
 
   **Implementation in header:** [SDL_stdinc.h:6109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-6109) · [LMX adapter: math.lm2:37090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37090)
@@ -3761,7 +3761,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\sqrt`](../../docs/core_catalog/bindings/math.lm2#L36753)
+- [`math.sqrt`](../../docs/core_catalog/bindings/math.lm2#L36753)
 
   Compute the square root of `x`.
 
@@ -3770,7 +3770,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   **LMX example:**
 
   ```lm2
-  math\sdl\sqrt(81.0)
+  math.sdl\sqrt(81.0)
   ```
 
   Expected result — `9.0`.
@@ -3778,7 +3778,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   **Call shape [`SDL_sqrt`](../../docs/core_catalog/bindings/math.lm2#L36753):**
 
   ```lm2
-  math\sdl\sqrt(input_x)
+  math.sdl\sqrt(input_x)
   ```
 
   <details>
@@ -3814,7 +3814,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\sqrtf`](../../docs/core_catalog/bindings/math.lm2#L36933)
+- [`math.sqrtf`](../../docs/core_catalog/bindings/math.lm2#L36933)
 
   Compute the square root of `x`.
 
@@ -3823,7 +3823,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   **Call shape [`SDL_sqrtf`](../../docs/core_catalog/bindings/math.lm2#L36933):**
 
   ```lm2
-  math\sdl\sqrtf(input_x)
+  math.sdl\sqrtf(input_x)
   ```
 
   <details>
@@ -3859,12 +3859,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`math\airy`](../../docs/core_catalog/bindings/math.lm2#L671)
+- [`math.airy`](../../docs/core_catalog/bindings/math.lm2#L671)
 
   **Call shape [`lmx_cephes_airy`](../../docs/core_catalog/bindings/math.lm2#L671):**
 
   ```lm2
-  math\cephes\airy(input_x input_ai input_aip input_bi input_bip)
+  math.cephes\airy(input_x input_ai input_aip input_bi input_bip)
   ```
 
   **C implementation:** [airy.c:838 (airy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fairy.c&lang=en#line-838)
@@ -3877,12 +3877,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\beta`](../../docs/core_catalog/bindings/math.lm2#L78)
+- [`math.beta`](../../docs/core_catalog/bindings/math.lm2#L78)
 
   **Call shape [`lmx_cephes_beta`](../../docs/core_catalog/bindings/math.lm2#L78):**
 
   ```lm2
-  math\cephes\beta(input_a input_b)
+  math.cephes\beta(input_a input_b)
   ```
 
   <a id="worked-capi_3d4cb6851988156f"></a>
@@ -3895,7 +3895,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
       return: double
       run:
           double: first := 1.0, second := 1.0
-          return: math\cephes\beta(first second)
+          return: math.cephes\beta(first second)
   ```
 
   Integrating one from 0 to 1 gives 1.
@@ -3910,12 +3910,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\cbrt`](../../docs/core_catalog/bindings/math.lm2#L261)
+- [`math.cbrt`](../../docs/core_catalog/bindings/math.lm2#L261)
 
   **Call shape [`lmx_cephes_cbrt`](../../docs/core_catalog/bindings/math.lm2#L261):**
 
   ```lm2
-  math\cephes\cbrt(input_x)
+  math.cephes\cbrt(input_x)
   ```
 
   <a id="worked-capi_86d2aa733a3ead84"></a>
@@ -3928,7 +3928,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
       return: double
       run:
           volume :double 125.0
-          return: math\cephes\cbrt(volume)
+          return: math.cephes\cbrt(volume)
   ```
 
   Each edge measures 5 cm.
@@ -3943,12 +3943,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`math\erf`](../../docs/core_catalog/bindings/math.lm2#L301)
+- [`math.erf`](../../docs/core_catalog/bindings/math.lm2#L301)
 
   **LMX example:**
 
   ```lm2
-  math\cephes\erf(0.0)
+  math.cephes\erf(0.0)
   ```
 
   Expected result — `0.0`.
@@ -3956,7 +3956,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   **Call shape [`lmx_cephes_erf`](../../docs/core_catalog/bindings/math.lm2#L301):**
 
   ```lm2
-  math\cephes\erf(input_x)
+  math.cephes\erf(input_x)
   ```
 
   **C implementation:** [ndtr.c:513 (erf)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fndtr.c&lang=en#line-513)
@@ -3969,12 +3969,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\erfc`](../../docs/core_catalog/bindings/math.lm2#L31)
+- [`math.erfc`](../../docs/core_catalog/bindings/math.lm2#L31)
 
   **Call shape [`lmx_cephes_erfc`](../../docs/core_catalog/bindings/math.lm2#L31):**
 
   ```lm2
-  math\cephes\erfc(input_a)
+  math.cephes\erfc(input_a)
   ```
 
   **C implementation:** [ndtr.c:435 (erfc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fndtr.c&lang=en#line-435)
@@ -3987,12 +3987,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\cephes\exp`](../../docs/core_catalog/bindings/math.lm2#L306)
+- [`math.cephes\exp`](../../docs/core_catalog/bindings/math.lm2#L306)
 
   **Call shape [`lmx_cephes_exp`](../../docs/core_catalog/bindings/math.lm2#L306):**
 
   ```lm2
-  math\cephes\exp(input_x)
+  math.cephes\exp(input_x)
   ```
 
   **C implementation:** [exp.c:154 (exp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fexp.c&lang=en#line-154)
@@ -4005,12 +4005,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`math\exp10`](../../docs/core_catalog/bindings/math.lm2#L311)
+- [`math.exp10`](../../docs/core_catalog/bindings/math.lm2#L311)
 
   **Call shape [`lmx_cephes_exp10`](../../docs/core_catalog/bindings/math.lm2#L311):**
 
   ```lm2
-  math\cephes\exp10(input_x)
+  math.cephes\exp10(input_x)
   ```
 
   <a id="worked-capi_97202826a3bde671"></a>
@@ -4023,7 +4023,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
       return: double
       run:
           exponent :double 3.0
-          return: math\cephes\exp10(exponent)
+          return: math.cephes\exp10(exponent)
   ```
 
   A kilometre contains 1,000 metres.
@@ -4038,12 +4038,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\exp2`](../../docs/core_catalog/bindings/math.lm2#L316)
+- [`math.exp2`](../../docs/core_catalog/bindings/math.lm2#L316)
 
   **Call shape [`lmx_cephes_exp2`](../../docs/core_catalog/bindings/math.lm2#L316):**
 
   ```lm2
-  math\cephes\exp2(input_x)
+  math.cephes\exp2(input_x)
   ```
 
   <a id="worked-capi_c88e9af4ff5e26f6"></a>
@@ -4056,7 +4056,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
       return: double
       run:
           bits :double 8.0
-          return: math\cephes\exp2(bits)
+          return: math.cephes\exp2(bits)
   ```
 
   Eight binary digits give 256 distinct codes.
@@ -4071,12 +4071,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`math\expm1`](../../docs/core_catalog/bindings/math.lm2#L321)
+- [`math.expm1`](../../docs/core_catalog/bindings/math.lm2#L321)
 
   **Call shape [`lmx_cephes_expm1`](../../docs/core_catalog/bindings/math.lm2#L321):**
 
   ```lm2
-  math\cephes\expm1(input_x)
+  math.cephes\expm1(input_x)
   ```
 
   **C implementation:** [unity.c:89 (expm1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Funity.c&lang=en#line-89)
@@ -4089,12 +4089,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`math\expx2`](../../docs/core_catalog/bindings/math.lm2#L622)
+- [`math.expx2`](../../docs/core_catalog/bindings/math.lm2#L622)
 
   **Call shape [`lmx_cephes_expx2`](../../docs/core_catalog/bindings/math.lm2#L622):**
 
   ```lm2
-  math\cephes\expx2(input_x input_sign)
+  math.cephes\expx2(input_x input_sign)
   ```
 
   **C implementation:** [expx2.c:61 (expx2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fexpx2.c&lang=en#line-61)
@@ -4107,12 +4107,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\gamma`](../../docs/core_catalog/bindings/math.lm2#L336)
+- [`math.gamma`](../../docs/core_catalog/bindings/math.lm2#L336)
 
   **Call shape [`lmx_cephes_gamma`](../../docs/core_catalog/bindings/math.lm2#L336):**
 
   ```lm2
-  math\cephes\gamma(input_x)
+  math.cephes\gamma(input_x)
   ```
 
   <a id="worked-capi_6bf54a6c5d8fab87"></a>
@@ -4125,7 +4125,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
       return: double
       run:
           argument :double 6.0
-          return: math\cephes\gamma(argument)
+          return: math.cephes\gamma(argument)
   ```
 
   There are 120 arrangements.
@@ -4153,10 +4153,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
       return: int
       run:
           double:
-              orders := math\gamma(6.0)
-              half := math\gamma(0.5)
+              orders := math.gamma(6.0)
+              half := math.gamma(0.5)
           Standard\assert(orders = 120.0)
-          Standard\assert(math\fabs(half - math\sqrt(3.14159265358979323846)) < 1e-12)
+          Standard\assert(math.fabs(half - math.sqrt(3.14159265358979323846)) < 1e-12)
           Standard\puts("permutations of five tasks = 120")
           return: 0
   ```
@@ -4165,12 +4165,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-gamma-factorial.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-gamma-factorial.lm3&lang=en&ref=main#line-1)
 
-- [`math\hyp2f0`](../../docs/core_catalog/bindings/math.lm2#L587)
+- [`math.hyp2f0`](../../docs/core_catalog/bindings/math.lm2#L587)
 
   **Call shape [`lmx_cephes_hyp2f0`](../../docs/core_catalog/bindings/math.lm2#L587):**
 
   ```lm2
-  math\cephes\hyp2f0(input_a input_b input_x input_type input_err)
+  math.cephes\hyp2f0(input_a input_b input_x input_type input_err)
   ```
 
   **C implementation:** [hyperg.c:288 (hyp2f0)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fhyperg.c&lang=en#line-288)
@@ -4183,12 +4183,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\hyp2f1`](../../docs/core_catalog/bindings/math.lm2#L99)
+- [`math.hyp2f1`](../../docs/core_catalog/bindings/math.lm2#L99)
 
   **Call shape [`lmx_cephes_hyp2f1`](../../docs/core_catalog/bindings/math.lm2#L99):**
 
   ```lm2
-  math\cephes\hyp2f1(input_a input_b input_c input_x)
+  math.cephes\hyp2f1(input_a input_b input_c input_x)
   ```
 
   **C implementation:** [hyp2f1.c:111 (hyp2f1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fhyp2f1.c&lang=en#line-111)
@@ -4201,12 +4201,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\hyperg`](../../docs/core_catalog/bindings/math.lm2#L133)
+- [`math.hyperg`](../../docs/core_catalog/bindings/math.lm2#L133)
 
   **Call shape [`lmx_cephes_hyperg`](../../docs/core_catalog/bindings/math.lm2#L133):**
 
   ```lm2
-  math\cephes\hyperg(input_a input_b input_x)
+  math.cephes\hyperg(input_a input_b input_x)
   ```
 
   **C implementation:** [hyperg.c:87 (hyperg)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fhyperg.c&lang=en#line-87)
@@ -4219,12 +4219,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\i0`](../../docs/core_catalog/bindings/math.lm2#L341)
+- [`math.i0`](../../docs/core_catalog/bindings/math.lm2#L341)
 
   **Call shape [`lmx_cephes_i0`](../../docs/core_catalog/bindings/math.lm2#L341):**
 
   ```lm2
-  math\cephes\i0(input_x)
+  math.cephes\i0(input_x)
   ```
 
   **C implementation:** [i0.c:362 (i0)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fi0.c&lang=en#line-362)
@@ -4237,12 +4237,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\i0e`](../../docs/core_catalog/bindings/math.lm2#L346)
+- [`math.i0e`](../../docs/core_catalog/bindings/math.lm2#L346)
 
   **Call shape [`lmx_cephes_i0e`](../../docs/core_catalog/bindings/math.lm2#L346):**
 
   ```lm2
-  math\cephes\i0e(input_x)
+  math.cephes\i0e(input_x)
   ```
 
   **C implementation:** [i0.c:382 (i0e)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fi0.c&lang=en#line-382)
@@ -4255,12 +4255,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\i1`](../../docs/core_catalog/bindings/math.lm2#L351)
+- [`math.i1`](../../docs/core_catalog/bindings/math.lm2#L351)
 
   **Call shape [`lmx_cephes_i1`](../../docs/core_catalog/bindings/math.lm2#L351):**
 
   ```lm2
-  math\cephes\i1(input_x)
+  math.cephes\i1(input_x)
   ```
 
   **C implementation:** [i1.c:362 (i1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fi1.c&lang=en#line-362)
@@ -4273,12 +4273,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\i1e`](../../docs/core_catalog/bindings/math.lm2#L356)
+- [`math.i1e`](../../docs/core_catalog/bindings/math.lm2#L356)
 
   **Call shape [`lmx_cephes_i1e`](../../docs/core_catalog/bindings/math.lm2#L356):**
 
   ```lm2
-  math\cephes\i1e(input_x)
+  math.cephes\i1e(input_x)
   ```
 
   **C implementation:** [i1.c:384 (i1e)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fi1.c&lang=en#line-384)
@@ -4291,12 +4291,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\igam`](../../docs/core_catalog/bindings/math.lm2#L143)
+- [`math.igam`](../../docs/core_catalog/bindings/math.lm2#L143)
 
   **Call shape [`lmx_cephes_igam`](../../docs/core_catalog/bindings/math.lm2#L143):**
 
   ```lm2
-  math\cephes\igam(input_a input_x)
+  math.cephes\igam(input_a input_x)
   ```
 
   **C implementation:** [igam.c:176 (igam)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Figam.c&lang=en#line-176)
@@ -4309,12 +4309,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\igamc`](../../docs/core_catalog/bindings/math.lm2#L149)
+- [`math.igamc`](../../docs/core_catalog/bindings/math.lm2#L149)
 
   **Call shape [`lmx_cephes_igamc`](../../docs/core_catalog/bindings/math.lm2#L149):**
 
   ```lm2
-  math\cephes\igamc(input_a input_x)
+  math.cephes\igamc(input_a input_x)
   ```
 
   **C implementation:** [igam.c:101 (igamc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Figam.c&lang=en#line-101)
@@ -4327,12 +4327,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\igami`](../../docs/core_catalog/bindings/math.lm2#L46)
+- [`math.igami`](../../docs/core_catalog/bindings/math.lm2#L46)
 
   **Call shape [`lmx_cephes_igami`](../../docs/core_catalog/bindings/math.lm2#L46):**
 
   ```lm2
-  math\cephes\igami(input_a input_y0)
+  math.cephes\igami(input_a input_y0)
   ```
 
   **C implementation:** [igami.c:66 (igami)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Figami.c&lang=en#line-66)
@@ -4345,12 +4345,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\iv`](../../docs/core_catalog/bindings/math.lm2#L215)
+- [`math.iv`](../../docs/core_catalog/bindings/math.lm2#L215)
 
   **Call shape [`lmx_cephes_iv`](../../docs/core_catalog/bindings/math.lm2#L215):**
 
   ```lm2
-  math\cephes\iv(input_v input_x)
+  math.cephes\iv(input_v input_x)
   ```
 
   **C implementation:** [iv.c:68 (iv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fiv.c&lang=en#line-68)
@@ -4363,12 +4363,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\j0`](../../docs/core_catalog/bindings/math.lm2#L361)
+- [`math.j0`](../../docs/core_catalog/bindings/math.lm2#L361)
 
   **Call shape [`lmx_cephes_j0`](../../docs/core_catalog/bindings/math.lm2#L361):**
 
   ```lm2
-  math\cephes\j0(input_x)
+  math.cephes\j0(input_x)
   ```
 
   **C implementation:** [j0.c:475 (j0)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fj0.c&lang=en#line-475)
@@ -4394,10 +4394,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
       return: int
       run:
           node :double 2.4048255576957728
-          Standard\assert(math\j0(0.0) = 1.0)
-          Standard\assert(math\fabs(math\j0(node)) < 1e-12)
-          Standard\assert(math\j0(2.0) > 0.0)
-          Standard\assert(math\j0(3.0) < 0.0)
+          Standard\assert(math.j0(0.0) = 1.0)
+          Standard\assert(math.fabs(math.j0(node)) < 1e-12)
+          Standard\assert(math.j0(2.0) > 0.0)
+          Standard\assert(math.j0(3.0) < 0.0)
           Standard\puts("first radial node = 2.4048255577")
           return: 0
   ```
@@ -4406,12 +4406,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-bessel-radial-node.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-bessel-radial-node.lm3&lang=en&ref=main#line-1)
 
-- [`math\j1`](../../docs/core_catalog/bindings/math.lm2#L366)
+- [`math.j1`](../../docs/core_catalog/bindings/math.lm2#L366)
 
   **Call shape [`lmx_cephes_j1`](../../docs/core_catalog/bindings/math.lm2#L366):**
 
   ```lm2
-  math\cephes\j1(input_x)
+  math.cephes\j1(input_x)
   ```
 
   **C implementation:** [j1.c:461 (j1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fj1.c&lang=en#line-461)
@@ -4424,12 +4424,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\jn`](../../docs/core_catalog/bindings/math.lm2#L779)
+- [`math.jn`](../../docs/core_catalog/bindings/math.lm2#L779)
 
   **Call shape [`lmx_cephes_jn`](../../docs/core_catalog/bindings/math.lm2#L779):**
 
   ```lm2
-  math\cephes\jn(input_n input_x)
+  math.cephes\jn(input_n input_x)
   ```
 
   **C implementation:** [jn.c:58 (jn)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fjn.c&lang=en#line-58)
@@ -4442,12 +4442,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\jv`](../../docs/core_catalog/bindings/math.lm2#L196)
+- [`math.jv`](../../docs/core_catalog/bindings/math.lm2#L196)
 
   **Call shape [`lmx_cephes_jv`](../../docs/core_catalog/bindings/math.lm2#L196):**
 
   ```lm2
-  math\cephes\jv(input_n input_x)
+  math.cephes\jv(input_n input_x)
   ```
 
   **C implementation:** [jv.c:92 (jv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fjv.c&lang=en#line-92)
@@ -4460,12 +4460,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\k0`](../../docs/core_catalog/bindings/math.lm2#L371)
+- [`math.k0`](../../docs/core_catalog/bindings/math.lm2#L371)
 
   **Call shape [`lmx_cephes_k0`](../../docs/core_catalog/bindings/math.lm2#L371):**
 
   ```lm2
-  math\cephes\k0(input_x)
+  math.cephes\k0(input_x)
   ```
 
   **C implementation:** [k0.c:288 (k0)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fk0.c&lang=en#line-288)
@@ -4478,12 +4478,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\k0e`](../../docs/core_catalog/bindings/math.lm2#L376)
+- [`math.k0e`](../../docs/core_catalog/bindings/math.lm2#L376)
 
   **Call shape [`lmx_cephes_k0e`](../../docs/core_catalog/bindings/math.lm2#L376):**
 
   ```lm2
-  math\cephes\k0e(input_x)
+  math.cephes\k0e(input_x)
   ```
 
   **C implementation:** [k0.c:313 (k0e)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fk0.c&lang=en#line-313)
@@ -4496,12 +4496,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\k1`](../../docs/core_catalog/bindings/math.lm2#L381)
+- [`math.k1`](../../docs/core_catalog/bindings/math.lm2#L381)
 
   **Call shape [`lmx_cephes_k1`](../../docs/core_catalog/bindings/math.lm2#L381):**
 
   ```lm2
-  math\cephes\k1(input_x)
+  math.cephes\k1(input_x)
   ```
 
   **C implementation:** [k1.c:291 (k1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fk1.c&lang=en#line-291)
@@ -4514,12 +4514,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\k1e`](../../docs/core_catalog/bindings/math.lm2#L386)
+- [`math.k1e`](../../docs/core_catalog/bindings/math.lm2#L386)
 
   **Call shape [`lmx_cephes_k1e`](../../docs/core_catalog/bindings/math.lm2#L386):**
 
   ```lm2
-  math\cephes\k1e(input_x)
+  math.cephes\k1e(input_x)
   ```
 
   **C implementation:** [k1.c:316 (k1e)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fk1.c&lang=en#line-316)
@@ -4532,12 +4532,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\kn`](../../docs/core_catalog/bindings/math.lm2#L757)
+- [`math.kn`](../../docs/core_catalog/bindings/math.lm2#L757)
 
   **Call shape [`lmx_cephes_kn`](../../docs/core_catalog/bindings/math.lm2#L757):**
 
   ```lm2
-  math\cephes\kn(input_nn input_x)
+  math.cephes\kn(input_nn input_x)
   ```
 
   **C implementation:** [kn.c:94 (kn)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fkn.c&lang=en#line-94)
@@ -4550,12 +4550,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\lbeta`](../../docs/core_catalog/bindings/math.lm2#L84)
+- [`math.lbeta`](../../docs/core_catalog/bindings/math.lm2#L84)
 
   **Call shape [`lmx_cephes_lbeta`](../../docs/core_catalog/bindings/math.lm2#L84):**
 
   ```lm2
-  math\cephes\lbeta(input_a input_b)
+  math.cephes\lbeta(input_a input_b)
   ```
 
   **C implementation:** [beta.c:140 (lbeta)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fmisc%2Fbeta.c&lang=en#line-140)
@@ -4568,12 +4568,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\lgam`](../../docs/core_catalog/bindings/math.lm2#L391)
+- [`math.lgam`](../../docs/core_catalog/bindings/math.lm2#L391)
 
   **Call shape [`lmx_cephes_lgam`](../../docs/core_catalog/bindings/math.lm2#L391):**
 
   ```lm2
-  math\cephes\lgam(input_x)
+  math.cephes\lgam(input_x)
   ```
 
   **C implementation:** [gamma.c:577 (lgam)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fgamma.c&lang=en#line-577)
@@ -4586,12 +4586,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\cephes\log`](../../docs/core_catalog/bindings/math.lm2#L396)
+- [`math.cephes\log`](../../docs/core_catalog/bindings/math.lm2#L396)
 
   **Call shape [`lmx_cephes_log`](../../docs/core_catalog/bindings/math.lm2#L396):**
 
   ```lm2
-  math\cephes\log(input_x)
+  math.cephes\log(input_x)
   ```
 
   **C implementation:** [log.c:209 (log)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Flog.c&lang=en#line-209)
@@ -4604,12 +4604,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`math\cephes\log10`](../../docs/core_catalog/bindings/math.lm2#L401)
+- [`math.cephes\log10`](../../docs/core_catalog/bindings/math.lm2#L401)
 
   **Call shape [`lmx_cephes_log10`](../../docs/core_catalog/bindings/math.lm2#L401):**
 
   ```lm2
-  math\cephes\log10(input_x)
+  math.cephes\log10(input_x)
   ```
 
   <a id="worked-capi_edf5bff2e4c2e8d0"></a>
@@ -4622,7 +4622,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
       return: double
       run:
           ratio :double 10000.0
-          return: math\cephes\log10(ratio)
+          return: math.cephes\log10(ratio)
   ```
 
   The scales are four orders of magnitude apart.
@@ -4637,12 +4637,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`math\log1p`](../../docs/core_catalog/bindings/math.lm2#L406)
+- [`math.log1p`](../../docs/core_catalog/bindings/math.lm2#L406)
 
   **Call shape [`lmx_cephes_log1p`](../../docs/core_catalog/bindings/math.lm2#L406):**
 
   ```lm2
-  math\cephes\log1p(input_x)
+  math.cephes\log1p(input_x)
   ```
 
   **C implementation:** [unity.c:56 (log1p)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Funity.c&lang=en#line-56)
@@ -4669,10 +4669,10 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
       run:
           double:
               relativeChange := 1e-12
-              logarithmicChange := math\log1p(relativeChange)
-              recovered := math\expm1(logarithmicChange)
+              logarithmicChange := math.log1p(relativeChange)
+              recovered := math.expm1(logarithmicChange)
           Standard\assert(logarithmicChange > 0.0)
-          Standard\assert(math\fabs(recovered - relativeChange) < 1e-27)
+          Standard\assert(math.fabs(recovered - relativeChange) < 1e-27)
           Standard\puts("relative change recovered = 1e-12")
           return: 0
   ```
@@ -4681,12 +4681,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-small-relative-change.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-small-relative-change.lm3&lang=en&ref=main#line-1)
 
-- [`math\log2`](../../docs/core_catalog/bindings/math.lm2#L411)
+- [`math.log2`](../../docs/core_catalog/bindings/math.lm2#L411)
 
   **Call shape [`lmx_cephes_log2`](../../docs/core_catalog/bindings/math.lm2#L411):**
 
   ```lm2
-  math\cephes\log2(input_x)
+  math.cephes\log2(input_x)
   ```
 
   <a id="worked-capi_8e816e1b7f7cfe00"></a>
@@ -4699,7 +4699,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
       return: double
       run:
           choices :double 32.0
-          return: math\cephes\log2(choices)
+          return: math.cephes\log2(choices)
   ```
 
   Five bits suffice because 2⁵ = 32.
@@ -4714,12 +4714,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`math\onef2`](../../docs/core_catalog/bindings/math.lm2#L556)
+- [`math.onef2`](../../docs/core_catalog/bindings/math.lm2#L556)
 
   **Call shape [`lmx_cephes_onef2`](../../docs/core_catalog/bindings/math.lm2#L556):**
 
   ```lm2
-  math\cephes\onef2(input_a input_b input_c input_x input_err)
+  math.cephes\onef2(input_a input_b input_c input_x input_err)
   ```
 
   **C implementation:** [struve.c:60 (onef2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fstruve.c&lang=en#line-60)
@@ -4732,12 +4732,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\cephes\pow`](../../docs/core_catalog/bindings/math.lm2#L510)
+- [`math.cephes\pow`](../../docs/core_catalog/bindings/math.lm2#L510)
 
   **Call shape [`lmx_cephes_pow`](../../docs/core_catalog/bindings/math.lm2#L510):**
 
   ```lm2
-  math\cephes\pow(input_x input_y)
+  math.cephes\pow(input_x input_y)
   ```
 
   **C implementation:** [pow.c:366 (pow)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fpow.c&lang=en#line-366)
@@ -4750,12 +4750,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`math\powi`](../../docs/core_catalog/bindings/math.lm2#L599)
+- [`math.powi`](../../docs/core_catalog/bindings/math.lm2#L599)
 
   **Call shape [`lmx_cephes_powi`](../../docs/core_catalog/bindings/math.lm2#L599):**
 
   ```lm2
-  math\cephes\powi(input_x input_nn)
+  math.cephes\powi(input_x input_nn)
   ```
 
   <a id="worked-capi_3e15da4c096424a9"></a>
@@ -4769,7 +4769,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
       run:
           side :double 8.0
           dimensions :int 3
-          return: math\cephes\powi(side dimensions)
+          return: math.cephes\powi(side dimensions)
   ```
 
   It contains 512 cells.
@@ -4784,12 +4784,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`math\psi`](../../docs/core_catalog/bindings/math.lm2#L416)
+- [`math.psi`](../../docs/core_catalog/bindings/math.lm2#L416)
 
   **Call shape [`lmx_cephes_psi`](../../docs/core_catalog/bindings/math.lm2#L416):**
 
   ```lm2
-  math\cephes\psi(input_x)
+  math.cephes\psi(input_x)
   ```
 
   **C implementation:** [psi.c:122 (psi)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fpsi.c&lang=en#line-122)
@@ -4802,12 +4802,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\cephes\sqrt`](../../docs/core_catalog/bindings/math.lm2#L441)
+- [`math.cephes\sqrt`](../../docs/core_catalog/bindings/math.lm2#L441)
 
   **Call shape [`lmx_cephes_sqrt`](../../docs/core_catalog/bindings/math.lm2#L441):**
 
   ```lm2
-  math\cephes\sqrt(input_x)
+  math.cephes\sqrt(input_x)
   ```
 
   <a id="worked-capi_ea061486af6a4996"></a>
@@ -4820,7 +4820,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
       return: double
       run:
           area :double 144.0
-          return: math\cephes\sqrt(area)
+          return: math.cephes\sqrt(area)
   ```
 
   Each side measures 12 m.
@@ -4835,12 +4835,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`math\threef0`](../../docs/core_catalog/bindings/math.lm2#L568)
+- [`math.threef0`](../../docs/core_catalog/bindings/math.lm2#L568)
 
   **Call shape [`lmx_cephes_threef0`](../../docs/core_catalog/bindings/math.lm2#L568):**
 
   ```lm2
-  math\cephes\threef0(input_a input_b input_c input_x input_err)
+  math.cephes\threef0(input_a input_b input_c input_x input_err)
   ```
 
   **C implementation:** [struve.c:129 (threef0)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fstruve.c&lang=en#line-129)
@@ -4853,12 +4853,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\y0`](../../docs/core_catalog/bindings/math.lm2#L461)
+- [`math.y0`](../../docs/core_catalog/bindings/math.lm2#L461)
 
   **Call shape [`lmx_cephes_y0`](../../docs/core_catalog/bindings/math.lm2#L461):**
 
   ```lm2
-  math\cephes\y0(input_x)
+  math.cephes\y0(input_x)
   ```
 
   **C implementation:** [j0.c:518 (y0)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fj0.c&lang=en#line-518)
@@ -4871,12 +4871,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\y1`](../../docs/core_catalog/bindings/math.lm2#L466)
+- [`math.y1`](../../docs/core_catalog/bindings/math.lm2#L466)
 
   **Call shape [`lmx_cephes_y1`](../../docs/core_catalog/bindings/math.lm2#L466):**
 
   ```lm2
-  math\cephes\y1(input_x)
+  math.cephes\y1(input_x)
   ```
 
   **C implementation:** [j1.c:490 (y1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fj1.c&lang=en#line-490)
@@ -4889,12 +4889,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\yn`](../../docs/core_catalog/bindings/math.lm2#L785)
+- [`math.yn`](../../docs/core_catalog/bindings/math.lm2#L785)
 
   **Call shape [`lmx_cephes_yn`](../../docs/core_catalog/bindings/math.lm2#L785):**
 
   ```lm2
-  math\cephes\yn(input_n input_x)
+  math.cephes\yn(input_n input_x)
   ```
 
   **C implementation:** [yn.c:65 (yn)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fyn.c&lang=en#line-65)
@@ -4907,12 +4907,12 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\yv`](../../docs/core_catalog/bindings/math.lm2#L227)
+- [`math.yv`](../../docs/core_catalog/bindings/math.lm2#L227)
 
   **Call shape [`lmx_cephes_yv`](../../docs/core_catalog/bindings/math.lm2#L227):**
 
   ```lm2
-  math\cephes\yv(input_v input_x)
+  math.cephes\yv(input_v input_x)
   ```
 
   **C implementation:** [struve.c:280 (yv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fstruve.c&lang=en#line-280)
@@ -4934,7 +4934,7 @@ A square has area 81. Take the square root to get the side length and then calcu
 SquarePerimeter:
     return: double
     run:
-        double: area := 81.0, side := math\sdl\sqrt(area)
+        double: area := 81.0, side := math.sdl\sqrt(area)
         return: side * 4.0
 ```
 
@@ -4955,7 +4955,7 @@ Find the probability below the centre of a standard normal distribution. At the 
 NormalMidpoint:
     return: double
     run:
-        double: offset := 0.0, errorFunction := math\cephes\erf(offset)
+        double: offset := 0.0, errorFunction := math.cephes\erf(offset)
         return: (errorFunction + 1.0) / 2.0
 ```
 
@@ -4984,12 +4984,12 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 | `z`, `a`, `b` | Complex numbers with real and imaginary parts. `cmov(a, b)` copies `a` into `b`; `cneg(a)` modifies `a` in place. |
 | `w`, `c` | Complex-result destination. Cephes `csub`/`cdiv` use the order `b−a` and `b/a`. |
 
-- [`math\cabs`](../../docs/core_catalog/bindings/math.lm2#L960)
+- [`math.cabs`](../../docs/core_catalog/bindings/math.lm2#L960)
 
   **Call shape [`lmx_cephes_cabs`](../../docs/core_catalog/bindings/math.lm2#L960):**
 
   ```lm2
-  math\cephes\cabs(input_z)
+  math.cephes\cabs(input_z)
   ```
 
   <a id="worked-capi_c97bb84f7b8a882e"></a>
@@ -4998,7 +4998,7 @@ Complex operations process real and imaginary parts together. Magnitude returns 
   Measure how far the result of `cabs` lies from `reference`.
 
   ```lm2
-  double: observed := math\cephes\cabs(z), difference := observed - reference
+  double: observed := math.cephes\cabs(z), difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -5013,12 +5013,12 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\cacos`](../../docs/core_catalog/bindings/math.lm2#L969)
+- [`math.cacos`](../../docs/core_catalog/bindings/math.lm2#L969)
 
   **Call shape [`lmx_cephes_cacos`](../../docs/core_catalog/bindings/math.lm2#L969):**
 
   ```lm2
-  math\cephes\cacos(input_z input_w)
+  math.cephes\cacos(input_z input_w)
   ```
 
   **C implementation:** [clog.c:642 (cacos)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-642)
@@ -5031,12 +5031,12 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`math\cacosh`](../../docs/core_catalog/bindings/math.lm2#L975)
+- [`math.cacosh`](../../docs/core_catalog/bindings/math.lm2#L975)
 
   **Call shape [`lmx_cephes_cacosh`](../../docs/core_catalog/bindings/math.lm2#L975):**
 
   ```lm2
-  math\cephes\cacosh(input_z input_w)
+  math.cephes\cacosh(input_z input_w)
   ```
 
   **C implementation:** [clog.c:887 (cacosh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-887)
@@ -5049,12 +5049,12 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`math\cadd`](../../docs/core_catalog/bindings/math.lm2#L920)
+- [`math.cadd`](../../docs/core_catalog/bindings/math.lm2#L920)
 
   **Call shape [`lmx_cephes_cadd`](../../docs/core_catalog/bindings/math.lm2#L920):**
 
   ```lm2
-  math\cephes\cadd(input_a input_b input_c)
+  math.cephes\cadd(input_a input_b input_c)
   ```
 
   **C implementation:** [cmplx.c:109 (cadd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=en#line-109)
@@ -5067,12 +5067,12 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\casin`](../../docs/core_catalog/bindings/math.lm2#L981)
+- [`math.casin`](../../docs/core_catalog/bindings/math.lm2#L981)
 
   **Call shape [`lmx_cephes_casin`](../../docs/core_catalog/bindings/math.lm2#L981):**
 
   ```lm2
-  math\cephes\casin(input_z input_w)
+  math.cephes\casin(input_z input_w)
   ```
 
   **C implementation:** [clog.c:524 (casin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-524)
@@ -5085,12 +5085,12 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`math\casinh`](../../docs/core_catalog/bindings/math.lm2#L987)
+- [`math.casinh`](../../docs/core_catalog/bindings/math.lm2#L987)
 
   **Call shape [`lmx_cephes_casinh`](../../docs/core_catalog/bindings/math.lm2#L987):**
 
   ```lm2
-  math\cephes\casinh(input_z input_w)
+  math.cephes\casinh(input_z input_w)
   ```
 
   **C implementation:** [clog.c:805 (casinh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-805)
@@ -5103,12 +5103,12 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`math\catan`](../../docs/core_catalog/bindings/math.lm2#L993)
+- [`math.catan`](../../docs/core_catalog/bindings/math.lm2#L993)
 
   **Call shape [`lmx_cephes_catan`](../../docs/core_catalog/bindings/math.lm2#L993):**
 
   ```lm2
-  math\cephes\catan(input_z input_w)
+  math.cephes\catan(input_z input_w)
   ```
 
   **C implementation:** [clog.c:697 (catan)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-697)
@@ -5121,12 +5121,12 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`math\catanh`](../../docs/core_catalog/bindings/math.lm2#L999)
+- [`math.catanh`](../../docs/core_catalog/bindings/math.lm2#L999)
 
   **Call shape [`lmx_cephes_catanh`](../../docs/core_catalog/bindings/math.lm2#L999):**
 
   ```lm2
-  math\cephes\catanh(input_z input_w)
+  math.cephes\catanh(input_z input_w)
   ```
 
   **C implementation:** [clog.c:971 (catanh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-971)
@@ -5139,12 +5139,12 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`math\ccos`](../../docs/core_catalog/bindings/math.lm2#L1005)
+- [`math.ccos`](../../docs/core_catalog/bindings/math.lm2#L1005)
 
   **Call shape [`lmx_cephes_ccos`](../../docs/core_catalog/bindings/math.lm2#L1005):**
 
   ```lm2
-  math\cephes\ccos(input_z input_w)
+  math.cephes\ccos(input_z input_w)
   ```
 
   **C implementation:** [clog.c:255 (ccos)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-255)
@@ -5157,12 +5157,12 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`math\ccosh`](../../docs/core_catalog/bindings/math.lm2#L1011)
+- [`math.ccosh`](../../docs/core_catalog/bindings/math.lm2#L1011)
 
   **Call shape [`lmx_cephes_ccosh`](../../docs/core_catalog/bindings/math.lm2#L1011):**
 
   ```lm2
-  math\cephes\ccosh(input_z input_w)
+  math.cephes\ccosh(input_z input_w)
   ```
 
   **C implementation:** [clog.c:847 (ccosh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-847)
@@ -5175,12 +5175,12 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`math\ccot`](../../docs/core_catalog/bindings/math.lm2#L1017)
+- [`math.ccot`](../../docs/core_catalog/bindings/math.lm2#L1017)
 
   **Call shape [`lmx_cephes_ccot`](../../docs/core_catalog/bindings/math.lm2#L1017):**
 
   ```lm2
-  math\cephes\ccot(input_z input_w)
+  math.cephes\ccot(input_z input_w)
   ```
 
   **C implementation:** [clog.c:365 (ccot)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-365)
@@ -5193,12 +5193,12 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\cdiv`](../../docs/core_catalog/bindings/math.lm2#L927)
+- [`math.cdiv`](../../docs/core_catalog/bindings/math.lm2#L927)
 
   **Call shape [`lmx_cephes_cdiv`](../../docs/core_catalog/bindings/math.lm2#L927):**
 
   ```lm2
-  math\cephes\cdiv(input_a input_b input_c)
+  math.cephes\cdiv(input_a input_b input_c)
   ```
 
   **C implementation:** [cmplx.c:147 (cdiv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=en#line-147)
@@ -5211,12 +5211,12 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\cexp`](../../docs/core_catalog/bindings/math.lm2#L1023)
+- [`math.cexp`](../../docs/core_catalog/bindings/math.lm2#L1023)
 
   **Call shape [`lmx_cephes_cexp`](../../docs/core_catalog/bindings/math.lm2#L1023):**
 
   ```lm2
-  math\cephes\cexp(input_z input_w)
+  math.cephes\cexp(input_z input_w)
   ```
 
   **C implementation:** [clog.c:142 (cexp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-142)
@@ -5229,12 +5229,12 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`math\clog`](../../docs/core_catalog/bindings/math.lm2#L1029)
+- [`math.clog`](../../docs/core_catalog/bindings/math.lm2#L1029)
 
   **Call shape [`lmx_cephes_clog`](../../docs/core_catalog/bindings/math.lm2#L1029):**
 
   ```lm2
-  math\cephes\clog(input_z input_w)
+  math.cephes\clog(input_z input_w)
   ```
 
   **C implementation:** [clog.c:86 (clog)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-86)
@@ -5247,12 +5247,12 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`math\cmov`](../../docs/core_catalog/bindings/math.lm2#L891)
+- [`math.cmov`](../../docs/core_catalog/bindings/math.lm2#L891)
 
   **Call shape [`lmx_cephes_cmov`](../../docs/core_catalog/bindings/math.lm2#L891):**
 
   ```lm2
-  math\cephes\cmov(input_a input_b)
+  math.cephes\cmov(input_a input_b)
   ```
 
   **C implementation:** [cmplx.c:177 (cmov)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=en#line-177)
@@ -5265,12 +5265,12 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\cmul`](../../docs/core_catalog/bindings/math.lm2#L934)
+- [`math.cmul`](../../docs/core_catalog/bindings/math.lm2#L934)
 
   **Call shape [`lmx_cephes_cmul`](../../docs/core_catalog/bindings/math.lm2#L934):**
 
   ```lm2
-  math\cephes\cmul(input_a input_b input_c)
+  math.cephes\cmul(input_a input_b input_c)
   ```
 
   **C implementation:** [cmplx.c:132 (cmul)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=en#line-132)
@@ -5283,12 +5283,12 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\cneg`](../../docs/core_catalog/bindings/math.lm2#L910)
+- [`math.cneg`](../../docs/core_catalog/bindings/math.lm2#L910)
 
   **Call shape [`lmx_cephes_cneg`](../../docs/core_catalog/bindings/math.lm2#L910):**
 
   ```lm2
-  math\cephes\cneg(input_a)
+  math.cephes\cneg(input_a)
   ```
 
   **C implementation:** [cmplx.c:192 (cneg)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=en#line-192)
@@ -5301,12 +5301,12 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\cpow`](../../docs/core_catalog/bindings/math.lm2#L951)
+- [`math.cpow`](../../docs/core_catalog/bindings/math.lm2#L951)
 
   **Call shape [`lmx_cephes_cpow`](../../docs/core_catalog/bindings/math.lm2#L951):**
 
   ```lm2
-  math\cephes\cpow(input_a input_z input_w)
+  math.cephes\cpow(input_a input_z input_w)
   ```
 
   **C implementation:** [clog.c:1018 (cpow)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-1018)
@@ -5319,12 +5319,12 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`math\csin`](../../docs/core_catalog/bindings/math.lm2#L1035)
+- [`math.csin`](../../docs/core_catalog/bindings/math.lm2#L1035)
 
   **Call shape [`lmx_cephes_csin`](../../docs/core_catalog/bindings/math.lm2#L1035):**
 
   ```lm2
-  math\cephes\csin(input_z input_w)
+  math.cephes\csin(input_z input_w)
   ```
 
   **C implementation:** [clog.c:187 (csin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-187)
@@ -5337,12 +5337,12 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`math\csinh`](../../docs/core_catalog/bindings/math.lm2#L1041)
+- [`math.csinh`](../../docs/core_catalog/bindings/math.lm2#L1041)
 
   **Call shape [`lmx_cephes_csinh`](../../docs/core_catalog/bindings/math.lm2#L1041):**
 
   ```lm2
-  math\cephes\csinh(input_z input_w)
+  math.cephes\csinh(input_z input_w)
   ```
 
   **C implementation:** [clog.c:765 (csinh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-765)
@@ -5355,12 +5355,12 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`math\csqrt`](../../docs/core_catalog/bindings/math.lm2#L1047)
+- [`math.csqrt`](../../docs/core_catalog/bindings/math.lm2#L1047)
 
   **Call shape [`lmx_cephes_csqrt`](../../docs/core_catalog/bindings/math.lm2#L1047):**
 
   ```lm2
-  math\cephes\csqrt(input_z input_w)
+  math.cephes\csqrt(input_z input_w)
   ```
 
   **C implementation:** [cmplx.c:390 (csqrt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=en#line-390)
@@ -5373,12 +5373,12 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`math\csub`](../../docs/core_catalog/bindings/math.lm2#L941)
+- [`math.csub`](../../docs/core_catalog/bindings/math.lm2#L941)
 
   **Call shape [`lmx_cephes_csub`](../../docs/core_catalog/bindings/math.lm2#L941):**
 
   ```lm2
-  math\cephes\csub(input_a input_b input_c)
+  math.cephes\csub(input_a input_b input_c)
   ```
 
   **C implementation:** [cmplx.c:121 (csub)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=en#line-121)
@@ -5391,12 +5391,12 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\ctan`](../../docs/core_catalog/bindings/math.lm2#L1053)
+- [`math.ctan`](../../docs/core_catalog/bindings/math.lm2#L1053)
 
   **Call shape [`lmx_cephes_ctan`](../../docs/core_catalog/bindings/math.lm2#L1053):**
 
   ```lm2
-  math\cephes\ctan(input_z input_w)
+  math.cephes\ctan(input_z input_w)
   ```
 
   **C implementation:** [clog.c:304 (ctan)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-304)
@@ -5409,12 +5409,12 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`math\ctanh`](../../docs/core_catalog/bindings/math.lm2#L1059)
+- [`math.ctanh`](../../docs/core_catalog/bindings/math.lm2#L1059)
 
   **Call shape [`lmx_cephes_ctanh`](../../docs/core_catalog/bindings/math.lm2#L1059):**
 
   ```lm2
-  math\cephes\ctanh(input_z input_w)
+  math.cephes\ctanh(input_z input_w)
   ```
 
   **C implementation:** [clog.c:929 (ctanh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-929)
@@ -5438,12 +5438,12 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 | `coef`, `N` | Horner coefficients in descending powers and degree N: `polevl` reads N+1 coefficients; `p1evl` assumes the leading coefficient is 1. |
 | `array`, `n` | Chebyshev-series coefficients and their count. |
 
-- [`math\chbevl`](../../docs/core_catalog/bindings/math.lm2#L636)
+- [`math.chbevl`](../../docs/core_catalog/bindings/math.lm2#L636)
 
   **Call shape [`lmx_cephes_chbevl`](../../docs/core_catalog/bindings/math.lm2#L636):**
 
   ```lm2
-  math\cephes\chbevl(input_x input_array input_n)
+  math.cephes\chbevl(input_x input_array input_n)
   ```
 
   **C implementation:** [chbevl.c:60 (chbevl)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fchbevl.c&lang=en#line-60)
@@ -5456,12 +5456,12 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\p1evl`](../../docs/core_catalog/bindings/math.lm2#L649)
+- [`math.p1evl`](../../docs/core_catalog/bindings/math.lm2#L649)
 
   **Call shape [`lmx_cephes_p1evl`](../../docs/core_catalog/bindings/math.lm2#L649):**
 
   ```lm2
-  math\cephes\p1evl(input_x input_coef input_N)
+  math.cephes\p1evl(input_x input_coef input_N)
   ```
 
   <a id="worked-capi_a055bd6490b30c33"></a>
@@ -5472,7 +5472,7 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   ```lm2
   x :double 4.0
   degree :int 2
-  value :double math\cephes\p1evl(x coefficients degree)
+  value :double math.cephes\p1evl(x coefficients degree)
   ```
 
   The result is 16 + 8 + 3 = 27.
@@ -5487,12 +5487,12 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\polevl`](../../docs/core_catalog/bindings/math.lm2#L656)
+- [`math.polevl`](../../docs/core_catalog/bindings/math.lm2#L656)
 
   **Call shape [`lmx_cephes_polevl`](../../docs/core_catalog/bindings/math.lm2#L656):**
 
   ```lm2
-  math\cephes\polevl(input_x input_coef input_N)
+  math.cephes\polevl(input_x input_coef input_N)
   ```
 
   **C implementation:** [polevl.c:53 (polevl)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fpolevl.c&lang=en#line-53)
@@ -5518,7 +5518,7 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
       return: int
       run:
           coefficients :[3]double [2.0, -3.0, 5.0]
-          measurement :double math\polevl(3.0 @coefficients[0] 2)
+          measurement :double math.polevl(3.0 @coefficients[0] 2)
           Standard\assert(measurement = 14.0)
           Standard\puts("calibrated = 14")
           return: 0
@@ -5537,12 +5537,12 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 | `x`, `y`, `y0` | CDF evaluation point or probability for the inverse function. |
 | `a`, `b`, `ia`, `ib`, `df`, `m` | Shape parameters, degrees of freedom or mean of the respective distribution. |
 
-- [`math\bdtr`](../../docs/core_catalog/bindings/math.lm2#L829)
+- [`math.bdtr`](../../docs/core_catalog/bindings/math.lm2#L829)
 
   **Call shape [`lmx_cephes_bdtr`](../../docs/core_catalog/bindings/math.lm2#L829):**
 
   ```lm2
-  math\cephes\bdtr(input_k input_n input_p)
+  math.cephes\bdtr(input_k input_n input_p)
   ```
 
   **C implementation:** [bdtr.c:198 (bdtr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fbdtr.c&lang=en#line-198)
@@ -5568,10 +5568,10 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
       return: int
       run:
           double:
-              accepted := math\bdtr(1 10 0.1)
-              rejected := math\bdtrc(1 10 0.1)
-          Standard\assert(math\fabs(accepted - 0.7360989291) < 1e-12)
-          Standard\assert(math\fabs(accepted + rejected - 1.0) < 1e-12)
+              accepted := math.bdtr(1 10 0.1)
+              rejected := math.bdtrc(1 10 0.1)
+          Standard\assert(math.fabs(accepted - 0.7360989291) < 1e-12)
+          Standard\assert(math.fabs(accepted + rejected - 1.0) < 1e-12)
           Standard\puts("accept = 0.7360989291; reject = 0.2639010709")
           return: 0
   ```
@@ -5580,12 +5580,12 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-binomial-inspection.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-binomial-inspection.lm3&lang=en&ref=main#line-1)
 
-- [`math\bdtrc`](../../docs/core_catalog/bindings/math.lm2#L836)
+- [`math.bdtrc`](../../docs/core_catalog/bindings/math.lm2#L836)
 
   **Call shape [`lmx_cephes_bdtrc`](../../docs/core_catalog/bindings/math.lm2#L836):**
 
   ```lm2
-  math\cephes\bdtrc(input_k input_n input_p)
+  math.cephes\bdtrc(input_k input_n input_p)
   ```
 
   **C implementation:** [bdtr.c:160 (bdtrc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fbdtr.c&lang=en#line-160)
@@ -5598,12 +5598,12 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\bdtri`](../../docs/core_catalog/bindings/math.lm2#L869)
+- [`math.bdtri`](../../docs/core_catalog/bindings/math.lm2#L869)
 
   **Call shape [`lmx_cephes_bdtri`](../../docs/core_catalog/bindings/math.lm2#L869):**
 
   ```lm2
-  math\cephes\bdtri(input_k input_n input_y)
+  math.cephes\bdtri(input_k input_n input_y)
   ```
 
   **C implementation:** [bdtr.c:230 (bdtri)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fbdtr.c&lang=en#line-230)
@@ -5616,12 +5616,12 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\btdtr`](../../docs/core_catalog/bindings/math.lm2#L110)
+- [`math.btdtr`](../../docs/core_catalog/bindings/math.lm2#L110)
 
   **Call shape [`lmx_cephes_btdtr`](../../docs/core_catalog/bindings/math.lm2#L110):**
 
   ```lm2
-  math\cephes\btdtr(input_a input_b input_x)
+  math.cephes\btdtr(input_a input_b input_x)
   ```
 
   **C implementation:** [btdtr.c:59 (btdtr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fbtdtr.c&lang=en#line-59)
@@ -5634,12 +5634,12 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\chdtr`](../../docs/core_catalog/bindings/math.lm2#L159)
+- [`math.chdtr`](../../docs/core_catalog/bindings/math.lm2#L159)
 
   **Call shape [`lmx_cephes_chdtr`](../../docs/core_catalog/bindings/math.lm2#L159):**
 
   ```lm2
-  math\cephes\chdtr(input_df input_x)
+  math.cephes\chdtr(input_df input_x)
   ```
 
   **C implementation:** [chdtr.c:173 (chdtr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fchdtr.c&lang=en#line-173)
@@ -5652,12 +5652,12 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\chdtrc`](../../docs/core_catalog/bindings/math.lm2#L165)
+- [`math.chdtrc`](../../docs/core_catalog/bindings/math.lm2#L165)
 
   **Call shape [`lmx_cephes_chdtrc`](../../docs/core_catalog/bindings/math.lm2#L165):**
 
   ```lm2
-  math\cephes\chdtrc(input_df input_x)
+  math.cephes\chdtrc(input_df input_x)
   ```
 
   **C implementation:** [chdtr.c:159 (chdtrc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fchdtr.c&lang=en#line-159)
@@ -5670,12 +5670,12 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\chdtri`](../../docs/core_catalog/bindings/math.lm2#L175)
+- [`math.chdtri`](../../docs/core_catalog/bindings/math.lm2#L175)
 
   **Call shape [`lmx_cephes_chdtri`](../../docs/core_catalog/bindings/math.lm2#L175):**
 
   ```lm2
-  math\cephes\chdtri(input_df input_y)
+  math.cephes\chdtri(input_df input_y)
   ```
 
   **C implementation:** [chdtr.c:187 (chdtri)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fchdtr.c&lang=en#line-187)
@@ -5688,12 +5688,12 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\drand`](../../docs/core_catalog/bindings/math.lm2#L901)
+- [`math.drand`](../../docs/core_catalog/bindings/math.lm2#L901)
 
   **Call shape [`lmx_cephes_drand`](../../docs/core_catalog/bindings/math.lm2#L901):**
 
   ```lm2
-  math\cephes\drand(input_a)
+  math.cephes\drand(input_a)
   ```
 
   **C implementation:** [drand.c:106 (drand)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fdrand.c&lang=en#line-106)
@@ -5706,12 +5706,12 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\fdtr`](../../docs/core_catalog/bindings/math.lm2#L798)
+- [`math.fdtr`](../../docs/core_catalog/bindings/math.lm2#L798)
 
   **Call shape [`lmx_cephes_fdtr`](../../docs/core_catalog/bindings/math.lm2#L798):**
 
   ```lm2
-  math\cephes\fdtr(input_ia input_ib input_x)
+  math.cephes\fdtr(input_ia input_ib input_x)
   ```
 
   **C implementation:** [fdtr.c:190 (fdtr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Ffdtr.c&lang=en#line-190)
@@ -5724,12 +5724,12 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\fdtrc`](../../docs/core_catalog/bindings/math.lm2#L805)
+- [`math.fdtrc`](../../docs/core_catalog/bindings/math.lm2#L805)
 
   **Call shape [`lmx_cephes_fdtrc`](../../docs/core_catalog/bindings/math.lm2#L805):**
 
   ```lm2
-  math\cephes\fdtrc(input_ia input_ib input_x)
+  math.cephes\fdtrc(input_ia input_ib input_x)
   ```
 
   **C implementation:** [fdtr.c:171 (fdtrc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Ffdtr.c&lang=en#line-171)
@@ -5742,12 +5742,12 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\fdtri`](../../docs/core_catalog/bindings/math.lm2#L817)
+- [`math.fdtri`](../../docs/core_catalog/bindings/math.lm2#L817)
 
   **Call shape [`lmx_cephes_fdtri`](../../docs/core_catalog/bindings/math.lm2#L817):**
 
   ```lm2
-  math\cephes\fdtri(input_ia input_ib input_y)
+  math.cephes\fdtri(input_ia input_ib input_y)
   ```
 
   **C implementation:** [fdtr.c:209 (fdtri)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Ffdtr.c&lang=en#line-209)
@@ -5760,12 +5760,12 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\gdtr`](../../docs/core_catalog/bindings/math.lm2#L117)
+- [`math.gdtr`](../../docs/core_catalog/bindings/math.lm2#L117)
 
   **Call shape [`lmx_cephes_gdtr`](../../docs/core_catalog/bindings/math.lm2#L117):**
 
   ```lm2
-  math\cephes\gdtr(input_a input_b input_x)
+  math.cephes\gdtr(input_a input_b input_x)
   ```
 
   **C implementation:** [gdtr.c:106 (gdtr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fgdtr.c&lang=en#line-106)
@@ -5778,12 +5778,12 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\gdtrc`](../../docs/core_catalog/bindings/math.lm2#L124)
+- [`math.gdtrc`](../../docs/core_catalog/bindings/math.lm2#L124)
 
   **Call shape [`lmx_cephes_gdtrc`](../../docs/core_catalog/bindings/math.lm2#L124):**
 
   ```lm2
-  math\cephes\gdtrc(input_a input_b input_x)
+  math.cephes\gdtrc(input_a input_b input_x)
   ```
 
   **C implementation:** [gdtr.c:120 (gdtrc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fgdtr.c&lang=en#line-120)
@@ -5796,12 +5796,12 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\kolmogi`](../../docs/core_catalog/bindings/math.lm2#L205)
+- [`math.kolmogi`](../../docs/core_catalog/bindings/math.lm2#L205)
 
   **Call shape [`lmx_cephes_kolmogi`](../../docs/core_catalog/bindings/math.lm2#L205):**
 
   ```lm2
-  math\cephes\kolmogi(input_p)
+  math.cephes\kolmogi(input_p)
   ```
 
   **C implementation:** [kolmogorov.c:160 (kolmogi)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fkolmogorov.c&lang=en#line-160)
@@ -5814,12 +5814,12 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\kolmogorov`](../../docs/core_catalog/bindings/math.lm2#L519)
+- [`math.kolmogorov`](../../docs/core_catalog/bindings/math.lm2#L519)
 
   **Call shape [`lmx_cephes_kolmogorov`](../../docs/core_catalog/bindings/math.lm2#L519):**
 
   ```lm2
-  math\cephes\kolmogorov(input_y)
+  math.cephes\kolmogorov(input_y)
   ```
 
   **C implementation:** [kolmogorov.c:93 (kolmogorov)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fkolmogorov.c&lang=en#line-93)
@@ -5832,12 +5832,12 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\nbdtr`](../../docs/core_catalog/bindings/math.lm2#L843)
+- [`math.nbdtr`](../../docs/core_catalog/bindings/math.lm2#L843)
 
   **Call shape [`lmx_cephes_nbdtr`](../../docs/core_catalog/bindings/math.lm2#L843):**
 
   ```lm2
-  math\cephes\nbdtr(input_k input_n input_p)
+  math.cephes\nbdtr(input_k input_n input_p)
   ```
 
   **C implementation:** [nbdtr.c:147 (nbdtr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fnbdtr.c&lang=en#line-147)
@@ -5850,12 +5850,12 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\nbdtrc`](../../docs/core_catalog/bindings/math.lm2#L850)
+- [`math.nbdtrc`](../../docs/core_catalog/bindings/math.lm2#L850)
 
   **Call shape [`lmx_cephes_nbdtrc`](../../docs/core_catalog/bindings/math.lm2#L850):**
 
   ```lm2
-  math\cephes\nbdtrc(input_k input_n input_p)
+  math.cephes\nbdtrc(input_k input_n input_p)
   ```
 
   **C implementation:** [nbdtr.c:125 (nbdtrc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fnbdtr.c&lang=en#line-125)
@@ -5868,12 +5868,12 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\nbdtri`](../../docs/core_catalog/bindings/math.lm2#L857)
+- [`math.nbdtri`](../../docs/core_catalog/bindings/math.lm2#L857)
 
   **Call shape [`lmx_cephes_nbdtri`](../../docs/core_catalog/bindings/math.lm2#L857):**
 
   ```lm2
-  math\cephes\nbdtri(input_k input_n input_p)
+  math.cephes\nbdtri(input_k input_n input_p)
   ```
 
   **C implementation:** [nbdtr.c:168 (nbdtri)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fnbdtr.c&lang=en#line-168)
@@ -5886,12 +5886,12 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\ndtr`](../../docs/core_catalog/bindings/math.lm2#L36)
+- [`math.ndtr`](../../docs/core_catalog/bindings/math.lm2#L36)
 
   **Call shape [`lmx_cephes_ndtr`](../../docs/core_catalog/bindings/math.lm2#L36):**
 
   ```lm2
-  math\cephes\ndtr(input_a)
+  math.cephes\ndtr(input_a)
   ```
 
   <a id="worked-capi_b6c2d7ef91645c69"></a>
@@ -5904,7 +5904,7 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
       return: double
       run:
           deviations :double 0.0
-          return: math\cephes\ndtr(deviations)
+          return: math.cephes\ndtr(deviations)
   ```
 
   By symmetry the probability is 0.5.
@@ -5933,8 +5933,8 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
       run:
           double:
               sigma := 0.5
-              probability := math\ndtr(1.0 / sigma) - math\ndtr(-1.0 / sigma)
-          Standard\assert(math\fabs(probability - 0.9544997361036416) < 1e-12)
+              probability := math.ndtr(1.0 / sigma) - math.ndtr(-1.0 / sigma)
+          Standard\assert(math.fabs(probability - 0.9544997361036416) < 1e-12)
           Standard\puts("within tolerance = 95.45%")
           return: 0
   ```
@@ -5943,12 +5943,12 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-normal-tolerance.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-normal-tolerance.lm3&lang=en&ref=main#line-1)
 
-- [`math\ndtri`](../../docs/core_catalog/bindings/math.lm2#L528)
+- [`math.ndtri`](../../docs/core_catalog/bindings/math.lm2#L528)
 
   **Call shape [`lmx_cephes_ndtri`](../../docs/core_catalog/bindings/math.lm2#L528):**
 
   ```lm2
-  math\cephes\ndtri(input_y0)
+  math.cephes\ndtri(input_y0)
   ```
 
   <a id="worked-capi_f95e398fdfa64a9a"></a>
@@ -5961,7 +5961,7 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
       return: double
       run:
           probability :double 0.5
-          return: math\cephes\ndtri(probability)
+          return: math.cephes\ndtri(probability)
   ```
 
   Half the distribution lies below zero. The median is 0.
@@ -5989,10 +5989,10 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
       return: int
       run:
           double:
-              z := math\ndtri(0.95)
+              z := math.ndtri(0.95)
               cutoff := 100.0 + 15.0 * z
-          Standard\assert(math\fabs(cutoff - 124.67280440427209) < 1e-10)
-          Standard\assert(math\fabs(math\ndtr(z) - 0.95) < 1e-12)
+          Standard\assert(math.fabs(cutoff - 124.67280440427209) < 1e-10)
+          Standard\assert(math.fabs(math.ndtr(z) - 0.95) < 1e-12)
           Standard\puts("95th percentile = 124.673")
           return: 0
   ```
@@ -6001,12 +6001,12 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-normal-quantile.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-normal-quantile.lm3&lang=en&ref=main#line-1)
 
-- [`math\pdtr`](../../docs/core_catalog/bindings/math.lm2#L696)
+- [`math.pdtr`](../../docs/core_catalog/bindings/math.lm2#L696)
 
   **Call shape [`lmx_cephes_pdtr`](../../docs/core_catalog/bindings/math.lm2#L696):**
 
   ```lm2
-  math\cephes\pdtr(input_k input_m)
+  math.cephes\pdtr(input_k input_m)
   ```
 
   **C implementation:** [pdtr.c:154 (pdtr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fpdtr.c&lang=en#line-154)
@@ -6019,12 +6019,12 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\pdtrc`](../../docs/core_catalog/bindings/math.lm2#L702)
+- [`math.pdtrc`](../../docs/core_catalog/bindings/math.lm2#L702)
 
   **Call shape [`lmx_cephes_pdtrc`](../../docs/core_catalog/bindings/math.lm2#L702):**
 
   ```lm2
-  math\cephes\pdtrc(input_k input_m)
+  math.cephes\pdtrc(input_k input_m)
   ```
 
   **C implementation:** [pdtr.c:137 (pdtrc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fpdtr.c&lang=en#line-137)
@@ -6050,10 +6050,10 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
       return: int
       run:
           double:
-              overload := math\pdtrc(4 2.0)
-              withinCapacity := math\pdtr(4 2.0)
-          Standard\assert(math\fabs(overload - 0.05265301734371116) < 1e-12)
-          Standard\assert(math\fabs(overload + withinCapacity - 1.0) < 1e-12)
+              overload := math.pdtrc(4 2.0)
+              withinCapacity := math.pdtr(4 2.0)
+          Standard\assert(math.fabs(overload - 0.05265301734371116) < 1e-12)
+          Standard\assert(math.fabs(overload + withinCapacity - 1.0) < 1e-12)
           Standard\puts("overload probability = 0.0526530173")
           return: 0
   ```
@@ -6062,12 +6062,12 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-poisson-capacity.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-poisson-capacity.lm3&lang=en&ref=main#line-1)
 
-- [`math\pdtri`](../../docs/core_catalog/bindings/math.lm2#L735)
+- [`math.pdtri`](../../docs/core_catalog/bindings/math.lm2#L735)
 
   **Call shape [`lmx_cephes_pdtri`](../../docs/core_catalog/bindings/math.lm2#L735):**
 
   ```lm2
-  math\cephes\pdtri(input_k input_y)
+  math.cephes\pdtri(input_k input_y)
   ```
 
   **C implementation:** [pdtr.c:170 (pdtri)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fpdtr.c&lang=en#line-170)
@@ -6080,12 +6080,12 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\smirnov`](../../docs/core_catalog/bindings/math.lm2#L746)
+- [`math.smirnov`](../../docs/core_catalog/bindings/math.lm2#L746)
 
   **Call shape [`lmx_cephes_smirnov`](../../docs/core_catalog/bindings/math.lm2#L746):**
 
   ```lm2
-  math\cephes\smirnov(input_n input_e)
+  math.cephes\smirnov(input_n input_e)
   ```
 
   **C implementation:** [kolmogorov.c:41 (smirnov)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fkolmogorov.c&lang=en#line-41)
@@ -6098,12 +6098,12 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\smirnovi`](../../docs/core_catalog/bindings/math.lm2#L768)
+- [`math.smirnovi`](../../docs/core_catalog/bindings/math.lm2#L768)
 
   **Call shape [`lmx_cephes_smirnovi`](../../docs/core_catalog/bindings/math.lm2#L768):**
 
   ```lm2
-  math\cephes\smirnovi(input_n input_p)
+  math.cephes\smirnovi(input_n input_p)
   ```
 
   **C implementation:** [kolmogorov.c:118 (smirnovi)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fkolmogorov.c&lang=en#line-118)
@@ -6116,12 +6116,12 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\stdtr`](../../docs/core_catalog/bindings/math.lm2#L724)
+- [`math.stdtr`](../../docs/core_catalog/bindings/math.lm2#L724)
 
   **Call shape [`lmx_cephes_stdtr`](../../docs/core_catalog/bindings/math.lm2#L724):**
 
   ```lm2
-  math\cephes\stdtr(input_k input_t)
+  math.cephes\stdtr(input_k input_t)
   ```
 
   **C implementation:** [stdtr.c:100 (stdtr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fstdtr.c&lang=en#line-100)
@@ -6134,12 +6134,12 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
-- [`math\stdtri`](../../docs/core_catalog/bindings/math.lm2#L713)
+- [`math.stdtri`](../../docs/core_catalog/bindings/math.lm2#L713)
 
   **Call shape [`lmx_cephes_stdtri`](../../docs/core_catalog/bindings/math.lm2#L713):**
 
   ```lm2
-  math\cephes\stdtri(input_k input_p)
+  math.cephes\stdtri(input_k input_p)
   ```
 
   **C implementation:** [stdtr.c:187 (stdtri)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fstdtr.c&lang=en#line-187)
@@ -6162,12 +6162,12 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 | `lacunarity`, `gain`, `octaves`, `offset`, `seed` | Frequency/amplitude changes between octaves, octave count, ridge offset and seed. |
 | `dx`, `dy`, `dz` | Destinations for coordinate derivatives of the noise. |
 
-- [`math\stb_perlin_fbm_noise3`](../../docs/core_catalog/bindings/math.lm2#L38895)
+- [`math.stb_perlin_fbm_noise3`](../../docs/core_catalog/bindings/math.lm2#L38895)
 
   **Call shape [`stb_perlin_fbm_noise3`](../../docs/core_catalog/bindings/math.lm2#L38895):**
 
   ```lm2
-  math\stb\stb_perlin_fbm_noise3(input_x input_y input_z input_lacunarity input_gain input_octaves)
+  math.stb\stb_perlin_fbm_noise3(input_x input_y input_z input_lacunarity input_gain input_octaves)
   ```
 
   **Implementation in header:** [stb_perlin.h:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=en#line-445) · [LMX adapter: math.lm2:38884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38884)
@@ -6180,12 +6180,12 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Explore: How random and low-discrepancy sequences explore possible outcomes](../read.html?doc=html/reading/random-sampling.en.md&lang=en)
 
-- [`math\stb_perlin_noise3`](../../docs/core_catalog/bindings/math.lm2#L38921)
+- [`math.stb_perlin_noise3`](../../docs/core_catalog/bindings/math.lm2#L38921)
 
   **Call shape [`stb_perlin_noise3`](../../docs/core_catalog/bindings/math.lm2#L38921):**
 
   ```lm2
-  math\stb\stb_perlin_noise3(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap)
+  math.stb\stb_perlin_noise3(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap)
   ```
 
   **Implementation in header:** [stb_perlin.h:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=en#line-410) · [LMX adapter: math.lm2:38910](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38910)
@@ -6198,12 +6198,12 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Explore: How random and low-discrepancy sequences explore possible outcomes](../read.html?doc=html/reading/random-sampling.en.md&lang=en)
 
-- [`math\stb_perlin_noise3_derivatives`](../../docs/core_catalog/bindings/math.lm2#L38959)
+- [`math.stb_perlin_noise3_derivatives`](../../docs/core_catalog/bindings/math.lm2#L38959)
 
   **Call shape [`stb_perlin_noise3_derivatives`](../../docs/core_catalog/bindings/math.lm2#L38959):**
 
   ```lm2
-  math\stb\stb_perlin_noise3_derivatives(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed input_dx input_dy input_dz)
+  math.stb\stb_perlin_noise3_derivatives(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed input_dx input_dy input_dz)
   ```
 
   **Implementation in header:** [stb_perlin.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=en#line-367) · [LMX adapter: math.lm2:38943](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38943)
@@ -6216,12 +6216,12 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Explore: How random and low-discrepancy sequences explore possible outcomes](../read.html?doc=html/reading/random-sampling.en.md&lang=en)
 
-- [`math\stb_perlin_noise3_seed`](../../docs/core_catalog/bindings/math.lm2#L38938)
+- [`math.stb_perlin_noise3_seed`](../../docs/core_catalog/bindings/math.lm2#L38938)
 
   **Call shape [`stb_perlin_noise3_seed`](../../docs/core_catalog/bindings/math.lm2#L38938):**
 
   ```lm2
-  math\stb\stb_perlin_noise3_seed(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed)
+  math.stb\stb_perlin_noise3_seed(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed)
   ```
 
   **Implementation in header:** [stb_perlin.h:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=en#line-415) · [LMX adapter: math.lm2:38926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38926)
@@ -6234,12 +6234,12 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Explore: How random and low-discrepancy sequences explore possible outcomes](../read.html?doc=html/reading/random-sampling.en.md&lang=en)
 
-- [`math\stb_perlin_noise3_wrap_nonpow2`](../../docs/core_catalog/bindings/math.lm2#L38977)
+- [`math.stb_perlin_noise3_wrap_nonpow2`](../../docs/core_catalog/bindings/math.lm2#L38977)
 
   **Call shape [`stb_perlin_noise3_wrap_nonpow2`](../../docs/core_catalog/bindings/math.lm2#L38977):**
 
   ```lm2
-  math\stb\stb_perlin_noise3_wrap_nonpow2(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed)
+  math.stb\stb_perlin_noise3_wrap_nonpow2(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed)
   ```
 
   **Implementation in header:** [stb_perlin.h:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=en#line-420) · [LMX adapter: math.lm2:38964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38964)
@@ -6252,12 +6252,12 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Explore: How random and low-discrepancy sequences explore possible outcomes](../read.html?doc=html/reading/random-sampling.en.md&lang=en)
 
-- [`math\stb_perlin_ridge_noise3`](../../docs/core_catalog/bindings/math.lm2#L38879)
+- [`math.stb_perlin_ridge_noise3`](../../docs/core_catalog/bindings/math.lm2#L38879)
 
   **Call shape [`stb_perlin_ridge_noise3`](../../docs/core_catalog/bindings/math.lm2#L38879):**
 
   ```lm2
-  math\stb\stb_perlin_ridge_noise3(input_x input_y input_z input_lacunarity input_gain input_offset input_octaves)
+  math.stb\stb_perlin_ridge_noise3(input_x input_y input_z input_lacunarity input_gain input_offset input_octaves)
   ```
 
   **Implementation in header:** [stb_perlin.h:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=en#line-425) · [LMX adapter: math.lm2:38867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38867)
@@ -6270,12 +6270,12 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Explore: How random and low-discrepancy sequences explore possible outcomes](../read.html?doc=html/reading/random-sampling.en.md&lang=en)
 
-- [`math\stb_perlin_turbulence_noise3`](../../docs/core_catalog/bindings/math.lm2#L38905)
+- [`math.stb_perlin_turbulence_noise3`](../../docs/core_catalog/bindings/math.lm2#L38905)
 
   **Call shape [`stb_perlin_turbulence_noise3`](../../docs/core_catalog/bindings/math.lm2#L38905):**
 
   ```lm2
-  math\stb\stb_perlin_turbulence_noise3(input_x input_y input_z input_lacunarity input_gain input_octaves)
+  math.stb\stb_perlin_turbulence_noise3(input_x input_y input_z input_lacunarity input_gain input_octaves)
   ```
 
   <a id="worked-capi_8740dbae905613df"></a>
@@ -6285,7 +6285,7 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   ```lm2
   float:
-      observed := math\stb\stb_perlin_turbulence_noise3(x y z lacunarity gain octaves)
+      observed := math.stb\stb_perlin_turbulence_noise3(x y z lacunarity gain octaves)
       difference := observed - reference
   ```
 
@@ -6306,12 +6306,12 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
 **Arguments:** `name`, `code` — Mathematical function name and error code for the Cephes diagnostic handler.
 
-- [`math\mtherr`](../../docs/core_catalog/bindings/math.lm2#L881)
+- [`math.mtherr`](../../docs/core_catalog/bindings/math.lm2#L881)
 
   **Call shape [`lmx_cephes_mtherr`](../../docs/core_catalog/bindings/math.lm2#L881):**
 
   ```lm2
-  math\cephes\mtherr(input_name input_code)
+  math.cephes\mtherr(input_name input_code)
   ```
 
   <a id="worked-capi_2a187df77e099022"></a>
@@ -6320,7 +6320,7 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   Compare the result of `mtherr` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := math\cephes\mtherr(name code), matches := observed = expected
+  int: observed := math.cephes\mtherr(name code), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.

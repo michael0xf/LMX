@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `document\binary`.
+Группа: `document.binary`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -29,12 +29,12 @@
 | `buffer`, `buffer_size` | Индекс/число элементов контейнера либо буфер результата с длиной. next принимает позицию после прочитанной строки/значения в API TinyCBOR. |
 | `num`, `d`, `arg1`, `i`, `x`, `b`, `f`, `u` | Скаляр, из которого строится тег, или число для перестановки байтов. В SDL_Swap* arg1 — само число, а не адрес массива. |
 
-- [`document\binary\Swap16`](../../docs/core_catalog/bindings/document.lm2#L15244)
+- [`document.binary\Swap16`](../../docs/core_catalog/bindings/document.lm2#L15244)
 
   **Форма вызова [`SDL_Swap16`](../../docs/core_catalog/bindings/document.lm2#L15244):**
 
   ```lm2
-  document\binary\sdl\Swap16(input_arg1)
+  document.binary\sdl\Swap16(input_arg1)
   ```
 
   <details>
@@ -57,12 +57,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`document\binary\Swap32`](../../docs/core_catalog/bindings/document.lm2#L15254)
+- [`document.binary\Swap32`](../../docs/core_catalog/bindings/document.lm2#L15254)
 
   **Форма вызова [`SDL_Swap32`](../../docs/core_catalog/bindings/document.lm2#L15254):**
 
   ```lm2
-  document\binary\sdl\Swap32(input_arg1)
+  document.binary\sdl\Swap32(input_arg1)
   ```
 
   <details>
@@ -85,12 +85,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`document\binary\Swap64`](../../docs/core_catalog/bindings/document.lm2#L15264)
+- [`document.binary\Swap64`](../../docs/core_catalog/bindings/document.lm2#L15264)
 
   **Форма вызова [`SDL_Swap64`](../../docs/core_catalog/bindings/document.lm2#L15264):**
 
   ```lm2
-  document\binary\sdl\Swap64(input_arg1)
+  document.binary\sdl\Swap64(input_arg1)
   ```
 
   **Реализация в заголовке — варианты исходников:** [SDL_endian.h:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=ru#line-344) · [LMX adapter: document.lm2:15259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15259) · [SDL_endian.h:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=ru#line-359) · [LMX adapter: document.lm2:15259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15259) · [SDL_endian.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=ru#line-373) · [LMX adapter: document.lm2:15259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15259) · [SDL_endian.h:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=ru#line-489) · [LMX adapter: document.lm2:15259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15259)
@@ -103,7 +103,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`document\binary\SwapFloat`](../../docs/core_catalog/bindings/document.lm2#L15276)
+- [`document.binary\SwapFloat`](../../docs/core_catalog/bindings/document.lm2#L15276)
 
   Поменять byte числа с плавающей запятой.
 
@@ -112,7 +112,7 @@
   **Форма вызова [`SDL_SwapFloat`](../../docs/core_catalog/bindings/document.lm2#L15276):**
 
   ```lm2
-  document\binary\sdl\SwapFloat(input_x)
+  document.binary\sdl\SwapFloat(input_x)
   ```
 
   <a id="worked-capi_fe01c7bc3ced75fa"></a>
@@ -121,7 +121,7 @@
   Измерим отклонение результата `SwapFloat` от опорного значения `reference`.
 
   ```lm2
-  float: observed := document\binary\sdl\SwapFloat(x), difference := observed - reference
+  float: observed := document.binary\sdl\SwapFloat(x), difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -149,14 +149,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`document\binary\cbor_value_is_boolean`](../../docs/core_catalog/bindings/document.lm2#L16270)
+- [`document.binary\cbor_value_is_boolean`](../../docs/core_catalog/bindings/document.lm2#L16270)
 
   логические значения
 
   **Форма вызова [`cbor_value_is_boolean`](../../docs/core_catalog/bindings/document.lm2#L16270):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_boolean(input_value)
+  document.binary\tinycbor\cbor_value_is_boolean(input_value)
   ```
 
   **Реализация в заголовке:** [cbor.h:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-391) · [LMX adapter: document.lm2:16258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
@@ -169,12 +169,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cbor_value_is_double`](../../docs/core_catalog/bindings/document.lm2#L16281)
+- [`document.binary\cbor_value_is_double`](../../docs/core_catalog/bindings/document.lm2#L16281)
 
   **Форма вызова [`cbor_value_is_double`](../../docs/core_catalog/bindings/document.lm2#L16281):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_double(input_value)
+  document.binary\tinycbor\cbor_value_is_double(input_value)
   ```
 
   **Реализация в заголовке:** [cbor.h:624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-624) · [LMX adapter: document.lm2:16258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
@@ -187,12 +187,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\cbor_value_is_float`](../../docs/core_catalog/bindings/document.lm2#L16286)
+- [`document.binary\cbor_value_is_float`](../../docs/core_catalog/bindings/document.lm2#L16286)
 
   **Форма вызова [`cbor_value_is_float`](../../docs/core_catalog/bindings/document.lm2#L16286):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_float(input_value)
+  document.binary\tinycbor\cbor_value_is_float(input_value)
   ```
 
   **Реализация в заголовке:** [cbor.h:612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-612) · [LMX adapter: document.lm2:16258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
@@ -205,14 +205,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\cbor_value_is_half_float`](../../docs/core_catalog/bindings/document.lm2#L16292)
+- [`document.binary\cbor_value_is_half_float`](../../docs/core_catalog/bindings/document.lm2#L16292)
 
   floating point
 
   **Форма вызова [`cbor_value_is_half_float`](../../docs/core_catalog/bindings/document.lm2#L16292):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_half_float(input_value)
+  document.binary\tinycbor\cbor_value_is_half_float(input_value)
   ```
 
   **Реализация в заголовке:** [cbor.h:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-599) · [LMX adapter: document.lm2:16258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
@@ -225,14 +225,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\cbor_value_is_integer`](../../docs/core_catalog/bindings/document.lm2#L16298)
+- [`document.binary\cbor_value_is_integer`](../../docs/core_catalog/bindings/document.lm2#L16298)
 
   integer
 
   **Форма вызова [`cbor_value_is_integer`](../../docs/core_catalog/bindings/document.lm2#L16298):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_integer(input_value)
+  document.binary\tinycbor\cbor_value_is_integer(input_value)
   ```
 
   **Реализация в заголовке:** [cbor.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-411) · [LMX adapter: document.lm2:16258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
@@ -245,12 +245,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cbor_value_is_negative_integer`](../../docs/core_catalog/bindings/document.lm2#L16313)
+- [`document.binary\cbor_value_is_negative_integer`](../../docs/core_catalog/bindings/document.lm2#L16313)
 
   **Форма вызова [`cbor_value_is_negative_integer`](../../docs/core_catalog/bindings/document.lm2#L16313):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_negative_integer(input_value)
+  document.binary\tinycbor\cbor_value_is_negative_integer(input_value)
   ```
 
   **Реализация в заголовке:** [cbor.h:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-415) · [LMX adapter: document.lm2:16258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
@@ -263,12 +263,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cbor_value_is_unsigned_integer`](../../docs/core_catalog/bindings/document.lm2#L16346)
+- [`document.binary\cbor_value_is_unsigned_integer`](../../docs/core_catalog/bindings/document.lm2#L16346)
 
   **Форма вызова [`cbor_value_is_unsigned_integer`](../../docs/core_catalog/bindings/document.lm2#L16346):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_unsigned_integer(input_value)
+  document.binary\tinycbor\cbor_value_is_unsigned_integer(input_value)
   ```
 
   **Реализация в заголовке:** [cbor.h:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-413) · [LMX adapter: document.lm2:16258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
@@ -281,12 +281,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_object_as_bool`](../../docs/core_catalog/bindings/document.lm2#L2193)
+- [`document.binary\cmp_object_as_bool`](../../docs/core_catalog/bindings/document.lm2#L2193)
 
   **Форма вызова [`cmp_object_as_bool`](../../docs/core_catalog/bindings/document.lm2#L2193):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_bool(input_obj input_b)
+  document.binary\cmp\cmp_object_as_bool(input_obj input_b)
   ```
 
   **Реализация C:** [cmp.c:3429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3429)
@@ -299,12 +299,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_object_as_double`](../../docs/core_catalog/bindings/document.lm2#L2096)
+- [`document.binary\cmp_object_as_double`](../../docs/core_catalog/bindings/document.lm2#L2096)
 
   **Форма вызова [`cmp_object_as_double`](../../docs/core_catalog/bindings/document.lm2#L2096):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_double(input_obj input_d)
+  document.binary\cmp\cmp_object_as_double(input_obj input_d)
   ```
 
   **Реализация C:** [cmp.c:3419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3419)
@@ -317,12 +317,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\cmp_object_as_float`](../../docs/core_catalog/bindings/document.lm2#L2108)
+- [`document.binary\cmp_object_as_float`](../../docs/core_catalog/bindings/document.lm2#L2108)
 
   **Форма вызова [`cmp_object_as_float`](../../docs/core_catalog/bindings/document.lm2#L2108):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_float(input_obj input_f)
+  document.binary\cmp\cmp_object_as_float(input_obj input_f)
   ```
 
   **Реализация C:** [cmp.c:3410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3410)
@@ -335,12 +335,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\cmp_object_as_int`](../../docs/core_catalog/bindings/document.lm2#L2134)
+- [`document.binary\cmp_object_as_int`](../../docs/core_catalog/bindings/document.lm2#L2134)
 
   **Форма вызова [`cmp_object_as_int`](../../docs/core_catalog/bindings/document.lm2#L2134):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_int(input_obj input_i)
+  document.binary\cmp\cmp_object_as_int(input_obj input_i)
   ```
 
   **Реализация C:** [cmp.c:3269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3269)
@@ -353,12 +353,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_object_as_sinteger`](../../docs/core_catalog/bindings/document.lm2#L2154)
+- [`document.binary\cmp_object_as_sinteger`](../../docs/core_catalog/bindings/document.lm2#L2154)
 
   **Форма вызова [`cmp_object_as_sinteger`](../../docs/core_catalog/bindings/document.lm2#L2154):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_sinteger(input_obj input_d)
+  document.binary\cmp\cmp_object_as_sinteger(input_obj input_d)
   ```
 
   **Реализация C:** [cmp.c:3339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3339)
@@ -371,12 +371,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_object_as_uint`](../../docs/core_catalog/bindings/document.lm2#L2219)
+- [`document.binary\cmp_object_as_uint`](../../docs/core_catalog/bindings/document.lm2#L2219)
 
   **Форма вызова [`cmp_object_as_uint`](../../docs/core_catalog/bindings/document.lm2#L2219):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_uint(input_obj input_i)
+  document.binary\cmp\cmp_object_as_uint(input_obj input_i)
   ```
 
   **Реализация C:** [cmp.c:3368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3368)
@@ -389,12 +389,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_object_as_uinteger`](../../docs/core_catalog/bindings/document.lm2#L2261)
+- [`document.binary\cmp_object_as_uinteger`](../../docs/core_catalog/bindings/document.lm2#L2261)
 
   **Форма вызова [`cmp_object_as_uinteger`](../../docs/core_catalog/bindings/document.lm2#L2261):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_uinteger(input_obj input_u)
+  document.binary\cmp\cmp_object_as_uinteger(input_obj input_u)
   ```
 
   **Реализация C:** [cmp.c:3405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3405)
@@ -407,12 +407,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_object_is_bool`](../../docs/core_catalog/bindings/document.lm2#L2368)
+- [`document.binary\cmp_object_is_bool`](../../docs/core_catalog/bindings/document.lm2#L2368)
 
   **Форма вызова [`cmp_object_is_bool`](../../docs/core_catalog/bindings/document.lm2#L2368):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_bool(input_obj)
+  document.binary\cmp\cmp_object_is_bool(input_obj)
   ```
 
   **Реализация C:** [cmp.c:3155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3155)
@@ -425,12 +425,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_object_is_double`](../../docs/core_catalog/bindings/document.lm2#L2378)
+- [`document.binary\cmp_object_is_double`](../../docs/core_catalog/bindings/document.lm2#L2378)
 
   **Форма вызова [`cmp_object_is_double`](../../docs/core_catalog/bindings/document.lm2#L2378):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_double(input_obj)
+  document.binary\cmp\cmp_object_is_double(input_obj)
   ```
 
   **Реализация C:** [cmp.c:3141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3141)
@@ -443,12 +443,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\cmp_object_is_float`](../../docs/core_catalog/bindings/document.lm2#L2388)
+- [`document.binary\cmp_object_is_float`](../../docs/core_catalog/bindings/document.lm2#L2388)
 
   **Форма вызова [`cmp_object_is_float`](../../docs/core_catalog/bindings/document.lm2#L2388):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_float(input_obj)
+  document.binary\cmp\cmp_object_is_float(input_obj)
   ```
 
   **Реализация C:** [cmp.c:3134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3134)
@@ -461,12 +461,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\cmp_object_is_int`](../../docs/core_catalog/bindings/document.lm2#L2393)
+- [`document.binary\cmp_object_is_int`](../../docs/core_catalog/bindings/document.lm2#L2393)
 
   **Форма вызова [`cmp_object_is_int`](../../docs/core_catalog/bindings/document.lm2#L2393):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_int(input_obj)
+  document.binary\cmp\cmp_object_is_int(input_obj)
   ```
 
   **Реализация C:** [cmp.c:3054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3054)
@@ -479,12 +479,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_object_is_sinteger`](../../docs/core_catalog/bindings/document.lm2#L2424)
+- [`document.binary\cmp_object_is_sinteger`](../../docs/core_catalog/bindings/document.lm2#L2424)
 
   **Форма вызова [`cmp_object_is_sinteger`](../../docs/core_catalog/bindings/document.lm2#L2424):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_sinteger(input_obj)
+  document.binary\cmp\cmp_object_is_sinteger(input_obj)
   ```
 
   **Реализация C:** [cmp.c:3079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3079)
@@ -497,12 +497,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_object_is_uint`](../../docs/core_catalog/bindings/document.lm2#L2439)
+- [`document.binary\cmp_object_is_uint`](../../docs/core_catalog/bindings/document.lm2#L2439)
 
   **Форма вызова [`cmp_object_is_uint`](../../docs/core_catalog/bindings/document.lm2#L2439):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_uint(input_obj)
+  document.binary\cmp\cmp_object_is_uint(input_obj)
   ```
 
   **Реализация C:** [cmp.c:3105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3105)
@@ -515,12 +515,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_object_is_uinteger`](../../docs/core_catalog/bindings/document.lm2#L2444)
+- [`document.binary\cmp_object_is_uinteger`](../../docs/core_catalog/bindings/document.lm2#L2444)
 
   **Форма вызова [`cmp_object_is_uinteger`](../../docs/core_catalog/bindings/document.lm2#L2444):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_uinteger(input_obj)
+  document.binary\cmp\cmp_object_is_uinteger(input_obj)
   ```
 
   **Реализация C:** [cmp.c:3130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3130)
@@ -533,14 +533,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_bool`](../../docs/core_catalog/bindings/document.lm2#L5894)
+- [`document.binary\mpack_node_bool`](../../docs/core_catalog/bindings/document.lm2#L5894)
 
   Возвращает значение bool узла. Если этот узел имеет неправильный type, возвращается false и возникает mpack_error_type.
 
   **Форма вызова [`mpack_node_bool`](../../docs/core_catalog/bindings/document.lm2#L5894):**
 
   ```lm2
-  document\binary\mpack\mpack_node_bool(input_node)
+  document.binary\mpack\mpack_node_bool(input_node)
   ```
 
   **Реализация C:** [mpack-node.c:1970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1970)
@@ -553,14 +553,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_double`](../../docs/core_catalog/bindings/document.lm2#L5752)
+- [`document.binary\mpack_node_double`](../../docs/core_catalog/bindings/document.lm2#L5752)
 
   Возвращает значение double узла. Базовое значение может быть integer float или double; значение преобразуется в double.
 
   **Форма вызова [`mpack_node_double`](../../docs/core_catalog/bindings/document.lm2#L5752):**
 
   ```lm2
-  document\binary\mpack\mpack_node_double(input_node)
+  document.binary\mpack\mpack_node_double(input_node)
   ```
 
   <details>
@@ -582,14 +582,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_double_strict`](../../docs/core_catalog/bindings/document.lm2#L5759)
+- [`document.binary\mpack_node_double_strict`](../../docs/core_catalog/bindings/document.lm2#L5759)
 
   Возвращает значение double узла. Базовое значение должно быть float или double, а не integer. Это гарантирует отсутствие потери точности.
 
   **Форма вызова [`mpack_node_double_strict`](../../docs/core_catalog/bindings/document.lm2#L5759):**
 
   ```lm2
-  document\binary\mpack\mpack_node_double_strict(input_node)
+  document.binary\mpack\mpack_node_double_strict(input_node)
   ```
 
   <details>
@@ -609,14 +609,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_float`](../../docs/core_catalog/bindings/document.lm2#L5770)
+- [`document.binary\mpack_node_float`](../../docs/core_catalog/bindings/document.lm2#L5770)
 
   Возвращает значение float узла. Базовое значение может быть integer float или double; значение преобразуется в float.
 
   **Форма вызова [`mpack_node_float`](../../docs/core_catalog/bindings/document.lm2#L5770):**
 
   ```lm2
-  document\binary\mpack\mpack_node_float(input_node)
+  document.binary\mpack\mpack_node_float(input_node)
   ```
 
   <details>
@@ -638,14 +638,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_float_strict`](../../docs/core_catalog/bindings/document.lm2#L5777)
+- [`document.binary\mpack_node_float_strict`](../../docs/core_catalog/bindings/document.lm2#L5777)
 
   Возвращает значение float узла. Базовое значение должно быть float, а не double или integer. Это гарантирует отсутствие потери точности.
 
   **Форма вызова [`mpack_node_float_strict`](../../docs/core_catalog/bindings/document.lm2#L5777):**
 
   ```lm2
-  document\binary\mpack\mpack_node_float_strict(input_node)
+  document.binary\mpack\mpack_node_float_strict(input_node)
   ```
 
   <details>
@@ -665,14 +665,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_i16`](../../docs/core_catalog/bindings/document.lm2#L5798)
+- [`document.binary\mpack_node_i16`](../../docs/core_catalog/bindings/document.lm2#L5798)
 
   Возвращает значение узла со знаком 16-bit. Если этот узел несовместимого type, возникает `mpack_error_type` и возвращается ноль.
 
   **Форма вызова [`mpack_node_i16`](../../docs/core_catalog/bindings/document.lm2#L5798):**
 
   ```lm2
-  document\binary\mpack\mpack_node_i16(input_node)
+  document.binary\mpack\mpack_node_i16(input_node)
   ```
 
   **Реализация C:** [mpack-node.c:2039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-2039)
@@ -685,14 +685,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_i32`](../../docs/core_catalog/bindings/document.lm2#L5809)
+- [`document.binary\mpack_node_i32`](../../docs/core_catalog/bindings/document.lm2#L5809)
 
   Возвращает значение узла со знаком 32-bit. Если этот узел несовместимого type, возникает `mpack_error_type` и возвращается ноль.
 
   **Форма вызова [`mpack_node_i32`](../../docs/core_catalog/bindings/document.lm2#L5809):**
 
   ```lm2
-  document\binary\mpack\mpack_node_i32(input_node)
+  document.binary\mpack\mpack_node_i32(input_node)
   ```
 
   **Реализация C:** [mpack-node.c:2071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-2071)
@@ -705,14 +705,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_i64`](../../docs/core_catalog/bindings/document.lm2#L5820)
+- [`document.binary\mpack_node_i64`](../../docs/core_catalog/bindings/document.lm2#L5820)
 
   Возвращает значение узла со знаком 64-bit. Если этот узел несовместимого type, возникает `mpack_error_type` и возвращается ноль.
 
   **Форма вызова [`mpack_node_i64`](../../docs/core_catalog/bindings/document.lm2#L5820):**
 
   ```lm2
-  document\binary\mpack\mpack_node_i64(input_node)
+  document.binary\mpack\mpack_node_i64(input_node)
   ```
 
   **Реализация C:** [mpack-node.c:2102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-2102)
@@ -725,14 +725,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_i8`](../../docs/core_catalog/bindings/document.lm2#L5843)
+- [`document.binary\mpack_node_i8`](../../docs/core_catalog/bindings/document.lm2#L5843)
 
   Возвращает значение узла со знаком 8-bit. Если этот узел несовместимого type, возникает `mpack_error_type` и возвращается ноль.
 
   **Форма вызова [`mpack_node_i8`](../../docs/core_catalog/bindings/document.lm2#L5843):**
 
   ```lm2
-  document\binary\mpack\mpack_node_i8(input_node)
+  document.binary\mpack\mpack_node_i8(input_node)
   ```
 
   **Реализация C:** [mpack-node.c:2007](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-2007)
@@ -745,14 +745,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_int`](../../docs/core_catalog/bindings/document.lm2#L5787)
+- [`document.binary\mpack_node_int`](../../docs/core_catalog/bindings/document.lm2#L5787)
 
   Возвращает значение int узла.
 
   **Форма вызова [`mpack_node_int`](../../docs/core_catalog/bindings/document.lm2#L5787):**
 
   ```lm2
-  document\binary\mpack\mpack_node_int(input_node)
+  document.binary\mpack\mpack_node_int(input_node)
   ```
 
   <details>
@@ -774,14 +774,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_map_contains_int`](../../docs/core_catalog/bindings/document.lm2#L3220)
+- [`document.binary\mpack_node_map_contains_int`](../../docs/core_catalog/bindings/document.lm2#L3220)
 
   Возвращает true, если данная карта узла содержит ровно одну запись с заданным integer ключом.
 
   **Форма вызова [`mpack_node_map_contains_int`](../../docs/core_catalog/bindings/document.lm2#L3220):**
 
   ```lm2
-  document\binary\mpack\mpack_node_map_contains_int(input_node input_num)
+  document.binary\mpack\mpack_node_map_contains_int(input_node input_num)
   ```
 
   <details>
@@ -803,14 +803,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_map_contains_uint`](../../docs/core_catalog/bindings/document.lm2#L3427)
+- [`document.binary\mpack_node_map_contains_uint`](../../docs/core_catalog/bindings/document.lm2#L3427)
 
   Возвращает true, если данная карта узла содержит ровно одну запись с данным integer ключом без знака.
 
   **Форма вызова [`mpack_node_map_contains_uint`](../../docs/core_catalog/bindings/document.lm2#L3427):**
 
   ```lm2
-  document\binary\mpack\mpack_node_map_contains_uint(input_node input_num)
+  document.binary\mpack\mpack_node_map_contains_uint(input_node input_num)
   ```
 
   <details>
@@ -832,7 +832,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_map_int`](../../docs/core_catalog/bindings/document.lm2#L3198)
+- [`document.binary\mpack_node_map_int`](../../docs/core_catalog/bindings/document.lm2#L3198)
 
   Возвращает узел значения в данной карте для данного integer ключа.
 
@@ -841,7 +841,7 @@
   **Форма вызова [`mpack_node_map_int`](../../docs/core_catalog/bindings/document.lm2#L3198):**
 
   ```lm2
-  document\binary\mpack\mpack_node_map_int(input_node input_num)
+  document.binary\mpack\mpack_node_map_int(input_node input_num)
   ```
 
   <details>
@@ -865,7 +865,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_map_int_optional`](../../docs/core_catalog/bindings/document.lm2#L3208)
+- [`document.binary\mpack_node_map_int_optional`](../../docs/core_catalog/bindings/document.lm2#L3208)
 
   Возвращает узел значения в данной карте для данного integer ключа или отсутствующий узел, если карта не содержит заданный ключ.
 
@@ -874,7 +874,7 @@
   **Форма вызова [`mpack_node_map_int_optional`](../../docs/core_catalog/bindings/document.lm2#L3208):**
 
   ```lm2
-  document\binary\mpack\mpack_node_map_int_optional(input_node input_num)
+  document.binary\mpack\mpack_node_map_int_optional(input_node input_num)
   ```
 
   <details>
@@ -898,7 +898,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_map_uint`](../../docs/core_catalog/bindings/document.lm2#L3405)
+- [`document.binary\mpack_node_map_uint`](../../docs/core_catalog/bindings/document.lm2#L3405)
 
   Возвращает узел значения в данной карте для данного integer ключа без знака.
 
@@ -907,7 +907,7 @@
   **Форма вызова [`mpack_node_map_uint`](../../docs/core_catalog/bindings/document.lm2#L3405):**
 
   ```lm2
-  document\binary\mpack\mpack_node_map_uint(input_node input_num)
+  document.binary\mpack\mpack_node_map_uint(input_node input_num)
   ```
 
   <details>
@@ -931,7 +931,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_map_uint_optional`](../../docs/core_catalog/bindings/document.lm2#L3415)
+- [`document.binary\mpack_node_map_uint_optional`](../../docs/core_catalog/bindings/document.lm2#L3415)
 
   Возвращает узел значения в данной карте для данного integer ключа без знака или отсутствующий узел, если карта не содержит заданный ключ.
 
@@ -940,7 +940,7 @@
   **Форма вызова [`mpack_node_map_uint_optional`](../../docs/core_catalog/bindings/document.lm2#L3415):**
 
   ```lm2
-  document\binary\mpack\mpack_node_map_uint_optional(input_node input_num)
+  document.binary\mpack\mpack_node_map_uint_optional(input_node input_num)
   ```
 
   <details>
@@ -964,14 +964,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_print`](../../docs/core_catalog/bindings/document.lm2#L6056)
+- [`document.binary\mpack_node_print`](../../docs/core_catalog/bindings/document.lm2#L6056)
 
   Устарело.
 
   **Форма вызова [`mpack_node_print`](../../docs/core_catalog/bindings/document.lm2#L6056):**
 
   ```lm2
-  document\binary\mpack\mpack_node_print(input_node)
+  document.binary\mpack\mpack_node_print(input_node)
   ```
 
   <details>
@@ -991,14 +991,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_print_to_buffer`](../../docs/core_catalog/bindings/document.lm2#L3274)
+- [`document.binary\mpack_node_print_to_buffer`](../../docs/core_catalog/bindings/document.lm2#L3274)
 
   Преобразует узел в псевдо-string JSON для целей отладки, помещая результат в заданный buffer с нулевым знаком завершения.
 
   **Форма вызова [`mpack_node_print_to_buffer`](../../docs/core_catalog/bindings/document.lm2#L3274):**
 
   ```lm2
-  document\binary\mpack\mpack_node_print_to_buffer(input_node input_buffer input_buffer_size)
+  document.binary\mpack\mpack_node_print_to_buffer(input_node input_buffer input_buffer_size)
   ```
 
   <details>
@@ -1020,14 +1020,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_print_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3247)
+- [`document.binary\mpack_node_print_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3247)
 
   Преобразует узел в псевдо-JSON в целях отладки, вызывая заданный callback столько раз, сколько необходимо для вывода символьных данных.
 
   **Форма вызова [`mpack_node_print_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3247):**
 
   ```lm2
-  document\binary\mpack\mpack_node_print_to_callback(input_node input_callback input_context)
+  document.binary\mpack\mpack_node_print_to_callback(input_node input_callback input_context)
   ```
 
   <details>
@@ -1049,14 +1049,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_print_to_file`](../../docs/core_catalog/bindings/document.lm2#L3259)
+- [`document.binary\mpack_node_print_to_file`](../../docs/core_catalog/bindings/document.lm2#L3259)
 
   Преобразует узел в псевдо-JSON для целей отладки и печатает его в заданный файл.
 
   **Форма вызова [`mpack_node_print_to_file`](../../docs/core_catalog/bindings/document.lm2#L3259):**
 
   ```lm2
-  document\binary\mpack\mpack_node_print_to_file(input_node input_file)
+  document.binary\mpack\mpack_node_print_to_file(input_node input_file)
   ```
 
   <details>
@@ -1076,14 +1076,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_print_to_stdout`](../../docs/core_catalog/bindings/document.lm2#L6062)
+- [`document.binary\mpack_node_print_to_stdout`](../../docs/core_catalog/bindings/document.lm2#L6062)
 
   Преобразует узел в псевдо-JSON для целей отладки и аккуратно выводит его на стандартный вывод.
 
   **Форма вызова [`mpack_node_print_to_stdout`](../../docs/core_catalog/bindings/document.lm2#L6062):**
 
   ```lm2
-  document\binary\mpack\mpack_node_print_to_stdout(input_node)
+  document.binary\mpack\mpack_node_print_to_stdout(input_node)
   ```
 
   <details>
@@ -1103,14 +1103,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_raw_double`](../../docs/core_catalog/bindings/document.lm2#L5999)
+- [`document.binary\mpack_node_raw_double`](../../docs/core_catalog/bindings/document.lm2#L5999)
 
   Возвращает значение double узла в виде необработанного uint64_t. Базовое значение должно быть double, а не float или integer.
 
   **Форма вызова [`mpack_node_raw_double`](../../docs/core_catalog/bindings/document.lm2#L5999):**
 
   ```lm2
-  document\binary\mpack\mpack_node_raw_double(input_node)
+  document.binary\mpack\mpack_node_raw_double(input_node)
   ```
 
   <details>
@@ -1130,14 +1130,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_raw_float`](../../docs/core_catalog/bindings/document.lm2#L5974)
+- [`document.binary\mpack_node_raw_float`](../../docs/core_catalog/bindings/document.lm2#L5974)
 
   Возвращает значение float узла в виде необработанного uint32_t. Базовое значение должно быть float, а не double или integer.
 
   **Форма вызова [`mpack_node_raw_float`](../../docs/core_catalog/bindings/document.lm2#L5974):**
 
   ```lm2
-  document\binary\mpack\mpack_node_raw_float(input_node)
+  document.binary\mpack\mpack_node_raw_float(input_node)
   ```
 
   <details>
@@ -1157,14 +1157,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_u16`](../../docs/core_catalog/bindings/document.lm2#L5957)
+- [`document.binary\mpack_node_u16`](../../docs/core_catalog/bindings/document.lm2#L5957)
 
   Возвращает unsigned значение 16-bit узла. Если этот узел несовместимого type, возникает `mpack_error_type` и возвращается ноль.
 
   **Форма вызова [`mpack_node_u16`](../../docs/core_catalog/bindings/document.lm2#L5957):**
 
   ```lm2
-  document\binary\mpack\mpack_node_u16(input_node)
+  document.binary\mpack\mpack_node_u16(input_node)
   ```
 
   **Реализация C:** [mpack-node.c:2023](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-2023)
@@ -1177,14 +1177,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_u32`](../../docs/core_catalog/bindings/document.lm2#L5988)
+- [`document.binary\mpack_node_u32`](../../docs/core_catalog/bindings/document.lm2#L5988)
 
   Возвращает unsigned значение 32-bit узла. Если этот узел несовместимого type, возникает `mpack_error_type` и возвращается ноль.
 
   **Форма вызова [`mpack_node_u32`](../../docs/core_catalog/bindings/document.lm2#L5988):**
 
   ```lm2
-  document\binary\mpack\mpack_node_u32(input_node)
+  document.binary\mpack\mpack_node_u32(input_node)
   ```
 
   **Реализация C:** [mpack-node.c:2055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-2055)
@@ -1197,14 +1197,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_u64`](../../docs/core_catalog/bindings/document.lm2#L6006)
+- [`document.binary\mpack_node_u64`](../../docs/core_catalog/bindings/document.lm2#L6006)
 
   Возвращает 64-битное unsigned значение узла. Если этот узел несовместимого type, возникает `mpack_error_type` и возвращается ноль.
 
   **Форма вызова [`mpack_node_u64`](../../docs/core_catalog/bindings/document.lm2#L6006):**
 
   ```lm2
-  document\binary\mpack\mpack_node_u64(input_node)
+  document.binary\mpack\mpack_node_u64(input_node)
   ```
 
   **Реализация C:** [mpack-node.c:2087](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-2087)
@@ -1217,14 +1217,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_u8`](../../docs/core_catalog/bindings/document.lm2#L6017)
+- [`document.binary\mpack_node_u8`](../../docs/core_catalog/bindings/document.lm2#L6017)
 
   Возвращает 8-битное unsigned значение узла. Если этот узел несовместимого type, возникает `mpack_error_type` и возвращается ноль.
 
   **Форма вызова [`mpack_node_u8`](../../docs/core_catalog/bindings/document.lm2#L6017):**
 
   ```lm2
-  document\binary\mpack\mpack_node_u8(input_node)
+  document.binary\mpack\mpack_node_u8(input_node)
   ```
 
   **Реализация C:** [mpack-node.c:1991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1991)
@@ -1237,14 +1237,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_uint`](../../docs/core_catalog/bindings/document.lm2#L5946)
+- [`document.binary\mpack_node_uint`](../../docs/core_catalog/bindings/document.lm2#L5946)
 
   Возвращает unsigned значение int узла.
 
   **Форма вызова [`mpack_node_uint`](../../docs/core_catalog/bindings/document.lm2#L5946):**
 
   ```lm2
-  document\binary\mpack\mpack_node_uint(input_node)
+  document.binary\mpack\mpack_node_uint(input_node)
   ```
 
   <details>
@@ -1266,14 +1266,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_shorten_raw_double_to_float`](../../docs/core_catalog/bindings/document.lm2#L6858)
+- [`document.binary\mpack_shorten_raw_double_to_float`](../../docs/core_catalog/bindings/document.lm2#L6858)
 
   Выполняет ручное преобразование сокращения необработанного битового представления 64 double. Это полезно для анализа двойных чисел на платформах, поддерживающих только числа с плавающей запятой (например, AVR).
 
   **Форма вызова [`mpack_shorten_raw_double_to_float`](../../docs/core_catalog/bindings/document.lm2#L6858):**
 
   ```lm2
-  document\binary\mpack\mpack_shorten_raw_double_to_float(input_d)
+  document.binary\mpack\mpack_shorten_raw_double_to_float(input_d)
   ```
 
   <details>
@@ -1293,12 +1293,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\mpack_tag_bool`](../../docs/core_catalog/bindings/document.lm2#L6114)
+- [`document.binary\mpack_tag_bool`](../../docs/core_catalog/bindings/document.lm2#L6114)
 
   **Форма вызова [`mpack_tag_bool`](../../docs/core_catalog/bindings/document.lm2#L6114):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_bool(input_value)
+  document.binary\mpack\mpack_tag_bool(input_value)
   ```
 
   <details>
@@ -1318,14 +1318,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_tag_bool_value`](../../docs/core_catalog/bindings/document.lm2#L6517)
+- [`document.binary\mpack_tag_bool_value`](../../docs/core_catalog/bindings/document.lm2#L6517)
 
   Получает boolean значение тега type bool. Тег должен иметь type @ref mpack_type_bool.
 
   **Форма вызова [`mpack_tag_bool_value`](../../docs/core_catalog/bindings/document.lm2#L6517):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_bool_value(input_tag)
+  document.binary\mpack\mpack_tag_bool_value(input_tag)
   ```
 
   <details>
@@ -1345,12 +1345,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_tag_double`](../../docs/core_catalog/bindings/document.lm2#L2893)
+- [`document.binary\mpack_tag_double`](../../docs/core_catalog/bindings/document.lm2#L2893)
 
   **Форма вызова [`mpack_tag_double`](../../docs/core_catalog/bindings/document.lm2#L2893):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_double(input_value)
+  document.binary\mpack\mpack_tag_double(input_value)
   ```
 
   <details>
@@ -1370,12 +1370,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\mpack_tag_float`](../../docs/core_catalog/bindings/document.lm2#L2903)
+- [`document.binary\mpack_tag_float`](../../docs/core_catalog/bindings/document.lm2#L2903)
 
   **Форма вызова [`mpack_tag_float`](../../docs/core_catalog/bindings/document.lm2#L2903):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_float(input_value)
+  document.binary\mpack\mpack_tag_float(input_value)
   ```
 
   <details>
@@ -1395,12 +1395,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\mpack_tag_int`](../../docs/core_catalog/bindings/document.lm2#L2942)
+- [`document.binary\mpack_tag_int`](../../docs/core_catalog/bindings/document.lm2#L2942)
 
   **Форма вызова [`mpack_tag_int`](../../docs/core_catalog/bindings/document.lm2#L2942):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_int(input_value)
+  document.binary\mpack\mpack_tag_int(input_value)
   ```
 
   <details>
@@ -1420,14 +1420,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_tag_int_value`](../../docs/core_catalog/bindings/document.lm2#L6487)
+- [`document.binary\mpack_tag_int_value`](../../docs/core_catalog/bindings/document.lm2#L6487)
 
   Получает integer значение со знаком тега type int.
 
   **Форма вызова [`mpack_tag_int_value`](../../docs/core_catalog/bindings/document.lm2#L6487):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_int_value(input_tag)
+  document.binary\mpack\mpack_tag_int_value(input_tag)
   ```
 
   <details>
@@ -1451,14 +1451,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_tag_make_bool`](../../docs/core_catalog/bindings/document.lm2#L6120)
+- [`document.binary\mpack_tag_make_bool`](../../docs/core_catalog/bindings/document.lm2#L6120)
 
   Создает тег bool.
 
   **Форма вызова [`mpack_tag_make_bool`](../../docs/core_catalog/bindings/document.lm2#L6120):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_make_bool(input_value)
+  document.binary\mpack\mpack_tag_make_bool(input_value)
   ```
 
   **Реализация в заголовке:** [mpack-common.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-306) · [LMX adapter: document.lm2:6109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6109)
@@ -1471,14 +1471,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_tag_make_int`](../../docs/core_catalog/bindings/document.lm2#L2948)
+- [`document.binary\mpack_tag_make_int`](../../docs/core_catalog/bindings/document.lm2#L2948)
 
   Создает подписанный тег int.
 
   **Форма вызова [`mpack_tag_make_int`](../../docs/core_catalog/bindings/document.lm2#L2948):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_make_int(input_value)
+  document.binary\mpack\mpack_tag_make_int(input_value)
   ```
 
   **Реализация в заголовке:** [mpack-common.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-330) · [LMX adapter: document.lm2:2937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2937)
@@ -1491,7 +1491,7 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_tag_make_raw_double`](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_0c7a5455d2d7880a)
+- [`document.binary\mpack_tag_make_raw_double`](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_0c7a5455d2d7880a)
 
   Генерирует тег double из необработанного uint64_t.
 
@@ -1507,7 +1507,7 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\mpack_tag_make_raw_float`](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_d228c55915d190b9)
+- [`document.binary\mpack_tag_make_raw_float`](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_d228c55915d190b9)
 
   Генерирует тег float из необработанного uint32_t.
 
@@ -1523,14 +1523,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\mpack_tag_make_uint`](../../docs/core_catalog/bindings/document.lm2#L6868)
+- [`document.binary\mpack_tag_make_uint`](../../docs/core_catalog/bindings/document.lm2#L6868)
 
   Создает unsigned тег int.
 
   **Форма вызова [`mpack_tag_make_uint`](../../docs/core_catalog/bindings/document.lm2#L6868):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_make_uint(input_value)
+  document.binary\mpack\mpack_tag_make_uint(input_value)
   ```
 
   **Реализация в заголовке:** [mpack-common.h:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-338) · [LMX adapter: document.lm2:6862](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6862)
@@ -1543,7 +1543,7 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_tag_raw_double_value`](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_69d5efcc0ccbab75)
+- [`document.binary\mpack_tag_raw_double_value`](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_69d5efcc0ccbab75)
 
   **Форма вызова `mpack_tag_raw_double_value`:** Результат: для объявления в скобках не определена цель
 
@@ -1557,7 +1557,7 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\mpack_tag_raw_float_value`](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_035698215d372cec)
+- [`document.binary\mpack_tag_raw_float_value`](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_035698215d372cec)
 
   **Форма вызова `mpack_tag_raw_float_value`:** Результат: для объявления в скобках не определена цель
 
@@ -1571,12 +1571,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\mpack_tag_uint`](../../docs/core_catalog/bindings/document.lm2#L6873)
+- [`document.binary\mpack_tag_uint`](../../docs/core_catalog/bindings/document.lm2#L6873)
 
   **Форма вызова [`mpack_tag_uint`](../../docs/core_catalog/bindings/document.lm2#L6873):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_uint(input_value)
+  document.binary\mpack\mpack_tag_uint(input_value)
   ```
 
   <details>
@@ -1596,14 +1596,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_tag_uint_value`](../../docs/core_catalog/bindings/document.lm2#L6567)
+- [`document.binary\mpack_tag_uint_value`](../../docs/core_catalog/bindings/document.lm2#L6567)
 
   Получает unsigned целое значение тега type uint.
 
   **Форма вызова [`mpack_tag_uint_value`](../../docs/core_catalog/bindings/document.lm2#L6567):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_uint_value(input_tag)
+  document.binary\mpack\mpack_tag_uint_value(input_tag)
   ```
 
   <details>
@@ -1635,14 +1635,14 @@
 | `node`, `it`, `obj`, `value`, `tag`, `map`, `element`, `child` | Узел, значение или тег формата. Итератор выбирает текущий элемент, а child/element задаёт вложенный элемент при обходе. |
 | `count`, `size`, `buffer`, `index`, `maxsize`, `length`, `bufsize`, `out` | Индекс/число элементов контейнера либо буфер результата с длиной. next принимает позицию после прочитанной строки/значения в API TinyCBOR. |
 
-- [`document\binary\cbor_value_advance`](../../docs/core_catalog/bindings/document.lm2#L16165)
+- [`document.binary\cbor_value_advance`](../../docs/core_catalog/bindings/document.lm2#L16165)
 
   Перемещает значение CBOR `it` на один элемент, пропуская контейнеры. В отличие от cbor_value_advance_fixed(), эту function можно вызвать для значения CBOR любого type. Однако, если type является контейнер (карта или array) или string с фрагментированной payload, эта function не будет выполняться за постоянное время и будет рекурсивно обращаться к самой себе (она будет выполняться за время O(n) для количества элементов или фрагментов и будет использовать memory O(n) для количества вложенных контейнеров).
 
   **Форма вызова [`cbor_value_advance`](../../docs/core_catalog/bindings/document.lm2#L16165):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_advance(input_it)
+  document.binary\tinycbor\cbor_value_advance(input_it)
   ```
 
   <details>
@@ -1664,14 +1664,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cbor_value_advance_fixed`](../../docs/core_catalog/bindings/document.lm2#L16172)
+- [`document.binary\cbor_value_advance_fixed`](../../docs/core_catalog/bindings/document.lm2#L16172)
 
   Перемещает значение CBOR `it` на одну позицию фиксированного размера. К type фиксированного размера относятся: integer, теги, простые type (включая boolean, нулевые и неопределенные значения) и type с плавающей запятой.
 
   **Форма вызова [`cbor_value_advance_fixed`](../../docs/core_catalog/bindings/document.lm2#L16172):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_advance_fixed(input_it)
+  document.binary\tinycbor\cbor_value_advance_fixed(input_it)
   ```
 
   <details>
@@ -1695,14 +1695,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cbor_value_enter_container`](../../docs/core_catalog/bindings/document.lm2#L15875)
+- [`document.binary\cbor_value_enter_container`](../../docs/core_catalog/bindings/document.lm2#L15875)
 
   Создает iterator CborValue, указывающий на первый элемент контейнера, представленный `it`, и сохраняет его в `recursed.`. object контейнера `it` необходимо сохранить и снова передать в cbor_value_leave_container(), чтобы продолжить обход этого контейнера.
 
   **Форма вызова [`cbor_value_enter_container`](../../docs/core_catalog/bindings/document.lm2#L15875):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_enter_container(input_it input_recursed)
+  document.binary\tinycbor\cbor_value_enter_container(input_it input_recursed)
   ```
 
   <details>
@@ -1724,14 +1724,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cbor_value_is_array`](../../docs/core_catalog/bindings/document.lm2#L16264)
+- [`document.binary\cbor_value_is_array`](../../docs/core_catalog/bindings/document.lm2#L16264)
 
   Карты и array
 
   **Форма вызова [`cbor_value_is_array`](../../docs/core_catalog/bindings/document.lm2#L16264):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_array(input_value)
+  document.binary\tinycbor\cbor_value_is_array(input_value)
   ```
 
   **Реализация в заголовке:** [cbor.h:565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-565) · [LMX adapter: document.lm2:16258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
@@ -1744,12 +1744,12 @@
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document\binary\cbor_value_is_container`](../../docs/core_catalog/bindings/document.lm2#L16245)
+- [`document.binary\cbor_value_is_container`](../../docs/core_catalog/bindings/document.lm2#L16245)
 
   **Форма вызова [`cbor_value_is_container`](../../docs/core_catalog/bindings/document.lm2#L16245):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_container(input_it)
+  document.binary\tinycbor\cbor_value_is_container(input_it)
   ```
 
   **Реализация в заголовке:** [cbor.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-367) · [LMX adapter: document.lm2:16235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16235)
@@ -1762,12 +1762,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cbor_value_is_map`](../../docs/core_catalog/bindings/document.lm2#L16308)
+- [`document.binary\cbor_value_is_map`](../../docs/core_catalog/bindings/document.lm2#L16308)
 
   **Форма вызова [`cbor_value_is_map`](../../docs/core_catalog/bindings/document.lm2#L16308):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_map(input_value)
+  document.binary\tinycbor\cbor_value_is_map(input_value)
   ```
 
   **Реализация в заголовке:** [cbor.h:567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-567) · [LMX adapter: document.lm2:16258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
@@ -1780,14 +1780,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\cbor_value_leave_container`](../../docs/core_catalog/bindings/document.lm2#L15717)
+- [`document.binary\cbor_value_leave_container`](../../docs/core_catalog/bindings/document.lm2#L15717)
 
   Обновляет `it`, чтобы он указывал на следующий элемент после контейнера. Рекурсивный object \a должен указывать на элемент, полученный либо путем перемещения последнего элемента контейнера (через cbor_value_advance(), cbor_value_advance_fixed(), a, вложенный cbor_value_leave_container(), либо pointer \c next из cbor_value_copy_string() или cbor_value_dup_string()).
 
   **Форма вызова [`cbor_value_leave_container`](../../docs/core_catalog/bindings/document.lm2#L15717):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_leave_container(input_it input_recursed)
+  document.binary\tinycbor\cbor_value_leave_container(input_it input_recursed)
   ```
 
   <details>
@@ -1809,14 +1809,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cbor_value_map_find_value`](../../docs/core_catalog/bindings/document.lm2#L15803)
+- [`document.binary\cbor_value_map_find_value`](../../docs/core_catalog/bindings/document.lm2#L15803)
 
   Пытается найти значение в карте `map`, соответствующее записи текстовой string `string.`. Если iterator `value` не указывает на карту CBOR, поведение не определено, поэтому рекомендуется выполнить проверку с помощью `cbor_value_get_type` или \ref cbor_value_is_map.
 
   **Форма вызова [`cbor_value_map_find_value`](../../docs/core_catalog/bindings/document.lm2#L15803):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_map_find_value(input_map input_string input_element)
+  document.binary\tinycbor\cbor_value_map_find_value(input_map input_string input_element)
   ```
 
   <details>
@@ -1840,14 +1840,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\cbor_value_to_pretty_advance`](../../docs/core_catalog/bindings/document.lm2#L15731)
+- [`document.binary\cbor_value_to_pretty_advance`](../../docs/core_catalog/bindings/document.lm2#L15731)
 
   Преобразует текущий type CBOR, на который указывает `value`, в его текстовое представление и записывает его в stream `out`. Если возникает ошибка, эта function возвращает error code, аналогичный CborParsing.
 
   **Форма вызова [`cbor_value_to_pretty_advance`](../../docs/core_catalog/bindings/document.lm2#L15731):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_to_pretty_advance(input_out input_value)
+  document.binary\tinycbor\cbor_value_to_pretty_advance(input_out input_value)
   ```
 
   <details>
@@ -1870,14 +1870,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cbor_value_to_pretty_advance_flags`](../../docs/core_catalog/bindings/document.lm2#L15746)
+- [`document.binary\cbor_value_to_pretty_advance_flags`](../../docs/core_catalog/bindings/document.lm2#L15746)
 
   Для следующего API требуется размещенная реализация C (используется FILE*).
 
   **Форма вызова [`cbor_value_to_pretty_advance_flags`](../../docs/core_catalog/bindings/document.lm2#L15746):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_to_pretty_advance_flags(input_out input_value input_flags)
+  document.binary\tinycbor\cbor_value_to_pretty_advance_flags(input_out input_value input_flags)
   ```
 
   <details>
@@ -1904,12 +1904,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_object_as_array`](../../docs/core_catalog/bindings/document.lm2#L2230)
+- [`document.binary\cmp_object_as_array`](../../docs/core_catalog/bindings/document.lm2#L2230)
 
   **Форма вызова [`cmp_object_as_array`](../../docs/core_catalog/bindings/document.lm2#L2230):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_array(input_obj input_size)
+  document.binary\cmp\cmp_object_as_array(input_obj input_size)
   ```
 
   **Реализация C:** [cmp.c:3467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3467)
@@ -1922,12 +1922,12 @@
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document\binary\cmp_object_as_map`](../../docs/core_catalog/bindings/document.lm2#L2242)
+- [`document.binary\cmp_object_as_map`](../../docs/core_catalog/bindings/document.lm2#L2242)
 
   **Форма вызова [`cmp_object_as_map`](../../docs/core_catalog/bindings/document.lm2#L2242):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_map(input_obj input_size)
+  document.binary\cmp\cmp_object_as_map(input_obj input_size)
   ```
 
   **Реализация C:** [cmp.c:3479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3479)
@@ -1940,12 +1940,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\cmp_object_is_array`](../../docs/core_catalog/bindings/document.lm2#L2358)
+- [`document.binary\cmp_object_is_array`](../../docs/core_catalog/bindings/document.lm2#L2358)
 
   **Форма вызова [`cmp_object_is_array`](../../docs/core_catalog/bindings/document.lm2#L2358):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_array(input_obj)
+  document.binary\cmp\cmp_object_is_array(input_obj)
   ```
 
   **Реализация C:** [cmp.c:3185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3185)
@@ -1958,12 +1958,12 @@
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document\binary\cmp_object_is_map`](../../docs/core_catalog/bindings/document.lm2#L2409)
+- [`document.binary\cmp_object_is_map`](../../docs/core_catalog/bindings/document.lm2#L2409)
 
   **Форма вызова [`cmp_object_is_map`](../../docs/core_catalog/bindings/document.lm2#L2409):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_map(input_obj)
+  document.binary\cmp\cmp_object_is_map(input_obj)
   ```
 
   **Реализация C:** [cmp.c:3196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3196)
@@ -1976,14 +1976,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_array_at`](../../docs/core_catalog/bindings/document.lm2#L3348)
+- [`document.binary\mpack_node_array_at`](../../docs/core_catalog/bindings/document.lm2#L3348)
 
   Возвращает узел данного array по заданному index. Если узел не является array, возникает `mpack_error_type` и возвращается нулевой узел. Если данный index выходит за пределы, возникает `mpack_error_data` и возвращается нулевой узел.
 
   **Форма вызова [`mpack_node_array_at`](../../docs/core_catalog/bindings/document.lm2#L3348):**
 
   ```lm2
-  document\binary\mpack\mpack_node_array_at(input_node input_index)
+  document.binary\mpack\mpack_node_array_at(input_node input_index)
   ```
 
   **Реализация C:** [mpack-node.c:2347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-2347)
@@ -1996,14 +1996,14 @@
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_array_length`](../../docs/core_catalog/bindings/document.lm2#L5917)
+- [`document.binary\mpack_node_array_length`](../../docs/core_catalog/bindings/document.lm2#L5917)
 
   Возвращает длину данного узла array. Вызывает mpack_error_type и возвращает 0, если данный узел не является array.
 
   **Форма вызова [`mpack_node_array_length`](../../docs/core_catalog/bindings/document.lm2#L5917):**
 
   ```lm2
-  document\binary\mpack\mpack_node_array_length(input_node)
+  document.binary\mpack\mpack_node_array_length(input_node)
   ```
 
   **Реализация C:** [mpack-node.c:2335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-2335)
@@ -2016,14 +2016,14 @@
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_bin_data`](../../docs/core_catalog/bindings/document.lm2#L5729)
+- [`document.binary\mpack_node_bin_data`](../../docs/core_catalog/bindings/document.lm2#L5729)
 
   Возвращает pointer на данные, содержащиеся в этом узле интервала.
 
   **Форма вызова [`mpack_node_bin_data`](../../docs/core_catalog/bindings/document.lm2#L5729):**
 
   ```lm2
-  document\binary\mpack\mpack_node_bin_data(input_node)
+  document.binary\mpack\mpack_node_bin_data(input_node)
   ```
 
   <details>
@@ -2045,14 +2045,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_bin_size`](../../docs/core_catalog/bindings/document.lm2#L5923)
+- [`document.binary\mpack_node_bin_size`](../../docs/core_catalog/bindings/document.lm2#L5923)
 
   Возвращает количество byte в данном узле интервала.
 
   **Форма вызова [`mpack_node_bin_size`](../../docs/core_catalog/bindings/document.lm2#L5923):**
 
   ```lm2
-  document\binary\mpack\mpack_node_bin_size(input_node)
+  document.binary\mpack\mpack_node_bin_size(input_node)
   ```
 
   <a id="worked-capi_af3c39b2306fc97e"></a>
@@ -2061,7 +2061,7 @@
   Сравним результат `mpack_node_bin_size` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :size_t document\binary\mpack\mpack_node_bin_size(givenNode)
+  measured :size_t document.binary\mpack\mpack_node_bin_size(givenNode)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -2086,14 +2086,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_check_utf8`](../../docs/core_catalog/bindings/document.lm2#L6026)
+- [`document.binary\mpack_node_check_utf8`](../../docs/core_catalog/bindings/document.lm2#L6026)
 
   Проверяет, что данный узел содержит действительную string UTF-8 .
 
   **Форма вызова [`mpack_node_check_utf8`](../../docs/core_catalog/bindings/document.lm2#L6026):**
 
   ```lm2
-  document\binary\mpack\mpack_node_check_utf8(input_node)
+  document.binary\mpack\mpack_node_check_utf8(input_node)
   ```
 
   <details>
@@ -2120,14 +2120,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_check_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L6032)
+- [`document.binary\mpack_node_check_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L6032)
 
   Проверяет, что данный узел содержит действительную string UTF-8  без byte NUL.
 
   **Форма вызова [`mpack_node_check_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L6032):**
 
   ```lm2
-  document\binary\mpack\mpack_node_check_utf8_cstr(input_node)
+  document.binary\mpack\mpack_node_check_utf8_cstr(input_node)
   ```
 
   <details>
@@ -2158,12 +2158,12 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_child`](../../docs/core_catalog/bindings/document.lm2#L3334)
+- [`document.binary\mpack_node_child`](../../docs/core_catalog/bindings/document.lm2#L3334)
 
   **Форма вызова [`mpack_node_child`](../../docs/core_catalog/bindings/document.lm2#L3334):**
 
   ```lm2
-  document\binary\mpack\mpack_node_child(input_node input_child)
+  document.binary\mpack\mpack_node_child(input_node input_child)
   ```
 
   **Реализация в заголовке:** [mpack-node.h:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-284) · [LMX adapter: document.lm2:3327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3327)
@@ -2176,14 +2176,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_copy_cstr`](../../docs/core_catalog/bindings/document.lm2#L3313)
+- [`document.binary\mpack_node_copy_cstr`](../../docs/core_catalog/bindings/document.lm2#L3313)
 
   Проверяет, что данный узел содержит string без byte NUL, копирует string в заданный buffer и добавляет нулевой признак завершения.
 
   **Форма вызова [`mpack_node_copy_cstr`](../../docs/core_catalog/bindings/document.lm2#L3313):**
 
   ```lm2
-  document\binary\mpack\mpack_node_copy_cstr(input_node input_buffer input_size)
+  document.binary\mpack\mpack_node_copy_cstr(input_node input_buffer input_size)
   ```
 
   <details>
@@ -2205,7 +2205,7 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_copy_data`](../../docs/core_catalog/bindings/document.lm2#L3289)
+- [`document.binary\mpack_node_copy_data`](../../docs/core_catalog/bindings/document.lm2#L3289)
 
   Копирует byte, содержащиеся в этом узле, в заданный buffer, возвращая количество byte в узле.
 
@@ -2214,7 +2214,7 @@
   **Форма вызова [`mpack_node_copy_data`](../../docs/core_catalog/bindings/document.lm2#L3289):**
 
   ```lm2
-  document\binary\mpack\mpack_node_copy_data(input_node input_buffer input_bufsize)
+  document.binary\mpack\mpack_node_copy_data(input_node input_buffer input_bufsize)
   ```
 
   <details>
@@ -2234,7 +2234,7 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_copy_utf8`](../../docs/core_catalog/bindings/document.lm2#L3299)
+- [`document.binary\mpack_node_copy_utf8`](../../docs/core_catalog/bindings/document.lm2#L3299)
 
   Проверяет, что данный узел содержит действительную string UTF-8 , и копирует string в заданный buffer, возвращая количество byte в string.
 
@@ -2243,7 +2243,7 @@
   **Форма вызова [`mpack_node_copy_utf8`](../../docs/core_catalog/bindings/document.lm2#L3299):**
 
   ```lm2
-  document\binary\mpack\mpack_node_copy_utf8(input_node input_buffer input_bufsize)
+  document.binary\mpack\mpack_node_copy_utf8(input_node input_buffer input_bufsize)
   ```
 
   <details>
@@ -2263,14 +2263,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_copy_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L3322)
+- [`document.binary\mpack_node_copy_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L3322)
 
   Проверяет, что данный узел содержит действительную string UTF-8  без byte NUL, копирует string в заданный buffer и добавляет нулевой признак завершения.
 
   **Форма вызова [`mpack_node_copy_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L3322):**
 
   ```lm2
-  document\binary\mpack\mpack_node_copy_utf8_cstr(input_node input_buffer input_size)
+  document.binary\mpack\mpack_node_copy_utf8_cstr(input_node input_buffer input_size)
   ```
 
   <details>
@@ -2292,7 +2292,7 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L3375)
+- [`document.binary\mpack_node_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L3375)
 
   Выделяет новую string с нулевым завершением с помощью MPACK_MALLOC() со string, содержащейся в этом узле.
 
@@ -2301,7 +2301,7 @@
   **Форма вызова [`mpack_node_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L3375):**
 
   ```lm2
-  document\binary\mpack\mpack_node_cstr_alloc(input_node input_maxsize)
+  document.binary\mpack\mpack_node_cstr_alloc(input_node input_maxsize)
   ```
 
   <details>
@@ -2323,14 +2323,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_data`](../../docs/core_catalog/bindings/document.lm2#L5735)
+- [`document.binary\mpack_node_data`](../../docs/core_catalog/bindings/document.lm2#L5735)
 
   Возвращает pointer на данные, содержащиеся в этом узле.
 
   **Форма вызова [`mpack_node_data`](../../docs/core_catalog/bindings/document.lm2#L5735):**
 
   ```lm2
-  document\binary\mpack\mpack_node_data(input_node)
+  document.binary\mpack\mpack_node_data(input_node)
   ```
 
   <details>
@@ -2359,7 +2359,7 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_data_alloc`](../../docs/core_catalog/bindings/document.lm2#L3383)
+- [`document.binary\mpack_node_data_alloc`](../../docs/core_catalog/bindings/document.lm2#L3383)
 
   Выделяет новый фрагмент данных с помощью MPACK_MALLOC() с byte, содержащимися в этом узле.
 
@@ -2368,7 +2368,7 @@
   **Форма вызова [`mpack_node_data_alloc`](../../docs/core_catalog/bindings/document.lm2#L3383):**
 
   ```lm2
-  document\binary\mpack\mpack_node_data_alloc(input_node input_maxsize)
+  document.binary\mpack\mpack_node_data_alloc(input_node input_maxsize)
   ```
 
   <details>
@@ -2390,14 +2390,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_data_len`](../../docs/core_catalog/bindings/document.lm2#L5967)
+- [`document.binary\mpack_node_data_len`](../../docs/core_catalog/bindings/document.lm2#L5967)
 
   Возвращает длину заданного узла str, bin или ext.
 
   **Форма вызова [`mpack_node_data_len`](../../docs/core_catalog/bindings/document.lm2#L5967):**
 
   ```lm2
-  document\binary\mpack\mpack_node_data_len(input_node)
+  document.binary\mpack\mpack_node_data_len(input_node)
   ```
 
   <details>
@@ -2419,7 +2419,7 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_enum`](../../docs/core_catalog/bindings/document.lm2#L3133)
+- [`document.binary\mpack_node_enum`](../../docs/core_catalog/bindings/document.lm2#L3133)
 
   Ищет в заданном array string string, соответствующую данному узлу, и возвращает ее index.
 
@@ -2437,7 +2437,7 @@
   **Форма вызова [`mpack_node_enum`](../../docs/core_catalog/bindings/document.lm2#L3133):**
 
   ```lm2
-  document\binary\mpack\mpack_node_enum(input_node input_strings input_count)
+  document.binary\mpack\mpack_node_enum(input_node input_strings input_count)
   ```
 
   <details>
@@ -2461,7 +2461,7 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_enum_optional`](../../docs/core_catalog/bindings/document.lm2#L3143)
+- [`document.binary\mpack_node_enum_optional`](../../docs/core_catalog/bindings/document.lm2#L3143)
 
   Ищет в заданном array string string, соответствующую данному узлу, возвращая его index или `count`, если ни одна string не соответствует.
 
@@ -2479,7 +2479,7 @@
   **Форма вызова [`mpack_node_enum_optional`](../../docs/core_catalog/bindings/document.lm2#L3143):**
 
   ```lm2
-  document\binary\mpack\mpack_node_enum_optional(input_node input_strings input_count)
+  document.binary\mpack\mpack_node_enum_optional(input_node input_strings input_count)
   ```
 
   <details>
@@ -2503,14 +2503,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_error`](../../docs/core_catalog/bindings/document.lm2#L5853)
+- [`document.binary\mpack_node_error`](../../docs/core_catalog/bindings/document.lm2#L5853)
 
   Возвращает состояние ошибки дерева узла.
 
   **Форма вызова [`mpack_node_error`](../../docs/core_catalog/bindings/document.lm2#L5853):**
 
   ```lm2
-  document\binary\mpack\mpack_node_error(input_node)
+  document.binary\mpack\mpack_node_error(input_node)
   ```
 
   **Реализация в заголовке:** [mpack-node.h:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-619) · [LMX adapter: document.lm2:5847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5847)
@@ -2523,14 +2523,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_exttype`](../../docs/core_catalog/bindings/document.lm2#L5836)
+- [`document.binary\mpack_node_exttype`](../../docs/core_catalog/bindings/document.lm2#L5836)
 
   Возвращает type расширения данного узла ext.
 
   **Форма вызова [`mpack_node_exttype`](../../docs/core_catalog/bindings/document.lm2#L5836):**
 
   ```lm2
-  document\binary\mpack\mpack_node_exttype(input_node)
+  document.binary\mpack\mpack_node_exttype(input_node)
   ```
 
   <details>
@@ -2552,14 +2552,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_false`](../../docs/core_catalog/bindings/document.lm2#L6038)
+- [`document.binary\mpack_node_false`](../../docs/core_catalog/bindings/document.lm2#L6038)
 
   Проверяет, имеет ли данный узел type bool со значением false, в противном случае вызывает mpack_error_type.
 
   **Форма вызова [`mpack_node_false`](../../docs/core_catalog/bindings/document.lm2#L6038):**
 
   ```lm2
-  document\binary\mpack\mpack_node_false(input_node)
+  document.binary\mpack\mpack_node_false(input_node)
   ```
 
   **Реализация C:** [mpack-node.c:1986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1986)
@@ -2572,14 +2572,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_flag_error`](../../docs/core_catalog/bindings/document.lm2#L3232)
+- [`document.binary\mpack_node_flag_error`](../../docs/core_catalog/bindings/document.lm2#L3232)
 
   Помещает дерево узла в заданное состояние ошибки, вызывая callback ошибки, если он установлен.
 
   **Форма вызова [`mpack_node_flag_error`](../../docs/core_catalog/bindings/document.lm2#L3232):**
 
   ```lm2
-  document\binary\mpack\mpack_node_flag_error(input_node input_error)
+  document.binary\mpack\mpack_node_flag_error(input_node input_error)
   ```
 
   <details>
@@ -2603,14 +2603,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_is_missing`](../../docs/core_catalog/bindings/document.lm2#L5900)
+- [`document.binary\mpack_node_is_missing`](../../docs/core_catalog/bindings/document.lm2#L5900)
 
   Возвращает true, если данный handle узла указывает на отсутствующий узел; ложь в противном случае.
 
   **Форма вызова [`mpack_node_is_missing`](../../docs/core_catalog/bindings/document.lm2#L5900):**
 
   ```lm2
-  document\binary\mpack\mpack_node_is_missing(input_node)
+  document.binary\mpack\mpack_node_is_missing(input_node)
   ```
 
   <details>
@@ -2630,14 +2630,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_is_nil`](../../docs/core_catalog/bindings/document.lm2#L5906)
+- [`document.binary\mpack_node_is_nil`](../../docs/core_catalog/bindings/document.lm2#L5906)
 
   Возвращает true, если данный узел является нулевым узлом; ложь в противном случае.
 
   **Форма вызова [`mpack_node_is_nil`](../../docs/core_catalog/bindings/document.lm2#L5906):**
 
   ```lm2
-  document\binary\mpack\mpack_node_is_nil(input_node)
+  document.binary\mpack\mpack_node_is_nil(input_node)
   ```
 
   <details>
@@ -2657,14 +2657,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_map_contains_cstr`](../../docs/core_catalog/bindings/document.lm2#L3117)
+- [`document.binary\mpack_node_map_contains_cstr`](../../docs/core_catalog/bindings/document.lm2#L3117)
 
   Возвращает true, если данная карта узлов содержит ровно одну запись с заданным строковым ключом, завершающимся нулем.
 
   **Форма вызова [`mpack_node_map_contains_cstr`](../../docs/core_catalog/bindings/document.lm2#L3117):**
 
   ```lm2
-  document\binary\mpack\mpack_node_map_contains_cstr(input_node input_cstr)
+  document.binary\mpack\mpack_node_map_contains_cstr(input_node input_cstr)
   ```
 
   <details>
@@ -2686,14 +2686,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_map_contains_str`](../../docs/core_catalog/bindings/document.lm2#L3184)
+- [`document.binary\mpack_node_map_contains_str`](../../docs/core_catalog/bindings/document.lm2#L3184)
 
   Возвращает true, если данная карта узла содержит ровно одну запись с заданным строковым ключом.
 
   **Форма вызова [`mpack_node_map_contains_str`](../../docs/core_catalog/bindings/document.lm2#L3184):**
 
   ```lm2
-  document\binary\mpack\mpack_node_map_contains_str(input_node input_str input_length)
+  document.binary\mpack\mpack_node_map_contains_str(input_node input_str input_length)
   ```
 
   <details>
@@ -2715,14 +2715,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_map_count`](../../docs/core_catalog/bindings/document.lm2#L5930)
+- [`document.binary\mpack_node_map_count`](../../docs/core_catalog/bindings/document.lm2#L5930)
 
   Возвращает количество пар ключ/значение в данном узле карты. Вызывает mpack_error_type и возвращает 0, если данный узел не является картой.
 
   **Форма вызова [`mpack_node_map_count`](../../docs/core_catalog/bindings/document.lm2#L5930):**
 
   ```lm2
-  document\binary\mpack\mpack_node_map_count(input_node)
+  document.binary\mpack\mpack_node_map_count(input_node)
   ```
 
   **Реализация C:** [mpack-node.c:2364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-2364)
@@ -2735,7 +2735,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_map_cstr`](../../docs/core_catalog/bindings/document.lm2#L3095)
+- [`document.binary\mpack_node_map_cstr`](../../docs/core_catalog/bindings/document.lm2#L3095)
 
   Возвращает узел значения в данной карте для заданного строкового ключа, завершающегося нулем.
 
@@ -2744,7 +2744,7 @@
   **Форма вызова [`mpack_node_map_cstr`](../../docs/core_catalog/bindings/document.lm2#L3095):**
 
   ```lm2
-  document\binary\mpack\mpack_node_map_cstr(input_node input_cstr)
+  document.binary\mpack\mpack_node_map_cstr(input_node input_cstr)
   ```
 
   <details>
@@ -2785,29 +2785,29 @@
               nameKey := "name\0"
               personName := "Ada\0"
               retriesKey := "retries\0"
-          writer :document\binary\mpack\mpack_writer_t
-          tree :document\binary\mpack\mpack_tree_t
+          writer :document.binary\mpack\mpack_writer_t
+          tree :document.binary\mpack\mpack_tree_t
           data :@char 0
           bytes :size_t 0
-          document\binary\mpack_writer_init_growable(@writer, @data, @bytes)
-          document\binary\mpack_start_map(@writer, 2)
-          document\binary\mpack_write_cstr(@writer, @nameKey[0])
-          document\binary\mpack_write_cstr(@writer, @personName[0])
-          document\binary\mpack_write_cstr(@writer, @retriesKey[0])
-          document\binary\mpack_write_u32(@writer, 4)
-          document\binary\mpack_finish_map(@writer)
-          Standard\assert(document\binary\mpack_writer_destroy(@writer) = MpackNative\mpack_ok())
+          document.binary\mpack_writer_init_growable(@writer, @data, @bytes)
+          document.binary\mpack_start_map(@writer, 2)
+          document.binary\mpack_write_cstr(@writer, @nameKey[0])
+          document.binary\mpack_write_cstr(@writer, @personName[0])
+          document.binary\mpack_write_cstr(@writer, @retriesKey[0])
+          document.binary\mpack_write_u32(@writer, 4)
+          document.binary\mpack_finish_map(@writer)
+          Standard\assert(document.binary\mpack_writer_destroy(@writer) = MpackNative\mpack_ok())
           Standard\assert(data != 0 && bytes > 0)
-          document\binary\mpack_tree_init_data(@tree, data, bytes)
-          document\binary\mpack_tree_parse(@tree)
-          Standard\assert(document\binary\mpack_tree_error(@tree) = MpackNative\mpack_ok())
-          document\binary\mpack\mpack_node_t:
-              root := document\binary\mpack_tree_root(@tree)
-              name := document\binary\mpack_node_map_cstr(root, @nameKey[0])
-          Standard\assert(document\binary\mpack_node_strlen(name) = 3)
-          Standard\assert(Standard\memcmp(document\binary\mpack_node_str(name), "Ada", 3) = 0)
-          Standard\assert(document\binary\mpack_node_u32(document\binary\mpack_node_map_cstr(root, @retriesKey[0])) = 4)
-          Standard\assert(document\binary\mpack_tree_destroy(@tree) = MpackNative\mpack_ok())
+          document.binary\mpack_tree_init_data(@tree, data, bytes)
+          document.binary\mpack_tree_parse(@tree)
+          Standard\assert(document.binary\mpack_tree_error(@tree) = MpackNative\mpack_ok())
+          document.binary\mpack\mpack_node_t:
+              root := document.binary\mpack_tree_root(@tree)
+              name := document.binary\mpack_node_map_cstr(root, @nameKey[0])
+          Standard\assert(document.binary\mpack_node_strlen(name) = 3)
+          Standard\assert(Standard\memcmp(document.binary\mpack_node_str(name), "Ada", 3) = 0)
+          Standard\assert(document.binary\mpack_node_u32(document.binary\mpack_node_map_cstr(root, @retriesKey[0])) = 4)
+          Standard\assert(document.binary\mpack_tree_destroy(@tree) = MpackNative\mpack_ok())
           Standard\free(data)
           Standard\puts("record: Ada, retries: 4")
           return: 0
@@ -2817,7 +2817,7 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_mpack_record.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_mpack_record.lm3&lang=ru&ref=main#line-1)
 
-- [`document\binary\mpack_node_map_cstr_optional`](../../docs/core_catalog/bindings/document.lm2#L3105)
+- [`document.binary\mpack_node_map_cstr_optional`](../../docs/core_catalog/bindings/document.lm2#L3105)
 
   Возвращает узел значения в данной карте для заданного строкового ключа, завершающегося нулем, или отсутствующий узел, если карта не содержит заданный ключ.
 
@@ -2826,7 +2826,7 @@
   **Форма вызова [`mpack_node_map_cstr_optional`](../../docs/core_catalog/bindings/document.lm2#L3105):**
 
   ```lm2
-  document\binary\mpack\mpack_node_map_cstr_optional(input_node input_cstr)
+  document.binary\mpack\mpack_node_map_cstr_optional(input_node input_cstr)
   ```
 
   <details>
@@ -2850,14 +2850,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_map_key_at`](../../docs/core_catalog/bindings/document.lm2#L3355)
+- [`document.binary\mpack_node_map_key_at`](../../docs/core_catalog/bindings/document.lm2#L3355)
 
   Возвращает ключевой узел на данной карте по заданному index.
 
   **Форма вызова [`mpack_node_map_key_at`](../../docs/core_catalog/bindings/document.lm2#L3355):**
 
   ```lm2
-  document\binary\mpack\mpack_node_map_key_at(input_node input_index)
+  document.binary\mpack\mpack_node_map_key_at(input_node input_index)
   ```
 
   <details>
@@ -2879,7 +2879,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_map_str`](../../docs/core_catalog/bindings/document.lm2#L3159)
+- [`document.binary\mpack_node_map_str`](../../docs/core_catalog/bindings/document.lm2#L3159)
 
   Возвращает узел значения в данной карте для данного строкового ключа.
 
@@ -2888,7 +2888,7 @@
   **Форма вызова [`mpack_node_map_str`](../../docs/core_catalog/bindings/document.lm2#L3159):**
 
   ```lm2
-  document\binary\mpack\mpack_node_map_str(input_node input_str input_length)
+  document.binary\mpack\mpack_node_map_str(input_node input_str input_length)
   ```
 
   <details>
@@ -2912,7 +2912,7 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_map_str_optional`](../../docs/core_catalog/bindings/document.lm2#L3170)
+- [`document.binary\mpack_node_map_str_optional`](../../docs/core_catalog/bindings/document.lm2#L3170)
 
   Возвращает узел значения в данной карте для данного строкового ключа или отсутствующий узел, если карта не содержит заданный ключ.
 
@@ -2921,7 +2921,7 @@
   **Форма вызова [`mpack_node_map_str_optional`](../../docs/core_catalog/bindings/document.lm2#L3170):**
 
   ```lm2
-  document\binary\mpack\mpack_node_map_str_optional(input_node input_str input_length)
+  document.binary\mpack\mpack_node_map_str_optional(input_node input_str input_length)
   ```
 
   <details>
@@ -2945,14 +2945,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_map_value_at`](../../docs/core_catalog/bindings/document.lm2#L3362)
+- [`document.binary\mpack_node_map_value_at`](../../docs/core_catalog/bindings/document.lm2#L3362)
 
   Возвращает узел значения на данной карте по заданному index.
 
   **Форма вызова [`mpack_node_map_value_at`](../../docs/core_catalog/bindings/document.lm2#L3362):**
 
   ```lm2
-  document\binary\mpack\mpack_node_map_value_at(input_node input_index)
+  document.binary\mpack\mpack_node_map_value_at(input_node input_index)
   ```
 
   <details>
@@ -2974,14 +2974,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_missing`](../../docs/core_catalog/bindings/document.lm2#L6044)
+- [`document.binary\mpack_node_missing`](../../docs/core_catalog/bindings/document.lm2#L6044)
 
   Проверяет, что данный узел указывает на отсутствующий узел, в противном случае вызывает @ref mpack_error_type.
 
   **Форма вызова [`mpack_node_missing`](../../docs/core_catalog/bindings/document.lm2#L6044):**
 
   ```lm2
-  document\binary\mpack\mpack_node_missing(input_node)
+  document.binary\mpack\mpack_node_missing(input_node)
   ```
 
   <details>
@@ -3001,14 +3001,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_nil`](../../docs/core_catalog/bindings/document.lm2#L6050)
+- [`document.binary\mpack_node_nil`](../../docs/core_catalog/bindings/document.lm2#L6050)
 
   Проверяет, что данный узел имеет нулевой type, в противном случае вызывает `mpack_error_type`.
 
   **Форма вызова [`mpack_node_nil`](../../docs/core_catalog/bindings/document.lm2#L6050):**
 
   ```lm2
-  document\binary\mpack\mpack_node_nil(input_node)
+  document.binary\mpack\mpack_node_nil(input_node)
   ```
 
   <details>
@@ -3028,14 +3028,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_str`](../../docs/core_catalog/bindings/document.lm2#L5741)
+- [`document.binary\mpack_node_str`](../../docs/core_catalog/bindings/document.lm2#L5741)
 
   Возвращает pointer на данные, содержащиеся в этом узле, гарантируя, что узел является string.
 
   **Форма вызова [`mpack_node_str`](../../docs/core_catalog/bindings/document.lm2#L5741):**
 
   ```lm2
-  document\binary\mpack\mpack_node_str(input_node)
+  document.binary\mpack\mpack_node_str(input_node)
   ```
 
   <details>
@@ -3063,14 +3063,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_strlen`](../../docs/core_catalog/bindings/document.lm2#L5936)
+- [`document.binary\mpack_node_strlen`](../../docs/core_catalog/bindings/document.lm2#L5936)
 
   Возвращает длину в byte данного узла string. Это не включает нулевой терминатор.
 
   **Форма вызова [`mpack_node_strlen`](../../docs/core_catalog/bindings/document.lm2#L5936):**
 
   ```lm2
-  document\binary\mpack\mpack_node_strlen(input_node)
+  document.binary\mpack\mpack_node_strlen(input_node)
   ```
 
   <details>
@@ -3092,14 +3092,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_tag`](../../docs/core_catalog/bindings/document.lm2#L5863)
+- [`document.binary\mpack_node_tag`](../../docs/core_catalog/bindings/document.lm2#L5863)
 
   Возвращает тег, описывающий данный узел, или нулевой тег, если дерево находится в состоянии ошибки.
 
   **Форма вызова [`mpack_node_tag`](../../docs/core_catalog/bindings/document.lm2#L5863):**
 
   ```lm2
-  document\binary\mpack\mpack_node_tag(input_node)
+  document.binary\mpack\mpack_node_tag(input_node)
   ```
 
   **Реализация C:** [mpack-node.c:1253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1253)
@@ -3112,14 +3112,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_timestamp`](../../docs/core_catalog/bindings/document.lm2#L5873)
+- [`document.binary\mpack_node_timestamp`](../../docs/core_catalog/bindings/document.lm2#L5873)
 
   Возвращает метку времени.
 
   **Форма вызова [`mpack_node_timestamp`](../../docs/core_catalog/bindings/document.lm2#L5873):**
 
   ```lm2
-  document\binary\mpack\mpack_node_timestamp(input_node)
+  document.binary\mpack\mpack_node_timestamp(input_node)
   ```
 
   <details>
@@ -3143,7 +3143,7 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_timestamp_nanoseconds`](../../docs/core_catalog/bindings/document.lm2#L5981)
+- [`document.binary\mpack_node_timestamp_nanoseconds`](../../docs/core_catalog/bindings/document.lm2#L5981)
 
   Возвращает дополнительные наносекунды метки времени.
 
@@ -3152,7 +3152,7 @@
   **Форма вызова [`mpack_node_timestamp_nanoseconds`](../../docs/core_catalog/bindings/document.lm2#L5981):**
 
   ```lm2
-  document\binary\mpack\mpack_node_timestamp_nanoseconds(input_node)
+  document.binary\mpack\mpack_node_timestamp_nanoseconds(input_node)
   ```
 
   <details>
@@ -3174,14 +3174,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_timestamp_seconds`](../../docs/core_catalog/bindings/document.lm2#L5826)
+- [`document.binary\mpack_node_timestamp_seconds`](../../docs/core_catalog/bindings/document.lm2#L5826)
 
   Возвращает (со знаком) секунды с момента 1970-01-01T00:00:00Z.
 
   **Форма вызова [`mpack_node_timestamp_seconds`](../../docs/core_catalog/bindings/document.lm2#L5826):**
 
   ```lm2
-  document\binary\mpack\mpack_node_timestamp_seconds(input_node)
+  document.binary\mpack\mpack_node_timestamp_seconds(input_node)
   ```
 
   <details>
@@ -3203,14 +3203,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_true`](../../docs/core_catalog/bindings/document.lm2#L6068)
+- [`document.binary\mpack_node_true`](../../docs/core_catalog/bindings/document.lm2#L6068)
 
   Проверяет, имеет ли данный узел type bool со значением true, в противном случае вызывает mpack_error_type.
 
   **Форма вызова [`mpack_node_true`](../../docs/core_catalog/bindings/document.lm2#L6068):**
 
   ```lm2
-  document\binary\mpack\mpack_node_true(input_node)
+  document.binary\mpack\mpack_node_true(input_node)
   ```
 
   **Реализация C:** [mpack-node.c:1981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1981)
@@ -3223,14 +3223,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_type`](../../docs/core_catalog/bindings/document.lm2#L5883)
+- [`document.binary\mpack_node_type`](../../docs/core_catalog/bindings/document.lm2#L5883)
 
   Возвращает type узла.
 
   **Форма вызова [`mpack_node_type`](../../docs/core_catalog/bindings/document.lm2#L5883):**
 
   ```lm2
-  document\binary\mpack\mpack_node_type(input_node)
+  document.binary\mpack\mpack_node_type(input_node)
   ```
 
   **Реализация C:** [mpack-node.c:1934](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1934)
@@ -3243,7 +3243,7 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_node_utf8_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L3391)
+- [`document.binary\mpack_node_utf8_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L3391)
 
   Выделяет новую string с нулевым завершением с помощью MPACK_MALLOC() со string UTF-8 , содержащейся в этом узле.
 
@@ -3252,7 +3252,7 @@
   **Форма вызова [`mpack_node_utf8_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L3391):**
 
   ```lm2
-  document\binary\mpack\mpack_node_utf8_cstr_alloc(input_node input_maxsize)
+  document.binary\mpack\mpack_node_utf8_cstr_alloc(input_node input_maxsize)
   ```
 
   <details>
@@ -3275,12 +3275,12 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\mpack_tag_array`](../../docs/core_catalog/bindings/document.lm2#L2913)
+- [`document.binary\mpack_tag_array`](../../docs/core_catalog/bindings/document.lm2#L2913)
 
   **Форма вызова [`mpack_tag_array`](../../docs/core_catalog/bindings/document.lm2#L2913):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_array(input_count)
+  document.binary\mpack\mpack_tag_array(input_count)
   ```
 
   <details>
@@ -3300,14 +3300,14 @@
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document\binary\mpack_tag_array_count`](../../docs/core_catalog/bindings/document.lm2#L6527)
+- [`document.binary\mpack_tag_array_count`](../../docs/core_catalog/bindings/document.lm2#L6527)
 
   Получает количество элементов в теге array.
 
   **Форма вызова [`mpack_tag_array_count`](../../docs/core_catalog/bindings/document.lm2#L6527):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_array_count(input_tag)
+  document.binary\mpack\mpack_tag_array_count(input_tag)
   ```
 
   <details>
@@ -3329,14 +3329,14 @@
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document\binary\mpack_tag_make_array`](../../docs/core_catalog/bindings/document.lm2#L6824)
+- [`document.binary\mpack_tag_make_array`](../../docs/core_catalog/bindings/document.lm2#L6824)
 
   Создает тег array.
 
   **Форма вызова [`mpack_tag_make_array`](../../docs/core_catalog/bindings/document.lm2#L6824):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_make_array(input_count)
+  document.binary\mpack\mpack_tag_make_array(input_count)
   ```
 
   **Реализация в заголовке:** [mpack-common.h:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-374) · [LMX adapter: document.lm2:6818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6818)
@@ -3349,14 +3349,14 @@
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document\binary\mpack_tag_make_map`](../../docs/core_catalog/bindings/document.lm2#L6830)
+- [`document.binary\mpack_tag_make_map`](../../docs/core_catalog/bindings/document.lm2#L6830)
 
   Создает тег карты.
 
   **Форма вызова [`mpack_tag_make_map`](../../docs/core_catalog/bindings/document.lm2#L6830):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_make_map(input_count)
+  document.binary\mpack\mpack_tag_make_map(input_count)
   ```
 
   **Реализация в заголовке:** [mpack-common.h:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-382) · [LMX adapter: document.lm2:6818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6818)
@@ -3369,12 +3369,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\mpack_tag_map`](../../docs/core_catalog/bindings/document.lm2#L2918)
+- [`document.binary\mpack_tag_map`](../../docs/core_catalog/bindings/document.lm2#L2918)
 
   **Форма вызова [`mpack_tag_map`](../../docs/core_catalog/bindings/document.lm2#L2918):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_map(input_count)
+  document.binary\mpack\mpack_tag_map(input_count)
   ```
 
   <details>
@@ -3394,14 +3394,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\mpack_tag_map_count`](../../docs/core_catalog/bindings/document.lm2#L6551)
+- [`document.binary\mpack_tag_map_count`](../../docs/core_catalog/bindings/document.lm2#L6551)
 
   Получает количество пар ключ-значение в теге карты.
 
   **Форма вызова [`mpack_tag_map_count`](../../docs/core_catalog/bindings/document.lm2#L6551):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_map_count(input_tag)
+  document.binary\mpack\mpack_tag_map_count(input_tag)
   ```
 
   <details>
@@ -3430,10 +3430,10 @@
 
 ```lm2
 HasThreeItems:
-    arrayTag :@document\binary\mpack\mpack_tag_t
+    arrayTag :@document.binary\mpack\mpack_tag_t
     return: int
     run:
-        count :uint32_t document\binary\mpack\mpack_tag_array_count(arrayTag)
+        count :uint32_t document.binary\mpack\mpack_tag_array_count(arrayTag)
         return: count = 3
 ```
 
@@ -3455,12 +3455,12 @@ HasThreeItems:
 | `length`, `buffer`, `buflen`, `next`, `size`, `result` | Индекс/число элементов контейнера либо буфер результата с длиной. next принимает позицию после прочитанной строки/значения в API TinyCBOR. |
 | `data`, `type`, `exttype`, `string`, `flags` | Строка/байты и их тип, код extension или семантический тег. Флаги и пределы выбирают представление и допустимый диапазон. |
 
-- [`document\binary\cbor_value_begin_string_iteration`](../../docs/core_catalog/bindings/document.lm2#L16194)
+- [`document.binary\cbor_value_begin_string_iteration`](../../docs/core_catalog/bindings/document.lm2#L16194)
 
   **Форма вызова [`cbor_value_begin_string_iteration`](../../docs/core_catalog/bindings/document.lm2#L16194):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_begin_string_iteration(input_value)
+  document.binary\tinycbor\cbor_value_begin_string_iteration(input_value)
   ```
 
   **Реализация в заголовке:** [cbor.h:533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-533) · [LMX adapter: document.lm2:16189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16189)
@@ -3473,14 +3473,14 @@ HasThreeItems:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\cbor_value_calculate_string_length`](../../docs/core_catalog/bindings/document.lm2#L16038)
+- [`document.binary\cbor_value_calculate_string_length`](../../docs/core_catalog/bindings/document.lm2#L16038)
 
   Вычисляет длину byte или текстовой string, на которую указывает `value`, и сохраняет ее в `len.`. Если iterator `value` не указывает на текстовую string или string byte, поведение не определено, поэтому проверка осуществляется с помощью \ref cbor_value_get_type, с помощью `cbor_value_is_text_string` или \ref. Рекомендуется cbor_value_is_byte_string.
 
   **Форма вызова [`cbor_value_calculate_string_length`](../../docs/core_catalog/bindings/document.lm2#L16038):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_calculate_string_length(input_value input_length)
+  document.binary\tinycbor\cbor_value_calculate_string_length(input_value input_length)
   ```
 
   <details>
@@ -3504,12 +3504,12 @@ HasThreeItems:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\cbor_value_copy_byte_string`](../../docs/core_catalog/bindings/document.lm2#L16103)
+- [`document.binary\cbor_value_copy_byte_string`](../../docs/core_catalog/bindings/document.lm2#L16103)
 
   **Форма вызова [`cbor_value_copy_byte_string`](../../docs/core_catalog/bindings/document.lm2#L16103):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_copy_byte_string(input_value input_buffer input_buflen input_next)
+  document.binary\tinycbor\cbor_value_copy_byte_string(input_value input_buffer input_buflen input_next)
   ```
 
   **Реализация в заголовке:** [cbor.h:499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-499) · [LMX adapter: document.lm2:16091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16091)
@@ -3522,12 +3522,12 @@ HasThreeItems:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\cbor_value_copy_text_string`](../../docs/core_catalog/bindings/document.lm2#L15892)
+- [`document.binary\cbor_value_copy_text_string`](../../docs/core_catalog/bindings/document.lm2#L15892)
 
   **Форма вызова [`cbor_value_copy_text_string`](../../docs/core_catalog/bindings/document.lm2#L15892):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_copy_text_string(input_value input_buffer input_buflen input_next)
+  document.binary\tinycbor\cbor_value_copy_text_string(input_value input_buffer input_buflen input_next)
   ```
 
   **Реализация в заголовке:** [cbor.h:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-493) · [LMX adapter: document.lm2:15880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15880)
@@ -3540,12 +3540,12 @@ HasThreeItems:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\cbor_value_dup_byte_string`](../../docs/core_catalog/bindings/document.lm2#L16012)
+- [`document.binary\cbor_value_dup_byte_string`](../../docs/core_catalog/bindings/document.lm2#L16012)
 
   **Форма вызова [`cbor_value_dup_byte_string`](../../docs/core_catalog/bindings/document.lm2#L16012):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_dup_byte_string(input_value input_buffer input_buflen input_next)
+  document.binary\tinycbor\cbor_value_dup_byte_string(input_value input_buffer input_buflen input_next)
   ```
 
   **Реализация в заголовке:** [cbor.h:512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-512) · [LMX adapter: document.lm2:16001](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16001)
@@ -3558,12 +3558,12 @@ HasThreeItems:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\cbor_value_dup_text_string`](../../docs/core_catalog/bindings/document.lm2#L15996)
+- [`document.binary\cbor_value_dup_text_string`](../../docs/core_catalog/bindings/document.lm2#L15996)
 
   **Форма вызова [`cbor_value_dup_text_string`](../../docs/core_catalog/bindings/document.lm2#L15996):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_dup_text_string(input_value input_buffer input_buflen input_next)
+  document.binary\tinycbor\cbor_value_dup_text_string(input_value input_buffer input_buflen input_next)
   ```
 
   **Реализация в заголовке:** [cbor.h:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-506) · [LMX adapter: document.lm2:15985](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15985)
@@ -3576,14 +3576,14 @@ HasThreeItems:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\cbor_value_is_byte_string`](../../docs/core_catalog/bindings/document.lm2#L16276)
+- [`document.binary\cbor_value_is_byte_string`](../../docs/core_catalog/bindings/document.lm2#L16276)
 
   Струны
 
   **Форма вызова [`cbor_value_is_byte_string`](../../docs/core_catalog/bindings/document.lm2#L16276):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_byte_string(input_value)
+  document.binary\tinycbor\cbor_value_is_byte_string(input_value)
   ```
 
   **Реализация в заголовке:** [cbor.h:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-468) · [LMX adapter: document.lm2:16258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
@@ -3596,12 +3596,12 @@ HasThreeItems:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\cbor_value_is_text_string`](../../docs/core_catalog/bindings/document.lm2#L16336)
+- [`document.binary\cbor_value_is_text_string`](../../docs/core_catalog/bindings/document.lm2#L16336)
 
   **Форма вызова [`cbor_value_is_text_string`](../../docs/core_catalog/bindings/document.lm2#L16336):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_text_string(input_value)
+  document.binary\tinycbor\cbor_value_is_text_string(input_value)
   ```
 
   **Реализация в заголовке:** [cbor.h:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-470) · [LMX adapter: document.lm2:16258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
@@ -3614,12 +3614,12 @@ HasThreeItems:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\cbor_value_string_iteration_at_end`](../../docs/core_catalog/bindings/document.lm2#L16356)
+- [`document.binary\cbor_value_string_iteration_at_end`](../../docs/core_catalog/bindings/document.lm2#L16356)
 
   **Форма вызова [`cbor_value_string_iteration_at_end`](../../docs/core_catalog/bindings/document.lm2#L16356):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_string_iteration_at_end(input_value)
+  document.binary\tinycbor\cbor_value_string_iteration_at_end(input_value)
   ```
 
   **Реализация в заголовке:** [cbor.h:526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-526) · [LMX adapter: document.lm2:16258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
@@ -3632,14 +3632,14 @@ HasThreeItems:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\cbor_value_text_string_equals`](../../docs/core_catalog/bindings/document.lm2#L15819)
+- [`document.binary\cbor_value_text_string_equals`](../../docs/core_catalog/bindings/document.lm2#L15819)
 
   Сравнивает запись `value` со string `string` и сохраняет результат в `result.`. Если значение отличается от `string` `result` , будет содержать `false.`.
 
   **Форма вызова [`cbor_value_text_string_equals`](../../docs/core_catalog/bindings/document.lm2#L15819):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_text_string_equals(input_value input_string input_result)
+  document.binary\tinycbor\cbor_value_text_string_equals(input_value input_string input_result)
   ```
 
   <details>
@@ -3665,14 +3665,14 @@ HasThreeItems:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\cbor_value_to_pretty_stream`](../../docs/core_catalog/bindings/document.lm2#L15396)
+- [`document.binary\cbor_value_to_pretty_stream`](../../docs/core_catalog/bindings/document.lm2#L15396)
 
   Преобразует текущий type CBOR, на который указывает `value`, в его текстовое представление и записывает его в stream, вызывая `streamFunction.`. В случае возникновения ошибки эта function возвращает error code, аналогичный CborParsing.
 
   **Форма вызова [`cbor_value_to_pretty_stream`](../../docs/core_catalog/bindings/document.lm2#L15396):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_to_pretty_stream(input_streamFunction input_token input_value input_flags)
+  document.binary\tinycbor\cbor_value_to_pretty_stream(input_streamFunction input_token input_value input_flags)
   ```
 
   <details>
@@ -3699,12 +3699,12 @@ HasThreeItems:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\cmp_object_as_bin`](../../docs/core_catalog/bindings/document.lm2#L2236)
+- [`document.binary\cmp_object_as_bin`](../../docs/core_catalog/bindings/document.lm2#L2236)
 
   **Форма вызова [`cmp_object_as_bin`](../../docs/core_catalog/bindings/document.lm2#L2236):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_bin(input_obj input_size)
+  document.binary\cmp\cmp_object_as_bin(input_obj input_size)
   ```
 
   **Реализация C:** [cmp.c:3455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3455)
@@ -3717,12 +3717,12 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_object_as_ext`](../../docs/core_catalog/bindings/document.lm2#L2181)
+- [`document.binary\cmp_object_as_ext`](../../docs/core_catalog/bindings/document.lm2#L2181)
 
   **Форма вызова [`cmp_object_as_ext`](../../docs/core_catalog/bindings/document.lm2#L2181):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_ext(input_obj input_type input_size)
+  document.binary\cmp\cmp_object_as_ext(input_obj input_type input_size)
   ```
 
   **Реализация C:** [cmp.c:3491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3491)
@@ -3735,12 +3735,12 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_object_as_str`](../../docs/core_catalog/bindings/document.lm2#L2248)
+- [`document.binary\cmp_object_as_str`](../../docs/core_catalog/bindings/document.lm2#L2248)
 
   **Форма вызова [`cmp_object_as_str`](../../docs/core_catalog/bindings/document.lm2#L2248):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_str(input_obj input_size)
+  document.binary\cmp\cmp_object_as_str(input_obj input_size)
   ```
 
   **Реализация C:** [cmp.c:3442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3442)
@@ -3753,12 +3753,12 @@ HasThreeItems:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\cmp_object_is_bin`](../../docs/core_catalog/bindings/document.lm2#L2363)
+- [`document.binary\cmp_object_is_bin`](../../docs/core_catalog/bindings/document.lm2#L2363)
 
   **Форма вызова [`cmp_object_is_bin`](../../docs/core_catalog/bindings/document.lm2#L2363):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_bin(input_obj)
+  document.binary\cmp\cmp_object_is_bin(input_obj)
   ```
 
   **Реализация C:** [cmp.c:3174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3174)
@@ -3771,12 +3771,12 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_object_is_ext`](../../docs/core_catalog/bindings/document.lm2#L2383)
+- [`document.binary\cmp_object_is_ext`](../../docs/core_catalog/bindings/document.lm2#L2383)
 
   **Форма вызова [`cmp_object_is_ext`](../../docs/core_catalog/bindings/document.lm2#L2383):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_ext(input_obj)
+  document.binary\cmp\cmp_object_is_ext(input_obj)
   ```
 
   **Реализация C:** [cmp.c:3207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3207)
@@ -3789,12 +3789,12 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_object_is_str`](../../docs/core_catalog/bindings/document.lm2#L2429)
+- [`document.binary\cmp_object_is_str`](../../docs/core_catalog/bindings/document.lm2#L2429)
 
   **Форма вызова [`cmp_object_is_str`](../../docs/core_catalog/bindings/document.lm2#L2429):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_str(input_obj)
+  document.binary\cmp\cmp_object_is_str(input_obj)
   ```
 
   **Реализация C:** [cmp.c:3162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3162)
@@ -3807,12 +3807,12 @@ HasThreeItems:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\cmp_object_to_bin`](../../docs/core_catalog/bindings/document.lm2#L1265)
+- [`document.binary\cmp_object_to_bin`](../../docs/core_catalog/bindings/document.lm2#L1265)
 
   **Форма вызова [`cmp_object_to_bin`](../../docs/core_catalog/bindings/document.lm2#L1265):**
 
   ```lm2
-  document\binary\cmp\cmp_object_to_bin(input_ctx input_obj input_data input_buf_size)
+  document.binary\cmp\cmp_object_to_bin(input_ctx input_obj input_data input_buf_size)
   ```
 
   **Реализация C:** [cmp.c:3536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3536)
@@ -3825,12 +3825,12 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_object_to_str`](../../docs/core_catalog/bindings/document.lm2#L1282)
+- [`document.binary\cmp_object_to_str`](../../docs/core_catalog/bindings/document.lm2#L1282)
 
   **Форма вызова [`cmp_object_to_str`](../../docs/core_catalog/bindings/document.lm2#L1282):**
 
   ```lm2
-  document\binary\cmp\cmp_object_to_str(input_ctx input_obj input_data input_buf_size)
+  document.binary\cmp\cmp_object_to_str(input_ctx input_obj input_data input_buf_size)
   ```
 
   **Реализация C:** [cmp.c:3509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3509)
@@ -3843,12 +3843,12 @@ HasThreeItems:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\mpack_tag_bin`](../../docs/core_catalog/bindings/document.lm2#L2927)
+- [`document.binary\mpack_tag_bin`](../../docs/core_catalog/bindings/document.lm2#L2927)
 
   **Форма вызова [`mpack_tag_bin`](../../docs/core_catalog/bindings/document.lm2#L2927):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_bin(input_length)
+  document.binary\mpack\mpack_tag_bin(input_length)
   ```
 
   <details>
@@ -3868,14 +3868,14 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_tag_bin_length`](../../docs/core_catalog/bindings/document.lm2#L6533)
+- [`document.binary\mpack_tag_bin_length`](../../docs/core_catalog/bindings/document.lm2#L6533)
 
   Получает длину в byte тега type bin.
 
   **Форма вызова [`mpack_tag_bin_length`](../../docs/core_catalog/bindings/document.lm2#L6533):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_bin_length(input_tag)
+  document.binary\mpack\mpack_tag_bin_length(input_tag)
   ```
 
   <details>
@@ -3897,14 +3897,14 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_tag_bytes`](../../docs/core_catalog/bindings/document.lm2#L6539)
+- [`document.binary\mpack_tag_bytes`](../../docs/core_catalog/bindings/document.lm2#L6539)
 
   Получает длину в byte тега type str, bin или ext.
 
   **Форма вызова [`mpack_tag_bytes`](../../docs/core_catalog/bindings/document.lm2#L6539):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_bytes(input_tag)
+  document.binary\mpack\mpack_tag_bytes(input_tag)
   ```
 
   <a id="worked-capi_11dc1d7811d71460"></a>
@@ -3913,7 +3913,7 @@ HasThreeItems:
   Сравним результат `mpack_tag_bytes` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :uint32_t document\binary\mpack\mpack_tag_bytes(tag)
+  measured :uint32_t document.binary\mpack\mpack_tag_bytes(tag)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -3940,12 +3940,12 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_tag_ext`](../../docs/core_catalog/bindings/document.lm2#L3068)
+- [`document.binary\mpack_tag_ext`](../../docs/core_catalog/bindings/document.lm2#L3068)
 
   **Форма вызова [`mpack_tag_ext`](../../docs/core_catalog/bindings/document.lm2#L3068):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_ext(input_exttype input_length)
+  document.binary\mpack\mpack_tag_ext(input_exttype input_length)
   ```
 
   <details>
@@ -3965,14 +3965,14 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_tag_ext_exttype`](../../docs/core_catalog/bindings/document.lm2#L6497)
+- [`document.binary\mpack_tag_ext_exttype`](../../docs/core_catalog/bindings/document.lm2#L6497)
 
   Получает type расширения (exttype) тега ext-type.
 
   **Форма вызова [`mpack_tag_ext_exttype`](../../docs/core_catalog/bindings/document.lm2#L6497):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_ext_exttype(input_tag)
+  document.binary\mpack\mpack_tag_ext_exttype(input_tag)
   ```
 
   <details>
@@ -3996,14 +3996,14 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_tag_ext_length`](../../docs/core_catalog/bindings/document.lm2#L6545)
+- [`document.binary\mpack_tag_ext_length`](../../docs/core_catalog/bindings/document.lm2#L6545)
 
   Получает длину в byte тега type ext.
 
   **Форма вызова [`mpack_tag_ext_length`](../../docs/core_catalog/bindings/document.lm2#L6545):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_ext_length(input_tag)
+  document.binary\mpack\mpack_tag_ext_length(input_tag)
   ```
 
   <details>
@@ -4027,14 +4027,14 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_tag_make_bin`](../../docs/core_catalog/bindings/document.lm2#L6840)
+- [`document.binary\mpack_tag_make_bin`](../../docs/core_catalog/bindings/document.lm2#L6840)
 
   Генерирует тег bin.
 
   **Форма вызова [`mpack_tag_make_bin`](../../docs/core_catalog/bindings/document.lm2#L6840):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_make_bin(input_length)
+  document.binary\mpack\mpack_tag_make_bin(input_length)
   ```
 
   **Реализация в заголовке:** [mpack-common.h:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-398) · [LMX adapter: document.lm2:6834](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6834)
@@ -4047,14 +4047,14 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_tag_make_ext`](../../docs/core_catalog/bindings/document.lm2#L3081)
+- [`document.binary\mpack_tag_make_ext`](../../docs/core_catalog/bindings/document.lm2#L3081)
 
   Создает тег ext.
 
   **Форма вызова [`mpack_tag_make_ext`](../../docs/core_catalog/bindings/document.lm2#L3081):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_make_ext(input_exttype input_length)
+  document.binary\mpack\mpack_tag_make_ext(input_exttype input_length)
   ```
 
   <details>
@@ -4074,14 +4074,14 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_tag_make_str`](../../docs/core_catalog/bindings/document.lm2#L6846)
+- [`document.binary\mpack_tag_make_str`](../../docs/core_catalog/bindings/document.lm2#L6846)
 
   Создает тег str.
 
   **Форма вызова [`mpack_tag_make_str`](../../docs/core_catalog/bindings/document.lm2#L6846):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_make_str(input_length)
+  document.binary\mpack\mpack_tag_make_str(input_length)
   ```
 
   **Реализация в заголовке:** [mpack-common.h:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-390) · [LMX adapter: document.lm2:6834](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6834)
@@ -4094,12 +4094,12 @@ HasThreeItems:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\mpack_tag_str`](../../docs/core_catalog/bindings/document.lm2#L2932)
+- [`document.binary\mpack_tag_str`](../../docs/core_catalog/bindings/document.lm2#L2932)
 
   **Форма вызова [`mpack_tag_str`](../../docs/core_catalog/bindings/document.lm2#L2932):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_str(input_length)
+  document.binary\mpack\mpack_tag_str(input_length)
   ```
 
   <details>
@@ -4119,14 +4119,14 @@ HasThreeItems:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\mpack_tag_str_length`](../../docs/core_catalog/bindings/document.lm2#L6557)
+- [`document.binary\mpack_tag_str_length`](../../docs/core_catalog/bindings/document.lm2#L6557)
 
   Получает длину в byte тега type str.
 
   **Форма вызова [`mpack_tag_str_length`](../../docs/core_catalog/bindings/document.lm2#L6557):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_str_length(input_tag)
+  document.binary\mpack\mpack_tag_str_length(input_tag)
   ```
 
   <details>
@@ -4148,14 +4148,14 @@ HasThreeItems:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\mpack_type_to_string`](../../docs/core_catalog/bindings/document.lm2#L6104)
+- [`document.binary\mpack_type_to_string`](../../docs/core_catalog/bindings/document.lm2#L6104)
 
   Преобразует type MPack в string. Эта function возвращает пустую string, если MPACK_DEBUG не установлен.
 
   **Форма вызова [`mpack_type_to_string`](../../docs/core_catalog/bindings/document.lm2#L6104):**
 
   ```lm2
-  document\binary\mpack\mpack_type_to_string(input_type)
+  document.binary\mpack\mpack_type_to_string(input_type)
   ```
 
   **Реализация C:** [mpack-common.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=ru#line-52)
@@ -4177,7 +4177,7 @@ HasThreeItems:
 | `buffer`, `buffer_size`, `out` | Индекс/число элементов контейнера либо буфер результата с длиной. next принимает позицию после прочитанной строки/значения в API TinyCBOR. |
 | `data`, `uValue`, `prefix`, `prefix_size`, `limit`, `flags` | Строка/байты и их тип, код extension или семантический тег. Флаги и пределы выбирают представление и допустимый диапазон. |
 
-- [`document\binary\UsefulBuf_IsEmpty`](../../docs/core_catalog/bindings/document.lm2#L8738)
+- [`document.binary\UsefulBuf_IsEmpty`](../../docs/core_catalog/bindings/document.lm2#L8738)
 
   Проверьте, пуст ли `UsefulBuf` или нет.
 
@@ -4190,7 +4190,7 @@ HasThreeItems:
   **Форма вызова [`UsefulBuf_IsEmpty`](../../docs/core_catalog/bindings/document.lm2#L8738):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_IsEmpty(input_UB)
+  document.binary\qcbor\UsefulBuf_IsEmpty(input_UB)
   ```
 
   <details>
@@ -4210,7 +4210,7 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\UsefulBuf_IsEmptyC`](../../docs/core_catalog/bindings/document.lm2#L8709)
+- [`document.binary\UsefulBuf_IsEmptyC`](../../docs/core_catalog/bindings/document.lm2#L8709)
 
   Проверьте, пуст ли `UsefulBufC` или нет.
 
@@ -4219,7 +4219,7 @@ HasThreeItems:
   **Форма вызова [`UsefulBuf_IsEmptyC`](../../docs/core_catalog/bindings/document.lm2#L8709):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_IsEmptyC(input_UB)
+  document.binary\qcbor\UsefulBuf_IsEmptyC(input_UB)
   ```
 
   **Реализация в заголовке:** [UsefulBuf.h:1800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-1800) · [LMX adapter: document.lm2:8702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8702)
@@ -4232,7 +4232,7 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\UsefulBuf_IsNULL`](../../docs/core_catalog/bindings/document.lm2#L8745)
+- [`document.binary\UsefulBuf_IsNULL`](../../docs/core_catalog/bindings/document.lm2#L8745)
 
   Проверьте, является ли `UsefulBuf` `NULLUsefulBuf` или нет.
 
@@ -4241,7 +4241,7 @@ HasThreeItems:
   **Форма вызова [`UsefulBuf_IsNULL`](../../docs/core_catalog/bindings/document.lm2#L8745):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_IsNULL(input_UB)
+  document.binary\qcbor\UsefulBuf_IsNULL(input_UB)
   ```
 
   **Реализация в заголовке:** [UsefulBuf.h:1782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-1782) · [LMX adapter: document.lm2:8728](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8728)
@@ -4254,7 +4254,7 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\UsefulBuf_IsNULLC`](../../docs/core_catalog/bindings/document.lm2#L8716)
+- [`document.binary\UsefulBuf_IsNULLC`](../../docs/core_catalog/bindings/document.lm2#L8716)
 
   Проверьте, является ли `UsefulBufC` `NULLUsefulBufC` или нет.
 
@@ -4263,7 +4263,7 @@ HasThreeItems:
   **Форма вызова [`UsefulBuf_IsNULLC`](../../docs/core_catalog/bindings/document.lm2#L8716):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_IsNULLC(input_UB)
+  document.binary\qcbor\UsefulBuf_IsNULLC(input_UB)
   ```
 
   **Реализация в заголовке:** [UsefulBuf.h:1788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-1788) · [LMX adapter: document.lm2:8702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8702)
@@ -4276,7 +4276,7 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\UsefulBuf_IsNULLOrEmpty`](../../docs/core_catalog/bindings/document.lm2#L8752)
+- [`document.binary\UsefulBuf_IsNULLOrEmpty`](../../docs/core_catalog/bindings/document.lm2#L8752)
 
   Проверьте, является ли `UsefulBuf` `NULLUsefulBuf` или пустым.
 
@@ -4285,7 +4285,7 @@ HasThreeItems:
   **Форма вызова [`UsefulBuf_IsNULLOrEmpty`](../../docs/core_catalog/bindings/document.lm2#L8752):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_IsNULLOrEmpty(input_UB)
+  document.binary\qcbor\UsefulBuf_IsNULLOrEmpty(input_UB)
   ```
 
   **Реализация в заголовке:** [UsefulBuf.h:1806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-1806) · [LMX adapter: document.lm2:8728](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8728)
@@ -4298,7 +4298,7 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\UsefulBuf_IsNULLOrEmptyC`](../../docs/core_catalog/bindings/document.lm2#L8723)
+- [`document.binary\UsefulBuf_IsNULLOrEmptyC`](../../docs/core_catalog/bindings/document.lm2#L8723)
 
   Проверьте, является ли `UsefulBufC` `NULLUsefulBufC` или пустым.
 
@@ -4307,7 +4307,7 @@ HasThreeItems:
   **Форма вызова [`UsefulBuf_IsNULLOrEmptyC`](../../docs/core_catalog/bindings/document.lm2#L8723):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_IsNULLOrEmptyC(input_UB)
+  document.binary\qcbor\UsefulBuf_IsNULLOrEmptyC(input_UB)
   ```
 
   **Реализация в заголовке:** [UsefulBuf.h:1812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-1812) · [LMX adapter: document.lm2:8702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8702)
@@ -4320,7 +4320,7 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\UsefulBuf_IsValue`](../../docs/core_catalog/bindings/document.lm2#L8993)
+- [`document.binary\UsefulBuf_IsValue`](../../docs/core_catalog/bindings/document.lm2#L8993)
 
   Найдите первый byte, который не является конкретным значением byte.
 
@@ -4329,7 +4329,7 @@ HasThreeItems:
   **Форма вызова [`UsefulBuf_IsValue`](../../docs/core_catalog/bindings/document.lm2#L8993):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_IsValue(input_UB input_uValue)
+  document.binary\qcbor\UsefulBuf_IsValue(input_UB input_uValue)
   ```
 
   <details>
@@ -4357,7 +4357,7 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\UsefulOutBuf_IsBufferNULL`](../../docs/core_catalog/bindings/document.lm2#L14392)
+- [`document.binary\UsefulOutBuf_IsBufferNULL`](../../docs/core_catalog/bindings/document.lm2#L14392)
 
   Возвращает 1, если buffer, переданный в UsefulOutBuf_Init(), был `NULL.`.
 
@@ -4368,7 +4368,7 @@ HasThreeItems:
   **Форма вызова [`UsefulOutBuf_IsBufferNULL`](../../docs/core_catalog/bindings/document.lm2#L14392):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_IsBufferNULL(input_pUOutBuf)
+  document.binary\qcbor\UsefulOutBuf_IsBufferNULL(input_pUOutBuf)
   ```
 
   **Реализация в заголовке:** [UsefulBuf.h:2260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-2260) · [LMX adapter: document.lm2:14366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-14366)
@@ -4381,12 +4381,12 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cbor_value_at_end`](../../docs/core_catalog/bindings/document.lm2#L16240)
+- [`document.binary\cbor_value_at_end`](../../docs/core_catalog/bindings/document.lm2#L16240)
 
   **Форма вызова [`cbor_value_at_end`](../../docs/core_catalog/bindings/document.lm2#L16240):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_at_end(input_it)
+  document.binary\tinycbor\cbor_value_at_end(input_it)
   ```
 
   **Реализация в заголовке:** [cbor.h:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-360) · [LMX adapter: document.lm2:16235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16235)
@@ -4399,12 +4399,12 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cbor_value_is_length_known`](../../docs/core_catalog/bindings/document.lm2#L16303)
+- [`document.binary\cbor_value_is_length_known`](../../docs/core_catalog/bindings/document.lm2#L16303)
 
   **Форма вызова [`cbor_value_is_length_known`](../../docs/core_catalog/bindings/document.lm2#L16303):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_length_known(input_value)
+  document.binary\tinycbor\cbor_value_is_length_known(input_value)
   ```
 
   **Реализация в заголовке:** [cbor.h:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-453) · [LMX adapter: document.lm2:16258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
@@ -4417,14 +4417,14 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cbor_value_is_null`](../../docs/core_catalog/bindings/document.lm2#L16319)
+- [`document.binary\cbor_value_is_null`](../../docs/core_catalog/bindings/document.lm2#L16319)
 
   Нулевой и неопределенный type
 
   **Форма вызова [`cbor_value_is_null`](../../docs/core_catalog/bindings/document.lm2#L16319):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_null(input_value)
+  document.binary\tinycbor\cbor_value_is_null(input_value)
   ```
 
   **Реализация в заголовке:** [cbor.h:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-385) · [LMX adapter: document.lm2:16258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
@@ -4437,14 +4437,14 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cbor_value_is_simple_type`](../../docs/core_catalog/bindings/document.lm2#L16325)
+- [`document.binary\cbor_value_is_simple_type`](../../docs/core_catalog/bindings/document.lm2#L16325)
 
   Простые type
 
   **Форма вызова [`cbor_value_is_simple_type`](../../docs/core_catalog/bindings/document.lm2#L16325):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_simple_type(input_value)
+  document.binary\tinycbor\cbor_value_is_simple_type(input_value)
   ```
 
   **Реализация в заголовке:** [cbor.h:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-401) · [LMX adapter: document.lm2:16258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
@@ -4457,14 +4457,14 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cbor_value_is_tag`](../../docs/core_catalog/bindings/document.lm2#L16331)
+- [`document.binary\cbor_value_is_tag`](../../docs/core_catalog/bindings/document.lm2#L16331)
 
   Теги
 
   **Форма вызова [`cbor_value_is_tag`](../../docs/core_catalog/bindings/document.lm2#L16331):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_tag(input_value)
+  document.binary\tinycbor\cbor_value_is_tag(input_value)
   ```
 
   **Реализация в заголовке:** [cbor.h:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-457) · [LMX adapter: document.lm2:16258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
@@ -4477,12 +4477,12 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cbor_value_is_undefined`](../../docs/core_catalog/bindings/document.lm2#L16341)
+- [`document.binary\cbor_value_is_undefined`](../../docs/core_catalog/bindings/document.lm2#L16341)
 
   **Форма вызова [`cbor_value_is_undefined`](../../docs/core_catalog/bindings/document.lm2#L16341):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_undefined(input_value)
+  document.binary\tinycbor\cbor_value_is_undefined(input_value)
   ```
 
   **Реализация в заголовке:** [cbor.h:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-387) · [LMX adapter: document.lm2:16258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
@@ -4495,12 +4495,12 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cbor_value_is_valid`](../../docs/core_catalog/bindings/document.lm2#L16351)
+- [`document.binary\cbor_value_is_valid`](../../docs/core_catalog/bindings/document.lm2#L16351)
 
   **Форма вызова [`cbor_value_is_valid`](../../docs/core_catalog/bindings/document.lm2#L16351):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_valid(input_value)
+  document.binary\tinycbor\cbor_value_is_valid(input_value)
   ```
 
   **Реализация в заголовке:** [cbor.h:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-379) · [LMX adapter: document.lm2:16258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
@@ -4513,14 +4513,14 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cbor_value_reparse`](../../docs/core_catalog/bindings/document.lm2#L16178)
+- [`document.binary\cbor_value_reparse`](../../docs/core_catalog/bindings/document.lm2#L16178)
 
   const uint8_t *cbor_value_get_next_byte(const CborValue *it)
 
   **Форма вызова [`cbor_value_reparse`](../../docs/core_catalog/bindings/document.lm2#L16178):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_reparse(input_it)
+  document.binary\tinycbor\cbor_value_reparse(input_it)
   ```
 
   <details>
@@ -4549,14 +4549,14 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cbor_value_skip_tag`](../../docs/core_catalog/bindings/document.lm2#L16185)
+- [`document.binary\cbor_value_skip_tag`](../../docs/core_catalog/bindings/document.lm2#L16185)
 
   Перемещает значение CBOR `it` до тех пор, пока оно не перестанет указывать на тег. Если `it` уже не указывает на тег, то эта function возвращает его без изменений.
 
   **Форма вызова [`cbor_value_skip_tag`](../../docs/core_catalog/bindings/document.lm2#L16185):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_skip_tag(input_it)
+  document.binary\tinycbor\cbor_value_skip_tag(input_it)
   ```
 
   <details>
@@ -4578,12 +4578,12 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cbor_value_to_pretty`](../../docs/core_catalog/bindings/document.lm2#L15758)
+- [`document.binary\cbor_value_to_pretty`](../../docs/core_catalog/bindings/document.lm2#L15758)
 
   **Форма вызова [`cbor_value_to_pretty`](../../docs/core_catalog/bindings/document.lm2#L15758):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_to_pretty(input_out input_value)
+  document.binary\tinycbor\cbor_value_to_pretty(input_out input_value)
   ```
 
   **Реализация в заголовке:** [cbor.h:712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-712) · [LMX adapter: document.lm2:15751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15751)
@@ -4596,14 +4596,14 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cbor_value_validate`](../../docs/core_catalog/bindings/document.lm2#L16118)
+- [`document.binary\cbor_value_validate`](../../docs/core_catalog/bindings/document.lm2#L16118)
 
   Выполняет полную проверку, управляемую параметрами `flags`, stream CBOR, на который указывает `it`, и возвращает найденную ошибку. Если ошибка не обнаружена, возвращается CborNoError, и приложение может перебирать элементы с уверенностью, что во время анализа не возникнет никаких ошибок.
 
   **Форма вызова [`cbor_value_validate`](../../docs/core_catalog/bindings/document.lm2#L16118):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_validate(input_it input_flags)
+  document.binary\tinycbor\cbor_value_validate(input_it input_flags)
   ```
 
   <details>
@@ -4627,14 +4627,14 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cbor_value_validate_basic`](../../docs/core_catalog/bindings/document.lm2#L16222)
+- [`document.binary\cbor_value_validate_basic`](../../docs/core_catalog/bindings/document.lm2#L16222)
 
   Выполняет базовую проверку stream CBOR, на который указывает `it`, и возвращает найденную ошибку. Если ошибка не обнаружена, возвращается CborNoError, и приложение может перебирать элементы с уверенностью, что во время анализа не возникнет никаких других ошибок.
 
   **Форма вызова [`cbor_value_validate_basic`](../../docs/core_catalog/bindings/document.lm2#L16222):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_validate_basic(input_it)
+  document.binary\tinycbor\cbor_value_validate_basic(input_it)
   ```
 
   <details>
@@ -4664,12 +4664,12 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_object_as_char`](../../docs/core_catalog/bindings/document.lm2#L2167)
+- [`document.binary\cmp_object_as_char`](../../docs/core_catalog/bindings/document.lm2#L2167)
 
   **Форма вызова [`cmp_object_as_char`](../../docs/core_catalog/bindings/document.lm2#L2167):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_char(input_obj input_c)
+  document.binary\cmp\cmp_object_as_char(input_obj input_c)
   ```
 
   **Реализация C:** [cmp.c:3223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3223)
@@ -4682,12 +4682,12 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_object_as_long`](../../docs/core_catalog/bindings/document.lm2#L2147)
+- [`document.binary\cmp_object_as_long`](../../docs/core_catalog/bindings/document.lm2#L2147)
 
   **Форма вызова [`cmp_object_as_long`](../../docs/core_catalog/bindings/document.lm2#L2147):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_long(input_obj input_d)
+  document.binary\cmp\cmp_object_as_long(input_obj input_d)
   ```
 
   **Реализация C:** [cmp.c:3301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3301)
@@ -4700,12 +4700,12 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_object_as_short`](../../docs/core_catalog/bindings/document.lm2#L2121)
+- [`document.binary\cmp_object_as_short`](../../docs/core_catalog/bindings/document.lm2#L2121)
 
   **Форма вызова [`cmp_object_as_short`](../../docs/core_catalog/bindings/document.lm2#L2121):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_short(input_obj input_s)
+  document.binary\cmp\cmp_object_as_short(input_obj input_s)
   ```
 
   **Реализация C:** [cmp.c:3243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3243)
@@ -4718,12 +4718,12 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_object_as_uchar`](../../docs/core_catalog/bindings/document.lm2#L2281)
+- [`document.binary\cmp_object_as_uchar`](../../docs/core_catalog/bindings/document.lm2#L2281)
 
   **Форма вызова [`cmp_object_as_uchar`](../../docs/core_catalog/bindings/document.lm2#L2281):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_uchar(input_obj input_c)
+  document.binary\cmp\cmp_object_as_uchar(input_obj input_c)
   ```
 
   **Реализация C:** [cmp.c:3343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3343)
@@ -4736,12 +4736,12 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_object_as_ulong`](../../docs/core_catalog/bindings/document.lm2#L2268)
+- [`document.binary\cmp_object_as_ulong`](../../docs/core_catalog/bindings/document.lm2#L2268)
 
   **Форма вызова [`cmp_object_as_ulong`](../../docs/core_catalog/bindings/document.lm2#L2268):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_ulong(input_obj input_u)
+  document.binary\cmp\cmp_object_as_ulong(input_obj input_u)
   ```
 
   **Реализация C:** [cmp.c:3385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3385)
@@ -4754,12 +4754,12 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_object_as_ushort`](../../docs/core_catalog/bindings/document.lm2#L2206)
+- [`document.binary\cmp_object_as_ushort`](../../docs/core_catalog/bindings/document.lm2#L2206)
 
   **Форма вызова [`cmp_object_as_ushort`](../../docs/core_catalog/bindings/document.lm2#L2206):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_ushort(input_obj input_s)
+  document.binary\cmp\cmp_object_as_ushort(input_obj input_s)
   ```
 
   **Реализация C:** [cmp.c:3354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3354)
@@ -4772,12 +4772,12 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_object_is_char`](../../docs/core_catalog/bindings/document.lm2#L2373)
+- [`document.binary\cmp_object_is_char`](../../docs/core_catalog/bindings/document.lm2#L2373)
 
   **Форма вызова [`cmp_object_is_char`](../../docs/core_catalog/bindings/document.lm2#L2373):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_char(input_obj)
+  document.binary\cmp\cmp_object_is_char(input_obj)
   ```
 
   **Реализация C:** [cmp.c:3033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3033)
@@ -4790,7 +4790,7 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_object_is_long`](../../docs/core_catalog/bindings/document.lm2#L2404)
+- [`document.binary\cmp_object_is_long`](../../docs/core_catalog/bindings/document.lm2#L2404)
 
   Проверьте тег type уже декодированного object MessagePack. Предикат принимает integer кодировки со знаком NEGATIVE_FIXNUM, SINT8, SINT16, SINT32  и SINT64. Он не считывает byte из stream и не преобразует сохраненное значение.
 
@@ -4810,7 +4810,7 @@ HasThreeItems:
   **Форма вызова [`cmp_object_is_long`](../../docs/core_catalog/bindings/document.lm2#L2404):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_long(input_obj)
+  document.binary\cmp\cmp_object_is_long(input_obj)
   ```
 
   <a id="worked-capi_46221a274e9be8e1"></a>
@@ -4820,7 +4820,7 @@ HasThreeItems:
 
   ```lm2
   matches :int 0
-  flag :native_bool document\binary\cmp\cmp_object_is_long(obj)
+  flag :native_bool document.binary\cmp\cmp_object_is_long(obj)
   if: flag
       matches += 1
   ```
@@ -4837,12 +4837,12 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_object_is_nil`](../../docs/core_catalog/bindings/document.lm2#L2414)
+- [`document.binary\cmp_object_is_nil`](../../docs/core_catalog/bindings/document.lm2#L2414)
 
   **Форма вызова [`cmp_object_is_nil`](../../docs/core_catalog/bindings/document.lm2#L2414):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_nil(input_obj)
+  document.binary\cmp\cmp_object_is_nil(input_obj)
   ```
 
   **Реализация C:** [cmp.c:3148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3148)
@@ -4855,12 +4855,12 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_object_is_short`](../../docs/core_catalog/bindings/document.lm2#L2419)
+- [`document.binary\cmp_object_is_short`](../../docs/core_catalog/bindings/document.lm2#L2419)
 
   **Форма вызова [`cmp_object_is_short`](../../docs/core_catalog/bindings/document.lm2#L2419):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_short(input_obj)
+  document.binary\cmp\cmp_object_is_short(input_obj)
   ```
 
   **Реализация C:** [cmp.c:3043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3043)
@@ -4873,12 +4873,12 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_object_is_uchar`](../../docs/core_catalog/bindings/document.lm2#L2434)
+- [`document.binary\cmp_object_is_uchar`](../../docs/core_catalog/bindings/document.lm2#L2434)
 
   **Форма вызова [`cmp_object_is_uchar`](../../docs/core_catalog/bindings/document.lm2#L2434):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_uchar(input_obj)
+  document.binary\cmp\cmp_object_is_uchar(input_obj)
   ```
 
   **Реализация C:** [cmp.c:3083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3083)
@@ -4891,12 +4891,12 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_object_is_ulong`](../../docs/core_catalog/bindings/document.lm2#L2449)
+- [`document.binary\cmp_object_is_ulong`](../../docs/core_catalog/bindings/document.lm2#L2449)
 
   **Форма вызова [`cmp_object_is_ulong`](../../docs/core_catalog/bindings/document.lm2#L2449):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_ulong(input_obj)
+  document.binary\cmp\cmp_object_is_ulong(input_obj)
   ```
 
   **Реализация C:** [cmp.c:3117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3117)
@@ -4909,12 +4909,12 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_object_is_ushort`](../../docs/core_catalog/bindings/document.lm2#L2454)
+- [`document.binary\cmp_object_is_ushort`](../../docs/core_catalog/bindings/document.lm2#L2454)
 
   **Форма вызова [`cmp_object_is_ushort`](../../docs/core_catalog/bindings/document.lm2#L2454):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_ushort(input_obj)
+  document.binary\cmp\cmp_object_is_ushort(input_obj)
   ```
 
   **Реализация C:** [cmp.c:3093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3093)
@@ -4927,14 +4927,14 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_skip_object`](../../docs/core_catalog/bindings/document.lm2#L1198)
+- [`document.binary\cmp_skip_object`](../../docs/core_catalog/bindings/document.lm2#L1198)
 
   Пропускает следующий object из серверной части. Если этот object является array или картой, эта function: - Если `obj` не `NULL`, заполните `obj` этим object - Установите для `ctx->error` значение `SKIP_DEPTH_LIMIT_EXCEEDED_ERROR` - Верните `false` В противном случае: - (Не трогайте `obj`) - Верните `true`
 
   **Форма вызова [`cmp_skip_object`](../../docs/core_catalog/bindings/document.lm2#L1198):**
 
   ```lm2
-  document\binary\cmp\cmp_skip_object(input_ctx input_obj)
+  document.binary\cmp\cmp_skip_object(input_ctx input_obj)
   ```
 
   **Реализация C:** [cmp.c:2715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-2715)
@@ -4947,14 +4947,14 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_skip_object_flat`](../../docs/core_catalog/bindings/document.lm2#L1209)
+- [`document.binary\cmp_skip_object_flat`](../../docs/core_catalog/bindings/document.lm2#L1209)
 
   Это похоже на `cmp_skip_object`, за исключением того, что он допускает плоские array и карты. Если при пропуске такого array или карты эта function встретит другой array/карту, она: - Если `obj` не `NULL`, заполните `obj` этим (вложенным) object - Установите для `ctx->error` значение `SKIP_DEPTH_LIMIT_EXCEEDED_ERROR` - Верните `false` В противном случае: - (Не трогайте `obj`) - Возврат `true`
 
   **Форма вызова [`cmp_skip_object_flat`](../../docs/core_catalog/bindings/document.lm2#L1209):**
 
   ```lm2
-  document\binary\cmp\cmp_skip_object_flat(input_ctx input_obj)
+  document.binary\cmp\cmp_skip_object_flat(input_ctx input_obj)
   ```
 
   <details>
@@ -4974,14 +4974,14 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_skip_object_limit`](../../docs/core_catalog/bindings/document.lm2#L1225)
+- [`document.binary\cmp_skip_object_limit`](../../docs/core_catalog/bindings/document.lm2#L1225)
 
   предупреждение: этот FUNCTION IS  устарел AND WILL BE REMOVED IN A FUTURE RELEASE
 
   **Форма вызова [`cmp_skip_object_limit`](../../docs/core_catalog/bindings/document.lm2#L1225):**
 
   ```lm2
-  document\binary\cmp\cmp_skip_object_limit(input_ctx input_obj input_limit)
+  document.binary\cmp\cmp_skip_object_limit(input_ctx input_obj input_limit)
   ```
 
   <details>
@@ -5013,14 +5013,14 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_skip_object_no_limit`](../../docs/core_catalog/bindings/document.lm2#L2327)
+- [`document.binary\cmp_skip_object_no_limit`](../../docs/core_catalog/bindings/document.lm2#L2327)
 
   Это похоже на `cmp_skip_object`, за исключением того, что он постоянно пропускает вложенные structure данных.
 
   **Форма вызова [`cmp_skip_object_no_limit`](../../docs/core_catalog/bindings/document.lm2#L2327):**
 
   ```lm2
-  document\binary\cmp\cmp_skip_object_no_limit(input_ctx)
+  document.binary\cmp\cmp_skip_object_no_limit(input_ctx)
   ```
 
   <details>
@@ -5040,14 +5040,14 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_node`](../../docs/core_catalog/bindings/document.lm2#L5078)
+- [`document.binary\mpack_node`](../../docs/core_catalog/bindings/document.lm2#L5078)
 
   внутренние function
 
   **Форма вызова [`mpack_node`](../../docs/core_catalog/bindings/document.lm2#L5078):**
 
   ```lm2
-  document\binary\mpack\mpack_node(input_tree input_data)
+  document.binary\mpack\mpack_node(input_tree input_data)
   ```
 
   **Реализация в заголовке:** [mpack-node.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-277) · [LMX adapter: document.lm2:5069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5069)
@@ -5060,14 +5060,14 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_tag_cmp`](../../docs/core_catalog/bindings/document.lm2#L6081)
+- [`document.binary\mpack_tag_cmp`](../../docs/core_catalog/bindings/document.lm2#L6081)
 
   Сравнивает два тега с произвольным фиксированным порядком. Возвращает 0, если теги равны, отрицательное integer, если левое идет раньше правого, или положительное integer в противном случае.
 
   **Форма вызова [`mpack_tag_cmp`](../../docs/core_catalog/bindings/document.lm2#L6081):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_cmp(input_left input_right)
+  document.binary\mpack\mpack_tag_cmp(input_left input_right)
   ```
 
   <details>
@@ -5092,14 +5092,14 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_tag_debug_describe`](../../docs/core_catalog/bindings/document.lm2#L3441)
+- [`document.binary\mpack_tag_debug_describe`](../../docs/core_catalog/bindings/document.lm2#L3441)
 
   Генерирует описание string отладки данного тега в указанный buffer.
 
   **Форма вызова [`mpack_tag_debug_describe`](../../docs/core_catalog/bindings/document.lm2#L3441):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_debug_describe(input_tag input_buffer input_buffer_size)
+  document.binary\mpack\mpack_tag_debug_describe(input_tag input_buffer input_buffer_size)
   ```
 
   <details>
@@ -5119,14 +5119,14 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_tag_debug_pseudo_json`](../../docs/core_catalog/bindings/document.lm2#L3459)
+- [`document.binary\mpack_tag_debug_pseudo_json`](../../docs/core_catalog/bindings/document.lm2#L3459)
 
   Генерирует JSON-описание отладки данного тега в заданный buffer.
 
   **Форма вызова [`mpack_tag_debug_pseudo_json`](../../docs/core_catalog/bindings/document.lm2#L3459):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_debug_pseudo_json(input_tag input_buffer input_buffer_size input_prefix input_prefix_size)
+  document.binary\mpack\mpack_tag_debug_pseudo_json(input_tag input_buffer input_buffer_size input_prefix input_prefix_size)
   ```
 
   <details>
@@ -5148,14 +5148,14 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_tag_equal`](../../docs/core_catalog/bindings/document.lm2#L6093)
+- [`document.binary\mpack_tag_equal`](../../docs/core_catalog/bindings/document.lm2#L6093)
 
   Сравнивает два тега на равенство. Теги считаются равными, если type совместимы и значения (для несоставных type) равны.
 
   **Форма вызова [`mpack_tag_equal`](../../docs/core_catalog/bindings/document.lm2#L6093):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_equal(input_left input_right)
+  document.binary\mpack\mpack_tag_equal(input_left input_right)
   ```
 
   <details>
@@ -5180,12 +5180,12 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_tag_false`](../../docs/core_catalog/bindings/document.lm2#L6129)
+- [`document.binary\mpack_tag_false`](../../docs/core_catalog/bindings/document.lm2#L6129)
 
   **Форма вызова [`mpack_tag_false`](../../docs/core_catalog/bindings/document.lm2#L6129):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_false()
+  document.binary\mpack\mpack_tag_false()
   ```
 
   <details>
@@ -5205,14 +5205,14 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_tag_make_false`](../../docs/core_catalog/bindings/document.lm2#L6135)
+- [`document.binary\mpack_tag_make_false`](../../docs/core_catalog/bindings/document.lm2#L6135)
 
   Создает тег bool со значением false.
 
   **Форма вызова [`mpack_tag_make_false`](../../docs/core_catalog/bindings/document.lm2#L6135):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_make_false()
+  document.binary\mpack\mpack_tag_make_false()
   ```
 
   **Реализация в заголовке:** [mpack-common.h:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-322) · [LMX adapter: document.lm2:6124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6124)
@@ -5225,14 +5225,14 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_tag_make_nil`](../../docs/core_catalog/bindings/document.lm2#L6141)
+- [`document.binary\mpack_tag_make_nil`](../../docs/core_catalog/bindings/document.lm2#L6141)
 
   Генерирует нулевой тег.
 
   **Форма вызова [`mpack_tag_make_nil`](../../docs/core_catalog/bindings/document.lm2#L6141):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_make_nil()
+  document.binary\mpack\mpack_tag_make_nil()
   ```
 
   **Реализация в заголовке:** [mpack-common.h:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-299) · [LMX adapter: document.lm2:6124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6124)
@@ -5245,14 +5245,14 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_tag_make_true`](../../docs/core_catalog/bindings/document.lm2#L6147)
+- [`document.binary\mpack_tag_make_true`](../../docs/core_catalog/bindings/document.lm2#L6147)
 
   Создает тег bool со значением true.
 
   **Форма вызова [`mpack_tag_make_true`](../../docs/core_catalog/bindings/document.lm2#L6147):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_make_true()
+  document.binary\mpack\mpack_tag_make_true()
   ```
 
   **Реализация в заголовке:** [mpack-common.h:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-314) · [LMX adapter: document.lm2:6124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6124)
@@ -5265,12 +5265,12 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_tag_nil`](../../docs/core_catalog/bindings/document.lm2#L6152)
+- [`document.binary\mpack_tag_nil`](../../docs/core_catalog/bindings/document.lm2#L6152)
 
   **Форма вызова [`mpack_tag_nil`](../../docs/core_catalog/bindings/document.lm2#L6152):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_nil()
+  document.binary\mpack\mpack_tag_nil()
   ```
 
   <details>
@@ -5290,12 +5290,12 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_tag_true`](../../docs/core_catalog/bindings/document.lm2#L6157)
+- [`document.binary\mpack_tag_true`](../../docs/core_catalog/bindings/document.lm2#L6157)
 
   **Форма вызова [`mpack_tag_true`](../../docs/core_catalog/bindings/document.lm2#L6157):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_true()
+  document.binary\mpack\mpack_tag_true()
   ```
 
   <details>
@@ -5315,14 +5315,14 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_tag_type`](../../docs/core_catalog/bindings/document.lm2#L6507)
+- [`document.binary\mpack_tag_type`](../../docs/core_catalog/bindings/document.lm2#L6507)
 
   Получает type тега.
 
   **Форма вызова [`mpack_tag_type`](../../docs/core_catalog/bindings/document.lm2#L6507):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_type(input_tag)
+  document.binary\mpack\mpack_tag_type(input_tag)
   ```
 
   **Реализация в заголовке:** [mpack-common.h:432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-432) · [LMX adapter: document.lm2:6501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6501)
@@ -5335,12 +5335,12 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_tree_missing_node`](../../docs/core_catalog/bindings/document.lm2#L6615)
+- [`document.binary\mpack_tree_missing_node`](../../docs/core_catalog/bindings/document.lm2#L6615)
 
   **Форма вызова [`mpack_tree_missing_node`](../../docs/core_catalog/bindings/document.lm2#L6615):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_missing_node(input_tree)
+  document.binary\mpack\mpack_tree_missing_node(input_tree)
   ```
 
   **Реализация в заголовке:** [mpack-node.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-292) · [LMX adapter: document.lm2:6610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6610)
@@ -5353,12 +5353,12 @@ HasThreeItems:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_tree_nil_node`](../../docs/core_catalog/bindings/document.lm2#L6620)
+- [`document.binary\mpack_tree_nil_node`](../../docs/core_catalog/bindings/document.lm2#L6620)
 
   **Форма вызова [`mpack_tree_nil_node`](../../docs/core_catalog/bindings/document.lm2#L6620):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_nil_node(input_tree)
+  document.binary\mpack\mpack_tree_nil_node(input_tree)
   ```
 
   **Реализация в заголовке:** [mpack-node.h:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-288) · [LMX adapter: document.lm2:6610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6610)

@@ -35,15 +35,15 @@ C99Help_base_mpdecimal:
     ---
     Fixture:
         entry :[]char "capi_f065b1982630f0cd"
-        adapter :[]char "number\\decimal\\radix"
-        call :[]char "number\\decimal\\radix"
+        adapter :[]char "number.decimal\\radix"
+        call :[]char "number.decimal\\radix"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
     ---
     Examples:
         usage:
             return: long
             run:
-                return: number\decimal\radix()
+                return: number.decimal\radix()
     ---
     Tests:
         file :[]char "base_mpdecimal.help.lm2"

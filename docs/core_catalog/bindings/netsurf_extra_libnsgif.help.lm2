@@ -35,8 +35,8 @@ C99Help_netsurf_extra_libnsgif:
     ---
     Fixture:
         entry :[]char "capi_7824027916fd19fc"
-        adapter :[]char "image\\nsgif_local_palette"
-        call :[]char "image\\nsgif_local_palette"
+        adapter :[]char "image.nsgif_local_palette"
+        call :[]char "image.nsgif_local_palette"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "gif"
@@ -53,17 +53,17 @@ C99Help_netsurf_extra_libnsgif:
             meaning :[]char "Writable native size_t initialized to sentinel 123."
     ---
     Contracts:
-        ObserveEntryCountUnchanged :: (const: input0 :@image\libnsgif\nsgif_t; input1 :uint32_t; input2 :@[]uint32_t; input3 :@size_t; nativeResult :native_bool; return: size_t)
+        ObserveEntryCountUnchanged :: (const: input0 :@image.libnsgif\nsgif_t; input1 :uint32_t; input2 :@[]uint32_t; input3 :@size_t; nativeResult :native_bool; return: size_t)
     ---
     Examples:
         usage:
-            const: gif :@image\libnsgif\nsgif_t
+            const: gif :@image.libnsgif\nsgif_t
             frame :uint32_t
             table :@[]uint32_t
             entries :@size_t
             return: native_bool
             run:
-                return: image\nsgif_local_palette(gif frame table entries)
+                return: image.nsgif_local_palette(gif frame table entries)
     ---
     Tests:
         file :[]char "netsurf_extra_libnsgif.help.lm2"
@@ -78,7 +78,7 @@ C99Help_netsurf_extra_libnsgif:
             resultType :[]char "size_t"
             expected :[]char "123"
         behavior:
-            const: gif :@image\libnsgif\nsgif_t
+            const: gif :@image.libnsgif\nsgif_t
             frame :uint32_t
             table :@[]uint32_t
             entries :@size_t
@@ -87,7 +87,7 @@ C99Help_netsurf_extra_libnsgif:
             check:
                 throws: copy(@(observeEntryCountUnchanged\throws))
                 savedEntryCountUnchanged :@C99Help_netsurf_extra_libnsgif\Contracts\ObserveEntryCountUnchanged observeEntryCountUnchanged
-                const: input00_00 :@image\libnsgif\nsgif_t gif
+                const: input00_00 :@image.libnsgif\nsgif_t gif
                 input00_01 :uint32_t frame
                 input00_02 :@[]uint32_t table
                 input00_03 :@size_t entries

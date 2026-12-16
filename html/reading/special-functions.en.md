@@ -74,19 +74,19 @@ Both rows differ from the correct value by 0.01. That is 0.01% of 100 but 100% o
 
 ### Gamma between integers
 
-This uses doubles and the existing Cephes adapter.
+The gamma function’s arguments and results are double values.
 
 ```lmx
 double:
-    orders := math\gamma(6.0)
-    half := math\gamma(0.5)
+    orders := math.gamma(6.0)
+    half := math.gamma(0.5)
 Standard\assert(orders = 120.0)
-Standard\assert(math\fabs(half - math\sqrt(3.14159265358979323846)) < 1e-12)
+Standard\assert(math.fabs(half - math.sqrt(3.14159265358979323846)) < 1e-12)
 ```
 
 Γ(6) = 120 and Γ(1/2) = √π show two parts of one function.
 
-Example and operations: [cephes-gamma-factorial.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-gamma-factorial.lm3&lang=en#line-7) · [math\\gamma](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-336) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36711) · [math\\sqrt](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36753).
+Full example: [cephes-gamma-factorial.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-gamma-factorial.lm3&lang=en#line-7).
 
 <a id="reading-figure-4"></a>
 
@@ -113,15 +113,15 @@ The model has mean 100 and standard deviation 15.
 
 ```lmx
 double:
-    z := math\ndtri(0.95)
+    z := math.ndtri(0.95)
     cutoff := 100.0 + 15.0 * z
-Standard\assert(math\fabs(cutoff - 124.67280440427209) < 1e-10)
-Standard\assert(math\fabs(math\ndtr(z) - 0.95) < 1e-12)
+Standard\assert(math.fabs(cutoff - 124.67280440427209) < 1e-10)
+Standard\assert(math.fabs(math.ndtr(z) - 0.95) < 1e-12)
 ```
 
 Threshold ≈ 124.673 is checked by calling the normal CDF back.
 
-Example and operations: [cephes-normal-quantile.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-normal-quantile.lm3&lang=en#line-7) · [math\\ndtri](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-528) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36711) · [math\\ndtr](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36).
+Full example: [cephes-normal-quantile.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-normal-quantile.lm3&lang=en#line-7).
 
 <a id="reading-figure-5"></a>
 
@@ -141,15 +141,15 @@ J₀ describes a recurring radial dependence.
 
 ```lmx
 node :double 2.4048255576957728
-Standard\assert(math\j0(0.0) = 1.0)
-Standard\assert(math\fabs(math\j0(node)) < 1e-12)
-Standard\assert(math\j0(2.0) > 0.0)
-Standard\assert(math\j0(3.0) < 0.0)
+Standard\assert(math.j0(0.0) = 1.0)
+Standard\assert(math.fabs(math.j0(node)) < 1e-12)
+Standard\assert(math.j0(2.0) > 0.0)
+Standard\assert(math.j0(3.0) < 0.0)
 ```
 
 Near 2.4048255577 the value changes sign; tolerance checks the selected node.
 
-Example and operations: [cephes-bessel-radial-node.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-bessel-radial-node.lm3&lang=en#line-7) · [math\\j0](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-361) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36711).
+Full example: [cephes-bessel-radial-node.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-bessel-radial-node.lm3&lang=en#line-7).
 
 <a id="reading-figure-6"></a>
 

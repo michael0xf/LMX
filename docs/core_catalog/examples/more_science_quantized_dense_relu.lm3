@@ -9,9 +9,9 @@ QuantizedDenseRelu:
         [2]int8_t:
             bias := [0, 0]
             output
-        ml\local_fully_connected_q7(@input[0] @weights[0] 2 2 0 1 @bias[0] @output[0] 0)
+        ml.local_fully_connected_q7(@input[0] @weights[0] 2 2 0 1 @bias[0] @output[0] 0)
         Standard\assert(output[0] = 5 && output[1] = -5)
-        ml\local_relu_q7(@output[0] 2)
+        ml.local_relu_q7(@output[0] 2)
         Standard\assert(output[0] = 5 && output[1] = 0)
         Standard\puts("quantized dense = [5, -5]; ReLU = [5, 0]")
         return: 0

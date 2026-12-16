@@ -6,7 +6,7 @@ Certificates — the Mbed TLS library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `crypto\certificate`.
+Group: `crypto.certificate`.
 
 A certificate binds a public key to subject information and an issuer signature. A usual sequence is to parse certificates, supply trusted roots and verify the chain; certificate creation uses a separate writing context.
 
@@ -39,7 +39,7 @@ The following methods operate on the selected family’s state and data.
 | `f_rng`, `p_rng` | Random-byte generator and its state for signing the written object. |
 | `cn`, `dst` | IP-address text for `parse_cn_inet_pton`; `dst` receives 4 IPv4 bytes or 16 IPv6 bytes and must have 16-byte capacity. |
 
-- [`crypto\certificate\mbedtls_x509_crl_parse`](../../docs/core_catalog/bindings/crypto.lm2#L766)
+- [`crypto.certificate\mbedtls_x509_crl_parse`](../../docs/core_catalog/bindings/crypto.lm2#L766)
 
   Parse one or more CRLs and append them to the chained list
 
@@ -48,7 +48,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_x509_crl_parse`](../../docs/core_catalog/bindings/crypto.lm2#L766):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crl_parse(input_chain input_buf input_buflen)
+  crypto.certificate\mbedtls\mbedtls_x509_crl_parse(input_chain input_buf input_buflen)
   ```
 
   <details>
@@ -74,7 +74,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509_crl_parse_der`](../../docs/core_catalog/bindings/crypto.lm2#L775)
+- [`crypto.certificate\mbedtls_x509_crl_parse_der`](../../docs/core_catalog/bindings/crypto.lm2#L775)
 
   Parse a DER-encoded CRL and append it to the chained list
 
@@ -83,7 +83,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_x509_crl_parse_der`](../../docs/core_catalog/bindings/crypto.lm2#L775):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crl_parse_der(input_chain input_buf input_buflen)
+  crypto.certificate\mbedtls\mbedtls_x509_crl_parse_der(input_chain input_buf input_buflen)
   ```
 
   <details>
@@ -107,7 +107,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509_crl_parse_file`](../../docs/core_catalog/bindings/crypto.lm2#L750)
+- [`crypto.certificate\mbedtls_x509_crl_parse_file`](../../docs/core_catalog/bindings/crypto.lm2#L750)
 
   Load one or more CRLs and append them to the chained list
 
@@ -116,7 +116,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_x509_crl_parse_file`](../../docs/core_catalog/bindings/crypto.lm2#L750):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crl_parse_file(input_chain input_path)
+  crypto.certificate\mbedtls\mbedtls_x509_crl_parse_file(input_chain input_path)
   ```
 
   <a id="worked-capi_f0c7221f1541f815"></a>
@@ -126,7 +126,7 @@ The following methods operate on the selected family’s state and data.
 
   ```lm2
   int:
-      status := crypto\certificate\mbedtls\mbedtls_x509_crl_parse_file(chain path)
+      status := crypto.certificate\mbedtls\mbedtls_x509_crl_parse_file(chain path)
       succeeded := status = 0
   ```
 
@@ -155,7 +155,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509_crt_parse`](../../docs/core_catalog/bindings/crypto.lm2#L822)
+- [`crypto.certificate\mbedtls_x509_crt_parse`](../../docs/core_catalog/bindings/crypto.lm2#L822)
 
   Parse one DER-encoded or one or more concatenated PEM-encoded certificates and add them to the chained list.
 
@@ -167,7 +167,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_x509_crt_parse`](../../docs/core_catalog/bindings/crypto.lm2#L822):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_parse(input_chain input_buf input_buflen)
+  crypto.certificate\mbedtls\mbedtls_x509_crt_parse(input_chain input_buf input_buflen)
   ```
 
   <details>
@@ -204,7 +204,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509_crt_parse_cn_inet_pton`](../../docs/core_catalog/bindings/crypto.lm2#L539)
+- [`crypto.certificate\mbedtls_x509_crt_parse_cn_inet_pton`](../../docs/core_catalog/bindings/crypto.lm2#L539)
 
   This function parses a CN string as an IP address.
 
@@ -214,7 +214,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_x509_crt_parse_cn_inet_pton`](../../docs/core_catalog/bindings/crypto.lm2#L539):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_parse_cn_inet_pton(input_cn input_dst)
+  crypto.certificate\mbedtls\mbedtls_x509_crt_parse_cn_inet_pton(input_cn input_dst)
   ```
 
   <details>
@@ -235,7 +235,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509_crt_parse_der`](../../docs/core_catalog/bindings/crypto.lm2#L833)
+- [`crypto.certificate\mbedtls_x509_crt_parse_der`](../../docs/core_catalog/bindings/crypto.lm2#L833)
 
   Parse a single DER formatted certificate and add it to the end of the provided chained list.
 
@@ -245,7 +245,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_x509_crt_parse_der`](../../docs/core_catalog/bindings/crypto.lm2#L833):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_parse_der(input_chain input_buf input_buflen)
+  crypto.certificate\mbedtls\mbedtls_x509_crt_parse_der(input_chain input_buf input_buflen)
   ```
 
   <details>
@@ -274,7 +274,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509_crt_parse_der_nocopy`](../../docs/core_catalog/bindings/crypto.lm2#L847)
+- [`crypto.certificate\mbedtls_x509_crt_parse_der_nocopy`](../../docs/core_catalog/bindings/crypto.lm2#L847)
 
   Parse a single DER formatted certificate and add it to the end of the provided chained list. This is a variant of mbedtls_x509_crt_parse_der() which takes temporary ownership of the CRT buffer until the CRT is destroyed.
 
@@ -284,7 +284,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_x509_crt_parse_der_nocopy`](../../docs/core_catalog/bindings/crypto.lm2#L847):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_parse_der_nocopy(input_chain input_buf input_buflen)
+  crypto.certificate\mbedtls\mbedtls_x509_crt_parse_der_nocopy(input_chain input_buf input_buflen)
   ```
 
   <details>
@@ -312,7 +312,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509_crt_parse_der_with_ext_cb`](../../docs/core_catalog/bindings/crypto.lm2#L874)
+- [`crypto.certificate\mbedtls_x509_crt_parse_der_with_ext_cb`](../../docs/core_catalog/bindings/crypto.lm2#L874)
 
   Parse a single DER formatted certificate and add it to the end of the provided chained list.
 
@@ -322,7 +322,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_x509_crt_parse_der_with_ext_cb`](../../docs/core_catalog/bindings/crypto.lm2#L874):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_parse_der_with_ext_cb(input_chain input_buf input_buflen input_make_copy input_cb input_p_ctx)
+  crypto.certificate\mbedtls\mbedtls_x509_crt_parse_der_with_ext_cb(input_chain input_buf input_buflen input_make_copy input_cb input_p_ctx)
   ```
 
   <details>
@@ -359,7 +359,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509_crt_parse_file`](../../docs/core_catalog/bindings/crypto.lm2#L792)
+- [`crypto.certificate\mbedtls_x509_crt_parse_file`](../../docs/core_catalog/bindings/crypto.lm2#L792)
 
   Load one or more certificates and add them to the chained list. Parses permissively. If some certificates can be parsed, the result is the number of failed certificates it encountered. If none complete correctly, the first error is returned.
 
@@ -369,7 +369,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_x509_crt_parse_file`](../../docs/core_catalog/bindings/crypto.lm2#L792):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_parse_file(input_chain input_path)
+  crypto.certificate\mbedtls\mbedtls_x509_crt_parse_file(input_chain input_path)
   ```
 
   <details>
@@ -393,7 +393,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509_crt_parse_path`](../../docs/core_catalog/bindings/crypto.lm2#L803)
+- [`crypto.certificate\mbedtls_x509_crt_parse_path`](../../docs/core_catalog/bindings/crypto.lm2#L803)
 
   Load one or more certificate files from a path and add them to the chained list. Parses permissively. If some certificates can be parsed, the result is the number of failed certificates it encountered. If none complete correctly, the first error is returned.
 
@@ -403,7 +403,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_x509_crt_parse_path`](../../docs/core_catalog/bindings/crypto.lm2#L803):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_parse_path(input_chain input_path)
+  crypto.certificate\mbedtls\mbedtls_x509_crt_parse_path(input_chain input_path)
   ```
 
   **C implementation:** [x509_crt.c:1530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=en#line-1530)
@@ -416,7 +416,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509_csr_parse`](../../docs/core_catalog/bindings/crypto.lm2#L1025)
+- [`crypto.certificate\mbedtls_x509_csr_parse`](../../docs/core_catalog/bindings/crypto.lm2#L1025)
 
   Load a Certificate Signing Request (CSR), DER or PEM format
 
@@ -425,7 +425,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_x509_csr_parse`](../../docs/core_catalog/bindings/crypto.lm2#L1025):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_csr_parse(input_csr input_buf input_buflen)
+  crypto.certificate\mbedtls\mbedtls_x509_csr_parse(input_csr input_buf input_buflen)
   ```
 
   <details>
@@ -451,7 +451,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509_csr_parse_der`](../../docs/core_catalog/bindings/crypto.lm2#L1034)
+- [`crypto.certificate\mbedtls_x509_csr_parse_der`](../../docs/core_catalog/bindings/crypto.lm2#L1034)
 
   Load a Certificate Signing Request (CSR) in DER format
 
@@ -460,7 +460,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_x509_csr_parse_der`](../../docs/core_catalog/bindings/crypto.lm2#L1034):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_csr_parse_der(input_csr input_buf input_buflen)
+  crypto.certificate\mbedtls\mbedtls_x509_csr_parse_der(input_csr input_buf input_buflen)
   ```
 
   <details>
@@ -488,7 +488,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509_csr_parse_der_with_ext_cb`](../../docs/core_catalog/bindings/crypto.lm2#L1054)
+- [`crypto.certificate\mbedtls_x509_csr_parse_der_with_ext_cb`](../../docs/core_catalog/bindings/crypto.lm2#L1054)
 
   Load a Certificate Signing Request (CSR) in DER format
 
@@ -497,7 +497,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_x509_csr_parse_der_with_ext_cb`](../../docs/core_catalog/bindings/crypto.lm2#L1054):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_csr_parse_der_with_ext_cb(input_csr input_buf input_buflen input_cb input_p_ctx)
+  crypto.certificate\mbedtls\mbedtls_x509_csr_parse_der_with_ext_cb(input_csr input_buf input_buflen input_cb input_p_ctx)
   ```
 
   <details>
@@ -526,7 +526,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509_csr_parse_file`](../../docs/core_catalog/bindings/crypto.lm2#L1009)
+- [`crypto.certificate\mbedtls_x509_csr_parse_file`](../../docs/core_catalog/bindings/crypto.lm2#L1009)
 
   Load a Certificate Signing Request (CSR)
 
@@ -535,7 +535,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_x509_csr_parse_file`](../../docs/core_catalog/bindings/crypto.lm2#L1009):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_csr_parse_file(input_csr input_path)
+  crypto.certificate\mbedtls\mbedtls_x509_csr_parse_file(input_csr input_path)
   ```
 
   <details>
@@ -557,7 +557,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509write_crt_der`](../../docs/core_catalog/bindings/crypto.lm2#L1262)
+- [`crypto.certificate\mbedtls_x509write_crt_der`](../../docs/core_catalog/bindings/crypto.lm2#L1262)
 
   Write a built up certificate to a X509 DER structure
 
@@ -567,7 +567,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_x509write_crt_der`](../../docs/core_catalog/bindings/crypto.lm2#L1262):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_der(input_ctx input_buf input_size input_f_rng input_p_rng)
+  crypto.certificate\mbedtls\mbedtls_x509write_crt_der(input_ctx input_buf input_size input_f_rng input_p_rng)
   ```
 
   <details>
@@ -591,7 +591,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509write_crt_pem`](../../docs/core_catalog/bindings/crypto.lm2#L1273)
+- [`crypto.certificate\mbedtls_x509write_crt_pem`](../../docs/core_catalog/bindings/crypto.lm2#L1273)
 
   Write a built up certificate to a X509 PEM string
 
@@ -600,7 +600,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_x509write_crt_pem`](../../docs/core_catalog/bindings/crypto.lm2#L1273):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_pem(input_ctx input_buf input_size input_f_rng input_p_rng)
+  crypto.certificate\mbedtls\mbedtls_x509write_crt_pem(input_ctx input_buf input_size input_f_rng input_p_rng)
   ```
 
   <details>
@@ -620,7 +620,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509write_csr_der`](../../docs/core_catalog/bindings/crypto.lm2#L1397)
+- [`crypto.certificate\mbedtls_x509write_csr_der`](../../docs/core_catalog/bindings/crypto.lm2#L1397)
 
   Write a CSR (Certificate Signing Request) to a DER structure
 
@@ -630,7 +630,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_x509write_csr_der`](../../docs/core_catalog/bindings/crypto.lm2#L1397):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_csr_der(input_ctx input_buf input_size input_f_rng input_p_rng)
+  crypto.certificate\mbedtls\mbedtls_x509write_csr_der(input_ctx input_buf input_size input_f_rng input_p_rng)
   ```
 
   <details>
@@ -654,7 +654,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509write_csr_pem`](../../docs/core_catalog/bindings/crypto.lm2#L1408)
+- [`crypto.certificate\mbedtls_x509write_csr_pem`](../../docs/core_catalog/bindings/crypto.lm2#L1408)
 
   Write a CSR (Certificate Signing Request) to a PEM string
 
@@ -663,7 +663,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_x509write_csr_pem`](../../docs/core_catalog/bindings/crypto.lm2#L1408):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_csr_pem(input_ctx input_buf input_size input_f_rng input_p_rng)
+  crypto.certificate\mbedtls\mbedtls_x509write_csr_pem(input_ctx input_buf input_size input_f_rng input_p_rng)
   ```
 
   <details>
@@ -689,7 +689,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 `san_buf` contains one encoded Subject Alternative Name; `san` receives the parsed value.
 
-- [`crypto\certificate\mbedtls_x509_parse_subject_alt_name`](../../docs/core_catalog/bindings/crypto.lm2#L675)
+- [`crypto.certificate\mbedtls_x509_parse_subject_alt_name`](../../docs/core_catalog/bindings/crypto.lm2#L675)
 
   This function parses an item in the SubjectAlternativeNames extension. Please note that this function might allocate additional memory for a subject alternative name, thus mbedtls_x509_free_subject_alt_name has to be called to dispose of this additional memory afterwards.
 
@@ -701,7 +701,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`mbedtls_x509_parse_subject_alt_name`](../../docs/core_catalog/bindings/crypto.lm2#L675):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_parse_subject_alt_name(input_san_buf input_san)
+  crypto.certificate\mbedtls\mbedtls_x509_parse_subject_alt_name(input_san_buf input_san)
   ```
 
   <a id="worked-capi_f6819595785594db"></a>
@@ -711,7 +711,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   ```lm2
   int:
-      status := crypto\certificate\mbedtls\mbedtls_x509_parse_subject_alt_name(san_buf san)
+      status := crypto.certificate\mbedtls\mbedtls_x509_parse_subject_alt_name(san_buf san)
       succeeded := status = 0
   ```
 
@@ -760,14 +760,14 @@ Verification checks signatures, certificate constraints and selected trust ancho
 | `f_vrfy`, `p_vrfy`, `f_ca_cb`, `p_ca_cb`, `rs_ctx` | Verification and trusted-CA lookup callbacks with their contexts; `rs_ctx` retains restartable-verification state. |
 | `buf`, `size`, `prefix` | Output CRL/verification description, byte capacity and prefix for each line. |
 
-- [`crypto\certificate\mbedtls_x509_crl_free`](../../docs/core_catalog/bindings/crypto.lm2#L1509)
+- [`crypto.certificate\mbedtls_x509_crl_free`](../../docs/core_catalog/bindings/crypto.lm2#L1509)
 
   Unallocate all CRL data
 
   **Call shape [`mbedtls_x509_crl_free`](../../docs/core_catalog/bindings/crypto.lm2#L1509):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crl_free(input_crl)
+  crypto.certificate\mbedtls\mbedtls_x509_crl_free(input_crl)
   ```
 
   **C implementation:** [x509_crl.c:672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crl.c&lang=en#line-672)
@@ -780,7 +780,7 @@ Verification checks signatures, certificate constraints and selected trust ancho
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509_crl_info`](../../docs/core_catalog/bindings/crypto.lm2#L571)
+- [`crypto.certificate\mbedtls_x509_crl_info`](../../docs/core_catalog/bindings/crypto.lm2#L571)
 
   Returns an informational string about the CRL.
 
@@ -790,7 +790,7 @@ Verification checks signatures, certificate constraints and selected trust ancho
   **Call shape [`mbedtls_x509_crl_info`](../../docs/core_catalog/bindings/crypto.lm2#L571):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crl_info(input_buf input_size input_prefix input_crl)
+  crypto.certificate\mbedtls\mbedtls_x509_crl_info(input_buf input_size input_prefix input_crl)
   ```
 
   <details>
@@ -810,14 +810,14 @@ Verification checks signatures, certificate constraints and selected trust ancho
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509_crl_init`](../../docs/core_catalog/bindings/crypto.lm2#L1515)
+- [`crypto.certificate\mbedtls_x509_crl_init`](../../docs/core_catalog/bindings/crypto.lm2#L1515)
 
   Initialize a CRL (chain)
 
   **Call shape [`mbedtls_x509_crl_init`](../../docs/core_catalog/bindings/crypto.lm2#L1515):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crl_init(input_crl)
+  crypto.certificate\mbedtls\mbedtls_x509_crl_init(input_crl)
   ```
 
   <details>
@@ -837,7 +837,7 @@ Verification checks signatures, certificate constraints and selected trust ancho
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509_crt_check_extended_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L691)
+- [`crypto.certificate\mbedtls_x509_crt_check_extended_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L691)
 
   Check usage of certificate against extendedKeyUsage.
 
@@ -847,7 +847,7 @@ Verification checks signatures, certificate constraints and selected trust ancho
   **Call shape [`mbedtls_x509_crt_check_extended_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L691):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_check_extended_key_usage(input_crt input_usage_oid input_usage_len)
+  crypto.certificate\mbedtls\mbedtls_x509_crt_check_extended_key_usage(input_crt input_usage_oid input_usage_len)
   ```
 
   <details>
@@ -867,7 +867,7 @@ Verification checks signatures, certificate constraints and selected trust ancho
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509_crt_check_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L736)
+- [`crypto.certificate\mbedtls_x509_crt_check_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L736)
 
   Check usage of certificate against keyUsage extension.
 
@@ -878,7 +878,7 @@ Verification checks signatures, certificate constraints and selected trust ancho
   **Call shape [`mbedtls_x509_crt_check_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L736):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_check_key_usage(input_crt input_usage)
+  crypto.certificate\mbedtls\mbedtls_x509_crt_check_key_usage(input_crt input_usage)
   ```
 
   <details>
@@ -905,7 +905,7 @@ Verification checks signatures, certificate constraints and selected trust ancho
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509_crt_is_revoked`](../../docs/core_catalog/bindings/crypto.lm2#L720)
+- [`crypto.certificate\mbedtls_x509_crt_is_revoked`](../../docs/core_catalog/bindings/crypto.lm2#L720)
 
   Verify the certificate revocation status
 
@@ -914,7 +914,7 @@ Verification checks signatures, certificate constraints and selected trust ancho
   **Call shape [`mbedtls_x509_crt_is_revoked`](../../docs/core_catalog/bindings/crypto.lm2#L720):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_is_revoked(input_crt input_crl)
+  crypto.certificate\mbedtls\mbedtls_x509_crt_is_revoked(input_crt input_crl)
   ```
 
   <a id="worked-capi_5eb58b4ce8e2f6d4"></a>
@@ -923,7 +923,7 @@ Verification checks signatures, certificate constraints and selected trust ancho
   Record the answer from `mbedtls_x509_crt_is_revoked` and count true results.
 
   ```lm2
-  int: matches := 0, flag := crypto\certificate\mbedtls\mbedtls_x509_crt_is_revoked(crt crl)
+  int: matches := 0, flag := crypto.certificate\mbedtls\mbedtls_x509_crt_is_revoked(crt crl)
   if: flag
       matches += 1
   ```
@@ -947,7 +947,7 @@ Verification checks signatures, certificate constraints and selected trust ancho
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509_crt_verify`](../../docs/core_catalog/bindings/crypto.lm2#L995)
+- [`crypto.certificate\mbedtls_x509_crt_verify`](../../docs/core_catalog/bindings/crypto.lm2#L995)
 
   Verify a chain of certificates.
 
@@ -961,7 +961,7 @@ Verification checks signatures, certificate constraints and selected trust ancho
   **Call shape [`mbedtls_x509_crt_verify`](../../docs/core_catalog/bindings/crypto.lm2#L995):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_verify(input_crt input_trust_ca input_ca_crl input_cn input_flags input_f_vrfy input_p_vrfy)
+  crypto.certificate\mbedtls\mbedtls_x509_crt_verify(input_crt input_trust_ca input_ca_crl input_cn input_flags input_f_vrfy input_p_vrfy)
   ```
 
   <details>
@@ -1023,7 +1023,7 @@ Verification checks signatures, certificate constraints and selected trust ancho
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509_crt_verify_info`](../../docs/core_catalog/bindings/crypto.lm2#L625)
+- [`crypto.certificate\mbedtls_x509_crt_verify_info`](../../docs/core_catalog/bindings/crypto.lm2#L625)
 
   Returns an informational string about the verification status of a certificate.
 
@@ -1033,7 +1033,7 @@ Verification checks signatures, certificate constraints and selected trust ancho
   **Call shape [`mbedtls_x509_crt_verify_info`](../../docs/core_catalog/bindings/crypto.lm2#L625):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_verify_info(input_buf input_size input_prefix input_flags)
+  crypto.certificate\mbedtls\mbedtls_x509_crt_verify_info(input_buf input_size input_prefix input_flags)
   ```
 
   **C implementation:** [x509_crt.c:1907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=en#line-1907)
@@ -1046,7 +1046,7 @@ Verification checks signatures, certificate constraints and selected trust ancho
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509_crt_verify_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L964)
+- [`crypto.certificate\mbedtls_x509_crt_verify_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L964)
 
   Restartable version of `mbedtls_crt_verify_with_profile`()
 
@@ -1057,7 +1057,7 @@ Verification checks signatures, certificate constraints and selected trust ancho
   **Call shape [`mbedtls_x509_crt_verify_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L964):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_verify_restartable(input_crt input_trust_ca input_ca_crl input_profile input_cn input_flags input_f_vrfy input_p_vrfy input_rs_ctx)
+  crypto.certificate\mbedtls\mbedtls_x509_crt_verify_restartable(input_crt input_trust_ca input_ca_crl input_profile input_cn input_flags input_f_vrfy input_p_vrfy input_rs_ctx)
   ```
 
   <details>
@@ -1079,7 +1079,7 @@ Verification checks signatures, certificate constraints and selected trust ancho
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509_crt_verify_with_ca_cb`](../../docs/core_catalog/bindings/crypto.lm2#L904)
+- [`crypto.certificate\mbedtls_x509_crt_verify_with_ca_cb`](../../docs/core_catalog/bindings/crypto.lm2#L904)
 
   Version of `mbedtls_x509_crt_verify_with_profile`() which uses a callback to acquire the list of trusted CA certificates.
 
@@ -1088,7 +1088,7 @@ Verification checks signatures, certificate constraints and selected trust ancho
   **Call shape [`mbedtls_x509_crt_verify_with_ca_cb`](../../docs/core_catalog/bindings/crypto.lm2#L904):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_verify_with_ca_cb(input_crt input_f_ca_cb input_p_ca_cb input_profile input_cn input_flags input_f_vrfy input_p_vrfy)
+  crypto.certificate\mbedtls\mbedtls_x509_crt_verify_with_ca_cb(input_crt input_f_ca_cb input_p_ca_cb input_profile input_cn input_flags input_f_vrfy input_p_vrfy)
   ```
 
   <details>
@@ -1109,7 +1109,7 @@ Verification checks signatures, certificate constraints and selected trust ancho
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509_crt_verify_with_profile`](../../docs/core_catalog/bindings/crypto.lm2#L933)
+- [`crypto.certificate\mbedtls_x509_crt_verify_with_profile`](../../docs/core_catalog/bindings/crypto.lm2#L933)
 
   Verify a chain of certificates with respect to a configurable security profile.
 
@@ -1123,7 +1123,7 @@ Verification checks signatures, certificate constraints and selected trust ancho
   **Call shape [`mbedtls_x509_crt_verify_with_profile`](../../docs/core_catalog/bindings/crypto.lm2#L933):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_verify_with_profile(input_crt input_trust_ca input_ca_crl input_profile input_cn input_flags input_f_vrfy input_p_vrfy)
+  crypto.certificate\mbedtls\mbedtls_x509_crt_verify_with_profile(input_crt input_trust_ca input_ca_crl input_profile input_cn input_flags input_f_vrfy input_p_vrfy)
   ```
 
   <details>
@@ -1165,14 +1165,14 @@ Completion operations close an exchange or release resources owned by an object.
 
 `csr` is a parsed certificate request; `ctx` is a certificate or request writer. Free releases the resources of its object type.
 
-- [`crypto\certificate\mbedtls_x509_csr_free`](../../docs/core_catalog/bindings/crypto.lm2#L1559)
+- [`crypto.certificate\mbedtls_x509_csr_free`](../../docs/core_catalog/bindings/crypto.lm2#L1559)
 
   Unallocate all CSR data
 
   **Call shape [`mbedtls_x509_csr_free`](../../docs/core_catalog/bindings/crypto.lm2#L1559):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_csr_free(input_csr)
+  crypto.certificate\mbedtls\mbedtls_x509_csr_free(input_csr)
   ```
 
   <a id="worked-capi_51658d764a5b20e8"></a>
@@ -1182,7 +1182,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   ```lm2
   if: releasePending
-      crypto\certificate\mbedtls\mbedtls_x509_csr_free(csr)
+      crypto.certificate\mbedtls\mbedtls_x509_csr_free(csr)
       releasePending := 0
   ```
 
@@ -1198,14 +1198,14 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509write_crt_free`](../../docs/core_catalog/bindings/crypto.lm2#L1618)
+- [`crypto.certificate\mbedtls_x509write_crt_free`](../../docs/core_catalog/bindings/crypto.lm2#L1618)
 
   Free the contents of a CRT write context
 
   **Call shape [`mbedtls_x509write_crt_free`](../../docs/core_catalog/bindings/crypto.lm2#L1618):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_free(input_ctx)
+  crypto.certificate\mbedtls\mbedtls_x509write_crt_free(input_ctx)
   ```
 
   **C implementation:** [x509write_crt.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=en#line-47)
@@ -1218,14 +1218,14 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509write_csr_free`](../../docs/core_catalog/bindings/crypto.lm2#L1634)
+- [`crypto.certificate\mbedtls_x509write_csr_free`](../../docs/core_catalog/bindings/crypto.lm2#L1634)
 
   Free the contents of a CSR context
 
   **Call shape [`mbedtls_x509write_csr_free`](../../docs/core_catalog/bindings/crypto.lm2#L1634):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_csr_free(input_ctx)
+  crypto.certificate\mbedtls\mbedtls_x509write_csr_free(input_ctx)
   ```
 
   **C implementation:** [x509write_csr.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_csr.c&lang=en#line-44)
@@ -1247,7 +1247,7 @@ The following methods operate on the selected family’s state and data.
 | `csr` | Parsed CSR whose details are formatted. |
 | `buf`, `size`, `prefix` | Output text, buffer capacity in bytes and prefix for each line. |
 
-- [`crypto\certificate\mbedtls_x509_csr_info`](../../docs/core_catalog/bindings/crypto.lm2#L607)
+- [`crypto.certificate\mbedtls_x509_csr_info`](../../docs/core_catalog/bindings/crypto.lm2#L607)
 
   Returns an informational string about the CSR.
 
@@ -1257,7 +1257,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_x509_csr_info`](../../docs/core_catalog/bindings/crypto.lm2#L607):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_csr_info(input_buf input_size input_prefix input_csr)
+  crypto.certificate\mbedtls\mbedtls_x509_csr_info(input_buf input_size input_prefix input_csr)
   ```
 
   <a id="worked-capi_9f6b08930795f386"></a>
@@ -1267,7 +1267,7 @@ The following methods operate on the selected family’s state and data.
 
   ```lm2
   int:
-      observed := crypto\certificate\mbedtls\mbedtls_x509_csr_info(buf size prefix csr)
+      observed := crypto.certificate\mbedtls\mbedtls_x509_csr_info(buf size prefix csr)
       matches := observed = expected
   ```
 
@@ -1296,14 +1296,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
 `csr` or `ctx` points to storage for a request/parser/writer; init prepares the corresponding object.
 
-- [`crypto\certificate\mbedtls_x509_csr_init`](../../docs/core_catalog/bindings/crypto.lm2#L1565)
+- [`crypto.certificate\mbedtls_x509_csr_init`](../../docs/core_catalog/bindings/crypto.lm2#L1565)
 
   Initialize a CSR
 
   **Call shape [`mbedtls_x509_csr_init`](../../docs/core_catalog/bindings/crypto.lm2#L1565):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_csr_init(input_csr)
+  crypto.certificate\mbedtls\mbedtls_x509_csr_init(input_csr)
   ```
 
   <a id="worked-capi_29b7bbdb871e3583"></a>
@@ -1313,7 +1313,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   ```lm2
   if: settingsChanged
-      crypto\certificate\mbedtls\mbedtls_x509_csr_init(csr)
+      crypto.certificate\mbedtls\mbedtls_x509_csr_init(csr)
       settingsChanged := 0
   ```
 
@@ -1329,14 +1329,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509write_crt_init`](../../docs/core_catalog/bindings/crypto.lm2#L1624)
+- [`crypto.certificate\mbedtls_x509write_crt_init`](../../docs/core_catalog/bindings/crypto.lm2#L1624)
 
   Initialize a CRT writing context
 
   **Call shape [`mbedtls_x509write_crt_init`](../../docs/core_catalog/bindings/crypto.lm2#L1624):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_init(input_ctx)
+  crypto.certificate\mbedtls\mbedtls_x509write_crt_init(input_ctx)
   ```
 
   <details>
@@ -1359,14 +1359,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509write_csr_init`](../../docs/core_catalog/bindings/crypto.lm2#L1640)
+- [`crypto.certificate\mbedtls_x509write_csr_init`](../../docs/core_catalog/bindings/crypto.lm2#L1640)
 
   Initialize a CSR context
 
   **Call shape [`mbedtls_x509write_csr_init`](../../docs/core_catalog/bindings/crypto.lm2#L1640):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_csr_init(input_ctx)
+  crypto.certificate\mbedtls\mbedtls_x509write_csr_init(input_ctx)
   ```
 
   <details>
@@ -1401,7 +1401,7 @@ Settings control subsequent work; a callback connects an event to an application
 | `serial`, `serial_len` | Serial number as an MPI or big-endian byte array; `serial_len` is the array length. |
 | `not_before`, `not_after` | UTC validity endpoints as `YYYYMMDDhhmmss` strings. |
 
-- [`crypto\certificate\mbedtls_x509write_crt_set_authority_key_identifier`](../../docs/core_catalog/bindings/crypto.lm2#L1601)
+- [`crypto.certificate\mbedtls_x509write_crt_set_authority_key_identifier`](../../docs/core_catalog/bindings/crypto.lm2#L1601)
 
   Set the authorityKeyIdentifier extension for a CRT Requires that mbedtls_x509write_crt_set_issuer_key() has been called before
 
@@ -1410,7 +1410,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`mbedtls_x509write_crt_set_authority_key_identifier`](../../docs/core_catalog/bindings/crypto.lm2#L1601):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_authority_key_identifier(input_ctx)
+  crypto.certificate\mbedtls\mbedtls_x509write_crt_set_authority_key_identifier(input_ctx)
   ```
 
   **C implementation:** [x509write_crt.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=en#line-279)
@@ -1423,7 +1423,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509write_crt_set_basic_constraints`](../../docs/core_catalog/bindings/crypto.lm2#L1150)
+- [`crypto.certificate\mbedtls_x509write_crt_set_basic_constraints`](../../docs/core_catalog/bindings/crypto.lm2#L1150)
 
   Set the basicConstraints extension for a CRT
 
@@ -1432,7 +1432,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`mbedtls_x509write_crt_set_basic_constraints`](../../docs/core_catalog/bindings/crypto.lm2#L1150):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_basic_constraints(input_ctx input_is_ca input_max_pathlen)
+  crypto.certificate\mbedtls\mbedtls_x509write_crt_set_basic_constraints(input_ctx input_is_ca input_max_pathlen)
   ```
 
   **C implementation:** [x509write_crt.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=en#line-167)
@@ -1445,7 +1445,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509write_crt_set_ext_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L1177)
+- [`crypto.certificate\mbedtls_x509write_crt_set_ext_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L1177)
 
   Set the Extended Key Usage Extension (e.g. MBEDTLS_OID_SERVER_AUTH)
 
@@ -1454,7 +1454,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`mbedtls_x509write_crt_set_ext_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L1177):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_ext_key_usage(input_ctx input_exts)
+  crypto.certificate\mbedtls\mbedtls_x509write_crt_set_ext_key_usage(input_ctx input_exts)
   ```
 
   **C implementation:** [x509write_crt.c:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=en#line-328)
@@ -1467,7 +1467,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509write_crt_set_extension`](../../docs/core_catalog/bindings/crypto.lm2#L1121)
+- [`crypto.certificate\mbedtls_x509write_crt_set_extension`](../../docs/core_catalog/bindings/crypto.lm2#L1121)
 
   Generic function to add to or replace an extension in the CRT
 
@@ -1476,7 +1476,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`mbedtls_x509write_crt_set_extension`](../../docs/core_catalog/bindings/crypto.lm2#L1121):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_extension(input_ctx input_oid input_oid_len input_critical input_val input_val_len)
+  crypto.certificate\mbedtls\mbedtls_x509write_crt_set_extension(input_ctx input_oid input_oid_len input_critical input_val input_val_len)
   ```
 
   **C implementation:** [x509write_crt.c:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=en#line-158)
@@ -1489,14 +1489,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509write_crt_set_issuer_key`](../../docs/core_catalog/bindings/crypto.lm2#L1217)
+- [`crypto.certificate\mbedtls_x509write_crt_set_issuer_key`](../../docs/core_catalog/bindings/crypto.lm2#L1217)
 
   Set the issuer key used for signing the certificate
 
   **Call shape [`mbedtls_x509write_crt_set_issuer_key`](../../docs/core_catalog/bindings/crypto.lm2#L1217):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_issuer_key(input_ctx input_key)
+  crypto.certificate\mbedtls\mbedtls_x509write_crt_set_issuer_key(input_ctx input_key)
   ```
 
   **C implementation:** [x509write_crt.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=en#line-78)
@@ -1509,7 +1509,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509write_crt_set_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L1301)
+- [`crypto.certificate\mbedtls_x509write_crt_set_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L1301)
 
   Set the Key Usage Extension flags (e.g. MBEDTLS_X509_KU_DIGITAL_SIGNATURE | MBEDTLS_X509_KU_KEY_CERT_SIGN)
 
@@ -1518,7 +1518,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`mbedtls_x509write_crt_set_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L1301):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_key_usage(input_ctx input_key_usage)
+  crypto.certificate\mbedtls\mbedtls_x509write_crt_set_key_usage(input_ctx input_key_usage)
   ```
 
   **C implementation:** [x509write_crt.c:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=en#line-287)
@@ -1531,14 +1531,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509write_crt_set_md_alg`](../../docs/core_catalog/bindings/crypto.lm2#L1162)
+- [`crypto.certificate\mbedtls_x509write_crt_set_md_alg`](../../docs/core_catalog/bindings/crypto.lm2#L1162)
 
   Set the MD algorithm to use for the signature (e.g. MBEDTLS_MD_SHA1)
 
   **Call shape [`mbedtls_x509write_crt_set_md_alg`](../../docs/core_catalog/bindings/crypto.lm2#L1162):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_md_alg(input_ctx input_md_alg)
+  crypto.certificate\mbedtls\mbedtls_x509write_crt_set_md_alg(input_ctx input_md_alg)
   ```
 
   **C implementation:** [x509write_crt.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=en#line-66)
@@ -1551,7 +1551,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509write_crt_set_ns_cert_type`](../../docs/core_catalog/bindings/crypto.lm2#L1287)
+- [`crypto.certificate\mbedtls_x509write_crt_set_ns_cert_type`](../../docs/core_catalog/bindings/crypto.lm2#L1287)
 
   Set the Netscape Cert Type flags (e.g. MBEDTLS_X509_NS_CERT_TYPE_SSL_CLIENT | MBEDTLS_X509_NS_CERT_TYPE_EMAIL)
 
@@ -1560,7 +1560,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`mbedtls_x509write_crt_set_ns_cert_type`](../../docs/core_catalog/bindings/crypto.lm2#L1287):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_ns_cert_type(input_ctx input_ns_cert_type)
+  crypto.certificate\mbedtls\mbedtls_x509write_crt_set_ns_cert_type(input_ctx input_ns_cert_type)
   ```
 
   **C implementation:** [x509write_crt.c:369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=en#line-369)
@@ -1573,7 +1573,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509write_crt_set_serial`](../../docs/core_catalog/bindings/crypto.lm2#L1191)
+- [`crypto.certificate\mbedtls_x509write_crt_set_serial`](../../docs/core_catalog/bindings/crypto.lm2#L1191)
 
   Set the serial number for a Certificate.
 
@@ -1582,7 +1582,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`mbedtls_x509write_crt_set_serial`](../../docs/core_catalog/bindings/crypto.lm2#L1191):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_serial(input_ctx input_serial)
+  crypto.certificate\mbedtls\mbedtls_x509write_crt_set_serial(input_ctx input_serial)
   ```
 
   <details>
@@ -1609,7 +1609,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509write_crt_set_serial_raw`](../../docs/core_catalog/bindings/crypto.lm2#L1241)
+- [`crypto.certificate\mbedtls_x509write_crt_set_serial_raw`](../../docs/core_catalog/bindings/crypto.lm2#L1241)
 
   Set the serial number for a Certificate.
 
@@ -1620,7 +1620,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`mbedtls_x509write_crt_set_serial_raw`](../../docs/core_catalog/bindings/crypto.lm2#L1241):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_serial_raw(input_ctx input_serial input_serial_len)
+  crypto.certificate\mbedtls\mbedtls_x509write_crt_set_serial_raw(input_ctx input_serial input_serial_len)
   ```
 
   **C implementation:** [x509write_crt.c:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=en#line-122)
@@ -1633,14 +1633,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509write_crt_set_subject_key`](../../docs/core_catalog/bindings/crypto.lm2#L1224)
+- [`crypto.certificate\mbedtls_x509write_crt_set_subject_key`](../../docs/core_catalog/bindings/crypto.lm2#L1224)
 
   Set the subject public key for the certificate
 
   **Call shape [`mbedtls_x509write_crt_set_subject_key`](../../docs/core_catalog/bindings/crypto.lm2#L1224):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_key(input_ctx input_key)
+  crypto.certificate\mbedtls\mbedtls_x509write_crt_set_subject_key(input_ctx input_key)
   ```
 
   **C implementation:** [x509write_crt.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=en#line-72)
@@ -1653,7 +1653,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509write_crt_set_subject_key_identifier`](../../docs/core_catalog/bindings/crypto.lm2#L1609)
+- [`crypto.certificate\mbedtls_x509write_crt_set_subject_key_identifier`](../../docs/core_catalog/bindings/crypto.lm2#L1609)
 
   Set the subjectKeyIdentifier extension for a CRT Requires that mbedtls_x509write_crt_set_subject_key() has been called before
 
@@ -1662,7 +1662,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`mbedtls_x509write_crt_set_subject_key_identifier`](../../docs/core_catalog/bindings/crypto.lm2#L1609):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_key_identifier(input_ctx)
+  crypto.certificate\mbedtls\mbedtls_x509write_crt_set_subject_key_identifier(input_ctx)
   ```
 
   <a id="worked-capi_ddab7ee83b58725f"></a>
@@ -1672,7 +1672,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   ```lm2
   int:
-      status := crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_key_identifier(ctx)
+      status := crypto.certificate\mbedtls\mbedtls_x509write_crt_set_subject_key_identifier(ctx)
       succeeded := status = 0
   ```
 
@@ -1688,7 +1688,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509write_crt_set_validity`](../../docs/core_catalog/bindings/crypto.lm2#L1099)
+- [`crypto.certificate\mbedtls_x509write_crt_set_validity`](../../docs/core_catalog/bindings/crypto.lm2#L1099)
 
   Set the validity period for a Certificate Timestamps should be in string format for UTC timezone i.e. "YYYYMMDDhhmmss" e.g. "20131231235959" for December 31st 2013 at 23:59:59
 
@@ -1698,7 +1698,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`mbedtls_x509write_crt_set_validity`](../../docs/core_catalog/bindings/crypto.lm2#L1099):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_validity(input_ctx input_not_before input_not_after)
+  crypto.certificate\mbedtls\mbedtls_x509write_crt_set_validity(input_ctx input_not_before input_not_after)
   ```
 
   **C implementation:** [x509write_crt.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=en#line-135)
@@ -1711,7 +1711,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509write_csr_set_extension`](../../docs/core_catalog/bindings/crypto.lm2#L1338)
+- [`crypto.certificate\mbedtls_x509write_csr_set_extension`](../../docs/core_catalog/bindings/crypto.lm2#L1338)
 
   Generic function to add to or replace an extension in the CSR
 
@@ -1720,7 +1720,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`mbedtls_x509write_csr_set_extension`](../../docs/core_catalog/bindings/crypto.lm2#L1338):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_csr_set_extension(input_ctx input_oid input_oid_len input_critical input_val input_val_len)
+  crypto.certificate\mbedtls\mbedtls_x509write_csr_set_extension(input_ctx input_oid input_oid_len input_critical input_val input_val_len)
   ```
 
   **C implementation:** [x509write_csr.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_csr.c&lang=en#line-73)
@@ -1733,14 +1733,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509write_csr_set_key`](../../docs/core_catalog/bindings/crypto.lm2#L1376)
+- [`crypto.certificate\mbedtls_x509write_csr_set_key`](../../docs/core_catalog/bindings/crypto.lm2#L1376)
 
   Set the key for a CSR (public key will be included, private key used to sign the CSR when writing it)
 
   **Call shape [`mbedtls_x509write_csr_set_key`](../../docs/core_catalog/bindings/crypto.lm2#L1376):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_csr_set_key(input_ctx input_key)
+  crypto.certificate\mbedtls\mbedtls_x509write_csr_set_key(input_ctx input_key)
   ```
 
   **C implementation:** [x509write_csr.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_csr.c&lang=en#line-61)
@@ -1753,7 +1753,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509write_csr_set_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L1422)
+- [`crypto.certificate\mbedtls_x509write_csr_set_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L1422)
 
   Set the Key Usage Extension flags (e.g. MBEDTLS_X509_KU_DIGITAL_SIGNATURE | MBEDTLS_X509_KU_KEY_CERT_SIGN)
 
@@ -1762,7 +1762,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`mbedtls_x509write_csr_set_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L1422):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_csr_set_key_usage(input_ctx input_key_usage)
+  crypto.certificate\mbedtls\mbedtls_x509write_csr_set_key_usage(input_ctx input_key_usage)
   ```
 
   <details>
@@ -1788,14 +1788,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509write_csr_set_md_alg`](../../docs/core_catalog/bindings/crypto.lm2#L1350)
+- [`crypto.certificate\mbedtls_x509write_csr_set_md_alg`](../../docs/core_catalog/bindings/crypto.lm2#L1350)
 
   Set the MD algorithm to use for the signature (e.g. MBEDTLS_MD_SHA1)
 
   **Call shape [`mbedtls_x509write_csr_set_md_alg`](../../docs/core_catalog/bindings/crypto.lm2#L1350):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_csr_set_md_alg(input_ctx input_md_alg)
+  crypto.certificate\mbedtls\mbedtls_x509write_csr_set_md_alg(input_ctx input_md_alg)
   ```
 
   **C implementation:** [x509write_csr.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_csr.c&lang=en#line-56)
@@ -1808,7 +1808,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509write_csr_set_ns_cert_type`](../../docs/core_catalog/bindings/crypto.lm2#L1435)
+- [`crypto.certificate\mbedtls_x509write_csr_set_ns_cert_type`](../../docs/core_catalog/bindings/crypto.lm2#L1435)
 
   Set the Netscape Cert Type flags (e.g. MBEDTLS_X509_NS_CERT_TYPE_SSL_CLIENT | MBEDTLS_X509_NS_CERT_TYPE_EMAIL)
 
@@ -1817,7 +1817,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`mbedtls_x509write_csr_set_ns_cert_type`](../../docs/core_catalog/bindings/crypto.lm2#L1435):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_csr_set_ns_cert_type(input_ctx input_ns_cert_type)
+  crypto.certificate\mbedtls\mbedtls_x509write_csr_set_ns_cert_type(input_ctx input_ns_cert_type)
   ```
 
   **C implementation:** [x509write_csr.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_csr.c&lang=en#line-111)
@@ -1841,7 +1841,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `san_list` | Subject alternative-name list for the SAN extension. |
 | `version` | `MBEDTLS_X509_CRT_VERSION_*` version code. |
 
-- [`crypto\certificate\mbedtls_x509write_crt_set_issuer_name`](../../docs/core_catalog/bindings/crypto.lm2#L1069)
+- [`crypto.certificate\mbedtls_x509write_crt_set_issuer_name`](../../docs/core_catalog/bindings/crypto.lm2#L1069)
 
   Set the issuer name for a Certificate Issuer names should contain a comma-separated list of OID types and values: e.g. "C=UK,O=ARM,CN=Mbed TLS CA"
 
@@ -1851,7 +1851,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`mbedtls_x509write_crt_set_issuer_name`](../../docs/core_catalog/bindings/crypto.lm2#L1069):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_issuer_name(input_ctx input_issuer_name)
+  crypto.certificate\mbedtls\mbedtls_x509write_crt_set_issuer_name(input_ctx input_issuer_name)
   ```
 
   **C implementation:** [x509write_crt.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=en#line-91)
@@ -1864,7 +1864,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509write_crt_set_subject_alternative_name`](../../docs/core_catalog/bindings/crypto.lm2#L1205)
+- [`crypto.certificate\mbedtls_x509write_crt_set_subject_alternative_name`](../../docs/core_catalog/bindings/crypto.lm2#L1205)
 
   Set Subject Alternative Name
 
@@ -1873,7 +1873,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`mbedtls_x509write_crt_set_subject_alternative_name`](../../docs/core_catalog/bindings/crypto.lm2#L1205):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_alternative_name(input_ctx input_san_list)
+  crypto.certificate\mbedtls\mbedtls_x509write_crt_set_subject_alternative_name(input_ctx input_san_list)
   ```
 
   <details>
@@ -1895,7 +1895,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509write_crt_set_subject_name`](../../docs/core_catalog/bindings/crypto.lm2#L1083)
+- [`crypto.certificate\mbedtls_x509write_crt_set_subject_name`](../../docs/core_catalog/bindings/crypto.lm2#L1083)
 
   Set the subject name for a Certificate Subject names should contain a comma-separated list of OID types and values: e.g. "C=UK,O=ARM,CN=Mbed TLS Server 1"
 
@@ -1905,7 +1905,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`mbedtls_x509write_crt_set_subject_name`](../../docs/core_catalog/bindings/crypto.lm2#L1083):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_name(input_ctx input_subject_name)
+  crypto.certificate\mbedtls\mbedtls_x509write_crt_set_subject_name(input_ctx input_subject_name)
   ```
 
   **C implementation:** [x509write_crt.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=en#line-84)
@@ -1918,14 +1918,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509write_crt_set_version`](../../docs/core_catalog/bindings/crypto.lm2#L1134)
+- [`crypto.certificate\mbedtls_x509write_crt_set_version`](../../docs/core_catalog/bindings/crypto.lm2#L1134)
 
   Set the version for a Certificate Default: MBEDTLS_X509_CRT_VERSION_3
 
   **Call shape [`mbedtls_x509write_crt_set_version`](../../docs/core_catalog/bindings/crypto.lm2#L1134):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_version(input_ctx input_version)
+  crypto.certificate\mbedtls\mbedtls_x509write_crt_set_version(input_ctx input_version)
   ```
 
   <a id="worked-capi_b62a65e226a8b98a"></a>
@@ -1935,7 +1935,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   ```lm2
   if: settingsChanged
-      crypto\certificate\mbedtls\mbedtls_x509write_crt_set_version(ctx version)
+      crypto.certificate\mbedtls\mbedtls_x509write_crt_set_version(ctx version)
       settingsChanged := 0
   ```
 
@@ -1951,7 +1951,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509write_csr_set_subject_alternative_name`](../../docs/core_catalog/bindings/crypto.lm2#L1364)
+- [`crypto.certificate\mbedtls_x509write_csr_set_subject_alternative_name`](../../docs/core_catalog/bindings/crypto.lm2#L1364)
 
   Set Subject Alternative Name
 
@@ -1960,7 +1960,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`mbedtls_x509write_csr_set_subject_alternative_name`](../../docs/core_catalog/bindings/crypto.lm2#L1364):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_csr_set_subject_alternative_name(input_ctx input_san_list)
+  crypto.certificate\mbedtls\mbedtls_x509write_csr_set_subject_alternative_name(input_ctx input_san_list)
   ```
 
   <details>
@@ -1981,7 +1981,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509write_csr_set_subject_name`](../../docs/core_catalog/bindings/crypto.lm2#L1316)
+- [`crypto.certificate\mbedtls_x509write_csr_set_subject_name`](../../docs/core_catalog/bindings/crypto.lm2#L1316)
 
   Set the subject name for a CSR Subject names should contain a comma-separated list of OID types and values: e.g. "C=UK,O=ARM,CN=Mbed TLS Server 1"
 
@@ -1991,7 +1991,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`mbedtls_x509write_csr_set_subject_name`](../../docs/core_catalog/bindings/crypto.lm2#L1316):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_csr_set_subject_name(input_ctx input_subject_name)
+  crypto.certificate\mbedtls\mbedtls_x509write_csr_set_subject_name(input_ctx input_subject_name)
   ```
 
   **C implementation:** [x509write_csr.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_csr.c&lang=en#line-66)
@@ -2018,14 +2018,14 @@ Queries read certificate fields; initialization and release manage the context l
 | `t1`, `t2`, `from`, `to` | Calendar values to compare; future/past checks compare `from/to` with the current system time. |
 | `tt`, `now` | Input `mbedtls_time_t` time and output UTC calendar fields. |
 
-- [`crypto\certificate\mbedtls_x509_crt_free`](../../docs/core_catalog/bindings/crypto.lm2#L1525)
+- [`crypto.certificate\mbedtls_x509_crt_free`](../../docs/core_catalog/bindings/crypto.lm2#L1525)
 
   Unallocate all certificate data
 
   **Call shape [`mbedtls_x509_crt_free`](../../docs/core_catalog/bindings/crypto.lm2#L1525):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_free(input_crt)
+  crypto.certificate\mbedtls\mbedtls_x509_crt_free(input_crt)
   ```
 
   **C implementation:** [x509_crt.c:3237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=en#line-3237)
@@ -2038,7 +2038,7 @@ Queries read certificate fields; initialization and release manage the context l
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509_crt_get_ca_istrue`](../../docs/core_catalog/bindings/crypto.lm2#L1464)
+- [`crypto.certificate\mbedtls_x509_crt_get_ca_istrue`](../../docs/core_catalog/bindings/crypto.lm2#L1464)
 
   Access the ca_istrue field
 
@@ -2049,7 +2049,7 @@ Queries read certificate fields; initialization and release manage the context l
   **Call shape [`mbedtls_x509_crt_get_ca_istrue`](../../docs/core_catalog/bindings/crypto.lm2#L1464):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_get_ca_istrue(input_crt)
+  crypto.certificate\mbedtls\mbedtls_x509_crt_get_ca_istrue(input_crt)
   ```
 
   **C implementation:** [x509_crt.c:3303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=en#line-3303)
@@ -2062,7 +2062,7 @@ Queries read certificate fields; initialization and release manage the context l
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509_crt_has_ext_type`](../../docs/core_catalog/bindings/crypto.lm2#L706)
+- [`crypto.certificate\mbedtls_x509_crt_has_ext_type`](../../docs/core_catalog/bindings/crypto.lm2#L706)
 
   Query certificate for given extension type
 
@@ -2072,7 +2072,7 @@ Queries read certificate fields; initialization and release manage the context l
   **Call shape [`mbedtls_x509_crt_has_ext_type`](../../docs/core_catalog/bindings/crypto.lm2#L706):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_has_ext_type(input_ctx input_ext_type)
+  crypto.certificate\mbedtls\mbedtls_x509_crt_has_ext_type(input_ctx input_ext_type)
   ```
 
   **Implementation in header:** [x509_crt.h:913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fx509_crt.h&lang=en#line-913) · [LMX adapter: crypto.lm2:696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-696)
@@ -2085,7 +2085,7 @@ Queries read certificate fields; initialization and release manage the context l
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509_crt_info`](../../docs/core_catalog/bindings/crypto.lm2#L589)
+- [`crypto.certificate\mbedtls_x509_crt_info`](../../docs/core_catalog/bindings/crypto.lm2#L589)
 
   Returns an informational string about the certificate.
 
@@ -2095,7 +2095,7 @@ Queries read certificate fields; initialization and release manage the context l
   **Call shape [`mbedtls_x509_crt_info`](../../docs/core_catalog/bindings/crypto.lm2#L589):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_info(input_buf input_size input_prefix input_crt)
+  crypto.certificate\mbedtls\mbedtls_x509_crt_info(input_buf input_size input_prefix input_crt)
   ```
 
   <details>
@@ -2115,14 +2115,14 @@ Queries read certificate fields; initialization and release manage the context l
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509_crt_init`](../../docs/core_catalog/bindings/crypto.lm2#L1531)
+- [`crypto.certificate\mbedtls_x509_crt_init`](../../docs/core_catalog/bindings/crypto.lm2#L1531)
 
   Initialize a certificate (chain)
 
   **Call shape [`mbedtls_x509_crt_init`](../../docs/core_catalog/bindings/crypto.lm2#L1531):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_init(input_crt)
+  crypto.certificate\mbedtls\mbedtls_x509_crt_init(input_crt)
   ```
 
   <details>
@@ -2142,14 +2142,14 @@ Queries read certificate fields; initialization and release manage the context l
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509_crt_restart_free`](../../docs/core_catalog/bindings/crypto.lm2#L1542)
+- [`crypto.certificate\mbedtls_x509_crt_restart_free`](../../docs/core_catalog/bindings/crypto.lm2#L1542)
 
   Free the components of a restart context
 
   **Call shape [`mbedtls_x509_crt_restart_free`](../../docs/core_catalog/bindings/crypto.lm2#L1542):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_restart_free(input_ctx)
+  crypto.certificate\mbedtls\mbedtls_x509_crt_restart_free(input_ctx)
   ```
 
   **C implementation:** [x509_crt.c:3292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=en#line-3292)
@@ -2162,14 +2162,14 @@ Queries read certificate fields; initialization and release manage the context l
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509_crt_restart_init`](../../docs/core_catalog/bindings/crypto.lm2#L1549)
+- [`crypto.certificate\mbedtls_x509_crt_restart_init`](../../docs/core_catalog/bindings/crypto.lm2#L1549)
 
   Initialize a restart context
 
   **Call shape [`mbedtls_x509_crt_restart_init`](../../docs/core_catalog/bindings/crypto.lm2#L1549):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_restart_init(input_ctx)
+  crypto.certificate\mbedtls\mbedtls_x509_crt_restart_init(input_ctx)
   ```
 
   **C implementation:** [x509_crt.c:3274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=en#line-3274)
@@ -2182,7 +2182,7 @@ Queries read certificate fields; initialization and release manage the context l
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509_dn_get_next`](../../docs/core_catalog/bindings/crypto.lm2#L1577)
+- [`crypto.certificate\mbedtls_x509_dn_get_next`](../../docs/core_catalog/bindings/crypto.lm2#L1577)
 
   Return the next relative DN in an X509 name.
 
@@ -2192,7 +2192,7 @@ Queries read certificate fields; initialization and release manage the context l
   **Call shape [`mbedtls_x509_dn_get_next`](../../docs/core_catalog/bindings/crypto.lm2#L1577):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_dn_get_next(input_dn)
+  crypto.certificate\mbedtls\mbedtls_x509_dn_get_next(input_dn)
   ```
 
   <details>
@@ -2213,7 +2213,7 @@ Queries read certificate fields; initialization and release manage the context l
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509_dn_gets`](../../docs/core_catalog/bindings/crypto.lm2#L657)
+- [`crypto.certificate\mbedtls_x509_dn_gets`](../../docs/core_catalog/bindings/crypto.lm2#L657)
 
   Store the certificate DN in printable form into buf; no more than size characters will be written.
 
@@ -2223,7 +2223,7 @@ Queries read certificate fields; initialization and release manage the context l
   **Call shape [`mbedtls_x509_dn_gets`](../../docs/core_catalog/bindings/crypto.lm2#L657):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_dn_gets(input_buf input_size input_dn)
+  crypto.certificate\mbedtls\mbedtls_x509_dn_gets(input_buf input_size input_dn)
   ```
 
   <details>
@@ -2244,14 +2244,14 @@ Queries read certificate fields; initialization and release manage the context l
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509_free_subject_alt_name`](../../docs/core_catalog/bindings/crypto.lm2#L1588)
+- [`crypto.certificate\mbedtls_x509_free_subject_alt_name`](../../docs/core_catalog/bindings/crypto.lm2#L1588)
 
   Unallocate all data related to subject alternative name
 
   **Call shape [`mbedtls_x509_free_subject_alt_name`](../../docs/core_catalog/bindings/crypto.lm2#L1588):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_free_subject_alt_name(input_san)
+  crypto.certificate\mbedtls\mbedtls_x509_free_subject_alt_name(input_san)
   ```
 
   **C implementation:** [x509.c:1503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509.c&lang=en#line-1503)
@@ -2264,7 +2264,7 @@ Queries read certificate fields; initialization and release manage the context l
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509_serial_gets`](../../docs/core_catalog/bindings/crypto.lm2#L641)
+- [`crypto.certificate\mbedtls_x509_serial_gets`](../../docs/core_catalog/bindings/crypto.lm2#L641)
 
   Store the certificate serial in printable form into buf; no more than size characters will be written.
 
@@ -2274,7 +2274,7 @@ Queries read certificate fields; initialization and release manage the context l
   **Call shape [`mbedtls_x509_serial_gets`](../../docs/core_catalog/bindings/crypto.lm2#L641):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_serial_gets(input_buf input_size input_serial)
+  crypto.certificate\mbedtls\mbedtls_x509_serial_gets(input_buf input_size input_serial)
   ```
 
   <details>
@@ -2295,7 +2295,7 @@ Queries read certificate fields; initialization and release manage the context l
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509_string_to_names`](../../docs/core_catalog/bindings/crypto.lm2#L1451)
+- [`crypto.certificate\mbedtls_x509_string_to_names`](../../docs/core_catalog/bindings/crypto.lm2#L1451)
 
   Convert the certificate DN string `name` into a linked list of mbedtls_x509_name (equivalent to mbedtls_asn1_named_data).
 
@@ -2304,7 +2304,7 @@ Queries read certificate fields; initialization and release manage the context l
   **Call shape [`mbedtls_x509_string_to_names`](../../docs/core_catalog/bindings/crypto.lm2#L1451):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_string_to_names(input_head input_name)
+  crypto.certificate\mbedtls\mbedtls_x509_string_to_names(input_head input_name)
   ```
 
   <details>
@@ -2326,7 +2326,7 @@ Queries read certificate fields; initialization and release manage the context l
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509_time_cmp`](../../docs/core_catalog/bindings/crypto.lm2#L1488)
+- [`crypto.certificate\mbedtls_x509_time_cmp`](../../docs/core_catalog/bindings/crypto.lm2#L1488)
 
   Compare pair of mbedtls_x509_time.
 
@@ -2337,7 +2337,7 @@ Queries read certificate fields; initialization and release manage the context l
   **Call shape [`mbedtls_x509_time_cmp`](../../docs/core_catalog/bindings/crypto.lm2#L1488):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_time_cmp(input_t1 input_t2)
+  crypto.certificate\mbedtls\mbedtls_x509_time_cmp(input_t1 input_t2)
   ```
 
   **C implementation:** [x509.c:1036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509.c&lang=en#line-1036)
@@ -2350,7 +2350,7 @@ Queries read certificate fields; initialization and release manage the context l
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509_time_gmtime`](../../docs/core_catalog/bindings/crypto.lm2#L553)
+- [`crypto.certificate\mbedtls_x509_time_gmtime`](../../docs/core_catalog/bindings/crypto.lm2#L553)
 
   Fill mbedtls_x509_time with provided mbedtls_time_t.
 
@@ -2360,7 +2360,7 @@ Queries read certificate fields; initialization and release manage the context l
   **Call shape [`mbedtls_x509_time_gmtime`](../../docs/core_catalog/bindings/crypto.lm2#L553):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_time_gmtime(input_tt input_now)
+  crypto.certificate\mbedtls\mbedtls_x509_time_gmtime(input_tt input_now)
   ```
 
   **C implementation:** [x509.c:1053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509.c&lang=en#line-1053)
@@ -2373,7 +2373,7 @@ Queries read certificate fields; initialization and release manage the context l
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509_time_is_future`](../../docs/core_catalog/bindings/crypto.lm2#L1476)
+- [`crypto.certificate\mbedtls_x509_time_is_future`](../../docs/core_catalog/bindings/crypto.lm2#L1476)
 
   Check a given mbedtls_x509_time against the system time and tell if it's in the future.
 
@@ -2383,7 +2383,7 @@ Queries read certificate fields; initialization and release manage the context l
   **Call shape [`mbedtls_x509_time_is_future`](../../docs/core_catalog/bindings/crypto.lm2#L1476):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_time_is_future(input_from)
+  crypto.certificate\mbedtls\mbedtls_x509_time_is_future(input_from)
   ```
 
   <details>
@@ -2404,7 +2404,7 @@ Queries read certificate fields; initialization and release manage the context l
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\certificate\mbedtls_x509_time_is_past`](../../docs/core_catalog/bindings/crypto.lm2#L1499)
+- [`crypto.certificate\mbedtls_x509_time_is_past`](../../docs/core_catalog/bindings/crypto.lm2#L1499)
 
   Check a given mbedtls_x509_time against the system time and tell if it's in the past.
 
@@ -2414,7 +2414,7 @@ Queries read certificate fields; initialization and release manage the context l
   **Call shape [`mbedtls_x509_time_is_past`](../../docs/core_catalog/bindings/crypto.lm2#L1499):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_time_is_past(input_to)
+  crypto.certificate\mbedtls\mbedtls_x509_time_is_past(input_to)
   ```
 
   <a id="worked-capi_101ccdbd31d66311"></a>
@@ -2423,7 +2423,7 @@ Queries read certificate fields; initialization and release manage the context l
   Record the answer from `mbedtls_x509_time_is_past` and count true results.
 
   ```lm2
-  int: matches := 0, flag := crypto\certificate\mbedtls\mbedtls_x509_time_is_past(to)
+  int: matches := 0, flag := crypto.certificate\mbedtls\mbedtls_x509_time_is_past(to)
   if: flag
       matches += 1
   ```

@@ -35,12 +35,12 @@
 | `eth_ret`, `ip_ret`, `hwaddrp`, `q`, `ip6addr` | Поиск соседа получает IP-адрес и возвращает найденные адреса через eth_ret/ip_ret или hwaddrp. Q — пакет, который lwIP ставит в очередь, пока выясняет адрес следующего узла. |
 | `dataptr`, `len`, `proto`, `proto_len`, `chksum_len`, `src_addr`, `dest_addr`, `c`, `src`, `dest` | Checksum читает len байтов dataptr либо pbuf; proto и адреса источника src/назначения dest задают pseudo-header, proto_len/chksum_len — полную и проверяемую длину в байтах. Chksum_copy копирует src в dst. ICMP c — код причины, src_addr/dest_addr — адреса сообщения. |
 
-- [`net\acd_netif_ip_addr_changed`](../../docs/core_catalog/bindings/net.lm2#L20957)
+- [`net.acd_netif_ip_addr_changed`](../../docs/core_catalog/bindings/net.lm2#L20957)
 
   **Форма вызова [`acd_netif_ip_addr_changed`](../../docs/core_catalog/bindings/net.lm2#L20957):**
 
   ```lm2
-  net\lwip\acd_netif_ip_addr_changed(input_netif input_old_addr input_new_addr)
+  net.lwip\acd_netif_ip_addr_changed(input_netif input_old_addr input_new_addr)
   ```
 
   **Реализация C:** [acd.c:525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Facd.c&lang=ru#line-525)
@@ -53,14 +53,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\ipsubnet_create`](../../docs/core_catalog/bindings/net.lm2#L696)
+- [`net.ipsubnet_create`](../../docs/core_catalog/bindings/net.lm2#L696)
 
   Создайте представление IP-подсети из адреса IP и дополнительной сетевой маски или количества bit.
 
   **Форма вызова [`apr_ipsubnet_create`](../../docs/core_catalog/bindings/net.lm2#L696):**
 
   ```lm2
-  net\apr\ipsubnet_create(input_ipsub input_ipstr input_mask_or_numbits input_p)
+  net.apr\ipsubnet_create(input_ipsub input_ipstr input_mask_or_numbits input_p)
   ```
 
   **Реализация C:** [sockaddr.c:1132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockaddr.c&lang=ru#line-1132)
@@ -73,7 +73,7 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`net\ipsubnet_test`](../../docs/core_catalog/bindings/net.lm2#L202)
+- [`net.ipsubnet_test`](../../docs/core_catalog/bindings/net.lm2#L202)
 
   Проверьте адрес IP в apr_sockaddr_t на соответствие предварительно созданному представлению IP-подсети.
 
@@ -82,7 +82,7 @@
   **Форма вызова [`apr_ipsubnet_test`](../../docs/core_catalog/bindings/net.lm2#L202):**
 
   ```lm2
-  net\apr\ipsubnet_test(input_ipsub input_sa)
+  net.apr\ipsubnet_test(input_ipsub input_sa)
   ```
 
   **Реализация C:** [sockaddr.c:1198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockaddr.c&lang=ru#line-1198)
@@ -95,14 +95,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`net\parse_addr_port`](../../docs/core_catalog/bindings/net.lm2#L837)
+- [`net.parse_addr_port`](../../docs/core_catalog/bindings/net.lm2#L837)
 
   Проанализируйте имя хоста/адрес IP с идентификатором области и портом.
 
   **Форма вызова [`apr_parse_addr_port`](../../docs/core_catalog/bindings/net.lm2#L837):**
 
   ```lm2
-  net\apr\parse_addr_port(input_addr input_scope_id input_port input_str input_p)
+  net.apr\parse_addr_port(input_addr input_scope_id input_port input_str input_p)
   ```
 
   <details>
@@ -129,14 +129,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`net\sockaddr_equal`](../../docs/core_catalog/bindings/net.lm2#L861)
+- [`net.sockaddr_equal`](../../docs/core_catalog/bindings/net.lm2#L861)
 
   Посмотрите, эквивалентны ли address IP в двух address socket APR. Имеется соответствующая логика для сравнения address IPv6, сопоставленных с IPv4, с address IPv4.
 
   **Форма вызова [`apr_sockaddr_equal`](../../docs/core_catalog/bindings/net.lm2#L861):**
 
   ```lm2
-  net\apr\sockaddr_equal(input_addr1 input_addr2)
+  net.apr\sockaddr_equal(input_addr1 input_addr2)
   ```
 
   <details>
@@ -156,14 +156,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\sockaddr_info_copy`](../../docs/core_catalog/bindings/net.lm2#L753)
+- [`net.sockaddr_info_copy`](../../docs/core_catalog/bindings/net.lm2#L753)
 
   Скопируйте apr_sockaddr_t src в dst в пуле p.
 
   **Форма вызова [`apr_sockaddr_info_copy`](../../docs/core_catalog/bindings/net.lm2#L753):**
 
   ```lm2
-  net\apr\sockaddr_info_copy(input_dst input_src input_p)
+  net.apr\sockaddr_info_copy(input_dst input_src input_p)
   ```
 
   **Реализация C:** [sockaddr.c:705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockaddr.c&lang=ru#line-705)
@@ -176,14 +176,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\sockaddr_info_get`](../../docs/core_catalog/bindings/net.lm2#L738)
+- [`net.sockaddr_info_get`](../../docs/core_catalog/bindings/net.lm2#L738)
 
   Создайте apr_sockaddr_t из имени хоста, семейства адресов и порта.
 
   **Форма вызова [`apr_sockaddr_info_get`](../../docs/core_catalog/bindings/net.lm2#L738):**
 
   ```lm2
-  net\apr\sockaddr_info_get(input_sa input_hostname input_family input_port input_flags input_p)
+  net.apr\sockaddr_info_get(input_sa input_hostname input_family input_port input_flags input_p)
   ```
 
   **Реализация C:** [sockaddr.c:644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockaddr.c&lang=ru#line-644)
@@ -196,14 +196,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\sockaddr_ip_get`](../../docs/core_catalog/bindings/net.lm2#L800)
+- [`net.sockaddr_ip_get`](../../docs/core_catalog/bindings/net.lm2#L800)
 
   Верните адрес IP (в format числовой string адреса) в адресе socket APR. APR выделит storage для адресной string IP из пула apr_sockaddr_t.
 
   **Форма вызова [`apr_sockaddr_ip_get`](../../docs/core_catalog/bindings/net.lm2#L800):**
 
   ```lm2
-  net\apr\sockaddr_ip_get(input_addr input_sockaddr)
+  net.apr\sockaddr_ip_get(input_addr input_sockaddr)
   ```
 
   **Реализация C:** [sockaddr.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockaddr.c&lang=ru#line-173)
@@ -216,14 +216,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\sockaddr_ip_getbuf`](../../docs/core_catalog/bindings/net.lm2#L629)
+- [`net.sockaddr_ip_getbuf`](../../docs/core_catalog/bindings/net.lm2#L629)
 
   Запишите адрес IP (в format числовой string адреса) адреса socket APR `sockaddr` в buffer `buf` (размера `buflen`).
 
   **Форма вызова [`apr_sockaddr_ip_getbuf`](../../docs/core_catalog/bindings/net.lm2#L629):**
 
   ```lm2
-  net\apr\sockaddr_ip_getbuf(input_buf input_buflen input_sockaddr)
+  net.apr\sockaddr_ip_getbuf(input_buf input_buflen input_sockaddr)
   ```
 
   **Реализация C:** [sockaddr.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockaddr.c&lang=ru#line-118)
@@ -236,14 +236,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\sockaddr_is_wildcard`](../../docs/core_catalog/bindings/net.lm2#L872)
+- [`net.sockaddr_is_wildcard`](../../docs/core_catalog/bindings/net.lm2#L872)
 
   Посмотрите, относится ли адрес IP в адресе socket APR к подстановочному адресу для семейства протоколов (например, INADDR_ANY для IPv4).
 
   **Форма вызова [`apr_sockaddr_is_wildcard`](../../docs/core_catalog/bindings/net.lm2#L872):**
 
   ```lm2
-  net\apr\sockaddr_is_wildcard(input_addr)
+  net.apr\sockaddr_is_wildcard(input_addr)
   ```
 
   <a id="worked-capi_97abe7954c805e0b"></a>
@@ -252,7 +252,7 @@
   Сохраним ответ `sockaddr_is_wildcard` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches := 0, flag := net\apr\sockaddr_is_wildcard(addr)
+  int: matches := 0, flag := net.apr\sockaddr_is_wildcard(addr)
   if: flag
       matches += 1
   ```
@@ -276,7 +276,7 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\sockaddr_zone_get`](../../docs/core_catalog/bindings/net.lm2#L665)
+- [`net.sockaddr_zone_get`](../../docs/core_catalog/bindings/net.lm2#L665)
 
   Получите зону object локального адреса канала IPv6. И имя, и идентификатор могут быть NULL; в случае ошибок они не изменяются, если они не NULL.
 
@@ -285,7 +285,7 @@
   **Форма вызова [`apr_sockaddr_zone_get`](../../docs/core_catalog/bindings/net.lm2#L665):**
 
   ```lm2
-  net\apr\sockaddr_zone_get(input_sa input_name input_id input_p)
+  net.apr\sockaddr_zone_get(input_sa input_name input_id input_p)
   ```
 
   **Реализация C:** [sockaddr.c:1270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockaddr.c&lang=ru#line-1270)
@@ -298,7 +298,7 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\sockaddr_zone_set`](../../docs/core_catalog/bindings/net.lm2#L216)
+- [`net.sockaddr_zone_set`](../../docs/core_catalog/bindings/net.lm2#L216)
 
   Установите зону object локального адреса канала IPv6.
 
@@ -307,7 +307,7 @@
   **Форма вызова [`apr_sockaddr_zone_set`](../../docs/core_catalog/bindings/net.lm2#L216):**
 
   ```lm2
-  net\apr\sockaddr_zone_set(input_sa input_zone_id)
+  net.apr\sockaddr_zone_set(input_sa input_zone_id)
   ```
 
   **Реализация C:** [sockaddr.c:1234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockaddr.c&lang=ru#line-1234)
@@ -320,14 +320,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\socket_addr_get`](../../docs/core_catalog/bindings/net.lm2#L712)
+- [`net.socket_addr_get`](../../docs/core_catalog/bindings/net.lm2#L712)
 
   Вернуть адрес, связанный с socket; либо адрес, к которому socket привязан локально, либо адрес узла, к которому подключен socket.
 
   **Форма вызова [`apr_socket_addr_get`](../../docs/core_catalog/bindings/net.lm2#L712):**
 
   ```lm2
-  net\apr\socket_addr_get(input_sa input_which input_sock)
+  net.apr\socket_addr_get(input_sa input_which input_sock)
   ```
 
   **Реализация C:** [sockaddr.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockaddr.c&lang=ru#line-219)
@@ -340,7 +340,7 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\autoip_supplied_address`](../../docs/core_catalog/bindings/net.lm2#L23808)
+- [`net.autoip_supplied_address`](../../docs/core_catalog/bindings/net.lm2#L23808)
 
   проверьте, предоставил ли AutoIP netif->ip_addr
 
@@ -350,7 +350,7 @@
   **Форма вызова [`autoip_supplied_address`](../../docs/core_catalog/bindings/net.lm2#L23808):**
 
   ```lm2
-  net\lwip\autoip_supplied_address(input_netif)
+  net.lwip\autoip_supplied_address(input_netif)
   ```
 
   **Реализация C:** [autoip.c:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fautoip.c&lang=ru#line-363)
@@ -363,12 +363,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\cn_endpoint_equals`](../../docs/core_catalog/bindings/net.lm2#L3661)
+- [`net.cn_endpoint_equals`](../../docs/core_catalog/bindings/net.lm2#L3661)
 
   **Форма вызова [`cn_endpoint_equals`](../../docs/core_catalog/bindings/net.lm2#L3661):**
 
   ```lm2
-  net\cute_net\cn_endpoint_equals(input_a input_b)
+  net.cute_net\cn_endpoint_equals(input_a input_b)
   ```
 
   **Реализация в заголовке:** [cute_net.h:4898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-4898) · [LMX adapter: net.lm2:3655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3655)
@@ -381,12 +381,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\cn_endpoint_init`](../../docs/core_catalog/bindings/net.lm2#L3843)
+- [`net.cn_endpoint_init`](../../docs/core_catalog/bindings/net.lm2#L3843)
 
   **Форма вызова [`cn_endpoint_init`](../../docs/core_catalog/bindings/net.lm2#L3843):**
 
   ```lm2
-  net\cute_net\cn_endpoint_init(input_endpoint input_address_and_port_string)
+  net.cute_net\cn_endpoint_init(input_endpoint input_address_and_port_string)
   ```
 
   **Реализация в заголовке:** [cute_net.h:4817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-4817) · [LMX adapter: net.lm2:3836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3836)
@@ -411,14 +411,14 @@
   MoreSystemsCuteEndpoint:
       return: int
       run:
-          net\cute_net\cn_endpoint_t: first restored other
+          net.cute_net\cn_endpoint_t: first restored other
           text :[128]char
-          Standard\assert(net\cute_net\cn_endpoint_init(@first "127.0.0.1:4000") = 0)
-          net\cute_net\cn_endpoint_to_string(first @text[0] 128)
+          Standard\assert(net.cute_net\cn_endpoint_init(@first "127.0.0.1:4000") = 0)
+          net.cute_net\cn_endpoint_to_string(first @text[0] 128)
           Standard\assert(Standard\strcmp(@text[0] "127.0.0.1:4000") = 0)
-          Standard\assert(net\cute_net\cn_endpoint_init(@restored @text[0]) = 0 && net\cute_net\cn_endpoint_equals(first restored))
-          Standard\assert(net\cute_net\cn_endpoint_init(@other "127.0.0.1:4001") = 0 && net\cute_net\cn_endpoint_equals(first other) = 0)
-          Standard\assert(net\cute_net\cn_endpoint_init(@other "invalid") != 0)
+          Standard\assert(net.cute_net\cn_endpoint_init(@restored @text[0]) = 0 && net.cute_net\cn_endpoint_equals(first restored))
+          Standard\assert(net.cute_net\cn_endpoint_init(@other "127.0.0.1:4001") = 0 && net.cute_net\cn_endpoint_equals(first other) = 0)
+          Standard\assert(net.cute_net\cn_endpoint_init(@other "invalid") != 0)
           Standard\puts("endpoint = 127.0.0.1:4000; port change detected")
           return: 0
   ```
@@ -427,12 +427,12 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_cute_endpoint.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_cute_endpoint.lm3&lang=ru&ref=main#line-1)
 
-- [`net\cn_endpoint_to_string`](../../docs/core_catalog/bindings/net.lm2#L3705)
+- [`net.cn_endpoint_to_string`](../../docs/core_catalog/bindings/net.lm2#L3705)
 
   **Форма вызова [`cn_endpoint_to_string`](../../docs/core_catalog/bindings/net.lm2#L3705):**
 
   ```lm2
-  net\cute_net\cn_endpoint_to_string(input_endpoint input_buffer input_buffer_size)
+  net.cute_net\cn_endpoint_to_string(input_endpoint input_buffer input_buffer_size)
   ```
 
   **Реализация в заголовке:** [cute_net.h:4858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-4858) · [LMX adapter: net.lm2:3697](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3697)
@@ -445,7 +445,7 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\dhcp_supplied_address`](../../docs/core_catalog/bindings/net.lm2#L23513)
+- [`net.dhcp_supplied_address`](../../docs/core_catalog/bindings/net.lm2#L23513)
 
   проверьте, предоставил ли DHCP netif->ip_addr
 
@@ -455,7 +455,7 @@
   **Форма вызова [`dhcp_supplied_address`](../../docs/core_catalog/bindings/net.lm2#L23513):**
 
   ```lm2
-  net\lwip\dhcp_supplied_address(input_netif)
+  net.lwip\dhcp_supplied_address(input_netif)
   ```
 
   **Реализация C:** [dhcp.c:2000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=ru#line-2000)
@@ -468,14 +468,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\dns_gethostbyname`](../../docs/core_catalog/bindings/net.lm2#L19029)
+- [`net.dns_gethostbyname`](../../docs/core_catalog/bindings/net.lm2#L19029)
 
   **Результат:** код возврата err_t.
 
   **Форма вызова [`dns_gethostbyname`](../../docs/core_catalog/bindings/net.lm2#L19029):**
 
   ```lm2
-  net\lwip\dns_gethostbyname(input_hostname input_addr input_found input_callback_arg)
+  net.lwip\dns_gethostbyname(input_hostname input_addr input_found input_callback_arg)
   ```
 
   **Реализация C:** [dns.c:1549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=ru#line-1549)
@@ -488,12 +488,12 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns_gethostbyname_addrtype`](../../docs/core_catalog/bindings/net.lm2#L19051)
+- [`net.dns_gethostbyname_addrtype`](../../docs/core_catalog/bindings/net.lm2#L19051)
 
   **Форма вызова [`dns_gethostbyname_addrtype`](../../docs/core_catalog/bindings/net.lm2#L19051):**
 
   ```lm2
-  net\lwip\dns_gethostbyname_addrtype(input_hostname input_addr input_found input_callback_arg input_dns_addrtype)
+  net.lwip\dns_gethostbyname_addrtype(input_hostname input_addr input_found input_callback_arg input_dns_addrtype)
   ```
 
   **Реализация C:** [dns.c:1570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=ru#line-1570)
@@ -506,14 +506,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns_init`](../../docs/core_catalog/bindings/net.lm2#L23149)
+- [`net.dns_init`](../../docs/core_catalog/bindings/net.lm2#L23149)
 
   Инициализируйте преобразователь: настройте плату UDP и настройте сервер по умолчанию (если установлен DNS_SERVER_ADDRESS).
 
   **Форма вызова [`dns_init`](../../docs/core_catalog/bindings/net.lm2#L23149):**
 
   ```lm2
-  net\lwip\dns_init()
+  net.lwip\dns_init()
   ```
 
   **Реализация C:** [dns.c:315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=ru#line-315)
@@ -526,14 +526,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns_local_addhost`](../../docs/core_catalog/bindings/net.lm2#L18943)
+- [`net.dns_local_addhost`](../../docs/core_catalog/bindings/net.lm2#L18943)
 
   **Результат:** ERR_OK в случае успеха или ERR_MEM в случае ошибки memory.
 
   **Форма вызова [`dns_local_addhost`](../../docs/core_catalog/bindings/net.lm2#L18943):**
 
   ```lm2
-  net\lwip\dns_local_addhost(input_hostname input_addr)
+  net.lwip\dns_local_addhost(input_hostname input_addr)
   ```
 
   **Реализация C:** [dns.c:577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=ru#line-577)
@@ -546,14 +546,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns_local_iterate`](../../docs/core_catalog/bindings/net.lm2#L19156)
+- [`net.dns_local_iterate`](../../docs/core_catalog/bindings/net.lm2#L19156)
 
   **Результат:** количество записей в локальном списке хостов
 
   **Форма вызова [`dns_local_iterate`](../../docs/core_catalog/bindings/net.lm2#L19156):**
 
   ```lm2
-  net\lwip\dns_local_iterate(input_iterator_fn input_iterator_arg)
+  net.lwip\dns_local_iterate(input_iterator_fn input_iterator_arg)
   ```
 
   **Реализация C:** [dns.c:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=ru#line-440)
@@ -566,14 +566,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns_local_lookup`](../../docs/core_catalog/bindings/net.lm2#L19068)
+- [`net.dns_local_lookup`](../../docs/core_catalog/bindings/net.lm2#L19068)
 
   **Результат:** ERR_OK, если найден, ERR_ARG, если не найден.
 
   **Форма вызова [`dns_local_lookup`](../../docs/core_catalog/bindings/net.lm2#L19068):**
 
   ```lm2
-  net\lwip\dns_local_lookup(input_hostname input_addr input_dns_addrtype)
+  net.lwip\dns_local_lookup(input_hostname input_addr input_dns_addrtype)
   ```
 
   **Реализация C:** [dns.c:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=ru#line-477)
@@ -586,14 +586,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns_local_removehost`](../../docs/core_catalog/bindings/net.lm2#L18955)
+- [`net.dns_local_removehost`](../../docs/core_catalog/bindings/net.lm2#L18955)
 
   **Результат:** количество удаленных записей
 
   **Форма вызова [`dns_local_removehost`](../../docs/core_catalog/bindings/net.lm2#L18955):**
 
   ```lm2
-  net\lwip\dns_local_removehost(input_hostname input_addr)
+  net.lwip\dns_local_removehost(input_hostname input_addr)
   ```
 
   **Реализация C:** [dns.c:541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=ru#line-541)
@@ -606,12 +606,12 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns_setserver`](../../docs/core_catalog/bindings/net.lm2#L22975)
+- [`net.dns_setserver`](../../docs/core_catalog/bindings/net.lm2#L22975)
 
   **Форма вызова [`dns_setserver`](../../docs/core_catalog/bindings/net.lm2#L22975):**
 
   ```lm2
-  net\lwip\dns_setserver(input_numdns input_dnsserver)
+  net.lwip\dns_setserver(input_numdns input_dnsserver)
   ```
 
   **Реализация C:** [dns.c:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=ru#line-361)
@@ -624,14 +624,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dns_tmr`](../../docs/core_catalog/bindings/net.lm2#L23156)
+- [`net.dns_tmr`](../../docs/core_catalog/bindings/net.lm2#L23156)
 
   Таймер клиента преобразователя DNS обрабатывает повторные попытки и timeout и должен вызываться каждые миллисекунды DNS_TMR_INTERVAL (по умолчанию каждую секунду).
 
   **Форма вызова [`dns_tmr`](../../docs/core_catalog/bindings/net.lm2#L23156):**
 
   ```lm2
-  net\lwip\dns_tmr()
+  net.lwip\dns_tmr()
   ```
 
   **Реализация C:** [dns.c:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=ru#line-395)
@@ -644,7 +644,7 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\dyad_getAddress`](../../docs/core_catalog/bindings/net.lm2#L8048)
+- [`net.dyad_getAddress`](../../docs/core_catalog/bindings/net.lm2#L8048)
 
   **Фрагмент исходного примера:**
 
@@ -669,7 +669,7 @@
   **Форма вызова [`dyad_getAddress`](../../docs/core_catalog/bindings/net.lm2#L8048):**
 
   ```lm2
-  net\dyad\dyad_getAddress(input_stream)
+  net.dyad\dyad_getAddress(input_stream)
   ```
 
   **Реализация C:** [dyad.c:1134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-1134)
@@ -682,7 +682,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\enet_address_get_host`](../../docs/core_catalog/bindings/net.lm2#L9055)
+- [`net.enet_address_get_host`](../../docs/core_catalog/bindings/net.lm2#L9055)
 
   Пытается выполнить обратный поиск field хоста в parameter адреса.
 
@@ -691,7 +691,7 @@
   **Форма вызова [`enet_address_get_host`](../../docs/core_catalog/bindings/net.lm2#L9055):**
 
   ```lm2
-  net\enet\enet_address_get_host(input_address input_hostName input_nameLength)
+  net.enet\enet_address_get_host(input_address input_hostName input_nameLength)
   ```
 
   **Реализация C — варианты исходников:** [unix.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=ru#line-192) · [win32.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=ru#line-121)
@@ -704,7 +704,7 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\enet_address_get_host_ip`](../../docs/core_catalog/bindings/net.lm2#L9064)
+- [`net.enet_address_get_host_ip`](../../docs/core_catalog/bindings/net.lm2#L9064)
 
   Предоставляет печатную форму адреса IP, указанного в parameter адреса.
 
@@ -713,7 +713,7 @@
   **Форма вызова [`enet_address_get_host_ip`](../../docs/core_catalog/bindings/net.lm2#L9064):**
 
   ```lm2
-  net\enet\enet_address_get_host_ip(input_address input_hostName input_nameLength)
+  net.enet\enet_address_get_host_ip(input_address input_hostName input_nameLength)
   ```
 
   **Реализация C — варианты исходников:** [unix.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=ru#line-172) · [win32.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=ru#line-105)
@@ -726,7 +726,7 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\enet_address_set_host`](../../docs/core_catalog/bindings/net.lm2#L8680)
+- [`net.enet_address_set_host`](../../docs/core_catalog/bindings/net.lm2#L8680)
 
   Пытается разрешить хост, указанный в parameter hostName, и в случае успеха устанавливает field хоста в parameter адреса.
 
@@ -735,7 +735,7 @@
   **Форма вызова [`enet_address_set_host`](../../docs/core_catalog/bindings/net.lm2#L8680):**
 
   ```lm2
-  net\enet\enet_address_set_host(input_address input_hostName)
+  net.enet\enet_address_set_host(input_address input_hostName)
   ```
 
   **Реализация C — варианты исходников:** [unix.c:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=ru#line-117) · [win32.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=ru#line-90)
@@ -748,7 +748,7 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\enet_address_set_host_ip`](../../docs/core_catalog/bindings/net.lm2#L8689)
+- [`net.enet_address_set_host_ip`](../../docs/core_catalog/bindings/net.lm2#L8689)
 
   Пытается проанализировать печатную форму адреса IP в parameter hostName и в случае успеха устанавливает field хоста в parameter адреса.
 
@@ -757,7 +757,7 @@
   **Форма вызова [`enet_address_set_host_ip`](../../docs/core_catalog/bindings/net.lm2#L8689):**
 
   ```lm2
-  net\enet\enet_address_set_host_ip(input_address input_hostName)
+  net.enet\enet_address_set_host_ip(input_address input_hostName)
   ```
 
   **Реализация C — варианты исходников:** [unix.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=ru#line-104) · [win32.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=ru#line-64)
@@ -770,12 +770,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\enet_socket_get_address`](../../docs/core_catalog/bindings/net.lm2#L8550)
+- [`net.enet_socket_get_address`](../../docs/core_catalog/bindings/net.lm2#L8550)
 
   **Форма вызова [`enet_socket_get_address`](../../docs/core_catalog/bindings/net.lm2#L8550):**
 
   ```lm2
-  net\enet\enet_socket_get_address(input_arg1 input_arg2)
+  net.enet\enet_socket_get_address(input_arg1 input_arg2)
   ```
 
   **Реализация C — варианты исходников:** [unix.c:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=ru#line-273) · [win32.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=ru#line-168)
@@ -788,7 +788,7 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\etharp_find_addr`](../../docs/core_catalog/bindings/net.lm2#L20852)
+- [`net.etharp_find_addr`](../../docs/core_catalog/bindings/net.lm2#L20852)
 
   Находит (стабильную) пару адресов Ethernet/IP из таблицы ARP, используя интерфейс и index адреса IP.
 
@@ -797,7 +797,7 @@
   **Форма вызова [`etharp_find_addr`](../../docs/core_catalog/bindings/net.lm2#L20852):**
 
   ```lm2
-  net\lwip\etharp_find_addr(input_netif input_ipaddr input_eth_ret input_ip_ret)
+  net.lwip\etharp_find_addr(input_netif input_ipaddr input_eth_ret input_ip_ret)
   ```
 
   <details>
@@ -817,14 +817,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\icmp6_time_exceeded_with_addrs`](../../docs/core_catalog/bindings/net.lm2#L21300)
+- [`net.icmp6_time_exceeded_with_addrs`](../../docs/core_catalog/bindings/net.lm2#L21300)
 
   Отправьте packet icmpv6 «превышено время» с явными address источника и назначения.
 
   **Форма вызова [`icmp6_time_exceeded_with_addrs`](../../docs/core_catalog/bindings/net.lm2#L21300):**
 
   ```lm2
-  net\lwip\icmp6_time_exceeded_with_addrs(input_p input_c input_src_addr input_dest_addr)
+  net.lwip\icmp6_time_exceeded_with_addrs(input_p input_c input_src_addr input_dest_addr)
   ```
 
   <details>
@@ -844,7 +844,7 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\inet_chksum`](../../docs/core_catalog/bindings/net.lm2#L19143)
+- [`net.inet_chksum`](../../docs/core_catalog/bindings/net.lm2#L19143)
 
   inet_chksum:
 
@@ -853,7 +853,7 @@
   **Форма вызова [`inet_chksum`](../../docs/core_catalog/bindings/net.lm2#L19143):**
 
   ```lm2
-  net\lwip\inet_chksum(input_dataptr input_len)
+  net.lwip\inet_chksum(input_dataptr input_len)
   ```
 
   <details>
@@ -873,7 +873,7 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\inet_chksum_pbuf`](../../docs/core_catalog/bindings/net.lm2#L24028)
+- [`net.inet_chksum_pbuf`](../../docs/core_catalog/bindings/net.lm2#L24028)
 
   Вычислить контрольную сумму по цепочке pbufs (без псевдозаголовка, очень похоже на inet_chksum, используются только pbufs).
 
@@ -882,7 +882,7 @@
   **Форма вызова [`inet_chksum_pbuf`](../../docs/core_catalog/bindings/net.lm2#L24028):**
 
   ```lm2
-  net\lwip\inet_chksum_pbuf(input_p)
+  net.lwip\inet_chksum_pbuf(input_p)
   ```
 
   **Реализация C:** [inet_chksum.c:568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=ru#line-568)
@@ -895,7 +895,7 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\inet_chksum_pseudo`](../../docs/core_catalog/bindings/net.lm2#L21924)
+- [`net.inet_chksum_pseudo`](../../docs/core_catalog/bindings/net.lm2#L21924)
 
   inet_chksum_pseudo:
 
@@ -904,7 +904,7 @@
   **Форма вызова [`inet_chksum_pseudo`](../../docs/core_catalog/bindings/net.lm2#L21924):**
 
   ```lm2
-  net\lwip\inet_chksum_pseudo(input_p input_proto input_proto_len input_src input_dest)
+  net.lwip\inet_chksum_pseudo(input_p input_proto input_proto_len input_src input_dest)
   ```
 
   <details>
@@ -925,7 +925,7 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\inet_chksum_pseudo_partial`](../../docs/core_catalog/bindings/net.lm2#L21983)
+- [`net.inet_chksum_pseudo_partial`](../../docs/core_catalog/bindings/net.lm2#L21983)
 
   inet_chksum_pseudo_partial:
 
@@ -934,7 +934,7 @@
   **Форма вызова [`inet_chksum_pseudo_partial`](../../docs/core_catalog/bindings/net.lm2#L21983):**
 
   ```lm2
-  net\lwip\inet_chksum_pseudo_partial(input_p input_proto input_proto_len input_chksum_len input_src input_dest)
+  net.lwip\inet_chksum_pseudo_partial(input_p input_proto input_proto_len input_chksum_len input_src input_dest)
   ```
 
   <details>
@@ -955,7 +955,7 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\ip_chksum_pseudo`](../../docs/core_catalog/bindings/net.lm2#L21963)
+- [`net.ip_chksum_pseudo`](../../docs/core_catalog/bindings/net.lm2#L21963)
 
   ip_chksum_pseudo:
 
@@ -964,7 +964,7 @@
   **Форма вызова [`ip_chksum_pseudo`](../../docs/core_catalog/bindings/net.lm2#L21963):**
 
   ```lm2
-  net\lwip\ip_chksum_pseudo(input_p input_proto input_proto_len input_src input_dest)
+  net.lwip\ip_chksum_pseudo(input_p input_proto input_proto_len input_src input_dest)
   ```
 
   <details>
@@ -985,7 +985,7 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\ip_chksum_pseudo_partial`](../../docs/core_catalog/bindings/net.lm2#L22024)
+- [`net.ip_chksum_pseudo_partial`](../../docs/core_catalog/bindings/net.lm2#L22024)
 
   ip_chksum_pseudo_partial:
 
@@ -994,7 +994,7 @@
   **Форма вызова [`ip_chksum_pseudo_partial`](../../docs/core_catalog/bindings/net.lm2#L22024):**
 
   ```lm2
-  net\lwip\ip_chksum_pseudo_partial(input_p input_proto input_proto_len input_chksum_len input_src input_dest)
+  net.lwip\ip_chksum_pseudo_partial(input_p input_proto input_proto_len input_chksum_len input_src input_dest)
   ```
 
   <details>
@@ -1014,7 +1014,7 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\ipaddr_addr`](../../docs/core_catalog/bindings/net.lm2#L18697)
+- [`net.ipaddr_addr`](../../docs/core_catalog/bindings/net.lm2#L18697)
 
   Для обратной совместимости
 
@@ -1023,7 +1023,7 @@
   **Форма вызова [`ipaddr_addr`](../../docs/core_catalog/bindings/net.lm2#L18697):**
 
   ```lm2
-  net\lwip\ipaddr_addr(input_cp)
+  net.lwip\ipaddr_addr(input_cp)
   ```
 
   <details>
@@ -1044,14 +1044,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\ipaddr_aton`](../../docs/core_catalog/bindings/net.lm2#L18999)
+- [`net.ipaddr_aton`](../../docs/core_catalog/bindings/net.lm2#L18999)
 
   **Результат:** 1 в случае успеха, 0 в случае ошибки.
 
   **Форма вызова [`ipaddr_aton`](../../docs/core_catalog/bindings/net.lm2#L18999):**
 
   ```lm2
-  net\lwip\ipaddr_aton(input_cp input_addr)
+  net.lwip\ipaddr_aton(input_cp input_addr)
   ```
 
   **Реализация C:** [ip.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fip.c&lang=ru#line-123)
@@ -1064,14 +1064,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\ipaddr_ntoa`](../../docs/core_catalog/bindings/net.lm2#L23491)
+- [`net.ipaddr_ntoa`](../../docs/core_catalog/bindings/net.lm2#L23491)
 
   **Результат:** pointer на глобальный статический (!) buffer, содержащий представление ASCII адреса addr.
 
   **Форма вызова [`ipaddr_ntoa`](../../docs/core_catalog/bindings/net.lm2#L23491):**
 
   ```lm2
-  net\lwip\ipaddr_ntoa(input_addr)
+  net.lwip\ipaddr_ntoa(input_addr)
   ```
 
   **Реализация C:** [ip.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fip.c&lang=ru#line-79)
@@ -1084,14 +1084,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\ipaddr_ntoa_r`](../../docs/core_catalog/bindings/net.lm2#L19782)
+- [`net.ipaddr_ntoa_r`](../../docs/core_catalog/bindings/net.lm2#L19782)
 
   **Результат:** либо pointer на buf, который теперь содержит ASCII-представление addr, либо NULL, если buf был слишком мал.
 
   **Форма вызова [`ipaddr_ntoa_r`](../../docs/core_catalog/bindings/net.lm2#L19782):**
 
   ```lm2
-  net\lwip\ipaddr_ntoa_r(input_addr input_buf input_buflen)
+  net.lwip\ipaddr_ntoa_r(input_addr input_buf input_buflen)
   ```
 
   **Реализация C:** [ip.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fip.c&lang=ru#line-101)
@@ -1104,14 +1104,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\lwip_chksum_copy`](../../docs/core_catalog/bindings/net.lm2#L19582)
+- [`net.lwip_chksum_copy`](../../docs/core_catalog/bindings/net.lm2#L19582)
 
   Безопасно, но медленно: сначала позвоните MEMCPY, затем позвоните LWIP_CHKSUM. В архитектурах с большими cache данные могут все еще находиться в cache при формировании контрольной суммы после копирования.
 
   **Форма вызова [`lwip_chksum_copy`](../../docs/core_catalog/bindings/net.lm2#L19582):**
 
   ```lm2
-  net\lwip\lwip_chksum_copy(input_dst input_src input_len)
+  net.lwip\lwip_chksum_copy(input_dst input_src input_len)
   ```
 
   **Реализация C:** [inet_chksum.c:603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=ru#line-603)
@@ -1124,12 +1124,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\lwip_gethostbyname`](../../docs/core_catalog/bindings/net.lm2#L18715)
+- [`net.lwip_gethostbyname`](../../docs/core_catalog/bindings/net.lm2#L18715)
 
   **Форма вызова [`lwip_gethostbyname`](../../docs/core_catalog/bindings/net.lm2#L18715):**
 
   ```lm2
-  net\lwip\lwip_gethostbyname(input_name)
+  net.lwip\lwip_gethostbyname(input_name)
   ```
 
   Источник: [netdb.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetdb.h&lang=ru#line-122) · [LMX adapter: net.lm2:18710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18710)
@@ -1140,12 +1140,12 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\lwip_gethostbyname_r`](../../docs/core_catalog/bindings/net.lm2#L19101)
+- [`net.lwip_gethostbyname_r`](../../docs/core_catalog/bindings/net.lm2#L19101)
 
   **Форма вызова [`lwip_gethostbyname_r`](../../docs/core_catalog/bindings/net.lm2#L19101):**
 
   ```lm2
-  net\lwip\lwip_gethostbyname_r(input_name input_ret input_buf input_buflen input_result input_h_errnop)
+  net.lwip\lwip_gethostbyname_r(input_name input_ret input_buf input_buflen input_result input_h_errnop)
   ```
 
   Источник: [netdb.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetdb.h&lang=ru#line-123) · [LMX adapter: net.lm2:19086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19086)
@@ -1156,12 +1156,12 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\lwip_inet_ntop`](../../docs/core_catalog/bindings/net.lm2#L19200)
+- [`net.lwip_inet_ntop`](../../docs/core_catalog/bindings/net.lm2#L19200)
 
   **Форма вызова [`lwip_inet_ntop`](../../docs/core_catalog/bindings/net.lm2#L19200):**
 
   ```lm2
-  net\lwip\lwip_inet_ntop(input_af input_src input_dst input_size)
+  net.lwip\lwip_inet_ntop(input_af input_src input_dst input_size)
   ```
 
   Источник: [sockets.h:627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=ru#line-627) · [LMX adapter: net.lm2:19189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19189)
@@ -1172,12 +1172,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\lwip_inet_pton`](../../docs/core_catalog/bindings/net.lm2#L19184)
+- [`net.lwip_inet_pton`](../../docs/core_catalog/bindings/net.lm2#L19184)
 
   **Форма вызова [`lwip_inet_pton`](../../docs/core_catalog/bindings/net.lm2#L19184):**
 
   ```lm2
-  net\lwip\lwip_inet_pton(input_af input_src input_dst)
+  net.lwip\lwip_inet_pton(input_af input_src input_dst)
   ```
 
   Источник: [sockets.h:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=ru#line-628) · [LMX adapter: net.lm2:19175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19175)
@@ -1188,7 +1188,7 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\nd6_get_next_hop_addr_or_queue`](../../docs/core_catalog/bindings/net.lm2#L21128)
+- [`net.nd6_get_next_hop_addr_or_queue`](../../docs/core_catalog/bindings/net.lm2#L21128)
 
   packet должен быть передан в определенный пункт назначения IPv6 на определенном интерфейсе. Проверьте, сможем ли мы найти аппаратный адрес следующего перехода, который будет использоваться для packet. Если да, сообщите аппаратный адрес вызывающему абоненту, который должен использовать его для немедленной отправки packet. В противном случае поставьте packet в очередь для последующей передачи, проверяя аппаратный адрес, если это возможно.
 
@@ -1197,7 +1197,7 @@
   **Форма вызова [`nd6_get_next_hop_addr_or_queue`](../../docs/core_catalog/bindings/net.lm2#L21128):**
 
   ```lm2
-  net\lwip\nd6_get_next_hop_addr_or_queue(input_netif input_q input_ip6addr input_hwaddrp)
+  net.lwip\nd6_get_next_hop_addr_or_queue(input_netif input_q input_ip6addr input_hwaddrp)
   ```
 
   <details>
@@ -1221,14 +1221,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netconn_getaddr`](../../docs/core_catalog/bindings/net.lm2#L20414)
+- [`net.netconn_getaddr`](../../docs/core_catalog/bindings/net.lm2#L20414)
 
   Получите type сетевого подключения (в виде перечисления netconn_type).
 
   **Форма вызова [`netconn_getaddr`](../../docs/core_catalog/bindings/net.lm2#L20414):**
 
   ```lm2
-  net\lwip\netconn_getaddr(input_conn input_addr input_port input_local)
+  net.lwip\netconn_getaddr(input_conn input_addr input_port input_local)
   ```
 
   Источник: [api.h:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=ru#line-316) · [LMX adapter: net.lm2:20402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20402) · [api.h:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=ru#line-319) · [LMX adapter: net.lm2:20402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20402)
@@ -1239,12 +1239,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netconn_gethostbyname`](../../docs/core_catalog/bindings/net.lm2#L19010)
+- [`net.netconn_gethostbyname`](../../docs/core_catalog/bindings/net.lm2#L19010)
 
   **Форма вызова [`netconn_gethostbyname`](../../docs/core_catalog/bindings/net.lm2#L19010):**
 
   ```lm2
-  net\lwip\netconn_gethostbyname(input_name input_addr)
+  net.lwip\netconn_gethostbyname(input_name input_addr)
   ```
 
   Источник: [api.h:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=ru#line-364) · [LMX adapter: net.lm2:19003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19003)
@@ -1255,12 +1255,12 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\netconn_gethostbyname_addrtype`](../../docs/core_catalog/bindings/net.lm2#L19081)
+- [`net.netconn_gethostbyname_addrtype`](../../docs/core_catalog/bindings/net.lm2#L19081)
 
   **Форма вызова [`netconn_gethostbyname_addrtype`](../../docs/core_catalog/bindings/net.lm2#L19081):**
 
   ```lm2
-  net\lwip\netconn_gethostbyname_addrtype(input_name input_addr input_dns_addrtype)
+  net.lwip\netconn_gethostbyname_addrtype(input_name input_addr input_dns_addrtype)
   ```
 
   Источник: [api.h:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=ru#line-361) · [LMX adapter: net.lm2:19072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19072)
@@ -1271,12 +1271,12 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\netif_add_noaddr`](../../docs/core_catalog/bindings/net.lm2#L20662)
+- [`net.netif_add_noaddr`](../../docs/core_catalog/bindings/net.lm2#L20662)
 
   **Форма вызова [`netif_add_noaddr`](../../docs/core_catalog/bindings/net.lm2#L20662):**
 
   ```lm2
-  net\lwip\netif_add_noaddr(input_netif input_state input_init input_input)
+  net.lwip\netif_add_noaddr(input_netif input_state input_init input_input)
   ```
 
   **Реализация C:** [netif.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-250)
@@ -1289,12 +1289,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netif_set_addr`](../../docs/core_catalog/bindings/net.lm2#L20834)
+- [`net.netif_set_addr`](../../docs/core_catalog/bindings/net.lm2#L20834)
 
   **Форма вызова [`netif_set_addr`](../../docs/core_catalog/bindings/net.lm2#L20834):**
 
   ```lm2
-  net\lwip\netif_set_addr(input_netif input_ipaddr input_netmask input_gw)
+  net.lwip\netif_set_addr(input_netif input_ipaddr input_netmask input_gw)
   ```
 
   **Реализация C:** [netif.c:681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-681)
@@ -1307,12 +1307,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netif_set_ipaddr`](../../docs/core_catalog/bindings/net.lm2#L20759)
+- [`net.netif_set_ipaddr`](../../docs/core_catalog/bindings/net.lm2#L20759)
 
   **Форма вызова [`netif_set_ipaddr`](../../docs/core_catalog/bindings/net.lm2#L20759):**
 
   ```lm2
-  net\lwip\netif_set_ipaddr(input_netif input_ipaddr)
+  net.lwip\netif_set_ipaddr(input_netif input_ipaddr)
   ```
 
   <details>
@@ -1332,12 +1332,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netifapi_netif_set_addr`](../../docs/core_catalog/bindings/net.lm2#L20822)
+- [`net.netifapi_netif_set_addr`](../../docs/core_catalog/bindings/net.lm2#L20822)
 
   **Форма вызова [`netifapi_netif_set_addr`](../../docs/core_catalog/bindings/net.lm2#L20822):**
 
   ```lm2
-  net\lwip\netifapi_netif_set_addr(input_netif input_ipaddr input_netmask input_gw)
+  net.lwip\netifapi_netif_set_addr(input_netif input_ipaddr input_netmask input_gw)
   ```
 
   Источник: [netifapi.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=ru#line-78) · [LMX adapter: net.lm2:20813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20813)
@@ -1348,14 +1348,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\udp_netif_ip_addr_changed`](../../docs/core_catalog/bindings/net.lm2#L23501)
+- [`net.udp_netif_ip_addr_changed`](../../docs/core_catalog/bindings/net.lm2#L23501)
 
   Эта function вызывается из netif.c при изменении адреса.
 
   **Форма вызова [`udp_netif_ip_addr_changed`](../../docs/core_catalog/bindings/net.lm2#L23501):**
 
   ```lm2
-  net\lwip\udp_netif_ip_addr_changed(input_old_addr input_new_addr)
+  net.lwip\udp_netif_ip_addr_changed(input_old_addr input_new_addr)
   ```
 
   **Реализация C:** [udp.c:1288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-1288)
@@ -1375,11 +1375,11 @@
 
 ```lm2
 SameEndpoint:
-    original :net\cute_net\cn_endpoint_t
-    copyOfEndpoint :net\cute_net\cn_endpoint_t
+    original :net.cute_net\cn_endpoint_t
+    copyOfEndpoint :net.cute_net\cn_endpoint_t
     return: int
     run:
-        return: net\cute_net\cn_endpoint_equals(original copyOfEndpoint)
+        return: net.cute_net\cn_endpoint_equals(original copyOfEndpoint)
 ```
 
 Результат 1 показывает, что адрес и порт совпали. Открывать соединение для сравнения не требуется.
@@ -1401,12 +1401,12 @@ SameEndpoint:
 | `nodename`, `hints`, `res`, `ai` | GetAddrInfo получает имя узла/службы и ограничения hints, возвращает список через res; FreeAddrInfo освобождает этот список ai. |
 | `numdns` | Индекс настроенного DNS-сервера, адрес которого возвращается. |
 
-- [`net\altcp_get_tcp_addrinfo`](../../docs/core_catalog/bindings/net.lm2#L20106)
+- [`net.altcp_get_tcp_addrinfo`](../../docs/core_catalog/bindings/net.lm2#L20106)
 
   **Форма вызова [`altcp_get_tcp_addrinfo`](../../docs/core_catalog/bindings/net.lm2#L20106):**
 
   ```lm2
-  net\lwip\altcp_get_tcp_addrinfo(input_conn input_local input_addr input_port)
+  net.lwip\altcp_get_tcp_addrinfo(input_conn input_local input_addr input_port)
   ```
 
   **Реализация C:** [altcp.c:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=ru#line-478)
@@ -1419,14 +1419,14 @@ SameEndpoint:
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\gethostname`](../../docs/core_catalog/bindings/net.lm2#L645)
+- [`net.gethostname`](../../docs/core_catalog/bindings/net.lm2#L645)
 
   Получить имя текущей машины. Если buffer недостаточно велик, будет возвращена ошибка.
 
   **Форма вызова [`apr_gethostname`](../../docs/core_catalog/bindings/net.lm2#L645):**
 
   ```lm2
-  net\apr\gethostname(input_buf input_len input_cont)
+  net.apr\gethostname(input_buf input_len input_cont)
   ```
 
   **Реализация C — варианты исходников:** [os2/sockopt.c:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockopt.c&lang=ru#line-132) · [unix/sockopt.c:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockopt.c&lang=ru#line-389) · [win32/sockopt.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockopt.c&lang=ru#line-289)
@@ -1439,14 +1439,14 @@ SameEndpoint:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`net\getnameinfo`](../../docs/core_catalog/bindings/net.lm2#L816)
+- [`net.getnameinfo`](../../docs/core_catalog/bindings/net.lm2#L816)
 
   Найдите имя хоста по apr_sockaddr_t. Результаты могут значительно различаться на разных платформах при обработке address socket с подстановочными знаками.
 
   **Форма вызова [`apr_getnameinfo`](../../docs/core_catalog/bindings/net.lm2#L816):**
 
   ```lm2
-  net\apr\getnameinfo(input_hostname input_sa input_flags)
+  net.apr\getnameinfo(input_hostname input_sa input_flags)
   ```
 
   **Реализация C:** [sockaddr.c:741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockaddr.c&lang=ru#line-741)
@@ -1459,14 +1459,14 @@ SameEndpoint:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`net\getservbyname`](../../docs/core_catalog/bindings/net.lm2#L228)
+- [`net.getservbyname`](../../docs/core_catalog/bindings/net.lm2#L228)
 
   Учитывая apr_sockaddr_t и имя службы, установите порт для службы.
 
   **Форма вызова [`apr_getservbyname`](../../docs/core_catalog/bindings/net.lm2#L228):**
 
   ```lm2
-  net\apr\getservbyname(input_sockaddr input_servname)
+  net.apr\getservbyname(input_sockaddr input_servname)
   ```
 
   **Реализация C:** [sockaddr.c:871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockaddr.c&lang=ru#line-871)
@@ -1479,14 +1479,14 @@ SameEndpoint:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`net\dns_getserver`](../../docs/core_catalog/bindings/net.lm2#L24407)
+- [`net.dns_getserver`](../../docs/core_catalog/bindings/net.lm2#L24407)
 
   **Результат:** IP адрес индексируемого сервера DNS или "ip_addr_any", если сервер DNS не настроен.
 
   **Форма вызова [`dns_getserver`](../../docs/core_catalog/bindings/net.lm2#L24407):**
 
   ```lm2
-  net\lwip\dns_getserver(input_numdns)
+  net.lwip\dns_getserver(input_numdns)
   ```
 
   <a id="worked-capi_4e688b14f5cd2869"></a>
@@ -1495,7 +1495,7 @@ SameEndpoint:
   Сохраним адрес, возвращённый `dns_getserver`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: address :@net\lwip\ip_addr_t net\lwip\dns_getserver(numdns)
+  const: address :@net.lwip\ip_addr_t net.lwip\dns_getserver(numdns)
   hasAddress :int (address != 0)
   ```
 
@@ -1511,12 +1511,12 @@ SameEndpoint:
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\lwip_freeaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L23553)
+- [`net.lwip_freeaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L23553)
 
   **Форма вызова [`lwip_freeaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L23553):**
 
   ```lm2
-  net\lwip\lwip_freeaddrinfo(input_ai)
+  net.lwip\lwip_freeaddrinfo(input_ai)
   ```
 
   Источник: [netdb.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetdb.h&lang=ru#line-125) · [LMX adapter: net.lm2:23549](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23549)
@@ -1527,12 +1527,12 @@ SameEndpoint:
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\lwip_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L18878)
+- [`net.lwip_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L18878)
 
   **Форма вызова [`lwip_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L18878):**
 
   ```lm2
-  net\lwip\lwip_getaddrinfo(input_nodename input_servname input_hints input_res)
+  net.lwip\lwip_getaddrinfo(input_nodename input_servname input_hints input_res)
   ```
 
   Источник: [netdb.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetdb.h&lang=ru#line-126) · [LMX adapter: net.lm2:18867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18867)
@@ -1543,12 +1543,12 @@ SameEndpoint:
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\tcp_tcp_get_tcp_addrinfo`](../../docs/core_catalog/bindings/net.lm2#L22235)
+- [`net.tcp_tcp_get_tcp_addrinfo`](../../docs/core_catalog/bindings/net.lm2#L22235)
 
   **Форма вызова [`tcp_tcp_get_tcp_addrinfo`](../../docs/core_catalog/bindings/net.lm2#L22235):**
 
   ```lm2
-  net\lwip\tcp_tcp_get_tcp_addrinfo(input_pcb input_local input_addr input_port)
+  net.lwip\tcp_tcp_get_tcp_addrinfo(input_pcb input_local input_addr input_port)
   ```
 
   **Реализация C:** [tcp.c:2370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=ru#line-2370)
@@ -1571,7 +1571,7 @@ SameEndpoint:
 | `buf`, `buflen` | Выходная строка IPv4 и её ёмкость в байтах, включая завершающий NUL. |
 | `netmask`, `netif` | Netmask — проверяемая маска IPv4; netif задаёт контекст интерфейса для проверки broadcast-адреса. |
 
-- [`net\ip4_addr_isbroadcast_u32`](../../docs/core_catalog/bindings/net.lm2#L22875)
+- [`net.ip4_addr_isbroadcast_u32`](../../docs/core_catalog/bindings/net.lm2#L22875)
 
   Определите, является ли адрес широковещательным адресом на сетевом интерфейсе.
 
@@ -1580,7 +1580,7 @@ SameEndpoint:
   **Форма вызова [`ip4_addr_isbroadcast_u32`](../../docs/core_catalog/bindings/net.lm2#L22875):**
 
   ```lm2
-  net\lwip\ip4_addr_isbroadcast_u32(input_addr input_netif)
+  net.lwip\ip4_addr_isbroadcast_u32(input_addr input_netif)
   ```
 
   <details>
@@ -1600,7 +1600,7 @@ SameEndpoint:
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\ip4_addr_netmask_valid`](../../docs/core_catalog/bindings/net.lm2#L24347)
+- [`net.ip4_addr_netmask_valid`](../../docs/core_catalog/bindings/net.lm2#L24347)
 
   Проверяет, действительна ли сетевая маска (начиная с единиц, затем только с нулей)
 
@@ -1609,7 +1609,7 @@ SameEndpoint:
   **Форма вызова [`ip4_addr_netmask_valid`](../../docs/core_catalog/bindings/net.lm2#L24347):**
 
   ```lm2
-  net\lwip\ip4_addr_netmask_valid(input_netmask)
+  net.lwip\ip4_addr_netmask_valid(input_netmask)
   ```
 
   **Реализация C:** [ip4_addr.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=ru#line-93)
@@ -1622,7 +1622,7 @@ SameEndpoint:
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\ip4addr_aton`](../../docs/core_catalog/bindings/net.lm2#L18971)
+- [`net.ip4addr_aton`](../../docs/core_catalog/bindings/net.lm2#L18971)
 
   Проверьте, является ли "cp" допустимым ascii-представлением интернет-адреса, и преобразуйте его в двоичный адрес. Возвращает 1, если адрес действителен, и 0, если нет. Это заменяет inet_addr, return value которого не позволяет отличить ошибку от локального широковещательного адреса.
 
@@ -1631,7 +1631,7 @@ SameEndpoint:
   **Форма вызова [`ip4addr_aton`](../../docs/core_catalog/bindings/net.lm2#L18971):**
 
   ```lm2
-  net\lwip\ip4addr_aton(input_cp input_addr)
+  net.lwip\ip4addr_aton(input_cp input_addr)
   ```
 
   **Реализация C:** [ip4_addr.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=ru#line-145)
@@ -1656,14 +1656,14 @@ SameEndpoint:
   MoreSystemsLwipIpv4Text:
       return: int
       run:
-          net\lwip\ip4_addr_t: address mask
+          net.lwip\ip4_addr_t: address mask
           text :[16]char
-          Standard\assert(net\lwip\ip4addr_aton("192.0.2.25" @address))
-          Standard\assert(net\lwip\ip4addr_ntoa_r(@address @text[0] 16) = @text[0])
+          Standard\assert(net.lwip\ip4addr_aton("192.0.2.25" @address))
+          Standard\assert(net.lwip\ip4addr_ntoa_r(@address @text[0] 16) = @text[0])
           Standard\assert(Standard\strcmp(@text[0] "192.0.2.25") = 0)
-          Standard\assert(net\lwip\ip4addr_aton("255.255.255.0" @mask) && net\lwip\ip4_addr_netmask_valid(mask\addr))
-          Standard\assert(net\lwip\ip4addr_aton("255.0.255.0" @mask) && net\lwip\ip4_addr_netmask_valid(mask\addr) = 0)
-          Standard\assert(net\lwip\ip4addr_aton("300.0.0.1" @address) = 0)
+          Standard\assert(net.lwip\ip4addr_aton("255.255.255.0" @mask) && net.lwip\ip4_addr_netmask_valid(mask\addr))
+          Standard\assert(net.lwip\ip4addr_aton("255.0.255.0" @mask) && net.lwip\ip4_addr_netmask_valid(mask\addr) = 0)
+          Standard\assert(net.lwip\ip4addr_aton("300.0.0.1" @address) = 0)
           Standard\puts("IPv4 preserved; /24 mask valid; broken mask rejected")
           return: 0
   ```
@@ -1672,7 +1672,7 @@ SameEndpoint:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_lwip_ipv4_text.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_lwip_ipv4_text.lm3&lang=ru&ref=main#line-1)
 
-- [`net\ip4addr_ntoa`](../../docs/core_catalog/bindings/net.lm2#L23356)
+- [`net.ip4addr_ntoa`](../../docs/core_catalog/bindings/net.lm2#L23356)
 
   возвращает ptr в статический buffer; не реентерабельный!
 
@@ -1681,7 +1681,7 @@ SameEndpoint:
   **Форма вызова [`ip4addr_ntoa`](../../docs/core_catalog/bindings/net.lm2#L23356):**
 
   ```lm2
-  net\lwip\ip4addr_ntoa(input_addr)
+  net.lwip\ip4addr_ntoa(input_addr)
   ```
 
   <a id="worked-capi_02c15d2561ad512e"></a>
@@ -1690,7 +1690,7 @@ SameEndpoint:
   Сохраним адрес, возвращённый `ip4addr_ntoa`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@char net\lwip\ip4addr_ntoa(addr)
+  address :@char net.lwip\ip4addr_ntoa(addr)
   hasAddress :int (address != 0)
   ```
 
@@ -1714,7 +1714,7 @@ SameEndpoint:
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\ip4addr_ntoa_r`](../../docs/core_catalog/bindings/net.lm2#L19708)
+- [`net.ip4addr_ntoa_r`](../../docs/core_catalog/bindings/net.lm2#L19708)
 
   То же, что ip4addr_ntoa, но реентерабельно, поскольку используется buffer, предоставленный пользователем.
 
@@ -1723,7 +1723,7 @@ SameEndpoint:
   **Форма вызова [`ip4addr_ntoa_r`](../../docs/core_catalog/bindings/net.lm2#L19708):**
 
   ```lm2
-  net\lwip\ip4addr_ntoa_r(input_addr input_buf input_buflen)
+  net.lwip\ip4addr_ntoa_r(input_addr input_buf input_buflen)
   ```
 
   **Реализация C:** [ip4_addr.c:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=ru#line-285)
@@ -1743,10 +1743,10 @@ SameEndpoint:
 
 ```lm2
 SingleAddressMask:
-    return: net\lwip\u8_t
+    return: net.lwip\u8_t
     run:
-        mask :net\lwip\u32_t 0xFFFFFFFF
-        return: net\lwip\ip4_addr_netmask_valid(mask)
+        mask :net.lwip\u32_t 0xFFFFFFFF
+        return: net.lwip\ip4_addr_netmask_valid(mask)
 ```
 
 Результат 1 означает, что маска допустима. Свободных битов адреса не осталось, поэтому маска выделяет один адрес.
@@ -1768,7 +1768,7 @@ SingleAddressMask:
 | `from_mac_48bit`, `i0`, `i1`, `i2`, `i3` | From_mac_48bit выбирает построение link-local адреса из 48-битного MAC. I0…i3 задают четыре слова IPv6-адреса при установке по частям. |
 | `p`, `proto`, `proto_len`, `chksum_len`, `src` | P содержит проверяемое сообщение; src/dest и proto формируют IPv6 pseudo-header. Proto_len — длина сообщения, chksum_len — проверяемая часть, в байтах. |
 
-- [`net\ip6_chksum_pseudo`](../../docs/core_catalog/bindings/net.lm2#L21944)
+- [`net.ip6_chksum_pseudo`](../../docs/core_catalog/bindings/net.lm2#L21944)
 
   Вычисляет контрольную сумму с помощью псевдозаголовка IPv6, используемого TCP и UDP для цепочки pbuf. Ожидается, что address IPv6 будут располагаться в сетевом byte order.
 
@@ -1777,7 +1777,7 @@ SingleAddressMask:
   **Форма вызова [`ip6_chksum_pseudo`](../../docs/core_catalog/bindings/net.lm2#L21944):**
 
   ```lm2
-  net\lwip\ip6_chksum_pseudo(input_p input_proto input_proto_len input_src input_dest)
+  net.lwip\ip6_chksum_pseudo(input_p input_proto input_proto_len input_src input_dest)
   ```
 
   **Реализация C:** [inet_chksum.c:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=ru#line-343)
@@ -1790,7 +1790,7 @@ SingleAddressMask:
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\ip6_chksum_pseudo_partial`](../../docs/core_catalog/bindings/net.lm2#L22004)
+- [`net.ip6_chksum_pseudo_partial`](../../docs/core_catalog/bindings/net.lm2#L22004)
 
   Вычисляет контрольную сумму с помощью псевдозаголовка IPv6, используемого TCP и UDP для цепочки pbuf. Ожидается, что address IPv6 будут располагаться в сетевом byte order. Будет вычисляться только для части payload.
 
@@ -1799,7 +1799,7 @@ SingleAddressMask:
   **Форма вызова [`ip6_chksum_pseudo_partial`](../../docs/core_catalog/bindings/net.lm2#L22004):**
 
   ```lm2
-  net\lwip\ip6_chksum_pseudo_partial(input_p input_proto input_proto_len input_chksum_len input_src input_dest)
+  net.lwip\ip6_chksum_pseudo_partial(input_p input_proto input_proto_len input_chksum_len input_src input_dest)
   ```
 
   **Реализация C:** [inet_chksum.c:491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=ru#line-491)
@@ -1812,14 +1812,14 @@ SingleAddressMask:
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\ip6_select_source_address`](../../docs/core_catalog/bindings/net.lm2#L20898)
+- [`net.ip6_select_source_address`](../../docs/core_catalog/bindings/net.lm2#L20898)
 
   **Результат:** наиболее подходящий адрес источника или NULL, если подходящий адрес источника не найден.
 
   **Форма вызова [`ip6_select_source_address`](../../docs/core_catalog/bindings/net.lm2#L20898):**
 
   ```lm2
-  net\lwip\ip6_select_source_address(input_netif input_dest)
+  net.lwip\ip6_select_source_address(input_netif input_dest)
   ```
 
   **Реализация C:** [ip6.c:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=ru#line-283)
@@ -1832,7 +1832,7 @@ SingleAddressMask:
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\ip6addr_aton`](../../docs/core_catalog/bindings/net.lm2#L18986)
+- [`net.ip6addr_aton`](../../docs/core_catalog/bindings/net.lm2#L18986)
 
   Проверьте, является ли "cp" допустимым ascii-представлением адреса IPv6, и преобразуйте его в двоичный адрес. Возвращает 1, если адрес действителен, и 0, если нет.
 
@@ -1841,7 +1841,7 @@ SingleAddressMask:
   **Форма вызова [`ip6addr_aton`](../../docs/core_catalog/bindings/net.lm2#L18986):**
 
   ```lm2
-  net\lwip\ip6addr_aton(input_cp input_addr)
+  net.lwip\ip6addr_aton(input_cp input_addr)
   ```
 
   **Реализация C:** [ip6_addr.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6_addr.c&lang=ru#line-72)
@@ -1854,7 +1854,7 @@ SingleAddressMask:
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\ip6addr_ntoa`](../../docs/core_catalog/bindings/net.lm2#L23422)
+- [`net.ip6addr_ntoa`](../../docs/core_catalog/bindings/net.lm2#L23422)
 
   возвращает ptr в статический buffer; не реентерабельный!
 
@@ -1863,7 +1863,7 @@ SingleAddressMask:
   **Форма вызова [`ip6addr_ntoa`](../../docs/core_catalog/bindings/net.lm2#L23422):**
 
   ```lm2
-  net\lwip\ip6addr_ntoa(input_addr)
+  net.lwip\ip6addr_ntoa(input_addr)
   ```
 
   <a id="worked-capi_fbb2e1839d1607d5"></a>
@@ -1872,7 +1872,7 @@ SingleAddressMask:
   Сохраним адрес, возвращённый `ip6addr_ntoa`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@char net\lwip\ip6addr_ntoa(addr)
+  address :@char net.lwip\ip6addr_ntoa(addr)
   hasAddress :int (address != 0)
   ```
 
@@ -1896,7 +1896,7 @@ SingleAddressMask:
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\ip6addr_ntoa_r`](../../docs/core_catalog/bindings/net.lm2#L19753)
+- [`net.ip6addr_ntoa_r`](../../docs/core_catalog/bindings/net.lm2#L19753)
 
   То же, что ipaddr_ntoa, но реентерабельно, поскольку используется buffer, предоставляемый пользователем.
 
@@ -1905,7 +1905,7 @@ SingleAddressMask:
   **Форма вызова [`ip6addr_ntoa_r`](../../docs/core_catalog/bindings/net.lm2#L19753):**
 
   ```lm2
-  net\lwip\ip6addr_ntoa_r(input_addr input_buf input_buflen)
+  net.lwip\ip6addr_ntoa_r(input_addr input_buf input_buflen)
   ```
 
   **Реализация C:** [ip6_addr.c:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6_addr.c&lang=ru#line-234)
@@ -1918,12 +1918,12 @@ SingleAddressMask:
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netif_add_ip6_address`](../../docs/core_catalog/bindings/net.lm2#L20945)
+- [`net.netif_add_ip6_address`](../../docs/core_catalog/bindings/net.lm2#L20945)
 
   **Форма вызова [`netif_add_ip6_address`](../../docs/core_catalog/bindings/net.lm2#L20945):**
 
   ```lm2
-  net\lwip\netif_add_ip6_address(input_netif input_ip6addr input_chosen_idx)
+  net.lwip\netif_add_ip6_address(input_netif input_ip6addr input_chosen_idx)
   ```
 
   **Реализация C:** [netif.c:1621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-1621)
@@ -1936,12 +1936,12 @@ SingleAddressMask:
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netif_create_ip6_linklocal_address`](../../docs/core_catalog/bindings/net.lm2#L21197)
+- [`net.netif_create_ip6_linklocal_address`](../../docs/core_catalog/bindings/net.lm2#L21197)
 
   **Форма вызова [`netif_create_ip6_linklocal_address`](../../docs/core_catalog/bindings/net.lm2#L21197):**
 
   ```lm2
-  net\lwip\netif_create_ip6_linklocal_address(input_netif input_from_mac_48bit)
+  net.lwip\netif_create_ip6_linklocal_address(input_netif input_from_mac_48bit)
   ```
 
   **Реализация C:** [netif.c:1553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-1553)
@@ -1954,7 +1954,7 @@ SingleAddressMask:
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netif_get_ip6_addr_match`](../../docs/core_catalog/bindings/net.lm2#L20931)
+- [`net.netif_get_ip6_addr_match`](../../docs/core_catalog/bindings/net.lm2#L20931)
 
   Проверяет, присутствует ли конкретный локальный адрес в netif, и возвращает его index. В зависимости от его состояния он может быть назначен или не назначен интерфейсу (согласно терминологии RFC).
 
@@ -1963,7 +1963,7 @@ SingleAddressMask:
   **Форма вызова [`netif_get_ip6_addr_match`](../../docs/core_catalog/bindings/net.lm2#L20931):**
 
   ```lm2
-  net\lwip\netif_get_ip6_addr_match(input_netif input_ip6addr)
+  net.lwip\netif_get_ip6_addr_match(input_netif input_ip6addr)
   ```
 
   <details>
@@ -1983,12 +1983,12 @@ SingleAddressMask:
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netif_ip6_addr_set`](../../docs/core_catalog/bindings/net.lm2#L21141)
+- [`net.netif_ip6_addr_set`](../../docs/core_catalog/bindings/net.lm2#L21141)
 
   **Форма вызова [`netif_ip6_addr_set`](../../docs/core_catalog/bindings/net.lm2#L21141):**
 
   ```lm2
-  net\lwip\netif_ip6_addr_set(input_netif input_addr_idx input_addr6)
+  net.lwip\netif_ip6_addr_set(input_netif input_addr_idx input_addr6)
   ```
 
   <details>
@@ -2008,14 +2008,14 @@ SingleAddressMask:
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netif_ip6_addr_set_parts`](../../docs/core_catalog/bindings/net.lm2#L21158)
+- [`net.netif_ip6_addr_set_parts`](../../docs/core_catalog/bindings/net.lm2#L21158)
 
   Измените IPv6-адрес сетевого интерфейса (внутренняя версия 4 * u32_t)).
 
   **Форма вызова [`netif_ip6_addr_set_parts`](../../docs/core_catalog/bindings/net.lm2#L21158):**
 
   ```lm2
-  net\lwip\netif_ip6_addr_set_parts(input_netif input_addr_idx input_i0 input_i1 input_i2 input_i3)
+  net.lwip\netif_ip6_addr_set_parts(input_netif input_addr_idx input_i0 input_i1 input_i2 input_i3)
   ```
 
   **Реализация C:** [netif.c:1392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-1392)
@@ -2028,12 +2028,12 @@ SingleAddressMask:
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netif_ip6_addr_set_state`](../../docs/core_catalog/bindings/net.lm2#L21185)
+- [`net.netif_ip6_addr_set_state`](../../docs/core_catalog/bindings/net.lm2#L21185)
 
   **Форма вызова [`netif_ip6_addr_set_state`](../../docs/core_catalog/bindings/net.lm2#L21185):**
 
   ```lm2
-  net\lwip\netif_ip6_addr_set_state(input_netif input_addr_idx input_state)
+  net.lwip\netif_ip6_addr_set_state(input_netif input_addr_idx input_state)
   ```
 
   **Реализация C:** [netif.c:1449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-1449)

@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `image\gpu`.
+Группа: `image.gpu`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -28,14 +28,14 @@
 | --- | --- |
 | `str` | Текст, передаваемый в буфер обмена приложения. |
 
-- [`image\gpu\sapp_set_window_title`](../../docs/core_catalog/bindings/image.lm2#L54127)
+- [`image.gpu\sapp_set_window_title`](../../docs/core_catalog/bindings/image.lm2#L54127)
 
   установить заголовок окна (только на настольных платформах)
 
   **Форма вызова [`sapp_set_window_title`](../../docs/core_catalog/bindings/image.lm2#L54127):**
 
   ```lm2
-  image\gpu\sokol\sapp_set_window_title(input_str)
+  image.gpu\sokol\sapp_set_window_title(input_str)
   ```
 
   **Реализация в заголовке:** [sokol_app.h:14932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-14932) · [LMX adapter: image.lm2:54116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54116)
@@ -48,14 +48,14 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sapp_toggle_fullscreen`](../../docs/core_catalog/bindings/image.lm2#L56215)
+- [`image.gpu\sapp_toggle_fullscreen`](../../docs/core_catalog/bindings/image.lm2#L56215)
 
   переключить полноэкранный режим
 
   **Форма вызова [`sapp_toggle_fullscreen`](../../docs/core_catalog/bindings/image.lm2#L56215):**
 
   ```lm2
-  image\gpu\sokol\sapp_toggle_fullscreen()
+  image.gpu\sokol\sapp_toggle_fullscreen()
   ```
 
   **Реализация в заголовке:** [sokol_app.h:14757](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-14757) · [LMX adapter: image.lm2:56186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
@@ -68,14 +68,14 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sapp_x11_get_window`](../../docs/core_catalog/bindings/image.lm2#L55657)
+- [`image.gpu\sapp_x11_get_window`](../../docs/core_catalog/bindings/image.lm2#L55657)
 
   X11: получить окно
 
   **Форма вызова [`sapp_x11_get_window`](../../docs/core_catalog/bindings/image.lm2#L55657):**
 
   ```lm2
-  image\gpu\sokol\sapp_x11_get_window()
+  image.gpu\sokol\sapp_x11_get_window()
   ```
 
   <a id="worked-capi_e2b0c3a3732168e4"></a>
@@ -84,7 +84,7 @@
   Сохраним адрес, возвращённый `sapp_x11_get_window`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: address :@ image\gpu\sokol\sapp_x11_get_window()
+  const: address :@ image.gpu\sokol\sapp_x11_get_window()
   hasAddress :int (address != 0)
   ```
 
@@ -100,12 +100,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sglue_swapchain`](../../docs/core_catalog/bindings/image.lm2#L56132)
+- [`image.gpu\sglue_swapchain`](../../docs/core_catalog/bindings/image.lm2#L56132)
 
   **Форма вызова [`sglue_swapchain`](../../docs/core_catalog/bindings/image.lm2#L56132):**
 
   ```lm2
-  image\gpu\sokol\sglue_swapchain()
+  image.gpu\sokol\sglue_swapchain()
   ```
 
   **Реализация в заголовке:** [sokol_glue.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_glue.h&lang=ru#line-178) · [LMX adapter: image.lm2:56127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56127)
@@ -127,14 +127,14 @@
 | --- | --- |
 | `cursor` | Курсор, имя нативной функции/объекта или путь; в запросах свойств передаются селектор и место результата, а списки сопровождаются ёмкостью/количеством. |
 
-- [`image\gpu\sapp_unbind_mouse_cursor_image`](../../docs/core_catalog/bindings/image.lm2#L56900)
+- [`image.gpu\sapp_unbind_mouse_cursor_image`](../../docs/core_catalog/bindings/image.lm2#L56900)
 
   восстановить запись перечисления sapp_mouse_cursor до системного вида по умолчанию
 
   **Форма вызова [`sapp_unbind_mouse_cursor_image`](../../docs/core_catalog/bindings/image.lm2#L56900):**
 
   ```lm2
-  image\gpu\sokol\sapp_unbind_mouse_cursor_image(input_cursor)
+  image.gpu\sokol\sapp_unbind_mouse_cursor_image(input_cursor)
   ```
 
   **Реализация в заголовке:** [sokol_app.h:14856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-14856) · [LMX adapter: image.lm2:56889](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56889)
@@ -147,14 +147,14 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sapp_win32_get_hwnd`](../../docs/core_catalog/bindings/image.lm2#L55645)
+- [`image.gpu\sapp_win32_get_hwnd`](../../docs/core_catalog/bindings/image.lm2#L55645)
 
   Win32: получите window handle HWND
 
   **Форма вызова [`sapp_win32_get_hwnd`](../../docs/core_catalog/bindings/image.lm2#L55645):**
 
   ```lm2
-  image\gpu\sokol\sapp_win32_get_hwnd()
+  image.gpu\sokol\sapp_win32_get_hwnd()
   ```
 
   <a id="worked-capi_25d842952495a37f"></a>
@@ -163,7 +163,7 @@
   Сохраним адрес, возвращённый `sapp_win32_get_hwnd`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: address :@ image\gpu\sokol\sapp_win32_get_hwnd()
+  const: address :@ image.gpu\sokol\sapp_win32_get_hwnd()
   hasAddress :int (address != 0)
   ```
 
@@ -179,14 +179,14 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sapp_x11_get_display`](../../docs/core_catalog/bindings/image.lm2#L55651)
+- [`image.gpu\sapp_x11_get_display`](../../docs/core_catalog/bindings/image.lm2#L55651)
 
   X11: получить дисплей
 
   **Форма вызова [`sapp_x11_get_display`](../../docs/core_catalog/bindings/image.lm2#L55651):**
 
   ```lm2
-  image\gpu\sokol\sapp_x11_get_display()
+  image.gpu\sokol\sapp_x11_get_display()
   ```
 
   **Реализация в заголовке:** [sokol_app.h:15213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-15213) · [LMX adapter: image.lm2:55597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
@@ -199,14 +199,14 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_d3d11_device`](../../docs/core_catalog/bindings/image.lm2#L55663)
+- [`image.gpu\sg_d3d11_device`](../../docs/core_catalog/bindings/image.lm2#L55663)
 
   D3D11: вернуть ID3D11Device
 
   **Форма вызова [`sg_d3d11_device`](../../docs/core_catalog/bindings/image.lm2#L55663):**
 
   ```lm2
-  image\gpu\sokol\sg_d3d11_device()
+  image.gpu\sokol\sg_d3d11_device()
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30548) · [LMX adapter: image.lm2:55597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
@@ -219,14 +219,14 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_d3d11_device_context`](../../docs/core_catalog/bindings/image.lm2#L55669)
+- [`image.gpu\sg_d3d11_device_context`](../../docs/core_catalog/bindings/image.lm2#L55669)
 
   D3D11: вернуть ID3D11DeviceContext
 
   **Форма вызова [`sg_d3d11_device_context`](../../docs/core_catalog/bindings/image.lm2#L55669):**
 
   ```lm2
-  image\gpu\sokol\sg_d3d11_device_context()
+  image.gpu\sokol\sg_d3d11_device_context()
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30556) · [LMX adapter: image.lm2:55597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
@@ -239,14 +239,14 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_wgpu_device`](../../docs/core_catalog/bindings/image.lm2#L55711)
+- [`image.gpu\sg_wgpu_device`](../../docs/core_catalog/bindings/image.lm2#L55711)
 
   WebGPU: вернуть object WGPUDevice
 
   **Форма вызова [`sg_wgpu_device`](../../docs/core_catalog/bindings/image.lm2#L55711):**
 
   ```lm2
-  image\gpu\sokol\sg_wgpu_device()
+  image.gpu\sokol\sg_wgpu_device()
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30810) · [LMX adapter: image.lm2:55597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
@@ -268,14 +268,14 @@
 | --- | --- |
 | `show`, `cursor` | Блокировка курсора, его видимость и выбранная форма. |
 
-- [`image\gpu\sapp_set_mouse_cursor`](../../docs/core_catalog/bindings/image.lm2#L56894)
+- [`image.gpu\sapp_set_mouse_cursor`](../../docs/core_catalog/bindings/image.lm2#L56894)
 
   установить type курсора мыши
 
   **Форма вызова [`sapp_set_mouse_cursor`](../../docs/core_catalog/bindings/image.lm2#L56894):**
 
   ```lm2
-  image\gpu\sokol\sapp_set_mouse_cursor(input_cursor)
+  image.gpu\sokol\sapp_set_mouse_cursor(input_cursor)
   ```
 
   **Реализация в заголовке:** [sokol_app.h:14812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-14812) · [LMX adapter: image.lm2:56889](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56889)
@@ -288,14 +288,14 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sapp_show_keyboard`](../../docs/core_catalog/bindings/image.lm2#L55578)
+- [`image.gpu\sapp_show_keyboard`](../../docs/core_catalog/bindings/image.lm2#L55578)
 
   показать или скрыть экранную клавиатуру мобильного устройства
 
   **Форма вызова [`sapp_show_keyboard`](../../docs/core_catalog/bindings/image.lm2#L55578):**
 
   ```lm2
-  image\gpu\sokol\sapp_show_keyboard(input_show)
+  image.gpu\sokol\sapp_show_keyboard(input_show)
   ```
 
   **Реализация в заголовке:** [sokol_app.h:14739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-14739) · [LMX adapter: image.lm2:55573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55573)
@@ -308,14 +308,14 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sapp_show_mouse`](../../docs/core_catalog/bindings/image.lm2#L55584)
+- [`image.gpu\sapp_show_mouse`](../../docs/core_catalog/bindings/image.lm2#L55584)
 
   показать или скрыть курсор мыши
 
   **Форма вызова [`sapp_show_mouse`](../../docs/core_catalog/bindings/image.lm2#L55584):**
 
   ```lm2
-  image\gpu\sokol\sapp_show_mouse(input_show)
+  image.gpu\sokol\sapp_show_mouse(input_show)
   ```
 
   <a id="worked-capi_84398679bc19841f"></a>
@@ -325,7 +325,7 @@
 
   ```lm2
   if: hasItem
-      image\gpu\sokol\sapp_show_mouse(show)
+      image.gpu\sokol\sapp_show_mouse(show)
       calls += 1
   ```
 
@@ -350,14 +350,14 @@
 | --- | --- |
 | `icon_desc` | Настройки приложения/окна, объект свойств и описание значков окна. |
 
-- [`image\gpu\sapp_set_icon`](../../docs/core_catalog/bindings/image.lm2#L56459)
+- [`image.gpu\sapp_set_icon`](../../docs/core_catalog/bindings/image.lm2#L56459)
 
   установить значок окна (только в Windows и Linux)
 
   **Форма вызова [`sapp_set_icon`](../../docs/core_catalog/bindings/image.lm2#L56459):**
 
   ```lm2
-  image\gpu\sokol\sapp_set_icon(input_icon_desc)
+  image.gpu\sokol\sapp_set_icon(input_icon_desc)
   ```
 
   **Реализация в заголовке:** [sokol_app.h:14944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-14944) · [LMX adapter: image.lm2:56454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56454)
@@ -370,14 +370,14 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sapp_userdata`](../../docs/core_catalog/bindings/image.lm2#L55903)
+- [`image.gpu\sapp_userdata`](../../docs/core_catalog/bindings/image.lm2#L55903)
 
   вернуть pointer пользовательских данных, опционально предоставленный в sapp_desc
 
   **Форма вызова [`sapp_userdata`](../../docs/core_catalog/bindings/image.lm2#L55903):**
 
   ```lm2
-  image\gpu\sokol\sapp_userdata()
+  image.gpu\sokol\sapp_userdata()
   ```
 
   **Реализация в заголовке:** [sokol_app.h:14583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-14583) · [LMX adapter: image.lm2:55897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55897)
@@ -390,14 +390,14 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sapp_width`](../../docs/core_catalog/bindings/image.lm2#L55798)
+- [`image.gpu\sapp_width`](../../docs/core_catalog/bindings/image.lm2#L55798)
 
   возвращает текущую ширину фреймбуфера в пикселях
 
   **Форма вызова [`sapp_width`](../../docs/core_catalog/bindings/image.lm2#L55798):**
 
   ```lm2
-  image\gpu\sokol\sapp_width()
+  image.gpu\sokol\sapp_width()
   ```
 
   **Реализация в заголовке:** [sokol_app.h:14616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-14616) · [LMX adapter: image.lm2:55762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762)
@@ -410,14 +410,14 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sapp_widthf`](../../docs/core_catalog/bindings/image.lm2#L55759)
+- [`image.gpu\sapp_widthf`](../../docs/core_catalog/bindings/image.lm2#L55759)
 
   то же, что sapp_width(), но возвращает float
 
   **Форма вызова [`sapp_widthf`](../../docs/core_catalog/bindings/image.lm2#L55759):**
 
   ```lm2
-  image\gpu\sokol\sapp_widthf()
+  image.gpu\sokol\sapp_widthf()
   ```
 
   <a id="worked-capi_f96bdd372983d3d9"></a>
@@ -426,7 +426,7 @@
   Измерим отклонение результата `sapp_widthf` от опорного значения `reference`.
 
   ```lm2
-  float: observed := image\gpu\sokol\sapp_widthf(), difference := observed - reference
+  float: observed := image.gpu\sokol\sapp_widthf(), difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -450,14 +450,14 @@
 | --- | --- |
 | `argc`, `argv` | Число аргументов командной строки и массив строк для подготовки параметров приложения. |
 
-- [`image\gpu\sg_mtl_device`](../../docs/core_catalog/bindings/image.lm2#L55687)
+- [`image.gpu\sg_mtl_device`](../../docs/core_catalog/bindings/image.lm2#L55687)
 
   Металл: возврат __bridge, отлитый MTLDevice
 
   **Форма вызова [`sg_mtl_device`](../../docs/core_catalog/bindings/image.lm2#L55687):**
 
   ```lm2
-  image\gpu\sokol\sg_mtl_device()
+  image.gpu\sokol\sg_mtl_device()
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30660) · [LMX adapter: image.lm2:55597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
@@ -470,12 +470,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sglue_environment`](../../docs/core_catalog/bindings/image.lm2#L56060)
+- [`image.gpu\sglue_environment`](../../docs/core_catalog/bindings/image.lm2#L56060)
 
   **Форма вызова [`sglue_environment`](../../docs/core_catalog/bindings/image.lm2#L56060):**
 
   ```lm2
-  image\gpu\sokol\sglue_environment()
+  image.gpu\sokol\sglue_environment()
   ```
 
   **Реализация в заголовке:** [sokol_glue.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_glue.h&lang=ru#line-159) · [LMX adapter: image.lm2:56055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56055)
@@ -488,14 +488,14 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sokol_main`](../../docs/core_catalog/bindings/image.lm2#L54945)
+- [`image.gpu\sokol_main`](../../docs/core_catalog/bindings/image.lm2#L54945)
 
   это всего лишь заглушка, поэтому linker не жалуется
 
   **Форма вызова [`sokol_main`](../../docs/core_catalog/bindings/image.lm2#L54945):**
 
   ```lm2
-  image\gpu\sokol\sokol_main(input_argc input_argv)
+  image.gpu\sokol\sokol_main(input_argc input_argv)
   ```
 
   <a id="worked-capi_88f4db49a709e7eb"></a>
@@ -507,9 +507,9 @@
   ReadSokolMain:
       argc :int
       argv :@[]@char
-      return: image\gpu\sokol\sapp_desc
+      return: image.gpu\sokol\sapp_desc
       run:
-          return: image\gpu\sokol\sokol_main(argc argv)
+          return: image.gpu\sokol\sokol_main(argc argv)
   ```
 
   При вызове `run` получим значение типа `sapp_desc`. Его можно передать следующему методу с таким же типом входа.

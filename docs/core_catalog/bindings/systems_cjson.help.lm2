@@ -38,8 +38,8 @@ C99Help_systems_cjson:
     ---
     Fixture:
         entry :[]char "capi_7996a557560719f4"
-        adapter :[]char "document\\json\\GetArraySize"
-        call :[]char "document\\json\\GetArraySize"
+        adapter :[]char "document.json\\GetArraySize"
+        call :[]char "document.json\\GetArraySize"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "array"
@@ -47,10 +47,10 @@ C99Help_systems_cjson:
     ---
     Examples:
         usage:
-            const: array :@document\json\cjson\cJSON
+            const: array :@document.json\cjson\cJSON
             return: int
             run:
-                return: document\json\GetArraySize(array)
+                return: document.json\GetArraySize(array)
     ---
     Tests:
         file :[]char "systems_cjson.help.lm2"
@@ -60,10 +60,10 @@ C99Help_systems_cjson:
         result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         oracle :[]char "Parse [1,2,3] and count the three child items."
         behavior:
-            const: array :@document\json\cjson\cJSON
+            const: array :@document.json\cjson\cJSON
             return: int
             check:
-                const: input00_00 :@document\json\cjson\cJSON array
+                const: input00_00 :@document.json\cjson\cJSON array
                 actual00 :int C99Help_systems_cjson\Examples\usage\run(input00_00)
                 if: actual00 != (3)
                     return: 0

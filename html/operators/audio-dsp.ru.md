@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `audio\dsp`.
+Группа: `audio.dsp`.
 
 Потоковая обработка работает с последовательностью отсчётов. Объект фильтра, синхронизатора или генератора хранит состояние между вызовами; подготовка, обработка блоков, сброс и освобождение образуют его обычный цикл работы.
 
@@ -54,14 +54,14 @@
 | `_rxx` | Место для вычисленного значения автокорреляции. |
 | `_i`, `_v`, `_bit`, `num_bits` | Индекс бита, записываемое значение либо число битов, генерируемых за шаг. |
 
-- [`audio\dsp\autocorr_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L31240)
+- [`audio.dsp\autocorr_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L31240)
 
   Создайте object автокоррелятора с определенной длиной окна и задержкой.
 
   **Форма вызова [`autocorr_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L31240):**
 
   ```lm2
-  audio\dsp\liquid_dsp\autocorr_cccf_create(input__window_size input__delay)
+  audio.dsp\liquid_dsp\autocorr_cccf_create(input__window_size input__delay)
   ```
 
   **Реализация C:** [autocorr.proto.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fautocorr.proto.c&lang=ru#line-56)
@@ -74,14 +74,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\autocorr_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5317)
+- [`audio.dsp\autocorr_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5317)
 
   Уничтожить object автокоррелятора, освободив внутреннюю memory
 
   **Форма вызова [`autocorr_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5317):**
 
   ```lm2
-  audio\dsp\liquid_dsp\autocorr_cccf_destroy(input__q)
+  audio.dsp\liquid_dsp\autocorr_cccf_destroy(input__q)
   ```
 
   **Реализация C:** [autocorr.proto.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fautocorr.proto.c&lang=ru#line-81)
@@ -94,14 +94,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\autocorr_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L10179)
+- [`audio.dsp\autocorr_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L10179)
 
   Вычислите одиночный выходной сигнал автокорреляции
 
   **Форма вызова [`autocorr_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L10179):**
 
   ```lm2
-  audio\dsp\liquid_dsp\autocorr_cccf_execute(input__q input__rxx)
+  audio.dsp\liquid_dsp\autocorr_cccf_execute(input__q input__rxx)
   ```
 
   **Реализация C:** [autocorr.proto.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fautocorr.proto.c&lang=ru#line-149)
@@ -114,14 +114,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\autocorr_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L10211)
+- [`audio.dsp\autocorr_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L10211)
 
   Вычислить автокорреляцию на блоке выборок; входной и выходной array могут иметь один и тот же pointer
 
   **Форма вызова [`autocorr_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L10211):**
 
   ```lm2
-  audio\dsp\liquid_dsp\autocorr_cccf_execute_block(input__q input__x input__n input__rxx)
+  audio.dsp\liquid_dsp\autocorr_cccf_execute_block(input__q input__x input__n input__rxx)
   ```
 
   **Реализация C:** [autocorr.proto.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fautocorr.proto.c&lang=ru#line-170)
@@ -134,14 +134,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\autocorr_cccf_get_energy`](../../docs/core_catalog/bindings/audio.lm2#L5307)
+- [`audio.dsp\autocorr_cccf_get_energy`](../../docs/core_catalog/bindings/audio.lm2#L5307)
 
   вернуть сумму квадратов буферизованных выборок
 
   **Форма вызова [`autocorr_cccf_get_energy`](../../docs/core_catalog/bindings/audio.lm2#L5307):**
 
   ```lm2
-  audio\dsp\liquid_dsp\autocorr_cccf_get_energy(input__q)
+  audio.dsp\liquid_dsp\autocorr_cccf_get_energy(input__q)
   ```
 
   **Реализация C:** [autocorr.proto.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fautocorr.proto.c&lang=ru#line-187)
@@ -154,14 +154,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\autocorr_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L5323)
+- [`audio.dsp\autocorr_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L5323)
 
   Вывести parameter автокоррелятора на стандартный вывод
 
   **Форма вызова [`autocorr_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L5323):**
 
   ```lm2
-  audio\dsp\liquid_dsp\autocorr_cccf_print(input__q)
+  audio.dsp\liquid_dsp\autocorr_cccf_print(input__q)
   ```
 
   **Реализация C:** [autocorr.proto.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fautocorr.proto.c&lang=ru#line-112)
@@ -174,14 +174,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\autocorr_cccf_push`](../../docs/core_catalog/bindings/audio.lm2#L10166)
+- [`audio.dsp\autocorr_cccf_push`](../../docs/core_catalog/bindings/audio.lm2#L10166)
 
   Вставьте образец в object автокоррелятора
 
   **Форма вызова [`autocorr_cccf_push`](../../docs/core_catalog/bindings/audio.lm2#L10166):**
 
   ```lm2
-  audio\dsp\liquid_dsp\autocorr_cccf_push(input__q input__x)
+  audio.dsp\liquid_dsp\autocorr_cccf_push(input__q input__x)
   ```
 
   **Реализация C:** [autocorr.proto.c:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fautocorr.proto.c&lang=ru#line-119)
@@ -194,14 +194,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\autocorr_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5329)
+- [`audio.dsp\autocorr_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5329)
 
   Сбросить внутренние параметры object автокоррелятора
 
   **Форма вызова [`autocorr_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5329):**
 
   ```lm2
-  audio\dsp\liquid_dsp\autocorr_cccf_reset(input__q)
+  audio.dsp\liquid_dsp\autocorr_cccf_reset(input__q)
   ```
 
   **Реализация C:** [autocorr.proto.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fautocorr.proto.c&lang=ru#line-96)
@@ -214,14 +214,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\autocorr_cccf_write`](../../docs/core_catalog/bindings/audio.lm2#L10194)
+- [`audio.dsp\autocorr_cccf_write`](../../docs/core_catalog/bindings/audio.lm2#L10194)
 
   Записать блок выборок в object автокоррелятора
 
   **Форма вызова [`autocorr_cccf_write`](../../docs/core_catalog/bindings/audio.lm2#L10194):**
 
   ```lm2
-  audio\dsp\liquid_dsp\autocorr_cccf_write(input__q input__x input__n)
+  audio.dsp\liquid_dsp\autocorr_cccf_write(input__q input__x input__n)
   ```
 
   **Реализация C:** [autocorr.proto.c:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fautocorr.proto.c&lang=ru#line-138)
@@ -234,14 +234,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\autocorr_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L31251)
+- [`audio.dsp\autocorr_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L31251)
 
   Создайте object автокоррелятора с определенной длиной окна и задержкой.
 
   **Форма вызова [`autocorr_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L31251):**
 
   ```lm2
-  audio\dsp\liquid_dsp\autocorr_rrrf_create(input__window_size input__delay)
+  audio.dsp\liquid_dsp\autocorr_rrrf_create(input__window_size input__delay)
   ```
 
   **Реализация C:** [autocorr.proto.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fautocorr.proto.c&lang=ru#line-56)
@@ -254,14 +254,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\autocorr_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5350)
+- [`audio.dsp\autocorr_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5350)
 
   Уничтожить object автокоррелятора, освободив внутреннюю memory
 
   **Форма вызова [`autocorr_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5350):**
 
   ```lm2
-  audio\dsp\liquid_dsp\autocorr_rrrf_destroy(input__q)
+  audio.dsp\liquid_dsp\autocorr_rrrf_destroy(input__q)
   ```
 
   **Реализация C:** [autocorr.proto.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fautocorr.proto.c&lang=ru#line-81)
@@ -274,14 +274,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\autocorr_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L10237)
+- [`audio.dsp\autocorr_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L10237)
 
   Вычислите одиночный выходной сигнал автокорреляции
 
   **Форма вызова [`autocorr_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L10237):**
 
   ```lm2
-  audio\dsp\liquid_dsp\autocorr_rrrf_execute(input__q input__rxx)
+  audio.dsp\liquid_dsp\autocorr_rrrf_execute(input__q input__rxx)
   ```
 
   **Реализация C:** [autocorr.proto.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fautocorr.proto.c&lang=ru#line-149)
@@ -294,14 +294,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\autocorr_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L10269)
+- [`audio.dsp\autocorr_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L10269)
 
   Вычислить автокорреляцию на блоке выборок; входной и выходной array могут иметь один и тот же pointer
 
   **Форма вызова [`autocorr_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L10269):**
 
   ```lm2
-  audio\dsp\liquid_dsp\autocorr_rrrf_execute_block(input__q input__x input__n input__rxx)
+  audio.dsp\liquid_dsp\autocorr_rrrf_execute_block(input__q input__x input__n input__rxx)
   ```
 
   **Реализация C:** [autocorr.proto.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fautocorr.proto.c&lang=ru#line-170)
@@ -314,14 +314,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\autocorr_rrrf_get_energy`](../../docs/core_catalog/bindings/audio.lm2#L5340)
+- [`audio.dsp\autocorr_rrrf_get_energy`](../../docs/core_catalog/bindings/audio.lm2#L5340)
 
   вернуть сумму квадратов буферизованных выборок
 
   **Форма вызова [`autocorr_rrrf_get_energy`](../../docs/core_catalog/bindings/audio.lm2#L5340):**
 
   ```lm2
-  audio\dsp\liquid_dsp\autocorr_rrrf_get_energy(input__q)
+  audio.dsp\liquid_dsp\autocorr_rrrf_get_energy(input__q)
   ```
 
   **Реализация C:** [autocorr.proto.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fautocorr.proto.c&lang=ru#line-187)
@@ -334,14 +334,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\autocorr_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L5356)
+- [`audio.dsp\autocorr_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L5356)
 
   Вывести parameter автокоррелятора на стандартный вывод
 
   **Форма вызова [`autocorr_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L5356):**
 
   ```lm2
-  audio\dsp\liquid_dsp\autocorr_rrrf_print(input__q)
+  audio.dsp\liquid_dsp\autocorr_rrrf_print(input__q)
   ```
 
   **Реализация C:** [autocorr.proto.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fautocorr.proto.c&lang=ru#line-112)
@@ -354,14 +354,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\autocorr_rrrf_push`](../../docs/core_catalog/bindings/audio.lm2#L10224)
+- [`audio.dsp\autocorr_rrrf_push`](../../docs/core_catalog/bindings/audio.lm2#L10224)
 
   Вставьте образец в object автокоррелятора
 
   **Форма вызова [`autocorr_rrrf_push`](../../docs/core_catalog/bindings/audio.lm2#L10224):**
 
   ```lm2
-  audio\dsp\liquid_dsp\autocorr_rrrf_push(input__q input__x)
+  audio.dsp\liquid_dsp\autocorr_rrrf_push(input__q input__x)
   ```
 
   **Реализация C:** [autocorr.proto.c:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fautocorr.proto.c&lang=ru#line-119)
@@ -374,14 +374,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\autocorr_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5362)
+- [`audio.dsp\autocorr_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5362)
 
   Сбросить внутренние параметры object автокоррелятора
 
   **Форма вызова [`autocorr_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5362):**
 
   ```lm2
-  audio\dsp\liquid_dsp\autocorr_rrrf_reset(input__q)
+  audio.dsp\liquid_dsp\autocorr_rrrf_reset(input__q)
   ```
 
   **Реализация C:** [autocorr.proto.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fautocorr.proto.c&lang=ru#line-96)
@@ -394,14 +394,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\autocorr_rrrf_write`](../../docs/core_catalog/bindings/audio.lm2#L10252)
+- [`audio.dsp\autocorr_rrrf_write`](../../docs/core_catalog/bindings/audio.lm2#L10252)
 
   Записать блок выборок в object автокоррелятора
 
   **Форма вызова [`autocorr_rrrf_write`](../../docs/core_catalog/bindings/audio.lm2#L10252):**
 
   ```lm2
-  audio\dsp\liquid_dsp\autocorr_rrrf_write(input__q input__x input__n)
+  audio.dsp\liquid_dsp\autocorr_rrrf_write(input__q input__x input__n)
   ```
 
   **Реализация C:** [autocorr.proto.c:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fautocorr.proto.c&lang=ru#line-138)
@@ -414,14 +414,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\bsequence_accumulate`](../../docs/core_catalog/bindings/audio.lm2#L5528)
+- [`audio.dsp\bsequence_accumulate`](../../docs/core_catalog/bindings/audio.lm2#L5528)
 
   накапливать 1 в двоичной последовательности
 
   **Форма вызова [`bsequence_accumulate`](../../docs/core_catalog/bindings/audio.lm2#L5528):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsequence_accumulate(input__bs)
+  audio.dsp\liquid_dsp\bsequence_accumulate(input__bs)
   ```
 
   **Реализация C:** [bsequence.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=ru#line-257)
@@ -434,14 +434,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\bsequence_add`](../../docs/core_catalog/bindings/audio.lm2#L5461)
+- [`audio.dsp\bsequence_add`](../../docs/core_catalog/bindings/audio.lm2#L5461)
 
   вычислить двоичное сложение двух битовых последовательностей
 
   **Форма вызова [`bsequence_add`](../../docs/core_catalog/bindings/audio.lm2#L5461):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsequence_add(input__bs1 input__bs2 input__bs3)
+  audio.dsp\liquid_dsp\bsequence_add(input__bs1 input__bs2 input__bs3)
   ```
 
   **Реализация C:** [bsequence.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=ru#line-213)
@@ -454,14 +454,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\bsequence_circshift`](../../docs/core_catalog/bindings/audio.lm2#L5496)
+- [`audio.dsp\bsequence_circshift`](../../docs/core_catalog/bindings/audio.lm2#L5496)
 
   круговой сдвиг (влево)
 
   **Форма вызова [`bsequence_circshift`](../../docs/core_catalog/bindings/audio.lm2#L5496):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsequence_circshift(input__bs)
+  audio.dsp\liquid_dsp\bsequence_circshift(input__bs)
   ```
 
   **Реализация C:** [bsequence.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=ru#line-175)
@@ -474,14 +474,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\bsequence_correlate`](../../docs/core_catalog/bindings/audio.lm2#L5485)
+- [`audio.dsp\bsequence_correlate`](../../docs/core_catalog/bindings/audio.lm2#L5485)
 
   Сопоставьте две двоичные последовательности вместе
 
   **Форма вызова [`bsequence_correlate`](../../docs/core_catalog/bindings/audio.lm2#L5485):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsequence_correlate(input__bs1 input__bs2)
+  audio.dsp\liquid_dsp\bsequence_correlate(input__bs1 input__bs2)
   ```
 
   **Реализация C:** [bsequence.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=ru#line-186)
@@ -494,14 +494,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\bsequence_create`](../../docs/core_catalog/bindings/audio.lm2#L31336)
+- [`audio.dsp\bsequence_create`](../../docs/core_catalog/bindings/audio.lm2#L31336)
 
   Создайте двоичную последовательность определенной длины (количества bit)
 
   **Форма вызова [`bsequence_create`](../../docs/core_catalog/bindings/audio.lm2#L31336):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsequence_create(input_num_bits)
+  audio.dsp\liquid_dsp\bsequence_create(input_num_bits)
   ```
 
   <details>
@@ -521,14 +521,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\bsequence_create_ccodes`](../../docs/core_catalog/bindings/audio.lm2#L5446)
+- [`audio.dsp\bsequence_create_ccodes`](../../docs/core_catalog/bindings/audio.lm2#L5446)
 
   Дополнительные коды
 
   **Форма вызова [`bsequence_create_ccodes`](../../docs/core_catalog/bindings/audio.lm2#L5446):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsequence_create_ccodes(input__a input__b)
+  audio.dsp\liquid_dsp\bsequence_create_ccodes(input__a input__b)
   ```
 
   <details>
@@ -550,14 +550,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\bsequence_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5503)
+- [`audio.dsp\bsequence_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5503)
 
   Свободная memory в двоичной последовательности
 
   **Форма вызова [`bsequence_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5503):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsequence_destroy(input__bs)
+  audio.dsp\liquid_dsp\bsequence_destroy(input__bs)
   ```
 
   **Реализация C:** [bsequence.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=ru#line-82)
@@ -570,14 +570,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\bsequence_get_length`](../../docs/core_catalog/bindings/audio.lm2#L5535)
+- [`audio.dsp\bsequence_get_length`](../../docs/core_catalog/bindings/audio.lm2#L5535)
 
   Длина гена object двоичной последовательности (количество bit)
 
   **Форма вызова [`bsequence_get_length`](../../docs/core_catalog/bindings/audio.lm2#L5535):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsequence_get_length(input__bs)
+  audio.dsp\liquid_dsp\bsequence_get_length(input__bs)
   ```
 
   <a id="worked-capi_4c69b4b0a0cd079b"></a>
@@ -586,7 +586,7 @@
   Сравним результат `bsequence_get_length` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :uint audio\dsp\liquid_dsp\bsequence_get_length(_bs)
+  measured :uint audio.dsp\liquid_dsp\bsequence_get_length(_bs)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -609,14 +609,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\bsequence_index`](../../docs/core_catalog/bindings/audio.lm2#L10437)
+- [`audio.dsp\bsequence_index`](../../docs/core_catalog/bindings/audio.lm2#L10437)
 
   Значение bit Gen двоичной последовательности, индексированной определенным bit
 
   **Форма вызова [`bsequence_index`](../../docs/core_catalog/bindings/audio.lm2#L10437):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsequence_index(input__bs input__i)
+  audio.dsp\liquid_dsp\bsequence_index(input__bs input__i)
   ```
 
   <details>
@@ -636,14 +636,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\bsequence_init`](../../docs/core_catalog/bindings/audio.lm2#L10410)
+- [`audio.dsp\bsequence_init`](../../docs/core_catalog/bindings/audio.lm2#L10410)
 
   инициализировать последовательность во внешнем array
 
   **Форма вызова [`bsequence_init`](../../docs/core_catalog/bindings/audio.lm2#L10410):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsequence_init(input__bs input__v)
+  audio.dsp\liquid_dsp\bsequence_init(input__bs input__v)
   ```
 
   **Реализация C:** [bsequence.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=ru#line-96)
@@ -656,14 +656,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\bsequence_init_msequence`](../../docs/core_catalog/bindings/audio.lm2#L10396)
+- [`audio.dsp\bsequence_init_msequence`](../../docs/core_catalog/bindings/audio.lm2#L10396)
 
   Инициализировать object bsequence на object msequence
 
   **Форма вызова [`bsequence_init_msequence`](../../docs/core_catalog/bindings/audio.lm2#L10396):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsequence_init_msequence(input__bs input__ms)
+  audio.dsp\liquid_dsp\bsequence_init_msequence(input__bs input__ms)
   ```
 
   <details>
@@ -683,14 +683,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\bsequence_mul`](../../docs/core_catalog/bindings/audio.lm2#L5472)
+- [`audio.dsp\bsequence_mul`](../../docs/core_catalog/bindings/audio.lm2#L5472)
 
   вычислить двоичное умножение двух битовых последовательностей
 
   **Форма вызова [`bsequence_mul`](../../docs/core_catalog/bindings/audio.lm2#L5472):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsequence_mul(input__bs1 input__bs2 input__bs3)
+  audio.dsp\liquid_dsp\bsequence_mul(input__bs1 input__bs2 input__bs3)
   ```
 
   **Реализация C:** [bsequence.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=ru#line-235)
@@ -703,14 +703,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\bsequence_print`](../../docs/core_catalog/bindings/audio.lm2#L5510)
+- [`audio.dsp\bsequence_print`](../../docs/core_catalog/bindings/audio.lm2#L5510)
 
   Вывести последовательность на экран
 
   **Форма вызова [`bsequence_print`](../../docs/core_catalog/bindings/audio.lm2#L5510):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsequence_print(input__bs)
+  audio.dsp\liquid_dsp\bsequence_print(input__bs)
   ```
 
   **Реализация C:** [bsequence.c:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=ru#line-117)
@@ -723,14 +723,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\bsequence_push`](../../docs/core_catalog/bindings/audio.lm2#L10424)
+- [`audio.dsp\bsequence_push`](../../docs/core_catalog/bindings/audio.lm2#L10424)
 
   Вставить bit в конец двоичной последовательности
 
   **Форма вызова [`bsequence_push`](../../docs/core_catalog/bindings/audio.lm2#L10424):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsequence_push(input__bs input__bit)
+  audio.dsp\liquid_dsp\bsequence_push(input__bs input__bit)
   ```
 
   <details>
@@ -750,14 +750,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\bsequence_reset`](../../docs/core_catalog/bindings/audio.lm2#L5517)
+- [`audio.dsp\bsequence_reset`](../../docs/core_catalog/bindings/audio.lm2#L5517)
 
   Очистить двоичную последовательность (установить 0)
 
   **Форма вызова [`bsequence_reset`](../../docs/core_catalog/bindings/audio.lm2#L5517):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bsequence_reset(input__bs)
+  audio.dsp\liquid_dsp\bsequence_reset(input__bs)
   ```
 
   **Реализация C:** [bsequence.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=ru#line-89)
@@ -770,14 +770,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\msequence_advance`](../../docs/core_catalog/bindings/audio.lm2#L26905)
+- [`audio.dsp\msequence_advance`](../../docs/core_catalog/bindings/audio.lm2#L26905)
 
   Продвижение m-последовательности в сдвиговом регистре, возврат выходного bit
 
   **Форма вызова [`msequence_advance`](../../docs/core_catalog/bindings/audio.lm2#L26905):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msequence_advance(input__ms)
+  audio.dsp\liquid_dsp\msequence_advance(input__ms)
   ```
 
   <details>
@@ -797,14 +797,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\msequence_copy`](../../docs/core_catalog/bindings/audio.lm2#L26945)
+- [`audio.dsp\msequence_copy`](../../docs/core_catalog/bindings/audio.lm2#L26945)
 
   Скопировать object последовательности максимальной длины (m-последовательности)
 
   **Форма вызова [`msequence_copy`](../../docs/core_catalog/bindings/audio.lm2#L26945):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msequence_copy(input_q_orig)
+  audio.dsp\liquid_dsp\msequence_copy(input_q_orig)
   ```
 
   **Реализация C:** [msequence.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=ru#line-75)
@@ -817,14 +817,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\msequence_create`](../../docs/core_catalog/bindings/audio.lm2#L30748)
+- [`audio.dsp\msequence_create`](../../docs/core_catalog/bindings/audio.lm2#L30748)
 
   Создайте object последовательности максимальной длины (m-последовательность) с длиной внутреннего сдвигового регистра _m bit.
 
   **Форма вызова [`msequence_create`](../../docs/core_catalog/bindings/audio.lm2#L30748):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msequence_create(input__m input__g input__a)
+  audio.dsp\liquid_dsp\msequence_create(input__m input__g input__a)
   ```
 
   <details>
@@ -844,14 +844,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\msequence_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30792)
+- [`audio.dsp\msequence_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30792)
 
   Создает последовательность максимальной длины по умолчанию.
 
   **Форма вызова [`msequence_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30792):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msequence_create_default(input__m)
+  audio.dsp\liquid_dsp\msequence_create_default(input__m)
   ```
 
   <details>
@@ -871,14 +871,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\msequence_create_genpoly`](../../docs/core_catalog/bindings/audio.lm2#L30504)
+- [`audio.dsp\msequence_create_genpoly`](../../docs/core_catalog/bindings/audio.lm2#L30504)
 
   создать object последовательности максимальной длины (m-последовательности) из полинома генератора
 
   **Форма вызова [`msequence_create_genpoly`](../../docs/core_catalog/bindings/audio.lm2#L30504):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msequence_create_genpoly(input__g)
+  audio.dsp\liquid_dsp\msequence_create_genpoly(input__g)
   ```
 
   **Реализация C:** [msequence.c:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=ru#line-88)
@@ -891,14 +891,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\msequence_destroy`](../../docs/core_catalog/bindings/audio.lm2#L26879)
+- [`audio.dsp\msequence_destroy`](../../docs/core_catalog/bindings/audio.lm2#L26879)
 
   Уничтожить object msequence, освободив всю внутреннюю memory.
 
   **Форма вызова [`msequence_destroy`](../../docs/core_catalog/bindings/audio.lm2#L26879):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msequence_destroy(input__m)
+  audio.dsp\liquid_dsp\msequence_destroy(input__m)
   ```
 
   <details>
@@ -918,14 +918,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\msequence_generate_symbol`](../../docs/core_catalog/bindings/audio.lm2#L16855)
+- [`audio.dsp\msequence_generate_symbol`](../../docs/core_catalog/bindings/audio.lm2#L16855)
 
   Сгенерируйте псевдослучайный символ из сдвигового регистра, увеличивая bit _bps и возвращая сжатый символ.
 
   **Форма вызова [`msequence_generate_symbol`](../../docs/core_catalog/bindings/audio.lm2#L16855):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msequence_generate_symbol(input__ms input__bps)
+  audio.dsp\liquid_dsp\msequence_generate_symbol(input__ms input__bps)
   ```
 
   <details>
@@ -945,14 +945,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\msequence_genpoly_period`](../../docs/core_catalog/bindings/audio.lm2#L30461)
+- [`audio.dsp\msequence_genpoly_period`](../../docs/core_catalog/bindings/audio.lm2#L30461)
 
   Измерьте период полинома генератора
 
   **Форма вызова [`msequence_genpoly_period`](../../docs/core_catalog/bindings/audio.lm2#L30461):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msequence_genpoly_period(input__g)
+  audio.dsp\liquid_dsp\msequence_genpoly_period(input__g)
   ```
 
   <details>
@@ -972,14 +972,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\msequence_get_genpoly`](../../docs/core_catalog/bindings/audio.lm2#L26911)
+- [`audio.dsp\msequence_get_genpoly`](../../docs/core_catalog/bindings/audio.lm2#L26911)
 
   Получите полином генератора, g
 
   **Форма вызова [`msequence_get_genpoly`](../../docs/core_catalog/bindings/audio.lm2#L26911):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msequence_get_genpoly(input__ms)
+  audio.dsp\liquid_dsp\msequence_get_genpoly(input__ms)
   ```
 
   <details>
@@ -999,14 +999,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\msequence_get_genpoly_length`](../../docs/core_catalog/bindings/audio.lm2#L26917)
+- [`audio.dsp\msequence_get_genpoly_length`](../../docs/core_catalog/bindings/audio.lm2#L26917)
 
   Получить длину образующего полинома, г (м)
 
   **Форма вызова [`msequence_get_genpoly_length`](../../docs/core_catalog/bindings/audio.lm2#L26917):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msequence_get_genpoly_length(input__ms)
+  audio.dsp\liquid_dsp\msequence_get_genpoly_length(input__ms)
   ```
 
   <details>
@@ -1026,14 +1026,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\msequence_get_length`](../../docs/core_catalog/bindings/audio.lm2#L26923)
+- [`audio.dsp\msequence_get_length`](../../docs/core_catalog/bindings/audio.lm2#L26923)
 
   Получить длину последовательности (n=2^m-1)
 
   **Форма вызова [`msequence_get_length`](../../docs/core_catalog/bindings/audio.lm2#L26923):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msequence_get_length(input__ms)
+  audio.dsp\liquid_dsp\msequence_get_length(input__ms)
   ```
 
   <details>
@@ -1053,14 +1053,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\msequence_get_state`](../../docs/core_catalog/bindings/audio.lm2#L26929)
+- [`audio.dsp\msequence_get_state`](../../docs/core_catalog/bindings/audio.lm2#L26929)
 
   Получить внутреннее состояние последовательности
 
   **Форма вызова [`msequence_get_state`](../../docs/core_catalog/bindings/audio.lm2#L26929):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msequence_get_state(input__ms)
+  audio.dsp\liquid_dsp\msequence_get_state(input__ms)
   ```
 
   <details>
@@ -1080,14 +1080,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\msequence_measure_period`](../../docs/core_catalog/bindings/audio.lm2#L26935)
+- [`audio.dsp\msequence_measure_period`](../../docs/core_catalog/bindings/audio.lm2#L26935)
 
   Измерьте период сдвигового регистра (должен быть 2^m-1 с правильным полиномом генератора)
 
   **Форма вызова [`msequence_measure_period`](../../docs/core_catalog/bindings/audio.lm2#L26935):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msequence_measure_period(input__ms)
+  audio.dsp\liquid_dsp\msequence_measure_period(input__ms)
   ```
 
   <details>
@@ -1107,14 +1107,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\msequence_print`](../../docs/core_catalog/bindings/audio.lm2#L26885)
+- [`audio.dsp\msequence_print`](../../docs/core_catalog/bindings/audio.lm2#L26885)
 
   Выводит внутреннее состояние последовательности на экран.
 
   **Форма вызова [`msequence_print`](../../docs/core_catalog/bindings/audio.lm2#L26885):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msequence_print(input__m)
+  audio.dsp\liquid_dsp\msequence_print(input__m)
   ```
 
   <details>
@@ -1134,14 +1134,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\msequence_reset`](../../docs/core_catalog/bindings/audio.lm2#L26895)
+- [`audio.dsp\msequence_reset`](../../docs/core_catalog/bindings/audio.lm2#L26895)
 
   Сброс регистра сдвига мпоследовательности в исходное состояние, обычно '1'.
 
   **Форма вызова [`msequence_reset`](../../docs/core_catalog/bindings/audio.lm2#L26895):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msequence_reset(input__ms)
+  audio.dsp\liquid_dsp\msequence_reset(input__ms)
   ```
 
   <details>
@@ -1161,14 +1161,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\msequence_set_state`](../../docs/core_catalog/bindings/audio.lm2#L16843)
+- [`audio.dsp\msequence_set_state`](../../docs/core_catalog/bindings/audio.lm2#L16843)
 
   Установите внутреннее состояние последовательности
 
   **Форма вызова [`msequence_set_state`](../../docs/core_catalog/bindings/audio.lm2#L16843):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msequence_set_state(input__ms input__a)
+  audio.dsp\liquid_dsp\msequence_set_state(input__ms input__a)
   ```
 
   <details>
@@ -1200,12 +1200,12 @@
 | `_beta`, `_as`, `_t`, `_dt`, `_arg`, `_type` | Параметры выбранного окна: форма, подавление в dB или дробное смещение; `_type` выбирает семейство окна. |
 | `_v`, `_n` | Для объекта `window` — добавляемые отсчёты и их число; чтение возвращает текущий непрерывный участок окна. |
 
-- [`audio\dsp\blackmanharris`](../../docs/core_catalog/bindings/audio.lm2#L30552)
+- [`audio.dsp\blackmanharris`](../../docs/core_catalog/bindings/audio.lm2#L30552)
 
   **Форма вызова [`blackmanharris`](../../docs/core_catalog/bindings/audio.lm2#L30552):**
 
   ```lm2
-  audio\dsp\liquid_dsp\blackmanharris(input__i input__wlen)
+  audio.dsp\liquid_dsp\blackmanharris(input__i input__wlen)
   ```
 
   **Реализация C:** [windows.c:383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=ru#line-383)
@@ -1218,12 +1218,12 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\blackmanharris7`](../../docs/core_catalog/bindings/audio.lm2#L30558)
+- [`audio.dsp\blackmanharris7`](../../docs/core_catalog/bindings/audio.lm2#L30558)
 
   **Форма вызова [`blackmanharris7`](../../docs/core_catalog/bindings/audio.lm2#L30558):**
 
   ```lm2
-  audio\dsp\liquid_dsp\blackmanharris7(input__i input__wlen)
+  audio.dsp\liquid_dsp\blackmanharris7(input__i input__wlen)
   ```
 
   **Реализация C:** [windows.c:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=ru#line-386)
@@ -1236,12 +1236,12 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\flattop`](../../docs/core_catalog/bindings/audio.lm2#L30564)
+- [`audio.dsp\flattop`](../../docs/core_catalog/bindings/audio.lm2#L30564)
 
   **Форма вызова [`flattop`](../../docs/core_catalog/bindings/audio.lm2#L30564):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flattop(input__i input__wlen)
+  audio.dsp\liquid_dsp\flattop(input__i input__wlen)
   ```
 
   **Реализация C:** [windows.c:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=ru#line-389)
@@ -1254,12 +1254,12 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\hann`](../../docs/core_catalog/bindings/audio.lm2#L30576)
+- [`audio.dsp\hann`](../../docs/core_catalog/bindings/audio.lm2#L30576)
 
   **Форма вызова [`hann`](../../docs/core_catalog/bindings/audio.lm2#L30576):**
 
   ```lm2
-  audio\dsp\liquid_dsp\hann(input__i input__wlen)
+  audio.dsp\liquid_dsp\hann(input__i input__wlen)
   ```
 
   **Реализация C:** [windows.c:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=ru#line-380)
@@ -1272,14 +1272,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\kaiser`](../../docs/core_catalog/bindings/audio.lm2#L25820)
+- [`audio.dsp\kaiser`](../../docs/core_catalog/bindings/audio.lm2#L25820)
 
   shim для поддержки устаревших API (обратно совместим с 1.3.2)
 
   **Форма вызова [`kaiser`](../../docs/core_catalog/bindings/audio.lm2#L25820):**
 
   ```lm2
-  audio\dsp\liquid_dsp\kaiser(input__i input__wlen input__beta input__dt)
+  audio.dsp\liquid_dsp\kaiser(input__i input__wlen input__beta input__dt)
   ```
 
   **Реализация C:** [windows.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=ru#line-374)
@@ -1292,14 +1292,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\kaiser_beta_As`](../../docs/core_catalog/bindings/audio.lm2#L8015)
+- [`audio.dsp\kaiser_beta_As`](../../docs/core_catalog/bindings/audio.lm2#L8015)
 
   возвращает бета-коэффициент окна Кайзера, давая целевое затухание в полосе задерживания фильтра (As) [Vaidyanathan:1993]
 
   **Форма вызова [`kaiser_beta_As`](../../docs/core_catalog/bindings/audio.lm2#L8015):**
 
   ```lm2
-  audio\dsp\liquid_dsp\kaiser_beta_As(input__as)
+  audio.dsp\liquid_dsp\kaiser_beta_As(input__as)
   ```
 
   <a id="worked-capi_313e5472dee0cf67"></a>
@@ -1309,7 +1309,7 @@
 
   ```lm2
   float:
-      observed := audio\dsp\liquid_dsp\kaiser_beta_As(_as)
+      observed := audio.dsp\liquid_dsp\kaiser_beta_As(_as)
       difference := observed - reference
   ```
 
@@ -1332,12 +1332,12 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\kbd`](../../docs/core_catalog/bindings/audio.lm2#L25630)
+- [`audio.dsp\kbd`](../../docs/core_catalog/bindings/audio.lm2#L25630)
 
   **Форма вызова [`kbd`](../../docs/core_catalog/bindings/audio.lm2#L25630):**
 
   ```lm2
-  audio\dsp\liquid_dsp\kbd(input__i input__wlen input__beta)
+  audio.dsp\liquid_dsp\kbd(input__i input__wlen input__beta)
   ```
 
   **Реализация C:** [windows.c:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=ru#line-398)
@@ -1350,12 +1350,12 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\kbd_window`](../../docs/core_catalog/bindings/audio.lm2#L24713)
+- [`audio.dsp\kbd_window`](../../docs/core_catalog/bindings/audio.lm2#L24713)
 
   **Форма вызова [`kbd_window`](../../docs/core_catalog/bindings/audio.lm2#L24713):**
 
   ```lm2
-  audio\dsp\liquid_dsp\kbd_window(input__wlen input__beta input__w)
+  audio.dsp\liquid_dsp\kbd_window(input__wlen input__beta input__w)
   ```
 
   **Реализация C:** [windows.c:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=ru#line-401)
@@ -1368,14 +1368,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_blackmanharris`](../../docs/core_catalog/bindings/audio.lm2#L30583)
+- [`audio.dsp\liquid_blackmanharris`](../../docs/core_catalog/bindings/audio.lm2#L30583)
 
   Окно Блэкмана-Харриса
 
   **Форма вызова [`liquid_blackmanharris`](../../docs/core_catalog/bindings/audio.lm2#L30583):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_blackmanharris(input__i input__wlen)
+  audio.dsp\liquid_dsp\liquid_blackmanharris(input__i input__wlen)
   ```
 
   <details>
@@ -1395,14 +1395,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_blackmanharris7`](../../docs/core_catalog/bindings/audio.lm2#L30590)
+- [`audio.dsp\liquid_blackmanharris7`](../../docs/core_catalog/bindings/audio.lm2#L30590)
 
   Окно Блэкмана-Харриса 7-го порядка.
 
   **Форма вызова [`liquid_blackmanharris7`](../../docs/core_catalog/bindings/audio.lm2#L30590):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_blackmanharris7(input__i input__wlen)
+  audio.dsp\liquid_dsp\liquid_blackmanharris7(input__i input__wlen)
   ```
 
   <details>
@@ -1422,14 +1422,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_flattop`](../../docs/core_catalog/bindings/audio.lm2#L30597)
+- [`audio.dsp\liquid_flattop`](../../docs/core_catalog/bindings/audio.lm2#L30597)
 
   Окно с плоской верхушкой
 
   **Форма вызова [`liquid_flattop`](../../docs/core_catalog/bindings/audio.lm2#L30597):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_flattop(input__i input__wlen)
+  audio.dsp\liquid_dsp\liquid_flattop(input__i input__wlen)
   ```
 
   <details>
@@ -1449,14 +1449,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_hann`](../../docs/core_catalog/bindings/audio.lm2#L30611)
+- [`audio.dsp\liquid_hann`](../../docs/core_catalog/bindings/audio.lm2#L30611)
 
   окно Ханна
 
   **Форма вызова [`liquid_hann`](../../docs/core_catalog/bindings/audio.lm2#L30611):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_hann(input__i input__wlen)
+  audio.dsp\liquid_dsp\liquid_hann(input__i input__wlen)
   ```
 
   <details>
@@ -1476,14 +1476,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L25638)
+- [`audio.dsp\liquid_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L25638)
 
   Окно Кайзера
 
   **Форма вызова [`liquid_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L25638):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_kaiser(input__i input__wlen input__beta)
+  audio.dsp\liquid_dsp\liquid_kaiser(input__i input__wlen input__beta)
   ```
 
   <details>
@@ -1503,14 +1503,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_kbd`](../../docs/core_catalog/bindings/audio.lm2#L25646)
+- [`audio.dsp\liquid_kbd`](../../docs/core_catalog/bindings/audio.lm2#L25646)
 
   Окно, полученное Кайзером-Бесселем (одна выборка)
 
   **Форма вызова [`liquid_kbd`](../../docs/core_catalog/bindings/audio.lm2#L25646):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_kbd(input__i input__wlen input__beta)
+  audio.dsp\liquid_dsp\liquid_kbd(input__i input__wlen input__beta)
   ```
 
   <details>
@@ -1530,14 +1530,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_kbd_window`](../../docs/core_catalog/bindings/audio.lm2#L24721)
+- [`audio.dsp\liquid_kbd_window`](../../docs/core_catalog/bindings/audio.lm2#L24721)
 
   Производное окно Кайзера-Бесселя (полное окно)
 
   **Форма вызова [`liquid_kbd_window`](../../docs/core_catalog/bindings/audio.lm2#L24721):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_kbd_window(input__wlen input__beta input__w)
+  audio.dsp\liquid_dsp\liquid_kbd_window(input__wlen input__beta input__w)
   ```
 
   <details>
@@ -1557,14 +1557,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_rcostaper_window`](../../docs/core_catalog/bindings/audio.lm2#L30535)
+- [`audio.dsp\liquid_rcostaper_window`](../../docs/core_catalog/bindings/audio.lm2#L30535)
 
   окно с приподнятым косинусом
 
   **Форма вызова [`liquid_rcostaper_window`](../../docs/core_catalog/bindings/audio.lm2#L30535):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_rcostaper_window(input__i input__wlen input__t)
+  audio.dsp\liquid_dsp\liquid_rcostaper_window(input__i input__wlen input__t)
   ```
 
   <details>
@@ -1584,12 +1584,12 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_rcostaper_windowf`](../../docs/core_catalog/bindings/audio.lm2#L30542)
+- [`audio.dsp\liquid_rcostaper_windowf`](../../docs/core_catalog/bindings/audio.lm2#L30542)
 
   **Форма вызова [`liquid_rcostaper_windowf`](../../docs/core_catalog/bindings/audio.lm2#L30542):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_rcostaper_windowf(input__i input__wlen input__t)
+  audio.dsp\liquid_dsp\liquid_rcostaper_windowf(input__i input__wlen input__t)
   ```
 
   **Реализация C:** [windows.c:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=ru#line-395)
@@ -1602,14 +1602,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_windowf`](../../docs/core_catalog/bindings/audio.lm2#L16674)
+- [`audio.dsp\liquid_windowf`](../../docs/core_catalog/bindings/audio.lm2#L16674)
 
   универсальная оконная function заданного type
 
   **Форма вызова [`liquid_windowf`](../../docs/core_catalog/bindings/audio.lm2#L16674):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_windowf(input__type input__i input__wlen input__arg)
+  audio.dsp\liquid_dsp\liquid_windowf(input__type input__i input__wlen input__arg)
   ```
 
   **Реализация C:** [windows.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=ru#line-104)
@@ -1622,14 +1622,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\windowcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L31497)
+- [`audio.dsp\windowcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L31497)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`windowcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L31497):**
 
   ```lm2
-  audio\dsp\liquid_dsp\windowcf_copy(input__q)
+  audio.dsp\liquid_dsp\windowcf_copy(input__q)
   ```
 
   **Реализация C:** [window.proto.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwindow.proto.c&lang=ru#line-111)
@@ -1642,14 +1642,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\windowcf_create`](../../docs/core_catalog/bindings/audio.lm2#L30984)
+- [`audio.dsp\windowcf_create`](../../docs/core_catalog/bindings/audio.lm2#L30984)
 
   Создайте object оконного buffer фиксированной длины. Выборки могут быть помещены в buffer, в котором хранятся самые последние \(n\) выборок.
 
   **Форма вызова [`windowcf_create`](../../docs/core_catalog/bindings/audio.lm2#L30984):**
 
   ```lm2
-  audio\dsp\liquid_dsp\windowcf_create(input__n)
+  audio.dsp\liquid_dsp\windowcf_create(input__n)
   ```
 
   **Реализация C:** [window.proto.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwindow.proto.c&lang=ru#line-45)
@@ -1662,14 +1662,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\windowcf_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L31507)
+- [`audio.dsp\windowcf_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L31507)
 
   Распечатать object окна на стандартный вывод (с дополнительной информацией)
 
   **Форма вызова [`windowcf_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L31507):**
 
   ```lm2
-  audio\dsp\liquid_dsp\windowcf_debug_print(input__q)
+  audio.dsp\liquid_dsp\windowcf_debug_print(input__q)
   ```
 
   **Реализация C:** [window.proto.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwindow.proto.c&lang=ru#line-155)
@@ -1682,14 +1682,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\windowcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L31513)
+- [`audio.dsp\windowcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L31513)
 
   Уничтожить object окна, освободив всю внутреннюю memory
 
   **Форма вызова [`windowcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L31513):**
 
   ```lm2
-  audio\dsp\liquid_dsp\windowcf_destroy(input__q)
+  audio.dsp\liquid_dsp\windowcf_destroy(input__q)
   ```
 
   **Реализация C:** [window.proto.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwindow.proto.c&lang=ru#line-129)
@@ -1702,14 +1702,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\windowcf_index`](../../docs/core_catalog/bindings/audio.lm2#L26593)
+- [`audio.dsp\windowcf_index`](../../docs/core_catalog/bindings/audio.lm2#L26593)
 
   Индексировать отдельный элемент в buffer по определенному index. При этом извлекается образец \(i^{th}\) в окне, сохраняя выходное значение в _v. Это эквивалентно первому вызову read() и последующей индексации результирующего pointer; однако результат получается гораздо быстрее. Поэтому установка index 0 возвращает самое старое значение в окне.
 
   **Форма вызова [`windowcf_index`](../../docs/core_catalog/bindings/audio.lm2#L26593):**
 
   ```lm2
-  audio\dsp\liquid_dsp\windowcf_index(input__q input__i input__v)
+  audio.dsp\liquid_dsp\windowcf_index(input__q input__i input__v)
   ```
 
   **Реализация C:** [window.proto.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwindow.proto.c&lang=ru#line-203)
@@ -1722,14 +1722,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\windowcf_print`](../../docs/core_catalog/bindings/audio.lm2#L31519)
+- [`audio.dsp\windowcf_print`](../../docs/core_catalog/bindings/audio.lm2#L31519)
 
   Распечатать object окна на стандартный вывод
 
   **Форма вызова [`windowcf_print`](../../docs/core_catalog/bindings/audio.lm2#L31519):**
 
   ```lm2
-  audio\dsp\liquid_dsp\windowcf_print(input__q)
+  audio.dsp\liquid_dsp\windowcf_print(input__q)
   ```
 
   **Реализация C:** [window.proto.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwindow.proto.c&lang=ru#line-140)
@@ -1742,14 +1742,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\windowcf_push`](../../docs/core_catalog/bindings/audio.lm2#L26528)
+- [`audio.dsp\windowcf_push`](../../docs/core_catalog/bindings/audio.lm2#L26528)
 
   Смещает один сэмпл в правую часть окна, выталкивая самый старый (самый левый) сэмпл из конца. В отличие от stack, object окна не имеет эквивалентного method "pop", поскольку значения сохраняются в memory до тех пор, пока не будут перезаписаны.
 
   **Форма вызова [`windowcf_push`](../../docs/core_catalog/bindings/audio.lm2#L26528):**
 
   ```lm2
-  audio\dsp\liquid_dsp\windowcf_push(input__q input__v)
+  audio.dsp\liquid_dsp\windowcf_push(input__q input__v)
   ```
 
   **Реализация C:** [window.proto.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwindow.proto.c&lang=ru#line-219)
@@ -1762,14 +1762,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\windowcf_read`](../../docs/core_catalog/bindings/audio.lm2#L26560)
+- [`audio.dsp\windowcf_read`](../../docs/core_catalog/bindings/audio.lm2#L26560)
 
   Прочитайте содержимое окна, вернув pointer на выровненный array внутренней memory. Этот method гарантирует линеаризацию элементов. Этот method следует использовать только для чтения; запись значений в buffer имеет неопределенные результаты. Обратите внимание, что возвращаемый pointer действителен только до тех пор, пока с object оконного buffer не будет выполнена другая операция.
 
   **Форма вызова [`windowcf_read`](../../docs/core_catalog/bindings/audio.lm2#L26560):**
 
   ```lm2
-  audio\dsp\liquid_dsp\windowcf_read(input__q input__v)
+  audio.dsp\liquid_dsp\windowcf_read(input__q input__v)
   ```
 
   **Реализация C:** [window.proto.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwindow.proto.c&lang=ru#line-192)
@@ -1782,14 +1782,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\windowcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L26576)
+- [`audio.dsp\windowcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L26576)
 
   Воссоздать object оконного buffer с новой длиной. Это расширяет размер существующего окна, аналогично realloc() стандартной библиотеки C, до n образцов. Если размер нового окна больше старого, самые новые значения сохраняются в начале buffer, а самые старые значения усекаются. Если размер нового окна меньше старого, самые старые значения обрезаются.
 
   **Форма вызова [`windowcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L26576):**
 
   ```lm2
-  audio\dsp\liquid_dsp\windowcf_recreate(input__q input__n)
+  audio.dsp\liquid_dsp\windowcf_recreate(input__q input__n)
   ```
 
   **Реализация C:** [window.proto.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwindow.proto.c&lang=ru#line-77)
@@ -1802,14 +1802,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\windowcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L31525)
+- [`audio.dsp\windowcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L31525)
 
   Сбросить object окна (инициализировать нулями)
 
   **Форма вызова [`windowcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L31525):**
 
   ```lm2
-  audio\dsp\liquid_dsp\windowcf_reset(input__q)
+  audio.dsp\liquid_dsp\windowcf_reset(input__q)
   ```
 
   **Реализация C:** [window.proto.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwindow.proto.c&lang=ru#line-179)
@@ -1822,14 +1822,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\windowcf_write`](../../docs/core_catalog/bindings/audio.lm2#L26544)
+- [`audio.dsp\windowcf_write`](../../docs/core_catalog/bindings/audio.lm2#L26544)
 
   Запись array элементов в оконный buffer. По сути, это эквивалентно передаче каждого образца по одному, но выполняется гораздо быстрее.
 
   **Форма вызова [`windowcf_write`](../../docs/core_catalog/bindings/audio.lm2#L26544):**
 
   ```lm2
-  audio\dsp\liquid_dsp\windowcf_write(input__q input__v input__n)
+  audio.dsp\liquid_dsp\windowcf_write(input__q input__v input__n)
   ```
 
   **Реализация C:** [window.proto.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwindow.proto.c&lang=ru#line-240)
@@ -1842,14 +1842,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\windowf_copy`](../../docs/core_catalog/bindings/audio.lm2#L31536)
+- [`audio.dsp\windowf_copy`](../../docs/core_catalog/bindings/audio.lm2#L31536)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`windowf_copy`](../../docs/core_catalog/bindings/audio.lm2#L31536):**
 
   ```lm2
-  audio\dsp\liquid_dsp\windowf_copy(input__q)
+  audio.dsp\liquid_dsp\windowf_copy(input__q)
   ```
 
   **Реализация C:** [window.proto.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwindow.proto.c&lang=ru#line-111)
@@ -1862,14 +1862,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\windowf_create`](../../docs/core_catalog/bindings/audio.lm2#L30995)
+- [`audio.dsp\windowf_create`](../../docs/core_catalog/bindings/audio.lm2#L30995)
 
   Создайте object оконного buffer фиксированной длины. Выборки могут быть помещены в buffer, в котором хранятся самые последние \(n\) выборок.
 
   **Форма вызова [`windowf_create`](../../docs/core_catalog/bindings/audio.lm2#L30995):**
 
   ```lm2
-  audio\dsp\liquid_dsp\windowf_create(input__n)
+  audio.dsp\liquid_dsp\windowf_create(input__n)
   ```
 
   **Реализация C:** [window.proto.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwindow.proto.c&lang=ru#line-45)
@@ -1882,14 +1882,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\windowf_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L31546)
+- [`audio.dsp\windowf_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L31546)
 
   Распечатать object окна на стандартный вывод (с дополнительной информацией)
 
   **Форма вызова [`windowf_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L31546):**
 
   ```lm2
-  audio\dsp\liquid_dsp\windowf_debug_print(input__q)
+  audio.dsp\liquid_dsp\windowf_debug_print(input__q)
   ```
 
   **Реализация C:** [window.proto.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwindow.proto.c&lang=ru#line-155)
@@ -1902,14 +1902,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\windowf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L31552)
+- [`audio.dsp\windowf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L31552)
 
   Уничтожить object окна, освободив всю внутреннюю memory
 
   **Форма вызова [`windowf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L31552):**
 
   ```lm2
-  audio\dsp\liquid_dsp\windowf_destroy(input__q)
+  audio.dsp\liquid_dsp\windowf_destroy(input__q)
   ```
 
   **Реализация C:** [window.proto.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwindow.proto.c&lang=ru#line-129)
@@ -1922,14 +1922,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\windowf_index`](../../docs/core_catalog/bindings/audio.lm2#L26673)
+- [`audio.dsp\windowf_index`](../../docs/core_catalog/bindings/audio.lm2#L26673)
 
   Индексировать отдельный элемент в buffer по определенному index. При этом извлекается образец \(i^{th}\) в окне, сохраняя выходное значение в _v. Это эквивалентно первому вызову read() и последующей индексации результирующего pointer; однако результат получается гораздо быстрее. Поэтому установка index 0 возвращает самое старое значение в окне.
 
   **Форма вызова [`windowf_index`](../../docs/core_catalog/bindings/audio.lm2#L26673):**
 
   ```lm2
-  audio\dsp\liquid_dsp\windowf_index(input__q input__i input__v)
+  audio.dsp\liquid_dsp\windowf_index(input__q input__i input__v)
   ```
 
   **Реализация C:** [window.proto.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwindow.proto.c&lang=ru#line-203)
@@ -1942,14 +1942,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\windowf_print`](../../docs/core_catalog/bindings/audio.lm2#L31558)
+- [`audio.dsp\windowf_print`](../../docs/core_catalog/bindings/audio.lm2#L31558)
 
   Распечатать object окна на стандартный вывод
 
   **Форма вызова [`windowf_print`](../../docs/core_catalog/bindings/audio.lm2#L31558):**
 
   ```lm2
-  audio\dsp\liquid_dsp\windowf_print(input__q)
+  audio.dsp\liquid_dsp\windowf_print(input__q)
   ```
 
   **Реализация C:** [window.proto.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwindow.proto.c&lang=ru#line-140)
@@ -1962,14 +1962,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\windowf_push`](../../docs/core_catalog/bindings/audio.lm2#L26608)
+- [`audio.dsp\windowf_push`](../../docs/core_catalog/bindings/audio.lm2#L26608)
 
   Смещает один сэмпл в правую часть окна, выталкивая самый старый (самый левый) сэмпл из конца. В отличие от stack, object окна не имеет эквивалентного method "pop", поскольку значения сохраняются в memory до тех пор, пока не будут перезаписаны.
 
   **Форма вызова [`windowf_push`](../../docs/core_catalog/bindings/audio.lm2#L26608):**
 
   ```lm2
-  audio\dsp\liquid_dsp\windowf_push(input__q input__v)
+  audio.dsp\liquid_dsp\windowf_push(input__q input__v)
   ```
 
   **Реализация C:** [window.proto.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwindow.proto.c&lang=ru#line-219)
@@ -1982,14 +1982,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\windowf_read`](../../docs/core_catalog/bindings/audio.lm2#L26640)
+- [`audio.dsp\windowf_read`](../../docs/core_catalog/bindings/audio.lm2#L26640)
 
   Прочитайте содержимое окна, вернув pointer на выровненный array внутренней memory. Этот method гарантирует линеаризацию элементов. Этот method следует использовать только для чтения; запись значений в buffer имеет неопределенные результаты. Обратите внимание, что возвращаемый pointer действителен только до тех пор, пока с object оконного buffer не будет выполнена другая операция.
 
   **Форма вызова [`windowf_read`](../../docs/core_catalog/bindings/audio.lm2#L26640):**
 
   ```lm2
-  audio\dsp\liquid_dsp\windowf_read(input__q input__v)
+  audio.dsp\liquid_dsp\windowf_read(input__q input__v)
   ```
 
   **Реализация C:** [window.proto.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwindow.proto.c&lang=ru#line-192)
@@ -2002,14 +2002,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\windowf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L26656)
+- [`audio.dsp\windowf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L26656)
 
   Воссоздать object оконного buffer с новой длиной. Это расширяет размер существующего окна, аналогично realloc() стандартной библиотеки C, до n образцов. Если размер нового окна больше старого, самые новые значения сохраняются в начале buffer, а самые старые значения усекаются. Если размер нового окна меньше старого, самые старые значения обрезаются.
 
   **Форма вызова [`windowf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L26656):**
 
   ```lm2
-  audio\dsp\liquid_dsp\windowf_recreate(input__q input__n)
+  audio.dsp\liquid_dsp\windowf_recreate(input__q input__n)
   ```
 
   **Реализация C:** [window.proto.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwindow.proto.c&lang=ru#line-77)
@@ -2022,14 +2022,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\windowf_reset`](../../docs/core_catalog/bindings/audio.lm2#L31564)
+- [`audio.dsp\windowf_reset`](../../docs/core_catalog/bindings/audio.lm2#L31564)
 
   Сбросить object окна (инициализировать нулями)
 
   **Форма вызова [`windowf_reset`](../../docs/core_catalog/bindings/audio.lm2#L31564):**
 
   ```lm2
-  audio\dsp\liquid_dsp\windowf_reset(input__q)
+  audio.dsp\liquid_dsp\windowf_reset(input__q)
   ```
 
   **Реализация C:** [window.proto.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwindow.proto.c&lang=ru#line-179)
@@ -2042,14 +2042,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\windowf_write`](../../docs/core_catalog/bindings/audio.lm2#L26624)
+- [`audio.dsp\windowf_write`](../../docs/core_catalog/bindings/audio.lm2#L26624)
 
   Запись array элементов в оконный buffer. По сути, это эквивалентно передаче каждого образца по одному, но выполняется гораздо быстрее.
 
   **Форма вызова [`windowf_write`](../../docs/core_catalog/bindings/audio.lm2#L26624):**
 
   ```lm2
-  audio\dsp\liquid_dsp\windowf_write(input__q input__v input__n)
+  audio.dsp\liquid_dsp\windowf_write(input__q input__v input__n)
   ```
 
   **Реализация C:** [window.proto.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwindow.proto.c&lang=ru#line-240)
@@ -2072,14 +2072,14 @@
 | `_x`, `_s` | В `execute_adc` `_x` — входной отсчёт, `_s` — выходной код; в `execute_dac` направление обратное. |
 | `_data`, `_audio`, `_audio_sample`, `_bit` | Данные/аудиоотсчёт или бит для указанного преобразования квантованного сигнала. |
 
-- [`audio\dsp\cvsd_create`](../../docs/core_catalog/bindings/audio.lm2#L24522)
+- [`audio.dsp\cvsd_create`](../../docs/core_catalog/bindings/audio.lm2#L24522)
 
   Создайте object cvsd для кодирования/декодирования аудиосигнала.
 
   **Форма вызова [`cvsd_create`](../../docs/core_catalog/bindings/audio.lm2#L24522):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cvsd_create(input__num_bits input__zeta input__alpha)
+  audio.dsp\liquid_dsp\cvsd_create(input__num_bits input__zeta input__alpha)
   ```
 
   <details>
@@ -2104,14 +2104,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\cvsd_decode`](../../docs/core_catalog/bindings/audio.lm2#L10915)
+- [`audio.dsp\cvsd_decode`](../../docs/core_catalog/bindings/audio.lm2#L10915)
 
   Декодируйте одну выборку из входного bit, возвращая значение выходной выборки.
 
   **Форма вызова [`cvsd_decode`](../../docs/core_catalog/bindings/audio.lm2#L10915):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cvsd_decode(input__q input__bit)
+  audio.dsp\liquid_dsp\cvsd_decode(input__q input__bit)
   ```
 
   <details>
@@ -2131,14 +2131,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\cvsd_decode8`](../../docs/core_catalog/bindings/audio.lm2#L10930)
+- [`audio.dsp\cvsd_decode8`](../../docs/core_catalog/bindings/audio.lm2#L10930)
 
   Декодируйте восемь образцов одновременно
 
   **Форма вызова [`cvsd_decode8`](../../docs/core_catalog/bindings/audio.lm2#L10930):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cvsd_decode8(input__q input__data input__audio)
+  audio.dsp\liquid_dsp\cvsd_decode8(input__q input__data input__audio)
   ```
 
   <details>
@@ -2158,14 +2158,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\cvsd_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6083)
+- [`audio.dsp\cvsd_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6083)
 
   Уничтожить object cvsd, освободив всю внутреннюю memory.
 
   **Форма вызова [`cvsd_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6083):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cvsd_destroy(input__q)
+  audio.dsp\liquid_dsp\cvsd_destroy(input__q)
   ```
 
   <details>
@@ -2185,14 +2185,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\cvsd_encode`](../../docs/core_catalog/bindings/audio.lm2#L10887)
+- [`audio.dsp\cvsd_encode`](../../docs/core_catalog/bindings/audio.lm2#L10887)
 
   Кодируйте один образец, возвращая один bit для кодирования.
 
   **Форма вызова [`cvsd_encode`](../../docs/core_catalog/bindings/audio.lm2#L10887):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cvsd_encode(input__q input__audio_sample)
+  audio.dsp\liquid_dsp\cvsd_encode(input__q input__audio_sample)
   ```
 
   <details>
@@ -2212,14 +2212,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\cvsd_encode8`](../../docs/core_catalog/bindings/audio.lm2#L10902)
+- [`audio.dsp\cvsd_encode8`](../../docs/core_catalog/bindings/audio.lm2#L10902)
 
   Кодируйте восемь выборок одновременно
 
   **Форма вызова [`cvsd_encode8`](../../docs/core_catalog/bindings/audio.lm2#L10902):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cvsd_encode8(input__q input__audio input__data)
+  audio.dsp\liquid_dsp\cvsd_encode8(input__q input__audio input__data)
   ```
 
   <details>
@@ -2239,14 +2239,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\cvsd_print`](../../docs/core_catalog/bindings/audio.lm2#L6089)
+- [`audio.dsp\cvsd_print`](../../docs/core_catalog/bindings/audio.lm2#L6089)
 
   Распечатать parameter object cvsd на стандартный вывод
 
   **Форма вызова [`cvsd_print`](../../docs/core_catalog/bindings/audio.lm2#L6089):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cvsd_print(input__q)
+  audio.dsp\liquid_dsp\cvsd_print(input__q)
   ```
 
   <a id="worked-capi_5138e99ac123546b"></a>
@@ -2255,7 +2255,7 @@
   Сверим ответ `cvsd_print` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := audio\dsp\liquid_dsp\cvsd_print(_q), matches := observed = expected
+  int: observed := audio.dsp\liquid_dsp\cvsd_print(_q), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -2277,14 +2277,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\quantize_adc`](../../docs/core_catalog/bindings/audio.lm2#L14135)
+- [`audio.dsp\quantize_adc`](../../docs/core_catalog/bindings/audio.lm2#L14135)
 
   float compress_alaw(float _x, float _a); float expand_alaw(float _x, float _a);
 
   **Форма вызова [`quantize_adc`](../../docs/core_catalog/bindings/audio.lm2#L14135):**
 
   ```lm2
-  audio\dsp\liquid_dsp\quantize_adc(input__x input__num_bits)
+  audio.dsp\liquid_dsp\quantize_adc(input__x input__num_bits)
   ```
 
   <details>
@@ -2306,12 +2306,12 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\quantize_dac`](../../docs/core_catalog/bindings/audio.lm2#L31229)
+- [`audio.dsp\quantize_dac`](../../docs/core_catalog/bindings/audio.lm2#L31229)
 
   **Форма вызова [`quantize_dac`](../../docs/core_catalog/bindings/audio.lm2#L31229):**
 
   ```lm2
-  audio\dsp\liquid_dsp\quantize_dac(input__s input__num_bits)
+  audio.dsp\liquid_dsp\quantize_dac(input__s input__num_bits)
   ```
 
   **Реализация C:** [quantizer.inline.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fquantization%2Fsrc%2Fquantizer.inline.c&lang=ru#line-68)
@@ -2324,14 +2324,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\quantizercf_create`](../../docs/core_catalog/bindings/audio.lm2#L16324)
+- [`audio.dsp\quantizercf_create`](../../docs/core_catalog/bindings/audio.lm2#L16324)
 
   Создайте object квантователя с учетом type компандера, входного диапазона и количества bit для представления вывода.
 
   **Форма вызова [`quantizercf_create`](../../docs/core_catalog/bindings/audio.lm2#L16324):**
 
   ```lm2
-  audio\dsp\liquid_dsp\quantizercf_create(input__ctype input__range input__num_bits)
+  audio.dsp\liquid_dsp\quantizercf_create(input__ctype input__range input__num_bits)
   ```
 
   **Реализация C:** [quantizer.proto.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fquantization%2Fsrc%2Fquantizer.proto.c&lang=ru#line-40)
@@ -2344,14 +2344,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\quantizercf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28414)
+- [`audio.dsp\quantizercf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28414)
 
   Уничтожить object, освободив всю внутренне выделенную memory.
 
   **Форма вызова [`quantizercf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28414):**
 
   ```lm2
-  audio\dsp\liquid_dsp\quantizercf_destroy(input__q)
+  audio.dsp\liquid_dsp\quantizercf_destroy(input__q)
   ```
 
   **Реализация C:** [quantizer.proto.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fquantization%2Fsrc%2Fquantizer.proto.c&lang=ru#line-59)
@@ -2364,14 +2364,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\quantizercf_execute_adc`](../../docs/core_catalog/bindings/audio.lm2#L18248)
+- [`audio.dsp\quantizercf_execute_adc`](../../docs/core_catalog/bindings/audio.lm2#L18248)
 
   Выполнить квантователь как аналого-цифровой преобразователь, принимающий входную выборку и возвращающий оцифрованные выходные bit.
 
   **Форма вызова [`quantizercf_execute_adc`](../../docs/core_catalog/bindings/audio.lm2#L18248):**
 
   ```lm2
-  audio\dsp\liquid_dsp\quantizercf_execute_adc(input__q input__x input__s)
+  audio.dsp\liquid_dsp\quantizercf_execute_adc(input__q input__x input__s)
   ```
 
   **Реализация C:** [quantizer.proto.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fquantization%2Fsrc%2Fquantizer.proto.c&lang=ru#line-82)
@@ -2384,14 +2384,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\quantizercf_execute_dac`](../../docs/core_catalog/bindings/audio.lm2#L18264)
+- [`audio.dsp\quantizercf_execute_dac`](../../docs/core_catalog/bindings/audio.lm2#L18264)
 
   Выполнить квантователь как цифро-аналоговый преобразователь, принимающий входные bit и возвращающий представление исходной входной выборки.
 
   **Форма вызова [`quantizercf_execute_dac`](../../docs/core_catalog/bindings/audio.lm2#L18264):**
 
   ```lm2
-  audio\dsp\liquid_dsp\quantizercf_execute_dac(input__q input__s input__x)
+  audio.dsp\liquid_dsp\quantizercf_execute_dac(input__q input__s input__x)
   ```
 
   **Реализация C:** [quantizer.proto.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fquantization%2Fsrc%2Fquantizer.proto.c&lang=ru#line-93)
@@ -2404,14 +2404,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\quantizercf_print`](../../docs/core_catalog/bindings/audio.lm2#L28420)
+- [`audio.dsp\quantizercf_print`](../../docs/core_catalog/bindings/audio.lm2#L28420)
 
   Вывод свойств object в стандартный вывод, включая type компандера и количество bit на выборку.
 
   **Форма вызова [`quantizercf_print`](../../docs/core_catalog/bindings/audio.lm2#L28420):**
 
   ```lm2
-  audio\dsp\liquid_dsp\quantizercf_print(input__q)
+  audio.dsp\liquid_dsp\quantizercf_print(input__q)
   ```
 
   **Реализация C:** [quantizer.proto.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fquantization%2Fsrc%2Fquantizer.proto.c&lang=ru#line-66)
@@ -2424,14 +2424,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\quantizerf_create`](../../docs/core_catalog/bindings/audio.lm2#L16338)
+- [`audio.dsp\quantizerf_create`](../../docs/core_catalog/bindings/audio.lm2#L16338)
 
   Создайте object квантователя с учетом type компандера, входного диапазона и количества bit для представления вывода.
 
   **Форма вызова [`quantizerf_create`](../../docs/core_catalog/bindings/audio.lm2#L16338):**
 
   ```lm2
-  audio\dsp\liquid_dsp\quantizerf_create(input__ctype input__range input__num_bits)
+  audio.dsp\liquid_dsp\quantizerf_create(input__ctype input__range input__num_bits)
   ```
 
   **Реализация C:** [quantizer.proto.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fquantization%2Fsrc%2Fquantizer.proto.c&lang=ru#line-40)
@@ -2444,14 +2444,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\quantizerf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28431)
+- [`audio.dsp\quantizerf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28431)
 
   Уничтожить object, освободив всю внутренне выделенную memory.
 
   **Форма вызова [`quantizerf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28431):**
 
   ```lm2
-  audio\dsp\liquid_dsp\quantizerf_destroy(input__q)
+  audio.dsp\liquid_dsp\quantizerf_destroy(input__q)
   ```
 
   **Реализация C:** [quantizer.proto.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fquantization%2Fsrc%2Fquantizer.proto.c&lang=ru#line-59)
@@ -2464,14 +2464,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\quantizerf_execute_adc`](../../docs/core_catalog/bindings/audio.lm2#L18279)
+- [`audio.dsp\quantizerf_execute_adc`](../../docs/core_catalog/bindings/audio.lm2#L18279)
 
   Выполнить квантователь как аналого-цифровой преобразователь, принимающий входную выборку и возвращающий оцифрованные выходные bit.
 
   **Форма вызова [`quantizerf_execute_adc`](../../docs/core_catalog/bindings/audio.lm2#L18279):**
 
   ```lm2
-  audio\dsp\liquid_dsp\quantizerf_execute_adc(input__q input__x input__s)
+  audio.dsp\liquid_dsp\quantizerf_execute_adc(input__q input__x input__s)
   ```
 
   **Реализация C:** [quantizer.proto.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fquantization%2Fsrc%2Fquantizer.proto.c&lang=ru#line-82)
@@ -2484,14 +2484,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\quantizerf_execute_dac`](../../docs/core_catalog/bindings/audio.lm2#L18295)
+- [`audio.dsp\quantizerf_execute_dac`](../../docs/core_catalog/bindings/audio.lm2#L18295)
 
   Выполнить квантователь как цифро-аналоговый преобразователь, принимающий входные bit и возвращающий представление исходной входной выборки.
 
   **Форма вызова [`quantizerf_execute_dac`](../../docs/core_catalog/bindings/audio.lm2#L18295):**
 
   ```lm2
-  audio\dsp\liquid_dsp\quantizerf_execute_dac(input__q input__s input__x)
+  audio.dsp\liquid_dsp\quantizerf_execute_dac(input__q input__s input__x)
   ```
 
   **Реализация C:** [quantizer.proto.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fquantization%2Fsrc%2Fquantizer.proto.c&lang=ru#line-93)
@@ -2504,14 +2504,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\quantizerf_print`](../../docs/core_catalog/bindings/audio.lm2#L28437)
+- [`audio.dsp\quantizerf_print`](../../docs/core_catalog/bindings/audio.lm2#L28437)
 
   Вывод свойств object в стандартный вывод, включая type компандера и количество bit на выборку.
 
   **Форма вызова [`quantizerf_print`](../../docs/core_catalog/bindings/audio.lm2#L28437):**
 
   ```lm2
-  audio\dsp\liquid_dsp\quantizerf_print(input__q)
+  audio.dsp\liquid_dsp\quantizerf_print(input__q)
   ```
 
   **Реализация C:** [quantizer.proto.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fquantization%2Fsrc%2Fquantizer.proto.c&lang=ru#line-66)
@@ -2534,14 +2534,14 @@
 | `_size`, `_alignment`, `_p` | Размер выделяемой памяти в байтах, выравнивание и освобождаемый указатель. |
 | `_code`, `_file`, `_line`, `_format`, `varargs` | Код диагностики, исходная позиция и формат сообщения с аргументами. |
 
-- [`audio\dsp\liquid_aligned_alloc`](../../docs/core_catalog/bindings/audio.lm2#L29206)
+- [`audio.dsp\liquid_aligned_alloc`](../../docs/core_catalog/bindings/audio.lm2#L29206)
 
   переносимое выровненное распределение memory
 
   **Форма вызова [`liquid_aligned_alloc`](../../docs/core_catalog/bindings/audio.lm2#L29206):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_aligned_alloc(input__alignment input__size)
+  audio.dsp\liquid_dsp\liquid_aligned_alloc(input__alignment input__size)
   ```
 
   **Реализация C:** [memory.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fmemory.c&lang=ru#line-43)
@@ -2554,14 +2554,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_aligned_free`](../../docs/core_catalog/bindings/audio.lm2#L28448)
+- [`audio.dsp\liquid_aligned_free`](../../docs/core_catalog/bindings/audio.lm2#L28448)
 
   портативный выровненный бесплатно
 
   **Форма вызова [`liquid_aligned_free`](../../docs/core_catalog/bindings/audio.lm2#L28448):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_aligned_free(input__p)
+  audio.dsp\liquid_dsp\liquid_aligned_free(input__p)
   ```
 
   **Реализация C:** [memory.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fmemory.c&lang=ru#line-56)
@@ -2574,14 +2574,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_build_info_print`](../../docs/core_catalog/bindings/audio.lm2#L27496)
+- [`audio.dsp\liquid_build_info_print`](../../docs/core_catalog/bindings/audio.lm2#L27496)
 
   распечатать информацию о сборке
 
   **Форма вызова [`liquid_build_info_print`](../../docs/core_catalog/bindings/audio.lm2#L27496):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_build_info_print()
+  audio.dsp\liquid_dsp\liquid_build_info_print()
   ```
 
   **Реализация C:** [libliquid.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Flibliquid.c&lang=ru#line-99)
@@ -2594,7 +2594,7 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_error_config_fl`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e8936449879d684b)
+- [`audio.dsp\liquid_error_config_fl`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e8936449879d684b)
 
   сообщить об ошибке специально для недопустимой конфигурации object
 
@@ -2610,7 +2610,7 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_error_fl`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ffe894e6a5086b0d)
+- [`audio.dsp\liquid_error_fl`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ffe894e6a5086b0d)
 
   сообщить об ошибке
 
@@ -2626,14 +2626,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_error_info`](../../docs/core_catalog/bindings/audio.lm2#L9525)
+- [`audio.dsp\liquid_error_info`](../../docs/core_catalog/bindings/audio.lm2#L9525)
 
   получить string ошибки по заданному коду
 
   **Форма вызова [`liquid_error_info`](../../docs/core_catalog/bindings/audio.lm2#L9525):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_error_info(input__code)
+  audio.dsp\liquid_dsp\liquid_error_info(input__code)
   ```
 
   **Реализация C:** [error.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Ferror.c&lang=ru#line-111)
@@ -2646,14 +2646,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_get_cpuinfo`](../../docs/core_catalog/bindings/audio.lm2#L9514)
+- [`audio.dsp\liquid_get_cpuinfo`](../../docs/core_catalog/bindings/audio.lm2#L9514)
 
   проверьте, какие расширения инструкций поддерживаются в этой системе
 
   **Форма вызова [`liquid_get_cpuinfo`](../../docs/core_catalog/bindings/audio.lm2#L9514):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_get_cpuinfo(input__cpu)
+  audio.dsp\liquid_dsp\liquid_get_cpuinfo(input__cpu)
   ```
 
   **Реализация C:** [runtime.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Fruntime.c&lang=ru#line-173)
@@ -2666,14 +2666,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_getopt_str2crc`](../../docs/core_catalog/bindings/audio.lm2#L5849)
+- [`audio.dsp\liquid_getopt_str2crc`](../../docs/core_catalog/bindings/audio.lm2#L5849)
 
   возвращает crc_scheme на основе входной string
 
   **Форма вызова [`liquid_getopt_str2crc`](../../docs/core_catalog/bindings/audio.lm2#L5849):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_getopt_str2crc(input__str)
+  audio.dsp\liquid_dsp\liquid_getopt_str2crc(input__str)
   ```
 
   **Реализация C:** [crc.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fcrc.c&lang=ru#line-82)
@@ -2686,14 +2686,14 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_getopt_str2fec`](../../docs/core_catalog/bindings/audio.lm2#L5859)
+- [`audio.dsp\liquid_getopt_str2fec`](../../docs/core_catalog/bindings/audio.lm2#L5859)
 
   возвращает fec_scheme на основе входной string
 
   **Форма вызова [`liquid_getopt_str2fec`](../../docs/core_catalog/bindings/audio.lm2#L5859):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_getopt_str2fec(input__str)
+  audio.dsp\liquid_dsp\liquid_getopt_str2fec(input__str)
   ```
 
   **Реализация C:** [fec.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Ffec.c&lang=ru#line-96)
@@ -2706,14 +2706,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_getopt_str2firfilt`](../../docs/core_catalog/bindings/audio.lm2#L5869)
+- [`audio.dsp\liquid_getopt_str2firfilt`](../../docs/core_catalog/bindings/audio.lm2#L5869)
 
   возвращает type фильтра на основе входной string
 
   **Форма вызова [`liquid_getopt_str2firfilt`](../../docs/core_catalog/bindings/audio.lm2#L5869):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_getopt_str2firfilt(input__str)
+  audio.dsp\liquid_dsp\liquid_getopt_str2firfilt(input__str)
   ```
 
   **Реализация C:** [firdes.c:719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdes.c&lang=ru#line-719)
@@ -2726,14 +2726,14 @@
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_getopt_str2mod`](../../docs/core_catalog/bindings/audio.lm2#L5889)
+- [`audio.dsp\liquid_getopt_str2mod`](../../docs/core_catalog/bindings/audio.lm2#L5889)
 
   возвращает modulation_scheme на основе входной string
 
   **Форма вызова [`liquid_getopt_str2mod`](../../docs/core_catalog/bindings/audio.lm2#L5889):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_getopt_str2mod(input__str)
+  audio.dsp\liquid_dsp\liquid_getopt_str2mod(input__str)
   ```
 
   **Реализация C:** [modem_utilities.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem_utilities.c&lang=ru#line-109)
@@ -2746,14 +2746,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_getopt_str2window`](../../docs/core_catalog/bindings/audio.lm2#L5879)
+- [`audio.dsp\liquid_getopt_str2window`](../../docs/core_catalog/bindings/audio.lm2#L5879)
 
   возвращает type окна на основе входной string
 
   **Форма вызова [`liquid_getopt_str2window`](../../docs/core_catalog/bindings/audio.lm2#L5879):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_getopt_str2window(input__str)
+  audio.dsp\liquid_dsp\liquid_getopt_str2window(input__str)
   ```
 
   <details>
@@ -2773,14 +2773,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_keywords_subset`](../../docs/core_catalog/bindings/audio.lm2#L5839)
+- [`audio.dsp\liquid_keywords_subset`](../../docs/core_catalog/bindings/audio.lm2#L5839)
 
   определить, присутствуют ли все запрошенные ключевые слова в существующих ключевых словах, возвращает true, если каждое непустое ключевое слово в _requested также появляется в _existing как точное совпадение token, разделенного запятыми; пустой _requested считается подмножеством любого _existing (возвращает true)
 
   **Форма вызова [`liquid_keywords_subset`](../../docs/core_catalog/bindings/audio.lm2#L5839):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_keywords_subset(input__existing input__requested)
+  audio.dsp\liquid_dsp\liquid_keywords_subset(input__existing input__requested)
   ```
 
   **Реализация C:** [utility.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Futility.c&lang=ru#line-81)
@@ -2793,12 +2793,12 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_libversion`](../../docs/core_catalog/bindings/audio.lm2#L27442)
+- [`audio.dsp\liquid_libversion`](../../docs/core_catalog/bindings/audio.lm2#L27442)
 
   **Форма вызова [`liquid_libversion`](../../docs/core_catalog/bindings/audio.lm2#L27442):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_libversion()
+  audio.dsp\liquid_dsp\liquid_libversion()
   ```
 
   <a id="worked-capi_9fc631ae4c8fdf35"></a>
@@ -2807,7 +2807,7 @@
   Сохраним адрес, возвращённый `liquid_libversion`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: address :@char audio\dsp\liquid_dsp\liquid_libversion()
+  const: address :@char audio.dsp\liquid_dsp\liquid_libversion()
   hasAddress :int (address != 0)
   ```
 
@@ -2823,12 +2823,12 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_libversion_number`](../../docs/core_catalog/bindings/audio.lm2#L27509)
+- [`audio.dsp\liquid_libversion_number`](../../docs/core_catalog/bindings/audio.lm2#L27509)
 
   **Форма вызова [`liquid_libversion_number`](../../docs/core_catalog/bindings/audio.lm2#L27509):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_libversion_number()
+  audio.dsp\liquid_dsp\liquid_libversion_number()
   ```
 
   **Реализация C:** [libliquid.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Flibliquid.c&lang=ru#line-42)
@@ -2841,14 +2841,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_malloc_copy`](../../docs/core_catalog/bindings/audio.lm2#L18387)
+- [`audio.dsp\liquid_malloc_copy`](../../docs/core_catalog/bindings/audio.lm2#L18387)
 
   MODULE : утилита
 
   **Форма вызова [`liquid_malloc_copy`](../../docs/core_catalog/bindings/audio.lm2#L18387):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_malloc_copy(input__orig input__num input__size)
+  audio.dsp\liquid_dsp\liquid_malloc_copy(input__orig input__num input__size)
   ```
 
   <details>
@@ -2870,14 +2870,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_print_bitstring`](../../docs/core_catalog/bindings/audio.lm2#L31315)
+- [`audio.dsp\liquid_print_bitstring`](../../docs/core_catalog/bindings/audio.lm2#L31315)
 
   Вывести string bit на стандартный вывод
 
   **Форма вызова [`liquid_print_bitstring`](../../docs/core_catalog/bindings/audio.lm2#L31315):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_print_bitstring(input__x input__n)
+  audio.dsp\liquid_dsp\liquid_print_bitstring(input__x input__n)
   ```
 
   <details>
@@ -2897,7 +2897,7 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_print_crc_schemes`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_97f9520b3698b835)
+- [`audio.dsp\liquid_print_crc_schemes`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_97f9520b3698b835)
 
   Распечатать компактный список существующих и доступных схем CRC.
 
@@ -2913,7 +2913,7 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_print_fec_schemes`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b43fe4f35a5fc51d)
+- [`audio.dsp\liquid_print_fec_schemes`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b43fe4f35a5fc51d)
 
   Распечатать компактный список существующих и доступных схем FEC.
 
@@ -2929,7 +2929,7 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_print_modulation_schemes`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b9fbf0659f08df5b)
+- [`audio.dsp\liquid_print_modulation_schemes`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b9fbf0659f08df5b)
 
   Распечатать компактный список существующих и доступных схем модуляции.
 
@@ -2945,7 +2945,7 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_print_windows`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_03b36de7089a5633)
+- [`audio.dsp\liquid_print_windows`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_03b36de7089a5633)
 
   Распечатать компактный список существующих и доступных оконных function.
 
@@ -2961,14 +2961,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_runtime_detect`](../../docs/core_catalog/bindings/audio.lm2#L28603)
+- [`audio.dsp\liquid_runtime_detect`](../../docs/core_catalog/bindings/audio.lm2#L28603)
 
   определить лучший режим аппаратного ускорения во время выполнения до NULL для общей версии времени сборки. Например, CPU может поддерживать AVX2, но алгоритм может не иметь реализации для AVX2, и в этом случае liquid_runtime_detect() вернет следующий лучший вариант.
 
   **Форма вызова [`liquid_runtime_detect`](../../docs/core_catalog/bindings/audio.lm2#L28603):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_runtime_detect(input__impl)
+  audio.dsp\liquid_dsp\liquid_runtime_detect(input__impl)
   ```
 
   <details>
@@ -2988,14 +2988,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_runtime_supported`](../../docs/core_catalog/bindings/audio.lm2#L9638)
+- [`audio.dsp\liquid_runtime_supported`](../../docs/core_catalog/bindings/audio.lm2#L9638)
 
   проверьте, какие расширения инструкций поддерживаются в этой системе
 
   **Форма вызова [`liquid_runtime_supported`](../../docs/core_catalog/bindings/audio.lm2#L9638):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_runtime_supported(input__q)
+  audio.dsp\liquid_dsp\liquid_runtime_supported(input__q)
   ```
 
   **Реализация C:** [runtime.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Fruntime.c&lang=ru#line-209)
@@ -3008,14 +3008,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_tic`](../../docs/core_catalog/bindings/audio.lm2#L27518)
+- [`audio.dsp\liquid_tic`](../../docs/core_catalog/bindings/audio.lm2#L27518)
 
   компактный: создать и запустить таймер
 
   **Форма вызова [`liquid_tic`](../../docs/core_catalog/bindings/audio.lm2#L27518):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_tic()
+  audio.dsp\liquid_dsp\liquid_tic()
   ```
 
   **Реализация C:** [timer.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Ftimer.c&lang=ru#line-118)
@@ -3028,14 +3028,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_timer_create`](../../docs/core_catalog/bindings/audio.lm2#L9476)
+- [`audio.dsp\liquid_timer_create`](../../docs/core_catalog/bindings/audio.lm2#L9476)
 
   создать и запустить таймер
 
   **Форма вызова [`liquid_timer_create`](../../docs/core_catalog/bindings/audio.lm2#L9476):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_timer_create(input__type)
+  audio.dsp\liquid_dsp\liquid_timer_create(input__type)
   ```
 
   <details>
@@ -3055,14 +3055,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_timer_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9665)
+- [`audio.dsp\liquid_timer_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9665)
 
   уничтожить таймер
 
   **Форма вызова [`liquid_timer_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9665):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_timer_destroy(input__q)
+  audio.dsp\liquid_dsp\liquid_timer_destroy(input__q)
   ```
 
   <details>
@@ -3082,14 +3082,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_timer_tic`](../../docs/core_catalog/bindings/audio.lm2#L9671)
+- [`audio.dsp\liquid_timer_tic`](../../docs/core_catalog/bindings/audio.lm2#L9671)
 
   сброс таймера
 
   **Форма вызова [`liquid_timer_tic`](../../docs/core_catalog/bindings/audio.lm2#L9671):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_timer_tic(input__q)
+  audio.dsp\liquid_dsp\liquid_timer_tic(input__q)
   ```
 
   <details>
@@ -3109,14 +3109,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_timer_toc`](../../docs/core_catalog/bindings/audio.lm2#L9649)
+- [`audio.dsp\liquid_timer_toc`](../../docs/core_catalog/bindings/audio.lm2#L9649)
 
   получить время выполнения в секундах с момента последнего тика
 
   **Форма вызова [`liquid_timer_toc`](../../docs/core_catalog/bindings/audio.lm2#L9649):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_timer_toc(input__q)
+  audio.dsp\liquid_dsp\liquid_timer_toc(input__q)
   ```
 
   <details>
@@ -3136,14 +3136,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_toc`](../../docs/core_catalog/bindings/audio.lm2#L9655)
+- [`audio.dsp\liquid_toc`](../../docs/core_catalog/bindings/audio.lm2#L9655)
 
   компактный: уничтожить таймер и получить время выполнения за секунды
 
   **Форма вызова [`liquid_toc`](../../docs/core_catalog/bindings/audio.lm2#L9655):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_toc(input__q)
+  audio.dsp\liquid_dsp\liquid_toc(input__q)
   ```
 
   **Реализация C:** [timer.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Ftimer.c&lang=ru#line-124)
@@ -3165,7 +3165,7 @@
 LiquidMajorVersion:
     return: int
     run:
-        version :int audio\dsp\liquid_dsp\liquid_libversion_number()
+        version :int audio.dsp\liquid_dsp\liquid_libversion_number()
         return: version >> 16
 ```
 

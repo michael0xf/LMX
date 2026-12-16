@@ -19,19 +19,19 @@ MonocypherAuthenticatedMessage:
         while: i < 24
             nonce[i] := 80 + i
             i += 1
-        crypto\crypto_aead_lock(@ciphertext[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @message[0] 14)
-        ok :int (crypto\crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0)
+        crypto.crypto_aead_lock(@ciphertext[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @message[0] 14)
+        ok :int (crypto.crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0)
         if: ok != 0
             ok := Standard\memcmp(@restored[0] @message[0] 14) = 0
         ciphertext[0] ^= 1
-        if: crypto\crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0
+        if: crypto.crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0
             ok := 0
         ciphertext[0] ^= 1
         header[0] ^= 1
-        if: crypto\crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0
+        if: crypto.crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0
             ok := 0
-        crypto\crypto_wipe(@key[0] 32)
-        crypto\crypto_wipe(@restored[0] 14)
+        crypto.crypto_wipe(@key[0] 32)
+        crypto.crypto_wipe(@restored[0] 14)
         if: ok = 0
             return: 1
         Standard\puts("monocypher-authenticated-message: ok")

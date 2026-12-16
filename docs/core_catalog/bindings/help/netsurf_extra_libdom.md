@@ -9,10 +9,10 @@ Create the DOM string `LMX` and measure its byte length before copying.
 
 ```lm2
 DomTextBytes:
-    const: text :@document\dom\libdom\dom_string
+    const: text :@document.dom\libdom\dom_string
     return: size_t
     run:
-        return: document\dom\libdom\dom_string_byte_length(text)
+        return: document.dom\libdom\dom_string_byte_length(text)
 ```
 
 The result is 3 bytes. Other alphabets can need more bytes than letters. Release the reference with `dom_string_unref`.
@@ -71,7 +71,7 @@ dom_exception dom__html_select_element_add ( dom_html_select_element * select , 
 **Call shape [`dom__html_select_element_add`](../document.lm2#L31893):**
 
 ```lm2
-document\dom\libdom\dom__html_select_element_add(input_select input_ele input_before)
+document.dom\libdom\dom__html_select_element_add(input_select input_ele input_before)
 ```
 
 **C implementation:** [html_select_element.c:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-637)
@@ -104,7 +104,7 @@ dom_exception dom__html_select_element_get_options ( dom_html_select_element * e
 **Call shape [`dom__html_select_element_get_options`](../document.lm2#L31878):**
 
 ```lm2
-document\dom\libdom\dom__html_select_element_get_options(input_ele input_col)
+document.dom\libdom\dom__html_select_element_get_options(input_ele input_col)
 ```
 
 **C implementation:** [html_select_element.c:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-483)
@@ -139,7 +139,7 @@ attribute
 **Call shape [`dom_attr_get_bool`](../document.lm2#L26703):**
 
 ```lm2
-document\dom\libdom\dom_attr_get_bool(input_a input_value)
+document.dom\libdom\dom_attr_get_bool(input_a input_value)
 ```
 
 **C implementation:** [attr.c:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=en#line-341)
@@ -174,7 +174,7 @@ attribute
 **Call shape [`dom_attr_get_integer`](../document.lm2#L26717):**
 
 ```lm2
-document\dom\libdom\dom_attr_get_integer(input_a input_value)
+document.dom\libdom\dom_attr_get_integer(input_a input_value)
 ```
 
 **C implementation:** [attr.c:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=en#line-207)
@@ -205,7 +205,7 @@ static inline dom_exception dom_attr_get_name ( struct dom_attr * attr , dom_str
 **Call shape [`dom_attr_get_name`](../document.lm2#L33818):**
 
 ```lm2
-document\dom\libdom\dom_attr_get_name(input_attr input_result)
+document.dom\libdom\dom_attr_get_name(input_attr input_result)
 ```
 
 **Implementation in header:** [attr.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=en#line-53) · [LMX adapter: document.lm2:33810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33810)
@@ -236,7 +236,7 @@ static inline dom_exception dom_attr_get_owner_element ( struct dom_attr * attr 
 **Call shape [`dom_attr_get_owner_element`](../document.lm2#L33839):**
 
 ```lm2
-document\dom\libdom\dom_attr_get_owner_element(input_attr input_result)
+document.dom\libdom\dom_attr_get_owner_element(input_attr input_result)
 ```
 
 **Implementation in header:** [attr.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=en#line-86) · [LMX adapter: document.lm2:33830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33830)
@@ -267,7 +267,7 @@ static inline dom_exception dom_attr_get_schema_type_info ( struct dom_attr * at
 **Call shape [`dom_attr_get_schema_type_info`](../document.lm2#L33852):**
 
 ```lm2
-document\dom\libdom\dom_attr_get_schema_type_info(input_attr input_result)
+document.dom\libdom\dom_attr_get_schema_type_info(input_attr input_result)
 ```
 
 **Implementation in header:** [attr.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=en#line-95) · [LMX adapter: document.lm2:33844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33844)
@@ -302,7 +302,7 @@ attribute
 **Call shape [`dom_attr_get_short`](../document.lm2#L26731):**
 
 ```lm2
-document\dom\libdom\dom_attr_get_short(input_a input_value)
+document.dom\libdom\dom_attr_get_short(input_a input_value)
 ```
 
 **C implementation:** [attr.c:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=en#line-274)
@@ -333,7 +333,7 @@ static inline dom_exception dom_attr_get_specified ( struct dom_attr * attr , bo
 **Call shape [`dom_attr_get_specified`](../document.lm2#L33798):**
 
 ```lm2
-document\dom\libdom\dom_attr_get_specified(input_attr input_result)
+document.dom\libdom\dom_attr_get_specified(input_attr input_result)
 ```
 
 **Implementation in header:** [attr.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=en#line-61) · [LMX adapter: document.lm2:33790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33790)
@@ -365,7 +365,7 @@ dom_attr_type dom_attr_get_type ( dom_attr * a )
 **Call shape [`dom_attr_get_type`](../document.lm2#L35638):**
 
 ```lm2
-document\dom\libdom\dom_attr_get_type(input_a)
+document.dom\libdom\dom_attr_get_type(input_a)
 ```
 
 <a id="worked-capi_122ba09db486eb7e"></a>
@@ -375,10 +375,10 @@ Collect the inputs of `dom_attr_get_type` in one method description.
 
 ```lm2
 ReadDomAttrGetType:
-    a :@document\dom\libdom\dom_attr
-    return: document\dom\libdom\dom_attr_type
+    a :@document.dom\libdom\dom_attr
+    return: document.dom\libdom\dom_attr_type
     run:
-        return: document\dom\libdom\dom_attr_get_type(a)
+        return: document.dom\libdom\dom_attr_get_type(a)
 ```
 
 Calling `run` yields a `dom_attr_type` value that another method of the same input type can receive.
@@ -439,7 +439,7 @@ static inline dom_exception dom_attr_get_value ( struct dom_attr * attr , dom_st
 **Call shape [`dom_attr_get_value`](../document.lm2#L33825):**
 
 ```lm2
-document\dom\libdom\dom_attr_get_value(input_attr input_result)
+document.dom\libdom\dom_attr_get_value(input_attr input_result)
 ```
 
 **Implementation in header:** [attr.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=en#line-70) · [LMX adapter: document.lm2:33810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33810)
@@ -470,7 +470,7 @@ static inline dom_exception dom_attr_is_id ( struct dom_attr * attr , bool * res
 **Call shape [`dom_attr_is_id`](../document.lm2#L33805):**
 
 ```lm2
-document\dom\libdom\dom_attr_is_id(input_attr input_result)
+document.dom\libdom\dom_attr_is_id(input_attr input_result)
 ```
 
 **Implementation in header:** [attr.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=en#line-104) · [LMX adapter: document.lm2:33790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33790)
@@ -500,7 +500,7 @@ void dom_attr_mark_readonly ( dom_attr * a )
 **Call shape [`dom_attr_mark_readonly`](../document.lm2#L35647):**
 
 ```lm2
-document\dom\libdom\dom_attr_mark_readonly(input_a)
+document.dom\libdom\dom_attr_mark_readonly(input_a)
 ```
 
 <details>
@@ -543,7 +543,7 @@ DOM_NO_MODIFICATION_ALLOWED_ERR if ::a is readonly
 **Call shape [`dom_attr_set_bool`](../document.lm2#L26689):**
 
 ```lm2
-document\dom\libdom\dom_attr_set_bool(input_a input_value)
+document.dom\libdom\dom_attr_set_bool(input_a input_value)
 ```
 
 **C implementation:** [attr.c:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=en#line-361)
@@ -579,7 +579,7 @@ DOM_NO_MODIFICATION_ALLOWED_ERR if ::a is readonly
 **Call shape [`dom_attr_set_integer`](../document.lm2#L26746):**
 
 ```lm2
-document\dom\libdom\dom_attr_set_integer(input_a input_value)
+document.dom\libdom\dom_attr_set_integer(input_a input_value)
 ```
 
 **C implementation:** [attr.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=en#line-227)
@@ -615,7 +615,7 @@ DOM_NO_MODIFICATION_ALLOWED_ERR if ::a is readonly
 **Call shape [`dom_attr_set_short`](../document.lm2#L26761):**
 
 ```lm2
-document\dom\libdom\dom_attr_set_short(input_a input_value)
+document.dom\libdom\dom_attr_set_short(input_a input_value)
 ```
 
 **C implementation:** [attr.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=en#line-294)
@@ -646,7 +646,7 @@ static inline dom_exception dom_attr_set_value ( struct dom_attr * attr , dom_st
 **Call shape [`dom_attr_set_value`](../document.lm2#L33785):**
 
 ```lm2
-document\dom\libdom\dom_attr_set_value(input_attr input_value)
+document.dom\libdom\dom_attr_set_value(input_attr input_value)
 ```
 
 **Implementation in header:** [attr.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=en#line-78) · [LMX adapter: document.lm2:33777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33777)
@@ -677,7 +677,7 @@ static inline dom_exception dom_characterdata_append_data ( struct dom_character
 **Call shape [`dom_characterdata_append_data`](../document.lm2#L33865):**
 
 ```lm2
-document\dom\libdom\dom_characterdata_append_data(input_cdata input_data)
+document.dom\libdom\dom_characterdata_append_data(input_cdata input_data)
 ```
 
 **Implementation in header:** [characterdata.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fcharacterdata.h&lang=en#line-88) · [LMX adapter: document.lm2:33857](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33857)
@@ -709,7 +709,7 @@ static inline dom_exception dom_characterdata_delete_data ( struct dom_character
 **Call shape [`dom_characterdata_delete_data`](../document.lm2#L33928):**
 
 ```lm2
-document\dom\libdom\dom_characterdata_delete_data(input_cdata input_offset input_count)
+document.dom\libdom\dom_characterdata_delete_data(input_cdata input_offset input_count)
 ```
 
 **Implementation in header:** [characterdata.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fcharacterdata.h&lang=en#line-107) · [LMX adapter: document.lm2:33918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33918)
@@ -740,7 +740,7 @@ static inline dom_exception dom_characterdata_get_data ( struct dom_characterdat
 **Call shape [`dom_characterdata_get_data`](../document.lm2#L33898):**
 
 ```lm2
-document\dom\libdom\dom_characterdata_get_data(input_cdata input_data)
+document.dom\libdom\dom_characterdata_get_data(input_cdata input_data)
 ```
 
 **Implementation in header:** [characterdata.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fcharacterdata.h&lang=en#line-48) · [LMX adapter: document.lm2:33890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33890)
@@ -771,7 +771,7 @@ static inline dom_exception dom_characterdata_get_length ( struct dom_characterd
 **Call shape [`dom_characterdata_get_length`](../document.lm2#L33885):**
 
 ```lm2
-document\dom\libdom\dom_characterdata_get_length(input_cdata input_length)
+document.dom\libdom\dom_characterdata_get_length(input_cdata input_length)
 ```
 
 <a id="worked-capi_1194f2b573e84593"></a>
@@ -780,7 +780,7 @@ document\dom\libdom\dom_characterdata_get_length(input_cdata input_length)
 Call `dom_characterdata_get_length` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :document\dom\libdom\dom_exception document\dom\libdom\dom_characterdata_get_length(cdata length)
+observed :document.dom\libdom\dom_exception document.dom\libdom\dom_characterdata_get_length(cdata length)
 matched :int (observed = expectedStatus)
 ```
 
@@ -815,7 +815,7 @@ static inline dom_exception dom_characterdata_insert_data ( struct dom_character
 **Call shape [`dom_characterdata_insert_data`](../document.lm2#L33913):**
 
 ```lm2
-document\dom\libdom\dom_characterdata_insert_data(input_cdata input_offset input_data)
+document.dom\libdom\dom_characterdata_insert_data(input_cdata input_offset input_data)
 ```
 
 **Implementation in header:** [characterdata.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fcharacterdata.h&lang=en#line-97) · [LMX adapter: document.lm2:33903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33903)
@@ -848,7 +848,7 @@ static inline dom_exception dom_characterdata_replace_data ( struct dom_characte
 **Call shape [`dom_characterdata_replace_data`](../document.lm2#L33945):**
 
 ```lm2
-document\dom\libdom\dom_characterdata_replace_data(input_cdata input_offset input_count input_data)
+document.dom\libdom\dom_characterdata_replace_data(input_cdata input_offset input_count input_data)
 ```
 
 **Implementation in header:** [characterdata.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fcharacterdata.h&lang=en#line-118) · [LMX adapter: document.lm2:33933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33933)
@@ -879,7 +879,7 @@ static inline dom_exception dom_characterdata_set_data ( struct dom_characterdat
 **Call shape [`dom_characterdata_set_data`](../document.lm2#L33872):**
 
 ```lm2
-document\dom\libdom\dom_characterdata_set_data(input_cdata input_data)
+document.dom\libdom\dom_characterdata_set_data(input_cdata input_data)
 ```
 
 **Implementation in header:** [characterdata.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fcharacterdata.h&lang=en#line-57) · [LMX adapter: document.lm2:33857](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33857)
@@ -912,7 +912,7 @@ static inline dom_exception dom_characterdata_substring_data ( struct dom_charac
 **Call shape [`dom_characterdata_substring_data`](../document.lm2#L33962):**
 
 ```lm2
-document\dom\libdom\dom_characterdata_substring_data(input_cdata input_offset input_count input_data)
+document.dom\libdom\dom_characterdata_substring_data(input_cdata input_offset input_count input_data)
 ```
 
 **Implementation in header:** [characterdata.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fcharacterdata.h&lang=en#line-75) · [LMX adapter: document.lm2:33950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33950)
@@ -944,7 +944,7 @@ static inline dom_exception dom_document_adopt_node ( struct dom_document * doc 
 **Call shape [`dom_document_adopt_node`](../document.lm2#L34385):**
 
 ```lm2
-document\dom\libdom\dom_document_adopt_node(input_doc input_node input_result)
+document.dom\libdom\dom_document_adopt_node(input_doc input_node input_result)
 ```
 
 **Implementation in header:** [document.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-415) · [LMX adapter: document.lm2:34373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34373)
@@ -976,7 +976,7 @@ static inline dom_exception dom_document_create_attribute ( struct dom_document 
 **Call shape [`dom_document_create_attribute`](../document.lm2#L34097):**
 
 ```lm2
-document\dom\libdom\dom_document_create_attribute(input_doc input_name input_result)
+document.dom\libdom\dom_document_create_attribute(input_doc input_name input_result)
 ```
 
 **Implementation in header:** [document.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-230) · [LMX adapter: document.lm2:34087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34087)
@@ -1009,7 +1009,7 @@ static inline dom_exception dom_document_create_attribute_ns ( struct dom_docume
 **Call shape [`dom_document_create_attribute_ns`](../document.lm2#L34046):**
 
 ```lm2
-document\dom\libdom\dom_document_create_attribute_ns(input_doc input_namespace input_qname input_result)
+document.dom\libdom\dom_document_create_attribute_ns(input_doc input_namespace input_qname input_result)
 ```
 
 **Implementation in header:** [document.h:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-288) · [LMX adapter: document.lm2:34034](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34034)
@@ -1041,7 +1041,7 @@ static inline dom_exception dom_document_create_cdata_section ( struct dom_docum
 **Call shape [`dom_document_create_cdata_section`](../document.lm2#L34113):**
 
 ```lm2
-document\dom\libdom\dom_document_create_cdata_section(input_doc input_data input_result)
+document.dom\libdom\dom_document_create_cdata_section(input_doc input_data input_result)
 ```
 
 **Implementation in header:** [document.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-205) · [LMX adapter: document.lm2:34102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34102)
@@ -1073,7 +1073,7 @@ static inline dom_exception dom_document_create_comment ( struct dom_document * 
 **Call shape [`dom_document_create_comment`](../document.lm2#L34128):**
 
 ```lm2
-document\dom\libdom\dom_document_create_comment(input_doc input_data input_result)
+document.dom\libdom\dom_document_create_comment(input_doc input_data input_result)
 ```
 
 **Implementation in header:** [document.h:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-194) · [LMX adapter: document.lm2:34118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34118)
@@ -1104,7 +1104,7 @@ static inline dom_exception dom_document_create_document_fragment ( struct dom_d
 **Call shape [`dom_document_create_document_fragment`](../document.lm2#L34301):**
 
 ```lm2
-document\dom\libdom\dom_document_create_document_fragment(input_doc input_result)
+document.dom\libdom\dom_document_create_document_fragment(input_doc input_result)
 ```
 
 <a id="worked-capi_9b60990a77d2353f"></a>
@@ -1113,7 +1113,7 @@ document\dom\libdom\dom_document_create_document_fragment(input_doc input_result
 Call `dom_document_create_document_fragment` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :document\dom\libdom\dom_exception document\dom\libdom\dom_document_create_document_fragment(doc givenResult)
+observed :document.dom\libdom\dom_exception document.dom\libdom\dom_document_create_document_fragment(doc givenResult)
 matched :int (observed = expectedStatus)
 ```
 
@@ -1148,7 +1148,7 @@ static inline dom_exception dom_document_create_element ( struct dom_document * 
 **Call shape [`dom_document_create_element`](../document.lm2#L34160):**
 
 ```lm2
-document\dom\libdom\dom_document_create_element(input_doc input_tag_name input_result)
+document.dom\libdom\dom_document_create_element(input_doc input_tag_name input_result)
 ```
 
 **Implementation in header:** [document.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-161) · [LMX adapter: document.lm2:34148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34148)
@@ -1181,7 +1181,7 @@ static inline dom_exception dom_document_create_element_ns ( struct dom_document
 **Call shape [`dom_document_create_element_ns`](../document.lm2#L34064):**
 
 ```lm2
-document\dom\libdom\dom_document_create_element_ns(input_doc input_namespace input_qname input_result)
+document.dom\libdom\dom_document_create_element_ns(input_doc input_namespace input_qname input_result)
 ```
 
 **Implementation in header:** [document.h:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-275) · [LMX adapter: document.lm2:34051](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34051)
@@ -1213,7 +1213,7 @@ static inline dom_exception dom_document_create_entity_reference ( struct dom_do
 **Call shape [`dom_document_create_entity_reference`](../document.lm2#L34176):**
 
 ```lm2
-document\dom\libdom\dom_document_create_entity_reference(input_doc input_name input_result)
+document.dom\libdom\dom_document_create_entity_reference(input_doc input_name input_result)
 ```
 
 **Implementation in header:** [document.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-241) · [LMX adapter: document.lm2:34165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34165)
@@ -1246,7 +1246,7 @@ static inline dom_exception dom_document_create_processing_instruction ( struct 
 **Call shape [`dom_document_create_processing_instruction`](../document.lm2#L34029):**
 
 ```lm2
-document\dom\libdom\dom_document_create_processing_instruction(input_doc input_target input_data input_result)
+document.dom\libdom\dom_document_create_processing_instruction(input_doc input_target input_data input_result)
 ```
 
 **Implementation in header:** [document.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-216) · [LMX adapter: document.lm2:34017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34017)
@@ -1278,7 +1278,7 @@ static inline dom_exception dom_document_create_text_node ( struct dom_document 
 **Call shape [`dom_document_create_text_node`](../document.lm2#L34207):**
 
 ```lm2
-document\dom\libdom\dom_document_create_text_node(input_doc input_data input_result)
+document.dom\libdom\dom_document_create_text_node(input_doc input_data input_result)
 ```
 
 **Implementation in header:** [document.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-183) · [LMX adapter: document.lm2:34197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34197)
@@ -1309,7 +1309,7 @@ static inline dom_exception dom_document_get_doctype ( struct dom_document * doc
 **Call shape [`dom_document_get_doctype`](../document.lm2#L34314):**
 
 ```lm2
-document\dom\libdom\dom_document_get_doctype(input_doc input_result)
+document.dom\libdom\dom_document_get_doctype(input_doc input_result)
 ```
 
 **Implementation in header:** [document.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-133) · [LMX adapter: document.lm2:34306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34306)
@@ -1340,7 +1340,7 @@ static inline dom_exception dom_document_get_document_element ( struct dom_docum
 **Call shape [`dom_document_get_document_element`](../document.lm2#L34328):**
 
 ```lm2
-document\dom\libdom\dom_document_get_document_element(input_doc input_result)
+document.dom\libdom\dom_document_get_document_element(input_doc input_result)
 ```
 
 **Implementation in header:** [document.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-151) · [LMX adapter: document.lm2:34319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34319)
@@ -1371,7 +1371,7 @@ static inline dom_exception dom_document_get_dom_config ( struct dom_document * 
 **Call shape [`dom_document_get_dom_config`](../document.lm2#L34287):**
 
 ```lm2
-document\dom\libdom\dom_document_get_dom_config(input_doc input_result)
+document.dom\libdom\dom_document_get_dom_config(input_doc input_result)
 ```
 
 **Implementation in header:** [document.h:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-424) · [LMX adapter: document.lm2:34279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34279)
@@ -1403,7 +1403,7 @@ static inline dom_exception dom_document_get_element_by_id ( struct dom_document
 **Call shape [`dom_document_get_element_by_id`](../document.lm2#L34144):**
 
 ```lm2
-document\dom\libdom\dom_document_get_element_by_id(input_doc input_id input_result)
+document.dom\libdom\dom_document_get_element_by_id(input_doc input_id input_result)
 ```
 
 **Implementation in header:** [document.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-312) · [LMX adapter: document.lm2:34133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34133)
@@ -1435,7 +1435,7 @@ static inline dom_exception dom_document_get_elements_by_tag_name ( struct dom_d
 **Call shape [`dom_document_get_elements_by_tag_name`](../document.lm2#L34192):**
 
 ```lm2
-document\dom\libdom\dom_document_get_elements_by_tag_name(input_doc input_tagname input_result)
+document.dom\libdom\dom_document_get_elements_by_tag_name(input_doc input_tagname input_result)
 ```
 
 **Implementation in header:** [document.h:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-253) · [LMX adapter: document.lm2:34181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34181)
@@ -1468,7 +1468,7 @@ static inline dom_exception dom_document_get_elements_by_tag_name_ns ( struct do
 **Call shape [`dom_document_get_elements_by_tag_name_ns`](../document.lm2#L34082):**
 
 ```lm2
-document\dom\libdom\dom_document_get_elements_by_tag_name_ns(input_doc input_namespace input_localname input_result)
+document.dom\libdom\dom_document_get_elements_by_tag_name_ns(input_doc input_namespace input_localname input_result)
 ```
 
 **Implementation in header:** [document.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-300) · [LMX adapter: document.lm2:34069](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34069)
@@ -1499,7 +1499,7 @@ static inline dom_exception dom_document_get_implementation ( struct dom_documen
 **Call shape [`dom_document_get_implementation`](../document.lm2#L34240):**
 
 ```lm2
-document\dom\libdom\dom_document_get_implementation(input_doc input_result)
+document.dom\libdom\dom_document_get_implementation(input_doc input_result)
 ```
 
 **Implementation in header:** [document.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-142) · [LMX adapter: document.lm2:34232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34232)
@@ -1530,7 +1530,7 @@ static inline dom_exception dom_document_get_input_encoding ( struct dom_documen
 **Call shape [`dom_document_get_input_encoding`](../document.lm2#L34253):**
 
 ```lm2
-document\dom\libdom\dom_document_get_input_encoding(input_doc input_result)
+document.dom\libdom\dom_document_get_input_encoding(input_doc input_result)
 ```
 
 **Implementation in header:** [document.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-323) · [LMX adapter: document.lm2:34245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34245)
@@ -1561,7 +1561,7 @@ static inline dom_exception dom_document_get_quirks_mode ( dom_document * doc , 
 **Call shape [`dom_document_get_quirks_mode`](../document.lm2#L26787):**
 
 ```lm2
-document\dom\libdom\dom_document_get_quirks_mode(input_doc input_result)
+document.dom\libdom\dom_document_get_quirks_mode(input_doc input_result)
 ```
 
 **Implementation in header:** [document.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-453) · [LMX adapter: document.lm2:26779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26779)
@@ -1592,7 +1592,7 @@ static inline dom_exception dom_document_get_strict_error_checking ( struct dom_
 **Call shape [`dom_document_get_strict_error_checking`](../document.lm2#L34220):**
 
 ```lm2
-document\dom\libdom\dom_document_get_strict_error_checking(input_doc input_result)
+document.dom\libdom\dom_document_get_strict_error_checking(input_doc input_result)
 ```
 
 **Implementation in header:** [document.h:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-377) · [LMX adapter: document.lm2:34212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34212)
@@ -1623,7 +1623,7 @@ static inline dom_exception dom_document_get_uri ( struct dom_document * doc , d
 **Call shape [`dom_document_get_uri`](../document.lm2#L34260):**
 
 ```lm2
-document\dom\libdom\dom_document_get_uri(input_doc input_result)
+document.dom\libdom\dom_document_get_uri(input_doc input_result)
 ```
 
 **Implementation in header:** [document.h:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-397) · [LMX adapter: document.lm2:34245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34245)
@@ -1654,7 +1654,7 @@ static inline dom_exception dom_document_get_xml_encoding ( struct dom_document 
 **Call shape [`dom_document_get_xml_encoding`](../document.lm2#L34267):**
 
 ```lm2
-document\dom\libdom\dom_document_get_xml_encoding(input_doc input_result)
+document.dom\libdom\dom_document_get_xml_encoding(input_doc input_result)
 ```
 
 **Implementation in header:** [document.h:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-332) · [LMX adapter: document.lm2:34245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34245)
@@ -1685,7 +1685,7 @@ static inline dom_exception dom_document_get_xml_standalone ( struct dom_documen
 **Call shape [`dom_document_get_xml_standalone`](../document.lm2#L34227):**
 
 ```lm2
-document\dom\libdom\dom_document_get_xml_standalone(input_doc input_result)
+document.dom\libdom\dom_document_get_xml_standalone(input_doc input_result)
 ```
 
 **Implementation in header:** [document.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-341) · [LMX adapter: document.lm2:34212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34212)
@@ -1716,7 +1716,7 @@ static inline dom_exception dom_document_get_xml_version ( struct dom_document *
 **Call shape [`dom_document_get_xml_version`](../document.lm2#L34274):**
 
 ```lm2
-document\dom\libdom\dom_document_get_xml_version(input_doc input_result)
+document.dom\libdom\dom_document_get_xml_version(input_doc input_result)
 ```
 
 <a id="worked-capi_67077679e279ca23"></a>
@@ -1725,7 +1725,7 @@ document\dom\libdom\dom_document_get_xml_version(input_doc input_result)
 Call `dom_document_get_xml_version` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :document\dom\libdom\dom_exception document\dom\libdom\dom_document_get_xml_version(doc givenResult)
+observed :document.dom\libdom\dom_exception document.dom\libdom\dom_document_get_xml_version(doc givenResult)
 matched :int (observed = expectedStatus)
 ```
 
@@ -1761,7 +1761,7 @@ static inline dom_exception dom_document_import_node ( struct dom_document * doc
 **Call shape [`dom_document_import_node`](../document.lm2#L34347):**
 
 ```lm2
-document\dom\libdom\dom_document_import_node(input_doc input_node input_deep input_result)
+document.dom\libdom\dom_document_import_node(input_doc input_node input_deep input_result)
 ```
 
 **Implementation in header:** [document.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-265) · [LMX adapter: document.lm2:34333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34333)
@@ -1791,7 +1791,7 @@ static inline dom_exception dom_document_normalize ( struct dom_document * doc )
 **Call shape [`dom_document_normalize`](../document.lm2#L35963):**
 
 ```lm2
-document\dom\libdom\dom_document_normalize(input_doc)
+document.dom\libdom\dom_document_normalize(input_doc)
 ```
 
 <a id="worked-capi_ebbf5e7047cfd6d0"></a>
@@ -1800,7 +1800,7 @@ document\dom\libdom\dom_document_normalize(input_doc)
 Call `dom_document_normalize` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :document\dom\libdom\dom_exception document\dom\libdom\dom_document_normalize(doc)
+observed :document.dom\libdom\dom_exception document.dom\libdom\dom_document_normalize(doc)
 matched :int (observed = expectedStatus)
 ```
 
@@ -1837,7 +1837,7 @@ static inline dom_exception dom_document_rename_node ( struct dom_document * doc
 **Call shape [`dom_document_rename_node`](../document.lm2#L34368):**
 
 ```lm2
-document\dom\libdom\dom_document_rename_node(input_doc input_node input_namespace input_qname input_result)
+document.dom\libdom\dom_document_rename_node(input_doc input_node input_namespace input_qname input_result)
 ```
 
 **Implementation in header:** [document.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-440) · [LMX adapter: document.lm2:34352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34352)
@@ -1868,7 +1868,7 @@ static inline dom_exception dom_document_set_quirks_mode ( dom_document * doc , 
 **Call shape [`dom_document_set_quirks_mode`](../document.lm2#L26774):**
 
 ```lm2
-document\dom\libdom\dom_document_set_quirks_mode(input_doc input_quirks)
+document.dom\libdom\dom_document_set_quirks_mode(input_doc input_quirks)
 ```
 
 **Implementation in header:** [document.h:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-462) · [LMX adapter: document.lm2:26766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26766)
@@ -1899,7 +1899,7 @@ static inline dom_exception dom_document_set_strict_error_checking ( struct dom_
 **Call shape [`dom_document_set_strict_error_checking`](../document.lm2#L33987):**
 
 ```lm2
-document\dom\libdom\dom_document_set_strict_error_checking(input_doc input_strict)
+document.dom\libdom\dom_document_set_strict_error_checking(input_doc input_strict)
 ```
 
 **Implementation in header:** [document.h:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-387) · [LMX adapter: document.lm2:33979](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33979)
@@ -1930,7 +1930,7 @@ static inline dom_exception dom_document_set_uri ( struct dom_document * doc , d
 **Call shape [`dom_document_set_uri`](../document.lm2#L34000):**
 
 ```lm2
-document\dom\libdom\dom_document_set_uri(input_doc input_uri)
+document.dom\libdom\dom_document_set_uri(input_doc input_uri)
 ```
 
 **Implementation in header:** [document.h:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-406) · [LMX adapter: document.lm2:33992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33992)
@@ -1961,7 +1961,7 @@ static inline dom_exception dom_document_set_xml_standalone ( struct dom_documen
 **Call shape [`dom_document_set_xml_standalone`](../document.lm2#L33975):**
 
 ```lm2
-document\dom\libdom\dom_document_set_xml_standalone(input_doc input_standalone)
+document.dom\libdom\dom_document_set_xml_standalone(input_doc input_standalone)
 ```
 
 **Implementation in header:** [document.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-350) · [LMX adapter: document.lm2:33967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33967)
@@ -1992,7 +1992,7 @@ static inline dom_exception dom_document_set_xml_version ( struct dom_document *
 **Call shape [`dom_document_set_xml_version`](../document.lm2#L34012):**
 
 ```lm2
-document\dom\libdom\dom_document_set_xml_version(input_doc input_version)
+document.dom\libdom\dom_document_set_xml_version(input_doc input_version)
 ```
 
 **Implementation in header:** [document.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-368) · [LMX adapter: document.lm2:34004](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34004)
@@ -2023,7 +2023,7 @@ static inline dom_exception dom_document_type_get_entities ( struct dom_document
 **Call shape [`dom_document_type_get_entities`](../document.lm2#L34432):**
 
 ```lm2
-document\dom\libdom\dom_document_type_get_entities(input_doc_type input_result)
+document.dom\libdom\dom_document_type_get_entities(input_doc_type input_result)
 ```
 
 **Implementation in header:** [document_type.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument_type.h&lang=en#line-51) · [LMX adapter: document.lm2:34424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34424)
@@ -2054,7 +2054,7 @@ static inline dom_exception dom_document_type_get_internal_subset ( struct dom_d
 **Call shape [`dom_document_type_get_internal_subset`](../document.lm2#L34398):**
 
 ```lm2
-document\dom\libdom\dom_document_type_get_internal_subset(input_doc_type input_result)
+document.dom\libdom\dom_document_type_get_internal_subset(input_doc_type input_result)
 ```
 
 **Implementation in header:** [document_type.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument_type.h&lang=en#line-93) · [LMX adapter: document.lm2:34390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34390)
@@ -2085,7 +2085,7 @@ static inline dom_exception dom_document_type_get_name ( struct dom_document_typ
 **Call shape [`dom_document_type_get_name`](../document.lm2#L34405):**
 
 ```lm2
-document\dom\libdom\dom_document_type_get_name(input_doc_type input_result)
+document.dom\libdom\dom_document_type_get_name(input_doc_type input_result)
 ```
 
 **Implementation in header:** [document_type.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument_type.h&lang=en#line-42) · [LMX adapter: document.lm2:34390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34390)
@@ -2116,7 +2116,7 @@ static inline dom_exception dom_document_type_get_notations ( struct dom_documen
 **Call shape [`dom_document_type_get_notations`](../document.lm2#L34439):**
 
 ```lm2
-document\dom\libdom\dom_document_type_get_notations(input_doc_type input_result)
+document.dom\libdom\dom_document_type_get_notations(input_doc_type input_result)
 ```
 
 **Implementation in header:** [document_type.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument_type.h&lang=en#line-61) · [LMX adapter: document.lm2:34424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34424)
@@ -2147,7 +2147,7 @@ static inline dom_exception dom_document_type_get_public_id ( struct dom_documen
 **Call shape [`dom_document_type_get_public_id`](../document.lm2#L34412):**
 
 ```lm2
-document\dom\libdom\dom_document_type_get_public_id(input_doc_type input_result)
+document.dom\libdom\dom_document_type_get_public_id(input_doc_type input_result)
 ```
 
 **Implementation in header:** [document_type.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument_type.h&lang=en#line-71) · [LMX adapter: document.lm2:34390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34390)
@@ -2178,7 +2178,7 @@ static inline dom_exception dom_document_type_get_system_id ( struct dom_documen
 **Call shape [`dom_document_type_get_system_id`](../document.lm2#L34419):**
 
 ```lm2
-document\dom\libdom\dom_document_type_get_system_id(input_doc_type input_result)
+document.dom\libdom\dom_document_type_get_system_id(input_doc_type input_result)
 ```
 
 **Implementation in header:** [document_type.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument_type.h&lang=en#line-82) · [LMX adapter: document.lm2:34390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34390)
@@ -2210,7 +2210,7 @@ static inline dom_exception dom_element_get_attribute ( struct dom_element * ele
 **Call shape [`dom_element_get_attribute`](../document.lm2#L34634):**
 
 ```lm2
-document\dom\libdom\dom_element_get_attribute(input_element input_name input_value)
+document.dom\libdom\dom_element_get_attribute(input_element input_name input_value)
 ```
 
 **Implementation in header:** [element.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-110) · [LMX adapter: document.lm2:34623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34623)
@@ -2242,7 +2242,7 @@ static inline dom_exception dom_element_get_attribute_node ( struct dom_element 
 **Call shape [`dom_element_get_attribute_node`](../document.lm2#L34649):**
 
 ```lm2
-document\dom\libdom\dom_element_get_attribute_node(input_element input_name input_result)
+document.dom\libdom\dom_element_get_attribute_node(input_element input_name input_result)
 ```
 
 **Implementation in header:** [element.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-139) · [LMX adapter: document.lm2:34639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34639)
@@ -2275,7 +2275,7 @@ static inline dom_exception dom_element_get_attribute_node_ns ( struct dom_eleme
 **Call shape [`dom_element_get_attribute_node_ns`](../document.lm2#L34585):**
 
 ```lm2
-document\dom\libdom\dom_element_get_attribute_node_ns(input_element input_namespace input_localname input_result)
+document.dom\libdom\dom_element_get_attribute_node_ns(input_element input_namespace input_localname input_result)
 ```
 
 **Implementation in header:** [element.h:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-224) · [LMX adapter: document.lm2:34572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34572)
@@ -2308,7 +2308,7 @@ static inline dom_exception dom_element_get_attribute_ns ( struct dom_element * 
 **Call shape [`dom_element_get_attribute_ns`](../document.lm2#L34567):**
 
 ```lm2
-document\dom\libdom\dom_element_get_attribute_ns(input_element input_namespace input_localname input_value)
+document.dom\libdom\dom_element_get_attribute_ns(input_element input_namespace input_localname input_value)
 ```
 
 **Implementation in header:** [element.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-186) · [LMX adapter: document.lm2:34553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34553)
@@ -2340,7 +2340,7 @@ static inline dom_exception dom_element_get_classes ( struct dom_element * eleme
 **Call shape [`dom_element_get_classes`](../document.lm2#L34707):**
 
 ```lm2
-document\dom\libdom\dom_element_get_classes(input_element input_classes input_n_classes)
+document.dom\libdom\dom_element_get_classes(input_element input_classes input_n_classes)
 ```
 
 **Implementation in header:** [element.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-327) · [LMX adapter: document.lm2:34697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34697)
@@ -2372,7 +2372,7 @@ static inline dom_exception dom_element_get_elements_by_tag_name ( struct dom_el
 **Call shape [`dom_element_get_elements_by_tag_name`](../document.lm2#L34664):**
 
 ```lm2
-document\dom\libdom\dom_element_get_elements_by_tag_name(input_element input_name input_result)
+document.dom\libdom\dom_element_get_elements_by_tag_name(input_element input_name input_result)
 ```
 
 **Implementation in header:** [element.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-174) · [LMX adapter: document.lm2:34654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34654)
@@ -2405,7 +2405,7 @@ static inline dom_exception dom_element_get_elements_by_tag_name_ns ( struct dom
 **Call shape [`dom_element_get_elements_by_tag_name_ns`](../document.lm2#L34603):**
 
 ```lm2
-document\dom\libdom\dom_element_get_elements_by_tag_name_ns(input_element input_namespace input_localname input_result)
+document.dom\libdom\dom_element_get_elements_by_tag_name_ns(input_element input_namespace input_localname input_result)
 ```
 
 **Implementation in header:** [element.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-249) · [LMX adapter: document.lm2:34590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34590)
@@ -2436,7 +2436,7 @@ static inline dom_exception dom_element_get_schema_type_info ( struct dom_elemen
 **Call shape [`dom_element_get_schema_type_info`](../document.lm2#L34720):**
 
 ```lm2
-document\dom\libdom\dom_element_get_schema_type_info(input_element input_result)
+document.dom\libdom\dom_element_get_schema_type_info(input_element input_result)
 ```
 
 **Implementation in header:** [element.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-282) · [LMX adapter: document.lm2:34712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34712)
@@ -2467,7 +2467,7 @@ static inline dom_exception dom_element_get_tag_name ( struct dom_element * elem
 **Call shape [`dom_element_get_tag_name`](../document.lm2#L34692):**
 
 ```lm2
-document\dom\libdom\dom_element_get_tag_name(input_element input_name)
+document.dom\libdom\dom_element_get_tag_name(input_element input_name)
 ```
 
 **Implementation in header:** [element.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-101) · [LMX adapter: document.lm2:34684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34684)
@@ -2499,7 +2499,7 @@ static inline dom_exception dom_element_has_attribute ( struct dom_element * ele
 **Call shape [`dom_element_has_attribute`](../document.lm2#L34618):**
 
 ```lm2
-document\dom\libdom\dom_element_has_attribute(input_element input_name input_result)
+document.dom\libdom\dom_element_has_attribute(input_element input_name input_result)
 ```
 
 **Implementation in header:** [element.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-261) · [LMX adapter: document.lm2:34608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34608)
@@ -2532,7 +2532,7 @@ static inline dom_exception dom_element_has_attribute_ns ( struct dom_element * 
 **Call shape [`dom_element_has_attribute_ns`](../document.lm2#L34548):**
 
 ```lm2
-document\dom\libdom\dom_element_has_attribute_ns(input_element input_namespace input_localname input_result)
+document.dom\libdom\dom_element_has_attribute_ns(input_element input_namespace input_localname input_result)
 ```
 
 **Implementation in header:** [element.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-271) · [LMX adapter: document.lm2:34535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34535)
@@ -2564,7 +2564,7 @@ static inline dom_exception dom_element_has_class ( struct dom_element * element
 **Call shape [`dom_element_has_class`](../document.lm2#L34679):**
 
 ```lm2
-document\dom\libdom\dom_element_has_class(input_element input_name input_match)
+document.dom\libdom\dom_element_has_class(input_element input_name input_match)
 ```
 
 **Implementation in header:** [element.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-338) · [LMX adapter: document.lm2:34669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34669)
@@ -2598,7 +2598,7 @@ dom_exception dom_element_named_ancestor_node ( dom_element * element , lwc_stri
 **Call shape [`dom_element_named_ancestor_node`](../document.lm2#L26805):**
 
 ```lm2
-document\dom\libdom\dom_element_named_ancestor_node(input_element input_name input_ancestor)
+document.dom\libdom\dom_element_named_ancestor_node(input_element input_name input_ancestor)
 ```
 
 <details>
@@ -2641,7 +2641,7 @@ dom_exception dom_element_named_parent_node ( dom_element * element , lwc_string
 **Call shape [`dom_element_named_parent_node`](../document.lm2#L26820):**
 
 ```lm2
-document\dom\libdom\dom_element_named_parent_node(input_element input_name input_parent)
+document.dom\libdom\dom_element_named_parent_node(input_element input_name input_parent)
 ```
 
 <details>
@@ -2681,7 +2681,7 @@ dom_exception dom_element_parent_node ( dom_element * element , dom_element * * 
 **Call shape [`dom_element_parent_node`](../document.lm2#L26834):**
 
 ```lm2
-document\dom\libdom\dom_element_parent_node(input_element input_parent)
+document.dom\libdom\dom_element_parent_node(input_element input_parent)
 ```
 
 <details>
@@ -2719,7 +2719,7 @@ static inline dom_exception dom_element_remove_attribute ( struct dom_element * 
 **Call shape [`dom_element_remove_attribute`](../document.lm2#L34452):**
 
 ```lm2
-document\dom\libdom\dom_element_remove_attribute(input_element input_name)
+document.dom\libdom\dom_element_remove_attribute(input_element input_name)
 ```
 
 **Implementation in header:** [element.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-130) · [LMX adapter: document.lm2:34444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34444)
@@ -2751,7 +2751,7 @@ static inline dom_exception dom_element_remove_attribute_node ( struct dom_eleme
 **Call shape [`dom_element_remove_attribute_node`](../document.lm2#L34752):**
 
 ```lm2
-document\dom\libdom\dom_element_remove_attribute_node(input_element input_attr input_result)
+document.dom\libdom\dom_element_remove_attribute_node(input_element input_attr input_result)
 ```
 
 **Implementation in header:** [element.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-161) · [LMX adapter: document.lm2:34741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34741)
@@ -2783,7 +2783,7 @@ static inline dom_exception dom_element_remove_attribute_ns ( struct dom_element
 **Call shape [`dom_element_remove_attribute_ns`](../document.lm2#L34496):**
 
 ```lm2
-document\dom\libdom\dom_element_remove_attribute_ns(input_element input_namespace input_localname)
+document.dom\libdom\dom_element_remove_attribute_ns(input_element input_namespace input_localname)
 ```
 
 **Implementation in header:** [element.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-211) · [LMX adapter: document.lm2:34485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34485)
@@ -2815,7 +2815,7 @@ static inline dom_exception dom_element_set_attribute ( struct dom_element * ele
 **Call shape [`dom_element_set_attribute`](../document.lm2#L34481):**
 
 ```lm2
-document\dom\libdom\dom_element_set_attribute(input_element input_name input_value)
+document.dom\libdom\dom_element_set_attribute(input_element input_name input_value)
 ```
 
 **Implementation in header:** [element.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-120) · [LMX adapter: document.lm2:34472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34472)
@@ -2847,7 +2847,7 @@ static inline dom_exception dom_element_set_attribute_node ( struct dom_element 
 **Call shape [`dom_element_set_attribute_node`](../document.lm2#L34762):**
 
 ```lm2
-document\dom\libdom\dom_element_set_attribute_node(input_element input_attr input_result)
+document.dom\libdom\dom_element_set_attribute_node(input_element input_attr input_result)
 ```
 
 **Implementation in header:** [element.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-150) · [LMX adapter: document.lm2:34741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34741)
@@ -2879,7 +2879,7 @@ static inline dom_exception dom_element_set_attribute_node_ns ( struct dom_eleme
 **Call shape [`dom_element_set_attribute_node_ns`](../document.lm2#L34772):**
 
 ```lm2
-document\dom\libdom\dom_element_set_attribute_node_ns(input_element input_attr input_result)
+document.dom\libdom\dom_element_set_attribute_node_ns(input_element input_attr input_result)
 ```
 
 **Implementation in header:** [element.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-237) · [LMX adapter: document.lm2:34741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34741)
@@ -2912,7 +2912,7 @@ static inline dom_exception dom_element_set_attribute_ns ( struct dom_element * 
 **Call shape [`dom_element_set_attribute_ns`](../document.lm2#L34530):**
 
 ```lm2
-document\dom\libdom\dom_element_set_attribute_ns(input_element input_namespace input_qname input_value)
+document.dom\libdom\dom_element_set_attribute_ns(input_element input_namespace input_qname input_value)
 ```
 
 **Implementation in header:** [element.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-198) · [LMX adapter: document.lm2:34519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34519)
@@ -2944,7 +2944,7 @@ static inline dom_exception dom_element_set_id_attribute ( struct dom_element * 
 **Call shape [`dom_element_set_id_attribute`](../document.lm2#L34467):**
 
 ```lm2
-document\dom\libdom\dom_element_set_id_attribute(input_element input_name input_is_id)
+document.dom\libdom\dom_element_set_id_attribute(input_element input_name input_is_id)
 ```
 
 **Implementation in header:** [element.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-292) · [LMX adapter: document.lm2:34457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34457)
@@ -2976,7 +2976,7 @@ static inline dom_exception dom_element_set_id_attribute_node ( struct dom_eleme
 **Call shape [`dom_element_set_id_attribute_node`](../document.lm2#L34736):**
 
 ```lm2
-document\dom\libdom\dom_element_set_id_attribute_node(input_element input_id_attr input_is_id)
+document.dom\libdom\dom_element_set_id_attribute_node(input_element input_id_attr input_is_id)
 ```
 
 **Implementation in header:** [element.h:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-315) · [LMX adapter: document.lm2:34725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34725)
@@ -3009,7 +3009,7 @@ static inline dom_exception dom_element_set_id_attribute_ns ( struct dom_element
 **Call shape [`dom_element_set_id_attribute_ns`](../document.lm2#L34514):**
 
 ```lm2
-document\dom\libdom\dom_element_set_id_attribute_ns(input_element input_namespace input_localname input_is_id)
+document.dom\libdom\dom_element_set_id_attribute_ns(input_element input_namespace input_localname input_is_id)
 ```
 
 **Implementation in header:** [element.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-303) · [LMX adapter: document.lm2:34501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34501)
@@ -3043,7 +3043,7 @@ dom_exception dom_event_listener_create ( handle_event handler , void * pw , dom
 **Call shape [`dom_event_listener_create`](../document.lm2#L26623):**
 
 ```lm2
-document\dom\libdom\dom_event_listener_create(input_handler input_pw input_listener)
+document.dom\libdom\dom_event_listener_create(input_handler input_pw input_listener)
 ```
 
 **C implementation:** [event_listener.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fevents%2Fevent_listener.c&lang=en#line-22)
@@ -3073,7 +3073,7 @@ void dom_event_listener_ref ( dom_event_listener * listener )
 **Call shape [`dom_event_listener_ref`](../document.lm2#L35657):**
 
 ```lm2
-document\dom\libdom\dom_event_listener_ref(input_listener)
+document.dom\libdom\dom_event_listener_ref(input_listener)
 ```
 
 <a id="worked-capi_c9fc7253b6267b89"></a>
@@ -3083,7 +3083,7 @@ Count calls to `dom_event_listener_ref` while processing the next item.
 
 ```lm2
 if: hasItem
-    document\dom\libdom\dom_event_listener_ref(listener)
+    document.dom\libdom\dom_event_listener_ref(listener)
     calls += 1
 ```
 
@@ -3116,7 +3116,7 @@ void dom_event_listener_unref ( dom_event_listener * listener )
 **Call shape [`dom_event_listener_unref`](../document.lm2#L35663):**
 
 ```lm2
-document\dom\libdom\dom_event_listener_unref(input_listener)
+document.dom\libdom\dom_event_listener_unref(input_listener)
 ```
 
 **C implementation:** [event_listener.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fevents%2Fevent_listener.c&lang=en#line-53)
@@ -3149,7 +3149,7 @@ static inline dom_exception dom_event_target_add_event_listener ( dom_event_targ
 **Call shape [`dom_event_target_add_event_listener`](../document.lm2#L26881):**
 
 ```lm2
-document\dom\libdom\dom_event_target_add_event_listener(input_et input_type input_listener input_capture)
+document.dom\libdom\dom_event_target_add_event_listener(input_et input_type input_listener input_capture)
 ```
 
 **Implementation in header:** [event_target.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_target.h&lang=en#line-48) · [LMX adapter: document.lm2:26869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26869)
@@ -3183,7 +3183,7 @@ static inline dom_exception dom_event_target_add_event_listener_ns ( dom_event_t
 **Call shape [`dom_event_target_add_event_listener_ns`](../document.lm2#L26853):**
 
 ```lm2
-document\dom\libdom\dom_event_target_add_event_listener_ns(input_et input_namespace input_type input_listener input_capture)
+document.dom\libdom\dom_event_target_add_event_listener_ns(input_et input_namespace input_type input_listener input_capture)
 ```
 
 **Implementation in header:** [event_target.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_target.h&lang=en#line-82) · [LMX adapter: document.lm2:26839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26839)
@@ -3215,7 +3215,7 @@ static inline dom_exception dom_event_target_dispatch_event ( dom_event_target *
 **Call shape [`dom_event_target_dispatch_event`](../document.lm2#L26904):**
 
 ```lm2
-document\dom\libdom\dom_event_target_dispatch_event(input_et input_evt input_success)
+document.dom\libdom\dom_event_target_dispatch_event(input_et input_evt input_success)
 ```
 
 **Implementation in header:** [event_target.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_target.h&lang=en#line-72) · [LMX adapter: document.lm2:26895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26895)
@@ -3248,7 +3248,7 @@ static inline dom_exception dom_event_target_remove_event_listener ( dom_event_t
 **Call shape [`dom_event_target_remove_event_listener`](../document.lm2#L26890):**
 
 ```lm2
-document\dom\libdom\dom_event_target_remove_event_listener(input_et input_type input_listener input_capture)
+document.dom\libdom\dom_event_target_remove_event_listener(input_et input_type input_listener input_capture)
 ```
 
 **Implementation in header:** [event_target.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_target.h&lang=en#line-60) · [LMX adapter: document.lm2:26869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26869)
@@ -3282,7 +3282,7 @@ static inline dom_exception dom_event_target_remove_event_listener_ns ( dom_even
 **Call shape [`dom_event_target_remove_event_listener_ns`](../document.lm2#L26864):**
 
 ```lm2
-document\dom\libdom\dom_event_target_remove_event_listener_ns(input_et input_namespace input_type input_listener input_capture)
+document.dom\libdom\dom_event_target_remove_event_listener_ns(input_et input_namespace input_type input_listener input_capture)
 ```
 
 **Implementation in header:** [event_target.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_target.h&lang=en#line-96) · [LMX adapter: document.lm2:26839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26839)
@@ -3314,7 +3314,7 @@ dom_exception dom_html_anchor_element_blur ( dom_html_anchor_element * ele )
 **Call shape [`dom_html_anchor_element_blur`](../document.lm2#L35675):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_blur(input_ele)
+document.dom\libdom\dom_html_anchor_element_blur(input_ele)
 ```
 
 <a id="worked-capi_899d4ab586609ca0"></a>
@@ -3323,7 +3323,7 @@ document\dom\libdom\dom_html_anchor_element_blur(input_ele)
 Call `dom_html_anchor_element_blur` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :document\dom\libdom\dom_exception document\dom\libdom\dom_html_anchor_element_blur(ele)
+observed :document.dom\libdom\dom_exception document.dom\libdom\dom_html_anchor_element_blur(ele)
 matched :int (observed = expectedStatus)
 ```
 
@@ -3358,7 +3358,7 @@ dom_exception dom_html_anchor_element_focus ( dom_html_anchor_element * ele )
 **Call shape [`dom_html_anchor_element_focus`](../document.lm2#L35682):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_focus(input_ele)
+document.dom\libdom\dom_html_anchor_element_focus(input_ele)
 ```
 
 **C implementation:** [html_anchor_element.c:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-241)
@@ -3389,7 +3389,7 @@ dom_exception dom_html_anchor_element_get_access_key ( dom_html_anchor_element *
 **Call shape [`dom_html_anchor_element_get_access_key`](../document.lm2#L27050):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_get_access_key(input_anchor input_access_key)
+document.dom\libdom\dom_html_anchor_element_get_access_key(input_anchor input_access_key)
 ```
 
 **Macro-generated implementation:** [html_anchor_element.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-188) · [macro body: html_anchor_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-151)
@@ -3420,7 +3420,7 @@ dom_exception dom_html_anchor_element_get_charset ( dom_html_anchor_element * an
 **Call shape [`dom_html_anchor_element_get_charset`](../document.lm2#L27061):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_get_charset(input_anchor input_charset)
+document.dom\libdom\dom_html_anchor_element_get_charset(input_anchor input_charset)
 ```
 
 **Macro-generated implementation:** [html_anchor_element.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-189) · [macro body: html_anchor_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-151)
@@ -3451,7 +3451,7 @@ dom_exception dom_html_anchor_element_get_coords ( dom_html_anchor_element * anc
 **Call shape [`dom_html_anchor_element_get_coords`](../document.lm2#L27072):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_get_coords(input_anchor input_coords)
+document.dom\libdom\dom_html_anchor_element_get_coords(input_anchor input_coords)
 ```
 
 **Macro-generated implementation:** [html_anchor_element.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-190) · [macro body: html_anchor_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-151)
@@ -3482,7 +3482,7 @@ dom_exception dom_html_anchor_element_get_href ( dom_html_anchor_element * ancho
 **Call shape [`dom_html_anchor_element_get_href`](../document.lm2#L27083):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_get_href(input_anchor input_href)
+document.dom\libdom\dom_html_anchor_element_get_href(input_anchor input_href)
 ```
 
 **Macro-generated implementation:** [html_anchor_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-191) · [macro body: html_anchor_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-151)
@@ -3513,7 +3513,7 @@ dom_exception dom_html_anchor_element_get_hreflang ( dom_html_anchor_element * a
 **Call shape [`dom_html_anchor_element_get_hreflang`](../document.lm2#L27094):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_get_hreflang(input_anchor input_hreflang)
+document.dom\libdom\dom_html_anchor_element_get_hreflang(input_anchor input_hreflang)
 ```
 
 **Macro-generated implementation:** [html_anchor_element.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-192) · [macro body: html_anchor_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-151)
@@ -3544,7 +3544,7 @@ dom_exception dom_html_anchor_element_get_name ( dom_html_anchor_element * ancho
 **Call shape [`dom_html_anchor_element_get_name`](../document.lm2#L27105):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_get_name(input_anchor input_name)
+document.dom\libdom\dom_html_anchor_element_get_name(input_anchor input_name)
 ```
 
 **Macro-generated implementation:** [html_anchor_element.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-193) · [macro body: html_anchor_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-151)
@@ -3575,7 +3575,7 @@ dom_exception dom_html_anchor_element_get_rel ( dom_html_anchor_element * anchor
 **Call shape [`dom_html_anchor_element_get_rel`](../document.lm2#L27116):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_get_rel(input_anchor input_rel)
+document.dom\libdom\dom_html_anchor_element_get_rel(input_anchor input_rel)
 ```
 
 **Macro-generated implementation:** [html_anchor_element.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-194) · [macro body: html_anchor_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-151)
@@ -3606,7 +3606,7 @@ dom_exception dom_html_anchor_element_get_rev ( dom_html_anchor_element * anchor
 **Call shape [`dom_html_anchor_element_get_rev`](../document.lm2#L27127):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_get_rev(input_anchor input_rev)
+document.dom\libdom\dom_html_anchor_element_get_rev(input_anchor input_rev)
 ```
 
 **Macro-generated implementation:** [html_anchor_element.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-195) · [macro body: html_anchor_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-151)
@@ -3637,7 +3637,7 @@ dom_exception dom_html_anchor_element_get_shape ( dom_html_anchor_element * anch
 **Call shape [`dom_html_anchor_element_get_shape`](../document.lm2#L27138):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_get_shape(input_anchor input_shape)
+document.dom\libdom\dom_html_anchor_element_get_shape(input_anchor input_shape)
 ```
 
 **Macro-generated implementation:** [html_anchor_element.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-196) · [macro body: html_anchor_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-151)
@@ -3668,7 +3668,7 @@ dom_exception dom_html_anchor_element_get_tab_index ( dom_html_anchor_element * 
 **Call shape [`dom_html_anchor_element_get_tab_index`](../document.lm2#L27038):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_get_tab_index(input_anchor input_tab_index)
+document.dom\libdom\dom_html_anchor_element_get_tab_index(input_anchor input_tab_index)
 ```
 
 **C implementation:** [html_anchor_element.c:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-200)
@@ -3699,7 +3699,7 @@ dom_exception dom_html_anchor_element_get_target ( dom_html_anchor_element * anc
 **Call shape [`dom_html_anchor_element_get_target`](../document.lm2#L27149):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_get_target(input_anchor input_target)
+document.dom\libdom\dom_html_anchor_element_get_target(input_anchor input_target)
 ```
 
 **Macro-generated implementation:** [html_anchor_element.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-197) · [macro body: html_anchor_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-151)
@@ -3730,7 +3730,7 @@ dom_exception dom_html_anchor_element_get_type ( dom_html_anchor_element * ancho
 **Call shape [`dom_html_anchor_element_get_type`](../document.lm2#L27160):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_get_type(input_anchor input_type)
+document.dom\libdom\dom_html_anchor_element_get_type(input_anchor input_type)
 ```
 
 **Macro-generated implementation:** [html_anchor_element.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-198) · [macro body: html_anchor_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-151)
@@ -3761,7 +3761,7 @@ dom_exception dom_html_anchor_element_set_access_key ( dom_html_anchor_element *
 **Call shape [`dom_html_anchor_element_set_access_key`](../document.lm2#L26916):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_set_access_key(input_anchor input_access_key)
+document.dom\libdom\dom_html_anchor_element_set_access_key(input_anchor input_access_key)
 ```
 
 **Macro-generated implementation:** [html_anchor_element.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-188) · [macro body: html_anchor_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-168)
@@ -3792,7 +3792,7 @@ dom_exception dom_html_anchor_element_set_charset ( dom_html_anchor_element * an
 **Call shape [`dom_html_anchor_element_set_charset`](../document.lm2#L26927):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_set_charset(input_anchor input_charset)
+document.dom\libdom\dom_html_anchor_element_set_charset(input_anchor input_charset)
 ```
 
 **Macro-generated implementation:** [html_anchor_element.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-189) · [macro body: html_anchor_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-168)
@@ -3823,7 +3823,7 @@ dom_exception dom_html_anchor_element_set_coords ( dom_html_anchor_element * anc
 **Call shape [`dom_html_anchor_element_set_coords`](../document.lm2#L26938):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_set_coords(input_anchor input_coords)
+document.dom\libdom\dom_html_anchor_element_set_coords(input_anchor input_coords)
 ```
 
 **Macro-generated implementation:** [html_anchor_element.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-190) · [macro body: html_anchor_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-168)
@@ -3854,7 +3854,7 @@ dom_exception dom_html_anchor_element_set_href ( dom_html_anchor_element * ancho
 **Call shape [`dom_html_anchor_element_set_href`](../document.lm2#L26949):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_set_href(input_anchor input_href)
+document.dom\libdom\dom_html_anchor_element_set_href(input_anchor input_href)
 ```
 
 **Macro-generated implementation:** [html_anchor_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-191) · [macro body: html_anchor_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-168)
@@ -3885,7 +3885,7 @@ dom_exception dom_html_anchor_element_set_hreflang ( dom_html_anchor_element * a
 **Call shape [`dom_html_anchor_element_set_hreflang`](../document.lm2#L26960):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_set_hreflang(input_anchor input_hreflang)
+document.dom\libdom\dom_html_anchor_element_set_hreflang(input_anchor input_hreflang)
 ```
 
 **Macro-generated implementation:** [html_anchor_element.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-192) · [macro body: html_anchor_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-168)
@@ -3916,7 +3916,7 @@ dom_exception dom_html_anchor_element_set_name ( dom_html_anchor_element * ancho
 **Call shape [`dom_html_anchor_element_set_name`](../document.lm2#L26971):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_set_name(input_anchor input_name)
+document.dom\libdom\dom_html_anchor_element_set_name(input_anchor input_name)
 ```
 
 **Macro-generated implementation:** [html_anchor_element.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-193) · [macro body: html_anchor_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-168)
@@ -3947,7 +3947,7 @@ dom_exception dom_html_anchor_element_set_rel ( dom_html_anchor_element * anchor
 **Call shape [`dom_html_anchor_element_set_rel`](../document.lm2#L26982):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_set_rel(input_anchor input_rel)
+document.dom\libdom\dom_html_anchor_element_set_rel(input_anchor input_rel)
 ```
 
 **Macro-generated implementation:** [html_anchor_element.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-194) · [macro body: html_anchor_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-168)
@@ -3978,7 +3978,7 @@ dom_exception dom_html_anchor_element_set_rev ( dom_html_anchor_element * anchor
 **Call shape [`dom_html_anchor_element_set_rev`](../document.lm2#L26993):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_set_rev(input_anchor input_rev)
+document.dom\libdom\dom_html_anchor_element_set_rev(input_anchor input_rev)
 ```
 
 **Macro-generated implementation:** [html_anchor_element.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-195) · [macro body: html_anchor_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-168)
@@ -4009,7 +4009,7 @@ dom_exception dom_html_anchor_element_set_shape ( dom_html_anchor_element * anch
 **Call shape [`dom_html_anchor_element_set_shape`](../document.lm2#L27004):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_set_shape(input_anchor input_shape)
+document.dom\libdom\dom_html_anchor_element_set_shape(input_anchor input_shape)
 ```
 
 **Macro-generated implementation:** [html_anchor_element.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-196) · [macro body: html_anchor_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-168)
@@ -4040,7 +4040,7 @@ dom_exception dom_html_anchor_element_set_tab_index ( dom_html_anchor_element * 
 **Call shape [`dom_html_anchor_element_set_tab_index`](../document.lm2#L27172):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_set_tab_index(input_anchor input_tab_index)
+document.dom\libdom\dom_html_anchor_element_set_tab_index(input_anchor input_tab_index)
 ```
 
 **C implementation:** [html_anchor_element.c:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-207)
@@ -4071,7 +4071,7 @@ dom_exception dom_html_anchor_element_set_target ( dom_html_anchor_element * anc
 **Call shape [`dom_html_anchor_element_set_target`](../document.lm2#L27015):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_set_target(input_anchor input_target)
+document.dom\libdom\dom_html_anchor_element_set_target(input_anchor input_target)
 ```
 
 **Macro-generated implementation:** [html_anchor_element.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-197) · [macro body: html_anchor_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-168)
@@ -4102,7 +4102,7 @@ dom_exception dom_html_anchor_element_set_type ( dom_html_anchor_element * ancho
 **Call shape [`dom_html_anchor_element_set_type`](../document.lm2#L27026):**
 
 ```lm2
-document\dom\libdom\dom_html_anchor_element_set_type(input_anchor input_type)
+document.dom\libdom\dom_html_anchor_element_set_type(input_anchor input_type)
 ```
 
 **Macro-generated implementation:** [html_anchor_element.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-198) · [macro body: html_anchor_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-168)
@@ -4133,7 +4133,7 @@ dom_exception dom_html_applet_element_get_align ( dom_html_applet_element * appl
 **Call shape [`dom_html_applet_element_get_align`](../document.lm2#L27307):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_get_align(input_applet input_align)
+document.dom\libdom\dom_html_applet_element_get_align(input_applet input_align)
 ```
 
 **Macro-generated implementation:** [html_applet_element.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-188) · [macro body: html_applet_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-151)
@@ -4164,7 +4164,7 @@ dom_exception dom_html_applet_element_get_alt ( dom_html_applet_element * applet
 **Call shape [`dom_html_applet_element_get_alt`](../document.lm2#L27318):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_get_alt(input_applet input_alt)
+document.dom\libdom\dom_html_applet_element_get_alt(input_applet input_alt)
 ```
 
 **Macro-generated implementation:** [html_applet_element.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-189) · [macro body: html_applet_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-151)
@@ -4195,7 +4195,7 @@ dom_exception dom_html_applet_element_get_archive ( dom_html_applet_element * ap
 **Call shape [`dom_html_applet_element_get_archive`](../document.lm2#L27329):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_get_archive(input_applet input_archive)
+document.dom\libdom\dom_html_applet_element_get_archive(input_applet input_archive)
 ```
 
 **Macro-generated implementation:** [html_applet_element.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-190) · [macro body: html_applet_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-151)
@@ -4226,7 +4226,7 @@ dom_exception dom_html_applet_element_get_code ( dom_html_applet_element * apple
 **Call shape [`dom_html_applet_element_get_code`](../document.lm2#L27351):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_get_code(input_applet input_code)
+document.dom\libdom\dom_html_applet_element_get_code(input_applet input_code)
 ```
 
 **Macro-generated implementation:** [html_applet_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-191) · [macro body: html_applet_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-151)
@@ -4257,7 +4257,7 @@ dom_exception dom_html_applet_element_get_code_base ( dom_html_applet_element * 
 **Call shape [`dom_html_applet_element_get_code_base`](../document.lm2#L27340):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_get_code_base(input_applet input_code_base)
+document.dom\libdom\dom_html_applet_element_get_code_base(input_applet input_code_base)
 ```
 
 **Macro-generated implementation:** [html_applet_element.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-192) · [macro body: html_applet_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-151)
@@ -4288,7 +4288,7 @@ dom_exception dom_html_applet_element_get_height ( dom_html_applet_element * app
 **Call shape [`dom_html_applet_element_get_height`](../document.lm2#L27362):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_get_height(input_applet input_height)
+document.dom\libdom\dom_html_applet_element_get_height(input_applet input_height)
 ```
 
 **Macro-generated implementation:** [html_applet_element.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-193) · [macro body: html_applet_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-151)
@@ -4319,7 +4319,7 @@ dom_exception dom_html_applet_element_get_hspace ( dom_html_applet_element * app
 **Call shape [`dom_html_applet_element_get_hspace`](../document.lm2#L27284):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_get_hspace(input_applet input_hspace)
+document.dom\libdom\dom_html_applet_element_get_hspace(input_applet input_hspace)
 ```
 
 **C implementation:** [html_applet_element.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-198)
@@ -4350,7 +4350,7 @@ dom_exception dom_html_applet_element_get_name ( dom_html_applet_element * apple
 **Call shape [`dom_html_applet_element_get_name`](../document.lm2#L27373):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_get_name(input_applet input_name)
+document.dom\libdom\dom_html_applet_element_get_name(input_applet input_name)
 ```
 
 **Macro-generated implementation:** [html_applet_element.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-194) · [macro body: html_applet_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-151)
@@ -4381,7 +4381,7 @@ dom_exception dom_html_applet_element_get_object ( dom_html_applet_element * app
 **Call shape [`dom_html_applet_element_get_object`](../document.lm2#L27384):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_get_object(input_applet input_object)
+document.dom\libdom\dom_html_applet_element_get_object(input_applet input_object)
 ```
 
 **Macro-generated implementation:** [html_applet_element.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-195) · [macro body: html_applet_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-151)
@@ -4412,7 +4412,7 @@ dom_exception dom_html_applet_element_get_vspace ( dom_html_applet_element * app
 **Call shape [`dom_html_applet_element_get_vspace`](../document.lm2#L27295):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_get_vspace(input_applet input_vspace)
+document.dom\libdom\dom_html_applet_element_get_vspace(input_applet input_vspace)
 ```
 
 **C implementation:** [html_applet_element.c:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-212)
@@ -4443,7 +4443,7 @@ dom_exception dom_html_applet_element_get_width ( dom_html_applet_element * appl
 **Call shape [`dom_html_applet_element_get_width`](../document.lm2#L27395):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_get_width(input_applet input_width)
+document.dom\libdom\dom_html_applet_element_get_width(input_applet input_width)
 ```
 
 <a id="worked-capi_e1ad37c830d5739a"></a>
@@ -4452,7 +4452,7 @@ document\dom\libdom\dom_html_applet_element_get_width(input_applet input_width)
 Call `dom_html_applet_element_get_width` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :document\dom\libdom\dom_exception document\dom\libdom\dom_html_applet_element_get_width(applet width)
+observed :document.dom\libdom\dom_exception document.dom\libdom\dom_html_applet_element_get_width(applet width)
 matched :int (observed = expectedStatus)
 ```
 
@@ -4486,7 +4486,7 @@ dom_exception dom_html_applet_element_set_align ( dom_html_applet_element * appl
 **Call shape [`dom_html_applet_element_set_align`](../document.lm2#L27184):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_set_align(input_applet input_align)
+document.dom\libdom\dom_html_applet_element_set_align(input_applet input_align)
 ```
 
 **Macro-generated implementation:** [html_applet_element.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-188) · [macro body: html_applet_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-168)
@@ -4517,7 +4517,7 @@ dom_exception dom_html_applet_element_set_alt ( dom_html_applet_element * applet
 **Call shape [`dom_html_applet_element_set_alt`](../document.lm2#L27195):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_set_alt(input_applet input_alt)
+document.dom\libdom\dom_html_applet_element_set_alt(input_applet input_alt)
 ```
 
 **Macro-generated implementation:** [html_applet_element.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-189) · [macro body: html_applet_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-168)
@@ -4548,7 +4548,7 @@ dom_exception dom_html_applet_element_set_archive ( dom_html_applet_element * ap
 **Call shape [`dom_html_applet_element_set_archive`](../document.lm2#L27206):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_set_archive(input_applet input_archive)
+document.dom\libdom\dom_html_applet_element_set_archive(input_applet input_archive)
 ```
 
 **Macro-generated implementation:** [html_applet_element.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-190) · [macro body: html_applet_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-168)
@@ -4579,7 +4579,7 @@ dom_exception dom_html_applet_element_set_code ( dom_html_applet_element * apple
 **Call shape [`dom_html_applet_element_set_code`](../document.lm2#L27228):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_set_code(input_applet input_code)
+document.dom\libdom\dom_html_applet_element_set_code(input_applet input_code)
 ```
 
 **Macro-generated implementation:** [html_applet_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-191) · [macro body: html_applet_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-168)
@@ -4610,7 +4610,7 @@ dom_exception dom_html_applet_element_set_code_base ( dom_html_applet_element * 
 **Call shape [`dom_html_applet_element_set_code_base`](../document.lm2#L27217):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_set_code_base(input_applet input_code_base)
+document.dom\libdom\dom_html_applet_element_set_code_base(input_applet input_code_base)
 ```
 
 **Macro-generated implementation:** [html_applet_element.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-192) · [macro body: html_applet_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-168)
@@ -4641,7 +4641,7 @@ dom_exception dom_html_applet_element_set_height ( dom_html_applet_element * app
 **Call shape [`dom_html_applet_element_set_height`](../document.lm2#L27239):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_set_height(input_applet input_height)
+document.dom\libdom\dom_html_applet_element_set_height(input_applet input_height)
 ```
 
 **Macro-generated implementation:** [html_applet_element.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-193) · [macro body: html_applet_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-168)
@@ -4672,7 +4672,7 @@ dom_exception dom_html_applet_element_set_hspace ( dom_html_applet_element * app
 **Call shape [`dom_html_applet_element_set_hspace`](../document.lm2#L27407):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_set_hspace(input_applet input_hspace)
+document.dom\libdom\dom_html_applet_element_set_hspace(input_applet input_hspace)
 ```
 
 **C implementation:** [html_applet_element.c:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-205)
@@ -4703,7 +4703,7 @@ dom_exception dom_html_applet_element_set_name ( dom_html_applet_element * apple
 **Call shape [`dom_html_applet_element_set_name`](../document.lm2#L27250):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_set_name(input_applet input_name)
+document.dom\libdom\dom_html_applet_element_set_name(input_applet input_name)
 ```
 
 **Macro-generated implementation:** [html_applet_element.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-194) · [macro body: html_applet_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-168)
@@ -4734,7 +4734,7 @@ dom_exception dom_html_applet_element_set_object ( dom_html_applet_element * app
 **Call shape [`dom_html_applet_element_set_object`](../document.lm2#L27261):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_set_object(input_applet input_object)
+document.dom\libdom\dom_html_applet_element_set_object(input_applet input_object)
 ```
 
 **Macro-generated implementation:** [html_applet_element.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-195) · [macro body: html_applet_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-168)
@@ -4765,7 +4765,7 @@ dom_exception dom_html_applet_element_set_vspace ( dom_html_applet_element * app
 **Call shape [`dom_html_applet_element_set_vspace`](../document.lm2#L27418):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_set_vspace(input_applet input_vspace)
+document.dom\libdom\dom_html_applet_element_set_vspace(input_applet input_vspace)
 ```
 
 **C implementation:** [html_applet_element.c:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-219)
@@ -4796,7 +4796,7 @@ dom_exception dom_html_applet_element_set_width ( dom_html_applet_element * appl
 **Call shape [`dom_html_applet_element_set_width`](../document.lm2#L27272):**
 
 ```lm2
-document\dom\libdom\dom_html_applet_element_set_width(input_applet input_width)
+document.dom\libdom\dom_html_applet_element_set_width(input_applet input_width)
 ```
 
 **Macro-generated implementation:** [html_applet_element.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-196) · [macro body: html_applet_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-168)
@@ -4827,7 +4827,7 @@ dom_exception dom_html_area_element_get_access_key ( dom_html_area_element * are
 **Call shape [`dom_html_area_element_get_access_key`](../document.lm2#L27539):**
 
 ```lm2
-document\dom\libdom\dom_html_area_element_get_access_key(input_area input_access_key)
+document.dom\libdom\dom_html_area_element_get_access_key(input_area input_access_key)
 ```
 
 **Macro-generated implementation:** [html_area_element.c:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-243) · [macro body: html_area_element.c:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-206)
@@ -4858,7 +4858,7 @@ dom_exception dom_html_area_element_get_alt ( dom_html_area_element * area , dom
 **Call shape [`dom_html_area_element_get_alt`](../document.lm2#L27550):**
 
 ```lm2
-document\dom\libdom\dom_html_area_element_get_alt(input_area input_alt)
+document.dom\libdom\dom_html_area_element_get_alt(input_area input_alt)
 ```
 
 **Macro-generated implementation:** [html_area_element.c:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-244) · [macro body: html_area_element.c:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-206)
@@ -4889,7 +4889,7 @@ dom_exception dom_html_area_element_get_coords ( dom_html_area_element * area , 
 **Call shape [`dom_html_area_element_get_coords`](../document.lm2#L27561):**
 
 ```lm2
-document\dom\libdom\dom_html_area_element_get_coords(input_area input_coords)
+document.dom\libdom\dom_html_area_element_get_coords(input_area input_coords)
 ```
 
 **Macro-generated implementation:** [html_area_element.c:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-245) · [macro body: html_area_element.c:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-206)
@@ -4920,7 +4920,7 @@ dom_exception dom_html_area_element_get_href ( dom_html_area_element * area , do
 **Call shape [`dom_html_area_element_get_href`](../document.lm2#L27572):**
 
 ```lm2
-document\dom\libdom\dom_html_area_element_get_href(input_area input_href)
+document.dom\libdom\dom_html_area_element_get_href(input_area input_href)
 ```
 
 **Macro-generated implementation:** [html_area_element.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-246) · [macro body: html_area_element.c:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-206)
@@ -4953,7 +4953,7 @@ dom_exception dom_html_area_element_get_no_href ( dom_html_area_element * ele , 
 **Call shape [`dom_html_area_element_get_no_href`](../document.lm2#L27527):**
 
 ```lm2
-document\dom\libdom\dom_html_area_element_get_no_href(input_ele input_no_href)
+document.dom\libdom\dom_html_area_element_get_no_href(input_ele input_no_href)
 ```
 
 **C implementation:** [html_area_element.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-94)
@@ -4984,7 +4984,7 @@ dom_exception dom_html_area_element_get_shape ( dom_html_area_element * area , d
 **Call shape [`dom_html_area_element_get_shape`](../document.lm2#L27583):**
 
 ```lm2
-document\dom\libdom\dom_html_area_element_get_shape(input_area input_shape)
+document.dom\libdom\dom_html_area_element_get_shape(input_area input_shape)
 ```
 
 **Macro-generated implementation:** [html_area_element.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-247) · [macro body: html_area_element.c:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-206)
@@ -5017,7 +5017,7 @@ dom_exception dom_html_area_element_get_tab_index ( dom_html_area_element * area
 **Call shape [`dom_html_area_element_get_tab_index`](../document.lm2#L27513):**
 
 ```lm2
-document\dom\libdom\dom_html_area_element_get_tab_index(input_area input_tab_index)
+document.dom\libdom\dom_html_area_element_get_tab_index(input_area input_tab_index)
 ```
 
 **C implementation:** [html_area_element.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-122)
@@ -5048,7 +5048,7 @@ dom_exception dom_html_area_element_get_target ( dom_html_area_element * area , 
 **Call shape [`dom_html_area_element_get_target`](../document.lm2#L27594):**
 
 ```lm2
-document\dom\libdom\dom_html_area_element_get_target(input_area input_target)
+document.dom\libdom\dom_html_area_element_get_target(input_area input_target)
 ```
 
 **Macro-generated implementation:** [html_area_element.c:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-248) · [macro body: html_area_element.c:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-206)
@@ -5079,7 +5079,7 @@ dom_exception dom_html_area_element_set_access_key ( dom_html_area_element * are
 **Call shape [`dom_html_area_element_set_access_key`](../document.lm2#L27444):**
 
 ```lm2
-document\dom\libdom\dom_html_area_element_set_access_key(input_area input_access_key)
+document.dom\libdom\dom_html_area_element_set_access_key(input_area input_access_key)
 ```
 
 **Macro-generated implementation:** [html_area_element.c:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-243) · [macro body: html_area_element.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-223)
@@ -5110,7 +5110,7 @@ dom_exception dom_html_area_element_set_alt ( dom_html_area_element * area , dom
 **Call shape [`dom_html_area_element_set_alt`](../document.lm2#L27455):**
 
 ```lm2
-document\dom\libdom\dom_html_area_element_set_alt(input_area input_alt)
+document.dom\libdom\dom_html_area_element_set_alt(input_area input_alt)
 ```
 
 **Macro-generated implementation:** [html_area_element.c:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-244) · [macro body: html_area_element.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-223)
@@ -5141,7 +5141,7 @@ dom_exception dom_html_area_element_set_coords ( dom_html_area_element * area , 
 **Call shape [`dom_html_area_element_set_coords`](../document.lm2#L27466):**
 
 ```lm2
-document\dom\libdom\dom_html_area_element_set_coords(input_area input_coords)
+document.dom\libdom\dom_html_area_element_set_coords(input_area input_coords)
 ```
 
 **Macro-generated implementation:** [html_area_element.c:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-245) · [macro body: html_area_element.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-223)
@@ -5172,7 +5172,7 @@ dom_exception dom_html_area_element_set_href ( dom_html_area_element * area , do
 **Call shape [`dom_html_area_element_set_href`](../document.lm2#L27477):**
 
 ```lm2
-document\dom\libdom\dom_html_area_element_set_href(input_area input_href)
+document.dom\libdom\dom_html_area_element_set_href(input_area input_href)
 ```
 
 **Macro-generated implementation:** [html_area_element.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-246) · [macro body: html_area_element.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-223)
@@ -5205,7 +5205,7 @@ dom_exception dom_html_area_element_set_no_href ( dom_html_area_element * ele , 
 **Call shape [`dom_html_area_element_set_no_href`](../document.lm2#L27432):**
 
 ```lm2
-document\dom\libdom\dom_html_area_element_set_no_href(input_ele input_no_href)
+document.dom\libdom\dom_html_area_element_set_no_href(input_ele input_no_href)
 ```
 
 **C implementation:** [html_area_element.c:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-108)
@@ -5236,7 +5236,7 @@ dom_exception dom_html_area_element_set_shape ( dom_html_area_element * area , d
 **Call shape [`dom_html_area_element_set_shape`](../document.lm2#L27488):**
 
 ```lm2
-document\dom\libdom\dom_html_area_element_set_shape(input_area input_shape)
+document.dom\libdom\dom_html_area_element_set_shape(input_area input_shape)
 ```
 
 **Macro-generated implementation:** [html_area_element.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-247) · [macro body: html_area_element.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-223)
@@ -5269,7 +5269,7 @@ dom_exception dom_html_area_element_set_tab_index ( dom_html_area_element * area
 **Call shape [`dom_html_area_element_set_tab_index`](../document.lm2#L27608):**
 
 ```lm2
-document\dom\libdom\dom_html_area_element_set_tab_index(input_area input_tab_index)
+document.dom\libdom\dom_html_area_element_set_tab_index(input_area input_tab_index)
 ```
 
 **C implementation:** [html_area_element.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-136)
@@ -5300,7 +5300,7 @@ dom_exception dom_html_area_element_set_target ( dom_html_area_element * area , 
 **Call shape [`dom_html_area_element_set_target`](../document.lm2#L27499):**
 
 ```lm2
-document\dom\libdom\dom_html_area_element_set_target(input_area input_target)
+document.dom\libdom\dom_html_area_element_set_target(input_area input_target)
 ```
 
 **Macro-generated implementation:** [html_area_element.c:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-248) · [macro body: html_area_element.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-223)
@@ -5331,7 +5331,7 @@ dom_exception dom_html_base_element_get_href ( dom_html_base_element * element ,
 **Call shape [`dom_html_base_element_get_href`](../document.lm2#L27643):**
 
 ```lm2
-document\dom\libdom\dom_html_base_element_get_href(input_element input_href)
+document.dom\libdom\dom_html_base_element_get_href(input_element input_href)
 ```
 
 **Macro-generated implementation:** [html_base_element.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_base_element.c&lang=en#line-183) · [macro body: html_base_element.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_base_element.c&lang=en#line-146)
@@ -5362,7 +5362,7 @@ dom_exception dom_html_base_element_get_target ( dom_html_base_element * element
 **Call shape [`dom_html_base_element_get_target`](../document.lm2#L27654):**
 
 ```lm2
-document\dom\libdom\dom_html_base_element_get_target(input_element input_target)
+document.dom\libdom\dom_html_base_element_get_target(input_element input_target)
 ```
 
 **Macro-generated implementation:** [html_base_element.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_base_element.c&lang=en#line-184) · [macro body: html_base_element.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_base_element.c&lang=en#line-146)
@@ -5393,7 +5393,7 @@ dom_exception dom_html_base_element_set_href ( dom_html_base_element * element ,
 **Call shape [`dom_html_base_element_set_href`](../document.lm2#L27620):**
 
 ```lm2
-document\dom\libdom\dom_html_base_element_set_href(input_element input_href)
+document.dom\libdom\dom_html_base_element_set_href(input_element input_href)
 ```
 
 **Macro-generated implementation:** [html_base_element.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_base_element.c&lang=en#line-183) · [macro body: html_base_element.c:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_base_element.c&lang=en#line-163)
@@ -5424,7 +5424,7 @@ dom_exception dom_html_base_element_set_target ( dom_html_base_element * element
 **Call shape [`dom_html_base_element_set_target`](../document.lm2#L27631):**
 
 ```lm2
-document\dom\libdom\dom_html_base_element_set_target(input_element input_target)
+document.dom\libdom\dom_html_base_element_set_target(input_element input_target)
 ```
 
 **Macro-generated implementation:** [html_base_element.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_base_element.c&lang=en#line-184) · [macro body: html_base_element.c:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_base_element.c&lang=en#line-163)
@@ -5455,7 +5455,7 @@ dom_exception dom_html_base_font_element_get_color ( dom_html_base_font_element 
 **Call shape [`dom_html_base_font_element_get_color`](../document.lm2#L27705):**
 
 ```lm2
-document\dom\libdom\dom_html_base_font_element_get_color(input_element input_color)
+document.dom\libdom\dom_html_base_font_element_get_color(input_element input_color)
 ```
 
 **Macro-generated implementation:** [html_basefont_element.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_basefont_element.c&lang=en#line-210) · [macro body: html_basefont_element.c:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_basefont_element.c&lang=en#line-174)
@@ -5486,7 +5486,7 @@ dom_exception dom_html_base_font_element_get_face ( dom_html_base_font_element *
 **Call shape [`dom_html_base_font_element_get_face`](../document.lm2#L27717):**
 
 ```lm2
-document\dom\libdom\dom_html_base_font_element_get_face(input_element input_face)
+document.dom\libdom\dom_html_base_font_element_get_face(input_element input_face)
 ```
 
 **Macro-generated implementation:** [html_basefont_element.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_basefont_element.c&lang=en#line-211) · [macro body: html_basefont_element.c:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_basefont_element.c&lang=en#line-174)
@@ -5519,7 +5519,7 @@ dom_exception dom_html_base_font_element_get_size ( dom_html_base_font_element *
 **Call shape [`dom_html_base_font_element_get_size`](../document.lm2#L27692):**
 
 ```lm2
-document\dom\libdom\dom_html_base_font_element_get_size(input_element input_size)
+document.dom\libdom\dom_html_base_font_element_get_size(input_element input_size)
 ```
 
 **C implementation:** [html_basefont_element.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_basefont_element.c&lang=en#line-92)
@@ -5550,7 +5550,7 @@ dom_exception dom_html_base_font_element_set_color ( dom_html_base_font_element 
 **Call shape [`dom_html_base_font_element_set_color`](../document.lm2#L27667):**
 
 ```lm2
-document\dom\libdom\dom_html_base_font_element_set_color(input_element input_color)
+document.dom\libdom\dom_html_base_font_element_set_color(input_element input_color)
 ```
 
 **Macro-generated implementation:** [html_basefont_element.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_basefont_element.c&lang=en#line-210) · [macro body: html_basefont_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_basefont_element.c&lang=en#line-191)
@@ -5581,7 +5581,7 @@ dom_exception dom_html_base_font_element_set_face ( dom_html_base_font_element *
 **Call shape [`dom_html_base_font_element_set_face`](../document.lm2#L27679):**
 
 ```lm2
-document\dom\libdom\dom_html_base_font_element_set_face(input_element input_face)
+document.dom\libdom\dom_html_base_font_element_set_face(input_element input_face)
 ```
 
 **Macro-generated implementation:** [html_basefont_element.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_basefont_element.c&lang=en#line-211) · [macro body: html_basefont_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_basefont_element.c&lang=en#line-191)
@@ -5614,7 +5614,7 @@ dom_exception dom_html_base_font_element_set_size ( dom_html_base_font_element *
 **Call shape [`dom_html_base_font_element_set_size`](../document.lm2#L27730):**
 
 ```lm2
-document\dom\libdom\dom_html_base_font_element_set_size(input_element input_size)
+document.dom\libdom\dom_html_base_font_element_set_size(input_element input_size)
 ```
 
 <a id="worked-capi_4f78f3014bcacf6b"></a>
@@ -5623,7 +5623,7 @@ document\dom\libdom\dom_html_base_font_element_set_size(input_element input_size
 Call `dom_html_base_font_element_set_size` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :document\dom\libdom\dom_exception document\dom\libdom\dom_html_base_font_element_set_size(element size)
+observed :document.dom\libdom\dom_exception document.dom\libdom\dom_html_base_font_element_set_size(element size)
 matched :int (observed = expectedStatus)
 ```
 
@@ -5657,7 +5657,7 @@ dom_exception dom_html_body_element_get_a_link ( dom_html_body_element * ele , d
 **Call shape [`dom_html_body_element_get_a_link`](../document.lm2#L27809):**
 
 ```lm2
-document\dom\libdom\dom_html_body_element_get_a_link(input_ele input_a_link)
+document.dom\libdom\dom_html_body_element_get_a_link(input_ele input_a_link)
 ```
 
 **Macro-generated implementation:** [html_body_element.c:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_body_element.c&lang=en#line-185) · [macro body: html_body_element.c:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_body_element.c&lang=en#line-148)
@@ -5688,7 +5688,7 @@ dom_exception dom_html_body_element_get_background ( dom_html_body_element * ele
 **Call shape [`dom_html_body_element_get_background`](../document.lm2#L27820):**
 
 ```lm2
-document\dom\libdom\dom_html_body_element_get_background(input_ele input_background)
+document.dom\libdom\dom_html_body_element_get_background(input_ele input_background)
 ```
 
 **Macro-generated implementation:** [html_body_element.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_body_element.c&lang=en#line-186) · [macro body: html_body_element.c:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_body_element.c&lang=en#line-148)
@@ -5719,7 +5719,7 @@ dom_exception dom_html_body_element_get_bg_color ( dom_html_body_element * ele ,
 **Call shape [`dom_html_body_element_get_bg_color`](../document.lm2#L27831):**
 
 ```lm2
-document\dom\libdom\dom_html_body_element_get_bg_color(input_ele input_bg_color)
+document.dom\libdom\dom_html_body_element_get_bg_color(input_ele input_bg_color)
 ```
 
 **Macro-generated implementation:** [html_body_element.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_body_element.c&lang=en#line-187) · [macro body: html_body_element.c:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_body_element.c&lang=en#line-148)
@@ -5750,7 +5750,7 @@ dom_exception dom_html_body_element_get_link ( dom_html_body_element * ele , dom
 **Call shape [`dom_html_body_element_get_link`](../document.lm2#L27842):**
 
 ```lm2
-document\dom\libdom\dom_html_body_element_get_link(input_ele input_link)
+document.dom\libdom\dom_html_body_element_get_link(input_ele input_link)
 ```
 
 **Macro-generated implementation:** [html_body_element.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_body_element.c&lang=en#line-188) · [macro body: html_body_element.c:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_body_element.c&lang=en#line-148)
@@ -5781,7 +5781,7 @@ dom_exception dom_html_body_element_get_text ( dom_html_body_element * ele , dom
 **Call shape [`dom_html_body_element_get_text`](../document.lm2#L27853):**
 
 ```lm2
-document\dom\libdom\dom_html_body_element_get_text(input_ele input_text)
+document.dom\libdom\dom_html_body_element_get_text(input_ele input_text)
 ```
 
 **Macro-generated implementation:** [html_body_element.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_body_element.c&lang=en#line-189) · [macro body: html_body_element.c:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_body_element.c&lang=en#line-148)
@@ -5812,7 +5812,7 @@ dom_exception dom_html_body_element_get_v_link ( dom_html_body_element * ele , d
 **Call shape [`dom_html_body_element_get_v_link`](../document.lm2#L27864):**
 
 ```lm2
-document\dom\libdom\dom_html_body_element_get_v_link(input_ele input_v_link)
+document.dom\libdom\dom_html_body_element_get_v_link(input_ele input_v_link)
 ```
 
 **Macro-generated implementation:** [html_body_element.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_body_element.c&lang=en#line-190) · [macro body: html_body_element.c:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_body_element.c&lang=en#line-148)
@@ -5843,7 +5843,7 @@ dom_exception dom_html_body_element_set_a_link ( dom_html_body_element * ele , d
 **Call shape [`dom_html_body_element_set_a_link`](../document.lm2#L27742):**
 
 ```lm2
-document\dom\libdom\dom_html_body_element_set_a_link(input_ele input_a_link)
+document.dom\libdom\dom_html_body_element_set_a_link(input_ele input_a_link)
 ```
 
 **Macro-generated implementation:** [html_body_element.c:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_body_element.c&lang=en#line-185) · [macro body: html_body_element.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_body_element.c&lang=en#line-165)
@@ -5874,7 +5874,7 @@ dom_exception dom_html_body_element_set_background ( dom_html_body_element * ele
 **Call shape [`dom_html_body_element_set_background`](../document.lm2#L27753):**
 
 ```lm2
-document\dom\libdom\dom_html_body_element_set_background(input_ele input_background)
+document.dom\libdom\dom_html_body_element_set_background(input_ele input_background)
 ```
 
 **Macro-generated implementation:** [html_body_element.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_body_element.c&lang=en#line-186) · [macro body: html_body_element.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_body_element.c&lang=en#line-165)
@@ -5905,7 +5905,7 @@ dom_exception dom_html_body_element_set_bg_color ( dom_html_body_element * ele ,
 **Call shape [`dom_html_body_element_set_bg_color`](../document.lm2#L27764):**
 
 ```lm2
-document\dom\libdom\dom_html_body_element_set_bg_color(input_ele input_bg_color)
+document.dom\libdom\dom_html_body_element_set_bg_color(input_ele input_bg_color)
 ```
 
 **Macro-generated implementation:** [html_body_element.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_body_element.c&lang=en#line-187) · [macro body: html_body_element.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_body_element.c&lang=en#line-165)
@@ -5936,7 +5936,7 @@ dom_exception dom_html_body_element_set_link ( dom_html_body_element * ele , dom
 **Call shape [`dom_html_body_element_set_link`](../document.lm2#L27775):**
 
 ```lm2
-document\dom\libdom\dom_html_body_element_set_link(input_ele input_link)
+document.dom\libdom\dom_html_body_element_set_link(input_ele input_link)
 ```
 
 **Macro-generated implementation:** [html_body_element.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_body_element.c&lang=en#line-188) · [macro body: html_body_element.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_body_element.c&lang=en#line-165)
@@ -5967,7 +5967,7 @@ dom_exception dom_html_body_element_set_text ( dom_html_body_element * ele , dom
 **Call shape [`dom_html_body_element_set_text`](../document.lm2#L27786):**
 
 ```lm2
-document\dom\libdom\dom_html_body_element_set_text(input_ele input_text)
+document.dom\libdom\dom_html_body_element_set_text(input_ele input_text)
 ```
 
 **Macro-generated implementation:** [html_body_element.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_body_element.c&lang=en#line-189) · [macro body: html_body_element.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_body_element.c&lang=en#line-165)
@@ -5998,7 +5998,7 @@ dom_exception dom_html_body_element_set_v_link ( dom_html_body_element * ele , d
 **Call shape [`dom_html_body_element_set_v_link`](../document.lm2#L27797):**
 
 ```lm2
-document\dom\libdom\dom_html_body_element_set_v_link(input_ele input_v_link)
+document.dom\libdom\dom_html_body_element_set_v_link(input_ele input_v_link)
 ```
 
 **Macro-generated implementation:** [html_body_element.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_body_element.c&lang=en#line-190) · [macro body: html_body_element.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_body_element.c&lang=en#line-165)
@@ -6029,7 +6029,7 @@ dom_exception dom_html_br_element_get_clear ( dom_html_br_element * ele , dom_st
 **Call shape [`dom_html_br_element_get_clear`](../document.lm2#L27888):**
 
 ```lm2
-document\dom\libdom\dom_html_br_element_get_clear(input_ele input_clear)
+document.dom\libdom\dom_html_br_element_get_clear(input_ele input_clear)
 ```
 
 **Macro-generated implementation:** [html_br_element.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_br_element.c&lang=en#line-188) · [macro body: html_br_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_br_element.c&lang=en#line-151)
@@ -6060,7 +6060,7 @@ dom_exception dom_html_br_element_set_clear ( dom_html_br_element * ele , dom_st
 **Call shape [`dom_html_br_element_set_clear`](../document.lm2#L27876):**
 
 ```lm2
-document\dom\libdom\dom_html_br_element_set_clear(input_ele input_clear)
+document.dom\libdom\dom_html_br_element_set_clear(input_ele input_clear)
 ```
 
 **Macro-generated implementation:** [html_br_element.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_br_element.c&lang=en#line-188) · [macro body: html_br_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_br_element.c&lang=en#line-168)
@@ -6091,7 +6091,7 @@ dom_exception dom_html_button_element_get_access_key ( dom_html_button_element *
 **Call shape [`dom_html_button_element_get_access_key`](../document.lm2#L27986):**
 
 ```lm2
-document\dom\libdom\dom_html_button_element_get_access_key(input_button input_access_key)
+document.dom\libdom\dom_html_button_element_get_access_key(input_button input_access_key)
 ```
 
 **Macro-generated implementation:** [html_button_element.c:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=en#line-224) · [macro body: html_button_element.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=en#line-187)
@@ -6124,7 +6124,7 @@ dom_exception dom_html_button_element_get_disabled ( dom_html_button_element * b
 **Call shape [`dom_html_button_element_get_disabled`](../document.lm2#L27962):**
 
 ```lm2
-document\dom\libdom\dom_html_button_element_get_disabled(input_button input_disabled)
+document.dom\libdom\dom_html_button_element_get_disabled(input_button input_disabled)
 ```
 
 **C implementation:** [html_button_element.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=en#line-99)
@@ -6155,7 +6155,7 @@ dom_exception dom_html_button_element_get_form ( dom_html_button_element * butto
 **Call shape [`dom_html_button_element_get_form`](../document.lm2#L27974):**
 
 ```lm2
-document\dom\libdom\dom_html_button_element_get_form(input_button input_form)
+document.dom\libdom\dom_html_button_element_get_form(input_button input_form)
 ```
 
 **C implementation:** [html_button_element.c:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=en#line-243)
@@ -6186,7 +6186,7 @@ dom_exception dom_html_button_element_get_name ( dom_html_button_element * butto
 **Call shape [`dom_html_button_element_get_name`](../document.lm2#L27997):**
 
 ```lm2
-document\dom\libdom\dom_html_button_element_get_name(input_button input_name)
+document.dom\libdom\dom_html_button_element_get_name(input_button input_name)
 ```
 
 **Macro-generated implementation:** [html_button_element.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=en#line-225) · [macro body: html_button_element.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=en#line-187)
@@ -6217,7 +6217,7 @@ dom_exception dom_html_button_element_get_tab_index ( dom_html_button_element * 
 **Call shape [`dom_html_button_element_get_tab_index`](../document.lm2#L27948):**
 
 ```lm2
-document\dom\libdom\dom_html_button_element_get_tab_index(input_button input_tab_index)
+document.dom\libdom\dom_html_button_element_get_tab_index(input_button input_tab_index)
 ```
 
 **C implementation:** [html_button_element.c:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=en#line-229)
@@ -6248,7 +6248,7 @@ dom_exception dom_html_button_element_get_type ( dom_html_button_element * butto
 **Call shape [`dom_html_button_element_get_type`](../document.lm2#L28008):**
 
 ```lm2
-document\dom\libdom\dom_html_button_element_get_type(input_button input_type)
+document.dom\libdom\dom_html_button_element_get_type(input_button input_type)
 ```
 
 **Macro-generated implementation:** [html_button_element.c:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=en#line-226) · [macro body: html_button_element.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=en#line-187)
@@ -6279,7 +6279,7 @@ dom_exception dom_html_button_element_get_value ( dom_html_button_element * butt
 **Call shape [`dom_html_button_element_get_value`](../document.lm2#L28019):**
 
 ```lm2
-document\dom\libdom\dom_html_button_element_get_value(input_button input_value)
+document.dom\libdom\dom_html_button_element_get_value(input_button input_value)
 ```
 
 **Macro-generated implementation:** [html_button_element.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=en#line-227) · [macro body: html_button_element.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=en#line-187)
@@ -6310,7 +6310,7 @@ dom_exception dom_html_button_element_set_access_key ( dom_html_button_element *
 **Call shape [`dom_html_button_element_set_access_key`](../document.lm2#L27914):**
 
 ```lm2
-document\dom\libdom\dom_html_button_element_set_access_key(input_button input_access_key)
+document.dom\libdom\dom_html_button_element_set_access_key(input_button input_access_key)
 ```
 
 **Macro-generated implementation:** [html_button_element.c:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=en#line-224) · [macro body: html_button_element.c:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=en#line-204)
@@ -6343,7 +6343,7 @@ dom_exception dom_html_button_element_set_disabled ( dom_html_button_element * b
 **Call shape [`dom_html_button_element_set_disabled`](../document.lm2#L27902):**
 
 ```lm2
-document\dom\libdom\dom_html_button_element_set_disabled(input_button input_disabled)
+document.dom\libdom\dom_html_button_element_set_disabled(input_button input_disabled)
 ```
 
 **C implementation:** [html_button_element.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=en#line-113)
@@ -6374,7 +6374,7 @@ dom_exception dom_html_button_element_set_name ( dom_html_button_element * butto
 **Call shape [`dom_html_button_element_set_name`](../document.lm2#L27925):**
 
 ```lm2
-document\dom\libdom\dom_html_button_element_set_name(input_button input_name)
+document.dom\libdom\dom_html_button_element_set_name(input_button input_name)
 ```
 
 **Macro-generated implementation:** [html_button_element.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=en#line-225) · [macro body: html_button_element.c:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=en#line-204)
@@ -6405,7 +6405,7 @@ dom_exception dom_html_button_element_set_tab_index ( dom_html_button_element * 
 **Call shape [`dom_html_button_element_set_tab_index`](../document.lm2#L28031):**
 
 ```lm2
-document\dom\libdom\dom_html_button_element_set_tab_index(input_button input_tab_index)
+document.dom\libdom\dom_html_button_element_set_tab_index(input_button input_tab_index)
 ```
 
 **C implementation:** [html_button_element.c:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=en#line-236)
@@ -6436,7 +6436,7 @@ dom_exception dom_html_button_element_set_value ( dom_html_button_element * butt
 **Call shape [`dom_html_button_element_set_value`](../document.lm2#L27936):**
 
 ```lm2
-document\dom\libdom\dom_html_button_element_set_value(input_button input_value)
+document.dom\libdom\dom_html_button_element_set_value(input_button input_value)
 ```
 
 **Macro-generated implementation:** [html_button_element.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=en#line-227) · [macro body: html_button_element.c:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=en#line-204)
@@ -6467,7 +6467,7 @@ dom_exception dom_html_canvas_element_get_height ( dom_html_canvas_element * obj
 **Call shape [`dom_html_canvas_element_get_height`](../document.lm2#L28066):**
 
 ```lm2
-document\dom\libdom\dom_html_canvas_element_get_height(input_object input_height)
+document.dom\libdom\dom_html_canvas_element_get_height(input_object input_height)
 ```
 
 **C implementation:** [html_canvas_element.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_canvas_element.c&lang=en#line-184)
@@ -6500,7 +6500,7 @@ dom_exception dom_html_canvas_element_get_width ( dom_html_canvas_element * obje
 **Call shape [`dom_html_canvas_element_get_width`](../document.lm2#L28078):**
 
 ```lm2
-document\dom\libdom\dom_html_canvas_element_get_width(input_object input_width)
+document.dom\libdom\dom_html_canvas_element_get_width(input_object input_width)
 ```
 
 **C implementation:** [html_canvas_element.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_canvas_element.c&lang=en#line-152)
@@ -6531,7 +6531,7 @@ dom_exception dom_html_canvas_element_set_height ( dom_html_canvas_element * obj
 **Call shape [`dom_html_canvas_element_set_height`](../document.lm2#L28043):**
 
 ```lm2
-document\dom\libdom\dom_html_canvas_element_set_height(input_object input_height)
+document.dom\libdom\dom_html_canvas_element_set_height(input_object input_height)
 ```
 
 **C implementation:** [html_canvas_element.c:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_canvas_element.c&lang=en#line-206)
@@ -6562,7 +6562,7 @@ dom_exception dom_html_canvas_element_set_width ( dom_html_canvas_element * obje
 **Call shape [`dom_html_canvas_element_set_width`](../document.lm2#L28054):**
 
 ```lm2
-document\dom\libdom\dom_html_canvas_element_set_width(input_object input_width)
+document.dom\libdom\dom_html_canvas_element_set_width(input_object input_width)
 ```
 
 **C implementation:** [html_canvas_element.c:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_canvas_element.c&lang=en#line-174)
@@ -6595,7 +6595,7 @@ dom_exception dom_html_collection_get_length ( dom_html_collection * col , uint3
 **Call shape [`dom_html_collection_get_length`](../document.lm2#L28108):**
 
 ```lm2
-document\dom\libdom\dom_html_collection_get_length(input_col input_len)
+document.dom\libdom\dom_html_collection_get_length(input_col input_len)
 ```
 
 **C implementation:** [html_collection.c:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_collection.c&lang=en#line-116)
@@ -6629,7 +6629,7 @@ dom_exception dom_html_collection_item ( dom_html_collection * col , uint32_t in
 **Call shape [`dom_html_collection_item`](../document.lm2#L28124):**
 
 ```lm2
-document\dom\libdom\dom_html_collection_item(input_col input_index input_node)
+document.dom\libdom\dom_html_collection_item(input_col input_index input_node)
 ```
 
 **C implementation:** [html_collection.c:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_collection.c&lang=en#line-160)
@@ -6663,7 +6663,7 @@ dom_exception dom_html_collection_named_item ( dom_html_collection * col , dom_s
 **Call shape [`dom_html_collection_named_item`](../document.lm2#L28094):**
 
 ```lm2
-document\dom\libdom\dom_html_collection_named_item(input_col input_name input_node)
+document.dom\libdom\dom_html_collection_named_item(input_col input_name input_node)
 ```
 
 **C implementation:** [html_collection.c:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_collection.c&lang=en#line-212)
@@ -6693,7 +6693,7 @@ void dom_html_collection_ref ( dom_html_collection * col )
 **Call shape [`dom_html_collection_ref`](../document.lm2#L35692):**
 
 ```lm2
-document\dom\libdom\dom_html_collection_ref(input_col)
+document.dom\libdom\dom_html_collection_ref(input_col)
 ```
 
 **C implementation:** [html_collection.c:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_collection.c&lang=en#line-292)
@@ -6723,7 +6723,7 @@ void dom_html_collection_unref ( dom_html_collection * col )
 **Call shape [`dom_html_collection_unref`](../document.lm2#L35698):**
 
 ```lm2
-document\dom\libdom\dom_html_collection_unref(input_col)
+document.dom\libdom\dom_html_collection_unref(input_col)
 ```
 
 **C implementation:** [html_collection.c:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_collection.c&lang=en#line-305)
@@ -6756,7 +6756,7 @@ dom_exception dom_html_directory_element_get_compact ( dom_html_directory_elemen
 **Call shape [`dom_html_directory_element_get_compact`](../document.lm2#L28152):**
 
 ```lm2
-document\dom\libdom\dom_html_directory_element_get_compact(input_ele input_compact)
+document.dom\libdom\dom_html_directory_element_get_compact(input_ele input_compact)
 ```
 
 **C implementation:** [html_directory_element.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_directory_element.c&lang=en#line-94)
@@ -6789,7 +6789,7 @@ dom_exception dom_html_directory_element_set_compact ( dom_html_directory_elemen
 **Call shape [`dom_html_directory_element_set_compact`](../document.lm2#L28138):**
 
 ```lm2
-document\dom\libdom\dom_html_directory_element_set_compact(input_ele input_compact)
+document.dom\libdom\dom_html_directory_element_set_compact(input_ele input_compact)
 ```
 
 **C implementation:** [html_directory_element.c:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_directory_element.c&lang=en#line-108)
@@ -6820,7 +6820,7 @@ dom_exception dom_html_div_element_get_align ( dom_html_div_element * element , 
 **Call shape [`dom_html_div_element_get_align`](../document.lm2#L28176):**
 
 ```lm2
-document\dom\libdom\dom_html_div_element_get_align(input_element input_align)
+document.dom\libdom\dom_html_div_element_get_align(input_element input_align)
 ```
 
 **Macro-generated implementation:** [html_div_element.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_div_element.c&lang=en#line-187) · [macro body: html_div_element.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_div_element.c&lang=en#line-150)
@@ -6851,7 +6851,7 @@ dom_exception dom_html_div_element_set_align ( dom_html_div_element * element , 
 **Call shape [`dom_html_div_element_set_align`](../document.lm2#L28164):**
 
 ```lm2
-document\dom\libdom\dom_html_div_element_set_align(input_element input_align)
+document.dom\libdom\dom_html_div_element_set_align(input_element input_align)
 ```
 
 **Macro-generated implementation:** [html_div_element.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_div_element.c&lang=en#line-187) · [macro body: html_div_element.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_div_element.c&lang=en#line-167)
@@ -6884,7 +6884,7 @@ dom_exception dom_html_dlist_element_get_compact ( dom_html_dlist_element * ele 
 **Call shape [`dom_html_dlist_element_get_compact`](../document.lm2#L28204):**
 
 ```lm2
-document\dom\libdom\dom_html_dlist_element_get_compact(input_ele input_compact)
+document.dom\libdom\dom_html_dlist_element_get_compact(input_ele input_compact)
 ```
 
 **C implementation:** [html_dlist_element.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_dlist_element.c&lang=en#line-94)
@@ -6917,7 +6917,7 @@ dom_exception dom_html_dlist_element_set_compact ( dom_html_dlist_element * ele 
 **Call shape [`dom_html_dlist_element_set_compact`](../document.lm2#L28190):**
 
 ```lm2
-document\dom\libdom\dom_html_dlist_element_set_compact(input_ele input_compact)
+document.dom\libdom\dom_html_dlist_element_set_compact(input_ele input_compact)
 ```
 
 **C implementation:** [html_dlist_element.c:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_dlist_element.c&lang=en#line-108)
@@ -6947,7 +6947,7 @@ static inline dom_exception dom_html_document_close ( dom_html_document * doc )
 **Call shape [`dom_html_document_close`](../document.lm2#L35708):**
 
 ```lm2
-document\dom\libdom\dom_html_document_close(input_doc)
+document.dom\libdom\dom_html_document_close(input_doc)
 ```
 
 **Implementation in header:** [html_document.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=en#line-207) · [LMX adapter: document.lm2:35703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35703)
@@ -6978,7 +6978,7 @@ static inline dom_exception dom_html_document_get_anchors ( dom_html_document * 
 **Call shape [`dom_html_document_get_anchors`](../document.lm2#L28326):**
 
 ```lm2
-document\dom\libdom\dom_html_document_get_anchors(input_doc input_col)
+document.dom\libdom\dom_html_document_get_anchors(input_doc input_col)
 ```
 
 **Implementation in header:** [html_document.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=en#line-170) · [LMX adapter: document.lm2:28319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28319)
@@ -7009,7 +7009,7 @@ static inline dom_exception dom_html_document_get_applets ( dom_html_document * 
 **Call shape [`dom_html_document_get_applets`](../document.lm2#L28332):**
 
 ```lm2
-document\dom\libdom\dom_html_document_get_applets(input_doc input_col)
+document.dom\libdom\dom_html_document_get_applets(input_doc input_col)
 ```
 
 **Implementation in header:** [html_document.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=en#line-140) · [LMX adapter: document.lm2:28319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28319)
@@ -7040,7 +7040,7 @@ static inline dom_exception dom_html_document_get_body ( dom_html_document * doc
 **Call shape [`dom_html_document_get_body`](../document.lm2#L28362):**
 
 ```lm2
-document\dom\libdom\dom_html_document_get_body(input_doc input_body)
+document.dom\libdom\dom_html_document_get_body(input_doc input_body)
 ```
 
 **Implementation in header:** [html_document.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=en#line-110) · [LMX adapter: document.lm2:28355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28355)
@@ -7071,7 +7071,7 @@ static inline dom_exception dom_html_document_get_cookie ( dom_html_document * d
 **Call shape [`dom_html_document_get_cookie`](../document.lm2#L28270):**
 
 ```lm2
-document\dom\libdom\dom_html_document_get_cookie(input_doc input_cookie)
+document.dom\libdom\dom_html_document_get_cookie(input_doc input_cookie)
 ```
 
 **Implementation in header:** [html_document.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=en#line-180) · [LMX adapter: document.lm2:28263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28263)
@@ -7102,7 +7102,7 @@ static inline dom_exception dom_html_document_get_domain ( dom_html_document * d
 **Call shape [`dom_html_document_get_domain`](../document.lm2#L28281):**
 
 ```lm2
-document\dom\libdom\dom_html_document_get_domain(input_doc input_domain)
+document.dom\libdom\dom_html_document_get_domain(input_doc input_domain)
 ```
 
 **Implementation in header:** [html_document.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=en#line-92) · [LMX adapter: document.lm2:28274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28274)
@@ -7134,7 +7134,7 @@ static inline dom_exception dom_html_document_get_elements_by_name ( dom_html_do
 **Call shape [`dom_html_document_get_elements_by_name`](../document.lm2#L28258):**
 
 ```lm2
-document\dom\libdom\dom_html_document_get_elements_by_name(input_doc input_name input_list)
+document.dom\libdom\dom_html_document_get_elements_by_name(input_doc input_name input_list)
 ```
 
 **Implementation in header:** [html_document.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=en#line-234) · [LMX adapter: document.lm2:28249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28249)
@@ -7165,7 +7165,7 @@ static inline dom_exception dom_html_document_get_forms ( dom_html_document * do
 **Call shape [`dom_html_document_get_forms`](../document.lm2#L28338):**
 
 ```lm2
-document\dom\libdom\dom_html_document_get_forms(input_doc input_col)
+document.dom\libdom\dom_html_document_get_forms(input_doc input_col)
 ```
 
 **Implementation in header:** [html_document.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=en#line-160) · [LMX adapter: document.lm2:28319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28319)
@@ -7196,7 +7196,7 @@ static inline dom_exception dom_html_document_get_images ( dom_html_document * d
 **Call shape [`dom_html_document_get_images`](../document.lm2#L28344):**
 
 ```lm2
-document\dom\libdom\dom_html_document_get_images(input_doc input_col)
+document.dom\libdom\dom_html_document_get_images(input_doc input_col)
 ```
 
 **Implementation in header:** [html_document.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=en#line-130) · [LMX adapter: document.lm2:28319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28319)
@@ -7227,7 +7227,7 @@ static inline dom_exception dom_html_document_get_links ( dom_html_document * do
 **Call shape [`dom_html_document_get_links`](../document.lm2#L28350):**
 
 ```lm2
-document\dom\libdom\dom_html_document_get_links(input_doc input_col)
+document.dom\libdom\dom_html_document_get_links(input_doc input_col)
 ```
 
 **Implementation in header:** [html_document.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=en#line-150) · [LMX adapter: document.lm2:28319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28319)
@@ -7258,7 +7258,7 @@ static inline dom_exception dom_html_document_get_referrer ( dom_html_document *
 **Call shape [`dom_html_document_get_referrer`](../document.lm2#L28292):**
 
 ```lm2
-document\dom\libdom\dom_html_document_get_referrer(input_doc input_referrer)
+document.dom\libdom\dom_html_document_get_referrer(input_doc input_referrer)
 ```
 
 **Implementation in header:** [html_document.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=en#line-83) · [LMX adapter: document.lm2:28285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28285)
@@ -7289,7 +7289,7 @@ static inline dom_exception dom_html_document_get_title ( dom_html_document * do
 **Call shape [`dom_html_document_get_title`](../document.lm2#L28303):**
 
 ```lm2
-document\dom\libdom\dom_html_document_get_title(input_doc input_title)
+document.dom\libdom\dom_html_document_get_title(input_doc input_title)
 ```
 
 **Implementation in header:** [html_document.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=en#line-65) · [LMX adapter: document.lm2:28296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28296)
@@ -7320,7 +7320,7 @@ static inline dom_exception dom_html_document_get_url ( dom_html_document * doc 
 **Call shape [`dom_html_document_get_url`](../document.lm2#L28314):**
 
 ```lm2
-document\dom\libdom\dom_html_document_get_url(input_doc input_url)
+document.dom\libdom\dom_html_document_get_url(input_doc input_url)
 ```
 
 **Implementation in header:** [html_document.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=en#line-101) · [LMX adapter: document.lm2:28307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28307)
@@ -7350,7 +7350,7 @@ static inline dom_exception dom_html_document_open ( dom_html_document * doc )
 **Call shape [`dom_html_document_open`](../document.lm2#L35713):**
 
 ```lm2
-document\dom\libdom\dom_html_document_open(input_doc)
+document.dom\libdom\dom_html_document_open(input_doc)
 ```
 
 **Implementation in header:** [html_document.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=en#line-199) · [LMX adapter: document.lm2:35703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35703)
@@ -7381,7 +7381,7 @@ static inline dom_exception dom_html_document_set_body ( dom_html_document * doc
 **Call shape [`dom_html_document_set_body`](../document.lm2#L28374):**
 
 ```lm2
-document\dom\libdom\dom_html_document_set_body(input_doc input_body)
+document.dom\libdom\dom_html_document_set_body(input_doc input_body)
 ```
 
 **Implementation in header:** [html_document.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=en#line-120) · [LMX adapter: document.lm2:28367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28367)
@@ -7412,7 +7412,7 @@ static inline dom_exception dom_html_document_set_cookie ( dom_html_document * d
 **Call shape [`dom_html_document_set_cookie`](../document.lm2#L28216):**
 
 ```lm2
-document\dom\libdom\dom_html_document_set_cookie(input_doc input_cookie)
+document.dom\libdom\dom_html_document_set_cookie(input_doc input_cookie)
 ```
 
 **Implementation in header:** [html_document.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=en#line-189) · [LMX adapter: document.lm2:28209](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28209)
@@ -7443,7 +7443,7 @@ static inline dom_exception dom_html_document_set_title ( dom_html_document * do
 **Call shape [`dom_html_document_set_title`](../document.lm2#L28244):**
 
 ```lm2
-document\dom\libdom\dom_html_document_set_title(input_doc input_title)
+document.dom\libdom\dom_html_document_set_title(input_doc input_title)
 ```
 
 **Implementation in header:** [html_document.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=en#line-74) · [LMX adapter: document.lm2:28237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28237)
@@ -7474,7 +7474,7 @@ static inline dom_exception dom_html_document_write ( dom_html_document * doc , 
 **Call shape [`dom_html_document_write`](../document.lm2#L28227):**
 
 ```lm2
-document\dom\libdom\dom_html_document_write(input_doc input_text)
+document.dom\libdom\dom_html_document_write(input_doc input_text)
 ```
 
 **Implementation in header:** [html_document.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=en#line-216) · [LMX adapter: document.lm2:28220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28220)
@@ -7505,7 +7505,7 @@ static inline dom_exception dom_html_document_writeln ( dom_html_document * doc 
 **Call shape [`dom_html_document_writeln`](../document.lm2#L28233):**
 
 ```lm2
-document\dom\libdom\dom_html_document_writeln(input_doc input_text)
+document.dom\libdom\dom_html_document_writeln(input_doc input_text)
 ```
 
 **Implementation in header:** [html_document.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=en#line-225) · [LMX adapter: document.lm2:28220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28220)
@@ -7536,7 +7536,7 @@ static inline dom_exception dom_html_element_get_class_name ( struct dom_html_el
 **Call shape [`dom_html_element_get_class_name`](../document.lm2#L34862):**
 
 ```lm2
-document\dom\libdom\dom_html_element_get_class_name(input_element input_class_name)
+document.dom\libdom\dom_html_element_get_class_name(input_element input_class_name)
 ```
 
 **Implementation in header:** [html_element.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=en#line-129) · [LMX adapter: document.lm2:34854](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34854)
@@ -7567,7 +7567,7 @@ static inline dom_exception dom_html_element_get_dir ( struct dom_html_element *
 **Call shape [`dom_html_element_get_dir`](../document.lm2#L34874):**
 
 ```lm2
-document\dom\libdom\dom_html_element_get_dir(input_element input_dir)
+document.dom\libdom\dom_html_element_get_dir(input_element input_dir)
 ```
 
 **Implementation in header:** [html_element.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=en#line-111) · [LMX adapter: document.lm2:34866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34866)
@@ -7598,7 +7598,7 @@ static inline dom_exception dom_html_element_get_id ( struct dom_html_element * 
 **Call shape [`dom_html_element_get_id`](../document.lm2#L34886):**
 
 ```lm2
-document\dom\libdom\dom_html_element_get_id(input_element input_id)
+document.dom\libdom\dom_html_element_get_id(input_element input_id)
 ```
 
 **Implementation in header:** [html_element.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=en#line-57) · [LMX adapter: document.lm2:34878](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34878)
@@ -7629,7 +7629,7 @@ static inline dom_exception dom_html_element_get_lang ( struct dom_html_element 
 **Call shape [`dom_html_element_get_lang`](../document.lm2#L34898):**
 
 ```lm2
-document\dom\libdom\dom_html_element_get_lang(input_element input_lang)
+document.dom\libdom\dom_html_element_get_lang(input_element input_lang)
 ```
 
 **Implementation in header:** [html_element.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=en#line-93) · [LMX adapter: document.lm2:34890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34890)
@@ -7660,7 +7660,7 @@ static inline dom_exception dom_html_element_get_tag_type ( const struct dom_htm
 **Call shape [`dom_html_element_get_tag_type`](../document.lm2#L26658):**
 
 ```lm2
-document\dom\libdom\dom_html_element_get_tag_type(input_element input_type)
+document.dom\libdom\dom_html_element_get_tag_type(input_element input_type)
 ```
 
 **Implementation in header:** [html_element.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=en#line-149) · [LMX adapter: document.lm2:26650](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26650)
@@ -7691,7 +7691,7 @@ static inline dom_exception dom_html_element_get_title ( struct dom_html_element
 **Call shape [`dom_html_element_get_title`](../document.lm2#L34910):**
 
 ```lm2
-document\dom\libdom\dom_html_element_get_title(input_element input_title)
+document.dom\libdom\dom_html_element_get_title(input_element input_title)
 ```
 
 **Implementation in header:** [html_element.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=en#line-75) · [LMX adapter: document.lm2:34902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34902)
@@ -7722,7 +7722,7 @@ static inline dom_exception dom_html_element_set_class_name ( struct dom_html_el
 **Call shape [`dom_html_element_set_class_name`](../document.lm2#L34801):**
 
 ```lm2
-document\dom\libdom\dom_html_element_set_class_name(input_element input_class_name)
+document.dom\libdom\dom_html_element_set_class_name(input_element input_class_name)
 ```
 
 **Implementation in header:** [html_element.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=en#line-139) · [LMX adapter: document.lm2:34793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34793)
@@ -7753,7 +7753,7 @@ static inline dom_exception dom_html_element_set_dir ( struct dom_html_element *
 **Call shape [`dom_html_element_set_dir`](../document.lm2#L34813):**
 
 ```lm2
-document\dom\libdom\dom_html_element_set_dir(input_element input_dir)
+document.dom\libdom\dom_html_element_set_dir(input_element input_dir)
 ```
 
 **Implementation in header:** [html_element.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=en#line-120) · [LMX adapter: document.lm2:34805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34805)
@@ -7784,7 +7784,7 @@ static inline dom_exception dom_html_element_set_id ( struct dom_html_element * 
 **Call shape [`dom_html_element_set_id`](../document.lm2#L34825):**
 
 ```lm2
-document\dom\libdom\dom_html_element_set_id(input_element input_id)
+document.dom\libdom\dom_html_element_set_id(input_element input_id)
 ```
 
 **Implementation in header:** [html_element.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=en#line-66) · [LMX adapter: document.lm2:34817](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34817)
@@ -7815,7 +7815,7 @@ static inline dom_exception dom_html_element_set_lang ( struct dom_html_element 
 **Call shape [`dom_html_element_set_lang`](../document.lm2#L34837):**
 
 ```lm2
-document\dom\libdom\dom_html_element_set_lang(input_element input_lang)
+document.dom\libdom\dom_html_element_set_lang(input_element input_lang)
 ```
 
 **Implementation in header:** [html_element.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=en#line-102) · [LMX adapter: document.lm2:34829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34829)
@@ -7846,7 +7846,7 @@ static inline dom_exception dom_html_element_set_title ( struct dom_html_element
 **Call shape [`dom_html_element_set_title`](../document.lm2#L34849):**
 
 ```lm2
-document\dom\libdom\dom_html_element_set_title(input_element input_title)
+document.dom\libdom\dom_html_element_set_title(input_element input_title)
 ```
 
 **Implementation in header:** [html_element.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=en#line-84) · [LMX adapter: document.lm2:34841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34841)
@@ -7879,7 +7879,7 @@ dom_exception dom_html_field_set_element_get_form ( dom_html_field_set_element *
 **Call shape [`dom_html_field_set_element_get_form`](../document.lm2#L28388):**
 
 ```lm2
-document\dom\libdom\dom_html_field_set_element_get_form(input_ele input_form)
+document.dom\libdom\dom_html_field_set_element_get_form(input_ele input_form)
 ```
 
 **C implementation:** [html_fieldset_element.c:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_fieldset_element.c&lang=en#line-155)
@@ -7910,7 +7910,7 @@ dom_exception dom_html_font_element_get_color ( dom_html_font_element * ele , do
 **Call shape [`dom_html_font_element_get_color`](../document.lm2#L28434):**
 
 ```lm2
-document\dom\libdom\dom_html_font_element_get_color(input_ele input_color)
+document.dom\libdom\dom_html_font_element_get_color(input_ele input_color)
 ```
 
 **Macro-generated implementation:** [html_font_element.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_font_element.c&lang=en#line-188) · [macro body: html_font_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_font_element.c&lang=en#line-151)
@@ -7941,7 +7941,7 @@ dom_exception dom_html_font_element_get_face ( dom_html_font_element * ele , dom
 **Call shape [`dom_html_font_element_get_face`](../document.lm2#L28445):**
 
 ```lm2
-document\dom\libdom\dom_html_font_element_get_face(input_ele input_face)
+document.dom\libdom\dom_html_font_element_get_face(input_ele input_face)
 ```
 
 **Macro-generated implementation:** [html_font_element.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_font_element.c&lang=en#line-189) · [macro body: html_font_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_font_element.c&lang=en#line-151)
@@ -7972,7 +7972,7 @@ dom_exception dom_html_font_element_get_size ( dom_html_font_element * ele , dom
 **Call shape [`dom_html_font_element_get_size`](../document.lm2#L28456):**
 
 ```lm2
-document\dom\libdom\dom_html_font_element_get_size(input_ele input_size)
+document.dom\libdom\dom_html_font_element_get_size(input_ele input_size)
 ```
 
 **Macro-generated implementation:** [html_font_element.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_font_element.c&lang=en#line-190) · [macro body: html_font_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_font_element.c&lang=en#line-151)
@@ -8003,7 +8003,7 @@ dom_exception dom_html_font_element_set_color ( dom_html_font_element * ele , do
 **Call shape [`dom_html_font_element_set_color`](../document.lm2#L28400):**
 
 ```lm2
-document\dom\libdom\dom_html_font_element_set_color(input_ele input_color)
+document.dom\libdom\dom_html_font_element_set_color(input_ele input_color)
 ```
 
 **Macro-generated implementation:** [html_font_element.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_font_element.c&lang=en#line-188) · [macro body: html_font_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_font_element.c&lang=en#line-168)
@@ -8034,7 +8034,7 @@ dom_exception dom_html_font_element_set_face ( dom_html_font_element * ele , dom
 **Call shape [`dom_html_font_element_set_face`](../document.lm2#L28411):**
 
 ```lm2
-document\dom\libdom\dom_html_font_element_set_face(input_ele input_face)
+document.dom\libdom\dom_html_font_element_set_face(input_ele input_face)
 ```
 
 **Macro-generated implementation:** [html_font_element.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_font_element.c&lang=en#line-189) · [macro body: html_font_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_font_element.c&lang=en#line-168)
@@ -8065,7 +8065,7 @@ dom_exception dom_html_font_element_set_size ( dom_html_font_element * ele , dom
 **Call shape [`dom_html_font_element_set_size`](../document.lm2#L28422):**
 
 ```lm2
-document\dom\libdom\dom_html_font_element_set_size(input_ele input_size)
+document.dom\libdom\dom_html_font_element_set_size(input_ele input_size)
 ```
 
 **Macro-generated implementation:** [html_font_element.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_font_element.c&lang=en#line-190) · [macro body: html_font_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_font_element.c&lang=en#line-168)
@@ -8096,7 +8096,7 @@ dom_exception dom_html_form_element_get_accept_charset ( dom_html_form_element *
 **Call shape [`dom_html_form_element_get_accept_charset`](../document.lm2#L28524):**
 
 ```lm2
-document\dom\libdom\dom_html_form_element_get_accept_charset(input_ele input_accept_charset)
+document.dom\libdom\dom_html_form_element_get_accept_charset(input_ele input_accept_charset)
 ```
 
 **Macro-generated implementation:** [html_form_element.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=en#line-246) · [macro body: html_form_element.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=en#line-211)
@@ -8127,7 +8127,7 @@ dom_exception dom_html_form_element_get_action ( dom_html_form_element * ele , d
 **Call shape [`dom_html_form_element_get_action`](../document.lm2#L28535):**
 
 ```lm2
-document\dom\libdom\dom_html_form_element_get_action(input_ele input_action)
+document.dom\libdom\dom_html_form_element_get_action(input_ele input_action)
 ```
 
 **Macro-generated implementation:** [html_form_element.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=en#line-247) · [macro body: html_form_element.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=en#line-211)
@@ -8160,7 +8160,7 @@ dom_exception dom_html_form_element_get_elements ( dom_html_form_element * ele ,
 **Call shape [`dom_html_form_element_get_elements`](../document.lm2#L28582):**
 
 ```lm2
-document\dom\libdom\dom_html_form_element_get_elements(input_ele input_col)
+document.dom\libdom\dom_html_form_element_get_elements(input_ele input_col)
 ```
 
 **C implementation:** [html_form_element.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=en#line-169)
@@ -8191,7 +8191,7 @@ dom_exception dom_html_form_element_get_enctype ( dom_html_form_element * ele , 
 **Call shape [`dom_html_form_element_get_enctype`](../document.lm2#L28546):**
 
 ```lm2
-document\dom\libdom\dom_html_form_element_get_enctype(input_ele input_enctype)
+document.dom\libdom\dom_html_form_element_get_enctype(input_ele input_enctype)
 ```
 
 **Macro-generated implementation:** [html_form_element.c:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=en#line-248) · [macro body: html_form_element.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=en#line-211)
@@ -8224,7 +8224,7 @@ dom_exception dom_html_form_element_get_length ( dom_html_form_element * ele , u
 **Call shape [`dom_html_form_element_get_length`](../document.lm2#L28596):**
 
 ```lm2
-document\dom\libdom\dom_html_form_element_get_length(input_ele input_len)
+document.dom\libdom\dom_html_form_element_get_length(input_ele input_len)
 ```
 
 <a id="worked-capi_28592d1167b2e5cd"></a>
@@ -8233,7 +8233,7 @@ document\dom\libdom\dom_html_form_element_get_length(input_ele input_len)
 Call `dom_html_form_element_get_length` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :document\dom\libdom\dom_exception document\dom\libdom\dom_html_form_element_get_length(ele len)
+observed :document.dom\libdom\dom_exception document.dom\libdom\dom_html_form_element_get_length(ele len)
 matched :int (observed = expectedStatus)
 ```
 
@@ -8267,7 +8267,7 @@ dom_exception dom_html_form_element_get_method ( dom_html_form_element * ele , d
 **Call shape [`dom_html_form_element_get_method`](../document.lm2#L28557):**
 
 ```lm2
-document\dom\libdom\dom_html_form_element_get_method(input_ele input_method)
+document.dom\libdom\dom_html_form_element_get_method(input_ele input_method)
 ```
 
 **Macro-generated implementation:** [html_form_element.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=en#line-249) · [macro body: html_form_element.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=en#line-211)
@@ -8298,7 +8298,7 @@ dom_exception dom_html_form_element_get_target ( dom_html_form_element * ele , d
 **Call shape [`dom_html_form_element_get_target`](../document.lm2#L28568):**
 
 ```lm2
-document\dom\libdom\dom_html_form_element_get_target(input_ele input_target)
+document.dom\libdom\dom_html_form_element_get_target(input_ele input_target)
 ```
 
 **Macro-generated implementation:** [html_form_element.c:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=en#line-250) · [macro body: html_form_element.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=en#line-211)
@@ -8330,7 +8330,7 @@ dom_exception dom_html_form_element_reset ( dom_html_form_element * ele )
 **Call shape [`dom_html_form_element_reset`](../document.lm2#L35725):**
 
 ```lm2
-document\dom\libdom\dom_html_form_element_reset(input_ele)
+document.dom\libdom\dom_html_form_element_reset(input_ele)
 ```
 
 **C implementation:** [html_form_element.c:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=en#line-281)
@@ -8361,7 +8361,7 @@ dom_exception dom_html_form_element_set_accept_charset ( dom_html_form_element *
 **Call shape [`dom_html_form_element_set_accept_charset`](../document.lm2#L28468):**
 
 ```lm2
-document\dom\libdom\dom_html_form_element_set_accept_charset(input_ele input_accept_charset)
+document.dom\libdom\dom_html_form_element_set_accept_charset(input_ele input_accept_charset)
 ```
 
 **Macro-generated implementation:** [html_form_element.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=en#line-246) · [macro body: html_form_element.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=en#line-211)
@@ -8392,7 +8392,7 @@ dom_exception dom_html_form_element_set_action ( dom_html_form_element * ele , d
 **Call shape [`dom_html_form_element_set_action`](../document.lm2#L28479):**
 
 ```lm2
-document\dom\libdom\dom_html_form_element_set_action(input_ele input_action)
+document.dom\libdom\dom_html_form_element_set_action(input_ele input_action)
 ```
 
 **Macro-generated implementation:** [html_form_element.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=en#line-247) · [macro body: html_form_element.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=en#line-211)
@@ -8423,7 +8423,7 @@ dom_exception dom_html_form_element_set_enctype ( dom_html_form_element * ele , 
 **Call shape [`dom_html_form_element_set_enctype`](../document.lm2#L28490):**
 
 ```lm2
-document\dom\libdom\dom_html_form_element_set_enctype(input_ele input_enctype)
+document.dom\libdom\dom_html_form_element_set_enctype(input_ele input_enctype)
 ```
 
 **Macro-generated implementation:** [html_form_element.c:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=en#line-248) · [macro body: html_form_element.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=en#line-211)
@@ -8454,7 +8454,7 @@ dom_exception dom_html_form_element_set_method ( dom_html_form_element * ele , d
 **Call shape [`dom_html_form_element_set_method`](../document.lm2#L28501):**
 
 ```lm2
-document\dom\libdom\dom_html_form_element_set_method(input_ele input_method)
+document.dom\libdom\dom_html_form_element_set_method(input_ele input_method)
 ```
 
 **Macro-generated implementation:** [html_form_element.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=en#line-249) · [macro body: html_form_element.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=en#line-211)
@@ -8485,7 +8485,7 @@ dom_exception dom_html_form_element_set_target ( dom_html_form_element * ele , d
 **Call shape [`dom_html_form_element_set_target`](../document.lm2#L28512):**
 
 ```lm2
-document\dom\libdom\dom_html_form_element_set_target(input_ele input_target)
+document.dom\libdom\dom_html_form_element_set_target(input_ele input_target)
 ```
 
 **Macro-generated implementation:** [html_form_element.c:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=en#line-250) · [macro body: html_form_element.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=en#line-211)
@@ -8517,7 +8517,7 @@ dom_exception dom_html_form_element_submit ( dom_html_form_element * ele )
 **Call shape [`dom_html_form_element_submit`](../document.lm2#L35732):**
 
 ```lm2
-document\dom\libdom\dom_html_form_element_submit(input_ele)
+document.dom\libdom\dom_html_form_element_submit(input_ele)
 ```
 
 **C implementation:** [html_form_element.c:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=en#line-259)
@@ -8548,7 +8548,7 @@ dom_exception dom_html_frame_element_get_content_document ( dom_html_frame_eleme
 **Call shape [`dom_html_frame_element_get_content_document`](../document.lm2#L28715):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_element_get_content_document(input_ele input_content_document)
+document.dom\libdom\dom_html_frame_element_get_content_document(input_ele input_content_document)
 ```
 
 **C implementation:** [html_frame_element.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-223)
@@ -8579,7 +8579,7 @@ dom_exception dom_html_frame_element_get_frame_border ( dom_html_frame_element *
 **Call shape [`dom_html_frame_element_get_frame_border`](../document.lm2#L28738):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_element_get_frame_border(input_element input_frame_border)
+document.dom\libdom\dom_html_frame_element_get_frame_border(input_element input_frame_border)
 ```
 
 **Macro-generated implementation:** [html_frame_element.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-218) · [macro body: html_frame_element.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-178)
@@ -8610,7 +8610,7 @@ dom_exception dom_html_frame_element_get_long_desc ( dom_html_frame_element * el
 **Call shape [`dom_html_frame_element_get_long_desc`](../document.lm2#L28727):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_element_get_long_desc(input_ele input_long_desc)
+document.dom\libdom\dom_html_frame_element_get_long_desc(input_ele input_long_desc)
 ```
 
 **Macro-generated implementation:** [html_frame_element.c:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-215) · [macro body: html_frame_element.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-178)
@@ -8641,7 +8641,7 @@ dom_exception dom_html_frame_element_get_margin_height ( dom_html_frame_element 
 **Call shape [`dom_html_frame_element_get_margin_height`](../document.lm2#L28749):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_element_get_margin_height(input_element input_margin_height)
+document.dom\libdom\dom_html_frame_element_get_margin_height(input_element input_margin_height)
 ```
 
 **Macro-generated implementation:** [html_frame_element.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-220) · [macro body: html_frame_element.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-178)
@@ -8672,7 +8672,7 @@ dom_exception dom_html_frame_element_get_margin_width ( dom_html_frame_element *
 **Call shape [`dom_html_frame_element_get_margin_width`](../document.lm2#L28760):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_element_get_margin_width(input_element input_margin_width)
+document.dom\libdom\dom_html_frame_element_get_margin_width(input_element input_margin_width)
 ```
 
 **Macro-generated implementation:** [html_frame_element.c:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-219) · [macro body: html_frame_element.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-178)
@@ -8703,7 +8703,7 @@ dom_exception dom_html_frame_element_get_name ( dom_html_frame_element * element
 **Call shape [`dom_html_frame_element_get_name`](../document.lm2#L28771):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_element_get_name(input_element input_name)
+document.dom\libdom\dom_html_frame_element_get_name(input_element input_name)
 ```
 
 **Macro-generated implementation:** [html_frame_element.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-216) · [macro body: html_frame_element.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-178)
@@ -8736,7 +8736,7 @@ dom_exception dom_html_frame_element_get_no_resize ( dom_html_frame_element * el
 **Call shape [`dom_html_frame_element_get_no_resize`](../document.lm2#L28702):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_element_get_no_resize(input_ele input_no_resize)
+document.dom\libdom\dom_html_frame_element_get_no_resize(input_ele input_no_resize)
 ```
 
 **C implementation:** [html_frame_element.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-94)
@@ -8767,7 +8767,7 @@ dom_exception dom_html_frame_element_get_scrolling ( dom_html_frame_element * el
 **Call shape [`dom_html_frame_element_get_scrolling`](../document.lm2#L28782):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_element_get_scrolling(input_element input_scrolling)
+document.dom\libdom\dom_html_frame_element_get_scrolling(input_element input_scrolling)
 ```
 
 **Macro-generated implementation:** [html_frame_element.c:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-221) · [macro body: html_frame_element.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-178)
@@ -8798,7 +8798,7 @@ dom_exception dom_html_frame_element_get_src ( dom_html_frame_element * element 
 **Call shape [`dom_html_frame_element_get_src`](../document.lm2#L28793):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_element_get_src(input_element input_src)
+document.dom\libdom\dom_html_frame_element_get_src(input_element input_src)
 ```
 
 **Macro-generated implementation:** [html_frame_element.c:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-217) · [macro body: html_frame_element.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-178)
@@ -8829,7 +8829,7 @@ dom_exception dom_html_frame_element_set_frame_border ( dom_html_frame_element *
 **Call shape [`dom_html_frame_element_set_frame_border`](../document.lm2#L28633):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_element_set_frame_border(input_element input_frame_border)
+document.dom\libdom\dom_html_frame_element_set_frame_border(input_element input_frame_border)
 ```
 
 **Macro-generated implementation:** [html_frame_element.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-218) · [macro body: html_frame_element.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-195)
@@ -8860,7 +8860,7 @@ dom_exception dom_html_frame_element_set_long_desc ( dom_html_frame_element * el
 **Call shape [`dom_html_frame_element_set_long_desc`](../document.lm2#L28622):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_element_set_long_desc(input_ele input_long_desc)
+document.dom\libdom\dom_html_frame_element_set_long_desc(input_ele input_long_desc)
 ```
 
 **Macro-generated implementation:** [html_frame_element.c:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-215) · [macro body: html_frame_element.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-195)
@@ -8891,7 +8891,7 @@ dom_exception dom_html_frame_element_set_margin_height ( dom_html_frame_element 
 **Call shape [`dom_html_frame_element_set_margin_height`](../document.lm2#L28644):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_element_set_margin_height(input_element input_margin_height)
+document.dom\libdom\dom_html_frame_element_set_margin_height(input_element input_margin_height)
 ```
 
 **Macro-generated implementation:** [html_frame_element.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-220) · [macro body: html_frame_element.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-195)
@@ -8922,7 +8922,7 @@ dom_exception dom_html_frame_element_set_margin_width ( dom_html_frame_element *
 **Call shape [`dom_html_frame_element_set_margin_width`](../document.lm2#L28655):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_element_set_margin_width(input_element input_margin_width)
+document.dom\libdom\dom_html_frame_element_set_margin_width(input_element input_margin_width)
 ```
 
 **Macro-generated implementation:** [html_frame_element.c:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-219) · [macro body: html_frame_element.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-195)
@@ -8953,7 +8953,7 @@ dom_exception dom_html_frame_element_set_name ( dom_html_frame_element * element
 **Call shape [`dom_html_frame_element_set_name`](../document.lm2#L28666):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_element_set_name(input_element input_name)
+document.dom\libdom\dom_html_frame_element_set_name(input_element input_name)
 ```
 
 **Macro-generated implementation:** [html_frame_element.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-216) · [macro body: html_frame_element.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-195)
@@ -8986,7 +8986,7 @@ dom_exception dom_html_frame_element_set_no_resize ( dom_html_frame_element * el
 **Call shape [`dom_html_frame_element_set_no_resize`](../document.lm2#L28610):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_element_set_no_resize(input_ele input_no_resize)
+document.dom\libdom\dom_html_frame_element_set_no_resize(input_ele input_no_resize)
 ```
 
 <a id="worked-capi_7125bfbb82eca3ff"></a>
@@ -8995,7 +8995,7 @@ document\dom\libdom\dom_html_frame_element_set_no_resize(input_ele input_no_resi
 Call `dom_html_frame_element_set_no_resize` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :document\dom\libdom\dom_exception document\dom\libdom\dom_html_frame_element_set_no_resize(ele no_resize)
+observed :document.dom\libdom\dom_exception document.dom\libdom\dom_html_frame_element_set_no_resize(ele no_resize)
 matched :int (observed = expectedStatus)
 ```
 
@@ -9029,7 +9029,7 @@ dom_exception dom_html_frame_element_set_scrolling ( dom_html_frame_element * el
 **Call shape [`dom_html_frame_element_set_scrolling`](../document.lm2#L28677):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_element_set_scrolling(input_element input_scrolling)
+document.dom\libdom\dom_html_frame_element_set_scrolling(input_element input_scrolling)
 ```
 
 **Macro-generated implementation:** [html_frame_element.c:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-221) · [macro body: html_frame_element.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-195)
@@ -9060,7 +9060,7 @@ dom_exception dom_html_frame_element_set_src ( dom_html_frame_element * element 
 **Call shape [`dom_html_frame_element_set_src`](../document.lm2#L28688):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_element_set_src(input_element input_src)
+document.dom\libdom\dom_html_frame_element_set_src(input_element input_src)
 ```
 
 **Macro-generated implementation:** [html_frame_element.c:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-217) · [macro body: html_frame_element.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-195)
@@ -9091,7 +9091,7 @@ dom_exception dom_html_frame_set_element_get_cols ( dom_html_frame_set_element *
 **Call shape [`dom_html_frame_set_element_get_cols`](../document.lm2#L28831):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_set_element_get_cols(input_ele input_cols)
+document.dom\libdom\dom_html_frame_set_element_get_cols(input_ele input_cols)
 ```
 
 **Macro-generated implementation:** [html_frameset_element.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frameset_element.c&lang=en#line-188) · [macro body: html_frameset_element.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frameset_element.c&lang=en#line-150)
@@ -9122,7 +9122,7 @@ dom_exception dom_html_frame_set_element_get_rows ( dom_html_frame_set_element *
 **Call shape [`dom_html_frame_set_element_get_rows`](../document.lm2#L28843):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_set_element_get_rows(input_element input_rows)
+document.dom\libdom\dom_html_frame_set_element_get_rows(input_element input_rows)
 ```
 
 **Macro-generated implementation:** [html_frameset_element.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frameset_element.c&lang=en#line-187) · [macro body: html_frameset_element.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frameset_element.c&lang=en#line-150)
@@ -9153,7 +9153,7 @@ dom_exception dom_html_frame_set_element_set_cols ( dom_html_frame_set_element *
 **Call shape [`dom_html_frame_set_element_set_cols`](../document.lm2#L28806):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_set_element_set_cols(input_ele input_cols)
+document.dom\libdom\dom_html_frame_set_element_set_cols(input_ele input_cols)
 ```
 
 **Macro-generated implementation:** [html_frameset_element.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frameset_element.c&lang=en#line-188) · [macro body: html_frameset_element.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frameset_element.c&lang=en#line-167)
@@ -9184,7 +9184,7 @@ dom_exception dom_html_frame_set_element_set_rows ( dom_html_frame_set_element *
 **Call shape [`dom_html_frame_set_element_set_rows`](../document.lm2#L28818):**
 
 ```lm2
-document\dom\libdom\dom_html_frame_set_element_set_rows(input_element input_rows)
+document.dom\libdom\dom_html_frame_set_element_set_rows(input_element input_rows)
 ```
 
 **Macro-generated implementation:** [html_frameset_element.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frameset_element.c&lang=en#line-187) · [macro body: html_frameset_element.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frameset_element.c&lang=en#line-167)
@@ -9215,7 +9215,7 @@ dom_exception dom_html_head_element_get_profile ( struct dom_html_head_element *
 **Call shape [`dom_html_head_element_get_profile`](../document.lm2#L34934):**
 
 ```lm2
-document\dom\libdom\dom_html_head_element_get_profile(input_element input_profile)
+document.dom\libdom\dom_html_head_element_get_profile(input_element input_profile)
 ```
 
 **C implementation:** [html_head_element.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_head_element.c&lang=en#line-146)
@@ -9246,7 +9246,7 @@ dom_exception dom_html_head_element_set_profile ( struct dom_html_head_element *
 **Call shape [`dom_html_head_element_set_profile`](../document.lm2#L34922):**
 
 ```lm2
-document\dom\libdom\dom_html_head_element_set_profile(input_element input_profile)
+document.dom\libdom\dom_html_head_element_set_profile(input_element input_profile)
 ```
 
 **C implementation:** [html_head_element.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_head_element.c&lang=en#line-161)
@@ -9277,7 +9277,7 @@ dom_exception dom_html_heading_element_get_align ( dom_html_heading_element * el
 **Call shape [`dom_html_heading_element_get_align`](../document.lm2#L28867):**
 
 ```lm2
-document\dom\libdom\dom_html_heading_element_get_align(input_element input_align)
+document.dom\libdom\dom_html_heading_element_get_align(input_element input_align)
 ```
 
 **Macro-generated implementation:** [html_heading_element.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_heading_element.c&lang=en#line-187) · [macro body: html_heading_element.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_heading_element.c&lang=en#line-150)
@@ -9308,7 +9308,7 @@ dom_exception dom_html_heading_element_set_align ( dom_html_heading_element * el
 **Call shape [`dom_html_heading_element_set_align`](../document.lm2#L28855):**
 
 ```lm2
-document\dom\libdom\dom_html_heading_element_set_align(input_element input_align)
+document.dom\libdom\dom_html_heading_element_set_align(input_element input_align)
 ```
 
 **Macro-generated implementation:** [html_heading_element.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_heading_element.c&lang=en#line-187) · [macro body: html_heading_element.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_heading_element.c&lang=en#line-167)
@@ -9339,7 +9339,7 @@ dom_exception dom_html_hr_element_get_align ( dom_html_hr_element * element , do
 **Call shape [`dom_html_hr_element_get_align`](../document.lm2#L28952):**
 
 ```lm2
-document\dom\libdom\dom_html_hr_element_get_align(input_element input_align)
+document.dom\libdom\dom_html_hr_element_get_align(input_element input_align)
 ```
 
 **Macro-generated implementation:** [html_hr_element.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_hr_element.c&lang=en#line-216) · [macro body: html_hr_element.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_hr_element.c&lang=en#line-178)
@@ -9372,7 +9372,7 @@ dom_exception dom_html_hr_element_get_no_shade ( dom_html_hr_element * ele , boo
 **Call shape [`dom_html_hr_element_get_no_shade`](../document.lm2#L28929):**
 
 ```lm2
-document\dom\libdom\dom_html_hr_element_get_no_shade(input_ele input_no_shade)
+document.dom\libdom\dom_html_hr_element_get_no_shade(input_ele input_no_shade)
 ```
 
 **C implementation:** [html_hr_element.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_hr_element.c&lang=en#line-94)
@@ -9403,7 +9403,7 @@ dom_exception dom_html_hr_element_get_size ( dom_html_hr_element * element , dom
 **Call shape [`dom_html_hr_element_get_size`](../document.lm2#L28963):**
 
 ```lm2
-document\dom\libdom\dom_html_hr_element_get_size(input_element input_size)
+document.dom\libdom\dom_html_hr_element_get_size(input_element input_size)
 ```
 
 **Macro-generated implementation:** [html_hr_element.c:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_hr_element.c&lang=en#line-215) · [macro body: html_hr_element.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_hr_element.c&lang=en#line-178)
@@ -9434,7 +9434,7 @@ dom_exception dom_html_hr_element_get_width ( dom_html_hr_element * ele , dom_st
 **Call shape [`dom_html_hr_element_get_width`](../document.lm2#L28941):**
 
 ```lm2
-document\dom\libdom\dom_html_hr_element_get_width(input_ele input_width)
+document.dom\libdom\dom_html_hr_element_get_width(input_ele input_width)
 ```
 
 **Macro-generated implementation:** [html_hr_element.c:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_hr_element.c&lang=en#line-217) · [macro body: html_hr_element.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_hr_element.c&lang=en#line-178)
@@ -9465,7 +9465,7 @@ dom_exception dom_html_hr_element_set_align ( dom_html_hr_element * element , do
 **Call shape [`dom_html_hr_element_set_align`](../document.lm2#L28915):**
 
 ```lm2
-document\dom\libdom\dom_html_hr_element_set_align(input_element input_align)
+document.dom\libdom\dom_html_hr_element_set_align(input_element input_align)
 ```
 
 **Macro-generated implementation:** [html_hr_element.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_hr_element.c&lang=en#line-216) · [macro body: html_hr_element.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_hr_element.c&lang=en#line-195)
@@ -9498,7 +9498,7 @@ dom_exception dom_html_hr_element_set_no_shade ( dom_html_hr_element * ele , boo
 **Call shape [`dom_html_hr_element_set_no_shade`](../document.lm2#L28881):**
 
 ```lm2
-document\dom\libdom\dom_html_hr_element_set_no_shade(input_ele input_no_shade)
+document.dom\libdom\dom_html_hr_element_set_no_shade(input_ele input_no_shade)
 ```
 
 **C implementation:** [html_hr_element.c:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_hr_element.c&lang=en#line-108)
@@ -9529,7 +9529,7 @@ dom_exception dom_html_hr_element_set_size ( dom_html_hr_element * ele , dom_str
 **Call shape [`dom_html_hr_element_set_size`](../document.lm2#L28893):**
 
 ```lm2
-document\dom\libdom\dom_html_hr_element_set_size(input_ele input_size)
+document.dom\libdom\dom_html_hr_element_set_size(input_ele input_size)
 ```
 
 **Macro-generated implementation:** [html_hr_element.c:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_hr_element.c&lang=en#line-215) · [macro body: html_hr_element.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_hr_element.c&lang=en#line-195)
@@ -9560,7 +9560,7 @@ dom_exception dom_html_hr_element_set_width ( dom_html_hr_element * ele , dom_st
 **Call shape [`dom_html_hr_element_set_width`](../document.lm2#L28904):**
 
 ```lm2
-document\dom\libdom\dom_html_hr_element_set_width(input_ele input_width)
+document.dom\libdom\dom_html_hr_element_set_width(input_ele input_width)
 ```
 
 **Macro-generated implementation:** [html_hr_element.c:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_hr_element.c&lang=en#line-217) · [macro body: html_hr_element.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_hr_element.c&lang=en#line-195)
@@ -9591,7 +9591,7 @@ dom_exception dom_html_html_element_get_version ( struct dom_html_html_element *
 **Call shape [`dom_html_html_element_get_version`](../document.lm2#L34958):**
 
 ```lm2
-document\dom\libdom\dom_html_html_element_get_version(input_element input_version)
+document.dom\libdom\dom_html_html_element_get_version(input_element input_version)
 ```
 
 <a id="worked-capi_7b6dee0ec45cb7dc"></a>
@@ -9600,7 +9600,7 @@ document\dom\libdom\dom_html_html_element_get_version(input_element input_versio
 Call `dom_html_html_element_get_version` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :document\dom\libdom\dom_exception document\dom\libdom\dom_html_html_element_get_version(element version)
+observed :document.dom\libdom\dom_exception document.dom\libdom\dom_html_html_element_get_version(element version)
 matched :int (observed = expectedStatus)
 ```
 
@@ -9634,7 +9634,7 @@ dom_exception dom_html_html_element_set_version ( struct dom_html_html_element *
 **Call shape [`dom_html_html_element_set_version`](../document.lm2#L34946):**
 
 ```lm2
-document\dom\libdom\dom_html_html_element_set_version(input_element input_version)
+document.dom\libdom\dom_html_html_element_set_version(input_element input_version)
 ```
 
 **C implementation:** [html_html_element.c:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_html_element.c&lang=en#line-162)
@@ -9665,7 +9665,7 @@ dom_exception dom_html_iframe_element_get_align ( dom_html_iframe_element * elem
 **Call shape [`dom_html_iframe_element_get_align`](../document.lm2#L29111):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_get_align(input_element input_align)
+document.dom\libdom\dom_html_iframe_element_get_align(input_element input_align)
 ```
 
 **Macro-generated implementation:** [html_iframe_element.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-188) · [macro body: html_iframe_element.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-150)
@@ -9698,7 +9698,7 @@ dom_exception dom_html_iframe_element_get_content_document ( dom_html_iframe_ele
 **Call shape [`dom_html_iframe_element_get_content_document`](../document.lm2#L29088):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_get_content_document(input_ele input_content_document)
+document.dom\libdom\dom_html_iframe_element_get_content_document(input_ele input_content_document)
 ```
 
 **C implementation:** [html_iframe_element.c:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-206)
@@ -9729,7 +9729,7 @@ dom_exception dom_html_iframe_element_get_frame_border ( dom_html_iframe_element
 **Call shape [`dom_html_iframe_element_get_frame_border`](../document.lm2#L29122):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_get_frame_border(input_element input_frame_border)
+document.dom\libdom\dom_html_iframe_element_get_frame_border(input_element input_frame_border)
 ```
 
 **Macro-generated implementation:** [html_iframe_element.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-194) · [macro body: html_iframe_element.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-150)
@@ -9760,7 +9760,7 @@ dom_exception dom_html_iframe_element_get_height ( dom_html_iframe_element * ele
 **Call shape [`dom_html_iframe_element_get_height`](../document.lm2#L29133):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_get_height(input_element input_height)
+document.dom\libdom\dom_html_iframe_element_get_height(input_element input_height)
 ```
 
 **Macro-generated implementation:** [html_iframe_element.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-196) · [macro body: html_iframe_element.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-150)
@@ -9791,7 +9791,7 @@ dom_exception dom_html_iframe_element_get_long_desc ( dom_html_iframe_element * 
 **Call shape [`dom_html_iframe_element_get_long_desc`](../document.lm2#L29100):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_get_long_desc(input_ele input_long_desc)
+document.dom\libdom\dom_html_iframe_element_get_long_desc(input_ele input_long_desc)
 ```
 
 **Macro-generated implementation:** [html_iframe_element.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-187) · [macro body: html_iframe_element.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-150)
@@ -9822,7 +9822,7 @@ dom_exception dom_html_iframe_element_get_margin_height ( dom_html_iframe_elemen
 **Call shape [`dom_html_iframe_element_get_margin_height`](../document.lm2#L29144):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_get_margin_height(input_element input_margin_height)
+document.dom\libdom\dom_html_iframe_element_get_margin_height(input_element input_margin_height)
 ```
 
 **Macro-generated implementation:** [html_iframe_element.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-192) · [macro body: html_iframe_element.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-150)
@@ -9853,7 +9853,7 @@ dom_exception dom_html_iframe_element_get_margin_width ( dom_html_iframe_element
 **Call shape [`dom_html_iframe_element_get_margin_width`](../document.lm2#L29155):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_get_margin_width(input_element input_margin_width)
+document.dom\libdom\dom_html_iframe_element_get_margin_width(input_element input_margin_width)
 ```
 
 **Macro-generated implementation:** [html_iframe_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-191) · [macro body: html_iframe_element.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-150)
@@ -9884,7 +9884,7 @@ dom_exception dom_html_iframe_element_get_name ( dom_html_iframe_element * eleme
 **Call shape [`dom_html_iframe_element_get_name`](../document.lm2#L29166):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_get_name(input_element input_name)
+document.dom\libdom\dom_html_iframe_element_get_name(input_element input_name)
 ```
 
 **Macro-generated implementation:** [html_iframe_element.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-189) · [macro body: html_iframe_element.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-150)
@@ -9915,7 +9915,7 @@ dom_exception dom_html_iframe_element_get_scrolling ( dom_html_iframe_element * 
 **Call shape [`dom_html_iframe_element_get_scrolling`](../document.lm2#L29177):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_get_scrolling(input_element input_scrolling)
+document.dom\libdom\dom_html_iframe_element_get_scrolling(input_element input_scrolling)
 ```
 
 **Macro-generated implementation:** [html_iframe_element.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-193) · [macro body: html_iframe_element.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-150)
@@ -9946,7 +9946,7 @@ dom_exception dom_html_iframe_element_get_src ( dom_html_iframe_element * elemen
 **Call shape [`dom_html_iframe_element_get_src`](../document.lm2#L29188):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_get_src(input_element input_src)
+document.dom\libdom\dom_html_iframe_element_get_src(input_element input_src)
 ```
 
 **Macro-generated implementation:** [html_iframe_element.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-190) · [macro body: html_iframe_element.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-150)
@@ -9977,7 +9977,7 @@ dom_exception dom_html_iframe_element_get_width ( dom_html_iframe_element * elem
 **Call shape [`dom_html_iframe_element_get_width`](../document.lm2#L29199):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_get_width(input_element input_width)
+document.dom\libdom\dom_html_iframe_element_get_width(input_element input_width)
 ```
 
 **Macro-generated implementation:** [html_iframe_element.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-195) · [macro body: html_iframe_element.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-150)
@@ -10008,7 +10008,7 @@ dom_exception dom_html_iframe_element_set_align ( dom_html_iframe_element * elem
 **Call shape [`dom_html_iframe_element_set_align`](../document.lm2#L28986):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_set_align(input_element input_align)
+document.dom\libdom\dom_html_iframe_element_set_align(input_element input_align)
 ```
 
 **Macro-generated implementation:** [html_iframe_element.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-188) · [macro body: html_iframe_element.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-167)
@@ -10039,7 +10039,7 @@ dom_exception dom_html_iframe_element_set_frame_border ( dom_html_iframe_element
 **Call shape [`dom_html_iframe_element_set_frame_border`](../document.lm2#L28997):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_set_frame_border(input_element input_frame_border)
+document.dom\libdom\dom_html_iframe_element_set_frame_border(input_element input_frame_border)
 ```
 
 **Macro-generated implementation:** [html_iframe_element.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-194) · [macro body: html_iframe_element.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-167)
@@ -10070,7 +10070,7 @@ dom_exception dom_html_iframe_element_set_height ( dom_html_iframe_element * ele
 **Call shape [`dom_html_iframe_element_set_height`](../document.lm2#L29008):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_set_height(input_element input_height)
+document.dom\libdom\dom_html_iframe_element_set_height(input_element input_height)
 ```
 
 **Macro-generated implementation:** [html_iframe_element.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-196) · [macro body: html_iframe_element.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-167)
@@ -10101,7 +10101,7 @@ dom_exception dom_html_iframe_element_set_long_desc ( dom_html_iframe_element * 
 **Call shape [`dom_html_iframe_element_set_long_desc`](../document.lm2#L28975):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_set_long_desc(input_ele input_long_desc)
+document.dom\libdom\dom_html_iframe_element_set_long_desc(input_ele input_long_desc)
 ```
 
 **Macro-generated implementation:** [html_iframe_element.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-187) · [macro body: html_iframe_element.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-167)
@@ -10132,7 +10132,7 @@ dom_exception dom_html_iframe_element_set_margin_height ( dom_html_iframe_elemen
 **Call shape [`dom_html_iframe_element_set_margin_height`](../document.lm2#L29019):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_set_margin_height(input_element input_margin_height)
+document.dom\libdom\dom_html_iframe_element_set_margin_height(input_element input_margin_height)
 ```
 
 **Macro-generated implementation:** [html_iframe_element.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-192) · [macro body: html_iframe_element.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-167)
@@ -10163,7 +10163,7 @@ dom_exception dom_html_iframe_element_set_margin_width ( dom_html_iframe_element
 **Call shape [`dom_html_iframe_element_set_margin_width`](../document.lm2#L29030):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_set_margin_width(input_element input_margin_width)
+document.dom\libdom\dom_html_iframe_element_set_margin_width(input_element input_margin_width)
 ```
 
 **Macro-generated implementation:** [html_iframe_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-191) · [macro body: html_iframe_element.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-167)
@@ -10194,7 +10194,7 @@ dom_exception dom_html_iframe_element_set_name ( dom_html_iframe_element * eleme
 **Call shape [`dom_html_iframe_element_set_name`](../document.lm2#L29041):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_set_name(input_element input_name)
+document.dom\libdom\dom_html_iframe_element_set_name(input_element input_name)
 ```
 
 **Macro-generated implementation:** [html_iframe_element.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-189) · [macro body: html_iframe_element.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-167)
@@ -10225,7 +10225,7 @@ dom_exception dom_html_iframe_element_set_scrolling ( dom_html_iframe_element * 
 **Call shape [`dom_html_iframe_element_set_scrolling`](../document.lm2#L29052):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_set_scrolling(input_element input_scrolling)
+document.dom\libdom\dom_html_iframe_element_set_scrolling(input_element input_scrolling)
 ```
 
 **Macro-generated implementation:** [html_iframe_element.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-193) · [macro body: html_iframe_element.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-167)
@@ -10256,7 +10256,7 @@ dom_exception dom_html_iframe_element_set_src ( dom_html_iframe_element * elemen
 **Call shape [`dom_html_iframe_element_set_src`](../document.lm2#L29063):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_set_src(input_element input_src)
+document.dom\libdom\dom_html_iframe_element_set_src(input_element input_src)
 ```
 
 **Macro-generated implementation:** [html_iframe_element.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-190) · [macro body: html_iframe_element.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-167)
@@ -10287,7 +10287,7 @@ dom_exception dom_html_iframe_element_set_width ( dom_html_iframe_element * elem
 **Call shape [`dom_html_iframe_element_set_width`](../document.lm2#L29074):**
 
 ```lm2
-document\dom\libdom\dom_html_iframe_element_set_width(input_element input_width)
+document.dom\libdom\dom_html_iframe_element_set_width(input_element input_width)
 ```
 
 **Macro-generated implementation:** [html_iframe_element.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-195) · [macro body: html_iframe_element.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-167)
@@ -10318,7 +10318,7 @@ dom_exception dom_html_image_element_get_align ( dom_html_image_element * image 
 **Call shape [`dom_html_image_element_get_align`](../document.lm2#L29407):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_get_align(input_image input_align)
+document.dom\libdom\dom_html_image_element_get_align(input_image input_align)
 ```
 
 **Macro-generated implementation:** [html_image_element.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-189) · [macro body: html_image_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-151)
@@ -10349,7 +10349,7 @@ dom_exception dom_html_image_element_get_alt ( dom_html_image_element * image , 
 **Call shape [`dom_html_image_element_get_alt`](../document.lm2#L29418):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_get_alt(input_image input_alt)
+document.dom\libdom\dom_html_image_element_get_alt(input_image input_alt)
 ```
 
 **Macro-generated implementation:** [html_image_element.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-190) · [macro body: html_image_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-151)
@@ -10380,7 +10380,7 @@ dom_exception dom_html_image_element_get_border ( dom_html_image_element * image
 **Call shape [`dom_html_image_element_get_border`](../document.lm2#L29429):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_get_border(input_image input_border)
+document.dom\libdom\dom_html_image_element_get_border(input_image input_border)
 ```
 
 **Macro-generated implementation:** [html_image_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-191) · [macro body: html_image_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-151)
@@ -10411,7 +10411,7 @@ dom_exception dom_html_image_element_get_height ( dom_html_image_element * image
 **Call shape [`dom_html_image_element_get_height`](../document.lm2#L29348):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_get_height(input_image input_height)
+document.dom\libdom\dom_html_image_element_get_height(input_image input_height)
 ```
 
 **C implementation:** [html_image_element.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-196)
@@ -10442,7 +10442,7 @@ dom_exception dom_html_image_element_get_hspace ( dom_html_image_element * image
 **Call shape [`dom_html_image_element_get_hspace`](../document.lm2#L29359):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_get_hspace(input_image input_hspace)
+document.dom\libdom\dom_html_image_element_get_hspace(input_image input_hspace)
 ```
 
 **C implementation:** [html_image_element.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-210)
@@ -10475,7 +10475,7 @@ dom_exception dom_html_image_element_get_is_map ( dom_html_image_element * ele ,
 **Call shape [`dom_html_image_element_get_is_map`](../document.lm2#L29395):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_get_is_map(input_ele input_is_map)
+document.dom\libdom\dom_html_image_element_get_is_map(input_ele input_is_map)
 ```
 
 **C implementation:** [html_image_element.c:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-259)
@@ -10506,7 +10506,7 @@ dom_exception dom_html_image_element_get_long_desc ( dom_html_image_element * im
 **Call shape [`dom_html_image_element_get_long_desc`](../document.lm2#L29440):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_get_long_desc(input_image input_long_desc)
+document.dom\libdom\dom_html_image_element_get_long_desc(input_image input_long_desc)
 ```
 
 **Macro-generated implementation:** [html_image_element.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-192) · [macro body: html_image_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-151)
@@ -10537,7 +10537,7 @@ dom_exception dom_html_image_element_get_name ( dom_html_image_element * image ,
 **Call shape [`dom_html_image_element_get_name`](../document.lm2#L29451):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_get_name(input_image input_name)
+document.dom\libdom\dom_html_image_element_get_name(input_image input_name)
 ```
 
 **Macro-generated implementation:** [html_image_element.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-188) · [macro body: html_image_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-151)
@@ -10568,7 +10568,7 @@ dom_exception dom_html_image_element_get_src ( dom_html_image_element * image , 
 **Call shape [`dom_html_image_element_get_src`](../document.lm2#L29462):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_get_src(input_image input_src)
+document.dom\libdom\dom_html_image_element_get_src(input_image input_src)
 ```
 
 **Macro-generated implementation:** [html_image_element.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-193) · [macro body: html_image_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-151)
@@ -10599,7 +10599,7 @@ dom_exception dom_html_image_element_get_use_map ( dom_html_image_element * imag
 **Call shape [`dom_html_image_element_get_use_map`](../document.lm2#L29473):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_get_use_map(input_image input_use_map)
+document.dom\libdom\dom_html_image_element_get_use_map(input_image input_use_map)
 ```
 
 **Macro-generated implementation:** [html_image_element.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-194) · [macro body: html_image_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-151)
@@ -10630,7 +10630,7 @@ dom_exception dom_html_image_element_get_vspace ( dom_html_image_element * image
 **Call shape [`dom_html_image_element_get_vspace`](../document.lm2#L29370):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_get_vspace(input_image input_vspace)
+document.dom\libdom\dom_html_image_element_get_vspace(input_image input_vspace)
 ```
 
 **C implementation:** [html_image_element.c:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-224)
@@ -10661,7 +10661,7 @@ dom_exception dom_html_image_element_get_width ( dom_html_image_element * image 
 **Call shape [`dom_html_image_element_get_width`](../document.lm2#L29381):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_get_width(input_image input_width)
+document.dom\libdom\dom_html_image_element_get_width(input_image input_width)
 ```
 
 <a id="worked-capi_3b29c50e550657ae"></a>
@@ -10670,7 +10670,7 @@ document\dom\libdom\dom_html_image_element_get_width(input_image input_width)
 Call `dom_html_image_element_get_width` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :document\dom\libdom\dom_exception document\dom\libdom\dom_html_image_element_get_width(image width)
+observed :document.dom\libdom\dom_exception document.dom\libdom\dom_html_image_element_get_width(image width)
 matched :int (observed = expectedStatus)
 ```
 
@@ -10704,7 +10704,7 @@ dom_exception dom_html_image_element_set_align ( dom_html_image_element * image 
 **Call shape [`dom_html_image_element_set_align`](../document.lm2#L29270):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_set_align(input_image input_align)
+document.dom\libdom\dom_html_image_element_set_align(input_image input_align)
 ```
 
 **Macro-generated implementation:** [html_image_element.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-189) · [macro body: html_image_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-168)
@@ -10735,7 +10735,7 @@ dom_exception dom_html_image_element_set_alt ( dom_html_image_element * image , 
 **Call shape [`dom_html_image_element_set_alt`](../document.lm2#L29281):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_set_alt(input_image input_alt)
+document.dom\libdom\dom_html_image_element_set_alt(input_image input_alt)
 ```
 
 **Macro-generated implementation:** [html_image_element.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-190) · [macro body: html_image_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-168)
@@ -10766,7 +10766,7 @@ dom_exception dom_html_image_element_set_border ( dom_html_image_element * image
 **Call shape [`dom_html_image_element_set_border`](../document.lm2#L29292):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_set_border(input_image input_border)
+document.dom\libdom\dom_html_image_element_set_border(input_image input_border)
 ```
 
 **Macro-generated implementation:** [html_image_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-191) · [macro body: html_image_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-168)
@@ -10797,7 +10797,7 @@ dom_exception dom_html_image_element_set_height ( dom_html_image_element * image
 **Call shape [`dom_html_image_element_set_height`](../document.lm2#L29211):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_set_height(input_image input_height)
+document.dom\libdom\dom_html_image_element_set_height(input_image input_height)
 ```
 
 **C implementation:** [html_image_element.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-203)
@@ -10828,7 +10828,7 @@ dom_exception dom_html_image_element_set_hspace ( dom_html_image_element * image
 **Call shape [`dom_html_image_element_set_hspace`](../document.lm2#L29222):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_set_hspace(input_image input_hspace)
+document.dom\libdom\dom_html_image_element_set_hspace(input_image input_hspace)
 ```
 
 **C implementation:** [html_image_element.c:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-217)
@@ -10861,7 +10861,7 @@ dom_exception dom_html_image_element_set_is_map ( dom_html_image_element * ele ,
 **Call shape [`dom_html_image_element_set_is_map`](../document.lm2#L29258):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_set_is_map(input_ele input_is_map)
+document.dom\libdom\dom_html_image_element_set_is_map(input_ele input_is_map)
 ```
 
 **C implementation:** [html_image_element.c:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-273)
@@ -10892,7 +10892,7 @@ dom_exception dom_html_image_element_set_long_desc ( dom_html_image_element * im
 **Call shape [`dom_html_image_element_set_long_desc`](../document.lm2#L29303):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_set_long_desc(input_image input_long_desc)
+document.dom\libdom\dom_html_image_element_set_long_desc(input_image input_long_desc)
 ```
 
 **Macro-generated implementation:** [html_image_element.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-192) · [macro body: html_image_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-168)
@@ -10923,7 +10923,7 @@ dom_exception dom_html_image_element_set_name ( dom_html_image_element * image ,
 **Call shape [`dom_html_image_element_set_name`](../document.lm2#L29314):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_set_name(input_image input_name)
+document.dom\libdom\dom_html_image_element_set_name(input_image input_name)
 ```
 
 **Macro-generated implementation:** [html_image_element.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-188) · [macro body: html_image_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-168)
@@ -10954,7 +10954,7 @@ dom_exception dom_html_image_element_set_src ( dom_html_image_element * image , 
 **Call shape [`dom_html_image_element_set_src`](../document.lm2#L29325):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_set_src(input_image input_src)
+document.dom\libdom\dom_html_image_element_set_src(input_image input_src)
 ```
 
 **Macro-generated implementation:** [html_image_element.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-193) · [macro body: html_image_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-168)
@@ -10985,7 +10985,7 @@ dom_exception dom_html_image_element_set_use_map ( dom_html_image_element * imag
 **Call shape [`dom_html_image_element_set_use_map`](../document.lm2#L29336):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_set_use_map(input_image input_use_map)
+document.dom\libdom\dom_html_image_element_set_use_map(input_image input_use_map)
 ```
 
 **Macro-generated implementation:** [html_image_element.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-194) · [macro body: html_image_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-168)
@@ -11016,7 +11016,7 @@ dom_exception dom_html_image_element_set_vspace ( dom_html_image_element * image
 **Call shape [`dom_html_image_element_set_vspace`](../document.lm2#L29233):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_set_vspace(input_image input_vspace)
+document.dom\libdom\dom_html_image_element_set_vspace(input_image input_vspace)
 ```
 
 **C implementation:** [html_image_element.c:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-231)
@@ -11047,7 +11047,7 @@ dom_exception dom_html_image_element_set_width ( dom_html_image_element * image 
 **Call shape [`dom_html_image_element_set_width`](../document.lm2#L29244):**
 
 ```lm2
-document\dom\libdom\dom_html_image_element_set_width(input_image input_width)
+document.dom\libdom\dom_html_image_element_set_width(input_image input_width)
 ```
 
 **C implementation:** [html_image_element.c:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-245)
@@ -11079,7 +11079,7 @@ dom_exception dom_html_input_element_blur ( dom_html_input_element * ele )
 **Call shape [`dom_html_input_element_blur`](../document.lm2#L35744):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_blur(input_ele)
+document.dom\libdom\dom_html_input_element_blur(input_ele)
 ```
 
 **C implementation:** [html_input_element.c:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-469)
@@ -11111,7 +11111,7 @@ dom_exception dom_html_input_element_click ( dom_html_input_element * ele )
 **Call shape [`dom_html_input_element_click`](../document.lm2#L35751):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_click(input_ele)
+document.dom\libdom\dom_html_input_element_click(input_ele)
 ```
 
 **C implementation:** [html_input_element.c:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-529)
@@ -11143,7 +11143,7 @@ dom_exception dom_html_input_element_focus ( dom_html_input_element * ele )
 **Call shape [`dom_html_input_element_focus`](../document.lm2#L35758):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_focus(input_ele)
+document.dom\libdom\dom_html_input_element_focus(input_ele)
 ```
 
 **C implementation:** [html_input_element.c:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-489)
@@ -11174,7 +11174,7 @@ dom_exception dom_html_input_element_get_accept ( dom_html_input_element * input
 **Call shape [`dom_html_input_element_get_accept`](../document.lm2#L29752):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_accept(input_input input_accept)
+document.dom\libdom\dom_html_input_element_get_accept(input_input input_accept)
 ```
 
 **Macro-generated implementation:** [html_input_element.c:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-393) · [macro body: html_input_element.c:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-356)
@@ -11205,7 +11205,7 @@ dom_exception dom_html_input_element_get_access_key ( dom_html_input_element * i
 **Call shape [`dom_html_input_element_get_access_key`](../document.lm2#L29763):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_access_key(input_input input_access_key)
+document.dom\libdom\dom_html_input_element_get_access_key(input_input input_access_key)
 ```
 
 **Macro-generated implementation:** [html_input_element.c:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-394) · [macro body: html_input_element.c:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-356)
@@ -11236,7 +11236,7 @@ dom_exception dom_html_input_element_get_align ( dom_html_input_element * input 
 **Call shape [`dom_html_input_element_get_align`](../document.lm2#L29774):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_align(input_input input_align)
+document.dom\libdom\dom_html_input_element_get_align(input_input input_align)
 ```
 
 **Macro-generated implementation:** [html_input_element.c:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-395) · [macro body: html_input_element.c:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-356)
@@ -11267,7 +11267,7 @@ dom_exception dom_html_input_element_get_alt ( dom_html_input_element * input , 
 **Call shape [`dom_html_input_element_get_alt`](../document.lm2#L29785):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_alt(input_input input_alt)
+document.dom\libdom\dom_html_input_element_get_alt(input_input input_alt)
 ```
 
 **Macro-generated implementation:** [html_input_element.c:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-396) · [macro body: html_input_element.c:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-356)
@@ -11300,7 +11300,7 @@ dom_exception dom_html_input_element_get_checked ( dom_html_input_element * inpu
 **Call shape [`dom_html_input_element_get_checked`](../document.lm2#L29689):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_checked(input_input input_checked)
+document.dom\libdom\dom_html_input_element_get_checked(input_input input_checked)
 ```
 
 **C implementation:** [html_input_element.c:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-166)
@@ -11333,7 +11333,7 @@ dom_exception dom_html_input_element_get_default_checked ( dom_html_input_elemen
 **Call shape [`dom_html_input_element_get_default_checked`](../document.lm2#L29702):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_default_checked(input_input input_default_checked)
+document.dom\libdom\dom_html_input_element_get_default_checked(input_input input_default_checked)
 ```
 
 **C implementation:** [html_input_element.c:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-239)
@@ -11366,7 +11366,7 @@ dom_exception dom_html_input_element_get_default_value ( dom_html_input_element 
 **Call shape [`dom_html_input_element_get_default_value`](../document.lm2#L29798):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_default_value(input_input input_default_value)
+document.dom\libdom\dom_html_input_element_get_default_value(input_input input_default_value)
 ```
 
 **C implementation:** [html_input_element.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-199)
@@ -11399,7 +11399,7 @@ dom_exception dom_html_input_element_get_disabled ( dom_html_input_element * inp
 **Call shape [`dom_html_input_element_get_disabled`](../document.lm2#L29715):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_disabled(input_input input_disabled)
+document.dom\libdom\dom_html_input_element_get_disabled(input_input input_disabled)
 ```
 
 **C implementation:** [html_input_element.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-110)
@@ -11430,7 +11430,7 @@ dom_exception dom_html_input_element_get_form ( dom_html_input_element * input ,
 **Call shape [`dom_html_input_element_get_form`](../document.lm2#L29740):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_form(input_input input_form)
+document.dom\libdom\dom_html_input_element_get_form(input_input input_form)
 ```
 
 **C implementation:** [html_input_element.c:444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-444)
@@ -11461,7 +11461,7 @@ dom_exception dom_html_input_element_get_max_length ( dom_html_input_element * i
 **Call shape [`dom_html_input_element_get_max_length`](../document.lm2#L29664):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_max_length(input_input input_max_length)
+document.dom\libdom\dom_html_input_element_get_max_length(input_input input_max_length)
 ```
 
 **C implementation:** [html_input_element.c:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-430)
@@ -11492,7 +11492,7 @@ dom_exception dom_html_input_element_get_name ( dom_html_input_element * input ,
 **Call shape [`dom_html_input_element_get_name`](../document.lm2#L29809):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_name(input_input input_name)
+document.dom\libdom\dom_html_input_element_get_name(input_input input_name)
 ```
 
 **Macro-generated implementation:** [html_input_element.c:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-397) · [macro body: html_input_element.c:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-356)
@@ -11525,7 +11525,7 @@ dom_exception dom_html_input_element_get_read_only ( dom_html_input_element * in
 **Call shape [`dom_html_input_element_get_read_only`](../document.lm2#L29728):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_read_only(input_input input_read_only)
+document.dom\libdom\dom_html_input_element_get_read_only(input_input input_read_only)
 ```
 
 **C implementation:** [html_input_element.c:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-138)
@@ -11556,7 +11556,7 @@ dom_exception dom_html_input_element_get_size ( dom_html_input_element * input ,
 **Call shape [`dom_html_input_element_get_size`](../document.lm2#L29652):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_size(input_input input_size)
+document.dom\libdom\dom_html_input_element_get_size(input_input input_size)
 ```
 
 **C implementation:** [html_input_element.c:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-403)
@@ -11587,7 +11587,7 @@ dom_exception dom_html_input_element_get_src ( dom_html_input_element * input , 
 **Call shape [`dom_html_input_element_get_src`](../document.lm2#L29820):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_src(input_input input_src)
+document.dom\libdom\dom_html_input_element_get_src(input_input input_src)
 ```
 
 **Macro-generated implementation:** [html_input_element.c:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-398) · [macro body: html_input_element.c:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-356)
@@ -11618,7 +11618,7 @@ dom_exception dom_html_input_element_get_tab_index ( dom_html_input_element * in
 **Call shape [`dom_html_input_element_get_tab_index`](../document.lm2#L29675):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_tab_index(input_input input_tab_index)
+document.dom\libdom\dom_html_input_element_get_tab_index(input_input input_tab_index)
 ```
 
 **C implementation:** [html_input_element.c:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-416)
@@ -11649,7 +11649,7 @@ dom_exception dom_html_input_element_get_type ( dom_html_input_element * input ,
 **Call shape [`dom_html_input_element_get_type`](../document.lm2#L29831):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_type(input_input input_type)
+document.dom\libdom\dom_html_input_element_get_type(input_input input_type)
 ```
 
 **Macro-generated implementation:** [html_input_element.c:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-399) · [macro body: html_input_element.c:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-356)
@@ -11680,7 +11680,7 @@ dom_exception dom_html_input_element_get_use_map ( dom_html_input_element * inpu
 **Call shape [`dom_html_input_element_get_use_map`](../document.lm2#L29842):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_use_map(input_input input_use_map)
+document.dom\libdom\dom_html_input_element_get_use_map(input_input input_use_map)
 ```
 
 **Macro-generated implementation:** [html_input_element.c:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-400) · [macro body: html_input_element.c:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-356)
@@ -11711,7 +11711,7 @@ dom_exception dom_html_input_element_get_value ( dom_html_input_element * input 
 **Call shape [`dom_html_input_element_get_value`](../document.lm2#L29853):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_get_value(input_input input_value)
+document.dom\libdom\dom_html_input_element_get_value(input_input input_value)
 ```
 
 **Macro-generated implementation:** [html_input_element.c:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-401) · [macro body: html_input_element.c:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-356)
@@ -11743,7 +11743,7 @@ dom_exception dom_html_input_element_select ( dom_html_input_element * ele )
 **Call shape [`dom_html_input_element_select`](../document.lm2#L35765):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_select(input_ele)
+document.dom\libdom\dom_html_input_element_select(input_ele)
 ```
 
 **C implementation:** [html_input_element.c:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-509)
@@ -11774,7 +11774,7 @@ dom_exception dom_html_input_element_set_accept ( dom_html_input_element * input
 **Call shape [`dom_html_input_element_set_accept`](../document.lm2#L29550):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_set_accept(input_input input_accept)
+document.dom\libdom\dom_html_input_element_set_accept(input_input input_accept)
 ```
 
 **Macro-generated implementation:** [html_input_element.c:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-393) · [macro body: html_input_element.c:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-373)
@@ -11805,7 +11805,7 @@ dom_exception dom_html_input_element_set_access_key ( dom_html_input_element * i
 **Call shape [`dom_html_input_element_set_access_key`](../document.lm2#L29561):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_set_access_key(input_input input_access_key)
+document.dom\libdom\dom_html_input_element_set_access_key(input_input input_access_key)
 ```
 
 **Macro-generated implementation:** [html_input_element.c:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-394) · [macro body: html_input_element.c:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-373)
@@ -11836,7 +11836,7 @@ dom_exception dom_html_input_element_set_align ( dom_html_input_element * input 
 **Call shape [`dom_html_input_element_set_align`](../document.lm2#L29572):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_set_align(input_input input_align)
+document.dom\libdom\dom_html_input_element_set_align(input_input input_align)
 ```
 
 **Macro-generated implementation:** [html_input_element.c:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-395) · [macro body: html_input_element.c:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-373)
@@ -11867,7 +11867,7 @@ dom_exception dom_html_input_element_set_alt ( dom_html_input_element * input , 
 **Call shape [`dom_html_input_element_set_alt`](../document.lm2#L29583):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_set_alt(input_input input_alt)
+document.dom\libdom\dom_html_input_element_set_alt(input_input input_alt)
 ```
 
 **Macro-generated implementation:** [html_input_element.c:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-396) · [macro body: html_input_element.c:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-373)
@@ -11900,7 +11900,7 @@ dom_exception dom_html_input_element_set_checked ( dom_html_input_element * inpu
 **Call shape [`dom_html_input_element_set_checked`](../document.lm2#L29499):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_set_checked(input_input input_checked)
+document.dom\libdom\dom_html_input_element_set_checked(input_input input_checked)
 ```
 
 **C implementation:** [html_input_element.c:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-185)
@@ -11933,7 +11933,7 @@ dom_exception dom_html_input_element_set_default_checked ( dom_html_input_elemen
 **Call shape [`dom_html_input_element_set_default_checked`](../document.lm2#L29512):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_set_default_checked(input_input input_default_checked)
+document.dom\libdom\dom_html_input_element_set_default_checked(input_input input_default_checked)
 ```
 
 **C implementation:** [html_input_element.c:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-254)
@@ -11966,7 +11966,7 @@ dom_exception dom_html_input_element_set_default_value ( dom_html_input_element 
 **Call shape [`dom_html_input_element_set_default_value`](../document.lm2#L29596):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_set_default_value(input_input input_default_value)
+document.dom\libdom\dom_html_input_element_set_default_value(input_input input_default_value)
 ```
 
 **C implementation:** [html_input_element.c:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-217)
@@ -11999,7 +11999,7 @@ dom_exception dom_html_input_element_set_disabled ( dom_html_input_element * inp
 **Call shape [`dom_html_input_element_set_disabled`](../document.lm2#L29525):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_set_disabled(input_input input_disabled)
+document.dom\libdom\dom_html_input_element_set_disabled(input_input input_disabled)
 ```
 
 **C implementation:** [html_input_element.c:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-124)
@@ -12030,7 +12030,7 @@ dom_exception dom_html_input_element_set_max_length ( dom_html_input_element * i
 **Call shape [`dom_html_input_element_set_max_length`](../document.lm2#L29865):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_set_max_length(input_input input_max_length)
+document.dom\libdom\dom_html_input_element_set_max_length(input_input input_max_length)
 ```
 
 **C implementation:** [html_input_element.c:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-437)
@@ -12061,7 +12061,7 @@ dom_exception dom_html_input_element_set_name ( dom_html_input_element * input ,
 **Call shape [`dom_html_input_element_set_name`](../document.lm2#L29607):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_set_name(input_input input_name)
+document.dom\libdom\dom_html_input_element_set_name(input_input input_name)
 ```
 
 **Macro-generated implementation:** [html_input_element.c:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-397) · [macro body: html_input_element.c:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-373)
@@ -12094,7 +12094,7 @@ dom_exception dom_html_input_element_set_read_only ( dom_html_input_element * in
 **Call shape [`dom_html_input_element_set_read_only`](../document.lm2#L29538):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_set_read_only(input_input input_read_only)
+document.dom\libdom\dom_html_input_element_set_read_only(input_input input_read_only)
 ```
 
 **C implementation:** [html_input_element.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-152)
@@ -12125,7 +12125,7 @@ dom_exception dom_html_input_element_set_size ( dom_html_input_element * input ,
 **Call shape [`dom_html_input_element_set_size`](../document.lm2#L29485):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_set_size(input_input input_size)
+document.dom\libdom\dom_html_input_element_set_size(input_input input_size)
 ```
 
 <a id="worked-capi_d638dec61d6b0114"></a>
@@ -12134,7 +12134,7 @@ document\dom\libdom\dom_html_input_element_set_size(input_input input_size)
 Call `dom_html_input_element_set_size` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :document\dom\libdom\dom_exception document\dom\libdom\dom_html_input_element_set_size(input size)
+observed :document.dom\libdom\dom_exception document.dom\libdom\dom_html_input_element_set_size(input size)
 matched :int (observed = expectedStatus)
 ```
 
@@ -12168,7 +12168,7 @@ dom_exception dom_html_input_element_set_src ( dom_html_input_element * input , 
 **Call shape [`dom_html_input_element_set_src`](../document.lm2#L29618):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_set_src(input_input input_src)
+document.dom\libdom\dom_html_input_element_set_src(input_input input_src)
 ```
 
 **Macro-generated implementation:** [html_input_element.c:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-398) · [macro body: html_input_element.c:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-373)
@@ -12199,7 +12199,7 @@ dom_exception dom_html_input_element_set_tab_index ( dom_html_input_element * in
 **Call shape [`dom_html_input_element_set_tab_index`](../document.lm2#L29876):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_set_tab_index(input_input input_tab_index)
+document.dom\libdom\dom_html_input_element_set_tab_index(input_input input_tab_index)
 ```
 
 **C implementation:** [html_input_element.c:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-423)
@@ -12230,7 +12230,7 @@ dom_exception dom_html_input_element_set_use_map ( dom_html_input_element * inpu
 **Call shape [`dom_html_input_element_set_use_map`](../document.lm2#L29629):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_set_use_map(input_input input_use_map)
+document.dom\libdom\dom_html_input_element_set_use_map(input_input input_use_map)
 ```
 
 **Macro-generated implementation:** [html_input_element.c:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-400) · [macro body: html_input_element.c:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-373)
@@ -12261,7 +12261,7 @@ dom_exception dom_html_input_element_set_value ( dom_html_input_element * input 
 **Call shape [`dom_html_input_element_set_value`](../document.lm2#L29640):**
 
 ```lm2
-document\dom\libdom\dom_html_input_element_set_value(input_input input_value)
+document.dom\libdom\dom_html_input_element_set_value(input_input input_value)
 ```
 
 **Macro-generated implementation:** [html_input_element.c:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-401) · [macro body: html_input_element.c:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-373)
@@ -12294,7 +12294,7 @@ dom_exception dom_html_isindex_element_get_form ( dom_html_isindex_element * ele
 **Call shape [`dom_html_isindex_element_get_form`](../document.lm2#L29914):**
 
 ```lm2
-document\dom\libdom\dom_html_isindex_element_get_form(input_ele input_form)
+document.dom\libdom\dom_html_isindex_element_get_form(input_ele input_form)
 ```
 
 **C implementation:** [html_isindex_element.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_isindex_element.c&lang=en#line-195)
@@ -12325,7 +12325,7 @@ dom_exception dom_html_isindex_element_get_prompt ( dom_html_isindex_element * e
 **Call shape [`dom_html_isindex_element_get_prompt`](../document.lm2#L29900):**
 
 ```lm2
-document\dom\libdom\dom_html_isindex_element_get_prompt(input_ele input_prompt)
+document.dom\libdom\dom_html_isindex_element_get_prompt(input_ele input_prompt)
 ```
 
 **Macro-generated implementation:** [html_isindex_element.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_isindex_element.c&lang=en#line-184) · [macro body: html_isindex_element.c:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_isindex_element.c&lang=en#line-148)
@@ -12356,7 +12356,7 @@ dom_exception dom_html_isindex_element_set_prompt ( dom_html_isindex_element * e
 **Call shape [`dom_html_isindex_element_set_prompt`](../document.lm2#L29888):**
 
 ```lm2
-document\dom\libdom\dom_html_isindex_element_set_prompt(input_ele input_prompt)
+document.dom\libdom\dom_html_isindex_element_set_prompt(input_ele input_prompt)
 ```
 
 **Macro-generated implementation:** [html_isindex_element.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_isindex_element.c&lang=en#line-184) · [macro body: html_isindex_element.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_isindex_element.c&lang=en#line-165)
@@ -12387,7 +12387,7 @@ dom_exception dom_html_label_element_get_access_key ( dom_html_label_element * e
 **Call shape [`dom_html_label_element_get_access_key`](../document.lm2#L29963):**
 
 ```lm2
-document\dom\libdom\dom_html_label_element_get_access_key(input_ele input_access_key)
+document.dom\libdom\dom_html_label_element_get_access_key(input_ele input_access_key)
 ```
 
 **Macro-generated implementation:** [html_label_element.c:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_label_element.c&lang=en#line-217) · [macro body: html_label_element.c:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_label_element.c&lang=en#line-181)
@@ -12420,7 +12420,7 @@ dom_exception dom_html_label_element_get_form ( dom_html_label_element * ele , d
 **Call shape [`dom_html_label_element_get_form`](../document.lm2#L29951):**
 
 ```lm2
-document\dom\libdom\dom_html_label_element_get_form(input_ele input_form)
+document.dom\libdom\dom_html_label_element_get_form(input_ele input_form)
 ```
 
 <a id="worked-capi_b42e50bc2d8e7d76"></a>
@@ -12429,7 +12429,7 @@ document\dom\libdom\dom_html_label_element_get_form(input_ele input_form)
 Call `dom_html_label_element_get_form` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :document\dom\libdom\dom_exception document\dom\libdom\dom_html_label_element_get_form(ele form)
+observed :document.dom\libdom\dom_exception document.dom\libdom\dom_html_label_element_get_form(ele form)
 matched :int (observed = expectedStatus)
 ```
 
@@ -12463,7 +12463,7 @@ dom_exception dom_html_label_element_get_html_for ( dom_html_label_element * ele
 **Call shape [`dom_html_label_element_get_html_for`](../document.lm2#L29974):**
 
 ```lm2
-document\dom\libdom\dom_html_label_element_get_html_for(input_ele input_html_for)
+document.dom\libdom\dom_html_label_element_get_html_for(input_ele input_html_for)
 ```
 
 **Macro-generated implementation:** [html_label_element.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_label_element.c&lang=en#line-218) · [macro body: html_label_element.c:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_label_element.c&lang=en#line-181)
@@ -12494,7 +12494,7 @@ dom_exception dom_html_label_element_set_access_key ( dom_html_label_element * e
 **Call shape [`dom_html_label_element_set_access_key`](../document.lm2#L29926):**
 
 ```lm2
-document\dom\libdom\dom_html_label_element_set_access_key(input_ele input_access_key)
+document.dom\libdom\dom_html_label_element_set_access_key(input_ele input_access_key)
 ```
 
 **Macro-generated implementation:** [html_label_element.c:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_label_element.c&lang=en#line-217) · [macro body: html_label_element.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_label_element.c&lang=en#line-198)
@@ -12525,7 +12525,7 @@ dom_exception dom_html_label_element_set_html_for ( dom_html_label_element * ele
 **Call shape [`dom_html_label_element_set_html_for`](../document.lm2#L29937):**
 
 ```lm2
-document\dom\libdom\dom_html_label_element_set_html_for(input_ele input_html_for)
+document.dom\libdom\dom_html_label_element_set_html_for(input_ele input_html_for)
 ```
 
 **Macro-generated implementation:** [html_label_element.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_label_element.c&lang=en#line-218) · [macro body: html_label_element.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_label_element.c&lang=en#line-198)
@@ -12556,7 +12556,7 @@ dom_exception dom_html_legend_element_get_access_key ( dom_html_legend_element *
 **Call shape [`dom_html_legend_element_get_access_key`](../document.lm2#L30023):**
 
 ```lm2
-document\dom\libdom\dom_html_legend_element_get_access_key(input_element input_access_key)
+document.dom\libdom\dom_html_legend_element_get_access_key(input_element input_access_key)
 ```
 
 **Macro-generated implementation:** [html_legend_element.c:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_legend_element.c&lang=en#line-222) · [macro body: html_legend_element.c:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_legend_element.c&lang=en#line-185)
@@ -12587,7 +12587,7 @@ dom_exception dom_html_legend_element_get_align ( dom_html_legend_element * elem
 **Call shape [`dom_html_legend_element_get_align`](../document.lm2#L30034):**
 
 ```lm2
-document\dom\libdom\dom_html_legend_element_get_align(input_element input_align)
+document.dom\libdom\dom_html_legend_element_get_align(input_element input_align)
 ```
 
 **C implementation:** [html_legend_element.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_legend_element.c&lang=en#line-225)
@@ -12620,7 +12620,7 @@ dom_exception dom_html_legend_element_get_form ( dom_html_legend_element * ele ,
 **Call shape [`dom_html_legend_element_get_form`](../document.lm2#L30011):**
 
 ```lm2
-document\dom\libdom\dom_html_legend_element_get_form(input_ele input_form)
+document.dom\libdom\dom_html_legend_element_get_form(input_ele input_form)
 ```
 
 **C implementation:** [html_legend_element.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_legend_element.c&lang=en#line-96)
@@ -12651,7 +12651,7 @@ dom_exception dom_html_legend_element_set_access_key ( dom_html_legend_element *
 **Call shape [`dom_html_legend_element_set_access_key`](../document.lm2#L29997):**
 
 ```lm2
-document\dom\libdom\dom_html_legend_element_set_access_key(input_element input_access_key)
+document.dom\libdom\dom_html_legend_element_set_access_key(input_element input_access_key)
 ```
 
 **Macro-generated implementation:** [html_legend_element.c:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_legend_element.c&lang=en#line-222) · [macro body: html_legend_element.c:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_legend_element.c&lang=en#line-202)
@@ -12682,7 +12682,7 @@ dom_exception dom_html_legend_element_set_align ( dom_html_legend_element * ele 
 **Call shape [`dom_html_legend_element_set_align`](../document.lm2#L29986):**
 
 ```lm2
-document\dom\libdom\dom_html_legend_element_set_align(input_ele input_align)
+document.dom\libdom\dom_html_legend_element_set_align(input_ele input_align)
 ```
 
 **Macro-generated implementation:** [html_legend_element.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_legend_element.c&lang=en#line-223) · [macro body: html_legend_element.c:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_legend_element.c&lang=en#line-202)
@@ -12713,7 +12713,7 @@ dom_exception dom_html_li_element_get_type ( dom_html_li_element * ele , dom_str
 **Call shape [`dom_html_li_element_get_type`](../document.lm2#L30084):**
 
 ```lm2
-document\dom\libdom\dom_html_li_element_get_type(input_ele input_type)
+document.dom\libdom\dom_html_li_element_get_type(input_ele input_type)
 ```
 
 **Macro-generated implementation:** [html_li_element.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_li_element.c&lang=en#line-211) · [macro body: html_li_element.c:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_li_element.c&lang=en#line-174)
@@ -12746,7 +12746,7 @@ dom_exception dom_html_li_element_get_value ( dom_html_li_element * ele , dom_lo
 **Call shape [`dom_html_li_element_get_value`](../document.lm2#L30060):**
 
 ```lm2
-document\dom\libdom\dom_html_li_element_get_value(input_ele input_value)
+document.dom\libdom\dom_html_li_element_get_value(input_ele input_value)
 ```
 
 **C implementation:** [html_li_element.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_li_element.c&lang=en#line-92)
@@ -12777,7 +12777,7 @@ dom_exception dom_html_li_element_set_type ( dom_html_li_element * ele , dom_str
 **Call shape [`dom_html_li_element_set_type`](../document.lm2#L30072):**
 
 ```lm2
-document\dom\libdom\dom_html_li_element_set_type(input_ele input_type)
+document.dom\libdom\dom_html_li_element_set_type(input_ele input_type)
 ```
 
 **Macro-generated implementation:** [html_li_element.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_li_element.c&lang=en#line-211) · [macro body: html_li_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_li_element.c&lang=en#line-191)
@@ -12810,7 +12810,7 @@ dom_exception dom_html_li_element_set_value ( dom_html_li_element * ele , dom_lo
 **Call shape [`dom_html_li_element_set_value`](../document.lm2#L30047):**
 
 ```lm2
-document\dom\libdom\dom_html_li_element_set_value(input_ele input_value)
+document.dom\libdom\dom_html_li_element_set_value(input_ele input_value)
 ```
 
 **C implementation:** [html_li_element.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_li_element.c&lang=en#line-104)
@@ -12841,7 +12841,7 @@ dom_exception dom_html_link_element_get_charset ( dom_html_link_element * ele , 
 **Call shape [`dom_html_link_element_get_charset`](../document.lm2#L30213):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_get_charset(input_ele input_charset)
+document.dom\libdom\dom_html_link_element_get_charset(input_ele input_charset)
 ```
 
 **Macro-generated implementation:** [html_link_element.c:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-214) · [macro body: html_link_element.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-179)
@@ -12874,7 +12874,7 @@ dom_exception dom_html_link_element_get_disabled ( dom_html_link_element * ele ,
 **Call shape [`dom_html_link_element_get_disabled`](../document.lm2#L30201):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_get_disabled(input_ele input_disabled)
+document.dom\libdom\dom_html_link_element_get_disabled(input_ele input_disabled)
 ```
 
 **C implementation:** [html_link_element.c:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-95)
@@ -12905,7 +12905,7 @@ dom_exception dom_html_link_element_get_href ( dom_html_link_element * ele , dom
 **Call shape [`dom_html_link_element_get_href`](../document.lm2#L30224):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_get_href(input_ele input_href)
+document.dom\libdom\dom_html_link_element_get_href(input_ele input_href)
 ```
 
 **Macro-generated implementation:** [html_link_element.c:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-215) · [macro body: html_link_element.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-179)
@@ -12936,7 +12936,7 @@ dom_exception dom_html_link_element_get_hreflang ( dom_html_link_element * ele ,
 **Call shape [`dom_html_link_element_get_hreflang`](../document.lm2#L30235):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_get_hreflang(input_ele input_hreflang)
+document.dom\libdom\dom_html_link_element_get_hreflang(input_ele input_hreflang)
 ```
 
 **Macro-generated implementation:** [html_link_element.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-216) · [macro body: html_link_element.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-179)
@@ -12967,7 +12967,7 @@ dom_exception dom_html_link_element_get_media ( dom_html_link_element * ele , do
 **Call shape [`dom_html_link_element_get_media`](../document.lm2#L30246):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_get_media(input_ele input_media)
+document.dom\libdom\dom_html_link_element_get_media(input_ele input_media)
 ```
 
 **Macro-generated implementation:** [html_link_element.c:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-217) · [macro body: html_link_element.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-179)
@@ -12998,7 +12998,7 @@ dom_exception dom_html_link_element_get_rel ( dom_html_link_element * ele , dom_
 **Call shape [`dom_html_link_element_get_rel`](../document.lm2#L30257):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_get_rel(input_ele input_rel)
+document.dom\libdom\dom_html_link_element_get_rel(input_ele input_rel)
 ```
 
 **Macro-generated implementation:** [html_link_element.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-218) · [macro body: html_link_element.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-179)
@@ -13029,7 +13029,7 @@ dom_exception dom_html_link_element_get_rev ( dom_html_link_element * ele , dom_
 **Call shape [`dom_html_link_element_get_rev`](../document.lm2#L30268):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_get_rev(input_ele input_rev)
+document.dom\libdom\dom_html_link_element_get_rev(input_ele input_rev)
 ```
 
 **Macro-generated implementation:** [html_link_element.c:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-219) · [macro body: html_link_element.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-179)
@@ -13060,7 +13060,7 @@ dom_exception dom_html_link_element_get_target ( dom_html_link_element * ele , d
 **Call shape [`dom_html_link_element_get_target`](../document.lm2#L30279):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_get_target(input_ele input_target)
+document.dom\libdom\dom_html_link_element_get_target(input_ele input_target)
 ```
 
 **Macro-generated implementation:** [html_link_element.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-220) · [macro body: html_link_element.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-179)
@@ -13091,7 +13091,7 @@ dom_exception dom_html_link_element_get_type ( dom_html_link_element * ele , dom
 **Call shape [`dom_html_link_element_get_type`](../document.lm2#L30290):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_get_type(input_ele input_type)
+document.dom\libdom\dom_html_link_element_get_type(input_ele input_type)
 ```
 
 **Macro-generated implementation:** [html_link_element.c:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-221) · [macro body: html_link_element.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-179)
@@ -13122,7 +13122,7 @@ dom_exception dom_html_link_element_set_charset ( dom_html_link_element * ele , 
 **Call shape [`dom_html_link_element_set_charset`](../document.lm2#L30110):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_set_charset(input_ele input_charset)
+document.dom\libdom\dom_html_link_element_set_charset(input_ele input_charset)
 ```
 
 **Macro-generated implementation:** [html_link_element.c:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-214) · [macro body: html_link_element.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-179)
@@ -13155,7 +13155,7 @@ dom_exception dom_html_link_element_set_disabled ( dom_html_link_element * ele ,
 **Call shape [`dom_html_link_element_set_disabled`](../document.lm2#L30098):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_set_disabled(input_ele input_disabled)
+document.dom\libdom\dom_html_link_element_set_disabled(input_ele input_disabled)
 ```
 
 **C implementation:** [html_link_element.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-109)
@@ -13186,7 +13186,7 @@ dom_exception dom_html_link_element_set_href ( dom_html_link_element * ele , dom
 **Call shape [`dom_html_link_element_set_href`](../document.lm2#L30121):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_set_href(input_ele input_href)
+document.dom\libdom\dom_html_link_element_set_href(input_ele input_href)
 ```
 
 **Macro-generated implementation:** [html_link_element.c:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-215) · [macro body: html_link_element.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-179)
@@ -13217,7 +13217,7 @@ dom_exception dom_html_link_element_set_hreflang ( dom_html_link_element * ele ,
 **Call shape [`dom_html_link_element_set_hreflang`](../document.lm2#L30132):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_set_hreflang(input_ele input_hreflang)
+document.dom\libdom\dom_html_link_element_set_hreflang(input_ele input_hreflang)
 ```
 
 **Macro-generated implementation:** [html_link_element.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-216) · [macro body: html_link_element.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-179)
@@ -13248,7 +13248,7 @@ dom_exception dom_html_link_element_set_media ( dom_html_link_element * ele , do
 **Call shape [`dom_html_link_element_set_media`](../document.lm2#L30143):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_set_media(input_ele input_media)
+document.dom\libdom\dom_html_link_element_set_media(input_ele input_media)
 ```
 
 **Macro-generated implementation:** [html_link_element.c:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-217) · [macro body: html_link_element.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-179)
@@ -13279,7 +13279,7 @@ dom_exception dom_html_link_element_set_rel ( dom_html_link_element * ele , dom_
 **Call shape [`dom_html_link_element_set_rel`](../document.lm2#L30154):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_set_rel(input_ele input_rel)
+document.dom\libdom\dom_html_link_element_set_rel(input_ele input_rel)
 ```
 
 **Macro-generated implementation:** [html_link_element.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-218) · [macro body: html_link_element.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-179)
@@ -13310,7 +13310,7 @@ dom_exception dom_html_link_element_set_rev ( dom_html_link_element * ele , dom_
 **Call shape [`dom_html_link_element_set_rev`](../document.lm2#L30165):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_set_rev(input_ele input_rev)
+document.dom\libdom\dom_html_link_element_set_rev(input_ele input_rev)
 ```
 
 **Macro-generated implementation:** [html_link_element.c:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-219) · [macro body: html_link_element.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-179)
@@ -13341,7 +13341,7 @@ dom_exception dom_html_link_element_set_target ( dom_html_link_element * ele , d
 **Call shape [`dom_html_link_element_set_target`](../document.lm2#L30176):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_set_target(input_ele input_target)
+document.dom\libdom\dom_html_link_element_set_target(input_ele input_target)
 ```
 
 **Macro-generated implementation:** [html_link_element.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-220) · [macro body: html_link_element.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-179)
@@ -13372,7 +13372,7 @@ dom_exception dom_html_link_element_set_type ( dom_html_link_element * ele , dom
 **Call shape [`dom_html_link_element_set_type`](../document.lm2#L30187):**
 
 ```lm2
-document\dom\libdom\dom_html_link_element_set_type(input_ele input_type)
+document.dom\libdom\dom_html_link_element_set_type(input_ele input_type)
 ```
 
 **Macro-generated implementation:** [html_link_element.c:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-221) · [macro body: html_link_element.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-179)
@@ -13405,7 +13405,7 @@ dom_exception dom_html_map_element_get_areas ( dom_html_map_element * ele , dom_
 **Call shape [`dom_html_map_element_get_areas`](../document.lm2#L30316):**
 
 ```lm2
-document\dom\libdom\dom_html_map_element_get_areas(input_ele input_areas)
+document.dom\libdom\dom_html_map_element_get_areas(input_ele input_areas)
 ```
 
 **C implementation:** [html_map_element.c:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_map_element.c&lang=en#line-213)
@@ -13436,7 +13436,7 @@ dom_exception dom_html_map_element_get_name ( dom_html_map_element * ele , dom_s
 **Call shape [`dom_html_map_element_get_name`](../document.lm2#L30328):**
 
 ```lm2
-document\dom\libdom\dom_html_map_element_get_name(input_ele input_name)
+document.dom\libdom\dom_html_map_element_get_name(input_ele input_name)
 ```
 
 **Macro-generated implementation:** [html_map_element.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_map_element.c&lang=en#line-190) · [macro body: html_map_element.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_map_element.c&lang=en#line-153)
@@ -13467,7 +13467,7 @@ dom_exception dom_html_map_element_set_name ( dom_html_map_element * ele , dom_s
 **Call shape [`dom_html_map_element_set_name`](../document.lm2#L30302):**
 
 ```lm2
-document\dom\libdom\dom_html_map_element_set_name(input_ele input_name)
+document.dom\libdom\dom_html_map_element_set_name(input_ele input_name)
 ```
 
 **Macro-generated implementation:** [html_map_element.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_map_element.c&lang=en#line-190) · [macro body: html_map_element.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_map_element.c&lang=en#line-170)
@@ -13500,7 +13500,7 @@ dom_exception dom_html_menu_element_get_compact ( dom_html_menu_element * ele , 
 **Call shape [`dom_html_menu_element_get_compact`](../document.lm2#L30356):**
 
 ```lm2
-document\dom\libdom\dom_html_menu_element_get_compact(input_ele input_compact)
+document.dom\libdom\dom_html_menu_element_get_compact(input_ele input_compact)
 ```
 
 **C implementation:** [html_menu_element.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_menu_element.c&lang=en#line-94)
@@ -13533,7 +13533,7 @@ dom_exception dom_html_menu_element_set_compact ( dom_html_menu_element * ele , 
 **Call shape [`dom_html_menu_element_set_compact`](../document.lm2#L30342):**
 
 ```lm2
-document\dom\libdom\dom_html_menu_element_set_compact(input_ele input_compact)
+document.dom\libdom\dom_html_menu_element_set_compact(input_ele input_compact)
 ```
 
 **C implementation:** [html_menu_element.c:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_menu_element.c&lang=en#line-108)
@@ -13564,7 +13564,7 @@ dom_exception dom_html_meta_element_get_content ( dom_html_meta_element * ele , 
 **Call shape [`dom_html_meta_element_get_content`](../document.lm2#L30413):**
 
 ```lm2
-document\dom\libdom\dom_html_meta_element_get_content(input_ele input_content)
+document.dom\libdom\dom_html_meta_element_get_content(input_ele input_content)
 ```
 
 **Macro-generated implementation:** [html_meta_element.c:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_meta_element.c&lang=en#line-181) · [macro body: html_meta_element.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_meta_element.c&lang=en#line-146)
@@ -13595,7 +13595,7 @@ dom_exception dom_html_meta_element_get_http_equiv ( dom_html_meta_element * ele
 **Call shape [`dom_html_meta_element_get_http_equiv`](../document.lm2#L30424):**
 
 ```lm2
-document\dom\libdom\dom_html_meta_element_get_http_equiv(input_ele input_http_equiv)
+document.dom\libdom\dom_html_meta_element_get_http_equiv(input_ele input_http_equiv)
 ```
 
 **Macro-generated implementation:** [html_meta_element.c:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_meta_element.c&lang=en#line-182) · [macro body: html_meta_element.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_meta_element.c&lang=en#line-146)
@@ -13626,7 +13626,7 @@ dom_exception dom_html_meta_element_get_name ( dom_html_meta_element * ele , dom
 **Call shape [`dom_html_meta_element_get_name`](../document.lm2#L30435):**
 
 ```lm2
-document\dom\libdom\dom_html_meta_element_get_name(input_ele input_name)
+document.dom\libdom\dom_html_meta_element_get_name(input_ele input_name)
 ```
 
 **Macro-generated implementation:** [html_meta_element.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_meta_element.c&lang=en#line-183) · [macro body: html_meta_element.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_meta_element.c&lang=en#line-146)
@@ -13657,7 +13657,7 @@ dom_exception dom_html_meta_element_get_scheme ( dom_html_meta_element * ele , d
 **Call shape [`dom_html_meta_element_get_scheme`](../document.lm2#L30446):**
 
 ```lm2
-document\dom\libdom\dom_html_meta_element_get_scheme(input_ele input_scheme)
+document.dom\libdom\dom_html_meta_element_get_scheme(input_ele input_scheme)
 ```
 
 **Macro-generated implementation:** [html_meta_element.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_meta_element.c&lang=en#line-184) · [macro body: html_meta_element.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_meta_element.c&lang=en#line-146)
@@ -13688,7 +13688,7 @@ dom_exception dom_html_meta_element_set_content ( dom_html_meta_element * ele , 
 **Call shape [`dom_html_meta_element_set_content`](../document.lm2#L30368):**
 
 ```lm2
-document\dom\libdom\dom_html_meta_element_set_content(input_ele input_content)
+document.dom\libdom\dom_html_meta_element_set_content(input_ele input_content)
 ```
 
 **Macro-generated implementation:** [html_meta_element.c:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_meta_element.c&lang=en#line-181) · [macro body: html_meta_element.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_meta_element.c&lang=en#line-146)
@@ -13719,7 +13719,7 @@ dom_exception dom_html_meta_element_set_http_equiv ( dom_html_meta_element * ele
 **Call shape [`dom_html_meta_element_set_http_equiv`](../document.lm2#L30379):**
 
 ```lm2
-document\dom\libdom\dom_html_meta_element_set_http_equiv(input_ele input_http_equiv)
+document.dom\libdom\dom_html_meta_element_set_http_equiv(input_ele input_http_equiv)
 ```
 
 **Macro-generated implementation:** [html_meta_element.c:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_meta_element.c&lang=en#line-182) · [macro body: html_meta_element.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_meta_element.c&lang=en#line-146)
@@ -13750,7 +13750,7 @@ dom_exception dom_html_meta_element_set_name ( dom_html_meta_element * ele , dom
 **Call shape [`dom_html_meta_element_set_name`](../document.lm2#L30390):**
 
 ```lm2
-document\dom\libdom\dom_html_meta_element_set_name(input_ele input_name)
+document.dom\libdom\dom_html_meta_element_set_name(input_ele input_name)
 ```
 
 **Macro-generated implementation:** [html_meta_element.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_meta_element.c&lang=en#line-183) · [macro body: html_meta_element.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_meta_element.c&lang=en#line-146)
@@ -13781,7 +13781,7 @@ dom_exception dom_html_meta_element_set_scheme ( dom_html_meta_element * ele , d
 **Call shape [`dom_html_meta_element_set_scheme`](../document.lm2#L30401):**
 
 ```lm2
-document\dom\libdom\dom_html_meta_element_set_scheme(input_ele input_scheme)
+document.dom\libdom\dom_html_meta_element_set_scheme(input_ele input_scheme)
 ```
 
 **Macro-generated implementation:** [html_meta_element.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_meta_element.c&lang=en#line-184) · [macro body: html_meta_element.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_meta_element.c&lang=en#line-146)
@@ -13812,7 +13812,7 @@ dom_exception dom_html_mod_element_get_cite ( dom_html_mod_element * ele , dom_s
 **Call shape [`dom_html_mod_element_get_cite`](../document.lm2#L30481):**
 
 ```lm2
-document\dom\libdom\dom_html_mod_element_get_cite(input_ele input_cite)
+document.dom\libdom\dom_html_mod_element_get_cite(input_ele input_cite)
 ```
 
 **Macro-generated implementation:** [html_mod_element.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_mod_element.c&lang=en#line-188) · [macro body: html_mod_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_mod_element.c&lang=en#line-151)
@@ -13843,7 +13843,7 @@ dom_exception dom_html_mod_element_get_date_time ( dom_html_mod_element * ele , 
 **Call shape [`dom_html_mod_element_get_date_time`](../document.lm2#L30492):**
 
 ```lm2
-document\dom\libdom\dom_html_mod_element_get_date_time(input_ele input_date_time)
+document.dom\libdom\dom_html_mod_element_get_date_time(input_ele input_date_time)
 ```
 
 **Macro-generated implementation:** [html_mod_element.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_mod_element.c&lang=en#line-189) · [macro body: html_mod_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_mod_element.c&lang=en#line-151)
@@ -13874,7 +13874,7 @@ dom_exception dom_html_mod_element_set_cite ( dom_html_mod_element * ele , dom_s
 **Call shape [`dom_html_mod_element_set_cite`](../document.lm2#L30458):**
 
 ```lm2
-document\dom\libdom\dom_html_mod_element_set_cite(input_ele input_cite)
+document.dom\libdom\dom_html_mod_element_set_cite(input_ele input_cite)
 ```
 
 **Macro-generated implementation:** [html_mod_element.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_mod_element.c&lang=en#line-188) · [macro body: html_mod_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_mod_element.c&lang=en#line-168)
@@ -13905,7 +13905,7 @@ dom_exception dom_html_mod_element_set_date_time ( dom_html_mod_element * ele , 
 **Call shape [`dom_html_mod_element_set_date_time`](../document.lm2#L30469):**
 
 ```lm2
-document\dom\libdom\dom_html_mod_element_set_date_time(input_ele input_date_time)
+document.dom\libdom\dom_html_mod_element_set_date_time(input_ele input_date_time)
 ```
 
 **Macro-generated implementation:** [html_mod_element.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_mod_element.c&lang=en#line-189) · [macro body: html_mod_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_mod_element.c&lang=en#line-168)
@@ -13936,7 +13936,7 @@ dom_exception dom_html_object_element_get_align ( dom_html_object_element * obje
 **Call shape [`dom_html_object_element_get_align`](../document.lm2#L30731):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_align(input_object input_align)
+document.dom\libdom\dom_html_object_element_get_align(input_object input_align)
 ```
 
 **Macro-generated implementation:** [html_object_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-191) · [macro body: html_object_element.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-153)
@@ -13967,7 +13967,7 @@ dom_exception dom_html_object_element_get_archive ( dom_html_object_element * ob
 **Call shape [`dom_html_object_element_get_archive`](../document.lm2#L30742):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_archive(input_object input_archive)
+document.dom\libdom\dom_html_object_element_get_archive(input_object input_archive)
 ```
 
 **Macro-generated implementation:** [html_object_element.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-192) · [macro body: html_object_element.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-153)
@@ -13998,7 +13998,7 @@ dom_exception dom_html_object_element_get_border ( dom_html_object_element * obj
 **Call shape [`dom_html_object_element_get_border`](../document.lm2#L30753):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_border(input_object input_border)
+document.dom\libdom\dom_html_object_element_get_border(input_object input_border)
 ```
 
 **Macro-generated implementation:** [html_object_element.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-193) · [macro body: html_object_element.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-153)
@@ -14029,7 +14029,7 @@ dom_exception dom_html_object_element_get_code ( dom_html_object_element * objec
 **Call shape [`dom_html_object_element_get_code`](../document.lm2#L30775):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_code(input_object input_code)
+document.dom\libdom\dom_html_object_element_get_code(input_object input_code)
 ```
 
 **Macro-generated implementation:** [html_object_element.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-190) · [macro body: html_object_element.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-153)
@@ -14060,7 +14060,7 @@ dom_exception dom_html_object_element_get_code_base ( dom_html_object_element * 
 **Call shape [`dom_html_object_element_get_code_base`](../document.lm2#L30764):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_code_base(input_object input_code_base)
+document.dom\libdom\dom_html_object_element_get_code_base(input_object input_code_base)
 ```
 
 **Macro-generated implementation:** [html_object_element.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-194) · [macro body: html_object_element.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-153)
@@ -14091,7 +14091,7 @@ dom_exception dom_html_object_element_get_code_type ( dom_html_object_element * 
 **Call shape [`dom_html_object_element_get_code_type`](../document.lm2#L30786):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_code_type(input_object input_code_type)
+document.dom\libdom\dom_html_object_element_get_code_type(input_object input_code_type)
 ```
 
 **Macro-generated implementation:** [html_object_element.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-195) · [macro body: html_object_element.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-153)
@@ -14122,7 +14122,7 @@ dom_exception dom_html_object_element_get_content_document ( dom_html_object_ele
 **Call shape [`dom_html_object_element_get_content_document`](../document.lm2#L30707):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_content_document(input_object input_content_document)
+document.dom\libdom\dom_html_object_element_get_content_document(input_object input_content_document)
 ```
 
 **C implementation:** [html_object_element.c:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-286)
@@ -14153,7 +14153,7 @@ dom_exception dom_html_object_element_get_data ( dom_html_object_element * objec
 **Call shape [`dom_html_object_element_get_data`](../document.lm2#L30797):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_data(input_object input_data)
+document.dom\libdom\dom_html_object_element_get_data(input_object input_data)
 ```
 
 **Macro-generated implementation:** [html_object_element.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-196) · [macro body: html_object_element.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-153)
@@ -14184,7 +14184,7 @@ dom_exception dom_html_object_element_get_declare ( dom_html_object_element * el
 **Call shape [`dom_html_object_element_get_declare`](../document.lm2#L30694):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_declare(input_ele input_declare)
+document.dom\libdom\dom_html_object_element_get_declare(input_ele input_declare)
 ```
 
 **C implementation:** [html_object_element.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-246)
@@ -14215,7 +14215,7 @@ dom_exception dom_html_object_element_get_form ( dom_html_object_element * ele ,
 **Call shape [`dom_html_object_element_get_form`](../document.lm2#L30719):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_form(input_ele input_form)
+document.dom\libdom\dom_html_object_element_get_form(input_ele input_form)
 ```
 
 **C implementation:** [html_object_element.c:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-260)
@@ -14246,7 +14246,7 @@ dom_exception dom_html_object_element_get_height ( dom_html_object_element * obj
 **Call shape [`dom_html_object_element_get_height`](../document.lm2#L30808):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_height(input_object input_height)
+document.dom\libdom\dom_html_object_element_get_height(input_object input_height)
 ```
 
 **Macro-generated implementation:** [html_object_element.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-197) · [macro body: html_object_element.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-153)
@@ -14277,7 +14277,7 @@ dom_exception dom_html_object_element_get_hspace ( dom_html_object_element * obj
 **Call shape [`dom_html_object_element_get_hspace`](../document.lm2#L30660):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_hspace(input_object input_hspace)
+document.dom\libdom\dom_html_object_element_get_hspace(input_object input_hspace)
 ```
 
 **C implementation:** [html_object_element.c:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-204)
@@ -14308,7 +14308,7 @@ dom_exception dom_html_object_element_get_name ( dom_html_object_element * objec
 **Call shape [`dom_html_object_element_get_name`](../document.lm2#L30819):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_name(input_object input_name)
+document.dom\libdom\dom_html_object_element_get_name(input_object input_name)
 ```
 
 **Macro-generated implementation:** [html_object_element.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-198) · [macro body: html_object_element.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-153)
@@ -14339,7 +14339,7 @@ dom_exception dom_html_object_element_get_standby ( dom_html_object_element * ob
 **Call shape [`dom_html_object_element_get_standby`](../document.lm2#L30830):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_standby(input_object input_standby)
+document.dom\libdom\dom_html_object_element_get_standby(input_object input_standby)
 ```
 
 **Macro-generated implementation:** [html_object_element.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-199) · [macro body: html_object_element.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-153)
@@ -14370,7 +14370,7 @@ dom_exception dom_html_object_element_get_tab_index ( dom_html_object_element * 
 **Call shape [`dom_html_object_element_get_tab_index`](../document.lm2#L30671):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_tab_index(input_object input_tab_index)
+document.dom\libdom\dom_html_object_element_get_tab_index(input_object input_tab_index)
 ```
 
 **C implementation:** [html_object_element.c:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-232)
@@ -14401,7 +14401,7 @@ dom_exception dom_html_object_element_get_type ( dom_html_object_element * objec
 **Call shape [`dom_html_object_element_get_type`](../document.lm2#L30841):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_type(input_object input_type)
+document.dom\libdom\dom_html_object_element_get_type(input_object input_type)
 ```
 
 **Macro-generated implementation:** [html_object_element.c:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-200) · [macro body: html_object_element.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-153)
@@ -14432,7 +14432,7 @@ dom_exception dom_html_object_element_get_use_map ( dom_html_object_element * ob
 **Call shape [`dom_html_object_element_get_use_map`](../document.lm2#L30852):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_use_map(input_object input_use_map)
+document.dom\libdom\dom_html_object_element_get_use_map(input_object input_use_map)
 ```
 
 **Macro-generated implementation:** [html_object_element.c:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-201) · [macro body: html_object_element.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-153)
@@ -14463,7 +14463,7 @@ dom_exception dom_html_object_element_get_vspace ( dom_html_object_element * obj
 **Call shape [`dom_html_object_element_get_vspace`](../document.lm2#L30682):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_vspace(input_object input_vspace)
+document.dom\libdom\dom_html_object_element_get_vspace(input_object input_vspace)
 ```
 
 **C implementation:** [html_object_element.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-218)
@@ -14494,7 +14494,7 @@ dom_exception dom_html_object_element_get_width ( dom_html_object_element * obje
 **Call shape [`dom_html_object_element_get_width`](../document.lm2#L30863):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_get_width(input_object input_width)
+document.dom\libdom\dom_html_object_element_get_width(input_object input_width)
 ```
 
 **Macro-generated implementation:** [html_object_element.c:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-202) · [macro body: html_object_element.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-153)
@@ -14525,7 +14525,7 @@ dom_exception dom_html_object_element_set_align ( dom_html_object_element * obje
 **Call shape [`dom_html_object_element_set_align`](../document.lm2#L30516):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_set_align(input_object input_align)
+document.dom\libdom\dom_html_object_element_set_align(input_object input_align)
 ```
 
 **Macro-generated implementation:** [html_object_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-191) · [macro body: html_object_element.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-170)
@@ -14556,7 +14556,7 @@ dom_exception dom_html_object_element_set_archive ( dom_html_object_element * ob
 **Call shape [`dom_html_object_element_set_archive`](../document.lm2#L30527):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_set_archive(input_object input_archive)
+document.dom\libdom\dom_html_object_element_set_archive(input_object input_archive)
 ```
 
 **Macro-generated implementation:** [html_object_element.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-192) · [macro body: html_object_element.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-170)
@@ -14587,7 +14587,7 @@ dom_exception dom_html_object_element_set_border ( dom_html_object_element * obj
 **Call shape [`dom_html_object_element_set_border`](../document.lm2#L30538):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_set_border(input_object input_border)
+document.dom\libdom\dom_html_object_element_set_border(input_object input_border)
 ```
 
 **Macro-generated implementation:** [html_object_element.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-193) · [macro body: html_object_element.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-170)
@@ -14618,7 +14618,7 @@ dom_exception dom_html_object_element_set_code ( dom_html_object_element * objec
 **Call shape [`dom_html_object_element_set_code`](../document.lm2#L30560):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_set_code(input_object input_code)
+document.dom\libdom\dom_html_object_element_set_code(input_object input_code)
 ```
 
 **Macro-generated implementation:** [html_object_element.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-190) · [macro body: html_object_element.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-170)
@@ -14649,7 +14649,7 @@ dom_exception dom_html_object_element_set_code_base ( dom_html_object_element * 
 **Call shape [`dom_html_object_element_set_code_base`](../document.lm2#L30549):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_set_code_base(input_object input_code_base)
+document.dom\libdom\dom_html_object_element_set_code_base(input_object input_code_base)
 ```
 
 **Macro-generated implementation:** [html_object_element.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-194) · [macro body: html_object_element.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-170)
@@ -14680,7 +14680,7 @@ dom_exception dom_html_object_element_set_code_type ( dom_html_object_element * 
 **Call shape [`dom_html_object_element_set_code_type`](../document.lm2#L30571):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_set_code_type(input_object input_code_type)
+document.dom\libdom\dom_html_object_element_set_code_type(input_object input_code_type)
 ```
 
 **Macro-generated implementation:** [html_object_element.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-195) · [macro body: html_object_element.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-170)
@@ -14711,7 +14711,7 @@ dom_exception dom_html_object_element_set_data ( dom_html_object_element * objec
 **Call shape [`dom_html_object_element_set_data`](../document.lm2#L30582):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_set_data(input_object input_data)
+document.dom\libdom\dom_html_object_element_set_data(input_object input_data)
 ```
 
 **Macro-generated implementation:** [html_object_element.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-196) · [macro body: html_object_element.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-170)
@@ -14742,7 +14742,7 @@ dom_exception dom_html_object_element_set_declare ( dom_html_object_element * el
 **Call shape [`dom_html_object_element_set_declare`](../document.lm2#L30504):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_set_declare(input_ele input_declare)
+document.dom\libdom\dom_html_object_element_set_declare(input_ele input_declare)
 ```
 
 **C implementation:** [html_object_element.c:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-253)
@@ -14773,7 +14773,7 @@ dom_exception dom_html_object_element_set_height ( dom_html_object_element * obj
 **Call shape [`dom_html_object_element_set_height`](../document.lm2#L30593):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_set_height(input_object input_height)
+document.dom\libdom\dom_html_object_element_set_height(input_object input_height)
 ```
 
 **Macro-generated implementation:** [html_object_element.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-197) · [macro body: html_object_element.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-170)
@@ -14804,7 +14804,7 @@ dom_exception dom_html_object_element_set_hspace ( dom_html_object_element * obj
 **Call shape [`dom_html_object_element_set_hspace`](../document.lm2#L30875):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_set_hspace(input_object input_hspace)
+document.dom\libdom\dom_html_object_element_set_hspace(input_object input_hspace)
 ```
 
 **C implementation:** [html_object_element.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-211)
@@ -14835,7 +14835,7 @@ dom_exception dom_html_object_element_set_name ( dom_html_object_element * objec
 **Call shape [`dom_html_object_element_set_name`](../document.lm2#L30604):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_set_name(input_object input_name)
+document.dom\libdom\dom_html_object_element_set_name(input_object input_name)
 ```
 
 **Macro-generated implementation:** [html_object_element.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-198) · [macro body: html_object_element.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-170)
@@ -14866,7 +14866,7 @@ dom_exception dom_html_object_element_set_standby ( dom_html_object_element * ob
 **Call shape [`dom_html_object_element_set_standby`](../document.lm2#L30615):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_set_standby(input_object input_standby)
+document.dom\libdom\dom_html_object_element_set_standby(input_object input_standby)
 ```
 
 **Macro-generated implementation:** [html_object_element.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-199) · [macro body: html_object_element.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-170)
@@ -14897,7 +14897,7 @@ dom_exception dom_html_object_element_set_tab_index ( dom_html_object_element * 
 **Call shape [`dom_html_object_element_set_tab_index`](../document.lm2#L30886):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_set_tab_index(input_object input_tab_index)
+document.dom\libdom\dom_html_object_element_set_tab_index(input_object input_tab_index)
 ```
 
 **C implementation:** [html_object_element.c:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-239)
@@ -14928,7 +14928,7 @@ dom_exception dom_html_object_element_set_type ( dom_html_object_element * objec
 **Call shape [`dom_html_object_element_set_type`](../document.lm2#L30626):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_set_type(input_object input_type)
+document.dom\libdom\dom_html_object_element_set_type(input_object input_type)
 ```
 
 **Macro-generated implementation:** [html_object_element.c:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-200) · [macro body: html_object_element.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-170)
@@ -14959,7 +14959,7 @@ dom_exception dom_html_object_element_set_use_map ( dom_html_object_element * ob
 **Call shape [`dom_html_object_element_set_use_map`](../document.lm2#L30637):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_set_use_map(input_object input_use_map)
+document.dom\libdom\dom_html_object_element_set_use_map(input_object input_use_map)
 ```
 
 **Macro-generated implementation:** [html_object_element.c:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-201) · [macro body: html_object_element.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-170)
@@ -14990,7 +14990,7 @@ dom_exception dom_html_object_element_set_vspace ( dom_html_object_element * obj
 **Call shape [`dom_html_object_element_set_vspace`](../document.lm2#L30897):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_set_vspace(input_object input_vspace)
+document.dom\libdom\dom_html_object_element_set_vspace(input_object input_vspace)
 ```
 
 **C implementation:** [html_object_element.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-225)
@@ -15021,7 +15021,7 @@ dom_exception dom_html_object_element_set_width ( dom_html_object_element * obje
 **Call shape [`dom_html_object_element_set_width`](../document.lm2#L30648):**
 
 ```lm2
-document\dom\libdom\dom_html_object_element_set_width(input_object input_width)
+document.dom\libdom\dom_html_object_element_set_width(input_object input_width)
 ```
 
 **Macro-generated implementation:** [html_object_element.c:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-202) · [macro body: html_object_element.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-170)
@@ -15054,7 +15054,7 @@ dom_exception dom_html_olist_element_get_compact ( dom_html_olist_element * ele 
 **Call shape [`dom_html_olist_element_get_compact`](../document.lm2#L30961):**
 
 ```lm2
-document\dom\libdom\dom_html_olist_element_get_compact(input_ele input_compact)
+document.dom\libdom\dom_html_olist_element_get_compact(input_ele input_compact)
 ```
 
 **C implementation:** [html_olist_element.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_olist_element.c&lang=en#line-92)
@@ -15087,7 +15087,7 @@ dom_exception dom_html_olist_element_get_start ( dom_html_olist_element * ele , 
 **Call shape [`dom_html_olist_element_get_start`](../document.lm2#L30936):**
 
 ```lm2
-document\dom\libdom\dom_html_olist_element_get_start(input_ele input_start)
+document.dom\libdom\dom_html_olist_element_get_start(input_ele input_start)
 ```
 
 **C implementation:** [html_olist_element.c:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_olist_element.c&lang=en#line-116)
@@ -15118,7 +15118,7 @@ dom_exception dom_html_olist_element_get_type ( dom_html_olist_element * ele , d
 **Call shape [`dom_html_olist_element_get_type`](../document.lm2#L30973):**
 
 ```lm2
-document\dom\libdom\dom_html_olist_element_get_type(input_ele input_type)
+document.dom\libdom\dom_html_olist_element_get_type(input_ele input_type)
 ```
 
 **Macro-generated implementation:** [html_olist_element.c:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_olist_element.c&lang=en#line-235) · [macro body: html_olist_element.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_olist_element.c&lang=en#line-198)
@@ -15151,7 +15151,7 @@ dom_exception dom_html_olist_element_set_compact ( dom_html_olist_element * ele 
 **Call shape [`dom_html_olist_element_set_compact`](../document.lm2#L30923):**
 
 ```lm2
-document\dom\libdom\dom_html_olist_element_set_compact(input_ele input_compact)
+document.dom\libdom\dom_html_olist_element_set_compact(input_ele input_compact)
 ```
 
 **C implementation:** [html_olist_element.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_olist_element.c&lang=en#line-104)
@@ -15184,7 +15184,7 @@ dom_exception dom_html_olist_element_set_start ( dom_html_olist_element * ele , 
 **Call shape [`dom_html_olist_element_set_start`](../document.lm2#L30910):**
 
 ```lm2
-document\dom\libdom\dom_html_olist_element_set_start(input_ele input_start)
+document.dom\libdom\dom_html_olist_element_set_start(input_ele input_start)
 ```
 
 **C implementation:** [html_olist_element.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_olist_element.c&lang=en#line-128)
@@ -15215,7 +15215,7 @@ dom_exception dom_html_olist_element_set_type ( dom_html_olist_element * ele , d
 **Call shape [`dom_html_olist_element_set_type`](../document.lm2#L30948):**
 
 ```lm2
-document\dom\libdom\dom_html_olist_element_set_type(input_ele input_type)
+document.dom\libdom\dom_html_olist_element_set_type(input_ele input_type)
 ```
 
 **Macro-generated implementation:** [html_olist_element.c:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_olist_element.c&lang=en#line-235) · [macro body: html_olist_element.c:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_olist_element.c&lang=en#line-215)
@@ -15248,7 +15248,7 @@ dom_exception dom_html_opt_group_element_get_disabled ( dom_html_opt_group_eleme
 **Call shape [`dom_html_opt_group_element_get_disabled`](../document.lm2#L31013):**
 
 ```lm2
-document\dom\libdom\dom_html_opt_group_element_get_disabled(input_opt_group input_disabled)
+document.dom\libdom\dom_html_opt_group_element_get_disabled(input_opt_group input_disabled)
 ```
 
 **C implementation:** [html_opt_group_element.c:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_opt_group_element.c&lang=en#line-97)
@@ -15304,7 +15304,7 @@ dom_exception dom_html_opt_group_element_get_label ( dom_html_opt_group_element 
 **Call shape [`dom_html_opt_group_element_get_label`](../document.lm2#L31025):**
 
 ```lm2
-document\dom\libdom\dom_html_opt_group_element_get_label(input_opt_group input_label)
+document.dom\libdom\dom_html_opt_group_element_get_label(input_opt_group input_label)
 ```
 
 **Macro-generated implementation:** [html_opt_group_element.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_opt_group_element.c&lang=en#line-218) · [macro body: html_opt_group_element.c:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_opt_group_element.c&lang=en#line-181)
@@ -15337,7 +15337,7 @@ dom_exception dom_html_opt_group_element_set_disabled ( dom_html_opt_group_eleme
 **Call shape [`dom_html_opt_group_element_set_disabled`](../document.lm2#L30987):**
 
 ```lm2
-document\dom\libdom\dom_html_opt_group_element_set_disabled(input_opt_group input_disabled)
+document.dom\libdom\dom_html_opt_group_element_set_disabled(input_opt_group input_disabled)
 ```
 
 **C implementation:** [html_opt_group_element.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_opt_group_element.c&lang=en#line-111)
@@ -15368,7 +15368,7 @@ dom_exception dom_html_opt_group_element_set_label ( dom_html_opt_group_element 
 **Call shape [`dom_html_opt_group_element_set_label`](../document.lm2#L30999):**
 
 ```lm2
-document\dom\libdom\dom_html_opt_group_element_set_label(input_opt_group input_label)
+document.dom\libdom\dom_html_opt_group_element_set_label(input_opt_group input_label)
 ```
 
 **Macro-generated implementation:** [html_opt_group_element.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_opt_group_element.c&lang=en#line-218) · [macro body: html_opt_group_element.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_opt_group_element.c&lang=en#line-198)
@@ -15401,7 +15401,7 @@ dom_exception dom_html_option_element_get_default_selected ( dom_html_option_ele
 **Call shape [`dom_html_option_element_get_default_selected`](../document.lm2#L31120):**
 
 ```lm2
-document\dom\libdom\dom_html_option_element_get_default_selected(input_option input_default_selected)
+document.dom\libdom\dom_html_option_element_get_default_selected(input_option input_default_selected)
 ```
 
 **C implementation:** [html_option_element.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_option_element.c&lang=en#line-130)
@@ -15434,7 +15434,7 @@ dom_exception dom_html_option_element_get_disabled ( dom_html_option_element * o
 **Call shape [`dom_html_option_element_get_disabled`](../document.lm2#L31133):**
 
 ```lm2
-document\dom\libdom\dom_html_option_element_get_disabled(input_option input_disabled)
+document.dom\libdom\dom_html_option_element_get_disabled(input_option input_disabled)
 ```
 
 **C implementation:** [html_option_element.c:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_option_element.c&lang=en#line-281)
@@ -15467,7 +15467,7 @@ dom_exception dom_html_option_element_get_form ( dom_html_option_element * optio
 **Call shape [`dom_html_option_element_get_form`](../document.lm2#L31159):**
 
 ```lm2
-document\dom\libdom\dom_html_option_element_get_form(input_option input_form)
+document.dom\libdom\dom_html_option_element_get_form(input_option input_form)
 ```
 
 **C implementation:** [html_option_element.c:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_option_element.c&lang=en#line-95)
@@ -15500,7 +15500,7 @@ dom_exception dom_html_option_element_get_index ( dom_html_option_element * opti
 **Call shape [`dom_html_option_element_get_index`](../document.lm2#L31106):**
 
 ```lm2
-document\dom\libdom\dom_html_option_element_get_index(input_option input_index)
+document.dom\libdom\dom_html_option_element_get_index(input_option input_index)
 ```
 
 **C implementation:** [html_option_element.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_option_element.c&lang=en#line-255)
@@ -15533,7 +15533,7 @@ dom_exception dom_html_option_element_get_label ( dom_html_option_element * opti
 **Call shape [`dom_html_option_element_get_label`](../document.lm2#L31173):**
 
 ```lm2
-document\dom\libdom\dom_html_option_element_get_label(input_option input_label)
+document.dom\libdom\dom_html_option_element_get_label(input_option input_label)
 ```
 
 **C implementation:** [html_option_element.c:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_option_element.c&lang=en#line-309)
@@ -15566,7 +15566,7 @@ dom_exception dom_html_option_element_get_selected ( dom_html_option_element * o
 **Call shape [`dom_html_option_element_get_selected`](../document.lm2#L31146):**
 
 ```lm2
-document\dom\libdom\dom_html_option_element_get_selected(input_option input_selected)
+document.dom\libdom\dom_html_option_element_get_selected(input_option input_selected)
 ```
 
 **C implementation:** [html_option_element.c:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_option_element.c&lang=en#line-345)
@@ -15599,7 +15599,7 @@ dom_exception dom_html_option_element_get_text ( dom_html_option_element * optio
 **Call shape [`dom_html_option_element_get_text`](../document.lm2#L31186):**
 
 ```lm2
-document\dom\libdom\dom_html_option_element_get_text(input_option input_text)
+document.dom\libdom\dom_html_option_element_get_text(input_option input_text)
 ```
 
 **C implementation:** [html_option_element.c:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_option_element.c&lang=en#line-241)
@@ -15632,7 +15632,7 @@ dom_exception dom_html_option_element_get_value ( dom_html_option_element * opti
 **Call shape [`dom_html_option_element_get_value`](../document.lm2#L31199):**
 
 ```lm2
-document\dom\libdom\dom_html_option_element_get_value(input_option input_value)
+document.dom\libdom\dom_html_option_element_get_value(input_option input_value)
 ```
 
 **C implementation:** [html_option_element.c:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_option_element.c&lang=en#line-373)
@@ -15665,7 +15665,7 @@ dom_exception dom_html_option_element_set_default_selected ( dom_html_option_ele
 **Call shape [`dom_html_option_element_set_default_selected`](../document.lm2#L31039):**
 
 ```lm2
-document\dom\libdom\dom_html_option_element_set_default_selected(input_option input_default_selected)
+document.dom\libdom\dom_html_option_element_set_default_selected(input_option input_default_selected)
 ```
 
 **C implementation:** [html_option_element.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_option_element.c&lang=en#line-145)
@@ -15698,7 +15698,7 @@ dom_exception dom_html_option_element_set_disabled ( dom_html_option_element * o
 **Call shape [`dom_html_option_element_set_disabled`](../document.lm2#L31052):**
 
 ```lm2
-document\dom\libdom\dom_html_option_element_set_disabled(input_option input_disabled)
+document.dom\libdom\dom_html_option_element_set_disabled(input_option input_disabled)
 ```
 
 **C implementation:** [html_option_element.c:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_option_element.c&lang=en#line-295)
@@ -15731,7 +15731,7 @@ dom_exception dom_html_option_element_set_label ( dom_html_option_element * opti
 **Call shape [`dom_html_option_element_set_label`](../document.lm2#L31079):**
 
 ```lm2
-document\dom\libdom\dom_html_option_element_set_label(input_option input_label)
+document.dom\libdom\dom_html_option_element_set_label(input_option input_label)
 ```
 
 **C implementation:** [html_option_element.c:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_option_element.c&lang=en#line-327)
@@ -15764,7 +15764,7 @@ dom_exception dom_html_option_element_set_selected ( dom_html_option_element * o
 **Call shape [`dom_html_option_element_set_selected`](../document.lm2#L31065):**
 
 ```lm2
-document\dom\libdom\dom_html_option_element_set_selected(input_option input_selected)
+document.dom\libdom\dom_html_option_element_set_selected(input_option input_selected)
 ```
 
 **C implementation:** [html_option_element.c:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_option_element.c&lang=en#line-359)
@@ -15797,7 +15797,7 @@ dom_exception dom_html_option_element_set_value ( dom_html_option_element * opti
 **Call shape [`dom_html_option_element_set_value`](../document.lm2#L31092):**
 
 ```lm2
-document\dom\libdom\dom_html_option_element_set_value(input_option input_value)
+document.dom\libdom\dom_html_option_element_set_value(input_option input_value)
 ```
 
 **C implementation:** [html_option_element.c:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_option_element.c&lang=en#line-402)
@@ -15830,7 +15830,7 @@ dom_exception dom_html_options_collection_get_length ( dom_html_options_collecti
 **Call shape [`dom_html_options_collection_get_length`](../document.lm2#L31229):**
 
 ```lm2
-document\dom\libdom\dom_html_options_collection_get_length(input_col input_len)
+document.dom\libdom\dom_html_options_collection_get_length(input_col input_len)
 ```
 
 **C implementation:** [html_options_collection.c:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_options_collection.c&lang=en#line-97)
@@ -15864,7 +15864,7 @@ dom_exception dom_html_options_collection_item ( dom_html_options_collection * c
 **Call shape [`dom_html_options_collection_item`](../document.lm2#L31259):**
 
 ```lm2
-document\dom\libdom\dom_html_options_collection_item(input_col input_index input_node)
+document.dom\libdom\dom_html_options_collection_item(input_col input_index input_node)
 ```
 
 **C implementation:** [html_options_collection.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_options_collection.c&lang=en#line-128)
@@ -15898,7 +15898,7 @@ dom_exception dom_html_options_collection_named_item ( dom_html_options_collecti
 **Call shape [`dom_html_options_collection_named_item`](../document.lm2#L31215):**
 
 ```lm2
-document\dom\libdom\dom_html_options_collection_named_item(input_col input_name input_node)
+document.dom\libdom\dom_html_options_collection_named_item(input_col input_name input_node)
 ```
 
 **C implementation:** [html_options_collection.c:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_options_collection.c&lang=en#line-142)
@@ -15928,7 +15928,7 @@ void dom_html_options_collection_ref ( dom_html_options_collection * col )
 **Call shape [`dom_html_options_collection_ref`](../document.lm2#L35775):**
 
 ```lm2
-document\dom\libdom\dom_html_options_collection_ref(input_col)
+document.dom\libdom\dom_html_options_collection_ref(input_col)
 ```
 
 <details>
@@ -15968,7 +15968,7 @@ dom_exception dom_html_options_collection_set_length ( dom_html_options_collecti
 **Call shape [`dom_html_options_collection_set_length`](../document.lm2#L31243):**
 
 ```lm2
-document\dom\libdom\dom_html_options_collection_set_length(input_col input_len)
+document.dom\libdom\dom_html_options_collection_set_length(input_col input_len)
 ```
 
 **C implementation:** [html_options_collection.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_options_collection.c&lang=en#line-110)
@@ -15998,7 +15998,7 @@ void dom_html_options_collection_unref ( dom_html_options_collection * col )
 **Call shape [`dom_html_options_collection_unref`](../document.lm2#L35781):**
 
 ```lm2
-document\dom\libdom\dom_html_options_collection_unref(input_col)
+document.dom\libdom\dom_html_options_collection_unref(input_col)
 ```
 
 <details>
@@ -16036,7 +16036,7 @@ dom_exception dom_html_paragraph_element_get_align ( dom_html_paragraph_element 
 **Call shape [`dom_html_paragraph_element_get_align`](../document.lm2#L31283):**
 
 ```lm2
-document\dom\libdom\dom_html_paragraph_element_get_align(input_element input_align)
+document.dom\libdom\dom_html_paragraph_element_get_align(input_element input_align)
 ```
 
 **Macro-generated implementation:** [html_paragraph_element.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_paragraph_element.c&lang=en#line-187) · [macro body: html_paragraph_element.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_paragraph_element.c&lang=en#line-150)
@@ -16067,7 +16067,7 @@ dom_exception dom_html_paragraph_element_set_align ( dom_html_paragraph_element 
 **Call shape [`dom_html_paragraph_element_set_align`](../document.lm2#L31271):**
 
 ```lm2
-document\dom\libdom\dom_html_paragraph_element_set_align(input_element input_align)
+document.dom\libdom\dom_html_paragraph_element_set_align(input_element input_align)
 ```
 
 **Macro-generated implementation:** [html_paragraph_element.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_paragraph_element.c&lang=en#line-187) · [macro body: html_paragraph_element.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_paragraph_element.c&lang=en#line-167)
@@ -16098,7 +16098,7 @@ dom_exception dom_html_param_element_get_name ( dom_html_param_element * element
 **Call shape [`dom_html_param_element_get_name`](../document.lm2#L31362):**
 
 ```lm2
-document\dom\libdom\dom_html_param_element_get_name(input_element input_name)
+document.dom\libdom\dom_html_param_element_get_name(input_element input_name)
 ```
 
 **Macro-generated implementation:** [html_param_element.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=en#line-186) · [macro body: html_param_element.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=en#line-150)
@@ -16129,7 +16129,7 @@ dom_exception dom_html_param_element_get_type ( dom_html_param_element * element
 **Call shape [`dom_html_param_element_get_type`](../document.lm2#L31373):**
 
 ```lm2
-document\dom\libdom\dom_html_param_element_get_type(input_element input_type)
+document.dom\libdom\dom_html_param_element_get_type(input_element input_type)
 ```
 
 **Macro-generated implementation:** [html_param_element.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=en#line-187) · [macro body: html_param_element.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=en#line-150)
@@ -16160,7 +16160,7 @@ dom_exception dom_html_param_element_get_value ( dom_html_param_element * ele , 
 **Call shape [`dom_html_param_element_get_value`](../document.lm2#L31340):**
 
 ```lm2
-document\dom\libdom\dom_html_param_element_get_value(input_ele input_value)
+document.dom\libdom\dom_html_param_element_get_value(input_ele input_value)
 ```
 
 **Macro-generated implementation:** [html_param_element.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=en#line-188) · [macro body: html_param_element.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=en#line-150)
@@ -16191,7 +16191,7 @@ dom_exception dom_html_param_element_get_value_type ( dom_html_param_element * e
 **Call shape [`dom_html_param_element_get_value_type`](../document.lm2#L31351):**
 
 ```lm2
-document\dom\libdom\dom_html_param_element_get_value_type(input_ele input_value_type)
+document.dom\libdom\dom_html_param_element_get_value_type(input_ele input_value_type)
 ```
 
 **Macro-generated implementation:** [html_param_element.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=en#line-189) · [macro body: html_param_element.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=en#line-150)
@@ -16222,7 +16222,7 @@ dom_exception dom_html_param_element_set_name ( dom_html_param_element * element
 **Call shape [`dom_html_param_element_set_name`](../document.lm2#L31328):**
 
 ```lm2
-document\dom\libdom\dom_html_param_element_set_name(input_element input_name)
+document.dom\libdom\dom_html_param_element_set_name(input_element input_name)
 ```
 
 **Macro-generated implementation:** [html_param_element.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=en#line-186) · [macro body: html_param_element.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=en#line-167)
@@ -16253,7 +16253,7 @@ dom_exception dom_html_param_element_set_type ( dom_html_param_element * ele , d
 **Call shape [`dom_html_param_element_set_type`](../document.lm2#L31295):**
 
 ```lm2
-document\dom\libdom\dom_html_param_element_set_type(input_ele input_type)
+document.dom\libdom\dom_html_param_element_set_type(input_ele input_type)
 ```
 
 **Macro-generated implementation:** [html_param_element.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=en#line-187) · [macro body: html_param_element.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=en#line-167)
@@ -16284,7 +16284,7 @@ dom_exception dom_html_param_element_set_value ( dom_html_param_element * ele , 
 **Call shape [`dom_html_param_element_set_value`](../document.lm2#L31306):**
 
 ```lm2
-document\dom\libdom\dom_html_param_element_set_value(input_ele input_value)
+document.dom\libdom\dom_html_param_element_set_value(input_ele input_value)
 ```
 
 **Macro-generated implementation:** [html_param_element.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=en#line-188) · [macro body: html_param_element.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=en#line-167)
@@ -16315,7 +16315,7 @@ dom_exception dom_html_param_element_set_value_type ( dom_html_param_element * e
 **Call shape [`dom_html_param_element_set_value_type`](../document.lm2#L31317):**
 
 ```lm2
-document\dom\libdom\dom_html_param_element_set_value_type(input_ele input_value_type)
+document.dom\libdom\dom_html_param_element_set_value_type(input_ele input_value_type)
 ```
 
 **Macro-generated implementation:** [html_param_element.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=en#line-189) · [macro body: html_param_element.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=en#line-167)
@@ -16348,7 +16348,7 @@ dom_exception dom_html_pre_element_get_width ( dom_html_pre_element * element , 
 **Call shape [`dom_html_pre_element_get_width`](../document.lm2#L31399):**
 
 ```lm2
-document\dom\libdom\dom_html_pre_element_get_width(input_element input_width)
+document.dom\libdom\dom_html_pre_element_get_width(input_element input_width)
 ```
 
 **C implementation:** [html_pre_element.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_pre_element.c&lang=en#line-92)
@@ -16381,7 +16381,7 @@ dom_exception dom_html_pre_element_set_width ( dom_html_pre_element * element , 
 **Call shape [`dom_html_pre_element_set_width`](../document.lm2#L31386):**
 
 ```lm2
-document\dom\libdom\dom_html_pre_element_set_width(input_element input_width)
+document.dom\libdom\dom_html_pre_element_set_width(input_element input_width)
 ```
 
 **C implementation:** [html_pre_element.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_pre_element.c&lang=en#line-104)
@@ -16412,7 +16412,7 @@ dom_exception dom_html_quote_element_get_cite ( dom_html_quote_element * element
 **Call shape [`dom_html_quote_element_get_cite`](../document.lm2#L31423):**
 
 ```lm2
-document\dom\libdom\dom_html_quote_element_get_cite(input_element input_cite)
+document.dom\libdom\dom_html_quote_element_get_cite(input_element input_cite)
 ```
 
 **Macro-generated implementation:** [html_quote_element.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_quote_element.c&lang=en#line-187) · [macro body: html_quote_element.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_quote_element.c&lang=en#line-150)
@@ -16443,7 +16443,7 @@ dom_exception dom_html_quote_element_set_cite ( dom_html_quote_element * element
 **Call shape [`dom_html_quote_element_set_cite`](../document.lm2#L31411):**
 
 ```lm2
-document\dom\libdom\dom_html_quote_element_set_cite(input_element input_cite)
+document.dom\libdom\dom_html_quote_element_set_cite(input_element input_cite)
 ```
 
 **Macro-generated implementation:** [html_quote_element.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_quote_element.c&lang=en#line-187) · [macro body: html_quote_element.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_quote_element.c&lang=en#line-167)
@@ -16476,7 +16476,7 @@ dom_exception dom_html_script_element_get_async ( dom_html_script_element * ele 
 **Call shape [`dom_html_script_element_get_async`](../document.lm2#L31561):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_get_async(input_ele input_async)
+document.dom\libdom\dom_html_script_element_get_async(input_ele input_async)
 ```
 
 **C implementation:** [html_script_element.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=en#line-230)
@@ -16507,7 +16507,7 @@ dom_exception dom_html_script_element_get_charset ( dom_html_script_element * el
 **Call shape [`dom_html_script_element_get_charset`](../document.lm2#L31586):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_get_charset(input_ele input_charset)
+document.dom\libdom\dom_html_script_element_get_charset(input_ele input_charset)
 ```
 
 **Macro-generated implementation:** [html_script_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=en#line-191) · [macro body: html_script_element.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=en#line-152)
@@ -16540,7 +16540,7 @@ dom_exception dom_html_script_element_get_defer ( dom_html_script_element * ele 
 **Call shape [`dom_html_script_element_get_defer`](../document.lm2#L31574):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_get_defer(input_ele input_defer)
+document.dom\libdom\dom_html_script_element_get_defer(input_ele input_defer)
 ```
 
 **C implementation:** [html_script_element.c:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=en#line-202)
@@ -16571,7 +16571,7 @@ dom_exception dom_html_script_element_get_event ( dom_html_script_element * elem
 **Call shape [`dom_html_script_element_get_event`](../document.lm2#L31619):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_get_event(input_element input_event)
+document.dom\libdom\dom_html_script_element_get_event(input_element input_event)
 ```
 
 **Macro-generated implementation:** [html_script_element.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=en#line-190) · [macro body: html_script_element.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=en#line-152)
@@ -16604,7 +16604,7 @@ dom_exception dom_html_script_element_get_flags ( dom_html_script_element * ele 
 **Call shape [`dom_html_script_element_get_flags`](../document.lm2#L31478):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_get_flags(input_ele input_flags)
+document.dom\libdom\dom_html_script_element_get_flags(input_ele input_flags)
 ```
 
 **C implementation:** [html_script_element.c:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=en#line-286)
@@ -16635,7 +16635,7 @@ dom_exception dom_html_script_element_get_html_for ( dom_html_script_element * e
 **Call shape [`dom_html_script_element_get_html_for`](../document.lm2#L31630):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_get_html_for(input_element input_html_for)
+document.dom\libdom\dom_html_script_element_get_html_for(input_element input_html_for)
 ```
 
 **Macro-generated implementation:** [html_script_element.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=en#line-189) · [macro body: html_script_element.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=en#line-152)
@@ -16666,7 +16666,7 @@ dom_exception dom_html_script_element_get_src ( dom_html_script_element * ele , 
 **Call shape [`dom_html_script_element_get_src`](../document.lm2#L31597):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_get_src(input_ele input_src)
+document.dom\libdom\dom_html_script_element_get_src(input_ele input_src)
 ```
 
 **Macro-generated implementation:** [html_script_element.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=en#line-192) · [macro body: html_script_element.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=en#line-152)
@@ -16699,7 +16699,7 @@ dom_exception dom_html_script_element_get_text ( dom_html_script_element * eleme
 **Call shape [`dom_html_script_element_get_text`](../document.lm2#L31643):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_get_text(input_element input_text)
+document.dom\libdom\dom_html_script_element_get_text(input_element input_text)
 ```
 
 **C implementation:** [html_script_element.c:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=en#line-258)
@@ -16730,7 +16730,7 @@ dom_exception dom_html_script_element_get_type ( dom_html_script_element * ele ,
 **Call shape [`dom_html_script_element_get_type`](../document.lm2#L31608):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_get_type(input_ele input_type)
+document.dom\libdom\dom_html_script_element_get_type(input_ele input_type)
 ```
 
 **Macro-generated implementation:** [html_script_element.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=en#line-193) · [macro body: html_script_element.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=en#line-152)
@@ -16763,7 +16763,7 @@ dom_exception dom_html_script_element_set_async ( dom_html_script_element * ele 
 **Call shape [`dom_html_script_element_set_async`](../document.lm2#L31451):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_set_async(input_ele input_async)
+document.dom\libdom\dom_html_script_element_set_async(input_ele input_async)
 ```
 
 **C implementation:** [html_script_element.c:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=en#line-244)
@@ -16794,7 +16794,7 @@ dom_exception dom_html_script_element_set_charset ( dom_html_script_element * el
 **Call shape [`dom_html_script_element_set_charset`](../document.lm2#L31490):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_set_charset(input_ele input_charset)
+document.dom\libdom\dom_html_script_element_set_charset(input_ele input_charset)
 ```
 
 **Macro-generated implementation:** [html_script_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=en#line-191) · [macro body: html_script_element.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=en#line-169)
@@ -16827,7 +16827,7 @@ dom_exception dom_html_script_element_set_defer ( dom_html_script_element * ele 
 **Call shape [`dom_html_script_element_set_defer`](../document.lm2#L31464):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_set_defer(input_ele input_defer)
+document.dom\libdom\dom_html_script_element_set_defer(input_ele input_defer)
 ```
 
 **C implementation:** [html_script_element.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=en#line-216)
@@ -16858,7 +16858,7 @@ dom_exception dom_html_script_element_set_event ( dom_html_script_element * ele 
 **Call shape [`dom_html_script_element_set_event`](../document.lm2#L31501):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_set_event(input_ele input_event)
+document.dom\libdom\dom_html_script_element_set_event(input_ele input_event)
 ```
 
 **Macro-generated implementation:** [html_script_element.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=en#line-190) · [macro body: html_script_element.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=en#line-169)
@@ -16891,7 +16891,7 @@ dom_exception dom_html_script_element_set_flags ( dom_html_script_element * ele 
 **Call shape [`dom_html_script_element_set_flags`](../document.lm2#L31437):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_set_flags(input_ele input_flags)
+document.dom\libdom\dom_html_script_element_set_flags(input_ele input_flags)
 ```
 
 **C implementation:** [html_script_element.c:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=en#line-305)
@@ -16922,7 +16922,7 @@ dom_exception dom_html_script_element_set_html_for ( dom_html_script_element * e
 **Call shape [`dom_html_script_element_set_html_for`](../document.lm2#L31534):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_set_html_for(input_element input_html_for)
+document.dom\libdom\dom_html_script_element_set_html_for(input_element input_html_for)
 ```
 
 **Macro-generated implementation:** [html_script_element.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=en#line-189) · [macro body: html_script_element.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=en#line-169)
@@ -16953,7 +16953,7 @@ dom_exception dom_html_script_element_set_src ( dom_html_script_element * ele , 
 **Call shape [`dom_html_script_element_set_src`](../document.lm2#L31512):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_set_src(input_ele input_src)
+document.dom\libdom\dom_html_script_element_set_src(input_ele input_src)
 ```
 
 **Macro-generated implementation:** [html_script_element.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=en#line-192) · [macro body: html_script_element.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=en#line-169)
@@ -16986,7 +16986,7 @@ dom_exception dom_html_script_element_set_text ( dom_html_script_element * eleme
 **Call shape [`dom_html_script_element_set_text`](../document.lm2#L31547):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_set_text(input_element input_text)
+document.dom\libdom\dom_html_script_element_set_text(input_element input_text)
 ```
 
 **C implementation:** [html_script_element.c:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=en#line-272)
@@ -17017,7 +17017,7 @@ dom_exception dom_html_script_element_set_type ( dom_html_script_element * ele ,
 **Call shape [`dom_html_script_element_set_type`](../document.lm2#L31523):**
 
 ```lm2
-document\dom\libdom\dom_html_script_element_set_type(input_ele input_type)
+document.dom\libdom\dom_html_script_element_set_type(input_ele input_type)
 ```
 
 **Macro-generated implementation:** [html_script_element.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=en#line-193) · [macro body: html_script_element.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=en#line-169)
@@ -17049,7 +17049,7 @@ dom_exception dom_html_select_element_blur ( struct dom_html_select_element * el
 **Call shape [`dom_html_select_element_blur`](../document.lm2#L35975):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_blur(input_ele)
+document.dom\libdom\dom_html_select_element_blur(input_ele)
 ```
 
 **C implementation:** [html_select_element.c:693](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-693)
@@ -17081,7 +17081,7 @@ dom_exception dom_html_select_element_focus ( struct dom_html_select_element * e
 **Call shape [`dom_html_select_element_focus`](../document.lm2#L35982):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_focus(input_ele)
+document.dom\libdom\dom_html_select_element_focus(input_ele)
 ```
 
 **C implementation:** [html_select_element.c:713](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-713)
@@ -17114,7 +17114,7 @@ dom_exception dom_html_select_element_get_disabled ( dom_html_select_element * e
 **Call shape [`dom_html_select_element_get_disabled`](../document.lm2#L31797):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_get_disabled(input_ele input_disabled)
+document.dom\libdom\dom_html_select_element_get_disabled(input_ele input_disabled)
 ```
 
 **C implementation:** [html_select_element.c:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-497)
@@ -17147,7 +17147,7 @@ dom_exception dom_html_select_element_get_form ( dom_html_select_element * ele ,
 **Call shape [`dom_html_select_element_get_form`](../document.lm2#L31824):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_get_form(input_ele input_form)
+document.dom\libdom\dom_html_select_element_get_form(input_ele input_form)
 ```
 
 **C implementation:** [html_select_element.c:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-465)
@@ -17180,7 +17180,7 @@ dom_exception dom_html_select_element_get_length ( dom_html_select_element * ele
 **Call shape [`dom_html_select_element_get_length`](../document.lm2#L31907):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_get_length(input_ele input_len)
+document.dom\libdom\dom_html_select_element_get_length(input_ele input_len)
 ```
 
 **C implementation:** [html_select_element.c:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-423)
@@ -17213,7 +17213,7 @@ dom_exception dom_html_select_element_get_multiple ( dom_html_select_element * e
 **Call shape [`dom_html_select_element_get_multiple`](../document.lm2#L31810):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_get_multiple(input_ele input_multiple)
+document.dom\libdom\dom_html_select_element_get_multiple(input_ele input_multiple)
 ```
 
 **C implementation:** [html_select_element.c:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-525)
@@ -17246,7 +17246,7 @@ dom_exception dom_html_select_element_get_name ( dom_html_select_element * ele ,
 **Call shape [`dom_html_select_element_get_name`](../document.lm2#L31838):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_get_name(input_ele input_name)
+document.dom\libdom\dom_html_select_element_get_name(input_ele input_name)
 ```
 
 **C implementation:** [html_select_element.c:553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-553)
@@ -17279,7 +17279,7 @@ dom_exception dom_html_select_element_get_selected_index ( dom_html_select_eleme
 **Call shape [`dom_html_select_element_get_selected_index`](../document.lm2#L31757):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_get_selected_index(input_ele input_index)
+document.dom\libdom\dom_html_select_element_get_selected_index(input_ele input_index)
 ```
 
 **C implementation:** [html_select_element.c:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-206)
@@ -17312,7 +17312,7 @@ dom_exception dom_html_select_element_get_size ( dom_html_select_element * ele ,
 **Call shape [`dom_html_select_element_get_size`](../document.lm2#L31770):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_get_size(input_ele input_size)
+document.dom\libdom\dom_html_select_element_get_size(input_ele input_size)
 ```
 
 **C implementation:** [html_select_element.c:586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-586)
@@ -17345,7 +17345,7 @@ dom_exception dom_html_select_element_get_tab_index ( dom_html_select_element * 
 **Call shape [`dom_html_select_element_get_tab_index`](../document.lm2#L31783):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_get_tab_index(input_ele input_tab_index)
+document.dom\libdom\dom_html_select_element_get_tab_index(input_ele input_tab_index)
 ```
 
 **C implementation:** [html_select_element.c:614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-614)
@@ -17378,7 +17378,7 @@ dom_exception dom_html_select_element_get_type ( dom_html_select_element * ele ,
 **Call shape [`dom_html_select_element_get_type`](../document.lm2#L31851):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_get_type(input_ele input_type)
+document.dom\libdom\dom_html_select_element_get_type(input_ele input_type)
 ```
 
 **C implementation:** [html_select_element.c:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-180)
@@ -17411,7 +17411,7 @@ dom_exception dom_html_select_element_get_value ( dom_html_select_element * ele 
 **Call shape [`dom_html_select_element_get_value`](../document.lm2#L31864):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_get_value(input_ele input_value)
+document.dom\libdom\dom_html_select_element_get_value(input_ele input_value)
 ```
 
 **C implementation:** [html_select_element.c:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-303)
@@ -17442,7 +17442,7 @@ dom_exception dom_html_select_element_remove ( dom_html_select_element * ele , i
 **Call shape [`dom_html_select_element_remove`](../document.lm2#L31655):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_remove(input_ele input_index)
+document.dom\libdom\dom_html_select_element_remove(input_ele input_index)
 ```
 
 **C implementation:** [html_select_element.c:650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-650)
@@ -17475,7 +17475,7 @@ dom_exception dom_html_select_element_set_disabled ( dom_html_select_element * e
 **Call shape [`dom_html_select_element_set_disabled`](../document.lm2#L31703):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_set_disabled(input_ele input_disabled)
+document.dom\libdom\dom_html_select_element_set_disabled(input_ele input_disabled)
 ```
 
 **C implementation:** [html_select_element.c:511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-511)
@@ -17510,7 +17510,7 @@ todo: how to deal with set the len of the children option objects?
 **Call shape [`dom_html_select_element_set_length`](../document.lm2#L31921):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_set_length(input_ele input_len)
+document.dom\libdom\dom_html_select_element_set_length(input_ele input_len)
 ```
 
 **C implementation:** [html_select_element.c:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-449)
@@ -17543,7 +17543,7 @@ dom_exception dom_html_select_element_set_multiple ( dom_html_select_element * e
 **Call shape [`dom_html_select_element_set_multiple`](../document.lm2#L31716):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_set_multiple(input_ele input_multiple)
+document.dom\libdom\dom_html_select_element_set_multiple(input_ele input_multiple)
 ```
 
 **C implementation:** [html_select_element.c:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-539)
@@ -17576,7 +17576,7 @@ dom_exception dom_html_select_element_set_name ( dom_html_select_element * ele ,
 **Call shape [`dom_html_select_element_set_name`](../document.lm2#L31730):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_set_name(input_ele input_name)
+document.dom\libdom\dom_html_select_element_set_name(input_ele input_name)
 ```
 
 **C implementation:** [html_select_element.c:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-569)
@@ -17609,7 +17609,7 @@ dom_exception dom_html_select_element_set_selected_index ( dom_html_select_eleme
 **Call shape [`dom_html_select_element_set_selected_index`](../document.lm2#L31663):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_set_selected_index(input_ele input_index)
+document.dom\libdom\dom_html_select_element_set_selected_index(input_ele input_index)
 ```
 
 **C implementation:** [html_select_element.c:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-264)
@@ -17642,7 +17642,7 @@ dom_exception dom_html_select_element_set_size ( dom_html_select_element * ele ,
 **Call shape [`dom_html_select_element_set_size`](../document.lm2#L31676):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_set_size(input_ele input_size)
+document.dom\libdom\dom_html_select_element_set_size(input_ele input_size)
 ```
 
 <a id="worked-capi_3d4d14ddae1d214d"></a>
@@ -17651,7 +17651,7 @@ document\dom\libdom\dom_html_select_element_set_size(input_ele input_size)
 Call `dom_html_select_element_set_size` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :document\dom\libdom\dom_exception document\dom\libdom\dom_html_select_element_set_size(ele size)
+observed :document.dom\libdom\dom_exception document.dom\libdom\dom_html_select_element_set_size(ele size)
 matched :int (observed = expectedStatus)
 ```
 
@@ -17687,7 +17687,7 @@ dom_exception dom_html_select_element_set_tab_index ( dom_html_select_element * 
 **Call shape [`dom_html_select_element_set_tab_index`](../document.lm2#L31689):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_set_tab_index(input_ele input_tab_index)
+document.dom\libdom\dom_html_select_element_set_tab_index(input_ele input_tab_index)
 ```
 
 **C implementation:** [html_select_element.c:628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-628)
@@ -17720,7 +17720,7 @@ dom_exception dom_html_select_element_set_value ( dom_html_select_element * ele 
 **Call shape [`dom_html_select_element_set_value`](../document.lm2#L31743):**
 
 ```lm2
-document\dom\libdom\dom_html_select_element_set_value(input_ele input_value)
+document.dom\libdom\dom_html_select_element_set_value(input_ele input_value)
 ```
 
 **C implementation:** [html_select_element.c:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-363)
@@ -17753,7 +17753,7 @@ dom_exception dom_html_style_element_get_disabled ( dom_html_style_element * ele
 **Call shape [`dom_html_style_element_get_disabled`](../document.lm2#L31972):**
 
 ```lm2
-document\dom\libdom\dom_html_style_element_get_disabled(input_ele input_disabled)
+document.dom\libdom\dom_html_style_element_get_disabled(input_ele input_disabled)
 ```
 
 **C implementation:** [html_style_element.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_style_element.c&lang=en#line-193)
@@ -17784,7 +17784,7 @@ dom_exception dom_html_style_element_get_media ( dom_html_style_element * ele , 
 **Call shape [`dom_html_style_element_get_media`](../document.lm2#L31984):**
 
 ```lm2
-document\dom\libdom\dom_html_style_element_get_media(input_ele input_media)
+document.dom\libdom\dom_html_style_element_get_media(input_ele input_media)
 ```
 
 **Macro-generated implementation:** [html_style_element.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_style_element.c&lang=en#line-184) · [macro body: html_style_element.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_style_element.c&lang=en#line-147)
@@ -17815,7 +17815,7 @@ dom_exception dom_html_style_element_get_type ( dom_html_style_element * ele , d
 **Call shape [`dom_html_style_element_get_type`](../document.lm2#L31995):**
 
 ```lm2
-document\dom\libdom\dom_html_style_element_get_type(input_ele input_type)
+document.dom\libdom\dom_html_style_element_get_type(input_ele input_type)
 ```
 
 **Macro-generated implementation:** [html_style_element.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_style_element.c&lang=en#line-183) · [macro body: html_style_element.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_style_element.c&lang=en#line-147)
@@ -17848,7 +17848,7 @@ dom_exception dom_html_style_element_set_disabled ( dom_html_style_element * ele
 **Call shape [`dom_html_style_element_set_disabled`](../document.lm2#L31935):**
 
 ```lm2
-document\dom\libdom\dom_html_style_element_set_disabled(input_ele input_disabled)
+document.dom\libdom\dom_html_style_element_set_disabled(input_ele input_disabled)
 ```
 
 **C implementation:** [html_style_element.c:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_style_element.c&lang=en#line-207)
@@ -17879,7 +17879,7 @@ dom_exception dom_html_style_element_set_media ( dom_html_style_element * ele , 
 **Call shape [`dom_html_style_element_set_media`](../document.lm2#L31947):**
 
 ```lm2
-document\dom\libdom\dom_html_style_element_set_media(input_ele input_media)
+document.dom\libdom\dom_html_style_element_set_media(input_ele input_media)
 ```
 
 **Macro-generated implementation:** [html_style_element.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_style_element.c&lang=en#line-184) · [macro body: html_style_element.c:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_style_element.c&lang=en#line-164)
@@ -17910,7 +17910,7 @@ dom_exception dom_html_style_element_set_type ( dom_html_style_element * ele , d
 **Call shape [`dom_html_style_element_set_type`](../document.lm2#L31958):**
 
 ```lm2
-document\dom\libdom\dom_html_style_element_set_type(input_ele input_type)
+document.dom\libdom\dom_html_style_element_set_type(input_ele input_type)
 ```
 
 **Macro-generated implementation:** [html_style_element.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_style_element.c&lang=en#line-183) · [macro body: html_style_element.c:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_style_element.c&lang=en#line-164)
@@ -17941,7 +17941,7 @@ dom_exception dom_html_table_caption_element_get_align ( dom_html_table_caption_
 **Call shape [`dom_html_table_caption_element_get_align`](../document.lm2#L32019):**
 
 ```lm2
-document\dom\libdom\dom_html_table_caption_element_get_align(input_element input_align)
+document.dom\libdom\dom_html_table_caption_element_get_align(input_element input_align)
 ```
 
 **Macro-generated implementation:** [html_tablecaption_element.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecaption_element.c&lang=en#line-186) · [macro body: html_tablecaption_element.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecaption_element.c&lang=en#line-150)
@@ -17972,7 +17972,7 @@ dom_exception dom_html_table_caption_element_set_align ( dom_html_table_caption_
 **Call shape [`dom_html_table_caption_element_set_align`](../document.lm2#L32007):**
 
 ```lm2
-document\dom\libdom\dom_html_table_caption_element_set_align(input_element input_align)
+document.dom\libdom\dom_html_table_caption_element_set_align(input_element input_align)
 ```
 
 **Macro-generated implementation:** [html_tablecaption_element.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecaption_element.c&lang=en#line-186) · [macro body: html_tablecaption_element.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecaption_element.c&lang=en#line-167)
@@ -18003,7 +18003,7 @@ dom_exception dom_html_table_cell_element_get_abbr ( dom_html_table_cell_element
 **Call shape [`dom_html_table_cell_element_get_abbr`](../document.lm2#L32249):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_get_abbr(input_table_cell input_abbr)
+document.dom\libdom\dom_html_table_cell_element_get_abbr(input_table_cell input_abbr)
 ```
 
 **Macro-generated implementation:** [html_tablecell_element.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-188) · [macro body: html_tablecell_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-151)
@@ -18034,7 +18034,7 @@ dom_exception dom_html_table_cell_element_get_align ( dom_html_table_cell_elemen
 **Call shape [`dom_html_table_cell_element_get_align`](../document.lm2#L32260):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_get_align(input_table_cell input_align)
+document.dom\libdom\dom_html_table_cell_element_get_align(input_table_cell input_align)
 ```
 
 **Macro-generated implementation:** [html_tablecell_element.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-189) · [macro body: html_tablecell_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-151)
@@ -18065,7 +18065,7 @@ dom_exception dom_html_table_cell_element_get_axis ( dom_html_table_cell_element
 **Call shape [`dom_html_table_cell_element_get_axis`](../document.lm2#L32271):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_get_axis(input_table_cell input_axis)
+document.dom\libdom\dom_html_table_cell_element_get_axis(input_table_cell input_axis)
 ```
 
 **Macro-generated implementation:** [html_tablecell_element.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-190) · [macro body: html_tablecell_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-151)
@@ -18096,7 +18096,7 @@ dom_exception dom_html_table_cell_element_get_bg_color ( dom_html_table_cell_ele
 **Call shape [`dom_html_table_cell_element_get_bg_color`](../document.lm2#L32282):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_get_bg_color(input_table_cell input_bg_color)
+document.dom\libdom\dom_html_table_cell_element_get_bg_color(input_table_cell input_bg_color)
 ```
 
 **Macro-generated implementation:** [html_tablecell_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-191) · [macro body: html_tablecell_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-151)
@@ -18129,7 +18129,7 @@ dom_exception dom_html_table_cell_element_get_cell_index ( dom_html_table_cell_e
 **Call shape [`dom_html_table_cell_element_get_cell_index`](../document.lm2#L32074):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_get_cell_index(input_table_cell input_cell_index)
+document.dom\libdom\dom_html_table_cell_element_get_cell_index(input_table_cell input_cell_index)
 ```
 
 **C implementation:** [html_tablecell_element.c:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-207)
@@ -18160,7 +18160,7 @@ dom_exception dom_html_table_cell_element_get_ch ( dom_html_table_cell_element *
 **Call shape [`dom_html_table_cell_element_get_ch`](../document.lm2#L32304):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_get_ch(input_table_cell input_ch)
+document.dom\libdom\dom_html_table_cell_element_get_ch(input_table_cell input_ch)
 ```
 
 **Macro-generated implementation:** [html_tablecell_element.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-192) · [macro body: html_tablecell_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-151)
@@ -18191,7 +18191,7 @@ dom_exception dom_html_table_cell_element_get_ch_off ( dom_html_table_cell_eleme
 **Call shape [`dom_html_table_cell_element_get_ch_off`](../document.lm2#L32293):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_get_ch_off(input_table_cell input_ch_off)
+document.dom\libdom\dom_html_table_cell_element_get_ch_off(input_table_cell input_ch_off)
 ```
 
 **Macro-generated implementation:** [html_tablecell_element.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-193) · [macro body: html_tablecell_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-151)
@@ -18224,7 +18224,7 @@ dom_exception dom_html_table_cell_element_get_col_span ( dom_html_table_cell_ele
 **Call shape [`dom_html_table_cell_element_get_col_span`](../document.lm2#L32210):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_get_col_span(input_table_cell input_col_span)
+document.dom\libdom\dom_html_table_cell_element_get_col_span(input_table_cell input_col_span)
 ```
 
 **C implementation:** [html_tablecell_element.c:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-266)
@@ -18255,7 +18255,7 @@ dom_exception dom_html_table_cell_element_get_headers ( dom_html_table_cell_elem
 **Call shape [`dom_html_table_cell_element_get_headers`](../document.lm2#L32315):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_get_headers(input_table_cell input_headers)
+document.dom\libdom\dom_html_table_cell_element_get_headers(input_table_cell input_headers)
 ```
 
 **Macro-generated implementation:** [html_tablecell_element.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-194) · [macro body: html_tablecell_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-151)
@@ -18286,7 +18286,7 @@ dom_exception dom_html_table_cell_element_get_height ( dom_html_table_cell_eleme
 **Call shape [`dom_html_table_cell_element_get_height`](../document.lm2#L32326):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_get_height(input_table_cell input_height)
+document.dom\libdom\dom_html_table_cell_element_get_height(input_table_cell input_height)
 ```
 
 **Macro-generated implementation:** [html_tablecell_element.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-195) · [macro body: html_tablecell_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-151)
@@ -18319,7 +18319,7 @@ dom_exception dom_html_table_cell_element_get_no_wrap ( dom_html_table_cell_elem
 **Call shape [`dom_html_table_cell_element_get_no_wrap`](../document.lm2#L32237):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_get_no_wrap(input_ele input_no_wrap)
+document.dom\libdom\dom_html_table_cell_element_get_no_wrap(input_ele input_no_wrap)
 ```
 
 **C implementation:** [html_tablecell_element.c:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-322)
@@ -18352,7 +18352,7 @@ dom_exception dom_html_table_cell_element_get_row_span ( dom_html_table_cell_ele
 **Call shape [`dom_html_table_cell_element_get_row_span`](../document.lm2#L32223):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_get_row_span(input_table_cell input_row_span)
+document.dom\libdom\dom_html_table_cell_element_get_row_span(input_table_cell input_row_span)
 ```
 
 **C implementation:** [html_tablecell_element.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-294)
@@ -18383,7 +18383,7 @@ dom_exception dom_html_table_cell_element_get_scope ( dom_html_table_cell_elemen
 **Call shape [`dom_html_table_cell_element_get_scope`](../document.lm2#L32337):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_get_scope(input_table_cell input_scope)
+document.dom\libdom\dom_html_table_cell_element_get_scope(input_table_cell input_scope)
 ```
 
 **Macro-generated implementation:** [html_tablecell_element.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-196) · [macro body: html_tablecell_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-151)
@@ -18414,7 +18414,7 @@ dom_exception dom_html_table_cell_element_get_v_align ( dom_html_table_cell_elem
 **Call shape [`dom_html_table_cell_element_get_v_align`](../document.lm2#L32348):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_get_v_align(input_table_cell input_v_align)
+document.dom\libdom\dom_html_table_cell_element_get_v_align(input_table_cell input_v_align)
 ```
 
 **Macro-generated implementation:** [html_tablecell_element.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-197) · [macro body: html_tablecell_element.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-151)
@@ -18445,7 +18445,7 @@ dom_exception dom_html_table_cell_element_get_width ( dom_html_table_cell_elemen
 **Call shape [`dom_html_table_cell_element_get_width`](../document.lm2#L32359):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_get_width(input_table_cell input_width)
+document.dom\libdom\dom_html_table_cell_element_get_width(input_table_cell input_width)
 ```
 
 <a id="worked-capi_86a09224c66186af"></a>
@@ -18454,7 +18454,7 @@ document\dom\libdom\dom_html_table_cell_element_get_width(input_table_cell input
 Call `dom_html_table_cell_element_get_width` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :document\dom\libdom\dom_exception document\dom\libdom\dom_html_table_cell_element_get_width(table_cell width)
+observed :document.dom\libdom\dom_exception document.dom\libdom\dom_html_table_cell_element_get_width(table_cell width)
 matched :int (observed = expectedStatus)
 ```
 
@@ -18488,7 +18488,7 @@ dom_exception dom_html_table_cell_element_set_abbr ( dom_html_table_cell_element
 **Call shape [`dom_html_table_cell_element_set_abbr`](../document.lm2#L32086):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_set_abbr(input_table_cell input_abbr)
+document.dom\libdom\dom_html_table_cell_element_set_abbr(input_table_cell input_abbr)
 ```
 
 **Macro-generated implementation:** [html_tablecell_element.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-188) · [macro body: html_tablecell_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-168)
@@ -18519,7 +18519,7 @@ dom_exception dom_html_table_cell_element_set_align ( dom_html_table_cell_elemen
 **Call shape [`dom_html_table_cell_element_set_align`](../document.lm2#L32097):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_set_align(input_table_cell input_align)
+document.dom\libdom\dom_html_table_cell_element_set_align(input_table_cell input_align)
 ```
 
 **Macro-generated implementation:** [html_tablecell_element.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-189) · [macro body: html_tablecell_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-168)
@@ -18550,7 +18550,7 @@ dom_exception dom_html_table_cell_element_set_axis ( dom_html_table_cell_element
 **Call shape [`dom_html_table_cell_element_set_axis`](../document.lm2#L32108):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_set_axis(input_table_cell input_axis)
+document.dom\libdom\dom_html_table_cell_element_set_axis(input_table_cell input_axis)
 ```
 
 **Macro-generated implementation:** [html_tablecell_element.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-190) · [macro body: html_tablecell_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-168)
@@ -18581,7 +18581,7 @@ dom_exception dom_html_table_cell_element_set_bg_color ( dom_html_table_cell_ele
 **Call shape [`dom_html_table_cell_element_set_bg_color`](../document.lm2#L32119):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_set_bg_color(input_table_cell input_bg_color)
+document.dom\libdom\dom_html_table_cell_element_set_bg_color(input_table_cell input_bg_color)
 ```
 
 **Macro-generated implementation:** [html_tablecell_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-191) · [macro body: html_tablecell_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-168)
@@ -18612,7 +18612,7 @@ dom_exception dom_html_table_cell_element_set_ch ( dom_html_table_cell_element *
 **Call shape [`dom_html_table_cell_element_set_ch`](../document.lm2#L32141):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_set_ch(input_table_cell input_ch)
+document.dom\libdom\dom_html_table_cell_element_set_ch(input_table_cell input_ch)
 ```
 
 **Macro-generated implementation:** [html_tablecell_element.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-192) · [macro body: html_tablecell_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-168)
@@ -18643,7 +18643,7 @@ dom_exception dom_html_table_cell_element_set_ch_off ( dom_html_table_cell_eleme
 **Call shape [`dom_html_table_cell_element_set_ch_off`](../document.lm2#L32130):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_set_ch_off(input_table_cell input_ch_off)
+document.dom\libdom\dom_html_table_cell_element_set_ch_off(input_table_cell input_ch_off)
 ```
 
 **Macro-generated implementation:** [html_tablecell_element.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-193) · [macro body: html_tablecell_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-168)
@@ -18676,7 +18676,7 @@ dom_exception dom_html_table_cell_element_set_col_span ( dom_html_table_cell_ele
 **Call shape [`dom_html_table_cell_element_set_col_span`](../document.lm2#L32033):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_set_col_span(input_table_cell input_col_span)
+document.dom\libdom\dom_html_table_cell_element_set_col_span(input_table_cell input_col_span)
 ```
 
 **C implementation:** [html_tablecell_element.c:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-280)
@@ -18707,7 +18707,7 @@ dom_exception dom_html_table_cell_element_set_headers ( dom_html_table_cell_elem
 **Call shape [`dom_html_table_cell_element_set_headers`](../document.lm2#L32152):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_set_headers(input_table_cell input_headers)
+document.dom\libdom\dom_html_table_cell_element_set_headers(input_table_cell input_headers)
 ```
 
 **Macro-generated implementation:** [html_tablecell_element.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-194) · [macro body: html_tablecell_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-168)
@@ -18738,7 +18738,7 @@ dom_exception dom_html_table_cell_element_set_height ( dom_html_table_cell_eleme
 **Call shape [`dom_html_table_cell_element_set_height`](../document.lm2#L32163):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_set_height(input_table_cell input_height)
+document.dom\libdom\dom_html_table_cell_element_set_height(input_table_cell input_height)
 ```
 
 **Macro-generated implementation:** [html_tablecell_element.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-195) · [macro body: html_tablecell_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-168)
@@ -18771,7 +18771,7 @@ dom_exception dom_html_table_cell_element_set_no_wrap ( dom_html_table_cell_elem
 **Call shape [`dom_html_table_cell_element_set_no_wrap`](../document.lm2#L32060):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_set_no_wrap(input_ele input_no_wrap)
+document.dom\libdom\dom_html_table_cell_element_set_no_wrap(input_ele input_no_wrap)
 ```
 
 **C implementation:** [html_tablecell_element.c:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-336)
@@ -18804,7 +18804,7 @@ dom_exception dom_html_table_cell_element_set_row_span ( dom_html_table_cell_ele
 **Call shape [`dom_html_table_cell_element_set_row_span`](../document.lm2#L32046):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_set_row_span(input_table_cell input_row_span)
+document.dom\libdom\dom_html_table_cell_element_set_row_span(input_table_cell input_row_span)
 ```
 
 **C implementation:** [html_tablecell_element.c:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-308)
@@ -18835,7 +18835,7 @@ dom_exception dom_html_table_cell_element_set_scope ( dom_html_table_cell_elemen
 **Call shape [`dom_html_table_cell_element_set_scope`](../document.lm2#L32174):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_set_scope(input_table_cell input_scope)
+document.dom\libdom\dom_html_table_cell_element_set_scope(input_table_cell input_scope)
 ```
 
 **Macro-generated implementation:** [html_tablecell_element.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-196) · [macro body: html_tablecell_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-168)
@@ -18866,7 +18866,7 @@ dom_exception dom_html_table_cell_element_set_v_align ( dom_html_table_cell_elem
 **Call shape [`dom_html_table_cell_element_set_v_align`](../document.lm2#L32185):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_set_v_align(input_table_cell input_v_align)
+document.dom\libdom\dom_html_table_cell_element_set_v_align(input_table_cell input_v_align)
 ```
 
 **Macro-generated implementation:** [html_tablecell_element.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-197) · [macro body: html_tablecell_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-168)
@@ -18897,7 +18897,7 @@ dom_exception dom_html_table_cell_element_set_width ( dom_html_table_cell_elemen
 **Call shape [`dom_html_table_cell_element_set_width`](../document.lm2#L32196):**
 
 ```lm2
-document\dom\libdom\dom_html_table_cell_element_set_width(input_table_cell input_width)
+document.dom\libdom\dom_html_table_cell_element_set_width(input_table_cell input_width)
 ```
 
 **Macro-generated implementation:** [html_tablecell_element.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-198) · [macro body: html_tablecell_element.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-168)
@@ -18928,7 +18928,7 @@ dom_exception dom_html_table_col_element_get_align ( dom_html_table_col_element 
 **Call shape [`dom_html_table_col_element_get_align`](../document.lm2#L32440):**
 
 ```lm2
-document\dom\libdom\dom_html_table_col_element_get_align(input_table_col input_align)
+document.dom\libdom\dom_html_table_col_element_get_align(input_table_col input_align)
 ```
 
 **Macro-generated implementation:** [html_tablecol_element.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=en#line-210) · [macro body: html_tablecol_element.c:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=en#line-174)
@@ -18959,7 +18959,7 @@ dom_exception dom_html_table_col_element_get_ch ( dom_html_table_col_element * t
 **Call shape [`dom_html_table_col_element_get_ch`](../document.lm2#L32462):**
 
 ```lm2
-document\dom\libdom\dom_html_table_col_element_get_ch(input_table_col input_ch)
+document.dom\libdom\dom_html_table_col_element_get_ch(input_table_col input_ch)
 ```
 
 **Macro-generated implementation:** [html_tablecol_element.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=en#line-211) · [macro body: html_tablecol_element.c:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=en#line-174)
@@ -18990,7 +18990,7 @@ dom_exception dom_html_table_col_element_get_ch_off ( dom_html_table_col_element
 **Call shape [`dom_html_table_col_element_get_ch_off`](../document.lm2#L32451):**
 
 ```lm2
-document\dom\libdom\dom_html_table_col_element_get_ch_off(input_table_col input_ch_off)
+document.dom\libdom\dom_html_table_col_element_get_ch_off(input_table_col input_ch_off)
 ```
 
 **Macro-generated implementation:** [html_tablecol_element.c:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=en#line-212) · [macro body: html_tablecol_element.c:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=en#line-174)
@@ -19023,7 +19023,7 @@ dom_exception dom_html_table_col_element_get_span ( dom_html_table_col_element *
 **Call shape [`dom_html_table_col_element_get_span`](../document.lm2#L32428):**
 
 ```lm2
-document\dom\libdom\dom_html_table_col_element_get_span(input_table_col input_span)
+document.dom\libdom\dom_html_table_col_element_get_span(input_table_col input_span)
 ```
 
 **C implementation:** [html_tablecol_element.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=en#line-92)
@@ -19054,7 +19054,7 @@ dom_exception dom_html_table_col_element_get_v_align ( dom_html_table_col_elemen
 **Call shape [`dom_html_table_col_element_get_v_align`](../document.lm2#L32473):**
 
 ```lm2
-document\dom\libdom\dom_html_table_col_element_get_v_align(input_table_col input_v_align)
+document.dom\libdom\dom_html_table_col_element_get_v_align(input_table_col input_v_align)
 ```
 
 **Macro-generated implementation:** [html_tablecol_element.c:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=en#line-213) · [macro body: html_tablecol_element.c:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=en#line-174)
@@ -19085,7 +19085,7 @@ dom_exception dom_html_table_col_element_get_width ( dom_html_table_col_element 
 **Call shape [`dom_html_table_col_element_get_width`](../document.lm2#L32484):**
 
 ```lm2
-document\dom\libdom\dom_html_table_col_element_get_width(input_table_col input_width)
+document.dom\libdom\dom_html_table_col_element_get_width(input_table_col input_width)
 ```
 
 <a id="worked-capi_08845ddee151fd97"></a>
@@ -19094,7 +19094,7 @@ document\dom\libdom\dom_html_table_col_element_get_width(input_table_col input_w
 Call `dom_html_table_col_element_get_width` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :document\dom\libdom\dom_exception document\dom\libdom\dom_html_table_col_element_get_width(table_col width)
+observed :document.dom\libdom\dom_exception document.dom\libdom\dom_html_table_col_element_get_width(table_col width)
 matched :int (observed = expectedStatus)
 ```
 
@@ -19128,7 +19128,7 @@ dom_exception dom_html_table_col_element_set_align ( dom_html_table_col_element 
 **Call shape [`dom_html_table_col_element_set_align`](../document.lm2#L32371):**
 
 ```lm2
-document\dom\libdom\dom_html_table_col_element_set_align(input_table_col input_align)
+document.dom\libdom\dom_html_table_col_element_set_align(input_table_col input_align)
 ```
 
 **Macro-generated implementation:** [html_tablecol_element.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=en#line-210) · [macro body: html_tablecol_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=en#line-191)
@@ -19159,7 +19159,7 @@ dom_exception dom_html_table_col_element_set_ch ( dom_html_table_col_element * t
 **Call shape [`dom_html_table_col_element_set_ch`](../document.lm2#L32393):**
 
 ```lm2
-document\dom\libdom\dom_html_table_col_element_set_ch(input_table_col input_ch)
+document.dom\libdom\dom_html_table_col_element_set_ch(input_table_col input_ch)
 ```
 
 **Macro-generated implementation:** [html_tablecol_element.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=en#line-211) · [macro body: html_tablecol_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=en#line-191)
@@ -19190,7 +19190,7 @@ dom_exception dom_html_table_col_element_set_ch_off ( dom_html_table_col_element
 **Call shape [`dom_html_table_col_element_set_ch_off`](../document.lm2#L32382):**
 
 ```lm2
-document\dom\libdom\dom_html_table_col_element_set_ch_off(input_table_col input_ch_off)
+document.dom\libdom\dom_html_table_col_element_set_ch_off(input_table_col input_ch_off)
 ```
 
 **Macro-generated implementation:** [html_tablecol_element.c:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=en#line-212) · [macro body: html_tablecol_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=en#line-191)
@@ -19223,7 +19223,7 @@ dom_exception dom_html_table_col_element_set_span ( dom_html_table_col_element *
 **Call shape [`dom_html_table_col_element_set_span`](../document.lm2#L32497):**
 
 ```lm2
-document\dom\libdom\dom_html_table_col_element_set_span(input_table_col input_span)
+document.dom\libdom\dom_html_table_col_element_set_span(input_table_col input_span)
 ```
 
 **C implementation:** [html_tablecol_element.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=en#line-104)
@@ -19254,7 +19254,7 @@ dom_exception dom_html_table_col_element_set_v_align ( dom_html_table_col_elemen
 **Call shape [`dom_html_table_col_element_set_v_align`](../document.lm2#L32404):**
 
 ```lm2
-document\dom\libdom\dom_html_table_col_element_set_v_align(input_table_col input_v_align)
+document.dom\libdom\dom_html_table_col_element_set_v_align(input_table_col input_v_align)
 ```
 
 **Macro-generated implementation:** [html_tablecol_element.c:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=en#line-213) · [macro body: html_tablecol_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=en#line-191)
@@ -19285,7 +19285,7 @@ dom_exception dom_html_table_col_element_set_width ( dom_html_table_col_element 
 **Call shape [`dom_html_table_col_element_set_width`](../document.lm2#L32415):**
 
 ```lm2
-document\dom\libdom\dom_html_table_col_element_set_width(input_table_col input_width)
+document.dom\libdom\dom_html_table_col_element_set_width(input_table_col input_width)
 ```
 
 **Macro-generated implementation:** [html_tablecol_element.c:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=en#line-214) · [macro body: html_tablecol_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=en#line-191)
@@ -19318,7 +19318,7 @@ dom_exception dom_html_table_element_create_caption ( dom_html_table_element * e
 **Call shape [`dom_html_table_element_create_caption`](../document.lm2#L32706):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_create_caption(input_element input_caption)
+document.dom\libdom\dom_html_table_element_create_caption(input_element input_caption)
 ```
 
 **C implementation:** [html_table_element.c:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-452)
@@ -19351,7 +19351,7 @@ dom_exception dom_html_table_element_create_t_foot ( dom_html_table_element * el
 **Call shape [`dom_html_table_element_create_t_foot`](../document.lm2#L32719):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_create_t_foot(input_element input_t_foot)
+document.dom\libdom\dom_html_table_element_create_t_foot(input_element input_t_foot)
 ```
 
 **C implementation:** [html_table_element.c:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-525)
@@ -19384,7 +19384,7 @@ dom_exception dom_html_table_element_create_t_head ( dom_html_table_element * el
 **Call shape [`dom_html_table_element_create_t_head`](../document.lm2#L32732):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_create_t_head(input_element input_t_head)
+document.dom\libdom\dom_html_table_element_create_t_head(input_element input_t_head)
 ```
 
 **C implementation:** [html_table_element.c:601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-601)
@@ -19416,7 +19416,7 @@ dom_exception dom_html_table_element_delete_caption ( dom_html_table_element * e
 **Call shape [`dom_html_table_element_delete_caption`](../document.lm2#L35793):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_delete_caption(input_element)
+document.dom\libdom\dom_html_table_element_delete_caption(input_element)
 ```
 
 **C implementation:** [html_table_element.c:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-497)
@@ -19449,7 +19449,7 @@ dom_exception dom_html_table_element_delete_row ( dom_html_table_element * eleme
 **Call shape [`dom_html_table_element_delete_row`](../document.lm2#L32511):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_delete_row(input_element input_index)
+document.dom\libdom\dom_html_table_element_delete_row(input_element input_index)
 ```
 
 **C implementation:** [html_table_element.c:909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-909)
@@ -19481,7 +19481,7 @@ dom_exception dom_html_table_element_delete_t_foot ( dom_html_table_element * el
 **Call shape [`dom_html_table_element_delete_t_foot`](../document.lm2#L35800):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_delete_t_foot(input_element)
+document.dom\libdom\dom_html_table_element_delete_t_foot(input_element)
 ```
 
 **C implementation:** [html_table_element.c:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-573)
@@ -19513,7 +19513,7 @@ dom_exception dom_html_table_element_delete_t_head ( dom_html_table_element * el
 **Call shape [`dom_html_table_element_delete_t_head`](../document.lm2#L35807):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_delete_t_head(input_element)
+document.dom\libdom\dom_html_table_element_delete_t_head(input_element)
 ```
 
 **C implementation:** [html_table_element.c:650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-650)
@@ -19544,7 +19544,7 @@ dom_exception dom_html_table_element_get_align ( dom_html_table_element * table 
 **Call shape [`dom_html_table_element_get_align`](../document.lm2#L32782):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_get_align(input_table input_align)
+document.dom\libdom\dom_html_table_element_get_align(input_table input_align)
 ```
 
 **Macro-generated implementation:** [html_table_element.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-190) · [macro body: html_table_element.c:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-154)
@@ -19575,7 +19575,7 @@ dom_exception dom_html_table_element_get_bg_color ( dom_html_table_element * tab
 **Call shape [`dom_html_table_element_get_bg_color`](../document.lm2#L32793):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_get_bg_color(input_table input_bg_color)
+document.dom\libdom\dom_html_table_element_get_bg_color(input_table input_bg_color)
 ```
 
 **Macro-generated implementation:** [html_table_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-191) · [macro body: html_table_element.c:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-154)
@@ -19606,7 +19606,7 @@ dom_exception dom_html_table_element_get_border ( dom_html_table_element * table
 **Call shape [`dom_html_table_element_get_border`](../document.lm2#L32804):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_get_border(input_table input_border)
+document.dom\libdom\dom_html_table_element_get_border(input_table input_border)
 ```
 
 **Macro-generated implementation:** [html_table_element.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-192) · [macro body: html_table_element.c:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-154)
@@ -19639,7 +19639,7 @@ dom_exception dom_html_table_element_get_caption ( dom_html_table_element * elem
 **Call shape [`dom_html_table_element_get_caption`](../document.lm2#L32745):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_get_caption(input_element input_caption)
+document.dom\libdom\dom_html_table_element_get_caption(input_element input_caption)
 ```
 
 **C implementation:** [html_table_element.c:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-205)
@@ -19670,7 +19670,7 @@ dom_exception dom_html_table_element_get_cell_padding ( dom_html_table_element *
 **Call shape [`dom_html_table_element_get_cell_padding`](../document.lm2#L32815):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_get_cell_padding(input_table input_cell_padding)
+document.dom\libdom\dom_html_table_element_get_cell_padding(input_table input_cell_padding)
 ```
 
 **Macro-generated implementation:** [html_table_element.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-193) · [macro body: html_table_element.c:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-154)
@@ -19701,7 +19701,7 @@ dom_exception dom_html_table_element_get_cell_spacing ( dom_html_table_element *
 **Call shape [`dom_html_table_element_get_cell_spacing`](../document.lm2#L32826):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_get_cell_spacing(input_table input_cell_spacing)
+document.dom\libdom\dom_html_table_element_get_cell_spacing(input_table input_cell_spacing)
 ```
 
 **Macro-generated implementation:** [html_table_element.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-194) · [macro body: html_table_element.c:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-154)
@@ -19732,7 +19732,7 @@ dom_exception dom_html_table_element_get_frame ( dom_html_table_element * table 
 **Call shape [`dom_html_table_element_get_frame`](../document.lm2#L32837):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_get_frame(input_table input_frame)
+document.dom\libdom\dom_html_table_element_get_frame(input_table input_frame)
 ```
 
 **Macro-generated implementation:** [html_table_element.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-195) · [macro body: html_table_element.c:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-154)
@@ -19765,7 +19765,7 @@ dom_exception dom_html_table_element_get_rows ( dom_html_table_element * element
 **Call shape [`dom_html_table_element_get_rows`](../document.lm2#L32679):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_get_rows(input_element input_rows)
+document.dom\libdom\dom_html_table_element_get_rows(input_element input_rows)
 ```
 
 <a id="worked-capi_35a323ac58e0482d"></a>
@@ -19774,7 +19774,7 @@ document\dom\libdom\dom_html_table_element_get_rows(input_element input_rows)
 Call `dom_html_table_element_get_rows` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :document\dom\libdom\dom_exception document\dom\libdom\dom_html_table_element_get_rows(element rows)
+observed :document.dom\libdom\dom_exception document.dom\libdom\dom_html_table_element_get_rows(element rows)
 matched :int (observed = expectedStatus)
 ```
 
@@ -19808,7 +19808,7 @@ dom_exception dom_html_table_element_get_rules ( dom_html_table_element * table 
 **Call shape [`dom_html_table_element_get_rules`](../document.lm2#L32848):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_get_rules(input_table input_rules)
+document.dom\libdom\dom_html_table_element_get_rules(input_table input_rules)
 ```
 
 **Macro-generated implementation:** [html_table_element.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-196) · [macro body: html_table_element.c:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-154)
@@ -19839,7 +19839,7 @@ dom_exception dom_html_table_element_get_summary ( dom_html_table_element * tabl
 **Call shape [`dom_html_table_element_get_summary`](../document.lm2#L32859):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_get_summary(input_table input_summary)
+document.dom\libdom\dom_html_table_element_get_summary(input_table input_summary)
 ```
 
 **Macro-generated implementation:** [html_table_element.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-197) · [macro body: html_table_element.c:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-154)
@@ -19872,7 +19872,7 @@ dom_exception dom_html_table_element_get_t_bodies ( dom_html_table_element * ele
 **Call shape [`dom_html_table_element_get_t_bodies`](../document.lm2#L32692):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_get_t_bodies(input_element input_t_bodies)
+document.dom\libdom\dom_html_table_element_get_t_bodies(input_element input_t_bodies)
 ```
 
 **C implementation:** [html_table_element.c:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-436)
@@ -19905,7 +19905,7 @@ dom_exception dom_html_table_element_get_t_foot ( dom_html_table_element * eleme
 **Call shape [`dom_html_table_element_get_t_foot`](../document.lm2#L32758):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_get_t_foot(input_element input_t_foot)
+document.dom\libdom\dom_html_table_element_get_t_foot(input_element input_t_foot)
 ```
 
 **C implementation:** [html_table_element.c:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-322)
@@ -19938,7 +19938,7 @@ dom_exception dom_html_table_element_get_t_head ( dom_html_table_element * eleme
 **Call shape [`dom_html_table_element_get_t_head`](../document.lm2#L32770):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_get_t_head(input_element input_t_head)
+document.dom\libdom\dom_html_table_element_get_t_head(input_element input_t_head)
 ```
 
 **C implementation:** [html_table_element.c:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-264)
@@ -19969,7 +19969,7 @@ dom_exception dom_html_table_element_get_width ( dom_html_table_element * table 
 **Call shape [`dom_html_table_element_get_width`](../document.lm2#L32870):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_get_width(input_table input_width)
+document.dom\libdom\dom_html_table_element_get_width(input_table input_width)
 ```
 
 **Macro-generated implementation:** [html_table_element.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-198) · [macro body: html_table_element.c:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-154)
@@ -20003,7 +20003,7 @@ dom_exception dom_html_table_element_insert_row ( dom_html_table_element * eleme
 **Call shape [`dom_html_table_element_insert_row`](../document.lm2#L32527):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_insert_row(input_element input_index input_row_out)
+document.dom\libdom\dom_html_table_element_insert_row(input_element input_index input_row_out)
 ```
 
 **C implementation:** [html_table_element.c:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-737)
@@ -20034,7 +20034,7 @@ dom_exception dom_html_table_element_set_align ( dom_html_table_element * table 
 **Call shape [`dom_html_table_element_set_align`](../document.lm2#L32577):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_set_align(input_table input_align)
+document.dom\libdom\dom_html_table_element_set_align(input_table input_align)
 ```
 
 **Macro-generated implementation:** [html_table_element.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-190) · [macro body: html_table_element.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-171)
@@ -20065,7 +20065,7 @@ dom_exception dom_html_table_element_set_bg_color ( dom_html_table_element * tab
 **Call shape [`dom_html_table_element_set_bg_color`](../document.lm2#L32588):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_set_bg_color(input_table input_bg_color)
+document.dom\libdom\dom_html_table_element_set_bg_color(input_table input_bg_color)
 ```
 
 **Macro-generated implementation:** [html_table_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-191) · [macro body: html_table_element.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-171)
@@ -20096,7 +20096,7 @@ dom_exception dom_html_table_element_set_border ( dom_html_table_element * table
 **Call shape [`dom_html_table_element_set_border`](../document.lm2#L32599):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_set_border(input_table input_border)
+document.dom\libdom\dom_html_table_element_set_border(input_table input_border)
 ```
 
 **Macro-generated implementation:** [html_table_element.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-192) · [macro body: html_table_element.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-171)
@@ -20129,7 +20129,7 @@ dom_exception dom_html_table_element_set_caption ( dom_html_table_element * elem
 **Call shape [`dom_html_table_element_set_caption`](../document.lm2#L32540):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_set_caption(input_element input_caption)
+document.dom\libdom\dom_html_table_element_set_caption(input_element input_caption)
 ```
 
 **C implementation:** [html_table_element.c:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-233)
@@ -20160,7 +20160,7 @@ dom_exception dom_html_table_element_set_cell_padding ( dom_html_table_element *
 **Call shape [`dom_html_table_element_set_cell_padding`](../document.lm2#L32610):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_set_cell_padding(input_table input_cell_padding)
+document.dom\libdom\dom_html_table_element_set_cell_padding(input_table input_cell_padding)
 ```
 
 **Macro-generated implementation:** [html_table_element.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-193) · [macro body: html_table_element.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-171)
@@ -20191,7 +20191,7 @@ dom_exception dom_html_table_element_set_cell_spacing ( dom_html_table_element *
 **Call shape [`dom_html_table_element_set_cell_spacing`](../document.lm2#L32621):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_set_cell_spacing(input_table input_cell_spacing)
+document.dom\libdom\dom_html_table_element_set_cell_spacing(input_table input_cell_spacing)
 ```
 
 **Macro-generated implementation:** [html_table_element.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-194) · [macro body: html_table_element.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-171)
@@ -20222,7 +20222,7 @@ dom_exception dom_html_table_element_set_frame ( dom_html_table_element * table 
 **Call shape [`dom_html_table_element_set_frame`](../document.lm2#L32632):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_set_frame(input_table input_frame)
+document.dom\libdom\dom_html_table_element_set_frame(input_table input_frame)
 ```
 
 **Macro-generated implementation:** [html_table_element.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-195) · [macro body: html_table_element.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-171)
@@ -20253,7 +20253,7 @@ dom_exception dom_html_table_element_set_rules ( dom_html_table_element * table 
 **Call shape [`dom_html_table_element_set_rules`](../document.lm2#L32643):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_set_rules(input_table input_rules)
+document.dom\libdom\dom_html_table_element_set_rules(input_table input_rules)
 ```
 
 **Macro-generated implementation:** [html_table_element.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-196) · [macro body: html_table_element.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-171)
@@ -20284,7 +20284,7 @@ dom_exception dom_html_table_element_set_summary ( dom_html_table_element * tabl
 **Call shape [`dom_html_table_element_set_summary`](../document.lm2#L32654):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_set_summary(input_table input_summary)
+document.dom\libdom\dom_html_table_element_set_summary(input_table input_summary)
 ```
 
 **Macro-generated implementation:** [html_table_element.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-197) · [macro body: html_table_element.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-171)
@@ -20317,7 +20317,7 @@ dom_exception dom_html_table_element_set_t_foot ( dom_html_table_element * eleme
 **Call shape [`dom_html_table_element_set_t_foot`](../document.lm2#L32553):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_set_t_foot(input_element input_t_foot)
+document.dom\libdom\dom_html_table_element_set_t_foot(input_element input_t_foot)
 ```
 
 **C implementation:** [html_table_element.c:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-349)
@@ -20350,7 +20350,7 @@ dom_exception dom_html_table_element_set_t_head ( dom_html_table_element * eleme
 **Call shape [`dom_html_table_element_set_t_head`](../document.lm2#L32565):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_set_t_head(input_element input_t_head)
+document.dom\libdom\dom_html_table_element_set_t_head(input_element input_t_head)
 ```
 
 **C implementation:** [html_table_element.c:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-291)
@@ -20381,7 +20381,7 @@ dom_exception dom_html_table_element_set_width ( dom_html_table_element * table 
 **Call shape [`dom_html_table_element_set_width`](../document.lm2#L32665):**
 
 ```lm2
-document\dom\libdom\dom_html_table_element_set_width(input_table input_width)
+document.dom\libdom\dom_html_table_element_set_width(input_table input_width)
 ```
 
 **Macro-generated implementation:** [html_table_element.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-198) · [macro body: html_table_element.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-171)
@@ -20414,7 +20414,7 @@ dom_exception dom_html_table_row_element_delete_cell ( dom_html_table_row_elemen
 **Call shape [`dom_html_table_row_element_delete_cell`](../document.lm2#L32884):**
 
 ```lm2
-document\dom\libdom\dom_html_table_row_element_delete_cell(input_element input_index)
+document.dom\libdom\dom_html_table_row_element_delete_cell(input_element input_index)
 ```
 
 **C implementation:** [html_tablerow_element.c:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=en#line-433)
@@ -20445,7 +20445,7 @@ dom_exception dom_html_table_row_element_get_align ( dom_html_table_row_element 
 **Call shape [`dom_html_table_row_element_get_align`](../document.lm2#L33009):**
 
 ```lm2
-document\dom\libdom\dom_html_table_row_element_get_align(input_table input_align)
+document.dom\libdom\dom_html_table_row_element_get_align(input_table input_align)
 ```
 
 **Macro-generated implementation:** [html_tablerow_element.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=en#line-190) · [macro body: html_tablerow_element.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=en#line-153)
@@ -20476,7 +20476,7 @@ dom_exception dom_html_table_row_element_get_bg_color ( dom_html_table_row_eleme
 **Call shape [`dom_html_table_row_element_get_bg_color`](../document.lm2#L33020):**
 
 ```lm2
-document\dom\libdom\dom_html_table_row_element_get_bg_color(input_table input_bg_color)
+document.dom\libdom\dom_html_table_row_element_get_bg_color(input_table input_bg_color)
 ```
 
 **Macro-generated implementation:** [html_tablerow_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=en#line-191) · [macro body: html_tablerow_element.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=en#line-153)
@@ -20509,7 +20509,7 @@ dom_exception dom_html_table_row_element_get_cells ( dom_html_table_row_element 
 **Call shape [`dom_html_table_row_element_get_cells`](../document.lm2#L32997):**
 
 ```lm2
-document\dom\libdom\dom_html_table_row_element_get_cells(input_element input_cells)
+document.dom\libdom\dom_html_table_row_element_get_cells(input_element input_cells)
 ```
 
 <a id="worked-capi_163e0611e5cfed46"></a>
@@ -20518,7 +20518,7 @@ document\dom\libdom\dom_html_table_row_element_get_cells(input_element input_cel
 Call `dom_html_table_row_element_get_cells` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :document\dom\libdom\dom_exception document\dom\libdom\dom_html_table_row_element_get_cells(element cells)
+observed :document.dom\libdom\dom_exception document.dom\libdom\dom_html_table_row_element_get_cells(element cells)
 matched :int (observed = expectedStatus)
 ```
 
@@ -20552,7 +20552,7 @@ dom_exception dom_html_table_row_element_get_ch ( dom_html_table_row_element * t
 **Call shape [`dom_html_table_row_element_get_ch`](../document.lm2#L33042):**
 
 ```lm2
-document\dom\libdom\dom_html_table_row_element_get_ch(input_table input_ch)
+document.dom\libdom\dom_html_table_row_element_get_ch(input_table input_ch)
 ```
 
 **Macro-generated implementation:** [html_tablerow_element.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=en#line-192) · [macro body: html_tablerow_element.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=en#line-153)
@@ -20583,7 +20583,7 @@ dom_exception dom_html_table_row_element_get_ch_off ( dom_html_table_row_element
 **Call shape [`dom_html_table_row_element_get_ch_off`](../document.lm2#L33031):**
 
 ```lm2
-document\dom\libdom\dom_html_table_row_element_get_ch_off(input_table input_ch_off)
+document.dom\libdom\dom_html_table_row_element_get_ch_off(input_table input_ch_off)
 ```
 
 **Macro-generated implementation:** [html_tablerow_element.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=en#line-193) · [macro body: html_tablerow_element.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=en#line-153)
@@ -20616,7 +20616,7 @@ dom_exception dom_html_table_row_element_get_row_index ( dom_html_table_row_elem
 **Call shape [`dom_html_table_row_element_get_row_index`](../document.lm2#L32970):**
 
 ```lm2
-document\dom\libdom\dom_html_table_row_element_get_row_index(input_table input_index)
+document.dom\libdom\dom_html_table_row_element_get_row_index(input_table input_index)
 ```
 
 **C implementation:** [html_tablerow_element.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=en#line-203)
@@ -20649,7 +20649,7 @@ dom_exception dom_html_table_row_element_get_section_row_index ( dom_html_table_
 **Call shape [`dom_html_table_row_element_get_section_row_index`](../document.lm2#L32983):**
 
 ```lm2
-document\dom\libdom\dom_html_table_row_element_get_section_row_index(input_table_row input_section_row_index)
+document.dom\libdom\dom_html_table_row_element_get_section_row_index(input_table_row input_section_row_index)
 ```
 
 **C implementation:** [html_tablerow_element.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=en#line-300)
@@ -20680,7 +20680,7 @@ dom_exception dom_html_table_row_element_get_v_align ( dom_html_table_row_elemen
 **Call shape [`dom_html_table_row_element_get_v_align`](../document.lm2#L33053):**
 
 ```lm2
-document\dom\libdom\dom_html_table_row_element_get_v_align(input_table input_v_align)
+document.dom\libdom\dom_html_table_row_element_get_v_align(input_table input_v_align)
 ```
 
 **Macro-generated implementation:** [html_tablerow_element.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=en#line-194) · [macro body: html_tablerow_element.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=en#line-153)
@@ -20714,7 +20714,7 @@ dom_exception dom_html_table_row_element_insert_cell ( dom_html_table_row_elemen
 **Call shape [`dom_html_table_row_element_insert_cell`](../document.lm2#L32900):**
 
 ```lm2
-document\dom\libdom\dom_html_table_row_element_insert_cell(input_element input_index input_cell)
+document.dom\libdom\dom_html_table_row_element_insert_cell(input_element input_index input_cell)
 ```
 
 **C implementation:** [html_tablerow_element.c:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=en#line-366)
@@ -20745,7 +20745,7 @@ dom_exception dom_html_table_row_element_set_align ( dom_html_table_row_element 
 **Call shape [`dom_html_table_row_element_set_align`](../document.lm2#L32912):**
 
 ```lm2
-document\dom\libdom\dom_html_table_row_element_set_align(input_table input_align)
+document.dom\libdom\dom_html_table_row_element_set_align(input_table input_align)
 ```
 
 **Macro-generated implementation:** [html_tablerow_element.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=en#line-190) · [macro body: html_tablerow_element.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=en#line-170)
@@ -20776,7 +20776,7 @@ dom_exception dom_html_table_row_element_set_bg_color ( dom_html_table_row_eleme
 **Call shape [`dom_html_table_row_element_set_bg_color`](../document.lm2#L32923):**
 
 ```lm2
-document\dom\libdom\dom_html_table_row_element_set_bg_color(input_table input_bg_color)
+document.dom\libdom\dom_html_table_row_element_set_bg_color(input_table input_bg_color)
 ```
 
 **Macro-generated implementation:** [html_tablerow_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=en#line-191) · [macro body: html_tablerow_element.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=en#line-170)
@@ -20807,7 +20807,7 @@ dom_exception dom_html_table_row_element_set_ch ( dom_html_table_row_element * t
 **Call shape [`dom_html_table_row_element_set_ch`](../document.lm2#L32945):**
 
 ```lm2
-document\dom\libdom\dom_html_table_row_element_set_ch(input_table input_ch)
+document.dom\libdom\dom_html_table_row_element_set_ch(input_table input_ch)
 ```
 
 **Macro-generated implementation:** [html_tablerow_element.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=en#line-192) · [macro body: html_tablerow_element.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=en#line-170)
@@ -20838,7 +20838,7 @@ dom_exception dom_html_table_row_element_set_ch_off ( dom_html_table_row_element
 **Call shape [`dom_html_table_row_element_set_ch_off`](../document.lm2#L32934):**
 
 ```lm2
-document\dom\libdom\dom_html_table_row_element_set_ch_off(input_table input_ch_off)
+document.dom\libdom\dom_html_table_row_element_set_ch_off(input_table input_ch_off)
 ```
 
 **Macro-generated implementation:** [html_tablerow_element.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=en#line-193) · [macro body: html_tablerow_element.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=en#line-170)
@@ -20869,7 +20869,7 @@ dom_exception dom_html_table_row_element_set_v_align ( dom_html_table_row_elemen
 **Call shape [`dom_html_table_row_element_set_v_align`](../document.lm2#L32956):**
 
 ```lm2
-document\dom\libdom\dom_html_table_row_element_set_v_align(input_table input_v_align)
+document.dom\libdom\dom_html_table_row_element_set_v_align(input_table input_v_align)
 ```
 
 **Macro-generated implementation:** [html_tablerow_element.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=en#line-194) · [macro body: html_tablerow_element.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=en#line-170)
@@ -20902,7 +20902,7 @@ dom_exception dom_html_table_section_element_delete_row ( dom_html_table_section
 **Call shape [`dom_html_table_section_element_delete_row`](../document.lm2#L33067):**
 
 ```lm2
-document\dom\libdom\dom_html_table_section_element_delete_row(input_element input_index)
+document.dom\libdom\dom_html_table_section_element_delete_row(input_element input_index)
 ```
 
 **C implementation:** [html_tablesection_element.c:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=en#line-297)
@@ -20933,7 +20933,7 @@ dom_exception dom_html_table_section_element_get_align ( dom_html_table_section_
 **Call shape [`dom_html_table_section_element_get_align`](../document.lm2#L33154):**
 
 ```lm2
-document\dom\libdom\dom_html_table_section_element_get_align(input_table_section input_align)
+document.dom\libdom\dom_html_table_section_element_get_align(input_table_section input_align)
 ```
 
 **Macro-generated implementation:** [html_tablesection_element.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=en#line-190) · [macro body: html_tablesection_element.c:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=en#line-154)
@@ -20964,7 +20964,7 @@ dom_exception dom_html_table_section_element_get_ch ( dom_html_table_section_ele
 **Call shape [`dom_html_table_section_element_get_ch`](../document.lm2#L33176):**
 
 ```lm2
-document\dom\libdom\dom_html_table_section_element_get_ch(input_table_section input_ch)
+document.dom\libdom\dom_html_table_section_element_get_ch(input_table_section input_ch)
 ```
 
 **Macro-generated implementation:** [html_tablesection_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=en#line-191) · [macro body: html_tablesection_element.c:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=en#line-154)
@@ -20995,7 +20995,7 @@ dom_exception dom_html_table_section_element_get_ch_off ( dom_html_table_section
 **Call shape [`dom_html_table_section_element_get_ch_off`](../document.lm2#L33165):**
 
 ```lm2
-document\dom\libdom\dom_html_table_section_element_get_ch_off(input_table_section input_ch_off)
+document.dom\libdom\dom_html_table_section_element_get_ch_off(input_table_section input_ch_off)
 ```
 
 **Macro-generated implementation:** [html_tablesection_element.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=en#line-192) · [macro body: html_tablesection_element.c:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=en#line-154)
@@ -21028,7 +21028,7 @@ dom_exception dom_html_table_section_element_get_rows ( dom_html_table_section_e
 **Call shape [`dom_html_table_section_element_get_rows`](../document.lm2#L33142):**
 
 ```lm2
-document\dom\libdom\dom_html_table_section_element_get_rows(input_table_section input_rows)
+document.dom\libdom\dom_html_table_section_element_get_rows(input_table_section input_rows)
 ```
 
 **C implementation:** [html_tablesection_element.c:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=en#line-214)
@@ -21059,7 +21059,7 @@ dom_exception dom_html_table_section_element_get_v_align ( dom_html_table_sectio
 **Call shape [`dom_html_table_section_element_get_v_align`](../document.lm2#L33187):**
 
 ```lm2
-document\dom\libdom\dom_html_table_section_element_get_v_align(input_table_section input_v_align)
+document.dom\libdom\dom_html_table_section_element_get_v_align(input_table_section input_v_align)
 ```
 
 **Macro-generated implementation:** [html_tablesection_element.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=en#line-193) · [macro body: html_tablesection_element.c:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=en#line-154)
@@ -21093,7 +21093,7 @@ dom_exception dom_html_table_section_element_insert_row ( dom_html_table_section
 **Call shape [`dom_html_table_section_element_insert_row`](../document.lm2#L33083):**
 
 ```lm2
-document\dom\libdom\dom_html_table_section_element_insert_row(input_element input_index input_new_row)
+document.dom\libdom\dom_html_table_section_element_insert_row(input_element input_index input_new_row)
 ```
 
 **C implementation:** [html_tablesection_element.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=en#line-230)
@@ -21124,7 +21124,7 @@ dom_exception dom_html_table_section_element_set_align ( dom_html_table_section_
 **Call shape [`dom_html_table_section_element_set_align`](../document.lm2#L33095):**
 
 ```lm2
-document\dom\libdom\dom_html_table_section_element_set_align(input_table_section input_align)
+document.dom\libdom\dom_html_table_section_element_set_align(input_table_section input_align)
 ```
 
 **Macro-generated implementation:** [html_tablesection_element.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=en#line-190) · [macro body: html_tablesection_element.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=en#line-171)
@@ -21155,7 +21155,7 @@ dom_exception dom_html_table_section_element_set_ch ( dom_html_table_section_ele
 **Call shape [`dom_html_table_section_element_set_ch`](../document.lm2#L33117):**
 
 ```lm2
-document\dom\libdom\dom_html_table_section_element_set_ch(input_table_section input_ch)
+document.dom\libdom\dom_html_table_section_element_set_ch(input_table_section input_ch)
 ```
 
 **Macro-generated implementation:** [html_tablesection_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=en#line-191) · [macro body: html_tablesection_element.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=en#line-171)
@@ -21186,7 +21186,7 @@ dom_exception dom_html_table_section_element_set_ch_off ( dom_html_table_section
 **Call shape [`dom_html_table_section_element_set_ch_off`](../document.lm2#L33106):**
 
 ```lm2
-document\dom\libdom\dom_html_table_section_element_set_ch_off(input_table_section input_ch_off)
+document.dom\libdom\dom_html_table_section_element_set_ch_off(input_table_section input_ch_off)
 ```
 
 **Macro-generated implementation:** [html_tablesection_element.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=en#line-192) · [macro body: html_tablesection_element.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=en#line-171)
@@ -21217,7 +21217,7 @@ dom_exception dom_html_table_section_element_set_v_align ( dom_html_table_sectio
 **Call shape [`dom_html_table_section_element_set_v_align`](../document.lm2#L33128):**
 
 ```lm2
-document\dom\libdom\dom_html_table_section_element_set_v_align(input_table_section input_v_align)
+document.dom\libdom\dom_html_table_section_element_set_v_align(input_table_section input_v_align)
 ```
 
 **Macro-generated implementation:** [html_tablesection_element.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=en#line-193) · [macro body: html_tablesection_element.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=en#line-171)
@@ -21249,7 +21249,7 @@ dom_exception dom_html_text_area_element_blur ( dom_html_text_area_element * ele
 **Call shape [`dom_html_text_area_element_blur`](../document.lm2#L35819):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_blur(input_ele)
+document.dom\libdom\dom_html_text_area_element_blur(input_ele)
 ```
 
 **C implementation:** [html_text_area_element.c:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-470)
@@ -21281,7 +21281,7 @@ dom_exception dom_html_text_area_element_focus ( dom_html_text_area_element * el
 **Call shape [`dom_html_text_area_element_focus`](../document.lm2#L35826):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_focus(input_ele)
+document.dom\libdom\dom_html_text_area_element_focus(input_ele)
 ```
 
 **C implementation:** [html_text_area_element.c:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-490)
@@ -21312,7 +21312,7 @@ dom_exception dom_html_text_area_element_get_access_key ( dom_html_text_area_ele
 **Call shape [`dom_html_text_area_element_get_access_key`](../document.lm2#L33348):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_get_access_key(input_text_area input_access_key)
+document.dom\libdom\dom_html_text_area_element_get_access_key(input_text_area input_access_key)
 ```
 
 **Macro-generated implementation:** [html_text_area_element.c:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-388) · [macro body: html_text_area_element.c:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-351)
@@ -21343,7 +21343,7 @@ dom_exception dom_html_text_area_element_get_cols ( dom_html_text_area_element *
 **Call shape [`dom_html_text_area_element_get_cols`](../document.lm2#L33275):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_get_cols(input_text_area input_cols)
+document.dom\libdom\dom_html_text_area_element_get_cols(input_text_area input_cols)
 ```
 
 **C implementation:** [html_text_area_element.c:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-417)
@@ -21376,7 +21376,7 @@ dom_exception dom_html_text_area_element_get_default_value ( dom_html_text_area_
 **Call shape [`dom_html_text_area_element_get_default_value`](../document.lm2#L33361):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_get_default_value(input_text_area input_default_value)
+document.dom\libdom\dom_html_text_area_element_get_default_value(input_text_area input_default_value)
 ```
 
 **C implementation:** [html_text_area_element.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-171)
@@ -21409,7 +21409,7 @@ dom_exception dom_html_text_area_element_get_disabled ( dom_html_text_area_eleme
 **Call shape [`dom_html_text_area_element_get_disabled`](../document.lm2#L33311):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_get_disabled(input_text_area input_disabled)
+document.dom\libdom\dom_html_text_area_element_get_disabled(input_text_area input_disabled)
 ```
 
 **C implementation:** [html_text_area_element.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-115)
@@ -21440,7 +21440,7 @@ dom_exception dom_html_text_area_element_get_form ( dom_html_text_area_element *
 **Call shape [`dom_html_text_area_element_get_form`](../document.lm2#L33336):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_get_form(input_text_area input_form)
+document.dom\libdom\dom_html_text_area_element_get_form(input_text_area input_form)
 ```
 
 **C implementation:** [html_text_area_element.c:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-445)
@@ -21471,7 +21471,7 @@ dom_exception dom_html_text_area_element_get_name ( dom_html_text_area_element *
 **Call shape [`dom_html_text_area_element_get_name`](../document.lm2#L33372):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_get_name(input_text_area input_name)
+document.dom\libdom\dom_html_text_area_element_get_name(input_text_area input_name)
 ```
 
 **Macro-generated implementation:** [html_text_area_element.c:389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-389) · [macro body: html_text_area_element.c:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-351)
@@ -21504,7 +21504,7 @@ dom_exception dom_html_text_area_element_get_read_only ( dom_html_text_area_elem
 **Call shape [`dom_html_text_area_element_get_read_only`](../document.lm2#L33324):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_get_read_only(input_text_area input_read_only)
+document.dom\libdom\dom_html_text_area_element_get_read_only(input_text_area input_read_only)
 ```
 
 **C implementation:** [html_text_area_element.c:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-143)
@@ -21535,7 +21535,7 @@ dom_exception dom_html_text_area_element_get_rows ( dom_html_text_area_element *
 **Call shape [`dom_html_text_area_element_get_rows`](../document.lm2#L33286):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_get_rows(input_text_area input_rows)
+document.dom\libdom\dom_html_text_area_element_get_rows(input_text_area input_rows)
 ```
 
 <a id="worked-capi_f87ca8e1ec325103"></a>
@@ -21544,7 +21544,7 @@ document\dom\libdom\dom_html_text_area_element_get_rows(input_text_area input_ro
 Call `dom_html_text_area_element_get_rows` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :document\dom\libdom\dom_exception document\dom\libdom\dom_html_text_area_element_get_rows(text_area rows)
+observed :document.dom\libdom\dom_exception document.dom\libdom\dom_html_text_area_element_get_rows(text_area rows)
 matched :int (observed = expectedStatus)
 ```
 
@@ -21578,7 +21578,7 @@ dom_exception dom_html_text_area_element_get_tab_index ( dom_html_text_area_elem
 **Call shape [`dom_html_text_area_element_get_tab_index`](../document.lm2#L33297):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_get_tab_index(input_text_area input_tab_index)
+document.dom\libdom\dom_html_text_area_element_get_tab_index(input_text_area input_tab_index)
 ```
 
 **C implementation:** [html_text_area_element.c:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-403)
@@ -21609,7 +21609,7 @@ dom_exception dom_html_text_area_element_get_type ( dom_html_text_area_element *
 **Call shape [`dom_html_text_area_element_get_type`](../document.lm2#L33383):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_get_type(input_text_area input_type)
+document.dom\libdom\dom_html_text_area_element_get_type(input_text_area input_type)
 ```
 
 **C implementation:** [html_text_area_element.c:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-391)
@@ -21642,7 +21642,7 @@ dom_exception dom_html_text_area_element_get_value ( dom_html_text_area_element 
 **Call shape [`dom_html_text_area_element_get_value`](../document.lm2#L33396):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_get_value(input_text_area input_value)
+document.dom\libdom\dom_html_text_area_element_get_value(input_text_area input_value)
 ```
 
 **C implementation:** [html_text_area_element.c:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-221)
@@ -21674,7 +21674,7 @@ dom_exception dom_html_text_area_element_select ( dom_html_text_area_element * e
 **Call shape [`dom_html_text_area_element_select`](../document.lm2#L35833):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_select(input_ele)
+document.dom\libdom\dom_html_text_area_element_select(input_ele)
 ```
 
 **C implementation:** [html_text_area_element.c:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-510)
@@ -21705,7 +21705,7 @@ dom_exception dom_html_text_area_element_set_access_key ( dom_html_text_area_ele
 **Call shape [`dom_html_text_area_element_set_access_key`](../document.lm2#L33226):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_set_access_key(input_text_area input_access_key)
+document.dom\libdom\dom_html_text_area_element_set_access_key(input_text_area input_access_key)
 ```
 
 **Macro-generated implementation:** [html_text_area_element.c:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-388) · [macro body: html_text_area_element.c:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-368)
@@ -21736,7 +21736,7 @@ dom_exception dom_html_text_area_element_set_cols ( dom_html_text_area_element *
 **Call shape [`dom_html_text_area_element_set_cols`](../document.lm2#L33408):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_set_cols(input_text_area input_cols)
+document.dom\libdom\dom_html_text_area_element_set_cols(input_text_area input_cols)
 ```
 
 **C implementation:** [html_text_area_element.c:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-424)
@@ -21769,7 +21769,7 @@ dom_exception dom_html_text_area_element_set_default_value ( dom_html_text_area_
 **Call shape [`dom_html_text_area_element_set_default_value`](../document.lm2#L33239):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_set_default_value(input_text_area input_default_value)
+document.dom\libdom\dom_html_text_area_element_set_default_value(input_text_area input_default_value)
 ```
 
 **C implementation:** [html_text_area_element.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-199)
@@ -21802,7 +21802,7 @@ dom_exception dom_html_text_area_element_set_disabled ( dom_html_text_area_eleme
 **Call shape [`dom_html_text_area_element_set_disabled`](../document.lm2#L33201):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_set_disabled(input_text_area input_disabled)
+document.dom\libdom\dom_html_text_area_element_set_disabled(input_text_area input_disabled)
 ```
 
 **C implementation:** [html_text_area_element.c:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-129)
@@ -21833,7 +21833,7 @@ dom_exception dom_html_text_area_element_set_name ( dom_html_text_area_element *
 **Call shape [`dom_html_text_area_element_set_name`](../document.lm2#L33250):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_set_name(input_text_area input_name)
+document.dom\libdom\dom_html_text_area_element_set_name(input_text_area input_name)
 ```
 
 **Macro-generated implementation:** [html_text_area_element.c:389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-389) · [macro body: html_text_area_element.c:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-368)
@@ -21866,7 +21866,7 @@ dom_exception dom_html_text_area_element_set_read_only ( dom_html_text_area_elem
 **Call shape [`dom_html_text_area_element_set_read_only`](../document.lm2#L33214):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_set_read_only(input_text_area input_read_only)
+document.dom\libdom\dom_html_text_area_element_set_read_only(input_text_area input_read_only)
 ```
 
 **C implementation:** [html_text_area_element.c:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-157)
@@ -21897,7 +21897,7 @@ dom_exception dom_html_text_area_element_set_rows ( dom_html_text_area_element *
 **Call shape [`dom_html_text_area_element_set_rows`](../document.lm2#L33419):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_set_rows(input_text_area input_rows)
+document.dom\libdom\dom_html_text_area_element_set_rows(input_text_area input_rows)
 ```
 
 **C implementation:** [html_text_area_element.c:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-438)
@@ -21928,7 +21928,7 @@ dom_exception dom_html_text_area_element_set_tab_index ( dom_html_text_area_elem
 **Call shape [`dom_html_text_area_element_set_tab_index`](../document.lm2#L33430):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_set_tab_index(input_text_area input_tab_index)
+document.dom\libdom\dom_html_text_area_element_set_tab_index(input_text_area input_tab_index)
 ```
 
 **C implementation:** [html_text_area_element.c:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-410)
@@ -21961,7 +21961,7 @@ dom_exception dom_html_text_area_element_set_value ( dom_html_text_area_element 
 **Call shape [`dom_html_text_area_element_set_value`](../document.lm2#L33263):**
 
 ```lm2
-document\dom\libdom\dom_html_text_area_element_set_value(input_text_area input_value)
+document.dom\libdom\dom_html_text_area_element_set_value(input_text_area input_value)
 ```
 
 **C implementation:** [html_text_area_element.c:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-254)
@@ -21994,7 +21994,7 @@ dom_exception dom_html_title_element_get_text ( dom_html_title_element * ele , d
 **Call shape [`dom_html_title_element_get_text`](../document.lm2#L33458):**
 
 ```lm2
-document\dom\libdom\dom_html_title_element_get_text(input_ele input_text)
+document.dom\libdom\dom_html_title_element_get_text(input_ele input_text)
 ```
 
 **C implementation:** [html_title_element.c:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_title_element.c&lang=en#line-157)
@@ -22027,7 +22027,7 @@ dom_exception dom_html_title_element_set_text ( dom_html_title_element * ele , d
 **Call shape [`dom_html_title_element_set_text`](../document.lm2#L33444):**
 
 ```lm2
-document\dom\libdom\dom_html_title_element_set_text(input_ele input_text)
+document.dom\libdom\dom_html_title_element_set_text(input_ele input_text)
 ```
 
 **C implementation:** [html_title_element.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_title_element.c&lang=en#line-170)
@@ -22060,7 +22060,7 @@ dom_exception dom_html_u_list_element_get_compact ( dom_html_u_list_element * el
 **Call shape [`dom_html_u_list_element_get_compact`](../document.lm2#L33496):**
 
 ```lm2
-document\dom\libdom\dom_html_u_list_element_get_compact(input_ele input_compact)
+document.dom\libdom\dom_html_u_list_element_get_compact(input_ele input_compact)
 ```
 
 **C implementation:** [html_ulist_element.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_ulist_element.c&lang=en#line-92)
@@ -22091,7 +22091,7 @@ dom_exception dom_html_u_list_element_get_type ( dom_html_u_list_element * ele ,
 **Call shape [`dom_html_u_list_element_get_type`](../document.lm2#L33508):**
 
 ```lm2
-document\dom\libdom\dom_html_u_list_element_get_type(input_ele input_type)
+document.dom\libdom\dom_html_u_list_element_get_type(input_ele input_type)
 ```
 
 **Macro-generated implementation:** [html_ulist_element.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_ulist_element.c&lang=en#line-211) · [macro body: html_ulist_element.c:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_ulist_element.c&lang=en#line-174)
@@ -22124,7 +22124,7 @@ dom_exception dom_html_u_list_element_set_compact ( dom_html_u_list_element * el
 **Call shape [`dom_html_u_list_element_set_compact`](../document.lm2#L33471):**
 
 ```lm2
-document\dom\libdom\dom_html_u_list_element_set_compact(input_ele input_compact)
+document.dom\libdom\dom_html_u_list_element_set_compact(input_ele input_compact)
 ```
 
 **C implementation:** [html_ulist_element.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_ulist_element.c&lang=en#line-104)
@@ -22155,7 +22155,7 @@ dom_exception dom_html_u_list_element_set_type ( dom_html_u_list_element * ele ,
 **Call shape [`dom_html_u_list_element_set_type`](../document.lm2#L33483):**
 
 ```lm2
-document\dom\libdom\dom_html_u_list_element_set_type(input_ele input_type)
+document.dom\libdom\dom_html_u_list_element_set_type(input_ele input_type)
 ```
 
 **Macro-generated implementation:** [html_ulist_element.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_ulist_element.c&lang=en#line-211) · [macro body: html_ulist_element.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_ulist_element.c&lang=en#line-191)
@@ -22190,7 +22190,7 @@ dom_hubbub_error dom_hubbub_fragment_parser_create ( dom_hubbub_parser_params * 
 **Call shape [`dom_hubbub_fragment_parser_create`](../document.lm2#L33570):**
 
 ```lm2
-document\dom\libdom\dom_hubbub_fragment_parser_create(input_params input_document input_parser input_fragment)
+document.dom\libdom\dom_hubbub_fragment_parser_create(input_params input_document input_parser input_fragment)
 ```
 
 <details>
@@ -22231,7 +22231,7 @@ DOMHUBBUB_UNKNOWN | <lwc_error>        on libwapcaplet failure
 **Call shape [`dom_hubbub_parser_completed`](../document.lm2#L35846):**
 
 ```lm2
-document\dom\libdom\dom_hubbub_parser_completed(input_parser)
+document.dom\libdom\dom_hubbub_parser_completed(input_parser)
 ```
 
 <details>
@@ -22272,7 +22272,7 @@ dom_hubbub_error dom_hubbub_parser_create ( dom_hubbub_parser_params * params , 
 **Call shape [`dom_hubbub_parser_create`](../document.lm2#L33586):**
 
 ```lm2
-document\dom\libdom\dom_hubbub_parser_create(input_params input_parser input_document)
+document.dom\libdom\dom_hubbub_parser_create(input_params input_parser input_document)
 ```
 
 **C implementation:** [parser.c:750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=en#line-750)
@@ -22302,7 +22302,7 @@ void dom_hubbub_parser_destroy ( dom_hubbub_parser * parser )
 **Call shape [`dom_hubbub_parser_destroy`](../document.lm2#L35855):**
 
 ```lm2
-document\dom\libdom\dom_hubbub_parser_destroy(input_parser)
+document.dom\libdom\dom_hubbub_parser_destroy(input_parser)
 ```
 
 **C implementation:** [parser.c:997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=en#line-997)
@@ -22335,7 +22335,7 @@ const char * dom_hubbub_parser_get_encoding ( dom_hubbub_parser * parser , dom_h
 **Call shape [`dom_hubbub_parser_get_encoding`](../document.lm2#L33600):**
 
 ```lm2
-document\dom\libdom\dom_hubbub_parser_get_encoding(input_parser input_source)
+document.dom\libdom\dom_hubbub_parser_get_encoding(input_parser input_source)
 ```
 
 <details>
@@ -22376,7 +22376,7 @@ dom_hubbub_error dom_hubbub_parser_insert_chunk ( dom_hubbub_parser * parser , c
 **Call shape [`dom_hubbub_parser_insert_chunk`](../document.lm2#L33538):**
 
 ```lm2
-document\dom\libdom\dom_hubbub_parser_insert_chunk(input_parser input_data input_length)
+document.dom\libdom\dom_hubbub_parser_insert_chunk(input_parser input_data input_length)
 ```
 
 **C implementation:** [parser.c:982](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=en#line-982)
@@ -22411,7 +22411,7 @@ DOM_HUBBUB_HUBBUB_ERR | <hubbub_error> on failure
 **Call shape [`dom_hubbub_parser_parse_chunk`](../document.lm2#L33524):**
 
 ```lm2
-document\dom\libdom\dom_hubbub_parser_parse_chunk(input_parser input_data input_len)
+document.dom\libdom\dom_hubbub_parser_parse_chunk(input_parser input_data input_len)
 ```
 
 <details>
@@ -22452,7 +22452,7 @@ DOM_HUBBUB_HUBBUB_ERR | <hubbub_error> on failure
 **Call shape [`dom_hubbub_parser_pause`](../document.lm2#L33552):**
 
 ```lm2
-document\dom\libdom\dom_hubbub_parser_pause(input_parser input_pause)
+document.dom\libdom\dom_hubbub_parser_pause(input_parser input_pause)
 ```
 
 **C implementation:** [parser.c:1079](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=en#line-1079)
@@ -22510,7 +22510,7 @@ finished with it.
 **Call shape [`dom_implementation_create_document`](../document.lm2#L35573):**
 
 ```lm2
-document\dom\libdom\dom_implementation_create_document(input_impl_type input_namespace input_qname input_doctype input_daf input_daf_ctx input_doc)
+document.dom\libdom\dom_implementation_create_document(input_impl_type input_namespace input_qname input_doctype input_daf input_daf_ctx input_doc)
 ```
 
 **C implementation:** [implementation.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fimplementation.c&lang=en#line-153)
@@ -22555,7 +22555,7 @@ finished with it.
 **Call shape [`dom_implementation_create_document_type`](../document.lm2#L26510):**
 
 ```lm2
-document\dom\libdom\dom_implementation_create_document_type(input_qname input_public_id input_system_id input_doctype)
+document.dom\libdom\dom_implementation_create_document_type(input_qname input_public_id input_system_id input_doctype)
 ```
 
 **C implementation:** [implementation.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fimplementation.c&lang=en#line-60)
@@ -22592,7 +22592,7 @@ the provided memory (de)allocation function.
 **Call shape [`dom_implementation_get_feature`](../document.lm2#L26560):**
 
 ```lm2
-document\dom\libdom\dom_implementation_get_feature(input_feature input_version input_object)
+document.dom\libdom\dom_implementation_get_feature(input_feature input_version input_object)
 ```
 
 **C implementation:** [implementation.c:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fimplementation.c&lang=en#line-286)
@@ -22626,7 +22626,7 @@ dom_exception dom_implementation_has_feature ( const char * feature , const char
 **Call shape [`dom_implementation_has_feature`](../document.lm2#L26544):**
 
 ```lm2
-document\dom\libdom\dom_implementation_has_feature(input_feature input_version input_result)
+document.dom\libdom\dom_implementation_has_feature(input_feature input_version input_result)
 ```
 
 **C implementation:** [implementation.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fimplementation.c&lang=en#line-30)
@@ -22657,7 +22657,7 @@ dom_exception dom_namednodemap_get_length ( struct dom_namednodemap * map , dom_
 **Call shape [`dom_namednodemap_get_length`](../document.lm2#L34970):**
 
 ```lm2
-document\dom\libdom\dom_namednodemap_get_length(input_map input_length)
+document.dom\libdom\dom_namednodemap_get_length(input_map input_length)
 ```
 
 <a id="worked-capi_a47c62e8957481e9"></a>
@@ -22666,7 +22666,7 @@ document\dom\libdom\dom_namednodemap_get_length(input_map input_length)
 Call `dom_namednodemap_get_length` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :document\dom\libdom\dom_exception document\dom\libdom\dom_namednodemap_get_length(map length)
+observed :document.dom\libdom\dom_exception document.dom\libdom\dom_namednodemap_get_length(map length)
 matched :int (observed = expectedStatus)
 ```
 
@@ -22697,7 +22697,7 @@ void dom_namednodemap_ref ( struct dom_namednodemap * map )
 **Call shape [`dom_namednodemap_ref`](../document.lm2#L35991):**
 
 ```lm2
-document\dom\libdom\dom_namednodemap_ref(input_map)
+document.dom\libdom\dom_namednodemap_ref(input_map)
 ```
 
 **C implementation:** [namednodemap.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnamednodemap.c&lang=en#line-84)
@@ -22725,7 +22725,7 @@ void dom_namednodemap_unref ( struct dom_namednodemap * map )
 **Call shape [`dom_namednodemap_unref`](../document.lm2#L35996):**
 
 ```lm2
-document\dom\libdom\dom_namednodemap_unref(input_map)
+document.dom\libdom\dom_namednodemap_unref(input_map)
 ```
 
 **C implementation:** [namednodemap.c:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnamednodemap.c&lang=en#line-98)
@@ -22755,7 +22755,7 @@ extern dom_exception dom_namespace_finalise ( void )
 **Call shape [`dom_namespace_finalise`](../document.lm2#L35584):**
 
 ```lm2
-document\dom\libdom\dom_namespace_finalise()
+document.dom\libdom\dom_namespace_finalise()
 ```
 
 <details>
@@ -22794,7 +22794,7 @@ static inline dom_exception dom_node_append_child ( struct dom_node * node , str
 **Call shape [`dom_node_append_child`](../document.lm2#L35342):**
 
 ```lm2
-document\dom\libdom\dom_node_append_child(input_node input_new_child input_result)
+document.dom\libdom\dom_node_append_child(input_node input_new_child input_result)
 ```
 
 **Implementation in header:** [node.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-368) · [LMX adapter: document.lm2:35331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35331)
@@ -22826,7 +22826,7 @@ static inline dom_exception dom_node_clone_node ( struct dom_node * node , bool 
 **Call shape [`dom_node_clone_node`](../document.lm2#L34986):**
 
 ```lm2
-document\dom\libdom\dom_node_clone_node(input_node input_deep input_result)
+document.dom\libdom\dom_node_clone_node(input_node input_deep input_result)
 ```
 
 **Implementation in header:** [node.h:389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-389) · [LMX adapter: document.lm2:34975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34975)
@@ -22858,7 +22858,7 @@ static inline dom_exception dom_node_compare_document_position ( struct dom_node
 **Call shape [`dom_node_compare_document_position`](../document.lm2#L35408):**
 
 ```lm2
-document\dom\libdom\dom_node_compare_document_position(input_node input_other input_result)
+document.dom\libdom\dom_node_compare_document_position(input_node input_other input_result)
 ```
 
 **Implementation in header:** [node.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-466) · [LMX adapter: document.lm2:35397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35397)
@@ -22889,7 +22889,7 @@ static inline dom_exception dom_node_get_attributes ( struct dom_node * node , s
 **Call shape [`dom_node_get_attributes`](../document.lm2#L35289):**
 
 ```lm2
-document\dom\libdom\dom_node_get_attributes(input_node input_result)
+document.dom\libdom\dom_node_get_attributes(input_node input_result)
 ```
 
 **Implementation in header:** [node.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-310) · [LMX adapter: document.lm2:35281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35281)
@@ -22920,7 +22920,7 @@ static inline dom_exception dom_node_get_base ( struct dom_node * node , dom_str
 **Call shape [`dom_node_get_base`](../document.lm2#L35219):**
 
 ```lm2
-document\dom\libdom\dom_node_get_base(input_node input_result)
+document.dom\libdom\dom_node_get_base(input_node input_result)
 ```
 
 **Implementation in header:** [node.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-458) · [LMX adapter: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35211)
@@ -22951,7 +22951,7 @@ static inline dom_exception dom_node_get_child_nodes ( struct dom_node * node , 
 **Call shape [`dom_node_get_child_nodes`](../document.lm2#L35302):**
 
 ```lm2
-document\dom\libdom\dom_node_get_child_nodes(input_node input_result)
+document.dom\libdom\dom_node_get_child_nodes(input_node input_result)
 ```
 
 **Implementation in header:** [node.h:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-260) · [LMX adapter: document.lm2:35294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35294)
@@ -22984,7 +22984,7 @@ static inline dom_exception dom_node_get_feature ( struct dom_node * node , dom_
 **Call shape [`dom_node_get_feature`](../document.lm2#L35092):**
 
 ```lm2
-document\dom\libdom\dom_node_get_feature(input_node input_feature input_version input_result)
+document.dom\libdom\dom_node_get_feature(input_node input_feature input_version input_result)
 ```
 
 **Implementation in header:** [node.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-548) · [LMX adapter: document.lm2:35079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35079)
@@ -23015,7 +23015,7 @@ static inline dom_exception dom_node_get_first_child ( struct dom_node * node , 
 **Call shape [`dom_node_get_first_child`](../document.lm2#L35174):**
 
 ```lm2
-document\dom\libdom\dom_node_get_first_child(input_node input_result)
+document.dom\libdom\dom_node_get_first_child(input_node input_result)
 ```
 
 **Implementation in header:** [node.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-269) · [LMX adapter: document.lm2:35165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35165)
@@ -23046,7 +23046,7 @@ static inline dom_exception dom_node_get_last_child ( struct dom_node * node , d
 **Call shape [`dom_node_get_last_child`](../document.lm2#L35182):**
 
 ```lm2
-document\dom\libdom\dom_node_get_last_child(input_node input_result)
+document.dom\libdom\dom_node_get_last_child(input_node input_result)
 ```
 
 **Implementation in header:** [node.h:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-279) · [LMX adapter: document.lm2:35165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35165)
@@ -23077,7 +23077,7 @@ static inline dom_exception dom_node_get_local_name ( struct dom_node * node , d
 **Call shape [`dom_node_get_local_name`](../document.lm2#L35226):**
 
 ```lm2
-document\dom\libdom\dom_node_get_local_name(input_node input_result)
+document.dom\libdom\dom_node_get_local_name(input_node input_result)
 ```
 
 **Implementation in header:** [node.h:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-441) · [LMX adapter: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35211)
@@ -23108,7 +23108,7 @@ static inline dom_exception dom_node_get_namespace ( struct dom_node * node , do
 **Call shape [`dom_node_get_namespace`](../document.lm2#L35233):**
 
 ```lm2
-document\dom\libdom\dom_node_get_namespace(input_node input_result)
+document.dom\libdom\dom_node_get_namespace(input_node input_result)
 ```
 
 **Implementation in header:** [node.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-417) · [LMX adapter: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35211)
@@ -23139,7 +23139,7 @@ static inline dom_exception dom_node_get_next_sibling ( struct dom_node * node ,
 **Call shape [`dom_node_get_next_sibling`](../document.lm2#L35190):**
 
 ```lm2
-document\dom\libdom\dom_node_get_next_sibling(input_node input_result)
+document.dom\libdom\dom_node_get_next_sibling(input_node input_result)
 ```
 
 **Implementation in header:** [node.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-300) · [LMX adapter: document.lm2:35165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35165)
@@ -23172,7 +23172,7 @@ static inline dom_exception dom_node_get_node_name ( struct dom_node * node , do
 **Call shape [`dom_node_get_node_name`](../document.lm2#L35241):**
 
 ```lm2
-document\dom\libdom\dom_node_get_node_name(input_node input_result)
+document.dom\libdom\dom_node_get_node_name(input_node input_result)
 ```
 
 **Implementation in header:** [node.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-215) · [LMX adapter: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35211)
@@ -23203,7 +23203,7 @@ static inline dom_exception dom_node_get_node_type ( struct dom_node * node , do
 **Call shape [`dom_node_get_node_type`](../document.lm2#L34999):**
 
 ```lm2
-document\dom\libdom\dom_node_get_node_type(input_node input_result)
+document.dom\libdom\dom_node_get_node_type(input_node input_result)
 ```
 
 **Implementation in header:** [node.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-241) · [LMX adapter: document.lm2:34991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34991)
@@ -23234,7 +23234,7 @@ static inline dom_exception dom_node_get_node_value ( struct dom_node * node , d
 **Call shape [`dom_node_get_node_value`](../document.lm2#L35248):**
 
 ```lm2
-document\dom\libdom\dom_node_get_node_value(input_node input_result)
+document.dom\libdom\dom_node_get_node_value(input_node input_result)
 ```
 
 **Implementation in header:** [node.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-223) · [LMX adapter: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35211)
@@ -23265,7 +23265,7 @@ static inline dom_exception dom_node_get_owner_document ( struct dom_node * node
 **Call shape [`dom_node_get_owner_document`](../document.lm2#L35276):**
 
 ```lm2
-document\dom\libdom\dom_node_get_owner_document(input_node input_result)
+document.dom\libdom\dom_node_get_owner_document(input_node input_result)
 ```
 
 **Implementation in header:** [node.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-319) · [LMX adapter: document.lm2:35267](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35267)
@@ -23296,7 +23296,7 @@ static inline dom_exception dom_node_get_parent_node ( struct dom_node * node , 
 **Call shape [`dom_node_get_parent_node`](../document.lm2#L35198):**
 
 ```lm2
-document\dom\libdom\dom_node_get_parent_node(input_node input_result)
+document.dom\libdom\dom_node_get_parent_node(input_node input_result)
 ```
 
 **Implementation in header:** [node.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-250) · [LMX adapter: document.lm2:35165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35165)
@@ -23327,7 +23327,7 @@ static inline dom_exception dom_node_get_prefix ( struct dom_node * node , dom_s
 **Call shape [`dom_node_get_prefix`](../document.lm2#L35255):**
 
 ```lm2
-document\dom\libdom\dom_node_get_prefix(input_node input_result)
+document.dom\libdom\dom_node_get_prefix(input_node input_result)
 ```
 
 **Implementation in header:** [node.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-425) · [LMX adapter: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35211)
@@ -23358,7 +23358,7 @@ static inline dom_exception dom_node_get_previous_sibling ( struct dom_node * no
 **Call shape [`dom_node_get_previous_sibling`](../document.lm2#L35206):**
 
 ```lm2
-document\dom\libdom\dom_node_get_previous_sibling(input_node input_result)
+document.dom\libdom\dom_node_get_previous_sibling(input_node input_result)
 ```
 
 **Implementation in header:** [node.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-289) · [LMX adapter: document.lm2:35165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35165)
@@ -23389,7 +23389,7 @@ static inline dom_exception dom_node_get_text_content ( struct dom_node * node ,
 **Call shape [`dom_node_get_text_content`](../document.lm2#L35262):**
 
 ```lm2
-document\dom\libdom\dom_node_get_text_content(input_node input_result)
+document.dom\libdom\dom_node_get_text_content(input_node input_result)
 ```
 
 **Implementation in header:** [node.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-479) · [LMX adapter: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35211)
@@ -23421,7 +23421,7 @@ static inline dom_exception dom_node_get_user_data ( const struct dom_node * nod
 **Call shape [`dom_node_get_user_data`](../document.lm2#L26674):**
 
 ```lm2
-document\dom\libdom\dom_node_get_user_data(input_node input_key input_result)
+document.dom\libdom\dom_node_get_user_data(input_node input_key input_result)
 ```
 
 **Implementation in header:** [node.h:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-570) · [LMX adapter: document.lm2:26663](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26663)
@@ -23452,7 +23452,7 @@ static inline dom_exception dom_node_has_attributes ( struct dom_node * node , b
 **Call shape [`dom_node_has_attributes`](../document.lm2#L35153):**
 
 ```lm2
-document\dom\libdom\dom_node_has_attributes(input_node input_result)
+document.dom\libdom\dom_node_has_attributes(input_node input_result)
 ```
 
 **Implementation in header:** [node.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-449) · [LMX adapter: document.lm2:35145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35145)
@@ -23483,7 +23483,7 @@ static inline dom_exception dom_node_has_child_nodes ( struct dom_node * node , 
 **Call shape [`dom_node_has_child_nodes`](../document.lm2#L35160):**
 
 ```lm2
-document\dom\libdom\dom_node_has_child_nodes(input_node input_result)
+document.dom\libdom\dom_node_has_child_nodes(input_node input_result)
 ```
 
 **Implementation in header:** [node.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-380) · [LMX adapter: document.lm2:35145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35145)
@@ -23516,7 +23516,7 @@ static inline dom_exception dom_node_insert_before ( struct dom_node * node , st
 **Call shape [`dom_node_insert_before`](../document.lm2#L35392):**
 
 ```lm2
-document\dom\libdom\dom_node_insert_before(input_node input_new_child input_ref_child input_result)
+document.dom\libdom\dom_node_insert_before(input_node input_new_child input_ref_child input_result)
 ```
 
 **Implementation in header:** [node.h:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-328) · [LMX adapter: document.lm2:35379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35379)
@@ -23548,7 +23548,7 @@ static inline dom_exception dom_node_is_default_namespace ( struct dom_node * no
 **Call shape [`dom_node_is_default_namespace`](../document.lm2#L35108):**
 
 ```lm2
-document\dom\libdom\dom_node_is_default_namespace(input_node input_namespace input_result)
+document.dom\libdom\dom_node_is_default_namespace(input_node input_namespace input_result)
 ```
 
 **Implementation in header:** [node.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-517) · [LMX adapter: document.lm2:35097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35097)
@@ -23580,7 +23580,7 @@ static inline dom_exception dom_node_is_equal ( struct dom_node * node , struct 
 **Call shape [`dom_node_is_equal`](../document.lm2#L35317):**
 
 ```lm2
-document\dom\libdom\dom_node_is_equal(input_node input_other input_result)
+document.dom\libdom\dom_node_is_equal(input_node input_other input_result)
 ```
 
 **Implementation in header:** [node.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-537) · [LMX adapter: document.lm2:35307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35307)
@@ -23612,7 +23612,7 @@ static inline dom_exception dom_node_is_same ( struct dom_node * node , struct d
 **Call shape [`dom_node_is_same`](../document.lm2#L35326):**
 
 ```lm2
-document\dom\libdom\dom_node_is_same(input_node input_other input_result)
+document.dom\libdom\dom_node_is_same(input_node input_other input_result)
 ```
 
 **Implementation in header:** [node.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-497) · [LMX adapter: document.lm2:35307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35307)
@@ -23645,7 +23645,7 @@ static inline dom_exception dom_node_is_supported ( struct dom_node * node , dom
 **Call shape [`dom_node_is_supported`](../document.lm2#L35074):**
 
 ```lm2
-document\dom\libdom\dom_node_is_supported(input_node input_feature input_version input_result)
+document.dom\libdom\dom_node_is_supported(input_node input_feature input_version input_result)
 ```
 
 **Implementation in header:** [node.h:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-406) · [LMX adapter: document.lm2:35061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35061)
@@ -23677,7 +23677,7 @@ static inline dom_exception dom_node_lookup_namespace ( struct dom_node * node ,
 **Call shape [`dom_node_lookup_namespace`](../document.lm2#L35140):**
 
 ```lm2
-document\dom\libdom\dom_node_lookup_namespace(input_node input_prefix input_result)
+document.dom\libdom\dom_node_lookup_namespace(input_node input_prefix input_result)
 ```
 
 **Implementation in header:** [node.h:528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-528) · [LMX adapter: document.lm2:35129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35129)
@@ -23709,7 +23709,7 @@ static inline dom_exception dom_node_lookup_prefix ( struct dom_node * node , do
 **Call shape [`dom_node_lookup_prefix`](../document.lm2#L35125):**
 
 ```lm2
-document\dom\libdom\dom_node_lookup_prefix(input_node input_namespace input_result)
+document.dom\libdom\dom_node_lookup_prefix(input_node input_namespace input_result)
 ```
 
 **Implementation in header:** [node.h:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-508) · [LMX adapter: document.lm2:35113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35113)
@@ -23739,7 +23739,7 @@ static inline dom_exception dom_node_normalize ( struct dom_node * node )
 **Call shape [`dom_node_normalize`](../document.lm2#L36007):**
 
 ```lm2
-document\dom\libdom\dom_node_normalize(input_node)
+document.dom\libdom\dom_node_normalize(input_node)
 ```
 
 **Implementation in header:** [node.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-399) · [LMX adapter: document.lm2:36001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-36001)
@@ -23771,7 +23771,7 @@ static inline dom_node * dom_node_ref ( dom_node * node )
 **Call shape [`dom_node_ref`](../document.lm2#L35867):**
 
 ```lm2
-document\dom\libdom\dom_node_ref(input_node)
+document.dom\libdom\dom_node_ref(input_node)
 ```
 
 **Implementation in header:** [node.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-178) · [LMX adapter: document.lm2:35860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35860)
@@ -23803,7 +23803,7 @@ static inline dom_exception dom_node_remove_child ( struct dom_node * node , str
 **Call shape [`dom_node_remove_child`](../document.lm2#L35357):**
 
 ```lm2
-document\dom\libdom\dom_node_remove_child(input_node input_old_child input_result)
+document.dom\libdom\dom_node_remove_child(input_node input_old_child input_result)
 ```
 
 **Implementation in header:** [node.h:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-356) · [LMX adapter: document.lm2:35346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35346)
@@ -23836,7 +23836,7 @@ static inline dom_exception dom_node_replace_child ( struct dom_node * node , st
 **Call shape [`dom_node_replace_child`](../document.lm2#L35375):**
 
 ```lm2
-document\dom\libdom\dom_node_replace_child(input_node input_new_child input_old_child input_result)
+document.dom\libdom\dom_node_replace_child(input_node input_new_child input_old_child input_result)
 ```
 
 **Implementation in header:** [node.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-342) · [LMX adapter: document.lm2:35362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35362)
@@ -23867,7 +23867,7 @@ static inline dom_exception dom_node_set_node_value ( struct dom_node * node , d
 **Call shape [`dom_node_set_node_value`](../document.lm2#L35036):**
 
 ```lm2
-document\dom\libdom\dom_node_set_node_value(input_node input_value)
+document.dom\libdom\dom_node_set_node_value(input_node input_value)
 ```
 
 **Implementation in header:** [node.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-232) · [LMX adapter: document.lm2:35028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35028)
@@ -23898,7 +23898,7 @@ static inline dom_exception dom_node_set_prefix ( struct dom_node * node , dom_s
 **Call shape [`dom_node_set_prefix`](../document.lm2#L35024):**
 
 ```lm2
-document\dom\libdom\dom_node_set_prefix(input_node input_prefix)
+document.dom\libdom\dom_node_set_prefix(input_node input_prefix)
 ```
 
 **Implementation in header:** [node.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-433) · [LMX adapter: document.lm2:35016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35016)
@@ -23929,7 +23929,7 @@ static inline dom_exception dom_node_set_text_content ( struct dom_node * node ,
 **Call shape [`dom_node_set_text_content`](../document.lm2#L35012):**
 
 ```lm2
-document\dom\libdom\dom_node_set_text_content(input_node input_content)
+document.dom\libdom\dom_node_set_text_content(input_node input_content)
 ```
 
 **Implementation in header:** [node.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-488) · [LMX adapter: document.lm2:35004](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35004)
@@ -23963,7 +23963,7 @@ static inline dom_exception dom_node_set_user_data ( struct dom_node * node , do
 **Call shape [`dom_node_set_user_data`](../document.lm2#L35056):**
 
 ```lm2
-document\dom\libdom\dom_node_set_user_data(input_node input_key input_data input_handler input_result)
+document.dom\libdom\dom_node_set_user_data(input_node input_key input_data input_handler input_result)
 ```
 
 **Implementation in header:** [node.h:558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-558) · [LMX adapter: document.lm2:35041](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35041)
@@ -23993,7 +23993,7 @@ static inline dom_exception dom_node_try_destroy ( dom_node * node )
 **Call shape [`dom_node_try_destroy`](../document.lm2#L35877):**
 
 ```lm2
-document\dom\libdom\dom_node_try_destroy(input_node)
+document.dom\libdom\dom_node_try_destroy(input_node)
 ```
 
 **Implementation in header:** [node.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-188) · [LMX adapter: document.lm2:35871](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35871)
@@ -24021,7 +24021,7 @@ static inline void dom_node_unref ( dom_node * node )
 **Call shape [`dom_node_unref`](../document.lm2#L35886):**
 
 ```lm2
-document\dom\libdom\dom_node_unref(input_node)
+document.dom\libdom\dom_node_unref(input_node)
 ```
 
 **Implementation in header:** [node.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-195) · [LMX adapter: document.lm2:35881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35881)
@@ -24052,7 +24052,7 @@ dom_exception dom_nodelist_get_length ( struct dom_nodelist * list , uint32_t * 
 **Call shape [`dom_nodelist_get_length`](../document.lm2#L35420):**
 
 ```lm2
-document\dom\libdom\dom_nodelist_get_length(input_list input_length)
+document.dom\libdom\dom_nodelist_get_length(input_list input_length)
 ```
 
 <a id="worked-capi_b5511ea8dacd187f"></a>
@@ -24061,7 +24061,7 @@ document\dom\libdom\dom_nodelist_get_length(input_list input_length)
 Call `dom_nodelist_get_length` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :document\dom\libdom\dom_exception document\dom\libdom\dom_nodelist_get_length(list length)
+observed :document.dom\libdom\dom_exception document.dom\libdom\dom_nodelist_get_length(list length)
 matched :int (observed = expectedStatus)
 ```
 
@@ -24092,7 +24092,7 @@ void dom_nodelist_ref ( struct dom_nodelist * list )
 **Call shape [`dom_nodelist_ref`](../document.lm2#L36016):**
 
 ```lm2
-document\dom\libdom\dom_nodelist_ref(input_list)
+document.dom\libdom\dom_nodelist_ref(input_list)
 ```
 
 **C implementation:** [nodelist.c:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnodelist.c&lang=en#line-138)
@@ -24120,7 +24120,7 @@ void dom_nodelist_unref ( struct dom_nodelist * list )
 **Call shape [`dom_nodelist_unref`](../document.lm2#L36021):**
 
 ```lm2
-document\dom\libdom\dom_nodelist_unref(input_list)
+document.dom\libdom\dom_nodelist_unref(input_list)
 ```
 
 **C implementation:** [nodelist.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnodelist.c&lang=en#line-152)
@@ -24154,7 +24154,7 @@ dom_exception dom_string_at ( dom_string * str , uint32_t index , uint32_t * ch 
 **Call shape [`dom_string_at`](../document.lm2#L33738):**
 
 ```lm2
-document\dom\libdom\dom_string_at(input_str input_index input_ch)
+document.dom\libdom\dom_string_at(input_str input_index input_ch)
 ```
 
 <details>
@@ -24193,7 +24193,7 @@ size_t dom_string_byte_length ( const dom_string * str )
 **Call shape [`dom_string_byte_length`](../document.lm2#L35626):**
 
 ```lm2
-document\dom\libdom\dom_string_byte_length(input_str)
+document.dom\libdom\dom_string_byte_length(input_str)
 ```
 
 **C implementation:** [string.c:910](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-910)
@@ -24226,7 +24226,7 @@ bool dom_string_caseless_isequal ( const dom_string * s1 , const dom_string * s2
 **Call shape [`dom_string_caseless_isequal`](../document.lm2#L35597):**
 
 ```lm2
-document\dom\libdom\dom_string_caseless_isequal(input_s1 input_s2)
+document.dom\libdom\dom_string_caseless_isequal(input_s1 input_s2)
 ```
 
 **C implementation:** [string.c:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-254)
@@ -24261,7 +24261,7 @@ Returns false if either are NULL.
 **Call shape [`dom_string_caseless_lwc_isequal`](../document.lm2#L26637):**
 
 ```lm2
-document\dom\libdom\dom_string_caseless_lwc_isequal(input_s1 input_s2)
+document.dom\libdom\dom_string_caseless_lwc_isequal(input_s1 input_s2)
 ```
 
 <details>
@@ -24305,7 +24305,7 @@ should dereference it once it has finished with it.
 **Call shape [`dom_string_concat`](../document.lm2#L33647):**
 
 ```lm2
-document\dom\libdom\dom_string_concat(input_s1 input_s2 input_result)
+document.dom\libdom\dom_string_concat(input_s1 input_s2 input_result)
 ```
 
 **C implementation:** [string.c:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-544)
@@ -24327,15 +24327,15 @@ include: "../bindings/extensions/netsurf_extra_libdom.lm2"
 DomUnicodeString:
     return: int
     run:
-        @document\dom\libdom\dom_string: first second joined
-        Standard\assert(document\dom\dom_string_create((cast: (const: @uint8_t) "α"), 2, @first) = DomNative\DOM_NO_ERR())
-        Standard\assert(document\dom\dom_string_create((cast: (const: @uint8_t) "beta"), 4, @second) = DomNative\DOM_NO_ERR())
-        Standard\assert(document\dom\dom_string_concat(first, second, @joined) = DomNative\DOM_NO_ERR())
-        Standard\assert(document\dom\dom_string_length(joined) = 5 && document\dom\dom_string_byte_length(joined) = 6)
-        Standard\assert(Standard\memcmp(document\dom\dom_string_data(joined), "αbeta", 6) = 0)
-        document\dom\dom_string_unref(joined)
-        document\dom\dom_string_unref(second)
-        document\dom\dom_string_unref(first)
+        @document.dom\libdom\dom_string: first second joined
+        Standard\assert(document.dom\dom_string_create((cast: (const: @uint8_t) "α"), 2, @first) = DomNative\DOM_NO_ERR())
+        Standard\assert(document.dom\dom_string_create((cast: (const: @uint8_t) "beta"), 4, @second) = DomNative\DOM_NO_ERR())
+        Standard\assert(document.dom\dom_string_concat(first, second, @joined) = DomNative\DOM_NO_ERR())
+        Standard\assert(document.dom\dom_string_length(joined) = 5 && document.dom\dom_string_byte_length(joined) = 6)
+        Standard\assert(Standard\memcmp(document.dom\dom_string_data(joined), "αbeta", 6) = 0)
+        document.dom\dom_string_unref(joined)
+        document.dom\dom_string_unref(second)
+        document.dom\dom_string_unref(first)
         Standard\puts("DOM string: 5 characters, 6 UTF-8 bytes")
         return: 0
 ```
@@ -24375,7 +24375,7 @@ returned DOM string.
 **Call shape [`dom_string_create`](../document.lm2#L26578):**
 
 ```lm2
-document\dom\libdom\dom_string_create(input_ptr input_len input_str)
+document.dom\libdom\dom_string_create(input_ptr input_len input_str)
 ```
 
 **C implementation:** [string.c:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-89)
@@ -24415,7 +24415,7 @@ returned DOM string.
 **Call shape [`dom_string_create_interned`](../document.lm2#L26589):**
 
 ```lm2
-document\dom\libdom\dom_string_create_interned(input_ptr input_len input_str)
+document.dom\libdom\dom_string_create_interned(input_ptr input_len input_str)
 ```
 
 **C implementation:** [string.c:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-137)
@@ -24447,7 +24447,7 @@ const char * dom_string_data ( const dom_string * str )
 **Call shape [`dom_string_data`](../document.lm2#L35616):**
 
 ```lm2
-document\dom\libdom\dom_string_data(input_str)
+document.dom\libdom\dom_string_data(input_str)
 ```
 
 **C implementation:** [string.c:896](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-896)
@@ -24477,7 +24477,7 @@ void dom_string_destroy ( dom_string * str )
 **Call shape [`dom_string_destroy`](../document.lm2#L35924):**
 
 ```lm2
-document\dom\libdom\dom_string_destroy(input_str)
+document.dom\libdom\dom_string_destroy(input_str)
 ```
 
 **C implementation:** [string.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-57)
@@ -24509,7 +24509,7 @@ uint32_t dom_string_hash ( dom_string * str )
 **Call shape [`dom_string_hash`](../document.lm2#L35908):**
 
 ```lm2
-document\dom\libdom\dom_string_hash(input_str)
+document.dom\libdom\dom_string_hash(input_str)
 ```
 
 **C implementation:** [string.c:850](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-850)
@@ -24542,7 +24542,7 @@ uint32_t dom_string_index ( dom_string * str , uint32_t chr )
 **Call shape [`dom_string_index`](../document.lm2#L33713):**
 
 ```lm2
-document\dom\libdom\dom_string_index(input_str input_chr)
+document.dom\libdom\dom_string_index(input_str input_chr)
 ```
 
 **C implementation:** [string.c:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-391)
@@ -24582,7 +24582,7 @@ should dereference it once it has finished with it.
 **Call shape [`dom_string_insert`](../document.lm2#L33666):**
 
 ```lm2
-document\dom\libdom\dom_string_insert(input_target input_source input_offset input_result)
+document.dom\libdom\dom_string_insert(input_target input_source input_offset input_result)
 ```
 
 **C implementation:** [string.c:661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-661)
@@ -24615,7 +24615,7 @@ dom_exception dom_string_intern ( dom_string * str , struct lwc_string_s * * lwc
 **Call shape [`dom_string_intern`](../document.lm2#L33699):**
 
 ```lm2
-document\dom\libdom\dom_string_intern(input_str input_lwcstr)
+document.dom\libdom\dom_string_intern(input_str input_lwcstr)
 ```
 
 <details>
@@ -24655,7 +24655,7 @@ bool dom_string_isequal ( const dom_string * s1 , const dom_string * s2 )
 **Call shape [`dom_string_isequal`](../document.lm2#L35605):**
 
 ```lm2
-document\dom\libdom\dom_string_isequal(input_s1 input_s2)
+document.dom\libdom\dom_string_isequal(input_s1 input_s2)
 ```
 
 **C implementation:** [string.c:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-207)
@@ -24687,7 +24687,7 @@ uint32_t dom_string_length ( dom_string * str )
 **Call shape [`dom_string_length`](../document.lm2#L35915):**
 
 ```lm2
-document\dom\libdom\dom_string_length(input_str)
+document.dom\libdom\dom_string_length(input_str)
 ```
 
 <a id="worked-capi_5d0f532024de640c"></a>
@@ -24696,7 +24696,7 @@ document\dom\libdom\dom_string_length(input_str)
 Compare the result of `dom_string_length` with a threshold of 16, including the boundary.
 
 ```lm2
-measured :uint32_t document\dom\libdom\dom_string_length(str)
+measured :uint32_t document.dom\libdom\dom_string_length(str)
 atLeast16 :int (measured >= 16)
 ```
 
@@ -24734,7 +24734,7 @@ Returns false if either are NULL.
 **Call shape [`dom_string_lwc_isequal`](../document.lm2#L26645):**
 
 ```lm2
-document\dom\libdom\dom_string_lwc_isequal(input_s1 input_s2)
+document.dom\libdom\dom_string_lwc_isequal(input_s1 input_s2)
 ```
 
 <details>
@@ -24773,7 +24773,7 @@ static inline dom_string * dom_string_ref ( dom_string * str )
 **Call shape [`dom_string_ref`](../document.lm2#L35897):**
 
 ```lm2
-document\dom\libdom\dom_string_ref(input_str)
+document.dom\libdom\dom_string_ref(input_str)
 ```
 
 **Implementation in header:** [string.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=en#line-25) · [LMX adapter: document.lm2:35891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35891)
@@ -24812,7 +24812,7 @@ should dereference it once it has finished with it.
 **Call shape [`dom_string_replace`](../document.lm2#L33685):**
 
 ```lm2
-document\dom\libdom\dom_string_replace(input_target input_source input_i1 input_i2 input_result)
+document.dom\libdom\dom_string_replace(input_target input_source input_i1 input_i2 input_result)
 ```
 
 **C implementation:** [string.c:754](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-754)
@@ -24845,7 +24845,7 @@ uint32_t dom_string_rindex ( dom_string * str , uint32_t chr )
 **Call shape [`dom_string_rindex`](../document.lm2#L33721):**
 
 ```lm2
-document\dom\libdom\dom_string_rindex(input_str input_chr)
+document.dom\libdom\dom_string_rindex(input_str input_chr)
 ```
 
 **C implementation:** [string.c:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-428)
@@ -24883,7 +24883,7 @@ should dereference it once it has finished with it.
 **Call shape [`dom_string_substr`](../document.lm2#L33756):**
 
 ```lm2
-document\dom\libdom\dom_string_substr(input_str input_i1 input_i2 input_result)
+document.dom\libdom\dom_string_substr(input_str input_i1 input_i2 input_result)
 ```
 
 **C implementation:** [string.c:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-600)
@@ -24917,7 +24917,7 @@ dom_exception dom_string_tolower ( dom_string * source , bool ascii_only , dom_s
 **Call shape [`dom_string_tolower`](../document.lm2#L33616):**
 
 ```lm2
-document\dom\libdom\dom_string_tolower(input_source input_ascii_only input_lower)
+document.dom\libdom\dom_string_tolower(input_source input_ascii_only input_lower)
 ```
 
 <details>
@@ -24960,7 +24960,7 @@ dom_exception dom_string_toupper ( dom_string * source , bool ascii_only , dom_s
 **Call shape [`dom_string_toupper`](../document.lm2#L33631):**
 
 ```lm2
-document\dom\libdom\dom_string_toupper(input_source input_ascii_only input_upper)
+document.dom\libdom\dom_string_toupper(input_source input_ascii_only input_upper)
 ```
 
 <details>
@@ -24999,7 +24999,7 @@ static inline void dom_string_unref ( dom_string * str )
 **Call shape [`dom_string_unref`](../document.lm2#L35930):**
 
 ```lm2
-document\dom\libdom\dom_string_unref(input_str)
+document.dom\libdom\dom_string_unref(input_str)
 ```
 
 **Implementation in header:** [string.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=en#line-36) · [LMX adapter: document.lm2:35919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35919)
@@ -25030,7 +25030,7 @@ static inline dom_exception dom_text_get_is_element_content_whitespace ( struct 
 **Call shape [`dom_text_get_is_element_content_whitespace`](../document.lm2#L35449):**
 
 ```lm2
-document\dom\libdom\dom_text_get_is_element_content_whitespace(input_text input_result)
+document.dom\libdom\dom_text_get_is_element_content_whitespace(input_text input_result)
 ```
 
 **Implementation in header:** [text.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Ftext.h&lang=en#line-42) · [LMX adapter: document.lm2:35441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35441)
@@ -25061,7 +25061,7 @@ static inline dom_exception dom_text_get_whole_text ( struct dom_text * text , d
 **Call shape [`dom_text_get_whole_text`](../document.lm2#L35462):**
 
 ```lm2
-document\dom\libdom\dom_text_get_whole_text(input_text input_result)
+document.dom\libdom\dom_text_get_whole_text(input_text input_result)
 ```
 
 **Implementation in header:** [text.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Ftext.h&lang=en#line-53) · [LMX adapter: document.lm2:35454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35454)
@@ -25093,7 +25093,7 @@ static inline dom_exception dom_text_replace_whole_text ( struct dom_text * text
 **Call shape [`dom_text_replace_whole_text`](../document.lm2#L35436):**
 
 ```lm2
-document\dom\libdom\dom_text_replace_whole_text(input_text input_content input_result)
+document.dom\libdom\dom_text_replace_whole_text(input_text input_content input_result)
 ```
 
 **Implementation in header:** [text.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Ftext.h&lang=en#line-61) · [LMX adapter: document.lm2:35425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35425)
@@ -25125,7 +25125,7 @@ static inline dom_exception dom_text_split_text ( struct dom_text * text , uint3
 **Call shape [`dom_text_split_text`](../document.lm2#L35477):**
 
 ```lm2
-document\dom\libdom\dom_text_split_text(input_text input_offset input_result)
+document.dom\libdom\dom_text_split_text(input_text input_offset input_result)
 ```
 
 **Implementation in header:** [text.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Ftext.h&lang=en#line-33) · [LMX adapter: document.lm2:35467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35467)
@@ -25156,7 +25156,7 @@ dom_exception dom_tokenlist_add ( struct dom_tokenlist * list , struct dom_strin
 **Call shape [`dom_tokenlist_add`](../document.lm2#L35502):**
 
 ```lm2
-document\dom\libdom\dom_tokenlist_add(input_list input_value)
+document.dom\libdom\dom_tokenlist_add(input_list input_value)
 ```
 
 **C implementation:** [tokenlist.c:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Ftokenlist.c&lang=en#line-490)
@@ -25188,7 +25188,7 @@ dom_exception dom_tokenlist_contains ( struct dom_tokenlist * list , struct dom_
 **Call shape [`dom_tokenlist_contains`](../document.lm2#L35530):**
 
 ```lm2
-document\dom\libdom\dom_tokenlist_contains(input_list input_value input_contains)
+document.dom\libdom\dom_tokenlist_contains(input_list input_value input_contains)
 ```
 
 **C implementation:** [tokenlist.c:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Ftokenlist.c&lang=en#line-460)
@@ -25220,7 +25220,7 @@ dom_exception dom_tokenlist_create ( struct dom_element * ele , struct dom_strin
 **Call shape [`dom_tokenlist_create`](../document.lm2#L34788):**
 
 ```lm2
-document\dom\libdom\dom_tokenlist_create(input_ele input_attr input_list)
+document.dom\libdom\dom_tokenlist_create(input_ele input_attr input_list)
 ```
 
 **C implementation:** [tokenlist.c:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Ftokenlist.c&lang=en#line-284)
@@ -25251,7 +25251,7 @@ dom_exception dom_tokenlist_get_length ( struct dom_tokenlist * list , uint32_t 
 **Call shape [`dom_tokenlist_get_length`](../document.lm2#L35542):**
 
 ```lm2
-document\dom\libdom\dom_tokenlist_get_length(input_list input_length)
+document.dom\libdom\dom_tokenlist_get_length(input_list input_length)
 ```
 
 **C implementation:** [tokenlist.c:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Ftokenlist.c&lang=en#line-381)
@@ -25282,7 +25282,7 @@ dom_exception dom_tokenlist_get_value ( struct dom_tokenlist * list , struct dom
 **Call shape [`dom_tokenlist_get_value`](../document.lm2#L35489):**
 
 ```lm2
-document\dom\libdom\dom_tokenlist_get_value(input_list input_value)
+document.dom\libdom\dom_tokenlist_get_value(input_list input_value)
 ```
 
 **C implementation:** [tokenlist.c:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Ftokenlist.c&lang=en#line-429)
@@ -25310,7 +25310,7 @@ void dom_tokenlist_ref ( struct dom_tokenlist * list )
 **Call shape [`dom_tokenlist_ref`](../document.lm2#L36030):**
 
 ```lm2
-document\dom\libdom\dom_tokenlist_ref(input_list)
+document.dom\libdom\dom_tokenlist_ref(input_list)
 ```
 
 **C implementation:** [tokenlist.c:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Ftokenlist.c&lang=en#line-331)
@@ -25341,7 +25341,7 @@ dom_exception dom_tokenlist_remove ( struct dom_tokenlist * list , struct dom_st
 **Call shape [`dom_tokenlist_remove`](../document.lm2#L35509):**
 
 ```lm2
-document\dom\libdom\dom_tokenlist_remove(input_list input_value)
+document.dom\libdom\dom_tokenlist_remove(input_list input_value)
 ```
 
 **C implementation:** [tokenlist.c:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Ftokenlist.c&lang=en#line-522)
@@ -25372,7 +25372,7 @@ dom_exception dom_tokenlist_set_value ( struct dom_tokenlist * list , struct dom
 **Call shape [`dom_tokenlist_set_value`](../document.lm2#L35515):**
 
 ```lm2
-document\dom\libdom\dom_tokenlist_set_value(input_list input_value)
+document.dom\libdom\dom_tokenlist_set_value(input_list input_value)
 ```
 
 **C implementation:** [tokenlist.c:444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Ftokenlist.c&lang=en#line-444)
@@ -25400,7 +25400,7 @@ void dom_tokenlist_unref ( struct dom_tokenlist * list )
 **Call shape [`dom_tokenlist_unref`](../document.lm2#L36035):**
 
 ```lm2
-document\dom\libdom\dom_tokenlist_unref(input_list)
+document.dom\libdom\dom_tokenlist_unref(input_list)
 ```
 
 **C implementation:** [tokenlist.c:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Ftokenlist.c&lang=en#line-344)
@@ -25434,7 +25434,7 @@ This will force any remaining data through the parser
 **Call shape [`dom_xml_parser_completed`](../document.lm2#L35943):**
 
 ```lm2
-document\dom\libdom\dom_xml_parser_completed(input_parser)
+document.dom\libdom\dom_xml_parser_completed(input_parser)
 ```
 
 <a id="worked-capi_76fc9df448c63c6b"></a>
@@ -25444,10 +25444,10 @@ Collect the inputs of `dom_xml_parser_completed` in one method description.
 
 ```lm2
 ReadDomXmlParserCompleted:
-    parser :@document\dom\libdom\dom_xml_parser
-    return: document\dom\libdom\dom_xml_error
+    parser :@document.dom\libdom\dom_xml_parser
+    return: document.dom\libdom\dom_xml_error
     run:
-        return: document\dom\libdom\dom_xml_parser_completed(parser)
+        return: document.dom\libdom\dom_xml_parser_completed(parser)
 ```
 
 Calling `run` yields a `dom_xml_error` value that another method of the same input type can receive.
@@ -25487,7 +25487,7 @@ int_enc is ignored due to it being made of bees.
 **Call shape [`dom_xml_parser_create`](../document.lm2#L26529):**
 
 ```lm2
-document\dom\libdom\dom_xml_parser_create(input_enc input_int_enc input_msg input_mctx input_document)
+document.dom\libdom\dom_xml_parser_create(input_enc input_int_enc input_msg input_mctx input_document)
 ```
 
 **C implementation:** [expat_xmlparser.c:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fxml%2Fexpat_xmlparser.c&lang=en#line-479)
@@ -25517,7 +25517,7 @@ void dom_xml_parser_destroy ( dom_xml_parser * parser )
 **Call shape [`dom_xml_parser_destroy`](../document.lm2#L35952):**
 
 ```lm2
-document\dom\libdom\dom_xml_parser_destroy(input_parser)
+document.dom\libdom\dom_xml_parser_destroy(input_parser)
 ```
 
 **C implementation:** [expat_xmlparser.c:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fxml%2Fexpat_xmlparser.c&lang=en#line-566)
@@ -25551,7 +25551,7 @@ dom_xml_error dom_xml_parser_parse_chunk ( dom_xml_parser * parser , uint8_t * d
 **Call shape [`dom_xml_parser_parse_chunk`](../document.lm2#L33772):**
 
 ```lm2
-document\dom\libdom\dom_xml_parser_parse_chunk(input_parser input_data input_len)
+document.dom\libdom\dom_xml_parser_parse_chunk(input_parser input_data input_len)
 ```
 
 **C implementation:** [expat_xmlparser.c:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fxml%2Fexpat_xmlparser.c&lang=en#line-584)
@@ -25586,7 +25586,7 @@ dom_exception libdom_treewalk ( enum dom_walk_enable mask , dom_walk_cb cb , dom
 **Call shape [`libdom_treewalk`](../document.lm2#L26607):**
 
 ```lm2
-document\dom\libdom\libdom_treewalk(input_mask input_cb input_root input_pw)
+document.dom\libdom\libdom_treewalk(input_mask input_cb input_root input_pw)
 ```
 
 <details>

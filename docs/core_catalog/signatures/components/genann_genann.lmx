@@ -9,37 +9,37 @@ C99SignatureData_genann_genann:
 
 C99Signatures_genann_genann:
     Facades:
-        genann_act_linear :: ml\genann\case\mixed_ref_const_genann_double\ann_a_to_double
-        genann_act_relu :: ml\genann\case\mixed_ref_const_genann_double\ann_a_to_double
-        genann_act_sigmoid :: ml\genann\case\mixed_ref_const_genann_double\ann_a_to_double
-        genann_act_sigmoid_cached :: ml\genann\case\mixed_ref_const_genann_double\ann_a_to_double
-        genann_act_tanh :: ml\genann\case\mixed_ref_const_genann_double\ann_a_to_double
-        genann_act_threshold :: ml\genann\case\mixed_ref_const_genann_double\ann_a_to_double
-        genann_copy :: ml\genann\case\ref_genann_const\ann_to_ref_genann
-        genann_free :: ml\genann\case\ref_genann\ann_to_void
-        genann_init :: ml\genann\case\int\inputs_hidden_layers_hidden_outputs_to_ref_genann
-        genann_init_sigmoid_lookup :: ml\genann\case\ref_const_genann\ann_to_void
-        genann_randomize :: ml\genann\case\ref_genann\ann_to_void
-        genann_read :: ml\genann\case\ref_FILE\in_to_ref_genann
-        genann_run :: ml\genann\case\mixed_ref_genann_const_const_double_ptr\ann_inputs_to_const_double_ptr
-        genann_train :: ml\genann\case\mixed_ref_genann_const_const_double_ptr_const_double_ptr_double\ann_inputs_desired_outputs_learning_rate_to_void
-        genann_write :: ml\genann\case\mixed_ref_genann_const_ref_FILE\ann_out_to_void
+        genann_act_linear :: ml.genann\case\mixed_ref_const_genann_double\ann_a_to_double
+        genann_act_relu :: ml.genann\case\mixed_ref_const_genann_double\ann_a_to_double
+        genann_act_sigmoid :: ml.genann\case\mixed_ref_const_genann_double\ann_a_to_double
+        genann_act_sigmoid_cached :: ml.genann\case\mixed_ref_const_genann_double\ann_a_to_double
+        genann_act_tanh :: ml.genann\case\mixed_ref_const_genann_double\ann_a_to_double
+        genann_act_threshold :: ml.genann\case\mixed_ref_const_genann_double\ann_a_to_double
+        genann_copy :: ml.genann\case\ref_genann_const\ann_to_ref_genann
+        genann_free :: ml.genann\case\ref_genann\ann_to_void
+        genann_init :: ml.genann\case\int\inputs_hidden_layers_hidden_outputs_to_ref_genann
+        genann_init_sigmoid_lookup :: ml.genann\case\ref_const_genann\ann_to_void
+        genann_randomize :: ml.genann\case\ref_genann\ann_to_void
+        genann_read :: ml.genann\case\ref_FILE\in_to_ref_genann
+        genann_run :: ml.genann\case\mixed_ref_genann_const_const_double_ptr\ann_inputs_to_const_double_ptr
+        genann_train :: ml.genann\case\mixed_ref_genann_const_const_double_ptr_const_double_ptr_double\ann_inputs_desired_outputs_learning_rate_to_void
+        genann_write :: ml.genann\case\mixed_ref_genann_const_ref_FILE\ann_out_to_void
     Native:
-        genann_act_linear :: ml\genann\case\mixed_ref_const_genann_double\ann_a_to_double
-        genann_act_relu :: ml\genann\case\mixed_ref_const_genann_double\ann_a_to_double
-        genann_act_sigmoid :: ml\genann\case\mixed_ref_const_genann_double\ann_a_to_double
-        genann_act_sigmoid_cached :: ml\genann\case\mixed_ref_const_genann_double\ann_a_to_double
-        genann_act_tanh :: ml\genann\case\mixed_ref_const_genann_double\ann_a_to_double
-        genann_act_threshold :: ml\genann\case\mixed_ref_const_genann_double\ann_a_to_double
-        genann_copy :: ml\genann\case\ref_genann_const\ann_to_ref_genann
-        genann_free :: ml\genann\case\ref_genann\ann_to_void
-        genann_init :: ml\genann\case\int\inputs_hidden_layers_hidden_outputs_to_ref_genann
-        genann_init_sigmoid_lookup :: ml\genann\case\ref_const_genann\ann_to_void
-        genann_randomize :: ml\genann\case\ref_genann\ann_to_void
-        genann_read :: ml\genann\case\ref_FILE\in_to_ref_genann
-        genann_run :: ml\genann\case\mixed_ref_genann_const_const_double_ptr\ann_inputs_to_const_double_ptr
-        genann_train :: ml\genann\case\mixed_ref_genann_const_const_double_ptr_const_double_ptr_double\ann_inputs_desired_outputs_learning_rate_to_void
-        genann_write :: ml\genann\case\mixed_ref_genann_const_ref_FILE\ann_out_to_void
+        genann_act_linear :: ml.genann\case\mixed_ref_const_genann_double\ann_a_to_double
+        genann_act_relu :: ml.genann\case\mixed_ref_const_genann_double\ann_a_to_double
+        genann_act_sigmoid :: ml.genann\case\mixed_ref_const_genann_double\ann_a_to_double
+        genann_act_sigmoid_cached :: ml.genann\case\mixed_ref_const_genann_double\ann_a_to_double
+        genann_act_tanh :: ml.genann\case\mixed_ref_const_genann_double\ann_a_to_double
+        genann_act_threshold :: ml.genann\case\mixed_ref_const_genann_double\ann_a_to_double
+        genann_copy :: ml.genann\case\ref_genann_const\ann_to_ref_genann
+        genann_free :: ml.genann\case\ref_genann\ann_to_void
+        genann_init :: ml.genann\case\int\inputs_hidden_layers_hidden_outputs_to_ref_genann
+        genann_init_sigmoid_lookup :: ml.genann\case\ref_const_genann\ann_to_void
+        genann_randomize :: ml.genann\case\ref_genann\ann_to_void
+        genann_read :: ml.genann\case\ref_FILE\in_to_ref_genann
+        genann_run :: ml.genann\case\mixed_ref_genann_const_const_double_ptr\ann_inputs_to_const_double_ptr
+        genann_train :: ml.genann\case\mixed_ref_genann_const_const_double_ptr_const_double_ptr_double\ann_inputs_desired_outputs_learning_rate_to_void
+        genann_write :: ml.genann\case\mixed_ref_genann_const_ref_FILE\ann_out_to_void
     Callbacks:
         genann_actfun :: C99SignatureData_genann_genann\d_39345b59ba707601f3b5
 

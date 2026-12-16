@@ -1,42 +1,6 @@
 <details>
-<summary>Related materials (139)</summary>
+<summary>Related materials (103)</summary>
 
-- [LMX adapter: geo.lm2:1298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1298)
-- [LMX adapter: geo.lm2:1309](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1309)
-- [LMX adapter: geo.lm2:1326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1326)
-- [LMX adapter: geo.lm2:1341](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1341)
-- [LMX adapter: geo.lm2:1365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1365)
-- [LMX adapter: geo.lm2:1401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1401)
-- [LMX adapter: geo.lm2:1420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1420)
-- [LMX adapter: geo.lm2:1433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1433)
-- [LMX adapter: geo.lm2:1449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1449)
-- [LMX adapter: geo.lm2:1464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1464)
-- [LMX adapter: geo.lm2:1475](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1475)
-- [LMX adapter: geo.lm2:1486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1486)
-- [LMX adapter: geo.lm2:1500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1500)
-- [LMX adapter: geo.lm2:1515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1515)
-- [LMX adapter: geo.lm2:1528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1528)
-- [LMX adapter: geo.lm2:1542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1542)
-- [LMX adapter: geo.lm2:1555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1555)
-- [LMX adapter: geo.lm2:1582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1582)
-- [LMX adapter: geo.lm2:1597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1597)
-- [LMX adapter: geo.lm2:1611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1611)
-- [LMX adapter: geo.lm2:1628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1628)
-- [LMX adapter: geo.lm2:1644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1644)
-- [LMX adapter: geo.lm2:1662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1662)
-- [LMX adapter: geo.lm2:1673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1673)
-- [LMX adapter: geo.lm2:1689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1689)
-- [LMX adapter: geo.lm2:1711](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1711)
-- [LMX adapter: geo.lm2:1724](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1724)
-- [LMX adapter: geo.lm2:5339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5339)
-- [LMX adapter: geo.lm2:5359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5359)
-- [LMX adapter: geo.lm2:5374](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5374)
-- [LMX adapter: geo.lm2:5396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5396)
-- [LMX adapter: geo.lm2:5408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5408)
-- [LMX adapter: geo.lm2:5421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5421)
-- [LMX adapter: geo.lm2:5439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5439)
-- [LMX adapter: geo.lm2:5459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5459)
-- [LMX adapter: geo.lm2:5470](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5470)
 - [C source: ccd.h:107 (libccd: ccdGJKSeparate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fccd.h&lang=en#line-107)
 - [C source: ccd.h:124 (libccd: ccdGJKPenetration)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fccd.h&lang=en#line-124)
 - [C source: ccd.h:131 (libccd: ccdMPRIntersect)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fccd.h&lang=en#line-131)
@@ -216,17 +180,17 @@ The circle overlaps the wall in neither illustrated frame, but its path crosses 
 Circles have radius 1 and centres (0,0), (1.5,0); contact is declared.
 
 ```lmx
-Standard\assert(geo\collision\cute_c2\c2CircletoCircle(a b))
-geo\collision\cute_c2\c2CircletoCircleManifold(a b @contact)
+Standard\assert(geo.collision\cute_c2\c2CircletoCircle(a b))
+geo.collision\cute_c2\c2CircletoCircleManifold(a b @contact)
 Standard\assert(contact\count = 1 && contact\depths[0] > 0.49999 && contact\depths[0] < 0.50001)
 Standard\assert(contact\n\x > 0.99999 && contact\n\x < 1.00001 && contact\n\y = 0)
 b\p\x := 3
-Standard\assert(geo\collision\cute_c2\c2CircletoCircle(a b) = 0)
+Standard\assert(geo.collision\cute_c2\c2CircletoCircle(a b) = 0)
 ```
 
 Penetration is initially 0.5; after moving x to 3 there is no overlap.
 
-Example and operations: [more\_systems\_circle\_contact.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_circle_contact.lm3&lang=en#line-15) · [geo\\collision\\cute\_c2\\c2CircletoCircle](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-198) · [geo\\collision\\cute\_c2\\c2CircletoCircleManifold](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-612).
+Full example: [more\_systems\_circle\_contact.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_circle_contact.lm3&lang=en#line-15).
 
 <a id="reading-figure-4"></a>
 
@@ -252,18 +216,18 @@ Two radius-one circles whose centres are 1.5 apart overlap by 0.5. A contact man
 a, b, point and nearest are declared ccd_vec3_t values.
 
 ```lmx
-geo\collision\ccdVec3Set(@a 0 0 0)
-geo\collision\ccdVec3Set(@b 4 0 0)
-geo\collision\ccdVec3Set(@point 2 3 0)
-squared :double geo\collision\ccdVec3PointSegmentDist2(@point @a @b @nearest)
-Standard\assert(math\fabs(squared - 9) < 1e-12)
-Standard\assert(math\fabs(geo\collision\ccdVec3X(@nearest) - 2) < 1e-12)
-Standard\assert(geo\collision\ccdVec3Y(@nearest) = 0 && geo\collision\ccdVec3Z(@nearest) = 0)
+geo.collision\ccdVec3Set(@a 0 0 0)
+geo.collision\ccdVec3Set(@b 4 0 0)
+geo.collision\ccdVec3Set(@point 2 3 0)
+squared :double geo.collision\ccdVec3PointSegmentDist2(@point @a @b @nearest)
+Standard\assert(math.fabs(squared - 9) < 1e-12)
+Standard\assert(math.fabs(geo.collision\ccdVec3X(@nearest) - 2) < 1e-12)
+Standard\assert(geo.collision\ccdVec3Y(@nearest) = 0 && geo.collision\ccdVec3Z(@nearest) = 0)
 ```
 
 The nearest point is (2,0,0); the API returns squared distance 9.
 
-Example and operations: [more\_science\_point\_segment\_clearance.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_point_segment_clearance.lm3&lang=en#line-9) · [geo\\collision\\ccdVec3Set](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1537) · [geo\\collision\\ccdVec3PointSegmentDist2](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1639) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36711) · [geo\\collision\\ccdVec3X](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1735) · [geo\\collision\\ccdVec3Y](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1740) · [geo\\collision\\ccdVec3Z](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1745).
+Full example: [more\_science\_point\_segment\_clearance.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_point_segment_clearance.lm3&lang=en#line-9).
 
 <a id="reading-figure-5"></a>
 
@@ -283,17 +247,17 @@ Four corners describe a square of area 4.
 
 ```lmx
 contour :[8]float [0, 0, 2, 0, 2, 2, 0, 2]
-tess :@geo\tessellation\libtess2\TESStesselator geo\tessellation\tessNewTess(0)
+tess :@geo.tessellation\libtess2\TESStesselator geo.tessellation\tessNewTess(0)
 Standard\assert(tess != 0)
-geo\tessellation\tessAddContour(tess 2 @contour[0] 2 * sizeof(float) 4)
-Standard\assert(geo\tessellation\tessTesselate(tess LibTess2Native\oddWinding() LibTess2Native\polygonElements() 3 2 0))
-count :int geo\tessellation\tessGetElementCount(tess)
+geo.tessellation\tessAddContour(tess 2 @contour[0] 2 * sizeof(float) 4)
+Standard\assert(geo.tessellation\tessTesselate(tess LibTess2Native\oddWinding() LibTess2Native\polygonElements() 3 2 0))
+count :int geo.tessellation\tessGetElementCount(tess)
 Standard\assert(count = 2)
 ```
 
 Two triangles describe the same region, without simulating motion.
 
-Example and operations: [more\_science\_square\_triangulation.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_square_triangulation.lm3&lang=en#line-8) · [geo\\tessellation\\tessNewTess](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5403) · [geo\\tessellation\\tessAddContour](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5354) · [geo\\tessellation\\tessTesselate](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5391) · [geo\\tessellation\\tessGetElementCount](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5428).
+Full example: [more\_science\_square\_triangulation.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_square_triangulation.lm3&lang=en#line-8).
 
 <a id="reading-figure-6"></a>
 
@@ -602,44 +566,8 @@ Sources, translations and rights
 3. SDL\_GetRectIntersection — [Calculate the intersection of two rectangles…](https://wiki.libsdl.org/SDL3/SDL_GetRectIntersection#:~:text=Calculate%20the%20intersection%20of%20two%20rectangles.).
 
 <details>
-<summary>Related materials (139)</summary>
+<summary>Related materials (103)</summary>
 
-- [LMX adapter: geo.lm2:1298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1298)
-- [LMX adapter: geo.lm2:1309](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1309)
-- [LMX adapter: geo.lm2:1326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1326)
-- [LMX adapter: geo.lm2:1341](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1341)
-- [LMX adapter: geo.lm2:1365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1365)
-- [LMX adapter: geo.lm2:1401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1401)
-- [LMX adapter: geo.lm2:1420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1420)
-- [LMX adapter: geo.lm2:1433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1433)
-- [LMX adapter: geo.lm2:1449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1449)
-- [LMX adapter: geo.lm2:1464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1464)
-- [LMX adapter: geo.lm2:1475](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1475)
-- [LMX adapter: geo.lm2:1486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1486)
-- [LMX adapter: geo.lm2:1500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1500)
-- [LMX adapter: geo.lm2:1515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1515)
-- [LMX adapter: geo.lm2:1528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1528)
-- [LMX adapter: geo.lm2:1542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1542)
-- [LMX adapter: geo.lm2:1555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1555)
-- [LMX adapter: geo.lm2:1582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1582)
-- [LMX adapter: geo.lm2:1597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1597)
-- [LMX adapter: geo.lm2:1611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1611)
-- [LMX adapter: geo.lm2:1628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1628)
-- [LMX adapter: geo.lm2:1644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1644)
-- [LMX adapter: geo.lm2:1662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1662)
-- [LMX adapter: geo.lm2:1673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1673)
-- [LMX adapter: geo.lm2:1689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1689)
-- [LMX adapter: geo.lm2:1711](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1711)
-- [LMX adapter: geo.lm2:1724](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1724)
-- [LMX adapter: geo.lm2:5339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5339)
-- [LMX adapter: geo.lm2:5359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5359)
-- [LMX adapter: geo.lm2:5374](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5374)
-- [LMX adapter: geo.lm2:5396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5396)
-- [LMX adapter: geo.lm2:5408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5408)
-- [LMX adapter: geo.lm2:5421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5421)
-- [LMX adapter: geo.lm2:5439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5439)
-- [LMX adapter: geo.lm2:5459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5459)
-- [LMX adapter: geo.lm2:5470](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5470)
 - [C source: ccd.h:107 (libccd: ccdGJKSeparate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fccd.h&lang=en#line-107)
 - [C source: ccd.h:124 (libccd: ccdGJKPenetration)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fccd.h&lang=en#line-124)
 - [C source: ccd.h:131 (libccd: ccdMPRIntersect)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fccd.h&lang=en#line-131)

@@ -6,7 +6,7 @@ CSS styles — the LibCSS library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `document\css`.
+Group: `document.css`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -29,7 +29,7 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
 | `sheet`, `ctx`, `parent`, `stylesheet`, `child` | A stylesheet, selection context or computed style. Parent/child identifies style-composition inputs; node is the element being selected. |
 | `url`, `media`, `origin`, `index`, `disabled`, `data`, `len`, `params` | CSS bytes and length, base URL and sheet settings. Origin/media/index sets origin, conditions and cascade position; disabled excludes the sheet from selection. |
 
-- [`document\css\css_select_ctx_append_sheet`](../../docs/core_catalog/bindings/document.lm2#L25254)
+- [`document.css\css_select_ctx_append_sheet`](../../docs/core_catalog/bindings/document.lm2#L25254)
 
   Append a stylesheet to a selection context
 
@@ -38,7 +38,7 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
   **Call shape [`css_select_ctx_append_sheet`](../../docs/core_catalog/bindings/document.lm2#L25254):**
 
   ```lm2
-  document\css\libcss\css_select_ctx_append_sheet(input_ctx input_sheet input_origin input_media)
+  document.css\libcss\css_select_ctx_append_sheet(input_ctx input_sheet input_origin input_media)
   ```
 
   **C implementation:** [select.c:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-309)
@@ -51,7 +51,7 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_select_ctx_count_sheets`](../../docs/core_catalog/bindings/document.lm2#L25306)
+- [`document.css\css_select_ctx_count_sheets`](../../docs/core_catalog/bindings/document.lm2#L25306)
 
   Count the number of top-level sheets in a selection context
 
@@ -60,7 +60,7 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
   **Call shape [`css_select_ctx_count_sheets`](../../docs/core_catalog/bindings/document.lm2#L25306):**
 
   ```lm2
-  document\css\libcss\css_select_ctx_count_sheets(input_ctx input_count)
+  document.css\libcss\css_select_ctx_count_sheets(input_ctx input_count)
   ```
 
   **C implementation:** [select.c:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-428)
@@ -73,7 +73,7 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_select_ctx_get_sheet`](../../docs/core_catalog/bindings/document.lm2#L25322)
+- [`document.css\css_select_ctx_get_sheet`](../../docs/core_catalog/bindings/document.lm2#L25322)
 
   Retrieve a sheet from a selection context
 
@@ -82,7 +82,7 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
   **Call shape [`css_select_ctx_get_sheet`](../../docs/core_catalog/bindings/document.lm2#L25322):**
 
   ```lm2
-  document\css\libcss\css_select_ctx_get_sheet(input_ctx input_index input_sheet)
+  document.css\libcss\css_select_ctx_get_sheet(input_ctx input_index input_sheet)
   ```
 
   **C implementation:** [select.c:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-446)
@@ -95,7 +95,7 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_select_ctx_insert_sheet`](../../docs/core_catalog/bindings/document.lm2#L25274)
+- [`document.css\css_select_ctx_insert_sheet`](../../docs/core_catalog/bindings/document.lm2#L25274)
 
   Insert a stylesheet into a selection context
 
@@ -104,7 +104,7 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
   **Call shape [`css_select_ctx_insert_sheet`](../../docs/core_catalog/bindings/document.lm2#L25274):**
 
   ```lm2
-  document\css\libcss\css_select_ctx_insert_sheet(input_ctx input_sheet input_index input_origin input_media)
+  document.css\libcss\css_select_ctx_insert_sheet(input_ctx input_sheet input_index input_origin input_media)
   ```
 
   **C implementation:** [select.c:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-330)
@@ -117,7 +117,7 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_select_ctx_remove_sheet`](../../docs/core_catalog/bindings/document.lm2#L25236)
+- [`document.css\css_select_ctx_remove_sheet`](../../docs/core_catalog/bindings/document.lm2#L25236)
 
   Remove a sheet from a selection context
 
@@ -126,7 +126,7 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
   **Call shape [`css_select_ctx_remove_sheet`](../../docs/core_catalog/bindings/document.lm2#L25236):**
 
   ```lm2
-  document\css\libcss\css_select_ctx_remove_sheet(input_ctx input_sheet)
+  document.css\libcss\css_select_ctx_remove_sheet(input_ctx input_sheet)
   ```
 
   **C implementation:** [select.c:394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-394)
@@ -139,7 +139,7 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_stylesheet_append_data`](../../docs/core_catalog/bindings/document.lm2#L25384)
+- [`document.css\css_stylesheet_append_data`](../../docs/core_catalog/bindings/document.lm2#L25384)
 
   Append source data to a stylesheet
 
@@ -148,7 +148,7 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
   **Call shape [`css_stylesheet_append_data`](../../docs/core_catalog/bindings/document.lm2#L25384):**
 
   ```lm2
-  document\css\libcss\css_stylesheet_append_data(input_sheet input_data input_len)
+  document.css\libcss\css_stylesheet_append_data(input_sheet input_data input_len)
   ```
 
   **C implementation:** [stylesheet.c:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-314)
@@ -177,8 +177,8 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
           text :[]char "h1 { color: red; font-size: 20px; }\0"
           CssNative\Parameters: options
           Standard\memset(@options, 0, sizeof(options))
-          sheet :@document\css\libcss\css_stylesheet
-          context :@document\css\libcss\css_select_ctx
+          sheet :@document.css\libcss\css_stylesheet
+          context :@document.css\libcss\css_select_ctx
           size_t: before after
           count :uint32_t
           options\params_version := CssNative\CSS_STYLESHEET_PARAMS_VERSION_1()
@@ -186,19 +186,19 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
           options\charset := "UTF-8"
           options\url := "fixture.css"
           options\resolve := CssNative\resolveUrlCallback()
-          Standard\assert(document\css\css_stylesheet_create(@options, @sheet) = CssNative\CSS_OK())
-          Standard\assert(document\css\css_stylesheet_size(sheet, @before) = CssNative\CSS_OK())
-          status :document\css\libcss\css_error document\css\css_stylesheet_append_data(sheet, (cast: (const: @uint8_t) @text[0]), Standard\strlen(@text[0]))
+          Standard\assert(document.css\css_stylesheet_create(@options, @sheet) = CssNative\CSS_OK())
+          Standard\assert(document.css\css_stylesheet_size(sheet, @before) = CssNative\CSS_OK())
+          status :document.css\libcss\css_error document.css\css_stylesheet_append_data(sheet, (cast: (const: @uint8_t) @text[0]), Standard\strlen(@text[0]))
           Standard\assert(status = CssNative\CSS_OK() || status = CssNative\CSS_NEEDDATA())
-          Standard\assert(document\css\css_stylesheet_data_done(sheet) = CssNative\CSS_OK())
-          Standard\assert(document\css\css_stylesheet_size(sheet, @after) = CssNative\CSS_OK() && after > before)
-          Standard\assert(document\css\css_select_ctx_create(@context) = CssNative\CSS_OK())
-          Standard\assert(document\css\css_select_ctx_append_sheet(context, sheet, CssNative\CSS_ORIGIN_AUTHOR(), 0) = CssNative\CSS_OK())
-          Standard\assert(document\css\css_select_ctx_count_sheets(context, @count) = CssNative\CSS_OK() && count = 1)
-          Standard\assert(document\css\css_select_ctx_remove_sheet(context, sheet) = CssNative\CSS_OK())
-          Standard\assert(document\css\css_select_ctx_count_sheets(context, @count) = CssNative\CSS_OK() && count = 0)
-          Standard\assert(document\css\css_select_ctx_destroy(context) = CssNative\CSS_OK())
-          Standard\assert(document\css\css_stylesheet_destroy(sheet) = CssNative\CSS_OK())
+          Standard\assert(document.css\css_stylesheet_data_done(sheet) = CssNative\CSS_OK())
+          Standard\assert(document.css\css_stylesheet_size(sheet, @after) = CssNative\CSS_OK() && after > before)
+          Standard\assert(document.css\css_select_ctx_create(@context) = CssNative\CSS_OK())
+          Standard\assert(document.css\css_select_ctx_append_sheet(context, sheet, CssNative\CSS_ORIGIN_AUTHOR(), 0) = CssNative\CSS_OK())
+          Standard\assert(document.css\css_select_ctx_count_sheets(context, @count) = CssNative\CSS_OK() && count = 1)
+          Standard\assert(document.css\css_select_ctx_remove_sheet(context, sheet) = CssNative\CSS_OK())
+          Standard\assert(document.css\css_select_ctx_count_sheets(context, @count) = CssNative\CSS_OK() && count = 0)
+          Standard\assert(document.css\css_select_ctx_destroy(context) = CssNative\CSS_OK())
+          Standard\assert(document.css\css_stylesheet_destroy(sheet) = CssNative\CSS_OK())
           Standard\puts("CSS rule parsed; cascade sheet count: 1 -> 0")
           return: 0
   ```
@@ -207,7 +207,7 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_css_stylesheet.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_css_stylesheet.lm3&lang=en&ref=main#line-1)
 
-- [`document\css\css_stylesheet_create`](../../docs/core_catalog/bindings/document.lm2#L25172)
+- [`document.css\css_stylesheet_create`](../../docs/core_catalog/bindings/document.lm2#L25172)
 
   Create a stylesheet
 
@@ -218,7 +218,7 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
   **Call shape [`css_stylesheet_create`](../../docs/core_catalog/bindings/document.lm2#L25172):**
 
   ```lm2
-  document\css\libcss\css_stylesheet_create(input_params input_stylesheet)
+  document.css\libcss\css_stylesheet_create(input_params input_stylesheet)
   ```
 
   **C implementation:** [stylesheet.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-128)
@@ -231,7 +231,7 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_stylesheet_data_done`](../../docs/core_catalog/bindings/document.lm2#L25839)
+- [`document.css\css_stylesheet_data_done`](../../docs/core_catalog/bindings/document.lm2#L25839)
 
   Flag that the last of a stylesheet's data has been seen
 
@@ -242,7 +242,7 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
   **Call shape [`css_stylesheet_data_done`](../../docs/core_catalog/bindings/document.lm2#L25839):**
 
   ```lm2
-  document\css\libcss\css_stylesheet_data_done(input_sheet)
+  document.css\libcss\css_stylesheet_data_done(input_sheet)
   ```
 
   **C implementation:** [stylesheet.c:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-334)
@@ -255,7 +255,7 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_stylesheet_destroy`](../../docs/core_catalog/bindings/document.lm2#L25846)
+- [`document.css\css_stylesheet_destroy`](../../docs/core_catalog/bindings/document.lm2#L25846)
 
   Destroy a stylesheet
 
@@ -264,7 +264,7 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
   **Call shape [`css_stylesheet_destroy`](../../docs/core_catalog/bindings/document.lm2#L25846):**
 
   ```lm2
-  document\css\libcss\css_stylesheet_destroy(input_sheet)
+  document.css\libcss\css_stylesheet_destroy(input_sheet)
   ```
 
   **C implementation:** [stylesheet.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-255)
@@ -277,7 +277,7 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_stylesheet_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L25439)
+- [`document.css\css_stylesheet_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L25439)
 
   Get disabled status of a stylesheet
 
@@ -286,7 +286,7 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
   **Call shape [`css_stylesheet_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L25439):**
 
   ```lm2
-  document\css\libcss\css_stylesheet_get_disabled(input_sheet input_disabled)
+  document.css\libcss\css_stylesheet_get_disabled(input_sheet input_disabled)
   ```
 
   **C implementation:** [stylesheet.c:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-557)
@@ -299,7 +299,7 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_stylesheet_get_language_level`](../../docs/core_catalog/bindings/document.lm2#L25412)
+- [`document.css\css_stylesheet_get_language_level`](../../docs/core_catalog/bindings/document.lm2#L25412)
 
   Retrieve the language level of a stylesheet
 
@@ -308,7 +308,7 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
   **Call shape [`css_stylesheet_get_language_level`](../../docs/core_catalog/bindings/document.lm2#L25412):**
 
   ```lm2
-  document\css\libcss\css_stylesheet_get_language_level(input_sheet input_level)
+  document.css\libcss\css_stylesheet_get_language_level(input_sheet input_level)
   ```
 
   **C implementation:** [stylesheet.c:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-470)
@@ -321,7 +321,7 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_stylesheet_get_title`](../../docs/core_catalog/bindings/document.lm2#L25355)
+- [`document.css\css_stylesheet_get_title`](../../docs/core_catalog/bindings/document.lm2#L25355)
 
   Retrieve the title associated with a stylesheet
 
@@ -330,7 +330,7 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
   **Call shape [`css_stylesheet_get_title`](../../docs/core_catalog/bindings/document.lm2#L25355):**
 
   ```lm2
-  document\css\libcss\css_stylesheet_get_title(input_sheet input_title)
+  document.css\libcss\css_stylesheet_get_title(input_sheet input_title)
   ```
 
   **C implementation:** [stylesheet.c:505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-505)
@@ -343,7 +343,7 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_stylesheet_get_url`](../../docs/core_catalog/bindings/document.lm2#L25368)
+- [`document.css\css_stylesheet_get_url`](../../docs/core_catalog/bindings/document.lm2#L25368)
 
   Retrieve the URL associated with a stylesheet
 
@@ -352,7 +352,7 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
   **Call shape [`css_stylesheet_get_url`](../../docs/core_catalog/bindings/document.lm2#L25368):**
 
   ```lm2
-  document\css\libcss\css_stylesheet_get_url(input_sheet input_url)
+  document.css\libcss\css_stylesheet_get_url(input_sheet input_url)
   ```
 
   **C implementation:** [stylesheet.c:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-488)
@@ -365,7 +365,7 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_stylesheet_next_pending_import`](../../docs/core_catalog/bindings/document.lm2#L25473)
+- [`document.css\css_stylesheet_next_pending_import`](../../docs/core_catalog/bindings/document.lm2#L25473)
 
   Retrieve the next pending import for the parent stylesheet
 
@@ -388,7 +388,7 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
   **Call shape [`css_stylesheet_next_pending_import`](../../docs/core_catalog/bindings/document.lm2#L25473):**
 
   ```lm2
-  document\css\libcss\css_stylesheet_next_pending_import(input_parent input_url)
+  document.css\libcss\css_stylesheet_next_pending_import(input_parent input_url)
   ```
 
   **C implementation:** [stylesheet.c:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-400)
@@ -401,7 +401,7 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_stylesheet_quirks_allowed`](../../docs/core_catalog/bindings/document.lm2#L25426)
+- [`document.css\css_stylesheet_quirks_allowed`](../../docs/core_catalog/bindings/document.lm2#L25426)
 
   Determine whether quirky parsing was permitted on a stylesheet
 
@@ -410,7 +410,7 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
   **Call shape [`css_stylesheet_quirks_allowed`](../../docs/core_catalog/bindings/document.lm2#L25426):**
 
   ```lm2
-  document\css\libcss\css_stylesheet_quirks_allowed(input_sheet input_allowed)
+  document.css\libcss\css_stylesheet_quirks_allowed(input_sheet input_allowed)
   ```
 
   **C implementation:** [stylesheet.c:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-522)
@@ -423,7 +423,7 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_stylesheet_register_import`](../../docs/core_catalog/bindings/document.lm2#L25828)
+- [`document.css\css_stylesheet_register_import`](../../docs/core_catalog/bindings/document.lm2#L25828)
 
   Register an imported stylesheet with its parent
 
@@ -436,7 +436,7 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
   **Call shape [`css_stylesheet_register_import`](../../docs/core_catalog/bindings/document.lm2#L25828):**
 
   ```lm2
-  document\css\libcss\css_stylesheet_register_import(input_parent input_child)
+  document.css\libcss\css_stylesheet_register_import(input_parent input_child)
   ```
 
   **C implementation:** [stylesheet.c:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-437)
@@ -449,7 +449,7 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_stylesheet_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L25398)
+- [`document.css\css_stylesheet_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L25398)
 
   Set a stylesheet's disabled state
 
@@ -458,7 +458,7 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
   **Call shape [`css_stylesheet_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L25398):**
 
   ```lm2
-  document\css\libcss\css_stylesheet_set_disabled(input_sheet input_disabled)
+  document.css\libcss\css_stylesheet_set_disabled(input_sheet input_disabled)
   ```
 
   **C implementation:** [stylesheet.c:574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-574)
@@ -471,7 +471,7 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_stylesheet_size`](../../docs/core_catalog/bindings/document.lm2#L25487)
+- [`document.css\css_stylesheet_size`](../../docs/core_catalog/bindings/document.lm2#L25487)
 
   Determine the memory-resident size of a stylesheet
 
@@ -480,7 +480,7 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
   **Call shape [`css_stylesheet_size`](../../docs/core_catalog/bindings/document.lm2#L25487):**
 
   ```lm2
-  document\css\libcss\css_stylesheet_size(input_sheet input_size)
+  document.css\libcss\css_stylesheet_size(input_sheet input_size)
   ```
 
   <a id="worked-capi_722bc72dad943bde"></a>
@@ -489,7 +489,7 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
   Call `css_stylesheet_size` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :document\css\libcss\css_error document\css\libcss\css_stylesheet_size(sheet size)
+  observed :document.css\libcss\css_error document.css\libcss\css_stylesheet_size(sheet size)
   matched :int (observed = expectedStatus)
   ```
 
@@ -513,7 +513,7 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_stylesheet_used_quirks`](../../docs/core_catalog/bindings/document.lm2#L25452)
+- [`document.css\css_stylesheet_used_quirks`](../../docs/core_catalog/bindings/document.lm2#L25452)
 
   Determine whether quirky parsing was used on a stylesheet
 
@@ -522,7 +522,7 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
   **Call shape [`css_stylesheet_used_quirks`](../../docs/core_catalog/bindings/document.lm2#L25452):**
 
   ```lm2
-  document\css\libcss\css_stylesheet_used_quirks(input_sheet input_quirks)
+  document.css\libcss\css_stylesheet_used_quirks(input_sheet input_quirks)
   ```
 
   **C implementation:** [stylesheet.c:540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-540)
@@ -548,12 +548,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 | `length`, `unit`, `color`, `hlength`, `hunit`, `vlength`, `vunit`, `number` | Computed-property result locations. A length is returned with its unit and a color separately; computed-method return values also distinguish property states such as auto from explicit values. |
 | `unit_ctx`, `available_px`, `px_out` | Unit context, available size and DPI for converting CSS dimensions. Px_out/device_pixels receives the converted size. |
 
-- [`document\css\css_computed_align_content`](../../docs/core_catalog/bindings/document.lm2#L25497)
+- [`document.css\css_computed_align_content`](../../docs/core_catalog/bindings/document.lm2#L25497)
 
   **Call shape [`css_computed_align_content`](../../docs/core_catalog/bindings/document.lm2#L25497):**
 
   ```lm2
-  document\css\libcss\css_computed_align_content(input_style)
+  document.css\libcss\css_computed_align_content(input_style)
   ```
 
   **C implementation:** [computed.c:1200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1200)
@@ -566,12 +566,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_align_items`](../../docs/core_catalog/bindings/document.lm2#L25502)
+- [`document.css\css_computed_align_items`](../../docs/core_catalog/bindings/document.lm2#L25502)
 
   **Call shape [`css_computed_align_items`](../../docs/core_catalog/bindings/document.lm2#L25502):**
 
   ```lm2
-  document\css\libcss\css_computed_align_items(input_style)
+  document.css\libcss\css_computed_align_items(input_style)
   ```
 
   **C implementation:** [computed.c:1205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1205)
@@ -584,12 +584,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_align_self`](../../docs/core_catalog/bindings/document.lm2#L25507)
+- [`document.css\css_computed_align_self`](../../docs/core_catalog/bindings/document.lm2#L25507)
 
   **Call shape [`css_computed_align_self`](../../docs/core_catalog/bindings/document.lm2#L25507):**
 
   ```lm2
-  document\css\libcss\css_computed_align_self(input_style)
+  document.css\libcss\css_computed_align_self(input_style)
   ```
 
   **C implementation:** [computed.c:1210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1210)
@@ -602,12 +602,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_background_position`](../../docs/core_catalog/bindings/document.lm2#L24945)
+- [`document.css\css_computed_background_position`](../../docs/core_catalog/bindings/document.lm2#L24945)
 
   **Call shape [`css_computed_background_position`](../../docs/core_catalog/bindings/document.lm2#L24945):**
 
   ```lm2
-  document\css\libcss\css_computed_background_position(input_style input_hlength input_hunit input_vlength input_vunit)
+  document.css\libcss\css_computed_background_position(input_style input_hlength input_hunit input_vlength input_vunit)
   ```
 
   **C implementation:** [computed.c:965](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-965)
@@ -620,12 +620,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_border_bottom_color`](../../docs/core_catalog/bindings/document.lm2#L24552)
+- [`document.css\css_computed_border_bottom_color`](../../docs/core_catalog/bindings/document.lm2#L24552)
 
   **Call shape [`css_computed_border_bottom_color`](../../docs/core_catalog/bindings/document.lm2#L24552):**
 
   ```lm2
-  document\css\libcss\css_computed_border_bottom_color(input_style input_color)
+  document.css\libcss\css_computed_border_bottom_color(input_style input_color)
   ```
 
   **C implementation:** [computed.c:659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-659)
@@ -638,12 +638,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_border_bottom_style`](../../docs/core_catalog/bindings/document.lm2#L25522)
+- [`document.css\css_computed_border_bottom_style`](../../docs/core_catalog/bindings/document.lm2#L25522)
 
   **Call shape [`css_computed_border_bottom_style`](../../docs/core_catalog/bindings/document.lm2#L25522):**
 
   ```lm2
-  document\css\libcss\css_computed_border_bottom_style(input_style)
+  document.css\libcss\css_computed_border_bottom_style(input_style)
   ```
 
   **C implementation:** [computed.c:1123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1123)
@@ -656,12 +656,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_border_bottom_width`](../../docs/core_catalog/bindings/document.lm2#L24666)
+- [`document.css\css_computed_border_bottom_width`](../../docs/core_catalog/bindings/document.lm2#L24666)
 
   **Call shape [`css_computed_border_bottom_width`](../../docs/core_catalog/bindings/document.lm2#L24666):**
 
   ```lm2
-  document\css\libcss\css_computed_border_bottom_width(input_style input_length input_unit)
+  document.css\libcss\css_computed_border_bottom_width(input_style input_length input_unit)
   ```
 
   **C implementation:** [computed.c:436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-436)
@@ -674,12 +674,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_border_collapse`](../../docs/core_catalog/bindings/document.lm2#L25527)
+- [`document.css\css_computed_border_collapse`](../../docs/core_catalog/bindings/document.lm2#L25527)
 
   **Call shape [`css_computed_border_collapse`](../../docs/core_catalog/bindings/document.lm2#L25527):**
 
   ```lm2
-  document\css\libcss\css_computed_border_collapse(input_style)
+  document.css\libcss\css_computed_border_collapse(input_style)
   ```
 
   **C implementation:** [computed.c:729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-729)
@@ -692,12 +692,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_border_left_color`](../../docs/core_catalog/bindings/document.lm2#L24558)
+- [`document.css\css_computed_border_left_color`](../../docs/core_catalog/bindings/document.lm2#L24558)
 
   **Call shape [`css_computed_border_left_color`](../../docs/core_catalog/bindings/document.lm2#L24558):**
 
   ```lm2
-  document\css\libcss\css_computed_border_left_color(input_style input_color)
+  document.css\libcss\css_computed_border_left_color(input_style input_color)
   ```
 
   **C implementation:** [computed.c:665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-665)
@@ -710,12 +710,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_border_left_style`](../../docs/core_catalog/bindings/document.lm2#L25532)
+- [`document.css\css_computed_border_left_style`](../../docs/core_catalog/bindings/document.lm2#L25532)
 
   **Call shape [`css_computed_border_left_style`](../../docs/core_catalog/bindings/document.lm2#L25532):**
 
   ```lm2
-  document\css\libcss\css_computed_border_left_style(input_style)
+  document.css\libcss\css_computed_border_left_style(input_style)
   ```
 
   **C implementation:** [computed.c:1128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1128)
@@ -728,12 +728,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_border_left_width`](../../docs/core_catalog/bindings/document.lm2#L24674)
+- [`document.css\css_computed_border_left_width`](../../docs/core_catalog/bindings/document.lm2#L24674)
 
   **Call shape [`css_computed_border_left_width`](../../docs/core_catalog/bindings/document.lm2#L24674):**
 
   ```lm2
-  document\css\libcss\css_computed_border_left_width(input_style input_length input_unit)
+  document.css\libcss\css_computed_border_left_width(input_style input_length input_unit)
   ```
 
   **C implementation:** [computed.c:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-442)
@@ -746,12 +746,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_border_right_color`](../../docs/core_catalog/bindings/document.lm2#L24564)
+- [`document.css\css_computed_border_right_color`](../../docs/core_catalog/bindings/document.lm2#L24564)
 
   **Call shape [`css_computed_border_right_color`](../../docs/core_catalog/bindings/document.lm2#L24564):**
 
   ```lm2
-  document\css\libcss\css_computed_border_right_color(input_style input_color)
+  document.css\libcss\css_computed_border_right_color(input_style input_color)
   ```
 
   **C implementation:** [computed.c:653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-653)
@@ -764,12 +764,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_border_right_style`](../../docs/core_catalog/bindings/document.lm2#L25537)
+- [`document.css\css_computed_border_right_style`](../../docs/core_catalog/bindings/document.lm2#L25537)
 
   **Call shape [`css_computed_border_right_style`](../../docs/core_catalog/bindings/document.lm2#L25537):**
 
   ```lm2
-  document\css\libcss\css_computed_border_right_style(input_style)
+  document.css\libcss\css_computed_border_right_style(input_style)
   ```
 
   **C implementation:** [computed.c:1118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1118)
@@ -782,12 +782,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_border_right_width`](../../docs/core_catalog/bindings/document.lm2#L24682)
+- [`document.css\css_computed_border_right_width`](../../docs/core_catalog/bindings/document.lm2#L24682)
 
   **Call shape [`css_computed_border_right_width`](../../docs/core_catalog/bindings/document.lm2#L24682):**
 
   ```lm2
-  document\css\libcss\css_computed_border_right_width(input_style input_length input_unit)
+  document.css\libcss\css_computed_border_right_width(input_style input_length input_unit)
   ```
 
   **C implementation:** [computed.c:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-430)
@@ -800,12 +800,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_border_spacing`](../../docs/core_catalog/bindings/document.lm2#L24956)
+- [`document.css\css_computed_border_spacing`](../../docs/core_catalog/bindings/document.lm2#L24956)
 
   **Call shape [`css_computed_border_spacing`](../../docs/core_catalog/bindings/document.lm2#L24956):**
 
   ```lm2
-  document\css\libcss\css_computed_border_spacing(input_style input_hlength input_hunit input_vlength input_vunit)
+  document.css\libcss\css_computed_border_spacing(input_style input_hlength input_hunit input_vlength input_vunit)
   ```
 
   **C implementation:** [computed.c:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-364)
@@ -818,12 +818,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_border_top_color`](../../docs/core_catalog/bindings/document.lm2#L24570)
+- [`document.css\css_computed_border_top_color`](../../docs/core_catalog/bindings/document.lm2#L24570)
 
   **Call shape [`css_computed_border_top_color`](../../docs/core_catalog/bindings/document.lm2#L24570):**
 
   ```lm2
-  document\css\libcss\css_computed_border_top_color(input_style input_color)
+  document.css\libcss\css_computed_border_top_color(input_style input_color)
   ```
 
   **C implementation:** [computed.c:647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-647)
@@ -836,12 +836,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_border_top_style`](../../docs/core_catalog/bindings/document.lm2#L25542)
+- [`document.css\css_computed_border_top_style`](../../docs/core_catalog/bindings/document.lm2#L25542)
 
   **Call shape [`css_computed_border_top_style`](../../docs/core_catalog/bindings/document.lm2#L25542):**
 
   ```lm2
-  document\css\libcss\css_computed_border_top_style(input_style)
+  document.css\libcss\css_computed_border_top_style(input_style)
   ```
 
   **C implementation:** [computed.c:1113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1113)
@@ -854,12 +854,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_border_top_width`](../../docs/core_catalog/bindings/document.lm2#L24690)
+- [`document.css\css_computed_border_top_width`](../../docs/core_catalog/bindings/document.lm2#L24690)
 
   **Call shape [`css_computed_border_top_width`](../../docs/core_catalog/bindings/document.lm2#L24690):**
 
   ```lm2
-  document\css\libcss\css_computed_border_top_width(input_style input_length input_unit)
+  document.css\libcss\css_computed_border_top_width(input_style input_length input_unit)
   ```
 
   **C implementation:** [computed.c:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-424)
@@ -872,12 +872,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_bottom`](../../docs/core_catalog/bindings/document.lm2#L24697)
+- [`document.css\css_computed_bottom`](../../docs/core_catalog/bindings/document.lm2#L24697)
 
   **Call shape [`css_computed_bottom`](../../docs/core_catalog/bindings/document.lm2#L24697):**
 
   ```lm2
-  document\css\libcss\css_computed_bottom(input_style input_length input_unit)
+  document.css\libcss\css_computed_bottom(input_style input_length input_unit)
   ```
 
   **C implementation:** [computed.c:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-560)
@@ -890,12 +890,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_box_sizing`](../../docs/core_catalog/bindings/document.lm2#L25547)
+- [`document.css\css_computed_box_sizing`](../../docs/core_catalog/bindings/document.lm2#L25547)
 
   **Call shape [`css_computed_box_sizing`](../../docs/core_catalog/bindings/document.lm2#L25547):**
 
   ```lm2
-  document\css\libcss\css_computed_box_sizing(input_style)
+  document.css\libcss\css_computed_box_sizing(input_style)
   ```
 
   **C implementation:** [computed.c:671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-671)
@@ -908,12 +908,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_clear`](../../docs/core_catalog/bindings/document.lm2#L25572)
+- [`document.css\css_computed_clear`](../../docs/core_catalog/bindings/document.lm2#L25572)
 
   **Call shape [`css_computed_clear`](../../docs/core_catalog/bindings/document.lm2#L25572):**
 
   ```lm2
-  document\css\libcss\css_computed_clear(input_style)
+  document.css\libcss\css_computed_clear(input_style)
   ```
 
   **C implementation:** [computed.c:887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-887)
@@ -926,12 +926,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_column_count`](../../docs/core_catalog/bindings/document.lm2#L24968)
+- [`document.css\css_computed_column_count`](../../docs/core_catalog/bindings/document.lm2#L24968)
 
   **Call shape [`css_computed_column_count`](../../docs/core_catalog/bindings/document.lm2#L24968):**
 
   ```lm2
-  document\css\libcss\css_computed_column_count(input_style input_column_count)
+  document.css\libcss\css_computed_column_count(input_style input_column_count)
   ```
 
   **C implementation:** [computed.c:987](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-987)
@@ -944,12 +944,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_column_fill`](../../docs/core_catalog/bindings/document.lm2#L25577)
+- [`document.css\css_computed_column_fill`](../../docs/core_catalog/bindings/document.lm2#L25577)
 
   **Call shape [`css_computed_column_fill`](../../docs/core_catalog/bindings/document.lm2#L25577):**
 
   ```lm2
-  document\css\libcss\css_computed_column_fill(input_style)
+  document.css\libcss\css_computed_column_fill(input_style)
   ```
 
   **C implementation:** [computed.c:993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-993)
@@ -962,12 +962,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_column_gap`](../../docs/core_catalog/bindings/document.lm2#L24705)
+- [`document.css\css_computed_column_gap`](../../docs/core_catalog/bindings/document.lm2#L24705)
 
   **Call shape [`css_computed_column_gap`](../../docs/core_catalog/bindings/document.lm2#L24705):**
 
   ```lm2
-  document\css\libcss\css_computed_column_gap(input_style input_length input_unit)
+  document.css\libcss\css_computed_column_gap(input_style input_length input_unit)
   ```
 
   **C implementation:** [computed.c:998](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-998)
@@ -980,12 +980,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_column_rule_color`](../../docs/core_catalog/bindings/document.lm2#L24582)
+- [`document.css\css_computed_column_rule_color`](../../docs/core_catalog/bindings/document.lm2#L24582)
 
   **Call shape [`css_computed_column_rule_color`](../../docs/core_catalog/bindings/document.lm2#L24582):**
 
   ```lm2
-  document\css\libcss\css_computed_column_rule_color(input_style input_color)
+  document.css\libcss\css_computed_column_rule_color(input_style input_color)
   ```
 
   **C implementation:** [computed.c:1010](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1010)
@@ -998,12 +998,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_column_rule_style`](../../docs/core_catalog/bindings/document.lm2#L25582)
+- [`document.css\css_computed_column_rule_style`](../../docs/core_catalog/bindings/document.lm2#L25582)
 
   **Call shape [`css_computed_column_rule_style`](../../docs/core_catalog/bindings/document.lm2#L25582):**
 
   ```lm2
-  document\css\libcss\css_computed_column_rule_style(input_style)
+  document.css\libcss\css_computed_column_rule_style(input_style)
   ```
 
   **C implementation:** [computed.c:1022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1022)
@@ -1016,12 +1016,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_column_rule_width`](../../docs/core_catalog/bindings/document.lm2#L24713)
+- [`document.css\css_computed_column_rule_width`](../../docs/core_catalog/bindings/document.lm2#L24713)
 
   **Call shape [`css_computed_column_rule_width`](../../docs/core_catalog/bindings/document.lm2#L24713):**
 
   ```lm2
-  document\css\libcss\css_computed_column_rule_width(input_style input_length input_unit)
+  document.css\libcss\css_computed_column_rule_width(input_style input_length input_unit)
   ```
 
   **C implementation:** [computed.c:1027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1027)
@@ -1034,12 +1034,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_column_span`](../../docs/core_catalog/bindings/document.lm2#L25587)
+- [`document.css\css_computed_column_span`](../../docs/core_catalog/bindings/document.lm2#L25587)
 
   **Call shape [`css_computed_column_span`](../../docs/core_catalog/bindings/document.lm2#L25587):**
 
   ```lm2
-  document\css\libcss\css_computed_column_span(input_style)
+  document.css\libcss\css_computed_column_span(input_style)
   ```
 
   **C implementation:** [computed.c:1041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1041)
@@ -1052,12 +1052,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_column_width`](../../docs/core_catalog/bindings/document.lm2#L24721)
+- [`document.css\css_computed_column_width`](../../docs/core_catalog/bindings/document.lm2#L24721)
 
   **Call shape [`css_computed_column_width`](../../docs/core_catalog/bindings/document.lm2#L24721):**
 
   ```lm2
-  document\css\libcss\css_computed_column_width(input_style input_length input_unit)
+  document.css\libcss\css_computed_column_width(input_style input_length input_unit)
   ```
 
   **C implementation:** [computed.c:1046](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1046)
@@ -1070,12 +1070,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_display`](../../docs/core_catalog/bindings/document.lm2#L24478)
+- [`document.css\css_computed_display`](../../docs/core_catalog/bindings/document.lm2#L24478)
 
   **Call shape [`css_computed_display`](../../docs/core_catalog/bindings/document.lm2#L24478):**
 
   ```lm2
-  document\css\libcss\css_computed_display(input_style input_root)
+  document.css\libcss\css_computed_display(input_style input_root)
   ```
 
   **C implementation:** [computed.c:1052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1052)
@@ -1088,12 +1088,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_display_static`](../../docs/core_catalog/bindings/document.lm2#L25597)
+- [`document.css\css_computed_display_static`](../../docs/core_catalog/bindings/document.lm2#L25597)
 
   **Call shape [`css_computed_display_static`](../../docs/core_catalog/bindings/document.lm2#L25597):**
 
   ```lm2
-  document\css\libcss\css_computed_display_static(input_style)
+  document.css\libcss\css_computed_display_static(input_style)
   ```
 
   **C implementation:** [computed.c:1092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1092)
@@ -1106,12 +1106,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_flex_basis`](../../docs/core_catalog/bindings/document.lm2#L24729)
+- [`document.css\css_computed_flex_basis`](../../docs/core_catalog/bindings/document.lm2#L24729)
 
   **Call shape [`css_computed_flex_basis`](../../docs/core_catalog/bindings/document.lm2#L24729):**
 
   ```lm2
-  document\css\libcss\css_computed_flex_basis(input_style input_length input_unit)
+  document.css\libcss\css_computed_flex_basis(input_style input_length input_unit)
   ```
 
   **C implementation:** [computed.c:1215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1215)
@@ -1124,12 +1124,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_flex_direction`](../../docs/core_catalog/bindings/document.lm2#L25607)
+- [`document.css\css_computed_flex_direction`](../../docs/core_catalog/bindings/document.lm2#L25607)
 
   **Call shape [`css_computed_flex_direction`](../../docs/core_catalog/bindings/document.lm2#L25607):**
 
   ```lm2
-  document\css\libcss\css_computed_flex_direction(input_style)
+  document.css\libcss\css_computed_flex_direction(input_style)
   ```
 
   **C implementation:** [computed.c:1221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1221)
@@ -1142,12 +1142,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_flex_grow`](../../docs/core_catalog/bindings/document.lm2#L24623)
+- [`document.css\css_computed_flex_grow`](../../docs/core_catalog/bindings/document.lm2#L24623)
 
   **Call shape [`css_computed_flex_grow`](../../docs/core_catalog/bindings/document.lm2#L24623):**
 
   ```lm2
-  document\css\libcss\css_computed_flex_grow(input_style input_number)
+  document.css\libcss\css_computed_flex_grow(input_style input_number)
   ```
 
   **C implementation:** [computed.c:1226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1226)
@@ -1160,12 +1160,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_flex_shrink`](../../docs/core_catalog/bindings/document.lm2#L24629)
+- [`document.css\css_computed_flex_shrink`](../../docs/core_catalog/bindings/document.lm2#L24629)
 
   **Call shape [`css_computed_flex_shrink`](../../docs/core_catalog/bindings/document.lm2#L24629):**
 
   ```lm2
-  document\css\libcss\css_computed_flex_shrink(input_style input_number)
+  document.css\libcss\css_computed_flex_shrink(input_style input_number)
   ```
 
   **C implementation:** [computed.c:1232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1232)
@@ -1178,12 +1178,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_flex_wrap`](../../docs/core_catalog/bindings/document.lm2#L25612)
+- [`document.css\css_computed_flex_wrap`](../../docs/core_catalog/bindings/document.lm2#L25612)
 
   **Call shape [`css_computed_flex_wrap`](../../docs/core_catalog/bindings/document.lm2#L25612):**
 
   ```lm2
-  document\css\libcss\css_computed_flex_wrap(input_style)
+  document.css\libcss\css_computed_flex_wrap(input_style)
   ```
 
   **C implementation:** [computed.c:1238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1238)
@@ -1196,12 +1196,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_float`](../../docs/core_catalog/bindings/document.lm2#L25617)
+- [`document.css\css_computed_float`](../../docs/core_catalog/bindings/document.lm2#L25617)
 
   **Call shape [`css_computed_float`](../../docs/core_catalog/bindings/document.lm2#L25617):**
 
   ```lm2
-  document\css\libcss\css_computed_float(input_style)
+  document.css\libcss\css_computed_float(input_style)
   ```
 
   **C implementation:** [computed.c:826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-826)
@@ -1214,12 +1214,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_height`](../../docs/core_catalog/bindings/document.lm2#L24744)
+- [`document.css\css_computed_height`](../../docs/core_catalog/bindings/document.lm2#L24744)
 
   **Call shape [`css_computed_height`](../../docs/core_catalog/bindings/document.lm2#L24744):**
 
   ```lm2
-  document\css\libcss\css_computed_height(input_style input_length input_unit)
+  document.css\libcss\css_computed_height(input_style input_length input_unit)
   ```
 
   **C implementation:** [computed.c:676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-676)
@@ -1232,12 +1232,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_justify_content`](../../docs/core_catalog/bindings/document.lm2#L25637)
+- [`document.css\css_computed_justify_content`](../../docs/core_catalog/bindings/document.lm2#L25637)
 
   **Call shape [`css_computed_justify_content`](../../docs/core_catalog/bindings/document.lm2#L25637):**
 
   ```lm2
-  document\css\libcss\css_computed_justify_content(input_style)
+  document.css\libcss\css_computed_justify_content(input_style)
   ```
 
   **C implementation:** [computed.c:1243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1243)
@@ -1250,12 +1250,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_left`](../../docs/core_catalog/bindings/document.lm2#L24751)
+- [`document.css\css_computed_left`](../../docs/core_catalog/bindings/document.lm2#L24751)
 
   **Call shape [`css_computed_left`](../../docs/core_catalog/bindings/document.lm2#L24751):**
 
   ```lm2
-  document\css\libcss\css_computed_left(input_style input_length input_unit)
+  document.css\libcss\css_computed_left(input_style input_length input_unit)
   ```
 
   **C implementation:** [computed.c:598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-598)
@@ -1268,12 +1268,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_line_height`](../../docs/core_catalog/bindings/document.lm2#L24769)
+- [`document.css\css_computed_line_height`](../../docs/core_catalog/bindings/document.lm2#L24769)
 
   **Call shape [`css_computed_line_height`](../../docs/core_catalog/bindings/document.lm2#L24769):**
 
   ```lm2
-  document\css\libcss\css_computed_line_height(input_style input_length input_unit)
+  document.css\libcss\css_computed_line_height(input_style input_length input_unit)
   ```
 
   **C implementation:** [computed.c:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-682)
@@ -1286,12 +1286,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_list_style_position`](../../docs/core_catalog/bindings/document.lm2#L25642)
+- [`document.css\css_computed_list_style_position`](../../docs/core_catalog/bindings/document.lm2#L25642)
 
   **Call shape [`css_computed_list_style_position`](../../docs/core_catalog/bindings/document.lm2#L25642):**
 
   ```lm2
-  document\css\libcss\css_computed_list_style_position(input_style)
+  document.css\libcss\css_computed_list_style_position(input_style)
   ```
 
   **C implementation:** [computed.c:1163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1163)
@@ -1304,12 +1304,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_margin_bottom`](../../docs/core_catalog/bindings/document.lm2#L24777)
+- [`document.css\css_computed_margin_bottom`](../../docs/core_catalog/bindings/document.lm2#L24777)
 
   **Call shape [`css_computed_margin_bottom`](../../docs/core_catalog/bindings/document.lm2#L24777):**
 
   ```lm2
-  document\css\libcss\css_computed_margin_bottom(input_style input_length input_unit)
+  document.css\libcss\css_computed_margin_bottom(input_style input_length input_unit)
   ```
 
   **C implementation:** [computed.c:712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-712)
@@ -1322,12 +1322,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_margin_left`](../../docs/core_catalog/bindings/document.lm2#L24785)
+- [`document.css\css_computed_margin_left`](../../docs/core_catalog/bindings/document.lm2#L24785)
 
   **Call shape [`css_computed_margin_left`](../../docs/core_catalog/bindings/document.lm2#L24785):**
 
   ```lm2
-  document\css\libcss\css_computed_margin_left(input_style input_length input_unit)
+  document.css\libcss\css_computed_margin_left(input_style input_length input_unit)
   ```
 
   **C implementation:** [computed.c:718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-718)
@@ -1340,12 +1340,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_margin_right`](../../docs/core_catalog/bindings/document.lm2#L24793)
+- [`document.css\css_computed_margin_right`](../../docs/core_catalog/bindings/document.lm2#L24793)
 
   **Call shape [`css_computed_margin_right`](../../docs/core_catalog/bindings/document.lm2#L24793):**
 
   ```lm2
-  document\css\libcss\css_computed_margin_right(input_style input_length input_unit)
+  document.css\libcss\css_computed_margin_right(input_style input_length input_unit)
   ```
 
   **C implementation:** [computed.c:706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-706)
@@ -1358,12 +1358,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_margin_top`](../../docs/core_catalog/bindings/document.lm2#L24801)
+- [`document.css\css_computed_margin_top`](../../docs/core_catalog/bindings/document.lm2#L24801)
 
   **Call shape [`css_computed_margin_top`](../../docs/core_catalog/bindings/document.lm2#L24801):**
 
   ```lm2
-  document\css\libcss\css_computed_margin_top(input_style input_length input_unit)
+  document.css\libcss\css_computed_margin_top(input_style input_length input_unit)
   ```
 
   **C implementation:** [computed.c:700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-700)
@@ -1376,12 +1376,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_max_height`](../../docs/core_catalog/bindings/document.lm2#L24809)
+- [`document.css\css_computed_max_height`](../../docs/core_catalog/bindings/document.lm2#L24809)
 
   **Call shape [`css_computed_max_height`](../../docs/core_catalog/bindings/document.lm2#L24809):**
 
   ```lm2
-  document\css\libcss\css_computed_max_height(input_style input_length input_unit)
+  document.css\libcss\css_computed_max_height(input_style input_length input_unit)
   ```
 
   **C implementation:** [computed.c:744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-744)
@@ -1394,12 +1394,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_max_width`](../../docs/core_catalog/bindings/document.lm2#L24817)
+- [`document.css\css_computed_max_width`](../../docs/core_catalog/bindings/document.lm2#L24817)
 
   **Call shape [`css_computed_max_width`](../../docs/core_catalog/bindings/document.lm2#L24817):**
 
   ```lm2
-  document\css\libcss\css_computed_max_width(input_style input_length input_unit)
+  document.css\libcss\css_computed_max_width(input_style input_length input_unit)
   ```
 
   **C implementation:** [computed.c:750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-750)
@@ -1412,12 +1412,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_min_height`](../../docs/core_catalog/bindings/document.lm2#L24825)
+- [`document.css\css_computed_min_height`](../../docs/core_catalog/bindings/document.lm2#L24825)
 
   **Call shape [`css_computed_min_height`](../../docs/core_catalog/bindings/document.lm2#L24825):**
 
   ```lm2
-  document\css\libcss\css_computed_min_height(input_style input_length input_unit)
+  document.css\libcss\css_computed_min_height(input_style input_length input_unit)
   ```
 
   **C implementation:** [computed.c:844](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-844)
@@ -1430,12 +1430,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_min_width`](../../docs/core_catalog/bindings/document.lm2#L24833)
+- [`document.css\css_computed_min_width`](../../docs/core_catalog/bindings/document.lm2#L24833)
 
   **Call shape [`css_computed_min_width`](../../docs/core_catalog/bindings/document.lm2#L24833):**
 
   ```lm2
-  document\css\libcss\css_computed_min_width(input_style input_length input_unit)
+  document.css\libcss\css_computed_min_width(input_style input_length input_unit)
   ```
 
   **C implementation:** [computed.c:863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-863)
@@ -1448,12 +1448,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_order`](../../docs/core_catalog/bindings/document.lm2#L24979)
+- [`document.css\css_computed_order`](../../docs/core_catalog/bindings/document.lm2#L24979)
 
   **Call shape [`css_computed_order`](../../docs/core_catalog/bindings/document.lm2#L24979):**
 
   ```lm2
-  document\css\libcss\css_computed_order(input_style input_order)
+  document.css\libcss\css_computed_order(input_style input_order)
   ```
 
   **C implementation:** [computed.c:1248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1248)
@@ -1466,12 +1466,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_outline_width`](../../docs/core_catalog/bindings/document.lm2#L24841)
+- [`document.css\css_computed_outline_width`](../../docs/core_catalog/bindings/document.lm2#L24841)
 
   **Call shape [`css_computed_outline_width`](../../docs/core_catalog/bindings/document.lm2#L24841):**
 
   ```lm2
-  document\css\libcss\css_computed_outline_width(input_style input_length input_unit)
+  document.css\libcss\css_computed_outline_width(input_style input_length input_unit)
   ```
 
   **C implementation:** [computed.c:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-351)
@@ -1484,12 +1484,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_overflow_x`](../../docs/core_catalog/bindings/document.lm2#L25657)
+- [`document.css\css_computed_overflow_x`](../../docs/core_catalog/bindings/document.lm2#L25657)
 
   **Call shape [`css_computed_overflow_x`](../../docs/core_catalog/bindings/document.lm2#L25657):**
 
   ```lm2
-  document\css\libcss\css_computed_overflow_x(input_style)
+  document.css\libcss\css_computed_overflow_x(input_style)
   ```
 
   **C implementation:** [computed.c:916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-916)
@@ -1502,12 +1502,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_overflow_y`](../../docs/core_catalog/bindings/document.lm2#L25662)
+- [`document.css\css_computed_overflow_y`](../../docs/core_catalog/bindings/document.lm2#L25662)
 
   **Call shape [`css_computed_overflow_y`](../../docs/core_catalog/bindings/document.lm2#L25662):**
 
   ```lm2
-  document\css\libcss\css_computed_overflow_y(input_style)
+  document.css\libcss\css_computed_overflow_y(input_style)
   ```
 
   **C implementation:** [computed.c:921](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-921)
@@ -1520,12 +1520,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_padding_bottom`](../../docs/core_catalog/bindings/document.lm2#L24849)
+- [`document.css\css_computed_padding_bottom`](../../docs/core_catalog/bindings/document.lm2#L24849)
 
   **Call shape [`css_computed_padding_bottom`](../../docs/core_catalog/bindings/document.lm2#L24849):**
 
   ```lm2
-  document\css\libcss\css_computed_padding_bottom(input_style input_length input_unit)
+  document.css\libcss\css_computed_padding_bottom(input_style input_length input_unit)
   ```
 
   **C implementation:** [computed.c:904](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-904)
@@ -1538,12 +1538,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_padding_left`](../../docs/core_catalog/bindings/document.lm2#L24857)
+- [`document.css\css_computed_padding_left`](../../docs/core_catalog/bindings/document.lm2#L24857)
 
   **Call shape [`css_computed_padding_left`](../../docs/core_catalog/bindings/document.lm2#L24857):**
 
   ```lm2
-  document\css\libcss\css_computed_padding_left(input_style input_length input_unit)
+  document.css\libcss\css_computed_padding_left(input_style input_length input_unit)
   ```
 
   **C implementation:** [computed.c:910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-910)
@@ -1556,12 +1556,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_padding_right`](../../docs/core_catalog/bindings/document.lm2#L24865)
+- [`document.css\css_computed_padding_right`](../../docs/core_catalog/bindings/document.lm2#L24865)
 
   **Call shape [`css_computed_padding_right`](../../docs/core_catalog/bindings/document.lm2#L24865):**
 
   ```lm2
-  document\css\libcss\css_computed_padding_right(input_style input_length input_unit)
+  document.css\libcss\css_computed_padding_right(input_style input_length input_unit)
   ```
 
   **C implementation:** [computed.c:898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-898)
@@ -1574,12 +1574,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_padding_top`](../../docs/core_catalog/bindings/document.lm2#L24873)
+- [`document.css\css_computed_padding_top`](../../docs/core_catalog/bindings/document.lm2#L24873)
 
   **Call shape [`css_computed_padding_top`](../../docs/core_catalog/bindings/document.lm2#L24873):**
 
   ```lm2
-  document\css\libcss\css_computed_padding_top(input_style input_length input_unit)
+  document.css\libcss\css_computed_padding_top(input_style input_length input_unit)
   ```
 
   **C implementation:** [computed.c:892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-892)
@@ -1592,12 +1592,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_position`](../../docs/core_catalog/bindings/document.lm2#L25682)
+- [`document.css\css_computed_position`](../../docs/core_catalog/bindings/document.lm2#L25682)
 
   **Call shape [`css_computed_position`](../../docs/core_catalog/bindings/document.lm2#L25682):**
 
   ```lm2
-  document\css\libcss\css_computed_position(input_style)
+  document.css\libcss\css_computed_position(input_style)
   ```
 
   **C implementation:** [computed.c:926](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-926)
@@ -1610,12 +1610,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_right`](../../docs/core_catalog/bindings/document.lm2#L24880)
+- [`document.css\css_computed_right`](../../docs/core_catalog/bindings/document.lm2#L24880)
 
   **Call shape [`css_computed_right`](../../docs/core_catalog/bindings/document.lm2#L24880):**
 
   ```lm2
-  document\css\libcss\css_computed_right(input_style input_length input_unit)
+  document.css\libcss\css_computed_right(input_style input_length input_unit)
   ```
 
   **C implementation:** [computed.c:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-511)
@@ -1628,12 +1628,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_text_align`](../../docs/core_catalog/bindings/document.lm2#L25692)
+- [`document.css\css_computed_text_align`](../../docs/core_catalog/bindings/document.lm2#L25692)
 
   **Call shape [`css_computed_text_align`](../../docs/core_catalog/bindings/document.lm2#L25692):**
 
   ```lm2
-  document\css\libcss\css_computed_text_align(input_style)
+  document.css\libcss\css_computed_text_align(input_style)
   ```
 
   **C implementation:** [computed.c:1168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1168)
@@ -1646,12 +1646,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_top`](../../docs/core_catalog/bindings/document.lm2#L24902)
+- [`document.css\css_computed_top`](../../docs/core_catalog/bindings/document.lm2#L24902)
 
   **Call shape [`css_computed_top`](../../docs/core_catalog/bindings/document.lm2#L24902):**
 
   ```lm2
-  document\css\libcss\css_computed_top(input_style input_length input_unit)
+  document.css\libcss\css_computed_top(input_style input_length input_unit)
   ```
 
   **C implementation:** [computed.c:472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-472)
@@ -1664,12 +1664,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_vertical_align`](../../docs/core_catalog/bindings/document.lm2#L24910)
+- [`document.css\css_computed_vertical_align`](../../docs/core_catalog/bindings/document.lm2#L24910)
 
   **Call shape [`css_computed_vertical_align`](../../docs/core_catalog/bindings/document.lm2#L24910):**
 
   ```lm2
-  document\css\libcss\css_computed_vertical_align(input_style input_length input_unit)
+  document.css\libcss\css_computed_vertical_align(input_style input_length input_unit)
   ```
 
   **C implementation:** [computed.c:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-412)
@@ -1682,12 +1682,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_width`](../../docs/core_catalog/bindings/document.lm2#L24917)
+- [`document.css\css_computed_width`](../../docs/core_catalog/bindings/document.lm2#L24917)
 
   **Call shape [`css_computed_width`](../../docs/core_catalog/bindings/document.lm2#L24917):**
 
   ```lm2
-  document\css\libcss\css_computed_width(input_style input_length input_unit)
+  document.css\libcss\css_computed_width(input_style input_length input_unit)
   ```
 
   **C implementation:** [computed.c:807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-807)
@@ -1700,7 +1700,7 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_width_px`](../../docs/core_catalog/bindings/document.lm2#L24534)
+- [`document.css\css_computed_width_px`](../../docs/core_catalog/bindings/document.lm2#L24534)
 
   Get the width property value in device pixels.
 
@@ -1709,7 +1709,7 @@ After style selection, computed accessors read resolved properties: sizing, layo
   **Call shape [`css_computed_width_px`](../../docs/core_catalog/bindings/document.lm2#L24534):**
 
   ```lm2
-  document\css\libcss\css_computed_width_px(input_style input_unit_ctx input_available_px input_px_out)
+  document.css\libcss\css_computed_width_px(input_style input_unit_ctx input_available_px input_px_out)
   ```
 
   <a id="worked-capi_e0caeb8b00940f70"></a>
@@ -1718,7 +1718,7 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Compare the result of `css_computed_width_px` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :uint8_t document\css\libcss\css_computed_width_px(style unit_ctx available_px px_out)
+  measured :uint8_t document.css\libcss\css_computed_width_px(style unit_ctx available_px px_out)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -1752,12 +1752,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 | `style` | A stylesheet, selection context or computed style. Parent/child identifies style-composition inputs; node is the element being selected. |
 | `color`, `opacity`, `z_index` | Computed-property result locations. A length is returned with its unit and a color separately; computed-method return values also distinguish property states such as auto from explicit values. |
 
-- [`document\css\css_computed_background_attachment`](../../docs/core_catalog/bindings/document.lm2#L25512)
+- [`document.css\css_computed_background_attachment`](../../docs/core_catalog/bindings/document.lm2#L25512)
 
   **Call shape [`css_computed_background_attachment`](../../docs/core_catalog/bindings/document.lm2#L25512):**
 
   ```lm2
-  document\css\libcss\css_computed_background_attachment(input_style)
+  document.css\libcss\css_computed_background_attachment(input_style)
   ```
 
   **C implementation:** [computed.c:724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-724)
@@ -1770,12 +1770,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_background_color`](../../docs/core_catalog/bindings/document.lm2#L24546)
+- [`document.css\css_computed_background_color`](../../docs/core_catalog/bindings/document.lm2#L24546)
 
   **Call shape [`css_computed_background_color`](../../docs/core_catalog/bindings/document.lm2#L24546):**
 
   ```lm2
-  document\css\libcss\css_computed_background_color(input_style input_color)
+  document.css\libcss\css_computed_background_color(input_style input_color)
   ```
 
   **C implementation:** [computed.c:688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-688)
@@ -1788,12 +1788,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_background_image`](../../docs/core_catalog/bindings/document.lm2#L25057)
+- [`document.css\css_computed_background_image`](../../docs/core_catalog/bindings/document.lm2#L25057)
 
   **Call shape [`css_computed_background_image`](../../docs/core_catalog/bindings/document.lm2#L25057):**
 
   ```lm2
-  document\css\libcss\css_computed_background_image(input_style input_url)
+  document.css\libcss\css_computed_background_image(input_style input_url)
   ```
 
   **C implementation:** [computed.c:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-448)
@@ -1806,12 +1806,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_background_repeat`](../../docs/core_catalog/bindings/document.lm2#L25517)
+- [`document.css\css_computed_background_repeat`](../../docs/core_catalog/bindings/document.lm2#L25517)
 
   **Call shape [`css_computed_background_repeat`](../../docs/core_catalog/bindings/document.lm2#L25517):**
 
   ```lm2
-  document\css\libcss\css_computed_background_repeat(input_style)
+  document.css\libcss\css_computed_background_repeat(input_style)
   ```
 
   **C implementation:** [computed.c:882](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-882)
@@ -1824,12 +1824,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_color`](../../docs/core_catalog/bindings/document.lm2#L24576)
+- [`document.css\css_computed_color`](../../docs/core_catalog/bindings/document.lm2#L24576)
 
   **Call shape [`css_computed_color`](../../docs/core_catalog/bindings/document.lm2#L24576):**
 
   ```lm2
-  document\css\libcss\css_computed_color(input_style input_color)
+  document.css\libcss\css_computed_color(input_style input_color)
   ```
 
   **C implementation:** [computed.c:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-454)
@@ -1842,12 +1842,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_fill_opacity`](../../docs/core_catalog/bindings/document.lm2#L24612)
+- [`document.css\css_computed_fill_opacity`](../../docs/core_catalog/bindings/document.lm2#L24612)
 
   **Call shape [`css_computed_fill_opacity`](../../docs/core_catalog/bindings/document.lm2#L24612):**
 
   ```lm2
-  document\css\libcss\css_computed_fill_opacity(input_style input_fill_opacity)
+  document.css\libcss\css_computed_fill_opacity(input_style input_fill_opacity)
   ```
 
   **C implementation:** [computed.c:937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-937)
@@ -1860,12 +1860,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_opacity`](../../docs/core_catalog/bindings/document.lm2#L24640)
+- [`document.css\css_computed_opacity`](../../docs/core_catalog/bindings/document.lm2#L24640)
 
   **Call shape [`css_computed_opacity`](../../docs/core_catalog/bindings/document.lm2#L24640):**
 
   ```lm2
-  document\css\libcss\css_computed_opacity(input_style input_opacity)
+  document.css\libcss\css_computed_opacity(input_style input_opacity)
   ```
 
   **C implementation:** [computed.c:931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-931)
@@ -1878,12 +1878,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_outline_color`](../../docs/core_catalog/bindings/document.lm2#L24588)
+- [`document.css\css_computed_outline_color`](../../docs/core_catalog/bindings/document.lm2#L24588)
 
   **Call shape [`css_computed_outline_color`](../../docs/core_catalog/bindings/document.lm2#L24588):**
 
   ```lm2
-  document\css\libcss\css_computed_outline_color(input_style input_color)
+  document.css\libcss\css_computed_outline_color(input_style input_color)
   ```
 
   **C implementation:** [computed.c:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-345)
@@ -1896,12 +1896,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_outline_style`](../../docs/core_catalog/bindings/document.lm2#L25652)
+- [`document.css\css_computed_outline_style`](../../docs/core_catalog/bindings/document.lm2#L25652)
 
   **Call shape [`css_computed_outline_style`](../../docs/core_catalog/bindings/document.lm2#L25652):**
 
   ```lm2
-  document\css\libcss\css_computed_outline_style(input_style)
+  document.css\libcss\css_computed_outline_style(input_style)
   ```
 
   **C implementation:** [computed.c:1143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1143)
@@ -1914,12 +1914,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_stroke_opacity`](../../docs/core_catalog/bindings/document.lm2#L24651)
+- [`document.css\css_computed_stroke_opacity`](../../docs/core_catalog/bindings/document.lm2#L24651)
 
   **Call shape [`css_computed_stroke_opacity`](../../docs/core_catalog/bindings/document.lm2#L24651):**
 
   ```lm2
-  document\css\libcss\css_computed_stroke_opacity(input_style input_stroke_opacity)
+  document.css\libcss\css_computed_stroke_opacity(input_style input_stroke_opacity)
   ```
 
   **C implementation:** [computed.c:943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-943)
@@ -1932,12 +1932,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_visibility`](../../docs/core_catalog/bindings/document.lm2#L25712)
+- [`document.css\css_computed_visibility`](../../docs/core_catalog/bindings/document.lm2#L25712)
 
   **Call shape [`css_computed_visibility`](../../docs/core_catalog/bindings/document.lm2#L25712):**
 
   ```lm2
-  document\css\libcss\css_computed_visibility(input_style)
+  document.css\libcss\css_computed_visibility(input_style)
   ```
 
   <a id="worked-capi_98aec801991de0e3"></a>
@@ -1946,7 +1946,7 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Compare the result of `css_computed_visibility` with a reference value `expected` of the same type.
 
   ```lm2
-  observed :uint8_t document\css\libcss\css_computed_visibility(style)
+  observed :uint8_t document.css\libcss\css_computed_visibility(style)
   matches :int (observed = expected)
   ```
 
@@ -1962,12 +1962,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_z_index`](../../docs/core_catalog/bindings/document.lm2#L25012)
+- [`document.css\css_computed_z_index`](../../docs/core_catalog/bindings/document.lm2#L25012)
 
   **Call shape [`css_computed_z_index`](../../docs/core_catalog/bindings/document.lm2#L25012):**
 
   ```lm2
-  document\css\libcss\css_computed_z_index(input_style input_z_index)
+  document.css\libcss\css_computed_z_index(input_style input_z_index)
   ```
 
   **C implementation:** [computed.c:694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-694)
@@ -1989,12 +1989,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 | `unit_ctx` | Unit context, available size and DPI for converting CSS dimensions. Px_out/device_pixels receives the converted size. |
 | `result`, `results`, `media` | Tree-access callbacks with user state pw and the style-selection result. For node changes, action/clone_node specifies the event affecting cached libcss node data. |
 
-- [`document\css\css_computed_font_family`](../../docs/core_catalog/bindings/document.lm2#L25075)
+- [`document.css\css_computed_font_family`](../../docs/core_catalog/bindings/document.lm2#L25075)
 
   **Call shape [`css_computed_font_family`](../../docs/core_catalog/bindings/document.lm2#L25075):**
 
   ```lm2
-  document\css\libcss\css_computed_font_family(input_style input_names)
+  document.css\libcss\css_computed_font_family(input_style input_names)
   ```
 
   **C implementation:** [computed.c:1107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1107)
@@ -2007,12 +2007,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_font_size`](../../docs/core_catalog/bindings/document.lm2#L24737)
+- [`document.css\css_computed_font_size`](../../docs/core_catalog/bindings/document.lm2#L24737)
 
   **Call shape [`css_computed_font_size`](../../docs/core_catalog/bindings/document.lm2#L24737):**
 
   ```lm2
-  document\css\libcss\css_computed_font_size(input_style input_length input_unit)
+  document.css\libcss\css_computed_font_size(input_style input_length input_unit)
   ```
 
   **C implementation:** [computed.c:418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-418)
@@ -2025,12 +2025,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_font_style`](../../docs/core_catalog/bindings/document.lm2#L25622)
+- [`document.css\css_computed_font_style`](../../docs/core_catalog/bindings/document.lm2#L25622)
 
   **Call shape [`css_computed_font_style`](../../docs/core_catalog/bindings/document.lm2#L25622):**
 
   ```lm2
-  document\css\libcss\css_computed_font_style(input_style)
+  document.css\libcss\css_computed_font_style(input_style)
   ```
 
   **C implementation:** [computed.c:839](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-839)
@@ -2043,12 +2043,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_font_variant`](../../docs/core_catalog/bindings/document.lm2#L25627)
+- [`document.css\css_computed_font_variant`](../../docs/core_catalog/bindings/document.lm2#L25627)
 
   **Call shape [`css_computed_font_variant`](../../docs/core_catalog/bindings/document.lm2#L25627):**
 
   ```lm2
-  document\css\libcss\css_computed_font_variant(input_style)
+  document.css\libcss\css_computed_font_variant(input_style)
   ```
 
   **C implementation:** [computed.c:1097](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1097)
@@ -2061,12 +2061,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_font_weight`](../../docs/core_catalog/bindings/document.lm2#L25632)
+- [`document.css\css_computed_font_weight`](../../docs/core_catalog/bindings/document.lm2#L25632)
 
   **Call shape [`css_computed_font_weight`](../../docs/core_catalog/bindings/document.lm2#L25632):**
 
   ```lm2
-  document\css\libcss\css_computed_font_weight(input_style)
+  document.css\libcss\css_computed_font_weight(input_style)
   ```
 
   **C implementation:** [computed.c:1133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1133)
@@ -2079,14 +2079,14 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_letter_spacing`](../../docs/core_catalog/bindings/document.lm2#L24761)
+- [`document.css\css_computed_letter_spacing`](../../docs/core_catalog/bindings/document.lm2#L24761)
 
   *************************************************************************** Property accessors * ****************************************************************************
 
   **Call shape [`css_computed_letter_spacing`](../../docs/core_catalog/bindings/document.lm2#L24761):**
 
   ```lm2
-  document\css\libcss\css_computed_letter_spacing(input_style input_length input_unit)
+  document.css\libcss\css_computed_letter_spacing(input_style input_length input_unit)
   ```
 
   **C implementation:** [computed.c:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-339)
@@ -2099,12 +2099,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_text_decoration`](../../docs/core_catalog/bindings/document.lm2#L25697)
+- [`document.css\css_computed_text_decoration`](../../docs/core_catalog/bindings/document.lm2#L25697)
 
   **Call shape [`css_computed_text_decoration`](../../docs/core_catalog/bindings/document.lm2#L25697):**
 
   ```lm2
-  document\css\libcss\css_computed_text_decoration(input_style)
+  document.css\libcss\css_computed_text_decoration(input_style)
   ```
 
   **C implementation:** [computed.c:1102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1102)
@@ -2117,12 +2117,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_text_indent`](../../docs/core_catalog/bindings/document.lm2#L24895)
+- [`document.css\css_computed_text_indent`](../../docs/core_catalog/bindings/document.lm2#L24895)
 
   **Call shape [`css_computed_text_indent`](../../docs/core_catalog/bindings/document.lm2#L24895):**
 
   ```lm2
-  document\css\libcss\css_computed_text_indent(input_style input_length input_unit)
+  document.css\libcss\css_computed_text_indent(input_style input_length input_unit)
   ```
 
   **C implementation:** [computed.c:954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-954)
@@ -2135,12 +2135,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_text_transform`](../../docs/core_catalog/bindings/document.lm2#L25702)
+- [`document.css\css_computed_text_transform`](../../docs/core_catalog/bindings/document.lm2#L25702)
 
   **Call shape [`css_computed_text_transform`](../../docs/core_catalog/bindings/document.lm2#L25702):**
 
   ```lm2
-  document\css\libcss\css_computed_text_transform(input_style)
+  document.css\libcss\css_computed_text_transform(input_style)
   ```
 
   **C implementation:** [computed.c:949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-949)
@@ -2153,12 +2153,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_white_space`](../../docs/core_catalog/bindings/document.lm2#L25717)
+- [`document.css\css_computed_white_space`](../../docs/core_catalog/bindings/document.lm2#L25717)
 
   **Call shape [`css_computed_white_space`](../../docs/core_catalog/bindings/document.lm2#L25717):**
 
   ```lm2
-  document\css\libcss\css_computed_white_space(input_style)
+  document.css\libcss\css_computed_white_space(input_style)
   ```
 
   **C implementation:** [computed.c:960](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-960)
@@ -2171,12 +2171,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_word_spacing`](../../docs/core_catalog/bindings/document.lm2#L24925)
+- [`document.css\css_computed_word_spacing`](../../docs/core_catalog/bindings/document.lm2#L24925)
 
   **Call shape [`css_computed_word_spacing`](../../docs/core_catalog/bindings/document.lm2#L24925):**
 
   ```lm2
-  document\css\libcss\css_computed_word_spacing(input_style input_length input_unit)
+  document.css\libcss\css_computed_word_spacing(input_style input_length input_unit)
   ```
 
   **C implementation:** [computed.c:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-371)
@@ -2189,12 +2189,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_writing_mode`](../../docs/core_catalog/bindings/document.lm2#L25722)
+- [`document.css\css_computed_writing_mode`](../../docs/core_catalog/bindings/document.lm2#L25722)
 
   **Call shape [`css_computed_writing_mode`](../../docs/core_catalog/bindings/document.lm2#L25722):**
 
   ```lm2
-  document\css\libcss\css_computed_writing_mode(input_style)
+  document.css\libcss\css_computed_writing_mode(input_style)
   ```
 
   **C implementation:** [computed.c:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-377)
@@ -2207,7 +2207,7 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_select_font_faces`](../../docs/core_catalog/bindings/document.lm2#L25222)
+- [`document.css\css_select_font_faces`](../../docs/core_catalog/bindings/document.lm2#L25222)
 
   Search a selection context for defined font faces
 
@@ -2216,7 +2216,7 @@ After style selection, computed accessors read resolved properties: sizing, layo
   **Call shape [`css_select_font_faces`](../../docs/core_catalog/bindings/document.lm2#L25222):**
 
   ```lm2
-  document\css\libcss\css_select_font_faces(input_ctx input_media input_unit_ctx input_font_family input_result)
+  document.css\libcss\css_select_font_faces(input_ctx input_media input_unit_ctx input_font_family input_result)
   ```
 
   **C implementation:** [select.c:1567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-1567)
@@ -2229,7 +2229,7 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_select_font_faces_results_destroy`](../../docs/core_catalog/bindings/document.lm2#L25802)
+- [`document.css\css_select_font_faces_results_destroy`](../../docs/core_catalog/bindings/document.lm2#L25802)
 
   Destroy a font-face result set
 
@@ -2238,7 +2238,7 @@ After style selection, computed accessors read resolved properties: sizing, layo
   **Call shape [`css_select_font_faces_results_destroy`](../../docs/core_catalog/bindings/document.lm2#L25802):**
 
   ```lm2
-  document\css\libcss\css_select_font_faces_results_destroy(input_results)
+  document.css\libcss\css_select_font_faces_results_destroy(input_results)
   ```
 
   <a id="worked-capi_a40eaf1db7860b35"></a>
@@ -2247,7 +2247,7 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Call `css_select_font_faces_results_destroy` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :document\css\libcss\css_error document\css\libcss\css_select_font_faces_results_destroy(results)
+  observed :document.css\libcss\css_error document.css\libcss\css_select_font_faces_results_destroy(results)
   matched :int (observed = expectedStatus)
   ```
 
@@ -2272,12 +2272,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 | `unit_ctx` | Unit context, available size and DPI for converting CSS dimensions. Px_out/device_pixels receives the converted size. |
 | `handler`, `pw`, `result`, `results`, `media`, `action`, `clone_node`, `libcss_node_data` | Tree-access callbacks with user state pw and the style-selection result. For node changes, action/clone_node specifies the event affecting cached libcss node data. |
 
-- [`document\css\css_computed_break_after`](../../docs/core_catalog/bindings/document.lm2#L25552)
+- [`document.css\css_computed_break_after`](../../docs/core_catalog/bindings/document.lm2#L25552)
 
   **Call shape [`css_computed_break_after`](../../docs/core_catalog/bindings/document.lm2#L25552):**
 
   ```lm2
-  document\css\libcss\css_computed_break_after(input_style)
+  document.css\libcss\css_computed_break_after(input_style)
   ```
 
   **C implementation:** [computed.c:972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-972)
@@ -2290,12 +2290,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_break_before`](../../docs/core_catalog/bindings/document.lm2#L25557)
+- [`document.css\css_computed_break_before`](../../docs/core_catalog/bindings/document.lm2#L25557)
 
   **Call shape [`css_computed_break_before`](../../docs/core_catalog/bindings/document.lm2#L25557):**
 
   ```lm2
-  document\css\libcss\css_computed_break_before(input_style)
+  document.css\libcss\css_computed_break_before(input_style)
   ```
 
   **C implementation:** [computed.c:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-977)
@@ -2308,12 +2308,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_break_inside`](../../docs/core_catalog/bindings/document.lm2#L25562)
+- [`document.css\css_computed_break_inside`](../../docs/core_catalog/bindings/document.lm2#L25562)
 
   **Call shape [`css_computed_break_inside`](../../docs/core_catalog/bindings/document.lm2#L25562):**
 
   ```lm2
-  document\css\libcss\css_computed_break_inside(input_style)
+  document.css\libcss\css_computed_break_inside(input_style)
   ```
 
   **C implementation:** [computed.c:982](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-982)
@@ -2326,12 +2326,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_caption_side`](../../docs/core_catalog/bindings/document.lm2#L25567)
+- [`document.css\css_computed_caption_side`](../../docs/core_catalog/bindings/document.lm2#L25567)
 
   **Call shape [`css_computed_caption_side`](../../docs/core_catalog/bindings/document.lm2#L25567):**
 
   ```lm2
-  document\css\libcss\css_computed_caption_side(input_style)
+  document.css\libcss\css_computed_caption_side(input_style)
   ```
 
   **C implementation:** [computed.c:734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-734)
@@ -2344,12 +2344,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_clip`](../../docs/core_catalog/bindings/document.lm2#L24600)
+- [`document.css\css_computed_clip`](../../docs/core_catalog/bindings/document.lm2#L24600)
 
   **Call shape [`css_computed_clip`](../../docs/core_catalog/bindings/document.lm2#L24600):**
 
   ```lm2
-  document\css\libcss\css_computed_clip(input_style input_rect)
+  document.css\libcss\css_computed_clip(input_style input_rect)
   ```
 
   **C implementation:** [computed.c:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-400)
@@ -2362,12 +2362,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_content`](../../docs/core_catalog/bindings/document.lm2#L25025)
+- [`document.css\css_computed_content`](../../docs/core_catalog/bindings/document.lm2#L25025)
 
   **Call shape [`css_computed_content`](../../docs/core_catalog/bindings/document.lm2#L25025):**
 
   ```lm2
-  document\css\libcss\css_computed_content(input_style input_content)
+  document.css\libcss\css_computed_content(input_style input_content)
   ```
 
   **C implementation:** [computed.c:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-406)
@@ -2380,12 +2380,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_counter_increment`](../../docs/core_catalog/bindings/document.lm2#L25038)
+- [`document.css\css_computed_counter_increment`](../../docs/core_catalog/bindings/document.lm2#L25038)
 
   **Call shape [`css_computed_counter_increment`](../../docs/core_catalog/bindings/document.lm2#L25038):**
 
   ```lm2
-  document\css\libcss\css_computed_counter_increment(input_style input_counters)
+  document.css\libcss\css_computed_counter_increment(input_style input_counters)
   ```
 
   **C implementation:** [computed.c:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-382)
@@ -2398,12 +2398,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_counter_reset`](../../docs/core_catalog/bindings/document.lm2#L25045)
+- [`document.css\css_computed_counter_reset`](../../docs/core_catalog/bindings/document.lm2#L25045)
 
   **Call shape [`css_computed_counter_reset`](../../docs/core_catalog/bindings/document.lm2#L25045):**
 
   ```lm2
-  document\css\libcss\css_computed_counter_reset(input_style input_counters)
+  document.css\libcss\css_computed_counter_reset(input_style input_counters)
   ```
 
   **C implementation:** [computed.c:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-388)
@@ -2416,12 +2416,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_cursor`](../../docs/core_catalog/bindings/document.lm2#L25098)
+- [`document.css\css_computed_cursor`](../../docs/core_catalog/bindings/document.lm2#L25098)
 
   **Call shape [`css_computed_cursor`](../../docs/core_catalog/bindings/document.lm2#L25098):**
 
   ```lm2
-  document\css\libcss\css_computed_cursor(input_style input_urls)
+  document.css\libcss\css_computed_cursor(input_style input_urls)
   ```
 
   **C implementation:** [computed.c:394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-394)
@@ -2434,12 +2434,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_direction`](../../docs/core_catalog/bindings/document.lm2#L25592)
+- [`document.css\css_computed_direction`](../../docs/core_catalog/bindings/document.lm2#L25592)
 
   **Call shape [`css_computed_direction`](../../docs/core_catalog/bindings/document.lm2#L25592):**
 
   ```lm2
-  document\css\libcss\css_computed_direction(input_style)
+  document.css\libcss\css_computed_direction(input_style)
   ```
 
   **C implementation:** [computed.c:739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-739)
@@ -2452,12 +2452,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_empty_cells`](../../docs/core_catalog/bindings/document.lm2#L25602)
+- [`document.css\css_computed_empty_cells`](../../docs/core_catalog/bindings/document.lm2#L25602)
 
   **Call shape [`css_computed_empty_cells`](../../docs/core_catalog/bindings/document.lm2#L25602):**
 
   ```lm2
-  document\css\libcss\css_computed_empty_cells(input_style)
+  document.css\libcss\css_computed_empty_cells(input_style)
   ```
 
   **C implementation:** [computed.c:821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-821)
@@ -2470,7 +2470,7 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_format_list_style`](../../docs/core_catalog/bindings/document.lm2#L24466)
+- [`document.css\css_computed_format_list_style`](../../docs/core_catalog/bindings/document.lm2#L24466)
 
   Format a value into a text string controled by a list style
 
@@ -2479,7 +2479,7 @@ After style selection, computed accessors read resolved properties: sizing, layo
   **Call shape [`css_computed_format_list_style`](../../docs/core_catalog/bindings/document.lm2#L24466):**
 
   ```lm2
-  document\css\libcss\css_computed_format_list_style(input_style input_value input_buffer input_buffer_length input_format_length)
+  document.css\libcss\css_computed_format_list_style(input_style input_value input_buffer input_buffer_length input_format_length)
   ```
 
   <details>
@@ -2499,12 +2499,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_list_style_image`](../../docs/core_catalog/bindings/document.lm2#L25063)
+- [`document.css\css_computed_list_style_image`](../../docs/core_catalog/bindings/document.lm2#L25063)
 
   **Call shape [`css_computed_list_style_image`](../../docs/core_catalog/bindings/document.lm2#L25063):**
 
   ```lm2
-  document\css\libcss\css_computed_list_style_image(input_style input_url)
+  document.css\libcss\css_computed_list_style_image(input_style input_url)
   ```
 
   **C implementation:** [computed.c:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-460)
@@ -2517,12 +2517,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_list_style_type`](../../docs/core_catalog/bindings/document.lm2#L25647)
+- [`document.css\css_computed_list_style_type`](../../docs/core_catalog/bindings/document.lm2#L25647)
 
   **Call shape [`css_computed_list_style_type`](../../docs/core_catalog/bindings/document.lm2#L25647):**
 
   ```lm2
-  document\css\libcss\css_computed_list_style_type(input_style)
+  document.css\libcss\css_computed_list_style_type(input_style)
   ```
 
   **C implementation:** [computed.c:1138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1138)
@@ -2535,12 +2535,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_orphans`](../../docs/core_catalog/bindings/document.lm2#L24990)
+- [`document.css\css_computed_orphans`](../../docs/core_catalog/bindings/document.lm2#L24990)
 
   **Call shape [`css_computed_orphans`](../../docs/core_catalog/bindings/document.lm2#L24990):**
 
   ```lm2
-  document\css\libcss\css_computed_orphans(input_style input_orphans)
+  document.css\libcss\css_computed_orphans(input_style input_orphans)
   ```
 
   **C implementation:** [computed.c:1188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1188)
@@ -2553,12 +2553,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_page_break_after`](../../docs/core_catalog/bindings/document.lm2#L25667)
+- [`document.css\css_computed_page_break_after`](../../docs/core_catalog/bindings/document.lm2#L25667)
 
   **Call shape [`css_computed_page_break_after`](../../docs/core_catalog/bindings/document.lm2#L25667):**
 
   ```lm2
-  document\css\libcss\css_computed_page_break_after(input_style)
+  document.css\libcss\css_computed_page_break_after(input_style)
   ```
 
   **C implementation:** [computed.c:1173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1173)
@@ -2571,12 +2571,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_page_break_before`](../../docs/core_catalog/bindings/document.lm2#L25672)
+- [`document.css\css_computed_page_break_before`](../../docs/core_catalog/bindings/document.lm2#L25672)
 
   **Call shape [`css_computed_page_break_before`](../../docs/core_catalog/bindings/document.lm2#L25672):**
 
   ```lm2
-  document\css\libcss\css_computed_page_break_before(input_style)
+  document.css\libcss\css_computed_page_break_before(input_style)
   ```
 
   **C implementation:** [computed.c:1178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1178)
@@ -2589,12 +2589,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_page_break_inside`](../../docs/core_catalog/bindings/document.lm2#L25677)
+- [`document.css\css_computed_page_break_inside`](../../docs/core_catalog/bindings/document.lm2#L25677)
 
   **Call shape [`css_computed_page_break_inside`](../../docs/core_catalog/bindings/document.lm2#L25677):**
 
   ```lm2
-  document\css\libcss\css_computed_page_break_inside(input_style)
+  document.css\libcss\css_computed_page_break_inside(input_style)
   ```
 
   **C implementation:** [computed.c:1183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1183)
@@ -2607,12 +2607,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_quotes`](../../docs/core_catalog/bindings/document.lm2#L25087)
+- [`document.css\css_computed_quotes`](../../docs/core_catalog/bindings/document.lm2#L25087)
 
   **Call shape [`css_computed_quotes`](../../docs/core_catalog/bindings/document.lm2#L25087):**
 
   ```lm2
-  document\css\libcss\css_computed_quotes(input_style input_quotes)
+  document.css\libcss\css_computed_quotes(input_style input_quotes)
   ```
 
   **C implementation:** [computed.c:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-466)
@@ -2625,12 +2625,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_row_gap`](../../docs/core_catalog/bindings/document.lm2#L24887)
+- [`document.css\css_computed_row_gap`](../../docs/core_catalog/bindings/document.lm2#L24887)
 
   **Call shape [`css_computed_row_gap`](../../docs/core_catalog/bindings/document.lm2#L24887):**
 
   ```lm2
-  document\css\libcss\css_computed_row_gap(input_style input_length input_unit)
+  document.css\libcss\css_computed_row_gap(input_style input_length input_unit)
   ```
 
   **C implementation:** [computed.c:1004](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1004)
@@ -2643,7 +2643,7 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_style_compose`](../../docs/core_catalog/bindings/document.lm2#L24445)
+- [`document.css\css_computed_style_compose`](../../docs/core_catalog/bindings/document.lm2#L24445)
 
   Compose two computed styles
 
@@ -2652,7 +2652,7 @@ After style selection, computed accessors read resolved properties: sizing, layo
   **Call shape [`css_computed_style_compose`](../../docs/core_catalog/bindings/document.lm2#L24445):**
 
   ```lm2
-  document\css\libcss\css_computed_style_compose(input_parent input_child input_unit_ctx input_result)
+  document.css\libcss\css_computed_style_compose(input_parent input_child input_unit_ctx input_result)
   ```
 
   <details>
@@ -2672,7 +2672,7 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_style_destroy`](../../docs/core_catalog/bindings/document.lm2#L25778)
+- [`document.css\css_computed_style_destroy`](../../docs/core_catalog/bindings/document.lm2#L25778)
 
   Destroy a computed style
 
@@ -2681,7 +2681,7 @@ After style selection, computed accessors read resolved properties: sizing, layo
   **Call shape [`css_computed_style_destroy`](../../docs/core_catalog/bindings/document.lm2#L25778):**
 
   ```lm2
-  document\css\libcss\css_computed_style_destroy(input_style)
+  document.css\libcss\css_computed_style_destroy(input_style)
   ```
 
   **C implementation:** [computed.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-107)
@@ -2694,12 +2694,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_table_layout`](../../docs/core_catalog/bindings/document.lm2#L25687)
+- [`document.css\css_computed_table_layout`](../../docs/core_catalog/bindings/document.lm2#L25687)
 
   **Call shape [`css_computed_table_layout`](../../docs/core_catalog/bindings/document.lm2#L25687):**
 
   ```lm2
-  document\css\libcss\css_computed_table_layout(input_style)
+  document.css\libcss\css_computed_table_layout(input_style)
   ```
 
   **C implementation:** [computed.c:1148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1148)
@@ -2712,12 +2712,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_unicode_bidi`](../../docs/core_catalog/bindings/document.lm2#L25707)
+- [`document.css\css_computed_unicode_bidi`](../../docs/core_catalog/bindings/document.lm2#L25707)
 
   **Call shape [`css_computed_unicode_bidi`](../../docs/core_catalog/bindings/document.lm2#L25707):**
 
   ```lm2
-  document\css\libcss\css_computed_unicode_bidi(input_style)
+  document.css\libcss\css_computed_unicode_bidi(input_style)
   ```
 
   **C implementation:** [computed.c:1153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1153)
@@ -2730,12 +2730,12 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_computed_widows`](../../docs/core_catalog/bindings/document.lm2#L25001)
+- [`document.css\css_computed_widows`](../../docs/core_catalog/bindings/document.lm2#L25001)
 
   **Call shape [`css_computed_widows`](../../docs/core_catalog/bindings/document.lm2#L25001):**
 
   ```lm2
-  document\css\libcss\css_computed_widows(input_style input_widows)
+  document.css\libcss\css_computed_widows(input_style input_widows)
   ```
 
   **C implementation:** [computed.c:1194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1194)
@@ -2748,7 +2748,7 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_libcss_node_data_handler`](../../docs/core_catalog/bindings/document.lm2#L25341)
+- [`document.css\css_libcss_node_data_handler`](../../docs/core_catalog/bindings/document.lm2#L25341)
 
   Handle libcss_node_data on DOM changes/deletion.
 
@@ -2757,7 +2757,7 @@ After style selection, computed accessors read resolved properties: sizing, layo
   **Call shape [`css_libcss_node_data_handler`](../../docs/core_catalog/bindings/document.lm2#L25341):**
 
   ```lm2
-  document\css\libcss\css_libcss_node_data_handler(input_handler input_action input_pw input_node input_clone_node input_libcss_node_data)
+  document.css\libcss\css_libcss_node_data_handler(input_handler input_action input_pw input_node input_clone_node input_libcss_node_data)
   ```
 
   <details>
@@ -2793,7 +2793,7 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_select_ctx_create`](../../docs/core_catalog/bindings/document.lm2#L25858)
+- [`document.css\css_select_ctx_create`](../../docs/core_catalog/bindings/document.lm2#L25858)
 
   Create a selection context
 
@@ -2802,7 +2802,7 @@ After style selection, computed accessors read resolved properties: sizing, layo
   **Call shape [`css_select_ctx_create`](../../docs/core_catalog/bindings/document.lm2#L25858):**
 
   ```lm2
-  document\css\libcss\css_select_ctx_create(input_result)
+  document.css\libcss\css_select_ctx_create(input_result)
   ```
 
   <a id="worked-capi_515eca50da17d0ac"></a>
@@ -2811,7 +2811,7 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Call `css_select_ctx_create` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :document\css\libcss\css_error document\css\libcss\css_select_ctx_create(givenResult)
+  observed :document.css\libcss\css_error document.css\libcss\css_select_ctx_create(givenResult)
   matched :int (observed = expectedStatus)
   ```
 
@@ -2827,7 +2827,7 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_select_ctx_destroy`](../../docs/core_catalog/bindings/document.lm2#L25790)
+- [`document.css\css_select_ctx_destroy`](../../docs/core_catalog/bindings/document.lm2#L25790)
 
   Destroy a selection context
 
@@ -2836,7 +2836,7 @@ After style selection, computed accessors read resolved properties: sizing, layo
   **Call shape [`css_select_ctx_destroy`](../../docs/core_catalog/bindings/document.lm2#L25790):**
 
   ```lm2
-  document\css\libcss\css_select_ctx_destroy(input_ctx)
+  document.css\libcss\css_select_ctx_destroy(input_ctx)
   ```
 
   **C implementation:** [select.c:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-276)
@@ -2849,7 +2849,7 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_select_default_style`](../../docs/core_catalog/bindings/document.lm2#L25292)
+- [`document.css\css_select_default_style`](../../docs/core_catalog/bindings/document.lm2#L25292)
 
   Get a default style, e.g. for an implied element's anonymous box
 
@@ -2858,7 +2858,7 @@ After style selection, computed accessors read resolved properties: sizing, layo
   **Call shape [`css_select_default_style`](../../docs/core_catalog/bindings/document.lm2#L25292):**
 
   ```lm2
-  document\css\libcss\css_select_default_style(input_ctx input_handler input_pw input_style)
+  document.css\libcss\css_select_default_style(input_ctx input_handler input_pw input_style)
   ```
 
   **C implementation:** [select.c:507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-507)
@@ -2871,7 +2871,7 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_select_results_destroy`](../../docs/core_catalog/bindings/document.lm2#L25814)
+- [`document.css\css_select_results_destroy`](../../docs/core_catalog/bindings/document.lm2#L25814)
 
   Destroy a selection result set
 
@@ -2880,7 +2880,7 @@ After style selection, computed accessors read resolved properties: sizing, layo
   **Call shape [`css_select_results_destroy`](../../docs/core_catalog/bindings/document.lm2#L25814):**
 
   ```lm2
-  document\css\libcss\css_select_results_destroy(input_results)
+  document.css\libcss\css_select_results_destroy(input_results)
   ```
 
   **C implementation:** [select.c:1540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-1540)
@@ -2893,7 +2893,7 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_select_style`](../../docs/core_catalog/bindings/document.lm2#L25202)
+- [`document.css\css_select_style`](../../docs/core_catalog/bindings/document.lm2#L25202)
 
   Select a style for the given node
 
@@ -2911,7 +2911,7 @@ After style selection, computed accessors read resolved properties: sizing, layo
   **Call shape [`css_select_style`](../../docs/core_catalog/bindings/document.lm2#L25202):**
 
   ```lm2
-  document\css\libcss\css_select_style(input_ctx input_node input_unit_ctx input_media input_inline_style input_handler input_pw input_result)
+  document.css\libcss\css_select_style(input_ctx input_node input_unit_ctx input_media input_inline_style input_handler input_pw input_result)
   ```
 
   **C implementation:** [select.c:1255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-1255)
@@ -2936,7 +2936,7 @@ A font face describes a font family and its available sources. Unit conversions 
 | `device_dpi`, `css_pixels`, `device_pixels` | Unit context, available size and DPI for converting CSS dimensions. Px_out/device_pixels receives the converted size. |
 | `font_face`, `src`, `font_family`, `count`, `index`, `location` | A font face and its sources: index selects a source, location returns its address and font_family returns the family name. |
 
-- [`document\css\css_font_face_count_srcs`](../../docs/core_catalog/bindings/document.lm2#L25126)
+- [`document.css\css_font_face_count_srcs`](../../docs/core_catalog/bindings/document.lm2#L25126)
 
   Get the number of potential src locations for a font-face
 
@@ -2946,7 +2946,7 @@ A font face describes a font family and its available sources. Unit conversions 
   **Call shape [`css_font_face_count_srcs`](../../docs/core_catalog/bindings/document.lm2#L25126):**
 
   ```lm2
-  document\css\libcss\css_font_face_count_srcs(input_font_face input_count)
+  document.css\libcss\css_font_face_count_srcs(input_font_face input_count)
   ```
 
   <a id="worked-capi_fd7a9b136d1567cb"></a>
@@ -2955,7 +2955,7 @@ A font face describes a font family and its available sources. Unit conversions 
   Call `css_font_face_count_srcs` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :document\css\libcss\css_error document\css\libcss\css_font_face_count_srcs(font_face count)
+  observed :document.css\libcss\css_error document.css\libcss\css_font_face_count_srcs(font_face count)
   matched :int (observed = expectedStatus)
   ```
 
@@ -2971,7 +2971,7 @@ A font face describes a font family and its available sources. Unit conversions 
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_font_face_font_style`](../../docs/core_catalog/bindings/document.lm2#L25735)
+- [`document.css\css_font_face_font_style`](../../docs/core_catalog/bindings/document.lm2#L25735)
 
   Get the style of font for a font-face.
 
@@ -2980,7 +2980,7 @@ A font face describes a font family and its available sources. Unit conversions 
   **Call shape [`css_font_face_font_style`](../../docs/core_catalog/bindings/document.lm2#L25735):**
 
   ```lm2
-  document\css\libcss\css_font_face_font_style(input_font_face)
+  document.css\libcss\css_font_face_font_style(input_font_face)
   ```
 
   **C implementation:** [font_face.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-128)
@@ -2993,7 +2993,7 @@ A font face describes a font family and its available sources. Unit conversions 
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_font_face_font_weight`](../../docs/core_catalog/bindings/document.lm2#L25743)
+- [`document.css\css_font_face_font_weight`](../../docs/core_catalog/bindings/document.lm2#L25743)
 
   Get the weight of font for a font-face.
 
@@ -3002,7 +3002,7 @@ A font face describes a font family and its available sources. Unit conversions 
   **Call shape [`css_font_face_font_weight`](../../docs/core_catalog/bindings/document.lm2#L25743):**
 
   ```lm2
-  document\css\libcss\css_font_face_font_weight(input_font_face)
+  document.css\libcss\css_font_face_font_weight(input_font_face)
   ```
 
   **C implementation:** [font_face.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-139)
@@ -3015,7 +3015,7 @@ A font face describes a font family and its available sources. Unit conversions 
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_font_face_get_font_family`](../../docs/core_catalog/bindings/document.lm2#L25112)
+- [`document.css\css_font_face_get_font_family`](../../docs/core_catalog/bindings/document.lm2#L25112)
 
   Get a font-face's font-family name
 
@@ -3025,7 +3025,7 @@ A font face describes a font family and its available sources. Unit conversions 
   **Call shape [`css_font_face_get_font_family`](../../docs/core_catalog/bindings/document.lm2#L25112):**
 
   ```lm2
-  document\css\libcss\css_font_face_get_font_family(input_font_face input_font_family)
+  document.css\libcss\css_font_face_get_font_family(input_font_face input_font_family)
   ```
 
   **C implementation:** [font_face.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-111)
@@ -3038,7 +3038,7 @@ A font face describes a font family and its available sources. Unit conversions 
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_font_face_get_src`](../../docs/core_catalog/bindings/document.lm2#L25158)
+- [`document.css\css_font_face_get_src`](../../docs/core_catalog/bindings/document.lm2#L25158)
 
   Get a specific src location from a font-face
 
@@ -3048,7 +3048,7 @@ A font face describes a font family and its available sources. Unit conversions 
   **Call shape [`css_font_face_get_src`](../../docs/core_catalog/bindings/document.lm2#L25158):**
 
   ```lm2
-  document\css\libcss\css_font_face_get_src(input_font_face input_index input_src)
+  document.css\libcss\css_font_face_get_src(input_font_face input_index input_src)
   ```
 
   **C implementation:** [font_face.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-171)
@@ -3061,7 +3061,7 @@ A font face describes a font family and its available sources. Unit conversions 
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_font_face_src_format`](../../docs/core_catalog/bindings/document.lm2#L25755)
+- [`document.css\css_font_face_src_format`](../../docs/core_catalog/bindings/document.lm2#L25755)
 
   Get the format of font for a font-face src.
 
@@ -3070,7 +3070,7 @@ A font face describes a font family and its available sources. Unit conversions 
   **Call shape [`css_font_face_src_format`](../../docs/core_catalog/bindings/document.lm2#L25755):**
 
   ```lm2
-  document\css\libcss\css_font_face_src_format(input_src)
+  document.css\libcss\css_font_face_src_format(input_src)
   ```
 
   **C implementation:** [font_face.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-223)
@@ -3083,7 +3083,7 @@ A font face describes a font family and its available sources. Unit conversions 
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_font_face_src_get_location`](../../docs/core_catalog/bindings/document.lm2#L25142)
+- [`document.css\css_font_face_src_get_location`](../../docs/core_catalog/bindings/document.lm2#L25142)
 
   Get the location for a font-face src.
 
@@ -3093,7 +3093,7 @@ A font face describes a font family and its available sources. Unit conversions 
   **Call shape [`css_font_face_src_get_location`](../../docs/core_catalog/bindings/document.lm2#L25142):**
 
   ```lm2
-  document\css\libcss\css_font_face_src_get_location(input_src input_location)
+  document.css\libcss\css_font_face_src_get_location(input_src input_location)
   ```
 
   <details>
@@ -3115,7 +3115,7 @@ A font face describes a font family and its available sources. Unit conversions 
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_font_face_src_location_type`](../../docs/core_catalog/bindings/document.lm2#L25766)
+- [`document.css\css_font_face_src_location_type`](../../docs/core_catalog/bindings/document.lm2#L25766)
 
   Get the location type for a font-face src.
 
@@ -3124,7 +3124,7 @@ A font face describes a font family and its available sources. Unit conversions 
   **Call shape [`css_font_face_src_location_type`](../../docs/core_catalog/bindings/document.lm2#L25766):**
 
   ```lm2
-  document\css\libcss\css_font_face_src_location_type(input_src)
+  document.css\libcss\css_font_face_src_location_type(input_src)
   ```
 
   **C implementation:** [font_face.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-211)
@@ -3137,7 +3137,7 @@ A font face describes a font family and its available sources. Unit conversions 
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_unit_css2device_px`](../../docs/core_catalog/bindings/document.lm2#L24343)
+- [`document.css\css_unit_css2device_px`](../../docs/core_catalog/bindings/document.lm2#L24343)
 
   Convert css pixels to physical pixels.
 
@@ -3146,7 +3146,7 @@ A font face describes a font family and its available sources. Unit conversions 
   **Call shape [`css_unit_css2device_px`](../../docs/core_catalog/bindings/document.lm2#L24343):**
 
   ```lm2
-  document\css\libcss\css_unit_css2device_px(input_css_pixels input_device_dpi)
+  document.css\libcss\css_unit_css2device_px(input_css_pixels input_device_dpi)
   ```
 
   **Implementation in header:** [unit.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-85) · [LMX adapter: document.lm2:24335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24335)
@@ -3159,7 +3159,7 @@ A font face describes a font family and its available sources. Unit conversions 
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_unit_device2css_px`](../../docs/core_catalog/bindings/document.lm2#L24355)
+- [`document.css\css_unit_device2css_px`](../../docs/core_catalog/bindings/document.lm2#L24355)
 
   Convert device pixels to css pixels.
 
@@ -3168,7 +3168,7 @@ A font face describes a font family and its available sources. Unit conversions 
   **Call shape [`css_unit_device2css_px`](../../docs/core_catalog/bindings/document.lm2#L24355):**
 
   ```lm2
-  document\css\libcss\css_unit_device2css_px(input_device_pixels input_device_dpi)
+  document.css\libcss\css_unit_device2css_px(input_device_pixels input_device_dpi)
   ```
 
   **Implementation in header:** [unit.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-99) · [LMX adapter: document.lm2:24347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24347)
@@ -3181,7 +3181,7 @@ A font face describes a font family and its available sources. Unit conversions 
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_unit_font_size_len2pt`](../../docs/core_catalog/bindings/document.lm2#L24496)
+- [`document.css\css_unit_font_size_len2pt`](../../docs/core_catalog/bindings/document.lm2#L24496)
 
   Convert a length to points (pt).
 
@@ -3190,7 +3190,7 @@ A font face describes a font family and its available sources. Unit conversions 
   **Call shape [`css_unit_font_size_len2pt`](../../docs/core_catalog/bindings/document.lm2#L24496):**
 
   ```lm2
-  document\css\libcss\css_unit_font_size_len2pt(input_style input_ctx input_length input_unit)
+  document.css\libcss\css_unit_font_size_len2pt(input_style input_ctx input_length input_unit)
   ```
 
   <details>
@@ -3210,7 +3210,7 @@ A font face describes a font family and its available sources. Unit conversions 
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_unit_len2css_px`](../../docs/core_catalog/bindings/document.lm2#L24506)
+- [`document.css\css_unit_len2css_px`](../../docs/core_catalog/bindings/document.lm2#L24506)
 
   Convert a length to CSS pixels.
 
@@ -3219,7 +3219,7 @@ A font face describes a font family and its available sources. Unit conversions 
   **Call shape [`css_unit_len2css_px`](../../docs/core_catalog/bindings/document.lm2#L24506):**
 
   ```lm2
-  document\css\libcss\css_unit_len2css_px(input_style input_ctx input_length input_unit)
+  document.css\libcss\css_unit_len2css_px(input_style input_ctx input_length input_unit)
   ```
 
   <details>
@@ -3239,7 +3239,7 @@ A font face describes a font family and its available sources. Unit conversions 
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_unit_len2device_px`](../../docs/core_catalog/bindings/document.lm2#L24516)
+- [`document.css\css_unit_len2device_px`](../../docs/core_catalog/bindings/document.lm2#L24516)
 
   Convert a length to device pixels.
 
@@ -3248,7 +3248,7 @@ A font face describes a font family and its available sources. Unit conversions 
   **Call shape [`css_unit_len2device_px`](../../docs/core_catalog/bindings/document.lm2#L24516):**
 
   ```lm2
-  document\css\libcss\css_unit_len2device_px(input_style input_ctx input_length input_unit)
+  document.css\libcss\css_unit_len2device_px(input_style input_ctx input_length input_unit)
   ```
 
   <details>
@@ -3277,12 +3277,12 @@ libcss numbers use fixed-point representation. Integer or float conversion creat
 | --- | --- |
 | `x`, `y`, `a`, `value`, `error` | Fixed-point arithmetic operands or a conversion value. Error is passed to the CSS error-text function. |
 
-- [`document\css\css_add_fixed`](../../docs/core_catalog/bindings/document.lm2#L24365)
+- [`document.css\css_add_fixed`](../../docs/core_catalog/bindings/document.lm2#L24365)
 
   **Call shape [`css_add_fixed`](../../docs/core_catalog/bindings/document.lm2#L24365):**
 
   ```lm2
-  document\css\libcss\css_add_fixed(input_x input_y)
+  document.css\libcss\css_add_fixed(input_x input_y)
   ```
 
   **Implementation in header:** [fpmath.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-29) · [LMX adapter: document.lm2:24359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24359)
@@ -3295,12 +3295,12 @@ libcss numbers use fixed-point representation. Integer or float conversion creat
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_divide_fixed`](../../docs/core_catalog/bindings/document.lm2#L24371)
+- [`document.css\css_divide_fixed`](../../docs/core_catalog/bindings/document.lm2#L24371)
 
   **Call shape [`css_divide_fixed`](../../docs/core_catalog/bindings/document.lm2#L24371):**
 
   ```lm2
-  document\css\libcss\css_divide_fixed(input_x input_y)
+  document.css\libcss\css_divide_fixed(input_x input_y)
   ```
 
   **Implementation in header:** [fpmath.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-55) · [LMX adapter: document.lm2:24359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24359)
@@ -3313,7 +3313,7 @@ libcss numbers use fixed-point representation. Integer or float conversion creat
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_error_to_string`](../../docs/core_catalog/bindings/document.lm2#L24415)
+- [`document.css\css_error_to_string`](../../docs/core_catalog/bindings/document.lm2#L24415)
 
   Convert a libcss error value to a string
 
@@ -3322,7 +3322,7 @@ libcss numbers use fixed-point representation. Integer or float conversion creat
   **Call shape [`css_error_to_string`](../../docs/core_catalog/bindings/document.lm2#L24415):**
 
   ```lm2
-  document\css\libcss\css_error_to_string(input_error)
+  document.css\libcss\css_error_to_string(input_error)
   ```
 
   <details>
@@ -3342,12 +3342,12 @@ libcss numbers use fixed-point representation. Integer or float conversion creat
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_float_to_fixed`](../../docs/core_catalog/bindings/document.lm2#L24393)
+- [`document.css\css_float_to_fixed`](../../docs/core_catalog/bindings/document.lm2#L24393)
 
   **Call shape [`css_float_to_fixed`](../../docs/core_catalog/bindings/document.lm2#L24393):**
 
   ```lm2
-  document\css\libcss\css_float_to_fixed(input_a)
+  document.css\libcss\css_float_to_fixed(input_a)
   ```
 
   **Implementation in header:** [fpmath.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-94) · [LMX adapter: document.lm2:24388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24388)
@@ -3360,12 +3360,12 @@ libcss numbers use fixed-point representation. Integer or float conversion creat
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_int_to_fixed`](../../docs/core_catalog/bindings/document.lm2#L24403)
+- [`document.css\css_int_to_fixed`](../../docs/core_catalog/bindings/document.lm2#L24403)
 
   **Call shape [`css_int_to_fixed`](../../docs/core_catalog/bindings/document.lm2#L24403):**
 
   ```lm2
-  document\css\libcss\css_int_to_fixed(input_a)
+  document.css\libcss\css_int_to_fixed(input_a)
   ```
 
   **Implementation in header:** [fpmath.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-81) · [LMX adapter: document.lm2:24398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24398)
@@ -3378,12 +3378,12 @@ libcss numbers use fixed-point representation. Integer or float conversion creat
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_multiply_fixed`](../../docs/core_catalog/bindings/document.lm2#L24377)
+- [`document.css\css_multiply_fixed`](../../docs/core_catalog/bindings/document.lm2#L24377)
 
   **Call shape [`css_multiply_fixed`](../../docs/core_catalog/bindings/document.lm2#L24377):**
 
   ```lm2
-  document\css\libcss\css_multiply_fixed(input_x input_y)
+  document.css\libcss\css_multiply_fixed(input_x input_y)
   ```
 
   **Implementation in header:** [fpmath.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-68) · [LMX adapter: document.lm2:24359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24359)
@@ -3396,7 +3396,7 @@ libcss numbers use fixed-point representation. Integer or float conversion creat
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_round_fixed`](../../docs/core_catalog/bindings/document.lm2#L24427)
+- [`document.css\css_round_fixed`](../../docs/core_catalog/bindings/document.lm2#L24427)
 
   Round a css_fixed value to the nearest whole number.
 
@@ -3405,7 +3405,7 @@ libcss numbers use fixed-point representation. Integer or float conversion creat
   **Call shape [`css_round_fixed`](../../docs/core_catalog/bindings/document.lm2#L24427):**
 
   ```lm2
-  document\css\libcss\css_round_fixed(input_value)
+  document.css\libcss\css_round_fixed(input_value)
   ```
 
   <a id="worked-capi_a6202453d30e45bb"></a>
@@ -3415,10 +3415,10 @@ libcss numbers use fixed-point representation. Integer or float conversion creat
 
   ```lm2
   ReadCssRoundFixed:
-      givenValue :document\css\libcss\css_fixed
-      return: document\css\libcss\css_fixed
+      givenValue :document.css\libcss\css_fixed
+      return: document.css\libcss\css_fixed
       run:
-          return: document\css\libcss\css_round_fixed(givenValue)
+          return: document.css\libcss\css_round_fixed(givenValue)
   ```
 
   Calling `run` yields a `css_fixed` value that another method of the same input type can receive.
@@ -3440,12 +3440,12 @@ libcss numbers use fixed-point representation. Integer or float conversion creat
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\css\css_subtract_fixed`](../../docs/core_catalog/bindings/document.lm2#L24383)
+- [`document.css\css_subtract_fixed`](../../docs/core_catalog/bindings/document.lm2#L24383)
 
   **Call shape [`css_subtract_fixed`](../../docs/core_catalog/bindings/document.lm2#L24383):**
 
   ```lm2
-  document\css\libcss\css_subtract_fixed(input_x input_y)
+  document.css\libcss\css_subtract_fixed(input_x input_y)
   ```
 
   **Implementation in header:** [fpmath.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-42) · [LMX adapter: document.lm2:24359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24359)
@@ -3465,10 +3465,10 @@ Represent 2 for CSS layout using a fixed-point number with ten fractional bits.
 
 ```lm2
 FixedCssValue:
-    return: document\css\libcss\css_fixed
+    return: document.css\libcss\css_fixed
     run:
         const: whole :int 2
-        return: document\css\libcss\css_int_to_fixed(whole)
+        return: document.css\libcss\css_int_to_fixed(whole)
 ```
 
 One unit contains 1024 steps, so 2 is encoded as integer 2048.

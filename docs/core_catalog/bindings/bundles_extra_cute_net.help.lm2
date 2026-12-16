@@ -32,8 +32,8 @@ C99Help_bundles_extra_cute_net:
     ---
     Fixture:
         entry :[]char "capi_250538f5fde876c0"
-        adapter :[]char "net\\cn_endpoint_equals"
-        call :[]char "net\\cn_endpoint_equals"
+        adapter :[]char "net.cn_endpoint_equals"
+        call :[]char "net.cn_endpoint_equals"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "a"
@@ -44,10 +44,10 @@ C99Help_bundles_extra_cute_net:
     ---
     Examples:
         usage:
-            net\cute_net\cn_endpoint_t: a b
+            net.cute_net\cn_endpoint_t: a b
             return: int
             run:
-                return: net\cn_endpoint_equals(a b)
+                return: net.cn_endpoint_equals(a b)
     ---
     Tests:
         file :[]char "bundles_extra_cute_net.help.lm2"
@@ -57,10 +57,10 @@ C99Help_bundles_extra_cute_net:
         result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         oracle :[]char "Compare two identical IPv4 loopback endpoints without opening a socket."
         behavior:
-            net\cute_net\cn_endpoint_t: a b
+            net.cute_net\cn_endpoint_t: a b
             return: int
             check:
-                net\cute_net\cn_endpoint_t:
+                net.cute_net\cn_endpoint_t:
                     input00_00 := a
                     input00_01 := b
                 actual00 :int C99Help_bundles_extra_cute_net\Examples\usage\run(input00_00 input00_01)

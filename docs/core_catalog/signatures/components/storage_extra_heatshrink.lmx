@@ -3,31 +3,31 @@
 
 C99Signatures_storage_extra_heatshrink:
     Facades:
-        heatshrink_decoder_alloc :: archive\heatshrink\case\mixed_uint16_t_uint8_t_uint8_t\input_buffer_size_expansion_buffer_sz2_lookahead_sz2_to_ref_heatshrink_decoder
-        heatshrink_decoder_finish :: archive\heatshrink\case\ref_heatshrink_decoder\hsd_to_HSD_finish_res
-        heatshrink_decoder_free :: archive\heatshrink\case\ref_heatshrink_decoder\hsd_to_void
-        heatshrink_decoder_poll :: archive\heatshrink\case\mixed_ref_heatshrink_decoder_ref_uint8_t_size_t_ref_size_t\hsd_out_buf_out_buf_size_output_size_to_HSD_poll_res
-        heatshrink_decoder_reset :: archive\heatshrink\case\ref_heatshrink_decoder\hsd_to_void
-        heatshrink_decoder_sink :: archive\heatshrink\case\mixed_ref_heatshrink_decoder_ref_uint8_t_size_t_ref_size_t\hsd_in_buf_size_input_size_to_HSD_sink_res
-        heatshrink_encoder_alloc :: archive\heatshrink\case\uint8_t\window_sz2_lookahead_sz2_to_ref_heatshrink_encoder
-        heatshrink_encoder_finish :: archive\heatshrink\case\ref_heatshrink_encoder\hse_to_HSE_finish_res
-        heatshrink_encoder_free :: archive\heatshrink\case\ref_heatshrink_encoder\hse_to_void
-        heatshrink_encoder_poll :: archive\heatshrink\case\mixed_ref_heatshrink_encoder_ref_uint8_t_size_t_ref_size_t\hse_out_buf_out_buf_size_output_size_to_HSE_poll_res
-        heatshrink_encoder_reset :: archive\heatshrink\case\ref_heatshrink_encoder\hse_to_void
-        heatshrink_encoder_sink :: archive\heatshrink\case\mixed_ref_heatshrink_encoder_ref_uint8_t_size_t_ref_size_t\hse_in_buf_size_input_size_to_HSE_sink_res
+        heatshrink_decoder_alloc :: archive.heatshrink\case\mixed_uint16_t_uint8_t_uint8_t\input_buffer_size_expansion_buffer_sz2_lookahead_sz2_to_ref_heatshrink_decoder
+        heatshrink_decoder_finish :: archive.heatshrink\case\ref_heatshrink_decoder\hsd_to_HSD_finish_res
+        heatshrink_decoder_free :: archive.heatshrink\case\ref_heatshrink_decoder\hsd_to_void
+        heatshrink_decoder_poll :: archive.heatshrink\case\mixed_ref_heatshrink_decoder_ref_uint8_t_size_t_ref_size_t\hsd_out_buf_out_buf_size_output_size_to_HSD_poll_res
+        heatshrink_decoder_reset :: archive.heatshrink\case\ref_heatshrink_decoder\hsd_to_void
+        heatshrink_decoder_sink :: archive.heatshrink\case\mixed_ref_heatshrink_decoder_ref_uint8_t_size_t_ref_size_t\hsd_in_buf_size_input_size_to_HSD_sink_res
+        heatshrink_encoder_alloc :: archive.heatshrink\case\uint8_t\window_sz2_lookahead_sz2_to_ref_heatshrink_encoder
+        heatshrink_encoder_finish :: archive.heatshrink\case\ref_heatshrink_encoder\hse_to_HSE_finish_res
+        heatshrink_encoder_free :: archive.heatshrink\case\ref_heatshrink_encoder\hse_to_void
+        heatshrink_encoder_poll :: archive.heatshrink\case\mixed_ref_heatshrink_encoder_ref_uint8_t_size_t_ref_size_t\hse_out_buf_out_buf_size_output_size_to_HSE_poll_res
+        heatshrink_encoder_reset :: archive.heatshrink\case\ref_heatshrink_encoder\hse_to_void
+        heatshrink_encoder_sink :: archive.heatshrink\case\mixed_ref_heatshrink_encoder_ref_uint8_t_size_t_ref_size_t\hse_in_buf_size_input_size_to_HSE_sink_res
     Native:
-        heatshrink_decoder_alloc :: archive\heatshrink\case\mixed_uint16_t_uint8_t_uint8_t\input_buffer_size_expansion_buffer_sz2_lookahead_sz2_to_ref_heatshrink_decoder
-        heatshrink_decoder_finish :: archive\heatshrink\case\ref_heatshrink_decoder\hsd_to_HSD_finish_res
-        heatshrink_decoder_free :: archive\heatshrink\case\ref_heatshrink_decoder\hsd_to_void
-        heatshrink_decoder_poll :: archive\heatshrink\case\mixed_ref_heatshrink_decoder_ref_uint8_t_size_t_ref_size_t\hsd_out_buf_out_buf_size_output_size_to_HSD_poll_res
-        heatshrink_decoder_reset :: archive\heatshrink\case\ref_heatshrink_decoder\hsd_to_void
-        heatshrink_decoder_sink :: archive\heatshrink\case\mixed_ref_heatshrink_decoder_ref_uint8_t_size_t_ref_size_t\hsd_in_buf_size_input_size_to_HSD_sink_res
-        heatshrink_encoder_alloc :: archive\heatshrink\case\uint8_t\window_sz2_lookahead_sz2_to_ref_heatshrink_encoder
-        heatshrink_encoder_finish :: archive\heatshrink\case\ref_heatshrink_encoder\hse_to_HSE_finish_res
-        heatshrink_encoder_free :: archive\heatshrink\case\ref_heatshrink_encoder\hse_to_void
-        heatshrink_encoder_poll :: archive\heatshrink\case\mixed_ref_heatshrink_encoder_ref_uint8_t_size_t_ref_size_t\hse_out_buf_out_buf_size_output_size_to_HSE_poll_res
-        heatshrink_encoder_reset :: archive\heatshrink\case\ref_heatshrink_encoder\hse_to_void
-        heatshrink_encoder_sink :: archive\heatshrink\case\mixed_ref_heatshrink_encoder_ref_uint8_t_size_t_ref_size_t\hse_in_buf_size_input_size_to_HSE_sink_res
+        heatshrink_decoder_alloc :: archive.heatshrink\case\mixed_uint16_t_uint8_t_uint8_t\input_buffer_size_expansion_buffer_sz2_lookahead_sz2_to_ref_heatshrink_decoder
+        heatshrink_decoder_finish :: archive.heatshrink\case\ref_heatshrink_decoder\hsd_to_HSD_finish_res
+        heatshrink_decoder_free :: archive.heatshrink\case\ref_heatshrink_decoder\hsd_to_void
+        heatshrink_decoder_poll :: archive.heatshrink\case\mixed_ref_heatshrink_decoder_ref_uint8_t_size_t_ref_size_t\hsd_out_buf_out_buf_size_output_size_to_HSD_poll_res
+        heatshrink_decoder_reset :: archive.heatshrink\case\ref_heatshrink_decoder\hsd_to_void
+        heatshrink_decoder_sink :: archive.heatshrink\case\mixed_ref_heatshrink_decoder_ref_uint8_t_size_t_ref_size_t\hsd_in_buf_size_input_size_to_HSD_sink_res
+        heatshrink_encoder_alloc :: archive.heatshrink\case\uint8_t\window_sz2_lookahead_sz2_to_ref_heatshrink_encoder
+        heatshrink_encoder_finish :: archive.heatshrink\case\ref_heatshrink_encoder\hse_to_HSE_finish_res
+        heatshrink_encoder_free :: archive.heatshrink\case\ref_heatshrink_encoder\hse_to_void
+        heatshrink_encoder_poll :: archive.heatshrink\case\mixed_ref_heatshrink_encoder_ref_uint8_t_size_t_ref_size_t\hse_out_buf_out_buf_size_output_size_to_HSE_poll_res
+        heatshrink_encoder_reset :: archive.heatshrink\case\ref_heatshrink_encoder\hse_to_void
+        heatshrink_encoder_sink :: archive.heatshrink\case\mixed_ref_heatshrink_encoder_ref_uint8_t_size_t_ref_size_t\hse_in_buf_size_input_size_to_HSE_sink_res
 
 C99SignatureIndex_storage_extra_heatshrink:
     format :[]char "lmx.named-c-contracts.v1"

@@ -38,8 +38,8 @@ C99Help_media_jo_gif:
     ---
     Fixture:
         entry :[]char "capi_004a3b6330597532"
-        adapter :[]char "image\\jo_gif_start"
-        call :[]char "image\\jo_gif_start"
+        adapter :[]char "image.jo_gif_start"
+        call :[]char "image.jo_gif_start"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "filename"
@@ -62,19 +62,19 @@ C99Help_media_jo_gif:
             valueNotation :[]char "32"
     ---
     Contracts:
-        ObserveWidth :: (const: input0 :@char; short: input1 input2 input3; input4 :int; nativeResult :image\jo_gif\jo_gif_t; return: int)
-        ObserveHeaderBytes :: (const: input0 :@char; short: input1 input2 input3; input4 :int; nativeResult :image\jo_gif\jo_gif_t; return: []uint8_t)
-        ObserveHeight :: (const: input0 :@char; short: input1 input2 input3; input4 :int; nativeResult :image\jo_gif\jo_gif_t; return: int)
-        ObserveTrailer :: (const: input0 :@char; short: input1 input2 input3; input4 :int; nativeResult :image\jo_gif\jo_gif_t; return: uint8_t)
+        ObserveWidth :: (const: input0 :@char; short: input1 input2 input3; input4 :int; nativeResult :image.jo_gif\jo_gif_t; return: int)
+        ObserveHeaderBytes :: (const: input0 :@char; short: input1 input2 input3; input4 :int; nativeResult :image.jo_gif\jo_gif_t; return: []uint8_t)
+        ObserveHeight :: (const: input0 :@char; short: input1 input2 input3; input4 :int; nativeResult :image.jo_gif\jo_gif_t; return: int)
+        ObserveTrailer :: (const: input0 :@char; short: input1 input2 input3; input4 :int; nativeResult :image.jo_gif\jo_gif_t; return: uint8_t)
     ---
     Examples:
         usage:
             const: filename :@char
             short: width height repeat
             palSize :int
-            return: image\jo_gif\jo_gif_t
+            return: image.jo_gif\jo_gif_t
             run:
-                return: image\jo_gif_start(filename width height repeat palSize)
+                return: image.jo_gif_start(filename width height repeat palSize)
     ---
     Tests:
         file :[]char "media_jo_gif.help.lm2"
@@ -124,7 +124,7 @@ C99Help_media_jo_gif:
                     input00_02 := height
                     input00_03 := repeat
                 input00_04 :int palSize
-                actual00 :image\jo_gif\jo_gif_t C99Help_media_jo_gif\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04)
+                actual00 :image.jo_gif\jo_gif_t C99Help_media_jo_gif\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04)
                 observed0Width :int savedWidth(input00_00 input00_01 input00_02 input00_03 input00_04 actual00)
                 if: observed0Width != (16)
                     return: 0

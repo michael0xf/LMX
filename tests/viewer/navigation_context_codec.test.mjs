@@ -50,6 +50,29 @@ test('Only exact stable captions are omitted; a different clicked label remains 
   assert.throws(() => decodeTrailTuples('v2:source/unknown.md!en;l1'), TypeError);
 });
 
+test('Reading references use current title aliases while older v2 literals remain readable', () => {
+  const rows = [
+    ['html/introduction.html?lang=ru', 'page-3-line-40', 'Введение'],
+    [reader('html/reading/index.ru.md'), 'page-3-line-45', 'Занимательное чтение'],
+    [reader('html/reading/encryption.ru.md'), 'page-4-line-96', 'Как encryption и authentication защищают сообщение'],
+  ];
+  const compact = encodeTrailTuples(rows);
+  assert.equal(compact, 'v2:intro.ru;p3l40;@introduction.ru|reading/index.ru;p3l45|reading/encryption.ru;p4l96');
+  assert.deepEqual(decodeTrailTuples(compact), rows);
+  assert.equal(encodeArrivalTuple([rows[2][2], 'line-96']), 'v2:@reading/encryption.ru;l96');
+  const old = 'v2:intro.ru;p3l40;@introduction.ru|source/html/reading/index.ru.md!ru;p3l45;=Занимательное чтение'
+    + '|source/html/reading/encryption.ru.md!ru;p4l96;=Как encryption и authentication защищают сообщение';
+  assert.deepEqual(decodeTrailTuples(old), rows);
+  const copy = new URL('https://example.test/?' + new URLSearchParams({trail:compact}));
+  assert.deepEqual(decodeTrailTuples(copy.searchParams.get('trail')), rows);
+  assert(copy.href.length < new URL('https://example.test/?' + new URLSearchParams({trail:old})).href.length / 2);
+  for (const ref of [reader('html/reading/encryption.ru.md', 'en'),
+    reader('html/reading/encryption.ru.md', 'ru', 'a'.repeat(40)), reader('html/reading/unlisted.en.md', 'en')]) {
+    const row = [ref, 'reading-content', 'Custom label with a different meaning'];
+    assert.deepEqual(decodeTrailTuples(encodeTrailTuples([row])), [row]);
+  }
+});
+
 test('Reader paths, entry editions and pinned revisions retain their exact reference', () => {
   const refs = [
     'html/introduction.html?lang=en', 'html/operators.html?lang=ru', 'html/patterns.html?lang=en',

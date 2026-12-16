@@ -35,8 +35,8 @@ C99Help_embeddings_static_embeddings:
     ---
     Fixture:
         entry :[]char "capi_1366d11eaa6d7b12"
-        adapter :[]char "ml\\embedding\\lmx_static_embeddings_encode_ids"
-        call :[]char "ml\\embedding\\lmx_static_embeddings_encode_ids"
+        adapter :[]char "ml.embedding\\lmx_static_embeddings_encode_ids"
+        call :[]char "ml.embedding\\lmx_static_embeddings_encode_ids"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "table"
@@ -61,20 +61,20 @@ C99Help_embeddings_static_embeddings:
             valueNotation :[]char "2"
     ---
     Contracts:
-        ObserveFirstMean :: (const: input0 :@ml\embedding\static_embeddings\lmx_embedding_table; const: input1 :@uint32_t; input2 :size_t; input3 :int; input4 :@float; input5 :size_t; nativeResult :ml\embedding\static_embeddings\lmx_embedding_status; return: float)
-        ObserveSecondMean :: (const: input0 :@ml\embedding\static_embeddings\lmx_embedding_table; const: input1 :@uint32_t; input2 :size_t; input3 :int; input4 :@float; input5 :size_t; nativeResult :ml\embedding\static_embeddings\lmx_embedding_status; return: float)
+        ObserveFirstMean :: (const: input0 :@ml.embedding\static_embeddings\lmx_embedding_table; const: input1 :@uint32_t; input2 :size_t; input3 :int; input4 :@float; input5 :size_t; nativeResult :ml.embedding\static_embeddings\lmx_embedding_status; return: float)
+        ObserveSecondMean :: (const: input0 :@ml.embedding\static_embeddings\lmx_embedding_table; const: input1 :@uint32_t; input2 :size_t; input3 :int; input4 :@float; input5 :size_t; nativeResult :ml.embedding\static_embeddings\lmx_embedding_status; return: float)
     ---
     Examples:
         usage:
-            const: table :@ml\embedding\static_embeddings\lmx_embedding_table
+            const: table :@ml.embedding\static_embeddings\lmx_embedding_table
             const: ids :@uint32_t
             token_count :size_t
             normalize :int
             output :@float
             output_count :size_t
-            return: ml\embedding\static_embeddings\lmx_embedding_status
+            return: ml.embedding\static_embeddings\lmx_embedding_status
             run:
-                return: ml\embedding\lmx_static_embeddings_encode_ids(table ids token_count normalize output output_count)
+                return: ml.embedding\lmx_static_embeddings_encode_ids(table ids token_count normalize output output_count)
     ---
     Tests:
         file :[]char "embeddings_static_embeddings.help.lm2"
@@ -94,7 +94,7 @@ C99Help_embeddings_static_embeddings:
             resultType :[]char "float"
             expected :[]char "0.5"
         behavior:
-            const: table :@ml\embedding\static_embeddings\lmx_embedding_table
+            const: table :@ml.embedding\static_embeddings\lmx_embedding_table
             const: ids :@uint32_t
             token_count :size_t
             normalize :int
@@ -107,13 +107,13 @@ C99Help_embeddings_static_embeddings:
                 throws: copy(@(observeFirstMean\throws)) copy(@(observeSecondMean\throws))
                 savedFirstMean :@C99Help_embeddings_static_embeddings\Contracts\ObserveFirstMean observeFirstMean
                 savedSecondMean :@C99Help_embeddings_static_embeddings\Contracts\ObserveSecondMean observeSecondMean
-                const: input00_00 :@ml\embedding\static_embeddings\lmx_embedding_table table
+                const: input00_00 :@ml.embedding\static_embeddings\lmx_embedding_table table
                 const: input00_01 :@uint32_t ids
                 input00_02 :size_t token_count
                 input00_03 :int normalize
                 input00_04 :@float output
                 input00_05 :size_t output_count
-                actual00 :ml\embedding\static_embeddings\lmx_embedding_status C99Help_embeddings_static_embeddings\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05)
+                actual00 :ml.embedding\static_embeddings\lmx_embedding_status C99Help_embeddings_static_embeddings\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05)
                 if: actual00 != (0)
                     return: 0
                 observed0FirstMean :float savedFirstMean(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05 actual00)

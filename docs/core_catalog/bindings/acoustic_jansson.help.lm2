@@ -35,8 +35,8 @@ C99Help_acoustic_jansson:
     ---
     Fixture:
         entry :[]char "capi_49f65f3906c14e7d"
-        adapter :[]char "document\\json\\jansson_version_cmp"
-        call :[]char "document\\json\\jansson_version_cmp"
+        adapter :[]char "document.json\\jansson_version_cmp"
+        call :[]char "document.json\\jansson_version_cmp"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
     ---
     Examples:
@@ -47,7 +47,7 @@ C99Help_acoustic_jansson:
                 micro := 1
             return: int
             run:
-                return: document\json\jansson_version_cmp(major minor micro)
+                return: document.json\jansson_version_cmp(major minor micro)
     ---
     Tests:
         file :[]char "acoustic_jansson.help.lm2"

@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/extras_whereami.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [os\path](../bindings/os.lm2#L6549).
+Адаптеры: [os.path](../bindings/os.lm2#L6549).
 
 Версия: `pinned upstream HEAD`.
 Записей: **4**; кандидатов вызова: **2**; scalar prototypes: **0**.
 
-Пакеты: `os\path`.
+Пакеты: `os.path`.
 CMake: `LMX::whereami`.
 
 | Категория | Записи |

@@ -30,12 +30,12 @@
 | `size`, `alloc`, `address`, `customMem` | Память, её ёмкость и выбранный аллокатор. Workspace предоставляют на всё время использования размещённого в нём состояния. |
 | `func`, `param`, `opaque`, `signaled`, `initCount`, `maxCount`, `numThreads`, `affinity` | Функция потока с пользовательским параметром, начальное состояние события/семафора и параметры размещения потоков. |
 
-- [`archive\AlignOffsetAlloc_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L6721)
+- [`archive.AlignOffsetAlloc_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L6721)
 
   **Форма вызова [`AlignOffsetAlloc_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L6721):**
 
   ```lm2
-  archive\lzma_sdk\AlignOffsetAlloc_CreateVTable(input_p)
+  archive.lzma_sdk\AlignOffsetAlloc_CreateVTable(input_p)
   ```
 
   Источник: [Alloc.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=ru#line-71) · [LMX adapter: archive.lm2:6716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6716) · [Alloc.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=ru#line-69) · [LMX adapter: archive.lm2:6716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6716)
@@ -46,12 +46,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\AutoResetEvent_Create`](../../docs/core_catalog/bindings/archive.lm2#L5137)
+- [`archive.AutoResetEvent_Create`](../../docs/core_catalog/bindings/archive.lm2#L5137)
 
   **Форма вызова [`AutoResetEvent_Create`](../../docs/core_catalog/bindings/archive.lm2#L5137):**
 
   ```lm2
-  archive\lzma_sdk\AutoResetEvent_Create(input_p input_signaled)
+  archive.lzma_sdk\AutoResetEvent_Create(input_p input_signaled)
   ```
 
   Источник: [Threads.h:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-173) · [LMX adapter: archive.lm2:5130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5130)
@@ -62,12 +62,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\AutoResetEvent_CreateNotSignaled`](../../docs/core_catalog/bindings/archive.lm2#L6731)
+- [`archive.AutoResetEvent_CreateNotSignaled`](../../docs/core_catalog/bindings/archive.lm2#L6731)
 
   **Форма вызова [`AutoResetEvent_CreateNotSignaled`](../../docs/core_catalog/bindings/archive.lm2#L6731):**
 
   ```lm2
-  archive\lzma_sdk\AutoResetEvent_CreateNotSignaled(input_p)
+  archive.lzma_sdk\AutoResetEvent_CreateNotSignaled(input_p)
   ```
 
   Источник: [Threads.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-174) · [LMX adapter: archive.lm2:6726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6726)
@@ -78,12 +78,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\AutoResetEvent_OptCreate_And_Reset`](../../docs/core_catalog/bindings/archive.lm2#L6736)
+- [`archive.AutoResetEvent_OptCreate_And_Reset`](../../docs/core_catalog/bindings/archive.lm2#L6736)
 
   **Форма вызова [`AutoResetEvent_OptCreate_And_Reset`](../../docs/core_catalog/bindings/archive.lm2#L6736):**
 
   ```lm2
-  archive\lzma_sdk\AutoResetEvent_OptCreate_And_Reset(input_p)
+  archive.lzma_sdk\AutoResetEvent_OptCreate_And_Reset(input_p)
   ```
 
   Источник: [Threads.h:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-256) · [LMX adapter: archive.lm2:6726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6726)
@@ -94,12 +94,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\BigAlloc`](../../docs/core_catalog/bindings/archive.lm2#L7499)
+- [`archive.BigAlloc`](../../docs/core_catalog/bindings/archive.lm2#L7499)
 
   **Форма вызова [`BigAlloc`](../../docs/core_catalog/bindings/archive.lm2#L7499):**
 
   ```lm2
-  archive\lzma_sdk\BigAlloc(input_size)
+  archive.lzma_sdk\BigAlloc(input_size)
   ```
 
   Источник: [Alloc.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=ru#line-53) · [LMX adapter: archive.lm2:7494](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7494)
@@ -110,12 +110,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\BigFree`](../../docs/core_catalog/bindings/archive.lm2#L6675)
+- [`archive.BigFree`](../../docs/core_catalog/bindings/archive.lm2#L6675)
 
   **Форма вызова [`BigFree`](../../docs/core_catalog/bindings/archive.lm2#L6675):**
 
   ```lm2
-  archive\lzma_sdk\BigFree(input_address)
+  archive.lzma_sdk\BigFree(input_address)
   ```
 
   Источник: [Alloc.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=ru#line-54) · [LMX adapter: archive.lm2:6671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6671)
@@ -126,14 +126,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\createStream`](../../docs/core_catalog/bindings/archive.lm2#L2683)
+- [`archive.createStream`](../../docs/core_catalog/bindings/archive.lm2#L2683)
 
   -****************************** function потоковой передачи ******************************
 
   **Форма вызова [`LZ4_createStream`](../../docs/core_catalog/bindings/archive.lm2#L2683):**
 
   ```lm2
-  archive\lz4\createStream()
+  archive.lz4\createStream()
   ```
 
   <a id="worked-capi_3ba7b90f4e0e1228"></a>
@@ -142,7 +142,7 @@
   Сохраним адрес, возвращённый `createStream`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@archive\lz4\LZ4_stream_t archive\lz4\createStream()
+  address :@archive.lz4\LZ4_stream_t archive.lz4\createStream()
   hasAddress :int (address != 0)
   ```
 
@@ -158,14 +158,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\createStreamHC`](../../docs/core_catalog/bindings/archive.lm2#L2674)
+- [`archive.createStreamHC`](../../docs/core_catalog/bindings/archive.lm2#L2674)
 
   Эти function создают и освобождают memory для состояния потоковой передачи LZ4 HC . Вновь созданные состояния автоматически инициализируются. Одно и то же состояние можно использовать несколько раз подряд, начиная с LZ4_resetStreamHC_fast() для запуска нового stream блоков.
 
   **Форма вызова [`LZ4_createStreamHC`](../../docs/core_catalog/bindings/archive.lm2#L2674):**
 
   ```lm2
-  archive\lz4\createStreamHC()
+  archive.lz4\createStreamHC()
   ```
 
   <details>
@@ -185,12 +185,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\freeStream`](../../docs/core_catalog/bindings/archive.lm2#L2810)
+- [`archive.freeStream`](../../docs/core_catalog/bindings/archive.lm2#L2810)
 
   **Форма вызова [`LZ4_freeStream`](../../docs/core_catalog/bindings/archive.lm2#L2810):**
 
   ```lm2
-  archive\lz4\freeStream(input_streamPtr)
+  archive.lz4\freeStream(input_streamPtr)
   ```
 
   **Реализация C:** [lz4.c:1705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-1705)
@@ -203,12 +203,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\freeStreamHC`](../../docs/core_catalog/bindings/archive.lm2#L2800)
+- [`archive.freeStreamHC`](../../docs/core_catalog/bindings/archive.lm2#L2800)
 
   **Форма вызова [`LZ4_freeStreamHC`](../../docs/core_catalog/bindings/archive.lm2#L2800):**
 
   ```lm2
-  archive\lz4\freeStreamHC(input_streamHCPtr)
+  archive.lz4\freeStreamHC(input_streamHCPtr)
   ```
 
   **Реализация C:** [lz4hc.c:1665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=ru#line-1665)
@@ -221,12 +221,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\ManualResetEvent_Create`](../../docs/core_catalog/bindings/archive.lm2#L5415)
+- [`archive.ManualResetEvent_Create`](../../docs/core_catalog/bindings/archive.lm2#L5415)
 
   **Форма вызова [`ManualResetEvent_Create`](../../docs/core_catalog/bindings/archive.lm2#L5415):**
 
   ```lm2
-  archive\lzma_sdk\ManualResetEvent_Create(input_p input_signaled)
+  archive.lzma_sdk\ManualResetEvent_Create(input_p input_signaled)
   ```
 
   Источник: [Threads.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-171) · [LMX adapter: archive.lm2:5408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5408)
@@ -237,12 +237,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\ManualResetEvent_CreateNotSignaled`](../../docs/core_catalog/bindings/archive.lm2#L6957)
+- [`archive.ManualResetEvent_CreateNotSignaled`](../../docs/core_catalog/bindings/archive.lm2#L6957)
 
   **Форма вызова [`ManualResetEvent_CreateNotSignaled`](../../docs/core_catalog/bindings/archive.lm2#L6957):**
 
   ```lm2
-  archive\lzma_sdk\ManualResetEvent_CreateNotSignaled(input_p)
+  archive.lzma_sdk\ManualResetEvent_CreateNotSignaled(input_p)
   ```
 
   Источник: [Threads.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-172) · [LMX adapter: archive.lm2:6952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6952)
@@ -253,12 +253,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\MatchFinderMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L5444)
+- [`archive.MatchFinderMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L5444)
 
   **Форма вызова [`MatchFinderMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L5444):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinderMt_Create(input_p input_historySize input_keepAddBufferBefore input_matchMaxLen input_keepAddBufferAfter input_alloc)
+  archive.lzma_sdk\MatchFinderMt_Create(input_p input_historySize input_keepAddBufferBefore input_matchMaxLen input_keepAddBufferAfter input_alloc)
   ```
 
   Источник: [LzFindMt.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFindMt.h&lang=ru#line-104) · [LMX adapter: archive.lm2:5431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5431)
@@ -269,12 +269,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\MatchFinderMt_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5456)
+- [`archive.MatchFinderMt_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5456)
 
   **Форма вызова [`MatchFinderMt_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5456):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinderMt_CreateVTable(input_p input_vTable)
+  archive.lzma_sdk\MatchFinderMt_CreateVTable(input_p input_vTable)
   ```
 
   Источник: [LzFindMt.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFindMt.h&lang=ru#line-106) · [LMX adapter: archive.lm2:5449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5449)
@@ -285,12 +285,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\MatchFinder_Create`](../../docs/core_catalog/bindings/archive.lm2#L5502)
+- [`archive.MatchFinder_Create`](../../docs/core_catalog/bindings/archive.lm2#L5502)
 
   **Форма вызова [`MatchFinder_Create`](../../docs/core_catalog/bindings/archive.lm2#L5502):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinder_Create(input_p input_historySize input_keepAddBufferBefore input_matchMaxLen input_keepAddBufferAfter input_alloc)
+  archive.lzma_sdk\MatchFinder_Create(input_p input_historySize input_keepAddBufferBefore input_matchMaxLen input_keepAddBufferAfter input_alloc)
   ```
 
   Источник: [LzFind.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=ru#line-99) · [LMX adapter: archive.lm2:5489](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5489)
@@ -301,12 +301,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\MatchFinder_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5514)
+- [`archive.MatchFinder_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5514)
 
   **Форма вызова [`MatchFinder_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5514):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinder_CreateVTable(input_p input_vTable)
+  archive.lzma_sdk\MatchFinder_CreateVTable(input_p input_vTable)
   ```
 
   Источник: [LzFind.h:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=ru#line-142) · [LMX adapter: archive.lm2:5507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5507)
@@ -317,12 +317,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\MatchFinder_Free`](../../docs/core_catalog/bindings/archive.lm2#L5467)
+- [`archive.MatchFinder_Free`](../../docs/core_catalog/bindings/archive.lm2#L5467)
 
   **Форма вызова [`MatchFinder_Free`](../../docs/core_catalog/bindings/archive.lm2#L5467):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinder_Free(input_p input_alloc)
+  archive.lzma_sdk\MatchFinder_Free(input_p input_alloc)
   ```
 
   Источник: [LzFind.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=ru#line-102) · [LMX adapter: archive.lm2:5461](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5461)
@@ -333,12 +333,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\MidAlloc`](../../docs/core_catalog/bindings/archive.lm2#L7504)
+- [`archive.MidAlloc`](../../docs/core_catalog/bindings/archive.lm2#L7504)
 
   **Форма вызова [`MidAlloc`](../../docs/core_catalog/bindings/archive.lm2#L7504):**
 
   ```lm2
-  archive\lzma_sdk\MidAlloc(input_size)
+  archive.lzma_sdk\MidAlloc(input_size)
   ```
 
   Источник: [Alloc.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=ru#line-32) · [LMX adapter: archive.lm2:7494](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7494)
@@ -349,12 +349,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\MidFree`](../../docs/core_catalog/bindings/archive.lm2#L6680)
+- [`archive.MidFree`](../../docs/core_catalog/bindings/archive.lm2#L6680)
 
   **Форма вызова [`MidFree`](../../docs/core_catalog/bindings/archive.lm2#L6680):**
 
   ```lm2
-  archive\lzma_sdk\MidFree(input_address)
+  archive.lzma_sdk\MidFree(input_address)
   ```
 
   Источник: [Alloc.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=ru#line-33) · [LMX adapter: archive.lm2:6671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6671)
@@ -365,12 +365,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\MtProgressThunk_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L7131)
+- [`archive.MtProgressThunk_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L7131)
 
   **Форма вызова [`MtProgressThunk_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L7131):**
 
   ```lm2
-  archive\lzma_sdk\MtProgressThunk_CreateVTable(input_p)
+  archive.lzma_sdk\MtProgressThunk_CreateVTable(input_p)
   ```
 
   Источник: [MtCoder.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtCoder.h&lang=ru#line-38) · [LMX adapter: archive.lm2:7126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7126) · [MtCoder.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtCoder.h&lang=ru#line-36) · [LMX adapter: archive.lm2:7126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7126)
@@ -381,14 +381,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\MyAlloc`](../../docs/core_catalog/bindings/archive.lm2#L7522)
+- [`archive.MyAlloc`](../../docs/core_catalog/bindings/archive.lm2#L7522)
 
   разрешено, так как free(NULL) MyAlloc(0) : возвращает NULL : но malloc(0) разрешено возвращать NULL или non_NULL MyRealloc(NULL, 0) : returns NULL : но realloc(NULL, 0) может возвращать NULL или non_NULL. MyRealloc() аналогичен realloc() в следующих случаях: MyRealloc(non_NULL, 0) :  возвращает NULL и всегда вызывает MyFree(ptr) MyRealloc(NULL, non_ZERO) :  возвращает NULL, если выделение не удалось. MyRealloc(non_NULL, non_ZERO) :  возвращает NULL, если не удалось перераспределение.
 
   **Форма вызова [`MyAlloc`](../../docs/core_catalog/bindings/archive.lm2#L7522):**
 
   ```lm2
-  archive\lzma_sdk\MyAlloc(input_size)
+  archive.lzma_sdk\MyAlloc(input_size)
   ```
 
   Источник: [Alloc.h:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=ru#line-11) · [LMX adapter: archive.lm2:7513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7513) · [Alloc.h:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=ru#line-21) · [LMX adapter: archive.lm2:7513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7513)
@@ -399,12 +399,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\MyFree`](../../docs/core_catalog/bindings/archive.lm2#L6685)
+- [`archive.MyFree`](../../docs/core_catalog/bindings/archive.lm2#L6685)
 
   **Форма вызова [`MyFree`](../../docs/core_catalog/bindings/archive.lm2#L6685):**
 
   ```lm2
-  archive\lzma_sdk\MyFree(input_address)
+  archive.lzma_sdk\MyFree(input_address)
   ```
 
   Источник: [Alloc.h:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=ru#line-22) · [LMX adapter: archive.lm2:6671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6671)
@@ -415,12 +415,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\MyRealloc`](../../docs/core_catalog/bindings/archive.lm2#L6324)
+- [`archive.MyRealloc`](../../docs/core_catalog/bindings/archive.lm2#L6324)
 
   **Форма вызова [`MyRealloc`](../../docs/core_catalog/bindings/archive.lm2#L6324):**
 
   ```lm2
-  archive\lzma_sdk\MyRealloc(input_address input_size)
+  archive.lzma_sdk\MyRealloc(input_address input_size)
   ```
 
   Источник: [Alloc.h:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=ru#line-23) · [LMX adapter: archive.lm2:6317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6317)
@@ -431,12 +431,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Ppmd7_Alloc`](../../docs/core_catalog/bindings/archive.lm2#L5609)
+- [`archive.Ppmd7_Alloc`](../../docs/core_catalog/bindings/archive.lm2#L5609)
 
   **Форма вызова [`Ppmd7_Alloc`](../../docs/core_catalog/bindings/archive.lm2#L5609):**
 
   ```lm2
-  archive\lzma_sdk\Ppmd7_Alloc(input_p input_size input_alloc)
+  archive.lzma_sdk\Ppmd7_Alloc(input_p input_size input_alloc)
   ```
 
   **Реализация C:** [Ppmd7.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.c&lang=ru#line-92)
@@ -449,12 +449,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Ppmd7_Free`](../../docs/core_catalog/bindings/archive.lm2#L5595)
+- [`archive.Ppmd7_Free`](../../docs/core_catalog/bindings/archive.lm2#L5595)
 
   **Форма вызова [`Ppmd7_Free`](../../docs/core_catalog/bindings/archive.lm2#L5595):**
 
   ```lm2
-  archive\lzma_sdk\Ppmd7_Free(input_p input_alloc)
+  archive.lzma_sdk\Ppmd7_Free(input_p input_alloc)
   ```
 
   **Реализация C:** [Ppmd7.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.c&lang=ru#line-84)
@@ -467,12 +467,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Semaphore_Create`](../../docs/core_catalog/bindings/archive.lm2#L5673)
+- [`archive.Semaphore_Create`](../../docs/core_catalog/bindings/archive.lm2#L5673)
 
   **Форма вызова [`Semaphore_Create`](../../docs/core_catalog/bindings/archive.lm2#L5673):**
 
   ```lm2
-  archive\lzma_sdk\Semaphore_Create(input_p input_initCount input_maxCount)
+  archive.lzma_sdk\Semaphore_Create(input_p input_initCount input_maxCount)
   ```
 
   Источник: [Threads.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-181) · [LMX adapter: archive.lm2:5665](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5665)
@@ -483,12 +483,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Semaphore_OptCreateInit`](../../docs/core_catalog/bindings/archive.lm2#L5680)
+- [`archive.Semaphore_OptCreateInit`](../../docs/core_catalog/bindings/archive.lm2#L5680)
 
   **Форма вызова [`Semaphore_OptCreateInit`](../../docs/core_catalog/bindings/archive.lm2#L5680):**
 
   ```lm2
-  archive\lzma_sdk\Semaphore_OptCreateInit(input_p input_initCount input_maxCount)
+  archive.lzma_sdk\Semaphore_OptCreateInit(input_p input_initCount input_maxCount)
   ```
 
   Источник: [Threads.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-182) · [LMX adapter: archive.lm2:5665](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5665)
@@ -499,12 +499,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Thread_Create`](../../docs/core_catalog/bindings/archive.lm2#L5877)
+- [`archive.Thread_Create`](../../docs/core_catalog/bindings/archive.lm2#L5877)
 
   **Форма вызова [`Thread_Create`](../../docs/core_catalog/bindings/archive.lm2#L5877):**
 
   ```lm2
-  archive\lzma_sdk\Thread_Create(input_p input_func input_param)
+  archive.lzma_sdk\Thread_Create(input_p input_func input_param)
   ```
 
   Источник: [Threads.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-138) · [LMX adapter: archive.lm2:5868](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5868)
@@ -515,12 +515,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Thread_Create_With_Affinity`](../../docs/core_catalog/bindings/archive.lm2#L5893)
+- [`archive.Thread_Create_With_Affinity`](../../docs/core_catalog/bindings/archive.lm2#L5893)
 
   **Форма вызова [`Thread_Create_With_Affinity`](../../docs/core_catalog/bindings/archive.lm2#L5893):**
 
   ```lm2
-  archive\lzma_sdk\Thread_Create_With_Affinity(input_p input_func input_param input_affinity)
+  archive.lzma_sdk\Thread_Create_With_Affinity(input_p input_func input_param input_affinity)
   ```
 
   Источник: [Threads.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-139) · [LMX adapter: archive.lm2:5882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5882)
@@ -531,12 +531,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Thread_Create_With_CpuSet`](../../docs/core_catalog/bindings/archive.lm2#L5909)
+- [`archive.Thread_Create_With_CpuSet`](../../docs/core_catalog/bindings/archive.lm2#L5909)
 
   **Форма вызова [`Thread_Create_With_CpuSet`](../../docs/core_catalog/bindings/archive.lm2#L5909):**
 
   ```lm2
-  archive\lzma_sdk\Thread_Create_With_CpuSet(input_p input_func input_param input_cpuSet)
+  archive.lzma_sdk\Thread_Create_With_CpuSet(input_p input_func input_param input_cpuSet)
   ```
 
   Источник: [Threads.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-147) · [LMX adapter: archive.lm2:5898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5898)
@@ -547,12 +547,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Thread_Create_With_Group`](../../docs/core_catalog/bindings/archive.lm2#L5927)
+- [`archive.Thread_Create_With_Group`](../../docs/core_catalog/bindings/archive.lm2#L5927)
 
   **Форма вызова [`Thread_Create_With_Group`](../../docs/core_catalog/bindings/archive.lm2#L5927):**
 
   ```lm2
-  archive\lzma_sdk\Thread_Create_With_Group(input_p input_func input_param input_group input_affinityMask)
+  archive.lzma_sdk\Thread_Create_With_Group(input_p input_func input_param input_group input_affinityMask)
   ```
 
   Источник: [Threads.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-143) · [LMX adapter: archive.lm2:5914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5914)
@@ -563,12 +563,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Xz_Free`](../../docs/core_catalog/bindings/archive.lm2#L6031)
+- [`archive.Xz_Free`](../../docs/core_catalog/bindings/archive.lm2#L6031)
 
   **Форма вызова [`Xz_Free`](../../docs/core_catalog/bindings/archive.lm2#L6031):**
 
   ```lm2
-  archive\lzma_sdk\Xz_Free(input_p input_alloc)
+  archive.lzma_sdk\Xz_Free(input_p input_alloc)
   ```
 
   Источник: [Xz.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-126) · [LMX adapter: archive.lm2:6025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6025) · [Xz.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-122) · [LMX adapter: archive.lm2:6025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6025)
@@ -579,12 +579,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Xzs_Free`](../../docs/core_catalog/bindings/archive.lm2#L6155)
+- [`archive.Xzs_Free`](../../docs/core_catalog/bindings/archive.lm2#L6155)
 
   **Форма вызова [`Xzs_Free`](../../docs/core_catalog/bindings/archive.lm2#L6155):**
 
   ```lm2
-  archive\lzma_sdk\Xzs_Free(input_p input_alloc)
+  archive.lzma_sdk\Xzs_Free(input_p input_alloc)
   ```
 
   Источник: [Xz.h:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-142) · [LMX adapter: archive.lm2:6148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6148) · [Xz.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-138) · [LMX adapter: archive.lm2:6148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6148)
@@ -595,7 +595,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\createCCtx`](../../docs/core_catalog/bindings/archive.lm2#L15713)
+- [`archive.createCCtx`](../../docs/core_catalog/bindings/archive.lm2#L15713)
 
   **Фрагмент исходного примера:**
 
@@ -620,7 +620,7 @@
   **Форма вызова [`ZSTD_createCCtx`](../../docs/core_catalog/bindings/archive.lm2#L15713):**
 
   ```lm2
-  archive\zstd\createCCtx()
+  archive.zstd\createCCtx()
   ```
 
   **Реализация C:** [zstd.c:23668](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-23668)
@@ -633,12 +633,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\createCCtx_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13855)
+- [`archive.createCCtx_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13855)
 
   **Форма вызова [`ZSTD_createCCtx_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13855):**
 
   ```lm2
-  archive\zstd\createCCtx_advanced(input_customMem)
+  archive.zstd\createCCtx_advanced(input_customMem)
   ```
 
   **Реализация C:** [zstd.c:23687](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-23687)
@@ -651,12 +651,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\createCStream`](../../docs/core_catalog/bindings/archive.lm2#L15733)
+- [`archive.createCStream`](../../docs/core_catalog/bindings/archive.lm2#L15733)
 
   **Форма вызова [`ZSTD_createCStream`](../../docs/core_catalog/bindings/archive.lm2#L15733):**
 
   ```lm2
-  archive\zstd\createCStream()
+  archive.zstd\createCStream()
   ```
 
   **Реализация C:** [zstd.c:29519](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29519)
@@ -669,12 +669,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\createCStream_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13864)
+- [`archive.createCStream_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13864)
 
   **Форма вызова [`ZSTD_createCStream_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13864):**
 
   ```lm2
-  archive\zstd\createCStream_advanced(input_customMem)
+  archive.zstd\createCStream_advanced(input_customMem)
   ```
 
   **Реализация C:** [zstd.c:29530](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29530)
@@ -687,7 +687,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\createDCtx`](../../docs/core_catalog/bindings/archive.lm2#L15741)
+- [`archive.createDCtx`](../../docs/core_catalog/bindings/archive.lm2#L15741)
 
   **Фрагмент исходного примера:**
 
@@ -712,7 +712,7 @@
   **Форма вызова [`ZSTD_createDCtx`](../../docs/core_catalog/bindings/archive.lm2#L15741):**
 
   ```lm2
-  archive\zstd\createDCtx()
+  archive.zstd\createDCtx()
   ```
 
   **Реализация C:** [zstd.c:43436](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43436)
@@ -725,12 +725,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\createDCtx_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13873)
+- [`archive.createDCtx_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13873)
 
   **Форма вызова [`ZSTD_createDCtx_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13873):**
 
   ```lm2
-  archive\zstd\createDCtx_advanced(input_customMem)
+  archive.zstd\createDCtx_advanced(input_customMem)
   ```
 
   **Реализация C:** [zstd.c:43431](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43431)
@@ -743,12 +743,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\createDStream`](../../docs/core_catalog/bindings/archive.lm2#L15749)
+- [`archive.createDStream`](../../docs/core_catalog/bindings/archive.lm2#L15749)
 
   **Форма вызова [`ZSTD_createDStream`](../../docs/core_catalog/bindings/archive.lm2#L15749):**
 
   ```lm2
-  archive\zstd\createDStream()
+  archive.zstd\createDStream()
   ```
 
   **Реализация C:** [zstd.c:44867](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44867)
@@ -761,12 +761,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\createDStream_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13882)
+- [`archive.createDStream_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13882)
 
   **Форма вызова [`ZSTD_createDStream_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13882):**
 
   ```lm2
-  archive\zstd\createDStream_advanced(input_customMem)
+  archive.zstd\createDStream_advanced(input_customMem)
   ```
 
   **Реализация C:** [zstd.c:44878](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44878)
@@ -779,12 +779,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\createThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L16088)
+- [`archive.createThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L16088)
 
   **Форма вызова [`ZSTD_createThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L16088):**
 
   ```lm2
-  archive\zstd\createThreadPool(input_numThreads)
+  archive.zstd\createThreadPool(input_numThreads)
   ```
 
   **Реализация C:** [zstd.c:7925](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-7925)
@@ -797,7 +797,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\freeCCtx`](../../docs/core_catalog/bindings/archive.lm2#L15805)
+- [`archive.freeCCtx`](../../docs/core_catalog/bindings/archive.lm2#L15805)
 
   совместим с pointer NULL
 
@@ -824,7 +824,7 @@
   **Форма вызова [`ZSTD_freeCCtx`](../../docs/core_catalog/bindings/archive.lm2#L15805):**
 
   ```lm2
-  archive\zstd\freeCCtx(input_cctx)
+  archive.zstd\freeCCtx(input_cctx)
   ```
 
   **Реализация C:** [zstd.c:23756](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-23756)
@@ -837,14 +837,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\freeCStream`](../../docs/core_catalog/bindings/archive.lm2#L15855)
+- [`archive.freeCStream`](../../docs/core_catalog/bindings/archive.lm2#L15855)
 
   принять pointer NULL
 
   **Форма вызова [`ZSTD_freeCStream`](../../docs/core_catalog/bindings/archive.lm2#L15855):**
 
   ```lm2
-  archive\zstd\freeCStream(input_zcs)
+  archive.zstd\freeCStream(input_zcs)
   ```
 
   **Реализация C:** [zstd.c:29535](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29535)
@@ -857,7 +857,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\freeDCtx`](../../docs/core_catalog/bindings/archive.lm2#L15884)
+- [`archive.freeDCtx`](../../docs/core_catalog/bindings/archive.lm2#L15884)
 
   принять pointer NULL
 
@@ -884,7 +884,7 @@
   **Форма вызова [`ZSTD_freeDCtx`](../../docs/core_catalog/bindings/archive.lm2#L15884):**
 
   ```lm2
-  archive\zstd\freeDCtx(input_dctx)
+  archive.zstd\freeDCtx(input_dctx)
   ```
 
   **Реализация C:** [zstd.c:43476](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43476)
@@ -897,14 +897,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\freeDStream`](../../docs/core_catalog/bindings/archive.lm2#L15911)
+- [`archive.freeDStream`](../../docs/core_catalog/bindings/archive.lm2#L15911)
 
   принять pointer NULL
 
   **Форма вызова [`ZSTD_freeDStream`](../../docs/core_catalog/bindings/archive.lm2#L15911):**
 
   ```lm2
-  archive\zstd\freeDStream(input_zds)
+  archive.zstd\freeDStream(input_zds)
   ```
 
   **Реализация C:** [zstd.c:44883](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44883)
@@ -917,14 +917,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\freeThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L15928)
+- [`archive.freeThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L15928)
 
   принять pointer NULL
 
   **Форма вызова [`ZSTD_freeThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L15928):**
 
   ```lm2
-  archive\zstd\freeThreadPool(input_pool)
+  archive.zstd\freeThreadPool(input_pool)
   ```
 
   **Реализация C:** [zstd.c:8018](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-8018)
@@ -937,12 +937,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\miniz_def_alloc_func`](../../docs/core_catalog/bindings/archive.lm2#L8791)
+- [`archive.miniz_def_alloc_func`](../../docs/core_catalog/bindings/archive.lm2#L8791)
 
   **Форма вызова [`miniz_def_alloc_func`](../../docs/core_catalog/bindings/archive.lm2#L8791):**
 
   ```lm2
-  archive\miniz\miniz_def_alloc_func(input_opaque input_items input_size)
+  archive.miniz\miniz_def_alloc_func(input_opaque input_items input_size)
   ```
 
   **Реализация C:** [miniz.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=ru#line-166)
@@ -955,12 +955,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\miniz_def_free_func`](../../docs/core_catalog/bindings/archive.lm2#L9964)
+- [`archive.miniz_def_free_func`](../../docs/core_catalog/bindings/archive.lm2#L9964)
 
   **Форма вызова [`miniz_def_free_func`](../../docs/core_catalog/bindings/archive.lm2#L9964):**
 
   ```lm2
-  archive\miniz\miniz_def_free_func(input_opaque input_address)
+  archive.miniz\miniz_def_free_func(input_opaque input_address)
   ```
 
   **Реализация C:** [miniz.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=ru#line-171)
@@ -973,12 +973,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\miniz_def_realloc_func`](../../docs/core_catalog/bindings/archive.lm2#L8747)
+- [`archive.miniz_def_realloc_func`](../../docs/core_catalog/bindings/archive.lm2#L8747)
 
   **Форма вызова [`miniz_def_realloc_func`](../../docs/core_catalog/bindings/archive.lm2#L8747):**
 
   ```lm2
-  archive\miniz\miniz_def_realloc_func(input_opaque input_address input_items input_size)
+  archive.miniz\miniz_def_realloc_func(input_opaque input_address input_items input_size)
   ```
 
   **Реализация C:** [miniz.c:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=ru#line-176)
@@ -991,14 +991,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_free`](../../docs/core_catalog/bindings/archive.lm2#L9975)
+- [`archive.mz_free`](../../docs/core_catalog/bindings/archive.lm2#L9975)
 
   mz_free() внутренне использует макрос MZ_FREE() (который по умолчанию вызывает free(), если вы не изменили макрос MZ_MALLOC) для освобождения блока, выделенного из heap.
 
   **Форма вызова [`mz_free`](../../docs/core_catalog/bindings/archive.lm2#L9975):**
 
   ```lm2
-  archive\miniz\mz_free(input_p)
+  archive.miniz\mz_free(input_p)
   ```
 
   **Реализация C:** [miniz.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=ru#line-161)
@@ -1011,12 +1011,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\z7_AlignedAlloc`](../../docs/core_catalog/bindings/archive.lm2#L7509)
+- [`archive.z7_AlignedAlloc`](../../docs/core_catalog/bindings/archive.lm2#L7509)
 
   **Форма вызова [`z7_AlignedAlloc`](../../docs/core_catalog/bindings/archive.lm2#L7509):**
 
   ```lm2
-  archive\lzma_sdk\z7_AlignedAlloc(input_size)
+  archive.lzma_sdk\z7_AlignedAlloc(input_size)
   ```
 
   Источник: [Alloc.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=ru#line-25) · [LMX adapter: archive.lm2:7494](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7494)
@@ -1027,12 +1027,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\z7_AlignedFree`](../../docs/core_catalog/bindings/archive.lm2#L6699)
+- [`archive.z7_AlignedFree`](../../docs/core_catalog/bindings/archive.lm2#L6699)
 
   **Форма вызова [`z7_AlignedFree`](../../docs/core_catalog/bindings/archive.lm2#L6699):**
 
   ```lm2
-  archive\lzma_sdk\z7_AlignedFree(input_p)
+  archive.lzma_sdk\z7_AlignedFree(input_p)
   ```
 
   Источник: [Alloc.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=ru#line-26) · [LMX adapter: archive.lm2:6689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6689)
@@ -1050,12 +1050,12 @@
 | `p`, `cs`, `cctx`, `pool`, `h` | Объект, с которым работает выбранный метод: состояние кодека, пул, поток или средство синхронизации. Его передают между операциями одного семейства. |
 | `addend`, `progress`, `inSize`, `outSize`, `res`, `num`, `numGroups`, `startGroup` | Счётчик или сведения о прогрессе: обработанные входные/выходные объёмы, результат и выбранная группа рабочих потоков. |
 
-- [`archive\CriticalSection_Delete`](../../docs/core_catalog/bindings/archive.lm2#L6797)
+- [`archive.CriticalSection_Delete`](../../docs/core_catalog/bindings/archive.lm2#L6797)
 
   **Форма вызова [`CriticalSection_Delete`](../../docs/core_catalog/bindings/archive.lm2#L6797):**
 
   ```lm2
-  archive\lzma_sdk\CriticalSection_Delete(input_cs)
+  archive.lzma_sdk\CriticalSection_Delete(input_cs)
   ```
 
   Источник: [Threads.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-247) · [LMX adapter: archive.lm2:6793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6793)
@@ -1066,12 +1066,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\CriticalSection_Enter`](../../docs/core_catalog/bindings/archive.lm2#L6802)
+- [`archive.CriticalSection_Enter`](../../docs/core_catalog/bindings/archive.lm2#L6802)
 
   **Форма вызова [`CriticalSection_Enter`](../../docs/core_catalog/bindings/archive.lm2#L6802):**
 
   ```lm2
-  archive\lzma_sdk\CriticalSection_Enter(input_cs)
+  archive.lzma_sdk\CriticalSection_Enter(input_cs)
   ```
 
   Источник: [Threads.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-248) · [LMX adapter: archive.lm2:6793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6793)
@@ -1082,12 +1082,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\CriticalSection_Init`](../../docs/core_catalog/bindings/archive.lm2#L6816)
+- [`archive.CriticalSection_Init`](../../docs/core_catalog/bindings/archive.lm2#L6816)
 
   **Форма вызова [`CriticalSection_Init`](../../docs/core_catalog/bindings/archive.lm2#L6816):**
 
   ```lm2
-  archive\lzma_sdk\CriticalSection_Init(input_p)
+  archive.lzma_sdk\CriticalSection_Init(input_p)
   ```
 
   Источник: [Threads.h:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-187) · [LMX adapter: archive.lm2:6811](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6811)
@@ -1098,12 +1098,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\CriticalSection_Leave`](../../docs/core_catalog/bindings/archive.lm2#L6807)
+- [`archive.CriticalSection_Leave`](../../docs/core_catalog/bindings/archive.lm2#L6807)
 
   **Форма вызова [`CriticalSection_Leave`](../../docs/core_catalog/bindings/archive.lm2#L6807):**
 
   ```lm2
-  archive\lzma_sdk\CriticalSection_Leave(input_cs)
+  archive.lzma_sdk\CriticalSection_Leave(input_cs)
   ```
 
   Источник: [Threads.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-249) · [LMX adapter: archive.lm2:6793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6793)
@@ -1114,12 +1114,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Event_Close`](../../docs/core_catalog/bindings/archive.lm2#L6841)
+- [`archive.Event_Close`](../../docs/core_catalog/bindings/archive.lm2#L6841)
 
   **Форма вызова [`Event_Close`](../../docs/core_catalog/bindings/archive.lm2#L6841):**
 
   ```lm2
-  archive\lzma_sdk\Event_Close(input_p)
+  archive.lzma_sdk\Event_Close(input_p)
   ```
 
   Источник: [Threads.h:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-218) · [LMX adapter: archive.lm2:6836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6836)
@@ -1130,12 +1130,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Event_Reset`](../../docs/core_catalog/bindings/archive.lm2#L6846)
+- [`archive.Event_Reset`](../../docs/core_catalog/bindings/archive.lm2#L6846)
 
   **Форма вызова [`Event_Reset`](../../docs/core_catalog/bindings/archive.lm2#L6846):**
 
   ```lm2
-  archive\lzma_sdk\Event_Reset(input_p)
+  archive.lzma_sdk\Event_Reset(input_p)
   ```
 
   Источник: [Threads.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-170) · [LMX adapter: archive.lm2:6836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6836)
@@ -1146,12 +1146,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Event_Set`](../../docs/core_catalog/bindings/archive.lm2#L6851)
+- [`archive.Event_Set`](../../docs/core_catalog/bindings/archive.lm2#L6851)
 
   **Форма вызова [`Event_Set`](../../docs/core_catalog/bindings/archive.lm2#L6851):**
 
   ```lm2
-  archive\lzma_sdk\Event_Set(input_p)
+  archive.lzma_sdk\Event_Set(input_p)
   ```
 
   Источник: [Threads.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-169) · [LMX adapter: archive.lm2:6836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6836)
@@ -1162,12 +1162,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Event_Wait`](../../docs/core_catalog/bindings/archive.lm2#L6856)
+- [`archive.Event_Wait`](../../docs/core_catalog/bindings/archive.lm2#L6856)
 
   **Форма вызова [`Event_Wait`](../../docs/core_catalog/bindings/archive.lm2#L6856):**
 
   ```lm2
-  archive\lzma_sdk\Event_Wait(input_p)
+  archive.lzma_sdk\Event_Wait(input_p)
   ```
 
   Источник: [Threads.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-217) · [LMX adapter: archive.lm2:6836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6836)
@@ -1178,12 +1178,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Handle_WaitObject`](../../docs/core_catalog/bindings/archive.lm2#L4186)
+- [`archive.Handle_WaitObject`](../../docs/core_catalog/bindings/archive.lm2#L4186)
 
   **Форма вызова [`Handle_WaitObject`](../../docs/core_catalog/bindings/archive.lm2#L4186):**
 
   ```lm2
-  archive\lzma_sdk\Handle_WaitObject(input_h)
+  archive.lzma_sdk\Handle_WaitObject(input_h)
   ```
 
   Источник: [Threads.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-42) · [LMX adapter: archive.lm2:4181](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4181)
@@ -1194,12 +1194,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\InterlockedDecrement`](../../docs/core_catalog/bindings/archive.lm2#L7410)
+- [`archive.InterlockedDecrement`](../../docs/core_catalog/bindings/archive.lm2#L7410)
 
   **Форма вызова [`InterlockedDecrement`](../../docs/core_catalog/bindings/archive.lm2#L7410):**
 
   ```lm2
-  archive\lzma_sdk\InterlockedDecrement(input_addend)
+  archive.lzma_sdk\InterlockedDecrement(input_addend)
   ```
 
   Источник: [Threads.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-252) · [LMX adapter: archive.lm2:7405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7405)
@@ -1210,12 +1210,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\InterlockedIncrement`](../../docs/core_catalog/bindings/archive.lm2#L7415)
+- [`archive.InterlockedIncrement`](../../docs/core_catalog/bindings/archive.lm2#L7415)
 
   **Форма вызова [`InterlockedIncrement`](../../docs/core_catalog/bindings/archive.lm2#L7415):**
 
   ```lm2
-  archive\lzma_sdk\InterlockedIncrement(input_addend)
+  archive.lzma_sdk\InterlockedIncrement(input_addend)
   ```
 
   Источник: [Threads.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-251) · [LMX adapter: archive.lm2:7405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7405)
@@ -1226,12 +1226,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\MtCoder_Code`](../../docs/core_catalog/bindings/archive.lm2#L7038)
+- [`archive.MtCoder_Code`](../../docs/core_catalog/bindings/archive.lm2#L7038)
 
   **Форма вызова [`MtCoder_Code`](../../docs/core_catalog/bindings/archive.lm2#L7038):**
 
   ```lm2
-  archive\lzma_sdk\MtCoder_Code(input_p)
+  archive.lzma_sdk\MtCoder_Code(input_p)
   ```
 
   Источник: [MtCoder.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtCoder.h&lang=ru#line-136) · [LMX adapter: archive.lm2:7033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7033)
@@ -1242,12 +1242,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\MtCoder_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7046)
+- [`archive.MtCoder_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7046)
 
   **Форма вызова [`MtCoder_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7046):**
 
   ```lm2
-  archive\lzma_sdk\MtCoder_Construct(input_p)
+  archive.lzma_sdk\MtCoder_Construct(input_p)
   ```
 
   Источник: [MtCoder.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtCoder.h&lang=ru#line-134) · [LMX adapter: archive.lm2:7042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7042)
@@ -1258,12 +1258,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\MtCoder_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L7051)
+- [`archive.MtCoder_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L7051)
 
   **Форма вызова [`MtCoder_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L7051):**
 
   ```lm2
-  archive\lzma_sdk\MtCoder_Destruct(input_p)
+  archive.lzma_sdk\MtCoder_Destruct(input_p)
   ```
 
   Источник: [MtCoder.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtCoder.h&lang=ru#line-135) · [LMX adapter: archive.lm2:7042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7042)
@@ -1274,12 +1274,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\MtProgress_GetError`](../../docs/core_catalog/bindings/archive.lm2#L7115)
+- [`archive.MtProgress_GetError`](../../docs/core_catalog/bindings/archive.lm2#L7115)
 
   **Форма вызова [`MtProgress_GetError`](../../docs/core_catalog/bindings/archive.lm2#L7115):**
 
   ```lm2
-  archive\lzma_sdk\MtProgress_GetError(input_p)
+  archive.lzma_sdk\MtProgress_GetError(input_p)
   ```
 
   <a id="worked-capi_0572204ee180fa13"></a>
@@ -1289,10 +1289,10 @@
 
   ```lm2
   ReadMtProgressGetError:
-      p :@archive\lzma_sdk\CMtProgress
-      return: archive\lzma_sdk\SRes
+      p :@archive.lzma_sdk\CMtProgress
+      return: archive.lzma_sdk\SRes
       run:
-          return: archive\lzma_sdk\MtProgress_GetError(p)
+          return: archive.lzma_sdk\MtProgress_GetError(p)
   ```
 
   При вызове `run` получим значение типа `SRes`. Его можно передать следующему методу с таким же типом входа.
@@ -1305,12 +1305,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\MtProgress_Init`](../../docs/core_catalog/bindings/archive.lm2#L5558)
+- [`archive.MtProgress_Init`](../../docs/core_catalog/bindings/archive.lm2#L5558)
 
   **Форма вызова [`MtProgress_Init`](../../docs/core_catalog/bindings/archive.lm2#L5558):**
 
   ```lm2
-  archive\lzma_sdk\MtProgress_Init(input_p input_progress)
+  archive.lzma_sdk\MtProgress_Init(input_p input_progress)
   ```
 
   Источник: [MtDec.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=ru#line-33) · [LMX adapter: archive.lm2:5551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5551) · [MtDec.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=ru#line-31) · [LMX adapter: archive.lm2:5551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5551)
@@ -1321,12 +1321,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\MtProgress_ProgressAdd`](../../docs/core_catalog/bindings/archive.lm2#L5584)
+- [`archive.MtProgress_ProgressAdd`](../../docs/core_catalog/bindings/archive.lm2#L5584)
 
   **Форма вызова [`MtProgress_ProgressAdd`](../../docs/core_catalog/bindings/archive.lm2#L5584):**
 
   ```lm2
-  archive\lzma_sdk\MtProgress_ProgressAdd(input_p input_inSize input_outSize)
+  archive.lzma_sdk\MtProgress_ProgressAdd(input_p input_inSize input_outSize)
   ```
 
   Источник: [MtDec.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=ru#line-35) · [LMX adapter: archive.lm2:5575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5575) · [MtDec.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=ru#line-31) · [LMX adapter: archive.lm2:5575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5575)
@@ -1337,12 +1337,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\MtProgress_Progress_ST`](../../docs/core_catalog/bindings/archive.lm2#L7121)
+- [`archive.MtProgress_Progress_ST`](../../docs/core_catalog/bindings/archive.lm2#L7121)
 
   **Форма вызова [`MtProgress_Progress_ST`](../../docs/core_catalog/bindings/archive.lm2#L7121):**
 
   ```lm2
-  archive\lzma_sdk\MtProgress_Progress_ST(input_p)
+  archive.lzma_sdk\MtProgress_Progress_ST(input_p)
   ```
 
   Источник: [MtDec.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=ru#line-34) · [LMX adapter: archive.lm2:7109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7109) · [MtDec.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=ru#line-31) · [LMX adapter: archive.lm2:7109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7109)
@@ -1353,12 +1353,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\MtProgress_SetError`](../../docs/core_catalog/bindings/archive.lm2#L5570)
+- [`archive.MtProgress_SetError`](../../docs/core_catalog/bindings/archive.lm2#L5570)
 
   **Форма вызова [`MtProgress_SetError`](../../docs/core_catalog/bindings/archive.lm2#L5570):**
 
   ```lm2
-  archive\lzma_sdk\MtProgress_SetError(input_p input_res)
+  archive.lzma_sdk\MtProgress_SetError(input_p input_res)
   ```
 
   Источник: [MtDec.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=ru#line-37) · [LMX adapter: archive.lm2:5563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5563) · [MtDec.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=ru#line-31) · [LMX adapter: archive.lm2:5563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5563)
@@ -1369,12 +1369,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Semaphore_Close`](../../docs/core_catalog/bindings/archive.lm2#L7229)
+- [`archive.Semaphore_Close`](../../docs/core_catalog/bindings/archive.lm2#L7229)
 
   **Форма вызова [`Semaphore_Close`](../../docs/core_catalog/bindings/archive.lm2#L7229):**
 
   ```lm2
-  archive\lzma_sdk\Semaphore_Close(input_p)
+  archive.lzma_sdk\Semaphore_Close(input_p)
   ```
 
   Источник: [Threads.h:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-238) · [LMX adapter: archive.lm2:7224](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7224)
@@ -1385,12 +1385,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Semaphore_Release1`](../../docs/core_catalog/bindings/archive.lm2#L7234)
+- [`archive.Semaphore_Release1`](../../docs/core_catalog/bindings/archive.lm2#L7234)
 
   **Форма вызова [`Semaphore_Release1`](../../docs/core_catalog/bindings/archive.lm2#L7234):**
 
   ```lm2
-  archive\lzma_sdk\Semaphore_Release1(input_p)
+  archive.lzma_sdk\Semaphore_Release1(input_p)
   ```
 
   Источник: [Threads.h:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-184) · [LMX adapter: archive.lm2:7224](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7224)
@@ -1401,12 +1401,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Semaphore_ReleaseN`](../../docs/core_catalog/bindings/archive.lm2#L5660)
+- [`archive.Semaphore_ReleaseN`](../../docs/core_catalog/bindings/archive.lm2#L5660)
 
   **Форма вызова [`Semaphore_ReleaseN`](../../docs/core_catalog/bindings/archive.lm2#L5660):**
 
   ```lm2
-  archive\lzma_sdk\Semaphore_ReleaseN(input_p input_num)
+  archive.lzma_sdk\Semaphore_ReleaseN(input_p input_num)
   ```
 
   Источник: [Threads.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-183) · [LMX adapter: archive.lm2:5653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5653)
@@ -1417,12 +1417,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Semaphore_Wait`](../../docs/core_catalog/bindings/archive.lm2#L7239)
+- [`archive.Semaphore_Wait`](../../docs/core_catalog/bindings/archive.lm2#L7239)
 
   **Форма вызова [`Semaphore_Wait`](../../docs/core_catalog/bindings/archive.lm2#L7239):**
 
   ```lm2
-  archive\lzma_sdk\Semaphore_Wait(input_p)
+  archive.lzma_sdk\Semaphore_Wait(input_p)
   ```
 
   Источник: [Threads.h:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-237) · [LMX adapter: archive.lm2:7224](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7224)
@@ -1433,12 +1433,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\ThreadNextGroup_GetNext`](../../docs/core_catalog/bindings/archive.lm2#L7309)
+- [`archive.ThreadNextGroup_GetNext`](../../docs/core_catalog/bindings/archive.lm2#L7309)
 
   **Форма вызова [`ThreadNextGroup_GetNext`](../../docs/core_catalog/bindings/archive.lm2#L7309):**
 
   ```lm2
-  archive\lzma_sdk\ThreadNextGroup_GetNext(input_p)
+  archive.lzma_sdk\ThreadNextGroup_GetNext(input_p)
   ```
 
   Источник: [Threads.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-157) · [LMX adapter: archive.lm2:7304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7304) · [Threads.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-154) · [LMX adapter: archive.lm2:7304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7304)
@@ -1449,12 +1449,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\ThreadNextGroup_Init`](../../docs/core_catalog/bindings/archive.lm2#L5863)
+- [`archive.ThreadNextGroup_Init`](../../docs/core_catalog/bindings/archive.lm2#L5863)
 
   **Форма вызова [`ThreadNextGroup_Init`](../../docs/core_catalog/bindings/archive.lm2#L5863):**
 
   ```lm2
-  archive\lzma_sdk\ThreadNextGroup_Init(input_p input_numGroups input_startGroup)
+  archive.lzma_sdk\ThreadNextGroup_Init(input_p input_numGroups input_startGroup)
   ```
 
   Источник: [Threads.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-156) · [LMX adapter: archive.lm2:5856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5856) · [Threads.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-154) · [LMX adapter: archive.lm2:5856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5856)
@@ -1465,12 +1465,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Thread_Close`](../../docs/core_catalog/bindings/archive.lm2#L7294)
+- [`archive.Thread_Close`](../../docs/core_catalog/bindings/archive.lm2#L7294)
 
   **Форма вызова [`Thread_Close`](../../docs/core_catalog/bindings/archive.lm2#L7294):**
 
   ```lm2
-  archive\lzma_sdk\Thread_Close(input_p)
+  archive.lzma_sdk\Thread_Close(input_p)
   ```
 
   Источник: [Threads.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-83) · [LMX adapter: archive.lm2:7289](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7289)
@@ -1481,12 +1481,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Thread_Wait_Close`](../../docs/core_catalog/bindings/archive.lm2#L7299)
+- [`archive.Thread_Wait_Close`](../../docs/core_catalog/bindings/archive.lm2#L7299)
 
   **Форма вызова [`Thread_Wait_Close`](../../docs/core_catalog/bindings/archive.lm2#L7299):**
 
   ```lm2
-  archive\lzma_sdk\Thread_Wait_Close(input_p)
+  archive.lzma_sdk\Thread_Wait_Close(input_p)
   ```
 
   Источник: [Threads.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-140) · [LMX adapter: archive.lm2:7289](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7289)
@@ -1497,12 +1497,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\CCtx_refThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L14531)
+- [`archive.CCtx_refThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L14531)
 
   **Форма вызова [`ZSTD_CCtx_refThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L14531):**
 
   ```lm2
-  archive\zstd\CCtx_refThreadPool(input_cctx input_pool)
+  archive.zstd\CCtx_refThreadPool(input_cctx input_pool)
   ```
 
   **Реализация C:** [zstd.c:24928](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24928)
@@ -1522,12 +1522,12 @@
 | `data`, `size`, `pc`, `state` | Для преобразования инструкций data — изменяемые байты, size — их число, pc — адрес начала блока; state переносит состояние между порциями. |
 | `name`, `numItems`, `buf`, `bufSize`, `val`, `function`, `a`, `flags` | Аргументы системного запроса или настройки: строковый буфер, выбранная функция CPUID, параметры страниц и порог выделения памяти. |
 
-- [`archive\CPU_IsSupported_AES`](../../docs/core_catalog/bindings/archive.lm2#L6512)
+- [`archive.CPU_IsSupported_AES`](../../docs/core_catalog/bindings/archive.lm2#L6512)
 
   **Форма вызова [`CPU_IsSupported_AES`](../../docs/core_catalog/bindings/archive.lm2#L6512):**
 
   ```lm2
-  archive\lzma_sdk\CPU_IsSupported_AES()
+  archive.lzma_sdk\CPU_IsSupported_AES()
   ```
 
   **Реализация C — варианты исходников:** [CpuArch.c:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-459) · [CpuArch.c:855](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-855)
@@ -1540,14 +1540,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\CPU_IsSupported_AVX`](../../docs/core_catalog/bindings/archive.lm2#L6520)
+- [`archive.CPU_IsSupported_AVX`](../../docs/core_catalog/bindings/archive.lm2#L6520)
 
   #define MY_PF_SSSE3_INSTRUCTIONS_AVAILABLE 36 #define MY_PF_SSE4_1_INSTRUCTIONS_AVAILABLE 37 #define MY_PF_SSE4_2_INSTRUCTIONS_AVAILABLE 38 #define MY_PF_AVX_INSTRUCTIONS_AVAILABLE 39 #define MY_PF_AVX2_INSTRUCTIONS_AVAILABLE 40 #define MY_PF_AVX512F_INSTRUCTIONS_AVAILABLE 41
 
   **Форма вызова [`CPU_IsSupported_AVX`](../../docs/core_catalog/bindings/archive.lm2#L6520):**
 
   ```lm2
-  archive\lzma_sdk\CPU_IsSupported_AVX()
+  archive.lzma_sdk\CPU_IsSupported_AVX()
   ```
 
   **Реализация C:** [CpuArch.c:646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-646)
@@ -1560,12 +1560,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\CPU_IsSupported_AVX2`](../../docs/core_catalog/bindings/archive.lm2#L6525)
+- [`archive.CPU_IsSupported_AVX2`](../../docs/core_catalog/bindings/archive.lm2#L6525)
 
   **Форма вызова [`CPU_IsSupported_AVX2`](../../docs/core_catalog/bindings/archive.lm2#L6525):**
 
   ```lm2
-  archive\lzma_sdk\CPU_IsSupported_AVX2()
+  archive.lzma_sdk\CPU_IsSupported_AVX2()
   ```
 
   **Реализация C:** [CpuArch.c:706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-706)
@@ -1578,12 +1578,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\CPU_IsSupported_AVX512F_AVX512VL`](../../docs/core_catalog/bindings/archive.lm2#L6530)
+- [`archive.CPU_IsSupported_AVX512F_AVX512VL`](../../docs/core_catalog/bindings/archive.lm2#L6530)
 
   **Форма вызова [`CPU_IsSupported_AVX512F_AVX512VL`](../../docs/core_catalog/bindings/archive.lm2#L6530):**
 
   ```lm2
-  archive\lzma_sdk\CPU_IsSupported_AVX512F_AVX512VL()
+  archive.lzma_sdk\CPU_IsSupported_AVX512F_AVX512VL()
   ```
 
   **Реализация C:** [CpuArch.c:722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-722)
@@ -1596,12 +1596,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\CPU_IsSupported_CMOV`](../../docs/core_catalog/bindings/archive.lm2#L6535)
+- [`archive.CPU_IsSupported_CMOV`](../../docs/core_catalog/bindings/archive.lm2#L6535)
 
   **Форма вызова [`CPU_IsSupported_CMOV`](../../docs/core_catalog/bindings/archive.lm2#L6535):**
 
   ```lm2
-  archive\lzma_sdk\CPU_IsSupported_CMOV()
+  archive.lzma_sdk\CPU_IsSupported_CMOV()
   ```
 
   **Реализация C:** [CpuArch.c:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-421)
@@ -1614,12 +1614,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\CPU_IsSupported_CRYPTO`](../../docs/core_catalog/bindings/archive.lm2#L6545)
+- [`archive.CPU_IsSupported_CRYPTO`](../../docs/core_catalog/bindings/archive.lm2#L6545)
 
   **Форма вызова [`CPU_IsSupported_CRYPTO`](../../docs/core_catalog/bindings/archive.lm2#L6545):**
 
   ```lm2
-  archive\lzma_sdk\CPU_IsSupported_CRYPTO()
+  archive.lzma_sdk\CPU_IsSupported_CRYPTO()
   ```
 
   **Реализация C:** [CpuArch.c:788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-788)
@@ -1632,12 +1632,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\CPU_IsSupported_NEON`](../../docs/core_catalog/bindings/archive.lm2#L6550)
+- [`archive.CPU_IsSupported_NEON`](../../docs/core_catalog/bindings/archive.lm2#L6550)
 
   **Форма вызова [`CPU_IsSupported_NEON`](../../docs/core_catalog/bindings/archive.lm2#L6550):**
 
   ```lm2
-  archive\lzma_sdk\CPU_IsSupported_NEON()
+  archive.lzma_sdk\CPU_IsSupported_NEON()
   ```
 
   **Реализация C — варианты исходников:** [CpuArch.c:789](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-789) · [CpuArch.c:830](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-830) · [CpuArch.c:904](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-904) · [CpuArch.c:920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-920)
@@ -1650,12 +1650,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\CPU_IsSupported_PageGB`](../../docs/core_catalog/bindings/archive.lm2#L6555)
+- [`archive.CPU_IsSupported_PageGB`](../../docs/core_catalog/bindings/archive.lm2#L6555)
 
   **Форма вызова [`CPU_IsSupported_PageGB`](../../docs/core_catalog/bindings/archive.lm2#L6555):**
 
   ```lm2
-  archive\lzma_sdk\CPU_IsSupported_PageGB()
+  archive.lzma_sdk\CPU_IsSupported_PageGB()
   ```
 
   **Реализация C:** [CpuArch.c:767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-767)
@@ -1668,12 +1668,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\CPU_IsSupported_SSE`](../../docs/core_catalog/bindings/archive.lm2#L6581)
+- [`archive.CPU_IsSupported_SSE`](../../docs/core_catalog/bindings/archive.lm2#L6581)
 
   **Форма вызова [`CPU_IsSupported_SSE`](../../docs/core_catalog/bindings/archive.lm2#L6581):**
 
   ```lm2
-  archive\lzma_sdk\CPU_IsSupported_SSE()
+  archive.lzma_sdk\CPU_IsSupported_SSE()
   ```
 
   **Реализация C:** [CpuArch.c:429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-429)
@@ -1686,12 +1686,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\CPU_IsSupported_SSE2`](../../docs/core_catalog/bindings/archive.lm2#L6586)
+- [`archive.CPU_IsSupported_SSE2`](../../docs/core_catalog/bindings/archive.lm2#L6586)
 
   **Форма вызова [`CPU_IsSupported_SSE2`](../../docs/core_catalog/bindings/archive.lm2#L6586):**
 
   ```lm2
-  archive\lzma_sdk\CPU_IsSupported_SSE2()
+  archive.lzma_sdk\CPU_IsSupported_SSE2()
   ```
 
   **Реализация C:** [CpuArch.c:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-438)
@@ -1704,12 +1704,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\CPU_IsSupported_SSE41`](../../docs/core_catalog/bindings/archive.lm2#L6591)
+- [`archive.CPU_IsSupported_SSE41`](../../docs/core_catalog/bindings/archive.lm2#L6591)
 
   **Форма вызова [`CPU_IsSupported_SSE41`](../../docs/core_catalog/bindings/archive.lm2#L6591):**
 
   ```lm2
-  archive\lzma_sdk\CPU_IsSupported_SSE41()
+  archive.lzma_sdk\CPU_IsSupported_SSE41()
   ```
 
   **Реализация C:** [CpuArch.c:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-469)
@@ -1722,12 +1722,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\CPU_IsSupported_SSSE3`](../../docs/core_catalog/bindings/archive.lm2#L6596)
+- [`archive.CPU_IsSupported_SSSE3`](../../docs/core_catalog/bindings/archive.lm2#L6596)
 
   **Форма вызова [`CPU_IsSupported_SSSE3`](../../docs/core_catalog/bindings/archive.lm2#L6596):**
 
   ```lm2
-  archive\lzma_sdk\CPU_IsSupported_SSSE3()
+  archive.lzma_sdk\CPU_IsSupported_SSSE3()
   ```
 
   **Реализация C:** [CpuArch.c:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-464)
@@ -1740,12 +1740,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\CPU_IsSupported_VAES_AVX2`](../../docs/core_catalog/bindings/archive.lm2#L6601)
+- [`archive.CPU_IsSupported_VAES_AVX2`](../../docs/core_catalog/bindings/archive.lm2#L6601)
 
   **Форма вызова [`CPU_IsSupported_VAES_AVX2`](../../docs/core_catalog/bindings/archive.lm2#L6601):**
 
   ```lm2
-  archive\lzma_sdk\CPU_IsSupported_VAES_AVX2()
+  archive.lzma_sdk\CPU_IsSupported_VAES_AVX2()
   ```
 
   **Реализация C:** [CpuArch.c:750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-750)
@@ -1758,12 +1758,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\z7_BranchConvSt_X86_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4945)
+- [`archive.z7_BranchConvSt_X86_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4945)
 
   **Форма вызова [`z7_BranchConvSt_X86_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4945):**
 
   ```lm2
-  archive\lzma_sdk\z7_BranchConvSt_X86_Dec(input_data input_size input_pc input_state)
+  archive.lzma_sdk\z7_BranchConvSt_X86_Dec(input_data input_size input_pc input_state)
   ```
 
   Источник: [Bra.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=ru#line-27) · [LMX adapter: archive.lm2:4933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4933)
@@ -1774,12 +1774,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\z7_BranchConv_ARM64_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4824)
+- [`archive.z7_BranchConv_ARM64_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4824)
 
   **Форма вызова [`z7_BranchConv_ARM64_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4824):**
 
   ```lm2
-  archive\lzma_sdk\z7_BranchConv_ARM64_Dec(input_data input_size input_pc)
+  archive.lzma_sdk\z7_BranchConv_ARM64_Dec(input_data input_size input_pc)
   ```
 
   Источник: [Bra.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=ru#line-34) · [LMX adapter: archive.lm2:4814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4814)
@@ -1790,12 +1790,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\z7_BranchConv_ARMT_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4840)
+- [`archive.z7_BranchConv_ARMT_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4840)
 
   **Форма вызова [`z7_BranchConv_ARMT_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4840):**
 
   ```lm2
-  archive\lzma_sdk\z7_BranchConv_ARMT_Dec(input_data input_size input_pc)
+  archive.lzma_sdk\z7_BranchConv_ARMT_Dec(input_data input_size input_pc)
   ```
 
   Источник: [Bra.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=ru#line-36) · [LMX adapter: archive.lm2:4814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4814)
@@ -1806,12 +1806,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\z7_BranchConv_ARM_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4856)
+- [`archive.z7_BranchConv_ARM_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4856)
 
   **Форма вызова [`z7_BranchConv_ARM_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4856):**
 
   ```lm2
-  archive\lzma_sdk\z7_BranchConv_ARM_Dec(input_data input_size input_pc)
+  archive.lzma_sdk\z7_BranchConv_ARM_Dec(input_data input_size input_pc)
   ```
 
   Источник: [Bra.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=ru#line-35) · [LMX adapter: archive.lm2:4814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4814)
@@ -1822,12 +1822,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\z7_BranchConv_IA64_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4872)
+- [`archive.z7_BranchConv_IA64_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4872)
 
   **Форма вызова [`z7_BranchConv_IA64_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4872):**
 
   ```lm2
-  archive\lzma_sdk\z7_BranchConv_IA64_Dec(input_data input_size input_pc)
+  archive.lzma_sdk\z7_BranchConv_IA64_Dec(input_data input_size input_pc)
   ```
 
   Источник: [Bra.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=ru#line-39) · [LMX adapter: archive.lm2:4814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4814)
@@ -1838,12 +1838,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\z7_BranchConv_PPC_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4888)
+- [`archive.z7_BranchConv_PPC_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4888)
 
   **Форма вызова [`z7_BranchConv_PPC_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4888):**
 
   ```lm2
-  archive\lzma_sdk\z7_BranchConv_PPC_Dec(input_data input_size input_pc)
+  archive.lzma_sdk\z7_BranchConv_PPC_Dec(input_data input_size input_pc)
   ```
 
   Источник: [Bra.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=ru#line-37) · [LMX adapter: archive.lm2:4814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4814)
@@ -1854,12 +1854,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\z7_BranchConv_RISCV_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4904)
+- [`archive.z7_BranchConv_RISCV_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4904)
 
   **Форма вызова [`z7_BranchConv_RISCV_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4904):**
 
   ```lm2
-  archive\lzma_sdk\z7_BranchConv_RISCV_Dec(input_data input_size input_pc)
+  archive.lzma_sdk\z7_BranchConv_RISCV_Dec(input_data input_size input_pc)
   ```
 
   Источник: [Bra.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=ru#line-40) · [LMX adapter: archive.lm2:4814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4814)
@@ -1870,12 +1870,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\z7_BranchConv_SPARC_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4920)
+- [`archive.z7_BranchConv_SPARC_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4920)
 
   **Форма вызова [`z7_BranchConv_SPARC_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4920):**
 
   ```lm2
-  archive\lzma_sdk\z7_BranchConv_SPARC_Dec(input_data input_size input_pc)
+  archive.lzma_sdk\z7_BranchConv_SPARC_Dec(input_data input_size input_pc)
   ```
 
   Источник: [Bra.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=ru#line-38) · [LMX adapter: archive.lm2:4814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4814)
@@ -1886,12 +1886,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\z7_LargePage_Set`](../../docs/core_catalog/bindings/archive.lm2#L4755)
+- [`archive.z7_LargePage_Set`](../../docs/core_catalog/bindings/archive.lm2#L4755)
 
   **Форма вызова [`z7_LargePage_Set`](../../docs/core_catalog/bindings/archive.lm2#L4755):**
 
   ```lm2
-  archive\lzma_sdk\z7_LargePage_Set(input_flags input_pageSize input_threshold)
+  archive.lzma_sdk\z7_LargePage_Set(input_flags input_pageSize input_threshold)
   ```
 
   Источник: [Alloc.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=ru#line-51) · [LMX adapter: archive.lm2:4747](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4747)
@@ -1902,14 +1902,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\z7_SwapBytes2`](../../docs/core_catalog/bindings/archive.lm2#L6185)
+- [`archive.z7_SwapBytes2`](../../docs/core_catalog/bindings/archive.lm2#L6185)
 
   SwapBytes.h — фильтр преобразования байтового обмена 2023-04-02 : Игорь Павлов: Public Domain
 
   **Форма вызова [`z7_SwapBytes2`](../../docs/core_catalog/bindings/archive.lm2#L6185):**
 
   ```lm2
-  archive\lzma_sdk\z7_SwapBytes2(input_data input_numItems)
+  archive.lzma_sdk\z7_SwapBytes2(input_data input_numItems)
   ```
 
   <a id="worked-capi_af4a9199a63fb5ff"></a>
@@ -1919,7 +1919,7 @@
 
   ```lm2
   if: hasItem
-      archive\lzma_sdk\z7_SwapBytes2(data numItems)
+      archive.lzma_sdk\z7_SwapBytes2(data numItems)
       calls += 1
   ```
 
@@ -1933,12 +1933,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\z7_SwapBytes4`](../../docs/core_catalog/bindings/archive.lm2#L6300)
+- [`archive.z7_SwapBytes4`](../../docs/core_catalog/bindings/archive.lm2#L6300)
 
   **Форма вызова [`z7_SwapBytes4`](../../docs/core_catalog/bindings/archive.lm2#L6300):**
 
   ```lm2
-  archive\lzma_sdk\z7_SwapBytes4(input_data input_numItems)
+  archive.lzma_sdk\z7_SwapBytes4(input_data input_numItems)
   ```
 
   Источник: [SwapBytes.h:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSwapBytes.h&lang=ru#line-12) · [LMX adapter: archive.lm2:6294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6294)
@@ -1949,12 +1949,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\z7_SwapBytesPrepare`](../../docs/core_catalog/bindings/archive.lm2#L6657)
+- [`archive.z7_SwapBytesPrepare`](../../docs/core_catalog/bindings/archive.lm2#L6657)
 
   **Форма вызова [`z7_SwapBytesPrepare`](../../docs/core_catalog/bindings/archive.lm2#L6657):**
 
   ```lm2
-  archive\lzma_sdk\z7_SwapBytesPrepare()
+  archive.lzma_sdk\z7_SwapBytesPrepare()
   ```
 
   Источник: [SwapBytes.h:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSwapBytes.h&lang=ru#line-13) · [LMX adapter: archive.lm2:6636](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6636)
@@ -1965,14 +1965,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\z7_sysctlbyname_Get`](../../docs/core_catalog/bindings/archive.lm2#L4797)
+- [`archive.z7_sysctlbyname_Get`](../../docs/core_catalog/bindings/archive.lm2#L4797)
 
   MY_HWCAP_CHECK_FUNC (SHA3)
 
   **Форма вызова [`z7_sysctlbyname_Get`](../../docs/core_catalog/bindings/archive.lm2#L4797):**
 
   ```lm2
-  archive\lzma_sdk\z7_sysctlbyname_Get(input_name input_buf input_bufSize)
+  archive.lzma_sdk\z7_sysctlbyname_Get(input_name input_buf input_bufSize)
   ```
 
   **Реализация C:** [CpuArch.c:956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-956)
@@ -1985,12 +1985,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\z7_sysctlbyname_Get_UInt32`](../../docs/core_catalog/bindings/archive.lm2#L4782)
+- [`archive.z7_sysctlbyname_Get_UInt32`](../../docs/core_catalog/bindings/archive.lm2#L4782)
 
   **Форма вызова [`z7_sysctlbyname_Get_UInt32`](../../docs/core_catalog/bindings/archive.lm2#L4782):**
 
   ```lm2
-  archive\lzma_sdk\z7_sysctlbyname_Get_UInt32(input_name input_val)
+  archive.lzma_sdk\z7_sysctlbyname_Get_UInt32(input_name input_val)
   ```
 
   **Реализация C:** [CpuArch.c:961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-961)
@@ -2003,12 +2003,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\z7_x86_cpuid`](../../docs/core_catalog/bindings/archive.lm2#L4715)
+- [`archive.z7_x86_cpuid`](../../docs/core_catalog/bindings/archive.lm2#L4715)
 
   **Форма вызова [`z7_x86_cpuid`](../../docs/core_catalog/bindings/archive.lm2#L4715):**
 
   ```lm2
-  archive\lzma_sdk\z7_x86_cpuid(input_a input_function)
+  archive.lzma_sdk\z7_x86_cpuid(input_a input_function)
   ```
 
   **Реализация C — варианты исходников:** [CpuArch.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-84) · [CpuArch.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-147) · [CpuArch.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-195)
@@ -2021,12 +2021,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\z7_x86_cpuid_GetMaxFunc`](../../docs/core_catalog/bindings/archive.lm2#L6633)
+- [`archive.z7_x86_cpuid_GetMaxFunc`](../../docs/core_catalog/bindings/archive.lm2#L6633)
 
   **Форма вызова [`z7_x86_cpuid_GetMaxFunc`](../../docs/core_catalog/bindings/archive.lm2#L6633):**
 
   ```lm2
-  archive\lzma_sdk\z7_x86_cpuid_GetMaxFunc()
+  archive.lzma_sdk\z7_x86_cpuid_GetMaxFunc()
   ```
 
   **Реализация C — варианты исходников:** [CpuArch.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-152) · [CpuArch.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=ru#line-161)
@@ -2046,14 +2046,14 @@
 | `ivAes`, `aes`, `iv`, `key`, `keySize` | Состояние AES, начальный вектор и ключ. keySize измеряется в байтах и допускает 16, 24 или 32; iv содержит 16 байтов. |
 | `data`, `numBlocks` | AES изменяет `data` на месте; `numBlocks` — число 16-байтовых блоков. |
 
-- [`archive\AesCbc_Init`](../../docs/core_catalog/bindings/archive.lm2#L6268)
+- [`archive.AesCbc_Init`](../../docs/core_catalog/bindings/archive.lm2#L6268)
 
   ivAes - 16-байтовый pointer на iv+keyMode+roundKeys последовательность: UInt32[AES_NUM_IVMRK_WORDS]
 
   **Форма вызова [`AesCbc_Init`](../../docs/core_catalog/bindings/archive.lm2#L6268):**
 
   ```lm2
-  archive\lzma_sdk\AesCbc_Init(input_ivAes input_iv)
+  archive.lzma_sdk\AesCbc_Init(input_ivAes input_iv)
   ```
 
   Источник: [Aes.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=ru#line-27) · [LMX adapter: archive.lm2:6261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6261) · [Aes.h:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=ru#line-28) · [LMX adapter: archive.lm2:6261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6261)
@@ -2064,12 +2064,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\AesCtr_Code`](../../docs/core_catalog/bindings/archive.lm2#L6240)
+- [`archive.AesCtr_Code`](../../docs/core_catalog/bindings/archive.lm2#L6240)
 
   **Форма вызова [`AesCtr_Code`](../../docs/core_catalog/bindings/archive.lm2#L6240):**
 
   ```lm2
-  archive\lzma_sdk\AesCtr_Code(input_ivAes input_data input_numBlocks)
+  archive.lzma_sdk\AesCtr_Code(input_ivAes input_data input_numBlocks)
   ```
 
   Источник: [Aes.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=ru#line-49) · [LMX adapter: archive.lm2:6190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6190)
@@ -2080,12 +2080,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\AesCtr_Code_HW`](../../docs/core_catalog/bindings/archive.lm2#L6248)
+- [`archive.AesCtr_Code_HW`](../../docs/core_catalog/bindings/archive.lm2#L6248)
 
   **Форма вызова [`AesCtr_Code_HW`](../../docs/core_catalog/bindings/archive.lm2#L6248):**
 
   ```lm2
-  archive\lzma_sdk\AesCtr_Code_HW(input_ivAes input_data input_numBlocks)
+  archive.lzma_sdk\AesCtr_Code_HW(input_ivAes input_data input_numBlocks)
   ```
 
   Источник: [Aes.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=ru#line-53) · [LMX adapter: archive.lm2:6190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6190)
@@ -2096,12 +2096,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\AesCtr_Code_HW_256`](../../docs/core_catalog/bindings/archive.lm2#L6256)
+- [`archive.AesCtr_Code_HW_256`](../../docs/core_catalog/bindings/archive.lm2#L6256)
 
   **Форма вызова [`AesCtr_Code_HW_256`](../../docs/core_catalog/bindings/archive.lm2#L6256):**
 
   ```lm2
-  archive\lzma_sdk\AesCtr_Code_HW_256(input_ivAes input_data input_numBlocks)
+  archive.lzma_sdk\AesCtr_Code_HW_256(input_ivAes input_data input_numBlocks)
   ```
 
   Источник: [Aes.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=ru#line-56) · [LMX adapter: archive.lm2:6190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6190)
@@ -2112,14 +2112,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\AesGenTables`](../../docs/core_catalog/bindings/archive.lm2#L6610)
+- [`archive.AesGenTables`](../../docs/core_catalog/bindings/archive.lm2#L6610)
 
   Вызовите AesGenTables один раз перед другими function AES.
 
   **Форма вызова [`AesGenTables`](../../docs/core_catalog/bindings/archive.lm2#L6610):**
 
   ```lm2
-  archive\lzma_sdk\AesGenTables()
+  archive.lzma_sdk\AesGenTables()
   ```
 
   <a id="worked-capi_fc7b57454c26dcce"></a>
@@ -2129,7 +2129,7 @@
 
   ```lm2
   if: hasItem
-      archive\lzma_sdk\AesGenTables()
+      archive.lzma_sdk\AesGenTables()
       calls += 1
   ```
 
@@ -2143,12 +2143,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Aes_SetKey_Dec`](../../docs/core_catalog/bindings/archive.lm2#L6282)
+- [`archive.Aes_SetKey_Dec`](../../docs/core_catalog/bindings/archive.lm2#L6282)
 
   **Форма вызова [`Aes_SetKey_Dec`](../../docs/core_catalog/bindings/archive.lm2#L6282):**
 
   ```lm2
-  archive\lzma_sdk\Aes_SetKey_Dec(input_aes input_key input_keySize)
+  archive.lzma_sdk\Aes_SetKey_Dec(input_aes input_key input_keySize)
   ```
 
   Источник: [Aes.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=ru#line-25) · [LMX adapter: archive.lm2:6273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6273)
@@ -2167,14 +2167,14 @@
 | `pledgedSrcSize`, `maxCompressionLevel`, `maxWindowSize`, `compressionLevel` | Ожидаемый размер входа, предел окна или уровень сжатия. Эти параметры задают работу контекста и расчёт требуемой памяти. |
 | `result`, `err`, `functionResult`, `code` | Результат, проверяемый на ошибку, или код для получения диагностического текста. |
 
-- [`archive\sizeofState`](../../docs/core_catalog/bindings/archive.lm2#L2640)
+- [`archive.sizeofState`](../../docs/core_catalog/bindings/archive.lm2#L2640)
 
   То же, что и LZ4_compress_fast(), использует для своего состояния внешне выделенное пространство memory. Используйте LZ4_sizeofState(), чтобы узнать, сколько memory необходимо выделить, и выделяйте ее на границах 8-byte (обычно используя `malloc()`). Затем предоставьте этот buffer как `void* state` для function сжатия.
 
   **Форма вызова [`LZ4_sizeofState`](../../docs/core_catalog/bindings/archive.lm2#L2640):**
 
   ```lm2
-  archive\lz4\sizeofState()
+  archive.lz4\sizeofState()
   ```
 
   **Реализация C:** [lz4.c:780](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-780)
@@ -2187,14 +2187,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\sizeofStateHC`](../../docs/core_catalog/bindings/archive.lm2#L2648)
+- [`archive.sizeofStateHC`](../../docs/core_catalog/bindings/archive.lm2#L2648)
 
   То же, что и LZ4_compress_HC(), но использование выделенного извне сегмента memory для `state`. `state` size обеспечивается LZ4_sizeofStateHC(). Сегмент memory должен быть выровнен по границам byte 8 (что обычный malloc() должен делать правильно).
 
   **Форма вызова [`LZ4_sizeofStateHC`](../../docs/core_catalog/bindings/archive.lm2#L2648):**
 
   ```lm2
-  archive\lz4\sizeofStateHC()
+  archive.lz4\sizeofStateHC()
   ```
 
   **Реализация C:** [lz4hc.c:1586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=ru#line-1586)
@@ -2207,14 +2207,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\versionNumber`](../../docs/core_catalog/bindings/archive.lm2#L2654)
+- [`archive.versionNumber`](../../docs/core_catalog/bindings/archive.lm2#L2654)
 
   < номер версии библиотеки; полезно проверить версию dll; требуется версия 1.3.0+
 
   **Форма вызова [`LZ4_versionNumber`](../../docs/core_catalog/bindings/archive.lm2#L2654):**
 
   ```lm2
-  archive\lz4\versionNumber()
+  archive.lz4\versionNumber()
   ```
 
   <details>
@@ -2235,14 +2235,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\versionString`](../../docs/core_catalog/bindings/archive.lm2#L2623)
+- [`archive.versionString`](../../docs/core_catalog/bindings/archive.lm2#L2623)
 
   < string версии библиотеки; полезно проверить версию dll; требуется версия 1.7.5+
 
   **Форма вызова [`LZ4_versionString`](../../docs/core_catalog/bindings/archive.lm2#L2623):**
 
   ```lm2
-  archive\lz4\versionString()
+  archive.lz4\versionString()
   ```
 
   **Реализация C:** [lz4.c:778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-778)
@@ -2255,12 +2255,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\XzFlags_GetCheckSize`](../../docs/core_catalog/bindings/archive.lm2#L4176)
+- [`archive.XzFlags_GetCheckSize`](../../docs/core_catalog/bindings/archive.lm2#L4176)
 
   **Форма вызова [`XzFlags_GetCheckSize`](../../docs/core_catalog/bindings/archive.lm2#L4176):**
 
   ```lm2
-  archive\lzma_sdk\XzFlags_GetCheckSize(input_f)
+  archive.lzma_sdk\XzFlags_GetCheckSize(input_f)
   ```
 
   Источник: [Xz.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-104) · [LMX adapter: archive.lm2:4171](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4171)
@@ -2271,7 +2271,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\CCtx_setPledgedSrcSize`](../../docs/core_catalog/bindings/archive.lm2#L14784)
+- [`archive.CCtx_setPledgedSrcSize`](../../docs/core_catalog/bindings/archive.lm2#L14784)
 
   Общий размер входных данных, подлежащих сжатию в один frame. Значение будет записано в заголовке frame, если только использование ZSTD_c_contentSizeFlag явно не запрещено. Это значение также будет контролироваться в конце frame и вызывать ошибку, если оно не будет соблюдено.
 
@@ -2285,7 +2285,7 @@
   **Форма вызова [`ZSTD_CCtx_setPledgedSrcSize`](../../docs/core_catalog/bindings/archive.lm2#L14784):**
 
   ```lm2
-  archive\zstd\CCtx_setPledgedSrcSize(input_cctx input_pledgedSrcSize)
+  archive.zstd\CCtx_setPledgedSrcSize(input_cctx input_pledgedSrcSize)
   ```
 
   **Реализация C:** [zstd.c:24813](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24813)
@@ -2298,7 +2298,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\CStreamInSize`](../../docs/core_catalog/bindings/archive.lm2#L15761)
+- [`archive.CStreamInSize`](../../docs/core_catalog/bindings/archive.lm2#L15761)
 
   Эти размеры buffer являются рекомендуемыми. Они не обязательны: ZSTD_compressStream*() с радостью принимает любой размер buffer как для ввода, так и для вывода. Соблюдение рекомендуемого размера лишь немного упрощает работу ZSTD_compressStream*(), уменьшая объем перетасовки и буферизации memory, что приводит к незначительной экономии производительности.
 
@@ -2325,7 +2325,7 @@
   **Форма вызова [`ZSTD_CStreamInSize`](../../docs/core_catalog/bindings/archive.lm2#L15761):**
 
   ```lm2
-  archive\zstd\CStreamInSize()
+  archive.zstd\CStreamInSize()
   ```
 
   <details>
@@ -2348,7 +2348,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\CStreamOutSize`](../../docs/core_catalog/bindings/archive.lm2#L15767)
+- [`archive.CStreamOutSize`](../../docs/core_catalog/bindings/archive.lm2#L15767)
 
   <рекомендуемый размер output buffer. Гарантия успешной очистки хотя бы одного полного сжатого блока.
 
@@ -2375,7 +2375,7 @@
   **Форма вызова [`ZSTD_CStreamOutSize`](../../docs/core_catalog/bindings/archive.lm2#L15767):**
 
   ```lm2
-  archive\zstd\CStreamOutSize()
+  archive.zstd\CStreamOutSize()
   ```
 
   **Реализация C:** [zstd.c:29546](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29546)
@@ -2388,7 +2388,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\DStreamInSize`](../../docs/core_catalog/bindings/archive.lm2#L15773)
+- [`archive.DStreamInSize`](../../docs/core_catalog/bindings/archive.lm2#L15773)
 
   <рекомендуемый размер input buffer
 
@@ -2415,7 +2415,7 @@
   **Форма вызова [`ZSTD_DStreamInSize`](../../docs/core_catalog/bindings/archive.lm2#L15773):**
 
   ```lm2
-  archive\zstd\DStreamInSize()
+  archive.zstd\DStreamInSize()
   ```
 
   <a id="worked-capi_4d8d9157edf28331"></a>
@@ -2424,7 +2424,7 @@
   Сравним результат `DStreamInSize` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :size_t archive\zstd\DStreamInSize()
+  measured :size_t archive.zstd\DStreamInSize()
   atLeast16 :int (measured >= 16)
   ```
 
@@ -2440,7 +2440,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\DStreamOutSize`](../../docs/core_catalog/bindings/archive.lm2#L15780)
+- [`archive.DStreamOutSize`](../../docs/core_catalog/bindings/archive.lm2#L15780)
 
   <рекомендуемый размер output buffer. Гарантия успешной очистки хотя бы одного полного блока при любых обстоятельствах.
 
@@ -2467,7 +2467,7 @@
   **Форма вызова [`ZSTD_DStreamOutSize`](../../docs/core_catalog/bindings/archive.lm2#L15780):**
 
   ```lm2
-  archive\zstd\DStreamOutSize()
+  archive.zstd\DStreamOutSize()
   ```
 
   **Реализация C:** [zstd.c:44892](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44892)
@@ -2480,14 +2480,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\estimateCCtxSize`](../../docs/core_catalog/bindings/archive.lm2#L13909)
+- [`archive.estimateCCtxSize`](../../docs/core_catalog/bindings/archive.lm2#L13909)
 
   ZSTD_estimate*() : эти function позволяют оценить использование memory будущим {D,C}Ctx до его создания. Это полезно в сочетании с ZSTD_initStatic(), что позволяет использовать статический buffer для состояния ZSTD_CCtx*.
 
   **Форма вызова [`ZSTD_estimateCCtxSize`](../../docs/core_catalog/bindings/archive.lm2#L13909):**
 
   ```lm2
-  archive\zstd\estimateCCtxSize(input_maxCompressionLevel)
+  archive.zstd\estimateCCtxSize(input_maxCompressionLevel)
   ```
 
   <details>
@@ -2517,14 +2517,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\estimateCStreamSize`](../../docs/core_catalog/bindings/archive.lm2#L13918)
+- [`archive.estimateCStreamSize`](../../docs/core_catalog/bindings/archive.lm2#L13918)
 
   ZSTD_estimateCStreamSize() предоставит достаточно большой бюджет memory для потокового сжатия с использованием любого уровня сжатия вплоть до указанного максимального. Он также будет считать размер src произвольным "large", что является наихудшим сценарием. Если известно, что srcSize всегда мал, ZSTD_estimateCStreamSize_usingCParams() может обеспечить более точную оценку.
 
   **Форма вызова [`ZSTD_estimateCStreamSize`](../../docs/core_catalog/bindings/archive.lm2#L13918):**
 
   ```lm2
-  archive\zstd\estimateCStreamSize(input_maxCompressionLevel)
+  archive.zstd\estimateCStreamSize(input_maxCompressionLevel)
   ```
 
   <details>
@@ -2556,12 +2556,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\estimateDCtxSize`](../../docs/core_catalog/bindings/archive.lm2#L15785)
+- [`archive.estimateDCtxSize`](../../docs/core_catalog/bindings/archive.lm2#L15785)
 
   **Форма вызова [`ZSTD_estimateDCtxSize`](../../docs/core_catalog/bindings/archive.lm2#L15785):**
 
   ```lm2
-  archive\zstd\estimateDCtxSize()
+  archive.zstd\estimateDCtxSize()
   ```
 
   **Реализация C:** [zstd.c:43353](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43353)
@@ -2574,12 +2574,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\estimateDStreamSize`](../../docs/core_catalog/bindings/archive.lm2#L16079)
+- [`archive.estimateDStreamSize`](../../docs/core_catalog/bindings/archive.lm2#L16079)
 
   **Форма вызова [`ZSTD_estimateDStreamSize`](../../docs/core_catalog/bindings/archive.lm2#L16079):**
 
   ```lm2
-  archive\zstd\estimateDStreamSize(input_maxWindowSize)
+  archive.zstd\estimateDStreamSize(input_maxWindowSize)
   ```
 
   **Реализация C:** [zstd.c:45200](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-45200)
@@ -2592,14 +2592,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\getErrorCode`](../../docs/core_catalog/bindings/archive.lm2#L16070)
+- [`archive.getErrorCode`](../../docs/core_catalog/bindings/archive.lm2#L16070)
 
   преобразовать результат в error code, который можно сравнить со списком перечисления ошибок
 
   **Форма вызова [`ZSTD_getErrorCode`](../../docs/core_catalog/bindings/archive.lm2#L16070):**
 
   ```lm2
-  archive\zstd\getErrorCode(input_functionResult)
+  archive.zstd\getErrorCode(input_functionResult)
   ```
 
   **Реализация C:** [zstd.c:16061](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-16061)
@@ -2612,14 +2612,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\getErrorName`](../../docs/core_catalog/bindings/archive.lm2#L16098)
+- [`archive.getErrorName`](../../docs/core_catalog/bindings/archive.lm2#L16098)
 
   < предоставляет читаемую string из результата function
 
   **Форма вызова [`ZSTD_getErrorName`](../../docs/core_catalog/bindings/archive.lm2#L16098):**
 
   ```lm2
-  archive\zstd\getErrorName(input_result)
+  archive.zstd\getErrorName(input_result)
   ```
 
   **Реализация C:** [zstd.c:16057](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-16057)
@@ -2632,14 +2632,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\getErrorString`](../../docs/core_catalog/bindings/archive.lm2#L13805)
+- [`archive.getErrorString`](../../docs/core_catalog/bindings/archive.lm2#L13805)
 
   < То же, что ZSTD_getErrorName, но с использованием argument перечисления `ZSTD_ErrorCode`.
 
   **Форма вызова [`ZSTD_getErrorString`](../../docs/core_catalog/bindings/archive.lm2#L13805):**
 
   ```lm2
-  archive\zstd\getErrorString(input_code)
+  archive.zstd\getErrorString(input_code)
   ```
 
   **Реализация C:** [zstd.c:16065](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-16065)
@@ -2652,7 +2652,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\initCStream_srcSize`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_e78c155bac5860e5)
+- [`archive.initCStream_srcSize`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_e78c155bac5860e5)
 
   **Форма вызова `ZSTD_initCStream_srcSize`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -2666,7 +2666,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\isError`](../../docs/core_catalog/bindings/archive.lm2#L16109)
+- [`archive.isError`](../../docs/core_catalog/bindings/archive.lm2#L16109)
 
   Большинство function ZSTD_*, возвращающих значение size_t, можно проверить на наличие ошибок с помощью ZSTD_isError().
 
@@ -2695,7 +2695,7 @@
   **Форма вызова [`ZSTD_isError`](../../docs/core_catalog/bindings/archive.lm2#L16109):**
 
   ```lm2
-  archive\zstd\isError(input_result)
+  archive.zstd\isError(input_result)
   ```
 
   **Реализация C:** [zstd.c:16053](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-16053)
@@ -2708,14 +2708,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\sizeof_CCtx`](../../docs/core_catalog/bindings/archive.lm2#L15952)
+- [`archive.sizeof_CCtx`](../../docs/core_catalog/bindings/archive.lm2#L15952)
 
   ZSTD_sizeof_*() : требуется версия 1.4.0+. Эти function определяют использование memory _current_ для выбранного object. Обратите внимание, что использование объектной memory может меняться (увеличиваться или уменьшаться) с течением времени.
 
   **Форма вызова [`ZSTD_sizeof_CCtx`](../../docs/core_catalog/bindings/archive.lm2#L15952):**
 
   ```lm2
-  archive\zstd\sizeof_CCtx(input_cctx)
+  archive.zstd\sizeof_CCtx(input_cctx)
   ```
 
   **Реализация C:** [zstd.c:23781](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-23781)
@@ -2728,12 +2728,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\sizeof_CStream`](../../docs/core_catalog/bindings/archive.lm2#L15999)
+- [`archive.sizeof_CStream`](../../docs/core_catalog/bindings/archive.lm2#L15999)
 
   **Форма вызова [`ZSTD_sizeof_CStream`](../../docs/core_catalog/bindings/archive.lm2#L15999):**
 
   ```lm2
-  archive\zstd\sizeof_CStream(input_zcs)
+  archive.zstd\sizeof_CStream(input_zcs)
   ```
 
   **Реализация C:** [zstd.c:23791](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-23791)
@@ -2746,12 +2746,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\sizeof_DCtx`](../../docs/core_catalog/bindings/archive.lm2#L16009)
+- [`archive.sizeof_DCtx`](../../docs/core_catalog/bindings/archive.lm2#L16009)
 
   **Форма вызова [`ZSTD_sizeof_DCtx`](../../docs/core_catalog/bindings/archive.lm2#L16009):**
 
   ```lm2
-  archive\zstd\sizeof_DCtx(input_dctx)
+  archive.zstd\sizeof_DCtx(input_dctx)
   ```
 
   **Реализация C:** [zstd.c:43345](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43345)
@@ -2764,12 +2764,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\sizeof_DStream`](../../docs/core_catalog/bindings/archive.lm2#L16041)
+- [`archive.sizeof_DStream`](../../docs/core_catalog/bindings/archive.lm2#L16041)
 
   **Форма вызова [`ZSTD_sizeof_DStream`](../../docs/core_catalog/bindings/archive.lm2#L16041):**
 
   ```lm2
-  archive\zstd\sizeof_DStream(input_zds)
+  archive.zstd\sizeof_DStream(input_zds)
   ```
 
   **Реализация C:** [zstd.c:45172](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-45172)
@@ -2782,14 +2782,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\zstd\versionNumber`](../../docs/core_catalog/bindings/archive.lm2#L15794)
+- [`archive.zstd\versionNumber`](../../docs/core_catalog/bindings/archive.lm2#L15794)
 
   Возвращает версию библиотеки времени выполнения, значение (MAJOR*100*100 + MINOR*100 + RELEASE).
 
   **Пример LMX:**
 
   ```lm2
-  archive\zstd\versionNumber()
+  archive.zstd\versionNumber()
   ```
 
   Ожидаемый результат — `10600`.
@@ -2797,7 +2797,7 @@
   **Форма вызова [`ZSTD_versionNumber`](../../docs/core_catalog/bindings/archive.lm2#L15794):**
 
   ```lm2
-  archive\zstd\versionNumber()
+  archive.zstd\versionNumber()
   ```
 
   **Реализация C:** [zstd.c:16041](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-16041)
@@ -2810,14 +2810,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\zstd\versionString`](../../docs/core_catalog/bindings/archive.lm2#L15675)
+- [`archive.zstd\versionString`](../../docs/core_catalog/bindings/archive.lm2#L15675)
 
   Вернуть версию библиотеки времени выполнения, например "1.4.5". Требуется версия 1.3.0+.
 
   **Форма вызова [`ZSTD_versionString`](../../docs/core_catalog/bindings/archive.lm2#L15675):**
 
   ```lm2
-  archive\zstd\versionString()
+  archive.zstd\versionString()
   ```
 
   **Реализация C:** [zstd.c:16043](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-16043)
@@ -2830,12 +2830,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\zError`](../../docs/core_catalog/bindings/archive.lm2#L8294)
+- [`archive.zError`](../../docs/core_catalog/bindings/archive.lm2#L8294)
 
   **Форма вызова [`zError`](../../docs/core_catalog/bindings/archive.lm2#L8294):**
 
   ```lm2
-  archive\miniz\zError(input_err)
+  archive.miniz\zError(input_err)
   ```
 
   **Реализация в заголовке:** [miniz.h:591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-591) · [LMX adapter: archive.lm2:8283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8283)
@@ -2848,14 +2848,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_error`](../../docs/core_catalog/bindings/archive.lm2#L8289)
+- [`archive.mz_error`](../../docs/core_catalog/bindings/archive.lm2#L8289)
 
   Возвращает строковое описание указанного error code или NULL, если error code недействителен.
 
   **Форма вызова [`mz_error`](../../docs/core_catalog/bindings/archive.lm2#L8289):**
 
   ```lm2
-  archive\miniz\mz_error(input_err)
+  archive.miniz\mz_error(input_err)
   ```
 
   **Реализация C:** [miniz.c:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=ru#line-599)
@@ -2868,14 +2868,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_version`](../../docs/core_catalog/bindings/archive.lm2#L9936)
+- [`archive.mz_version`](../../docs/core_catalog/bindings/archive.lm2#L9936)
 
   Возвращает string версии miniz.c.
 
   **Форма вызова [`mz_version`](../../docs/core_catalog/bindings/archive.lm2#L9936):**
 
   ```lm2
-  archive\miniz\mz_version()
+  archive.miniz\mz_version()
   ```
 
   **Реализация C:** [miniz.c:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=ru#line-182)
@@ -2888,14 +2888,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\zlibVersion`](../../docs/core_catalog/bindings/archive.lm2#L12955)
+- [`archive.zlibVersion`](../../docs/core_catalog/bindings/archive.lm2#L12955)
 
   основные function
 
   **Форма вызова [`zlibVersion`](../../docs/core_catalog/bindings/archive.lm2#L12955):**
 
   ```lm2
-  archive\zlib\zlibVersion()
+  archive.zlib\zlibVersion()
   ```
 
   **Реализация C:** [zutil.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzutil.c&lang=ru#line-27)
@@ -2908,14 +2908,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\zlib\zError`](../../docs/core_catalog/bindings/archive.lm2#L12045)
+- [`archive.zlib\zError`](../../docs/core_catalog/bindings/archive.lm2#L12045)
 
   недокументированные function (не являются частью zlib API)
 
   **Форма вызова [`zError`](../../docs/core_catalog/bindings/archive.lm2#L12045):**
 
   ```lm2
-  archive\zlib\zError(input_arg1)
+  archive.zlib\zError(input_arg1)
   ```
 
   <details>
@@ -2944,7 +2944,7 @@
 HasZstd16:
     return: int
     run:
-        version :uint archive\zstd\versionNumber()
+        version :uint archive.zstd\versionNumber()
         return: version >= 10600
 ```
 
@@ -2966,14 +2966,14 @@ HasZstd16:
 | `file`, `size`, `buf`, `filename`, `offset`, `origin`, `fd`, `len` | Файловый поток, байтовый буфер и его длина; offset/origin выбирают позицию, filename или fd — источник. |
 | `lenLimit`, `curMatch`, `pos`, `son`, `distances`, `maxLen`, `numItems`, `subValue` | Состояние поиска повторов: предел длины, текущая позиция и кандидат совпадения; distances принимает найденные длины и расстояния. |
 
-- [`archive\Delta_Init`](../../docs/core_catalog/bindings/archive.lm2#L6711)
+- [`archive.Delta_Init`](../../docs/core_catalog/bindings/archive.lm2#L6711)
 
   Delta.h — Дельта-конвертер 2023-03-03 : Игорь Павлов: Общественное достояние
 
   **Форма вызова [`Delta_Init`](../../docs/core_catalog/bindings/archive.lm2#L6711):**
 
   ```lm2
-  archive\lzma_sdk\Delta_Init(input_state)
+  archive.lzma_sdk\Delta_Init(input_state)
   ```
 
   <details>
@@ -2993,12 +2993,12 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\GetMatchesSpec1`](../../docs/core_catalog/bindings/archive.lm2#L4703)
+- [`archive.GetMatchesSpec1`](../../docs/core_catalog/bindings/archive.lm2#L4703)
 
   **Форма вызова [`GetMatchesSpec1`](../../docs/core_catalog/bindings/archive.lm2#L4703):**
 
   ```lm2
-  archive\lzma_sdk\GetMatchesSpec1(input_lenLimit input_curMatch input_pos input_buffer input_son input__cyclicBufferPos input__cyclicBufferSize input__cutValue input_distances input_maxLen)
+  archive.lzma_sdk\GetMatchesSpec1(input_lenLimit input_curMatch input_pos input_buffer input_son input__cyclicBufferPos input__cyclicBufferSize input__cutValue input_distances input_maxLen)
   ```
 
   Источник: [LzFind.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=ru#line-117) · [LMX adapter: archive.lm2:4682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4682)
@@ -3009,14 +3009,14 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\HandlePtr_Close`](../../docs/core_catalog/bindings/archive.lm2#L7400)
+- [`archive.HandlePtr_Close`](../../docs/core_catalog/bindings/archive.lm2#L7400)
 
   #pragma message(" ==== _GNU_SOURCE set") нам нужен _GNU_SOURCE для cpu_set_t, если мы компилируем для MUSL
 
   **Форма вызова [`HandlePtr_Close`](../../docs/core_catalog/bindings/archive.lm2#L7400):**
 
   ```lm2
-  archive\lzma_sdk\HandlePtr_Close(input_h)
+  archive.lzma_sdk\HandlePtr_Close(input_h)
   ```
 
   Источник: [Threads.h:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-21) · [LMX adapter: archive.lm2:7394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7394) · [Threads.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=ru#line-41) · [LMX adapter: archive.lm2:7394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7394)
@@ -3027,14 +3027,14 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\HeapSort`](../../docs/core_catalog/bindings/archive.lm2#L6312)
+- [`archive.HeapSort`](../../docs/core_catalog/bindings/archive.lm2#L6312)
 
   Sort.h — function сортировки: Игорь Павлов: Public Domain
 
   **Форма вызова [`HeapSort`](../../docs/core_catalog/bindings/archive.lm2#L6312):**
 
   ```lm2
-  archive\lzma_sdk\HeapSort(input_p input_size)
+  archive.lzma_sdk\HeapSort(input_p input_size)
   ```
 
   Источник: [Sort.h:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSort.h&lang=ru#line-1) · [LMX adapter: archive.lm2:6304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6304) · [Sort.h:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSort.h&lang=ru#line-11) · [LMX adapter: archive.lm2:6304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6304)
@@ -3045,14 +3045,14 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\initStream`](../../docs/core_catalog/bindings/archive.lm2#L2444)
+- [`archive.initStream`](../../docs/core_catalog/bindings/archive.lm2#L2444)
 
   v1.9.0+ structure LZ4_stream_t должна быть инициализирована хотя бы один раз. Это делается автоматически при вызове LZ4_createStream(), но не тогда, когда structure просто объявлена в stack (например).
 
   **Форма вызова [`LZ4_initStream`](../../docs/core_catalog/bindings/archive.lm2#L2444):**
 
   ```lm2
-  archive\lz4\initStream(input_stateBuffer input_size)
+  archive.lz4\initStream(input_stateBuffer input_size)
   ```
 
   <details>
@@ -3078,14 +3078,14 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\initStreamHC`](../../docs/core_catalog/bindings/archive.lm2#L2431)
+- [`archive.initStreamHC`](../../docs/core_catalog/bindings/archive.lm2#L2431)
 
   v1.9.0+ Требуется перед первым использованием статически выделенного LZ4_streamHC_t. До версии 1.9.0: вместо этого используйте LZ4_resetStreamHC().
 
   **Форма вызова [`LZ4_initStreamHC`](../../docs/core_catalog/bindings/archive.lm2#L2431):**
 
   ```lm2
-  archive\lz4\initStreamHC(input_buffer input_size)
+  archive.lz4\initStreamHC(input_buffer input_size)
   ```
 
   **Реализация C:** [lz4hc.c:1675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=ru#line-1675)
@@ -3098,7 +3098,7 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\resetStream`](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_4a91aca907d594e4)
+- [`archive.resetStream`](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_4a91aca907d594e4)
 
   устаревший (v1.11.0) LZ4_resetStream(s) заменяется на LZ4_initStream(s, sizeof(*s)) : поведение такое же, @s может содержать мусор. Чтобы запустить новый stream в уже инициализированном состоянии, LZ4_resetStream_fast(s) работает быстрее.
 
@@ -3121,7 +3121,7 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\resetStreamHC`](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_61605422b5ff3e24)
+- [`archive.resetStreamHC`](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_61605422b5ff3e24)
 
   устаревший (v1.11.0) LZ4_resetStreamHC(s, уровень) заменяется на: LZ4_initStreamHC(s, sizeof(*s)); LZ4_resetStreamHC_fast(s, уровень); То же поведение: @s может содержать мусор и инициализируется как состояние sizeof(LZ4_streamHC_t) byte. Чтобы запустить новый stream в уже инициализированном состоянии, можно использовать только LZ4_resetStreamHC_fast(s, level).
 
@@ -3144,14 +3144,14 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\resetStreamHC_fast`](../../docs/core_catalog/bindings/archive.lm2#L2060)
+- [`archive.resetStreamHC_fast`](../../docs/core_catalog/bindings/archive.lm2#L2060)
 
   Эти function сжимают данные последовательными блоками любого размера, используя предыдущие блоки в качестве словаря, чтобы улучшить степень сжатия. Одним из ключевых предположений является то, что предыдущие блоки (вплоть до 64 KB) ) остаются доступными для чтения при сжатии следующих блоков. Существует исключение для ring buffer, которые могут быть меньше, чем 64 KB. . Сценарий ring buffer автоматически обнаруживается и обрабатывается в LZ4_compress_HC_continue().
 
   **Форма вызова [`LZ4_resetStreamHC_fast`](../../docs/core_catalog/bindings/archive.lm2#L2060):**
 
   ```lm2
-  archive\lz4\resetStreamHC_fast(input_streamHCPtr input_compressionLevel)
+  archive.lz4\resetStreamHC_fast(input_streamHCPtr input_compressionLevel)
   ```
 
   <details>
@@ -3193,14 +3193,14 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\resetStream_fast`](../../docs/core_catalog/bindings/archive.lm2#L2820)
+- [`archive.resetStream_fast`](../../docs/core_catalog/bindings/archive.lm2#L2820)
 
   v1.9.0+ Используйте это, чтобы подготовить LZ4_stream_t для новой цепочки зависимых блоков (например, LZ4_compress_fast_continue()).
 
   **Форма вызова [`LZ4_resetStream_fast`](../../docs/core_catalog/bindings/archive.lm2#L2820):**
 
   ```lm2
-  archive\lz4\resetStream_fast(input_streamPtr)
+  archive.lz4\resetStream_fast(input_streamPtr)
   ```
 
   <details>
@@ -3231,12 +3231,12 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\LoadSecurityDlls`](../../docs/core_catalog/bindings/archive.lm2#L6640)
+- [`archive.LoadSecurityDlls`](../../docs/core_catalog/bindings/archive.lm2#L6640)
 
   **Форма вызова [`LoadSecurityDlls`](../../docs/core_catalog/bindings/archive.lm2#L6640):**
 
   ```lm2
-  archive\lzma_sdk\LoadSecurityDlls()
+  archive.lzma_sdk\LoadSecurityDlls()
   ```
 
   Источник: [DllSecur.h:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDllSecur.h&lang=ru#line-14) · [LMX adapter: archive.lm2:6636](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6636)
@@ -3247,12 +3247,12 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\LzFindPrepare`](../../docs/core_catalog/bindings/archive.lm2#L6645)
+- [`archive.LzFindPrepare`](../../docs/core_catalog/bindings/archive.lm2#L6645)
 
   **Форма вызова [`LzFindPrepare`](../../docs/core_catalog/bindings/archive.lm2#L6645):**
 
   ```lm2
-  archive\lzma_sdk\LzFindPrepare()
+  archive.lzma_sdk\LzFindPrepare()
   ```
 
   Источник: [LzFind.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=ru#line-156) · [LMX adapter: archive.lm2:6636](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6636)
@@ -3263,14 +3263,14 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\MatchFinderMt_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7023)
+- [`archive.MatchFinderMt_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7023)
 
   только для части горы
 
   **Форма вызова [`MatchFinderMt_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7023):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinderMt_Construct(input_p)
+  archive.lzma_sdk\MatchFinderMt_Construct(input_p)
   ```
 
   Источник: [LzFindMt.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFindMt.h&lang=ru#line-100) · [LMX adapter: archive.lm2:7018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7018) · [LzFindMt.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFindMt.h&lang=ru#line-101) · [LMX adapter: archive.lm2:7018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7018)
@@ -3281,12 +3281,12 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\MatchFinderMt_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L5426)
+- [`archive.MatchFinderMt_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L5426)
 
   **Форма вызова [`MatchFinderMt_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L5426):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinderMt_Destruct(input_p input_alloc)
+  archive.lzma_sdk\MatchFinderMt_Destruct(input_p input_alloc)
   ```
 
   Источник: [LzFindMt.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFindMt.h&lang=ru#line-102) · [LMX adapter: archive.lm2:5420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5420)
@@ -3297,14 +3297,14 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\MatchFinderMt_InitMt`](../../docs/core_catalog/bindings/archive.lm2#L7014)
+- [`archive.MatchFinderMt_InitMt`](../../docs/core_catalog/bindings/archive.lm2#L7014)
 
   вызовите MatchFinderMt_InitMt() перед IMatchFinder::Init()
 
   **Форма вызова [`MatchFinderMt_InitMt`](../../docs/core_catalog/bindings/archive.lm2#L7014):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinderMt_InitMt(input_p)
+  archive.lzma_sdk\MatchFinderMt_InitMt(input_p)
   ```
 
   Источник: [LzFindMt.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFindMt.h&lang=ru#line-108) · [LMX adapter: archive.lm2:7008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7008) · [LzFindMt.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFindMt.h&lang=ru#line-109) · [LMX adapter: archive.lm2:7008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7008)
@@ -3315,12 +3315,12 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\MatchFinderMt_ReleaseStream`](../../docs/core_catalog/bindings/archive.lm2#L7028)
+- [`archive.MatchFinderMt_ReleaseStream`](../../docs/core_catalog/bindings/archive.lm2#L7028)
 
   **Форма вызова [`MatchFinderMt_ReleaseStream`](../../docs/core_catalog/bindings/archive.lm2#L7028):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinderMt_ReleaseStream(input_p)
+  archive.lzma_sdk\MatchFinderMt_ReleaseStream(input_p)
   ```
 
   Источник: [LzFindMt.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFindMt.h&lang=ru#line-110) · [LMX adapter: archive.lm2:7018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7018)
@@ -3331,12 +3331,12 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\MatchFinder_Construct`](../../docs/core_catalog/bindings/archive.lm2#L6977)
+- [`archive.MatchFinder_Construct`](../../docs/core_catalog/bindings/archive.lm2#L6977)
 
   **Форма вызова [`MatchFinder_Construct`](../../docs/core_catalog/bindings/archive.lm2#L6977):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinder_Construct(input_p)
+  archive.lzma_sdk\MatchFinder_Construct(input_p)
   ```
 
   Источник: [LzFind.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=ru#line-72) · [LMX adapter: archive.lm2:6973](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6973)
@@ -3347,14 +3347,14 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\MatchFinder_Init`](../../docs/core_catalog/bindings/archive.lm2#L6694)
+- [`archive.MatchFinder_Init`](../../docs/core_catalog/bindings/archive.lm2#L6694)
 
   void MatchFinder_Init(CMatchFinder *p);
 
   **Форма вызова [`MatchFinder_Init`](../../docs/core_catalog/bindings/archive.lm2#L6694):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinder_Init(input_p)
+  archive.lzma_sdk\MatchFinder_Init(input_p)
   ```
 
   Источник: [LzFind.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=ru#line-147) · [LMX adapter: archive.lm2:6689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6689) · [LzFind.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=ru#line-148) · [LMX adapter: archive.lm2:6689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6689)
@@ -3365,12 +3365,12 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\MatchFinder_Init_4`](../../docs/core_catalog/bindings/archive.lm2#L6982)
+- [`archive.MatchFinder_Init_4`](../../docs/core_catalog/bindings/archive.lm2#L6982)
 
   **Форма вызова [`MatchFinder_Init_4`](../../docs/core_catalog/bindings/archive.lm2#L6982):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinder_Init_4(input_p)
+  archive.lzma_sdk\MatchFinder_Init_4(input_p)
   ```
 
   Источник: [LzFind.h:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=ru#line-146) · [LMX adapter: archive.lm2:6973](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6973)
@@ -3381,14 +3381,14 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\MatchFinder_NeedMove`](../../docs/core_catalog/bindings/archive.lm2#L6969)
+- [`archive.MatchFinder_NeedMove`](../../docs/core_catalog/bindings/archive.lm2#L6969)
 
   #define Inline_MatchFinder_IsFinishedOK(p) \ ((p)->streamEndWasReached \ && (p)->streamPos == (p)->pos \ && (!(p)->directInput || (p)->directInputRem == 0))
 
   **Форма вызова [`MatchFinder_NeedMove`](../../docs/core_catalog/bindings/archive.lm2#L6969):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinder_NeedMove(input_p)
+  archive.lzma_sdk\MatchFinder_NeedMove(input_p)
   ```
 
   Источник: [LzFind.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=ru#line-60) · [LMX adapter: archive.lm2:6962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6962) · [LzFind.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=ru#line-67) · [LMX adapter: archive.lm2:6962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6962)
@@ -3399,12 +3399,12 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\MatchFinder_Normalize3`](../../docs/core_catalog/bindings/archive.lm2#L4742)
+- [`archive.MatchFinder_Normalize3`](../../docs/core_catalog/bindings/archive.lm2#L4742)
 
   **Форма вызова [`MatchFinder_Normalize3`](../../docs/core_catalog/bindings/archive.lm2#L4742):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinder_Normalize3(input_subValue input_items input_numItems)
+  archive.lzma_sdk\MatchFinder_Normalize3(input_subValue input_items input_numItems)
   ```
 
   Источник: [LzFind.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=ru#line-103) · [LMX adapter: archive.lm2:4734](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4734)
@@ -3415,12 +3415,12 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\MatchFinder_ReadIfRequired`](../../docs/core_catalog/bindings/archive.lm2#L7003)
+- [`archive.MatchFinder_ReadIfRequired`](../../docs/core_catalog/bindings/archive.lm2#L7003)
 
   **Форма вызова [`MatchFinder_ReadIfRequired`](../../docs/core_catalog/bindings/archive.lm2#L7003):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinder_ReadIfRequired(input_p)
+  archive.lzma_sdk\MatchFinder_ReadIfRequired(input_p)
   ```
 
   Источник: [LzFind.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=ru#line-70) · [LMX adapter: archive.lm2:6973](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6973)
@@ -3431,14 +3431,14 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\My_SetDefaultDllDirectories`](../../docs/core_catalog/bindings/archive.lm2#L6616)
+- [`archive.My_SetDefaultDllDirectories`](../../docs/core_catalog/bindings/archive.lm2#L6616)
 
   DllSecur.h -- DLL загрузка для безопасности 2023-03-03 : Игорь Павлов : Public Domain
 
   **Форма вызова [`My_SetDefaultDllDirectories`](../../docs/core_catalog/bindings/archive.lm2#L6616):**
 
   ```lm2
-  archive\lzma_sdk\My_SetDefaultDllDirectories()
+  archive.lzma_sdk\My_SetDefaultDllDirectories()
   ```
 
   Источник: [DllSecur.h:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDllSecur.h&lang=ru#line-1) · [LMX adapter: archive.lm2:6604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6604) · [DllSecur.h:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDllSecur.h&lang=ru#line-13) · [LMX adapter: archive.lm2:6604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6604)
@@ -3449,12 +3449,12 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Ppmd7_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7155)
+- [`archive.Ppmd7_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7155)
 
   **Форма вызова [`Ppmd7_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7155):**
 
   ```lm2
-  archive\lzma_sdk\Ppmd7_Construct(input_p)
+  archive.lzma_sdk\Ppmd7_Construct(input_p)
   ```
 
   **Реализация C:** [Ppmd7.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.c&lang=ru#line-52)
@@ -3467,12 +3467,12 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Ppmd7_Init`](../../docs/core_catalog/bindings/archive.lm2#L5633)
+- [`archive.Ppmd7_Init`](../../docs/core_catalog/bindings/archive.lm2#L5633)
 
   **Форма вызова [`Ppmd7_Init`](../../docs/core_catalog/bindings/archive.lm2#L5633):**
 
   ```lm2
-  archive\lzma_sdk\Ppmd7_Init(input_p input_maxOrder)
+  archive.lzma_sdk\Ppmd7_Init(input_p input_maxOrder)
   ```
 
   **Реализация C:** [Ppmd7.c:431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.c&lang=ru#line-431)
@@ -3485,12 +3485,12 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Ppmd7_MakeEscFreq`](../../docs/core_catalog/bindings/archive.lm2#L5648)
+- [`archive.Ppmd7_MakeEscFreq`](../../docs/core_catalog/bindings/archive.lm2#L5648)
 
   **Форма вызова [`Ppmd7_MakeEscFreq`](../../docs/core_catalog/bindings/archive.lm2#L5648):**
 
   ```lm2
-  archive\lzma_sdk\Ppmd7_MakeEscFreq(input_p input_numMasked input_scale)
+  archive.lzma_sdk\Ppmd7_MakeEscFreq(input_p input_numMasked input_scale)
   ```
 
   **Реализация C:** [Ppmd7.c:930](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.c&lang=ru#line-930)
@@ -3503,12 +3503,12 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Ppmd7_Update1`](../../docs/core_catalog/bindings/archive.lm2#L7160)
+- [`archive.Ppmd7_Update1`](../../docs/core_catalog/bindings/archive.lm2#L7160)
 
   **Форма вызова [`Ppmd7_Update1`](../../docs/core_catalog/bindings/archive.lm2#L7160):**
 
   ```lm2
-  archive\lzma_sdk\Ppmd7_Update1(input_p)
+  archive.lzma_sdk\Ppmd7_Update1(input_p)
   ```
 
   **Реализация C:** [Ppmd7.c:970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.c&lang=ru#line-970)
@@ -3521,12 +3521,12 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Ppmd7_Update1_0`](../../docs/core_catalog/bindings/archive.lm2#L7165)
+- [`archive.Ppmd7_Update1_0`](../../docs/core_catalog/bindings/archive.lm2#L7165)
 
   **Форма вызова [`Ppmd7_Update1_0`](../../docs/core_catalog/bindings/archive.lm2#L7165):**
 
   ```lm2
-  archive\lzma_sdk\Ppmd7_Update1_0(input_p)
+  archive.lzma_sdk\Ppmd7_Update1_0(input_p)
   ```
 
   **Реализация C:** [Ppmd7.c:988](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.c&lang=ru#line-988)
@@ -3539,14 +3539,14 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Ppmd7_Update2`](../../docs/core_catalog/bindings/archive.lm2#L7172)
+- [`archive.Ppmd7_Update2`](../../docs/core_catalog/bindings/archive.lm2#L7172)
 
   void Ppmd7_UpdateBin(CPpmd7 *p) { unsigned freq = p->FoundState->Freq; p->FoundState->Freq = (Byte)(freq + (freq < 128)); p->PrevSuccess = 1; p->RunLength++; Ppmd7_NextContext(p); }
 
   **Форма вызова [`Ppmd7_Update2`](../../docs/core_catalog/bindings/archive.lm2#L7172):**
 
   ```lm2
-  archive\lzma_sdk\Ppmd7_Update2(input_p)
+  archive.lzma_sdk\Ppmd7_Update2(input_p)
   ```
 
   **Реализация C:** [Ppmd7.c:1016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.c&lang=ru#line-1016)
@@ -3559,12 +3559,12 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\XzCheck_Final`](../../docs/core_catalog/bindings/archive.lm2#L5984)
+- [`archive.XzCheck_Final`](../../docs/core_catalog/bindings/archive.lm2#L5984)
 
   **Форма вызова [`XzCheck_Final`](../../docs/core_catalog/bindings/archive.lm2#L5984):**
 
   ```lm2
-  archive\lzma_sdk\XzCheck_Final(input_p input_digest)
+  archive.lzma_sdk\XzCheck_Final(input_p input_digest)
   ```
 
   Источник: [Xz.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-97) · [LMX adapter: archive.lm2:5976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5976) · [Xz.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-93) · [LMX adapter: archive.lm2:5976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5976)
@@ -3575,12 +3575,12 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\XzCheck_Init`](../../docs/core_catalog/bindings/archive.lm2#L5996)
+- [`archive.XzCheck_Init`](../../docs/core_catalog/bindings/archive.lm2#L5996)
 
   **Форма вызова [`XzCheck_Init`](../../docs/core_catalog/bindings/archive.lm2#L5996):**
 
   ```lm2
-  archive\lzma_sdk\XzCheck_Init(input_p input_mode)
+  archive.lzma_sdk\XzCheck_Init(input_p input_mode)
   ```
 
   Источник: [Xz.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-95) · [LMX adapter: archive.lm2:5989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5989) · [Xz.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-93) · [LMX adapter: archive.lm2:5989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5989)
@@ -3591,12 +3591,12 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\XzCheck_Update`](../../docs/core_catalog/bindings/archive.lm2#L5971)
+- [`archive.XzCheck_Update`](../../docs/core_catalog/bindings/archive.lm2#L5971)
 
   **Форма вызова [`XzCheck_Update`](../../docs/core_catalog/bindings/archive.lm2#L5971):**
 
   ```lm2
-  archive\lzma_sdk\XzCheck_Update(input_p input_data input_size)
+  archive.lzma_sdk\XzCheck_Update(input_p input_data input_size)
   ```
 
   Источник: [Xz.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-96) · [LMX adapter: archive.lm2:5962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5962) · [Xz.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-93) · [LMX adapter: archive.lm2:5962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5962)
@@ -3607,12 +3607,12 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\XzStatInfo_Clear`](../../docs/core_catalog/bindings/archive.lm2#L7349)
+- [`archive.XzStatInfo_Clear`](../../docs/core_catalog/bindings/archive.lm2#L7349)
 
   **Форма вызова [`XzStatInfo_Clear`](../../docs/core_catalog/bindings/archive.lm2#L7349):**
 
   ```lm2
-  archive\lzma_sdk\XzStatInfo_Clear(input_p)
+  archive.lzma_sdk\XzStatInfo_Clear(input_p)
   ```
 
   Источник: [Xz.h:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-502) · [LMX adapter: archive.lm2:7344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7344) · [Xz.h:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-500) · [LMX adapter: archive.lm2:7344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7344)
@@ -3623,12 +3623,12 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Xz_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7358)
+- [`archive.Xz_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7358)
 
   **Форма вызова [`Xz_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7358):**
 
   ```lm2
-  archive\lzma_sdk\Xz_Construct(input_p)
+  archive.lzma_sdk\Xz_Construct(input_p)
   ```
 
   Источник: [Xz.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-125) · [LMX adapter: archive.lm2:7354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7354) · [Xz.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-122) · [LMX adapter: archive.lm2:7354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7354)
@@ -3639,12 +3639,12 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Xz_ParseHeader`](../../docs/core_catalog/bindings/archive.lm2#L6020)
+- [`archive.Xz_ParseHeader`](../../docs/core_catalog/bindings/archive.lm2#L6020)
 
   **Форма вызова [`Xz_ParseHeader`](../../docs/core_catalog/bindings/archive.lm2#L6020):**
 
   ```lm2
-  archive\lzma_sdk\Xz_ParseHeader(input_p input_buf)
+  archive.lzma_sdk\Xz_ParseHeader(input_p input_buf)
   ```
 
   Источник: [Xz.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-106) · [LMX adapter: archive.lm2:6013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6013)
@@ -3655,12 +3655,12 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Xz_ReadHeader`](../../docs/core_catalog/bindings/archive.lm2#L6008)
+- [`archive.Xz_ReadHeader`](../../docs/core_catalog/bindings/archive.lm2#L6008)
 
   **Форма вызова [`Xz_ReadHeader`](../../docs/core_catalog/bindings/archive.lm2#L6008):**
 
   ```lm2
-  archive\lzma_sdk\Xz_ReadHeader(input_p input_inStream)
+  archive.lzma_sdk\Xz_ReadHeader(input_p input_inStream)
   ```
 
   Источник: [Xz.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-107) · [LMX adapter: archive.lm2:6001](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6001)
@@ -3671,14 +3671,14 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Xz_ReadVarInt`](../../docs/core_catalog/bindings/archive.lm2#L6355)
+- [`archive.Xz_ReadVarInt`](../../docs/core_catalog/bindings/archive.lm2#L6355)
 
   Xz.h - Интерфейс Xz Игорь Павлов : Общественное достояние
 
   **Форма вызова [`Xz_ReadVarInt`](../../docs/core_catalog/bindings/archive.lm2#L6355):**
 
   ```lm2
-  archive\lzma_sdk\Xz_ReadVarInt(input_p input_maxSize input_value)
+  archive.lzma_sdk\Xz_ReadVarInt(input_p input_maxSize input_value)
   ```
 
   Источник: [Xz.h:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-1) · [LMX adapter: archive.lm2:6345](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6345) · [Xz.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-24) · [LMX adapter: archive.lm2:6345](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6345)
@@ -3689,12 +3689,12 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Xz_StateCoder_Bc_SetFromMethod_Func`](../../docs/core_catalog/bindings/archive.lm2#L6172)
+- [`archive.Xz_StateCoder_Bc_SetFromMethod_Func`](../../docs/core_catalog/bindings/archive.lm2#L6172)
 
   **Форма вызова [`Xz_StateCoder_Bc_SetFromMethod_Func`](../../docs/core_catalog/bindings/archive.lm2#L6172):**
 
   ```lm2
-  archive\lzma_sdk\Xz_StateCoder_Bc_SetFromMethod_Func(input_p input_id input_func input_alloc)
+  archive.lzma_sdk\Xz_StateCoder_Bc_SetFromMethod_Func(input_p input_id input_func input_alloc)
   ```
 
   Источник: [Xz.h:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-198) · [LMX adapter: archive.lm2:6160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6160)
@@ -3705,12 +3705,12 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Xz_WriteVarInt`](../../docs/core_catalog/bindings/archive.lm2#L4966)
+- [`archive.Xz_WriteVarInt`](../../docs/core_catalog/bindings/archive.lm2#L4966)
 
   **Форма вызова [`Xz_WriteVarInt`](../../docs/core_catalog/bindings/archive.lm2#L4966):**
 
   ```lm2
-  archive\lzma_sdk\Xz_WriteVarInt(input_buf input_v)
+  archive.lzma_sdk\Xz_WriteVarInt(input_buf input_v)
   ```
 
   Источник: [Xz.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-25) · [LMX adapter: archive.lm2:4959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4959)
@@ -3721,12 +3721,12 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Xzs_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7389)
+- [`archive.Xzs_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7389)
 
   **Форма вызова [`Xzs_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7389):**
 
   ```lm2
-  archive\lzma_sdk\Xzs_Construct(input_p)
+  archive.lzma_sdk\Xzs_Construct(input_p)
   ```
 
   Источник: [Xz.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-141) · [LMX adapter: archive.lm2:7384](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7384) · [Xz.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-138) · [LMX adapter: archive.lm2:7384](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7384)
@@ -3737,14 +3737,14 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Xzs_ReadBackward`](../../docs/core_catalog/bindings/archive.lm2#L6143)
+- [`archive.Xzs_ReadBackward`](../../docs/core_catalog/bindings/archive.lm2#L6143)
 
   Xzs_ReadBackward() необходимо вызывать для пустого object CXzs. Xzs_ReadBackward() может возвращать непустой object с (p->num != 0) даже в случае ошибки.
 
   **Форма вызова [`Xzs_ReadBackward`](../../docs/core_catalog/bindings/archive.lm2#L6143):**
 
   ```lm2
-  archive\lzma_sdk\Xzs_ReadBackward(input_p input_inStream input_startOffset input_progress input_alloc)
+  archive.lzma_sdk\Xzs_ReadBackward(input_p input_inStream input_startOffset input_progress input_alloc)
   ```
 
   Источник: [Xz.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-143) · [LMX adapter: archive.lm2:6126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6126) · [Xz.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-147) · [LMX adapter: archive.lm2:6126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6126)
@@ -3755,14 +3755,14 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\CCtx_reset`](../../docs/core_catalog/bindings/archive.lm2#L14268)
+- [`archive.CCtx_reset`](../../docs/core_catalog/bindings/archive.lm2#L14268)
 
   Существуют 2 различные вещи, которые можно сбросить независимо или совместно: - Сеанс: прекратит сжатие текущего frame и подготовит CCtx к запуску нового. Полезно после ошибки или для прерывания текущего сжатия. Любые внутренние данные, которые еще не очищены, удаляются.
 
   **Форма вызова [`ZSTD_CCtx_reset`](../../docs/core_catalog/bindings/archive.lm2#L14268):**
 
   ```lm2
-  archive\zstd\CCtx_reset(input_cctx input_reset)
+  archive.zstd\CCtx_reset(input_cctx input_reset)
   ```
 
   <details>
@@ -3786,7 +3786,7 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\DCtx_reset`](../../docs/core_catalog/bindings/archive.lm2#L14851)
+- [`archive.DCtx_reset`](../../docs/core_catalog/bindings/archive.lm2#L14851)
 
   Верните DCtx в чистое состояние. Сессия и parameter могут быть сброшены вместе или по отдельности. ZSTD_reset_parameters можно использовать только в том случае, если ни один frame не распаковывается; в противном случае возвращается ZSTD_error_stage_wrong без сброса parameter. ZSTD_reset_session_and_parameters также удаляет любой активный frame. Успешный сброс parameter отбрасывает любой ссылочный префикс или словарь. См. ZSTD_DCtx_refPrefix(), чтобы узнать о влиянии сброса только сеанса на префикс.
 
@@ -3795,7 +3795,7 @@ HasZstd16:
   **Форма вызова [`ZSTD_DCtx_reset`](../../docs/core_catalog/bindings/archive.lm2#L14851):**
 
   ```lm2
-  archive\zstd\DCtx_reset(input_dctx input_reset)
+  archive.zstd\DCtx_reset(input_dctx input_reset)
   ```
 
   **Реализация C:** [zstd.c:45155](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-45155)
@@ -3808,14 +3808,14 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\defaultCLevel`](../../docs/core_catalog/bindings/archive.lm2#L15684)
+- [`archive.defaultCLevel`](../../docs/core_catalog/bindings/archive.lm2#L15684)
 
   < уровень сжатия по умолчанию, указанный ZSTD_CLEVEL_DEFAULT, требует v1.5.0+
 
   **Форма вызова [`ZSTD_defaultCLevel`](../../docs/core_catalog/bindings/archive.lm2#L15684):**
 
   ```lm2
-  archive\zstd\defaultCLevel()
+  archive.zstd\defaultCLevel()
   ```
 
   **Реализация C:** [zstd.c:31933](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-31933)
@@ -3828,14 +3828,14 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\endStream`](../../docs/core_catalog/bindings/archive.lm2#L14810)
+- [`archive.endStream`](../../docs/core_catalog/bindings/archive.lm2#L14810)
 
   Эквивалент ZSTD_compressStream2(zcs, выход, &emptyInput, ZSTD_e_end).
 
   **Форма вызова [`ZSTD_endStream`](../../docs/core_catalog/bindings/archive.lm2#L14810):**
 
   ```lm2
-  archive\zstd\endStream(input_zcs input_output)
+  archive.zstd\endStream(input_zcs input_output)
   ```
 
   **Реализация C:** [zstd.c:31777](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-31777)
@@ -3848,14 +3848,14 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\flushStream`](../../docs/core_catalog/bindings/archive.lm2#L14817)
+- [`archive.flushStream`](../../docs/core_catalog/bindings/archive.lm2#L14817)
 
   Эквивалент ZSTD_compressStream2(zcs, выход, &emptyInput, ZSTD_e_flush).
 
   **Форма вызова [`ZSTD_flushStream`](../../docs/core_catalog/bindings/archive.lm2#L14817):**
 
   ```lm2
-  archive\zstd\flushStream(input_zcs input_output)
+  archive.zstd\flushStream(input_zcs input_output)
   ```
 
   **Реализация C:** [zstd.c:31770](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-31770)
@@ -3868,14 +3868,14 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\initCStream`](../../docs/core_catalog/bindings/archive.lm2#L14797)
+- [`archive.initCStream`](../../docs/core_catalog/bindings/archive.lm2#L14797)
 
   Эквивалентно:
 
   **Форма вызова [`ZSTD_initCStream`](../../docs/core_catalog/bindings/archive.lm2#L14797):**
 
   ```lm2
-  archive\zstd\initCStream(input_zcs input_compressionLevel)
+  archive.zstd\initCStream(input_zcs input_compressionLevel)
   ```
 
   <details>
@@ -3898,7 +3898,7 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\initCStream_advanced`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_36ff9e540b219002)
+- [`archive.initCStream_advanced`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_36ff9e540b219002)
 
   **Форма вызова `ZSTD_initCStream_advanced`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -3912,14 +3912,14 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\initDStream`](../../docs/core_catalog/bindings/archive.lm2#L15918)
+- [`archive.initDStream`](../../docs/core_catalog/bindings/archive.lm2#L15918)
 
   Инициализируйте/сбросьте состояние DStream для новой операции распаковки. Вызов перед новой операцией декомпрессии с использованием того же DStream.
 
   **Форма вызова [`ZSTD_initDStream`](../../docs/core_catalog/bindings/archive.lm2#L15918):**
 
   ```lm2
-  archive\zstd\initDStream(input_zds)
+  archive.zstd\initDStream(input_zds)
   ```
 
   <details>
@@ -3941,7 +3941,7 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\initStaticCCtx`](../../docs/core_catalog/bindings/archive.lm2#L15239)
+- [`archive.initStaticCCtx`](../../docs/core_catalog/bindings/archive.lm2#L15239)
 
   ZSTD_initStatic*() : Инициализировать object, используя предварительно выделенный buffer фиксированного размера. Предоставленный pointer *должен быть выровнен по byte 8*. buffer должен пережить object. насколько большим должно быть рабочее пространство для поддержки целевого сценария.
 
@@ -3959,7 +3959,7 @@ HasZstd16:
   **Форма вызова [`ZSTD_initStaticCCtx`](../../docs/core_catalog/bindings/archive.lm2#L15239):**
 
   ```lm2
-  archive\zstd\initStaticCCtx(input_workspace input_workspaceSize)
+  archive.zstd\initStaticCCtx(input_workspace input_workspaceSize)
   ```
 
   **Реализация C:** [zstd.c:23699](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-23699)
@@ -3972,14 +3972,14 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\initStaticCStream`](../../docs/core_catalog/bindings/archive.lm2#L15251)
+- [`archive.initStaticCStream`](../../docs/core_catalog/bindings/archive.lm2#L15251)
 
   < то же, что ZSTD_initStaticCCtx()
 
   **Форма вызова [`ZSTD_initStaticCStream`](../../docs/core_catalog/bindings/archive.lm2#L15251):**
 
   ```lm2
-  archive\zstd\initStaticCStream(input_workspace input_workspaceSize)
+  archive.zstd\initStaticCStream(input_workspace input_workspaceSize)
   ```
 
   **Реализация C:** [zstd.c:29525](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29525)
@@ -3992,12 +3992,12 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\initStaticDCtx`](../../docs/core_catalog/bindings/archive.lm2#L15262)
+- [`archive.initStaticDCtx`](../../docs/core_catalog/bindings/archive.lm2#L15262)
 
   **Форма вызова [`ZSTD_initStaticDCtx`](../../docs/core_catalog/bindings/archive.lm2#L15262):**
 
   ```lm2
-  archive\zstd\initStaticDCtx(input_workspace input_workspaceSize)
+  archive.zstd\initStaticDCtx(input_workspace input_workspaceSize)
   ```
 
   **Реализация C:** [zstd.c:43408](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43408)
@@ -4010,14 +4010,14 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\initStaticDStream`](../../docs/core_catalog/bindings/archive.lm2#L15274)
+- [`archive.initStaticDStream`](../../docs/core_catalog/bindings/archive.lm2#L15274)
 
   < то же, что ZSTD_initStaticDCtx()
 
   **Форма вызова [`ZSTD_initStaticDStream`](../../docs/core_catalog/bindings/archive.lm2#L15274):**
 
   ```lm2
-  archive\zstd\initStaticDStream(input_workspace input_workspaceSize)
+  archive.zstd\initStaticDStream(input_workspace input_workspaceSize)
   ```
 
   **Реализация C:** [zstd.c:44873](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44873)
@@ -4030,14 +4030,14 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\isDeterministicBuild`](../../docs/core_catalog/bindings/archive.lm2#L15693)
+- [`archive.isDeterministicBuild`](../../docs/core_catalog/bindings/archive.lm2#L15693)
 
   Возвращает 1, если библиотека собрана с использованием стандартных flag компиляции и участвует в гарантиях детерминизма с другими сборками той же версии. Если эта function возвращает 0, это означает, что библиотека была скомпилирована с нестандартными flag компиляции, которые изменяют выходные данные компрессора. В основном это используется для набора тестов детерминизма Zstd, который запускается только тогда, когда эта function возвращает 1.
 
   **Форма вызова [`ZSTD_isDeterministicBuild`](../../docs/core_catalog/bindings/archive.lm2#L15693):**
 
   ```lm2
-  archive\zstd\isDeterministicBuild()
+  archive.zstd\isDeterministicBuild()
   ```
 
   **Реализация C:** [zstd.c:16067](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-16067)
@@ -4050,14 +4050,14 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\maxCLevel`](../../docs/core_catalog/bindings/archive.lm2#L15699)
+- [`archive.maxCLevel`](../../docs/core_catalog/bindings/archive.lm2#L15699)
 
   < максимально доступный уровень сжатия
 
   **Форма вызова [`ZSTD_maxCLevel`](../../docs/core_catalog/bindings/archive.lm2#L15699):**
 
   ```lm2
-  archive\zstd\maxCLevel()
+  archive.zstd\maxCLevel()
   ```
 
   **Реализация C:** [zstd.c:31931](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-31931)
@@ -4070,14 +4070,14 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\minCLevel`](../../docs/core_catalog/bindings/archive.lm2#L15705)
+- [`archive.minCLevel`](../../docs/core_catalog/bindings/archive.lm2#L15705)
 
   < минимально допустимый уровень отрицательного сжатия, требуется v1.4.0+
 
   **Форма вызова [`ZSTD_minCLevel`](../../docs/core_catalog/bindings/archive.lm2#L15705):**
 
   ```lm2
-  archive\zstd\minCLevel()
+  archive.zstd\minCLevel()
   ```
 
   **Реализация C:** [zstd.c:31932](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-31932)
@@ -4090,12 +4090,12 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\nextInputType`](../../docs/core_catalog/bindings/archive.lm2#L15865)
+- [`archive.nextInputType`](../../docs/core_catalog/bindings/archive.lm2#L15865)
 
   **Форма вызова [`ZSTD_nextInputType`](../../docs/core_catalog/bindings/archive.lm2#L15865):**
 
   ```lm2
-  archive\zstd\nextInputType(input_dctx)
+  archive.zstd\nextInputType(input_dctx)
   ```
 
   **Реализация C:** [zstd.c:44414](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44414)
@@ -4108,7 +4108,7 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\resetCStream`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_29cc3122c194a213)
+- [`archive.resetCStream`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_29cc3122c194a213)
 
   **Форма вызова `ZSTD_resetCStream`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -4122,7 +4122,7 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\resetDStream`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_8a854b1a8d75c682)
+- [`archive.resetDStream`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_8a854b1a8d75c682)
 
   **Форма вызова `ZSTD_resetDStream`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -4136,7 +4136,7 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\toFlushNow`](../../docs/core_catalog/bindings/archive.lm2#L15816)
+- [`archive.toFlushNow`](../../docs/core_catalog/bindings/archive.lm2#L15816)
 
   Сообщите, сколько byte готовы к немедленному сбросу. Полезно для многопоточных сценариев (nbWorkers >= 1). Проверьте самое старое активное задание, определенное как самое старое задание, еще не полностью очищенное, и проверьте его output buffer.
 
@@ -4147,7 +4147,7 @@ HasZstd16:
   **Форма вызова [`ZSTD_toFlushNow`](../../docs/core_catalog/bindings/archive.lm2#L15816):**
 
   ```lm2
-  archive\zstd\toFlushNow(input_cctx)
+  archive.zstd\toFlushNow(input_cctx)
   ```
 
   **Реализация C:** [zstd.c:25505](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-25505)
@@ -4160,14 +4160,14 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\call_zopen64`](../../docs/core_catalog/bindings/archive.lm2#L10836)
+- [`archive.call_zopen64`](../../docs/core_catalog/bindings/archive.lm2#L10836)
 
   #define ZSEEK64(filefunc,filestream,pos,mode) ((*((filefunc).zseek64_file)) ((filefunc).opaque,filestream,pos,mode))
 
   **Форма вызова [`call_zopen64`](../../docs/core_catalog/bindings/archive.lm2#L10836):**
 
   ```lm2
-  archive\minizip\call_zopen64(input_pfilefunc input_filename input_mode)
+  archive.minizip\call_zopen64(input_pfilefunc input_filename input_mode)
   ```
 
   <details>
@@ -4187,12 +4187,12 @@ HasZstd16:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\call_zseek64`](../../docs/core_catalog/bindings/archive.lm2#L10866)
+- [`archive.call_zseek64`](../../docs/core_catalog/bindings/archive.lm2#L10866)
 
   **Форма вызова [`call_zseek64`](../../docs/core_catalog/bindings/archive.lm2#L10866):**
 
   ```lm2
-  archive\minizip\call_zseek64(input_pfilefunc input_filestream input_offset input_origin)
+  archive.minizip\call_zseek64(input_pfilefunc input_filestream input_offset input_origin)
   ```
 
   **Реализация C:** [ioapi.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.c&lang=ru#line-40)
@@ -4205,12 +4205,12 @@ HasZstd16:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\call_ztell64`](../../docs/core_catalog/bindings/archive.lm2#L10849)
+- [`archive.call_ztell64`](../../docs/core_catalog/bindings/archive.lm2#L10849)
 
   **Форма вызова [`call_ztell64`](../../docs/core_catalog/bindings/archive.lm2#L10849):**
 
   ```lm2
-  archive\minizip\call_ztell64(input_pfilefunc input_filestream)
+  archive.minizip\call_ztell64(input_pfilefunc input_filestream)
   ```
 
   **Реализация C:** [ioapi.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.c&lang=ru#line-53)
@@ -4223,14 +4223,14 @@ HasZstd16:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\gzbuffer`](../../docs/core_catalog/bindings/archive.lm2#L12186)
+- [`archive.gzbuffer`](../../docs/core_catalog/bindings/archive.lm2#L12186)
 
   Свяжите gzFile с file descriptor fd. file descriptor получаются из таких вызовов, как open, dup, creat, pipe или fileno (если файл ранее был открыт с помощью fopen). parameter режима такой же, как в gzopen. 'e' в режиме установит flag fd для закрытия файла при вызове execve(). 'N' в режиме установит flag неблокировки fd.
 
   **Форма вызова [`gzbuffer`](../../docs/core_catalog/bindings/archive.lm2#L12186):**
 
   ```lm2
-  archive\zlib\gzbuffer(input_file input_size)
+  archive.zlib\gzbuffer(input_file input_size)
   ```
 
   <details>
@@ -4254,14 +4254,14 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\gzdirect`](../../docs/core_catalog/bindings/archive.lm2#L11997)
+- [`archive.gzdirect`](../../docs/core_catalog/bindings/archive.lm2#L11997)
 
   Возвращайте true (1), если индикатор конца файла был установлен во время чтения, и false (0) в противном случае. Обратите внимание, что индикатор конца файла устанавливается только в том случае, если чтение пыталось пройти за конец ввода, но не удалось. Следовательно, как и feof(), gzeof() может возвращать false, даже если больше нет данных для чтения, в случае, если последний запрос на чтение был для точного количества byte, оставшихся во входном файле. Это произойдет, если размер входного файла точно кратен размеру buffer.
 
   **Форма вызова [`gzdirect`](../../docs/core_catalog/bindings/archive.lm2#L11997):**
 
   ```lm2
-  archive\zlib\gzdirect(input_file)
+  archive.zlib\gzdirect(input_file)
   ```
 
   <details>
@@ -4283,14 +4283,14 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\gzdopen`](../../docs/core_catalog/bindings/archive.lm2#L12263)
+- [`archive.gzdopen`](../../docs/core_catalog/bindings/archive.lm2#L12263)
 
   ZEXTERN gzFile ZEXPORT gzopen(const char *path, const char *mode);
 
   **Форма вызова [`gzdopen`](../../docs/core_catalog/bindings/archive.lm2#L12263):**
 
   ```lm2
-  archive\zlib\gzdopen(input_fd input_mode)
+  archive.zlib\gzdopen(input_fd input_mode)
   ```
 
   <details>
@@ -4326,14 +4326,14 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\gzfread`](../../docs/core_catalog/bindings/archive.lm2#L12541)
+- [`archive.gzfread`](../../docs/core_catalog/bindings/archive.lm2#L12541)
 
   Чтение и распаковка до len несжатых byte из файла в buf. Если входной файл не в format gzip, gzread копирует заданное количество byte в buffer непосредственно из файла.
 
   **Форма вызова [`gzfread`](../../docs/core_catalog/bindings/archive.lm2#L12541):**
 
   ```lm2
-  archive\zlib\gzfread(input_buf input_size input_nitems input_file)
+  archive.zlib\gzfread(input_buf input_size input_nitems input_file)
   ```
 
   <details>
@@ -4366,14 +4366,14 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\gzfwrite`](../../docs/core_catalog/bindings/archive.lm2#L12559)
+- [`archive.gzfwrite`](../../docs/core_catalog/bindings/archive.lm2#L12559)
 
   Сжать и записать несжатые byte len в buf в файл. gzwrite возвращает количество записанных несжатых byte или 0 в случае ошибки или если len равен 0. Если место назначения записи неблокирующее, то gzwrite() может вернуть количество записанных byte, отличное от 0 и меньшее len.
 
   **Форма вызова [`gzfwrite`](../../docs/core_catalog/bindings/archive.lm2#L12559):**
 
   ```lm2
-  archive\zlib\gzfwrite(input_buf input_size input_nitems input_file)
+  archive.zlib\gzfwrite(input_buf input_size input_nitems input_file)
   ```
 
   <details>
@@ -4395,14 +4395,14 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\gzgets`](../../docs/core_catalog/bindings/archive.lm2#L12154)
+- [`archive.gzgets`](../../docs/core_catalog/bindings/archive.lm2#L12154)
 
   Сжать и записать в файл заданную string s с null terminator, исключая null terminator.
 
   **Форма вызова [`gzgets`](../../docs/core_catalog/bindings/archive.lm2#L12154):**
 
   ```lm2
-  archive\zlib\gzgets(input_file input_buf input_len)
+  archive.zlib\gzgets(input_file input_buf input_len)
   ```
 
   <details>
@@ -4427,14 +4427,14 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\gzoffset`](../../docs/core_catalog/bindings/archive.lm2#L11957)
+- [`archive.gzoffset`](../../docs/core_catalog/bindings/archive.lm2#L11957)
 
   -- см. zlib.h --
 
   **Форма вызова [`gzoffset`](../../docs/core_catalog/bindings/archive.lm2#L11957):**
 
   ```lm2
-  archive\zlib\gzoffset(input_arg1)
+  archive.zlib\gzoffset(input_arg1)
   ```
 
   <a id="worked-capi_823ffe2616e2fc21"></a>
@@ -4444,10 +4444,10 @@ HasZstd16:
 
   ```lm2
   ReadGzoffset:
-      inputGzFile1 :archive\zlib\gzFile
-      return: archive\zlib\z_off_t
+      inputGzFile1 :archive.zlib\gzFile
+      return: archive.zlib\z_off_t
       run:
-          return: archive\zlib\gzoffset(inputGzFile1)
+          return: archive.zlib\gzoffset(inputGzFile1)
   ```
 
   При вызове `run` получим значение типа `z_off_t`. Его можно передать следующему методу с таким же типом входа.
@@ -4462,14 +4462,14 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\gzoffset64`](../../docs/core_catalog/bindings/archive.lm2#L11941)
+- [`archive.gzoffset64`](../../docs/core_catalog/bindings/archive.lm2#L11941)
 
   -- см. zlib.h --
 
   **Форма вызова [`gzoffset64`](../../docs/core_catalog/bindings/archive.lm2#L11941):**
 
   ```lm2
-  archive\zlib\gzoffset64(input_arg1)
+  archive.zlib\gzoffset64(input_arg1)
   ```
 
   **Реализация C:** [gzlib.c:473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=ru#line-473)
@@ -4482,14 +4482,14 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\gzrewind`](../../docs/core_catalog/bindings/archive.lm2#L12022)
+- [`archive.gzrewind`](../../docs/core_catalog/bindings/archive.lm2#L12022)
 
   ZEXTERN z_off_t ZEXPORT gzseek (файл gzFile, offset z_off_t, откуда int);
 
   **Форма вызова [`gzrewind`](../../docs/core_catalog/bindings/archive.lm2#L12022):**
 
   ```lm2
-  archive\zlib\gzrewind(input_file)
+  archive.zlib\gzrewind(input_file)
   ```
 
   <details>
@@ -4515,14 +4515,14 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\gzungetc`](../../docs/core_catalog/bindings/archive.lm2#L12278)
+- [`archive.gzungetc`](../../docs/core_catalog/bindings/archive.lm2#L12278)
 
   Прочитайте и распакуйте один byte из файла. gzgetc возвращает этот byte или -1 в случае конца файла или ошибки. Если какие-то данные были прочитаны до ошибки, то эти данные возвращаются до тех пор, пока не будут исчерпаны, после чего следующий вызов вернет -1, чтобы сигнализировать об ошибке.
 
   **Форма вызова [`gzungetc`](../../docs/core_catalog/bindings/archive.lm2#L12278):**
 
   ```lm2
-  archive\zlib\gzungetc(input_c input_file)
+  archive.zlib\gzungetc(input_c input_file)
   ```
 
   <details>
@@ -4546,14 +4546,14 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\gzvprintf`](../../docs/core_catalog/bindings/archive.lm2#L12089)
+- [`archive.gzvprintf`](../../docs/core_catalog/bindings/archive.lm2#L12089)
 
   -- см. zlib.h --
 
   **Форма вызова [`gzvprintf`](../../docs/core_catalog/bindings/archive.lm2#L12089):**
 
   ```lm2
-  archive\zlib\gzvprintf(input_file input_format input_va)
+  archive.zlib\gzvprintf(input_file input_format input_va)
   ```
 
   **Реализация C:** [gzwrite.c:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=ru#line-420)
@@ -4566,14 +4566,14 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\zlibCompileFlags`](../../docs/core_catalog/bindings/archive.lm2#L12974)
+- [`archive.zlibCompileFlags`](../../docs/core_catalog/bindings/archive.lm2#L12974)
 
   Вся memory, выделенная inflateBackInit(), освобождается.
 
   **Форма вызова [`zlibCompileFlags`](../../docs/core_catalog/bindings/archive.lm2#L12974):**
 
   ```lm2
-  archive\zlib\zlibCompileFlags()
+  archive.zlib\zlibCompileFlags()
   ```
 
   <details>
@@ -4593,12 +4593,12 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\MatchFinder_Init_HighHash`](../../docs/core_catalog/bindings/archive.lm2#L6987)
+- [`archive.MatchFinder_Init_HighHash`](../../docs/core_catalog/bindings/archive.lm2#L6987)
 
   **Форма вызова [`MatchFinder_Init_HighHash`](../../docs/core_catalog/bindings/archive.lm2#L6987):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinder_Init_HighHash(input_p)
+  archive.lzma_sdk\MatchFinder_Init_HighHash(input_p)
   ```
 
   Источник: [LzFind.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=ru#line-145) · [LMX adapter: archive.lm2:6973](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6973)
@@ -4609,12 +4609,12 @@ HasZstd16:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\MatchFinder_Init_LowHash`](../../docs/core_catalog/bindings/archive.lm2#L6992)
+- [`archive.MatchFinder_Init_LowHash`](../../docs/core_catalog/bindings/archive.lm2#L6992)
 
   **Форма вызова [`MatchFinder_Init_LowHash`](../../docs/core_catalog/bindings/archive.lm2#L6992):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinder_Init_LowHash(input_p)
+  archive.lzma_sdk\MatchFinder_Init_LowHash(input_p)
   ```
 
   Источник: [LzFind.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=ru#line-144) · [LMX adapter: archive.lm2:6973](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6973)

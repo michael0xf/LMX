@@ -1,0 +1,4272 @@
+{
+  "parser": "lmx-dev/js-parser",
+  "profile": "repair-2026-12-14",
+  "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+  "results": [
+    {
+      "source": "html/reading/archives.en.md#L213",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 213
+    },
+    {
+      "source": "html/reading/archives.en.md#L231",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 231
+    },
+    {
+      "source": "html/reading/archives.en.md#L253",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 6,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 253
+    },
+    {
+      "source": "html/reading/archives.ru.md#L209",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 209
+    },
+    {
+      "source": "html/reading/archives.ru.md#L227",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 227
+    },
+    {
+      "source": "html/reading/archives.ru.md#L249",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 6,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 249
+    },
+    {
+      "source": "html/reading/arrays-lists.en.md#L556",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 10,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 556
+    },
+    {
+      "source": "html/reading/arrays-lists.en.md#L574",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 11,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 574
+    },
+    {
+      "source": "html/reading/arrays-lists.en.md#L596",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 14,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 596
+    },
+    {
+      "source": "html/reading/arrays-lists.ru.md#L552",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 10,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 552
+    },
+    {
+      "source": "html/reading/arrays-lists.ru.md#L570",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 11,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 570
+    },
+    {
+      "source": "html/reading/arrays-lists.ru.md#L592",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 14,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 592
+    },
+    {
+      "source": "html/reading/astronomy.en.md#L113",
+      "status": "parsed",
+      "statements": 4,
+      "tokens": 37,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 113
+    },
+    {
+      "source": "html/reading/astronomy.en.md#L147",
+      "status": "parsed",
+      "statements": 2,
+      "tokens": 40,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 147
+    },
+    {
+      "source": "html/reading/astronomy.en.md#L172",
+      "status": "parsed",
+      "statements": 3,
+      "tokens": 41,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 172
+    },
+    {
+      "source": "html/reading/astronomy.ru.md#L109",
+      "status": "parsed",
+      "statements": 4,
+      "tokens": 37,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 109
+    },
+    {
+      "source": "html/reading/astronomy.ru.md#L143",
+      "status": "parsed",
+      "statements": 2,
+      "tokens": 40,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 143
+    },
+    {
+      "source": "html/reading/astronomy.ru.md#L168",
+      "status": "parsed",
+      "statements": 3,
+      "tokens": 41,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 168
+    },
+    {
+      "source": "html/reading/audio-formats.en.md#L651",
+      "status": "parsed",
+      "statements": 7,
+      "tokens": 137,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 651
+    },
+    {
+      "source": "html/reading/audio-formats.en.md#L688",
+      "status": "parsed",
+      "statements": 7,
+      "tokens": 130,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 688
+    },
+    {
+      "source": "html/reading/audio-formats.en.md#L718",
+      "status": "parsed",
+      "statements": 5,
+      "tokens": 85,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 718
+    },
+    {
+      "source": "html/reading/audio-formats.ru.md#L647",
+      "status": "parsed",
+      "statements": 7,
+      "tokens": 137,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 647
+    },
+    {
+      "source": "html/reading/audio-formats.ru.md#L684",
+      "status": "parsed",
+      "statements": 7,
+      "tokens": 130,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 684
+    },
+    {
+      "source": "html/reading/audio-formats.ru.md#L714",
+      "status": "parsed",
+      "statements": 5,
+      "tokens": 85,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 714
+    },
+    {
+      "source": "html/reading/barcodes.en.md#L290",
+      "status": "parsed",
+      "statements": 7,
+      "tokens": 110,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 290
+    },
+    {
+      "source": "html/reading/barcodes.en.md#L327",
+      "status": "parsed",
+      "statements": 4,
+      "tokens": 53,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 327
+    },
+    {
+      "source": "html/reading/barcodes.en.md#L354",
+      "status": "parsed",
+      "statements": 5,
+      "tokens": 86,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 354
+    },
+    {
+      "source": "html/reading/barcodes.ru.md#L286",
+      "status": "parsed",
+      "statements": 7,
+      "tokens": 110,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 286
+    },
+    {
+      "source": "html/reading/barcodes.ru.md#L323",
+      "status": "parsed",
+      "statements": 4,
+      "tokens": 53,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 323
+    },
+    {
+      "source": "html/reading/barcodes.ru.md#L350",
+      "status": "parsed",
+      "statements": 5,
+      "tokens": 86,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 350
+    },
+    {
+      "source": "html/reading/base64.en.md#L103",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 7,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 103
+    },
+    {
+      "source": "html/reading/base64.en.md#L121",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 10,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 121
+    },
+    {
+      "source": "html/reading/base64.en.md#L143",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 13,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 143
+    },
+    {
+      "source": "html/reading/base64.ru.md#L99",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 7,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 99
+    },
+    {
+      "source": "html/reading/base64.ru.md#L117",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 10,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 117
+    },
+    {
+      "source": "html/reading/base64.ru.md#L139",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 13,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 139
+    },
+    {
+      "source": "html/reading/big-integers.en.md#L408",
+      "status": "parsed",
+      "statements": 6,
+      "tokens": 94,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 408
+    },
+    {
+      "source": "html/reading/big-integers.en.md#L444",
+      "status": "parsed",
+      "statements": 5,
+      "tokens": 99,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 444
+    },
+    {
+      "source": "html/reading/big-integers.en.md#L472",
+      "status": "parsed",
+      "statements": 4,
+      "tokens": 70,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 472
+    },
+    {
+      "source": "html/reading/big-integers.ru.md#L404",
+      "status": "parsed",
+      "statements": 6,
+      "tokens": 94,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 404
+    },
+    {
+      "source": "html/reading/big-integers.ru.md#L440",
+      "status": "parsed",
+      "statements": 5,
+      "tokens": 99,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 440
+    },
+    {
+      "source": "html/reading/big-integers.ru.md#L468",
+      "status": "parsed",
+      "statements": 4,
+      "tokens": 70,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 468
+    },
+    {
+      "source": "html/reading/binary-messages.en.md#L1367",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 9,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 1367
+    },
+    {
+      "source": "html/reading/binary-messages.en.md#L1385",
+      "status": "parsed",
+      "statements": 2,
+      "tokens": 18,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 1385
+    },
+    {
+      "source": "html/reading/binary-messages.en.md#L1408",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 9,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 1408
+    },
+    {
+      "source": "html/reading/binary-messages.ru.md#L1363",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 9,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 1363
+    },
+    {
+      "source": "html/reading/binary-messages.ru.md#L1381",
+      "status": "parsed",
+      "statements": 2,
+      "tokens": 18,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 1381
+    },
+    {
+      "source": "html/reading/binary-messages.ru.md#L1404",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 9,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 1404
+    },
+    {
+      "source": "html/reading/checksums.en.md#L154",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 154
+    },
+    {
+      "source": "html/reading/checksums.en.md#L172",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 172
+    },
+    {
+      "source": "html/reading/checksums.en.md#L194",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 194
+    },
+    {
+      "source": "html/reading/checksums.ru.md#L150",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 150
+    },
+    {
+      "source": "html/reading/checksums.ru.md#L168",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 168
+    },
+    {
+      "source": "html/reading/checksums.ru.md#L190",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 190
+    },
+    {
+      "source": "html/reading/collisions.en.md#L183",
+      "status": "parsed",
+      "statements": 6,
+      "tokens": 104,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 183
+    },
+    {
+      "source": "html/reading/collisions.en.md#L219",
+      "status": "parsed",
+      "statements": 7,
+      "tokens": 102,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 219
+    },
+    {
+      "source": "html/reading/collisions.en.md#L249",
+      "status": "parsed",
+      "statements": 7,
+      "tokens": 105,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 249
+    },
+    {
+      "source": "html/reading/collisions.ru.md#L179",
+      "status": "parsed",
+      "statements": 6,
+      "tokens": 104,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 179
+    },
+    {
+      "source": "html/reading/collisions.ru.md#L215",
+      "status": "parsed",
+      "statements": 7,
+      "tokens": 102,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 215
+    },
+    {
+      "source": "html/reading/collisions.ru.md#L245",
+      "status": "parsed",
+      "statements": 7,
+      "tokens": 105,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 245
+    },
+    {
+      "source": "html/reading/compression.en.md#L928",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 9,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 928
+    },
+    {
+      "source": "html/reading/compression.en.md#L946",
+      "status": "parsed",
+      "statements": 3,
+      "tokens": 20,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 946
+    },
+    {
+      "source": "html/reading/compression.en.md#L970",
+      "status": "parsed",
+      "statements": 3,
+      "tokens": 20,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 970
+    },
+    {
+      "source": "html/reading/compression.ru.md#L924",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 9,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 924
+    },
+    {
+      "source": "html/reading/compression.ru.md#L942",
+      "status": "parsed",
+      "statements": 3,
+      "tokens": 20,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 942
+    },
+    {
+      "source": "html/reading/compression.ru.md#L966",
+      "status": "parsed",
+      "statements": 3,
+      "tokens": 20,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 966
+    },
+    {
+      "source": "html/reading/configuration.en.md#L279",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 9,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 279
+    },
+    {
+      "source": "html/reading/configuration.en.md#L297",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 9,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 297
+    },
+    {
+      "source": "html/reading/configuration.en.md#L319",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 9,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 319
+    },
+    {
+      "source": "html/reading/configuration.ru.md#L275",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 9,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 275
+    },
+    {
+      "source": "html/reading/configuration.ru.md#L293",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 9,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 293
+    },
+    {
+      "source": "html/reading/configuration.ru.md#L315",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 9,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 315
+    },
+    {
+      "source": "html/reading/differential-equations.en.md#L93",
+      "status": "parsed",
+      "statements": 7,
+      "tokens": 56,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 93
+    },
+    {
+      "source": "html/reading/differential-equations.en.md#L130",
+      "status": "parsed",
+      "statements": 4,
+      "tokens": 63,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 130
+    },
+    {
+      "source": "html/reading/differential-equations.en.md#L157",
+      "status": "parsed",
+      "statements": 5,
+      "tokens": 60,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 157
+    },
+    {
+      "source": "html/reading/differential-equations.ru.md#L89",
+      "status": "parsed",
+      "statements": 7,
+      "tokens": 56,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 89
+    },
+    {
+      "source": "html/reading/differential-equations.ru.md#L126",
+      "status": "parsed",
+      "statements": 4,
+      "tokens": 63,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 126
+    },
+    {
+      "source": "html/reading/differential-equations.ru.md#L153",
+      "status": "parsed",
+      "statements": 5,
+      "tokens": 60,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 153
+    },
+    {
+      "source": "html/reading/digital-audio.en.md#L326",
+      "status": "parsed",
+      "statements": 7,
+      "tokens": 137,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 326
+    },
+    {
+      "source": "html/reading/digital-audio.en.md#L363",
+      "status": "parsed",
+      "statements": 5,
+      "tokens": 77,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 363
+    },
+    {
+      "source": "html/reading/digital-audio.en.md#L391",
+      "status": "parsed",
+      "statements": 5,
+      "tokens": 85,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 391
+    },
+    {
+      "source": "html/reading/digital-audio.ru.md#L322",
+      "status": "parsed",
+      "statements": 7,
+      "tokens": 137,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 322
+    },
+    {
+      "source": "html/reading/digital-audio.ru.md#L359",
+      "status": "parsed",
+      "statements": 5,
+      "tokens": 77,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 359
+    },
+    {
+      "source": "html/reading/digital-audio.ru.md#L387",
+      "status": "parsed",
+      "statements": 5,
+      "tokens": 85,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 387
+    },
+    {
+      "source": "html/reading/document-database.en.md#L491",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 11,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 491
+    },
+    {
+      "source": "html/reading/document-database.en.md#L509",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 9,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 509
+    },
+    {
+      "source": "html/reading/document-database.en.md#L531",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 9,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 531
+    },
+    {
+      "source": "html/reading/document-database.ru.md#L487",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 11,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 487
+    },
+    {
+      "source": "html/reading/document-database.ru.md#L505",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 9,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 505
+    },
+    {
+      "source": "html/reading/document-database.ru.md#L527",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 9,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 527
+    },
+    {
+      "source": "html/reading/elementary-functions.en.md#L186",
+      "status": "parsed",
+      "statements": 6,
+      "tokens": 38,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 186
+    },
+    {
+      "source": "html/reading/elementary-functions.en.md#L222",
+      "status": "parsed",
+      "statements": 3,
+      "tokens": 35,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 222
+    },
+    {
+      "source": "html/reading/elementary-functions.en.md#L248",
+      "status": "parsed",
+      "statements": 6,
+      "tokens": 78,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 248
+    },
+    {
+      "source": "html/reading/elementary-functions.ru.md#L182",
+      "status": "parsed",
+      "statements": 6,
+      "tokens": 38,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 182
+    },
+    {
+      "source": "html/reading/elementary-functions.ru.md#L218",
+      "status": "parsed",
+      "statements": 3,
+      "tokens": 35,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 218
+    },
+    {
+      "source": "html/reading/elementary-functions.ru.md#L244",
+      "status": "parsed",
+      "statements": 6,
+      "tokens": 78,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 244
+    },
+    {
+      "source": "html/reading/embeddings.en.md#L89",
+      "status": "parsed",
+      "statements": 5,
+      "tokens": 103,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 89
+    },
+    {
+      "source": "html/reading/embeddings.en.md#L124",
+      "status": "parsed",
+      "statements": 6,
+      "tokens": 145,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 124
+    },
+    {
+      "source": "html/reading/embeddings.en.md#L153",
+      "status": "parsed",
+      "statements": 5,
+      "tokens": 46,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 153
+    },
+    {
+      "source": "html/reading/embeddings.ru.md#L85",
+      "status": "parsed",
+      "statements": 5,
+      "tokens": 103,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 85
+    },
+    {
+      "source": "html/reading/embeddings.ru.md#L120",
+      "status": "parsed",
+      "statements": 6,
+      "tokens": 145,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 120
+    },
+    {
+      "source": "html/reading/embeddings.ru.md#L149",
+      "status": "parsed",
+      "statements": 5,
+      "tokens": 46,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 149
+    },
+    {
+      "source": "html/reading/encryption.en.md#L148",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 13,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 148
+    },
+    {
+      "source": "html/reading/encryption.en.md#L166",
+      "status": "parsed",
+      "statements": 3,
+      "tokens": 24,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 166
+    },
+    {
+      "source": "html/reading/encryption.en.md#L190",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 7,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 190
+    },
+    {
+      "source": "html/reading/encryption.ru.md#L144",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 13,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 144
+    },
+    {
+      "source": "html/reading/encryption.ru.md#L162",
+      "status": "parsed",
+      "statements": 3,
+      "tokens": 24,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 162
+    },
+    {
+      "source": "html/reading/encryption.ru.md#L186",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 7,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 186
+    },
+    {
+      "source": "html/reading/events-async.en.md#L246",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 5,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 246
+    },
+    {
+      "source": "html/reading/events-async.en.md#L264",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 7,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 264
+    },
+    {
+      "source": "html/reading/events-async.en.md#L286",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 6,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 286
+    },
+    {
+      "source": "html/reading/events-async.ru.md#L242",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 5,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 242
+    },
+    {
+      "source": "html/reading/events-async.ru.md#L260",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 7,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 260
+    },
+    {
+      "source": "html/reading/events-async.ru.md#L282",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 6,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 282
+    },
+    {
+      "source": "html/reading/feedback-control.en.md#L90",
+      "status": "parsed",
+      "statements": 8,
+      "tokens": 40,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 90
+    },
+    {
+      "source": "html/reading/feedback-control.en.md#L128",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 14,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 128
+    },
+    {
+      "source": "html/reading/feedback-control.en.md#L152",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 14,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 152
+    },
+    {
+      "source": "html/reading/feedback-control.ru.md#L86",
+      "status": "parsed",
+      "statements": 8,
+      "tokens": 40,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 86
+    },
+    {
+      "source": "html/reading/feedback-control.ru.md#L124",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 14,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 124
+    },
+    {
+      "source": "html/reading/feedback-control.ru.md#L148",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 14,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 148
+    },
+    {
+      "source": "html/reading/fieldbus.en.md#L202",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 11,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 202
+    },
+    {
+      "source": "html/reading/fieldbus.en.md#L220",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 10,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 220
+    },
+    {
+      "source": "html/reading/fieldbus.en.md#L242",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 9,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 242
+    },
+    {
+      "source": "html/reading/fieldbus.ru.md#L198",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 11,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 198
+    },
+    {
+      "source": "html/reading/fieldbus.ru.md#L216",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 10,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 216
+    },
+    {
+      "source": "html/reading/fieldbus.ru.md#L238",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 9,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 238
+    },
+    {
+      "source": "html/reading/files-paths.en.md#L429",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 429
+    },
+    {
+      "source": "html/reading/files-paths.en.md#L447",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 11,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 447
+    },
+    {
+      "source": "html/reading/files-paths.en.md#L469",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 10,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 469
+    },
+    {
+      "source": "html/reading/files-paths.ru.md#L425",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 425
+    },
+    {
+      "source": "html/reading/files-paths.ru.md#L443",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 11,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 443
+    },
+    {
+      "source": "html/reading/files-paths.ru.md#L465",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 10,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 465
+    },
+    {
+      "source": "html/reading/filters.en.md#L300",
+      "status": "parsed",
+      "statements": 9,
+      "tokens": 101,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 300
+    },
+    {
+      "source": "html/reading/filters.en.md#L339",
+      "status": "parsed",
+      "statements": 14,
+      "tokens": 198,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 339
+    },
+    {
+      "source": "html/reading/filters.en.md#L376",
+      "status": "parsed",
+      "statements": 3,
+      "tokens": 58,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 376
+    },
+    {
+      "source": "html/reading/filters.ru.md#L296",
+      "status": "parsed",
+      "statements": 9,
+      "tokens": 101,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 296
+    },
+    {
+      "source": "html/reading/filters.ru.md#L335",
+      "status": "parsed",
+      "statements": 14,
+      "tokens": 198,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 335
+    },
+    {
+      "source": "html/reading/filters.ru.md#L372",
+      "status": "parsed",
+      "statements": 3,
+      "tokens": 58,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 372
+    },
+    {
+      "source": "html/reading/floating-point.en.md#L423",
+      "status": "parsed",
+      "statements": 6,
+      "tokens": 55,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 423
+    },
+    {
+      "source": "html/reading/floating-point.en.md#L459",
+      "status": "parsed",
+      "statements": 4,
+      "tokens": 34,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 459
+    },
+    {
+      "source": "html/reading/floating-point.en.md#L486",
+      "status": "parsed",
+      "statements": 7,
+      "tokens": 85,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 486
+    },
+    {
+      "source": "html/reading/floating-point.ru.md#L419",
+      "status": "parsed",
+      "statements": 6,
+      "tokens": 55,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 419
+    },
+    {
+      "source": "html/reading/floating-point.ru.md#L455",
+      "status": "parsed",
+      "statements": 4,
+      "tokens": 34,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 455
+    },
+    {
+      "source": "html/reading/floating-point.ru.md#L482",
+      "status": "parsed",
+      "statements": 7,
+      "tokens": 85,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 482
+    },
+    {
+      "source": "html/reading/fonts.en.md#L276",
+      "status": "parsed",
+      "statements": 2,
+      "tokens": 18,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 276
+    },
+    {
+      "source": "html/reading/fonts.en.md#L306",
+      "status": "parsed",
+      "statements": 2,
+      "tokens": 25,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 306
+    },
+    {
+      "source": "html/reading/fonts.en.md#L329",
+      "status": "parsed",
+      "statements": 3,
+      "tokens": 24,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 329
+    },
+    {
+      "source": "html/reading/fonts.ru.md#L272",
+      "status": "parsed",
+      "statements": 2,
+      "tokens": 18,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 272
+    },
+    {
+      "source": "html/reading/fonts.ru.md#L302",
+      "status": "parsed",
+      "statements": 2,
+      "tokens": 25,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 302
+    },
+    {
+      "source": "html/reading/fonts.ru.md#L325",
+      "status": "parsed",
+      "statements": 3,
+      "tokens": 24,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 325
+    },
+    {
+      "source": "html/reading/fourier.en.md#L1507",
+      "status": "parsed",
+      "statements": 6,
+      "tokens": 60,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 1507
+    },
+    {
+      "source": "html/reading/fourier.en.md#L1543",
+      "status": "parsed",
+      "statements": 5,
+      "tokens": 51,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 1543
+    },
+    {
+      "source": "html/reading/fourier.en.md#L1571",
+      "status": "parsed",
+      "statements": 6,
+      "tokens": 67,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 1571
+    },
+    {
+      "source": "html/reading/fourier.ru.md#L1503",
+      "status": "parsed",
+      "statements": 6,
+      "tokens": 60,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 1503
+    },
+    {
+      "source": "html/reading/fourier.ru.md#L1539",
+      "status": "parsed",
+      "statements": 5,
+      "tokens": 51,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 1539
+    },
+    {
+      "source": "html/reading/fourier.ru.md#L1567",
+      "status": "parsed",
+      "statements": 6,
+      "tokens": 67,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 1567
+    },
+    {
+      "source": "html/reading/geodata.en.md#L239",
+      "status": "parsed",
+      "statements": 5,
+      "tokens": 52,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 239
+    },
+    {
+      "source": "html/reading/geodata.en.md#L274",
+      "status": "parsed",
+      "statements": 6,
+      "tokens": 63,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 274
+    },
+    {
+      "source": "html/reading/geodata.en.md#L303",
+      "status": "parsed",
+      "statements": 4,
+      "tokens": 50,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 303
+    },
+    {
+      "source": "html/reading/geodata.ru.md#L235",
+      "status": "parsed",
+      "statements": 5,
+      "tokens": 52,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 235
+    },
+    {
+      "source": "html/reading/geodata.ru.md#L270",
+      "status": "parsed",
+      "statements": 6,
+      "tokens": 63,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 270
+    },
+    {
+      "source": "html/reading/geodata.ru.md#L299",
+      "status": "parsed",
+      "statements": 4,
+      "tokens": 50,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 299
+    },
+    {
+      "source": "html/reading/geodesy.en.md#L168",
+      "status": "parsed",
+      "statements": 4,
+      "tokens": 50,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 168
+    },
+    {
+      "source": "html/reading/geodesy.en.md#L202",
+      "status": "parsed",
+      "statements": 3,
+      "tokens": 39,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 202
+    },
+    {
+      "source": "html/reading/geodesy.en.md#L228",
+      "status": "parsed",
+      "statements": 6,
+      "tokens": 100,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 228
+    },
+    {
+      "source": "html/reading/geodesy.ru.md#L164",
+      "status": "parsed",
+      "statements": 4,
+      "tokens": 50,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 164
+    },
+    {
+      "source": "html/reading/geodesy.ru.md#L198",
+      "status": "parsed",
+      "statements": 3,
+      "tokens": 39,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 198
+    },
+    {
+      "source": "html/reading/geodesy.ru.md#L224",
+      "status": "parsed",
+      "statements": 6,
+      "tokens": 100,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 224
+    },
+    {
+      "source": "html/reading/graphics-pipeline.en.md#L1822",
+      "status": "parsed",
+      "statements": 5,
+      "tokens": 102,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 1822
+    },
+    {
+      "source": "html/reading/graphics-pipeline.en.md#L1857",
+      "status": "parsed",
+      "statements": 6,
+      "tokens": 144,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 1857
+    },
+    {
+      "source": "html/reading/graphics-pipeline.en.md#L1886",
+      "status": "parsed",
+      "statements": 7,
+      "tokens": 69,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 1886
+    },
+    {
+      "source": "html/reading/graphics-pipeline.ru.md#L1818",
+      "status": "parsed",
+      "statements": 5,
+      "tokens": 102,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 1818
+    },
+    {
+      "source": "html/reading/graphics-pipeline.ru.md#L1853",
+      "status": "parsed",
+      "statements": 6,
+      "tokens": 144,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 1853
+    },
+    {
+      "source": "html/reading/graphics-pipeline.ru.md#L1882",
+      "status": "parsed",
+      "statements": 7,
+      "tokens": 69,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 1882
+    },
+    {
+      "source": "html/reading/gui.en.md#L2262",
+      "status": "parsed",
+      "statements": 7,
+      "tokens": 64,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 2262
+    },
+    {
+      "source": "html/reading/gui.en.md#L2299",
+      "status": "parsed",
+      "statements": 8,
+      "tokens": 118,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 2299
+    },
+    {
+      "source": "html/reading/gui.en.md#L2330",
+      "status": "parsed",
+      "statements": 6,
+      "tokens": 73,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 2330
+    },
+    {
+      "source": "html/reading/gui.ru.md#L2258",
+      "status": "parsed",
+      "statements": 7,
+      "tokens": 64,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 2258
+    },
+    {
+      "source": "html/reading/gui.ru.md#L2295",
+      "status": "parsed",
+      "statements": 8,
+      "tokens": 118,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 2295
+    },
+    {
+      "source": "html/reading/gui.ru.md#L2326",
+      "status": "parsed",
+      "statements": 6,
+      "tokens": 73,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 2326
+    },
+    {
+      "source": "html/reading/hash-authentication.en.md#L139",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 9,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 139
+    },
+    {
+      "source": "html/reading/hash-authentication.en.md#L157",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 9,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 157
+    },
+    {
+      "source": "html/reading/hash-authentication.en.md#L179",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 11,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 179
+    },
+    {
+      "source": "html/reading/hash-authentication.ru.md#L135",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 9,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 135
+    },
+    {
+      "source": "html/reading/hash-authentication.ru.md#L153",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 9,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 153
+    },
+    {
+      "source": "html/reading/hash-authentication.ru.md#L175",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 11,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 175
+    },
+    {
+      "source": "html/reading/html-dom.en.md#L660",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 660
+    },
+    {
+      "source": "html/reading/html-dom.en.md#L678",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 678
+    },
+    {
+      "source": "html/reading/html-dom.en.md#L700",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 9,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 700
+    },
+    {
+      "source": "html/reading/html-dom.ru.md#L656",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 656
+    },
+    {
+      "source": "html/reading/html-dom.ru.md#L674",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 674
+    },
+    {
+      "source": "html/reading/html-dom.ru.md#L696",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 9,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 696
+    },
+    {
+      "source": "html/reading/http.en.md#L274",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 5,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 274
+    },
+    {
+      "source": "html/reading/http.en.md#L292",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 6,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 292
+    },
+    {
+      "source": "html/reading/http.en.md#L314",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 6,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 314
+    },
+    {
+      "source": "html/reading/http.ru.md#L270",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 5,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 270
+    },
+    {
+      "source": "html/reading/http.ru.md#L288",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 6,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 288
+    },
+    {
+      "source": "html/reading/http.ru.md#L310",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 6,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 310
+    },
+    {
+      "source": "html/reading/integration.en.md#L89",
+      "status": "parsed",
+      "statements": 8,
+      "tokens": 92,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 89
+    },
+    {
+      "source": "html/reading/integration.en.md#L127",
+      "status": "parsed",
+      "statements": 12,
+      "tokens": 118,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 127
+    },
+    {
+      "source": "html/reading/integration.en.md#L162",
+      "status": "parsed",
+      "statements": 5,
+      "tokens": 60,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 162
+    },
+    {
+      "source": "html/reading/integration.ru.md#L85",
+      "status": "parsed",
+      "statements": 8,
+      "tokens": 92,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 85
+    },
+    {
+      "source": "html/reading/integration.ru.md#L123",
+      "status": "parsed",
+      "statements": 12,
+      "tokens": 118,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 123
+    },
+    {
+      "source": "html/reading/integration.ru.md#L158",
+      "status": "parsed",
+      "statements": 5,
+      "tokens": 60,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 158
+    },
+    {
+      "source": "html/reading/jit-executables.en.md#L284",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 284
+    },
+    {
+      "source": "html/reading/jit-executables.en.md#L302",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 302
+    },
+    {
+      "source": "html/reading/jit-executables.en.md#L324",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 324
+    },
+    {
+      "source": "html/reading/jit-executables.ru.md#L280",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 280
+    },
+    {
+      "source": "html/reading/jit-executables.ru.md#L298",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 298
+    },
+    {
+      "source": "html/reading/jit-executables.ru.md#L320",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 320
+    },
+    {
+      "source": "html/reading/json.en.md#L268",
+      "status": "parsed",
+      "statements": 3,
+      "tokens": 25,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 268
+    },
+    {
+      "source": "html/reading/json.en.md#L288",
+      "status": "parsed",
+      "statements": 4,
+      "tokens": 40,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 288
+    },
+    {
+      "source": "html/reading/json.en.md#L313",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 313
+    },
+    {
+      "source": "html/reading/json.ru.md#L264",
+      "status": "parsed",
+      "statements": 3,
+      "tokens": 25,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 264
+    },
+    {
+      "source": "html/reading/json.ru.md#L284",
+      "status": "parsed",
+      "statements": 4,
+      "tokens": 40,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 284
+    },
+    {
+      "source": "html/reading/json.ru.md#L309",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 309
+    },
+    {
+      "source": "html/reading/key-value.en.md#L334",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 11,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 334
+    },
+    {
+      "source": "html/reading/key-value.en.md#L352",
+      "status": "parsed",
+      "statements": 2,
+      "tokens": 22,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 352
+    },
+    {
+      "source": "html/reading/key-value.en.md#L375",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 9,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 375
+    },
+    {
+      "source": "html/reading/key-value.ru.md#L330",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 11,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 330
+    },
+    {
+      "source": "html/reading/key-value.ru.md#L348",
+      "status": "parsed",
+      "statements": 2,
+      "tokens": 22,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 348
+    },
+    {
+      "source": "html/reading/key-value.ru.md#L371",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 9,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 371
+    },
+    {
+      "source": "html/reading/keys-randomness.en.md#L105",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 7,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 105
+    },
+    {
+      "source": "html/reading/keys-randomness.en.md#L123",
+      "status": "parsed",
+      "statements": 2,
+      "tokens": 17,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 123
+    },
+    {
+      "source": "html/reading/keys-randomness.en.md#L146",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 7,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 146
+    },
+    {
+      "source": "html/reading/keys-randomness.ru.md#L101",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 7,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 101
+    },
+    {
+      "source": "html/reading/keys-randomness.ru.md#L119",
+      "status": "parsed",
+      "statements": 2,
+      "tokens": 17,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 119
+    },
+    {
+      "source": "html/reading/keys-randomness.ru.md#L142",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 7,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 142
+    },
+    {
+      "source": "html/reading/maps-hashes.en.md#L825",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 825
+    },
+    {
+      "source": "html/reading/maps-hashes.en.md#L843",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 7,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 843
+    },
+    {
+      "source": "html/reading/maps-hashes.en.md#L865",
+      "status": "parsed",
+      "statements": 3,
+      "tokens": 22,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 865
+    },
+    {
+      "source": "html/reading/maps-hashes.ru.md#L821",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 821
+    },
+    {
+      "source": "html/reading/maps-hashes.ru.md#L839",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 7,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 839
+    },
+    {
+      "source": "html/reading/maps-hashes.ru.md#L861",
+      "status": "parsed",
+      "statements": 3,
+      "tokens": 22,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 861
+    },
+    {
+      "source": "html/reading/markdown.en.md#L97",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 13,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 97
+    },
+    {
+      "source": "html/reading/markdown.en.md#L115",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 13,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 115
+    },
+    {
+      "source": "html/reading/markdown.en.md#L137",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 11,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 137
+    },
+    {
+      "source": "html/reading/markdown.ru.md#L93",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 13,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 93
+    },
+    {
+      "source": "html/reading/markdown.ru.md#L111",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 13,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 111
+    },
+    {
+      "source": "html/reading/markdown.ru.md#L133",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 11,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 133
+    },
+    {
+      "source": "html/reading/memory.en.md#L190",
+      "status": "parsed",
+      "statements": 3,
+      "tokens": 20,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 190
+    },
+    {
+      "source": "html/reading/memory.en.md#L210",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 11,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 210
+    },
+    {
+      "source": "html/reading/memory.en.md#L232",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 9,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 232
+    },
+    {
+      "source": "html/reading/memory.ru.md#L186",
+      "status": "parsed",
+      "statements": 3,
+      "tokens": 20,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 186
+    },
+    {
+      "source": "html/reading/memory.ru.md#L206",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 11,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 206
+    },
+    {
+      "source": "html/reading/memory.ru.md#L228",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 9,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 228
+    },
+    {
+      "source": "html/reading/modems.en.md#L415",
+      "status": "parsed",
+      "statements": 6,
+      "tokens": 69,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 415
+    },
+    {
+      "source": "html/reading/modems.en.md#L451",
+      "status": "parsed",
+      "statements": 6,
+      "tokens": 62,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 451
+    },
+    {
+      "source": "html/reading/modems.en.md#L480",
+      "status": "parsed",
+      "statements": 6,
+      "tokens": 105,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 480
+    },
+    {
+      "source": "html/reading/modems.ru.md#L411",
+      "status": "parsed",
+      "statements": 6,
+      "tokens": 69,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 411
+    },
+    {
+      "source": "html/reading/modems.ru.md#L447",
+      "status": "parsed",
+      "statements": 6,
+      "tokens": 62,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 447
+    },
+    {
+      "source": "html/reading/modems.ru.md#L476",
+      "status": "parsed",
+      "statements": 6,
+      "tokens": 105,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 476
+    },
+    {
+      "source": "html/reading/mqtt.en.md#L309",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 309
+    },
+    {
+      "source": "html/reading/mqtt.en.md#L327",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 11,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 327
+    },
+    {
+      "source": "html/reading/mqtt.en.md#L349",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 349
+    },
+    {
+      "source": "html/reading/mqtt.ru.md#L305",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 305
+    },
+    {
+      "source": "html/reading/mqtt.ru.md#L323",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 11,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 323
+    },
+    {
+      "source": "html/reading/mqtt.ru.md#L345",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 345
+    },
+    {
+      "source": "html/reading/music-synthesis.en.md#L82",
+      "status": "parsed",
+      "statements": 5,
+      "tokens": 134,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 82
+    },
+    {
+      "source": "html/reading/music-synthesis.en.md#L117",
+      "status": "parsed",
+      "statements": 3,
+      "tokens": 49,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 117
+    },
+    {
+      "source": "html/reading/music-synthesis.en.md#L143",
+      "status": "parsed",
+      "statements": 3,
+      "tokens": 24,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 143
+    },
+    {
+      "source": "html/reading/music-synthesis.ru.md#L78",
+      "status": "parsed",
+      "statements": 5,
+      "tokens": 134,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 78
+    },
+    {
+      "source": "html/reading/music-synthesis.ru.md#L113",
+      "status": "parsed",
+      "statements": 3,
+      "tokens": 49,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 113
+    },
+    {
+      "source": "html/reading/music-synthesis.ru.md#L139",
+      "status": "parsed",
+      "statements": 3,
+      "tokens": 24,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 139
+    },
+    {
+      "source": "html/reading/names-addresses.en.md#L191",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 10,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 191
+    },
+    {
+      "source": "html/reading/names-addresses.en.md#L209",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 11,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 209
+    },
+    {
+      "source": "html/reading/names-addresses.en.md#L231",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 13,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 231
+    },
+    {
+      "source": "html/reading/names-addresses.ru.md#L187",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 10,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 187
+    },
+    {
+      "source": "html/reading/names-addresses.ru.md#L205",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 11,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 205
+    },
+    {
+      "source": "html/reading/names-addresses.ru.md#L227",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 13,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 227
+    },
+    {
+      "source": "html/reading/neural-networks.en.md#L1331",
+      "status": "parsed",
+      "statements": 5,
+      "tokens": 66,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 1331
+    },
+    {
+      "source": "html/reading/neural-networks.en.md#L1366",
+      "status": "parsed",
+      "statements": 8,
+      "tokens": 98,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 1366
+    },
+    {
+      "source": "html/reading/neural-networks.en.md#L1397",
+      "status": "parsed",
+      "statements": 7,
+      "tokens": 82,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 1397
+    },
+    {
+      "source": "html/reading/neural-networks.ru.md#L1327",
+      "status": "parsed",
+      "statements": 5,
+      "tokens": 66,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 1327
+    },
+    {
+      "source": "html/reading/neural-networks.ru.md#L1362",
+      "status": "parsed",
+      "statements": 8,
+      "tokens": 98,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 1362
+    },
+    {
+      "source": "html/reading/neural-networks.ru.md#L1393",
+      "status": "parsed",
+      "statements": 7,
+      "tokens": 82,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 1393
+    },
+    {
+      "source": "html/reading/optimization.en.md#L151",
+      "status": "parsed",
+      "statements": 7,
+      "tokens": 89,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 151
+    },
+    {
+      "source": "html/reading/optimization.en.md#L188",
+      "status": "parsed",
+      "statements": 7,
+      "tokens": 113,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 188
+    },
+    {
+      "source": "html/reading/optimization.en.md#L218",
+      "status": "parsed",
+      "statements": 8,
+      "tokens": 90,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 218
+    },
+    {
+      "source": "html/reading/optimization.ru.md#L147",
+      "status": "parsed",
+      "statements": 7,
+      "tokens": 89,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 147
+    },
+    {
+      "source": "html/reading/optimization.ru.md#L184",
+      "status": "parsed",
+      "statements": 7,
+      "tokens": 113,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 184
+    },
+    {
+      "source": "html/reading/optimization.ru.md#L214",
+      "status": "parsed",
+      "statements": 8,
+      "tokens": 90,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 214
+    },
+    {
+      "source": "html/reading/patterns-parsing.en.md#L133",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 6,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 133
+    },
+    {
+      "source": "html/reading/patterns-parsing.en.md#L151",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 151
+    },
+    {
+      "source": "html/reading/patterns-parsing.en.md#L173",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 173
+    },
+    {
+      "source": "html/reading/patterns-parsing.ru.md#L129",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 6,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 129
+    },
+    {
+      "source": "html/reading/patterns-parsing.ru.md#L147",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 147
+    },
+    {
+      "source": "html/reading/patterns-parsing.ru.md#L169",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 169
+    },
+    {
+      "source": "html/reading/pdf-print.en.md#L515",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 14,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 515
+    },
+    {
+      "source": "html/reading/pdf-print.en.md#L533",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 15,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 533
+    },
+    {
+      "source": "html/reading/pdf-print.en.md#L555",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 9,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 555
+    },
+    {
+      "source": "html/reading/pdf-print.ru.md#L511",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 14,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 511
+    },
+    {
+      "source": "html/reading/pdf-print.ru.md#L529",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 15,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 529
+    },
+    {
+      "source": "html/reading/pdf-print.ru.md#L551",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 9,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 551
+    },
+    {
+      "source": "html/reading/pixels.en.md#L761",
+      "status": "parsed",
+      "statements": 5,
+      "tokens": 87,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 761
+    },
+    {
+      "source": "html/reading/pixels.en.md#L796",
+      "status": "parsed",
+      "statements": 5,
+      "tokens": 33,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 796
+    },
+    {
+      "source": "html/reading/pixels.en.md#L824",
+      "status": "parsed",
+      "statements": 4,
+      "tokens": 48,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 824
+    },
+    {
+      "source": "html/reading/pixels.ru.md#L757",
+      "status": "parsed",
+      "statements": 5,
+      "tokens": 87,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 757
+    },
+    {
+      "source": "html/reading/pixels.ru.md#L792",
+      "status": "parsed",
+      "statements": 5,
+      "tokens": 33,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 792
+    },
+    {
+      "source": "html/reading/pixels.ru.md#L820",
+      "status": "parsed",
+      "statements": 4,
+      "tokens": 48,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 820
+    },
+    {
+      "source": "html/reading/portable-c.en.md#L373",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 6,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 373
+    },
+    {
+      "source": "html/reading/portable-c.en.md#L391",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 10,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 391
+    },
+    {
+      "source": "html/reading/portable-c.en.md#L413",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 413
+    },
+    {
+      "source": "html/reading/portable-c.ru.md#L369",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 6,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 369
+    },
+    {
+      "source": "html/reading/portable-c.ru.md#L387",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 10,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 387
+    },
+    {
+      "source": "html/reading/portable-c.ru.md#L409",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 409
+    },
+    {
+      "source": "html/reading/public-key.en.md#L147",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 147
+    },
+    {
+      "source": "html/reading/public-key.en.md#L165",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 10,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 165
+    },
+    {
+      "source": "html/reading/public-key.en.md#L187",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 9,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 187
+    },
+    {
+      "source": "html/reading/public-key.ru.md#L143",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 143
+    },
+    {
+      "source": "html/reading/public-key.ru.md#L161",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 10,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 161
+    },
+    {
+      "source": "html/reading/public-key.ru.md#L183",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 9,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 183
+    },
+    {
+      "source": "html/reading/random-sampling.en.md#L596",
+      "status": "parsed",
+      "statements": 8,
+      "tokens": 61,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 596
+    },
+    {
+      "source": "html/reading/random-sampling.en.md#L634",
+      "status": "parsed",
+      "statements": 7,
+      "tokens": 53,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 634
+    },
+    {
+      "source": "html/reading/random-sampling.en.md#L664",
+      "status": "parsed",
+      "statements": 6,
+      "tokens": 63,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 664
+    },
+    {
+      "source": "html/reading/random-sampling.ru.md#L592",
+      "status": "parsed",
+      "statements": 8,
+      "tokens": 61,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 592
+    },
+    {
+      "source": "html/reading/random-sampling.ru.md#L630",
+      "status": "parsed",
+      "statements": 7,
+      "tokens": 53,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 630
+    },
+    {
+      "source": "html/reading/random-sampling.ru.md#L660",
+      "status": "parsed",
+      "statements": 6,
+      "tokens": 63,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 660
+    },
+    {
+      "source": "html/reading/raster-vector.en.md#L136",
+      "status": "parsed",
+      "statements": 6,
+      "tokens": 140,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 136
+    },
+    {
+      "source": "html/reading/raster-vector.en.md#L172",
+      "status": "parsed",
+      "statements": 4,
+      "tokens": 48,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 172
+    },
+    {
+      "source": "html/reading/raster-vector.en.md#L199",
+      "status": "parsed",
+      "statements": 7,
+      "tokens": 105,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 199
+    },
+    {
+      "source": "html/reading/raster-vector.ru.md#L132",
+      "status": "parsed",
+      "statements": 6,
+      "tokens": 140,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 132
+    },
+    {
+      "source": "html/reading/raster-vector.ru.md#L168",
+      "status": "parsed",
+      "statements": 4,
+      "tokens": 48,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 168
+    },
+    {
+      "source": "html/reading/raster-vector.ru.md#L195",
+      "status": "parsed",
+      "statements": 7,
+      "tokens": 105,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 195
+    },
+    {
+      "source": "html/reading/scientific-arrays.en.md#L108",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 10,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 108
+    },
+    {
+      "source": "html/reading/scientific-arrays.en.md#L126",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 12,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 126
+    },
+    {
+      "source": "html/reading/scientific-arrays.en.md#L148",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 148
+    },
+    {
+      "source": "html/reading/scientific-arrays.ru.md#L104",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 10,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 104
+    },
+    {
+      "source": "html/reading/scientific-arrays.ru.md#L122",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 12,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 122
+    },
+    {
+      "source": "html/reading/scientific-arrays.ru.md#L144",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 144
+    },
+    {
+      "source": "html/reading/sensor-fusion.en.md#L247",
+      "status": "parsed",
+      "statements": 4,
+      "tokens": 85,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 247
+    },
+    {
+      "source": "html/reading/sensor-fusion.en.md#L281",
+      "status": "parsed",
+      "statements": 4,
+      "tokens": 56,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 281
+    },
+    {
+      "source": "html/reading/sensor-fusion.en.md#L308",
+      "status": "parsed",
+      "statements": 3,
+      "tokens": 73,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 308
+    },
+    {
+      "source": "html/reading/sensor-fusion.ru.md#L243",
+      "status": "parsed",
+      "statements": 4,
+      "tokens": 85,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 243
+    },
+    {
+      "source": "html/reading/sensor-fusion.ru.md#L277",
+      "status": "parsed",
+      "statements": 4,
+      "tokens": 56,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 277
+    },
+    {
+      "source": "html/reading/sensor-fusion.ru.md#L304",
+      "status": "parsed",
+      "statements": 3,
+      "tokens": 73,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 304
+    },
+    {
+      "source": "html/reading/sockets.en.md#L467",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 467
+    },
+    {
+      "source": "html/reading/sockets.en.md#L485",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 485
+    },
+    {
+      "source": "html/reading/sockets.en.md#L507",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 507
+    },
+    {
+      "source": "html/reading/sockets.ru.md#L463",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 463
+    },
+    {
+      "source": "html/reading/sockets.ru.md#L481",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 481
+    },
+    {
+      "source": "html/reading/sockets.ru.md#L503",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 503
+    },
+    {
+      "source": "html/reading/spatial-index.en.md#L279",
+      "status": "parsed",
+      "statements": 6,
+      "tokens": 99,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 279
+    },
+    {
+      "source": "html/reading/spatial-index.en.md#L315",
+      "status": "parsed",
+      "statements": 6,
+      "tokens": 106,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 315
+    },
+    {
+      "source": "html/reading/spatial-index.en.md#L344",
+      "status": "parsed",
+      "statements": 7,
+      "tokens": 102,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 344
+    },
+    {
+      "source": "html/reading/spatial-index.ru.md#L275",
+      "status": "parsed",
+      "statements": 6,
+      "tokens": 99,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 275
+    },
+    {
+      "source": "html/reading/spatial-index.ru.md#L311",
+      "status": "parsed",
+      "statements": 6,
+      "tokens": 106,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 311
+    },
+    {
+      "source": "html/reading/spatial-index.ru.md#L340",
+      "status": "parsed",
+      "statements": 7,
+      "tokens": 102,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 340
+    },
+    {
+      "source": "html/reading/special-functions.en.md#L80",
+      "status": "parsed",
+      "statements": 5,
+      "tokens": 38,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 80
+    },
+    {
+      "source": "html/reading/special-functions.en.md#L115",
+      "status": "parsed",
+      "statements": 5,
+      "tokens": 44,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 115
+    },
+    {
+      "source": "html/reading/special-functions.en.md#L143",
+      "status": "parsed",
+      "statements": 5,
+      "tokens": 51,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 143
+    },
+    {
+      "source": "html/reading/special-functions.ru.md#L76",
+      "status": "parsed",
+      "statements": 5,
+      "tokens": 38,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 76
+    },
+    {
+      "source": "html/reading/special-functions.ru.md#L111",
+      "status": "parsed",
+      "statements": 5,
+      "tokens": 44,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 111
+    },
+    {
+      "source": "html/reading/special-functions.ru.md#L139",
+      "status": "parsed",
+      "statements": 5,
+      "tokens": 51,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 139
+    },
+    {
+      "source": "html/reading/splines.en.md#L85",
+      "status": "parsed",
+      "statements": 5,
+      "tokens": 90,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 85
+    },
+    {
+      "source": "html/reading/splines.en.md#L120",
+      "status": "parsed",
+      "statements": 5,
+      "tokens": 77,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 120
+    },
+    {
+      "source": "html/reading/splines.en.md#L148",
+      "status": "parsed",
+      "statements": 7,
+      "tokens": 46,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 148
+    },
+    {
+      "source": "html/reading/splines.ru.md#L81",
+      "status": "parsed",
+      "statements": 5,
+      "tokens": 90,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 81
+    },
+    {
+      "source": "html/reading/splines.ru.md#L116",
+      "status": "parsed",
+      "statements": 5,
+      "tokens": 77,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 116
+    },
+    {
+      "source": "html/reading/splines.ru.md#L144",
+      "status": "parsed",
+      "statements": 7,
+      "tokens": 46,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 144
+    },
+    {
+      "source": "html/reading/spreadsheets.en.md#L98",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 98
+    },
+    {
+      "source": "html/reading/spreadsheets.en.md#L116",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 9,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 116
+    },
+    {
+      "source": "html/reading/spreadsheets.en.md#L138",
+      "status": "parsed",
+      "statements": 2,
+      "tokens": 17,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 138
+    },
+    {
+      "source": "html/reading/spreadsheets.ru.md#L94",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 94
+    },
+    {
+      "source": "html/reading/spreadsheets.ru.md#L112",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 9,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 112
+    },
+    {
+      "source": "html/reading/spreadsheets.ru.md#L134",
+      "status": "parsed",
+      "statements": 2,
+      "tokens": 17,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 134
+    },
+    {
+      "source": "html/reading/sprites.en.md#L86",
+      "status": "parsed",
+      "statements": 8,
+      "tokens": 66,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 86
+    },
+    {
+      "source": "html/reading/sprites.en.md#L124",
+      "status": "parsed",
+      "statements": 3,
+      "tokens": 31,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 124
+    },
+    {
+      "source": "html/reading/sprites.en.md#L150",
+      "status": "parsed",
+      "statements": 7,
+      "tokens": 162,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 150
+    },
+    {
+      "source": "html/reading/sprites.ru.md#L82",
+      "status": "parsed",
+      "statements": 8,
+      "tokens": 66,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 82
+    },
+    {
+      "source": "html/reading/sprites.ru.md#L120",
+      "status": "parsed",
+      "statements": 3,
+      "tokens": 31,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 120
+    },
+    {
+      "source": "html/reading/sprites.ru.md#L146",
+      "status": "parsed",
+      "statements": 7,
+      "tokens": 162,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 146
+    },
+    {
+      "source": "html/reading/sql.en.md#L434",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 13,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 434
+    },
+    {
+      "source": "html/reading/sql.en.md#L452",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 10,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 452
+    },
+    {
+      "source": "html/reading/sql.en.md#L474",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 474
+    },
+    {
+      "source": "html/reading/sql.ru.md#L430",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 13,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 430
+    },
+    {
+      "source": "html/reading/sql.ru.md#L448",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 10,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 448
+    },
+    {
+      "source": "html/reading/sql.ru.md#L470",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 470
+    },
+    {
+      "source": "html/reading/ssh-files.en.md#L300",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 10,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 300
+    },
+    {
+      "source": "html/reading/ssh-files.en.md#L318",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 10,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 318
+    },
+    {
+      "source": "html/reading/ssh-files.en.md#L340",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 340
+    },
+    {
+      "source": "html/reading/ssh-files.ru.md#L296",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 10,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 296
+    },
+    {
+      "source": "html/reading/ssh-files.ru.md#L314",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 10,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 314
+    },
+    {
+      "source": "html/reading/ssh-files.ru.md#L336",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 336
+    },
+    {
+      "source": "html/reading/terminal.en.md#L258",
+      "status": "parsed",
+      "statements": 5,
+      "tokens": 67,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 258
+    },
+    {
+      "source": "html/reading/terminal.en.md#L295",
+      "status": "parsed",
+      "statements": 4,
+      "tokens": 48,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 295
+    },
+    {
+      "source": "html/reading/terminal.en.md#L322",
+      "status": "parsed",
+      "statements": 5,
+      "tokens": 87,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 322
+    },
+    {
+      "source": "html/reading/terminal.ru.md#L254",
+      "status": "parsed",
+      "statements": 5,
+      "tokens": 67,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 254
+    },
+    {
+      "source": "html/reading/terminal.ru.md#L291",
+      "status": "parsed",
+      "statements": 4,
+      "tokens": 48,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 291
+    },
+    {
+      "source": "html/reading/terminal.ru.md#L318",
+      "status": "parsed",
+      "statements": 5,
+      "tokens": 87,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 318
+    },
+    {
+      "source": "html/reading/threads-locks.en.md#L295",
+      "status": "parsed",
+      "statements": 5,
+      "tokens": 39,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 295
+    },
+    {
+      "source": "html/reading/threads-locks.en.md#L317",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 12,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 317
+    },
+    {
+      "source": "html/reading/threads-locks.en.md#L339",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 339
+    },
+    {
+      "source": "html/reading/threads-locks.ru.md#L291",
+      "status": "parsed",
+      "statements": 5,
+      "tokens": 39,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 291
+    },
+    {
+      "source": "html/reading/threads-locks.ru.md#L313",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 12,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 313
+    },
+    {
+      "source": "html/reading/threads-locks.ru.md#L335",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 335
+    },
+    {
+      "source": "html/reading/tilemaps.en.md#L86",
+      "status": "parsed",
+      "statements": 6,
+      "tokens": 119,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 86
+    },
+    {
+      "source": "html/reading/tilemaps.en.md#L122",
+      "status": "parsed",
+      "statements": 3,
+      "tokens": 31,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 122
+    },
+    {
+      "source": "html/reading/tilemaps.en.md#L148",
+      "status": "parsed",
+      "statements": 5,
+      "tokens": 83,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 148
+    },
+    {
+      "source": "html/reading/tilemaps.ru.md#L82",
+      "status": "parsed",
+      "statements": 6,
+      "tokens": 119,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 82
+    },
+    {
+      "source": "html/reading/tilemaps.ru.md#L118",
+      "status": "parsed",
+      "statements": 3,
+      "tokens": 31,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 118
+    },
+    {
+      "source": "html/reading/tilemaps.ru.md#L144",
+      "status": "parsed",
+      "statements": 5,
+      "tokens": 83,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 144
+    },
+    {
+      "source": "html/reading/unicode-text.en.md#L681",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 6,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 681
+    },
+    {
+      "source": "html/reading/unicode-text.en.md#L699",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 6,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 699
+    },
+    {
+      "source": "html/reading/unicode-text.en.md#L721",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 6,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 721
+    },
+    {
+      "source": "html/reading/unicode-text.ru.md#L677",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 6,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 677
+    },
+    {
+      "source": "html/reading/unicode-text.ru.md#L695",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 6,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 695
+    },
+    {
+      "source": "html/reading/unicode-text.ru.md#L717",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 6,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 717
+    },
+    {
+      "source": "html/reading/vectors-transforms.en.md#L809",
+      "status": "parsed",
+      "statements": 5,
+      "tokens": 46,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 809
+    },
+    {
+      "source": "html/reading/vectors-transforms.en.md#L844",
+      "status": "parsed",
+      "statements": 7,
+      "tokens": 66,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 844
+    },
+    {
+      "source": "html/reading/vectors-transforms.en.md#L874",
+      "status": "parsed",
+      "statements": 6,
+      "tokens": 78,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 874
+    },
+    {
+      "source": "html/reading/vectors-transforms.ru.md#L805",
+      "status": "parsed",
+      "statements": 5,
+      "tokens": 46,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 805
+    },
+    {
+      "source": "html/reading/vectors-transforms.ru.md#L840",
+      "status": "parsed",
+      "statements": 7,
+      "tokens": 66,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 840
+    },
+    {
+      "source": "html/reading/vectors-transforms.ru.md#L870",
+      "status": "parsed",
+      "statements": 6,
+      "tokens": 78,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 870
+    },
+    {
+      "source": "html/reading/video-frames.en.md#L394",
+      "status": "parsed",
+      "statements": 3,
+      "tokens": 20,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 394
+    },
+    {
+      "source": "html/reading/video-frames.en.md#L449",
+      "status": "parsed",
+      "statements": 2,
+      "tokens": 19,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 449
+    },
+    {
+      "source": "html/reading/video-frames.en.md#L474",
+      "status": "parsed",
+      "statements": 3,
+      "tokens": 47,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 474
+    },
+    {
+      "source": "html/reading/video-frames.ru.md#L394",
+      "status": "parsed",
+      "statements": 3,
+      "tokens": 20,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 394
+    },
+    {
+      "source": "html/reading/video-frames.ru.md#L449",
+      "status": "parsed",
+      "statements": 2,
+      "tokens": 19,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 449
+    },
+    {
+      "source": "html/reading/video-frames.ru.md#L474",
+      "status": "parsed",
+      "statements": 3,
+      "tokens": 47,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 474
+    },
+    {
+      "source": "html/reading/xml.en.md#L111",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 9,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 111
+    },
+    {
+      "source": "html/reading/xml.en.md#L129",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 9,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 129
+    },
+    {
+      "source": "html/reading/xml.en.md#L151",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 151
+    },
+    {
+      "source": "html/reading/xml.ru.md#L107",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 9,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 107
+    },
+    {
+      "source": "html/reading/xml.ru.md#L125",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 9,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 125
+    },
+    {
+      "source": "html/reading/xml.ru.md#L147",
+      "status": "parsed",
+      "statements": 1,
+      "tokens": 8,
+      "errors": [],
+      "unsupported": [],
+      "intentionalInvalidExample": false,
+      "documentLine": 147
+    }
+  ],
+  "execution": "completed",
+  "total": 426,
+  "nextOffset": null,
+  "result": "accepted",
+  "invalidExamplePolicy": "nearby prose marks likely intentional negatives for review; no semantic proof"
+}

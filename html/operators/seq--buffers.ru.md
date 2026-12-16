@@ -26,14 +26,14 @@ APR brigade связывает последовательность buckets. Buc
 | `b`, `bb`, `len`, `e`, `bbIn`, `bbOut`, `point`, `after_point` | Brigade и bucket, граница разбиения или диапазон чтения. Maxbytes ограничивает передаваемые байты, block выбирает ожидание данных. |
 | `flush`, `ctx`, `str`, `vec`, `nvec`, `fmt`, `varargs`, `va` | Данные для brigade, массив буферов или форматированный текст. Flush вызывается с ctx при необходимости вывести накопленные buckets. |
 
-- [`seq\brigade_cleanup`](../../docs/core_catalog/bindings/seq.lm2#L1919)
+- [`seq.brigade_cleanup`](../../docs/core_catalog/bindings/seq.lm2#L1919)
 
   опустошить целую бригаду ведер. Это включает в себя уничтожение всех сегментов в списке задач бригады. Это похоже на apr_brigade_destroy(), за исключением того, что он не отменяет регистрацию function очистки пула бригады. Обычно вам следует использовать apr_brigade_destroy(). Эта function может быть полезна в ситуациях, когда у вас есть одна бригада, которую вы хотите использовать повторно много раз, уничтожая все сегменты в бригаде и добавляя в нее новые сегменты позже.
 
   **Форма вызова [`apr_brigade_cleanup`](../../docs/core_catalog/bindings/seq.lm2#L1919):**
 
   ```lm2
-  seq\apr_util\brigade_cleanup(input_data)
+  seq.apr_util\brigade_cleanup(input_data)
   ```
 
   **Реализация C:** [apr_brigade.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=ru#line-37)
@@ -46,7 +46,7 @@ APR brigade связывает последовательность buckets. Buc
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\brigade_create`](../../docs/core_catalog/bindings/seq.lm2#L1727)
+- [`seq.brigade_create`](../../docs/core_catalog/bindings/seq.lm2#L1727)
 
   Создайте новую бригаду ведер. Ковшовая бригада изначально пуста.
 
@@ -55,7 +55,7 @@ APR brigade связывает последовательность buckets. Buc
   **Форма вызова [`apr_brigade_create`](../../docs/core_catalog/bindings/seq.lm2#L1727):**
 
   ```lm2
-  seq\apr_util\brigade_create(input_p input_list)
+  seq.apr_util\brigade_create(input_p input_list)
   ```
 
   **Реализация C:** [apr_brigade.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=ru#line-56)
@@ -68,14 +68,14 @@ APR brigade связывает последовательность buckets. Buc
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\brigade_destroy`](../../docs/core_catalog/bindings/seq.lm2#L2020)
+- [`seq.brigade_destroy`](../../docs/core_catalog/bindings/seq.lm2#L2020)
 
   уничтожить целую бригаду ведер. Это включает в себя уничтожение всех сегментов в списке задач бригады.
 
   **Форма вызова [`apr_brigade_destroy`](../../docs/core_catalog/bindings/seq.lm2#L2020):**
 
   ```lm2
-  seq\apr_util\brigade_destroy(input_b)
+  seq.apr_util\brigade_destroy(input_b)
   ```
 
   **Реализация C:** [apr_brigade.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=ru#line-50)
@@ -88,14 +88,14 @@ APR brigade связывает последовательность buckets. Buc
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`seq\brigade_flatten`](../../docs/core_catalog/bindings/seq.lm2#L1397)
+- [`seq.brigade_flatten`](../../docs/core_catalog/bindings/seq.lm2#L1397)
 
   Возьмите бригаду ведра и сохраните данные в плоском char*.
 
   **Форма вызова [`apr_brigade_flatten`](../../docs/core_catalog/bindings/seq.lm2#L1397):**
 
   ```lm2
-  seq\apr_util\brigade_flatten(input_bb input_c input_len)
+  seq.apr_util\brigade_flatten(input_bb input_c input_len)
   ```
 
   **Реализация C:** [apr_brigade.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=ru#line-223)
@@ -108,7 +108,7 @@ APR brigade связывает последовательность buckets. Buc
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\brigade_insert_file`](../../docs/core_catalog/bindings/seq.lm2#L1381)
+- [`seq.brigade_insert_file`](../../docs/core_catalog/bindings/seq.lm2#L1381)
 
   Служебная function для вставки файла (или сегмента файла) в конец бригады. Файл разбивается на несколько сегментов, если он превышает максимальный размер, который может быть представлен одним блоком.
 
@@ -117,7 +117,7 @@ APR brigade связывает последовательность buckets. Buc
   **Форма вызова [`apr_brigade_insert_file`](../../docs/core_catalog/bindings/seq.lm2#L1381):**
 
   ```lm2
-  seq\apr_util\brigade_insert_file(input_bb input_f input_start input_len input_p)
+  seq.apr_util\brigade_insert_file(input_bb input_f input_start input_len input_p)
   ```
 
   **Реализация C:** [apr_brigade.c:717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=ru#line-717)
@@ -130,14 +130,14 @@ APR brigade связывает последовательность buckets. Buc
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`seq\brigade_length`](../../docs/core_catalog/bindings/seq.lm2#L1310)
+- [`seq.brigade_length`](../../docs/core_catalog/bindings/seq.lm2#L1310)
 
   Возвращает общую длину бригады.
 
   **Форма вызова [`apr_brigade_length`](../../docs/core_catalog/bindings/seq.lm2#L1310):**
 
   ```lm2
-  seq\apr_util\brigade_length(input_bb input_read_all input_length)
+  seq.apr_util\brigade_length(input_bb input_read_all input_length)
   ```
 
   <a id="worked-capi_94d289b68256a79d"></a>
@@ -146,7 +146,7 @@ APR brigade связывает последовательность buckets. Buc
   Вызовем `brigade_length` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  observed :seq\apr_util\apr_status_t seq\apr_util\brigade_length(bb read_all length)
+  observed :seq.apr_util\apr_status_t seq.apr_util\brigade_length(bb read_all length)
   matched :int (observed = expectedStatus)
   ```
 
@@ -162,7 +162,7 @@ APR brigade связывает последовательность buckets. Buc
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\brigade_partition`](../../docs/core_catalog/bindings/seq.lm2#L1294)
+- [`seq.brigade_partition`](../../docs/core_catalog/bindings/seq.lm2#L1294)
 
   Разделить бригаду сегментов по заданному offset (в byte от начала бригады). Это полезно, когда фильтр хочет использовать известные диапазоны byte из бригады; диапазоны могут даже перекрываться. если возвращается APR_INCOMPLETE, `after_point` будет установлен в качестве часового бригады.
 
@@ -171,7 +171,7 @@ APR brigade связывает последовательность buckets. Buc
   **Форма вызова [`apr_brigade_partition`](../../docs/core_catalog/bindings/seq.lm2#L1294):**
 
   ```lm2
-  seq\apr_util\brigade_partition(input_b input_point input_after_point)
+  seq.apr_util\brigade_partition(input_b input_point input_after_point)
   ```
 
   **Реализация C:** [apr_brigade.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=ru#line-104)
@@ -184,14 +184,14 @@ APR brigade связывает последовательность buckets. Buc
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\brigade_pflatten`](../../docs/core_catalog/bindings/seq.lm2#L1414)
+- [`seq.brigade_pflatten`](../../docs/core_catalog/bindings/seq.lm2#L1414)
 
   Создает выделенную пулом string, представляющую бригаду с плоским сегментом.
 
   **Форма вызова [`apr_brigade_pflatten`](../../docs/core_catalog/bindings/seq.lm2#L1414):**
 
   ```lm2
-  seq\apr_util\brigade_pflatten(input_bb input_c input_len input_pool)
+  seq.apr_util\brigade_pflatten(input_bb input_c input_len input_pool)
   ```
 
   **Реализация C:** [apr_brigade.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=ru#line-270)
@@ -204,7 +204,7 @@ APR brigade связывает последовательность buckets. Buc
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\brigade_printf`](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_14bed5b213762021)
+- [`seq.brigade_printf`](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_14bed5b213762021)
 
   Вычислите printf и поместите полученную string в конец бригады сегментов. ... argument для заполнения format
 
@@ -222,7 +222,7 @@ APR brigade связывает последовательность buckets. Buc
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\brigade_putc`](../../docs/core_catalog/bindings/seq.lm2#L1179)
+- [`seq.brigade_putc`](../../docs/core_catalog/bindings/seq.lm2#L1179)
 
   Эта function записывает символ в бригаду ведер.
 
@@ -231,7 +231,7 @@ APR brigade связывает последовательность buckets. Buc
   **Форма вызова [`apr_brigade_putc`](../../docs/core_catalog/bindings/seq.lm2#L1179):**
 
   ```lm2
-  seq\apr_util\brigade_putc(input_b input_flush input_ctx input_c)
+  seq.apr_util\brigade_putc(input_b input_flush input_ctx input_c)
   ```
 
   **Реализация C:** [apr_brigade.c:432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=ru#line-432)
@@ -244,7 +244,7 @@ APR brigade связывает последовательность buckets. Buc
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\brigade_puts`](../../docs/core_catalog/bindings/seq.lm2#L1197)
+- [`seq.brigade_puts`](../../docs/core_catalog/bindings/seq.lm2#L1197)
 
   Эта function записывает string в бригаду ведер.
 
@@ -253,7 +253,7 @@ APR brigade связывает последовательность buckets. Buc
   **Форма вызова [`apr_brigade_puts`](../../docs/core_catalog/bindings/seq.lm2#L1197):**
 
   ```lm2
-  seq\apr_util\brigade_puts(input_bb input_flush input_ctx input_str)
+  seq.apr_util\brigade_puts(input_bb input_flush input_ctx input_str)
   ```
 
   **Реализация C:** [apr_brigade.c:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=ru#line-619)
@@ -266,7 +266,7 @@ APR brigade связывает последовательность buckets. Buc
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\brigade_putstrs`](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_930c0b1f076e2e2e)
+- [`seq.brigade_putstrs`](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_930c0b1f076e2e2e)
 
   Эта function записывает неопределенное количество string в бригаду ведер. ... string, которые нужно добавить
 
@@ -284,7 +284,7 @@ APR brigade связывает последовательность buckets. Buc
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`seq\brigade_split`](../../docs/core_catalog/bindings/seq.lm2#L1325)
+- [`seq.brigade_split`](../../docs/core_catalog/bindings/seq.lm2#L1325)
 
   Создайте новую бригаду ведер и переместите ведра из хвостовой части существующей бригады в новую бригаду. Ведра от е до последнего ведра (включительно) бригады `b` перемещаются из `b` в возвращаемую бригаду.
 
@@ -293,7 +293,7 @@ APR brigade связывает последовательность buckets. Buc
   **Форма вызова [`apr_brigade_split`](../../docs/core_catalog/bindings/seq.lm2#L1325):**
 
   ```lm2
-  seq\apr_util\brigade_split(input_b input_e)
+  seq.apr_util\brigade_split(input_b input_e)
   ```
 
   <details>
@@ -313,7 +313,7 @@ APR brigade связывает последовательность buckets. Buc
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\brigade_split_ex`](../../docs/core_catalog/bindings/seq.lm2#L1361)
+- [`seq.brigade_split_ex`](../../docs/core_catalog/bindings/seq.lm2#L1361)
 
   Переместите ведра из хвостовой части существующей бригады `b` в бригаду `a.`. Если `a` равен NULL, создается новая бригада. Ведра из `e` в последний ведро (включительно) бригады `b` перемещаются из `b` в возвращаемую бригаду `a.`.
 
@@ -322,7 +322,7 @@ APR brigade связывает последовательность buckets. Buc
   **Форма вызова [`apr_brigade_split_ex`](../../docs/core_catalog/bindings/seq.lm2#L1361):**
 
   ```lm2
-  seq\apr_util\brigade_split_ex(input_b input_e input_a)
+  seq.apr_util\brigade_split_ex(input_b input_e input_a)
   ```
 
   <details>
@@ -342,14 +342,14 @@ APR brigade связывает последовательность buckets. Buc
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\brigade_split_line`](../../docs/core_catalog/bindings/seq.lm2#L1342)
+- [`seq.brigade_split_line`](../../docs/core_catalog/bindings/seq.lm2#L1342)
 
   Разделите бригаду, чтобы она представляла одну линию LF.
 
   **Форма вызова [`apr_brigade_split_line`](../../docs/core_catalog/bindings/seq.lm2#L1342):**
 
   ```lm2
-  seq\apr_util\brigade_split_line(input_bbOut input_bbIn input_block input_maxbytes)
+  seq.apr_util\brigade_split_line(input_bbOut input_bbIn input_block input_maxbytes)
   ```
 
   **Реализация C:** [apr_brigade.c:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=ru#line-306)
@@ -362,14 +362,14 @@ APR brigade связывает последовательность buckets. Buc
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\brigade_to_iovec`](../../docs/core_catalog/bindings/seq.lm2#L1431)
+- [`seq.brigade_to_iovec`](../../docs/core_catalog/bindings/seq.lm2#L1431)
 
   Создайте iovec элементов в bucket_brigade... и верните количество использованных элементов. Это полезно для эффективной записи в файл или в сеть.
 
   **Форма вызова [`apr_brigade_to_iovec`](../../docs/core_catalog/bindings/seq.lm2#L1431):**
 
   ```lm2
-  seq\apr_util\brigade_to_iovec(input_b input_vec input_nvec)
+  seq.apr_util\brigade_to_iovec(input_b input_vec input_nvec)
   ```
 
   **Реализация C:** [apr_brigade.c:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=ru#line-364)
@@ -382,7 +382,7 @@ APR brigade связывает последовательность buckets. Buc
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\brigade_vprintf`](../../docs/core_catalog/bindings/seq.lm2#L1237)
+- [`seq.brigade_vprintf`](../../docs/core_catalog/bindings/seq.lm2#L1237)
 
   Вычислите printf и поместите полученную string в конец бригады сегментов.
 
@@ -391,7 +391,7 @@ APR brigade связывает последовательность buckets. Buc
   **Форма вызова [`apr_brigade_vprintf`](../../docs/core_catalog/bindings/seq.lm2#L1237):**
 
   ```lm2
-  seq\apr_util\brigade_vprintf(input_b input_flush input_ctx input_fmt input_va)
+  seq.apr_util\brigade_vprintf(input_b input_flush input_ctx input_fmt input_va)
   ```
 
   **Реализация C:** [apr_brigade.c:687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=ru#line-687)
@@ -404,7 +404,7 @@ APR brigade связывает последовательность buckets. Buc
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\brigade_vputstrs`](../../docs/core_catalog/bindings/seq.lm2#L1275)
+- [`seq.brigade_vputstrs`](../../docs/core_catalog/bindings/seq.lm2#L1275)
 
   Эта function записывает список string в бригаду ведер.
 
@@ -413,7 +413,7 @@ APR brigade связывает последовательность buckets. Buc
   **Форма вызова [`apr_brigade_vputstrs`](../../docs/core_catalog/bindings/seq.lm2#L1275):**
 
   ```lm2
-  seq\apr_util\brigade_vputstrs(input_b input_flush input_ctx input_va)
+  seq.apr_util\brigade_vputstrs(input_b input_flush input_ctx input_va)
   ```
 
   **Реализация C:** [apr_brigade.c:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=ru#line-399)
@@ -426,7 +426,7 @@ APR brigade связывает последовательность buckets. Buc
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`seq\brigade_write`](../../docs/core_catalog/bindings/seq.lm2#L1217)
+- [`seq.brigade_write`](../../docs/core_catalog/bindings/seq.lm2#L1217)
 
   Эта function записывает string в бригаду ведер.
 
@@ -435,7 +435,7 @@ APR brigade связывает последовательность buckets. Buc
   **Форма вызова [`apr_brigade_write`](../../docs/core_catalog/bindings/seq.lm2#L1217):**
 
   ```lm2
-  seq\apr_util\brigade_write(input_b input_flush input_ctx input_str input_nbyte)
+  seq.apr_util\brigade_write(input_b input_flush input_ctx input_str input_nbyte)
   ```
 
   <details>
@@ -459,7 +459,7 @@ APR brigade связывает последовательность buckets. Buc
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`seq\brigade_writev`](../../docs/core_catalog/bindings/seq.lm2#L1257)
+- [`seq.brigade_writev`](../../docs/core_catalog/bindings/seq.lm2#L1257)
 
   Эта function записывает несколько string в бригаду ведер.
 
@@ -468,7 +468,7 @@ APR brigade связывает последовательность buckets. Buc
   **Форма вызова [`apr_brigade_writev`](../../docs/core_catalog/bindings/seq.lm2#L1257):**
 
   ```lm2
-  seq\apr_util\brigade_writev(input_b input_flush input_ctx input_vec input_nvec)
+  seq.apr_util\brigade_writev(input_b input_flush input_ctx input_vec input_nvec)
   ```
 
   **Реализация C:** [apr_brigade.c:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=ru#line-498)
@@ -488,14 +488,14 @@ APR brigade связывает последовательность buckets. Buc
 | `b`, `list`, `a` | Контейнер выбранного семейства: массив, таблица, очередь, список или brigade. Индексы и операции относятся к этому экземпляру. |
 | `b`, `data`, `buf`, `nbyte`, `start`, `length`, `point`, `fd` | Bucket описывает память, файл, mmap, pipe или сокет. Смещение/длина выбирают диапазон, allocator/pool задаёт память и время жизни bucket. |
 
-- [`seq\bucket_alloc`](../../docs/core_catalog/bindings/seq.lm2#L1029)
+- [`seq.bucket_alloc`](../../docs/core_catalog/bindings/seq.lm2#L1029)
 
   Выделите memory для использования сегментами.
 
   **Форма вызова [`apr_bucket_alloc`](../../docs/core_catalog/bindings/seq.lm2#L1029):**
 
   ```lm2
-  seq\apr_util\bucket_alloc(input_size input_list)
+  seq.apr_util\bucket_alloc(input_size input_list)
   ```
 
   **Реализация C:** [apr_buckets_alloc.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_alloc.c&lang=ru#line-156)
@@ -508,7 +508,7 @@ APR brigade связывает последовательность buckets. Buc
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`seq\bucket_alloc_aligned_floor`](../../docs/core_catalog/bindings/seq.lm2#L1108)
+- [`seq.bucket_alloc_aligned_floor`](../../docs/core_catalog/bindings/seq.lm2#L1108)
 
   Получите выровненный размер, соответствующий запрошенному размеру, но за вычетом накладных расходов allocator, чтобы выделение оставалось в той же границе.
 
@@ -517,7 +517,7 @@ APR brigade связывает последовательность buckets. Buc
   **Форма вызова [`apr_bucket_alloc_aligned_floor`](../../docs/core_catalog/bindings/seq.lm2#L1108):**
 
   ```lm2
-  seq\apr_util\bucket_alloc_aligned_floor(input_list input_size)
+  seq.apr_util\bucket_alloc_aligned_floor(input_list input_size)
   ```
 
   **Реализация C:** [apr_buckets_alloc.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_alloc.c&lang=ru#line-125)
@@ -530,14 +530,14 @@ APR brigade связывает последовательность buckets. Buc
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`seq\bucket_alloc_create`](../../docs/core_catalog/bindings/seq.lm2#L2035)
+- [`seq.bucket_alloc_create`](../../docs/core_catalog/bindings/seq.lm2#L2035)
 
   Создайте allocator сегментов. Причина, по которой allocator получает свою memory из пула apr_allocator_t, а не из самого пула, заключается в том, что allocator сегментов освобождает большие блоки memory обратно allocator, когда он закончит с ними, тем самым предотвращая рост объема memory, который произошел бы, если бы мы выделили memory из пула.
 
   **Форма вызова [`apr_bucket_alloc_create`](../../docs/core_catalog/bindings/seq.lm2#L2035):**
 
   ```lm2
-  seq\apr_util\bucket_alloc_create(input_p)
+  seq.apr_util\bucket_alloc_create(input_p)
   ```
 
   <details>
@@ -557,14 +557,14 @@ APR brigade связывает последовательность buckets. Buc
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`seq\bucket_alloc_create_ex`](../../docs/core_catalog/bindings/seq.lm2#L1957)
+- [`seq.bucket_alloc_create_ex`](../../docs/core_catalog/bindings/seq.lm2#L1957)
 
   Создайте allocator сегментов.
 
   **Форма вызова [`apr_bucket_alloc_create_ex`](../../docs/core_catalog/bindings/seq.lm2#L1957):**
 
   ```lm2
-  seq\apr_util\bucket_alloc_create_ex(input_allocator)
+  seq.apr_util\bucket_alloc_create_ex(input_allocator)
   ```
 
   <details>
@@ -584,14 +584,14 @@ APR brigade связывает последовательность buckets. Buc
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`seq\bucket_alloc_destroy`](../../docs/core_catalog/bindings/seq.lm2#L2008)
+- [`seq.bucket_alloc_destroy`](../../docs/core_catalog/bindings/seq.lm2#L2008)
 
   Уничтожить allocator сегментов.
 
   **Форма вызова [`apr_bucket_alloc_destroy`](../../docs/core_catalog/bindings/seq.lm2#L2008):**
 
   ```lm2
-  seq\apr_util\bucket_alloc_destroy(input_list)
+  seq.apr_util\bucket_alloc_destroy(input_list)
   ```
 
   **Реализация C:** [apr_buckets_alloc.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_alloc.c&lang=ru#line-112)
@@ -604,7 +604,7 @@ APR brigade связывает последовательность buckets. Buc
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`seq\bucket_copy_notimpl`](../../docs/core_catalog/bindings/seq.lm2#L1656)
+- [`seq.bucket_copy_notimpl`](../../docs/core_catalog/bindings/seq.lm2#L1656)
 
   function-заполнитель, которая означает, что function копирования не была реализована для этого сегмента.
 
@@ -613,7 +613,7 @@ APR brigade связывает последовательность buckets. Buc
   **Форма вызова [`apr_bucket_copy_notimpl`](../../docs/core_catalog/bindings/seq.lm2#L1656):**
 
   ```lm2
-  seq\apr_util\bucket_copy_notimpl(input_e input_c)
+  seq.apr_util\bucket_copy_notimpl(input_e input_c)
   ```
 
   **Реализация C:** [apr_buckets.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets.c&lang=ru#line-37)
@@ -626,14 +626,14 @@ APR brigade связывает последовательность buckets. Buc
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\bucket_destroy_noop`](../../docs/core_catalog/bindings/seq.lm2#L1944)
+- [`seq.bucket_destroy_noop`](../../docs/core_catalog/bindings/seq.lm2#L1944)
 
   function-заполнитель, которая означает, что для уничтожения этого контейнера не нужно делать ничего особенного. Это касается только сегментов, которые либо не имеют данных (корзины метаданных), либо сегментов, pointer данных которых указывает на что-то, что не является structure, зависящей от type сегмента, как в случае с простыми сегментами, где данные указывают на string, и сегментами канала, где данные указывают непосредственно на apr_file_t.
 
   **Форма вызова [`apr_bucket_destroy_noop`](../../docs/core_catalog/bindings/seq.lm2#L1944):**
 
   ```lm2
-  seq\apr_util\bucket_destroy_noop(input_data)
+  seq.apr_util\bucket_destroy_noop(input_data)
   ```
 
   **Реализация C:** [apr_buckets.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets.c&lang=ru#line-43)
@@ -646,7 +646,7 @@ APR brigade связывает последовательность buckets. Buc
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`seq\bucket_eos_create`](../../docs/core_catalog/bindings/seq.lm2#L1991)
+- [`seq.bucket_eos_create`](../../docs/core_catalog/bindings/seq.lm2#L1991)
 
   Создайте сегмент «Конец stream». Это указывает на то, что из stack фильтров больше не поступает данных. На этом этапе все фильтры должны быть промыты.
 
@@ -655,7 +655,7 @@ APR brigade связывает последовательность buckets. Buc
   **Форма вызова [`apr_bucket_eos_create`](../../docs/core_catalog/bindings/seq.lm2#L1991):**
 
   ```lm2
-  seq\apr_util\bucket_eos_create(input_list)
+  seq.apr_util\bucket_eos_create(input_list)
   ```
 
   **Реализация C:** [apr_buckets_eos.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_eos.c&lang=ru#line-37)
@@ -668,7 +668,7 @@ APR brigade связывает последовательность buckets. Buc
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\bucket_eos_make`](../../docs/core_catalog/bindings/seq.lm2#L1970)
+- [`seq.bucket_eos_make`](../../docs/core_catalog/bindings/seq.lm2#L1970)
 
   Сделайте так, чтобы ведро перешло в ведро EOS. Это указывает на то, что из stack фильтров больше не поступает данных. На этом этапе все фильтры должны быть промыты.
 
@@ -677,7 +677,7 @@ APR brigade связывает последовательность buckets. Buc
   **Форма вызова [`apr_bucket_eos_make`](../../docs/core_catalog/bindings/seq.lm2#L1970):**
 
   ```lm2
-  seq\apr_util\bucket_eos_make(input_b)
+  seq.apr_util\bucket_eos_make(input_b)
   ```
 
   <a id="worked-capi_e6f00a40ef700cb3"></a>
@@ -686,7 +686,7 @@ APR brigade связывает последовательность buckets. Buc
   Сохраним адрес, возвращённый `bucket_eos_make`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@seq\apr_util\apr_bucket seq\apr_util\bucket_eos_make(b)
+  address :@seq.apr_util\apr_bucket seq.apr_util\bucket_eos_make(b)
   hasAddress :int (address != 0)
   ```
 
@@ -702,7 +702,7 @@ APR brigade связывает последовательность buckets. Buc
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\bucket_file_create`](../../docs/core_catalog/bindings/seq.lm2#L1680)
+- [`seq.bucket_file_create`](../../docs/core_catalog/bindings/seq.lm2#L1680)
 
   Создайте корзину, ссылаясь на файл. Если файл усечен так, что сегмент файла, на который ссылается корзина, больше не существует, попытка чтения из корзины завершится неудачей с APR_EOF. apr_brigade_insert_file() , как правило, следует использовать для вставки файлов в бригады, поскольку эта function может правильно обрабатывать большие проблемы с файлами.
 
@@ -711,7 +711,7 @@ APR brigade связывает последовательность buckets. Buc
   **Форма вызова [`apr_bucket_file_create`](../../docs/core_catalog/bindings/seq.lm2#L1680):**
 
   ```lm2
-  seq\apr_util\bucket_file_create(input_fd input_offset input_len input_p input_list)
+  seq.apr_util\bucket_file_create(input_fd input_offset input_len input_p input_list)
   ```
 
   **Реализация C:** [apr_buckets_file.c:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_file.c&lang=ru#line-174)
@@ -724,7 +724,7 @@ APR brigade связывает последовательность buckets. Buc
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`seq\bucket_file_enable_mmap`](../../docs/core_catalog/bindings/seq.lm2#L1507)
+- [`seq.bucket_file_enable_mmap`](../../docs/core_catalog/bindings/seq.lm2#L1507)
 
   Включить или отключить отображение memory для корзины FILE (по умолчанию включено)
 
@@ -733,7 +733,7 @@ APR brigade связывает последовательность buckets. Buc
   **Форма вызова [`apr_bucket_file_enable_mmap`](../../docs/core_catalog/bindings/seq.lm2#L1507):**
 
   ```lm2
-  seq\apr_util\bucket_file_enable_mmap(input_b input_enabled)
+  seq.apr_util\bucket_file_enable_mmap(input_b input_enabled)
   ```
 
   **Реализация C:** [apr_buckets_file.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_file.c&lang=ru#line-187)
@@ -746,7 +746,7 @@ APR brigade связывает последовательность buckets. Buc
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`seq\bucket_file_make`](../../docs/core_catalog/bindings/seq.lm2#L1562)
+- [`seq.bucket_file_make`](../../docs/core_catalog/bindings/seq.lm2#L1562)
 
   Сделать ведро, переданное в ведре, ссылкой на файл
 
@@ -755,7 +755,7 @@ APR brigade связывает последовательность buckets. Buc
   **Форма вызова [`apr_bucket_file_make`](../../docs/core_catalog/bindings/seq.lm2#L1562):**
 
   ```lm2
-  seq\apr_util\bucket_file_make(input_b input_fd input_offset input_len input_p)
+  seq.apr_util\bucket_file_make(input_b input_fd input_offset input_len input_p)
   ```
 
   **Реализация C:** [apr_buckets_file.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_file.c&lang=ru#line-154)
@@ -768,7 +768,7 @@ APR brigade связывает последовательность buckets. Buc
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`seq\bucket_flush_create`](../../docs/core_catalog/bindings/seq.lm2#L1999)
+- [`seq.bucket_flush_create`](../../docs/core_catalog/bindings/seq.lm2#L1999)
 
   Создайте сливное ведро. Это указывает на то, что фильтры должны очистить свои данные. Нет никакой гарантии, что его смоют, но это лучшее, что мы можем сделать.
 
@@ -777,7 +777,7 @@ APR brigade связывает последовательность buckets. Buc
   **Форма вызова [`apr_bucket_flush_create`](../../docs/core_catalog/bindings/seq.lm2#L1999):**
 
   ```lm2
-  seq\apr_util\bucket_flush_create(input_list)
+  seq.apr_util\bucket_flush_create(input_list)
   ```
 
   **Реализация C:** [apr_buckets_flush.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_flush.c&lang=ru#line-37)
@@ -790,7 +790,7 @@ APR brigade связывает последовательность buckets. Buc
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\bucket_flush_make`](../../docs/core_catalog/bindings/seq.lm2#L1978)
+- [`seq.bucket_flush_make`](../../docs/core_catalog/bindings/seq.lm2#L1978)
 
   Сделайте так, чтобы ведро перешло в ведро FLUSH. Это указывает на то, что фильтры должны очистить свои данные. Нет никакой гарантии, что его смоют, но это лучшее, что мы можем сделать.
 
@@ -799,7 +799,7 @@ APR brigade связывает последовательность buckets. Buc
   **Форма вызова [`apr_bucket_flush_make`](../../docs/core_catalog/bindings/seq.lm2#L1978):**
 
   ```lm2
-  seq\apr_util\bucket_flush_make(input_b)
+  seq.apr_util\bucket_flush_make(input_b)
   ```
 
   **Реализация C:** [apr_buckets_flush.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_flush.c&lang=ru#line-27)
@@ -812,14 +812,14 @@ APR brigade связывает последовательность buckets. Buc
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\bucket_free`](../../docs/core_catalog/bindings/seq.lm2#L1906)
+- [`seq.bucket_free`](../../docs/core_catalog/bindings/seq.lm2#L1906)
 
   Свободная memory, ранее выделенная с помощью apr_bucket_alloc().
 
   **Форма вызова [`apr_bucket_free`](../../docs/core_catalog/bindings/seq.lm2#L1906):**
 
   ```lm2
-  seq\apr_util\bucket_free(input_block)
+  seq.apr_util\bucket_free(input_block)
   ```
 
   **Реализация C:** [apr_buckets_alloc.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_alloc.c&lang=ru#line-221)
@@ -832,7 +832,7 @@ APR brigade связывает последовательность buckets. Buc
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\bucket_immortal_create`](../../docs/core_catalog/bindings/seq.lm2#L1066)
+- [`seq.bucket_immortal_create`](../../docs/core_catalog/bindings/seq.lm2#L1066)
 
   Создайте сегмент, относящийся к долгоживущим данным.
 
@@ -841,7 +841,7 @@ APR brigade связывает последовательность buckets. Buc
   **Форма вызова [`apr_bucket_immortal_create`](../../docs/core_catalog/bindings/seq.lm2#L1066):**
 
   ```lm2
-  seq\apr_util\bucket_immortal_create(input_buf input_nbyte input_list)
+  seq.apr_util\bucket_immortal_create(input_buf input_nbyte input_list)
   ```
 
   **Реализация C:** [apr_buckets_simple.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_simple.c&lang=ru#line-68)
@@ -854,7 +854,7 @@ APR brigade связывает последовательность buckets. Buc
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\bucket_immortal_make`](../../docs/core_catalog/bindings/seq.lm2#L1447)
+- [`seq.bucket_immortal_make`](../../docs/core_catalog/bindings/seq.lm2#L1447)
 
   Сделайте так, чтобы сегмент, передаваемый в контейнере, ссылался на долгоживущие данные.
 
@@ -863,7 +863,7 @@ APR brigade связывает последовательность buckets. Buc
   **Форма вызова [`apr_bucket_immortal_make`](../../docs/core_catalog/bindings/seq.lm2#L1447):**
 
   ```lm2
-  seq\apr_util\bucket_immortal_make(input_b input_buf input_nbyte)
+  seq.apr_util\bucket_immortal_make(input_b input_buf input_nbyte)
   ```
 
   **Реализация C:** [apr_buckets_simple.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_simple.c&lang=ru#line-56)
@@ -876,7 +876,7 @@ APR brigade связывает последовательность buckets. Buc
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\bucket_mmap_create`](../../docs/core_catalog/bindings/seq.lm2#L1712)
+- [`seq.bucket_mmap_create`](../../docs/core_catalog/bindings/seq.lm2#L1712)
 
   Создайте сегмент, ссылающийся на memory, обработанную mmap().
 
@@ -885,7 +885,7 @@ APR brigade связывает последовательность buckets. Buc
   **Форма вызова [`apr_bucket_mmap_create`](../../docs/core_catalog/bindings/seq.lm2#L1712):**
 
   ```lm2
-  seq\apr_util\bucket_mmap_create(input_mm input_start input_length input_list)
+  seq.apr_util\bucket_mmap_create(input_mm input_start input_length input_list)
   ```
 
   **Реализация C:** [apr_buckets_mmap.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_mmap.c&lang=ru#line-90)
@@ -898,7 +898,7 @@ APR brigade связывает последовательность buckets. Buc
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\bucket_mmap_make`](../../docs/core_catalog/bindings/seq.lm2#L1580)
+- [`seq.bucket_mmap_make`](../../docs/core_catalog/bindings/seq.lm2#L1580)
 
   Сделайте так, чтобы ведро, переданное в ведро, ссылалось на файл MMAP.
 
@@ -907,7 +907,7 @@ APR brigade связывает последовательность buckets. Buc
   **Форма вызова [`apr_bucket_mmap_make`](../../docs/core_catalog/bindings/seq.lm2#L1580):**
 
   ```lm2
-  seq\apr_util\bucket_mmap_make(input_b input_mm input_start input_length)
+  seq.apr_util\bucket_mmap_make(input_b input_mm input_start input_length)
   ```
 
   **Реализация C:** [apr_buckets_mmap.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_mmap.c&lang=ru#line-71)
@@ -920,7 +920,7 @@ APR brigade связывает последовательность buckets. Buc
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\bucket_pipe_create`](../../docs/core_catalog/bindings/seq.lm2#L1694)
+- [`seq.bucket_pipe_create`](../../docs/core_catalog/bindings/seq.lm2#L1694)
 
   Создайте ведро, ссылаясь на трубу.
 
@@ -929,7 +929,7 @@ APR brigade связывает последовательность buckets. Buc
   **Форма вызова [`apr_bucket_pipe_create`](../../docs/core_catalog/bindings/seq.lm2#L1694):**
 
   ```lm2
-  seq\apr_util\bucket_pipe_create(input_thispipe input_list)
+  seq.apr_util\bucket_pipe_create(input_thispipe input_list)
   ```
 
   **Реализация C:** [apr_buckets_pipe.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_pipe.c&lang=ru#line-101)
@@ -942,7 +942,7 @@ APR brigade связывает последовательность buckets. Buc
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\bucket_pipe_make`](../../docs/core_catalog/bindings/seq.lm2#L1541)
+- [`seq.bucket_pipe_make`](../../docs/core_catalog/bindings/seq.lm2#L1541)
 
   Сделать ведро, переданное в ведре, ссылкой на трубу
 
@@ -951,7 +951,7 @@ APR brigade связывает последовательность buckets. Buc
   **Форма вызова [`apr_bucket_pipe_make`](../../docs/core_catalog/bindings/seq.lm2#L1541):**
 
   ```lm2
-  seq\apr_util\bucket_pipe_make(input_b input_thispipe)
+  seq.apr_util\bucket_pipe_make(input_b input_thispipe)
   ```
 
   **Реализация C:** [apr_buckets_pipe.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_pipe.c&lang=ru#line-78)
@@ -964,7 +964,7 @@ APR brigade связывает последовательность buckets. Buc
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\bucket_setaside_noop`](../../docs/core_catalog/bindings/seq.lm2#L1596)
+- [`seq.bucket_setaside_noop`](../../docs/core_catalog/bindings/seq.lm2#L1596)
 
   Эта function просто возвращает APR_SUCCESS, чтобы указать, что сегмент не требует, чтобы что-либо происходило для его function setaside(). Это подходит для сегментов с данными "immortal" — данные будут жить как минимум столько же, сколько и сегмент.
 
@@ -973,7 +973,7 @@ APR brigade связывает последовательность buckets. Buc
   **Форма вызова [`apr_bucket_setaside_noop`](../../docs/core_catalog/bindings/seq.lm2#L1596):**
 
   ```lm2
-  seq\apr_util\bucket_setaside_noop(input_data input_pool)
+  seq.apr_util\bucket_setaside_noop(input_data input_pool)
   ```
 
   **Реализация C:** [apr_buckets.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets.c&lang=ru#line-19)
@@ -986,7 +986,7 @@ APR brigade связывает последовательность buckets. Buc
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\bucket_setaside_notimpl`](../../docs/core_catalog/bindings/seq.lm2#L1604)
+- [`seq.bucket_setaside_notimpl`](../../docs/core_catalog/bindings/seq.lm2#L1604)
 
   function-заполнитель, которая означает, что function setaside не была реализована для этого сегмента.
 
@@ -995,7 +995,7 @@ APR brigade связывает последовательность buckets. Buc
   **Форма вызова [`apr_bucket_setaside_notimpl`](../../docs/core_catalog/bindings/seq.lm2#L1604):**
 
   ```lm2
-  seq\apr_util\bucket_setaside_notimpl(input_data input_pool)
+  seq.apr_util\bucket_setaside_notimpl(input_data input_pool)
   ```
 
   **Реализация C:** [apr_buckets.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets.c&lang=ru#line-25)
@@ -1008,7 +1008,7 @@ APR brigade связывает последовательность buckets. Buc
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\bucket_shared_copy`](../../docs/core_catalog/bindings/seq.lm2#L1633)
+- [`seq.bucket_shared_copy`](../../docs/core_catalog/bindings/seq.lm2#L1633)
 
   Скопируйте сегмент с пересчетом, увеличивая reference count. Большинство type сегментов с reference count смогут использовать эту function в качестве function копирования без какой-либо дополнительной обработки, специфичной для type.
 
@@ -1017,7 +1017,7 @@ APR brigade связывает последовательность buckets. Buc
   **Форма вызова [`apr_bucket_shared_copy`](../../docs/core_catalog/bindings/seq.lm2#L1633):**
 
   ```lm2
-  seq\apr_util\bucket_shared_copy(input_a input_b)
+  seq.apr_util\bucket_shared_copy(input_a input_b)
   ```
 
   **Реализация C:** [apr_buckets_refcount.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_refcount.c&lang=ru#line-33)
@@ -1030,7 +1030,7 @@ APR brigade связывает последовательность buckets. Buc
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\bucket_shared_destroy`](../../docs/core_catalog/bindings/seq.lm2#L1932)
+- [`seq.bucket_shared_destroy`](../../docs/core_catalog/bindings/seq.lm2#L1932)
 
   Уменьшите счетчик ссылок данных в сегменте. Эту function следует вызывать только function уничтожения сегментов конкретного type.
 
@@ -1039,7 +1039,7 @@ APR brigade связывает последовательность buckets. Buc
   **Форма вызова [`apr_bucket_shared_destroy`](../../docs/core_catalog/bindings/seq.lm2#L1932):**
 
   ```lm2
-  seq\apr_util\bucket_shared_destroy(input_data)
+  seq.apr_util\bucket_shared_destroy(input_data)
   ```
 
   **Реализация C:** [apr_buckets_refcount.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_refcount.c&lang=ru#line-44)
@@ -1052,7 +1052,7 @@ APR brigade связывает последовательность buckets. Buc
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`seq\bucket_shared_make`](../../docs/core_catalog/bindings/seq.lm2#L1527)
+- [`seq.bucket_shared_make`](../../docs/core_catalog/bindings/seq.lm2#L1527)
 
   Инициализируйте сегмент, содержащий данные с подсчетом ссылок, которые могут быть разделены. Вызывающая сторона должна выделить сегмент, если необходимо, и инициализировать его field, зависящие от type, а также выделить и инициализировать свою собственную частную structure данных. Эту function следует вызывать только function создания сегментов конкретного type.
 
@@ -1061,7 +1061,7 @@ APR brigade связывает последовательность buckets. Buc
   **Форма вызова [`apr_bucket_shared_make`](../../docs/core_catalog/bindings/seq.lm2#L1527):**
 
   ```lm2
-  seq\apr_util\bucket_shared_make(input_b input_data input_start input_length)
+  seq.apr_util\bucket_shared_make(input_b input_data input_start input_length)
   ```
 
   **Реализация C:** [apr_buckets_refcount.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_refcount.c&lang=ru#line-51)
@@ -1074,7 +1074,7 @@ APR brigade связывает последовательность buckets. Buc
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\bucket_shared_split`](../../docs/core_catalog/bindings/seq.lm2#L1124)
+- [`seq.bucket_shared_split`](../../docs/core_catalog/bindings/seq.lm2#L1124)
 
   Разделите сегмент на две части в заданной точке и настройте счетчик ссылок на базовые данные. Большинство type сегментов подсчета ссылок смогут использовать эту function в качестве function разделения без какой-либо дополнительной обработки, специфичной для type.
 
@@ -1083,7 +1083,7 @@ APR brigade связывает последовательность buckets. Buc
   **Форма вызова [`apr_bucket_shared_split`](../../docs/core_catalog/bindings/seq.lm2#L1124):**
 
   ```lm2
-  seq\apr_util\bucket_shared_split(input_b input_point)
+  seq.apr_util\bucket_shared_split(input_b input_point)
   ```
 
   **Реализация C:** [apr_buckets_refcount.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_refcount.c&lang=ru#line-19)
@@ -1096,7 +1096,7 @@ APR brigade связывает последовательность buckets. Buc
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\bucket_simple_copy`](../../docs/core_catalog/bindings/seq.lm2#L1643)
+- [`seq.bucket_simple_copy`](../../docs/core_catalog/bindings/seq.lm2#L1643)
 
   Скопируйте простое ведро. Большинство сегментов без подсчета ссылок, которые допускают множественные ссылки на один и тот же блок данных (например, временные и бессмертные), будут использовать это в качестве function копирования без какой-либо дополнительной обработки, зависящей от type.
 
@@ -1105,7 +1105,7 @@ APR brigade связывает последовательность buckets. Buc
   **Форма вызова [`apr_bucket_simple_copy`](../../docs/core_catalog/bindings/seq.lm2#L1643):**
 
   ```lm2
-  seq\apr_util\bucket_simple_copy(input_a input_b)
+  seq.apr_util\bucket_simple_copy(input_a input_b)
   ```
 
   **Реализация C:** [apr_buckets_simple.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_simple.c&lang=ru#line-19)
@@ -1118,7 +1118,7 @@ APR brigade связывает последовательность buckets. Buc
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\bucket_simple_split`](../../docs/core_catalog/bindings/seq.lm2#L1134)
+- [`seq.bucket_simple_split`](../../docs/core_catalog/bindings/seq.lm2#L1134)
 
   Разделите простое ведро на две части в заданной точке. Большинство сегментов без reference count, которые допускают множественные ссылки на один и тот же блок данных (например, временные и бессмертные), будут использовать это в качестве function разделения без какой-либо дополнительной обработки, зависящей от type.
 
@@ -1127,7 +1127,7 @@ APR brigade связывает последовательность buckets. Buc
   **Форма вызова [`apr_bucket_simple_split`](../../docs/core_catalog/bindings/seq.lm2#L1134):**
 
   ```lm2
-  seq\apr_util\bucket_simple_split(input_b input_point)
+  seq.apr_util\bucket_simple_split(input_b input_point)
   ```
 
   **Реализация C:** [apr_buckets_simple.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_simple.c&lang=ru#line-28)
@@ -1140,7 +1140,7 @@ APR brigade связывает последовательность buckets. Buc
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\bucket_socket_create`](../../docs/core_catalog/bindings/seq.lm2#L1851)
+- [`seq.bucket_socket_create`](../../docs/core_catalog/bindings/seq.lm2#L1851)
 
   Создайте корзину, ссылаясь на socket.
 
@@ -1149,7 +1149,7 @@ APR brigade связывает последовательность buckets. Buc
   **Форма вызова [`apr_bucket_socket_create`](../../docs/core_catalog/bindings/seq.lm2#L1851):**
 
   ```lm2
-  seq\apr_util\bucket_socket_create(input_thissock input_list)
+  seq.apr_util\bucket_socket_create(input_thissock input_list)
   ```
 
   **Реализация C:** [apr_buckets_socket.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_socket.c&lang=ru#line-96)
@@ -1162,7 +1162,7 @@ APR brigade связывает последовательность buckets. Buc
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`seq\bucket_socket_make`](../../docs/core_catalog/bindings/seq.lm2#L1618)
+- [`seq.bucket_socket_make`](../../docs/core_catalog/bindings/seq.lm2#L1618)
 
   Сделайте так, чтобы ведро, переданное в ведро, ссылалось на socket
 
@@ -1171,7 +1171,7 @@ APR brigade связывает последовательность buckets. Buc
   **Форма вызова [`apr_bucket_socket_make`](../../docs/core_catalog/bindings/seq.lm2#L1618):**
 
   ```lm2
-  seq\apr_util\bucket_socket_make(input_b input_thissock)
+  seq.apr_util\bucket_socket_make(input_b input_thissock)
   ```
 
   **Реализация C:** [apr_buckets_socket.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_socket.c&lang=ru#line-78)
@@ -1184,7 +1184,7 @@ APR brigade связывает последовательность buckets. Buc
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`seq\bucket_split_notimpl`](../../docs/core_catalog/bindings/seq.lm2#L1161)
+- [`seq.bucket_split_notimpl`](../../docs/core_catalog/bindings/seq.lm2#L1161)
 
   function-заполнитель, которая означает, что function разделения не была реализована для этого сегмента.
 
@@ -1193,7 +1193,7 @@ APR brigade связывает последовательность buckets. Buc
   **Форма вызова [`apr_bucket_split_notimpl`](../../docs/core_catalog/bindings/seq.lm2#L1161):**
 
   ```lm2
-  seq\apr_util\bucket_split_notimpl(input_data input_point)
+  seq.apr_util\bucket_split_notimpl(input_data input_point)
   ```
 
   **Реализация C:** [apr_buckets.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets.c&lang=ru#line-31)
@@ -1206,7 +1206,7 @@ APR brigade связывает последовательность buckets. Buc
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\bucket_transient_create`](../../docs/core_catalog/bindings/seq.lm2#L1075)
+- [`seq.bucket_transient_create`](../../docs/core_catalog/bindings/seq.lm2#L1075)
 
   Создайте сегмент, ссылаясь на данные в stack.
 
@@ -1215,7 +1215,7 @@ APR brigade связывает последовательность buckets. Buc
   **Форма вызова [`apr_bucket_transient_create`](../../docs/core_catalog/bindings/seq.lm2#L1075):**
 
   ```lm2
-  seq\apr_util\bucket_transient_create(input_buf input_nbyte input_list)
+  seq.apr_util\bucket_transient_create(input_buf input_nbyte input_list)
   ```
 
   **Реализация C:** [apr_buckets_simple.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_simple.c&lang=ru#line-109)
@@ -1228,7 +1228,7 @@ APR brigade связывает последовательность buckets. Buc
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\bucket_transient_make`](../../docs/core_catalog/bindings/seq.lm2#L1456)
+- [`seq.bucket_transient_make`](../../docs/core_catalog/bindings/seq.lm2#L1456)
 
   Сделайте так, чтобы ведро, переданное в ведро, ссылалось на данные stack
 
@@ -1237,7 +1237,7 @@ APR brigade связывает последовательность buckets. Buc
   **Форма вызова [`apr_bucket_transient_make`](../../docs/core_catalog/bindings/seq.lm2#L1456):**
 
   ```lm2
-  seq\apr_util\bucket_transient_make(input_b input_buf input_nbyte)
+  seq.apr_util\bucket_transient_make(input_b input_buf input_nbyte)
   ```
 
   **Реализация C:** [apr_buckets_simple.c:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_simple.c&lang=ru#line-98)
@@ -1256,12 +1256,12 @@ APR brigade связывает последовательность buckets. Buc
 | --- | --- |
 | `s`, `z` | В kf_gammap s — параметр формы, z — верхний предел интегрирования регуляризованной нижней неполной гамма-функции P(s, z). |
 
-- [`seq\kf_gammap`](../../docs/core_catalog/bindings/seq.lm2#L2586)
+- [`seq.kf_gammap`](../../docs/core_catalog/bindings/seq.lm2#L2586)
 
   **Форма вызова [`kf_gammap`](../../docs/core_catalog/bindings/seq.lm2#L2586):**
 
   ```lm2
-  seq\klib\kf_gammap(input_s input_z)
+  seq.klib\kf_gammap(input_s input_z)
   ```
 
   <a id="worked-capi_488079c8de741d53"></a>
@@ -1270,7 +1270,7 @@ APR brigade связывает последовательность buckets. Buc
   Измерим отклонение результата `kf_gammap` от опорного значения `reference`.
 
   ```lm2
-  double: observed := seq\klib\kf_gammap(s z), difference := observed - reference
+  double: observed := seq.klib\kf_gammap(s z), difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.

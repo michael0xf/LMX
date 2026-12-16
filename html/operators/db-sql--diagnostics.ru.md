@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `db\sql`.
+Группа: `db.sql`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -28,14 +28,14 @@
 | `conn`, `db`, `cancelConn`, `errnum`, `errcode`, `zErrMsg` | Соединение/объект отмены и диагностика операции. errbuf с errbufsize предоставляет место для текста ошибки отмены. |
 | `op`, `pCurrent`, `pHighwater`, `resetFlag`, `status`, `verbosity`, `show_context` | Код измеряемого показателя, места для текущего/пикового значения и флаг сброса пика; verbosity/show_context выбирают подробность сообщения. |
 
-- [`db\sql\PQcancelErrorMessage`](../../docs/core_catalog/bindings/db.lm2#L23651)
+- [`db.sql\PQcancelErrorMessage`](../../docs/core_catalog/bindings/db.lm2#L23651)
 
   PQcancelErrorMessage
 
   **Форма вызова [`PQcancelErrorMessage`](../../docs/core_catalog/bindings/db.lm2#L23651):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQcancelErrorMessage(input_cancelConn)
+  db.sql\postgresql_libpq\PQcancelErrorMessage(input_cancelConn)
   ```
 
   <details>
@@ -55,14 +55,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQcancelStatus`](../../docs/core_catalog/bindings/db.lm2#L23631)
+- [`db.sql\PQcancelStatus`](../../docs/core_catalog/bindings/db.lm2#L23631)
 
   PQcancelStatus
 
   **Форма вызова [`PQcancelStatus`](../../docs/core_catalog/bindings/db.lm2#L23631):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQcancelStatus(input_cancelConn)
+  db.sql\postgresql_libpq\PQcancelStatus(input_cancelConn)
   ```
 
   <details>
@@ -82,7 +82,7 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQerrorMessage`](../../docs/core_catalog/bindings/db.lm2#L23752)
+- [`db.sql\PQerrorMessage`](../../docs/core_catalog/bindings/db.lm2#L23752)
 
   **Фрагмент исходного примера:**
 
@@ -107,7 +107,7 @@
   **Форма вызова [`PQerrorMessage`](../../docs/core_catalog/bindings/db.lm2#L23752):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQerrorMessage(input_conn)
+  db.sql\postgresql_libpq\PQerrorMessage(input_conn)
   ```
 
   **Реализация C:** [fe-connect.c:7644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7644)
@@ -120,12 +120,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQpipelineStatus`](../../docs/core_catalog/bindings/db.lm2#L23679)
+- [`db.sql\PQpipelineStatus`](../../docs/core_catalog/bindings/db.lm2#L23679)
 
   **Форма вызова [`PQpipelineStatus`](../../docs/core_catalog/bindings/db.lm2#L23679):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQpipelineStatus(input_conn)
+  db.sql\postgresql_libpq\PQpipelineStatus(input_conn)
   ```
 
   **Реализация C:** [fe-connect.c:7688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7688)
@@ -138,12 +138,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQresStatus`](../../docs/core_catalog/bindings/db.lm2#L21764)
+- [`db.sql\PQresStatus`](../../docs/core_catalog/bindings/db.lm2#L21764)
 
   **Форма вызова [`PQresStatus`](../../docs/core_catalog/bindings/db.lm2#L21764):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQresStatus(input_status)
+  db.sql\postgresql_libpq\PQresStatus(input_status)
   ```
 
   **Реализация C:** [fe-exec.c:3450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3450)
@@ -156,14 +156,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQsetErrorContextVisibility`](../../docs/core_catalog/bindings/db.lm2#L22135)
+- [`db.sql\PQsetErrorContextVisibility`](../../docs/core_catalog/bindings/db.lm2#L22135)
 
   Установите видимость CONTEXT для PQerrorMessage и PQresultErrorMessage.
 
   **Форма вызова [`PQsetErrorContextVisibility`](../../docs/core_catalog/bindings/db.lm2#L22135):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQsetErrorContextVisibility(input_conn input_show_context)
+  db.sql\postgresql_libpq\PQsetErrorContextVisibility(input_conn input_show_context)
   ```
 
   **Реализация C:** [fe-connect.c:7796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7796)
@@ -176,14 +176,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQsetErrorVerbosity`](../../docs/core_catalog/bindings/db.lm2#L22180)
+- [`db.sql\PQsetErrorVerbosity`](../../docs/core_catalog/bindings/db.lm2#L22180)
 
   Установите уровень детализации для PQerrorMessage и PQresultErrorMessage.
 
   **Форма вызова [`PQsetErrorVerbosity`](../../docs/core_catalog/bindings/db.lm2#L22180):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQsetErrorVerbosity(input_conn input_verbosity)
+  db.sql\postgresql_libpq\PQsetErrorVerbosity(input_conn input_verbosity)
   ```
 
   **Реализация C:** [fe-connect.c:7784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7784)
@@ -196,12 +196,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQsetNoticeProcessor`](../../docs/core_catalog/bindings/db.lm2#L22194)
+- [`db.sql\PQsetNoticeProcessor`](../../docs/core_catalog/bindings/db.lm2#L22194)
 
   **Форма вызова [`PQsetNoticeProcessor`](../../docs/core_catalog/bindings/db.lm2#L22194):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQsetNoticeProcessor(input_conn input_proc input_arg)
+  db.sql\postgresql_libpq\PQsetNoticeProcessor(input_conn input_proc input_arg)
   ```
 
   **Реализация C:** [fe-connect.c:7825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7825)
@@ -214,14 +214,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQsetNoticeReceiver`](../../docs/core_catalog/bindings/db.lm2#L22209)
+- [`db.sql\PQsetNoticeReceiver`](../../docs/core_catalog/bindings/db.lm2#L22209)
 
   Переопределить процедуры обработки уведомлений по умолчанию
 
   **Форма вызова [`PQsetNoticeReceiver`](../../docs/core_catalog/bindings/db.lm2#L22209):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQsetNoticeReceiver(input_conn input_proc input_arg)
+  db.sql\postgresql_libpq\PQsetNoticeReceiver(input_conn input_proc input_arg)
   ```
 
   **Реализация C:** [fe-connect.c:7808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7808)
@@ -234,7 +234,7 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\dbd_error`](../../docs/core_catalog/bindings/db.lm2#L21102)
+- [`db.sql\dbd_error`](../../docs/core_catalog/bindings/db.lm2#L21102)
 
   apr_dbd_error: получить текущее сообщение об ошибке (если есть)
 
@@ -243,7 +243,7 @@
   **Форма вызова [`apr_dbd_error`](../../docs/core_catalog/bindings/db.lm2#L21102):**
 
   ```lm2
-  db\sql\apr_util\dbd_error(input_driver input_handle input_errnum)
+  db.sql\apr_util\dbd_error(input_driver input_handle input_errnum)
   ```
 
   **Реализация C:** [apr_dbd.c:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-354)
@@ -256,14 +256,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\sql\errcode`](../../docs/core_catalog/bindings/db.lm2#L28549)
+- [`db.sql\errcode`](../../docs/core_catalog/bindings/db.lm2#L28549)
 
   error code и сообщения
 
   **Форма вызова [`sqlite3_errcode`](../../docs/core_catalog/bindings/db.lm2#L28549):**
 
   ```lm2
-  db\sql\sqlite3\errcode(input_db)
+  db.sql\sqlite3\errcode(input_db)
   ```
 
   <details>
@@ -307,14 +307,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\errmsg`](../../docs/core_catalog/bindings/db.lm2#L28337)
+- [`db.sql\errmsg`](../../docs/core_catalog/bindings/db.lm2#L28337)
 
   * Вернуть UTF-8 encoded объяснение самой последней * ошибки на английском языке.
 
   **Форма вызова [`sqlite3_errmsg`](../../docs/core_catalog/bindings/db.lm2#L28337):**
 
   ```lm2
-  db\sql\sqlite3\errmsg(input_arg1)
+  db.sql\sqlite3\errmsg(input_arg1)
   ```
 
   **Реализация C:** [sqlite3.c:191097](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-191097)
@@ -327,14 +327,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\errmsg16`](../../docs/core_catalog/bindings/db.lm2#L28348)
+- [`db.sql\errmsg16`](../../docs/core_catalog/bindings/db.lm2#L28348)
 
   * Вернуть UTF-16 encoded объяснение самой последней * ошибки на английском языке.
 
   **Форма вызова [`sqlite3_errmsg16`](../../docs/core_catalog/bindings/db.lm2#L28348):**
 
   ```lm2
-  db\sql\sqlite3\errmsg16(input_arg1)
+  db.sql\sqlite3\errmsg16(input_arg1)
   ```
 
   **Реализация C:** [sqlite3.c:191163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-191163)
@@ -347,14 +347,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\error_offset`](../../docs/core_catalog/bindings/db.lm2#L28556)
+- [`db.sql\error_offset`](../../docs/core_catalog/bindings/db.lm2#L28556)
 
   * Возвращает offset в byte последней ошибки.
 
   **Форма вызова [`sqlite3_error_offset`](../../docs/core_catalog/bindings/db.lm2#L28556):**
 
   ```lm2
-  db\sql\sqlite3\error_offset(input_db)
+  db.sql\sqlite3\error_offset(input_db)
   ```
 
   **Реализация C:** [sqlite3.c:191146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-191146)
@@ -367,14 +367,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\errstr`](../../docs/core_catalog/bindings/db.lm2#L24384)
+- [`db.sql\errstr`](../../docs/core_catalog/bindings/db.lm2#L24384)
 
   * Возвращает string, описывающую тип ошибки, указанный в argument *. На данный момент это просто вызывает внутреннюю function sqlite3ErrStr() *.
 
   **Форма вызова [`sqlite3_errstr`](../../docs/core_catalog/bindings/db.lm2#L24384):**
 
   ```lm2
-  db\sql\sqlite3\errstr(input_arg1)
+  db.sql\sqlite3\errstr(input_arg1)
   ```
 
   <a id="worked-capi_bc0dd4055d49cc95"></a>
@@ -383,7 +383,7 @@
   Сохраним адрес, возвращённый `errstr`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: address :@char db\sql\sqlite3\errstr(inputInt1)
+  const: address :@char db.sql\sqlite3\errstr(inputInt1)
   hasAddress :int (address != 0)
   ```
 
@@ -399,12 +399,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\extended_errcode`](../../docs/core_catalog/bindings/db.lm2#L28562)
+- [`db.sql\extended_errcode`](../../docs/core_catalog/bindings/db.lm2#L28562)
 
   **Форма вызова [`sqlite3_extended_errcode`](../../docs/core_catalog/bindings/db.lm2#L28562):**
 
   ```lm2
-  db\sql\sqlite3\extended_errcode(input_db)
+  db.sql\sqlite3\extended_errcode(input_db)
   ```
 
   **Реализация C:** [sqlite3.c:191220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-191220)
@@ -417,14 +417,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\set_errmsg`](../../docs/core_catalog/bindings/db.lm2#L26479)
+- [`db.sql\set_errmsg`](../../docs/core_catalog/bindings/db.lm2#L26479)
 
   установите error code и сообщение
 
   **Форма вызова [`sqlite3_set_errmsg`](../../docs/core_catalog/bindings/db.lm2#L26479):**
 
   ```lm2
-  db\sql\sqlite3\set_errmsg(input_db input_errcode input_zErrMsg)
+  db.sql\sqlite3\set_errmsg(input_db input_errcode input_zErrMsg)
   ```
 
   <details>
@@ -458,14 +458,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\status`](../../docs/core_catalog/bindings/db.lm2#L24665)
+- [`db.sql\status`](../../docs/core_catalog/bindings/db.lm2#L24665)
 
   Статус выполнения SQLite
 
   **Форма вызова [`sqlite3_status`](../../docs/core_catalog/bindings/db.lm2#L24665):**
 
   ```lm2
-  db\sql\sqlite3\status(input_op input_pCurrent input_pHighwater input_resetFlag)
+  db.sql\sqlite3\status(input_op input_pCurrent input_pHighwater input_resetFlag)
   ```
 
   <details>
@@ -495,14 +495,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\status64`](../../docs/core_catalog/bindings/db.lm2#L24681)
+- [`db.sql\status64`](../../docs/core_catalog/bindings/db.lm2#L24681)
 
   * Информация о состоянии запроса.
 
   **Форма вызова [`sqlite3_status64`](../../docs/core_catalog/bindings/db.lm2#L24681):**
 
   ```lm2
-  db\sql\sqlite3\status64(input_op input_pCurrent input_pHighwater input_resetFlag)
+  db.sql\sqlite3\status64(input_op input_pCurrent input_pHighwater input_resetFlag)
   ```
 
   **Реализация C:** [sqlite3.c:25442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-25442)
@@ -515,14 +515,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\str_errcode`](../../docs/core_catalog/bindings/db.lm2#L29068)
+- [`db.sql\str_errcode`](../../docs/core_catalog/bindings/db.lm2#L29068)
 
   Статус динамической string
 
   **Форма вызова [`sqlite3_str_errcode`](../../docs/core_catalog/bindings/db.lm2#L29068):**
 
   ```lm2
-  db\sql\sqlite3\str_errcode(input_arg1)
+  db.sql\sqlite3\str_errcode(input_arg1)
   ```
 
   <details>
@@ -559,14 +559,14 @@
 | `conn` | Открытое соединение с базой данных, в котором выполняется операция. |
 | `conn`, `cancelConn`, `cancel`, `errbuf`, `errbufsize` | Соединение/объект отмены и диагностика операции. errbuf с errbufsize предоставляет место для текста ошибки отмены. |
 
-- [`db\sql\PQcancel`](../../docs/core_catalog/bindings/db.lm2#L22054)
+- [`db.sql\PQcancel`](../../docs/core_catalog/bindings/db.lm2#L22054)
 
   устаревшая версия PQcancelBlocking, но безопасная для сигналов
 
   **Форма вызова [`PQcancel`](../../docs/core_catalog/bindings/db.lm2#L22054):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQcancel(input_cancel input_errbuf input_errbufsize)
+  db.sql\postgresql_libpq\PQcancel(input_cancel input_errbuf input_errbufsize)
   ```
 
   <details>
@@ -597,14 +597,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQcancelBlocking`](../../docs/core_catalog/bindings/db.lm2#L23357)
+- [`db.sql\PQcancelBlocking`](../../docs/core_catalog/bindings/db.lm2#L23357)
 
   отправить запрос на отмену блокировки
 
   **Форма вызова [`PQcancelBlocking`](../../docs/core_catalog/bindings/db.lm2#L23357):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQcancelBlocking(input_cancelConn)
+  db.sql\postgresql_libpq\PQcancelBlocking(input_cancelConn)
   ```
 
   <details>
@@ -627,14 +627,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQcancelCreate`](../../docs/core_catalog/bindings/db.lm2#L23532)
+- [`db.sql\PQcancelCreate`](../../docs/core_catalog/bindings/db.lm2#L23532)
 
   Создайте PGcancelConn, который будет использоваться для отмены запроса к данному PGconn.
 
   **Форма вызова [`PQcancelCreate`](../../docs/core_catalog/bindings/db.lm2#L23532):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQcancelCreate(input_conn)
+  db.sql\postgresql_libpq\PQcancelCreate(input_conn)
   ```
 
   <details>
@@ -658,14 +658,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQcancelFinish`](../../docs/core_catalog/bindings/db.lm2#L23372)
+- [`db.sql\PQcancelFinish`](../../docs/core_catalog/bindings/db.lm2#L23372)
 
   PQcancelFinish
 
   **Форма вызова [`PQcancelFinish`](../../docs/core_catalog/bindings/db.lm2#L23372):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQcancelFinish(input_cancelConn)
+  db.sql\postgresql_libpq\PQcancelFinish(input_cancelConn)
   ```
 
   <details>
@@ -685,14 +685,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQcancelPoll`](../../docs/core_catalog/bindings/db.lm2#L23347)
+- [`db.sql\PQcancelPoll`](../../docs/core_catalog/bindings/db.lm2#L23347)
 
   опросить неблокирующий запрос на отмену
 
   **Форма вызова [`PQcancelPoll`](../../docs/core_catalog/bindings/db.lm2#L23347):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQcancelPoll(input_cancelConn)
+  db.sql\postgresql_libpq\PQcancelPoll(input_cancelConn)
   ```
 
   <details>
@@ -714,14 +714,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQcancelSocket`](../../docs/core_catalog/bindings/db.lm2#L23641)
+- [`db.sql\PQcancelSocket`](../../docs/core_catalog/bindings/db.lm2#L23641)
 
   PQcancelSocket
 
   **Форма вызова [`PQcancelSocket`](../../docs/core_catalog/bindings/db.lm2#L23641):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQcancelSocket(input_cancelConn)
+  db.sql\postgresql_libpq\PQcancelSocket(input_cancelConn)
   ```
 
   <details>
@@ -741,14 +741,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQcancelStart`](../../docs/core_catalog/bindings/db.lm2#L23363)
+- [`db.sql\PQcancelStart`](../../docs/core_catalog/bindings/db.lm2#L23363)
 
   выдать запрос на отмену неблокирующим способом
 
   **Форма вызова [`PQcancelStart`](../../docs/core_catalog/bindings/db.lm2#L23363):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQcancelStart(input_cancelConn)
+  db.sql\postgresql_libpq\PQcancelStart(input_cancelConn)
   ```
 
   <details>
@@ -770,7 +770,7 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQconsumeInput`](../../docs/core_catalog/bindings/db.lm2#L23414)
+- [`db.sql\PQconsumeInput`](../../docs/core_catalog/bindings/db.lm2#L23414)
 
   Потребляйте все доступные входные данные из серверной части. 0 возврат: какая-то проблема. 1 возврат: нет проблем.
 
@@ -797,7 +797,7 @@
   **Форма вызова [`PQconsumeInput`](../../docs/core_catalog/bindings/db.lm2#L23414):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQconsumeInput(input_conn)
+  db.sql\postgresql_libpq\PQconsumeInput(input_conn)
   ```
 
   **Реализация C:** [fe-exec.c:2001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2001)
@@ -810,14 +810,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQflush`](../../docs/core_catalog/bindings/db.lm2#L23440)
+- [`db.sql\PQflush`](../../docs/core_catalog/bindings/db.lm2#L23440)
 
   Принудительно записать buffer записи (или хотя бы попробовать)
 
   **Форма вызова [`PQflush`](../../docs/core_catalog/bindings/db.lm2#L23440):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQflush(input_conn)
+  db.sql\postgresql_libpq\PQflush(input_conn)
   ```
 
   <details>
@@ -837,14 +837,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQfreeCancel`](../../docs/core_catalog/bindings/db.lm2#L23336)
+- [`db.sql\PQfreeCancel`](../../docs/core_catalog/bindings/db.lm2#L23336)
 
   освободить structure отмены
 
   **Форма вызова [`PQfreeCancel`](../../docs/core_catalog/bindings/db.lm2#L23336):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQfreeCancel(input_cancel)
+  db.sql\postgresql_libpq\PQfreeCancel(input_cancel)
   ```
 
   <details>
@@ -864,14 +864,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQrequestCancel`](../../docs/core_catalog/bindings/db.lm2#L23464)
+- [`db.sql\PQrequestCancel`](../../docs/core_catalog/bindings/db.lm2#L23464)
 
   устаревшая версия PQcancel; не thread-safe
 
   **Форма вызова [`PQrequestCancel`](../../docs/core_catalog/bindings/db.lm2#L23464):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQrequestCancel(input_conn)
+  db.sql\postgresql_libpq\PQrequestCancel(input_conn)
   ```
 
   <details>
@@ -897,14 +897,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQsendFlushRequest`](../../docs/core_catalog/bindings/db.lm2#L23477)
+- [`db.sql\PQsendFlushRequest`](../../docs/core_catalog/bindings/db.lm2#L23477)
 
   PQsendFlushRequest Отправьте серверу запрос на очистку buffer. Полезно в режиме конвейера, когда точка синхронизации нежелательна.
 
   **Форма вызова [`PQsendFlushRequest`](../../docs/core_catalog/bindings/db.lm2#L23477):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQsendFlushRequest(input_conn)
+  db.sql\postgresql_libpq\PQsendFlushRequest(input_conn)
   ```
 
   **Реализация C:** [fe-exec.c:3402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3402)
@@ -917,14 +917,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\interrupt`](../../docs/core_catalog/bindings/db.lm2#L28535)
+- [`db.sql\interrupt`](../../docs/core_catalog/bindings/db.lm2#L28535)
 
   Прерывание длительного запроса
 
   **Форма вызова [`sqlite3_interrupt`](../../docs/core_catalog/bindings/db.lm2#L28535):**
 
   ```lm2
-  db\sql\sqlite3\interrupt(input_arg1)
+  db.sql\sqlite3\interrupt(input_arg1)
   ```
 
   <details>
@@ -958,14 +958,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\is_interrupted`](../../docs/core_catalog/bindings/db.lm2#L28415)
+- [`db.sql\is_interrupted`](../../docs/core_catalog/bindings/db.lm2#L28415)
 
   * Возвращает true или false в зависимости от того, ожидает ли прерывание * соединение с базой данных.
 
   **Форма вызова [`sqlite3_is_interrupted`](../../docs/core_catalog/bindings/db.lm2#L28415):**
 
   ```lm2
-  db\sql\sqlite3\is_interrupted(input_arg1)
+  db.sql\sqlite3\is_interrupted(input_arg1)
   ```
 
   <a id="worked-capi_f89fc10dad26500b"></a>
@@ -975,7 +975,7 @@
 
   ```lm2
   int:
-      observed := db\sql\sqlite3\is_interrupted(inputSqlite31)
+      observed := db.sql\sqlite3\is_interrupted(inputSqlite31)
       matches := observed = expected
   ```
 
@@ -997,7 +997,7 @@
 | --- | --- |
 | `arg1`, `arg2`, `arg3`, `varargs`, `arg4`, `ptr`, `resetFlag` | У sqlite3_malloc arg1 — размер, у free — адрес, у realloc arg1/arg2 — адрес и новый размер. В printf-вариантах позиции задают формат, буфер и значения по сигнатуре метода. |
 
-- [`db\sql\PQfreemem`](../../docs/core_catalog/bindings/db.lm2#L23326)
+- [`db.sql\PQfreemem`](../../docs/core_catalog/bindings/db.lm2#L23326)
 
   Для освобождения других выделенных результатов, таких как структуры PGnotify.
 
@@ -1024,7 +1024,7 @@
   **Форма вызова [`PQfreemem`](../../docs/core_catalog/bindings/db.lm2#L23326):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQfreemem(input_ptr)
+  db.sql\postgresql_libpq\PQfreemem(input_ptr)
   ```
 
   <details>
@@ -1046,14 +1046,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\free`](../../docs/core_catalog/bindings/db.lm2#L28274)
+- [`db.sql\free`](../../docs/core_catalog/bindings/db.lm2#L28274)
 
   * Свободная memory, ранее полученная с помощью sqlite3Malloc().
 
   **Форма вызова [`sqlite3_free`](../../docs/core_catalog/bindings/db.lm2#L28274):**
 
   ```lm2
-  db\sql\sqlite3\free(input_arg1)
+  db.sql\sqlite3\free(input_arg1)
   ```
 
   **Реализация C:** [sqlite3.c:32217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-32217)
@@ -1066,12 +1066,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\free_table`](../../docs/core_catalog/bindings/db.lm2#L28298)
+- [`db.sql\free_table`](../../docs/core_catalog/bindings/db.lm2#L28298)
 
   **Форма вызова [`sqlite3_free_table`](../../docs/core_catalog/bindings/db.lm2#L28298):**
 
   ```lm2
-  db\sql\sqlite3\free_table(input_result)
+  db.sql\sqlite3\free_table(input_result)
   ```
 
   **Реализация C:** [sqlite3.c:158862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-158862)
@@ -1084,14 +1084,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\malloc`](../../docs/core_catalog/bindings/db.lm2#L24397)
+- [`db.sql\malloc`](../../docs/core_catalog/bindings/db.lm2#L24397)
 
   Подсистема распределения memory
 
   **Форма вызова [`sqlite3_malloc`](../../docs/core_catalog/bindings/db.lm2#L24397):**
 
   ```lm2
-  db\sql\sqlite3\malloc(input_arg1)
+  db.sql\sqlite3\malloc(input_arg1)
   ```
 
   <details>
@@ -1137,12 +1137,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\malloc64`](../../docs/core_catalog/bindings/db.lm2#L29366)
+- [`db.sql\malloc64`](../../docs/core_catalog/bindings/db.lm2#L29366)
 
   **Форма вызова [`sqlite3_malloc64`](../../docs/core_catalog/bindings/db.lm2#L29366):**
 
   ```lm2
-  db\sql\sqlite3\malloc64(input_arg1)
+  db.sql\sqlite3\malloc64(input_arg1)
   ```
 
   **Реализация C:** [sqlite3.c:32148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-32148)
@@ -1155,12 +1155,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\memory_alarm`](../../docs/core_catalog/bindings/db.lm2#L28062)
+- [`db.sql\memory_alarm`](../../docs/core_catalog/bindings/db.lm2#L28062)
 
   **Форма вызова [`sqlite3_memory_alarm`](../../docs/core_catalog/bindings/db.lm2#L28062):**
 
   ```lm2
-  db\sql\sqlite3\memory_alarm(input_arg1 input_arg2 input_arg3)
+  db.sql\sqlite3\memory_alarm(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [sqlite3.c:31898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-31898)
@@ -1173,14 +1173,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\memory_highwater`](../../docs/core_catalog/bindings/db.lm2#L24421)
+- [`db.sql\memory_highwater`](../../docs/core_catalog/bindings/db.lm2#L24421)
 
   * Возвращает максимальный объем memory, который когда-либо был * извлечен с момента начала этого процесса * или с момента последнего сброса.
 
   **Форма вызова [`sqlite3_memory_highwater`](../../docs/core_catalog/bindings/db.lm2#L24421):**
 
   ```lm2
-  db\sql\sqlite3\memory_highwater(input_resetFlag)
+  db.sql\sqlite3\memory_highwater(input_resetFlag)
   ```
 
   <a id="worked-capi_0b8d7127c8a2e91e"></a>
@@ -1191,9 +1191,9 @@
   ```lm2
   ReadMemoryHighwater:
       resetFlag :int
-      return: db\sql\sqlite3\sqlite3_int64
+      return: db.sql\sqlite3\sqlite3_int64
       run:
-          return: db\sql\sqlite3\memory_highwater(resetFlag)
+          return: db.sql\sqlite3\memory_highwater(resetFlag)
   ```
 
   При вызове `run` получим значение типа `sqlite3_int64`. Его можно передать следующему методу с таким же типом входа.
@@ -1208,14 +1208,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\memory_used`](../../docs/core_catalog/bindings/db.lm2#L28238)
+- [`db.sql\memory_used`](../../docs/core_catalog/bindings/db.lm2#L28238)
 
   Статистика memory allocator
 
   **Форма вызова [`sqlite3_memory_used`](../../docs/core_catalog/bindings/db.lm2#L28238):**
 
   ```lm2
-  db\sql\sqlite3\memory_used()
+  db.sql\sqlite3\memory_used()
   ```
 
   <details>
@@ -1243,7 +1243,7 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\mprintf`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_4f38b9ae2f16c987)
+- [`db.sql\mprintf`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_4f38b9ae2f16c987)
 
   function печати форматированных string
 
@@ -1278,14 +1278,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\mutex_alloc`](../../docs/core_catalog/bindings/db.lm2#L24410)
+- [`db.sql\mutex_alloc`](../../docs/core_catalog/bindings/db.lm2#L24410)
 
   mutex
 
   **Форма вызова [`sqlite3_mutex_alloc`](../../docs/core_catalog/bindings/db.lm2#L24410):**
 
   ```lm2
-  db\sql\sqlite3\mutex_alloc(input_arg1)
+  db.sql\sqlite3\mutex_alloc(input_arg1)
   ```
 
   <details>
@@ -1352,14 +1352,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\mutex_free`](../../docs/core_catalog/bindings/db.lm2#L28769)
+- [`db.sql\mutex_free`](../../docs/core_catalog/bindings/db.lm2#L28769)
 
   * Освободите динамический mutex.
 
   **Форма вызова [`sqlite3_mutex_free`](../../docs/core_catalog/bindings/db.lm2#L28769):**
 
   ```lm2
-  db\sql\sqlite3\mutex_free(input_arg1)
+  db.sql\sqlite3\mutex_free(input_arg1)
   ```
 
   **Реализация C:** [sqlite3.c:30681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-30681)
@@ -1372,14 +1372,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\realloc`](../../docs/core_catalog/bindings/db.lm2#L24695)
+- [`db.sql\realloc`](../../docs/core_catalog/bindings/db.lm2#L24695)
 
   * Открытый интерфейс sqlite3Realloc. Перед вызовом sqliteRealloc убедитесь, что подсистема memory * инициализирована.
 
   **Форма вызова [`sqlite3_realloc`](../../docs/core_catalog/bindings/db.lm2#L24695):**
 
   ```lm2
-  db\sql\sqlite3\realloc(input_arg1 input_arg2)
+  db.sql\sqlite3\realloc(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [sqlite3.c:32388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-32388)
@@ -1392,12 +1392,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\realloc64`](../../docs/core_catalog/bindings/db.lm2#L24707)
+- [`db.sql\realloc64`](../../docs/core_catalog/bindings/db.lm2#L24707)
 
   **Форма вызова [`sqlite3_realloc64`](../../docs/core_catalog/bindings/db.lm2#L24707):**
 
   ```lm2
-  db\sql\sqlite3\realloc64(input_arg1 input_arg2)
+  db.sql\sqlite3\realloc64(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [sqlite3.c:32395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-32395)
@@ -1410,14 +1410,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\release_memory`](../../docs/core_catalog/bindings/db.lm2#L24364)
+- [`db.sql\release_memory`](../../docs/core_catalog/bindings/db.lm2#L24364)
 
   Попытка освободить динамическую memory
 
   **Форма вызова [`sqlite3_release_memory`](../../docs/core_catalog/bindings/db.lm2#L24364):**
 
   ```lm2
-  db\sql\sqlite3\release_memory(input_arg1)
+  db.sql\sqlite3\release_memory(input_arg1)
   ```
 
   <details>
@@ -1445,7 +1445,7 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\snprintf`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_24d6f413dadf776f)
+- [`db.sql\snprintf`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_24d6f413dadf776f)
 
   **Форма вызова `sqlite3_snprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -1459,14 +1459,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\str_free`](../../docs/core_catalog/bindings/db.lm2#L29102)
+- [`db.sql\str_free`](../../docs/core_catalog/bindings/db.lm2#L29102)
 
   * Уничтожить динамически выделяемый object sqlite3_str и все * его содержимое за один вызов.
 
   **Форма вызова [`sqlite3_str_free`](../../docs/core_catalog/bindings/db.lm2#L29102):**
 
   ```lm2
-  db\sql\sqlite3\str_free(input_arg1)
+  db.sql\sqlite3\str_free(input_arg1)
   ```
 
   **Реализация C:** [sqlite3.c:34150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34150)
@@ -1479,14 +1479,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\vmprintf`](../../docs/core_catalog/bindings/db.lm2#L24526)
+- [`db.sql\vmprintf`](../../docs/core_catalog/bindings/db.lm2#L24526)
 
   * Печать в memory, полученную из sqlite3_malloc(). Опустите внутренние * расширения %-конверсии.
 
   **Форма вызова [`sqlite3_vmprintf`](../../docs/core_catalog/bindings/db.lm2#L24526):**
 
   ```lm2
-  db\sql\sqlite3\vmprintf(input_arg1 input_arg2)
+  db.sql\sqlite3\vmprintf(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [sqlite3.c:34230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34230)
@@ -1499,14 +1499,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\vsnprintf`](../../docs/core_catalog/bindings/db.lm2#L24646)
+- [`db.sql\vsnprintf`](../../docs/core_catalog/bindings/db.lm2#L24646)
 
   sqlite3_snprintf() работает как snprintf(), но игнорирует текущие настройки локали. Это важно для SQLite: в качестве десятичного разделителя нельзя использовать "," вместо ".", как требуют некоторые локали.
 
   **Форма вызова [`sqlite3_vsnprintf`](../../docs/core_catalog/bindings/db.lm2#L24646):**
 
   ```lm2
-  db\sql\sqlite3\vsnprintf(input_arg1 input_arg2 input_arg3 input_arg4)
+  db.sql\sqlite3\vsnprintf(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   <details>
@@ -1536,14 +1536,14 @@
 | --- | --- |
 | `arg1`, `zDbName`, `op`, `arg4` | В sqlite3_file_control arg1 — соединение, zDbName — база, op — управляющая операция, arg4 — её данные. Mutex-методы принимают mutex в arg1; sqlite3_sleep — число миллисекунд. |
 
-- [`db\sql\file_control`](../../docs/core_catalog/bindings/db.lm2#L25494)
+- [`db.sql\file_control`](../../docs/core_catalog/bindings/db.lm2#L25494)
 
   низкоуровневый контроль файлов базы данных
 
   **Форма вызова [`sqlite3_file_control`](../../docs/core_catalog/bindings/db.lm2#L25494):**
 
   ```lm2
-  db\sql\sqlite3\file_control(input_arg1 input_zDbName input_op input_arg4)
+  db.sql\sqlite3\file_control(input_arg1 input_zDbName input_op input_arg4)
   ```
 
   <details>
@@ -1573,14 +1573,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\mutex_enter`](../../docs/core_catalog/bindings/db.lm2#L28763)
+- [`db.sql\mutex_enter`](../../docs/core_catalog/bindings/db.lm2#L28763)
 
   * Получить mutex p. Если mutex уже есть в каком-то другом thread, заблокируйте * до тех пор, пока он не будет получен.
 
   **Форма вызова [`sqlite3_mutex_enter`](../../docs/core_catalog/bindings/db.lm2#L28763):**
 
   ```lm2
-  db\sql\sqlite3\mutex_enter(input_arg1)
+  db.sql\sqlite3\mutex_enter(input_arg1)
   ```
 
   **Реализация C:** [sqlite3.c:30692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-30692)
@@ -1593,14 +1593,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\mutex_held`](../../docs/core_catalog/bindings/db.lm2#L28742)
+- [`db.sql\mutex_held`](../../docs/core_catalog/bindings/db.lm2#L28742)
 
   процедуры проверки mutex
 
   **Форма вызова [`sqlite3_mutex_held`](../../docs/core_catalog/bindings/db.lm2#L28742):**
 
   ```lm2
-  db\sql\sqlite3\mutex_held(input_arg1)
+  db.sql\sqlite3\mutex_held(input_arg1)
   ```
 
   <details>
@@ -1634,14 +1634,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\mutex_leave`](../../docs/core_catalog/bindings/db.lm2#L28777)
+- [`db.sql\mutex_leave`](../../docs/core_catalog/bindings/db.lm2#L28777)
 
   * Процедура sqlite3_mutex_leave() завершает mutex, который ранее был * введен тем же thread. Поведение не определено, если mutex * в настоящий момент не введен. Если в качестве argument передается pointer NULL, * эта function неактивна.
 
   **Форма вызова [`sqlite3_mutex_leave`](../../docs/core_catalog/bindings/db.lm2#L28777):**
 
   ```lm2
-  db\sql\sqlite3\mutex_leave(input_arg1)
+  db.sql\sqlite3\mutex_leave(input_arg1)
   ```
 
   **Реализация C:** [sqlite3.c:30718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-30718)
@@ -1654,12 +1654,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\mutex_notheld`](../../docs/core_catalog/bindings/db.lm2#L28747)
+- [`db.sql\mutex_notheld`](../../docs/core_catalog/bindings/db.lm2#L28747)
 
   **Форма вызова [`sqlite3_mutex_notheld`](../../docs/core_catalog/bindings/db.lm2#L28747):**
 
   ```lm2
-  db\sql\sqlite3\mutex_notheld(input_arg1)
+  db.sql\sqlite3\mutex_notheld(input_arg1)
   ```
 
   **Реализация C:** [sqlite3.c:30742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-30742)
@@ -1672,14 +1672,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\mutex_try`](../../docs/core_catalog/bindings/db.lm2#L28754)
+- [`db.sql\mutex_try`](../../docs/core_catalog/bindings/db.lm2#L28754)
 
   * Получить mutex p. В случае успеха верните SQLITE_OK. В противном случае, если mutex удерживается * другим thread и его невозможно получить, верните SQLITE_BUSY.
 
   **Форма вызова [`sqlite3_mutex_try`](../../docs/core_catalog/bindings/db.lm2#L28754):**
 
   ```lm2
-  db\sql\sqlite3\mutex_try(input_arg1)
+  db.sql\sqlite3\mutex_try(input_arg1)
   ```
 
   <a id="worked-capi_9ef1e98e3456d537"></a>
@@ -1689,7 +1689,7 @@
 
   ```lm2
   int:
-      observed := db\sql\sqlite3\mutex_try(inputSqlite3Mutex1)
+      observed := db.sql\sqlite3\mutex_try(inputSqlite3Mutex1)
       matches := observed = expected
   ```
 
@@ -1705,14 +1705,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\sleep`](../../docs/core_catalog/bindings/db.lm2#L24373)
+- [`db.sql\sleep`](../../docs/core_catalog/bindings/db.lm2#L24373)
 
   приостановить выполнение на короткое время
 
   **Форма вызова [`sqlite3_sleep`](../../docs/core_catalog/bindings/db.lm2#L24373):**
 
   ```lm2
-  db\sql\sqlite3\sleep(input_arg1)
+  db.sql\sqlite3\sleep(input_arg1)
   ```
 
   <details>
@@ -1752,14 +1752,14 @@
 | `res`, `args`, `nrows`, `nargs`, `result_buf`, `result_len`, `result_is_int`, `pazResult` | Аргументы запроса и места для результата: число изменённых строк, объект результата или плоская таблица SQLite с размерами. |
 | `random` | Флаги подготовки, обработчик строк и его состояние; errmsg получает текст ошибки. Label именует подготовленный запрос APR, random выбирает способ доступа к строкам. |
 
-- [`db\sql\PQdescribePortal`](../../docs/core_catalog/bindings/db.lm2#L22296)
+- [`db.sql\PQdescribePortal`](../../docs/core_catalog/bindings/db.lm2#L22296)
 
   PQdescribePortal Получить информацию о ранее созданном портале.
 
   **Форма вызова [`PQdescribePortal`](../../docs/core_catalog/bindings/db.lm2#L22296):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQdescribePortal(input_conn input_portal)
+  db.sql\postgresql_libpq\PQdescribePortal(input_conn input_portal)
   ```
 
   <details>
@@ -1780,14 +1780,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQfn`](../../docs/core_catalog/bindings/db.lm2#L22813)
+- [`db.sql\PQfn`](../../docs/core_catalog/bindings/db.lm2#L22813)
 
   Интерфейс "Fast path" --- не рекомендуется для использования в приложениях.
 
   **Форма вызова [`PQfn`](../../docs/core_catalog/bindings/db.lm2#L22813):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQfn(input_conn input_fnid input_result_buf input_result_len input_result_is_int input_args input_nargs)
+  db.sql\postgresql_libpq\PQfn(input_conn input_fnid input_result_buf input_result_len input_result_is_int input_args input_nargs)
   ```
 
   <details>
@@ -1815,7 +1815,7 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQsendDescribePortal`](../../docs/core_catalog/bindings/db.lm2#L22277)
+- [`db.sql\PQsendDescribePortal`](../../docs/core_catalog/bindings/db.lm2#L22277)
 
   PQsendDescribePortal Отправьте команду описания портала, но не ждите ее завершения.
 
@@ -1824,7 +1824,7 @@
   **Форма вызова [`PQsendDescribePortal`](../../docs/core_catalog/bindings/db.lm2#L22277):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQsendDescribePortal(input_conn input_portal)
+  db.sql\postgresql_libpq\PQsendDescribePortal(input_conn input_portal)
   ```
 
   <a id="worked-capi_5769a7bbf6a50c23"></a>
@@ -1834,7 +1834,7 @@
 
   ```lm2
   int:
-      observed := db\sql\postgresql_libpq\PQsendDescribePortal(conn portal)
+      observed := db.sql\postgresql_libpq\PQsendDescribePortal(conn portal)
       matches := observed = expected
   ```
 
@@ -1850,7 +1850,7 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\dbd_pbquery`](../../docs/core_catalog/bindings/db.lm2#L21328)
+- [`db.sql\dbd_pbquery`](../../docs/core_catalog/bindings/db.lm2#L21328)
 
   apr_dbd_pbquery: запрос с использованием подготовленного оператора + двоичные аргументы
 
@@ -1859,7 +1859,7 @@
   **Форма вызова [`apr_dbd_pbquery`](../../docs/core_catalog/bindings/db.lm2#L21328):**
 
   ```lm2
-  db\sql\apr_util\dbd_pbquery(input_driver input_pool input_handle input_nrows input_statement input_args)
+  db.sql\apr_util\dbd_pbquery(input_driver input_pool input_handle input_nrows input_statement input_args)
   ```
 
   **Реализация C:** [apr_dbd.c:523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-523)
@@ -1872,7 +1872,7 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\sql\dbd_pbselect`](../../docs/core_catalog/bindings/db.lm2#L21370)
+- [`db.sql\dbd_pbselect`](../../docs/core_catalog/bindings/db.lm2#L21370)
 
   apr_dbd_pbselect: выберите, используя подготовленный оператор + двоичные аргументы
 
@@ -1881,7 +1881,7 @@
   **Форма вызова [`apr_dbd_pbselect`](../../docs/core_catalog/bindings/db.lm2#L21370):**
 
   ```lm2
-  db\sql\apr_util\dbd_pbselect(input_driver input_pool input_handle input_res input_statement input_random input_args)
+  db.sql\apr_util\dbd_pbselect(input_driver input_pool input_handle input_res input_statement input_random input_args)
   ```
 
   **Реализация C:** [apr_dbd.c:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-532)
@@ -1894,7 +1894,7 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\sql\dbd_pvbquery`](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_6de3d6ed4849493a)
+- [`db.sql\dbd_pvbquery`](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_6de3d6ed4849493a)
 
   apr_dbd_pvbquery: запрос с использованием подготовленного оператора + двоичные аргументы
 
@@ -1919,7 +1919,7 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\sql\dbd_pvbselect`](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_c66a9a5a109a231a)
+- [`db.sql\dbd_pvbselect`](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_c66a9a5a109a231a)
 
   apr_dbd_pvbselect: выберите, используя подготовленный оператор + двоичные аргументы
 
@@ -1944,7 +1944,7 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\sql\dbd_pvquery`](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_6be10522cff7f7dd)
+- [`db.sql\dbd_pvquery`](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_6be10522cff7f7dd)
 
   apr_dbd_pvquery: запрос с использованием подготовленного оператора + аргументы
 
@@ -1969,7 +1969,7 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\sql\dbd_pvselect`](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_dad671ab628af7bd)
+- [`db.sql\dbd_pvselect`](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_dad671ab628af7bd)
 
   apr_dbd_pvselect: выберите с помощью подготовленного оператора + аргументы
 
@@ -1994,7 +1994,7 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\sql\dbd_select`](../../docs/core_catalog/bindings/db.lm2#L21393)
+- [`db.sql\dbd_select`](../../docs/core_catalog/bindings/db.lm2#L21393)
 
   apr_dbd_select: выполнить запрос SQL, который возвращает набор результатов.
 
@@ -2003,7 +2003,7 @@
   **Форма вызова [`apr_dbd_select`](../../docs/core_catalog/bindings/db.lm2#L21393):**
 
   ```lm2
-  db\sql\apr_util\dbd_select(input_driver input_pool input_handle input_res input_statement input_random)
+  db.sql\apr_util\dbd_select(input_driver input_pool input_handle input_res input_statement input_random)
   ```
 
   **Реализация C:** [apr_dbd.c:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-314)
@@ -2016,14 +2016,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\sql\complete`](../../docs/core_catalog/bindings/db.lm2#L24249)
+- [`db.sql\complete`](../../docs/core_catalog/bindings/db.lm2#L24249)
 
   определить, является ли оператор SQL полным
 
   **Форма вызова [`sqlite3_complete`](../../docs/core_catalog/bindings/db.lm2#L24249):**
 
   ```lm2
-  db\sql\sqlite3\complete(input_sql)
+  db.sql\sqlite3\complete(input_sql)
   ```
 
   <details>
@@ -2059,14 +2059,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\complete16`](../../docs/core_catalog/bindings/db.lm2#L24320)
+- [`db.sql\complete16`](../../docs/core_catalog/bindings/db.lm2#L24320)
 
   * Эта процедура аналогична процедуре sqlite3_complete(), описанной * выше, за исключением того, что parameter должен иметь кодировку UTF-16 , а не * UTF-8..
 
   **Форма вызова [`sqlite3_complete16`](../../docs/core_catalog/bindings/db.lm2#L24320):**
 
   ```lm2
-  db\sql\sqlite3\complete16(input_sql)
+  db.sql\sqlite3\complete16(input_sql)
   ```
 
   **Реализация C:** [sqlite3.c:188233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-188233)
@@ -2079,14 +2079,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\expanded_sql`](../../docs/core_catalog/bindings/db.lm2#L29055)
+- [`db.sql\expanded_sql`](../../docs/core_catalog/bindings/db.lm2#L29055)
 
   * Возвращает SQL, связанный с подготовленным оператором * с расширенными связанными parameter. Пространство для хранения возвращаемой string * получается из sqlite3_malloc(). Вызывающая сторона отвечает за * освобождение возвращаемой string, передав ее в sqlite3_free(). * * SQLITE_TRACE_SIZE_LIMIT устанавливает верхнюю границу размера расширенных * parameter.
 
   **Форма вызова [`sqlite3_expanded_sql`](../../docs/core_catalog/bindings/db.lm2#L29055):**
 
   ```lm2
-  db\sql\sqlite3\expanded_sql(input_pStmt)
+  db.sql\sqlite3\expanded_sql(input_pStmt)
   ```
 
   **Реализация C:** [sqlite3.c:95505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95505)
@@ -2099,14 +2099,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\expired`](../../docs/core_catalog/bindings/db.lm2#L28911)
+- [`db.sql\expired`](../../docs/core_catalog/bindings/db.lm2#L28911)
 
   * Возврат TRUE (не ноль) оператора, предоставленного в качестве argument, * необходимо перекомпилировать. Оператор необходимо перекомпилировать всякий раз, * когда среда выполнения изменяется таким образом, что может изменить программу, * генерируемую sqlite3_prepare(). Например, если зарегистрированы новые function или * последовательности сортировки, или если * добавлена ​​или изменена function авторизации.
 
   **Форма вызова [`sqlite3_expired`](../../docs/core_catalog/bindings/db.lm2#L28911):**
 
   ```lm2
-  db\sql\sqlite3\expired(input_arg1)
+  db.sql\sqlite3\expired(input_arg1)
   ```
 
   **Реализация C:** [sqlite3.c:93273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93273)
@@ -2119,14 +2119,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\get_table`](../../docs/core_catalog/bindings/db.lm2#L25705)
+- [`db.sql\get_table`](../../docs/core_catalog/bindings/db.lm2#L25705)
 
   Удобные процедуры для выполнения запросов
 
   **Форма вызова [`sqlite3_get_table`](../../docs/core_catalog/bindings/db.lm2#L25705):**
 
   ```lm2
-  db\sql\sqlite3\get_table(input_db input_zSql input_pazResult input_pnRow input_pnColumn input_pzErrmsg)
+  db.sql\sqlite3\get_table(input_db input_zSql input_pazResult input_pnRow input_pnColumn input_pzErrmsg)
   ```
 
   <details>
@@ -2170,14 +2170,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\incomplete`](../../docs/core_catalog/bindings/db.lm2#L24262)
+- [`db.sql\incomplete`](../../docs/core_catalog/bindings/db.lm2#L24262)
 
   * Возвращает ноль, если заданная string SQL завершена - если все комментарии, * строковые и BLOB-литералы, а также идентификаторы в кавычках закрыты, и * если вся string заканчивается на ";" и, возможно, на ";END;", если * string является оператором CREATE TRIGGER .
 
   **Форма вызова [`sqlite3_incomplete`](../../docs/core_catalog/bindings/db.lm2#L24262):**
 
   ```lm2
-  db\sql\sqlite3\incomplete(input_sql)
+  db.sql\sqlite3\incomplete(input_sql)
   ```
 
   <details>
@@ -2197,14 +2197,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\normalized_sql`](../../docs/core_catalog/bindings/db.lm2#L28968)
+- [`db.sql\normalized_sql`](../../docs/core_catalog/bindings/db.lm2#L28968)
 
   * Возвращает нормализованный SQL, связанный с подготовленным оператором.
 
   **Форма вызова [`sqlite3_normalized_sql`](../../docs/core_catalog/bindings/db.lm2#L28968):**
 
   ```lm2
-  db\sql\sqlite3\normalized_sql(input_pStmt)
+  db.sql\sqlite3\normalized_sql(input_pStmt)
   ```
 
   **Реализация C:** [sqlite3.c:95525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95525)
@@ -2217,14 +2217,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\sql`](../../docs/core_catalog/bindings/db.lm2#L28978)
+- [`db.sql\sql`](../../docs/core_catalog/bindings/db.lm2#L28978)
 
   Получение оператора SQL
 
   **Форма вызова [`sqlite3_sql`](../../docs/core_catalog/bindings/db.lm2#L28978):**
 
   ```lm2
-  db\sql\sqlite3\sql(input_pStmt)
+  db.sql\sqlite3\sql(input_pStmt)
   ```
 
   <details>
@@ -2265,14 +2265,14 @@
 | `arg1`, `encoding`, `s`, `N`, `arg2`, `arg3`, `zIn`, `zFormat` | Строка или builder и формат/шаблон. В sqlite3_str_append arg1 — builder, zIn — добавляемые байты, N — их число; glob/like получают шаблон и сравниваемую строку. |
 | `res`, `fout`, `fp`, `fillAlign`, `fieldSep`, `printHeader`, `quiet`, `colWidth` | Результат запроса, выходной файловый поток и настройки табличного вывода: разделитель, заголовок и ширина столбцов. |
 
-- [`db\sql\PQdisplayTuples`](../../docs/core_catalog/bindings/db.lm2#L23233)
+- [`db.sql\PQdisplayTuples`](../../docs/core_catalog/bindings/db.lm2#L23233)
 
   очень старые процедуры печати
 
   **Форма вызова [`PQdisplayTuples`](../../docs/core_catalog/bindings/db.lm2#L23233):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQdisplayTuples(input_res input_fp input_fillAlign input_fieldSep input_printHeader input_quiet)
+  db.sql\postgresql_libpq\PQdisplayTuples(input_res input_fp input_fillAlign input_fieldSep input_printHeader input_quiet)
   ```
 
   **Реализация C:** [fe-print.c:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-print.c&lang=ru#line-605)
@@ -2285,14 +2285,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQdsplen`](../../docs/core_catalog/bindings/db.lm2#L21951)
+- [`db.sql\PQdsplen`](../../docs/core_catalog/bindings/db.lm2#L21951)
 
   Определить длину отображения многобайтовой кодировки char в *s
 
   **Форма вызова [`PQdsplen`](../../docs/core_catalog/bindings/db.lm2#L21951):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQdsplen(input_s input_encoding)
+  db.sql\postgresql_libpq\PQdsplen(input_s input_encoding)
   ```
 
   <details>
@@ -2312,14 +2312,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQenv2encoding`](../../docs/core_catalog/bindings/db.lm2#L23275)
+- [`db.sql\PQenv2encoding`](../../docs/core_catalog/bindings/db.lm2#L23275)
 
   Получить идентификатор кодировки из переменной среды PGCLIENTENCODING.
 
   **Форма вызова [`PQenv2encoding`](../../docs/core_catalog/bindings/db.lm2#L23275):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQenv2encoding()
+  db.sql\postgresql_libpq\PQenv2encoding()
   ```
 
   <details>
@@ -2339,14 +2339,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQmblen`](../../docs/core_catalog/bindings/db.lm2#L21958)
+- [`db.sql\PQmblen`](../../docs/core_catalog/bindings/db.lm2#L21958)
 
   Определить длину многобайтового кода char в *s
 
   **Форма вызова [`PQmblen`](../../docs/core_catalog/bindings/db.lm2#L21958):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQmblen(input_s input_encoding)
+  db.sql\postgresql_libpq\PQmblen(input_s input_encoding)
   ```
 
   <details>
@@ -2366,14 +2366,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQmblenBounded`](../../docs/core_catalog/bindings/db.lm2#L21965)
+- [`db.sql\PQmblenBounded`](../../docs/core_catalog/bindings/db.lm2#L21965)
 
   То же, но не более расстояния до конца string s.
 
   **Форма вызова [`PQmblenBounded`](../../docs/core_catalog/bindings/db.lm2#L21965):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQmblenBounded(input_s input_encoding)
+  db.sql\postgresql_libpq\PQmblenBounded(input_s input_encoding)
   ```
 
   <details>
@@ -2393,14 +2393,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQprint`](../../docs/core_catalog/bindings/db.lm2#L22039)
+- [`db.sql\PQprint`](../../docs/core_catalog/bindings/db.lm2#L22039)
 
   === в fe-print.c ===
 
   **Форма вызова [`PQprint`](../../docs/core_catalog/bindings/db.lm2#L22039):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQprint(input_fout input_res input_po)
+  db.sql\postgresql_libpq\PQprint(input_fout input_res input_po)
   ```
 
   <details>
@@ -2426,12 +2426,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQprintTuples`](../../docs/core_catalog/bindings/db.lm2#L23248)
+- [`db.sql\PQprintTuples`](../../docs/core_catalog/bindings/db.lm2#L23248)
 
   **Форма вызова [`PQprintTuples`](../../docs/core_catalog/bindings/db.lm2#L23248):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQprintTuples(input_res input_fout input_PrintAttNames input_TerseOutput input_colWidth)
+  db.sql\postgresql_libpq\PQprintTuples(input_res input_fout input_PrintAttNames input_TerseOutput input_colWidth)
   ```
 
   **Реализация C:** [fe-print.c:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-print.c&lang=ru#line-702)
@@ -2444,14 +2444,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\pg_char_to_encoding`](../../docs/core_catalog/bindings/db.lm2#L21824)
+- [`db.sql\pg_char_to_encoding`](../../docs/core_catalog/bindings/db.lm2#L21824)
 
   === в encnames.c ===
 
   **Форма вызова [`pg_char_to_encoding`](../../docs/core_catalog/bindings/db.lm2#L21824):**
 
   ```lm2
-  db\sql\postgresql_libpq\pg_char_to_encoding(input_name)
+  db.sql\postgresql_libpq\pg_char_to_encoding(input_name)
   ```
 
   <details>
@@ -2473,12 +2473,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\pg_encoding_to_char`](../../docs/core_catalog/bindings/db.lm2#L21889)
+- [`db.sql\pg_encoding_to_char`](../../docs/core_catalog/bindings/db.lm2#L21889)
 
   **Форма вызова [`pg_encoding_to_char`](../../docs/core_catalog/bindings/db.lm2#L21889):**
 
   ```lm2
-  db\sql\postgresql_libpq\pg_encoding_to_char(input_encoding)
+  db.sql\postgresql_libpq\pg_encoding_to_char(input_encoding)
   ```
 
   **Реализация C:** [encnames.c:590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Fcommon%2Fencnames.c&lang=ru#line-590)
@@ -2491,12 +2491,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\pg_valid_server_encoding_id`](../../docs/core_catalog/bindings/db.lm2#L21880)
+- [`db.sql\pg_valid_server_encoding_id`](../../docs/core_catalog/bindings/db.lm2#L21880)
 
   **Форма вызова [`pg_valid_server_encoding_id`](../../docs/core_catalog/bindings/db.lm2#L21880):**
 
   ```lm2
-  db\sql\postgresql_libpq\pg_valid_server_encoding_id(input_encoding)
+  db.sql\postgresql_libpq\pg_valid_server_encoding_id(input_encoding)
   ```
 
   **Реализация C:** [encnames.c:516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Fcommon%2Fencnames.c&lang=ru#line-516)
@@ -2509,14 +2509,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\str_append`](../../docs/core_catalog/bindings/db.lm2#L27873)
+- [`db.sql\str_append`](../../docs/core_catalog/bindings/db.lm2#L27873)
 
   * Добавить N byte текста из z в object StrAccum. При необходимости увеличьте * размер memory allocation для StrAccum.
 
   **Форма вызова [`sqlite3_str_append`](../../docs/core_catalog/bindings/db.lm2#L27873):**
 
   ```lm2
-  db\sql\sqlite3\str_append(input_arg1 input_zIn input_N)
+  db.sql\sqlite3\str_append(input_arg1 input_zIn input_N)
   ```
 
   **Реализация C:** [sqlite3.c:34029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34029)
@@ -2529,14 +2529,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\str_appendall`](../../docs/core_catalog/bindings/db.lm2#L27858)
+- [`db.sql\str_appendall`](../../docs/core_catalog/bindings/db.lm2#L27858)
 
   * Добавить полный текст string с нулевым завершением z[] к string p.
 
   **Форма вызова [`sqlite3_str_appendall`](../../docs/core_catalog/bindings/db.lm2#L27858):**
 
   ```lm2
-  db\sql\sqlite3\str_appendall(input_arg1 input_zIn)
+  db.sql\sqlite3\str_appendall(input_arg1 input_zIn)
   ```
 
   **Реализация C:** [sqlite3.c:34060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34060)
@@ -2549,14 +2549,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\str_appendchar`](../../docs/core_catalog/bindings/db.lm2#L27912)
+- [`db.sql\str_appendchar`](../../docs/core_catalog/bindings/db.lm2#L27912)
 
   * Добавить N копий символа c в заданный строковый buffer.
 
   **Форма вызова [`sqlite3_str_appendchar`](../../docs/core_catalog/bindings/db.lm2#L27912):**
 
   ```lm2
-  db\sql\sqlite3\str_appendchar(input_arg1 input_N input_C)
+  db.sql\sqlite3\str_appendchar(input_arg1 input_N input_C)
   ```
 
   **Реализация C:** [sqlite3.c:33993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-33993)
@@ -2569,7 +2569,7 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\str_appendf`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_06b177fcd89cf251)
+- [`db.sql\str_appendf`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_06b177fcd89cf251)
 
   добавление содержимого в динамическую string
 
@@ -2608,14 +2608,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\str_finish`](../../docs/core_catalog/bindings/db.lm2#L29087)
+- [`db.sql\str_finish`](../../docs/core_catalog/bindings/db.lm2#L29087)
 
   Завершение динамической string
 
   **Форма вызова [`sqlite3_str_finish`](../../docs/core_catalog/bindings/db.lm2#L29087):**
 
   ```lm2
-  db\sql\sqlite3\str_finish(input_arg1)
+  db.sql\sqlite3\str_finish(input_arg1)
   ```
 
   <details>
@@ -2641,14 +2641,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\str_length`](../../docs/core_catalog/bindings/db.lm2#L29074)
+- [`db.sql\str_length`](../../docs/core_catalog/bindings/db.lm2#L29074)
 
   Вернуть текущую длину p в byte
 
   **Форма вызова [`sqlite3_str_length`](../../docs/core_catalog/bindings/db.lm2#L29074):**
 
   ```lm2
-  db\sql\sqlite3\str_length(input_arg1)
+  db.sql\sqlite3\str_length(input_arg1)
   ```
 
   <a id="worked-capi_3608b178d2c569a1"></a>
@@ -2657,7 +2657,7 @@
   Сравним результат `str_length` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured := db\sql\sqlite3\str_length(inputSqlite3Str1), atLeast16 := measured >= 16
+  int: measured := db.sql\sqlite3\str_length(inputSqlite3Str1), atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -2672,14 +2672,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\str_new`](../../docs/core_catalog/bindings/db.lm2#L28495)
+- [`db.sql\str_new`](../../docs/core_catalog/bindings/db.lm2#L28495)
 
   Создание нового object динамической string
 
   **Форма вызова [`sqlite3_str_new`](../../docs/core_catalog/bindings/db.lm2#L28495):**
 
   ```lm2
-  db\sql\sqlite3\str_new(input_arg1)
+  db.sql\sqlite3\str_new(input_arg1)
   ```
 
   <details>
@@ -2707,14 +2707,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\str_truncate`](../../docs/core_catalog/bindings/db.lm2#L27898)
+- [`db.sql\str_truncate`](../../docs/core_catalog/bindings/db.lm2#L27898)
 
   Усеките текст string, чтобы его размер не превышал N byte.
 
   **Форма вызова [`sqlite3_str_truncate`](../../docs/core_catalog/bindings/db.lm2#L27898):**
 
   ```lm2
-  db\sql\sqlite3\str_truncate(input_arg1 input_N)
+  db.sql\sqlite3\str_truncate(input_arg1 input_N)
   ```
 
   **Реализация C:** [sqlite3.c:34117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34117)
@@ -2727,12 +2727,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\str_vappendf`](../../docs/core_catalog/bindings/db.lm2#L27886)
+- [`db.sql\str_vappendf`](../../docs/core_catalog/bindings/db.lm2#L27886)
 
   **Форма вызова [`sqlite3_str_vappendf`](../../docs/core_catalog/bindings/db.lm2#L27886):**
 
   ```lm2
-  db\sql\sqlite3\str_vappendf(input_arg1 input_zFormat input_arg3)
+  db.sql\sqlite3\str_vappendf(input_arg1 input_zFormat input_arg3)
   ```
 
   **Реализация C:** [sqlite3.c:32937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-32937)
@@ -2745,14 +2745,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\strglob`](../../docs/core_catalog/bindings/db.lm2#L24273)
+- [`db.sql\strglob`](../../docs/core_catalog/bindings/db.lm2#L24273)
 
   подстановка string.
 
   **Форма вызова [`sqlite3_strglob`](../../docs/core_catalog/bindings/db.lm2#L24273):**
 
   ```lm2
-  db\sql\sqlite3\strglob(input_zGlob input_zStr)
+  db.sql\sqlite3\strglob(input_zGlob input_zStr)
   ```
 
   <details>
@@ -2789,14 +2789,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\stricmp`](../../docs/core_catalog/bindings/db.lm2#L24222)
+- [`db.sql\stricmp`](../../docs/core_catalog/bindings/db.lm2#L24222)
 
   сравнение string
 
   **Форма вызова [`sqlite3_stricmp`](../../docs/core_catalog/bindings/db.lm2#L24222):**
 
   ```lm2
-  db\sql\sqlite3\stricmp(input_arg1 input_arg2)
+  db.sql\sqlite3\stricmp(input_arg1 input_arg2)
   ```
 
   <details>
@@ -2827,14 +2827,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\strlike`](../../docs/core_catalog/bindings/db.lm2#L24468)
+- [`db.sql\strlike`](../../docs/core_catalog/bindings/db.lm2#L24468)
 
   соответствие string LIKE.
 
   **Форма вызова [`sqlite3_strlike`](../../docs/core_catalog/bindings/db.lm2#L24468):**
 
   ```lm2
-  db\sql\sqlite3\strlike(input_zGlob input_zStr input_cEsc)
+  db.sql\sqlite3\strlike(input_zGlob input_zStr input_cEsc)
   ```
 
   <details>
@@ -2877,12 +2877,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\strnicmp`](../../docs/core_catalog/bindings/db.lm2#L24454)
+- [`db.sql\strnicmp`](../../docs/core_catalog/bindings/db.lm2#L24454)
 
   **Форма вызова [`sqlite3_strnicmp`](../../docs/core_catalog/bindings/db.lm2#L24454):**
 
   ```lm2
-  db\sql\sqlite3\strnicmp(input_arg1 input_arg2 input_arg3)
+  db.sql\sqlite3\strnicmp(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [sqlite3.c:37277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-37277)
@@ -2906,7 +2906,7 @@ FirstCharacter:
     return: int
     run:
         encoding :int 6
-        return: db\sql\postgresql_libpq\PQmblen(text encoding)
+        return: db.sql\postgresql_libpq\PQmblen(text encoding)
 ```
 
 Знак евро занимает 3 байта. На столько можно продвинуться в корректной строке до следующего символа.
@@ -2925,12 +2925,12 @@ FirstCharacter:
 | `proc`, `data`, `hook`, `xPreUpdate`, `xProfile`, `xAuth`, `xTrace`, `xCallback` | Обработчик события и его пользовательское состояние. Callback получает сведения об обновлении, авторизации, tracing или разблокировке согласно выбранному hook. |
 | `arg1`, `arg3`, `arg2`, `arg4`, `N`, `flags`, `uMask`, `debug_port` | В hook-операциях SQLite arg1 — соединение, последующие позиции — callback и его состояние. Маска flags/uMask выбирает события; N задаёт интервал progress-handler. |
 
-- [`db\sql\PQdefaultAuthDataHook`](../../docs/core_catalog/bindings/db.lm2#L21903)
+- [`db.sql\PQdefaultAuthDataHook`](../../docs/core_catalog/bindings/db.lm2#L21903)
 
   **Форма вызова [`PQdefaultAuthDataHook`](../../docs/core_catalog/bindings/db.lm2#L21903):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQdefaultAuthDataHook(input_type input_conn input_data)
+  db.sql\postgresql_libpq\PQdefaultAuthDataHook(input_type input_conn input_data)
   ```
 
   **Реализация C:** [fe-auth.c:1603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-auth.c&lang=ru#line-1603)
@@ -2943,14 +2943,14 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQinstanceData`](../../docs/core_catalog/bindings/db.lm2#L23032)
+- [`db.sql\PQinstanceData`](../../docs/core_catalog/bindings/db.lm2#L23032)
 
   Получает данные instance PGconn для предоставленной процедуры.
 
   **Форма вызова [`PQinstanceData`](../../docs/core_catalog/bindings/db.lm2#L23032):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQinstanceData(input_conn input_proc)
+  db.sql\postgresql_libpq\PQinstanceData(input_conn input_proc)
   ```
 
   <details>
@@ -2970,7 +2970,7 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQnotifies`](../../docs/core_catalog/bindings/db.lm2#L23542)
+- [`db.sql\PQnotifies`](../../docs/core_catalog/bindings/db.lm2#L23542)
 
   LISTEN/NOTIFY поддержка
 
@@ -2997,7 +2997,7 @@ FirstCharacter:
   **Форма вызова [`PQnotifies`](../../docs/core_catalog/bindings/db.lm2#L23542):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQnotifies(input_conn)
+  db.sql\postgresql_libpq\PQnotifies(input_conn)
   ```
 
   <a id="worked-capi_1c54b57dc0028e9e"></a>
@@ -3006,7 +3006,7 @@ FirstCharacter:
   Сохраним адрес, возвращённый `PQnotifies`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@db\sql\postgresql_libpq\PGnotify db\sql\postgresql_libpq\PQnotifies(conn)
+  address :@db.sql\postgresql_libpq\PGnotify db.sql\postgresql_libpq\PQnotifies(conn)
   hasAddress :int (address != 0)
   ```
 
@@ -3035,14 +3035,14 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQregisterEventProc`](../../docs/core_catalog/bindings/db.lm2#L22152)
+- [`db.sql\PQregisterEventProc`](../../docs/core_catalog/bindings/db.lm2#L22152)
 
   Регистрирует процесс события с данным PGconn.
 
   **Форма вызова [`PQregisterEventProc`](../../docs/core_catalog/bindings/db.lm2#L22152):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQregisterEventProc(input_conn input_proc input_name input_passThrough)
+  db.sql\postgresql_libpq\PQregisterEventProc(input_conn input_proc input_name input_passThrough)
   ```
 
   <details>
@@ -3071,12 +3071,12 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQsetAuthDataHook`](../../docs/core_catalog/bindings/db.lm2#L21774)
+- [`db.sql\PQsetAuthDataHook`](../../docs/core_catalog/bindings/db.lm2#L21774)
 
   **Форма вызова [`PQsetAuthDataHook`](../../docs/core_catalog/bindings/db.lm2#L21774):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQsetAuthDataHook(input_hook)
+  db.sql\postgresql_libpq\PQsetAuthDataHook(input_hook)
   ```
 
   **Реализация C:** [fe-auth.c:1597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-auth.c&lang=ru#line-1597)
@@ -3089,14 +3089,14 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQsetInstanceData`](../../docs/core_catalog/bindings/db.lm2#L22167)
+- [`db.sql\PQsetInstanceData`](../../docs/core_catalog/bindings/db.lm2#L22167)
 
   Устанавливает данные instance PGconn для предоставленной процедуры в data.
 
   **Форма вызова [`PQsetInstanceData`](../../docs/core_catalog/bindings/db.lm2#L22167):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQsetInstanceData(input_conn input_proc input_data)
+  db.sql\postgresql_libpq\PQsetInstanceData(input_conn input_proc input_data)
   ```
 
   <details>
@@ -3117,14 +3117,14 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQsetTraceFlags`](../../docs/core_catalog/bindings/db.lm2#L22697)
+- [`db.sql\PQsetTraceFlags`](../../docs/core_catalog/bindings/db.lm2#L22697)
 
   редактировать части некоторых сообщений для тестирования фреймворков
 
   **Форма вызова [`PQsetTraceFlags`](../../docs/core_catalog/bindings/db.lm2#L22697):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQsetTraceFlags(input_conn input_flags)
+  db.sql\postgresql_libpq\PQsetTraceFlags(input_conn input_flags)
   ```
 
   <details>
@@ -3144,14 +3144,14 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQtrace`](../../docs/core_catalog/bindings/db.lm2#L22840)
+- [`db.sql\PQtrace`](../../docs/core_catalog/bindings/db.lm2#L22840)
 
   === в fe-trace.c ===
 
   **Форма вызова [`PQtrace`](../../docs/core_catalog/bindings/db.lm2#L22840):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQtrace(input_conn input_debug_port)
+  db.sql\postgresql_libpq\PQtrace(input_conn input_debug_port)
   ```
 
   <details>
@@ -3171,14 +3171,14 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQuntrace`](../../docs/core_catalog/bindings/db.lm2#L23584)
+- [`db.sql\PQuntrace`](../../docs/core_catalog/bindings/db.lm2#L23584)
 
   Отключить отслеживание
 
   **Форма вызова [`PQuntrace`](../../docs/core_catalog/bindings/db.lm2#L23584):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQuntrace(input_conn)
+  db.sql\postgresql_libpq\PQuntrace(input_conn)
   ```
 
   **Реализация C:** [fe-trace.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-trace.c&lang=ru#line-49)
@@ -3191,14 +3191,14 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\get_auxdata`](../../docs/core_catalog/bindings/db.lm2#L26173)
+- [`db.sql\get_auxdata`](../../docs/core_catalog/bindings/db.lm2#L26173)
 
   Вспомогательные данные function.
 
   **Форма вызова [`sqlite3_get_auxdata`](../../docs/core_catalog/bindings/db.lm2#L26173):**
 
   ```lm2
-  db\sql\sqlite3\get_auxdata(input_arg1 input_N)
+  db.sql\sqlite3\get_auxdata(input_arg1 input_N)
   ```
 
   <details>
@@ -3249,14 +3249,14 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\get_clientdata`](../../docs/core_catalog/bindings/db.lm2#L25201)
+- [`db.sql\get_clientdata`](../../docs/core_catalog/bindings/db.lm2#L25201)
 
   Данные клиента подключения к базе данных
 
   **Форма вызова [`sqlite3_get_clientdata`](../../docs/core_catalog/bindings/db.lm2#L25201):**
 
   ```lm2
-  db\sql\sqlite3\get_clientdata(input_arg1 input_arg2)
+  db.sql\sqlite3\get_clientdata(input_arg1 input_arg2)
   ```
 
   <details>
@@ -3300,14 +3300,14 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\preupdate_hook`](../../docs/core_catalog/bindings/db.lm2#L27061)
+- [`db.sql\preupdate_hook`](../../docs/core_catalog/bindings/db.lm2#L27061)
 
   Привязка перед обновлением.
 
   **Форма вызова [`sqlite3_preupdate_hook`](../../docs/core_catalog/bindings/db.lm2#L27061):**
 
   ```lm2
-  db\sql\sqlite3\preupdate_hook(input_db input_xPreUpdate input_arg3)
+  db.sql\sqlite3\preupdate_hook(input_db input_xPreUpdate input_arg3)
   ```
 
   <details>
@@ -3353,12 +3353,12 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\profile`](../../docs/core_catalog/bindings/db.lm2#L27077)
+- [`db.sql\profile`](../../docs/core_catalog/bindings/db.lm2#L27077)
 
   **Форма вызова [`sqlite3_profile`](../../docs/core_catalog/bindings/db.lm2#L27077):**
 
   ```lm2
-  db\sql\sqlite3\profile(input_arg1 input_xProfile input_arg3)
+  db.sql\sqlite3\profile(input_arg1 input_xProfile input_arg3)
   ```
 
   **Реализация C:** [sqlite3.c:190693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190693)
@@ -3371,14 +3371,14 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\progress_handler`](../../docs/core_catalog/bindings/db.lm2#L26681)
+- [`db.sql\progress_handler`](../../docs/core_catalog/bindings/db.lm2#L26681)
 
   callback хода выполнения запроса
 
   **Форма вызова [`sqlite3_progress_handler`](../../docs/core_catalog/bindings/db.lm2#L26681):**
 
   ```lm2
-  db\sql\sqlite3\progress_handler(input_arg1 input_arg2 input_arg3 input_arg4)
+  db.sql\sqlite3\progress_handler(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   <details>
@@ -3414,14 +3414,14 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\rtree_geometry_callback`](../../docs/core_catalog/bindings/db.lm2#L25864)
+- [`db.sql\rtree_geometry_callback`](../../docs/core_catalog/bindings/db.lm2#L25864)
 
   * Зарегистрируйте callback геометрии с именем zGeom, который можно использовать как часть * запроса геометрии R-Tree следующим образом: * * SELECT ... FROM <rtree> WHERE <rtree col> MATCH $zGeom(... params ...)
 
   **Форма вызова [`sqlite3_rtree_geometry_callback`](../../docs/core_catalog/bindings/db.lm2#L25864):**
 
   ```lm2
-  db\sql\sqlite3\rtree_geometry_callback(input_db input_zGeom input_xGeom input_pContext)
+  db.sql\sqlite3\rtree_geometry_callback(input_db input_zGeom input_xGeom input_pContext)
   ```
 
   **Реализация C:** [sqlite3.c:226027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-226027)
@@ -3434,14 +3434,14 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\set_authorizer`](../../docs/core_catalog/bindings/db.lm2#L27111)
+- [`db.sql\set_authorizer`](../../docs/core_catalog/bindings/db.lm2#L27111)
 
   callback авторизации во время компиляции
 
   **Форма вызова [`sqlite3_set_authorizer`](../../docs/core_catalog/bindings/db.lm2#L27111):**
 
   ```lm2
-  db\sql\sqlite3\set_authorizer(input_arg1 input_xAuth input_pUserData)
+  db.sql\sqlite3\set_authorizer(input_arg1 input_xAuth input_pUserData)
   ```
 
   <details>
@@ -3533,14 +3533,14 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\set_auxdata`](../../docs/core_catalog/bindings/db.lm2#L26239)
+- [`db.sql\set_auxdata`](../../docs/core_catalog/bindings/db.lm2#L26239)
 
   * Установите pointer вспомогательных данных и function удаления для argument iArg * для пользовательской function, определенной pCtx. Любое предыдущее значение * удаляется путем вызова function удаления, указанной при его установке. * * Крайний левый argument — 0. * * Недокументированное поведение: если iArg отрицательно, сделайте данные доступными * для всех function в текущем подготовленном операторе, используя iArg в качестве * кода доступа.
 
   **Форма вызова [`sqlite3_set_auxdata`](../../docs/core_catalog/bindings/db.lm2#L26239):**
 
   ```lm2
-  db\sql\sqlite3\set_auxdata(input_arg1 input_N input_arg3 input_arg4)
+  db.sql\sqlite3\set_auxdata(input_arg1 input_N input_arg3 input_arg4)
   ```
 
   **Реализация C:** [sqlite3.c:94511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94511)
@@ -3553,12 +3553,12 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\set_clientdata`](../../docs/core_catalog/bindings/db.lm2#L25645)
+- [`db.sql\set_clientdata`](../../docs/core_catalog/bindings/db.lm2#L25645)
 
   **Форма вызова [`sqlite3_set_clientdata`](../../docs/core_catalog/bindings/db.lm2#L25645):**
 
   ```lm2
-  db\sql\sqlite3\set_clientdata(input_arg1 input_arg2 input_arg3 input_arg4)
+  db.sql\sqlite3\set_clientdata(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация C:** [sqlite3.c:192295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192295)
@@ -3571,14 +3571,14 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\trace`](../../docs/core_catalog/bindings/db.lm2#L27130)
+- [`db.sql\trace`](../../docs/core_catalog/bindings/db.lm2#L27130)
 
   Устаревшие function трассировки и профилирования устарели
 
   **Форма вызова [`sqlite3_trace`](../../docs/core_catalog/bindings/db.lm2#L27130):**
 
   ```lm2
-  db\sql\sqlite3\trace(input_arg1 input_xTrace input_arg3)
+  db.sql\sqlite3\trace(input_arg1 input_xTrace input_arg3)
   ```
 
   <details>
@@ -3615,14 +3615,14 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\trace_v2`](../../docs/core_catalog/bindings/db.lm2#L27932)
+- [`db.sql\trace_v2`](../../docs/core_catalog/bindings/db.lm2#L27932)
 
   SQL Trace Hook
 
   **Форма вызова [`sqlite3_trace_v2`](../../docs/core_catalog/bindings/db.lm2#L27932):**
 
   ```lm2
-  db\sql\sqlite3\trace_v2(input_arg1 input_uMask input_xCallback input_pCtx)
+  db.sql\sqlite3\trace_v2(input_arg1 input_uMask input_xCallback input_pCtx)
   ```
 
   <details>
@@ -3652,14 +3652,14 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\unlock_notify`](../../docs/core_catalog/bindings/db.lm2#L27148)
+- [`db.sql\unlock_notify`](../../docs/core_catalog/bindings/db.lm2#L27148)
 
   уведомление о разблокировке
 
   **Форма вызова [`sqlite3_unlock_notify`](../../docs/core_catalog/bindings/db.lm2#L27148):**
 
   ```lm2
-  db\sql\sqlite3\unlock_notify(input_pBlocked input_xNotify input_pNotifyArg)
+  db.sql\sqlite3\unlock_notify(input_pBlocked input_xNotify input_pNotifyArg)
   ```
 
   <details>
@@ -3717,14 +3717,14 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\update_hook`](../../docs/core_catalog/bindings/db.lm2#L27168)
+- [`db.sql\update_hook`](../../docs/core_catalog/bindings/db.lm2#L27168)
 
   callback для уведомлений об изменении данных
 
   **Форма вызова [`sqlite3_update_hook`](../../docs/core_catalog/bindings/db.lm2#L27168):**
 
   ```lm2
-  db\sql\sqlite3\update_hook(input_arg1 input_arg2 input_arg3)
+  db.sql\sqlite3\update_hook(input_arg1 input_arg2 input_arg3)
   ```
 
   <details>
@@ -3764,14 +3764,14 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\user_data`](../../docs/core_catalog/bindings/db.lm2#L28678)
+- [`db.sql\user_data`](../../docs/core_catalog/bindings/db.lm2#L28678)
 
   Пользовательские данные для function
 
   **Форма вызова [`sqlite3_user_data`](../../docs/core_catalog/bindings/db.lm2#L28678):**
 
   ```lm2
-  db\sql\sqlite3\user_data(input_arg1)
+  db.sql\sqlite3\user_data(input_arg1)
   ```
 
   <details>
@@ -3805,7 +3805,7 @@ FirstCharacter:
 | `conn` | Открытое соединение с базой данных, в котором выполняется операция. |
 | `conn`, `res`, `field_num`, `buffer`, `nbytes`, `arg` | Соединение и режим обмена; buffer/nbytes передают порцию COPY. res/field_num выбирают поле результата для сведений о его исходной таблице. |
 
-- [`db\sql\PQendcopy`](../../docs/core_catalog/bindings/db.lm2#L23422)
+- [`db.sql\PQendcopy`](../../docs/core_catalog/bindings/db.lm2#L23422)
 
   PQendcopy После завершения части передачи данных при копировании приложение должно вызвать эту процедуру, чтобы завершить командный протокол.
 
@@ -3814,7 +3814,7 @@ FirstCharacter:
   **Форма вызова [`PQendcopy`](../../docs/core_catalog/bindings/db.lm2#L23422):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQendcopy(input_conn)
+  db.sql\postgresql_libpq\PQendcopy(input_conn)
   ```
 
   <details>
@@ -3834,14 +3834,14 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQenterPipelineMode`](../../docs/core_catalog/bindings/db.lm2#L23428)
+- [`db.sql\PQenterPipelineMode`](../../docs/core_catalog/bindings/db.lm2#L23428)
 
   Подпрограммы для управления режимом конвейера
 
   **Форма вызова [`PQenterPipelineMode`](../../docs/core_catalog/bindings/db.lm2#L23428):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQenterPipelineMode(input_conn)
+  db.sql\postgresql_libpq\PQenterPipelineMode(input_conn)
   ```
 
   <details>
@@ -3871,14 +3871,14 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQexitPipelineMode`](../../docs/core_catalog/bindings/db.lm2#L23434)
+- [`db.sql\PQexitPipelineMode`](../../docs/core_catalog/bindings/db.lm2#L23434)
 
   PQexitPipelineMode Завершить режим конвейера и вернуться в обычный командный режим.
 
   **Форма вызова [`PQexitPipelineMode`](../../docs/core_catalog/bindings/db.lm2#L23434):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQexitPipelineMode(input_conn)
+  db.sql\postgresql_libpq\PQexitPipelineMode(input_conn)
   ```
 
   <details>
@@ -3900,12 +3900,12 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQftable`](../../docs/core_catalog/bindings/db.lm2#L23096)
+- [`db.sql\PQftable`](../../docs/core_catalog/bindings/db.lm2#L23096)
 
   **Форма вызова [`PQftable`](../../docs/core_catalog/bindings/db.lm2#L23096):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQftable(input_res input_field_num)
+  db.sql\postgresql_libpq\PQftable(input_res input_field_num)
   ```
 
   **Реализация C:** [fe-exec.c:3717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3717)
@@ -3918,12 +3918,12 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQftablecol`](../../docs/core_catalog/bindings/db.lm2#L23131)
+- [`db.sql\PQftablecol`](../../docs/core_catalog/bindings/db.lm2#L23131)
 
   **Форма вызова [`PQftablecol`](../../docs/core_catalog/bindings/db.lm2#L23131):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQftablecol(input_res input_field_num)
+  db.sql\postgresql_libpq\PQftablecol(input_res input_field_num)
   ```
 
   **Реализация C:** [fe-exec.c:3728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3728)
@@ -3936,12 +3936,12 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQfullProtocolVersion`](../../docs/core_catalog/bindings/db.lm2#L23713)
+- [`db.sql\PQfullProtocolVersion`](../../docs/core_catalog/bindings/db.lm2#L23713)
 
   **Форма вызова [`PQfullProtocolVersion`](../../docs/core_catalog/bindings/db.lm2#L23713):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQfullProtocolVersion(input_conn)
+  db.sql\postgresql_libpq\PQfullProtocolVersion(input_conn)
   ```
 
   <a id="worked-capi_020b185303706717"></a>
@@ -3951,7 +3951,7 @@ FirstCharacter:
 
   ```lm2
   int:
-      versionCode := db\sql\postgresql_libpq\PQfullProtocolVersion(conn)
+      versionCode := db.sql\postgresql_libpq\PQfullProtocolVersion(conn)
       sameVersion := versionCode = expectedVersion
   ```
 
@@ -3967,14 +3967,14 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQisnonblocking`](../../docs/core_catalog/bindings/db.lm2#L23719)
+- [`db.sql\PQisnonblocking`](../../docs/core_catalog/bindings/db.lm2#L23719)
 
   вернуть статус блокировки соединения с базой данных true == неблокируется, false == блокируется
 
   **Форма вызова [`PQisnonblocking`](../../docs/core_catalog/bindings/db.lm2#L23719):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQisnonblocking(input_conn)
+  db.sql\postgresql_libpq\PQisnonblocking(input_conn)
   ```
 
   **Реализация C:** [fe-exec.c:4014](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4014)
@@ -3987,14 +3987,14 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQpipelineSync`](../../docs/core_catalog/bindings/db.lm2#L23458)
+- [`db.sql\PQpipelineSync`](../../docs/core_catalog/bindings/db.lm2#L23458)
 
   PQpipelineSync Отправьте сообщение синхронизации как часть конвейера и сбросьте его на сервер.
 
   **Форма вызова [`PQpipelineSync`](../../docs/core_catalog/bindings/db.lm2#L23458):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQpipelineSync(input_conn)
+  db.sql\postgresql_libpq\PQpipelineSync(input_conn)
   ```
 
   **Реализация C:** [fe-exec.c:3303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3303)
@@ -4007,14 +4007,14 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQputnbytes`](../../docs/core_catalog/bindings/db.lm2#L22490)
+- [`db.sql\PQputnbytes`](../../docs/core_catalog/bindings/db.lm2#L22490)
 
   PQputnbytes — аналогично PQputline, но buffer не обязательно должен заканчиваться нулем. Возвращает 0, если OK, EOF , если нет.
 
   **Форма вызова [`PQputnbytes`](../../docs/core_catalog/bindings/db.lm2#L22490):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQputnbytes(input_conn input_buffer input_nbytes)
+  db.sql\postgresql_libpq\PQputnbytes(input_conn input_buffer input_nbytes)
   ```
 
   **Реализация C:** [fe-exec.c:2945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2945)
@@ -4027,14 +4027,14 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQsendPipelineSync`](../../docs/core_catalog/bindings/db.lm2#L23483)
+- [`db.sql\PQsendPipelineSync`](../../docs/core_catalog/bindings/db.lm2#L23483)
 
   PQsendPipelineSync Отправка сообщения синхронизации как часть конвейера без сброса на сервер.
 
   **Форма вызова [`PQsendPipelineSync`](../../docs/core_catalog/bindings/db.lm2#L23483):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQsendPipelineSync(input_conn)
+  db.sql\postgresql_libpq\PQsendPipelineSync(input_conn)
   ```
 
   **Реализация C:** [fe-exec.c:3313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3313)
@@ -4047,14 +4047,14 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQsetnonblocking`](../../docs/core_catalog/bindings/db.lm2#L22642)
+- [`db.sql\PQsetnonblocking`](../../docs/core_catalog/bindings/db.lm2#L22642)
 
   Установить блокирующее/неблокирующее соединение с серверной частью
 
   **Форма вызова [`PQsetnonblocking`](../../docs/core_catalog/bindings/db.lm2#L22642):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQsetnonblocking(input_conn input_arg)
+  db.sql\postgresql_libpq\PQsetnonblocking(input_conn input_arg)
   ```
 
   <details>
@@ -4083,14 +4083,14 @@ FirstCharacter:
 | `db` | Открытое соединение с базой данных, в котором выполняется операция. |
 | `db`, `zSchema`, `type`, `zValue`, `mFlags`, `pData`, `szDb`, `szBuf` | Схема базы и её байтовое представление. szDb — размер образа, szBuf — ёмкость буфера, piSize получает размер сериализации; mFlags задаёт режим использования памяти. |
 
-- [`db\sql\autovacuum_pages`](../../docs/core_catalog/bindings/db.lm2#L26989)
+- [`db.sql\autovacuum_pages`](../../docs/core_catalog/bindings/db.lm2#L26989)
 
   callback суммы сжатия автоочистки
 
   **Форма вызова [`sqlite3_autovacuum_pages`](../../docs/core_catalog/bindings/db.lm2#L26989):**
 
   ```lm2
-  db\sql\sqlite3\autovacuum_pages(input_db input_arg2 input_arg3 input_arg4)
+  db.sql\sqlite3\autovacuum_pages(input_db input_arg2 input_arg3 input_arg4)
   ```
 
   <details>
@@ -4124,14 +4124,14 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\database_file_object`](../../docs/core_catalog/bindings/db.lm2#L24236)
+- [`db.sql\database_file_object`](../../docs/core_catalog/bindings/db.lm2#L24236)
 
   файл базы данных, соответствующий журналу
 
   **Форма вызова [`sqlite3_database_file_object`](../../docs/core_catalog/bindings/db.lm2#L24236):**
 
   ```lm2
-  db\sql\sqlite3\database_file_object(input_arg1)
+  db.sql\sqlite3\database_file_object(input_arg1)
   ```
 
   <a id="worked-capi_3b728c6261415403"></a>
@@ -4140,7 +4140,7 @@ FirstCharacter:
   Сохраним адрес, возвращённый `database_file_object`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@db\sql\sqlite3\sqlite3_file db\sql\sqlite3\database_file_object(inputCharPtr1)
+  address :@db.sql\sqlite3\sqlite3_file db.sql\sqlite3\database_file_object(inputCharPtr1)
   hasAddress :int (address != 0)
   ```
 
@@ -4171,14 +4171,14 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\deserialize`](../../docs/core_catalog/bindings/db.lm2#L25822)
+- [`db.sql\deserialize`](../../docs/core_catalog/bindings/db.lm2#L25822)
 
   Десериализация базы данных
 
   **Форма вызова [`sqlite3_deserialize`](../../docs/core_catalog/bindings/db.lm2#L25822):**
 
   ```lm2
-  db\sql\sqlite3\deserialize(input_db input_zSchema input_pData input_szDb input_szBuf input_mFlags)
+  db.sql\sqlite3\deserialize(input_db input_zSchema input_pData input_szDb input_szBuf input_mFlags)
   ```
 
   <details>
@@ -4218,14 +4218,14 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\serialize`](../../docs/core_catalog/bindings/db.lm2#L25780)
+- [`db.sql\serialize`](../../docs/core_catalog/bindings/db.lm2#L25780)
 
   Сериализация базы данных
 
   **Форма вызова [`sqlite3_serialize`](../../docs/core_catalog/bindings/db.lm2#L25780):**
 
   ```lm2
-  db\sql\sqlite3\serialize(input_db input_zSchema input_piSize input_mFlags)
+  db.sql\sqlite3\serialize(input_db input_zSchema input_piSize input_mFlags)
   ```
 
   <details>
@@ -4259,14 +4259,14 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\txn_state`](../../docs/core_catalog/bindings/db.lm2#L25232)
+- [`db.sql\txn_state`](../../docs/core_catalog/bindings/db.lm2#L25232)
 
   определение состояния транзакции базы данных
 
   **Форма вызова [`sqlite3_txn_state`](../../docs/core_catalog/bindings/db.lm2#L25232):**
 
   ```lm2
-  db\sql\sqlite3\txn_state(input_arg1 input_zSchema)
+  db.sql\sqlite3\txn_state(input_arg1 input_zSchema)
   ```
 
   <details>
@@ -4297,14 +4297,14 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\win32_set_directory`](../../docs/core_catalog/bindings/db.lm2#L28145)
+- [`db.sql\win32_set_directory`](../../docs/core_catalog/bindings/db.lm2#L28145)
 
   Специальный интерфейс Win32
 
   **Форма вызова [`sqlite3_win32_set_directory`](../../docs/core_catalog/bindings/db.lm2#L28145):**
 
   ```lm2
-  db\sql\sqlite3\win32_set_directory(input_type input_zValue)
+  db.sql\sqlite3\win32_set_directory(input_type input_zValue)
   ```
 
   <details>
@@ -4330,12 +4330,12 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\win32_set_directory16`](../../docs/core_catalog/bindings/db.lm2#L28129)
+- [`db.sql\win32_set_directory16`](../../docs/core_catalog/bindings/db.lm2#L28129)
 
   **Форма вызова [`sqlite3_win32_set_directory16`](../../docs/core_catalog/bindings/db.lm2#L28129):**
 
   ```lm2
-  db\sql\sqlite3\win32_set_directory16(input_type input_zValue)
+  db.sql\sqlite3\win32_set_directory16(input_type input_zValue)
   ```
 
   **Реализация C:** [sqlite3.c:50647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-50647)
@@ -4348,12 +4348,12 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\win32_set_directory8`](../../docs/core_catalog/bindings/db.lm2#L28117)
+- [`db.sql\win32_set_directory8`](../../docs/core_catalog/bindings/db.lm2#L28117)
 
   **Форма вызова [`sqlite3_win32_set_directory8`](../../docs/core_catalog/bindings/db.lm2#L28117):**
 
   ```lm2
-  db\sql\sqlite3\win32_set_directory8(input_type input_zValue)
+  db.sql\sqlite3\win32_set_directory8(input_type input_zValue)
   ```
 
   **Реализация C:** [sqlite3.c:50603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-50603)
@@ -4373,14 +4373,14 @@ FirstCharacter:
 | `conn` | Открытое соединение с базой данных, в котором выполняется операция. |
 | `user`, `passwd`, `conn`, `algorithm`, `do_init` | Пользователь, пароль и алгоритм для подготовки пароля PostgreSQL. do_init у PQinitSSL выбирает инициализацию TLS библиотекой. |
 
-- [`db\sql\PQchangePassword`](../../docs/core_catalog/bindings/db.lm2#L22414)
+- [`db.sql\PQchangePassword`](../../docs/core_catalog/bindings/db.lm2#L22414)
 
   PQchangePassword — экспортированная процедура смены пароля.
 
   **Форма вызова [`PQchangePassword`](../../docs/core_catalog/bindings/db.lm2#L22414):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQchangePassword(input_conn input_user input_passwd)
+  db.sql\postgresql_libpq\PQchangePassword(input_conn input_user input_passwd)
   ```
 
   <details>
@@ -4406,14 +4406,14 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQencryptPassword`](../../docs/core_catalog/bindings/db.lm2#L21835)
+- [`db.sql\PQencryptPassword`](../../docs/core_catalog/bindings/db.lm2#L21835)
 
   PQencryptPassword — экспортированная процедура шифрования пароля с помощью MD5.
 
   **Форма вызова [`PQencryptPassword`](../../docs/core_catalog/bindings/db.lm2#L21835):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQencryptPassword(input_passwd input_user)
+  db.sql\postgresql_libpq\PQencryptPassword(input_passwd input_user)
   ```
 
   <details>
@@ -4433,14 +4433,14 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQencryptPasswordConn`](../../docs/core_catalog/bindings/db.lm2#L22429)
+- [`db.sql\PQencryptPasswordConn`](../../docs/core_catalog/bindings/db.lm2#L22429)
 
   PQencryptPasswordConn — экспортированная процедура шифрования пароля.
 
   **Форма вызова [`PQencryptPasswordConn`](../../docs/core_catalog/bindings/db.lm2#L22429):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQencryptPasswordConn(input_conn input_passwd input_user input_algorithm)
+  db.sql\postgresql_libpq\PQencryptPasswordConn(input_conn input_passwd input_user input_algorithm)
   ```
 
   <details>
@@ -4465,14 +4465,14 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQinitSSL`](../../docs/core_catalog/bindings/db.lm2#L21861)
+- [`db.sql\PQinitSSL`](../../docs/core_catalog/bindings/db.lm2#L21861)
 
   Сообщите libpq, нужно ли инициализировать OpenSSL.
 
   **Форма вызова [`PQinitSSL`](../../docs/core_catalog/bindings/db.lm2#L21861):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQinitSSL(input_do_init)
+  db.sql\postgresql_libpq\PQinitSSL(input_do_init)
   ```
 
   <a id="worked-capi_6c1fe25e5e449290"></a>
@@ -4482,7 +4482,7 @@ FirstCharacter:
 
   ```lm2
   if: settingsChanged
-      db\sql\postgresql_libpq\PQinitSSL(do_init)
+      db.sql\postgresql_libpq\PQinitSSL(do_init)
       settingsChanged := 0
   ```
 
@@ -4513,12 +4513,12 @@ FirstCharacter:
 | `driver`, `pool` | Driver выбирает реализацию SQL-доступа APR; pool задаёт время жизни создаваемых объектов APR. |
 | `arg1`, `arg2`, `arg3`, `op`, `N`, `P`, `zPassPhrase`, `iErrCode` | Параметры конкретной служебной операции: sqlite3_randomness получает число байтов N и буфер P; keyword_check — текст и длину; log — код ошибки и формат. |
 
-- [`db\sql\PQbackendPID`](../../docs/core_catalog/bindings/db.lm2#L23688)
+- [`db.sql\PQbackendPID`](../../docs/core_catalog/bindings/db.lm2#L23688)
 
   **Форма вызова [`PQbackendPID`](../../docs/core_catalog/bindings/db.lm2#L23688):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQbackendPID(input_conn)
+  db.sql\postgresql_libpq\PQbackendPID(input_conn)
   ```
 
   **Реализация C:** [fe-connect.c:7680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7680)
@@ -4531,14 +4531,14 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQisthreadsafe`](../../docs/core_catalog/bindings/db.lm2#L23281)
+- [`db.sql\PQisthreadsafe`](../../docs/core_catalog/bindings/db.lm2#L23281)
 
   libpq является thread-safe?
 
   **Форма вызова [`PQisthreadsafe`](../../docs/core_catalog/bindings/db.lm2#L23281):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQisthreadsafe()
+  db.sql\postgresql_libpq\PQisthreadsafe()
   ```
 
   **Реализация C:** [fe-exec.c:4023](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4023)
@@ -4551,14 +4551,14 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQlibVersion`](../../docs/core_catalog/bindings/db.lm2#L23287)
+- [`db.sql\PQlibVersion`](../../docs/core_catalog/bindings/db.lm2#L23287)
 
   Получите используемую версию библиотеки libpq.
 
   **Форма вызова [`PQlibVersion`](../../docs/core_catalog/bindings/db.lm2#L23287):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQlibVersion()
+  db.sql\postgresql_libpq\PQlibVersion()
   ```
 
   <details>
@@ -4578,12 +4578,12 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQregisterThreadLock`](../../docs/core_catalog/bindings/db.lm2#L23316)
+- [`db.sql\PQregisterThreadLock`](../../docs/core_catalog/bindings/db.lm2#L23316)
 
   **Форма вызова [`PQregisterThreadLock`](../../docs/core_catalog/bindings/db.lm2#L23316):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQregisterThreadLock(input_newhandler)
+  db.sql\postgresql_libpq\PQregisterThreadLock(input_newhandler)
   ```
 
   **Реализация C:** [fe-connect.c:8302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-8302)
@@ -4596,7 +4596,7 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\dbd_get_driver`](../../docs/core_catalog/bindings/db.lm2#L20984)
+- [`db.sql\dbd_get_driver`](../../docs/core_catalog/bindings/db.lm2#L20984)
 
   apr_dbd_get_driver: получить структуру драйвера для имени.
 
@@ -4605,7 +4605,7 @@ FirstCharacter:
   **Форма вызова [`apr_dbd_get_driver`](../../docs/core_catalog/bindings/db.lm2#L20984):**
 
   ```lm2
-  db\sql\apr_util\dbd_get_driver(input_pool input_name input_driver)
+  db.sql\apr_util\dbd_get_driver(input_pool input_name input_driver)
   ```
 
   **Реализация C:** [apr_dbd.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-155)
@@ -4618,7 +4618,7 @@ FirstCharacter:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\sql\dbd_get_name`](../../docs/core_catalog/bindings/db.lm2#L21022)
+- [`db.sql\dbd_get_name`](../../docs/core_catalog/bindings/db.lm2#L21022)
 
   apr_dbd_get_name: получить имя записи из набора результатов.
 
@@ -4627,7 +4627,7 @@ FirstCharacter:
   **Форма вызова [`apr_dbd_get_name`](../../docs/core_catalog/bindings/db.lm2#L21022):**
 
   ```lm2
-  db\sql\apr_util\dbd_get_name(input_driver input_res input_col)
+  db.sql\apr_util\dbd_get_name(input_driver input_res input_col)
   ```
 
   **Реализация C:** [apr_dbd.c:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-348)
@@ -4640,14 +4640,14 @@ FirstCharacter:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\sql\dbd_init`](../../docs/core_catalog/bindings/db.lm2#L21445)
+- [`db.sql\dbd_init`](../../docs/core_catalog/bindings/db.lm2#L21445)
 
   apr_dbd_init: выполнить однократную инициализацию. Звоните только один раз.
 
   **Форма вызова [`apr_dbd_init`](../../docs/core_catalog/bindings/db.lm2#L21445):**
 
   ```lm2
-  db\sql\apr_util\dbd_init(input_pool)
+  db.sql\apr_util\dbd_init(input_pool)
   ```
 
   **Реализация C:** [apr_dbd.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-90)
@@ -4660,7 +4660,7 @@ FirstCharacter:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\sql\dbd_name`](../../docs/core_catalog/bindings/db.lm2#L21457)
+- [`db.sql\dbd_name`](../../docs/core_catalog/bindings/db.lm2#L21457)
 
   apr_dbd_name: узнать имя драйвера
 
@@ -4669,7 +4669,7 @@ FirstCharacter:
   **Форма вызова [`apr_dbd_name`](../../docs/core_catalog/bindings/db.lm2#L21457):**
 
   ```lm2
-  db\sql\apr_util\dbd_name(input_driver)
+  db.sql\apr_util\dbd_name(input_driver)
   ```
 
   **Реализация C:** [apr_dbd.c:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-282)
@@ -4682,7 +4682,7 @@ FirstCharacter:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\sql\dbd_native_handle`](../../docs/core_catalog/bindings/db.lm2#L21085)
+- [`db.sql\dbd_native_handle`](../../docs/core_catalog/bindings/db.lm2#L21085)
 
   apr_dbd_native_handle: получить собственный handle базовой базы данных.
 
@@ -4691,7 +4691,7 @@ FirstCharacter:
   **Форма вызова [`apr_dbd_native_handle`](../../docs/core_catalog/bindings/db.lm2#L21085):**
 
   ```lm2
-  db\sql\apr_util\dbd_native_handle(input_driver input_handle)
+  db.sql\apr_util\dbd_native_handle(input_driver input_handle)
   ```
 
   **Реализация C:** [apr_dbd.c:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-287)
@@ -4704,14 +4704,14 @@ FirstCharacter:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\sql\activate_cerod`](../../docs/core_catalog/bindings/db.lm2#L24295)
+- [`db.sql\activate_cerod`](../../docs/core_catalog/bindings/db.lm2#L24295)
 
   * Укажите ключ активации для базы данных CEROD. Если * не активировано, ни одна из процедур CEROD не будет работать.
 
   **Форма вызова [`sqlite3_activate_cerod`](../../docs/core_catalog/bindings/db.lm2#L24295):**
 
   ```lm2
-  db\sql\sqlite3\activate_cerod(input_zPassPhrase)
+  db.sql\sqlite3\activate_cerod(input_zPassPhrase)
   ```
 
   Источник: [sqlite3.h:6831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6831) · [LMX adapter: db.lm2:24290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24290) · [sqlite3.h:6835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6835) · [LMX adapter: db.lm2:24290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24290)
@@ -4722,14 +4722,14 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\global_recover`](../../docs/core_catalog/bindings/db.lm2#L28172)
+- [`db.sql\global_recover`](../../docs/core_catalog/bindings/db.lm2#L28172)
 
   * Эта function сейчас является анахронизмом. Раньше он использовался для восстановления после сбоя * malloc(), но теперь SQLite делает это автоматически.
 
   **Форма вызова [`sqlite3_global_recover`](../../docs/core_catalog/bindings/db.lm2#L28172):**
 
   ```lm2
-  db\sql\sqlite3\global_recover()
+  db.sql\sqlite3\global_recover()
   ```
 
   **Реализация C:** [sqlite3.c:192343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192343)
@@ -4742,14 +4742,14 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\initialize`](../../docs/core_catalog/bindings/db.lm2#L28181)
+- [`db.sql\initialize`](../../docs/core_catalog/bindings/db.lm2#L28181)
 
   Инициализация библиотеки SQLite
 
   **Форма вызова [`sqlite3_initialize`](../../docs/core_catalog/bindings/db.lm2#L28181):**
 
   ```lm2
-  db\sql\sqlite3\initialize()
+  db.sql\sqlite3\initialize()
   ```
 
   <details>
@@ -4793,12 +4793,12 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\keyword_check`](../../docs/core_catalog/bindings/db.lm2#L24480)
+- [`db.sql\keyword_check`](../../docs/core_catalog/bindings/db.lm2#L24480)
 
   **Форма вызова [`sqlite3_keyword_check`](../../docs/core_catalog/bindings/db.lm2#L24480):**
 
   ```lm2
-  db\sql\sqlite3\keyword_check(input_arg1 input_arg2)
+  db.sql\sqlite3\keyword_check(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [sqlite3.c:187122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-187122)
@@ -4811,14 +4811,14 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\keyword_count`](../../docs/core_catalog/bindings/db.lm2#L28189)
+- [`db.sql\keyword_count`](../../docs/core_catalog/bindings/db.lm2#L28189)
 
   Проверка ключевых слов SQL
 
   **Форма вызова [`sqlite3_keyword_count`](../../docs/core_catalog/bindings/db.lm2#L28189):**
 
   ```lm2
-  db\sql\sqlite3\keyword_count()
+  db.sql\sqlite3\keyword_count()
   ```
 
   <details>
@@ -4855,12 +4855,12 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\keyword_name`](../../docs/core_catalog/bindings/db.lm2#L24553)
+- [`db.sql\keyword_name`](../../docs/core_catalog/bindings/db.lm2#L24553)
 
   **Форма вызова [`sqlite3_keyword_name`](../../docs/core_catalog/bindings/db.lm2#L24553):**
 
   ```lm2
-  db\sql\sqlite3\keyword_name(input_arg1 input_arg2 input_arg3)
+  db.sql\sqlite3\keyword_name(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [sqlite3.c:187114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-187114)
@@ -4873,14 +4873,14 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\libversion`](../../docs/core_catalog/bindings/db.lm2#L28156)
+- [`db.sql\libversion`](../../docs/core_catalog/bindings/db.lm2#L28156)
 
   реализация-OF: R-53536-42575 function sqlite3_libversion() возвращает * pointer на строковую константу sqlite3_version[].
 
   **Форма вызова [`sqlite3_libversion`](../../docs/core_catalog/bindings/db.lm2#L28156):**
 
   ```lm2
-  db\sql\sqlite3\libversion()
+  db.sql\sqlite3\libversion()
   ```
 
   **Реализация C:** [sqlite3.c:188449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-188449)
@@ -4893,14 +4893,14 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\libversion_number`](../../docs/core_catalog/bindings/db.lm2#L28196)
+- [`db.sql\libversion_number`](../../docs/core_catalog/bindings/db.lm2#L28196)
 
   реализация-OF: R-35210-63508 function sqlite3_libversion_number() * возвращает integer, равное SQLITE_VERSION_NUMBER.
 
   **Пример LMX:**
 
   ```lm2
-  db\sql\sqlite3\libversion_number()
+  db.sql\sqlite3\libversion_number()
   ```
 
   Ожидаемый результат — `3054001`.
@@ -4908,7 +4908,7 @@ FirstCharacter:
   **Форма вызова [`sqlite3_libversion_number`](../../docs/core_catalog/bindings/db.lm2#L28196):**
 
   ```lm2
-  db\sql\sqlite3\libversion_number()
+  db.sql\sqlite3\libversion_number()
   ```
 
   **Реализация C:** [sqlite3.c:188462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-188462)
@@ -4921,7 +4921,7 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\log`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_fa80c4e4839a61cb)
+- [`db.sql\log`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_fa80c4e4839a61cb)
 
   Интерфейс регистрации ошибок
 
@@ -4952,12 +4952,12 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\msize`](../../docs/core_catalog/bindings/db.lm2#L28265)
+- [`db.sql\msize`](../../docs/core_catalog/bindings/db.lm2#L28265)
 
   **Форма вызова [`sqlite3_msize`](../../docs/core_catalog/bindings/db.lm2#L28265):**
 
   ```lm2
-  db\sql\sqlite3\msize(input_arg1)
+  db.sql\sqlite3\msize(input_arg1)
   ```
 
   <a id="worked-capi_e6a958b8348191a0"></a>
@@ -4968,9 +4968,9 @@ FirstCharacter:
   ```lm2
   ReadMsize:
       arg1 :@
-      return: db\sql\sqlite3\sqlite3_uint64
+      return: db.sql\sqlite3\sqlite3_uint64
       run:
-          return: db\sql\sqlite3\msize(arg1)
+          return: db.sql\sqlite3\msize(arg1)
   ```
 
   При вызове `run` получим значение типа `sqlite3_uint64`. Его можно передать следующему методу с таким же типом входа.
@@ -4985,14 +4985,14 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\os_end`](../../docs/core_catalog/bindings/db.lm2#L28203)
+- [`db.sql\os_end`](../../docs/core_catalog/bindings/db.lm2#L28203)
 
   * Завершение работы интерфейса операционной системы. * * Некоторым операционным системам может потребоваться выполнить некоторую очистку в этой процедуре, * чтобы освободить динамически выделенные object. Но не в юниксе. * Эта процедура неактивна для unix.
 
   **Форма вызова [`sqlite3_os_end`](../../docs/core_catalog/bindings/db.lm2#L28203):**
 
   ```lm2
-  db\sql\sqlite3\os_end()
+  db.sql\sqlite3\os_end()
   ```
 
   **Реализация C — варианты исходников:** [sqlite3.c:40642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-40642) · [sqlite3.c:49235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-49235) · [sqlite3.c:54609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-54609)
@@ -5005,12 +5005,12 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\os_init`](../../docs/core_catalog/bindings/db.lm2#L28208)
+- [`db.sql\os_init`](../../docs/core_catalog/bindings/db.lm2#L28208)
 
   **Форма вызова [`sqlite3_os_init`](../../docs/core_catalog/bindings/db.lm2#L28208):**
 
   ```lm2
-  db\sql\sqlite3\os_init()
+  db.sql\sqlite3\os_init()
   ```
 
   **Реализация C — варианты исходников:** [sqlite3.c:40639](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-40639) · [sqlite3.c:49105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-49105) · [sqlite3.c:54482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-54482)
@@ -5023,14 +5023,14 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\preupdate_count`](../../docs/core_catalog/bindings/db.lm2#L28430)
+- [`db.sql\preupdate_count`](../../docs/core_catalog/bindings/db.lm2#L28430)
 
   * Эта function вызывается из callback перед обновлением, чтобы получить * количество столбцов в обновляемой, удаляемой или вставляемой строке.
 
   **Форма вызова [`sqlite3_preupdate_count`](../../docs/core_catalog/bindings/db.lm2#L28430):**
 
   ```lm2
-  db\sql\sqlite3\preupdate_count(input_arg1)
+  db.sql\sqlite3\preupdate_count(input_arg1)
   ```
 
   **Реализация C:** [sqlite3.c:95667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95667)
@@ -5043,14 +5043,14 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\preupdate_depth`](../../docs/core_catalog/bindings/db.lm2#L28440)
+- [`db.sql\preupdate_depth`](../../docs/core_catalog/bindings/db.lm2#L28440)
 
   * Эта function предназначена для вызова только из callback * перед обновлением. Он возвращает ноль, если изменение, вызвавшее callback, было * выполнено немедленно оператором пользователя SQL. Или, если изменение было сделано * программой-триггером, оно возвращает количество программ-триггеров, * находящихся в настоящее время в stack (1 для триггера верхнего уровня, 2 для триггера, запущенного * триггером верхнего уровня и т. д.). * * Для целей предыдущего абзаца триггером считается внешний ключ CASCADE, SET NULL * or SET DEFAULT action.
 
   **Форма вызова [`sqlite3_preupdate_depth`](../../docs/core_catalog/bindings/db.lm2#L28440):**
 
   ```lm2
-  db\sql\sqlite3\preupdate_depth(input_arg1)
+  db.sql\sqlite3\preupdate_depth(input_arg1)
   ```
 
   **Реализация C:** [sqlite3.c:95690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95690)
@@ -5063,14 +5063,14 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\preupdate_new`](../../docs/core_catalog/bindings/db.lm2#L26633)
+- [`db.sql\preupdate_new`](../../docs/core_catalog/bindings/db.lm2#L26633)
 
   * Эта function вызывается из callback перед обновлением для получения * field строки, которая в данный момент обновляется или вставляется.
 
   **Форма вызова [`sqlite3_preupdate_new`](../../docs/core_catalog/bindings/db.lm2#L26633):**
 
   ```lm2
-  db\sql\sqlite3\preupdate_new(input_arg1 input_arg2 input_arg3)
+  db.sql\sqlite3\preupdate_new(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [sqlite3.c:95722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95722)
@@ -5083,14 +5083,14 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\preupdate_old`](../../docs/core_catalog/bindings/db.lm2#L26644)
+- [`db.sql\preupdate_old`](../../docs/core_catalog/bindings/db.lm2#L26644)
 
   * Эта function вызывается из callback перед обновлением для получения * field строки, которая в данный момент обновляется или удаляется.
 
   **Форма вызова [`sqlite3_preupdate_old`](../../docs/core_catalog/bindings/db.lm2#L26644):**
 
   ```lm2
-  db\sql\sqlite3\preupdate_old(input_arg1 input_arg2 input_arg3)
+  db.sql\sqlite3\preupdate_old(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [sqlite3.c:95562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95562)
@@ -5103,14 +5103,14 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\randomness`](../../docs/core_catalog/bindings/db.lm2#L24588)
+- [`db.sql\randomness`](../../docs/core_catalog/bindings/db.lm2#L24588)
 
   Генератор псевдослучайных чисел
 
   **Форма вызова [`sqlite3_randomness`](../../docs/core_catalog/bindings/db.lm2#L24588):**
 
   ```lm2
-  db\sql\sqlite3\randomness(input_N input_P)
+  db.sql\sqlite3\randomness(input_N input_P)
   ```
 
   <details>
@@ -5138,14 +5138,14 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\shutdown`](../../docs/core_catalog/bindings/db.lm2#L28217)
+- [`db.sql\shutdown`](../../docs/core_catalog/bindings/db.lm2#L28217)
 
   * Отменить эффекты sqlite3_initialize(). Не следует вызывать, * если имеются незавершенные соединения с базой данных или выделение memory, или * пока какая-либо часть SQLite используется в любом thread. Эта процедура * не является потокобезопасной. Но безопасно вызывать эту процедуру *, когда SQLite уже выключен. Если SQLite уже закрыт * при вызове этой подпрограммы, то эта подпрограмма является безвредной и неактивной.
 
   **Форма вызова [`sqlite3_shutdown`](../../docs/core_catalog/bindings/db.lm2#L28217):**
 
   ```lm2
-  db\sql\sqlite3\shutdown()
+  db.sql\sqlite3\shutdown()
   ```
 
   **Реализация C:** [sqlite3.c:188740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-188740)
@@ -5158,14 +5158,14 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\sourceid`](../../docs/core_catalog/bindings/db.lm2#L28162)
+- [`db.sql\sourceid`](../../docs/core_catalog/bindings/db.lm2#L28162)
 
   Вернуть идентификатор источника для этой библиотеки
 
   **Форма вызова [`sqlite3_sourceid`](../../docs/core_catalog/bindings/db.lm2#L28162):**
 
   ```lm2
-  db\sql\sqlite3\sourceid()
+  db.sql\sqlite3\sourceid()
   ```
 
   **Реализация C:** [sqlite3.c:271129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-271129)
@@ -5178,14 +5178,14 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\system_errno`](../../docs/core_catalog/bindings/db.lm2#L28449)
+- [`db.sql\system_errno`](../../docs/core_catalog/bindings/db.lm2#L28449)
 
   код системной ошибки низкого уровня
 
   **Форма вызова [`sqlite3_system_errno`](../../docs/core_catalog/bindings/db.lm2#L28449):**
 
   ```lm2
-  db\sql\sqlite3\system_errno(input_arg1)
+  db.sql\sqlite3\system_errno(input_arg1)
   ```
 
   <details>
@@ -5207,7 +5207,7 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\test_control`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3621e8f42a778bb4)
+- [`db.sql\test_control`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3621e8f42a778bb4)
 
   Интерфейс тестирования
 
@@ -5236,14 +5236,14 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\thread_cleanup`](../../docs/core_catalog/bindings/db.lm2#L28255)
+- [`db.sql\thread_cleanup`](../../docs/core_catalog/bindings/db.lm2#L28255)
 
   * Это удобная процедура, которая гарантирует, что все данные, * специфичные для этого thread, будут освобождены. * * SQLite больше не использует данные, специфичные для thread, поэтому эта процедура теперь * неактивна. Он сохранен для исторической совместимости.
 
   **Форма вызова [`sqlite3_thread_cleanup`](../../docs/core_catalog/bindings/db.lm2#L28255):**
 
   ```lm2
-  db\sql\sqlite3\thread_cleanup()
+  db.sql\sqlite3\thread_cleanup()
   ```
 
   **Реализация C:** [sqlite3.c:192423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192423)
@@ -5256,14 +5256,14 @@ FirstCharacter:
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\threadsafe`](../../docs/core_catalog/bindings/db.lm2#L28226)
+- [`db.sql\threadsafe`](../../docs/core_catalog/bindings/db.lm2#L28226)
 
   проверка, является ли библиотека thread-safe
 
   **Форма вызова [`sqlite3_threadsafe`](../../docs/core_catalog/bindings/db.lm2#L28226):**
 
   ```lm2
-  db\sql\sqlite3\threadsafe()
+  db.sql\sqlite3\threadsafe()
   ```
 
   <details>
@@ -5308,7 +5308,7 @@ FirstCharacter:
 HasSqlite354:
     return: int
     run:
-        version :int db\sql\sqlite3\libversion_number()
+        version :int db.sql\sqlite3\libversion_number()
         return: version >= 3054000
 ```
 

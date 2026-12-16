@@ -6,7 +6,7 @@ Map data — the cute_tiled library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `document\map`.
+Group: `document.map`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -22,14 +22,14 @@ A Tiled map contains layers, objects and tilesets. Loading creates a map object;
 | `mem_ctx`, `path`, `memory`, `size_in_bytes`, `map`, `tileset` | A file or in-memory JSON with its byte length; map/tileset selects a loaded object, and mem_ctx is passed to allocators. |
 | `tile_data_gid`, `flip_horizontal`, `flip_vertical`, `flip_diagonal` | A tile GID containing flip bits. Output flip_* receives individual flags; unset_flags returns the tile number with those bits removed. |
 
-- [`document\map\cute_tiled_free_external_tileset`](../../docs/core_catalog/bindings/document.lm2#L66129)
+- [`document.map\cute_tiled_free_external_tileset`](../../docs/core_catalog/bindings/document.lm2#L66129)
 
   Free all dynamic memory associated with this external tileset.
 
   **Call shape [`cute_tiled_free_external_tileset`](../../docs/core_catalog/bindings/document.lm2#L66129):**
 
   ```lm2
-  document\map\cute_tiled\cute_tiled_free_external_tileset(input_tileset)
+  document.map\cute_tiled\cute_tiled_free_external_tileset(input_tileset)
   ```
 
   **Implementation in header:** [cute_tiled.h:3173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-3173) · [LMX adapter: document.lm2:66123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66123)
@@ -42,14 +42,14 @@ A Tiled map contains layers, objects and tilesets. Loading creates a map object;
 
   [Explore: How a tile map builds a game world from cells, layers and objects](../read.html?doc=html/reading/tilemaps.en.md&lang=en)
 
-- [`document\map\cute_tiled_free_map`](../../docs/core_catalog/bindings/document.lm2#L66111)
+- [`document.map\cute_tiled_free_map`](../../docs/core_catalog/bindings/document.lm2#L66111)
 
   Free all dynamic memory associated with this map.
 
   **Call shape [`cute_tiled_free_map`](../../docs/core_catalog/bindings/document.lm2#L66111):**
 
   ```lm2
-  document\map\cute_tiled\cute_tiled_free_map(input_map)
+  document.map\cute_tiled\cute_tiled_free_map(input_map)
   ```
 
   <a id="worked-capi_b46b2bb3d9a209b6"></a>
@@ -59,7 +59,7 @@ A Tiled map contains layers, objects and tilesets. Loading creates a map object;
 
   ```lm2
   if: releasePending
-      document\map\cute_tiled\cute_tiled_free_map(map)
+      document.map\cute_tiled\cute_tiled_free_map(map)
       releasePending := 0
   ```
 
@@ -75,14 +75,14 @@ A Tiled map contains layers, objects and tilesets. Loading creates a map object;
 
   [Explore: How a tile map builds a game world from cells, layers and objects](../read.html?doc=html/reading/tilemaps.en.md&lang=en)
 
-- [`document\map\cute_tiled_get_flags`](../../docs/core_catalog/bindings/document.lm2#L66100)
+- [`document.map\cute_tiled_get_flags`](../../docs/core_catalog/bindings/document.lm2#L66100)
 
   Helper for processing tile data in /ref `cute_tiled_layer_t` `data`. Flags are stored in the GID array `data` for flipping the image. Retrieves all three flag types.
 
   **Call shape [`cute_tiled_get_flags`](../../docs/core_catalog/bindings/document.lm2#L66100):**
 
   ```lm2
-  document\map\cute_tiled\cute_tiled_get_flags(input_tile_data_gid input_flip_horizontal input_flip_vertical input_flip_diagonal)
+  document.map\cute_tiled\cute_tiled_get_flags(input_tile_data_gid input_flip_horizontal input_flip_vertical input_flip_diagonal)
   ```
 
   **Implementation in header:** [cute_tiled.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-328) · [LMX adapter: document.lm2:66090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66090)
@@ -95,14 +95,14 @@ A Tiled map contains layers, objects and tilesets. Loading creates a map object;
 
   [Explore: How a tile map builds a game world from cells, layers and objects](../read.html?doc=html/reading/tilemaps.en.md&lang=en)
 
-- [`document\map\cute_tiled_load_external_tileset`](../../docs/core_catalog/bindings/document.lm2#L66056)
+- [`document.map\cute_tiled_load_external_tileset`](../../docs/core_catalog/bindings/document.lm2#L66056)
 
   Load an external tileset from disk, placed into heap allocated memory. `mem_ctx` can be NULL. It is used for custom allocations.
 
   **Call shape [`cute_tiled_load_external_tileset`](../../docs/core_catalog/bindings/document.lm2#L66056):**
 
   ```lm2
-  document\map\cute_tiled\cute_tiled_load_external_tileset(input_path input_mem_ctx)
+  document.map\cute_tiled\cute_tiled_load_external_tileset(input_path input_mem_ctx)
   ```
 
   <details>
@@ -124,14 +124,14 @@ A Tiled map contains layers, objects and tilesets. Loading creates a map object;
 
   [Explore: How a tile map builds a game world from cells, layers and objects](../read.html?doc=html/reading/tilemaps.en.md&lang=en)
 
-- [`document\map\cute_tiled_load_external_tileset_from_memory`](../../docs/core_catalog/bindings/document.lm2#L66085)
+- [`document.map\cute_tiled_load_external_tileset_from_memory`](../../docs/core_catalog/bindings/document.lm2#L66085)
 
   Load an external tileset from memory. `mem_ctx` can be NULL. It is used for custom allocations.
 
   **Call shape [`cute_tiled_load_external_tileset_from_memory`](../../docs/core_catalog/bindings/document.lm2#L66085):**
 
   ```lm2
-  document\map\cute_tiled\cute_tiled_load_external_tileset_from_memory(input_memory input_size_in_bytes input_mem_ctx)
+  document.map\cute_tiled\cute_tiled_load_external_tileset_from_memory(input_memory input_size_in_bytes input_mem_ctx)
   ```
 
   <details>
@@ -153,14 +153,14 @@ A Tiled map contains layers, objects and tilesets. Loading creates a map object;
 
   [Explore: How a tile map builds a game world from cells, layers and objects](../read.html?doc=html/reading/tilemaps.en.md&lang=en)
 
-- [`document\map\cute_tiled_load_map_from_file`](../../docs/core_catalog/bindings/document.lm2#L66043)
+- [`document.map\cute_tiled_load_map_from_file`](../../docs/core_catalog/bindings/document.lm2#L66043)
 
   Load a map from disk, placed into heap allocated memory. `mem_ctx` can be NULL. It is used for custom allocations.
 
   **Call shape [`cute_tiled_load_map_from_file`](../../docs/core_catalog/bindings/document.lm2#L66043):**
 
   ```lm2
-  document\map\cute_tiled\cute_tiled_load_map_from_file(input_path input_mem_ctx)
+  document.map\cute_tiled\cute_tiled_load_map_from_file(input_path input_mem_ctx)
   ```
 
   **Implementation in header:** [cute_tiled.h:1445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-1445) · [LMX adapter: document.lm2:66034](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66034)
@@ -173,14 +173,14 @@ A Tiled map contains layers, objects and tilesets. Loading creates a map object;
 
   [Explore: How a tile map builds a game world from cells, layers and objects](../read.html?doc=html/reading/tilemaps.en.md&lang=en)
 
-- [`document\map\cute_tiled_load_map_from_memory`](../../docs/core_catalog/bindings/document.lm2#L66071)
+- [`document.map\cute_tiled_load_map_from_memory`](../../docs/core_catalog/bindings/document.lm2#L66071)
 
   Load a map from memory. `mem_ctx` can be NULL. It is used for custom allocations.
 
   **Call shape [`cute_tiled_load_map_from_memory`](../../docs/core_catalog/bindings/document.lm2#L66071):**
 
   ```lm2
-  document\map\cute_tiled\cute_tiled_load_map_from_memory(input_memory input_size_in_bytes input_mem_ctx)
+  document.map\cute_tiled\cute_tiled_load_map_from_memory(input_memory input_size_in_bytes input_mem_ctx)
   ```
 
   **Implementation in header:** [cute_tiled.h:3091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-3091) · [LMX adapter: document.lm2:66061](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66061)
@@ -206,12 +206,12 @@ A Tiled map contains layers, objects and tilesets. Loading creates a map object;
       return: int
       run:
           json :[]char "{\"height\":1,\"width\":2,\"infinite\":false,\"orientation\":\"orthogonal\",\"tileheight\":16,\"tilewidth\":16,\"type\":\"map\",\"layers\":[{\"data\":[1,2],\"height\":1,\"width\":2,\"name\":\"ground\",\"opacity\":1,\"type\":\"tilelayer\",\"visible\":true,\"x\":0,\"y\":0}],\"tilesets\":[]}"
-          map :@document\map\cute_tiled\cute_tiled_map_t document\map\cute_tiled\cute_tiled_load_map_from_memory(@json[0] Standard\strlen(@json[0]) 0)
+          map :@document.map\cute_tiled\cute_tiled_map_t document.map\cute_tiled\cute_tiled_load_map_from_memory(@json[0] Standard\strlen(@json[0]) 0)
           Standard\assert(map != 0 && map\width = 2 && map\height = 1)
           Standard\assert(map\tilewidth = 16 && map\tileheight = 16)
           Standard\assert(map\layers != 0 && map\layers\data_count = 2)
           Standard\assert(map\layers\data[0] = 1 && map\layers\data[1] = 2)
-          document\map\cute_tiled\cute_tiled_free_map(map)
+          document.map\cute_tiled\cute_tiled_free_map(map)
           Standard\puts("Tiled: 2x1 cells, tile IDs 1 and 2")
           return: 0
   ```
@@ -220,14 +220,14 @@ A Tiled map contains layers, objects and tilesets. Loading creates a map object;
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tiled_map.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tiled_map.lm3&lang=en&ref=main#line-1)
 
-- [`document\map\cute_tiled_reverse_layers`](../../docs/core_catalog/bindings/document.lm2#L66118)
+- [`document.map\cute_tiled_reverse_layers`](../../docs/core_catalog/bindings/document.lm2#L66118)
 
   Reverses the layers order, so they appear in reverse-order from what is shown in the Tiled editor.
 
   **Call shape [`cute_tiled_reverse_layers`](../../docs/core_catalog/bindings/document.lm2#L66118):**
 
   ```lm2
-  document\map\cute_tiled\cute_tiled_reverse_layers(input_map)
+  document.map\cute_tiled\cute_tiled_reverse_layers(input_map)
   ```
 
   **Implementation in header:** [cute_tiled.h:3067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-3067) · [LMX adapter: document.lm2:66105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66105)
@@ -240,14 +240,14 @@ A Tiled map contains layers, objects and tilesets. Loading creates a map object;
 
   [Explore: How a tile map builds a game world from cells, layers and objects](../read.html?doc=html/reading/tilemaps.en.md&lang=en)
 
-- [`document\map\cute_tiled_unset_flags`](../../docs/core_catalog/bindings/document.lm2#L66029)
+- [`document.map\cute_tiled_unset_flags`](../../docs/core_catalog/bindings/document.lm2#L66029)
 
   Helper for processing tile data in /ref `cute_tiled_layer_t` `data`. Unsets all of the image flipping flags in the higher bit of /p `tile_data_gid`.
 
   **LMX example:**
 
   ```lm2
-  document\map\cute_tiled\cute_tiled_unset_flags(1073741831)
+  document.map\cute_tiled\cute_tiled_unset_flags(1073741831)
   ```
 
   Expected result — `7`.
@@ -255,7 +255,7 @@ A Tiled map contains layers, objects and tilesets. Loading creates a map object;
   **Call shape [`cute_tiled_unset_flags`](../../docs/core_catalog/bindings/document.lm2#L66029):**
 
   ```lm2
-  document\map\cute_tiled\cute_tiled_unset_flags(input_tile_data_gid)
+  document.map\cute_tiled\cute_tiled_unset_flags(input_tile_data_gid)
   ```
 
   **Implementation in header:** [cute_tiled.h:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-318) · [LMX adapter: document.lm2:66022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66022)
@@ -278,7 +278,7 @@ TileNumber:
     return: int
     run:
         encodedTile :int 0x40000007
-        return: document\map\cute_tiled\cute_tiled_unset_flags(encodedTile)
+        return: document.map\cute_tiled\cute_tiled_unset_flags(encodedTile)
 ```
 
 Clearing the flags gives 7. Keep the original code to recover the flip when drawing.

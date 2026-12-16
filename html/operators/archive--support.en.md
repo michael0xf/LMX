@@ -30,12 +30,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 | `size`, `alloc`, `address`, `customMem` | Memory, its capacity and the chosen allocator. A workspace must remain available while the state placed in it is used. |
 | `func`, `param`, `opaque`, `signaled`, `initCount`, `maxCount`, `numThreads`, `affinity` | A thread function with its user parameter, initial event/semaphore state and thread-placement settings. |
 
-- [`archive\AlignOffsetAlloc_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L6721)
+- [`archive.AlignOffsetAlloc_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L6721)
 
   **Call shape [`AlignOffsetAlloc_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L6721):**
 
   ```lm2
-  archive\lzma_sdk\AlignOffsetAlloc_CreateVTable(input_p)
+  archive.lzma_sdk\AlignOffsetAlloc_CreateVTable(input_p)
   ```
 
   Source: [Alloc.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=en#line-71) · [LMX adapter: archive.lm2:6716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6716) · [Alloc.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=en#line-69) · [LMX adapter: archive.lm2:6716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6716)
@@ -46,12 +46,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\AutoResetEvent_Create`](../../docs/core_catalog/bindings/archive.lm2#L5137)
+- [`archive.AutoResetEvent_Create`](../../docs/core_catalog/bindings/archive.lm2#L5137)
 
   **Call shape [`AutoResetEvent_Create`](../../docs/core_catalog/bindings/archive.lm2#L5137):**
 
   ```lm2
-  archive\lzma_sdk\AutoResetEvent_Create(input_p input_signaled)
+  archive.lzma_sdk\AutoResetEvent_Create(input_p input_signaled)
   ```
 
   Source: [Threads.h:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-173) · [LMX adapter: archive.lm2:5130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5130)
@@ -62,12 +62,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\AutoResetEvent_CreateNotSignaled`](../../docs/core_catalog/bindings/archive.lm2#L6731)
+- [`archive.AutoResetEvent_CreateNotSignaled`](../../docs/core_catalog/bindings/archive.lm2#L6731)
 
   **Call shape [`AutoResetEvent_CreateNotSignaled`](../../docs/core_catalog/bindings/archive.lm2#L6731):**
 
   ```lm2
-  archive\lzma_sdk\AutoResetEvent_CreateNotSignaled(input_p)
+  archive.lzma_sdk\AutoResetEvent_CreateNotSignaled(input_p)
   ```
 
   Source: [Threads.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-174) · [LMX adapter: archive.lm2:6726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6726)
@@ -78,12 +78,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\AutoResetEvent_OptCreate_And_Reset`](../../docs/core_catalog/bindings/archive.lm2#L6736)
+- [`archive.AutoResetEvent_OptCreate_And_Reset`](../../docs/core_catalog/bindings/archive.lm2#L6736)
 
   **Call shape [`AutoResetEvent_OptCreate_And_Reset`](../../docs/core_catalog/bindings/archive.lm2#L6736):**
 
   ```lm2
-  archive\lzma_sdk\AutoResetEvent_OptCreate_And_Reset(input_p)
+  archive.lzma_sdk\AutoResetEvent_OptCreate_And_Reset(input_p)
   ```
 
   Source: [Threads.h:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-256) · [LMX adapter: archive.lm2:6726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6726)
@@ -94,12 +94,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\BigAlloc`](../../docs/core_catalog/bindings/archive.lm2#L7499)
+- [`archive.BigAlloc`](../../docs/core_catalog/bindings/archive.lm2#L7499)
 
   **Call shape [`BigAlloc`](../../docs/core_catalog/bindings/archive.lm2#L7499):**
 
   ```lm2
-  archive\lzma_sdk\BigAlloc(input_size)
+  archive.lzma_sdk\BigAlloc(input_size)
   ```
 
   Source: [Alloc.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=en#line-53) · [LMX adapter: archive.lm2:7494](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7494)
@@ -110,12 +110,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\BigFree`](../../docs/core_catalog/bindings/archive.lm2#L6675)
+- [`archive.BigFree`](../../docs/core_catalog/bindings/archive.lm2#L6675)
 
   **Call shape [`BigFree`](../../docs/core_catalog/bindings/archive.lm2#L6675):**
 
   ```lm2
-  archive\lzma_sdk\BigFree(input_address)
+  archive.lzma_sdk\BigFree(input_address)
   ```
 
   Source: [Alloc.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=en#line-54) · [LMX adapter: archive.lm2:6671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6671)
@@ -126,14 +126,14 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\createStream`](../../docs/core_catalog/bindings/archive.lm2#L2683)
+- [`archive.createStream`](../../docs/core_catalog/bindings/archive.lm2#L2683)
 
   -****************************** Streaming functions ******************************
 
   **Call shape [`LZ4_createStream`](../../docs/core_catalog/bindings/archive.lm2#L2683):**
 
   ```lm2
-  archive\lz4\createStream()
+  archive.lz4\createStream()
   ```
 
   <a id="worked-capi_3ba7b90f4e0e1228"></a>
@@ -142,7 +142,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
   Save the address returned by `createStream` and check it before accessing the data.
 
   ```lm2
-  address :@archive\lz4\LZ4_stream_t archive\lz4\createStream()
+  address :@archive.lz4\LZ4_stream_t archive.lz4\createStream()
   hasAddress :int (address != 0)
   ```
 
@@ -158,14 +158,14 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\createStreamHC`](../../docs/core_catalog/bindings/archive.lm2#L2674)
+- [`archive.createStreamHC`](../../docs/core_catalog/bindings/archive.lm2#L2674)
 
   These functions create and release memory for LZ4 HC streaming state. Newly created states are automatically initialized. A same state can be used multiple times consecutively, starting with LZ4_resetStreamHC_fast() to start a new stream of blocks.
 
   **Call shape [`LZ4_createStreamHC`](../../docs/core_catalog/bindings/archive.lm2#L2674):**
 
   ```lm2
-  archive\lz4\createStreamHC()
+  archive.lz4\createStreamHC()
   ```
 
   <details>
@@ -185,12 +185,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\freeStream`](../../docs/core_catalog/bindings/archive.lm2#L2810)
+- [`archive.freeStream`](../../docs/core_catalog/bindings/archive.lm2#L2810)
 
   **Call shape [`LZ4_freeStream`](../../docs/core_catalog/bindings/archive.lm2#L2810):**
 
   ```lm2
-  archive\lz4\freeStream(input_streamPtr)
+  archive.lz4\freeStream(input_streamPtr)
   ```
 
   **C implementation:** [lz4.c:1705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1705)
@@ -203,12 +203,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\freeStreamHC`](../../docs/core_catalog/bindings/archive.lm2#L2800)
+- [`archive.freeStreamHC`](../../docs/core_catalog/bindings/archive.lm2#L2800)
 
   **Call shape [`LZ4_freeStreamHC`](../../docs/core_catalog/bindings/archive.lm2#L2800):**
 
   ```lm2
-  archive\lz4\freeStreamHC(input_streamHCPtr)
+  archive.lz4\freeStreamHC(input_streamHCPtr)
   ```
 
   **C implementation:** [lz4hc.c:1665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1665)
@@ -221,12 +221,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\ManualResetEvent_Create`](../../docs/core_catalog/bindings/archive.lm2#L5415)
+- [`archive.ManualResetEvent_Create`](../../docs/core_catalog/bindings/archive.lm2#L5415)
 
   **Call shape [`ManualResetEvent_Create`](../../docs/core_catalog/bindings/archive.lm2#L5415):**
 
   ```lm2
-  archive\lzma_sdk\ManualResetEvent_Create(input_p input_signaled)
+  archive.lzma_sdk\ManualResetEvent_Create(input_p input_signaled)
   ```
 
   Source: [Threads.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-171) · [LMX adapter: archive.lm2:5408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5408)
@@ -237,12 +237,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\ManualResetEvent_CreateNotSignaled`](../../docs/core_catalog/bindings/archive.lm2#L6957)
+- [`archive.ManualResetEvent_CreateNotSignaled`](../../docs/core_catalog/bindings/archive.lm2#L6957)
 
   **Call shape [`ManualResetEvent_CreateNotSignaled`](../../docs/core_catalog/bindings/archive.lm2#L6957):**
 
   ```lm2
-  archive\lzma_sdk\ManualResetEvent_CreateNotSignaled(input_p)
+  archive.lzma_sdk\ManualResetEvent_CreateNotSignaled(input_p)
   ```
 
   Source: [Threads.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-172) · [LMX adapter: archive.lm2:6952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6952)
@@ -253,12 +253,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\MatchFinderMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L5444)
+- [`archive.MatchFinderMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L5444)
 
   **Call shape [`MatchFinderMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L5444):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinderMt_Create(input_p input_historySize input_keepAddBufferBefore input_matchMaxLen input_keepAddBufferAfter input_alloc)
+  archive.lzma_sdk\MatchFinderMt_Create(input_p input_historySize input_keepAddBufferBefore input_matchMaxLen input_keepAddBufferAfter input_alloc)
   ```
 
   Source: [LzFindMt.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFindMt.h&lang=en#line-104) · [LMX adapter: archive.lm2:5431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5431)
@@ -269,12 +269,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\MatchFinderMt_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5456)
+- [`archive.MatchFinderMt_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5456)
 
   **Call shape [`MatchFinderMt_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5456):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinderMt_CreateVTable(input_p input_vTable)
+  archive.lzma_sdk\MatchFinderMt_CreateVTable(input_p input_vTable)
   ```
 
   Source: [LzFindMt.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFindMt.h&lang=en#line-106) · [LMX adapter: archive.lm2:5449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5449)
@@ -285,12 +285,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\MatchFinder_Create`](../../docs/core_catalog/bindings/archive.lm2#L5502)
+- [`archive.MatchFinder_Create`](../../docs/core_catalog/bindings/archive.lm2#L5502)
 
   **Call shape [`MatchFinder_Create`](../../docs/core_catalog/bindings/archive.lm2#L5502):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinder_Create(input_p input_historySize input_keepAddBufferBefore input_matchMaxLen input_keepAddBufferAfter input_alloc)
+  archive.lzma_sdk\MatchFinder_Create(input_p input_historySize input_keepAddBufferBefore input_matchMaxLen input_keepAddBufferAfter input_alloc)
   ```
 
   Source: [LzFind.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-99) · [LMX adapter: archive.lm2:5489](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5489)
@@ -301,12 +301,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\MatchFinder_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5514)
+- [`archive.MatchFinder_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5514)
 
   **Call shape [`MatchFinder_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5514):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinder_CreateVTable(input_p input_vTable)
+  archive.lzma_sdk\MatchFinder_CreateVTable(input_p input_vTable)
   ```
 
   Source: [LzFind.h:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-142) · [LMX adapter: archive.lm2:5507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5507)
@@ -317,12 +317,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\MatchFinder_Free`](../../docs/core_catalog/bindings/archive.lm2#L5467)
+- [`archive.MatchFinder_Free`](../../docs/core_catalog/bindings/archive.lm2#L5467)
 
   **Call shape [`MatchFinder_Free`](../../docs/core_catalog/bindings/archive.lm2#L5467):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinder_Free(input_p input_alloc)
+  archive.lzma_sdk\MatchFinder_Free(input_p input_alloc)
   ```
 
   Source: [LzFind.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-102) · [LMX adapter: archive.lm2:5461](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5461)
@@ -333,12 +333,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\MidAlloc`](../../docs/core_catalog/bindings/archive.lm2#L7504)
+- [`archive.MidAlloc`](../../docs/core_catalog/bindings/archive.lm2#L7504)
 
   **Call shape [`MidAlloc`](../../docs/core_catalog/bindings/archive.lm2#L7504):**
 
   ```lm2
-  archive\lzma_sdk\MidAlloc(input_size)
+  archive.lzma_sdk\MidAlloc(input_size)
   ```
 
   Source: [Alloc.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=en#line-32) · [LMX adapter: archive.lm2:7494](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7494)
@@ -349,12 +349,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\MidFree`](../../docs/core_catalog/bindings/archive.lm2#L6680)
+- [`archive.MidFree`](../../docs/core_catalog/bindings/archive.lm2#L6680)
 
   **Call shape [`MidFree`](../../docs/core_catalog/bindings/archive.lm2#L6680):**
 
   ```lm2
-  archive\lzma_sdk\MidFree(input_address)
+  archive.lzma_sdk\MidFree(input_address)
   ```
 
   Source: [Alloc.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=en#line-33) · [LMX adapter: archive.lm2:6671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6671)
@@ -365,12 +365,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\MtProgressThunk_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L7131)
+- [`archive.MtProgressThunk_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L7131)
 
   **Call shape [`MtProgressThunk_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L7131):**
 
   ```lm2
-  archive\lzma_sdk\MtProgressThunk_CreateVTable(input_p)
+  archive.lzma_sdk\MtProgressThunk_CreateVTable(input_p)
   ```
 
   Source: [MtCoder.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtCoder.h&lang=en#line-38) · [LMX adapter: archive.lm2:7126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7126) · [MtCoder.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtCoder.h&lang=en#line-36) · [LMX adapter: archive.lm2:7126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7126)
@@ -381,14 +381,14 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\MyAlloc`](../../docs/core_catalog/bindings/archive.lm2#L7522)
+- [`archive.MyAlloc`](../../docs/core_catalog/bindings/archive.lm2#L7522)
 
   is allowed, as free(NULL) MyAlloc(0) : returns NULL : but malloc(0) is allowed to return NULL or non_NULL MyRealloc(NULL, 0) : returns NULL : but realloc(NULL, 0) is allowed to return NULL or non_NULL MyRealloc() is similar to realloc() for the following cases: MyRealloc(non_NULL, 0) : returns NULL and always calls MyFree(ptr) MyRealloc(NULL, non_ZERO) : returns NULL, if allocation failed MyRealloc(non_NULL, non_ZERO) : returns NULL, if reallocation failed
 
   **Call shape [`MyAlloc`](../../docs/core_catalog/bindings/archive.lm2#L7522):**
 
   ```lm2
-  archive\lzma_sdk\MyAlloc(input_size)
+  archive.lzma_sdk\MyAlloc(input_size)
   ```
 
   Source: [Alloc.h:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=en#line-11) · [LMX adapter: archive.lm2:7513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7513) · [Alloc.h:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=en#line-21) · [LMX adapter: archive.lm2:7513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7513)
@@ -399,12 +399,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\MyFree`](../../docs/core_catalog/bindings/archive.lm2#L6685)
+- [`archive.MyFree`](../../docs/core_catalog/bindings/archive.lm2#L6685)
 
   **Call shape [`MyFree`](../../docs/core_catalog/bindings/archive.lm2#L6685):**
 
   ```lm2
-  archive\lzma_sdk\MyFree(input_address)
+  archive.lzma_sdk\MyFree(input_address)
   ```
 
   Source: [Alloc.h:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=en#line-22) · [LMX adapter: archive.lm2:6671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6671)
@@ -415,12 +415,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\MyRealloc`](../../docs/core_catalog/bindings/archive.lm2#L6324)
+- [`archive.MyRealloc`](../../docs/core_catalog/bindings/archive.lm2#L6324)
 
   **Call shape [`MyRealloc`](../../docs/core_catalog/bindings/archive.lm2#L6324):**
 
   ```lm2
-  archive\lzma_sdk\MyRealloc(input_address input_size)
+  archive.lzma_sdk\MyRealloc(input_address input_size)
   ```
 
   Source: [Alloc.h:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=en#line-23) · [LMX adapter: archive.lm2:6317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6317)
@@ -431,12 +431,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\Ppmd7_Alloc`](../../docs/core_catalog/bindings/archive.lm2#L5609)
+- [`archive.Ppmd7_Alloc`](../../docs/core_catalog/bindings/archive.lm2#L5609)
 
   **Call shape [`Ppmd7_Alloc`](../../docs/core_catalog/bindings/archive.lm2#L5609):**
 
   ```lm2
-  archive\lzma_sdk\Ppmd7_Alloc(input_p input_size input_alloc)
+  archive.lzma_sdk\Ppmd7_Alloc(input_p input_size input_alloc)
   ```
 
   **C implementation:** [Ppmd7.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.c&lang=en#line-92)
@@ -449,12 +449,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\Ppmd7_Free`](../../docs/core_catalog/bindings/archive.lm2#L5595)
+- [`archive.Ppmd7_Free`](../../docs/core_catalog/bindings/archive.lm2#L5595)
 
   **Call shape [`Ppmd7_Free`](../../docs/core_catalog/bindings/archive.lm2#L5595):**
 
   ```lm2
-  archive\lzma_sdk\Ppmd7_Free(input_p input_alloc)
+  archive.lzma_sdk\Ppmd7_Free(input_p input_alloc)
   ```
 
   **C implementation:** [Ppmd7.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.c&lang=en#line-84)
@@ -467,12 +467,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\Semaphore_Create`](../../docs/core_catalog/bindings/archive.lm2#L5673)
+- [`archive.Semaphore_Create`](../../docs/core_catalog/bindings/archive.lm2#L5673)
 
   **Call shape [`Semaphore_Create`](../../docs/core_catalog/bindings/archive.lm2#L5673):**
 
   ```lm2
-  archive\lzma_sdk\Semaphore_Create(input_p input_initCount input_maxCount)
+  archive.lzma_sdk\Semaphore_Create(input_p input_initCount input_maxCount)
   ```
 
   Source: [Threads.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-181) · [LMX adapter: archive.lm2:5665](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5665)
@@ -483,12 +483,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\Semaphore_OptCreateInit`](../../docs/core_catalog/bindings/archive.lm2#L5680)
+- [`archive.Semaphore_OptCreateInit`](../../docs/core_catalog/bindings/archive.lm2#L5680)
 
   **Call shape [`Semaphore_OptCreateInit`](../../docs/core_catalog/bindings/archive.lm2#L5680):**
 
   ```lm2
-  archive\lzma_sdk\Semaphore_OptCreateInit(input_p input_initCount input_maxCount)
+  archive.lzma_sdk\Semaphore_OptCreateInit(input_p input_initCount input_maxCount)
   ```
 
   Source: [Threads.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-182) · [LMX adapter: archive.lm2:5665](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5665)
@@ -499,12 +499,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\Thread_Create`](../../docs/core_catalog/bindings/archive.lm2#L5877)
+- [`archive.Thread_Create`](../../docs/core_catalog/bindings/archive.lm2#L5877)
 
   **Call shape [`Thread_Create`](../../docs/core_catalog/bindings/archive.lm2#L5877):**
 
   ```lm2
-  archive\lzma_sdk\Thread_Create(input_p input_func input_param)
+  archive.lzma_sdk\Thread_Create(input_p input_func input_param)
   ```
 
   Source: [Threads.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-138) · [LMX adapter: archive.lm2:5868](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5868)
@@ -515,12 +515,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\Thread_Create_With_Affinity`](../../docs/core_catalog/bindings/archive.lm2#L5893)
+- [`archive.Thread_Create_With_Affinity`](../../docs/core_catalog/bindings/archive.lm2#L5893)
 
   **Call shape [`Thread_Create_With_Affinity`](../../docs/core_catalog/bindings/archive.lm2#L5893):**
 
   ```lm2
-  archive\lzma_sdk\Thread_Create_With_Affinity(input_p input_func input_param input_affinity)
+  archive.lzma_sdk\Thread_Create_With_Affinity(input_p input_func input_param input_affinity)
   ```
 
   Source: [Threads.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-139) · [LMX adapter: archive.lm2:5882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5882)
@@ -531,12 +531,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\Thread_Create_With_CpuSet`](../../docs/core_catalog/bindings/archive.lm2#L5909)
+- [`archive.Thread_Create_With_CpuSet`](../../docs/core_catalog/bindings/archive.lm2#L5909)
 
   **Call shape [`Thread_Create_With_CpuSet`](../../docs/core_catalog/bindings/archive.lm2#L5909):**
 
   ```lm2
-  archive\lzma_sdk\Thread_Create_With_CpuSet(input_p input_func input_param input_cpuSet)
+  archive.lzma_sdk\Thread_Create_With_CpuSet(input_p input_func input_param input_cpuSet)
   ```
 
   Source: [Threads.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-147) · [LMX adapter: archive.lm2:5898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5898)
@@ -547,12 +547,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\Thread_Create_With_Group`](../../docs/core_catalog/bindings/archive.lm2#L5927)
+- [`archive.Thread_Create_With_Group`](../../docs/core_catalog/bindings/archive.lm2#L5927)
 
   **Call shape [`Thread_Create_With_Group`](../../docs/core_catalog/bindings/archive.lm2#L5927):**
 
   ```lm2
-  archive\lzma_sdk\Thread_Create_With_Group(input_p input_func input_param input_group input_affinityMask)
+  archive.lzma_sdk\Thread_Create_With_Group(input_p input_func input_param input_group input_affinityMask)
   ```
 
   Source: [Threads.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-143) · [LMX adapter: archive.lm2:5914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5914)
@@ -563,12 +563,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\Xz_Free`](../../docs/core_catalog/bindings/archive.lm2#L6031)
+- [`archive.Xz_Free`](../../docs/core_catalog/bindings/archive.lm2#L6031)
 
   **Call shape [`Xz_Free`](../../docs/core_catalog/bindings/archive.lm2#L6031):**
 
   ```lm2
-  archive\lzma_sdk\Xz_Free(input_p input_alloc)
+  archive.lzma_sdk\Xz_Free(input_p input_alloc)
   ```
 
   Source: [Xz.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-126) · [LMX adapter: archive.lm2:6025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6025) · [Xz.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-122) · [LMX adapter: archive.lm2:6025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6025)
@@ -579,12 +579,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\Xzs_Free`](../../docs/core_catalog/bindings/archive.lm2#L6155)
+- [`archive.Xzs_Free`](../../docs/core_catalog/bindings/archive.lm2#L6155)
 
   **Call shape [`Xzs_Free`](../../docs/core_catalog/bindings/archive.lm2#L6155):**
 
   ```lm2
-  archive\lzma_sdk\Xzs_Free(input_p input_alloc)
+  archive.lzma_sdk\Xzs_Free(input_p input_alloc)
   ```
 
   Source: [Xz.h:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-142) · [LMX adapter: archive.lm2:6148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6148) · [Xz.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-138) · [LMX adapter: archive.lm2:6148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6148)
@@ -595,7 +595,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\createCCtx`](../../docs/core_catalog/bindings/archive.lm2#L15713)
+- [`archive.createCCtx`](../../docs/core_catalog/bindings/archive.lm2#L15713)
 
   **Upstream usage excerpt:**
 
@@ -620,7 +620,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
   **Call shape [`ZSTD_createCCtx`](../../docs/core_catalog/bindings/archive.lm2#L15713):**
 
   ```lm2
-  archive\zstd\createCCtx()
+  archive.zstd\createCCtx()
   ```
 
   **C implementation:** [zstd.c:23668](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-23668)
@@ -633,12 +633,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\createCCtx_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13855)
+- [`archive.createCCtx_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13855)
 
   **Call shape [`ZSTD_createCCtx_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13855):**
 
   ```lm2
-  archive\zstd\createCCtx_advanced(input_customMem)
+  archive.zstd\createCCtx_advanced(input_customMem)
   ```
 
   **C implementation:** [zstd.c:23687](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-23687)
@@ -651,12 +651,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\createCStream`](../../docs/core_catalog/bindings/archive.lm2#L15733)
+- [`archive.createCStream`](../../docs/core_catalog/bindings/archive.lm2#L15733)
 
   **Call shape [`ZSTD_createCStream`](../../docs/core_catalog/bindings/archive.lm2#L15733):**
 
   ```lm2
-  archive\zstd\createCStream()
+  archive.zstd\createCStream()
   ```
 
   **C implementation:** [zstd.c:29519](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29519)
@@ -669,12 +669,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\createCStream_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13864)
+- [`archive.createCStream_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13864)
 
   **Call shape [`ZSTD_createCStream_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13864):**
 
   ```lm2
-  archive\zstd\createCStream_advanced(input_customMem)
+  archive.zstd\createCStream_advanced(input_customMem)
   ```
 
   **C implementation:** [zstd.c:29530](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29530)
@@ -687,7 +687,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\createDCtx`](../../docs/core_catalog/bindings/archive.lm2#L15741)
+- [`archive.createDCtx`](../../docs/core_catalog/bindings/archive.lm2#L15741)
 
   **Upstream usage excerpt:**
 
@@ -712,7 +712,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
   **Call shape [`ZSTD_createDCtx`](../../docs/core_catalog/bindings/archive.lm2#L15741):**
 
   ```lm2
-  archive\zstd\createDCtx()
+  archive.zstd\createDCtx()
   ```
 
   **C implementation:** [zstd.c:43436](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43436)
@@ -725,12 +725,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\createDCtx_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13873)
+- [`archive.createDCtx_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13873)
 
   **Call shape [`ZSTD_createDCtx_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13873):**
 
   ```lm2
-  archive\zstd\createDCtx_advanced(input_customMem)
+  archive.zstd\createDCtx_advanced(input_customMem)
   ```
 
   **C implementation:** [zstd.c:43431](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43431)
@@ -743,12 +743,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\createDStream`](../../docs/core_catalog/bindings/archive.lm2#L15749)
+- [`archive.createDStream`](../../docs/core_catalog/bindings/archive.lm2#L15749)
 
   **Call shape [`ZSTD_createDStream`](../../docs/core_catalog/bindings/archive.lm2#L15749):**
 
   ```lm2
-  archive\zstd\createDStream()
+  archive.zstd\createDStream()
   ```
 
   **C implementation:** [zstd.c:44867](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44867)
@@ -761,12 +761,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\createDStream_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13882)
+- [`archive.createDStream_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13882)
 
   **Call shape [`ZSTD_createDStream_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13882):**
 
   ```lm2
-  archive\zstd\createDStream_advanced(input_customMem)
+  archive.zstd\createDStream_advanced(input_customMem)
   ```
 
   **C implementation:** [zstd.c:44878](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44878)
@@ -779,12 +779,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\createThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L16088)
+- [`archive.createThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L16088)
 
   **Call shape [`ZSTD_createThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L16088):**
 
   ```lm2
-  archive\zstd\createThreadPool(input_numThreads)
+  archive.zstd\createThreadPool(input_numThreads)
   ```
 
   **C implementation:** [zstd.c:7925](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-7925)
@@ -797,7 +797,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\freeCCtx`](../../docs/core_catalog/bindings/archive.lm2#L15805)
+- [`archive.freeCCtx`](../../docs/core_catalog/bindings/archive.lm2#L15805)
 
   compatible with NULL pointer
 
@@ -824,7 +824,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
   **Call shape [`ZSTD_freeCCtx`](../../docs/core_catalog/bindings/archive.lm2#L15805):**
 
   ```lm2
-  archive\zstd\freeCCtx(input_cctx)
+  archive.zstd\freeCCtx(input_cctx)
   ```
 
   **C implementation:** [zstd.c:23756](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-23756)
@@ -837,14 +837,14 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\freeCStream`](../../docs/core_catalog/bindings/archive.lm2#L15855)
+- [`archive.freeCStream`](../../docs/core_catalog/bindings/archive.lm2#L15855)
 
   accept NULL pointer
 
   **Call shape [`ZSTD_freeCStream`](../../docs/core_catalog/bindings/archive.lm2#L15855):**
 
   ```lm2
-  archive\zstd\freeCStream(input_zcs)
+  archive.zstd\freeCStream(input_zcs)
   ```
 
   **C implementation:** [zstd.c:29535](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29535)
@@ -857,7 +857,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\freeDCtx`](../../docs/core_catalog/bindings/archive.lm2#L15884)
+- [`archive.freeDCtx`](../../docs/core_catalog/bindings/archive.lm2#L15884)
 
   accept NULL pointer
 
@@ -884,7 +884,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
   **Call shape [`ZSTD_freeDCtx`](../../docs/core_catalog/bindings/archive.lm2#L15884):**
 
   ```lm2
-  archive\zstd\freeDCtx(input_dctx)
+  archive.zstd\freeDCtx(input_dctx)
   ```
 
   **C implementation:** [zstd.c:43476](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43476)
@@ -897,14 +897,14 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\freeDStream`](../../docs/core_catalog/bindings/archive.lm2#L15911)
+- [`archive.freeDStream`](../../docs/core_catalog/bindings/archive.lm2#L15911)
 
   accept NULL pointer
 
   **Call shape [`ZSTD_freeDStream`](../../docs/core_catalog/bindings/archive.lm2#L15911):**
 
   ```lm2
-  archive\zstd\freeDStream(input_zds)
+  archive.zstd\freeDStream(input_zds)
   ```
 
   **C implementation:** [zstd.c:44883](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44883)
@@ -917,14 +917,14 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\freeThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L15928)
+- [`archive.freeThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L15928)
 
   accept NULL pointer
 
   **Call shape [`ZSTD_freeThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L15928):**
 
   ```lm2
-  archive\zstd\freeThreadPool(input_pool)
+  archive.zstd\freeThreadPool(input_pool)
   ```
 
   **C implementation:** [zstd.c:8018](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-8018)
@@ -937,12 +937,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\miniz_def_alloc_func`](../../docs/core_catalog/bindings/archive.lm2#L8791)
+- [`archive.miniz_def_alloc_func`](../../docs/core_catalog/bindings/archive.lm2#L8791)
 
   **Call shape [`miniz_def_alloc_func`](../../docs/core_catalog/bindings/archive.lm2#L8791):**
 
   ```lm2
-  archive\miniz\miniz_def_alloc_func(input_opaque input_items input_size)
+  archive.miniz\miniz_def_alloc_func(input_opaque input_items input_size)
   ```
 
   **C implementation:** [miniz.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-166)
@@ -955,12 +955,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\miniz_def_free_func`](../../docs/core_catalog/bindings/archive.lm2#L9964)
+- [`archive.miniz_def_free_func`](../../docs/core_catalog/bindings/archive.lm2#L9964)
 
   **Call shape [`miniz_def_free_func`](../../docs/core_catalog/bindings/archive.lm2#L9964):**
 
   ```lm2
-  archive\miniz\miniz_def_free_func(input_opaque input_address)
+  archive.miniz\miniz_def_free_func(input_opaque input_address)
   ```
 
   **C implementation:** [miniz.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-171)
@@ -973,12 +973,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\miniz_def_realloc_func`](../../docs/core_catalog/bindings/archive.lm2#L8747)
+- [`archive.miniz_def_realloc_func`](../../docs/core_catalog/bindings/archive.lm2#L8747)
 
   **Call shape [`miniz_def_realloc_func`](../../docs/core_catalog/bindings/archive.lm2#L8747):**
 
   ```lm2
-  archive\miniz\miniz_def_realloc_func(input_opaque input_address input_items input_size)
+  archive.miniz\miniz_def_realloc_func(input_opaque input_address input_items input_size)
   ```
 
   **C implementation:** [miniz.c:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-176)
@@ -991,14 +991,14 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_free`](../../docs/core_catalog/bindings/archive.lm2#L9975)
+- [`archive.mz_free`](../../docs/core_catalog/bindings/archive.lm2#L9975)
 
   mz_free() internally uses the MZ_FREE() macro (which by default calls free() unless you've modified the MZ_MALLOC macro) to release a block allocated from the heap.
 
   **Call shape [`mz_free`](../../docs/core_catalog/bindings/archive.lm2#L9975):**
 
   ```lm2
-  archive\miniz\mz_free(input_p)
+  archive.miniz\mz_free(input_p)
   ```
 
   **C implementation:** [miniz.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-161)
@@ -1011,12 +1011,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\z7_AlignedAlloc`](../../docs/core_catalog/bindings/archive.lm2#L7509)
+- [`archive.z7_AlignedAlloc`](../../docs/core_catalog/bindings/archive.lm2#L7509)
 
   **Call shape [`z7_AlignedAlloc`](../../docs/core_catalog/bindings/archive.lm2#L7509):**
 
   ```lm2
-  archive\lzma_sdk\z7_AlignedAlloc(input_size)
+  archive.lzma_sdk\z7_AlignedAlloc(input_size)
   ```
 
   Source: [Alloc.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=en#line-25) · [LMX adapter: archive.lm2:7494](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7494)
@@ -1027,12 +1027,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\z7_AlignedFree`](../../docs/core_catalog/bindings/archive.lm2#L6699)
+- [`archive.z7_AlignedFree`](../../docs/core_catalog/bindings/archive.lm2#L6699)
 
   **Call shape [`z7_AlignedFree`](../../docs/core_catalog/bindings/archive.lm2#L6699):**
 
   ```lm2
-  archive\lzma_sdk\z7_AlignedFree(input_p)
+  archive.lzma_sdk\z7_AlignedFree(input_p)
   ```
 
   Source: [Alloc.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=en#line-26) · [LMX adapter: archive.lm2:6689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6689)
@@ -1050,12 +1050,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 | `p`, `cs`, `cctx`, `pool`, `h` | The object acted on by the method: codec state, a pool, a thread or synchronization primitive. Pass it between operations of the same family. |
 | `addend`, `progress`, `inSize`, `outSize`, `res`, `num`, `numGroups`, `startGroup` | A counter or progress information: processed input/output sizes, result and the selected worker-thread group. |
 
-- [`archive\CriticalSection_Delete`](../../docs/core_catalog/bindings/archive.lm2#L6797)
+- [`archive.CriticalSection_Delete`](../../docs/core_catalog/bindings/archive.lm2#L6797)
 
   **Call shape [`CriticalSection_Delete`](../../docs/core_catalog/bindings/archive.lm2#L6797):**
 
   ```lm2
-  archive\lzma_sdk\CriticalSection_Delete(input_cs)
+  archive.lzma_sdk\CriticalSection_Delete(input_cs)
   ```
 
   Source: [Threads.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-247) · [LMX adapter: archive.lm2:6793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6793)
@@ -1066,12 +1066,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\CriticalSection_Enter`](../../docs/core_catalog/bindings/archive.lm2#L6802)
+- [`archive.CriticalSection_Enter`](../../docs/core_catalog/bindings/archive.lm2#L6802)
 
   **Call shape [`CriticalSection_Enter`](../../docs/core_catalog/bindings/archive.lm2#L6802):**
 
   ```lm2
-  archive\lzma_sdk\CriticalSection_Enter(input_cs)
+  archive.lzma_sdk\CriticalSection_Enter(input_cs)
   ```
 
   Source: [Threads.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-248) · [LMX adapter: archive.lm2:6793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6793)
@@ -1082,12 +1082,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\CriticalSection_Init`](../../docs/core_catalog/bindings/archive.lm2#L6816)
+- [`archive.CriticalSection_Init`](../../docs/core_catalog/bindings/archive.lm2#L6816)
 
   **Call shape [`CriticalSection_Init`](../../docs/core_catalog/bindings/archive.lm2#L6816):**
 
   ```lm2
-  archive\lzma_sdk\CriticalSection_Init(input_p)
+  archive.lzma_sdk\CriticalSection_Init(input_p)
   ```
 
   Source: [Threads.h:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-187) · [LMX adapter: archive.lm2:6811](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6811)
@@ -1098,12 +1098,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\CriticalSection_Leave`](../../docs/core_catalog/bindings/archive.lm2#L6807)
+- [`archive.CriticalSection_Leave`](../../docs/core_catalog/bindings/archive.lm2#L6807)
 
   **Call shape [`CriticalSection_Leave`](../../docs/core_catalog/bindings/archive.lm2#L6807):**
 
   ```lm2
-  archive\lzma_sdk\CriticalSection_Leave(input_cs)
+  archive.lzma_sdk\CriticalSection_Leave(input_cs)
   ```
 
   Source: [Threads.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-249) · [LMX adapter: archive.lm2:6793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6793)
@@ -1114,12 +1114,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\Event_Close`](../../docs/core_catalog/bindings/archive.lm2#L6841)
+- [`archive.Event_Close`](../../docs/core_catalog/bindings/archive.lm2#L6841)
 
   **Call shape [`Event_Close`](../../docs/core_catalog/bindings/archive.lm2#L6841):**
 
   ```lm2
-  archive\lzma_sdk\Event_Close(input_p)
+  archive.lzma_sdk\Event_Close(input_p)
   ```
 
   Source: [Threads.h:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-218) · [LMX adapter: archive.lm2:6836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6836)
@@ -1130,12 +1130,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\Event_Reset`](../../docs/core_catalog/bindings/archive.lm2#L6846)
+- [`archive.Event_Reset`](../../docs/core_catalog/bindings/archive.lm2#L6846)
 
   **Call shape [`Event_Reset`](../../docs/core_catalog/bindings/archive.lm2#L6846):**
 
   ```lm2
-  archive\lzma_sdk\Event_Reset(input_p)
+  archive.lzma_sdk\Event_Reset(input_p)
   ```
 
   Source: [Threads.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-170) · [LMX adapter: archive.lm2:6836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6836)
@@ -1146,12 +1146,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\Event_Set`](../../docs/core_catalog/bindings/archive.lm2#L6851)
+- [`archive.Event_Set`](../../docs/core_catalog/bindings/archive.lm2#L6851)
 
   **Call shape [`Event_Set`](../../docs/core_catalog/bindings/archive.lm2#L6851):**
 
   ```lm2
-  archive\lzma_sdk\Event_Set(input_p)
+  archive.lzma_sdk\Event_Set(input_p)
   ```
 
   Source: [Threads.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-169) · [LMX adapter: archive.lm2:6836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6836)
@@ -1162,12 +1162,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\Event_Wait`](../../docs/core_catalog/bindings/archive.lm2#L6856)
+- [`archive.Event_Wait`](../../docs/core_catalog/bindings/archive.lm2#L6856)
 
   **Call shape [`Event_Wait`](../../docs/core_catalog/bindings/archive.lm2#L6856):**
 
   ```lm2
-  archive\lzma_sdk\Event_Wait(input_p)
+  archive.lzma_sdk\Event_Wait(input_p)
   ```
 
   Source: [Threads.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-217) · [LMX adapter: archive.lm2:6836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6836)
@@ -1178,12 +1178,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\Handle_WaitObject`](../../docs/core_catalog/bindings/archive.lm2#L4186)
+- [`archive.Handle_WaitObject`](../../docs/core_catalog/bindings/archive.lm2#L4186)
 
   **Call shape [`Handle_WaitObject`](../../docs/core_catalog/bindings/archive.lm2#L4186):**
 
   ```lm2
-  archive\lzma_sdk\Handle_WaitObject(input_h)
+  archive.lzma_sdk\Handle_WaitObject(input_h)
   ```
 
   Source: [Threads.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-42) · [LMX adapter: archive.lm2:4181](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4181)
@@ -1194,12 +1194,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\InterlockedDecrement`](../../docs/core_catalog/bindings/archive.lm2#L7410)
+- [`archive.InterlockedDecrement`](../../docs/core_catalog/bindings/archive.lm2#L7410)
 
   **Call shape [`InterlockedDecrement`](../../docs/core_catalog/bindings/archive.lm2#L7410):**
 
   ```lm2
-  archive\lzma_sdk\InterlockedDecrement(input_addend)
+  archive.lzma_sdk\InterlockedDecrement(input_addend)
   ```
 
   Source: [Threads.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-252) · [LMX adapter: archive.lm2:7405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7405)
@@ -1210,12 +1210,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\InterlockedIncrement`](../../docs/core_catalog/bindings/archive.lm2#L7415)
+- [`archive.InterlockedIncrement`](../../docs/core_catalog/bindings/archive.lm2#L7415)
 
   **Call shape [`InterlockedIncrement`](../../docs/core_catalog/bindings/archive.lm2#L7415):**
 
   ```lm2
-  archive\lzma_sdk\InterlockedIncrement(input_addend)
+  archive.lzma_sdk\InterlockedIncrement(input_addend)
   ```
 
   Source: [Threads.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-251) · [LMX adapter: archive.lm2:7405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7405)
@@ -1226,12 +1226,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\MtCoder_Code`](../../docs/core_catalog/bindings/archive.lm2#L7038)
+- [`archive.MtCoder_Code`](../../docs/core_catalog/bindings/archive.lm2#L7038)
 
   **Call shape [`MtCoder_Code`](../../docs/core_catalog/bindings/archive.lm2#L7038):**
 
   ```lm2
-  archive\lzma_sdk\MtCoder_Code(input_p)
+  archive.lzma_sdk\MtCoder_Code(input_p)
   ```
 
   Source: [MtCoder.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtCoder.h&lang=en#line-136) · [LMX adapter: archive.lm2:7033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7033)
@@ -1242,12 +1242,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\MtCoder_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7046)
+- [`archive.MtCoder_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7046)
 
   **Call shape [`MtCoder_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7046):**
 
   ```lm2
-  archive\lzma_sdk\MtCoder_Construct(input_p)
+  archive.lzma_sdk\MtCoder_Construct(input_p)
   ```
 
   Source: [MtCoder.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtCoder.h&lang=en#line-134) · [LMX adapter: archive.lm2:7042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7042)
@@ -1258,12 +1258,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\MtCoder_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L7051)
+- [`archive.MtCoder_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L7051)
 
   **Call shape [`MtCoder_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L7051):**
 
   ```lm2
-  archive\lzma_sdk\MtCoder_Destruct(input_p)
+  archive.lzma_sdk\MtCoder_Destruct(input_p)
   ```
 
   Source: [MtCoder.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtCoder.h&lang=en#line-135) · [LMX adapter: archive.lm2:7042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7042)
@@ -1274,12 +1274,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\MtProgress_GetError`](../../docs/core_catalog/bindings/archive.lm2#L7115)
+- [`archive.MtProgress_GetError`](../../docs/core_catalog/bindings/archive.lm2#L7115)
 
   **Call shape [`MtProgress_GetError`](../../docs/core_catalog/bindings/archive.lm2#L7115):**
 
   ```lm2
-  archive\lzma_sdk\MtProgress_GetError(input_p)
+  archive.lzma_sdk\MtProgress_GetError(input_p)
   ```
 
   <a id="worked-capi_0572204ee180fa13"></a>
@@ -1289,10 +1289,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   ```lm2
   ReadMtProgressGetError:
-      p :@archive\lzma_sdk\CMtProgress
-      return: archive\lzma_sdk\SRes
+      p :@archive.lzma_sdk\CMtProgress
+      return: archive.lzma_sdk\SRes
       run:
-          return: archive\lzma_sdk\MtProgress_GetError(p)
+          return: archive.lzma_sdk\MtProgress_GetError(p)
   ```
 
   Calling `run` yields a `SRes` value that another method of the same input type can receive.
@@ -1305,12 +1305,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\MtProgress_Init`](../../docs/core_catalog/bindings/archive.lm2#L5558)
+- [`archive.MtProgress_Init`](../../docs/core_catalog/bindings/archive.lm2#L5558)
 
   **Call shape [`MtProgress_Init`](../../docs/core_catalog/bindings/archive.lm2#L5558):**
 
   ```lm2
-  archive\lzma_sdk\MtProgress_Init(input_p input_progress)
+  archive.lzma_sdk\MtProgress_Init(input_p input_progress)
   ```
 
   Source: [MtDec.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-33) · [LMX adapter: archive.lm2:5551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5551) · [MtDec.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-31) · [LMX adapter: archive.lm2:5551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5551)
@@ -1321,12 +1321,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\MtProgress_ProgressAdd`](../../docs/core_catalog/bindings/archive.lm2#L5584)
+- [`archive.MtProgress_ProgressAdd`](../../docs/core_catalog/bindings/archive.lm2#L5584)
 
   **Call shape [`MtProgress_ProgressAdd`](../../docs/core_catalog/bindings/archive.lm2#L5584):**
 
   ```lm2
-  archive\lzma_sdk\MtProgress_ProgressAdd(input_p input_inSize input_outSize)
+  archive.lzma_sdk\MtProgress_ProgressAdd(input_p input_inSize input_outSize)
   ```
 
   Source: [MtDec.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-35) · [LMX adapter: archive.lm2:5575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5575) · [MtDec.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-31) · [LMX adapter: archive.lm2:5575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5575)
@@ -1337,12 +1337,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\MtProgress_Progress_ST`](../../docs/core_catalog/bindings/archive.lm2#L7121)
+- [`archive.MtProgress_Progress_ST`](../../docs/core_catalog/bindings/archive.lm2#L7121)
 
   **Call shape [`MtProgress_Progress_ST`](../../docs/core_catalog/bindings/archive.lm2#L7121):**
 
   ```lm2
-  archive\lzma_sdk\MtProgress_Progress_ST(input_p)
+  archive.lzma_sdk\MtProgress_Progress_ST(input_p)
   ```
 
   Source: [MtDec.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-34) · [LMX adapter: archive.lm2:7109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7109) · [MtDec.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-31) · [LMX adapter: archive.lm2:7109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7109)
@@ -1353,12 +1353,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\MtProgress_SetError`](../../docs/core_catalog/bindings/archive.lm2#L5570)
+- [`archive.MtProgress_SetError`](../../docs/core_catalog/bindings/archive.lm2#L5570)
 
   **Call shape [`MtProgress_SetError`](../../docs/core_catalog/bindings/archive.lm2#L5570):**
 
   ```lm2
-  archive\lzma_sdk\MtProgress_SetError(input_p input_res)
+  archive.lzma_sdk\MtProgress_SetError(input_p input_res)
   ```
 
   Source: [MtDec.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-37) · [LMX adapter: archive.lm2:5563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5563) · [MtDec.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-31) · [LMX adapter: archive.lm2:5563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5563)
@@ -1369,12 +1369,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\Semaphore_Close`](../../docs/core_catalog/bindings/archive.lm2#L7229)
+- [`archive.Semaphore_Close`](../../docs/core_catalog/bindings/archive.lm2#L7229)
 
   **Call shape [`Semaphore_Close`](../../docs/core_catalog/bindings/archive.lm2#L7229):**
 
   ```lm2
-  archive\lzma_sdk\Semaphore_Close(input_p)
+  archive.lzma_sdk\Semaphore_Close(input_p)
   ```
 
   Source: [Threads.h:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-238) · [LMX adapter: archive.lm2:7224](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7224)
@@ -1385,12 +1385,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\Semaphore_Release1`](../../docs/core_catalog/bindings/archive.lm2#L7234)
+- [`archive.Semaphore_Release1`](../../docs/core_catalog/bindings/archive.lm2#L7234)
 
   **Call shape [`Semaphore_Release1`](../../docs/core_catalog/bindings/archive.lm2#L7234):**
 
   ```lm2
-  archive\lzma_sdk\Semaphore_Release1(input_p)
+  archive.lzma_sdk\Semaphore_Release1(input_p)
   ```
 
   Source: [Threads.h:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-184) · [LMX adapter: archive.lm2:7224](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7224)
@@ -1401,12 +1401,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\Semaphore_ReleaseN`](../../docs/core_catalog/bindings/archive.lm2#L5660)
+- [`archive.Semaphore_ReleaseN`](../../docs/core_catalog/bindings/archive.lm2#L5660)
 
   **Call shape [`Semaphore_ReleaseN`](../../docs/core_catalog/bindings/archive.lm2#L5660):**
 
   ```lm2
-  archive\lzma_sdk\Semaphore_ReleaseN(input_p input_num)
+  archive.lzma_sdk\Semaphore_ReleaseN(input_p input_num)
   ```
 
   Source: [Threads.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-183) · [LMX adapter: archive.lm2:5653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5653)
@@ -1417,12 +1417,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\Semaphore_Wait`](../../docs/core_catalog/bindings/archive.lm2#L7239)
+- [`archive.Semaphore_Wait`](../../docs/core_catalog/bindings/archive.lm2#L7239)
 
   **Call shape [`Semaphore_Wait`](../../docs/core_catalog/bindings/archive.lm2#L7239):**
 
   ```lm2
-  archive\lzma_sdk\Semaphore_Wait(input_p)
+  archive.lzma_sdk\Semaphore_Wait(input_p)
   ```
 
   Source: [Threads.h:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-237) · [LMX adapter: archive.lm2:7224](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7224)
@@ -1433,12 +1433,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\ThreadNextGroup_GetNext`](../../docs/core_catalog/bindings/archive.lm2#L7309)
+- [`archive.ThreadNextGroup_GetNext`](../../docs/core_catalog/bindings/archive.lm2#L7309)
 
   **Call shape [`ThreadNextGroup_GetNext`](../../docs/core_catalog/bindings/archive.lm2#L7309):**
 
   ```lm2
-  archive\lzma_sdk\ThreadNextGroup_GetNext(input_p)
+  archive.lzma_sdk\ThreadNextGroup_GetNext(input_p)
   ```
 
   Source: [Threads.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-157) · [LMX adapter: archive.lm2:7304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7304) · [Threads.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-154) · [LMX adapter: archive.lm2:7304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7304)
@@ -1449,12 +1449,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\ThreadNextGroup_Init`](../../docs/core_catalog/bindings/archive.lm2#L5863)
+- [`archive.ThreadNextGroup_Init`](../../docs/core_catalog/bindings/archive.lm2#L5863)
 
   **Call shape [`ThreadNextGroup_Init`](../../docs/core_catalog/bindings/archive.lm2#L5863):**
 
   ```lm2
-  archive\lzma_sdk\ThreadNextGroup_Init(input_p input_numGroups input_startGroup)
+  archive.lzma_sdk\ThreadNextGroup_Init(input_p input_numGroups input_startGroup)
   ```
 
   Source: [Threads.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-156) · [LMX adapter: archive.lm2:5856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5856) · [Threads.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-154) · [LMX adapter: archive.lm2:5856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5856)
@@ -1465,12 +1465,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\Thread_Close`](../../docs/core_catalog/bindings/archive.lm2#L7294)
+- [`archive.Thread_Close`](../../docs/core_catalog/bindings/archive.lm2#L7294)
 
   **Call shape [`Thread_Close`](../../docs/core_catalog/bindings/archive.lm2#L7294):**
 
   ```lm2
-  archive\lzma_sdk\Thread_Close(input_p)
+  archive.lzma_sdk\Thread_Close(input_p)
   ```
 
   Source: [Threads.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-83) · [LMX adapter: archive.lm2:7289](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7289)
@@ -1481,12 +1481,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\Thread_Wait_Close`](../../docs/core_catalog/bindings/archive.lm2#L7299)
+- [`archive.Thread_Wait_Close`](../../docs/core_catalog/bindings/archive.lm2#L7299)
 
   **Call shape [`Thread_Wait_Close`](../../docs/core_catalog/bindings/archive.lm2#L7299):**
 
   ```lm2
-  archive\lzma_sdk\Thread_Wait_Close(input_p)
+  archive.lzma_sdk\Thread_Wait_Close(input_p)
   ```
 
   Source: [Threads.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-140) · [LMX adapter: archive.lm2:7289](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7289)
@@ -1497,12 +1497,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\CCtx_refThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L14531)
+- [`archive.CCtx_refThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L14531)
 
   **Call shape [`ZSTD_CCtx_refThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L14531):**
 
   ```lm2
-  archive\zstd\CCtx_refThreadPool(input_cctx input_pool)
+  archive.zstd\CCtx_refThreadPool(input_cctx input_pool)
   ```
 
   **C implementation:** [zstd.c:24928](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-24928)
@@ -1522,12 +1522,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 | `data`, `size`, `pc`, `state` | For instruction transforms, data is the mutable byte buffer, size its length and pc the block’s starting address; state carries information between chunks. |
 | `name`, `numItems`, `buf`, `bufSize`, `val`, `function`, `a`, `flags` | System-query or configuration arguments: a string buffer, the selected CPUID function, page settings and an allocation threshold. |
 
-- [`archive\CPU_IsSupported_AES`](../../docs/core_catalog/bindings/archive.lm2#L6512)
+- [`archive.CPU_IsSupported_AES`](../../docs/core_catalog/bindings/archive.lm2#L6512)
 
   **Call shape [`CPU_IsSupported_AES`](../../docs/core_catalog/bindings/archive.lm2#L6512):**
 
   ```lm2
-  archive\lzma_sdk\CPU_IsSupported_AES()
+  archive.lzma_sdk\CPU_IsSupported_AES()
   ```
 
   **C implementation — source variants:** [CpuArch.c:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-459) · [CpuArch.c:855](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-855)
@@ -1540,14 +1540,14 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\CPU_IsSupported_AVX`](../../docs/core_catalog/bindings/archive.lm2#L6520)
+- [`archive.CPU_IsSupported_AVX`](../../docs/core_catalog/bindings/archive.lm2#L6520)
 
   #define MY_PF_SSSE3_INSTRUCTIONS_AVAILABLE 36 #define MY_PF_SSE4_1_INSTRUCTIONS_AVAILABLE 37 #define MY_PF_SSE4_2_INSTRUCTIONS_AVAILABLE 38 #define MY_PF_AVX_INSTRUCTIONS_AVAILABLE 39 #define MY_PF_AVX2_INSTRUCTIONS_AVAILABLE 40 #define MY_PF_AVX512F_INSTRUCTIONS_AVAILABLE 41
 
   **Call shape [`CPU_IsSupported_AVX`](../../docs/core_catalog/bindings/archive.lm2#L6520):**
 
   ```lm2
-  archive\lzma_sdk\CPU_IsSupported_AVX()
+  archive.lzma_sdk\CPU_IsSupported_AVX()
   ```
 
   **C implementation:** [CpuArch.c:646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-646)
@@ -1560,12 +1560,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\CPU_IsSupported_AVX2`](../../docs/core_catalog/bindings/archive.lm2#L6525)
+- [`archive.CPU_IsSupported_AVX2`](../../docs/core_catalog/bindings/archive.lm2#L6525)
 
   **Call shape [`CPU_IsSupported_AVX2`](../../docs/core_catalog/bindings/archive.lm2#L6525):**
 
   ```lm2
-  archive\lzma_sdk\CPU_IsSupported_AVX2()
+  archive.lzma_sdk\CPU_IsSupported_AVX2()
   ```
 
   **C implementation:** [CpuArch.c:706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-706)
@@ -1578,12 +1578,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\CPU_IsSupported_AVX512F_AVX512VL`](../../docs/core_catalog/bindings/archive.lm2#L6530)
+- [`archive.CPU_IsSupported_AVX512F_AVX512VL`](../../docs/core_catalog/bindings/archive.lm2#L6530)
 
   **Call shape [`CPU_IsSupported_AVX512F_AVX512VL`](../../docs/core_catalog/bindings/archive.lm2#L6530):**
 
   ```lm2
-  archive\lzma_sdk\CPU_IsSupported_AVX512F_AVX512VL()
+  archive.lzma_sdk\CPU_IsSupported_AVX512F_AVX512VL()
   ```
 
   **C implementation:** [CpuArch.c:722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-722)
@@ -1596,12 +1596,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\CPU_IsSupported_CMOV`](../../docs/core_catalog/bindings/archive.lm2#L6535)
+- [`archive.CPU_IsSupported_CMOV`](../../docs/core_catalog/bindings/archive.lm2#L6535)
 
   **Call shape [`CPU_IsSupported_CMOV`](../../docs/core_catalog/bindings/archive.lm2#L6535):**
 
   ```lm2
-  archive\lzma_sdk\CPU_IsSupported_CMOV()
+  archive.lzma_sdk\CPU_IsSupported_CMOV()
   ```
 
   **C implementation:** [CpuArch.c:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-421)
@@ -1614,12 +1614,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\CPU_IsSupported_CRYPTO`](../../docs/core_catalog/bindings/archive.lm2#L6545)
+- [`archive.CPU_IsSupported_CRYPTO`](../../docs/core_catalog/bindings/archive.lm2#L6545)
 
   **Call shape [`CPU_IsSupported_CRYPTO`](../../docs/core_catalog/bindings/archive.lm2#L6545):**
 
   ```lm2
-  archive\lzma_sdk\CPU_IsSupported_CRYPTO()
+  archive.lzma_sdk\CPU_IsSupported_CRYPTO()
   ```
 
   **C implementation:** [CpuArch.c:788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-788)
@@ -1632,12 +1632,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\CPU_IsSupported_NEON`](../../docs/core_catalog/bindings/archive.lm2#L6550)
+- [`archive.CPU_IsSupported_NEON`](../../docs/core_catalog/bindings/archive.lm2#L6550)
 
   **Call shape [`CPU_IsSupported_NEON`](../../docs/core_catalog/bindings/archive.lm2#L6550):**
 
   ```lm2
-  archive\lzma_sdk\CPU_IsSupported_NEON()
+  archive.lzma_sdk\CPU_IsSupported_NEON()
   ```
 
   **C implementation — source variants:** [CpuArch.c:789](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-789) · [CpuArch.c:830](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-830) · [CpuArch.c:904](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-904) · [CpuArch.c:920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-920)
@@ -1650,12 +1650,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\CPU_IsSupported_PageGB`](../../docs/core_catalog/bindings/archive.lm2#L6555)
+- [`archive.CPU_IsSupported_PageGB`](../../docs/core_catalog/bindings/archive.lm2#L6555)
 
   **Call shape [`CPU_IsSupported_PageGB`](../../docs/core_catalog/bindings/archive.lm2#L6555):**
 
   ```lm2
-  archive\lzma_sdk\CPU_IsSupported_PageGB()
+  archive.lzma_sdk\CPU_IsSupported_PageGB()
   ```
 
   **C implementation:** [CpuArch.c:767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-767)
@@ -1668,12 +1668,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\CPU_IsSupported_SSE`](../../docs/core_catalog/bindings/archive.lm2#L6581)
+- [`archive.CPU_IsSupported_SSE`](../../docs/core_catalog/bindings/archive.lm2#L6581)
 
   **Call shape [`CPU_IsSupported_SSE`](../../docs/core_catalog/bindings/archive.lm2#L6581):**
 
   ```lm2
-  archive\lzma_sdk\CPU_IsSupported_SSE()
+  archive.lzma_sdk\CPU_IsSupported_SSE()
   ```
 
   **C implementation:** [CpuArch.c:429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-429)
@@ -1686,12 +1686,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\CPU_IsSupported_SSE2`](../../docs/core_catalog/bindings/archive.lm2#L6586)
+- [`archive.CPU_IsSupported_SSE2`](../../docs/core_catalog/bindings/archive.lm2#L6586)
 
   **Call shape [`CPU_IsSupported_SSE2`](../../docs/core_catalog/bindings/archive.lm2#L6586):**
 
   ```lm2
-  archive\lzma_sdk\CPU_IsSupported_SSE2()
+  archive.lzma_sdk\CPU_IsSupported_SSE2()
   ```
 
   **C implementation:** [CpuArch.c:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-438)
@@ -1704,12 +1704,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\CPU_IsSupported_SSE41`](../../docs/core_catalog/bindings/archive.lm2#L6591)
+- [`archive.CPU_IsSupported_SSE41`](../../docs/core_catalog/bindings/archive.lm2#L6591)
 
   **Call shape [`CPU_IsSupported_SSE41`](../../docs/core_catalog/bindings/archive.lm2#L6591):**
 
   ```lm2
-  archive\lzma_sdk\CPU_IsSupported_SSE41()
+  archive.lzma_sdk\CPU_IsSupported_SSE41()
   ```
 
   **C implementation:** [CpuArch.c:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-469)
@@ -1722,12 +1722,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\CPU_IsSupported_SSSE3`](../../docs/core_catalog/bindings/archive.lm2#L6596)
+- [`archive.CPU_IsSupported_SSSE3`](../../docs/core_catalog/bindings/archive.lm2#L6596)
 
   **Call shape [`CPU_IsSupported_SSSE3`](../../docs/core_catalog/bindings/archive.lm2#L6596):**
 
   ```lm2
-  archive\lzma_sdk\CPU_IsSupported_SSSE3()
+  archive.lzma_sdk\CPU_IsSupported_SSSE3()
   ```
 
   **C implementation:** [CpuArch.c:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-464)
@@ -1740,12 +1740,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\CPU_IsSupported_VAES_AVX2`](../../docs/core_catalog/bindings/archive.lm2#L6601)
+- [`archive.CPU_IsSupported_VAES_AVX2`](../../docs/core_catalog/bindings/archive.lm2#L6601)
 
   **Call shape [`CPU_IsSupported_VAES_AVX2`](../../docs/core_catalog/bindings/archive.lm2#L6601):**
 
   ```lm2
-  archive\lzma_sdk\CPU_IsSupported_VAES_AVX2()
+  archive.lzma_sdk\CPU_IsSupported_VAES_AVX2()
   ```
 
   **C implementation:** [CpuArch.c:750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-750)
@@ -1758,12 +1758,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\z7_BranchConvSt_X86_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4945)
+- [`archive.z7_BranchConvSt_X86_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4945)
 
   **Call shape [`z7_BranchConvSt_X86_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4945):**
 
   ```lm2
-  archive\lzma_sdk\z7_BranchConvSt_X86_Dec(input_data input_size input_pc input_state)
+  archive.lzma_sdk\z7_BranchConvSt_X86_Dec(input_data input_size input_pc input_state)
   ```
 
   Source: [Bra.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-27) · [LMX adapter: archive.lm2:4933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4933)
@@ -1774,12 +1774,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\z7_BranchConv_ARM64_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4824)
+- [`archive.z7_BranchConv_ARM64_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4824)
 
   **Call shape [`z7_BranchConv_ARM64_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4824):**
 
   ```lm2
-  archive\lzma_sdk\z7_BranchConv_ARM64_Dec(input_data input_size input_pc)
+  archive.lzma_sdk\z7_BranchConv_ARM64_Dec(input_data input_size input_pc)
   ```
 
   Source: [Bra.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-34) · [LMX adapter: archive.lm2:4814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4814)
@@ -1790,12 +1790,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\z7_BranchConv_ARMT_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4840)
+- [`archive.z7_BranchConv_ARMT_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4840)
 
   **Call shape [`z7_BranchConv_ARMT_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4840):**
 
   ```lm2
-  archive\lzma_sdk\z7_BranchConv_ARMT_Dec(input_data input_size input_pc)
+  archive.lzma_sdk\z7_BranchConv_ARMT_Dec(input_data input_size input_pc)
   ```
 
   Source: [Bra.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-36) · [LMX adapter: archive.lm2:4814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4814)
@@ -1806,12 +1806,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\z7_BranchConv_ARM_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4856)
+- [`archive.z7_BranchConv_ARM_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4856)
 
   **Call shape [`z7_BranchConv_ARM_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4856):**
 
   ```lm2
-  archive\lzma_sdk\z7_BranchConv_ARM_Dec(input_data input_size input_pc)
+  archive.lzma_sdk\z7_BranchConv_ARM_Dec(input_data input_size input_pc)
   ```
 
   Source: [Bra.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-35) · [LMX adapter: archive.lm2:4814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4814)
@@ -1822,12 +1822,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\z7_BranchConv_IA64_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4872)
+- [`archive.z7_BranchConv_IA64_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4872)
 
   **Call shape [`z7_BranchConv_IA64_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4872):**
 
   ```lm2
-  archive\lzma_sdk\z7_BranchConv_IA64_Dec(input_data input_size input_pc)
+  archive.lzma_sdk\z7_BranchConv_IA64_Dec(input_data input_size input_pc)
   ```
 
   Source: [Bra.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-39) · [LMX adapter: archive.lm2:4814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4814)
@@ -1838,12 +1838,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\z7_BranchConv_PPC_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4888)
+- [`archive.z7_BranchConv_PPC_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4888)
 
   **Call shape [`z7_BranchConv_PPC_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4888):**
 
   ```lm2
-  archive\lzma_sdk\z7_BranchConv_PPC_Dec(input_data input_size input_pc)
+  archive.lzma_sdk\z7_BranchConv_PPC_Dec(input_data input_size input_pc)
   ```
 
   Source: [Bra.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-37) · [LMX adapter: archive.lm2:4814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4814)
@@ -1854,12 +1854,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\z7_BranchConv_RISCV_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4904)
+- [`archive.z7_BranchConv_RISCV_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4904)
 
   **Call shape [`z7_BranchConv_RISCV_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4904):**
 
   ```lm2
-  archive\lzma_sdk\z7_BranchConv_RISCV_Dec(input_data input_size input_pc)
+  archive.lzma_sdk\z7_BranchConv_RISCV_Dec(input_data input_size input_pc)
   ```
 
   Source: [Bra.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-40) · [LMX adapter: archive.lm2:4814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4814)
@@ -1870,12 +1870,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\z7_BranchConv_SPARC_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4920)
+- [`archive.z7_BranchConv_SPARC_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4920)
 
   **Call shape [`z7_BranchConv_SPARC_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4920):**
 
   ```lm2
-  archive\lzma_sdk\z7_BranchConv_SPARC_Dec(input_data input_size input_pc)
+  archive.lzma_sdk\z7_BranchConv_SPARC_Dec(input_data input_size input_pc)
   ```
 
   Source: [Bra.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-38) · [LMX adapter: archive.lm2:4814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4814)
@@ -1886,12 +1886,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\z7_LargePage_Set`](../../docs/core_catalog/bindings/archive.lm2#L4755)
+- [`archive.z7_LargePage_Set`](../../docs/core_catalog/bindings/archive.lm2#L4755)
 
   **Call shape [`z7_LargePage_Set`](../../docs/core_catalog/bindings/archive.lm2#L4755):**
 
   ```lm2
-  archive\lzma_sdk\z7_LargePage_Set(input_flags input_pageSize input_threshold)
+  archive.lzma_sdk\z7_LargePage_Set(input_flags input_pageSize input_threshold)
   ```
 
   Source: [Alloc.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=en#line-51) · [LMX adapter: archive.lm2:4747](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4747)
@@ -1902,14 +1902,14 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\z7_SwapBytes2`](../../docs/core_catalog/bindings/archive.lm2#L6185)
+- [`archive.z7_SwapBytes2`](../../docs/core_catalog/bindings/archive.lm2#L6185)
 
   SwapBytes.h -- Byte Swap conversion filter 2023-04-02 : Igor Pavlov : Public domain
 
   **Call shape [`z7_SwapBytes2`](../../docs/core_catalog/bindings/archive.lm2#L6185):**
 
   ```lm2
-  archive\lzma_sdk\z7_SwapBytes2(input_data input_numItems)
+  archive.lzma_sdk\z7_SwapBytes2(input_data input_numItems)
   ```
 
   <a id="worked-capi_af4a9199a63fb5ff"></a>
@@ -1919,7 +1919,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   ```lm2
   if: hasItem
-      archive\lzma_sdk\z7_SwapBytes2(data numItems)
+      archive.lzma_sdk\z7_SwapBytes2(data numItems)
       calls += 1
   ```
 
@@ -1933,12 +1933,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\z7_SwapBytes4`](../../docs/core_catalog/bindings/archive.lm2#L6300)
+- [`archive.z7_SwapBytes4`](../../docs/core_catalog/bindings/archive.lm2#L6300)
 
   **Call shape [`z7_SwapBytes4`](../../docs/core_catalog/bindings/archive.lm2#L6300):**
 
   ```lm2
-  archive\lzma_sdk\z7_SwapBytes4(input_data input_numItems)
+  archive.lzma_sdk\z7_SwapBytes4(input_data input_numItems)
   ```
 
   Source: [SwapBytes.h:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSwapBytes.h&lang=en#line-12) · [LMX adapter: archive.lm2:6294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6294)
@@ -1949,12 +1949,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\z7_SwapBytesPrepare`](../../docs/core_catalog/bindings/archive.lm2#L6657)
+- [`archive.z7_SwapBytesPrepare`](../../docs/core_catalog/bindings/archive.lm2#L6657)
 
   **Call shape [`z7_SwapBytesPrepare`](../../docs/core_catalog/bindings/archive.lm2#L6657):**
 
   ```lm2
-  archive\lzma_sdk\z7_SwapBytesPrepare()
+  archive.lzma_sdk\z7_SwapBytesPrepare()
   ```
 
   Source: [SwapBytes.h:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSwapBytes.h&lang=en#line-13) · [LMX adapter: archive.lm2:6636](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6636)
@@ -1965,14 +1965,14 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\z7_sysctlbyname_Get`](../../docs/core_catalog/bindings/archive.lm2#L4797)
+- [`archive.z7_sysctlbyname_Get`](../../docs/core_catalog/bindings/archive.lm2#L4797)
 
   MY_HWCAP_CHECK_FUNC (SHA3)
 
   **Call shape [`z7_sysctlbyname_Get`](../../docs/core_catalog/bindings/archive.lm2#L4797):**
 
   ```lm2
-  archive\lzma_sdk\z7_sysctlbyname_Get(input_name input_buf input_bufSize)
+  archive.lzma_sdk\z7_sysctlbyname_Get(input_name input_buf input_bufSize)
   ```
 
   **C implementation:** [CpuArch.c:956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-956)
@@ -1985,12 +1985,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\z7_sysctlbyname_Get_UInt32`](../../docs/core_catalog/bindings/archive.lm2#L4782)
+- [`archive.z7_sysctlbyname_Get_UInt32`](../../docs/core_catalog/bindings/archive.lm2#L4782)
 
   **Call shape [`z7_sysctlbyname_Get_UInt32`](../../docs/core_catalog/bindings/archive.lm2#L4782):**
 
   ```lm2
-  archive\lzma_sdk\z7_sysctlbyname_Get_UInt32(input_name input_val)
+  archive.lzma_sdk\z7_sysctlbyname_Get_UInt32(input_name input_val)
   ```
 
   **C implementation:** [CpuArch.c:961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-961)
@@ -2003,12 +2003,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\z7_x86_cpuid`](../../docs/core_catalog/bindings/archive.lm2#L4715)
+- [`archive.z7_x86_cpuid`](../../docs/core_catalog/bindings/archive.lm2#L4715)
 
   **Call shape [`z7_x86_cpuid`](../../docs/core_catalog/bindings/archive.lm2#L4715):**
 
   ```lm2
-  archive\lzma_sdk\z7_x86_cpuid(input_a input_function)
+  archive.lzma_sdk\z7_x86_cpuid(input_a input_function)
   ```
 
   **C implementation — source variants:** [CpuArch.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-84) · [CpuArch.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-147) · [CpuArch.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-195)
@@ -2021,12 +2021,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\z7_x86_cpuid_GetMaxFunc`](../../docs/core_catalog/bindings/archive.lm2#L6633)
+- [`archive.z7_x86_cpuid_GetMaxFunc`](../../docs/core_catalog/bindings/archive.lm2#L6633)
 
   **Call shape [`z7_x86_cpuid_GetMaxFunc`](../../docs/core_catalog/bindings/archive.lm2#L6633):**
 
   ```lm2
-  archive\lzma_sdk\z7_x86_cpuid_GetMaxFunc()
+  archive.lzma_sdk\z7_x86_cpuid_GetMaxFunc()
   ```
 
   **C implementation — source variants:** [CpuArch.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-152) · [CpuArch.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-161)
@@ -2046,14 +2046,14 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 | `ivAes`, `aes`, `iv`, `key`, `keySize` | AES state, initialization vector and key. keySize is measured in bytes and is 16, 24 or 32; iv contains 16 bytes. |
 | `data`, `numBlocks` | AES transforms `data` in place; `numBlocks` counts 16-byte blocks. |
 
-- [`archive\AesCbc_Init`](../../docs/core_catalog/bindings/archive.lm2#L6268)
+- [`archive.AesCbc_Init`](../../docs/core_catalog/bindings/archive.lm2#L6268)
 
   ivAes - 16-byte aligned pointer to iv+keyMode+roundKeys sequence: UInt32[AES_NUM_IVMRK_WORDS]
 
   **Call shape [`AesCbc_Init`](../../docs/core_catalog/bindings/archive.lm2#L6268):**
 
   ```lm2
-  archive\lzma_sdk\AesCbc_Init(input_ivAes input_iv)
+  archive.lzma_sdk\AesCbc_Init(input_ivAes input_iv)
   ```
 
   Source: [Aes.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-27) · [LMX adapter: archive.lm2:6261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6261) · [Aes.h:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-28) · [LMX adapter: archive.lm2:6261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6261)
@@ -2064,12 +2064,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\AesCtr_Code`](../../docs/core_catalog/bindings/archive.lm2#L6240)
+- [`archive.AesCtr_Code`](../../docs/core_catalog/bindings/archive.lm2#L6240)
 
   **Call shape [`AesCtr_Code`](../../docs/core_catalog/bindings/archive.lm2#L6240):**
 
   ```lm2
-  archive\lzma_sdk\AesCtr_Code(input_ivAes input_data input_numBlocks)
+  archive.lzma_sdk\AesCtr_Code(input_ivAes input_data input_numBlocks)
   ```
 
   Source: [Aes.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-49) · [LMX adapter: archive.lm2:6190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6190)
@@ -2080,12 +2080,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\AesCtr_Code_HW`](../../docs/core_catalog/bindings/archive.lm2#L6248)
+- [`archive.AesCtr_Code_HW`](../../docs/core_catalog/bindings/archive.lm2#L6248)
 
   **Call shape [`AesCtr_Code_HW`](../../docs/core_catalog/bindings/archive.lm2#L6248):**
 
   ```lm2
-  archive\lzma_sdk\AesCtr_Code_HW(input_ivAes input_data input_numBlocks)
+  archive.lzma_sdk\AesCtr_Code_HW(input_ivAes input_data input_numBlocks)
   ```
 
   Source: [Aes.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-53) · [LMX adapter: archive.lm2:6190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6190)
@@ -2096,12 +2096,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\AesCtr_Code_HW_256`](../../docs/core_catalog/bindings/archive.lm2#L6256)
+- [`archive.AesCtr_Code_HW_256`](../../docs/core_catalog/bindings/archive.lm2#L6256)
 
   **Call shape [`AesCtr_Code_HW_256`](../../docs/core_catalog/bindings/archive.lm2#L6256):**
 
   ```lm2
-  archive\lzma_sdk\AesCtr_Code_HW_256(input_ivAes input_data input_numBlocks)
+  archive.lzma_sdk\AesCtr_Code_HW_256(input_ivAes input_data input_numBlocks)
   ```
 
   Source: [Aes.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-56) · [LMX adapter: archive.lm2:6190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6190)
@@ -2112,14 +2112,14 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\AesGenTables`](../../docs/core_catalog/bindings/archive.lm2#L6610)
+- [`archive.AesGenTables`](../../docs/core_catalog/bindings/archive.lm2#L6610)
 
   Call AesGenTables one time before other AES functions
 
   **Call shape [`AesGenTables`](../../docs/core_catalog/bindings/archive.lm2#L6610):**
 
   ```lm2
-  archive\lzma_sdk\AesGenTables()
+  archive.lzma_sdk\AesGenTables()
   ```
 
   <a id="worked-capi_fc7b57454c26dcce"></a>
@@ -2129,7 +2129,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   ```lm2
   if: hasItem
-      archive\lzma_sdk\AesGenTables()
+      archive.lzma_sdk\AesGenTables()
       calls += 1
   ```
 
@@ -2143,12 +2143,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\Aes_SetKey_Dec`](../../docs/core_catalog/bindings/archive.lm2#L6282)
+- [`archive.Aes_SetKey_Dec`](../../docs/core_catalog/bindings/archive.lm2#L6282)
 
   **Call shape [`Aes_SetKey_Dec`](../../docs/core_catalog/bindings/archive.lm2#L6282):**
 
   ```lm2
-  archive\lzma_sdk\Aes_SetKey_Dec(input_aes input_key input_keySize)
+  archive.lzma_sdk\Aes_SetKey_Dec(input_aes input_key input_keySize)
   ```
 
   Source: [Aes.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-25) · [LMX adapter: archive.lm2:6273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6273)
@@ -2167,14 +2167,14 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 | `pledgedSrcSize`, `maxCompressionLevel`, `maxWindowSize`, `compressionLevel` | Expected input size, window limit or compression level. These settings control context operation and memory estimates. |
 | `result`, `err`, `functionResult`, `code` | A result to check for an error, or an error code to translate to diagnostic text. |
 
-- [`archive\sizeofState`](../../docs/core_catalog/bindings/archive.lm2#L2640)
+- [`archive.sizeofState`](../../docs/core_catalog/bindings/archive.lm2#L2640)
 
   Same as LZ4_compress_fast(), using an externally allocated memory space for its state. Use LZ4_sizeofState() to know how much memory must be allocated, and allocate it on 8-bytes boundaries (using `malloc()` typically). Then, provide this buffer as `void* state` to compression function.
 
   **Call shape [`LZ4_sizeofState`](../../docs/core_catalog/bindings/archive.lm2#L2640):**
 
   ```lm2
-  archive\lz4\sizeofState()
+  archive.lz4\sizeofState()
   ```
 
   **C implementation:** [lz4.c:780](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-780)
@@ -2187,14 +2187,14 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\sizeofStateHC`](../../docs/core_catalog/bindings/archive.lm2#L2648)
+- [`archive.sizeofStateHC`](../../docs/core_catalog/bindings/archive.lm2#L2648)
 
   Same as LZ4_compress_HC(), but using an externally allocated memory segment for `state`. `state` size is provided by LZ4_sizeofStateHC(). Memory segment must be aligned on 8-bytes boundaries (which a normal malloc() should do properly).
 
   **Call shape [`LZ4_sizeofStateHC`](../../docs/core_catalog/bindings/archive.lm2#L2648):**
 
   ```lm2
-  archive\lz4\sizeofStateHC()
+  archive.lz4\sizeofStateHC()
   ```
 
   **C implementation:** [lz4hc.c:1586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1586)
@@ -2207,14 +2207,14 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\versionNumber`](../../docs/core_catalog/bindings/archive.lm2#L2654)
+- [`archive.versionNumber`](../../docs/core_catalog/bindings/archive.lm2#L2654)
 
   < library version number; useful to check dll version; requires v1.3.0+
 
   **Call shape [`LZ4_versionNumber`](../../docs/core_catalog/bindings/archive.lm2#L2654):**
 
   ```lm2
-  archive\lz4\versionNumber()
+  archive.lz4\versionNumber()
   ```
 
   <details>
@@ -2236,14 +2236,14 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\versionString`](../../docs/core_catalog/bindings/archive.lm2#L2623)
+- [`archive.versionString`](../../docs/core_catalog/bindings/archive.lm2#L2623)
 
   < library version string; useful to check dll version; requires v1.7.5+
 
   **Call shape [`LZ4_versionString`](../../docs/core_catalog/bindings/archive.lm2#L2623):**
 
   ```lm2
-  archive\lz4\versionString()
+  archive.lz4\versionString()
   ```
 
   **C implementation:** [lz4.c:778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-778)
@@ -2256,12 +2256,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\XzFlags_GetCheckSize`](../../docs/core_catalog/bindings/archive.lm2#L4176)
+- [`archive.XzFlags_GetCheckSize`](../../docs/core_catalog/bindings/archive.lm2#L4176)
 
   **Call shape [`XzFlags_GetCheckSize`](../../docs/core_catalog/bindings/archive.lm2#L4176):**
 
   ```lm2
-  archive\lzma_sdk\XzFlags_GetCheckSize(input_f)
+  archive.lzma_sdk\XzFlags_GetCheckSize(input_f)
   ```
 
   Source: [Xz.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-104) · [LMX adapter: archive.lm2:4171](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4171)
@@ -2272,7 +2272,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\CCtx_setPledgedSrcSize`](../../docs/core_catalog/bindings/archive.lm2#L14784)
+- [`archive.CCtx_setPledgedSrcSize`](../../docs/core_catalog/bindings/archive.lm2#L14784)
 
   Total input data size to be compressed as a single frame. Value will be written in frame header, unless if explicitly forbidden using ZSTD_c_contentSizeFlag. This value will also be controlled at end of frame, and trigger an error if not respected.
 
@@ -2290,7 +2290,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
   **Call shape [`ZSTD_CCtx_setPledgedSrcSize`](../../docs/core_catalog/bindings/archive.lm2#L14784):**
 
   ```lm2
-  archive\zstd\CCtx_setPledgedSrcSize(input_cctx input_pledgedSrcSize)
+  archive.zstd\CCtx_setPledgedSrcSize(input_cctx input_pledgedSrcSize)
   ```
 
   **C implementation:** [zstd.c:24813](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-24813)
@@ -2303,7 +2303,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\CStreamInSize`](../../docs/core_catalog/bindings/archive.lm2#L15761)
+- [`archive.CStreamInSize`](../../docs/core_catalog/bindings/archive.lm2#L15761)
 
   These buffer sizes are softly recommended. They are not required : ZSTD_compressStream*() happily accepts any buffer size, for both input and output. Respecting the recommended size just makes it a bit easier for ZSTD_compressStream*(), reducing the amount of memory shuffling and buffering, resulting in minor performance savings.
 
@@ -2330,7 +2330,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
   **Call shape [`ZSTD_CStreamInSize`](../../docs/core_catalog/bindings/archive.lm2#L15761):**
 
   ```lm2
-  archive\zstd\CStreamInSize()
+  archive.zstd\CStreamInSize()
   ```
 
   <details>
@@ -2356,7 +2356,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\CStreamOutSize`](../../docs/core_catalog/bindings/archive.lm2#L15767)
+- [`archive.CStreamOutSize`](../../docs/core_catalog/bindings/archive.lm2#L15767)
 
   < recommended size for output buffer. Guarantee to successfully flush at least one complete compressed block.
 
@@ -2383,7 +2383,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
   **Call shape [`ZSTD_CStreamOutSize`](../../docs/core_catalog/bindings/archive.lm2#L15767):**
 
   ```lm2
-  archive\zstd\CStreamOutSize()
+  archive.zstd\CStreamOutSize()
   ```
 
   **C implementation:** [zstd.c:29546](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29546)
@@ -2396,7 +2396,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\DStreamInSize`](../../docs/core_catalog/bindings/archive.lm2#L15773)
+- [`archive.DStreamInSize`](../../docs/core_catalog/bindings/archive.lm2#L15773)
 
   < recommended size for input buffer
 
@@ -2423,7 +2423,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
   **Call shape [`ZSTD_DStreamInSize`](../../docs/core_catalog/bindings/archive.lm2#L15773):**
 
   ```lm2
-  archive\zstd\DStreamInSize()
+  archive.zstd\DStreamInSize()
   ```
 
   <a id="worked-capi_4d8d9157edf28331"></a>
@@ -2432,7 +2432,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
   Compare the result of `DStreamInSize` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :size_t archive\zstd\DStreamInSize()
+  measured :size_t archive.zstd\DStreamInSize()
   atLeast16 :int (measured >= 16)
   ```
 
@@ -2448,7 +2448,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\DStreamOutSize`](../../docs/core_catalog/bindings/archive.lm2#L15780)
+- [`archive.DStreamOutSize`](../../docs/core_catalog/bindings/archive.lm2#L15780)
 
   < recommended size for output buffer. Guarantee to successfully flush at least one complete block in all circumstances.
 
@@ -2475,7 +2475,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
   **Call shape [`ZSTD_DStreamOutSize`](../../docs/core_catalog/bindings/archive.lm2#L15780):**
 
   ```lm2
-  archive\zstd\DStreamOutSize()
+  archive.zstd\DStreamOutSize()
   ```
 
   **C implementation:** [zstd.c:44892](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44892)
@@ -2488,14 +2488,14 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\estimateCCtxSize`](../../docs/core_catalog/bindings/archive.lm2#L13909)
+- [`archive.estimateCCtxSize`](../../docs/core_catalog/bindings/archive.lm2#L13909)
 
   ZSTD_estimate*() : These functions make it possible to estimate memory usage of a future {D,C}Ctx, before its creation. This is useful in combination with ZSTD_initStatic(), which makes it possible to employ a static buffer for ZSTD_CCtx* state.
 
   **Call shape [`ZSTD_estimateCCtxSize`](../../docs/core_catalog/bindings/archive.lm2#L13909):**
 
   ```lm2
-  archive\zstd\estimateCCtxSize(input_maxCompressionLevel)
+  archive.zstd\estimateCCtxSize(input_maxCompressionLevel)
   ```
 
   <details>
@@ -2534,14 +2534,14 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\estimateCStreamSize`](../../docs/core_catalog/bindings/archive.lm2#L13918)
+- [`archive.estimateCStreamSize`](../../docs/core_catalog/bindings/archive.lm2#L13918)
 
   ZSTD_estimateCStreamSize() will provide a memory budget large enough for streaming compression using any compression level up to the max specified one. It will also consider src size to be arbitrarily "large", which is a worst case scenario. If srcSize is known to always be small, ZSTD_estimateCStreamSize_usingCParams() can provide a tighter estimation.
 
   **Call shape [`ZSTD_estimateCStreamSize`](../../docs/core_catalog/bindings/archive.lm2#L13918):**
 
   ```lm2
-  archive\zstd\estimateCStreamSize(input_maxCompressionLevel)
+  archive.zstd\estimateCStreamSize(input_maxCompressionLevel)
   ```
 
   <details>
@@ -2575,12 +2575,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\estimateDCtxSize`](../../docs/core_catalog/bindings/archive.lm2#L15785)
+- [`archive.estimateDCtxSize`](../../docs/core_catalog/bindings/archive.lm2#L15785)
 
   **Call shape [`ZSTD_estimateDCtxSize`](../../docs/core_catalog/bindings/archive.lm2#L15785):**
 
   ```lm2
-  archive\zstd\estimateDCtxSize()
+  archive.zstd\estimateDCtxSize()
   ```
 
   **C implementation:** [zstd.c:43353](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43353)
@@ -2593,12 +2593,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\estimateDStreamSize`](../../docs/core_catalog/bindings/archive.lm2#L16079)
+- [`archive.estimateDStreamSize`](../../docs/core_catalog/bindings/archive.lm2#L16079)
 
   **Call shape [`ZSTD_estimateDStreamSize`](../../docs/core_catalog/bindings/archive.lm2#L16079):**
 
   ```lm2
-  archive\zstd\estimateDStreamSize(input_maxWindowSize)
+  archive.zstd\estimateDStreamSize(input_maxWindowSize)
   ```
 
   **C implementation:** [zstd.c:45200](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-45200)
@@ -2611,14 +2611,14 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\getErrorCode`](../../docs/core_catalog/bindings/archive.lm2#L16070)
+- [`archive.getErrorCode`](../../docs/core_catalog/bindings/archive.lm2#L16070)
 
   convert a result into an error code, which can be compared to error enum list
 
   **Call shape [`ZSTD_getErrorCode`](../../docs/core_catalog/bindings/archive.lm2#L16070):**
 
   ```lm2
-  archive\zstd\getErrorCode(input_functionResult)
+  archive.zstd\getErrorCode(input_functionResult)
   ```
 
   **C implementation:** [zstd.c:16061](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-16061)
@@ -2631,14 +2631,14 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\getErrorName`](../../docs/core_catalog/bindings/archive.lm2#L16098)
+- [`archive.getErrorName`](../../docs/core_catalog/bindings/archive.lm2#L16098)
 
   < provides readable string from a function result
 
   **Call shape [`ZSTD_getErrorName`](../../docs/core_catalog/bindings/archive.lm2#L16098):**
 
   ```lm2
-  archive\zstd\getErrorName(input_result)
+  archive.zstd\getErrorName(input_result)
   ```
 
   **C implementation:** [zstd.c:16057](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-16057)
@@ -2651,14 +2651,14 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\getErrorString`](../../docs/core_catalog/bindings/archive.lm2#L13805)
+- [`archive.getErrorString`](../../docs/core_catalog/bindings/archive.lm2#L13805)
 
   < Same as ZSTD_getErrorName, but using a `ZSTD_ErrorCode` enum argument
 
   **Call shape [`ZSTD_getErrorString`](../../docs/core_catalog/bindings/archive.lm2#L13805):**
 
   ```lm2
-  archive\zstd\getErrorString(input_code)
+  archive.zstd\getErrorString(input_code)
   ```
 
   **C implementation:** [zstd.c:16065](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-16065)
@@ -2671,7 +2671,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\initCStream_srcSize`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_e78c155bac5860e5)
+- [`archive.initCStream_srcSize`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_e78c155bac5860e5)
 
   **Call form `ZSTD_initCStream_srcSize`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
@@ -2685,7 +2685,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\isError`](../../docs/core_catalog/bindings/archive.lm2#L16109)
+- [`archive.isError`](../../docs/core_catalog/bindings/archive.lm2#L16109)
 
   Most ZSTD_* functions returning a size_t value can be tested for error, using ZSTD_isError().
 
@@ -2714,7 +2714,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
   **Call shape [`ZSTD_isError`](../../docs/core_catalog/bindings/archive.lm2#L16109):**
 
   ```lm2
-  archive\zstd\isError(input_result)
+  archive.zstd\isError(input_result)
   ```
 
   **C implementation:** [zstd.c:16053](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-16053)
@@ -2727,14 +2727,14 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\sizeof_CCtx`](../../docs/core_catalog/bindings/archive.lm2#L15952)
+- [`archive.sizeof_CCtx`](../../docs/core_catalog/bindings/archive.lm2#L15952)
 
   ZSTD_sizeof_*() : Requires v1.4.0+ These functions give the _current_ memory usage of selected object. Note that object memory usage can evolve (increase or decrease) over time.
 
   **Call shape [`ZSTD_sizeof_CCtx`](../../docs/core_catalog/bindings/archive.lm2#L15952):**
 
   ```lm2
-  archive\zstd\sizeof_CCtx(input_cctx)
+  archive.zstd\sizeof_CCtx(input_cctx)
   ```
 
   **C implementation:** [zstd.c:23781](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-23781)
@@ -2747,12 +2747,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\sizeof_CStream`](../../docs/core_catalog/bindings/archive.lm2#L15999)
+- [`archive.sizeof_CStream`](../../docs/core_catalog/bindings/archive.lm2#L15999)
 
   **Call shape [`ZSTD_sizeof_CStream`](../../docs/core_catalog/bindings/archive.lm2#L15999):**
 
   ```lm2
-  archive\zstd\sizeof_CStream(input_zcs)
+  archive.zstd\sizeof_CStream(input_zcs)
   ```
 
   **C implementation:** [zstd.c:23791](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-23791)
@@ -2765,12 +2765,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\sizeof_DCtx`](../../docs/core_catalog/bindings/archive.lm2#L16009)
+- [`archive.sizeof_DCtx`](../../docs/core_catalog/bindings/archive.lm2#L16009)
 
   **Call shape [`ZSTD_sizeof_DCtx`](../../docs/core_catalog/bindings/archive.lm2#L16009):**
 
   ```lm2
-  archive\zstd\sizeof_DCtx(input_dctx)
+  archive.zstd\sizeof_DCtx(input_dctx)
   ```
 
   **C implementation:** [zstd.c:43345](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43345)
@@ -2783,12 +2783,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\sizeof_DStream`](../../docs/core_catalog/bindings/archive.lm2#L16041)
+- [`archive.sizeof_DStream`](../../docs/core_catalog/bindings/archive.lm2#L16041)
 
   **Call shape [`ZSTD_sizeof_DStream`](../../docs/core_catalog/bindings/archive.lm2#L16041):**
 
   ```lm2
-  archive\zstd\sizeof_DStream(input_zds)
+  archive.zstd\sizeof_DStream(input_zds)
   ```
 
   **C implementation:** [zstd.c:45172](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-45172)
@@ -2801,14 +2801,14 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\zstd\versionNumber`](../../docs/core_catalog/bindings/archive.lm2#L15794)
+- [`archive.zstd\versionNumber`](../../docs/core_catalog/bindings/archive.lm2#L15794)
 
   Return runtime library version, the value is (MAJOR*100*100 + MINOR*100 + RELEASE).
 
   **LMX example:**
 
   ```lm2
-  archive\zstd\versionNumber()
+  archive.zstd\versionNumber()
   ```
 
   Expected result — `10600`.
@@ -2816,7 +2816,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
   **Call shape [`ZSTD_versionNumber`](../../docs/core_catalog/bindings/archive.lm2#L15794):**
 
   ```lm2
-  archive\zstd\versionNumber()
+  archive.zstd\versionNumber()
   ```
 
   **C implementation:** [zstd.c:16041](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-16041)
@@ -2829,14 +2829,14 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\zstd\versionString`](../../docs/core_catalog/bindings/archive.lm2#L15675)
+- [`archive.zstd\versionString`](../../docs/core_catalog/bindings/archive.lm2#L15675)
 
   Return runtime library version, like "1.4.5". Requires v1.3.0+.
 
   **Call shape [`ZSTD_versionString`](../../docs/core_catalog/bindings/archive.lm2#L15675):**
 
   ```lm2
-  archive\zstd\versionString()
+  archive.zstd\versionString()
   ```
 
   **C implementation:** [zstd.c:16043](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-16043)
@@ -2849,12 +2849,12 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\zError`](../../docs/core_catalog/bindings/archive.lm2#L8294)
+- [`archive.zError`](../../docs/core_catalog/bindings/archive.lm2#L8294)
 
   **Call shape [`zError`](../../docs/core_catalog/bindings/archive.lm2#L8294):**
 
   ```lm2
-  archive\miniz\zError(input_err)
+  archive.miniz\zError(input_err)
   ```
 
   **Implementation in header:** [miniz.h:591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-591) · [LMX adapter: archive.lm2:8283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8283)
@@ -2867,14 +2867,14 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_error`](../../docs/core_catalog/bindings/archive.lm2#L8289)
+- [`archive.mz_error`](../../docs/core_catalog/bindings/archive.lm2#L8289)
 
   Returns a string description of the specified error code, or NULL if the error code is invalid.
 
   **Call shape [`mz_error`](../../docs/core_catalog/bindings/archive.lm2#L8289):**
 
   ```lm2
-  archive\miniz\mz_error(input_err)
+  archive.miniz\mz_error(input_err)
   ```
 
   **C implementation:** [miniz.c:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-599)
@@ -2887,14 +2887,14 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_version`](../../docs/core_catalog/bindings/archive.lm2#L9936)
+- [`archive.mz_version`](../../docs/core_catalog/bindings/archive.lm2#L9936)
 
   Returns the version string of miniz.c.
 
   **Call shape [`mz_version`](../../docs/core_catalog/bindings/archive.lm2#L9936):**
 
   ```lm2
-  archive\miniz\mz_version()
+  archive.miniz\mz_version()
   ```
 
   **C implementation:** [miniz.c:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-182)
@@ -2907,14 +2907,14 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\zlibVersion`](../../docs/core_catalog/bindings/archive.lm2#L12955)
+- [`archive.zlibVersion`](../../docs/core_catalog/bindings/archive.lm2#L12955)
 
   basic functions
 
   **Call shape [`zlibVersion`](../../docs/core_catalog/bindings/archive.lm2#L12955):**
 
   ```lm2
-  archive\zlib\zlibVersion()
+  archive.zlib\zlibVersion()
   ```
 
   **C implementation:** [zutil.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzutil.c&lang=en#line-27)
@@ -2927,14 +2927,14 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\zlib\zError`](../../docs/core_catalog/bindings/archive.lm2#L12045)
+- [`archive.zlib\zError`](../../docs/core_catalog/bindings/archive.lm2#L12045)
 
   undocumented functions (not part of the zlib API)
 
   **Call shape [`zError`](../../docs/core_catalog/bindings/archive.lm2#L12045):**
 
   ```lm2
-  archive\zlib\zError(input_arg1)
+  archive.zlib\zError(input_arg1)
   ```
 
   <details>
@@ -2964,7 +2964,7 @@ Check for Zstandard 1.6.0 or later. The version number combines the major part t
 HasZstd16:
     return: int
     run:
-        version :uint archive\zstd\versionNumber()
+        version :uint archive.zstd\versionNumber()
         return: version >= 10600
 ```
 
@@ -2986,14 +2986,14 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 | `file`, `size`, `buf`, `filename`, `offset`, `origin`, `fd`, `len` | A file stream, byte buffer and its length; offset/origin select a position, while filename or fd selects the source. |
 | `lenLimit`, `curMatch`, `pos`, `son`, `distances`, `maxLen`, `numItems`, `subValue` | Repeated-sequence search state: length limit, current position and match candidate; distances receives match lengths and distances. |
 
-- [`archive\Delta_Init`](../../docs/core_catalog/bindings/archive.lm2#L6711)
+- [`archive.Delta_Init`](../../docs/core_catalog/bindings/archive.lm2#L6711)
 
   Delta.h -- Delta converter 2023-03-03 : Igor Pavlov : Public domain
 
   **Call shape [`Delta_Init`](../../docs/core_catalog/bindings/archive.lm2#L6711):**
 
   ```lm2
-  archive\lzma_sdk\Delta_Init(input_state)
+  archive.lzma_sdk\Delta_Init(input_state)
   ```
 
   <details>
@@ -3014,12 +3014,12 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\GetMatchesSpec1`](../../docs/core_catalog/bindings/archive.lm2#L4703)
+- [`archive.GetMatchesSpec1`](../../docs/core_catalog/bindings/archive.lm2#L4703)
 
   **Call shape [`GetMatchesSpec1`](../../docs/core_catalog/bindings/archive.lm2#L4703):**
 
   ```lm2
-  archive\lzma_sdk\GetMatchesSpec1(input_lenLimit input_curMatch input_pos input_buffer input_son input__cyclicBufferPos input__cyclicBufferSize input__cutValue input_distances input_maxLen)
+  archive.lzma_sdk\GetMatchesSpec1(input_lenLimit input_curMatch input_pos input_buffer input_son input__cyclicBufferPos input__cyclicBufferSize input__cutValue input_distances input_maxLen)
   ```
 
   Source: [LzFind.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-117) · [LMX adapter: archive.lm2:4682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4682)
@@ -3030,14 +3030,14 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\HandlePtr_Close`](../../docs/core_catalog/bindings/archive.lm2#L7400)
+- [`archive.HandlePtr_Close`](../../docs/core_catalog/bindings/archive.lm2#L7400)
 
   #pragma message(" ==== _GNU_SOURCE set") we need _GNU_SOURCE for cpu_set_t, if we compile for MUSL
 
   **Call shape [`HandlePtr_Close`](../../docs/core_catalog/bindings/archive.lm2#L7400):**
 
   ```lm2
-  archive\lzma_sdk\HandlePtr_Close(input_h)
+  archive.lzma_sdk\HandlePtr_Close(input_h)
   ```
 
   Source: [Threads.h:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-21) · [LMX adapter: archive.lm2:7394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7394) · [Threads.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-41) · [LMX adapter: archive.lm2:7394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7394)
@@ -3048,14 +3048,14 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\HeapSort`](../../docs/core_catalog/bindings/archive.lm2#L6312)
+- [`archive.HeapSort`](../../docs/core_catalog/bindings/archive.lm2#L6312)
 
   Sort.h -- Sort functions : Igor Pavlov : Public domain
 
   **Call shape [`HeapSort`](../../docs/core_catalog/bindings/archive.lm2#L6312):**
 
   ```lm2
-  archive\lzma_sdk\HeapSort(input_p input_size)
+  archive.lzma_sdk\HeapSort(input_p input_size)
   ```
 
   Source: [Sort.h:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSort.h&lang=en#line-1) · [LMX adapter: archive.lm2:6304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6304) · [Sort.h:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSort.h&lang=en#line-11) · [LMX adapter: archive.lm2:6304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6304)
@@ -3066,14 +3066,14 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\initStream`](../../docs/core_catalog/bindings/archive.lm2#L2444)
+- [`archive.initStream`](../../docs/core_catalog/bindings/archive.lm2#L2444)
 
   v1.9.0+ An LZ4_stream_t structure must be initialized at least once. This is automatically done when invoking LZ4_createStream(), but it's not when the structure is simply declared on stack (for example).
 
   **Call shape [`LZ4_initStream`](../../docs/core_catalog/bindings/archive.lm2#L2444):**
 
   ```lm2
-  archive\lz4\initStream(input_stateBuffer input_size)
+  archive.lz4\initStream(input_stateBuffer input_size)
   ```
 
   <details>
@@ -3100,14 +3100,14 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\initStreamHC`](../../docs/core_catalog/bindings/archive.lm2#L2431)
+- [`archive.initStreamHC`](../../docs/core_catalog/bindings/archive.lm2#L2431)
 
   v1.9.0+ Required before first use of a statically allocated LZ4_streamHC_t. Before v1.9.0 : use LZ4_resetStreamHC() instead
 
   **Call shape [`LZ4_initStreamHC`](../../docs/core_catalog/bindings/archive.lm2#L2431):**
 
   ```lm2
-  archive\lz4\initStreamHC(input_buffer input_size)
+  archive.lz4\initStreamHC(input_buffer input_size)
   ```
 
   **C implementation:** [lz4hc.c:1675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1675)
@@ -3120,7 +3120,7 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\resetStream`](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_4a91aca907d594e4)
+- [`archive.resetStream`](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_4a91aca907d594e4)
 
   deprecated (v1.11.0) LZ4_resetStream(s) is replaced by LZ4_initStream(s, sizeof(*s)) : same behavior, @s may contain garbage. To start a new stream on an already initialized state, LZ4_resetStream_fast(s) is faster.
 
@@ -3144,7 +3144,7 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\resetStreamHC`](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_61605422b5ff3e24)
+- [`archive.resetStreamHC`](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_61605422b5ff3e24)
 
   deprecated (v1.11.0) LZ4_resetStreamHC(s, level) is replaced by : LZ4_initStreamHC(s, sizeof(*s)); LZ4_resetStreamHC_fast(s, level); Same behavior : @s may contain garbage, and is initialized as a state of sizeof(LZ4_streamHC_t) bytes. To start a new stream on an already initialized state, LZ4_resetStreamHC_fast(s, level) alone is faster.
 
@@ -3167,14 +3167,14 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\resetStreamHC_fast`](../../docs/core_catalog/bindings/archive.lm2#L2060)
+- [`archive.resetStreamHC_fast`](../../docs/core_catalog/bindings/archive.lm2#L2060)
 
   These functions compress data in successive blocks of any size, using previous blocks as dictionary, to improve compression ratio. One key assumption is that previous blocks (up to 64 KB) remain read-accessible while compressing next blocks. There is an exception for ring buffers, which can be smaller than 64 KB. Ring-buffer scenario is automatically detected and handled within LZ4_compress_HC_continue().
 
   **Call shape [`LZ4_resetStreamHC_fast`](../../docs/core_catalog/bindings/archive.lm2#L2060):**
 
   ```lm2
-  archive\lz4\resetStreamHC_fast(input_streamHCPtr input_compressionLevel)
+  archive.lz4\resetStreamHC_fast(input_streamHCPtr input_compressionLevel)
   ```
 
   <details>
@@ -3230,14 +3230,14 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\resetStream_fast`](../../docs/core_catalog/bindings/archive.lm2#L2820)
+- [`archive.resetStream_fast`](../../docs/core_catalog/bindings/archive.lm2#L2820)
 
   v1.9.0+ Use this to prepare an LZ4_stream_t for a new chain of dependent blocks (e.g., LZ4_compress_fast_continue()).
 
   **Call shape [`LZ4_resetStream_fast`](../../docs/core_catalog/bindings/archive.lm2#L2820):**
 
   ```lm2
-  archive\lz4\resetStream_fast(input_streamPtr)
+  archive.lz4\resetStream_fast(input_streamPtr)
   ```
 
   <details>
@@ -3273,12 +3273,12 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\LoadSecurityDlls`](../../docs/core_catalog/bindings/archive.lm2#L6640)
+- [`archive.LoadSecurityDlls`](../../docs/core_catalog/bindings/archive.lm2#L6640)
 
   **Call shape [`LoadSecurityDlls`](../../docs/core_catalog/bindings/archive.lm2#L6640):**
 
   ```lm2
-  archive\lzma_sdk\LoadSecurityDlls()
+  archive.lzma_sdk\LoadSecurityDlls()
   ```
 
   Source: [DllSecur.h:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDllSecur.h&lang=en#line-14) · [LMX adapter: archive.lm2:6636](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6636)
@@ -3289,12 +3289,12 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\LzFindPrepare`](../../docs/core_catalog/bindings/archive.lm2#L6645)
+- [`archive.LzFindPrepare`](../../docs/core_catalog/bindings/archive.lm2#L6645)
 
   **Call shape [`LzFindPrepare`](../../docs/core_catalog/bindings/archive.lm2#L6645):**
 
   ```lm2
-  archive\lzma_sdk\LzFindPrepare()
+  archive.lzma_sdk\LzFindPrepare()
   ```
 
   Source: [LzFind.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-156) · [LMX adapter: archive.lm2:6636](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6636)
@@ -3305,14 +3305,14 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\MatchFinderMt_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7023)
+- [`archive.MatchFinderMt_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7023)
 
   only for Mt part
 
   **Call shape [`MatchFinderMt_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7023):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinderMt_Construct(input_p)
+  archive.lzma_sdk\MatchFinderMt_Construct(input_p)
   ```
 
   Source: [LzFindMt.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFindMt.h&lang=en#line-100) · [LMX adapter: archive.lm2:7018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7018) · [LzFindMt.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFindMt.h&lang=en#line-101) · [LMX adapter: archive.lm2:7018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7018)
@@ -3323,12 +3323,12 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\MatchFinderMt_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L5426)
+- [`archive.MatchFinderMt_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L5426)
 
   **Call shape [`MatchFinderMt_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L5426):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinderMt_Destruct(input_p input_alloc)
+  archive.lzma_sdk\MatchFinderMt_Destruct(input_p input_alloc)
   ```
 
   Source: [LzFindMt.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFindMt.h&lang=en#line-102) · [LMX adapter: archive.lm2:5420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5420)
@@ -3339,14 +3339,14 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\MatchFinderMt_InitMt`](../../docs/core_catalog/bindings/archive.lm2#L7014)
+- [`archive.MatchFinderMt_InitMt`](../../docs/core_catalog/bindings/archive.lm2#L7014)
 
   call MatchFinderMt_InitMt() before IMatchFinder::Init()
 
   **Call shape [`MatchFinderMt_InitMt`](../../docs/core_catalog/bindings/archive.lm2#L7014):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinderMt_InitMt(input_p)
+  archive.lzma_sdk\MatchFinderMt_InitMt(input_p)
   ```
 
   Source: [LzFindMt.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFindMt.h&lang=en#line-108) · [LMX adapter: archive.lm2:7008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7008) · [LzFindMt.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFindMt.h&lang=en#line-109) · [LMX adapter: archive.lm2:7008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7008)
@@ -3357,12 +3357,12 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\MatchFinderMt_ReleaseStream`](../../docs/core_catalog/bindings/archive.lm2#L7028)
+- [`archive.MatchFinderMt_ReleaseStream`](../../docs/core_catalog/bindings/archive.lm2#L7028)
 
   **Call shape [`MatchFinderMt_ReleaseStream`](../../docs/core_catalog/bindings/archive.lm2#L7028):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinderMt_ReleaseStream(input_p)
+  archive.lzma_sdk\MatchFinderMt_ReleaseStream(input_p)
   ```
 
   Source: [LzFindMt.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFindMt.h&lang=en#line-110) · [LMX adapter: archive.lm2:7018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7018)
@@ -3373,12 +3373,12 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\MatchFinder_Construct`](../../docs/core_catalog/bindings/archive.lm2#L6977)
+- [`archive.MatchFinder_Construct`](../../docs/core_catalog/bindings/archive.lm2#L6977)
 
   **Call shape [`MatchFinder_Construct`](../../docs/core_catalog/bindings/archive.lm2#L6977):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinder_Construct(input_p)
+  archive.lzma_sdk\MatchFinder_Construct(input_p)
   ```
 
   Source: [LzFind.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-72) · [LMX adapter: archive.lm2:6973](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6973)
@@ -3389,14 +3389,14 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\MatchFinder_Init`](../../docs/core_catalog/bindings/archive.lm2#L6694)
+- [`archive.MatchFinder_Init`](../../docs/core_catalog/bindings/archive.lm2#L6694)
 
   void MatchFinder_Init(CMatchFinder *p);
 
   **Call shape [`MatchFinder_Init`](../../docs/core_catalog/bindings/archive.lm2#L6694):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinder_Init(input_p)
+  archive.lzma_sdk\MatchFinder_Init(input_p)
   ```
 
   Source: [LzFind.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-147) · [LMX adapter: archive.lm2:6689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6689) · [LzFind.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-148) · [LMX adapter: archive.lm2:6689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6689)
@@ -3407,12 +3407,12 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\MatchFinder_Init_4`](../../docs/core_catalog/bindings/archive.lm2#L6982)
+- [`archive.MatchFinder_Init_4`](../../docs/core_catalog/bindings/archive.lm2#L6982)
 
   **Call shape [`MatchFinder_Init_4`](../../docs/core_catalog/bindings/archive.lm2#L6982):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinder_Init_4(input_p)
+  archive.lzma_sdk\MatchFinder_Init_4(input_p)
   ```
 
   Source: [LzFind.h:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-146) · [LMX adapter: archive.lm2:6973](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6973)
@@ -3423,14 +3423,14 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\MatchFinder_NeedMove`](../../docs/core_catalog/bindings/archive.lm2#L6969)
+- [`archive.MatchFinder_NeedMove`](../../docs/core_catalog/bindings/archive.lm2#L6969)
 
   #define Inline_MatchFinder_IsFinishedOK(p) \ ((p)->streamEndWasReached \ && (p)->streamPos == (p)->pos \ && (!(p)->directInput || (p)->directInputRem == 0))
 
   **Call shape [`MatchFinder_NeedMove`](../../docs/core_catalog/bindings/archive.lm2#L6969):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinder_NeedMove(input_p)
+  archive.lzma_sdk\MatchFinder_NeedMove(input_p)
   ```
 
   Source: [LzFind.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-60) · [LMX adapter: archive.lm2:6962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6962) · [LzFind.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-67) · [LMX adapter: archive.lm2:6962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6962)
@@ -3441,12 +3441,12 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\MatchFinder_Normalize3`](../../docs/core_catalog/bindings/archive.lm2#L4742)
+- [`archive.MatchFinder_Normalize3`](../../docs/core_catalog/bindings/archive.lm2#L4742)
 
   **Call shape [`MatchFinder_Normalize3`](../../docs/core_catalog/bindings/archive.lm2#L4742):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinder_Normalize3(input_subValue input_items input_numItems)
+  archive.lzma_sdk\MatchFinder_Normalize3(input_subValue input_items input_numItems)
   ```
 
   Source: [LzFind.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-103) · [LMX adapter: archive.lm2:4734](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4734)
@@ -3457,12 +3457,12 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\MatchFinder_ReadIfRequired`](../../docs/core_catalog/bindings/archive.lm2#L7003)
+- [`archive.MatchFinder_ReadIfRequired`](../../docs/core_catalog/bindings/archive.lm2#L7003)
 
   **Call shape [`MatchFinder_ReadIfRequired`](../../docs/core_catalog/bindings/archive.lm2#L7003):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinder_ReadIfRequired(input_p)
+  archive.lzma_sdk\MatchFinder_ReadIfRequired(input_p)
   ```
 
   Source: [LzFind.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-70) · [LMX adapter: archive.lm2:6973](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6973)
@@ -3473,14 +3473,14 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\My_SetDefaultDllDirectories`](../../docs/core_catalog/bindings/archive.lm2#L6616)
+- [`archive.My_SetDefaultDllDirectories`](../../docs/core_catalog/bindings/archive.lm2#L6616)
 
   DllSecur.h -- DLL loading for security 2023-03-03 : Igor Pavlov : Public domain
 
   **Call shape [`My_SetDefaultDllDirectories`](../../docs/core_catalog/bindings/archive.lm2#L6616):**
 
   ```lm2
-  archive\lzma_sdk\My_SetDefaultDllDirectories()
+  archive.lzma_sdk\My_SetDefaultDllDirectories()
   ```
 
   Source: [DllSecur.h:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDllSecur.h&lang=en#line-1) · [LMX adapter: archive.lm2:6604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6604) · [DllSecur.h:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDllSecur.h&lang=en#line-13) · [LMX adapter: archive.lm2:6604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6604)
@@ -3491,12 +3491,12 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\Ppmd7_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7155)
+- [`archive.Ppmd7_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7155)
 
   **Call shape [`Ppmd7_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7155):**
 
   ```lm2
-  archive\lzma_sdk\Ppmd7_Construct(input_p)
+  archive.lzma_sdk\Ppmd7_Construct(input_p)
   ```
 
   **C implementation:** [Ppmd7.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.c&lang=en#line-52)
@@ -3509,12 +3509,12 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\Ppmd7_Init`](../../docs/core_catalog/bindings/archive.lm2#L5633)
+- [`archive.Ppmd7_Init`](../../docs/core_catalog/bindings/archive.lm2#L5633)
 
   **Call shape [`Ppmd7_Init`](../../docs/core_catalog/bindings/archive.lm2#L5633):**
 
   ```lm2
-  archive\lzma_sdk\Ppmd7_Init(input_p input_maxOrder)
+  archive.lzma_sdk\Ppmd7_Init(input_p input_maxOrder)
   ```
 
   **C implementation:** [Ppmd7.c:431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.c&lang=en#line-431)
@@ -3527,12 +3527,12 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\Ppmd7_MakeEscFreq`](../../docs/core_catalog/bindings/archive.lm2#L5648)
+- [`archive.Ppmd7_MakeEscFreq`](../../docs/core_catalog/bindings/archive.lm2#L5648)
 
   **Call shape [`Ppmd7_MakeEscFreq`](../../docs/core_catalog/bindings/archive.lm2#L5648):**
 
   ```lm2
-  archive\lzma_sdk\Ppmd7_MakeEscFreq(input_p input_numMasked input_scale)
+  archive.lzma_sdk\Ppmd7_MakeEscFreq(input_p input_numMasked input_scale)
   ```
 
   **C implementation:** [Ppmd7.c:930](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.c&lang=en#line-930)
@@ -3545,12 +3545,12 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\Ppmd7_Update1`](../../docs/core_catalog/bindings/archive.lm2#L7160)
+- [`archive.Ppmd7_Update1`](../../docs/core_catalog/bindings/archive.lm2#L7160)
 
   **Call shape [`Ppmd7_Update1`](../../docs/core_catalog/bindings/archive.lm2#L7160):**
 
   ```lm2
-  archive\lzma_sdk\Ppmd7_Update1(input_p)
+  archive.lzma_sdk\Ppmd7_Update1(input_p)
   ```
 
   **C implementation:** [Ppmd7.c:970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.c&lang=en#line-970)
@@ -3563,12 +3563,12 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\Ppmd7_Update1_0`](../../docs/core_catalog/bindings/archive.lm2#L7165)
+- [`archive.Ppmd7_Update1_0`](../../docs/core_catalog/bindings/archive.lm2#L7165)
 
   **Call shape [`Ppmd7_Update1_0`](../../docs/core_catalog/bindings/archive.lm2#L7165):**
 
   ```lm2
-  archive\lzma_sdk\Ppmd7_Update1_0(input_p)
+  archive.lzma_sdk\Ppmd7_Update1_0(input_p)
   ```
 
   **C implementation:** [Ppmd7.c:988](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.c&lang=en#line-988)
@@ -3581,14 +3581,14 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\Ppmd7_Update2`](../../docs/core_catalog/bindings/archive.lm2#L7172)
+- [`archive.Ppmd7_Update2`](../../docs/core_catalog/bindings/archive.lm2#L7172)
 
   void Ppmd7_UpdateBin(CPpmd7 *p) { unsigned freq = p->FoundState->Freq; p->FoundState->Freq = (Byte)(freq + (freq < 128)); p->PrevSuccess = 1; p->RunLength++; Ppmd7_NextContext(p); }
 
   **Call shape [`Ppmd7_Update2`](../../docs/core_catalog/bindings/archive.lm2#L7172):**
 
   ```lm2
-  archive\lzma_sdk\Ppmd7_Update2(input_p)
+  archive.lzma_sdk\Ppmd7_Update2(input_p)
   ```
 
   **C implementation:** [Ppmd7.c:1016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.c&lang=en#line-1016)
@@ -3601,12 +3601,12 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\XzCheck_Final`](../../docs/core_catalog/bindings/archive.lm2#L5984)
+- [`archive.XzCheck_Final`](../../docs/core_catalog/bindings/archive.lm2#L5984)
 
   **Call shape [`XzCheck_Final`](../../docs/core_catalog/bindings/archive.lm2#L5984):**
 
   ```lm2
-  archive\lzma_sdk\XzCheck_Final(input_p input_digest)
+  archive.lzma_sdk\XzCheck_Final(input_p input_digest)
   ```
 
   Source: [Xz.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-97) · [LMX adapter: archive.lm2:5976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5976) · [Xz.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-93) · [LMX adapter: archive.lm2:5976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5976)
@@ -3617,12 +3617,12 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\XzCheck_Init`](../../docs/core_catalog/bindings/archive.lm2#L5996)
+- [`archive.XzCheck_Init`](../../docs/core_catalog/bindings/archive.lm2#L5996)
 
   **Call shape [`XzCheck_Init`](../../docs/core_catalog/bindings/archive.lm2#L5996):**
 
   ```lm2
-  archive\lzma_sdk\XzCheck_Init(input_p input_mode)
+  archive.lzma_sdk\XzCheck_Init(input_p input_mode)
   ```
 
   Source: [Xz.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-95) · [LMX adapter: archive.lm2:5989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5989) · [Xz.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-93) · [LMX adapter: archive.lm2:5989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5989)
@@ -3633,12 +3633,12 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\XzCheck_Update`](../../docs/core_catalog/bindings/archive.lm2#L5971)
+- [`archive.XzCheck_Update`](../../docs/core_catalog/bindings/archive.lm2#L5971)
 
   **Call shape [`XzCheck_Update`](../../docs/core_catalog/bindings/archive.lm2#L5971):**
 
   ```lm2
-  archive\lzma_sdk\XzCheck_Update(input_p input_data input_size)
+  archive.lzma_sdk\XzCheck_Update(input_p input_data input_size)
   ```
 
   Source: [Xz.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-96) · [LMX adapter: archive.lm2:5962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5962) · [Xz.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-93) · [LMX adapter: archive.lm2:5962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5962)
@@ -3649,12 +3649,12 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\XzStatInfo_Clear`](../../docs/core_catalog/bindings/archive.lm2#L7349)
+- [`archive.XzStatInfo_Clear`](../../docs/core_catalog/bindings/archive.lm2#L7349)
 
   **Call shape [`XzStatInfo_Clear`](../../docs/core_catalog/bindings/archive.lm2#L7349):**
 
   ```lm2
-  archive\lzma_sdk\XzStatInfo_Clear(input_p)
+  archive.lzma_sdk\XzStatInfo_Clear(input_p)
   ```
 
   Source: [Xz.h:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-502) · [LMX adapter: archive.lm2:7344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7344) · [Xz.h:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-500) · [LMX adapter: archive.lm2:7344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7344)
@@ -3665,12 +3665,12 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\Xz_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7358)
+- [`archive.Xz_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7358)
 
   **Call shape [`Xz_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7358):**
 
   ```lm2
-  archive\lzma_sdk\Xz_Construct(input_p)
+  archive.lzma_sdk\Xz_Construct(input_p)
   ```
 
   Source: [Xz.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-125) · [LMX adapter: archive.lm2:7354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7354) · [Xz.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-122) · [LMX adapter: archive.lm2:7354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7354)
@@ -3681,12 +3681,12 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\Xz_ParseHeader`](../../docs/core_catalog/bindings/archive.lm2#L6020)
+- [`archive.Xz_ParseHeader`](../../docs/core_catalog/bindings/archive.lm2#L6020)
 
   **Call shape [`Xz_ParseHeader`](../../docs/core_catalog/bindings/archive.lm2#L6020):**
 
   ```lm2
-  archive\lzma_sdk\Xz_ParseHeader(input_p input_buf)
+  archive.lzma_sdk\Xz_ParseHeader(input_p input_buf)
   ```
 
   Source: [Xz.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-106) · [LMX adapter: archive.lm2:6013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6013)
@@ -3697,12 +3697,12 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\Xz_ReadHeader`](../../docs/core_catalog/bindings/archive.lm2#L6008)
+- [`archive.Xz_ReadHeader`](../../docs/core_catalog/bindings/archive.lm2#L6008)
 
   **Call shape [`Xz_ReadHeader`](../../docs/core_catalog/bindings/archive.lm2#L6008):**
 
   ```lm2
-  archive\lzma_sdk\Xz_ReadHeader(input_p input_inStream)
+  archive.lzma_sdk\Xz_ReadHeader(input_p input_inStream)
   ```
 
   Source: [Xz.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-107) · [LMX adapter: archive.lm2:6001](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6001)
@@ -3713,14 +3713,14 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\Xz_ReadVarInt`](../../docs/core_catalog/bindings/archive.lm2#L6355)
+- [`archive.Xz_ReadVarInt`](../../docs/core_catalog/bindings/archive.lm2#L6355)
 
   Xz.h - Xz interface Igor Pavlov : Public domain
 
   **Call shape [`Xz_ReadVarInt`](../../docs/core_catalog/bindings/archive.lm2#L6355):**
 
   ```lm2
-  archive\lzma_sdk\Xz_ReadVarInt(input_p input_maxSize input_value)
+  archive.lzma_sdk\Xz_ReadVarInt(input_p input_maxSize input_value)
   ```
 
   Source: [Xz.h:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-1) · [LMX adapter: archive.lm2:6345](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6345) · [Xz.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-24) · [LMX adapter: archive.lm2:6345](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6345)
@@ -3731,12 +3731,12 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\Xz_StateCoder_Bc_SetFromMethod_Func`](../../docs/core_catalog/bindings/archive.lm2#L6172)
+- [`archive.Xz_StateCoder_Bc_SetFromMethod_Func`](../../docs/core_catalog/bindings/archive.lm2#L6172)
 
   **Call shape [`Xz_StateCoder_Bc_SetFromMethod_Func`](../../docs/core_catalog/bindings/archive.lm2#L6172):**
 
   ```lm2
-  archive\lzma_sdk\Xz_StateCoder_Bc_SetFromMethod_Func(input_p input_id input_func input_alloc)
+  archive.lzma_sdk\Xz_StateCoder_Bc_SetFromMethod_Func(input_p input_id input_func input_alloc)
   ```
 
   Source: [Xz.h:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-198) · [LMX adapter: archive.lm2:6160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6160)
@@ -3747,12 +3747,12 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\Xz_WriteVarInt`](../../docs/core_catalog/bindings/archive.lm2#L4966)
+- [`archive.Xz_WriteVarInt`](../../docs/core_catalog/bindings/archive.lm2#L4966)
 
   **Call shape [`Xz_WriteVarInt`](../../docs/core_catalog/bindings/archive.lm2#L4966):**
 
   ```lm2
-  archive\lzma_sdk\Xz_WriteVarInt(input_buf input_v)
+  archive.lzma_sdk\Xz_WriteVarInt(input_buf input_v)
   ```
 
   Source: [Xz.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-25) · [LMX adapter: archive.lm2:4959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4959)
@@ -3763,12 +3763,12 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\Xzs_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7389)
+- [`archive.Xzs_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7389)
 
   **Call shape [`Xzs_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7389):**
 
   ```lm2
-  archive\lzma_sdk\Xzs_Construct(input_p)
+  archive.lzma_sdk\Xzs_Construct(input_p)
   ```
 
   Source: [Xz.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-141) · [LMX adapter: archive.lm2:7384](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7384) · [Xz.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-138) · [LMX adapter: archive.lm2:7384](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7384)
@@ -3779,14 +3779,14 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\Xzs_ReadBackward`](../../docs/core_catalog/bindings/archive.lm2#L6143)
+- [`archive.Xzs_ReadBackward`](../../docs/core_catalog/bindings/archive.lm2#L6143)
 
   Xzs_ReadBackward() must be called for empty CXzs object. Xzs_ReadBackward() can return non empty object with (p->num != 0) even in case of error.
 
   **Call shape [`Xzs_ReadBackward`](../../docs/core_catalog/bindings/archive.lm2#L6143):**
 
   ```lm2
-  archive\lzma_sdk\Xzs_ReadBackward(input_p input_inStream input_startOffset input_progress input_alloc)
+  archive.lzma_sdk\Xzs_ReadBackward(input_p input_inStream input_startOffset input_progress input_alloc)
   ```
 
   Source: [Xz.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-143) · [LMX adapter: archive.lm2:6126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6126) · [Xz.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-147) · [LMX adapter: archive.lm2:6126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6126)
@@ -3797,14 +3797,14 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\CCtx_reset`](../../docs/core_catalog/bindings/archive.lm2#L14268)
+- [`archive.CCtx_reset`](../../docs/core_catalog/bindings/archive.lm2#L14268)
 
   There are 2 different things that can be reset, independently or jointly : - The session : will stop compressing current frame, and make CCtx ready to start a new one. Useful after an error, or to interrupt any ongoing compression. Any internal data not yet flushed is cancelled.
 
   **Call shape [`ZSTD_CCtx_reset`](../../docs/core_catalog/bindings/archive.lm2#L14268):**
 
   ```lm2
-  archive\zstd\CCtx_reset(input_cctx input_reset)
+  archive.zstd\CCtx_reset(input_cctx input_reset)
   ```
 
   <details>
@@ -3828,7 +3828,7 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\DCtx_reset`](../../docs/core_catalog/bindings/archive.lm2#L14851)
+- [`archive.DCtx_reset`](../../docs/core_catalog/bindings/archive.lm2#L14851)
 
   Return a DCtx to clean state. Session and parameters can be reset jointly or separately. ZSTD_reset_parameters can only be used when no frame is being decompressed; otherwise it returns ZSTD_error_stage_wrong without resetting the parameters. ZSTD_reset_session_and_parameters also abandons any active frame. A successful parameter reset discards any referenced prefix or dictionary. See ZSTD_DCtx_refPrefix() for the effect of a session-only reset on a prefix.
 
@@ -3837,7 +3837,7 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
   **Call shape [`ZSTD_DCtx_reset`](../../docs/core_catalog/bindings/archive.lm2#L14851):**
 
   ```lm2
-  archive\zstd\DCtx_reset(input_dctx input_reset)
+  archive.zstd\DCtx_reset(input_dctx input_reset)
   ```
 
   **C implementation:** [zstd.c:45155](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-45155)
@@ -3850,14 +3850,14 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\defaultCLevel`](../../docs/core_catalog/bindings/archive.lm2#L15684)
+- [`archive.defaultCLevel`](../../docs/core_catalog/bindings/archive.lm2#L15684)
 
   < default compression level, specified by ZSTD_CLEVEL_DEFAULT, requires v1.5.0+
 
   **Call shape [`ZSTD_defaultCLevel`](../../docs/core_catalog/bindings/archive.lm2#L15684):**
 
   ```lm2
-  archive\zstd\defaultCLevel()
+  archive.zstd\defaultCLevel()
   ```
 
   **C implementation:** [zstd.c:31933](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-31933)
@@ -3870,14 +3870,14 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\endStream`](../../docs/core_catalog/bindings/archive.lm2#L14810)
+- [`archive.endStream`](../../docs/core_catalog/bindings/archive.lm2#L14810)
 
   Equivalent to ZSTD_compressStream2(zcs, output, &emptyInput, ZSTD_e_end).
 
   **Call shape [`ZSTD_endStream`](../../docs/core_catalog/bindings/archive.lm2#L14810):**
 
   ```lm2
-  archive\zstd\endStream(input_zcs input_output)
+  archive.zstd\endStream(input_zcs input_output)
   ```
 
   **C implementation:** [zstd.c:31777](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-31777)
@@ -3890,14 +3890,14 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\flushStream`](../../docs/core_catalog/bindings/archive.lm2#L14817)
+- [`archive.flushStream`](../../docs/core_catalog/bindings/archive.lm2#L14817)
 
   Equivalent to ZSTD_compressStream2(zcs, output, &emptyInput, ZSTD_e_flush).
 
   **Call shape [`ZSTD_flushStream`](../../docs/core_catalog/bindings/archive.lm2#L14817):**
 
   ```lm2
-  archive\zstd\flushStream(input_zcs input_output)
+  archive.zstd\flushStream(input_zcs input_output)
   ```
 
   **C implementation:** [zstd.c:31770](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-31770)
@@ -3910,14 +3910,14 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\initCStream`](../../docs/core_catalog/bindings/archive.lm2#L14797)
+- [`archive.initCStream`](../../docs/core_catalog/bindings/archive.lm2#L14797)
 
   Equivalent to:
 
   **Call shape [`ZSTD_initCStream`](../../docs/core_catalog/bindings/archive.lm2#L14797):**
 
   ```lm2
-  archive\zstd\initCStream(input_zcs input_compressionLevel)
+  archive.zstd\initCStream(input_zcs input_compressionLevel)
   ```
 
   <details>
@@ -3942,7 +3942,7 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\initCStream_advanced`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_36ff9e540b219002)
+- [`archive.initCStream_advanced`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_36ff9e540b219002)
 
   **Call form `ZSTD_initCStream_advanced`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
@@ -3956,14 +3956,14 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\initDStream`](../../docs/core_catalog/bindings/archive.lm2#L15918)
+- [`archive.initDStream`](../../docs/core_catalog/bindings/archive.lm2#L15918)
 
   Initialize/reset DStream state for new decompression operation. Call before new decompression operation using same DStream.
 
   **Call shape [`ZSTD_initDStream`](../../docs/core_catalog/bindings/archive.lm2#L15918):**
 
   ```lm2
-  archive\zstd\initDStream(input_zds)
+  archive.zstd\initDStream(input_zds)
   ```
 
   <details>
@@ -3985,7 +3985,7 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\initStaticCCtx`](../../docs/core_catalog/bindings/archive.lm2#L15239)
+- [`archive.initStaticCCtx`](../../docs/core_catalog/bindings/archive.lm2#L15239)
 
   ZSTD_initStatic*() : Initialize an object using a pre-allocated fixed-size buffer. Provided pointer *must be 8-bytes aligned*. Buffer must outlive object. how large workspace must be to support target scenario.
 
@@ -4006,7 +4006,7 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
   **Call shape [`ZSTD_initStaticCCtx`](../../docs/core_catalog/bindings/archive.lm2#L15239):**
 
   ```lm2
-  archive\zstd\initStaticCCtx(input_workspace input_workspaceSize)
+  archive.zstd\initStaticCCtx(input_workspace input_workspaceSize)
   ```
 
   **C implementation:** [zstd.c:23699](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-23699)
@@ -4019,14 +4019,14 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\initStaticCStream`](../../docs/core_catalog/bindings/archive.lm2#L15251)
+- [`archive.initStaticCStream`](../../docs/core_catalog/bindings/archive.lm2#L15251)
 
   < same as ZSTD_initStaticCCtx()
 
   **Call shape [`ZSTD_initStaticCStream`](../../docs/core_catalog/bindings/archive.lm2#L15251):**
 
   ```lm2
-  archive\zstd\initStaticCStream(input_workspace input_workspaceSize)
+  archive.zstd\initStaticCStream(input_workspace input_workspaceSize)
   ```
 
   **C implementation:** [zstd.c:29525](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29525)
@@ -4039,12 +4039,12 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\initStaticDCtx`](../../docs/core_catalog/bindings/archive.lm2#L15262)
+- [`archive.initStaticDCtx`](../../docs/core_catalog/bindings/archive.lm2#L15262)
 
   **Call shape [`ZSTD_initStaticDCtx`](../../docs/core_catalog/bindings/archive.lm2#L15262):**
 
   ```lm2
-  archive\zstd\initStaticDCtx(input_workspace input_workspaceSize)
+  archive.zstd\initStaticDCtx(input_workspace input_workspaceSize)
   ```
 
   **C implementation:** [zstd.c:43408](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43408)
@@ -4057,14 +4057,14 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\initStaticDStream`](../../docs/core_catalog/bindings/archive.lm2#L15274)
+- [`archive.initStaticDStream`](../../docs/core_catalog/bindings/archive.lm2#L15274)
 
   < same as ZSTD_initStaticDCtx()
 
   **Call shape [`ZSTD_initStaticDStream`](../../docs/core_catalog/bindings/archive.lm2#L15274):**
 
   ```lm2
-  archive\zstd\initStaticDStream(input_workspace input_workspaceSize)
+  archive.zstd\initStaticDStream(input_workspace input_workspaceSize)
   ```
 
   **C implementation:** [zstd.c:44873](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44873)
@@ -4077,14 +4077,14 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\isDeterministicBuild`](../../docs/core_catalog/bindings/archive.lm2#L15693)
+- [`archive.isDeterministicBuild`](../../docs/core_catalog/bindings/archive.lm2#L15693)
 
   Returns 1 if the library is built using standard compilation flags, and participates in determinism guarantees with other builds of the same version. If this function returns 0, it means the library was compiled with non-standard compilation flags that change the output of the compressor. This is mainly used for Zstd's determinism test suite, which is only run when this function returns 1.
 
   **Call shape [`ZSTD_isDeterministicBuild`](../../docs/core_catalog/bindings/archive.lm2#L15693):**
 
   ```lm2
-  archive\zstd\isDeterministicBuild()
+  archive.zstd\isDeterministicBuild()
   ```
 
   **C implementation:** [zstd.c:16067](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-16067)
@@ -4097,14 +4097,14 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\maxCLevel`](../../docs/core_catalog/bindings/archive.lm2#L15699)
+- [`archive.maxCLevel`](../../docs/core_catalog/bindings/archive.lm2#L15699)
 
   < maximum compression level available
 
   **Call shape [`ZSTD_maxCLevel`](../../docs/core_catalog/bindings/archive.lm2#L15699):**
 
   ```lm2
-  archive\zstd\maxCLevel()
+  archive.zstd\maxCLevel()
   ```
 
   **C implementation:** [zstd.c:31931](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-31931)
@@ -4117,14 +4117,14 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\minCLevel`](../../docs/core_catalog/bindings/archive.lm2#L15705)
+- [`archive.minCLevel`](../../docs/core_catalog/bindings/archive.lm2#L15705)
 
   < minimum negative compression level allowed, requires v1.4.0+
 
   **Call shape [`ZSTD_minCLevel`](../../docs/core_catalog/bindings/archive.lm2#L15705):**
 
   ```lm2
-  archive\zstd\minCLevel()
+  archive.zstd\minCLevel()
   ```
 
   **C implementation:** [zstd.c:31932](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-31932)
@@ -4137,12 +4137,12 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\nextInputType`](../../docs/core_catalog/bindings/archive.lm2#L15865)
+- [`archive.nextInputType`](../../docs/core_catalog/bindings/archive.lm2#L15865)
 
   **Call shape [`ZSTD_nextInputType`](../../docs/core_catalog/bindings/archive.lm2#L15865):**
 
   ```lm2
-  archive\zstd\nextInputType(input_dctx)
+  archive.zstd\nextInputType(input_dctx)
   ```
 
   **C implementation:** [zstd.c:44414](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44414)
@@ -4155,7 +4155,7 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\resetCStream`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_29cc3122c194a213)
+- [`archive.resetCStream`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_29cc3122c194a213)
 
   **Call form `ZSTD_resetCStream`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
@@ -4169,7 +4169,7 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\resetDStream`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_8a854b1a8d75c682)
+- [`archive.resetDStream`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_8a854b1a8d75c682)
 
   **Call form `ZSTD_resetDStream`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
@@ -4183,7 +4183,7 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\toFlushNow`](../../docs/core_catalog/bindings/archive.lm2#L15816)
+- [`archive.toFlushNow`](../../docs/core_catalog/bindings/archive.lm2#L15816)
 
   Tell how many bytes are ready to be flushed immediately. Useful for multithreading scenarios (nbWorkers >= 1). Probe the oldest active job, defined as oldest job not yet entirely flushed, and check its output buffer.
 
@@ -4198,7 +4198,7 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
   **Call shape [`ZSTD_toFlushNow`](../../docs/core_catalog/bindings/archive.lm2#L15816):**
 
   ```lm2
-  archive\zstd\toFlushNow(input_cctx)
+  archive.zstd\toFlushNow(input_cctx)
   ```
 
   **C implementation:** [zstd.c:25505](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-25505)
@@ -4211,14 +4211,14 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\call_zopen64`](../../docs/core_catalog/bindings/archive.lm2#L10836)
+- [`archive.call_zopen64`](../../docs/core_catalog/bindings/archive.lm2#L10836)
 
   #define ZSEEK64(filefunc,filestream,pos,mode) ((*((filefunc).zseek64_file)) ((filefunc).opaque,filestream,pos,mode))
 
   **Call shape [`call_zopen64`](../../docs/core_catalog/bindings/archive.lm2#L10836):**
 
   ```lm2
-  archive\minizip\call_zopen64(input_pfilefunc input_filename input_mode)
+  archive.minizip\call_zopen64(input_pfilefunc input_filename input_mode)
   ```
 
   <details>
@@ -4238,12 +4238,12 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\call_zseek64`](../../docs/core_catalog/bindings/archive.lm2#L10866)
+- [`archive.call_zseek64`](../../docs/core_catalog/bindings/archive.lm2#L10866)
 
   **Call shape [`call_zseek64`](../../docs/core_catalog/bindings/archive.lm2#L10866):**
 
   ```lm2
-  archive\minizip\call_zseek64(input_pfilefunc input_filestream input_offset input_origin)
+  archive.minizip\call_zseek64(input_pfilefunc input_filestream input_offset input_origin)
   ```
 
   **C implementation:** [ioapi.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.c&lang=en#line-40)
@@ -4256,12 +4256,12 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\call_ztell64`](../../docs/core_catalog/bindings/archive.lm2#L10849)
+- [`archive.call_ztell64`](../../docs/core_catalog/bindings/archive.lm2#L10849)
 
   **Call shape [`call_ztell64`](../../docs/core_catalog/bindings/archive.lm2#L10849):**
 
   ```lm2
-  archive\minizip\call_ztell64(input_pfilefunc input_filestream)
+  archive.minizip\call_ztell64(input_pfilefunc input_filestream)
   ```
 
   **C implementation:** [ioapi.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.c&lang=en#line-53)
@@ -4274,14 +4274,14 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\gzbuffer`](../../docs/core_catalog/bindings/archive.lm2#L12186)
+- [`archive.gzbuffer`](../../docs/core_catalog/bindings/archive.lm2#L12186)
 
   Associate a gzFile with the file descriptor fd. File descriptors are obtained from calls like open, dup, creat, pipe or fileno (if the file has been previously opened with fopen). The mode parameter is as in gzopen. An 'e' in mode will set fd's flag to close the file on an execve() call. An 'N' in mode will set fd's non-blocking flag.
 
   **Call shape [`gzbuffer`](../../docs/core_catalog/bindings/archive.lm2#L12186):**
 
   ```lm2
-  archive\zlib\gzbuffer(input_file input_size)
+  archive.zlib\gzbuffer(input_file input_size)
   ```
 
   <details>
@@ -4317,14 +4317,14 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\gzdirect`](../../docs/core_catalog/bindings/archive.lm2#L11997)
+- [`archive.gzdirect`](../../docs/core_catalog/bindings/archive.lm2#L11997)
 
   Return true (1) if the end-of-file indicator for file has been set while reading, false (0) otherwise. Note that the end-of-file indicator is set only if the read tried to go past the end of the input, but came up short. Therefore, just like feof(), gzeof() may return false even if there is no more data to read, in the event that the last read request was for the exact number of bytes remaining in the input file. This will happen if the input file size is an exact multiple of the buffer size.
 
   **Call shape [`gzdirect`](../../docs/core_catalog/bindings/archive.lm2#L11997):**
 
   ```lm2
-  archive\zlib\gzdirect(input_file)
+  archive.zlib\gzdirect(input_file)
   ```
 
   <details>
@@ -4348,14 +4348,14 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\gzdopen`](../../docs/core_catalog/bindings/archive.lm2#L12263)
+- [`archive.gzdopen`](../../docs/core_catalog/bindings/archive.lm2#L12263)
 
   ZEXTERN gzFile ZEXPORT gzopen(const char *path, const char *mode);
 
   **Call shape [`gzdopen`](../../docs/core_catalog/bindings/archive.lm2#L12263):**
 
   ```lm2
-  archive\zlib\gzdopen(input_fd input_mode)
+  archive.zlib\gzdopen(input_fd input_mode)
   ```
 
   <details>
@@ -4425,14 +4425,14 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\gzfread`](../../docs/core_catalog/bindings/archive.lm2#L12541)
+- [`archive.gzfread`](../../docs/core_catalog/bindings/archive.lm2#L12541)
 
   Read and decompress up to len uncompressed bytes from file into buf. If the input file is not in gzip format, gzread copies the given number of bytes into the buffer directly from the file.
 
   **Call shape [`gzfread`](../../docs/core_catalog/bindings/archive.lm2#L12541):**
 
   ```lm2
-  archive\zlib\gzfread(input_buf input_size input_nitems input_file)
+  archive.zlib\gzfread(input_buf input_size input_nitems input_file)
   ```
 
   <details>
@@ -4484,14 +4484,14 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\gzfwrite`](../../docs/core_catalog/bindings/archive.lm2#L12559)
+- [`archive.gzfwrite`](../../docs/core_catalog/bindings/archive.lm2#L12559)
 
   Compress and write the len uncompressed bytes at buf to file. gzwrite returns the number of uncompressed bytes written, or 0 in case of error or if len is 0. If the write destination is non-blocking, then gzwrite() may return a number of bytes written that is not 0 and less than len.
 
   **Call shape [`gzfwrite`](../../docs/core_catalog/bindings/archive.lm2#L12559):**
 
   ```lm2
-  archive\zlib\gzfwrite(input_buf input_size input_nitems input_file)
+  archive.zlib\gzfwrite(input_buf input_size input_nitems input_file)
   ```
 
   <details>
@@ -4513,14 +4513,14 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\gzgets`](../../docs/core_catalog/bindings/archive.lm2#L12154)
+- [`archive.gzgets`](../../docs/core_catalog/bindings/archive.lm2#L12154)
 
   Compress and write the given null-terminated string s to file, excluding the terminating null character.
 
   **Call shape [`gzgets`](../../docs/core_catalog/bindings/archive.lm2#L12154):**
 
   ```lm2
-  archive\zlib\gzgets(input_file input_buf input_len)
+  archive.zlib\gzgets(input_file input_buf input_len)
   ```
 
   <details>
@@ -4547,14 +4547,14 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\gzoffset`](../../docs/core_catalog/bindings/archive.lm2#L11957)
+- [`archive.gzoffset`](../../docs/core_catalog/bindings/archive.lm2#L11957)
 
   -- see zlib.h --
 
   **Call shape [`gzoffset`](../../docs/core_catalog/bindings/archive.lm2#L11957):**
 
   ```lm2
-  archive\zlib\gzoffset(input_arg1)
+  archive.zlib\gzoffset(input_arg1)
   ```
 
   <a id="worked-capi_823ffe2616e2fc21"></a>
@@ -4564,10 +4564,10 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   ```lm2
   ReadGzoffset:
-      inputGzFile1 :archive\zlib\gzFile
-      return: archive\zlib\z_off_t
+      inputGzFile1 :archive.zlib\gzFile
+      return: archive.zlib\z_off_t
       run:
-          return: archive\zlib\gzoffset(inputGzFile1)
+          return: archive.zlib\gzoffset(inputGzFile1)
   ```
 
   Calling `run` yields a `z_off_t` value that another method of the same input type can receive.
@@ -4582,14 +4582,14 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\gzoffset64`](../../docs/core_catalog/bindings/archive.lm2#L11941)
+- [`archive.gzoffset64`](../../docs/core_catalog/bindings/archive.lm2#L11941)
 
   -- see zlib.h --
 
   **Call shape [`gzoffset64`](../../docs/core_catalog/bindings/archive.lm2#L11941):**
 
   ```lm2
-  archive\zlib\gzoffset64(input_arg1)
+  archive.zlib\gzoffset64(input_arg1)
   ```
 
   **C implementation:** [gzlib.c:473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-473)
@@ -4602,14 +4602,14 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\gzrewind`](../../docs/core_catalog/bindings/archive.lm2#L12022)
+- [`archive.gzrewind`](../../docs/core_catalog/bindings/archive.lm2#L12022)
 
   ZEXTERN z_off_t ZEXPORT gzseek(gzFile file, z_off_t offset, int whence);
 
   **Call shape [`gzrewind`](../../docs/core_catalog/bindings/archive.lm2#L12022):**
 
   ```lm2
-  archive\zlib\gzrewind(input_file)
+  archive.zlib\gzrewind(input_file)
   ```
 
   <details>
@@ -4647,14 +4647,14 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\gzungetc`](../../docs/core_catalog/bindings/archive.lm2#L12278)
+- [`archive.gzungetc`](../../docs/core_catalog/bindings/archive.lm2#L12278)
 
   Read and decompress one byte from file. gzgetc returns this byte or -1 in case of end of file or error. If some data was read before an error, then that data is returned until exhausted, after which the next call will return -1 to signal the error.
 
   **Call shape [`gzungetc`](../../docs/core_catalog/bindings/archive.lm2#L12278):**
 
   ```lm2
-  archive\zlib\gzungetc(input_c input_file)
+  archive.zlib\gzungetc(input_c input_file)
   ```
 
   <details>
@@ -4683,14 +4683,14 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\gzvprintf`](../../docs/core_catalog/bindings/archive.lm2#L12089)
+- [`archive.gzvprintf`](../../docs/core_catalog/bindings/archive.lm2#L12089)
 
   -- see zlib.h --
 
   **Call shape [`gzvprintf`](../../docs/core_catalog/bindings/archive.lm2#L12089):**
 
   ```lm2
-  archive\zlib\gzvprintf(input_file input_format input_va)
+  archive.zlib\gzvprintf(input_file input_format input_va)
   ```
 
   **C implementation:** [gzwrite.c:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=en#line-420)
@@ -4703,14 +4703,14 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\zlibCompileFlags`](../../docs/core_catalog/bindings/archive.lm2#L12974)
+- [`archive.zlibCompileFlags`](../../docs/core_catalog/bindings/archive.lm2#L12974)
 
   All memory allocated by inflateBackInit() is freed.
 
   **Call shape [`zlibCompileFlags`](../../docs/core_catalog/bindings/archive.lm2#L12974):**
 
   ```lm2
-  archive\zlib\zlibCompileFlags()
+  archive.zlib\zlibCompileFlags()
   ```
 
   <details>
@@ -4731,12 +4731,12 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\MatchFinder_Init_HighHash`](../../docs/core_catalog/bindings/archive.lm2#L6987)
+- [`archive.MatchFinder_Init_HighHash`](../../docs/core_catalog/bindings/archive.lm2#L6987)
 
   **Call shape [`MatchFinder_Init_HighHash`](../../docs/core_catalog/bindings/archive.lm2#L6987):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinder_Init_HighHash(input_p)
+  archive.lzma_sdk\MatchFinder_Init_HighHash(input_p)
   ```
 
   Source: [LzFind.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-145) · [LMX adapter: archive.lm2:6973](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6973)
@@ -4747,12 +4747,12 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\MatchFinder_Init_LowHash`](../../docs/core_catalog/bindings/archive.lm2#L6992)
+- [`archive.MatchFinder_Init_LowHash`](../../docs/core_catalog/bindings/archive.lm2#L6992)
 
   **Call shape [`MatchFinder_Init_LowHash`](../../docs/core_catalog/bindings/archive.lm2#L6992):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinder_Init_LowHash(input_p)
+  archive.lzma_sdk\MatchFinder_Init_LowHash(input_p)
   ```
 
   Source: [LzFind.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-144) · [LMX adapter: archive.lm2:6973](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6973)

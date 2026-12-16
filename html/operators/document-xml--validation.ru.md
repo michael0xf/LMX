@@ -6,7 +6,7 @@ DTD и проверка документа — библиотека libxml2.
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `document\xml`.
+Группа: `document.xml`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -25,7 +25,7 @@ DTD задаёт объявления элементов, атрибутов и 
 | `name`, `pubid`, `sysid`, `content` | Имя и содержимое объявления DTD: элемент, атрибут, сущность или notation. Type/defaultValue задают тип и значение по умолчанию; public/system ID выбирают внешний ресурс. |
 | `writer`, `format`, `pe`, `varargs`, `argptr`, `ndataid`, `subset` | Writer и формат объявления; pe выбирает parameter entity, ndataid задаёт notation внешней неразобранной сущности, subset — текст DTD. |
 
-- [`document\xml\xmlTextWriterEndDTD`](../../docs/core_catalog/bindings/document.lm2#L117660)
+- [`document.xml\xmlTextWriterEndDTD`](../../docs/core_catalog/bindings/document.lm2#L117660)
 
   Завершите XML-файл DTD.
 
@@ -34,7 +34,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlTextWriterEndDTD`](../../docs/core_catalog/bindings/document.lm2#L117660):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterEndDTD(input_writer)
+  document.xml\libxml2\xmlTextWriterEndDTD(input_writer)
   ```
 
   <a id="worked-capi_6bfb57516dce31b2"></a>
@@ -44,7 +44,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   ```lm2
   int:
-      observed := document\xml\libxml2\xmlTextWriterEndDTD(writer)
+      observed := document.xml\libxml2\xmlTextWriterEndDTD(writer)
       matches := observed = expected
   ```
 
@@ -60,7 +60,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterEndDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L117667)
+- [`document.xml\xmlTextWriterEndDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L117667)
 
   Завершите список атрибутов xml DTD.
 
@@ -69,7 +69,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlTextWriterEndDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L117667):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterEndDTDAttlist(input_writer)
+  document.xml\libxml2\xmlTextWriterEndDTDAttlist(input_writer)
   ```
 
   **Реализация C:** [xmlwriter.c:3344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-3344)
@@ -82,7 +82,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterEndDTDElement`](../../docs/core_catalog/bindings/document.lm2#L117674)
+- [`document.xml\xmlTextWriterEndDTDElement`](../../docs/core_catalog/bindings/document.lm2#L117674)
 
   Завершите элемент xml DTD.
 
@@ -91,7 +91,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlTextWriterEndDTDElement`](../../docs/core_catalog/bindings/document.lm2#L117674):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterEndDTDElement(input_writer)
+  document.xml\libxml2\xmlTextWriterEndDTDElement(input_writer)
   ```
 
   **Реализация C:** [xmlwriter.c:3117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-3117)
@@ -104,7 +104,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterEndDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L117681)
+- [`document.xml\xmlTextWriterEndDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L117681)
 
   Завершите объект xml DTD.
 
@@ -113,7 +113,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlTextWriterEndDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L117681):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterEndDTDEntity(input_writer)
+  document.xml\libxml2\xmlTextWriterEndDTDEntity(input_writer)
   ```
 
   **Реализация C:** [xmlwriter.c:3585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-3585)
@@ -126,7 +126,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterStartDTD`](../../docs/core_catalog/bindings/document.lm2#L113535)
+- [`document.xml\xmlTextWriterStartDTD`](../../docs/core_catalog/bindings/document.lm2#L113535)
 
   DTD
 
@@ -135,7 +135,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlTextWriterStartDTD`](../../docs/core_catalog/bindings/document.lm2#L113535):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterStartDTD(input_writer input_name input_pubid input_sysid)
+  document.xml\libxml2\xmlTextWriterStartDTD(input_writer input_name input_pubid input_sysid)
   ```
 
   <details>
@@ -155,7 +155,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterStartDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L113245)
+- [`document.xml\xmlTextWriterStartDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L113245)
 
   Определение списка атрибутов DTD
 
@@ -164,7 +164,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlTextWriterStartDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L113245):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterStartDTDAttlist(input_writer input_name)
+  document.xml\libxml2\xmlTextWriterStartDTDAttlist(input_writer input_name)
   ```
 
   <details>
@@ -184,7 +184,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterStartDTDElement`](../../docs/core_catalog/bindings/document.lm2#L113253)
+- [`document.xml\xmlTextWriterStartDTDElement`](../../docs/core_catalog/bindings/document.lm2#L113253)
 
   Определение элемента DTD
 
@@ -193,7 +193,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlTextWriterStartDTDElement`](../../docs/core_catalog/bindings/document.lm2#L113253):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterStartDTDElement(input_writer input_name)
+  document.xml\libxml2\xmlTextWriterStartDTDElement(input_writer input_name)
   ```
 
   <details>
@@ -213,7 +213,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterStartDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L113110)
+- [`document.xml\xmlTextWriterStartDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L113110)
 
   Определение сущности DTD
 
@@ -222,7 +222,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlTextWriterStartDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L113110):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterStartDTDEntity(input_writer input_pe input_name)
+  document.xml\libxml2\xmlTextWriterStartDTDEntity(input_writer input_pe input_name)
   ```
 
   <details>
@@ -242,7 +242,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterWriteDTD`](../../docs/core_catalog/bindings/document.lm2#L113492)
+- [`document.xml\xmlTextWriterWriteDTD`](../../docs/core_catalog/bindings/document.lm2#L113492)
 
   Напишите DTD.
 
@@ -251,7 +251,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlTextWriterWriteDTD`](../../docs/core_catalog/bindings/document.lm2#L113492):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteDTD(input_writer input_name input_pubid input_sysid input_subset)
+  document.xml\libxml2\xmlTextWriterWriteDTD(input_writer input_name input_pubid input_sysid input_subset)
   ```
 
   **Реализация C:** [xmlwriter.c:2997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-2997)
@@ -264,7 +264,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterWriteDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L113392)
+- [`document.xml\xmlTextWriterWriteDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L113392)
 
   Напишите DTD ATTLIST.
 
@@ -273,7 +273,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlTextWriterWriteDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L113392):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteDTDAttlist(input_writer input_name input_content)
+  document.xml\libxml2\xmlTextWriterWriteDTDAttlist(input_writer input_name input_content)
   ```
 
   **Реализация C:** [xmlwriter.c:3450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-3450)
@@ -286,7 +286,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterWriteDTDElement`](../../docs/core_catalog/bindings/document.lm2#L113401)
+- [`document.xml\xmlTextWriterWriteDTDElement`](../../docs/core_catalog/bindings/document.lm2#L113401)
 
   Напишите элемент DTD.
 
@@ -295,7 +295,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlTextWriterWriteDTDElement`](../../docs/core_catalog/bindings/document.lm2#L113401):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteDTDElement(input_writer input_name input_content)
+  document.xml\libxml2\xmlTextWriterWriteDTDElement(input_writer input_name input_content)
   ```
 
   **Реализация C:** [xmlwriter.c:3223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-3223)
@@ -308,7 +308,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterWriteDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L113167)
+- [`document.xml\xmlTextWriterWriteDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L113167)
 
   Напишите сущность DTD.
 
@@ -317,7 +317,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlTextWriterWriteDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L113167):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteDTDEntity(input_writer input_pe input_name input_pubid input_sysid input_ndataid input_content)
+  document.xml\libxml2\xmlTextWriterWriteDTDEntity(input_writer input_pe input_name input_pubid input_sysid input_ndataid input_content)
   ```
 
   **Реализация C:** [xmlwriter.c:3707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-3707)
@@ -330,7 +330,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterWriteDTDExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L113186)
+- [`document.xml\xmlTextWriterWriteDTDExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L113186)
 
   Напишите внешнюю сущность DTD. Объект должен быть запущен с #xmlTextWriterStartDTDEntity.
 
@@ -339,7 +339,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlTextWriterWriteDTDExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L113186):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteDTDExternalEntity(input_writer input_pe input_name input_pubid input_sysid input_ndataid)
+  document.xml\libxml2\xmlTextWriterWriteDTDExternalEntity(input_writer input_pe input_name input_pubid input_sysid input_ndataid)
   ```
 
   **Реализация C:** [xmlwriter.c:3780](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-3780)
@@ -352,7 +352,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterWriteDTDExternalEntityContents`](../../docs/core_catalog/bindings/document.lm2#L113585)
+- [`document.xml\xmlTextWriterWriteDTDExternalEntityContents`](../../docs/core_catalog/bindings/document.lm2#L113585)
 
   Запишите содержимое внешнего объекта DTD.
 
@@ -361,7 +361,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlTextWriterWriteDTDExternalEntityContents`](../../docs/core_catalog/bindings/document.lm2#L113585):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteDTDExternalEntityContents(input_writer input_pubid input_sysid input_ndataid)
+  document.xml\libxml2\xmlTextWriterWriteDTDExternalEntityContents(input_writer input_pubid input_sysid input_ndataid)
   ```
 
   **Реализация C:** [xmlwriter.c:3826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-3826)
@@ -374,7 +374,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterWriteDTDInternalEntity`](../../docs/core_catalog/bindings/document.lm2#L113147)
+- [`document.xml\xmlTextWriterWriteDTDInternalEntity`](../../docs/core_catalog/bindings/document.lm2#L113147)
 
   Напишите внутреннюю сущность DTD.
 
@@ -383,7 +383,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlTextWriterWriteDTDInternalEntity`](../../docs/core_catalog/bindings/document.lm2#L113147):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteDTDInternalEntity(input_writer input_pe input_name input_content)
+  document.xml\libxml2\xmlTextWriterWriteDTDInternalEntity(input_writer input_pe input_name input_content)
   ```
 
   **Реализация C:** [xmlwriter.c:3738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-3738)
@@ -396,7 +396,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterWriteDTDNotation`](../../docs/core_catalog/bindings/document.lm2#L113545)
+- [`document.xml\xmlTextWriterWriteDTDNotation`](../../docs/core_catalog/bindings/document.lm2#L113545)
 
   Определение обозначения DTD
 
@@ -405,7 +405,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlTextWriterWriteDTDNotation`](../../docs/core_catalog/bindings/document.lm2#L113545):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteDTDNotation(input_writer input_name input_pubid input_sysid)
+  document.xml\libxml2\xmlTextWriterWriteDTDNotation(input_writer input_name input_pubid input_sysid)
   ```
 
   <details>
@@ -425,7 +425,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterWriteFormatDTD`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1a55fb169581992f)
+- [`document.xml\xmlTextWriterWriteFormatDTD`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1a55fb169581992f)
 
   DTD удобные function
 
@@ -441,7 +441,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterWriteFormatDTDAttlist`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_003209f3e09701ac)
+- [`document.xml\xmlTextWriterWriteFormatDTDAttlist`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_003209f3e09701ac)
 
   DTD Удобные function определения списка атрибутов
 
@@ -457,7 +457,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterWriteFormatDTDElement`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_995ce271d0a52e1e)
+- [`document.xml\xmlTextWriterWriteFormatDTDElement`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_995ce271d0a52e1e)
 
   DTD Удобные function определения элемента
 
@@ -473,7 +473,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterWriteFormatDTDInternalEntity`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_cd4c6b18ab159777)
+- [`document.xml\xmlTextWriterWriteFormatDTDInternalEntity`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_cd4c6b18ab159777)
 
   DTD Удобные function определения объекта
 
@@ -489,7 +489,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterWriteVFormatDTD`](../../docs/core_catalog/bindings/document.lm2#L113444)
+- [`document.xml\xmlTextWriterWriteVFormatDTD`](../../docs/core_catalog/bindings/document.lm2#L113444)
 
   Напишите DTD с форматированной частью объявлений разметки.
 
@@ -498,7 +498,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlTextWriterWriteVFormatDTD`](../../docs/core_catalog/bindings/document.lm2#L113444):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteVFormatDTD(input_writer input_name input_pubid input_sysid input_format input_argptr)
+  document.xml\libxml2\xmlTextWriterWriteVFormatDTD(input_writer input_name input_pubid input_sysid input_format input_argptr)
   ```
 
   **Реализация C:** [xmlwriter.c:2964](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-2964)
@@ -511,7 +511,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterWriteVFormatDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L113315)
+- [`document.xml\xmlTextWriterWriteVFormatDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L113315)
 
   Напишите отформатированный DTD ATTLIST..
 
@@ -520,7 +520,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlTextWriterWriteVFormatDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L113315):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteVFormatDTDAttlist(input_writer input_name input_format input_argptr)
+  document.xml\libxml2\xmlTextWriterWriteVFormatDTDAttlist(input_writer input_name input_format input_argptr)
   ```
 
   **Реализация C:** [xmlwriter.c:3421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-3421)
@@ -533,7 +533,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterWriteVFormatDTDElement`](../../docs/core_catalog/bindings/document.lm2#L113325)
+- [`document.xml\xmlTextWriterWriteVFormatDTDElement`](../../docs/core_catalog/bindings/document.lm2#L113325)
 
   Напишите отформатированный элемент DTD.
 
@@ -542,7 +542,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlTextWriterWriteVFormatDTDElement`](../../docs/core_catalog/bindings/document.lm2#L113325):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteVFormatDTDElement(input_writer input_name input_format input_argptr)
+  document.xml\libxml2\xmlTextWriterWriteVFormatDTDElement(input_writer input_name input_format input_argptr)
   ```
 
   **Реализация C:** [xmlwriter.c:3194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-3194)
@@ -555,7 +555,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterWriteVFormatDTDInternalEntity`](../../docs/core_catalog/bindings/document.lm2#L113130)
+- [`document.xml\xmlTextWriterWriteVFormatDTDInternalEntity`](../../docs/core_catalog/bindings/document.lm2#L113130)
 
   Запишите отформатированный внутренний объект DTD.
 
@@ -564,7 +564,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlTextWriterWriteVFormatDTDInternalEntity`](../../docs/core_catalog/bindings/document.lm2#L113130):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteVFormatDTDInternalEntity(input_writer input_pe input_name input_format input_argptr)
+  document.xml\libxml2\xmlTextWriterWriteVFormatDTDInternalEntity(input_writer input_pe input_name input_format input_argptr)
   ```
 
   **Реализация C:** [xmlwriter.c:3672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-3672)
@@ -585,14 +585,14 @@ DTD задаёт объявления элементов, атрибутов и 
 | `value`, `elem`, `attr`, `name`, `dtd`, `type` | Имя и содержимое объявления DTD: элемент, атрибут, сущность или notation. Type/defaultValue задают тип и значение по умолчанию; public/system ID выбирают внешний ресурс. |
 | `doc`, `value`, `elem`, `attr`, `reader`, `options`, `qname`, `rng` | Проверяемый документ, узел или текстовое значение с длиной, а также DTD/Relax NG/XSD-модель. QName/namespace задают имя проверяемого элемента. |
 
-- [`document\xml\xmlCtxtGetValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L116931)
+- [`document.xml\xmlCtxtGetValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L116931)
 
   **Результат:** context проверки.
 
   **Форма вызова [`xmlCtxtGetValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L116931):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtGetValidCtxt(input_ctxt)
+  document.xml\libxml2\xmlCtxtGetValidCtxt(input_ctxt)
   ```
 
   <details>
@@ -612,7 +612,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCtxtValidateDocument`](../../docs/core_catalog/bindings/document.lm2#L111648)
+- [`document.xml\xmlCtxtValidateDocument`](../../docs/core_catalog/bindings/document.lm2#L111648)
 
   Подтвердить документ.
 
@@ -621,7 +621,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlCtxtValidateDocument`](../../docs/core_catalog/bindings/document.lm2#L111648):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtValidateDocument(input_ctxt input_doc)
+  document.xml\libxml2\xmlCtxtValidateDocument(input_ctxt input_doc)
   ```
 
   <details>
@@ -645,7 +645,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCtxtValidateDtd`](../../docs/core_catalog/bindings/document.lm2#L111664)
+- [`document.xml\xmlCtxtValidateDtd`](../../docs/core_catalog/bindings/document.lm2#L111664)
 
   Проверьте документ на соответствие DTD.
 
@@ -654,7 +654,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlCtxtValidateDtd`](../../docs/core_catalog/bindings/document.lm2#L111664):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtValidateDtd(input_ctxt input_doc input_dtd)
+  document.xml\libxml2\xmlCtxtValidateDtd(input_ctxt input_doc input_dtd)
   ```
 
   <details>
@@ -676,14 +676,14 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L117770)
+- [`document.xml\xmlFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L117770)
 
   Освободите structure context проверки.
 
   **Форма вызова [`xmlFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L117770):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeValidCtxt(input_arg1)
+  document.xml\libxml2\xmlFreeValidCtxt(input_arg1)
   ```
 
   **Реализация C:** [valid.c:683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-683)
@@ -696,14 +696,14 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlIsBaseChar`](../../docs/core_catalog/bindings/document.lm2#L117824)
+- [`document.xml\xmlIsBaseChar`](../../docs/core_catalog/bindings/document.lm2#L117824)
 
   **Результат:** true, если argument действителен, в противном случае — false
 
   **Форма вызова [`xmlIsBaseChar`](../../docs/core_catalog/bindings/document.lm2#L117824):**
 
   ```lm2
-  document\xml\libxml2\xmlIsBaseChar(input_ch)
+  document.xml\libxml2\xmlIsBaseChar(input_ch)
   ```
 
   <details>
@@ -723,14 +723,14 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlIsBlank`](../../docs/core_catalog/bindings/document.lm2#L117830)
+- [`document.xml\xmlIsBlank`](../../docs/core_catalog/bindings/document.lm2#L117830)
 
   **Результат:** true, если argument действителен, в противном случае — false
 
   **Форма вызова [`xmlIsBlank`](../../docs/core_catalog/bindings/document.lm2#L117830):**
 
   ```lm2
-  document\xml\libxml2\xmlIsBlank(input_ch)
+  document.xml\libxml2\xmlIsBlank(input_ch)
   ```
 
   <details>
@@ -750,14 +750,14 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlIsChar`](../../docs/core_catalog/bindings/document.lm2#L117836)
+- [`document.xml\xmlIsChar`](../../docs/core_catalog/bindings/document.lm2#L117836)
 
   **Результат:** true, если argument действителен, в противном случае — false
 
   **Форма вызова [`xmlIsChar`](../../docs/core_catalog/bindings/document.lm2#L117836):**
 
   ```lm2
-  document\xml\libxml2\xmlIsChar(input_ch)
+  document.xml\libxml2\xmlIsChar(input_ch)
   ```
 
   <details>
@@ -777,14 +777,14 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlIsCombining`](../../docs/core_catalog/bindings/document.lm2#L117842)
+- [`document.xml\xmlIsCombining`](../../docs/core_catalog/bindings/document.lm2#L117842)
 
   **Результат:** true, если argument действителен, в противном случае — false
 
   **Форма вызова [`xmlIsCombining`](../../docs/core_catalog/bindings/document.lm2#L117842):**
 
   ```lm2
-  document\xml\libxml2\xmlIsCombining(input_ch)
+  document.xml\libxml2\xmlIsCombining(input_ch)
   ```
 
   <details>
@@ -804,14 +804,14 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlIsDigit`](../../docs/core_catalog/bindings/document.lm2#L117848)
+- [`document.xml\xmlIsDigit`](../../docs/core_catalog/bindings/document.lm2#L117848)
 
   **Результат:** true, если argument действителен, в противном случае — false
 
   **Форма вызова [`xmlIsDigit`](../../docs/core_catalog/bindings/document.lm2#L117848):**
 
   ```lm2
-  document\xml\libxml2\xmlIsDigit(input_ch)
+  document.xml\libxml2\xmlIsDigit(input_ch)
   ```
 
   <details>
@@ -831,14 +831,14 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlIsExtender`](../../docs/core_catalog/bindings/document.lm2#L117854)
+- [`document.xml\xmlIsExtender`](../../docs/core_catalog/bindings/document.lm2#L117854)
 
   **Результат:** true, если argument действителен, в противном случае — false
 
   **Форма вызова [`xmlIsExtender`](../../docs/core_catalog/bindings/document.lm2#L117854):**
 
   ```lm2
-  document\xml\libxml2\xmlIsExtender(input_ch)
+  document.xml\libxml2\xmlIsExtender(input_ch)
   ```
 
   <details>
@@ -858,7 +858,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlIsID`](../../docs/core_catalog/bindings/document.lm2#L109717)
+- [`document.xml\xmlIsID`](../../docs/core_catalog/bindings/document.lm2#L109717)
 
   Определите, имеет ли атрибут type ID. Если у нас есть DTD(s), то это делается, если была запрошена загрузка DTD. В случае документов HTML, анализируемых с помощью анализатора HTML, обнаружение ID выполняется систематически.
 
@@ -867,7 +867,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlIsID`](../../docs/core_catalog/bindings/document.lm2#L109717):**
 
   ```lm2
-  document\xml\libxml2\xmlIsID(input_doc input_elem input_attr)
+  document.xml\libxml2\xmlIsID(input_doc input_elem input_attr)
   ```
 
   **Реализация C:** [valid.c:2326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-2326)
@@ -880,14 +880,14 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlIsIdeographic`](../../docs/core_catalog/bindings/document.lm2#L117860)
+- [`document.xml\xmlIsIdeographic`](../../docs/core_catalog/bindings/document.lm2#L117860)
 
   **Результат:** true, если argument действителен, в противном случае — false
 
   **Форма вызова [`xmlIsIdeographic`](../../docs/core_catalog/bindings/document.lm2#L117860):**
 
   ```lm2
-  document\xml\libxml2\xmlIsIdeographic(input_ch)
+  document.xml\libxml2\xmlIsIdeographic(input_ch)
   ```
 
   <details>
@@ -907,7 +907,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlIsMixedElement`](../../docs/core_catalog/bindings/document.lm2#L109180)
+- [`document.xml\xmlIsMixedElement`](../../docs/core_catalog/bindings/document.lm2#L109180)
 
   Найдите в DTD, принимает ли элемент смешанный контент или ANY (в основном, если он должен принимать дочерние элементы текста).
 
@@ -916,7 +916,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlIsMixedElement`](../../docs/core_catalog/bindings/document.lm2#L109180):**
 
   ```lm2
-  document\xml\libxml2\xmlIsMixedElement(input_doc input_name)
+  document.xml\libxml2\xmlIsMixedElement(input_doc input_name)
   ```
 
   <details>
@@ -936,14 +936,14 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlIsPubidChar`](../../docs/core_catalog/bindings/document.lm2#L117866)
+- [`document.xml\xmlIsPubidChar`](../../docs/core_catalog/bindings/document.lm2#L117866)
 
   **Результат:** true, если argument действителен, в противном случае — false
 
   **Форма вызова [`xmlIsPubidChar`](../../docs/core_catalog/bindings/document.lm2#L117866):**
 
   ```lm2
-  document\xml\libxml2\xmlIsPubidChar(input_ch)
+  document.xml\libxml2\xmlIsPubidChar(input_ch)
   ```
 
   <details>
@@ -963,7 +963,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlIsRef`](../../docs/core_catalog/bindings/document.lm2#L109701)
+- [`document.xml\xmlIsRef`](../../docs/core_catalog/bindings/document.lm2#L109701)
 
   Определите, имеет ли атрибут type Ref. В случае, если у нас есть DTD(s), тогда это просто, в противном случае мы используем эвристику: имя Ref (прописные или строчные буквы).
 
@@ -972,7 +972,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlIsRef`](../../docs/core_catalog/bindings/document.lm2#L109701):**
 
   ```lm2
-  document\xml\libxml2\xmlIsRef(input_doc input_elem input_attr)
+  document.xml\libxml2\xmlIsRef(input_doc input_elem input_attr)
   ```
 
   <details>
@@ -992,7 +992,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L114589)
+- [`document.xml\xmlNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L114589)
 
   Выделить/освободить context проверки
 
@@ -1001,7 +1001,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L114589):**
 
   ```lm2
-  document\xml\libxml2\xmlNewValidCtxt()
+  document.xml\libxml2\xmlNewValidCtxt()
   ```
 
   <details>
@@ -1021,7 +1021,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderRelaxNGValidate`](../../docs/core_catalog/bindings/document.lm2#L112546)
+- [`document.xml\xmlTextReaderRelaxNGValidate`](../../docs/core_catalog/bindings/document.lm2#L112546)
 
   Используйте схему RelaxNG для проверки документа во время его обработки. Активация возможна только до первого Read(). Если `rng` — NULL, то проверка схемы RelaxNG деактивируется.
 
@@ -1030,7 +1030,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlTextReaderRelaxNGValidate`](../../docs/core_catalog/bindings/document.lm2#L112546):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderRelaxNGValidate(input_reader input_rng)
+  document.xml\libxml2\xmlTextReaderRelaxNGValidate(input_reader input_rng)
   ```
 
   **Реализация C:** [xmlreader.c:4364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-4364)
@@ -1043,7 +1043,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderRelaxNGValidateCtxt`](../../docs/core_catalog/bindings/document.lm2#L112867)
+- [`document.xml\xmlTextReaderRelaxNGValidateCtxt`](../../docs/core_catalog/bindings/document.lm2#L112867)
 
   Используйте context схемы RelaxNG для проверки документа во время его обработки. Активация возможна только до первого Read(). Если `ctxt` — NULL, то проверка схемы RelaxNG деактивируется.
 
@@ -1052,7 +1052,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlTextReaderRelaxNGValidateCtxt`](../../docs/core_catalog/bindings/document.lm2#L112867):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderRelaxNGValidateCtxt(input_reader input_ctxt input_options)
+  document.xml\libxml2\xmlTextReaderRelaxNGValidateCtxt(input_reader input_ctxt input_options)
   ```
 
   **Реализация C:** [xmlreader.c:4346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-4346)
@@ -1065,7 +1065,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderSchemaValidate`](../../docs/core_catalog/bindings/document.lm2#L112560)
+- [`document.xml\xmlTextReaderSchemaValidate`](../../docs/core_catalog/bindings/document.lm2#L112560)
 
   Используйте W3C XSD schema для проверки документа во время его обработки. Активация возможна только до первого Read(). Если `xsd` — NULL, то проверка схемы XML деактивируется.
 
@@ -1074,7 +1074,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlTextReaderSchemaValidate`](../../docs/core_catalog/bindings/document.lm2#L112560):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderSchemaValidate(input_reader input_xsd)
+  document.xml\libxml2\xmlTextReaderSchemaValidate(input_reader input_xsd)
   ```
 
   **Реализация C:** [xmlreader.c:4327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-4327)
@@ -1087,7 +1087,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderSchemaValidateCtxt`](../../docs/core_catalog/bindings/document.lm2#L112900)
+- [`document.xml\xmlTextReaderSchemaValidateCtxt`](../../docs/core_catalog/bindings/document.lm2#L112900)
 
   Используйте context W3C XSD schema для проверки документа во время его обработки. Активация возможна только до первого Read(). Если `ctxt` — NULL, то проверка схемы XML деактивируется.
 
@@ -1096,7 +1096,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlTextReaderSchemaValidateCtxt`](../../docs/core_catalog/bindings/document.lm2#L112900):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderSchemaValidateCtxt(input_reader input_ctxt input_options)
+  document.xml\libxml2\xmlTextReaderSchemaValidateCtxt(input_reader input_ctxt input_options)
   ```
 
   **Реализация C:** [xmlreader.c:4309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-4309)
@@ -1109,7 +1109,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlValidCtxtNormalizeAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L113874)
+- [`document.xml\xmlValidCtxtNormalizeAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L113874)
 
   Выполняет связанный с проверкой дополнительный шаг нормализации значений атрибутов:
 
@@ -1118,7 +1118,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlValidCtxtNormalizeAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L113874):**
 
   ```lm2
-  document\xml\libxml2\xmlValidCtxtNormalizeAttributeValue(input_ctxt input_doc input_elem input_name input_value)
+  document.xml\libxml2\xmlValidCtxtNormalizeAttributeValue(input_ctxt input_doc input_elem input_name input_value)
   ```
 
   <details>
@@ -1142,7 +1142,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlValidateAttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L113740)
+- [`document.xml\xmlValidateAttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L113740)
 
   Попробуйте проверить определение одного атрибута. Выполняет следующие проверки, как описано в рекомендации XML-1.0 :
 
@@ -1151,7 +1151,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlValidateAttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L113740):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateAttributeDecl(input_ctxt input_doc input_attr)
+  document.xml\libxml2\xmlValidateAttributeDecl(input_ctxt input_doc input_attr)
   ```
 
   <details>
@@ -1177,7 +1177,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlValidateAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L114094)
+- [`document.xml\xmlValidateAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L114094)
 
   Убедитесь, что данное значение атрибута соответствует правильному производству.
 
@@ -1186,7 +1186,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlValidateAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L114094):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateAttributeValue(input_type input_value)
+  document.xml\libxml2\xmlValidateAttributeValue(input_type input_value)
   ```
 
   <details>
@@ -1216,7 +1216,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlValidateDocument`](../../docs/core_catalog/bindings/document.lm2#L113672)
+- [`document.xml\xmlValidateDocument`](../../docs/core_catalog/bindings/document.lm2#L113672)
 
   Попробуйте проверить instance документа.
 
@@ -1225,7 +1225,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlValidateDocument`](../../docs/core_catalog/bindings/document.lm2#L113672):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateDocument(input_ctxt input_doc)
+  document.xml\libxml2\xmlValidateDocument(input_ctxt input_doc)
   ```
 
   <details>
@@ -1248,7 +1248,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlValidateDocumentFinal`](../../docs/core_catalog/bindings/document.lm2#L113643)
+- [`document.xml\xmlValidateDocumentFinal`](../../docs/core_catalog/bindings/document.lm2#L113643)
 
   Выполняет последний этап проверки документа после завершения всех этапов дополнительной проверки.
 
@@ -1257,7 +1257,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlValidateDocumentFinal`](../../docs/core_catalog/bindings/document.lm2#L113643):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateDocumentFinal(input_ctxt input_doc)
+  document.xml\libxml2\xmlValidateDocumentFinal(input_ctxt input_doc)
   ```
 
   <details>
@@ -1281,7 +1281,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlValidateDtd`](../../docs/core_catalog/bindings/document.lm2#L113756)
+- [`document.xml\xmlValidateDtd`](../../docs/core_catalog/bindings/document.lm2#L113756)
 
   Попробуйте проверить документ на instance DTD.
 
@@ -1290,7 +1290,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlValidateDtd`](../../docs/core_catalog/bindings/document.lm2#L113756):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateDtd(input_ctxt input_doc input_dtd)
+  document.xml\libxml2\xmlValidateDtd(input_ctxt input_doc input_dtd)
   ```
 
   <details>
@@ -1310,7 +1310,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlValidateDtdFinal`](../../docs/core_catalog/bindings/document.lm2#L113651)
+- [`document.xml\xmlValidateDtdFinal`](../../docs/core_catalog/bindings/document.lm2#L113651)
 
   Выполняет заключительные этапы проверки содержимого DTD после анализа всех подмножеств.
 
@@ -1319,7 +1319,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlValidateDtdFinal`](../../docs/core_catalog/bindings/document.lm2#L113651):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateDtdFinal(input_ctxt input_doc)
+  document.xml\libxml2\xmlValidateDtdFinal(input_ctxt input_doc)
   ```
 
   <details>
@@ -1344,7 +1344,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlValidateElement`](../../docs/core_catalog/bindings/document.lm2#L113805)
+- [`document.xml\xmlValidateElement`](../../docs/core_catalog/bindings/document.lm2#L113805)
 
   Попробуйте проверить поддерево под элементом.
 
@@ -1353,7 +1353,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlValidateElement`](../../docs/core_catalog/bindings/document.lm2#L113805):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateElement(input_ctxt input_doc input_elem)
+  document.xml\libxml2\xmlValidateElement(input_ctxt input_doc input_elem)
   ```
 
   **Реализация C:** [valid.c:5809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-5809)
@@ -1366,7 +1366,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlValidateElementDecl`](../../docs/core_catalog/bindings/document.lm2#L113773)
+- [`document.xml\xmlValidateElementDecl`](../../docs/core_catalog/bindings/document.lm2#L113773)
 
   Попробуйте проверить определение одного элемента. Выполняет следующие проверки, как описано в рекомендации XML-1.0 :
 
@@ -1375,7 +1375,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlValidateElementDecl`](../../docs/core_catalog/bindings/document.lm2#L113773):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateElementDecl(input_ctxt input_doc input_elem)
+  document.xml\libxml2\xmlValidateElementDecl(input_ctxt input_doc input_elem)
   ```
 
   <details>
@@ -1399,7 +1399,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlValidateNCName`](../../docs/core_catalog/bindings/document.lm2#L107503)
+- [`document.xml\xmlValidateNCName`](../../docs/core_catalog/bindings/document.lm2#L107503)
 
   Некоторые вспомогательные function
 
@@ -1408,7 +1408,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlValidateNCName`](../../docs/core_catalog/bindings/document.lm2#L107503):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateNCName(input_value input_space)
+  document.xml\libxml2\xmlValidateNCName(input_value input_space)
   ```
 
   <details>
@@ -1428,7 +1428,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlValidateNMToken`](../../docs/core_catalog/bindings/document.lm2#L107511)
+- [`document.xml\xmlValidateNMToken`](../../docs/core_catalog/bindings/document.lm2#L107511)
 
   Убедитесь, что значение соответствует лексическому пространству NMToken.
 
@@ -1437,7 +1437,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlValidateNMToken`](../../docs/core_catalog/bindings/document.lm2#L107511):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateNMToken(input_value input_space)
+  document.xml\libxml2\xmlValidateNMToken(input_value input_space)
   ```
 
   **Реализация C:** [tree.c:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-468)
@@ -1450,7 +1450,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlValidateName`](../../docs/core_catalog/bindings/document.lm2#L107519)
+- [`document.xml\xmlValidateName`](../../docs/core_catalog/bindings/document.lm2#L107519)
 
   Убедитесь, что значение соответствует лексическому пространству имени.
 
@@ -1459,7 +1459,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlValidateName`](../../docs/core_catalog/bindings/document.lm2#L107519):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateName(input_value input_space)
+  document.xml\libxml2\xmlValidateName(input_value input_space)
   ```
 
   **Реализация C:** [tree.c:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-433)
@@ -1472,7 +1472,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlValidateNameValue`](../../docs/core_catalog/bindings/document.lm2#L115387)
+- [`document.xml\xmlValidateNameValue`](../../docs/core_catalog/bindings/document.lm2#L115387)
 
   Убедитесь, что данное значение соответствует значению Name.
 
@@ -1481,7 +1481,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlValidateNameValue`](../../docs/core_catalog/bindings/document.lm2#L115387):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateNameValue(input_value)
+  document.xml\libxml2\xmlValidateNameValue(input_value)
   ```
 
   <a id="worked-capi_03844ef054e50807"></a>
@@ -1491,7 +1491,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   ```lm2
   int:
-      observed := document\xml\libxml2\xmlValidateNameValue(givenValue)
+      observed := document.xml\libxml2\xmlValidateNameValue(givenValue)
       matches := observed = expected
   ```
 
@@ -1507,7 +1507,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlValidateNamesValue`](../../docs/core_catalog/bindings/document.lm2#L115394)
+- [`document.xml\xmlValidateNamesValue`](../../docs/core_catalog/bindings/document.lm2#L115394)
 
   Убедитесь, что данное значение соответствует продукции Names.
 
@@ -1516,7 +1516,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlValidateNamesValue`](../../docs/core_catalog/bindings/document.lm2#L115394):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateNamesValue(input_value)
+  document.xml\libxml2\xmlValidateNamesValue(input_value)
   ```
 
   **Реализация C:** [valid.c:3157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-3157)
@@ -1529,7 +1529,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlValidateNmtokenValue`](../../docs/core_catalog/bindings/document.lm2#L115401)
+- [`document.xml\xmlValidateNmtokenValue`](../../docs/core_catalog/bindings/document.lm2#L115401)
 
   Убедитесь, что данное значение соответствует производству Nmtoken.
 
@@ -1538,7 +1538,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlValidateNmtokenValue`](../../docs/core_catalog/bindings/document.lm2#L115401):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateNmtokenValue(input_value)
+  document.xml\libxml2\xmlValidateNmtokenValue(input_value)
   ```
 
   <details>
@@ -1558,7 +1558,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlValidateNmtokensValue`](../../docs/core_catalog/bindings/document.lm2#L115408)
+- [`document.xml\xmlValidateNmtokensValue`](../../docs/core_catalog/bindings/document.lm2#L115408)
 
   Убедитесь, что данное значение соответствует производству Nmtokens.
 
@@ -1567,7 +1567,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlValidateNmtokensValue`](../../docs/core_catalog/bindings/document.lm2#L115408):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateNmtokensValue(input_value)
+  document.xml\libxml2\xmlValidateNmtokensValue(input_value)
   ```
 
   <details>
@@ -1587,12 +1587,12 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlValidateNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L113909)
+- [`document.xml\xmlValidateNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L113909)
 
   **Форма вызова [`xmlValidateNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L113909):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateNotationDecl(input_ctxt input_doc input_nota)
+  document.xml\libxml2\xmlValidateNotationDecl(input_ctxt input_doc input_nota)
   ```
 
   **Реализация C:** [valid.c:3265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-3265)
@@ -1605,7 +1605,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlValidateNotationUse`](../../docs/core_catalog/bindings/document.lm2#L113688)
+- [`document.xml\xmlValidateNotationUse`](../../docs/core_catalog/bindings/document.lm2#L113688)
 
   Убедитесь, что данное имя соответствует объявлению нотации. [ VC: Обозначение объявлено ]
 
@@ -1614,7 +1614,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlValidateNotationUse`](../../docs/core_catalog/bindings/document.lm2#L113688):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateNotationUse(input_ctxt input_doc input_notationName)
+  document.xml\libxml2\xmlValidateNotationUse(input_ctxt input_doc input_notationName)
   ```
 
   <details>
@@ -1634,7 +1634,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlValidateOneAttribute`](../../docs/core_catalog/bindings/document.lm2#L113895)
+- [`document.xml\xmlValidateOneAttribute`](../../docs/core_catalog/bindings/document.lm2#L113895)
 
   Попробуйте проверить один атрибут элемента. Выполняет следующие проверки, как описано в рекомендации XML-1.0 :
 
@@ -1643,7 +1643,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlValidateOneAttribute`](../../docs/core_catalog/bindings/document.lm2#L113895):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateOneAttribute(input_ctxt input_doc input_elem input_attr input_value)
+  document.xml\libxml2\xmlValidateOneAttribute(input_ctxt input_doc input_elem input_attr input_value)
   ```
 
   <details>
@@ -1674,7 +1674,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlValidateOneElement`](../../docs/core_catalog/bindings/document.lm2#L113790)
+- [`document.xml\xmlValidateOneElement`](../../docs/core_catalog/bindings/document.lm2#L113790)
 
   Попробуйте проверить один элемент и его атрибуты. Выполняет следующие проверки, как описано в рекомендации XML-1.0 :
 
@@ -1683,7 +1683,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlValidateOneElement`](../../docs/core_catalog/bindings/document.lm2#L113790):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateOneElement(input_ctxt input_doc input_elem)
+  document.xml\libxml2\xmlValidateOneElement(input_ctxt input_doc input_elem)
   ```
 
   <details>
@@ -1710,7 +1710,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlValidateOneNamespace`](../../docs/core_catalog/bindings/document.lm2#L113854)
+- [`document.xml\xmlValidateOneNamespace`](../../docs/core_catalog/bindings/document.lm2#L113854)
 
   Попробуйте проверить одно объявление namespace для элемента. Выполняет следующие проверки, как описано в рекомендации XML-1.0 :
 
@@ -1719,7 +1719,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlValidateOneNamespace`](../../docs/core_catalog/bindings/document.lm2#L113854):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateOneNamespace(input_ctxt input_doc input_elem input_prefix input_ns input_value)
+  document.xml\libxml2\xmlValidateOneNamespace(input_ctxt input_doc input_elem input_prefix input_ns input_value)
   ```
 
   <details>
@@ -1750,12 +1750,12 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlValidatePopElement`](../../docs/core_catalog/bindings/document.lm2#L113821)
+- [`document.xml\xmlValidatePopElement`](../../docs/core_catalog/bindings/document.lm2#L113821)
 
   **Форма вызова [`xmlValidatePopElement`](../../docs/core_catalog/bindings/document.lm2#L113821):**
 
   ```lm2
-  document\xml\libxml2\xmlValidatePopElement(input_ctxt input_doc input_elem input_qname)
+  document.xml\libxml2\xmlValidatePopElement(input_ctxt input_doc input_elem input_qname)
   ```
 
   **Реализация C:** [valid.c:5390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-5390)
@@ -1768,7 +1768,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlValidatePushCData`](../../docs/core_catalog/bindings/document.lm2#L113629)
+- [`document.xml\xmlValidatePushCData`](../../docs/core_catalog/bindings/document.lm2#L113629)
 
   Проверьте CData, проанализированную на предмет проверки, в текущем stack.
 
@@ -1777,7 +1777,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlValidatePushCData`](../../docs/core_catalog/bindings/document.lm2#L113629):**
 
   ```lm2
-  document\xml\libxml2\xmlValidatePushCData(input_ctxt input_data input_len)
+  document.xml\libxml2\xmlValidatePushCData(input_ctxt input_data input_len)
   ```
 
   <details>
@@ -1797,7 +1797,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlValidatePushElement`](../../docs/core_catalog/bindings/document.lm2#L113831)
+- [`document.xml\xmlValidatePushElement`](../../docs/core_catalog/bindings/document.lm2#L113831)
 
   Поместите начало нового элемента в stack проверки.
 
@@ -1806,7 +1806,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlValidatePushElement`](../../docs/core_catalog/bindings/document.lm2#L113831):**
 
   ```lm2
-  document\xml\libxml2\xmlValidatePushElement(input_ctxt input_doc input_elem input_qname)
+  document.xml\libxml2\xmlValidatePushElement(input_ctxt input_doc input_elem input_qname)
   ```
 
   <details>
@@ -1826,7 +1826,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlValidateQName`](../../docs/core_catalog/bindings/document.lm2#L107527)
+- [`document.xml\xmlValidateQName`](../../docs/core_catalog/bindings/document.lm2#L107527)
 
   Убедитесь, что значение соответствует лексическому пространству QName.
 
@@ -1835,7 +1835,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlValidateQName`](../../docs/core_catalog/bindings/document.lm2#L107527):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateQName(input_value input_space)
+  document.xml\libxml2\xmlValidateQName(input_value input_space)
   ```
 
   **Реализация C:** [tree.c:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-390)
@@ -1848,7 +1848,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlValidateRoot`](../../docs/core_catalog/bindings/document.lm2#L113659)
+- [`document.xml\xmlValidateRoot`](../../docs/core_catalog/bindings/document.lm2#L113659)
 
   Попробуйте проверить корневой элемент. Выполняет следующую проверку, как описано в рекомендации XML-1.0 :
 
@@ -1857,7 +1857,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlValidateRoot`](../../docs/core_catalog/bindings/document.lm2#L113659):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateRoot(input_ctxt input_doc)
+  document.xml\libxml2\xmlValidateRoot(input_ctxt input_doc)
   ```
 
   <details>
@@ -1888,7 +1888,7 @@ DTD задаёт объявления элементов, атрибутов и 
 | `doc`, `ctxt`, `elem`, `cur`, `ctx`, `reader` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `name`, `table`, `dtd`, `publicId`, `systemId`, `content`, `attr`, `elem` | Имя и содержимое объявления DTD: элемент, атрибут, сущность или notation. Type/defaultValue задают тип и значение по умолчанию; public/system ID выбирают внешний ресурс. |
 
-- [`document\xml\xmlAddAttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L113935)
+- [`document.xml\xmlAddAttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L113935)
 
   Атрибут
 
@@ -1897,7 +1897,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlAddAttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L113935):**
 
   ```lm2
-  document\xml\libxml2\xmlAddAttributeDecl(input_ctxt input_dtd input_elem input_name input_ns input_type input_def input_defaultValue input_tree)
+  document.xml\libxml2\xmlAddAttributeDecl(input_ctxt input_dtd input_elem input_name input_ns input_type input_def input_defaultValue input_tree)
   ```
 
   <details>
@@ -1917,7 +1917,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlAddDtdEntity`](../../docs/core_catalog/bindings/document.lm2#L109271)
+- [`document.xml\xmlAddDtdEntity`](../../docs/core_catalog/bindings/document.lm2#L109271)
 
   Добавьте новую сущность во внешнее подмножество документа.
 
@@ -1926,7 +1926,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlAddDtdEntity`](../../docs/core_catalog/bindings/document.lm2#L109271):**
 
   ```lm2
-  document\xml\libxml2\xmlAddDtdEntity(input_doc input_name input_type input_publicId input_systemId input_content)
+  document.xml\libxml2\xmlAddDtdEntity(input_doc input_name input_type input_publicId input_systemId input_content)
   ```
 
   <details>
@@ -1946,7 +1946,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlAddElementDecl`](../../docs/core_catalog/bindings/document.lm2#L113973)
+- [`document.xml\xmlAddElementDecl`](../../docs/core_catalog/bindings/document.lm2#L113973)
 
   Элемент
 
@@ -1955,7 +1955,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlAddElementDecl`](../../docs/core_catalog/bindings/document.lm2#L113973):**
 
   ```lm2
-  document\xml\libxml2\xmlAddElementDecl(input_ctxt input_dtd input_name input_type input_content)
+  document.xml\libxml2\xmlAddElementDecl(input_ctxt input_dtd input_name input_type input_content)
   ```
 
   <details>
@@ -1975,7 +1975,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlAddID`](../../docs/core_catalog/bindings/document.lm2#L113723)
+- [`document.xml\xmlAddID`](../../docs/core_catalog/bindings/document.lm2#L113723)
 
   Добавьте атрибут в таблицу ID документа.
 
@@ -1984,7 +1984,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlAddID`](../../docs/core_catalog/bindings/document.lm2#L113723):**
 
   ```lm2
-  document\xml\libxml2\xmlAddID(input_ctxt input_doc input_value input_attr)
+  document.xml\libxml2\xmlAddID(input_ctxt input_doc input_value input_attr)
   ```
 
   **Реализация C:** [valid.c:2273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-2273)
@@ -1997,7 +1997,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlAddIDSafe`](../../docs/core_catalog/bindings/document.lm2#L108090)
+- [`document.xml\xmlAddIDSafe`](../../docs/core_catalog/bindings/document.lm2#L108090)
 
   IDs
 
@@ -2006,7 +2006,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlAddIDSafe`](../../docs/core_catalog/bindings/document.lm2#L108090):**
 
   ```lm2
-  document\xml\libxml2\xmlAddIDSafe(input_attr input_value)
+  document.xml\libxml2\xmlAddIDSafe(input_attr input_value)
   ```
 
   <details>
@@ -2028,7 +2028,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlAddNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L113953)
+- [`document.xml\xmlAddNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L113953)
 
   Обозначения
 
@@ -2037,7 +2037,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlAddNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L113953):**
 
   ```lm2
-  document\xml\libxml2\xmlAddNotationDecl(input_ctxt input_dtd input_name input_publicId input_systemId)
+  document.xml\libxml2\xmlAddNotationDecl(input_ctxt input_dtd input_name input_publicId input_systemId)
   ```
 
   <details>
@@ -2057,7 +2057,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlAddRef`](../../docs/core_catalog/bindings/document.lm2#L113706)
+- [`document.xml\xmlAddRef`](../../docs/core_catalog/bindings/document.lm2#L113706)
 
   IDREF-ы
 
@@ -2066,7 +2066,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlAddRef`](../../docs/core_catalog/bindings/document.lm2#L113706):**
 
   ```lm2
-  document\xml\libxml2\xmlAddRef(input_ctxt input_doc input_value input_attr)
+  document.xml\libxml2\xmlAddRef(input_ctxt input_doc input_value input_attr)
   ```
 
   <details>
@@ -2088,7 +2088,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCharInRange`](../../docs/core_catalog/bindings/document.lm2#L114080)
+- [`document.xml\xmlCharInRange`](../../docs/core_catalog/bindings/document.lm2#L114080)
 
   Процедура проверки диапазона
 
@@ -2097,7 +2097,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlCharInRange`](../../docs/core_catalog/bindings/document.lm2#L114080):**
 
   ```lm2
-  document\xml\libxml2\xmlCharInRange(input_val input_group)
+  document.xml\libxml2\xmlCharInRange(input_val input_group)
   ```
 
   <details>
@@ -2117,7 +2117,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCopyAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L115612)
+- [`document.xml\xmlCopyAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L115612)
 
   Создайте копию таблицы атрибутов.
 
@@ -2126,7 +2126,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlCopyAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L115612):**
 
   ```lm2
-  document\xml\libxml2\xmlCopyAttributeTable(input_table)
+  document.xml\libxml2\xmlCopyAttributeTable(input_table)
   ```
 
   <details>
@@ -2146,7 +2146,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCopyDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L109476)
+- [`document.xml\xmlCopyDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L109476)
 
   Создайте копию описания содержимого элемента.
 
@@ -2155,7 +2155,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlCopyDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L109476):**
 
   ```lm2
-  document\xml\libxml2\xmlCopyDocElementContent(input_doc input_content)
+  document.xml\libxml2\xmlCopyDocElementContent(input_doc input_content)
   ```
 
   <details>
@@ -2175,7 +2175,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCopyDtd`](../../docs/core_catalog/bindings/document.lm2#L115911)
+- [`document.xml\xmlCopyDtd`](../../docs/core_catalog/bindings/document.lm2#L115911)
 
   Скопируйте DTD.
 
@@ -2184,7 +2184,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlCopyDtd`](../../docs/core_catalog/bindings/document.lm2#L115911):**
 
   ```lm2
-  document\xml\libxml2\xmlCopyDtd(input_dtd)
+  document.xml\libxml2\xmlCopyDtd(input_dtd)
   ```
 
   **Реализация C:** [tree.c:4211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-4211)
@@ -2197,7 +2197,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCopyElementContent`](../../docs/core_catalog/bindings/document.lm2#L115923)
+- [`document.xml\xmlCopyElementContent`](../../docs/core_catalog/bindings/document.lm2#L115923)
 
   Создайте копию описания содержимого элемента. Устарело, вместо этого используйте #xmlCopyDocElementContent.
 
@@ -2206,7 +2206,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlCopyElementContent`](../../docs/core_catalog/bindings/document.lm2#L115923):**
 
   ```lm2
-  document\xml\libxml2\xmlCopyElementContent(input_content)
+  document.xml\libxml2\xmlCopyElementContent(input_content)
   ```
 
   <details>
@@ -2226,7 +2226,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCopyElementTable`](../../docs/core_catalog/bindings/document.lm2#L115956)
+- [`document.xml\xmlCopyElementTable`](../../docs/core_catalog/bindings/document.lm2#L115956)
 
   Создайте копию таблицы элементов.
 
@@ -2235,7 +2235,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlCopyElementTable`](../../docs/core_catalog/bindings/document.lm2#L115956):**
 
   ```lm2
-  document\xml\libxml2\xmlCopyElementTable(input_table)
+  document.xml\libxml2\xmlCopyElementTable(input_table)
   ```
 
   <details>
@@ -2255,7 +2255,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCopyEnumeration`](../../docs/core_catalog/bindings/document.lm2#L116000)
+- [`document.xml\xmlCopyEnumeration`](../../docs/core_catalog/bindings/document.lm2#L116000)
 
   Скопируйте узел атрибута перечисления (рекурсивно).
 
@@ -2264,7 +2264,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlCopyEnumeration`](../../docs/core_catalog/bindings/document.lm2#L116000):**
 
   ```lm2
-  document\xml\libxml2\xmlCopyEnumeration(input_cur)
+  document.xml\libxml2\xmlCopyEnumeration(input_cur)
   ```
 
   <a id="worked-capi_924af4708d558290"></a>
@@ -2273,7 +2273,7 @@ DTD задаёт объявления элементов, атрибутов и 
   Сохраним адрес, возвращённый `xmlCopyEnumeration`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@document\xml\libxml2\XML_DEPRECATED_xmlEnumeration document\xml\libxml2\xmlCopyEnumeration(cur)
+  address :@document.xml\libxml2\XML_DEPRECATED_xmlEnumeration document.xml\libxml2\xmlCopyEnumeration(cur)
   hasAddress :int (address != 0)
   ```
 
@@ -2296,7 +2296,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCopyNotationTable`](../../docs/core_catalog/bindings/document.lm2#L116390)
+- [`document.xml\xmlCopyNotationTable`](../../docs/core_catalog/bindings/document.lm2#L116390)
 
   Создайте копию таблицы обозначений.
 
@@ -2305,7 +2305,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlCopyNotationTable`](../../docs/core_catalog/bindings/document.lm2#L116390):**
 
   ```lm2
-  document\xml\libxml2\xmlCopyNotationTable(input_table)
+  document.xml\libxml2\xmlCopyNotationTable(input_table)
   ```
 
   <details>
@@ -2325,7 +2325,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCreateEnumeration`](../../docs/core_catalog/bindings/document.lm2#L115084)
+- [`document.xml\xmlCreateEnumeration`](../../docs/core_catalog/bindings/document.lm2#L115084)
 
   Перечисление
 
@@ -2334,7 +2334,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlCreateEnumeration`](../../docs/core_catalog/bindings/document.lm2#L115084):**
 
   ```lm2
-  document\xml\libxml2\xmlCreateEnumeration(input_name)
+  document.xml\libxml2\xmlCreateEnumeration(input_name)
   ```
 
   <details>
@@ -2356,14 +2356,14 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCtxtGetDeclaredEncoding`](../../docs/core_catalog/bindings/document.lm2#L116855)
+- [`document.xml\xmlCtxtGetDeclaredEncoding`](../../docs/core_catalog/bindings/document.lm2#L116855)
 
   **Результат:** кодировка из объявления кодировки. Это может отличаться от фактической кодировки.
 
   **Форма вызова [`xmlCtxtGetDeclaredEncoding`](../../docs/core_catalog/bindings/document.lm2#L116855):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtGetDeclaredEncoding(input_ctxt)
+  document.xml\libxml2\xmlCtxtGetDeclaredEncoding(input_ctxt)
   ```
 
   <details>
@@ -2383,7 +2383,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCtxtParseDtd`](../../docs/core_catalog/bindings/document.lm2#L111778)
+- [`document.xml\xmlCtxtParseDtd`](../../docs/core_catalog/bindings/document.lm2#L111778)
 
   Разберите DTD.
 
@@ -2393,7 +2393,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlCtxtParseDtd`](../../docs/core_catalog/bindings/document.lm2#L111778):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtParseDtd(input_ctxt input_input input_publicId input_systemId)
+  document.xml\libxml2\xmlCtxtParseDtd(input_ctxt input_input input_publicId input_systemId)
   ```
 
   <details>
@@ -2415,14 +2415,14 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlDebugDumpDTD`](../../docs/core_catalog/bindings/document.lm2#L106800)
+- [`document.xml\xmlDebugDumpDTD`](../../docs/core_catalog/bindings/document.lm2#L106800)
 
   Выводит отладочную информацию для DTD.
 
   **Форма вызова [`xmlDebugDumpDTD`](../../docs/core_catalog/bindings/document.lm2#L106800):**
 
   ```lm2
-  document\xml\libxml2\xmlDebugDumpDTD(input_output input_dtd)
+  document.xml\libxml2\xmlDebugDumpDTD(input_output input_dtd)
   ```
 
   **Реализация C:** [debugXML.c:1481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FdebugXML.c&lang=ru#line-1481)
@@ -2435,14 +2435,14 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlDumpAttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L108502)
+- [`document.xml\xmlDumpAttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L108502)
 
   Это приведет к сбросу содержимого объявления атрибута как определения XML DTD .
 
   **Форма вызова [`xmlDumpAttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L108502):**
 
   ```lm2
-  document\xml\libxml2\xmlDumpAttributeDecl(input_buf input_attr)
+  document.xml\libxml2\xmlDumpAttributeDecl(input_buf input_attr)
   ```
 
   <details>
@@ -2462,14 +2462,14 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlDumpAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L108515)
+- [`document.xml\xmlDumpAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L108515)
 
   При этом содержимое таблицы атрибутов будет выгружено как определение XML DTD .
 
   **Форма вызова [`xmlDumpAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L108515):**
 
   ```lm2
-  document\xml\libxml2\xmlDumpAttributeTable(input_buf input_table)
+  document.xml\libxml2\xmlDumpAttributeTable(input_buf input_table)
   ```
 
   <details>
@@ -2489,14 +2489,14 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlDumpElementDecl`](../../docs/core_catalog/bindings/document.lm2#L108576)
+- [`document.xml\xmlDumpElementDecl`](../../docs/core_catalog/bindings/document.lm2#L108576)
 
   Это приведет к сбросу содержимого объявления элемента как определения XML DTD .
 
   **Форма вызова [`xmlDumpElementDecl`](../../docs/core_catalog/bindings/document.lm2#L108576):**
 
   ```lm2
-  document\xml\libxml2\xmlDumpElementDecl(input_buf input_elem)
+  document.xml\libxml2\xmlDumpElementDecl(input_buf input_elem)
   ```
 
   <details>
@@ -2516,14 +2516,14 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlDumpElementTable`](../../docs/core_catalog/bindings/document.lm2#L108589)
+- [`document.xml\xmlDumpElementTable`](../../docs/core_catalog/bindings/document.lm2#L108589)
 
   При этом содержимое таблицы элементов будет выгружено как определение XML DTD .
 
   **Форма вызова [`xmlDumpElementTable`](../../docs/core_catalog/bindings/document.lm2#L108589):**
 
   ```lm2
-  document\xml\libxml2\xmlDumpElementTable(input_buf input_table)
+  document.xml\libxml2\xmlDumpElementTable(input_buf input_table)
   ```
 
   <details>
@@ -2543,14 +2543,14 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlDumpNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L108628)
+- [`document.xml\xmlDumpNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L108628)
 
   Это приведет к сбросу содержимого объявления нотации как определения XML DTD .
 
   **Форма вызова [`xmlDumpNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L108628):**
 
   ```lm2
-  document\xml\libxml2\xmlDumpNotationDecl(input_buf input_nota)
+  document.xml\libxml2\xmlDumpNotationDecl(input_buf input_nota)
   ```
 
   <details>
@@ -2570,14 +2570,14 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlDumpNotationTable`](../../docs/core_catalog/bindings/document.lm2#L108640)
+- [`document.xml\xmlDumpNotationTable`](../../docs/core_catalog/bindings/document.lm2#L108640)
 
   XML_DEPRECATED, все еще используется в lxml.
 
   **Форма вызова [`xmlDumpNotationTable`](../../docs/core_catalog/bindings/document.lm2#L108640):**
 
   ```lm2
-  document\xml\libxml2\xmlDumpNotationTable(input_buf input_table)
+  document.xml\libxml2\xmlDumpNotationTable(input_buf input_table)
   ```
 
   <details>
@@ -2600,14 +2600,14 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlFreeAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L115601)
+- [`document.xml\xmlFreeAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L115601)
 
   Освободите memory, используемую hash table объектов.
 
   **Форма вызова [`xmlFreeAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L115601):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeAttributeTable(input_table)
+  document.xml\libxml2\xmlFreeAttributeTable(input_table)
   ```
 
   <details>
@@ -2627,14 +2627,14 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlFreeDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L109488)
+- [`document.xml\xmlFreeDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L109488)
 
   Освободите structure содержимого элемента. Все поддерево удаляется.
 
   **Форма вызова [`xmlFreeDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L109488):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeDocElementContent(input_doc input_cur)
+  document.xml\libxml2\xmlFreeDocElementContent(input_doc input_cur)
   ```
 
   <details>
@@ -2654,14 +2654,14 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlFreeDtd`](../../docs/core_catalog/bindings/document.lm2#L115900)
+- [`document.xml\xmlFreeDtd`](../../docs/core_catalog/bindings/document.lm2#L115900)
 
   Освободите structure DTD.
 
   **Форма вызова [`xmlFreeDtd`](../../docs/core_catalog/bindings/document.lm2#L115900):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeDtd(input_cur)
+  document.xml\libxml2\xmlFreeDtd(input_cur)
   ```
 
   **Реализация C:** [tree.c:820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-820)
@@ -2674,14 +2674,14 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlFreeElementContent`](../../docs/core_catalog/bindings/document.lm2#L115934)
+- [`document.xml\xmlFreeElementContent`](../../docs/core_catalog/bindings/document.lm2#L115934)
 
   Освободите structure содержимого элемента. Все поддерево удаляется. Устарело, вместо этого используйте #xmlFreeDocElementContent.
 
   **Форма вызова [`xmlFreeElementContent`](../../docs/core_catalog/bindings/document.lm2#L115934):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeElementContent(input_cur)
+  document.xml\libxml2\xmlFreeElementContent(input_cur)
   ```
 
   <details>
@@ -2701,14 +2701,14 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlFreeElementTable`](../../docs/core_catalog/bindings/document.lm2#L115945)
+- [`document.xml\xmlFreeElementTable`](../../docs/core_catalog/bindings/document.lm2#L115945)
 
   Освободите memory, используемую hash table элементов.
 
   **Форма вызова [`xmlFreeElementTable`](../../docs/core_catalog/bindings/document.lm2#L115945):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeElementTable(input_table)
+  document.xml\libxml2\xmlFreeElementTable(input_table)
   ```
 
   <details>
@@ -2728,14 +2728,14 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlFreeEnumeration`](../../docs/core_catalog/bindings/document.lm2#L116009)
+- [`document.xml\xmlFreeEnumeration`](../../docs/core_catalog/bindings/document.lm2#L116009)
 
   XML_DEPRECATED, необходим для кастомного attributeDecl SAX handler
 
   **Форма вызова [`xmlFreeEnumeration`](../../docs/core_catalog/bindings/document.lm2#L116009):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeEnumeration(input_cur)
+  document.xml\libxml2\xmlFreeEnumeration(input_cur)
   ```
 
   <details>
@@ -2755,14 +2755,14 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlFreeIDTable`](../../docs/core_catalog/bindings/document.lm2#L116041)
+- [`document.xml\xmlFreeIDTable`](../../docs/core_catalog/bindings/document.lm2#L116041)
 
   Освободите memory, используемую hash table ID.
 
   **Форма вызова [`xmlFreeIDTable`](../../docs/core_catalog/bindings/document.lm2#L116041):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeIDTable(input_table)
+  document.xml\libxml2\xmlFreeIDTable(input_table)
   ```
 
   **Реализация C:** [valid.c:2309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-2309)
@@ -2775,14 +2775,14 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlFreeNotationTable`](../../docs/core_catalog/bindings/document.lm2#L116379)
+- [`document.xml\xmlFreeNotationTable`](../../docs/core_catalog/bindings/document.lm2#L116379)
 
   Освободите memory, используемую hash table объектов.
 
   **Форма вызова [`xmlFreeNotationTable`](../../docs/core_catalog/bindings/document.lm2#L116379):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeNotationTable(input_table)
+  document.xml\libxml2\xmlFreeNotationTable(input_table)
   ```
 
   <details>
@@ -2802,14 +2802,14 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlFreeRefTable`](../../docs/core_catalog/bindings/document.lm2#L117115)
+- [`document.xml\xmlFreeRefTable`](../../docs/core_catalog/bindings/document.lm2#L117115)
 
   Освободите memory, используемую hash table Ref.
 
   **Форма вызова [`xmlFreeRefTable`](../../docs/core_catalog/bindings/document.lm2#L117115):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeRefTable(input_table)
+  document.xml\libxml2\xmlFreeRefTable(input_table)
   ```
 
   <details>
@@ -2829,7 +2829,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlGetDtdAttrDesc`](../../docs/core_catalog/bindings/document.lm2#L109917)
+- [`document.xml\xmlGetDtdAttrDesc`](../../docs/core_catalog/bindings/document.lm2#L109917)
 
   Найдите DTD для описания этого атрибута этого элемента.
 
@@ -2838,7 +2838,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlGetDtdAttrDesc`](../../docs/core_catalog/bindings/document.lm2#L109917):**
 
   ```lm2
-  document\xml\libxml2\xmlGetDtdAttrDesc(input_dtd input_elem input_name)
+  document.xml\libxml2\xmlGetDtdAttrDesc(input_dtd input_elem input_name)
   ```
 
   **Реализация C:** [valid.c:2919](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-2919)
@@ -2851,7 +2851,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlGetDtdElementDesc`](../../docs/core_catalog/bindings/document.lm2#L109889)
+- [`document.xml\xmlGetDtdElementDesc`](../../docs/core_catalog/bindings/document.lm2#L109889)
 
   Найдите описание этого элемента по DTD.
 
@@ -2860,7 +2860,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlGetDtdElementDesc`](../../docs/core_catalog/bindings/document.lm2#L109889):**
 
   ```lm2
-  document\xml\libxml2\xmlGetDtdElementDesc(input_dtd input_name)
+  document.xml\libxml2\xmlGetDtdElementDesc(input_dtd input_name)
   ```
 
   <details>
@@ -2880,7 +2880,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlGetDtdEntity`](../../docs/core_catalog/bindings/document.lm2#L109193)
+- [`document.xml\xmlGetDtdEntity`](../../docs/core_catalog/bindings/document.lm2#L109193)
 
   Найдите общую сущность во внешнем подмножестве `doc`.
 
@@ -2889,7 +2889,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlGetDtdEntity`](../../docs/core_catalog/bindings/document.lm2#L109193):**
 
   ```lm2
-  document\xml\libxml2\xmlGetDtdEntity(input_doc input_name)
+  document.xml\libxml2\xmlGetDtdEntity(input_doc input_name)
   ```
 
   **Реализация C:** [entities.c:455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=ru#line-455)
@@ -2902,7 +2902,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlGetDtdNotationDesc`](../../docs/core_catalog/bindings/document.lm2#L109902)
+- [`document.xml\xmlGetDtdNotationDesc`](../../docs/core_catalog/bindings/document.lm2#L109902)
 
   Найдите DTD для описания этого обозначения.
 
@@ -2911,7 +2911,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlGetDtdNotationDesc`](../../docs/core_catalog/bindings/document.lm2#L109902):**
 
   ```lm2
-  document\xml\libxml2\xmlGetDtdNotationDesc(input_dtd input_name)
+  document.xml\libxml2\xmlGetDtdNotationDesc(input_dtd input_name)
   ```
 
   **Реализация C:** [valid.c:2974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-2974)
@@ -2924,7 +2924,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlGetDtdQAttrDesc`](../../docs/core_catalog/bindings/document.lm2#L109947)
+- [`document.xml\xmlGetDtdQAttrDesc`](../../docs/core_catalog/bindings/document.lm2#L109947)
 
   Найдите в DTD описание квалифицированного атрибута этого элемента.
 
@@ -2933,7 +2933,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlGetDtdQAttrDesc`](../../docs/core_catalog/bindings/document.lm2#L109947):**
 
   ```lm2
-  document\xml\libxml2\xmlGetDtdQAttrDesc(input_dtd input_elem input_name input_prefix)
+  document.xml\libxml2\xmlGetDtdQAttrDesc(input_dtd input_elem input_name input_prefix)
   ```
 
   **Реализация C:** [valid.c:2954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-2954)
@@ -2946,7 +2946,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlGetDtdQElementDesc`](../../docs/core_catalog/bindings/document.lm2#L109931)
+- [`document.xml\xmlGetDtdQElementDesc`](../../docs/core_catalog/bindings/document.lm2#L109931)
 
   Найдите описание этого элемента по DTD.
 
@@ -2955,7 +2955,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlGetDtdQElementDesc`](../../docs/core_catalog/bindings/document.lm2#L109931):**
 
   ```lm2
-  document\xml\libxml2\xmlGetDtdQElementDesc(input_dtd input_name input_prefix)
+  document.xml\libxml2\xmlGetDtdQElementDesc(input_dtd input_name input_prefix)
   ```
 
   **Реализация C:** [valid.c:2897](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-2897)
@@ -2968,7 +2968,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlGetID`](../../docs/core_catalog/bindings/document.lm2#L109140)
+- [`document.xml\xmlGetID`](../../docs/core_catalog/bindings/document.lm2#L109140)
 
   Найдите в таблице ID документа атрибут с заданным ID.
 
@@ -2977,7 +2977,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlGetID`](../../docs/core_catalog/bindings/document.lm2#L109140):**
 
   ```lm2
-  document\xml\libxml2\xmlGetID(input_doc input_ID)
+  document.xml\libxml2\xmlGetID(input_doc input_ID)
   ```
 
   **Реализация C:** [valid.c:2419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-2419)
@@ -2990,7 +2990,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlGetRefs`](../../docs/core_catalog/bindings/document.lm2#L109127)
+- [`document.xml\xmlGetRefs`](../../docs/core_catalog/bindings/document.lm2#L109127)
 
   Найдите набор каталожных номеров для прилагаемого ID.
 
@@ -2999,7 +2999,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlGetRefs`](../../docs/core_catalog/bindings/document.lm2#L109127):**
 
   ```lm2
-  document\xml\libxml2\xmlGetRefs(input_doc input_ID)
+  document.xml\libxml2\xmlGetRefs(input_doc input_ID)
   ```
 
   <details>
@@ -3019,7 +3019,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlIOParseDTD`](../../docs/core_catalog/bindings/document.lm2#L112422)
+- [`document.xml\xmlIOParseDTD`](../../docs/core_catalog/bindings/document.lm2#L112422)
 
   Загрузите и проанализируйте DTD.
 
@@ -3029,7 +3029,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlIOParseDTD`](../../docs/core_catalog/bindings/document.lm2#L112422):**
 
   ```lm2
-  document\xml\libxml2\xmlIOParseDTD(input_sax input_input input_enc)
+  document.xml\libxml2\xmlIOParseDTD(input_sax input_input input_enc)
   ```
 
   <details>
@@ -3049,7 +3049,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNewDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L109355)
+- [`document.xml\xmlNewDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L109355)
 
   Выделите structure содержимого элемента для документа.
 
@@ -3058,7 +3058,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlNewDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L109355):**
 
   ```lm2
-  document\xml\libxml2\xmlNewDocElementContent(input_doc input_name input_type)
+  document.xml\libxml2\xmlNewDocElementContent(input_doc input_name input_type)
   ```
 
   <details>
@@ -3078,7 +3078,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNewDtd`](../../docs/core_catalog/bindings/document.lm2#L109339)
+- [`document.xml\xmlNewDtd`](../../docs/core_catalog/bindings/document.lm2#L109339)
 
   Создайте узел DTD.
 
@@ -3087,7 +3087,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlNewDtd`](../../docs/core_catalog/bindings/document.lm2#L109339):**
 
   ```lm2
-  document\xml\libxml2\xmlNewDtd(input_doc input_name input_publicId input_systemId)
+  document.xml\libxml2\xmlNewDtd(input_doc input_name input_publicId input_systemId)
   ```
 
   <details>
@@ -3109,7 +3109,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNewElementContent`](../../docs/core_catalog/bindings/document.lm2#L107749)
+- [`document.xml\xmlNewElementContent`](../../docs/core_catalog/bindings/document.lm2#L107749)
 
   Содержимое элемента
 
@@ -3118,7 +3118,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlNewElementContent`](../../docs/core_catalog/bindings/document.lm2#L107749):**
 
   ```lm2
-  document\xml\libxml2\xmlNewElementContent(input_name input_type)
+  document.xml\libxml2\xmlNewElementContent(input_name input_type)
   ```
 
   <details>
@@ -3141,7 +3141,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParseDTD`](../../docs/core_catalog/bindings/document.lm2#L115184)
+- [`document.xml\xmlParseDTD`](../../docs/core_catalog/bindings/document.lm2#L115184)
 
   Загрузите и проанализируйте внешнее подмножество.
 
@@ -3150,7 +3150,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlParseDTD`](../../docs/core_catalog/bindings/document.lm2#L115184):**
 
   ```lm2
-  document\xml\libxml2\xmlParseDTD(input_publicId input_systemId)
+  document.xml\libxml2\xmlParseDTD(input_publicId input_systemId)
   ```
 
   **Реализация C:** [parser.c:11693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-11693)
@@ -3163,14 +3163,14 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParseNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L116609)
+- [`document.xml\xmlParseNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L116609)
 
   Разберите объявление нотации. Всегда потребляет '<!'.
 
   **Форма вызова [`xmlParseNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L116609):**
 
   ```lm2
-  document\xml\libxml2\xmlParseNotationDecl(input_ctxt)
+  document.xml\libxml2\xmlParseNotationDecl(input_ctxt)
   ```
 
   <details>
@@ -3198,7 +3198,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParseNotationType`](../../docs/core_catalog/bindings/document.lm2#L116845)
+- [`document.xml\xmlParseNotationType`](../../docs/core_catalog/bindings/document.lm2#L116845)
 
   Анализ type атрибута Notation.
 
@@ -3207,7 +3207,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlParseNotationType`](../../docs/core_catalog/bindings/document.lm2#L116845):**
 
   ```lm2
-  document\xml\libxml2\xmlParseNotationType(input_ctxt)
+  document.xml\libxml2\xmlParseNotationType(input_ctxt)
   ```
 
   <details>
@@ -3233,7 +3233,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParserValidityError`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2b0c2f4267011b5a)
+- [`document.xml\xmlParserValidityError`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2b0c2f4267011b5a)
 
   **Форма вызова `xmlParserValidityError`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -3247,7 +3247,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParserValidityWarning`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_44bfd6f6e786babb)
+- [`document.xml\xmlParserValidityWarning`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_44bfd6f6e786babb)
 
   **Форма вызова `xmlParserValidityWarning`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -3261,7 +3261,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlRemoveID`](../../docs/core_catalog/bindings/document.lm2#L109462)
+- [`document.xml\xmlRemoveID`](../../docs/core_catalog/bindings/document.lm2#L109462)
 
   Удалите данный атрибут из таблицы ID документа.
 
@@ -3270,7 +3270,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlRemoveID`](../../docs/core_catalog/bindings/document.lm2#L109462):**
 
   ```lm2
-  document\xml\libxml2\xmlRemoveID(input_doc input_attr)
+  document.xml\libxml2\xmlRemoveID(input_doc input_attr)
   ```
 
   **Реализация C:** [valid.c:2394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-2394)
@@ -3283,7 +3283,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlRemoveRef`](../../docs/core_catalog/bindings/document.lm2#L109449)
+- [`document.xml\xmlRemoveRef`](../../docs/core_catalog/bindings/document.lm2#L109449)
 
   Удалите данный атрибут из таблицы Ref, поддерживаемой внутри.
 
@@ -3292,7 +3292,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlRemoveRef`](../../docs/core_catalog/bindings/document.lm2#L109449):**
 
   ```lm2
-  document\xml\libxml2\xmlRemoveRef(input_doc input_attr)
+  document.xml\libxml2\xmlRemoveRef(input_doc input_attr)
   ```
 
   <details>
@@ -3312,14 +3312,14 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSAX2NotationDecl`](../../docs/core_catalog/bindings/document.lm2#L107186)
+- [`document.xml\xmlSAX2NotationDecl`](../../docs/core_catalog/bindings/document.lm2#L107186)
 
   Что делать, если объявление нотации было проанализировано.
 
   **Форма вызова [`xmlSAX2NotationDecl`](../../docs/core_catalog/bindings/document.lm2#L107186):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2NotationDecl(input_ctx input_name input_publicId input_systemId)
+  document.xml\libxml2\xmlSAX2NotationDecl(input_ctx input_name input_publicId input_systemId)
   ```
 
   **Реализация C:** [SAX2.c:718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=ru#line-718)
@@ -3332,7 +3332,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSAXParseDTD`](../../docs/core_catalog/bindings/document.lm2#L112406)
+- [`document.xml\xmlSAXParseDTD`](../../docs/core_catalog/bindings/document.lm2#L112406)
 
   Загрузите и проанализируйте внешнее подмножество.
 
@@ -3341,7 +3341,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlSAXParseDTD`](../../docs/core_catalog/bindings/document.lm2#L112406):**
 
   ```lm2
-  document\xml\libxml2\xmlSAXParseDTD(input_sax input_publicId input_systemId)
+  document.xml\libxml2\xmlSAXParseDTD(input_sax input_publicId input_systemId)
   ```
 
   <details>
@@ -3361,14 +3361,14 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSnprintfElementContent`](../../docs/core_catalog/bindings/document.lm2#L107373)
+- [`document.xml\xmlSnprintfElementContent`](../../docs/core_catalog/bindings/document.lm2#L107373)
 
   Это приведет к сбросу содержимого определения содержимого элемента. Предназначено только для процедуры отладки.
 
   **Форма вызова [`xmlSnprintfElementContent`](../../docs/core_catalog/bindings/document.lm2#L107373):**
 
   ```lm2
-  document\xml\libxml2\xmlSnprintfElementContent(input_buf input_size input_content input_englob)
+  document.xml\libxml2\xmlSnprintfElementContent(input_buf input_size input_content input_englob)
   ```
 
   <details>
@@ -3388,12 +3388,12 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSprintfElementContent`](../../docs/core_catalog/bindings/document.lm2#L107390)
+- [`document.xml\xmlSprintfElementContent`](../../docs/core_catalog/bindings/document.lm2#L107390)
 
   **Форма вызова [`xmlSprintfElementContent`](../../docs/core_catalog/bindings/document.lm2#L107390):**
 
   ```lm2
-  document\xml\libxml2\xmlSprintfElementContent(input_buf input_content input_englob)
+  document.xml\libxml2\xmlSprintfElementContent(input_buf input_content input_englob)
   ```
 
   **Реализация C:** [valid.c:955](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-955)
@@ -3406,7 +3406,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderIsValid`](../../docs/core_catalog/bindings/document.lm2#L117301)
+- [`document.xml\xmlTextReaderIsValid`](../../docs/core_catalog/bindings/document.lm2#L117301)
 
   Получить статус достоверности из context parser
 
@@ -3415,7 +3415,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlTextReaderIsValid`](../../docs/core_catalog/bindings/document.lm2#L117301):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderIsValid(input_reader)
+  document.xml\libxml2\xmlTextReaderIsValid(input_reader)
   ```
 
   **Реализация C:** [xmlreader.c:4679](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-4679)
@@ -3428,7 +3428,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlThrDefDoValidityCheckingDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L105725)
+- [`document.xml\xmlThrDefDoValidityCheckingDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L105725)
 
   Установите значение по умолчанию для каждого thread.
 
@@ -3437,7 +3437,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlThrDefDoValidityCheckingDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L105725):**
 
   ```lm2
-  document\xml\libxml2\xmlThrDefDoValidityCheckingDefaultValue(input_v)
+  document.xml\libxml2\xmlThrDefDoValidityCheckingDefaultValue(input_v)
   ```
 
   <details>
@@ -3457,7 +3457,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlThrDefLoadExtDtdDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L105758)
+- [`document.xml\xmlThrDefLoadExtDtdDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L105758)
 
   Установите значение по умолчанию для каждого thread.
 
@@ -3466,7 +3466,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlThrDefLoadExtDtdDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L105758):**
 
   ```lm2
-  document\xml\libxml2\xmlThrDefLoadExtDtdDefaultValue(input_v)
+  document.xml\libxml2\xmlThrDefLoadExtDtdDefaultValue(input_v)
   ```
 
   <details>
@@ -3486,7 +3486,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlValidBuildContentModel`](../../docs/core_catalog/bindings/document.lm2#L113987)
+- [`document.xml\xmlValidBuildContentModel`](../../docs/core_catalog/bindings/document.lm2#L113987)
 
   Проверка на основе поддержки регулярных выражений
 
@@ -3495,7 +3495,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlValidBuildContentModel`](../../docs/core_catalog/bindings/document.lm2#L113987):**
 
   ```lm2
-  document\xml\libxml2\xmlValidBuildContentModel(input_ctxt input_elem)
+  document.xml\libxml2\xmlValidBuildContentModel(input_ctxt input_elem)
   ```
 
   <details>
@@ -3517,7 +3517,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlValidGetPotentialChildren`](../../docs/core_catalog/bindings/document.lm2#L109965)
+- [`document.xml\xmlValidGetPotentialChildren`](../../docs/core_catalog/bindings/document.lm2#L109965)
 
   Создайте/расширьте список потенциальных дочерних элементов, разрешенных деревом контента.
 
@@ -3526,7 +3526,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlValidGetPotentialChildren`](../../docs/core_catalog/bindings/document.lm2#L109965):**
 
   ```lm2
-  document\xml\libxml2\xmlValidGetPotentialChildren(input_ctree input_names input_len input_max)
+  document.xml\libxml2\xmlValidGetPotentialChildren(input_ctree input_names input_len input_max)
   ```
 
   **Реализация C:** [valid.c:6406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-6406)
@@ -3539,7 +3539,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlValidGetValidElements`](../../docs/core_catalog/bindings/document.lm2#L110835)
+- [`document.xml\xmlValidGetValidElements`](../../docs/core_catalog/bindings/document.lm2#L110835)
 
   нужен только для `xmllint --insert`
 
@@ -3548,7 +3548,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlValidGetValidElements`](../../docs/core_catalog/bindings/document.lm2#L110835):**
 
   ```lm2
-  document\xml\libxml2\xmlValidGetValidElements(input_prev input_next input_names input_max)
+  document.xml\libxml2\xmlValidGetValidElements(input_prev input_next input_names input_max)
   ```
 
   <details>
@@ -3576,7 +3576,7 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlValidNormalizeAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L109684)
+- [`document.xml\xmlValidNormalizeAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L109684)
 
   Выполняет связанный с проверкой дополнительный шаг нормализации значений атрибутов:
 
@@ -3585,7 +3585,7 @@ DTD задаёт объявления элементов, атрибутов и 
   **Форма вызова [`xmlValidNormalizeAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L109684):**
 
   ```lm2
-  document\xml\libxml2\xmlValidNormalizeAttributeValue(input_doc input_elem input_name input_value)
+  document.xml\libxml2\xmlValidNormalizeAttributeValue(input_doc input_elem input_name input_value)
   ```
 
   <details>

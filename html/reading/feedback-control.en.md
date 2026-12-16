@@ -1,8 +1,6 @@
 <details>
-<summary>Related materials (8)</summary>
+<summary>Related materials (6)</summary>
 
-- [LMX adapter: control.lm2:18](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=en#line-18)
-- [LMX adapter: control.lm2:32](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=en#line-32)
 - [C source: PID.h:36 (pid: PIDController\_Init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.h&lang=en#line-36)
 - [C source: PID.h:37 (pid: PIDController\_Update)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.h&lang=en#line-37)
 - [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math)
@@ -96,12 +94,12 @@ pid\limMin := 0
 pid\limMax := 8
 pid\limMinInt := 0
 pid\limMaxInt := 0
-control\PIDController_Init(@pid)
+control.PIDController_Init(@pid)
 ```
 
 Kp is two, T is one, and output is limited to zero through eight.
 
-Example and operations: [more\_science\_bounded\_heater\_control.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_bounded_heater_control.lm3&lang=en#line-9) · [control\\PIDController\_Init](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=en#line-37).
+Full example: [more\_science\_bounded\_heater\_control.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_bounded_heater_control.lm3&lang=en#line-9).
 
 <a id="reading-figure-4"></a>
 
@@ -127,12 +125,12 @@ In the heater example, setpoint 25 and measurement 20 give error 5. With Kp = 2,
 The prepared PID receives setpoint 25 and measurement 20.
 
 ```lmx
-Standard\assert(control\PIDController_Update(@pid 25 20) = 8)
+Standard\assert(control.PIDController_Update(@pid 25 20) = 8)
 ```
 
 The request 2×5=10 is clipped to eight.
 
-Example and operations: [more\_science\_bounded\_heater\_control.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_bounded_heater_control.lm3&lang=en#line-17) · [control\\PIDController\_Update](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=en#line-27).
+Full example: [more\_science\_bounded\_heater\_control.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_bounded_heater_control.lm3&lang=en#line-17).
 
 <a id="reading-figure-5"></a>
 
@@ -151,12 +149,12 @@ The sampling period, the interval between updates, enters the integral and deriv
 The same controller receives the new measurement 24.
 
 ```lmx
-Standard\assert(control\PIDController_Update(@pid 25 24) = 2)
+Standard\assert(control.PIDController_Update(@pid 25 24) = 2)
 ```
 
 Error one gives output two, without clipping.
 
-Example and operations: [more\_science\_bounded\_heater\_control.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_bounded_heater_control.lm3&lang=en#line-18) · [control\\PIDController\_Update](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=en#line-27).
+Full example: [more\_science\_bounded\_heater\_control.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_bounded_heater_control.lm3&lang=en#line-18).
 
 <a id="reading-figure-6"></a>
 
@@ -187,10 +185,8 @@ Sources, translations and rights
 3. CMSIS-DSP: PID state — [A separate instance structure must be defined for…](https://arm-software.github.io/CMSIS-DSP/main/group__PID.html#:~:text=A%20separate%20instance%20structure%20must%20be%20defined%20for%20each%20PID%20Controller.).
 
 <details>
-<summary>Related materials (8)</summary>
+<summary>Related materials (6)</summary>
 
-- [LMX adapter: control.lm2:18](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=en#line-18)
-- [LMX adapter: control.lm2:32](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=en#line-32)
 - [C source: PID.h:36 (pid: PIDController\_Init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.h&lang=en#line-36)
 - [C source: PID.h:37 (pid: PIDController\_Update)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.h&lang=en#line-37)
 - [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math)

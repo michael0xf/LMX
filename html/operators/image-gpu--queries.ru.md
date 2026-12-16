@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `image\gpu`.
+Группа: `image.gpu`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -30,12 +30,12 @@ Query хранит результат измерения GPU, например �
 | `id` | Query, результат которого разрешает или подавляет последующие команды рисования. |
 | `mode` | Режим ожидания результата и его интерпретации. End завершает условный участок без аргументов. |
 
-- [`image\gpu\glBeginConditionalRender`](../../docs/core_catalog/bindings/image.lm2#L30557)
+- [`image.gpu\glBeginConditionalRender`](../../docs/core_catalog/bindings/image.lm2#L30557)
 
   **Форма вызова [`glBeginConditionalRender`](../../docs/core_catalog/bindings/image.lm2#L30557):**
 
   ```lm2
-  image\gpu\sdl\glBeginConditionalRender(input_id input_mode)
+  image.gpu\sdl\glBeginConditionalRender(input_id input_mode)
   ```
 
   Источник: [SDL_opengl_glext.h:1515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1515) · [LMX adapter: image.lm2:30550](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-30550) · [gl.xml:7437](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L7437)
@@ -46,12 +46,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glBeginConditionalRenderNV`](../../docs/core_catalog/bindings/image.lm2#L30563)
+- [`image.gpu\glBeginConditionalRenderNV`](../../docs/core_catalog/bindings/image.lm2#L30563)
 
   **Форма вызова [`glBeginConditionalRenderNV`](../../docs/core_catalog/bindings/image.lm2#L30563):**
 
   ```lm2
-  image\gpu\sdl\glBeginConditionalRenderNV(input_id input_mode)
+  image.gpu\sdl\glBeginConditionalRenderNV(input_id input_mode)
   ```
 
   Источник: [SDL_opengl_glext.h:10075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10075) · [LMX adapter: image.lm2:30550](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-30550) · [gl.xml:7442](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L7442)
@@ -62,12 +62,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glBeginConditionalRenderNVX`](../../docs/core_catalog/bindings/image.lm2#L8947)
+- [`image.gpu\glBeginConditionalRenderNVX`](../../docs/core_catalog/bindings/image.lm2#L8947)
 
   **Форма вызова [`glBeginConditionalRenderNVX`](../../docs/core_catalog/bindings/image.lm2#L8947):**
 
   ```lm2
-  image\gpu\sdl\glBeginConditionalRenderNVX(input_id)
+  image.gpu\sdl\glBeginConditionalRenderNVX(input_id)
   ```
 
   <a id="worked-capi_de699f34eff81c9e"></a>
@@ -77,7 +77,7 @@ Query хранит результат измерения GPU, например �
 
   ```lm2
   if: settingsChanged
-      image\gpu\sdl\glBeginConditionalRenderNVX(id)
+      image.gpu\sdl\glBeginConditionalRenderNVX(id)
       settingsChanged := 0
   ```
 
@@ -91,12 +91,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glEndConditionalRender`](../../docs/core_catalog/bindings/image.lm2#L46027)
+- [`image.gpu\glEndConditionalRender`](../../docs/core_catalog/bindings/image.lm2#L46027)
 
   **Форма вызова [`glEndConditionalRender`](../../docs/core_catalog/bindings/image.lm2#L46027):**
 
   ```lm2
-  image\gpu\sdl\glEndConditionalRender()
+  image.gpu\sdl\glEndConditionalRender()
   ```
 
   Источник: [SDL_opengl_glext.h:1516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1516) · [LMX adapter: image.lm2:45997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-45997)
@@ -107,12 +107,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glEndConditionalRenderNV`](../../docs/core_catalog/bindings/image.lm2#L46032)
+- [`image.gpu\glEndConditionalRenderNV`](../../docs/core_catalog/bindings/image.lm2#L46032)
 
   **Форма вызова [`glEndConditionalRenderNV`](../../docs/core_catalog/bindings/image.lm2#L46032):**
 
   ```lm2
-  image\gpu\sdl\glEndConditionalRenderNV()
+  image.gpu\sdl\glEndConditionalRenderNV()
   ```
 
   Источник: [SDL_opengl_glext.h:10076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10076) · [LMX adapter: image.lm2:45997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-45997)
@@ -123,12 +123,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glEndConditionalRenderNVX`](../../docs/core_catalog/bindings/image.lm2#L46037)
+- [`image.gpu\glEndConditionalRenderNVX`](../../docs/core_catalog/bindings/image.lm2#L46037)
 
   **Форма вызова [`glEndConditionalRenderNVX`](../../docs/core_catalog/bindings/image.lm2#L46037):**
 
   ```lm2
-  image\gpu\sdl\glEndConditionalRenderNVX()
+  image.gpu\sdl\glEndConditionalRenderNVX()
   ```
 
   Источник: [SDL_opengl_glext.h:9790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-9790) · [LMX adapter: image.lm2:45997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-45997)
@@ -148,12 +148,12 @@ Query хранит результат измерения GPU, например �
 | --- | --- |
 | `id`, `target` | Query и вид записываемой временной метки. BeginFrame/EndFrame расширения отмечают кадр без аргументов. |
 
-- [`image\gpu\glFrameTerminatorGREMEDY`](../../docs/core_catalog/bindings/image.lm2#L46092)
+- [`image.gpu\glFrameTerminatorGREMEDY`](../../docs/core_catalog/bindings/image.lm2#L46092)
 
   **Форма вызова [`glFrameTerminatorGREMEDY`](../../docs/core_catalog/bindings/image.lm2#L46092):**
 
   ```lm2
-  image\gpu\sdl\glFrameTerminatorGREMEDY()
+  image.gpu\sdl\glFrameTerminatorGREMEDY()
   ```
 
   Источник: [SDL_opengl_glext.h:9392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-9392) · [LMX adapter: image.lm2:45997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-45997)
@@ -164,12 +164,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glQueryCounter`](../../docs/core_catalog/bindings/image.lm2#L30574)
+- [`image.gpu\glQueryCounter`](../../docs/core_catalog/bindings/image.lm2#L30574)
 
   **Форма вызова [`glQueryCounter`](../../docs/core_catalog/bindings/image.lm2#L30574):**
 
   ```lm2
-  image\gpu\sdl\glQueryCounter(input_id input_target)
+  image.gpu\sdl\glQueryCounter(input_id input_target)
   ```
 
   <a id="worked-capi_09f62fe48ed27379"></a>
@@ -179,7 +179,7 @@ Query хранит результат измерения GPU, например �
 
   ```lm2
   if: hasItem
-      image\gpu\sdl\glQueryCounter(id target)
+      image.gpu\sdl\glQueryCounter(id target)
       calls += 1
   ```
 
@@ -193,12 +193,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glQueryCounterEXT`](../../docs/core_catalog/bindings/image.lm2#L30585)
+- [`image.gpu\glQueryCounterEXT`](../../docs/core_catalog/bindings/image.lm2#L30585)
 
   **Форма вызова [`glQueryCounterEXT`](../../docs/core_catalog/bindings/image.lm2#L30585):**
 
   ```lm2
-  image\gpu\sdl\glQueryCounterEXT(input_id input_target)
+  image.gpu\sdl\glQueryCounterEXT(input_id input_target)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:1301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-1301) · [LMX adapter: image.lm2:30578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-30578) · [glQueryCounter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glQueryCounter.xml)
@@ -223,12 +223,12 @@ Query хранит результат измерения GPU, например �
 | `counterString`, `groupString`, `queryName`, `queryNameLength`, `length`, `nextQueryId` | Названия счётчика/группы/query и ёмкость/длина строки; nextQueryId возвращает следующий query при перечислении. |
 | `pname`, `marker`, `marker_p` | Свойство счётчика или маркер события, записываемый в поток измерений. |
 
-- [`image\gpu\glBeginPerfMonitorAMD`](../../docs/core_catalog/bindings/image.lm2#L9257)
+- [`image.gpu\glBeginPerfMonitorAMD`](../../docs/core_catalog/bindings/image.lm2#L9257)
 
   **Форма вызова [`glBeginPerfMonitorAMD`](../../docs/core_catalog/bindings/image.lm2#L9257):**
 
   ```lm2
-  image\gpu\sdl\glBeginPerfMonitorAMD(input_monitor)
+  image.gpu\sdl\glBeginPerfMonitorAMD(input_monitor)
   ```
 
   Источник: [SDL_opengl_glext.h:5982](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5982) · [LMX adapter: image.lm2:9252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-9252) · [gl.xml:7460](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L7460)
@@ -239,12 +239,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glBeginPerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L9477)
+- [`image.gpu\glBeginPerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L9477)
 
   **Форма вызова [`glBeginPerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L9477):**
 
   ```lm2
-  image\gpu\sdl\glBeginPerfQueryINTEL(input_queryHandle)
+  image.gpu\sdl\glBeginPerfQueryINTEL(input_queryHandle)
   ```
 
   Источник: [SDL_opengl_glext.h:9646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-9646) · [LMX adapter: image.lm2:9472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-9472) · [gl.xml:7464](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L7464)
@@ -255,12 +255,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glCreatePerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L41973)
+- [`image.gpu\glCreatePerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L41973)
 
   **Форма вызова [`glCreatePerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L41973):**
 
   ```lm2
-  image\gpu\sdl\glCreatePerfQueryINTEL(input_queryId input_queryHandle)
+  image.gpu\sdl\glCreatePerfQueryINTEL(input_queryId input_queryHandle)
   ```
 
   Источник: [SDL_opengl_glext.h:9647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-9647) · [LMX adapter: image.lm2:41966](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-41966) · [gl.xml:10455](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L10455)
@@ -271,12 +271,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glDeletePerfMonitorsAMD`](../../docs/core_catalog/bindings/image.lm2#L28990)
+- [`image.gpu\glDeletePerfMonitorsAMD`](../../docs/core_catalog/bindings/image.lm2#L28990)
 
   **Форма вызова [`glDeletePerfMonitorsAMD`](../../docs/core_catalog/bindings/image.lm2#L28990):**
 
   ```lm2
-  image\gpu\sdl\glDeletePerfMonitorsAMD(input_n input_monitors)
+  image.gpu\sdl\glDeletePerfMonitorsAMD(input_n input_monitors)
   ```
 
   Источник: [SDL_opengl_glext.h:5980](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5980) · [LMX adapter: image.lm2:28983](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-28983) · [gl.xml:10800](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L10800)
@@ -287,12 +287,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glDeletePerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L9482)
+- [`image.gpu\glDeletePerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L9482)
 
   **Форма вызова [`glDeletePerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L9482):**
 
   ```lm2
-  image\gpu\sdl\glDeletePerfQueryINTEL(input_queryHandle)
+  image.gpu\sdl\glDeletePerfQueryINTEL(input_queryHandle)
   ```
 
   Источник: [SDL_opengl_glext.h:9648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-9648) · [LMX adapter: image.lm2:9472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-9472) · [gl.xml:10805](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L10805)
@@ -303,12 +303,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glEndPerfMonitorAMD`](../../docs/core_catalog/bindings/image.lm2#L9262)
+- [`image.gpu\glEndPerfMonitorAMD`](../../docs/core_catalog/bindings/image.lm2#L9262)
 
   **Форма вызова [`glEndPerfMonitorAMD`](../../docs/core_catalog/bindings/image.lm2#L9262):**
 
   ```lm2
-  image\gpu\sdl\glEndPerfMonitorAMD(input_monitor)
+  image.gpu\sdl\glEndPerfMonitorAMD(input_monitor)
   ```
 
   Источник: [SDL_opengl_glext.h:5983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5983) · [LMX adapter: image.lm2:9252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-9252) · [gl.xml:11882](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L11882)
@@ -319,12 +319,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glEndPerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L9487)
+- [`image.gpu\glEndPerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L9487)
 
   **Форма вызова [`glEndPerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L9487):**
 
   ```lm2
-  image\gpu\sdl\glEndPerfQueryINTEL(input_queryHandle)
+  image.gpu\sdl\glEndPerfQueryINTEL(input_queryHandle)
   ```
 
   Источник: [SDL_opengl_glext.h:9649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-9649) · [LMX adapter: image.lm2:9472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-9472) · [gl.xml:11886](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L11886)
@@ -335,12 +335,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGenPerfMonitorsAMD`](../../docs/core_catalog/bindings/image.lm2#L28996)
+- [`image.gpu\glGenPerfMonitorsAMD`](../../docs/core_catalog/bindings/image.lm2#L28996)
 
   **Форма вызова [`glGenPerfMonitorsAMD`](../../docs/core_catalog/bindings/image.lm2#L28996):**
 
   ```lm2
-  image\gpu\sdl\glGenPerfMonitorsAMD(input_n input_monitors)
+  image.gpu\sdl\glGenPerfMonitorsAMD(input_n input_monitors)
   ```
 
   Источник: [SDL_opengl_glext.h:5979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5979) · [LMX adapter: image.lm2:28983](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-28983) · [gl.xml:12885](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L12885)
@@ -351,12 +351,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetFirstPerfQueryIdINTEL`](../../docs/core_catalog/bindings/image.lm2#L46367)
+- [`image.gpu\glGetFirstPerfQueryIdINTEL`](../../docs/core_catalog/bindings/image.lm2#L46367)
 
   **Форма вызова [`glGetFirstPerfQueryIdINTEL`](../../docs/core_catalog/bindings/image.lm2#L46367):**
 
   ```lm2
-  image\gpu\sdl\glGetFirstPerfQueryIdINTEL(input_queryId)
+  image.gpu\sdl\glGetFirstPerfQueryIdINTEL(input_queryId)
   ```
 
   Источник: [SDL_opengl_glext.h:9650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-9650) · [LMX adapter: image.lm2:46362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-46362) · [gl.xml:13641](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L13641)
@@ -367,12 +367,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L45981)
+- [`image.gpu\glGetInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L45981)
 
   **Форма вызова [`glGetInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L45981):**
 
   ```lm2
-  image\gpu\sdl\glGetInstrumentsSGIX()
+  image.gpu\sdl\glGetInstrumentsSGIX()
   ```
 
   Источник: [SDL_opengl_glext.h:12755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12755) · [LMX adapter: image.lm2:45976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-45976)
@@ -383,12 +383,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetNextPerfQueryIdINTEL`](../../docs/core_catalog/bindings/image.lm2#L41962)
+- [`image.gpu\glGetNextPerfQueryIdINTEL`](../../docs/core_catalog/bindings/image.lm2#L41962)
 
   **Форма вызова [`glGetNextPerfQueryIdINTEL`](../../docs/core_catalog/bindings/image.lm2#L41962):**
 
   ```lm2
-  image\gpu\sdl\glGetNextPerfQueryIdINTEL(input_queryId input_nextQueryId)
+  image.gpu\sdl\glGetNextPerfQueryIdINTEL(input_queryId input_nextQueryId)
   ```
 
   Источник: [SDL_opengl_glext.h:9651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-9651) · [LMX adapter: image.lm2:41955](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-41955) · [gl.xml:14487](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14487)
@@ -399,12 +399,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetPerfMonitorCounterDataAMD`](../../docs/core_catalog/bindings/image.lm2#L32570)
+- [`image.gpu\glGetPerfMonitorCounterDataAMD`](../../docs/core_catalog/bindings/image.lm2#L32570)
 
   **Форма вызова [`glGetPerfMonitorCounterDataAMD`](../../docs/core_catalog/bindings/image.lm2#L32570):**
 
   ```lm2
-  image\gpu\sdl\glGetPerfMonitorCounterDataAMD(input_monitor input_pname input_dataSize input_data input_bytesWritten)
+  image.gpu\sdl\glGetPerfMonitorCounterDataAMD(input_monitor input_pname input_dataSize input_data input_bytesWritten)
   ```
 
   Источник: [SDL_opengl_glext.h:5984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5984) · [LMX adapter: image.lm2:32557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-32557) · [gl.xml:14676](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14676)
@@ -415,12 +415,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetPerfMonitorCounterInfoAMD`](../../docs/core_catalog/bindings/image.lm2#L40575)
+- [`image.gpu\glGetPerfMonitorCounterInfoAMD`](../../docs/core_catalog/bindings/image.lm2#L40575)
 
   **Форма вызова [`glGetPerfMonitorCounterInfoAMD`](../../docs/core_catalog/bindings/image.lm2#L40575):**
 
   ```lm2
-  image\gpu\sdl\glGetPerfMonitorCounterInfoAMD(input_group input_counter input_pname input_data)
+  image.gpu\sdl\glGetPerfMonitorCounterInfoAMD(input_group input_counter input_pname input_data)
   ```
 
   <a id="worked-capi_8f9f968f3d1ffca3"></a>
@@ -430,7 +430,7 @@ Query хранит результат измерения GPU, например �
 
   ```lm2
   if: hasItem
-      image\gpu\sdl\glGetPerfMonitorCounterInfoAMD(group counter pname data)
+      image.gpu\sdl\glGetPerfMonitorCounterInfoAMD(group counter pname data)
       calls += 1
   ```
 
@@ -444,12 +444,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetPerfMonitorCounterStringAMD`](../../docs/core_catalog/bindings/image.lm2#L41251)
+- [`image.gpu\glGetPerfMonitorCounterStringAMD`](../../docs/core_catalog/bindings/image.lm2#L41251)
 
   **Форма вызова [`glGetPerfMonitorCounterStringAMD`](../../docs/core_catalog/bindings/image.lm2#L41251):**
 
   ```lm2
-  image\gpu\sdl\glGetPerfMonitorCounterStringAMD(input_group input_counter input_bufSize input_length input_counterString)
+  image.gpu\sdl\glGetPerfMonitorCounterStringAMD(input_group input_counter input_bufSize input_length input_counterString)
   ```
 
   Источник: [SDL_opengl_glext.h:5977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5977) · [LMX adapter: image.lm2:41239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-41239) · [gl.xml:14691](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14691)
@@ -460,12 +460,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetPerfMonitorCountersAMD`](../../docs/core_catalog/bindings/image.lm2#L41938)
+- [`image.gpu\glGetPerfMonitorCountersAMD`](../../docs/core_catalog/bindings/image.lm2#L41938)
 
   **Форма вызова [`glGetPerfMonitorCountersAMD`](../../docs/core_catalog/bindings/image.lm2#L41938):**
 
   ```lm2
-  image\gpu\sdl\glGetPerfMonitorCountersAMD(input_group input_numCounters input_maxActiveCounters input_counterSize input_counters)
+  image.gpu\sdl\glGetPerfMonitorCountersAMD(input_group input_numCounters input_maxActiveCounters input_counterSize input_counters)
   ```
 
   Источник: [SDL_opengl_glext.h:5975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5975) · [LMX adapter: image.lm2:41926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-41926) · [gl.xml:14699](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14699)
@@ -476,12 +476,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetPerfMonitorGroupStringAMD`](../../docs/core_catalog/bindings/image.lm2#L39204)
+- [`image.gpu\glGetPerfMonitorGroupStringAMD`](../../docs/core_catalog/bindings/image.lm2#L39204)
 
   **Форма вызова [`glGetPerfMonitorGroupStringAMD`](../../docs/core_catalog/bindings/image.lm2#L39204):**
 
   ```lm2
-  image\gpu\sdl\glGetPerfMonitorGroupStringAMD(input_group input_bufSize input_length input_groupString)
+  image.gpu\sdl\glGetPerfMonitorGroupStringAMD(input_group input_bufSize input_length input_groupString)
   ```
 
   Источник: [SDL_opengl_glext.h:5976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5976) · [LMX adapter: image.lm2:39193](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-39193) · [gl.xml:14707](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14707)
@@ -492,12 +492,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetPerfMonitorGroupsAMD`](../../docs/core_catalog/bindings/image.lm2#L43335)
+- [`image.gpu\glGetPerfMonitorGroupsAMD`](../../docs/core_catalog/bindings/image.lm2#L43335)
 
   **Форма вызова [`glGetPerfMonitorGroupsAMD`](../../docs/core_catalog/bindings/image.lm2#L43335):**
 
   ```lm2
-  image\gpu\sdl\glGetPerfMonitorGroupsAMD(input_numGroups input_groupsSize input_groups)
+  image.gpu\sdl\glGetPerfMonitorGroupsAMD(input_numGroups input_groupsSize input_groups)
   ```
 
   Источник: [SDL_opengl_glext.h:5974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5974) · [LMX adapter: image.lm2:43326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-43326) · [gl.xml:14714](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14714)
@@ -508,12 +508,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetPerfQueryDataINTEL`](../../docs/core_catalog/bindings/image.lm2#L41383)
+- [`image.gpu\glGetPerfQueryDataINTEL`](../../docs/core_catalog/bindings/image.lm2#L41383)
 
   **Форма вызова [`glGetPerfQueryDataINTEL`](../../docs/core_catalog/bindings/image.lm2#L41383):**
 
   ```lm2
-  image\gpu\sdl\glGetPerfQueryDataINTEL(input_queryHandle input_flags input_dataSize input_data input_bytesWritten)
+  image.gpu\sdl\glGetPerfQueryDataINTEL(input_queryHandle input_flags input_dataSize input_data input_bytesWritten)
   ```
 
   Источник: [SDL_opengl_glext.h:9653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-9653) · [LMX adapter: image.lm2:41371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-41371) · [gl.xml:14720](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14720)
@@ -524,12 +524,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetPerfQueryIdByNameINTEL`](../../docs/core_catalog/bindings/image.lm2#L43309)
+- [`image.gpu\glGetPerfQueryIdByNameINTEL`](../../docs/core_catalog/bindings/image.lm2#L43309)
 
   **Форма вызова [`glGetPerfQueryIdByNameINTEL`](../../docs/core_catalog/bindings/image.lm2#L43309):**
 
   ```lm2
-  image\gpu\sdl\glGetPerfQueryIdByNameINTEL(input_queryName input_queryId)
+  image.gpu\sdl\glGetPerfQueryIdByNameINTEL(input_queryName input_queryId)
   ```
 
   Источник: [SDL_opengl_glext.h:9654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-9654) · [LMX adapter: image.lm2:43302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-43302) · [gl.xml:14728](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14728)
@@ -540,12 +540,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetPerfQueryInfoINTEL`](../../docs/core_catalog/bindings/image.lm2#L41802)
+- [`image.gpu\glGetPerfQueryInfoINTEL`](../../docs/core_catalog/bindings/image.lm2#L41802)
 
   **Форма вызова [`glGetPerfQueryInfoINTEL`](../../docs/core_catalog/bindings/image.lm2#L41802):**
 
   ```lm2
-  image\gpu\sdl\glGetPerfQueryInfoINTEL(input_queryId input_queryNameLength input_queryName input_dataSize input_noCounters input_noInstances input_capsMask)
+  image.gpu\sdl\glGetPerfQueryInfoINTEL(input_queryId input_queryNameLength input_queryName input_dataSize input_noCounters input_noInstances input_capsMask)
   ```
 
   Источник: [SDL_opengl_glext.h:9655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-9655) · [LMX adapter: image.lm2:41789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-41789) · [gl.xml:14733](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14733)
@@ -556,12 +556,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glInstrumentsBufferSGIX`](../../docs/core_catalog/bindings/image.lm2#L28778)
+- [`image.gpu\glInstrumentsBufferSGIX`](../../docs/core_catalog/bindings/image.lm2#L28778)
 
   **Форма вызова [`glInstrumentsBufferSGIX`](../../docs/core_catalog/bindings/image.lm2#L28778):**
 
   ```lm2
-  image\gpu\sdl\glInstrumentsBufferSGIX(input_size input_buffer)
+  image.gpu\sdl\glInstrumentsBufferSGIX(input_size input_buffer)
   ```
 
   Источник: [SDL_opengl_glext.h:12756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12756) · [LMX adapter: image.lm2:28771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-28771) · [gl.xml:16786](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L16786)
@@ -572,12 +572,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glPollInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L46333)
+- [`image.gpu\glPollInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L46333)
 
   **Форма вызова [`glPollInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L46333):**
 
   ```lm2
-  image\gpu\sdl\glPollInstrumentsSGIX(input_marker_p)
+  image.gpu\sdl\glPollInstrumentsSGIX(input_marker_p)
   ```
 
   Источник: [SDL_opengl_glext.h:12757](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12757) · [LMX adapter: image.lm2:46328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-46328) · [gl.xml:20465](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20465)
@@ -588,12 +588,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glReadInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L7838)
+- [`image.gpu\glReadInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L7838)
 
   **Форма вызова [`glReadInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L7838):**
 
   ```lm2
-  image\gpu\sdl\glReadInstrumentsSGIX(input_marker)
+  image.gpu\sdl\glReadInstrumentsSGIX(input_marker)
   ```
 
   Источник: [SDL_opengl_glext.h:12758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12758) · [LMX adapter: image.lm2:7833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-7833) · [gl.xml:22355](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L22355)
@@ -604,12 +604,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glSelectPerfMonitorCountersAMD`](../../docs/core_catalog/bindings/image.lm2#L30173)
+- [`image.gpu\glSelectPerfMonitorCountersAMD`](../../docs/core_catalog/bindings/image.lm2#L30173)
 
   **Форма вызова [`glSelectPerfMonitorCountersAMD`](../../docs/core_catalog/bindings/image.lm2#L30173):**
 
   ```lm2
-  image\gpu\sdl\glSelectPerfMonitorCountersAMD(input_monitor input_enable input_group input_numCounters input_counterList)
+  image.gpu\sdl\glSelectPerfMonitorCountersAMD(input_monitor input_enable input_group input_numCounters input_counterList)
   ```
 
   Источник: [SDL_opengl_glext.h:5981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5981) · [LMX adapter: image.lm2:30160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-30160) · [gl.xml:23356](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23356)
@@ -620,12 +620,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glStartInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L46162)
+- [`image.gpu\glStartInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L46162)
 
   **Форма вызова [`glStartInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L46162):**
 
   ```lm2
-  image\gpu\sdl\glStartInstrumentsSGIX()
+  image.gpu\sdl\glStartInstrumentsSGIX()
   ```
 
   Источник: [SDL_opengl_glext.h:12759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12759) · [LMX adapter: image.lm2:45997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-45997)
@@ -636,12 +636,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glStopInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L7843)
+- [`image.gpu\glStopInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L7843)
 
   **Форма вызова [`glStopInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L7843):**
 
   ```lm2
-  image\gpu\sdl\glStopInstrumentsSGIX(input_marker)
+  image.gpu\sdl\glStopInstrumentsSGIX(input_marker)
   ```
 
   Источник: [SDL_opengl_glext.h:12760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12760) · [LMX adapter: image.lm2:7833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-7833) · [gl.xml:23740](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23740)
@@ -662,12 +662,12 @@ Query хранит результат измерения GPU, например �
 | `target` | Вид измерения, закрепляемый за создаваемым query. |
 | `n`, `ids`, `id`, `tagIds` | Количество и массив идентификаторов query/тегов. Создание заполняет массив, удаление читает его. |
 
-- [`image\gpu\glCreateQueries`](../../docs/core_catalog/bindings/image.lm2#L21789)
+- [`image.gpu\glCreateQueries`](../../docs/core_catalog/bindings/image.lm2#L21789)
 
   **Форма вызова [`glCreateQueries`](../../docs/core_catalog/bindings/image.lm2#L21789):**
 
   ```lm2
-  image\gpu\sdl\glCreateQueries(input_target input_n input_ids)
+  image.gpu\sdl\glCreateQueries(input_target input_n input_ids)
   ```
 
   Источник: [SDL_opengl_glext.h:3110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-3110) · [LMX adapter: image.lm2:21780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-21780) · [glCreateQueries.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glCreateQueries.xml)
@@ -678,12 +678,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glDeleteOcclusionQueriesNV`](../../docs/core_catalog/bindings/image.lm2#L29372)
+- [`image.gpu\glDeleteOcclusionQueriesNV`](../../docs/core_catalog/bindings/image.lm2#L29372)
 
   **Форма вызова [`glDeleteOcclusionQueriesNV`](../../docs/core_catalog/bindings/image.lm2#L29372):**
 
   ```lm2
-  image\gpu\sdl\glDeleteOcclusionQueriesNV(input_n input_ids)
+  image.gpu\sdl\glDeleteOcclusionQueriesNV(input_n input_ids)
   ```
 
   Источник: [SDL_opengl_glext.h:10780](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10780) · [LMX adapter: image.lm2:29365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-29365) · [gl.xml:10790](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L10790)
@@ -694,12 +694,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glDeleteQueries`](../../docs/core_catalog/bindings/image.lm2#L29378)
+- [`image.gpu\glDeleteQueries`](../../docs/core_catalog/bindings/image.lm2#L29378)
 
   **Форма вызова [`glDeleteQueries`](../../docs/core_catalog/bindings/image.lm2#L29378):**
 
   ```lm2
-  image\gpu\sdl\glDeleteQueries(input_n input_ids)
+  image.gpu\sdl\glDeleteQueries(input_n input_ids)
   ```
 
   Источник: [SDL_opengl_glext.h:838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-838) · [LMX adapter: image.lm2:29365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-29365) · [glDeleteQueries.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDeleteQueries.xml)
@@ -710,12 +710,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glDeleteQueriesARB`](../../docs/core_catalog/bindings/image.lm2#L29384)
+- [`image.gpu\glDeleteQueriesARB`](../../docs/core_catalog/bindings/image.lm2#L29384)
 
   **Форма вызова [`glDeleteQueriesARB`](../../docs/core_catalog/bindings/image.lm2#L29384):**
 
   ```lm2
-  image\gpu\sdl\glDeleteQueriesARB(input_n input_ids)
+  image.gpu\sdl\glDeleteQueriesARB(input_n input_ids)
   ```
 
   Источник: [SDL_opengl_glext.h:4139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4139) · [LMX adapter: image.lm2:29365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-29365) · [glDeleteQueries.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDeleteQueries.xml)
@@ -726,12 +726,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glDeleteQueriesEXT`](../../docs/core_catalog/bindings/image.lm2#L29407)
+- [`image.gpu\glDeleteQueriesEXT`](../../docs/core_catalog/bindings/image.lm2#L29407)
 
   **Форма вызова [`glDeleteQueriesEXT`](../../docs/core_catalog/bindings/image.lm2#L29407):**
 
   ```lm2
-  image\gpu\sdl\glDeleteQueriesEXT(input_n input_ids)
+  image.gpu\sdl\glDeleteQueriesEXT(input_n input_ids)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:1297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-1297) · [LMX adapter: image.lm2:29400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-29400) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -742,12 +742,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glDeleteQueryResourceTagNV`](../../docs/core_catalog/bindings/image.lm2#L29235)
+- [`image.gpu\glDeleteQueryResourceTagNV`](../../docs/core_catalog/bindings/image.lm2#L29235)
 
   **Форма вызова [`glDeleteQueryResourceTagNV`](../../docs/core_catalog/bindings/image.lm2#L29235):**
 
   ```lm2
-  image\gpu\sdl\glDeleteQueryResourceTagNV(input_n input_tagIds)
+  image.gpu\sdl\glDeleteQueryResourceTagNV(input_n input_tagIds)
   ```
 
   Источник: [SDL_opengl_glext.h:11210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-11210) · [LMX adapter: image.lm2:29228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-29228) · [gl.xml:10854](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L10854)
@@ -758,12 +758,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGenOcclusionQueriesNV`](../../docs/core_catalog/bindings/image.lm2#L28922)
+- [`image.gpu\glGenOcclusionQueriesNV`](../../docs/core_catalog/bindings/image.lm2#L28922)
 
   **Форма вызова [`glGenOcclusionQueriesNV`](../../docs/core_catalog/bindings/image.lm2#L28922):**
 
   ```lm2
-  image\gpu\sdl\glGenOcclusionQueriesNV(input_n input_ids)
+  image.gpu\sdl\glGenOcclusionQueriesNV(input_n input_ids)
   ```
 
   Источник: [SDL_opengl_glext.h:10779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10779) · [LMX adapter: image.lm2:28909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-28909) · [gl.xml:12876](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L12876)
@@ -774,12 +774,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGenQueries`](../../docs/core_catalog/bindings/image.lm2#L28928)
+- [`image.gpu\glGenQueries`](../../docs/core_catalog/bindings/image.lm2#L28928)
 
   **Форма вызова [`glGenQueries`](../../docs/core_catalog/bindings/image.lm2#L28928):**
 
   ```lm2
-  image\gpu\sdl\glGenQueries(input_n input_ids)
+  image.gpu\sdl\glGenQueries(input_n input_ids)
   ```
 
   Источник: [SDL_opengl_glext.h:837](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-837) · [LMX adapter: image.lm2:28909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-28909) · [glGenQueries.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGenQueries.xml)
@@ -790,12 +790,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGenQueriesARB`](../../docs/core_catalog/bindings/image.lm2#L28934)
+- [`image.gpu\glGenQueriesARB`](../../docs/core_catalog/bindings/image.lm2#L28934)
 
   **Форма вызова [`glGenQueriesARB`](../../docs/core_catalog/bindings/image.lm2#L28934):**
 
   ```lm2
-  image\gpu\sdl\glGenQueriesARB(input_n input_ids)
+  image.gpu\sdl\glGenQueriesARB(input_n input_ids)
   ```
 
   Источник: [SDL_opengl_glext.h:4138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4138) · [LMX adapter: image.lm2:28909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-28909) · [glGenQueries.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGenQueries.xml)
@@ -806,12 +806,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGenQueriesEXT`](../../docs/core_catalog/bindings/image.lm2#L28957)
+- [`image.gpu\glGenQueriesEXT`](../../docs/core_catalog/bindings/image.lm2#L28957)
 
   **Форма вызова [`glGenQueriesEXT`](../../docs/core_catalog/bindings/image.lm2#L28957):**
 
   ```lm2
-  image\gpu\sdl\glGenQueriesEXT(input_n input_ids)
+  image.gpu\sdl\glGenQueriesEXT(input_n input_ids)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:1296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-1296) · [LMX adapter: image.lm2:28950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-28950) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -822,12 +822,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGenQueryResourceTagNV`](../../docs/core_catalog/bindings/image.lm2#L28767)
+- [`image.gpu\glGenQueryResourceTagNV`](../../docs/core_catalog/bindings/image.lm2#L28767)
 
   **Форма вызова [`glGenQueryResourceTagNV`](../../docs/core_catalog/bindings/image.lm2#L28767):**
 
   ```lm2
-  image\gpu\sdl\glGenQueryResourceTagNV(input_n input_tagIds)
+  image.gpu\sdl\glGenQueryResourceTagNV(input_n input_tagIds)
   ```
 
   Источник: [SDL_opengl_glext.h:11209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-11209) · [LMX adapter: image.lm2:28760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-28760) · [gl.xml:12930](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L12930)
@@ -838,12 +838,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glIsOcclusionQueryNV`](../../docs/core_catalog/bindings/image.lm2#L8913)
+- [`image.gpu\glIsOcclusionQueryNV`](../../docs/core_catalog/bindings/image.lm2#L8913)
 
   **Форма вызова [`glIsOcclusionQueryNV`](../../docs/core_catalog/bindings/image.lm2#L8913):**
 
   ```lm2
-  image\gpu\sdl\glIsOcclusionQueryNV(input_id)
+  image.gpu\sdl\glIsOcclusionQueryNV(input_id)
   ```
 
   Источник: [SDL_opengl_glext.h:10781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10781) · [LMX adapter: image.lm2:8908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-8908) · [gl.xml:16978](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L16978)
@@ -854,12 +854,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glIsQuery`](../../docs/core_catalog/bindings/image.lm2#L8923)
+- [`image.gpu\glIsQuery`](../../docs/core_catalog/bindings/image.lm2#L8923)
 
   **Форма вызова [`glIsQuery`](../../docs/core_catalog/bindings/image.lm2#L8923):**
 
   ```lm2
-  image\gpu\sdl\glIsQuery(input_id)
+  image.gpu\sdl\glIsQuery(input_id)
   ```
 
   <a id="worked-capi_ef89ccb8e442f1e3"></a>
@@ -869,10 +869,10 @@ Query хранит результат измерения GPU, например �
 
   ```lm2
   ReadGlIsQuery:
-      id :image\gpu\sdl\GLuint
-      return: image\gpu\sdl\GLAPI_GLboolean_APIENTRY
+      id :image.gpu\sdl\GLuint
+      return: image.gpu\sdl\GLAPI_GLboolean_APIENTRY
       run:
-          return: image\gpu\sdl\glIsQuery(id)
+          return: image.gpu\sdl\glIsQuery(id)
   ```
 
   При вызове `run` получим значение типа `GLAPI_GLboolean_APIENTRY`. Его можно передать следующему методу с таким же типом входа.
@@ -885,12 +885,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glIsQueryARB`](../../docs/core_catalog/bindings/image.lm2#L8928)
+- [`image.gpu\glIsQueryARB`](../../docs/core_catalog/bindings/image.lm2#L8928)
 
   **Форма вызова [`glIsQueryARB`](../../docs/core_catalog/bindings/image.lm2#L8928):**
 
   ```lm2
-  image\gpu\sdl\glIsQueryARB(input_id)
+  image.gpu\sdl\glIsQueryARB(input_id)
   ```
 
   Источник: [SDL_opengl_glext.h:4140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4140) · [LMX adapter: image.lm2:8908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-8908) · [glIsQuery.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glIsQuery.xml)
@@ -901,12 +901,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glIsQueryEXT`](../../docs/core_catalog/bindings/image.lm2#L8991)
+- [`image.gpu\glIsQueryEXT`](../../docs/core_catalog/bindings/image.lm2#L8991)
 
   **Форма вызова [`glIsQueryEXT`](../../docs/core_catalog/bindings/image.lm2#L8991):**
 
   ```lm2
-  image\gpu\sdl\glIsQueryEXT(input_id)
+  image.gpu\sdl\glIsQueryEXT(input_id)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:1298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-1298) · [LMX adapter: image.lm2:8986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-8986) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -926,12 +926,12 @@ Query хранит результат измерения GPU, например �
 | --- | --- |
 | `target`, `id`, `index` | Вид измерения, query для его результата и индекс потока для индексируемых измерений. End закрывает активное измерение выбранного вида. |
 
-- [`image\gpu\glBeginOcclusionQueryNV`](../../docs/core_catalog/bindings/image.lm2#L8952)
+- [`image.gpu\glBeginOcclusionQueryNV`](../../docs/core_catalog/bindings/image.lm2#L8952)
 
   **Форма вызова [`glBeginOcclusionQueryNV`](../../docs/core_catalog/bindings/image.lm2#L8952):**
 
   ```lm2
-  image\gpu\sdl\glBeginOcclusionQueryNV(input_id)
+  image.gpu\sdl\glBeginOcclusionQueryNV(input_id)
   ```
 
   Источник: [SDL_opengl_glext.h:10782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10782) · [LMX adapter: image.lm2:8942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-8942) · [gl.xml:7456](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L7456)
@@ -942,12 +942,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glBeginQuery`](../../docs/core_catalog/bindings/image.lm2#L22315)
+- [`image.gpu\glBeginQuery`](../../docs/core_catalog/bindings/image.lm2#L22315)
 
   **Форма вызова [`glBeginQuery`](../../docs/core_catalog/bindings/image.lm2#L22315):**
 
   ```lm2
-  image\gpu\sdl\glBeginQuery(input_target input_id)
+  image.gpu\sdl\glBeginQuery(input_target input_id)
   ```
 
   Источник: [SDL_opengl_glext.h:840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-840) · [LMX adapter: image.lm2:22307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-22307) · [glBeginQuery.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glBeginQuery.xml)
@@ -958,12 +958,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glBeginQueryARB`](../../docs/core_catalog/bindings/image.lm2#L22322)
+- [`image.gpu\glBeginQueryARB`](../../docs/core_catalog/bindings/image.lm2#L22322)
 
   **Форма вызова [`glBeginQueryARB`](../../docs/core_catalog/bindings/image.lm2#L22322):**
 
   ```lm2
-  image\gpu\sdl\glBeginQueryARB(input_target input_id)
+  image.gpu\sdl\glBeginQueryARB(input_target input_id)
   ```
 
   Источник: [SDL_opengl_glext.h:4141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4141) · [LMX adapter: image.lm2:22307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-22307) · [glBeginQuery.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glBeginQuery.xml)
@@ -974,12 +974,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glBeginQueryEXT`](../../docs/core_catalog/bindings/image.lm2#L22352)
+- [`image.gpu\glBeginQueryEXT`](../../docs/core_catalog/bindings/image.lm2#L22352)
 
   **Форма вызова [`glBeginQueryEXT`](../../docs/core_catalog/bindings/image.lm2#L22352):**
 
   ```lm2
-  image\gpu\sdl\glBeginQueryEXT(input_target input_id)
+  image.gpu\sdl\glBeginQueryEXT(input_target input_id)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:1299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-1299) · [LMX adapter: image.lm2:22345](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-22345) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -990,12 +990,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glBeginQueryIndexed`](../../docs/core_catalog/bindings/image.lm2#L23337)
+- [`image.gpu\glBeginQueryIndexed`](../../docs/core_catalog/bindings/image.lm2#L23337)
 
   **Форма вызова [`glBeginQueryIndexed`](../../docs/core_catalog/bindings/image.lm2#L23337):**
 
   ```lm2
-  image\gpu\sdl\glBeginQueryIndexed(input_target input_index input_id)
+  image.gpu\sdl\glBeginQueryIndexed(input_target input_index input_id)
   ```
 
   Источник: [SDL_opengl_glext.h:2098](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2098) · [LMX adapter: image.lm2:23329](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-23329) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1006,12 +1006,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glEndOcclusionQueryNV`](../../docs/core_catalog/bindings/image.lm2#L46047)
+- [`image.gpu\glEndOcclusionQueryNV`](../../docs/core_catalog/bindings/image.lm2#L46047)
 
   **Форма вызова [`glEndOcclusionQueryNV`](../../docs/core_catalog/bindings/image.lm2#L46047):**
 
   ```lm2
-  image\gpu\sdl\glEndOcclusionQueryNV()
+  image.gpu\sdl\glEndOcclusionQueryNV()
   ```
 
   Источник: [SDL_opengl_glext.h:10783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10783) · [LMX adapter: image.lm2:45997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-45997)
@@ -1022,12 +1022,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glEndQuery`](../../docs/core_catalog/bindings/image.lm2#L6208)
+- [`image.gpu\glEndQuery`](../../docs/core_catalog/bindings/image.lm2#L6208)
 
   **Форма вызова [`glEndQuery`](../../docs/core_catalog/bindings/image.lm2#L6208):**
 
   ```lm2
-  image\gpu\sdl\glEndQuery(input_target)
+  image.gpu\sdl\glEndQuery(input_target)
   ```
 
   <a id="worked-capi_148a8f6561adc276"></a>
@@ -1037,7 +1037,7 @@ Query хранит результат измерения GPU, например �
 
   ```lm2
   if: hasItem
-      image\gpu\sdl\glEndQuery(target)
+      image.gpu\sdl\glEndQuery(target)
       calls += 1
   ```
 
@@ -1051,12 +1051,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glEndQueryARB`](../../docs/core_catalog/bindings/image.lm2#L6214)
+- [`image.gpu\glEndQueryARB`](../../docs/core_catalog/bindings/image.lm2#L6214)
 
   **Форма вызова [`glEndQueryARB`](../../docs/core_catalog/bindings/image.lm2#L6214):**
 
   ```lm2
-  image\gpu\sdl\glEndQueryARB(input_target)
+  image.gpu\sdl\glEndQueryARB(input_target)
   ```
 
   Источник: [SDL_opengl_glext.h:4142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4142) · [LMX adapter: image.lm2:6202](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-6202) · [glBeginQuery.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glBeginQuery.xml)
@@ -1067,12 +1067,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glEndQueryEXT`](../../docs/core_catalog/bindings/image.lm2#L6286)
+- [`image.gpu\glEndQueryEXT`](../../docs/core_catalog/bindings/image.lm2#L6286)
 
   **Форма вызова [`glEndQueryEXT`](../../docs/core_catalog/bindings/image.lm2#L6286):**
 
   ```lm2
-  image\gpu\sdl\glEndQueryEXT(input_target)
+  image.gpu\sdl\glEndQueryEXT(input_target)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:1300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-1300) · [LMX adapter: image.lm2:6281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-6281) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1083,12 +1083,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glEndQueryIndexed`](../../docs/core_catalog/bindings/image.lm2#L22404)
+- [`image.gpu\glEndQueryIndexed`](../../docs/core_catalog/bindings/image.lm2#L22404)
 
   **Форма вызова [`glEndQueryIndexed`](../../docs/core_catalog/bindings/image.lm2#L22404):**
 
   ```lm2
-  image\gpu\sdl\glEndQueryIndexed(input_target input_index)
+  image.gpu\sdl\glEndQueryIndexed(input_target input_index)
   ```
 
   Источник: [SDL_opengl_glext.h:2099](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2099) · [LMX adapter: image.lm2:22373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-22373) · [gl.xml:11904](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L11904)
@@ -1110,12 +1110,12 @@ Query хранит результат измерения GPU, например �
 | `pname`, `params` | Выбор результата либо признака готовности и выходное место для значения. |
 | `buffer`, `offset` | Буфер GPU для результата и смещение результата в байтах. |
 
-- [`image\gpu\glGetOcclusionQueryivNV`](../../docs/core_catalog/bindings/image.lm2#L33780)
+- [`image.gpu\glGetOcclusionQueryivNV`](../../docs/core_catalog/bindings/image.lm2#L33780)
 
   **Форма вызова [`glGetOcclusionQueryivNV`](../../docs/core_catalog/bindings/image.lm2#L33780):**
 
   ```lm2
-  image\gpu\sdl\glGetOcclusionQueryivNV(input_id input_pname input_params)
+  image.gpu\sdl\glGetOcclusionQueryivNV(input_id input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:10784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10784) · [LMX adapter: image.lm2:33771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-33771) · [gl.xml:14563](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14563)
@@ -1126,12 +1126,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetOcclusionQueryuivNV`](../../docs/core_catalog/bindings/image.lm2#L34308)
+- [`image.gpu\glGetOcclusionQueryuivNV`](../../docs/core_catalog/bindings/image.lm2#L34308)
 
   **Форма вызова [`glGetOcclusionQueryuivNV`](../../docs/core_catalog/bindings/image.lm2#L34308):**
 
   ```lm2
-  image\gpu\sdl\glGetOcclusionQueryuivNV(input_id input_pname input_params)
+  image.gpu\sdl\glGetOcclusionQueryuivNV(input_id input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:10785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10785) · [LMX adapter: image.lm2:34299](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-34299) · [gl.xml:14569](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14569)
@@ -1142,12 +1142,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetQueryBufferObjecti64v`](../../docs/core_catalog/bindings/image.lm2#L40480)
+- [`image.gpu\glGetQueryBufferObjecti64v`](../../docs/core_catalog/bindings/image.lm2#L40480)
 
   **Форма вызова [`glGetQueryBufferObjecti64v`](../../docs/core_catalog/bindings/image.lm2#L40480):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryBufferObjecti64v(input_id input_buffer input_pname input_offset)
+  image.gpu\sdl\glGetQueryBufferObjecti64v(input_id input_buffer input_pname input_offset)
   ```
 
   Источник: [SDL_opengl_glext.h:3111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-3111) · [LMX adapter: image.lm2:40468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-40468) · [glGetQueryObject.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetQueryObject.xml)
@@ -1158,12 +1158,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetQueryBufferObjectiv`](../../docs/core_catalog/bindings/image.lm2#L40490)
+- [`image.gpu\glGetQueryBufferObjectiv`](../../docs/core_catalog/bindings/image.lm2#L40490)
 
   **Форма вызова [`glGetQueryBufferObjectiv`](../../docs/core_catalog/bindings/image.lm2#L40490):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryBufferObjectiv(input_id input_buffer input_pname input_offset)
+  image.gpu\sdl\glGetQueryBufferObjectiv(input_id input_buffer input_pname input_offset)
   ```
 
   Источник: [SDL_opengl_glext.h:3112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-3112) · [LMX adapter: image.lm2:40468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-40468) · [glGetQueryObject.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetQueryObject.xml)
@@ -1174,12 +1174,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetQueryBufferObjectui64v`](../../docs/core_catalog/bindings/image.lm2#L40500)
+- [`image.gpu\glGetQueryBufferObjectui64v`](../../docs/core_catalog/bindings/image.lm2#L40500)
 
   **Форма вызова [`glGetQueryBufferObjectui64v`](../../docs/core_catalog/bindings/image.lm2#L40500):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryBufferObjectui64v(input_id input_buffer input_pname input_offset)
+  image.gpu\sdl\glGetQueryBufferObjectui64v(input_id input_buffer input_pname input_offset)
   ```
 
   Источник: [SDL_opengl_glext.h:3113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-3113) · [LMX adapter: image.lm2:40468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-40468) · [glGetQueryObject.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetQueryObject.xml)
@@ -1190,12 +1190,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetQueryBufferObjectuiv`](../../docs/core_catalog/bindings/image.lm2#L40510)
+- [`image.gpu\glGetQueryBufferObjectuiv`](../../docs/core_catalog/bindings/image.lm2#L40510)
 
   **Форма вызова [`glGetQueryBufferObjectuiv`](../../docs/core_catalog/bindings/image.lm2#L40510):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryBufferObjectuiv(input_id input_buffer input_pname input_offset)
+  image.gpu\sdl\glGetQueryBufferObjectuiv(input_id input_buffer input_pname input_offset)
   ```
 
   Источник: [SDL_opengl_glext.h:3114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-3114) · [LMX adapter: image.lm2:40468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-40468) · [glGetQueryObject.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetQueryObject.xml)
@@ -1206,12 +1206,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetQueryIndexediv`](../../docs/core_catalog/bindings/image.lm2#L22866)
+- [`image.gpu\glGetQueryIndexediv`](../../docs/core_catalog/bindings/image.lm2#L22866)
 
   **Форма вызова [`glGetQueryIndexediv`](../../docs/core_catalog/bindings/image.lm2#L22866):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryIndexediv(input_target input_index input_pname input_params)
+  image.gpu\sdl\glGetQueryIndexediv(input_target input_index input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:2100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2100) · [LMX adapter: image.lm2:22844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-22844) · [glGetQueryIndexed.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetQueryIndexed.xml)
@@ -1222,12 +1222,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetQueryObjecti64v`](../../docs/core_catalog/bindings/image.lm2#L34242)
+- [`image.gpu\glGetQueryObjecti64v`](../../docs/core_catalog/bindings/image.lm2#L34242)
 
   **Форма вызова [`glGetQueryObjecti64v`](../../docs/core_catalog/bindings/image.lm2#L34242):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryObjecti64v(input_id input_pname input_params)
+  image.gpu\sdl\glGetQueryObjecti64v(input_id input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:1885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1885) · [LMX adapter: image.lm2:34229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-34229) · [glGetQueryObject.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetQueryObject.xml)
@@ -1238,12 +1238,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetQueryObjecti64vEXT`](../../docs/core_catalog/bindings/image.lm2#L34253)
+- [`image.gpu\glGetQueryObjecti64vEXT`](../../docs/core_catalog/bindings/image.lm2#L34253)
 
   **Форма вызова [`glGetQueryObjecti64vEXT`](../../docs/core_catalog/bindings/image.lm2#L34253):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryObjecti64vEXT(input_id input_pname input_params)
+  image.gpu\sdl\glGetQueryObjecti64vEXT(input_id input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:8992](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-8992) · [LMX adapter: image.lm2:34229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-34229) · [glGetQueryObject.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetQueryObject.xml)
@@ -1254,12 +1254,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetQueryObjectiv`](../../docs/core_catalog/bindings/image.lm2#L33798)
+- [`image.gpu\glGetQueryObjectiv`](../../docs/core_catalog/bindings/image.lm2#L33798)
 
   **Форма вызова [`glGetQueryObjectiv`](../../docs/core_catalog/bindings/image.lm2#L33798):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryObjectiv(input_id input_pname input_params)
+  image.gpu\sdl\glGetQueryObjectiv(input_id input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:843](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-843) · [LMX adapter: image.lm2:33771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-33771) · [glGetQueryObject.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetQueryObject.xml)
@@ -1270,12 +1270,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetQueryObjectivARB`](../../docs/core_catalog/bindings/image.lm2#L33809)
+- [`image.gpu\glGetQueryObjectivARB`](../../docs/core_catalog/bindings/image.lm2#L33809)
 
   **Форма вызова [`glGetQueryObjectivARB`](../../docs/core_catalog/bindings/image.lm2#L33809):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryObjectivARB(input_id input_pname input_params)
+  image.gpu\sdl\glGetQueryObjectivARB(input_id input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:4144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4144) · [LMX adapter: image.lm2:33771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-33771) · [glGetQueryObject.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetQueryObject.xml)
@@ -1286,12 +1286,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetQueryObjectivEXT`](../../docs/core_catalog/bindings/image.lm2#L33833)
+- [`image.gpu\glGetQueryObjectivEXT`](../../docs/core_catalog/bindings/image.lm2#L33833)
 
   **Форма вызова [`glGetQueryObjectivEXT`](../../docs/core_catalog/bindings/image.lm2#L33833):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryObjectivEXT(input_id input_pname input_params)
+  image.gpu\sdl\glGetQueryObjectivEXT(input_id input_pname input_params)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:1303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-1303) · [LMX adapter: image.lm2:33820](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-33820) · [glGetQueryObject.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetQueryObject.xml)
@@ -1302,12 +1302,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetQueryObjectui64v`](../../docs/core_catalog/bindings/image.lm2#L34465)
+- [`image.gpu\glGetQueryObjectui64v`](../../docs/core_catalog/bindings/image.lm2#L34465)
 
   **Форма вызова [`glGetQueryObjectui64v`](../../docs/core_catalog/bindings/image.lm2#L34465):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryObjectui64v(input_id input_pname input_params)
+  image.gpu\sdl\glGetQueryObjectui64v(input_id input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:1886](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1886) · [LMX adapter: image.lm2:34452](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-34452) · [glGetQueryObject.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetQueryObject.xml)
@@ -1318,12 +1318,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetQueryObjectui64vEXT`](../../docs/core_catalog/bindings/image.lm2#L34476)
+- [`image.gpu\glGetQueryObjectui64vEXT`](../../docs/core_catalog/bindings/image.lm2#L34476)
 
   **Форма вызова [`glGetQueryObjectui64vEXT`](../../docs/core_catalog/bindings/image.lm2#L34476):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryObjectui64vEXT(input_id input_pname input_params)
+  image.gpu\sdl\glGetQueryObjectui64vEXT(input_id input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:8993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-8993) · [LMX adapter: image.lm2:34452](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-34452) · [glGetQueryObject.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetQueryObject.xml)
@@ -1334,12 +1334,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetQueryObjectuiv`](../../docs/core_catalog/bindings/image.lm2#L34319)
+- [`image.gpu\glGetQueryObjectuiv`](../../docs/core_catalog/bindings/image.lm2#L34319)
 
   **Форма вызова [`glGetQueryObjectuiv`](../../docs/core_catalog/bindings/image.lm2#L34319):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryObjectuiv(input_id input_pname input_params)
+  image.gpu\sdl\glGetQueryObjectuiv(input_id input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:844](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-844) · [LMX adapter: image.lm2:34299](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-34299) · [glGetQueryObject.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetQueryObject.xml)
@@ -1350,12 +1350,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetQueryObjectuivARB`](../../docs/core_catalog/bindings/image.lm2#L34330)
+- [`image.gpu\glGetQueryObjectuivARB`](../../docs/core_catalog/bindings/image.lm2#L34330)
 
   **Форма вызова [`glGetQueryObjectuivARB`](../../docs/core_catalog/bindings/image.lm2#L34330):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryObjectuivARB(input_id input_pname input_params)
+  image.gpu\sdl\glGetQueryObjectuivARB(input_id input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:4145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4145) · [LMX adapter: image.lm2:34299](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-34299) · [glGetQueryObject.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetQueryObject.xml)
@@ -1366,12 +1366,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetQueryObjectuivEXT`](../../docs/core_catalog/bindings/image.lm2#L34343)
+- [`image.gpu\glGetQueryObjectuivEXT`](../../docs/core_catalog/bindings/image.lm2#L34343)
 
   **Форма вызова [`glGetQueryObjectuivEXT`](../../docs/core_catalog/bindings/image.lm2#L34343):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryObjectuivEXT(input_id input_pname input_params)
+  image.gpu\sdl\glGetQueryObjectuivEXT(input_id input_pname input_params)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:1304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-1304) · [LMX adapter: image.lm2:34334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-34334) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1382,12 +1382,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetQueryiv`](../../docs/core_catalog/bindings/image.lm2#L16511)
+- [`image.gpu\glGetQueryiv`](../../docs/core_catalog/bindings/image.lm2#L16511)
 
   **Форма вызова [`glGetQueryiv`](../../docs/core_catalog/bindings/image.lm2#L16511):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryiv(input_target input_pname input_params)
+  image.gpu\sdl\glGetQueryiv(input_target input_pname input_params)
   ```
 
   <a id="worked-capi_632c1c680bb0f1b4"></a>
@@ -1397,7 +1397,7 @@ Query хранит результат измерения GPU, например �
 
   ```lm2
   if: hasItem
-      image\gpu\sdl\glGetQueryiv(target pname params)
+      image.gpu\sdl\glGetQueryiv(target pname params)
       calls += 1
   ```
 
@@ -1411,12 +1411,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetQueryivARB`](../../docs/core_catalog/bindings/image.lm2#L16521)
+- [`image.gpu\glGetQueryivARB`](../../docs/core_catalog/bindings/image.lm2#L16521)
 
   **Форма вызова [`glGetQueryivARB`](../../docs/core_catalog/bindings/image.lm2#L16521):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryivARB(input_target input_pname input_params)
+  image.gpu\sdl\glGetQueryivARB(input_target input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:4143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4143) · [LMX adapter: image.lm2:16401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-16401) · [glGetQueryiv.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetQueryiv.xml)
@@ -1427,12 +1427,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetQueryivEXT`](../../docs/core_catalog/bindings/image.lm2#L16658)
+- [`image.gpu\glGetQueryivEXT`](../../docs/core_catalog/bindings/image.lm2#L16658)
 
   **Форма вызова [`glGetQueryivEXT`](../../docs/core_catalog/bindings/image.lm2#L16658):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryivEXT(input_target input_pname input_params)
+  image.gpu\sdl\glGetQueryivEXT(input_target input_pname input_params)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:1302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-1302) · [LMX adapter: image.lm2:16650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-16650) · [gl.xml:15187](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L15187)
@@ -1443,12 +1443,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glMulticastGetQueryObjecti64vNV`](../../docs/core_catalog/bindings/image.lm2#L40705)
+- [`image.gpu\glMulticastGetQueryObjecti64vNV`](../../docs/core_catalog/bindings/image.lm2#L40705)
 
   **Форма вызова [`glMulticastGetQueryObjecti64vNV`](../../docs/core_catalog/bindings/image.lm2#L40705):**
 
   ```lm2
-  image\gpu\sdl\glMulticastGetQueryObjecti64vNV(input_gpu input_id input_pname input_params)
+  image.gpu\sdl\glMulticastGetQueryObjecti64vNV(input_gpu input_id input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:10457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10457) · [LMX adapter: image.lm2:40695](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-40695) · [gl.xml:19241](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L19241)
@@ -1459,12 +1459,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glMulticastGetQueryObjectivNV`](../../docs/core_catalog/bindings/image.lm2#L40620)
+- [`image.gpu\glMulticastGetQueryObjectivNV`](../../docs/core_catalog/bindings/image.lm2#L40620)
 
   **Форма вызова [`glMulticastGetQueryObjectivNV`](../../docs/core_catalog/bindings/image.lm2#L40620):**
 
   ```lm2
-  image\gpu\sdl\glMulticastGetQueryObjectivNV(input_gpu input_id input_pname input_params)
+  image.gpu\sdl\glMulticastGetQueryObjectivNV(input_gpu input_id input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:10455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10455) · [LMX adapter: image.lm2:40610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-40610) · [gl.xml:19248](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L19248)
@@ -1475,12 +1475,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glMulticastGetQueryObjectui64vNV`](../../docs/core_catalog/bindings/image.lm2#L40755)
+- [`image.gpu\glMulticastGetQueryObjectui64vNV`](../../docs/core_catalog/bindings/image.lm2#L40755)
 
   **Форма вызова [`glMulticastGetQueryObjectui64vNV`](../../docs/core_catalog/bindings/image.lm2#L40755):**
 
   ```lm2
-  image\gpu\sdl\glMulticastGetQueryObjectui64vNV(input_gpu input_id input_pname input_params)
+  image.gpu\sdl\glMulticastGetQueryObjectui64vNV(input_gpu input_id input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:10458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10458) · [LMX adapter: image.lm2:40745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-40745) · [gl.xml:19255](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L19255)
@@ -1491,12 +1491,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glMulticastGetQueryObjectuivNV`](../../docs/core_catalog/bindings/image.lm2#L40740)
+- [`image.gpu\glMulticastGetQueryObjectuivNV`](../../docs/core_catalog/bindings/image.lm2#L40740)
 
   **Форма вызова [`glMulticastGetQueryObjectuivNV`](../../docs/core_catalog/bindings/image.lm2#L40740):**
 
   ```lm2
-  image\gpu\sdl\glMulticastGetQueryObjectuivNV(input_gpu input_id input_pname input_params)
+  image.gpu\sdl\glMulticastGetQueryObjectuivNV(input_gpu input_id input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:10456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10456) · [LMX adapter: image.lm2:40730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-40730) · [gl.xml:19262](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L19262)
@@ -1518,14 +1518,14 @@ Query хранит результат измерения GPU, например �
 | `desc` | Описание, для которого вычисляются значения по умолчанию. |
 | `fmt`, `width`, `height`, `row_align_bytes` | Формат пикселей, размеры изображения и требуемое выравнивание строк в байтах при расчёте pitch. |
 
-- [`image\gpu\scb_query_cmdbuf_info`](../../docs/core_catalog/bindings/image.lm2#L56911)
+- [`image.gpu\scb_query_cmdbuf_info`](../../docs/core_catalog/bindings/image.lm2#L56911)
 
   запросить свойства текущего командного buffer
 
   **Форма вызова [`scb_query_cmdbuf_info`](../../docs/core_catalog/bindings/image.lm2#L56911):**
 
   ```lm2
-  image\gpu\sokol\scb_query_cmdbuf_info(input_cb)
+  image.gpu\sokol\scb_query_cmdbuf_info(input_cb)
   ```
 
   **Реализация в заголовке:** [sokol_cmdbuf.h:1305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-1305) · [LMX adapter: image.lm2:56905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56905)
@@ -1538,14 +1538,14 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\scb_query_cmdbuf_state`](../../docs/core_catalog/bindings/image.lm2#L56921)
+- [`image.gpu\scb_query_cmdbuf_state`](../../docs/core_catalog/bindings/image.lm2#L56921)
 
   состояние ресурса command buffer запроса (действительно, неудачно, недействительно)
 
   **Форма вызова [`scb_query_cmdbuf_state`](../../docs/core_catalog/bindings/image.lm2#L56921):**
 
   ```lm2
-  image\gpu\sokol\scb_query_cmdbuf_state(input_cb)
+  image.gpu\sokol\scb_query_cmdbuf_state(input_cb)
   ```
 
   **Реализация в заголовке:** [sokol_cmdbuf.h:1299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-1299) · [LMX adapter: image.lm2:56915](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56915)
@@ -1558,14 +1558,14 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sfb_query_framebuffer_desc`](../../docs/core_catalog/bindings/image.lm2#L56972)
+- [`image.gpu\sfb_query_framebuffer_desc`](../../docs/core_catalog/bindings/image.lm2#L56972)
 
   запросить описание framebuffer с исправленными значениями по умолчанию
 
   **Форма вызова [`sfb_query_framebuffer_desc`](../../docs/core_catalog/bindings/image.lm2#L56972):**
 
   ```lm2
-  image\gpu\sokol\sfb_query_framebuffer_desc(input_fb)
+  image.gpu\sokol\sfb_query_framebuffer_desc(input_fb)
   ```
 
   **Реализация в заголовке:** [sokol_framebuffer.h:5594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-5594) · [LMX adapter: image.lm2:56966](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56966)
@@ -1578,14 +1578,14 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sfb_query_framebuffer_info`](../../docs/core_catalog/bindings/image.lm2#L56982)
+- [`image.gpu\sfb_query_framebuffer_info`](../../docs/core_catalog/bindings/image.lm2#L56982)
 
   запросить текущие свойства фреймбуфера
 
   **Форма вызова [`sfb_query_framebuffer_info`](../../docs/core_catalog/bindings/image.lm2#L56982):**
 
   ```lm2
-  image\gpu\sokol\sfb_query_framebuffer_info(input_fb)
+  image.gpu\sokol\sfb_query_framebuffer_info(input_fb)
   ```
 
   **Реализация в заголовке:** [sokol_framebuffer.h:5560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-5560) · [LMX adapter: image.lm2:56976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56976)
@@ -1598,14 +1598,14 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sfb_query_framebuffer_state`](../../docs/core_catalog/bindings/image.lm2#L56992)
+- [`image.gpu\sfb_query_framebuffer_state`](../../docs/core_catalog/bindings/image.lm2#L56992)
 
   запрос состояния ресурса framebuffer (действителен или недействителен)
 
   **Форма вызова [`sfb_query_framebuffer_state`](../../docs/core_catalog/bindings/image.lm2#L56992):**
 
   ```lm2
-  image\gpu\sokol\sfb_query_framebuffer_state(input_fb)
+  image.gpu\sokol\sfb_query_framebuffer_state(input_fb)
   ```
 
   **Реализация в заголовке:** [sokol_framebuffer.h:5554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-5554) · [LMX adapter: image.lm2:56986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56986)
@@ -1618,14 +1618,14 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_d3d11_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L57090)
+- [`image.gpu\sg_d3d11_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L57090)
 
   D3D11: получить object ресурсов внутреннего buffer.
 
   **Форма вызова [`sg_d3d11_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L57090):**
 
   ```lm2
-  image\gpu\sokol\sg_d3d11_query_buffer_info(input_buf)
+  image.gpu\sokol\sg_d3d11_query_buffer_info(input_buf)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30564) · [LMX adapter: image.lm2:57084](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57084)
@@ -1638,14 +1638,14 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_d3d11_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L57223)
+- [`image.gpu\sg_d3d11_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L57223)
 
   D3D11: получить внутренние object ресурсов изображения.
 
   **Форма вызова [`sg_d3d11_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L57223):**
 
   ```lm2
-  image\gpu\sokol\sg_d3d11_query_image_info(input_img)
+  image.gpu\sokol\sg_d3d11_query_image_info(input_img)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30578) · [LMX adapter: image.lm2:57217](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57217)
@@ -1658,14 +1658,14 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_d3d11_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L57346)
+- [`image.gpu\sg_d3d11_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L57346)
 
   D3D11: получить object ресурсов внутреннего конвейера.
 
   **Форма вызова [`sg_d3d11_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L57346):**
 
   ```lm2
-  image\gpu\sokol\sg_d3d11_query_pipeline_info(input_pip)
+  image.gpu\sokol\sg_d3d11_query_pipeline_info(input_pip)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30626) · [LMX adapter: image.lm2:57340](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57340)
@@ -1678,14 +1678,14 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_d3d11_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L57442)
+- [`image.gpu\sg_d3d11_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L57442)
 
   D3D11: получить внутренние object ресурсов сэмплера.
 
   **Форма вызова [`sg_d3d11_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L57442):**
 
   ```lm2
-  image\gpu\sokol\sg_d3d11_query_sampler_info(input_smp)
+  image.gpu\sokol\sg_d3d11_query_sampler_info(input_smp)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30594) · [LMX adapter: image.lm2:57436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57436)
@@ -1698,14 +1698,14 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_d3d11_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L57533)
+- [`image.gpu\sg_d3d11_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L57533)
 
   D3D11: получить внутренние object ресурсов shader.
 
   **Форма вызова [`sg_d3d11_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L57533):**
 
   ```lm2
-  image\gpu\sokol\sg_d3d11_query_shader_info(input_shd)
+  image.gpu\sokol\sg_d3d11_query_shader_info(input_shd)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30608) · [LMX adapter: image.lm2:57527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57527)
@@ -1718,14 +1718,14 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_d3d11_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L57633)
+- [`image.gpu\sg_d3d11_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L57633)
 
   D3D11: получить object ресурсов внутреннего представления.
 
   **Форма вызова [`sg_d3d11_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L57633):**
 
   ```lm2
-  image\gpu\sokol\sg_d3d11_query_view_info(input_view)
+  image.gpu\sokol\sg_d3d11_query_view_info(input_view)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30643) · [LMX adapter: image.lm2:57627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57627)
@@ -1738,14 +1738,14 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_gl_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L57100)
+- [`image.gpu\sg_gl_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L57100)
 
   GL: получить object ресурсов внутреннего buffer.
 
   **Форма вызова [`sg_gl_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L57100):**
 
   ```lm2
-  image\gpu\sokol\sg_gl_query_buffer_info(input_buf)
+  image.gpu\sokol\sg_gl_query_buffer_info(input_buf)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30937) · [LMX adapter: image.lm2:57094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57094)
@@ -1758,14 +1758,14 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_gl_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L57233)
+- [`image.gpu\sg_gl_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L57233)
 
   GL: получить внутренние object ресурсов изображения.
 
   **Форма вызова [`sg_gl_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L57233):**
 
   ```lm2
-  image\gpu\sokol\sg_gl_query_image_info(input_img)
+  image.gpu\sokol\sg_gl_query_image_info(input_img)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30954) · [LMX adapter: image.lm2:57227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57227)
@@ -1778,14 +1778,14 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_gl_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L57452)
+- [`image.gpu\sg_gl_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L57452)
 
   GL: получить внутренние object ресурсов сэмплера.
 
   **Форма вызова [`sg_gl_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L57452):**
 
   ```lm2
-  image\gpu\sokol\sg_gl_query_sampler_info(input_smp)
+  image.gpu\sokol\sg_gl_query_sampler_info(input_smp)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30972) · [LMX adapter: image.lm2:57446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57446)
@@ -1798,14 +1798,14 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_gl_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L57543)
+- [`image.gpu\sg_gl_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L57543)
 
   GL: получить внутренние object ресурсов shader.
 
   **Форма вызова [`sg_gl_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L57543):**
 
   ```lm2
-  image\gpu\sokol\sg_gl_query_shader_info(input_shd)
+  image.gpu\sokol\sg_gl_query_shader_info(input_shd)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30986) · [LMX adapter: image.lm2:57537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57537)
@@ -1818,14 +1818,14 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_gl_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L57643)
+- [`image.gpu\sg_gl_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L57643)
 
   GL: получить object ресурсов внутреннего представления.
 
   **Форма вызова [`sg_gl_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L57643):**
 
   ```lm2
-  image\gpu\sokol\sg_gl_query_view_info(input_view)
+  image.gpu\sokol\sg_gl_query_view_info(input_view)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:31000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-31000) · [LMX adapter: image.lm2:57637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57637)
@@ -1838,14 +1838,14 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_mtl_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L57110)
+- [`image.gpu\sg_mtl_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L57110)
 
   Metal: получить внутренние object ресурсов buffer, созданные с помощью __bridge.
 
   **Форма вызова [`sg_mtl_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L57110):**
 
   ```lm2
-  image\gpu\sokol\sg_mtl_query_buffer_info(input_buf)
+  image.gpu\sokol\sg_mtl_query_buffer_info(input_buf)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30708) · [LMX adapter: image.lm2:57104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57104)
@@ -1858,14 +1858,14 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_mtl_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L57279)
+- [`image.gpu\sg_mtl_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L57279)
 
   Металл: получить внутренние object ресурсов изображения, преобразованные в __bridge.
 
   **Форма вызова [`sg_mtl_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L57279):**
 
   ```lm2
-  image\gpu\sokol\sg_mtl_query_image_info(input_img)
+  image.gpu\sokol\sg_mtl_query_image_info(input_img)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30727](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30727) · [LMX adapter: image.lm2:57273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57273)
@@ -1878,14 +1878,14 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_mtl_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L57356)
+- [`image.gpu\sg_mtl_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L57356)
 
   Металл: получите внутренние object ресурсов трубопровода, отлитые из __bridge.
 
   **Форма вызова [`sg_mtl_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L57356):**
 
   ```lm2
-  image\gpu\sokol\sg_mtl_query_pipeline_info(input_pip)
+  image.gpu\sokol\sg_mtl_query_pipeline_info(input_pip)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30791) · [LMX adapter: image.lm2:57350](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57350)
@@ -1898,14 +1898,14 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_mtl_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L57462)
+- [`image.gpu\sg_mtl_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L57462)
 
   Металл: получите внутренние object ресурсов сэмплера, созданные с помощью __bridge.
 
   **Форма вызова [`sg_mtl_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L57462):**
 
   ```lm2
-  image\gpu\sokol\sg_mtl_query_sampler_info(input_smp)
+  image.gpu\sokol\sg_mtl_query_sampler_info(input_smp)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30746) · [LMX adapter: image.lm2:57456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57456)
@@ -1918,14 +1918,14 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_mtl_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L57553)
+- [`image.gpu\sg_mtl_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L57553)
 
   Металл: получите внутренние object ресурсов shader, созданные с помощью __bridge.
 
   **Форма вызова [`sg_mtl_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L57553):**
 
   ```lm2
-  image\gpu\sokol\sg_mtl_query_shader_info(input_shd)
+  image.gpu\sokol\sg_mtl_query_shader_info(input_shd)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30762) · [LMX adapter: image.lm2:57547](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57547)
@@ -1938,12 +1938,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_query_backend`](../../docs/core_catalog/bindings/image.lm2#L56034)
+- [`image.gpu\sg_query_backend`](../../docs/core_catalog/bindings/image.lm2#L56034)
 
   **Форма вызова [`sg_query_backend`](../../docs/core_catalog/bindings/image.lm2#L56034):**
 
   ```lm2
-  image\gpu\sokol\sg_query_backend()
+  image.gpu\sokol\sg_query_backend()
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:28827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-28827) · [LMX adapter: image.lm2:56022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56022)
@@ -1956,14 +1956,14 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_query_buffer_defaults`](../../docs/core_catalog/bindings/image.lm2#L56585)
+- [`image.gpu\sg_query_buffer_defaults`](../../docs/core_catalog/bindings/image.lm2#L56585)
 
   получить структуру описания создания ресурса с заменой их значений по умолчанию
 
   **Форма вызова [`sg_query_buffer_defaults`](../../docs/core_catalog/bindings/image.lm2#L56585):**
 
   ```lm2
-  image\gpu\sokol\sg_query_buffer_defaults(input_desc)
+  image.gpu\sokol\sg_query_buffer_defaults(input_desc)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30518) · [LMX adapter: image.lm2:56579](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56579)
@@ -1976,14 +1976,14 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_query_buffer_desc`](../../docs/core_catalog/bindings/image.lm2#L57061)
+- [`image.gpu\sg_query_buffer_desc`](../../docs/core_catalog/bindings/image.lm2#L57061)
 
   получить структуры desc, соответствующие конкретному ресурсу (обратите внимание, что не все атрибуты создания могут быть предоставлены)
 
   **Форма вызова [`sg_query_buffer_desc`](../../docs/core_catalog/bindings/image.lm2#L57061):**
 
   ```lm2
-  image\gpu\sokol\sg_query_buffer_desc(input_buf)
+  image.gpu\sokol\sg_query_buffer_desc(input_buf)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30229) · [LMX adapter: image.lm2:57055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57055)
@@ -1996,14 +1996,14 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L57071)
+- [`image.gpu\sg_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L57071)
 
   получить информацию времени выполнения о ресурсе
 
   **Форма вызова [`sg_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L57071):**
 
   ```lm2
-  image\gpu\sokol\sg_query_buffer_info(input_buf)
+  image.gpu\sokol\sg_query_buffer_info(input_buf)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30143) · [LMX adapter: image.lm2:57065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57065)
@@ -2016,14 +2016,14 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_query_buffer_size`](../../docs/core_catalog/bindings/image.lm2#L57140)
+- [`image.gpu\sg_query_buffer_size`](../../docs/core_catalog/bindings/image.lm2#L57140)
 
   различные function запроса
 
   **Форма вызова [`sg_query_buffer_size`](../../docs/core_catalog/bindings/image.lm2#L57140):**
 
   ```lm2
-  image\gpu\sokol\sg_query_buffer_size(input_buf)
+  image.gpu\sokol\sg_query_buffer_size(input_buf)
   ```
 
   <a id="worked-capi_5c8f02a8b41b6479"></a>
@@ -2032,7 +2032,7 @@ Query хранит результат измерения GPU, например �
   Сравним результат `sg_query_buffer_size` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :size_t image\gpu\sokol\sg_query_buffer_size(buf)
+  measured :size_t image.gpu\sokol\sg_query_buffer_size(buf)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -2048,14 +2048,14 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_query_buffer_state`](../../docs/core_catalog/bindings/image.lm2#L57120)
+- [`image.gpu\sg_query_buffer_state`](../../docs/core_catalog/bindings/image.lm2#L57120)
 
   получить текущее состояние ресурса (INITIAL, ALLOC, VALID, FAILED, INVALID)
 
   **Форма вызова [`sg_query_buffer_state`](../../docs/core_catalog/bindings/image.lm2#L57120):**
 
   ```lm2
-  image\gpu\sokol\sg_query_buffer_state(input_buf)
+  image.gpu\sokol\sg_query_buffer_state(input_buf)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:29293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29293) · [LMX adapter: image.lm2:57114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57114)
@@ -2068,12 +2068,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_query_buffer_usage`](../../docs/core_catalog/bindings/image.lm2#L57080)
+- [`image.gpu\sg_query_buffer_usage`](../../docs/core_catalog/bindings/image.lm2#L57080)
 
   **Форма вызова [`sg_query_buffer_usage`](../../docs/core_catalog/bindings/image.lm2#L57080):**
 
   ```lm2
-  image\gpu\sokol\sg_query_buffer_usage(input_buf)
+  image.gpu\sokol\sg_query_buffer_usage(input_buf)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30249) · [LMX adapter: image.lm2:57075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57075)
@@ -2086,14 +2086,14 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_query_desc`](../../docs/core_catalog/bindings/image.lm2#L56052)
+- [`image.gpu\sg_query_desc`](../../docs/core_catalog/bindings/image.lm2#L56052)
 
   получение информации
 
   **Форма вызова [`sg_query_desc`](../../docs/core_catalog/bindings/image.lm2#L56052):**
 
   ```lm2
-  image\gpu\sokol\sg_query_desc()
+  image.gpu\sokol\sg_query_desc()
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:28822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-28822) · [LMX adapter: image.lm2:56046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56046)
@@ -2106,12 +2106,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_query_features`](../../docs/core_catalog/bindings/image.lm2#L56068)
+- [`image.gpu\sg_query_features`](../../docs/core_catalog/bindings/image.lm2#L56068)
 
   **Форма вызова [`sg_query_features`](../../docs/core_catalog/bindings/image.lm2#L56068):**
 
   ```lm2
-  image\gpu\sokol\sg_query_features()
+  image.gpu\sokol\sg_query_features()
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:28832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-28832) · [LMX adapter: image.lm2:56063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56063)
@@ -2124,12 +2124,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_query_image_defaults`](../../docs/core_catalog/bindings/image.lm2#L56645)
+- [`image.gpu\sg_query_image_defaults`](../../docs/core_catalog/bindings/image.lm2#L56645)
 
   **Форма вызова [`sg_query_image_defaults`](../../docs/core_catalog/bindings/image.lm2#L56645):**
 
   ```lm2
-  image\gpu\sokol\sg_query_image_defaults(input_desc)
+  image.gpu\sokol\sg_query_image_defaults(input_desc)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30523) · [LMX adapter: image.lm2:56640](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56640)
@@ -2142,12 +2142,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_query_image_desc`](../../docs/core_catalog/bindings/image.lm2#L57242)
+- [`image.gpu\sg_query_image_desc`](../../docs/core_catalog/bindings/image.lm2#L57242)
 
   **Форма вызова [`sg_query_image_desc`](../../docs/core_catalog/bindings/image.lm2#L57242):**
 
   ```lm2
-  image\gpu\sokol\sg_query_image_desc(input_img)
+  image.gpu\sokol\sg_query_image_desc(input_img)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30259) · [LMX adapter: image.lm2:57237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57237)
@@ -2160,12 +2160,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_query_image_height`](../../docs/core_catalog/bindings/image.lm2#L57193)
+- [`image.gpu\sg_query_image_height`](../../docs/core_catalog/bindings/image.lm2#L57193)
 
   **Форма вызова [`sg_query_image_height`](../../docs/core_catalog/bindings/image.lm2#L57193):**
 
   ```lm2
-  image\gpu\sokol\sg_query_image_height(input_img)
+  image.gpu\sokol\sg_query_image_height(input_img)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30294) · [LMX adapter: image.lm2:57188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57188)
@@ -2178,12 +2178,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L57251)
+- [`image.gpu\sg_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L57251)
 
   **Форма вызова [`sg_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L57251):**
 
   ```lm2
-  image\gpu\sokol\sg_query_image_info(input_img)
+  image.gpu\sokol\sg_query_image_info(input_img)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30162) · [LMX adapter: image.lm2:57246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57246)
@@ -2196,12 +2196,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_query_image_num_mipmaps`](../../docs/core_catalog/bindings/image.lm2#L57198)
+- [`image.gpu\sg_query_image_num_mipmaps`](../../docs/core_catalog/bindings/image.lm2#L57198)
 
   **Форма вызова [`sg_query_image_num_mipmaps`](../../docs/core_catalog/bindings/image.lm2#L57198):**
 
   ```lm2
-  image\gpu\sokol\sg_query_image_num_mipmaps(input_img)
+  image.gpu\sokol\sg_query_image_num_mipmaps(input_img)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30312) · [LMX adapter: image.lm2:57188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57188)
@@ -2214,12 +2214,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_query_image_num_slices`](../../docs/core_catalog/bindings/image.lm2#L57203)
+- [`image.gpu\sg_query_image_num_slices`](../../docs/core_catalog/bindings/image.lm2#L57203)
 
   **Форма вызова [`sg_query_image_num_slices`](../../docs/core_catalog/bindings/image.lm2#L57203):**
 
   ```lm2
-  image\gpu\sokol\sg_query_image_num_slices(input_img)
+  image.gpu\sokol\sg_query_image_num_slices(input_img)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30303) · [LMX adapter: image.lm2:57188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57188)
@@ -2232,12 +2232,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_query_image_pixelformat`](../../docs/core_catalog/bindings/image.lm2#L57288)
+- [`image.gpu\sg_query_image_pixelformat`](../../docs/core_catalog/bindings/image.lm2#L57288)
 
   **Форма вызова [`sg_query_image_pixelformat`](../../docs/core_catalog/bindings/image.lm2#L57288):**
 
   ```lm2
-  image\gpu\sokol\sg_query_image_pixelformat(input_img)
+  image.gpu\sokol\sg_query_image_pixelformat(input_img)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30321) · [LMX adapter: image.lm2:57283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57283)
@@ -2250,12 +2250,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_query_image_sample_count`](../../docs/core_catalog/bindings/image.lm2#L57208)
+- [`image.gpu\sg_query_image_sample_count`](../../docs/core_catalog/bindings/image.lm2#L57208)
 
   **Форма вызова [`sg_query_image_sample_count`](../../docs/core_catalog/bindings/image.lm2#L57208):**
 
   ```lm2
-  image\gpu\sokol\sg_query_image_sample_count(input_img)
+  image.gpu\sokol\sg_query_image_sample_count(input_img)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30340) · [LMX adapter: image.lm2:57188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57188)
@@ -2268,12 +2268,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_query_image_state`](../../docs/core_catalog/bindings/image.lm2#L57297)
+- [`image.gpu\sg_query_image_state`](../../docs/core_catalog/bindings/image.lm2#L57297)
 
   **Форма вызова [`sg_query_image_state`](../../docs/core_catalog/bindings/image.lm2#L57297):**
 
   ```lm2
-  image\gpu\sokol\sg_query_image_state(input_img)
+  image.gpu\sokol\sg_query_image_state(input_img)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:29300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29300) · [LMX adapter: image.lm2:57292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57292)
@@ -2286,12 +2286,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_query_image_type`](../../docs/core_catalog/bindings/image.lm2#L57260)
+- [`image.gpu\sg_query_image_type`](../../docs/core_catalog/bindings/image.lm2#L57260)
 
   **Форма вызова [`sg_query_image_type`](../../docs/core_catalog/bindings/image.lm2#L57260):**
 
   ```lm2
-  image\gpu\sokol\sg_query_image_type(input_img)
+  image.gpu\sokol\sg_query_image_type(input_img)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30276) · [LMX adapter: image.lm2:57255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57255)
@@ -2304,12 +2304,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_query_image_usage`](../../docs/core_catalog/bindings/image.lm2#L57269)
+- [`image.gpu\sg_query_image_usage`](../../docs/core_catalog/bindings/image.lm2#L57269)
 
   **Форма вызова [`sg_query_image_usage`](../../docs/core_catalog/bindings/image.lm2#L57269):**
 
   ```lm2
-  image\gpu\sokol\sg_query_image_usage(input_img)
+  image.gpu\sokol\sg_query_image_usage(input_img)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30330) · [LMX adapter: image.lm2:57264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57264)
@@ -2322,12 +2322,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_query_image_width`](../../docs/core_catalog/bindings/image.lm2#L57213)
+- [`image.gpu\sg_query_image_width`](../../docs/core_catalog/bindings/image.lm2#L57213)
 
   **Форма вызова [`sg_query_image_width`](../../docs/core_catalog/bindings/image.lm2#L57213):**
 
   ```lm2
-  image\gpu\sokol\sg_query_image_width(input_img)
+  image.gpu\sokol\sg_query_image_width(input_img)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30285) · [LMX adapter: image.lm2:57188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57188)
@@ -2340,12 +2340,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_query_limits`](../../docs/core_catalog/bindings/image.lm2#L56084)
+- [`image.gpu\sg_query_limits`](../../docs/core_catalog/bindings/image.lm2#L56084)
 
   **Форма вызова [`sg_query_limits`](../../docs/core_catalog/bindings/image.lm2#L56084):**
 
   ```lm2
-  image\gpu\sokol\sg_query_limits()
+  image.gpu\sokol\sg_query_limits()
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:28837](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-28837) · [LMX adapter: image.lm2:56079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56079)
@@ -2358,12 +2358,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_query_pass_state`](../../docs/core_catalog/bindings/image.lm2#L56092)
+- [`image.gpu\sg_query_pass_state`](../../docs/core_catalog/bindings/image.lm2#L56092)
 
   **Форма вызова [`sg_query_pass_state`](../../docs/core_catalog/bindings/image.lm2#L56092):**
 
   ```lm2
-  image\gpu\sokol\sg_query_pass_state()
+  image.gpu\sokol\sg_query_pass_state()
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:28879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-28879) · [LMX adapter: image.lm2:56087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56087)
@@ -2376,12 +2376,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_query_pipeline_defaults`](../../docs/core_catalog/bindings/image.lm2#L56674)
+- [`image.gpu\sg_query_pipeline_defaults`](../../docs/core_catalog/bindings/image.lm2#L56674)
 
   **Форма вызова [`sg_query_pipeline_defaults`](../../docs/core_catalog/bindings/image.lm2#L56674):**
 
   ```lm2
-  image\gpu\sokol\sg_query_pipeline_defaults(input_desc)
+  image.gpu\sokol\sg_query_pipeline_defaults(input_desc)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30538) · [LMX adapter: image.lm2:56669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56669)
@@ -2394,12 +2394,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_query_pipeline_desc`](../../docs/core_catalog/bindings/image.lm2#L57365)
+- [`image.gpu\sg_query_pipeline_desc`](../../docs/core_catalog/bindings/image.lm2#L57365)
 
   **Форма вызова [`sg_query_pipeline_desc`](../../docs/core_catalog/bindings/image.lm2#L57365):**
 
   ```lm2
-  image\gpu\sokol\sg_query_pipeline_desc(input_pip)
+  image.gpu\sokol\sg_query_pipeline_desc(input_pip)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30449) · [LMX adapter: image.lm2:57360](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57360)
@@ -2412,12 +2412,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L57374)
+- [`image.gpu\sg_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L57374)
 
   **Форма вызова [`sg_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L57374):**
 
   ```lm2
-  image\gpu\sokol\sg_query_pipeline_info(input_pip)
+  image.gpu\sokol\sg_query_pipeline_info(input_pip)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30205) · [LMX adapter: image.lm2:57369](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57369)
@@ -2430,12 +2430,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_query_pipeline_state`](../../docs/core_catalog/bindings/image.lm2#L57383)
+- [`image.gpu\sg_query_pipeline_state`](../../docs/core_catalog/bindings/image.lm2#L57383)
 
   **Форма вызова [`sg_query_pipeline_state`](../../docs/core_catalog/bindings/image.lm2#L57383):**
 
   ```lm2
-  image\gpu\sokol\sg_query_pipeline_state(input_pip)
+  image.gpu\sokol\sg_query_pipeline_state(input_pip)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:29321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29321) · [LMX adapter: image.lm2:57378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57378)
@@ -2448,12 +2448,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_query_pixelformat`](../../docs/core_catalog/bindings/image.lm2#L57431)
+- [`image.gpu\sg_query_pixelformat`](../../docs/core_catalog/bindings/image.lm2#L57431)
 
   **Форма вызова [`sg_query_pixelformat`](../../docs/core_catalog/bindings/image.lm2#L57431):**
 
   ```lm2
-  image\gpu\sokol\sg_query_pixelformat(input_fmt)
+  image.gpu\sokol\sg_query_pixelformat(input_fmt)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:28842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-28842) · [LMX adapter: image.lm2:57426](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57426)
@@ -2466,12 +2466,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_query_row_pitch`](../../docs/core_catalog/bindings/image.lm2#L55406)
+- [`image.gpu\sg_query_row_pitch`](../../docs/core_catalog/bindings/image.lm2#L55406)
 
   **Форма вызова [`sg_query_row_pitch`](../../docs/core_catalog/bindings/image.lm2#L55406):**
 
   ```lm2
-  image\gpu\sokol\sg_query_row_pitch(input_fmt input_width input_row_align_bytes)
+  image.gpu\sokol\sg_query_row_pitch(input_fmt input_width input_row_align_bytes)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:28863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-28863) · [LMX adapter: image.lm2:55398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55398)
@@ -2484,12 +2484,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_query_sampler_defaults`](../../docs/core_catalog/bindings/image.lm2#L56703)
+- [`image.gpu\sg_query_sampler_defaults`](../../docs/core_catalog/bindings/image.lm2#L56703)
 
   **Форма вызова [`sg_query_sampler_defaults`](../../docs/core_catalog/bindings/image.lm2#L56703):**
 
   ```lm2
-  image\gpu\sokol\sg_query_sampler_defaults(input_desc)
+  image.gpu\sokol\sg_query_sampler_defaults(input_desc)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30528) · [LMX adapter: image.lm2:56698](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56698)
@@ -2502,12 +2502,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_query_sampler_desc`](../../docs/core_catalog/bindings/image.lm2#L57480)
+- [`image.gpu\sg_query_sampler_desc`](../../docs/core_catalog/bindings/image.lm2#L57480)
 
   **Форма вызова [`sg_query_sampler_desc`](../../docs/core_catalog/bindings/image.lm2#L57480):**
 
   ```lm2
-  image\gpu\sokol\sg_query_sampler_desc(input_smp)
+  image.gpu\sokol\sg_query_sampler_desc(input_smp)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30381) · [LMX adapter: image.lm2:57475](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57475)
@@ -2520,12 +2520,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L57489)
+- [`image.gpu\sg_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L57489)
 
   **Форма вызова [`sg_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L57489):**
 
   ```lm2
-  image\gpu\sokol\sg_query_sampler_info(input_smp)
+  image.gpu\sokol\sg_query_sampler_info(input_smp)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30181) · [LMX adapter: image.lm2:57484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57484)
@@ -2538,12 +2538,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_query_sampler_state`](../../docs/core_catalog/bindings/image.lm2#L57471)
+- [`image.gpu\sg_query_sampler_state`](../../docs/core_catalog/bindings/image.lm2#L57471)
 
   **Форма вызова [`sg_query_sampler_state`](../../docs/core_catalog/bindings/image.lm2#L57471):**
 
   ```lm2
-  image\gpu\sokol\sg_query_sampler_state(input_smp)
+  image.gpu\sokol\sg_query_sampler_state(input_smp)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:29307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29307) · [LMX adapter: image.lm2:57466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57466)
@@ -2556,12 +2556,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_query_shader_defaults`](../../docs/core_catalog/bindings/image.lm2#L56722)
+- [`image.gpu\sg_query_shader_defaults`](../../docs/core_catalog/bindings/image.lm2#L56722)
 
   **Форма вызова [`sg_query_shader_defaults`](../../docs/core_catalog/bindings/image.lm2#L56722):**
 
   ```lm2
-  image\gpu\sokol\sg_query_shader_defaults(input_desc)
+  image.gpu\sokol\sg_query_shader_defaults(input_desc)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30533) · [LMX adapter: image.lm2:56717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56717)
@@ -2574,12 +2574,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_query_shader_desc`](../../docs/core_catalog/bindings/image.lm2#L57571)
+- [`image.gpu\sg_query_shader_desc`](../../docs/core_catalog/bindings/image.lm2#L57571)
 
   **Форма вызова [`sg_query_shader_desc`](../../docs/core_catalog/bindings/image.lm2#L57571):**
 
   ```lm2
-  image\gpu\sokol\sg_query_shader_desc(input_shd)
+  image.gpu\sokol\sg_query_shader_desc(input_shd)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30401) · [LMX adapter: image.lm2:57566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57566)
@@ -2592,12 +2592,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L57580)
+- [`image.gpu\sg_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L57580)
 
   **Форма вызова [`sg_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L57580):**
 
   ```lm2
-  image\gpu\sokol\sg_query_shader_info(input_shd)
+  image.gpu\sokol\sg_query_shader_info(input_shd)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30193) · [LMX adapter: image.lm2:57575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57575)
@@ -2610,12 +2610,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_query_shader_state`](../../docs/core_catalog/bindings/image.lm2#L57562)
+- [`image.gpu\sg_query_shader_state`](../../docs/core_catalog/bindings/image.lm2#L57562)
 
   **Форма вызова [`sg_query_shader_state`](../../docs/core_catalog/bindings/image.lm2#L57562):**
 
   ```lm2
-  image\gpu\sokol\sg_query_shader_state(input_shd)
+  image.gpu\sokol\sg_query_shader_state(input_shd)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:29314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29314) · [LMX adapter: image.lm2:57557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57557)
@@ -2628,12 +2628,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_query_stats`](../../docs/core_catalog/bindings/image.lm2#L56124)
+- [`image.gpu\sg_query_stats`](../../docs/core_catalog/bindings/image.lm2#L56124)
 
   **Форма вызова [`sg_query_stats`](../../docs/core_catalog/bindings/image.lm2#L56124):**
 
   ```lm2
-  image\gpu\sokol\sg_query_stats()
+  image.gpu\sokol\sg_query_stats()
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:28890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-28890) · [LMX adapter: image.lm2:56119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56119)
@@ -2646,12 +2646,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_query_surface_pitch`](../../docs/core_catalog/bindings/image.lm2#L55420)
+- [`image.gpu\sg_query_surface_pitch`](../../docs/core_catalog/bindings/image.lm2#L55420)
 
   **Форма вызова [`sg_query_surface_pitch`](../../docs/core_catalog/bindings/image.lm2#L55420):**
 
   ```lm2
-  image\gpu\sokol\sg_query_surface_pitch(input_fmt input_width input_height input_row_align_bytes)
+  image.gpu\sokol\sg_query_surface_pitch(input_fmt input_width input_height input_row_align_bytes)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:28871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-28871) · [LMX adapter: image.lm2:55411](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55411)
@@ -2664,12 +2664,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_query_view_buffer`](../../docs/core_catalog/bindings/image.lm2#L57623)
+- [`image.gpu\sg_query_view_buffer`](../../docs/core_catalog/bindings/image.lm2#L57623)
 
   **Форма вызова [`sg_query_view_buffer`](../../docs/core_catalog/bindings/image.lm2#L57623):**
 
   ```lm2
-  image\gpu\sokol\sg_query_view_buffer(input_view)
+  image.gpu\sokol\sg_query_view_buffer(input_view)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30371) · [LMX adapter: image.lm2:57618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57618)
@@ -2682,12 +2682,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_query_view_defaults`](../../docs/core_catalog/bindings/image.lm2#L56751)
+- [`image.gpu\sg_query_view_defaults`](../../docs/core_catalog/bindings/image.lm2#L56751)
 
   **Форма вызова [`sg_query_view_defaults`](../../docs/core_catalog/bindings/image.lm2#L56751):**
 
   ```lm2
-  image\gpu\sokol\sg_query_view_defaults(input_desc)
+  image.gpu\sokol\sg_query_view_defaults(input_desc)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30543) · [LMX adapter: image.lm2:56746](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56746)
@@ -2700,12 +2700,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_query_view_desc`](../../docs/core_catalog/bindings/image.lm2#L57670)
+- [`image.gpu\sg_query_view_desc`](../../docs/core_catalog/bindings/image.lm2#L57670)
 
   **Форма вызова [`sg_query_view_desc`](../../docs/core_catalog/bindings/image.lm2#L57670):**
 
   ```lm2
-  image\gpu\sokol\sg_query_view_desc(input_view)
+  image.gpu\sokol\sg_query_view_desc(input_view)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30474) · [LMX adapter: image.lm2:57665](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57665)
@@ -2718,12 +2718,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_query_view_image`](../../docs/core_catalog/bindings/image.lm2#L57652)
+- [`image.gpu\sg_query_view_image`](../../docs/core_catalog/bindings/image.lm2#L57652)
 
   **Форма вызова [`sg_query_view_image`](../../docs/core_catalog/bindings/image.lm2#L57652):**
 
   ```lm2
-  image\gpu\sokol\sg_query_view_image(input_view)
+  image.gpu\sokol\sg_query_view_image(input_view)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30360) · [LMX adapter: image.lm2:57647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57647)
@@ -2736,12 +2736,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L57679)
+- [`image.gpu\sg_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L57679)
 
   **Форма вызова [`sg_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L57679):**
 
   ```lm2
-  image\gpu\sokol\sg_query_view_info(input_view)
+  image.gpu\sokol\sg_query_view_info(input_view)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30217) · [LMX adapter: image.lm2:57674](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57674)
@@ -2754,12 +2754,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_query_view_state`](../../docs/core_catalog/bindings/image.lm2#L57661)
+- [`image.gpu\sg_query_view_state`](../../docs/core_catalog/bindings/image.lm2#L57661)
 
   **Форма вызова [`sg_query_view_state`](../../docs/core_catalog/bindings/image.lm2#L57661):**
 
   ```lm2
-  image\gpu\sokol\sg_query_view_state(input_view)
+  image.gpu\sokol\sg_query_view_state(input_view)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:29328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29328) · [LMX adapter: image.lm2:57656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57656)
@@ -2772,12 +2772,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_query_view_type`](../../docs/core_catalog/bindings/image.lm2#L57688)
+- [`image.gpu\sg_query_view_type`](../../docs/core_catalog/bindings/image.lm2#L57688)
 
   **Форма вызова [`sg_query_view_type`](../../docs/core_catalog/bindings/image.lm2#L57688):**
 
   ```lm2
-  image\gpu\sokol\sg_query_view_type(input_view)
+  image.gpu\sokol\sg_query_view_type(input_view)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30349) · [LMX adapter: image.lm2:57683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57683)
@@ -2790,14 +2790,14 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_wgpu_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L57130)
+- [`image.gpu\sg_wgpu_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L57130)
 
   WebGPU: получить object ресурсов внутреннего buffer
 
   **Форма вызова [`sg_wgpu_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L57130):**
 
   ```lm2
-  image\gpu\sokol\sg_wgpu_query_buffer_info(input_buf)
+  image.gpu\sokol\sg_wgpu_query_buffer_info(input_buf)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30850) · [LMX adapter: image.lm2:57124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57124)
@@ -2810,14 +2810,14 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_wgpu_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L57307)
+- [`image.gpu\sg_wgpu_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L57307)
 
   WebGPU: получить внутренние object ресурсов изображения
 
   **Форма вызова [`sg_wgpu_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L57307):**
 
   ```lm2
-  image\gpu\sokol\sg_wgpu_query_image_info(input_img)
+  image.gpu\sokol\sg_wgpu_query_image_info(input_img)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30864) · [LMX adapter: image.lm2:57301](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57301)
@@ -2830,14 +2830,14 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_wgpu_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L57393)
+- [`image.gpu\sg_wgpu_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L57393)
 
   WebGPU: получение object ресурсов внутреннего конвейера
 
   **Форма вызова [`sg_wgpu_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L57393):**
 
   ```lm2
-  image\gpu\sokol\sg_wgpu_query_pipeline_info(input_pip)
+  image.gpu\sokol\sg_wgpu_query_pipeline_info(input_pip)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30908) · [LMX adapter: image.lm2:57387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57387)
@@ -2850,14 +2850,14 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_wgpu_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L57499)
+- [`image.gpu\sg_wgpu_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L57499)
 
   WebGPU: получить внутренние object ресурсов сэмплера
 
   **Форма вызова [`sg_wgpu_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L57499):**
 
   ```lm2
-  image\gpu\sokol\sg_wgpu_query_sampler_info(input_smp)
+  image.gpu\sokol\sg_wgpu_query_sampler_info(input_smp)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30878) · [LMX adapter: image.lm2:57493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57493)
@@ -2870,14 +2870,14 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_wgpu_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L57590)
+- [`image.gpu\sg_wgpu_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L57590)
 
   WebGPU: получить внутренние object ресурсов shader
 
   **Форма вызова [`sg_wgpu_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L57590):**
 
   ```lm2
-  image\gpu\sokol\sg_wgpu_query_shader_info(input_shd)
+  image.gpu\sokol\sg_wgpu_query_shader_info(input_shd)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30892) · [LMX adapter: image.lm2:57584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57584)
@@ -2890,14 +2890,14 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_wgpu_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L57698)
+- [`image.gpu\sg_wgpu_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L57698)
 
   WebGPU: получить object ресурсов внутреннего представления
 
   **Форма вызова [`sg_wgpu_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L57698):**
 
   ```lm2
-  image\gpu\sokol\sg_wgpu_query_view_info(input_view)
+  image.gpu\sokol\sg_wgpu_query_view_info(input_view)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30923) · [LMX adapter: image.lm2:57692](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57692)
@@ -2921,12 +2921,12 @@ Query хранит результат измерения GPU, например �
 | `param`, `buffer`, `count` | Выходное значение/массив и ёмкость массива. |
 | `name`, `tagId`, `tagString` | Идентификатор/имя тега измерения и его строковое описание. |
 
-- [`image\gpu\glQueryObjectParameteruiAMD`](../../docs/core_catalog/bindings/image.lm2#L22769)
+- [`image.gpu\glQueryObjectParameteruiAMD`](../../docs/core_catalog/bindings/image.lm2#L22769)
 
   **Форма вызова [`glQueryObjectParameteruiAMD`](../../docs/core_catalog/bindings/image.lm2#L22769):**
 
   ```lm2
-  image\gpu\sdl\glQueryObjectParameteruiAMD(input_target input_id input_pname input_param)
+  image.gpu\sdl\glQueryObjectParameteruiAMD(input_target input_id input_pname input_param)
   ```
 
   Источник: [SDL_opengl_glext.h:5949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5949) · [LMX adapter: image.lm2:22758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-22758) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2937,12 +2937,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glQueryResourceNV`](../../docs/core_catalog/bindings/image.lm2#L20101)
+- [`image.gpu\glQueryResourceNV`](../../docs/core_catalog/bindings/image.lm2#L20101)
 
   **Форма вызова [`glQueryResourceNV`](../../docs/core_catalog/bindings/image.lm2#L20101):**
 
   ```lm2
-  image\gpu\sdl\glQueryResourceNV(input_queryType input_tagId input_count input_buffer)
+  image.gpu\sdl\glQueryResourceNV(input_queryType input_tagId input_count input_buffer)
   ```
 
   Источник: [SDL_opengl_glext.h:11199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-11199) · [LMX adapter: image.lm2:20090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-20090) · [gl.xml:22150](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L22150)
@@ -2953,12 +2953,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glQueryResourceTagNV`](../../docs/core_catalog/bindings/image.lm2#L28189)
+- [`image.gpu\glQueryResourceTagNV`](../../docs/core_catalog/bindings/image.lm2#L28189)
 
   **Форма вызова [`glQueryResourceTagNV`](../../docs/core_catalog/bindings/image.lm2#L28189):**
 
   ```lm2
-  image\gpu\sdl\glQueryResourceTagNV(input_tagId input_tagString)
+  image.gpu\sdl\glQueryResourceTagNV(input_tagId input_tagString)
   ```
 
   Источник: [SDL_opengl_glext.h:11211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-11211) · [LMX adapter: image.lm2:28182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-28182) · [gl.xml:22157](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L22157)
@@ -2969,12 +2969,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glTestObjectAPPLE`](../../docs/core_catalog/bindings/image.lm2#L22267)
+- [`image.gpu\glTestObjectAPPLE`](../../docs/core_catalog/bindings/image.lm2#L22267)
 
   **Форма вызова [`glTestObjectAPPLE`](../../docs/core_catalog/bindings/image.lm2#L22267):**
 
   ```lm2
-  image\gpu\sdl\glTestObjectAPPLE(input_object input_name)
+  image.gpu\sdl\glTestObjectAPPLE(input_object input_name)
   ```
 
   <a id="worked-capi_1d7faf29bd9b1386"></a>
@@ -2984,11 +2984,11 @@ Query хранит результат измерения GPU, например �
 
   ```lm2
   ReadGlTestObjectAPPLE:
-      object :image\gpu\sdl\GLenum
-      name :image\gpu\sdl\GLuint
-      return: image\gpu\sdl\GLAPI_GLboolean_APIENTRY
+      object :image.gpu\sdl\GLenum
+      name :image.gpu\sdl\GLuint
+      return: image.gpu\sdl\GLAPI_GLboolean_APIENTRY
       run:
-          return: image\gpu\sdl\glTestObjectAPPLE(object name)
+          return: image.gpu\sdl\glTestObjectAPPLE(object name)
   ```
 
   При вызове `run` получим значение типа `GLAPI_GLboolean_APIENTRY`. Его можно передать следующему методу с таким же типом входа.
@@ -3008,12 +3008,12 @@ Query хранит результат измерения GPU, например �
 
 Аргументов нет: методы включают, отключают или проверяют сбор статистики кадров в текущем контексте Sokol.
 
-- [`image\gpu\sg_disable_stats`](../../docs/core_catalog/bindings/image.lm2#L56277)
+- [`image.gpu\sg_disable_stats`](../../docs/core_catalog/bindings/image.lm2#L56277)
 
   **Форма вызова [`sg_disable_stats`](../../docs/core_catalog/bindings/image.lm2#L56277):**
 
   ```lm2
-  image\gpu\sokol\sg_disable_stats()
+  image.gpu\sokol\sg_disable_stats()
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30134) · [LMX adapter: image.lm2:56186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
@@ -3026,14 +3026,14 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_enable_stats`](../../docs/core_catalog/bindings/image.lm2#L56283)
+- [`image.gpu\sg_enable_stats`](../../docs/core_catalog/bindings/image.lm2#L56283)
 
   фрейм и общая статистика
 
   **Форма вызова [`sg_enable_stats`](../../docs/core_catalog/bindings/image.lm2#L56283):**
 
   ```lm2
-  image\gpu\sokol\sg_enable_stats()
+  image.gpu\sokol\sg_enable_stats()
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:30129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30129) · [LMX adapter: image.lm2:56186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
@@ -3046,12 +3046,12 @@ Query хранит результат измерения GPU, например �
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_stats_enabled`](../../docs/core_catalog/bindings/image.lm2#L55894)
+- [`image.gpu\sg_stats_enabled`](../../docs/core_catalog/bindings/image.lm2#L55894)
 
   **Форма вызова [`sg_stats_enabled`](../../docs/core_catalog/bindings/image.lm2#L55894):**
 
   ```lm2
-  image\gpu\sokol\sg_stats_enabled()
+  image.gpu\sokol\sg_stats_enabled()
   ```
 
   <a id="worked-capi_51fd64087da44d49"></a>
@@ -3061,7 +3061,7 @@ Query хранит результат измерения GPU, например �
 
   ```lm2
   matches :int 0
-  flag :native_bool image\gpu\sokol\sg_stats_enabled()
+  flag :native_bool image.gpu\sokol\sg_stats_enabled()
   if: flag
       matches += 1
   ```

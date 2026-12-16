@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/base_mpdecimal.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [number\decimal](../bindings/number.lm2#L6861).
+Адаптеры: [number.decimal](../bindings/number.lm2#L6861).
 
 Версия: `4.0.1`.
 Записей: **347**; кандидатов вызова: **338**; scalar prototypes: **0**.
 
-Пакеты: `number\decimal`.
+Пакеты: `number.decimal`.
 CMake: `LMX::mpdec`.
 
 | Категория | Записи |

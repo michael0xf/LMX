@@ -14,7 +14,7 @@ SimplifyPath:
     return: size_t
     run:
         capacity :size_t 8
-        return: os\path\cwalk\cwk_path_normalize(path buffer capacity)
+        return: os.path\cwalk\cwk_path_normalize(path buffer capacity)
 ```
 
 The dot keeps the current directory and `..` cancels the step into `b`. The result `/a/c` has length 4 excluding its terminator.
@@ -65,7 +65,7 @@ not truncated.
 **Call shape [`cwk_path_change_basename`](../os.lm2#L6098):**
 
 ```lm2
-os\path\cwalk\cwk_path_change_basename(input_path input_new_basename input_buffer input_buffer_size)
+os.path\cwalk\cwk_path_change_basename(input_path input_new_basename input_buffer input_buffer_size)
 ```
 
 <details>
@@ -113,7 +113,7 @@ truncated.
 **Call shape [`cwk_path_change_extension`](../os.lm2#L6114):**
 
 ```lm2
-os\path\cwalk\cwk_path_change_extension(input_path input_new_extension input_buffer input_buffer_size)
+os.path\cwalk\cwk_path_change_extension(input_path input_new_extension input_buffer input_buffer_size)
 ```
 
 <details>
@@ -157,10 +157,10 @@ PathExtension:
             extension := 0
         length :size_t 0
         Standard\assert(output != 0)
-        os\path\cwk_path_set_style(CwalkNative\CWK_STYLE_UNIX())
-        Standard\assert(os\path\cwk_path_change_extension(@sourcePath[0], @newExtension[0], output, 128) < 128)
+        os.path\cwk_path_set_style(CwalkNative\CWK_STYLE_UNIX())
+        Standard\assert(os.path\cwk_path_change_extension(@sourcePath[0], @newExtension[0], output, 128) < 128)
         Standard\assert(Standard\strcmp(output, "archive/report.json") = 0)
-        Standard\assert(os\path\cwk_path_get_extension(output, @extension, @length))
+        Standard\assert(os.path\cwk_path_get_extension(output, @extension, @length))
         Standard\assert(length = 5 && Standard\memcmp(extension, ".json", length) = 0)
         Standard\puts(output)
         Standard\free(output)
@@ -197,7 +197,7 @@ CWK_PUBLIC size_t cwk_path_change_root ( const char * path , const char * new_ro
 **Call shape [`cwk_path_change_root`](../os.lm2#L6130):**
 
 ```lm2
-os\path\cwalk\cwk_path_change_root(input_path input_new_root input_buffer input_buffer_size)
+os.path\cwalk\cwk_path_change_root(input_path input_new_root input_buffer input_buffer_size)
 ```
 
 <details>
@@ -245,7 +245,7 @@ was not truncated.
 **Call shape [`cwk_path_change_segment`](../os.lm2#L6221):**
 
 ```lm2
-os\path\cwalk\cwk_path_change_segment(input_segment input_value input_buffer input_buffer_size)
+os.path\cwalk\cwk_path_change_segment(input_segment input_value input_buffer input_buffer_size)
 ```
 
 <details>
@@ -292,7 +292,7 @@ CWK_PUBLIC size_t cwk_path_get_absolute ( const char * base , const char * path 
 **Call shape [`cwk_path_get_absolute`](../os.lm2#L6066):**
 
 ```lm2
-os\path\cwalk\cwk_path_get_absolute(input_base input_path input_buffer input_buffer_size)
+os.path\cwalk\cwk_path_get_absolute(input_base input_path input_buffer input_buffer_size)
 ```
 
 <details>
@@ -338,7 +338,7 @@ CWK_PUBLIC void cwk_path_get_basename ( const char * path , const char * * basen
 **Call shape [`cwk_path_get_basename`](../os.lm2#L6018):**
 
 ```lm2
-os\path\cwalk\cwk_path_get_basename(input_path input_basename input_length)
+os.path\cwalk\cwk_path_get_basename(input_path input_basename input_length)
 ```
 
 <details>
@@ -381,7 +381,7 @@ CWK_PUBLIC void cwk_path_get_dirname ( const char * path , size_t * length )
 **Call shape [`cwk_path_get_dirname`](../os.lm2#L6174):**
 
 ```lm2
-os\path\cwalk\cwk_path_get_dirname(input_path input_length)
+os.path\cwalk\cwk_path_get_dirname(input_path input_length)
 ```
 
 <details>
@@ -425,7 +425,7 @@ CWK_PUBLIC bool cwk_path_get_extension ( const char * path , const char * * exte
 **Call shape [`cwk_path_get_extension`](../os.lm2#L6033):**
 
 ```lm2
-os\path\cwalk\cwk_path_get_extension(input_path input_extension input_length)
+os.path\cwalk\cwk_path_get_extension(input_path input_extension input_length)
 ```
 
 <details>
@@ -470,7 +470,7 @@ CWK_PUBLIC bool cwk_path_get_first_segment ( const char * path , struct cwk_segm
 **Call shape [`cwk_path_get_first_segment`](../os.lm2#L6195):**
 
 ```lm2
-os\path\cwalk\cwk_path_get_first_segment(input_path input_segment)
+os.path\cwalk\cwk_path_get_first_segment(input_path input_segment)
 ```
 
 <details>
@@ -512,7 +512,7 @@ CWK_PUBLIC size_t cwk_path_get_intersection ( const char * path_base , const cha
 **Call shape [`cwk_path_get_intersection`](../os.lm2#L5947):**
 
 ```lm2
-os\path\cwalk\cwk_path_get_intersection(input_path_base input_path_other)
+os.path\cwalk\cwk_path_get_intersection(input_path_base input_path_other)
 ```
 
 <details>
@@ -554,7 +554,7 @@ CWK_PUBLIC bool cwk_path_get_last_segment ( const char * path , struct cwk_segme
 **Call shape [`cwk_path_get_last_segment`](../os.lm2#L6203):**
 
 ```lm2
-os\path\cwalk\cwk_path_get_last_segment(input_path input_segment)
+os.path\cwalk\cwk_path_get_last_segment(input_path input_segment)
 ```
 
 <details>
@@ -597,7 +597,7 @@ CWK_PUBLIC bool cwk_path_get_next_segment ( struct cwk_segment * segment )
 **Call shape [`cwk_path_get_next_segment`](../os.lm2#L6256):**
 
 ```lm2
-os\path\cwalk\cwk_path_get_next_segment(input_segment)
+os.path\cwalk\cwk_path_get_next_segment(input_segment)
 ```
 
 <details>
@@ -639,7 +639,7 @@ otherwise.
 **Call shape [`cwk_path_get_previous_segment`](../os.lm2#L6263):**
 
 ```lm2
-os\path\cwalk\cwk_path_get_previous_segment(input_segment)
+os.path\cwalk\cwk_path_get_previous_segment(input_segment)
 ```
 
 <details>
@@ -683,7 +683,7 @@ CWK_PUBLIC size_t cwk_path_get_relative ( const char * base_directory , const ch
 **Call shape [`cwk_path_get_relative`](../os.lm2#L6050):**
 
 ```lm2
-os\path\cwalk\cwk_path_get_relative(input_base_directory input_path input_buffer input_buffer_size)
+os.path\cwalk\cwk_path_get_relative(input_base_directory input_path input_buffer input_buffer_size)
 ```
 
 <details>
@@ -725,10 +725,10 @@ PathRelative:
             relative := Standard\malloc(128)
             restored := Standard\malloc(128)
         Standard\assert(relative != 0 && restored != 0)
-        os\path\cwk_path_set_style(CwalkNative\CWK_STYLE_UNIX())
-        Standard\assert(os\path\cwk_path_get_relative(@basePath[0], @imagePath[0], relative, 128) < 128)
+        os.path\cwk_path_set_style(CwalkNative\CWK_STYLE_UNIX())
+        Standard\assert(os.path\cwk_path_get_relative(@basePath[0], @imagePath[0], relative, 128) < 128)
         Standard\assert(Standard\strcmp(relative, "../assets/logo.svg") = 0)
-        Standard\assert(os\path\cwk_path_get_absolute(@basePath[0], relative, restored, 128) < 128)
+        Standard\assert(os.path\cwk_path_get_absolute(@basePath[0], relative, restored, 128) < 128)
         Standard\assert(Standard\strcmp(restored, "/srv/site/assets/logo.svg") = 0)
         Standard\assert(Standard\strcmp(relative "../assets/logo.svg") = 0)
         Standard\puts("link: ../assets/logo.svg")
@@ -763,7 +763,7 @@ CWK_PUBLIC void cwk_path_get_root ( const char * path , size_t * length )
 **Call shape [`cwk_path_get_root`](../os.lm2#L6181):**
 
 ```lm2
-os\path\cwalk\cwk_path_get_root(input_path input_length)
+os.path\cwalk\cwk_path_get_root(input_path input_length)
 ```
 
 <details>
@@ -804,7 +804,7 @@ CWK_PUBLIC enum cwk_segment_type cwk_path_get_segment_type ( const struct cwk_se
 **Call shape [`cwk_path_get_segment_type`](../os.lm2#L6244):**
 
 ```lm2
-os\path\cwalk\cwk_path_get_segment_type(input_segment)
+os.path\cwalk\cwk_path_get_segment_type(input_segment)
 ```
 
 <details>
@@ -844,7 +844,7 @@ CWK_PUBLIC enum cwk_path_style cwk_path_get_style ( void )
 **Call shape [`cwk_path_get_style`](../os.lm2#L6232):**
 
 ```lm2
-os\path\cwalk\cwk_path_get_style()
+os.path\cwalk\cwk_path_get_style()
 ```
 
 <details>
@@ -884,7 +884,7 @@ CWK_PUBLIC enum cwk_path_style cwk_path_guess_style ( const char * path )
 **Call shape [`cwk_path_guess_style`](../os.lm2#L5958):**
 
 ```lm2
-os\path\cwalk\cwk_path_guess_style(input_path)
+os.path\cwalk\cwk_path_guess_style(input_path)
 ```
 
 <details>
@@ -925,7 +925,7 @@ CWK_PUBLIC bool cwk_path_has_extension ( const char * path )
 **Call shape [`cwk_path_has_extension`](../os.lm2#L5969):**
 
 ```lm2
-os\path\cwalk\cwk_path_has_extension(input_path)
+os.path\cwalk\cwk_path_has_extension(input_path)
 ```
 
 <a id="worked-capi_3b21db6a7aba0a1a"></a>
@@ -935,7 +935,7 @@ Record the answer from `cwk_path_has_extension` and count true results.
 
 ```lm2
 matches :int 0
-flag :native_bool os\path\cwalk\cwk_path_has_extension(path)
+flag :native_bool os.path\cwalk\cwk_path_has_extension(path)
 if: flag
     matches += 1
 ```
@@ -979,7 +979,7 @@ CWK_PUBLIC bool cwk_path_is_absolute ( const char * path )
 **Call shape [`cwk_path_is_absolute`](../os.lm2#L5976):**
 
 ```lm2
-os\path\cwalk\cwk_path_is_absolute(input_path)
+os.path\cwalk\cwk_path_is_absolute(input_path)
 ```
 
 <a id="worked-capi_57429dc8c975e83d"></a>
@@ -989,7 +989,7 @@ Record the answer from `cwk_path_is_absolute` and count true results.
 
 ```lm2
 matches :int 0
-flag :native_bool os\path\cwalk\cwk_path_is_absolute(path)
+flag :native_bool os.path\cwalk\cwk_path_is_absolute(path)
 if: flag
     matches += 1
 ```
@@ -1033,7 +1033,7 @@ CWK_PUBLIC bool cwk_path_is_relative ( const char * path )
 **Call shape [`cwk_path_is_relative`](../os.lm2#L5983):**
 
 ```lm2
-os\path\cwalk\cwk_path_is_relative(input_path)
+os.path\cwalk\cwk_path_is_relative(input_path)
 ```
 
 <details>
@@ -1073,7 +1073,7 @@ CWK_PUBLIC bool cwk_path_is_separator ( const char * str )
 **Call shape [`cwk_path_is_separator`](../os.lm2#L5994):**
 
 ```lm2
-os\path\cwalk\cwk_path_is_separator(input_str)
+os.path\cwalk\cwk_path_is_separator(input_str)
 ```
 
 <a id="worked-capi_670ea66024d36ce0"></a>
@@ -1083,7 +1083,7 @@ Record the answer from `cwk_path_is_separator` and count true results.
 
 ```lm2
 matches :int 0
-flag :native_bool os\path\cwalk\cwk_path_is_separator(str)
+flag :native_bool os.path\cwalk\cwk_path_is_separator(str)
 if: flag
     matches += 1
 ```
@@ -1132,7 +1132,7 @@ CWK_PUBLIC size_t cwk_path_join ( const char * path_a , const char * path_b , ch
 **Call shape [`cwk_path_join`](../os.lm2#L6082):**
 
 ```lm2
-os\path\cwalk\cwk_path_join(input_path_a input_path_b input_buffer input_buffer_size)
+os.path\cwalk\cwk_path_join(input_path_a input_path_b input_buffer input_buffer_size)
 ```
 
 <details>
@@ -1180,7 +1180,7 @@ CWK_PUBLIC size_t cwk_path_join_multiple ( const char * * paths , char * buffer 
 **Call shape [`cwk_path_join_multiple`](../os.lm2#L6146):**
 
 ```lm2
-os\path\cwalk\cwk_path_join_multiple(input_paths input_buffer input_buffer_size)
+os.path\cwalk\cwk_path_join_multiple(input_paths input_buffer input_buffer_size)
 ```
 
 <details>
@@ -1230,7 +1230,7 @@ truncated.
 **Call shape [`cwk_path_normalize`](../os.lm2#L6162):**
 
 ```lm2
-os\path\cwalk\cwk_path_normalize(input_path input_buffer input_buffer_size)
+os.path\cwalk\cwk_path_normalize(input_path input_buffer input_buffer_size)
 ```
 
 <details>
@@ -1273,8 +1273,8 @@ PathNormalize:
         sourcePath :[]char "/home/ana/./notes/../report.txt\0"
         normalized :@char Standard\malloc(128)
         Standard\assert(normalized != 0)
-        os\path\cwk_path_set_style(CwalkNative\CWK_STYLE_UNIX())
-        length :size_t os\path\cwk_path_normalize(@sourcePath[0], normalized, 128)
+        os.path\cwk_path_set_style(CwalkNative\CWK_STYLE_UNIX())
+        length :size_t os.path\cwk_path_normalize(@sourcePath[0], normalized, 128)
         Standard\assert(length < 128 && length = Standard\strlen(normalized))
         Standard\assert(Standard\strcmp(normalized, "/home/ana/report.txt") = 0)
         Standard\puts(normalized)
@@ -1307,7 +1307,7 @@ CWK_PUBLIC void cwk_path_set_style ( enum cwk_path_style style )
 **Call shape [`cwk_path_set_style`](../os.lm2#L6004):**
 
 ```lm2
-os\path\cwalk\cwk_path_set_style(input_style)
+os.path\cwalk\cwk_path_set_style(input_style)
 ```
 
 <details>

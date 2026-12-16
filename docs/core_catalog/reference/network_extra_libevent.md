@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/network_extra_libevent.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [net\event](../bindings/net.lm2#L9893).
+Адаптеры: [net.event](../bindings/net.lm2#L9893).
 
 Версия: `2.1.13-stable`.
 Записей: **579**; кандидатов вызова: **461**; scalar prototypes: **21**.
 
-Пакеты: `net\event`.
+Пакеты: `net.event`.
 CMake: `LMX::event`.
 
 | Категория | Записи |

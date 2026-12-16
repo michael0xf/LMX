@@ -82,19 +82,19 @@ Adaptive refinement размещает дополнительные точки �
 x и w имеют длину 3; value и mass изначально равны 0.
 
 ```lmx
-math\integrate\lmx_sparse_gqu(3 @x[0] @w[0])
+math.integrate\lmx_sparse_gqu(3 @x[0] @w[0])
 i :int 0
 while: i < 3
     value := value + w[i] * x[i] * x[i] * x[i] * x[i]
     mass := mass + w[i]
     i := i + 1
-Standard\assert(math\fabs(mass - 1.0) < 1e-14)
-Standard\assert(math\fabs(value - 0.2) < 1e-14)
+Standard\assert(math.fabs(mass - 1.0) < 1e-14)
+Standard\assert(math.fabs(value - 0.2) < 1e-14)
 ```
 
 Весовая сумма даёт 1/5 на [0,1], а сумма weights — 1.
 
-Пример и операции: [more\_science\_gaussian\_quadrature.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_gaussian_quadrature.lm3&lang=ru#line-11) · [math\\integrate\\lmx\_sparse\_gqu](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3912) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36711).
+Полный пример: [more\_science\_gaussian\_quadrature.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_gaussian_quadrature.lm3&lang=ru#line-11).
 
 <a id="reading-figure-4"></a>
 
@@ -120,8 +120,8 @@ Quadrature — приближение integral взвешенной суммой
 nodes и weights выделены для четырёх 2D points; integral и mass равны 0.
 
 ```lmx
-Standard\assert(math\integrate\lmx_stroud_cn_leg_03_1_size(2) = 4)
-math\integrate\lmx_stroud_cn_leg_03_1(2 4 @nodes[0] @weights[0])
+Standard\assert(math.integrate\lmx_stroud_cn_leg_03_1_size(2) = 4)
+math.integrate\lmx_stroud_cn_leg_03_1(2 4 @nodes[0] @weights[0])
 i :int 0
 while: i < 4
     double:
@@ -130,11 +130,13 @@ while: i < 4
     integral := integral + weights[i] * (x * x + y * y)
     mass := mass + weights[i]
     i := i + 1
+Standard\assert(math.fabs(mass - 4) < 1e-12)
+Standard\assert(math.fabs(integral - 8.0 / 3.0) < 1e-12)
 ```
 
-Полная проверка получает area 4 и integral x²+y² = 8/3.
+Сумма весов даёт площадь 4, а взвешенная сумма x²+y² — интеграл 8/3; обе величины проверяются отдельно.
 
-Пример и операции: [more\_science\_square\_energy\_integral.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_square_energy_integral.lm3&lang=ru#line-12) · [math\\integrate\\lmx\_stroud\_cn\_leg\_03\_1\_size](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-4873) · [math\\integrate\\lmx\_stroud\_cn\_leg\_03\_1](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-6279).
+Полный пример: [more\_science\_square\_energy\_integral.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_square_energy_integral.lm3&lang=ru#line-12).
 
 <a id="reading-figure-5"></a>
 
@@ -155,14 +157,14 @@ Callback exponentialIntegrand вычисляет exp(−x).
 ```lmx
 error :double
 int: evaluations status
-integral :double math\integrate\lmx_quadpack_dqagi(QuadpackNative\exponentialIntegrand() 0 1 1e-10 1e-10 @error @evaluations @status 0)
+integral :double math.integrate\lmx_quadpack_dqagi(QuadpackNative\exponentialIntegrand() 0 1 1e-10 1e-10 @error @evaluations @status 0)
 Standard\assert(status = 0 && evaluations > 0)
-Standard\assert(math\fabs(integral - 1) < 1e-9 && error < 1e-9)
+Standard\assert(math.fabs(integral - 1) < 1e-9 && error < 1e-9)
 ```
 
 Integral на [0,+∞) равен 1; отдельно проверяются status и error estimate.
 
-Пример и операции: [more\_science\_infinite\_decay\_integral.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_infinite_decay_integral.lm3&lang=ru#line-7) · [math\\integrate\\lmx\_quadpack\_dqagi](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3530) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36711).
+Полный пример: [more\_science\_infinite\_decay\_integral.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_infinite_decay_integral.lm3&lang=ru#line-7).
 
 <a id="reading-figure-6"></a>
 

@@ -36,6 +36,17 @@ def topic(row):
 
 
 class LibraryHelpTypeTests(unittest.TestCase):
+    def test_public_package_paths_preserve_the_native_source_contract(self):
+        row = binding()
+        row["library_path"] = "crypto\\monocypher"
+        scenario = topic(row)
+        scenario["selected_candidate"]["public_path"] = "crypto\\monocypher\\consume"
+        before = deepcopy(row)
+        text = help_source(scenario, binding=row)["fixture_demo.help.lm2"]
+        self.assertIn("crypto.monocypher\\consume(resource text)", text)
+        self.assertIn("resource :@crypto.monocypher\\Thing", text)
+        self.assertEqual(row, before)
+
     def test_grouped_native_formals_keep_type_order_and_required(self):
         text = ("Native:\n    int: a b c\n    const: @char: first second\n"
                 "    int: last\n    required: a b\n    return: int\n    method:\n        return: a\n")

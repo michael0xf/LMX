@@ -9,10 +9,10 @@ Create a PDF document 300 points wide and 200 points high. Leave a 20-point marg
 
 ```lm2
 TextWidth:
-    const: page :@document\pdf\pdfgen\struct_pdf_doc
+    const: page :@document.pdf\pdfgen\struct_pdf_doc
     return: float
     run:
-        width :float document\pdf\pdfgen\pdf_width(page)
+        width :float document.pdf\pdfgen\pdf_width(page)
         return: width - 40.0
 ```
 
@@ -64,7 +64,7 @@ int pdf_add_barcode ( struct pdf_doc * pdf , struct pdf_object * page , int code
 **Call shape [`pdf_add_barcode`](../document.lm2#L97632):**
 
 ```lm2
-document\pdf\pdfgen\pdf_add_barcode(input_pdf input_page input_code input_x input_y input_width input_height input_string input_colour)
+document.pdf\pdfgen\pdf_add_barcode(input_pdf input_page input_code input_x input_y input_width input_height input_string input_colour)
 ```
 
 **C implementation:** [pdfgen.c:2237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-2237)
@@ -99,7 +99,7 @@ int pdf_add_bookmark ( struct pdf_doc * pdf , struct pdf_object * page , int par
 **Call shape [`pdf_add_bookmark`](../document.lm2#L97607):**
 
 ```lm2
-document\pdf\pdfgen\pdf_add_bookmark(input_pdf input_page input_parent input_name)
+document.pdf\pdfgen\pdf_add_bookmark(input_pdf input_page input_parent input_name)
 ```
 
 <a id="worked-capi_03b8acb9845478f8"></a>
@@ -109,7 +109,7 @@ Compare the result of `pdf_add_bookmark` with a reference value `expected` of th
 
 ```lm2
 int:
-    observed := document\pdf\pdfgen\pdf_add_bookmark(pdf page parent name)
+    observed := document.pdf\pdfgen\pdf_add_bookmark(pdf page parent name)
     matches := observed = expected
 ```
 
@@ -151,7 +151,7 @@ int pdf_add_circle ( struct pdf_doc * pdf , struct pdf_object * page , float x ,
 **Call shape [`pdf_add_circle`](../document.lm2#L97588):**
 
 ```lm2
-document\pdf\pdfgen\pdf_add_circle(input_pdf input_page input_x input_y input_radius input_width input_colour input_fill_colour)
+document.pdf\pdfgen\pdf_add_circle(input_pdf input_page input_x input_y input_radius input_width input_colour input_fill_colour)
 ```
 
 **C implementation:** [pdfgen.c:1948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-1948)
@@ -194,7 +194,7 @@ int pdf_add_cubic_bezier ( struct pdf_doc * pdf , struct pdf_object * page , flo
 **Call shape [`pdf_add_cubic_bezier`](../document.lm2#L97394):**
 
 ```lm2
-document\pdf\pdfgen\pdf_add_cubic_bezier(input_pdf input_page input_x1 input_y1 input_x2 input_y2 input_xq1 input_yq1 input_xq2 input_yq2 input_width input_colour)
+document.pdf\pdfgen\pdf_add_cubic_bezier(input_pdf input_page input_x1 input_y1 input_x2 input_y2 input_xq1 input_yq1 input_xq2 input_yq2 input_width input_colour)
 ```
 
 **C implementation:** [pdfgen.c:1805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-1805)
@@ -232,7 +232,7 @@ int pdf_add_custom_path ( struct pdf_doc * pdf , struct pdf_object * page , stru
 **Call shape [`pdf_add_custom_path`](../document.lm2#L97655):**
 
 ```lm2
-document\pdf\pdfgen\pdf_add_custom_path(input_pdf input_page input_operations input_operation_count input_stroke_width input_stroke_colour input_fill_colour)
+document.pdf\pdfgen\pdf_add_custom_path(input_pdf input_page input_operations input_operation_count input_stroke_width input_stroke_colour input_fill_colour)
 ```
 
 **C implementation:** [pdfgen.c:1840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-1840)
@@ -272,7 +272,7 @@ int pdf_add_ellipse ( struct pdf_doc * pdf , struct pdf_object * page , float x 
 **Call shape [`pdf_add_ellipse`](../document.lm2#L97440):**
 
 ```lm2
-document\pdf\pdfgen\pdf_add_ellipse(input_pdf input_page input_x input_y input_xradius input_yradius input_width input_colour input_fill_colour)
+document.pdf\pdfgen\pdf_add_ellipse(input_pdf input_page input_x input_y input_xradius input_yradius input_width input_colour input_fill_colour)
 ```
 
 **C implementation:** [pdfgen.c:1899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-1899)
@@ -310,7 +310,7 @@ int pdf_add_filled_polygon ( struct pdf_doc * pdf , struct pdf_object * page , f
 **Call shape [`pdf_add_filled_polygon`](../document.lm2#L97338):**
 
 ```lm2
-document\pdf\pdfgen\pdf_add_filled_polygon(input_pdf input_page input_x input_y input_count input_border_width input_colour)
+document.pdf\pdfgen\pdf_add_filled_polygon(input_pdf input_page input_x input_y input_count input_border_width input_colour)
 ```
 
 **C implementation:** [pdfgen.c:2013](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-2013)
@@ -349,7 +349,7 @@ int pdf_add_filled_rectangle ( struct pdf_doc * pdf , struct pdf_object * page ,
 **Call shape [`pdf_add_filled_rectangle`](../document.lm2#L97552):**
 
 ```lm2
-document\pdf\pdfgen\pdf_add_filled_rectangle(input_pdf input_page input_x input_y input_width input_height input_border_width input_colour)
+document.pdf\pdfgen\pdf_add_filled_rectangle(input_pdf input_page input_x input_y input_width input_height input_border_width input_colour)
 ```
 
 **C implementation:** [pdfgen.c:1974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-1974)
@@ -388,7 +388,7 @@ int pdf_add_image_data ( struct pdf_doc * pdf , struct pdf_object * page , float
 **Call shape [`pdf_add_image_data`](../document.lm2#L97417):**
 
 ```lm2
-document\pdf\pdfgen\pdf_add_image_data(input_pdf input_page input_x input_y input_display_width input_display_height input_data input_len)
+document.pdf\pdfgen\pdf_add_image_data(input_pdf input_page input_x input_y input_display_width input_display_height input_data input_len)
 ```
 
 **C implementation:** [pdfgen.c:2803](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-2803)
@@ -426,7 +426,7 @@ int pdf_add_image_file ( struct pdf_doc * pdf , struct pdf_object * page , float
 **Call shape [`pdf_add_image_file`](../document.lm2#L97509):**
 
 ```lm2
-document\pdf\pdfgen\pdf_add_image_file(input_pdf input_page input_x input_y input_display_width input_display_height input_image_filename)
+document.pdf\pdfgen\pdf_add_image_file(input_pdf input_page input_x input_y input_display_width input_display_height input_image_filename)
 ```
 
 **C implementation:** [pdfgen.c:2829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-2829)
@@ -465,7 +465,7 @@ int pdf_add_line ( struct pdf_doc * pdf , struct pdf_object * page , float x1 , 
 **Call shape [`pdf_add_line`](../document.lm2#L97531):**
 
 ```lm2
-document\pdf\pdfgen\pdf_add_line(input_pdf input_page input_x1 input_y1 input_x2 input_y2 input_width input_colour)
+document.pdf\pdfgen\pdf_add_line(input_pdf input_page input_x1 input_y1 input_x2 input_y2 input_width input_colour)
 ```
 
 **C implementation:** [pdfgen.c:1786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-1786)
@@ -503,7 +503,7 @@ int pdf_add_polygon ( struct pdf_doc * pdf , struct pdf_object * page , float x 
 **Call shape [`pdf_add_polygon`](../document.lm2#L97351):**
 
 ```lm2
-document\pdf\pdfgen\pdf_add_polygon(input_pdf input_page input_x input_y input_count input_border_width input_colour)
+document.pdf\pdfgen\pdf_add_polygon(input_pdf input_page input_x input_y input_count input_border_width input_colour)
 ```
 
 **C implementation:** [pdfgen.c:1992](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-1992)
@@ -544,7 +544,7 @@ int pdf_add_quadratic_bezier ( struct pdf_doc * pdf , struct pdf_object * page ,
 **Call shape [`pdf_add_quadratic_bezier`](../document.lm2#L97464):**
 
 ```lm2
-document\pdf\pdfgen\pdf_add_quadratic_bezier(input_pdf input_page input_x1 input_y1 input_x2 input_y2 input_xq1 input_yq1 input_width input_colour)
+document.pdf\pdfgen\pdf_add_quadratic_bezier(input_pdf input_page input_x1 input_y1 input_x2 input_y2 input_xq1 input_yq1 input_width input_colour)
 ```
 
 **C implementation:** [pdfgen.c:1827](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-1827)
@@ -583,7 +583,7 @@ int pdf_add_rectangle ( struct pdf_doc * pdf , struct pdf_object * page , float 
 **Call shape [`pdf_add_rectangle`](../document.lm2#L97566):**
 
 ```lm2
-document\pdf\pdfgen\pdf_add_rectangle(input_pdf input_page input_x input_y input_width input_height input_border_width input_colour)
+document.pdf\pdfgen\pdf_add_rectangle(input_pdf input_page input_x input_y input_width input_height input_border_width input_colour)
 ```
 
 **C implementation:** [pdfgen.c:1956](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-1956)
@@ -623,7 +623,7 @@ int pdf_add_rgb24 ( struct pdf_doc * pdf , struct pdf_object * page , float x , 
 **Call shape [`pdf_add_rgb24`](../document.lm2#L97488):**
 
 ```lm2
-document\pdf\pdfgen\pdf_add_rgb24(input_pdf input_page input_x input_y input_display_width input_display_height input_data input_width input_height)
+document.pdf\pdfgen\pdf_add_rgb24(input_pdf input_page input_x input_y input_display_width input_display_height input_data input_width input_height)
 ```
 
 **C implementation:** [pdfgen.c:2502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-2502)
@@ -661,7 +661,7 @@ int pdf_add_text ( struct pdf_doc * pdf , struct pdf_object * page , const char 
 **Call shape [`pdf_add_text`](../document.lm2#L97315):**
 
 ```lm2
-document\pdf\pdfgen\pdf_add_text(input_pdf input_page input_text input_size input_xoff input_yoff input_colour)
+document.pdf\pdfgen\pdf_add_text(input_pdf input_page input_text input_size input_xoff input_yoff input_colour)
 ```
 
 **C implementation:** [pdfgen.c:1338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-1338)
@@ -702,7 +702,7 @@ int pdf_add_text_wrap ( struct pdf_doc * pdf , struct pdf_object * page , const 
 **Call shape [`pdf_add_text_wrap`](../document.lm2#L97293):**
 
 ```lm2
-document\pdf\pdfgen\pdf_add_text_wrap(input_pdf input_page input_text input_size input_xoff input_yoff input_colour input_wrap_width input_align input_height)
+document.pdf\pdfgen\pdf_add_text_wrap(input_pdf input_page input_text input_size input_xoff input_yoff input_colour input_wrap_width input_align input_height)
 ```
 
 **C implementation:** [pdfgen.c:1675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-1675)
@@ -734,7 +734,7 @@ struct pdf_object * pdf_append_page ( struct pdf_doc * pdf )
 **Call shape [`pdf_append_page`](../document.lm2#L97686):**
 
 ```lm2
-document\pdf\pdfgen\pdf_append_page(input_pdf)
+document.pdf\pdfgen\pdf_append_page(input_pdf)
 ```
 
 **C implementation:** [pdfgen.c:816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-816)
@@ -764,7 +764,7 @@ void pdf_clear_err ( struct pdf_doc * pdf )
 **Call shape [`pdf_clear_err`](../document.lm2#L97695):**
 
 ```lm2
-document\pdf\pdfgen\pdf_clear_err(input_pdf)
+document.pdf\pdfgen\pdf_clear_err(input_pdf)
 ```
 
 **C implementation:** [pdfgen.c:574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-574)
@@ -798,7 +798,7 @@ struct pdf_doc * pdf_create ( float width , float height , const struct pdf_info
 **Call shape [`pdf_create`](../document.lm2#L97186):**
 
 ```lm2
-document\pdf\pdfgen\pdf_create(input_width input_height input_info)
+document.pdf\pdfgen\pdf_create(input_width input_height input_info)
 ```
 
 **C implementation:** [pdfgen.c:686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-686)
@@ -820,21 +820,21 @@ include: "../bindings/extensions/documents_pdfgen.lm2"
 PdfgenPage:
     return: int
     run:
-        pdfDocument :@document\pdf\pdfgen\struct_pdf_doc document\pdf\pdf_create(200, 100, 0)
+        pdfDocument :@document.pdf\pdfgen\struct_pdf_doc document.pdf\pdf_create(200, 100, 0)
         width :float
         signature :[5]char
         file :@Standard\File Standard\tmpfile()
         Standard\assert(pdfDocument != 0 && file != 0)
-        Standard\assert(document\pdf\pdf_set_font(pdfDocument, "Courier") = 0)
-        page :@document\pdf\pdfgen\struct_pdf_object document\pdf\pdf_append_page(pdfDocument)
+        Standard\assert(document.pdf\pdf_set_font(pdfDocument, "Courier") = 0)
+        page :@document.pdf\pdfgen\struct_pdf_object document.pdf\pdf_append_page(pdfDocument)
         Standard\assert(page != 0)
-        Standard\assert(document\pdf\pdf_add_text(pdfDocument, page, "Hello", 10, 20, 50, PdfgenNative\PDF_BLACK()) = 0)
-        Standard\assert(document\pdf\pdf_get_font_text_width(pdfDocument, "Courier", "Hello", 10, @width) = 0 && width > 29.95 && width < 29.97)
-        Standard\assert(document\pdf\pdf_save_file(pdfDocument, file) = 0)
+        Standard\assert(document.pdf\pdf_add_text(pdfDocument, page, "Hello", 10, 20, 50, PdfgenNative\PDF_BLACK()) = 0)
+        Standard\assert(document.pdf\pdf_get_font_text_width(pdfDocument, "Courier", "Hello", 10, @width) = 0 && width > 29.95 && width < 29.97)
+        Standard\assert(document.pdf\pdf_save_file(pdfDocument, file) = 0)
         Standard\rewind(file)
         Standard\assert(Standard\fread(@signature[0], 1, 5, file) = 5 && Standard\memcmp(@signature[0], "%PDF-", 5) = 0)
         Standard\assert(Standard\fclose(file) = 0)
-        document\pdf\pdf_destroy(pdfDocument)
+        document.pdf\pdf_destroy(pdfDocument)
         Standard\puts("PDF page: 200 x 100; text width: 29.96")
         return: 0
 ```
@@ -864,7 +864,7 @@ void pdf_destroy ( struct pdf_doc * pdf )
 **Call shape [`pdf_destroy`](../document.lm2#L97701):**
 
 ```lm2
-document\pdf\pdfgen\pdf_destroy(input_pdf)
+document.pdf\pdfgen\pdf_destroy(input_pdf)
 ```
 
 **C implementation:** [pdfgen.c:763](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-763)
@@ -897,7 +897,7 @@ const char * pdf_get_err ( const struct pdf_doc * pdf , int * errval )
 **Call shape [`pdf_get_err`](../document.lm2#L97200):**
 
 ```lm2
-document\pdf\pdfgen\pdf_get_err(input_pdf input_errval)
+document.pdf\pdfgen\pdf_get_err(input_pdf input_errval)
 ```
 
 **C implementation:** [pdfgen.c:563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-563)
@@ -933,7 +933,7 @@ int pdf_get_font_text_width ( struct pdf_doc * pdf , const char * font_name , co
 **Call shape [`pdf_get_font_text_width`](../document.lm2#L97251):**
 
 ```lm2
-document\pdf\pdfgen\pdf_get_font_text_width(input_pdf input_font_name input_text input_size input_text_width)
+document.pdf\pdfgen\pdf_get_font_text_width(input_pdf input_font_name input_text input_size input_text_width)
 ```
 
 **C implementation:** [pdfgen.c:1654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-1654)
@@ -965,7 +965,7 @@ float pdf_height ( const struct pdf_doc * pdf )
 **Call shape [`pdf_height`](../document.lm2#L97667):**
 
 ```lm2
-document\pdf\pdfgen\pdf_height(input_pdf)
+document.pdf\pdfgen\pdf_height(input_pdf)
 ```
 
 <a id="worked-capi_0664010e65fe2217"></a>
@@ -974,7 +974,7 @@ document\pdf\pdfgen\pdf_height(input_pdf)
 Measure how far the result of `pdf_height` lies from `reference`.
 
 ```lm2
-float: observed := document\pdf\pdfgen\pdf_height(pdf), difference := observed - reference
+float: observed := document.pdf\pdfgen\pdf_height(pdf), difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -1011,7 +1011,7 @@ int pdf_page_set_size ( struct pdf_doc * pdf , struct pdf_object * page , float 
 **Call shape [`pdf_page_set_size`](../document.lm2#L97368):**
 
 ```lm2
-document\pdf\pdfgen\pdf_page_set_size(input_pdf input_page input_width input_height)
+document.pdf\pdfgen\pdf_page_set_size(input_pdf input_page input_width input_height)
 ```
 
 **C implementation:** [pdfgen.c:831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-831)
@@ -1044,7 +1044,7 @@ int pdf_save ( struct pdf_doc * pdf , const char * filename )
 **Call shape [`pdf_save`](../document.lm2#L97214):**
 
 ```lm2
-document\pdf\pdfgen\pdf_save(input_pdf input_filename)
+document.pdf\pdfgen\pdf_save(input_pdf input_filename)
 ```
 
 **C implementation:** [pdfgen.c:1130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-1130)
@@ -1077,7 +1077,7 @@ int pdf_save_file ( struct pdf_doc * pdf , FILE * fp )
 **Call shape [`pdf_save_file`](../document.lm2#L97265):**
 
 ```lm2
-document\pdf\pdfgen\pdf_save_file(input_pdf input_fp)
+document.pdf\pdfgen\pdf_save_file(input_pdf input_fp)
 ```
 
 **C implementation:** [pdfgen.c:1080](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-1080)
@@ -1110,7 +1110,7 @@ int pdf_set_font ( struct pdf_doc * pdf , const char * font )
 **Call shape [`pdf_set_font`](../document.lm2#L97230):**
 
 ```lm2
-document\pdf\pdfgen\pdf_set_font(input_pdf input_font)
+document.pdf\pdfgen\pdf_set_font(input_pdf input_font)
 ```
 
 <details>
@@ -1151,7 +1151,7 @@ float pdf_width ( const struct pdf_doc * pdf )
 **Call shape [`pdf_width`](../document.lm2#L97674):**
 
 ```lm2
-document\pdf\pdfgen\pdf_width(input_pdf)
+document.pdf\pdfgen\pdf_width(input_pdf)
 ```
 
 **C implementation:** [pdfgen.c:753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-753)

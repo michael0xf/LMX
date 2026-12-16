@@ -31,7 +31,7 @@
 | `dict`, `dictSize`, `cdict`, `ddict` | Запрос ID читает словарь из `dict`/`dictBuffer` с длиной `dictSize` либо из подготовленного объекта `cdict`/`ddict`. |
 | `src`, `srcSize`, `errorCode` | `src` и `srcSize` задают кадр и его доступную длину для чтения ID словаря. `errorCode` — возвращённый результат, проверяемый через `ZDICT_isError` или преобразуемый в текст ошибки. |
 
-- [`archive\ZDICT_addEntropyTablesFromBuffer`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_cef05ddcb09d3baa)
+- [`archive.ZDICT_addEntropyTablesFromBuffer`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_cef05ddcb09d3baa)
 
   **Форма вызова `ZDICT_addEntropyTablesFromBuffer`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -45,14 +45,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\ZDICT_finalizeDictionary`](../../docs/core_catalog/bindings/archive.lm2#L15523)
+- [`archive.ZDICT_finalizeDictionary`](../../docs/core_catalog/bindings/archive.lm2#L15523)
 
   Учитывая пользовательский контент в качестве основы для словаря и набор образцов, доработайте словарь, добавив заголовки и статистику в соответствии с format словаря zstd.
 
   **Форма вызова [`ZDICT_finalizeDictionary`](../../docs/core_catalog/bindings/archive.lm2#L15523):**
 
   ```lm2
-  archive\zstd\ZDICT_finalizeDictionary(input_dstDictBuffer input_maxDictSize input_dictContent input_dictContentSize input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
+  archive.zstd\ZDICT_finalizeDictionary(input_dstDictBuffer input_maxDictSize input_dictContent input_dictContentSize input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
   ```
 
   <details>
@@ -80,14 +80,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\ZDICT_getDictHeaderSize`](../../docs/core_catalog/bindings/archive.lm2#L13992)
+- [`archive.ZDICT_getDictHeaderSize`](../../docs/core_catalog/bindings/archive.lm2#L13992)
 
   Возвращает размер заголовка словаря; при ошибке возвращает error code ZSTD.
 
   **Форма вызова [`ZDICT_getDictHeaderSize`](../../docs/core_catalog/bindings/archive.lm2#L13992):**
 
   ```lm2
-  archive\zstd\ZDICT_getDictHeaderSize(input_dictBuffer input_dictSize)
+  archive.zstd\ZDICT_getDictHeaderSize(input_dictBuffer input_dictSize)
   ```
 
   <a id="worked-capi_6db03808d7ca41c3"></a>
@@ -96,8 +96,8 @@
   В словаре Zstandard заголовок предшествует содержимому. Вычислим размер данных после заголовка.
 
   ```lm2
-  headerBytes :size_t archive\zstd\ZDICT_getDictHeaderSize(dictionary dictionaryBytes)
-  failed :uint archive\zstd\ZDICT_isError(headerBytes)
+  headerBytes :size_t archive.zstd\ZDICT_getDictHeaderSize(dictionary dictionaryBytes)
+  failed :uint archive.zstd\ZDICT_isError(headerBytes)
   if: failed = 0
       contentBytes :size_t (dictionaryBytes - headerBytes)
   ```
@@ -114,14 +114,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\ZDICT_getDictID`](../../docs/core_catalog/bindings/archive.lm2#L14004)
+- [`archive.ZDICT_getDictID`](../../docs/core_catalog/bindings/archive.lm2#L14004)
 
   < извлекает dictID; @return ноль, если ошибка (неправильный словарь)
 
   **Форма вызова [`ZDICT_getDictID`](../../docs/core_catalog/bindings/archive.lm2#L14004):**
 
   ```lm2
-  archive\zstd\ZDICT_getDictID(input_dictBuffer input_dictSize)
+  archive.zstd\ZDICT_getDictID(input_dictBuffer input_dictSize)
   ```
 
   **Реализация C:** [zstd.c:52826](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-52826)
@@ -134,12 +134,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\ZDICT_getErrorName`](../../docs/core_catalog/bindings/archive.lm2#L16051)
+- [`archive.ZDICT_getErrorName`](../../docs/core_catalog/bindings/archive.lm2#L16051)
 
   **Форма вызова [`ZDICT_getErrorName`](../../docs/core_catalog/bindings/archive.lm2#L16051):**
 
   ```lm2
-  archive\zstd\ZDICT_getErrorName(input_errorCode)
+  archive.zstd\ZDICT_getErrorName(input_errorCode)
   ```
 
   **Реализация C:** [zstd.c:52824](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-52824)
@@ -152,12 +152,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\ZDICT_isError`](../../docs/core_catalog/bindings/archive.lm2#L16060)
+- [`archive.ZDICT_isError`](../../docs/core_catalog/bindings/archive.lm2#L16060)
 
   **Форма вызова [`ZDICT_isError`](../../docs/core_catalog/bindings/archive.lm2#L16060):**
 
   ```lm2
-  archive\zstd\ZDICT_isError(input_errorCode)
+  archive.zstd\ZDICT_isError(input_errorCode)
   ```
 
   **Реализация C:** [zstd.c:52822](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-52822)
@@ -170,14 +170,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\ZDICT_optimizeTrainFromBuffer_cover`](../../docs/core_catalog/bindings/archive.lm2#L15398)
+- [`archive.ZDICT_optimizeTrainFromBuffer_cover`](../../docs/core_catalog/bindings/archive.lm2#L15398)
 
   Те же требования, что и выше, справедливы для всех parameter, кроме `parameters`. Эта function пробует множество комбинаций parameter и выбирает лучшие parameter. `*parameters` заполняется лучшими найденными parameter, словарь, созданный с использованием этих parameter, сохраняется в `dictBuffer`.
 
   **Форма вызова [`ZDICT_optimizeTrainFromBuffer_cover`](../../docs/core_catalog/bindings/archive.lm2#L15398):**
 
   ```lm2
-  archive\zstd\ZDICT_optimizeTrainFromBuffer_cover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
+  archive.zstd\ZDICT_optimizeTrainFromBuffer_cover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
   ```
 
   <details>
@@ -200,14 +200,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\ZDICT_optimizeTrainFromBuffer_fastCover`](../../docs/core_catalog/bindings/archive.lm2#L15424)
+- [`archive.ZDICT_optimizeTrainFromBuffer_fastCover`](../../docs/core_catalog/bindings/archive.lm2#L15424)
 
   Те же требования, что и выше, справедливы для всех parameter, кроме `parameters`. Эта function пробует множество комбинаций parameter (в частности, комбинации k и d) и выбирает лучшие parameter. `*parameters` заполняется лучшими найденными parameter, словарь, созданный с использованием этих parameter, сохраняется в `dictBuffer`. Все parameter d, k, шаги, f и ускорение являются необязательными.
 
   **Форма вызова [`ZDICT_optimizeTrainFromBuffer_fastCover`](../../docs/core_catalog/bindings/archive.lm2#L15424):**
 
   ```lm2
-  archive\zstd\ZDICT_optimizeTrainFromBuffer_fastCover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
+  archive.zstd\ZDICT_optimizeTrainFromBuffer_fastCover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
   ```
 
   <details>
@@ -231,14 +231,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\ZDICT_trainFromBuffer`](../../docs/core_catalog/bindings/archive.lm2#L15297)
+- [`archive.ZDICT_trainFromBuffer`](../../docs/core_catalog/bindings/archive.lm2#L15297)
 
   Обучите словарь из array образцов. Перенаправление на однопоточный ZDICT_optimizeTrainFromBuffer_fastCover() с d=8, Steps=4, f=20 и Accel=1. Выборки должны храниться объединенными в одном плоском buffer `samplesBuffer`, снабженном array размеров `samplesSizes`, указывающим размер каждой выборки по порядку. Полученный словарь будет сохранен в `dictBuffer`.
 
   **Форма вызова [`ZDICT_trainFromBuffer`](../../docs/core_catalog/bindings/archive.lm2#L15297):**
 
   ```lm2
-  archive\zstd\ZDICT_trainFromBuffer(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples)
+  archive.zstd\ZDICT_trainFromBuffer(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples)
   ```
 
   **Реализация C:** [zstd.c:53835](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-53835)
@@ -251,14 +251,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\ZDICT_trainFromBuffer_cover`](../../docs/core_catalog/bindings/archive.lm2#L15322)
+- [`archive.ZDICT_trainFromBuffer_cover`](../../docs/core_catalog/bindings/archive.lm2#L15322)
 
   Обучите словарь из array выборок с помощью алгоритма COVER. Выборки должны храниться объединенными в одном плоском buffer `samplesBuffer`, снабженном array размеров `samplesSizes`, указывающим размер каждой выборки по порядку. Полученный словарь будет сохранен в `dictBuffer`.
 
   **Форма вызова [`ZDICT_trainFromBuffer_cover`](../../docs/core_catalog/bindings/archive.lm2#L15322):**
 
   ```lm2
-  archive\zstd\ZDICT_trainFromBuffer_cover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
+  archive.zstd\ZDICT_trainFromBuffer_cover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
   ```
 
   **Реализация C:** [zstd.c:49452](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-49452)
@@ -271,14 +271,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\ZDICT_trainFromBuffer_fastCover`](../../docs/core_catalog/bindings/archive.lm2#L15347)
+- [`archive.ZDICT_trainFromBuffer_fastCover`](../../docs/core_catalog/bindings/archive.lm2#L15347)
 
   Обучите словарь из array выборок, используя модифицированную версию алгоритма COVER. Выборки должны храниться объединенными в одном плоском buffer `samplesBuffer`, снабженном array размеров `samplesSizes`, указывающим размер каждой выборки по порядку. d и k обязательны. Все остальные parameter являются необязательными, если они не указаны, будут использоваться значения по умолчанию. Результирующий словарь будет сохранен в `dictBuffer`.
 
   **Форма вызова [`ZDICT_trainFromBuffer_fastCover`](../../docs/core_catalog/bindings/archive.lm2#L15347):**
 
   ```lm2
-  archive\zstd\ZDICT_trainFromBuffer_fastCover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
+  archive.zstd\ZDICT_trainFromBuffer_fastCover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
   ```
 
   **Реализация C:** [zstd.c:52505](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-52505)
@@ -291,14 +291,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\ZDICT_trainFromBuffer_legacy`](../../docs/core_catalog/bindings/archive.lm2#L15373)
+- [`archive.ZDICT_trainFromBuffer_legacy`](../../docs/core_catalog/bindings/archive.lm2#L15373)
 
   Обучите словарь из array образцов. Выборки должны храниться объединенными в одном плоском buffer `samplesBuffer`, снабженном array размеров `samplesSizes`, указывающим размер каждой выборки по порядку. Результирующий словарь будет сохранен в `dictBuffer`. `parameters`  (это необязательно), и ему могут быть присвоены значения, установленные в 0, что означает "default".
 
   **Форма вызова [`ZDICT_trainFromBuffer_legacy`](../../docs/core_catalog/bindings/archive.lm2#L15373):**
 
   ```lm2
-  archive\zstd\ZDICT_trainFromBuffer_legacy(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
+  archive.zstd\ZDICT_trainFromBuffer_legacy(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
   ```
 
   **Реализация C:** [zstd.c:53812](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-53812)
@@ -311,14 +311,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\getDictID_fromCDict`](../../docs/core_catalog/bindings/archive.lm2#L15989)
+- [`archive.getDictID_fromCDict`](../../docs/core_catalog/bindings/archive.lm2#L15989)
 
   Требуется версия 1.5.0+. Предоставляет dictID словаря, загруженного в `cdict`. Если @return == 0, словарь не соответствует спецификации Zstandard или пуст. Несовместимые словари по-прежнему можно загружать, но как словари только по содержанию.
 
   **Форма вызова [`ZSTD_getDictID_fromCDict`](../../docs/core_catalog/bindings/archive.lm2#L15989):**
 
   ```lm2
-  archive\zstd\getDictID_fromCDict(input_cdict)
+  archive.zstd\getDictID_fromCDict(input_cdict)
   ```
 
   **Реализация C:** [zstd.c:29406](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29406)
@@ -331,7 +331,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\getDictID_fromDDict`](../../docs/core_catalog/bindings/archive.lm2#L16031)
+- [`archive.getDictID_fromDDict`](../../docs/core_catalog/bindings/archive.lm2#L16031)
 
   Требуется версия 1.4.0+. Предоставляет dictID словаря, загруженного в `ddict`. Если @return == 0, словарь не соответствует спецификации Zstandard или пуст. Несовместимые словари по-прежнему можно загружать, но как словари только по содержанию.
 
@@ -358,7 +358,7 @@
   **Форма вызова [`ZSTD_getDictID_fromDDict`](../../docs/core_catalog/bindings/archive.lm2#L16031):**
 
   ```lm2
-  archive\zstd\getDictID_fromDDict(input_ddict)
+  archive.zstd\getDictID_fromDDict(input_ddict)
   ```
 
   **Реализация C:** [zstd.c:43048](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43048)
@@ -371,14 +371,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\getDictID_fromDict`](../../docs/core_catalog/bindings/archive.lm2#L14017)
+- [`archive.getDictID_fromDict`](../../docs/core_catalog/bindings/archive.lm2#L14017)
 
   Требуется версия 1.4.0+. Предоставляет dictID, хранящийся в словаре. если @return == 0, словарь не соответствует спецификации Zstandard. Его по-прежнему можно загрузить, но как словарь только для содержимого.
 
   **Форма вызова [`ZSTD_getDictID_fromDict`](../../docs/core_catalog/bindings/archive.lm2#L14017):**
 
   ```lm2
-  archive\zstd\getDictID_fromDict(input_dict input_dictSize)
+  archive.zstd\getDictID_fromDict(input_dict input_dictSize)
   ```
 
   **Реализация C:** [zstd.c:44819](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44819)
@@ -391,7 +391,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\getDictID_fromFrame`](../../docs/core_catalog/bindings/archive.lm2#L14074)
+- [`archive.getDictID_fromFrame`](../../docs/core_catalog/bindings/archive.lm2#L14074)
 
   Требуется версия 1.4.0+. Предоставляет dictID, необходимый для распаковки frame, хранящегося в `src`. Если @return == 0, dictID не может быть декодирован.
 
@@ -418,7 +418,7 @@
   **Форма вызова [`ZSTD_getDictID_fromFrame`](../../docs/core_catalog/bindings/archive.lm2#L14074):**
 
   ```lm2
-  archive\zstd\getDictID_fromFrame(input_src input_srcSize)
+  archive.zstd\getDictID_fromFrame(input_src input_srcSize)
   ```
 
   <details>
@@ -451,7 +451,7 @@
 | `customMem` | Аллокаторы, обработчик прогресса или callback передачи данных. Пользовательское состояние callback передают вместе с обработчиком. |
 | `dictLoadMethod`, `dictContentType`, `workspace`, `workspaceSize`, `safeBuffer`, `maxDictSize` | Режим загрузки различает копирование и ссылку; тип содержимого — готовый словарь и сырые байты. workspace и safeBuffer предоставляют память с явно заданной ёмкостью. |
 
-- [`archive\LZ4F_createCDict`](../../docs/core_catalog/bindings/archive.lm2#L1508)
+- [`archive.LZ4F_createCDict`](../../docs/core_catalog/bindings/archive.lm2#L1508)
 
   стабильно с версии 1.10. При сжатии нескольких сообщений/блоков с использованием одного и того же словаря рекомендуется инициализировать его только один раз. LZ4_createCDict() создаст обработанный словарь, готовый к запуску будущих операций сжатия без задержки запуска. LZ4_CDict может быть создан один раз и использоваться несколькими thread одновременно, поскольку его использование доступно read-only. может быть выпущен после создания LZ4_CDict, поскольку его содержимое копируется в CDict.
 
@@ -460,7 +460,7 @@
   **Форма вызова [`LZ4F_createCDict`](../../docs/core_catalog/bindings/archive.lm2#L1508):**
 
   ```lm2
-  archive\lz4\LZ4F_createCDict(input_dictBuffer input_dictSize)
+  archive.lz4\LZ4F_createCDict(input_dictBuffer input_dictSize)
   ```
 
   <details>
@@ -484,14 +484,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\LZ4F_createCDict_advanced`](../../docs/core_catalog/bindings/archive.lm2#L1274)
+- [`archive.LZ4F_createCDict_advanced`](../../docs/core_catalog/bindings/archive.lm2#L1274)
 
   -*************************************************** Сжатие словаря ***************************************************
 
   **Форма вызова [`LZ4F_createCDict_advanced`](../../docs/core_catalog/bindings/archive.lm2#L1274):**
 
   ```lm2
-  archive\lz4\LZ4F_createCDict_advanced(input_customMem input_dictBuffer input_dictSize)
+  archive.lz4\LZ4F_createCDict_advanced(input_customMem input_dictBuffer input_dictSize)
   ```
 
   **Реализация C:** [lz4frame.c:699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-699)
@@ -504,12 +504,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\LZ4F_freeCDict`](../../docs/core_catalog/bindings/archive.lm2#L2733)
+- [`archive.LZ4F_freeCDict`](../../docs/core_catalog/bindings/archive.lm2#L2733)
 
   **Форма вызова [`LZ4F_freeCDict`](../../docs/core_catalog/bindings/archive.lm2#L2733):**
 
   ```lm2
-  archive\lz4\LZ4F_freeCDict(input_CDict)
+  archive.lz4\LZ4F_freeCDict(input_CDict)
   ```
 
   **Реализация C:** [lz4frame.c:748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-748)
@@ -522,14 +522,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\attach_HC_dictionary`](../../docs/core_catalog/bindings/archive.lm2#L2093)
+- [`archive.attach_HC_dictionary`](../../docs/core_catalog/bindings/archive.lm2#L2093)
 
   стабилен с версии 1.10.0. Этот API позволяет эффективно повторно использовать статический словарь много раз.
 
   **Форма вызова [`LZ4_attach_HC_dictionary`](../../docs/core_catalog/bindings/archive.lm2#L2093):**
 
   ```lm2
-  archive\lz4\attach_HC_dictionary(input_working_stream input_dictionary_stream)
+  archive.lz4\attach_HC_dictionary(input_working_stream input_dictionary_stream)
   ```
 
   <details>
@@ -558,14 +558,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\attach_dictionary`](../../docs/core_catalog/bindings/archive.lm2#L2185)
+- [`archive.attach_dictionary`](../../docs/core_catalog/bindings/archive.lm2#L2185)
 
   стабильно начиная с версии 1.10.0
 
   **Форма вызова [`LZ4_attach_dictionary`](../../docs/core_catalog/bindings/archive.lm2#L2185):**
 
   ```lm2
-  archive\lz4\attach_dictionary(input_workingStream input_dictionaryStream)
+  archive.lz4\attach_dictionary(input_workingStream input_dictionaryStream)
   ```
 
   <details>
@@ -601,7 +601,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\loadDict`](../../docs/core_catalog/bindings/archive.lm2#L2112)
+- [`archive.loadDict`](../../docs/core_catalog/bindings/archive.lm2#L2112)
 
   Используйте эту function для ссылки на статический словарь в LZ4_stream_t.
 
@@ -610,7 +610,7 @@
   **Форма вызова [`LZ4_loadDict`](../../docs/core_catalog/bindings/archive.lm2#L2112):**
 
   ```lm2
-  archive\lz4\loadDict(input_streamPtr input_dictionary input_dictSize)
+  archive.lz4\loadDict(input_streamPtr input_dictionary input_dictSize)
   ```
 
   <details>
@@ -630,14 +630,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\loadDictHC`](../../docs/core_catalog/bindings/archive.lm2#L1973)
+- [`archive.loadDictHC`](../../docs/core_catalog/bindings/archive.lm2#L1973)
 
   Предполагается, что LZ4_streamHCPtr инициализирован правильно.
 
   **Форма вызова [`LZ4_loadDictHC`](../../docs/core_catalog/bindings/archive.lm2#L1973):**
 
   ```lm2
-  archive\lz4\loadDictHC(input_streamHCPtr input_dictionary input_dictSize)
+  archive.lz4\loadDictHC(input_streamHCPtr input_dictionary input_dictSize)
   ```
 
   **Реализация C:** [lz4hc.c:1732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=ru#line-1732)
@@ -650,7 +650,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\loadDictSlow`](../../docs/core_catalog/bindings/archive.lm2#L2123)
+- [`archive.loadDictSlow`](../../docs/core_catalog/bindings/archive.lm2#L2123)
 
   v1.10.0+ То же, что LZ4_loadDict(), но использует немного больше процессора для более тщательного обращения к содержимому словаря. Ожидается, что это немного улучшит степень сжатия. Дополнительные затраты на процессор, вероятно, окупятся, если словарь будет повторно использоваться в нескольких сеансах.
 
@@ -659,7 +659,7 @@
   **Форма вызова [`LZ4_loadDictSlow`](../../docs/core_catalog/bindings/archive.lm2#L2123):**
 
   ```lm2
-  archive\lz4\loadDictSlow(input_streamPtr input_dictionary input_dictSize)
+  archive.lz4\loadDictSlow(input_streamPtr input_dictionary input_dictSize)
   ```
 
   **Реализация C:** [lz4.c:1785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-1785)
@@ -672,7 +672,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\saveDict`](../../docs/core_catalog/bindings/archive.lm2#L2172)
+- [`archive.saveDict`](../../docs/core_catalog/bindings/archive.lm2#L2172)
 
   Если нельзя гарантировать, что последние 64 КБ останутся доступными в текущем месте memory, сохраните их в более безопасном месте (char* safeBuffer). ). Это схематически эквивалентно memcpy(), за которым следует LZ4_loadDict(), но это намного быстрее, поскольку LZ4_saveDict() не требует перестроения таблиц.
 
@@ -683,7 +683,7 @@
   **Форма вызова [`LZ4_saveDict`](../../docs/core_catalog/bindings/archive.lm2#L2172):**
 
   ```lm2
-  archive\lz4\saveDict(input_streamPtr input_safeBuffer input_maxDictSize)
+  archive.lz4\saveDict(input_streamPtr input_safeBuffer input_maxDictSize)
   ```
 
   <details>
@@ -708,7 +708,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\saveDictHC`](../../docs/core_catalog/bindings/archive.lm2#L2079)
+- [`archive.saveDictHC`](../../docs/core_catalog/bindings/archive.lm2#L2079)
 
   сохранить содержимое истории (до 64 KB)  в предоставленный пользователем buffer @param safeBuffer.
 
@@ -719,7 +719,7 @@
   **Форма вызова [`LZ4_saveDictHC`](../../docs/core_catalog/bindings/archive.lm2#L2079):**
 
   ```lm2
-  archive\lz4\saveDictHC(input_streamHCPtr input_safeBuffer input_maxDictSize)
+  archive.lz4\saveDictHC(input_streamHCPtr input_safeBuffer input_maxDictSize)
   ```
 
   <details>
@@ -742,7 +742,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\CCtx_loadDictionary`](../../docs/core_catalog/bindings/archive.lm2#L14357)
+- [`archive.CCtx_loadDictionary`](../../docs/core_catalog/bindings/archive.lm2#L14357)
 
   Требуется v1.4.0+ Создайте внутренний CDict из buffer `dict`. Для декомпрессии придется использовать тот же словарь.
 
@@ -759,7 +759,7 @@
   **Форма вызова [`ZSTD_CCtx_loadDictionary`](../../docs/core_catalog/bindings/archive.lm2#L14357):**
 
   ```lm2
-  archive\zstd\CCtx_loadDictionary(input_cctx input_dict input_dictSize)
+  archive.zstd\CCtx_loadDictionary(input_cctx input_dict input_dictSize)
   ```
 
   **Реализация C:** [zstd.c:24911](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24911)
@@ -772,14 +772,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\CCtx_loadDictionary_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14432)
+- [`archive.CCtx_loadDictionary_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14432)
 
   Требуется v1.6.0+ То же, что и ZSTD_CCtx_loadDictionary(), но дает более точный контроль над тем, как загружать словарь (путем копирования? по ссылке?) и как его интерпретировать (автоматически? принудительный необработанный режим? только полный режим?)
 
   **Форма вызова [`ZSTD_CCtx_loadDictionary_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14432):**
 
   ```lm2
-  archive\zstd\CCtx_loadDictionary_advanced(input_cctx input_dict input_dictSize input_dictLoadMethod input_dictContentType)
+  archive.zstd\CCtx_loadDictionary_advanced(input_cctx input_dict input_dictSize input_dictLoadMethod input_dictContentType)
   ```
 
   **Реализация C:** [zstd.c:24873](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24873)
@@ -792,7 +792,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\CCtx_refCDict`](../../docs/core_catalog/bindings/archive.lm2#L14762)
+- [`archive.CCtx_refCDict`](../../docs/core_catalog/bindings/archive.lm2#L14762)
 
   Требуется v1.4.0+ Ссылка на подготовленный словарь, который будет использоваться для всех будущих сжатых frame. Обратите внимание, что parameter сжатия применяются внутри CDict и заменяют собой любые parameter сжатия, ранее установленные в CCtx. Игнорируемые parameter помечены как "superseded-by-cdict" в документации по перечислению ZSTD_cParameter. Игнорированные parameter будут использоваться снова, если CCtx будет возвращен в режим без словаря. Словарь останется действительным для будущих сжатых frame с использованием того же CCtx.
 
@@ -805,7 +805,7 @@
   **Форма вызова [`ZSTD_CCtx_refCDict`](../../docs/core_catalog/bindings/archive.lm2#L14762):**
 
   ```lm2
-  archive\zstd\CCtx_refCDict(input_cctx input_cdict)
+  archive.zstd\CCtx_refCDict(input_cctx input_cdict)
   ```
 
   **Реализация C:** [zstd.c:24918](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24918)
@@ -818,7 +818,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\DCtx_loadDictionary`](../../docs/core_catalog/bindings/archive.lm2#L14909)
+- [`archive.DCtx_loadDictionary`](../../docs/core_catalog/bindings/archive.lm2#L14909)
 
   Требуется v1.4.0+ Создайте внутренний DDict из buffer dict, который будет использоваться для распаковки всех будущих frame. Словарь остается действительным для всех будущих frame до тех пор, пока он не будет явно недействителен или пока не будет загружен новый словарь.
 
@@ -831,7 +831,7 @@
   **Форма вызова [`ZSTD_DCtx_loadDictionary`](../../docs/core_catalog/bindings/archive.lm2#L14909):**
 
   ```lm2
-  archive\zstd\DCtx_loadDictionary(input_dctx input_dict input_dictSize)
+  archive.zstd\DCtx_loadDictionary(input_dctx input_dict input_dictSize)
   ```
 
   **Реализация C:** [zstd.c:44918](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44918)
@@ -844,14 +844,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\DCtx_loadDictionary_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14993)
+- [`archive.DCtx_loadDictionary_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14993)
 
   Требуется v1.6.0+ То же, что и ZSTD_DCtx_loadDictionary(), но дает прямой контроль над тем, как загружать словарь (путем копирования? по ссылке?) и как его интерпретировать (автоматически? принудительный необработанный режим? только полный режим?).
 
   **Форма вызова [`ZSTD_DCtx_loadDictionary_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14993):**
 
   ```lm2
-  archive\zstd\DCtx_loadDictionary_advanced(input_dctx input_dict input_dictSize input_dictLoadMethod input_dictContentType)
+  archive.zstd\DCtx_loadDictionary_advanced(input_dctx input_dict input_dictSize input_dictLoadMethod input_dictContentType)
   ```
 
   **Реализация C:** [zstd.c:44894](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44894)
@@ -864,7 +864,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\DCtx_refDDict`](../../docs/core_catalog/bindings/archive.lm2#L15115)
+- [`archive.DCtx_refDDict`](../../docs/core_catalog/bindings/archive.lm2#L15115)
 
   Требуется v1.4.0+ Ссылка на подготовленный словарь, который будет использоваться для распаковки следующих frame. В режиме одиночного DDict словарь остается активным для распаковки будущих frame с использованием того же DCtx.
 
@@ -875,7 +875,7 @@
   **Форма вызова [`ZSTD_DCtx_refDDict`](../../docs/core_catalog/bindings/archive.lm2#L15115):**
 
   ```lm2
-  archive\zstd\DCtx_refDDict(input_dctx input_ddict)
+  archive.zstd\DCtx_refDDict(input_dctx input_ddict)
   ```
 
   <details>
@@ -900,7 +900,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\createCDict`](../../docs/core_catalog/bindings/archive.lm2#L14208)
+- [`archive.createCDict`](../../docs/core_catalog/bindings/archive.lm2#L14208)
 
   При сжатии нескольких сообщений или блоков с использованием одного и того же словаря рекомендуется обрабатывать словарь только один раз, поскольку это дорогостоящая операция. ZSTD_createCDict() создаст состояние на основе словаря. Полученное состояние можно использовать для будущих операций сжатия с очень ограниченными затратами на запуск.
 
@@ -927,7 +927,7 @@
   **Форма вызова [`ZSTD_createCDict`](../../docs/core_catalog/bindings/archive.lm2#L14208):**
 
   ```lm2
-  archive\zstd\createCDict(input_dictBuffer input_dictSize input_compressionLevel)
+  archive.zstd\createCDict(input_dictBuffer input_dictSize input_compressionLevel)
   ```
 
   <details>
@@ -951,12 +951,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\createCDict_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14170)
+- [`archive.createCDict_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14170)
 
   **Форма вызова [`ZSTD_createCDict_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14170):**
 
   ```lm2
-  archive\zstd\createCDict_advanced(input_dict input_dictSize input_dictLoadMethod input_dictContentType input_cParams input_customMem)
+  archive.zstd\createCDict_advanced(input_dict input_dictSize input_dictLoadMethod input_dictContentType input_cParams input_customMem)
   ```
 
   **Реализация C:** [zstd.c:29215](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29215)
@@ -969,14 +969,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\createCDict_advanced2`](../../docs/core_catalog/bindings/archive.lm2#L14148)
+- [`archive.createCDict_advanced2`](../../docs/core_catalog/bindings/archive.lm2#L14148)
 
   Этот API является временным и, как ожидается, изменится или исчезнет в будущем!
 
   **Форма вызова [`ZSTD_createCDict_advanced2`](../../docs/core_catalog/bindings/archive.lm2#L14148):**
 
   ```lm2
-  archive\zstd\createCDict_advanced2(input_dict input_dictSize input_dictLoadMethod input_dictContentType input_cctxParams input_customMem)
+  archive.zstd\createCDict_advanced2(input_dict input_dictSize input_dictLoadMethod input_dictContentType input_cctxParams input_customMem)
   ```
 
   **Реализация C:** [zstd.c:29292](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29292)
@@ -989,7 +989,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\createDDict`](../../docs/core_catalog/bindings/archive.lm2#L13971)
+- [`archive.createDDict`](../../docs/core_catalog/bindings/archive.lm2#L13971)
 
   Создайте обработанный словарь, готовый начать операцию распаковки без задержки при запуске. dictBuffer можно освободить после создания DDict, поскольку его содержимое копируется внутри DDict.
 
@@ -1016,7 +1016,7 @@
   **Форма вызова [`ZSTD_createDDict`](../../docs/core_catalog/bindings/archive.lm2#L13971):**
 
   ```lm2
-  archive\zstd\createDDict(input_dictBuffer input_dictSize)
+  archive.zstd\createDDict(input_dictBuffer input_dictSize)
   ```
 
   **Реализация C:** [zstd.c:42976](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-42976)
@@ -1029,12 +1029,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\createDDict_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14190)
+- [`archive.createDDict_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14190)
 
   **Форма вызова [`ZSTD_createDDict_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14190):**
 
   ```lm2
-  archive\zstd\createDDict_advanced(input_dict input_dictSize input_dictLoadMethod input_dictContentType input_customMem)
+  archive.zstd\createDDict_advanced(input_dict input_dictSize input_dictLoadMethod input_dictContentType input_customMem)
   ```
 
   **Реализация C:** [zstd.c:42960](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-42960)
@@ -1047,14 +1047,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\estimateCDictSize`](../../docs/core_catalog/bindings/archive.lm2#L15665)
+- [`archive.estimateCDictSize`](../../docs/core_catalog/bindings/archive.lm2#L15665)
 
   ZSTD_estimate?DictSize() : ZSTD_estimateCDictSize() будет делать ставку на то, что размер src равен "small", а содержимое копируется, например ZSTD_createCDict(). ZSTD_estimateCDictSize_advanced() , что позволяет точно контролировать parameter сжатия, например ZSTD_createCDict_advanced(). Эти оценки возвращают error code, если dictSize слишком велик. Проверьте результат с помощью ZSTD_isError(). Примечание. Словари, созданные по ссылке (`ZSTD_dlm_byRef`), логически меньше.
 
   **Форма вызова [`ZSTD_estimateCDictSize`](../../docs/core_catalog/bindings/archive.lm2#L15665):**
 
   ```lm2
-  archive\zstd\estimateCDictSize(input_dictSize input_compressionLevel)
+  archive.zstd\estimateCDictSize(input_dictSize input_compressionLevel)
   ```
 
   **Реализация C:** [zstd.c:29109](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29109)
@@ -1067,12 +1067,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\estimateCDictSize_advanced`](../../docs/core_catalog/bindings/archive.lm2#L15636)
+- [`archive.estimateCDictSize_advanced`](../../docs/core_catalog/bindings/archive.lm2#L15636)
 
   **Форма вызова [`ZSTD_estimateCDictSize_advanced`](../../docs/core_catalog/bindings/archive.lm2#L15636):**
 
   ```lm2
-  archive\zstd\estimateCDictSize_advanced(input_dictSize input_cParams input_dictLoadMethod)
+  archive.zstd\estimateCDictSize_advanced(input_dictSize input_cParams input_dictLoadMethod)
   ```
 
   **Реализация C:** [zstd.c:29096](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29096)
@@ -1085,12 +1085,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\estimateDDictSize`](../../docs/core_catalog/bindings/archive.lm2#L15649)
+- [`archive.estimateDDictSize`](../../docs/core_catalog/bindings/archive.lm2#L15649)
 
   **Форма вызова [`ZSTD_estimateDDictSize`](../../docs/core_catalog/bindings/archive.lm2#L15649):**
 
   ```lm2
-  archive\zstd\estimateDDictSize(input_dictSize input_dictLoadMethod)
+  archive.zstd\estimateDDictSize(input_dictSize input_dictLoadMethod)
   ```
 
   **Реализация C:** [zstd.c:43030](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43030)
@@ -1103,7 +1103,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\freeCDict`](../../docs/core_catalog/bindings/archive.lm2#L15844)
+- [`archive.freeCDict`](../../docs/core_catalog/bindings/archive.lm2#L15844)
 
   function освобождает memory, выделенную ZSTD_createCDict(). Если передается pointer NULL, никакая операция не выполняется.
 
@@ -1126,7 +1126,7 @@
   **Форма вызова [`ZSTD_freeCDict`](../../docs/core_catalog/bindings/archive.lm2#L15844):**
 
   ```lm2
-  archive\zstd\freeCDict(input_CDict)
+  archive.zstd\freeCDict(input_CDict)
   ```
 
   **Реализация C:** [zstd.c:29329](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29329)
@@ -1139,7 +1139,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\freeDDict`](../../docs/core_catalog/bindings/archive.lm2#L15900)
+- [`archive.freeDDict`](../../docs/core_catalog/bindings/archive.lm2#L15900)
 
   function освобождает memory, выделенную с помощью ZSTD_createDDict(). Если передается pointer NULL, никакая операция не выполняется.
 
@@ -1162,7 +1162,7 @@
   **Форма вызова [`ZSTD_freeDDict`](../../docs/core_catalog/bindings/archive.lm2#L15900):**
 
   ```lm2
-  archive\zstd\freeDDict(input_ddict)
+  archive.zstd\freeDDict(input_ddict)
   ```
 
   **Реализация C:** [zstd.c:43017](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43017)
@@ -1175,7 +1175,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\initCStream_usingCDict`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_d73c0b39a455dd4a)
+- [`archive.initCStream_usingCDict`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_d73c0b39a455dd4a)
 
   **Форма вызова `ZSTD_initCStream_usingCDict`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -1189,7 +1189,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\initCStream_usingCDict_advanced`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_a2f606ed3fcaf549)
+- [`archive.initCStream_usingCDict_advanced`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_a2f606ed3fcaf549)
 
   **Форма вызова `ZSTD_initCStream_usingCDict_advanced`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -1203,7 +1203,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\initCStream_usingDict`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_cc19338a9fd0065e)
+- [`archive.initCStream_usingDict`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_cc19338a9fd0065e)
 
   **Форма вызова `ZSTD_initCStream_usingDict`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -1217,7 +1217,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\initDStream_usingDDict`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_db92c717ae962271)
+- [`archive.initDStream_usingDDict`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_db92c717ae962271)
 
   **Форма вызова `ZSTD_initDStream_usingDDict`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -1231,7 +1231,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\initDStream_usingDict`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_bf58228fbdd4a13d)
+- [`archive.initDStream_usingDict`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_bf58228fbdd4a13d)
 
   **Форма вызова `ZSTD_initDStream_usingDict`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -1245,12 +1245,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\initStaticCDict`](../../docs/core_catalog/bindings/archive.lm2#L15472)
+- [`archive.initStaticCDict`](../../docs/core_catalog/bindings/archive.lm2#L15472)
 
   **Форма вызова [`ZSTD_initStaticCDict`](../../docs/core_catalog/bindings/archive.lm2#L15472):**
 
   ```lm2
-  archive\zstd\initStaticCDict(input_workspace input_workspaceSize input_dict input_dictSize input_dictLoadMethod input_dictContentType input_cParams)
+  archive.zstd\initStaticCDict(input_workspace input_workspaceSize input_dict input_dictSize input_dictLoadMethod input_dictContentType input_cParams)
   ```
 
   **Реализация C:** [zstd.c:29355](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29355)
@@ -1263,12 +1263,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\initStaticDDict`](../../docs/core_catalog/bindings/archive.lm2#L15494)
+- [`archive.initStaticDDict`](../../docs/core_catalog/bindings/archive.lm2#L15494)
 
   **Форма вызова [`ZSTD_initStaticDDict`](../../docs/core_catalog/bindings/archive.lm2#L15494):**
 
   ```lm2
-  archive\zstd\initStaticDDict(input_workspace input_workspaceSize input_dict input_dictSize input_dictLoadMethod input_dictContentType)
+  archive.zstd\initStaticDDict(input_workspace input_workspaceSize input_dict input_dictSize input_dictLoadMethod input_dictContentType)
   ```
 
   **Реализация C:** [zstd.c:42993](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-42993)
@@ -1281,12 +1281,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\sizeof_CDict`](../../docs/core_catalog/bindings/archive.lm2#L15977)
+- [`archive.sizeof_CDict`](../../docs/core_catalog/bindings/archive.lm2#L15977)
 
   **Форма вызова [`ZSTD_sizeof_CDict`](../../docs/core_catalog/bindings/archive.lm2#L15977):**
 
   ```lm2
-  archive\zstd\sizeof_CDict(input_cdict)
+  archive.zstd\sizeof_CDict(input_cdict)
   ```
 
   <a id="worked-capi_8fe3f13389cb8466"></a>
@@ -1295,7 +1295,7 @@
   Сравним результат `sizeof_CDict` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :size_t archive\zstd\sizeof_CDict(cdict)
+  measured :size_t archive.zstd\sizeof_CDict(cdict)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -1311,12 +1311,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\sizeof_DDict`](../../docs/core_catalog/bindings/archive.lm2#L16019)
+- [`archive.sizeof_DDict`](../../docs/core_catalog/bindings/archive.lm2#L16019)
 
   **Форма вызова [`ZSTD_sizeof_DDict`](../../docs/core_catalog/bindings/archive.lm2#L16019):**
 
   ```lm2
-  archive\zstd\sizeof_DDict(input_ddict)
+  archive.zstd\sizeof_DDict(input_ddict)
   ```
 
   **Реализация C:** [zstd.c:43038](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43038)
@@ -1329,14 +1329,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\CCtx_loadDictionary_byReference`](../../docs/core_catalog/bindings/archive.lm2#L14366)
+- [`archive.CCtx_loadDictionary_byReference`](../../docs/core_catalog/bindings/archive.lm2#L14366)
 
   То же, что ZSTD_CCtx_loadDictionary(), но используется ссылка на содержимое словаря, а не копирование в CCtx. Это экономит немного memory, но также требует, чтобы `dict` переживал свое использование в `cctx`.
 
   **Форма вызова [`ZSTD_CCtx_loadDictionary_byReference`](../../docs/core_catalog/bindings/archive.lm2#L14366):**
 
   ```lm2
-  archive\zstd\CCtx_loadDictionary_byReference(input_cctx input_dict input_dictSize)
+  archive.zstd\CCtx_loadDictionary_byReference(input_cctx input_dict input_dictSize)
   ```
 
   **Реализация C:** [zstd.c:24904](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24904)
@@ -1349,14 +1349,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\DCtx_loadDictionary_byReference`](../../docs/core_catalog/bindings/archive.lm2#L14919)
+- [`archive.DCtx_loadDictionary_byReference`](../../docs/core_catalog/bindings/archive.lm2#L14919)
 
   То же, что ZSTD_DCtx_loadDictionary(), но ссылается на содержимое `dict`, а не копирует его в `dctx`. Это экономит memory, если `dict` остается. Однако крайне важно, чтобы `dict` оставался доступным (и неизмененным) во время использования, поэтому он должен пережить распаковку.
 
   **Форма вызова [`ZSTD_DCtx_loadDictionary_byReference`](../../docs/core_catalog/bindings/archive.lm2#L14919):**
 
   ```lm2
-  archive\zstd\DCtx_loadDictionary_byReference(input_dctx input_dict input_dictSize)
+  archive.zstd\DCtx_loadDictionary_byReference(input_dctx input_dict input_dictSize)
   ```
 
   **Реализация C:** [zstd.c:44913](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44913)
@@ -1369,14 +1369,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\createCDict_byReference`](../../docs/core_catalog/bindings/archive.lm2#L14218)
+- [`archive.createCDict_byReference`](../../docs/core_catalog/bindings/archive.lm2#L14218)
 
   Создание обобщенного словаря для сжатия. Содержимое словаря просто ссылается на него, а не дублируется. Как следствие, `dictBuffer` **должен** пережить CDict, а его содержимое должно оставаться неизменным на протяжении всего времени существования CDict. примечание: эквивалент ZSTD_createCDict_advanced(), с dictLoadMethod==ZSTD_dlm_byRef
 
   **Форма вызова [`ZSTD_createCDict_byReference`](../../docs/core_catalog/bindings/archive.lm2#L14218):**
 
   ```lm2
-  archive\zstd\createCDict_byReference(input_dictBuffer input_dictSize input_compressionLevel)
+  archive.zstd\createCDict_byReference(input_dictBuffer input_dictSize input_compressionLevel)
   ```
 
   **Реализация C:** [zstd.c:29318](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29318)
@@ -1389,14 +1389,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\createDDict_byReference`](../../docs/core_catalog/bindings/archive.lm2#L13980)
+- [`archive.createDDict_byReference`](../../docs/core_catalog/bindings/archive.lm2#L13980)
 
   Требуется v1.6.0+. Создайте готовый словарь, готовый начать операцию распаковки без задержки при запуске. Содержимое словаря имеет ссылку и поэтому остается в dictBuffer. Важно, чтобы dictBuffer переживал DDict, он должен оставаться доступным для чтения на протяжении всего времени существования DDict.
 
   **Форма вызова [`ZSTD_createDDict_byReference`](../../docs/core_catalog/bindings/archive.lm2#L13980):**
 
   ```lm2
-  archive\zstd\createDDict_byReference(input_dictBuffer input_dictSize)
+  archive.zstd\createDDict_byReference(input_dictBuffer input_dictSize)
   ```
 
   **Реализация C:** [zstd.c:42986](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-42986)
@@ -1419,7 +1419,7 @@
 | `dict`, `dictSize` | Содержимое словаря или префикса и его длина в байтах. В вариантах byReference исходные байты сохраняют до завершения использования контекстом. |
 | `zfhPtr`, `magicVariant`, `frameInfoPtr`, `frameInfo`, `header`, `headerSizeRes`, `blockSizeID`, `format` | Описание кадра или заголовка, в которое читатель помещает параметры формата; идентификатор размера блока и вариант заголовка выбирают нужный режим. |
 
-- [`archive\LZ4F_flush`](../../docs/core_catalog/bindings/archive.lm2#L1721)
+- [`archive.LZ4F_flush`](../../docs/core_catalog/bindings/archive.lm2#L1721)
 
   Когда данные необходимо сгенерировать и отправить немедленно, не дожидаясь полного заполнения блока, можно вызвать LZ4_flush(). Он немедленно сжимает любые данные, буферизованные в cctx. Каждый вызов заполняет dstBuffer или завершает сброс (v1.11.0+): хотя он возвращает dstCapacity, вывод может остаться: снова вызовите LZ4F_flush() с любым dstCapacity.
 
@@ -1430,7 +1430,7 @@
   **Форма вызова [`LZ4F_flush`](../../docs/core_catalog/bindings/archive.lm2#L1721):**
 
   ```lm2
-  archive\lz4\LZ4F_flush(input_cctx input_dstBuffer input_dstCapacity input_cOptPtr)
+  archive.lz4\LZ4F_flush(input_cctx input_dstBuffer input_dstCapacity input_cOptPtr)
   ```
 
   <details>
@@ -1465,14 +1465,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\LZ4F_getBlockSize`](../../docs/core_catalog/bindings/archive.lm2#L1207)
+- [`archive.LZ4F_getBlockSize`](../../docs/core_catalog/bindings/archive.lm2#L1207)
 
   **Результат:** , в скалярном format (size_t), максимальный размер блока, связанный с @blockSizeID, или error code (можно проверить с помощью LZ4F_isError()), если @blockSizeID недействителен.
 
   **Форма вызова [`LZ4F_getBlockSize`](../../docs/core_catalog/bindings/archive.lm2#L1207):**
 
   ```lm2
-  archive\lz4\LZ4F_getBlockSize(input_blockSizeID)
+  archive.lz4\LZ4F_getBlockSize(input_blockSizeID)
   ```
 
   **Реализация C:** [lz4frame.c:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-411)
@@ -1485,7 +1485,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\LZ4F_getFrameInfo`](../../docs/core_catalog/bindings/archive.lm2#L1772)
+- [`archive.LZ4F_getFrameInfo`](../../docs/core_catalog/bindings/archive.lm2#L1772)
 
   Эта function извлекает parameter frame (макс. blockSize, dictID, etc.). Его использование не является обязательным: пользователь также может напрямую вызвать LZ4F_decompress().
 
@@ -1499,7 +1499,7 @@
   **Форма вызова [`LZ4F_getFrameInfo`](../../docs/core_catalog/bindings/archive.lm2#L1772):**
 
   ```lm2
-  archive\lz4\LZ4F_getFrameInfo(input_dctx input_frameInfoPtr input_srcBuffer input_srcSizePtr)
+  archive.lz4\LZ4F_getFrameInfo(input_dctx input_frameInfoPtr input_srcBuffer input_srcSizePtr)
   ```
 
   <details>
@@ -1552,7 +1552,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\LZ4F_headerSize`](../../docs/core_catalog/bindings/archive.lm2#L1524)
+- [`archive.LZ4F_headerSize`](../../docs/core_catalog/bindings/archive.lm2#L1524)
 
   v1.9.0+ Укажите размер заголовка frame, начинающийся с `src`. `srcSize` , который должен быть >= LZ4F_MIN_SIZE_TO_KNOW_HEADER_LENGTH, чего достаточно для декодирования длины заголовка.
 
@@ -1564,7 +1564,7 @@
   **Форма вызова [`LZ4F_headerSize`](../../docs/core_catalog/bindings/archive.lm2#L1524):**
 
   ```lm2
-  archive\lz4\LZ4F_headerSize(input_src input_srcSize)
+  archive.lz4\LZ4F_headerSize(input_src input_srcSize)
   ```
 
   <details>
@@ -1584,7 +1584,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\LZ4F_resumeFrame`](../../docs/core_catalog/bindings/archive.lm2#L1861)
+- [`archive.LZ4F_resumeFrame`](../../docs/core_catalog/bindings/archive.lm2#L1861)
 
   v1.11.0+ Подготавливает @dctx к декодированию frame, начиная с одного из его блоков, а не с его начала. Типичным вариантом использования является произвольный доступ с использованием информации, записанной во время предыдущего прохода декодирования.
 
@@ -1593,7 +1593,7 @@
   **Форма вызова [`LZ4F_resumeFrame`](../../docs/core_catalog/bindings/archive.lm2#L1861):**
 
   ```lm2
-  archive\lz4\LZ4F_resumeFrame(input_dctx input_frameInfo input_decodedPos input_dict input_dictSize)
+  archive.lz4\LZ4F_resumeFrame(input_dctx input_frameInfo input_decodedPos input_dict input_dictSize)
   ```
 
   <details>
@@ -1622,14 +1622,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\MatchFinder_MoveBlock`](../../docs/core_catalog/bindings/archive.lm2#L6998)
+- [`archive.MatchFinder_MoveBlock`](../../docs/core_catalog/bindings/archive.lm2#L6998)
 
   byte *MatchFinder_GetPointerToCurrentPos(CMatchFinder *p);
 
   **Форма вызова [`MatchFinder_MoveBlock`](../../docs/core_catalog/bindings/archive.lm2#L6998):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinder_MoveBlock(input_p)
+  archive.lzma_sdk\MatchFinder_MoveBlock(input_p)
   ```
 
   Источник: [LzFind.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=ru#line-68) · [LMX adapter: archive.lm2:6973](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6973) · [LzFind.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=ru#line-69) · [LMX adapter: archive.lm2:6973](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6973)
@@ -1640,12 +1640,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\XzBlock_Parse`](../../docs/core_catalog/bindings/archive.lm2#L5957)
+- [`archive.XzBlock_Parse`](../../docs/core_catalog/bindings/archive.lm2#L5957)
 
   **Форма вызова [`XzBlock_Parse`](../../docs/core_catalog/bindings/archive.lm2#L5957):**
 
   ```lm2
-  archive\lzma_sdk\XzBlock_Parse(input_p input_header)
+  archive.lzma_sdk\XzBlock_Parse(input_p input_header)
   ```
 
   Источник: [Xz.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-58) · [LMX adapter: archive.lm2:5949](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5949) · [Xz.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-51) · [LMX adapter: archive.lm2:5949](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5949)
@@ -1656,12 +1656,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\XzBlock_ReadHeader`](../../docs/core_catalog/bindings/archive.lm2#L5944)
+- [`archive.XzBlock_ReadHeader`](../../docs/core_catalog/bindings/archive.lm2#L5944)
 
   **Форма вызова [`XzBlock_ReadHeader`](../../docs/core_catalog/bindings/archive.lm2#L5944):**
 
   ```lm2
-  archive\lzma_sdk\XzBlock_ReadHeader(input_p input_inStream input_isIndex input_headerSizeRes)
+  archive.lzma_sdk\XzBlock_ReadHeader(input_p input_inStream input_isIndex input_headerSizeRes)
   ```
 
   Источник: [Xz.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-59) · [LMX adapter: archive.lm2:5932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5932) · [Xz.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-51) · [LMX adapter: archive.lm2:5932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5932)
@@ -1672,12 +1672,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Xzs_GetNumBlocks`](../../docs/core_catalog/bindings/archive.lm2#L7483)
+- [`archive.Xzs_GetNumBlocks`](../../docs/core_catalog/bindings/archive.lm2#L7483)
 
   **Форма вызова [`Xzs_GetNumBlocks`](../../docs/core_catalog/bindings/archive.lm2#L7483):**
 
   ```lm2
-  archive\lzma_sdk\Xzs_GetNumBlocks(input_p)
+  archive.lzma_sdk\Xzs_GetNumBlocks(input_p)
   ```
 
   Источник: [Xz.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-149) · [LMX adapter: archive.lm2:7477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7477) · [Xz.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-138) · [LMX adapter: archive.lm2:7477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7477)
@@ -1688,12 +1688,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\estimateDStreamSize_fromFrame`](../../docs/core_catalog/bindings/archive.lm2#L14038)
+- [`archive.estimateDStreamSize_fromFrame`](../../docs/core_catalog/bindings/archive.lm2#L14038)
 
   **Форма вызова [`ZSTD_estimateDStreamSize_fromFrame`](../../docs/core_catalog/bindings/archive.lm2#L14038):**
 
   ```lm2
-  archive\zstd\estimateDStreamSize_fromFrame(input_src input_srcSize)
+  archive.zstd\estimateDStreamSize_fromFrame(input_src input_srcSize)
   ```
 
   **Реализация C:** [zstd.c:45208](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-45208)
@@ -1706,7 +1706,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\frameHeaderSize`](../../docs/core_catalog/bindings/archive.lm2#L14059)
+- [`archive.frameHeaderSize`](../../docs/core_catalog/bindings/archive.lm2#L14059)
 
   srcSize должен быть достаточно большим, то есть >= ZSTD_FRAMEHEADERSIZE_PREFIX.
 
@@ -1715,7 +1715,7 @@
   **Форма вызова [`ZSTD_frameHeaderSize`](../../docs/core_catalog/bindings/archive.lm2#L14059):**
 
   ```lm2
-  archive\zstd\frameHeaderSize(input_src input_srcSize)
+  archive.zstd\frameHeaderSize(input_src input_srcSize)
   ```
 
   <a id="worked-capi_d0600b77263e088d"></a>
@@ -1724,8 +1724,8 @@
   Перед разбором первого блока кадра Zstandard найдём смещение сразу за заголовком.
 
   ```lm2
-  headerBytes :size_t archive\zstd\frameHeaderSize(source sourceBytes)
-  failed :uint archive\zstd\isError(headerBytes)
+  headerBytes :size_t archive.zstd\frameHeaderSize(source sourceBytes)
+  failed :uint archive.zstd\isError(headerBytes)
   if: failed = 0
       firstBlockOffset :size_t headerBytes
   ```
@@ -1742,7 +1742,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\getBlockSize`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_6d220f0cceac8118)
+- [`archive.getBlockSize`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_6d220f0cceac8118)
 
   **Форма вызова `ZSTD_getBlockSize`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -1756,7 +1756,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\getFrameContentSize`](../../docs/core_catalog/bindings/archive.lm2#L14125)
+- [`archive.getFrameContentSize`](../../docs/core_catalog/bindings/archive.lm2#L14125)
 
   Возвращает размер распакованного содержимого, хранящегося в заголовке frame ZSTD.
 
@@ -1787,7 +1787,7 @@
   **Форма вызова [`ZSTD_getFrameContentSize`](../../docs/core_catalog/bindings/archive.lm2#L14125):**
 
   ```lm2
-  archive\zstd\getFrameContentSize(input_src input_srcSize)
+  archive.zstd\getFrameContentSize(input_src input_srcSize)
   ```
 
   <details>
@@ -1836,15 +1836,15 @@
           while: i < 512
               input[i] := i % 17
               i += 1
-          count :size_t archive\zstd\compress(@packed[0] 600 @input[0] 512 3)
-          if: archive\isError(count) != 0
+          count :size_t archive.zstd\compress(@packed[0] 600 @input[0] 512 3)
+          if: archive.isError(count) != 0
               return: 1
-          if: archive\getFrameContentSize(@packed[0] count) != 512
+          if: archive.getFrameContentSize(@packed[0] count) != 512
               return: 1
-          if: archive\getFrameContentSize(@packed[0] 3) != ZstdNative\ZSTD_CONTENTSIZE_ERROR()
+          if: archive.getFrameContentSize(@packed[0] 3) != ZstdNative\ZSTD_CONTENTSIZE_ERROR()
               return: 1
-          decoded :size_t archive\decompress(@restored[0] 512 @packed[0] count)
-          if: archive\isError(decoded) != 0 || decoded != 512
+          decoded :size_t archive.decompress(@restored[0] 512 @packed[0] count)
+          if: archive.isError(decoded) != 0 || decoded != 512
               return: 1
           if: Standard\memcmp(@input[0] @restored[0] 512) != 0
               return: 1
@@ -1856,7 +1856,7 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzstd-frame-size.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzstd-frame-size.lm3&lang=ru&ref=main#line-1)
 
-- [`archive\getFrameHeader`](../../docs/core_catalog/bindings/archive.lm2#L15181)
+- [`archive.getFrameHeader`](../../docs/core_catalog/bindings/archive.lm2#L15181)
 
   Требуется v1.6.0+ для декодирования заголовка frame в `zfhPtr` или требуется более крупный `srcSize`.
 
@@ -1866,7 +1866,7 @@
   **Форма вызова [`ZSTD_getFrameHeader`](../../docs/core_catalog/bindings/archive.lm2#L15181):**
 
   ```lm2
-  archive\zstd\getFrameHeader(input_zfhPtr input_src input_srcSize)
+  archive.zstd\getFrameHeader(input_zfhPtr input_src input_srcSize)
   ```
 
   **Реализация C:** [zstd.c:43702](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43702)
@@ -1879,14 +1879,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\getFrameHeader_advanced`](../../docs/core_catalog/bindings/archive.lm2#L15199)
+- [`archive.getFrameHeader_advanced`](../../docs/core_catalog/bindings/archive.lm2#L15199)
 
   то же, что ZSTD_getFrameHeader(), с добавленной возможностью выбора format (например, ZSTD_f_zstd1_magicless)
 
   **Форма вызова [`ZSTD_getFrameHeader_advanced`](../../docs/core_catalog/bindings/archive.lm2#L15199):**
 
   ```lm2
-  archive\zstd\getFrameHeader_advanced(input_zfhPtr input_src input_srcSize input_format)
+  archive.zstd\getFrameHeader_advanced(input_zfhPtr input_src input_srcSize input_format)
   ```
 
   **Реализация C:** [zstd.c:43590](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43590)
@@ -1899,14 +1899,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\getFrameProgression`](../../docs/core_catalog/bindings/archive.lm2#L15941)
+- [`archive.getFrameProgression`](../../docs/core_catalog/bindings/archive.lm2#L15941)
 
   сообщает, сколько данных было принято (прочитано из ввода), использовано (ввод фактически сжат) и произведено (выведено) для текущего frame. Примечание. (принято-потреблено) — это объем входных данных, буферизованных во внутренней буферизации, но еще не сжатых. Агрегирует прогресс внутри активных worker thread.
 
   **Форма вызова [`ZSTD_getFrameProgression`](../../docs/core_catalog/bindings/archive.lm2#L15941):**
 
   ```lm2
-  archive\zstd\getFrameProgression(input_cctx)
+  archive.zstd\getFrameProgression(input_cctx)
   ```
 
   **Реализация C:** [zstd.c:25481](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-25481)
@@ -1919,7 +1919,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\insertBlock`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_357cc420a044f45f)
+- [`archive.insertBlock`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_357cc420a044f45f)
 
   < вставить несжатый блок в историю `dctx`. Полезно для декомпрессии нескольких блоков.
 
@@ -1935,14 +1935,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\isFrame`](../../docs/core_catalog/bindings/archive.lm2#L13951)
+- [`archive.isFrame`](../../docs/core_catalog/bindings/archive.lm2#L13951)
 
   Сообщает, начинается ли содержимое `buffer` с допустимым идентификатором frame. Примечание. Идентификатор frame — это 4 byte. Если `size < 4`, @return всегда будет 0. Примечание 2: Идентификаторы устаревших frame считаются действительными только в том случае, если включена поддержка устаревших версий. Примечание 3: Идентификаторы frame с возможностью пропуска считаются действительными.
 
   **Форма вызова [`ZSTD_isFrame`](../../docs/core_catalog/bindings/archive.lm2#L13951):**
 
   ```lm2
-  archive\zstd\isFrame(input_buffer input_size)
+  archive.zstd\isFrame(input_buffer input_size)
   ```
 
   **Реализация C:** [zstd.c:43528](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43528)
@@ -1955,14 +1955,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\isSkippableFrame`](../../docs/core_catalog/bindings/archive.lm2#L13958)
+- [`archive.isSkippableFrame`](../../docs/core_catalog/bindings/archive.lm2#L13958)
 
   Сообщает, начинается ли содержимое `buffer` с допустимого идентификатора frame для пропускаемого frame.
 
   **Форма вызова [`ZSTD_isSkippableFrame`](../../docs/core_catalog/bindings/archive.lm2#L13958):**
 
   ```lm2
-  archive\zstd\isSkippableFrame(input_buffer input_size)
+  archive.zstd\isSkippableFrame(input_buffer input_size)
   ```
 
   **Реализация C:** [zstd.c:43545](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43545)
@@ -1975,7 +1975,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mergeBlockDelimiters`](../../docs/core_catalog/bindings/archive.lm2#L15215)
+- [`archive.mergeBlockDelimiters`](../../docs/core_catalog/bindings/archive.lm2#L15215)
 
   Учитывая array ZSTD_Sequence, удалите все последовательности, которые представляют разделители блоков/последние литералы, объединив их с литералами следующей последовательности.
 
@@ -1984,7 +1984,7 @@
   **Форма вызова [`ZSTD_mergeBlockDelimiters`](../../docs/core_catalog/bindings/archive.lm2#L15215):**
 
   ```lm2
-  archive\zstd\mergeBlockDelimiters(input_sequences input_seqsSize)
+  archive.zstd\mergeBlockDelimiters(input_sequences input_seqsSize)
   ```
 
   <details>
@@ -2006,7 +2006,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\readSkippableFrame`](../../docs/core_catalog/bindings/archive.lm2#L15588)
+- [`archive.readSkippableFrame`](../../docs/core_catalog/bindings/archive.lm2#L15588)
 
   Извлекает содержимое пропускаемого frame zstd, начиная с @src, и записывает его в buffer @dst.
 
@@ -2015,7 +2015,7 @@
   **Форма вызова [`ZSTD_readSkippableFrame`](../../docs/core_catalog/bindings/archive.lm2#L15588):**
 
   ```lm2
-  archive\zstd\readSkippableFrame(input_dst input_dstCapacity input_magicVariant input_src input_srcSize)
+  archive.zstd\readSkippableFrame(input_dst input_dstCapacity input_magicVariant input_src input_srcSize)
   ```
 
   <details>
@@ -2038,7 +2038,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\writeSkippableFrame`](../../docs/core_catalog/bindings/archive.lm2#L15566)
+- [`archive.writeSkippableFrame`](../../docs/core_catalog/bindings/archive.lm2#L15566)
 
   Генерирует пропускаемый frame zstd, содержащий данные, заданные src, и записывает его в buffer dst.
 
@@ -2047,7 +2047,7 @@
   **Форма вызова [`ZSTD_writeSkippableFrame`](../../docs/core_catalog/bindings/archive.lm2#L15566):**
 
   ```lm2
-  archive\zstd\writeSkippableFrame(input_dst input_dstCapacity input_src input_srcSize input_magicVariant)
+  archive.zstd\writeSkippableFrame(input_dst input_dstCapacity input_src input_srcSize input_magicVariant)
   ```
 
   <details>
@@ -2076,14 +2076,14 @@
 | --- | --- |
 | `code`, `functionResult` | Результат операции или выделенный код ошибки. Его проверяют либо преобразуют в имя ошибки тем же семейством LZ4/Zstandard. |
 
-- [`archive\LZ4F_getErrorCode`](../../docs/core_catalog/bindings/archive.lm2#L2942)
+- [`archive.LZ4F_getErrorCode`](../../docs/core_catalog/bindings/archive.lm2#L2942)
 
   прежнее имя, сохранено для совместимости
 
   **Форма вызова [`LZ4F_getErrorCode`](../../docs/core_catalog/bindings/archive.lm2#L2942):**
 
   ```lm2
-  archive\lz4\LZ4F_getErrorCode(input_functionResult)
+  archive.lz4\LZ4F_getErrorCode(input_functionResult)
   ```
 
   <a id="worked-capi_9d8371761afd7873"></a>
@@ -2094,9 +2094,9 @@
   ```lm2
   ReadLZ4FGetErrorCode:
       functionResult :size_t
-      return: archive\lz4\LZ4F_errorCodes
+      return: archive.lz4\LZ4F_errorCodes
       run:
-          return: archive\lz4\LZ4F_getErrorCode(functionResult)
+          return: archive.lz4\LZ4F_getErrorCode(functionResult)
   ```
 
   При вызове `run` получим значение типа `LZ4F_errorCodes`. Его можно передать следующему методу с таким же типом входа.
@@ -2111,14 +2111,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\LZ4F_getErrorName`](../../docs/core_catalog/bindings/archive.lm2#L1218)
+- [`archive.LZ4F_getErrorName`](../../docs/core_catalog/bindings/archive.lm2#L1218)
 
   < возвращаемая string error code; для отладки
 
   **Форма вызова [`LZ4F_getErrorName`](../../docs/core_catalog/bindings/archive.lm2#L1218):**
 
   ```lm2
-  archive\lz4\LZ4F_getErrorName(input_code)
+  archive.lz4\LZ4F_getErrorName(input_code)
   ```
 
   **Реализация C:** [lz4frame.c:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-355)
@@ -2131,14 +2131,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\LZ4F_isError`](../../docs/core_catalog/bindings/archive.lm2#L1228)
+- [`archive.LZ4F_isError`](../../docs/core_catalog/bindings/archive.lm2#L1228)
 
   < сообщает, когда результатом function является error code
 
   **Форма вызова [`LZ4F_isError`](../../docs/core_catalog/bindings/archive.lm2#L1228):**
 
   ```lm2
-  archive\lz4\LZ4F_isError(input_code)
+  archive.lz4\LZ4F_isError(input_code)
   ```
 
   **Реализация C:** [lz4frame.c:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-350)
@@ -2160,14 +2160,14 @@
 | `prefix`, `prefixSize`, `dictSize` | Содержимое словаря или префикса и его длина в байтах. В вариантах byReference исходные байты сохраняют до завершения использования контекстом. |
 | `params`, `param`, `value`, `compressionLevel`, `cctxParams`, `cParams`, `cparams`, `fparams` | Набор параметров, идентификатор изменяемого параметра и его значение. Параметры сжатия, кадра и декодирования имеют разные типы. |
 
-- [`archive\LZ4F_cctx_size`](../../docs/core_catalog/bindings/archive.lm2#L2865)
+- [`archive.LZ4F_cctx_size`](../../docs/core_catalog/bindings/archive.lm2#L2865)
 
   Проверка размера context: v1.11.0+ Эти function возвращают общий объем memory, занимаемый предоставленным context.
 
   **Форма вызова [`LZ4F_cctx_size`](../../docs/core_catalog/bindings/archive.lm2#L2865):**
 
   ```lm2
-  archive\lz4\LZ4F_cctx_size(input_cctx)
+  archive.lz4\LZ4F_cctx_size(input_cctx)
   ```
 
   <a id="worked-capi_90399fc52058e896"></a>
@@ -2176,7 +2176,7 @@
   Сравним результат `LZ4F_cctx_size` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :size_t archive\lz4\LZ4F_cctx_size(cctx)
+  measured :size_t archive.lz4\LZ4F_cctx_size(cctx)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -2192,12 +2192,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\LZ4F_dctx_size`](../../docs/core_catalog/bindings/archive.lm2#L2876)
+- [`archive.LZ4F_dctx_size`](../../docs/core_catalog/bindings/archive.lm2#L2876)
 
   **Форма вызова [`LZ4F_dctx_size`](../../docs/core_catalog/bindings/archive.lm2#L2876):**
 
   ```lm2
-  archive\lz4\LZ4F_dctx_size(input_dctx)
+  archive.lz4\LZ4F_dctx_size(input_dctx)
   ```
 
   **Реализация C:** [lz4frame.c:2795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-2795)
@@ -2210,7 +2210,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\LZ4F_getMaxNbWorkers`](../../docs/core_catalog/bindings/archive.lm2#L2713)
+- [`archive.LZ4F_getMaxNbWorkers`](../../docs/core_catalog/bindings/archive.lm2#L2713)
 
   v1.11.0+ (экспериментальная, см. LZ4F_preferences_t.nbWorkers)
 
@@ -2220,7 +2220,7 @@
   **Форма вызова [`LZ4F_getMaxNbWorkers`](../../docs/core_catalog/bindings/archive.lm2#L2713):**
 
   ```lm2
-  archive\lz4\LZ4F_getMaxNbWorkers()
+  archive.lz4\LZ4F_getMaxNbWorkers()
   ```
 
   **Реализация C:** [lz4frame.c:510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-510)
@@ -2233,12 +2233,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\LZ4F_getVersion`](../../docs/core_catalog/bindings/archive.lm2#L2718)
+- [`archive.LZ4F_getVersion`](../../docs/core_catalog/bindings/archive.lm2#L2718)
 
   **Форма вызова [`LZ4F_getVersion`](../../docs/core_catalog/bindings/archive.lm2#L2718):**
 
   ```lm2
-  archive\lz4\LZ4F_getVersion()
+  archive.lz4\LZ4F_getVersion()
   ```
 
   **Реализация C:** [lz4frame.c:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-407)
@@ -2251,7 +2251,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\CCtxParams_getParameter`](../../docs/core_catalog/bindings/archive.lm2#L15621)
+- [`archive.CCtxParams_getParameter`](../../docs/core_catalog/bindings/archive.lm2#L15621)
 
   Аналогично ZSTD_CCtx_getParameter. Получите запрошенное значение одного parameter сжатия, выбранного перечислением ZSTD_cParameter.
 
@@ -2260,7 +2260,7 @@
   **Форма вызова [`ZSTD_CCtxParams_getParameter`](../../docs/core_catalog/bindings/archive.lm2#L15621):**
 
   ```lm2
-  archive\zstd\CCtxParams_getParameter(input_params input_param input_value)
+  archive.zstd\CCtxParams_getParameter(input_params input_param input_value)
   ```
 
   **Реализация C:** [zstd.c:24611](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24611)
@@ -2273,14 +2273,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\CCtxParams_init`](../../docs/core_catalog/bindings/archive.lm2#L14482)
+- [`archive.CCtxParams_init`](../../docs/core_catalog/bindings/archive.lm2#L14482)
 
   Инициализирует parameter сжатия cctxParams в соответствии с уровнем сжатия. Все остальные parameter сбрасываются до значений по умолчанию.
 
   **Форма вызова [`ZSTD_CCtxParams_init`](../../docs/core_catalog/bindings/archive.lm2#L14482):**
 
   ```lm2
-  archive\zstd\CCtxParams_init(input_cctxParams input_compressionLevel)
+  archive.zstd\CCtxParams_init(input_cctxParams input_compressionLevel)
   ```
 
   **Реализация C:** [zstd.c:23941](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-23941)
@@ -2293,7 +2293,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\CCtxParams_init_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14468)
+- [`archive.CCtxParams_init_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14468)
 
   Инициализируйте существующий object parameter сжатия, используя значение ZSTD_parameters. parameter сжатия и parameter frame берутся из params; все остальные настройки возвращаются к значениям по умолчанию. Примените object parameter к context сжатия с помощью ZSTD_CCtx_setParametersUsingCCtxParams, прежде чем использовать этот context для сжатия.
 
@@ -2305,11 +2305,11 @@
   Example:
       return: int
       run:
-          @archive\zstd\ZSTD_CCtx_params: options c.ZSTD_createCCtxParams()
+          @archive.zstd\ZSTD_CCtx_params: options c.ZSTD_createCCtxParams()
           if: options = 0
               return: 0
-          archive\zstd\ZSTD_parameters: parameters c.ZSTD_getParams(3 0U 0U)
-          size_t: status archive\zstd\CCtxParams_init_advanced(options parameters)
+          archive.zstd\ZSTD_parameters: parameters c.ZSTD_getParams(3 0U 0U)
+          size_t: status archive.zstd\CCtxParams_init_advanced(options parameters)
           c.ZSTD_freeCCtxParams(options)
           return: c.ZSTD_isError(status) = 0
   ```
@@ -2319,7 +2319,7 @@
   **Форма вызова [`ZSTD_CCtxParams_init_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14468):**
 
   ```lm2
-  archive\zstd\CCtxParams_init_advanced(input_cctxParams input_params)
+  archive.zstd\CCtxParams_init_advanced(input_cctxParams input_params)
   ```
 
   <details>
@@ -2339,14 +2339,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\CCtxParams_reset`](../../docs/core_catalog/bindings/archive.lm2#L15827)
+- [`archive.CCtxParams_reset`](../../docs/core_catalog/bindings/archive.lm2#L15827)
 
   Сбросьте параметры к значениям по умолчанию.
 
   **Форма вызова [`ZSTD_CCtxParams_reset`](../../docs/core_catalog/bindings/archive.lm2#L15827):**
 
   ```lm2
-  archive\zstd\CCtxParams_reset(input_params)
+  archive.zstd\CCtxParams_reset(input_params)
   ```
 
   **Реализация C:** [zstd.c:23936](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-23936)
@@ -2359,7 +2359,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\CCtxParams_setParameter`](../../docs/core_catalog/bindings/archive.lm2#L14449)
+- [`archive.CCtxParams_setParameter`](../../docs/core_catalog/bindings/archive.lm2#L14449)
 
   Требуется версия 1.4.0+ Аналогично ZSTD_CCtx_setParameter. Установите один parameter сжатия, выбранный перечислением ZSTD_cParameter. parameter должны быть применены к ZSTD_CCtx с помощью ZSTD_CCtx_setParametersUsingCCtxParams().
 
@@ -2368,7 +2368,7 @@
   **Форма вызова [`ZSTD_CCtxParams_setParameter`](../../docs/core_catalog/bindings/archive.lm2#L14449):**
 
   ```lm2
-  archive\zstd\CCtxParams_setParameter(input_params input_param input_value)
+  archive.zstd\CCtxParams_setParameter(input_params input_param input_value)
   ```
 
   **Реализация C:** [zstd.c:24353](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24353)
@@ -2381,7 +2381,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\CCtx_getParameter`](../../docs/core_catalog/bindings/archive.lm2#L15604)
+- [`archive.CCtx_getParameter`](../../docs/core_catalog/bindings/archive.lm2#L15604)
 
   Получите запрошенное значение parameter сжатия, выбранное перечислением ZSTD_cParameter, и сохраните его в значении int*.
 
@@ -2390,7 +2390,7 @@
   **Форма вызова [`ZSTD_CCtx_getParameter`](../../docs/core_catalog/bindings/archive.lm2#L15604):**
 
   ```lm2
-  archive\zstd\CCtx_getParameter(input_cctx input_param input_value)
+  archive.zstd\CCtx_getParameter(input_cctx input_param input_value)
   ```
 
   **Реализация C:** [zstd.c:24606](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24606)
@@ -2403,7 +2403,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\CCtx_refPrefix`](../../docs/core_catalog/bindings/archive.lm2#L14391)
+- [`archive.CCtx_refPrefix`](../../docs/core_catalog/bindings/archive.lm2#L14391)
 
   Требуется v1.4.0+ Ссылка на префикс (словарь одноразового использования) для следующего сжатого frame. Префикс используется **только один раз**. Таблицы удаляются в конце frame (ZSTD_e_end). Для правильной регенерации данных для декомпрессии потребуется тот же префикс. Сжатие с префиксом по результату аналогично выполнению сравнения и его сжатию, но выполняется намного быстрее, особенно во время распаковки (скорость сжатия настраивается в зависимости от уровня сжатия). Этот method совместим с LDM (режим междугородной связи).
 
@@ -2420,7 +2420,7 @@
   **Форма вызова [`ZSTD_CCtx_refPrefix`](../../docs/core_catalog/bindings/archive.lm2#L14391):**
 
   ```lm2
-  archive\zstd\CCtx_refPrefix(input_cctx input_prefix input_prefixSize)
+  archive.zstd\CCtx_refPrefix(input_cctx input_prefix input_prefixSize)
   ```
 
   **Реализация C:** [zstd.c:24945](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24945)
@@ -2433,14 +2433,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\CCtx_refPrefix_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14410)
+- [`archive.CCtx_refPrefix_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14410)
 
   То же, что ZSTD_CCtx_refPrefix(), но дает более точный контроль над тем, как интерпретировать содержимое префикса (автоматически? принудительный необработанный режим (по умолчанию)? только полный режим?)
 
   **Форма вызова [`ZSTD_CCtx_refPrefix_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14410):**
 
   ```lm2
-  archive\zstd\CCtx_refPrefix_advanced(input_cctx input_prefix input_prefixSize input_dictContentType)
+  archive.zstd\CCtx_refPrefix_advanced(input_cctx input_prefix input_prefixSize input_dictContentType)
   ```
 
   **Реализация C:** [zstd.c:24950](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24950)
@@ -2453,7 +2453,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\CCtx_setCParams`](../../docs/core_catalog/bindings/archive.lm2#L14302)
+- [`archive.CCtx_setCParams`](../../docs/core_catalog/bindings/archive.lm2#L14302)
 
   Установите все parameter, представленные в `cparams`, в рабочий `cctx.`. Примечание. При изменении parameter во время сжатия (только режим MT) обратите внимание, что изменения parameter .windowLog будут игнорироваться.
 
@@ -2463,7 +2463,7 @@
   **Форма вызова [`ZSTD_CCtx_setCParams`](../../docs/core_catalog/bindings/archive.lm2#L14302):**
 
   ```lm2
-  archive\zstd\CCtx_setCParams(input_cctx input_cparams)
+  archive.zstd\CCtx_setCParams(input_cctx input_cparams)
   ```
 
   **Реализация C:** [zstd.c:24775](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24775)
@@ -2476,7 +2476,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\CCtx_setFParams`](../../docs/core_catalog/bindings/archive.lm2#L14317)
+- [`archive.CCtx_setFParams`](../../docs/core_catalog/bindings/archive.lm2#L14317)
 
   Установите все parameter, предусмотренные в `fparams`, в рабочий `cctx.`.
 
@@ -2485,7 +2485,7 @@
   **Форма вызова [`ZSTD_CCtx_setFParams`](../../docs/core_catalog/bindings/archive.lm2#L14317):**
 
   ```lm2
-  archive\zstd\CCtx_setFParams(input_cctx input_fparams)
+  archive.zstd\CCtx_setFParams(input_cctx input_fparams)
   ```
 
   **Реализация C:** [zstd.c:24791](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24791)
@@ -2498,7 +2498,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\CCtx_setParameter`](../../docs/core_catalog/bindings/archive.lm2#L14286)
+- [`archive.CCtx_setParameter`](../../docs/core_catalog/bindings/archive.lm2#L14286)
 
   Установите один parameter сжатия, выбранный перечислением ZSTD_cParameter. Все parameter имеют допустимые границы. Границы можно запросить с помощью ZSTD_cParam_getBounds().
 
@@ -2527,7 +2527,7 @@
   **Форма вызова [`ZSTD_CCtx_setParameter`](../../docs/core_catalog/bindings/archive.lm2#L14286):**
 
   ```lm2
-  archive\zstd\CCtx_setParameter(input_cctx input_param input_value)
+  archive.zstd\CCtx_setParameter(input_cctx input_param input_value)
   ```
 
   <details>
@@ -2549,14 +2549,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\CCtx_setParametersUsingCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L14742)
+- [`archive.CCtx_setParametersUsingCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L14742)
 
   Примените набор ZSTD_CCtx_params к context сжатия. Это можно сделать даже после начала сжатия, если nbWorkers==0, , это не повлияет, пока не будет начато новое сжатие. если nbWorkers>=1, новые parameter будут выбраны при следующем задании, с некоторыми ограничениями (windowLog, pledgedSrcSize, nbWorkers, jobSize,  и overlapLog не обновляются).
 
   **Форма вызова [`ZSTD_CCtx_setParametersUsingCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L14742):**
 
   ```lm2
-  archive\zstd\CCtx_setParametersUsingCCtxParams(input_cctx input_params)
+  archive.zstd\CCtx_setParametersUsingCCtxParams(input_cctx input_params)
   ```
 
   **Реализация C:** [zstd.c:24761](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24761)
@@ -2569,7 +2569,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\CCtx_setParams`](../../docs/core_catalog/bindings/archive.lm2#L14331)
+- [`archive.CCtx_setParams`](../../docs/core_catalog/bindings/archive.lm2#L14331)
 
   Установите все parameter, предусмотренные в `params`, в рабочий `cctx.`.
 
@@ -2578,7 +2578,7 @@
   **Форма вызова [`ZSTD_CCtx_setParams`](../../docs/core_catalog/bindings/archive.lm2#L14331):**
 
   ```lm2
-  archive\zstd\CCtx_setParams(input_cctx input_params)
+  archive.zstd\CCtx_setParams(input_cctx input_params)
   ```
 
   **Реализация C:** [zstd.c:24801](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24801)
@@ -2591,7 +2591,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\DCtx_getParameter`](../../docs/core_catalog/bindings/archive.lm2#L14885)
+- [`archive.DCtx_getParameter`](../../docs/core_catalog/bindings/archive.lm2#L14885)
 
   Получите запрошенное значение parameter декомпрессии, выбранное перечислением ZSTD_dParameter, и сохраните его в значении int*.
 
@@ -2600,7 +2600,7 @@
   **Форма вызова [`ZSTD_DCtx_getParameter`](../../docs/core_catalog/bindings/archive.lm2#L14885):**
 
   ```lm2
-  archive\zstd\DCtx_getParameter(input_dctx input_param input_value)
+  archive.zstd\DCtx_getParameter(input_dctx input_param input_value)
   ```
 
   **Реализация C:** [zstd.c:45079](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-45079)
@@ -2613,7 +2613,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\DCtx_refPrefix`](../../docs/core_catalog/bindings/archive.lm2#L14951)
+- [`archive.DCtx_refPrefix`](../../docs/core_catalog/bindings/archive.lm2#L14951)
 
   Требуется v1.4.0+. Ссылка на префикс (словарь одноразового использования) для распаковки. Это операция, обратная ZSTD_CCtx_refPrefix(), и она должна использовать тот же префикс, который использовался при сжатии.
 
@@ -2628,7 +2628,7 @@
   **Форма вызова [`ZSTD_DCtx_refPrefix`](../../docs/core_catalog/bindings/archive.lm2#L14951):**
 
   ```lm2
-  archive\zstd\DCtx_refPrefix(input_dctx input_prefix input_prefixSize)
+  archive.zstd\DCtx_refPrefix(input_dctx input_prefix input_prefixSize)
   ```
 
   <details>
@@ -2656,14 +2656,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\DCtx_refPrefix_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14971)
+- [`archive.DCtx_refPrefix_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14971)
 
   То же, что и ZSTD_DCtx_refPrefix(), но дает более точный контроль над интерпретацией содержимого префикса (автоматически? принудительный необработанный режим (по умолчанию)? только полный режим?). Префикс имеет такое же поведение одноразового использования и сброса, как описано в ZSTD_DCtx_refPrefix().
 
   **Форма вызова [`ZSTD_DCtx_refPrefix_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14971):**
 
   ```lm2
-  archive\zstd\DCtx_refPrefix_advanced(input_dctx input_prefix input_prefixSize input_dictContentType)
+  archive.zstd\DCtx_refPrefix_advanced(input_dctx input_prefix input_prefixSize input_dictContentType)
   ```
 
   **Реализация C:** [zstd.c:44923](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44923)
@@ -2676,7 +2676,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\DCtx_setFormat`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_d3c29a0d00eaf687)
+- [`archive.DCtx_setFormat`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_d3c29a0d00eaf687)
 
   **Форма вызова `ZSTD_DCtx_setFormat`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -2690,7 +2690,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\DCtx_setMaxWindowSize`](../../docs/core_catalog/bindings/archive.lm2#L15137)
+- [`archive.DCtx_setMaxWindowSize`](../../docs/core_catalog/bindings/archive.lm2#L15137)
 
   Отказывается выделять внутренние buffer для frame, требующих размера окна, превышающего предусмотренный предел. Это защищает context декодера от резервирования слишком большого количества memory для себя (потенциальный сценарий атаки). Этот parameter полезен только в потоковом режиме, поскольку в однопроходном режиме внутренний buffer не выделяется. По умолчанию context распаковки принимает все размеры окон <= (1 << ZSTD_WINDOWLOG_LIMIT_DEFAULT)
 
@@ -2699,7 +2699,7 @@
   **Форма вызова [`ZSTD_DCtx_setMaxWindowSize`](../../docs/core_catalog/bindings/archive.lm2#L15137):**
 
   ```lm2
-  archive\zstd\DCtx_setMaxWindowSize(input_dctx input_maxWindowSize)
+  archive.zstd\DCtx_setMaxWindowSize(input_dctx input_maxWindowSize)
   ```
 
   **Реализация C:** [zstd.c:45006](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-45006)
@@ -2712,7 +2712,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\DCtx_setParameter`](../../docs/core_catalog/bindings/archive.lm2#L14869)
+- [`archive.DCtx_setParameter`](../../docs/core_catalog/bindings/archive.lm2#L14869)
 
   Установите один parameter сжатия, выбранный перечислением ZSTD_dParameter. Все parameter имеют допустимые границы. Границы можно запросить с помощью ZSTD_dParam_getBounds(). Предоставление значения за пределами границы либо зафиксирует его, либо вызовет ошибку (в зависимости от parameter). Установка parameter возможна только во время инициализации frame (до начала распаковки).
 
@@ -2721,7 +2721,7 @@
   **Форма вызова [`ZSTD_DCtx_setParameter`](../../docs/core_catalog/bindings/archive.lm2#L14869):**
 
   ```lm2
-  archive\zstd\DCtx_setParameter(input_dctx input_param input_value)
+  archive.zstd\DCtx_setParameter(input_dctx input_param input_value)
   ```
 
   **Реализация C:** [zstd.c:45108](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-45108)
@@ -2734,14 +2734,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\adjustCParams`](../../docs/core_catalog/bindings/archive.lm2#L13936)
+- [`archive.adjustCParams`](../../docs/core_catalog/bindings/archive.lm2#L13936)
 
   Оптимизировать parameters для заданных `srcSize` и `dictSize`. Если `srcSize` неизвестен, используйте ZSTD_CONTENTSIZE_UNKNOWN. При отсутствии dictionary `dictSize` должен быть `0`. cPar может быть недопустимым: в возвращаемой @return struct все parameters ограничиваются допустимым range. Эта function никогда не завершается ошибкой (wide contract)
 
   **Форма вызова [`ZSTD_adjustCParams`](../../docs/core_catalog/bindings/archive.lm2#L13936):**
 
   ```lm2
-  archive\zstd\adjustCParams(input_cPar input_srcSize input_dictSize)
+  archive.zstd\adjustCParams(input_cPar input_srcSize input_dictSize)
   ```
 
   **Реализация C:** [zstd.c:25216](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-25216)
@@ -2754,7 +2754,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\cParam_getBounds`](../../docs/core_catalog/bindings/archive.lm2#L13819)
+- [`archive.cParam_getBounds`](../../docs/core_catalog/bindings/archive.lm2#L13819)
 
   Все parameter должны принадлежать интервалу с нижней и верхней границей, иначе они либо вызовут ошибку, либо будут автоматически ограничены.
 
@@ -2765,7 +2765,7 @@
   **Форма вызова [`ZSTD_cParam_getBounds`](../../docs/core_catalog/bindings/archive.lm2#L13819):**
 
   ```lm2
-  archive\zstd\cParam_getBounds(input_cParam)
+  archive.zstd\cParam_getBounds(input_cParam)
   ```
 
   **Реализация C:** [zstd.c:24002](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24002)
@@ -2778,7 +2778,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\checkCParams`](../../docs/core_catalog/bindings/archive.lm2#L13845)
+- [`archive.checkCParams`](../../docs/core_catalog/bindings/archive.lm2#L13845)
 
   Убедитесь, что значения параметров находятся в пределах разрешенного диапазона.
 
@@ -2787,7 +2787,7 @@
   **Форма вызова [`ZSTD_checkCParams`](../../docs/core_catalog/bindings/archive.lm2#L13845):**
 
   ```lm2
-  archive\zstd\checkCParams(input_params)
+  archive.zstd\checkCParams(input_params)
   ```
 
   **Реализация C:** [zstd.c:24992](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24992)
@@ -2800,14 +2800,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\createCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L15725)
+- [`archive.createCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L15725)
 
   ZSTD_CCtx_params : Краткое руководство : - ZSTD_createCCtxParams() : Создать structure ZSTD_CCtx_params - ZSTD_CCtxParams_setParameter() : Поместить parameter один за другим в существующую structure ZSTD_CCtx_params. Это похоже на ZSTD_CCtx_setParameter(). - ZSTD_CCtx_setParametersUsingCCtxParams() : Применить parameter к существующему CCtx. Эти parameter будут применяться ко всем последующим frame. - ZSTD_compressStream2(): выполнить сжатие с использованием CCtx. - ZSTD_freeCCtxParams() : Освободить memory, принять pointer NULL.
 
   **Форма вызова [`ZSTD_createCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L15725):**
 
   ```lm2
-  archive\zstd\createCCtxParams()
+  archive.zstd\createCCtxParams()
   ```
 
   <details>
@@ -2827,7 +2827,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\dParam_getBounds`](../../docs/core_catalog/bindings/archive.lm2#L13896)
+- [`archive.dParam_getBounds`](../../docs/core_catalog/bindings/archive.lm2#L13896)
 
   Все parameter должны принадлежать интервалу с нижней и верхней границей, иначе они либо вызовут ошибку, либо будут автоматически ограничены.
 
@@ -2838,7 +2838,7 @@
   **Форма вызова [`ZSTD_dParam_getBounds`](../../docs/core_catalog/bindings/archive.lm2#L13896):**
 
   ```lm2
-  archive\zstd\dParam_getBounds(input_dParam)
+  archive.zstd\dParam_getBounds(input_dParam)
   ```
 
   **Реализация C:** [zstd.c:45023](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-45023)
@@ -2851,12 +2851,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\estimateCCtxSize_usingCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L15962)
+- [`archive.estimateCCtxSize_usingCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L15962)
 
   **Форма вызова [`ZSTD_estimateCCtxSize_usingCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L15962):**
 
   ```lm2
-  archive\zstd\estimateCCtxSize_usingCCtxParams(input_params)
+  archive.zstd\estimateCCtxSize_usingCCtxParams(input_params)
   ```
 
   **Реализация C:** [zstd.c:25358](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-25358)
@@ -2869,12 +2869,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\estimateCCtxSize_usingCParams`](../../docs/core_catalog/bindings/archive.lm2#L13829)
+- [`archive.estimateCCtxSize_usingCParams`](../../docs/core_catalog/bindings/archive.lm2#L13829)
 
   **Форма вызова [`ZSTD_estimateCCtxSize_usingCParams`](../../docs/core_catalog/bindings/archive.lm2#L13829):**
 
   ```lm2
-  archive\zstd\estimateCCtxSize_usingCParams(input_cParams)
+  archive.zstd\estimateCCtxSize_usingCParams(input_cParams)
   ```
 
   **Реализация C:** [zstd.c:25377](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-25377)
@@ -2887,12 +2887,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\estimateCStreamSize_usingCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L15967)
+- [`archive.estimateCStreamSize_usingCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L15967)
 
   **Форма вызова [`ZSTD_estimateCStreamSize_usingCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L15967):**
 
   ```lm2
-  archive\zstd\estimateCStreamSize_usingCCtxParams(input_params)
+  archive.zstd\estimateCStreamSize_usingCCtxParams(input_params)
   ```
 
   **Реализация C:** [zstd.c:25419](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-25419)
@@ -2905,12 +2905,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\estimateCStreamSize_usingCParams`](../../docs/core_catalog/bindings/archive.lm2#L13834)
+- [`archive.estimateCStreamSize_usingCParams`](../../docs/core_catalog/bindings/archive.lm2#L13834)
 
   **Форма вызова [`ZSTD_estimateCStreamSize_usingCParams`](../../docs/core_catalog/bindings/archive.lm2#L13834):**
 
   ```lm2
-  archive\zstd\estimateCStreamSize_usingCParams(input_cParams)
+  archive.zstd\estimateCStreamSize_usingCParams(input_cParams)
   ```
 
   **Реализация C:** [zstd.c:25443](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-25443)
@@ -2923,14 +2923,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\freeCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L15833)
+- [`archive.freeCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L15833)
 
   принять pointer NULL
 
   **Форма вызова [`ZSTD_freeCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L15833):**
 
   ```lm2
-  archive\zstd\freeCCtxParams(input_params)
+  archive.zstd\freeCCtxParams(input_params)
   ```
 
   **Реализация C:** [zstd.c:23929](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-23929)
@@ -2943,7 +2943,7 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\getCParams`](../../docs/core_catalog/bindings/archive.lm2#L14235)
+- [`archive.getCParams`](../../docs/core_catalog/bindings/archive.lm2#L14235)
 
   **Результат:** structure ZSTD_compressionParameters для выбранного уровня сжатия и расчетное значение srcSize.
   `estimatedSrcSize`  не являются обязательными, выберите 0, если неизвестно.
@@ -2951,7 +2951,7 @@
   **Форма вызова [`ZSTD_getCParams`](../../docs/core_catalog/bindings/archive.lm2#L14235):**
 
   ```lm2
-  archive\zstd\getCParams(input_compressionLevel input_estimatedSrcSize input_dictSize)
+  archive.zstd\getCParams(input_compressionLevel input_estimatedSrcSize input_dictSize)
   ```
 
   **Реализация C:** [zstd.c:32045](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-32045)
@@ -2964,14 +2964,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\getParams`](../../docs/core_catalog/bindings/archive.lm2#L14252)
+- [`archive.getParams`](../../docs/core_catalog/bindings/archive.lm2#L14252)
 
   то же, что ZSTD_getCParams(), но @return полный object `ZSTD_parameters` вместо подкомпонента `ZSTD_compressionParameters`. Все field `ZSTD_frameParameters` установлены по умолчанию: contentSize=1, checksum=0, noDictID=0.
 
   **Форма вызова [`ZSTD_getParams`](../../docs/core_catalog/bindings/archive.lm2#L14252):**
 
   ```lm2
-  archive\zstd\getParams(input_compressionLevel input_estimatedSrcSize input_dictSize)
+  archive.zstd\getParams(input_compressionLevel input_estimatedSrcSize input_dictSize)
   ```
 
   **Реализация C:** [zstd.c:32071](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-32071)
@@ -2984,14 +2984,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\gzsetparams`](../../docs/core_catalog/bindings/archive.lm2#L12139)
+- [`archive.gzsetparams`](../../docs/core_catalog/bindings/archive.lm2#L12139)
 
   Установите размер внутреннего buffer, используемый function этой библиотеки для размера файла. Размер buffer по умолчанию составляет 8192 byte. Эту function необходимо вызывать после gzopen() или gzdopen() и перед любыми другими вызовами, которые читают или записывают файл. Выделение буферной memory всегда откладывается до первого чтения или записи. Выделяется в три раза больший размер буферного пространства. Больший размер buffer, например, 64К или 128Кбайт, заметно увеличит скорость распаковки (чтения).
 
   **Форма вызова [`gzsetparams`](../../docs/core_catalog/bindings/archive.lm2#L12139):**
 
   ```lm2
-  archive\zlib\gzsetparams(input_file input_level input_strategy)
+  archive.zlib\gzsetparams(input_file input_level input_strategy)
   ```
 
   <details>

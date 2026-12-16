@@ -25,7 +25,7 @@ Completion operations close an exchange or release resources owned by an object.
 
 `f` is the APR crypto context to clean up; `driver` is the crypto driver to shut down.
 
-- [`crypto\crypto_cleanup`](../../docs/core_catalog/bindings/crypto.lm2#L445)
+- [`crypto.crypto_cleanup`](../../docs/core_catalog/bindings/crypto.lm2#L445)
 
   Clean encryption / decryption context.
 
@@ -34,7 +34,7 @@ Completion operations close an exchange or release resources owned by an object.
   **Call shape [`apr_crypto_cleanup`](../../docs/core_catalog/bindings/crypto.lm2#L445):**
 
   ```lm2
-  crypto\apr_util\crypto_cleanup(input_f)
+  crypto.apr_util\crypto_cleanup(input_f)
   ```
 
   <a id="worked-capi_d6bb21ee3e862880"></a>
@@ -43,7 +43,7 @@ Completion operations close an exchange or release resources owned by an object.
   Call `crypto_cleanup` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :crypto\apr_util\apr_status_t crypto\apr_util\crypto_cleanup(f)
+  observed :crypto.apr_util\apr_status_t crypto.apr_util\crypto_cleanup(f)
   matched :int (observed = expectedStatus)
   ```
 
@@ -66,7 +66,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`crypto\crypto_shutdown`](../../docs/core_catalog/bindings/crypto.lm2#L469)
+- [`crypto.crypto_shutdown`](../../docs/core_catalog/bindings/crypto.lm2#L469)
 
   Shutdown the crypto library.
 
@@ -75,7 +75,7 @@ Completion operations close an exchange or release resources owned by an object.
   **Call shape [`apr_crypto_shutdown`](../../docs/core_catalog/bindings/crypto.lm2#L469):**
 
   ```lm2
-  crypto\apr_util\crypto_shutdown(input_driver)
+  crypto.apr_util\crypto_shutdown(input_driver)
   ```
 
   <details>
@@ -108,14 +108,14 @@ The following methods operate on the selected family’s state and data.
 | `s`, `n`, `fmt`, `arg`, `varargs` | Output string, byte capacity, format and substituted values. |
 | `location`, `methods`, `ctx` | Secure-key location and driver method table; `ctx` is platform state to tear down. |
 
-- [`crypto\crypto_clear`](../../docs/core_catalog/bindings/crypto.lm2#L170)
+- [`crypto.crypto_clear`](../../docs/core_catalog/bindings/crypto.lm2#L170)
 
   Zero out the buffer provided when the pool is cleaned up.
 
   **Call shape [`apr_crypto_clear`](../../docs/core_catalog/bindings/crypto.lm2#L170):**
 
   ```lm2
-  crypto\apr_util\crypto_clear(input_pool input_buffer input_size)
+  crypto.apr_util\crypto_clear(input_pool input_buffer input_size)
   ```
 
   **C implementation:** [apr_crypto.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=en#line-131)
@@ -128,7 +128,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`crypto\crypto_error`](../../docs/core_catalog/bindings/crypto.lm2#L361)
+- [`crypto.crypto_error`](../../docs/core_catalog/bindings/crypto.lm2#L361)
 
   Get the result of the last operation on a context. If the result is NULL, the operation was successful.
 
@@ -137,7 +137,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`apr_crypto_error`](../../docs/core_catalog/bindings/crypto.lm2#L361):**
 
   ```lm2
-  crypto\apr_util\crypto_error(input_result input_f)
+  crypto.apr_util\crypto_error(input_result input_f)
   ```
 
   **C implementation:** [apr_crypto.c:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=en#line-366)
@@ -150,7 +150,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`crypto\crypto_make`](../../docs/core_catalog/bindings/crypto.lm2#L298)
+- [`crypto.crypto_make`](../../docs/core_catalog/bindings/crypto.lm2#L298)
 
   Create a context for supporting encryption. Keys, certificates, algorithms and other parameters will be set per context. More than one context can be created at one time. A cleanup will be automatically registered with the given pool to guarantee a graceful shutdown. NSS: currently no params are supported. OpenSSL: the params can have "engine" as a key, followed by an equal sign and a value.
 
@@ -161,7 +161,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`apr_crypto_make`](../../docs/core_catalog/bindings/crypto.lm2#L298):**
 
   ```lm2
-  crypto\apr_util\crypto_make(input_f input_driver input_params input_pool)
+  crypto.apr_util\crypto_make(input_f input_driver input_params input_pool)
   ```
 
   **C implementation:** [apr_crypto.c:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=en#line-387)
@@ -174,14 +174,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`crypto\mbedtls_error_add`](../../docs/core_catalog/bindings/crypto.lm2#L10773)
+- [`crypto.mbedtls_error_add`](../../docs/core_catalog/bindings/crypto.lm2#L10773)
 
   Combines a high-level and low-level error code together.
 
   **Call shape [`mbedtls_error_add`](../../docs/core_catalog/bindings/crypto.lm2#L10773):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_error_add(input_high input_low input_file input_line)
+  crypto.mbedtls\mbedtls_error_add(input_high input_low input_file input_line)
   ```
 
   <details>
@@ -209,7 +209,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_high_level_strerr`](../../docs/core_catalog/bindings/crypto.lm2#L10021)
+- [`crypto.mbedtls_high_level_strerr`](../../docs/core_catalog/bindings/crypto.lm2#L10021)
 
   Translate the high-level part of an Mbed TLS error code into a string representation.
 
@@ -219,7 +219,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_high_level_strerr`](../../docs/core_catalog/bindings/crypto.lm2#L10021):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_high_level_strerr(input_error_code)
+  crypto.mbedtls\mbedtls_high_level_strerr(input_error_code)
   ```
 
   <details>
@@ -241,7 +241,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_low_level_strerr`](../../docs/core_catalog/bindings/crypto.lm2#L10028)
+- [`crypto.mbedtls_low_level_strerr`](../../docs/core_catalog/bindings/crypto.lm2#L10028)
 
   Translate the low-level part of an Mbed TLS error code into a string representation.
 
@@ -251,7 +251,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_low_level_strerr`](../../docs/core_catalog/bindings/crypto.lm2#L10028):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_low_level_strerr(input_error_code)
+  crypto.mbedtls\mbedtls_low_level_strerr(input_error_code)
   ```
 
   <a id="worked-capi_55436e5495f22bfd"></a>
@@ -260,7 +260,7 @@ The following methods operate on the selected family’s state and data.
   Save the address returned by `mbedtls_low_level_strerr` and check it before accessing the data.
 
   ```lm2
-  const: address :@char crypto\mbedtls\mbedtls_low_level_strerr(error_code)
+  const: address :@char crypto.mbedtls\mbedtls_low_level_strerr(error_code)
   hasAddress :int (address != 0)
   ```
 
@@ -285,7 +285,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ms_time`](../../docs/core_catalog/bindings/crypto.lm2#L20778)
+- [`crypto.mbedtls_ms_time`](../../docs/core_catalog/bindings/crypto.lm2#L20778)
 
   Get time in milliseconds.
 
@@ -294,7 +294,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_ms_time`](../../docs/core_catalog/bindings/crypto.lm2#L20778):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ms_time()
+  crypto.mbedtls\mbedtls_ms_time()
   ```
 
   <details>
@@ -319,7 +319,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_platform_gmtime_r`](../../docs/core_catalog/bindings/crypto.lm2#L13093)
+- [`crypto.mbedtls_platform_gmtime_r`](../../docs/core_catalog/bindings/crypto.lm2#L13093)
 
   Platform-specific implementation of gmtime_r()
 
@@ -329,7 +329,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_platform_gmtime_r`](../../docs/core_catalog/bindings/crypto.lm2#L13093):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_platform_gmtime_r(input_tt input_tm_buf)
+  crypto.mbedtls\mbedtls_platform_gmtime_r(input_tt input_tm_buf)
   ```
 
   <details>
@@ -363,14 +363,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_platform_std_nv_seed_read`](../../docs/core_catalog/bindings/crypto.lm2#L20548)
+- [`crypto.mbedtls_platform_std_nv_seed_read`](../../docs/core_catalog/bindings/crypto.lm2#L20548)
 
   Internal standard platform definitions
 
   **Call shape [`mbedtls_platform_std_nv_seed_read`](../../docs/core_catalog/bindings/crypto.lm2#L20548):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_platform_std_nv_seed_read(input_buf input_buf_len)
+  crypto.mbedtls\mbedtls_platform_std_nv_seed_read(input_buf input_buf_len)
   ```
 
   <details>
@@ -391,12 +391,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_platform_std_nv_seed_write`](../../docs/core_catalog/bindings/crypto.lm2#L20554)
+- [`crypto.mbedtls_platform_std_nv_seed_write`](../../docs/core_catalog/bindings/crypto.lm2#L20554)
 
   **Call shape [`mbedtls_platform_std_nv_seed_write`](../../docs/core_catalog/bindings/crypto.lm2#L20554):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_platform_std_nv_seed_write(input_buf input_buf_len)
+  crypto.mbedtls\mbedtls_platform_std_nv_seed_write(input_buf input_buf_len)
   ```
 
   **C implementation:** [platform.c:315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=en#line-315)
@@ -409,14 +409,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_platform_teardown`](../../docs/core_catalog/bindings/crypto.lm2#L22389)
+- [`crypto.mbedtls_platform_teardown`](../../docs/core_catalog/bindings/crypto.lm2#L22389)
 
   This function performs any platform teardown operations.
 
   **Call shape [`mbedtls_platform_teardown`](../../docs/core_catalog/bindings/crypto.lm2#L22389):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_platform_teardown(input_ctx)
+  crypto.mbedtls\mbedtls_platform_teardown(input_ctx)
   ```
 
   <details>
@@ -444,7 +444,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_platform_win32_snprintf`](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a95517ada293c9ca)
+- [`crypto.mbedtls_platform_win32_snprintf`](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a95517ada293c9ca)
 
   For Windows (inc. MSYS2), we provide our own fixed implementation
 
@@ -460,14 +460,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_platform_win32_vsnprintf`](../../docs/core_catalog/bindings/crypto.lm2#L11970)
+- [`crypto.mbedtls_platform_win32_vsnprintf`](../../docs/core_catalog/bindings/crypto.lm2#L11970)
 
   For Older Windows (inc. MSYS2), we provide our own fixed implementation
 
   **Call shape [`mbedtls_platform_win32_vsnprintf`](../../docs/core_catalog/bindings/crypto.lm2#L11970):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_platform_win32_vsnprintf(input_s input_n input_fmt input_arg)
+  crypto.mbedtls\mbedtls_platform_win32_vsnprintf(input_s input_n input_fmt input_arg)
   ```
 
   **C implementation:** [platform.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=en#line-115)
@@ -480,14 +480,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_strerror`](../../docs/core_catalog/bindings/crypto.lm2#L10788)
+- [`crypto.mbedtls_strerror`](../../docs/core_catalog/bindings/crypto.lm2#L10788)
 
   Translate an Mbed TLS error code into a string representation. The result is truncated if necessary and always includes a terminating null byte.
 
   **Call shape [`mbedtls_strerror`](../../docs/core_catalog/bindings/crypto.lm2#L10788):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_strerror(input_errnum input_buffer input_buflen)
+  crypto.mbedtls\mbedtls_strerror(input_errnum input_buffer input_buflen)
   ```
 
   <details>
@@ -507,7 +507,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\psa_register_se_driver`](../../docs/core_catalog/bindings/crypto.lm2#L11808)
+- [`crypto.psa_register_se_driver`](../../docs/core_catalog/bindings/crypto.lm2#L11808)
 
   Register an external cryptoprocessor (secure element) driver.
 
@@ -532,7 +532,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`psa_register_se_driver`](../../docs/core_catalog/bindings/crypto.lm2#L11808):**
 
   ```lm2
-  crypto\mbedtls\psa_register_se_driver(input_location input_methods)
+  crypto.mbedtls\psa_register_se_driver(input_location input_methods)
   ```
 
   <details>
@@ -571,12 +571,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\misuse`](../../docs/core_catalog/bindings/crypto.lm2#L8101)
+- [`crypto.misuse`](../../docs/core_catalog/bindings/crypto.lm2#L8101)
 
   **Call shape [`sodium_misuse`](../../docs/core_catalog/bindings/crypto.lm2#L8101):**
 
   ```lm2
-  crypto\libsodium\misuse()
+  crypto.libsodium\misuse()
   ```
 
   **C implementation:** [core.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcore.c&lang=en#line-192)
@@ -601,7 +601,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 `runtime_has_*`, `version_get_number` and `interruptible_get_max_ops` take no arguments and return the corresponding environment property.
 
-- [`crypto\crypto_driver_name`](../../docs/core_catalog/bindings/crypto.lm2#L480)
+- [`crypto.crypto_driver_name`](../../docs/core_catalog/bindings/crypto.lm2#L480)
 
   Return the name of the driver.
 
@@ -610,7 +610,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`apr_crypto_driver_name`](../../docs/core_catalog/bindings/crypto.lm2#L480):**
 
   ```lm2
-  crypto\apr_util\crypto_driver_name(input_driver)
+  crypto.apr_util\crypto_driver_name(input_driver)
   ```
 
   **C implementation:** [apr_crypto.c:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=en#line-353)
@@ -623,7 +623,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`crypto\crypto_get_driver`](../../docs/core_catalog/bindings/crypto.lm2#L347)
+- [`crypto.crypto_get_driver`](../../docs/core_catalog/bindings/crypto.lm2#L347)
 
   Get the driver struct for a name
 
@@ -635,7 +635,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`apr_crypto_get_driver`](../../docs/core_catalog/bindings/crypto.lm2#L347):**
 
   ```lm2
-  crypto\apr_util\crypto_get_driver(input_driver input_name input_params input_result input_pool)
+  crypto.apr_util\crypto_get_driver(input_driver input_name input_params input_result input_pool)
   ```
 
   <details>
@@ -659,7 +659,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`crypto\mbedtls_timing_get_delay`](../../docs/core_catalog/bindings/crypto.lm2#L21048)
+- [`crypto.mbedtls_timing_get_delay`](../../docs/core_catalog/bindings/crypto.lm2#L21048)
 
   Get the status of delays (Memory helper: number of delays passed.)
 
@@ -671,7 +671,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`mbedtls_timing_get_delay`](../../docs/core_catalog/bindings/crypto.lm2#L21048):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_timing_get_delay(input_data)
+  crypto.mbedtls\mbedtls_timing_get_delay(input_data)
   ```
 
   <details>
@@ -691,7 +691,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_timing_get_final_delay`](../../docs/core_catalog/bindings/crypto.lm2#L21519)
+- [`crypto.mbedtls_timing_get_final_delay`](../../docs/core_catalog/bindings/crypto.lm2#L21519)
 
   Get the final timing delay
 
@@ -700,7 +700,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`mbedtls_timing_get_final_delay`](../../docs/core_catalog/bindings/crypto.lm2#L21519):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_timing_get_final_delay(input_data)
+  crypto.mbedtls\mbedtls_timing_get_final_delay(input_data)
   ```
 
   <details>
@@ -720,7 +720,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_timing_get_timer`](../../docs/core_catalog/bindings/crypto.lm2#L20535)
+- [`crypto.mbedtls_timing_get_timer`](../../docs/core_catalog/bindings/crypto.lm2#L20535)
 
   Internal use
 
@@ -730,7 +730,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`mbedtls_timing_get_timer`](../../docs/core_catalog/bindings/crypto.lm2#L20535):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_timing_get_timer(input_val input_reset)
+  crypto.mbedtls\mbedtls_timing_get_timer(input_val input_reset)
   ```
 
   <details>
@@ -760,7 +760,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_version_check_feature`](../../docs/core_catalog/bindings/crypto.lm2#L9929)
+- [`crypto.mbedtls_version_check_feature`](../../docs/core_catalog/bindings/crypto.lm2#L9929)
 
   Check if support for a feature was compiled into this Mbed TLS binary. This allows you to see at runtime if the library was for instance compiled with or without Multi-threading support.
 
@@ -772,7 +772,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`mbedtls_version_check_feature`](../../docs/core_catalog/bindings/crypto.lm2#L9929):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_version_check_feature(input_feature)
+  crypto.mbedtls\mbedtls_version_check_feature(input_feature)
   ```
 
   <a id="worked-capi_13985606d745bab4"></a>
@@ -782,7 +782,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   ```lm2
   int:
-      status := crypto\mbedtls\mbedtls_version_check_feature(feature)
+      status := crypto.mbedtls\mbedtls_version_check_feature(feature)
       present := status = 0
       checkUnavailable := status = -2
   ```
@@ -808,7 +808,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_version_get_number`](../../docs/core_catalog/bindings/crypto.lm2#L20928)
+- [`crypto.mbedtls_version_get_number`](../../docs/core_catalog/bindings/crypto.lm2#L20928)
 
   Get the version number.
 
@@ -818,7 +818,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **LMX example:**
 
   ```lm2
-  crypto\mbedtls\mbedtls_version_get_number()
+  crypto.mbedtls\mbedtls_version_get_number()
   ```
 
   Expected result — `50726656`.
@@ -826,7 +826,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`mbedtls_version_get_number`](../../docs/core_catalog/bindings/crypto.lm2#L20928):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_version_get_number()
+  crypto.mbedtls\mbedtls_version_get_number()
   ```
 
   **C implementation:** [version.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fversion.c&lang=en#line-15)
@@ -839,14 +839,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_version_get_string`](../../docs/core_catalog/bindings/crypto.lm2#L21066)
+- [`crypto.mbedtls_version_get_string`](../../docs/core_catalog/bindings/crypto.lm2#L21066)
 
   Get the version string ("x.y.z").
 
   **Call shape [`mbedtls_version_get_string`](../../docs/core_catalog/bindings/crypto.lm2#L21066):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_version_get_string(input_string)
+  crypto.mbedtls\mbedtls_version_get_string(input_string)
   ```
 
   **C implementation:** [version.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fversion.c&lang=en#line-20)
@@ -859,14 +859,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_version_get_string_full`](../../docs/core_catalog/bindings/crypto.lm2#L21073)
+- [`crypto.mbedtls_version_get_string_full`](../../docs/core_catalog/bindings/crypto.lm2#L21073)
 
   Get the full version string ("Mbed TLS x.y.z").
 
   **Call shape [`mbedtls_version_get_string_full`](../../docs/core_catalog/bindings/crypto.lm2#L21073):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_version_get_string_full(input_string)
+  crypto.mbedtls\mbedtls_version_get_string_full(input_string)
   ```
 
   **C implementation:** [version.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fversion.c&lang=en#line-26)
@@ -879,7 +879,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\psa_interruptible_get_max_ops`](../../docs/core_catalog/bindings/crypto.lm2#L20940)
+- [`crypto.psa_interruptible_get_max_ops`](../../docs/core_catalog/bindings/crypto.lm2#L20940)
 
   Get the maximum number of ops allowed to be executed by an interruptible function in a single call. This will return the last value set by psa_interruptible_set_max_ops() or #PSA_INTERRUPTIBLE_MAX_OPS_UNLIMITED if that function has never been called.
 
@@ -890,7 +890,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`psa_interruptible_get_max_ops`](../../docs/core_catalog/bindings/crypto.lm2#L20940):**
 
   ```lm2
-  crypto\mbedtls\psa_interruptible_get_max_ops()
+  crypto.mbedtls\psa_interruptible_get_max_ops()
   ```
 
   <details>
@@ -912,12 +912,12 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\runtime_has_armcrypto`](../../docs/core_catalog/bindings/crypto.lm2#L6250)
+- [`crypto.runtime_has_armcrypto`](../../docs/core_catalog/bindings/crypto.lm2#L6250)
 
   **Call shape [`sodium_runtime_has_armcrypto`](../../docs/core_catalog/bindings/crypto.lm2#L6250):**
 
   ```lm2
-  crypto\libsodium\runtime_has_armcrypto()
+  crypto.libsodium\runtime_has_armcrypto()
   ```
 
   **C implementation:** [runtime.c:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=en#line-337)
@@ -930,12 +930,12 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\runtime_has_avx`](../../docs/core_catalog/bindings/crypto.lm2#L6255)
+- [`crypto.runtime_has_avx`](../../docs/core_catalog/bindings/crypto.lm2#L6255)
 
   **Call shape [`sodium_runtime_has_avx`](../../docs/core_catalog/bindings/crypto.lm2#L6255):**
 
   ```lm2
-  crypto\libsodium\runtime_has_avx()
+  crypto.libsodium\runtime_has_avx()
   ```
 
   **C implementation:** [runtime.c:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=en#line-367)
@@ -948,12 +948,12 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\runtime_has_avx2`](../../docs/core_catalog/bindings/crypto.lm2#L6260)
+- [`crypto.runtime_has_avx2`](../../docs/core_catalog/bindings/crypto.lm2#L6260)
 
   **Call shape [`sodium_runtime_has_avx2`](../../docs/core_catalog/bindings/crypto.lm2#L6260):**
 
   ```lm2
-  crypto\libsodium\runtime_has_avx2()
+  crypto.libsodium\runtime_has_avx2()
   ```
 
   **C implementation:** [runtime.c:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=en#line-373)
@@ -966,12 +966,12 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\runtime_has_avx512f`](../../docs/core_catalog/bindings/crypto.lm2#L6265)
+- [`crypto.runtime_has_avx512f`](../../docs/core_catalog/bindings/crypto.lm2#L6265)
 
   **Call shape [`sodium_runtime_has_avx512f`](../../docs/core_catalog/bindings/crypto.lm2#L6265):**
 
   ```lm2
-  crypto\libsodium\runtime_has_avx512f()
+  crypto.libsodium\runtime_has_avx512f()
   ```
 
   **C implementation:** [runtime.c:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=en#line-379)
@@ -984,12 +984,12 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\runtime_has_neon`](../../docs/core_catalog/bindings/crypto.lm2#L6270)
+- [`crypto.runtime_has_neon`](../../docs/core_catalog/bindings/crypto.lm2#L6270)
 
   **Call shape [`sodium_runtime_has_neon`](../../docs/core_catalog/bindings/crypto.lm2#L6270):**
 
   ```lm2
-  crypto\libsodium\runtime_has_neon()
+  crypto.libsodium\runtime_has_neon()
   ```
 
   **C implementation:** [runtime.c:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=en#line-331)
@@ -1002,12 +1002,12 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\runtime_has_pclmul`](../../docs/core_catalog/bindings/crypto.lm2#L6275)
+- [`crypto.runtime_has_pclmul`](../../docs/core_catalog/bindings/crypto.lm2#L6275)
 
   **Call shape [`sodium_runtime_has_pclmul`](../../docs/core_catalog/bindings/crypto.lm2#L6275):**
 
   ```lm2
-  crypto\libsodium\runtime_has_pclmul()
+  crypto.libsodium\runtime_has_pclmul()
   ```
 
   **C implementation:** [runtime.c:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=en#line-385)
@@ -1020,12 +1020,12 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\runtime_has_rdrand`](../../docs/core_catalog/bindings/crypto.lm2#L6280)
+- [`crypto.runtime_has_rdrand`](../../docs/core_catalog/bindings/crypto.lm2#L6280)
 
   **Call shape [`sodium_runtime_has_rdrand`](../../docs/core_catalog/bindings/crypto.lm2#L6280):**
 
   ```lm2
-  crypto\libsodium\runtime_has_rdrand()
+  crypto.libsodium\runtime_has_rdrand()
   ```
 
   **C implementation:** [runtime.c:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=en#line-397)
@@ -1038,12 +1038,12 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\runtime_has_sse2`](../../docs/core_catalog/bindings/crypto.lm2#L6285)
+- [`crypto.runtime_has_sse2`](../../docs/core_catalog/bindings/crypto.lm2#L6285)
 
   **Call shape [`sodium_runtime_has_sse2`](../../docs/core_catalog/bindings/crypto.lm2#L6285):**
 
   ```lm2
-  crypto\libsodium\runtime_has_sse2()
+  crypto.libsodium\runtime_has_sse2()
   ```
 
   **C implementation:** [runtime.c:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=en#line-343)
@@ -1056,12 +1056,12 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\runtime_has_sse3`](../../docs/core_catalog/bindings/crypto.lm2#L6290)
+- [`crypto.runtime_has_sse3`](../../docs/core_catalog/bindings/crypto.lm2#L6290)
 
   **Call shape [`sodium_runtime_has_sse3`](../../docs/core_catalog/bindings/crypto.lm2#L6290):**
 
   ```lm2
-  crypto\libsodium\runtime_has_sse3()
+  crypto.libsodium\runtime_has_sse3()
   ```
 
   **C implementation:** [runtime.c:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=en#line-349)
@@ -1074,12 +1074,12 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\runtime_has_sse41`](../../docs/core_catalog/bindings/crypto.lm2#L6295)
+- [`crypto.runtime_has_sse41`](../../docs/core_catalog/bindings/crypto.lm2#L6295)
 
   **Call shape [`sodium_runtime_has_sse41`](../../docs/core_catalog/bindings/crypto.lm2#L6295):**
 
   ```lm2
-  crypto\libsodium\runtime_has_sse41()
+  crypto.libsodium\runtime_has_sse41()
   ```
 
   **C implementation:** [runtime.c:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=en#line-361)
@@ -1092,12 +1092,12 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\runtime_has_ssse3`](../../docs/core_catalog/bindings/crypto.lm2#L6300)
+- [`crypto.runtime_has_ssse3`](../../docs/core_catalog/bindings/crypto.lm2#L6300)
 
   **Call shape [`sodium_runtime_has_ssse3`](../../docs/core_catalog/bindings/crypto.lm2#L6300):**
 
   ```lm2
-  crypto\libsodium\runtime_has_ssse3()
+  crypto.libsodium\runtime_has_ssse3()
   ```
 
   **C implementation:** [runtime.c:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=en#line-355)
@@ -1119,7 +1119,7 @@ An Mbed TLS version occupies four bytes. Release 3.6.7 has the value `0x03060700
 MbedMajorVersion:
     return: uint
     run:
-        version :uint crypto\mbedtls\mbedtls_version_get_number()
+        version :uint crypto.mbedtls\mbedtls_version_get_number()
         return: version >> 24
 ```
 
@@ -1137,7 +1137,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
 `pool` owns APR crypto initialization state. Psa_crypto_init and sodium_init take no arguments.
 
-- [`crypto\crypto_init`](../../docs/core_catalog/bindings/crypto.lm2#L457)
+- [`crypto.crypto_init`](../../docs/core_catalog/bindings/crypto.lm2#L457)
 
   Perform once-only initialisation. Call once only.
 
@@ -1146,7 +1146,7 @@ Creation and initialization prepare working state; reset returns it to the start
   **Call shape [`apr_crypto_init`](../../docs/core_catalog/bindings/crypto.lm2#L457):**
 
   ```lm2
-  crypto\apr_util\crypto_init(input_pool)
+  crypto.apr_util\crypto_init(input_pool)
   ```
 
   <a id="worked-capi_9fc638f157ca79a3"></a>
@@ -1155,7 +1155,7 @@ Creation and initialization prepare working state; reset returns it to the start
   Call `crypto_init` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :crypto\apr_util\apr_status_t crypto\apr_util\crypto_init(pool)
+  observed :crypto.apr_util\apr_status_t crypto.apr_util\crypto_init(pool)
   matched :int (observed = expectedStatus)
   ```
 
@@ -1171,7 +1171,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`crypto\psa_crypto_init`](../../docs/core_catalog/bindings/crypto.lm2#L20864)
+- [`crypto.psa_crypto_init`](../../docs/core_catalog/bindings/crypto.lm2#L20864)
 
   Library initialization.
 
@@ -1209,7 +1209,7 @@ Creation and initialization prepare working state; reset returns it to the start
   **Call shape [`psa_crypto_init`](../../docs/core_catalog/bindings/crypto.lm2#L20864):**
 
   ```lm2
-  crypto\mbedtls\psa_crypto_init()
+  crypto.mbedtls\psa_crypto_init()
   ```
 
   <details>
@@ -1241,12 +1241,12 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\init`](../../docs/core_catalog/bindings/crypto.lm2#L6431)
+- [`crypto.init`](../../docs/core_catalog/bindings/crypto.lm2#L6431)
 
   **Call shape [`sodium_init`](../../docs/core_catalog/bindings/crypto.lm2#L6431):**
 
   ```lm2
-  crypto\libsodium\init()
+  crypto.libsodium\init()
   ```
 
   **C implementation:** [core.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcore.c&lang=en#line-28)
@@ -1275,16 +1275,16 @@ Creation and initialization prepare working state; reset returns it to the start
           key :[SodiumNative\crypto_auth_hmacsha256_KEYBYTES()]uchar
           tag :[SodiumNative\crypto_auth_hmacsha256_BYTES()]uchar
           message :[]uchar [97 109 111 117 110 116 61 49 48 0]
-          Standard\assert(crypto\libsodium\init() >= 0)
+          Standard\assert(crypto.libsodium\init() >= 0)
           i :uint 0
           while: i < SodiumNative\crypto_auth_hmacsha256_KEYBYTES()
               key[i] := i
               i += 1
-          Standard\assert(crypto\libsodium\crypto_auth_hmacsha256(@tag[0] @message[0] 9 @key[0]) = 0)
-          Standard\assert(crypto\libsodium\crypto_auth_hmacsha256_verify(@tag[0] @message[0] 9 @key[0]) = 0)
+          Standard\assert(crypto.libsodium\crypto_auth_hmacsha256(@tag[0] @message[0] 9 @key[0]) = 0)
+          Standard\assert(crypto.libsodium\crypto_auth_hmacsha256_verify(@tag[0] @message[0] 9 @key[0]) = 0)
           message[8] := 57
-          Standard\assert(crypto\libsodium\crypto_auth_hmacsha256_verify(@tag[0] @message[0] 9 @key[0]) != 0)
-          crypto\libsodium\memzero(@key[0] SodiumNative\crypto_auth_hmacsha256_KEYBYTES())
+          Standard\assert(crypto.libsodium\crypto_auth_hmacsha256_verify(@tag[0] @message[0] 9 @key[0]) != 0)
+          crypto.libsodium\memzero(@key[0] SodiumNative\crypto_auth_hmacsha256_KEYBYTES())
           i := 0
           while: i < SodiumNative\crypto_auth_hmacsha256_KEYBYTES()
               Standard\assert(key[i] = 0)
@@ -1310,14 +1310,14 @@ Settings control subsequent work; a callback connects an event to an application
 | `threshold`, `max_ops` | Diagnostic threshold; `max_ops` limits work between resumptions of an interruptible PSA operation. |
 | `ctx`, `handler` | Platform state to initialize and sodium callback for critical API misuse. |
 
-- [`crypto\mbedtls_debug_set_threshold`](../../docs/core_catalog/bindings/crypto.lm2#L10039)
+- [`crypto.mbedtls_debug_set_threshold`](../../docs/core_catalog/bindings/crypto.lm2#L10039)
 
   Set the threshold error level to handle globally all debug output. Debug messages that have a level over the threshold value are discarded. (Default value: 0 = No debug )
 
   **Call shape [`mbedtls_debug_set_threshold`](../../docs/core_catalog/bindings/crypto.lm2#L10039):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_debug_set_threshold(input_threshold)
+  crypto.mbedtls\mbedtls_debug_set_threshold(input_threshold)
   ```
 
   **C implementation:** [debug.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdebug.c&lang=en#line-36)
@@ -1330,7 +1330,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_platform_set_exit`](../../docs/core_catalog/bindings/crypto.lm2#L10364)
+- [`crypto.mbedtls_platform_set_exit`](../../docs/core_catalog/bindings/crypto.lm2#L10364)
 
   This function dynamically configures the exit function that is called when the mbedtls_exit() function is invoked by the library.
 
@@ -1339,7 +1339,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`mbedtls_platform_set_exit`](../../docs/core_catalog/bindings/crypto.lm2#L10364):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_platform_set_exit(input_exit_func)
+  crypto.mbedtls\mbedtls_platform_set_exit(input_exit_func)
   ```
 
   <a id="worked-capi_0e5afdb261fc146b"></a>
@@ -1349,7 +1349,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   ```lm2
   int:
-      status := crypto\mbedtls\mbedtls_platform_set_exit(exit_func)
+      status := crypto.mbedtls\mbedtls_platform_set_exit(exit_func)
       succeeded := status = 0
   ```
 
@@ -1365,7 +1365,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_platform_set_fprintf`](../../docs/core_catalog/bindings/crypto.lm2#L10377)
+- [`crypto.mbedtls_platform_set_fprintf`](../../docs/core_catalog/bindings/crypto.lm2#L10377)
 
   This function dynamically configures the fprintf function that is called when the mbedtls_fprintf() function is invoked by the library.
 
@@ -1374,7 +1374,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`mbedtls_platform_set_fprintf`](../../docs/core_catalog/bindings/crypto.lm2#L10377):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_platform_set_fprintf(input_fprintf_func)
+  crypto.mbedtls\mbedtls_platform_set_fprintf(input_fprintf_func)
   ```
 
   **C implementation:** [platform.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=en#line-210)
@@ -1387,7 +1387,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_platform_set_nv_seed`](../../docs/core_catalog/bindings/crypto.lm2#L11057)
+- [`crypto.mbedtls_platform_set_nv_seed`](../../docs/core_catalog/bindings/crypto.lm2#L11057)
 
   This function allows configuring custom seed file writing and reading functions.
 
@@ -1396,7 +1396,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`mbedtls_platform_set_nv_seed`](../../docs/core_catalog/bindings/crypto.lm2#L11057):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_platform_set_nv_seed(input_nv_seed_read_func input_nv_seed_write_func)
+  crypto.mbedtls\mbedtls_platform_set_nv_seed(input_nv_seed_read_func input_nv_seed_write_func)
   ```
 
   **C implementation:** [platform.c:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=en#line-371)
@@ -1409,7 +1409,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_platform_set_printf`](../../docs/core_catalog/bindings/crypto.lm2#L10390)
+- [`crypto.mbedtls_platform_set_printf`](../../docs/core_catalog/bindings/crypto.lm2#L10390)
 
   This function dynamically configures the snprintf function that is called when the mbedtls_snprintf() function is invoked by the library.
 
@@ -1418,7 +1418,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`mbedtls_platform_set_printf`](../../docs/core_catalog/bindings/crypto.lm2#L10390):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_platform_set_printf(input_printf_func)
+  crypto.mbedtls\mbedtls_platform_set_printf(input_printf_func)
   ```
 
   **C implementation:** [platform.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=en#line-185)
@@ -1431,7 +1431,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_platform_set_setbuf`](../../docs/core_catalog/bindings/crypto.lm2#L10402)
+- [`crypto.mbedtls_platform_set_setbuf`](../../docs/core_catalog/bindings/crypto.lm2#L10402)
 
   Dynamically configure the function that is called when the mbedtls_setbuf() function is called by the library.
 
@@ -1440,7 +1440,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`mbedtls_platform_set_setbuf`](../../docs/core_catalog/bindings/crypto.lm2#L10402):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_platform_set_setbuf(input_setbuf_func)
+  crypto.mbedtls\mbedtls_platform_set_setbuf(input_setbuf_func)
   ```
 
   **C implementation:** [platform.c:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=en#line-232)
@@ -1453,7 +1453,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_platform_set_snprintf`](../../docs/core_catalog/bindings/crypto.lm2#L10415)
+- [`crypto.mbedtls_platform_set_snprintf`](../../docs/core_catalog/bindings/crypto.lm2#L10415)
 
   This function allows configuring a custom snprintf function pointer.
 
@@ -1462,7 +1462,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`mbedtls_platform_set_snprintf`](../../docs/core_catalog/bindings/crypto.lm2#L10415):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_platform_set_snprintf(input_snprintf_func)
+  crypto.mbedtls\mbedtls_platform_set_snprintf(input_snprintf_func)
   ```
 
   **C implementation:** [platform.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=en#line-104)
@@ -1475,7 +1475,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_platform_set_time`](../../docs/core_catalog/bindings/crypto.lm2#L10427)
+- [`crypto.mbedtls_platform_set_time`](../../docs/core_catalog/bindings/crypto.lm2#L10427)
 
   Set your own time function pointer
 
@@ -1484,7 +1484,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`mbedtls_platform_set_time`](../../docs/core_catalog/bindings/crypto.lm2#L10427):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_platform_set_time(input_time_func)
+  crypto.mbedtls\mbedtls_platform_set_time(input_time_func)
   ```
 
   **C implementation:** [platform.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=en#line-279)
@@ -1497,7 +1497,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_platform_set_vsnprintf`](../../docs/core_catalog/bindings/crypto.lm2#L10440)
+- [`crypto.mbedtls_platform_set_vsnprintf`](../../docs/core_catalog/bindings/crypto.lm2#L10440)
 
   Set your own snprintf function pointer
 
@@ -1506,7 +1506,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`mbedtls_platform_set_vsnprintf`](../../docs/core_catalog/bindings/crypto.lm2#L10440):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_platform_set_vsnprintf(input_vsnprintf_func)
+  crypto.mbedtls\mbedtls_platform_set_vsnprintf(input_vsnprintf_func)
   ```
 
   **C implementation:** [platform.c:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=en#line-160)
@@ -1519,7 +1519,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_platform_setup`](../../docs/core_catalog/bindings/crypto.lm2#L22380)
+- [`crypto.mbedtls_platform_setup`](../../docs/core_catalog/bindings/crypto.lm2#L22380)
 
   This function performs any platform-specific initialization operations.
 
@@ -1528,7 +1528,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`mbedtls_platform_setup`](../../docs/core_catalog/bindings/crypto.lm2#L22380):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_platform_setup(input_ctx)
+  crypto.mbedtls\mbedtls_platform_setup(input_ctx)
   ```
 
   <details>
@@ -1555,14 +1555,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_threading_set_alt`](../../docs/core_catalog/bindings/crypto.lm2#L11680)
+- [`crypto.mbedtls_threading_set_alt`](../../docs/core_catalog/bindings/crypto.lm2#L11680)
 
   Set your alternate threading implementation function pointers and initialize global mutexes. If used, this function must be called once in the main thread before any other Mbed TLS function is called, and mbedtls_threading_free_alt() must be called once in the main thread after all other Mbed TLS functions.
 
   **Call shape [`mbedtls_threading_set_alt`](../../docs/core_catalog/bindings/crypto.lm2#L11680):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_threading_set_alt(input_mutex_init input_mutex_free input_mutex_lock input_mutex_unlock)
+  crypto.mbedtls\mbedtls_threading_set_alt(input_mutex_init input_mutex_free input_mutex_lock input_mutex_unlock)
   ```
 
   <details>
@@ -1596,14 +1596,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_timing_set_delay`](../../docs/core_catalog/bindings/crypto.lm2#L11953)
+- [`crypto.mbedtls_timing_set_delay`](../../docs/core_catalog/bindings/crypto.lm2#L11953)
 
   Set a pair of delays to watch (See `mbedtls_timing_get_delay`().)
 
   **Call shape [`mbedtls_timing_set_delay`](../../docs/core_catalog/bindings/crypto.lm2#L11953):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_timing_set_delay(input_data input_int_ms input_fin_ms)
+  crypto.mbedtls\mbedtls_timing_set_delay(input_data input_int_ms input_fin_ms)
   ```
 
   <details>
@@ -1626,14 +1626,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\psa_interruptible_set_max_ops`](../../docs/core_catalog/bindings/crypto.lm2#L22821)
+- [`crypto.psa_interruptible_set_max_ops`](../../docs/core_catalog/bindings/crypto.lm2#L22821)
 
   Set the maximum number of ops allowed to be executed by an interruptible function in a single call.
 
   **Call shape [`psa_interruptible_set_max_ops`](../../docs/core_catalog/bindings/crypto.lm2#L22821):**
 
   ```lm2
-  crypto\mbedtls\psa_interruptible_set_max_ops(input_max_ops)
+  crypto.mbedtls\psa_interruptible_set_max_ops(input_max_ops)
   ```
 
   <details>
@@ -1713,14 +1713,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\set_misuse_handler`](../../docs/core_catalog/bindings/crypto.lm2#L8364)
+- [`crypto.set_misuse_handler`](../../docs/core_catalog/bindings/crypto.lm2#L8364)
 
   LCOV_EXCL_STOP
 
   **Call shape [`sodium_set_misuse_handler`](../../docs/core_catalog/bindings/crypto.lm2#L8364):**
 
   ```lm2
-  crypto\libsodium\set_misuse_handler(input_handler)
+  crypto.libsodium\set_misuse_handler(input_handler)
   ```
 
   **C implementation:** [core.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcore.c&lang=en#line-209)

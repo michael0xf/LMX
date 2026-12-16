@@ -1,20 +1,6 @@
 <details>
-<summary>Related materials (47)</summary>
+<summary>Related materials (33)</summary>
 
-- [LMX adapter: orbit.lm2:100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-100)
-- [LMX adapter: orbit.lm2:120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-120)
-- [LMX adapter: orbit.lm2:134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-134)
-- [LMX adapter: orbit.lm2:146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-146)
-- [LMX adapter: orbit.lm2:159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-159)
-- [LMX adapter: orbit.lm2:178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-178)
-- [LMX adapter: orbit.lm2:191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-191)
-- [LMX adapter: orbit.lm2:207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-207)
-- [LMX adapter: orbit.lm2:220](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-220)
-- [LMX adapter: orbit.lm2:234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-234)
-- [LMX adapter: orbit.lm2:248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-248)
-- [LMX adapter: orbit.lm2:28](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-28)
-- [LMX adapter: orbit.lm2:39](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-39)
-- [LMX adapter: orbit.lm2:52](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-52)
 - [C source: SGP4.h:251 (sgp4: dpper)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=en#line-251)
 - [C source: SGP4.h:260 (sgp4: dscom)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=en#line-260)
 - [C source: SGP4.h:263 (sgp4: dsinit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=en#line-263)
@@ -126,13 +112,13 @@ This is calendar conversion without selecting a physical time scale.
 ```lmx
 double: base day fraction
 int: year month date
-Standard\assert(astro\eraCal2jd(2000 1 1 @base @day) = 0)
+Standard\assert(astro.eraCal2jd(2000 1 1 @base @day) = 0)
 Standard\assert(base + day = 2451544.5)
 ```
 
 Midnight on 2000-01-01 corresponds to a sum of 2451544.5.
 
-Example and operations: [more\_science\_calendar\_julian\_day.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_calendar_julian_day.lm3&lang=en#line-7) · [astro\\eraCal2jd](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fastro.lm2&lang=en#line-3133).
+Full example: [more\_science\_calendar\_julian\_day.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_calendar_julian_day.lm3&lang=en#line-7).
 
 <a id="reading-figure-4"></a>
 
@@ -158,13 +144,13 @@ The example converts calendar date 2000-01-01 to Julian date 2451544.5. The half
 base and day hold the previous call’s two-part Julian date; outputs are declared.
 
 ```lmx
-Standard\assert(astro\eraJd2cal(base day @year @month @date @fraction) = 0)
+Standard\assert(astro.eraJd2cal(base day @year @month @date @fraction) = 0)
 Standard\assert(year = 2000 && month = 1 && date = 1 && fraction = 0)
 ```
 
 The outputs are year 2000, month one, day one, fraction zero.
 
-Example and operations: [more\_science\_calendar\_julian\_day.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_calendar_julian_day.lm3&lang=en#line-11) · [astro\\eraJd2cal](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fastro.lm2&lang=en#line-2961).
+Full example: [more\_science\_calendar\_julian\_day.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_calendar_julian_day.lm3&lang=en#line-11).
 
 <a id="reading-figure-5"></a>
 
@@ -183,14 +169,14 @@ An epoch is the instant to which orbital elements refer. In the SGP4 example, ar
 line1 and line2 are the year-2000 TLE fixture; tle, position and velocity are allocated.
 
 ```lmx
-orbit\parseLines(@tle @line1[0] @line2[0])
-orbit\getRV(@tle 0 @position[0] @velocity[0])
+orbit.parseLines(@tle @line1[0] @line2[0])
+orbit.getRV(@tle 0 @position[0] @velocity[0])
 Standard\assert(tle\sgp4Error = 0)
 ```
 
 Argument zero is time relative to the epoch, not the satellite’s current position.
 
-Example and operations: [more\_science\_satellite\_epoch\_state.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_satellite_epoch_state.lm3&lang=en#line-18) · [orbit\\parseLines](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-256) · [orbit\\getRV](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-229).
+Full example: [more\_science\_satellite\_epoch\_state.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_satellite_epoch_state.lm3&lang=en#line-18).
 
 <a id="reading-figure-6"></a>
 
@@ -772,22 +758,8 @@ Sources, translations and rights
 3. USNO: Terrestrial Time (seconds) — [TT = TAI + 32.184…](https://aa.usno.navy.mil/faq/TT#:~:text=TT%20%3D%20TAI%20%2B%2032.184).
 
 <details>
-<summary>Related materials (47)</summary>
+<summary>Related materials (33)</summary>
 
-- [LMX adapter: orbit.lm2:100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-100)
-- [LMX adapter: orbit.lm2:120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-120)
-- [LMX adapter: orbit.lm2:134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-134)
-- [LMX adapter: orbit.lm2:146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-146)
-- [LMX adapter: orbit.lm2:159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-159)
-- [LMX adapter: orbit.lm2:178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-178)
-- [LMX adapter: orbit.lm2:191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-191)
-- [LMX adapter: orbit.lm2:207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-207)
-- [LMX adapter: orbit.lm2:220](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-220)
-- [LMX adapter: orbit.lm2:234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-234)
-- [LMX adapter: orbit.lm2:248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-248)
-- [LMX adapter: orbit.lm2:28](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-28)
-- [LMX adapter: orbit.lm2:39](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-39)
-- [LMX adapter: orbit.lm2:52](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-52)
 - [C source: SGP4.h:251 (sgp4: dpper)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=en#line-251)
 - [C source: SGP4.h:260 (sgp4: dscom)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=en#line-260)
 - [C source: SGP4.h:263 (sgp4: dsinit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=en#line-263)

@@ -9,10 +9,10 @@
 
 ```lm2
 ColumnCount:
-    const: dbf :geo\shapelib\DBFHandle
+    const: dbf :geo.shapelib\DBFHandle
     return: int
     run:
-        return: geo\shapelib\DBFGetFieldCount(dbf)
+        return: geo.shapelib\DBFGetFieldCount(dbf)
 ```
 
 Функция возвращает 2. Добавление записей в таблицу не меняет число полей.
@@ -79,7 +79,7 @@ if (i < argc - 2 && strcmp(argv[i], "-s") == 0)
 **Форма вызова [`DBFAddField`](../geo.lm2#L4570):**
 
 ```lm2
-geo\shapelib\DBFAddField(input_hDBF input_pszFieldName input_eType input_nWidth input_nDecimals)
+geo.shapelib\DBFAddField(input_hDBF input_pszFieldName input_eType input_nWidth input_nDecimals)
 ```
 
 **Реализация C:** [dbfopen.c:786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-786)
@@ -113,7 +113,7 @@ int SHPAPI_CALL DBFAddNativeFieldType ( DBFHandle hDBF , const char * pszFieldNa
 **Форма вызова [`DBFAddNativeFieldType`](../geo.lm2#L4587):**
 
 ```lm2
-geo\shapelib\DBFAddNativeFieldType(input_hDBF input_pszFieldName input_chType input_nWidth input_nDecimals)
+geo.shapelib\DBFAddNativeFieldType(input_hDBF input_pszFieldName input_chType input_nWidth input_nDecimals)
 ```
 
 **Реализация C:** [dbfopen.c:831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-831)
@@ -148,7 +148,7 @@ int SHPAPI_CALL DBFAlterFieldDefn ( DBFHandle psDBF , int iField , const char * 
 **Форма вызова [`DBFAlterFieldDefn`](../geo.lm2#L4640):**
 
 ```lm2
-geo\shapelib\DBFAlterFieldDefn(input_psDBF input_iField input_pszFieldName input_chType input_nWidth input_nDecimals)
+geo.shapelib\DBFAlterFieldDefn(input_psDBF input_iField input_pszFieldName input_chType input_nWidth input_nDecimals)
 ```
 
 **Реализация C:** [dbfopen.c:2191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-2191)
@@ -179,7 +179,7 @@ DBFHandle SHPAPI_CALL DBFCloneEmpty ( const DBFHandle psDBF , const char * pszFi
 **Форма вызова [`DBFCloneEmpty`](../geo.lm2#L4860):**
 
 ```lm2
-geo\shapelib\DBFCloneEmpty(input_psDBF input_pszFilename)
+geo.shapelib\DBFCloneEmpty(input_psDBF input_pszFilename)
 ```
 
 **Реализация C:** [dbfopen.c:1747](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1747)
@@ -227,7 +227,7 @@ char boolean;
 **Форма вызова [`DBFClose`](../geo.lm2#L4459):**
 
 ```lm2
-geo\shapelib\DBFClose(input_hDBF)
+geo.shapelib\DBFClose(input_hDBF)
 ```
 
 **Реализация C:** [dbfopen.c:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-594)
@@ -277,7 +277,7 @@ if (hDBF == NULL)
 **Форма вызова [`DBFCreate`](../geo.lm2#L4542):**
 
 ```lm2
-geo\shapelib\DBFCreate(input_pszDBFFile)
+geo.shapelib\DBFCreate(input_pszDBFFile)
 ```
 
 **Реализация C:** [dbfopen.c:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-643)
@@ -308,7 +308,7 @@ DBFHandle SHPAPI_CALL DBFCreateEx ( const char * pszDBFFile , const char * pszCo
 **Форма вызова [`DBFCreateEx`](../geo.lm2#L4533):**
 
 ```lm2
-geo\shapelib\DBFCreateEx(input_pszDBFFile input_pszCodePage)
+geo.shapelib\DBFCreateEx(input_pszDBFFile input_pszCodePage)
 ```
 
 **Реализация C:** [dbfopen.c:654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-654)
@@ -340,7 +340,7 @@ DBFHandle SHPAPI_CALL DBFCreateLL ( const char * pszDBFFile , const char * pszCo
 **Форма вызова [`DBFCreateLL`](../geo.lm2#L4967):**
 
 ```lm2
-geo\shapelib\DBFCreateLL(input_pszDBFFile input_pszCodePage input_psHooks)
+geo.shapelib\DBFCreateLL(input_pszDBFFile input_pszCodePage input_psHooks)
 ```
 
 **Реализация C:** [dbfopen.c:670](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-670)
@@ -371,7 +371,7 @@ int SHPAPI_CALL DBFDeleteField ( DBFHandle hDBF , int iField )
 **Форма вызова [`DBFDeleteField`](../geo.lm2#L4611):**
 
 ```lm2
-geo\shapelib\DBFDeleteField(input_hDBF input_iField)
+geo.shapelib\DBFDeleteField(input_hDBF input_iField)
 ```
 
 **Реализация C:** [dbfopen.c:1917](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1917)
@@ -445,7 +445,7 @@ if (DBFGetFieldCount(hDBF) != argc - 2)
 **Форма вызова [`DBFGetFieldCount`](../geo.lm2#L4506):**
 
 ```lm2
-geo\shapelib\DBFGetFieldCount(input_psDBF)
+geo.shapelib\DBFGetFieldCount(input_psDBF)
 ```
 
 **Реализация C:** [dbfopen.c:1304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1304)
@@ -476,7 +476,7 @@ int SHPAPI_CALL DBFGetFieldIndex ( const DBFHandle psDBF , const char * pszField
 **Форма вызова [`DBFGetFieldIndex`](../geo.lm2#L4849):**
 
 ```lm2
-geo\shapelib\DBFGetFieldIndex(input_psDBF input_pszFieldName)
+geo.shapelib\DBFGetFieldIndex(input_psDBF input_pszFieldName)
 ```
 
 **Реализация C:** [dbfopen.c:1824](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1824)
@@ -530,7 +530,7 @@ for (int i = 0; i < DBFGetFieldCount(hDBF); i++)
 **Форма вызова [`DBFGetFieldInfo`](../geo.lm2#L4913):**
 
 ```lm2
-geo\shapelib\DBFGetFieldInfo(input_psDBF input_iField input_pszFieldName input_pnWidth input_pnDecimals)
+geo.shapelib\DBFGetFieldInfo(input_psDBF input_iField input_pszFieldName input_pnWidth input_pnDecimals)
 ```
 
 **Реализация C:** [dbfopen.c:1328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1328)
@@ -581,7 +581,7 @@ if (bHeader)
 **Форма вызова [`DBFGetNativeFieldType`](../geo.lm2#L4872):**
 
 ```lm2
-geo\shapelib\DBFGetNativeFieldType(input_hDBF input_iField)
+geo.shapelib\DBFGetNativeFieldType(input_hDBF input_iField)
 ```
 
 **Реализация C:** [dbfopen.c:1808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1808)
@@ -631,7 +631,7 @@ for (int i = 0; i < DBFGetFieldCount(hDBF); i++)
 **Форма вызова [`DBFGetRecordCount`](../geo.lm2#L4511):**
 
 ```lm2
-geo\shapelib\DBFGetRecordCount(input_psDBF)
+geo.shapelib\DBFGetRecordCount(input_psDBF)
 ```
 
 <a id="worked-capi_f8c7fffdff3fb2f1"></a>
@@ -640,7 +640,7 @@ geo\shapelib\DBFGetRecordCount(input_psDBF)
 Сравним результат `DBFGetRecordCount` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured := geo\shapelib\DBFGetRecordCount(psDBF), atLeast16 := measured >= 16
+int: measured := geo.shapelib\DBFGetRecordCount(psDBF), atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -694,7 +694,7 @@ if (!bRaw)
 **Форма вызова [`DBFIsAttributeNULL`](../geo.lm2#L4896):**
 
 ```lm2
-geo\shapelib\DBFIsAttributeNULL(input_hDBF input_iShape input_iField)
+geo.shapelib\DBFIsAttributeNULL(input_hDBF input_iShape input_iField)
 ```
 
 **Реализация C:** [dbfopen.c:1286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1286)
@@ -745,7 +745,7 @@ free(panWidth);
 **Форма вызова [`DBFIsRecordDeleted`](../geo.lm2#L4883):**
 
 ```lm2
-geo\shapelib\DBFIsRecordDeleted(input_psDBF input_iShape)
+geo.shapelib\DBFIsRecordDeleted(input_psDBF input_iShape)
 ```
 
 **Реализация C:** [dbfopen.c:1845](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1845)
@@ -777,7 +777,7 @@ int SHPAPI_CALL DBFMarkRecordDeleted ( DBFHandle psDBF , int iShape , int bIsDel
 **Форма вызова [`DBFMarkRecordDeleted`](../geo.lm2#L4710):**
 
 ```lm2
-geo\shapelib\DBFMarkRecordDeleted(input_psDBF input_iShape input_bIsDeleted)
+geo.shapelib\DBFMarkRecordDeleted(input_psDBF input_iShape input_bIsDeleted)
 ```
 
 **Реализация C:** [dbfopen.c:1869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1869)
@@ -830,7 +830,7 @@ if (hDBF == NULL)
 **Форма вызова [`DBFOpen`](../geo.lm2#L4523):**
 
 ```lm2
-geo\shapelib\DBFOpen(input_pszDBFFile input_pszAccess)
+geo.shapelib\DBFOpen(input_pszDBFFile input_pszAccess)
 ```
 
 **Реализация C:** [dbfopen.c:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-304)
@@ -862,7 +862,7 @@ DBFHandle SHPAPI_CALL DBFOpenLL ( const char * pszDBFFile , const char * pszAcce
 **Форма вызова [`DBFOpenLL`](../geo.lm2#L4954):**
 
 ```lm2
-geo\shapelib\DBFOpenLL(input_pszDBFFile input_pszAccess input_psHooks)
+geo.shapelib\DBFOpenLL(input_pszDBFFile input_pszAccess input_psHooks)
 ```
 
 **Реализация C:** [dbfopen.c:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-337)
@@ -894,7 +894,7 @@ SHPDate SHPAPI_CALL DBFReadDateAttribute ( DBFHandle hDBF , int iShape , int iFi
 **Форма вызова [`DBFReadDateAttribute`](../geo.lm2#L4667):**
 
 ```lm2
-geo\shapelib\DBFReadDateAttribute(input_hDBF input_iShape input_iField)
+geo.shapelib\DBFReadDateAttribute(input_hDBF input_iShape input_iField)
 ```
 
 **Реализация C:** [dbfopen.c:1195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1195)
@@ -946,7 +946,7 @@ case FTLogical:
 **Форма вызова [`DBFReadDoubleAttribute`](../geo.lm2#L4679):**
 
 ```lm2
-geo\shapelib\DBFReadDoubleAttribute(input_hDBF input_iShape input_iField)
+geo.shapelib\DBFReadDoubleAttribute(input_hDBF input_iShape input_iField)
 ```
 
 **Реализация C:** [dbfopen.c:1151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1151)
@@ -998,7 +998,7 @@ case FTDouble:
 **Форма вызова [`DBFReadIntegerAttribute`](../geo.lm2#L4691):**
 
 ```lm2
-geo\shapelib\DBFReadIntegerAttribute(input_hDBF input_iShape input_iField)
+geo.shapelib\DBFReadIntegerAttribute(input_hDBF input_iShape input_iField)
 ```
 
 **Реализация C:** [dbfopen.c:1133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1133)
@@ -1146,7 +1146,7 @@ int SHPAPI_CALL DBFReorderFields ( DBFHandle psDBF , const int * panMap )
 **Форма вызова [`DBFReorderFields`](../geo.lm2#L4599):**
 
 ```lm2
-geo\shapelib\DBFReorderFields(input_psDBF input_panMap)
+geo.shapelib\DBFReorderFields(input_psDBF input_panMap)
 ```
 
 **Реализация C:** [dbfopen.c:2045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-2045)
@@ -1177,7 +1177,7 @@ void SHPAPI_CALL DBFSetLastModifiedDate ( DBFHandle psDBF , int nYYSince1900 , i
 **Форма вызова [`DBFSetLastModifiedDate`](../geo.lm2#L4796):**
 
 ```lm2
-geo\shapelib\DBFSetLastModifiedDate(input_psDBF input_nYYSince1900 input_nMM input_nDD)
+geo.shapelib\DBFSetLastModifiedDate(input_psDBF input_nYYSince1900 input_nMM input_nDD)
 ```
 
 **Реализация C:** [dbfopen.c:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-290)
@@ -1206,7 +1206,7 @@ void SHPAPI_CALL DBFSetWriteEndOfFileChar ( DBFHandle psDBF , int bWriteFlag )
 **Форма вызова [`DBFSetWriteEndOfFileChar`](../geo.lm2#L4621):**
 
 ```lm2
-geo\shapelib\DBFSetWriteEndOfFileChar(input_psDBF input_bWriteFlag)
+geo.shapelib\DBFSetWriteEndOfFileChar(input_psDBF input_bWriteFlag)
 ```
 
 **Реализация C:** [dbfopen.c:2464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-2464)
@@ -1234,7 +1234,7 @@ void SHPAPI_CALL DBFUpdateHeader ( DBFHandle hDBF )
 **Форма вызова [`DBFUpdateHeader`](../geo.lm2#L4464):**
 
 ```lm2
-geo\shapelib\DBFUpdateHeader(input_hDBF)
+geo.shapelib\DBFUpdateHeader(input_hDBF)
 ```
 
 **Реализация C:** [dbfopen.c:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-256)
@@ -1267,7 +1267,7 @@ int SHPAPI_CALL DBFWriteAttributeDirectly ( DBFHandle psDBF , int hEntity , int 
 **Форма вызова [`DBFWriteAttributeDirectly`](../geo.lm2#L4755):**
 
 ```lm2
-geo\shapelib\DBFWriteAttributeDirectly(input_psDBF input_hEntity input_iField input_pValue)
+geo.shapelib\DBFWriteAttributeDirectly(input_psDBF input_hEntity input_iField input_pValue)
 ```
 
 **Реализация C:** [dbfopen.c:1516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1516)
@@ -1320,7 +1320,7 @@ else if (DBFGetFieldInfo(hDBF, i, NULL, NULL, NULL) == FTLogical)
 **Форма вызова [`DBFWriteDateAttribute`](../geo.lm2#L4811):**
 
 ```lm2
-geo\shapelib\DBFWriteDateAttribute(input_hDBF input_iShape input_iField input_dateFieldValue)
+geo.shapelib\DBFWriteDateAttribute(input_hDBF input_iShape input_iField input_dateFieldValue)
 ```
 
 **Реализация C:** [dbfopen.c:1653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1653)
@@ -1372,7 +1372,7 @@ int SHPAPI_CALL DBFWriteDoubleAttribute ( DBFHandle hDBF , int iShape , int iFie
 **Форма вызова [`DBFWriteDoubleAttribute`](../geo.lm2#L4770):**
 
 ```lm2
-geo\shapelib\DBFWriteDoubleAttribute(input_hDBF input_iShape input_iField input_dFieldValue)
+geo.shapelib\DBFWriteDoubleAttribute(input_hDBF input_iShape input_iField input_dFieldValue)
 ```
 
 **Реализация C:** [dbfopen.c:1586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1586)
@@ -1393,16 +1393,16 @@ include: "../bindings/extensions/geospatial_shapelib.lm2"
 AttributeTableRoundtrip:
     return: int
     run:
-        table :geo\shapelib\DBFHandle geo\DBFCreate("attributes.dbf")
+        table :geo.shapelib\DBFHandle geo.DBFCreate("attributes.dbf")
         Standard\assert(table != 0)
-        Standard\assert(geo\DBFAddField(table "HEIGHT" ShapelibNative\doubleField() 10 2) = 0)
-        Standard\assert(geo\DBFWriteDoubleAttribute(table 0 0 31.25))
-        geo\DBFClose(table)
-        table := geo\DBFOpen("attributes.dbf" "rb")
+        Standard\assert(geo.DBFAddField(table "HEIGHT" ShapelibNative\doubleField() 10 2) = 0)
+        Standard\assert(geo.DBFWriteDoubleAttribute(table 0 0 31.25))
+        geo.DBFClose(table)
+        table := geo.DBFOpen("attributes.dbf" "rb")
         Standard\assert(table != 0)
-        Standard\assert(geo\DBFGetRecordCount(table) = 1 && geo\DBFGetFieldCount(table) = 1)
-        Standard\assert(geo\DBFReadDoubleAttribute(table 0 0) = 31.25)
-        geo\DBFClose(table)
+        Standard\assert(geo.DBFGetRecordCount(table) = 1 && geo.DBFGetFieldCount(table) = 1)
+        Standard\assert(geo.DBFReadDoubleAttribute(table 0 0) = 31.25)
+        geo.DBFClose(table)
         Standard\assert(Standard\remove("attributes.dbf") = 0)
         Standard\puts("DBF: one record; HEIGHT = 31.25")
         return: 0
@@ -1436,7 +1436,7 @@ int SHPAPI_CALL DBFWriteIntegerAttribute ( DBFHandle hDBF , int iShape , int iFi
 **Форма вызова [`DBFWriteIntegerAttribute`](../geo.lm2#L4784):**
 
 ```lm2
-geo\shapelib\DBFWriteIntegerAttribute(input_hDBF input_iShape input_iField input_nFieldValue)
+geo.shapelib\DBFWriteIntegerAttribute(input_hDBF input_iShape input_iField input_nFieldValue)
 ```
 
 **Реализация C:** [dbfopen.c:1599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1599)
@@ -1489,7 +1489,7 @@ int SHPAPI_CALL DBFWriteLogicalAttribute ( DBFHandle hDBF , int iShape , int iFi
 **Форма вызова [`DBFWriteLogicalAttribute`](../geo.lm2#L4725):**
 
 ```lm2
-geo\shapelib\DBFWriteLogicalAttribute(input_hDBF input_iShape input_iField input_lFieldValue)
+geo.shapelib\DBFWriteLogicalAttribute(input_hDBF input_iShape input_iField input_lFieldValue)
 ```
 
 **Реализация C:** [dbfopen.c:1639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1639)
@@ -1541,7 +1541,7 @@ for (int i = 0; i < DBFGetFieldCount(hDBF); i++)
 **Форма вызова [`DBFWriteNULLAttribute`](../geo.lm2#L4698):**
 
 ```lm2
-geo\shapelib\DBFWriteNULLAttribute(input_hDBF input_iShape input_iField)
+geo.shapelib\DBFWriteNULLAttribute(input_hDBF input_iShape input_iField)
 ```
 
 **Реализация C:** [dbfopen.c:1628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1628)
@@ -1594,7 +1594,7 @@ for (int i = 0; i < DBFGetFieldCount(hDBF); i++)
 **Форма вызова [`DBFWriteStringAttribute`](../geo.lm2#L4740):**
 
 ```lm2
-geo\shapelib\DBFWriteStringAttribute(input_hDBF input_iShape input_iField input_pszFieldValue)
+geo.shapelib\DBFWriteStringAttribute(input_hDBF input_iShape input_iField input_pszFieldValue)
 ```
 
 **Реализация C:** [dbfopen.c:1614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1614)
@@ -1626,7 +1626,7 @@ int SHPAPI_CALL DBFWriteTuple ( DBFHandle psDBF , int hEntity , const void * pRa
 **Форма вызова [`DBFWriteTuple`](../geo.lm2#L4654):**
 
 ```lm2
-geo\shapelib\DBFWriteTuple(input_psDBF input_hEntity input_pRawTuple)
+geo.shapelib\DBFWriteTuple(input_psDBF input_hEntity input_pRawTuple)
 ```
 
 **Реализация C:** [dbfopen.c:1677](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1677)
@@ -1654,7 +1654,7 @@ void SHPAPI_CALL SASetupDefaultHooks ( SAHooks * psHooks )
 **Форма вызова [`SASetupDefaultHooks`](../geo.lm2#L5124):**
 
 ```lm2
-geo\shapelib\SASetupDefaultHooks(input_psHooks)
+geo.shapelib\SASetupDefaultHooks(input_psHooks)
 ```
 
 **Реализация C:** [safileio.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fsafileio.c&lang=ru#line-91)
@@ -1682,7 +1682,7 @@ void SHPAPI_CALL SASetupUtf8Hooks ( SAHooks * psHooks )
 **Форма вызова [`SASetupUtf8Hooks`](../geo.lm2#L5129):**
 
 ```lm2
-geo\shapelib\SASetupUtf8Hooks(input_psHooks)
+geo.shapelib\SASetupUtf8Hooks(input_psHooks)
 ```
 
 **Реализация C:** [safileio.c:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fsafileio.c&lang=ru#line-172)
@@ -1710,7 +1710,7 @@ void SHPAPI_CALL SBNCloseDiskTree ( SBNSearchHandle hSBN )
 **Форма вызова [`SBNCloseDiskTree`](../geo.lm2#L4473):**
 
 ```lm2
-geo\shapelib\SBNCloseDiskTree(input_hSBN)
+geo.shapelib\SBNCloseDiskTree(input_hSBN)
 ```
 
 **Реализация C:** [sbnsearch.c:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fsbnsearch.c&lang=ru#line-498)
@@ -1741,7 +1741,7 @@ SBNSearchHandle SHPAPI_CALL SBNOpenDiskTree ( const char * pszSBNFilename , cons
 **Форма вызова [`SBNOpenDiskTree`](../geo.lm2#L5061):**
 
 ```lm2
-geo\shapelib\SBNOpenDiskTree(input_pszSBNFilename input_psHooks)
+geo.shapelib\SBNOpenDiskTree(input_pszSBNFilename input_psHooks)
 ```
 
 **Реализация C:** [sbnsearch.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fsbnsearch.c&lang=ru#line-123)
@@ -1825,7 +1825,7 @@ void SHPAPI_CALL SBNSearchFreeIds ( int * panShapeId )
 **Форма вызова [`SBNSearchFreeIds`](../geo.lm2#L5166):**
 
 ```lm2
-geo\shapelib\SBNSearchFreeIds(input_panShapeId)
+geo.shapelib\SBNSearchFreeIds(input_panShapeId)
 ```
 
 **Реализация C:** [sbnsearch.c:1015](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fsbnsearch.c&lang=ru#line-1015)
@@ -1859,7 +1859,7 @@ int SHPAPI_CALL SHPCheckBoundsOverlap ( const double * , const double * , const 
 **Форма вызова [`SHPCheckBoundsOverlap`](../geo.lm2#L5076):**
 
 ```lm2
-geo\shapelib\SHPCheckBoundsOverlap(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+geo.shapelib\SHPCheckBoundsOverlap(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 <a id="worked-capi_37a064636768b6f6"></a>
@@ -1869,7 +1869,7 @@ geo\shapelib\SHPCheckBoundsOverlap(input_arg1 input_arg2 input_arg3 input_arg4 i
 
 ```lm2
 int:
-    observed := geo\shapelib\SHPCheckBoundsOverlap(inputDoublePtr1 inputDoublePtr2 inputDoublePtr3 inputDoublePtr4 inputInt5)
+    observed := geo.shapelib\SHPCheckBoundsOverlap(inputDoublePtr1 inputDoublePtr2 inputDoublePtr3 inputDoublePtr4 inputInt5)
     matches := observed = expected
 ```
 
@@ -1920,7 +1920,7 @@ if (hSHPOut == NULL)
 **Форма вызова [`SHPClose`](../geo.lm2#L4482):**
 
 ```lm2
-geo\shapelib\SHPClose(input_hSHP)
+geo.shapelib\SHPClose(input_hSHP)
 ```
 
 **Реализация C:** [shpopen.c:896](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-896)
@@ -1948,7 +1948,7 @@ void SHPAPI_CALL SHPCloseDiskTree ( SHPTreeDiskHandle hDiskTree )
 **Форма вызова [`SHPCloseDiskTree`](../geo.lm2#L4496):**
 
 ```lm2
-geo\shapelib\SHPCloseDiskTree(input_hDiskTree)
+geo.shapelib\SHPCloseDiskTree(input_hDiskTree)
 ```
 
 **Реализация C:** [shptree.c:704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=ru#line-704)
@@ -1976,7 +1976,7 @@ void SHPAPI_CALL SHPComputeExtents ( SHPObject * psObject )
 **Форма вызова [`SHPComputeExtents`](../geo.lm2#L5138):**
 
 ```lm2
-geo\shapelib\SHPComputeExtents(input_psObject)
+geo.shapelib\SHPComputeExtents(input_psObject)
 ```
 
 **Реализация C:** [shpopen.c:1203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-1203)
@@ -2027,7 +2027,7 @@ if (hSHPOut == NULL)
 **Форма вызова [`SHPCreate`](../geo.lm2#L5021):**
 
 ```lm2
-geo\shapelib\SHPCreate(input_pszShapeFile input_nShapeType)
+geo.shapelib\SHPCreate(input_pszShapeFile input_nShapeType)
 ```
 
 **Реализация C:** [shpopen.c:992](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-992)
@@ -2059,7 +2059,7 @@ SHPHandle SHPAPI_CALL SHPCreateLL ( const char * pszShapeFile , int nShapeType ,
 **Форма вызова [`SHPCreateLL`](../geo.lm2#L5036):**
 
 ```lm2
-geo\shapelib\SHPCreateLL(input_pszShapeFile input_nShapeType input_psHooks)
+geo.shapelib\SHPCreateLL(input_pszShapeFile input_nShapeType input_psHooks)
 ```
 
 **Реализация C:** [shpopen.c:1008](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-1008)
@@ -2216,7 +2216,7 @@ printf("%d objects rewound.\n", nInvalidCount);
 **Форма вызова [`SHPDestroyObject`](../geo.lm2#L5143):**
 
 ```lm2
-geo\shapelib\SHPDestroyObject(input_psObject)
+geo.shapelib\SHPDestroyObject(input_psObject)
 ```
 
 **Реализация C:** [shpopen.c:2859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-2859)
@@ -2244,7 +2244,7 @@ void SHPAPI_CALL SHPDestroyTree ( SHPTree * hTree )
 **Форма вызова [`SHPDestroyTree`](../geo.lm2#L5152):**
 
 ```lm2
-geo\shapelib\SHPDestroyTree(input_hTree)
+geo.shapelib\SHPDestroyTree(input_hTree)
 ```
 
 **Реализация C:** [shptree.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=ru#line-227)
@@ -2296,7 +2296,7 @@ if (hSHPOut == NULL)
 **Форма вызова [`SHPGetInfo`](../geo.lm2#L4940):**
 
 ```lm2
-geo\shapelib\SHPGetInfo(input_hSHP input_pnEntities input_pnShapeType input_padfMinBound input_padfMaxBound)
+geo.shapelib\SHPGetInfo(input_hSHP input_pnEntities input_pnShapeType input_padfMinBound input_padfMaxBound)
 ```
 
 **Реализация C:** [shpopen.c:963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-963)
@@ -2349,7 +2349,7 @@ if (hSHP == NULL)
 **Форма вызова [`SHPOpen`](../geo.lm2#L4553):**
 
 ```lm2
-geo\shapelib\SHPOpen(input_pszShapeFile input_pszAccess)
+geo.shapelib\SHPOpen(input_pszShapeFile input_pszAccess)
 ```
 
 <a id="worked-capi_b18d30bf83dba872"></a>
@@ -2361,9 +2361,9 @@ geo\shapelib\SHPOpen(input_pszShapeFile input_pszAccess)
 ReadSHPOpen:
     const: pszShapeFile :@char
     const: pszAccess :@char
-    return: geo\shapelib\SHPHandle
+    return: geo.shapelib\SHPHandle
     run:
-        return: geo\shapelib\SHPOpen(pszShapeFile pszAccess)
+        return: geo.shapelib\SHPOpen(pszShapeFile pszAccess)
 ```
 
 При вызове `run` получим значение типа `SHPHandle`. Его можно передать следующему методу с таким же типом входа.
@@ -2396,7 +2396,7 @@ SHPTreeDiskHandle SHPAPI_CALL SHPOpenDiskTree ( const char * pszQIXFilename , co
 **Форма вызова [`SHPOpenDiskTree`](../geo.lm2#L5049):**
 
 ```lm2
-geo\shapelib\SHPOpenDiskTree(input_pszQIXFilename input_psHooks)
+geo.shapelib\SHPOpenDiskTree(input_pszQIXFilename input_psHooks)
 ```
 
 **Реализация C:** [shptree.c:674](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=ru#line-674)
@@ -2428,7 +2428,7 @@ SHPHandle SHPAPI_CALL SHPOpenLL ( const char * pszShapeFile , const char * pszAc
 **Форма вызова [`SHPOpenLL`](../geo.lm2#L4980):**
 
 ```lm2
-geo\shapelib\SHPOpenLL(input_pszShapeFile input_pszAccess input_psHooks)
+geo.shapelib\SHPOpenLL(input_pszShapeFile input_pszAccess input_psHooks)
 ```
 
 **Реализация C:** [shpopen.c:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-259)
@@ -2461,7 +2461,7 @@ SHPHandle SHPAPI_CALL SHPOpenLLEx ( const char * pszShapeFile , const char * psz
 **Форма вызова [`SHPOpenLLEx`](../geo.lm2#L5009):**
 
 ```lm2
-geo\shapelib\SHPOpenLLEx(input_pszShapeFile input_pszAccess input_psHooks input_bRestoreSHX)
+geo.shapelib\SHPOpenLLEx(input_pszShapeFile input_pszAccess input_psHooks input_bRestoreSHX)
 ```
 
 **Реализация C:** [shpopen.c:630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-630)
@@ -2582,7 +2582,7 @@ int SHPAPI_CALL SHPRestoreSHX ( const char * pszShapeFile , const char * pszAcce
 **Форма вызова [`SHPRestoreSHX`](../geo.lm2#L4993):**
 
 ```lm2
-geo\shapelib\SHPRestoreSHX(input_pszShapeFile input_pszAccess input_psHooks)
+geo.shapelib\SHPRestoreSHX(input_pszShapeFile input_pszAccess input_psHooks)
 ```
 
 **Реализация C:** [shpopen.c:653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-653)
@@ -2633,7 +2633,7 @@ SHPClose(hSHPOut);
 **Форма вызова [`SHPRewindObject`](../geo.lm2#L4925):**
 
 ```lm2
-geo\shapelib\SHPRewindObject(input_hSHP input_psObject)
+geo.shapelib\SHPRewindObject(input_hSHP input_psObject)
 ```
 
 **Реализация C:** [shpopen.c:2999](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-2999)
@@ -2718,7 +2718,7 @@ void SHPAPI_CALL SHPSetFastModeReadObject ( SHPHandle hSHP , int bFastMode )
 **Форма вызова [`SHPSetFastModeReadObject`](../geo.lm2#L4823):**
 
 ```lm2
-geo\shapelib\SHPSetFastModeReadObject(input_hSHP input_bFastMode)
+geo.shapelib\SHPSetFastModeReadObject(input_hSHP input_bFastMode)
 ```
 
 **Реализация C:** [shpopen.c:942](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-942)
@@ -2749,7 +2749,7 @@ int SHPAPI_CALL SHPTreeAddShapeId ( SHPTree * hTree , SHPObject * psObject )
 **Форма вызова [`SHPTreeAddShapeId`](../geo.lm2#L5115):**
 
 ```lm2
-geo\shapelib\SHPTreeAddShapeId(input_hTree input_psObject)
+geo.shapelib\SHPTreeAddShapeId(input_hTree input_psObject)
 ```
 
 **Реализация C:** [shptree.c:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=ru#line-488)
@@ -2804,7 +2804,7 @@ void SHPAPI_CALL SHPTreeTrimExtraNodes ( SHPTree * hTree )
 **Форма вызова [`SHPTreeTrimExtraNodes`](../geo.lm2#L5157):**
 
 ```lm2
-geo\shapelib\SHPTreeTrimExtraNodes(input_hTree)
+geo.shapelib\SHPTreeTrimExtraNodes(input_hTree)
 ```
 
 **Реализация C:** [shptree.c:659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=ru#line-659)
@@ -2876,7 +2876,7 @@ void SHPAPI_CALL SHPWriteHeader ( SHPHandle hSHP )
 **Форма вызова [`SHPWriteHeader`](../geo.lm2#L4487):**
 
 ```lm2
-geo\shapelib\SHPWriteHeader(input_hSHP)
+geo.shapelib\SHPWriteHeader(input_hSHP)
 ```
 
 **Реализация C:** [shpopen.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-62)
@@ -2928,7 +2928,7 @@ printf("%d objects rewound.\n", nInvalidCount);
 **Форма вызова [`SHPWriteObject`](../geo.lm2#L4837):**
 
 ```lm2
-geo\shapelib\SHPWriteObject(input_hSHP input_iShape input_psObject)
+geo.shapelib\SHPWriteObject(input_hSHP input_iShape input_psObject)
 ```
 
 **Реализация C:** [shpopen.c:1390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-1390)
@@ -2959,7 +2959,7 @@ int SHPAPI_CALL SHPWriteTree ( SHPTree * hTree , const char * pszFilename )
 **Форма вызова [`SHPWriteTree`](../geo.lm2#L5088):**
 
 ```lm2
-geo\shapelib\SHPWriteTree(input_hTree input_pszFilename)
+geo.shapelib\SHPWriteTree(input_hTree input_pszFilename)
 ```
 
 **Реализация C:** [shptree.c:1042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=ru#line-1042)
@@ -2991,7 +2991,7 @@ int SHPAPI_CALL SHPWriteTreeLL ( SHPTree * hTree , const char * pszFilename , co
 **Форма вызова [`SHPWriteTreeLL`](../geo.lm2#L5103):**
 
 ```lm2
-geo\shapelib\SHPWriteTreeLL(input_hTree input_pszFilename input_psHooks)
+geo.shapelib\SHPWriteTreeLL(input_hTree input_pszFilename input_psHooks)
 ```
 
 **Реализация C:** [shptree.c:1055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=ru#line-1055)

@@ -11,7 +11,7 @@ WebP encodes its decoder version in three bytes. For example, 1.6.0 is `0x010600
 WebpMajorVersion:
     return: int
     run:
-        version :int image\libwebp\WebPGetDecoderVersion()
+        version :int image.libwebp\WebPGetDecoderVersion()
         return: version >> 16
 ```
 
@@ -60,7 +60,7 @@ SHARPYUV_EXTERN void SharpYuvComputeConversionMatrix ( const SharpYuvColorSpace 
 **Call shape [`SharpYuvComputeConversionMatrix`](../image.lm2#L67373):**
 
 ```lm2
-image\libwebp\SharpYuvComputeConversionMatrix(input_yuv_color_space input_matrix)
+image.libwebp\SharpYuvComputeConversionMatrix(input_yuv_color_space input_matrix)
 ```
 
 **C implementation:** [sharpyuv_csp.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsharpyuv%2Fsharpyuv_csp.c&lang=en#line-22)
@@ -107,7 +107,7 @@ SHARPYUV_EXTERN int SharpYuvConvert ( const void * r_ptr , const void * g_ptr , 
 **Call shape [`SharpYuvConvert`](../image.lm2#L66734):**
 
 ```lm2
-image\libwebp\SharpYuvConvert(input_r_ptr input_g_ptr input_b_ptr input_rgb_step input_rgb_stride input_rgb_bit_depth input_y_ptr input_y_stride input_u_ptr input_u_stride input_v_ptr input_v_stride input_yuv_bit_depth input_width input_height input_yuv_matrix)
+image.libwebp\SharpYuvConvert(input_r_ptr input_g_ptr input_b_ptr input_rgb_step input_rgb_stride input_rgb_bit_depth input_y_ptr input_y_stride input_u_ptr input_u_stride input_v_ptr input_v_stride input_yuv_bit_depth input_width input_height input_yuv_matrix)
 ```
 
 <details>
@@ -161,7 +161,7 @@ SHARPYUV_EXTERN int SharpYuvConvertWithOptions ( const void * r_ptr , const void
 **Call shape [`SharpYuvConvertWithOptions`](../image.lm2#L66770):**
 
 ```lm2
-image\libwebp\SharpYuvConvertWithOptions(input_r_ptr input_g_ptr input_b_ptr input_rgb_step input_rgb_stride input_rgb_bit_depth input_y_ptr input_y_stride input_u_ptr input_u_stride input_v_ptr input_v_stride input_yuv_bit_depth input_width input_height input_options)
+image.libwebp\SharpYuvConvertWithOptions(input_r_ptr input_g_ptr input_b_ptr input_rgb_step input_rgb_stride input_rgb_bit_depth input_y_ptr input_y_stride input_u_ptr input_u_stride input_v_ptr input_v_stride input_yuv_bit_depth input_width input_height input_options)
 ```
 
 **C implementation:** [sharpyuv.c:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsharpyuv%2Fsharpyuv.c&lang=en#line-510)
@@ -193,7 +193,7 @@ SHARPYUV_EXTERN const SharpYuvConversionMatrix * SharpYuvGetConversionMatrix ( S
 **Call shape [`SharpYuvGetConversionMatrix`](../image.lm2#L66187):**
 
 ```lm2
-image\libwebp\SharpYuvGetConversionMatrix(input_matrix_type)
+image.libwebp\SharpYuvGetConversionMatrix(input_matrix_type)
 ```
 
 <a id="worked-capi_5306b2a0a522c21d"></a>
@@ -202,7 +202,7 @@ image\libwebp\SharpYuvGetConversionMatrix(input_matrix_type)
 Save the address returned by `SharpYuvGetConversionMatrix` and check it before accessing the data.
 
 ```lm2
-const: address :@image\libwebp\SharpYuvConversionMatrix image\libwebp\SharpYuvGetConversionMatrix(matrix_type)
+const: address :@image.libwebp\SharpYuvConversionMatrix image.libwebp\SharpYuvGetConversionMatrix(matrix_type)
 hasAddress :int (address != 0)
 ```
 
@@ -235,7 +235,7 @@ SHARPYUV_EXTERN int SharpYuvGetVersion ( void )
 **Call shape [`SharpYuvGetVersion`](../image.lm2#L67947):**
 
 ```lm2
-image\libwebp\SharpYuvGetVersion()
+image.libwebp\SharpYuvGetVersion()
 ```
 
 **C implementation:** [sharpyuv.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsharpyuv%2Fsharpyuv.c&lang=en#line-29)
@@ -268,7 +268,7 @@ static SHARPYUV_INLINE int SharpYuvOptionsInit ( const SharpYuvConversionMatrix 
 **Call shape [`SharpYuvOptionsInit`](../image.lm2#L67389):**
 
 ```lm2
-image\libwebp\SharpYuvOptionsInit(input_yuv_matrix input_options)
+image.libwebp\SharpYuvOptionsInit(input_yuv_matrix input_options)
 ```
 
 **Implementation in header:** [sharpyuv.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsharpyuv%2Fsharpyuv.h&lang=en#line-163) · [LMX adapter: image.lm2:67378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67378)
@@ -302,7 +302,7 @@ SHARPYUV_EXTERN int SharpYuvOptionsInitInternal ( const SharpYuvConversionMatrix
 **Call shape [`SharpYuvOptionsInitInternal`](../image.lm2#L67405):**
 
 ```lm2
-image\libwebp\SharpYuvOptionsInitInternal(input_arg1 input_arg2 input_arg3)
+image.libwebp\SharpYuvOptionsInitInternal(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [sharpyuv.c:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsharpyuv%2Fsharpyuv.c&lang=en#line-495)
@@ -332,7 +332,7 @@ WEBP_EXTERN void WebPAnimDecoderDelete ( WebPAnimDecoder * dec )
 **Call shape [`WebPAnimDecoderDelete`](../image.lm2#L68003):**
 
 ```lm2
-image\libwebp\WebPAnimDecoderDelete(input_dec)
+image.libwebp\WebPAnimDecoderDelete(input_dec)
 ```
 
 **C implementation:** [anim_decode.c:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fanim_decode.c&lang=en#line-473)
@@ -364,7 +364,7 @@ WEBP_NODISCARD WEBP_EXTERN const WebPDemuxer * WebPAnimDecoderGetDemuxer ( const
 **Call shape [`WebPAnimDecoderGetDemuxer`](../image.lm2#L68330):**
 
 ```lm2
-image\libwebp\WebPAnimDecoderGetDemuxer(input_dec)
+image.libwebp\WebPAnimDecoderGetDemuxer(input_dec)
 ```
 
 <details>
@@ -405,7 +405,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPAnimDecoderGetInfo ( const WebPAnimDecoder * 
 **Call shape [`WebPAnimDecoderGetInfo`](../image.lm2#L67420):**
 
 ```lm2
-image\libwebp\WebPAnimDecoderGetInfo(input_dec input_info)
+image.libwebp\WebPAnimDecoderGetInfo(input_dec input_info)
 ```
 
 <a id="worked-capi_02dde58c9e069586"></a>
@@ -415,11 +415,11 @@ Collect the inputs of `WebPAnimDecoderGetInfo` in one method description.
 
 ```lm2
 ReadWebPAnimDecoderGetInfo:
-    const: dec :@image\libwebp\WebPAnimDecoder
-    info :@image\libwebp\WebPAnimInfo
-    return: image\libwebp\WEBP_NODISCARD_int
+    const: dec :@image.libwebp\WebPAnimDecoder
+    info :@image.libwebp\WebPAnimInfo
+    return: image.libwebp\WEBP_NODISCARD_int
     run:
-        return: image\libwebp\WebPAnimDecoderGetInfo(dec info)
+        return: image.libwebp\WebPAnimDecoderGetInfo(dec info)
 ```
 
 Calling `run` yields a `WEBP_NODISCARD_int` value that another method of the same input type can receive.
@@ -456,7 +456,7 @@ decoding error, or if there are no more frames. Otherwise, returns true.
 **Call shape [`WebPAnimDecoderGetNext`](../image.lm2#L66838):**
 
 ```lm2
-image\libwebp\WebPAnimDecoderGetNext(input_dec input_buf input_timestamp)
+image.libwebp\WebPAnimDecoderGetNext(input_dec input_buf input_timestamp)
 ```
 
 **C implementation:** [anim_decode.c:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fanim_decode.c&lang=en#line-331)
@@ -489,7 +489,7 @@ Otherwise, returns false.
 **Call shape [`WebPAnimDecoderHasMoreFrames`](../image.lm2#L68318):**
 
 ```lm2
-image\libwebp\WebPAnimDecoderHasMoreFrames(input_dec)
+image.libwebp\WebPAnimDecoderHasMoreFrames(input_dec)
 ```
 
 <a id="worked-capi_dfcac8f66bb386c1"></a>
@@ -499,10 +499,10 @@ Collect the inputs of `WebPAnimDecoderHasMoreFrames` in one method description.
 
 ```lm2
 ReadWebPAnimDecoderHasMoreFrames:
-    const: dec :@image\libwebp\WebPAnimDecoder
-    return: image\libwebp\WEBP_NODISCARD_int
+    const: dec :@image.libwebp\WebPAnimDecoder
+    return: image.libwebp\WEBP_NODISCARD_int
     run:
-        return: image\libwebp\WebPAnimDecoderHasMoreFrames(dec)
+        return: image.libwebp\WebPAnimDecoderHasMoreFrames(dec)
 ```
 
 Calling `run` yields a `WEBP_NODISCARD_int` value that another method of the same input type can receive.
@@ -538,7 +538,7 @@ parsing error, invalid option or memory error.
 **Call shape [`WebPAnimDecoderNew`](../image.lm2#L67553):**
 
 ```lm2
-image\libwebp\WebPAnimDecoderNew(input_webp_data input_dec_options)
+image.libwebp\WebPAnimDecoderNew(input_webp_data input_dec_options)
 ```
 
 **Implementation in header:** [demux.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-291) · [LMX adapter: image.lm2:67539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67539)
@@ -572,7 +572,7 @@ WEBP_NODISCARD WEBP_EXTERN WebPAnimDecoder * WebPAnimDecoderNewInternal ( const 
 **Call shape [`WebPAnimDecoderNewInternal`](../image.lm2#L67569):**
 
 ```lm2
-image\libwebp\WebPAnimDecoderNewInternal(input_arg1 input_arg2 input_arg3)
+image.libwebp\WebPAnimDecoderNewInternal(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [anim_decode.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fanim_decode.c&lang=en#line-99)
@@ -604,7 +604,7 @@ WEBP_NODISCARD static WEBP_INLINE int WebPAnimDecoderOptionsInit ( WebPAnimDecod
 **Call shape [`WebPAnimDecoderOptionsInit`](../image.lm2#L68025):**
 
 ```lm2
-image\libwebp\WebPAnimDecoderOptionsInit(input_dec_options)
+image.libwebp\WebPAnimDecoderOptionsInit(input_dec_options)
 ```
 
 **Implementation in header:** [demux.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-271) · [LMX adapter: image.lm2:68016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-68016)
@@ -637,7 +637,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPAnimDecoderOptionsInitInternal ( WebPAnimDeco
 **Call shape [`WebPAnimDecoderOptionsInitInternal`](../image.lm2#L66818):**
 
 ```lm2
-image\libwebp\WebPAnimDecoderOptionsInitInternal(input_arg1 input_arg2)
+image.libwebp\WebPAnimDecoderOptionsInitInternal(input_arg1 input_arg2)
 ```
 
 **C implementation:** [anim_decode.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fanim_decode.c&lang=en#line-64)
@@ -667,7 +667,7 @@ WEBP_EXTERN void WebPAnimDecoderReset ( WebPAnimDecoder * dec )
 **Call shape [`WebPAnimDecoderReset`](../image.lm2#L68011):**
 
 ```lm2
-image\libwebp\WebPAnimDecoderReset(input_dec)
+image.libwebp\WebPAnimDecoderReset(input_dec)
 ```
 
 **C implementation:** [anim_decode.c:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fanim_decode.c&lang=en#line-458)
@@ -703,7 +703,7 @@ Otherwise, returns true.
 **Call shape [`WebPAnimEncoderAdd`](../image.lm2#L66932):**
 
 ```lm2
-image\libwebp\WebPAnimEncoderAdd(input_enc input_frame input_timestamp_ms input_config)
+image.libwebp\WebPAnimEncoderAdd(input_enc input_frame input_timestamp_ms input_config)
 ```
 
 <details>
@@ -747,7 +747,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPAnimEncoderAssemble ( WebPAnimEncoder * enc ,
 **Call shape [`WebPAnimEncoderAssemble`](../image.lm2#L66909):**
 
 ```lm2
-image\libwebp\WebPAnimEncoderAssemble(input_enc input_webp_data)
+image.libwebp\WebPAnimEncoderAssemble(input_enc input_webp_data)
 ```
 
 **C implementation:** [anim_encode.c:1532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fanim_encode.c&lang=en#line-1532)
@@ -777,7 +777,7 @@ WEBP_EXTERN void WebPAnimEncoderDelete ( WebPAnimEncoder * enc )
 **Call shape [`WebPAnimEncoderDelete`](../image.lm2#L68049):**
 
 ```lm2
-image\libwebp\WebPAnimEncoderDelete(input_enc)
+image.libwebp\WebPAnimEncoderDelete(input_enc)
 ```
 
 **C implementation:** [anim_encode.c:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fanim_encode.c&lang=en#line-321)
@@ -812,7 +812,7 @@ WEBP_MUX_OK - on success.
 **Call shape [`WebPAnimEncoderDeleteChunk`](../image.lm2#L66870):**
 
 ```lm2
-image\libwebp\WebPAnimEncoderDeleteChunk(input_enc input_fourcc)
+image.libwebp\WebPAnimEncoderDeleteChunk(input_enc input_fourcc)
 ```
 
 **C implementation:** [anim_encode.c:1608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fanim_encode.c&lang=en#line-1608)
@@ -848,7 +848,7 @@ WEBP_MUX_OK - on success.
 **Call shape [`WebPAnimEncoderGetChunk`](../image.lm2#L67441):**
 
 ```lm2
-image\libwebp\WebPAnimEncoderGetChunk(input_enc input_fourcc input_chunk_data)
+image.libwebp\WebPAnimEncoderGetChunk(input_enc input_fourcc input_chunk_data)
 ```
 
 **C implementation:** [anim_encode.c:1602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fanim_encode.c&lang=en#line-1602)
@@ -881,7 +881,7 @@ to 'enc' had an error, or an empty string if the last call was a success.
 **Call shape [`WebPAnimEncoderGetError`](../image.lm2#L68040):**
 
 ```lm2
-image\libwebp\WebPAnimEncoderGetError(input_enc)
+image.libwebp\WebPAnimEncoderGetError(input_enc)
 ```
 
 <a id="worked-capi_32e7b163ed690ccb"></a>
@@ -890,7 +890,7 @@ image\libwebp\WebPAnimEncoderGetError(input_enc)
 Save the address returned by `WebPAnimEncoderGetError` and check it before accessing the data.
 
 ```lm2
-const: address :@char image\libwebp\WebPAnimEncoderGetError(enc)
+const: address :@char image.libwebp\WebPAnimEncoderGetError(enc)
 hasAddress :int (address != 0)
 ```
 
@@ -928,7 +928,7 @@ Or NULL in case of memory error.
 **Call shape [`WebPAnimEncoderNew`](../image.lm2#L66787):**
 
 ```lm2
-image\libwebp\WebPAnimEncoderNew(input_width input_height input_enc_options)
+image.libwebp\WebPAnimEncoderNew(input_width input_height input_enc_options)
 ```
 
 **Implementation in header:** [mux.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=en#line-479) · [LMX adapter: image.lm2:66775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66775)
@@ -963,7 +963,7 @@ WEBP_EXTERN WebPAnimEncoder * WebPAnimEncoderNewInternal ( int , int , const Web
 **Call shape [`WebPAnimEncoderNewInternal`](../image.lm2#L66804):**
 
 ```lm2
-image\libwebp\WebPAnimEncoderNewInternal(input_arg1 input_arg2 input_arg3 input_arg4)
+image.libwebp\WebPAnimEncoderNewInternal(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [anim_encode.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fanim_encode.c&lang=en#line-240)
@@ -995,7 +995,7 @@ WEBP_NODISCARD static WEBP_INLINE int WebPAnimEncoderOptionsInit ( WebPAnimEncod
 **Call shape [`WebPAnimEncoderOptionsInit`](../image.lm2#L68063):**
 
 ```lm2
-image\libwebp\WebPAnimEncoderOptionsInit(input_enc_options)
+image.libwebp\WebPAnimEncoderOptionsInit(input_enc_options)
 ```
 
 **Implementation in header:** [mux.h:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=en#line-462) · [LMX adapter: image.lm2:68054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-68054)
@@ -1028,7 +1028,7 @@ WEBP_EXTERN int WebPAnimEncoderOptionsInitInternal ( WebPAnimEncoderOptions * , 
 **Call shape [`WebPAnimEncoderOptionsInitInternal`](../image.lm2#L66852):**
 
 ```lm2
-image\libwebp\WebPAnimEncoderOptionsInitInternal(input_arg1 input_arg2)
+image.libwebp\WebPAnimEncoderOptionsInitInternal(input_arg1 input_arg2)
 ```
 
 **C implementation:** [anim_encode.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fanim_encode.c&lang=en#line-186)
@@ -1065,7 +1065,7 @@ WEBP_MUX_OK - on success.
 **Call shape [`WebPAnimEncoderSetChunk`](../image.lm2#L66892):**
 
 ```lm2
-image\libwebp\WebPAnimEncoderSetChunk(input_enc input_fourcc input_chunk_data input_copy_data)
+image.libwebp\WebPAnimEncoderSetChunk(input_enc input_fourcc input_chunk_data input_copy_data)
 ```
 
 <details>
@@ -1116,7 +1116,7 @@ WEBP_EXTERN void WebPBlendAlpha ( WebPPicture * picture , uint32_t background_rg
 **Call shape [`WebPBlendAlpha`](../image.lm2#L67360):**
 
 ```lm2
-image\libwebp\WebPBlendAlpha(input_picture input_background_rgb)
+image.libwebp\WebPBlendAlpha(input_picture input_background_rgb)
 ```
 
 <a id="worked-capi_9f8553d3d6c17151"></a>
@@ -1126,7 +1126,7 @@ Count calls to `WebPBlendAlpha` while processing the next item.
 
 ```lm2
 if: hasItem
-    image\libwebp\WebPBlendAlpha(picture background_rgb)
+    image.libwebp\WebPBlendAlpha(picture background_rgb)
     calls += 1
 ```
 
@@ -1159,7 +1159,7 @@ WEBP_EXTERN void WebPCleanupTransparentArea ( WebPPicture * picture )
 **Call shape [`WebPCleanupTransparentArea`](../image.lm2#L68298):**
 
 ```lm2
-image\libwebp\WebPCleanupTransparentArea(input_picture)
+image.libwebp\WebPCleanupTransparentArea(input_picture)
 ```
 
 **C implementation:** [picture_tools_enc.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_tools_enc.c&lang=en#line-104)
@@ -1191,7 +1191,7 @@ WEBP_NODISCARD static WEBP_INLINE int WebPConfigInit ( WebPConfig * config )
 **Call shape [`WebPConfigInit`](../image.lm2#L68103):**
 
 ```lm2
-image\libwebp\WebPConfigInit(input_config)
+image.libwebp\WebPConfigInit(input_config)
 ```
 
 **Implementation in header:** [encode.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fencode.h&lang=en#line-176) · [LMX adapter: image.lm2:68095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-68095)
@@ -1226,7 +1226,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPConfigInitInternal ( WebPConfig * , WebPPrese
 **Call shape [`WebPConfigInitInternal`](../image.lm2#L66966):**
 
 ```lm2
-image\libwebp\WebPConfigInitInternal(input_arg1 input_arg2 input_arg3 input_arg4)
+image.libwebp\WebPConfigInitInternal(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 <details>
@@ -1268,7 +1268,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPConfigLosslessPreset ( WebPConfig * config , 
 **Call shape [`WebPConfigLosslessPreset`](../image.lm2#L66982):**
 
 ```lm2
-image\libwebp\WebPConfigLosslessPreset(input_config input_level)
+image.libwebp\WebPConfigLosslessPreset(input_config input_level)
 ```
 
 **C implementation:** [config_enc.c:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fconfig_enc.c&lang=en#line-148)
@@ -1302,7 +1302,7 @@ WEBP_NODISCARD static WEBP_INLINE int WebPConfigPreset ( WebPConfig * config , W
 **Call shape [`WebPConfigPreset`](../image.lm2#L66949):**
 
 ```lm2
-image\libwebp\WebPConfigPreset(input_config input_preset input_quality)
+image.libwebp\WebPConfigPreset(input_config input_preset input_quality)
 ```
 
 **Implementation in header:** [encode.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fencode.h&lang=en#line-185) · [LMX adapter: image.lm2:66937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66937)
@@ -1352,7 +1352,7 @@ Example license — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 **Call shape [`WebPDataClear`](../image.lm2#L68113):**
 
 ```lm2
-image\libwebp\WebPDataClear(input_webp_data)
+image.libwebp\WebPDataClear(input_webp_data)
 ```
 
 **Implementation in header:** [mux_types.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux_types.h&lang=en#line-74) · [LMX adapter: image.lm2:68108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-68108)
@@ -1385,7 +1385,7 @@ WEBP_NODISCARD static WEBP_INLINE int WebPDataCopy ( const WebPData * src , WebP
 **Call shape [`WebPDataCopy`](../image.lm2#L67517):**
 
 ```lm2
-image\libwebp\WebPDataCopy(input_src input_dst)
+image.libwebp\WebPDataCopy(input_src input_dst)
 ```
 
 **Implementation in header:** [mux_types.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux_types.h&lang=en#line-83) · [LMX adapter: image.lm2:67509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67509)
@@ -1435,7 +1435,7 @@ Example license — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 **Call shape [`WebPDataInit`](../image.lm2#L68119):**
 
 ```lm2
-image\libwebp\WebPDataInit(input_webp_data)
+image.libwebp\WebPDataInit(input_webp_data)
 ```
 
 <a id="worked-capi_ed404817c844e0d8"></a>
@@ -1445,7 +1445,7 @@ Call `WebPDataInit` only after a settings change.
 
 ```lm2
 if: settingsChanged
-    image\libwebp\WebPDataInit(webp_data)
+    image.libwebp\WebPDataInit(webp_data)
     settingsChanged := 0
 ```
 
@@ -1482,7 +1482,7 @@ WEBP_EXTERN VP8StatusCode WebPDecode ( const uint8_t * data , size_t data_size ,
 **Call shape [`WebPDecode`](../image.lm2#L66458):**
 
 ```lm2
-image\libwebp\WebPDecode(input_data input_data_size input_config)
+image.libwebp\WebPDecode(input_data input_data_size input_config)
 ```
 
 **C implementation:** [webp_dec.c:822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-822)
@@ -1517,7 +1517,7 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeARGB ( const uint8_t * data , siz
 **Call shape [`WebPDecodeARGB`](../image.lm2#L66525):**
 
 ```lm2
-image\libwebp\WebPDecodeARGB(input_data input_data_size input_width input_height)
+image.libwebp\WebPDecodeARGB(input_data input_data_size input_width input_height)
 ```
 
 **C implementation:** [webp_dec.c:656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-656)
@@ -1551,7 +1551,7 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeARGBInto ( const uint8_t * data ,
 **Call shape [`WebPDecodeARGBInto`](../image.lm2#L66608):**
 
 ```lm2
-image\libwebp\WebPDecodeARGBInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
+image.libwebp\WebPDecodeARGBInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
 ```
 
 **C implementation:** [webp_dec.c:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-570)
@@ -1586,7 +1586,7 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeBGR ( const uint8_t * data , size
 **Call shape [`WebPDecodeBGR`](../image.lm2#L66534):**
 
 ```lm2
-image\libwebp\WebPDecodeBGR(input_data input_data_size input_width input_height)
+image.libwebp\WebPDecodeBGR(input_data input_data_size input_width input_height)
 ```
 
 **C implementation:** [webp_dec.c:661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-661)
@@ -1621,7 +1621,7 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeBGRA ( const uint8_t * data , siz
 **Call shape [`WebPDecodeBGRA`](../image.lm2#L66543):**
 
 ```lm2
-image\libwebp\WebPDecodeBGRA(input_data input_data_size input_width input_height)
+image.libwebp\WebPDecodeBGRA(input_data input_data_size input_width input_height)
 ```
 
 **C implementation:** [webp_dec.c:666](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-666)
@@ -1655,7 +1655,7 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeBGRAInto ( const uint8_t * data ,
 **Call shape [`WebPDecodeBGRAInto`](../image.lm2#L66618):**
 
 ```lm2
-image\libwebp\WebPDecodeBGRAInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
+image.libwebp\WebPDecodeBGRAInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
 ```
 
 **C implementation:** [webp_dec.c:580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-580)
@@ -1689,7 +1689,7 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeBGRInto ( const uint8_t * data , 
 **Call shape [`WebPDecodeBGRInto`](../image.lm2#L66628):**
 
 ```lm2
-image\libwebp\WebPDecodeBGRInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
+image.libwebp\WebPDecodeBGRInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
 ```
 
 **C implementation:** [webp_dec.c:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-575)
@@ -1724,7 +1724,7 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeRGB ( const uint8_t * data , size
 **Call shape [`WebPDecodeRGB`](../image.lm2#L66553):**
 
 ```lm2
-image\libwebp\WebPDecodeRGB(input_data input_data_size input_width input_height)
+image.libwebp\WebPDecodeRGB(input_data input_data_size input_width input_height)
 ```
 
 **C implementation:** [webp_dec.c:646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-646)
@@ -1759,7 +1759,7 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeRGBA ( const uint8_t * data , siz
 **Call shape [`WebPDecodeRGBA`](../image.lm2#L66564):**
 
 ```lm2
-image\libwebp\WebPDecodeRGBA(input_data input_data_size input_width input_height)
+image.libwebp\WebPDecodeRGBA(input_data input_data_size input_width input_height)
 ```
 
 **C implementation:** [webp_dec.c:651](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-651)
@@ -1795,7 +1795,7 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeRGBAInto ( const uint8_t * data ,
 **Call shape [`WebPDecodeRGBAInto`](../image.lm2#L66641):**
 
 ```lm2
-image\libwebp\WebPDecodeRGBAInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
+image.libwebp\WebPDecodeRGBAInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
 ```
 
 **C implementation:** [webp_dec.c:565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-565)
@@ -1831,7 +1831,7 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeRGBInto ( const uint8_t * data , 
 **Call shape [`WebPDecodeRGBInto`](../image.lm2#L66652):**
 
 ```lm2
-image\libwebp\WebPDecodeRGBInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
+image.libwebp\WebPDecodeRGBInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
 ```
 
 **C implementation:** [webp_dec.c:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-560)
@@ -1870,7 +1870,7 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeYUV ( const uint8_t * data , size
 **Call shape [`WebPDecodeYUV`](../image.lm2#L66589):**
 
 ```lm2
-image\libwebp\WebPDecodeYUV(input_data input_data_size input_width input_height input_u input_v input_stride input_uv_stride)
+image.libwebp\WebPDecodeYUV(input_data input_data_size input_width input_height input_u input_v input_stride input_uv_stride)
 ```
 
 <details>
@@ -1919,7 +1919,7 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeYUVInto ( const uint8_t * data , 
 **Call shape [`WebPDecodeYUVInto`](../image.lm2#L66686):**
 
 ```lm2
-image\libwebp\WebPDecodeYUVInto(input_data input_data_size input_luma input_luma_size input_luma_stride input_u input_u_size input_u_stride input_v input_v_size input_v_stride)
+image.libwebp\WebPDecodeYUVInto(input_data input_data_size input_luma input_luma_size input_luma_stride input_u input_u_size input_u_stride input_v input_v_size input_v_stride)
 ```
 
 **C implementation:** [webp_dec.c:585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-585)
@@ -1951,7 +1951,7 @@ WEBP_NODISCARD static WEBP_INLINE WebPDemuxer * WebPDemux ( const WebPData * dat
 **Call shape [`WebPDemux`](../image.lm2#L68353):**
 
 ```lm2
-image\libwebp\WebPDemux(input_data)
+image.libwebp\WebPDemux(input_data)
 ```
 
 **Implementation in header:** [demux.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-97) · [LMX adapter: image.lm2:68346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-68346)
@@ -1981,7 +1981,7 @@ WEBP_EXTERN void WebPDemuxDelete ( WebPDemuxer * dmux )
 **Call shape [`WebPDemuxDelete`](../image.lm2#L68176):**
 
 ```lm2
-image\libwebp\WebPDemuxDelete(input_dmux)
+image.libwebp\WebPDemuxDelete(input_dmux)
 ```
 
 **C implementation:** [demux.c:767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=en#line-767)
@@ -2016,7 +2016,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPDemuxGetChunk ( const WebPDemuxer * dmux , co
 **Call shape [`WebPDemuxGetChunk`](../image.lm2#L67606):**
 
 ```lm2
-image\libwebp\WebPDemuxGetChunk(input_dmux input_fourcc input_chunk_number input_iter)
+image.libwebp\WebPDemuxGetChunk(input_dmux input_fourcc input_chunk_number input_iter)
 ```
 
 **C implementation:** [demux.c:947](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=en#line-947)
@@ -2050,7 +2050,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPDemuxGetFrame ( const WebPDemuxer * dmux , in
 **Call shape [`WebPDemuxGetFrame`](../image.lm2#L67624):**
 
 ```lm2
-image\libwebp\WebPDemuxGetFrame(input_dmux input_frame_number input_iter)
+image.libwebp\WebPDemuxGetFrame(input_dmux input_frame_number input_iter)
 ```
 
 **C implementation:** [demux.c:875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=en#line-875)
@@ -2083,7 +2083,7 @@ WEBP_EXTERN uint32_t WebPDemuxGetI ( const WebPDemuxer * dmux , WebPFormatFeatur
 **Call shape [`WebPDemuxGetI`](../image.lm2#L67586):**
 
 ```lm2
-image\libwebp\WebPDemuxGetI(input_dmux input_feature)
+image.libwebp\WebPDemuxGetI(input_dmux input_feature)
 ```
 
 **C implementation:** [demux.c:787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=en#line-787)
@@ -2118,7 +2118,7 @@ WEBP_NODISCARD WEBP_EXTERN WebPDemuxer * WebPDemuxInternal ( const WebPData * , 
 **Call shape [`WebPDemuxInternal`](../image.lm2#L67504):**
 
 ```lm2
-image\libwebp\WebPDemuxInternal(input_arg1 input_arg2 input_arg3 input_arg4)
+image.libwebp\WebPDemuxInternal(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [demux.c:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=en#line-708)
@@ -2150,7 +2150,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPDemuxNextChunk ( WebPChunkIterator * iter )
 **Call shape [`WebPDemuxNextChunk`](../image.lm2#L68075):**
 
 ```lm2
-image\libwebp\WebPDemuxNextChunk(input_iter)
+image.libwebp\WebPDemuxNextChunk(input_iter)
 ```
 
 **C implementation:** [demux.c:957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=en#line-957)
@@ -2182,7 +2182,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPDemuxNextFrame ( WebPIterator * iter )
 **Call shape [`WebPDemuxNextFrame`](../image.lm2#L68199):**
 
 ```lm2
-image\libwebp\WebPDemuxNextFrame(input_iter)
+image.libwebp\WebPDemuxNextFrame(input_iter)
 ```
 
 **C implementation:** [demux.c:883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=en#line-883)
@@ -2215,7 +2215,7 @@ WEBP_NODISCARD static WEBP_INLINE WebPDemuxer * WebPDemuxPartial ( const WebPDat
 **Call shape [`WebPDemuxPartial`](../image.lm2#L67534):**
 
 ```lm2
-image\libwebp\WebPDemuxPartial(input_data input_state)
+image.libwebp\WebPDemuxPartial(input_data input_state)
 ```
 
 **Implementation in header:** [demux.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-109) · [LMX adapter: image.lm2:67522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67522)
@@ -2245,7 +2245,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPDemuxPrevChunk ( WebPChunkIterator * iter )
 **Call shape [`WebPDemuxPrevChunk`](../image.lm2#L68080):**
 
 ```lm2
-image\libwebp\WebPDemuxPrevChunk(input_iter)
+image.libwebp\WebPDemuxPrevChunk(input_iter)
 ```
 
 **C implementation:** [demux.c:966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=en#line-966)
@@ -2275,7 +2275,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPDemuxPrevFrame ( WebPIterator * iter )
 **Call shape [`WebPDemuxPrevFrame`](../image.lm2#L68204):**
 
 ```lm2
-image\libwebp\WebPDemuxPrevFrame(input_iter)
+image.libwebp\WebPDemuxPrevFrame(input_iter)
 ```
 
 **C implementation:** [demux.c:888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=en#line-888)
@@ -2305,7 +2305,7 @@ WEBP_EXTERN void WebPDemuxReleaseChunkIterator ( WebPChunkIterator * iter )
 **Call shape [`WebPDemuxReleaseChunkIterator`](../image.lm2#L68090):**
 
 ```lm2
-image\libwebp\WebPDemuxReleaseChunkIterator(input_iter)
+image.libwebp\WebPDemuxReleaseChunkIterator(input_iter)
 ```
 
 **C implementation:** [demux.c:975](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=en#line-975)
@@ -2335,7 +2335,7 @@ WEBP_EXTERN void WebPDemuxReleaseIterator ( WebPIterator * iter )
 **Call shape [`WebPDemuxReleaseIterator`](../image.lm2#L68214):**
 
 ```lm2
-image\libwebp\WebPDemuxReleaseIterator(input_iter)
+image.libwebp\WebPDemuxReleaseIterator(input_iter)
 ```
 
 **C implementation:** [demux.c:894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=en#line-894)
@@ -2368,7 +2368,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPEncode ( const WebPConfig * config , WebPPict
 **Call shape [`WebPEncode`](../image.lm2#L67454):**
 
 ```lm2
-image\libwebp\WebPEncode(input_config input_picture)
+image.libwebp\WebPEncode(input_config input_picture)
 ```
 
 <details>
@@ -2419,7 +2419,7 @@ WEBP_EXTERN size_t WebPEncodeBGR ( const uint8_t * bgr , int width , int height 
 **Call shape [`WebPEncodeBGR`](../image.lm2#L66257):**
 
 ```lm2
-image\libwebp\WebPEncodeBGR(input_bgr input_width input_height input_stride input_quality_factor input_output)
+image.libwebp\WebPEncodeBGR(input_bgr input_width input_height input_stride input_quality_factor input_output)
 ```
 
 **Macro-generated implementation:** [picture_enc.c:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_enc.c&lang=en#line-284) · [macro body: picture_enc.c:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_enc.c&lang=en#line-275)
@@ -2454,7 +2454,7 @@ WEBP_EXTERN size_t WebPEncodeBGRA ( const uint8_t * bgra , int width , int heigh
 **Call shape [`WebPEncodeBGRA`](../image.lm2#L66274):**
 
 ```lm2
-image\libwebp\WebPEncodeBGRA(input_bgra input_width input_height input_stride input_quality_factor input_output)
+image.libwebp\WebPEncodeBGRA(input_bgra input_width input_height input_stride input_quality_factor input_output)
 ```
 
 **Macro-generated implementation:** [picture_enc.c:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_enc.c&lang=en#line-285) · [macro body: picture_enc.c:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_enc.c&lang=en#line-275)
@@ -2488,7 +2488,7 @@ WEBP_EXTERN size_t WebPEncodeLosslessBGR ( const uint8_t * bgr , int width , int
 **Call shape [`WebPEncodeLosslessBGR`](../image.lm2#L66326):**
 
 ```lm2
-image\libwebp\WebPEncodeLosslessBGR(input_bgr input_width input_height input_stride input_output)
+image.libwebp\WebPEncodeLosslessBGR(input_bgr input_width input_height input_stride input_output)
 ```
 
 **Macro-generated implementation:** [picture_enc.c:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_enc.c&lang=en#line-299) · [macro body: picture_enc.c:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_enc.c&lang=en#line-291)
@@ -2522,7 +2522,7 @@ WEBP_EXTERN size_t WebPEncodeLosslessBGRA ( const uint8_t * bgra , int width , i
 **Call shape [`WebPEncodeLosslessBGRA`](../image.lm2#L66341):**
 
 ```lm2
-image\libwebp\WebPEncodeLosslessBGRA(input_bgra input_width input_height input_stride input_output)
+image.libwebp\WebPEncodeLosslessBGRA(input_bgra input_width input_height input_stride input_output)
 ```
 
 **Macro-generated implementation:** [picture_enc.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_enc.c&lang=en#line-300) · [macro body: picture_enc.c:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_enc.c&lang=en#line-291)
@@ -2558,7 +2558,7 @@ WEBP_EXTERN size_t WebPEncodeLosslessRGB ( const uint8_t * rgb , int width , int
 **Call shape [`WebPEncodeLosslessRGB`](../image.lm2#L66359):**
 
 ```lm2
-image\libwebp\WebPEncodeLosslessRGB(input_rgb input_width input_height input_stride input_output)
+image.libwebp\WebPEncodeLosslessRGB(input_rgb input_width input_height input_stride input_output)
 ```
 
 **Macro-generated implementation:** [picture_enc.c:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_enc.c&lang=en#line-296) · [macro body: picture_enc.c:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_enc.c&lang=en#line-291)
@@ -2592,7 +2592,7 @@ WEBP_EXTERN size_t WebPEncodeLosslessRGBA ( const uint8_t * rgba , int width , i
 **Call shape [`WebPEncodeLosslessRGBA`](../image.lm2#L66374):**
 
 ```lm2
-image\libwebp\WebPEncodeLosslessRGBA(input_rgba input_width input_height input_stride input_output)
+image.libwebp\WebPEncodeLosslessRGBA(input_rgba input_width input_height input_stride input_output)
 ```
 
 **Macro-generated implementation:** [picture_enc.c:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_enc.c&lang=en#line-297) · [macro body: picture_enc.c:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_enc.c&lang=en#line-291)
@@ -2615,16 +2615,16 @@ MoreSystemsWebpLossless:
     run:
         pixels :[]uchar [20 40 60 255 90 120 150 128]
         encoded :@uchar 0
-        size :size_t image\libwebp\WebPEncodeLosslessRGBA(@pixels[0] 2 1 8 @encoded)
+        size :size_t image.libwebp\WebPEncodeLosslessRGBA(@pixels[0] 2 1 8 @encoded)
         Standard\assert(size > 0 && encoded != 0)
         int:
             width := 0
             height := 0
-        restored :@uchar image\libwebp\WebPDecodeRGBA(encoded size @width @height)
+        restored :@uchar image.libwebp\WebPDecodeRGBA(encoded size @width @height)
         Standard\assert(restored != 0 && width = 2 && height = 1)
         Standard\assert(Standard\memcmp(restored @pixels[0] 8) = 0)
-        image\libwebp\WebPFree(restored)
-        image\libwebp\WebPFree(encoded)
+        image.libwebp\WebPFree(restored)
+        image.libwebp\WebPFree(encoded)
         Standard\puts("WebP lossless: 2 RGBA pixels preserved")
         return: 0
 ```
@@ -2661,7 +2661,7 @@ WEBP_EXTERN size_t WebPEncodeRGB ( const uint8_t * rgb , int width , int height 
 **Call shape [`WebPEncodeRGB`](../image.lm2#L66293):**
 
 ```lm2
-image\libwebp\WebPEncodeRGB(input_rgb input_width input_height input_stride input_quality_factor input_output)
+image.libwebp\WebPEncodeRGB(input_rgb input_width input_height input_stride input_quality_factor input_output)
 ```
 
 <details>
@@ -2708,7 +2708,7 @@ WEBP_EXTERN size_t WebPEncodeRGBA ( const uint8_t * rgba , int width , int heigh
 **Call shape [`WebPEncodeRGBA`](../image.lm2#L66310):**
 
 ```lm2
-image\libwebp\WebPEncodeRGBA(input_rgba input_width input_height input_stride input_quality_factor input_output)
+image.libwebp\WebPEncodeRGBA(input_rgba input_width input_height input_stride input_quality_factor input_output)
 ```
 
 **Macro-generated implementation:** [picture_enc.c:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_enc.c&lang=en#line-282) · [macro body: picture_enc.c:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_enc.c&lang=en#line-275)
@@ -2758,7 +2758,7 @@ Example license — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 **Call shape [`WebPFree`](../image.lm2#L67993):**
 
 ```lm2
-image\libwebp\WebPFree(input_ptr)
+image.libwebp\WebPFree(input_ptr)
 ```
 
 <a id="worked-capi_3cb9e938104f69fa"></a>
@@ -2768,7 +2768,7 @@ Finish using the resource once, even when control reaches this code repeatedly.
 
 ```lm2
 if: releasePending
-    image\libwebp\WebPFree(ptr)
+    image.libwebp\WebPFree(ptr)
     releasePending := 0
 ```
 
@@ -2801,7 +2801,7 @@ WEBP_EXTERN void WebPFreeDecBuffer ( WebPDecBuffer * buffer )
 **Call shape [`WebPFreeDecBuffer`](../image.lm2#L68141):**
 
 ```lm2
-image\libwebp\WebPFreeDecBuffer(input_buffer)
+image.libwebp\WebPFreeDecBuffer(input_buffer)
 ```
 
 <details>
@@ -2860,7 +2860,7 @@ Specify the WebP images and output filenames as command arguments. Example licen
 **LMX example:**
 
 ```lm2
-image\libwebp\WebPGetDecoderVersion()
+image.libwebp\WebPGetDecoderVersion()
 ```
 
 Expected result — `67072`.
@@ -2868,7 +2868,7 @@ Expected result — `67072`.
 **Call shape [`WebPGetDecoderVersion`](../image.lm2#L67954):**
 
 ```lm2
-image\libwebp\WebPGetDecoderVersion()
+image.libwebp\WebPGetDecoderVersion()
 ```
 
 **C implementation:** [vp8_dec.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fvp8_dec.c&lang=en#line-36)
@@ -2898,7 +2898,7 @@ WEBP_EXTERN int WebPGetDemuxVersion ( void )
 **Call shape [`WebPGetDemuxVersion`](../image.lm2#L67960):**
 
 ```lm2
-image\libwebp\WebPGetDemuxVersion()
+image.libwebp\WebPGetDemuxVersion()
 ```
 
 <a id="worked-capi_63dd141c89e87558"></a>
@@ -2908,7 +2908,7 @@ Compare the version number with a previously recorded `expectedVersion`.
 
 ```lm2
 int:
-    versionCode := image\libwebp\WebPGetDemuxVersion()
+    versionCode := image.libwebp\WebPGetDemuxVersion()
     sameVersion := versionCode = expectedVersion
 ```
 
@@ -2949,7 +2949,7 @@ WEBP_EXTERN int WebPGetEncoderVersion ( void )
 **Call shape [`WebPGetEncoderVersion`](../image.lm2#L67967):**
 
 ```lm2
-image\libwebp\WebPGetEncoderVersion()
+image.libwebp\WebPGetEncoderVersion()
 ```
 
 <a id="worked-capi_c90284965b3412c7"></a>
@@ -2959,7 +2959,7 @@ Compare the version number with a previously recorded `expectedVersion`.
 
 ```lm2
 int:
-    versionCode := image\libwebp\WebPGetEncoderVersion()
+    versionCode := image.libwebp\WebPGetEncoderVersion()
     sameVersion := versionCode = expectedVersion
 ```
 
@@ -3016,7 +3016,7 @@ Specify the WebP images and output filenames as command arguments. Example licen
 **Call shape [`WebPGetFeatures`](../image.lm2#L66423):**
 
 ```lm2
-image\libwebp\WebPGetFeatures(input_data input_data_size input_features)
+image.libwebp\WebPGetFeatures(input_data input_data_size input_features)
 ```
 
 <details>
@@ -3060,7 +3060,7 @@ WEBP_EXTERN VP8StatusCode WebPGetFeaturesInternal ( const uint8_t * , size_t , W
 **Call shape [`WebPGetFeaturesInternal`](../image.lm2#L66441):**
 
 ```lm2
-image\libwebp\WebPGetFeaturesInternal(input_arg1 input_arg2 input_arg3 input_arg4)
+image.libwebp\WebPGetFeaturesInternal(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [webp_dec.c:810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-810)
@@ -3095,7 +3095,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPGetInfo ( const uint8_t * data , size_t data_
 **Call shape [`WebPGetInfo`](../image.lm2#L66510):**
 
 ```lm2
-image\libwebp\WebPGetInfo(input_data input_data_size input_width input_height)
+image.libwebp\WebPGetInfo(input_data input_data_size input_width input_height)
 ```
 
 <details>
@@ -3157,7 +3157,7 @@ Specify the WebP images and output filenames as command arguments. Example licen
 **Call shape [`WebPGetMuxVersion`](../image.lm2#L67973):**
 
 ```lm2
-image\libwebp\WebPGetMuxVersion()
+image.libwebp\WebPGetMuxVersion()
 ```
 
 <details>
@@ -3199,7 +3199,7 @@ WEBP_EXTERN VP8StatusCode WebPIAppend ( WebPIDecoder * idec , const uint8_t * da
 **Call shape [`WebPIAppend`](../image.lm2#L67024):**
 
 ```lm2
-image\libwebp\WebPIAppend(input_idec input_data input_data_size)
+image.libwebp\WebPIAppend(input_idec input_data input_data_size)
 ```
 
 **C implementation:** [idec_dec.c:804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=en#line-804)
@@ -3235,7 +3235,7 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPIDecGetRGB ( const WebPIDecoder * idec 
 **Call shape [`WebPIDecGetRGB`](../image.lm2#L67643):**
 
 ```lm2
-image\libwebp\WebPIDecGetRGB(input_idec input_last_y input_width input_height input_stride)
+image.libwebp\WebPIDecGetRGB(input_idec input_last_y input_width input_height input_stride)
 ```
 
 **C implementation:** [idec_dec.c:877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=en#line-877)
@@ -3274,7 +3274,7 @@ WEBP_NODISCARD static WEBP_INLINE uint8_t * WebPIDecGetYUV ( const WebPIDecoder 
 **Call shape [`WebPIDecGetYUV`](../image.lm2#L67707):**
 
 ```lm2
-image\libwebp\WebPIDecGetYUV(input_idec input_last_y input_u input_v input_width input_height input_stride input_uv_stride)
+image.libwebp\WebPIDecGetYUV(input_idec input_last_y input_u input_v input_width input_height input_stride input_uv_stride)
 ```
 
 **Implementation in header:** [decode.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-365) · [LMX adapter: image.lm2:67690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67690)
@@ -3315,7 +3315,7 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPIDecGetYUVA ( const WebPIDecoder * idec
 **Call shape [`WebPIDecGetYUVA`](../image.lm2#L67685):**
 
 ```lm2
-image\libwebp\WebPIDecGetYUVA(input_idec input_last_y input_u input_v input_a input_width input_height input_stride input_uv_stride input_a_stride)
+image.libwebp\WebPIDecGetYUVA(input_idec input_last_y input_u input_v input_a input_width input_height input_stride input_uv_stride input_a_stride)
 ```
 
 **C implementation:** [idec_dec.c:893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=en#line-893)
@@ -3349,7 +3349,7 @@ WEBP_NODISCARD WEBP_EXTERN WebPIDecoder * WebPIDecode ( const uint8_t * data , s
 **Call shape [`WebPIDecode`](../image.lm2#L66475):**
 
 ```lm2
-image\libwebp\WebPIDecode(input_data input_data_size input_config)
+image.libwebp\WebPIDecode(input_data input_data_size input_config)
 ```
 
 <details>
@@ -3392,7 +3392,7 @@ WEBP_NODISCARD WEBP_EXTERN const WebPDecBuffer * WebPIDecodedArea ( const WebPID
 **Call shape [`WebPIDecodedArea`](../image.lm2#L67661):**
 
 ```lm2
-image\libwebp\WebPIDecodedArea(input_idec input_left input_top input_width input_height)
+image.libwebp\WebPIDecodedArea(input_idec input_left input_top input_width input_height)
 ```
 
 **C implementation:** [idec_dec.c:861](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=en#line-861)
@@ -3422,7 +3422,7 @@ WEBP_EXTERN void WebPIDelete ( WebPIDecoder * idec )
 **Call shape [`WebPIDelete`](../image.lm2#L68187):**
 
 ```lm2
-image\libwebp\WebPIDelete(input_idec)
+image.libwebp\WebPIDelete(input_idec)
 ```
 
 **C implementation:** [idec_dec.c:693](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=en#line-693)
@@ -3454,7 +3454,7 @@ WEBP_NODISCARD WEBP_EXTERN WebPIDecoder * WebPINewDecoder ( WebPDecBuffer * outp
 **Call shape [`WebPINewDecoder`](../image.lm2#L68154):**
 
 ```lm2
-image\libwebp\WebPINewDecoder(input_output_buffer)
+image.libwebp\WebPINewDecoder(input_output_buffer)
 ```
 
 <details>
@@ -3503,7 +3503,7 @@ WEBP_NODISCARD WEBP_EXTERN WebPIDecoder * WebPINewRGB ( WEBP_CSP_MODE csp , uint
 **Call shape [`WebPINewRGB`](../image.lm2#L66239):**
 
 ```lm2
-image\libwebp\WebPINewRGB(input_csp input_output_buffer input_output_buffer_size input_output_stride)
+image.libwebp\WebPINewRGB(input_csp input_output_buffer input_output_buffer_size input_output_stride)
 ```
 
 <details>
@@ -3553,7 +3553,7 @@ WEBP_NODISCARD WEBP_EXTERN WebPIDecoder * WebPINewYUV ( uint8_t * luma , size_t 
 **Call shape [`WebPINewYUV`](../image.lm2#L67937):**
 
 ```lm2
-image\libwebp\WebPINewYUV(input_luma input_luma_size input_luma_stride input_u input_u_size input_u_stride input_v input_v_size input_v_stride)
+image.libwebp\WebPINewYUV(input_luma input_luma_size input_luma_stride input_u input_u_size input_u_stride input_v input_v_size input_v_stride)
 ```
 
 **C implementation:** [idec_dec.c:782](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=en#line-782)
@@ -3596,7 +3596,7 @@ WEBP_NODISCARD WEBP_EXTERN WebPIDecoder * WebPINewYUVA ( uint8_t * luma , size_t
 **Call shape [`WebPINewYUVA`](../image.lm2#L67910):**
 
 ```lm2
-image\libwebp\WebPINewYUVA(input_luma input_luma_size input_luma_stride input_u input_u_size input_u_stride input_v input_v_size input_v_stride input_a input_a_size input_a_stride)
+image.libwebp\WebPINewYUVA(input_luma input_luma_size input_luma_stride input_u input_u_size input_u_stride input_v input_v_size input_v_stride input_a input_a_size input_a_stride)
 ```
 
 <details>
@@ -3641,7 +3641,7 @@ WEBP_EXTERN VP8StatusCode WebPIUpdate ( WebPIDecoder * idec , const uint8_t * da
 **Call shape [`WebPIUpdate`](../image.lm2#L67034):**
 
 ```lm2
-image\libwebp\WebPIUpdate(input_idec input_data input_data_size)
+image.libwebp\WebPIUpdate(input_idec input_data input_data_size)
 ```
 
 **C implementation:** [idec_dec.c:825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=en#line-825)
@@ -3673,7 +3673,7 @@ WEBP_NODISCARD static WEBP_INLINE int WebPInitDecBuffer ( WebPDecBuffer * buffer
 **Call shape [`WebPInitDecBuffer`](../image.lm2#L68131):**
 
 ```lm2
-image\libwebp\WebPInitDecBuffer(input_buffer)
+image.libwebp\WebPInitDecBuffer(input_buffer)
 ```
 
 **Implementation in header:** [decode.h:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-224) · [LMX adapter: image.lm2:68124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-68124)
@@ -3706,7 +3706,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPInitDecBufferInternal ( WebPDecBuffer * , int
 **Call shape [`WebPInitDecBufferInternal`](../image.lm2#L66995):**
 
 ```lm2
-image\libwebp\WebPInitDecBufferInternal(input_arg1 input_arg2)
+image.libwebp\WebPInitDecBufferInternal(input_arg1 input_arg2)
 ```
 
 <details>
@@ -3746,7 +3746,7 @@ WEBP_NODISCARD static WEBP_INLINE int WebPInitDecoderConfig ( WebPDecoderConfig 
 **Call shape [`WebPInitDecoderConfig`](../image.lm2#L68166):**
 
 ```lm2
-image\libwebp\WebPInitDecoderConfig(input_config)
+image.libwebp\WebPInitDecoderConfig(input_config)
 ```
 
 **Implementation in header:** [decode.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-481) · [LMX adapter: image.lm2:68159](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-68159)
@@ -3779,7 +3779,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPInitDecoderConfigInternal ( WebPDecoderConfig
 **Call shape [`WebPInitDecoderConfigInternal`](../image.lm2#L67008):**
 
 ```lm2
-image\libwebp\WebPInitDecoderConfigInternal(input_arg1 input_arg2)
+image.libwebp\WebPInitDecoderConfigInternal(input_arg1 input_arg2)
 ```
 
 <details>
@@ -3817,7 +3817,7 @@ static WEBP_INLINE int WebPIsAlphaMode ( WEBP_CSP_MODE mode )
 **Call shape [`WebPIsAlphaMode`](../image.lm2#L66197):**
 
 ```lm2
-image\libwebp\WebPIsAlphaMode(input_mode)
+image.libwebp\WebPIsAlphaMode(input_mode)
 ```
 
 **Implementation in header:** [decode.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-171) · [LMX adapter: image.lm2:66192](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66192)
@@ -3849,7 +3849,7 @@ static WEBP_INLINE int WebPIsPremultipliedMode ( WEBP_CSP_MODE mode )
 **Call shape [`WebPIsPremultipliedMode`](../image.lm2#L66203):**
 
 ```lm2
-image\libwebp\WebPIsPremultipliedMode(input_mode)
+image.libwebp\WebPIsPremultipliedMode(input_mode)
 ```
 
 **Implementation in header:** [decode.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-166) · [LMX adapter: image.lm2:66192](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66192)
@@ -3879,7 +3879,7 @@ static WEBP_INLINE int WebPIsRGBMode ( WEBP_CSP_MODE mode )
 **Call shape [`WebPIsRGBMode`](../image.lm2#L66208):**
 
 ```lm2
-image\libwebp\WebPIsRGBMode(input_mode)
+image.libwebp\WebPIsRGBMode(input_mode)
 ```
 
 **Implementation in header:** [decode.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-177) · [LMX adapter: image.lm2:66192](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66192)
@@ -3931,7 +3931,7 @@ Example license — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 **Call shape [`WebPMalloc`](../image.lm2#L68394):**
 
 ```lm2
-image\libwebp\WebPMalloc(input_size)
+image.libwebp\WebPMalloc(input_size)
 ```
 
 <details>
@@ -3972,7 +3972,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPMemoryWrite ( const uint8_t * data , size_t d
 **Call shape [`WebPMemoryWrite`](../image.lm2#L66491):**
 
 ```lm2
-image\libwebp\WebPMemoryWrite(input_data input_data_size input_picture)
+image.libwebp\WebPMemoryWrite(input_data input_data_size input_picture)
 ```
 
 **C implementation:** [picture_enc.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_enc.c&lang=en#line-197)
@@ -4002,7 +4002,7 @@ WEBP_EXTERN void WebPMemoryWriterClear ( WebPMemoryWriter * writer )
 **Call shape [`WebPMemoryWriterClear`](../image.lm2#L68225):**
 
 ```lm2
-image\libwebp\WebPMemoryWriterClear(input_writer)
+image.libwebp\WebPMemoryWriterClear(input_writer)
 ```
 
 **C implementation:** [picture_enc.c:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_enc.c&lang=en#line-229)
@@ -4032,7 +4032,7 @@ WEBP_EXTERN void WebPMemoryWriterInit ( WebPMemoryWriter * writer )
 **Call shape [`WebPMemoryWriterInit`](../image.lm2#L68232):**
 
 ```lm2
-image\libwebp\WebPMemoryWriterInit(input_writer)
+image.libwebp\WebPMemoryWriterInit(input_writer)
 ```
 
 <details>
@@ -4096,7 +4096,7 @@ Specify the WebP images and output filenames as command arguments. Example licen
 **Call shape [`WebPMuxAssemble`](../image.lm2#L67107):**
 
 ```lm2
-image\libwebp\WebPMuxAssemble(input_mux input_assembled_data)
+image.libwebp\WebPMuxAssemble(input_mux input_assembled_data)
 ```
 
 <details>
@@ -4159,7 +4159,7 @@ Specify the WebP images and output filenames as command arguments. Example licen
 **Call shape [`WebPMuxCreate`](../image.lm2#L67472):**
 
 ```lm2
-image\libwebp\WebPMuxCreate(input_bitstream input_copy_data)
+image.libwebp\WebPMuxCreate(input_bitstream input_copy_data)
 ```
 
 **Implementation in header:** [mux.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=en#line-140) · [LMX adapter: image.lm2:67459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67459)
@@ -4193,7 +4193,7 @@ WEBP_NODISCARD WEBP_EXTERN WebPMux * WebPMuxCreateInternal ( const WebPData * , 
 **Call shape [`WebPMuxCreateInternal`](../image.lm2#L67487):**
 
 ```lm2
-image\libwebp\WebPMuxCreateInternal(input_arg1 input_arg2 input_arg3)
+image.libwebp\WebPMuxCreateInternal(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [muxread.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxread.c&lang=en#line-187)
@@ -4243,7 +4243,7 @@ Specify the WebP images and output filenames as command arguments. Example licen
 **Call shape [`WebPMuxDelete`](../image.lm2#L68242):**
 
 ```lm2
-image\libwebp\WebPMuxDelete(input_mux)
+image.libwebp\WebPMuxDelete(input_mux)
 ```
 
 **C implementation:** [muxedit.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=en#line-65)
@@ -4299,7 +4299,7 @@ Specify the WebP images and output filenames as command arguments. Example licen
 **Call shape [`WebPMuxDeleteChunk`](../image.lm2#L67052):**
 
 ```lm2
-image\libwebp\WebPMuxDeleteChunk(input_mux input_fourcc)
+image.libwebp\WebPMuxDeleteChunk(input_mux input_fourcc)
 ```
 
 <details>
@@ -4343,7 +4343,7 @@ WEBP_MUX_OK - on success.
 **Call shape [`WebPMuxDeleteFrame`](../image.lm2#L67181):**
 
 ```lm2
-image\libwebp\WebPMuxDeleteFrame(input_mux input_nth)
+image.libwebp\WebPMuxDeleteFrame(input_mux input_nth)
 ```
 
 **C implementation:** [muxedit.c:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=en#line-391)
@@ -4398,7 +4398,7 @@ Specify the WebP images and output filenames as command arguments. Example licen
 **Call shape [`WebPMuxGetAnimationParams`](../image.lm2#L67762):**
 
 ```lm2
-image\libwebp\WebPMuxGetAnimationParams(input_mux input_params)
+image.libwebp\WebPMuxGetAnimationParams(input_mux input_params)
 ```
 
 **C implementation:** [muxread.c:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxread.c&lang=en#line-515)
@@ -4454,7 +4454,7 @@ Specify the WebP images and output filenames as command arguments. Example licen
 **Call shape [`WebPMuxGetCanvasSize`](../image.lm2#L67780):**
 
 ```lm2
-image\libwebp\WebPMuxGetCanvasSize(input_mux input_width input_height)
+image.libwebp\WebPMuxGetCanvasSize(input_mux input_width input_height)
 ```
 
 <details>
@@ -4520,7 +4520,7 @@ Specify the WebP images and output filenames as command arguments. Example licen
 **Call shape [`WebPMuxGetChunk`](../image.lm2#L67746):**
 
 ```lm2
-image\libwebp\WebPMuxGetChunk(input_mux input_fourcc input_chunk_data)
+image.libwebp\WebPMuxGetChunk(input_mux input_fourcc input_chunk_data)
 ```
 
 **C implementation:** [muxread.c:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxread.c&lang=en#line-437)
@@ -4575,7 +4575,7 @@ Specify the WebP images and output filenames as command arguments. Example licen
 **Call shape [`WebPMuxGetFeatures`](../image.lm2#L67799):**
 
 ```lm2
-image\libwebp\WebPMuxGetFeatures(input_mux input_flags)
+image.libwebp\WebPMuxGetFeatures(input_mux input_flags)
 ```
 
 <details>
@@ -4642,7 +4642,7 @@ Specify the WebP images and output filenames as command arguments. Example licen
 **Call shape [`WebPMuxGetFrame`](../image.lm2#L67820):**
 
 ```lm2
-image\libwebp\WebPMuxGetFrame(input_mux input_nth input_frame)
+image.libwebp\WebPMuxGetFrame(input_mux input_nth input_frame)
 ```
 
 **C implementation:** [muxread.c:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxread.c&lang=en#line-494)
@@ -4693,7 +4693,7 @@ Specify the WebP images and output filenames as command arguments. Example licen
 **Call shape [`WebPMuxNew`](../image.lm2#L67983):**
 
 ```lm2
-image\libwebp\WebPMuxNew()
+image.libwebp\WebPMuxNew()
 ```
 
 **Implementation in header:** [mux.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=en#line-114) · [LMX adapter: image.lm2:67976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67976)
@@ -4748,7 +4748,7 @@ Specify the WebP images and output filenames as command arguments. Example licen
 **Call shape [`WebPMuxNumChunks`](../image.lm2#L67725):**
 
 ```lm2
-image\libwebp\WebPMuxNumChunks(input_mux input_id input_num_elements)
+image.libwebp\WebPMuxNumChunks(input_mux input_id input_num_elements)
 ```
 
 **C implementation:** [muxread.c:553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxread.c&lang=en#line-553)
@@ -4805,7 +4805,7 @@ Specify the WebP images and output filenames as command arguments. Example licen
 **Call shape [`WebPMuxPushFrame`](../image.lm2#L67165):**
 
 ```lm2
-image\libwebp\WebPMuxPushFrame(input_mux input_frame input_copy_data)
+image.libwebp\WebPMuxPushFrame(input_mux input_frame input_copy_data)
 ```
 
 <details>
@@ -4867,7 +4867,7 @@ Specify the WebP images and output filenames as command arguments. Example licen
 **Call shape [`WebPMuxSetAnimationParams`](../image.lm2#L67144):**
 
 ```lm2
-image\libwebp\WebPMuxSetAnimationParams(input_mux input_params)
+image.libwebp\WebPMuxSetAnimationParams(input_mux input_params)
 ```
 
 **C implementation:** [muxedit.c:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=en#line-336)
@@ -4903,7 +4903,7 @@ WEBP_MUX_OK - on success.
 **Call shape [`WebPMuxSetCanvasSize`](../image.lm2#L67089):**
 
 ```lm2
-image\libwebp\WebPMuxSetCanvasSize(input_mux input_width input_height)
+image.libwebp\WebPMuxSetCanvasSize(input_mux input_width input_height)
 ```
 
 <a id="worked-capi_71108fe4dc023c97"></a>
@@ -4913,11 +4913,11 @@ Collect the inputs of `WebPMuxSetCanvasSize` in one method description.
 
 ```lm2
 ReadWebPMuxSetCanvasSize:
-    mux :@image\libwebp\WebPMux
+    mux :@image.libwebp\WebPMux
     int: width height
-    return: image\libwebp\WebPMuxError
+    return: image.libwebp\WebPMuxError
     run:
-        return: image\libwebp\WebPMuxSetCanvasSize(mux width height)
+        return: image.libwebp\WebPMuxSetCanvasSize(mux width height)
 ```
 
 Calling `run` yields a `WebPMuxError` value that another method of the same input type can receive.
@@ -4994,7 +4994,7 @@ Specify the WebP images and output filenames as command arguments. Example licen
 **Call shape [`WebPMuxSetChunk`](../image.lm2#L67073):**
 
 ```lm2
-image\libwebp\WebPMuxSetChunk(input_mux input_fourcc input_chunk_data input_copy_data)
+image.libwebp\WebPMuxSetChunk(input_mux input_fourcc input_chunk_data input_copy_data)
 ```
 
 <details>
@@ -5075,7 +5075,7 @@ Specify the WebP images and output filenames as command arguments. Example licen
 **Call shape [`WebPMuxSetImage`](../image.lm2#L67128):**
 
 ```lm2
-image\libwebp\WebPMuxSetImage(input_mux input_bitstream input_copy_data)
+image.libwebp\WebPMuxSetImage(input_mux input_bitstream input_copy_data)
 ```
 
 <details>
@@ -5114,7 +5114,7 @@ WEBP_NODISCARD WEBP_EXTERN WebPMux * WebPNewInternal ( int )
 **Call shape [`WebPNewInternal`](../image.lm2#L66218):**
 
 ```lm2
-image\libwebp\WebPNewInternal(input_arg1)
+image.libwebp\WebPNewInternal(input_arg1)
 ```
 
 **C implementation:** [muxedit.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=en#line-37)
@@ -5147,7 +5147,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureARGBToYUVA ( WebPPicture * picture , W
 **Call shape [`WebPPictureARGBToYUVA`](../image.lm2#L67197):**
 
 ```lm2
-image\libwebp\WebPPictureARGBToYUVA(input_picture input_arg2)
+image.libwebp\WebPPictureARGBToYUVA(input_picture input_arg2)
 ```
 
 **C implementation:** [picture_csp_enc.c:657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_csp_enc.c&lang=en#line-657)
@@ -5181,7 +5181,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureARGBToYUVADithered ( WebPPicture * pic
 **Call shape [`WebPPictureARGBToYUVADithered`](../image.lm2#L67213):**
 
 ```lm2
-image\libwebp\WebPPictureARGBToYUVADithered(input_picture input_colorspace input_dithering)
+image.libwebp\WebPPictureARGBToYUVADithered(input_picture input_colorspace input_dithering)
 ```
 
 **C implementation:** [picture_csp_enc.c:652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_csp_enc.c&lang=en#line-652)
@@ -5213,7 +5213,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureAlloc ( WebPPicture * picture )
 **Call shape [`WebPPictureAlloc`](../image.lm2#L68265):**
 
 ```lm2
-image\libwebp\WebPPictureAlloc(input_picture)
+image.libwebp\WebPPictureAlloc(input_picture)
 ```
 
 <details>
@@ -5256,7 +5256,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureCopy ( const WebPPicture * src , WebPP
 **Call shape [`WebPPictureCopy`](../image.lm2#L67856):**
 
 ```lm2
-image\libwebp\WebPPictureCopy(input_src input_dst)
+image.libwebp\WebPPictureCopy(input_src input_dst)
 ```
 
 **C implementation — source variants:** [picture_rescale_enc.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_rescale_enc.c&lang=en#line-63) · [picture_rescale_enc.c:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_rescale_enc.c&lang=en#line-284)
@@ -5292,7 +5292,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureCrop ( WebPPicture * picture , int lef
 **Call shape [`WebPPictureCrop`](../image.lm2#L67346):**
 
 ```lm2
-image\libwebp\WebPPictureCrop(input_picture input_left input_top input_width input_height)
+image.libwebp\WebPPictureCrop(input_picture input_left input_top input_width input_height)
 ```
 
 <details>
@@ -5335,7 +5335,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureDistortion ( const WebPPicture * src ,
 **Call shape [`WebPPictureDistortion`](../image.lm2#L67875):**
 
 ```lm2
-image\libwebp\WebPPictureDistortion(input_src input_ref input_metric_type input_result)
+image.libwebp\WebPPictureDistortion(input_src input_ref input_metric_type input_result)
 ```
 
 <details>
@@ -5374,7 +5374,7 @@ WEBP_EXTERN void WebPPictureFree ( WebPPicture * picture )
 **Call shape [`WebPPictureFree`](../image.lm2#L68306):**
 
 ```lm2
-image\libwebp\WebPPictureFree(input_picture)
+image.libwebp\WebPPictureFree(input_picture)
 ```
 
 **C implementation:** [picture_enc.c:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_enc.c&lang=en#line-180)
@@ -5406,7 +5406,7 @@ WEBP_EXTERN int WebPPictureHasTransparency ( const WebPPicture * picture )
 **Call shape [`WebPPictureHasTransparency`](../image.lm2#L68376):**
 
 ```lm2
-image\libwebp\WebPPictureHasTransparency(input_picture)
+image.libwebp\WebPPictureHasTransparency(input_picture)
 ```
 
 <details>
@@ -5447,7 +5447,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureImportBGR ( WebPPicture * picture , co
 **Call shape [`WebPPictureImportBGR`](../image.lm2#L67228):**
 
 ```lm2
-image\libwebp\WebPPictureImportBGR(input_picture input_bgr input_bgr_stride)
+image.libwebp\WebPPictureImportBGR(input_picture input_bgr input_bgr_stride)
 ```
 
 <details>
@@ -5486,7 +5486,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureImportBGRA ( WebPPicture * picture , c
 **Call shape [`WebPPictureImportBGRA`](../image.lm2#L67241):**
 
 ```lm2
-image\libwebp\WebPPictureImportBGRA(input_picture input_bgra input_bgra_stride)
+image.libwebp\WebPPictureImportBGRA(input_picture input_bgra input_bgra_stride)
 ```
 
 **C implementation:** [picture_csp_enc.c:811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_csp_enc.c&lang=en#line-811)
@@ -5518,7 +5518,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureImportBGRX ( WebPPicture * picture , c
 **Call shape [`WebPPictureImportBGRX`](../image.lm2#L67254):**
 
 ```lm2
-image\libwebp\WebPPictureImportBGRX(input_picture input_bgrx input_bgrx_stride)
+image.libwebp\WebPPictureImportBGRX(input_picture input_bgrx input_bgrx_stride)
 ```
 
 **C implementation:** [picture_csp_enc.c:819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_csp_enc.c&lang=en#line-819)
@@ -5552,7 +5552,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureImportRGB ( WebPPicture * picture , co
 **Call shape [`WebPPictureImportRGB`](../image.lm2#L67269):**
 
 ```lm2
-image\libwebp\WebPPictureImportRGB(input_picture input_rgb input_rgb_stride)
+image.libwebp\WebPPictureImportRGB(input_picture input_rgb input_rgb_stride)
 ```
 
 **C implementation:** [picture_csp_enc.c:828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_csp_enc.c&lang=en#line-828)
@@ -5586,7 +5586,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureImportRGBA ( WebPPicture * picture , c
 **Call shape [`WebPPictureImportRGBA`](../image.lm2#L67283):**
 
 ```lm2
-image\libwebp\WebPPictureImportRGBA(input_picture input_rgba input_rgba_stride)
+image.libwebp\WebPPictureImportRGBA(input_picture input_rgba input_rgba_stride)
 ```
 
 **C implementation:** [picture_csp_enc.c:835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_csp_enc.c&lang=en#line-835)
@@ -5620,7 +5620,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureImportRGBX ( WebPPicture * picture , c
 **Call shape [`WebPPictureImportRGBX`](../image.lm2#L67298):**
 
 ```lm2
-image\libwebp\WebPPictureImportRGBX(input_picture input_rgbx input_rgbx_stride)
+image.libwebp\WebPPictureImportRGBX(input_picture input_rgbx input_rgbx_stride)
 ```
 
 **C implementation:** [picture_csp_enc.c:842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_csp_enc.c&lang=en#line-842)
@@ -5652,7 +5652,7 @@ WEBP_NODISCARD static WEBP_INLINE int WebPPictureInit ( WebPPicture * picture )
 **Call shape [`WebPPictureInit`](../image.lm2#L68255):**
 
 ```lm2
-image\libwebp\WebPPictureInit(input_picture)
+image.libwebp\WebPPictureInit(input_picture)
 ```
 
 **Implementation in header:** [encode.h:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fencode.h&lang=en#line-379) · [LMX adapter: image.lm2:68247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-68247)
@@ -5685,7 +5685,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureInitInternal ( WebPPicture * , int )
 **Call shape [`WebPPictureInitInternal`](../image.lm2#L67311):**
 
 ```lm2
-image\libwebp\WebPPictureInitInternal(input_arg1 input_arg2)
+image.libwebp\WebPPictureInitInternal(input_arg1 input_arg2)
 ```
 
 **C implementation:** [picture_enc.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_enc.c&lang=en#line-37)
@@ -5717,7 +5717,7 @@ WEBP_EXTERN int WebPPictureIsView ( const WebPPicture * picture )
 **Call shape [`WebPPictureIsView`](../image.lm2#L68382):**
 
 ```lm2
-image\libwebp\WebPPictureIsView(input_picture)
+image.libwebp\WebPPictureIsView(input_picture)
 ```
 
 **C implementation:** [picture_rescale_enc.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_rescale_enc.c&lang=en#line-90)
@@ -5751,7 +5751,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureRescale ( WebPPicture * picture , int 
 **Call shape [`WebPPictureRescale`](../image.lm2#L67327):**
 
 ```lm2
-image\libwebp\WebPPictureRescale(input_picture input_width input_height)
+image.libwebp\WebPPictureRescale(input_picture input_width input_height)
 ```
 
 **C implementation — source variants:** [picture_rescale_enc.c:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_rescale_enc.c&lang=en#line-209) · [picture_rescale_enc.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_rescale_enc.c&lang=en#line-300)
@@ -5783,7 +5783,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureSharpARGBToYUVA ( WebPPicture * pictur
 **Call shape [`WebPPictureSharpARGBToYUVA`](../image.lm2#L68273):**
 
 ```lm2
-image\libwebp\WebPPictureSharpARGBToYUVA(input_picture)
+image.libwebp\WebPPictureSharpARGBToYUVA(input_picture)
 ```
 
 **C implementation:** [picture_csp_enc.c:661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_csp_enc.c&lang=en#line-661)
@@ -5815,7 +5815,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureSmartARGBToYUVA ( WebPPicture * pictur
 **Call shape [`WebPPictureSmartARGBToYUVA`](../image.lm2#L68279):**
 
 ```lm2
-image\libwebp\WebPPictureSmartARGBToYUVA(input_picture)
+image.libwebp\WebPPictureSmartARGBToYUVA(input_picture)
 ```
 
 <details>
@@ -5859,7 +5859,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureView ( const WebPPicture * src , int l
 **Call shape [`WebPPictureView`](../image.lm2#L67841):**
 
 ```lm2
-image\libwebp\WebPPictureView(input_src input_left input_top input_width input_height input_dst)
+image.libwebp\WebPPictureView(input_src input_left input_top input_width input_height input_dst)
 ```
 
 <details>
@@ -5902,7 +5902,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureYUVAToARGB ( WebPPicture * picture )
 **Call shape [`WebPPictureYUVAToARGB`](../image.lm2#L68288):**
 
 ```lm2
-image\libwebp\WebPPictureYUVAToARGB(input_picture)
+image.libwebp\WebPPictureYUVAToARGB(input_picture)
 ```
 
 <details>
@@ -5951,7 +5951,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPlaneDistortion ( const uint8_t * src , size_
 **Call shape [`WebPPlaneDistortion`](../image.lm2#L66404):**
 
 ```lm2
-image\libwebp\WebPPlaneDistortion(input_src input_src_stride input_ref input_ref_stride input_width input_height input_x_step input_type input_distortion input_result)
+image.libwebp\WebPPlaneDistortion(input_src input_src_stride input_ref input_ref_stride input_width input_height input_x_step input_type input_distortion input_result)
 ```
 
 **C implementation — source variants:** [picture_psnr_enc.c:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_psnr_enc.c&lang=en#line-133) · [picture_psnr_enc.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_psnr_enc.c&lang=en#line-230)
@@ -5983,7 +5983,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPValidateConfig ( const WebPConfig * config )
 **Call shape [`WebPValidateConfig`](../image.lm2#L68341):**
 
 ```lm2
-image\libwebp\WebPValidateConfig(input_config)
+image.libwebp\WebPValidateConfig(input_config)
 ```
 
 <a id="worked-capi_c415a924a107d3a6"></a>
@@ -5993,10 +5993,10 @@ Collect the inputs of `WebPValidateConfig` in one method description.
 
 ```lm2
 ReadWebPValidateConfig:
-    const: config :@image\libwebp\WebPConfig
-    return: image\libwebp\WEBP_NODISCARD_int
+    const: config :@image.libwebp\WebPConfig
+    return: image.libwebp\WEBP_NODISCARD_int
     run:
-        return: image\libwebp\WebPValidateConfig(config)
+        return: image.libwebp\WebPValidateConfig(config)
 ```
 
 Calling `run` yields a `WEBP_NODISCARD_int` value that another method of the same input type can receive.
@@ -6030,7 +6030,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPValidateDecoderConfig ( const WebPDecoderConf
 **Call shape [`WebPValidateDecoderConfig`](../image.lm2#L68364):**
 
 ```lm2
-image\libwebp\WebPValidateDecoderConfig(input_config)
+image.libwebp\WebPValidateDecoderConfig(input_config)
 ```
 
 **C implementation:** [webp_dec.c:759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-759)

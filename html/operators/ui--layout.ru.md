@@ -33,12 +33,12 @@
 | `vec`, `pos`, `size` | Входной вектор для преобразования локальных/экранных координат либо новая позиция/размер именованного окна. |
 | `arg1` (`b`), `arg2` (`r`) | Nk_push_scissor добавляет прямоугольник отсечения r в буфер команд b. |
 
-- [`ui\mu_begin_panel_ex`](../../docs/core_catalog/bindings/ui.lm2#L131)
+- [`ui.mu_begin_panel_ex`](../../docs/core_catalog/bindings/ui.lm2#L131)
 
   **Форма вызова [`mu_begin_panel_ex`](../../docs/core_catalog/bindings/ui.lm2#L131):**
 
   ```lm2
-  ui\microui\mu_begin_panel_ex(input_ctx input_name input_opt)
+  ui.microui\mu_begin_panel_ex(input_ctx input_name input_opt)
   ```
 
   **Реализация C:** [microui.c:1191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-1191)
@@ -51,12 +51,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\mu_end_panel`](../../docs/core_catalog/bindings/ui.lm2#L651)
+- [`ui.mu_end_panel`](../../docs/core_catalog/bindings/ui.lm2#L651)
 
   **Форма вызова [`mu_end_panel`](../../docs/core_catalog/bindings/ui.lm2#L651):**
 
   ```lm2
-  ui\microui\mu_end_panel(input_ctx)
+  ui.microui\mu_end_panel(input_ctx)
   ```
 
   **Реализация C:** [microui.c:1205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-1205)
@@ -69,12 +69,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\mu_layout_begin_column`](../../docs/core_catalog/bindings/ui.lm2#L676)
+- [`ui.mu_layout_begin_column`](../../docs/core_catalog/bindings/ui.lm2#L676)
 
   **Форма вызова [`mu_layout_begin_column`](../../docs/core_catalog/bindings/ui.lm2#L676):**
 
   ```lm2
-  ui\microui\mu_layout_begin_column(input_ctx)
+  ui.microui\mu_layout_begin_column(input_ctx)
   ```
 
   **Реализация C:** [microui.c:530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-530)
@@ -87,12 +87,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\mu_layout_end_column`](../../docs/core_catalog/bindings/ui.lm2#L681)
+- [`ui.mu_layout_end_column`](../../docs/core_catalog/bindings/ui.lm2#L681)
 
   **Форма вызова [`mu_layout_end_column`](../../docs/core_catalog/bindings/ui.lm2#L681):**
 
   ```lm2
-  ui\microui\mu_layout_end_column(input_ctx)
+  ui.microui\mu_layout_end_column(input_ctx)
   ```
 
   **Реализация C:** [microui.c:535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-535)
@@ -105,12 +105,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\mu_layout_height`](../../docs/core_catalog/bindings/ui.lm2#L229)
+- [`ui.mu_layout_height`](../../docs/core_catalog/bindings/ui.lm2#L229)
 
   **Форма вызова [`mu_layout_height`](../../docs/core_catalog/bindings/ui.lm2#L229):**
 
   ```lm2
-  ui\microui\mu_layout_height(input_ctx input_height)
+  ui.microui\mu_layout_height(input_ctx input_height)
   ```
 
   **Реализация C:** [microui.c:566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-566)
@@ -123,12 +123,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\mu_layout_next`](../../docs/core_catalog/bindings/ui.lm2#L624)
+- [`ui.mu_layout_next`](../../docs/core_catalog/bindings/ui.lm2#L624)
 
   **Форма вызова [`mu_layout_next`](../../docs/core_catalog/bindings/ui.lm2#L624):**
 
   ```lm2
-  ui\microui\mu_layout_next(input_ctx)
+  ui.microui\mu_layout_next(input_ctx)
   ```
 
   **Реализация C:** [microui.c:578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-578)
@@ -141,12 +141,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\mu_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L270)
+- [`ui.mu_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L270)
 
   **Форма вызова [`mu_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L270):**
 
   ```lm2
-  ui\microui\mu_layout_row(input_ctx input_items input_widths input_height)
+  ui.microui\mu_layout_row(input_ctx input_items input_widths input_height)
   ```
 
   **Реализация C:** [microui.c:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-548)
@@ -159,12 +159,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\mu_layout_set_next`](../../docs/core_catalog/bindings/ui.lm2#L454)
+- [`ui.mu_layout_set_next`](../../docs/core_catalog/bindings/ui.lm2#L454)
 
   **Форма вызова [`mu_layout_set_next`](../../docs/core_catalog/bindings/ui.lm2#L454):**
 
   ```lm2
-  ui\microui\mu_layout_set_next(input_ctx input_r input_relative)
+  ui.microui\mu_layout_set_next(input_ctx input_r input_relative)
   ```
 
   **Реализация C:** [microui.c:571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-571)
@@ -177,12 +177,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\mu_layout_width`](../../docs/core_catalog/bindings/ui.lm2#L255)
+- [`ui.mu_layout_width`](../../docs/core_catalog/bindings/ui.lm2#L255)
 
   **Форма вызова [`mu_layout_width`](../../docs/core_catalog/bindings/ui.lm2#L255):**
 
   ```lm2
-  ui\microui\mu_layout_width(input_ctx input_width)
+  ui.microui\mu_layout_width(input_ctx input_width)
   ```
 
   **Реализация C:** [microui.c:561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-561)
@@ -195,7 +195,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_layout_ratio_from_pixel`](../../docs/core_catalog/bindings/ui.lm2#L1678)
+- [`ui.nk_layout_ratio_from_pixel`](../../docs/core_catalog/bindings/ui.lm2#L1678)
 
   Служебные function для расчета соотношения окон по размеру пикселей
 
@@ -204,7 +204,7 @@
   **Форма вызова [`nk_layout_ratio_from_pixel`](../../docs/core_catalog/bindings/ui.lm2#L1678):**
 
   ```lm2
-  ui\nuklear\nk_layout_ratio_from_pixel(input_ctx input_pixel_width)
+  ui.nuklear\nk_layout_ratio_from_pixel(input_ctx input_pixel_width)
   ```
 
   <details>
@@ -226,14 +226,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_layout_reset_min_row_height`](../../docs/core_catalog/bindings/ui.lm2#L8037)
+- [`ui.nk_layout_reset_min_row_height`](../../docs/core_catalog/bindings/ui.lm2#L8037)
 
   Сбросьте используемую в данный момент минимальную высоту строки обратно на `font_height + text_padding + padding` ```c void nk_layout_reset_min_row_height(struct nk_context*); ```.
 
   **Форма вызова [`nk_layout_reset_min_row_height`](../../docs/core_catalog/bindings/ui.lm2#L8037):**
 
   ```lm2
-  ui\nuklear\nk_layout_reset_min_row_height(input_arg1)
+  ui.nuklear\nk_layout_reset_min_row_height(input_arg1)
   ```
 
   **Реализация в заголовке:** [nuklear.h:22274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22274) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
@@ -246,7 +246,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L4638)
+- [`ui.nk_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L4638)
 
   Указывает столбцы строк в array как соотношение сторон или размер окна.
 
@@ -273,7 +273,7 @@
   **Форма вызова [`nk_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L4638):**
 
   ```lm2
-  ui\nuklear\nk_layout_row(input_arg1 input_arg2 input_height input_cols input_ratio)
+  ui.nuklear\nk_layout_row(input_arg1 input_arg2 input_height input_cols input_ratio)
   ```
 
   <details>
@@ -295,7 +295,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_layout_row_begin`](../../docs/core_catalog/bindings/ui.lm2#L4618)
+- [`ui.nk_layout_row_begin`](../../docs/core_catalog/bindings/ui.lm2#L4618)
 
   Начинает новую динамическую или фиксированную строку с заданной высотой и столбцами.
 
@@ -322,7 +322,7 @@
   **Форма вызова [`nk_layout_row_begin`](../../docs/core_catalog/bindings/ui.lm2#L4618):**
 
   ```lm2
-  ui\nuklear\nk_layout_row_begin(input_ctx input_fmt input_row_height input_cols)
+  ui.nuklear\nk_layout_row_begin(input_ctx input_fmt input_row_height input_cols)
   ```
 
   <details>
@@ -344,7 +344,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_layout_row_dynamic`](../../docs/core_catalog/bindings/ui.lm2#L5216)
+- [`ui.nk_layout_row_dynamic`](../../docs/core_catalog/bindings/ui.lm2#L5216)
 
   Устанавливает текущий макет строки для равномерного распределения горизонтального пространства между количеством виджетов @cols. После вызова все последующие вызовы виджетов, превышающие @cols, будут выделять новую строку с тем же макетом.
 
@@ -371,7 +371,7 @@
   **Форма вызова [`nk_layout_row_dynamic`](../../docs/core_catalog/bindings/ui.lm2#L5216):**
 
   ```lm2
-  ui\nuklear\nk_layout_row_dynamic(input_ctx input_height input_cols)
+  ui.nuklear\nk_layout_row_dynamic(input_ctx input_height input_cols)
   ```
 
   <details>
@@ -393,7 +393,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_layout_row_end`](../../docs/core_catalog/bindings/ui.lm2#L8044)
+- [`ui.nk_layout_row_end`](../../docs/core_catalog/bindings/ui.lm2#L8044)
 
   Завершен ранее начатый ряд
 
@@ -420,7 +420,7 @@
   **Форма вызова [`nk_layout_row_end`](../../docs/core_catalog/bindings/ui.lm2#L8044):**
 
   ```lm2
-  ui\nuklear\nk_layout_row_end(input_arg1)
+  ui.nuklear\nk_layout_row_end(input_arg1)
   ```
 
   <details>
@@ -442,7 +442,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_layout_row_push`](../../docs/core_catalog/bindings/ui.lm2#L5128)
+- [`ui.nk_layout_row_push`](../../docs/core_catalog/bindings/ui.lm2#L5128)
 
   Указывает либо соотношение окон, либо ширину одного столбца.
 
@@ -469,7 +469,7 @@
   **Форма вызова [`nk_layout_row_push`](../../docs/core_catalog/bindings/ui.lm2#L5128):**
 
   ```lm2
-  ui\nuklear\nk_layout_row_push(input_arg1 input_value)
+  ui.nuklear\nk_layout_row_push(input_arg1 input_value)
   ```
 
   <details>
@@ -491,7 +491,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_layout_row_static`](../../docs/core_catalog/bindings/ui.lm2#L5233)
+- [`ui.nk_layout_row_static`](../../docs/core_catalog/bindings/ui.lm2#L5233)
 
   Устанавливает текущий макет строки для заполнения количества @cols виджетов в строке одинакового горизонтального размера @item_width. После вызова все последующие вызовы виджетов, превышающие @cols, будут выделять новую строку с тем же макетом.
 
@@ -518,7 +518,7 @@
   **Форма вызова [`nk_layout_row_static`](../../docs/core_catalog/bindings/ui.lm2#L5233):**
 
   ```lm2
-  ui\nuklear\nk_layout_row_static(input_ctx input_height input_item_width input_cols)
+  ui.nuklear\nk_layout_row_static(input_ctx input_height input_item_width input_cols)
   ```
 
   <details>
@@ -540,7 +540,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_layout_row_template_begin`](../../docs/core_catalog/bindings/ui.lm2#L5115)
+- [`ui.nk_layout_row_template_begin`](../../docs/core_catalog/bindings/ui.lm2#L5115)
 
   # # nk_layout_row_template_begin Начинает объявление шаблона строки ```c void nk_layout_row_template_begin(struct nk_context*, float row_height); ```
 
@@ -567,7 +567,7 @@
   **Форма вызова [`nk_layout_row_template_begin`](../../docs/core_catalog/bindings/ui.lm2#L5115):**
 
   ```lm2
-  ui\nuklear\nk_layout_row_template_begin(input_arg1 input_row_height)
+  ui.nuklear\nk_layout_row_template_begin(input_arg1 input_row_height)
   ```
 
   <details>
@@ -588,7 +588,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_layout_row_template_end`](../../docs/core_catalog/bindings/ui.lm2#L8052)
+- [`ui.nk_layout_row_template_end`](../../docs/core_catalog/bindings/ui.lm2#L8052)
 
   # # nk_layout_row_template_end Отмечает конец шаблона строки ```c void nk_layout_row_template_end(struct nk_context*); ```
 
@@ -615,7 +615,7 @@
   **Форма вызова [`nk_layout_row_template_end`](../../docs/core_catalog/bindings/ui.lm2#L8052):**
 
   ```lm2
-  ui\nuklear\nk_layout_row_template_end(input_arg1)
+  ui.nuklear\nk_layout_row_template_end(input_arg1)
   ```
 
   <details>
@@ -636,7 +636,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_layout_row_template_push_dynamic`](../../docs/core_catalog/bindings/ui.lm2#L8060)
+- [`ui.nk_layout_row_template_push_dynamic`](../../docs/core_catalog/bindings/ui.lm2#L8060)
 
   # # nk_layout_row_template_push_dynamic Добавляет динамический столбец, который динамически увеличивается и может обнулиться, если недостаточно места ```c void nk_layout_row_template_push_dynamic(struct nk_context*); ```
 
@@ -663,7 +663,7 @@
   **Форма вызова [`nk_layout_row_template_push_dynamic`](../../docs/core_catalog/bindings/ui.lm2#L8060):**
 
   ```lm2
-  ui\nuklear\nk_layout_row_template_push_dynamic(input_arg1)
+  ui.nuklear\nk_layout_row_template_push_dynamic(input_arg1)
   ```
 
   <details>
@@ -684,7 +684,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_layout_row_template_push_static`](../../docs/core_catalog/bindings/ui.lm2#L5153)
+- [`ui.nk_layout_row_template_push_static`](../../docs/core_catalog/bindings/ui.lm2#L5153)
 
   # # nk_layout_row_template_push_static Добавляет статический столбец, который не увеличивается и всегда будет иметь одинаковый размер ```c void nk_layout_row_template_push_static(struct nk_context*, float width); ```.
 
@@ -711,7 +711,7 @@
   **Форма вызова [`nk_layout_row_template_push_static`](../../docs/core_catalog/bindings/ui.lm2#L5153):**
 
   ```lm2
-  ui\nuklear\nk_layout_row_template_push_static(input_arg1 input_width)
+  ui.nuklear\nk_layout_row_template_push_static(input_arg1 input_width)
   ```
 
   <details>
@@ -732,7 +732,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_layout_row_template_push_variable`](../../docs/core_catalog/bindings/ui.lm2#L5102)
+- [`ui.nk_layout_row_template_push_variable`](../../docs/core_catalog/bindings/ui.lm2#L5102)
 
   # # nk_layout_row_template_push_variable Добавляет переменный столбец, который динамически увеличивается, но не сжимается ниже указанной ширины в пикселях ```c void nk_layout_row_template_push_variable(struct nk_context*, float min_width); ```
 
@@ -759,7 +759,7 @@
   **Форма вызова [`nk_layout_row_template_push_variable`](../../docs/core_catalog/bindings/ui.lm2#L5102):**
 
   ```lm2
-  ui\nuklear\nk_layout_row_template_push_variable(input_arg1 input_min_width)
+  ui.nuklear\nk_layout_row_template_push_variable(input_arg1 input_min_width)
   ```
 
   <details>
@@ -780,14 +780,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_layout_set_min_row_height`](../../docs/core_catalog/bindings/ui.lm2#L5089)
+- [`ui.nk_layout_set_min_row_height`](../../docs/core_catalog/bindings/ui.lm2#L5089)
 
   Устанавливает используемую в данный момент минимальную высоту строки.
 
   **Форма вызова [`nk_layout_set_min_row_height`](../../docs/core_catalog/bindings/ui.lm2#L5089):**
 
   ```lm2
-  ui\nuklear\nk_layout_set_min_row_height(input_arg1 input_height)
+  ui.nuklear\nk_layout_set_min_row_height(input_arg1 input_height)
   ```
 
   <details>
@@ -811,7 +811,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_layout_space_begin`](../../docs/core_catalog/bindings/ui.lm2#L4602)
+- [`ui.nk_layout_space_begin`](../../docs/core_catalog/bindings/ui.lm2#L4602)
 
   # # nk_layout_space_begin Начинает новое пространство макета, которое позволяет указать положение и размер каждого виджета. ```c void nk_layout_space_begin(struct nk_context*, enum nk_layout_format, float height, int widget_count); ```
 
@@ -838,7 +838,7 @@
   **Форма вызова [`nk_layout_space_begin`](../../docs/core_catalog/bindings/ui.lm2#L4602):**
 
   ```lm2
-  ui\nuklear\nk_layout_space_begin(input_arg1 input_arg2 input_height input_widget_count)
+  ui.nuklear\nk_layout_space_begin(input_arg1 input_arg2 input_height input_widget_count)
   ```
 
   <details>
@@ -859,7 +859,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_layout_space_bounds`](../../docs/core_catalog/bindings/ui.lm2#L7727)
+- [`ui.nk_layout_space_bounds`](../../docs/core_catalog/bindings/ui.lm2#L7727)
 
   # # nk_layout_space_bounds Служебная function для расчета общего пространства, выделенного для `nk_layout_space` ```c struct nk_rect nk_layout_space_bounds(struct nk_context*); ```
 
@@ -888,7 +888,7 @@
   **Форма вызова [`nk_layout_space_bounds`](../../docs/core_catalog/bindings/ui.lm2#L7727):**
 
   ```lm2
-  ui\nuklear\nk_layout_space_bounds(input_ctx)
+  ui.nuklear\nk_layout_space_bounds(input_ctx)
   ```
 
   <details>
@@ -909,7 +909,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_layout_space_end`](../../docs/core_catalog/bindings/ui.lm2#L8067)
+- [`ui.nk_layout_space_end`](../../docs/core_catalog/bindings/ui.lm2#L8067)
 
   # # nk_layout_space_end Отмечает конец пространства макета ```c void nk_layout_space_end(struct nk_context*); ```
 
@@ -936,7 +936,7 @@
   **Форма вызова [`nk_layout_space_end`](../../docs/core_catalog/bindings/ui.lm2#L8067):**
 
   ```lm2
-  ui\nuklear\nk_layout_space_end(input_arg1)
+  ui.nuklear\nk_layout_space_end(input_arg1)
   ```
 
   <details>
@@ -957,7 +957,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_layout_space_push`](../../docs/core_catalog/bindings/ui.lm2#L6486)
+- [`ui.nk_layout_space_push`](../../docs/core_catalog/bindings/ui.lm2#L6486)
 
   # # nk_layout_space_push Перемещает положение и размер следующего виджета в собственном пространстве координат либо в пикселях, либо в формате ```c void nk_layout_space_push(struct nk_context *ctx, struct nk_rect bounds); ```.
 
@@ -984,7 +984,7 @@
   **Форма вызова [`nk_layout_space_push`](../../docs/core_catalog/bindings/ui.lm2#L6486):**
 
   ```lm2
-  ui\nuklear\nk_layout_space_push(input_arg1 input_bounds)
+  ui.nuklear\nk_layout_space_push(input_arg1 input_bounds)
   ```
 
   <details>
@@ -1005,7 +1005,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_layout_space_to_local`](../../docs/core_catalog/bindings/ui.lm2#L1817)
+- [`ui.nk_layout_space_to_local`](../../docs/core_catalog/bindings/ui.lm2#L1817)
 
   # # nk_layout_space_to_local Преобразует вектор из пространства макета в пространство экрана ```c struct nk_vec2 nk_layout_space_to_local(struct nk_context*, struct nk_vec2); ```
 
@@ -1014,7 +1014,7 @@
   **Форма вызова [`nk_layout_space_to_local`](../../docs/core_catalog/bindings/ui.lm2#L1817):**
 
   ```lm2
-  ui\nuklear\nk_layout_space_to_local(input_ctx input_vec)
+  ui.nuklear\nk_layout_space_to_local(input_ctx input_vec)
   ```
 
   <details>
@@ -1035,7 +1035,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_layout_space_to_screen`](../../docs/core_catalog/bindings/ui.lm2#L1827)
+- [`ui.nk_layout_space_to_screen`](../../docs/core_catalog/bindings/ui.lm2#L1827)
 
   # # nk_layout_space_to_screen Преобразует вектор из координатного пространства nk_layout_space в экранное пространство ```c struct nk_vec2 nk_layout_space_to_screen(struct nk_context*, struct nk_vec2); ```
 
@@ -1064,7 +1064,7 @@
   **Форма вызова [`nk_layout_space_to_screen`](../../docs/core_catalog/bindings/ui.lm2#L1827):**
 
   ```lm2
-  ui\nuklear\nk_layout_space_to_screen(input_ctx input_vec)
+  ui.nuklear\nk_layout_space_to_screen(input_ctx input_vec)
   ```
 
   <details>
@@ -1085,7 +1085,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_layout_widget_bounds`](../../docs/core_catalog/bindings/ui.lm2#L7735)
+- [`ui.nk_layout_widget_bounds`](../../docs/core_catalog/bindings/ui.lm2#L7735)
 
   Возвращает ширину следующей строки, выделенной одной из function макетирования.
 
@@ -1094,7 +1094,7 @@
   **Форма вызова [`nk_layout_widget_bounds`](../../docs/core_catalog/bindings/ui.lm2#L7735):**
 
   ```lm2
-  ui\nuklear\nk_layout_widget_bounds(input_ctx)
+  ui.nuklear\nk_layout_widget_bounds(input_ctx)
   ```
 
   <details>
@@ -1116,12 +1116,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_push_scissor`](../../docs/core_catalog/bindings/ui.lm2#L2626)
+- [`ui.nk_push_scissor`](../../docs/core_catalog/bindings/ui.lm2#L2626)
 
   **Форма вызова [`nk_push_scissor`](../../docs/core_catalog/bindings/ui.lm2#L2626):**
 
   ```lm2
-  ui\nuklear\nk_push_scissor(input_arg1 input_arg2)
+  ui.nuklear\nk_push_scissor(input_arg1 input_arg2)
   ```
 
   **Реализация в заголовке:** [nuklear.h:9362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9362) · [LMX adapter: ui.lm2:2619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2619)
@@ -1134,14 +1134,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_spacer`](../../docs/core_catalog/bindings/ui.lm2#L8165)
+- [`ui.nk_spacer`](../../docs/core_catalog/bindings/ui.lm2#L8165)
 
   # # nk_spacer Spacer — виджет-пустышка, который как обычно занимает место, но ничего не рисует ```c void nk_spacer(struct nk_context* ); ```
 
   **Форма вызова [`nk_spacer`](../../docs/core_catalog/bindings/ui.lm2#L8165):**
 
   ```lm2
-  ui\nuklear\nk_spacer(input_ctx)
+  ui.nuklear\nk_spacer(input_ctx)
   ```
 
   <details>
@@ -1162,7 +1162,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_spacing`](../../docs/core_catalog/bindings/ui.lm2#L5285)
+- [`ui.nk_spacing`](../../docs/core_catalog/bindings/ui.lm2#L5285)
 
   **Фрагмент исходного примера:**
 
@@ -1187,7 +1187,7 @@
   **Форма вызова [`nk_spacing`](../../docs/core_catalog/bindings/ui.lm2#L5285):**
 
   ```lm2
-  ui\nuklear\nk_spacing(input_arg1 input_cols)
+  ui.nuklear\nk_spacing(input_arg1 input_cols)
   ```
 
   **Реализация в заголовке:** [nuklear.h:23896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23896) · [LMX adapter: ui.lm2:5278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5278)
@@ -1200,7 +1200,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_widget_bounds`](../../docs/core_catalog/bindings/ui.lm2#L7617)
+- [`ui.nk_widget_bounds`](../../docs/core_catalog/bindings/ui.lm2#L7617)
 
   **Фрагмент исходного примера:**
 
@@ -1225,7 +1225,7 @@
   **Форма вызова [`nk_widget_bounds`](../../docs/core_catalog/bindings/ui.lm2#L7617):**
 
   ```lm2
-  ui\nuklear\nk_widget_bounds(input_arg1)
+  ui.nuklear\nk_widget_bounds(input_arg1)
   ```
 
   **Реализация в заголовке:** [nuklear.h:23718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23718) · [LMX adapter: ui.lm2:7611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7611)
@@ -1238,12 +1238,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_widget_position`](../../docs/core_catalog/bindings/ui.lm2#L7627)
+- [`ui.nk_widget_position`](../../docs/core_catalog/bindings/ui.lm2#L7627)
 
   **Форма вызова [`nk_widget_position`](../../docs/core_catalog/bindings/ui.lm2#L7627):**
 
   ```lm2
-  ui\nuklear\nk_widget_position(input_arg1)
+  ui.nuklear\nk_widget_position(input_arg1)
   ```
 
   **Реализация в заголовке:** [nuklear.h:23729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23729) · [LMX adapter: ui.lm2:7621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7621)
@@ -1256,12 +1256,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_widget_size`](../../docs/core_catalog/bindings/ui.lm2#L7633)
+- [`ui.nk_widget_size`](../../docs/core_catalog/bindings/ui.lm2#L7633)
 
   **Форма вызова [`nk_widget_size`](../../docs/core_catalog/bindings/ui.lm2#L7633):**
 
   ```lm2
-  ui\nuklear\nk_widget_size(input_arg1)
+  ui.nuklear\nk_widget_size(input_arg1)
   ```
 
   **Реализация в заголовке:** [nuklear.h:23741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23741) · [LMX adapter: ui.lm2:7621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7621)
@@ -1274,7 +1274,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_window_get_bounds`](../../docs/core_catalog/bindings/ui.lm2#L7743)
+- [`ui.nk_window_get_bounds`](../../docs/core_catalog/bindings/ui.lm2#L7743)
 
   # # nk_window_get_bounds
 
@@ -1305,7 +1305,7 @@
   **Форма вызова [`nk_window_get_bounds`](../../docs/core_catalog/bindings/ui.lm2#L7743):**
 
   ```lm2
-  ui\nuklear\nk_window_get_bounds(input_ctx)
+  ui.nuklear\nk_window_get_bounds(input_ctx)
   ```
 
   <details>
@@ -1332,7 +1332,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_window_get_content_region_size`](../../docs/core_catalog/bindings/ui.lm2#L7783)
+- [`ui.nk_window_get_content_region_size`](../../docs/core_catalog/bindings/ui.lm2#L7783)
 
   # # nk_window_get_content_region_size
 
@@ -1343,7 +1343,7 @@
   **Форма вызова [`nk_window_get_content_region_size`](../../docs/core_catalog/bindings/ui.lm2#L7783):**
 
   ```lm2
-  ui\nuklear\nk_window_get_content_region_size(input_ctx)
+  ui.nuklear\nk_window_get_content_region_size(input_ctx)
   ```
 
   <details>
@@ -1370,7 +1370,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_window_get_panel`](../../docs/core_catalog/bindings/ui.lm2#L7714)
+- [`ui.nk_window_get_panel`](../../docs/core_catalog/bindings/ui.lm2#L7714)
 
   # # nk_window_get_panel
 
@@ -1401,7 +1401,7 @@
   **Форма вызова [`nk_window_get_panel`](../../docs/core_catalog/bindings/ui.lm2#L7714):**
 
   ```lm2
-  ui\nuklear\nk_window_get_panel(input_ctx)
+  ui.nuklear\nk_window_get_panel(input_ctx)
   ```
 
   <details>
@@ -1430,7 +1430,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_window_get_position`](../../docs/core_catalog/bindings/ui.lm2#L7790)
+- [`ui.nk_window_get_position`](../../docs/core_catalog/bindings/ui.lm2#L7790)
 
   # # nk_window_get_position
 
@@ -1441,7 +1441,7 @@
   **Форма вызова [`nk_window_get_position`](../../docs/core_catalog/bindings/ui.lm2#L7790):**
 
   ```lm2
-  ui\nuklear\nk_window_get_position(input_ctx)
+  ui.nuklear\nk_window_get_position(input_ctx)
   ```
 
   <details>
@@ -1468,7 +1468,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_window_get_size`](../../docs/core_catalog/bindings/ui.lm2#L7798)
+- [`ui.nk_window_get_size`](../../docs/core_catalog/bindings/ui.lm2#L7798)
 
   # # nk_window_get_size
 
@@ -1479,7 +1479,7 @@
   **Форма вызова [`nk_window_get_size`](../../docs/core_catalog/bindings/ui.lm2#L7798):**
 
   ```lm2
-  ui\nuklear\nk_window_get_size(input_ctx)
+  ui.nuklear\nk_window_get_size(input_ctx)
   ```
 
   <a id="worked-capi_101be88a5c4fdcf0"></a>
@@ -1489,10 +1489,10 @@
 
   ```lm2
   ReadNkWindowGetSize:
-      const: ctx :@ui\nuklear\struct_nk_context
-      return: ui\nuklear\struct_nk_vec2
+      const: ctx :@ui.nuklear\struct_nk_context
+      return: ui.nuklear\struct_nk_vec2
       run:
-          return: ui\nuklear\nk_window_get_size(ctx)
+          return: ui.nuklear\nk_window_get_size(ctx)
   ```
 
   При вызове `run` получим значение типа `struct_nk_vec2`. Его можно передать следующему методу с таким же типом входа.
@@ -1521,14 +1521,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_window_set_bounds`](../../docs/core_catalog/bindings/ui.lm2#L4274)
+- [`ui.nk_window_set_bounds`](../../docs/core_catalog/bindings/ui.lm2#L4274)
 
   # # nk_window_set_bounds Обновляет положение и размер окна с переданным именем ```c void nk_window_set_bounds(struct nk_context*, const char *name, struct nk_rect bounds); ```.
 
   **Форма вызова [`nk_window_set_bounds`](../../docs/core_catalog/bindings/ui.lm2#L4274):**
 
   ```lm2
-  ui\nuklear\nk_window_set_bounds(input_ctx input_name input_bounds)
+  ui.nuklear\nk_window_set_bounds(input_ctx input_name input_bounds)
   ```
 
   <details>
@@ -1549,14 +1549,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_window_set_position`](../../docs/core_catalog/bindings/ui.lm2#L4360)
+- [`ui.nk_window_set_position`](../../docs/core_catalog/bindings/ui.lm2#L4360)
 
   # # nk_window_set_position Обновляет положение окна с переданным именем ```c void nk_window_set_position(struct nk_context*, const char *name, struct nk_vec2 pos); ```.
 
   **Форма вызова [`nk_window_set_position`](../../docs/core_catalog/bindings/ui.lm2#L4360):**
 
   ```lm2
-  ui\nuklear\nk_window_set_position(input_ctx input_name input_pos)
+  ui.nuklear\nk_window_set_position(input_ctx input_name input_pos)
   ```
 
   <details>
@@ -1577,14 +1577,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_window_set_size`](../../docs/core_catalog/bindings/ui.lm2#L4374)
+- [`ui.nk_window_set_size`](../../docs/core_catalog/bindings/ui.lm2#L4374)
 
   # # nk_window_set_size Обновляет размер окна с переданным именем ```c void nk_window_set_size(struct nk_context*, const char *name, struct nk_vec2); ```.
 
   **Форма вызова [`nk_window_set_size`](../../docs/core_catalog/bindings/ui.lm2#L4374):**
 
   ```lm2
-  ui\nuklear\nk_window_set_size(input_ctx input_name input_size)
+  ui.nuklear\nk_window_set_size(input_ctx input_name input_size)
   ```
 
   <details>
@@ -1617,12 +1617,12 @@
 | `id`, `title`, `arg4` (`flags`), `flags` | Id/title выбирает группу, flags задаёт её свойства при начале. |
 | `x_offset`, `y_offset`, `off` (`scroll`), `offset_x`, `offset_y` | Get_* записывает текущую прокрутку через выходные указатели, set_* получает новые значения. Group_scrolled_begin/offset_begin читает и обновляет предоставленное состояние прокрутки. |
 
-- [`ui\mu_check_clip`](../../docs/core_catalog/bindings/ui.lm2#L414)
+- [`ui.mu_check_clip`](../../docs/core_catalog/bindings/ui.lm2#L414)
 
   **Форма вызова [`mu_check_clip`](../../docs/core_catalog/bindings/ui.lm2#L414):**
 
   ```lm2
-  ui\microui\mu_check_clip(input_ctx input_r)
+  ui.microui\mu_check_clip(input_ctx input_r)
   ```
 
   **Реализация C:** [microui.c:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-266)
@@ -1635,12 +1635,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\mu_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L305)
+- [`ui.mu_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L305)
 
   **Форма вызова [`mu_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L305):**
 
   ```lm2
-  ui\microui\mu_input_scroll(input_ctx input_x input_y)
+  ui.microui\mu_input_scroll(input_ctx input_x input_y)
   ```
 
   **Реализация C:** [microui.c:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-398)
@@ -1653,12 +1653,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\mu_set_clip`](../../docs/core_catalog/bindings/ui.lm2#L441)
+- [`ui.mu_set_clip`](../../docs/core_catalog/bindings/ui.lm2#L441)
 
   **Форма вызова [`mu_set_clip`](../../docs/core_catalog/bindings/ui.lm2#L441):**
 
   ```lm2
-  ui\microui\mu_set_clip(input_ctx input_rect)
+  ui.microui\mu_set_clip(input_ctx input_rect)
   ```
 
   **Реализация C:** [microui.c:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-459)
@@ -1671,14 +1671,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_group_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L4151)
+- [`ui.nk_group_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L4151)
 
   # # nk_group_get_scroll Получает позицию прокрутки данной группы. ```c void nk_group_get_scroll(struct nk_context*, const char *id, nk_uint *x_offset, nk_uint *y_offset); ```
 
   **Форма вызова [`nk_group_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L4151):**
 
   ```lm2
-  ui\nuklear\nk_group_get_scroll(input_arg1 input_id input_x_offset input_y_offset)
+  ui.nuklear\nk_group_get_scroll(input_arg1 input_id input_x_offset input_y_offset)
   ```
 
   <details>
@@ -1699,7 +1699,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_group_scrolled_begin`](../../docs/core_catalog/bindings/ui.lm2#L6103)
+- [`ui.nk_group_scrolled_begin`](../../docs/core_catalog/bindings/ui.lm2#L6103)
 
   # # nk_group_scrolled_begin Запускает новую группу виджетов. требуется предыдущая function макетирования для указания размера. Не отслеживает полосу прокрутки. ```c nk_bool nk_group_scrolled_begin(struct nk_context*, struct nk_scroll *off, const char *title, nk_flags); ```
 
@@ -1708,7 +1708,7 @@
   **Форма вызова [`nk_group_scrolled_begin`](../../docs/core_catalog/bindings/ui.lm2#L6103):**
 
   ```lm2
-  ui\nuklear\nk_group_scrolled_begin(input_arg1 input_off input_title input_arg4)
+  ui.nuklear\nk_group_scrolled_begin(input_arg1 input_off input_title input_arg4)
   ```
 
   <details>
@@ -1729,14 +1729,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_group_scrolled_end`](../../docs/core_catalog/bindings/ui.lm2#L8014)
+- [`ui.nk_group_scrolled_end`](../../docs/core_catalog/bindings/ui.lm2#L8014)
 
   # # nk_group_scrolled_end Завершает группу виджетов после вызова nk_group_scrolled_offset_begin или nk_group_scrolled_begin. ```c void nk_group_scrolled_end(struct nk_context*); ```.
 
   **Форма вызова [`nk_group_scrolled_end`](../../docs/core_catalog/bindings/ui.lm2#L8014):**
 
   ```lm2
-  ui\nuklear\nk_group_scrolled_end(input_arg1)
+  ui.nuklear\nk_group_scrolled_end(input_arg1)
   ```
 
   <details>
@@ -1757,7 +1757,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_group_scrolled_offset_begin`](../../docs/core_catalog/bindings/ui.lm2#L5982)
+- [`ui.nk_group_scrolled_offset_begin`](../../docs/core_catalog/bindings/ui.lm2#L5982)
 
   # # nk_group_scrolled_offset_begin запускает новую группу виджетов. требуется предыдущая function макетирования для указания размера. Не отслеживает полосу прокрутки. ```c nk_bool nk_group_scrolled_offset_begin(struct nk_context*, nk_uint *x_offset, nk_uint *y_offset, const char *title, nk_flags flags); ```
 
@@ -1766,7 +1766,7 @@
   **Форма вызова [`nk_group_scrolled_offset_begin`](../../docs/core_catalog/bindings/ui.lm2#L5982):**
 
   ```lm2
-  ui\nuklear\nk_group_scrolled_offset_begin(input_arg1 input_x_offset input_y_offset input_title input_flags)
+  ui.nuklear\nk_group_scrolled_offset_begin(input_arg1 input_x_offset input_y_offset input_title input_flags)
   ```
 
   <details>
@@ -1787,14 +1787,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_group_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L4065)
+- [`ui.nk_group_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L4065)
 
   # # nk_group_set_scroll Устанавливает положение прокрутки данной группы. ```c void nk_group_set_scroll(struct nk_context*, const char *id, nk_uint x_offset, nk_uint y_offset); ```
 
   **Форма вызова [`nk_group_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L4065):**
 
   ```lm2
-  ui\nuklear\nk_group_set_scroll(input_arg1 input_id input_x_offset input_y_offset)
+  ui.nuklear\nk_group_set_scroll(input_arg1 input_id input_x_offset input_y_offset)
   ```
 
   <details>
@@ -1815,14 +1815,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L6498)
+- [`ui.nk_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L6498)
 
   Копирует последнее значение прокрутки мыши в nuklear.
 
   **Форма вызова [`nk_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L6498):**
 
   ```lm2
-  ui\nuklear\nk_input_scroll(input_arg1 input_val)
+  ui.nuklear\nk_input_scroll(input_arg1 input_val)
   ```
 
   <a id="worked-capi_a5ea3929d14bdd72"></a>
@@ -1832,7 +1832,7 @@
 
   ```lm2
   if: hasItem
-      ui\nuklear\nk_input_scroll(inputStructNkContext1 val)
+      ui.nuklear\nk_input_scroll(inputStructNkContext1 val)
       calls += 1
   ```
 
@@ -1859,12 +1859,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_popup_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L1720)
+- [`ui.nk_popup_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L1720)
 
   **Форма вызова [`nk_popup_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L1720):**
 
   ```lm2
-  ui\nuklear\nk_popup_get_scroll(input_arg1 input_offset_x input_offset_y)
+  ui.nuklear\nk_popup_get_scroll(input_arg1 input_offset_x input_offset_y)
   ```
 
   **Реализация в заголовке:** [nuklear.h:21692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21692) · [LMX adapter: ui.lm2:1712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1712)
@@ -1877,12 +1877,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_popup_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L5573)
+- [`ui.nk_popup_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L5573)
 
   **Форма вызова [`nk_popup_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L5573):**
 
   ```lm2
-  ui\nuklear\nk_popup_set_scroll(input_arg1 input_offset_x input_offset_y)
+  ui.nuklear\nk_popup_set_scroll(input_arg1 input_offset_x input_offset_y)
   ```
 
   **Реализация в заголовке:** [nuklear.h:21709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21709) · [LMX adapter: ui.lm2:5565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5565)
@@ -1895,14 +1895,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_window_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L1732)
+- [`ui.nk_window_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L1732)
 
   # # nk_window_get_scroll Получает offset прокрутки для текущего окна.
 
   **Форма вызова [`nk_window_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L1732):**
 
   ```lm2
-  ui\nuklear\nk_window_get_scroll(input_ctx input_offset_x input_offset_y)
+  ui.nuklear\nk_window_get_scroll(input_ctx input_offset_x input_offset_y)
   ```
 
   <details>
@@ -1929,14 +1929,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_window_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L5585)
+- [`ui.nk_window_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L5585)
 
   # # nk_window_set_scroll Устанавливает offset прокрутки для текущего окна.
 
   **Форма вызова [`nk_window_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L5585):**
 
   ```lm2
-  ui\nuklear\nk_window_set_scroll(input_ctx input_offset_x input_offset_y)
+  ui.nuklear\nk_window_set_scroll(input_ctx input_offset_x input_offset_y)
   ```
 
   <details>
@@ -1970,11 +1970,11 @@
 
 ```lm2
 SkipRectangle:
-    context :@ui\microui\mu_Context
-    rectangle :ui\microui\mu_Rect
+    context :@ui.microui\mu_Context
+    rectangle :ui.microui\mu_Rect
     return: int
     run:
-        clipping :int ui\microui\mu_check_clip(context rectangle)
+        clipping :int ui.microui\mu_check_clip(context rectangle)
         return: clipping = 2
 ```
 

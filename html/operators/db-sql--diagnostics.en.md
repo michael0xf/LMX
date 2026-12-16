@@ -6,7 +6,7 @@ Diagnostics and resources — the Apache APR-util, libpq and SQLite libraries.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `db\sql`.
+Group: `db.sql`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -28,14 +28,14 @@ Read error codes and messages from the object that performed the operation. Quer
 | `conn`, `db`, `cancelConn`, `errnum`, `errcode`, `zErrMsg` | A connection/cancellation object and operation diagnostics. errbuf with errbufsize provides storage for cancellation-error text. |
 | `op`, `pCurrent`, `pHighwater`, `resetFlag`, `status`, `verbosity`, `show_context` | A metric code, current/peak result locations and a peak-reset flag; verbosity/show_context selects message detail. |
 
-- [`db\sql\PQcancelErrorMessage`](../../docs/core_catalog/bindings/db.lm2#L23651)
+- [`db.sql\PQcancelErrorMessage`](../../docs/core_catalog/bindings/db.lm2#L23651)
 
   PQcancelErrorMessage
 
   **Call shape [`PQcancelErrorMessage`](../../docs/core_catalog/bindings/db.lm2#L23651):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQcancelErrorMessage(input_cancelConn)
+  db.sql\postgresql_libpq\PQcancelErrorMessage(input_cancelConn)
   ```
 
   <details>
@@ -56,14 +56,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQcancelStatus`](../../docs/core_catalog/bindings/db.lm2#L23631)
+- [`db.sql\PQcancelStatus`](../../docs/core_catalog/bindings/db.lm2#L23631)
 
   PQcancelStatus
 
   **Call shape [`PQcancelStatus`](../../docs/core_catalog/bindings/db.lm2#L23631):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQcancelStatus(input_cancelConn)
+  db.sql\postgresql_libpq\PQcancelStatus(input_cancelConn)
   ```
 
   <details>
@@ -83,7 +83,7 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQerrorMessage`](../../docs/core_catalog/bindings/db.lm2#L23752)
+- [`db.sql\PQerrorMessage`](../../docs/core_catalog/bindings/db.lm2#L23752)
 
   **Upstream usage excerpt:**
 
@@ -108,7 +108,7 @@ Read error codes and messages from the object that performed the operation. Quer
   **Call shape [`PQerrorMessage`](../../docs/core_catalog/bindings/db.lm2#L23752):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQerrorMessage(input_conn)
+  db.sql\postgresql_libpq\PQerrorMessage(input_conn)
   ```
 
   **C implementation:** [fe-connect.c:7644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7644)
@@ -121,12 +121,12 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQpipelineStatus`](../../docs/core_catalog/bindings/db.lm2#L23679)
+- [`db.sql\PQpipelineStatus`](../../docs/core_catalog/bindings/db.lm2#L23679)
 
   **Call shape [`PQpipelineStatus`](../../docs/core_catalog/bindings/db.lm2#L23679):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQpipelineStatus(input_conn)
+  db.sql\postgresql_libpq\PQpipelineStatus(input_conn)
   ```
 
   **C implementation:** [fe-connect.c:7688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7688)
@@ -139,12 +139,12 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQresStatus`](../../docs/core_catalog/bindings/db.lm2#L21764)
+- [`db.sql\PQresStatus`](../../docs/core_catalog/bindings/db.lm2#L21764)
 
   **Call shape [`PQresStatus`](../../docs/core_catalog/bindings/db.lm2#L21764):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQresStatus(input_status)
+  db.sql\postgresql_libpq\PQresStatus(input_status)
   ```
 
   **C implementation:** [fe-exec.c:3450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3450)
@@ -157,14 +157,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQsetErrorContextVisibility`](../../docs/core_catalog/bindings/db.lm2#L22135)
+- [`db.sql\PQsetErrorContextVisibility`](../../docs/core_catalog/bindings/db.lm2#L22135)
 
   Set CONTEXT visibility for PQerrorMessage and PQresultErrorMessage
 
   **Call shape [`PQsetErrorContextVisibility`](../../docs/core_catalog/bindings/db.lm2#L22135):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQsetErrorContextVisibility(input_conn input_show_context)
+  db.sql\postgresql_libpq\PQsetErrorContextVisibility(input_conn input_show_context)
   ```
 
   **C implementation:** [fe-connect.c:7796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7796)
@@ -177,14 +177,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQsetErrorVerbosity`](../../docs/core_catalog/bindings/db.lm2#L22180)
+- [`db.sql\PQsetErrorVerbosity`](../../docs/core_catalog/bindings/db.lm2#L22180)
 
   Set verbosity for PQerrorMessage and PQresultErrorMessage
 
   **Call shape [`PQsetErrorVerbosity`](../../docs/core_catalog/bindings/db.lm2#L22180):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQsetErrorVerbosity(input_conn input_verbosity)
+  db.sql\postgresql_libpq\PQsetErrorVerbosity(input_conn input_verbosity)
   ```
 
   **C implementation:** [fe-connect.c:7784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7784)
@@ -197,12 +197,12 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQsetNoticeProcessor`](../../docs/core_catalog/bindings/db.lm2#L22194)
+- [`db.sql\PQsetNoticeProcessor`](../../docs/core_catalog/bindings/db.lm2#L22194)
 
   **Call shape [`PQsetNoticeProcessor`](../../docs/core_catalog/bindings/db.lm2#L22194):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQsetNoticeProcessor(input_conn input_proc input_arg)
+  db.sql\postgresql_libpq\PQsetNoticeProcessor(input_conn input_proc input_arg)
   ```
 
   **C implementation:** [fe-connect.c:7825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7825)
@@ -215,14 +215,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQsetNoticeReceiver`](../../docs/core_catalog/bindings/db.lm2#L22209)
+- [`db.sql\PQsetNoticeReceiver`](../../docs/core_catalog/bindings/db.lm2#L22209)
 
   Override default notice handling routines
 
   **Call shape [`PQsetNoticeReceiver`](../../docs/core_catalog/bindings/db.lm2#L22209):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQsetNoticeReceiver(input_conn input_proc input_arg)
+  db.sql\postgresql_libpq\PQsetNoticeReceiver(input_conn input_proc input_arg)
   ```
 
   **C implementation:** [fe-connect.c:7808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7808)
@@ -235,7 +235,7 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\dbd_error`](../../docs/core_catalog/bindings/db.lm2#L21102)
+- [`db.sql\dbd_error`](../../docs/core_catalog/bindings/db.lm2#L21102)
 
   apr_dbd_error: get current error message (if any)
 
@@ -245,7 +245,7 @@ Read error codes and messages from the object that performed the operation. Quer
   **Call shape [`apr_dbd_error`](../../docs/core_catalog/bindings/db.lm2#L21102):**
 
   ```lm2
-  db\sql\apr_util\dbd_error(input_driver input_handle input_errnum)
+  db.sql\apr_util\dbd_error(input_driver input_handle input_errnum)
   ```
 
   **C implementation:** [apr_dbd.c:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-354)
@@ -258,14 +258,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db\sql\errcode`](../../docs/core_catalog/bindings/db.lm2#L28549)
+- [`db.sql\errcode`](../../docs/core_catalog/bindings/db.lm2#L28549)
 
   Error Codes And Messages
 
   **Call shape [`sqlite3_errcode`](../../docs/core_catalog/bindings/db.lm2#L28549):**
 
   ```lm2
-  db\sql\sqlite3\errcode(input_db)
+  db.sql\sqlite3\errcode(input_db)
   ```
 
   <details>
@@ -309,14 +309,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\errmsg`](../../docs/core_catalog/bindings/db.lm2#L28337)
+- [`db.sql\errmsg`](../../docs/core_catalog/bindings/db.lm2#L28337)
 
   * Return UTF-8 encoded English language explanation of the most recent * error.
 
   **Call shape [`sqlite3_errmsg`](../../docs/core_catalog/bindings/db.lm2#L28337):**
 
   ```lm2
-  db\sql\sqlite3\errmsg(input_arg1)
+  db.sql\sqlite3\errmsg(input_arg1)
   ```
 
   **C implementation:** [sqlite3.c:191097](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-191097)
@@ -329,14 +329,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\errmsg16`](../../docs/core_catalog/bindings/db.lm2#L28348)
+- [`db.sql\errmsg16`](../../docs/core_catalog/bindings/db.lm2#L28348)
 
   * Return UTF-16 encoded English language explanation of the most recent * error.
 
   **Call shape [`sqlite3_errmsg16`](../../docs/core_catalog/bindings/db.lm2#L28348):**
 
   ```lm2
-  db\sql\sqlite3\errmsg16(input_arg1)
+  db.sql\sqlite3\errmsg16(input_arg1)
   ```
 
   **C implementation:** [sqlite3.c:191163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-191163)
@@ -349,14 +349,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\error_offset`](../../docs/core_catalog/bindings/db.lm2#L28556)
+- [`db.sql\error_offset`](../../docs/core_catalog/bindings/db.lm2#L28556)
 
   * Return the byte offset of the most recent error
 
   **Call shape [`sqlite3_error_offset`](../../docs/core_catalog/bindings/db.lm2#L28556):**
 
   ```lm2
-  db\sql\sqlite3\error_offset(input_db)
+  db.sql\sqlite3\error_offset(input_db)
   ```
 
   **C implementation:** [sqlite3.c:191146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-191146)
@@ -369,14 +369,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\errstr`](../../docs/core_catalog/bindings/db.lm2#L24384)
+- [`db.sql\errstr`](../../docs/core_catalog/bindings/db.lm2#L24384)
 
   * Return a string that describes the kind of error specified in the * argument. For now, this simply calls the internal sqlite3ErrStr() * function.
 
   **Call shape [`sqlite3_errstr`](../../docs/core_catalog/bindings/db.lm2#L24384):**
 
   ```lm2
-  db\sql\sqlite3\errstr(input_arg1)
+  db.sql\sqlite3\errstr(input_arg1)
   ```
 
   <a id="worked-capi_bc0dd4055d49cc95"></a>
@@ -385,7 +385,7 @@ Read error codes and messages from the object that performed the operation. Quer
   Save the address returned by `errstr` and check it before accessing the data.
 
   ```lm2
-  const: address :@char db\sql\sqlite3\errstr(inputInt1)
+  const: address :@char db.sql\sqlite3\errstr(inputInt1)
   hasAddress :int (address != 0)
   ```
 
@@ -401,12 +401,12 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\extended_errcode`](../../docs/core_catalog/bindings/db.lm2#L28562)
+- [`db.sql\extended_errcode`](../../docs/core_catalog/bindings/db.lm2#L28562)
 
   **Call shape [`sqlite3_extended_errcode`](../../docs/core_catalog/bindings/db.lm2#L28562):**
 
   ```lm2
-  db\sql\sqlite3\extended_errcode(input_db)
+  db.sql\sqlite3\extended_errcode(input_db)
   ```
 
   **C implementation:** [sqlite3.c:191220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-191220)
@@ -419,14 +419,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\set_errmsg`](../../docs/core_catalog/bindings/db.lm2#L26479)
+- [`db.sql\set_errmsg`](../../docs/core_catalog/bindings/db.lm2#L26479)
 
   Set Error Code And Message
 
   **Call shape [`sqlite3_set_errmsg`](../../docs/core_catalog/bindings/db.lm2#L26479):**
 
   ```lm2
-  db\sql\sqlite3\set_errmsg(input_db input_errcode input_zErrMsg)
+  db.sql\sqlite3\set_errmsg(input_db input_errcode input_zErrMsg)
   ```
 
   <details>
@@ -460,14 +460,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\status`](../../docs/core_catalog/bindings/db.lm2#L24665)
+- [`db.sql\status`](../../docs/core_catalog/bindings/db.lm2#L24665)
 
   SQLite Runtime Status
 
   **Call shape [`sqlite3_status`](../../docs/core_catalog/bindings/db.lm2#L24665):**
 
   ```lm2
-  db\sql\sqlite3\status(input_op input_pCurrent input_pHighwater input_resetFlag)
+  db.sql\sqlite3\status(input_op input_pCurrent input_pHighwater input_resetFlag)
   ```
 
   <details>
@@ -497,14 +497,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\status64`](../../docs/core_catalog/bindings/db.lm2#L24681)
+- [`db.sql\status64`](../../docs/core_catalog/bindings/db.lm2#L24681)
 
   * Query status information.
 
   **Call shape [`sqlite3_status64`](../../docs/core_catalog/bindings/db.lm2#L24681):**
 
   ```lm2
-  db\sql\sqlite3\status64(input_op input_pCurrent input_pHighwater input_resetFlag)
+  db.sql\sqlite3\status64(input_op input_pCurrent input_pHighwater input_resetFlag)
   ```
 
   **C implementation:** [sqlite3.c:25442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-25442)
@@ -517,14 +517,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\str_errcode`](../../docs/core_catalog/bindings/db.lm2#L29068)
+- [`db.sql\str_errcode`](../../docs/core_catalog/bindings/db.lm2#L29068)
 
   Status Of A Dynamic String
 
   **Call shape [`sqlite3_str_errcode`](../../docs/core_catalog/bindings/db.lm2#L29068):**
 
   ```lm2
-  db\sql\sqlite3\str_errcode(input_arg1)
+  db.sql\sqlite3\str_errcode(input_arg1)
   ```
 
   <details>
@@ -561,14 +561,14 @@ Read error codes and messages from the object that performed the operation. Quer
 | `conn` | The open database connection on which the operation runs. |
 | `conn`, `cancelConn`, `cancel`, `errbuf`, `errbufsize` | A connection/cancellation object and operation diagnostics. errbuf with errbufsize provides storage for cancellation-error text. |
 
-- [`db\sql\PQcancel`](../../docs/core_catalog/bindings/db.lm2#L22054)
+- [`db.sql\PQcancel`](../../docs/core_catalog/bindings/db.lm2#L22054)
 
   deprecated version of PQcancelBlocking, but one which is signal-safe
 
   **Call shape [`PQcancel`](../../docs/core_catalog/bindings/db.lm2#L22054):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQcancel(input_cancel input_errbuf input_errbufsize)
+  db.sql\postgresql_libpq\PQcancel(input_cancel input_errbuf input_errbufsize)
   ```
 
   <details>
@@ -606,14 +606,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQcancelBlocking`](../../docs/core_catalog/bindings/db.lm2#L23357)
+- [`db.sql\PQcancelBlocking`](../../docs/core_catalog/bindings/db.lm2#L23357)
 
   issue a blocking cancel request
 
   **Call shape [`PQcancelBlocking`](../../docs/core_catalog/bindings/db.lm2#L23357):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQcancelBlocking(input_cancelConn)
+  db.sql\postgresql_libpq\PQcancelBlocking(input_cancelConn)
   ```
 
   <details>
@@ -636,14 +636,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQcancelCreate`](../../docs/core_catalog/bindings/db.lm2#L23532)
+- [`db.sql\PQcancelCreate`](../../docs/core_catalog/bindings/db.lm2#L23532)
 
   Create a PGcancelConn that's used to cancel a query on the given PGconn
 
   **Call shape [`PQcancelCreate`](../../docs/core_catalog/bindings/db.lm2#L23532):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQcancelCreate(input_conn)
+  db.sql\postgresql_libpq\PQcancelCreate(input_conn)
   ```
 
   <details>
@@ -669,14 +669,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQcancelFinish`](../../docs/core_catalog/bindings/db.lm2#L23372)
+- [`db.sql\PQcancelFinish`](../../docs/core_catalog/bindings/db.lm2#L23372)
 
   PQcancelFinish
 
   **Call shape [`PQcancelFinish`](../../docs/core_catalog/bindings/db.lm2#L23372):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQcancelFinish(input_cancelConn)
+  db.sql\postgresql_libpq\PQcancelFinish(input_cancelConn)
   ```
 
   <details>
@@ -696,14 +696,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQcancelPoll`](../../docs/core_catalog/bindings/db.lm2#L23347)
+- [`db.sql\PQcancelPoll`](../../docs/core_catalog/bindings/db.lm2#L23347)
 
   poll a non-blocking cancel request
 
   **Call shape [`PQcancelPoll`](../../docs/core_catalog/bindings/db.lm2#L23347):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQcancelPoll(input_cancelConn)
+  db.sql\postgresql_libpq\PQcancelPoll(input_cancelConn)
   ```
 
   <details>
@@ -725,14 +725,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQcancelSocket`](../../docs/core_catalog/bindings/db.lm2#L23641)
+- [`db.sql\PQcancelSocket`](../../docs/core_catalog/bindings/db.lm2#L23641)
 
   PQcancelSocket
 
   **Call shape [`PQcancelSocket`](../../docs/core_catalog/bindings/db.lm2#L23641):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQcancelSocket(input_cancelConn)
+  db.sql\postgresql_libpq\PQcancelSocket(input_cancelConn)
   ```
 
   <details>
@@ -752,14 +752,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQcancelStart`](../../docs/core_catalog/bindings/db.lm2#L23363)
+- [`db.sql\PQcancelStart`](../../docs/core_catalog/bindings/db.lm2#L23363)
 
   issue a cancel request in a non-blocking manner
 
   **Call shape [`PQcancelStart`](../../docs/core_catalog/bindings/db.lm2#L23363):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQcancelStart(input_cancelConn)
+  db.sql\postgresql_libpq\PQcancelStart(input_cancelConn)
   ```
 
   <details>
@@ -782,7 +782,7 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQconsumeInput`](../../docs/core_catalog/bindings/db.lm2#L23414)
+- [`db.sql\PQconsumeInput`](../../docs/core_catalog/bindings/db.lm2#L23414)
 
   Consume any available input from the backend 0 return: some kind of trouble 1 return: no problem
 
@@ -809,7 +809,7 @@ Read error codes and messages from the object that performed the operation. Quer
   **Call shape [`PQconsumeInput`](../../docs/core_catalog/bindings/db.lm2#L23414):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQconsumeInput(input_conn)
+  db.sql\postgresql_libpq\PQconsumeInput(input_conn)
   ```
 
   **C implementation:** [fe-exec.c:2001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2001)
@@ -822,14 +822,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQflush`](../../docs/core_catalog/bindings/db.lm2#L23440)
+- [`db.sql\PQflush`](../../docs/core_catalog/bindings/db.lm2#L23440)
 
   Force the write buffer to be written (or at least try)
 
   **Call shape [`PQflush`](../../docs/core_catalog/bindings/db.lm2#L23440):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQflush(input_conn)
+  db.sql\postgresql_libpq\PQflush(input_conn)
   ```
 
   <details>
@@ -849,14 +849,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQfreeCancel`](../../docs/core_catalog/bindings/db.lm2#L23336)
+- [`db.sql\PQfreeCancel`](../../docs/core_catalog/bindings/db.lm2#L23336)
 
   free a cancel structure
 
   **Call shape [`PQfreeCancel`](../../docs/core_catalog/bindings/db.lm2#L23336):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQfreeCancel(input_cancel)
+  db.sql\postgresql_libpq\PQfreeCancel(input_cancel)
   ```
 
   <details>
@@ -876,14 +876,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQrequestCancel`](../../docs/core_catalog/bindings/db.lm2#L23464)
+- [`db.sql\PQrequestCancel`](../../docs/core_catalog/bindings/db.lm2#L23464)
 
   deprecated version of PQcancel; not thread-safe
 
   **Call shape [`PQrequestCancel`](../../docs/core_catalog/bindings/db.lm2#L23464):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQrequestCancel(input_conn)
+  db.sql\postgresql_libpq\PQrequestCancel(input_conn)
   ```
 
   <details>
@@ -912,14 +912,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQsendFlushRequest`](../../docs/core_catalog/bindings/db.lm2#L23477)
+- [`db.sql\PQsendFlushRequest`](../../docs/core_catalog/bindings/db.lm2#L23477)
 
   PQsendFlushRequest Send request for server to flush its buffer. Useful in pipeline mode when a sync point is not desired.
 
   **Call shape [`PQsendFlushRequest`](../../docs/core_catalog/bindings/db.lm2#L23477):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQsendFlushRequest(input_conn)
+  db.sql\postgresql_libpq\PQsendFlushRequest(input_conn)
   ```
 
   **C implementation:** [fe-exec.c:3402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3402)
@@ -932,14 +932,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\interrupt`](../../docs/core_catalog/bindings/db.lm2#L28535)
+- [`db.sql\interrupt`](../../docs/core_catalog/bindings/db.lm2#L28535)
 
   Interrupt A Long-Running Query
 
   **Call shape [`sqlite3_interrupt`](../../docs/core_catalog/bindings/db.lm2#L28535):**
 
   ```lm2
-  db\sql\sqlite3\interrupt(input_arg1)
+  db.sql\sqlite3\interrupt(input_arg1)
   ```
 
   <details>
@@ -973,14 +973,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\is_interrupted`](../../docs/core_catalog/bindings/db.lm2#L28415)
+- [`db.sql\is_interrupted`](../../docs/core_catalog/bindings/db.lm2#L28415)
 
   * Return true or false depending on whether or not an interrupt is * pending on connection db.
 
   **Call shape [`sqlite3_is_interrupted`](../../docs/core_catalog/bindings/db.lm2#L28415):**
 
   ```lm2
-  db\sql\sqlite3\is_interrupted(input_arg1)
+  db.sql\sqlite3\is_interrupted(input_arg1)
   ```
 
   <a id="worked-capi_f89fc10dad26500b"></a>
@@ -990,7 +990,7 @@ Read error codes and messages from the object that performed the operation. Quer
 
   ```lm2
   int:
-      observed := db\sql\sqlite3\is_interrupted(inputSqlite31)
+      observed := db.sql\sqlite3\is_interrupted(inputSqlite31)
       matches := observed = expected
   ```
 
@@ -1012,7 +1012,7 @@ Read error codes and messages from the object that performed the operation. Quer
 | --- | --- |
 | `arg1`, `arg2`, `arg3`, `varargs`, `arg4`, `ptr`, `resetFlag` | For sqlite3_malloc, arg1 is a size; for free, an address; for realloc, arg1/arg2 is the address and new size. Printf variants use their signature’s format, buffer and value positions. |
 
-- [`db\sql\PQfreemem`](../../docs/core_catalog/bindings/db.lm2#L23326)
+- [`db.sql\PQfreemem`](../../docs/core_catalog/bindings/db.lm2#L23326)
 
   For freeing other alloc'd results, such as PGnotify structs
 
@@ -1039,7 +1039,7 @@ Read error codes and messages from the object that performed the operation. Quer
   **Call shape [`PQfreemem`](../../docs/core_catalog/bindings/db.lm2#L23326):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQfreemem(input_ptr)
+  db.sql\postgresql_libpq\PQfreemem(input_ptr)
   ```
 
   <details>
@@ -1062,14 +1062,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\free`](../../docs/core_catalog/bindings/db.lm2#L28274)
+- [`db.sql\free`](../../docs/core_catalog/bindings/db.lm2#L28274)
 
   * Free memory previously obtained from sqlite3Malloc().
 
   **Call shape [`sqlite3_free`](../../docs/core_catalog/bindings/db.lm2#L28274):**
 
   ```lm2
-  db\sql\sqlite3\free(input_arg1)
+  db.sql\sqlite3\free(input_arg1)
   ```
 
   **C implementation:** [sqlite3.c:32217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-32217)
@@ -1082,12 +1082,12 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\free_table`](../../docs/core_catalog/bindings/db.lm2#L28298)
+- [`db.sql\free_table`](../../docs/core_catalog/bindings/db.lm2#L28298)
 
   **Call shape [`sqlite3_free_table`](../../docs/core_catalog/bindings/db.lm2#L28298):**
 
   ```lm2
-  db\sql\sqlite3\free_table(input_result)
+  db.sql\sqlite3\free_table(input_result)
   ```
 
   **C implementation:** [sqlite3.c:158862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-158862)
@@ -1100,14 +1100,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\malloc`](../../docs/core_catalog/bindings/db.lm2#L24397)
+- [`db.sql\malloc`](../../docs/core_catalog/bindings/db.lm2#L24397)
 
   Memory Allocation Subsystem
 
   **Call shape [`sqlite3_malloc`](../../docs/core_catalog/bindings/db.lm2#L24397):**
 
   ```lm2
-  db\sql\sqlite3\malloc(input_arg1)
+  db.sql\sqlite3\malloc(input_arg1)
   ```
 
   <details>
@@ -1153,12 +1153,12 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\malloc64`](../../docs/core_catalog/bindings/db.lm2#L29366)
+- [`db.sql\malloc64`](../../docs/core_catalog/bindings/db.lm2#L29366)
 
   **Call shape [`sqlite3_malloc64`](../../docs/core_catalog/bindings/db.lm2#L29366):**
 
   ```lm2
-  db\sql\sqlite3\malloc64(input_arg1)
+  db.sql\sqlite3\malloc64(input_arg1)
   ```
 
   **C implementation:** [sqlite3.c:32148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-32148)
@@ -1171,12 +1171,12 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\memory_alarm`](../../docs/core_catalog/bindings/db.lm2#L28062)
+- [`db.sql\memory_alarm`](../../docs/core_catalog/bindings/db.lm2#L28062)
 
   **Call shape [`sqlite3_memory_alarm`](../../docs/core_catalog/bindings/db.lm2#L28062):**
 
   ```lm2
-  db\sql\sqlite3\memory_alarm(input_arg1 input_arg2 input_arg3)
+  db.sql\sqlite3\memory_alarm(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [sqlite3.c:31898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-31898)
@@ -1189,14 +1189,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\memory_highwater`](../../docs/core_catalog/bindings/db.lm2#L24421)
+- [`db.sql\memory_highwater`](../../docs/core_catalog/bindings/db.lm2#L24421)
 
   * Return the maximum amount of memory that has ever been * checked out since either the beginning of this process * or since the most recent reset.
 
   **Call shape [`sqlite3_memory_highwater`](../../docs/core_catalog/bindings/db.lm2#L24421):**
 
   ```lm2
-  db\sql\sqlite3\memory_highwater(input_resetFlag)
+  db.sql\sqlite3\memory_highwater(input_resetFlag)
   ```
 
   <a id="worked-capi_0b8d7127c8a2e91e"></a>
@@ -1207,9 +1207,9 @@ Read error codes and messages from the object that performed the operation. Quer
   ```lm2
   ReadMemoryHighwater:
       resetFlag :int
-      return: db\sql\sqlite3\sqlite3_int64
+      return: db.sql\sqlite3\sqlite3_int64
       run:
-          return: db\sql\sqlite3\memory_highwater(resetFlag)
+          return: db.sql\sqlite3\memory_highwater(resetFlag)
   ```
 
   Calling `run` yields a `sqlite3_int64` value that another method of the same input type can receive.
@@ -1224,14 +1224,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\memory_used`](../../docs/core_catalog/bindings/db.lm2#L28238)
+- [`db.sql\memory_used`](../../docs/core_catalog/bindings/db.lm2#L28238)
 
   Memory Allocator Statistics
 
   **Call shape [`sqlite3_memory_used`](../../docs/core_catalog/bindings/db.lm2#L28238):**
 
   ```lm2
-  db\sql\sqlite3\memory_used()
+  db.sql\sqlite3\memory_used()
   ```
 
   <details>
@@ -1259,7 +1259,7 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\mprintf`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_4f38b9ae2f16c987)
+- [`db.sql\mprintf`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_4f38b9ae2f16c987)
 
   Formatted String Printing Functions
 
@@ -1294,14 +1294,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\mutex_alloc`](../../docs/core_catalog/bindings/db.lm2#L24410)
+- [`db.sql\mutex_alloc`](../../docs/core_catalog/bindings/db.lm2#L24410)
 
   Mutexes
 
   **Call shape [`sqlite3_mutex_alloc`](../../docs/core_catalog/bindings/db.lm2#L24410):**
 
   ```lm2
-  db\sql\sqlite3\mutex_alloc(input_arg1)
+  db.sql\sqlite3\mutex_alloc(input_arg1)
   ```
 
   <details>
@@ -1368,14 +1368,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\mutex_free`](../../docs/core_catalog/bindings/db.lm2#L28769)
+- [`db.sql\mutex_free`](../../docs/core_catalog/bindings/db.lm2#L28769)
 
   * Free a dynamic mutex.
 
   **Call shape [`sqlite3_mutex_free`](../../docs/core_catalog/bindings/db.lm2#L28769):**
 
   ```lm2
-  db\sql\sqlite3\mutex_free(input_arg1)
+  db.sql\sqlite3\mutex_free(input_arg1)
   ```
 
   **C implementation:** [sqlite3.c:30681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-30681)
@@ -1388,14 +1388,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\realloc`](../../docs/core_catalog/bindings/db.lm2#L24695)
+- [`db.sql\realloc`](../../docs/core_catalog/bindings/db.lm2#L24695)
 
   * The public interface to sqlite3Realloc. Make sure that the memory * subsystem is initialized prior to invoking sqliteRealloc.
 
   **Call shape [`sqlite3_realloc`](../../docs/core_catalog/bindings/db.lm2#L24695):**
 
   ```lm2
-  db\sql\sqlite3\realloc(input_arg1 input_arg2)
+  db.sql\sqlite3\realloc(input_arg1 input_arg2)
   ```
 
   **C implementation:** [sqlite3.c:32388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-32388)
@@ -1408,12 +1408,12 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\realloc64`](../../docs/core_catalog/bindings/db.lm2#L24707)
+- [`db.sql\realloc64`](../../docs/core_catalog/bindings/db.lm2#L24707)
 
   **Call shape [`sqlite3_realloc64`](../../docs/core_catalog/bindings/db.lm2#L24707):**
 
   ```lm2
-  db\sql\sqlite3\realloc64(input_arg1 input_arg2)
+  db.sql\sqlite3\realloc64(input_arg1 input_arg2)
   ```
 
   **C implementation:** [sqlite3.c:32395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-32395)
@@ -1426,14 +1426,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\release_memory`](../../docs/core_catalog/bindings/db.lm2#L24364)
+- [`db.sql\release_memory`](../../docs/core_catalog/bindings/db.lm2#L24364)
 
   Attempt To Free Heap Memory
 
   **Call shape [`sqlite3_release_memory`](../../docs/core_catalog/bindings/db.lm2#L24364):**
 
   ```lm2
-  db\sql\sqlite3\release_memory(input_arg1)
+  db.sql\sqlite3\release_memory(input_arg1)
   ```
 
   <details>
@@ -1461,7 +1461,7 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\snprintf`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_24d6f413dadf776f)
+- [`db.sql\snprintf`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_24d6f413dadf776f)
 
   **Call form `sqlite3_snprintf`:** variadic arguments require a finite typed specialization
 
@@ -1475,14 +1475,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\str_free`](../../docs/core_catalog/bindings/db.lm2#L29102)
+- [`db.sql\str_free`](../../docs/core_catalog/bindings/db.lm2#L29102)
 
   * Destroy a dynamically allocate sqlite3_str object and all * of its content, all in one call.
 
   **Call shape [`sqlite3_str_free`](../../docs/core_catalog/bindings/db.lm2#L29102):**
 
   ```lm2
-  db\sql\sqlite3\str_free(input_arg1)
+  db.sql\sqlite3\str_free(input_arg1)
   ```
 
   **C implementation:** [sqlite3.c:34150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-34150)
@@ -1495,14 +1495,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\vmprintf`](../../docs/core_catalog/bindings/db.lm2#L24526)
+- [`db.sql\vmprintf`](../../docs/core_catalog/bindings/db.lm2#L24526)
 
   * Print into memory obtained from sqlite3_malloc(). Omit the internal * %-conversion extensions.
 
   **Call shape [`sqlite3_vmprintf`](../../docs/core_catalog/bindings/db.lm2#L24526):**
 
   ```lm2
-  db\sql\sqlite3\vmprintf(input_arg1 input_arg2)
+  db.sql\sqlite3\vmprintf(input_arg1 input_arg2)
   ```
 
   **C implementation:** [sqlite3.c:34230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-34230)
@@ -1515,14 +1515,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\vsnprintf`](../../docs/core_catalog/bindings/db.lm2#L24646)
+- [`db.sql\vsnprintf`](../../docs/core_catalog/bindings/db.lm2#L24646)
 
   * sqlite3_snprintf() works like snprintf() except that it ignores the * current locale settings. This is important for SQLite because we * are not able to use a "," as the decimal point in place of "." as * specified by some locales. * * Oops: The first two arguments of sqlite3_snprintf() are backwards * from the snprintf() standard. Unfortunately, it is too late to change * this without breaking compatibility, so we just have to live with the * mistake. * * sqlite3_vsnprintf() is the varargs version.
 
   **Call shape [`sqlite3_vsnprintf`](../../docs/core_catalog/bindings/db.lm2#L24646):**
 
   ```lm2
-  db\sql\sqlite3\vsnprintf(input_arg1 input_arg2 input_arg3 input_arg4)
+  db.sql\sqlite3\vsnprintf(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [sqlite3.c:34279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-34279)
@@ -1541,14 +1541,14 @@ Read error codes and messages from the object that performed the operation. Quer
 | --- | --- |
 | `arg1`, `zDbName`, `op`, `arg4` | For sqlite3_file_control, arg1 is the connection, zDbName the database, op the control operation and arg4 its data. Mutex methods take a mutex as arg1; sqlite3_sleep takes milliseconds. |
 
-- [`db\sql\file_control`](../../docs/core_catalog/bindings/db.lm2#L25494)
+- [`db.sql\file_control`](../../docs/core_catalog/bindings/db.lm2#L25494)
 
   Low-Level Control Of Database Files
 
   **Call shape [`sqlite3_file_control`](../../docs/core_catalog/bindings/db.lm2#L25494):**
 
   ```lm2
-  db\sql\sqlite3\file_control(input_arg1 input_zDbName input_op input_arg4)
+  db.sql\sqlite3\file_control(input_arg1 input_zDbName input_op input_arg4)
   ```
 
   <details>
@@ -1578,14 +1578,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\mutex_enter`](../../docs/core_catalog/bindings/db.lm2#L28763)
+- [`db.sql\mutex_enter`](../../docs/core_catalog/bindings/db.lm2#L28763)
 
   * Obtain the mutex p. If some other thread already has the mutex, block * until it can be obtained.
 
   **Call shape [`sqlite3_mutex_enter`](../../docs/core_catalog/bindings/db.lm2#L28763):**
 
   ```lm2
-  db\sql\sqlite3\mutex_enter(input_arg1)
+  db.sql\sqlite3\mutex_enter(input_arg1)
   ```
 
   **C implementation:** [sqlite3.c:30692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-30692)
@@ -1598,14 +1598,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\mutex_held`](../../docs/core_catalog/bindings/db.lm2#L28742)
+- [`db.sql\mutex_held`](../../docs/core_catalog/bindings/db.lm2#L28742)
 
   Mutex Verification Routines
 
   **Call shape [`sqlite3_mutex_held`](../../docs/core_catalog/bindings/db.lm2#L28742):**
 
   ```lm2
-  db\sql\sqlite3\mutex_held(input_arg1)
+  db.sql\sqlite3\mutex_held(input_arg1)
   ```
 
   <details>
@@ -1639,14 +1639,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\mutex_leave`](../../docs/core_catalog/bindings/db.lm2#L28777)
+- [`db.sql\mutex_leave`](../../docs/core_catalog/bindings/db.lm2#L28777)
 
   * The sqlite3_mutex_leave() routine exits a mutex that was previously * entered by the same thread. The behavior is undefined if the mutex * is not currently entered. If a NULL pointer is passed as an argument * this function is a no-op.
 
   **Call shape [`sqlite3_mutex_leave`](../../docs/core_catalog/bindings/db.lm2#L28777):**
 
   ```lm2
-  db\sql\sqlite3\mutex_leave(input_arg1)
+  db.sql\sqlite3\mutex_leave(input_arg1)
   ```
 
   **C implementation:** [sqlite3.c:30718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-30718)
@@ -1659,12 +1659,12 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\mutex_notheld`](../../docs/core_catalog/bindings/db.lm2#L28747)
+- [`db.sql\mutex_notheld`](../../docs/core_catalog/bindings/db.lm2#L28747)
 
   **Call shape [`sqlite3_mutex_notheld`](../../docs/core_catalog/bindings/db.lm2#L28747):**
 
   ```lm2
-  db\sql\sqlite3\mutex_notheld(input_arg1)
+  db.sql\sqlite3\mutex_notheld(input_arg1)
   ```
 
   **C implementation:** [sqlite3.c:30742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-30742)
@@ -1677,14 +1677,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\mutex_try`](../../docs/core_catalog/bindings/db.lm2#L28754)
+- [`db.sql\mutex_try`](../../docs/core_catalog/bindings/db.lm2#L28754)
 
   * Obtain the mutex p. If successful, return SQLITE_OK. Otherwise, if another * thread holds the mutex and it cannot be obtained, return SQLITE_BUSY.
 
   **Call shape [`sqlite3_mutex_try`](../../docs/core_catalog/bindings/db.lm2#L28754):**
 
   ```lm2
-  db\sql\sqlite3\mutex_try(input_arg1)
+  db.sql\sqlite3\mutex_try(input_arg1)
   ```
 
   <a id="worked-capi_9ef1e98e3456d537"></a>
@@ -1694,7 +1694,7 @@ Read error codes and messages from the object that performed the operation. Quer
 
   ```lm2
   int:
-      observed := db\sql\sqlite3\mutex_try(inputSqlite3Mutex1)
+      observed := db.sql\sqlite3\mutex_try(inputSqlite3Mutex1)
       matches := observed = expected
   ```
 
@@ -1710,14 +1710,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\sleep`](../../docs/core_catalog/bindings/db.lm2#L24373)
+- [`db.sql\sleep`](../../docs/core_catalog/bindings/db.lm2#L24373)
 
   Suspend Execution For A Short Time
 
   **Call shape [`sqlite3_sleep`](../../docs/core_catalog/bindings/db.lm2#L24373):**
 
   ```lm2
-  db\sql\sqlite3\sleep(input_arg1)
+  db.sql\sqlite3\sleep(input_arg1)
   ```
 
   <details>
@@ -1757,14 +1757,14 @@ Read error codes and messages from the object that performed the operation. Quer
 | `res`, `args`, `nrows`, `nargs`, `result_buf`, `result_len`, `result_is_int`, `pazResult` | Query arguments and result storage: affected-row count, result object or a flat SQLite table with its dimensions. |
 | `random` | Prepare flags, row callback and its state; errmsg receives error text. Label names an APR prepared query, and random selects result-row access mode. |
 
-- [`db\sql\PQdescribePortal`](../../docs/core_catalog/bindings/db.lm2#L22296)
+- [`db.sql\PQdescribePortal`](../../docs/core_catalog/bindings/db.lm2#L22296)
 
   PQdescribePortal Obtain information about a previously created portal
 
   **Call shape [`PQdescribePortal`](../../docs/core_catalog/bindings/db.lm2#L22296):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQdescribePortal(input_conn input_portal)
+  db.sql\postgresql_libpq\PQdescribePortal(input_conn input_portal)
   ```
 
   <details>
@@ -1787,14 +1787,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQfn`](../../docs/core_catalog/bindings/db.lm2#L22813)
+- [`db.sql\PQfn`](../../docs/core_catalog/bindings/db.lm2#L22813)
 
   "Fast path" interface --- not really recommended for application use
 
   **Call shape [`PQfn`](../../docs/core_catalog/bindings/db.lm2#L22813):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQfn(input_conn input_fnid input_result_buf input_result_len input_result_is_int input_args input_nargs)
+  db.sql\postgresql_libpq\PQfn(input_conn input_fnid input_result_buf input_result_len input_result_is_int input_args input_nargs)
   ```
 
   <details>
@@ -1825,7 +1825,7 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQsendDescribePortal`](../../docs/core_catalog/bindings/db.lm2#L22277)
+- [`db.sql\PQsendDescribePortal`](../../docs/core_catalog/bindings/db.lm2#L22277)
 
   PQsendDescribePortal Submit a Describe Portal command, but don't wait for it to finish
 
@@ -1835,7 +1835,7 @@ Read error codes and messages from the object that performed the operation. Quer
   **Call shape [`PQsendDescribePortal`](../../docs/core_catalog/bindings/db.lm2#L22277):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQsendDescribePortal(input_conn input_portal)
+  db.sql\postgresql_libpq\PQsendDescribePortal(input_conn input_portal)
   ```
 
   <a id="worked-capi_5769a7bbf6a50c23"></a>
@@ -1845,7 +1845,7 @@ Read error codes and messages from the object that performed the operation. Quer
 
   ```lm2
   int:
-      observed := db\sql\postgresql_libpq\PQsendDescribePortal(conn portal)
+      observed := db.sql\postgresql_libpq\PQsendDescribePortal(conn portal)
       matches := observed = expected
   ```
 
@@ -1861,7 +1861,7 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\dbd_pbquery`](../../docs/core_catalog/bindings/db.lm2#L21328)
+- [`db.sql\dbd_pbquery`](../../docs/core_catalog/bindings/db.lm2#L21328)
 
   apr_dbd_pbquery: query using a prepared statement + binary args
 
@@ -1870,7 +1870,7 @@ Read error codes and messages from the object that performed the operation. Quer
   **Call shape [`apr_dbd_pbquery`](../../docs/core_catalog/bindings/db.lm2#L21328):**
 
   ```lm2
-  db\sql\apr_util\dbd_pbquery(input_driver input_pool input_handle input_nrows input_statement input_args)
+  db.sql\apr_util\dbd_pbquery(input_driver input_pool input_handle input_nrows input_statement input_args)
   ```
 
   **C implementation:** [apr_dbd.c:523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-523)
@@ -1883,7 +1883,7 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db\sql\dbd_pbselect`](../../docs/core_catalog/bindings/db.lm2#L21370)
+- [`db.sql\dbd_pbselect`](../../docs/core_catalog/bindings/db.lm2#L21370)
 
   apr_dbd_pbselect: select using a prepared statement + binary args
 
@@ -1892,7 +1892,7 @@ Read error codes and messages from the object that performed the operation. Quer
   **Call shape [`apr_dbd_pbselect`](../../docs/core_catalog/bindings/db.lm2#L21370):**
 
   ```lm2
-  db\sql\apr_util\dbd_pbselect(input_driver input_pool input_handle input_res input_statement input_random input_args)
+  db.sql\apr_util\dbd_pbselect(input_driver input_pool input_handle input_res input_statement input_random input_args)
   ```
 
   **C implementation:** [apr_dbd.c:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-532)
@@ -1905,7 +1905,7 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db\sql\dbd_pvbquery`](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_6de3d6ed4849493a)
+- [`db.sql\dbd_pvbquery`](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_6de3d6ed4849493a)
 
   apr_dbd_pvbquery: query using a prepared statement + binary args
 
@@ -1930,7 +1930,7 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db\sql\dbd_pvbselect`](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_c66a9a5a109a231a)
+- [`db.sql\dbd_pvbselect`](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_c66a9a5a109a231a)
 
   apr_dbd_pvbselect: select using a prepared statement + binary args
 
@@ -1955,7 +1955,7 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db\sql\dbd_pvquery`](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_6be10522cff7f7dd)
+- [`db.sql\dbd_pvquery`](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_6be10522cff7f7dd)
 
   apr_dbd_pvquery: query using a prepared statement + args
 
@@ -1980,7 +1980,7 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db\sql\dbd_pvselect`](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_dad671ab628af7bd)
+- [`db.sql\dbd_pvselect`](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_dad671ab628af7bd)
 
   apr_dbd_pvselect: select using a prepared statement + args
 
@@ -2005,7 +2005,7 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db\sql\dbd_select`](../../docs/core_catalog/bindings/db.lm2#L21393)
+- [`db.sql\dbd_select`](../../docs/core_catalog/bindings/db.lm2#L21393)
 
   apr_dbd_select: execute an SQL query that returns a result set
 
@@ -2014,7 +2014,7 @@ Read error codes and messages from the object that performed the operation. Quer
   **Call shape [`apr_dbd_select`](../../docs/core_catalog/bindings/db.lm2#L21393):**
 
   ```lm2
-  db\sql\apr_util\dbd_select(input_driver input_pool input_handle input_res input_statement input_random)
+  db.sql\apr_util\dbd_select(input_driver input_pool input_handle input_res input_statement input_random)
   ```
 
   **C implementation:** [apr_dbd.c:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-314)
@@ -2027,14 +2027,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db\sql\complete`](../../docs/core_catalog/bindings/db.lm2#L24249)
+- [`db.sql\complete`](../../docs/core_catalog/bindings/db.lm2#L24249)
 
   Determine If An SQL Statement Is Complete
 
   **Call shape [`sqlite3_complete`](../../docs/core_catalog/bindings/db.lm2#L24249):**
 
   ```lm2
-  db\sql\sqlite3\complete(input_sql)
+  db.sql\sqlite3\complete(input_sql)
   ```
 
   <details>
@@ -2070,14 +2070,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\complete16`](../../docs/core_catalog/bindings/db.lm2#L24320)
+- [`db.sql\complete16`](../../docs/core_catalog/bindings/db.lm2#L24320)
 
   * This routine is the same as the sqlite3_complete() routine described * above, except that the parameter is required to be UTF-16 encoded, not * UTF-8.
 
   **Call shape [`sqlite3_complete16`](../../docs/core_catalog/bindings/db.lm2#L24320):**
 
   ```lm2
-  db\sql\sqlite3\complete16(input_sql)
+  db.sql\sqlite3\complete16(input_sql)
   ```
 
   **C implementation:** [sqlite3.c:188233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-188233)
@@ -2090,14 +2090,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\expanded_sql`](../../docs/core_catalog/bindings/db.lm2#L29055)
+- [`db.sql\expanded_sql`](../../docs/core_catalog/bindings/db.lm2#L29055)
 
   * Return the SQL associated with a prepared statement with * bound parameters expanded. Space to hold the returned string is * obtained from sqlite3_malloc(). The caller is responsible for * freeing the returned string by passing it to sqlite3_free(). * * The SQLITE_TRACE_SIZE_LIMIT puts an upper bound on the size of * expanded bound parameters.
 
   **Call shape [`sqlite3_expanded_sql`](../../docs/core_catalog/bindings/db.lm2#L29055):**
 
   ```lm2
-  db\sql\sqlite3\expanded_sql(input_pStmt)
+  db.sql\sqlite3\expanded_sql(input_pStmt)
   ```
 
   **C implementation:** [sqlite3.c:95505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95505)
@@ -2110,14 +2110,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\expired`](../../docs/core_catalog/bindings/db.lm2#L28911)
+- [`db.sql\expired`](../../docs/core_catalog/bindings/db.lm2#L28911)
 
   * Return TRUE (non-zero) of the statement supplied as an argument needs * to be recompiled. A statement needs to be recompiled whenever the * execution environment changes in a way that would alter the program * that sqlite3_prepare() generates. For example, if new functions or * collating sequences are registered or if an authorizer function is * added or changed.
 
   **Call shape [`sqlite3_expired`](../../docs/core_catalog/bindings/db.lm2#L28911):**
 
   ```lm2
-  db\sql\sqlite3\expired(input_arg1)
+  db.sql\sqlite3\expired(input_arg1)
   ```
 
   **C implementation:** [sqlite3.c:93273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93273)
@@ -2130,14 +2130,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\get_table`](../../docs/core_catalog/bindings/db.lm2#L25705)
+- [`db.sql\get_table`](../../docs/core_catalog/bindings/db.lm2#L25705)
 
   Convenience Routines For Running Queries
 
   **Call shape [`sqlite3_get_table`](../../docs/core_catalog/bindings/db.lm2#L25705):**
 
   ```lm2
-  db\sql\sqlite3\get_table(input_db input_zSql input_pazResult input_pnRow input_pnColumn input_pzErrmsg)
+  db.sql\sqlite3\get_table(input_db input_zSql input_pazResult input_pnRow input_pnColumn input_pzErrmsg)
   ```
 
   <details>
@@ -2181,14 +2181,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\incomplete`](../../docs/core_catalog/bindings/db.lm2#L24262)
+- [`db.sql\incomplete`](../../docs/core_catalog/bindings/db.lm2#L24262)
 
   * Return zero if the given SQL string is complete - if all comments, * string and blob literals, and quoted identifiers have been closed and * if the entire string ends with ";" and possibly with ";END;" if the * string is a CREATE TRIGGER statement.
 
   **Call shape [`sqlite3_incomplete`](../../docs/core_catalog/bindings/db.lm2#L24262):**
 
   ```lm2
-  db\sql\sqlite3\incomplete(input_sql)
+  db.sql\sqlite3\incomplete(input_sql)
   ```
 
   <details>
@@ -2208,14 +2208,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\normalized_sql`](../../docs/core_catalog/bindings/db.lm2#L28968)
+- [`db.sql\normalized_sql`](../../docs/core_catalog/bindings/db.lm2#L28968)
 
   * Return the normalized SQL associated with a prepared statement.
 
   **Call shape [`sqlite3_normalized_sql`](../../docs/core_catalog/bindings/db.lm2#L28968):**
 
   ```lm2
-  db\sql\sqlite3\normalized_sql(input_pStmt)
+  db.sql\sqlite3\normalized_sql(input_pStmt)
   ```
 
   **C implementation:** [sqlite3.c:95525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95525)
@@ -2228,14 +2228,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\sql`](../../docs/core_catalog/bindings/db.lm2#L28978)
+- [`db.sql\sql`](../../docs/core_catalog/bindings/db.lm2#L28978)
 
   Retrieving Statement SQL
 
   **Call shape [`sqlite3_sql`](../../docs/core_catalog/bindings/db.lm2#L28978):**
 
   ```lm2
-  db\sql\sqlite3\sql(input_pStmt)
+  db.sql\sqlite3\sql(input_pStmt)
   ```
 
   <details>
@@ -2276,14 +2276,14 @@ Read error codes and messages from the object that performed the operation. Quer
 | `arg1`, `encoding`, `s`, `N`, `arg2`, `arg3`, `zIn`, `zFormat` | A string/builder and a format/pattern. In sqlite3_str_append, arg1 is the builder, zIn the appended bytes and N their count; glob/like receives a pattern and tested string. |
 | `res`, `fout`, `fp`, `fillAlign`, `fieldSep`, `printHeader`, `quiet`, `colWidth` | A query result, output file stream and tabular-print settings: separator, header and column width. |
 
-- [`db\sql\PQdisplayTuples`](../../docs/core_catalog/bindings/db.lm2#L23233)
+- [`db.sql\PQdisplayTuples`](../../docs/core_catalog/bindings/db.lm2#L23233)
 
   really old printing routines
 
   **Call shape [`PQdisplayTuples`](../../docs/core_catalog/bindings/db.lm2#L23233):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQdisplayTuples(input_res input_fp input_fillAlign input_fieldSep input_printHeader input_quiet)
+  db.sql\postgresql_libpq\PQdisplayTuples(input_res input_fp input_fillAlign input_fieldSep input_printHeader input_quiet)
   ```
 
   **C implementation:** [fe-print.c:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-print.c&lang=en#line-605)
@@ -2296,14 +2296,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQdsplen`](../../docs/core_catalog/bindings/db.lm2#L21951)
+- [`db.sql\PQdsplen`](../../docs/core_catalog/bindings/db.lm2#L21951)
 
   Determine display length of multibyte encoded char at *s
 
   **Call shape [`PQdsplen`](../../docs/core_catalog/bindings/db.lm2#L21951):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQdsplen(input_s input_encoding)
+  db.sql\postgresql_libpq\PQdsplen(input_s input_encoding)
   ```
 
   <details>
@@ -2324,14 +2324,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQenv2encoding`](../../docs/core_catalog/bindings/db.lm2#L23275)
+- [`db.sql\PQenv2encoding`](../../docs/core_catalog/bindings/db.lm2#L23275)
 
   Get encoding id from environment variable PGCLIENTENCODING
 
   **Call shape [`PQenv2encoding`](../../docs/core_catalog/bindings/db.lm2#L23275):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQenv2encoding()
+  db.sql\postgresql_libpq\PQenv2encoding()
   ```
 
   <details>
@@ -2351,14 +2351,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQmblen`](../../docs/core_catalog/bindings/db.lm2#L21958)
+- [`db.sql\PQmblen`](../../docs/core_catalog/bindings/db.lm2#L21958)
 
   Determine length of multibyte encoded char at *s
 
   **Call shape [`PQmblen`](../../docs/core_catalog/bindings/db.lm2#L21958):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQmblen(input_s input_encoding)
+  db.sql\postgresql_libpq\PQmblen(input_s input_encoding)
   ```
 
   <details>
@@ -2380,14 +2380,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQmblenBounded`](../../docs/core_catalog/bindings/db.lm2#L21965)
+- [`db.sql\PQmblenBounded`](../../docs/core_catalog/bindings/db.lm2#L21965)
 
   Same, but not more than the distance to the end of string s
 
   **Call shape [`PQmblenBounded`](../../docs/core_catalog/bindings/db.lm2#L21965):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQmblenBounded(input_s input_encoding)
+  db.sql\postgresql_libpq\PQmblenBounded(input_s input_encoding)
   ```
 
   <details>
@@ -2409,14 +2409,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQprint`](../../docs/core_catalog/bindings/db.lm2#L22039)
+- [`db.sql\PQprint`](../../docs/core_catalog/bindings/db.lm2#L22039)
 
   === in fe-print.c ===
 
   **Call shape [`PQprint`](../../docs/core_catalog/bindings/db.lm2#L22039):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQprint(input_fout input_res input_po)
+  db.sql\postgresql_libpq\PQprint(input_fout input_res input_po)
   ```
 
   <details>
@@ -2446,12 +2446,12 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQprintTuples`](../../docs/core_catalog/bindings/db.lm2#L23248)
+- [`db.sql\PQprintTuples`](../../docs/core_catalog/bindings/db.lm2#L23248)
 
   **Call shape [`PQprintTuples`](../../docs/core_catalog/bindings/db.lm2#L23248):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQprintTuples(input_res input_fout input_PrintAttNames input_TerseOutput input_colWidth)
+  db.sql\postgresql_libpq\PQprintTuples(input_res input_fout input_PrintAttNames input_TerseOutput input_colWidth)
   ```
 
   **C implementation:** [fe-print.c:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-print.c&lang=en#line-702)
@@ -2464,14 +2464,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\pg_char_to_encoding`](../../docs/core_catalog/bindings/db.lm2#L21824)
+- [`db.sql\pg_char_to_encoding`](../../docs/core_catalog/bindings/db.lm2#L21824)
 
   === in encnames.c ===
 
   **Call shape [`pg_char_to_encoding`](../../docs/core_catalog/bindings/db.lm2#L21824):**
 
   ```lm2
-  db\sql\postgresql_libpq\pg_char_to_encoding(input_name)
+  db.sql\postgresql_libpq\pg_char_to_encoding(input_name)
   ```
 
   <details>
@@ -2493,12 +2493,12 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\pg_encoding_to_char`](../../docs/core_catalog/bindings/db.lm2#L21889)
+- [`db.sql\pg_encoding_to_char`](../../docs/core_catalog/bindings/db.lm2#L21889)
 
   **Call shape [`pg_encoding_to_char`](../../docs/core_catalog/bindings/db.lm2#L21889):**
 
   ```lm2
-  db\sql\postgresql_libpq\pg_encoding_to_char(input_encoding)
+  db.sql\postgresql_libpq\pg_encoding_to_char(input_encoding)
   ```
 
   **C implementation:** [encnames.c:590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Fcommon%2Fencnames.c&lang=en#line-590)
@@ -2511,12 +2511,12 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\pg_valid_server_encoding_id`](../../docs/core_catalog/bindings/db.lm2#L21880)
+- [`db.sql\pg_valid_server_encoding_id`](../../docs/core_catalog/bindings/db.lm2#L21880)
 
   **Call shape [`pg_valid_server_encoding_id`](../../docs/core_catalog/bindings/db.lm2#L21880):**
 
   ```lm2
-  db\sql\postgresql_libpq\pg_valid_server_encoding_id(input_encoding)
+  db.sql\postgresql_libpq\pg_valid_server_encoding_id(input_encoding)
   ```
 
   **C implementation:** [encnames.c:516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Fcommon%2Fencnames.c&lang=en#line-516)
@@ -2529,14 +2529,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\str_append`](../../docs/core_catalog/bindings/db.lm2#L27873)
+- [`db.sql\str_append`](../../docs/core_catalog/bindings/db.lm2#L27873)
 
   * Append N bytes of text from z to the StrAccum object. Increase the * size of the memory allocation for StrAccum if necessary.
 
   **Call shape [`sqlite3_str_append`](../../docs/core_catalog/bindings/db.lm2#L27873):**
 
   ```lm2
-  db\sql\sqlite3\str_append(input_arg1 input_zIn input_N)
+  db.sql\sqlite3\str_append(input_arg1 input_zIn input_N)
   ```
 
   **C implementation:** [sqlite3.c:34029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-34029)
@@ -2549,14 +2549,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\str_appendall`](../../docs/core_catalog/bindings/db.lm2#L27858)
+- [`db.sql\str_appendall`](../../docs/core_catalog/bindings/db.lm2#L27858)
 
   * Append the complete text of zero-terminated string z[] to the p string.
 
   **Call shape [`sqlite3_str_appendall`](../../docs/core_catalog/bindings/db.lm2#L27858):**
 
   ```lm2
-  db\sql\sqlite3\str_appendall(input_arg1 input_zIn)
+  db.sql\sqlite3\str_appendall(input_arg1 input_zIn)
   ```
 
   **C implementation:** [sqlite3.c:34060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-34060)
@@ -2569,14 +2569,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\str_appendchar`](../../docs/core_catalog/bindings/db.lm2#L27912)
+- [`db.sql\str_appendchar`](../../docs/core_catalog/bindings/db.lm2#L27912)
 
   * Append N copies of character c to the given string buffer.
 
   **Call shape [`sqlite3_str_appendchar`](../../docs/core_catalog/bindings/db.lm2#L27912):**
 
   ```lm2
-  db\sql\sqlite3\str_appendchar(input_arg1 input_N input_C)
+  db.sql\sqlite3\str_appendchar(input_arg1 input_N input_C)
   ```
 
   **C implementation:** [sqlite3.c:33993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-33993)
@@ -2589,7 +2589,7 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\str_appendf`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_06b177fcd89cf251)
+- [`db.sql\str_appendf`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_06b177fcd89cf251)
 
   Add Content To A Dynamic String
 
@@ -2628,14 +2628,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\str_finish`](../../docs/core_catalog/bindings/db.lm2#L29087)
+- [`db.sql\str_finish`](../../docs/core_catalog/bindings/db.lm2#L29087)
 
   Finalize A Dynamic String
 
   **Call shape [`sqlite3_str_finish`](../../docs/core_catalog/bindings/db.lm2#L29087):**
 
   ```lm2
-  db\sql\sqlite3\str_finish(input_arg1)
+  db.sql\sqlite3\str_finish(input_arg1)
   ```
 
   <details>
@@ -2661,14 +2661,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\str_length`](../../docs/core_catalog/bindings/db.lm2#L29074)
+- [`db.sql\str_length`](../../docs/core_catalog/bindings/db.lm2#L29074)
 
   Return the current length of p in bytes
 
   **Call shape [`sqlite3_str_length`](../../docs/core_catalog/bindings/db.lm2#L29074):**
 
   ```lm2
-  db\sql\sqlite3\str_length(input_arg1)
+  db.sql\sqlite3\str_length(input_arg1)
   ```
 
   <a id="worked-capi_3608b178d2c569a1"></a>
@@ -2677,7 +2677,7 @@ Read error codes and messages from the object that performed the operation. Quer
   Compare the result of `str_length` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured := db\sql\sqlite3\str_length(inputSqlite3Str1), atLeast16 := measured >= 16
+  int: measured := db.sql\sqlite3\str_length(inputSqlite3Str1), atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -2692,14 +2692,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\str_new`](../../docs/core_catalog/bindings/db.lm2#L28495)
+- [`db.sql\str_new`](../../docs/core_catalog/bindings/db.lm2#L28495)
 
   Create A New Dynamic String Object
 
   **Call shape [`sqlite3_str_new`](../../docs/core_catalog/bindings/db.lm2#L28495):**
 
   ```lm2
-  db\sql\sqlite3\str_new(input_arg1)
+  db.sql\sqlite3\str_new(input_arg1)
   ```
 
   <details>
@@ -2727,14 +2727,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\str_truncate`](../../docs/core_catalog/bindings/db.lm2#L27898)
+- [`db.sql\str_truncate`](../../docs/core_catalog/bindings/db.lm2#L27898)
 
   Truncate the text of the string to be no more than N bytes.
 
   **Call shape [`sqlite3_str_truncate`](../../docs/core_catalog/bindings/db.lm2#L27898):**
 
   ```lm2
-  db\sql\sqlite3\str_truncate(input_arg1 input_N)
+  db.sql\sqlite3\str_truncate(input_arg1 input_N)
   ```
 
   **C implementation:** [sqlite3.c:34117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-34117)
@@ -2747,12 +2747,12 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\str_vappendf`](../../docs/core_catalog/bindings/db.lm2#L27886)
+- [`db.sql\str_vappendf`](../../docs/core_catalog/bindings/db.lm2#L27886)
 
   **Call shape [`sqlite3_str_vappendf`](../../docs/core_catalog/bindings/db.lm2#L27886):**
 
   ```lm2
-  db\sql\sqlite3\str_vappendf(input_arg1 input_zFormat input_arg3)
+  db.sql\sqlite3\str_vappendf(input_arg1 input_zFormat input_arg3)
   ```
 
   **C implementation:** [sqlite3.c:32937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-32937)
@@ -2765,14 +2765,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\strglob`](../../docs/core_catalog/bindings/db.lm2#L24273)
+- [`db.sql\strglob`](../../docs/core_catalog/bindings/db.lm2#L24273)
 
   String Globbing
 
   **Call shape [`sqlite3_strglob`](../../docs/core_catalog/bindings/db.lm2#L24273):**
 
   ```lm2
-  db\sql\sqlite3\strglob(input_zGlob input_zStr)
+  db.sql\sqlite3\strglob(input_zGlob input_zStr)
   ```
 
   <details>
@@ -2809,14 +2809,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\stricmp`](../../docs/core_catalog/bindings/db.lm2#L24222)
+- [`db.sql\stricmp`](../../docs/core_catalog/bindings/db.lm2#L24222)
 
   String Comparison
 
   **Call shape [`sqlite3_stricmp`](../../docs/core_catalog/bindings/db.lm2#L24222):**
 
   ```lm2
-  db\sql\sqlite3\stricmp(input_arg1 input_arg2)
+  db.sql\sqlite3\stricmp(input_arg1 input_arg2)
   ```
 
   <details>
@@ -2847,14 +2847,14 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\strlike`](../../docs/core_catalog/bindings/db.lm2#L24468)
+- [`db.sql\strlike`](../../docs/core_catalog/bindings/db.lm2#L24468)
 
   String LIKE Matching
 
   **Call shape [`sqlite3_strlike`](../../docs/core_catalog/bindings/db.lm2#L24468):**
 
   ```lm2
-  db\sql\sqlite3\strlike(input_zGlob input_zStr input_cEsc)
+  db.sql\sqlite3\strlike(input_zGlob input_zStr input_cEsc)
   ```
 
   <details>
@@ -2897,12 +2897,12 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\strnicmp`](../../docs/core_catalog/bindings/db.lm2#L24454)
+- [`db.sql\strnicmp`](../../docs/core_catalog/bindings/db.lm2#L24454)
 
   **Call shape [`sqlite3_strnicmp`](../../docs/core_catalog/bindings/db.lm2#L24454):**
 
   ```lm2
-  db\sql\sqlite3\strnicmp(input_arg1 input_arg2 input_arg3)
+  db.sql\sqlite3\strnicmp(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [sqlite3.c:37277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-37277)
@@ -2926,7 +2926,7 @@ FirstCharacter:
     return: int
     run:
         encoding :int 6
-        return: db\sql\postgresql_libpq\PQmblen(text encoding)
+        return: db.sql\postgresql_libpq\PQmblen(text encoding)
 ```
 
 The euro sign occupies 3 bytes. Advance that far in a valid string to reach the next character.
@@ -2945,12 +2945,12 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 | `proc`, `data`, `hook`, `xPreUpdate`, `xProfile`, `xAuth`, `xTrace`, `xCallback` | An event handler and its user state. The callback receives update, authorization, tracing or unlock information according to the selected hook. |
 | `arg1`, `arg3`, `arg2`, `arg4`, `N`, `flags`, `uMask`, `debug_port` | In SQLite hook operations, arg1 is the connection and later positions hold a callback and its state. flags/uMask selects events; N sets the progress-handler interval. |
 
-- [`db\sql\PQdefaultAuthDataHook`](../../docs/core_catalog/bindings/db.lm2#L21903)
+- [`db.sql\PQdefaultAuthDataHook`](../../docs/core_catalog/bindings/db.lm2#L21903)
 
   **Call shape [`PQdefaultAuthDataHook`](../../docs/core_catalog/bindings/db.lm2#L21903):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQdefaultAuthDataHook(input_type input_conn input_data)
+  db.sql\postgresql_libpq\PQdefaultAuthDataHook(input_type input_conn input_data)
   ```
 
   **C implementation:** [fe-auth.c:1603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-auth.c&lang=en#line-1603)
@@ -2963,14 +2963,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQinstanceData`](../../docs/core_catalog/bindings/db.lm2#L23032)
+- [`db.sql\PQinstanceData`](../../docs/core_catalog/bindings/db.lm2#L23032)
 
   Gets the PGconn instance data for the provided proc.
 
   **Call shape [`PQinstanceData`](../../docs/core_catalog/bindings/db.lm2#L23032):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQinstanceData(input_conn input_proc)
+  db.sql\postgresql_libpq\PQinstanceData(input_conn input_proc)
   ```
 
   <details>
@@ -2990,7 +2990,7 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQnotifies`](../../docs/core_catalog/bindings/db.lm2#L23542)
+- [`db.sql\PQnotifies`](../../docs/core_catalog/bindings/db.lm2#L23542)
 
   LISTEN/NOTIFY support
 
@@ -3017,7 +3017,7 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
   **Call shape [`PQnotifies`](../../docs/core_catalog/bindings/db.lm2#L23542):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQnotifies(input_conn)
+  db.sql\postgresql_libpq\PQnotifies(input_conn)
   ```
 
   <a id="worked-capi_1c54b57dc0028e9e"></a>
@@ -3026,7 +3026,7 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
   Save the address returned by `PQnotifies` and check it before accessing the data.
 
   ```lm2
-  address :@db\sql\postgresql_libpq\PGnotify db\sql\postgresql_libpq\PQnotifies(conn)
+  address :@db.sql\postgresql_libpq\PGnotify db.sql\postgresql_libpq\PQnotifies(conn)
   hasAddress :int (address != 0)
   ```
 
@@ -3059,14 +3059,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQregisterEventProc`](../../docs/core_catalog/bindings/db.lm2#L22152)
+- [`db.sql\PQregisterEventProc`](../../docs/core_catalog/bindings/db.lm2#L22152)
 
   Registers an event proc with the given PGconn.
 
   **Call shape [`PQregisterEventProc`](../../docs/core_catalog/bindings/db.lm2#L22152):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQregisterEventProc(input_conn input_proc input_name input_passThrough)
+  db.sql\postgresql_libpq\PQregisterEventProc(input_conn input_proc input_name input_passThrough)
   ```
 
   <details>
@@ -3101,12 +3101,12 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQsetAuthDataHook`](../../docs/core_catalog/bindings/db.lm2#L21774)
+- [`db.sql\PQsetAuthDataHook`](../../docs/core_catalog/bindings/db.lm2#L21774)
 
   **Call shape [`PQsetAuthDataHook`](../../docs/core_catalog/bindings/db.lm2#L21774):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQsetAuthDataHook(input_hook)
+  db.sql\postgresql_libpq\PQsetAuthDataHook(input_hook)
   ```
 
   **C implementation:** [fe-auth.c:1597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-auth.c&lang=en#line-1597)
@@ -3119,14 +3119,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQsetInstanceData`](../../docs/core_catalog/bindings/db.lm2#L22167)
+- [`db.sql\PQsetInstanceData`](../../docs/core_catalog/bindings/db.lm2#L22167)
 
   Sets the PGconn instance data for the provided proc to data.
 
   **Call shape [`PQsetInstanceData`](../../docs/core_catalog/bindings/db.lm2#L22167):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQsetInstanceData(input_conn input_proc input_data)
+  db.sql\postgresql_libpq\PQsetInstanceData(input_conn input_proc input_data)
   ```
 
   <details>
@@ -3147,14 +3147,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQsetTraceFlags`](../../docs/core_catalog/bindings/db.lm2#L22697)
+- [`db.sql\PQsetTraceFlags`](../../docs/core_catalog/bindings/db.lm2#L22697)
 
   redact portions of some messages, for testing frameworks
 
   **Call shape [`PQsetTraceFlags`](../../docs/core_catalog/bindings/db.lm2#L22697):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQsetTraceFlags(input_conn input_flags)
+  db.sql\postgresql_libpq\PQsetTraceFlags(input_conn input_flags)
   ```
 
   <details>
@@ -3174,14 +3174,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQtrace`](../../docs/core_catalog/bindings/db.lm2#L22840)
+- [`db.sql\PQtrace`](../../docs/core_catalog/bindings/db.lm2#L22840)
 
   === in fe-trace.c ===
 
   **Call shape [`PQtrace`](../../docs/core_catalog/bindings/db.lm2#L22840):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQtrace(input_conn input_debug_port)
+  db.sql\postgresql_libpq\PQtrace(input_conn input_debug_port)
   ```
 
   <details>
@@ -3201,14 +3201,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQuntrace`](../../docs/core_catalog/bindings/db.lm2#L23584)
+- [`db.sql\PQuntrace`](../../docs/core_catalog/bindings/db.lm2#L23584)
 
   Disable tracing
 
   **Call shape [`PQuntrace`](../../docs/core_catalog/bindings/db.lm2#L23584):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQuntrace(input_conn)
+  db.sql\postgresql_libpq\PQuntrace(input_conn)
   ```
 
   **C implementation:** [fe-trace.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-trace.c&lang=en#line-49)
@@ -3221,14 +3221,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\get_auxdata`](../../docs/core_catalog/bindings/db.lm2#L26173)
+- [`db.sql\get_auxdata`](../../docs/core_catalog/bindings/db.lm2#L26173)
 
   Function Auxiliary Data
 
   **Call shape [`sqlite3_get_auxdata`](../../docs/core_catalog/bindings/db.lm2#L26173):**
 
   ```lm2
-  db\sql\sqlite3\get_auxdata(input_arg1 input_N)
+  db.sql\sqlite3\get_auxdata(input_arg1 input_N)
   ```
 
   <details>
@@ -3279,14 +3279,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\get_clientdata`](../../docs/core_catalog/bindings/db.lm2#L25201)
+- [`db.sql\get_clientdata`](../../docs/core_catalog/bindings/db.lm2#L25201)
 
   Database Connection Client Data
 
   **Call shape [`sqlite3_get_clientdata`](../../docs/core_catalog/bindings/db.lm2#L25201):**
 
   ```lm2
-  db\sql\sqlite3\get_clientdata(input_arg1 input_arg2)
+  db.sql\sqlite3\get_clientdata(input_arg1 input_arg2)
   ```
 
   <details>
@@ -3330,14 +3330,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\preupdate_hook`](../../docs/core_catalog/bindings/db.lm2#L27061)
+- [`db.sql\preupdate_hook`](../../docs/core_catalog/bindings/db.lm2#L27061)
 
   The pre-update hook.
 
   **Call shape [`sqlite3_preupdate_hook`](../../docs/core_catalog/bindings/db.lm2#L27061):**
 
   ```lm2
-  db\sql\sqlite3\preupdate_hook(input_db input_xPreUpdate input_arg3)
+  db.sql\sqlite3\preupdate_hook(input_db input_xPreUpdate input_arg3)
   ```
 
   <details>
@@ -3383,12 +3383,12 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\profile`](../../docs/core_catalog/bindings/db.lm2#L27077)
+- [`db.sql\profile`](../../docs/core_catalog/bindings/db.lm2#L27077)
 
   **Call shape [`sqlite3_profile`](../../docs/core_catalog/bindings/db.lm2#L27077):**
 
   ```lm2
-  db\sql\sqlite3\profile(input_arg1 input_xProfile input_arg3)
+  db.sql\sqlite3\profile(input_arg1 input_xProfile input_arg3)
   ```
 
   **C implementation:** [sqlite3.c:190693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-190693)
@@ -3401,14 +3401,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\progress_handler`](../../docs/core_catalog/bindings/db.lm2#L26681)
+- [`db.sql\progress_handler`](../../docs/core_catalog/bindings/db.lm2#L26681)
 
   Query Progress Callbacks
 
   **Call shape [`sqlite3_progress_handler`](../../docs/core_catalog/bindings/db.lm2#L26681):**
 
   ```lm2
-  db\sql\sqlite3\progress_handler(input_arg1 input_arg2 input_arg3 input_arg4)
+  db.sql\sqlite3\progress_handler(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   <details>
@@ -3444,14 +3444,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\rtree_geometry_callback`](../../docs/core_catalog/bindings/db.lm2#L25864)
+- [`db.sql\rtree_geometry_callback`](../../docs/core_catalog/bindings/db.lm2#L25864)
 
   * Register a geometry callback named zGeom that can be used as part of an * R-Tree geometry query as follows: * * SELECT ... FROM <rtree> WHERE <rtree col> MATCH $zGeom(... params ...)
 
   **Call shape [`sqlite3_rtree_geometry_callback`](../../docs/core_catalog/bindings/db.lm2#L25864):**
 
   ```lm2
-  db\sql\sqlite3\rtree_geometry_callback(input_db input_zGeom input_xGeom input_pContext)
+  db.sql\sqlite3\rtree_geometry_callback(input_db input_zGeom input_xGeom input_pContext)
   ```
 
   **C implementation:** [sqlite3.c:226027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-226027)
@@ -3464,14 +3464,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\set_authorizer`](../../docs/core_catalog/bindings/db.lm2#L27111)
+- [`db.sql\set_authorizer`](../../docs/core_catalog/bindings/db.lm2#L27111)
 
   Compile-Time Authorization Callbacks
 
   **Call shape [`sqlite3_set_authorizer`](../../docs/core_catalog/bindings/db.lm2#L27111):**
 
   ```lm2
-  db\sql\sqlite3\set_authorizer(input_arg1 input_xAuth input_pUserData)
+  db.sql\sqlite3\set_authorizer(input_arg1 input_xAuth input_pUserData)
   ```
 
   <details>
@@ -3563,14 +3563,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\set_auxdata`](../../docs/core_catalog/bindings/db.lm2#L26239)
+- [`db.sql\set_auxdata`](../../docs/core_catalog/bindings/db.lm2#L26239)
 
   * Set the auxiliary data pointer and delete function, for the iArg'th * argument to the user-function defined by pCtx. Any previous value is * deleted by calling the delete function specified when it was set. * * The left-most argument is 0. * * Undocumented behavior: If iArg is negative then make the data available * to all functions within the current prepared statement using iArg as an * access code.
 
   **Call shape [`sqlite3_set_auxdata`](../../docs/core_catalog/bindings/db.lm2#L26239):**
 
   ```lm2
-  db\sql\sqlite3\set_auxdata(input_arg1 input_N input_arg3 input_arg4)
+  db.sql\sqlite3\set_auxdata(input_arg1 input_N input_arg3 input_arg4)
   ```
 
   **C implementation:** [sqlite3.c:94511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94511)
@@ -3583,12 +3583,12 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\set_clientdata`](../../docs/core_catalog/bindings/db.lm2#L25645)
+- [`db.sql\set_clientdata`](../../docs/core_catalog/bindings/db.lm2#L25645)
 
   **Call shape [`sqlite3_set_clientdata`](../../docs/core_catalog/bindings/db.lm2#L25645):**
 
   ```lm2
-  db\sql\sqlite3\set_clientdata(input_arg1 input_arg2 input_arg3 input_arg4)
+  db.sql\sqlite3\set_clientdata(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [sqlite3.c:192295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-192295)
@@ -3601,14 +3601,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\trace`](../../docs/core_catalog/bindings/db.lm2#L27130)
+- [`db.sql\trace`](../../docs/core_catalog/bindings/db.lm2#L27130)
 
   Deprecated Tracing And Profiling Functions DEPRECATED
 
   **Call shape [`sqlite3_trace`](../../docs/core_catalog/bindings/db.lm2#L27130):**
 
   ```lm2
-  db\sql\sqlite3\trace(input_arg1 input_xTrace input_arg3)
+  db.sql\sqlite3\trace(input_arg1 input_xTrace input_arg3)
   ```
 
   <details>
@@ -3645,14 +3645,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\trace_v2`](../../docs/core_catalog/bindings/db.lm2#L27932)
+- [`db.sql\trace_v2`](../../docs/core_catalog/bindings/db.lm2#L27932)
 
   SQL Trace Hook
 
   **Call shape [`sqlite3_trace_v2`](../../docs/core_catalog/bindings/db.lm2#L27932):**
 
   ```lm2
-  db\sql\sqlite3\trace_v2(input_arg1 input_uMask input_xCallback input_pCtx)
+  db.sql\sqlite3\trace_v2(input_arg1 input_uMask input_xCallback input_pCtx)
   ```
 
   <details>
@@ -3682,14 +3682,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\unlock_notify`](../../docs/core_catalog/bindings/db.lm2#L27148)
+- [`db.sql\unlock_notify`](../../docs/core_catalog/bindings/db.lm2#L27148)
 
   Unlock Notification
 
   **Call shape [`sqlite3_unlock_notify`](../../docs/core_catalog/bindings/db.lm2#L27148):**
 
   ```lm2
-  db\sql\sqlite3\unlock_notify(input_pBlocked input_xNotify input_pNotifyArg)
+  db.sql\sqlite3\unlock_notify(input_pBlocked input_xNotify input_pNotifyArg)
   ```
 
   <details>
@@ -3747,14 +3747,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\update_hook`](../../docs/core_catalog/bindings/db.lm2#L27168)
+- [`db.sql\update_hook`](../../docs/core_catalog/bindings/db.lm2#L27168)
 
   Data Change Notification Callbacks
 
   **Call shape [`sqlite3_update_hook`](../../docs/core_catalog/bindings/db.lm2#L27168):**
 
   ```lm2
-  db\sql\sqlite3\update_hook(input_arg1 input_arg2 input_arg3)
+  db.sql\sqlite3\update_hook(input_arg1 input_arg2 input_arg3)
   ```
 
   <details>
@@ -3794,14 +3794,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\user_data`](../../docs/core_catalog/bindings/db.lm2#L28678)
+- [`db.sql\user_data`](../../docs/core_catalog/bindings/db.lm2#L28678)
 
   User Data For Functions
 
   **Call shape [`sqlite3_user_data`](../../docs/core_catalog/bindings/db.lm2#L28678):**
 
   ```lm2
-  db\sql\sqlite3\user_data(input_arg1)
+  db.sql\sqlite3\user_data(input_arg1)
   ```
 
   <details>
@@ -3835,7 +3835,7 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 | `conn` | The open database connection on which the operation runs. |
 | `conn`, `res`, `field_num`, `buffer`, `nbytes`, `arg` | A connection and transfer mode; buffer/nbytes supplies a COPY chunk. res/field_num selects a result field to inspect its source table. |
 
-- [`db\sql\PQendcopy`](../../docs/core_catalog/bindings/db.lm2#L23422)
+- [`db.sql\PQendcopy`](../../docs/core_catalog/bindings/db.lm2#L23422)
 
   PQendcopy After completing the data transfer portion of a copy in/out, the application must call this routine to finish the command protocol.
 
@@ -3845,7 +3845,7 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
   **Call shape [`PQendcopy`](../../docs/core_catalog/bindings/db.lm2#L23422):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQendcopy(input_conn)
+  db.sql\postgresql_libpq\PQendcopy(input_conn)
   ```
 
   <details>
@@ -3866,14 +3866,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQenterPipelineMode`](../../docs/core_catalog/bindings/db.lm2#L23428)
+- [`db.sql\PQenterPipelineMode`](../../docs/core_catalog/bindings/db.lm2#L23428)
 
   Routines for pipeline mode management
 
   **Call shape [`PQenterPipelineMode`](../../docs/core_catalog/bindings/db.lm2#L23428):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQenterPipelineMode(input_conn)
+  db.sql\postgresql_libpq\PQenterPipelineMode(input_conn)
   ```
 
   <details>
@@ -3909,14 +3909,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQexitPipelineMode`](../../docs/core_catalog/bindings/db.lm2#L23434)
+- [`db.sql\PQexitPipelineMode`](../../docs/core_catalog/bindings/db.lm2#L23434)
 
   PQexitPipelineMode End pipeline mode and return to normal command mode.
 
   **Call shape [`PQexitPipelineMode`](../../docs/core_catalog/bindings/db.lm2#L23434):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQexitPipelineMode(input_conn)
+  db.sql\postgresql_libpq\PQexitPipelineMode(input_conn)
   ```
 
   <details>
@@ -3940,12 +3940,12 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQftable`](../../docs/core_catalog/bindings/db.lm2#L23096)
+- [`db.sql\PQftable`](../../docs/core_catalog/bindings/db.lm2#L23096)
 
   **Call shape [`PQftable`](../../docs/core_catalog/bindings/db.lm2#L23096):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQftable(input_res input_field_num)
+  db.sql\postgresql_libpq\PQftable(input_res input_field_num)
   ```
 
   **C implementation:** [fe-exec.c:3717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3717)
@@ -3958,12 +3958,12 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQftablecol`](../../docs/core_catalog/bindings/db.lm2#L23131)
+- [`db.sql\PQftablecol`](../../docs/core_catalog/bindings/db.lm2#L23131)
 
   **Call shape [`PQftablecol`](../../docs/core_catalog/bindings/db.lm2#L23131):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQftablecol(input_res input_field_num)
+  db.sql\postgresql_libpq\PQftablecol(input_res input_field_num)
   ```
 
   **C implementation:** [fe-exec.c:3728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3728)
@@ -3976,12 +3976,12 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQfullProtocolVersion`](../../docs/core_catalog/bindings/db.lm2#L23713)
+- [`db.sql\PQfullProtocolVersion`](../../docs/core_catalog/bindings/db.lm2#L23713)
 
   **Call shape [`PQfullProtocolVersion`](../../docs/core_catalog/bindings/db.lm2#L23713):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQfullProtocolVersion(input_conn)
+  db.sql\postgresql_libpq\PQfullProtocolVersion(input_conn)
   ```
 
   <a id="worked-capi_020b185303706717"></a>
@@ -3991,7 +3991,7 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   ```lm2
   int:
-      versionCode := db\sql\postgresql_libpq\PQfullProtocolVersion(conn)
+      versionCode := db.sql\postgresql_libpq\PQfullProtocolVersion(conn)
       sameVersion := versionCode = expectedVersion
   ```
 
@@ -4007,14 +4007,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQisnonblocking`](../../docs/core_catalog/bindings/db.lm2#L23719)
+- [`db.sql\PQisnonblocking`](../../docs/core_catalog/bindings/db.lm2#L23719)
 
   return the blocking status of the database connection true == nonblocking, false == blocking
 
   **Call shape [`PQisnonblocking`](../../docs/core_catalog/bindings/db.lm2#L23719):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQisnonblocking(input_conn)
+  db.sql\postgresql_libpq\PQisnonblocking(input_conn)
   ```
 
   **C implementation:** [fe-exec.c:4014](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-4014)
@@ -4027,14 +4027,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQpipelineSync`](../../docs/core_catalog/bindings/db.lm2#L23458)
+- [`db.sql\PQpipelineSync`](../../docs/core_catalog/bindings/db.lm2#L23458)
 
   PQpipelineSync Send a Sync message as part of a pipeline, and flush to server
 
   **Call shape [`PQpipelineSync`](../../docs/core_catalog/bindings/db.lm2#L23458):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQpipelineSync(input_conn)
+  db.sql\postgresql_libpq\PQpipelineSync(input_conn)
   ```
 
   **C implementation:** [fe-exec.c:3303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3303)
@@ -4047,14 +4047,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQputnbytes`](../../docs/core_catalog/bindings/db.lm2#L22490)
+- [`db.sql\PQputnbytes`](../../docs/core_catalog/bindings/db.lm2#L22490)
 
   PQputnbytes -- like PQputline, but buffer need not be null-terminated. Returns 0 if OK, EOF if not.
 
   **Call shape [`PQputnbytes`](../../docs/core_catalog/bindings/db.lm2#L22490):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQputnbytes(input_conn input_buffer input_nbytes)
+  db.sql\postgresql_libpq\PQputnbytes(input_conn input_buffer input_nbytes)
   ```
 
   **C implementation:** [fe-exec.c:2945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2945)
@@ -4067,14 +4067,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQsendPipelineSync`](../../docs/core_catalog/bindings/db.lm2#L23483)
+- [`db.sql\PQsendPipelineSync`](../../docs/core_catalog/bindings/db.lm2#L23483)
 
   PQsendPipelineSync Send a Sync message as part of a pipeline, without flushing to server
 
   **Call shape [`PQsendPipelineSync`](../../docs/core_catalog/bindings/db.lm2#L23483):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQsendPipelineSync(input_conn)
+  db.sql\postgresql_libpq\PQsendPipelineSync(input_conn)
   ```
 
   **C implementation:** [fe-exec.c:3313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3313)
@@ -4087,14 +4087,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQsetnonblocking`](../../docs/core_catalog/bindings/db.lm2#L22642)
+- [`db.sql\PQsetnonblocking`](../../docs/core_catalog/bindings/db.lm2#L22642)
 
   Set blocking/nonblocking connection to the backend
 
   **Call shape [`PQsetnonblocking`](../../docs/core_catalog/bindings/db.lm2#L22642):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQsetnonblocking(input_conn input_arg)
+  db.sql\postgresql_libpq\PQsetnonblocking(input_conn input_arg)
   ```
 
   <details>
@@ -4125,14 +4125,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 | `db` | The open database connection on which the operation runs. |
 | `db`, `zSchema`, `type`, `zValue`, `mFlags`, `pData`, `szDb`, `szBuf` | Database schema and its byte representation. szDb is image size, szBuf buffer capacity and piSize receives serialized size; mFlags controls memory use. |
 
-- [`db\sql\autovacuum_pages`](../../docs/core_catalog/bindings/db.lm2#L26989)
+- [`db.sql\autovacuum_pages`](../../docs/core_catalog/bindings/db.lm2#L26989)
 
   Autovacuum Compaction Amount Callback
 
   **Call shape [`sqlite3_autovacuum_pages`](../../docs/core_catalog/bindings/db.lm2#L26989):**
 
   ```lm2
-  db\sql\sqlite3\autovacuum_pages(input_db input_arg2 input_arg3 input_arg4)
+  db.sql\sqlite3\autovacuum_pages(input_db input_arg2 input_arg3 input_arg4)
   ```
 
   <details>
@@ -4166,14 +4166,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\database_file_object`](../../docs/core_catalog/bindings/db.lm2#L24236)
+- [`db.sql\database_file_object`](../../docs/core_catalog/bindings/db.lm2#L24236)
 
   Database File Corresponding To A Journal
 
   **Call shape [`sqlite3_database_file_object`](../../docs/core_catalog/bindings/db.lm2#L24236):**
 
   ```lm2
-  db\sql\sqlite3\database_file_object(input_arg1)
+  db.sql\sqlite3\database_file_object(input_arg1)
   ```
 
   <a id="worked-capi_3b728c6261415403"></a>
@@ -4182,7 +4182,7 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
   Save the address returned by `database_file_object` and check it before accessing the data.
 
   ```lm2
-  address :@db\sql\sqlite3\sqlite3_file db\sql\sqlite3\database_file_object(inputCharPtr1)
+  address :@db.sql\sqlite3\sqlite3_file db.sql\sqlite3\database_file_object(inputCharPtr1)
   hasAddress :int (address != 0)
   ```
 
@@ -4213,14 +4213,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\deserialize`](../../docs/core_catalog/bindings/db.lm2#L25822)
+- [`db.sql\deserialize`](../../docs/core_catalog/bindings/db.lm2#L25822)
 
   Deserialize a database
 
   **Call shape [`sqlite3_deserialize`](../../docs/core_catalog/bindings/db.lm2#L25822):**
 
   ```lm2
-  db\sql\sqlite3\deserialize(input_db input_zSchema input_pData input_szDb input_szBuf input_mFlags)
+  db.sql\sqlite3\deserialize(input_db input_zSchema input_pData input_szDb input_szBuf input_mFlags)
   ```
 
   <details>
@@ -4260,14 +4260,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\serialize`](../../docs/core_catalog/bindings/db.lm2#L25780)
+- [`db.sql\serialize`](../../docs/core_catalog/bindings/db.lm2#L25780)
 
   Serialize a database
 
   **Call shape [`sqlite3_serialize`](../../docs/core_catalog/bindings/db.lm2#L25780):**
 
   ```lm2
-  db\sql\sqlite3\serialize(input_db input_zSchema input_piSize input_mFlags)
+  db.sql\sqlite3\serialize(input_db input_zSchema input_piSize input_mFlags)
   ```
 
   <details>
@@ -4301,14 +4301,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\txn_state`](../../docs/core_catalog/bindings/db.lm2#L25232)
+- [`db.sql\txn_state`](../../docs/core_catalog/bindings/db.lm2#L25232)
 
   Determine the transaction state of a database
 
   **Call shape [`sqlite3_txn_state`](../../docs/core_catalog/bindings/db.lm2#L25232):**
 
   ```lm2
-  db\sql\sqlite3\txn_state(input_arg1 input_zSchema)
+  db.sql\sqlite3\txn_state(input_arg1 input_zSchema)
   ```
 
   <details>
@@ -4339,14 +4339,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\win32_set_directory`](../../docs/core_catalog/bindings/db.lm2#L28145)
+- [`db.sql\win32_set_directory`](../../docs/core_catalog/bindings/db.lm2#L28145)
 
   Win32 Specific Interface
 
   **Call shape [`sqlite3_win32_set_directory`](../../docs/core_catalog/bindings/db.lm2#L28145):**
 
   ```lm2
-  db\sql\sqlite3\win32_set_directory(input_type input_zValue)
+  db.sql\sqlite3\win32_set_directory(input_type input_zValue)
   ```
 
   <details>
@@ -4372,12 +4372,12 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\win32_set_directory16`](../../docs/core_catalog/bindings/db.lm2#L28129)
+- [`db.sql\win32_set_directory16`](../../docs/core_catalog/bindings/db.lm2#L28129)
 
   **Call shape [`sqlite3_win32_set_directory16`](../../docs/core_catalog/bindings/db.lm2#L28129):**
 
   ```lm2
-  db\sql\sqlite3\win32_set_directory16(input_type input_zValue)
+  db.sql\sqlite3\win32_set_directory16(input_type input_zValue)
   ```
 
   **C implementation:** [sqlite3.c:50647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-50647)
@@ -4390,12 +4390,12 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\win32_set_directory8`](../../docs/core_catalog/bindings/db.lm2#L28117)
+- [`db.sql\win32_set_directory8`](../../docs/core_catalog/bindings/db.lm2#L28117)
 
   **Call shape [`sqlite3_win32_set_directory8`](../../docs/core_catalog/bindings/db.lm2#L28117):**
 
   ```lm2
-  db\sql\sqlite3\win32_set_directory8(input_type input_zValue)
+  db.sql\sqlite3\win32_set_directory8(input_type input_zValue)
   ```
 
   **C implementation:** [sqlite3.c:50603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-50603)
@@ -4415,14 +4415,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 | `conn` | The open database connection on which the operation runs. |
 | `user`, `passwd`, `conn`, `algorithm`, `do_init` | User, password and algorithm for preparing a PostgreSQL password. PQinitSSL uses do_init to control library TLS initialization. |
 
-- [`db\sql\PQchangePassword`](../../docs/core_catalog/bindings/db.lm2#L22414)
+- [`db.sql\PQchangePassword`](../../docs/core_catalog/bindings/db.lm2#L22414)
 
   PQchangePassword -- exported routine to change a password
 
   **Call shape [`PQchangePassword`](../../docs/core_catalog/bindings/db.lm2#L22414):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQchangePassword(input_conn input_user input_passwd)
+  db.sql\postgresql_libpq\PQchangePassword(input_conn input_user input_passwd)
   ```
 
   <details>
@@ -4462,14 +4462,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQencryptPassword`](../../docs/core_catalog/bindings/db.lm2#L21835)
+- [`db.sql\PQencryptPassword`](../../docs/core_catalog/bindings/db.lm2#L21835)
 
   PQencryptPassword -- exported routine to encrypt a password with MD5
 
   **Call shape [`PQencryptPassword`](../../docs/core_catalog/bindings/db.lm2#L21835):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQencryptPassword(input_passwd input_user)
+  db.sql\postgresql_libpq\PQencryptPassword(input_passwd input_user)
   ```
 
   <details>
@@ -4492,14 +4492,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQencryptPasswordConn`](../../docs/core_catalog/bindings/db.lm2#L22429)
+- [`db.sql\PQencryptPasswordConn`](../../docs/core_catalog/bindings/db.lm2#L22429)
 
   PQencryptPasswordConn -- exported routine to encrypt a password
 
   **Call shape [`PQencryptPasswordConn`](../../docs/core_catalog/bindings/db.lm2#L22429):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQencryptPasswordConn(input_conn input_passwd input_user input_algorithm)
+  db.sql\postgresql_libpq\PQencryptPasswordConn(input_conn input_passwd input_user input_algorithm)
   ```
 
   <details>
@@ -4538,14 +4538,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQinitSSL`](../../docs/core_catalog/bindings/db.lm2#L21861)
+- [`db.sql\PQinitSSL`](../../docs/core_catalog/bindings/db.lm2#L21861)
 
   Tell libpq whether it needs to initialize OpenSSL
 
   **Call shape [`PQinitSSL`](../../docs/core_catalog/bindings/db.lm2#L21861):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQinitSSL(input_do_init)
+  db.sql\postgresql_libpq\PQinitSSL(input_do_init)
   ```
 
   <a id="worked-capi_6c1fe25e5e449290"></a>
@@ -4555,7 +4555,7 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   ```lm2
   if: settingsChanged
-      db\sql\postgresql_libpq\PQinitSSL(do_init)
+      db.sql\postgresql_libpq\PQinitSSL(do_init)
       settingsChanged := 0
   ```
 
@@ -4589,12 +4589,12 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 | `driver`, `pool` | Driver selects the APR SQL implementation; pool controls the lifetime of newly created APR objects. |
 | `arg1`, `arg2`, `arg3`, `op`, `N`, `P`, `zPassPhrase`, `iErrCode` | Operation-specific support arguments: sqlite3_randomness takes a byte count N and buffer P; keyword_check takes text and length; log takes an error code and format. |
 
-- [`db\sql\PQbackendPID`](../../docs/core_catalog/bindings/db.lm2#L23688)
+- [`db.sql\PQbackendPID`](../../docs/core_catalog/bindings/db.lm2#L23688)
 
   **Call shape [`PQbackendPID`](../../docs/core_catalog/bindings/db.lm2#L23688):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQbackendPID(input_conn)
+  db.sql\postgresql_libpq\PQbackendPID(input_conn)
   ```
 
   **C implementation:** [fe-connect.c:7680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7680)
@@ -4607,14 +4607,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQisthreadsafe`](../../docs/core_catalog/bindings/db.lm2#L23281)
+- [`db.sql\PQisthreadsafe`](../../docs/core_catalog/bindings/db.lm2#L23281)
 
   libpq is thread-safe?
 
   **Call shape [`PQisthreadsafe`](../../docs/core_catalog/bindings/db.lm2#L23281):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQisthreadsafe()
+  db.sql\postgresql_libpq\PQisthreadsafe()
   ```
 
   **C implementation:** [fe-exec.c:4023](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-4023)
@@ -4627,14 +4627,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQlibVersion`](../../docs/core_catalog/bindings/db.lm2#L23287)
+- [`db.sql\PQlibVersion`](../../docs/core_catalog/bindings/db.lm2#L23287)
 
   Get the version of the libpq library in use
 
   **Call shape [`PQlibVersion`](../../docs/core_catalog/bindings/db.lm2#L23287):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQlibVersion()
+  db.sql\postgresql_libpq\PQlibVersion()
   ```
 
   <details>
@@ -4654,12 +4654,12 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\PQregisterThreadLock`](../../docs/core_catalog/bindings/db.lm2#L23316)
+- [`db.sql\PQregisterThreadLock`](../../docs/core_catalog/bindings/db.lm2#L23316)
 
   **Call shape [`PQregisterThreadLock`](../../docs/core_catalog/bindings/db.lm2#L23316):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQregisterThreadLock(input_newhandler)
+  db.sql\postgresql_libpq\PQregisterThreadLock(input_newhandler)
   ```
 
   **C implementation:** [fe-connect.c:8302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-8302)
@@ -4672,7 +4672,7 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\dbd_get_driver`](../../docs/core_catalog/bindings/db.lm2#L20984)
+- [`db.sql\dbd_get_driver`](../../docs/core_catalog/bindings/db.lm2#L20984)
 
   apr_dbd_get_driver: get the driver struct for a name
 
@@ -4684,7 +4684,7 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
   **Call shape [`apr_dbd_get_driver`](../../docs/core_catalog/bindings/db.lm2#L20984):**
 
   ```lm2
-  db\sql\apr_util\dbd_get_driver(input_pool input_name input_driver)
+  db.sql\apr_util\dbd_get_driver(input_pool input_name input_driver)
   ```
 
   **C implementation:** [apr_dbd.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-155)
@@ -4697,7 +4697,7 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db\sql\dbd_get_name`](../../docs/core_catalog/bindings/db.lm2#L21022)
+- [`db.sql\dbd_get_name`](../../docs/core_catalog/bindings/db.lm2#L21022)
 
   apr_dbd_get_name: get an entry name from a result set
 
@@ -4706,7 +4706,7 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
   **Call shape [`apr_dbd_get_name`](../../docs/core_catalog/bindings/db.lm2#L21022):**
 
   ```lm2
-  db\sql\apr_util\dbd_get_name(input_driver input_res input_col)
+  db.sql\apr_util\dbd_get_name(input_driver input_res input_col)
   ```
 
   **C implementation:** [apr_dbd.c:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-348)
@@ -4719,14 +4719,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db\sql\dbd_init`](../../docs/core_catalog/bindings/db.lm2#L21445)
+- [`db.sql\dbd_init`](../../docs/core_catalog/bindings/db.lm2#L21445)
 
   apr_dbd_init: perform once-only initialisation. Call once only.
 
   **Call shape [`apr_dbd_init`](../../docs/core_catalog/bindings/db.lm2#L21445):**
 
   ```lm2
-  db\sql\apr_util\dbd_init(input_pool)
+  db.sql\apr_util\dbd_init(input_pool)
   ```
 
   **C implementation:** [apr_dbd.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-90)
@@ -4739,7 +4739,7 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db\sql\dbd_name`](../../docs/core_catalog/bindings/db.lm2#L21457)
+- [`db.sql\dbd_name`](../../docs/core_catalog/bindings/db.lm2#L21457)
 
   apr_dbd_name: get the name of the driver
 
@@ -4748,7 +4748,7 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
   **Call shape [`apr_dbd_name`](../../docs/core_catalog/bindings/db.lm2#L21457):**
 
   ```lm2
-  db\sql\apr_util\dbd_name(input_driver)
+  db.sql\apr_util\dbd_name(input_driver)
   ```
 
   **C implementation:** [apr_dbd.c:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-282)
@@ -4761,7 +4761,7 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db\sql\dbd_native_handle`](../../docs/core_catalog/bindings/db.lm2#L21085)
+- [`db.sql\dbd_native_handle`](../../docs/core_catalog/bindings/db.lm2#L21085)
 
   apr_dbd_native_handle: get native database handle of the underlying db
 
@@ -4770,7 +4770,7 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
   **Call shape [`apr_dbd_native_handle`](../../docs/core_catalog/bindings/db.lm2#L21085):**
 
   ```lm2
-  db\sql\apr_util\dbd_native_handle(input_driver input_handle)
+  db.sql\apr_util\dbd_native_handle(input_driver input_handle)
   ```
 
   **C implementation:** [apr_dbd.c:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-287)
@@ -4783,14 +4783,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db\sql\activate_cerod`](../../docs/core_catalog/bindings/db.lm2#L24295)
+- [`db.sql\activate_cerod`](../../docs/core_catalog/bindings/db.lm2#L24295)
 
   * Specify the activation key for a CEROD database. Unless * activated, none of the CEROD routines will work.
 
   **Call shape [`sqlite3_activate_cerod`](../../docs/core_catalog/bindings/db.lm2#L24295):**
 
   ```lm2
-  db\sql\sqlite3\activate_cerod(input_zPassPhrase)
+  db.sql\sqlite3\activate_cerod(input_zPassPhrase)
   ```
 
   Source: [sqlite3.h:6831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6831) · [LMX adapter: db.lm2:24290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24290) · [sqlite3.h:6835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6835) · [LMX adapter: db.lm2:24290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24290)
@@ -4801,14 +4801,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\global_recover`](../../docs/core_catalog/bindings/db.lm2#L28172)
+- [`db.sql\global_recover`](../../docs/core_catalog/bindings/db.lm2#L28172)
 
   * This function is now an anachronism. It used to be used to recover from a * malloc() failure, but SQLite now does this automatically.
 
   **Call shape [`sqlite3_global_recover`](../../docs/core_catalog/bindings/db.lm2#L28172):**
 
   ```lm2
-  db\sql\sqlite3\global_recover()
+  db.sql\sqlite3\global_recover()
   ```
 
   **C implementation:** [sqlite3.c:192343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-192343)
@@ -4821,14 +4821,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\initialize`](../../docs/core_catalog/bindings/db.lm2#L28181)
+- [`db.sql\initialize`](../../docs/core_catalog/bindings/db.lm2#L28181)
 
   Initialize The SQLite Library
 
   **Call shape [`sqlite3_initialize`](../../docs/core_catalog/bindings/db.lm2#L28181):**
 
   ```lm2
-  db\sql\sqlite3\initialize()
+  db.sql\sqlite3\initialize()
   ```
 
   <details>
@@ -4872,12 +4872,12 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\keyword_check`](../../docs/core_catalog/bindings/db.lm2#L24480)
+- [`db.sql\keyword_check`](../../docs/core_catalog/bindings/db.lm2#L24480)
 
   **Call shape [`sqlite3_keyword_check`](../../docs/core_catalog/bindings/db.lm2#L24480):**
 
   ```lm2
-  db\sql\sqlite3\keyword_check(input_arg1 input_arg2)
+  db.sql\sqlite3\keyword_check(input_arg1 input_arg2)
   ```
 
   **C implementation:** [sqlite3.c:187122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-187122)
@@ -4890,14 +4890,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\keyword_count`](../../docs/core_catalog/bindings/db.lm2#L28189)
+- [`db.sql\keyword_count`](../../docs/core_catalog/bindings/db.lm2#L28189)
 
   SQL Keyword Checking
 
   **Call shape [`sqlite3_keyword_count`](../../docs/core_catalog/bindings/db.lm2#L28189):**
 
   ```lm2
-  db\sql\sqlite3\keyword_count()
+  db.sql\sqlite3\keyword_count()
   ```
 
   <details>
@@ -4934,12 +4934,12 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\keyword_name`](../../docs/core_catalog/bindings/db.lm2#L24553)
+- [`db.sql\keyword_name`](../../docs/core_catalog/bindings/db.lm2#L24553)
 
   **Call shape [`sqlite3_keyword_name`](../../docs/core_catalog/bindings/db.lm2#L24553):**
 
   ```lm2
-  db\sql\sqlite3\keyword_name(input_arg1 input_arg2 input_arg3)
+  db.sql\sqlite3\keyword_name(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [sqlite3.c:187114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-187114)
@@ -4952,14 +4952,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\libversion`](../../docs/core_catalog/bindings/db.lm2#L28156)
+- [`db.sql\libversion`](../../docs/core_catalog/bindings/db.lm2#L28156)
 
   IMPLEMENTATION-OF: R-53536-42575 The sqlite3_libversion() function returns * a pointer to the to the sqlite3_version[] string constant.
 
   **Call shape [`sqlite3_libversion`](../../docs/core_catalog/bindings/db.lm2#L28156):**
 
   ```lm2
-  db\sql\sqlite3\libversion()
+  db.sql\sqlite3\libversion()
   ```
 
   **C implementation:** [sqlite3.c:188449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-188449)
@@ -4972,14 +4972,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\libversion_number`](../../docs/core_catalog/bindings/db.lm2#L28196)
+- [`db.sql\libversion_number`](../../docs/core_catalog/bindings/db.lm2#L28196)
 
   IMPLEMENTATION-OF: R-35210-63508 The sqlite3_libversion_number() function * returns an integer equal to SQLITE_VERSION_NUMBER.
 
   **LMX example:**
 
   ```lm2
-  db\sql\sqlite3\libversion_number()
+  db.sql\sqlite3\libversion_number()
   ```
 
   Expected result — `3054001`.
@@ -4987,7 +4987,7 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
   **Call shape [`sqlite3_libversion_number`](../../docs/core_catalog/bindings/db.lm2#L28196):**
 
   ```lm2
-  db\sql\sqlite3\libversion_number()
+  db.sql\sqlite3\libversion_number()
   ```
 
   **C implementation:** [sqlite3.c:188462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-188462)
@@ -5000,7 +5000,7 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\log`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_fa80c4e4839a61cb)
+- [`db.sql\log`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_fa80c4e4839a61cb)
 
   Error Logging Interface
 
@@ -5031,12 +5031,12 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\msize`](../../docs/core_catalog/bindings/db.lm2#L28265)
+- [`db.sql\msize`](../../docs/core_catalog/bindings/db.lm2#L28265)
 
   **Call shape [`sqlite3_msize`](../../docs/core_catalog/bindings/db.lm2#L28265):**
 
   ```lm2
-  db\sql\sqlite3\msize(input_arg1)
+  db.sql\sqlite3\msize(input_arg1)
   ```
 
   <a id="worked-capi_e6a958b8348191a0"></a>
@@ -5047,9 +5047,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
   ```lm2
   ReadMsize:
       arg1 :@
-      return: db\sql\sqlite3\sqlite3_uint64
+      return: db.sql\sqlite3\sqlite3_uint64
       run:
-          return: db\sql\sqlite3\msize(arg1)
+          return: db.sql\sqlite3\msize(arg1)
   ```
 
   Calling `run` yields a `sqlite3_uint64` value that another method of the same input type can receive.
@@ -5064,14 +5064,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\os_end`](../../docs/core_catalog/bindings/db.lm2#L28203)
+- [`db.sql\os_end`](../../docs/core_catalog/bindings/db.lm2#L28203)
 
   * Shutdown the operating system interface. * * Some operating systems might need to do some cleanup in this routine, * to release dynamically allocated objects. But not on unix. * This routine is a no-op for unix.
 
   **Call shape [`sqlite3_os_end`](../../docs/core_catalog/bindings/db.lm2#L28203):**
 
   ```lm2
-  db\sql\sqlite3\os_end()
+  db.sql\sqlite3\os_end()
   ```
 
   **C implementation — source variants:** [sqlite3.c:40642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-40642) · [sqlite3.c:49235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-49235) · [sqlite3.c:54609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-54609)
@@ -5084,12 +5084,12 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\os_init`](../../docs/core_catalog/bindings/db.lm2#L28208)
+- [`db.sql\os_init`](../../docs/core_catalog/bindings/db.lm2#L28208)
 
   **Call shape [`sqlite3_os_init`](../../docs/core_catalog/bindings/db.lm2#L28208):**
 
   ```lm2
-  db\sql\sqlite3\os_init()
+  db.sql\sqlite3\os_init()
   ```
 
   **C implementation — source variants:** [sqlite3.c:40639](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-40639) · [sqlite3.c:49105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-49105) · [sqlite3.c:54482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-54482)
@@ -5102,14 +5102,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\preupdate_count`](../../docs/core_catalog/bindings/db.lm2#L28430)
+- [`db.sql\preupdate_count`](../../docs/core_catalog/bindings/db.lm2#L28430)
 
   * This function is called from within a pre-update callback to retrieve * the number of columns in the row being updated, deleted or inserted.
 
   **Call shape [`sqlite3_preupdate_count`](../../docs/core_catalog/bindings/db.lm2#L28430):**
 
   ```lm2
-  db\sql\sqlite3\preupdate_count(input_arg1)
+  db.sql\sqlite3\preupdate_count(input_arg1)
   ```
 
   **C implementation:** [sqlite3.c:95667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95667)
@@ -5122,14 +5122,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\preupdate_depth`](../../docs/core_catalog/bindings/db.lm2#L28440)
+- [`db.sql\preupdate_depth`](../../docs/core_catalog/bindings/db.lm2#L28440)
 
   * This function is designed to be called from within a pre-update callback * only. It returns zero if the change that caused the callback was made * immediately by a user SQL statement. Or, if the change was made by a * trigger program, it returns the number of trigger programs currently * on the stack (1 for a top-level trigger, 2 for a trigger fired by a * top-level trigger etc.). * * For the purposes of the previous paragraph, a foreign key CASCADE, SET NULL * or SET DEFAULT action is considered a trigger.
 
   **Call shape [`sqlite3_preupdate_depth`](../../docs/core_catalog/bindings/db.lm2#L28440):**
 
   ```lm2
-  db\sql\sqlite3\preupdate_depth(input_arg1)
+  db.sql\sqlite3\preupdate_depth(input_arg1)
   ```
 
   **C implementation:** [sqlite3.c:95690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95690)
@@ -5142,14 +5142,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\preupdate_new`](../../docs/core_catalog/bindings/db.lm2#L26633)
+- [`db.sql\preupdate_new`](../../docs/core_catalog/bindings/db.lm2#L26633)
 
   * This function is called from within a pre-update callback to retrieve * a field of the row currently being updated or inserted.
 
   **Call shape [`sqlite3_preupdate_new`](../../docs/core_catalog/bindings/db.lm2#L26633):**
 
   ```lm2
-  db\sql\sqlite3\preupdate_new(input_arg1 input_arg2 input_arg3)
+  db.sql\sqlite3\preupdate_new(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [sqlite3.c:95722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95722)
@@ -5162,14 +5162,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\preupdate_old`](../../docs/core_catalog/bindings/db.lm2#L26644)
+- [`db.sql\preupdate_old`](../../docs/core_catalog/bindings/db.lm2#L26644)
 
   * This function is called from within a pre-update callback to retrieve * a field of the row currently being updated or deleted.
 
   **Call shape [`sqlite3_preupdate_old`](../../docs/core_catalog/bindings/db.lm2#L26644):**
 
   ```lm2
-  db\sql\sqlite3\preupdate_old(input_arg1 input_arg2 input_arg3)
+  db.sql\sqlite3\preupdate_old(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [sqlite3.c:95562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95562)
@@ -5182,14 +5182,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\randomness`](../../docs/core_catalog/bindings/db.lm2#L24588)
+- [`db.sql\randomness`](../../docs/core_catalog/bindings/db.lm2#L24588)
 
   Pseudo-Random Number Generator
 
   **Call shape [`sqlite3_randomness`](../../docs/core_catalog/bindings/db.lm2#L24588):**
 
   ```lm2
-  db\sql\sqlite3\randomness(input_N input_P)
+  db.sql\sqlite3\randomness(input_N input_P)
   ```
 
   <details>
@@ -5217,14 +5217,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\shutdown`](../../docs/core_catalog/bindings/db.lm2#L28217)
+- [`db.sql\shutdown`](../../docs/core_catalog/bindings/db.lm2#L28217)
 
   * Undo the effects of sqlite3_initialize(). Must not be called while * there are outstanding database connections or memory allocations or * while any part of SQLite is otherwise in use in any thread. This * routine is not threadsafe. But it is safe to invoke this routine * on when SQLite is already shut down. If SQLite is already shut down * when this routine is invoked, then this routine is a harmless no-op.
 
   **Call shape [`sqlite3_shutdown`](../../docs/core_catalog/bindings/db.lm2#L28217):**
 
   ```lm2
-  db\sql\sqlite3\shutdown()
+  db.sql\sqlite3\shutdown()
   ```
 
   **C implementation:** [sqlite3.c:188740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-188740)
@@ -5237,14 +5237,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\sourceid`](../../docs/core_catalog/bindings/db.lm2#L28162)
+- [`db.sql\sourceid`](../../docs/core_catalog/bindings/db.lm2#L28162)
 
   Return the source-id for this library
 
   **Call shape [`sqlite3_sourceid`](../../docs/core_catalog/bindings/db.lm2#L28162):**
 
   ```lm2
-  db\sql\sqlite3\sourceid()
+  db.sql\sqlite3\sourceid()
   ```
 
   **C implementation:** [sqlite3.c:271129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-271129)
@@ -5257,14 +5257,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\system_errno`](../../docs/core_catalog/bindings/db.lm2#L28449)
+- [`db.sql\system_errno`](../../docs/core_catalog/bindings/db.lm2#L28449)
 
   Low-level system error code
 
   **Call shape [`sqlite3_system_errno`](../../docs/core_catalog/bindings/db.lm2#L28449):**
 
   ```lm2
-  db\sql\sqlite3\system_errno(input_arg1)
+  db.sql\sqlite3\system_errno(input_arg1)
   ```
 
   <details>
@@ -5286,7 +5286,7 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\test_control`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3621e8f42a778bb4)
+- [`db.sql\test_control`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3621e8f42a778bb4)
 
   Testing Interface
 
@@ -5315,14 +5315,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\thread_cleanup`](../../docs/core_catalog/bindings/db.lm2#L28255)
+- [`db.sql\thread_cleanup`](../../docs/core_catalog/bindings/db.lm2#L28255)
 
   * This is a convenience routine that makes sure that all thread-specific * data for this thread has been deallocated. * * SQLite no longer uses thread-specific data so this routine is now a * no-op. It is retained for historical compatibility.
 
   **Call shape [`sqlite3_thread_cleanup`](../../docs/core_catalog/bindings/db.lm2#L28255):**
 
   ```lm2
-  db\sql\sqlite3\thread_cleanup()
+  db.sql\sqlite3\thread_cleanup()
   ```
 
   **C implementation:** [sqlite3.c:192423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-192423)
@@ -5335,14 +5335,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\threadsafe`](../../docs/core_catalog/bindings/db.lm2#L28226)
+- [`db.sql\threadsafe`](../../docs/core_catalog/bindings/db.lm2#L28226)
 
   Test To See If The Library Is Threadsafe
 
   **Call shape [`sqlite3_threadsafe`](../../docs/core_catalog/bindings/db.lm2#L28226):**
 
   ```lm2
-  db\sql\sqlite3\threadsafe()
+  db.sql\sqlite3\threadsafe()
   ```
 
   <details>
@@ -5387,7 +5387,7 @@ The application requires SQLite 3.54.0 or later. Each lower version field occupi
 HasSqlite354:
     return: int
     run:
-        version :int db\sql\sqlite3\libversion_number()
+        version :int db.sql\sqlite3\libversion_number()
         return: version >= 3054000
 ```
 

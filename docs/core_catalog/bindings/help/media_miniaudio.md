@@ -11,7 +11,7 @@ A volume control at 0 decibels preserves the source level. Convert it to an ampl
 UnchangedSample:
     return: float
     run:
-        float: decibels := 0.0, gain := audio\miniaudio\ma_volume_db_to_linear(decibels)
+        float: decibels := 0.0, gain := audio.miniaudio\ma_volume_db_to_linear(decibels)
         return: gain * 0.25
 ```
 
@@ -72,7 +72,7 @@ MA_API void ma_aligned_free ( void * p , const ma_allocation_callbacks * pAlloca
 **Call shape [`ma_aligned_free`](../audio.lm2#L41320):**
 
 ```lm2
-audio\miniaudio\ma_aligned_free(input_p input_pAllocationCallbacks)
+audio.miniaudio\ma_aligned_free(input_p input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [miniaudio.h:59279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59279) · [LMX adapter: audio.lm2:41311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41311)
@@ -106,7 +106,7 @@ MA_API void * ma_aligned_malloc ( size_t sz , size_t alignment , const ma_alloca
 **Call shape [`ma_aligned_malloc`](../audio.lm2#L49601):**
 
 ```lm2
-audio\miniaudio\ma_aligned_malloc(input_sz input_alignment input_pAllocationCallbacks)
+audio.miniaudio\ma_aligned_malloc(input_sz input_alignment input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [miniaudio.h:59256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59256) · [LMX adapter: audio.lm2:49591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49591)
@@ -136,7 +136,7 @@ MA_API void ma_apply_volume_factor_f32 ( float * pSamples , ma_uint64 sampleCoun
 **Call shape [`ma_apply_volume_factor_f32`](../audio.lm2#L43811):**
 
 ```lm2
-audio\miniaudio\ma_apply_volume_factor_f32(input_pSamples input_sampleCount input_factor)
+audio.miniaudio\ma_apply_volume_factor_f32(input_pSamples input_sampleCount input_factor)
 ```
 
 **Implementation in header:** [miniaudio.h:45011](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45011) · [LMX adapter: audio.lm2:43801](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43801)
@@ -168,7 +168,7 @@ MA_API void ma_apply_volume_factor_pcm_frames ( void * pFrames , ma_uint64 frame
 **Call shape [`ma_apply_volume_factor_pcm_frames`](../audio.lm2#L41260):**
 
 ```lm2
-audio\miniaudio\ma_apply_volume_factor_pcm_frames(input_pFrames input_frameCount input_format input_channels input_factor)
+audio.miniaudio\ma_apply_volume_factor_pcm_frames(input_pFrames input_frameCount input_format input_channels input_factor)
 ```
 
 **Implementation in header:** [miniaudio.h:45079](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45079) · [LMX adapter: audio.lm2:41246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41246)
@@ -199,7 +199,7 @@ MA_API void ma_apply_volume_factor_pcm_frames_f32 ( float * pFrames , ma_uint64 
 **Call shape [`ma_apply_volume_factor_pcm_frames_f32`](../audio.lm2#L43842):**
 
 ```lm2
-audio\miniaudio\ma_apply_volume_factor_pcm_frames_f32(input_pFrames input_frameCount input_channels input_factor)
+audio.miniaudio\ma_apply_volume_factor_pcm_frames_f32(input_pFrames input_frameCount input_channels input_factor)
 ```
 
 **Implementation in header:** [miniaudio.h:45074](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45074) · [LMX adapter: audio.lm2:43830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43830)
@@ -230,7 +230,7 @@ MA_API void ma_apply_volume_factor_pcm_frames_s16 ( ma_int16 * pFrames , ma_uint
 **Call shape [`ma_apply_volume_factor_pcm_frames_s16`](../audio.lm2#L45645):**
 
 ```lm2
-audio\miniaudio\ma_apply_volume_factor_pcm_frames_s16(input_pFrames input_frameCount input_channels input_factor)
+audio.miniaudio\ma_apply_volume_factor_pcm_frames_s16(input_pFrames input_frameCount input_channels input_factor)
 ```
 
 **Implementation in header:** [miniaudio.h:45059](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45059) · [LMX adapter: audio.lm2:45633](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45633)
@@ -261,7 +261,7 @@ MA_API void ma_apply_volume_factor_pcm_frames_s24 ( void * pFrames , ma_uint64 f
 **Call shape [`ma_apply_volume_factor_pcm_frames_s24`](../audio.lm2#L41306):**
 
 ```lm2
-audio\miniaudio\ma_apply_volume_factor_pcm_frames_s24(input_pFrames input_frameCount input_channels input_factor)
+audio.miniaudio\ma_apply_volume_factor_pcm_frames_s24(input_pFrames input_frameCount input_channels input_factor)
 ```
 
 **Implementation in header:** [miniaudio.h:45064](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45064) · [LMX adapter: audio.lm2:41294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41294)
@@ -292,7 +292,7 @@ MA_API void ma_apply_volume_factor_pcm_frames_s32 ( ma_int32 * pFrames , ma_uint
 **Call shape [`ma_apply_volume_factor_pcm_frames_s32`](../audio.lm2#L45748):**
 
 ```lm2
-audio\miniaudio\ma_apply_volume_factor_pcm_frames_s32(input_pFrames input_frameCount input_channels input_factor)
+audio.miniaudio\ma_apply_volume_factor_pcm_frames_s32(input_pFrames input_frameCount input_channels input_factor)
 ```
 
 **Implementation in header:** [miniaudio.h:45069](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45069) · [LMX adapter: audio.lm2:45736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45736)
@@ -323,7 +323,7 @@ MA_API void ma_apply_volume_factor_pcm_frames_u8 ( ma_uint8 * pFrames , ma_uint6
 **Call shape [`ma_apply_volume_factor_pcm_frames_u8`](../audio.lm2#L49101):**
 
 ```lm2
-audio\miniaudio\ma_apply_volume_factor_pcm_frames_u8(input_pFrames input_frameCount input_channels input_factor)
+audio.miniaudio\ma_apply_volume_factor_pcm_frames_u8(input_pFrames input_frameCount input_channels input_factor)
 ```
 
 **Implementation in header:** [miniaudio.h:45054](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45054) · [LMX adapter: audio.lm2:49089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49089)
@@ -353,7 +353,7 @@ MA_API void ma_apply_volume_factor_s16 ( ma_int16 * pSamples , ma_uint64 sampleC
 **Call shape [`ma_apply_volume_factor_s16`](../audio.lm2#L45628):**
 
 ```lm2
-audio\miniaudio\ma_apply_volume_factor_s16(input_pSamples input_sampleCount input_factor)
+audio.miniaudio\ma_apply_volume_factor_s16(input_pSamples input_sampleCount input_factor)
 ```
 
 **Implementation in header:** [miniaudio.h:44996](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44996) · [LMX adapter: audio.lm2:45618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45618)
@@ -383,7 +383,7 @@ MA_API void ma_apply_volume_factor_s24 ( void * pSamples , ma_uint64 sampleCount
 **Call shape [`ma_apply_volume_factor_s24`](../audio.lm2#L41208):**
 
 ```lm2
-audio\miniaudio\ma_apply_volume_factor_s24(input_pSamples input_sampleCount input_factor)
+audio.miniaudio\ma_apply_volume_factor_s24(input_pSamples input_sampleCount input_factor)
 ```
 
 **Implementation in header:** [miniaudio.h:45001](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45001) · [LMX adapter: audio.lm2:41198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41198)
@@ -413,7 +413,7 @@ MA_API void ma_apply_volume_factor_s32 ( ma_int32 * pSamples , ma_uint64 sampleC
 **Call shape [`ma_apply_volume_factor_s32`](../audio.lm2#L45731):**
 
 ```lm2
-audio\miniaudio\ma_apply_volume_factor_s32(input_pSamples input_sampleCount input_factor)
+audio.miniaudio\ma_apply_volume_factor_s32(input_pSamples input_sampleCount input_factor)
 ```
 
 **Implementation in header:** [miniaudio.h:45006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45006) · [LMX adapter: audio.lm2:45721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45721)
@@ -443,7 +443,7 @@ MA_API void ma_apply_volume_factor_u8 ( ma_uint8 * pSamples , ma_uint64 sampleCo
 **Call shape [`ma_apply_volume_factor_u8`](../audio.lm2#L49084):**
 
 ```lm2
-audio\miniaudio\ma_apply_volume_factor_u8(input_pSamples input_sampleCount input_factor)
+audio.miniaudio\ma_apply_volume_factor_u8(input_pSamples input_sampleCount input_factor)
 ```
 
 **Implementation in header:** [miniaudio.h:44991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44991) · [LMX adapter: audio.lm2:49074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49074)
@@ -473,7 +473,7 @@ MA_API ma_result ma_async_notification_event_init ( ma_async_notification_event 
 **Call shape [`ma_async_notification_event_init`](../audio.lm2#L50890):**
 
 ```lm2
-audio\miniaudio\ma_async_notification_event_init(input_pNotificationEvent)
+audio.miniaudio\ma_async_notification_event_init(input_pNotificationEvent)
 ```
 
 **Implementation in header:** [miniaudio.h:18575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18575) · [LMX adapter: audio.lm2:50884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50884)
@@ -503,7 +503,7 @@ MA_API ma_result ma_async_notification_event_signal ( ma_async_notification_even
 **Call shape [`ma_async_notification_event_signal`](../audio.lm2#L50896):**
 
 ```lm2
-audio\miniaudio\ma_async_notification_event_signal(input_pNotificationEvent)
+audio.miniaudio\ma_async_notification_event_signal(input_pNotificationEvent)
 ```
 
 **Implementation in header:** [miniaudio.h:18636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18636) · [LMX adapter: audio.lm2:50884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50884)
@@ -533,7 +533,7 @@ MA_API ma_result ma_async_notification_event_uninit ( ma_async_notification_even
 **Call shape [`ma_async_notification_event_uninit`](../audio.lm2#L50902):**
 
 ```lm2
-audio\miniaudio\ma_async_notification_event_uninit(input_pNotificationEvent)
+audio.miniaudio\ma_async_notification_event_uninit(input_pNotificationEvent)
 ```
 
 **Implementation in header:** [miniaudio.h:18601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18601) · [LMX adapter: audio.lm2:50884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50884)
@@ -563,7 +563,7 @@ MA_API ma_result ma_async_notification_event_wait ( ma_async_notification_event 
 **Call shape [`ma_async_notification_event_wait`](../audio.lm2#L50908):**
 
 ```lm2
-audio\miniaudio\ma_async_notification_event_wait(input_pNotificationEvent)
+audio.miniaudio\ma_async_notification_event_wait(input_pNotificationEvent)
 ```
 
 **Implementation in header:** [miniaudio.h:18619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18619) · [LMX adapter: audio.lm2:50884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50884)
@@ -593,7 +593,7 @@ MA_API ma_result ma_async_notification_poll_init ( ma_async_notification_poll * 
 **Call shape [`ma_async_notification_poll_init`](../audio.lm2#L50919):**
 
 ```lm2
-audio\miniaudio\ma_async_notification_poll_init(input_pNotificationPoll)
+audio.miniaudio\ma_async_notification_poll_init(input_pNotificationPoll)
 ```
 
 **Implementation in header:** [miniaudio.h:18548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18548) · [LMX adapter: audio.lm2:50913](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50913)
@@ -623,7 +623,7 @@ MA_API ma_bool32 ma_async_notification_poll_is_signalled ( const ma_async_notifi
 **Call shape [`ma_async_notification_poll_is_signalled`](../audio.lm2#L49751):**
 
 ```lm2
-audio\miniaudio\ma_async_notification_poll_is_signalled(input_pNotificationPoll)
+audio.miniaudio\ma_async_notification_poll_is_signalled(input_pNotificationPoll)
 ```
 
 **Implementation in header:** [miniaudio.h:18560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18560) · [LMX adapter: audio.lm2:49745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49745)
@@ -653,7 +653,7 @@ MA_API ma_result ma_async_notification_signal ( ma_async_notification * pNotific
 **Call shape [`ma_async_notification_signal`](../audio.lm2#L50879):**
 
 ```lm2
-audio\miniaudio\ma_async_notification_signal(input_pNotification)
+audio.miniaudio\ma_async_notification_signal(input_pNotification)
 ```
 
 **Implementation in header:** [miniaudio.h:18526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18526) · [LMX adapter: audio.lm2:50873](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50873)
@@ -686,7 +686,7 @@ MA_API ma_result ma_audio_buffer_alloc_and_init ( const ma_audio_buffer_config *
 **Call shape [`ma_audio_buffer_alloc_and_init`](../audio.lm2#L41398):**
 
 ```lm2
-audio\miniaudio\ma_audio_buffer_alloc_and_init(input_pConfig input_ppAudioBuffer)
+audio.miniaudio\ma_audio_buffer_alloc_and_init(input_pConfig input_ppAudioBuffer)
 ```
 
 **Implementation in header:** [miniaudio.h:60570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60570) · [LMX adapter: audio.lm2:41387](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41387)
@@ -716,7 +716,7 @@ MA_API ma_bool32 ma_audio_buffer_at_end ( const ma_audio_buffer * pAudioBuffer )
 **Call shape [`ma_audio_buffer_at_end`](../audio.lm2#L49762):**
 
 ```lm2
-audio\miniaudio\ma_audio_buffer_at_end(input_pAudioBuffer)
+audio.miniaudio\ma_audio_buffer_at_end(input_pAudioBuffer)
 ```
 
 **Implementation in header:** [miniaudio.h:60673](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60673) · [LMX adapter: audio.lm2:49756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49756)
@@ -750,7 +750,7 @@ MA_API ma_audio_buffer_config ma_audio_buffer_config_init ( ma_format format , m
 **Call shape [`ma_audio_buffer_config_init`](../audio.lm2#L40556):**
 
 ```lm2
-audio\miniaudio\ma_audio_buffer_config_init(input_format input_channels input_sizeInFrames input_pData input_pAllocationCallbacks)
+audio.miniaudio\ma_audio_buffer_config_init(input_format input_channels input_sizeInFrames input_pData input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [miniaudio.h:60470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60470) · [LMX adapter: audio.lm2:40542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40542)
@@ -781,7 +781,7 @@ MA_API ma_result ma_audio_buffer_get_available_frames ( const ma_audio_buffer * 
 **Call shape [`ma_audio_buffer_get_available_frames`](../audio.lm2#L41411):**
 
 ```lm2
-audio\miniaudio\ma_audio_buffer_get_available_frames(input_pAudioBuffer input_pAvailableFrames)
+audio.miniaudio\ma_audio_buffer_get_available_frames(input_pAudioBuffer input_pAvailableFrames)
 ```
 
 **Implementation in header:** [miniaudio.h:60700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60700) · [LMX adapter: audio.lm2:41403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41403)
@@ -812,7 +812,7 @@ MA_API ma_result ma_audio_buffer_get_cursor_in_pcm_frames ( const ma_audio_buffe
 **Call shape [`ma_audio_buffer_get_cursor_in_pcm_frames`](../audio.lm2#L41423):**
 
 ```lm2
-audio\miniaudio\ma_audio_buffer_get_cursor_in_pcm_frames(input_pAudioBuffer input_pCursor)
+audio.miniaudio\ma_audio_buffer_get_cursor_in_pcm_frames(input_pAudioBuffer input_pCursor)
 ```
 
 **Implementation in header:** [miniaudio.h:60682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60682) · [LMX adapter: audio.lm2:41415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41415)
@@ -843,7 +843,7 @@ MA_API ma_result ma_audio_buffer_get_length_in_pcm_frames ( const ma_audio_buffe
 **Call shape [`ma_audio_buffer_get_length_in_pcm_frames`](../audio.lm2#L41435):**
 
 ```lm2
-audio\miniaudio\ma_audio_buffer_get_length_in_pcm_frames(input_pAudioBuffer input_pLength)
+audio.miniaudio\ma_audio_buffer_get_length_in_pcm_frames(input_pAudioBuffer input_pLength)
 ```
 
 <a id="worked-capi_b126f52c94bace0f"></a>
@@ -853,11 +853,11 @@ The stereo buffer holds 960 samples. Each frame contains one sample from each ch
 
 ```lm2
 BufferFrames:
-    const: sound :@audio\miniaudio\ma_audio_buffer
-    frames :@audio\miniaudio\ma_uint64
-    return: audio\miniaudio\ma_result
+    const: sound :@audio.miniaudio\ma_audio_buffer
+    frames :@audio.miniaudio\ma_uint64
+    return: audio.miniaudio\ma_result
     run:
-        return: audio\miniaudio\ma_audio_buffer_get_length_in_pcm_frames(sound frames)
+        return: audio.miniaudio\ma_audio_buffer_get_length_in_pcm_frames(sound frames)
 ```
 
 On status 0 the length field contains 480 frames.
@@ -890,7 +890,7 @@ MA_API ma_result ma_audio_buffer_init ( const ma_audio_buffer_config * pConfig ,
 **Call shape [`ma_audio_buffer_init`](../audio.lm2#L41374):**
 
 ```lm2
-audio\miniaudio\ma_audio_buffer_init(input_pConfig input_pAudioBuffer)
+audio.miniaudio\ma_audio_buffer_init(input_pConfig input_pAudioBuffer)
 ```
 
 **Implementation in header:** [miniaudio.h:60560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60560) · [LMX adapter: audio.lm2:41365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41365)
@@ -921,7 +921,7 @@ MA_API ma_result ma_audio_buffer_init_copy ( const ma_audio_buffer_config * pCon
 **Call shape [`ma_audio_buffer_init_copy`](../audio.lm2#L41382):**
 
 ```lm2
-audio\miniaudio\ma_audio_buffer_init_copy(input_pConfig input_pAudioBuffer)
+audio.miniaudio\ma_audio_buffer_init_copy(input_pConfig input_pAudioBuffer)
 ```
 
 **Implementation in header:** [miniaudio.h:60565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60565) · [LMX adapter: audio.lm2:41365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41365)
@@ -953,7 +953,7 @@ MA_API ma_result ma_audio_buffer_map ( ma_audio_buffer * pAudioBuffer , void * *
 **Call shape [`ma_audio_buffer_map`](../audio.lm2#L43979):**
 
 ```lm2
-audio\miniaudio\ma_audio_buffer_map(input_pAudioBuffer input_ppFramesOut input_pFrameCount)
+audio.miniaudio\ma_audio_buffer_map(input_pAudioBuffer input_ppFramesOut input_pFrameCount)
 ```
 
 **Implementation in header:** [miniaudio.h:60647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60647) · [LMX adapter: audio.lm2:43968](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43968)
@@ -986,7 +986,7 @@ MA_API ma_uint64 ma_audio_buffer_read_pcm_frames ( ma_audio_buffer * pAudioBuffe
 **Call shape [`ma_audio_buffer_read_pcm_frames`](../audio.lm2#L43903):**
 
 ```lm2
-audio\miniaudio\ma_audio_buffer_read_pcm_frames(input_pAudioBuffer input_pFramesOut input_frameCount input_loop)
+audio.miniaudio\ma_audio_buffer_read_pcm_frames(input_pAudioBuffer input_pFramesOut input_frameCount input_loop)
 ```
 
 <a id="worked-capi_521a9bfbad8a2922"></a>
@@ -996,13 +996,13 @@ Only 80 frames remain in a clip. Reserve space for 256 frames and disable loopin
 
 ```lm2
 ReadTail:
-    clip :@audio\miniaudio\ma_audio_buffer
+    clip :@audio.miniaudio\ma_audio_buffer
     output :@
-    return: audio\miniaudio\ma_uint64
+    return: audio.miniaudio\ma_uint64
     run:
-        requested :audio\miniaudio\ma_uint64 256
-        loop :audio\miniaudio\ma_bool32 0
-        return: audio\miniaudio\ma_audio_buffer_read_pcm_frames(clip output requested loop)
+        requested :audio.miniaudio\ma_uint64 256
+        loop :audio.miniaudio\ma_bool32 0
+        return: audio.miniaudio\ma_audio_buffer_read_pcm_frames(clip output requested loop)
 ```
 
 The method returns 80. Fill the remainder separately, for example with silence.
@@ -1034,7 +1034,7 @@ MA_API ma_bool32 ma_audio_buffer_ref_at_end ( const ma_audio_buffer_ref * pAudio
 **Call shape [`ma_audio_buffer_ref_at_end`](../audio.lm2#L49773):**
 
 ```lm2
-audio\miniaudio\ma_audio_buffer_ref_at_end(input_pAudioBufferRef)
+audio.miniaudio\ma_audio_buffer_ref_at_end(input_pAudioBufferRef)
 ```
 
 **Implementation in header:** [miniaudio.h:60403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60403) · [LMX adapter: audio.lm2:49767](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49767)
@@ -1065,7 +1065,7 @@ MA_API ma_result ma_audio_buffer_ref_get_available_frames ( const ma_audio_buffe
 **Call shape [`ma_audio_buffer_ref_get_available_frames`](../audio.lm2#L41448):**
 
 ```lm2
-audio\miniaudio\ma_audio_buffer_ref_get_available_frames(input_pAudioBufferRef input_pAvailableFrames)
+audio.miniaudio\ma_audio_buffer_ref_get_available_frames(input_pAudioBufferRef input_pAvailableFrames)
 ```
 
 **Implementation in header:** [miniaudio.h:60446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60446) · [LMX adapter: audio.lm2:41440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41440)
@@ -1096,7 +1096,7 @@ MA_API ma_result ma_audio_buffer_ref_get_cursor_in_pcm_frames ( const ma_audio_b
 **Call shape [`ma_audio_buffer_ref_get_cursor_in_pcm_frames`](../audio.lm2#L41460):**
 
 ```lm2
-audio\miniaudio\ma_audio_buffer_ref_get_cursor_in_pcm_frames(input_pAudioBufferRef input_pCursor)
+audio.miniaudio\ma_audio_buffer_ref_get_cursor_in_pcm_frames(input_pAudioBufferRef input_pCursor)
 ```
 
 **Implementation in header:** [miniaudio.h:60412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60412) · [LMX adapter: audio.lm2:41452](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41452)
@@ -1127,7 +1127,7 @@ MA_API ma_result ma_audio_buffer_ref_get_length_in_pcm_frames ( const ma_audio_b
 **Call shape [`ma_audio_buffer_ref_get_length_in_pcm_frames`](../audio.lm2#L41472):**
 
 ```lm2
-audio\miniaudio\ma_audio_buffer_ref_get_length_in_pcm_frames(input_pAudioBufferRef input_pLength)
+audio.miniaudio\ma_audio_buffer_ref_get_length_in_pcm_frames(input_pAudioBufferRef input_pLength)
 ```
 
 **Implementation in header:** [miniaudio.h:60429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60429) · [LMX adapter: audio.lm2:41464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41464)
@@ -1161,7 +1161,7 @@ MA_API ma_result ma_audio_buffer_ref_init ( ma_format format , ma_uint32 channel
 **Call shape [`ma_audio_buffer_ref_init`](../audio.lm2#L40131):**
 
 ```lm2
-audio\miniaudio\ma_audio_buffer_ref_init(input_format input_channels input_pData input_sizeInFrames input_pAudioBufferRef)
+audio.miniaudio\ma_audio_buffer_ref_init(input_format input_channels input_pData input_sizeInFrames input_pAudioBufferRef)
 ```
 
 **Implementation in header:** [miniaudio.h:60243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60243) · [LMX adapter: audio.lm2:40117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40117)
@@ -1185,16 +1185,16 @@ MoreSystemsAudioBufferLoop:
     run:
         samples :[]short [10 20 30 40]
         output :[6]short
-        buffer :audio\miniaudio\ma_audio_buffer_ref
-        Standard\assert(audio\miniaudio\ma_audio_buffer_ref_init(MiniaudioNative\ma_format_s16() 1 @samples[0] 4 @buffer) = MiniaudioNative\MA_SUCCESS())
-        Standard\assert(audio\miniaudio\ma_audio_buffer_ref_read_pcm_frames(@buffer @output[0] 6 MiniaudioNative\MA_TRUE()) = 6)
+        buffer :audio.miniaudio\ma_audio_buffer_ref
+        Standard\assert(audio.miniaudio\ma_audio_buffer_ref_init(MiniaudioNative\ma_format_s16() 1 @samples[0] 4 @buffer) = MiniaudioNative\MA_SUCCESS())
+        Standard\assert(audio.miniaudio\ma_audio_buffer_ref_read_pcm_frames(@buffer @output[0] 6 MiniaudioNative\MA_TRUE()) = 6)
         i :int 0
         while: i < 6
             Standard\assert(output[i] = samples[i % 4])
             i += 1
-        Standard\assert(audio\miniaudio\ma_audio_buffer_ref_seek_to_pcm_frame(@buffer 3) = MiniaudioNative\MA_SUCCESS())
-        Standard\assert(audio\miniaudio\ma_audio_buffer_ref_read_pcm_frames(@buffer @output[0] 2 MiniaudioNative\MA_FALSE()) = 1 && output[0] = 40)
-        audio\miniaudio\ma_audio_buffer_ref_uninit(@buffer)
+        Standard\assert(audio.miniaudio\ma_audio_buffer_ref_seek_to_pcm_frame(@buffer 3) = MiniaudioNative\MA_SUCCESS())
+        Standard\assert(audio.miniaudio\ma_audio_buffer_ref_read_pcm_frames(@buffer @output[0] 2 MiniaudioNative\MA_FALSE()) = 1 && output[0] = 40)
+        audio.miniaudio\ma_audio_buffer_ref_uninit(@buffer)
         Standard\puts("looped PCM = 10, 20, 30, 40, 10, 20")
         return: 0
 ```
@@ -1226,7 +1226,7 @@ MA_API ma_result ma_audio_buffer_ref_map ( ma_audio_buffer_ref * pAudioBufferRef
 **Call shape [`ma_audio_buffer_ref_map`](../audio.lm2#L43995):**
 
 ```lm2
-audio\miniaudio\ma_audio_buffer_ref_map(input_pAudioBufferRef input_ppFramesOut input_pFrameCount)
+audio.miniaudio\ma_audio_buffer_ref_map(input_pAudioBufferRef input_ppFramesOut input_pFrameCount)
 ```
 
 **Implementation in header:** [miniaudio.h:60352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60352) · [LMX adapter: audio.lm2:43984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43984)
@@ -1259,7 +1259,7 @@ MA_API ma_uint64 ma_audio_buffer_ref_read_pcm_frames ( ma_audio_buffer_ref * pAu
 **Call shape [`ma_audio_buffer_ref_read_pcm_frames`](../audio.lm2#L43963):**
 
 ```lm2
-audio\miniaudio\ma_audio_buffer_ref_read_pcm_frames(input_pAudioBufferRef input_pFramesOut input_frameCount input_loop)
+audio.miniaudio\ma_audio_buffer_ref_read_pcm_frames(input_pAudioBufferRef input_pFramesOut input_frameCount input_loop)
 ```
 
 **Implementation in header:** [miniaudio.h:60294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60294) · [LMX adapter: audio.lm2:43949](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43949)
@@ -1290,7 +1290,7 @@ MA_API ma_result ma_audio_buffer_ref_seek_to_pcm_frame ( ma_audio_buffer_ref * p
 **Call shape [`ma_audio_buffer_ref_seek_to_pcm_frame`](../audio.lm2#L43944):**
 
 ```lm2
-audio\miniaudio\ma_audio_buffer_ref_seek_to_pcm_frame(input_pAudioBufferRef input_frameIndex)
+audio.miniaudio\ma_audio_buffer_ref_seek_to_pcm_frame(input_pAudioBufferRef input_frameIndex)
 ```
 
 **Implementation in header:** [miniaudio.h:60337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60337) · [LMX adapter: audio.lm2:43936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43936)
@@ -1322,7 +1322,7 @@ MA_API ma_result ma_audio_buffer_ref_set_data ( ma_audio_buffer_ref * pAudioBuff
 **Call shape [`ma_audio_buffer_ref_set_data`](../audio.lm2#L43918):**
 
 ```lm2
-audio\miniaudio\ma_audio_buffer_ref_set_data(input_pAudioBufferRef input_pData input_sizeInFrames)
+audio.miniaudio\ma_audio_buffer_ref_set_data(input_pAudioBufferRef input_pData input_sizeInFrames)
 ```
 
 **Implementation in header:** [miniaudio.h:60281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60281) · [LMX adapter: audio.lm2:43908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43908)
@@ -1350,7 +1350,7 @@ MA_API void ma_audio_buffer_ref_uninit ( ma_audio_buffer_ref * pAudioBufferRef )
 **Call shape [`ma_audio_buffer_ref_uninit`](../audio.lm2#L50945):**
 
 ```lm2
-audio\miniaudio\ma_audio_buffer_ref_uninit(input_pAudioBufferRef)
+audio.miniaudio\ma_audio_buffer_ref_uninit(input_pAudioBufferRef)
 ```
 
 **Implementation in header:** [miniaudio.h:60272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60272) · [LMX adapter: audio.lm2:50940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50940)
@@ -1383,7 +1383,7 @@ MA_API ma_result ma_audio_buffer_ref_unmap ( ma_audio_buffer_ref * pAudioBufferR
 **Call shape [`ma_audio_buffer_ref_unmap`](../audio.lm2#L43932):**
 
 ```lm2
-audio\miniaudio\ma_audio_buffer_ref_unmap(input_pAudioBufferRef input_frameCount)
+audio.miniaudio\ma_audio_buffer_ref_unmap(input_pAudioBufferRef input_frameCount)
 ```
 
 **Implementation in header:** [miniaudio.h:60381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60381) · [LMX adapter: audio.lm2:43923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43923)
@@ -1414,7 +1414,7 @@ MA_API ma_result ma_audio_buffer_seek_to_pcm_frame ( ma_audio_buffer * pAudioBuf
 **Call shape [`ma_audio_buffer_seek_to_pcm_frame`](../audio.lm2#L43884):**
 
 ```lm2
-audio\miniaudio\ma_audio_buffer_seek_to_pcm_frame(input_pAudioBuffer input_frameIndex)
+audio.miniaudio\ma_audio_buffer_seek_to_pcm_frame(input_pAudioBuffer input_frameIndex)
 ```
 
 **Implementation in header:** [miniaudio.h:60638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60638) · [LMX adapter: audio.lm2:43876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43876)
@@ -1442,7 +1442,7 @@ MA_API void ma_audio_buffer_uninit ( ma_audio_buffer * pAudioBuffer )
 **Call shape [`ma_audio_buffer_uninit`](../audio.lm2#L50929):**
 
 ```lm2
-audio\miniaudio\ma_audio_buffer_uninit(input_pAudioBuffer)
+audio.miniaudio\ma_audio_buffer_uninit(input_pAudioBuffer)
 ```
 
 **Implementation in header:** [miniaudio.h:60619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60619) · [LMX adapter: audio.lm2:50924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50924)
@@ -1470,7 +1470,7 @@ MA_API void ma_audio_buffer_uninit_and_free ( ma_audio_buffer * pAudioBuffer )
 **Call shape [`ma_audio_buffer_uninit_and_free`](../audio.lm2#L50935):**
 
 ```lm2
-audio\miniaudio\ma_audio_buffer_uninit_and_free(input_pAudioBuffer)
+audio.miniaudio\ma_audio_buffer_uninit_and_free(input_pAudioBuffer)
 ```
 
 **Implementation in header:** [miniaudio.h:60624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60624) · [LMX adapter: audio.lm2:50924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50924)
@@ -1503,7 +1503,7 @@ MA_API ma_result ma_audio_buffer_unmap ( ma_audio_buffer * pAudioBuffer , ma_uin
 **Call shape [`ma_audio_buffer_unmap`](../audio.lm2#L43872):**
 
 ```lm2
-audio\miniaudio\ma_audio_buffer_unmap(input_pAudioBuffer input_frameCount)
+audio.miniaudio\ma_audio_buffer_unmap(input_pAudioBuffer input_frameCount)
 ```
 
 **Implementation in header:** [miniaudio.h:60664](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60664) · [LMX adapter: audio.lm2:43863](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43863)
@@ -1533,7 +1533,7 @@ MA_API ma_result ma_biquad_clear_cache ( ma_biquad * pBQ )
 **Call shape [`ma_biquad_clear_cache`](../audio.lm2#L50956):**
 
 ```lm2
-audio\miniaudio\ma_biquad_clear_cache(input_pBQ)
+audio.miniaudio\ma_biquad_clear_cache(input_pBQ)
 ```
 
 **Implementation in header:** [miniaudio.h:47541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-47541) · [LMX adapter: audio.lm2:50950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50950)
@@ -1570,7 +1570,7 @@ MA_API ma_biquad_config ma_biquad_config_init ( ma_format format , ma_uint32 cha
 **Call shape [`ma_biquad_config_init`](../audio.lm2#L40156):**
 
 ```lm2
-audio\miniaudio\ma_biquad_config_init(input_format input_channels input_b0 input_b1 input_b2 input_a0 input_a1 input_a2)
+audio.miniaudio\ma_biquad_config_init(input_format input_channels input_b0 input_b1 input_b2 input_a0 input_a1 input_a2)
 ```
 
 **Implementation in header:** [miniaudio.h:47352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-47352) · [LMX adapter: audio.lm2:40136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40136)
@@ -1601,7 +1601,7 @@ MA_API ma_result ma_biquad_get_heap_size ( const ma_biquad_config * pConfig , si
 **Call shape [`ma_biquad_get_heap_size`](../audio.lm2#L41547):**
 
 ```lm2
-audio\miniaudio\ma_biquad_get_heap_size(input_pConfig input_pHeapSizeInBytes)
+audio.miniaudio\ma_biquad_get_heap_size(input_pConfig input_pHeapSizeInBytes)
 ```
 
 <a id="worked-capi_00dc8acd6a19de15"></a>
@@ -1611,11 +1611,11 @@ A second-order filter section stores two intermediate values per channel. Check 
 
 ```lm2
 BiquadBudget:
-    const: stereo :@audio\miniaudio\ma_biquad_config
+    const: stereo :@audio.miniaudio\ma_biquad_config
     return: int
     run:
         bytes :size_t 0
-        status :audio\miniaudio\ma_result audio\miniaudio\ma_biquad_get_heap_size(stereo, @bytes)
+        status :audio.miniaudio\ma_result audio.miniaudio\ma_biquad_get_heap_size(stereo, @bytes)
         if: status != 0
             return: 0
         return: bytes <= 32
@@ -1650,7 +1650,7 @@ MA_API ma_uint32 ma_biquad_get_latency ( const ma_biquad * pBQ )
 **Call shape [`ma_biquad_get_latency`](../audio.lm2#L49784):**
 
 ```lm2
-audio\miniaudio\ma_biquad_get_latency(input_pBQ)
+audio.miniaudio\ma_biquad_get_latency(input_pBQ)
 ```
 
 **Implementation in header:** [miniaudio.h:47658](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-47658) · [LMX adapter: audio.lm2:49778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49778)
@@ -1682,7 +1682,7 @@ MA_API ma_result ma_biquad_init ( const ma_biquad_config * pConfig , const ma_al
 **Call shape [`ma_biquad_init`](../audio.lm2#L41506):**
 
 ```lm2
-audio\miniaudio\ma_biquad_init(input_pConfig input_pAllocationCallbacks input_pBQ)
+audio.miniaudio\ma_biquad_init(input_pConfig input_pAllocationCallbacks input_pBQ)
 ```
 
 **Implementation in header:** [miniaudio.h:47453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-47453) · [LMX adapter: audio.lm2:41494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41494)
@@ -1714,7 +1714,7 @@ MA_API ma_result ma_biquad_init_preallocated ( const ma_biquad_config * pConfig 
 **Call shape [`ma_biquad_init_preallocated`](../audio.lm2#L41489):**
 
 ```lm2
-audio\miniaudio\ma_biquad_init_preallocated(input_pConfig input_pHeap input_pBQ)
+audio.miniaudio\ma_biquad_init_preallocated(input_pConfig input_pHeap input_pBQ)
 ```
 
 **Implementation in header:** [miniaudio.h:47428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-47428) · [LMX adapter: audio.lm2:41477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41477)
@@ -1750,7 +1750,7 @@ MA_API ma_biquad_node_config ma_biquad_node_config_init ( ma_uint32 channels , f
 **Call shape [`ma_biquad_node_config_init`](../audio.lm2#L40663):**
 
 ```lm2
-audio\miniaudio\ma_biquad_node_config_init(input_channels input_b0 input_b1 input_b2 input_a0 input_a1 input_a2)
+audio.miniaudio\ma_biquad_node_config_init(input_channels input_b0 input_b1 input_b2 input_a0 input_a1 input_a2)
 ```
 
 **Implementation in header:** [miniaudio.h:75926](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75926) · [LMX adapter: audio.lm2:40645](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40645)
@@ -1783,7 +1783,7 @@ MA_API ma_result ma_biquad_node_init ( ma_node_graph * pNodeGraph , const ma_biq
 **Call shape [`ma_biquad_node_init`](../audio.lm2#L46197):**
 
 ```lm2
-audio\miniaudio\ma_biquad_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pNode)
+audio.miniaudio\ma_biquad_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pNode)
 ```
 
 **Implementation in header:** [miniaudio.h:75955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75955) · [LMX adapter: audio.lm2:46182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46182)
@@ -1814,7 +1814,7 @@ MA_API ma_result ma_biquad_node_reinit ( const ma_biquad_config * pConfig , ma_b
 **Call shape [`ma_biquad_node_reinit`](../audio.lm2#L41533):**
 
 ```lm2
-audio\miniaudio\ma_biquad_node_reinit(input_pConfig input_pNode)
+audio.miniaudio\ma_biquad_node_reinit(input_pConfig input_pNode)
 ```
 
 **Implementation in header:** [miniaudio.h:75992](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75992) · [LMX adapter: audio.lm2:41525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41525)
@@ -1843,7 +1843,7 @@ MA_API void ma_biquad_node_uninit ( ma_biquad_node * pNode , const ma_allocation
 **Call shape [`ma_biquad_node_uninit`](../audio.lm2#L44024):**
 
 ```lm2
-audio\miniaudio\ma_biquad_node_uninit(input_pNode input_pAllocationCallbacks)
+audio.miniaudio\ma_biquad_node_uninit(input_pNode input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [miniaudio.h:76001](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76001) · [LMX adapter: audio.lm2:44017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44017)
@@ -1876,7 +1876,7 @@ MA_API ma_result ma_biquad_process_pcm_frames ( ma_biquad * pBQ , void * pFrames
 **Call shape [`ma_biquad_process_pcm_frames`](../audio.lm2#L44043):**
 
 ```lm2
-audio\miniaudio\ma_biquad_process_pcm_frames(input_pBQ input_pFramesOut input_pFramesIn input_frameCount)
+audio.miniaudio\ma_biquad_process_pcm_frames(input_pBQ input_pFramesOut input_pFramesIn input_frameCount)
 ```
 
 **Implementation in header:** [miniaudio.h:47622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-47622) · [LMX adapter: audio.lm2:44029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44029)
@@ -1907,7 +1907,7 @@ MA_API ma_result ma_biquad_reinit ( const ma_biquad_config * pConfig , ma_biquad
 **Call shape [`ma_biquad_reinit`](../audio.lm2#L41520):**
 
 ```lm2
-audio\miniaudio\ma_biquad_reinit(input_pConfig input_pBQ)
+audio.miniaudio\ma_biquad_reinit(input_pConfig input_pBQ)
 ```
 
 **Implementation in header:** [miniaudio.h:47494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-47494) · [LMX adapter: audio.lm2:41511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41511)
@@ -1936,7 +1936,7 @@ MA_API void ma_biquad_uninit ( ma_biquad * pBQ , const ma_allocation_callbacks *
 **Call shape [`ma_biquad_uninit`](../audio.lm2#L44056):**
 
 ```lm2
-audio\miniaudio\ma_biquad_uninit(input_pBQ input_pAllocationCallbacks)
+audio.miniaudio\ma_biquad_uninit(input_pBQ input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [miniaudio.h:47483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-47483) · [LMX adapter: audio.lm2:44048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44048)
@@ -1970,7 +1970,7 @@ MA_API void ma_blend_f32 ( float * pOut , float * pInA , float * pInB , float fa
 **Call shape [`ma_blend_f32`](../audio.lm2#L43858):**
 
 ```lm2
-audio\miniaudio\ma_blend_f32(input_pOut input_pInA input_pInB input_factor input_channels)
+audio.miniaudio\ma_blend_f32(input_pOut input_pInA input_pInB input_factor input_channels)
 ```
 
 **Implementation in header:** [miniaudio.h:59298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59298) · [LMX adapter: audio.lm2:43847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43847)
@@ -2004,7 +2004,7 @@ MA_API ma_bpf2_config ma_bpf2_config_init ( ma_format format , ma_uint32 channel
 **Call shape [`ma_bpf2_config_init`](../audio.lm2#L40244):**
 
 ```lm2
-audio\miniaudio\ma_bpf2_config_init(input_format input_channels input_sampleRate input_cutoffFrequency input_q)
+audio.miniaudio\ma_bpf2_config_init(input_format input_channels input_sampleRate input_cutoffFrequency input_q)
 ```
 
 **Implementation in header:** [miniaudio.h:49384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-49384) · [LMX adapter: audio.lm2:40233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40233)
@@ -2035,7 +2035,7 @@ MA_API ma_result ma_bpf2_get_heap_size ( const ma_bpf2_config * pConfig , size_t
 **Call shape [`ma_bpf2_get_heap_size`](../audio.lm2#L41609):**
 
 ```lm2
-audio\miniaudio\ma_bpf2_get_heap_size(input_pConfig input_pHeapSizeInBytes)
+audio.miniaudio\ma_bpf2_get_heap_size(input_pConfig input_pHeapSizeInBytes)
 ```
 
 **Implementation in header:** [miniaudio.h:49434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-49434) · [LMX adapter: audio.lm2:41600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41600)
@@ -2065,7 +2065,7 @@ MA_API ma_uint32 ma_bpf2_get_latency ( const ma_bpf2 * pBPF )
 **Call shape [`ma_bpf2_get_latency`](../audio.lm2#L49806):**
 
 ```lm2
-audio\miniaudio\ma_bpf2_get_latency(input_pBPF)
+audio.miniaudio\ma_bpf2_get_latency(input_pBPF)
 ```
 
 **Implementation in header:** [miniaudio.h:49542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-49542) · [LMX adapter: audio.lm2:49800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49800)
@@ -2097,7 +2097,7 @@ MA_API ma_result ma_bpf2_init ( const ma_bpf2_config * pConfig , const ma_alloca
 **Call shape [`ma_bpf2_init`](../audio.lm2#L41581):**
 
 ```lm2
-audio\miniaudio\ma_bpf2_init(input_pConfig input_pAllocationCallbacks input_pBPF)
+audio.miniaudio\ma_bpf2_init(input_pConfig input_pAllocationCallbacks input_pBPF)
 ```
 
 **Implementation in header:** [miniaudio.h:49466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-49466) · [LMX adapter: audio.lm2:41569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41569)
@@ -2129,7 +2129,7 @@ MA_API ma_result ma_bpf2_init_preallocated ( const ma_bpf2_config * pConfig , vo
 **Call shape [`ma_bpf2_init_preallocated`](../audio.lm2#L41564):**
 
 ```lm2
-audio\miniaudio\ma_bpf2_init_preallocated(input_pConfig input_pHeap input_pBPF)
+audio.miniaudio\ma_bpf2_init_preallocated(input_pConfig input_pHeap input_pBPF)
 ```
 
 **Implementation in header:** [miniaudio.h:49442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-49442) · [LMX adapter: audio.lm2:41552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41552)
@@ -2162,7 +2162,7 @@ MA_API ma_result ma_bpf2_process_pcm_frames ( ma_bpf2 * pBPF , void * pFramesOut
 **Call shape [`ma_bpf2_process_pcm_frames`](../audio.lm2#L44075):**
 
 ```lm2
-audio\miniaudio\ma_bpf2_process_pcm_frames(input_pBPF input_pFramesOut input_pFramesIn input_frameCount)
+audio.miniaudio\ma_bpf2_process_pcm_frames(input_pBPF input_pFramesOut input_pFramesIn input_frameCount)
 ```
 
 **Implementation in header:** [miniaudio.h:49533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-49533) · [LMX adapter: audio.lm2:44061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44061)
@@ -2193,7 +2193,7 @@ MA_API ma_result ma_bpf2_reinit ( const ma_bpf2_config * pConfig , ma_bpf2 * pBP
 **Call shape [`ma_bpf2_reinit`](../audio.lm2#L41595):**
 
 ```lm2
-audio\miniaudio\ma_bpf2_reinit(input_pConfig input_pBPF)
+audio.miniaudio\ma_bpf2_reinit(input_pConfig input_pBPF)
 ```
 
 **Implementation in header:** [miniaudio.h:49505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-49505) · [LMX adapter: audio.lm2:41586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41586)
@@ -2222,7 +2222,7 @@ MA_API void ma_bpf2_uninit ( ma_bpf2 * pBPF , const ma_allocation_callbacks * pA
 **Call shape [`ma_bpf2_uninit`](../audio.lm2#L44088):**
 
 ```lm2
-audio\miniaudio\ma_bpf2_uninit(input_pBPF input_pAllocationCallbacks)
+audio.miniaudio\ma_bpf2_uninit(input_pBPF input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [miniaudio.h:49496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-49496) · [LMX adapter: audio.lm2:44080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44080)
@@ -2256,7 +2256,7 @@ MA_API ma_bpf_config ma_bpf_config_init ( ma_format format , ma_uint32 channels 
 **Call shape [`ma_bpf_config_init`](../audio.lm2#L40371):**
 
 ```lm2
-audio\miniaudio\ma_bpf_config_init(input_format input_channels input_sampleRate input_cutoffFrequency input_order)
+audio.miniaudio\ma_bpf_config_init(input_format input_channels input_sampleRate input_cutoffFrequency input_order)
 ```
 
 **Implementation in header:** [miniaudio.h:49552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-49552) · [LMX adapter: audio.lm2:40359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40359)
@@ -2287,7 +2287,7 @@ MA_API ma_result ma_bpf_get_heap_size ( const ma_bpf_config * pConfig , size_t *
 **Call shape [`ma_bpf_get_heap_size`](../audio.lm2#L41684):**
 
 ```lm2
-audio\miniaudio\ma_bpf_get_heap_size(input_pConfig input_pHeapSizeInBytes)
+audio.miniaudio\ma_bpf_get_heap_size(input_pConfig input_pHeapSizeInBytes)
 ```
 
 <a id="worked-capi_626020283f98994d"></a>
@@ -2297,11 +2297,11 @@ Configure a second-order band-pass filter at 1000 Hz for speech. Test a 256-byte
 
 ```lm2
 VoiceBand:
-    const: speech :@audio\miniaudio\ma_bpf_config
+    const: speech :@audio.miniaudio\ma_bpf_config
     return: int
     run:
         bytes :size_t 0
-        status :audio\miniaudio\ma_result audio\miniaudio\ma_bpf_get_heap_size(speech, @bytes)
+        status :audio.miniaudio\ma_result audio.miniaudio\ma_bpf_get_heap_size(speech, @bytes)
         if: status != 0
             return: 0
         return: bytes <= 256
@@ -2336,7 +2336,7 @@ MA_API ma_uint32 ma_bpf_get_latency ( const ma_bpf * pBPF )
 **Call shape [`ma_bpf_get_latency`](../audio.lm2#L49795):**
 
 ```lm2
-audio\miniaudio\ma_bpf_get_latency(input_pBPF)
+audio.miniaudio\ma_bpf_get_latency(input_pBPF)
 ```
 
 **Implementation in header:** [miniaudio.h:49855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-49855) · [LMX adapter: audio.lm2:49789](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49789)
@@ -2368,7 +2368,7 @@ MA_API ma_result ma_bpf_init ( const ma_bpf_config * pConfig , const ma_allocati
 **Call shape [`ma_bpf_init`](../audio.lm2#L41643):**
 
 ```lm2
-audio\miniaudio\ma_bpf_init(input_pConfig input_pAllocationCallbacks input_pBPF)
+audio.miniaudio\ma_bpf_init(input_pConfig input_pAllocationCallbacks input_pBPF)
 ```
 
 **Implementation in header:** [miniaudio.h:49743](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-49743) · [LMX adapter: audio.lm2:41631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41631)
@@ -2400,7 +2400,7 @@ MA_API ma_result ma_bpf_init_preallocated ( const ma_bpf_config * pConfig , void
 **Call shape [`ma_bpf_init_preallocated`](../audio.lm2#L41626):**
 
 ```lm2
-audio\miniaudio\ma_bpf_init_preallocated(input_pConfig input_pHeap input_pBPF)
+audio.miniaudio\ma_bpf_init_preallocated(input_pConfig input_pHeap input_pBPF)
 ```
 
 **Implementation in header:** [miniaudio.h:49732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-49732) · [LMX adapter: audio.lm2:41614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41614)
@@ -2433,7 +2433,7 @@ MA_API ma_bpf_node_config ma_bpf_node_config_init ( ma_uint32 channels , ma_uint
 **Call shape [`ma_bpf_node_config_init`](../audio.lm2#L40735):**
 
 ```lm2
-audio\miniaudio\ma_bpf_node_config_init(input_channels input_sampleRate input_cutoffFrequency input_order)
+audio.miniaudio\ma_bpf_node_config_init(input_channels input_sampleRate input_cutoffFrequency input_order)
 ```
 
 **Implementation in header:** [miniaudio.h:76207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76207) · [LMX adapter: audio.lm2:40725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40725)
@@ -2466,7 +2466,7 @@ MA_API ma_result ma_bpf_node_init ( ma_node_graph * pNodeGraph , const ma_bpf_no
 **Call shape [`ma_bpf_node_init`](../audio.lm2#L46217):**
 
 ```lm2
-audio\miniaudio\ma_bpf_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pNode)
+audio.miniaudio\ma_bpf_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pNode)
 ```
 
 **Implementation in header:** [miniaudio.h:76236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76236) · [LMX adapter: audio.lm2:46202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46202)
@@ -2497,7 +2497,7 @@ MA_API ma_result ma_bpf_node_reinit ( const ma_bpf_config * pConfig , ma_bpf_nod
 **Call shape [`ma_bpf_node_reinit`](../audio.lm2#L41670):**
 
 ```lm2
-audio\miniaudio\ma_bpf_node_reinit(input_pConfig input_pNode)
+audio.miniaudio\ma_bpf_node_reinit(input_pConfig input_pNode)
 ```
 
 **Implementation in header:** [miniaudio.h:76273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76273) · [LMX adapter: audio.lm2:41662](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41662)
@@ -2526,7 +2526,7 @@ MA_API void ma_bpf_node_uninit ( ma_bpf_node * pNode , const ma_allocation_callb
 **Call shape [`ma_bpf_node_uninit`](../audio.lm2#L44100):**
 
 ```lm2
-audio\miniaudio\ma_bpf_node_uninit(input_pNode input_pAllocationCallbacks)
+audio.miniaudio\ma_bpf_node_uninit(input_pNode input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [miniaudio.h:76284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76284) · [LMX adapter: audio.lm2:44093](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44093)
@@ -2559,7 +2559,7 @@ MA_API ma_result ma_bpf_process_pcm_frames ( ma_bpf * pBPF , void * pFramesOut ,
 **Call shape [`ma_bpf_process_pcm_frames`](../audio.lm2#L44119):**
 
 ```lm2
-audio\miniaudio\ma_bpf_process_pcm_frames(input_pBPF input_pFramesOut input_pFramesIn input_frameCount)
+audio.miniaudio\ma_bpf_process_pcm_frames(input_pBPF input_pFramesOut input_pFramesIn input_frameCount)
 ```
 
 **Implementation in header:** [miniaudio.h:49795](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-49795) · [LMX adapter: audio.lm2:44105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44105)
@@ -2590,7 +2590,7 @@ MA_API ma_result ma_bpf_reinit ( const ma_bpf_config * pConfig , ma_bpf * pBPF )
 **Call shape [`ma_bpf_reinit`](../audio.lm2#L41657):**
 
 ```lm2
-audio\miniaudio\ma_bpf_reinit(input_pConfig input_pBPF)
+audio.miniaudio\ma_bpf_reinit(input_pConfig input_pBPF)
 ```
 
 **Implementation in header:** [miniaudio.h:49790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-49790) · [LMX adapter: audio.lm2:41648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41648)
@@ -2619,7 +2619,7 @@ MA_API void ma_bpf_uninit ( ma_bpf * pBPF , const ma_allocation_callbacks * pAll
 **Call shape [`ma_bpf_uninit`](../audio.lm2#L44132):**
 
 ```lm2
-audio\miniaudio\ma_bpf_uninit(input_pBPF input_pAllocationCallbacks)
+audio.miniaudio\ma_bpf_uninit(input_pBPF input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [miniaudio.h:49773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-49773) · [LMX adapter: audio.lm2:44124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44124)
@@ -2653,7 +2653,7 @@ MA_API ma_uint32 ma_calculate_buffer_size_in_frames_from_descriptor ( const ma_d
 **Call shape [`ma_calculate_buffer_size_in_frames_from_descriptor`](../audio.lm2#L42014):**
 
 ```lm2
-audio\miniaudio\ma_calculate_buffer_size_in_frames_from_descriptor(input_pDescriptor input_nativeSampleRate input_performanceProfile)
+audio.miniaudio\ma_calculate_buffer_size_in_frames_from_descriptor(input_pDescriptor input_nativeSampleRate input_performanceProfile)
 ```
 
 <details>
@@ -2733,7 +2733,7 @@ MA_API ma_uint32 ma_calculate_buffer_size_in_frames_from_milliseconds ( ma_uint3
 **Call shape [`ma_calculate_buffer_size_in_frames_from_milliseconds`](../audio.lm2#L39709):**
 
 ```lm2
-audio\miniaudio\ma_calculate_buffer_size_in_frames_from_milliseconds(input_bufferSizeInMilliseconds input_sampleRate)
+audio.miniaudio\ma_calculate_buffer_size_in_frames_from_milliseconds(input_bufferSizeInMilliseconds input_sampleRate)
 ```
 
 <a id="worked-capi_68d72b8975512aff"></a>
@@ -2743,11 +2743,11 @@ At 48,000 frames per second, how many frames fit in a 10 millisecond buffer?
 
 ```lm2
 TenMilliseconds:
-    return: audio\miniaudio\ma_uint32
+    return: audio.miniaudio\ma_uint32
     run:
-        duration :audio\miniaudio\ma_uint32 10
-        rate :audio\miniaudio\ma_uint32 48000
-        return: audio\miniaudio\ma_calculate_buffer_size_in_frames_from_milliseconds(duration rate)
+        duration :audio.miniaudio\ma_uint32 10
+        rate :audio.miniaudio\ma_uint32 48000
+        return: audio.miniaudio\ma_calculate_buffer_size_in_frames_from_milliseconds(duration rate)
 ```
 
 The result is 480 frames, or 960 samples in stereo.
@@ -2782,7 +2782,7 @@ MA_API ma_uint32 ma_calculate_buffer_size_in_milliseconds_from_frames ( ma_uint3
 **Call shape [`ma_calculate_buffer_size_in_milliseconds_from_frames`](../audio.lm2#L39697):**
 
 ```lm2
-audio\miniaudio\ma_calculate_buffer_size_in_milliseconds_from_frames(input_bufferSizeInFrames input_sampleRate)
+audio.miniaudio\ma_calculate_buffer_size_in_milliseconds_from_frames(input_bufferSizeInFrames input_sampleRate)
 ```
 
 **Implementation in header:** [miniaudio.h:44763](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44763) · [LMX adapter: audio.lm2:39690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39690)
@@ -2815,7 +2815,7 @@ MA_API void * ma_calloc ( size_t sz , const ma_allocation_callbacks * pAllocatio
 **Call shape [`ma_calloc`](../audio.lm2#L49578):**
 
 ```lm2
-audio\miniaudio\ma_calloc(input_sz input_pAllocationCallbacks)
+audio.miniaudio\ma_calloc(input_sz input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [miniaudio.h:59216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59216) · [LMX adapter: audio.lm2:49569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49569)
@@ -2850,7 +2850,7 @@ MA_API ma_channel_converter_config ma_channel_converter_config_init ( ma_format 
 **Call shape [`ma_channel_converter_config_init`](../audio.lm2#L40596):**
 
 ```lm2
-audio\miniaudio\ma_channel_converter_config_init(input_format input_channelsIn input_pChannelMapIn input_channelsOut input_pChannelMapOut input_mixingMode)
+audio.miniaudio\ma_channel_converter_config_init(input_format input_channelsIn input_pChannelMapIn input_channelsOut input_pChannelMapOut input_mixingMode)
 ```
 
 **Implementation in header:** [miniaudio.h:54590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-54590) · [LMX adapter: audio.lm2:40580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40580)
@@ -2881,7 +2881,7 @@ MA_API ma_result ma_channel_converter_get_heap_size ( const ma_channel_converter
 **Call shape [`ma_channel_converter_get_heap_size`](../audio.lm2#L41735):**
 
 ```lm2
-audio\miniaudio\ma_channel_converter_get_heap_size(input_pConfig input_pHeapSizeInBytes)
+audio.miniaudio\ma_channel_converter_get_heap_size(input_pConfig input_pHeapSizeInBytes)
 ```
 
 <a id="worked-capi_326141c75acdce34"></a>
@@ -2891,11 +2891,11 @@ A stereo-to-mono converter needs room for its mixing coefficients. Supply the co
 
 ```lm2
 MixStereo:
-    const: stereoToMono :@audio\miniaudio\ma_channel_converter_config
+    const: stereoToMono :@audio.miniaudio\ma_channel_converter_config
     return: int
     run:
         bytes :size_t 0
-        status :audio\miniaudio\ma_result audio\miniaudio\ma_channel_converter_get_heap_size(stereoToMono, @bytes)
+        status :audio.miniaudio\ma_result audio.miniaudio\ma_channel_converter_get_heap_size(stereoToMono, @bytes)
         if: status != 0
             return: 0
         return: bytes <= 256
@@ -2932,7 +2932,7 @@ MA_API ma_result ma_channel_converter_get_input_channel_map ( const ma_channel_c
 **Call shape [`ma_channel_converter_get_input_channel_map`](../audio.lm2#L41750):**
 
 ```lm2
-audio\miniaudio\ma_channel_converter_get_input_channel_map(input_pConverter input_pChannelMap input_channelMapCap)
+audio.miniaudio\ma_channel_converter_get_input_channel_map(input_pConverter input_pChannelMap input_channelMapCap)
 ```
 
 **Implementation in header:** [miniaudio.h:56076](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-56076) · [LMX adapter: audio.lm2:41740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41740)
@@ -2964,7 +2964,7 @@ MA_API ma_result ma_channel_converter_get_output_channel_map ( const ma_channel_
 **Call shape [`ma_channel_converter_get_output_channel_map`](../audio.lm2#L41758):**
 
 ```lm2
-audio\miniaudio\ma_channel_converter_get_output_channel_map(input_pConverter input_pChannelMap input_channelMapCap)
+audio.miniaudio\ma_channel_converter_get_output_channel_map(input_pConverter input_pChannelMap input_channelMapCap)
 ```
 
 **Implementation in header:** [miniaudio.h:56087](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-56087) · [LMX adapter: audio.lm2:41740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41740)
@@ -2996,7 +2996,7 @@ MA_API ma_result ma_channel_converter_init ( const ma_channel_converter_config *
 **Call shape [`ma_channel_converter_init`](../audio.lm2#L41720):**
 
 ```lm2
-audio\miniaudio\ma_channel_converter_init(input_pConfig input_pAllocationCallbacks input_pConverter)
+audio.miniaudio\ma_channel_converter_init(input_pConfig input_pAllocationCallbacks input_pConverter)
 ```
 
 **Implementation in header:** [miniaudio.h:55687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-55687) · [LMX adapter: audio.lm2:41707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41707)
@@ -3028,7 +3028,7 @@ MA_API ma_result ma_channel_converter_init_preallocated ( const ma_channel_conve
 **Call shape [`ma_channel_converter_init_preallocated`](../audio.lm2#L41702):**
 
 ```lm2
-audio\miniaudio\ma_channel_converter_init_preallocated(input_pConfig input_pHeap input_pConverter)
+audio.miniaudio\ma_channel_converter_init_preallocated(input_pConfig input_pHeap input_pConverter)
 ```
 
 **Implementation in header:** [miniaudio.h:55466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-55466) · [LMX adapter: audio.lm2:41689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41689)
@@ -3061,7 +3061,7 @@ MA_API ma_result ma_channel_converter_process_pcm_frames ( ma_channel_converter 
 **Call shape [`ma_channel_converter_process_pcm_frames`](../audio.lm2#L44151):**
 
 ```lm2
-audio\miniaudio\ma_channel_converter_process_pcm_frames(input_pConverter input_pFramesOut input_pFramesIn input_frameCount)
+audio.miniaudio\ma_channel_converter_process_pcm_frames(input_pConverter input_pFramesOut input_pFramesIn input_frameCount)
 ```
 
 **Implementation in header:** [miniaudio.h:56047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-56047) · [LMX adapter: audio.lm2:44137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44137)
@@ -3090,7 +3090,7 @@ MA_API void ma_channel_converter_uninit ( ma_channel_converter * pConverter , co
 **Call shape [`ma_channel_converter_uninit`](../audio.lm2#L44164):**
 
 ```lm2
-audio\miniaudio\ma_channel_converter_uninit(input_pConverter input_pAllocationCallbacks)
+audio.miniaudio\ma_channel_converter_uninit(input_pConverter input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [miniaudio.h:55717](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-55717) · [LMX adapter: audio.lm2:44156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44156)
@@ -3124,7 +3124,7 @@ MA_API ma_bool32 ma_channel_map_contains_channel_position ( ma_uint32 channels ,
 **Call shape [`ma_channel_map_contains_channel_position`](../audio.lm2#L40806):**
 
 ```lm2
-audio\miniaudio\ma_channel_map_contains_channel_position(input_channels input_pChannelMap input_channelPosition)
+audio.miniaudio\ma_channel_map_contains_channel_position(input_channels input_pChannelMap input_channelPosition)
 ```
 
 <details>
@@ -3163,7 +3163,7 @@ MA_API void ma_channel_map_copy ( ma_channel * pOut , const ma_channel * pIn , m
 **Call shape [`ma_channel_map_copy`](../audio.lm2#L44190):**
 
 ```lm2
-audio\miniaudio\ma_channel_map_copy(input_pOut input_pIn input_channels)
+audio.miniaudio\ma_channel_map_copy(input_pOut input_pIn input_channels)
 ```
 
 <details>
@@ -3203,7 +3203,7 @@ MA_API void ma_channel_map_copy_or_default ( ma_channel * pOut , size_t channelM
 **Call shape [`ma_channel_map_copy_or_default`](../audio.lm2#L44206):**
 
 ```lm2
-audio\miniaudio\ma_channel_map_copy_or_default(input_pOut input_channelMapCapOut input_pIn input_channels)
+audio.miniaudio\ma_channel_map_copy_or_default(input_pOut input_channelMapCapOut input_pIn input_channels)
 ```
 
 <details>
@@ -3245,7 +3245,7 @@ MA_API ma_bool32 ma_channel_map_find_channel_position ( ma_uint32 channels , con
 **Call shape [`ma_channel_map_find_channel_position`](../audio.lm2#L40825):**
 
 ```lm2
-audio\miniaudio\ma_channel_map_find_channel_position(input_channels input_pChannelMap input_channelPosition input_pChannelIndex)
+audio.miniaudio\ma_channel_map_find_channel_position(input_channels input_pChannelMap input_channelPosition input_pChannelIndex)
 ```
 
 <details>
@@ -3286,7 +3286,7 @@ MA_API ma_channel ma_channel_map_get_channel ( const ma_channel * pChannelMap , 
 **Call shape [`ma_channel_map_get_channel`](../audio.lm2#L41795):**
 
 ```lm2
-audio\miniaudio\ma_channel_map_get_channel(input_pChannelMap input_channelCount input_channelIndex)
+audio.miniaudio\ma_channel_map_get_channel(input_pChannelMap input_channelCount input_channelIndex)
 ```
 
 <details>
@@ -3324,7 +3324,7 @@ MA_API void ma_channel_map_init_blank ( ma_channel * pChannelMap , ma_uint32 cha
 **Call shape [`ma_channel_map_init_blank`](../audio.lm2#L44176):**
 
 ```lm2
-audio\miniaudio\ma_channel_map_init_blank(input_pChannelMap input_channels)
+audio.miniaudio\ma_channel_map_init_blank(input_pChannelMap input_channels)
 ```
 
 <details>
@@ -3364,7 +3364,7 @@ MA_API void ma_channel_map_init_standard ( ma_standard_channel_map standardChann
 **Call shape [`ma_channel_map_init_standard`](../audio.lm2#L40640):**
 
 ```lm2
-audio\miniaudio\ma_channel_map_init_standard(input_standardChannelMap input_pChannelMap input_channelMapCap input_channels)
+audio.miniaudio\ma_channel_map_init_standard(input_standardChannelMap input_pChannelMap input_channelMapCap input_channels)
 ```
 
 <details>
@@ -3404,7 +3404,7 @@ MA_API ma_bool32 ma_channel_map_is_blank ( const ma_channel * pChannelMap , ma_u
 **Call shape [`ma_channel_map_is_blank`](../audio.lm2#L41772):**
 
 ```lm2
-audio\miniaudio\ma_channel_map_is_blank(input_pChannelMap input_channels)
+audio.miniaudio\ma_channel_map_is_blank(input_pChannelMap input_channels)
 ```
 
 <details>
@@ -3445,7 +3445,7 @@ MA_API ma_bool32 ma_channel_map_is_equal ( const ma_channel * pChannelMapA , con
 **Call shape [`ma_channel_map_is_equal`](../audio.lm2#L41830):**
 
 ```lm2
-audio\miniaudio\ma_channel_map_is_equal(input_pChannelMapA input_pChannelMapB input_channels)
+audio.miniaudio\ma_channel_map_is_equal(input_pChannelMapA input_pChannelMapB input_channels)
 ```
 
 <details>
@@ -3487,7 +3487,7 @@ MA_API ma_bool32 ma_channel_map_is_valid ( const ma_channel * pChannelMap , ma_u
 **Call shape [`ma_channel_map_is_valid`](../audio.lm2#L41780):**
 
 ```lm2
-audio\miniaudio\ma_channel_map_is_valid(input_pChannelMap input_channels)
+audio.miniaudio\ma_channel_map_is_valid(input_pChannelMap input_channels)
 ```
 
 <details>
@@ -3536,7 +3536,7 @@ MA_API size_t ma_channel_map_to_string ( const ma_channel * pChannelMap , ma_uin
 **Call shape [`ma_channel_map_to_string`](../audio.lm2#L41814):**
 
 ```lm2
-audio\miniaudio\ma_channel_map_to_string(input_pChannelMap input_channels input_pBufferOut input_bufferCap)
+audio.miniaudio\ma_channel_map_to_string(input_pChannelMap input_channels input_pBufferOut input_bufferCap)
 ```
 
 <details>
@@ -3577,7 +3577,7 @@ MA_API const char * ma_channel_position_to_string ( ma_channel channel )
 **Call shape [`ma_channel_position_to_string`](../audio.lm2#L39631):**
 
 ```lm2
-audio\miniaudio\ma_channel_position_to_string(input_channel)
+audio.miniaudio\ma_channel_position_to_string(input_channel)
 ```
 
 <a id="worked-capi_4f1541dc58a1e028"></a>
@@ -3589,8 +3589,8 @@ Label the front left speaker. The miniaudio channel enumeration assigns it value
 ChannelName:
     return: const: @char
     run:
-        channel :audio\miniaudio\ma_channel 2
-        return: audio\miniaudio\ma_channel_position_to_string(channel)
+        channel :audio.miniaudio\ma_channel 2
+        return: audio.miniaudio\ma_channel_position_to_string(channel)
 ```
 
 The result is CHANNEL_FRONT_LEFT, the speaker’s position label.
@@ -3624,7 +3624,7 @@ MA_API void ma_clip_pcm_frames ( void * pDst , const void * pSrc , ma_uint64 fra
 **Call shape [`ma_clip_pcm_frames`](../audio.lm2#L41068):**
 
 ```lm2
-audio\miniaudio\ma_clip_pcm_frames(input_pDst input_pSrc input_frameCount input_format input_channels)
+audio.miniaudio\ma_clip_pcm_frames(input_pDst input_pSrc input_frameCount input_format input_channels)
 ```
 
 **Implementation in header:** [miniaudio.h:44879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44879) · [LMX adapter: audio.lm2:41054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41054)
@@ -3654,7 +3654,7 @@ MA_API void ma_clip_samples_f32 ( float * pDst , const float * pSrc , ma_uint64 
 **Call shape [`ma_clip_samples_f32`](../audio.lm2#L43701):**
 
 ```lm2
-audio\miniaudio\ma_clip_samples_f32(input_pDst input_pSrc input_count)
+audio.miniaudio\ma_clip_samples_f32(input_pDst input_pSrc input_count)
 ```
 
 **Implementation in header:** [miniaudio.h:44867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44867) · [LMX adapter: audio.lm2:43691](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43691)
@@ -3684,7 +3684,7 @@ MA_API void ma_clip_samples_s16 ( ma_int16 * pDst , const ma_int32 * pSrc , ma_u
 **Call shape [`ma_clip_samples_s16`](../audio.lm2#L45698):**
 
 ```lm2
-audio\miniaudio\ma_clip_samples_s16(input_pDst input_pSrc input_count)
+audio.miniaudio\ma_clip_samples_s16(input_pDst input_pSrc input_count)
 ```
 
 **Implementation in header:** [miniaudio.h:44828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44828) · [LMX adapter: audio.lm2:45688](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45688)
@@ -3714,7 +3714,7 @@ MA_API void ma_clip_samples_s24 ( ma_uint8 * pDst , const ma_int64 * pSrc , ma_u
 **Call shape [`ma_clip_samples_s24`](../audio.lm2#L49150):**
 
 ```lm2
-audio\miniaudio\ma_clip_samples_s24(input_pDst input_pSrc input_count)
+audio.miniaudio\ma_clip_samples_s24(input_pDst input_pSrc input_count)
 ```
 
 **Implementation in header:** [miniaudio.h:44840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44840) · [LMX adapter: audio.lm2:49140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49140)
@@ -3744,7 +3744,7 @@ MA_API void ma_clip_samples_s32 ( ma_int32 * pDst , const ma_int64 * pSrc , ma_u
 **Call shape [`ma_clip_samples_s32`](../audio.lm2#L45801):**
 
 ```lm2
-audio\miniaudio\ma_clip_samples_s32(input_pDst input_pSrc input_count)
+audio.miniaudio\ma_clip_samples_s32(input_pDst input_pSrc input_count)
 ```
 
 **Implementation in header:** [miniaudio.h:44855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44855) · [LMX adapter: audio.lm2:45791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45791)
@@ -3776,7 +3776,7 @@ MA_API void ma_clip_samples_u8 ( ma_uint8 * pDst , const ma_int16 * pSrc , ma_ui
 **Call shape [`ma_clip_samples_u8`](../audio.lm2#L49117):**
 
 ```lm2
-audio\miniaudio\ma_clip_samples_u8(input_pDst input_pSrc input_count)
+audio.miniaudio\ma_clip_samples_u8(input_pDst input_pSrc input_count)
 ```
 
 **Implementation in header:** [miniaudio.h:44816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44816) · [LMX adapter: audio.lm2:49106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49106)
@@ -3806,7 +3806,7 @@ MA_API ma_context_config ma_context_config_init ( void )
 **Call shape [`ma_context_config_init`](../audio.lm2#L49641):**
 
 ```lm2
-audio\miniaudio\ma_context_config_init()
+audio.miniaudio\ma_context_config_init()
 ```
 
 <details>
@@ -3860,7 +3860,7 @@ MA_API ma_result ma_context_enumerate_devices ( ma_context * pContext , ma_enum_
 **Call shape [`ma_context_enumerate_devices`](../audio.lm2#L44240):**
 
 ```lm2
-audio\miniaudio\ma_context_enumerate_devices(input_pContext input_callback input_pUserData)
+audio.miniaudio\ma_context_enumerate_devices(input_pContext input_callback input_pUserData)
 ```
 
 <details>
@@ -3956,7 +3956,7 @@ MA_API ma_result ma_context_get_device_info ( ma_context * pContext , ma_device_
 **Call shape [`ma_context_get_device_info`](../audio.lm2#L44225):**
 
 ```lm2
-audio\miniaudio\ma_context_get_device_info(input_pContext input_deviceType input_pDeviceID input_pDeviceInfo)
+audio.miniaudio\ma_context_get_device_info(input_pContext input_deviceType input_pDeviceID input_pDeviceInfo)
 ```
 
 <details>
@@ -4050,7 +4050,7 @@ The available audio interfaces depend on the system. Example license — Unlicen
 **Call shape [`ma_context_get_devices`](../audio.lm2#L44283):**
 
 ```lm2
-audio\miniaudio\ma_context_get_devices(input_pContext input_ppPlaybackDeviceInfos input_pPlaybackDeviceCount input_ppCaptureDeviceInfos input_pCaptureDeviceCount)
+audio.miniaudio\ma_context_get_devices(input_pContext input_ppPlaybackDeviceInfos input_pPlaybackDeviceCount input_ppCaptureDeviceInfos input_pCaptureDeviceCount)
 ```
 
 <details>
@@ -4132,7 +4132,7 @@ MA_API ma_log * ma_context_get_log ( ma_context * pContext )
 **Call shape [`ma_context_get_log`](../audio.lm2#L50989):**
 
 ```lm2
-audio\miniaudio\ma_context_get_log(input_pContext)
+audio.miniaudio\ma_context_get_log(input_pContext)
 ```
 
 <details>
@@ -4204,7 +4204,7 @@ The available audio interfaces depend on the system. Example license — Unlicen
 **Call shape [`ma_context_init`](../audio.lm2#L39904):**
 
 ```lm2
-audio\miniaudio\ma_context_init(input_backends input_backendCount input_pConfig input_pContext)
+audio.miniaudio\ma_context_init(input_backends input_backendCount input_pConfig input_pContext)
 ```
 
 <details>
@@ -4440,7 +4440,7 @@ MA_API ma_bool32 ma_context_is_loopback_supported ( ma_context * pContext )
 **Call shape [`ma_context_is_loopback_supported`](../audio.lm2#L50967):**
 
 ```lm2
-audio\miniaudio\ma_context_is_loopback_supported(input_pContext)
+audio.miniaudio\ma_context_is_loopback_supported(input_pContext)
 ```
 
 <details>
@@ -4484,7 +4484,7 @@ MA_API size_t ma_context_sizeof ( void )
 **Call shape [`ma_context_sizeof`](../audio.lm2#L49740):**
 
 ```lm2
-audio\miniaudio\ma_context_sizeof()
+audio.miniaudio\ma_context_sizeof()
 ```
 
 <details>
@@ -4541,7 +4541,7 @@ The available audio interfaces depend on the system. Example license — Unlicen
 **Call shape [`ma_context_uninit`](../audio.lm2#L50978):**
 
 ```lm2
-audio\miniaudio\ma_context_uninit(input_pContext)
+audio.miniaudio\ma_context_uninit(input_pContext)
 ```
 
 <details>
@@ -4603,7 +4603,7 @@ MA_API ma_uint64 ma_convert_frames ( void * pOut , ma_uint64 frameCountOut , ma_
 **Call shape [`ma_convert_frames`](../audio.lm2#L41289):**
 
 ```lm2
-audio\miniaudio\ma_convert_frames(input_pOut input_frameCountOut input_formatOut input_channelsOut input_sampleRateOut input_pIn input_frameCountIn input_formatIn input_channelsIn input_sampleRateIn)
+audio.miniaudio\ma_convert_frames(input_pOut input_frameCountOut input_formatOut input_channelsOut input_sampleRateOut input_pIn input_frameCountIn input_formatIn input_channelsIn input_sampleRateIn)
 ```
 
 <details>
@@ -4646,7 +4646,7 @@ MA_API ma_uint64 ma_convert_frames_ex ( void * pOut , ma_uint64 frameCountOut , 
 **Call shape [`ma_convert_frames_ex`](../audio.lm2#L41193):**
 
 ```lm2
-audio\miniaudio\ma_convert_frames_ex(input_pOut input_frameCountOut input_pIn input_frameCountIn input_pConfig)
+audio.miniaudio\ma_convert_frames_ex(input_pOut input_frameCountOut input_pIn input_frameCountIn input_pConfig)
 ```
 
 **Implementation in header:** [miniaudio.h:58248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58248) · [LMX adapter: audio.lm2:41178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41178)
@@ -4680,7 +4680,7 @@ MA_API void ma_convert_pcm_frames_format ( void * pOut , ma_format formatOut , c
 **Call shape [`ma_convert_pcm_frames_format`](../audio.lm2#L41173):**
 
 ```lm2
-audio\miniaudio\ma_convert_pcm_frames_format(input_pOut input_formatOut input_pIn input_formatIn input_frameCount input_channels input_ditherMode)
+audio.miniaudio\ma_convert_pcm_frames_format(input_pOut input_formatOut input_pIn input_formatIn input_frameCount input_channels input_ditherMode)
 ```
 
 **Implementation in header:** [miniaudio.h:47236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-47236) · [LMX adapter: audio.lm2:41156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41156)
@@ -4713,7 +4713,7 @@ MA_API void ma_copy_and_apply_volume_and_clip_pcm_frames ( void * pDst , const v
 **Call shape [`ma_copy_and_apply_volume_and_clip_pcm_frames`](../audio.lm2#L41090):**
 
 ```lm2
-audio\miniaudio\ma_copy_and_apply_volume_and_clip_pcm_frames(input_pDst input_pSrc input_frameCount input_format input_channels input_volume)
+audio.miniaudio\ma_copy_and_apply_volume_and_clip_pcm_frames(input_pDst input_pSrc input_frameCount input_format input_channels input_volume)
 ```
 
 **Implementation in header:** [miniaudio.h:45206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45206) · [LMX adapter: audio.lm2:41073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41073)
@@ -4744,7 +4744,7 @@ MA_API void ma_copy_and_apply_volume_and_clip_samples_f32 ( float * pDst , const
 **Call shape [`ma_copy_and_apply_volume_and_clip_samples_f32`](../audio.lm2#L43719):**
 
 ```lm2
-audio\miniaudio\ma_copy_and_apply_volume_and_clip_samples_f32(input_pDst input_pSrc input_count input_volume)
+audio.miniaudio\ma_copy_and_apply_volume_and_clip_samples_f32(input_pDst input_pSrc input_count input_volume)
 ```
 
 **Implementation in header:** [miniaudio.h:45192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45192) · [LMX adapter: audio.lm2:43706](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43706)
@@ -4775,7 +4775,7 @@ MA_API void ma_copy_and_apply_volume_and_clip_samples_s16 ( ma_int16 * pDst , co
 **Call shape [`ma_copy_and_apply_volume_and_clip_samples_s16`](../audio.lm2#L45716):**
 
 ```lm2
-audio\miniaudio\ma_copy_and_apply_volume_and_clip_samples_s16(input_pDst input_pSrc input_count input_volume)
+audio.miniaudio\ma_copy_and_apply_volume_and_clip_samples_s16(input_pDst input_pSrc input_count input_volume)
 ```
 
 **Implementation in header:** [miniaudio.h:45144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45144) · [LMX adapter: audio.lm2:45703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45703)
@@ -4806,7 +4806,7 @@ MA_API void ma_copy_and_apply_volume_and_clip_samples_s24 ( ma_uint8 * pDst , co
 **Call shape [`ma_copy_and_apply_volume_and_clip_samples_s24`](../audio.lm2#L49168):**
 
 ```lm2
-audio\miniaudio\ma_copy_and_apply_volume_and_clip_samples_s24(input_pDst input_pSrc input_count input_volume)
+audio.miniaudio\ma_copy_and_apply_volume_and_clip_samples_s24(input_pDst input_pSrc input_count input_volume)
 ```
 
 **Implementation in header:** [miniaudio.h:45159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45159) · [LMX adapter: audio.lm2:49155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49155)
@@ -4837,7 +4837,7 @@ MA_API void ma_copy_and_apply_volume_and_clip_samples_s32 ( ma_int32 * pDst , co
 **Call shape [`ma_copy_and_apply_volume_and_clip_samples_s32`](../audio.lm2#L45819):**
 
 ```lm2
-audio\miniaudio\ma_copy_and_apply_volume_and_clip_samples_s32(input_pDst input_pSrc input_count input_volume)
+audio.miniaudio\ma_copy_and_apply_volume_and_clip_samples_s32(input_pDst input_pSrc input_count input_volume)
 ```
 
 **Implementation in header:** [miniaudio.h:45177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45177) · [LMX adapter: audio.lm2:45806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45806)
@@ -4868,7 +4868,7 @@ MA_API void ma_copy_and_apply_volume_and_clip_samples_u8 ( ma_uint8 * pDst , con
 **Call shape [`ma_copy_and_apply_volume_and_clip_samples_u8`](../audio.lm2#L49135):**
 
 ```lm2
-audio\miniaudio\ma_copy_and_apply_volume_and_clip_samples_u8(input_pDst input_pSrc input_count input_volume)
+audio.miniaudio\ma_copy_and_apply_volume_and_clip_samples_u8(input_pDst input_pSrc input_count input_volume)
 ```
 
 **Implementation in header:** [miniaudio.h:45129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45129) · [LMX adapter: audio.lm2:49122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49122)
@@ -4899,7 +4899,7 @@ MA_API void ma_copy_and_apply_volume_factor_f32 ( float * pSamplesOut , const fl
 **Call shape [`ma_copy_and_apply_volume_factor_f32`](../audio.lm2#L43735):**
 
 ```lm2
-audio\miniaudio\ma_copy_and_apply_volume_factor_f32(input_pSamplesOut input_pSamplesIn input_sampleCount input_factor)
+audio.miniaudio\ma_copy_and_apply_volume_factor_f32(input_pSamplesOut input_pSamplesIn input_sampleCount input_factor)
 ```
 
 **Implementation in header:** [miniaudio.h:44967](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44967) · [LMX adapter: audio.lm2:43723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43723)
@@ -4932,7 +4932,7 @@ MA_API void ma_copy_and_apply_volume_factor_pcm_frames ( void * pFramesOut , con
 **Call shape [`ma_copy_and_apply_volume_factor_pcm_frames`](../audio.lm2#L41111):**
 
 ```lm2
-audio\miniaudio\ma_copy_and_apply_volume_factor_pcm_frames(input_pFramesOut input_pFramesIn input_frameCount input_format input_channels input_factor)
+audio.miniaudio\ma_copy_and_apply_volume_factor_pcm_frames(input_pFramesOut input_pFramesIn input_frameCount input_format input_channels input_factor)
 ```
 
 **Implementation in header:** [miniaudio.h:45041](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45041) · [LMX adapter: audio.lm2:41094](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41094)
@@ -4964,7 +4964,7 @@ MA_API void ma_copy_and_apply_volume_factor_pcm_frames_f32 ( float * pFramesOut 
 **Call shape [`ma_copy_and_apply_volume_factor_pcm_frames_f32`](../audio.lm2#L43776):**
 
 ```lm2
-audio\miniaudio\ma_copy_and_apply_volume_factor_pcm_frames_f32(input_pFramesOut input_pFramesIn input_frameCount input_channels input_factor)
+audio.miniaudio\ma_copy_and_apply_volume_factor_pcm_frames_f32(input_pFramesOut input_pFramesIn input_frameCount input_channels input_factor)
 ```
 
 **Implementation in header:** [miniaudio.h:45036](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45036) · [LMX adapter: audio.lm2:43760](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43760)
@@ -4996,7 +4996,7 @@ MA_API void ma_copy_and_apply_volume_factor_pcm_frames_s16 ( ma_int16 * pFramesO
 **Call shape [`ma_copy_and_apply_volume_factor_pcm_frames_s16`](../audio.lm2#L45683):**
 
 ```lm2
-audio\miniaudio\ma_copy_and_apply_volume_factor_pcm_frames_s16(input_pFramesOut input_pFramesIn input_frameCount input_channels input_factor)
+audio.miniaudio\ma_copy_and_apply_volume_factor_pcm_frames_s16(input_pFramesOut input_pFramesIn input_frameCount input_channels input_factor)
 ```
 
 **Implementation in header:** [miniaudio.h:45021](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45021) · [LMX adapter: audio.lm2:45667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45667)
@@ -5028,7 +5028,7 @@ MA_API void ma_copy_and_apply_volume_factor_pcm_frames_s24 ( void * pFramesOut ,
 **Call shape [`ma_copy_and_apply_volume_factor_pcm_frames_s24`](../audio.lm2#L41131):**
 
 ```lm2
-audio\miniaudio\ma_copy_and_apply_volume_factor_pcm_frames_s24(input_pFramesOut input_pFramesIn input_frameCount input_channels input_factor)
+audio.miniaudio\ma_copy_and_apply_volume_factor_pcm_frames_s24(input_pFramesOut input_pFramesIn input_frameCount input_channels input_factor)
 ```
 
 **Implementation in header:** [miniaudio.h:45026](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45026) · [LMX adapter: audio.lm2:41116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41116)
@@ -5060,7 +5060,7 @@ MA_API void ma_copy_and_apply_volume_factor_pcm_frames_s32 ( ma_int32 * pFramesO
 **Call shape [`ma_copy_and_apply_volume_factor_pcm_frames_s32`](../audio.lm2#L45786):**
 
 ```lm2
-audio\miniaudio\ma_copy_and_apply_volume_factor_pcm_frames_s32(input_pFramesOut input_pFramesIn input_frameCount input_channels input_factor)
+audio.miniaudio\ma_copy_and_apply_volume_factor_pcm_frames_s32(input_pFramesOut input_pFramesIn input_frameCount input_channels input_factor)
 ```
 
 **Implementation in header:** [miniaudio.h:45031](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45031) · [LMX adapter: audio.lm2:45770](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45770)
@@ -5092,7 +5092,7 @@ MA_API void ma_copy_and_apply_volume_factor_pcm_frames_u8 ( ma_uint8 * pFramesOu
 **Call shape [`ma_copy_and_apply_volume_factor_pcm_frames_u8`](../audio.lm2#L49207):**
 
 ```lm2
-audio\miniaudio\ma_copy_and_apply_volume_factor_pcm_frames_u8(input_pFramesOut input_pFramesIn input_frameCount input_channels input_factor)
+audio.miniaudio\ma_copy_and_apply_volume_factor_pcm_frames_u8(input_pFramesOut input_pFramesIn input_frameCount input_channels input_factor)
 ```
 
 **Implementation in header:** [miniaudio.h:45016](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45016) · [LMX adapter: audio.lm2:49191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49191)
@@ -5124,7 +5124,7 @@ MA_API void ma_copy_and_apply_volume_factor_per_channel_f32 ( float * pFramesOut
 **Call shape [`ma_copy_and_apply_volume_factor_per_channel_f32`](../audio.lm2#L43796):**
 
 ```lm2
-audio\miniaudio\ma_copy_and_apply_volume_factor_per_channel_f32(input_pFramesOut input_pFramesIn input_frameCount input_channels input_pChannelGains)
+audio.miniaudio\ma_copy_and_apply_volume_factor_per_channel_f32(input_pFramesOut input_pFramesIn input_frameCount input_channels input_pChannelGains)
 ```
 
 **Implementation in header:** [miniaudio.h:45085](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45085) · [LMX adapter: audio.lm2:43781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43781)
@@ -5155,7 +5155,7 @@ MA_API void ma_copy_and_apply_volume_factor_s16 ( ma_int16 * pSamplesOut , const
 **Call shape [`ma_copy_and_apply_volume_factor_s16`](../audio.lm2#L45662):**
 
 ```lm2
-audio\miniaudio\ma_copy_and_apply_volume_factor_s16(input_pSamplesOut input_pSamplesIn input_sampleCount input_factor)
+audio.miniaudio\ma_copy_and_apply_volume_factor_s16(input_pSamplesOut input_pSamplesIn input_sampleCount input_factor)
 ```
 
 **Implementation in header:** [miniaudio.h:44916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44916) · [LMX adapter: audio.lm2:45650](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45650)
@@ -5186,7 +5186,7 @@ MA_API void ma_copy_and_apply_volume_factor_s24 ( void * pSamplesOut , const voi
 **Call shape [`ma_copy_and_apply_volume_factor_s24`](../audio.lm2#L40842):**
 
 ```lm2
-audio\miniaudio\ma_copy_and_apply_volume_factor_s24(input_pSamplesOut input_pSamplesIn input_sampleCount input_factor)
+audio.miniaudio\ma_copy_and_apply_volume_factor_s24(input_pSamplesOut input_pSamplesIn input_sampleCount input_factor)
 ```
 
 **Implementation in header:** [miniaudio.h:44929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44929) · [LMX adapter: audio.lm2:40830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40830)
@@ -5217,7 +5217,7 @@ MA_API void ma_copy_and_apply_volume_factor_s32 ( ma_int32 * pSamplesOut , const
 **Call shape [`ma_copy_and_apply_volume_factor_s32`](../audio.lm2#L45765):**
 
 ```lm2
-audio\miniaudio\ma_copy_and_apply_volume_factor_s32(input_pSamplesOut input_pSamplesIn input_sampleCount input_factor)
+audio.miniaudio\ma_copy_and_apply_volume_factor_s32(input_pSamplesOut input_pSamplesIn input_sampleCount input_factor)
 ```
 
 **Implementation in header:** [miniaudio.h:44954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44954) · [LMX adapter: audio.lm2:45753](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45753)
@@ -5250,7 +5250,7 @@ MA_API void ma_copy_and_apply_volume_factor_u8 ( ma_uint8 * pSamplesOut , const 
 **Call shape [`ma_copy_and_apply_volume_factor_u8`](../audio.lm2#L49186):**
 
 ```lm2
-audio\miniaudio\ma_copy_and_apply_volume_factor_u8(input_pSamplesOut input_pSamplesIn input_sampleCount input_factor)
+audio.miniaudio\ma_copy_and_apply_volume_factor_u8(input_pSamplesOut input_pSamplesIn input_sampleCount input_factor)
 ```
 
 <details>
@@ -5291,7 +5291,7 @@ MA_API void ma_copy_pcm_frames ( void * dst , const void * src , ma_uint64 frame
 **Call shape [`ma_copy_pcm_frames`](../audio.lm2#L41050):**
 
 ```lm2
-audio\miniaudio\ma_copy_pcm_frames(input_dst input_src input_frameCount input_format input_channels)
+audio.miniaudio\ma_copy_pcm_frames(input_dst input_src input_frameCount input_format input_channels)
 ```
 
 **Implementation in header:** [miniaudio.h:44783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44783) · [LMX adapter: audio.lm2:41036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41036)
@@ -5326,7 +5326,7 @@ MA_API ma_data_converter_config ma_data_converter_config_init ( ma_format format
 **Call shape [`ma_data_converter_config_init`](../audio.lm2#L40077):**
 
 ```lm2
-audio\miniaudio\ma_data_converter_config_init(input_formatIn input_formatOut input_channelsIn input_channelsOut input_sampleRateIn input_sampleRateOut)
+audio.miniaudio\ma_data_converter_config_init(input_formatIn input_formatOut input_channelsIn input_channelsOut input_sampleRateIn input_sampleRateOut)
 ```
 
 **Implementation in header:** [miniaudio.h:56119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-56119) · [LMX adapter: audio.lm2:40066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40066)
@@ -5354,7 +5354,7 @@ MA_API ma_data_converter_config ma_data_converter_config_init_default ( void )
 **Call shape [`ma_data_converter_config_init_default`](../audio.lm2#L49649):**
 
 ```lm2
-audio\miniaudio\ma_data_converter_config_init_default()
+audio.miniaudio\ma_data_converter_config_init_default()
 ```
 
 **Implementation in header:** [miniaudio.h:56104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-56104) · [LMX adapter: audio.lm2:49644](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49644)
@@ -5386,7 +5386,7 @@ MA_API ma_result ma_data_converter_get_expected_output_frame_count ( const ma_da
 **Call shape [`ma_data_converter_get_expected_output_frame_count`](../audio.lm2#L41897):**
 
 ```lm2
-audio\miniaudio\ma_data_converter_get_expected_output_frame_count(input_pConverter input_inputFrameCount input_pOutputFrameCount)
+audio.miniaudio\ma_data_converter_get_expected_output_frame_count(input_pConverter input_inputFrameCount input_pOutputFrameCount)
 ```
 
 **Implementation in header:** [miniaudio.h:57206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-57206) · [LMX adapter: audio.lm2:41886](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41886)
@@ -5417,7 +5417,7 @@ MA_API ma_result ma_data_converter_get_heap_size ( const ma_data_converter_confi
 **Call shape [`ma_data_converter_get_heap_size`](../audio.lm2#L41881):**
 
 ```lm2
-audio\miniaudio\ma_data_converter_get_heap_size(input_pConfig input_pHeapSizeInBytes)
+audio.miniaudio\ma_data_converter_get_heap_size(input_pConfig input_pHeapSizeInBytes)
 ```
 
 **Implementation in header:** [miniaudio.h:56260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-56260) · [LMX adapter: audio.lm2:41871](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41871)
@@ -5449,7 +5449,7 @@ MA_API ma_result ma_data_converter_get_input_channel_map ( const ma_data_convert
 **Call shape [`ma_data_converter_get_input_channel_map`](../audio.lm2#L41928):**
 
 ```lm2
-audio\miniaudio\ma_data_converter_get_input_channel_map(input_pConverter input_pChannelMap input_channelMapCap)
+audio.miniaudio\ma_data_converter_get_input_channel_map(input_pConverter input_pChannelMap input_channelMapCap)
 ```
 
 **Implementation in header:** [miniaudio.h:57226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-57226) · [LMX adapter: audio.lm2:41918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41918)
@@ -5479,7 +5479,7 @@ MA_API ma_uint64 ma_data_converter_get_input_latency ( const ma_data_converter *
 **Call shape [`ma_data_converter_get_input_latency`](../audio.lm2#L49817):**
 
 ```lm2
-audio\miniaudio\ma_data_converter_get_input_latency(input_pConverter)
+audio.miniaudio\ma_data_converter_get_input_latency(input_pConverter)
 ```
 
 **Implementation in header:** [miniaudio.h:57160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-57160) · [LMX adapter: audio.lm2:49811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49811)
@@ -5511,7 +5511,7 @@ MA_API ma_result ma_data_converter_get_output_channel_map ( const ma_data_conver
 **Call shape [`ma_data_converter_get_output_channel_map`](../audio.lm2#L41936):**
 
 ```lm2
-audio\miniaudio\ma_data_converter_get_output_channel_map(input_pConverter input_pChannelMap input_channelMapCap)
+audio.miniaudio\ma_data_converter_get_output_channel_map(input_pConverter input_pChannelMap input_channelMapCap)
 ```
 
 **Implementation in header:** [miniaudio.h:57241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-57241) · [LMX adapter: audio.lm2:41918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41918)
@@ -5541,7 +5541,7 @@ MA_API ma_uint64 ma_data_converter_get_output_latency ( const ma_data_converter 
 **Call shape [`ma_data_converter_get_output_latency`](../audio.lm2#L49823):**
 
 ```lm2
-audio\miniaudio\ma_data_converter_get_output_latency(input_pConverter)
+audio.miniaudio\ma_data_converter_get_output_latency(input_pConverter)
 ```
 
 **Implementation in header:** [miniaudio.h:57173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-57173) · [LMX adapter: audio.lm2:49811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49811)
@@ -5573,7 +5573,7 @@ MA_API ma_result ma_data_converter_get_required_input_frame_count ( const ma_dat
 **Call shape [`ma_data_converter_get_required_input_frame_count`](../audio.lm2#L41913):**
 
 ```lm2
-audio\miniaudio\ma_data_converter_get_required_input_frame_count(input_pConverter input_outputFrameCount input_pInputFrameCount)
+audio.miniaudio\ma_data_converter_get_required_input_frame_count(input_pConverter input_outputFrameCount input_pInputFrameCount)
 ```
 
 **Implementation in header:** [miniaudio.h:57186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-57186) · [LMX adapter: audio.lm2:41901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41901)
@@ -5605,7 +5605,7 @@ MA_API ma_result ma_data_converter_init ( const ma_data_converter_config * pConf
 **Call shape [`ma_data_converter_init`](../audio.lm2#L41866):**
 
 ```lm2
-audio\miniaudio\ma_data_converter_init(input_pConfig input_pAllocationCallbacks input_pConverter)
+audio.miniaudio\ma_data_converter_init(input_pConfig input_pAllocationCallbacks input_pConverter)
 ```
 
 **Implementation in header:** [miniaudio.h:56414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-56414) · [LMX adapter: audio.lm2:41853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41853)
@@ -5637,7 +5637,7 @@ MA_API ma_result ma_data_converter_init_preallocated ( const ma_data_converter_c
 **Call shape [`ma_data_converter_init_preallocated`](../audio.lm2#L41848):**
 
 ```lm2
-audio\miniaudio\ma_data_converter_init_preallocated(input_pConfig input_pHeap input_pConverter)
+audio.miniaudio\ma_data_converter_init_preallocated(input_pConfig input_pHeap input_pConverter)
 ```
 
 **Implementation in header:** [miniaudio.h:56281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-56281) · [LMX adapter: audio.lm2:41835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41835)
@@ -5671,7 +5671,7 @@ MA_API ma_result ma_data_converter_process_pcm_frames ( ma_data_converter * pCon
 **Call shape [`ma_data_converter_process_pcm_frames`](../audio.lm2#L44305):**
 
 ```lm2
-audio\miniaudio\ma_data_converter_process_pcm_frames(input_pConverter input_pFramesIn input_pFrameCountIn input_pFramesOut input_pFrameCountOut)
+audio.miniaudio\ma_data_converter_process_pcm_frames(input_pConverter input_pFramesIn input_pFrameCountIn input_pFramesOut input_pFrameCountOut)
 ```
 
 **Implementation in header:** [miniaudio.h:57116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-57116) · [LMX adapter: audio.lm2:44288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44288)
@@ -5701,7 +5701,7 @@ MA_API ma_result ma_data_converter_reset ( ma_data_converter * pConverter )
 **Call shape [`ma_data_converter_reset`](../audio.lm2#L51000):**
 
 ```lm2
-audio\miniaudio\ma_data_converter_reset(input_pConverter)
+audio.miniaudio\ma_data_converter_reset(input_pConverter)
 ```
 
 **Implementation in header:** [miniaudio.h:57256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-57256) · [LMX adapter: audio.lm2:50994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50994)
@@ -5733,7 +5733,7 @@ MA_API ma_result ma_data_converter_set_rate ( ma_data_converter * pConverter , m
 **Call shape [`ma_data_converter_set_rate`](../audio.lm2#L44332):**
 
 ```lm2
-audio\miniaudio\ma_data_converter_set_rate(input_pConverter input_sampleRateIn input_sampleRateOut)
+audio.miniaudio\ma_data_converter_set_rate(input_pConverter input_sampleRateIn input_sampleRateOut)
 ```
 
 **Implementation in header:** [miniaudio.h:57134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-57134) · [LMX adapter: audio.lm2:44323](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44323)
@@ -5764,7 +5764,7 @@ MA_API ma_result ma_data_converter_set_rate_ratio ( ma_data_converter * pConvert
 **Call shape [`ma_data_converter_set_rate_ratio`](../audio.lm2#L44318):**
 
 ```lm2
-audio\miniaudio\ma_data_converter_set_rate_ratio(input_pConverter input_ratioInOut)
+audio.miniaudio\ma_data_converter_set_rate_ratio(input_pConverter input_ratioInOut)
 ```
 
 **Implementation in header:** [miniaudio.h:57147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-57147) · [LMX adapter: audio.lm2:44310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44310)
@@ -5793,7 +5793,7 @@ MA_API void ma_data_converter_uninit ( ma_data_converter * pConverter , const ma
 **Call shape [`ma_data_converter_uninit`](../audio.lm2#L44345):**
 
 ```lm2
-audio\miniaudio\ma_data_converter_uninit(input_pConverter input_pAllocationCallbacks)
+audio.miniaudio\ma_data_converter_uninit(input_pConverter input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [miniaudio.h:56444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-56444) · [LMX adapter: audio.lm2:44337](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44337)
@@ -5821,7 +5821,7 @@ MA_API ma_data_source_config ma_data_source_config_init ( void )
 **Call shape [`ma_data_source_config_init`](../audio.lm2#L49657):**
 
 ```lm2
-audio\miniaudio\ma_data_source_config_init()
+audio.miniaudio\ma_data_source_config_init()
 ```
 
 **Implementation in header:** [miniaudio.h:59327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59327) · [LMX adapter: audio.lm2:49652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49652)
@@ -5851,7 +5851,7 @@ MA_API ma_data_source * ma_data_source_get_current ( const ma_data_source * pDat
 **Call shape [`ma_data_source_get_current`](../audio.lm2#L49854):**
 
 ```lm2
-audio\miniaudio\ma_data_source_get_current(input_pDataSource)
+audio.miniaudio\ma_data_source_get_current(input_pDataSource)
 ```
 
 **Implementation in header:** [miniaudio.h:60121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60121) · [LMX adapter: audio.lm2:49848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49848)
@@ -5882,7 +5882,7 @@ MA_API ma_result ma_data_source_get_cursor_in_pcm_frames ( ma_data_source * pDat
 **Call shape [`ma_data_source_get_cursor_in_pcm_frames`](../audio.lm2#L44564):**
 
 ```lm2
-audio\miniaudio\ma_data_source_get_cursor_in_pcm_frames(input_pDataSource input_pCursor)
+audio.miniaudio\ma_data_source_get_cursor_in_pcm_frames(input_pDataSource input_pCursor)
 ```
 
 **Implementation in header:** [miniaudio.h:59805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59805) · [LMX adapter: audio.lm2:44556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44556)
@@ -5913,7 +5913,7 @@ MA_API ma_result ma_data_source_get_cursor_in_seconds ( ma_data_source * pDataSo
 **Call shape [`ma_data_source_get_cursor_in_seconds`](../audio.lm2#L44519):**
 
 ```lm2
-audio\miniaudio\ma_data_source_get_cursor_in_seconds(input_pDataSource input_pCursor)
+audio.miniaudio\ma_data_source_get_cursor_in_seconds(input_pDataSource input_pCursor)
 ```
 
 **Implementation in header:** [miniaudio.h:59879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59879) · [LMX adapter: audio.lm2:44511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44511)
@@ -5948,7 +5948,7 @@ MA_API ma_result ma_data_source_get_data_format ( ma_data_source * pDataSource ,
 **Call shape [`ma_data_source_get_data_format`](../audio.lm2#L44551):**
 
 ```lm2
-audio\miniaudio\ma_data_source_get_data_format(input_pDataSource input_pFormat input_pChannels input_pSampleRate input_pChannelMap input_channelMapCap)
+audio.miniaudio\ma_data_source_get_data_format(input_pDataSource input_pFormat input_pChannels input_pSampleRate input_pChannelMap input_channelMapCap)
 ```
 
 **Implementation in header:** [miniaudio.h:59753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59753) · [LMX adapter: audio.lm2:44536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44536)
@@ -5981,7 +5981,7 @@ MA_API ma_result ma_data_source_get_length_in_pcm_frames ( ma_data_source * pDat
 **Call shape [`ma_data_source_get_length_in_pcm_frames`](../audio.lm2#L44577):**
 
 ```lm2
-audio\miniaudio\ma_data_source_get_length_in_pcm_frames(input_pDataSource input_pLength)
+audio.miniaudio\ma_data_source_get_length_in_pcm_frames(input_pDataSource input_pLength)
 ```
 
 <a id="worked-capi_e9c35cc6c8729b00"></a>
@@ -5991,11 +5991,11 @@ Open two seconds of audio at 44,100 Hz as a data source. Supply storage for the 
 
 ```lm2
 TrackLength:
-    source :@audio\miniaudio\ma_data_source
-    frames :@audio\miniaudio\ma_uint64
-    return: audio\miniaudio\ma_result
+    source :@audio.miniaudio\ma_data_source
+    frames :@audio.miniaudio\ma_uint64
+    return: audio.miniaudio\ma_result
     run:
-        return: audio\miniaudio\ma_data_source_get_length_in_pcm_frames(source frames)
+        return: audio.miniaudio\ma_data_source_get_length_in_pcm_frames(source frames)
 ```
 
 Success yields 88,200 frames. A live stream can have unknown length, so check the return code first.
@@ -6028,7 +6028,7 @@ MA_API ma_result ma_data_source_get_length_in_seconds ( ma_data_source * pDataSo
 **Call shape [`ma_data_source_get_length_in_seconds`](../audio.lm2#L44531):**
 
 ```lm2
-audio\miniaudio\ma_data_source_get_length_in_seconds(input_pDataSource input_pLength)
+audio.miniaudio\ma_data_source_get_length_in_seconds(input_pDataSource input_pLength)
 ```
 
 **Implementation in header:** [miniaudio.h:59907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59907) · [LMX adapter: audio.lm2:44523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44523)
@@ -6058,7 +6058,7 @@ MA_API void ma_data_source_get_loop_point_in_pcm_frames ( const ma_data_source *
 **Call shape [`ma_data_source_get_loop_point_in_pcm_frames`](../audio.lm2#L41964):**
 
 ```lm2
-audio\miniaudio\ma_data_source_get_loop_point_in_pcm_frames(input_pDataSource input_pLoopBegInFrames input_pLoopEndInFrames)
+audio.miniaudio\ma_data_source_get_loop_point_in_pcm_frames(input_pDataSource input_pLoopBegInFrames input_pLoopEndInFrames)
 ```
 
 **Implementation in header:** [miniaudio.h:60084](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60084) · [LMX adapter: audio.lm2:41955](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41955)
@@ -6088,7 +6088,7 @@ MA_API ma_data_source * ma_data_source_get_next ( const ma_data_source * pDataSo
 **Call shape [`ma_data_source_get_next`](../audio.lm2#L49860):**
 
 ```lm2
-audio\miniaudio\ma_data_source_get_next(input_pDataSource)
+audio.miniaudio\ma_data_source_get_next(input_pDataSource)
 ```
 
 **Implementation in header:** [miniaudio.h:60145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60145) · [LMX adapter: audio.lm2:49848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49848)
@@ -6118,7 +6118,7 @@ MA_API ma_data_source_get_next_proc ma_data_source_get_next_callback ( const ma_
 **Call shape [`ma_data_source_get_next_callback`](../audio.lm2#L49844):**
 
 ```lm2
-audio\miniaudio\ma_data_source_get_next_callback(input_pDataSource)
+audio.miniaudio\ma_data_source_get_next_callback(input_pDataSource)
 ```
 
 **Implementation in header:** [miniaudio.h:60169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60169) · [LMX adapter: audio.lm2:49838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49838)
@@ -6148,7 +6148,7 @@ MA_API void ma_data_source_get_range_in_pcm_frames ( const ma_data_source * pDat
 **Call shape [`ma_data_source_get_range_in_pcm_frames`](../audio.lm2#L41977):**
 
 ```lm2
-audio\miniaudio\ma_data_source_get_range_in_pcm_frames(input_pDataSource input_pRangeBegInFrames input_pRangeEndInFrames)
+audio.miniaudio\ma_data_source_get_range_in_pcm_frames(input_pDataSource input_pRangeBegInFrames input_pRangeEndInFrames)
 ```
 
 **Implementation in header:** [miniaudio.h:60033](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60033) · [LMX adapter: audio.lm2:41968](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41968)
@@ -6179,7 +6179,7 @@ MA_API ma_result ma_data_source_init ( const ma_data_source_config * pConfig , m
 **Call shape [`ma_data_source_init`](../audio.lm2#L41950):**
 
 ```lm2
-audio\miniaudio\ma_data_source_init(input_pConfig input_pDataSource)
+audio.miniaudio\ma_data_source_init(input_pConfig input_pDataSource)
 ```
 
 **Implementation in header:** [miniaudio.h:59337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59337) · [LMX adapter: audio.lm2:41941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41941)
@@ -6209,7 +6209,7 @@ MA_API ma_bool32 ma_data_source_is_looping ( const ma_data_source * pDataSource 
 **Call shape [`ma_data_source_is_looping`](../audio.lm2#L49834):**
 
 ```lm2
-audio\miniaudio\ma_data_source_is_looping(input_pDataSource)
+audio.miniaudio\ma_data_source_is_looping(input_pDataSource)
 ```
 
 **Implementation in header:** [miniaudio.h:59955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59955) · [LMX adapter: audio.lm2:49828](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49828)
@@ -6259,7 +6259,7 @@ Use an available audio device and the arguments specified in the source. Example
 **Call shape [`ma_data_source_node_config_init`](../audio.lm2#L51035):**
 
 ```lm2
-audio\miniaudio\ma_data_source_node_config_init(input_pDataSource)
+audio.miniaudio\ma_data_source_node_config_init(input_pDataSource)
 ```
 
 **Implementation in header:** [miniaudio.h:75698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75698) · [LMX adapter: audio.lm2:51029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51029)
@@ -6312,7 +6312,7 @@ Use an available audio device and the arguments specified in the source. Example
 **Call shape [`ma_data_source_node_init`](../audio.lm2#L46237):**
 
 ```lm2
-audio\miniaudio\ma_data_source_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pDataSourceNode)
+audio.miniaudio\ma_data_source_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pDataSourceNode)
 ```
 
 **Implementation in header:** [miniaudio.h:75752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75752) · [LMX adapter: audio.lm2:46222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46222)
@@ -6342,7 +6342,7 @@ MA_API ma_bool32 ma_data_source_node_is_looping ( ma_data_source_node * pDataSou
 **Call shape [`ma_data_source_node_is_looping`](../audio.lm2#L51055):**
 
 ```lm2
-audio\miniaudio\ma_data_source_node_is_looping(input_pDataSourceNode)
+audio.miniaudio\ma_data_source_node_is_looping(input_pDataSourceNode)
 ```
 
 **Implementation in header:** [miniaudio.h:75820](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75820) · [LMX adapter: audio.lm2:51049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51049)
@@ -6373,7 +6373,7 @@ MA_API ma_result ma_data_source_node_set_looping ( ma_data_source_node * pDataSo
 **Call shape [`ma_data_source_node_set_looping`](../audio.lm2#L44473):**
 
 ```lm2
-audio\miniaudio\ma_data_source_node_set_looping(input_pDataSourceNode input_isLooping)
+audio.miniaudio\ma_data_source_node_set_looping(input_pDataSourceNode input_isLooping)
 ```
 
 **Implementation in header:** [miniaudio.h:75811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75811) · [LMX adapter: audio.lm2:44465](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44465)
@@ -6422,7 +6422,7 @@ Use an available audio device and the arguments specified in the source. Example
 **Call shape [`ma_data_source_node_uninit`](../audio.lm2#L44486):**
 
 ```lm2
-audio\miniaudio\ma_data_source_node_uninit(input_pDataSourceNode input_pAllocationCallbacks)
+audio.miniaudio\ma_data_source_node_uninit(input_pDataSourceNode input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [miniaudio.h:75806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75806) · [LMX adapter: audio.lm2:44478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44478)
@@ -6457,7 +6457,7 @@ MA_API ma_result ma_data_source_read_pcm_frames ( ma_data_source * pDataSource ,
 **Call shape [`ma_data_source_read_pcm_frames`](../audio.lm2#L44506):**
 
 ```lm2
-audio\miniaudio\ma_data_source_read_pcm_frames(input_pDataSource input_pFramesOut input_frameCount input_pFramesRead)
+audio.miniaudio\ma_data_source_read_pcm_frames(input_pDataSource input_pFramesOut input_frameCount input_pFramesRead)
 ```
 
 <a id="worked-capi_a52772972a3599e4"></a>
@@ -6467,13 +6467,13 @@ Read 10 milliseconds at 48,000 Hz. Supply space for 480 frames in the source for
 
 ```lm2
 ReadChunk:
-    source :@audio\miniaudio\ma_data_source
+    source :@audio.miniaudio\ma_data_source
     output :@
-    framesRead :@audio\miniaudio\ma_uint64
-    return: audio\miniaudio\ma_result
+    framesRead :@audio.miniaudio\ma_uint64
+    return: audio.miniaudio\ma_result
     run:
-        requested :audio\miniaudio\ma_uint64 480
-        return: audio\miniaudio\ma_data_source_read_pcm_frames(source output requested framesRead)
+        requested :audio.miniaudio\ma_uint64 480
+        return: audio.miniaudio\ma_data_source_read_pcm_frames(source output requested framesRead)
 ```
 
 A complete read reports 480. At the end of a clip inspect both status and the actual count.
@@ -6509,7 +6509,7 @@ MA_API ma_result ma_data_source_seek_pcm_frames ( ma_data_source * pDataSource ,
 **Call shape [`ma_data_source_seek_pcm_frames`](../audio.lm2#L44460):**
 
 ```lm2
-audio\miniaudio\ma_data_source_seek_pcm_frames(input_pDataSource input_frameCount input_pFramesSeeked)
+audio.miniaudio\ma_data_source_seek_pcm_frames(input_pDataSource input_frameCount input_pFramesSeeked)
 ```
 
 **Implementation in header:** [miniaudio.h:59680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59680) · [LMX adapter: audio.lm2:44448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44448)
@@ -6543,7 +6543,7 @@ MA_API ma_result ma_data_source_seek_seconds ( ma_data_source * pDataSource , fl
 **Call shape [`ma_data_source_seek_seconds`](../audio.lm2#L44375):**
 
 ```lm2
-audio\miniaudio\ma_data_source_seek_seconds(input_pDataSource input_secondCount input_pSecondsSeeked)
+audio.miniaudio\ma_data_source_seek_seconds(input_pDataSource input_secondCount input_pSecondsSeeked)
 ```
 
 **Implementation in header:** [miniaudio.h:59706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59706) · [LMX adapter: audio.lm2:44364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44364)
@@ -6574,7 +6574,7 @@ MA_API ma_result ma_data_source_seek_to_pcm_frame ( ma_data_source * pDataSource
 **Call shape [`ma_data_source_seek_to_pcm_frame`](../audio.lm2#L44414):**
 
 ```lm2
-audio\miniaudio\ma_data_source_seek_to_pcm_frame(input_pDataSource input_frameIndex)
+audio.miniaudio\ma_data_source_seek_to_pcm_frame(input_pDataSource input_frameIndex)
 ```
 
 **Implementation in header:** [miniaudio.h:59685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59685) · [LMX adapter: audio.lm2:44406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44406)
@@ -6607,7 +6607,7 @@ MA_API ma_result ma_data_source_seek_to_second ( ma_data_source * pDataSource , 
 **Call shape [`ma_data_source_seek_to_second`](../audio.lm2#L44359):**
 
 ```lm2
-audio\miniaudio\ma_data_source_seek_to_second(input_pDataSource input_seekPointInSeconds)
+audio.miniaudio\ma_data_source_seek_to_second(input_pDataSource input_seekPointInSeconds)
 ```
 
 **Implementation in header:** [miniaudio.h:59732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59732) · [LMX adapter: audio.lm2:44350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44350)
@@ -6638,7 +6638,7 @@ MA_API ma_result ma_data_source_set_current ( ma_data_source * pDataSource , ma_
 **Call shape [`ma_data_source_set_current`](../audio.lm2#L51013):**
 
 ```lm2
-audio\miniaudio\ma_data_source_set_current(input_pDataSource input_pCurrentDataSource)
+audio.miniaudio\ma_data_source_set_current(input_pDataSource input_pCurrentDataSource)
 ```
 
 **Implementation in header:** [miniaudio.h:60108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60108) · [LMX adapter: audio.lm2:51005](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51005)
@@ -6670,7 +6670,7 @@ MA_API ma_result ma_data_source_set_loop_point_in_pcm_frames ( ma_data_source * 
 **Call shape [`ma_data_source_set_loop_point_in_pcm_frames`](../audio.lm2#L44429):**
 
 ```lm2
-audio\miniaudio\ma_data_source_set_loop_point_in_pcm_frames(input_pDataSource input_loopBegInFrames input_loopEndInFrames)
+audio.miniaudio\ma_data_source_set_loop_point_in_pcm_frames(input_pDataSource input_loopBegInFrames input_loopEndInFrames)
 ```
 
 **Implementation in header:** [miniaudio.h:60057](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60057) · [LMX adapter: audio.lm2:44419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44419)
@@ -6701,7 +6701,7 @@ MA_API ma_result ma_data_source_set_looping ( ma_data_source * pDataSource , ma_
 **Call shape [`ma_data_source_set_looping`](../audio.lm2#L44388):**
 
 ```lm2
-audio\miniaudio\ma_data_source_set_looping(input_pDataSource input_isLooping)
+audio.miniaudio\ma_data_source_set_looping(input_pDataSource input_isLooping)
 ```
 
 **Implementation in header:** [miniaudio.h:59935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59935) · [LMX adapter: audio.lm2:44380](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44380)
@@ -6732,7 +6732,7 @@ MA_API ma_result ma_data_source_set_next ( ma_data_source * pDataSource , ma_dat
 **Call shape [`ma_data_source_set_next`](../audio.lm2#L51025):**
 
 ```lm2
-audio\miniaudio\ma_data_source_set_next(input_pDataSource input_pNextDataSource)
+audio.miniaudio\ma_data_source_set_next(input_pDataSource input_pNextDataSource)
 ```
 
 **Implementation in header:** [miniaudio.h:60132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60132) · [LMX adapter: audio.lm2:51017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51017)
@@ -6763,7 +6763,7 @@ MA_API ma_result ma_data_source_set_next_callback ( ma_data_source * pDataSource
 **Call shape [`ma_data_source_set_next_callback`](../audio.lm2#L44401):**
 
 ```lm2
-audio\miniaudio\ma_data_source_set_next_callback(input_pDataSource input_onGetNext)
+audio.miniaudio\ma_data_source_set_next_callback(input_pDataSource input_onGetNext)
 ```
 
 **Implementation in header:** [miniaudio.h:60156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60156) · [LMX adapter: audio.lm2:44393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44393)
@@ -6795,7 +6795,7 @@ MA_API ma_result ma_data_source_set_range_in_pcm_frames ( ma_data_source * pData
 **Call shape [`ma_data_source_set_range_in_pcm_frames`](../audio.lm2#L44443):**
 
 ```lm2
-audio\miniaudio\ma_data_source_set_range_in_pcm_frames(input_pDataSource input_rangeBegInFrames input_rangeEndInFrames)
+audio.miniaudio\ma_data_source_set_range_in_pcm_frames(input_pDataSource input_rangeBegInFrames input_rangeEndInFrames)
 ```
 
 **Implementation in header:** [miniaudio.h:59966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59966) · [LMX adapter: audio.lm2:44433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44433)
@@ -6823,7 +6823,7 @@ MA_API void ma_data_source_uninit ( ma_data_source * pDataSource )
 **Call shape [`ma_data_source_uninit`](../audio.lm2#L51044):**
 
 ```lm2
-audio\miniaudio\ma_data_source_uninit(input_pDataSource)
+audio.miniaudio\ma_data_source_uninit(input_pDataSource)
 ```
 
 **Implementation in header:** [miniaudio.h:59367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59367) · [LMX adapter: audio.lm2:51039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51039)
@@ -6856,7 +6856,7 @@ MA_API ma_result ma_decode_file ( const char * pFilePath , ma_decoder_config * p
 **Call shape [`ma_decode_file`](../audio.lm2#L39850):**
 
 ```lm2
-audio\miniaudio\ma_decode_file(input_pFilePath input_pConfig input_pFrameCountOut input_ppPCMFramesOut)
+audio.miniaudio\ma_decode_file(input_pFilePath input_pConfig input_pFrameCountOut input_ppPCMFramesOut)
 ```
 
 **Implementation in header:** [miniaudio.h:68015](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68015) · [LMX adapter: audio.lm2:39837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39837)
@@ -6892,7 +6892,7 @@ MA_API ma_result ma_decode_from_vfs ( ma_vfs * pVFS , const char * pFilePath , m
 **Call shape [`ma_decode_from_vfs`](../audio.lm2#L49287):**
 
 ```lm2
-audio\miniaudio\ma_decode_from_vfs(input_pVFS input_pFilePath input_pConfig input_pFrameCountOut input_ppPCMFramesOut)
+audio.miniaudio\ma_decode_from_vfs(input_pVFS input_pFilePath input_pConfig input_pFrameCountOut input_ppPCMFramesOut)
 ```
 
 **Implementation in header:** [miniaudio.h:67990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-67990) · [LMX adapter: audio.lm2:49269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49269)
@@ -6926,7 +6926,7 @@ MA_API ma_result ma_decode_memory ( const void * pData , size_t dataSize , ma_de
 **Call shape [`ma_decode_memory`](../audio.lm2#L39959):**
 
 ```lm2
-audio\miniaudio\ma_decode_memory(input_pData input_dataSize input_pConfig input_pFrameCountOut input_ppPCMFramesOut)
+audio.miniaudio\ma_decode_memory(input_pData input_dataSize input_pConfig input_pFrameCountOut input_ppPCMFramesOut)
 ```
 
 **Implementation in header:** [miniaudio.h:68020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68020) · [LMX adapter: audio.lm2:39944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39944)
@@ -6978,7 +6978,7 @@ Supply audio files and select a playback device. Example license — Unlicense O
 **Call shape [`ma_decoder_config_init`](../audio.lm2#L40199):**
 
 ```lm2
-audio\miniaudio\ma_decoder_config_init(input_outputFormat input_outputChannels input_outputSampleRate)
+audio.miniaudio\ma_decoder_config_init(input_outputFormat input_outputChannels input_outputSampleRate)
 ```
 
 **Implementation in header:** [miniaudio.h:63099](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-63099) · [LMX adapter: audio.lm2:40191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40191)
@@ -7006,7 +7006,7 @@ MA_API ma_decoder_config ma_decoder_config_init_default ( void )
 **Call shape [`ma_decoder_config_init_default`](../audio.lm2#L49665):**
 
 ```lm2
-audio\miniaudio\ma_decoder_config_init_default()
+audio.miniaudio\ma_decoder_config_init_default()
 ```
 
 **Implementation in header:** [miniaudio.h:63114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-63114) · [LMX adapter: audio.lm2:49660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49660)
@@ -7039,7 +7039,7 @@ MA_API ma_result ma_decoder_get_available_frames ( ma_decoder * pDecoder , ma_ui
 **Call shape [`ma_decoder_get_available_frames`](../audio.lm2#L44648):**
 
 ```lm2
-audio\miniaudio\ma_decoder_get_available_frames(input_pDecoder input_pAvailableFrames)
+audio.miniaudio\ma_decoder_get_available_frames(input_pDecoder input_pAvailableFrames)
 ```
 
 <details>
@@ -7083,7 +7083,7 @@ MA_API ma_result ma_decoder_get_cursor_in_pcm_frames ( ma_decoder * pDecoder , m
 **Call shape [`ma_decoder_get_cursor_in_pcm_frames`](../audio.lm2#L44661):**
 
 ```lm2
-audio\miniaudio\ma_decoder_get_cursor_in_pcm_frames(input_pDecoder input_pCursor)
+audio.miniaudio\ma_decoder_get_cursor_in_pcm_frames(input_pDecoder input_pCursor)
 ```
 
 **Implementation in header:** [miniaudio.h:67825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-67825) · [LMX adapter: audio.lm2:44652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44652)
@@ -7120,7 +7120,7 @@ MA_API ma_result ma_decoder_get_data_format ( ma_decoder * pDecoder , ma_format 
 **Call shape [`ma_decoder_get_data_format`](../audio.lm2#L44634):**
 
 ```lm2
-audio\miniaudio\ma_decoder_get_data_format(input_pDecoder input_pFormat input_pChannels input_pSampleRate input_pChannelMap input_channelMapCap)
+audio.miniaudio\ma_decoder_get_data_format(input_pDecoder input_pFormat input_pChannels input_pSampleRate input_pChannelMap input_channelMapCap)
 ```
 
 **Implementation in header:** [miniaudio.h:67800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-67800) · [LMX adapter: audio.lm2:44618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44618)
@@ -7153,7 +7153,7 @@ MA_API ma_result ma_decoder_get_length_in_pcm_frames ( ma_decoder * pDecoder , m
 **Call shape [`ma_decoder_get_length_in_pcm_frames`](../audio.lm2#L44674):**
 
 ```lm2
-audio\miniaudio\ma_decoder_get_length_in_pcm_frames(input_pDecoder input_pLength)
+audio.miniaudio\ma_decoder_get_length_in_pcm_frames(input_pDecoder input_pLength)
 ```
 
 <a id="worked-capi_f6ef15ef3ff2a9e5"></a>
@@ -7163,11 +7163,11 @@ A decoder reads a three-second WAV at 16,000 frames per second. Pass a slot for 
 
 ```lm2
 DecodedLength:
-    decoder :@audio\miniaudio\ma_decoder
-    frames :@audio\miniaudio\ma_uint64
-    return: audio\miniaudio\ma_result
+    decoder :@audio.miniaudio\ma_decoder
+    frames :@audio.miniaudio\ma_uint64
+    return: audio.miniaudio\ma_result
     run:
-        return: audio\miniaudio\ma_decoder_get_length_in_pcm_frames(decoder frames)
+        return: audio.miniaudio\ma_decoder_get_length_in_pcm_frames(decoder frames)
 ```
 
 Status 0 yields 48,000 frames. Use this count to size the output array.
@@ -7219,7 +7219,7 @@ MA_API ma_result ma_decoder_init ( ma_decoder_read_proc onRead , ma_decoder_seek
 **Call shape [`ma_decoder_init`](../audio.lm2#L40026):**
 
 ```lm2
-audio\miniaudio\ma_decoder_init(input_onRead input_onSeek input_pUserData input_pConfig input_pDecoder)
+audio.miniaudio\ma_decoder_init(input_onRead input_onSeek input_pUserData input_pConfig input_pDecoder)
 ```
 
 **Implementation in header:** [miniaudio.h:66581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-66581) · [LMX adapter: audio.lm2:40010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40010)
@@ -7271,7 +7271,7 @@ Supply an audio file and a playback device. Example license — Unlicense OR MIT
 **Call shape [`ma_decoder_init_file`](../audio.lm2#L39803):**
 
 ```lm2
-audio\miniaudio\ma_decoder_init_file(input_pFilePath input_pConfig input_pDecoder)
+audio.miniaudio\ma_decoder_init_file(input_pFilePath input_pConfig input_pDecoder)
 ```
 
 **Implementation in header:** [miniaudio.h:67295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-67295) · [LMX adapter: audio.lm2:39791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39791)
@@ -7303,7 +7303,7 @@ MA_API ma_result ma_decoder_init_file_w ( const wchar_t * pFilePath , const ma_d
 **Call shape [`ma_decoder_init_file_w`](../audio.lm2#L39976):**
 
 ```lm2
-audio\miniaudio\ma_decoder_init_file_w(input_pFilePath input_pConfig input_pDecoder)
+audio.miniaudio\ma_decoder_init_file_w(input_pFilePath input_pConfig input_pDecoder)
 ```
 
 **Implementation in header:** [miniaudio.h:67437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-67437) · [LMX adapter: audio.lm2:39964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39964)
@@ -7336,7 +7336,7 @@ MA_API ma_result ma_decoder_init_memory ( const void * pData , size_t dataSize ,
 **Call shape [`ma_decoder_init_memory`](../audio.lm2#L39939):**
 
 ```lm2
-audio\miniaudio\ma_decoder_init_memory(input_pData input_dataSize input_pConfig input_pDecoder)
+audio.miniaudio\ma_decoder_init_memory(input_pData input_dataSize input_pConfig input_pDecoder)
 ```
 
 **Implementation in header:** [miniaudio.h:66700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-66700) · [LMX adapter: audio.lm2:39925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39925)
@@ -7369,7 +7369,7 @@ MA_API ma_result ma_decoder_init_vfs ( ma_vfs * pVFS , const char * pFilePath , 
 **Call shape [`ma_decoder_init_vfs`](../audio.lm2#L49245):**
 
 ```lm2
-audio\miniaudio\ma_decoder_init_vfs(input_pVFS input_pFilePath input_pConfig input_pDecoder)
+audio.miniaudio\ma_decoder_init_vfs(input_pVFS input_pFilePath input_pConfig input_pDecoder)
 ```
 
 **Implementation in header:** [miniaudio.h:67045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-67045) · [LMX adapter: audio.lm2:49230](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49230)
@@ -7402,7 +7402,7 @@ MA_API ma_result ma_decoder_init_vfs_w ( ma_vfs * pVFS , const wchar_t * pFilePa
 **Call shape [`ma_decoder_init_vfs_w`](../audio.lm2#L49345):**
 
 ```lm2
-audio\miniaudio\ma_decoder_init_vfs_w(input_pVFS input_pFilePath input_pConfig input_pDecoder)
+audio.miniaudio\ma_decoder_init_vfs_w(input_pVFS input_pFilePath input_pConfig input_pDecoder)
 ```
 
 **Implementation in header:** [miniaudio.h:67176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-67176) · [LMX adapter: audio.lm2:49330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49330)
@@ -7457,7 +7457,7 @@ Supply an audio file and a playback device. Example license — Unlicense OR MIT
 **Call shape [`ma_decoder_read_pcm_frames`](../audio.lm2#L44613):**
 
 ```lm2
-audio\miniaudio\ma_decoder_read_pcm_frames(input_pDecoder input_pFramesOut input_frameCount input_pFramesRead)
+audio.miniaudio\ma_decoder_read_pcm_frames(input_pDecoder input_pFramesOut input_frameCount input_pFramesRead)
 ```
 
 <details>
@@ -7497,7 +7497,7 @@ MA_API ma_result ma_decoder_seek_to_pcm_frame ( ma_decoder * pDecoder , ma_uint6
 **Call shape [`ma_decoder_seek_to_pcm_frame`](../audio.lm2#L44591):**
 
 ```lm2
-audio\miniaudio\ma_decoder_seek_to_pcm_frame(input_pDecoder input_frameIndex)
+audio.miniaudio\ma_decoder_seek_to_pcm_frame(input_pDecoder input_frameIndex)
 ```
 
 <details>
@@ -7556,7 +7556,7 @@ Supply an audio file and a playback device. Example license — Unlicense OR MIT
 **Call shape [`ma_decoder_uninit`](../audio.lm2#L51067):**
 
 ```lm2
-audio\miniaudio\ma_decoder_uninit(input_pDecoder)
+audio.miniaudio\ma_decoder_uninit(input_pDecoder)
 ```
 
 **Implementation in header:** [miniaudio.h:67563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-67563) · [LMX adapter: audio.lm2:51060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51060)
@@ -7587,7 +7587,7 @@ MA_API ma_decoding_backend_config ma_decoding_backend_config_init ( ma_format pr
 **Call shape [`ma_decoding_backend_config_init`](../audio.lm2#L40112):**
 
 ```lm2
-audio\miniaudio\ma_decoding_backend_config_init(input_preferredFormat input_seekPointCount)
+audio.miniaudio\ma_decoding_backend_config_init(input_preferredFormat input_seekPointCount)
 ```
 
 **Implementation in header:** [miniaudio.h:63087](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-63087) · [LMX adapter: audio.lm2:40104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40104)
@@ -7618,7 +7618,7 @@ MA_API ma_result ma_default_vfs_init ( ma_default_vfs * pVFS , const ma_allocati
 **Call shape [`ma_default_vfs_init`](../audio.lm2#L44688):**
 
 ```lm2
-audio\miniaudio\ma_default_vfs_init(input_pVFS input_pAllocationCallbacks)
+audio.miniaudio\ma_default_vfs_init(input_pVFS input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [miniaudio.h:61959](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-61959) · [LMX adapter: audio.lm2:44679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44679)
@@ -7652,7 +7652,7 @@ MA_API void ma_deinterleave_pcm_frames ( ma_format format , ma_uint32 channels ,
 **Call shape [`ma_deinterleave_pcm_frames`](../audio.lm2#L40575):**
 
 ```lm2
-audio\miniaudio\ma_deinterleave_pcm_frames(input_format input_channels input_frameCount input_pInterleavedPCMFrames input_ppDeinterleavedPCMFrames)
+audio.miniaudio\ma_deinterleave_pcm_frames(input_format input_channels input_frameCount input_pInterleavedPCMFrames input_ppDeinterleavedPCMFrames)
 ```
 
 **Implementation in header:** [miniaudio.h:47241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-47241) · [LMX adapter: audio.lm2:40561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40561)
@@ -7685,7 +7685,7 @@ MA_API ma_delay_config ma_delay_config_init ( ma_uint32 channels , ma_uint32 sam
 **Call shape [`ma_delay_config_init`](../audio.lm2#L40777):**
 
 ```lm2
-audio\miniaudio\ma_delay_config_init(input_channels input_sampleRate input_delayInFrames input_decay)
+audio.miniaudio\ma_delay_config_init(input_channels input_sampleRate input_delayInFrames input_decay)
 ```
 
 **Implementation in header:** [miniaudio.h:50563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50563) · [LMX adapter: audio.lm2:40768](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40768)
@@ -7715,7 +7715,7 @@ MA_API float ma_delay_get_decay ( const ma_delay * pDelay )
 **Call shape [`ma_delay_get_decay`](../audio.lm2#L49871):**
 
 ```lm2
-audio\miniaudio\ma_delay_get_decay(input_pDelay)
+audio.miniaudio\ma_delay_get_decay(input_pDelay)
 ```
 
 **Implementation in header:** [miniaudio.h:50707](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50707) · [LMX adapter: audio.lm2:49865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49865)
@@ -7745,7 +7745,7 @@ MA_API float ma_delay_get_dry ( const ma_delay * pDelay )
 **Call shape [`ma_delay_get_dry`](../audio.lm2#L49877):**
 
 ```lm2
-audio\miniaudio\ma_delay_get_dry(input_pDelay)
+audio.miniaudio\ma_delay_get_dry(input_pDelay)
 ```
 
 <a id="worked-capi_32af88b26d3a152f"></a>
@@ -7755,10 +7755,10 @@ When adding an echo, some audio passes through without delay. Find that contribu
 
 ```lm2
 DirectSignal:
-    const: delay :@audio\miniaudio\ma_delay
+    const: delay :@audio.miniaudio\ma_delay
     return: float
     run:
-        dry :float audio\miniaudio\ma_delay_get_dry(delay)
+        dry :float audio.miniaudio\ma_delay_get_dry(delay)
         return: dry * 0.8
 ```
 
@@ -7791,7 +7791,7 @@ MA_API float ma_delay_get_wet ( const ma_delay * pDelay )
 **Call shape [`ma_delay_get_wet`](../audio.lm2#L49883):**
 
 ```lm2
-audio\miniaudio\ma_delay_get_wet(input_pDelay)
+audio.miniaudio\ma_delay_get_wet(input_pDelay)
 ```
 
 **Implementation in header:** [miniaudio.h:50671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50671) · [LMX adapter: audio.lm2:49865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49865)
@@ -7823,7 +7823,7 @@ MA_API ma_result ma_delay_init ( const ma_delay_config * pConfig , const ma_allo
 **Call shape [`ma_delay_init`](../audio.lm2#L41994):**
 
 ```lm2
-audio\miniaudio\ma_delay_init(input_pConfig input_pAllocationCallbacks input_pDelay)
+audio.miniaudio\ma_delay_init(input_pConfig input_pAllocationCallbacks input_pDelay)
 ```
 
 **Implementation in header:** [miniaudio.h:50580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50580) · [LMX adapter: audio.lm2:41982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41982)
@@ -7876,7 +7876,7 @@ Use an available audio device and the arguments specified in the source. Example
 **Call shape [`ma_delay_node_config_init`](../audio.lm2#L40790):**
 
 ```lm2
-audio\miniaudio\ma_delay_node_config_init(input_channels input_sampleRate input_delayInFrames input_decay)
+audio.miniaudio\ma_delay_node_config_init(input_channels input_sampleRate input_delayInFrames input_decay)
 ```
 
 **Implementation in header:** [miniaudio.h:76676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76676) · [LMX adapter: audio.lm2:40781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40781)
@@ -7906,7 +7906,7 @@ MA_API float ma_delay_node_get_decay ( const ma_delay_node * pDelayNode )
 **Call shape [`ma_delay_node_get_decay`](../audio.lm2#L49894):**
 
 ```lm2
-audio\miniaudio\ma_delay_node_get_decay(input_pDelayNode)
+audio.miniaudio\ma_delay_node_get_decay(input_pDelayNode)
 ```
 
 **Implementation in header:** [miniaudio.h:76791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76791) · [LMX adapter: audio.lm2:49888](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49888)
@@ -7936,7 +7936,7 @@ MA_API float ma_delay_node_get_dry ( const ma_delay_node * pDelayNode )
 **Call shape [`ma_delay_node_get_dry`](../audio.lm2#L49900):**
 
 ```lm2
-audio\miniaudio\ma_delay_node_get_dry(input_pDelayNode)
+audio.miniaudio\ma_delay_node_get_dry(input_pDelayNode)
 ```
 
 **Implementation in header:** [miniaudio.h:76773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76773) · [LMX adapter: audio.lm2:49888](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49888)
@@ -7966,7 +7966,7 @@ MA_API float ma_delay_node_get_wet ( const ma_delay_node * pDelayNode )
 **Call shape [`ma_delay_node_get_wet`](../audio.lm2#L49906):**
 
 ```lm2
-audio\miniaudio\ma_delay_node_get_wet(input_pDelayNode)
+audio.miniaudio\ma_delay_node_get_wet(input_pDelayNode)
 ```
 
 **Implementation in header:** [miniaudio.h:76755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76755) · [LMX adapter: audio.lm2:49888](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49888)
@@ -8019,7 +8019,7 @@ Use an available audio device and the arguments specified in the source. Example
 **Call shape [`ma_delay_node_init`](../audio.lm2#L46257):**
 
 ```lm2
-audio\miniaudio\ma_delay_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pDelayNode)
+audio.miniaudio\ma_delay_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pDelayNode)
 ```
 
 **Implementation in header:** [miniaudio.h:76705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76705) · [LMX adapter: audio.lm2:46242](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46242)
@@ -8048,7 +8048,7 @@ MA_API void ma_delay_node_set_decay ( ma_delay_node * pDelayNode , float value )
 **Call shape [`ma_delay_node_set_decay`](../audio.lm2#L44726):**
 
 ```lm2
-audio\miniaudio\ma_delay_node_set_decay(input_pDelayNode input_value)
+audio.miniaudio\ma_delay_node_set_decay(input_pDelayNode input_value)
 ```
 
 **Implementation in header:** [miniaudio.h:76782](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76782) · [LMX adapter: audio.lm2:44719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44719)
@@ -8077,7 +8077,7 @@ MA_API void ma_delay_node_set_dry ( ma_delay_node * pDelayNode , float value )
 **Call shape [`ma_delay_node_set_dry`](../audio.lm2#L44733):**
 
 ```lm2
-audio\miniaudio\ma_delay_node_set_dry(input_pDelayNode input_value)
+audio.miniaudio\ma_delay_node_set_dry(input_pDelayNode input_value)
 ```
 
 **Implementation in header:** [miniaudio.h:76764](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76764) · [LMX adapter: audio.lm2:44719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44719)
@@ -8106,7 +8106,7 @@ MA_API void ma_delay_node_set_wet ( ma_delay_node * pDelayNode , float value )
 **Call shape [`ma_delay_node_set_wet`](../audio.lm2#L44740):**
 
 ```lm2
-audio\miniaudio\ma_delay_node_set_wet(input_pDelayNode input_value)
+audio.miniaudio\ma_delay_node_set_wet(input_pDelayNode input_value)
 ```
 
 **Implementation in header:** [miniaudio.h:76746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76746) · [LMX adapter: audio.lm2:44719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44719)
@@ -8155,7 +8155,7 @@ Use an available audio device and the arguments specified in the source. Example
 **Call shape [`ma_delay_node_uninit`](../audio.lm2#L44753):**
 
 ```lm2
-audio\miniaudio\ma_delay_node_uninit(input_pDelayNode input_pAllocationCallbacks)
+audio.miniaudio\ma_delay_node_uninit(input_pDelayNode input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [miniaudio.h:76735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76735) · [LMX adapter: audio.lm2:44745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44745)
@@ -8188,7 +8188,7 @@ MA_API ma_result ma_delay_process_pcm_frames ( ma_delay * pDelay , void * pFrame
 **Call shape [`ma_delay_process_pcm_frames`](../audio.lm2#L44772):**
 
 ```lm2
-audio\miniaudio\ma_delay_process_pcm_frames(input_pDelay input_pFramesOut input_pFramesIn input_frameCount)
+audio.miniaudio\ma_delay_process_pcm_frames(input_pDelay input_pFramesOut input_pFramesIn input_frameCount)
 ```
 
 **Implementation in header:** [miniaudio.h:50619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50619) · [LMX adapter: audio.lm2:44758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44758)
@@ -8217,7 +8217,7 @@ MA_API void ma_delay_set_decay ( ma_delay * pDelay , float value )
 **Call shape [`ma_delay_set_decay`](../audio.lm2#L44700):**
 
 ```lm2
-audio\miniaudio\ma_delay_set_decay(input_pDelay input_value)
+audio.miniaudio\ma_delay_set_decay(input_pDelay input_value)
 ```
 
 **Implementation in header:** [miniaudio.h:50698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50698) · [LMX adapter: audio.lm2:44693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44693)
@@ -8246,7 +8246,7 @@ MA_API void ma_delay_set_dry ( ma_delay * pDelay , float value )
 **Call shape [`ma_delay_set_dry`](../audio.lm2#L44707):**
 
 ```lm2
-audio\miniaudio\ma_delay_set_dry(input_pDelay input_value)
+audio.miniaudio\ma_delay_set_dry(input_pDelay input_value)
 ```
 
 **Implementation in header:** [miniaudio.h:50680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50680) · [LMX adapter: audio.lm2:44693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44693)
@@ -8275,7 +8275,7 @@ MA_API void ma_delay_set_wet ( ma_delay * pDelay , float value )
 **Call shape [`ma_delay_set_wet`](../audio.lm2#L44714):**
 
 ```lm2
-audio\miniaudio\ma_delay_set_wet(input_pDelay input_value)
+audio.miniaudio\ma_delay_set_wet(input_pDelay input_value)
 ```
 
 **Implementation in header:** [miniaudio.h:50662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50662) · [LMX adapter: audio.lm2:44693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44693)
@@ -8304,7 +8304,7 @@ MA_API void ma_delay_uninit ( ma_delay * pDelay , const ma_allocation_callbacks 
 **Call shape [`ma_delay_uninit`](../audio.lm2#L44785):**
 
 ```lm2
-audio\miniaudio\ma_delay_uninit(input_pDelay input_pAllocationCallbacks)
+audio.miniaudio\ma_delay_uninit(input_pDelay input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [miniaudio.h:50610](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50610) · [LMX adapter: audio.lm2:44777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44777)
@@ -8356,7 +8356,7 @@ Choose a recording device and an output WAV filename. Example license — Unlice
 **Call shape [`ma_device_config_init`](../audio.lm2#L39643):**
 
 ```lm2
-audio\miniaudio\ma_device_config_init(input_deviceType)
+audio.miniaudio\ma_device_config_init(input_deviceType)
 ```
 
 <details>
@@ -8447,7 +8447,7 @@ MA_API ma_context * ma_device_get_context ( ma_device * pDevice )
 **Call shape [`ma_device_get_context`](../audio.lm2#L51095):**
 
 ```lm2
-audio\miniaudio\ma_device_get_context(input_pDevice)
+audio.miniaudio\ma_device_get_context(input_pDevice)
 ```
 
 **Implementation in header:** [miniaudio.h:44367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44367) · [LMX adapter: audio.lm2:51088](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51088)
@@ -8481,7 +8481,7 @@ MA_API ma_result ma_device_get_info ( ma_device * pDevice , ma_device_type type 
 **Call shape [`ma_device_get_info`](../audio.lm2#L44909):**
 
 ```lm2
-audio\miniaudio\ma_device_get_info(input_pDevice input_type input_pDeviceInfo)
+audio.miniaudio\ma_device_get_info(input_pDevice input_type input_pDeviceInfo)
 ```
 
 <details>
@@ -8544,7 +8544,7 @@ MA_API ma_log * ma_device_get_log ( ma_device * pDevice )
 **Call shape [`ma_device_get_log`](../audio.lm2#L51106):**
 
 ```lm2
-audio\miniaudio\ma_device_get_log(input_pDevice)
+audio.miniaudio\ma_device_get_log(input_pDevice)
 ```
 
 **Implementation in header:** [miniaudio.h:44376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44376) · [LMX adapter: audio.lm2:51099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51099)
@@ -8577,7 +8577,7 @@ MA_API ma_result ma_device_get_master_volume ( ma_device * pDevice , float * pVo
 **Call shape [`ma_device_get_master_volume`](../audio.lm2#L44956):**
 
 ```lm2
-audio\miniaudio\ma_device_get_master_volume(input_pDevice input_pVolume)
+audio.miniaudio\ma_device_get_master_volume(input_pDevice input_pVolume)
 ```
 
 <details>
@@ -8647,7 +8647,7 @@ MA_API ma_result ma_device_get_master_volume_db ( ma_device * pDevice , float * 
 **Call shape [`ma_device_get_master_volume_db`](../audio.lm2#L44943):**
 
 ```lm2
-audio\miniaudio\ma_device_get_master_volume_db(input_pDevice input_pGainDB)
+audio.miniaudio\ma_device_get_master_volume_db(input_pDevice input_pGainDB)
 ```
 
 <details>
@@ -8720,7 +8720,7 @@ MA_API ma_result ma_device_get_name ( ma_device * pDevice , ma_device_type type 
 **Call shape [`ma_device_get_name`](../audio.lm2#L44873):**
 
 ```lm2
-audio\miniaudio\ma_device_get_name(input_pDevice input_type input_pName input_nameCap input_pLengthNotIncludingNullTerminator)
+audio.miniaudio\ma_device_get_name(input_pDevice input_type input_pName input_nameCap input_pLengthNotIncludingNullTerminator)
 ```
 
 <details>
@@ -8799,7 +8799,7 @@ MA_API ma_device_state ma_device_get_state ( const ma_device * pDevice )
 **Call shape [`ma_device_get_state`](../audio.lm2#L49927):**
 
 ```lm2
-audio\miniaudio\ma_device_get_state(input_pDevice)
+audio.miniaudio\ma_device_get_state(input_pDevice)
 ```
 
 <details>
@@ -8883,7 +8883,7 @@ MA_API ma_result ma_device_handle_backend_data_callback ( ma_device * pDevice , 
 **Call shape [`ma_device_handle_backend_data_callback`](../audio.lm2#L44929):**
 
 ```lm2
-audio\miniaudio\ma_device_handle_backend_data_callback(input_pDevice input_pOutput input_pInput input_frameCount)
+audio.miniaudio\ma_device_handle_backend_data_callback(input_pDevice input_pOutput input_pInput input_frameCount)
 ```
 
 <details>
@@ -8956,7 +8956,7 @@ MA_API ma_bool32 ma_device_id_equal ( const ma_device_id * pA , const ma_device_
 **Call shape [`ma_device_id_equal`](../audio.lm2#L49940):**
 
 ```lm2
-audio\miniaudio\ma_device_id_equal(input_pA input_pB)
+audio.miniaudio\ma_device_id_equal(input_pA input_pB)
 ```
 
 **Implementation in header:** [miniaudio.h:43332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43332) · [LMX adapter: audio.lm2:49932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49932)
@@ -9010,7 +9010,7 @@ Choose a recording device and an output WAV filename. Example license — Unlice
 **Call shape [`ma_device_init`](../audio.lm2#L44260):**
 
 ```lm2
-audio\miniaudio\ma_device_init(input_pContext input_pConfig input_pDevice)
+audio.miniaudio\ma_device_init(input_pContext input_pConfig input_pDevice)
 ```
 
 <details>
@@ -9374,7 +9374,7 @@ MA_API ma_result ma_device_init_ex ( const ma_backend backends [ ] , ma_uint32 b
 **Call shape [`ma_device_init_ex`](../audio.lm2#L39886):**
 
 ```lm2
-audio\miniaudio\ma_device_init_ex(input_backends input_backendCount input_pContextConfig input_pConfig input_pDevice)
+audio.miniaudio\ma_device_init_ex(input_backends input_backendCount input_pContextConfig input_pConfig input_pDevice)
 ```
 
 <details>
@@ -9458,7 +9458,7 @@ MA_API ma_bool32 ma_device_is_started ( const ma_device * pDevice )
 **Call shape [`ma_device_is_started`](../audio.lm2#L49917):**
 
 ```lm2
-audio\miniaudio\ma_device_is_started(input_pDevice)
+audio.miniaudio\ma_device_is_started(input_pDevice)
 ```
 
 <details>
@@ -9514,7 +9514,7 @@ MA_API ma_device_job_thread_config ma_device_job_thread_config_init ( void )
 **Call shape [`ma_device_job_thread_config_init`](../audio.lm2#L49673):**
 
 ```lm2
-audio\miniaudio\ma_device_job_thread_config_init()
+audio.miniaudio\ma_device_job_thread_config_init()
 ```
 
 **Implementation in header:** [miniaudio.h:43207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43207) · [LMX adapter: audio.lm2:49668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49668)
@@ -9546,7 +9546,7 @@ MA_API ma_result ma_device_job_thread_init ( const ma_device_job_thread_config *
 **Call shape [`ma_device_job_thread_init`](../audio.lm2#L42031):**
 
 ```lm2
-audio\miniaudio\ma_device_job_thread_init(input_pConfig input_pAllocationCallbacks input_pJobThread)
+audio.miniaudio\ma_device_job_thread_init(input_pConfig input_pAllocationCallbacks input_pJobThread)
 ```
 
 **Implementation in header:** [miniaudio.h:43244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43244) · [LMX adapter: audio.lm2:42019](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42019)
@@ -9577,7 +9577,7 @@ MA_API ma_result ma_device_job_thread_next ( ma_device_job_thread * pJobThread ,
 **Call shape [`ma_device_job_thread_next`](../audio.lm2#L44852):**
 
 ```lm2
-audio\miniaudio\ma_device_job_thread_next(input_pJobThread input_pJob)
+audio.miniaudio\ma_device_job_thread_next(input_pJobThread input_pJob)
 ```
 
 **Implementation in header:** [miniaudio.h:43316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43316) · [LMX adapter: audio.lm2:44843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44843)
@@ -9608,7 +9608,7 @@ MA_API ma_result ma_device_job_thread_post ( ma_device_job_thread * pJobThread ,
 **Call shape [`ma_device_job_thread_post`](../audio.lm2#L44838):**
 
 ```lm2
-audio\miniaudio\ma_device_job_thread_post(input_pJobThread input_pJob)
+audio.miniaudio\ma_device_job_thread_post(input_pJobThread input_pJob)
 ```
 
 **Implementation in header:** [miniaudio.h:43307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43307) · [LMX adapter: audio.lm2:44829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44829)
@@ -9637,7 +9637,7 @@ MA_API void ma_device_job_thread_uninit ( ma_device_job_thread * pJobThread , co
 **Call shape [`ma_device_job_thread_uninit`](../audio.lm2#L44824):**
 
 ```lm2
-audio\miniaudio\ma_device_job_thread_uninit(input_pJobThread input_pAllocationCallbacks)
+audio.miniaudio\ma_device_job_thread_uninit(input_pJobThread input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [miniaudio.h:43286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43286) · [LMX adapter: audio.lm2:44816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44816)
@@ -9672,7 +9672,7 @@ MA_API ma_result ma_device_post_init ( ma_device * pDevice , ma_device_type devi
 **Call shape [`ma_device_post_init`](../audio.lm2#L44892):**
 
 ```lm2
-audio\miniaudio\ma_device_post_init(input_pDevice input_deviceType input_pPlaybackDescriptor input_pCaptureDescriptor)
+audio.miniaudio\ma_device_post_init(input_pDevice input_deviceType input_pPlaybackDescriptor input_pCaptureDescriptor)
 ```
 
 <details>
@@ -9748,7 +9748,7 @@ MA_API ma_result ma_device_set_master_volume ( ma_device * pDevice , float volum
 **Call shape [`ma_device_set_master_volume`](../audio.lm2#L44811):**
 
 ```lm2
-audio\miniaudio\ma_device_set_master_volume(input_pDevice input_volume)
+audio.miniaudio\ma_device_set_master_volume(input_pDevice input_volume)
 ```
 
 <details>
@@ -9823,7 +9823,7 @@ MA_API ma_result ma_device_set_master_volume_db ( ma_device * pDevice , float ga
 **Call shape [`ma_device_set_master_volume_db`](../audio.lm2#L44799):**
 
 ```lm2
-audio\miniaudio\ma_device_set_master_volume_db(input_pDevice input_gainDB)
+audio.miniaudio\ma_device_set_master_volume_db(input_pDevice input_gainDB)
 ```
 
 <details>
@@ -9916,7 +9916,7 @@ Choose a recording device and an output WAV filename. Example license — Unlice
 **Call shape [`ma_device_start`](../audio.lm2#L51078):**
 
 ```lm2
-audio\miniaudio\ma_device_start(input_pDevice)
+audio.miniaudio\ma_device_start(input_pDevice)
 ```
 
 <details>
@@ -9985,7 +9985,7 @@ MA_API ma_result ma_device_stop ( ma_device * pDevice )
 **Call shape [`ma_device_stop`](../audio.lm2#L51084):**
 
 ```lm2
-audio\miniaudio\ma_device_stop(input_pDevice)
+audio.miniaudio\ma_device_stop(input_pDevice)
 ```
 
 <details>
@@ -10075,7 +10075,7 @@ Choose a recording device and an output WAV filename. Example license — Unlice
 **Call shape [`ma_device_uninit`](../audio.lm2#L51115):**
 
 ```lm2
-audio\miniaudio\ma_device_uninit(input_pDevice)
+audio.miniaudio\ma_device_uninit(input_pDevice)
 ```
 
 <details>
@@ -10140,7 +10140,7 @@ MA_API ma_result ma_duplex_rb_init ( ma_format captureFormat , ma_uint32 capture
 **Call shape [`ma_duplex_rb_init`](../audio.lm2#L40478):**
 
 ```lm2
-audio\miniaudio\ma_duplex_rb_init(input_captureFormat input_captureChannels input_sampleRate input_captureInternalSampleRate input_captureInternalPeriodSizeInFrames input_pAllocationCallbacks input_pRB)
+audio.miniaudio\ma_duplex_rb_init(input_captureFormat input_captureChannels input_sampleRate input_captureInternalSampleRate input_captureInternalPeriodSizeInFrames input_pAllocationCallbacks input_pRB)
 ```
 
 **Implementation in header:** [miniaudio.h:59091](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59091) · [LMX adapter: audio.lm2:40462](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40462)
@@ -10170,7 +10170,7 @@ MA_API ma_result ma_duplex_rb_uninit ( ma_duplex_rb * pRB )
 **Call shape [`ma_duplex_rb_uninit`](../audio.lm2#L51125):**
 
 ```lm2
-audio\miniaudio\ma_duplex_rb_uninit(input_pRB)
+audio.miniaudio\ma_duplex_rb_uninit(input_pRB)
 ```
 
 **Implementation in header:** [miniaudio.h:59112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59112) · [LMX adapter: audio.lm2:51120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51120)
@@ -10223,7 +10223,7 @@ Choose a recording device and an output WAV filename. Example license — Unlice
 **Call shape [`ma_encoder_config_init`](../audio.lm2#L40061):**
 
 ```lm2
-audio\miniaudio\ma_encoder_config_init(input_encodingFormat input_format input_channels input_sampleRate)
+audio.miniaudio\ma_encoder_config_init(input_encodingFormat input_format input_channels input_sampleRate)
 ```
 
 **Implementation in header:** [miniaudio.h:68156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68156) · [LMX adapter: audio.lm2:40051](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40051)
@@ -10257,7 +10257,7 @@ MA_API ma_result ma_encoder_init ( ma_encoder_write_proc onWrite , ma_encoder_se
 **Call shape [`ma_encoder_init`](../audio.lm2#L40046):**
 
 ```lm2
-audio\miniaudio\ma_encoder_init(input_onWrite input_onSeek input_pUserData input_pConfig input_pEncoder)
+audio.miniaudio\ma_encoder_init(input_onWrite input_onSeek input_pUserData input_pConfig input_pEncoder)
 ```
 
 **Implementation in header:** [miniaudio.h:68315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68315) · [LMX adapter: audio.lm2:40031](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40031)
@@ -10309,7 +10309,7 @@ Choose a recording device and an output WAV filename. Example license — Unlice
 **Call shape [`ma_encoder_init_file`](../audio.lm2#L39819):**
 
 ```lm2
-audio\miniaudio\ma_encoder_init_file(input_pFilePath input_pConfig input_pEncoder)
+audio.miniaudio\ma_encoder_init_file(input_pFilePath input_pConfig input_pEncoder)
 ```
 
 **Implementation in header:** [miniaudio.h:68305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68305) · [LMX adapter: audio.lm2:39808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39808)
@@ -10341,7 +10341,7 @@ MA_API ma_result ma_encoder_init_file_w ( const wchar_t * pFilePath , const ma_e
 **Call shape [`ma_encoder_init_file_w`](../audio.lm2#L39992):**
 
 ```lm2
-audio\miniaudio\ma_encoder_init_file_w(input_pFilePath input_pConfig input_pEncoder)
+audio.miniaudio\ma_encoder_init_file_w(input_pFilePath input_pConfig input_pEncoder)
 ```
 
 **Implementation in header:** [miniaudio.h:68310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68310) · [LMX adapter: audio.lm2:39981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39981)
@@ -10374,7 +10374,7 @@ MA_API ma_result ma_encoder_init_vfs ( ma_vfs * pVFS , const char * pFilePath , 
 **Call shape [`ma_encoder_init_vfs`](../audio.lm2#L49264):**
 
 ```lm2
-audio\miniaudio\ma_encoder_init_vfs(input_pVFS input_pFilePath input_pConfig input_pEncoder)
+audio.miniaudio\ma_encoder_init_vfs(input_pVFS input_pFilePath input_pConfig input_pEncoder)
 ```
 
 **Implementation in header:** [miniaudio.h:68249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68249) · [LMX adapter: audio.lm2:49250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49250)
@@ -10407,7 +10407,7 @@ MA_API ma_result ma_encoder_init_vfs_w ( ma_vfs * pVFS , const wchar_t * pFilePa
 **Call shape [`ma_encoder_init_vfs_w`](../audio.lm2#L49364):**
 
 ```lm2
-audio\miniaudio\ma_encoder_init_vfs_w(input_pVFS input_pFilePath input_pConfig input_pEncoder)
+audio.miniaudio\ma_encoder_init_vfs_w(input_pVFS input_pFilePath input_pConfig input_pEncoder)
 ```
 
 **Implementation in header:** [miniaudio.h:68277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68277) · [LMX adapter: audio.lm2:49350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49350)
@@ -10451,7 +10451,7 @@ Choose a recording device and an output WAV filename. Example license — Unlice
 **Call shape [`ma_encoder_uninit`](../audio.lm2#L51135):**
 
 ```lm2
-audio\miniaudio\ma_encoder_uninit(input_pEncoder)
+audio.miniaudio\ma_encoder_uninit(input_pEncoder)
 ```
 
 **Implementation in header:** [miniaudio.h:68328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68328) · [LMX adapter: audio.lm2:51130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51130)
@@ -10504,7 +10504,7 @@ Choose a recording device and an output WAV filename. Example license — Unlice
 **Call shape [`ma_encoder_write_pcm_frames`](../audio.lm2#L44973):**
 
 ```lm2
-audio\miniaudio\ma_encoder_write_pcm_frames(input_pEncoder input_pFramesIn input_frameCount input_pFramesWritten)
+audio.miniaudio\ma_encoder_write_pcm_frames(input_pEncoder input_pFramesIn input_frameCount input_pFramesWritten)
 ```
 
 **Implementation in header:** [miniaudio.h:68346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68346) · [LMX adapter: audio.lm2:44961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44961)
@@ -10532,7 +10532,7 @@ MA_API ma_engine_config ma_engine_config_init ( void )
 **Call shape [`ma_engine_config_init`](../audio.lm2#L49681):**
 
 ```lm2
-audio\miniaudio\ma_engine_config_init()
+audio.miniaudio\ma_engine_config_init()
 ```
 
 **Implementation in header:** [miniaudio.h:77729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-77729) · [LMX adapter: audio.lm2:49676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49676)
@@ -10565,7 +10565,7 @@ MA_API ma_uint32 ma_engine_find_closest_listener ( const ma_engine * pEngine , f
 **Call shape [`ma_engine_find_closest_listener`](../audio.lm2#L42061):**
 
 ```lm2
-audio\miniaudio\ma_engine_find_closest_listener(input_pEngine input_absolutePosX input_absolutePosY input_absolutePosZ)
+audio.miniaudio\ma_engine_find_closest_listener(input_pEngine input_absolutePosX input_absolutePosY input_absolutePosZ)
 ```
 
 **Implementation in header:** [miniaudio.h:78364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78364) · [LMX adapter: audio.lm2:42051](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42051)
@@ -10595,7 +10595,7 @@ MA_API ma_uint32 ma_engine_get_channels ( const ma_engine * pEngine )
 **Call shape [`ma_engine_get_channels`](../audio.lm2#L49951):**
 
 ```lm2
-audio\miniaudio\ma_engine_get_channels(input_pEngine)
+audio.miniaudio\ma_engine_get_channels(input_pEngine)
 ```
 
 **Implementation in header:** [miniaudio.h:78253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78253) · [LMX adapter: audio.lm2:49945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49945)
@@ -10625,7 +10625,7 @@ MA_API ma_device * ma_engine_get_device ( ma_engine * pEngine )
 **Call shape [`ma_engine_get_device`](../audio.lm2#L51200):**
 
 ```lm2
-audio\miniaudio\ma_engine_get_device(input_pEngine)
+audio.miniaudio\ma_engine_get_device(input_pEngine)
 ```
 
 **Implementation in header:** [miniaudio.h:78180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78180) · [LMX adapter: audio.lm2:51194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51194)
@@ -10655,7 +10655,7 @@ MA_API ma_node * ma_engine_get_endpoint ( ma_engine * pEngine )
 **Call shape [`ma_engine_get_endpoint`](../audio.lm2#L51220):**
 
 ```lm2
-audio\miniaudio\ma_engine_get_endpoint(input_pEngine)
+audio.miniaudio\ma_engine_get_endpoint(input_pEngine)
 ```
 
 **Implementation in header:** [miniaudio.h:78218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78218) · [LMX adapter: audio.lm2:51214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51214)
@@ -10685,7 +10685,7 @@ MA_API float ma_engine_get_gain_db ( ma_engine * pEngine )
 **Call shape [`ma_engine_get_gain_db`](../audio.lm2#L51146):**
 
 ```lm2
-audio\miniaudio\ma_engine_get_gain_db(input_pEngine)
+audio.miniaudio\ma_engine_get_gain_db(input_pEngine)
 ```
 
 **Implementation in header:** [miniaudio.h:78349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78349) · [LMX adapter: audio.lm2:51140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51140)
@@ -10715,7 +10715,7 @@ MA_API ma_uint32 ma_engine_get_listener_count ( const ma_engine * pEngine )
 **Call shape [`ma_engine_get_listener_count`](../audio.lm2#L49957):**
 
 ```lm2
-audio\miniaudio\ma_engine_get_listener_count(input_pEngine)
+audio.miniaudio\ma_engine_get_listener_count(input_pEngine)
 ```
 
 <a id="worked-capi_d741bd2febb61f89"></a>
@@ -10725,10 +10725,10 @@ In a split-screen scene each player has a listening position. Check for two list
 
 ```lm2
 StereoView:
-    const: engine :@audio\miniaudio\ma_engine
+    const: engine :@audio.miniaudio\ma_engine
     return: int
     run:
-        listeners :audio\miniaudio\ma_uint32 audio\miniaudio\ma_engine_get_listener_count(engine)
+        listeners :audio.miniaudio\ma_uint32 audio.miniaudio\ma_engine_get_listener_count(engine)
         return: listeners >= 2
 ```
 
@@ -10761,7 +10761,7 @@ MA_API ma_log * ma_engine_get_log ( ma_engine * pEngine )
 **Call shape [`ma_engine_get_log`](../audio.lm2#L51210):**
 
 ```lm2
-audio\miniaudio\ma_engine_get_log(input_pEngine)
+audio.miniaudio\ma_engine_get_log(input_pEngine)
 ```
 
 **Implementation in header:** [miniaudio.h:78197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78197) · [LMX adapter: audio.lm2:51204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51204)
@@ -10791,7 +10791,7 @@ MA_API ma_node_graph * ma_engine_get_node_graph ( ma_engine * pEngine )
 **Call shape [`ma_engine_get_node_graph`](../audio.lm2#L51230):**
 
 ```lm2
-audio\miniaudio\ma_engine_get_node_graph(input_pEngine)
+audio.miniaudio\ma_engine_get_node_graph(input_pEngine)
 ```
 
 **Implementation in header:** [miniaudio.h:78152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78152) · [LMX adapter: audio.lm2:51224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51224)
@@ -10821,7 +10821,7 @@ MA_API ma_resource_manager * ma_engine_get_resource_manager ( ma_engine * pEngin
 **Call shape [`ma_engine_get_resource_manager`](../audio.lm2#L51240):**
 
 ```lm2
-audio\miniaudio\ma_engine_get_resource_manager(input_pEngine)
+audio.miniaudio\ma_engine_get_resource_manager(input_pEngine)
 ```
 
 **Implementation in header:** [miniaudio.h:78162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78162) · [LMX adapter: audio.lm2:51234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51234)
@@ -10851,7 +10851,7 @@ MA_API ma_uint32 ma_engine_get_sample_rate ( const ma_engine * pEngine )
 **Call shape [`ma_engine_get_sample_rate`](../audio.lm2#L49963):**
 
 ```lm2
-audio\miniaudio\ma_engine_get_sample_rate(input_pEngine)
+audio.miniaudio\ma_engine_get_sample_rate(input_pEngine)
 ```
 
 <a id="worked-capi_a75e67638e298ec9"></a>
@@ -10861,10 +10861,10 @@ Use the audio engine’s sample rate to size a half-second pause.
 
 ```lm2
 HalfSecond:
-    const: engine :@audio\miniaudio\ma_engine
-    return: audio\miniaudio\ma_uint32
+    const: engine :@audio.miniaudio\ma_engine
+    return: audio.miniaudio\ma_uint32
     run:
-        rate :audio\miniaudio\ma_uint32 audio\miniaudio\ma_engine_get_sample_rate(engine)
+        rate :audio.miniaudio\ma_uint32 audio.miniaudio\ma_engine_get_sample_rate(engine)
         return: rate / 2
 ```
 
@@ -10899,7 +10899,7 @@ MA_API ma_uint64 ma_engine_get_time ( const ma_engine * pEngine )
 **Call shape [`ma_engine_get_time`](../audio.lm2#L49974):**
 
 ```lm2
-audio\miniaudio\ma_engine_get_time(input_pEngine)
+audio.miniaudio\ma_engine_get_time(input_pEngine)
 ```
 
 **Implementation in header:** [miniaudio.h:78243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78243) · [LMX adapter: audio.lm2:49967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49967)
@@ -10929,7 +10929,7 @@ MA_API ma_uint64 ma_engine_get_time_in_milliseconds ( const ma_engine * pEngine 
 **Call shape [`ma_engine_get_time_in_milliseconds`](../audio.lm2#L49980):**
 
 ```lm2
-audio\miniaudio\ma_engine_get_time_in_milliseconds(input_pEngine)
+audio.miniaudio\ma_engine_get_time_in_milliseconds(input_pEngine)
 ```
 
 **Implementation in header:** [miniaudio.h:78228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78228) · [LMX adapter: audio.lm2:49967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49967)
@@ -10959,7 +10959,7 @@ MA_API ma_uint64 ma_engine_get_time_in_pcm_frames ( const ma_engine * pEngine )
 **Call shape [`ma_engine_get_time_in_pcm_frames`](../audio.lm2#L49986):**
 
 ```lm2
-audio\miniaudio\ma_engine_get_time_in_pcm_frames(input_pEngine)
+audio.miniaudio\ma_engine_get_time_in_pcm_frames(input_pEngine)
 ```
 
 **Implementation in header:** [miniaudio.h:78223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78223) · [LMX adapter: audio.lm2:49967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49967)
@@ -10989,7 +10989,7 @@ MA_API float ma_engine_get_volume ( ma_engine * pEngine )
 **Call shape [`ma_engine_get_volume`](../audio.lm2#L51152):**
 
 ```lm2
-audio\miniaudio\ma_engine_get_volume(input_pEngine)
+audio.miniaudio\ma_engine_get_volume(input_pEngine)
 ```
 
 **Implementation in header:** [miniaudio.h:78335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78335) · [LMX adapter: audio.lm2:51140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51140)
@@ -11040,7 +11040,7 @@ Supply an audio file and a playback device. Example license — Unlicense OR MIT
 **Call shape [`ma_engine_init`](../audio.lm2#L42046):**
 
 ```lm2
-audio\miniaudio\ma_engine_init(input_pConfig input_pEngine)
+audio.miniaudio\ma_engine_init(input_pConfig input_pEngine)
 ```
 
 **Implementation in header:** [miniaudio.h:77795](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-77795) · [LMX adapter: audio.lm2:42036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42036)
@@ -11072,7 +11072,7 @@ MA_API void ma_engine_listener_get_cone ( const ma_engine * pEngine , ma_uint32 
 **Call shape [`ma_engine_listener_get_cone`](../audio.lm2#L42123):**
 
 ```lm2
-audio\miniaudio\ma_engine_listener_get_cone(input_pEngine input_listenerIndex input_pInnerAngleInRadians input_pOuterAngleInRadians input_pOuterGain)
+audio.miniaudio\ma_engine_listener_get_cone(input_pEngine input_listenerIndex input_pInnerAngleInRadians input_pOuterAngleInRadians input_pOuterGain)
 ```
 
 **Implementation in header:** [miniaudio.h:78452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78452) · [LMX adapter: audio.lm2:42112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42112)
@@ -11103,7 +11103,7 @@ MA_API ma_vec3f ma_engine_listener_get_direction ( const ma_engine * pEngine , m
 **Call shape [`ma_engine_listener_get_direction`](../audio.lm2#L42086):**
 
 ```lm2
-audio\miniaudio\ma_engine_listener_get_direction(input_pEngine input_listenerIndex)
+audio.miniaudio\ma_engine_listener_get_direction(input_pEngine input_listenerIndex)
 ```
 
 **Implementation in header:** [miniaudio.h:78416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78416) · [LMX adapter: audio.lm2:42078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42078)
@@ -11134,7 +11134,7 @@ MA_API ma_vec3f ma_engine_listener_get_position ( const ma_engine * pEngine , ma
 **Call shape [`ma_engine_listener_get_position`](../audio.lm2#L42093):**
 
 ```lm2
-audio\miniaudio\ma_engine_listener_get_position(input_pEngine input_listenerIndex)
+audio.miniaudio\ma_engine_listener_get_position(input_pEngine input_listenerIndex)
 ```
 
 **Implementation in header:** [miniaudio.h:78398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78398) · [LMX adapter: audio.lm2:42078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42078)
@@ -11165,7 +11165,7 @@ MA_API ma_vec3f ma_engine_listener_get_velocity ( const ma_engine * pEngine , ma
 **Call shape [`ma_engine_listener_get_velocity`](../audio.lm2#L42100):**
 
 ```lm2
-audio\miniaudio\ma_engine_listener_get_velocity(input_pEngine input_listenerIndex)
+audio.miniaudio\ma_engine_listener_get_velocity(input_pEngine input_listenerIndex)
 ```
 
 **Implementation in header:** [miniaudio.h:78434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78434) · [LMX adapter: audio.lm2:42078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42078)
@@ -11196,7 +11196,7 @@ MA_API ma_vec3f ma_engine_listener_get_world_up ( const ma_engine * pEngine , ma
 **Call shape [`ma_engine_listener_get_world_up`](../audio.lm2#L42107):**
 
 ```lm2
-audio\miniaudio\ma_engine_listener_get_world_up(input_pEngine input_listenerIndex)
+audio.miniaudio\ma_engine_listener_get_world_up(input_pEngine input_listenerIndex)
 ```
 
 **Implementation in header:** [miniaudio.h:78482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78482) · [LMX adapter: audio.lm2:42078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42078)
@@ -11227,7 +11227,7 @@ MA_API ma_bool32 ma_engine_listener_is_enabled ( const ma_engine * pEngine , ma_
 **Call shape [`ma_engine_listener_is_enabled`](../audio.lm2#L42074):**
 
 ```lm2
-audio\miniaudio\ma_engine_listener_is_enabled(input_pEngine input_listenerIndex)
+audio.miniaudio\ma_engine_listener_is_enabled(input_pEngine input_listenerIndex)
 ```
 
 **Implementation in header:** [miniaudio.h:78500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78500) · [LMX adapter: audio.lm2:42066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42066)
@@ -11259,7 +11259,7 @@ MA_API void ma_engine_listener_set_cone ( ma_engine * pEngine , ma_uint32 listen
 **Call shape [`ma_engine_listener_set_cone`](../audio.lm2#L45114):**
 
 ```lm2
-audio\miniaudio\ma_engine_listener_set_cone(input_pEngine input_listenerIndex input_innerAngleInRadians input_outerAngleInRadians input_outerGain)
+audio.miniaudio\ma_engine_listener_set_cone(input_pEngine input_listenerIndex input_innerAngleInRadians input_outerAngleInRadians input_outerGain)
 ```
 
 **Implementation in header:** [miniaudio.h:78443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78443) · [LMX adapter: audio.lm2:45103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45103)
@@ -11291,7 +11291,7 @@ MA_API void ma_engine_listener_set_direction ( ma_engine * pEngine , ma_uint32 l
 **Call shape [`ma_engine_listener_set_direction`](../audio.lm2#L45129):**
 
 ```lm2
-audio\miniaudio\ma_engine_listener_set_direction(input_pEngine input_listenerIndex input_x input_y input_z)
+audio.miniaudio\ma_engine_listener_set_direction(input_pEngine input_listenerIndex input_x input_y input_z)
 ```
 
 **Implementation in header:** [miniaudio.h:78407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78407) · [LMX adapter: audio.lm2:45118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45118)
@@ -11321,7 +11321,7 @@ MA_API void ma_engine_listener_set_enabled ( ma_engine * pEngine , ma_uint32 lis
 **Call shape [`ma_engine_listener_set_enabled`](../audio.lm2#L45173):**
 
 ```lm2
-audio\miniaudio\ma_engine_listener_set_enabled(input_pEngine input_listenerIndex input_isEnabled)
+audio.miniaudio\ma_engine_listener_set_enabled(input_pEngine input_listenerIndex input_isEnabled)
 ```
 
 **Implementation in header:** [miniaudio.h:78491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78491) · [LMX adapter: audio.lm2:45164](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45164)
@@ -11353,7 +11353,7 @@ MA_API void ma_engine_listener_set_position ( ma_engine * pEngine , ma_uint32 li
 **Call shape [`ma_engine_listener_set_position`](../audio.lm2#L45139):**
 
 ```lm2
-audio\miniaudio\ma_engine_listener_set_position(input_pEngine input_listenerIndex input_x input_y input_z)
+audio.miniaudio\ma_engine_listener_set_position(input_pEngine input_listenerIndex input_x input_y input_z)
 ```
 
 **Implementation in header:** [miniaudio.h:78389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78389) · [LMX adapter: audio.lm2:45118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45118)
@@ -11385,7 +11385,7 @@ MA_API void ma_engine_listener_set_velocity ( ma_engine * pEngine , ma_uint32 li
 **Call shape [`ma_engine_listener_set_velocity`](../audio.lm2#L45149):**
 
 ```lm2
-audio\miniaudio\ma_engine_listener_set_velocity(input_pEngine input_listenerIndex input_x input_y input_z)
+audio.miniaudio\ma_engine_listener_set_velocity(input_pEngine input_listenerIndex input_x input_y input_z)
 ```
 
 **Implementation in header:** [miniaudio.h:78425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78425) · [LMX adapter: audio.lm2:45118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45118)
@@ -11417,7 +11417,7 @@ MA_API void ma_engine_listener_set_world_up ( ma_engine * pEngine , ma_uint32 li
 **Call shape [`ma_engine_listener_set_world_up`](../audio.lm2#L45159):**
 
 ```lm2
-audio\miniaudio\ma_engine_listener_set_world_up(input_pEngine input_listenerIndex input_x input_y input_z)
+audio.miniaudio\ma_engine_listener_set_world_up(input_pEngine input_listenerIndex input_x input_y input_z)
 ```
 
 **Implementation in header:** [miniaudio.h:78473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78473) · [LMX adapter: audio.lm2:45118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45118)
@@ -11449,7 +11449,7 @@ MA_API ma_engine_node_config ma_engine_node_config_init ( ma_engine * pEngine , 
 **Call shape [`ma_engine_node_config_init`](../audio.lm2#L45098):**
 
 ```lm2
-audio\miniaudio\ma_engine_node_config_init(input_pEngine input_type input_flags)
+audio.miniaudio\ma_engine_node_config_init(input_pEngine input_type input_flags)
 ```
 
 **Implementation in header:** [miniaudio.h:76840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76840) · [LMX adapter: audio.lm2:45087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45087)
@@ -11480,7 +11480,7 @@ MA_API ma_result ma_engine_node_get_heap_size ( const ma_engine_node_config * pC
 **Call shape [`ma_engine_node_get_heap_size`](../audio.lm2#L42171):**
 
 ```lm2
-audio\miniaudio\ma_engine_node_get_heap_size(input_pConfig input_pHeapSizeInBytes)
+audio.miniaudio\ma_engine_node_get_heap_size(input_pConfig input_pHeapSizeInBytes)
 ```
 
 **Implementation in header:** [miniaudio.h:77452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-77452) · [LMX adapter: audio.lm2:42162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42162)
@@ -11512,7 +11512,7 @@ MA_API ma_result ma_engine_node_init ( const ma_engine_node_config * pConfig , c
 **Call shape [`ma_engine_node_init`](../audio.lm2#L42157):**
 
 ```lm2
-audio\miniaudio\ma_engine_node_init(input_pConfig input_pAllocationCallbacks input_pEngineNode)
+audio.miniaudio\ma_engine_node_init(input_pConfig input_pAllocationCallbacks input_pEngineNode)
 ```
 
 **Implementation in header:** [miniaudio.h:77624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-77624) · [LMX adapter: audio.lm2:42145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42145)
@@ -11544,7 +11544,7 @@ MA_API ma_result ma_engine_node_init_preallocated ( const ma_engine_node_config 
 **Call shape [`ma_engine_node_init_preallocated`](../audio.lm2#L42140):**
 
 ```lm2
-audio\miniaudio\ma_engine_node_init_preallocated(input_pConfig input_pHeap input_pEngineNode)
+audio.miniaudio\ma_engine_node_init_preallocated(input_pConfig input_pHeap input_pEngineNode)
 ```
 
 **Implementation in header:** [miniaudio.h:77473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-77473) · [LMX adapter: audio.lm2:42128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42128)
@@ -11573,7 +11573,7 @@ MA_API void ma_engine_node_uninit ( ma_engine_node * pEngineNode , const ma_allo
 **Call shape [`ma_engine_node_uninit`](../audio.lm2#L45233):**
 
 ```lm2
-audio\miniaudio\ma_engine_node_uninit(input_pEngineNode input_pAllocationCallbacks)
+audio.miniaudio\ma_engine_node_uninit(input_pEngineNode input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [miniaudio.h:77654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-77654) · [LMX adapter: audio.lm2:45225](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45225)
@@ -11627,7 +11627,7 @@ Supply an audio file and a playback device. Example license — Unlicense OR MIT
 **Call shape [`ma_engine_play_sound`](../audio.lm2#L45032):**
 
 ```lm2
-audio\miniaudio\ma_engine_play_sound(input_pEngine input_pFilePath input_pGroup)
+audio.miniaudio\ma_engine_play_sound(input_pEngine input_pFilePath input_pGroup)
 ```
 
 **Implementation in header:** [miniaudio.h:78629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78629) · [LMX adapter: audio.lm2:45020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45020)
@@ -11660,7 +11660,7 @@ MA_API ma_result ma_engine_play_sound_ex ( ma_engine * pEngine , const char * pF
 **Call shape [`ma_engine_play_sound_ex`](../audio.lm2#L45015):**
 
 ```lm2
-audio\miniaudio\ma_engine_play_sound_ex(input_pEngine input_pFilePath input_pNode input_nodeInputBusIndex)
+audio.miniaudio\ma_engine_play_sound_ex(input_pEngine input_pFilePath input_pNode input_nodeInputBusIndex)
 ```
 
 **Implementation in header:** [miniaudio.h:78511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78511) · [LMX adapter: audio.lm2:45002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45002)
@@ -11693,7 +11693,7 @@ MA_API ma_result ma_engine_read_pcm_frames ( ma_engine * pEngine , void * pFrame
 **Call shape [`ma_engine_read_pcm_frames`](../audio.lm2#L45252):**
 
 ```lm2
-audio\miniaudio\ma_engine_read_pcm_frames(input_pEngine input_pFramesOut input_frameCount input_pFramesRead)
+audio.miniaudio\ma_engine_read_pcm_frames(input_pEngine input_pFramesOut input_frameCount input_pFramesRead)
 ```
 
 **Implementation in header:** [miniaudio.h:78127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78127) · [LMX adapter: audio.lm2:45238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45238)
@@ -11724,7 +11724,7 @@ MA_API ma_result ma_engine_set_gain_db ( ma_engine * pEngine , float gainDB )
 **Call shape [`ma_engine_set_gain_db`](../audio.lm2#L45069):**
 
 ```lm2
-audio\miniaudio\ma_engine_set_gain_db(input_pEngine input_gainDB)
+audio.miniaudio\ma_engine_set_gain_db(input_pEngine input_gainDB)
 ```
 
 **Implementation in header:** [miniaudio.h:78344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78344) · [LMX adapter: audio.lm2:45061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45061)
@@ -11757,7 +11757,7 @@ MA_API ma_result ma_engine_set_time ( ma_engine * pEngine , ma_uint64 globalTime
 **Call shape [`ma_engine_set_time`](../audio.lm2#L45206):**
 
 ```lm2
-audio\miniaudio\ma_engine_set_time(input_pEngine input_globalTime)
+audio.miniaudio\ma_engine_set_time(input_pEngine input_globalTime)
 ```
 
 **Implementation in header:** [miniaudio.h:78248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78248) · [LMX adapter: audio.lm2:45197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45197)
@@ -11788,7 +11788,7 @@ MA_API ma_result ma_engine_set_time_in_milliseconds ( ma_engine * pEngine , ma_u
 **Call shape [`ma_engine_set_time_in_milliseconds`](../audio.lm2#L45213):**
 
 ```lm2
-audio\miniaudio\ma_engine_set_time_in_milliseconds(input_pEngine input_globalTime)
+audio.miniaudio\ma_engine_set_time_in_milliseconds(input_pEngine input_globalTime)
 ```
 
 **Implementation in header:** [miniaudio.h:78238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78238) · [LMX adapter: audio.lm2:45197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45197)
@@ -11819,7 +11819,7 @@ MA_API ma_result ma_engine_set_time_in_pcm_frames ( ma_engine * pEngine , ma_uin
 **Call shape [`ma_engine_set_time_in_pcm_frames`](../audio.lm2#L45220):**
 
 ```lm2
-audio\miniaudio\ma_engine_set_time_in_pcm_frames(input_pEngine input_globalTime)
+audio.miniaudio\ma_engine_set_time_in_pcm_frames(input_pEngine input_globalTime)
 ```
 
 **Implementation in header:** [miniaudio.h:78233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78233) · [LMX adapter: audio.lm2:45197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45197)
@@ -11850,7 +11850,7 @@ MA_API ma_result ma_engine_set_volume ( ma_engine * pEngine , float volume )
 **Call shape [`ma_engine_set_volume`](../audio.lm2#L45082):**
 
 ```lm2
-audio\miniaudio\ma_engine_set_volume(input_pEngine input_volume)
+audio.miniaudio\ma_engine_set_volume(input_pEngine input_volume)
 ```
 
 **Implementation in header:** [miniaudio.h:78326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78326) · [LMX adapter: audio.lm2:45073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45073)
@@ -11880,7 +11880,7 @@ MA_API ma_result ma_engine_start ( ma_engine * pEngine )
 **Call shape [`ma_engine_start`](../audio.lm2#L51162):**
 
 ```lm2
-audio\miniaudio\ma_engine_start(input_pEngine)
+audio.miniaudio\ma_engine_start(input_pEngine)
 ```
 
 **Implementation in header:** [miniaudio.h:78268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78268) · [LMX adapter: audio.lm2:51156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51156)
@@ -11910,7 +11910,7 @@ MA_API ma_result ma_engine_stop ( ma_engine * pEngine )
 **Call shape [`ma_engine_stop`](../audio.lm2#L51168):**
 
 ```lm2
-audio\miniaudio\ma_engine_stop(input_pEngine)
+audio.miniaudio\ma_engine_stop(input_pEngine)
 ```
 
 **Implementation in header:** [miniaudio.h:78297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78297) · [LMX adapter: audio.lm2:51156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51156)
@@ -11954,7 +11954,7 @@ Supply an audio file and a playback device. Example license — Unlicense OR MIT
 **Call shape [`ma_engine_uninit`](../audio.lm2#L51249):**
 
 ```lm2
-audio\miniaudio\ma_engine_uninit(input_pEngine)
+audio.miniaudio\ma_engine_uninit(input_pEngine)
 ```
 
 **Implementation in header:** [miniaudio.h:78069](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78069) · [LMX adapter: audio.lm2:51244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51244)
@@ -12006,7 +12006,7 @@ Supply audio files and select a playback device. Example license — Unlicense O
 **Call shape [`ma_event_init`](../audio.lm2#L51261):**
 
 ```lm2
-audio\miniaudio\ma_event_init(input_pEvent)
+audio.miniaudio\ma_event_init(input_pEvent)
 ```
 
 <a id="worked-capi_e02146d541f2a062"></a>
@@ -12016,10 +12016,10 @@ One thread needs to tell another an audio block is ready. Initialize an event in
 
 ```lm2
 PrepareWakeup:
-    event :@audio\miniaudio\ma_event
-    return: audio\miniaudio\ma_result
+    event :@audio.miniaudio\ma_event
+    return: audio.miniaudio\ma_result
     run:
-        return: audio\miniaudio\ma_event_init(event)
+        return: audio.miniaudio\ma_event_init(event)
 ```
 
 On status 0 the event is ready. Once all threads are finished, release it with ma_event_uninit.
@@ -12073,7 +12073,7 @@ Supply audio files and select a playback device. Example license — Unlicense O
 **Call shape [`ma_event_signal`](../audio.lm2#L51267):**
 
 ```lm2
-audio\miniaudio\ma_event_signal(input_pEvent)
+audio.miniaudio\ma_event_signal(input_pEvent)
 ```
 
 **Implementation in header:** [miniaudio.h:18304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18304) · [LMX adapter: audio.lm2:51254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51254)
@@ -12103,7 +12103,7 @@ MA_API void ma_event_uninit ( ma_event * pEvent )
 **Call shape [`ma_event_uninit`](../audio.lm2#L51282):**
 
 ```lm2
-audio\miniaudio\ma_event_uninit(input_pEvent)
+audio.miniaudio\ma_event_uninit(input_pEvent)
 ```
 
 **Implementation in header:** [miniaudio.h:18265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18265) · [LMX adapter: audio.lm2:51277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51277)
@@ -12155,7 +12155,7 @@ Supply audio files and select a playback device. Example license — Unlicense O
 **Call shape [`ma_event_wait`](../audio.lm2#L51273):**
 
 ```lm2
-audio\miniaudio\ma_event_wait(input_pEvent)
+audio.miniaudio\ma_event_wait(input_pEvent)
 ```
 
 **Implementation in header:** [miniaudio.h:18290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18290) · [LMX adapter: audio.lm2:51254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51254)
@@ -12187,7 +12187,7 @@ MA_API ma_fader_config ma_fader_config_init ( ma_format format , ma_uint32 chann
 **Call shape [`ma_fader_config_init`](../audio.lm2#L40187):**
 
 ```lm2
-audio\miniaudio\ma_fader_config_init(input_format input_channels input_sampleRate)
+audio.miniaudio\ma_fader_config_init(input_format input_channels input_sampleRate)
 ```
 
 **Implementation in header:** [miniaudio.h:51485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-51485) · [LMX adapter: audio.lm2:40179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40179)
@@ -12217,7 +12217,7 @@ MA_API float ma_fader_get_current_volume ( const ma_fader * pFader )
 **Call shape [`ma_fader_get_current_volume`](../audio.lm2#L49997):**
 
 ```lm2
-audio\miniaudio\ma_fader_get_current_volume(input_pFader)
+audio.miniaudio\ma_fader_get_current_volume(input_pFader)
 ```
 
 **Implementation in header:** [miniaudio.h:51652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-51652) · [LMX adapter: audio.lm2:49991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49991)
@@ -12248,7 +12248,7 @@ MA_API void ma_fader_get_data_format ( const ma_fader * pFader , ma_format * pFo
 **Call shape [`ma_fader_get_data_format`](../audio.lm2#L42200):**
 
 ```lm2
-audio\miniaudio\ma_fader_get_data_format(input_pFader input_pFormat input_pChannels input_pSampleRate)
+audio.miniaudio\ma_fader_get_data_format(input_pFader input_pFormat input_pChannels input_pSampleRate)
 ```
 
 **Implementation in header:** [miniaudio.h:51598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-51598) · [LMX adapter: audio.lm2:42190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42190)
@@ -12279,7 +12279,7 @@ MA_API ma_result ma_fader_init ( const ma_fader_config * pConfig , ma_fader * pF
 **Call shape [`ma_fader_init`](../audio.lm2#L42185):**
 
 ```lm2
-audio\miniaudio\ma_fader_init(input_pConfig input_pFader)
+audio.miniaudio\ma_fader_init(input_pConfig input_pFader)
 ```
 
 **Implementation in header:** [miniaudio.h:51498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-51498) · [LMX adapter: audio.lm2:42176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42176)
@@ -12312,7 +12312,7 @@ MA_API ma_result ma_fader_process_pcm_frames ( ma_fader * pFader , void * pFrame
 **Call shape [`ma_fader_process_pcm_frames`](../audio.lm2#L45388):**
 
 ```lm2
-audio\miniaudio\ma_fader_process_pcm_frames(input_pFader input_pFramesOut input_pFramesIn input_frameCount)
+audio.miniaudio\ma_fader_process_pcm_frames(input_pFader input_pFramesOut input_pFramesIn input_frameCount)
 ```
 
 **Implementation in header:** [miniaudio.h:51524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-51524) · [LMX adapter: audio.lm2:45374](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45374)
@@ -12343,7 +12343,7 @@ MA_API void ma_fader_set_fade ( ma_fader * pFader , float volumeBeg , float volu
 **Call shape [`ma_fader_set_fade`](../audio.lm2#L45350):**
 
 ```lm2
-audio\miniaudio\ma_fader_set_fade(input_pFader input_volumeBeg input_volumeEnd input_lengthInFrames)
+audio.miniaudio\ma_fader_set_fade(input_pFader input_volumeBeg input_volumeEnd input_lengthInFrames)
 ```
 
 **Implementation in header:** [miniaudio.h:51617](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-51617) · [LMX adapter: audio.lm2:45339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45339)
@@ -12375,7 +12375,7 @@ MA_API void ma_fader_set_fade_ex ( ma_fader * pFader , float volumeBeg , float v
 **Call shape [`ma_fader_set_fade_ex`](../audio.lm2#L45369):**
 
 ```lm2
-audio\miniaudio\ma_fader_set_fade_ex(input_pFader input_volumeBeg input_volumeEnd input_lengthInFrames input_startOffsetInFrames)
+audio.miniaudio\ma_fader_set_fade_ex(input_pFader input_volumeBeg input_volumeEnd input_lengthInFrames input_startOffsetInFrames)
 ```
 
 **Implementation in header:** [miniaudio.h:51622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-51622) · [LMX adapter: audio.lm2:45355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45355)
@@ -12407,7 +12407,7 @@ MA_API ma_result ma_fence_acquire ( ma_fence * pFence )
 **Call shape [`ma_fence_acquire`](../audio.lm2#L51293):**
 
 ```lm2
-audio\miniaudio\ma_fence_acquire(input_pFence)
+audio.miniaudio\ma_fence_acquire(input_pFence)
 ```
 
 **Implementation in header:** [miniaudio.h:18423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18423) · [LMX adapter: audio.lm2:51287](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51287)
@@ -12437,7 +12437,7 @@ MA_API ma_result ma_fence_init ( ma_fence * pFence )
 **Call shape [`ma_fence_init`](../audio.lm2#L51299):**
 
 ```lm2
-audio\miniaudio\ma_fence_init(input_pFence)
+audio.miniaudio\ma_fence_init(input_pFence)
 ```
 
 **Implementation in header:** [miniaudio.h:18385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18385) · [LMX adapter: audio.lm2:51287](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51287)
@@ -12469,7 +12469,7 @@ MA_API ma_result ma_fence_release ( ma_fence * pFence )
 **Call shape [`ma_fence_release`](../audio.lm2#L51305):**
 
 ```lm2
-audio\miniaudio\ma_fence_release(input_pFence)
+audio.miniaudio\ma_fence_release(input_pFence)
 ```
 
 **Implementation in header:** [miniaudio.h:18453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18453) · [LMX adapter: audio.lm2:51287](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51287)
@@ -12497,7 +12497,7 @@ MA_API void ma_fence_uninit ( ma_fence * pFence )
 **Call shape [`ma_fence_uninit`](../audio.lm2#L51319):**
 
 ```lm2
-audio\miniaudio\ma_fence_uninit(input_pFence)
+audio.miniaudio\ma_fence_uninit(input_pFence)
 ```
 
 **Implementation in header:** [miniaudio.h:18408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18408) · [LMX adapter: audio.lm2:51315](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51315)
@@ -12529,7 +12529,7 @@ MA_API ma_result ma_fence_wait ( ma_fence * pFence )
 **Call shape [`ma_fence_wait`](../audio.lm2#L51311):**
 
 ```lm2
-audio\miniaudio\ma_fence_wait(input_pFence)
+audio.miniaudio\ma_fence_wait(input_pFence)
 ```
 
 **Implementation in header:** [miniaudio.h:18490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18490) · [LMX adapter: audio.lm2:51287](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51287)
@@ -12560,7 +12560,7 @@ MA_API void ma_free ( void * p , const ma_allocation_callbacks * pAllocationCall
 **Call shape [`ma_free`](../audio.lm2#L41329):**
 
 ```lm2
-audio\miniaudio\ma_free(input_p input_pAllocationCallbacks)
+audio.miniaudio\ma_free(input_p input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [miniaudio.h:59239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59239) · [LMX adapter: audio.lm2:41311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41311)
@@ -12591,7 +12591,7 @@ MA_API ma_gainer_config ma_gainer_config_init ( ma_uint32 channels , ma_uint32 s
 **Call shape [`ma_gainer_config_init`](../audio.lm2#L39747):**
 
 ```lm2
-audio\miniaudio\ma_gainer_config_init(input_channels input_smoothTimeInFrames)
+audio.miniaudio\ma_gainer_config_init(input_channels input_smoothTimeInFrames)
 ```
 
 **Implementation in header:** [miniaudio.h:50717](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50717) · [LMX adapter: audio.lm2:39741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39741)
@@ -12622,7 +12622,7 @@ MA_API ma_result ma_gainer_get_heap_size ( const ma_gainer_config * pConfig , si
 **Call shape [`ma_gainer_get_heap_size`](../audio.lm2#L42248):**
 
 ```lm2
-audio\miniaudio\ma_gainer_get_heap_size(input_pConfig input_pHeapSizeInBytes)
+audio.miniaudio\ma_gainer_get_heap_size(input_pConfig input_pHeapSizeInBytes)
 ```
 
 <a id="worked-capi_25c954cad7f5b8d5"></a>
@@ -12632,11 +12632,11 @@ A stereo fade keeps old and new gain for both channels. Allow 16 bytes.
 
 ```lm2
 StereoGain:
-    const: stereo :@audio\miniaudio\ma_gainer_config
+    const: stereo :@audio.miniaudio\ma_gainer_config
     return: int
     run:
         bytes :size_t 0
-        status :audio\miniaudio\ma_result audio\miniaudio\ma_gainer_get_heap_size(stereo, @bytes)
+        status :audio.miniaudio\ma_result audio.miniaudio\ma_gainer_get_heap_size(stereo, @bytes)
         if: status != 0
             return: 0
         return: bytes <= 16
@@ -12672,7 +12672,7 @@ MA_API ma_result ma_gainer_get_master_volume ( const ma_gainer * pGainer , float
 **Call shape [`ma_gainer_get_master_volume`](../audio.lm2#L42261):**
 
 ```lm2
-audio\miniaudio\ma_gainer_get_master_volume(input_pGainer input_pVolume)
+audio.miniaudio\ma_gainer_get_master_volume(input_pGainer input_pVolume)
 ```
 
 **Implementation in header:** [miniaudio.h:51265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-51265) · [LMX adapter: audio.lm2:42253](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42253)
@@ -12704,7 +12704,7 @@ MA_API ma_result ma_gainer_init ( const ma_gainer_config * pConfig , const ma_al
 **Call shape [`ma_gainer_init`](../audio.lm2#L42234):**
 
 ```lm2
-audio\miniaudio\ma_gainer_init(input_pConfig input_pAllocationCallbacks input_pGainer)
+audio.miniaudio\ma_gainer_init(input_pConfig input_pAllocationCallbacks input_pGainer)
 ```
 
 **Implementation in header:** [miniaudio.h:50828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50828) · [LMX adapter: audio.lm2:42222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42222)
@@ -12736,7 +12736,7 @@ MA_API ma_result ma_gainer_init_preallocated ( const ma_gainer_config * pConfig 
 **Call shape [`ma_gainer_init_preallocated`](../audio.lm2#L42217):**
 
 ```lm2
-audio\miniaudio\ma_gainer_init_preallocated(input_pConfig input_pHeap input_pGainer)
+audio.miniaudio\ma_gainer_init_preallocated(input_pConfig input_pHeap input_pGainer)
 ```
 
 **Implementation in header:** [miniaudio.h:50789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50789) · [LMX adapter: audio.lm2:42205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42205)
@@ -12769,7 +12769,7 @@ MA_API ma_result ma_gainer_process_pcm_frames ( ma_gainer * pGainer , void * pFr
 **Call shape [`ma_gainer_process_pcm_frames`](../audio.lm2#L45434):**
 
 ```lm2
-audio\miniaudio\ma_gainer_process_pcm_frames(input_pGainer input_pFramesOut input_pFramesIn input_frameCount)
+audio.miniaudio\ma_gainer_process_pcm_frames(input_pGainer input_pFramesOut input_pFramesIn input_frameCount)
 ```
 
 **Implementation in header:** [miniaudio.h:51190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-51190) · [LMX adapter: audio.lm2:45420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45420)
@@ -12800,7 +12800,7 @@ MA_API ma_result ma_gainer_set_gain ( ma_gainer * pGainer , float newGain )
 **Call shape [`ma_gainer_set_gain`](../audio.lm2#L45402):**
 
 ```lm2
-audio\miniaudio\ma_gainer_set_gain(input_pGainer input_newGain)
+audio.miniaudio\ma_gainer_set_gain(input_pGainer input_newGain)
 ```
 
 **Implementation in header:** [miniaudio.h:51218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-51218) · [LMX adapter: audio.lm2:45393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45393)
@@ -12831,7 +12831,7 @@ MA_API ma_result ma_gainer_set_gains ( ma_gainer * pGainer , float * pNewGains )
 **Call shape [`ma_gainer_set_gains`](../audio.lm2#L45460):**
 
 ```lm2
-audio\miniaudio\ma_gainer_set_gains(input_pGainer input_pNewGains)
+audio.miniaudio\ma_gainer_set_gains(input_pGainer input_pNewGains)
 ```
 
 **Implementation in header:** [miniaudio.h:51236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-51236) · [LMX adapter: audio.lm2:45452](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45452)
@@ -12862,7 +12862,7 @@ MA_API ma_result ma_gainer_set_master_volume ( ma_gainer * pGainer , float volum
 **Call shape [`ma_gainer_set_master_volume`](../audio.lm2#L45415):**
 
 ```lm2
-audio\miniaudio\ma_gainer_set_master_volume(input_pGainer input_volume)
+audio.miniaudio\ma_gainer_set_master_volume(input_pGainer input_volume)
 ```
 
 **Implementation in header:** [miniaudio.h:51254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-51254) · [LMX adapter: audio.lm2:45406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45406)
@@ -12891,7 +12891,7 @@ MA_API void ma_gainer_uninit ( ma_gainer * pGainer , const ma_allocation_callbac
 **Call shape [`ma_gainer_uninit`](../audio.lm2#L45447):**
 
 ```lm2
-audio\miniaudio\ma_gainer_uninit(input_pGainer input_pAllocationCallbacks)
+audio.miniaudio\ma_gainer_uninit(input_pGainer input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [miniaudio.h:50858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50858) · [LMX adapter: audio.lm2:45439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45439)
@@ -12924,7 +12924,7 @@ MA_API ma_result ma_get_backend_from_name ( const char * pBackendName , ma_backe
 **Call shape [`ma_get_backend_from_name`](../audio.lm2#L39832):**
 
 ```lm2
-audio\miniaudio\ma_get_backend_from_name(input_pBackendName input_pBackend)
+audio.miniaudio\ma_get_backend_from_name(input_pBackendName input_pBackend)
 ```
 
 **Implementation in header:** [miniaudio.h:19625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-19625) · [LMX adapter: audio.lm2:39824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39824)
@@ -12956,7 +12956,7 @@ MA_API const char * ma_get_backend_name ( ma_backend backend )
 **Call shape [`ma_get_backend_name`](../audio.lm2#L39604):**
 
 ```lm2
-audio\miniaudio\ma_get_backend_name(input_backend)
+audio.miniaudio\ma_get_backend_name(input_backend)
 ```
 
 **Implementation in header:** [miniaudio.h:19616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-19616) · [LMX adapter: audio.lm2:39598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39598)
@@ -13007,7 +13007,7 @@ Recording and playback devices are required. Use headphones to avoid acoustic fe
 **Call shape [`ma_get_bytes_per_frame`](../audio.lm2#L40100):**
 
 ```lm2
-audio\miniaudio\ma_get_bytes_per_frame(input_format input_channels)
+audio.miniaudio\ma_get_bytes_per_frame(input_format input_channels)
 ```
 
 **Implementation in header:** [miniaudio.h:6171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-6171) · [LMX adapter: audio.lm2:40093](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40093)
@@ -13039,7 +13039,7 @@ MA_API ma_uint32 ma_get_bytes_per_sample ( ma_format format )
 **Call shape [`ma_get_bytes_per_sample`](../audio.lm2#L39664):**
 
 ```lm2
-audio\miniaudio\ma_get_bytes_per_sample(input_format)
+audio.miniaudio\ma_get_bytes_per_sample(input_format)
 ```
 
 <details>
@@ -13083,7 +13083,7 @@ MA_API ma_result ma_get_enabled_backends ( ma_backend * pBackends , size_t backe
 **Call shape [`ma_get_enabled_backends`](../audio.lm2#L44012):**
 
 ```lm2
-audio\miniaudio\ma_get_enabled_backends(input_pBackends input_backendCap input_pBackendCount)
+audio.miniaudio\ma_get_enabled_backends(input_pBackends input_backendCap input_pBackendCount)
 ```
 
 <details>
@@ -13181,7 +13181,7 @@ MA_API const char * ma_get_format_name ( ma_format format )
 **Call shape [`ma_get_format_name`](../audio.lm2#L39654):**
 
 ```lm2
-audio\miniaudio\ma_get_format_name(input_format)
+audio.miniaudio\ma_get_format_name(input_format)
 ```
 
 **Implementation in header:** [miniaudio.h:59284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59284) · [LMX adapter: audio.lm2:39648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39648)
@@ -13216,7 +13216,7 @@ MA_API ma_hishelf2_config ma_hishelf2_config_init ( ma_format format , ma_uint32
 **Call shape [`ma_hishelf2_config_init`](../audio.lm2#L40338):**
 
 ```lm2
-audio\miniaudio\ma_hishelf2_config_init(input_format input_channels input_sampleRate input_gainDB input_shelfSlope input_frequency)
+audio.miniaudio\ma_hishelf2_config_init(input_format input_channels input_sampleRate input_gainDB input_shelfSlope input_frequency)
 ```
 
 **Implementation in header:** [miniaudio.h:50391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50391) · [LMX adapter: audio.lm2:40326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40326)
@@ -13247,7 +13247,7 @@ MA_API ma_result ma_hishelf2_get_heap_size ( const ma_hishelf2_config * pConfig 
 **Call shape [`ma_hishelf2_get_heap_size`](../audio.lm2#L42323):**
 
 ```lm2
-audio\miniaudio\ma_hishelf2_get_heap_size(input_pConfig input_pHeapSizeInBytes)
+audio.miniaudio\ma_hishelf2_get_heap_size(input_pConfig input_pHeapSizeInBytes)
 ```
 
 **Implementation in header:** [miniaudio.h:50441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50441) · [LMX adapter: audio.lm2:42314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42314)
@@ -13277,7 +13277,7 @@ MA_API ma_uint32 ma_hishelf2_get_latency ( const ma_hishelf2 * pFilter )
 **Call shape [`ma_hishelf2_get_latency`](../audio.lm2#L50008):**
 
 ```lm2
-audio\miniaudio\ma_hishelf2_get_latency(input_pFilter)
+audio.miniaudio\ma_hishelf2_get_latency(input_pFilter)
 ```
 
 **Implementation in header:** [miniaudio.h:50549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50549) · [LMX adapter: audio.lm2:50002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50002)
@@ -13309,7 +13309,7 @@ MA_API ma_result ma_hishelf2_init ( const ma_hishelf2_config * pConfig , const m
 **Call shape [`ma_hishelf2_init`](../audio.lm2#L42295):**
 
 ```lm2
-audio\miniaudio\ma_hishelf2_init(input_pConfig input_pAllocationCallbacks input_pFilter)
+audio.miniaudio\ma_hishelf2_init(input_pConfig input_pAllocationCallbacks input_pFilter)
 ```
 
 **Implementation in header:** [miniaudio.h:50473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50473) · [LMX adapter: audio.lm2:42283](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42283)
@@ -13341,7 +13341,7 @@ MA_API ma_result ma_hishelf2_init_preallocated ( const ma_hishelf2_config * pCon
 **Call shape [`ma_hishelf2_init_preallocated`](../audio.lm2#L42278):**
 
 ```lm2
-audio\miniaudio\ma_hishelf2_init_preallocated(input_pConfig input_pHeap input_pFilter)
+audio.miniaudio\ma_hishelf2_init_preallocated(input_pConfig input_pHeap input_pFilter)
 ```
 
 **Implementation in header:** [miniaudio.h:50449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50449) · [LMX adapter: audio.lm2:42266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42266)
@@ -13374,7 +13374,7 @@ MA_API ma_result ma_hishelf2_process_pcm_frames ( ma_hishelf2 * pFilter , void *
 **Call shape [`ma_hishelf2_process_pcm_frames`](../audio.lm2#L45479):**
 
 ```lm2
-audio\miniaudio\ma_hishelf2_process_pcm_frames(input_pFilter input_pFramesOut input_pFramesIn input_frameCount)
+audio.miniaudio\ma_hishelf2_process_pcm_frames(input_pFilter input_pFramesOut input_pFramesIn input_frameCount)
 ```
 
 **Implementation in header:** [miniaudio.h:50540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50540) · [LMX adapter: audio.lm2:45465](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45465)
@@ -13405,7 +13405,7 @@ MA_API ma_result ma_hishelf2_reinit ( const ma_hishelf2_config * pConfig , ma_hi
 **Call shape [`ma_hishelf2_reinit`](../audio.lm2#L42309):**
 
 ```lm2
-audio\miniaudio\ma_hishelf2_reinit(input_pConfig input_pFilter)
+audio.miniaudio\ma_hishelf2_reinit(input_pConfig input_pFilter)
 ```
 
 **Implementation in header:** [miniaudio.h:50512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50512) · [LMX adapter: audio.lm2:42300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42300)
@@ -13434,7 +13434,7 @@ MA_API void ma_hishelf2_uninit ( ma_hishelf2 * pFilter , const ma_allocation_cal
 **Call shape [`ma_hishelf2_uninit`](../audio.lm2#L45492):**
 
 ```lm2
-audio\miniaudio\ma_hishelf2_uninit(input_pFilter input_pAllocationCallbacks)
+audio.miniaudio\ma_hishelf2_uninit(input_pFilter input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [miniaudio.h:50503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50503) · [LMX adapter: audio.lm2:45484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45484)
@@ -13468,7 +13468,7 @@ MA_API ma_hishelf_node_config ma_hishelf_node_config_init ( ma_uint32 channels ,
 **Call shape [`ma_hishelf_node_config_init`](../audio.lm2#L40692):**
 
 ```lm2
-audio\miniaudio\ma_hishelf_node_config_init(input_channels input_sampleRate input_gainDB input_q input_frequency)
+audio.miniaudio\ma_hishelf_node_config_init(input_channels input_sampleRate input_gainDB input_q input_frequency)
 ```
 
 **Implementation in header:** [miniaudio.h:76584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76584) · [LMX adapter: audio.lm2:40682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40682)
@@ -13501,7 +13501,7 @@ MA_API ma_result ma_hishelf_node_init ( ma_node_graph * pNodeGraph , const ma_hi
 **Call shape [`ma_hishelf_node_init`](../audio.lm2#L46277):**
 
 ```lm2
-audio\miniaudio\ma_hishelf_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pNode)
+audio.miniaudio\ma_hishelf_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pNode)
 ```
 
 **Implementation in header:** [miniaudio.h:76613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76613) · [LMX adapter: audio.lm2:46262](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46262)
@@ -13532,7 +13532,7 @@ MA_API ma_result ma_hishelf_node_reinit ( const ma_hishelf_config * pConfig , ma
 **Call shape [`ma_hishelf_node_reinit`](../audio.lm2#L42337):**
 
 ```lm2
-audio\miniaudio\ma_hishelf_node_reinit(input_pConfig input_pNode)
+audio.miniaudio\ma_hishelf_node_reinit(input_pConfig input_pNode)
 ```
 
 **Implementation in header:** [miniaudio.h:76650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76650) · [LMX adapter: audio.lm2:42328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42328)
@@ -13561,7 +13561,7 @@ MA_API void ma_hishelf_node_uninit ( ma_hishelf_node * pNode , const ma_allocati
 **Call shape [`ma_hishelf_node_uninit`](../audio.lm2#L45505):**
 
 ```lm2
-audio\miniaudio\ma_hishelf_node_uninit(input_pNode input_pAllocationCallbacks)
+audio.miniaudio\ma_hishelf_node_uninit(input_pNode input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [miniaudio.h:76661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76661) · [LMX adapter: audio.lm2:45497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45497)
@@ -13594,7 +13594,7 @@ MA_API ma_hpf1_config ma_hpf1_config_init ( ma_format format , ma_uint32 channel
 **Call shape [`ma_hpf1_config_init`](../audio.lm2#L40214):**
 
 ```lm2
-audio\miniaudio\ma_hpf1_config_init(input_format input_channels input_sampleRate input_cutoffFrequency)
+audio.miniaudio\ma_hpf1_config_init(input_format input_channels input_sampleRate input_cutoffFrequency)
 ```
 
 **Implementation in header:** [miniaudio.h:48561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48561) · [LMX adapter: audio.lm2:40204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40204)
@@ -13625,7 +13625,7 @@ MA_API ma_result ma_hpf1_get_heap_size ( const ma_hpf1_config * pConfig , size_t
 **Call shape [`ma_hpf1_get_heap_size`](../audio.lm2#L42399):**
 
 ```lm2
-audio\miniaudio\ma_hpf1_get_heap_size(input_pConfig input_pHeapSizeInBytes)
+audio.miniaudio\ma_hpf1_get_heap_size(input_pConfig input_pHeapSizeInBytes)
 ```
 
 **Implementation in header:** [miniaudio.h:48626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48626) · [LMX adapter: audio.lm2:42390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42390)
@@ -13655,7 +13655,7 @@ MA_API ma_uint32 ma_hpf1_get_latency ( const ma_hpf1 * pHPF )
 **Call shape [`ma_hpf1_get_latency`](../audio.lm2#L50030):**
 
 ```lm2
-audio\miniaudio\ma_hpf1_get_latency(input_pHPF)
+audio.miniaudio\ma_hpf1_get_latency(input_pHPF)
 ```
 
 **Implementation in header:** [miniaudio.h:48821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48821) · [LMX adapter: audio.lm2:50024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50024)
@@ -13687,7 +13687,7 @@ MA_API ma_result ma_hpf1_init ( const ma_hpf1_config * pConfig , const ma_alloca
 **Call shape [`ma_hpf1_init`](../audio.lm2#L42371):**
 
 ```lm2
-audio\miniaudio\ma_hpf1_init(input_pConfig input_pAllocationCallbacks input_pHPF)
+audio.miniaudio\ma_hpf1_init(input_pConfig input_pAllocationCallbacks input_pHPF)
 ```
 
 **Implementation in header:** [miniaudio.h:48669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48669) · [LMX adapter: audio.lm2:42359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42359)
@@ -13719,7 +13719,7 @@ MA_API ma_result ma_hpf1_init_preallocated ( const ma_hpf1_config * pConfig , vo
 **Call shape [`ma_hpf1_init_preallocated`](../audio.lm2#L42354):**
 
 ```lm2
-audio\miniaudio\ma_hpf1_init_preallocated(input_pConfig input_pHeap input_pLPF)
+audio.miniaudio\ma_hpf1_init_preallocated(input_pConfig input_pHeap input_pLPF)
 ```
 
 **Implementation in header:** [miniaudio.h:48645](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48645) · [LMX adapter: audio.lm2:42342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42342)
@@ -13752,7 +13752,7 @@ MA_API ma_result ma_hpf1_process_pcm_frames ( ma_hpf1 * pHPF , void * pFramesOut
 **Call shape [`ma_hpf1_process_pcm_frames`](../audio.lm2#L45524):**
 
 ```lm2
-audio\miniaudio\ma_hpf1_process_pcm_frames(input_pHPF input_pFramesOut input_pFramesIn input_frameCount)
+audio.miniaudio\ma_hpf1_process_pcm_frames(input_pHPF input_pFramesOut input_pFramesIn input_frameCount)
 ```
 
 **Implementation in header:** [miniaudio.h:48785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48785) · [LMX adapter: audio.lm2:45510](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45510)
@@ -13783,7 +13783,7 @@ MA_API ma_result ma_hpf1_reinit ( const ma_hpf1_config * pConfig , ma_hpf1 * pHP
 **Call shape [`ma_hpf1_reinit`](../audio.lm2#L42385):**
 
 ```lm2
-audio\miniaudio\ma_hpf1_reinit(input_pConfig input_pHPF)
+audio.miniaudio\ma_hpf1_reinit(input_pConfig input_pHPF)
 ```
 
 **Implementation in header:** [miniaudio.h:48710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48710) · [LMX adapter: audio.lm2:42376](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42376)
@@ -13812,7 +13812,7 @@ MA_API void ma_hpf1_uninit ( ma_hpf1 * pHPF , const ma_allocation_callbacks * pA
 **Call shape [`ma_hpf1_uninit`](../audio.lm2#L45537):**
 
 ```lm2
-audio\miniaudio\ma_hpf1_uninit(input_pHPF input_pAllocationCallbacks)
+audio.miniaudio\ma_hpf1_uninit(input_pHPF input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [miniaudio.h:48699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48699) · [LMX adapter: audio.lm2:45529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45529)
@@ -13846,7 +13846,7 @@ MA_API ma_hpf2_config ma_hpf2_config_init ( ma_format format , ma_uint32 channel
 **Call shape [`ma_hpf2_config_init`](../audio.lm2#L40259):**
 
 ```lm2
-audio\miniaudio\ma_hpf2_config_init(input_format input_channels input_sampleRate input_cutoffFrequency input_q)
+audio.miniaudio\ma_hpf2_config_init(input_format input_channels input_sampleRate input_cutoffFrequency input_q)
 ```
 
 **Implementation in header:** [miniaudio.h:48574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48574) · [LMX adapter: audio.lm2:40248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40248)
@@ -13877,7 +13877,7 @@ MA_API ma_result ma_hpf2_get_heap_size ( const ma_hpf2_config * pConfig , size_t
 **Call shape [`ma_hpf2_get_heap_size`](../audio.lm2#L42461):**
 
 ```lm2
-audio\miniaudio\ma_hpf2_get_heap_size(input_pConfig input_pHeapSizeInBytes)
+audio.miniaudio\ma_hpf2_get_heap_size(input_pConfig input_pHeapSizeInBytes)
 ```
 
 **Implementation in header:** [miniaudio.h:48861](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48861) · [LMX adapter: audio.lm2:42452](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42452)
@@ -13907,7 +13907,7 @@ MA_API ma_uint32 ma_hpf2_get_latency ( const ma_hpf2 * pHPF )
 **Call shape [`ma_hpf2_get_latency`](../audio.lm2#L50041):**
 
 ```lm2
-audio\miniaudio\ma_hpf2_get_latency(input_pHPF)
+audio.miniaudio\ma_hpf2_get_latency(input_pHPF)
 ```
 
 **Implementation in header:** [miniaudio.h:48969](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48969) · [LMX adapter: audio.lm2:50035](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50035)
@@ -13939,7 +13939,7 @@ MA_API ma_result ma_hpf2_init ( const ma_hpf2_config * pConfig , const ma_alloca
 **Call shape [`ma_hpf2_init`](../audio.lm2#L42433):**
 
 ```lm2
-audio\miniaudio\ma_hpf2_init(input_pConfig input_pAllocationCallbacks input_pHPF)
+audio.miniaudio\ma_hpf2_init(input_pConfig input_pAllocationCallbacks input_pHPF)
 ```
 
 **Implementation in header:** [miniaudio.h:48893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48893) · [LMX adapter: audio.lm2:42421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42421)
@@ -13971,7 +13971,7 @@ MA_API ma_result ma_hpf2_init_preallocated ( const ma_hpf2_config * pConfig , vo
 **Call shape [`ma_hpf2_init_preallocated`](../audio.lm2#L42416):**
 
 ```lm2
-audio\miniaudio\ma_hpf2_init_preallocated(input_pConfig input_pHeap input_pHPF)
+audio.miniaudio\ma_hpf2_init_preallocated(input_pConfig input_pHeap input_pHPF)
 ```
 
 **Implementation in header:** [miniaudio.h:48869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48869) · [LMX adapter: audio.lm2:42404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42404)
@@ -14004,7 +14004,7 @@ MA_API ma_result ma_hpf2_process_pcm_frames ( ma_hpf2 * pHPF , void * pFramesOut
 **Call shape [`ma_hpf2_process_pcm_frames`](../audio.lm2#L45556):**
 
 ```lm2
-audio\miniaudio\ma_hpf2_process_pcm_frames(input_pHPF input_pFramesOut input_pFramesIn input_frameCount)
+audio.miniaudio\ma_hpf2_process_pcm_frames(input_pHPF input_pFramesOut input_pFramesIn input_frameCount)
 ```
 
 **Implementation in header:** [miniaudio.h:48960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48960) · [LMX adapter: audio.lm2:45542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45542)
@@ -14035,7 +14035,7 @@ MA_API ma_result ma_hpf2_reinit ( const ma_hpf2_config * pConfig , ma_hpf2 * pHP
 **Call shape [`ma_hpf2_reinit`](../audio.lm2#L42447):**
 
 ```lm2
-audio\miniaudio\ma_hpf2_reinit(input_pConfig input_pHPF)
+audio.miniaudio\ma_hpf2_reinit(input_pConfig input_pHPF)
 ```
 
 **Implementation in header:** [miniaudio.h:48932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48932) · [LMX adapter: audio.lm2:42438](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42438)
@@ -14064,7 +14064,7 @@ MA_API void ma_hpf2_uninit ( ma_hpf2 * pHPF , const ma_allocation_callbacks * pA
 **Call shape [`ma_hpf2_uninit`](../audio.lm2#L45569):**
 
 ```lm2
-audio\miniaudio\ma_hpf2_uninit(input_pHPF input_pAllocationCallbacks)
+audio.miniaudio\ma_hpf2_uninit(input_pHPF input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [miniaudio.h:48923](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48923) · [LMX adapter: audio.lm2:45561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45561)
@@ -14098,7 +14098,7 @@ MA_API ma_hpf_config ma_hpf_config_init ( ma_format format , ma_uint32 channels 
 **Call shape [`ma_hpf_config_init`](../audio.lm2#L40387):**
 
 ```lm2
-audio\miniaudio\ma_hpf_config_init(input_format input_channels input_sampleRate input_cutoffFrequency input_order)
+audio.miniaudio\ma_hpf_config_init(input_format input_channels input_sampleRate input_cutoffFrequency input_order)
 ```
 
 **Implementation in header:** [miniaudio.h:48979](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48979) · [LMX adapter: audio.lm2:40375](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40375)
@@ -14129,7 +14129,7 @@ MA_API ma_result ma_hpf_get_heap_size ( const ma_hpf_config * pConfig , size_t *
 **Call shape [`ma_hpf_get_heap_size`](../audio.lm2#L42536):**
 
 ```lm2
-audio\miniaudio\ma_hpf_get_heap_size(input_pConfig input_pHeapSizeInBytes)
+audio.miniaudio\ma_hpf_get_heap_size(input_pConfig input_pHeapSizeInBytes)
 ```
 
 <a id="worked-capi_21e3932b005fe599"></a>
@@ -14139,11 +14139,11 @@ Reduce low rumble with a high-pass filter set to 80 Hz. Reserve 512 bytes for it
 
 ```lm2
 RemoveRumble:
-    const: highPass :@audio\miniaudio\ma_hpf_config
+    const: highPass :@audio.miniaudio\ma_hpf_config
     return: int
     run:
         bytes :size_t 0
-        status :audio\miniaudio\ma_result audio\miniaudio\ma_hpf_get_heap_size(highPass, @bytes)
+        status :audio.miniaudio\ma_result audio.miniaudio\ma_hpf_get_heap_size(highPass, @bytes)
         if: status != 0
             return: 0
         return: bytes <= 512
@@ -14178,7 +14178,7 @@ MA_API ma_uint32 ma_hpf_get_latency ( const ma_hpf * pHPF )
 **Call shape [`ma_hpf_get_latency`](../audio.lm2#L50019):**
 
 ```lm2
-audio\miniaudio\ma_hpf_get_latency(input_pHPF)
+audio.miniaudio\ma_hpf_get_latency(input_pHPF)
 ```
 
 **Implementation in header:** [miniaudio.h:49369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-49369) · [LMX adapter: audio.lm2:50013](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50013)
@@ -14210,7 +14210,7 @@ MA_API ma_result ma_hpf_init ( const ma_hpf_config * pConfig , const ma_allocati
 **Call shape [`ma_hpf_init`](../audio.lm2#L42495):**
 
 ```lm2
-audio\miniaudio\ma_hpf_init(input_pConfig input_pAllocationCallbacks input_pHPF)
+audio.miniaudio\ma_hpf_init(input_pConfig input_pAllocationCallbacks input_pHPF)
 ```
 
 **Implementation in header:** [miniaudio.h:49236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-49236) · [LMX adapter: audio.lm2:42483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42483)
@@ -14242,7 +14242,7 @@ MA_API ma_result ma_hpf_init_preallocated ( const ma_hpf_config * pConfig , void
 **Call shape [`ma_hpf_init_preallocated`](../audio.lm2#L42478):**
 
 ```lm2
-audio\miniaudio\ma_hpf_init_preallocated(input_pConfig input_pHeap input_pLPF)
+audio.miniaudio\ma_hpf_init_preallocated(input_pConfig input_pHeap input_pLPF)
 ```
 
 **Implementation in header:** [miniaudio.h:49225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-49225) · [LMX adapter: audio.lm2:42466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42466)
@@ -14275,7 +14275,7 @@ MA_API ma_hpf_node_config ma_hpf_node_config_init ( ma_uint32 channels , ma_uint
 **Call shape [`ma_hpf_node_config_init`](../audio.lm2#L40749):**
 
 ```lm2
-audio\miniaudio\ma_hpf_node_config_init(input_channels input_sampleRate input_cutoffFrequency input_order)
+audio.miniaudio\ma_hpf_node_config_init(input_channels input_sampleRate input_cutoffFrequency input_order)
 ```
 
 **Implementation in header:** [miniaudio.h:76112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76112) · [LMX adapter: audio.lm2:40739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40739)
@@ -14308,7 +14308,7 @@ MA_API ma_result ma_hpf_node_init ( ma_node_graph * pNodeGraph , const ma_hpf_no
 **Call shape [`ma_hpf_node_init`](../audio.lm2#L46297):**
 
 ```lm2
-audio\miniaudio\ma_hpf_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pNode)
+audio.miniaudio\ma_hpf_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pNode)
 ```
 
 **Implementation in header:** [miniaudio.h:76141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76141) · [LMX adapter: audio.lm2:46282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46282)
@@ -14339,7 +14339,7 @@ MA_API ma_result ma_hpf_node_reinit ( const ma_hpf_config * pConfig , ma_hpf_nod
 **Call shape [`ma_hpf_node_reinit`](../audio.lm2#L42522):**
 
 ```lm2
-audio\miniaudio\ma_hpf_node_reinit(input_pConfig input_pNode)
+audio.miniaudio\ma_hpf_node_reinit(input_pConfig input_pNode)
 ```
 
 **Implementation in header:** [miniaudio.h:76178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76178) · [LMX adapter: audio.lm2:42514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42514)
@@ -14368,7 +14368,7 @@ MA_API void ma_hpf_node_uninit ( ma_hpf_node * pNode , const ma_allocation_callb
 **Call shape [`ma_hpf_node_uninit`](../audio.lm2#L45581):**
 
 ```lm2
-audio\miniaudio\ma_hpf_node_uninit(input_pNode input_pAllocationCallbacks)
+audio.miniaudio\ma_hpf_node_uninit(input_pNode input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [miniaudio.h:76189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76189) · [LMX adapter: audio.lm2:45574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45574)
@@ -14401,7 +14401,7 @@ MA_API ma_result ma_hpf_process_pcm_frames ( ma_hpf * pHPF , void * pFramesOut ,
 **Call shape [`ma_hpf_process_pcm_frames`](../audio.lm2#L45600):**
 
 ```lm2
-audio\miniaudio\ma_hpf_process_pcm_frames(input_pHPF input_pFramesOut input_pFramesIn input_frameCount)
+audio.miniaudio\ma_hpf_process_pcm_frames(input_pHPF input_pFramesOut input_pFramesIn input_frameCount)
 ```
 
 **Implementation in header:** [miniaudio.h:49293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-49293) · [LMX adapter: audio.lm2:45586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45586)
@@ -14432,7 +14432,7 @@ MA_API ma_result ma_hpf_reinit ( const ma_hpf_config * pConfig , ma_hpf * pHPF )
 **Call shape [`ma_hpf_reinit`](../audio.lm2#L42509):**
 
 ```lm2
-audio\miniaudio\ma_hpf_reinit(input_pConfig input_pHPF)
+audio.miniaudio\ma_hpf_reinit(input_pConfig input_pHPF)
 ```
 
 **Implementation in header:** [miniaudio.h:49288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-49288) · [LMX adapter: audio.lm2:42500](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42500)
@@ -14461,7 +14461,7 @@ MA_API void ma_hpf_uninit ( ma_hpf * pHPF , const ma_allocation_callbacks * pAll
 **Call shape [`ma_hpf_uninit`](../audio.lm2#L45613):**
 
 ```lm2
-audio\miniaudio\ma_hpf_uninit(input_pHPF input_pAllocationCallbacks)
+audio.miniaudio\ma_hpf_uninit(input_pHPF input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [miniaudio.h:49266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-49266) · [LMX adapter: audio.lm2:45605](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45605)
@@ -14495,7 +14495,7 @@ MA_API void ma_interleave_pcm_frames ( ma_format format , ma_uint32 channels , m
 **Call shape [`ma_interleave_pcm_frames`](../audio.lm2#L40537):**
 
 ```lm2
-audio\miniaudio\ma_interleave_pcm_frames(input_format input_channels input_frameCount input_ppDeinterleavedPCMFrames input_pInterleavedPCMFrames)
+audio.miniaudio\ma_interleave_pcm_frames(input_format input_channels input_frameCount input_ppDeinterleavedPCMFrames input_pInterleavedPCMFrames)
 ```
 
 **Implementation in header:** [miniaudio.h:47291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-47291) · [LMX adapter: audio.lm2:40523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40523)
@@ -14527,7 +14527,7 @@ MA_API ma_bool32 ma_is_backend_enabled ( ma_backend backend )
 **Call shape [`ma_is_backend_enabled`](../audio.lm2#L39614):**
 
 ```lm2
-audio\miniaudio\ma_is_backend_enabled(input_backend)
+audio.miniaudio\ma_is_backend_enabled(input_backend)
 ```
 
 **Implementation in header:** [miniaudio.h:19647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-19647) · [LMX adapter: audio.lm2:39608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39608)
@@ -14559,7 +14559,7 @@ MA_API ma_bool32 ma_is_loopback_supported ( ma_backend backend )
 **Call shape [`ma_is_loopback_supported`](../audio.lm2#L39620):**
 
 ```lm2
-audio\miniaudio\ma_is_loopback_supported(input_backend)
+audio.miniaudio\ma_is_loopback_supported(input_backend)
 ```
 
 **Implementation in header:** [miniaudio.h:19796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-19796) · [LMX adapter: audio.lm2:39608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39608)
@@ -14589,7 +14589,7 @@ MA_API ma_job ma_job_init ( ma_uint16 code )
 **Call shape [`ma_job_init`](../audio.lm2#L39685):**
 
 ```lm2
-audio\miniaudio\ma_job_init(input_code)
+audio.miniaudio\ma_job_init(input_code)
 ```
 
 **Implementation in header:** [miniaudio.h:18960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18960) · [LMX adapter: audio.lm2:39680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39680)
@@ -14619,7 +14619,7 @@ MA_API ma_result ma_job_process ( ma_job * pJob )
 **Call shape [`ma_job_process`](../audio.lm2#L51330):**
 
 ```lm2
-audio\miniaudio\ma_job_process(input_pJob)
+audio.miniaudio\ma_job_process(input_pJob)
 ```
 
 **Implementation in header:** [miniaudio.h:19013](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-19013) · [LMX adapter: audio.lm2:51324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51324)
@@ -14650,7 +14650,7 @@ MA_API ma_job_queue_config ma_job_queue_config_init ( ma_uint32 flags , ma_uint3
 **Call shape [`ma_job_queue_config_init`](../audio.lm2#L39776):**
 
 ```lm2
-audio\miniaudio\ma_job_queue_config_init(input_flags input_capacity)
+audio.miniaudio\ma_job_queue_config_init(input_flags input_capacity)
 ```
 
 **Implementation in header:** [miniaudio.h:19055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-19055) · [LMX adapter: audio.lm2:39769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39769)
@@ -14681,7 +14681,7 @@ MA_API ma_result ma_job_queue_get_heap_size ( const ma_job_queue_config * pConfi
 **Call shape [`ma_job_queue_get_heap_size`](../audio.lm2#L42581):**
 
 ```lm2
-audio\miniaudio\ma_job_queue_get_heap_size(input_pConfig input_pHeapSizeInBytes)
+audio.miniaudio\ma_job_queue_get_heap_size(input_pConfig input_pHeapSizeInBytes)
 ```
 
 <a id="worked-capi_4387484e06f4eae6"></a>
@@ -14691,11 +14691,11 @@ A sound loading queue is configured for 16 jobs. Check whether its workspace fit
 
 ```lm2
 PendingJobs:
-    const: queue :@audio\miniaudio\ma_job_queue_config
+    const: queue :@audio.miniaudio\ma_job_queue_config
     return: int
     run:
         bytes :size_t 0
-        status :audio\miniaudio\ma_result audio\miniaudio\ma_job_queue_get_heap_size(queue, @bytes)
+        status :audio.miniaudio\ma_result audio.miniaudio\ma_job_queue_get_heap_size(queue, @bytes)
         if: status != 0
             return: 0
         return: bytes <= 8192
@@ -14732,7 +14732,7 @@ MA_API ma_result ma_job_queue_init ( const ma_job_queue_config * pConfig , const
 **Call shape [`ma_job_queue_init`](../audio.lm2#L42568):**
 
 ```lm2
-audio\miniaudio\ma_job_queue_init(input_pConfig input_pAllocationCallbacks input_pQueue)
+audio.miniaudio\ma_job_queue_init(input_pConfig input_pAllocationCallbacks input_pQueue)
 ```
 
 **Implementation in header:** [miniaudio.h:19189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-19189) · [LMX adapter: audio.lm2:42557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42557)
@@ -14764,7 +14764,7 @@ MA_API ma_result ma_job_queue_init_preallocated ( const ma_job_queue_config * pC
 **Call shape [`ma_job_queue_init_preallocated`](../audio.lm2#L42552):**
 
 ```lm2
-audio\miniaudio\ma_job_queue_init_preallocated(input_pConfig input_pHeap input_pQueue)
+audio.miniaudio\ma_job_queue_init_preallocated(input_pConfig input_pHeap input_pQueue)
 ```
 
 **Implementation in header:** [miniaudio.h:19134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-19134) · [LMX adapter: audio.lm2:42541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42541)
@@ -14797,7 +14797,7 @@ MA_API ma_result ma_job_queue_next ( ma_job_queue * pQueue , ma_job * pJob )
 **Call shape [`ma_job_queue_next`](../audio.lm2#L45861):**
 
 ```lm2
-audio\miniaudio\ma_job_queue_next(input_pQueue input_pJob)
+audio.miniaudio\ma_job_queue_next(input_pQueue input_pJob)
 ```
 
 **Implementation in header:** [miniaudio.h:19322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-19322) · [LMX adapter: audio.lm2:45851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45851)
@@ -14828,7 +14828,7 @@ MA_API ma_result ma_job_queue_post ( ma_job_queue * pQueue , const ma_job * pJob
 **Call shape [`ma_job_queue_post`](../audio.lm2#L45846):**
 
 ```lm2
-audio\miniaudio\ma_job_queue_post(input_pQueue input_pJob)
+audio.miniaudio\ma_job_queue_post(input_pQueue input_pJob)
 ```
 
 **Implementation in header:** [miniaudio.h:19251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-19251) · [LMX adapter: audio.lm2:45837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45837)
@@ -14857,7 +14857,7 @@ MA_API void ma_job_queue_uninit ( ma_job_queue * pQueue , const ma_allocation_ca
 **Call shape [`ma_job_queue_uninit`](../audio.lm2#L45832):**
 
 ```lm2
-audio\miniaudio\ma_job_queue_uninit(input_pQueue input_pAllocationCallbacks)
+audio.miniaudio\ma_job_queue_uninit(input_pQueue input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [miniaudio.h:19219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-19219) · [LMX adapter: audio.lm2:45824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45824)
@@ -14890,7 +14890,7 @@ MA_API ma_linear_resampler_config ma_linear_resampler_config_init ( ma_format fo
 **Call shape [`ma_linear_resampler_config_init`](../audio.lm2#L40417):**
 
 ```lm2
-audio\miniaudio\ma_linear_resampler_config_init(input_format input_channels input_sampleRateIn input_sampleRateOut)
+audio.miniaudio\ma_linear_resampler_config_init(input_format input_channels input_sampleRateIn input_sampleRateOut)
 ```
 
 **Implementation in header:** [miniaudio.h:53231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-53231) · [LMX adapter: audio.lm2:40408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40408)
@@ -14922,7 +14922,7 @@ MA_API ma_result ma_linear_resampler_get_expected_output_frame_count ( const ma_
 **Call shape [`ma_linear_resampler_get_expected_output_frame_count`](../audio.lm2#L42645):**
 
 ```lm2
-audio\miniaudio\ma_linear_resampler_get_expected_output_frame_count(input_pResampler input_inputFrameCount input_pOutputFrameCount)
+audio.miniaudio\ma_linear_resampler_get_expected_output_frame_count(input_pResampler input_inputFrameCount input_pOutputFrameCount)
 ```
 
 **Implementation in header:** [miniaudio.h:53974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-53974) · [LMX adapter: audio.lm2:42634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42634)
@@ -14953,7 +14953,7 @@ MA_API ma_result ma_linear_resampler_get_heap_size ( const ma_linear_resampler_c
 **Call shape [`ma_linear_resampler_get_heap_size`](../audio.lm2#L42629):**
 
 ```lm2
-audio\miniaudio\ma_linear_resampler_get_heap_size(input_pConfig input_pHeapSizeInBytes)
+audio.miniaudio\ma_linear_resampler_get_heap_size(input_pConfig input_pHeapSizeInBytes)
 ```
 
 **Implementation in header:** [miniaudio.h:53391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-53391) · [LMX adapter: audio.lm2:42620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42620)
@@ -14983,7 +14983,7 @@ MA_API ma_uint64 ma_linear_resampler_get_input_latency ( const ma_linear_resampl
 **Call shape [`ma_linear_resampler_get_input_latency`](../audio.lm2#L50052):**
 
 ```lm2
-audio\miniaudio\ma_linear_resampler_get_input_latency(input_pResampler)
+audio.miniaudio\ma_linear_resampler_get_input_latency(input_pResampler)
 ```
 
 **Implementation in header:** [miniaudio.h:53925](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-53925) · [LMX adapter: audio.lm2:50046](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50046)
@@ -15013,7 +15013,7 @@ MA_API ma_uint64 ma_linear_resampler_get_output_latency ( const ma_linear_resamp
 **Call shape [`ma_linear_resampler_get_output_latency`](../audio.lm2#L50058):**
 
 ```lm2
-audio\miniaudio\ma_linear_resampler_get_output_latency(input_pResampler)
+audio.miniaudio\ma_linear_resampler_get_output_latency(input_pResampler)
 ```
 
 **Implementation in header:** [miniaudio.h:53934](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-53934) · [LMX adapter: audio.lm2:50046](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50046)
@@ -15045,7 +15045,7 @@ MA_API ma_result ma_linear_resampler_get_required_input_frame_count ( const ma_l
 **Call shape [`ma_linear_resampler_get_required_input_frame_count`](../audio.lm2#L42661):**
 
 ```lm2
-audio\miniaudio\ma_linear_resampler_get_required_input_frame_count(input_pResampler input_outputFrameCount input_pInputFrameCount)
+audio.miniaudio\ma_linear_resampler_get_required_input_frame_count(input_pResampler input_outputFrameCount input_pInputFrameCount)
 ```
 
 **Implementation in header:** [miniaudio.h:53943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-53943) · [LMX adapter: audio.lm2:42649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42649)
@@ -15077,7 +15077,7 @@ MA_API ma_result ma_linear_resampler_init ( const ma_linear_resampler_config * p
 **Call shape [`ma_linear_resampler_init`](../audio.lm2#L42615):**
 
 ```lm2
-audio\miniaudio\ma_linear_resampler_init(input_pConfig input_pAllocationCallbacks input_pResampler)
+audio.miniaudio\ma_linear_resampler_init(input_pConfig input_pAllocationCallbacks input_pResampler)
 ```
 
 **Implementation in header:** [miniaudio.h:53453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-53453) · [LMX adapter: audio.lm2:42603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42603)
@@ -15109,7 +15109,7 @@ MA_API ma_result ma_linear_resampler_init_preallocated ( const ma_linear_resampl
 **Call shape [`ma_linear_resampler_init_preallocated`](../audio.lm2#L42598):**
 
 ```lm2
-audio\miniaudio\ma_linear_resampler_init_preallocated(input_pConfig input_pHeap input_pResampler)
+audio.miniaudio\ma_linear_resampler_init_preallocated(input_pConfig input_pHeap input_pResampler)
 ```
 
 **Implementation in header:** [miniaudio.h:53412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-53412) · [LMX adapter: audio.lm2:42586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42586)
@@ -15143,7 +15143,7 @@ MA_API ma_result ma_linear_resampler_process_pcm_frames ( ma_linear_resampler * 
 **Call shape [`ma_linear_resampler_process_pcm_frames`](../audio.lm2#L45883):**
 
 ```lm2
-audio\miniaudio\ma_linear_resampler_process_pcm_frames(input_pResampler input_pFramesIn input_pFrameCountIn input_pFramesOut input_pFrameCountOut)
+audio.miniaudio\ma_linear_resampler_process_pcm_frames(input_pResampler input_pFramesIn input_pFrameCountIn input_pFramesOut input_pFrameCountOut)
 ```
 
 **Implementation in header:** [miniaudio.h:53877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-53877) · [LMX adapter: audio.lm2:45866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45866)
@@ -15173,7 +15173,7 @@ MA_API ma_result ma_linear_resampler_reset ( ma_linear_resampler * pResampler )
 **Call shape [`ma_linear_resampler_reset`](../audio.lm2#L51341):**
 
 ```lm2
-audio\miniaudio\ma_linear_resampler_reset(input_pResampler)
+audio.miniaudio\ma_linear_resampler_reset(input_pResampler)
 ```
 
 **Implementation in header:** [miniaudio.h:54019](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-54019) · [LMX adapter: audio.lm2:51335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51335)
@@ -15205,7 +15205,7 @@ MA_API ma_result ma_linear_resampler_set_rate ( ma_linear_resampler * pResampler
 **Call shape [`ma_linear_resampler_set_rate`](../audio.lm2#L45910):**
 
 ```lm2
-audio\miniaudio\ma_linear_resampler_set_rate(input_pResampler input_sampleRateIn input_sampleRateOut)
+audio.miniaudio\ma_linear_resampler_set_rate(input_pResampler input_sampleRateIn input_sampleRateOut)
 ```
 
 **Implementation in header:** [miniaudio.h:53895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-53895) · [LMX adapter: audio.lm2:45901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45901)
@@ -15236,7 +15236,7 @@ MA_API ma_result ma_linear_resampler_set_rate_ratio ( ma_linear_resampler * pRes
 **Call shape [`ma_linear_resampler_set_rate_ratio`](../audio.lm2#L45896):**
 
 ```lm2
-audio\miniaudio\ma_linear_resampler_set_rate_ratio(input_pResampler input_ratioInOut)
+audio.miniaudio\ma_linear_resampler_set_rate_ratio(input_pResampler input_ratioInOut)
 ```
 
 **Implementation in header:** [miniaudio.h:53900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-53900) · [LMX adapter: audio.lm2:45888](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45888)
@@ -15265,7 +15265,7 @@ MA_API void ma_linear_resampler_uninit ( ma_linear_resampler * pResampler , cons
 **Call shape [`ma_linear_resampler_uninit`](../audio.lm2#L45923):**
 
 ```lm2
-audio\miniaudio\ma_linear_resampler_uninit(input_pResampler input_pAllocationCallbacks)
+audio.miniaudio\ma_linear_resampler_uninit(input_pResampler input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [miniaudio.h:53483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-53483) · [LMX adapter: audio.lm2:45915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45915)
@@ -15296,7 +15296,7 @@ MA_API ma_log_callback ma_log_callback_init ( ma_log_callback_proc onLog , void 
 **Call shape [`ma_log_callback_init`](../audio.lm2#L40623):**
 
 ```lm2
-audio\miniaudio\ma_log_callback_init(input_onLog input_pUserData)
+audio.miniaudio\ma_log_callback_init(input_onLog input_pUserData)
 ```
 
 **Implementation in header:** [miniaudio.h:13656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-13656) · [LMX adapter: audio.lm2:40616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40616)
@@ -15327,7 +15327,7 @@ MA_API ma_result ma_log_init ( const ma_allocation_callbacks * pAllocationCallba
 **Call shape [`ma_log_init`](../audio.lm2#L41360):**
 
 ```lm2
-audio\miniaudio\ma_log_init(input_pAllocationCallbacks input_pLog)
+audio.miniaudio\ma_log_init(input_pAllocationCallbacks input_pLog)
 ```
 
 **Implementation in header:** [miniaudio.h:13668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-13668) · [LMX adapter: audio.lm2:41351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41351)
@@ -15359,7 +15359,7 @@ MA_API const char * ma_log_level_to_string ( ma_uint32 logLevel )
 **Call shape [`ma_log_level_to_string`](../audio.lm2#L39786):**
 
 ```lm2
-audio\miniaudio\ma_log_level_to_string(input_logLevel)
+audio.miniaudio\ma_log_level_to_string(input_logLevel)
 ```
 
 **Implementation in header:** [miniaudio.h:13615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-13615) · [LMX adapter: audio.lm2:39780](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39780)
@@ -15391,7 +15391,7 @@ MA_API ma_result ma_log_post ( ma_log * pLog , ma_uint32 level , const char * pM
 **Call shape [`ma_log_post`](../audio.lm2#L45961):**
 
 ```lm2
-audio\miniaudio\ma_log_post(input_pLog input_level input_pMessage)
+audio.miniaudio\ma_log_post(input_pLog input_level input_pMessage)
 ```
 
 **Implementation in header:** [miniaudio.h:13777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-13777) · [LMX adapter: audio.lm2:45950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45950)
@@ -15455,7 +15455,7 @@ MA_API ma_result ma_log_postv ( ma_log * pLog , ma_uint32 level , const char * p
 **Call shape [`ma_log_postv`](../audio.lm2#L45979):**
 
 ```lm2
-audio\miniaudio\ma_log_postv(input_pLog input_level input_pFormat input_args)
+audio.miniaudio\ma_log_postv(input_pLog input_level input_pFormat input_args)
 ```
 
 **Implementation in header:** [miniaudio.h:13843](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-13843) · [LMX adapter: audio.lm2:45966](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45966)
@@ -15486,7 +15486,7 @@ MA_API ma_result ma_log_register_callback ( ma_log * pLog , ma_log_callback call
 **Call shape [`ma_log_register_callback`](../audio.lm2#L45937):**
 
 ```lm2
-audio\miniaudio\ma_log_register_callback(input_pLog input_callback)
+audio.miniaudio\ma_log_register_callback(input_pLog input_callback)
 ```
 
 **Implementation in header:** [miniaudio.h:13726](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-13726) · [LMX adapter: audio.lm2:45928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45928)
@@ -15514,7 +15514,7 @@ MA_API void ma_log_uninit ( ma_log * pLog )
 **Call shape [`ma_log_uninit`](../audio.lm2#L51351):**
 
 ```lm2
-audio\miniaudio\ma_log_uninit(input_pLog)
+audio.miniaudio\ma_log_uninit(input_pLog)
 ```
 
 **Implementation in header:** [miniaudio.h:13697](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-13697) · [LMX adapter: audio.lm2:51346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51346)
@@ -15545,7 +15545,7 @@ MA_API ma_result ma_log_unregister_callback ( ma_log * pLog , ma_log_callback ca
 **Call shape [`ma_log_unregister_callback`](../audio.lm2#L45945):**
 
 ```lm2
-audio\miniaudio\ma_log_unregister_callback(input_pLog input_callback)
+audio.miniaudio\ma_log_unregister_callback(input_pLog input_callback)
 ```
 
 **Implementation in header:** [miniaudio.h:13748](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-13748) · [LMX adapter: audio.lm2:45928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45928)
@@ -15580,7 +15580,7 @@ MA_API ma_loshelf2_config ma_loshelf2_config_init ( ma_format format , ma_uint32
 **Call shape [`ma_loshelf2_config_init`](../audio.lm2#L40354):**
 
 ```lm2
-audio\miniaudio\ma_loshelf2_config_init(input_format input_channels input_sampleRate input_gainDB input_shelfSlope input_frequency)
+audio.miniaudio\ma_loshelf2_config_init(input_format input_channels input_sampleRate input_gainDB input_shelfSlope input_frequency)
 ```
 
 **Implementation in header:** [miniaudio.h:50218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50218) · [LMX adapter: audio.lm2:40342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40342)
@@ -15611,7 +15611,7 @@ MA_API ma_result ma_loshelf2_get_heap_size ( const ma_loshelf2_config * pConfig 
 **Call shape [`ma_loshelf2_get_heap_size`](../audio.lm2#L42723):**
 
 ```lm2
-audio\miniaudio\ma_loshelf2_get_heap_size(input_pConfig input_pHeapSizeInBytes)
+audio.miniaudio\ma_loshelf2_get_heap_size(input_pConfig input_pHeapSizeInBytes)
 ```
 
 **Implementation in header:** [miniaudio.h:50268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50268) · [LMX adapter: audio.lm2:42714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42714)
@@ -15641,7 +15641,7 @@ MA_API ma_uint32 ma_loshelf2_get_latency ( const ma_loshelf2 * pFilter )
 **Call shape [`ma_loshelf2_get_latency`](../audio.lm2#L50069):**
 
 ```lm2
-audio\miniaudio\ma_loshelf2_get_latency(input_pFilter)
+audio.miniaudio\ma_loshelf2_get_latency(input_pFilter)
 ```
 
 **Implementation in header:** [miniaudio.h:50376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50376) · [LMX adapter: audio.lm2:50063](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50063)
@@ -15673,7 +15673,7 @@ MA_API ma_result ma_loshelf2_init ( const ma_loshelf2_config * pConfig , const m
 **Call shape [`ma_loshelf2_init`](../audio.lm2#L42695):**
 
 ```lm2
-audio\miniaudio\ma_loshelf2_init(input_pConfig input_pAllocationCallbacks input_pFilter)
+audio.miniaudio\ma_loshelf2_init(input_pConfig input_pAllocationCallbacks input_pFilter)
 ```
 
 **Implementation in header:** [miniaudio.h:50300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50300) · [LMX adapter: audio.lm2:42683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42683)
@@ -15705,7 +15705,7 @@ MA_API ma_result ma_loshelf2_init_preallocated ( const ma_loshelf2_config * pCon
 **Call shape [`ma_loshelf2_init_preallocated`](../audio.lm2#L42678):**
 
 ```lm2
-audio\miniaudio\ma_loshelf2_init_preallocated(input_pConfig input_pHeap input_pFilter)
+audio.miniaudio\ma_loshelf2_init_preallocated(input_pConfig input_pHeap input_pFilter)
 ```
 
 **Implementation in header:** [miniaudio.h:50276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50276) · [LMX adapter: audio.lm2:42666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42666)
@@ -15738,7 +15738,7 @@ MA_API ma_result ma_loshelf2_process_pcm_frames ( ma_loshelf2 * pFilter , void *
 **Call shape [`ma_loshelf2_process_pcm_frames`](../audio.lm2#L45998):**
 
 ```lm2
-audio\miniaudio\ma_loshelf2_process_pcm_frames(input_pFilter input_pFramesOut input_pFramesIn input_frameCount)
+audio.miniaudio\ma_loshelf2_process_pcm_frames(input_pFilter input_pFramesOut input_pFramesIn input_frameCount)
 ```
 
 **Implementation in header:** [miniaudio.h:50367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50367) · [LMX adapter: audio.lm2:45984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45984)
@@ -15769,7 +15769,7 @@ MA_API ma_result ma_loshelf2_reinit ( const ma_loshelf2_config * pConfig , ma_lo
 **Call shape [`ma_loshelf2_reinit`](../audio.lm2#L42709):**
 
 ```lm2
-audio\miniaudio\ma_loshelf2_reinit(input_pConfig input_pFilter)
+audio.miniaudio\ma_loshelf2_reinit(input_pConfig input_pFilter)
 ```
 
 **Implementation in header:** [miniaudio.h:50339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50339) · [LMX adapter: audio.lm2:42700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42700)
@@ -15798,7 +15798,7 @@ MA_API void ma_loshelf2_uninit ( ma_loshelf2 * pFilter , const ma_allocation_cal
 **Call shape [`ma_loshelf2_uninit`](../audio.lm2#L46011):**
 
 ```lm2
-audio\miniaudio\ma_loshelf2_uninit(input_pFilter input_pAllocationCallbacks)
+audio.miniaudio\ma_loshelf2_uninit(input_pFilter input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [miniaudio.h:50330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50330) · [LMX adapter: audio.lm2:46003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46003)
@@ -15832,7 +15832,7 @@ MA_API ma_loshelf_node_config ma_loshelf_node_config_init ( ma_uint32 channels ,
 **Call shape [`ma_loshelf_node_config_init`](../audio.lm2#L40706):**
 
 ```lm2
-audio\miniaudio\ma_loshelf_node_config_init(input_channels input_sampleRate input_gainDB input_q input_frequency)
+audio.miniaudio\ma_loshelf_node_config_init(input_channels input_sampleRate input_gainDB input_q input_frequency)
 ```
 
 **Implementation in header:** [miniaudio.h:76490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76490) · [LMX adapter: audio.lm2:40696](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40696)
@@ -15865,7 +15865,7 @@ MA_API ma_result ma_loshelf_node_init ( ma_node_graph * pNodeGraph , const ma_lo
 **Call shape [`ma_loshelf_node_init`](../audio.lm2#L46317):**
 
 ```lm2
-audio\miniaudio\ma_loshelf_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pNode)
+audio.miniaudio\ma_loshelf_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pNode)
 ```
 
 **Implementation in header:** [miniaudio.h:76519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76519) · [LMX adapter: audio.lm2:46302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46302)
@@ -15896,7 +15896,7 @@ MA_API ma_result ma_loshelf_node_reinit ( const ma_loshelf_config * pConfig , ma
 **Call shape [`ma_loshelf_node_reinit`](../audio.lm2#L42737):**
 
 ```lm2
-audio\miniaudio\ma_loshelf_node_reinit(input_pConfig input_pNode)
+audio.miniaudio\ma_loshelf_node_reinit(input_pConfig input_pNode)
 ```
 
 **Implementation in header:** [miniaudio.h:76556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76556) · [LMX adapter: audio.lm2:42728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42728)
@@ -15925,7 +15925,7 @@ MA_API void ma_loshelf_node_uninit ( ma_loshelf_node * pNode , const ma_allocati
 **Call shape [`ma_loshelf_node_uninit`](../audio.lm2#L46024):**
 
 ```lm2
-audio\miniaudio\ma_loshelf_node_uninit(input_pNode input_pAllocationCallbacks)
+audio.miniaudio\ma_loshelf_node_uninit(input_pNode input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [miniaudio.h:76567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76567) · [LMX adapter: audio.lm2:46016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46016)
@@ -15955,7 +15955,7 @@ MA_API ma_result ma_lpf1_clear_cache ( ma_lpf1 * pLPF )
 **Call shape [`ma_lpf1_clear_cache`](../audio.lm2#L51373):**
 
 ```lm2
-audio\miniaudio\ma_lpf1_clear_cache(input_pLPF)
+audio.miniaudio\ma_lpf1_clear_cache(input_pLPF)
 ```
 
 **Implementation in header:** [miniaudio.h:47859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-47859) · [LMX adapter: audio.lm2:51367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51367)
@@ -15988,7 +15988,7 @@ MA_API ma_lpf1_config ma_lpf1_config_init ( ma_format format , ma_uint32 channel
 **Call shape [`ma_lpf1_config_init`](../audio.lm2#L40228):**
 
 ```lm2
-audio\miniaudio\ma_lpf1_config_init(input_format input_channels input_sampleRate input_cutoffFrequency)
+audio.miniaudio\ma_lpf1_config_init(input_format input_channels input_sampleRate input_cutoffFrequency)
 ```
 
 **Implementation in header:** [miniaudio.h:47673](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-47673) · [LMX adapter: audio.lm2:40218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40218)
@@ -16019,7 +16019,7 @@ MA_API ma_result ma_lpf1_get_heap_size ( const ma_lpf1_config * pConfig , size_t
 **Call shape [`ma_lpf1_get_heap_size`](../audio.lm2#L42799):**
 
 ```lm2
-audio\miniaudio\ma_lpf1_get_heap_size(input_pConfig input_pHeapSizeInBytes)
+audio.miniaudio\ma_lpf1_get_heap_size(input_pConfig input_pHeapSizeInBytes)
 ```
 
 **Implementation in header:** [miniaudio.h:47739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-47739) · [LMX adapter: audio.lm2:42790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42790)
@@ -16049,7 +16049,7 @@ MA_API ma_uint32 ma_lpf1_get_latency ( const ma_lpf1 * pLPF )
 **Call shape [`ma_lpf1_get_latency`](../audio.lm2#L50091):**
 
 ```lm2
-audio\miniaudio\ma_lpf1_get_latency(input_pLPF)
+audio.miniaudio\ma_lpf1_get_latency(input_pLPF)
 ```
 
 **Implementation in header:** [miniaudio.h:47949](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-47949) · [LMX adapter: audio.lm2:50085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50085)
@@ -16081,7 +16081,7 @@ MA_API ma_result ma_lpf1_init ( const ma_lpf1_config * pConfig , const ma_alloca
 **Call shape [`ma_lpf1_init`](../audio.lm2#L42771):**
 
 ```lm2
-audio\miniaudio\ma_lpf1_init(input_pConfig input_pAllocationCallbacks input_pLPF)
+audio.miniaudio\ma_lpf1_init(input_pConfig input_pAllocationCallbacks input_pLPF)
 ```
 
 **Implementation in header:** [miniaudio.h:47782](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-47782) · [LMX adapter: audio.lm2:42759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42759)
@@ -16113,7 +16113,7 @@ MA_API ma_result ma_lpf1_init_preallocated ( const ma_lpf1_config * pConfig , vo
 **Call shape [`ma_lpf1_init_preallocated`](../audio.lm2#L42754):**
 
 ```lm2
-audio\miniaudio\ma_lpf1_init_preallocated(input_pConfig input_pHeap input_pLPF)
+audio.miniaudio\ma_lpf1_init_preallocated(input_pConfig input_pHeap input_pLPF)
 ```
 
 **Implementation in header:** [miniaudio.h:47758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-47758) · [LMX adapter: audio.lm2:42742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42742)
@@ -16146,7 +16146,7 @@ MA_API ma_result ma_lpf1_process_pcm_frames ( ma_lpf1 * pLPF , void * pFramesOut
 **Call shape [`ma_lpf1_process_pcm_frames`](../audio.lm2#L46043):**
 
 ```lm2
-audio\miniaudio\ma_lpf1_process_pcm_frames(input_pLPF input_pFramesOut input_pFramesIn input_frameCount)
+audio.miniaudio\ma_lpf1_process_pcm_frames(input_pLPF input_pFramesOut input_pFramesIn input_frameCount)
 ```
 
 **Implementation in header:** [miniaudio.h:47913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-47913) · [LMX adapter: audio.lm2:46029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46029)
@@ -16177,7 +16177,7 @@ MA_API ma_result ma_lpf1_reinit ( const ma_lpf1_config * pConfig , ma_lpf1 * pLP
 **Call shape [`ma_lpf1_reinit`](../audio.lm2#L42785):**
 
 ```lm2
-audio\miniaudio\ma_lpf1_reinit(input_pConfig input_pLPF)
+audio.miniaudio\ma_lpf1_reinit(input_pConfig input_pLPF)
 ```
 
 **Implementation in header:** [miniaudio.h:47823](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-47823) · [LMX adapter: audio.lm2:42776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42776)
@@ -16206,7 +16206,7 @@ MA_API void ma_lpf1_uninit ( ma_lpf1 * pLPF , const ma_allocation_callbacks * pA
 **Call shape [`ma_lpf1_uninit`](../audio.lm2#L46056):**
 
 ```lm2
-audio\miniaudio\ma_lpf1_uninit(input_pLPF input_pAllocationCallbacks)
+audio.miniaudio\ma_lpf1_uninit(input_pLPF input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [miniaudio.h:47812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-47812) · [LMX adapter: audio.lm2:46048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46048)
@@ -16236,7 +16236,7 @@ MA_API ma_result ma_lpf2_clear_cache ( ma_lpf2 * pLPF )
 **Call shape [`ma_lpf2_clear_cache`](../audio.lm2#L51384):**
 
 ```lm2
-audio\miniaudio\ma_lpf2_clear_cache(input_pLPF)
+audio.miniaudio\ma_lpf2_clear_cache(input_pLPF)
 ```
 
 **Implementation in header:** [miniaudio.h:48078](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48078) · [LMX adapter: audio.lm2:51378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51378)
@@ -16270,7 +16270,7 @@ MA_API ma_lpf2_config ma_lpf2_config_init ( ma_format format , ma_uint32 channel
 **Call shape [`ma_lpf2_config_init`](../audio.lm2#L40274):**
 
 ```lm2
-audio\miniaudio\ma_lpf2_config_init(input_format input_channels input_sampleRate input_cutoffFrequency input_q)
+audio.miniaudio\ma_lpf2_config_init(input_format input_channels input_sampleRate input_cutoffFrequency input_q)
 ```
 
 **Implementation in header:** [miniaudio.h:47687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-47687) · [LMX adapter: audio.lm2:40263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40263)
@@ -16301,7 +16301,7 @@ MA_API ma_result ma_lpf2_get_heap_size ( const ma_lpf2_config * pConfig , size_t
 **Call shape [`ma_lpf2_get_heap_size`](../audio.lm2#L42861):**
 
 ```lm2
-audio\miniaudio\ma_lpf2_get_heap_size(input_pConfig input_pHeapSizeInBytes)
+audio.miniaudio\ma_lpf2_get_heap_size(input_pConfig input_pHeapSizeInBytes)
 ```
 
 **Implementation in header:** [miniaudio.h:47989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-47989) · [LMX adapter: audio.lm2:42852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42852)
@@ -16331,7 +16331,7 @@ MA_API ma_uint32 ma_lpf2_get_latency ( const ma_lpf2 * pLPF )
 **Call shape [`ma_lpf2_get_latency`](../audio.lm2#L50102):**
 
 ```lm2
-audio\miniaudio\ma_lpf2_get_latency(input_pLPF)
+audio.miniaudio\ma_lpf2_get_latency(input_pLPF)
 ```
 
 **Implementation in header:** [miniaudio.h:48108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48108) · [LMX adapter: audio.lm2:50096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50096)
@@ -16363,7 +16363,7 @@ MA_API ma_result ma_lpf2_init ( const ma_lpf2_config * pConfig , const ma_alloca
 **Call shape [`ma_lpf2_init`](../audio.lm2#L42833):**
 
 ```lm2
-audio\miniaudio\ma_lpf2_init(input_pConfig input_pAllocationCallbacks input_pLPF)
+audio.miniaudio\ma_lpf2_init(input_pConfig input_pAllocationCallbacks input_pLPF)
 ```
 
 **Implementation in header:** [miniaudio.h:48021](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48021) · [LMX adapter: audio.lm2:42821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42821)
@@ -16395,7 +16395,7 @@ MA_API ma_result ma_lpf2_init_preallocated ( const ma_lpf2_config * pConfig , vo
 **Call shape [`ma_lpf2_init_preallocated`](../audio.lm2#L42816):**
 
 ```lm2
-audio\miniaudio\ma_lpf2_init_preallocated(input_pConfig input_pHeap input_pHPF)
+audio.miniaudio\ma_lpf2_init_preallocated(input_pConfig input_pHeap input_pHPF)
 ```
 
 **Implementation in header:** [miniaudio.h:47997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-47997) · [LMX adapter: audio.lm2:42804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42804)
@@ -16428,7 +16428,7 @@ MA_API ma_result ma_lpf2_process_pcm_frames ( ma_lpf2 * pLPF , void * pFramesOut
 **Call shape [`ma_lpf2_process_pcm_frames`](../audio.lm2#L46075):**
 
 ```lm2
-audio\miniaudio\ma_lpf2_process_pcm_frames(input_pLPF input_pFramesOut input_pFramesIn input_frameCount)
+audio.miniaudio\ma_lpf2_process_pcm_frames(input_pLPF input_pFramesOut input_pFramesIn input_frameCount)
 ```
 
 **Implementation in header:** [miniaudio.h:48099](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48099) · [LMX adapter: audio.lm2:46061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46061)
@@ -16459,7 +16459,7 @@ MA_API ma_result ma_lpf2_reinit ( const ma_lpf2_config * pConfig , ma_lpf2 * pLP
 **Call shape [`ma_lpf2_reinit`](../audio.lm2#L42847):**
 
 ```lm2
-audio\miniaudio\ma_lpf2_reinit(input_pConfig input_pLPF)
+audio.miniaudio\ma_lpf2_reinit(input_pConfig input_pLPF)
 ```
 
 **Implementation in header:** [miniaudio.h:48060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48060) · [LMX adapter: audio.lm2:42838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42838)
@@ -16488,7 +16488,7 @@ MA_API void ma_lpf2_uninit ( ma_lpf2 * pLPF , const ma_allocation_callbacks * pA
 **Call shape [`ma_lpf2_uninit`](../audio.lm2#L46088):**
 
 ```lm2
-audio\miniaudio\ma_lpf2_uninit(input_pLPF input_pAllocationCallbacks)
+audio.miniaudio\ma_lpf2_uninit(input_pLPF input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [miniaudio.h:48051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48051) · [LMX adapter: audio.lm2:46080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46080)
@@ -16518,7 +16518,7 @@ MA_API ma_result ma_lpf_clear_cache ( ma_lpf * pLPF )
 **Call shape [`ma_lpf_clear_cache`](../audio.lm2#L51362):**
 
 ```lm2
-audio\miniaudio\ma_lpf_clear_cache(input_pLPF)
+audio.miniaudio\ma_lpf_clear_cache(input_pLPF)
 ```
 
 **Implementation in header:** [miniaudio.h:48432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48432) · [LMX adapter: audio.lm2:51356](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51356)
@@ -16552,7 +16552,7 @@ MA_API ma_lpf_config ma_lpf_config_init ( ma_format format , ma_uint32 channels 
 **Call shape [`ma_lpf_config_init`](../audio.lm2#L40403):**
 
 ```lm2
-audio\miniaudio\ma_lpf_config_init(input_format input_channels input_sampleRate input_cutoffFrequency input_order)
+audio.miniaudio\ma_lpf_config_init(input_format input_channels input_sampleRate input_cutoffFrequency input_order)
 ```
 
 **Implementation in header:** [miniaudio.h:48118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48118) · [LMX adapter: audio.lm2:40391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40391)
@@ -16583,7 +16583,7 @@ MA_API ma_result ma_lpf_get_heap_size ( const ma_lpf_config * pConfig , size_t *
 **Call shape [`ma_lpf_get_heap_size`](../audio.lm2#L42936):**
 
 ```lm2
-audio\miniaudio\ma_lpf_get_heap_size(input_pConfig input_pHeapSizeInBytes)
+audio.miniaudio\ma_lpf_get_heap_size(input_pConfig input_pHeapSizeInBytes)
 ```
 
 <a id="worked-capi_c744461ae794c69f"></a>
@@ -16593,11 +16593,11 @@ Configure a low-pass filter at 6 kHz for a 48 kHz recording. Check a 512-byte al
 
 ```lm2
 SoftenTreble:
-    const: lowPass :@audio\miniaudio\ma_lpf_config
+    const: lowPass :@audio.miniaudio\ma_lpf_config
     return: int
     run:
         bytes :size_t 0
-        status :audio\miniaudio\ma_result audio\miniaudio\ma_lpf_get_heap_size(lowPass, @bytes)
+        status :audio.miniaudio\ma_result audio.miniaudio\ma_lpf_get_heap_size(lowPass, @bytes)
         if: status != 0
             return: 0
         return: bytes <= 512
@@ -16632,7 +16632,7 @@ MA_API ma_uint32 ma_lpf_get_latency ( const ma_lpf * pLPF )
 **Call shape [`ma_lpf_get_latency`](../audio.lm2#L50080):**
 
 ```lm2
-audio\miniaudio\ma_lpf_get_latency(input_pLPF)
+audio.miniaudio\ma_lpf_get_latency(input_pLPF)
 ```
 
 **Implementation in header:** [miniaudio.h:48546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48546) · [LMX adapter: audio.lm2:50074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50074)
@@ -16664,7 +16664,7 @@ MA_API ma_result ma_lpf_init ( const ma_lpf_config * pConfig , const ma_allocati
 **Call shape [`ma_lpf_init`](../audio.lm2#L42895):**
 
 ```lm2
-audio\miniaudio\ma_lpf_init(input_pConfig input_pAllocationCallbacks input_pLPF)
+audio.miniaudio\ma_lpf_init(input_pConfig input_pAllocationCallbacks input_pLPF)
 ```
 
 **Implementation in header:** [miniaudio.h:48375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48375) · [LMX adapter: audio.lm2:42883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42883)
@@ -16696,7 +16696,7 @@ MA_API ma_result ma_lpf_init_preallocated ( const ma_lpf_config * pConfig , void
 **Call shape [`ma_lpf_init_preallocated`](../audio.lm2#L42878):**
 
 ```lm2
-audio\miniaudio\ma_lpf_init_preallocated(input_pConfig input_pHeap input_pLPF)
+audio.miniaudio\ma_lpf_init_preallocated(input_pConfig input_pHeap input_pLPF)
 ```
 
 **Implementation in header:** [miniaudio.h:48364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48364) · [LMX adapter: audio.lm2:42866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42866)
@@ -16749,7 +16749,7 @@ Use an available audio device and the arguments specified in the source. Example
 **Call shape [`ma_lpf_node_config_init`](../audio.lm2#L40763):**
 
 ```lm2
-audio\miniaudio\ma_lpf_node_config_init(input_channels input_sampleRate input_cutoffFrequency input_order)
+audio.miniaudio\ma_lpf_node_config_init(input_channels input_sampleRate input_cutoffFrequency input_order)
 ```
 
 **Implementation in header:** [miniaudio.h:76018](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76018) · [LMX adapter: audio.lm2:40753](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40753)
@@ -16802,7 +16802,7 @@ Use an available audio device and the arguments specified in the source. Example
 **Call shape [`ma_lpf_node_init`](../audio.lm2#L46337):**
 
 ```lm2
-audio\miniaudio\ma_lpf_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pNode)
+audio.miniaudio\ma_lpf_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pNode)
 ```
 
 **Implementation in header:** [miniaudio.h:76047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76047) · [LMX adapter: audio.lm2:46322](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46322)
@@ -16833,7 +16833,7 @@ MA_API ma_result ma_lpf_node_reinit ( const ma_lpf_config * pConfig , ma_lpf_nod
 **Call shape [`ma_lpf_node_reinit`](../audio.lm2#L42922):**
 
 ```lm2
-audio\miniaudio\ma_lpf_node_reinit(input_pConfig input_pNode)
+audio.miniaudio\ma_lpf_node_reinit(input_pConfig input_pNode)
 ```
 
 **Implementation in header:** [miniaudio.h:76084](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76084) · [LMX adapter: audio.lm2:42914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42914)
@@ -16882,7 +16882,7 @@ Use an available audio device and the arguments specified in the source. Example
 **Call shape [`ma_lpf_node_uninit`](../audio.lm2#L46100):**
 
 ```lm2
-audio\miniaudio\ma_lpf_node_uninit(input_pNode input_pAllocationCallbacks)
+audio.miniaudio\ma_lpf_node_uninit(input_pNode input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [miniaudio.h:76095](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76095) · [LMX adapter: audio.lm2:46093](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46093)
@@ -16915,7 +16915,7 @@ MA_API ma_result ma_lpf_process_pcm_frames ( ma_lpf * pLPF , void * pFramesOut ,
 **Call shape [`ma_lpf_process_pcm_frames`](../audio.lm2#L46119):**
 
 ```lm2
-audio\miniaudio\ma_lpf_process_pcm_frames(input_pLPF input_pFramesOut input_pFramesIn input_frameCount)
+audio.miniaudio\ma_lpf_process_pcm_frames(input_pLPF input_pFramesOut input_pFramesIn input_frameCount)
 ```
 
 **Implementation in header:** [miniaudio.h:48488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48488) · [LMX adapter: audio.lm2:46105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46105)
@@ -16946,7 +16946,7 @@ MA_API ma_result ma_lpf_reinit ( const ma_lpf_config * pConfig , ma_lpf * pLPF )
 **Call shape [`ma_lpf_reinit`](../audio.lm2#L42909):**
 
 ```lm2
-audio\miniaudio\ma_lpf_reinit(input_pConfig input_pLPF)
+audio.miniaudio\ma_lpf_reinit(input_pConfig input_pLPF)
 ```
 
 **Implementation in header:** [miniaudio.h:48427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48427) · [LMX adapter: audio.lm2:42900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42900)
@@ -16975,7 +16975,7 @@ MA_API void ma_lpf_uninit ( ma_lpf * pLPF , const ma_allocation_callbacks * pAll
 **Call shape [`ma_lpf_uninit`](../audio.lm2#L46132):**
 
 ```lm2
-audio\miniaudio\ma_lpf_uninit(input_pLPF input_pAllocationCallbacks)
+audio.miniaudio\ma_lpf_uninit(input_pLPF input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [miniaudio.h:48405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48405) · [LMX adapter: audio.lm2:46124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46124)
@@ -17028,7 +17028,7 @@ Use an available audio device and the arguments specified in the source. Example
 **Call shape [`ma_malloc`](../audio.lm2#L49586):**
 
 ```lm2
-audio\miniaudio\ma_malloc(input_sz input_pAllocationCallbacks)
+audio.miniaudio\ma_malloc(input_sz input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [miniaudio.h:59203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59203) · [LMX adapter: audio.lm2:49569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49569)
@@ -17064,7 +17064,7 @@ MA_API ma_result ma_mix_pcm_frames_f32 ( float * pDst , const float * pSrc , ma_
 **Call shape [`ma_mix_pcm_frames_f32`](../audio.lm2#L43756):**
 
 ```lm2
-audio\miniaudio\ma_mix_pcm_frames_f32(input_pDst input_pSrc input_frameCount input_channels input_volume)
+audio.miniaudio\ma_mix_pcm_frames_f32(input_pDst input_pSrc input_frameCount input_channels input_volume)
 ```
 
 <details>
@@ -17103,7 +17103,7 @@ MA_API ma_result ma_mutex_init ( ma_mutex * pMutex )
 **Call shape [`ma_mutex_init`](../audio.lm2#L51395):**
 
 ```lm2
-audio\miniaudio\ma_mutex_init(input_pMutex)
+audio.miniaudio\ma_mutex_init(input_pMutex)
 ```
 
 <details>
@@ -17140,7 +17140,7 @@ MA_API void ma_mutex_lock ( ma_mutex * pMutex )
 **Call shape [`ma_mutex_lock`](../audio.lm2#L51404):**
 
 ```lm2
-audio\miniaudio\ma_mutex_lock(input_pMutex)
+audio.miniaudio\ma_mutex_lock(input_pMutex)
 ```
 
 **Implementation in header:** [miniaudio.h:18194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18194) · [LMX adapter: audio.lm2:51399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51399)
@@ -17170,7 +17170,7 @@ MA_API void ma_mutex_uninit ( ma_mutex * pMutex )
 **Call shape [`ma_mutex_uninit`](../audio.lm2#L51410):**
 
 ```lm2
-audio\miniaudio\ma_mutex_uninit(input_pMutex)
+audio.miniaudio\ma_mutex_uninit(input_pMutex)
 ```
 
 **Implementation in header:** [miniaudio.h:18181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18181) · [LMX adapter: audio.lm2:51399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51399)
@@ -17200,7 +17200,7 @@ MA_API void ma_mutex_unlock ( ma_mutex * pMutex )
 **Call shape [`ma_mutex_unlock`](../audio.lm2#L51416):**
 
 ```lm2
-audio\miniaudio\ma_mutex_unlock(input_pMutex)
+audio.miniaudio\ma_mutex_unlock(input_pMutex)
 ```
 
 **Implementation in header:** [miniaudio.h:18208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18208) · [LMX adapter: audio.lm2:51399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51399)
@@ -17253,7 +17253,7 @@ Use an available audio device and the arguments specified in the source. Example
 **Call shape [`ma_node_attach_output_bus`](../audio.lm2#L46530):**
 
 ```lm2
-audio\miniaudio\ma_node_attach_output_bus(input_pNode input_outputBusIndex input_pOtherNode input_otherNodeInputBusIndex)
+audio.miniaudio\ma_node_attach_output_bus(input_pNode input_outputBusIndex input_pOtherNode input_otherNodeInputBusIndex)
 ```
 
 **Implementation in header:** [miniaudio.h:75135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75135) · [LMX adapter: audio.lm2:46516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46516)
@@ -17281,7 +17281,7 @@ MA_API ma_node_config ma_node_config_init ( void )
 **Call shape [`ma_node_config_init`](../audio.lm2#L49689):**
 
 ```lm2
-audio\miniaudio\ma_node_config_init()
+audio.miniaudio\ma_node_config_init()
 ```
 
 **Implementation in header:** [miniaudio.h:74590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-74590) · [LMX adapter: audio.lm2:49684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49684)
@@ -17311,7 +17311,7 @@ MA_API ma_result ma_node_detach_all_output_buses ( ma_node * pNode )
 **Call shape [`ma_node_detach_all_output_buses`](../audio.lm2#L51427):**
 
 ```lm2
-audio\miniaudio\ma_node_detach_all_output_buses(input_pNode)
+audio.miniaudio\ma_node_detach_all_output_buses(input_pNode)
 ```
 
 **Implementation in header:** [miniaudio.h:75120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75120) · [LMX adapter: audio.lm2:51421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51421)
@@ -17342,7 +17342,7 @@ MA_API ma_result ma_node_detach_output_bus ( ma_node * pNode , ma_uint32 outputB
 **Call shape [`ma_node_detach_output_bus`](../audio.lm2#L46495):**
 
 ```lm2
-audio\miniaudio\ma_node_detach_output_bus(input_pNode input_outputBusIndex)
+audio.miniaudio\ma_node_detach_output_bus(input_pNode input_outputBusIndex)
 ```
 
 **Implementation in header:** [miniaudio.h:75093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75093) · [LMX adapter: audio.lm2:46487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46487)
@@ -17374,7 +17374,7 @@ MA_API ma_result ma_node_get_heap_size ( ma_node_graph * pNodeGraph , const ma_n
 **Call shape [`ma_node_get_heap_size`](../audio.lm2#L46394):**
 
 ```lm2
-audio\miniaudio\ma_node_get_heap_size(input_pNodeGraph input_pConfig input_pHeapSizeInBytes)
+audio.miniaudio\ma_node_get_heap_size(input_pNodeGraph input_pConfig input_pHeapSizeInBytes)
 ```
 
 **Implementation in header:** [miniaudio.h:74826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-74826) · [LMX adapter: audio.lm2:46382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46382)
@@ -17404,7 +17404,7 @@ MA_API ma_uint32 ma_node_get_input_bus_count ( const ma_node * pNode )
 **Call shape [`ma_node_get_input_bus_count`](../audio.lm2#L50123):**
 
 ```lm2
-audio\miniaudio\ma_node_get_input_bus_count(input_pNode)
+audio.miniaudio\ma_node_get_input_bus_count(input_pNode)
 ```
 
 <a id="worked-capi_3f436d8149f193f4"></a>
@@ -17414,10 +17414,10 @@ Check whether speech and music can feed separate mixer inputs.
 
 ```lm2
 CanMixPair:
-    const: mixer :@audio\miniaudio\ma_node
+    const: mixer :@audio.miniaudio\ma_node
     return: int
     run:
-        buses :audio\miniaudio\ma_uint32 audio\miniaudio\ma_node_get_input_bus_count(mixer)
+        buses :audio.miniaudio\ma_uint32 audio.miniaudio\ma_node_get_input_bus_count(mixer)
         return: buses >= 2
 ```
 
@@ -17451,7 +17451,7 @@ MA_API ma_uint32 ma_node_get_input_channels ( const ma_node * pNode , ma_uint32 
 **Call shape [`ma_node_get_input_channels`](../audio.lm2#L42979):**
 
 ```lm2
-audio\miniaudio\ma_node_get_input_channels(input_pNode input_inputBusIndex)
+audio.miniaudio\ma_node_get_input_channels(input_pNode input_inputBusIndex)
 ```
 
 **Implementation in header:** [miniaudio.h:75022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75022) · [LMX adapter: audio.lm2:42971](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42971)
@@ -17481,7 +17481,7 @@ MA_API ma_node_graph * ma_node_get_node_graph ( const ma_node * pNode )
 **Call shape [`ma_node_get_node_graph`](../audio.lm2#L50149):**
 
 ```lm2
-audio\miniaudio\ma_node_get_node_graph(input_pNode)
+audio.miniaudio\ma_node_get_node_graph(input_pNode)
 ```
 
 **Implementation in header:** [miniaudio.h:74994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-74994) · [LMX adapter: audio.lm2:50143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50143)
@@ -17511,7 +17511,7 @@ MA_API ma_uint32 ma_node_get_output_bus_count ( const ma_node * pNode )
 **Call shape [`ma_node_get_output_bus_count`](../audio.lm2#L50129):**
 
 ```lm2
-audio\miniaudio\ma_node_get_output_bus_count(input_pNode)
+audio.miniaudio\ma_node_get_output_bus_count(input_pNode)
 ```
 
 **Implementation in header:** [miniaudio.h:75012](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75012) · [LMX adapter: audio.lm2:50117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50117)
@@ -17542,7 +17542,7 @@ MA_API float ma_node_get_output_bus_volume ( const ma_node * pNode , ma_uint32 o
 **Call shape [`ma_node_get_output_bus_volume`](../audio.lm2#L42991):**
 
 ```lm2
-audio\miniaudio\ma_node_get_output_bus_volume(input_pNode input_outputBusIndex)
+audio.miniaudio\ma_node_get_output_bus_volume(input_pNode input_outputBusIndex)
 ```
 
 **Implementation in header:** [miniaudio.h:75178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75178) · [LMX adapter: audio.lm2:42983](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42983)
@@ -17573,7 +17573,7 @@ MA_API ma_uint32 ma_node_get_output_channels ( const ma_node * pNode , ma_uint32
 **Call shape [`ma_node_get_output_channels`](../audio.lm2#L43003):**
 
 ```lm2
-audio\miniaudio\ma_node_get_output_channels(input_pNode input_outputBusIndex)
+audio.miniaudio\ma_node_get_output_channels(input_pNode input_outputBusIndex)
 ```
 
 **Implementation in header:** [miniaudio.h:75037](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75037) · [LMX adapter: audio.lm2:42995](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42995)
@@ -17603,7 +17603,7 @@ MA_API ma_node_state ma_node_get_state ( const ma_node * pNode )
 **Call shape [`ma_node_get_state`](../audio.lm2#L50113):**
 
 ```lm2
-audio\miniaudio\ma_node_get_state(input_pNode)
+audio.miniaudio\ma_node_get_state(input_pNode)
 ```
 
 **Implementation in header:** [miniaudio.h:75206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75206) · [LMX adapter: audio.lm2:50107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50107)
@@ -17634,7 +17634,7 @@ MA_API ma_node_state ma_node_get_state_by_time ( const ma_node * pNode , ma_uint
 **Call shape [`ma_node_get_state_by_time`](../audio.lm2#L43016):**
 
 ```lm2
-audio\miniaudio\ma_node_get_state_by_time(input_pNode input_globalTime)
+audio.miniaudio\ma_node_get_state_by_time(input_pNode input_globalTime)
 ```
 
 **Implementation in header:** [miniaudio.h:75247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75247) · [LMX adapter: audio.lm2:43008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43008)
@@ -17666,7 +17666,7 @@ MA_API ma_node_state ma_node_get_state_by_time_range ( const ma_node * pNode , m
 **Call shape [`ma_node_get_state_by_time_range`](../audio.lm2#L43030):**
 
 ```lm2
-audio\miniaudio\ma_node_get_state_by_time_range(input_pNode input_globalTimeBeg input_globalTimeEnd)
+audio.miniaudio\ma_node_get_state_by_time_range(input_pNode input_globalTimeBeg input_globalTimeEnd)
 ```
 
 **Implementation in header:** [miniaudio.h:75256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75256) · [LMX adapter: audio.lm2:43021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43021)
@@ -17697,7 +17697,7 @@ MA_API ma_uint64 ma_node_get_state_time ( const ma_node * pNode , ma_node_state 
 **Call shape [`ma_node_get_state_time`](../audio.lm2#L42966):**
 
 ```lm2
-audio\miniaudio\ma_node_get_state_time(input_pNode input_state)
+audio.miniaudio\ma_node_get_state_time(input_pNode input_state)
 ```
 
 **Implementation in header:** [miniaudio.h:75233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75233) · [LMX adapter: audio.lm2:42958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42958)
@@ -17727,7 +17727,7 @@ MA_API ma_uint64 ma_node_get_time ( const ma_node * pNode )
 **Call shape [`ma_node_get_time`](../audio.lm2#L50139):**
 
 ```lm2
-audio\miniaudio\ma_node_get_time(input_pNode)
+audio.miniaudio\ma_node_get_time(input_pNode)
 ```
 
 **Implementation in header:** [miniaudio.h:75288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75288) · [LMX adapter: audio.lm2:50133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50133)
@@ -17777,7 +17777,7 @@ Use an available audio device and the arguments specified in the source. Example
 **Call shape [`ma_node_graph_config_init`](../audio.lm2#L39756):**
 
 ```lm2
-audio\miniaudio\ma_node_graph_config_init(input_channels)
+audio.miniaudio\ma_node_graph_config_init(input_channels)
 ```
 
 **Implementation in header:** [miniaudio.h:73795](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-73795) · [LMX adapter: audio.lm2:39751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39751)
@@ -17807,7 +17807,7 @@ MA_API ma_uint32 ma_node_graph_get_channels ( const ma_node_graph * pNodeGraph )
 **Call shape [`ma_node_graph_get_channels`](../audio.lm2#L50160):**
 
 ```lm2
-audio\miniaudio\ma_node_graph_get_channels(input_pNodeGraph)
+audio.miniaudio\ma_node_graph_get_channels(input_pNodeGraph)
 ```
 
 **Implementation in header:** [miniaudio.h:74081](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-74081) · [LMX adapter: audio.lm2:50154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50154)
@@ -17857,7 +17857,7 @@ Use an available audio device and the arguments specified in the source. Example
 **Call shape [`ma_node_graph_get_endpoint`](../audio.lm2#L51438):**
 
 ```lm2
-audio\miniaudio\ma_node_graph_get_endpoint(input_pNodeGraph)
+audio.miniaudio\ma_node_graph_get_endpoint(input_pNodeGraph)
 ```
 
 **Implementation in header:** [miniaudio.h:73970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-73970) · [LMX adapter: audio.lm2:51432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51432)
@@ -17887,7 +17887,7 @@ MA_API ma_uint32 ma_node_graph_get_processing_size_in_frames ( const ma_node_gra
 **Call shape [`ma_node_graph_get_processing_size_in_frames`](../audio.lm2#L50166):**
 
 ```lm2
-audio\miniaudio\ma_node_graph_get_processing_size_in_frames(input_pNodeGraph)
+audio.miniaudio\ma_node_graph_get_processing_size_in_frames(input_pNodeGraph)
 ```
 
 **Implementation in header:** [miniaudio.h:74108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-74108) · [LMX adapter: audio.lm2:50154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50154)
@@ -17917,7 +17917,7 @@ MA_API ma_uint64 ma_node_graph_get_time ( const ma_node_graph * pNodeGraph )
 **Call shape [`ma_node_graph_get_time`](../audio.lm2#L50176):**
 
 ```lm2
-audio\miniaudio\ma_node_graph_get_time(input_pNodeGraph)
+audio.miniaudio\ma_node_graph_get_time(input_pNodeGraph)
 ```
 
 **Implementation in header:** [miniaudio.h:74090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-74090) · [LMX adapter: audio.lm2:50170](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50170)
@@ -17969,7 +17969,7 @@ Use an available audio device and the arguments specified in the source. Example
 **Call shape [`ma_node_graph_init`](../audio.lm2#L42953):**
 
 ```lm2
-audio\miniaudio\ma_node_graph_init(input_pConfig input_pAllocationCallbacks input_pNodeGraph)
+audio.miniaudio\ma_node_graph_init(input_pConfig input_pAllocationCallbacks input_pNodeGraph)
 ```
 
 **Implementation in header:** [miniaudio.h:73877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-73877) · [LMX adapter: audio.lm2:42941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42941)
@@ -18022,7 +18022,7 @@ Use an available audio device and the arguments specified in the source. Example
 **Call shape [`ma_node_graph_read_pcm_frames`](../audio.lm2#L46164):**
 
 ```lm2
-audio\miniaudio\ma_node_graph_read_pcm_frames(input_pNodeGraph input_pFramesOut input_frameCount input_pFramesRead)
+audio.miniaudio\ma_node_graph_read_pcm_frames(input_pNodeGraph input_pFramesOut input_frameCount input_pFramesRead)
 ```
 
 **Implementation in header:** [miniaudio.h:73979](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-73979) · [LMX adapter: audio.lm2:46150](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46150)
@@ -18053,7 +18053,7 @@ MA_API ma_result ma_node_graph_set_time ( ma_node_graph * pNodeGraph , ma_uint64
 **Call shape [`ma_node_graph_set_time`](../audio.lm2#L46145):**
 
 ```lm2
-audio\miniaudio\ma_node_graph_set_time(input_pNodeGraph input_globalTime)
+audio.miniaudio\ma_node_graph_set_time(input_pNodeGraph input_globalTime)
 ```
 
 **Implementation in header:** [miniaudio.h:74099](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-74099) · [LMX adapter: audio.lm2:46137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46137)
@@ -18099,7 +18099,7 @@ Use an available audio device and the arguments specified in the source. Example
 **Call shape [`ma_node_graph_uninit`](../audio.lm2#L46177):**
 
 ```lm2
-audio\miniaudio\ma_node_graph_uninit(input_pNodeGraph input_pAllocationCallbacks)
+audio.miniaudio\ma_node_graph_uninit(input_pNodeGraph input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [miniaudio.h:73950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-73950) · [LMX adapter: audio.lm2:46169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46169)
@@ -18132,7 +18132,7 @@ MA_API ma_result ma_node_init ( ma_node_graph * pNodeGraph , const ma_node_confi
 **Call shape [`ma_node_init`](../audio.lm2#L46377):**
 
 ```lm2
-audio\miniaudio\ma_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pNode)
+audio.miniaudio\ma_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pNode)
 ```
 
 **Implementation in header:** [miniaudio.h:74939](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-74939) · [LMX adapter: audio.lm2:46362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46362)
@@ -18165,7 +18165,7 @@ MA_API ma_result ma_node_init_preallocated ( ma_node_graph * pNodeGraph , const 
 **Call shape [`ma_node_init_preallocated`](../audio.lm2#L46357):**
 
 ```lm2
-audio\miniaudio\ma_node_init_preallocated(input_pNodeGraph input_pConfig input_pHeap input_pNode)
+audio.miniaudio\ma_node_init_preallocated(input_pNodeGraph input_pConfig input_pHeap input_pNode)
 ```
 
 **Implementation in header:** [miniaudio.h:74847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-74847) · [LMX adapter: audio.lm2:46342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46342)
@@ -18217,7 +18217,7 @@ Use an available audio device and the arguments specified in the source. Example
 **Call shape [`ma_node_set_output_bus_volume`](../audio.lm2#L46511):**
 
 ```lm2
-audio\miniaudio\ma_node_set_output_bus_volume(input_pNode input_outputBusIndex input_volume)
+audio.miniaudio\ma_node_set_output_bus_volume(input_pNode input_outputBusIndex input_volume)
 ```
 
 **Implementation in header:** [miniaudio.h:75163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75163) · [LMX adapter: audio.lm2:46500](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46500)
@@ -18248,7 +18248,7 @@ MA_API ma_result ma_node_set_state ( ma_node * pNode , ma_node_state state )
 **Call shape [`ma_node_set_state`](../audio.lm2#L46467):**
 
 ```lm2
-audio\miniaudio\ma_node_set_state(input_pNode input_state)
+audio.miniaudio\ma_node_set_state(input_pNode input_state)
 ```
 
 **Implementation in header:** [miniaudio.h:75193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75193) · [LMX adapter: audio.lm2:46459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46459)
@@ -18280,7 +18280,7 @@ MA_API ma_result ma_node_set_state_time ( ma_node * pNode , ma_node_state state 
 **Call shape [`ma_node_set_state_time`](../audio.lm2#L46482):**
 
 ```lm2
-audio\miniaudio\ma_node_set_state_time(input_pNode input_state input_globalTime)
+audio.miniaudio\ma_node_set_state_time(input_pNode input_state input_globalTime)
 ```
 
 **Implementation in header:** [miniaudio.h:75217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75217) · [LMX adapter: audio.lm2:46472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46472)
@@ -18311,7 +18311,7 @@ MA_API ma_result ma_node_set_time ( ma_node * pNode , ma_uint64 localTime )
 **Call shape [`ma_node_set_time`](../audio.lm2#L46543):**
 
 ```lm2
-audio\miniaudio\ma_node_set_time(input_pNode input_localTime)
+audio.miniaudio\ma_node_set_time(input_pNode input_localTime)
 ```
 
 **Implementation in header:** [miniaudio.h:75297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75297) · [LMX adapter: audio.lm2:46535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46535)
@@ -18340,7 +18340,7 @@ MA_API void ma_node_uninit ( ma_node * pNode , const ma_allocation_callbacks * p
 **Call shape [`ma_node_uninit`](../audio.lm2#L46556):**
 
 ```lm2
-audio\miniaudio\ma_node_uninit(input_pNode input_pAllocationCallbacks)
+audio.miniaudio\ma_node_uninit(input_pNode input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [miniaudio.h:74969](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-74969) · [LMX adapter: audio.lm2:46548](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46548)
@@ -18374,7 +18374,7 @@ MA_API ma_noise_config ma_noise_config_init ( ma_format format , ma_uint32 chann
 **Call shape [`ma_noise_config_init`](../audio.lm2#L40174):**
 
 ```lm2
-audio\miniaudio\ma_noise_config_init(input_format input_channels input_type input_seed input_amplitude)
+audio.miniaudio\ma_noise_config_init(input_format input_channels input_type input_seed input_amplitude)
 ```
 
 **Implementation in header:** [miniaudio.h:68939](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68939) · [LMX adapter: audio.lm2:40161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40161)
@@ -18405,7 +18405,7 @@ MA_API ma_result ma_noise_get_heap_size ( const ma_noise_config * pConfig , size
 **Call shape [`ma_noise_get_heap_size`](../audio.lm2#L43078):**
 
 ```lm2
-audio\miniaudio\ma_noise_get_heap_size(input_pConfig input_pHeapSizeInBytes)
+audio.miniaudio\ma_noise_get_heap_size(input_pConfig input_pHeapSizeInBytes)
 ```
 
 <a id="worked-capi_4d1b4a52fac46de4"></a>
@@ -18415,11 +18415,11 @@ Configure single-channel white noise. Check whether it needs extra memory.
 
 ```lm2
 WhiteNoise:
-    const: white :@audio\miniaudio\ma_noise_config
+    const: white :@audio.miniaudio\ma_noise_config
     return: int
     run:
         bytes :size_t 0
-        status :audio\miniaudio\ma_result audio\miniaudio\ma_noise_get_heap_size(white, @bytes)
+        status :audio.miniaudio\ma_result audio.miniaudio\ma_noise_get_heap_size(white, @bytes)
         if: status != 0
             return: 0
         return: bytes <= 0
@@ -18456,7 +18456,7 @@ MA_API ma_result ma_noise_init ( const ma_noise_config * pConfig , const ma_allo
 **Call shape [`ma_noise_init`](../audio.lm2#L43064):**
 
 ```lm2
-audio\miniaudio\ma_noise_init(input_pConfig input_pAllocationCallbacks input_pNoise)
+audio.miniaudio\ma_noise_init(input_pConfig input_pAllocationCallbacks input_pNoise)
 ```
 
 **Implementation in header:** [miniaudio.h:69135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-69135) · [LMX adapter: audio.lm2:43052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43052)
@@ -18488,7 +18488,7 @@ MA_API ma_result ma_noise_init_preallocated ( const ma_noise_config * pConfig , 
 **Call shape [`ma_noise_init_preallocated`](../audio.lm2#L43047):**
 
 ```lm2
-audio\miniaudio\ma_noise_init_preallocated(input_pConfig input_pHeap input_pNoise)
+audio.miniaudio\ma_noise_init_preallocated(input_pConfig input_pHeap input_pNoise)
 ```
 
 **Implementation in header:** [miniaudio.h:69080](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-69080) · [LMX adapter: audio.lm2:43035](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43035)
@@ -18521,7 +18521,7 @@ MA_API ma_result ma_noise_read_pcm_frames ( ma_noise * pNoise , void * pFramesOu
 **Call shape [`ma_noise_read_pcm_frames`](../audio.lm2#L46614):**
 
 ```lm2
-audio\miniaudio\ma_noise_read_pcm_frames(input_pNoise input_pFramesOut input_frameCount input_pFramesRead)
+audio.miniaudio\ma_noise_read_pcm_frames(input_pNoise input_pFramesOut input_frameCount input_pFramesRead)
 ```
 
 **Implementation in header:** [miniaudio.h:69490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-69490) · [LMX adapter: audio.lm2:46600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46600)
@@ -18552,7 +18552,7 @@ MA_API ma_result ma_noise_set_amplitude ( ma_noise * pNoise , double amplitude )
 **Call shape [`ma_noise_set_amplitude`](../audio.lm2#L46569):**
 
 ```lm2
-audio\miniaudio\ma_noise_set_amplitude(input_pNoise input_amplitude)
+audio.miniaudio\ma_noise_set_amplitude(input_pNoise input_amplitude)
 ```
 
 **Implementation in header:** [miniaudio.h:69178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-69178) · [LMX adapter: audio.lm2:46561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46561)
@@ -18583,7 +18583,7 @@ MA_API ma_result ma_noise_set_seed ( ma_noise * pNoise , ma_int32 seed )
 **Call shape [`ma_noise_set_seed`](../audio.lm2#L46582):**
 
 ```lm2
-audio\miniaudio\ma_noise_set_seed(input_pNoise input_seed)
+audio.miniaudio\ma_noise_set_seed(input_pNoise input_seed)
 ```
 
 **Implementation in header:** [miniaudio.h:69188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-69188) · [LMX adapter: audio.lm2:46574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46574)
@@ -18614,7 +18614,7 @@ MA_API ma_result ma_noise_set_type ( ma_noise * pNoise , ma_noise_type type )
 **Call shape [`ma_noise_set_type`](../audio.lm2#L46595):**
 
 ```lm2
-audio\miniaudio\ma_noise_set_type(input_pNoise input_type)
+audio.miniaudio\ma_noise_set_type(input_pNoise input_type)
 ```
 
 **Implementation in header:** [miniaudio.h:69199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-69199) · [LMX adapter: audio.lm2:46587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46587)
@@ -18643,7 +18643,7 @@ MA_API void ma_noise_uninit ( ma_noise * pNoise , const ma_allocation_callbacks 
 **Call shape [`ma_noise_uninit`](../audio.lm2#L46627):**
 
 ```lm2
-audio\miniaudio\ma_noise_uninit(input_pNoise input_pAllocationCallbacks)
+audio.miniaudio\ma_noise_uninit(input_pNoise input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [miniaudio.h:69165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-69165) · [LMX adapter: audio.lm2:46619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46619)
@@ -18677,7 +18677,7 @@ MA_API ma_notch2_config ma_notch2_config_init ( ma_format format , ma_uint32 cha
 **Call shape [`ma_notch2_config_init`](../audio.lm2#L40289):**
 
 ```lm2
-audio\miniaudio\ma_notch2_config_init(input_format input_channels input_sampleRate input_q input_frequency)
+audio.miniaudio\ma_notch2_config_init(input_format input_channels input_sampleRate input_q input_frequency)
 ```
 
 **Implementation in header:** [miniaudio.h:49870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-49870) · [LMX adapter: audio.lm2:40278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40278)
@@ -18708,7 +18708,7 @@ MA_API ma_result ma_notch2_get_heap_size ( const ma_notch2_config * pConfig , si
 **Call shape [`ma_notch2_get_heap_size`](../audio.lm2#L43140):**
 
 ```lm2
-audio\miniaudio\ma_notch2_get_heap_size(input_pConfig input_pHeapSizeInBytes)
+audio.miniaudio\ma_notch2_get_heap_size(input_pConfig input_pHeapSizeInBytes)
 ```
 
 <a id="worked-capi_ff861ef6b2869495"></a>
@@ -18718,11 +18718,11 @@ Set up a notch filter to remove a narrow 50 Hz hum. Allow 64 bytes of workspace.
 
 ```lm2
 RejectHum:
-    const: notch :@audio\miniaudio\ma_notch2_config
+    const: notch :@audio.miniaudio\ma_notch2_config
     return: int
     run:
         bytes :size_t 0
-        status :audio\miniaudio\ma_result audio\miniaudio\ma_notch2_get_heap_size(notch, @bytes)
+        status :audio.miniaudio\ma_result audio.miniaudio\ma_notch2_get_heap_size(notch, @bytes)
         if: status != 0
             return: 0
         return: bytes <= 64
@@ -18757,7 +18757,7 @@ MA_API ma_uint32 ma_notch2_get_latency ( const ma_notch2 * pFilter )
 **Call shape [`ma_notch2_get_latency`](../audio.lm2#L50187):**
 
 ```lm2
-audio\miniaudio\ma_notch2_get_latency(input_pFilter)
+audio.miniaudio\ma_notch2_get_latency(input_pFilter)
 ```
 
 **Implementation in header:** [miniaudio.h:50027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50027) · [LMX adapter: audio.lm2:50181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50181)
@@ -18789,7 +18789,7 @@ MA_API ma_result ma_notch2_init ( const ma_notch2_config * pConfig , const ma_al
 **Call shape [`ma_notch2_init`](../audio.lm2#L43112):**
 
 ```lm2
-audio\miniaudio\ma_notch2_init(input_pConfig input_pAllocationCallbacks input_pFilter)
+audio.miniaudio\ma_notch2_init(input_pConfig input_pAllocationCallbacks input_pFilter)
 ```
 
 **Implementation in header:** [miniaudio.h:49951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-49951) · [LMX adapter: audio.lm2:43100](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43100)
@@ -18821,7 +18821,7 @@ MA_API ma_result ma_notch2_init_preallocated ( const ma_notch2_config * pConfig 
 **Call shape [`ma_notch2_init_preallocated`](../audio.lm2#L43095):**
 
 ```lm2
-audio\miniaudio\ma_notch2_init_preallocated(input_pConfig input_pHeap input_pFilter)
+audio.miniaudio\ma_notch2_init_preallocated(input_pConfig input_pHeap input_pFilter)
 ```
 
 **Implementation in header:** [miniaudio.h:49927](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-49927) · [LMX adapter: audio.lm2:43083](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43083)
@@ -18854,7 +18854,7 @@ MA_API ma_result ma_notch2_process_pcm_frames ( ma_notch2 * pFilter , void * pFr
 **Call shape [`ma_notch2_process_pcm_frames`](../audio.lm2#L46646):**
 
 ```lm2
-audio\miniaudio\ma_notch2_process_pcm_frames(input_pFilter input_pFramesOut input_pFramesIn input_frameCount)
+audio.miniaudio\ma_notch2_process_pcm_frames(input_pFilter input_pFramesOut input_pFramesIn input_frameCount)
 ```
 
 **Implementation in header:** [miniaudio.h:50018](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50018) · [LMX adapter: audio.lm2:46632](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46632)
@@ -18885,7 +18885,7 @@ MA_API ma_result ma_notch2_reinit ( const ma_notch2_config * pConfig , ma_notch2
 **Call shape [`ma_notch2_reinit`](../audio.lm2#L43126):**
 
 ```lm2
-audio\miniaudio\ma_notch2_reinit(input_pConfig input_pFilter)
+audio.miniaudio\ma_notch2_reinit(input_pConfig input_pFilter)
 ```
 
 **Implementation in header:** [miniaudio.h:49990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-49990) · [LMX adapter: audio.lm2:43117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43117)
@@ -18914,7 +18914,7 @@ MA_API void ma_notch2_uninit ( ma_notch2 * pFilter , const ma_allocation_callbac
 **Call shape [`ma_notch2_uninit`](../audio.lm2#L46659):**
 
 ```lm2
-audio\miniaudio\ma_notch2_uninit(input_pFilter input_pAllocationCallbacks)
+audio.miniaudio\ma_notch2_uninit(input_pFilter input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [miniaudio.h:49981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-49981) · [LMX adapter: audio.lm2:46651](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46651)
@@ -18947,7 +18947,7 @@ MA_API ma_notch_node_config ma_notch_node_config_init ( ma_uint32 channels , ma_
 **Call shape [`ma_notch_node_config_init`](../audio.lm2#L40677):**
 
 ```lm2
-audio\miniaudio\ma_notch_node_config_init(input_channels input_sampleRate input_q input_frequency)
+audio.miniaudio\ma_notch_node_config_init(input_channels input_sampleRate input_q input_frequency)
 ```
 
 **Implementation in header:** [miniaudio.h:76301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76301) · [LMX adapter: audio.lm2:40668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40668)
@@ -18980,7 +18980,7 @@ MA_API ma_result ma_notch_node_init ( ma_node_graph * pNodeGraph , const ma_notc
 **Call shape [`ma_notch_node_init`](../audio.lm2#L46414):**
 
 ```lm2
-audio\miniaudio\ma_notch_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pNode)
+audio.miniaudio\ma_notch_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pNode)
 ```
 
 **Implementation in header:** [miniaudio.h:76330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76330) · [LMX adapter: audio.lm2:46399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46399)
@@ -19011,7 +19011,7 @@ MA_API ma_result ma_notch_node_reinit ( const ma_notch_config * pConfig , ma_not
 **Call shape [`ma_notch_node_reinit`](../audio.lm2#L43153):**
 
 ```lm2
-audio\miniaudio\ma_notch_node_reinit(input_pConfig input_pNode)
+audio.miniaudio\ma_notch_node_reinit(input_pConfig input_pNode)
 ```
 
 **Implementation in header:** [miniaudio.h:76367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76367) · [LMX adapter: audio.lm2:43145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43145)
@@ -19040,7 +19040,7 @@ MA_API void ma_notch_node_uninit ( ma_notch_node * pNode , const ma_allocation_c
 **Call shape [`ma_notch_node_uninit`](../audio.lm2#L46671):**
 
 ```lm2
-audio\miniaudio\ma_notch_node_uninit(input_pNode input_pAllocationCallbacks)
+audio.miniaudio\ma_notch_node_uninit(input_pNode input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [miniaudio.h:76378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76378) · [LMX adapter: audio.lm2:46664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46664)
@@ -19073,7 +19073,7 @@ MA_API const void * ma_offset_pcm_frames_const_ptr ( const void * p , ma_uint64 
 **Call shape [`ma_offset_pcm_frames_const_ptr`](../audio.lm2#L39920):**
 
 ```lm2
-audio\miniaudio\ma_offset_pcm_frames_const_ptr(input_p input_offsetInFrames input_format input_channels)
+audio.miniaudio\ma_offset_pcm_frames_const_ptr(input_p input_offsetInFrames input_format input_channels)
 ```
 
 **Implementation in header:** [miniaudio.h:44810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44810) · [LMX adapter: audio.lm2:39909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39909)
@@ -19105,7 +19105,7 @@ static MA_INLINE const float * ma_offset_pcm_frames_const_ptr_f32 ( const float 
 **Call shape [`ma_offset_pcm_frames_const_ptr_f32`](../audio.lm2#L39864):**
 
 ```lm2
-audio\miniaudio\ma_offset_pcm_frames_const_ptr_f32(input_p input_offsetInFrames input_channels)
+audio.miniaudio\ma_offset_pcm_frames_const_ptr_f32(input_p input_offsetInFrames input_channels)
 ```
 
 **Implementation in header:** [miniaudio.h:9793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9793) · [LMX adapter: audio.lm2:39855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39855)
@@ -19140,7 +19140,7 @@ MA_API void * ma_offset_pcm_frames_ptr ( void * p , ma_uint64 offsetInFrames , m
 **Call shape [`ma_offset_pcm_frames_ptr`](../audio.lm2#L41241):**
 
 ```lm2
-audio\miniaudio\ma_offset_pcm_frames_ptr(input_p input_offsetInFrames input_format input_channels)
+audio.miniaudio\ma_offset_pcm_frames_ptr(input_p input_offsetInFrames input_format input_channels)
 ```
 
 **Implementation in header:** [miniaudio.h:44805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44805) · [LMX adapter: audio.lm2:41229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41229)
@@ -19172,7 +19172,7 @@ static MA_INLINE float * ma_offset_pcm_frames_ptr_f32 ( float * p , ma_uint64 of
 **Call shape [`ma_offset_pcm_frames_ptr_f32`](../audio.lm2#L43825):**
 
 ```lm2
-audio\miniaudio\ma_offset_pcm_frames_ptr_f32(input_p input_offsetInFrames input_channels)
+audio.miniaudio\ma_offset_pcm_frames_ptr_f32(input_p input_offsetInFrames input_channels)
 ```
 
 **Implementation in header:** [miniaudio.h:9792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9792) · [LMX adapter: audio.lm2:43816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43816)
@@ -19202,7 +19202,7 @@ MA_API ma_paged_audio_buffer_config ma_paged_audio_buffer_config_init ( ma_paged
 **Call shape [`ma_paged_audio_buffer_config_init`](../audio.lm2#L51459):**
 
 ```lm2
-audio\miniaudio\ma_paged_audio_buffer_config_init(input_pData)
+audio.miniaudio\ma_paged_audio_buffer_config_init(input_pData)
 ```
 
 **Implementation in header:** [miniaudio.h:60878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60878) · [LMX adapter: audio.lm2:51453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51453)
@@ -19235,7 +19235,7 @@ MA_API ma_result ma_paged_audio_buffer_data_allocate_and_append_page ( ma_paged_
 **Call shape [`ma_paged_audio_buffer_data_allocate_and_append_page`](../audio.lm2#L46690):**
 
 ```lm2
-audio\miniaudio\ma_paged_audio_buffer_data_allocate_and_append_page(input_pData input_pageSizeInFrames input_pInitialData input_pAllocationCallbacks)
+audio.miniaudio\ma_paged_audio_buffer_data_allocate_and_append_page(input_pData input_pageSizeInFrames input_pInitialData input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [miniaudio.h:60864](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60864) · [LMX adapter: audio.lm2:46676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46676)
@@ -19269,7 +19269,7 @@ MA_API ma_result ma_paged_audio_buffer_data_allocate_page ( ma_paged_audio_buffe
 **Call shape [`ma_paged_audio_buffer_data_allocate_page`](../audio.lm2#L46712):**
 
 ```lm2
-audio\miniaudio\ma_paged_audio_buffer_data_allocate_page(input_pData input_pageSizeInFrames input_pInitialData input_pAllocationCallbacks input_ppPage)
+audio.miniaudio\ma_paged_audio_buffer_data_allocate_page(input_pData input_pageSizeInFrames input_pInitialData input_pAllocationCallbacks input_ppPage)
 ```
 
 **Implementation in header:** [miniaudio.h:60792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60792) · [LMX adapter: audio.lm2:46695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46695)
@@ -19300,7 +19300,7 @@ MA_API ma_result ma_paged_audio_buffer_data_append_page ( ma_paged_audio_buffer_
 **Call shape [`ma_paged_audio_buffer_data_append_page`](../audio.lm2#L46739):**
 
 ```lm2
-audio\miniaudio\ma_paged_audio_buffer_data_append_page(input_pData input_pPage)
+audio.miniaudio\ma_paged_audio_buffer_data_append_page(input_pData input_pPage)
 ```
 
 **Implementation in header:** [miniaudio.h:60841](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60841) · [LMX adapter: audio.lm2:46730](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46730)
@@ -19332,7 +19332,7 @@ MA_API ma_result ma_paged_audio_buffer_data_free_page ( ma_paged_audio_buffer_da
 **Call shape [`ma_paged_audio_buffer_data_free_page`](../audio.lm2#L46756):**
 
 ```lm2
-audio\miniaudio\ma_paged_audio_buffer_data_free_page(input_pData input_pPage input_pAllocationCallbacks)
+audio.miniaudio\ma_paged_audio_buffer_data_free_page(input_pData input_pPage input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [miniaudio.h:60829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60829) · [LMX adapter: audio.lm2:46744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46744)
@@ -19362,7 +19362,7 @@ MA_API ma_paged_audio_buffer_page * ma_paged_audio_buffer_data_get_head ( ma_pag
 **Call shape [`ma_paged_audio_buffer_data_get_head`](../audio.lm2#L51469):**
 
 ```lm2
-audio\miniaudio\ma_paged_audio_buffer_data_get_head(input_pData)
+audio.miniaudio\ma_paged_audio_buffer_data_get_head(input_pData)
 ```
 
 **Implementation in header:** [miniaudio.h:60752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60752) · [LMX adapter: audio.lm2:51463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51463)
@@ -19393,7 +19393,7 @@ MA_API ma_result ma_paged_audio_buffer_data_get_length_in_pcm_frames ( ma_paged_
 **Call shape [`ma_paged_audio_buffer_data_get_length_in_pcm_frames`](../audio.lm2#L46769):**
 
 ```lm2
-audio\miniaudio\ma_paged_audio_buffer_data_get_length_in_pcm_frames(input_pData input_pLength)
+audio.miniaudio\ma_paged_audio_buffer_data_get_length_in_pcm_frames(input_pData input_pLength)
 ```
 
 **Implementation in header:** [miniaudio.h:60770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60770) · [LMX adapter: audio.lm2:46761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46761)
@@ -19423,7 +19423,7 @@ MA_API ma_paged_audio_buffer_page * ma_paged_audio_buffer_data_get_tail ( ma_pag
 **Call shape [`ma_paged_audio_buffer_data_get_tail`](../audio.lm2#L51475):**
 
 ```lm2
-audio\miniaudio\ma_paged_audio_buffer_data_get_tail(input_pData)
+audio.miniaudio\ma_paged_audio_buffer_data_get_tail(input_pData)
 ```
 
 **Implementation in header:** [miniaudio.h:60761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60761) · [LMX adapter: audio.lm2:51463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51463)
@@ -19455,7 +19455,7 @@ MA_API ma_result ma_paged_audio_buffer_data_init ( ma_format format , ma_uint32 
 **Call shape [`ma_paged_audio_buffer_data_init`](../audio.lm2#L40611):**
 
 ```lm2
-audio\miniaudio\ma_paged_audio_buffer_data_init(input_format input_channels input_pData)
+audio.miniaudio\ma_paged_audio_buffer_data_init(input_format input_channels input_pData)
 ```
 
 **Implementation in header:** [miniaudio.h:60719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60719) · [LMX adapter: audio.lm2:40601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40601)
@@ -19484,7 +19484,7 @@ MA_API void ma_paged_audio_buffer_data_uninit ( ma_paged_audio_buffer_data * pDa
 **Call shape [`ma_paged_audio_buffer_data_uninit`](../audio.lm2#L46725):**
 
 ```lm2
-audio\miniaudio\ma_paged_audio_buffer_data_uninit(input_pData input_pAllocationCallbacks)
+audio.miniaudio\ma_paged_audio_buffer_data_uninit(input_pData input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [miniaudio.h:60734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60734) · [LMX adapter: audio.lm2:46717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46717)
@@ -19515,7 +19515,7 @@ MA_API ma_result ma_paged_audio_buffer_get_cursor_in_pcm_frames ( ma_paged_audio
 **Call shape [`ma_paged_audio_buffer_get_cursor_in_pcm_frames`](../audio.lm2#L46815):**
 
 ```lm2
-audio\miniaudio\ma_paged_audio_buffer_get_cursor_in_pcm_frames(input_pPagedAudioBuffer input_pCursor)
+audio.miniaudio\ma_paged_audio_buffer_get_cursor_in_pcm_frames(input_pPagedAudioBuffer input_pCursor)
 ```
 
 **Implementation in header:** [miniaudio.h:61079](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-61079) · [LMX adapter: audio.lm2:46807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46807)
@@ -19546,7 +19546,7 @@ MA_API ma_result ma_paged_audio_buffer_get_length_in_pcm_frames ( ma_paged_audio
 **Call shape [`ma_paged_audio_buffer_get_length_in_pcm_frames`](../audio.lm2#L46827):**
 
 ```lm2
-audio\miniaudio\ma_paged_audio_buffer_get_length_in_pcm_frames(input_pPagedAudioBuffer input_pLength)
+audio.miniaudio\ma_paged_audio_buffer_get_length_in_pcm_frames(input_pPagedAudioBuffer input_pLength)
 ```
 
 **Implementation in header:** [miniaudio.h:61096](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-61096) · [LMX adapter: audio.lm2:46819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46819)
@@ -19577,7 +19577,7 @@ MA_API ma_result ma_paged_audio_buffer_init ( const ma_paged_audio_buffer_config
 **Call shape [`ma_paged_audio_buffer_init`](../audio.lm2#L43167):**
 
 ```lm2
-audio\miniaudio\ma_paged_audio_buffer_init(input_pConfig input_pPagedAudioBuffer)
+audio.miniaudio\ma_paged_audio_buffer_init(input_pConfig input_pPagedAudioBuffer)
 ```
 
 **Implementation in header:** [miniaudio.h:60932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60932) · [LMX adapter: audio.lm2:43158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43158)
@@ -19612,7 +19612,7 @@ MA_API ma_result ma_paged_audio_buffer_read_pcm_frames ( ma_paged_audio_buffer *
 **Call shape [`ma_paged_audio_buffer_read_pcm_frames`](../audio.lm2#L46802):**
 
 ```lm2
-audio\miniaudio\ma_paged_audio_buffer_read_pcm_frames(input_pPagedAudioBuffer input_pFramesOut input_frameCount input_pFramesRead)
+audio.miniaudio\ma_paged_audio_buffer_read_pcm_frames(input_pPagedAudioBuffer input_pFramesOut input_frameCount input_pFramesRead)
 ```
 
 **Implementation in header:** [miniaudio.h:60977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60977) · [LMX adapter: audio.lm2:46787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46787)
@@ -19643,7 +19643,7 @@ MA_API ma_result ma_paged_audio_buffer_seek_to_pcm_frame ( ma_paged_audio_buffer
 **Call shape [`ma_paged_audio_buffer_seek_to_pcm_frame`](../audio.lm2#L46782):**
 
 ```lm2
-audio\miniaudio\ma_paged_audio_buffer_seek_to_pcm_frame(input_pPagedAudioBuffer input_frameIndex)
+audio.miniaudio\ma_paged_audio_buffer_seek_to_pcm_frame(input_pPagedAudioBuffer input_frameIndex)
 ```
 
 **Implementation in header:** [miniaudio.h:61031](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-61031) · [LMX adapter: audio.lm2:46774](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46774)
@@ -19671,7 +19671,7 @@ MA_API void ma_paged_audio_buffer_uninit ( ma_paged_audio_buffer * pPagedAudioBu
 **Call shape [`ma_paged_audio_buffer_uninit`](../audio.lm2#L51448):**
 
 ```lm2
-audio\miniaudio\ma_paged_audio_buffer_uninit(input_pPagedAudioBuffer)
+audio.miniaudio\ma_paged_audio_buffer_uninit(input_pPagedAudioBuffer)
 ```
 
 **Implementation in header:** [miniaudio.h:60968](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60968) · [LMX adapter: audio.lm2:51443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51443)
@@ -19702,7 +19702,7 @@ MA_API ma_panner_config ma_panner_config_init ( ma_format format , ma_uint32 cha
 **Call shape [`ma_panner_config_init`](../audio.lm2#L40089):**
 
 ```lm2
-audio\miniaudio\ma_panner_config_init(input_format input_channels)
+audio.miniaudio\ma_panner_config_init(input_format input_channels)
 ```
 
 **Implementation in header:** [miniaudio.h:51277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-51277) · [LMX adapter: audio.lm2:40082](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40082)
@@ -19732,7 +19732,7 @@ MA_API ma_pan_mode ma_panner_get_mode ( const ma_panner * pPanner )
 **Call shape [`ma_panner_get_mode`](../audio.lm2#L50208):**
 
 ```lm2
-audio\miniaudio\ma_panner_get_mode(input_pPanner)
+audio.miniaudio\ma_panner_get_mode(input_pPanner)
 ```
 
 **Implementation in header:** [miniaudio.h:51455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-51455) · [LMX adapter: audio.lm2:50202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50202)
@@ -19762,7 +19762,7 @@ MA_API float ma_panner_get_pan ( const ma_panner * pPanner )
 **Call shape [`ma_panner_get_pan`](../audio.lm2#L50198):**
 
 ```lm2
-audio\miniaudio\ma_panner_get_pan(input_pPanner)
+audio.miniaudio\ma_panner_get_pan(input_pPanner)
 ```
 
 **Implementation in header:** [miniaudio.h:51473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-51473) · [LMX adapter: audio.lm2:50192](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50192)
@@ -19793,7 +19793,7 @@ MA_API ma_result ma_panner_init ( const ma_panner_config * pConfig , ma_panner *
 **Call shape [`ma_panner_init`](../audio.lm2#L43181):**
 
 ```lm2
-audio\miniaudio\ma_panner_init(input_pConfig input_pPanner)
+audio.miniaudio\ma_panner_init(input_pConfig input_pPanner)
 ```
 
 **Implementation in header:** [miniaudio.h:51291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-51291) · [LMX adapter: audio.lm2:43172](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43172)
@@ -19826,7 +19826,7 @@ MA_API ma_result ma_panner_process_pcm_frames ( ma_panner * pPanner , void * pFr
 **Call shape [`ma_panner_process_pcm_frames`](../audio.lm2#L46870):**
 
 ```lm2
-audio\miniaudio\ma_panner_process_pcm_frames(input_pPanner input_pFramesOut input_pFramesIn input_frameCount)
+audio.miniaudio\ma_panner_process_pcm_frames(input_pPanner input_pFramesOut input_pFramesIn input_frameCount)
 ```
 
 **Implementation in header:** [miniaudio.h:51420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-51420) · [LMX adapter: audio.lm2:46856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46856)
@@ -19855,7 +19855,7 @@ MA_API void ma_panner_set_mode ( ma_panner * pPanner , ma_pan_mode mode )
 **Call shape [`ma_panner_set_mode`](../audio.lm2#L46851):**
 
 ```lm2
-audio\miniaudio\ma_panner_set_mode(input_pPanner input_mode)
+audio.miniaudio\ma_panner_set_mode(input_pPanner input_mode)
 ```
 
 **Implementation in header:** [miniaudio.h:51446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-51446) · [LMX adapter: audio.lm2:46844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46844)
@@ -19884,7 +19884,7 @@ MA_API void ma_panner_set_pan ( ma_panner * pPanner , float pan )
 **Call shape [`ma_panner_set_pan`](../audio.lm2#L46839):**
 
 ```lm2
-audio\miniaudio\ma_panner_set_pan(input_pPanner input_pan)
+audio.miniaudio\ma_panner_set_pan(input_pPanner input_pan)
 ```
 
 **Implementation in header:** [miniaudio.h:51464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-51464) · [LMX adapter: audio.lm2:46832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46832)
@@ -19917,7 +19917,7 @@ MA_API void ma_pcm_convert ( void * pOut , ma_format formatOut , const void * pI
 **Call shape [`ma_pcm_convert`](../audio.lm2#L41151):**
 
 ```lm2
-audio\miniaudio\ma_pcm_convert(input_pOut input_formatOut input_pIn input_formatIn input_sampleCount input_ditherMode)
+audio.miniaudio\ma_pcm_convert(input_pOut input_formatOut input_pIn input_formatIn input_sampleCount input_ditherMode)
 ```
 
 **Implementation in header:** [miniaudio.h:47163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-47163) · [LMX adapter: audio.lm2:41136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41136)
@@ -19948,7 +19948,7 @@ MA_API void ma_pcm_f32_to_s16 ( void * pOut , const void * pIn , ma_uint64 count
 **Call shape [`ma_pcm_f32_to_s16`](../audio.lm2#L40858):**
 
 ```lm2
-audio\miniaudio\ma_pcm_f32_to_s16(input_pOut input_pIn input_count input_ditherMode)
+audio.miniaudio\ma_pcm_f32_to_s16(input_pOut input_pIn input_count input_ditherMode)
 ```
 
 **Implementation in header:** [miniaudio.h:46942](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-46942) · [LMX adapter: audio.lm2:40847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40847)
@@ -19979,7 +19979,7 @@ MA_API void ma_pcm_f32_to_s24 ( void * pOut , const void * pIn , ma_uint64 count
 **Call shape [`ma_pcm_f32_to_s24`](../audio.lm2#L40867):**
 
 ```lm2
-audio\miniaudio\ma_pcm_f32_to_s24(input_pOut input_pIn input_count input_ditherMode)
+audio.miniaudio\ma_pcm_f32_to_s24(input_pOut input_pIn input_count input_ditherMode)
 ```
 
 **Implementation in header:** [miniaudio.h:47011](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-47011) · [LMX adapter: audio.lm2:40847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40847)
@@ -20010,7 +20010,7 @@ MA_API void ma_pcm_f32_to_s32 ( void * pOut , const void * pIn , ma_uint64 count
 **Call shape [`ma_pcm_f32_to_s32`](../audio.lm2#L40876):**
 
 ```lm2
-audio\miniaudio\ma_pcm_f32_to_s32(input_pOut input_pIn input_count input_ditherMode)
+audio.miniaudio\ma_pcm_f32_to_s32(input_pOut input_pIn input_count input_ditherMode)
 ```
 
 **Implementation in header:** [miniaudio.h:47076](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-47076) · [LMX adapter: audio.lm2:40847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40847)
@@ -20041,7 +20041,7 @@ MA_API void ma_pcm_f32_to_u8 ( void * pOut , const void * pIn , ma_uint64 count 
 **Call shape [`ma_pcm_f32_to_u8`](../audio.lm2#L40885):**
 
 ```lm2
-audio\miniaudio\ma_pcm_f32_to_u8(input_pOut input_pIn input_count input_ditherMode)
+audio.miniaudio\ma_pcm_f32_to_u8(input_pOut input_pIn input_count input_ditherMode)
 ```
 
 **Implementation in header:** [miniaudio.h:46620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-46620) · [LMX adapter: audio.lm2:40847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40847)
@@ -20073,7 +20073,7 @@ MA_API ma_result ma_pcm_rb_acquire_read ( ma_pcm_rb * pRB , ma_uint32 * pSizeInF
 **Call shape [`ma_pcm_rb_acquire_read`](../audio.lm2#L46963):**
 
 ```lm2
-audio\miniaudio\ma_pcm_rb_acquire_read(input_pRB input_pSizeInFrames input_ppBufferOut)
+audio.miniaudio\ma_pcm_rb_acquire_read(input_pRB input_pSizeInFrames input_ppBufferOut)
 ```
 
 **Implementation in header:** [miniaudio.h:58914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58914) · [LMX adapter: audio.lm2:46952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46952)
@@ -20105,7 +20105,7 @@ MA_API ma_result ma_pcm_rb_acquire_write ( ma_pcm_rb * pRB , ma_uint32 * pSizeIn
 **Call shape [`ma_pcm_rb_acquire_write`](../audio.lm2#L46972):**
 
 ```lm2
-audio\miniaudio\ma_pcm_rb_acquire_write(input_pRB input_pSizeInFrames input_ppBufferOut)
+audio.miniaudio\ma_pcm_rb_acquire_write(input_pRB input_pSizeInFrames input_ppBufferOut)
 ```
 
 **Implementation in header:** [miniaudio.h:58943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58943) · [LMX adapter: audio.lm2:46952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46952)
@@ -20135,7 +20135,7 @@ MA_API ma_uint32 ma_pcm_rb_available_read ( ma_pcm_rb * pRB )
 **Call shape [`ma_pcm_rb_available_read`](../audio.lm2#L51497):**
 
 ```lm2
-audio\miniaudio\ma_pcm_rb_available_read(input_pRB)
+audio.miniaudio\ma_pcm_rb_available_read(input_pRB)
 ```
 
 **Implementation in header:** [miniaudio.h:58999](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58999) · [LMX adapter: audio.lm2:51491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51491)
@@ -20165,7 +20165,7 @@ MA_API ma_uint32 ma_pcm_rb_available_write ( ma_pcm_rb * pRB )
 **Call shape [`ma_pcm_rb_available_write`](../audio.lm2#L51503):**
 
 ```lm2
-audio\miniaudio\ma_pcm_rb_available_write(input_pRB)
+audio.miniaudio\ma_pcm_rb_available_write(input_pRB)
 ```
 
 **Implementation in header:** [miniaudio.h:59008](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59008) · [LMX adapter: audio.lm2:51491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51491)
@@ -20196,7 +20196,7 @@ MA_API ma_result ma_pcm_rb_commit_read ( ma_pcm_rb * pRB , ma_uint32 sizeInFrame
 **Call shape [`ma_pcm_rb_commit_read`](../audio.lm2#L46913):**
 
 ```lm2
-audio\miniaudio\ma_pcm_rb_commit_read(input_pRB input_sizeInFrames)
+audio.miniaudio\ma_pcm_rb_commit_read(input_pRB input_sizeInFrames)
 ```
 
 **Implementation in header:** [miniaudio.h:58934](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58934) · [LMX adapter: audio.lm2:46905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46905)
@@ -20227,7 +20227,7 @@ MA_API ma_result ma_pcm_rb_commit_write ( ma_pcm_rb * pRB , ma_uint32 sizeInFram
 **Call shape [`ma_pcm_rb_commit_write`](../audio.lm2#L46920):**
 
 ```lm2
-audio\miniaudio\ma_pcm_rb_commit_write(input_pRB input_sizeInFrames)
+audio.miniaudio\ma_pcm_rb_commit_write(input_pRB input_sizeInFrames)
 ```
 
 **Implementation in header:** [miniaudio.h:58963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58963) · [LMX adapter: audio.lm2:46905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46905)
@@ -20257,7 +20257,7 @@ MA_API ma_uint32 ma_pcm_rb_get_channels ( const ma_pcm_rb * pRB )
 **Call shape [`ma_pcm_rb_get_channels`](../audio.lm2#L50229):**
 
 ```lm2
-audio\miniaudio\ma_pcm_rb_get_channels(input_pRB)
+audio.miniaudio\ma_pcm_rb_get_channels(input_pRB)
 ```
 
 **Implementation in header:** [miniaudio.h:59062](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59062) · [LMX adapter: audio.lm2:50223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50223)
@@ -20287,7 +20287,7 @@ MA_API ma_format ma_pcm_rb_get_format ( const ma_pcm_rb * pRB )
 **Call shape [`ma_pcm_rb_get_format`](../audio.lm2#L50219):**
 
 ```lm2
-audio\miniaudio\ma_pcm_rb_get_format(input_pRB)
+audio.miniaudio\ma_pcm_rb_get_format(input_pRB)
 ```
 
 **Implementation in header:** [miniaudio.h:59053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59053) · [LMX adapter: audio.lm2:50213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50213)
@@ -20317,7 +20317,7 @@ MA_API ma_uint32 ma_pcm_rb_get_sample_rate ( const ma_pcm_rb * pRB )
 **Call shape [`ma_pcm_rb_get_sample_rate`](../audio.lm2#L50235):**
 
 ```lm2
-audio\miniaudio\ma_pcm_rb_get_sample_rate(input_pRB)
+audio.miniaudio\ma_pcm_rb_get_sample_rate(input_pRB)
 ```
 
 <a id="worked-capi_a45ba938780a4e12"></a>
@@ -20327,10 +20327,10 @@ Before reading a ring buffer, compare its sample rate with the device rate of 48
 
 ```lm2
 SameRate:
-    const: ring :@audio\miniaudio\ma_pcm_rb
+    const: ring :@audio.miniaudio\ma_pcm_rb
     return: int
     run:
-        rate :audio\miniaudio\ma_uint32 audio\miniaudio\ma_pcm_rb_get_sample_rate(ring)
+        rate :audio.miniaudio\ma_uint32 audio.miniaudio\ma_pcm_rb_get_sample_rate(ring)
         return: rate = 48000
 ```
 
@@ -20364,7 +20364,7 @@ MA_API ma_uint32 ma_pcm_rb_get_subbuffer_offset ( ma_pcm_rb * pRB , ma_uint32 su
 **Call shape [`ma_pcm_rb_get_subbuffer_offset`](../audio.lm2#L46932):**
 
 ```lm2
-audio\miniaudio\ma_pcm_rb_get_subbuffer_offset(input_pRB input_subbufferIndex)
+audio.miniaudio\ma_pcm_rb_get_subbuffer_offset(input_pRB input_subbufferIndex)
 ```
 
 **Implementation in header:** [miniaudio.h:59035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59035) · [LMX adapter: audio.lm2:46924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46924)
@@ -20396,7 +20396,7 @@ MA_API void * ma_pcm_rb_get_subbuffer_ptr ( ma_pcm_rb * pRB , ma_uint32 subbuffe
 **Call shape [`ma_pcm_rb_get_subbuffer_ptr`](../audio.lm2#L46947):**
 
 ```lm2
-audio\miniaudio\ma_pcm_rb_get_subbuffer_ptr(input_pRB input_subbufferIndex input_pBuffer)
+audio.miniaudio\ma_pcm_rb_get_subbuffer_ptr(input_pRB input_subbufferIndex input_pBuffer)
 ```
 
 **Implementation in header:** [miniaudio.h:59044](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59044) · [LMX adapter: audio.lm2:46937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46937)
@@ -20426,7 +20426,7 @@ MA_API ma_uint32 ma_pcm_rb_get_subbuffer_size ( ma_pcm_rb * pRB )
 **Call shape [`ma_pcm_rb_get_subbuffer_size`](../audio.lm2#L51509):**
 
 ```lm2
-audio\miniaudio\ma_pcm_rb_get_subbuffer_size(input_pRB)
+audio.miniaudio\ma_pcm_rb_get_subbuffer_size(input_pRB)
 ```
 
 **Implementation in header:** [miniaudio.h:59017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59017) · [LMX adapter: audio.lm2:51491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51491)
@@ -20456,7 +20456,7 @@ MA_API ma_uint32 ma_pcm_rb_get_subbuffer_stride ( ma_pcm_rb * pRB )
 **Call shape [`ma_pcm_rb_get_subbuffer_stride`](../audio.lm2#L51515):**
 
 ```lm2
-audio\miniaudio\ma_pcm_rb_get_subbuffer_stride(input_pRB)
+audio.miniaudio\ma_pcm_rb_get_subbuffer_stride(input_pRB)
 ```
 
 **Implementation in header:** [miniaudio.h:59026](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59026) · [LMX adapter: audio.lm2:51491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51491)
@@ -20491,7 +20491,7 @@ MA_API ma_result ma_pcm_rb_init ( ma_format format , ma_uint32 channels , ma_uin
 **Call shape [`ma_pcm_rb_init`](../audio.lm2#L40518):**
 
 ```lm2
-audio\miniaudio\ma_pcm_rb_init(input_format input_channels input_bufferSizeInFrames input_pOptionalPreallocatedBuffer input_pAllocationCallbacks input_pRB)
+audio.miniaudio\ma_pcm_rb_init(input_format input_channels input_bufferSizeInFrames input_pOptionalPreallocatedBuffer input_pAllocationCallbacks input_pRB)
 ```
 
 **Implementation in header:** [miniaudio.h:58890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58890) · [LMX adapter: audio.lm2:40501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40501)
@@ -20528,7 +20528,7 @@ MA_API ma_result ma_pcm_rb_init_ex ( ma_format format , ma_uint32 channels , ma_
 **Call shape [`ma_pcm_rb_init_ex`](../audio.lm2#L40457):**
 
 ```lm2
-audio\miniaudio\ma_pcm_rb_init_ex(input_format input_channels input_subbufferSizeInFrames input_subbufferCount input_subbufferStrideInFrames input_pOptionalPreallocatedBuffer input_pAllocationCallbacks input_pRB)
+audio.miniaudio\ma_pcm_rb_init_ex(input_format input_channels input_subbufferSizeInFrames input_subbufferCount input_subbufferStrideInFrames input_pOptionalPreallocatedBuffer input_pAllocationCallbacks input_pRB)
 ```
 
 **Implementation in header:** [miniaudio.h:58850](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58850) · [LMX adapter: audio.lm2:40438](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40438)
@@ -20560,7 +20560,7 @@ MA_API ma_int32 ma_pcm_rb_pointer_distance ( ma_pcm_rb * pRB )
 **Call shape [`ma_pcm_rb_pointer_distance`](../audio.lm2#L51487):**
 
 ```lm2
-audio\miniaudio\ma_pcm_rb_pointer_distance(input_pRB)
+audio.miniaudio\ma_pcm_rb_pointer_distance(input_pRB)
 ```
 
 **Implementation in header:** [miniaudio.h:58990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58990) · [LMX adapter: audio.lm2:51480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51480)
@@ -20588,7 +20588,7 @@ MA_API void ma_pcm_rb_reset ( ma_pcm_rb * pRB )
 **Call shape [`ma_pcm_rb_reset`](../audio.lm2#L51524):**
 
 ```lm2
-audio\miniaudio\ma_pcm_rb_reset(input_pRB)
+audio.miniaudio\ma_pcm_rb_reset(input_pRB)
 ```
 
 **Implementation in header:** [miniaudio.h:58905](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58905) · [LMX adapter: audio.lm2:51519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51519)
@@ -20619,7 +20619,7 @@ MA_API ma_result ma_pcm_rb_seek_read ( ma_pcm_rb * pRB , ma_uint32 offsetInFrame
 **Call shape [`ma_pcm_rb_seek_read`](../audio.lm2#L46883):**
 
 ```lm2
-audio\miniaudio\ma_pcm_rb_seek_read(input_pRB input_offsetInFrames)
+audio.miniaudio\ma_pcm_rb_seek_read(input_pRB input_offsetInFrames)
 ```
 
 **Implementation in header:** [miniaudio.h:58972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58972) · [LMX adapter: audio.lm2:46875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46875)
@@ -20650,7 +20650,7 @@ MA_API ma_result ma_pcm_rb_seek_write ( ma_pcm_rb * pRB , ma_uint32 offsetInFram
 **Call shape [`ma_pcm_rb_seek_write`](../audio.lm2#L46890):**
 
 ```lm2
-audio\miniaudio\ma_pcm_rb_seek_write(input_pRB input_offsetInFrames)
+audio.miniaudio\ma_pcm_rb_seek_write(input_pRB input_offsetInFrames)
 ```
 
 **Implementation in header:** [miniaudio.h:58981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58981) · [LMX adapter: audio.lm2:46875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46875)
@@ -20679,7 +20679,7 @@ MA_API void ma_pcm_rb_set_sample_rate ( ma_pcm_rb * pRB , ma_uint32 sampleRate )
 **Call shape [`ma_pcm_rb_set_sample_rate`](../audio.lm2#L46901):**
 
 ```lm2
-audio\miniaudio\ma_pcm_rb_set_sample_rate(input_pRB input_sampleRate)
+audio.miniaudio\ma_pcm_rb_set_sample_rate(input_pRB input_sampleRate)
 ```
 
 **Implementation in header:** [miniaudio.h:59080](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59080) · [LMX adapter: audio.lm2:46894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46894)
@@ -20707,7 +20707,7 @@ MA_API void ma_pcm_rb_uninit ( ma_pcm_rb * pRB )
 **Call shape [`ma_pcm_rb_uninit`](../audio.lm2#L51530):**
 
 ```lm2
-audio\miniaudio\ma_pcm_rb_uninit(input_pRB)
+audio.miniaudio\ma_pcm_rb_uninit(input_pRB)
 ```
 
 **Implementation in header:** [miniaudio.h:58895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58895) · [LMX adapter: audio.lm2:51519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51519)
@@ -20738,7 +20738,7 @@ MA_API void ma_pcm_s16_to_f32 ( void * pOut , const void * pIn , ma_uint64 count
 **Call shape [`ma_pcm_s16_to_f32`](../audio.lm2#L40894):**
 
 ```lm2
-audio\miniaudio\ma_pcm_s16_to_f32(input_pOut input_pIn input_count input_ditherMode)
+audio.miniaudio\ma_pcm_s16_to_f32(input_pOut input_pIn input_count input_ditherMode)
 ```
 
 **Implementation in header:** [miniaudio.h:45844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45844) · [LMX adapter: audio.lm2:40847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40847)
@@ -20769,7 +20769,7 @@ MA_API void ma_pcm_s16_to_s24 ( void * pOut , const void * pIn , ma_uint64 count
 **Call shape [`ma_pcm_s16_to_s24`](../audio.lm2#L40903):**
 
 ```lm2
-audio\miniaudio\ma_pcm_s16_to_s24(input_pOut input_pIn input_count input_ditherMode)
+audio.miniaudio\ma_pcm_s16_to_s24(input_pOut input_pIn input_count input_ditherMode)
 ```
 
 **Implementation in header:** [miniaudio.h:45728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45728) · [LMX adapter: audio.lm2:40847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40847)
@@ -20800,7 +20800,7 @@ MA_API void ma_pcm_s16_to_s32 ( void * pOut , const void * pIn , ma_uint64 count
 **Call shape [`ma_pcm_s16_to_s32`](../audio.lm2#L40912):**
 
 ```lm2
-audio\miniaudio\ma_pcm_s16_to_s32(input_pOut input_pIn input_count input_ditherMode)
+audio.miniaudio\ma_pcm_s16_to_s32(input_pOut input_pIn input_count input_ditherMode)
 ```
 
 **Implementation in header:** [miniaudio.h:45780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45780) · [LMX adapter: audio.lm2:40847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40847)
@@ -20831,7 +20831,7 @@ MA_API void ma_pcm_s16_to_u8 ( void * pOut , const void * pIn , ma_uint64 count 
 **Call shape [`ma_pcm_s16_to_u8`](../audio.lm2#L40921):**
 
 ```lm2
-audio\miniaudio\ma_pcm_s16_to_u8(input_pOut input_pIn input_count input_ditherMode)
+audio.miniaudio\ma_pcm_s16_to_u8(input_pOut input_pIn input_count input_ditherMode)
 ```
 
 **Implementation in header:** [miniaudio.h:45667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45667) · [LMX adapter: audio.lm2:40847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40847)
@@ -20862,7 +20862,7 @@ MA_API void ma_pcm_s24_to_f32 ( void * pOut , const void * pIn , ma_uint64 count
 **Call shape [`ma_pcm_s24_to_f32`](../audio.lm2#L40930):**
 
 ```lm2
-audio\miniaudio\ma_pcm_s24_to_f32(input_pOut input_pIn input_count input_ditherMode)
+audio.miniaudio\ma_pcm_s24_to_f32(input_pOut input_pIn input_count input_ditherMode)
 ```
 
 **Implementation in header:** [miniaudio.h:46166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-46166) · [LMX adapter: audio.lm2:40847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40847)
@@ -20893,7 +20893,7 @@ MA_API void ma_pcm_s24_to_s16 ( void * pOut , const void * pIn , ma_uint64 count
 **Call shape [`ma_pcm_s24_to_s16`](../audio.lm2#L40939):**
 
 ```lm2
-audio\miniaudio\ma_pcm_s24_to_s16(input_pOut input_pIn input_count input_ditherMode)
+audio.miniaudio\ma_pcm_s24_to_s16(input_pOut input_pIn input_count input_ditherMode)
 ```
 
 **Implementation in header:** [miniaudio.h:46042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-46042) · [LMX adapter: audio.lm2:40847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40847)
@@ -20924,7 +20924,7 @@ MA_API void ma_pcm_s24_to_s32 ( void * pOut , const void * pIn , ma_uint64 count
 **Call shape [`ma_pcm_s24_to_s32`](../audio.lm2#L40948):**
 
 ```lm2
-audio\miniaudio\ma_pcm_s24_to_s32(input_pOut input_pIn input_count input_ditherMode)
+audio.miniaudio\ma_pcm_s24_to_s32(input_pOut input_pIn input_count input_ditherMode)
 ```
 
 **Implementation in header:** [miniaudio.h:46102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-46102) · [LMX adapter: audio.lm2:40847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40847)
@@ -20955,7 +20955,7 @@ MA_API void ma_pcm_s24_to_u8 ( void * pOut , const void * pIn , ma_uint64 count 
 **Call shape [`ma_pcm_s24_to_u8`](../audio.lm2#L40957):**
 
 ```lm2
-audio\miniaudio\ma_pcm_s24_to_u8(input_pOut input_pIn input_count input_ditherMode)
+audio.miniaudio\ma_pcm_s24_to_u8(input_pOut input_pIn input_count input_ditherMode)
 ```
 
 **Implementation in header:** [miniaudio.h:45972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45972) · [LMX adapter: audio.lm2:40847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40847)
@@ -20986,7 +20986,7 @@ MA_API void ma_pcm_s32_to_f32 ( void * pOut , const void * pIn , ma_uint64 count
 **Call shape [`ma_pcm_s32_to_f32`](../audio.lm2#L40966):**
 
 ```lm2
-audio\miniaudio\ma_pcm_s32_to_f32(input_pOut input_pIn input_count input_ditherMode)
+audio.miniaudio\ma_pcm_s32_to_f32(input_pOut input_pIn input_count input_ditherMode)
 ```
 
 **Implementation in header:** [miniaudio.h:46497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-46497) · [LMX adapter: audio.lm2:40847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40847)
@@ -21017,7 +21017,7 @@ MA_API void ma_pcm_s32_to_s16 ( void * pOut , const void * pIn , ma_uint64 count
 **Call shape [`ma_pcm_s32_to_s16`](../audio.lm2#L40975):**
 
 ```lm2
-audio\miniaudio\ma_pcm_s32_to_s16(input_pOut input_pIn input_count input_ditherMode)
+audio.miniaudio\ma_pcm_s32_to_s16(input_pOut input_pIn input_count input_ditherMode)
 ```
 
 **Implementation in header:** [miniaudio.h:46372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-46372) · [LMX adapter: audio.lm2:40847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40847)
@@ -21048,7 +21048,7 @@ MA_API void ma_pcm_s32_to_s24 ( void * pOut , const void * pIn , ma_uint64 count
 **Call shape [`ma_pcm_s32_to_s24`](../audio.lm2#L40984):**
 
 ```lm2
-audio\miniaudio\ma_pcm_s32_to_s24(input_pOut input_pIn input_count input_ditherMode)
+audio.miniaudio\ma_pcm_s32_to_s24(input_pOut input_pIn input_count input_ditherMode)
 ```
 
 **Implementation in header:** [miniaudio.h:46427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-46427) · [LMX adapter: audio.lm2:40847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40847)
@@ -21079,7 +21079,7 @@ MA_API void ma_pcm_s32_to_u8 ( void * pOut , const void * pIn , ma_uint64 count 
 **Call shape [`ma_pcm_s32_to_u8`](../audio.lm2#L40993):**
 
 ```lm2
-audio\miniaudio\ma_pcm_s32_to_u8(input_pOut input_pIn input_count input_ditherMode)
+audio.miniaudio\ma_pcm_s32_to_u8(input_pOut input_pIn input_count input_ditherMode)
 ```
 
 **Implementation in header:** [miniaudio.h:46302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-46302) · [LMX adapter: audio.lm2:40847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40847)
@@ -21110,7 +21110,7 @@ MA_API void ma_pcm_u8_to_f32 ( void * pOut , const void * pIn , ma_uint64 count 
 **Call shape [`ma_pcm_u8_to_f32`](../audio.lm2#L41002):**
 
 ```lm2
-audio\miniaudio\ma_pcm_u8_to_f32(input_pOut input_pIn input_count input_ditherMode)
+audio.miniaudio\ma_pcm_u8_to_f32(input_pOut input_pIn input_count input_ditherMode)
 ```
 
 **Implementation in header:** [miniaudio.h:45515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45515) · [LMX adapter: audio.lm2:40847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40847)
@@ -21143,7 +21143,7 @@ MA_API void ma_pcm_u8_to_s16 ( void * pOut , const void * pIn , ma_uint64 count 
 **Call shape [`ma_pcm_u8_to_s16`](../audio.lm2#L41013):**
 
 ```lm2
-audio\miniaudio\ma_pcm_u8_to_s16(input_pOut input_pIn input_count input_ditherMode)
+audio.miniaudio\ma_pcm_u8_to_s16(input_pOut input_pIn input_count input_ditherMode)
 ```
 
 <details>
@@ -21183,7 +21183,7 @@ MA_API void ma_pcm_u8_to_s24 ( void * pOut , const void * pIn , ma_uint64 count 
 **Call shape [`ma_pcm_u8_to_s24`](../audio.lm2#L41022):**
 
 ```lm2
-audio\miniaudio\ma_pcm_u8_to_s24(input_pOut input_pIn input_count input_ditherMode)
+audio.miniaudio\ma_pcm_u8_to_s24(input_pOut input_pIn input_count input_ditherMode)
 ```
 
 **Implementation in header:** [miniaudio.h:45404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45404) · [LMX adapter: audio.lm2:40847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40847)
@@ -21214,7 +21214,7 @@ MA_API void ma_pcm_u8_to_s32 ( void * pOut , const void * pIn , ma_uint64 count 
 **Call shape [`ma_pcm_u8_to_s32`](../audio.lm2#L41031):**
 
 ```lm2
-audio\miniaudio\ma_pcm_u8_to_s32(input_pOut input_pIn input_count input_ditherMode)
+audio.miniaudio\ma_pcm_u8_to_s32(input_pOut input_pIn input_count input_ditherMode)
 ```
 
 **Implementation in header:** [miniaudio.h:45459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45459) · [LMX adapter: audio.lm2:40847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40847)
@@ -21249,7 +21249,7 @@ MA_API ma_peak2_config ma_peak2_config_init ( ma_format format , ma_uint32 chann
 **Call shape [`ma_peak2_config_init`](../audio.lm2#L40322):**
 
 ```lm2
-audio\miniaudio\ma_peak2_config_init(input_format input_channels input_sampleRate input_gainDB input_q input_frequency)
+audio.miniaudio\ma_peak2_config_init(input_format input_channels input_sampleRate input_gainDB input_q input_frequency)
 ```
 
 **Implementation in header:** [miniaudio.h:50043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50043) · [LMX adapter: audio.lm2:40310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40310)
@@ -21280,7 +21280,7 @@ MA_API ma_result ma_peak2_get_heap_size ( const ma_peak2_config * pConfig , size
 **Call shape [`ma_peak2_get_heap_size`](../audio.lm2#L43243):**
 
 ```lm2
-audio\miniaudio\ma_peak2_get_heap_size(input_pConfig input_pHeapSizeInBytes)
+audio.miniaudio\ma_peak2_get_heap_size(input_pConfig input_pHeapSizeInBytes)
 ```
 
 <a id="worked-capi_f69ee4c50297bfdc"></a>
@@ -21290,11 +21290,11 @@ Boost the region around 2 kHz by 3 dB. Before creating this equalizer band, chec
 
 ```lm2
 EqualizerBand:
-    const: band :@audio\miniaudio\ma_peak2_config
+    const: band :@audio.miniaudio\ma_peak2_config
     return: int
     run:
         bytes :size_t 0
-        status :audio\miniaudio\ma_result audio\miniaudio\ma_peak2_get_heap_size(band, @bytes)
+        status :audio.miniaudio\ma_result audio.miniaudio\ma_peak2_get_heap_size(band, @bytes)
         if: status != 0
             return: 0
         return: bytes <= 64
@@ -21329,7 +21329,7 @@ MA_API ma_uint32 ma_peak2_get_latency ( const ma_peak2 * pFilter )
 **Call shape [`ma_peak2_get_latency`](../audio.lm2#L50246):**
 
 ```lm2
-audio\miniaudio\ma_peak2_get_latency(input_pFilter)
+audio.miniaudio\ma_peak2_get_latency(input_pFilter)
 ```
 
 **Implementation in header:** [miniaudio.h:50203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50203) · [LMX adapter: audio.lm2:50240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50240)
@@ -21361,7 +21361,7 @@ MA_API ma_result ma_peak2_init ( const ma_peak2_config * pConfig , const ma_allo
 **Call shape [`ma_peak2_init`](../audio.lm2#L43215):**
 
 ```lm2
-audio\miniaudio\ma_peak2_init(input_pConfig input_pAllocationCallbacks input_pFilter)
+audio.miniaudio\ma_peak2_init(input_pConfig input_pAllocationCallbacks input_pFilter)
 ```
 
 **Implementation in header:** [miniaudio.h:50127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50127) · [LMX adapter: audio.lm2:43203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43203)
@@ -21393,7 +21393,7 @@ MA_API ma_result ma_peak2_init_preallocated ( const ma_peak2_config * pConfig , 
 **Call shape [`ma_peak2_init_preallocated`](../audio.lm2#L43198):**
 
 ```lm2
-audio\miniaudio\ma_peak2_init_preallocated(input_pConfig input_pHeap input_pFilter)
+audio.miniaudio\ma_peak2_init_preallocated(input_pConfig input_pHeap input_pFilter)
 ```
 
 **Implementation in header:** [miniaudio.h:50103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50103) · [LMX adapter: audio.lm2:43186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43186)
@@ -21426,7 +21426,7 @@ MA_API ma_result ma_peak2_process_pcm_frames ( ma_peak2 * pFilter , void * pFram
 **Call shape [`ma_peak2_process_pcm_frames`](../audio.lm2#L46991):**
 
 ```lm2
-audio\miniaudio\ma_peak2_process_pcm_frames(input_pFilter input_pFramesOut input_pFramesIn input_frameCount)
+audio.miniaudio\ma_peak2_process_pcm_frames(input_pFilter input_pFramesOut input_pFramesIn input_frameCount)
 ```
 
 **Implementation in header:** [miniaudio.h:50194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50194) · [LMX adapter: audio.lm2:46977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46977)
@@ -21457,7 +21457,7 @@ MA_API ma_result ma_peak2_reinit ( const ma_peak2_config * pConfig , ma_peak2 * 
 **Call shape [`ma_peak2_reinit`](../audio.lm2#L43229):**
 
 ```lm2
-audio\miniaudio\ma_peak2_reinit(input_pConfig input_pFilter)
+audio.miniaudio\ma_peak2_reinit(input_pConfig input_pFilter)
 ```
 
 **Implementation in header:** [miniaudio.h:50166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50166) · [LMX adapter: audio.lm2:43220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43220)
@@ -21486,7 +21486,7 @@ MA_API void ma_peak2_uninit ( ma_peak2 * pFilter , const ma_allocation_callbacks
 **Call shape [`ma_peak2_uninit`](../audio.lm2#L47004):**
 
 ```lm2
-audio\miniaudio\ma_peak2_uninit(input_pFilter input_pAllocationCallbacks)
+audio.miniaudio\ma_peak2_uninit(input_pFilter input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [miniaudio.h:50157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50157) · [LMX adapter: audio.lm2:46996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46996)
@@ -21520,7 +21520,7 @@ MA_API ma_peak_node_config ma_peak_node_config_init ( ma_uint32 channels , ma_ui
 **Call shape [`ma_peak_node_config_init`](../audio.lm2#L40720):**
 
 ```lm2
-audio\miniaudio\ma_peak_node_config_init(input_channels input_sampleRate input_gainDB input_q input_frequency)
+audio.miniaudio\ma_peak_node_config_init(input_channels input_sampleRate input_gainDB input_q input_frequency)
 ```
 
 **Implementation in header:** [miniaudio.h:76395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76395) · [LMX adapter: audio.lm2:40710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40710)
@@ -21553,7 +21553,7 @@ MA_API ma_result ma_peak_node_init ( ma_node_graph * pNodeGraph , const ma_peak_
 **Call shape [`ma_peak_node_init`](../audio.lm2#L46434):**
 
 ```lm2
-audio\miniaudio\ma_peak_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pNode)
+audio.miniaudio\ma_peak_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pNode)
 ```
 
 **Implementation in header:** [miniaudio.h:76424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76424) · [LMX adapter: audio.lm2:46419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46419)
@@ -21584,7 +21584,7 @@ MA_API ma_result ma_peak_node_reinit ( const ma_peak_config * pConfig , ma_peak_
 **Call shape [`ma_peak_node_reinit`](../audio.lm2#L43257):**
 
 ```lm2
-audio\miniaudio\ma_peak_node_reinit(input_pConfig input_pNode)
+audio.miniaudio\ma_peak_node_reinit(input_pConfig input_pNode)
 ```
 
 **Implementation in header:** [miniaudio.h:76462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76462) · [LMX adapter: audio.lm2:43248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43248)
@@ -21613,7 +21613,7 @@ MA_API void ma_peak_node_uninit ( ma_peak_node * pNode , const ma_allocation_cal
 **Call shape [`ma_peak_node_uninit`](../audio.lm2#L47017):**
 
 ```lm2
-audio\miniaudio\ma_peak_node_uninit(input_pNode input_pAllocationCallbacks)
+audio.miniaudio\ma_peak_node_uninit(input_pNode input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [miniaudio.h:76473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76473) · [LMX adapter: audio.lm2:47009](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47009)
@@ -21648,7 +21648,7 @@ MA_API ma_pulsewave_config ma_pulsewave_config_init ( ma_format format , ma_uint
 **Call shape [`ma_pulsewave_config_init`](../audio.lm2#L40306):**
 
 ```lm2
-audio\miniaudio\ma_pulsewave_config_init(input_format input_channels input_sampleRate input_dutyCycle input_amplitude input_frequency)
+audio.miniaudio\ma_pulsewave_config_init(input_format input_channels input_sampleRate input_dutyCycle input_amplitude input_frequency)
 ```
 
 **Implementation in header:** [miniaudio.h:68802](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68802) · [LMX adapter: audio.lm2:40294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40294)
@@ -21679,7 +21679,7 @@ MA_API ma_result ma_pulsewave_init ( const ma_pulsewave_config * pConfig , ma_pu
 **Call shape [`ma_pulsewave_init`](../audio.lm2#L43271):**
 
 ```lm2
-audio\miniaudio\ma_pulsewave_init(input_pConfig input_pWaveform)
+audio.miniaudio\ma_pulsewave_init(input_pConfig input_pWaveform)
 ```
 
 **Implementation in header:** [miniaudio.h:68817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68817) · [LMX adapter: audio.lm2:43262](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43262)
@@ -21712,7 +21712,7 @@ MA_API ma_result ma_pulsewave_read_pcm_frames ( ma_pulsewave * pWaveform , void 
 **Call shape [`ma_pulsewave_read_pcm_frames`](../audio.lm2#L47099):**
 
 ```lm2
-audio\miniaudio\ma_pulsewave_read_pcm_frames(input_pWaveform input_pFramesOut input_frameCount input_pFramesRead)
+audio.miniaudio\ma_pulsewave_read_pcm_frames(input_pWaveform input_pFramesOut input_frameCount input_pFramesRead)
 ```
 
 **Implementation in header:** [miniaudio.h:68852](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68852) · [LMX adapter: audio.lm2:47085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47085)
@@ -21743,7 +21743,7 @@ MA_API ma_result ma_pulsewave_seek_to_pcm_frame ( ma_pulsewave * pWaveform , ma_
 **Call shape [`ma_pulsewave_seek_to_pcm_frame`](../audio.lm2#L47080):**
 
 ```lm2
-audio\miniaudio\ma_pulsewave_seek_to_pcm_frame(input_pWaveform input_frameIndex)
+audio.miniaudio\ma_pulsewave_seek_to_pcm_frame(input_pWaveform input_frameIndex)
 ```
 
 **Implementation in header:** [miniaudio.h:68879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68879) · [LMX adapter: audio.lm2:47072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47072)
@@ -21774,7 +21774,7 @@ MA_API ma_result ma_pulsewave_set_amplitude ( ma_pulsewave * pWaveform , double 
 **Call shape [`ma_pulsewave_set_amplitude`](../audio.lm2#L47030):**
 
 ```lm2
-audio\miniaudio\ma_pulsewave_set_amplitude(input_pWaveform input_amplitude)
+audio.miniaudio\ma_pulsewave_set_amplitude(input_pWaveform input_amplitude)
 ```
 
 **Implementation in header:** [miniaudio.h:68890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68890) · [LMX adapter: audio.lm2:47022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47022)
@@ -21805,7 +21805,7 @@ MA_API ma_result ma_pulsewave_set_duty_cycle ( ma_pulsewave * pWaveform , double
 **Call shape [`ma_pulsewave_set_duty_cycle`](../audio.lm2#L47042):**
 
 ```lm2
-audio\miniaudio\ma_pulsewave_set_duty_cycle(input_pWaveform input_dutyCycle)
+audio.miniaudio\ma_pulsewave_set_duty_cycle(input_pWaveform input_dutyCycle)
 ```
 
 **Implementation in header:** [miniaudio.h:68926](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68926) · [LMX adapter: audio.lm2:47034](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47034)
@@ -21836,7 +21836,7 @@ MA_API ma_result ma_pulsewave_set_frequency ( ma_pulsewave * pWaveform , double 
 **Call shape [`ma_pulsewave_set_frequency`](../audio.lm2#L47054):**
 
 ```lm2
-audio\miniaudio\ma_pulsewave_set_frequency(input_pWaveform input_frequency)
+audio.miniaudio\ma_pulsewave_set_frequency(input_pWaveform input_frequency)
 ```
 
 **Implementation in header:** [miniaudio.h:68902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68902) · [LMX adapter: audio.lm2:47046](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47046)
@@ -21867,7 +21867,7 @@ MA_API ma_result ma_pulsewave_set_sample_rate ( ma_pulsewave * pWaveform , ma_ui
 **Call shape [`ma_pulsewave_set_sample_rate`](../audio.lm2#L47067):**
 
 ```lm2
-audio\miniaudio\ma_pulsewave_set_sample_rate(input_pWaveform input_sampleRate)
+audio.miniaudio\ma_pulsewave_set_sample_rate(input_pWaveform input_sampleRate)
 ```
 
 **Implementation in header:** [miniaudio.h:68914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68914) · [LMX adapter: audio.lm2:47059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47059)
@@ -21895,7 +21895,7 @@ MA_API void ma_pulsewave_uninit ( ma_pulsewave * pWaveform )
 **Call shape [`ma_pulsewave_uninit`](../audio.lm2#L51540):**
 
 ```lm2
-audio\miniaudio\ma_pulsewave_uninit(input_pWaveform)
+audio.miniaudio\ma_pulsewave_uninit(input_pWaveform)
 ```
 
 **Implementation in header:** [miniaudio.h:68843](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68843) · [LMX adapter: audio.lm2:51535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51535)
@@ -21927,7 +21927,7 @@ MA_API ma_result ma_rb_acquire_read ( ma_rb * pRB , size_t * pSizeInBytes , void
 **Call shape [`ma_rb_acquire_read`](../audio.lm2#L47115):**
 
 ```lm2
-audio\miniaudio\ma_rb_acquire_read(input_pRB input_pSizeInBytes input_ppBufferOut)
+audio.miniaudio\ma_rb_acquire_read(input_pRB input_pSizeInBytes input_ppBufferOut)
 ```
 
 **Implementation in header:** [miniaudio.h:58415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58415) · [LMX adapter: audio.lm2:47104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47104)
@@ -21959,7 +21959,7 @@ MA_API ma_result ma_rb_acquire_write ( ma_rb * pRB , size_t * pSizeInBytes , voi
 **Call shape [`ma_rb_acquire_write`](../audio.lm2#L47124):**
 
 ```lm2
-audio\miniaudio\ma_rb_acquire_write(input_pRB input_pSizeInBytes input_ppBufferOut)
+audio.miniaudio\ma_rb_acquire_write(input_pRB input_pSizeInBytes input_ppBufferOut)
 ```
 
 **Implementation in header:** [miniaudio.h:58491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58491) · [LMX adapter: audio.lm2:47104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47104)
@@ -21989,7 +21989,7 @@ MA_API ma_uint32 ma_rb_available_read ( ma_rb * pRB )
 **Call shape [`ma_rb_available_read`](../audio.lm2#L51563):**
 
 ```lm2
-audio\miniaudio\ma_rb_available_read(input_pRB)
+audio.miniaudio\ma_rb_available_read(input_pRB)
 ```
 
 **Implementation in header:** [miniaudio.h:58687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58687) · [LMX adapter: audio.lm2:51557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51557)
@@ -22019,7 +22019,7 @@ MA_API ma_uint32 ma_rb_available_write ( ma_rb * pRB )
 **Call shape [`ma_rb_available_write`](../audio.lm2#L51569):**
 
 ```lm2
-audio\miniaudio\ma_rb_available_write(input_pRB)
+audio.miniaudio\ma_rb_available_write(input_pRB)
 ```
 
 **Implementation in header:** [miniaudio.h:58703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58703) · [LMX adapter: audio.lm2:51557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51557)
@@ -22050,7 +22050,7 @@ MA_API ma_result ma_rb_commit_read ( ma_rb * pRB , size_t sizeInBytes )
 **Call shape [`ma_rb_commit_read`](../audio.lm2#L47156):**
 
 ```lm2
-audio\miniaudio\ma_rb_commit_read(input_pRB input_sizeInBytes)
+audio.miniaudio\ma_rb_commit_read(input_pRB input_sizeInBytes)
 ```
 
 **Implementation in header:** [miniaudio.h:58458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58458) · [LMX adapter: audio.lm2:47148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47148)
@@ -22081,7 +22081,7 @@ MA_API ma_result ma_rb_commit_write ( ma_rb * pRB , size_t sizeInBytes )
 **Call shape [`ma_rb_commit_write`](../audio.lm2#L47163):**
 
 ```lm2
-audio\miniaudio\ma_rb_commit_write(input_pRB input_sizeInBytes)
+audio.miniaudio\ma_rb_commit_write(input_pRB input_sizeInBytes)
 ```
 
 **Implementation in header:** [miniaudio.h:58540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58540) · [LMX adapter: audio.lm2:47148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47148)
@@ -22112,7 +22112,7 @@ MA_API size_t ma_rb_get_subbuffer_offset ( ma_rb * pRB , size_t subbufferIndex )
 **Call shape [`ma_rb_get_subbuffer_offset`](../audio.lm2#L47175):**
 
 ```lm2
-audio\miniaudio\ma_rb_get_subbuffer_offset(input_pRB input_subbufferIndex)
+audio.miniaudio\ma_rb_get_subbuffer_offset(input_pRB input_subbufferIndex)
 ```
 
 **Implementation in header:** [miniaudio.h:58734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58734) · [LMX adapter: audio.lm2:47167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47167)
@@ -22144,7 +22144,7 @@ MA_API void * ma_rb_get_subbuffer_ptr ( ma_rb * pRB , size_t subbufferIndex , vo
 **Call shape [`ma_rb_get_subbuffer_ptr`](../audio.lm2#L47190):**
 
 ```lm2
-audio\miniaudio\ma_rb_get_subbuffer_ptr(input_pRB input_subbufferIndex input_pBuffer)
+audio.miniaudio\ma_rb_get_subbuffer_ptr(input_pRB input_subbufferIndex input_pBuffer)
 ```
 
 **Implementation in header:** [miniaudio.h:58743](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58743) · [LMX adapter: audio.lm2:47180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47180)
@@ -22174,7 +22174,7 @@ MA_API size_t ma_rb_get_subbuffer_size ( ma_rb * pRB )
 **Call shape [`ma_rb_get_subbuffer_size`](../audio.lm2#L51579):**
 
 ```lm2
-audio\miniaudio\ma_rb_get_subbuffer_size(input_pRB)
+audio.miniaudio\ma_rb_get_subbuffer_size(input_pRB)
 ```
 
 <a id="worked-capi_9644b098f1389f3a"></a>
@@ -22184,10 +22184,10 @@ A ring buffer has four blocks of 512 bytes. Calculate their combined payload cap
 
 ```lm2
 RingCapacity:
-    ring :@audio\miniaudio\ma_rb
+    ring :@audio.miniaudio\ma_rb
     return: size_t
     run:
-        blockBytes :size_t audio\miniaudio\ma_rb_get_subbuffer_size(ring)
+        blockBytes :size_t audio.miniaudio\ma_rb_get_subbuffer_size(ring)
         return: blockBytes * 4
 ```
 
@@ -22220,7 +22220,7 @@ MA_API size_t ma_rb_get_subbuffer_stride ( ma_rb * pRB )
 **Call shape [`ma_rb_get_subbuffer_stride`](../audio.lm2#L51585):**
 
 ```lm2
-audio\miniaudio\ma_rb_get_subbuffer_stride(input_pRB)
+audio.miniaudio\ma_rb_get_subbuffer_stride(input_pRB)
 ```
 
 **Implementation in header:** [miniaudio.h:58721](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58721) · [LMX adapter: audio.lm2:51573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51573)
@@ -22253,7 +22253,7 @@ MA_API ma_result ma_rb_init ( size_t bufferSizeInBytes , void * pOptionalPreallo
 **Call shape [`ma_rb_init`](../audio.lm2#L49564):**
 
 ```lm2
-audio\miniaudio\ma_rb_init(input_bufferSizeInBytes input_pOptionalPreallocatedBuffer input_pAllocationCallbacks input_pRB)
+audio.miniaudio\ma_rb_init(input_bufferSizeInBytes input_pOptionalPreallocatedBuffer input_pAllocationCallbacks input_pRB)
 ```
 
 **Implementation in header:** [miniaudio.h:58389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58389) · [LMX adapter: audio.lm2:49550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49550)
@@ -22288,7 +22288,7 @@ MA_API ma_result ma_rb_init_ex ( size_t subbufferSizeInBytes , size_t subbufferC
 **Call shape [`ma_rb_init_ex`](../audio.lm2#L49622):**
 
 ```lm2
-audio\miniaudio\ma_rb_init_ex(input_subbufferSizeInBytes input_subbufferCount input_subbufferStrideInBytes input_pOptionalPreallocatedBuffer input_pAllocationCallbacks input_pRB)
+audio.miniaudio\ma_rb_init_ex(input_subbufferSizeInBytes input_subbufferCount input_subbufferStrideInBytes input_pOptionalPreallocatedBuffer input_pAllocationCallbacks input_pRB)
 ```
 
 **Implementation in header:** [miniaudio.h:58336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58336) · [LMX adapter: audio.lm2:49606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49606)
@@ -22320,7 +22320,7 @@ MA_API ma_int32 ma_rb_pointer_distance ( ma_rb * pRB )
 **Call shape [`ma_rb_pointer_distance`](../audio.lm2#L51553):**
 
 ```lm2
-audio\miniaudio\ma_rb_pointer_distance(input_pRB)
+audio.miniaudio\ma_rb_pointer_distance(input_pRB)
 ```
 
 **Implementation in header:** [miniaudio.h:58661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58661) · [LMX adapter: audio.lm2:51545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51545)
@@ -22348,7 +22348,7 @@ MA_API void ma_rb_reset ( ma_rb * pRB )
 **Call shape [`ma_rb_reset`](../audio.lm2#L51594):**
 
 ```lm2
-audio\miniaudio\ma_rb_reset(input_pRB)
+audio.miniaudio\ma_rb_reset(input_pRB)
 ```
 
 **Implementation in header:** [miniaudio.h:58405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58405) · [LMX adapter: audio.lm2:51589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51589)
@@ -22379,7 +22379,7 @@ MA_API ma_result ma_rb_seek_read ( ma_rb * pRB , size_t offsetInBytes )
 **Call shape [`ma_rb_seek_read`](../audio.lm2#L47137):**
 
 ```lm2
-audio\miniaudio\ma_rb_seek_read(input_pRB input_offsetInBytes)
+audio.miniaudio\ma_rb_seek_read(input_pRB input_offsetInBytes)
 ```
 
 **Implementation in header:** [miniaudio.h:58573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58573) · [LMX adapter: audio.lm2:47129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47129)
@@ -22410,7 +22410,7 @@ MA_API ma_result ma_rb_seek_write ( ma_rb * pRB , size_t offsetInBytes )
 **Call shape [`ma_rb_seek_write`](../audio.lm2#L47144):**
 
 ```lm2
-audio\miniaudio\ma_rb_seek_write(input_pRB input_offsetInBytes)
+audio.miniaudio\ma_rb_seek_write(input_pRB input_offsetInBytes)
 ```
 
 **Implementation in header:** [miniaudio.h:58617](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58617) · [LMX adapter: audio.lm2:47129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47129)
@@ -22438,7 +22438,7 @@ MA_API void ma_rb_uninit ( ma_rb * pRB )
 **Call shape [`ma_rb_uninit`](../audio.lm2#L51600):**
 
 ```lm2
-audio\miniaudio\ma_rb_uninit(input_pRB)
+audio.miniaudio\ma_rb_uninit(input_pRB)
 ```
 
 **Implementation in header:** [miniaudio.h:58394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58394) · [LMX adapter: audio.lm2:51589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51589)
@@ -22472,7 +22472,7 @@ MA_API void * ma_realloc ( void * p , size_t sz , const ma_allocation_callbacks 
 **Call shape [`ma_realloc`](../audio.lm2#L41346):**
 
 ```lm2
-audio\miniaudio\ma_realloc(input_p input_sz input_pAllocationCallbacks)
+audio.miniaudio\ma_realloc(input_p input_sz input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [miniaudio.h:59226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59226) · [LMX adapter: audio.lm2:41334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41334)
@@ -22506,7 +22506,7 @@ MA_API ma_resampler_config ma_resampler_config_init ( ma_format format , ma_uint
 **Call shape [`ma_resampler_config_init`](../audio.lm2#L40433):**
 
 ```lm2
-audio\miniaudio\ma_resampler_config_init(input_format input_channels input_sampleRateIn input_sampleRateOut input_algorithm)
+audio.miniaudio\ma_resampler_config_init(input_format input_channels input_sampleRateIn input_sampleRateOut input_algorithm)
 ```
 
 **Implementation in header:** [miniaudio.h:54166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-54166) · [LMX adapter: audio.lm2:40422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40422)
@@ -22540,7 +22540,7 @@ MA_API ma_result ma_resampler_get_expected_output_frame_count ( const ma_resampl
 **Call shape [`ma_resampler_get_expected_output_frame_count`](../audio.lm2#L43338):**
 
 ```lm2
-audio\miniaudio\ma_resampler_get_expected_output_frame_count(input_pResampler input_inputFrameCount input_pOutputFrameCount)
+audio.miniaudio\ma_resampler_get_expected_output_frame_count(input_pResampler input_inputFrameCount input_pOutputFrameCount)
 ```
 
 **Implementation in header:** [miniaudio.h:54444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-54444) · [LMX adapter: audio.lm2:43325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43325)
@@ -22571,7 +22571,7 @@ MA_API ma_result ma_resampler_get_heap_size ( const ma_resampler_config * pConfi
 **Call shape [`ma_resampler_get_heap_size`](../audio.lm2#L43320):**
 
 ```lm2
-audio\miniaudio\ma_resampler_get_heap_size(input_pConfig input_pHeapSizeInBytes)
+audio.miniaudio\ma_resampler_get_heap_size(input_pConfig input_pHeapSizeInBytes)
 ```
 
 **Implementation in header:** [miniaudio.h:54213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-54213) · [LMX adapter: audio.lm2:43311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43311)
@@ -22603,7 +22603,7 @@ MA_API ma_uint64 ma_resampler_get_input_latency ( const ma_resampler * pResample
 **Call shape [`ma_resampler_get_input_latency`](../audio.lm2#L50258):**
 
 ```lm2
-audio\miniaudio\ma_resampler_get_input_latency(input_pResampler)
+audio.miniaudio\ma_resampler_get_input_latency(input_pResampler)
 ```
 
 **Implementation in header:** [miniaudio.h:54399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-54399) · [LMX adapter: audio.lm2:50251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50251)
@@ -22635,7 +22635,7 @@ MA_API ma_uint64 ma_resampler_get_output_latency ( const ma_resampler * pResampl
 **Call shape [`ma_resampler_get_output_latency`](../audio.lm2#L50265):**
 
 ```lm2
-audio\miniaudio\ma_resampler_get_output_latency(input_pResampler)
+audio.miniaudio\ma_resampler_get_output_latency(input_pResampler)
 ```
 
 **Implementation in header:** [miniaudio.h:54412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-54412) · [LMX adapter: audio.lm2:50251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50251)
@@ -22669,7 +22669,7 @@ MA_API ma_result ma_resampler_get_required_input_frame_count ( const ma_resample
 **Call shape [`ma_resampler_get_required_input_frame_count`](../audio.lm2#L43356):**
 
 ```lm2
-audio\miniaudio\ma_resampler_get_required_input_frame_count(input_pResampler input_outputFrameCount input_pInputFrameCount)
+audio.miniaudio\ma_resampler_get_required_input_frame_count(input_pResampler input_outputFrameCount input_pInputFrameCount)
 ```
 
 <details>
@@ -22711,7 +22711,7 @@ MA_API ma_result ma_resampler_init ( const ma_resampler_config * pConfig , const
 **Call shape [`ma_resampler_init`](../audio.lm2#L43306):**
 
 ```lm2
-audio\miniaudio\ma_resampler_init(input_pConfig input_pAllocationCallbacks input_pResampler)
+audio.miniaudio\ma_resampler_init(input_pConfig input_pAllocationCallbacks input_pResampler)
 ```
 
 **Implementation in header:** [miniaudio.h:54283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-54283) · [LMX adapter: audio.lm2:43293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43293)
@@ -22743,7 +22743,7 @@ MA_API ma_result ma_resampler_init_preallocated ( const ma_resampler_config * pC
 **Call shape [`ma_resampler_init_preallocated`](../audio.lm2#L43288):**
 
 ```lm2
-audio\miniaudio\ma_resampler_init_preallocated(input_pConfig input_pHeap input_pResampler)
+audio.miniaudio\ma_resampler_init_preallocated(input_pConfig input_pHeap input_pResampler)
 ```
 
 **Implementation in header:** [miniaudio.h:54246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-54246) · [LMX adapter: audio.lm2:43276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43276)
@@ -22779,7 +22779,7 @@ MA_API ma_result ma_resampler_process_pcm_frames ( ma_resampler * pResampler , c
 **Call shape [`ma_resampler_process_pcm_frames`](../audio.lm2#L47213):**
 
 ```lm2
-audio\miniaudio\ma_resampler_process_pcm_frames(input_pResampler input_pFramesIn input_pFrameCountIn input_pFramesOut input_pFrameCountOut)
+audio.miniaudio\ma_resampler_process_pcm_frames(input_pResampler input_pFramesIn input_pFrameCountIn input_pFramesOut input_pFrameCountOut)
 ```
 
 <details>
@@ -22835,7 +22835,7 @@ MA_API ma_result ma_resampler_reset ( ma_resampler * pResampler )
 **Call shape [`ma_resampler_reset`](../audio.lm2#L51612):**
 
 ```lm2
-audio\miniaudio\ma_resampler_reset(input_pResampler)
+audio.miniaudio\ma_resampler_reset(input_pResampler)
 ```
 
 **Implementation in header:** [miniaudio.h:54463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-54463) · [LMX adapter: audio.lm2:51605](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51605)
@@ -22869,7 +22869,7 @@ MA_API ma_result ma_resampler_set_rate ( ma_resampler * pResampler , ma_uint32 s
 **Call shape [`ma_resampler_set_rate`](../audio.lm2#L47242):**
 
 ```lm2
-audio\miniaudio\ma_resampler_set_rate(input_pResampler input_sampleRateIn input_sampleRateOut)
+audio.miniaudio\ma_resampler_set_rate(input_pResampler input_sampleRateIn input_sampleRateOut)
 ```
 
 **Implementation in header:** [miniaudio.h:54347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-54347) · [LMX adapter: audio.lm2:47232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47232)
@@ -22902,7 +22902,7 @@ MA_API ma_result ma_resampler_set_rate_ratio ( ma_resampler * pResampler , float
 **Call shape [`ma_resampler_set_rate_ratio`](../audio.lm2#L47227):**
 
 ```lm2
-audio\miniaudio\ma_resampler_set_rate_ratio(input_pResampler input_ratio)
+audio.miniaudio\ma_resampler_set_rate_ratio(input_pResampler input_ratio)
 ```
 
 <a id="worked-capi_7bac9f5c9d6251d3"></a>
@@ -22912,11 +22912,11 @@ Raise the sample rate from 24 to 48 kHz. A variable-rate resampler takes the rat
 
 ```lm2
 DoubleRate:
-    resampler :@audio\miniaudio\ma_resampler
-    return: audio\miniaudio\ma_result
+    resampler :@audio.miniaudio\ma_resampler
+    return: audio.miniaudio\ma_result
     run:
         ratio :float 0.5
-        return: audio\miniaudio\ma_resampler_set_rate_ratio(resampler ratio)
+        return: audio.miniaudio\ma_resampler_set_rate_ratio(resampler ratio)
 ```
 
 The ratio is 0.5. Status 0 means the new setting was accepted.
@@ -22956,7 +22956,7 @@ MA_API void ma_resampler_uninit ( ma_resampler * pResampler , const ma_allocatio
 **Call shape [`ma_resampler_uninit`](../audio.lm2#L47256):**
 
 ```lm2
-audio\miniaudio\ma_resampler_uninit(input_pResampler input_pAllocationCallbacks)
+audio.miniaudio\ma_resampler_uninit(input_pResampler input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [miniaudio.h:54313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-54313) · [LMX adapter: audio.lm2:47247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47247)
@@ -22984,7 +22984,7 @@ MA_API ma_resource_manager_config ma_resource_manager_config_init ( void )
 **Call shape [`ma_resource_manager_config_init`](../audio.lm2#L49697):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_config_init()
+audio.miniaudio\ma_resource_manager_config_init()
 ```
 
 **Implementation in header:** [miniaudio.h:70185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-70185) · [LMX adapter: audio.lm2:49692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49692)
@@ -23015,7 +23015,7 @@ MA_API ma_result ma_resource_manager_data_buffer_get_available_frames ( ma_resou
 **Call shape [`ma_resource_manager_data_buffer_get_available_frames`](../audio.lm2#L47647):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_data_buffer_get_available_frames(input_pDataBuffer input_pAvailableFrames)
+audio.miniaudio\ma_resource_manager_data_buffer_get_available_frames(input_pDataBuffer input_pAvailableFrames)
 ```
 
 **Implementation in header:** [miniaudio.h:71890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-71890) · [LMX adapter: audio.lm2:47639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47639)
@@ -23046,7 +23046,7 @@ MA_API ma_result ma_resource_manager_data_buffer_get_cursor_in_pcm_frames ( ma_r
 **Call shape [`ma_resource_manager_data_buffer_get_cursor_in_pcm_frames`](../audio.lm2#L47659):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_data_buffer_get_cursor_in_pcm_frames(input_pDataBuffer input_pCursor)
+audio.miniaudio\ma_resource_manager_data_buffer_get_cursor_in_pcm_frames(input_pDataBuffer input_pCursor)
 ```
 
 **Implementation in header:** [miniaudio.h:71815](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-71815) · [LMX adapter: audio.lm2:47651](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47651)
@@ -23081,7 +23081,7 @@ MA_API ma_result ma_resource_manager_data_buffer_get_data_format ( ma_resource_m
 **Call shape [`ma_resource_manager_data_buffer_get_data_format`](../audio.lm2#L47634):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_data_buffer_get_data_format(input_pDataBuffer input_pFormat input_pChannels input_pSampleRate input_pChannelMap input_channelMapCap)
+audio.miniaudio\ma_resource_manager_data_buffer_get_data_format(input_pDataBuffer input_pFormat input_pChannels input_pSampleRate input_pChannelMap input_channelMapCap)
 ```
 
 **Implementation in header:** [miniaudio.h:71772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-71772) · [LMX adapter: audio.lm2:47619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47619)
@@ -23112,7 +23112,7 @@ MA_API ma_result ma_resource_manager_data_buffer_get_length_in_pcm_frames ( ma_r
 **Call shape [`ma_resource_manager_data_buffer_get_length_in_pcm_frames`](../audio.lm2#L47671):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_data_buffer_get_length_in_pcm_frames(input_pDataBuffer input_pLength)
+audio.miniaudio\ma_resource_manager_data_buffer_get_length_in_pcm_frames(input_pDataBuffer input_pLength)
 ```
 
 <a id="worked-capi_486b62bd6e9dc70e"></a>
@@ -23122,11 +23122,11 @@ Wait for a half-second clip at 48,000 Hz to finish loading. Query its length thr
 
 ```lm2
 ClipLength:
-    clip :@audio\miniaudio\ma_resource_manager_data_buffer
-    frames :@audio\miniaudio\ma_uint64
-    return: audio\miniaudio\ma_result
+    clip :@audio.miniaudio\ma_resource_manager_data_buffer
+    frames :@audio.miniaudio\ma_uint64
+    return: audio.miniaudio\ma_result
     run:
-        return: audio\miniaudio\ma_resource_manager_data_buffer_get_length_in_pcm_frames(clip frames)
+        return: audio.miniaudio\ma_resource_manager_data_buffer_get_length_in_pcm_frames(clip frames)
 ```
 
 Status 0 means the output is ready. It contains 24,000 frames.
@@ -23162,7 +23162,7 @@ MA_API ma_result ma_resource_manager_data_buffer_init ( ma_resource_manager * pR
 **Call shape [`ma_resource_manager_data_buffer_init`](../audio.lm2#L47414):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_data_buffer_init(input_pResourceManager input_pFilePath input_flags input_pNotifications input_pDataBuffer)
+audio.miniaudio\ma_resource_manager_data_buffer_init(input_pResourceManager input_pFilePath input_flags input_pNotifications input_pDataBuffer)
 ```
 
 **Implementation in header:** [miniaudio.h:71513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-71513) · [LMX adapter: audio.lm2:47396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47396)
@@ -23194,7 +23194,7 @@ MA_API ma_result ma_resource_manager_data_buffer_init_copy ( ma_resource_manager
 **Call shape [`ma_resource_manager_data_buffer_init_copy`](../audio.lm2#L47909):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_data_buffer_init_copy(input_pResourceManager input_pExistingDataBuffer input_pDataBuffer)
+audio.miniaudio\ma_resource_manager_data_buffer_init_copy(input_pResourceManager input_pExistingDataBuffer input_pDataBuffer)
 ```
 
 **Implementation in header:** [miniaudio.h:71537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-71537) · [LMX adapter: audio.lm2:47896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47896)
@@ -23228,7 +23228,7 @@ MA_API ma_result ma_resource_manager_data_buffer_init_ex ( ma_resource_manager *
 **Call shape [`ma_resource_manager_data_buffer_init_ex`](../audio.lm2#L47987):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_data_buffer_init_ex(input_pResourceManager input_pConfig input_pDataBuffer)
+audio.miniaudio\ma_resource_manager_data_buffer_init_ex(input_pResourceManager input_pConfig input_pDataBuffer)
 ```
 
 **Implementation in header:** [miniaudio.h:71508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-71508) · [LMX adapter: audio.lm2:47972](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47972)
@@ -23262,7 +23262,7 @@ MA_API ma_result ma_resource_manager_data_buffer_init_w ( ma_resource_manager * 
 **Call shape [`ma_resource_manager_data_buffer_init_w`](../audio.lm2#L47569):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_data_buffer_init_w(input_pResourceManager input_pFilePath input_flags input_pNotifications input_pDataBuffer)
+audio.miniaudio\ma_resource_manager_data_buffer_init_w(input_pResourceManager input_pFilePath input_flags input_pNotifications input_pDataBuffer)
 ```
 
 **Implementation in header:** [miniaudio.h:71525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-71525) · [LMX adapter: audio.lm2:47551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47551)
@@ -23292,7 +23292,7 @@ MA_API ma_bool32 ma_resource_manager_data_buffer_is_looping ( const ma_resource_
 **Call shape [`ma_resource_manager_data_buffer_is_looping`](../audio.lm2#L50276):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_data_buffer_is_looping(input_pDataBuffer)
+audio.miniaudio\ma_resource_manager_data_buffer_is_looping(input_pDataBuffer)
 ```
 
 **Implementation in header:** [miniaudio.h:71885](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-71885) · [LMX adapter: audio.lm2:50270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50270)
@@ -23325,7 +23325,7 @@ MA_API ma_result ma_resource_manager_data_buffer_read_pcm_frames ( ma_resource_m
 **Call shape [`ma_resource_manager_data_buffer_read_pcm_frames`](../audio.lm2#L47614):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_data_buffer_read_pcm_frames(input_pDataBuffer input_pFramesOut input_frameCount input_pFramesRead)
+audio.miniaudio\ma_resource_manager_data_buffer_read_pcm_frames(input_pDataBuffer input_pFramesOut input_frameCount input_pFramesRead)
 ```
 
 <a id="worked-capi_790295cf67e1abf5"></a>
@@ -23335,13 +23335,13 @@ Read the first 128 frames of a loaded clip. Provide storage for every channel of
 
 ```lm2
 ReadIntro:
-    clip :@audio\miniaudio\ma_resource_manager_data_buffer
+    clip :@audio.miniaudio\ma_resource_manager_data_buffer
     output :@
-    count :@audio\miniaudio\ma_uint64
-    return: audio\miniaudio\ma_result
+    count :@audio.miniaudio\ma_uint64
+    return: audio.miniaudio\ma_result
     run:
-        request :audio\miniaudio\ma_uint64 128
-        return: audio\miniaudio\ma_resource_manager_data_buffer_read_pcm_frames(clip output request count)
+        request :audio.miniaudio\ma_uint64 128
+        return: audio.miniaudio\ma_resource_manager_data_buffer_read_pcm_frames(clip output request count)
 ```
 
 On success count holds the frame count read. The next read starts at the new position.
@@ -23373,7 +23373,7 @@ MA_API ma_result ma_resource_manager_data_buffer_result ( const ma_resource_mana
 **Call shape [`ma_resource_manager_data_buffer_result`](../audio.lm2#L50286):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_data_buffer_result(input_pDataBuffer)
+audio.miniaudio\ma_resource_manager_data_buffer_result(input_pDataBuffer)
 ```
 
 **Implementation in header:** [miniaudio.h:71871](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-71871) · [LMX adapter: audio.lm2:50280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50280)
@@ -23404,7 +23404,7 @@ MA_API ma_result ma_resource_manager_data_buffer_seek_to_pcm_frame ( ma_resource
 **Call shape [`ma_resource_manager_data_buffer_seek_to_pcm_frame`](../audio.lm2#L47595):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_data_buffer_seek_to_pcm_frame(input_pDataBuffer input_frameIndex)
+audio.miniaudio\ma_resource_manager_data_buffer_seek_to_pcm_frame(input_pDataBuffer input_frameIndex)
 ```
 
 **Implementation in header:** [miniaudio.h:71747](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-71747) · [LMX adapter: audio.lm2:47587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47587)
@@ -23435,7 +23435,7 @@ MA_API ma_result ma_resource_manager_data_buffer_set_looping ( ma_resource_manag
 **Call shape [`ma_resource_manager_data_buffer_set_looping`](../audio.lm2#L47582):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_data_buffer_set_looping(input_pDataBuffer input_isLooping)
+audio.miniaudio\ma_resource_manager_data_buffer_set_looping(input_pDataBuffer input_isLooping)
 ```
 
 **Implementation in header:** [miniaudio.h:71880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-71880) · [LMX adapter: audio.lm2:47574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47574)
@@ -23465,7 +23465,7 @@ MA_API ma_result ma_resource_manager_data_buffer_uninit ( ma_resource_manager_da
 **Call shape [`ma_resource_manager_data_buffer_uninit`](../audio.lm2#L51666):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_data_buffer_uninit(input_pDataBuffer)
+audio.miniaudio\ma_resource_manager_data_buffer_uninit(input_pDataBuffer)
 ```
 
 **Implementation in header:** [miniaudio.h:71569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-71569) · [LMX adapter: audio.lm2:51660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51660)
@@ -23493,7 +23493,7 @@ MA_API ma_resource_manager_data_source_config ma_resource_manager_data_source_co
 **Call shape [`ma_resource_manager_data_source_config_init`](../audio.lm2#L49705):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_data_source_config_init()
+audio.miniaudio\ma_resource_manager_data_source_config_init()
 ```
 
 **Implementation in header:** [miniaudio.h:70425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-70425) · [LMX adapter: audio.lm2:49700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49700)
@@ -23524,7 +23524,7 @@ MA_API ma_result ma_resource_manager_data_source_get_available_frames ( ma_resou
 **Call shape [`ma_resource_manager_data_source_get_available_frames`](../audio.lm2#L47749):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_data_source_get_available_frames(input_pDataSource input_pAvailableFrames)
+audio.miniaudio\ma_resource_manager_data_source_get_available_frames(input_pDataSource input_pAvailableFrames)
 ```
 
 **Implementation in header:** [miniaudio.h:73003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-73003) · [LMX adapter: audio.lm2:47741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47741)
@@ -23555,7 +23555,7 @@ MA_API ma_result ma_resource_manager_data_source_get_cursor_in_pcm_frames ( ma_r
 **Call shape [`ma_resource_manager_data_source_get_cursor_in_pcm_frames`](../audio.lm2#L47761):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_data_source_get_cursor_in_pcm_frames(input_pDataSource input_pCursor)
+audio.miniaudio\ma_resource_manager_data_source_get_cursor_in_pcm_frames(input_pDataSource input_pCursor)
 ```
 
 **Implementation in header:** [miniaudio.h:72938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72938) · [LMX adapter: audio.lm2:47753](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47753)
@@ -23590,7 +23590,7 @@ MA_API ma_result ma_resource_manager_data_source_get_data_format ( ma_resource_m
 **Call shape [`ma_resource_manager_data_source_get_data_format`](../audio.lm2#L47736):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_data_source_get_data_format(input_pDataSource input_pFormat input_pChannels input_pSampleRate input_pChannelMap input_channelMapCap)
+audio.miniaudio\ma_resource_manager_data_source_get_data_format(input_pDataSource input_pFormat input_pChannels input_pSampleRate input_pChannelMap input_channelMapCap)
 ```
 
 **Implementation in header:** [miniaudio.h:72925](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72925) · [LMX adapter: audio.lm2:47721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47721)
@@ -23621,7 +23621,7 @@ MA_API ma_result ma_resource_manager_data_source_get_length_in_pcm_frames ( ma_r
 **Call shape [`ma_resource_manager_data_source_get_length_in_pcm_frames`](../audio.lm2#L47773):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_data_source_get_length_in_pcm_frames(input_pDataSource input_pLength)
+audio.miniaudio\ma_resource_manager_data_source_get_length_in_pcm_frames(input_pDataSource input_pLength)
 ```
 
 **Implementation in header:** [miniaudio.h:72951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72951) · [LMX adapter: audio.lm2:47765](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47765)
@@ -23655,7 +23655,7 @@ MA_API ma_result ma_resource_manager_data_source_init ( ma_resource_manager * pR
 **Call shape [`ma_resource_manager_data_source_init`](../audio.lm2#L47368):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_data_source_init(input_pResourceManager input_pName input_flags input_pNotifications input_pDataSource)
+audio.miniaudio\ma_resource_manager_data_source_init(input_pResourceManager input_pName input_flags input_pNotifications input_pDataSource)
 ```
 
 **Implementation in header:** [miniaudio.h:72805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72805) · [LMX adapter: audio.lm2:47350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47350)
@@ -23687,7 +23687,7 @@ MA_API ma_result ma_resource_manager_data_source_init_copy ( ma_resource_manager
 **Call shape [`ma_resource_manager_data_source_init_copy`](../audio.lm2#L47967):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_data_source_init_copy(input_pResourceManager input_pExistingDataSource input_pDataSource)
+audio.miniaudio\ma_resource_manager_data_source_init_copy(input_pResourceManager input_pExistingDataSource input_pDataSource)
 ```
 
 **Implementation in header:** [miniaudio.h:72829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72829) · [LMX adapter: audio.lm2:47954](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47954)
@@ -23721,7 +23721,7 @@ MA_API ma_result ma_resource_manager_data_source_init_ex ( ma_resource_manager *
 **Call shape [`ma_resource_manager_data_source_init_ex`](../audio.lm2#L47949):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_data_source_init_ex(input_pResourceManager input_pConfig input_pDataSource)
+audio.miniaudio\ma_resource_manager_data_source_init_ex(input_pResourceManager input_pConfig input_pDataSource)
 ```
 
 **Implementation in header:** [miniaudio.h:72788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72788) · [LMX adapter: audio.lm2:47934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47934)
@@ -23755,7 +23755,7 @@ MA_API ma_result ma_resource_manager_data_source_init_w ( ma_resource_manager * 
 **Call shape [`ma_resource_manager_data_source_init_w`](../audio.lm2#L47523):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_data_source_init_w(input_pResourceManager input_pName input_flags input_pNotifications input_pDataSource)
+audio.miniaudio\ma_resource_manager_data_source_init_w(input_pResourceManager input_pName input_flags input_pNotifications input_pDataSource)
 ```
 
 **Implementation in header:** [miniaudio.h:72817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72817) · [LMX adapter: audio.lm2:47505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47505)
@@ -23785,7 +23785,7 @@ MA_API ma_bool32 ma_resource_manager_data_source_is_looping ( const ma_resource_
 **Call shape [`ma_resource_manager_data_source_is_looping`](../audio.lm2#L50297):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_data_source_is_looping(input_pDataSource)
+audio.miniaudio\ma_resource_manager_data_source_is_looping(input_pDataSource)
 ```
 
 **Implementation in header:** [miniaudio.h:72990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72990) · [LMX adapter: audio.lm2:50291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50291)
@@ -23818,7 +23818,7 @@ MA_API ma_result ma_resource_manager_data_source_read_pcm_frames ( ma_resource_m
 **Call shape [`ma_resource_manager_data_source_read_pcm_frames`](../audio.lm2#L47716):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_data_source_read_pcm_frames(input_pDataSource input_pFramesOut input_frameCount input_pFramesRead)
+audio.miniaudio\ma_resource_manager_data_source_read_pcm_frames(input_pDataSource input_pFramesOut input_frameCount input_pFramesRead)
 ```
 
 **Implementation in header:** [miniaudio.h:72868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72868) · [LMX adapter: audio.lm2:47702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47702)
@@ -23848,7 +23848,7 @@ MA_API ma_result ma_resource_manager_data_source_result ( const ma_resource_mana
 **Call shape [`ma_resource_manager_data_source_result`](../audio.lm2#L50307):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_data_source_result(input_pDataSource)
+audio.miniaudio\ma_resource_manager_data_source_result(input_pDataSource)
 ```
 
 **Implementation in header:** [miniaudio.h:72964](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72964) · [LMX adapter: audio.lm2:50301](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50301)
@@ -23879,7 +23879,7 @@ MA_API ma_result ma_resource_manager_data_source_seek_to_pcm_frame ( ma_resource
 **Call shape [`ma_resource_manager_data_source_seek_to_pcm_frame`](../audio.lm2#L47697):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_data_source_seek_to_pcm_frame(input_pDataSource input_frameIndex)
+audio.miniaudio\ma_resource_manager_data_source_seek_to_pcm_frame(input_pDataSource input_frameIndex)
 ```
 
 **Implementation in header:** [miniaudio.h:72886](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72886) · [LMX adapter: audio.lm2:47689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47689)
@@ -23910,7 +23910,7 @@ MA_API ma_result ma_resource_manager_data_source_set_looping ( ma_resource_manag
 **Call shape [`ma_resource_manager_data_source_set_looping`](../audio.lm2#L47684):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_data_source_set_looping(input_pDataSource input_isLooping)
+audio.miniaudio\ma_resource_manager_data_source_set_looping(input_pDataSource input_isLooping)
 ```
 
 **Implementation in header:** [miniaudio.h:72977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72977) · [LMX adapter: audio.lm2:47676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47676)
@@ -23940,7 +23940,7 @@ MA_API ma_result ma_resource_manager_data_source_uninit ( ma_resource_manager_da
 **Call shape [`ma_resource_manager_data_source_uninit`](../audio.lm2#L51677):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_data_source_uninit(input_pDataSource)
+audio.miniaudio\ma_resource_manager_data_source_uninit(input_pDataSource)
 ```
 
 **Implementation in header:** [miniaudio.h:72854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72854) · [LMX adapter: audio.lm2:51671](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51671)
@@ -23971,7 +23971,7 @@ MA_API ma_result ma_resource_manager_data_stream_get_available_frames ( ma_resou
 **Call shape [`ma_resource_manager_data_stream_get_available_frames`](../audio.lm2#L47851):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_data_stream_get_available_frames(input_pDataStream input_pAvailableFrames)
+audio.miniaudio\ma_resource_manager_data_stream_get_available_frames(input_pDataStream input_pAvailableFrames)
 ```
 
 **Implementation in header:** [miniaudio.h:72730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72730) · [LMX adapter: audio.lm2:47843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47843)
@@ -24002,7 +24002,7 @@ MA_API ma_result ma_resource_manager_data_stream_get_cursor_in_pcm_frames ( ma_r
 **Call shape [`ma_resource_manager_data_stream_get_cursor_in_pcm_frames`](../audio.lm2#L47863):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_data_stream_get_cursor_in_pcm_frames(input_pDataStream input_pCursor)
+audio.miniaudio\ma_resource_manager_data_stream_get_cursor_in_pcm_frames(input_pDataStream input_pCursor)
 ```
 
 **Implementation in header:** [miniaudio.h:72640](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72640) · [LMX adapter: audio.lm2:47855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47855)
@@ -24037,7 +24037,7 @@ MA_API ma_result ma_resource_manager_data_stream_get_data_format ( ma_resource_m
 **Call shape [`ma_resource_manager_data_stream_get_data_format`](../audio.lm2#L47838):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_data_stream_get_data_format(input_pDataStream input_pFormat input_pChannels input_pSampleRate input_pChannelMap input_channelMapCap)
+audio.miniaudio\ma_resource_manager_data_stream_get_data_format(input_pDataStream input_pFormat input_pChannels input_pSampleRate input_pChannelMap input_channelMapCap)
 ```
 
 **Implementation in header:** [miniaudio.h:72604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72604) · [LMX adapter: audio.lm2:47823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47823)
@@ -24068,7 +24068,7 @@ MA_API ma_result ma_resource_manager_data_stream_get_length_in_pcm_frames ( ma_r
 **Call shape [`ma_resource_manager_data_stream_get_length_in_pcm_frames`](../audio.lm2#L47875):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_data_stream_get_length_in_pcm_frames(input_pDataStream input_pLength)
+audio.miniaudio\ma_resource_manager_data_stream_get_length_in_pcm_frames(input_pDataStream input_pLength)
 ```
 
 **Implementation in header:** [miniaudio.h:72672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72672) · [LMX adapter: audio.lm2:47867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47867)
@@ -24102,7 +24102,7 @@ MA_API ma_result ma_resource_manager_data_stream_init ( ma_resource_manager * pR
 **Call shape [`ma_resource_manager_data_stream_init`](../audio.lm2#L47391):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_data_stream_init(input_pResourceManager input_pFilePath input_flags input_pNotifications input_pDataStream)
+audio.miniaudio\ma_resource_manager_data_stream_init(input_pResourceManager input_pFilePath input_flags input_pNotifications input_pDataStream)
 ```
 
 **Implementation in header:** [miniaudio.h:72239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72239) · [LMX adapter: audio.lm2:47373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47373)
@@ -24136,7 +24136,7 @@ MA_API ma_result ma_resource_manager_data_stream_init_ex ( ma_resource_manager *
 **Call shape [`ma_resource_manager_data_stream_init_ex`](../audio.lm2#L47929):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_data_stream_init_ex(input_pResourceManager input_pConfig input_pDataStream)
+audio.miniaudio\ma_resource_manager_data_stream_init_ex(input_pResourceManager input_pConfig input_pDataStream)
 ```
 
 **Implementation in header:** [miniaudio.h:72102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72102) · [LMX adapter: audio.lm2:47914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47914)
@@ -24170,7 +24170,7 @@ MA_API ma_result ma_resource_manager_data_stream_init_w ( ma_resource_manager * 
 **Call shape [`ma_resource_manager_data_stream_init_w`](../audio.lm2#L47546):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_data_stream_init_w(input_pResourceManager input_pFilePath input_flags input_pNotifications input_pDataStream)
+audio.miniaudio\ma_resource_manager_data_stream_init_w(input_pResourceManager input_pFilePath input_flags input_pNotifications input_pDataStream)
 ```
 
 **Implementation in header:** [miniaudio.h:72251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72251) · [LMX adapter: audio.lm2:47528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47528)
@@ -24200,7 +24200,7 @@ MA_API ma_bool32 ma_resource_manager_data_stream_is_looping ( const ma_resource_
 **Call shape [`ma_resource_manager_data_stream_is_looping`](../audio.lm2#L50319):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_data_stream_is_looping(input_pDataStream)
+audio.miniaudio\ma_resource_manager_data_stream_is_looping(input_pDataStream)
 ```
 
 **Implementation in header:** [miniaudio.h:72721](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72721) · [LMX adapter: audio.lm2:50312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50312)
@@ -24233,7 +24233,7 @@ MA_API ma_result ma_resource_manager_data_stream_read_pcm_frames ( ma_resource_m
 **Call shape [`ma_resource_manager_data_stream_read_pcm_frames`](../audio.lm2#L47818):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_data_stream_read_pcm_frames(input_pDataStream input_pFramesOut input_frameCount input_pFramesRead)
+audio.miniaudio\ma_resource_manager_data_stream_read_pcm_frames(input_pDataStream input_pFramesOut input_frameCount input_pFramesRead)
 ```
 
 **Implementation in header:** [miniaudio.h:72478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72478) · [LMX adapter: audio.lm2:47804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47804)
@@ -24263,7 +24263,7 @@ MA_API ma_result ma_resource_manager_data_stream_result ( const ma_resource_mana
 **Call shape [`ma_resource_manager_data_stream_result`](../audio.lm2#L50330):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_data_stream_result(input_pDataStream)
+audio.miniaudio\ma_resource_manager_data_stream_result(input_pDataStream)
 ```
 
 **Implementation in header:** [miniaudio.h:72707](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72707) · [LMX adapter: audio.lm2:50323](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50323)
@@ -24294,7 +24294,7 @@ MA_API ma_result ma_resource_manager_data_stream_seek_to_pcm_frame ( ma_resource
 **Call shape [`ma_resource_manager_data_stream_seek_to_pcm_frame`](../audio.lm2#L47799):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_data_stream_seek_to_pcm_frame(input_pDataStream input_frameIndex)
+audio.miniaudio\ma_resource_manager_data_stream_seek_to_pcm_frame(input_pDataStream input_frameIndex)
 ```
 
 **Implementation in header:** [miniaudio.h:72548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72548) · [LMX adapter: audio.lm2:47791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47791)
@@ -24325,7 +24325,7 @@ MA_API ma_result ma_resource_manager_data_stream_set_looping ( ma_resource_manag
 **Call shape [`ma_resource_manager_data_stream_set_looping`](../audio.lm2#L47786):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_data_stream_set_looping(input_pDataStream input_isLooping)
+audio.miniaudio\ma_resource_manager_data_stream_set_looping(input_pDataStream input_isLooping)
 ```
 
 **Implementation in header:** [miniaudio.h:72716](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72716) · [LMX adapter: audio.lm2:47778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47778)
@@ -24355,7 +24355,7 @@ MA_API ma_result ma_resource_manager_data_stream_uninit ( ma_resource_manager_da
 **Call shape [`ma_resource_manager_data_stream_uninit`](../audio.lm2#L51688):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_data_stream_uninit(input_pDataStream)
+audio.miniaudio\ma_resource_manager_data_stream_uninit(input_pDataStream)
 ```
 
 **Implementation in header:** [miniaudio.h:72263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72263) · [LMX adapter: audio.lm2:51682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51682)
@@ -24385,7 +24385,7 @@ MA_API ma_log * ma_resource_manager_get_log ( ma_resource_manager * pResourceMan
 **Call shape [`ma_resource_manager_get_log`](../audio.lm2#L51645):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_get_log(input_pResourceManager)
+audio.miniaudio\ma_resource_manager_get_log(input_pResourceManager)
 ```
 
 **Implementation in header:** [miniaudio.h:70414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-70414) · [LMX adapter: audio.lm2:51638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51638)
@@ -24418,7 +24418,7 @@ MA_API ma_result ma_resource_manager_init ( const ma_resource_manager_config * p
 **Call shape [`ma_resource_manager_init`](../audio.lm2#L43373):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_init(input_pConfig input_pResourceManager)
+audio.miniaudio\ma_resource_manager_init(input_pConfig input_pResourceManager)
 ```
 
 **Implementation in header:** [miniaudio.h:70211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-70211) · [LMX adapter: audio.lm2:43361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43361)
@@ -24449,7 +24449,7 @@ MA_API ma_result ma_resource_manager_next_job ( ma_resource_manager * pResourceM
 **Call shape [`ma_resource_manager_next_job`](../audio.lm2#L48002):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_next_job(input_pResourceManager input_pJob)
+audio.miniaudio\ma_resource_manager_next_job(input_pResourceManager input_pJob)
 ```
 
 **Implementation in header:** [miniaudio.h:73038](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-73038) · [LMX adapter: audio.lm2:47992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47992)
@@ -24477,7 +24477,7 @@ MA_API ma_resource_manager_pipeline_notifications ma_resource_manager_pipeline_n
 **Call shape [`ma_resource_manager_pipeline_notifications_init`](../audio.lm2#L49713):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_pipeline_notifications_init()
+audio.miniaudio\ma_resource_manager_pipeline_notifications_init()
 ```
 
 **Implementation in header:** [miniaudio.h:69537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-69537) · [LMX adapter: audio.lm2:49708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49708)
@@ -24510,7 +24510,7 @@ MA_API ma_result ma_resource_manager_post_job ( ma_resource_manager * pResourceM
 **Call shape [`ma_resource_manager_post_job`](../audio.lm2#L47891):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_post_job(input_pResourceManager input_pJob)
+audio.miniaudio\ma_resource_manager_post_job(input_pResourceManager input_pJob)
 ```
 
 **Implementation in header:** [miniaudio.h:73023](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-73023) · [LMX adapter: audio.lm2:47880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47880)
@@ -24542,7 +24542,7 @@ MA_API ma_result ma_resource_manager_post_job_quit ( ma_resource_manager * pReso
 **Call shape [`ma_resource_manager_post_job_quit`](../audio.lm2#L51625):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_post_job_quit(input_pResourceManager)
+audio.miniaudio\ma_resource_manager_post_job_quit(input_pResourceManager)
 ```
 
 **Implementation in header:** [miniaudio.h:73032](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-73032) · [LMX adapter: audio.lm2:51617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51617)
@@ -24575,7 +24575,7 @@ MA_API ma_result ma_resource_manager_process_job ( ma_resource_manager * pResour
 **Call shape [`ma_resource_manager_process_job`](../audio.lm2#L48012):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_process_job(input_pResourceManager input_pJob)
+audio.miniaudio\ma_resource_manager_process_job(input_pResourceManager input_pJob)
 ```
 
 **Implementation in header:** [miniaudio.h:73652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-73652) · [LMX adapter: audio.lm2:47992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47992)
@@ -24607,7 +24607,7 @@ MA_API ma_result ma_resource_manager_process_next_job ( ma_resource_manager * pR
 **Call shape [`ma_resource_manager_process_next_job`](../audio.lm2#L51634):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_process_next_job(input_pResourceManager)
+audio.miniaudio\ma_resource_manager_process_next_job(input_pResourceManager)
 ```
 
 **Implementation in header:** [miniaudio.h:73661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-73661) · [LMX adapter: audio.lm2:51617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51617)
@@ -24645,7 +24645,7 @@ MA_API ma_result ma_resource_manager_register_decoded_data ( ma_resource_manager
 **Call shape [`ma_resource_manager_register_decoded_data`](../audio.lm2#L47308):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_register_decoded_data(input_pResourceManager input_pName input_pData input_frameCount input_format input_channels input_sampleRate)
+audio.miniaudio\ma_resource_manager_register_decoded_data(input_pResourceManager input_pName input_pData input_frameCount input_format input_channels input_sampleRate)
 ```
 
 **Implementation in header:** [miniaudio.h:71974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-71974) · [LMX adapter: audio.lm2:47288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47288)
@@ -24681,7 +24681,7 @@ MA_API ma_result ma_resource_manager_register_decoded_data_w ( ma_resource_manag
 **Call shape [`ma_resource_manager_register_decoded_data_w`](../audio.lm2#L47465):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_register_decoded_data_w(input_pResourceManager input_pName input_pData input_frameCount input_format input_channels input_sampleRate)
+audio.miniaudio\ma_resource_manager_register_decoded_data_w(input_pResourceManager input_pName input_pData input_frameCount input_format input_channels input_sampleRate)
 ```
 
 **Implementation in header:** [miniaudio.h:71979](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-71979) · [LMX adapter: audio.lm2:47446](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47446)
@@ -24716,7 +24716,7 @@ MA_API ma_result ma_resource_manager_register_encoded_data ( ma_resource_manager
 **Call shape [`ma_resource_manager_register_encoded_data`](../audio.lm2#L47327):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_register_encoded_data(input_pResourceManager input_pName input_pData input_sizeInBytes)
+audio.miniaudio\ma_resource_manager_register_encoded_data(input_pResourceManager input_pName input_pData input_sizeInBytes)
 ```
 
 **Implementation in header:** [miniaudio.h:71995](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-71995) · [LMX adapter: audio.lm2:47313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47313)
@@ -24749,7 +24749,7 @@ MA_API ma_result ma_resource_manager_register_encoded_data_w ( ma_resource_manag
 **Call shape [`ma_resource_manager_register_encoded_data_w`](../audio.lm2#L47483):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_register_encoded_data_w(input_pResourceManager input_pName input_pData input_sizeInBytes)
+audio.miniaudio\ma_resource_manager_register_encoded_data_w(input_pResourceManager input_pName input_pData input_sizeInBytes)
 ```
 
 **Implementation in header:** [miniaudio.h:72000](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72000) · [LMX adapter: audio.lm2:47470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47470)
@@ -24783,7 +24783,7 @@ MA_API ma_result ma_resource_manager_register_file ( ma_resource_manager * pReso
 **Call shape [`ma_resource_manager_register_file`](../audio.lm2#L47345):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_register_file(input_pResourceManager input_pFilePath input_flags)
+audio.miniaudio\ma_resource_manager_register_file(input_pResourceManager input_pFilePath input_flags)
 ```
 
 **Implementation in header:** [miniaudio.h:71945](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-71945) · [LMX adapter: audio.lm2:47332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47332)
@@ -24815,7 +24815,7 @@ MA_API ma_result ma_resource_manager_register_file_w ( ma_resource_manager * pRe
 **Call shape [`ma_resource_manager_register_file_w`](../audio.lm2#L47500):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_register_file_w(input_pResourceManager input_pFilePath input_flags)
+audio.miniaudio\ma_resource_manager_register_file_w(input_pResourceManager input_pFilePath input_flags)
 ```
 
 **Implementation in header:** [miniaudio.h:71950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-71950) · [LMX adapter: audio.lm2:47488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47488)
@@ -24843,7 +24843,7 @@ MA_API void ma_resource_manager_uninit ( ma_resource_manager * pResourceManager 
 **Call shape [`ma_resource_manager_uninit`](../audio.lm2#L51655):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_uninit(input_pResourceManager)
+audio.miniaudio\ma_resource_manager_uninit(input_pResourceManager)
 ```
 
 **Implementation in header:** [miniaudio.h:70359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-70359) · [LMX adapter: audio.lm2:51649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51649)
@@ -24874,7 +24874,7 @@ MA_API ma_result ma_resource_manager_unregister_data ( ma_resource_manager * pRe
 **Call shape [`ma_resource_manager_unregister_data`](../audio.lm2#L47283):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_unregister_data(input_pResourceManager input_pName)
+audio.miniaudio\ma_resource_manager_unregister_data(input_pResourceManager input_pName)
 ```
 
 **Implementation in header:** [miniaudio.h:72016](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72016) · [LMX adapter: audio.lm2:47274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47274)
@@ -24905,7 +24905,7 @@ MA_API ma_result ma_resource_manager_unregister_data_w ( ma_resource_manager * p
 **Call shape [`ma_resource_manager_unregister_data_w`](../audio.lm2#L47441):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_unregister_data_w(input_pResourceManager input_pName)
+audio.miniaudio\ma_resource_manager_unregister_data_w(input_pResourceManager input_pName)
 ```
 
 **Implementation in header:** [miniaudio.h:72021](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72021) · [LMX adapter: audio.lm2:47432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47432)
@@ -24936,7 +24936,7 @@ MA_API ma_result ma_resource_manager_unregister_file ( ma_resource_manager * pRe
 **Call shape [`ma_resource_manager_unregister_file`](../audio.lm2#L47270):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_unregister_file(input_pResourceManager input_pFilePath)
+audio.miniaudio\ma_resource_manager_unregister_file(input_pResourceManager input_pFilePath)
 ```
 
 **Implementation in header:** [miniaudio.h:72006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72006) · [LMX adapter: audio.lm2:47261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47261)
@@ -24967,7 +24967,7 @@ MA_API ma_result ma_resource_manager_unregister_file_w ( ma_resource_manager * p
 **Call shape [`ma_resource_manager_unregister_file_w`](../audio.lm2#L47428):**
 
 ```lm2
-audio\miniaudio\ma_resource_manager_unregister_file_w(input_pResourceManager input_pFilePath)
+audio.miniaudio\ma_resource_manager_unregister_file_w(input_pResourceManager input_pFilePath)
 ```
 
 **Implementation in header:** [miniaudio.h:72011](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72011) · [LMX adapter: audio.lm2:47419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47419)
@@ -24999,7 +24999,7 @@ MA_API const char * ma_result_description ( ma_result result )
 **Call shape [`ma_result_description`](../audio.lm2#L39675):**
 
 ```lm2
-audio\miniaudio\ma_result_description(input_result)
+audio.miniaudio\ma_result_description(input_result)
 ```
 
 **Implementation in header:** [miniaudio.h:59125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59125) · [LMX adapter: audio.lm2:39669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39669)
@@ -25030,7 +25030,7 @@ MA_API ma_result ma_semaphore_init ( int initialValue , ma_semaphore * pSemaphor
 **Call shape [`ma_semaphore_init`](../audio.lm2#L40005):**
 
 ```lm2
-audio\miniaudio\ma_semaphore_init(input_initialValue input_pSemaphore)
+audio.miniaudio\ma_semaphore_init(input_initialValue input_pSemaphore)
 ```
 
 **Implementation in header:** [miniaudio.h:18319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18319) · [LMX adapter: audio.lm2:39997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39997)
@@ -25060,7 +25060,7 @@ MA_API ma_result ma_semaphore_release ( ma_semaphore * pSemaphore )
 **Call shape [`ma_semaphore_release`](../audio.lm2#L51698):**
 
 ```lm2
-audio\miniaudio\ma_semaphore_release(input_pSemaphore)
+audio.miniaudio\ma_semaphore_release(input_pSemaphore)
 ```
 
 **Implementation in header:** [miniaudio.h:18361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18361) · [LMX adapter: audio.lm2:51693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51693)
@@ -25088,7 +25088,7 @@ MA_API void ma_semaphore_uninit ( ma_semaphore * pSemaphore )
 **Call shape [`ma_semaphore_uninit`](../audio.lm2#L51711):**
 
 ```lm2
-audio\miniaudio\ma_semaphore_uninit(input_pSemaphore)
+audio.miniaudio\ma_semaphore_uninit(input_pSemaphore)
 ```
 
 **Implementation in header:** [miniaudio.h:18333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18333) · [LMX adapter: audio.lm2:51707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51707)
@@ -25118,7 +25118,7 @@ MA_API ma_result ma_semaphore_wait ( ma_semaphore * pSemaphore )
 **Call shape [`ma_semaphore_wait`](../audio.lm2#L51703):**
 
 ```lm2
-audio\miniaudio\ma_semaphore_wait(input_pSemaphore)
+audio.miniaudio\ma_semaphore_wait(input_pSemaphore)
 ```
 
 **Implementation in header:** [miniaudio.h:18347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18347) · [LMX adapter: audio.lm2:51693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51693)
@@ -25151,7 +25151,7 @@ MA_API void ma_silence_pcm_frames ( void * p , ma_uint64 frameCount , ma_format 
 **Call shape [`ma_silence_pcm_frames`](../audio.lm2#L41225):**
 
 ```lm2
-audio\miniaudio\ma_silence_pcm_frames(input_p input_frameCount input_format input_channels)
+audio.miniaudio\ma_silence_pcm_frames(input_p input_frameCount input_format input_channels)
 ```
 
 <details>
@@ -25192,7 +25192,7 @@ MA_API ma_result ma_slot_allocator_alloc ( ma_slot_allocator * pAllocator , ma_u
 **Call shape [`ma_slot_allocator_alloc`](../audio.lm2#L48051):**
 
 ```lm2
-audio\miniaudio\ma_slot_allocator_alloc(input_pAllocator input_pSlot)
+audio.miniaudio\ma_slot_allocator_alloc(input_pAllocator input_pSlot)
 ```
 
 **Implementation in header:** [miniaudio.h:18813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18813) · [LMX adapter: audio.lm2:48043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48043)
@@ -25222,7 +25222,7 @@ MA_API ma_slot_allocator_config ma_slot_allocator_config_init ( ma_uint32 capaci
 **Call shape [`ma_slot_allocator_config_init`](../audio.lm2#L39718):**
 
 ```lm2
-audio\miniaudio\ma_slot_allocator_config_init(input_capacity)
+audio.miniaudio\ma_slot_allocator_config_init(input_capacity)
 ```
 
 **Implementation in header:** [miniaudio.h:18660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18660) · [LMX adapter: audio.lm2:39713](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39713)
@@ -25253,7 +25253,7 @@ MA_API ma_result ma_slot_allocator_free ( ma_slot_allocator * pAllocator , ma_ui
 **Call shape [`ma_slot_allocator_free`](../audio.lm2#L48025):**
 
 ```lm2
-audio\miniaudio\ma_slot_allocator_free(input_pAllocator input_slot)
+audio.miniaudio\ma_slot_allocator_free(input_pAllocator input_slot)
 ```
 
 **Implementation in header:** [miniaudio.h:18879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18879) · [LMX adapter: audio.lm2:48017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48017)
@@ -25284,7 +25284,7 @@ MA_API ma_result ma_slot_allocator_get_heap_size ( const ma_slot_allocator_confi
 **Call shape [`ma_slot_allocator_get_heap_size`](../audio.lm2#L43421):**
 
 ```lm2
-audio\miniaudio\ma_slot_allocator_get_heap_size(input_pConfig input_pHeapSizeInBytes)
+audio.miniaudio\ma_slot_allocator_get_heap_size(input_pConfig input_pHeapSizeInBytes)
 ```
 
 <a id="worked-capi_001e15fcf997029e"></a>
@@ -25294,11 +25294,11 @@ Configure 64 slots for simultaneous voices and check a 1024-byte budget for book
 
 ```lm2
 VoiceSlots:
-    const: slots :@audio\miniaudio\ma_slot_allocator_config
+    const: slots :@audio.miniaudio\ma_slot_allocator_config
     return: int
     run:
         bytes :size_t 0
-        status :audio\miniaudio\ma_result audio\miniaudio\ma_slot_allocator_get_heap_size(slots, @bytes)
+        status :audio.miniaudio\ma_result audio.miniaudio\ma_slot_allocator_get_heap_size(slots, @bytes)
         if: status != 0
             return: 0
         return: bytes <= 1024
@@ -25335,7 +25335,7 @@ MA_API ma_result ma_slot_allocator_init ( const ma_slot_allocator_config * pConf
 **Call shape [`ma_slot_allocator_init`](../audio.lm2#L43407):**
 
 ```lm2
-audio\miniaudio\ma_slot_allocator_init(input_pConfig input_pAllocationCallbacks input_pAllocator)
+audio.miniaudio\ma_slot_allocator_init(input_pConfig input_pAllocationCallbacks input_pAllocator)
 ```
 
 **Implementation in header:** [miniaudio.h:18772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18772) · [LMX adapter: audio.lm2:43395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43395)
@@ -25367,7 +25367,7 @@ MA_API ma_result ma_slot_allocator_init_preallocated ( const ma_slot_allocator_c
 **Call shape [`ma_slot_allocator_init_preallocated`](../audio.lm2#L43390):**
 
 ```lm2
-audio\miniaudio\ma_slot_allocator_init_preallocated(input_pConfig input_pHeap input_pAllocator)
+audio.miniaudio\ma_slot_allocator_init_preallocated(input_pConfig input_pHeap input_pAllocator)
 ```
 
 **Implementation in header:** [miniaudio.h:18742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18742) · [LMX adapter: audio.lm2:43378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43378)
@@ -25396,7 +25396,7 @@ MA_API void ma_slot_allocator_uninit ( ma_slot_allocator * pAllocator , const ma
 **Call shape [`ma_slot_allocator_uninit`](../audio.lm2#L48038):**
 
 ```lm2
-audio\miniaudio\ma_slot_allocator_uninit(input_pAllocator input_pAllocationCallbacks)
+audio.miniaudio\ma_slot_allocator_uninit(input_pAllocator input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [miniaudio.h:18802](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18802) · [LMX adapter: audio.lm2:48030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48030)
@@ -25426,7 +25426,7 @@ MA_API ma_bool32 ma_sound_at_end ( const ma_sound * pSound )
 **Call shape [`ma_sound_at_end`](../audio.lm2#L50421):**
 
 ```lm2
-audio\miniaudio\ma_sound_at_end(input_pSound)
+audio.miniaudio\ma_sound_at_end(input_pSound)
 ```
 
 **Implementation in header:** [miniaudio.h:79685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79685) · [LMX adapter: audio.lm2:50415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50415)
@@ -25456,7 +25456,7 @@ MA_API ma_sound_config ma_sound_config_init ( void )
 **Call shape [`ma_sound_config_init`](../audio.lm2#L49722):**
 
 ```lm2
-audio\miniaudio\ma_sound_config_init()
+audio.miniaudio\ma_sound_config_init()
 ```
 
 **Implementation in header:** [miniaudio.h:77677](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-77677) · [LMX adapter: audio.lm2:49716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49716)
@@ -25488,7 +25488,7 @@ MA_API ma_sound_config ma_sound_config_init_2 ( ma_engine * pEngine )
 **Call shape [`ma_sound_config_init_2`](../audio.lm2#L51179):**
 
 ```lm2
-audio\miniaudio\ma_sound_config_init_2(input_pEngine)
+audio.miniaudio\ma_sound_config_init_2(input_pEngine)
 ```
 
 **Implementation in header:** [miniaudio.h:77682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-77682) · [LMX adapter: audio.lm2:51172](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51172)
@@ -25518,7 +25518,7 @@ MA_API ma_attenuation_model ma_sound_get_attenuation_model ( const ma_sound * pS
 **Call shape [`ma_sound_get_attenuation_model`](../audio.lm2#L50411):**
 
 ```lm2
-audio\miniaudio\ma_sound_get_attenuation_model(input_pSound)
+audio.miniaudio\ma_sound_get_attenuation_model(input_pSound)
 ```
 
 **Implementation in header:** [miniaudio.h:79321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79321) · [LMX adapter: audio.lm2:50405](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50405)
@@ -25549,7 +25549,7 @@ MA_API void ma_sound_get_cone ( const ma_sound * pSound , float * pInnerAngleInR
 **Call shape [`ma_sound_get_cone`](../audio.lm2#L43474):**
 
 ```lm2
-audio\miniaudio\ma_sound_get_cone(input_pSound input_pInnerAngleInRadians input_pOuterAngleInRadians input_pOuterGain)
+audio.miniaudio\ma_sound_get_cone(input_pSound input_pInnerAngleInRadians input_pOuterAngleInRadians input_pOuterGain)
 ```
 
 **Implementation in header:** [miniaudio.h:79447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79447) · [LMX adapter: audio.lm2:43465](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43465)
@@ -25579,7 +25579,7 @@ MA_API float ma_sound_get_current_fade_volume ( const ma_sound * pSound )
 **Call shape [`ma_sound_get_current_fade_volume`](../audio.lm2#L50341):**
 
 ```lm2
-audio\miniaudio\ma_sound_get_current_fade_volume(input_pSound)
+audio.miniaudio\ma_sound_get_current_fade_volume(input_pSound)
 ```
 
 **Implementation in header:** [miniaudio.h:79553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79553) · [LMX adapter: audio.lm2:50335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50335)
@@ -25610,7 +25610,7 @@ MA_API ma_result ma_sound_get_cursor_in_pcm_frames ( const ma_sound * pSound , m
 **Call shape [`ma_sound_get_cursor_in_pcm_frames`](../audio.lm2#L43507):**
 
 ```lm2
-audio\miniaudio\ma_sound_get_cursor_in_pcm_frames(input_pSound input_pCursor)
+audio.miniaudio\ma_sound_get_cursor_in_pcm_frames(input_pSound input_pCursor)
 ```
 
 **Implementation in header:** [miniaudio.h:79770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79770) · [LMX adapter: audio.lm2:43499](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43499)
@@ -25641,7 +25641,7 @@ MA_API ma_result ma_sound_get_cursor_in_seconds ( const ma_sound * pSound , floa
 **Call shape [`ma_sound_get_cursor_in_seconds`](../audio.lm2#L43448):**
 
 ```lm2
-audio\miniaudio\ma_sound_get_cursor_in_seconds(input_pSound input_pCursor)
+audio.miniaudio\ma_sound_get_cursor_in_seconds(input_pSound input_pCursor)
 ```
 
 **Implementation in header:** [miniaudio.h:79806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79806) · [LMX adapter: audio.lm2:43440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43440)
@@ -25676,7 +25676,7 @@ MA_API ma_result ma_sound_get_data_format ( const ma_sound * pSound , ma_format 
 **Call shape [`ma_sound_get_data_format`](../audio.lm2#L43494):**
 
 ```lm2
-audio\miniaudio\ma_sound_get_data_format(input_pSound input_pFormat input_pChannels input_pSampleRate input_pChannelMap input_channelMapCap)
+audio.miniaudio\ma_sound_get_data_format(input_pSound input_pFormat input_pChannels input_pSampleRate input_pChannelMap input_channelMapCap)
 ```
 
 **Implementation in header:** [miniaudio.h:79737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79737) · [LMX adapter: audio.lm2:43479](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43479)
@@ -25706,7 +25706,7 @@ MA_API ma_data_source * ma_sound_get_data_source ( const ma_sound * pSound )
 **Call shape [`ma_sound_get_data_source`](../audio.lm2#L50529):**
 
 ```lm2
-audio\miniaudio\ma_sound_get_data_source(input_pSound)
+audio.miniaudio\ma_sound_get_data_source(input_pSound)
 ```
 
 **Implementation in header:** [miniaudio.h:79011](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79011) · [LMX adapter: audio.lm2:50523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50523)
@@ -25736,7 +25736,7 @@ MA_API ma_vec3f ma_sound_get_direction ( const ma_sound * pSound )
 **Call shape [`ma_sound_get_direction`](../audio.lm2#L50501):**
 
 ```lm2
-audio\miniaudio\ma_sound_get_direction(input_pSound)
+audio.miniaudio\ma_sound_get_direction(input_pSound)
 ```
 
 **Implementation in header:** [miniaudio.h:79285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79285) · [LMX adapter: audio.lm2:50495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50495)
@@ -25766,7 +25766,7 @@ MA_API ma_vec3f ma_sound_get_direction_to_listener ( const ma_sound * pSound )
 **Call shape [`ma_sound_get_direction_to_listener`](../audio.lm2#L50507):**
 
 ```lm2
-audio\miniaudio\ma_sound_get_direction_to_listener(input_pSound)
+audio.miniaudio\ma_sound_get_direction_to_listener(input_pSound)
 ```
 
 **Implementation in header:** [miniaudio.h:79239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79239) · [LMX adapter: audio.lm2:50495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50495)
@@ -25796,7 +25796,7 @@ MA_API float ma_sound_get_directional_attenuation_factor ( const ma_sound * pSou
 **Call shape [`ma_sound_get_directional_attenuation_factor`](../audio.lm2#L50347):**
 
 ```lm2
-audio\miniaudio\ma_sound_get_directional_attenuation_factor(input_pSound)
+audio.miniaudio\ma_sound_get_directional_attenuation_factor(input_pSound)
 ```
 
 **Implementation in header:** [miniaudio.h:79495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79495) · [LMX adapter: audio.lm2:50335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50335)
@@ -25826,7 +25826,7 @@ MA_API float ma_sound_get_doppler_factor ( const ma_sound * pSound )
 **Call shape [`ma_sound_get_doppler_factor`](../audio.lm2#L50353):**
 
 ```lm2
-audio\miniaudio\ma_sound_get_doppler_factor(input_pSound)
+audio.miniaudio\ma_sound_get_doppler_factor(input_pSound)
 ```
 
 **Implementation in header:** [miniaudio.h:79477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79477) · [LMX adapter: audio.lm2:50335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50335)
@@ -25856,7 +25856,7 @@ MA_API ma_engine * ma_sound_get_engine ( const ma_sound * pSound )
 **Call shape [`ma_sound_get_engine`](../audio.lm2#L50539):**
 
 ```lm2
-audio\miniaudio\ma_sound_get_engine(input_pSound)
+audio.miniaudio\ma_sound_get_engine(input_pSound)
 ```
 
 **Implementation in header:** [miniaudio.h:79002](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79002) · [LMX adapter: audio.lm2:50533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50533)
@@ -25887,7 +25887,7 @@ MA_API ma_result ma_sound_get_length_in_pcm_frames ( const ma_sound * pSound , m
 **Call shape [`ma_sound_get_length_in_pcm_frames`](../audio.lm2#L43519):**
 
 ```lm2
-audio\miniaudio\ma_sound_get_length_in_pcm_frames(input_pSound input_pLength)
+audio.miniaudio\ma_sound_get_length_in_pcm_frames(input_pSound input_pLength)
 ```
 
 **Implementation in header:** [miniaudio.h:79792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79792) · [LMX adapter: audio.lm2:43511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43511)
@@ -25918,7 +25918,7 @@ MA_API ma_result ma_sound_get_length_in_seconds ( const ma_sound * pSound , floa
 **Call shape [`ma_sound_get_length_in_seconds`](../audio.lm2#L43460):**
 
 ```lm2
-audio\miniaudio\ma_sound_get_length_in_seconds(input_pSound input_pLength)
+audio.miniaudio\ma_sound_get_length_in_seconds(input_pSound input_pLength)
 ```
 
 **Implementation in header:** [miniaudio.h:79832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79832) · [LMX adapter: audio.lm2:43452](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43452)
@@ -25948,7 +25948,7 @@ MA_API ma_uint32 ma_sound_get_listener_index ( const ma_sound * pSound )
 **Call shape [`ma_sound_get_listener_index`](../audio.lm2#L50469):**
 
 ```lm2
-audio\miniaudio\ma_sound_get_listener_index(input_pSound)
+audio.miniaudio\ma_sound_get_listener_index(input_pSound)
 ```
 
 **Implementation in header:** [miniaudio.h:79222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79222) · [LMX adapter: audio.lm2:50463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50463)
@@ -25978,7 +25978,7 @@ MA_API float ma_sound_get_max_distance ( const ma_sound * pSound )
 **Call shape [`ma_sound_get_max_distance`](../audio.lm2#L50359):**
 
 ```lm2
-audio\miniaudio\ma_sound_get_max_distance(input_pSound)
+audio.miniaudio\ma_sound_get_max_distance(input_pSound)
 ```
 
 **Implementation in header:** [miniaudio.h:79429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79429) · [LMX adapter: audio.lm2:50335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50335)
@@ -26008,7 +26008,7 @@ MA_API float ma_sound_get_max_gain ( const ma_sound * pSound )
 **Call shape [`ma_sound_get_max_gain`](../audio.lm2#L50365):**
 
 ```lm2
-audio\miniaudio\ma_sound_get_max_gain(input_pSound)
+audio.miniaudio\ma_sound_get_max_gain(input_pSound)
 ```
 
 **Implementation in header:** [miniaudio.h:79393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79393) · [LMX adapter: audio.lm2:50335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50335)
@@ -26038,7 +26038,7 @@ MA_API float ma_sound_get_min_distance ( const ma_sound * pSound )
 **Call shape [`ma_sound_get_min_distance`](../audio.lm2#L50371):**
 
 ```lm2
-audio\miniaudio\ma_sound_get_min_distance(input_pSound)
+audio.miniaudio\ma_sound_get_min_distance(input_pSound)
 ```
 
 **Implementation in header:** [miniaudio.h:79411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79411) · [LMX adapter: audio.lm2:50335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50335)
@@ -26068,7 +26068,7 @@ MA_API float ma_sound_get_min_gain ( const ma_sound * pSound )
 **Call shape [`ma_sound_get_min_gain`](../audio.lm2#L50377):**
 
 ```lm2
-audio\miniaudio\ma_sound_get_min_gain(input_pSound)
+audio.miniaudio\ma_sound_get_min_gain(input_pSound)
 ```
 
 **Implementation in header:** [miniaudio.h:79375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79375) · [LMX adapter: audio.lm2:50335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50335)
@@ -26098,7 +26098,7 @@ MA_API float ma_sound_get_pan ( const ma_sound * pSound )
 **Call shape [`ma_sound_get_pan`](../audio.lm2#L50383):**
 
 ```lm2
-audio\miniaudio\ma_sound_get_pan(input_pSound)
+audio.miniaudio\ma_sound_get_pan(input_pSound)
 ```
 
 **Implementation in header:** [miniaudio.h:79137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79137) · [LMX adapter: audio.lm2:50335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50335)
@@ -26128,7 +26128,7 @@ MA_API ma_pan_mode ma_sound_get_pan_mode ( const ma_sound * pSound )
 **Call shape [`ma_sound_get_pan_mode`](../audio.lm2#L50449):**
 
 ```lm2
-audio\miniaudio\ma_sound_get_pan_mode(input_pSound)
+audio.miniaudio\ma_sound_get_pan_mode(input_pSound)
 ```
 
 **Implementation in header:** [miniaudio.h:79155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79155) · [LMX adapter: audio.lm2:50443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50443)
@@ -26158,7 +26158,7 @@ MA_API ma_uint32 ma_sound_get_pinned_listener_index ( const ma_sound * pSound )
 **Call shape [`ma_sound_get_pinned_listener_index`](../audio.lm2#L50475):**
 
 ```lm2
-audio\miniaudio\ma_sound_get_pinned_listener_index(input_pSound)
+audio.miniaudio\ma_sound_get_pinned_listener_index(input_pSound)
 ```
 
 **Implementation in header:** [miniaudio.h:79213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79213) · [LMX adapter: audio.lm2:50463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50463)
@@ -26188,7 +26188,7 @@ MA_API float ma_sound_get_pitch ( const ma_sound * pSound )
 **Call shape [`ma_sound_get_pitch`](../audio.lm2#L50389):**
 
 ```lm2
-audio\miniaudio\ma_sound_get_pitch(input_pSound)
+audio.miniaudio\ma_sound_get_pitch(input_pSound)
 ```
 
 **Implementation in header:** [miniaudio.h:79177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79177) · [LMX adapter: audio.lm2:50335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50335)
@@ -26218,7 +26218,7 @@ MA_API ma_vec3f ma_sound_get_position ( const ma_sound * pSound )
 **Call shape [`ma_sound_get_position`](../audio.lm2#L50513):**
 
 ```lm2
-audio\miniaudio\ma_sound_get_position(input_pSound)
+audio.miniaudio\ma_sound_get_position(input_pSound)
 ```
 
 **Implementation in header:** [miniaudio.h:79267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79267) · [LMX adapter: audio.lm2:50495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50495)
@@ -26248,7 +26248,7 @@ MA_API ma_positioning ma_sound_get_positioning ( const ma_sound * pSound )
 **Call shape [`ma_sound_get_positioning`](../audio.lm2#L50459):**
 
 ```lm2
-audio\miniaudio\ma_sound_get_positioning(input_pSound)
+audio.miniaudio\ma_sound_get_positioning(input_pSound)
 ```
 
 **Implementation in header:** [miniaudio.h:79339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79339) · [LMX adapter: audio.lm2:50453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50453)
@@ -26278,7 +26278,7 @@ MA_API float ma_sound_get_rolloff ( const ma_sound * pSound )
 **Call shape [`ma_sound_get_rolloff`](../audio.lm2#L50395):**
 
 ```lm2
-audio\miniaudio\ma_sound_get_rolloff(input_pSound)
+audio.miniaudio\ma_sound_get_rolloff(input_pSound)
 ```
 
 **Implementation in header:** [miniaudio.h:79357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79357) · [LMX adapter: audio.lm2:50335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50335)
@@ -26308,7 +26308,7 @@ MA_API ma_uint64 ma_sound_get_time_in_milliseconds ( const ma_sound * pSound )
 **Call shape [`ma_sound_get_time_in_milliseconds`](../audio.lm2#L50485):**
 
 ```lm2
-audio\miniaudio\ma_sound_get_time_in_milliseconds(input_pSound)
+audio.miniaudio\ma_sound_get_time_in_milliseconds(input_pSound)
 ```
 
 **Implementation in header:** [miniaudio.h:79646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79646) · [LMX adapter: audio.lm2:50479](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50479)
@@ -26338,7 +26338,7 @@ MA_API ma_uint64 ma_sound_get_time_in_pcm_frames ( const ma_sound * pSound )
 **Call shape [`ma_sound_get_time_in_pcm_frames`](../audio.lm2#L50491):**
 
 ```lm2
-audio\miniaudio\ma_sound_get_time_in_pcm_frames(input_pSound)
+audio.miniaudio\ma_sound_get_time_in_pcm_frames(input_pSound)
 ```
 
 **Implementation in header:** [miniaudio.h:79637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79637) · [LMX adapter: audio.lm2:50479](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50479)
@@ -26368,7 +26368,7 @@ MA_API ma_vec3f ma_sound_get_velocity ( const ma_sound * pSound )
 **Call shape [`ma_sound_get_velocity`](../audio.lm2#L50519):**
 
 ```lm2
-audio\miniaudio\ma_sound_get_velocity(input_pSound)
+audio.miniaudio\ma_sound_get_velocity(input_pSound)
 ```
 
 **Implementation in header:** [miniaudio.h:79303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79303) · [LMX adapter: audio.lm2:50495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50495)
@@ -26398,7 +26398,7 @@ MA_API float ma_sound_get_volume ( const ma_sound * pSound )
 **Call shape [`ma_sound_get_volume`](../audio.lm2#L50401):**
 
 ```lm2
-audio\miniaudio\ma_sound_get_volume(input_pSound)
+audio.miniaudio\ma_sound_get_volume(input_pSound)
 ```
 
 **Implementation in header:** [miniaudio.h:79115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79115) · [LMX adapter: audio.lm2:50335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50335)
@@ -26428,7 +26428,7 @@ MA_API ma_sound_group_config ma_sound_group_config_init ( void )
 **Call shape [`ma_sound_group_config_init`](../audio.lm2#L49731):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_config_init()
+audio.miniaudio\ma_sound_group_config_init()
 ```
 
 **Implementation in header:** [miniaudio.h:77704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-77704) · [LMX adapter: audio.lm2:49725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49725)
@@ -26460,7 +26460,7 @@ MA_API ma_sound_group_config ma_sound_group_config_init_2 ( ma_engine * pEngine 
 **Call shape [`ma_sound_group_config_init_2`](../audio.lm2#L51190):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_config_init_2(input_pEngine)
+audio.miniaudio\ma_sound_group_config_init_2(input_pEngine)
 ```
 
 **Implementation in header:** [miniaudio.h:77709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-77709) · [LMX adapter: audio.lm2:51183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51183)
@@ -26490,7 +26490,7 @@ MA_API ma_attenuation_model ma_sound_group_get_attenuation_model ( const ma_soun
 **Call shape [`ma_sound_group_get_attenuation_model`](../audio.lm2#L50614):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_get_attenuation_model(input_pGroup)
+audio.miniaudio\ma_sound_group_get_attenuation_model(input_pGroup)
 ```
 
 **Implementation in header:** [miniaudio.h:80028](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-80028) · [LMX adapter: audio.lm2:50608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50608)
@@ -26521,7 +26521,7 @@ MA_API void ma_sound_group_get_cone ( const ma_sound_group * pGroup , float * pI
 **Call shape [`ma_sound_group_get_cone`](../audio.lm2#L43435):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_get_cone(input_pGroup input_pInnerAngleInRadians input_pOuterAngleInRadians input_pOuterGain)
+audio.miniaudio\ma_sound_group_get_cone(input_pGroup input_pInnerAngleInRadians input_pOuterAngleInRadians input_pOuterGain)
 ```
 
 **Implementation in header:** [miniaudio.h:80098](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-80098) · [LMX adapter: audio.lm2:43426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43426)
@@ -26551,7 +26551,7 @@ MA_API float ma_sound_group_get_current_fade_volume ( ma_sound_group * pGroup )
 **Call shape [`ma_sound_group_get_current_fade_volume`](../audio.lm2#L51773):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_get_current_fade_volume(input_pGroup)
+audio.miniaudio\ma_sound_group_get_current_fade_volume(input_pGroup)
 ```
 
 **Implementation in header:** [miniaudio.h:80133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-80133) · [LMX adapter: audio.lm2:51767](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51767)
@@ -26581,7 +26581,7 @@ MA_API ma_vec3f ma_sound_group_get_direction ( const ma_sound_group * pGroup )
 **Call shape [`ma_sound_group_get_direction`](../audio.lm2#L50686):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_get_direction(input_pGroup)
+audio.miniaudio\ma_sound_group_get_direction(input_pGroup)
 ```
 
 **Implementation in header:** [miniaudio.h:80008](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-80008) · [LMX adapter: audio.lm2:50680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50680)
@@ -26611,7 +26611,7 @@ MA_API ma_vec3f ma_sound_group_get_direction_to_listener ( const ma_sound_group 
 **Call shape [`ma_sound_group_get_direction_to_listener`](../audio.lm2#L50692):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_get_direction_to_listener(input_pGroup)
+audio.miniaudio\ma_sound_group_get_direction_to_listener(input_pGroup)
 ```
 
 **Implementation in header:** [miniaudio.h:79988](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79988) · [LMX adapter: audio.lm2:50680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50680)
@@ -26641,7 +26641,7 @@ MA_API float ma_sound_group_get_directional_attenuation_factor ( const ma_sound_
 **Call shape [`ma_sound_group_get_directional_attenuation_factor`](../audio.lm2#L50550):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_get_directional_attenuation_factor(input_pGroup)
+audio.miniaudio\ma_sound_group_get_directional_attenuation_factor(input_pGroup)
 ```
 
 **Implementation in header:** [miniaudio.h:80118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-80118) · [LMX adapter: audio.lm2:50544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50544)
@@ -26671,7 +26671,7 @@ MA_API float ma_sound_group_get_doppler_factor ( const ma_sound_group * pGroup )
 **Call shape [`ma_sound_group_get_doppler_factor`](../audio.lm2#L50556):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_get_doppler_factor(input_pGroup)
+audio.miniaudio\ma_sound_group_get_doppler_factor(input_pGroup)
 ```
 
 **Implementation in header:** [miniaudio.h:80108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-80108) · [LMX adapter: audio.lm2:50544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50544)
@@ -26701,7 +26701,7 @@ MA_API ma_engine * ma_sound_group_get_engine ( const ma_sound_group * pGroup )
 **Call shape [`ma_sound_group_get_engine`](../audio.lm2#L50714):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_get_engine(input_pGroup)
+audio.miniaudio\ma_sound_group_get_engine(input_pGroup)
 ```
 
 **Implementation in header:** [miniaudio.h:79908](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79908) · [LMX adapter: audio.lm2:50708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50708)
@@ -26731,7 +26731,7 @@ MA_API ma_uint32 ma_sound_group_get_listener_index ( const ma_sound_group * pGro
 **Call shape [`ma_sound_group_get_listener_index`](../audio.lm2#L50660):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_get_listener_index(input_pGroup)
+audio.miniaudio\ma_sound_group_get_listener_index(input_pGroup)
 ```
 
 **Implementation in header:** [miniaudio.h:79983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79983) · [LMX adapter: audio.lm2:50654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50654)
@@ -26761,7 +26761,7 @@ MA_API float ma_sound_group_get_max_distance ( const ma_sound_group * pGroup )
 **Call shape [`ma_sound_group_get_max_distance`](../audio.lm2#L50562):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_get_max_distance(input_pGroup)
+audio.miniaudio\ma_sound_group_get_max_distance(input_pGroup)
 ```
 
 **Implementation in header:** [miniaudio.h:80088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-80088) · [LMX adapter: audio.lm2:50544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50544)
@@ -26791,7 +26791,7 @@ MA_API float ma_sound_group_get_max_gain ( const ma_sound_group * pGroup )
 **Call shape [`ma_sound_group_get_max_gain`](../audio.lm2#L50568):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_get_max_gain(input_pGroup)
+audio.miniaudio\ma_sound_group_get_max_gain(input_pGroup)
 ```
 
 **Implementation in header:** [miniaudio.h:80068](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-80068) · [LMX adapter: audio.lm2:50544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50544)
@@ -26821,7 +26821,7 @@ MA_API float ma_sound_group_get_min_distance ( const ma_sound_group * pGroup )
 **Call shape [`ma_sound_group_get_min_distance`](../audio.lm2#L50574):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_get_min_distance(input_pGroup)
+audio.miniaudio\ma_sound_group_get_min_distance(input_pGroup)
 ```
 
 **Implementation in header:** [miniaudio.h:80078](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-80078) · [LMX adapter: audio.lm2:50544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50544)
@@ -26851,7 +26851,7 @@ MA_API float ma_sound_group_get_min_gain ( const ma_sound_group * pGroup )
 **Call shape [`ma_sound_group_get_min_gain`](../audio.lm2#L50580):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_get_min_gain(input_pGroup)
+audio.miniaudio\ma_sound_group_get_min_gain(input_pGroup)
 ```
 
 **Implementation in header:** [miniaudio.h:80058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-80058) · [LMX adapter: audio.lm2:50544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50544)
@@ -26881,7 +26881,7 @@ MA_API float ma_sound_group_get_pan ( const ma_sound_group * pGroup )
 **Call shape [`ma_sound_group_get_pan`](../audio.lm2#L50586):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_get_pan(input_pGroup)
+audio.miniaudio\ma_sound_group_get_pan(input_pGroup)
 ```
 
 **Implementation in header:** [miniaudio.h:79938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79938) · [LMX adapter: audio.lm2:50544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50544)
@@ -26911,7 +26911,7 @@ MA_API ma_pan_mode ma_sound_group_get_pan_mode ( const ma_sound_group * pGroup )
 **Call shape [`ma_sound_group_get_pan_mode`](../audio.lm2#L50640):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_get_pan_mode(input_pGroup)
+audio.miniaudio\ma_sound_group_get_pan_mode(input_pGroup)
 ```
 
 **Implementation in header:** [miniaudio.h:79948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79948) · [LMX adapter: audio.lm2:50634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50634)
@@ -26941,7 +26941,7 @@ MA_API ma_uint32 ma_sound_group_get_pinned_listener_index ( const ma_sound_group
 **Call shape [`ma_sound_group_get_pinned_listener_index`](../audio.lm2#L50666):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_get_pinned_listener_index(input_pGroup)
+audio.miniaudio\ma_sound_group_get_pinned_listener_index(input_pGroup)
 ```
 
 **Implementation in header:** [miniaudio.h:79978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79978) · [LMX adapter: audio.lm2:50654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50654)
@@ -26971,7 +26971,7 @@ MA_API float ma_sound_group_get_pitch ( const ma_sound_group * pGroup )
 **Call shape [`ma_sound_group_get_pitch`](../audio.lm2#L50592):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_get_pitch(input_pGroup)
+audio.miniaudio\ma_sound_group_get_pitch(input_pGroup)
 ```
 
 **Implementation in header:** [miniaudio.h:79958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79958) · [LMX adapter: audio.lm2:50544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50544)
@@ -27001,7 +27001,7 @@ MA_API ma_vec3f ma_sound_group_get_position ( const ma_sound_group * pGroup )
 **Call shape [`ma_sound_group_get_position`](../audio.lm2#L50698):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_get_position(input_pGroup)
+audio.miniaudio\ma_sound_group_get_position(input_pGroup)
 ```
 
 **Implementation in header:** [miniaudio.h:79998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79998) · [LMX adapter: audio.lm2:50680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50680)
@@ -27031,7 +27031,7 @@ MA_API ma_positioning ma_sound_group_get_positioning ( const ma_sound_group * pG
 **Call shape [`ma_sound_group_get_positioning`](../audio.lm2#L50650):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_get_positioning(input_pGroup)
+audio.miniaudio\ma_sound_group_get_positioning(input_pGroup)
 ```
 
 **Implementation in header:** [miniaudio.h:80038](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-80038) · [LMX adapter: audio.lm2:50644](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50644)
@@ -27061,7 +27061,7 @@ MA_API float ma_sound_group_get_rolloff ( const ma_sound_group * pGroup )
 **Call shape [`ma_sound_group_get_rolloff`](../audio.lm2#L50598):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_get_rolloff(input_pGroup)
+audio.miniaudio\ma_sound_group_get_rolloff(input_pGroup)
 ```
 
 **Implementation in header:** [miniaudio.h:80048](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-80048) · [LMX adapter: audio.lm2:50544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50544)
@@ -27091,7 +27091,7 @@ MA_API ma_uint64 ma_sound_group_get_time_in_pcm_frames ( const ma_sound_group * 
 **Call shape [`ma_sound_group_get_time_in_pcm_frames`](../audio.lm2#L50676):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_get_time_in_pcm_frames(input_pGroup)
+audio.miniaudio\ma_sound_group_get_time_in_pcm_frames(input_pGroup)
 ```
 
 **Implementation in header:** [miniaudio.h:80163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-80163) · [LMX adapter: audio.lm2:50670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50670)
@@ -27121,7 +27121,7 @@ MA_API ma_vec3f ma_sound_group_get_velocity ( const ma_sound_group * pGroup )
 **Call shape [`ma_sound_group_get_velocity`](../audio.lm2#L50704):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_get_velocity(input_pGroup)
+audio.miniaudio\ma_sound_group_get_velocity(input_pGroup)
 ```
 
 **Implementation in header:** [miniaudio.h:80018](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-80018) · [LMX adapter: audio.lm2:50680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50680)
@@ -27151,7 +27151,7 @@ MA_API float ma_sound_group_get_volume ( const ma_sound_group * pGroup )
 **Call shape [`ma_sound_group_get_volume`](../audio.lm2#L50604):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_get_volume(input_pGroup)
+audio.miniaudio\ma_sound_group_get_volume(input_pGroup)
 ```
 
 **Implementation in header:** [miniaudio.h:79928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79928) · [LMX adapter: audio.lm2:50544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50544)
@@ -27184,7 +27184,7 @@ MA_API ma_result ma_sound_group_init ( ma_engine * pEngine , ma_uint32 flags , m
 **Call shape [`ma_sound_group_init`](../audio.lm2#L45192):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_init(input_pEngine input_flags input_pParentGroup input_pGroup)
+audio.miniaudio\ma_sound_group_init(input_pEngine input_flags input_pParentGroup input_pGroup)
 ```
 
 **Implementation in header:** [miniaudio.h:79864](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79864) · [LMX adapter: audio.lm2:45178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45178)
@@ -27216,7 +27216,7 @@ MA_API ma_result ma_sound_group_init_ex ( ma_engine * pEngine , const ma_sound_g
 **Call shape [`ma_sound_group_init_ex`](../audio.lm2#L45287):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_init_ex(input_pEngine input_pConfig input_pGroup)
+audio.miniaudio\ma_sound_group_init_ex(input_pEngine input_pConfig input_pGroup)
 ```
 
 **Implementation in header:** [miniaudio.h:79872](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79872) · [LMX adapter: audio.lm2:45275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45275)
@@ -27246,7 +27246,7 @@ MA_API ma_bool32 ma_sound_group_is_playing ( const ma_sound_group * pGroup )
 **Call shape [`ma_sound_group_is_playing`](../audio.lm2#L50624):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_is_playing(input_pGroup)
+audio.miniaudio\ma_sound_group_is_playing(input_pGroup)
 ```
 
 **Implementation in header:** [miniaudio.h:80158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-80158) · [LMX adapter: audio.lm2:50618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50618)
@@ -27276,7 +27276,7 @@ MA_API ma_bool32 ma_sound_group_is_spatialization_enabled ( const ma_sound_group
 **Call shape [`ma_sound_group_is_spatialization_enabled`](../audio.lm2#L50630):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_is_spatialization_enabled(input_pGroup)
+audio.miniaudio\ma_sound_group_is_spatialization_enabled(input_pGroup)
 ```
 
 **Implementation in header:** [miniaudio.h:79968](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79968) · [LMX adapter: audio.lm2:50618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50618)
@@ -27305,7 +27305,7 @@ MA_API void ma_sound_group_set_attenuation_model ( ma_sound_group * pGroup , ma_
 **Call shape [`ma_sound_group_set_attenuation_model`](../audio.lm2#L48487):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_set_attenuation_model(input_pGroup input_attenuationModel)
+audio.miniaudio\ma_sound_group_set_attenuation_model(input_pGroup input_attenuationModel)
 ```
 
 **Implementation in header:** [miniaudio.h:80023](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-80023) · [LMX adapter: audio.lm2:48480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48480)
@@ -27336,7 +27336,7 @@ MA_API void ma_sound_group_set_cone ( ma_sound_group * pGroup , float innerAngle
 **Call shape [`ma_sound_group_set_cone`](../audio.lm2#L48413):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_set_cone(input_pGroup input_innerAngleInRadians input_outerAngleInRadians input_outerGain)
+audio.miniaudio\ma_sound_group_set_cone(input_pGroup input_innerAngleInRadians input_outerAngleInRadians input_outerGain)
 ```
 
 **Implementation in header:** [miniaudio.h:80093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-80093) · [LMX adapter: audio.lm2:48404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48404)
@@ -27367,7 +27367,7 @@ MA_API void ma_sound_group_set_direction ( ma_sound_group * pGroup , float x , f
 **Call shape [`ma_sound_group_set_direction`](../audio.lm2#L48426):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_set_direction(input_pGroup input_x input_y input_z)
+audio.miniaudio\ma_sound_group_set_direction(input_pGroup input_x input_y input_z)
 ```
 
 **Implementation in header:** [miniaudio.h:80003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-80003) · [LMX adapter: audio.lm2:48417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48417)
@@ -27396,7 +27396,7 @@ MA_API void ma_sound_group_set_directional_attenuation_factor ( ma_sound_group *
 **Call shape [`ma_sound_group_set_directional_attenuation_factor`](../audio.lm2#L48299):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_set_directional_attenuation_factor(input_pGroup input_directionalAttenuationFactor)
+audio.miniaudio\ma_sound_group_set_directional_attenuation_factor(input_pGroup input_directionalAttenuationFactor)
 ```
 
 **Implementation in header:** [miniaudio.h:80113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-80113) · [LMX adapter: audio.lm2:48292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48292)
@@ -27425,7 +27425,7 @@ MA_API void ma_sound_group_set_doppler_factor ( ma_sound_group * pGroup , float 
 **Call shape [`ma_sound_group_set_doppler_factor`](../audio.lm2#L48310):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_set_doppler_factor(input_pGroup input_dopplerFactor)
+audio.miniaudio\ma_sound_group_set_doppler_factor(input_pGroup input_dopplerFactor)
 ```
 
 **Implementation in header:** [miniaudio.h:80103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-80103) · [LMX adapter: audio.lm2:48303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48303)
@@ -27456,7 +27456,7 @@ MA_API void ma_sound_group_set_fade_in_milliseconds ( ma_sound_group * pGroup , 
 **Call shape [`ma_sound_group_set_fade_in_milliseconds`](../audio.lm2#L48475):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_set_fade_in_milliseconds(input_pGroup input_volumeBeg input_volumeEnd input_fadeLengthInMilliseconds)
+audio.miniaudio\ma_sound_group_set_fade_in_milliseconds(input_pGroup input_volumeBeg input_volumeEnd input_fadeLengthInMilliseconds)
 ```
 
 **Implementation in header:** [miniaudio.h:80128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-80128) · [LMX adapter: audio.lm2:48464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48464)
@@ -27487,7 +27487,7 @@ MA_API void ma_sound_group_set_fade_in_pcm_frames ( ma_sound_group * pGroup , fl
 **Call shape [`ma_sound_group_set_fade_in_pcm_frames`](../audio.lm2#L48460):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_set_fade_in_pcm_frames(input_pGroup input_volumeBeg input_volumeEnd input_fadeLengthInFrames)
+audio.miniaudio\ma_sound_group_set_fade_in_pcm_frames(input_pGroup input_volumeBeg input_volumeEnd input_fadeLengthInFrames)
 ```
 
 **Implementation in header:** [miniaudio.h:80123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-80123) · [LMX adapter: audio.lm2:48449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48449)
@@ -27516,7 +27516,7 @@ MA_API void ma_sound_group_set_max_distance ( ma_sound_group * pGroup , float ma
 **Call shape [`ma_sound_group_set_max_distance`](../audio.lm2#L48321):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_set_max_distance(input_pGroup input_maxDistance)
+audio.miniaudio\ma_sound_group_set_max_distance(input_pGroup input_maxDistance)
 ```
 
 **Implementation in header:** [miniaudio.h:80083](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-80083) · [LMX adapter: audio.lm2:48314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48314)
@@ -27545,7 +27545,7 @@ MA_API void ma_sound_group_set_max_gain ( ma_sound_group * pGroup , float maxGai
 **Call shape [`ma_sound_group_set_max_gain`](../audio.lm2#L48332):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_set_max_gain(input_pGroup input_maxGain)
+audio.miniaudio\ma_sound_group_set_max_gain(input_pGroup input_maxGain)
 ```
 
 **Implementation in header:** [miniaudio.h:80063](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-80063) · [LMX adapter: audio.lm2:48325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48325)
@@ -27574,7 +27574,7 @@ MA_API void ma_sound_group_set_min_distance ( ma_sound_group * pGroup , float mi
 **Call shape [`ma_sound_group_set_min_distance`](../audio.lm2#L48343):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_set_min_distance(input_pGroup input_minDistance)
+audio.miniaudio\ma_sound_group_set_min_distance(input_pGroup input_minDistance)
 ```
 
 **Implementation in header:** [miniaudio.h:80073](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-80073) · [LMX adapter: audio.lm2:48336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48336)
@@ -27603,7 +27603,7 @@ MA_API void ma_sound_group_set_min_gain ( ma_sound_group * pGroup , float minGai
 **Call shape [`ma_sound_group_set_min_gain`](../audio.lm2#L48354):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_set_min_gain(input_pGroup input_minGain)
+audio.miniaudio\ma_sound_group_set_min_gain(input_pGroup input_minGain)
 ```
 
 **Implementation in header:** [miniaudio.h:80053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-80053) · [LMX adapter: audio.lm2:48347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48347)
@@ -27632,7 +27632,7 @@ MA_API void ma_sound_group_set_pan ( ma_sound_group * pGroup , float pan )
 **Call shape [`ma_sound_group_set_pan`](../audio.lm2#L48365):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_set_pan(input_pGroup input_pan)
+audio.miniaudio\ma_sound_group_set_pan(input_pGroup input_pan)
 ```
 
 **Implementation in header:** [miniaudio.h:79933](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79933) · [LMX adapter: audio.lm2:48358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48358)
@@ -27661,7 +27661,7 @@ MA_API void ma_sound_group_set_pan_mode ( ma_sound_group * pGroup , ma_pan_mode 
 **Call shape [`ma_sound_group_set_pan_mode`](../audio.lm2#L48511):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_set_pan_mode(input_pGroup input_panMode)
+audio.miniaudio\ma_sound_group_set_pan_mode(input_pGroup input_panMode)
 ```
 
 **Implementation in header:** [miniaudio.h:79943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79943) · [LMX adapter: audio.lm2:48504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48504)
@@ -27690,7 +27690,7 @@ MA_API void ma_sound_group_set_pinned_listener_index ( ma_sound_group * pGroup ,
 **Call shape [`ma_sound_group_set_pinned_listener_index`](../audio.lm2#L48536):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_set_pinned_listener_index(input_pGroup input_listenerIndex)
+audio.miniaudio\ma_sound_group_set_pinned_listener_index(input_pGroup input_listenerIndex)
 ```
 
 **Implementation in header:** [miniaudio.h:79973](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79973) · [LMX adapter: audio.lm2:48529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48529)
@@ -27719,7 +27719,7 @@ MA_API void ma_sound_group_set_pitch ( ma_sound_group * pGroup , float pitch )
 **Call shape [`ma_sound_group_set_pitch`](../audio.lm2#L48376):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_set_pitch(input_pGroup input_pitch)
+audio.miniaudio\ma_sound_group_set_pitch(input_pGroup input_pitch)
 ```
 
 **Implementation in header:** [miniaudio.h:79953](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79953) · [LMX adapter: audio.lm2:48369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48369)
@@ -27750,7 +27750,7 @@ MA_API void ma_sound_group_set_position ( ma_sound_group * pGroup , float x , fl
 **Call shape [`ma_sound_group_set_position`](../audio.lm2#L48435):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_set_position(input_pGroup input_x input_y input_z)
+audio.miniaudio\ma_sound_group_set_position(input_pGroup input_x input_y input_z)
 ```
 
 **Implementation in header:** [miniaudio.h:79993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79993) · [LMX adapter: audio.lm2:48417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48417)
@@ -27779,7 +27779,7 @@ MA_API void ma_sound_group_set_positioning ( ma_sound_group * pGroup , ma_positi
 **Call shape [`ma_sound_group_set_positioning`](../audio.lm2#L48524):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_set_positioning(input_pGroup input_positioning)
+audio.miniaudio\ma_sound_group_set_positioning(input_pGroup input_positioning)
 ```
 
 **Implementation in header:** [miniaudio.h:80033](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-80033) · [LMX adapter: audio.lm2:48516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48516)
@@ -27808,7 +27808,7 @@ MA_API void ma_sound_group_set_rolloff ( ma_sound_group * pGroup , float rolloff
 **Call shape [`ma_sound_group_set_rolloff`](../audio.lm2#L48387):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_set_rolloff(input_pGroup input_rolloff)
+audio.miniaudio\ma_sound_group_set_rolloff(input_pGroup input_rolloff)
 ```
 
 **Implementation in header:** [miniaudio.h:80043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-80043) · [LMX adapter: audio.lm2:48380](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48380)
@@ -27837,7 +27837,7 @@ MA_API void ma_sound_group_set_spatialization_enabled ( ma_sound_group * pGroup 
 **Call shape [`ma_sound_group_set_spatialization_enabled`](../audio.lm2#L48499):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_set_spatialization_enabled(input_pGroup input_enabled)
+audio.miniaudio\ma_sound_group_set_spatialization_enabled(input_pGroup input_enabled)
 ```
 
 **Implementation in header:** [miniaudio.h:79963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79963) · [LMX adapter: audio.lm2:48492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48492)
@@ -27866,7 +27866,7 @@ MA_API void ma_sound_group_set_start_time_in_milliseconds ( ma_sound_group * pGr
 **Call shape [`ma_sound_group_set_start_time_in_milliseconds`](../audio.lm2#L48569):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_set_start_time_in_milliseconds(input_pGroup input_absoluteGlobalTimeInMilliseconds)
+audio.miniaudio\ma_sound_group_set_start_time_in_milliseconds(input_pGroup input_absoluteGlobalTimeInMilliseconds)
 ```
 
 **Implementation in header:** [miniaudio.h:80143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-80143) · [LMX adapter: audio.lm2:48561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48561)
@@ -27895,7 +27895,7 @@ MA_API void ma_sound_group_set_start_time_in_pcm_frames ( ma_sound_group * pGrou
 **Call shape [`ma_sound_group_set_start_time_in_pcm_frames`](../audio.lm2#L48549):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_set_start_time_in_pcm_frames(input_pGroup input_absoluteGlobalTimeInFrames)
+audio.miniaudio\ma_sound_group_set_start_time_in_pcm_frames(input_pGroup input_absoluteGlobalTimeInFrames)
 ```
 
 **Implementation in header:** [miniaudio.h:80138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-80138) · [LMX adapter: audio.lm2:48541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48541)
@@ -27924,7 +27924,7 @@ MA_API void ma_sound_group_set_stop_time_in_milliseconds ( ma_sound_group * pGro
 **Call shape [`ma_sound_group_set_stop_time_in_milliseconds`](../audio.lm2#L48577):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_set_stop_time_in_milliseconds(input_pGroup input_absoluteGlobalTimeInMilliseconds)
+audio.miniaudio\ma_sound_group_set_stop_time_in_milliseconds(input_pGroup input_absoluteGlobalTimeInMilliseconds)
 ```
 
 **Implementation in header:** [miniaudio.h:80153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-80153) · [LMX adapter: audio.lm2:48561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48561)
@@ -27953,7 +27953,7 @@ MA_API void ma_sound_group_set_stop_time_in_pcm_frames ( ma_sound_group * pGroup
 **Call shape [`ma_sound_group_set_stop_time_in_pcm_frames`](../audio.lm2#L48557):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_set_stop_time_in_pcm_frames(input_pGroup input_absoluteGlobalTimeInFrames)
+audio.miniaudio\ma_sound_group_set_stop_time_in_pcm_frames(input_pGroup input_absoluteGlobalTimeInFrames)
 ```
 
 **Implementation in header:** [miniaudio.h:80148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-80148) · [LMX adapter: audio.lm2:48541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48541)
@@ -27984,7 +27984,7 @@ MA_API void ma_sound_group_set_velocity ( ma_sound_group * pGroup , float x , fl
 **Call shape [`ma_sound_group_set_velocity`](../audio.lm2#L48444):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_set_velocity(input_pGroup input_x input_y input_z)
+audio.miniaudio\ma_sound_group_set_velocity(input_pGroup input_x input_y input_z)
 ```
 
 **Implementation in header:** [miniaudio.h:80013](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-80013) · [LMX adapter: audio.lm2:48417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48417)
@@ -28013,7 +28013,7 @@ MA_API void ma_sound_group_set_volume ( ma_sound_group * pGroup , float volume )
 **Call shape [`ma_sound_group_set_volume`](../audio.lm2#L48399):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_set_volume(input_pGroup input_volume)
+audio.miniaudio\ma_sound_group_set_volume(input_pGroup input_volume)
 ```
 
 **Implementation in header:** [miniaudio.h:79923](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79923) · [LMX adapter: audio.lm2:48391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48391)
@@ -28043,7 +28043,7 @@ MA_API ma_result ma_sound_group_start ( ma_sound_group * pGroup )
 **Call shape [`ma_sound_group_start`](../audio.lm2#L51783):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_start(input_pGroup)
+audio.miniaudio\ma_sound_group_start(input_pGroup)
 ```
 
 **Implementation in header:** [miniaudio.h:79913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79913) · [LMX adapter: audio.lm2:51777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51777)
@@ -28073,7 +28073,7 @@ MA_API ma_result ma_sound_group_stop ( ma_sound_group * pGroup )
 **Call shape [`ma_sound_group_stop`](../audio.lm2#L51789):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_stop(input_pGroup)
+audio.miniaudio\ma_sound_group_stop(input_pGroup)
 ```
 
 **Implementation in header:** [miniaudio.h:79918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79918) · [LMX adapter: audio.lm2:51777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51777)
@@ -28101,7 +28101,7 @@ MA_API void ma_sound_group_uninit ( ma_sound_group * pGroup )
 **Call shape [`ma_sound_group_uninit`](../audio.lm2#L51798):**
 
 ```lm2
-audio\miniaudio\ma_sound_group_uninit(input_pGroup)
+audio.miniaudio\ma_sound_group_uninit(input_pGroup)
 ```
 
 **Implementation in header:** [miniaudio.h:79903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79903) · [LMX adapter: audio.lm2:51793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51793)
@@ -28135,7 +28135,7 @@ MA_API ma_result ma_sound_init_copy ( ma_engine * pEngine , const ma_sound * pEx
 **Call shape [`ma_sound_init_copy`](../audio.lm2#L45311):**
 
 ```lm2
-audio\miniaudio\ma_sound_init_copy(input_pEngine input_pExistingSound input_flags input_pGroup input_pSound)
+audio.miniaudio\ma_sound_init_copy(input_pEngine input_pExistingSound input_flags input_pGroup input_pSound)
 ```
 
 **Implementation in header:** [miniaudio.h:78875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78875) · [LMX adapter: audio.lm2:45292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45292)
@@ -28167,7 +28167,7 @@ MA_API ma_result ma_sound_init_ex ( ma_engine * pEngine , const ma_sound_config 
 **Call shape [`ma_sound_init_ex`](../audio.lm2#L45270):**
 
 ```lm2
-audio\miniaudio\ma_sound_init_ex(input_pEngine input_pConfig input_pSound)
+audio.miniaudio\ma_sound_init_ex(input_pEngine input_pConfig input_pSound)
 ```
 
 **Implementation in header:** [miniaudio.h:78940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78940) · [LMX adapter: audio.lm2:45257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45257)
@@ -28201,7 +28201,7 @@ MA_API ma_result ma_sound_init_from_data_source ( ma_engine * pEngine , ma_data_
 **Call shape [`ma_sound_init_from_data_source`](../audio.lm2#L45334):**
 
 ```lm2
-audio\miniaudio\ma_sound_init_from_data_source(input_pEngine input_pDataSource input_flags input_pGroup input_pSound)
+audio.miniaudio\ma_sound_init_from_data_source(input_pEngine input_pDataSource input_flags input_pGroup input_pSound)
 ```
 
 **Implementation in header:** [miniaudio.h:78931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78931) · [LMX adapter: audio.lm2:45316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45316)
@@ -28236,7 +28236,7 @@ MA_API ma_result ma_sound_init_from_file ( ma_engine * pEngine , const char * pF
 **Call shape [`ma_sound_init_from_file`](../audio.lm2#L44997):**
 
 ```lm2
-audio\miniaudio\ma_sound_init_from_file(input_pEngine input_pFilePath input_flags input_pGroup input_pDoneFence input_pSound)
+audio.miniaudio\ma_sound_init_from_file(input_pEngine input_pFilePath input_flags input_pGroup input_pDoneFence input_pSound)
 ```
 
 **Implementation in header:** [miniaudio.h:78841](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78841) · [LMX adapter: audio.lm2:44978](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44978)
@@ -28271,7 +28271,7 @@ MA_API ma_result ma_sound_init_from_file_w ( ma_engine * pEngine , const wchar_t
 **Call shape [`ma_sound_init_from_file_w`](../audio.lm2#L45056):**
 
 ```lm2
-audio\miniaudio\ma_sound_init_from_file_w(input_pEngine input_pFilePath input_flags input_pGroup input_pDoneFence input_pSound)
+audio.miniaudio\ma_sound_init_from_file_w(input_pEngine input_pFilePath input_flags input_pGroup input_pDoneFence input_pSound)
 ```
 
 **Implementation in header:** [miniaudio.h:78858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78858) · [LMX adapter: audio.lm2:45037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45037)
@@ -28301,7 +28301,7 @@ MA_API ma_bool32 ma_sound_is_looping ( const ma_sound * pSound )
 **Call shape [`ma_sound_is_looping`](../audio.lm2#L50427):**
 
 ```lm2
-audio\miniaudio\ma_sound_is_looping(input_pSound)
+audio.miniaudio\ma_sound_is_looping(input_pSound)
 ```
 
 **Implementation in header:** [miniaudio.h:79671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79671) · [LMX adapter: audio.lm2:50415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50415)
@@ -28331,7 +28331,7 @@ MA_API ma_bool32 ma_sound_is_playing ( const ma_sound * pSound )
 **Call shape [`ma_sound_is_playing`](../audio.lm2#L50433):**
 
 ```lm2
-audio\miniaudio\ma_sound_is_playing(input_pSound)
+audio.miniaudio\ma_sound_is_playing(input_pSound)
 ```
 
 **Implementation in header:** [miniaudio.h:79628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79628) · [LMX adapter: audio.lm2:50415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50415)
@@ -28361,7 +28361,7 @@ MA_API ma_bool32 ma_sound_is_spatialization_enabled ( const ma_sound * pSound )
 **Call shape [`ma_sound_is_spatialization_enabled`](../audio.lm2#L50439):**
 
 ```lm2
-audio\miniaudio\ma_sound_is_spatialization_enabled(input_pSound)
+audio.miniaudio\ma_sound_is_spatialization_enabled(input_pSound)
 ```
 
 **Implementation in header:** [miniaudio.h:79195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79195) · [LMX adapter: audio.lm2:50415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50415)
@@ -28389,7 +28389,7 @@ MA_API void ma_sound_reset_fade ( ma_sound * pSound )
 **Call shape [`ma_sound_reset_fade`](../audio.lm2#L51737):**
 
 ```lm2
-audio\miniaudio\ma_sound_reset_fade(input_pSound)
+audio.miniaudio\ma_sound_reset_fade(input_pSound)
 ```
 
 **Implementation in header:** [miniaudio.h:79095](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79095) · [LMX adapter: audio.lm2:51732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51732)
@@ -28417,7 +28417,7 @@ MA_API void ma_sound_reset_start_time ( ma_sound * pSound )
 **Call shape [`ma_sound_reset_start_time`](../audio.lm2#L51743):**
 
 ```lm2
-audio\miniaudio\ma_sound_reset_start_time(input_pSound)
+audio.miniaudio\ma_sound_reset_start_time(input_pSound)
 ```
 
 **Implementation in header:** [miniaudio.h:79085](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79085) · [LMX adapter: audio.lm2:51732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51732)
@@ -28445,7 +28445,7 @@ MA_API void ma_sound_reset_stop_time ( ma_sound * pSound )
 **Call shape [`ma_sound_reset_stop_time`](../audio.lm2#L51749):**
 
 ```lm2
-audio\miniaudio\ma_sound_reset_stop_time(input_pSound)
+audio.miniaudio\ma_sound_reset_stop_time(input_pSound)
 ```
 
 **Implementation in header:** [miniaudio.h:79090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79090) · [LMX adapter: audio.lm2:51732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51732)
@@ -28475,7 +28475,7 @@ MA_API void ma_sound_reset_stop_time_and_fade ( ma_sound * pSound )
 **Call shape [`ma_sound_reset_stop_time_and_fade`](../audio.lm2#L51756):**
 
 ```lm2
-audio\miniaudio\ma_sound_reset_stop_time_and_fade(input_pSound)
+audio.miniaudio\ma_sound_reset_stop_time_and_fade(input_pSound)
 ```
 
 **Implementation in header:** [miniaudio.h:79100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79100) · [LMX adapter: audio.lm2:51732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51732)
@@ -28508,7 +28508,7 @@ MA_API ma_result ma_sound_seek_to_pcm_frame ( ma_sound * pSound , ma_uint64 fram
 **Call shape [`ma_sound_seek_to_pcm_frame`](../audio.lm2#L48741):**
 
 ```lm2
-audio\miniaudio\ma_sound_seek_to_pcm_frame(input_pSound input_frameIndex)
+audio.miniaudio\ma_sound_seek_to_pcm_frame(input_pSound input_frameIndex)
 ```
 
 **Implementation in header:** [miniaudio.h:79699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79699) · [LMX adapter: audio.lm2:48732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48732)
@@ -28541,7 +28541,7 @@ MA_API ma_result ma_sound_seek_to_second ( ma_sound * pSound , float seekPointIn
 **Call shape [`ma_sound_seek_to_second`](../audio.lm2#L48164):**
 
 ```lm2
-audio\miniaudio\ma_sound_seek_to_second(input_pSound input_seekPointInSeconds)
+audio.miniaudio\ma_sound_seek_to_second(input_pSound input_seekPointInSeconds)
 ```
 
 **Implementation in header:** [miniaudio.h:79716](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79716) · [LMX adapter: audio.lm2:48155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48155)
@@ -28570,7 +28570,7 @@ MA_API void ma_sound_set_attenuation_model ( ma_sound * pSound , ma_attenuation_
 **Call shape [`ma_sound_set_attenuation_model`](../audio.lm2#L48589):**
 
 ```lm2
-audio\miniaudio\ma_sound_set_attenuation_model(input_pSound input_attenuationModel)
+audio.miniaudio\ma_sound_set_attenuation_model(input_pSound input_attenuationModel)
 ```
 
 **Implementation in header:** [miniaudio.h:79312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79312) · [LMX adapter: audio.lm2:48582](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48582)
@@ -28601,7 +28601,7 @@ MA_API void ma_sound_set_cone ( ma_sound * pSound , float innerAngleInRadians , 
 **Call shape [`ma_sound_set_cone`](../audio.lm2#L48190):**
 
 ```lm2
-audio\miniaudio\ma_sound_set_cone(input_pSound input_innerAngleInRadians input_outerAngleInRadians input_outerGain)
+audio.miniaudio\ma_sound_set_cone(input_pSound input_innerAngleInRadians input_outerAngleInRadians input_outerGain)
 ```
 
 **Implementation in header:** [miniaudio.h:79438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79438) · [LMX adapter: audio.lm2:48181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48181)
@@ -28632,7 +28632,7 @@ MA_API void ma_sound_set_direction ( ma_sound * pSound , float x , float y , flo
 **Call shape [`ma_sound_set_direction`](../audio.lm2#L48203):**
 
 ```lm2
-audio\miniaudio\ma_sound_set_direction(input_pSound input_x input_y input_z)
+audio.miniaudio\ma_sound_set_direction(input_pSound input_x input_y input_z)
 ```
 
 **Implementation in header:** [miniaudio.h:79276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79276) · [LMX adapter: audio.lm2:48194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48194)
@@ -28661,7 +28661,7 @@ MA_API void ma_sound_set_directional_attenuation_factor ( ma_sound * pSound , fl
 **Call shape [`ma_sound_set_directional_attenuation_factor`](../audio.lm2#L48063):**
 
 ```lm2
-audio\miniaudio\ma_sound_set_directional_attenuation_factor(input_pSound input_directionalAttenuationFactor)
+audio.miniaudio\ma_sound_set_directional_attenuation_factor(input_pSound input_directionalAttenuationFactor)
 ```
 
 **Implementation in header:** [miniaudio.h:79486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79486) · [LMX adapter: audio.lm2:48056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48056)
@@ -28690,7 +28690,7 @@ MA_API void ma_sound_set_doppler_factor ( ma_sound * pSound , float dopplerFacto
 **Call shape [`ma_sound_set_doppler_factor`](../audio.lm2#L48074):**
 
 ```lm2
-audio\miniaudio\ma_sound_set_doppler_factor(input_pSound input_dopplerFactor)
+audio.miniaudio\ma_sound_set_doppler_factor(input_pSound input_dopplerFactor)
 ```
 
 **Implementation in header:** [miniaudio.h:79468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79468) · [LMX adapter: audio.lm2:48067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48067)
@@ -28722,7 +28722,7 @@ MA_API ma_result ma_sound_set_end_callback ( ma_sound * pSound , ma_sound_end_pr
 **Call shape [`ma_sound_set_end_callback`](../audio.lm2#L48652):**
 
 ```lm2
-audio\miniaudio\ma_sound_set_end_callback(input_pSound input_callback input_pUserData)
+audio.miniaudio\ma_sound_set_end_callback(input_pSound input_callback input_pUserData)
 ```
 
 **Implementation in header:** [miniaudio.h:79846](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79846) · [LMX adapter: audio.lm2:48642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48642)
@@ -28753,7 +28753,7 @@ MA_API void ma_sound_set_fade_in_milliseconds ( ma_sound * pSound , float volume
 **Call shape [`ma_sound_set_fade_in_milliseconds`](../audio.lm2#L48252):**
 
 ```lm2
-audio\miniaudio\ma_sound_set_fade_in_milliseconds(input_pSound input_volumeBeg input_volumeEnd input_fadeLengthInMilliseconds)
+audio.miniaudio\ma_sound_set_fade_in_milliseconds(input_pSound input_volumeBeg input_volumeEnd input_fadeLengthInMilliseconds)
 ```
 
 **Implementation in header:** [miniaudio.h:79514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79514) · [LMX adapter: audio.lm2:48241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48241)
@@ -28784,7 +28784,7 @@ MA_API void ma_sound_set_fade_in_pcm_frames ( ma_sound * pSound , float volumeBe
 **Call shape [`ma_sound_set_fade_in_pcm_frames`](../audio.lm2#L48237):**
 
 ```lm2
-audio\miniaudio\ma_sound_set_fade_in_pcm_frames(input_pSound input_volumeBeg input_volumeEnd input_fadeLengthInFrames)
+audio.miniaudio\ma_sound_set_fade_in_pcm_frames(input_pSound input_volumeBeg input_volumeEnd input_fadeLengthInFrames)
 ```
 
 **Implementation in header:** [miniaudio.h:79505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79505) · [LMX adapter: audio.lm2:48226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48226)
@@ -28816,7 +28816,7 @@ MA_API void ma_sound_set_fade_start_in_milliseconds ( ma_sound * pSound , float 
 **Call shape [`ma_sound_set_fade_start_in_milliseconds`](../audio.lm2#L48287):**
 
 ```lm2
-audio\miniaudio\ma_sound_set_fade_start_in_milliseconds(input_pSound input_volumeBeg input_volumeEnd input_fadeLengthInMilliseconds input_absoluteGlobalTimeInMilliseconds)
+audio.miniaudio\ma_sound_set_fade_start_in_milliseconds(input_pSound input_volumeBeg input_volumeEnd input_fadeLengthInMilliseconds input_absoluteGlobalTimeInMilliseconds)
 ```
 
 **Implementation in header:** [miniaudio.h:79540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79540) · [LMX adapter: audio.lm2:48274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48274)
@@ -28848,7 +28848,7 @@ MA_API void ma_sound_set_fade_start_in_pcm_frames ( ma_sound * pSound , float vo
 **Call shape [`ma_sound_set_fade_start_in_pcm_frames`](../audio.lm2#L48270):**
 
 ```lm2
-audio\miniaudio\ma_sound_set_fade_start_in_pcm_frames(input_pSound input_volumeBeg input_volumeEnd input_fadeLengthInFrames input_absoluteGlobalTimeInFrames)
+audio.miniaudio\ma_sound_set_fade_start_in_pcm_frames(input_pSound input_volumeBeg input_volumeEnd input_fadeLengthInFrames input_absoluteGlobalTimeInFrames)
 ```
 
 **Implementation in header:** [miniaudio.h:79523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79523) · [LMX adapter: audio.lm2:48257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48257)
@@ -28877,7 +28877,7 @@ MA_API void ma_sound_set_looping ( ma_sound * pSound , ma_bool32 isLooping )
 **Call shape [`ma_sound_set_looping`](../audio.lm2#L48612):**
 
 ```lm2
-audio\miniaudio\ma_sound_set_looping(input_pSound input_isLooping)
+audio.miniaudio\ma_sound_set_looping(input_pSound input_isLooping)
 ```
 
 **Implementation in header:** [miniaudio.h:79656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79656) · [LMX adapter: audio.lm2:48605](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48605)
@@ -28906,7 +28906,7 @@ MA_API void ma_sound_set_max_distance ( ma_sound * pSound , float maxDistance )
 **Call shape [`ma_sound_set_max_distance`](../audio.lm2#L48085):**
 
 ```lm2
-audio\miniaudio\ma_sound_set_max_distance(input_pSound input_maxDistance)
+audio.miniaudio\ma_sound_set_max_distance(input_pSound input_maxDistance)
 ```
 
 **Implementation in header:** [miniaudio.h:79420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79420) · [LMX adapter: audio.lm2:48078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48078)
@@ -28935,7 +28935,7 @@ MA_API void ma_sound_set_max_gain ( ma_sound * pSound , float maxGain )
 **Call shape [`ma_sound_set_max_gain`](../audio.lm2#L48096):**
 
 ```lm2
-audio\miniaudio\ma_sound_set_max_gain(input_pSound input_maxGain)
+audio.miniaudio\ma_sound_set_max_gain(input_pSound input_maxGain)
 ```
 
 **Implementation in header:** [miniaudio.h:79384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79384) · [LMX adapter: audio.lm2:48089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48089)
@@ -28964,7 +28964,7 @@ MA_API void ma_sound_set_min_distance ( ma_sound * pSound , float minDistance )
 **Call shape [`ma_sound_set_min_distance`](../audio.lm2#L48107):**
 
 ```lm2
-audio\miniaudio\ma_sound_set_min_distance(input_pSound input_minDistance)
+audio.miniaudio\ma_sound_set_min_distance(input_pSound input_minDistance)
 ```
 
 **Implementation in header:** [miniaudio.h:79402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79402) · [LMX adapter: audio.lm2:48100](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48100)
@@ -28993,7 +28993,7 @@ MA_API void ma_sound_set_min_gain ( ma_sound * pSound , float minGain )
 **Call shape [`ma_sound_set_min_gain`](../audio.lm2#L48118):**
 
 ```lm2
-audio\miniaudio\ma_sound_set_min_gain(input_pSound input_minGain)
+audio.miniaudio\ma_sound_set_min_gain(input_pSound input_minGain)
 ```
 
 **Implementation in header:** [miniaudio.h:79366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79366) · [LMX adapter: audio.lm2:48111](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48111)
@@ -29022,7 +29022,7 @@ MA_API void ma_sound_set_pan ( ma_sound * pSound , float pan )
 **Call shape [`ma_sound_set_pan`](../audio.lm2#L48129):**
 
 ```lm2
-audio\miniaudio\ma_sound_set_pan(input_pSound input_pan)
+audio.miniaudio\ma_sound_set_pan(input_pSound input_pan)
 ```
 
 **Implementation in header:** [miniaudio.h:79128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79128) · [LMX adapter: audio.lm2:48122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48122)
@@ -29051,7 +29051,7 @@ MA_API void ma_sound_set_pan_mode ( ma_sound * pSound , ma_pan_mode panMode )
 **Call shape [`ma_sound_set_pan_mode`](../audio.lm2#L48624):**
 
 ```lm2
-audio\miniaudio\ma_sound_set_pan_mode(input_pSound input_panMode)
+audio.miniaudio\ma_sound_set_pan_mode(input_pSound input_panMode)
 ```
 
 **Implementation in header:** [miniaudio.h:79146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79146) · [LMX adapter: audio.lm2:48617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48617)
@@ -29080,7 +29080,7 @@ MA_API void ma_sound_set_pinned_listener_index ( ma_sound * pSound , ma_uint32 l
 **Call shape [`ma_sound_set_pinned_listener_index`](../audio.lm2#L48664):**
 
 ```lm2
-audio\miniaudio\ma_sound_set_pinned_listener_index(input_pSound input_listenerIndex)
+audio.miniaudio\ma_sound_set_pinned_listener_index(input_pSound input_listenerIndex)
 ```
 
 **Implementation in header:** [miniaudio.h:79204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79204) · [LMX adapter: audio.lm2:48657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48657)
@@ -29109,7 +29109,7 @@ MA_API void ma_sound_set_pitch ( ma_sound * pSound , float pitch )
 **Call shape [`ma_sound_set_pitch`](../audio.lm2#L48140):**
 
 ```lm2
-audio\miniaudio\ma_sound_set_pitch(input_pSound input_pitch)
+audio.miniaudio\ma_sound_set_pitch(input_pSound input_pitch)
 ```
 
 **Implementation in header:** [miniaudio.h:79164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79164) · [LMX adapter: audio.lm2:48133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48133)
@@ -29140,7 +29140,7 @@ MA_API void ma_sound_set_position ( ma_sound * pSound , float x , float y , floa
 **Call shape [`ma_sound_set_position`](../audio.lm2#L48212):**
 
 ```lm2
-audio\miniaudio\ma_sound_set_position(input_pSound input_x input_y input_z)
+audio.miniaudio\ma_sound_set_position(input_pSound input_x input_y input_z)
 ```
 
 **Implementation in header:** [miniaudio.h:79258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79258) · [LMX adapter: audio.lm2:48194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48194)
@@ -29169,7 +29169,7 @@ MA_API void ma_sound_set_positioning ( ma_sound * pSound , ma_positioning positi
 **Call shape [`ma_sound_set_positioning`](../audio.lm2#L48637):**
 
 ```lm2
-audio\miniaudio\ma_sound_set_positioning(input_pSound input_positioning)
+audio.miniaudio\ma_sound_set_positioning(input_pSound input_positioning)
 ```
 
 **Implementation in header:** [miniaudio.h:79330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79330) · [LMX adapter: audio.lm2:48629](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48629)
@@ -29198,7 +29198,7 @@ MA_API void ma_sound_set_rolloff ( ma_sound * pSound , float rolloff )
 **Call shape [`ma_sound_set_rolloff`](../audio.lm2#L48151):**
 
 ```lm2
-audio\miniaudio\ma_sound_set_rolloff(input_pSound input_rolloff)
+audio.miniaudio\ma_sound_set_rolloff(input_pSound input_rolloff)
 ```
 
 **Implementation in header:** [miniaudio.h:79348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79348) · [LMX adapter: audio.lm2:48144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48144)
@@ -29227,7 +29227,7 @@ MA_API void ma_sound_set_spatialization_enabled ( ma_sound * pSound , ma_bool32 
 **Call shape [`ma_sound_set_spatialization_enabled`](../audio.lm2#L48601):**
 
 ```lm2
-audio\miniaudio\ma_sound_set_spatialization_enabled(input_pSound input_enabled)
+audio.miniaudio\ma_sound_set_spatialization_enabled(input_pSound input_enabled)
 ```
 
 **Implementation in header:** [miniaudio.h:79186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79186) · [LMX adapter: audio.lm2:48594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48594)
@@ -29256,7 +29256,7 @@ MA_API void ma_sound_set_start_time_in_milliseconds ( ma_sound * pSound , ma_uin
 **Call shape [`ma_sound_set_start_time_in_milliseconds`](../audio.lm2#L48697):**
 
 ```lm2
-audio\miniaudio\ma_sound_set_start_time_in_milliseconds(input_pSound input_absoluteGlobalTimeInMilliseconds)
+audio.miniaudio\ma_sound_set_start_time_in_milliseconds(input_pSound input_absoluteGlobalTimeInMilliseconds)
 ```
 
 **Implementation in header:** [miniaudio.h:79571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79571) · [LMX adapter: audio.lm2:48689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48689)
@@ -29285,7 +29285,7 @@ MA_API void ma_sound_set_start_time_in_pcm_frames ( ma_sound * pSound , ma_uint6
 **Call shape [`ma_sound_set_start_time_in_pcm_frames`](../audio.lm2#L48677):**
 
 ```lm2
-audio\miniaudio\ma_sound_set_start_time_in_pcm_frames(input_pSound input_absoluteGlobalTimeInFrames)
+audio.miniaudio\ma_sound_set_start_time_in_pcm_frames(input_pSound input_absoluteGlobalTimeInFrames)
 ```
 
 **Implementation in header:** [miniaudio.h:79562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79562) · [LMX adapter: audio.lm2:48669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48669)
@@ -29314,7 +29314,7 @@ MA_API void ma_sound_set_stop_time_in_milliseconds ( ma_sound * pSound , ma_uint
 **Call shape [`ma_sound_set_stop_time_in_milliseconds`](../audio.lm2#L48705):**
 
 ```lm2
-audio\miniaudio\ma_sound_set_stop_time_in_milliseconds(input_pSound input_absoluteGlobalTimeInMilliseconds)
+audio.miniaudio\ma_sound_set_stop_time_in_milliseconds(input_pSound input_absoluteGlobalTimeInMilliseconds)
 ```
 
 **Implementation in header:** [miniaudio.h:79589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79589) · [LMX adapter: audio.lm2:48689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48689)
@@ -29343,7 +29343,7 @@ MA_API void ma_sound_set_stop_time_in_pcm_frames ( ma_sound * pSound , ma_uint64
 **Call shape [`ma_sound_set_stop_time_in_pcm_frames`](../audio.lm2#L48685):**
 
 ```lm2
-audio\miniaudio\ma_sound_set_stop_time_in_pcm_frames(input_pSound input_absoluteGlobalTimeInFrames)
+audio.miniaudio\ma_sound_set_stop_time_in_pcm_frames(input_pSound input_absoluteGlobalTimeInFrames)
 ```
 
 **Implementation in header:** [miniaudio.h:79580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79580) · [LMX adapter: audio.lm2:48669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48669)
@@ -29373,7 +29373,7 @@ MA_API void ma_sound_set_stop_time_with_fade_in_milliseconds ( ma_sound * pSound
 **Call shape [`ma_sound_set_stop_time_with_fade_in_milliseconds`](../audio.lm2#L48768):**
 
 ```lm2
-audio\miniaudio\ma_sound_set_stop_time_with_fade_in_milliseconds(input_pSound input_stopAbsoluteGlobalTimeInMilliseconds input_fadeLengthInMilliseconds)
+audio.miniaudio\ma_sound_set_stop_time_with_fade_in_milliseconds(input_pSound input_stopAbsoluteGlobalTimeInMilliseconds input_fadeLengthInMilliseconds)
 ```
 
 **Implementation in header:** [miniaudio.h:79615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79615) · [LMX adapter: audio.lm2:48759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48759)
@@ -29403,7 +29403,7 @@ MA_API void ma_sound_set_stop_time_with_fade_in_pcm_frames ( ma_sound * pSound ,
 **Call shape [`ma_sound_set_stop_time_with_fade_in_pcm_frames`](../audio.lm2#L48755):**
 
 ```lm2
-audio\miniaudio\ma_sound_set_stop_time_with_fade_in_pcm_frames(input_pSound input_stopAbsoluteGlobalTimeInFrames input_fadeLengthInFrames)
+audio.miniaudio\ma_sound_set_stop_time_with_fade_in_pcm_frames(input_pSound input_stopAbsoluteGlobalTimeInFrames input_fadeLengthInFrames)
 ```
 
 **Implementation in header:** [miniaudio.h:79598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79598) · [LMX adapter: audio.lm2:48746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48746)
@@ -29434,7 +29434,7 @@ MA_API void ma_sound_set_velocity ( ma_sound * pSound , float x , float y , floa
 **Call shape [`ma_sound_set_velocity`](../audio.lm2#L48221):**
 
 ```lm2
-audio\miniaudio\ma_sound_set_velocity(input_pSound input_x input_y input_z)
+audio.miniaudio\ma_sound_set_velocity(input_pSound input_x input_y input_z)
 ```
 
 **Implementation in header:** [miniaudio.h:79294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79294) · [LMX adapter: audio.lm2:48194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48194)
@@ -29463,7 +29463,7 @@ MA_API void ma_sound_set_volume ( ma_sound * pSound , float volume )
 **Call shape [`ma_sound_set_volume`](../audio.lm2#L48176):**
 
 ```lm2
-audio\miniaudio\ma_sound_set_volume(input_pSound input_volume)
+audio.miniaudio\ma_sound_set_volume(input_pSound input_volume)
 ```
 
 **Implementation in header:** [miniaudio.h:79106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79106) · [LMX adapter: audio.lm2:48168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48168)
@@ -29493,7 +29493,7 @@ MA_API ma_result ma_sound_start ( ma_sound * pSound )
 **Call shape [`ma_sound_start`](../audio.lm2#L51722):**
 
 ```lm2
-audio\miniaudio\ma_sound_start(input_pSound)
+audio.miniaudio\ma_sound_start(input_pSound)
 ```
 
 **Implementation in header:** [miniaudio.h:79020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79020) · [LMX adapter: audio.lm2:51716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51716)
@@ -29523,7 +29523,7 @@ MA_API ma_result ma_sound_stop ( ma_sound * pSound )
 **Call shape [`ma_sound_stop`](../audio.lm2#L51728):**
 
 ```lm2
-audio\miniaudio\ma_sound_stop(input_pSound)
+audio.miniaudio\ma_sound_stop(input_pSound)
 ```
 
 **Implementation in header:** [miniaudio.h:79048](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79048) · [LMX adapter: audio.lm2:51716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51716)
@@ -29556,7 +29556,7 @@ MA_API ma_result ma_sound_stop_with_fade_in_milliseconds ( ma_sound * pSound , m
 **Call shape [`ma_sound_stop_with_fade_in_milliseconds`](../audio.lm2#L48719):**
 
 ```lm2
-audio\miniaudio\ma_sound_stop_with_fade_in_milliseconds(input_pSound input_fadeLengthInFrames)
+audio.miniaudio\ma_sound_stop_with_fade_in_milliseconds(input_pSound input_fadeLengthInFrames)
 ```
 
 **Implementation in header:** [miniaudio.h:79072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79072) · [LMX adapter: audio.lm2:48709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48709)
@@ -29589,7 +29589,7 @@ MA_API ma_result ma_sound_stop_with_fade_in_pcm_frames ( ma_sound * pSound , ma_
 **Call shape [`ma_sound_stop_with_fade_in_pcm_frames`](../audio.lm2#L48728):**
 
 ```lm2
-audio\miniaudio\ma_sound_stop_with_fade_in_pcm_frames(input_pSound input_fadeLengthInFrames)
+audio.miniaudio\ma_sound_stop_with_fade_in_pcm_frames(input_pSound input_fadeLengthInFrames)
 ```
 
 **Implementation in header:** [miniaudio.h:79060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79060) · [LMX adapter: audio.lm2:48709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48709)
@@ -29617,7 +29617,7 @@ MA_API void ma_sound_uninit ( ma_sound * pSound )
 **Call shape [`ma_sound_uninit`](../audio.lm2#L51762):**
 
 ```lm2
-audio\miniaudio\ma_sound_uninit(input_pSound)
+audio.miniaudio\ma_sound_uninit(input_pSound)
 ```
 
 **Implementation in header:** [miniaudio.h:78973](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78973) · [LMX adapter: audio.lm2:51732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51732)
@@ -29648,7 +29648,7 @@ MA_API ma_spatializer_config ma_spatializer_config_init ( ma_uint32 channelsIn ,
 **Call shape [`ma_spatializer_config_init`](../audio.lm2#L39728):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_config_init(input_channelsIn input_channelsOut)
+audio.miniaudio\ma_spatializer_config_init(input_channelsIn input_channelsOut)
 ```
 
 **Implementation in header:** [miniaudio.h:52250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-52250) · [LMX adapter: audio.lm2:39722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39722)
@@ -29678,7 +29678,7 @@ MA_API ma_attenuation_model ma_spatializer_get_attenuation_model ( const ma_spat
 **Call shape [`ma_spatializer_get_attenuation_model`](../audio.lm2#L50771):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_get_attenuation_model(input_pSpatializer)
+audio.miniaudio\ma_spatializer_get_attenuation_model(input_pSpatializer)
 ```
 
 **Implementation in header:** [miniaudio.h:52885](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-52885) · [LMX adapter: audio.lm2:50765](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50765)
@@ -29709,7 +29709,7 @@ MA_API void ma_spatializer_get_cone ( const ma_spatializer * pSpatializer , floa
 **Call shape [`ma_spatializer_get_cone`](../audio.lm2#L43672):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_get_cone(input_pSpatializer input_pInnerAngleInRadians input_pOuterAngleInRadians input_pOuterGain)
+audio.miniaudio\ma_spatializer_get_cone(input_pSpatializer input_pInnerAngleInRadians input_pOuterAngleInRadians input_pOuterGain)
 ```
 
 **Implementation in header:** [miniaudio.h:53013](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-53013) · [LMX adapter: audio.lm2:43663](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43663)
@@ -29739,7 +29739,7 @@ MA_API ma_vec3f ma_spatializer_get_direction ( const ma_spatializer * pSpatializ
 **Call shape [`ma_spatializer_get_direction`](../audio.lm2#L50807):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_get_direction(input_pSpatializer)
+audio.miniaudio\ma_spatializer_get_direction(input_pSpatializer)
 ```
 
 **Implementation in header:** [miniaudio.h:53095](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-53095) · [LMX adapter: audio.lm2:50801](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50801)
@@ -29769,7 +29769,7 @@ MA_API float ma_spatializer_get_directional_attenuation_factor ( const ma_spatia
 **Call shape [`ma_spatializer_get_directional_attenuation_factor`](../audio.lm2#L50725):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_get_directional_attenuation_factor(input_pSpatializer)
+audio.miniaudio\ma_spatializer_get_directional_attenuation_factor(input_pSpatializer)
 ```
 
 **Implementation in header:** [miniaudio.h:53059](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-53059) · [LMX adapter: audio.lm2:50719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50719)
@@ -29799,7 +29799,7 @@ MA_API float ma_spatializer_get_doppler_factor ( const ma_spatializer * pSpatial
 **Call shape [`ma_spatializer_get_doppler_factor`](../audio.lm2#L50731):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_get_doppler_factor(input_pSpatializer)
+audio.miniaudio\ma_spatializer_get_doppler_factor(input_pSpatializer)
 ```
 
 **Implementation in header:** [miniaudio.h:53041](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-53041) · [LMX adapter: audio.lm2:50719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50719)
@@ -29830,7 +29830,7 @@ MA_API ma_result ma_spatializer_get_heap_size ( const ma_spatializer_config * pC
 **Call shape [`ma_spatializer_get_heap_size`](../audio.lm2#L43567):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_get_heap_size(input_pConfig input_pHeapSizeInBytes)
+audio.miniaudio\ma_spatializer_get_heap_size(input_pConfig input_pHeapSizeInBytes)
 ```
 
 <a id="worked-capi_b9d51b47c6d6f568"></a>
@@ -29840,11 +29840,11 @@ Position one mono source between left and right speakers. Check a 256-byte works
 
 ```lm2
 PlaceSound:
-    const: monoToStereo :@audio\miniaudio\ma_spatializer_config
+    const: monoToStereo :@audio.miniaudio\ma_spatializer_config
     return: int
     run:
         bytes :size_t 0
-        status :audio\miniaudio\ma_result audio\miniaudio\ma_spatializer_get_heap_size(monoToStereo, @bytes)
+        status :audio.miniaudio\ma_result audio.miniaudio\ma_spatializer_get_heap_size(monoToStereo, @bytes)
         if: status != 0
             return: 0
         return: bytes <= 256
@@ -29879,7 +29879,7 @@ MA_API ma_uint32 ma_spatializer_get_input_channels ( const ma_spatializer * pSpa
 **Call shape [`ma_spatializer_get_input_channels`](../audio.lm2#L50791):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_get_input_channels(input_pSpatializer)
+audio.miniaudio\ma_spatializer_get_input_channels(input_pSpatializer)
 ```
 
 **Implementation in header:** [miniaudio.h:52858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-52858) · [LMX adapter: audio.lm2:50785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50785)
@@ -29910,7 +29910,7 @@ MA_API ma_result ma_spatializer_get_master_volume ( const ma_spatializer * pSpat
 **Call shape [`ma_spatializer_get_master_volume`](../audio.lm2#L43658):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_get_master_volume(input_pSpatializer input_pVolume)
+audio.miniaudio\ma_spatializer_get_master_volume(input_pSpatializer input_pVolume)
 ```
 
 **Implementation in header:** [miniaudio.h:52849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-52849) · [LMX adapter: audio.lm2:43650](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43650)
@@ -29940,7 +29940,7 @@ MA_API float ma_spatializer_get_max_distance ( const ma_spatializer * pSpatializ
 **Call shape [`ma_spatializer_get_max_distance`](../audio.lm2#L50737):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_get_max_distance(input_pSpatializer)
+audio.miniaudio\ma_spatializer_get_max_distance(input_pSpatializer)
 ```
 
 **Implementation in header:** [miniaudio.h:52993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-52993) · [LMX adapter: audio.lm2:50719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50719)
@@ -29970,7 +29970,7 @@ MA_API float ma_spatializer_get_max_gain ( const ma_spatializer * pSpatializer )
 **Call shape [`ma_spatializer_get_max_gain`](../audio.lm2#L50743):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_get_max_gain(input_pSpatializer)
+audio.miniaudio\ma_spatializer_get_max_gain(input_pSpatializer)
 ```
 
 **Implementation in header:** [miniaudio.h:52957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-52957) · [LMX adapter: audio.lm2:50719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50719)
@@ -30000,7 +30000,7 @@ MA_API float ma_spatializer_get_min_distance ( const ma_spatializer * pSpatializ
 **Call shape [`ma_spatializer_get_min_distance`](../audio.lm2#L50749):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_get_min_distance(input_pSpatializer)
+audio.miniaudio\ma_spatializer_get_min_distance(input_pSpatializer)
 ```
 
 **Implementation in header:** [miniaudio.h:52975](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-52975) · [LMX adapter: audio.lm2:50719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50719)
@@ -30030,7 +30030,7 @@ MA_API float ma_spatializer_get_min_gain ( const ma_spatializer * pSpatializer )
 **Call shape [`ma_spatializer_get_min_gain`](../audio.lm2#L50755):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_get_min_gain(input_pSpatializer)
+audio.miniaudio\ma_spatializer_get_min_gain(input_pSpatializer)
 ```
 
 **Implementation in header:** [miniaudio.h:52939](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-52939) · [LMX adapter: audio.lm2:50719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50719)
@@ -30060,7 +30060,7 @@ MA_API ma_uint32 ma_spatializer_get_output_channels ( const ma_spatializer * pSp
 **Call shape [`ma_spatializer_get_output_channels`](../audio.lm2#L50797):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_get_output_channels(input_pSpatializer)
+audio.miniaudio\ma_spatializer_get_output_channels(input_pSpatializer)
 ```
 
 **Implementation in header:** [miniaudio.h:52867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-52867) · [LMX adapter: audio.lm2:50785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50785)
@@ -30090,7 +30090,7 @@ MA_API ma_vec3f ma_spatializer_get_position ( const ma_spatializer * pSpatialize
 **Call shape [`ma_spatializer_get_position`](../audio.lm2#L50813):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_get_position(input_pSpatializer)
+audio.miniaudio\ma_spatializer_get_position(input_pSpatializer)
 ```
 
 **Implementation in header:** [miniaudio.h:53077](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-53077) · [LMX adapter: audio.lm2:50801](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50801)
@@ -30120,7 +30120,7 @@ MA_API ma_positioning ma_spatializer_get_positioning ( const ma_spatializer * pS
 **Call shape [`ma_spatializer_get_positioning`](../audio.lm2#L50781):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_get_positioning(input_pSpatializer)
+audio.miniaudio\ma_spatializer_get_positioning(input_pSpatializer)
 ```
 
 **Implementation in header:** [miniaudio.h:52903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-52903) · [LMX adapter: audio.lm2:50775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50775)
@@ -30151,7 +30151,7 @@ MA_API void ma_spatializer_get_relative_position_and_direction ( const ma_spatia
 **Call shape [`ma_spatializer_get_relative_position_and_direction`](../audio.lm2#L43645):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_get_relative_position_and_direction(input_pSpatializer input_pListener input_pRelativePos input_pRelativeDir)
+audio.miniaudio\ma_spatializer_get_relative_position_and_direction(input_pSpatializer input_pListener input_pRelativePos input_pRelativeDir)
 ```
 
 **Implementation in header:** [miniaudio.h:53122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-53122) · [LMX adapter: audio.lm2:43634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43634)
@@ -30181,7 +30181,7 @@ MA_API float ma_spatializer_get_rolloff ( const ma_spatializer * pSpatializer )
 **Call shape [`ma_spatializer_get_rolloff`](../audio.lm2#L50761):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_get_rolloff(input_pSpatializer)
+audio.miniaudio\ma_spatializer_get_rolloff(input_pSpatializer)
 ```
 
 **Implementation in header:** [miniaudio.h:52921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-52921) · [LMX adapter: audio.lm2:50719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50719)
@@ -30211,7 +30211,7 @@ MA_API ma_vec3f ma_spatializer_get_velocity ( const ma_spatializer * pSpatialize
 **Call shape [`ma_spatializer_get_velocity`](../audio.lm2#L50819):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_get_velocity(input_pSpatializer)
+audio.miniaudio\ma_spatializer_get_velocity(input_pSpatializer)
 ```
 
 **Implementation in header:** [miniaudio.h:53113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-53113) · [LMX adapter: audio.lm2:50801](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50801)
@@ -30243,7 +30243,7 @@ MA_API ma_result ma_spatializer_init ( const ma_spatializer_config * pConfig , c
 **Call shape [`ma_spatializer_init`](../audio.lm2#L43553):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_init(input_pConfig input_pAllocationCallbacks input_pSpatializer)
+audio.miniaudio\ma_spatializer_init(input_pConfig input_pAllocationCallbacks input_pSpatializer)
 ```
 
 **Implementation in header:** [miniaudio.h:52446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-52446) · [LMX adapter: audio.lm2:43541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43541)
@@ -30275,7 +30275,7 @@ MA_API ma_result ma_spatializer_init_preallocated ( const ma_spatializer_config 
 **Call shape [`ma_spatializer_init_preallocated`](../audio.lm2#L43536):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_init_preallocated(input_pConfig input_pHeap input_pSpatializer)
+audio.miniaudio\ma_spatializer_init_preallocated(input_pConfig input_pHeap input_pSpatializer)
 ```
 
 **Implementation in header:** [miniaudio.h:52374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-52374) · [LMX adapter: audio.lm2:43524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43524)
@@ -30305,7 +30305,7 @@ MA_API ma_spatializer_listener_config ma_spatializer_listener_config_init ( ma_u
 **Call shape [`ma_spatializer_listener_config_init`](../audio.lm2#L39737):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_listener_config_init(input_channelsOut)
+audio.miniaudio\ma_spatializer_listener_config_init(input_channelsOut)
 ```
 
 **Implementation in header:** [miniaudio.h:51945](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-51945) · [LMX adapter: audio.lm2:39732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39732)
@@ -30335,7 +30335,7 @@ MA_API ma_channel * ma_spatializer_listener_get_channel_map ( ma_spatializer_lis
 **Call shape [`ma_spatializer_listener_get_channel_map`](../audio.lm2#L51809):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_listener_get_channel_map(input_pListener)
+audio.miniaudio\ma_spatializer_listener_get_channel_map(input_pListener)
 ```
 
 **Implementation in header:** [miniaudio.h:52100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-52100) · [LMX adapter: audio.lm2:51803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51803)
@@ -30366,7 +30366,7 @@ MA_API void ma_spatializer_listener_get_cone ( const ma_spatializer_listener * p
 **Call shape [`ma_spatializer_listener_get_cone`](../audio.lm2#L43629):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_listener_get_cone(input_pListener input_pInnerAngleInRadians input_pOuterAngleInRadians input_pOuterGain)
+audio.miniaudio\ma_spatializer_listener_get_cone(input_pListener input_pInnerAngleInRadians input_pOuterAngleInRadians input_pOuterGain)
 ```
 
 **Implementation in header:** [miniaudio.h:52120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-52120) · [LMX adapter: audio.lm2:43620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43620)
@@ -30396,7 +30396,7 @@ MA_API ma_vec3f ma_spatializer_listener_get_direction ( const ma_spatializer_lis
 **Call shape [`ma_spatializer_listener_get_direction`](../audio.lm2#L50850):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_listener_get_direction(input_pListener)
+audio.miniaudio\ma_spatializer_listener_get_direction(input_pListener)
 ```
 
 **Implementation in header:** [miniaudio.h:52166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-52166) · [LMX adapter: audio.lm2:50844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50844)
@@ -30427,7 +30427,7 @@ MA_API ma_result ma_spatializer_listener_get_heap_size ( const ma_spatializer_li
 **Call shape [`ma_spatializer_listener_get_heap_size`](../audio.lm2#L43615):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_listener_get_heap_size(input_pConfig input_pHeapSizeInBytes)
+audio.miniaudio\ma_spatializer_listener_get_heap_size(input_pConfig input_pHeapSizeInBytes)
 ```
 
 <a id="worked-capi_9ab380350d17bf52"></a>
@@ -30437,11 +30437,11 @@ Check whether a six-channel listener fits a 128-byte workspace.
 
 ```lm2
 ListenerLayout:
-    const: listener :@audio\miniaudio\ma_spatializer_listener_config
+    const: listener :@audio.miniaudio\ma_spatializer_listener_config
     return: int
     run:
         bytes :size_t 0
-        status :audio\miniaudio\ma_result audio\miniaudio\ma_spatializer_listener_get_heap_size(listener, @bytes)
+        status :audio.miniaudio\ma_result audio.miniaudio\ma_spatializer_listener_get_heap_size(listener, @bytes)
         if: status != 0
             return: 0
         return: bytes <= 128
@@ -30476,7 +30476,7 @@ MA_API ma_vec3f ma_spatializer_listener_get_position ( const ma_spatializer_list
 **Call shape [`ma_spatializer_listener_get_position`](../audio.lm2#L50856):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_listener_get_position(input_pListener)
+audio.miniaudio\ma_spatializer_listener_get_position(input_pListener)
 ```
 
 **Implementation in header:** [miniaudio.h:52148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-52148) · [LMX adapter: audio.lm2:50844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50844)
@@ -30506,7 +30506,7 @@ MA_API float ma_spatializer_listener_get_speed_of_sound ( const ma_spatializer_l
 **Call shape [`ma_spatializer_listener_get_speed_of_sound`](../audio.lm2#L50830):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_listener_get_speed_of_sound(input_pListener)
+audio.miniaudio\ma_spatializer_listener_get_speed_of_sound(input_pListener)
 ```
 
 **Implementation in header:** [miniaudio.h:52202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-52202) · [LMX adapter: audio.lm2:50824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50824)
@@ -30536,7 +30536,7 @@ MA_API ma_vec3f ma_spatializer_listener_get_velocity ( const ma_spatializer_list
 **Call shape [`ma_spatializer_listener_get_velocity`](../audio.lm2#L50862):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_listener_get_velocity(input_pListener)
+audio.miniaudio\ma_spatializer_listener_get_velocity(input_pListener)
 ```
 
 **Implementation in header:** [miniaudio.h:52184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-52184) · [LMX adapter: audio.lm2:50844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50844)
@@ -30566,7 +30566,7 @@ MA_API ma_vec3f ma_spatializer_listener_get_world_up ( const ma_spatializer_list
 **Call shape [`ma_spatializer_listener_get_world_up`](../audio.lm2#L50868):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_listener_get_world_up(input_pListener)
+audio.miniaudio\ma_spatializer_listener_get_world_up(input_pListener)
 ```
 
 **Implementation in header:** [miniaudio.h:52220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-52220) · [LMX adapter: audio.lm2:50844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50844)
@@ -30598,7 +30598,7 @@ MA_API ma_result ma_spatializer_listener_init ( const ma_spatializer_listener_co
 **Call shape [`ma_spatializer_listener_init`](../audio.lm2#L43601):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_listener_init(input_pConfig input_pAllocationCallbacks input_pListener)
+audio.miniaudio\ma_spatializer_listener_init(input_pConfig input_pAllocationCallbacks input_pListener)
 ```
 
 **Implementation in header:** [miniaudio.h:52059](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-52059) · [LMX adapter: audio.lm2:43589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43589)
@@ -30630,7 +30630,7 @@ MA_API ma_result ma_spatializer_listener_init_preallocated ( const ma_spatialize
 **Call shape [`ma_spatializer_listener_init_preallocated`](../audio.lm2#L43584):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_listener_init_preallocated(input_pConfig input_pHeap input_pListener)
+audio.miniaudio\ma_spatializer_listener_init_preallocated(input_pConfig input_pHeap input_pListener)
 ```
 
 **Implementation in header:** [miniaudio.h:52014](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-52014) · [LMX adapter: audio.lm2:43572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43572)
@@ -30660,7 +30660,7 @@ MA_API ma_bool32 ma_spatializer_listener_is_enabled ( const ma_spatializer_liste
 **Call shape [`ma_spatializer_listener_is_enabled`](../audio.lm2#L50840):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_listener_is_enabled(input_pListener)
+audio.miniaudio\ma_spatializer_listener_is_enabled(input_pListener)
 ```
 
 **Implementation in header:** [miniaudio.h:52238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-52238) · [LMX adapter: audio.lm2:50834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50834)
@@ -30691,7 +30691,7 @@ MA_API void ma_spatializer_listener_set_cone ( ma_spatializer_listener * pListen
 **Call shape [`ma_spatializer_listener_set_cone`](../audio.lm2#L48931):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_listener_set_cone(input_pListener input_innerAngleInRadians input_outerAngleInRadians input_outerGain)
+audio.miniaudio\ma_spatializer_listener_set_cone(input_pListener input_innerAngleInRadians input_outerAngleInRadians input_outerGain)
 ```
 
 **Implementation in header:** [miniaudio.h:52109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-52109) · [LMX adapter: audio.lm2:48922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48922)
@@ -30722,7 +30722,7 @@ MA_API void ma_spatializer_listener_set_direction ( ma_spatializer_listener * pL
 **Call shape [`ma_spatializer_listener_set_direction`](../audio.lm2#L48944):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_listener_set_direction(input_pListener input_x input_y input_z)
+audio.miniaudio\ma_spatializer_listener_set_direction(input_pListener input_x input_y input_z)
 ```
 
 **Implementation in header:** [miniaudio.h:52157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-52157) · [LMX adapter: audio.lm2:48935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48935)
@@ -30751,7 +30751,7 @@ MA_API void ma_spatializer_listener_set_enabled ( ma_spatializer_listener * pLis
 **Call shape [`ma_spatializer_listener_set_enabled`](../audio.lm2#L48983):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_listener_set_enabled(input_pListener input_isEnabled)
+audio.miniaudio\ma_spatializer_listener_set_enabled(input_pListener input_isEnabled)
 ```
 
 **Implementation in header:** [miniaudio.h:52229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-52229) · [LMX adapter: audio.lm2:48976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48976)
@@ -30782,7 +30782,7 @@ MA_API void ma_spatializer_listener_set_position ( ma_spatializer_listener * pLi
 **Call shape [`ma_spatializer_listener_set_position`](../audio.lm2#L48953):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_listener_set_position(input_pListener input_x input_y input_z)
+audio.miniaudio\ma_spatializer_listener_set_position(input_pListener input_x input_y input_z)
 ```
 
 **Implementation in header:** [miniaudio.h:52139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-52139) · [LMX adapter: audio.lm2:48935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48935)
@@ -30811,7 +30811,7 @@ MA_API void ma_spatializer_listener_set_speed_of_sound ( ma_spatializer_listener
 **Call shape [`ma_spatializer_listener_set_speed_of_sound`](../audio.lm2#L48917):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_listener_set_speed_of_sound(input_pListener input_speedOfSound)
+audio.miniaudio\ma_spatializer_listener_set_speed_of_sound(input_pListener input_speedOfSound)
 ```
 
 **Implementation in header:** [miniaudio.h:52193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-52193) · [LMX adapter: audio.lm2:48909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48909)
@@ -30842,7 +30842,7 @@ MA_API void ma_spatializer_listener_set_velocity ( ma_spatializer_listener * pLi
 **Call shape [`ma_spatializer_listener_set_velocity`](../audio.lm2#L48962):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_listener_set_velocity(input_pListener input_x input_y input_z)
+audio.miniaudio\ma_spatializer_listener_set_velocity(input_pListener input_x input_y input_z)
 ```
 
 **Implementation in header:** [miniaudio.h:52175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-52175) · [LMX adapter: audio.lm2:48935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48935)
@@ -30873,7 +30873,7 @@ MA_API void ma_spatializer_listener_set_world_up ( ma_spatializer_listener * pLi
 **Call shape [`ma_spatializer_listener_set_world_up`](../audio.lm2#L48971):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_listener_set_world_up(input_pListener input_x input_y input_z)
+audio.miniaudio\ma_spatializer_listener_set_world_up(input_pListener input_x input_y input_z)
 ```
 
 **Implementation in header:** [miniaudio.h:52211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-52211) · [LMX adapter: audio.lm2:48935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48935)
@@ -30902,7 +30902,7 @@ MA_API void ma_spatializer_listener_uninit ( ma_spatializer_listener * pListener
 **Call shape [`ma_spatializer_listener_uninit`](../audio.lm2#L48996):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_listener_uninit(input_pListener input_pAllocationCallbacks)
+audio.miniaudio\ma_spatializer_listener_uninit(input_pListener input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [miniaudio.h:52089](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-52089) · [LMX adapter: audio.lm2:48988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48988)
@@ -30936,7 +30936,7 @@ MA_API ma_result ma_spatializer_process_pcm_frames ( ma_spatializer * pSpatializ
 **Call shape [`ma_spatializer_process_pcm_frames`](../audio.lm2#L49056):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_process_pcm_frames(input_pSpatializer input_pListener input_pFramesOut input_pFramesIn input_frameCount)
+audio.miniaudio\ma_spatializer_process_pcm_frames(input_pSpatializer input_pListener input_pFramesOut input_pFramesIn input_frameCount)
 ```
 
 **Implementation in header:** [miniaudio.h:52534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-52534) · [LMX adapter: audio.lm2:49039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49039)
@@ -30965,7 +30965,7 @@ MA_API void ma_spatializer_set_attenuation_model ( ma_spatializer * pSpatializer
 **Call shape [`ma_spatializer_set_attenuation_model`](../audio.lm2#L49008):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_set_attenuation_model(input_pSpatializer input_attenuationModel)
+audio.miniaudio\ma_spatializer_set_attenuation_model(input_pSpatializer input_attenuationModel)
 ```
 
 **Implementation in header:** [miniaudio.h:52876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-52876) · [LMX adapter: audio.lm2:49001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49001)
@@ -30996,7 +30996,7 @@ MA_API void ma_spatializer_set_cone ( ma_spatializer * pSpatializer , float inne
 **Call shape [`ma_spatializer_set_cone`](../audio.lm2#L48873):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_set_cone(input_pSpatializer input_innerAngleInRadians input_outerAngleInRadians input_outerGain)
+audio.miniaudio\ma_spatializer_set_cone(input_pSpatializer input_innerAngleInRadians input_outerAngleInRadians input_outerGain)
 ```
 
 **Implementation in header:** [miniaudio.h:53002](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-53002) · [LMX adapter: audio.lm2:48864](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48864)
@@ -31027,7 +31027,7 @@ MA_API void ma_spatializer_set_direction ( ma_spatializer * pSpatializer , float
 **Call shape [`ma_spatializer_set_direction`](../audio.lm2#L48886):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_set_direction(input_pSpatializer input_x input_y input_z)
+audio.miniaudio\ma_spatializer_set_direction(input_pSpatializer input_x input_y input_z)
 ```
 
 **Implementation in header:** [miniaudio.h:53086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-53086) · [LMX adapter: audio.lm2:48877](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48877)
@@ -31056,7 +31056,7 @@ MA_API void ma_spatializer_set_directional_attenuation_factor ( ma_spatializer *
 **Call shape [`ma_spatializer_set_directional_attenuation_factor`](../audio.lm2#L48780):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_set_directional_attenuation_factor(input_pSpatializer input_directionalAttenuationFactor)
+audio.miniaudio\ma_spatializer_set_directional_attenuation_factor(input_pSpatializer input_directionalAttenuationFactor)
 ```
 
 **Implementation in header:** [miniaudio.h:53050](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-53050) · [LMX adapter: audio.lm2:48773](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48773)
@@ -31085,7 +31085,7 @@ MA_API void ma_spatializer_set_doppler_factor ( ma_spatializer * pSpatializer , 
 **Call shape [`ma_spatializer_set_doppler_factor`](../audio.lm2#L48791):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_set_doppler_factor(input_pSpatializer input_dopplerFactor)
+audio.miniaudio\ma_spatializer_set_doppler_factor(input_pSpatializer input_dopplerFactor)
 ```
 
 **Implementation in header:** [miniaudio.h:53032](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-53032) · [LMX adapter: audio.lm2:48784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48784)
@@ -31116,7 +31116,7 @@ MA_API ma_result ma_spatializer_set_master_volume ( ma_spatializer * pSpatialize
 **Call shape [`ma_spatializer_set_master_volume`](../audio.lm2#L48859):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_set_master_volume(input_pSpatializer input_volume)
+audio.miniaudio\ma_spatializer_set_master_volume(input_pSpatializer input_volume)
 ```
 
 **Implementation in header:** [miniaudio.h:52840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-52840) · [LMX adapter: audio.lm2:48850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48850)
@@ -31145,7 +31145,7 @@ MA_API void ma_spatializer_set_max_distance ( ma_spatializer * pSpatializer , fl
 **Call shape [`ma_spatializer_set_max_distance`](../audio.lm2#L48802):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_set_max_distance(input_pSpatializer input_maxDistance)
+audio.miniaudio\ma_spatializer_set_max_distance(input_pSpatializer input_maxDistance)
 ```
 
 **Implementation in header:** [miniaudio.h:52984](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-52984) · [LMX adapter: audio.lm2:48795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48795)
@@ -31174,7 +31174,7 @@ MA_API void ma_spatializer_set_max_gain ( ma_spatializer * pSpatializer , float 
 **Call shape [`ma_spatializer_set_max_gain`](../audio.lm2#L48813):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_set_max_gain(input_pSpatializer input_maxGain)
+audio.miniaudio\ma_spatializer_set_max_gain(input_pSpatializer input_maxGain)
 ```
 
 **Implementation in header:** [miniaudio.h:52948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-52948) · [LMX adapter: audio.lm2:48806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48806)
@@ -31203,7 +31203,7 @@ MA_API void ma_spatializer_set_min_distance ( ma_spatializer * pSpatializer , fl
 **Call shape [`ma_spatializer_set_min_distance`](../audio.lm2#L48824):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_set_min_distance(input_pSpatializer input_minDistance)
+audio.miniaudio\ma_spatializer_set_min_distance(input_pSpatializer input_minDistance)
 ```
 
 **Implementation in header:** [miniaudio.h:52966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-52966) · [LMX adapter: audio.lm2:48817](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48817)
@@ -31232,7 +31232,7 @@ MA_API void ma_spatializer_set_min_gain ( ma_spatializer * pSpatializer , float 
 **Call shape [`ma_spatializer_set_min_gain`](../audio.lm2#L48835):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_set_min_gain(input_pSpatializer input_minGain)
+audio.miniaudio\ma_spatializer_set_min_gain(input_pSpatializer input_minGain)
 ```
 
 **Implementation in header:** [miniaudio.h:52930](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-52930) · [LMX adapter: audio.lm2:48828](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48828)
@@ -31263,7 +31263,7 @@ MA_API void ma_spatializer_set_position ( ma_spatializer * pSpatializer , float 
 **Call shape [`ma_spatializer_set_position`](../audio.lm2#L48895):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_set_position(input_pSpatializer input_x input_y input_z)
+audio.miniaudio\ma_spatializer_set_position(input_pSpatializer input_x input_y input_z)
 ```
 
 **Implementation in header:** [miniaudio.h:53068](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-53068) · [LMX adapter: audio.lm2:48877](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48877)
@@ -31292,7 +31292,7 @@ MA_API void ma_spatializer_set_positioning ( ma_spatializer * pSpatializer , ma_
 **Call shape [`ma_spatializer_set_positioning`](../audio.lm2#L49021):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_set_positioning(input_pSpatializer input_positioning)
+audio.miniaudio\ma_spatializer_set_positioning(input_pSpatializer input_positioning)
 ```
 
 **Implementation in header:** [miniaudio.h:52894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-52894) · [LMX adapter: audio.lm2:49013](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49013)
@@ -31321,7 +31321,7 @@ MA_API void ma_spatializer_set_rolloff ( ma_spatializer * pSpatializer , float r
 **Call shape [`ma_spatializer_set_rolloff`](../audio.lm2#L48846):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_set_rolloff(input_pSpatializer input_rolloff)
+audio.miniaudio\ma_spatializer_set_rolloff(input_pSpatializer input_rolloff)
 ```
 
 **Implementation in header:** [miniaudio.h:52912](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-52912) · [LMX adapter: audio.lm2:48839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48839)
@@ -31352,7 +31352,7 @@ MA_API void ma_spatializer_set_velocity ( ma_spatializer * pSpatializer , float 
 **Call shape [`ma_spatializer_set_velocity`](../audio.lm2#L48904):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_set_velocity(input_pSpatializer input_x input_y input_z)
+audio.miniaudio\ma_spatializer_set_velocity(input_pSpatializer input_x input_y input_z)
 ```
 
 **Implementation in header:** [miniaudio.h:53104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-53104) · [LMX adapter: audio.lm2:48877](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48877)
@@ -31381,7 +31381,7 @@ MA_API void ma_spatializer_uninit ( ma_spatializer * pSpatializer , const ma_all
 **Call shape [`ma_spatializer_uninit`](../audio.lm2#L49034):**
 
 ```lm2
-audio\miniaudio\ma_spatializer_uninit(input_pSpatializer input_pAllocationCallbacks)
+audio.miniaudio\ma_spatializer_uninit(input_pSpatializer input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [miniaudio.h:52477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-52477) · [LMX adapter: audio.lm2:49026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49026)
@@ -31413,7 +31413,7 @@ MA_API ma_result ma_spinlock_lock ( volatile ma_spinlock * pSpinlock )
 **Call shape [`ma_spinlock_lock`](../audio.lm2#L51842):**
 
 ```lm2
-audio\miniaudio\ma_spinlock_lock(input_pSpinlock)
+audio.miniaudio\ma_spinlock_lock(input_pSpinlock)
 ```
 
 **Implementation in header:** [miniaudio.h:17620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-17620) · [LMX adapter: audio.lm2:51836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51836)
@@ -31445,7 +31445,7 @@ MA_API ma_result ma_spinlock_lock_noyield ( volatile ma_spinlock * pSpinlock )
 **Call shape [`ma_spinlock_lock_noyield`](../audio.lm2#L51848):**
 
 ```lm2
-audio\miniaudio\ma_spinlock_lock_noyield(input_pSpinlock)
+audio.miniaudio\ma_spinlock_lock_noyield(input_pSpinlock)
 ```
 
 **Implementation in header:** [miniaudio.h:17625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-17625) · [LMX adapter: audio.lm2:51836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51836)
@@ -31477,7 +31477,7 @@ MA_API ma_result ma_spinlock_unlock ( volatile ma_spinlock * pSpinlock )
 **Call shape [`ma_spinlock_unlock`](../audio.lm2#L51854):**
 
 ```lm2
-audio\miniaudio\ma_spinlock_unlock(input_pSpinlock)
+audio.miniaudio\ma_spinlock_unlock(input_pSpinlock)
 ```
 
 **Implementation in header:** [miniaudio.h:17630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-17630) · [LMX adapter: audio.lm2:51836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51836)
@@ -31527,7 +31527,7 @@ Use an available audio device and the arguments specified in the source. Example
 **Call shape [`ma_splitter_node_config_init`](../audio.lm2#L39765):**
 
 ```lm2
-audio\miniaudio\ma_splitter_node_config_init(input_channels)
+audio.miniaudio\ma_splitter_node_config_init(input_channels)
 ```
 
 **Implementation in header:** [miniaudio.h:75832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75832) · [LMX adapter: audio.lm2:39760](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39760)
@@ -31580,7 +31580,7 @@ Use an available audio device and the arguments specified in the source. Example
 **Call shape [`ma_splitter_node_init`](../audio.lm2#L46454):**
 
 ```lm2
-audio\miniaudio\ma_splitter_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pSplitterNode)
+audio.miniaudio\ma_splitter_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pSplitterNode)
 ```
 
 **Implementation in header:** [miniaudio.h:75875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75875) · [LMX adapter: audio.lm2:46439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46439)
@@ -31629,7 +31629,7 @@ Use an available audio device and the arguments specified in the source. Example
 **Call shape [`ma_splitter_node_uninit`](../audio.lm2#L49069):**
 
 ```lm2
-audio\miniaudio\ma_splitter_node_uninit(input_pSplitterNode input_pAllocationCallbacks)
+audio.miniaudio\ma_splitter_node_uninit(input_pSplitterNode input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [miniaudio.h:75917](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75917) · [LMX adapter: audio.lm2:49061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49061)
@@ -31661,7 +31661,7 @@ MA_API void ma_version ( ma_uint32 * pMajor , ma_uint32 * pMinor , ma_uint32 * p
 **Call shape [`ma_version`](../audio.lm2#L51821):**
 
 ```lm2
-audio\miniaudio\ma_version(input_pMajor input_pMinor input_pRevision)
+audio.miniaudio\ma_version(input_pMajor input_pMinor input_pRevision)
 ```
 
 **Implementation in header:** [miniaudio.h:12326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-12326) · [LMX adapter: audio.lm2:51814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51814)
@@ -31691,7 +31691,7 @@ MA_API const char * ma_version_string ( void )
 **Call shape [`ma_version_string`](../audio.lm2#L49632):**
 
 ```lm2
-audio\miniaudio\ma_version_string()
+audio.miniaudio\ma_version_string()
 ```
 
 <a id="worked-capi_a73a7c7974198302"></a>
@@ -31703,7 +31703,7 @@ Obtain the audio library label for an About dialog.
 VersionLabel:
     return: const: @char
     run:
-        return: audio\miniaudio\ma_version_string()
+        return: audio.miniaudio\ma_version_string()
 ```
 
 With miniaudio 0.11.26 the result is the string 0.11.26. Display it directly.
@@ -31736,7 +31736,7 @@ MA_API ma_result ma_vfs_close ( ma_vfs * pVFS , ma_vfs_file file )
 **Call shape [`ma_vfs_close`](../audio.lm2#L49377):**
 
 ```lm2
-audio\miniaudio\ma_vfs_close(input_pVFS input_file)
+audio.miniaudio\ma_vfs_close(input_pVFS input_file)
 ```
 
 <a id="worked-capi_deea74e2c4b8925c"></a>
@@ -31746,11 +31746,11 @@ The last audio block has been read. Close the file through the same virtual file
 
 ```lm2
 CloseTrack:
-    filesystem :@audio\miniaudio\ma_vfs
-    file :audio\miniaudio\ma_vfs_file
-    return: audio\miniaudio\ma_result
+    filesystem :@audio.miniaudio\ma_vfs
+    file :audio.miniaudio\ma_vfs_file
+    return: audio.miniaudio\ma_result
     run:
-        return: audio\miniaudio\ma_vfs_close(filesystem file)
+        return: audio.miniaudio\ma_vfs_close(filesystem file)
 ```
 
 Status 0 means success. The closed file must no longer be passed to a read operation.
@@ -31784,7 +31784,7 @@ MA_API ma_result ma_vfs_info ( ma_vfs * pVFS , ma_vfs_file file , ma_file_info *
 **Call shape [`ma_vfs_info`](../audio.lm2#L49447):**
 
 ```lm2
-audio\miniaudio\ma_vfs_info(input_pVFS input_file input_pInfo)
+audio.miniaudio\ma_vfs_info(input_pVFS input_file input_pInfo)
 ```
 
 **Implementation in header:** [miniaudio.h:61251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-61251) · [LMX adapter: audio.lm2:49437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49437)
@@ -31817,7 +31817,7 @@ MA_API ma_result ma_vfs_open ( ma_vfs * pVFS , const char * pFilePath , ma_uint3
 **Call shape [`ma_vfs_open`](../audio.lm2#L49225):**
 
 ```lm2
-audio\miniaudio\ma_vfs_open(input_pVFS input_pFilePath input_openMode input_pFile)
+audio.miniaudio\ma_vfs_open(input_pVFS input_pFilePath input_openMode input_pFile)
 ```
 
 **Implementation in header:** [miniaudio.h:61108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-61108) · [LMX adapter: audio.lm2:49212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49212)
@@ -31851,7 +31851,7 @@ MA_API ma_result ma_vfs_open_and_read_file ( ma_vfs * pVFS , const char * pFileP
 **Call shape [`ma_vfs_open_and_read_file`](../audio.lm2#L49307):**
 
 ```lm2
-audio\miniaudio\ma_vfs_open_and_read_file(input_pVFS input_pFilePath input_ppData input_pSize input_pAllocationCallbacks)
+audio.miniaudio\ma_vfs_open_and_read_file(input_pVFS input_pFilePath input_ppData input_pSize input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [miniaudio.h:62116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-62116) · [LMX adapter: audio.lm2:49292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49292)
@@ -31884,7 +31884,7 @@ MA_API ma_result ma_vfs_open_w ( ma_vfs * pVFS , const wchar_t * pFilePath , ma_
 **Call shape [`ma_vfs_open_w`](../audio.lm2#L49325):**
 
 ```lm2
-audio\miniaudio\ma_vfs_open_w(input_pVFS input_pFilePath input_openMode input_pFile)
+audio.miniaudio\ma_vfs_open_w(input_pVFS input_pFilePath input_openMode input_pFile)
 ```
 
 **Implementation in header:** [miniaudio.h:61129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-61129) · [LMX adapter: audio.lm2:49312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49312)
@@ -31918,7 +31918,7 @@ MA_API ma_result ma_vfs_read ( ma_vfs * pVFS , ma_vfs_file file , void * pDst , 
 **Call shape [`ma_vfs_read`](../audio.lm2#L49432):**
 
 ```lm2
-audio\miniaudio\ma_vfs_read(input_pVFS input_file input_pDst input_sizeInBytes input_pBytesRead)
+audio.miniaudio\ma_vfs_read(input_pVFS input_file input_pDst input_sizeInBytes input_pBytesRead)
 ```
 
 **Implementation in header:** [miniaudio.h:61165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-61165) · [LMX adapter: audio.lm2:49418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49418)
@@ -31951,7 +31951,7 @@ MA_API ma_result ma_vfs_seek ( ma_vfs * pVFS , ma_vfs_file file , ma_int64 offse
 **Call shape [`ma_vfs_seek`](../audio.lm2#L49413):**
 
 ```lm2
-audio\miniaudio\ma_vfs_seek(input_pVFS input_file input_offset input_origin)
+audio.miniaudio\ma_vfs_seek(input_pVFS input_file input_offset input_origin)
 ```
 
 **Implementation in header:** [miniaudio.h:61215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-61215) · [LMX adapter: audio.lm2:49401](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49401)
@@ -31983,7 +31983,7 @@ MA_API ma_result ma_vfs_tell ( ma_vfs * pVFS , ma_vfs_file file , ma_int64 * pCu
 **Call shape [`ma_vfs_tell`](../audio.lm2#L49462):**
 
 ```lm2
-audio\miniaudio\ma_vfs_tell(input_pVFS input_file input_pCursor)
+audio.miniaudio\ma_vfs_tell(input_pVFS input_file input_pCursor)
 ```
 
 **Implementation in header:** [miniaudio.h:61230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-61230) · [LMX adapter: audio.lm2:49452](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49452)
@@ -32017,7 +32017,7 @@ MA_API ma_result ma_vfs_write ( ma_vfs * pVFS , ma_vfs_file file , const void * 
 **Call shape [`ma_vfs_write`](../audio.lm2#L49396):**
 
 ```lm2
-audio\miniaudio\ma_vfs_write(input_pVFS input_file input_pSrc input_sizeInBytes input_pBytesWritten)
+audio.miniaudio\ma_vfs_write(input_pVFS input_file input_pSrc input_sizeInBytes input_pBytesWritten)
 ```
 
 **Implementation in header:** [miniaudio.h:61196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-61196) · [LMX adapter: audio.lm2:49382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49382)
@@ -32049,7 +32049,7 @@ MA_API float ma_volume_db_to_linear ( float gain )
 **Call shape [`ma_volume_db_to_linear`](../audio.lm2#L39593):**
 
 ```lm2
-audio\miniaudio\ma_volume_db_to_linear(input_gain)
+audio.miniaudio\ma_volume_db_to_linear(input_gain)
 ```
 
 **Implementation in header:** [miniaudio.h:45240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45240) · [LMX adapter: audio.lm2:39587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39587)
@@ -32081,7 +32081,7 @@ MA_API float ma_volume_linear_to_db ( float factor )
 **Call shape [`ma_volume_linear_to_db`](../audio.lm2#L39583):**
 
 ```lm2
-audio\miniaudio\ma_volume_linear_to_db(input_factor)
+audio.miniaudio\ma_volume_linear_to_db(input_factor)
 ```
 
 <a id="worked-capi_3582f6a73d85fb13"></a>
@@ -32094,7 +32094,7 @@ HalfAmplitude:
     return: float
     run:
         factor :float 0.5
-        return: audio\miniaudio\ma_volume_linear_to_db(factor)
+        return: audio.miniaudio\ma_volume_linear_to_db(factor)
 ```
 
 The result is about −6.02 dB. A gain of one would give 0 dB.
@@ -32151,7 +32151,7 @@ Playback requires an audio device. The program generates its own signal. Example
 **Call shape [`ma_waveform_config_init`](../audio.lm2#L40496):**
 
 ```lm2
-audio\miniaudio\ma_waveform_config_init(input_format input_channels input_sampleRate input_type input_amplitude input_frequency)
+audio.miniaudio\ma_waveform_config_init(input_format input_channels input_sampleRate input_type input_amplitude input_frequency)
 ```
 
 **Implementation in header:** [miniaudio.h:68368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68368) · [LMX adapter: audio.lm2:40483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40483)
@@ -32202,7 +32202,7 @@ Playback requires an audio device. The program generates its own signal. Example
 **Call shape [`ma_waveform_init`](../audio.lm2#L43686):**
 
 ```lm2
-audio\miniaudio\ma_waveform_init(input_pConfig input_pWaveform)
+audio.miniaudio\ma_waveform_init(input_pConfig input_pWaveform)
 ```
 
 **Implementation in header:** [miniaudio.h:68435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68435) · [LMX adapter: audio.lm2:43677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43677)
@@ -32255,7 +32255,7 @@ Playback requires an audio device. The program generates its own signal. Example
 **Call shape [`ma_waveform_read_pcm_frames`](../audio.lm2#L49545):**
 
 ```lm2
-audio\miniaudio\ma_waveform_read_pcm_frames(input_pWaveform input_pFramesOut input_frameCount input_pFramesRead)
+audio.miniaudio\ma_waveform_read_pcm_frames(input_pWaveform input_pFramesOut input_frameCount input_pFramesRead)
 ```
 
 **Implementation in header:** [miniaudio.h:68741](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68741) · [LMX adapter: audio.lm2:49531](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49531)
@@ -32286,7 +32286,7 @@ MA_API ma_result ma_waveform_seek_to_pcm_frame ( ma_waveform * pWaveform , ma_ui
 **Call shape [`ma_waveform_seek_to_pcm_frame`](../audio.lm2#L49513):**
 
 ```lm2
-audio\miniaudio\ma_waveform_seek_to_pcm_frame(input_pWaveform input_frameIndex)
+audio.miniaudio\ma_waveform_seek_to_pcm_frame(input_pWaveform input_frameIndex)
 ```
 
 **Implementation in header:** [miniaudio.h:68791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68791) · [LMX adapter: audio.lm2:49505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49505)
@@ -32317,7 +32317,7 @@ MA_API ma_result ma_waveform_set_amplitude ( ma_waveform * pWaveform , double am
 **Call shape [`ma_waveform_set_amplitude`](../audio.lm2#L49475):**
 
 ```lm2
-audio\miniaudio\ma_waveform_set_amplitude(input_pWaveform input_amplitude)
+audio.miniaudio\ma_waveform_set_amplitude(input_pWaveform input_amplitude)
 ```
 
 **Implementation in header:** [miniaudio.h:68470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68470) · [LMX adapter: audio.lm2:49467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49467)
@@ -32348,7 +32348,7 @@ MA_API ma_result ma_waveform_set_frequency ( ma_waveform * pWaveform , double fr
 **Call shape [`ma_waveform_set_frequency`](../audio.lm2#L49487):**
 
 ```lm2
-audio\miniaudio\ma_waveform_set_frequency(input_pWaveform input_frequency)
+audio.miniaudio\ma_waveform_set_frequency(input_pWaveform input_frequency)
 ```
 
 **Implementation in header:** [miniaudio.h:68480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68480) · [LMX adapter: audio.lm2:49479](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49479)
@@ -32379,7 +32379,7 @@ MA_API ma_result ma_waveform_set_sample_rate ( ma_waveform * pWaveform , ma_uint
 **Call shape [`ma_waveform_set_sample_rate`](../audio.lm2#L49500):**
 
 ```lm2
-audio\miniaudio\ma_waveform_set_sample_rate(input_pWaveform input_sampleRate)
+audio.miniaudio\ma_waveform_set_sample_rate(input_pWaveform input_sampleRate)
 ```
 
 **Implementation in header:** [miniaudio.h:68502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68502) · [LMX adapter: audio.lm2:49492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49492)
@@ -32410,7 +32410,7 @@ MA_API ma_result ma_waveform_set_type ( ma_waveform * pWaveform , ma_waveform_ty
 **Call shape [`ma_waveform_set_type`](../audio.lm2#L49526):**
 
 ```lm2
-audio\miniaudio\ma_waveform_set_type(input_pWaveform input_type)
+audio.miniaudio\ma_waveform_set_type(input_pWaveform input_type)
 ```
 
 **Implementation in header:** [miniaudio.h:68492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68492) · [LMX adapter: audio.lm2:49518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49518)
@@ -32456,7 +32456,7 @@ Playback requires an audio device. The program generates its own signal. Example
 **Call shape [`ma_waveform_uninit`](../audio.lm2#L51831):**
 
 ```lm2
-audio\miniaudio\ma_waveform_uninit(input_pWaveform)
+audio.miniaudio\ma_waveform_uninit(input_pWaveform)
 ```
 
 **Implementation in header:** [miniaudio.h:68461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68461) · [LMX adapter: audio.lm2:51826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51826)

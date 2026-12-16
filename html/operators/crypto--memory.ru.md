@@ -33,7 +33,7 @@
 | `alloc_count`, `free_count`, `cur_blocks`, `max_blocks`, `cur_used`, `max_used` | Выходная статистика: числа выделений/освобождений и блоков, текущий и максимальный объёмы занятой памяти в байтах. |
 | `verify`, `verbose` | `verify` задаёт режим проверки выделителя; `verbose` включает вывод результатов самопроверки. |
 
-- [`crypto\crypto_equals`](../../docs/core_catalog/bindings/crypto.lm2#L142)
+- [`crypto.crypto_equals`](../../docs/core_catalog/bindings/crypto.lm2#L142)
 
   Тайминг атакует безопасное сравнение buffer, где время выполнения зависит не от сравниваемых byte, а исключительно от количества byte.
 
@@ -42,7 +42,7 @@
   **Форма вызова [`apr_crypto_equals`](../../docs/core_catalog/bindings/crypto.lm2#L142):**
 
   ```lm2
-  crypto\apr_util\crypto_equals(input_buf1 input_buf2 input_size)
+  crypto.apr_util\crypto_equals(input_buf1 input_buf2 input_size)
   ```
 
   **Реализация C:** [apr_crypto.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-219)
@@ -55,12 +55,12 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`crypto\crypto_verify16`](../../docs/core_catalog/bindings/crypto.lm2#L25615)
+- [`crypto.crypto_verify16`](../../docs/core_catalog/bindings/crypto.lm2#L25615)
 
   **Форма вызова [`crypto_verify16`](../../docs/core_catalog/bindings/crypto.lm2#L25615):**
 
   ```lm2
-  crypto\monocypher\crypto_verify16(input_a input_b)
+  crypto.monocypher\crypto_verify16(input_a input_b)
   ```
 
   **Реализация C:** [monocypher.c:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-160)
@@ -73,12 +73,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_verify32`](../../docs/core_catalog/bindings/crypto.lm2#L25626)
+- [`crypto.crypto_verify32`](../../docs/core_catalog/bindings/crypto.lm2#L25626)
 
   **Форма вызова [`crypto_verify32`](../../docs/core_catalog/bindings/crypto.lm2#L25626):**
 
   ```lm2
-  crypto\monocypher\crypto_verify32(input_a input_b)
+  crypto.monocypher\crypto_verify32(input_a input_b)
   ```
 
   **Реализация C:** [monocypher.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-161)
@@ -91,12 +91,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_verify64`](../../docs/core_catalog/bindings/crypto.lm2#L25637)
+- [`crypto.crypto_verify64`](../../docs/core_catalog/bindings/crypto.lm2#L25637)
 
   **Форма вызова [`crypto_verify64`](../../docs/core_catalog/bindings/crypto.lm2#L25637):**
 
   ```lm2
-  crypto\monocypher\crypto_verify64(input_a input_b)
+  crypto.monocypher\crypto_verify64(input_a input_b)
   ```
 
   **Реализация C:** [monocypher.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-162)
@@ -109,12 +109,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_verify_16`](../../docs/core_catalog/bindings/crypto.lm2#L2182)
+- [`crypto.crypto_verify_16`](../../docs/core_catalog/bindings/crypto.lm2#L2182)
 
   **Форма вызова [`crypto_verify_16`](../../docs/core_catalog/bindings/crypto.lm2#L2182):**
 
   ```lm2
-  crypto\libsodium\crypto_verify_16(input_x input_y)
+  crypto.libsodium\crypto_verify_16(input_x input_y)
   ```
 
   **Реализация C:** [verify.c:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_verify%2Fverify.c&lang=ru#line-88)
@@ -127,12 +127,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_verify_16_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L8001)
+- [`crypto.crypto_verify_16_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L8001)
 
   **Форма вызова [`crypto_verify_16_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L8001):**
 
   ```lm2
-  crypto\libsodium\crypto_verify_16_bytes()
+  crypto.libsodium\crypto_verify_16_bytes()
   ```
 
   **Реализация C:** [verify.c:10](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_verify%2Fverify.c&lang=ru#line-10)
@@ -145,12 +145,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_verify_32`](../../docs/core_catalog/bindings/crypto.lm2#L2188)
+- [`crypto.crypto_verify_32`](../../docs/core_catalog/bindings/crypto.lm2#L2188)
 
   **Форма вызова [`crypto_verify_32`](../../docs/core_catalog/bindings/crypto.lm2#L2188):**
 
   ```lm2
-  crypto\libsodium\crypto_verify_32(input_x input_y)
+  crypto.libsodium\crypto_verify_32(input_x input_y)
   ```
 
   **Реализация C:** [verify.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_verify%2Fverify.c&lang=ru#line-94)
@@ -163,12 +163,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_verify_32_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L8006)
+- [`crypto.crypto_verify_32_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L8006)
 
   **Форма вызова [`crypto_verify_32_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L8006):**
 
   ```lm2
-  crypto\libsodium\crypto_verify_32_bytes()
+  crypto.libsodium\crypto_verify_32_bytes()
   ```
 
   **Реализация C:** [verify.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_verify%2Fverify.c&lang=ru#line-16)
@@ -181,12 +181,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_verify_64`](../../docs/core_catalog/bindings/crypto.lm2#L2194)
+- [`crypto.crypto_verify_64`](../../docs/core_catalog/bindings/crypto.lm2#L2194)
 
   **Форма вызова [`crypto_verify_64`](../../docs/core_catalog/bindings/crypto.lm2#L2194):**
 
   ```lm2
-  crypto\libsodium\crypto_verify_64(input_x input_y)
+  crypto.libsodium\crypto_verify_64(input_x input_y)
   ```
 
   **Реализация C:** [verify.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_verify%2Fverify.c&lang=ru#line-100)
@@ -199,12 +199,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_verify_64_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L8011)
+- [`crypto.crypto_verify_64_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L8011)
 
   **Форма вызова [`crypto_verify_64_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L8011):**
 
   ```lm2
-  crypto\libsodium\crypto_verify_64_bytes()
+  crypto.libsodium\crypto_verify_64_bytes()
   ```
 
   **Реализация C:** [verify.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_verify%2Fverify.c&lang=ru#line-22)
@@ -217,12 +217,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_wipe`](../../docs/core_catalog/bindings/crypto.lm2#L25697)
+- [`crypto.crypto_wipe`](../../docs/core_catalog/bindings/crypto.lm2#L25697)
 
   **Форма вызова [`crypto_wipe`](../../docs/core_catalog/bindings/crypto.lm2#L25697):**
 
   ```lm2
-  crypto\monocypher\crypto_wipe(input_secret input_size)
+  crypto.monocypher\crypto_wipe(input_secret input_size)
   ```
 
   **Реализация C:** [monocypher.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-164)
@@ -235,14 +235,14 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_calloc`](../../docs/core_catalog/bindings/crypto.lm2#L22772)
+- [`crypto.mbedtls_calloc`](../../docs/core_catalog/bindings/crypto.lm2#L22772)
 
   Для size_t
 
   **Форма вызова [`mbedtls_calloc`](../../docs/core_catalog/bindings/crypto.lm2#L22772):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_calloc(input_n input_size)
+  crypto.mbedtls\mbedtls_calloc(input_n input_size)
   ```
 
   **Реализация C:** [platform.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-47)
@@ -255,7 +255,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ct_memcmp`](../../docs/core_catalog/bindings/crypto.lm2#L10757)
+- [`crypto.mbedtls_ct_memcmp`](../../docs/core_catalog/bindings/crypto.lm2#L10757)
 
   Сравнение buffer за постоянное время без ветвей.
 
@@ -264,7 +264,7 @@
   **Форма вызова [`mbedtls_ct_memcmp`](../../docs/core_catalog/bindings/crypto.lm2#L10757):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ct_memcmp(input_a input_b input_n)
+  crypto.mbedtls\mbedtls_ct_memcmp(input_a input_b input_n)
   ```
 
   <details>
@@ -286,14 +286,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_memory_buffer_alloc_count_get`](../../docs/core_catalog/bindings/crypto.lm2#L22738)
+- [`crypto.mbedtls_memory_buffer_alloc_count_get`](../../docs/core_catalog/bindings/crypto.lm2#L22738)
 
   Получите количество выделенных/свободных на данный момент.
 
   **Форма вызова [`mbedtls_memory_buffer_alloc_count_get`](../../docs/core_catalog/bindings/crypto.lm2#L22738):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_memory_buffer_alloc_count_get(input_alloc_count input_free_count)
+  crypto.mbedtls\mbedtls_memory_buffer_alloc_count_get(input_alloc_count input_free_count)
   ```
 
   **Реализация C:** [memory_buffer_alloc.c:515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmemory_buffer_alloc.c&lang=ru#line-515)
@@ -306,14 +306,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_memory_buffer_alloc_cur_get`](../../docs/core_catalog/bindings/crypto.lm2#L22749)
+- [`crypto.mbedtls_memory_buffer_alloc_cur_get`](../../docs/core_catalog/bindings/crypto.lm2#L22749)
 
   Получить текущее использование heap
 
   **Форма вызова [`mbedtls_memory_buffer_alloc_cur_get`](../../docs/core_catalog/bindings/crypto.lm2#L22749):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_memory_buffer_alloc_cur_get(input_cur_used input_cur_blocks)
+  crypto.mbedtls\mbedtls_memory_buffer_alloc_cur_get(input_cur_used input_cur_blocks)
   ```
 
   **Реализация C:** [memory_buffer_alloc.c:533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmemory_buffer_alloc.c&lang=ru#line-533)
@@ -326,14 +326,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_memory_buffer_alloc_init`](../../docs/core_catalog/bindings/crypto.lm2#L20568)
+- [`crypto.mbedtls_memory_buffer_alloc_init`](../../docs/core_catalog/bindings/crypto.lm2#L20568)
 
   Инициализировать использование memory allocator на основе stack. allocator на основе stack осуществляет управление memory внутри представленного buffer и не вызывает calloc() и free(). Он устанавливает глобальные pointer mbedtls_calloc() и mbedtls_free() на свои собственные function. (При условии, что mbedtls_calloc() и mbedtls_free() являются thread-safe, если MBEDTLS_THREADING_C определен)
 
   **Форма вызова [`mbedtls_memory_buffer_alloc_init`](../../docs/core_catalog/bindings/crypto.lm2#L20568):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_memory_buffer_alloc_init(input_buf input_len)
+  crypto.mbedtls\mbedtls_memory_buffer_alloc_init(input_buf input_len)
   ```
 
   <details>
@@ -353,14 +353,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_memory_buffer_alloc_max_get`](../../docs/core_catalog/bindings/crypto.lm2#L22760)
+- [`crypto.mbedtls_memory_buffer_alloc_max_get`](../../docs/core_catalog/bindings/crypto.lm2#L22760)
 
   Получить пиковое использование heap на данный момент
 
   **Форма вызова [`mbedtls_memory_buffer_alloc_max_get`](../../docs/core_catalog/bindings/crypto.lm2#L22760):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_memory_buffer_alloc_max_get(input_max_used input_max_blocks)
+  crypto.mbedtls\mbedtls_memory_buffer_alloc_max_get(input_max_used input_max_blocks)
   ```
 
   **Реализация C:** [memory_buffer_alloc.c:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmemory_buffer_alloc.c&lang=ru#line-521)
@@ -373,14 +373,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_memory_buffer_alloc_max_reset`](../../docs/core_catalog/bindings/crypto.lm2#L20954)
+- [`crypto.mbedtls_memory_buffer_alloc_max_reset`](../../docs/core_catalog/bindings/crypto.lm2#L20954)
 
   Сбросить пиковую статистику
 
   **Форма вызова [`mbedtls_memory_buffer_alloc_max_reset`](../../docs/core_catalog/bindings/crypto.lm2#L20954):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_memory_buffer_alloc_max_reset()
+  crypto.mbedtls\mbedtls_memory_buffer_alloc_max_reset()
   ```
 
   **Реализация C:** [memory_buffer_alloc.c:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmemory_buffer_alloc.c&lang=ru#line-527)
@@ -393,7 +393,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_memory_buffer_alloc_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10148)
+- [`crypto.mbedtls_memory_buffer_alloc_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10148)
 
   План осмотра
 
@@ -402,7 +402,7 @@
   **Форма вызова [`mbedtls_memory_buffer_alloc_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10148):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_memory_buffer_alloc_self_test(input_verbose)
+  crypto.mbedtls\mbedtls_memory_buffer_alloc_self_test(input_verbose)
   ```
 
   <a id="worked-capi_d2a1a37b5c874c7e"></a>
@@ -413,7 +413,7 @@
   ```lm2
   int:
       verbose := 0
-      status := crypto\mbedtls\mbedtls_memory_buffer_alloc_self_test(verbose)
+      status := crypto.mbedtls\mbedtls_memory_buffer_alloc_self_test(verbose)
       passed := status = 0
   ```
 
@@ -429,14 +429,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_memory_buffer_alloc_status`](../../docs/core_catalog/bindings/crypto.lm2#L20962)
+- [`crypto.mbedtls_memory_buffer_alloc_status`](../../docs/core_catalog/bindings/crypto.lm2#L20962)
 
   Распечатка состояния выделенной memory (в первую очередь для использования после того, как программа должна была освободить всю memory). Распечатывает список «все еще выделенных» блоков и трассировку их stack, если определен MBEDTLS_MEMORY_BACKTRACE.
 
   **Форма вызова [`mbedtls_memory_buffer_alloc_status`](../../docs/core_catalog/bindings/crypto.lm2#L20962):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_memory_buffer_alloc_status()
+  crypto.mbedtls\mbedtls_memory_buffer_alloc_status()
   ```
 
   **Реализация C:** [memory_buffer_alloc.c:496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmemory_buffer_alloc.c&lang=ru#line-496)
@@ -449,7 +449,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_memory_buffer_alloc_verify`](../../docs/core_catalog/bindings/crypto.lm2#L20768)
+- [`crypto.mbedtls_memory_buffer_alloc_verify`](../../docs/core_catalog/bindings/crypto.lm2#L20768)
 
   Проверяет, что все заголовки в buffer memory корректны и содержат разумные значения. Помогает отлаживать ошибки переполнения buffer.
 
@@ -458,7 +458,7 @@
   **Форма вызова [`mbedtls_memory_buffer_alloc_verify`](../../docs/core_catalog/bindings/crypto.lm2#L20768):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_memory_buffer_alloc_verify()
+  crypto.mbedtls\mbedtls_memory_buffer_alloc_verify()
   ```
 
   <details>
@@ -479,14 +479,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_memory_buffer_set_verify`](../../docs/core_catalog/bindings/crypto.lm2#L10261)
+- [`crypto.mbedtls_memory_buffer_set_verify`](../../docs/core_catalog/bindings/crypto.lm2#L10261)
 
   Определите, когда allocator должен автоматически проверять состояние всей цепочки заголовков/метаданных. (По умолчанию: MBEDTLS_MEMORY_VERIFY_NONE)
 
   **Форма вызова [`mbedtls_memory_buffer_set_verify`](../../docs/core_catalog/bindings/crypto.lm2#L10261):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_memory_buffer_set_verify(input_verify)
+  crypto.mbedtls\mbedtls_memory_buffer_set_verify(input_verify)
   ```
 
   **Реализация C:** [memory_buffer_alloc.c:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmemory_buffer_alloc.c&lang=ru#line-485)
@@ -499,7 +499,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_platform_zeroize`](../../docs/core_catalog/bindings/crypto.lm2#L11940)
+- [`crypto.mbedtls_platform_zeroize`](../../docs/core_catalog/bindings/crypto.lm2#L11940)
 
   Безопасное обнуление buffer
 
@@ -526,7 +526,7 @@
   **Форма вызова [`mbedtls_platform_zeroize`](../../docs/core_catalog/bindings/crypto.lm2#L11940):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_platform_zeroize(input_buf input_len)
+  crypto.mbedtls\mbedtls_platform_zeroize(input_buf input_len)
   ```
 
   <details>
@@ -548,12 +548,12 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\add`](../../docs/core_catalog/bindings/crypto.lm2#L3681)
+- [`crypto.add`](../../docs/core_catalog/bindings/crypto.lm2#L3681)
 
   **Форма вызова [`sodium_add`](../../docs/core_catalog/bindings/crypto.lm2#L3681):**
 
   ```lm2
-  crypto\libsodium\add(input_a input_b input_len)
+  crypto.libsodium\add(input_a input_b input_len)
   ```
 
   **Реализация C:** [utils.c:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-324)
@@ -566,14 +566,14 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\compare`](../../docs/core_catalog/bindings/crypto.lm2#L2432)
+- [`crypto.compare`](../../docs/core_catalog/bindings/crypto.lm2#L2432)
 
   sodium_compare() возвращает -1, если b1_ < b2_, 1 , если b1_ > b2_  и 0, если b1_ == b2_ . Он подходит для лексикографических сравнений или для сравнения одноразовых номеров и счетчиков, хранящихся в format с прямым порядком байтов. Однако он медленнее, чем sodium_memcmp().
 
   **Форма вызова [`sodium_compare`](../../docs/core_catalog/bindings/crypto.lm2#L2432):**
 
   ```lm2
-  crypto\libsodium\compare(input_b1_ input_b2_ input_len)
+  crypto.libsodium\compare(input_b1_ input_b2_ input_len)
   ```
 
   **Реализация C:** [utils.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-229)
@@ -586,12 +586,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\increment`](../../docs/core_catalog/bindings/crypto.lm2#L3490)
+- [`crypto.increment`](../../docs/core_catalog/bindings/crypto.lm2#L3490)
 
   **Форма вызова [`sodium_increment`](../../docs/core_catalog/bindings/crypto.lm2#L3490):**
 
   ```lm2
-  crypto\libsodium\increment(input_n input_nlen)
+  crypto.libsodium\increment(input_n input_nlen)
   ```
 
   **Реализация C:** [utils.c:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-277)
@@ -604,12 +604,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\is_zero`](../../docs/core_catalog/bindings/crypto.lm2#L2416)
+- [`crypto.is_zero`](../../docs/core_catalog/bindings/crypto.lm2#L2416)
 
   **Форма вызова [`sodium_is_zero`](../../docs/core_catalog/bindings/crypto.lm2#L2416):**
 
   ```lm2
-  crypto\libsodium\is_zero(input_n input_nlen)
+  crypto.libsodium\is_zero(input_n input_nlen)
   ```
 
   **Реализация C:** [utils.c:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-260)
@@ -622,14 +622,14 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\memcmp`](../../docs/core_catalog/bindings/crypto.lm2#L2560)
+- [`crypto.memcmp`](../../docs/core_catalog/bindings/crypto.lm2#L2560)
 
   предупреждение: sodium_memcmp() необходимо использовать для проверки равенства двух secret key за постоянное время. Он возвращает 0, если ключи равны, и -1, если они различаются. Эта function не предназначена для лексикографических сравнений.
 
   **Форма вызова [`sodium_memcmp`](../../docs/core_catalog/bindings/crypto.lm2#L2560):**
 
   ```lm2
-  crypto\libsodium\memcmp(input_b1_ input_b2_ input_len)
+  crypto.libsodium\memcmp(input_b1_ input_b2_ input_len)
   ```
 
   **Реализация C:** [utils.c:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-184)
@@ -642,12 +642,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\pad`](../../docs/core_catalog/bindings/crypto.lm2#L3479)
+- [`crypto.pad`](../../docs/core_catalog/bindings/crypto.lm2#L3479)
 
   **Форма вызова [`sodium_pad`](../../docs/core_catalog/bindings/crypto.lm2#L3479):**
 
   ```lm2
-  crypto\libsodium\pad(input_padded_buflen_p input_buf input_unpadded_buflen input_blocksize input_max_buflen)
+  crypto.libsodium\pad(input_padded_buflen_p input_buf input_unpadded_buflen input_blocksize input_max_buflen)
   ```
 
   **Реализация C:** [utils.c:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-752)
@@ -660,12 +660,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\sub`](../../docs/core_catalog/bindings/crypto.lm2#L3688)
+- [`crypto.sub`](../../docs/core_catalog/bindings/crypto.lm2#L3688)
 
   **Форма вызова [`sodium_sub`](../../docs/core_catalog/bindings/crypto.lm2#L3688):**
 
   ```lm2
-  crypto\libsodium\sub(input_a input_b input_len)
+  crypto.libsodium\sub(input_a input_b input_len)
   ```
 
   **Реализация C:** [utils.c:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-373)
@@ -678,12 +678,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\unpad`](../../docs/core_catalog/bindings/crypto.lm2#L3463)
+- [`crypto.unpad`](../../docs/core_catalog/bindings/crypto.lm2#L3463)
 
   **Форма вызова [`sodium_unpad`](../../docs/core_catalog/bindings/crypto.lm2#L3463):**
 
   ```lm2
-  crypto\libsodium\unpad(input_unpadded_buflen_p input_buf input_padded_buflen input_blocksize)
+  crypto.libsodium\unpad(input_unpadded_buflen_p input_buf input_padded_buflen input_blocksize)
   ```
 
   **Реализация C:** [utils.c:795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-795)
@@ -707,7 +707,7 @@ SameBlock:
     const: second :@[]uint8_t
     return: int
     run:
-        status :int crypto\monocypher\crypto_verify16(first second)
+        status :int crypto.monocypher\crypto_verify16(first second)
         return: status = 0
 ```
 
@@ -728,14 +728,14 @@ SameBlock:
 
 `buffer`/`pnt` — адрес очищаемого участка, `size`/`len` — его длина в байтах. `sodium_stackzero` получает только число очищаемых байтов стека.
 
-- [`crypto\crypto_memzero`](../../docs/core_catalog/bindings/crypto.lm2#L155)
+- [`crypto.crypto_memzero`](../../docs/core_catalog/bindings/crypto.lm2#L155)
 
   Обнулить переданный buffer так, чтобы compiler не мог удалить это обнуление при оптимизации.
 
   **Форма вызова [`apr_crypto_memzero`](../../docs/core_catalog/bindings/crypto.lm2#L155):**
 
   ```lm2
-  crypto\apr_util\crypto_memzero(input_buffer input_size)
+  crypto.apr_util\crypto_memzero(input_buffer input_size)
   ```
 
   **Реализация C:** [apr_crypto.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-155)
@@ -748,14 +748,14 @@ SameBlock:
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`crypto\memzero`](../../docs/core_catalog/bindings/crypto.lm2#L6236)
+- [`crypto.memzero`](../../docs/core_catalog/bindings/crypto.lm2#L6236)
 
   LCOV_EXCL_STOP
 
   **Форма вызова [`sodium_memzero`](../../docs/core_catalog/bindings/crypto.lm2#L6236):**
 
   ```lm2
-  crypto\libsodium\memzero(input_pnt input_len)
+  crypto.libsodium\memzero(input_pnt input_len)
   ```
 
   <a id="worked-capi_389c19e5a11ae6ca"></a>
@@ -765,7 +765,7 @@ SameBlock:
 
   ```lm2
   if: hasItem
-      crypto\libsodium\memzero(pnt len)
+      crypto.libsodium\memzero(pnt len)
       calls += 1
   ```
 
@@ -781,12 +781,12 @@ SameBlock:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\stackzero`](../../docs/core_catalog/bindings/crypto.lm2#L2147)
+- [`crypto.stackzero`](../../docs/core_catalog/bindings/crypto.lm2#L2147)
 
   **Форма вызова [`sodium_stackzero`](../../docs/core_catalog/bindings/crypto.lm2#L2147):**
 
   ```lm2
-  crypto\libsodium\stackzero(input_len)
+  crypto.libsodium\stackzero(input_len)
   ```
 
   **Реализация C:** [utils.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-157)
@@ -809,12 +809,12 @@ SameBlock:
 | `size`, `count` | `malloc` получает число байт; `allocarray` — `count` элементов по `size` байт. |
 | `calloc_func`, `free_func` | Пара функций выделения обнулённой памяти и освобождения для Mbed TLS. |
 
-- [`crypto\mbedtls_free`](../../docs/core_catalog/bindings/crypto.lm2#L21056)
+- [`crypto.mbedtls_free`](../../docs/core_catalog/bindings/crypto.lm2#L21056)
 
   **Форма вызова [`mbedtls_free`](../../docs/core_catalog/bindings/crypto.lm2#L21056):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_free(input_ptr)
+  crypto.mbedtls\mbedtls_free(input_ptr)
   ```
 
   **Реализация C:** [platform.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-52)
@@ -827,14 +827,14 @@ SameBlock:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_memory_buffer_alloc_free`](../../docs/core_catalog/bindings/crypto.lm2#L20948)
+- [`crypto.mbedtls_memory_buffer_alloc_free`](../../docs/core_catalog/bindings/crypto.lm2#L20948)
 
   Освободите mutex для обеспечения потокобезопасности и очистите оставшуюся memory.
 
   **Форма вызова [`mbedtls_memory_buffer_alloc_free`](../../docs/core_catalog/bindings/crypto.lm2#L20948):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_memory_buffer_alloc_free()
+  crypto.mbedtls\mbedtls_memory_buffer_alloc_free()
   ```
 
   **Реализация C:** [memory_buffer_alloc.c:602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmemory_buffer_alloc.c&lang=ru#line-602)
@@ -847,7 +847,7 @@ SameBlock:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_platform_set_calloc_free`](../../docs/core_catalog/bindings/crypto.lm2#L11041)
+- [`crypto.mbedtls_platform_set_calloc_free`](../../docs/core_catalog/bindings/crypto.lm2#L11041)
 
   Эта function динамически устанавливает function управления memory, используемые библиотекой, во время выполнения.
 
@@ -856,7 +856,7 @@ SameBlock:
   **Форма вызова [`mbedtls_platform_set_calloc_free`](../../docs/core_catalog/bindings/crypto.lm2#L11041):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_platform_set_calloc_free(input_calloc_func input_free_func)
+  crypto.mbedtls\mbedtls_platform_set_calloc_free(input_calloc_func input_free_func)
   ```
 
   <a id="worked-capi_249e120be9073bff"></a>
@@ -866,7 +866,7 @@ SameBlock:
 
   ```lm2
   int:
-      observed := crypto\mbedtls\mbedtls_platform_set_calloc_free(calloc_func free_func)
+      observed := crypto.mbedtls\mbedtls_platform_set_calloc_free(calloc_func free_func)
       matches := observed = expected
   ```
 
@@ -882,7 +882,7 @@ SameBlock:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_psa_crypto_free`](../../docs/core_catalog/bindings/crypto.lm2#L20968)
+- [`crypto.mbedtls_psa_crypto_free`](../../docs/core_catalog/bindings/crypto.lm2#L20968)
 
   Деинициализация библиотеки.
 
@@ -908,7 +908,7 @@ SameBlock:
   **Форма вызова [`mbedtls_psa_crypto_free`](../../docs/core_catalog/bindings/crypto.lm2#L20968):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_psa_crypto_free()
+  crypto.mbedtls\mbedtls_psa_crypto_free()
   ```
 
   <details>
@@ -931,14 +931,14 @@ SameBlock:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_threading_free_alt`](../../docs/core_catalog/bindings/crypto.lm2#L20974)
+- [`crypto.mbedtls_threading_free_alt`](../../docs/core_catalog/bindings/crypto.lm2#L20974)
 
   Бесплатные глобальные mutex.
 
   **Форма вызова [`mbedtls_threading_free_alt`](../../docs/core_catalog/bindings/crypto.lm2#L20974):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_threading_free_alt()
+  crypto.mbedtls\mbedtls_threading_free_alt()
   ```
 
   <details>
@@ -958,12 +958,12 @@ SameBlock:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\allocarray`](../../docs/core_catalog/bindings/crypto.lm2#L8352)
+- [`crypto.allocarray`](../../docs/core_catalog/bindings/crypto.lm2#L8352)
 
   **Форма вызова [`sodium_allocarray`](../../docs/core_catalog/bindings/crypto.lm2#L8352):**
 
   ```lm2
-  crypto\libsodium\allocarray(input_count input_size)
+  crypto.libsodium\allocarray(input_count input_size)
   ```
 
   **Реализация C:** [utils.c:660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-660)
@@ -976,12 +976,12 @@ SameBlock:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\free`](../../docs/core_catalog/bindings/crypto.lm2#L8129)
+- [`crypto.free`](../../docs/core_catalog/bindings/crypto.lm2#L8129)
 
   **Форма вызова [`sodium_free`](../../docs/core_catalog/bindings/crypto.lm2#L8129):**
 
   ```lm2
-  crypto\libsodium\free(input_ptr)
+  crypto.libsodium\free(input_ptr)
   ```
 
   **Реализация C — варианты исходников:** [utils.c:671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-671) · [utils.c:677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-677)
@@ -994,14 +994,14 @@ SameBlock:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\malloc`](../../docs/core_catalog/bindings/crypto.lm2#L2157)
+- [`crypto.malloc`](../../docs/core_catalog/bindings/crypto.lm2#L2157)
 
   предупреждение: sodium_malloc() и sodium_allocarray() не являются function распределения общего назначения.
 
   **Форма вызова [`sodium_malloc`](../../docs/core_catalog/bindings/crypto.lm2#L2157):**
 
   ```lm2
-  crypto\libsodium\malloc(input_size)
+  crypto.libsodium\malloc(input_size)
   ```
 
   <details>
@@ -1040,12 +1040,12 @@ SameBlock:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mlock`](../../docs/core_catalog/bindings/crypto.lm2#L6219)
+- [`crypto.mlock`](../../docs/core_catalog/bindings/crypto.lm2#L6219)
 
   **Форма вызова [`sodium_mlock`](../../docs/core_catalog/bindings/crypto.lm2#L6219):**
 
   ```lm2
-  crypto\libsodium\mlock(input_addr input_len)
+  crypto.libsodium\mlock(input_addr input_len)
   ```
 
   **Реализация C:** [utils.c:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-440)
@@ -1058,12 +1058,12 @@ SameBlock:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mprotect_noaccess`](../../docs/core_catalog/bindings/crypto.lm2#L8111)
+- [`crypto.mprotect_noaccess`](../../docs/core_catalog/bindings/crypto.lm2#L8111)
 
   **Форма вызова [`sodium_mprotect_noaccess`](../../docs/core_catalog/bindings/crypto.lm2#L8111):**
 
   ```lm2
-  crypto\libsodium\mprotect_noaccess(input_ptr)
+  crypto.libsodium\mprotect_noaccess(input_ptr)
   ```
 
   **Реализация C:** [utils.c:734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-734)
@@ -1076,12 +1076,12 @@ SameBlock:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mprotect_readonly`](../../docs/core_catalog/bindings/crypto.lm2#L8116)
+- [`crypto.mprotect_readonly`](../../docs/core_catalog/bindings/crypto.lm2#L8116)
 
   **Форма вызова [`sodium_mprotect_readonly`](../../docs/core_catalog/bindings/crypto.lm2#L8116):**
 
   ```lm2
-  crypto\libsodium\mprotect_readonly(input_ptr)
+  crypto.libsodium\mprotect_readonly(input_ptr)
   ```
 
   **Реализация C:** [utils.c:740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-740)
@@ -1094,12 +1094,12 @@ SameBlock:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mprotect_readwrite`](../../docs/core_catalog/bindings/crypto.lm2#L8121)
+- [`crypto.mprotect_readwrite`](../../docs/core_catalog/bindings/crypto.lm2#L8121)
 
   **Форма вызова [`sodium_mprotect_readwrite`](../../docs/core_catalog/bindings/crypto.lm2#L8121):**
 
   ```lm2
-  crypto\libsodium\mprotect_readwrite(input_ptr)
+  crypto.libsodium\mprotect_readwrite(input_ptr)
   ```
 
   **Реализация C:** [utils.c:746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-746)
@@ -1112,12 +1112,12 @@ SameBlock:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\munlock`](../../docs/core_catalog/bindings/crypto.lm2#L6225)
+- [`crypto.munlock`](../../docs/core_catalog/bindings/crypto.lm2#L6225)
 
   **Форма вызова [`sodium_munlock`](../../docs/core_catalog/bindings/crypto.lm2#L6225):**
 
   ```lm2
-  crypto\libsodium\munlock(input_addr input_len)
+  crypto.libsodium\munlock(input_addr input_len)
   ```
 
   **Реализация C:** [utils.c:456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-456)

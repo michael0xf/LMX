@@ -35,8 +35,8 @@ C99Help_xlsxio_xlsxio:
     ---
     Fixture:
         entry :[]char "capi_85ce5360743d7f46"
-        adapter :[]char "document\\sheet\\xlsxioread_sheet_last_column_index"
-        call :[]char "document\\sheet\\xlsxioread_sheet_last_column_index"
+        adapter :[]char "document.sheet\\xlsxioread_sheet_last_column_index"
+        call :[]char "document.sheet\\xlsxioread_sheet_last_column_index"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "sheethandle"
@@ -44,10 +44,10 @@ C99Help_xlsxio_xlsxio:
     ---
     Examples:
         usage:
-            sheethandle :document\sheet\xlsxio\xlsxioreadersheet
-            return: document\sheet\xlsxio\DLL_EXPORT_XLSXIO_size_t
+            sheethandle :document.sheet\xlsxio\xlsxioreadersheet
+            return: document.sheet\xlsxio\DLL_EXPORT_XLSXIO_size_t
             run:
-                return: document\sheet\xlsxioread_sheet_last_column_index(sheethandle)
+                return: document.sheet\xlsxioread_sheet_last_column_index(sheethandle)
     ---
     Tests:
         file :[]char "xlsxio_xlsxio.help.lm2"
@@ -57,11 +57,11 @@ C99Help_xlsxio_xlsxio:
         result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         oracle :[]char "Read two present cells A1 and B1 from the first row of a small workbook, then report current column 2."
         behavior:
-            sheethandle :document\sheet\xlsxio\xlsxioreadersheet
+            sheethandle :document.sheet\xlsxio\xlsxioreadersheet
             return: int
             check:
-                input00_00 :document\sheet\xlsxio\xlsxioreadersheet sheethandle
-                actual00 :document\sheet\xlsxio\DLL_EXPORT_XLSXIO_size_t C99Help_xlsxio_xlsxio\Examples\usage\run(input00_00)
+                input00_00 :document.sheet\xlsxio\xlsxioreadersheet sheethandle
+                actual00 :document.sheet\xlsxio\DLL_EXPORT_XLSXIO_size_t C99Help_xlsxio_xlsxio\Examples\usage\run(input00_00)
                 if: actual00 != (2)
                     return: 0
                 return: 1

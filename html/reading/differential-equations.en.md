@@ -96,12 +96,12 @@ context\state := 1
 options\itask := 1
 options\rtol := @rtol[0]
 options\atol := @atol[0]
-Standard\assert(math\ode\lsoda_prepare(@context @options))
+Standard\assert(math.ode\lsoda_prepare(@context @options))
 ```
 
 The callback supplies y′=−y; preparing the solver does not yet advance time.
 
-Example and operations: [more\_science\_exponential\_decay.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_exponential_decay.lm3&lang=en#line-16) · [math\\ode\\lsoda\_prepare](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36424).
+Full example: [more\_science\_exponential\_decay.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_exponential_decay.lm3&lang=en#line-16).
 
 <a id="reading-figure-4"></a>
 
@@ -127,15 +127,15 @@ For y′ = −y with initial value y(0) = 1, the exact solution is exp(−t), ap
 The solver is prepared with initial value y(0)=1.
 
 ```lmx
-Standard\assert(math\ode\lsoda(@context @state[0] @time 2) = 2)
+Standard\assert(math.ode\lsoda(@context @state[0] @time 2) = 2)
 Standard\assert(context\state = 2 && time = 2)
-Standard\assert(math\fabs(state[0] - math\exp(-2.0)) < 2e-9)
-math\ode\lsoda_free(@context)
+Standard\assert(math.fabs(state[0] - math.exp(-2.0)) < 2e-9)
+math.ode\lsoda_free(@context)
 ```
 
 The numerical result is compared with exp(−2), then resources are released.
 
-Example and operations: [more\_science\_exponential\_decay.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_exponential_decay.lm3&lang=en#line-23) · [math\\ode\\lsoda](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36409) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36711) · [math\\exp](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36704) · [math\\ode\\lsoda\_free](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36436).
+Full example: [more\_science\_exponential\_decay.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_exponential_decay.lm3&lang=en#line-23).
 
 <a id="reading-figure-5"></a>
 
@@ -156,14 +156,14 @@ This asks a different question: the integral of exp(−t) on [0,+∞), not its v
 ```lmx
 error :double
 int: evaluations status
-integral :double math\integrate\lmx_quadpack_dqagi(QuadpackNative\exponentialIntegrand() 0 1 1e-10 1e-10 @error @evaluations @status 0)
+integral :double math.integrate\lmx_quadpack_dqagi(QuadpackNative\exponentialIntegrand() 0 1 1e-10 1e-10 @error @evaluations @status 0)
 Standard\assert(status = 0 && evaluations > 0)
-Standard\assert(math\fabs(integral - 1) < 1e-9 && error < 1e-9)
+Standard\assert(math.fabs(integral - 1) < 1e-9 && error < 1e-9)
 ```
 
 A finite total area of one coexists with decay over infinite time.
 
-Example and operations: [more\_science\_infinite\_decay\_integral.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_infinite_decay_integral.lm3&lang=en#line-7) · [math\\integrate\\lmx\_quadpack\_dqagi](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-3530) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36711).
+Full example: [more\_science\_infinite\_decay\_integral.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_infinite_decay_integral.lm3&lang=en#line-7).
 
 <a id="reading-figure-6"></a>
 

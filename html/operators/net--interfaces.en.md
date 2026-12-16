@@ -27,12 +27,12 @@ Configuration and conflict detection coordinate an interface address with its ne
 | `ipaddr`, `addr`, `acd_conflict_callback` | Ipaddr/addr is the IPv4 address under test. Acd_conflict_callback receives address-conflict notifications. |
 | `num_ntp_servers`, `ntp_server_addrs` | The NTP-server address array obtained through DHCP and its element count. |
 
-- [`net\acd_add`](../../docs/core_catalog/bindings/net.lm2#L21000)
+- [`net.acd_add`](../../docs/core_catalog/bindings/net.lm2#L21000)
 
   **Call shape [`acd_add`](../../docs/core_catalog/bindings/net.lm2#L21000):**
 
   ```lm2
-  net\lwip\acd_add(input_netif input_acd input_acd_conflict_callback)
+  net.lwip\acd_add(input_netif input_acd input_acd_conflict_callback)
   ```
 
   **C implementation:** [acd.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Facd.c&lang=en#line-118)
@@ -45,12 +45,12 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\acd_network_changed_link_down`](../../docs/core_catalog/bindings/net.lm2#L23816)
+- [`net.acd_network_changed_link_down`](../../docs/core_catalog/bindings/net.lm2#L23816)
 
   **Call shape [`acd_network_changed_link_down`](../../docs/core_catalog/bindings/net.lm2#L23816):**
 
   ```lm2
-  net\lwip\acd_network_changed_link_down(input_netif)
+  net.lwip\acd_network_changed_link_down(input_netif)
   ```
 
   **C implementation:** [acd.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Facd.c&lang=en#line-227)
@@ -63,12 +63,12 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\acd_remove`](../../docs/core_catalog/bindings/net.lm2#L20986)
+- [`net.acd_remove`](../../docs/core_catalog/bindings/net.lm2#L20986)
 
   **Call shape [`acd_remove`](../../docs/core_catalog/bindings/net.lm2#L20986):**
 
   ```lm2
-  net\lwip\acd_remove(input_netif input_acd)
+  net.lwip\acd_remove(input_netif input_acd)
   ```
 
   **C implementation:** [acd.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Facd.c&lang=en#line-152)
@@ -81,12 +81,12 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\acd_start`](../../docs/core_catalog/bindings/net.lm2#L21014)
+- [`net.acd_start`](../../docs/core_catalog/bindings/net.lm2#L21014)
 
   **Call shape [`acd_start`](../../docs/core_catalog/bindings/net.lm2#L21014):**
 
   ```lm2
-  net\lwip\acd_start(input_netif input_acd input_ipaddr)
+  net.lwip\acd_start(input_netif input_acd input_ipaddr)
   ```
 
   **C implementation:** [acd.c:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Facd.c&lang=en#line-182)
@@ -99,12 +99,12 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\acd_stop`](../../docs/core_catalog/bindings/net.lm2#L23544)
+- [`net.acd_stop`](../../docs/core_catalog/bindings/net.lm2#L23544)
 
   **Call shape [`acd_stop`](../../docs/core_catalog/bindings/net.lm2#L23544):**
 
   ```lm2
-  net\lwip\acd_stop(input_acd)
+  net.lwip\acd_stop(input_acd)
   ```
 
   **C implementation:** [acd.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Facd.c&lang=en#line-210)
@@ -117,14 +117,14 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\acd_tmr`](../../docs/core_catalog/bindings/net.lm2#L23120)
+- [`net.acd_tmr`](../../docs/core_catalog/bindings/net.lm2#L23120)
 
   Has to be called in loop every ACD_TMR_INTERVAL milliseconds
 
   **Call shape [`acd_tmr`](../../docs/core_catalog/bindings/net.lm2#L23120):**
 
   ```lm2
-  net\lwip\acd_tmr()
+  net.lwip\acd_tmr()
   ```
 
   **C implementation:** [acd.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Facd.c&lang=en#line-240)
@@ -137,14 +137,14 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\autoip_accept_packet`](../../docs/core_catalog/bindings/net.lm2#L20688)
+- [`net.autoip_accept_packet`](../../docs/core_catalog/bindings/net.lm2#L20688)
 
   for lwIP internal use by ip4.c
 
   **Call shape [`autoip_accept_packet`](../../docs/core_catalog/bindings/net.lm2#L20688):**
 
   ```lm2
-  net\lwip\autoip_accept_packet(input_netif input_addr)
+  net.lwip\autoip_accept_packet(input_netif input_addr)
   ```
 
   **C implementation:** [autoip.c:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fautoip.c&lang=en#line-372)
@@ -157,14 +157,14 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\autoip_network_changed_link_down`](../../docs/core_catalog/bindings/net.lm2#L23822)
+- [`net.autoip_network_changed_link_down`](../../docs/core_catalog/bindings/net.lm2#L23822)
 
   Handle a possible change in the network configuration: link down
 
   **Call shape [`autoip_network_changed_link_down`](../../docs/core_catalog/bindings/net.lm2#L23822):**
 
   ```lm2
-  net\lwip\autoip_network_changed_link_down(input_netif)
+  net.lwip\autoip_network_changed_link_down(input_netif)
   ```
 
   <details>
@@ -186,14 +186,14 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\autoip_network_changed_link_up`](../../docs/core_catalog/bindings/net.lm2#L23828)
+- [`net.autoip_network_changed_link_up`](../../docs/core_catalog/bindings/net.lm2#L23828)
 
   Handle a possible change in the network configuration: link up
 
   **Call shape [`autoip_network_changed_link_up`](../../docs/core_catalog/bindings/net.lm2#L23828):**
 
   ```lm2
-  net\lwip\autoip_network_changed_link_up(input_netif)
+  net.lwip\autoip_network_changed_link_up(input_netif)
   ```
 
   <details>
@@ -214,12 +214,12 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\autoip_remove_struct`](../../docs/core_catalog/bindings/net.lm2#L23833)
+- [`net.autoip_remove_struct`](../../docs/core_catalog/bindings/net.lm2#L23833)
 
   **Call shape [`autoip_remove_struct`](../../docs/core_catalog/bindings/net.lm2#L23833):**
 
   ```lm2
-  net\lwip\autoip_remove_struct(input_netif)
+  net.lwip\autoip_remove_struct(input_netif)
   ```
 
   **C implementation:** [autoip.c:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fautoip.c&lang=en#line-119)
@@ -232,12 +232,12 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\autoip_set_struct`](../../docs/core_catalog/bindings/net.lm2#L21025)
+- [`net.autoip_set_struct`](../../docs/core_catalog/bindings/net.lm2#L21025)
 
   **Call shape [`autoip_set_struct`](../../docs/core_catalog/bindings/net.lm2#L21025):**
 
   ```lm2
-  net\lwip\autoip_set_struct(input_netif input_autoip)
+  net.lwip\autoip_set_struct(input_netif input_autoip)
   ```
 
   **C implementation:** [autoip.c:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fautoip.c&lang=en#line-98)
@@ -250,12 +250,12 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\autoip_start`](../../docs/core_catalog/bindings/net.lm2#L23748)
+- [`net.autoip_start`](../../docs/core_catalog/bindings/net.lm2#L23748)
 
   **Call shape [`autoip_start`](../../docs/core_catalog/bindings/net.lm2#L23748):**
 
   ```lm2
-  net\lwip\autoip_start(input_netif)
+  net.lwip\autoip_start(input_netif)
   ```
 
   **C implementation:** [autoip.c:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fautoip.c&lang=en#line-244)
@@ -268,12 +268,12 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\autoip_stop`](../../docs/core_catalog/bindings/net.lm2#L23753)
+- [`net.autoip_stop`](../../docs/core_catalog/bindings/net.lm2#L23753)
 
   **Call shape [`autoip_stop`](../../docs/core_catalog/bindings/net.lm2#L23753):**
 
   ```lm2
-  net\lwip\autoip_stop(input_netif)
+  net.lwip\autoip_stop(input_netif)
   ```
 
   **C implementation:** [autoip.c:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fautoip.c&lang=en#line-341)
@@ -286,14 +286,14 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\dhcp6_cleanup`](../../docs/core_catalog/bindings/net.lm2#L23839)
+- [`net.dhcp6_cleanup`](../../docs/core_catalog/bindings/net.lm2#L23839)
 
   Remove a struct dhcp6 previously set to the netif using dhcp6_set_struct()
 
   **Call shape [`dhcp6_cleanup`](../../docs/core_catalog/bindings/net.lm2#L23839):**
 
   ```lm2
-  net\lwip\dhcp6_cleanup(input_netif)
+  net.lwip\dhcp6_cleanup(input_netif)
   ```
 
   **C implementation:** [dhcp6.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fdhcp6.c&lang=en#line-206)
@@ -306,12 +306,12 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\dhcp6_disable`](../../docs/core_catalog/bindings/net.lm2#L23844)
+- [`net.dhcp6_disable`](../../docs/core_catalog/bindings/net.lm2#L23844)
 
   **Call shape [`dhcp6_disable`](../../docs/core_catalog/bindings/net.lm2#L23844):**
 
   ```lm2
-  net\lwip\dhcp6_disable(input_netif)
+  net.lwip\dhcp6_disable(input_netif)
   ```
 
   **C implementation:** [dhcp6.c:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fdhcp6.c&lang=en#line-346)
@@ -324,12 +324,12 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\dhcp6_enable_stateful`](../../docs/core_catalog/bindings/net.lm2#L23758)
+- [`net.dhcp6_enable_stateful`](../../docs/core_catalog/bindings/net.lm2#L23758)
 
   **Call shape [`dhcp6_enable_stateful`](../../docs/core_catalog/bindings/net.lm2#L23758):**
 
   ```lm2
-  net\lwip\dhcp6_enable_stateful(input_netif)
+  net.lwip\dhcp6_enable_stateful(input_netif)
   ```
 
   **C implementation:** [dhcp6.c:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fdhcp6.c&lang=en#line-299)
@@ -342,12 +342,12 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\dhcp6_enable_stateless`](../../docs/core_catalog/bindings/net.lm2#L23763)
+- [`net.dhcp6_enable_stateless`](../../docs/core_catalog/bindings/net.lm2#L23763)
 
   **Call shape [`dhcp6_enable_stateless`](../../docs/core_catalog/bindings/net.lm2#L23763):**
 
   ```lm2
-  net\lwip\dhcp6_enable_stateless(input_netif)
+  net.lwip\dhcp6_enable_stateless(input_netif)
   ```
 
   **C implementation:** [dhcp6.c:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fdhcp6.c&lang=en#line-316)
@@ -360,14 +360,14 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\dhcp6_set_ntp_servers`](../../docs/core_catalog/bindings/net.lm2#L22965)
+- [`net.dhcp6_set_ntp_servers`](../../docs/core_catalog/bindings/net.lm2#L22965)
 
   This function must exist, in other to add offered NTP servers to the NTP (or SNTP) engine. See LWIP_DHCP6_MAX_NTP_SERVERS
 
   **Call shape [`dhcp6_set_ntp_servers`](../../docs/core_catalog/bindings/net.lm2#L22965):**
 
   ```lm2
-  net\lwip\dhcp6_set_ntp_servers(input_num_ntp_servers input_ntp_server_addrs)
+  net.lwip\dhcp6_set_ntp_servers(input_num_ntp_servers input_ntp_server_addrs)
   ```
 
   Source: [dhcp6.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp6.h&lang=en#line-90) · [LMX adapter: net.lm2:22957](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22957) · [dhcp6.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp6.h&lang=en#line-93) · [LMX adapter: net.lm2:22957](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22957)
@@ -378,12 +378,12 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\dhcp6_set_struct`](../../docs/core_catalog/bindings/net.lm2#L21047)
+- [`net.dhcp6_set_struct`](../../docs/core_catalog/bindings/net.lm2#L21047)
 
   **Call shape [`dhcp6_set_struct`](../../docs/core_catalog/bindings/net.lm2#L21047):**
 
   ```lm2
-  net\lwip\dhcp6_set_struct(input_netif input_dhcp6)
+  net.lwip\dhcp6_set_struct(input_netif input_dhcp6)
   ```
 
   **C implementation:** [dhcp6.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fdhcp6.c&lang=en#line-185)
@@ -396,14 +396,14 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\dhcp6_tmr`](../../docs/core_catalog/bindings/net.lm2#L23131)
+- [`net.dhcp6_tmr`](../../docs/core_catalog/bindings/net.lm2#L23131)
 
   DHCPv6 timeout handling (this function must be called every 500ms, see `DHCP6_TIMER_MSECS`).
 
   **Call shape [`dhcp6_tmr`](../../docs/core_catalog/bindings/net.lm2#L23131):**
 
   ```lm2
-  net\lwip\dhcp6_tmr()
+  net.lwip\dhcp6_tmr()
   ```
 
   <details>
@@ -424,14 +424,14 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\dhcp_cleanup`](../../docs/core_catalog/bindings/net.lm2#L23850)
+- [`net.dhcp_cleanup`](../../docs/core_catalog/bindings/net.lm2#L23850)
 
   Remove a struct dhcp previously set to the netif using dhcp_set_struct()
 
   **Call shape [`dhcp_cleanup`](../../docs/core_catalog/bindings/net.lm2#L23850):**
 
   ```lm2
-  net\lwip\dhcp_cleanup(input_netif)
+  net.lwip\dhcp_cleanup(input_netif)
   ```
 
   **C implementation:** [dhcp.c:778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-778)
@@ -444,14 +444,14 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\dhcp_coarse_tmr`](../../docs/core_catalog/bindings/net.lm2#L23137)
+- [`net.dhcp_coarse_tmr`](../../docs/core_catalog/bindings/net.lm2#L23137)
 
   to be called every minute
 
   **Call shape [`dhcp_coarse_tmr`](../../docs/core_catalog/bindings/net.lm2#L23137):**
 
   ```lm2
-  net\lwip\dhcp_coarse_tmr()
+  net.lwip\dhcp_coarse_tmr()
   ```
 
   <details>
@@ -472,14 +472,14 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\dhcp_fine_tmr`](../../docs/core_catalog/bindings/net.lm2#L23143)
+- [`net.dhcp_fine_tmr`](../../docs/core_catalog/bindings/net.lm2#L23143)
 
   to be called every half second
 
   **Call shape [`dhcp_fine_tmr`](../../docs/core_catalog/bindings/net.lm2#L23143):**
 
   ```lm2
-  net\lwip\dhcp_fine_tmr()
+  net.lwip\dhcp_fine_tmr()
   ```
 
   <details>
@@ -503,12 +503,12 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\dhcp_inform`](../../docs/core_catalog/bindings/net.lm2#L23855)
+- [`net.dhcp_inform`](../../docs/core_catalog/bindings/net.lm2#L23855)
 
   **Call shape [`dhcp_inform`](../../docs/core_catalog/bindings/net.lm2#L23855):**
 
   ```lm2
-  net\lwip\dhcp_inform(input_netif)
+  net.lwip\dhcp_inform(input_netif)
   ```
 
   **C implementation:** [dhcp.c:895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-895)
@@ -521,14 +521,14 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\dhcp_network_changed_link_up`](../../docs/core_catalog/bindings/net.lm2#L23861)
+- [`net.dhcp_network_changed_link_up`](../../docs/core_catalog/bindings/net.lm2#L23861)
 
   Handle a possible change in the network configuration.
 
   **Call shape [`dhcp_network_changed_link_up`](../../docs/core_catalog/bindings/net.lm2#L23861):**
 
   ```lm2
-  net\lwip\dhcp_network_changed_link_up(input_netif)
+  net.lwip\dhcp_network_changed_link_up(input_netif)
   ```
 
   <details>
@@ -549,12 +549,12 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\dhcp_release`](../../docs/core_catalog/bindings/net.lm2#L23768)
+- [`net.dhcp_release`](../../docs/core_catalog/bindings/net.lm2#L23768)
 
   **Call shape [`dhcp_release`](../../docs/core_catalog/bindings/net.lm2#L23768):**
 
   ```lm2
-  net\lwip\dhcp_release(input_netif)
+  net.lwip\dhcp_release(input_netif)
   ```
 
   **C implementation:** [dhcp.c:1401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-1401)
@@ -567,12 +567,12 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\dhcp_release_and_stop`](../../docs/core_catalog/bindings/net.lm2#L23866)
+- [`net.dhcp_release_and_stop`](../../docs/core_catalog/bindings/net.lm2#L23866)
 
   **Call shape [`dhcp_release_and_stop`](../../docs/core_catalog/bindings/net.lm2#L23866):**
 
   ```lm2
-  net\lwip\dhcp_release_and_stop(input_netif)
+  net.lwip\dhcp_release_and_stop(input_netif)
   ```
 
   **C implementation:** [dhcp.c:1326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-1326)
@@ -585,12 +585,12 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\dhcp_renew`](../../docs/core_catalog/bindings/net.lm2#L23773)
+- [`net.dhcp_renew`](../../docs/core_catalog/bindings/net.lm2#L23773)
 
   **Call shape [`dhcp_renew`](../../docs/core_catalog/bindings/net.lm2#L23773):**
 
   ```lm2
-  net\lwip\dhcp_renew(input_netif)
+  net.lwip\dhcp_renew(input_netif)
   ```
 
   **C implementation:** [dhcp.c:1158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-1158)
@@ -603,14 +603,14 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\dhcp_set_ntp_servers`](../../docs/core_catalog/bindings/net.lm2#L22952)
+- [`net.dhcp_set_ntp_servers`](../../docs/core_catalog/bindings/net.lm2#L22952)
 
   This function must exist, in other to add offered NTP servers to the NTP (or SNTP) engine. See LWIP_DHCP_MAX_NTP_SERVERS
 
   **Call shape [`dhcp_set_ntp_servers`](../../docs/core_catalog/bindings/net.lm2#L22952):**
 
   ```lm2
-  net\lwip\dhcp_set_ntp_servers(input_num_ntp_servers input_ntp_server_addrs)
+  net.lwip\dhcp_set_ntp_servers(input_num_ntp_servers input_ntp_server_addrs)
   ```
 
   Source: [dhcp.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp.h&lang=en#line-141) · [LMX adapter: net.lm2:22944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22944) · [dhcp.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp.h&lang=en#line-144) · [LMX adapter: net.lm2:22944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22944)
@@ -621,12 +621,12 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\dhcp_set_struct`](../../docs/core_catalog/bindings/net.lm2#L21036)
+- [`net.dhcp_set_struct`](../../docs/core_catalog/bindings/net.lm2#L21036)
 
   **Call shape [`dhcp_set_struct`](../../docs/core_catalog/bindings/net.lm2#L21036):**
 
   ```lm2
-  net\lwip\dhcp_set_struct(input_netif input_dhcp)
+  net.lwip\dhcp_set_struct(input_netif input_dhcp)
   ```
 
   **C implementation:** [dhcp.c:757](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-757)
@@ -639,7 +639,7 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\dhcp_start`](../../docs/core_catalog/bindings/net.lm2#L23779)
+- [`net.dhcp_start`](../../docs/core_catalog/bindings/net.lm2#L23779)
 
   **Result:** lwIP error code
   - ERR_OK - No error
@@ -648,7 +648,7 @@ Configuration and conflict detection coordinate an interface address with its ne
   **Call shape [`dhcp_start`](../../docs/core_catalog/bindings/net.lm2#L23779):**
 
   ```lm2
-  net\lwip\dhcp_start(input_netif)
+  net.lwip\dhcp_start(input_netif)
   ```
 
   <a id="worked-capi_6894b861e4d9b024"></a>
@@ -657,7 +657,7 @@ Configuration and conflict detection coordinate an interface address with its ne
   Call `dhcp_start` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :net\lwip\err_t net\lwip\dhcp_start(netif)
+  observed :net.lwip\err_t net.lwip\dhcp_start(netif)
   matched :int (observed = expectedStatus)
   ```
 
@@ -673,12 +673,12 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\dhcp_stop`](../../docs/core_catalog/bindings/net.lm2#L23871)
+- [`net.dhcp_stop`](../../docs/core_catalog/bindings/net.lm2#L23871)
 
   **Call shape [`dhcp_stop`](../../docs/core_catalog/bindings/net.lm2#L23871):**
 
   ```lm2
-  net\lwip\dhcp_stop(input_netif)
+  net.lwip\dhcp_stop(input_netif)
   ```
 
   **C implementation:** [dhcp.c:1413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-1413)
@@ -702,14 +702,14 @@ These protocols maintain information about neighboring nodes and link-layer addr
 | `hdr`, `p`, `q` | Hdr is a received ARP header; p is an incoming packet. Q is the outgoing packet sent after neighbor-address resolution. |
 | `managed_addr_config`, `other_config`, `addr_idx`, `new_state`, `type` | IPv6 RA flags select DHCPv6 configuration. Addr_idx/new_state reports an address-slot change to MLD. Type selects the ARP-entry kind for netifapi. |
 
-- [`net\acd_arp_reply`](../../docs/core_catalog/bindings/net.lm2#L21059)
+- [`net.acd_arp_reply`](../../docs/core_catalog/bindings/net.lm2#L21059)
 
   Handles every incoming ARP Packet, called by etharp_input().
 
   **Call shape [`acd_arp_reply`](../../docs/core_catalog/bindings/net.lm2#L21059):**
 
   ```lm2
-  net\lwip\acd_arp_reply(input_netif input_hdr)
+  net.lwip\acd_arp_reply(input_netif input_hdr)
   ```
 
   **C implementation:** [acd.c:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Facd.c&lang=en#line-376)
@@ -722,14 +722,14 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\dhcp6_nd6_ra_trigger`](../../docs/core_catalog/bindings/net.lm2#L21212)
+- [`net.dhcp6_nd6_ra_trigger`](../../docs/core_catalog/bindings/net.lm2#L21212)
 
   This function is called from nd6 module when an RA message is received It triggers DHCPv6 requests (if enabled).
 
   **Call shape [`dhcp6_nd6_ra_trigger`](../../docs/core_catalog/bindings/net.lm2#L21212):**
 
   ```lm2
-  net\lwip\dhcp6_nd6_ra_trigger(input_netif input_managed_addr_config input_other_config)
+  net.lwip\dhcp6_nd6_ra_trigger(input_netif input_managed_addr_config input_other_config)
   ```
 
   **C implementation:** [dhcp6.c:586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fdhcp6.c&lang=en#line-586)
@@ -742,7 +742,7 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\etharp_acd_announce`](../../docs/core_catalog/bindings/net.lm2#L20731)
+- [`net.etharp_acd_announce`](../../docs/core_catalog/bindings/net.lm2#L20731)
 
   Send an ARP request packet announcing an ipaddr. Used to send announce messages for address conflict detection.
 
@@ -753,7 +753,7 @@ These protocols maintain information about neighboring nodes and link-layer addr
   **Call shape [`etharp_acd_announce`](../../docs/core_catalog/bindings/net.lm2#L20731):**
 
   ```lm2
-  net\lwip\etharp_acd_announce(input_netif input_ipaddr)
+  net.lwip\etharp_acd_announce(input_netif input_ipaddr)
   ```
 
   **C implementation:** [etharp.c:1243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-1243)
@@ -766,7 +766,7 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\etharp_acd_probe`](../../docs/core_catalog/bindings/net.lm2#L20740)
+- [`net.etharp_acd_probe`](../../docs/core_catalog/bindings/net.lm2#L20740)
 
   Send an ARP request packet probing for an ipaddr. Used to send probe messages for address conflict detection.
 
@@ -777,7 +777,7 @@ These protocols maintain information about neighboring nodes and link-layer addr
   **Call shape [`etharp_acd_probe`](../../docs/core_catalog/bindings/net.lm2#L20740):**
 
   ```lm2
-  net\lwip\etharp_acd_probe(input_netif input_ipaddr)
+  net.lwip\etharp_acd_probe(input_netif input_ipaddr)
   ```
 
   **C implementation:** [etharp.c:1225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-1225)
@@ -790,7 +790,7 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\etharp_add_static_entry`](../../docs/core_catalog/bindings/net.lm2#L19723)
+- [`net.etharp_add_static_entry`](../../docs/core_catalog/bindings/net.lm2#L19723)
 
   Add a new static entry to the ARP table. If an entry exists for the specified IP address, this entry is overwritten. If packets are queued for the specified IP address, they are sent out.
 
@@ -799,7 +799,7 @@ These protocols maintain information about neighboring nodes and link-layer addr
   **Call shape [`etharp_add_static_entry`](../../docs/core_catalog/bindings/net.lm2#L19723):**
 
   ```lm2
-  net\lwip\etharp_add_static_entry(input_ipaddr input_ethaddr)
+  net.lwip\etharp_add_static_entry(input_ipaddr input_ethaddr)
   ```
 
   **C implementation:** [etharp.c:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-504)
@@ -812,14 +812,14 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\etharp_cleanup_netif`](../../docs/core_catalog/bindings/net.lm2#L23879)
+- [`net.etharp_cleanup_netif`](../../docs/core_catalog/bindings/net.lm2#L23879)
 
   For Ethernet network interfaces, we might want to send "gratuitous ARP"; this is an ARP packet sent by a node in order to spontaneously cause other nodes to update an entry in their ARP cache. From RFC 3220 "IP Mobility Support for IPv4" section 4.6.
 
   **Call shape [`etharp_cleanup_netif`](../../docs/core_catalog/bindings/net.lm2#L23879):**
 
   ```lm2
-  net\lwip\etharp_cleanup_netif(input_netif)
+  net.lwip\etharp_cleanup_netif(input_netif)
   ```
 
   <details>
@@ -839,7 +839,7 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\etharp_get_entry`](../../docs/core_catalog/bindings/net.lm2#L22791)
+- [`net.etharp_get_entry`](../../docs/core_catalog/bindings/net.lm2#L22791)
 
   Possibility to iterate over stable ARP table entries
 
@@ -848,7 +848,7 @@ These protocols maintain information about neighboring nodes and link-layer addr
   **Call shape [`etharp_get_entry`](../../docs/core_catalog/bindings/net.lm2#L22791):**
 
   ```lm2
-  net\lwip\etharp_get_entry(input_i input_ipaddr input_netif input_eth_ret)
+  net.lwip\etharp_get_entry(input_i input_ipaddr input_netif input_eth_ret)
   ```
 
   **C implementation:** [etharp.c:613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-613)
@@ -861,14 +861,14 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\etharp_input`](../../docs/core_catalog/bindings/net.lm2#L21692)
+- [`net.etharp_input`](../../docs/core_catalog/bindings/net.lm2#L21692)
 
   Responds to ARP requests to us. Upon ARP replies to us, add entry to cache send out queued IP packets. Updates cache with snooped address pairs.
 
   **Call shape [`etharp_input`](../../docs/core_catalog/bindings/net.lm2#L21692):**
 
   ```lm2
-  net\lwip\etharp_input(input_p input_netif)
+  net.lwip\etharp_input(input_p input_netif)
   ```
 
   <details>
@@ -891,7 +891,7 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\etharp_output`](../../docs/core_catalog/bindings/net.lm2#L21089)
+- [`net.etharp_output`](../../docs/core_catalog/bindings/net.lm2#L21089)
 
   Resolve and fill-in Ethernet address header for outgoing IP packet.
 
@@ -901,7 +901,7 @@ These protocols maintain information about neighboring nodes and link-layer addr
   **Call shape [`etharp_output`](../../docs/core_catalog/bindings/net.lm2#L21089):**
 
   ```lm2
-  net\lwip\etharp_output(input_netif input_q input_ipaddr)
+  net.lwip\etharp_output(input_netif input_q input_ipaddr)
   ```
 
   <details>
@@ -926,7 +926,7 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\etharp_query`](../../docs/core_catalog/bindings/net.lm2#L20872)
+- [`net.etharp_query`](../../docs/core_catalog/bindings/net.lm2#L20872)
 
   Send an ARP request for the given IP address and/or queue a packet.
 
@@ -940,7 +940,7 @@ These protocols maintain information about neighboring nodes and link-layer addr
   **Call shape [`etharp_query`](../../docs/core_catalog/bindings/net.lm2#L20872):**
 
   ```lm2
-  net\lwip\etharp_query(input_netif input_ipaddr input_q)
+  net.lwip\etharp_query(input_netif input_ipaddr input_q)
   ```
 
   <details>
@@ -973,7 +973,7 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\etharp_remove_static_entry`](../../docs/core_catalog/bindings/net.lm2#L23398)
+- [`net.etharp_remove_static_entry`](../../docs/core_catalog/bindings/net.lm2#L23398)
 
   Remove a static entry from the ARP table previously added with a call to etharp_add_static_entry.
 
@@ -984,7 +984,7 @@ These protocols maintain information about neighboring nodes and link-layer addr
   **Call shape [`etharp_remove_static_entry`](../../docs/core_catalog/bindings/net.lm2#L23398):**
 
   ```lm2
-  net\lwip\etharp_remove_static_entry(input_ipaddr)
+  net.lwip\etharp_remove_static_entry(input_ipaddr)
   ```
 
   **C implementation:** [etharp.c:530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-530)
@@ -997,7 +997,7 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\etharp_request`](../../docs/core_catalog/bindings/net.lm2#L20749)
+- [`net.etharp_request`](../../docs/core_catalog/bindings/net.lm2#L20749)
 
   Send an ARP request packet asking for ipaddr.
 
@@ -1008,7 +1008,7 @@ These protocols maintain information about neighboring nodes and link-layer addr
   **Call shape [`etharp_request`](../../docs/core_catalog/bindings/net.lm2#L20749):**
 
   ```lm2
-  net\lwip\etharp_request(input_netif input_ipaddr)
+  net.lwip\etharp_request(input_netif input_ipaddr)
   ```
 
   **C implementation:** [etharp.c:1207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-1207)
@@ -1021,14 +1021,14 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\etharp_tmr`](../../docs/core_catalog/bindings/net.lm2#L23162)
+- [`net.etharp_tmr`](../../docs/core_catalog/bindings/net.lm2#L23162)
 
   Clears expired entries in the ARP table.
 
   **Call shape [`etharp_tmr`](../../docs/core_catalog/bindings/net.lm2#L23162):**
 
   ```lm2
-  net\lwip\etharp_tmr()
+  net.lwip\etharp_tmr()
   ```
 
   <details>
@@ -1049,14 +1049,14 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\mib2_add_arp_entry`](../../docs/core_catalog/bindings/net.lm2#L20969)
+- [`net.mib2_add_arp_entry`](../../docs/core_catalog/bindings/net.lm2#L20969)
 
   ARP (for atTable and ipNetToMediaTable)
 
   **Call shape [`mib2_add_arp_entry`](../../docs/core_catalog/bindings/net.lm2#L20969):**
 
   ```lm2
-  net\lwip\mib2_add_arp_entry(input_ni input_ip)
+  net.lwip\mib2_add_arp_entry(input_ni input_ip)
   ```
 
   Source: [snmp.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-150) · [LMX adapter: net.lm2:20962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20962) · [snmp.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-151) · [LMX adapter: net.lm2:20962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20962)
@@ -1067,12 +1067,12 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\mib2_remove_arp_entry`](../../docs/core_catalog/bindings/net.lm2#L20975)
+- [`net.mib2_remove_arp_entry`](../../docs/core_catalog/bindings/net.lm2#L20975)
 
   **Call shape [`mib2_remove_arp_entry`](../../docs/core_catalog/bindings/net.lm2#L20975):**
 
   ```lm2
-  net\lwip\mib2_remove_arp_entry(input_ni input_ip)
+  net.lwip\mib2_remove_arp_entry(input_ni input_ip)
   ```
 
   Source: [snmp.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-152) · [LMX adapter: net.lm2:20962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20962)
@@ -1083,14 +1083,14 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\nd6_adjust_mld_membership`](../../docs/core_catalog/bindings/net.lm2#L21173)
+- [`net.nd6_adjust_mld_membership`](../../docs/core_catalog/bindings/net.lm2#L21173)
 
   The state of a local IPv6 address entry is about to change. If needed, join or leave the solicited-node multicast group for the address.
 
   **Call shape [`nd6_adjust_mld_membership`](../../docs/core_catalog/bindings/net.lm2#L21173):**
 
   ```lm2
-  net\lwip\nd6_adjust_mld_membership(input_netif input_addr_idx input_new_state)
+  net.lwip\nd6_adjust_mld_membership(input_netif input_addr_idx input_new_state)
   ```
 
   **C implementation:** [nd6.c:2455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=en#line-2455)
@@ -1103,14 +1103,14 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\nd6_cleanup_netif`](../../docs/core_catalog/bindings/net.lm2#L23897)
+- [`net.nd6_cleanup_netif`](../../docs/core_catalog/bindings/net.lm2#L23897)
 
   Remove all prefix, neighbor_cache and router entries of the specified netif.
 
   **Call shape [`nd6_cleanup_netif`](../../docs/core_catalog/bindings/net.lm2#L23897):**
 
   ```lm2
-  net\lwip\nd6_cleanup_netif(input_netif)
+  net.lwip\nd6_cleanup_netif(input_netif)
   ```
 
   **C implementation:** [nd6.c:2418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=en#line-2418)
@@ -1123,14 +1123,14 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\nd6_clear_destination_cache`](../../docs/core_catalog/bindings/net.lm2#L23232)
+- [`net.nd6_clear_destination_cache`](../../docs/core_catalog/bindings/net.lm2#L23232)
 
   Clear the destination cache.
 
   **Call shape [`nd6_clear_destination_cache`](../../docs/core_catalog/bindings/net.lm2#L23232):**
 
   ```lm2
-  net\lwip\nd6_clear_destination_cache()
+  net.lwip\nd6_clear_destination_cache()
   ```
 
   <details>
@@ -1151,7 +1151,7 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\nd6_find_route`](../../docs/core_catalog/bindings/net.lm2#L23434)
+- [`net.nd6_find_route`](../../docs/core_catalog/bindings/net.lm2#L23434)
 
   Find a router-announced route to the given destination. This route may be based on an on-link prefix or a default router.
 
@@ -1160,7 +1160,7 @@ These protocols maintain information about neighboring nodes and link-layer addr
   **Call shape [`nd6_find_route`](../../docs/core_catalog/bindings/net.lm2#L23434):**
 
   ```lm2
-  net\lwip\nd6_find_route(input_ip6addr)
+  net.lwip\nd6_find_route(input_ip6addr)
   ```
 
   <a id="worked-capi_b1a9f029ea1ca89b"></a>
@@ -1169,7 +1169,7 @@ These protocols maintain information about neighboring nodes and link-layer addr
   Save the address returned by `nd6_find_route` and check it before accessing the data.
 
   ```lm2
-  address :@net\lwip\struct_netif net\lwip\nd6_find_route(ip6addr)
+  address :@net.lwip\struct_netif net.lwip\nd6_find_route(ip6addr)
   hasAddress :int (address != 0)
   ```
 
@@ -1193,7 +1193,7 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\nd6_get_destination_mtu`](../../docs/core_catalog/bindings/net.lm2#L19767)
+- [`net.nd6_get_destination_mtu`](../../docs/core_catalog/bindings/net.lm2#L19767)
 
   Get the Path MTU for a destination.
 
@@ -1202,7 +1202,7 @@ These protocols maintain information about neighboring nodes and link-layer addr
   **Call shape [`nd6_get_destination_mtu`](../../docs/core_catalog/bindings/net.lm2#L19767):**
 
   ```lm2
-  net\lwip\nd6_get_destination_mtu(input_ip6addr input_netif)
+  net.lwip\nd6_get_destination_mtu(input_ip6addr input_netif)
   ```
 
   **C implementation:** [nd6.c:2340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=en#line-2340)
@@ -1215,14 +1215,14 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\nd6_input`](../../docs/core_catalog/bindings/net.lm2#L21673)
+- [`net.nd6_input`](../../docs/core_catalog/bindings/net.lm2#L21673)
 
   Process an incoming neighbor discovery message
 
   **Call shape [`nd6_input`](../../docs/core_catalog/bindings/net.lm2#L21673):**
 
   ```lm2
-  net\lwip\nd6_input(input_p input_inp)
+  net.lwip\nd6_input(input_p input_inp)
   ```
 
   **C implementation:** [nd6.c:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=en#line-342)
@@ -1235,14 +1235,14 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\nd6_reachability_hint`](../../docs/core_catalog/bindings/net.lm2#L23445)
+- [`net.nd6_reachability_hint`](../../docs/core_catalog/bindings/net.lm2#L23445)
 
   Provide the Neighbor discovery process with a hint that a destination is reachable. Called by tcp_receive when ACKs are received or sent (as per RFC). This is useful to avoid sending NS messages every 30 seconds.
 
   **Call shape [`nd6_reachability_hint`](../../docs/core_catalog/bindings/net.lm2#L23445):**
 
   ```lm2
-  net\lwip\nd6_reachability_hint(input_ip6addr)
+  net.lwip\nd6_reachability_hint(input_ip6addr)
   ```
 
   **C implementation:** [nd6.c:2372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=en#line-2372)
@@ -1255,14 +1255,14 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\nd6_restart_netif`](../../docs/core_catalog/bindings/net.lm2#L23903)
+- [`net.nd6_restart_netif`](../../docs/core_catalog/bindings/net.lm2#L23903)
 
   Netif was added, set up, or reconnected (link up)
 
   **Call shape [`nd6_restart_netif`](../../docs/core_catalog/bindings/net.lm2#L23903):**
 
   ```lm2
-  net\lwip\nd6_restart_netif(input_netif)
+  net.lwip\nd6_restart_netif(input_netif)
   ```
 
   **C implementation:** [nd6.c:2482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=en#line-2482)
@@ -1275,14 +1275,14 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\nd6_tmr`](../../docs/core_catalog/bindings/net.lm2#L23238)
+- [`net.nd6_tmr`](../../docs/core_catalog/bindings/net.lm2#L23238)
 
   Periodic timer for Neighbor discovery functions:
 
   **Call shape [`nd6_tmr`](../../docs/core_catalog/bindings/net.lm2#L23238):**
 
   ```lm2
-  net\lwip\nd6_tmr()
+  net.lwip\nd6_tmr()
   ```
 
   <details>
@@ -1307,12 +1307,12 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netifapi_arp_add`](../../docs/core_catalog/bindings/net.lm2#L19737)
+- [`net.netifapi_arp_add`](../../docs/core_catalog/bindings/net.lm2#L19737)
 
   **Call shape [`netifapi_arp_add`](../../docs/core_catalog/bindings/net.lm2#L19737):**
 
   ```lm2
-  net\lwip\netifapi_arp_add(input_ipaddr input_ethaddr input_type)
+  net.lwip\netifapi_arp_add(input_ipaddr input_ethaddr input_type)
   ```
 
   Source: [netifapi.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-65) · [LMX adapter: net.lm2:19728](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19728) · [netifapi.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-66) · [LMX adapter: net.lm2:19728](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19728)
@@ -1323,12 +1323,12 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netifapi_arp_remove`](../../docs/core_catalog/bindings/net.lm2#L19692)
+- [`net.netifapi_arp_remove`](../../docs/core_catalog/bindings/net.lm2#L19692)
 
   **Call shape [`netifapi_arp_remove`](../../docs/core_catalog/bindings/net.lm2#L19692):**
 
   ```lm2
-  net\lwip\netifapi_arp_remove(input_ipaddr input_type)
+  net.lwip\netifapi_arp_remove(input_ipaddr input_type)
   ```
 
   Source: [netifapi.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-67) · [LMX adapter: net.lm2:19685](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19685) · [netifapi.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-68) · [LMX adapter: net.lm2:19685](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19685)
@@ -1351,7 +1351,7 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 | `callback`, `fn`, `link_callback`, `remove_callback`, `status_callback`, `voidfunc`, `errtfunc`, `reason`, `args` | Callbacks handle interface changes; reason/args describe a specific event. Netifapi_common invokes voidfunc or errtfunc in the network context. |
 | `idx`, `index`, `name` | Idx/index selects an interface. Index_to_name writes name; name_to_index reads name and returns the index directly or through index in netifapi. |
 
-- [`net\ethip6_output`](../../docs/core_catalog/bindings/net.lm2#L21105)
+- [`net.ethip6_output`](../../docs/core_catalog/bindings/net.lm2#L21105)
 
   Resolve and fill-in Ethernet address header for outgoing IPv6 packet.
 
@@ -1360,7 +1360,7 @@ An interface stores addresses and attachment state; routes select an outgoing pa
   **Call shape [`ethip6_output`](../../docs/core_catalog/bindings/net.lm2#L21105):**
 
   ```lm2
-  net\lwip\ethip6_output(input_netif input_q input_ip6addr)
+  net.lwip\ethip6_output(input_netif input_q input_ip6addr)
   ```
 
   <details>
@@ -1387,7 +1387,7 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\ip4_route`](../../docs/core_catalog/bindings/net.lm2#L23369)
+- [`net.ip4_route`](../../docs/core_catalog/bindings/net.lm2#L23369)
 
   Finds the appropriate network interface for a given IP address. It searches the list of network interfaces linearly. A match is found if the masked IP address of the network interface equals the masked IP address given to the function.
 
@@ -1396,7 +1396,7 @@ An interface stores addresses and attachment state; routes select an outgoing pa
   **Call shape [`ip4_route`](../../docs/core_catalog/bindings/net.lm2#L23369):**
 
   ```lm2
-  net\lwip\ip4_route(input_dest)
+  net.lwip\ip4_route(input_dest)
   ```
 
   <a id="worked-capi_16d7d9553fafaa51"></a>
@@ -1405,7 +1405,7 @@ An interface stores addresses and attachment state; routes select an outgoing pa
   Save the address returned by `ip4_route` and check it before accessing the data.
 
   ```lm2
-  address :@net\lwip\struct_netif net\lwip\ip4_route(dest)
+  address :@net.lwip\struct_netif net.lwip\ip4_route(dest)
   hasAddress :int (address != 0)
   ```
 
@@ -1421,14 +1421,14 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\ip4_route_src`](../../docs/core_catalog/bindings/net.lm2#L23410)
+- [`net.ip4_route_src`](../../docs/core_catalog/bindings/net.lm2#L23410)
 
   Source based IPv4 routing must be fully implemented in LWIP_HOOK_IP4_ROUTE_SRC(). This function only provides the parameters.
 
   **Call shape [`ip4_route_src`](../../docs/core_catalog/bindings/net.lm2#L23410):**
 
   ```lm2
-  net\lwip\ip4_route_src(input_src input_dest)
+  net.lwip\ip4_route_src(input_src input_dest)
   ```
 
   **C implementation:** [ip4.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-129)
@@ -1441,12 +1441,12 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\ip4_set_default_multicast_netif`](../../docs/core_catalog/bindings/net.lm2#L23739)
+- [`net.ip4_set_default_multicast_netif`](../../docs/core_catalog/bindings/net.lm2#L23739)
 
   **Call shape [`ip4_set_default_multicast_netif`](../../docs/core_catalog/bindings/net.lm2#L23739):**
 
   ```lm2
-  net\lwip\ip4_set_default_multicast_netif(input_default_multicast_netif)
+  net.lwip\ip4_set_default_multicast_netif(input_default_multicast_netif)
   ```
 
   **C implementation:** [ip4.c:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-117)
@@ -1459,7 +1459,7 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\ip6_route`](../../docs/core_catalog/bindings/net.lm2#L23460)
+- [`net.ip6_route`](../../docs/core_catalog/bindings/net.lm2#L23460)
 
   Finds the appropriate network interface for a given IPv6 address. It tries to select a netif following a sequence of heuristics: 1) if there is only 1 netif, return it 2) if the destination is a zoned address, match its zone to a netif 3) if the either the source or destination address is a scoped address, match the source address's zone (if set) or address (if not) to a netif 4) tries to match the destination subnet to a configured address 5) tries to find a router-announced route 6) tries to match the (unscoped) source address to the netif 7) returns the default netif, if configured
 
@@ -1468,7 +1468,7 @@ An interface stores addresses and attachment state; routes select an outgoing pa
   **Call shape [`ip6_route`](../../docs/core_catalog/bindings/net.lm2#L23460):**
 
   ```lm2
-  net\lwip\ip6_route(input_src input_dest)
+  net.lwip\ip6_route(input_src input_dest)
   ```
 
   <details>
@@ -1488,14 +1488,14 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\mib2_add_ip4`](../../docs/core_catalog/bindings/net.lm2#L23950)
+- [`net.mib2_add_ip4`](../../docs/core_catalog/bindings/net.lm2#L23950)
 
   IP
 
   **Call shape [`mib2_add_ip4`](../../docs/core_catalog/bindings/net.lm2#L23950):**
 
   ```lm2
-  net\lwip\mib2_add_ip4(input_ni)
+  net.lwip\mib2_add_ip4(input_ni)
   ```
 
   Source: [snmp.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-158) · [LMX adapter: net.lm2:23945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23945) · [snmp.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-160) · [LMX adapter: net.lm2:23945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23945)
@@ -1506,12 +1506,12 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\mib2_add_route_ip4`](../../docs/core_catalog/bindings/net.lm2#L22986)
+- [`net.mib2_add_route_ip4`](../../docs/core_catalog/bindings/net.lm2#L22986)
 
   **Call shape [`mib2_add_route_ip4`](../../docs/core_catalog/bindings/net.lm2#L22986):**
 
   ```lm2
-  net\lwip\mib2_add_route_ip4(input_dflt input_ni)
+  net.lwip\mib2_add_route_ip4(input_dflt input_ni)
   ```
 
   Source: [snmp.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-162) · [LMX adapter: net.lm2:22980](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22980)
@@ -1522,14 +1522,14 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\mib2_netif_added`](../../docs/core_catalog/bindings/net.lm2#L23956)
+- [`net.mib2_netif_added`](../../docs/core_catalog/bindings/net.lm2#L23956)
 
   network interface
 
   **Call shape [`mib2_netif_added`](../../docs/core_catalog/bindings/net.lm2#L23956):**
 
   ```lm2
-  net\lwip\mib2_netif_added(input_ni)
+  net.lwip\mib2_netif_added(input_ni)
   ```
 
   Source: [snmp.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-145) · [LMX adapter: net.lm2:23945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23945) · [snmp.h:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-146) · [LMX adapter: net.lm2:23945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23945)
@@ -1540,12 +1540,12 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\mib2_netif_removed`](../../docs/core_catalog/bindings/net.lm2#L23961)
+- [`net.mib2_netif_removed`](../../docs/core_catalog/bindings/net.lm2#L23961)
 
   **Call shape [`mib2_netif_removed`](../../docs/core_catalog/bindings/net.lm2#L23961):**
 
   ```lm2
-  net\lwip\mib2_netif_removed(input_ni)
+  net.lwip\mib2_netif_removed(input_ni)
   ```
 
   Source: [snmp.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-147) · [LMX adapter: net.lm2:23945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23945)
@@ -1556,12 +1556,12 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\mib2_remove_ip4`](../../docs/core_catalog/bindings/net.lm2#L23966)
+- [`net.mib2_remove_ip4`](../../docs/core_catalog/bindings/net.lm2#L23966)
 
   **Call shape [`mib2_remove_ip4`](../../docs/core_catalog/bindings/net.lm2#L23966):**
 
   ```lm2
-  net\lwip\mib2_remove_ip4(input_ni)
+  net.lwip\mib2_remove_ip4(input_ni)
   ```
 
   Source: [snmp.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-161) · [LMX adapter: net.lm2:23945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23945)
@@ -1572,12 +1572,12 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\mib2_remove_route_ip4`](../../docs/core_catalog/bindings/net.lm2#L22992)
+- [`net.mib2_remove_route_ip4`](../../docs/core_catalog/bindings/net.lm2#L22992)
 
   **Call shape [`mib2_remove_route_ip4`](../../docs/core_catalog/bindings/net.lm2#L22992):**
 
   ```lm2
-  net\lwip\mib2_remove_route_ip4(input_dflt input_ni)
+  net.lwip\mib2_remove_route_ip4(input_dflt input_ni)
   ```
 
   Source: [snmp.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-163) · [LMX adapter: net.lm2:22980](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22980)
@@ -1588,14 +1588,14 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\mib2_udp_bind`](../../docs/core_catalog/bindings/net.lm2#L24173)
+- [`net.mib2_udp_bind`](../../docs/core_catalog/bindings/net.lm2#L24173)
 
   UDP
 
   **Call shape [`mib2_udp_bind`](../../docs/core_catalog/bindings/net.lm2#L24173):**
 
   ```lm2
-  net\lwip\mib2_udp_bind(input_pcb)
+  net.lwip\mib2_udp_bind(input_pcb)
   ```
 
   Source: [snmp.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-166) · [LMX adapter: net.lm2:24168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24168) · [snmp.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-168) · [LMX adapter: net.lm2:24168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24168)
@@ -1606,12 +1606,12 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\mib2_udp_unbind`](../../docs/core_catalog/bindings/net.lm2#L24178)
+- [`net.mib2_udp_unbind`](../../docs/core_catalog/bindings/net.lm2#L24178)
 
   **Call shape [`mib2_udp_unbind`](../../docs/core_catalog/bindings/net.lm2#L24178):**
 
   ```lm2
-  net\lwip\mib2_udp_unbind(input_pcb)
+  net.lwip\mib2_udp_unbind(input_pcb)
   ```
 
   Source: [snmp.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-169) · [LMX adapter: net.lm2:24168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24168)
@@ -1622,12 +1622,12 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netif_add`](../../docs/core_catalog/bindings/net.lm2#L20789)
+- [`net.netif_add`](../../docs/core_catalog/bindings/net.lm2#L20789)
 
   **Call shape [`netif_add`](../../docs/core_catalog/bindings/net.lm2#L20789):**
 
   ```lm2
-  net\lwip\netif_add(input_netif input_ipaddr input_netmask input_gw input_state input_init input_input)
+  net.lwip\netif_add(input_netif input_ipaddr input_netmask input_gw input_state input_init input_input)
   ```
 
   **C implementation:** [netif.c:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-287)
@@ -1640,12 +1640,12 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netif_add_ext_callback`](../../docs/core_catalog/bindings/net.lm2#L19980)
+- [`net.netif_add_ext_callback`](../../docs/core_catalog/bindings/net.lm2#L19980)
 
   **Call shape [`netif_add_ext_callback`](../../docs/core_catalog/bindings/net.lm2#L19980):**
 
   ```lm2
-  net\lwip\netif_add_ext_callback(input_callback input_fn)
+  net.lwip\netif_add_ext_callback(input_callback input_fn)
   ```
 
   **C implementation:** [netif.c:1797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1797)
@@ -1658,12 +1658,12 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netif_alloc_client_data_id`](../../docs/core_catalog/bindings/net.lm2#L23106)
+- [`net.netif_alloc_client_data_id`](../../docs/core_catalog/bindings/net.lm2#L23106)
 
   **Call shape [`netif_alloc_client_data_id`](../../docs/core_catalog/bindings/net.lm2#L23106):**
 
   ```lm2
-  net\lwip\netif_alloc_client_data_id()
+  net.lwip\netif_alloc_client_data_id()
   ```
 
   **C implementation:** [netif.c:1343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1343)
@@ -1676,14 +1676,14 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netif_find`](../../docs/core_catalog/bindings/net.lm2#L18727)
+- [`net.netif_find`](../../docs/core_catalog/bindings/net.lm2#L18727)
 
   Returns a network interface given its name. The name is of the form "et0", where the first two letters are the "name" field in the netif structure, and the digit is in the num field in the same structure.
 
   **Call shape [`netif_find`](../../docs/core_catalog/bindings/net.lm2#L18727):**
 
   ```lm2
-  net\lwip\netif_find(input_name)
+  net.lwip\netif_find(input_name)
   ```
 
   **C implementation:** [netif.c:1757](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1757)
@@ -1696,12 +1696,12 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netif_get_by_index`](../../docs/core_catalog/bindings/net.lm2#L24388)
+- [`net.netif_get_by_index`](../../docs/core_catalog/bindings/net.lm2#L24388)
 
   **Call shape [`netif_get_by_index`](../../docs/core_catalog/bindings/net.lm2#L24388):**
 
   ```lm2
-  net\lwip\netif_get_by_index(input_idx)
+  net.lwip\netif_get_by_index(input_idx)
   ```
 
   **C implementation:** [netif.c:1732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1732)
@@ -1714,12 +1714,12 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netif_get_loopif`](../../docs/core_catalog/bindings/net.lm2#L23050)
+- [`net.netif_get_loopif`](../../docs/core_catalog/bindings/net.lm2#L23050)
 
   **Call shape [`netif_get_loopif`](../../docs/core_catalog/bindings/net.lm2#L23050):**
 
   ```lm2
-  net\lwip\netif_get_loopif()
+  net.lwip\netif_get_loopif()
   ```
 
   **C implementation:** [netif.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-147)
@@ -1732,12 +1732,12 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netif_index_to_name`](../../docs/core_catalog/bindings/net.lm2#L22928)
+- [`net.netif_index_to_name`](../../docs/core_catalog/bindings/net.lm2#L22928)
 
   **Call shape [`netif_index_to_name`](../../docs/core_catalog/bindings/net.lm2#L22928):**
 
   ```lm2
-  net\lwip\netif_index_to_name(input_idx input_name)
+  net.lwip\netif_index_to_name(input_idx input_name)
   ```
 
   **C implementation:** [netif.c:1712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1712)
@@ -1750,12 +1750,12 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netif_init`](../../docs/core_catalog/bindings/net.lm2#L23253)
+- [`net.netif_init`](../../docs/core_catalog/bindings/net.lm2#L23253)
 
   **Call shape [`netif_init`](../../docs/core_catalog/bindings/net.lm2#L23253):**
 
   ```lm2
-  net\lwip\netif_init()
+  net.lwip\netif_init()
   ```
 
   **C implementation:** [netif.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-188)
@@ -1768,12 +1768,12 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netif_input`](../../docs/core_catalog/bindings/net.lm2#L21635)
+- [`net.netif_input`](../../docs/core_catalog/bindings/net.lm2#L21635)
 
   **Call shape [`netif_input`](../../docs/core_catalog/bindings/net.lm2#L21635):**
 
   ```lm2
-  net\lwip\netif_input(input_p input_inp)
+  net.lwip\netif_input(input_p input_inp)
   ```
 
   **C implementation:** [netif.c:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-228)
@@ -1786,14 +1786,14 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netif_invoke_ext_callback`](../../docs/core_catalog/bindings/net.lm2#L20595)
+- [`net.netif_invoke_ext_callback`](../../docs/core_catalog/bindings/net.lm2#L20595)
 
   Invoke extended netif status event
 
   **Call shape [`netif_invoke_ext_callback`](../../docs/core_catalog/bindings/net.lm2#L20595):**
 
   ```lm2
-  net\lwip\netif_invoke_ext_callback(input_netif input_reason input_args)
+  net.lwip\netif_invoke_ext_callback(input_netif input_reason input_args)
   ```
 
   **C implementation:** [netif.c:1847](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1847)
@@ -1806,7 +1806,7 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netif_loop_output`](../../docs/core_catalog/bindings/net.lm2#L21072)
+- [`net.netif_loop_output`](../../docs/core_catalog/bindings/net.lm2#L21072)
 
   **Result:** ERR_OK if the packet has been sent
   ERR_MEM if the pbuf used to copy the packet couldn't be allocated
@@ -1814,7 +1814,7 @@ An interface stores addresses and attachment state; routes select an outgoing pa
   **Call shape [`netif_loop_output`](../../docs/core_catalog/bindings/net.lm2#L21072):**
 
   ```lm2
-  net\lwip\netif_loop_output(input_netif input_p)
+  net.lwip\netif_loop_output(input_netif input_p)
   ```
 
   **C implementation:** [netif.c:1123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1123)
@@ -1827,12 +1827,12 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netif_name_to_index`](../../docs/core_catalog/bindings/net.lm2#L18736)
+- [`net.netif_name_to_index`](../../docs/core_catalog/bindings/net.lm2#L18736)
 
   **Call shape [`netif_name_to_index`](../../docs/core_catalog/bindings/net.lm2#L18736):**
 
   ```lm2
-  net\lwip\netif_name_to_index(input_name)
+  net.lwip\netif_name_to_index(input_name)
   ```
 
   **C implementation:** [netif.c:1693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1693)
@@ -1845,14 +1845,14 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netif_poll`](../../docs/core_catalog/bindings/net.lm2#L23911)
+- [`net.netif_poll`](../../docs/core_catalog/bindings/net.lm2#L23911)
 
   Call netif_poll() in the main loop of your application. This is to prevent reentering non-reentrant functions like tcp_input(). Packets passed to netif_loop_output() are put on a list that is passed to netif->input() by netif_poll().
 
   **Call shape [`netif_poll`](../../docs/core_catalog/bindings/net.lm2#L23911):**
 
   ```lm2
-  net\lwip\netif_poll(input_netif)
+  net.lwip\netif_poll(input_netif)
   ```
 
   **C implementation:** [netif.c:1254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1254)
@@ -1865,14 +1865,14 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\netif_poll_all`](../../docs/core_catalog/bindings/net.lm2#L23259)
+- [`net.netif_poll_all`](../../docs/core_catalog/bindings/net.lm2#L23259)
 
   Calls netif_poll() for every netif on the netif_list.
 
   **Call shape [`netif_poll_all`](../../docs/core_catalog/bindings/net.lm2#L23259):**
 
   ```lm2
-  net\lwip\netif_poll_all()
+  net.lwip\netif_poll_all()
   ```
 
   **C implementation:** [netif.c:1324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1324)
@@ -1885,12 +1885,12 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\netif_remove`](../../docs/core_catalog/bindings/net.lm2#L23916)
+- [`net.netif_remove`](../../docs/core_catalog/bindings/net.lm2#L23916)
 
   **Call shape [`netif_remove`](../../docs/core_catalog/bindings/net.lm2#L23916):**
 
   ```lm2
-  net\lwip\netif_remove(input_netif)
+  net.lwip\netif_remove(input_netif)
   ```
 
   **C implementation:** [netif.c:766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-766)
@@ -1903,12 +1903,12 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netif_remove_ext_callback`](../../docs/core_catalog/bindings/net.lm2#L23534)
+- [`net.netif_remove_ext_callback`](../../docs/core_catalog/bindings/net.lm2#L23534)
 
   **Call shape [`netif_remove_ext_callback`](../../docs/core_catalog/bindings/net.lm2#L23534):**
 
   ```lm2
-  net\lwip\netif_remove_ext_callback(input_callback)
+  net.lwip\netif_remove_ext_callback(input_callback)
   ```
 
   **C implementation:** [netif.c:1814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1814)
@@ -1921,12 +1921,12 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netif_set_default`](../../docs/core_catalog/bindings/net.lm2#L23921)
+- [`net.netif_set_default`](../../docs/core_catalog/bindings/net.lm2#L23921)
 
   **Call shape [`netif_set_default`](../../docs/core_catalog/bindings/net.lm2#L23921):**
 
   ```lm2
-  net\lwip\netif_set_default(input_netif)
+  net.lwip\netif_set_default(input_netif)
   ```
 
   **C implementation:** [netif.c:851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-851)
@@ -1939,12 +1939,12 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netif_set_down`](../../docs/core_catalog/bindings/net.lm2#L23926)
+- [`net.netif_set_down`](../../docs/core_catalog/bindings/net.lm2#L23926)
 
   **Call shape [`netif_set_down`](../../docs/core_catalog/bindings/net.lm2#L23926):**
 
   ```lm2
-  net\lwip\netif_set_down(input_netif)
+  net.lwip\netif_set_down(input_netif)
   ```
 
   **C implementation:** [netif.c:951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-951)
@@ -1957,12 +1957,12 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netif_set_gw`](../../docs/core_catalog/bindings/net.lm2#L20717)
+- [`net.netif_set_gw`](../../docs/core_catalog/bindings/net.lm2#L20717)
 
   **Call shape [`netif_set_gw`](../../docs/core_catalog/bindings/net.lm2#L20717):**
 
   ```lm2
-  net\lwip\netif_set_gw(input_netif input_gw)
+  net.lwip\netif_set_gw(input_netif input_gw)
   ```
 
   <details>
@@ -1982,14 +1982,14 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netif_set_link_callback`](../../docs/core_catalog/bindings/net.lm2#L20608)
+- [`net.netif_set_link_callback`](../../docs/core_catalog/bindings/net.lm2#L20608)
 
   Ask if a link is up
 
   **Call shape [`netif_set_link_callback`](../../docs/core_catalog/bindings/net.lm2#L20608):**
 
   ```lm2
-  net\lwip\netif_set_link_callback(input_netif input_link_callback)
+  net.lwip\netif_set_link_callback(input_netif input_link_callback)
   ```
 
   **C implementation:** [netif.c:1096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1096)
@@ -2002,12 +2002,12 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netif_set_link_down`](../../docs/core_catalog/bindings/net.lm2#L23931)
+- [`net.netif_set_link_down`](../../docs/core_catalog/bindings/net.lm2#L23931)
 
   **Call shape [`netif_set_link_down`](../../docs/core_catalog/bindings/net.lm2#L23931):**
 
   ```lm2
-  net\lwip\netif_set_link_down(input_netif)
+  net.lwip\netif_set_link_down(input_netif)
   ```
 
   **C implementation:** [netif.c:1058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1058)
@@ -2020,12 +2020,12 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netif_set_link_up`](../../docs/core_catalog/bindings/net.lm2#L23936)
+- [`net.netif_set_link_up`](../../docs/core_catalog/bindings/net.lm2#L23936)
 
   **Call shape [`netif_set_link_up`](../../docs/core_catalog/bindings/net.lm2#L23936):**
 
   ```lm2
-  net\lwip\netif_set_link_up(input_netif)
+  net.lwip\netif_set_link_up(input_netif)
   ```
 
   **C implementation:** [netif.c:1020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1020)
@@ -2038,12 +2038,12 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netif_set_netmask`](../../docs/core_catalog/bindings/net.lm2#L20769)
+- [`net.netif_set_netmask`](../../docs/core_catalog/bindings/net.lm2#L20769)
 
   **Call shape [`netif_set_netmask`](../../docs/core_catalog/bindings/net.lm2#L20769):**
 
   ```lm2
-  net\lwip\netif_set_netmask(input_netif input_netmask)
+  net.lwip\netif_set_netmask(input_netif input_netmask)
   ```
 
   <details>
@@ -2064,12 +2064,12 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netif_set_remove_callback`](../../docs/core_catalog/bindings/net.lm2#L20619)
+- [`net.netif_set_remove_callback`](../../docs/core_catalog/bindings/net.lm2#L20619)
 
   **Call shape [`netif_set_remove_callback`](../../docs/core_catalog/bindings/net.lm2#L20619):**
 
   ```lm2
-  net\lwip\netif_set_remove_callback(input_netif input_remove_callback)
+  net.lwip\netif_set_remove_callback(input_netif input_remove_callback)
   ```
 
   **C implementation:** [netif.c:1005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1005)
@@ -2082,12 +2082,12 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netif_set_status_callback`](../../docs/core_catalog/bindings/net.lm2#L20630)
+- [`net.netif_set_status_callback`](../../docs/core_catalog/bindings/net.lm2#L20630)
 
   **Call shape [`netif_set_status_callback`](../../docs/core_catalog/bindings/net.lm2#L20630):**
 
   ```lm2
-  net\lwip\netif_set_status_callback(input_netif input_status_callback)
+  net.lwip\netif_set_status_callback(input_netif input_status_callback)
   ```
 
   **C implementation:** [netif.c:989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-989)
@@ -2100,12 +2100,12 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netif_set_up`](../../docs/core_catalog/bindings/net.lm2#L23941)
+- [`net.netif_set_up`](../../docs/core_catalog/bindings/net.lm2#L23941)
 
   **Call shape [`netif_set_up`](../../docs/core_catalog/bindings/net.lm2#L23941):**
 
   ```lm2
-  net\lwip\netif_set_up(input_netif)
+  net.lwip\netif_set_up(input_netif)
   ```
 
   **C implementation:** [netif.c:873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-873)
@@ -2118,12 +2118,12 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netifapi_netif_add`](../../docs/core_catalog/bindings/net.lm2#L20808)
+- [`net.netifapi_netif_add`](../../docs/core_catalog/bindings/net.lm2#L20808)
 
   **Call shape [`netifapi_netif_add`](../../docs/core_catalog/bindings/net.lm2#L20808):**
 
   ```lm2
-  net\lwip\netifapi_netif_add(input_netif input_ipaddr input_netmask input_gw input_state input_init input_input)
+  net.lwip\netifapi_netif_add(input_netif input_ipaddr input_netmask input_gw input_state input_init input_input)
   ```
 
   Source: [netifapi.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-71) · [LMX adapter: net.lm2:20793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20793)
@@ -2134,12 +2134,12 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netifapi_netif_common`](../../docs/core_catalog/bindings/net.lm2#L20646)
+- [`net.netifapi_netif_common`](../../docs/core_catalog/bindings/net.lm2#L20646)
 
   **Call shape [`netifapi_netif_common`](../../docs/core_catalog/bindings/net.lm2#L20646):**
 
   ```lm2
-  net\lwip\netifapi_netif_common(input_netif input_voidfunc input_errtfunc)
+  net.lwip\netifapi_netif_common(input_netif input_voidfunc input_errtfunc)
   ```
 
   Source: [netifapi.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-82) · [LMX adapter: net.lm2:20635](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20635)
@@ -2150,12 +2150,12 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netifapi_netif_index_to_name`](../../docs/core_catalog/bindings/net.lm2#L22939)
+- [`net.netifapi_netif_index_to_name`](../../docs/core_catalog/bindings/net.lm2#L22939)
 
   **Call shape [`netifapi_netif_index_to_name`](../../docs/core_catalog/bindings/net.lm2#L22939):**
 
   ```lm2
-  net\lwip\netifapi_netif_index_to_name(input_index input_name)
+  net.lwip\netifapi_netif_index_to_name(input_index input_name)
   ```
 
   Source: [netifapi.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-87) · [LMX adapter: net.lm2:22932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22932) · [netifapi.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-88) · [LMX adapter: net.lm2:22932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22932)
@@ -2166,12 +2166,12 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netifapi_netif_name_to_index`](../../docs/core_catalog/bindings/net.lm2#L19113)
+- [`net.netifapi_netif_name_to_index`](../../docs/core_catalog/bindings/net.lm2#L19113)
 
   **Call shape [`netifapi_netif_name_to_index`](../../docs/core_catalog/bindings/net.lm2#L19113):**
 
   ```lm2
-  net\lwip\netifapi_netif_name_to_index(input_name input_index)
+  net.lwip\netifapi_netif_name_to_index(input_name input_index)
   ```
 
   Source: [netifapi.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-85) · [LMX adapter: net.lm2:19106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19106) · [netifapi.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-86) · [LMX adapter: net.lm2:19106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19106)
@@ -2182,12 +2182,12 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\raw_bind_netif`](../../docs/core_catalog/bindings/net.lm2#L22098)
+- [`net.raw_bind_netif`](../../docs/core_catalog/bindings/net.lm2#L22098)
 
   **Call shape [`raw_bind_netif`](../../docs/core_catalog/bindings/net.lm2#L22098):**
 
   ```lm2
-  net\lwip\raw_bind_netif(input_pcb input_netif)
+  net.lwip\raw_bind_netif(input_pcb input_netif)
   ```
 
   <details>
@@ -2207,12 +2207,12 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\tcp_bind_netif`](../../docs/core_catalog/bindings/net.lm2#L22292)
+- [`net.tcp_bind_netif`](../../docs/core_catalog/bindings/net.lm2#L22292)
 
   **Call shape [`tcp_bind_netif`](../../docs/core_catalog/bindings/net.lm2#L22292):**
 
   ```lm2
-  net\lwip\tcp_bind_netif(input_pcb input_netif)
+  net.lwip\tcp_bind_netif(input_pcb input_netif)
   ```
 
   **C implementation:** [tcp.c:764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-764)
@@ -2225,12 +2225,12 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\udp_bind_netif`](../../docs/core_catalog/bindings/net.lm2#L22464)
+- [`net.udp_bind_netif`](../../docs/core_catalog/bindings/net.lm2#L22464)
 
   **Call shape [`udp_bind_netif`](../../docs/core_catalog/bindings/net.lm2#L22464):**
 
   ```lm2
-  net\lwip\udp_bind_netif(input_pcb input_netif)
+  net.lwip\udp_bind_netif(input_pcb input_netif)
   ```
 
   <details>
@@ -2260,14 +2260,14 @@ Joining or leaving a group changes the multicast messages received by an interfa
 | `groupaddr`, `addr`, `dest`, `p` | Groupaddr/addr identifies a multicast group. Input takes packet p and interface inp; dest is the IGMP packet destination. |
 | `igmp`, `name` | Stats_display_igmp prints igmp counters under label name. |
 
-- [`net\igmp_init`](../../docs/core_catalog/bindings/net.lm2#L23168)
+- [`net.igmp_init`](../../docs/core_catalog/bindings/net.lm2#L23168)
 
   Prototypes
 
   **Call shape [`igmp_init`](../../docs/core_catalog/bindings/net.lm2#L23168):**
 
   ```lm2
-  net\lwip\igmp_init()
+  net.lwip\igmp_init()
   ```
 
   <details>
@@ -2287,14 +2287,14 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\igmp_input`](../../docs/core_catalog/bindings/net.lm2#L21720)
+- [`net.igmp_input`](../../docs/core_catalog/bindings/net.lm2#L21720)
 
   Called from ip_input() if a new IGMP packet is received.
 
   **Call shape [`igmp_input`](../../docs/core_catalog/bindings/net.lm2#L21720):**
 
   ```lm2
-  net\lwip\igmp_input(input_p input_inp input_dest)
+  net.lwip\igmp_input(input_p input_inp input_dest)
   ```
 
   **C implementation:** [igmp.c:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=en#line-323)
@@ -2307,14 +2307,14 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\igmp_joingroup`](../../docs/core_catalog/bindings/net.lm2#L23380)
+- [`net.igmp_joingroup`](../../docs/core_catalog/bindings/net.lm2#L23380)
 
   **Result:** ERR_OK if group was joined on the netif(s), an err_t otherwise
 
   **Call shape [`igmp_joingroup`](../../docs/core_catalog/bindings/net.lm2#L23380):**
 
   ```lm2
-  net\lwip\igmp_joingroup(input_ifaddr input_groupaddr)
+  net.lwip\igmp_joingroup(input_ifaddr input_groupaddr)
   ```
 
   **C implementation:** [igmp.c:449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=en#line-449)
@@ -2327,14 +2327,14 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\igmp_joingroup_netif`](../../docs/core_catalog/bindings/net.lm2#L20700)
+- [`net.igmp_joingroup_netif`](../../docs/core_catalog/bindings/net.lm2#L20700)
 
   **Result:** ERR_OK if group was joined on the netif, an err_t otherwise
 
   **Call shape [`igmp_joingroup_netif`](../../docs/core_catalog/bindings/net.lm2#L20700):**
 
   ```lm2
-  net\lwip\igmp_joingroup_netif(input_netif input_groupaddr)
+  net.lwip\igmp_joingroup_netif(input_netif input_groupaddr)
   ```
 
   **C implementation:** [igmp.c:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=en#line-485)
@@ -2347,14 +2347,14 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\igmp_leavegroup`](../../docs/core_catalog/bindings/net.lm2#L23387)
+- [`net.igmp_leavegroup`](../../docs/core_catalog/bindings/net.lm2#L23387)
 
   **Result:** ERR_OK if group was left on the netif(s), an err_t otherwise
 
   **Call shape [`igmp_leavegroup`](../../docs/core_catalog/bindings/net.lm2#L23387):**
 
   ```lm2
-  net\lwip\igmp_leavegroup(input_ifaddr input_groupaddr)
+  net.lwip\igmp_leavegroup(input_ifaddr input_groupaddr)
   ```
 
   **C implementation:** [igmp.c:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=en#line-546)
@@ -2367,14 +2367,14 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\igmp_leavegroup_netif`](../../docs/core_catalog/bindings/net.lm2#L20707)
+- [`net.igmp_leavegroup_netif`](../../docs/core_catalog/bindings/net.lm2#L20707)
 
   **Result:** ERR_OK if group was left on the netif, an err_t otherwise
 
   **Call shape [`igmp_leavegroup_netif`](../../docs/core_catalog/bindings/net.lm2#L20707):**
 
   ```lm2
-  net\lwip\igmp_leavegroup_netif(input_netif input_groupaddr)
+  net.lwip\igmp_leavegroup_netif(input_netif input_groupaddr)
   ```
 
   **C implementation:** [igmp.c:581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=en#line-581)
@@ -2387,7 +2387,7 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\igmp_lookfor_group`](../../docs/core_catalog/bindings/net.lm2#L20676)
+- [`net.igmp_lookfor_group`](../../docs/core_catalog/bindings/net.lm2#L20676)
 
   Search for a group in the netif's igmp group list
 
@@ -2397,7 +2397,7 @@ Joining or leaving a group changes the multicast messages received by an interfa
   **Call shape [`igmp_lookfor_group`](../../docs/core_catalog/bindings/net.lm2#L20676):**
 
   ```lm2
-  net\lwip\igmp_lookfor_group(input_ifp input_addr)
+  net.lwip\igmp_lookfor_group(input_ifp input_addr)
   ```
 
   <a id="worked-capi_54f1c6edf2a1cf79"></a>
@@ -2406,7 +2406,7 @@ Joining or leaving a group changes the multicast messages received by an interfa
   Save the address returned by `igmp_lookfor_group` and check it before accessing the data.
 
   ```lm2
-  address :@net\lwip\struct_igmp_group net\lwip\igmp_lookfor_group(ifp addr)
+  address :@net.lwip\struct_igmp_group net.lwip\igmp_lookfor_group(ifp addr)
   hasAddress :int (address != 0)
   ```
 
@@ -2422,14 +2422,14 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\igmp_report_groups`](../../docs/core_catalog/bindings/net.lm2#L23885)
+- [`net.igmp_report_groups`](../../docs/core_catalog/bindings/net.lm2#L23885)
 
   Report IGMP memberships for this interface
 
   **Call shape [`igmp_report_groups`](../../docs/core_catalog/bindings/net.lm2#L23885):**
 
   ```lm2
-  net\lwip\igmp_report_groups(input_netif)
+  net.lwip\igmp_report_groups(input_netif)
   ```
 
   **C implementation:** [igmp.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=en#line-192)
@@ -2442,14 +2442,14 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\igmp_start`](../../docs/core_catalog/bindings/net.lm2#L23785)
+- [`net.igmp_start`](../../docs/core_catalog/bindings/net.lm2#L23785)
 
   Start IGMP processing on interface
 
   **Call shape [`igmp_start`](../../docs/core_catalog/bindings/net.lm2#L23785):**
 
   ```lm2
-  net\lwip\igmp_start(input_netif)
+  net.lwip\igmp_start(input_netif)
   ```
 
   **C implementation:** [igmp.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=en#line-128)
@@ -2462,14 +2462,14 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\igmp_stop`](../../docs/core_catalog/bindings/net.lm2#L23791)
+- [`net.igmp_stop`](../../docs/core_catalog/bindings/net.lm2#L23791)
 
   Stop IGMP processing on interface
 
   **Call shape [`igmp_stop`](../../docs/core_catalog/bindings/net.lm2#L23791):**
 
   ```lm2
-  net\lwip\igmp_stop(input_netif)
+  net.lwip\igmp_stop(input_netif)
   ```
 
   **C implementation:** [igmp.c:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=en#line-160)
@@ -2482,14 +2482,14 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\igmp_tmr`](../../docs/core_catalog/bindings/net.lm2#L23175)
+- [`net.igmp_tmr`](../../docs/core_catalog/bindings/net.lm2#L23175)
 
   The igmp timer function (both for NO_SYS=1 and =0) Should be called every IGMP_TMR_INTERVAL milliseconds (100 ms is default).
 
   **Call shape [`igmp_tmr`](../../docs/core_catalog/bindings/net.lm2#L23175):**
 
   ```lm2
-  net\lwip\igmp_tmr()
+  net.lwip\igmp_tmr()
   ```
 
   **C implementation:** [igmp.c:641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=en#line-641)
@@ -2502,14 +2502,14 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\mld6_input`](../../docs/core_catalog/bindings/net.lm2#L21666)
+- [`net.mld6_input`](../../docs/core_catalog/bindings/net.lm2#L21666)
 
   Process an input MLD message. Called by icmp6_input.
 
   **Call shape [`mld6_input`](../../docs/core_catalog/bindings/net.lm2#L21666):**
 
   ```lm2
-  net\lwip\mld6_input(input_p input_inp)
+  net.lwip\mld6_input(input_p input_inp)
   ```
 
   **C implementation:** [mld6.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=en#line-227)
@@ -2522,14 +2522,14 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\mld6_joingroup`](../../docs/core_catalog/bindings/net.lm2#L23472)
+- [`net.mld6_joingroup`](../../docs/core_catalog/bindings/net.lm2#L23472)
 
   **Result:** ERR_OK if group was joined on the netif(s), an err_t otherwise
 
   **Call shape [`mld6_joingroup`](../../docs/core_catalog/bindings/net.lm2#L23472):**
 
   ```lm2
-  net\lwip\mld6_joingroup(input_srcaddr input_groupaddr)
+  net.lwip\mld6_joingroup(input_srcaddr input_groupaddr)
   ```
 
   **C implementation:** [mld6.c:315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=en#line-315)
@@ -2542,14 +2542,14 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\mld6_joingroup_netif`](../../docs/core_catalog/bindings/net.lm2#L20910)
+- [`net.mld6_joingroup_netif`](../../docs/core_catalog/bindings/net.lm2#L20910)
 
   **Result:** ERR_OK if group was joined on the netif, an err_t otherwise
 
   **Call shape [`mld6_joingroup_netif`](../../docs/core_catalog/bindings/net.lm2#L20910):**
 
   ```lm2
-  net\lwip\mld6_joingroup_netif(input_netif input_groupaddr)
+  net.lwip\mld6_joingroup_netif(input_netif input_groupaddr)
   ```
 
   **C implementation:** [mld6.c:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=en#line-347)
@@ -2562,14 +2562,14 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\mld6_leavegroup`](../../docs/core_catalog/bindings/net.lm2#L23480)
+- [`net.mld6_leavegroup`](../../docs/core_catalog/bindings/net.lm2#L23480)
 
   **Result:** ERR_OK if group was left on the netif(s), an err_t otherwise
 
   **Call shape [`mld6_leavegroup`](../../docs/core_catalog/bindings/net.lm2#L23480):**
 
   ```lm2
-  net\lwip\mld6_leavegroup(input_srcaddr input_groupaddr)
+  net.lwip\mld6_leavegroup(input_srcaddr input_groupaddr)
   ```
 
   **C implementation:** [mld6.c:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=en#line-404)
@@ -2582,14 +2582,14 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\mld6_leavegroup_netif`](../../docs/core_catalog/bindings/net.lm2#L20917)
+- [`net.mld6_leavegroup_netif`](../../docs/core_catalog/bindings/net.lm2#L20917)
 
   **Result:** ERR_OK if group was left on the netif, an err_t otherwise
 
   **Call shape [`mld6_leavegroup_netif`](../../docs/core_catalog/bindings/net.lm2#L20917):**
 
   ```lm2
-  net\lwip\mld6_leavegroup_netif(input_netif input_groupaddr)
+  net.lwip\mld6_leavegroup_netif(input_netif input_groupaddr)
   ```
 
   **C implementation:** [mld6.c:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=en#line-437)
@@ -2602,7 +2602,7 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\mld6_lookfor_group`](../../docs/core_catalog/bindings/net.lm2#L20886)
+- [`net.mld6_lookfor_group`](../../docs/core_catalog/bindings/net.lm2#L20886)
 
   Search for a group that is joined on a netif
 
@@ -2612,7 +2612,7 @@ Joining or leaving a group changes the multicast messages received by an interfa
   **Call shape [`mld6_lookfor_group`](../../docs/core_catalog/bindings/net.lm2#L20886):**
 
   ```lm2
-  net\lwip\mld6_lookfor_group(input_ifp input_addr)
+  net.lwip\mld6_lookfor_group(input_ifp input_addr)
   ```
 
   **C implementation:** [mld6.c:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=en#line-144)
@@ -2625,14 +2625,14 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\mld6_report_groups`](../../docs/core_catalog/bindings/net.lm2#L23891)
+- [`net.mld6_report_groups`](../../docs/core_catalog/bindings/net.lm2#L23891)
 
   Report MLD memberships for this interface
 
   **Call shape [`mld6_report_groups`](../../docs/core_catalog/bindings/net.lm2#L23891):**
 
   ```lm2
-  net\lwip\mld6_report_groups(input_netif)
+  net.lwip\mld6_report_groups(input_netif)
   ```
 
   **C implementation:** [mld6.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=en#line-125)
@@ -2645,14 +2645,14 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\mld6_stop`](../../docs/core_catalog/bindings/net.lm2#L23797)
+- [`net.mld6_stop`](../../docs/core_catalog/bindings/net.lm2#L23797)
 
   Stop MLD processing on interface
 
   **Call shape [`mld6_stop`](../../docs/core_catalog/bindings/net.lm2#L23797):**
 
   ```lm2
-  net\lwip\mld6_stop(input_netif)
+  net.lwip\mld6_stop(input_netif)
   ```
 
   **C implementation:** [mld6.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=en#line-96)
@@ -2665,14 +2665,14 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\mld6_tmr`](../../docs/core_catalog/bindings/net.lm2#L23226)
+- [`net.mld6_tmr`](../../docs/core_catalog/bindings/net.lm2#L23226)
 
   Periodic timer for mld processing. Must be called every MLD6_TMR_INTERVAL milliseconds (100).
 
   **Call shape [`mld6_tmr`](../../docs/core_catalog/bindings/net.lm2#L23226):**
 
   ```lm2
-  net\lwip\mld6_tmr()
+  net.lwip\mld6_tmr()
   ```
 
   <details>
@@ -2692,12 +2692,12 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\stats_display_igmp`](../../docs/core_catalog/bindings/net.lm2#L22153)
+- [`net.stats_display_igmp`](../../docs/core_catalog/bindings/net.lm2#L22153)
 
   **Call shape [`stats_display_igmp`](../../docs/core_catalog/bindings/net.lm2#L22153):**
 
   ```lm2
-  net\lwip\stats_display_igmp(input_igmp input_name)
+  net.lwip\stats_display_igmp(input_igmp input_name)
   ```
 
   **C implementation:** [stats.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fstats.c&lang=en#line-83)

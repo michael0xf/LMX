@@ -35,8 +35,8 @@ C99Help_extras_tiny_regex_c:
     ---
     Fixture:
         entry :[]char "capi_25f09bf8f4ed9160"
-        adapter :[]char "text\\re_match"
-        call :[]char "text\\re_match"
+        adapter :[]char "text.re_match"
+        call :[]char "text.re_match"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "pattern"
@@ -57,7 +57,7 @@ C99Help_extras_tiny_regex_c:
             matchlength :@int
             return: int
             run:
-                return: text\re_match(pattern text matchlength)
+                return: text.re_match(pattern text matchlength)
     ---
     Tests:
         file :[]char "extras_tiny_regex_c.help.lm2"

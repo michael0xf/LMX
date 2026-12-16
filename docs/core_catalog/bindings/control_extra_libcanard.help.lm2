@@ -32,8 +32,8 @@ C99Help_control_extra_libcanard:
     ---
     Fixture:
         entry :[]char "capi_15f79afcd27ddaef"
-        adapter :[]char "net\\can\\canard_v0_crc_seed_from_data_type_signature"
-        call :[]char "net\\can\\canard_v0_crc_seed_from_data_type_signature"
+        adapter :[]char "net.can\\canard_v0_crc_seed_from_data_type_signature"
+        call :[]char "net.can\\canard_v0_crc_seed_from_data_type_signature"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "data_type_signature"
@@ -45,7 +45,7 @@ C99Help_control_extra_libcanard:
             const: data_type_signature :uint64_t
             return: uint16_t
             run:
-                return: net\can\canard_v0_crc_seed_from_data_type_signature(data_type_signature)
+                return: net.can\canard_v0_crc_seed_from_data_type_signature(data_type_signature)
     ---
     Tests:
         file :[]char "control_extra_libcanard.help.lm2"

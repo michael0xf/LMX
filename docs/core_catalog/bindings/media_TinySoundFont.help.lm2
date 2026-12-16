@@ -33,8 +33,8 @@ C99Help_media_TinySoundFont:
     ---
     Fixture:
         entry :[]char "capi_8f224458342e90f4"
-        adapter :[]char "audio\\tml_load_memory"
-        call :[]char "audio\\tml_load_memory"
+        adapter :[]char "audio.tml_load_memory"
+        call :[]char "audio.tml_load_memory"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "buffer"
@@ -48,9 +48,9 @@ C99Help_media_TinySoundFont:
         usage:
             const: buffer :@
             size :int
-            return: @audio\TinySoundFont\TMLDEF_tml_message
+            return: @audio.TinySoundFont\TMLDEF_tml_message
             run:
-                return: audio\tml_load_memory(buffer size)
+                return: audio.tml_load_memory(buffer size)
     ---
     Tests:
         file :[]char "media_TinySoundFont.help.lm2"
@@ -66,7 +66,7 @@ C99Help_media_TinySoundFont:
             check:
                 const: input00_00 :@ buffer
                 input00_01 :int size
-                actual00 :@audio\TinySoundFont\TMLDEF_tml_message C99Help_media_TinySoundFont\Examples\usage\run(input00_00 input00_01)
+                actual00 :@audio.TinySoundFont\TMLDEF_tml_message C99Help_media_TinySoundFont\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != 0
                     return: 0
                 return: 1

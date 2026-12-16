@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `audio\dsp`.
+Группа: `audio.dsp`.
 
 FIR-фильтр хранит коэффициенты и историю входных отсчётов. Расчёт прототипа подготавливает коэффициенты; обработка применяет их к потоку. Банк фильтров содержит несколько фаз или каналов, между которыми выбирает соответствующая операция.
 
@@ -32,12 +32,12 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 | `_fc`, `_as` | Частота/полоса нормированы к частоте дискретизации; подавление `_as`/`_As` и неравномерность `_ap` задаются в dB. |
 | `_ep`, `_es` | Параметры неравномерности/подавления аналогового прототипа. |
 
-- [`audio\dsp\bessel_azpkf`](../../docs/core_catalog/bindings/audio.lm2#L25410)
+- [`audio.dsp\bessel_azpkf`](../../docs/core_catalog/bindings/audio.lm2#L25410)
 
   **Форма вызова [`bessel_azpkf`](../../docs/core_catalog/bindings/audio.lm2#L25410):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bessel_azpkf(input__n input__z input__p input__k)
+  audio.dsp\liquid_dsp\bessel_azpkf(input__n input__z input__p input__k)
   ```
 
   **Реализация C:** [bessel.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fbessel.c&lang=ru#line-66)
@@ -50,14 +50,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\bilinear_nd`](../../docs/core_catalog/bindings/audio.lm2#L21435)
+- [`audio.dsp\bilinear_nd`](../../docs/core_catalog/bindings/audio.lm2#L21435)
 
   вычислить билинейное z-преобразование, используя полиномиальное разложение в числителе и знаменателе
 
   **Форма вызова [`bilinear_nd`](../../docs/core_catalog/bindings/audio.lm2#L21435):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bilinear_nd(input__b input__b_order input__a input__a_order input__m input__bd input__ad)
+  audio.dsp\liquid_dsp\bilinear_nd(input__b input__b_order input__a input__a_order input__m input__bd input__ad)
   ```
 
   <details>
@@ -81,14 +81,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\bilinear_zpkf`](../../docs/core_catalog/bindings/audio.lm2#L21460)
+- [`audio.dsp\bilinear_zpkf`](../../docs/core_catalog/bindings/audio.lm2#L21460)
 
   преобразовать аналоговую форму z/p/k в дискретную форму z/p/k (билинейное z-преобразование)
 
   **Форма вызова [`bilinear_zpkf`](../../docs/core_catalog/bindings/audio.lm2#L21460):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bilinear_zpkf(input__za input__nza input__pa input__npa input__ka input__m input__zd input__pd input__kd)
+  audio.dsp\liquid_dsp\bilinear_zpkf(input__za input__nza input__pa input__npa input__ka input__m input__zd input__pd input__kd)
   ```
 
   **Реализация C:** [iirdes.c:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdes.c&lang=ru#line-228)
@@ -101,14 +101,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\butter_azpkf`](../../docs/core_catalog/bindings/audio.lm2#L25424)
+- [`audio.dsp\butter_azpkf`](../../docs/core_catalog/bindings/audio.lm2#L25424)
 
   вычислять аналоговые нули, полюса, усиление для определенных type фильтров
 
   **Форма вызова [`butter_azpkf`](../../docs/core_catalog/bindings/audio.lm2#L25424):**
 
   ```lm2
-  audio\dsp\liquid_dsp\butter_azpkf(input__n input__za input__pa input__ka)
+  audio.dsp\liquid_dsp\butter_azpkf(input__n input__za input__pa input__ka)
   ```
 
   <details>
@@ -128,14 +128,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\cheby1_azpkf`](../../docs/core_catalog/bindings/audio.lm2#L24741)
+- [`audio.dsp\cheby1_azpkf`](../../docs/core_catalog/bindings/audio.lm2#L24741)
 
   Вычислите аналоговые нули, полюса, усиление фильтра нижних частот Чебышева type I, группируя комплексно-сопряженные элементы вместе. Если порядок фильтра нечетный, единственный вещественный полюс находится в конце array. В аналоговом фильтре Чебышева I рода нули отсутствуют. _za : выходные аналоговые нули [длина: 0] _pa : выходные аналоговые полюса [длина: _n] _ka : выходное аналоговое усиление
 
   **Форма вызова [`cheby1_azpkf`](../../docs/core_catalog/bindings/audio.lm2#L24741):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cheby1_azpkf(input__n input__ep input__z input__p input__k)
+  audio.dsp\liquid_dsp\cheby1_azpkf(input__n input__ep input__z input__p input__k)
   ```
 
   **Реализация C:** [cheby1.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fcheby1.c&lang=ru#line-46)
@@ -148,14 +148,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\cheby2_azpkf`](../../docs/core_catalog/bindings/audio.lm2#L24759)
+- [`audio.dsp\cheby2_azpkf`](../../docs/core_catalog/bindings/audio.lm2#L24759)
 
   Вычислить аналоговые нули, полюса, усиление фильтра нижних частот Чебышева type II, группируя комплексно-сопряженные элементы вместе. Если порядок фильтра нечетный, единственный вещественный полюс находится в конце array. _ep : эпсилон, связанный с пульсациями в полосе задерживания _za : выходные аналоговые нули [длина: 2*floor(_n/2)] _pa : выходные аналоговые полюса [длина: _n] _ka : выходное аналоговое усиление
 
   **Форма вызова [`cheby2_azpkf`](../../docs/core_catalog/bindings/audio.lm2#L24759):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cheby2_azpkf(input__n input__es input__z input__p input__k)
+  audio.dsp\liquid_dsp\cheby2_azpkf(input__n input__es input__z input__p input__k)
   ```
 
   **Реализация C:** [cheby2.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fcheby2.c&lang=ru#line-45)
@@ -168,12 +168,12 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\ellip_azpkf`](../../docs/core_catalog/bindings/audio.lm2#L24655)
+- [`audio.dsp\ellip_azpkf`](../../docs/core_catalog/bindings/audio.lm2#L24655)
 
   **Форма вызова [`ellip_azpkf`](../../docs/core_catalog/bindings/audio.lm2#L24655):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ellip_azpkf(input__n input__ep input__es input__z input__p input__k)
+  audio.dsp\liquid_dsp\ellip_azpkf(input__n input__ep input__es input__z input__p input__k)
   ```
 
   **Реализация C:** [ellip.c:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fellip.c&lang=ru#line-272)
@@ -186,14 +186,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\estimate_req_filter_As`](../../docs/core_catalog/bindings/audio.lm2#L14123)
+- [`audio.dsp\estimate_req_filter_As`](../../docs/core_catalog/bindings/audio.lm2#L14123)
 
   оценить заданное затухание в полосе задерживания фильтра
 
   **Форма вызова [`estimate_req_filter_As`](../../docs/core_catalog/bindings/audio.lm2#L14123):**
 
   ```lm2
-  audio\dsp\liquid_dsp\estimate_req_filter_As(input__df input__n)
+  audio.dsp\liquid_dsp\estimate_req_filter_As(input__df input__n)
   ```
 
   **Реализация C:** [firdes.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdes.c&lang=ru#line-104)
@@ -206,14 +206,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\estimate_req_filter_df`](../../docs/core_catalog/bindings/audio.lm2#L14111)
+- [`audio.dsp\estimate_req_filter_df`](../../docs/core_catalog/bindings/audio.lm2#L14111)
 
   оценить пропускную способность перехода фильтра, заданную
 
   **Форма вызова [`estimate_req_filter_df`](../../docs/core_catalog/bindings/audio.lm2#L14111):**
 
   ```lm2
-  audio\dsp\liquid_dsp\estimate_req_filter_df(input__as input__n)
+  audio.dsp\liquid_dsp\estimate_req_filter_df(input__as input__n)
   ```
 
   **Реализация C:** [firdes.c:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdes.c&lang=ru#line-144)
@@ -226,14 +226,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\estimate_req_filter_len`](../../docs/core_catalog/bindings/audio.lm2#L8026)
+- [`audio.dsp\estimate_req_filter_len`](../../docs/core_catalog/bindings/audio.lm2#L8026)
 
   оценить требуемую длину фильтра с учетом
 
   **Форма вызова [`estimate_req_filter_len`](../../docs/core_catalog/bindings/audio.lm2#L8026):**
 
   ```lm2
-  audio\dsp\liquid_dsp\estimate_req_filter_len(input__df input__as)
+  audio.dsp\liquid_dsp\estimate_req_filter_len(input__df input__as)
   ```
 
   <a id="worked-capi_eb9be579328cbcb8"></a>
@@ -243,7 +243,7 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   ```lm2
   float: transition := 0.1, attenuation := 60.0
-  taps :uint audio\dsp\liquid_dsp\estimate_req_filter_len(transition attenuation)
+  taps :uint audio.dsp\liquid_dsp\estimate_req_filter_len(transition attenuation)
   ```
 
   В `taps` получим оценку числа коэффициентов фильтра.
@@ -265,14 +265,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\fir_group_delay`](../../docs/core_catalog/bindings/audio.lm2#L19430)
+- [`audio.dsp\fir_group_delay`](../../docs/core_catalog/bindings/audio.lm2#L19430)
 
   Вычислить групповую задержку для фильтра FIR
 
   **Форма вызова [`fir_group_delay`](../../docs/core_catalog/bindings/audio.lm2#L19430):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fir_group_delay(input__h input__n input__fc)
+  audio.dsp\liquid_dsp\fir_group_delay(input__h input__n input__fc)
   ```
 
   <details>
@@ -292,14 +292,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firdespm_copy`](../../docs/core_catalog/bindings/audio.lm2#L7125)
+- [`audio.dsp\firdespm_copy`](../../docs/core_catalog/bindings/audio.lm2#L7125)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`firdespm_copy`](../../docs/core_catalog/bindings/audio.lm2#L7125):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdespm_copy(input__q)
+  audio.dsp\liquid_dsp\firdespm_copy(input__q)
   ```
 
   <details>
@@ -319,14 +319,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firdespm_create`](../../docs/core_catalog/bindings/audio.lm2#L26136)
+- [`audio.dsp\firdespm_create`](../../docs/core_catalog/bindings/audio.lm2#L26136)
 
   создать object firdespm
 
   **Форма вызова [`firdespm_create`](../../docs/core_catalog/bindings/audio.lm2#L26136):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdespm_create(input__h_len input__num_bands input__bands input__des input__weights input__wtype input__btype)
+  audio.dsp\liquid_dsp\firdespm_create(input__h_len input__num_bands input__bands input__des input__weights input__wtype input__btype)
   ```
 
   <details>
@@ -346,14 +346,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firdespm_create_callback`](../../docs/core_catalog/bindings/audio.lm2#L26116)
+- [`audio.dsp\firdespm_create_callback`](../../docs/core_catalog/bindings/audio.lm2#L26116)
 
   создать object firdespm с определяемым пользователем callback
 
   **Форма вызова [`firdespm_create_callback`](../../docs/core_catalog/bindings/audio.lm2#L26116):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdespm_create_callback(input__h_len input__num_bands input__bands input__btype input__callback input__userdata)
+  audio.dsp\liquid_dsp\firdespm_create_callback(input__h_len input__num_bands input__bands input__btype input__callback input__userdata)
   ```
 
   **Реализация C:** [firdespm.c:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdespm.c&lang=ru#line-329)
@@ -366,14 +366,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firdespm_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7135)
+- [`audio.dsp\firdespm_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7135)
 
   уничтожить object firdespm
 
   **Форма вызова [`firdespm_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7135):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdespm_destroy(input__q)
+  audio.dsp\liquid_dsp\firdespm_destroy(input__q)
   ```
 
   **Реализация C:** [firdespm.c:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdespm.c&lang=ru#line-445)
@@ -386,14 +386,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firdespm_execute`](../../docs/core_catalog/bindings/audio.lm2#L12516)
+- [`audio.dsp\firdespm_execute`](../../docs/core_catalog/bindings/audio.lm2#L12516)
 
   выполнить проектирование фильтра, сохранив результат в _h
 
   **Форма вызова [`firdespm_execute`](../../docs/core_catalog/bindings/audio.lm2#L12516):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdespm_execute(input__q input__h)
+  audio.dsp\liquid_dsp\firdespm_execute(input__q input__h)
   ```
 
   **Реализация C:** [firdespm.c:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdespm.c&lang=ru#line-501)
@@ -406,14 +406,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firdespm_lowpass`](../../docs/core_catalog/bindings/audio.lm2#L24596)
+- [`audio.dsp\firdespm_lowpass`](../../docs/core_catalog/bindings/audio.lm2#L24596)
 
   выполнить проектирование фильтра для базового фильтра нижних частот
 
   **Форма вызова [`firdespm_lowpass`](../../docs/core_catalog/bindings/audio.lm2#L24596):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdespm_lowpass(input__n input__fc input__as input__mu input__h)
+  audio.dsp\liquid_dsp\firdespm_lowpass(input__n input__fc input__as input__mu input__h)
   ```
 
   **Реализация C:** [firdespm.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdespm.c&lang=ru#line-168)
@@ -426,14 +426,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firdespm_print`](../../docs/core_catalog/bindings/audio.lm2#L7141)
+- [`audio.dsp\firdespm_print`](../../docs/core_catalog/bindings/audio.lm2#L7141)
 
   Распечатать внутренние данные object firdespm
 
   **Форма вызова [`firdespm_print`](../../docs/core_catalog/bindings/audio.lm2#L7141):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdespm_print(input__q)
+  audio.dsp\liquid_dsp\firdespm_print(input__q)
   ```
 
   **Реализация C:** [firdespm.c:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdespm.c&lang=ru#line-475)
@@ -446,14 +446,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firdespm_run`](../../docs/core_catalog/bindings/audio.lm2#L26158)
+- [`audio.dsp\firdespm_run`](../../docs/core_catalog/bindings/audio.lm2#L26158)
 
   запустить проектирование фильтра (полный жизненный цикл object)
 
   **Форма вызова [`firdespm_run`](../../docs/core_catalog/bindings/audio.lm2#L26158):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdespm_run(input__h_len input__num_bands input__bands input__des input__weights input__wtype input__btype input__h)
+  audio.dsp\liquid_dsp\firdespm_run(input__h_len input__num_bands input__bands input__des input__weights input__wtype input__btype input__h)
   ```
 
   <details>
@@ -473,14 +473,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iir_group_delay`](../../docs/core_catalog/bindings/audio.lm2#L19714)
+- [`audio.dsp\iir_group_delay`](../../docs/core_catalog/bindings/audio.lm2#L19714)
 
   Вычислить групповую задержку для фильтра IIR
 
   **Форма вызова [`iir_group_delay`](../../docs/core_catalog/bindings/audio.lm2#L19714):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iir_group_delay(input__b input__nb input__a input__na input__fc)
+  audio.dsp\liquid_dsp\iir_group_delay(input__b input__nb input__a input__na input__fc)
   ```
 
   <details>
@@ -513,14 +513,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 | `_fc`, `_as` | Частота/полоса нормированы к частоте дискретизации; подавление `_as`/`_As` и неравномерность `_ap` задаются в dB. |
 | `_scale` | Множитель выходных отсчётов: значение для `set_scale`, место для результата `get_scale`. |
 
-- [`audio\dsp\firdecim_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6996)
+- [`audio.dsp\firdecim_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6996)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`firdecim_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6996):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_cccf_copy(input__q)
+  audio.dsp\liquid_dsp\firdecim_cccf_copy(input__q)
   ```
 
   **Реализация C:** [firdecim.proto.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdecim.proto.c&lang=ru#line-152)
@@ -533,14 +533,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firdecim_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L25439)
+- [`audio.dsp\firdecim_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L25439)
 
   Создайте дециматор из внешних коэффициентов
 
   **Форма вызова [`firdecim_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L25439):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_cccf_create(input__M input__h input__h_len)
+  audio.dsp\liquid_dsp\firdecim_cccf_create(input__M input__h input__h_len)
   ```
 
   **Реализация C:** [firdecim.proto.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdecim.proto.c&lang=ru#line-44)
@@ -553,14 +553,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firdecim_cccf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L25579)
+- [`audio.dsp\firdecim_cccf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L25579)
 
   Создайте дециматор из прототипа прототипа фильтра (окнная function Кайзера-Бесселя)
 
   **Форма вызова [`firdecim_cccf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L25579):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_cccf_create_kaiser(input__M input__m input__as)
+  audio.dsp\liquid_dsp\firdecim_cccf_create_kaiser(input__M input__m input__as)
   ```
 
   **Реализация C:** [firdecim.proto.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdecim.proto.c&lang=ru#line-85)
@@ -573,14 +573,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firdecim_cccf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L15802)
+- [`audio.dsp\firdecim_cccf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L15802)
 
   Создать object дециматора из прототипа фильтра
 
   **Форма вызова [`firdecim_cccf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L15802):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_cccf_create_prototype(input__type input__M input__m input__beta input__dt)
+  audio.dsp\liquid_dsp\firdecim_cccf_create_prototype(input__type input__M input__m input__beta input__dt)
   ```
 
   **Реализация C:** [firdecim.proto.c:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdecim.proto.c&lang=ru#line-119)
@@ -593,14 +593,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firdecim_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7006)
+- [`audio.dsp\firdecim_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7006)
 
   Уничтожить object дециматора, освободив всю внутреннюю memory
 
   **Форма вызова [`firdecim_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7006):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_cccf_destroy(input__q)
+  audio.dsp\liquid_dsp\firdecim_cccf_destroy(input__q)
   ```
 
   **Реализация C:** [firdecim.proto.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdecim.proto.c&lang=ru#line-173)
@@ -613,14 +613,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firdecim_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12340)
+- [`audio.dsp\firdecim_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12340)
 
   Выполнить дециматор на входных выборках _M
 
   **Форма вызова [`firdecim_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12340):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_cccf_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\firdecim_cccf_execute(input__q input__x input__y)
   ```
 
   **Реализация C:** [firdecim.proto.c:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdecim.proto.c&lang=ru#line-251)
@@ -633,14 +633,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firdecim_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L12357)
+- [`audio.dsp\firdecim_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L12357)
 
   Выполнить дециматор на блоке входных выборок _n*_M
 
   **Форма вызова [`firdecim_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L12357):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_cccf_execute_block(input__q input__x input__n input__y)
+  audio.dsp\liquid_dsp\firdecim_cccf_execute_block(input__q input__x input__n input__y)
   ```
 
   **Реализация C:** [firdecim.proto.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdecim.proto.c&lang=ru#line-279)
@@ -653,14 +653,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firdecim_cccf_freqresp`](../../docs/core_catalog/bindings/audio.lm2#L12300)
+- [`audio.dsp\firdecim_cccf_freqresp`](../../docs/core_catalog/bindings/audio.lm2#L12300)
 
   Вычислить комплексную частотную характеристику \(H\) дециматора на основе коэффициентов фильтра прототипа на определенной частоте \(f_c\)
 
   **Форма вызова [`firdecim_cccf_freqresp`](../../docs/core_catalog/bindings/audio.lm2#L12300):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_cccf_freqresp(input__q input__fc input__H)
+  audio.dsp\liquid_dsp\firdecim_cccf_freqresp(input__q input__fc input__H)
   ```
 
   **Реализация C:** [firdecim.proto.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdecim.proto.c&lang=ru#line-230)
@@ -673,14 +673,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firdecim_cccf_get_decim_rate`](../../docs/core_catalog/bindings/audio.lm2#L7028)
+- [`audio.dsp\firdecim_cccf_get_decim_rate`](../../docs/core_catalog/bindings/audio.lm2#L7028)
 
   Получить скорость прореживания как целое значение
 
   **Форма вызова [`firdecim_cccf_get_decim_rate`](../../docs/core_catalog/bindings/audio.lm2#L7028):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_cccf_get_decim_rate(input__q)
+  audio.dsp\liquid_dsp\firdecim_cccf_get_decim_rate(input__q)
   ```
 
   <a id="worked-capi_43a1f9bca8c567ee"></a>
@@ -689,7 +689,7 @@ FIR-фильтр хранит коэффициенты и историю вхо�
   Сравним результат `firdecim_cccf_get_decim_rate` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :uint audio\dsp\liquid_dsp\firdecim_cccf_get_decim_rate(_q)
+  measured :uint audio.dsp\liquid_dsp\firdecim_cccf_get_decim_rate(_q)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -705,14 +705,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firdecim_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L12326)
+- [`audio.dsp\firdecim_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L12326)
 
   Получить выходное масштабирование для дециматора
 
   **Форма вызова [`firdecim_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L12326):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_cccf_get_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\firdecim_cccf_get_scale(input__q input__scale)
   ```
 
   **Реализация C:** [firdecim.proto.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdecim.proto.c&lang=ru#line-218)
@@ -725,14 +725,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firdecim_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L7012)
+- [`audio.dsp\firdecim_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L7012)
 
   Распечатать свойства object дециматора на стандартный вывод
 
   **Форма вызова [`firdecim_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L7012):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_cccf_print(input__q)
+  audio.dsp\liquid_dsp\firdecim_cccf_print(input__q)
   ```
 
   **Реализация C:** [firdecim.proto.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdecim.proto.c&lang=ru#line-183)
@@ -745,14 +745,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firdecim_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7018)
+- [`audio.dsp\firdecim_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7018)
 
   Сбросить внутреннее состояние object дециматора
 
   **Форма вызова [`firdecim_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7018):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_cccf_reset(input__q)
+  audio.dsp\liquid_dsp\firdecim_cccf_reset(input__q)
   ```
 
   **Реализация C:** [firdecim.proto.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdecim.proto.c&lang=ru#line-194)
@@ -765,14 +765,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firdecim_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L12313)
+- [`audio.dsp\firdecim_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L12313)
 
   Установить выходное масштабирование для дециматора
 
   **Форма вызова [`firdecim_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L12313):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_cccf_set_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\firdecim_cccf_set_scale(input__q input__scale)
   ```
 
   **Реализация C:** [firdecim.proto.c:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdecim.proto.c&lang=ru#line-208)
@@ -785,14 +785,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firdecim_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7039)
+- [`audio.dsp\firdecim_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7039)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`firdecim_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7039):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_crcf_copy(input__q)
+  audio.dsp\liquid_dsp\firdecim_crcf_copy(input__q)
   ```
 
   **Реализация C:** [firdecim.proto.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdecim.proto.c&lang=ru#line-152)
@@ -805,14 +805,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firdecim_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L25144)
+- [`audio.dsp\firdecim_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L25144)
 
   Создайте дециматор из внешних коэффициентов
 
   **Форма вызова [`firdecim_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L25144):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_crcf_create(input__M input__h input__h_len)
+  audio.dsp\liquid_dsp\firdecim_crcf_create(input__M input__h input__h_len)
   ```
 
   **Реализация C:** [firdecim.proto.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdecim.proto.c&lang=ru#line-44)
@@ -825,14 +825,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firdecim_crcf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L25592)
+- [`audio.dsp\firdecim_crcf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L25592)
 
   Создайте дециматор из прототипа прототипа фильтра (окнная function Кайзера-Бесселя)
 
   **Форма вызова [`firdecim_crcf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L25592):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_crcf_create_kaiser(input__M input__m input__as)
+  audio.dsp\liquid_dsp\firdecim_crcf_create_kaiser(input__M input__m input__as)
   ```
 
   **Реализация C:** [firdecim.proto.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdecim.proto.c&lang=ru#line-85)
@@ -845,14 +845,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firdecim_crcf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L15818)
+- [`audio.dsp\firdecim_crcf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L15818)
 
   Создать object дециматора из прототипа фильтра
 
   **Форма вызова [`firdecim_crcf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L15818):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_crcf_create_prototype(input__type input__M input__m input__beta input__dt)
+  audio.dsp\liquid_dsp\firdecim_crcf_create_prototype(input__type input__M input__m input__beta input__dt)
   ```
 
   **Реализация C:** [firdecim.proto.c:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdecim.proto.c&lang=ru#line-119)
@@ -865,14 +865,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firdecim_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7049)
+- [`audio.dsp\firdecim_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7049)
 
   Уничтожить object дециматора, освободив всю внутреннюю memory
 
   **Форма вызова [`firdecim_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7049):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_crcf_destroy(input__q)
+  audio.dsp\liquid_dsp\firdecim_crcf_destroy(input__q)
   ```
 
   **Реализация C:** [firdecim.proto.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdecim.proto.c&lang=ru#line-173)
@@ -885,14 +885,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firdecim_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12413)
+- [`audio.dsp\firdecim_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12413)
 
   Выполнить дециматор на входных выборках _M
 
   **Форма вызова [`firdecim_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12413):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_crcf_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\firdecim_crcf_execute(input__q input__x input__y)
   ```
 
   **Реализация C:** [firdecim.proto.c:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdecim.proto.c&lang=ru#line-251)
@@ -905,14 +905,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firdecim_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L12430)
+- [`audio.dsp\firdecim_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L12430)
 
   Выполнить дециматор на блоке входных выборок _n*_M
 
   **Форма вызова [`firdecim_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L12430):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_crcf_execute_block(input__q input__x input__n input__y)
+  audio.dsp\liquid_dsp\firdecim_crcf_execute_block(input__q input__x input__n input__y)
   ```
 
   **Реализация C:** [firdecim.proto.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdecim.proto.c&lang=ru#line-279)
@@ -925,14 +925,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firdecim_crcf_freqresp`](../../docs/core_catalog/bindings/audio.lm2#L12386)
+- [`audio.dsp\firdecim_crcf_freqresp`](../../docs/core_catalog/bindings/audio.lm2#L12386)
 
   Вычислить комплексную частотную характеристику \(H\) дециматора на основе коэффициентов фильтра прототипа на определенной частоте \(f_c\)
 
   **Форма вызова [`firdecim_crcf_freqresp`](../../docs/core_catalog/bindings/audio.lm2#L12386):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_crcf_freqresp(input__q input__fc input__H)
+  audio.dsp\liquid_dsp\firdecim_crcf_freqresp(input__q input__fc input__H)
   ```
 
   **Реализация C:** [firdecim.proto.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdecim.proto.c&lang=ru#line-230)
@@ -945,14 +945,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firdecim_crcf_get_decim_rate`](../../docs/core_catalog/bindings/audio.lm2#L7071)
+- [`audio.dsp\firdecim_crcf_get_decim_rate`](../../docs/core_catalog/bindings/audio.lm2#L7071)
 
   Получить скорость прореживания как целое значение
 
   **Форма вызова [`firdecim_crcf_get_decim_rate`](../../docs/core_catalog/bindings/audio.lm2#L7071):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_crcf_get_decim_rate(input__q)
+  audio.dsp\liquid_dsp\firdecim_crcf_get_decim_rate(input__q)
   ```
 
   **Реализация C:** [firdecim.proto.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdecim.proto.c&lang=ru#line-200)
@@ -965,14 +965,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firdecim_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L12399)
+- [`audio.dsp\firdecim_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L12399)
 
   Получить выходное масштабирование для дециматора
 
   **Форма вызова [`firdecim_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L12399):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_crcf_get_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\firdecim_crcf_get_scale(input__q input__scale)
   ```
 
   **Реализация C:** [firdecim.proto.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdecim.proto.c&lang=ru#line-218)
@@ -985,14 +985,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firdecim_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L7055)
+- [`audio.dsp\firdecim_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L7055)
 
   Распечатать свойства object дециматора на стандартный вывод
 
   **Форма вызова [`firdecim_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L7055):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_crcf_print(input__q)
+  audio.dsp\liquid_dsp\firdecim_crcf_print(input__q)
   ```
 
   **Реализация C:** [firdecim.proto.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdecim.proto.c&lang=ru#line-183)
@@ -1005,14 +1005,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firdecim_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7061)
+- [`audio.dsp\firdecim_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7061)
 
   Сбросить внутреннее состояние object дециматора
 
   **Форма вызова [`firdecim_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7061):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_crcf_reset(input__q)
+  audio.dsp\liquid_dsp\firdecim_crcf_reset(input__q)
   ```
 
   **Реализация C:** [firdecim.proto.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdecim.proto.c&lang=ru#line-194)
@@ -1025,14 +1025,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firdecim_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L12370)
+- [`audio.dsp\firdecim_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L12370)
 
   Установить выходное масштабирование для дециматора
 
   **Форма вызова [`firdecim_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L12370):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_crcf_set_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\firdecim_crcf_set_scale(input__q input__scale)
   ```
 
   **Реализация C:** [firdecim.proto.c:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdecim.proto.c&lang=ru#line-208)
@@ -1045,14 +1045,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firdecim_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7082)
+- [`audio.dsp\firdecim_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7082)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`firdecim_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7082):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_rrrf_copy(input__q)
+  audio.dsp\liquid_dsp\firdecim_rrrf_copy(input__q)
   ```
 
   **Реализация C:** [firdecim.proto.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdecim.proto.c&lang=ru#line-152)
@@ -1065,14 +1065,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firdecim_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L25158)
+- [`audio.dsp\firdecim_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L25158)
 
   Создайте дециматор из внешних коэффициентов
 
   **Форма вызова [`firdecim_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L25158):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_rrrf_create(input__M input__h input__h_len)
+  audio.dsp\liquid_dsp\firdecim_rrrf_create(input__M input__h input__h_len)
   ```
 
   **Реализация C:** [firdecim.proto.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdecim.proto.c&lang=ru#line-44)
@@ -1085,14 +1085,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firdecim_rrrf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L25605)
+- [`audio.dsp\firdecim_rrrf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L25605)
 
   Создайте дециматор из прототипа прототипа фильтра (окнная function Кайзера-Бесселя)
 
   **Форма вызова [`firdecim_rrrf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L25605):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_rrrf_create_kaiser(input__M input__m input__as)
+  audio.dsp\liquid_dsp\firdecim_rrrf_create_kaiser(input__M input__m input__as)
   ```
 
   **Реализация C:** [firdecim.proto.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdecim.proto.c&lang=ru#line-85)
@@ -1105,14 +1105,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firdecim_rrrf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L15834)
+- [`audio.dsp\firdecim_rrrf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L15834)
 
   Создать object дециматора из прототипа фильтра
 
   **Форма вызова [`firdecim_rrrf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L15834):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_rrrf_create_prototype(input__type input__M input__m input__beta input__dt)
+  audio.dsp\liquid_dsp\firdecim_rrrf_create_prototype(input__type input__M input__m input__beta input__dt)
   ```
 
   **Реализация C:** [firdecim.proto.c:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdecim.proto.c&lang=ru#line-119)
@@ -1125,14 +1125,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firdecim_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7092)
+- [`audio.dsp\firdecim_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7092)
 
   Уничтожить object дециматора, освободив всю внутреннюю memory
 
   **Форма вызова [`firdecim_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7092):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_rrrf_destroy(input__q)
+  audio.dsp\liquid_dsp\firdecim_rrrf_destroy(input__q)
   ```
 
   **Реализация C:** [firdecim.proto.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdecim.proto.c&lang=ru#line-173)
@@ -1145,14 +1145,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firdecim_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12486)
+- [`audio.dsp\firdecim_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12486)
 
   Выполнить дециматор на входных выборках _M
 
   **Форма вызова [`firdecim_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12486):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_rrrf_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\firdecim_rrrf_execute(input__q input__x input__y)
   ```
 
   **Реализация C:** [firdecim.proto.c:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdecim.proto.c&lang=ru#line-251)
@@ -1165,14 +1165,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firdecim_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L12503)
+- [`audio.dsp\firdecim_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L12503)
 
   Выполнить дециматор на блоке входных выборок _n*_M
 
   **Форма вызова [`firdecim_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L12503):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_rrrf_execute_block(input__q input__x input__n input__y)
+  audio.dsp\liquid_dsp\firdecim_rrrf_execute_block(input__q input__x input__n input__y)
   ```
 
   **Реализация C:** [firdecim.proto.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdecim.proto.c&lang=ru#line-279)
@@ -1185,14 +1185,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firdecim_rrrf_freqresp`](../../docs/core_catalog/bindings/audio.lm2#L12459)
+- [`audio.dsp\firdecim_rrrf_freqresp`](../../docs/core_catalog/bindings/audio.lm2#L12459)
 
   Вычислить комплексную частотную характеристику \(H\) дециматора на основе коэффициентов фильтра прототипа на определенной частоте \(f_c\)
 
   **Форма вызова [`firdecim_rrrf_freqresp`](../../docs/core_catalog/bindings/audio.lm2#L12459):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_rrrf_freqresp(input__q input__fc input__H)
+  audio.dsp\liquid_dsp\firdecim_rrrf_freqresp(input__q input__fc input__H)
   ```
 
   **Реализация C:** [firdecim.proto.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdecim.proto.c&lang=ru#line-230)
@@ -1205,14 +1205,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firdecim_rrrf_get_decim_rate`](../../docs/core_catalog/bindings/audio.lm2#L7114)
+- [`audio.dsp\firdecim_rrrf_get_decim_rate`](../../docs/core_catalog/bindings/audio.lm2#L7114)
 
   Получить скорость прореживания как целое значение
 
   **Форма вызова [`firdecim_rrrf_get_decim_rate`](../../docs/core_catalog/bindings/audio.lm2#L7114):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_rrrf_get_decim_rate(input__q)
+  audio.dsp\liquid_dsp\firdecim_rrrf_get_decim_rate(input__q)
   ```
 
   **Реализация C:** [firdecim.proto.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdecim.proto.c&lang=ru#line-200)
@@ -1225,14 +1225,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firdecim_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L12472)
+- [`audio.dsp\firdecim_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L12472)
 
   Получить выходное масштабирование для дециматора
 
   **Форма вызова [`firdecim_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L12472):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_rrrf_get_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\firdecim_rrrf_get_scale(input__q input__scale)
   ```
 
   **Реализация C:** [firdecim.proto.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdecim.proto.c&lang=ru#line-218)
@@ -1245,14 +1245,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firdecim_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L7098)
+- [`audio.dsp\firdecim_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L7098)
 
   Распечатать свойства object дециматора на стандартный вывод
 
   **Форма вызова [`firdecim_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L7098):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_rrrf_print(input__q)
+  audio.dsp\liquid_dsp\firdecim_rrrf_print(input__q)
   ```
 
   **Реализация C:** [firdecim.proto.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdecim.proto.c&lang=ru#line-183)
@@ -1265,14 +1265,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firdecim_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7104)
+- [`audio.dsp\firdecim_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7104)
 
   Сбросить внутреннее состояние object дециматора
 
   **Форма вызова [`firdecim_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7104):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_rrrf_reset(input__q)
+  audio.dsp\liquid_dsp\firdecim_rrrf_reset(input__q)
   ```
 
   **Реализация C:** [firdecim.proto.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdecim.proto.c&lang=ru#line-194)
@@ -1285,14 +1285,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firdecim_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L12443)
+- [`audio.dsp\firdecim_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L12443)
 
   Установить выходное масштабирование для дециматора
 
   **Форма вызова [`firdecim_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L12443):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firdecim_rrrf_set_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\firdecim_rrrf_set_scale(input__q input__scale)
   ```
 
   **Реализация C:** [firdecim.proto.c:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdecim.proto.c&lang=ru#line-208)
@@ -1318,14 +1318,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 | `_mu` | Дробная задержка в отсчётах. |
 | `_H` | Место для комплексного частотного отклика. |
 
-- [`audio\dsp\firfarrow_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L25791)
+- [`audio.dsp\firfarrow_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L25791)
 
   Создать object фирфарроу
 
   **Форма вызова [`firfarrow_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L25791):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_crcf_create(input__h_len input__p input__fc input__as)
+  audio.dsp\liquid_dsp\firfarrow_crcf_create(input__h_len input__p input__fc input__as)
   ```
 
   **Реализация C:** [firfarrow.proto.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfarrow.proto.c&lang=ru#line-71)
@@ -1338,14 +1338,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfarrow_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7152)
+- [`audio.dsp\firfarrow_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7152)
 
   Уничтожить object «Фирфарроу», освободив всю внутреннюю memory.
 
   **Форма вызова [`firfarrow_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7152):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_crcf_destroy(input__q)
+  audio.dsp\liquid_dsp\firfarrow_crcf_destroy(input__q)
   ```
 
   **Реализация C:** [firfarrow.proto.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfarrow.proto.c&lang=ru#line-121)
@@ -1358,14 +1358,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfarrow_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12595)
+- [`audio.dsp\firfarrow_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12595)
 
   Выполнить внутреннее скалярное произведение firfarrow
 
   **Форма вызова [`firfarrow_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12595):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_crcf_execute(input__q input__y)
+  audio.dsp\liquid_dsp\firfarrow_crcf_execute(input__q input__y)
   ```
 
   **Реализация C:** [firfarrow.proto.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfarrow.proto.c&lang=ru#line-223)
@@ -1378,14 +1378,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfarrow_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L12613)
+- [`audio.dsp\firfarrow_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L12613)
 
   Выполните фильтр Фиферроу на блоке образцов. Разрешена операция на месте (входной и выходной array могут использовать один и тот же pointer)
 
   **Форма вызова [`firfarrow_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L12613):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_crcf_execute_block(input__q input__x input__n input__y)
+  audio.dsp\liquid_dsp\firfarrow_crcf_execute_block(input__q input__x input__n input__y)
   ```
 
   **Реализация C:** [firfarrow.proto.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfarrow.proto.c&lang=ru#line-246)
@@ -1398,14 +1398,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfarrow_crcf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L12556)
+- [`audio.dsp\firfarrow_crcf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L12556)
 
   Вычислить сложную частотную характеристику
 
   **Форма вызова [`firfarrow_crcf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L12556):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_crcf_freqresponse(input__q input__fc input__H)
+  audio.dsp\liquid_dsp\firfarrow_crcf_freqresponse(input__q input__fc input__H)
   ```
 
   **Реализация C:** [firfarrow.proto.c:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfarrow.proto.c&lang=ru#line-283)
@@ -1418,14 +1418,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfarrow_crcf_get_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L12582)
+- [`audio.dsp\firfarrow_crcf_get_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L12582)
 
   Получить коэффициенты object фирфарроу
 
   **Форма вызова [`firfarrow_crcf_get_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L12582):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_crcf_get_coefficients(input__q input__h)
+  audio.dsp\liquid_dsp\firfarrow_crcf_get_coefficients(input__q input__h)
   ```
 
   **Реализация C:** [firfarrow.proto.c:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfarrow.proto.c&lang=ru#line-272)
@@ -1438,14 +1438,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfarrow_crcf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L7174)
+- [`audio.dsp\firfarrow_crcf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L7174)
 
   Получить длину object firfarrow (количество нажатий фильтра)
 
   **Форма вызова [`firfarrow_crcf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L7174):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_crcf_get_length(input__q)
+  audio.dsp\liquid_dsp\firfarrow_crcf_get_length(input__q)
   ```
 
   <a id="worked-capi_06e7e7ad7b47f866"></a>
@@ -1454,7 +1454,7 @@ FIR-фильтр хранит коэффициенты и историю вхо�
   Сравним результат `firfarrow_crcf_get_length` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :uint audio\dsp\liquid_dsp\firfarrow_crcf_get_length(_q)
+  measured :uint audio.dsp\liquid_dsp\firfarrow_crcf_get_length(_q)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -1470,14 +1470,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfarrow_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L12529)
+- [`audio.dsp\firfarrow_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L12529)
 
   Вычислить групповую задержку [примеры]
 
   **Форма вызова [`firfarrow_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L12529):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_crcf_groupdelay(input__q input__fc)
+  audio.dsp\liquid_dsp\firfarrow_crcf_groupdelay(input__q input__fc)
   ```
 
   **Реализация C:** [firfarrow.proto.c:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfarrow.proto.c&lang=ru#line-301)
@@ -1490,14 +1490,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfarrow_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L7158)
+- [`audio.dsp\firfarrow_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L7158)
 
   Распечатать внутренние свойства object firfarrow
 
   **Форма вызова [`firfarrow_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L7158):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_crcf_print(input__q)
+  audio.dsp\liquid_dsp\firfarrow_crcf_print(input__q)
   ```
 
   **Реализация C:** [firfarrow.proto.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfarrow.proto.c&lang=ru#line-137)
@@ -1510,14 +1510,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfarrow_crcf_push`](../../docs/core_catalog/bindings/audio.lm2#L12569)
+- [`audio.dsp\firfarrow_crcf_push`](../../docs/core_catalog/bindings/audio.lm2#L12569)
 
   Вставьте образец в object Firfarrow
 
   **Форма вызова [`firfarrow_crcf_push`](../../docs/core_catalog/bindings/audio.lm2#L12569):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_crcf_push(input__q input__x)
+  audio.dsp\liquid_dsp\firfarrow_crcf_push(input__q input__x)
   ```
 
   **Реализация C:** [firfarrow.proto.c:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfarrow.proto.c&lang=ru#line-180)
@@ -1530,14 +1530,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfarrow_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7164)
+- [`audio.dsp\firfarrow_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7164)
 
   Сбросить внутреннее состояние object Firfarrow
 
   **Форма вызова [`firfarrow_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7164):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_crcf_reset(input__q)
+  audio.dsp\liquid_dsp\firfarrow_crcf_reset(input__q)
   ```
 
   **Реализация C:** [firfarrow.proto.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfarrow.proto.c&lang=ru#line-164)
@@ -1550,14 +1550,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfarrow_crcf_set_delay`](../../docs/core_catalog/bindings/audio.lm2#L12541)
+- [`audio.dsp\firfarrow_crcf_set_delay`](../../docs/core_catalog/bindings/audio.lm2#L12541)
 
   Установить дробную задержку object Firfarrow
 
   **Форма вызова [`firfarrow_crcf_set_delay`](../../docs/core_catalog/bindings/audio.lm2#L12541):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_crcf_set_delay(input__q input__mu)
+  audio.dsp\liquid_dsp\firfarrow_crcf_set_delay(input__q input__mu)
   ```
 
   **Реализация C:** [firfarrow.proto.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfarrow.proto.c&lang=ru#line-196)
@@ -1570,14 +1570,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfarrow_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L25805)
+- [`audio.dsp\firfarrow_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L25805)
 
   Создать object фирфарроу
 
   **Форма вызова [`firfarrow_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L25805):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_rrrf_create(input__h_len input__p input__fc input__as)
+  audio.dsp\liquid_dsp\firfarrow_rrrf_create(input__h_len input__p input__fc input__as)
   ```
 
   **Реализация C:** [firfarrow.proto.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfarrow.proto.c&lang=ru#line-71)
@@ -1590,14 +1590,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfarrow_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7185)
+- [`audio.dsp\firfarrow_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7185)
 
   Уничтожить object «Фирфарроу», освободив всю внутреннюю memory.
 
   **Форма вызова [`firfarrow_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7185):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_rrrf_destroy(input__q)
+  audio.dsp\liquid_dsp\firfarrow_rrrf_destroy(input__q)
   ```
 
   **Реализация C:** [firfarrow.proto.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfarrow.proto.c&lang=ru#line-121)
@@ -1610,14 +1610,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfarrow_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12690)
+- [`audio.dsp\firfarrow_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12690)
 
   Выполнить внутреннее скалярное произведение firfarrow
 
   **Форма вызова [`firfarrow_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12690):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_rrrf_execute(input__q input__y)
+  audio.dsp\liquid_dsp\firfarrow_rrrf_execute(input__q input__y)
   ```
 
   **Реализация C:** [firfarrow.proto.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfarrow.proto.c&lang=ru#line-223)
@@ -1630,14 +1630,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfarrow_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L12708)
+- [`audio.dsp\firfarrow_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L12708)
 
   Выполните фильтр Фиферроу на блоке образцов. Разрешена операция на месте (входной и выходной array могут использовать один и тот же pointer)
 
   **Форма вызова [`firfarrow_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L12708):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_rrrf_execute_block(input__q input__x input__n input__y)
+  audio.dsp\liquid_dsp\firfarrow_rrrf_execute_block(input__q input__x input__n input__y)
   ```
 
   **Реализация C:** [firfarrow.proto.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfarrow.proto.c&lang=ru#line-246)
@@ -1650,14 +1650,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfarrow_rrrf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L12665)
+- [`audio.dsp\firfarrow_rrrf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L12665)
 
   Вычислить сложную частотную характеристику
 
   **Форма вызова [`firfarrow_rrrf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L12665):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_rrrf_freqresponse(input__q input__fc input__H)
+  audio.dsp\liquid_dsp\firfarrow_rrrf_freqresponse(input__q input__fc input__H)
   ```
 
   **Реализация C:** [firfarrow.proto.c:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfarrow.proto.c&lang=ru#line-283)
@@ -1670,14 +1670,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfarrow_rrrf_get_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L12678)
+- [`audio.dsp\firfarrow_rrrf_get_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L12678)
 
   Получить коэффициенты object фирфарроу
 
   **Форма вызова [`firfarrow_rrrf_get_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L12678):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_rrrf_get_coefficients(input__q input__h)
+  audio.dsp\liquid_dsp\firfarrow_rrrf_get_coefficients(input__q input__h)
   ```
 
   **Реализация C:** [firfarrow.proto.c:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfarrow.proto.c&lang=ru#line-272)
@@ -1690,14 +1690,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfarrow_rrrf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L7207)
+- [`audio.dsp\firfarrow_rrrf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L7207)
 
   Получить длину object firfarrow (количество нажатий фильтра)
 
   **Форма вызова [`firfarrow_rrrf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L7207):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_rrrf_get_length(input__q)
+  audio.dsp\liquid_dsp\firfarrow_rrrf_get_length(input__q)
   ```
 
   **Реализация C:** [firfarrow.proto.c:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfarrow.proto.c&lang=ru#line-264)
@@ -1710,14 +1710,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfarrow_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L12626)
+- [`audio.dsp\firfarrow_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L12626)
 
   Вычислить групповую задержку [примеры]
 
   **Форма вызова [`firfarrow_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L12626):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_rrrf_groupdelay(input__q input__fc)
+  audio.dsp\liquid_dsp\firfarrow_rrrf_groupdelay(input__q input__fc)
   ```
 
   **Реализация C:** [firfarrow.proto.c:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfarrow.proto.c&lang=ru#line-301)
@@ -1730,14 +1730,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfarrow_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L7191)
+- [`audio.dsp\firfarrow_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L7191)
 
   Распечатать внутренние свойства object firfarrow
 
   **Форма вызова [`firfarrow_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L7191):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_rrrf_print(input__q)
+  audio.dsp\liquid_dsp\firfarrow_rrrf_print(input__q)
   ```
 
   **Реализация C:** [firfarrow.proto.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfarrow.proto.c&lang=ru#line-137)
@@ -1750,14 +1750,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfarrow_rrrf_push`](../../docs/core_catalog/bindings/audio.lm2#L12650)
+- [`audio.dsp\firfarrow_rrrf_push`](../../docs/core_catalog/bindings/audio.lm2#L12650)
 
   Вставьте образец в object Firfarrow
 
   **Форма вызова [`firfarrow_rrrf_push`](../../docs/core_catalog/bindings/audio.lm2#L12650):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_rrrf_push(input__q input__x)
+  audio.dsp\liquid_dsp\firfarrow_rrrf_push(input__q input__x)
   ```
 
   **Реализация C:** [firfarrow.proto.c:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfarrow.proto.c&lang=ru#line-180)
@@ -1770,14 +1770,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfarrow_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7197)
+- [`audio.dsp\firfarrow_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7197)
 
   Сбросить внутреннее состояние object Firfarrow
 
   **Форма вызова [`firfarrow_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7197):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_rrrf_reset(input__q)
+  audio.dsp\liquid_dsp\firfarrow_rrrf_reset(input__q)
   ```
 
   **Реализация C:** [firfarrow.proto.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfarrow.proto.c&lang=ru#line-164)
@@ -1790,14 +1790,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfarrow_rrrf_set_delay`](../../docs/core_catalog/bindings/audio.lm2#L12638)
+- [`audio.dsp\firfarrow_rrrf_set_delay`](../../docs/core_catalog/bindings/audio.lm2#L12638)
 
   Установить дробную задержку object Firfarrow
 
   **Форма вызова [`firfarrow_rrrf_set_delay`](../../docs/core_catalog/bindings/audio.lm2#L12638):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfarrow_rrrf_set_delay(input__q input__mu)
+  audio.dsp\liquid_dsp\firfarrow_rrrf_set_delay(input__q input__mu)
   ```
 
   **Реализация C:** [firfarrow.proto.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfarrow.proto.c&lang=ru#line-196)
@@ -1823,14 +1823,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 | `_scale` | Множитель выходных отсчётов: значение для `set_scale`, место для результата `get_scale`. |
 | `_H` | Место для комплексного частотного отклика на заданной частоте. |
 
-- [`audio\dsp\firfilt_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7219)
+- [`audio.dsp\firfilt_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7219)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`firfilt_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7219):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_copy(input__q)
+  audio.dsp\liquid_dsp\firfilt_cccf_copy(input__q)
   ```
 
   **Реализация C:** [firfilt.proto.c:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-284)
@@ -1843,14 +1843,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_cccf_copy_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L12789)
+- [`audio.dsp\firfilt_cccf_copy_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L12789)
 
   Копирование внутренних коэффициентов во внешний buffer
 
   **Форма вызова [`firfilt_cccf_copy_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L12789):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_copy_coefficients(input__q input__h)
+  audio.dsp\liquid_dsp\firfilt_cccf_copy_coefficients(input__q input__h)
   ```
 
   **Реализация C:** [firfilt.proto.c:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-478)
@@ -1863,14 +1863,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L21013)
+- [`audio.dsp\firfilt_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L21013)
 
   Создайте object фильтра с конечной импульсной характеристикой (firfilt), напрямую задав коэффициенты фильтра в array.
 
   **Форма вызова [`firfilt_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L21013):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_create(input__h input__n)
+  audio.dsp\liquid_dsp\firfilt_cccf_create(input__h input__n)
   ```
 
   **Реализация C:** [firfilt.proto.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-56)
@@ -1883,14 +1883,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_cccf_create_dc_blocker`](../../docs/core_catalog/bindings/audio.lm2#L24278)
+- [`audio.dsp\firfilt_cccf_create_dc_blocker`](../../docs/core_catalog/bindings/audio.lm2#L24278)
 
   Создайте блокирующий фильтр DC из прототипа.
 
   **Форма вызова [`firfilt_cccf_create_dc_blocker`](../../docs/core_catalog/bindings/audio.lm2#L24278):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_create_dc_blocker(input__m input__as)
+  audio.dsp\liquid_dsp\firfilt_cccf_create_dc_blocker(input__m input__as)
   ```
 
   **Реализация C:** [firfilt.proto.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-195)
@@ -1903,14 +1903,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_cccf_create_firdespm`](../../docs/core_catalog/bindings/audio.lm2#L24390)
+- [`audio.dsp\firfilt_cccf_create_firdespm`](../../docs/core_catalog/bindings/audio.lm2#L24390)
 
   Создайте object из прототипа алгоритма Паркса-Макклеллана.
 
   **Форма вызова [`firfilt_cccf_create_firdespm`](../../docs/core_catalog/bindings/audio.lm2#L24390):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_create_firdespm(input__h_len input__fc input__as)
+  audio.dsp\liquid_dsp\firfilt_cccf_create_firdespm(input__h_len input__fc input__as)
   ```
 
   **Реализация C:** [firfilt.proto.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-152)
@@ -1923,14 +1923,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_cccf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L24537)
+- [`audio.dsp\firfilt_cccf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L24537)
 
   Создайте object, используя оконный method sinc Кайзера-Бесселя.
 
   **Форма вызова [`firfilt_cccf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L24537):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_create_kaiser(input__n input__fc input__as input__mu)
+  audio.dsp\liquid_dsp\firfilt_cccf_create_kaiser(input__n input__fc input__as input__mu)
   ```
 
   **Реализация C:** [firfilt.proto.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-99)
@@ -1943,14 +1943,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_cccf_create_notch`](../../docs/core_catalog/bindings/audio.lm2#L24429)
+- [`audio.dsp\firfilt_cccf_create_notch`](../../docs/core_catalog/bindings/audio.lm2#L24429)
 
   Создать режекторный фильтр из прототипа
 
   **Форма вызова [`firfilt_cccf_create_notch`](../../docs/core_catalog/bindings/audio.lm2#L24429):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_create_notch(input__m input__as input__f0)
+  audio.dsp\liquid_dsp\firfilt_cccf_create_notch(input__m input__as input__f0)
   ```
 
   **Реализация C:** [firfilt.proto.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-215)
@@ -1963,14 +1963,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_cccf_create_rect`](../../docs/core_catalog/bindings/audio.lm2#L30901)
+- [`audio.dsp\firfilt_cccf_create_rect`](../../docs/core_catalog/bindings/audio.lm2#L30901)
 
   Создать прототип прямоугольного фильтра; то есть \( \vec{h} = \{ 1, 1, 1, \ldots 1 \} \)
 
   **Форма вызова [`firfilt_cccf_create_rect`](../../docs/core_catalog/bindings/audio.lm2#L30901):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_create_rect(input__n)
+  audio.dsp\liquid_dsp\firfilt_cccf_create_rect(input__n)
   ```
 
   **Реализация C:** [firfilt.proto.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-173)
@@ -1983,14 +1983,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_cccf_create_rnyquist`](../../docs/core_catalog/bindings/audio.lm2#L15935)
+- [`audio.dsp\firfilt_cccf_create_rnyquist`](../../docs/core_catalog/bindings/audio.lm2#L15935)
 
   Создайте object на основе прототипа Найквиста с квадратным корнем. Длина фильтра будет равна \(2 k m + 1 \) выборок с задержкой \( k m + 1 \) выборок.
 
   **Форма вызова [`firfilt_cccf_create_rnyquist`](../../docs/core_catalog/bindings/audio.lm2#L15935):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_create_rnyquist(input__type input__k input__m input__beta input__mu)
+  audio.dsp\liquid_dsp\firfilt_cccf_create_rnyquist(input__type input__k input__m input__beta input__mu)
   ```
 
   **Реализация C:** [firfilt.proto.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-126)
@@ -2003,14 +2003,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7230)
+- [`audio.dsp\firfilt_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7230)
 
   Уничтожить object фильтра и освободить всю внутреннюю memory.
 
   **Форма вызова [`firfilt_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7230):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_destroy(input__q)
+  audio.dsp\liquid_dsp\firfilt_cccf_destroy(input__q)
   ```
 
   **Реализация C:** [firfilt.proto.c:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-311)
@@ -2023,14 +2023,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12813)
+- [`audio.dsp\firfilt_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12813)
 
   Выполнить векторное скалярное произведение внутреннего buffer и коэффициентов фильтра.
 
   **Форма вызова [`firfilt_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12813):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_execute(input__q input__y)
+  audio.dsp\liquid_dsp\firfilt_cccf_execute(input__q input__y)
   ```
 
   **Реализация C:** [firfilt.proto.c:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-415)
@@ -2043,14 +2043,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L12861)
+- [`audio.dsp\firfilt_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L12861)
 
   Выполнить фильтр на блоке входных выборок; разрешена операция на месте (_x и _y могут указывать на одно и то же место в memory)
 
   **Форма вызова [`firfilt_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L12861):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_execute_block(input__q input__x input__n input__y)
+  audio.dsp\liquid_dsp\firfilt_cccf_execute_block(input__q input__x input__n input__y)
   ```
 
   **Реализация C:** [firfilt.proto.c:449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-449)
@@ -2063,14 +2063,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_cccf_execute_one`](../../docs/core_catalog/bindings/audio.lm2#L12776)
+- [`audio.dsp\firfilt_cccf_execute_one`](../../docs/core_catalog/bindings/audio.lm2#L12776)
 
   Выполнить фильтр по одной выборке, что эквивалентно push() и Execute().
 
   **Форма вызова [`firfilt_cccf_execute_one`](../../docs/core_catalog/bindings/audio.lm2#L12776):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_execute_one(input__q input__x input__y)
+  audio.dsp\liquid_dsp\firfilt_cccf_execute_one(input__q input__x input__y)
   ```
 
   **Реализация C:** [firfilt.proto.c:435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-435)
@@ -2083,14 +2083,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_cccf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L12736)
+- [`audio.dsp\firfilt_cccf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L12736)
 
   Вычислите комплексную частотную характеристику object фильтра
 
   **Форма вызова [`firfilt_cccf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L12736):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_freqresponse(input__q input__fc input__H)
+  audio.dsp\liquid_dsp\firfilt_cccf_freqresponse(input__q input__fc input__H)
   ```
 
   **Реализация C:** [firfilt.proto.c:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-490)
@@ -2103,14 +2103,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_cccf_get_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L7255)
+- [`audio.dsp\firfilt_cccf_get_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L7255)
 
   Получить pointer на array коэффициентов
 
   **Форма вызова [`firfilt_cccf_get_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L7255):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_get_coefficients(input__q)
+  audio.dsp\liquid_dsp\firfilt_cccf_get_coefficients(input__q)
   ```
 
   **Реализация C:** [firfilt.proto.c:472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-472)
@@ -2123,14 +2123,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_cccf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L7266)
+- [`audio.dsp\firfilt_cccf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L7266)
 
   Получить длину object фильтра (количество внутренних коэффициентов)
 
   **Форма вызова [`firfilt_cccf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L7266):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_get_length(input__q)
+  audio.dsp\liquid_dsp\firfilt_cccf_get_length(input__q)
   ```
 
   <a id="worked-capi_406a3d31a2fed39b"></a>
@@ -2139,7 +2139,7 @@ FIR-фильтр хранит коэффициенты и историю вхо�
   Сравним результат `firfilt_cccf_get_length` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :uint audio\dsp\liquid_dsp\firfilt_cccf_get_length(_q)
+  measured :uint audio.dsp\liquid_dsp\firfilt_cccf_get_length(_q)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -2155,14 +2155,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L12801)
+- [`audio.dsp\firfilt_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L12801)
 
   Получите выходное масштабирование для фильтра
 
   **Форма вызова [`firfilt_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L12801):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_get_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\firfilt_cccf_get_scale(input__q input__scale)
   ```
 
   **Реализация C:** [firfilt.proto.c:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-357)
@@ -2175,14 +2175,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_cccf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L12721)
+- [`audio.dsp\firfilt_cccf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L12721)
 
   Вычислить и вернуть групповую задержку object фильтра
 
   **Форма вызова [`firfilt_cccf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L12721):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_groupdelay(input__q input__fc)
+  audio.dsp\liquid_dsp\firfilt_cccf_groupdelay(input__q input__fc)
   ```
 
   **Реализация C:** [firfilt.proto.c:510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-510)
@@ -2195,14 +2195,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L7237)
+- [`audio.dsp\firfilt_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L7237)
 
   Вывести информацию об object фильтра на стандартный вывод
 
   **Форма вызова [`firfilt_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L7237):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_print(input__q)
+  audio.dsp\liquid_dsp\firfilt_cccf_print(input__q)
   ```
 
   **Реализация C:** [firfilt.proto.c:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-339)
@@ -2215,14 +2215,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_cccf_push`](../../docs/core_catalog/bindings/audio.lm2#L12761)
+- [`audio.dsp\firfilt_cccf_push`](../../docs/core_catalog/bindings/audio.lm2#L12761)
 
   Поместите образец во внутренний buffer object фильтра.
 
   **Форма вызова [`firfilt_cccf_push`](../../docs/core_catalog/bindings/audio.lm2#L12761):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_push(input__q input__x)
+  audio.dsp\liquid_dsp\firfilt_cccf_push(input__q input__x)
   ```
 
   **Реализация C:** [firfilt.proto.c:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-367)
@@ -2235,14 +2235,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_cccf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L12829)
+- [`audio.dsp\firfilt_cccf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L12829)
 
   Воссоздайте object фильтра потенциально другой длины с другими коэффициентами. Если длина фильтра не изменяется, перераспределение memory не выполняется.
 
   **Форма вызова [`firfilt_cccf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L12829):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_recreate(input__q input__h input__n)
+  audio.dsp\liquid_dsp\firfilt_cccf_recreate(input__q input__h input__n)
   ```
 
   **Реализация C:** [firfilt.proto.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-248)
@@ -2255,14 +2255,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7244)
+- [`audio.dsp\firfilt_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7244)
 
   Сбросить внутренний buffer object фильтра
 
   **Форма вызова [`firfilt_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7244):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_reset(input__q)
+  audio.dsp\liquid_dsp\firfilt_cccf_reset(input__q)
   ```
 
   **Реализация C:** [firfilt.proto.c:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-325)
@@ -2275,14 +2275,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L12749)
+- [`audio.dsp\firfilt_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L12749)
 
   Установите выходное масштабирование для фильтра
 
   **Форма вызова [`firfilt_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L12749):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_set_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\firfilt_cccf_set_scale(input__q input__scale)
   ```
 
   **Реализация C:** [firfilt.proto.c:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-349)
@@ -2295,14 +2295,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_cccf_write`](../../docs/core_catalog/bindings/audio.lm2#L12843)
+- [`audio.dsp\firfilt_cccf_write`](../../docs/core_catalog/bindings/audio.lm2#L12843)
 
   Записать блок выборок во внутренний buffer object фильтра.
 
   **Форма вызова [`firfilt_cccf_write`](../../docs/core_catalog/bindings/audio.lm2#L12843):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_cccf_write(input__q input__x input__n)
+  audio.dsp\liquid_dsp\firfilt_cccf_write(input__q input__x input__n)
   ```
 
   **Реализация C:** [firfilt.proto.c:393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-393)
@@ -2315,14 +2315,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7278)
+- [`audio.dsp\firfilt_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7278)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`firfilt_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7278):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_copy(input__q)
+  audio.dsp\liquid_dsp\firfilt_crcf_copy(input__q)
   ```
 
   **Реализация C:** [firfilt.proto.c:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-284)
@@ -2335,14 +2335,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_crcf_copy_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L12942)
+- [`audio.dsp\firfilt_crcf_copy_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L12942)
 
   Копирование внутренних коэффициентов во внешний buffer
 
   **Форма вызова [`firfilt_crcf_copy_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L12942):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_copy_coefficients(input__q input__h)
+  audio.dsp\liquid_dsp\firfilt_crcf_copy_coefficients(input__q input__h)
   ```
 
   **Реализация C:** [firfilt.proto.c:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-478)
@@ -2355,14 +2355,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L19310)
+- [`audio.dsp\firfilt_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L19310)
 
   Создайте object фильтра с конечной импульсной характеристикой (firfilt), напрямую задав коэффициенты фильтра в array.
 
   **Форма вызова [`firfilt_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L19310):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_create(input__h input__n)
+  audio.dsp\liquid_dsp\firfilt_crcf_create(input__h input__n)
   ```
 
   **Реализация C:** [firfilt.proto.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-56)
@@ -2375,14 +2375,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_crcf_create_dc_blocker`](../../docs/core_catalog/bindings/audio.lm2#L24290)
+- [`audio.dsp\firfilt_crcf_create_dc_blocker`](../../docs/core_catalog/bindings/audio.lm2#L24290)
 
   Создайте блокирующий фильтр DC из прототипа.
 
   **Форма вызова [`firfilt_crcf_create_dc_blocker`](../../docs/core_catalog/bindings/audio.lm2#L24290):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_create_dc_blocker(input__m input__as)
+  audio.dsp\liquid_dsp\firfilt_crcf_create_dc_blocker(input__m input__as)
   ```
 
   **Реализация C:** [firfilt.proto.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-195)
@@ -2395,14 +2395,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_crcf_create_firdespm`](../../docs/core_catalog/bindings/audio.lm2#L24403)
+- [`audio.dsp\firfilt_crcf_create_firdespm`](../../docs/core_catalog/bindings/audio.lm2#L24403)
 
   Создайте object из прототипа алгоритма Паркса-Макклеллана.
 
   **Форма вызова [`firfilt_crcf_create_firdespm`](../../docs/core_catalog/bindings/audio.lm2#L24403):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_create_firdespm(input__h_len input__fc input__as)
+  audio.dsp\liquid_dsp\firfilt_crcf_create_firdespm(input__h_len input__fc input__as)
   ```
 
   **Реализация C:** [firfilt.proto.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-152)
@@ -2415,14 +2415,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_crcf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L24551)
+- [`audio.dsp\firfilt_crcf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L24551)
 
   Создайте object, используя оконный method sinc Кайзера-Бесселя.
 
   **Форма вызова [`firfilt_crcf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L24551):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_create_kaiser(input__n input__fc input__as input__mu)
+  audio.dsp\liquid_dsp\firfilt_crcf_create_kaiser(input__n input__fc input__as input__mu)
   ```
 
   **Реализация C:** [firfilt.proto.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-99)
@@ -2435,14 +2435,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_crcf_create_notch`](../../docs/core_catalog/bindings/audio.lm2#L24442)
+- [`audio.dsp\firfilt_crcf_create_notch`](../../docs/core_catalog/bindings/audio.lm2#L24442)
 
   Создать режекторный фильтр из прототипа
 
   **Форма вызова [`firfilt_crcf_create_notch`](../../docs/core_catalog/bindings/audio.lm2#L24442):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_create_notch(input__m input__as input__f0)
+  audio.dsp\liquid_dsp\firfilt_crcf_create_notch(input__m input__as input__f0)
   ```
 
   **Реализация C:** [firfilt.proto.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-215)
@@ -2455,14 +2455,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_crcf_create_rect`](../../docs/core_catalog/bindings/audio.lm2#L30911)
+- [`audio.dsp\firfilt_crcf_create_rect`](../../docs/core_catalog/bindings/audio.lm2#L30911)
 
   Создать прототип прямоугольного фильтра; то есть \( \vec{h} = \{ 1, 1, 1, \ldots 1 \} \)
 
   **Форма вызова [`firfilt_crcf_create_rect`](../../docs/core_catalog/bindings/audio.lm2#L30911):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_create_rect(input__n)
+  audio.dsp\liquid_dsp\firfilt_crcf_create_rect(input__n)
   ```
 
   **Реализация C:** [firfilt.proto.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-173)
@@ -2475,14 +2475,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_crcf_create_rnyquist`](../../docs/core_catalog/bindings/audio.lm2#L15952)
+- [`audio.dsp\firfilt_crcf_create_rnyquist`](../../docs/core_catalog/bindings/audio.lm2#L15952)
 
   Создайте object на основе прототипа Найквиста с квадратным корнем. Длина фильтра будет равна \(2 k m + 1 \) выборок с задержкой \( k m + 1 \) выборок.
 
   **Форма вызова [`firfilt_crcf_create_rnyquist`](../../docs/core_catalog/bindings/audio.lm2#L15952):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_create_rnyquist(input__type input__k input__m input__beta input__mu)
+  audio.dsp\liquid_dsp\firfilt_crcf_create_rnyquist(input__type input__k input__m input__beta input__mu)
   ```
 
   **Реализация C:** [firfilt.proto.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-126)
@@ -2495,14 +2495,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7300)
+- [`audio.dsp\firfilt_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7300)
 
   Уничтожить object фильтра и освободить всю внутреннюю memory.
 
   **Форма вызова [`firfilt_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7300):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_destroy(input__q)
+  audio.dsp\liquid_dsp\firfilt_crcf_destroy(input__q)
   ```
 
   **Реализация C:** [firfilt.proto.c:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-311)
@@ -2515,14 +2515,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12983)
+- [`audio.dsp\firfilt_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12983)
 
   Выполнить векторное скалярное произведение внутреннего buffer и коэффициентов фильтра.
 
   **Форма вызова [`firfilt_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12983):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_execute(input__q input__y)
+  audio.dsp\liquid_dsp\firfilt_crcf_execute(input__q input__y)
   ```
 
   **Реализация C:** [firfilt.proto.c:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-415)
@@ -2535,14 +2535,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L13016)
+- [`audio.dsp\firfilt_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L13016)
 
   Выполнить фильтр на блоке входных выборок; разрешена операция на месте (_x и _y могут указывать на одно и то же место в memory)
 
   **Форма вызова [`firfilt_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L13016):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_execute_block(input__q input__x input__n input__y)
+  audio.dsp\liquid_dsp\firfilt_crcf_execute_block(input__q input__x input__n input__y)
   ```
 
   **Реализация C:** [firfilt.proto.c:449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-449)
@@ -2555,14 +2555,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_crcf_execute_one`](../../docs/core_catalog/bindings/audio.lm2#L12929)
+- [`audio.dsp\firfilt_crcf_execute_one`](../../docs/core_catalog/bindings/audio.lm2#L12929)
 
   Выполнить фильтр по одной выборке, что эквивалентно push() и Execute().
 
   **Форма вызова [`firfilt_crcf_execute_one`](../../docs/core_catalog/bindings/audio.lm2#L12929):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_execute_one(input__q input__x input__y)
+  audio.dsp\liquid_dsp\firfilt_crcf_execute_one(input__q input__x input__y)
   ```
 
   **Реализация C:** [firfilt.proto.c:435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-435)
@@ -2575,14 +2575,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_crcf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L12901)
+- [`audio.dsp\firfilt_crcf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L12901)
 
   Вычислите комплексную частотную характеристику object фильтра
 
   **Форма вызова [`firfilt_crcf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L12901):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_freqresponse(input__q input__fc input__H)
+  audio.dsp\liquid_dsp\firfilt_crcf_freqresponse(input__q input__fc input__H)
   ```
 
   **Реализация C:** [firfilt.proto.c:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-490)
@@ -2595,14 +2595,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_crcf_get_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L7289)
+- [`audio.dsp\firfilt_crcf_get_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L7289)
 
   Получить pointer на array коэффициентов
 
   **Форма вызова [`firfilt_crcf_get_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L7289):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_get_coefficients(input__q)
+  audio.dsp\liquid_dsp\firfilt_crcf_get_coefficients(input__q)
   ```
 
   **Реализация C:** [firfilt.proto.c:472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-472)
@@ -2615,14 +2615,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_crcf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L7325)
+- [`audio.dsp\firfilt_crcf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L7325)
 
   Получить длину object фильтра (количество внутренних коэффициентов)
 
   **Форма вызова [`firfilt_crcf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L7325):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_get_length(input__q)
+  audio.dsp\liquid_dsp\firfilt_crcf_get_length(input__q)
   ```
 
   **Реализация C:** [firfilt.proto.c:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-466)
@@ -2635,14 +2635,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L12954)
+- [`audio.dsp\firfilt_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L12954)
 
   Получите выходное масштабирование для фильтра
 
   **Форма вызова [`firfilt_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L12954):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_get_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\firfilt_crcf_get_scale(input__q input__scale)
   ```
 
   **Реализация C:** [firfilt.proto.c:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-357)
@@ -2655,14 +2655,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L12874)
+- [`audio.dsp\firfilt_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L12874)
 
   Вычислить и вернуть групповую задержку object фильтра
 
   **Форма вызова [`firfilt_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L12874):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_groupdelay(input__q input__fc)
+  audio.dsp\liquid_dsp\firfilt_crcf_groupdelay(input__q input__fc)
   ```
 
   **Реализация C:** [firfilt.proto.c:510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-510)
@@ -2675,14 +2675,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L7307)
+- [`audio.dsp\firfilt_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L7307)
 
   Вывести информацию об object фильтра на стандартный вывод
 
   **Форма вызова [`firfilt_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L7307):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_print(input__q)
+  audio.dsp\liquid_dsp\firfilt_crcf_print(input__q)
   ```
 
   **Реализация C:** [firfilt.proto.c:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-339)
@@ -2695,14 +2695,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_crcf_push`](../../docs/core_catalog/bindings/audio.lm2#L12914)
+- [`audio.dsp\firfilt_crcf_push`](../../docs/core_catalog/bindings/audio.lm2#L12914)
 
   Поместите образец во внутренний buffer object фильтра.
 
   **Форма вызова [`firfilt_crcf_push`](../../docs/core_catalog/bindings/audio.lm2#L12914):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_push(input__q input__x)
+  audio.dsp\liquid_dsp\firfilt_crcf_push(input__q input__x)
   ```
 
   **Реализация C:** [firfilt.proto.c:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-367)
@@ -2715,14 +2715,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_crcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L12970)
+- [`audio.dsp\firfilt_crcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L12970)
 
   Воссоздайте object фильтра потенциально другой длины с другими коэффициентами. Если длина фильтра не изменяется, перераспределение memory не выполняется.
 
   **Форма вызова [`firfilt_crcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L12970):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_recreate(input__q input__h input__n)
+  audio.dsp\liquid_dsp\firfilt_crcf_recreate(input__q input__h input__n)
   ```
 
   **Реализация C:** [firfilt.proto.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-248)
@@ -2735,14 +2735,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7314)
+- [`audio.dsp\firfilt_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7314)
 
   Сбросить внутренний buffer object фильтра
 
   **Форма вызова [`firfilt_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7314):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_reset(input__q)
+  audio.dsp\liquid_dsp\firfilt_crcf_reset(input__q)
   ```
 
   **Реализация C:** [firfilt.proto.c:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-325)
@@ -2755,14 +2755,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L12886)
+- [`audio.dsp\firfilt_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L12886)
 
   Установите выходное масштабирование для фильтра
 
   **Форма вызова [`firfilt_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L12886):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_set_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\firfilt_crcf_set_scale(input__q input__scale)
   ```
 
   **Реализация C:** [firfilt.proto.c:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-349)
@@ -2775,14 +2775,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_crcf_write`](../../docs/core_catalog/bindings/audio.lm2#L12998)
+- [`audio.dsp\firfilt_crcf_write`](../../docs/core_catalog/bindings/audio.lm2#L12998)
 
   Записать блок выборок во внутренний buffer object фильтра.
 
   **Форма вызова [`firfilt_crcf_write`](../../docs/core_catalog/bindings/audio.lm2#L12998):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_crcf_write(input__q input__x input__n)
+  audio.dsp\liquid_dsp\firfilt_crcf_write(input__q input__x input__n)
   ```
 
   **Реализация C:** [firfilt.proto.c:393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-393)
@@ -2795,14 +2795,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7337)
+- [`audio.dsp\firfilt_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7337)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`firfilt_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7337):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_copy(input__q)
+  audio.dsp\liquid_dsp\firfilt_rrrf_copy(input__q)
   ```
 
   **Реализация C:** [firfilt.proto.c:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-284)
@@ -2815,14 +2815,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_rrrf_copy_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L13096)
+- [`audio.dsp\firfilt_rrrf_copy_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L13096)
 
   Копирование внутренних коэффициентов во внешний buffer
 
   **Форма вызова [`firfilt_rrrf_copy_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L13096):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_copy_coefficients(input__q input__h)
+  audio.dsp\liquid_dsp\firfilt_rrrf_copy_coefficients(input__q input__h)
   ```
 
   **Реализация C:** [firfilt.proto.c:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-478)
@@ -2835,14 +2835,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L19323)
+- [`audio.dsp\firfilt_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L19323)
 
   Создайте object фильтра с конечной импульсной характеристикой (firfilt), напрямую задав коэффициенты фильтра в array.
 
   **Форма вызова [`firfilt_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L19323):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_create(input__h input__n)
+  audio.dsp\liquid_dsp\firfilt_rrrf_create(input__h input__n)
   ```
 
   **Реализация C:** [firfilt.proto.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-56)
@@ -2855,14 +2855,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_rrrf_create_dc_blocker`](../../docs/core_catalog/bindings/audio.lm2#L24302)
+- [`audio.dsp\firfilt_rrrf_create_dc_blocker`](../../docs/core_catalog/bindings/audio.lm2#L24302)
 
   Создайте блокирующий фильтр DC из прототипа.
 
   **Форма вызова [`firfilt_rrrf_create_dc_blocker`](../../docs/core_catalog/bindings/audio.lm2#L24302):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_create_dc_blocker(input__m input__as)
+  audio.dsp\liquid_dsp\firfilt_rrrf_create_dc_blocker(input__m input__as)
   ```
 
   **Реализация C:** [firfilt.proto.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-195)
@@ -2875,14 +2875,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_rrrf_create_firdespm`](../../docs/core_catalog/bindings/audio.lm2#L24416)
+- [`audio.dsp\firfilt_rrrf_create_firdespm`](../../docs/core_catalog/bindings/audio.lm2#L24416)
 
   Создайте object из прототипа алгоритма Паркса-Макклеллана.
 
   **Форма вызова [`firfilt_rrrf_create_firdespm`](../../docs/core_catalog/bindings/audio.lm2#L24416):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_create_firdespm(input__h_len input__fc input__as)
+  audio.dsp\liquid_dsp\firfilt_rrrf_create_firdespm(input__h_len input__fc input__as)
   ```
 
   **Реализация C:** [firfilt.proto.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-152)
@@ -2895,14 +2895,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_rrrf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L24565)
+- [`audio.dsp\firfilt_rrrf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L24565)
 
   Создайте object, используя оконный method sinc Кайзера-Бесселя.
 
   **Форма вызова [`firfilt_rrrf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L24565):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_create_kaiser(input__n input__fc input__as input__mu)
+  audio.dsp\liquid_dsp\firfilt_rrrf_create_kaiser(input__n input__fc input__as input__mu)
   ```
 
   **Реализация C:** [firfilt.proto.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-99)
@@ -2915,14 +2915,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_rrrf_create_notch`](../../docs/core_catalog/bindings/audio.lm2#L24455)
+- [`audio.dsp\firfilt_rrrf_create_notch`](../../docs/core_catalog/bindings/audio.lm2#L24455)
 
   Создать режекторный фильтр из прототипа
 
   **Форма вызова [`firfilt_rrrf_create_notch`](../../docs/core_catalog/bindings/audio.lm2#L24455):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_create_notch(input__m input__as input__f0)
+  audio.dsp\liquid_dsp\firfilt_rrrf_create_notch(input__m input__as input__f0)
   ```
 
   **Реализация C:** [firfilt.proto.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-215)
@@ -2935,14 +2935,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_rrrf_create_rect`](../../docs/core_catalog/bindings/audio.lm2#L30921)
+- [`audio.dsp\firfilt_rrrf_create_rect`](../../docs/core_catalog/bindings/audio.lm2#L30921)
 
   Создать прототип прямоугольного фильтра; то есть \( \vec{h} = \{ 1, 1, 1, \ldots 1 \} \)
 
   **Форма вызова [`firfilt_rrrf_create_rect`](../../docs/core_catalog/bindings/audio.lm2#L30921):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_create_rect(input__n)
+  audio.dsp\liquid_dsp\firfilt_rrrf_create_rect(input__n)
   ```
 
   **Реализация C:** [firfilt.proto.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-173)
@@ -2955,14 +2955,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_rrrf_create_rnyquist`](../../docs/core_catalog/bindings/audio.lm2#L15969)
+- [`audio.dsp\firfilt_rrrf_create_rnyquist`](../../docs/core_catalog/bindings/audio.lm2#L15969)
 
   Создайте object на основе прототипа Найквиста с квадратным корнем. Длина фильтра будет равна \(2 k m + 1 \) выборок с задержкой \( k m + 1 \) выборок.
 
   **Форма вызова [`firfilt_rrrf_create_rnyquist`](../../docs/core_catalog/bindings/audio.lm2#L15969):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_create_rnyquist(input__type input__k input__m input__beta input__mu)
+  audio.dsp\liquid_dsp\firfilt_rrrf_create_rnyquist(input__type input__k input__m input__beta input__mu)
   ```
 
   **Реализация C:** [firfilt.proto.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-126)
@@ -2975,14 +2975,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7359)
+- [`audio.dsp\firfilt_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7359)
 
   Уничтожить object фильтра и освободить всю внутреннюю memory.
 
   **Форма вызова [`firfilt_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7359):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_destroy(input__q)
+  audio.dsp\liquid_dsp\firfilt_rrrf_destroy(input__q)
   ```
 
   **Реализация C:** [firfilt.proto.c:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-311)
@@ -2995,14 +2995,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L13120)
+- [`audio.dsp\firfilt_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L13120)
 
   Выполнить векторное скалярное произведение внутреннего buffer и коэффициентов фильтра.
 
   **Форма вызова [`firfilt_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L13120):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_execute(input__q input__y)
+  audio.dsp\liquid_dsp\firfilt_rrrf_execute(input__q input__y)
   ```
 
   **Реализация C:** [firfilt.proto.c:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-415)
@@ -3015,14 +3015,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L13168)
+- [`audio.dsp\firfilt_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L13168)
 
   Выполнить фильтр на блоке входных выборок; разрешена операция на месте (_x и _y могут указывать на одно и то же место в memory)
 
   **Форма вызова [`firfilt_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L13168):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_execute_block(input__q input__x input__n input__y)
+  audio.dsp\liquid_dsp\firfilt_rrrf_execute_block(input__q input__x input__n input__y)
   ```
 
   **Реализация C:** [firfilt.proto.c:449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-449)
@@ -3035,14 +3035,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_rrrf_execute_one`](../../docs/core_catalog/bindings/audio.lm2#L13068)
+- [`audio.dsp\firfilt_rrrf_execute_one`](../../docs/core_catalog/bindings/audio.lm2#L13068)
 
   Выполнить фильтр по одной выборке, что эквивалентно push() и Execute().
 
   **Форма вызова [`firfilt_rrrf_execute_one`](../../docs/core_catalog/bindings/audio.lm2#L13068):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_execute_one(input__q input__x input__y)
+  audio.dsp\liquid_dsp\firfilt_rrrf_execute_one(input__q input__x input__y)
   ```
 
   **Реализация C:** [firfilt.proto.c:435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-435)
@@ -3055,14 +3055,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_rrrf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L13083)
+- [`audio.dsp\firfilt_rrrf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L13083)
 
   Вычислите комплексную частотную характеристику object фильтра
 
   **Форма вызова [`firfilt_rrrf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L13083):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_freqresponse(input__q input__fc input__H)
+  audio.dsp\liquid_dsp\firfilt_rrrf_freqresponse(input__q input__fc input__H)
   ```
 
   **Реализация C:** [firfilt.proto.c:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-490)
@@ -3075,14 +3075,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_rrrf_get_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L7348)
+- [`audio.dsp\firfilt_rrrf_get_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L7348)
 
   Получить pointer на array коэффициентов
 
   **Форма вызова [`firfilt_rrrf_get_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L7348):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_get_coefficients(input__q)
+  audio.dsp\liquid_dsp\firfilt_rrrf_get_coefficients(input__q)
   ```
 
   **Реализация C:** [firfilt.proto.c:472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-472)
@@ -3095,14 +3095,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_rrrf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L7384)
+- [`audio.dsp\firfilt_rrrf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L7384)
 
   Получить длину object фильтра (количество внутренних коэффициентов)
 
   **Форма вызова [`firfilt_rrrf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L7384):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_get_length(input__q)
+  audio.dsp\liquid_dsp\firfilt_rrrf_get_length(input__q)
   ```
 
   **Реализация C:** [firfilt.proto.c:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-466)
@@ -3115,14 +3115,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L13108)
+- [`audio.dsp\firfilt_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L13108)
 
   Получите выходное масштабирование для фильтра
 
   **Форма вызова [`firfilt_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L13108):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_get_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\firfilt_rrrf_get_scale(input__q input__scale)
   ```
 
   **Реализация C:** [firfilt.proto.c:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-357)
@@ -3135,14 +3135,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L13029)
+- [`audio.dsp\firfilt_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L13029)
 
   Вычислить и вернуть групповую задержку object фильтра
 
   **Форма вызова [`firfilt_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L13029):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_groupdelay(input__q input__fc)
+  audio.dsp\liquid_dsp\firfilt_rrrf_groupdelay(input__q input__fc)
   ```
 
   **Реализация C:** [firfilt.proto.c:510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-510)
@@ -3155,14 +3155,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L7366)
+- [`audio.dsp\firfilt_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L7366)
 
   Вывести информацию об object фильтра на стандартный вывод
 
   **Форма вызова [`firfilt_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L7366):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_print(input__q)
+  audio.dsp\liquid_dsp\firfilt_rrrf_print(input__q)
   ```
 
   **Реализация C:** [firfilt.proto.c:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-339)
@@ -3175,14 +3175,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_rrrf_push`](../../docs/core_catalog/bindings/audio.lm2#L13053)
+- [`audio.dsp\firfilt_rrrf_push`](../../docs/core_catalog/bindings/audio.lm2#L13053)
 
   Поместите образец во внутренний buffer object фильтра.
 
   **Форма вызова [`firfilt_rrrf_push`](../../docs/core_catalog/bindings/audio.lm2#L13053):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_push(input__q input__x)
+  audio.dsp\liquid_dsp\firfilt_rrrf_push(input__q input__x)
   ```
 
   **Реализация C:** [firfilt.proto.c:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-367)
@@ -3195,14 +3195,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_rrrf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L13136)
+- [`audio.dsp\firfilt_rrrf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L13136)
 
   Воссоздайте object фильтра потенциально другой длины с другими коэффициентами. Если длина фильтра не изменяется, перераспределение memory не выполняется.
 
   **Форма вызова [`firfilt_rrrf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L13136):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_recreate(input__q input__h input__n)
+  audio.dsp\liquid_dsp\firfilt_rrrf_recreate(input__q input__h input__n)
   ```
 
   **Реализация C:** [firfilt.proto.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-248)
@@ -3215,14 +3215,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7373)
+- [`audio.dsp\firfilt_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7373)
 
   Сбросить внутренний buffer object фильтра
 
   **Форма вызова [`firfilt_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7373):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_reset(input__q)
+  audio.dsp\liquid_dsp\firfilt_rrrf_reset(input__q)
   ```
 
   **Реализация C:** [firfilt.proto.c:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-325)
@@ -3235,14 +3235,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L13041)
+- [`audio.dsp\firfilt_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L13041)
 
   Установите выходное масштабирование для фильтра
 
   **Форма вызова [`firfilt_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L13041):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_set_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\firfilt_rrrf_set_scale(input__q input__scale)
   ```
 
   **Реализация C:** [firfilt.proto.c:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-349)
@@ -3255,14 +3255,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firfilt_rrrf_write`](../../docs/core_catalog/bindings/audio.lm2#L13150)
+- [`audio.dsp\firfilt_rrrf_write`](../../docs/core_catalog/bindings/audio.lm2#L13150)
 
   Записать блок выборок во внутренний buffer object фильтра.
 
   **Форма вызова [`firfilt_rrrf_write`](../../docs/core_catalog/bindings/audio.lm2#L13150):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firfilt_rrrf_write(input__q input__x input__n)
+  audio.dsp\liquid_dsp\firfilt_rrrf_write(input__q input__x input__n)
   ```
 
   **Реализация C:** [firfilt.proto.c:393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirfilt.proto.c&lang=ru#line-393)
@@ -3285,14 +3285,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 | `_y0`, `_y1` | Два вещественных выхода `c2r`: сохраняют нижнюю и верхнюю боковые полосы. |
 | `_m`, `_as` | Полудлина FIR либо тип IIR-прототипа; подавление/неравномерность задаются в dB. |
 
-- [`audio\dsp\firhilbf_c2r_execute`](../../docs/core_catalog/bindings/audio.lm2#L13214)
+- [`audio.dsp\firhilbf_c2r_execute`](../../docs/core_catalog/bindings/audio.lm2#L13214)
 
   Выполнить преобразование Гильберта (от сложного к реальному)
 
   **Форма вызова [`firhilbf_c2r_execute`](../../docs/core_catalog/bindings/audio.lm2#L13214):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firhilbf_c2r_execute(input__q input__x input__y0 input__y1)
+  audio.dsp\liquid_dsp\firhilbf_c2r_execute(input__q input__x input__y0 input__y1)
   ```
 
   **Реализация C:** [firhilb.proto.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirhilb.proto.c&lang=ru#line-229)
@@ -3305,14 +3305,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firhilbf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7395)
+- [`audio.dsp\firhilbf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7395)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`firhilbf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7395):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firhilbf_copy(input__q)
+  audio.dsp\liquid_dsp\firhilbf_copy(input__q)
   ```
 
   <a id="worked-capi_557ff2f26e303421"></a>
@@ -3322,10 +3322,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   ```lm2
   ReadFirhilbfCopy:
-      _q :audio\dsp\liquid_dsp\firhilbf
-      return: audio\dsp\liquid_dsp\firhilbf
+      _q :audio.dsp\liquid_dsp\firhilbf
+      return: audio.dsp\liquid_dsp\firhilbf
       run:
-          return: audio\dsp\liquid_dsp\firhilbf_copy(_q)
+          return: audio.dsp\liquid_dsp\firhilbf_copy(_q)
   ```
 
   При вызове `run` получим значение типа `firhilbf`. Его можно передать следующему методу с таким же типом входа.
@@ -3340,14 +3340,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firhilbf_create`](../../docs/core_catalog/bindings/audio.lm2#L24316)
+- [`audio.dsp\firhilbf_create`](../../docs/core_catalog/bindings/audio.lm2#L24316)
 
   Создайте object firhilb с определенной полудлиной фильтра и желаемым затуханием в полосе задерживания. Внутри object проектируется полуполосный фильтр, основанный на применении окна Кайзера-Бесселя к function sinc, чтобы гарантировать нули во всех смещенных от центра выборках с нечетным индексом.
 
   **Форма вызова [`firhilbf_create`](../../docs/core_catalog/bindings/audio.lm2#L24316):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firhilbf_create(input__m input__as)
+  audio.dsp\liquid_dsp\firhilbf_create(input__m input__as)
   ```
 
   **Реализация C:** [firhilb.proto.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirhilb.proto.c&lang=ru#line-60)
@@ -3360,14 +3360,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firhilbf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L13229)
+- [`audio.dsp\firhilbf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L13229)
 
   Выполнить дециматор преобразования Гильберта (от вещественного к комплексному)
 
   **Форма вызова [`firhilbf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L13229):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firhilbf_decim_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\firhilbf_decim_execute(input__q input__x input__y)
   ```
 
   **Реализация C:** [firhilb.proto.c:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirhilb.proto.c&lang=ru#line-275)
@@ -3380,14 +3380,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firhilbf_decim_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L13246)
+- [`audio.dsp\firhilbf_decim_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L13246)
 
   Выполнить дециматор преобразования Гильберта (от вещественного к комплексному) на блоке выборок
 
   **Форма вызова [`firhilbf_decim_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L13246):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firhilbf_decim_execute_block(input__q input__x input__n input__y)
+  audio.dsp\liquid_dsp\firhilbf_decim_execute_block(input__q input__x input__n input__y)
   ```
 
   **Реализация C:** [firhilb.proto.c:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirhilb.proto.c&lang=ru#line-307)
@@ -3400,14 +3400,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firhilbf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7405)
+- [`audio.dsp\firhilbf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7405)
 
   Уничтожьте преобразование Гильберта с конечной импульсной характеристикой, освободив всю внутренне выделенную memory и object.
 
   **Форма вызова [`firhilbf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7405):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firhilbf_destroy(input__q)
+  audio.dsp\liquid_dsp\firhilbf_destroy(input__q)
   ```
 
   **Реализация C:** [firhilb.proto.c:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirhilb.proto.c&lang=ru#line-136)
@@ -3420,14 +3420,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firhilbf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L13198)
+- [`audio.dsp\firhilbf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L13198)
 
   Выполнить интерполятор преобразования Гильберта (от вещественного к комплексному)
 
   **Форма вызова [`firhilbf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L13198):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firhilbf_interp_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\firhilbf_interp_execute(input__q input__x input__y)
   ```
 
   **Реализация C:** [firhilb.proto.c:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirhilb.proto.c&lang=ru#line-324)
@@ -3440,14 +3440,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firhilbf_interp_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L13263)
+- [`audio.dsp\firhilbf_interp_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L13263)
 
   Выполнить интерполятор преобразования Гильберта (от комплексного к действительному) на блоке выборок
 
   **Форма вызова [`firhilbf_interp_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L13263):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firhilbf_interp_execute_block(input__q input__x input__n input__y)
+  audio.dsp\liquid_dsp\firhilbf_interp_execute_block(input__q input__x input__n input__y)
   ```
 
   **Реализация C:** [firhilb.proto.c:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirhilb.proto.c&lang=ru#line-354)
@@ -3460,14 +3460,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firhilbf_print`](../../docs/core_catalog/bindings/audio.lm2#L7411)
+- [`audio.dsp\firhilbf_print`](../../docs/core_catalog/bindings/audio.lm2#L7411)
 
   Распечатать внутренние данные object firhilb на стандартный вывод
 
   **Форма вызова [`firhilbf_print`](../../docs/core_catalog/bindings/audio.lm2#L7411):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firhilbf_print(input__q)
+  audio.dsp\liquid_dsp\firhilbf_print(input__q)
   ```
 
   **Реализация C:** [firhilb.proto.c:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirhilb.proto.c&lang=ru#line-158)
@@ -3480,14 +3480,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firhilbf_r2c_execute`](../../docs/core_catalog/bindings/audio.lm2#L13183)
+- [`audio.dsp\firhilbf_r2c_execute`](../../docs/core_catalog/bindings/audio.lm2#L13183)
 
   Выполнить преобразование Гильберта (от вещественного к комплексному)
 
   **Форма вызова [`firhilbf_r2c_execute`](../../docs/core_catalog/bindings/audio.lm2#L13183):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firhilbf_r2c_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\firhilbf_r2c_execute(input__q input__x input__y)
   ```
 
   **Реализация C:** [firhilb.proto.c:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirhilb.proto.c&lang=ru#line-182)
@@ -3500,14 +3500,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firhilbf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7417)
+- [`audio.dsp\firhilbf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7417)
 
   Сбросить внутреннее состояние object firhilb
 
   **Форма вызова [`firhilbf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7417):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firhilbf_reset(input__q)
+  audio.dsp\liquid_dsp\firhilbf_reset(input__q)
   ```
 
   **Реализация C:** [firhilb.proto.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirhilb.proto.c&lang=ru#line-165)
@@ -3533,14 +3533,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 | `_as` | Частота/полоса нормированы к частоте дискретизации; подавление `_as`/`_As` и неравномерность `_ap` задаются в dB. |
 | `_scale` | Множитель выходных отсчётов: значение для `set_scale`, место для результата `get_scale`. |
 
-- [`audio\dsp\firinterp_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7428)
+- [`audio.dsp\firinterp_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7428)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`firinterp_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7428):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_cccf_copy(input__q)
+  audio.dsp\liquid_dsp\firinterp_cccf_copy(input__q)
   ```
 
   **Реализация C:** [firinterp.proto.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirinterp.proto.c&lang=ru#line-187)
@@ -3553,14 +3553,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firinterp_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L25455)
+- [`audio.dsp\firinterp_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L25455)
 
   Создайте интерполятор из внешних коэффициентов. Внутри интерполятор создает банк многофазных фильтров для эффективной реализации повторной выборки входного сигнала. Если длина входного фильтра не кратна коэффициенту интерполяции \(M\), object внутренне дополняет коэффициенты нулями для компенсации.
 
   **Форма вызова [`firinterp_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L25455):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_cccf_create(input__interp input__h input__h_len)
+  audio.dsp\liquid_dsp\firinterp_cccf_create(input__interp input__h input__h_len)
   ```
 
   **Реализация C:** [firinterp.proto.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirinterp.proto.c&lang=ru#line-41)
@@ -3573,14 +3573,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firinterp_cccf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L25659)
+- [`audio.dsp\firinterp_cccf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L25659)
 
   Создайте интерполятор из прототипа прототипа фильтра (оконная function Кайзера-Бесселя)
 
   **Форма вызова [`firinterp_cccf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L25659):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_cccf_create_kaiser(input__interp input__m input__as)
+  audio.dsp\liquid_dsp\firinterp_cccf_create_kaiser(input__interp input__m input__as)
   ```
 
   **Реализация C:** [firinterp.proto.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirinterp.proto.c&lang=ru#line-81)
@@ -3593,14 +3593,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firinterp_cccf_create_linear`](../../docs/core_catalog/bindings/audio.lm2#L30696)
+- [`audio.dsp\firinterp_cccf_create_linear`](../../docs/core_catalog/bindings/audio.lm2#L30696)
 
   Создайте object линейного интерполятора
 
   **Форма вызова [`firinterp_cccf_create_linear`](../../docs/core_catalog/bindings/audio.lm2#L30696):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_cccf_create_linear(input__interp)
+  audio.dsp\liquid_dsp\firinterp_cccf_create_linear(input__interp)
   ```
 
   **Реализация C:** [firinterp.proto.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirinterp.proto.c&lang=ru#line-148)
@@ -3613,14 +3613,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firinterp_cccf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L15850)
+- [`audio.dsp\firinterp_cccf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L15850)
 
   Создайте object интерполятора из прототипа фильтра
 
   **Форма вызова [`firinterp_cccf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L15850):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_cccf_create_prototype(input__type input__interp input__m input__beta input__dt)
+  audio.dsp\liquid_dsp\firinterp_cccf_create_prototype(input__type input__interp input__m input__beta input__dt)
   ```
 
   **Реализация C:** [firinterp.proto.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirinterp.proto.c&lang=ru#line-115)
@@ -3633,14 +3633,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firinterp_cccf_create_window`](../../docs/core_catalog/bindings/audio.lm2#L30664)
+- [`audio.dsp\firinterp_cccf_create_window`](../../docs/core_catalog/bindings/audio.lm2#L30664)
 
   Создайте object интерполятора окна
 
   **Форма вызова [`firinterp_cccf_create_window`](../../docs/core_catalog/bindings/audio.lm2#L30664):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_cccf_create_window(input__interp input__m)
+  audio.dsp\liquid_dsp\firinterp_cccf_create_window(input__interp input__m)
   ```
 
   **Реализация C:** [firinterp.proto.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirinterp.proto.c&lang=ru#line-167)
@@ -3653,14 +3653,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firinterp_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7438)
+- [`audio.dsp\firinterp_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7438)
 
   Уничтожить object фиринтерпа, освободив всю внутреннюю memory.
 
   **Форма вызова [`firinterp_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7438):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_cccf_destroy(input__q)
+  audio.dsp\liquid_dsp\firinterp_cccf_destroy(input__q)
   ```
 
   **Реализация C:** [firinterp.proto.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirinterp.proto.c&lang=ru#line-204)
@@ -3673,14 +3673,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firinterp_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L13291)
+- [`audio.dsp\firinterp_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L13291)
 
   Выполнить интерполяцию на одном входном отсчете и записать \(M\) выходные отсчеты (\(M\) — коэффициент интерполяции)
 
   **Форма вызова [`firinterp_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L13291):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_cccf_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\firinterp_cccf_execute(input__q input__x input__y)
   ```
 
   **Реализация C:** [firinterp.proto.c:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirinterp.proto.c&lang=ru#line-259)
@@ -3693,14 +3693,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firinterp_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L13334)
+- [`audio.dsp\firinterp_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L13334)
 
   Выполните интерполяцию на блоке входных выборок, увеличив частоту дискретизации входных данных на коэффициент интерполяции \(M\).
 
   **Форма вызова [`firinterp_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L13334):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_cccf_execute_block(input__q input__x input__n input__y)
+  audio.dsp\liquid_dsp\firinterp_cccf_execute_block(input__q input__x input__n input__y)
   ```
 
   **Реализация C:** [firinterp.proto.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirinterp.proto.c&lang=ru#line-279)
@@ -3713,14 +3713,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firinterp_cccf_flush`](../../docs/core_catalog/bindings/audio.lm2#L13316)
+- [`audio.dsp\firinterp_cccf_flush`](../../docs/core_catalog/bindings/audio.lm2#L13316)
 
   Выполнить интерполяцию с нулевым входным значением (например, очистить внутреннее состояние)
 
   **Форма вызова [`firinterp_cccf_flush`](../../docs/core_catalog/bindings/audio.lm2#L13316):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_cccf_flush(input__q input__y)
+  audio.dsp\liquid_dsp\firinterp_cccf_flush(input__q input__y)
   ```
 
   **Реализация C:** [firinterp.proto.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirinterp.proto.c&lang=ru#line-295)
@@ -3733,14 +3733,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firinterp_cccf_get_interp_rate`](../../docs/core_catalog/bindings/audio.lm2#L7460)
+- [`audio.dsp\firinterp_cccf_get_interp_rate`](../../docs/core_catalog/bindings/audio.lm2#L7460)
 
   Получить коэффициент интерполяции
 
   **Форма вызова [`firinterp_cccf_get_interp_rate`](../../docs/core_catalog/bindings/audio.lm2#L7460):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_cccf_get_interp_rate(input__q)
+  audio.dsp\liquid_dsp\firinterp_cccf_get_interp_rate(input__q)
   ```
 
   **Реализация C:** [firinterp.proto.c:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirinterp.proto.c&lang=ru#line-226)
@@ -3753,14 +3753,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firinterp_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L13304)
+- [`audio.dsp\firinterp_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L13304)
 
   Получите выходное масштабирование для интерполятора
 
   **Форма вызова [`firinterp_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L13304):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_cccf_get_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\firinterp_cccf_get_scale(input__q input__scale)
   ```
 
   **Реализация C:** [firinterp.proto.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirinterp.proto.c&lang=ru#line-249)
@@ -3773,14 +3773,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firinterp_cccf_get_sub_len`](../../docs/core_catalog/bindings/audio.lm2#L7466)
+- [`audio.dsp\firinterp_cccf_get_sub_len`](../../docs/core_catalog/bindings/audio.lm2#L7466)
 
   Получить длину подфильтра (длину каждого многофазного фильтра)
 
   **Форма вызова [`firinterp_cccf_get_sub_len`](../../docs/core_catalog/bindings/audio.lm2#L7466):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_cccf_get_sub_len(input__q)
+  audio.dsp\liquid_dsp\firinterp_cccf_get_sub_len(input__q)
   ```
 
   <a id="worked-capi_2b7657612e8cd0a9"></a>
@@ -3789,7 +3789,7 @@ FIR-фильтр хранит коэффициенты и историю вхо�
   Сравним результат `firinterp_cccf_get_sub_len` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :uint audio\dsp\liquid_dsp\firinterp_cccf_get_sub_len(_q)
+  measured :uint audio.dsp\liquid_dsp\firinterp_cccf_get_sub_len(_q)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -3805,14 +3805,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firinterp_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L7444)
+- [`audio.dsp\firinterp_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L7444)
 
   Распечатать внутренние свойства object fiinterp на стандартный вывод
 
   **Форма вызова [`firinterp_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L7444):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_cccf_print(input__q)
+  audio.dsp\liquid_dsp\firinterp_cccf_print(input__q)
   ```
 
   **Реализация C:** [firinterp.proto.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirinterp.proto.c&lang=ru#line-213)
@@ -3825,14 +3825,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firinterp_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7450)
+- [`audio.dsp\firinterp_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7450)
 
   Сбросить внутреннее состояние
 
   **Форма вызова [`firinterp_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7450):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_cccf_reset(input__q)
+  audio.dsp\liquid_dsp\firinterp_cccf_reset(input__q)
   ```
 
   **Реализация C:** [firinterp.proto.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirinterp.proto.c&lang=ru#line-220)
@@ -3845,14 +3845,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firinterp_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L13276)
+- [`audio.dsp\firinterp_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L13276)
 
   Установите выходное масштабирование для интерполятора
 
   **Форма вызова [`firinterp_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L13276):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_cccf_set_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\firinterp_cccf_set_scale(input__q input__scale)
   ```
 
   **Реализация C:** [firinterp.proto.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirinterp.proto.c&lang=ru#line-240)
@@ -3865,14 +3865,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firinterp_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7477)
+- [`audio.dsp\firinterp_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7477)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`firinterp_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7477):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_crcf_copy(input__q)
+  audio.dsp\liquid_dsp\firinterp_crcf_copy(input__q)
   ```
 
   **Реализация C:** [firinterp.proto.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirinterp.proto.c&lang=ru#line-187)
@@ -3885,14 +3885,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firinterp_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L25174)
+- [`audio.dsp\firinterp_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L25174)
 
   Создайте интерполятор из внешних коэффициентов. Внутри интерполятор создает банк многофазных фильтров для эффективной реализации повторной выборки входного сигнала. Если длина входного фильтра не кратна коэффициенту интерполяции \(M\), object внутренне дополняет коэффициенты нулями для компенсации.
 
   **Форма вызова [`firinterp_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L25174):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_crcf_create(input__interp input__h input__h_len)
+  audio.dsp\liquid_dsp\firinterp_crcf_create(input__interp input__h input__h_len)
   ```
 
   **Реализация C:** [firinterp.proto.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirinterp.proto.c&lang=ru#line-41)
@@ -3905,14 +3905,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firinterp_crcf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L25672)
+- [`audio.dsp\firinterp_crcf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L25672)
 
   Создайте интерполятор из прототипа прототипа фильтра (оконная function Кайзера-Бесселя)
 
   **Форма вызова [`firinterp_crcf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L25672):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_crcf_create_kaiser(input__interp input__m input__as)
+  audio.dsp\liquid_dsp\firinterp_crcf_create_kaiser(input__interp input__m input__as)
   ```
 
   **Реализация C:** [firinterp.proto.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirinterp.proto.c&lang=ru#line-81)
@@ -3925,14 +3925,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firinterp_crcf_create_linear`](../../docs/core_catalog/bindings/audio.lm2#L30706)
+- [`audio.dsp\firinterp_crcf_create_linear`](../../docs/core_catalog/bindings/audio.lm2#L30706)
 
   Создайте object линейного интерполятора
 
   **Форма вызова [`firinterp_crcf_create_linear`](../../docs/core_catalog/bindings/audio.lm2#L30706):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_crcf_create_linear(input__interp)
+  audio.dsp\liquid_dsp\firinterp_crcf_create_linear(input__interp)
   ```
 
   **Реализация C:** [firinterp.proto.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirinterp.proto.c&lang=ru#line-148)
@@ -3945,14 +3945,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firinterp_crcf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L15866)
+- [`audio.dsp\firinterp_crcf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L15866)
 
   Создайте object интерполятора из прототипа фильтра
 
   **Форма вызова [`firinterp_crcf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L15866):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_crcf_create_prototype(input__type input__interp input__m input__beta input__dt)
+  audio.dsp\liquid_dsp\firinterp_crcf_create_prototype(input__type input__interp input__m input__beta input__dt)
   ```
 
   **Реализация C:** [firinterp.proto.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirinterp.proto.c&lang=ru#line-115)
@@ -3965,14 +3965,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firinterp_crcf_create_window`](../../docs/core_catalog/bindings/audio.lm2#L30675)
+- [`audio.dsp\firinterp_crcf_create_window`](../../docs/core_catalog/bindings/audio.lm2#L30675)
 
   Создайте object интерполятора окна
 
   **Форма вызова [`firinterp_crcf_create_window`](../../docs/core_catalog/bindings/audio.lm2#L30675):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_crcf_create_window(input__interp input__m)
+  audio.dsp\liquid_dsp\firinterp_crcf_create_window(input__interp input__m)
   ```
 
   **Реализация C:** [firinterp.proto.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirinterp.proto.c&lang=ru#line-167)
@@ -3985,14 +3985,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firinterp_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7487)
+- [`audio.dsp\firinterp_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7487)
 
   Уничтожить object фиринтерпа, освободив всю внутреннюю memory.
 
   **Форма вызова [`firinterp_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7487):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_crcf_destroy(input__q)
+  audio.dsp\liquid_dsp\firinterp_crcf_destroy(input__q)
   ```
 
   **Реализация C:** [firinterp.proto.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirinterp.proto.c&lang=ru#line-204)
@@ -4005,14 +4005,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firinterp_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L13362)
+- [`audio.dsp\firinterp_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L13362)
 
   Выполнить интерполяцию на одном входном отсчете и записать \(M\) выходные отсчеты (\(M\) — коэффициент интерполяции)
 
   **Форма вызова [`firinterp_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L13362):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_crcf_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\firinterp_crcf_execute(input__q input__x input__y)
   ```
 
   **Реализация C:** [firinterp.proto.c:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirinterp.proto.c&lang=ru#line-259)
@@ -4025,14 +4025,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firinterp_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L13406)
+- [`audio.dsp\firinterp_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L13406)
 
   Выполните интерполяцию на блоке входных выборок, увеличив частоту дискретизации входных данных на коэффициент интерполяции \(M\).
 
   **Форма вызова [`firinterp_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L13406):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_crcf_execute_block(input__q input__x input__n input__y)
+  audio.dsp\liquid_dsp\firinterp_crcf_execute_block(input__q input__x input__n input__y)
   ```
 
   **Реализация C:** [firinterp.proto.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirinterp.proto.c&lang=ru#line-279)
@@ -4045,14 +4045,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firinterp_crcf_flush`](../../docs/core_catalog/bindings/audio.lm2#L13388)
+- [`audio.dsp\firinterp_crcf_flush`](../../docs/core_catalog/bindings/audio.lm2#L13388)
 
   Выполнить интерполяцию с нулевым входным значением (например, очистить внутреннее состояние)
 
   **Форма вызова [`firinterp_crcf_flush`](../../docs/core_catalog/bindings/audio.lm2#L13388):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_crcf_flush(input__q input__y)
+  audio.dsp\liquid_dsp\firinterp_crcf_flush(input__q input__y)
   ```
 
   **Реализация C:** [firinterp.proto.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirinterp.proto.c&lang=ru#line-295)
@@ -4065,14 +4065,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firinterp_crcf_get_interp_rate`](../../docs/core_catalog/bindings/audio.lm2#L7509)
+- [`audio.dsp\firinterp_crcf_get_interp_rate`](../../docs/core_catalog/bindings/audio.lm2#L7509)
 
   Получить коэффициент интерполяции
 
   **Форма вызова [`firinterp_crcf_get_interp_rate`](../../docs/core_catalog/bindings/audio.lm2#L7509):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_crcf_get_interp_rate(input__q)
+  audio.dsp\liquid_dsp\firinterp_crcf_get_interp_rate(input__q)
   ```
 
   **Реализация C:** [firinterp.proto.c:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirinterp.proto.c&lang=ru#line-226)
@@ -4085,14 +4085,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firinterp_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L13375)
+- [`audio.dsp\firinterp_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L13375)
 
   Получите выходное масштабирование для интерполятора
 
   **Форма вызова [`firinterp_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L13375):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_crcf_get_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\firinterp_crcf_get_scale(input__q input__scale)
   ```
 
   **Реализация C:** [firinterp.proto.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirinterp.proto.c&lang=ru#line-249)
@@ -4105,14 +4105,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firinterp_crcf_get_sub_len`](../../docs/core_catalog/bindings/audio.lm2#L7515)
+- [`audio.dsp\firinterp_crcf_get_sub_len`](../../docs/core_catalog/bindings/audio.lm2#L7515)
 
   Получить длину подфильтра (длину каждого многофазного фильтра)
 
   **Форма вызова [`firinterp_crcf_get_sub_len`](../../docs/core_catalog/bindings/audio.lm2#L7515):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_crcf_get_sub_len(input__q)
+  audio.dsp\liquid_dsp\firinterp_crcf_get_sub_len(input__q)
   ```
 
   **Реализация C:** [firinterp.proto.c:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirinterp.proto.c&lang=ru#line-232)
@@ -4125,14 +4125,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firinterp_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L7493)
+- [`audio.dsp\firinterp_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L7493)
 
   Распечатать внутренние свойства object fiinterp на стандартный вывод
 
   **Форма вызова [`firinterp_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L7493):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_crcf_print(input__q)
+  audio.dsp\liquid_dsp\firinterp_crcf_print(input__q)
   ```
 
   **Реализация C:** [firinterp.proto.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirinterp.proto.c&lang=ru#line-213)
@@ -4145,14 +4145,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firinterp_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7499)
+- [`audio.dsp\firinterp_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7499)
 
   Сбросить внутреннее состояние
 
   **Форма вызова [`firinterp_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7499):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_crcf_reset(input__q)
+  audio.dsp\liquid_dsp\firinterp_crcf_reset(input__q)
   ```
 
   **Реализация C:** [firinterp.proto.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirinterp.proto.c&lang=ru#line-220)
@@ -4165,14 +4165,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firinterp_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L13347)
+- [`audio.dsp\firinterp_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L13347)
 
   Установите выходное масштабирование для интерполятора
 
   **Форма вызова [`firinterp_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L13347):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_crcf_set_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\firinterp_crcf_set_scale(input__q input__scale)
   ```
 
   **Реализация C:** [firinterp.proto.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirinterp.proto.c&lang=ru#line-240)
@@ -4185,14 +4185,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firinterp_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7526)
+- [`audio.dsp\firinterp_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7526)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`firinterp_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7526):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_rrrf_copy(input__q)
+  audio.dsp\liquid_dsp\firinterp_rrrf_copy(input__q)
   ```
 
   **Реализация C:** [firinterp.proto.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirinterp.proto.c&lang=ru#line-187)
@@ -4205,14 +4205,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firinterp_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L25190)
+- [`audio.dsp\firinterp_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L25190)
 
   Создайте интерполятор из внешних коэффициентов. Внутри интерполятор создает банк многофазных фильтров для эффективной реализации повторной выборки входного сигнала. Если длина входного фильтра не кратна коэффициенту интерполяции \(M\), object внутренне дополняет коэффициенты нулями для компенсации.
 
   **Форма вызова [`firinterp_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L25190):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_rrrf_create(input__interp input__h input__h_len)
+  audio.dsp\liquid_dsp\firinterp_rrrf_create(input__interp input__h input__h_len)
   ```
 
   **Реализация C:** [firinterp.proto.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirinterp.proto.c&lang=ru#line-41)
@@ -4225,14 +4225,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firinterp_rrrf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L25685)
+- [`audio.dsp\firinterp_rrrf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L25685)
 
   Создайте интерполятор из прототипа прототипа фильтра (оконная function Кайзера-Бесселя)
 
   **Форма вызова [`firinterp_rrrf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L25685):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_rrrf_create_kaiser(input__interp input__m input__as)
+  audio.dsp\liquid_dsp\firinterp_rrrf_create_kaiser(input__interp input__m input__as)
   ```
 
   **Реализация C:** [firinterp.proto.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirinterp.proto.c&lang=ru#line-81)
@@ -4245,14 +4245,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firinterp_rrrf_create_linear`](../../docs/core_catalog/bindings/audio.lm2#L30716)
+- [`audio.dsp\firinterp_rrrf_create_linear`](../../docs/core_catalog/bindings/audio.lm2#L30716)
 
   Создайте object линейного интерполятора
 
   **Форма вызова [`firinterp_rrrf_create_linear`](../../docs/core_catalog/bindings/audio.lm2#L30716):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_rrrf_create_linear(input__interp)
+  audio.dsp\liquid_dsp\firinterp_rrrf_create_linear(input__interp)
   ```
 
   **Реализация C:** [firinterp.proto.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirinterp.proto.c&lang=ru#line-148)
@@ -4265,14 +4265,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firinterp_rrrf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L15882)
+- [`audio.dsp\firinterp_rrrf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L15882)
 
   Создайте object интерполятора из прототипа фильтра
 
   **Форма вызова [`firinterp_rrrf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L15882):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_rrrf_create_prototype(input__type input__interp input__m input__beta input__dt)
+  audio.dsp\liquid_dsp\firinterp_rrrf_create_prototype(input__type input__interp input__m input__beta input__dt)
   ```
 
   **Реализация C:** [firinterp.proto.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirinterp.proto.c&lang=ru#line-115)
@@ -4285,14 +4285,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firinterp_rrrf_create_window`](../../docs/core_catalog/bindings/audio.lm2#L30686)
+- [`audio.dsp\firinterp_rrrf_create_window`](../../docs/core_catalog/bindings/audio.lm2#L30686)
 
   Создайте object интерполятора окна
 
   **Форма вызова [`firinterp_rrrf_create_window`](../../docs/core_catalog/bindings/audio.lm2#L30686):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_rrrf_create_window(input__interp input__m)
+  audio.dsp\liquid_dsp\firinterp_rrrf_create_window(input__interp input__m)
   ```
 
   **Реализация C:** [firinterp.proto.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirinterp.proto.c&lang=ru#line-167)
@@ -4305,14 +4305,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firinterp_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7536)
+- [`audio.dsp\firinterp_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7536)
 
   Уничтожить object фиринтерпа, освободив всю внутреннюю memory.
 
   **Форма вызова [`firinterp_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7536):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_rrrf_destroy(input__q)
+  audio.dsp\liquid_dsp\firinterp_rrrf_destroy(input__q)
   ```
 
   **Реализация C:** [firinterp.proto.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirinterp.proto.c&lang=ru#line-204)
@@ -4325,14 +4325,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firinterp_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L13434)
+- [`audio.dsp\firinterp_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L13434)
 
   Выполнить интерполяцию на одном входном отсчете и записать \(M\) выходные отсчеты (\(M\) — коэффициент интерполяции)
 
   **Форма вызова [`firinterp_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L13434):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_rrrf_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\firinterp_rrrf_execute(input__q input__x input__y)
   ```
 
   **Реализация C:** [firinterp.proto.c:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirinterp.proto.c&lang=ru#line-259)
@@ -4345,14 +4345,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firinterp_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L13477)
+- [`audio.dsp\firinterp_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L13477)
 
   Выполните интерполяцию на блоке входных выборок, увеличив частоту дискретизации входных данных на коэффициент интерполяции \(M\).
 
   **Форма вызова [`firinterp_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L13477):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_rrrf_execute_block(input__q input__x input__n input__y)
+  audio.dsp\liquid_dsp\firinterp_rrrf_execute_block(input__q input__x input__n input__y)
   ```
 
   **Реализация C:** [firinterp.proto.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirinterp.proto.c&lang=ru#line-279)
@@ -4365,14 +4365,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firinterp_rrrf_flush`](../../docs/core_catalog/bindings/audio.lm2#L13459)
+- [`audio.dsp\firinterp_rrrf_flush`](../../docs/core_catalog/bindings/audio.lm2#L13459)
 
   Выполнить интерполяцию с нулевым входным значением (например, очистить внутреннее состояние)
 
   **Форма вызова [`firinterp_rrrf_flush`](../../docs/core_catalog/bindings/audio.lm2#L13459):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_rrrf_flush(input__q input__y)
+  audio.dsp\liquid_dsp\firinterp_rrrf_flush(input__q input__y)
   ```
 
   **Реализация C:** [firinterp.proto.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirinterp.proto.c&lang=ru#line-295)
@@ -4385,14 +4385,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firinterp_rrrf_get_interp_rate`](../../docs/core_catalog/bindings/audio.lm2#L7558)
+- [`audio.dsp\firinterp_rrrf_get_interp_rate`](../../docs/core_catalog/bindings/audio.lm2#L7558)
 
   Получить коэффициент интерполяции
 
   **Форма вызова [`firinterp_rrrf_get_interp_rate`](../../docs/core_catalog/bindings/audio.lm2#L7558):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_rrrf_get_interp_rate(input__q)
+  audio.dsp\liquid_dsp\firinterp_rrrf_get_interp_rate(input__q)
   ```
 
   **Реализация C:** [firinterp.proto.c:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirinterp.proto.c&lang=ru#line-226)
@@ -4405,14 +4405,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firinterp_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L13447)
+- [`audio.dsp\firinterp_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L13447)
 
   Получите выходное масштабирование для интерполятора
 
   **Форма вызова [`firinterp_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L13447):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_rrrf_get_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\firinterp_rrrf_get_scale(input__q input__scale)
   ```
 
   **Реализация C:** [firinterp.proto.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirinterp.proto.c&lang=ru#line-249)
@@ -4425,14 +4425,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firinterp_rrrf_get_sub_len`](../../docs/core_catalog/bindings/audio.lm2#L7564)
+- [`audio.dsp\firinterp_rrrf_get_sub_len`](../../docs/core_catalog/bindings/audio.lm2#L7564)
 
   Получить длину подфильтра (длину каждого многофазного фильтра)
 
   **Форма вызова [`firinterp_rrrf_get_sub_len`](../../docs/core_catalog/bindings/audio.lm2#L7564):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_rrrf_get_sub_len(input__q)
+  audio.dsp\liquid_dsp\firinterp_rrrf_get_sub_len(input__q)
   ```
 
   **Реализация C:** [firinterp.proto.c:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirinterp.proto.c&lang=ru#line-232)
@@ -4445,14 +4445,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firinterp_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L7542)
+- [`audio.dsp\firinterp_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L7542)
 
   Распечатать внутренние свойства object fiinterp на стандартный вывод
 
   **Форма вызова [`firinterp_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L7542):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_rrrf_print(input__q)
+  audio.dsp\liquid_dsp\firinterp_rrrf_print(input__q)
   ```
 
   **Реализация C:** [firinterp.proto.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirinterp.proto.c&lang=ru#line-213)
@@ -4465,14 +4465,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firinterp_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7548)
+- [`audio.dsp\firinterp_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7548)
 
   Сбросить внутреннее состояние
 
   **Форма вызова [`firinterp_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7548):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_rrrf_reset(input__q)
+  audio.dsp\liquid_dsp\firinterp_rrrf_reset(input__q)
   ```
 
   **Реализация C:** [firinterp.proto.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirinterp.proto.c&lang=ru#line-220)
@@ -4485,14 +4485,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firinterp_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L13419)
+- [`audio.dsp\firinterp_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L13419)
 
   Установите выходное масштабирование для интерполятора
 
   **Форма вызова [`firinterp_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L13419):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firinterp_rrrf_set_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\firinterp_rrrf_set_scale(input__q input__scale)
   ```
 
   **Реализация C:** [firinterp.proto.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirinterp.proto.c&lang=ru#line-240)
@@ -4518,14 +4518,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 | `_fc`, `_as` | Частота/полоса нормированы к частоте дискретизации; подавление `_as`/`_As` и неравномерность `_ap` задаются в dB. |
 | `_scale` | Множитель выходных отсчётов: значение для `set_scale`, место для результата `get_scale`. |
 
-- [`audio\dsp\firpfb_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7575)
+- [`audio.dsp\firpfb_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7575)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`firpfb_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7575):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_cccf_copy(input__q)
+  audio.dsp\liquid_dsp\firpfb_cccf_copy(input__q)
   ```
 
   <a id="worked-capi_374a4b65fc94500a"></a>
@@ -4535,10 +4535,10 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   ```lm2
   ReadFirpfbCccfCopy:
-      _q :audio\dsp\liquid_dsp\firpfb_cccf
-      return: audio\dsp\liquid_dsp\firpfb_cccf
+      _q :audio.dsp\liquid_dsp\firpfb_cccf
+      return: audio.dsp\liquid_dsp\firpfb_cccf
       run:
-          return: audio\dsp\liquid_dsp\firpfb_cccf_copy(_q)
+          return: audio.dsp\liquid_dsp\firpfb_cccf_copy(_q)
   ```
 
   При вызове `run` получим значение типа `firpfb_cccf`. Его можно передать следующему методу с таким же типом входа.
@@ -4553,14 +4553,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfb_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L25470)
+- [`audio.dsp\firpfb_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L25470)
 
   Создайте object firpfb с подфильтрами _num_filters, каждый из которых имеет ровно _h_len/_num_filters коэффициенты из внешнего array коэффициентов, кратных _num_filters), _h_len >= _num_filters.
 
   **Форма вызова [`firpfb_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L25470):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_cccf_create(input__num_filters input__h input__h_len)
+  audio.dsp\liquid_dsp\firpfb_cccf_create(input__num_filters input__h input__h_len)
   ```
 
   **Реализация C:** [firpfb.proto.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirpfb.proto.c&lang=ru#line-45)
@@ -4573,14 +4573,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfb_cccf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L31116)
+- [`audio.dsp\firpfb_cccf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L31116)
 
   Создайте object firpfb с помощью method проектирования оконного синхрофильтра Кайзера-Бесселя, используя значения по умолчанию для частоты среза и затухания в полосе задерживания. Это эквивалентно: FIRPFB(_create_kaiser)(_M, _m, 0.5, 60.0) , который создает фильтр Найквиста на соответствующей частоте среза.
 
   **Форма вызова [`firpfb_cccf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L31116):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_cccf_create_default(input__num_filters input__m)
+  audio.dsp\liquid_dsp\firpfb_cccf_create_default(input__num_filters input__m)
   ```
 
   **Реализация C:** [firpfb.proto.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirpfb.proto.c&lang=ru#line-95)
@@ -4593,14 +4593,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfb_cccf_create_drnyquist`](../../docs/core_catalog/bindings/audio.lm2#L16191)
+- [`audio.dsp\firpfb_cccf_create_drnyquist`](../../docs/core_catalog/bindings/audio.lm2#L16191)
 
   Создать на основе прототипа Найквиста производной с квадратным корнем
 
   **Форма вызова [`firpfb_cccf_create_drnyquist`](../../docs/core_catalog/bindings/audio.lm2#L16191):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_cccf_create_drnyquist(input__type input__num_filters input__k input__m input__beta)
+  audio.dsp\liquid_dsp\firpfb_cccf_create_drnyquist(input__type input__num_filters input__k input__m input__beta)
   ```
 
   **Реализация C:** [firpfb.proto.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirpfb.proto.c&lang=ru#line-179)
@@ -4613,14 +4613,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfb_cccf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L25834)
+- [`audio.dsp\firpfb_cccf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L25834)
 
   Создайте object firpfb, используя method проектирования оконного фильтра Sinc Кайзера-Бесселя.
 
   **Форма вызова [`firpfb_cccf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L25834):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_cccf_create_kaiser(input__num_filters input__m input__fc input__as)
+  audio.dsp\liquid_dsp\firpfb_cccf_create_kaiser(input__num_filters input__m input__fc input__as)
   ```
 
   **Реализация C:** [firpfb.proto.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirpfb.proto.c&lang=ru#line-106)
@@ -4633,14 +4633,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfb_cccf_create_rnyquist`](../../docs/core_catalog/bindings/audio.lm2#L16201)
+- [`audio.dsp\firpfb_cccf_create_rnyquist`](../../docs/core_catalog/bindings/audio.lm2#L16201)
 
   Создайте firpfb из прототипа Найквиста с квадратным корнем
 
   **Форма вызова [`firpfb_cccf_create_rnyquist`](../../docs/core_catalog/bindings/audio.lm2#L16201):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_cccf_create_rnyquist(input__type input__num_filters input__k input__m input__beta)
+  audio.dsp\liquid_dsp\firpfb_cccf_create_rnyquist(input__type input__num_filters input__k input__m input__beta)
   ```
 
   **Реализация C:** [firpfb.proto.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirpfb.proto.c&lang=ru#line-142)
@@ -4653,14 +4653,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfb_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7585)
+- [`audio.dsp\firpfb_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7585)
 
   Уничтожить object firpfb, освободив всю внутреннюю memory и уничтожив все внутренние object.
 
   **Форма вызова [`firpfb_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7585):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_cccf_destroy(input__q)
+  audio.dsp\liquid_dsp\firpfb_cccf_destroy(input__q)
   ```
 
   **Реализация C:** [firpfb.proto.c:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirpfb.proto.c&lang=ru#line-286)
@@ -4673,14 +4673,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfb_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L13546)
+- [`audio.dsp\firpfb_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L13546)
 
   Выполнить векторное скалярное произведение внутреннего buffer фильтра и коэффициентов, используя коэффициенты из подфильтра с index _i.
 
   **Форма вызова [`firpfb_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L13546):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_cccf_execute(input__q input__i input__y)
+  audio.dsp\liquid_dsp\firpfb_cccf_execute(input__q input__i input__y)
   ```
 
   **Реализация C:** [firpfb.proto.c:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirpfb.proto.c&lang=ru#line-349)
@@ -4693,14 +4693,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfb_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L13584)
+- [`audio.dsp\firpfb_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L13584)
 
   Выполните фильтр на блоке входных выборок, используя index _i. Разрешена операция на месте (_x и _y могут указывать на одно и то же место в memory)
 
   **Форма вызова [`firpfb_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L13584):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_cccf_execute_block(input__q input__i input__x input__n input__y)
+  audio.dsp\liquid_dsp\firpfb_cccf_execute_block(input__q input__i input__x input__n input__y)
   ```
 
   **Реализация C:** [firpfb.proto.c:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirpfb.proto.c&lang=ru#line-377)
@@ -4713,14 +4713,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfb_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L13515)
+- [`audio.dsp\firpfb_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L13515)
 
   Получите выходное масштабирование для фильтра
 
   **Форма вызова [`firpfb_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L13515):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_cccf_get_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\firpfb_cccf_get_scale(input__q input__scale)
   ```
 
   **Реализация C:** [firpfb.proto.c:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirpfb.proto.c&lang=ru#line-323)
@@ -4733,14 +4733,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfb_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L7591)
+- [`audio.dsp\firpfb_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L7591)
 
   Распечатать parameter object firpfb на стандартный вывод
 
   **Форма вызова [`firpfb_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L7591):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_cccf_print(input__q)
+  audio.dsp\liquid_dsp\firpfb_cccf_print(input__q)
   ```
 
   **Реализация C:** [firpfb.proto.c:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirpfb.proto.c&lang=ru#line-298)
@@ -4753,14 +4753,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfb_cccf_push`](../../docs/core_catalog/bindings/audio.lm2#L13502)
+- [`audio.dsp\firpfb_cccf_push`](../../docs/core_catalog/bindings/audio.lm2#L13502)
 
   Поместите образец во внутренний buffer object фильтра.
 
   **Форма вызова [`firpfb_cccf_push`](../../docs/core_catalog/bindings/audio.lm2#L13502):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_cccf_push(input__q input__x)
+  audio.dsp\liquid_dsp\firpfb_cccf_push(input__q input__x)
   ```
 
   **Реализация C:** [firpfb.proto.c:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirpfb.proto.c&lang=ru#line-331)
@@ -4773,14 +4773,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfb_cccf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L13564)
+- [`audio.dsp\firpfb_cccf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L13564)
 
   Воссоздайте object firpfb потенциально другой длины с другими коэффициентами. Если длина фильтра не изменяется, перераспределение memory не выполняется. кратное _num_filters), _h_len >= _num_filters
 
   **Форма вызова [`firpfb_cccf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L13564):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_cccf_recreate(input__q input__num_filters input__h input__h_len)
+  audio.dsp\liquid_dsp\firpfb_cccf_recreate(input__q input__num_filters input__h input__h_len)
   ```
 
   **Реализация C:** [firpfb.proto.c:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirpfb.proto.c&lang=ru#line-234)
@@ -4793,14 +4793,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfb_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7597)
+- [`audio.dsp\firpfb_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7597)
 
   Сбросить внутренний buffer object firpfb
 
   **Форма вызова [`firpfb_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7597):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_cccf_reset(input__q)
+  audio.dsp\liquid_dsp\firpfb_cccf_reset(input__q)
   ```
 
   **Реализация C:** [firpfb.proto.c:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirpfb.proto.c&lang=ru#line-309)
@@ -4813,14 +4813,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfb_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L13490)
+- [`audio.dsp\firpfb_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L13490)
 
   Установите выходное масштабирование для фильтра
 
   **Форма вызова [`firpfb_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L13490):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_cccf_set_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\firpfb_cccf_set_scale(input__q input__scale)
   ```
 
   **Реализация C:** [firpfb.proto.c:315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirpfb.proto.c&lang=ru#line-315)
@@ -4833,14 +4833,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfb_cccf_write`](../../docs/core_catalog/bindings/audio.lm2#L13530)
+- [`audio.dsp\firpfb_cccf_write`](../../docs/core_catalog/bindings/audio.lm2#L13530)
 
   Записать блок сэмплов во внутренний buffer object.
 
   **Форма вызова [`firpfb_cccf_write`](../../docs/core_catalog/bindings/audio.lm2#L13530):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_cccf_write(input__q input__x input__n)
+  audio.dsp\liquid_dsp\firpfb_cccf_write(input__q input__x input__n)
   ```
 
   **Реализация C:** [firpfb.proto.c:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirpfb.proto.c&lang=ru#line-338)
@@ -4853,14 +4853,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfb_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7608)
+- [`audio.dsp\firpfb_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7608)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`firpfb_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7608):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_crcf_copy(input__q)
+  audio.dsp\liquid_dsp\firpfb_crcf_copy(input__q)
   ```
 
   **Реализация C:** [firpfb.proto.c:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirpfb.proto.c&lang=ru#line-262)
@@ -4873,14 +4873,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfb_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L25205)
+- [`audio.dsp\firpfb_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L25205)
 
   Создайте object firpfb с подфильтрами _num_filters, каждый из которых имеет ровно _h_len/_num_filters коэффициенты из внешнего array коэффициентов, кратных _num_filters), _h_len >= _num_filters.
 
   **Форма вызова [`firpfb_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L25205):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_crcf_create(input__num_filters input__h input__h_len)
+  audio.dsp\liquid_dsp\firpfb_crcf_create(input__num_filters input__h input__h_len)
   ```
 
   **Реализация C:** [firpfb.proto.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirpfb.proto.c&lang=ru#line-45)
@@ -4893,14 +4893,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfb_crcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L31129)
+- [`audio.dsp\firpfb_crcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L31129)
 
   Создайте object firpfb с помощью method проектирования оконного синхрофильтра Кайзера-Бесселя, используя значения по умолчанию для частоты среза и затухания в полосе задерживания. Это эквивалентно: FIRPFB(_create_kaiser)(_M, _m, 0.5, 60.0) , который создает фильтр Найквиста на соответствующей частоте среза.
 
   **Форма вызова [`firpfb_crcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L31129):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_crcf_create_default(input__num_filters input__m)
+  audio.dsp\liquid_dsp\firpfb_crcf_create_default(input__num_filters input__m)
   ```
 
   **Реализация C:** [firpfb.proto.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirpfb.proto.c&lang=ru#line-95)
@@ -4913,14 +4913,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfb_crcf_create_drnyquist`](../../docs/core_catalog/bindings/audio.lm2#L16217)
+- [`audio.dsp\firpfb_crcf_create_drnyquist`](../../docs/core_catalog/bindings/audio.lm2#L16217)
 
   Создать на основе прототипа Найквиста производной с квадратным корнем
 
   **Форма вызова [`firpfb_crcf_create_drnyquist`](../../docs/core_catalog/bindings/audio.lm2#L16217):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_crcf_create_drnyquist(input__type input__num_filters input__k input__m input__beta)
+  audio.dsp\liquid_dsp\firpfb_crcf_create_drnyquist(input__type input__num_filters input__k input__m input__beta)
   ```
 
   **Реализация C:** [firpfb.proto.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirpfb.proto.c&lang=ru#line-179)
@@ -4933,14 +4933,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfb_crcf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L25848)
+- [`audio.dsp\firpfb_crcf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L25848)
 
   Создайте object firpfb, используя method проектирования оконного фильтра Sinc Кайзера-Бесселя.
 
   **Форма вызова [`firpfb_crcf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L25848):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_crcf_create_kaiser(input__num_filters input__m input__fc input__as)
+  audio.dsp\liquid_dsp\firpfb_crcf_create_kaiser(input__num_filters input__m input__fc input__as)
   ```
 
   **Реализация C:** [firpfb.proto.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirpfb.proto.c&lang=ru#line-106)
@@ -4953,14 +4953,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfb_crcf_create_rnyquist`](../../docs/core_catalog/bindings/audio.lm2#L16227)
+- [`audio.dsp\firpfb_crcf_create_rnyquist`](../../docs/core_catalog/bindings/audio.lm2#L16227)
 
   Создайте firpfb из прототипа Найквиста с квадратным корнем
 
   **Форма вызова [`firpfb_crcf_create_rnyquist`](../../docs/core_catalog/bindings/audio.lm2#L16227):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_crcf_create_rnyquist(input__type input__num_filters input__k input__m input__beta)
+  audio.dsp\liquid_dsp\firpfb_crcf_create_rnyquist(input__type input__num_filters input__k input__m input__beta)
   ```
 
   **Реализация C:** [firpfb.proto.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirpfb.proto.c&lang=ru#line-142)
@@ -4973,14 +4973,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfb_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7618)
+- [`audio.dsp\firpfb_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7618)
 
   Уничтожить object firpfb, освободив всю внутреннюю memory и уничтожив все внутренние object.
 
   **Форма вызова [`firpfb_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7618):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_crcf_destroy(input__q)
+  audio.dsp\liquid_dsp\firpfb_crcf_destroy(input__q)
   ```
 
   **Реализация C:** [firpfb.proto.c:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirpfb.proto.c&lang=ru#line-286)
@@ -4993,14 +4993,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfb_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L13672)
+- [`audio.dsp\firpfb_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L13672)
 
   Выполнить векторное скалярное произведение внутреннего buffer фильтра и коэффициентов, используя коэффициенты из подфильтра с index _i.
 
   **Форма вызова [`firpfb_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L13672):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_crcf_execute(input__q input__i input__y)
+  audio.dsp\liquid_dsp\firpfb_crcf_execute(input__q input__i input__y)
   ```
 
   **Реализация C:** [firpfb.proto.c:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirpfb.proto.c&lang=ru#line-349)
@@ -5013,14 +5013,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfb_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L13692)
+- [`audio.dsp\firpfb_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L13692)
 
   Выполните фильтр на блоке входных выборок, используя index _i. Разрешена операция на месте (_x и _y могут указывать на одно и то же место в memory)
 
   **Форма вызова [`firpfb_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L13692):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_crcf_execute_block(input__q input__i input__x input__n input__y)
+  audio.dsp\liquid_dsp\firpfb_crcf_execute_block(input__q input__i input__x input__n input__y)
   ```
 
   **Реализация C:** [firpfb.proto.c:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirpfb.proto.c&lang=ru#line-377)
@@ -5033,14 +5033,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfb_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L13623)
+- [`audio.dsp\firpfb_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L13623)
 
   Получите выходное масштабирование для фильтра
 
   **Форма вызова [`firpfb_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L13623):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_crcf_get_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\firpfb_crcf_get_scale(input__q input__scale)
   ```
 
   **Реализация C:** [firpfb.proto.c:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirpfb.proto.c&lang=ru#line-323)
@@ -5053,14 +5053,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfb_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L7624)
+- [`audio.dsp\firpfb_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L7624)
 
   Распечатать parameter object firpfb на стандартный вывод
 
   **Форма вызова [`firpfb_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L7624):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_crcf_print(input__q)
+  audio.dsp\liquid_dsp\firpfb_crcf_print(input__q)
   ```
 
   **Реализация C:** [firpfb.proto.c:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirpfb.proto.c&lang=ru#line-298)
@@ -5073,14 +5073,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfb_crcf_push`](../../docs/core_catalog/bindings/audio.lm2#L13610)
+- [`audio.dsp\firpfb_crcf_push`](../../docs/core_catalog/bindings/audio.lm2#L13610)
 
   Поместите образец во внутренний buffer object фильтра.
 
   **Форма вызова [`firpfb_crcf_push`](../../docs/core_catalog/bindings/audio.lm2#L13610):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_crcf_push(input__q input__x)
+  audio.dsp\liquid_dsp\firpfb_crcf_push(input__q input__x)
   ```
 
   **Реализация C:** [firpfb.proto.c:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirpfb.proto.c&lang=ru#line-331)
@@ -5093,14 +5093,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfb_crcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L13656)
+- [`audio.dsp\firpfb_crcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L13656)
 
   Воссоздайте object firpfb потенциально другой длины с другими коэффициентами. Если длина фильтра не изменяется, перераспределение memory не выполняется. кратное _num_filters), _h_len >= _num_filters
 
   **Форма вызова [`firpfb_crcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L13656):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_crcf_recreate(input__q input__num_filters input__h input__h_len)
+  audio.dsp\liquid_dsp\firpfb_crcf_recreate(input__q input__num_filters input__h input__h_len)
   ```
 
   **Реализация C:** [firpfb.proto.c:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirpfb.proto.c&lang=ru#line-234)
@@ -5113,14 +5113,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfb_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7630)
+- [`audio.dsp\firpfb_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7630)
 
   Сбросить внутренний buffer object firpfb
 
   **Форма вызова [`firpfb_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7630):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_crcf_reset(input__q)
+  audio.dsp\liquid_dsp\firpfb_crcf_reset(input__q)
   ```
 
   **Реализация C:** [firpfb.proto.c:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirpfb.proto.c&lang=ru#line-309)
@@ -5133,14 +5133,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfb_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L13597)
+- [`audio.dsp\firpfb_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L13597)
 
   Установите выходное масштабирование для фильтра
 
   **Форма вызова [`firpfb_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L13597):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_crcf_set_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\firpfb_crcf_set_scale(input__q input__scale)
   ```
 
   **Реализация C:** [firpfb.proto.c:315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirpfb.proto.c&lang=ru#line-315)
@@ -5153,14 +5153,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfb_crcf_write`](../../docs/core_catalog/bindings/audio.lm2#L13638)
+- [`audio.dsp\firpfb_crcf_write`](../../docs/core_catalog/bindings/audio.lm2#L13638)
 
   Записать блок сэмплов во внутренний buffer object.
 
   **Форма вызова [`firpfb_crcf_write`](../../docs/core_catalog/bindings/audio.lm2#L13638):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_crcf_write(input__q input__x input__n)
+  audio.dsp\liquid_dsp\firpfb_crcf_write(input__q input__x input__n)
   ```
 
   **Реализация C:** [firpfb.proto.c:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirpfb.proto.c&lang=ru#line-338)
@@ -5173,14 +5173,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfb_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7641)
+- [`audio.dsp\firpfb_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7641)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`firpfb_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7641):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_rrrf_copy(input__q)
+  audio.dsp\liquid_dsp\firpfb_rrrf_copy(input__q)
   ```
 
   **Реализация C:** [firpfb.proto.c:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirpfb.proto.c&lang=ru#line-262)
@@ -5193,14 +5193,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfb_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L25220)
+- [`audio.dsp\firpfb_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L25220)
 
   Создайте object firpfb с подфильтрами _num_filters, каждый из которых имеет ровно _h_len/_num_filters коэффициенты из внешнего array коэффициентов, кратных _num_filters), _h_len >= _num_filters.
 
   **Форма вызова [`firpfb_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L25220):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_rrrf_create(input__num_filters input__h input__h_len)
+  audio.dsp\liquid_dsp\firpfb_rrrf_create(input__num_filters input__h input__h_len)
   ```
 
   **Реализация C:** [firpfb.proto.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirpfb.proto.c&lang=ru#line-45)
@@ -5213,14 +5213,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfb_rrrf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L31142)
+- [`audio.dsp\firpfb_rrrf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L31142)
 
   Создайте object firpfb с помощью method проектирования оконного синхрофильтра Кайзера-Бесселя, используя значения по умолчанию для частоты среза и затухания в полосе задерживания. Это эквивалентно: FIRPFB(_create_kaiser)(_M, _m, 0.5, 60.0) , который создает фильтр Найквиста на соответствующей частоте среза.
 
   **Форма вызова [`firpfb_rrrf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L31142):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_rrrf_create_default(input__num_filters input__m)
+  audio.dsp\liquid_dsp\firpfb_rrrf_create_default(input__num_filters input__m)
   ```
 
   **Реализация C:** [firpfb.proto.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirpfb.proto.c&lang=ru#line-95)
@@ -5233,14 +5233,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfb_rrrf_create_drnyquist`](../../docs/core_catalog/bindings/audio.lm2#L16243)
+- [`audio.dsp\firpfb_rrrf_create_drnyquist`](../../docs/core_catalog/bindings/audio.lm2#L16243)
 
   Создать на основе прототипа Найквиста производной с квадратным корнем
 
   **Форма вызова [`firpfb_rrrf_create_drnyquist`](../../docs/core_catalog/bindings/audio.lm2#L16243):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_rrrf_create_drnyquist(input__type input__num_filters input__k input__m input__beta)
+  audio.dsp\liquid_dsp\firpfb_rrrf_create_drnyquist(input__type input__num_filters input__k input__m input__beta)
   ```
 
   **Реализация C:** [firpfb.proto.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirpfb.proto.c&lang=ru#line-179)
@@ -5253,14 +5253,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfb_rrrf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L25862)
+- [`audio.dsp\firpfb_rrrf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L25862)
 
   Создайте object firpfb, используя method проектирования оконного фильтра Sinc Кайзера-Бесселя.
 
   **Форма вызова [`firpfb_rrrf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L25862):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_rrrf_create_kaiser(input__num_filters input__m input__fc input__as)
+  audio.dsp\liquid_dsp\firpfb_rrrf_create_kaiser(input__num_filters input__m input__fc input__as)
   ```
 
   **Реализация C:** [firpfb.proto.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirpfb.proto.c&lang=ru#line-106)
@@ -5273,14 +5273,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfb_rrrf_create_rnyquist`](../../docs/core_catalog/bindings/audio.lm2#L16253)
+- [`audio.dsp\firpfb_rrrf_create_rnyquist`](../../docs/core_catalog/bindings/audio.lm2#L16253)
 
   Создайте firpfb из прототипа Найквиста с квадратным корнем
 
   **Форма вызова [`firpfb_rrrf_create_rnyquist`](../../docs/core_catalog/bindings/audio.lm2#L16253):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_rrrf_create_rnyquist(input__type input__num_filters input__k input__m input__beta)
+  audio.dsp\liquid_dsp\firpfb_rrrf_create_rnyquist(input__type input__num_filters input__k input__m input__beta)
   ```
 
   **Реализация C:** [firpfb.proto.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirpfb.proto.c&lang=ru#line-142)
@@ -5293,14 +5293,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfb_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7651)
+- [`audio.dsp\firpfb_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7651)
 
   Уничтожить object firpfb, освободив всю внутреннюю memory и уничтожив все внутренние object.
 
   **Форма вызова [`firpfb_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7651):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_rrrf_destroy(input__q)
+  audio.dsp\liquid_dsp\firpfb_rrrf_destroy(input__q)
   ```
 
   **Реализация C:** [firpfb.proto.c:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirpfb.proto.c&lang=ru#line-286)
@@ -5313,14 +5313,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfb_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L13761)
+- [`audio.dsp\firpfb_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L13761)
 
   Выполнить векторное скалярное произведение внутреннего buffer фильтра и коэффициентов, используя коэффициенты из подфильтра с index _i.
 
   **Форма вызова [`firpfb_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L13761):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_rrrf_execute(input__q input__i input__y)
+  audio.dsp\liquid_dsp\firpfb_rrrf_execute(input__q input__i input__y)
   ```
 
   **Реализация C:** [firpfb.proto.c:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirpfb.proto.c&lang=ru#line-349)
@@ -5333,14 +5333,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfb_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L13799)
+- [`audio.dsp\firpfb_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L13799)
 
   Выполните фильтр на блоке входных выборок, используя index _i. Разрешена операция на месте (_x и _y могут указывать на одно и то же место в memory)
 
   **Форма вызова [`firpfb_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L13799):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_rrrf_execute_block(input__q input__i input__x input__n input__y)
+  audio.dsp\liquid_dsp\firpfb_rrrf_execute_block(input__q input__i input__x input__n input__y)
   ```
 
   **Реализация C:** [firpfb.proto.c:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirpfb.proto.c&lang=ru#line-377)
@@ -5353,14 +5353,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfb_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L13730)
+- [`audio.dsp\firpfb_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L13730)
 
   Получите выходное масштабирование для фильтра
 
   **Форма вызова [`firpfb_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L13730):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_rrrf_get_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\firpfb_rrrf_get_scale(input__q input__scale)
   ```
 
   **Реализация C:** [firpfb.proto.c:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirpfb.proto.c&lang=ru#line-323)
@@ -5373,14 +5373,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfb_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L7657)
+- [`audio.dsp\firpfb_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L7657)
 
   Распечатать parameter object firpfb на стандартный вывод
 
   **Форма вызова [`firpfb_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L7657):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_rrrf_print(input__q)
+  audio.dsp\liquid_dsp\firpfb_rrrf_print(input__q)
   ```
 
   **Реализация C:** [firpfb.proto.c:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirpfb.proto.c&lang=ru#line-298)
@@ -5393,14 +5393,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfb_rrrf_push`](../../docs/core_catalog/bindings/audio.lm2#L13717)
+- [`audio.dsp\firpfb_rrrf_push`](../../docs/core_catalog/bindings/audio.lm2#L13717)
 
   Поместите образец во внутренний buffer object фильтра.
 
   **Форма вызова [`firpfb_rrrf_push`](../../docs/core_catalog/bindings/audio.lm2#L13717):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_rrrf_push(input__q input__x)
+  audio.dsp\liquid_dsp\firpfb_rrrf_push(input__q input__x)
   ```
 
   **Реализация C:** [firpfb.proto.c:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirpfb.proto.c&lang=ru#line-331)
@@ -5413,14 +5413,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfb_rrrf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L13779)
+- [`audio.dsp\firpfb_rrrf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L13779)
 
   Воссоздайте object firpfb потенциально другой длины с другими коэффициентами. Если длина фильтра не изменяется, перераспределение memory не выполняется. кратное _num_filters), _h_len >= _num_filters
 
   **Форма вызова [`firpfb_rrrf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L13779):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_rrrf_recreate(input__q input__num_filters input__h input__h_len)
+  audio.dsp\liquid_dsp\firpfb_rrrf_recreate(input__q input__num_filters input__h input__h_len)
   ```
 
   **Реализация C:** [firpfb.proto.c:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirpfb.proto.c&lang=ru#line-234)
@@ -5433,14 +5433,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfb_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7663)
+- [`audio.dsp\firpfb_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7663)
 
   Сбросить внутренний buffer object firpfb
 
   **Форма вызова [`firpfb_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7663):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_rrrf_reset(input__q)
+  audio.dsp\liquid_dsp\firpfb_rrrf_reset(input__q)
   ```
 
   **Реализация C:** [firpfb.proto.c:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirpfb.proto.c&lang=ru#line-309)
@@ -5453,14 +5453,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfb_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L13705)
+- [`audio.dsp\firpfb_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L13705)
 
   Установите выходное масштабирование для фильтра
 
   **Форма вызова [`firpfb_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L13705):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_rrrf_set_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\firpfb_rrrf_set_scale(input__q input__scale)
   ```
 
   **Реализация C:** [firpfb.proto.c:315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirpfb.proto.c&lang=ru#line-315)
@@ -5473,14 +5473,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfb_rrrf_write`](../../docs/core_catalog/bindings/audio.lm2#L13745)
+- [`audio.dsp\firpfb_rrrf_write`](../../docs/core_catalog/bindings/audio.lm2#L13745)
 
   Записать блок сэмплов во внутренний buffer object.
 
   **Форма вызова [`firpfb_rrrf_write`](../../docs/core_catalog/bindings/audio.lm2#L13745):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfb_rrrf_write(input__q input__x input__n)
+  audio.dsp\liquid_dsp\firpfb_rrrf_write(input__q input__x input__n)
   ```
 
   **Реализация C:** [firpfb.proto.c:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirpfb.proto.c&lang=ru#line-338)
@@ -5504,14 +5504,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 | `_h`, `_p` | `_p` — число коэффициентов на канал; `_h` содержит `_M × _p` коэффициентов прототипа. |
 | `_type`, `_ftype`, `_beta`, `_As` | Режим анализа/синтеза, тип прототипа, roll-off и подавление в dB. |
 
-- [`audio\dsp\firpfbch2_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7674)
+- [`audio.dsp\firpfbch2_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7674)
 
   Копировать object рекурсивно, включая все внутренние object и состояние
 
   **Форма вызова [`firpfbch2_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7674):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch2_crcf_copy(input__q)
+  audio.dsp\liquid_dsp\firpfbch2_crcf_copy(input__q)
   ```
 
   **Реализация C:** [firpfbch2.proto.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Ffirpfbch2.proto.c&lang=ru#line-179)
@@ -5524,14 +5524,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfbch2_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L16089)
+- [`audio.dsp\firpfbch2_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L16089)
 
   Создайте object firpfbch2 с фильтром-прототипом из внешних коэффициентов.
 
   **Форма вызова [`firpfbch2_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L16089):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch2_crcf_create(input__type input__M input__m input__h)
+  audio.dsp\liquid_dsp\firpfbch2_crcf_create(input__type input__M input__m input__h)
   ```
 
   **Реализация C:** [firpfbch2.proto.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Ffirpfbch2.proto.c&lang=ru#line-68)
@@ -5544,14 +5544,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfbch2_crcf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L15755)
+- [`audio.dsp\firpfbch2_crcf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L15755)
 
   Создайте object firpfbch2, используя прототип окна Kaiser.
 
   **Форма вызова [`firpfbch2_crcf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L15755):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch2_crcf_create_kaiser(input__type input__M input__m input__As)
+  audio.dsp\liquid_dsp\firpfbch2_crcf_create_kaiser(input__type input__M input__m input__As)
   ```
 
   **Реализация C:** [firpfbch2.proto.c:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Ffirpfbch2.proto.c&lang=ru#line-132)
@@ -5564,14 +5564,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfbch2_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7684)
+- [`audio.dsp\firpfbch2_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7684)
 
   Уничтожить object firpfbch2, освободив внутреннюю memory.
 
   **Форма вызова [`firpfbch2_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7684):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch2_crcf_destroy(input__q)
+  audio.dsp\liquid_dsp\firpfbch2_crcf_destroy(input__q)
   ```
 
   **Реализация C:** [firpfbch2.proto.c:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Ffirpfbch2.proto.c&lang=ru#line-212)
@@ -5584,14 +5584,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfbch2_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L13813)
+- [`audio.dsp\firpfbch2_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L13813)
 
   Выполнить канализатор банка фильтров LIQUID_ANALYZER: вход: M/2, выход: M LIQUID_SYNTHESIZER: вход: M, выход: M/2
 
   **Форма вызова [`firpfbch2_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L13813):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch2_crcf_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\firpfbch2_crcf_execute(input__q input__x input__y)
   ```
 
   **Реализация C:** [firpfbch2.proto.c:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Ffirpfbch2.proto.c&lang=ru#line-382)
@@ -5604,14 +5604,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfbch2_crcf_get_M`](../../docs/core_catalog/bindings/audio.lm2#L7712)
+- [`audio.dsp\firpfbch2_crcf_get_M`](../../docs/core_catalog/bindings/audio.lm2#L7712)
 
   Получить количество каналов, М
 
   **Форма вызова [`firpfbch2_crcf_get_M`](../../docs/core_catalog/bindings/audio.lm2#L7712):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch2_crcf_get_M(input__q)
+  audio.dsp\liquid_dsp\firpfbch2_crcf_get_M(input__q)
   ```
 
   **Реализация C:** [firpfbch2.proto.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Ffirpfbch2.proto.c&lang=ru#line-271)
@@ -5624,14 +5624,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfbch2_crcf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L7718)
+- [`audio.dsp\firpfbch2_crcf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L7718)
 
   Получить полудлину фильтра-прототипа, м
 
   **Форма вызова [`firpfbch2_crcf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L7718):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch2_crcf_get_m(input__q)
+  audio.dsp\liquid_dsp\firpfbch2_crcf_get_m(input__q)
   ```
 
   **Реализация C:** [firpfbch2.proto.c:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Ffirpfbch2.proto.c&lang=ru#line-277)
@@ -5644,14 +5644,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfbch2_crcf_get_type`](../../docs/core_catalog/bindings/audio.lm2#L7690)
+- [`audio.dsp\firpfbch2_crcf_get_type`](../../docs/core_catalog/bindings/audio.lm2#L7690)
 
   Получите type: LIQUID_ANALYZER или LIQUID_SYNTHESIZER.
 
   **Форма вызова [`firpfbch2_crcf_get_type`](../../docs/core_catalog/bindings/audio.lm2#L7690):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch2_crcf_get_type(input__q)
+  audio.dsp\liquid_dsp\firpfbch2_crcf_get_type(input__q)
   ```
 
   **Реализация C:** [firpfbch2.proto.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Ffirpfbch2.proto.c&lang=ru#line-265)
@@ -5664,14 +5664,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfbch2_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L7696)
+- [`audio.dsp\firpfbch2_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L7696)
 
   Распечатать внутренние данные object firpfbch2
 
   **Форма вызова [`firpfbch2_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L7696):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch2_crcf_print(input__q)
+  audio.dsp\liquid_dsp\firpfbch2_crcf_print(input__q)
   ```
 
   **Реализация C:** [firpfbch2.proto.c:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Ffirpfbch2.proto.c&lang=ru#line-256)
@@ -5684,14 +5684,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfbch2_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7702)
+- [`audio.dsp\firpfbch2_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7702)
 
   Сброс внутренних компонентов object firpfbch2
 
   **Форма вызова [`firpfbch2_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7702):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch2_crcf_reset(input__q)
+  audio.dsp\liquid_dsp\firpfbch2_crcf_reset(input__q)
   ```
 
   **Реализация C:** [firpfbch2.proto.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Ffirpfbch2.proto.c&lang=ru#line-240)
@@ -5704,14 +5704,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfbch_cccf_analyzer_execute`](../../docs/core_catalog/bindings/audio.lm2#L13827)
+- [`audio.dsp\firpfbch_cccf_analyzer_execute`](../../docs/core_catalog/bindings/audio.lm2#L13827)
 
   Выполнить банк фильтров в качестве анализатора блока образцов.
 
   **Форма вызова [`firpfbch_cccf_analyzer_execute`](../../docs/core_catalog/bindings/audio.lm2#L13827):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch_cccf_analyzer_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\firpfbch_cccf_analyzer_execute(input__q input__x input__y)
   ```
 
   **Реализация C:** [firpfbch.proto.c:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Ffirpfbch.proto.c&lang=ru#line-313)
@@ -5724,14 +5724,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfbch_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L16120)
+- [`audio.dsp\firpfbch_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L16120)
 
   Создайте object канализатора многофазного банка фильтров с конечной импульсной характеристикой из внешних коэффициентов
 
   **Форма вызова [`firpfbch_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L16120):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch_cccf_create(input__type input__M input__p input__h)
+  audio.dsp\liquid_dsp\firpfbch_cccf_create(input__type input__M input__p input__h)
   ```
 
   **Реализация C:** [firpfbch.proto.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Ffirpfbch.proto.c&lang=ru#line-69)
@@ -5744,14 +5744,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfbch_cccf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L15770)
+- [`audio.dsp\firpfbch_cccf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L15770)
 
   Создайте object-канализатор многофазного банка фильтров FIR с прототипом фильтра на основе оконного проекта Кайзера.
 
   **Форма вызова [`firpfbch_cccf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L15770):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch_cccf_create_kaiser(input__type input__M input__m input__As)
+  audio.dsp\liquid_dsp\firpfbch_cccf_create_kaiser(input__type input__M input__m input__As)
   ```
 
   **Реализация C:** [firpfbch.proto.c:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Ffirpfbch.proto.c&lang=ru#line-141)
@@ -5764,14 +5764,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfbch_cccf_create_rnyquist`](../../docs/core_catalog/bindings/audio.lm2#L16021)
+- [`audio.dsp\firpfbch_cccf_create_rnyquist`](../../docs/core_catalog/bindings/audio.lm2#L16021)
 
   Создайте object канализатора многофазного банка фильтров FIR с прототипом фильтра корня-Найквиста.
 
   **Форма вызова [`firpfbch_cccf_create_rnyquist`](../../docs/core_catalog/bindings/audio.lm2#L16021):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch_cccf_create_rnyquist(input__type input__M input__m input__beta input__ftype)
+  audio.dsp\liquid_dsp\firpfbch_cccf_create_rnyquist(input__type input__M input__m input__beta input__ftype)
   ```
 
   **Реализация C:** [firpfbch.proto.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Ffirpfbch.proto.c&lang=ru#line-183)
@@ -5784,14 +5784,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfbch_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7729)
+- [`audio.dsp\firpfbch_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7729)
 
   Уничтожить object firpfbch
 
   **Форма вызова [`firpfbch_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7729):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch_cccf_destroy(input__q)
+  audio.dsp\liquid_dsp\firpfbch_cccf_destroy(input__q)
   ```
 
   **Реализация C:** [firpfbch.proto.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Ffirpfbch.proto.c&lang=ru#line-225)
@@ -5804,14 +5804,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfbch_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L7735)
+- [`audio.dsp\firpfbch_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L7735)
 
   Вывести внутренние parameter firpfbch на стандартный вывод
 
   **Форма вызова [`firpfbch_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L7735):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch_cccf_print(input__q)
+  audio.dsp\liquid_dsp\firpfbch_cccf_print(input__q)
   ```
 
   **Реализация C:** [firpfbch.proto.c:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Ffirpfbch.proto.c&lang=ru#line-264)
@@ -5824,14 +5824,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfbch_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7741)
+- [`audio.dsp\firpfbch_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7741)
 
   Очистить/сбросить внутреннее состояние firpfbch
 
   **Форма вызова [`firpfbch_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7741):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch_cccf_reset(input__q)
+  audio.dsp\liquid_dsp\firpfbch_cccf_reset(input__q)
   ```
 
   **Реализация C:** [firpfbch.proto.c:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Ffirpfbch.proto.c&lang=ru#line-251)
@@ -5844,14 +5844,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfbch_cccf_synthesizer_execute`](../../docs/core_catalog/bindings/audio.lm2#L13835)
+- [`audio.dsp\firpfbch_cccf_synthesizer_execute`](../../docs/core_catalog/bindings/audio.lm2#L13835)
 
   Выполнить банк фильтров как синтезатор на блоке сэмплов
 
   **Форма вызова [`firpfbch_cccf_synthesizer_execute`](../../docs/core_catalog/bindings/audio.lm2#L13835):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch_cccf_synthesizer_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\firpfbch_cccf_synthesizer_execute(input__q input__x input__y)
   ```
 
   <a id="worked-capi_c9859e51e3df01aa"></a>
@@ -5861,7 +5861,7 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   ```lm2
   int:
-      status := audio\dsp\liquid_dsp\firpfbch_cccf_synthesizer_execute(bank channelSymbols outputSamples)
+      status := audio.dsp\liquid_dsp\firpfbch_cccf_synthesizer_execute(bank channelSymbols outputSamples)
       ready := status = 0
   ```
 
@@ -5877,14 +5877,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfbch_crcf_analyzer_execute`](../../docs/core_catalog/bindings/audio.lm2#L13849)
+- [`audio.dsp\firpfbch_crcf_analyzer_execute`](../../docs/core_catalog/bindings/audio.lm2#L13849)
 
   Выполнить банк фильтров в качестве анализатора блока образцов.
 
   **Форма вызова [`firpfbch_crcf_analyzer_execute`](../../docs/core_catalog/bindings/audio.lm2#L13849):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch_crcf_analyzer_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\firpfbch_crcf_analyzer_execute(input__q input__x input__y)
   ```
 
   **Реализация C:** [firpfbch.proto.c:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Ffirpfbch.proto.c&lang=ru#line-313)
@@ -5897,14 +5897,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfbch_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L16104)
+- [`audio.dsp\firpfbch_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L16104)
 
   Создайте object канализатора многофазного банка фильтров с конечной импульсной характеристикой из внешних коэффициентов
 
   **Форма вызова [`firpfbch_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L16104):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch_crcf_create(input__type input__M input__p input__h)
+  audio.dsp\liquid_dsp\firpfbch_crcf_create(input__type input__M input__p input__h)
   ```
 
   **Реализация C:** [firpfbch.proto.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Ffirpfbch.proto.c&lang=ru#line-69)
@@ -5917,14 +5917,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfbch_crcf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L15785)
+- [`audio.dsp\firpfbch_crcf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L15785)
 
   Создайте object-канализатор многофазного банка фильтров FIR с прототипом фильтра на основе оконного проекта Кайзера.
 
   **Форма вызова [`firpfbch_crcf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L15785):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch_crcf_create_kaiser(input__type input__M input__m input__As)
+  audio.dsp\liquid_dsp\firpfbch_crcf_create_kaiser(input__type input__M input__m input__As)
   ```
 
   **Реализация C:** [firpfbch.proto.c:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Ffirpfbch.proto.c&lang=ru#line-141)
@@ -5937,14 +5937,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfbch_crcf_create_rnyquist`](../../docs/core_catalog/bindings/audio.lm2#L16038)
+- [`audio.dsp\firpfbch_crcf_create_rnyquist`](../../docs/core_catalog/bindings/audio.lm2#L16038)
 
   Создайте object канализатора многофазного банка фильтров FIR с прототипом фильтра корня-Найквиста.
 
   **Форма вызова [`firpfbch_crcf_create_rnyquist`](../../docs/core_catalog/bindings/audio.lm2#L16038):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch_crcf_create_rnyquist(input__type input__M input__m input__beta input__ftype)
+  audio.dsp\liquid_dsp\firpfbch_crcf_create_rnyquist(input__type input__M input__m input__beta input__ftype)
   ```
 
   **Реализация C:** [firpfbch.proto.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Ffirpfbch.proto.c&lang=ru#line-183)
@@ -5957,14 +5957,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfbch_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7752)
+- [`audio.dsp\firpfbch_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7752)
 
   Уничтожить object firpfbch
 
   **Форма вызова [`firpfbch_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7752):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch_crcf_destroy(input__q)
+  audio.dsp\liquid_dsp\firpfbch_crcf_destroy(input__q)
   ```
 
   **Реализация C:** [firpfbch.proto.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Ffirpfbch.proto.c&lang=ru#line-225)
@@ -5977,14 +5977,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfbch_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L7758)
+- [`audio.dsp\firpfbch_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L7758)
 
   Вывести внутренние parameter firpfbch на стандартный вывод
 
   **Форма вызова [`firpfbch_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L7758):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch_crcf_print(input__q)
+  audio.dsp\liquid_dsp\firpfbch_crcf_print(input__q)
   ```
 
   **Реализация C:** [firpfbch.proto.c:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Ffirpfbch.proto.c&lang=ru#line-264)
@@ -5997,14 +5997,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfbch_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7764)
+- [`audio.dsp\firpfbch_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7764)
 
   Очистить/сбросить внутреннее состояние firpfbch
 
   **Форма вызова [`firpfbch_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7764):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch_crcf_reset(input__q)
+  audio.dsp\liquid_dsp\firpfbch_crcf_reset(input__q)
   ```
 
   **Реализация C:** [firpfbch.proto.c:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Ffirpfbch.proto.c&lang=ru#line-251)
@@ -6017,14 +6017,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfbch_crcf_synthesizer_execute`](../../docs/core_catalog/bindings/audio.lm2#L13857)
+- [`audio.dsp\firpfbch_crcf_synthesizer_execute`](../../docs/core_catalog/bindings/audio.lm2#L13857)
 
   Выполнить банк фильтров как синтезатор на блоке сэмплов
 
   **Форма вызова [`firpfbch_crcf_synthesizer_execute`](../../docs/core_catalog/bindings/audio.lm2#L13857):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbch_crcf_synthesizer_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\firpfbch_crcf_synthesizer_execute(input__q input__x input__y)
   ```
 
   **Реализация C:** [firpfbch.proto.c:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Ffirpfbch.proto.c&lang=ru#line-280)
@@ -6047,14 +6047,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 | `_x`, `_y` | Входной буфер из M отсчётов и выходной из P отсчётов. |
 | `_m`, `_h`, `_as` | Полудлина прототипа, его коэффициенты либо требуемое подавление в dB. |
 
-- [`audio\dsp\firpfbchr_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L26316)
+- [`audio.dsp\firpfbchr_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L26316)
 
   Создайте object канализатора передискретизации с рациональной скоростью (firpfbchr), напрямую задав коэффициенты фильтра.
 
   **Форма вызова [`firpfbchr_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L26316):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbchr_crcf_create(input__chans input__decim input__m input__h)
+  audio.dsp\liquid_dsp\firpfbchr_crcf_create(input__chans input__decim input__m input__h)
   ```
 
   **Реализация C:** [firpfbchr.proto.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Ffirpfbchr.proto.c&lang=ru#line-62)
@@ -6067,14 +6067,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfbchr_crcf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L26249)
+- [`audio.dsp\firpfbchr_crcf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L26249)
 
   Создайте object канализатора передискретизации с рациональной скоростью (firpfbchr), задав parameter конструкции фильтра для прототипа Кайзера.
 
   **Форма вызова [`firpfbchr_crcf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L26249):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbchr_crcf_create_kaiser(input__chans input__decim input__m input__as)
+  audio.dsp\liquid_dsp\firpfbchr_crcf_create_kaiser(input__chans input__decim input__m input__as)
   ```
 
   **Реализация C:** [firpfbchr.proto.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Ffirpfbchr.proto.c&lang=ru#line-125)
@@ -6087,14 +6087,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfbchr_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7775)
+- [`audio.dsp\firpfbchr_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7775)
 
   Уничтожить object firpfbchr, освободив внутреннюю memory
 
   **Форма вызова [`firpfbchr_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7775):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbchr_crcf_destroy(input__q)
+  audio.dsp\liquid_dsp\firpfbchr_crcf_destroy(input__q)
   ```
 
   **Реализация C:** [firpfbchr.proto.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Ffirpfbchr.proto.c&lang=ru#line-173)
@@ -6107,14 +6107,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfbchr_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L13882)
+- [`audio.dsp\firpfbchr_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L13882)
 
   Выполнить канализатор банка фильтров, записывая сложные выборки основной полосы для каждого канала в выходной array.
 
   **Форма вызова [`firpfbchr_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L13882):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbchr_crcf_execute(input__q input__y)
+  audio.dsp\liquid_dsp\firpfbchr_crcf_execute(input__q input__y)
   ```
 
   **Реализация C:** [firpfbchr.proto.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Ffirpfbchr.proto.c&lang=ru#line-270)
@@ -6127,12 +6127,12 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfbchr_crcf_get_M`](../../docs/core_catalog/bindings/audio.lm2#L7796)
+- [`audio.dsp\firpfbchr_crcf_get_M`](../../docs/core_catalog/bindings/audio.lm2#L7796)
 
   **Форма вызова [`firpfbchr_crcf_get_M`](../../docs/core_catalog/bindings/audio.lm2#L7796):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbchr_crcf_get_M(input__q)
+  audio.dsp\liquid_dsp\firpfbchr_crcf_get_M(input__q)
   ```
 
   **Реализация C:** [firpfbchr.proto.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Ffirpfbchr.proto.c&lang=ru#line-220)
@@ -6145,12 +6145,12 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfbchr_crcf_get_P`](../../docs/core_catalog/bindings/audio.lm2#L7801)
+- [`audio.dsp\firpfbchr_crcf_get_P`](../../docs/core_catalog/bindings/audio.lm2#L7801)
 
   **Форма вызова [`firpfbchr_crcf_get_P`](../../docs/core_catalog/bindings/audio.lm2#L7801):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbchr_crcf_get_P(input__q)
+  audio.dsp\liquid_dsp\firpfbchr_crcf_get_P(input__q)
   ```
 
   **Реализация C:** [firpfbchr.proto.c:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Ffirpfbchr.proto.c&lang=ru#line-232)
@@ -6163,14 +6163,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfbchr_crcf_get_decim_rate`](../../docs/core_catalog/bindings/audio.lm2#L7807)
+- [`audio.dsp\firpfbchr_crcf_get_decim_rate`](../../docs/core_catalog/bindings/audio.lm2#L7807)
 
   Получить коэффициент децимации для канализатора
 
   **Форма вызова [`firpfbchr_crcf_get_decim_rate`](../../docs/core_catalog/bindings/audio.lm2#L7807):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbchr_crcf_get_decim_rate(input__q)
+  audio.dsp\liquid_dsp\firpfbchr_crcf_get_decim_rate(input__q)
   ```
 
   <a id="worked-capi_f43c1c88e2a410bc"></a>
@@ -6179,7 +6179,7 @@ FIR-фильтр хранит коэффициенты и историю вхо�
   Сравним результат `firpfbchr_crcf_get_decim_rate` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :uint audio\dsp\liquid_dsp\firpfbchr_crcf_get_decim_rate(_q)
+  measured :uint audio.dsp\liquid_dsp\firpfbchr_crcf_get_decim_rate(_q)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -6195,14 +6195,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfbchr_crcf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L7813)
+- [`audio.dsp\firpfbchr_crcf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L7813)
 
   получить полудлину прототипа фильтра канализатора
 
   **Форма вызова [`firpfbchr_crcf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L7813):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbchr_crcf_get_m(input__q)
+  audio.dsp\liquid_dsp\firpfbchr_crcf_get_m(input__q)
   ```
 
   **Реализация C:** [firpfbchr.proto.c:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Ffirpfbchr.proto.c&lang=ru#line-244)
@@ -6215,14 +6215,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfbchr_crcf_get_num_channels`](../../docs/core_catalog/bindings/audio.lm2#L7819)
+- [`audio.dsp\firpfbchr_crcf_get_num_channels`](../../docs/core_catalog/bindings/audio.lm2#L7819)
 
   Получить количество выходных каналов в канализаторе
 
   **Форма вызова [`firpfbchr_crcf_get_num_channels`](../../docs/core_catalog/bindings/audio.lm2#L7819):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbchr_crcf_get_num_channels(input__q)
+  audio.dsp\liquid_dsp\firpfbchr_crcf_get_num_channels(input__q)
   ```
 
   **Реализация C:** [firpfbchr.proto.c:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Ffirpfbchr.proto.c&lang=ru#line-226)
@@ -6235,14 +6235,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfbchr_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L7781)
+- [`audio.dsp\firpfbchr_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L7781)
 
   Вывести внутренние данные object firpfbchr на стандартный вывод
 
   **Форма вызова [`firpfbchr_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L7781):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbchr_crcf_print(input__q)
+  audio.dsp\liquid_dsp\firpfbchr_crcf_print(input__q)
   ```
 
   **Реализация C:** [firpfbchr.proto.c:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Ffirpfbchr.proto.c&lang=ru#line-212)
@@ -6255,14 +6255,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfbchr_crcf_push`](../../docs/core_catalog/bindings/audio.lm2#L13870)
+- [`audio.dsp\firpfbchr_crcf_push`](../../docs/core_catalog/bindings/audio.lm2#L13870)
 
   Поместите buffer образцов в банк фильтров.
 
   **Форма вызова [`firpfbchr_crcf_push`](../../docs/core_catalog/bindings/audio.lm2#L13870):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbchr_crcf_push(input__q input__x)
+  audio.dsp\liquid_dsp\firpfbchr_crcf_push(input__q input__x)
   ```
 
   **Реализация C:** [firpfbchr.proto.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Ffirpfbchr.proto.c&lang=ru#line-252)
@@ -6275,14 +6275,14 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\firpfbchr_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7787)
+- [`audio.dsp\firpfbchr_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7787)
 
   Сброс внутреннего состояния и buffer object firpfbchr
 
   **Форма вызова [`firpfbchr_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7787):**
 
   ```lm2
-  audio\dsp\liquid_dsp\firpfbchr_crcf_reset(input__q)
+  audio.dsp\liquid_dsp\firpfbchr_crcf_reset(input__q)
   ```
 
   **Реализация C:** [firpfbchr.proto.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Ffirpfbchr.proto.c&lang=ru#line-198)

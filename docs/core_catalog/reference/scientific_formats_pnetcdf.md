@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/scientific_formats_pnetcdf.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\netcdf](../bindings/document.lm2#L78687).
+Адаптеры: [document.netcdf](../bindings/document.lm2#L78687).
 
 Версия: `1.15.1`.
 Записей: **925**; кандидатов вызова: **924**; scalar prototypes: **0**.
 
-Пакеты: `document\netcdf`.
+Пакеты: `document.netcdf`.
 CMake: `LMX::pnetcdf`.
 
 | Категория | Записи |

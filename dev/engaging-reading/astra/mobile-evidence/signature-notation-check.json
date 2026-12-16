@@ -1,0 +1,21 @@
+{
+  "format": "lmx.signature-package-notation.v1",
+  "mode": "PACKAGE_NOTATION_CHECK",
+  "status": "PACKAGE_NOTATION_CHECKED",
+  "counts": {
+    "inspected_files": 181,
+    "changed_files": 0,
+    "substitutions": 0
+  },
+  "inputs": {
+    "bindings/index.json.gz": "4f0a2f35e6d339a8c7cfdb0a6d80923bd2a7837059054d7569787c4f82b304ab",
+    "tools/build_signatures.py": "918a1a85bc6f828983a5588e2955f0647391b16c1aa6c22ffb5804aa4c618c88",
+    "tools/package_notation.py": "9f8575c7627657fdbc866e708bba29ef6addbaa418cf7ba903fb384fad64a317"
+  },
+  "files": {},
+  "errors": [],
+  "scope": "Only exact indexed DATA references after :: changed; callback bodies, source evidence and physical binding coordinates are retained.",
+  "parser": "NOT_RUN",
+  "translator": "NOT_RUN",
+  "runtime": "NOT_RUN"
+}

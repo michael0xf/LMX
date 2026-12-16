@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/text_hash_extra_libccd.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [geo\collision](../bindings/geo.lm2#L1294).
+Адаптеры: [geo.collision](../bindings/geo.lm2#L1294).
 
 Версия: `2.0 in upstream CMake; pinned upstream commit`.
 Записей: **51**; кандидатов вызова: **38**; scalar prototypes: **0**.
 
-Пакеты: `geo\collision`.
+Пакеты: `geo.collision`.
 CMake: `LMX::ccd`.
 
 | Категория | Записи |

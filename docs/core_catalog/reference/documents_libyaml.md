@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/documents_libyaml.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\config](../bindings/document.lm2#L22889).
+Адаптеры: [document.config](../bindings/document.lm2#L22889).
 
 Версия: `0.2.7`.
 Записей: **53**; кандидатов вызова: **50**; scalar prototypes: **0**.
 
-Пакеты: `document\config`.
+Пакеты: `document.config`.
 CMake: `LMX::libyaml`.
 
 | Категория | Записи |

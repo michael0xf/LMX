@@ -32,14 +32,14 @@
 | `m`, `M` | Матрица поворота; `m` — вход cglm-преобразования, в linmath `M` бывает назначением `mat4x4_from_quat` или источником `quat_from_mat4x4`. |
 | `dest`, `R` | Место для результата; у `glms_*` соответствующая структура возвращается значением. |
 
-- [`math\linear\euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L21640)
+- [`math.linear\euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L21640)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке x y z (поворот, тангаж, рыскание)
 
   **Форма вызова [`glm_euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L21640):**
 
   ```lm2
-  math\linear\cglm\euler_xyz_quat(input_angles input_dest)
+  math.linear\cglm\euler_xyz_quat(input_angles input_dest)
   ```
 
   **Реализация в заголовке:** [euler.h:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Feuler.h&lang=ru#line-488) · [LMX adapter: math.lm2:21633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-21633)
@@ -52,14 +52,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\euler_xyz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L21647)
+- [`math.linear\euler_xyz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L21647)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке x y z левой рукой (по тангажу, рысканью)
 
   **Форма вызова [`glm_euler_xyz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L21647):**
 
   ```lm2
-  math\linear\cglm\euler_xyz_quat_lh(input_angles input_dest)
+  math.linear\cglm\euler_xyz_quat_lh(input_angles input_dest)
   ```
 
   **Реализация в заголовке:** [euler_to_quat_lh.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fhanded%2Feuler_to_quat_lh.h&lang=ru#line-38) · [LMX adapter: math.lm2:21633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-21633)
@@ -72,14 +72,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\euler_xyz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L21654)
+- [`math.linear\euler_xyz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L21654)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке x y z правой рукой (по тангажу, рысканию)
 
   **Форма вызова [`glm_euler_xyz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L21654):**
 
   ```lm2
-  math\linear\cglm\euler_xyz_quat_rh(input_angles input_dest)
+  math.linear\cglm\euler_xyz_quat_rh(input_angles input_dest)
   ```
 
   **Реализация в заголовке:** [euler_to_quat_rh.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fhanded%2Feuler_to_quat_rh.h&lang=ru#line-37) · [LMX adapter: math.lm2:21633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-21633)
@@ -92,14 +92,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L21661)
+- [`math.linear\euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L21661)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке x z y (шаг поворота относительно рыскания)
 
   **Форма вызова [`glm_euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L21661):**
 
   ```lm2
-  math\linear\cglm\euler_xzy_quat(input_angles input_dest)
+  math.linear\cglm\euler_xzy_quat(input_angles input_dest)
   ```
 
   **Реализация в заголовке:** [euler.h:505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Feuler.h&lang=ru#line-505) · [LMX adapter: math.lm2:21633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-21633)
@@ -112,14 +112,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\euler_xzy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L21668)
+- [`math.linear\euler_xzy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L21668)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке x z y левой рукой (шаг поворота по рысканью)
 
   **Форма вызова [`glm_euler_xzy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L21668):**
 
   ```lm2
-  math\linear\cglm\euler_xzy_quat_lh(input_angles input_dest)
+  math.linear\cglm\euler_xzy_quat_lh(input_angles input_dest)
   ```
 
   **Реализация в заголовке:** [euler_to_quat_lh.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fhanded%2Feuler_to_quat_lh.h&lang=ru#line-61) · [LMX adapter: math.lm2:21633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-21633)
@@ -132,14 +132,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\euler_xzy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L21675)
+- [`math.linear\euler_xzy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L21675)
 
   создает кватернион NEW, используя углы поворота, и выполняет вращения в порядке x z y правой рукой (шаг поворота по рысканью)
 
   **Форма вызова [`glm_euler_xzy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L21675):**
 
   ```lm2
-  math\linear\cglm\euler_xzy_quat_rh(input_angles input_dest)
+  math.linear\cglm\euler_xzy_quat_rh(input_angles input_dest)
   ```
 
   **Реализация в заголовке:** [euler_to_quat_rh.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fhanded%2Feuler_to_quat_rh.h&lang=ru#line-61) · [LMX adapter: math.lm2:21633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-21633)
@@ -152,14 +152,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L21682)
+- [`math.linear\euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L21682)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке y x z (тангаж, крен, отклонение от курса)
 
   **Форма вызова [`glm_euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L21682):**
 
   ```lm2
-  math\linear\cglm\euler_yxz_quat(input_angles input_dest)
+  math.linear\cglm\euler_yxz_quat(input_angles input_dest)
   ```
 
   **Реализация в заголовке:** [euler.h:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Feuler.h&lang=ru#line-522) · [LMX adapter: math.lm2:21633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-21633)
@@ -172,14 +172,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\euler_yxz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L21689)
+- [`math.linear\euler_yxz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L21689)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке y x z левой рукой (тангаж, крен, отклонение от курса)
 
   **Форма вызова [`glm_euler_yxz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L21689):**
 
   ```lm2
-  math\linear\cglm\euler_yxz_quat_lh(input_angles input_dest)
+  math.linear\cglm\euler_yxz_quat_lh(input_angles input_dest)
   ```
 
   **Реализация в заголовке:** [euler_to_quat_lh.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fhanded%2Feuler_to_quat_lh.h&lang=ru#line-84) · [LMX adapter: math.lm2:21633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-21633)
@@ -192,14 +192,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\euler_yxz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L21696)
+- [`math.linear\euler_yxz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L21696)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке y x z правой рукой (тангаж, крен, рыскание)
 
   **Форма вызова [`glm_euler_yxz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L21696):**
 
   ```lm2
-  math\linear\cglm\euler_yxz_quat_rh(input_angles input_dest)
+  math.linear\cglm\euler_yxz_quat_rh(input_angles input_dest)
   ```
 
   **Реализация в заголовке:** [euler_to_quat_rh.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fhanded%2Feuler_to_quat_rh.h&lang=ru#line-85) · [LMX adapter: math.lm2:21633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-21633)
@@ -212,14 +212,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L21703)
+- [`math.linear\euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L21703)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке y z x (по тангажу и рысканию)
 
   **Форма вызова [`glm_euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L21703):**
 
   ```lm2
-  math\linear\cglm\euler_yzx_quat(input_angles input_dest)
+  math.linear\cglm\euler_yzx_quat(input_angles input_dest)
   ```
 
   **Реализация в заголовке:** [euler.h:539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Feuler.h&lang=ru#line-539) · [LMX adapter: math.lm2:21633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-21633)
@@ -232,14 +232,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\euler_yzx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L21710)
+- [`math.linear\euler_yzx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L21710)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке y z x левой рукой (по тангажу и рысканью)
 
   **Форма вызова [`glm_euler_yzx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L21710):**
 
   ```lm2
-  math\linear\cglm\euler_yzx_quat_lh(input_angles input_dest)
+  math.linear\cglm\euler_yzx_quat_lh(input_angles input_dest)
   ```
 
   **Реализация в заголовке:** [euler_to_quat_lh.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fhanded%2Feuler_to_quat_lh.h&lang=ru#line-107) · [LMX adapter: math.lm2:21633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-21633)
@@ -252,14 +252,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\euler_yzx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L21717)
+- [`math.linear\euler_yzx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L21717)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке y z x правой рукой (по тангажу и рысканью)
 
   **Форма вызова [`glm_euler_yzx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L21717):**
 
   ```lm2
-  math\linear\cglm\euler_yzx_quat_rh(input_angles input_dest)
+  math.linear\cglm\euler_yzx_quat_rh(input_angles input_dest)
   ```
 
   **Реализация в заголовке:** [euler_to_quat_rh.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fhanded%2Feuler_to_quat_rh.h&lang=ru#line-108) · [LMX adapter: math.lm2:21633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-21633)
@@ -272,14 +272,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L21724)
+- [`math.linear\euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L21724)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке z x y (шаг крена по рысканью)
 
   **Форма вызова [`glm_euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L21724):**
 
   ```lm2
-  math\linear\cglm\euler_zxy_quat(input_angles input_dest)
+  math.linear\cglm\euler_zxy_quat(input_angles input_dest)
   ```
 
   **Реализация в заголовке:** [euler.h:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Feuler.h&lang=ru#line-556) · [LMX adapter: math.lm2:21633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-21633)
@@ -292,14 +292,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\euler_zxy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L21731)
+- [`math.linear\euler_zxy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L21731)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке z x y левой рукой (шаг крена по рысканию)
 
   **Форма вызова [`glm_euler_zxy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L21731):**
 
   ```lm2
-  math\linear\cglm\euler_zxy_quat_lh(input_angles input_dest)
+  math.linear\cglm\euler_zxy_quat_lh(input_angles input_dest)
   ```
 
   **Реализация в заголовке:** [euler_to_quat_lh.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fhanded%2Feuler_to_quat_lh.h&lang=ru#line-130) · [LMX adapter: math.lm2:21633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-21633)
@@ -312,14 +312,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\euler_zxy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L21738)
+- [`math.linear\euler_zxy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L21738)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке z x y правой рукой (шаг крена по рысканию)
 
   **Форма вызова [`glm_euler_zxy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L21738):**
 
   ```lm2
-  math\linear\cglm\euler_zxy_quat_rh(input_angles input_dest)
+  math.linear\cglm\euler_zxy_quat_rh(input_angles input_dest)
   ```
 
   **Реализация в заголовке:** [euler_to_quat_rh.h:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fhanded%2Feuler_to_quat_rh.h&lang=ru#line-132) · [LMX adapter: math.lm2:21633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-21633)
@@ -332,14 +332,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L21745)
+- [`math.linear\euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L21745)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке z y x (поворот по тангажу по рысканию)
 
   **Форма вызова [`glm_euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L21745):**
 
   ```lm2
-  math\linear\cglm\euler_zyx_quat(input_angles input_dest)
+  math.linear\cglm\euler_zyx_quat(input_angles input_dest)
   ```
 
   **Реализация в заголовке:** [euler.h:573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Feuler.h&lang=ru#line-573) · [LMX adapter: math.lm2:21633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-21633)
@@ -352,14 +352,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\euler_zyx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L21752)
+- [`math.linear\euler_zyx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L21752)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке z y x левой рукой (по тангажу по рысканию)
 
   **Форма вызова [`glm_euler_zyx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L21752):**
 
   ```lm2
-  math\linear\cglm\euler_zyx_quat_lh(input_angles input_dest)
+  math.linear\cglm\euler_zyx_quat_lh(input_angles input_dest)
   ```
 
   **Реализация в заголовке:** [euler_to_quat_lh.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fhanded%2Feuler_to_quat_lh.h&lang=ru#line-153) · [LMX adapter: math.lm2:21633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-21633)
@@ -372,14 +372,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\euler_zyx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L21759)
+- [`math.linear\euler_zyx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L21759)
 
   создает кватернион NEW, используя углы поворота, и выполняет вращения в порядке z y x правой рукой (рыскание по тангажу)
 
   **Форма вызова [`glm_euler_zyx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L21759):**
 
   ```lm2
-  math\linear\cglm\euler_zyx_quat_rh(input_angles input_dest)
+  math.linear\cglm\euler_zyx_quat_rh(input_angles input_dest)
   ```
 
   **Реализация в заголовке:** [euler_to_quat_rh.h:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fhanded%2Feuler_to_quat_rh.h&lang=ru#line-155) · [LMX adapter: math.lm2:21633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-21633)
@@ -392,14 +392,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L16112)
+- [`math.linear\mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L16112)
 
   преобразовать mat3 в кватернион
 
   **Форма вызова [`glm_mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L16112):**
 
   ```lm2
-  math\linear\cglm\mat3_quat(input_m input_dest)
+  math.linear\cglm\mat3_quat(input_m input_dest)
   ```
 
   **Реализация в заголовке:** [mat3.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3.h&lang=ru#line-267) · [LMX adapter: math.lm2:16099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16099)
@@ -412,14 +412,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L18090)
+- [`math.linear\mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L18090)
 
   преобразовать часть вращения mat4 в кватернион
 
   **Форма вызова [`glm_mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L18090):**
 
   ```lm2
-  math\linear\cglm\mat4_quat(input_m input_dest)
+  math.linear\cglm\mat4_quat(input_m input_dest)
   ```
 
   **Реализация в заголовке:** [mat4.h:450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4.h&lang=ru#line-450) · [LMX adapter: math.lm2:18077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18077)
@@ -432,14 +432,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L23466)
+- [`math.linear\quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L23466)
 
   преобразовать кватернион в mat3
 
   **Форма вызова [`glm_quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L23466):**
 
   ```lm2
-  math\linear\cglm\quat_mat3(input_q input_dest)
+  math.linear\cglm\quat_mat3(input_q input_dest)
   ```
 
   **Реализация в заголовке:** [quat.h:578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-578) · [LMX adapter: math.lm2:23447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23447)
@@ -452,14 +452,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L23473)
+- [`math.linear\quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L23473)
 
   преобразовать кватернион в mat3 (транспонированный)
 
   **Форма вызова [`glm_quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L23473):**
 
   ```lm2
-  math\linear\cglm\quat_mat3t(input_q input_dest)
+  math.linear\cglm\quat_mat3t(input_q input_dest)
   ```
 
   **Реализация в заголовке:** [quat.h:617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-617) · [LMX adapter: math.lm2:23447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23447)
@@ -472,14 +472,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L23497)
+- [`math.linear\quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L23497)
 
   преобразовать кватернион в mat4
 
   **Форма вызова [`glm_quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L23497):**
 
   ```lm2
-  math\linear\cglm\quat_mat4(input_q input_dest)
+  math.linear\cglm\quat_mat4(input_q input_dest)
   ```
 
   **Реализация в заголовке:** [quat.h:484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-484) · [LMX adapter: math.lm2:23478](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23478)
@@ -492,14 +492,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L23504)
+- [`math.linear\quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L23504)
 
   преобразовать кватернион в mat4 (транспонированный)
 
   **Форма вызова [`glm_quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L23504):**
 
   ```lm2
-  math\linear\cglm\quat_mat4t(input_q input_dest)
+  math.linear\cglm\quat_mat4t(input_q input_dest)
   ```
 
   **Реализация в заголовке:** [quat.h:531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-531) · [LMX adapter: math.lm2:23478](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23478)
@@ -512,12 +512,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L21765)
+- [`math.linear\glmc_euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L21765)
 
   **Форма вызова [`glmc_euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L21765):**
 
   ```lm2
-  math\linear\cglm\glmc_euler_xyz_quat(input_angles input_dest)
+  math.linear\cglm\glmc_euler_xyz_quat(input_angles input_dest)
   ```
 
   **Реализация C:** [euler.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Feuler.c&lang=ru#line-67)
@@ -530,12 +530,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L21771)
+- [`math.linear\glmc_euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L21771)
 
   **Форма вызова [`glmc_euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L21771):**
 
   ```lm2
-  math\linear\cglm\glmc_euler_xzy_quat(input_angles input_dest)
+  math.linear\cglm\glmc_euler_xzy_quat(input_angles input_dest)
   ```
 
   **Реализация C:** [euler.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Feuler.c&lang=ru#line-73)
@@ -548,12 +548,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L21777)
+- [`math.linear\glmc_euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L21777)
 
   **Форма вызова [`glmc_euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L21777):**
 
   ```lm2
-  math\linear\cglm\glmc_euler_yxz_quat(input_angles input_dest)
+  math.linear\cglm\glmc_euler_yxz_quat(input_angles input_dest)
   ```
 
   **Реализация C:** [euler.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Feuler.c&lang=ru#line-79)
@@ -566,12 +566,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L21783)
+- [`math.linear\glmc_euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L21783)
 
   **Форма вызова [`glmc_euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L21783):**
 
   ```lm2
-  math\linear\cglm\glmc_euler_yzx_quat(input_angles input_dest)
+  math.linear\cglm\glmc_euler_yzx_quat(input_angles input_dest)
   ```
 
   **Реализация C:** [euler.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Feuler.c&lang=ru#line-85)
@@ -584,12 +584,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L21789)
+- [`math.linear\glmc_euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L21789)
 
   **Форма вызова [`glmc_euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L21789):**
 
   ```lm2
-  math\linear\cglm\glmc_euler_zxy_quat(input_angles input_dest)
+  math.linear\cglm\glmc_euler_zxy_quat(input_angles input_dest)
   ```
 
   **Реализация C:** [euler.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Feuler.c&lang=ru#line-91)
@@ -602,12 +602,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L21795)
+- [`math.linear\glmc_euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L21795)
 
   **Форма вызова [`glmc_euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L21795):**
 
   ```lm2
-  math\linear\cglm\glmc_euler_zyx_quat(input_angles input_dest)
+  math.linear\cglm\glmc_euler_zyx_quat(input_angles input_dest)
   ```
 
   **Реализация C:** [euler.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Feuler.c&lang=ru#line-97)
@@ -620,12 +620,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L16105)
+- [`math.linear\glmc_mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L16105)
 
   **Форма вызова [`glmc_mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L16105):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_quat(input_m input_dest)
+  math.linear\cglm\glmc_mat3_quat(input_m input_dest)
   ```
 
   **Реализация C:** [mat3.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=ru#line-67)
@@ -638,12 +638,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L18083)
+- [`math.linear\glmc_mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L18083)
 
   **Форма вызова [`glmc_mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L18083):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_quat(input_m input_dest)
+  math.linear\cglm\glmc_mat4_quat(input_m input_dest)
   ```
 
   **Реализация C:** [mat4.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-97)
@@ -656,12 +656,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L23453)
+- [`math.linear\glmc_quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L23453)
 
   **Форма вызова [`glmc_quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L23453):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_mat3(input_q input_dest)
+  math.linear\cglm\glmc_quat_mat3(input_q input_dest)
   ```
 
   **Реализация C:** [quat.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-157)
@@ -674,12 +674,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L23459)
+- [`math.linear\glmc_quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L23459)
 
   **Форма вызова [`glmc_quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L23459):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_mat3t(input_q input_dest)
+  math.linear\cglm\glmc_quat_mat3t(input_q input_dest)
   ```
 
   **Реализация C:** [quat.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-163)
@@ -692,12 +692,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L23484)
+- [`math.linear\glmc_quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L23484)
 
   **Форма вызова [`glmc_quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L23484):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_mat4(input_q input_dest)
+  math.linear\cglm\glmc_quat_mat4(input_q input_dest)
   ```
 
   **Реализация C:** [quat.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-145)
@@ -710,12 +710,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L23490)
+- [`math.linear\glmc_quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L23490)
 
   **Форма вызова [`glmc_quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L23490):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_mat4t(input_q input_dest)
+  math.linear\cglm\glmc_quat_mat4t(input_q input_dest)
   ```
 
   **Реализация C:** [quat.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-151)
@@ -728,7 +728,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L26568)
+- [`math.linear\glms_euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L26568)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке x y z (поворот, тангаж, рыскание)
 
@@ -737,7 +737,7 @@
   **Форма вызова [`glms_euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L26568):**
 
   ```lm2
-  math\linear\cglm\glms_euler_xyz_quat(input_angles)
+  math.linear\cglm\glms_euler_xyz_quat(input_angles)
   ```
 
   <a id="worked-capi_ca6d7ea73e0264c2"></a>
@@ -747,10 +747,10 @@
 
   ```lm2
   ReadGlmsEulerXyzQuat:
-      angles :math\linear\cglm\vec3s
-      return: math\linear\cglm\versors
+      angles :math.linear\cglm\vec3s
+      return: math.linear\cglm\versors
       run:
-          return: math\linear\cglm\glms_euler_xyz_quat(angles)
+          return: math.linear\cglm\glms_euler_xyz_quat(angles)
   ```
 
   При вызове `run` получим значение типа `versors`. Его можно передать следующему методу с таким же типом входа.
@@ -765,14 +765,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_euler_xyz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L26574)
+- [`math.linear\glms_euler_xyz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L26574)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке x y z левой рукой (по тангажу, рысканью)
 
   **Форма вызова [`glms_euler_xyz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L26574):**
 
   ```lm2
-  math\linear\cglm\glms_euler_xyz_quat_lh(input_angles)
+  math.linear\cglm\glms_euler_xyz_quat_lh(input_angles)
   ```
 
   **Реализация в заголовке:** [euler_to_quat_lh.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fhanded%2Feuler_to_quat_lh.h&lang=ru#line-33) · [LMX adapter: math.lm2:26561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26561)
@@ -785,14 +785,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_euler_xyz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L26580)
+- [`math.linear\glms_euler_xyz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L26580)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке x y z правой рукой (по тангажу, рысканию)
 
   **Форма вызова [`glms_euler_xyz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L26580):**
 
   ```lm2
-  math\linear\cglm\glms_euler_xyz_quat_rh(input_angles)
+  math.linear\cglm\glms_euler_xyz_quat_rh(input_angles)
   ```
 
   **Реализация в заголовке:** [euler_to_quat_rh.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fhanded%2Feuler_to_quat_rh.h&lang=ru#line-33) · [LMX adapter: math.lm2:26561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26561)
@@ -805,7 +805,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L26587)
+- [`math.linear\glms_euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L26587)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке x z y (шаг поворота относительно рыскания)
 
@@ -814,7 +814,7 @@
   **Форма вызова [`glms_euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L26587):**
 
   ```lm2
-  math\linear\cglm\glms_euler_xzy_quat(input_angles)
+  math.linear\cglm\glms_euler_xzy_quat(input_angles)
   ```
 
   **Реализация в заголовке:** [euler.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Feuler.h&lang=ru#line-182) · [LMX adapter: math.lm2:26561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26561)
@@ -827,14 +827,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_euler_xzy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L26593)
+- [`math.linear\glms_euler_xzy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L26593)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке x z y левой рукой (шаг поворота по рысканью)
 
   **Форма вызова [`glms_euler_xzy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L26593):**
 
   ```lm2
-  math\linear\cglm\glms_euler_xzy_quat_lh(input_angles)
+  math.linear\cglm\glms_euler_xzy_quat_lh(input_angles)
   ```
 
   **Реализация в заголовке:** [euler_to_quat_lh.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fhanded%2Feuler_to_quat_lh.h&lang=ru#line-48) · [LMX adapter: math.lm2:26561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26561)
@@ -847,14 +847,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_euler_xzy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L26599)
+- [`math.linear\glms_euler_xzy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L26599)
 
   создает кватернион NEW, используя углы поворота, и выполняет вращения в порядке x z y правой рукой (шаг поворота по рысканью)
 
   **Форма вызова [`glms_euler_xzy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L26599):**
 
   ```lm2
-  math\linear\cglm\glms_euler_xzy_quat_rh(input_angles)
+  math.linear\cglm\glms_euler_xzy_quat_rh(input_angles)
   ```
 
   **Реализация в заголовке:** [euler_to_quat_rh.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fhanded%2Feuler_to_quat_rh.h&lang=ru#line-48) · [LMX adapter: math.lm2:26561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26561)
@@ -867,7 +867,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L26606)
+- [`math.linear\glms_euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L26606)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке y x z (тангаж, крен, отклонение от курса)
 
@@ -876,7 +876,7 @@
   **Форма вызова [`glms_euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L26606):**
 
   ```lm2
-  math\linear\cglm\glms_euler_yxz_quat(input_angles)
+  math.linear\cglm\glms_euler_yxz_quat(input_angles)
   ```
 
   **Реализация в заголовке:** [euler.h:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Feuler.h&lang=ru#line-197) · [LMX adapter: math.lm2:26561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26561)
@@ -889,14 +889,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_euler_yxz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L26612)
+- [`math.linear\glms_euler_yxz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L26612)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке y x z левой рукой (тангаж, крен, отклонение от курса)
 
   **Форма вызова [`glms_euler_yxz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L26612):**
 
   ```lm2
-  math\linear\cglm\glms_euler_yxz_quat_lh(input_angles)
+  math.linear\cglm\glms_euler_yxz_quat_lh(input_angles)
   ```
 
   **Реализация в заголовке:** [euler_to_quat_lh.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fhanded%2Feuler_to_quat_lh.h&lang=ru#line-63) · [LMX adapter: math.lm2:26561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26561)
@@ -909,14 +909,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_euler_yxz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L26618)
+- [`math.linear\glms_euler_yxz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L26618)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке y x z правой рукой (тангаж, крен, рыскание)
 
   **Форма вызова [`glms_euler_yxz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L26618):**
 
   ```lm2
-  math\linear\cglm\glms_euler_yxz_quat_rh(input_angles)
+  math.linear\cglm\glms_euler_yxz_quat_rh(input_angles)
   ```
 
   **Реализация в заголовке:** [euler_to_quat_rh.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fhanded%2Feuler_to_quat_rh.h&lang=ru#line-63) · [LMX adapter: math.lm2:26561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26561)
@@ -929,7 +929,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L26625)
+- [`math.linear\glms_euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L26625)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке y z x (по тангажу и рысканию)
 
@@ -938,7 +938,7 @@
   **Форма вызова [`glms_euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L26625):**
 
   ```lm2
-  math\linear\cglm\glms_euler_yzx_quat(input_angles)
+  math.linear\cglm\glms_euler_yzx_quat(input_angles)
   ```
 
   **Реализация в заголовке:** [euler.h:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Feuler.h&lang=ru#line-212) · [LMX adapter: math.lm2:26561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26561)
@@ -951,14 +951,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_euler_yzx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L26631)
+- [`math.linear\glms_euler_yzx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L26631)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке y z x левой рукой (по тангажу и рысканью)
 
   **Форма вызова [`glms_euler_yzx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L26631):**
 
   ```lm2
-  math\linear\cglm\glms_euler_yzx_quat_lh(input_angles)
+  math.linear\cglm\glms_euler_yzx_quat_lh(input_angles)
   ```
 
   **Реализация в заголовке:** [euler_to_quat_lh.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fhanded%2Feuler_to_quat_lh.h&lang=ru#line-78) · [LMX adapter: math.lm2:26561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26561)
@@ -971,14 +971,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_euler_yzx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L26637)
+- [`math.linear\glms_euler_yzx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L26637)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке y z x правой рукой (по тангажу и рысканью)
 
   **Форма вызова [`glms_euler_yzx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L26637):**
 
   ```lm2
-  math\linear\cglm\glms_euler_yzx_quat_rh(input_angles)
+  math.linear\cglm\glms_euler_yzx_quat_rh(input_angles)
   ```
 
   **Реализация в заголовке:** [euler_to_quat_rh.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fhanded%2Feuler_to_quat_rh.h&lang=ru#line-78) · [LMX adapter: math.lm2:26561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26561)
@@ -991,7 +991,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L26644)
+- [`math.linear\glms_euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L26644)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке z x y (шаг крена по рысканью)
 
@@ -1000,7 +1000,7 @@
   **Форма вызова [`glms_euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L26644):**
 
   ```lm2
-  math\linear\cglm\glms_euler_zxy_quat(input_angles)
+  math.linear\cglm\glms_euler_zxy_quat(input_angles)
   ```
 
   **Реализация в заголовке:** [euler.h:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Feuler.h&lang=ru#line-227) · [LMX adapter: math.lm2:26561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26561)
@@ -1013,14 +1013,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_euler_zxy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L26650)
+- [`math.linear\glms_euler_zxy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L26650)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке z x y левой рукой (шаг крена по рысканию)
 
   **Форма вызова [`glms_euler_zxy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L26650):**
 
   ```lm2
-  math\linear\cglm\glms_euler_zxy_quat_lh(input_angles)
+  math.linear\cglm\glms_euler_zxy_quat_lh(input_angles)
   ```
 
   **Реализация в заголовке:** [euler_to_quat_lh.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fhanded%2Feuler_to_quat_lh.h&lang=ru#line-93) · [LMX adapter: math.lm2:26561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26561)
@@ -1033,14 +1033,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_euler_zxy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L26656)
+- [`math.linear\glms_euler_zxy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L26656)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке z x y правой рукой (шаг крена по рысканию)
 
   **Форма вызова [`glms_euler_zxy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L26656):**
 
   ```lm2
-  math\linear\cglm\glms_euler_zxy_quat_rh(input_angles)
+  math.linear\cglm\glms_euler_zxy_quat_rh(input_angles)
   ```
 
   **Реализация в заголовке:** [euler_to_quat_rh.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fhanded%2Feuler_to_quat_rh.h&lang=ru#line-93) · [LMX adapter: math.lm2:26561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26561)
@@ -1053,7 +1053,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L26663)
+- [`math.linear\glms_euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L26663)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке z y x (поворот по тангажу по рысканию)
 
@@ -1062,7 +1062,7 @@
   **Форма вызова [`glms_euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L26663):**
 
   ```lm2
-  math\linear\cglm\glms_euler_zyx_quat(input_angles)
+  math.linear\cglm\glms_euler_zyx_quat(input_angles)
   ```
 
   **Реализация в заголовке:** [euler.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Feuler.h&lang=ru#line-242) · [LMX adapter: math.lm2:26561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26561)
@@ -1075,14 +1075,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_euler_zyx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L26669)
+- [`math.linear\glms_euler_zyx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L26669)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке z y x левой рукой (по тангажу по рысканию)
 
   **Форма вызова [`glms_euler_zyx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L26669):**
 
   ```lm2
-  math\linear\cglm\glms_euler_zyx_quat_lh(input_angles)
+  math.linear\cglm\glms_euler_zyx_quat_lh(input_angles)
   ```
 
   **Реализация в заголовке:** [euler_to_quat_lh.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fhanded%2Feuler_to_quat_lh.h&lang=ru#line-108) · [LMX adapter: math.lm2:26561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26561)
@@ -1095,14 +1095,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_euler_zyx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L26675)
+- [`math.linear\glms_euler_zyx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L26675)
 
   создает кватернион NEW, используя углы поворота, и выполняет вращения в порядке z y x правой рукой (рыскание по тангажу)
 
   **Форма вызова [`glms_euler_zyx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L26675):**
 
   ```lm2
-  math\linear\cglm\glms_euler_zyx_quat_rh(input_angles)
+  math.linear\cglm\glms_euler_zyx_quat_rh(input_angles)
   ```
 
   **Реализация в заголовке:** [euler_to_quat_rh.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fhanded%2Feuler_to_quat_rh.h&lang=ru#line-108) · [LMX adapter: math.lm2:26561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26561)
@@ -1115,12 +1115,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L12033)
+- [`math.linear\glms_mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L12033)
 
   **Форма вызова [`glms_mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L12033):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_quat(input_m)
+  math.linear\cglm\glms_mat3_quat(input_m)
   ```
 
   **Реализация в заголовке:** [mat3.h:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3.h&lang=ru#line-191) · [LMX adapter: math.lm2:12028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12028)
@@ -1133,12 +1133,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L12603)
+- [`math.linear\glms_mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L12603)
 
   **Форма вызова [`glms_mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L12603):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_quat(input_m)
+  math.linear\cglm\glms_mat4_quat(input_m)
   ```
 
   **Реализация в заголовке:** [mat4.h:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=ru#line-300) · [LMX adapter: math.lm2:12598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12598)
@@ -1151,12 +1151,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L28705)
+- [`math.linear\glms_quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L28705)
 
   **Форма вызова [`glms_quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L28705):**
 
   ```lm2
-  math\linear\cglm\glms_quat_mat3(input_q)
+  math.linear\cglm\glms_quat_mat3(input_q)
   ```
 
   **Реализация в заголовке:** [quat.h:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-372) · [LMX adapter: math.lm2:28700](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28700)
@@ -1169,12 +1169,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L28711)
+- [`math.linear\glms_quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L28711)
 
   **Форма вызова [`glms_quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L28711):**
 
   ```lm2
-  math\linear\cglm\glms_quat_mat3t(input_q)
+  math.linear\cglm\glms_quat_mat3t(input_q)
   ```
 
   **Реализация в заголовке:** [quat.h:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-386) · [LMX adapter: math.lm2:28700](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28700)
@@ -1187,12 +1187,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L28720)
+- [`math.linear\glms_quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L28720)
 
   **Форма вызова [`glms_quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L28720):**
 
   ```lm2
-  math\linear\cglm\glms_quat_mat4(input_q)
+  math.linear\cglm\glms_quat_mat4(input_q)
   ```
 
   **Реализация в заголовке:** [quat.h:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-344) · [LMX adapter: math.lm2:28715](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28715)
@@ -1205,12 +1205,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L28726)
+- [`math.linear\glms_quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L28726)
 
   **Форма вызова [`glms_quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L28726):**
 
   ```lm2
-  math\linear\cglm\glms_quat_mat4t(input_q)
+  math.linear\cglm\glms_quat_mat4t(input_q)
   ```
 
   **Реализация в заголовке:** [quat.h:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-358) · [LMX adapter: math.lm2:28715](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28715)
@@ -1223,12 +1223,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat4x4_from_quat`](../../docs/core_catalog/bindings/math.lm2#L33331)
+- [`math.linear\mat4x4_from_quat`](../../docs/core_catalog/bindings/math.lm2#L33331)
 
   **Форма вызова [`mat4x4_from_quat`](../../docs/core_catalog/bindings/math.lm2#L33331):**
 
   ```lm2
-  math\linear\linmath\mat4x4_from_quat(input_M input_q)
+  math.linear\linmath\mat4x4_from_quat(input_M input_q)
   ```
 
   **Реализация в заголовке:** [linmath.h:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-502) · [LMX adapter: math.lm2:33325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33325)
@@ -1241,12 +1241,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat4x4o_mul_quat`](../../docs/core_catalog/bindings/math.lm2#L33304)
+- [`math.linear\mat4x4o_mul_quat`](../../docs/core_catalog/bindings/math.lm2#L33304)
 
   **Форма вызова [`mat4x4o_mul_quat`](../../docs/core_catalog/bindings/math.lm2#L33304):**
 
   ```lm2
-  math\linear\linmath\mat4x4o_mul_quat(input_R input_M input_q)
+  math.linear\linmath\mat4x4o_mul_quat(input_R input_M input_q)
   ```
 
   **Реализация в заголовке:** [linmath.h:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-532) · [LMX adapter: math.lm2:33296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33296)
@@ -1259,14 +1259,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\qf16_to_matrix`](../../docs/core_catalog/bindings/math.lm2#L32585)
+- [`math.linear\qf16_to_matrix`](../../docs/core_catalog/bindings/math.lm2#L32585)
 
   Единичный кватернион к матрице вращения
 
   **Форма вызова [`qf16_to_matrix`](../../docs/core_catalog/bindings/math.lm2#L32585):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_to_matrix(input_dest input_q)
+  math.linear\libfixmatrix\qf16_to_matrix(input_dest input_q)
   ```
 
   **Реализация C:** [fixquat.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-124)
@@ -1279,12 +1279,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\quat_from_mat4x4`](../../docs/core_catalog/bindings/math.lm2#L33380)
+- [`math.linear\quat_from_mat4x4`](../../docs/core_catalog/bindings/math.lm2#L33380)
 
   **Форма вызова [`quat_from_mat4x4`](../../docs/core_catalog/bindings/math.lm2#L33380):**
 
   ```lm2
-  math\linear\linmath\quat_from_mat4x4(input_q input_M)
+  math.linear\linmath\quat_from_mat4x4(input_q input_M)
   ```
 
   **Реализация в заголовке:** [linmath.h:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-546) · [LMX adapter: math.lm2:33374](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33374)
@@ -1307,14 +1307,14 @@
 | `angle`, `axis`, `x`, `y`, `z` | Ось задаётся вектором либо тремя компонентами; угол поворота — в радианах. |
 | `s`, `power`, `weight` | Множитель, показатель степени либо вес усреднения; в `qf16_*` эти значения также имеют формат Q16.16. |
 
-- [`math\linear\quat`](../../docs/core_catalog/bindings/math.lm2#L23398)
+- [`math.linear\quat`](../../docs/core_catalog/bindings/math.lm2#L23398)
 
   создает кватернион NEW с отдельными компонентами оси
 
   **Форма вызова [`glm_quat`](../../docs/core_catalog/bindings/math.lm2#L23398):**
 
   ```lm2
-  math\linear\cglm\quat(input_q input_angle input_x input_y input_z)
+  math.linear\cglm\quat(input_q input_angle input_x input_y input_z)
   ```
 
   **Реализация в заголовке:** [quat.h:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-179) · [LMX adapter: math.lm2:23379](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23379)
@@ -1327,14 +1327,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\quat_add`](../../docs/core_catalog/bindings/math.lm2#L28464)
+- [`math.linear\quat_add`](../../docs/core_catalog/bindings/math.lm2#L28464)
 
   добавить (покомпонентно) два кватерниона и сохранить результат в dest
 
   **Форма вызова [`glm_quat_add`](../../docs/core_catalog/bindings/math.lm2#L28464):**
 
   ```lm2
-  math\linear\cglm\quat_add(input_p input_q input_dest)
+  math.linear\cglm\quat_add(input_p input_q input_dest)
   ```
 
   **Реализация в заголовке:** [quat.h:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-349) · [LMX adapter: math.lm2:28436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28436)
@@ -1347,14 +1347,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L28531)
+- [`math.linear\quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L28531)
 
   сопряженный кватернион
 
   **Форма вызова [`glm_quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L28531):**
 
   ```lm2
-  math\linear\cglm\quat_conjugate(input_q input_dest)
+  math.linear\cglm\quat_conjugate(input_q input_dest)
   ```
 
   **Реализация в заголовке:** [quat.h:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-321) · [LMX adapter: math.lm2:28501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28501)
@@ -1367,14 +1367,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\quat_dot`](../../docs/core_catalog/bindings/math.lm2#L28497)
+- [`math.linear\quat_dot`](../../docs/core_catalog/bindings/math.lm2#L28497)
 
   скалярное произведение двух кватернионов
 
   **Форма вызова [`glm_quat_dot`](../../docs/core_catalog/bindings/math.lm2#L28497):**
 
   ```lm2
-  math\linear\cglm\quat_dot(input_p input_q)
+  math.linear\cglm\quat_dot(input_p input_q)
   ```
 
   **Реализация в заголовке:** [quat.h:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-309) · [LMX adapter: math.lm2:28484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28484)
@@ -1387,14 +1387,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\quat_imag`](../../docs/core_catalog/bindings/math.lm2#L23559)
+- [`math.linear\quat_imag`](../../docs/core_catalog/bindings/math.lm2#L23559)
 
   возвращает мнимую часть кватерниона
 
   **Форма вызова [`glm_quat_imag`](../../docs/core_catalog/bindings/math.lm2#L23559):**
 
   ```lm2
-  math\linear\cglm\quat_imag(input_q input_dest)
+  math.linear\cglm\quat_imag(input_q input_dest)
   ```
 
   **Реализация в заголовке:** [quat.h:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-385) · [LMX adapter: math.lm2:23527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23527)
@@ -1407,14 +1407,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L28588)
+- [`math.linear\quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L28588)
 
   возвращает длину мнимой части кватерниона
 
   **Форма вызова [`glm_quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L28588):**
 
   ```lm2
-  math\linear\cglm\quat_imaglen(input_q)
+  math.linear\cglm\quat_imaglen(input_q)
   ```
 
   <a id="worked-capi_d746cf5d218f0b88"></a>
@@ -1423,7 +1423,7 @@
   Измерим отклонение результата `quat_imaglen` от опорного значения `reference`.
 
   ```lm2
-  float: observed := math\linear\cglm\quat_imaglen(q), difference := observed - reference
+  float: observed := math.linear\cglm\quat_imaglen(q), difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -1438,14 +1438,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L23566)
+- [`math.linear\quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L23566)
 
   возвращает нормализованную мнимую часть кватерниона
 
   **Форма вызова [`glm_quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L23566):**
 
   ```lm2
-  math\linear\cglm\quat_imagn(input_q input_dest)
+  math.linear\cglm\quat_imagn(input_q input_dest)
   ```
 
   **Реализация в заголовке:** [quat.h:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-398) · [LMX adapter: math.lm2:23527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23527)
@@ -1458,14 +1458,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\quat_inv`](../../docs/core_catalog/bindings/math.lm2#L28545)
+- [`math.linear\quat_inv`](../../docs/core_catalog/bindings/math.lm2#L28545)
 
   обратный ненулевому кватерниону
 
   **Форма вызова [`glm_quat_inv`](../../docs/core_catalog/bindings/math.lm2#L28545):**
 
   ```lm2
-  math\linear\cglm\quat_inv(input_q input_dest)
+  math.linear\cglm\quat_inv(input_q input_dest)
   ```
 
   **Реализация в заголовке:** [quat.h:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-334) · [LMX adapter: math.lm2:28501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28501)
@@ -1478,14 +1478,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\quat_mul`](../../docs/core_catalog/bindings/math.lm2#L28472)
+- [`math.linear\quat_mul`](../../docs/core_catalog/bindings/math.lm2#L28472)
 
   умножает два кватерниона и сохраняет результат в dest, это также называется произведением Гамильтона
 
   **Форма вызова [`glm_quat_mul`](../../docs/core_catalog/bindings/math.lm2#L28472):**
 
   ```lm2
-  math\linear\cglm\quat_mul(input_p input_q input_dest)
+  math.linear\cglm\quat_mul(input_p input_q input_dest)
   ```
 
   <details>
@@ -1506,14 +1506,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\quat_norm`](../../docs/core_catalog/bindings/math.lm2#L28594)
+- [`math.linear\quat_norm`](../../docs/core_catalog/bindings/math.lm2#L28594)
 
   возвращает норму (величину) кватерниона
 
   **Форма вызова [`glm_quat_norm`](../../docs/core_catalog/bindings/math.lm2#L28594):**
 
   ```lm2
-  math\linear\cglm\quat_norm(input_q)
+  math.linear\cglm\quat_norm(input_q)
   ```
 
   **Реализация в заголовке:** [quat.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-234) · [LMX adapter: math.lm2:28556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28556)
@@ -1526,14 +1526,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L28625)
+- [`math.linear\quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L28625)
 
   Макросы: GLM_QUAT_IDENTITY_INIT GLM_QUAT_IDENTITY
 
   **Форма вызова [`glm_quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L28625):**
 
   ```lm2
-  math\linear\cglm\quat_normalize(input_q)
+  math.linear\cglm\quat_normalize(input_q)
   ```
 
   <details>
@@ -1554,14 +1554,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\quat_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L28552)
+- [`math.linear\quat_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L28552)
 
   нормализовать кватернион и сохранить результат в dest
 
   **Форма вызова [`glm_quat_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L28552):**
 
   ```lm2
-  math\linear\cglm\quat_normalize_to(input_q input_dest)
+  math.linear\cglm\quat_normalize_to(input_q input_dest)
   ```
 
   **Реализация в заголовке:** [quat.h:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-246) · [LMX adapter: math.lm2:28501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28501)
@@ -1574,14 +1574,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\quat_real`](../../docs/core_catalog/bindings/math.lm2#L28600)
+- [`math.linear\quat_real`](../../docs/core_catalog/bindings/math.lm2#L28600)
 
   возвращает действительную часть кватерниона
 
   **Форма вызова [`glm_quat_real`](../../docs/core_catalog/bindings/math.lm2#L28600):**
 
   ```lm2
-  math\linear\cglm\quat_real(input_q)
+  math.linear\cglm\quat_real(input_q)
   ```
 
   **Реализация в заголовке:** [quat.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-373) · [LMX adapter: math.lm2:28556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28556)
@@ -1594,14 +1594,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\quat_sub`](../../docs/core_catalog/bindings/math.lm2#L28480)
+- [`math.linear\quat_sub`](../../docs/core_catalog/bindings/math.lm2#L28480)
 
   вычесть (покомпонентно) два кватерниона и сохранить результат в dest
 
   **Форма вызова [`glm_quat_sub`](../../docs/core_catalog/bindings/math.lm2#L28480):**
 
   ```lm2
-  math\linear\cglm\quat_sub(input_p input_q input_dest)
+  math.linear\cglm\quat_sub(input_p input_q input_dest)
   ```
 
   **Реализация в заголовке:** [quat.h:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-362) · [LMX adapter: math.lm2:28436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28436)
@@ -1614,14 +1614,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\quatv`](../../docs/core_catalog/bindings/math.lm2#L23442)
+- [`math.linear\quatv`](../../docs/core_catalog/bindings/math.lm2#L23442)
 
   создает кватернион NEW с вектором оси
 
   **Форма вызова [`glm_quatv`](../../docs/core_catalog/bindings/math.lm2#L23442):**
 
   ```lm2
-  math\linear\cglm\quatv(input_q input_angle input_axis)
+  math.linear\cglm\quatv(input_q input_angle input_axis)
   ```
 
   **Реализация в заголовке:** [quat.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-152) · [LMX adapter: math.lm2:23426](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23426)
@@ -1634,12 +1634,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\versor_print`](../../docs/core_catalog/bindings/math.lm2#L23374)
+- [`math.linear\versor_print`](../../docs/core_catalog/bindings/math.lm2#L23374)
 
   **Форма вызова [`glm_versor_print`](../../docs/core_catalog/bindings/math.lm2#L23374):**
 
   ```lm2
-  math\linear\cglm\versor_print(input_vec input_ostream)
+  math.linear\cglm\versor_print(input_vec input_ostream)
   ```
 
   **Реализация в заголовке:** [io.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fio.h&lang=ru#line-367) · [LMX adapter: math.lm2:23362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23362)
@@ -1652,12 +1652,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_quat`](../../docs/core_catalog/bindings/math.lm2#L23388)
+- [`math.linear\glmc_quat`](../../docs/core_catalog/bindings/math.lm2#L23388)
 
   **Форма вызова [`glmc_quat`](../../docs/core_catalog/bindings/math.lm2#L23388):**
 
   ```lm2
-  math\linear\cglm\glmc_quat(input_q input_angle input_x input_y input_z)
+  math.linear\cglm\glmc_quat(input_q input_angle input_x input_y input_z)
   ```
 
   **Реализация C:** [quat.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-31)
@@ -1670,12 +1670,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_quat_add`](../../docs/core_catalog/bindings/math.lm2#L28442)
+- [`math.linear\glmc_quat_add`](../../docs/core_catalog/bindings/math.lm2#L28442)
 
   **Форма вызова [`glmc_quat_add`](../../docs/core_catalog/bindings/math.lm2#L28442):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_add(input_p input_q input_dest)
+  math.linear\cglm\glmc_quat_add(input_p input_q input_dest)
   ```
 
   **Реализация C:** [quat.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-91)
@@ -1688,12 +1688,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L28506)
+- [`math.linear\glmc_quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L28506)
 
   **Форма вызова [`glmc_quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L28506):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_conjugate(input_q input_dest)
+  math.linear\cglm\glmc_quat_conjugate(input_q input_dest)
   ```
 
   **Реализация C:** [quat.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-79)
@@ -1706,12 +1706,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_quat_dot`](../../docs/core_catalog/bindings/math.lm2#L28490)
+- [`math.linear\glmc_quat_dot`](../../docs/core_catalog/bindings/math.lm2#L28490)
 
   **Форма вызова [`glmc_quat_dot`](../../docs/core_catalog/bindings/math.lm2#L28490):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_dot(input_p input_q)
+  math.linear\cglm\glmc_quat_dot(input_p input_q)
   ```
 
   **Реализация C:** [quat.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-73)
@@ -1724,12 +1724,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_quat_imag`](../../docs/core_catalog/bindings/math.lm2#L23539)
+- [`math.linear\glmc_quat_imag`](../../docs/core_catalog/bindings/math.lm2#L23539)
 
   **Форма вызова [`glmc_quat_imag`](../../docs/core_catalog/bindings/math.lm2#L23539):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_imag(input_q input_dest)
+  math.linear\cglm\glmc_quat_imag(input_q input_dest)
   ```
 
   **Реализация C:** [quat.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-109)
@@ -1742,12 +1742,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L28566)
+- [`math.linear\glmc_quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L28566)
 
   **Форма вызова [`glmc_quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L28566):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_imaglen(input_q)
+  math.linear\cglm\glmc_quat_imaglen(input_q)
   ```
 
   **Реализация C:** [quat.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-121)
@@ -1760,12 +1760,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L23545)
+- [`math.linear\glmc_quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L23545)
 
   **Форма вызова [`glmc_quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L23545):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_imagn(input_q input_dest)
+  math.linear\cglm\glmc_quat_imagn(input_q input_dest)
   ```
 
   **Реализация C:** [quat.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-115)
@@ -1778,12 +1778,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_quat_inv`](../../docs/core_catalog/bindings/math.lm2#L28518)
+- [`math.linear\glmc_quat_inv`](../../docs/core_catalog/bindings/math.lm2#L28518)
 
   **Форма вызова [`glmc_quat_inv`](../../docs/core_catalog/bindings/math.lm2#L28518):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_inv(input_q input_dest)
+  math.linear\cglm\glmc_quat_inv(input_q input_dest)
   ```
 
   **Реализация C:** [quat.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-85)
@@ -1796,12 +1796,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_quat_mul`](../../docs/core_catalog/bindings/math.lm2#L28449)
+- [`math.linear\glmc_quat_mul`](../../docs/core_catalog/bindings/math.lm2#L28449)
 
   **Форма вызова [`glmc_quat_mul`](../../docs/core_catalog/bindings/math.lm2#L28449):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_mul(input_p input_q input_dest)
+  math.linear\cglm\glmc_quat_mul(input_p input_q input_dest)
   ```
 
   **Реализация C:** [quat.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-139)
@@ -1814,12 +1814,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_quat_norm`](../../docs/core_catalog/bindings/math.lm2#L28571)
+- [`math.linear\glmc_quat_norm`](../../docs/core_catalog/bindings/math.lm2#L28571)
 
   **Форма вызова [`glmc_quat_norm`](../../docs/core_catalog/bindings/math.lm2#L28571):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_norm(input_q)
+  math.linear\cglm\glmc_quat_norm(input_q)
   ```
 
   **Реализация C:** [quat.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-55)
@@ -1832,12 +1832,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L28613)
+- [`math.linear\glmc_quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L28613)
 
   **Форма вызова [`glmc_quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L28613):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_normalize(input_q)
+  math.linear\cglm\glmc_quat_normalize(input_q)
   ```
 
   **Реализация C:** [quat.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-67)
@@ -1850,12 +1850,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_quat_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L28524)
+- [`math.linear\glmc_quat_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L28524)
 
   **Форма вызова [`glmc_quat_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L28524):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_normalize_to(input_q input_dest)
+  math.linear\cglm\glmc_quat_normalize_to(input_q input_dest)
   ```
 
   **Реализация C:** [quat.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-61)
@@ -1868,12 +1868,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_quat_real`](../../docs/core_catalog/bindings/math.lm2#L28576)
+- [`math.linear\glmc_quat_real`](../../docs/core_catalog/bindings/math.lm2#L28576)
 
   **Форма вызова [`glmc_quat_real`](../../docs/core_catalog/bindings/math.lm2#L28576):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_real(input_q)
+  math.linear\cglm\glmc_quat_real(input_q)
   ```
 
   **Реализация C:** [quat.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-103)
@@ -1886,12 +1886,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_quat_sub`](../../docs/core_catalog/bindings/math.lm2#L28456)
+- [`math.linear\glmc_quat_sub`](../../docs/core_catalog/bindings/math.lm2#L28456)
 
   **Форма вызова [`glmc_quat_sub`](../../docs/core_catalog/bindings/math.lm2#L28456):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_sub(input_p input_q input_dest)
+  math.linear\cglm\glmc_quat_sub(input_p input_q input_dest)
   ```
 
   **Реализация C:** [quat.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-97)
@@ -1904,12 +1904,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_quatv`](../../docs/core_catalog/bindings/math.lm2#L23434)
+- [`math.linear\glmc_quatv`](../../docs/core_catalog/bindings/math.lm2#L23434)
 
   **Форма вызова [`glmc_quatv`](../../docs/core_catalog/bindings/math.lm2#L23434):**
 
   ```lm2
-  math\linear\cglm\glmc_quatv(input_q input_angle input_axis)
+  math.linear\cglm\glmc_quatv(input_q input_angle input_axis)
   ```
 
   **Реализация C:** [quat.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-37)
@@ -1922,12 +1922,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_versor_print`](../../docs/core_catalog/bindings/math.lm2#L23368)
+- [`math.linear\glmc_versor_print`](../../docs/core_catalog/bindings/math.lm2#L23368)
 
   **Форма вызова [`glmc_versor_print`](../../docs/core_catalog/bindings/math.lm2#L23368):**
 
   ```lm2
-  math\linear\cglm\glmc_versor_print(input_vec input_ostream)
+  math.linear\cglm\glmc_versor_print(input_vec input_ostream)
   ```
 
   **Реализация C:** [io.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fio.c&lang=ru#line-43)
@@ -1940,7 +1940,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_quat`](../../docs/core_catalog/bindings/math.lm2#L8856)
+- [`math.linear\glms_quat`](../../docs/core_catalog/bindings/math.lm2#L8856)
 
   создает кватернион NEW с отдельными компонентами оси
 
@@ -1949,7 +1949,7 @@
   **Форма вызова [`glms_quat`](../../docs/core_catalog/bindings/math.lm2#L8856):**
 
   ```lm2
-  math\linear\cglm\glms_quat(input_angle input_x input_y input_z)
+  math.linear\cglm\glms_quat(input_angle input_x input_y input_z)
   ```
 
   **Реализация в заголовке:** [quat.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-150) · [LMX adapter: math.lm2:8846](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-8846)
@@ -1962,7 +1962,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_quat_`](../../docs/core_catalog/bindings/math.lm2#L9813)
+- [`math.linear\glms_quat_`](../../docs/core_catalog/bindings/math.lm2#L9813)
 
   придает значение идентичности
 
@@ -1971,7 +1971,7 @@
   **Форма вызова [`glms_quat_`](../../docs/core_catalog/bindings/math.lm2#L9813):**
 
   ```lm2
-  math\linear\cglm\glms_quat_(input_arg1)
+  math.linear\cglm\glms_quat_(input_arg1)
   ```
 
   <details>
@@ -2021,12 +2021,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_quat_add`](../../docs/core_catalog/bindings/math.lm2#L28636)
+- [`math.linear\glms_quat_add`](../../docs/core_catalog/bindings/math.lm2#L28636)
 
   **Форма вызова [`glms_quat_add`](../../docs/core_catalog/bindings/math.lm2#L28636):**
 
   ```lm2
-  math\linear\cglm\glms_quat_add(input_p input_q)
+  math.linear\cglm\glms_quat_add(input_p input_q)
   ```
 
   **Реализация в заголовке:** [quat.h:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-246) · [LMX adapter: math.lm2:28630](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28630)
@@ -2039,12 +2039,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L28667)
+- [`math.linear\glms_quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L28667)
 
   **Форма вызова [`glms_quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L28667):**
 
   ```lm2
-  math\linear\cglm\glms_quat_conjugate(input_q)
+  math.linear\cglm\glms_quat_conjugate(input_q)
   ```
 
   **Реализация в заголовке:** [quat.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-217) · [LMX adapter: math.lm2:28662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28662)
@@ -2057,12 +2057,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_quat_dot`](../../docs/core_catalog/bindings/math.lm2#L28658)
+- [`math.linear\glms_quat_dot`](../../docs/core_catalog/bindings/math.lm2#L28658)
 
   **Форма вызова [`glms_quat_dot`](../../docs/core_catalog/bindings/math.lm2#L28658):**
 
   ```lm2
-  math\linear\cglm\glms_quat_dot(input_p input_q)
+  math.linear\cglm\glms_quat_dot(input_p input_q)
   ```
 
   **Реализация в заголовке:** [quat.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-205) · [LMX adapter: math.lm2:28652](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28652)
@@ -2075,12 +2075,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L28691)
+- [`math.linear\glms_quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L28691)
 
   **Форма вызова [`glms_quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L28691):**
 
   ```lm2
-  math\linear\cglm\glms_quat_imaglen(input_q)
+  math.linear\cglm\glms_quat_imaglen(input_q)
   ```
 
   **Реализация в заголовке:** [quat.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-287) · [LMX adapter: math.lm2:28681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28681)
@@ -2093,12 +2093,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L28740)
+- [`math.linear\glms_quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L28740)
 
   **Форма вызова [`glms_quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L28740):**
 
   ```lm2
-  math\linear\cglm\glms_quat_imagn(input_q)
+  math.linear\cglm\glms_quat_imagn(input_q)
   ```
 
   **Реализация в заголовке:** [quat.h:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-274) · [LMX adapter: math.lm2:28730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28730)
@@ -2111,12 +2111,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_quat_inv`](../../docs/core_catalog/bindings/math.lm2#L28672)
+- [`math.linear\glms_quat_inv`](../../docs/core_catalog/bindings/math.lm2#L28672)
 
   **Форма вызова [`glms_quat_inv`](../../docs/core_catalog/bindings/math.lm2#L28672):**
 
   ```lm2
-  math\linear\cglm\glms_quat_inv(input_q)
+  math.linear\cglm\glms_quat_inv(input_q)
   ```
 
   **Реализация в заголовке:** [quat.h:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-231) · [LMX adapter: math.lm2:28662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28662)
@@ -2129,12 +2129,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_quat_mul`](../../docs/core_catalog/bindings/math.lm2#L28642)
+- [`math.linear\glms_quat_mul`](../../docs/core_catalog/bindings/math.lm2#L28642)
 
   **Форма вызова [`glms_quat_mul`](../../docs/core_catalog/bindings/math.lm2#L28642):**
 
   ```lm2
-  math\linear\cglm\glms_quat_mul(input_p input_q)
+  math.linear\cglm\glms_quat_mul(input_p input_q)
   ```
 
   **Реализация в заголовке:** [quat.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-330) · [LMX adapter: math.lm2:28630](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28630)
@@ -2147,12 +2147,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_quat_norm`](../../docs/core_catalog/bindings/math.lm2#L28696)
+- [`math.linear\glms_quat_norm`](../../docs/core_catalog/bindings/math.lm2#L28696)
 
   **Форма вызова [`glms_quat_norm`](../../docs/core_catalog/bindings/math.lm2#L28696):**
 
   ```lm2
-  math\linear\cglm\glms_quat_norm(input_q)
+  math.linear\cglm\glms_quat_norm(input_q)
   ```
 
   **Реализация в заголовке:** [quat.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-178) · [LMX adapter: math.lm2:28681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28681)
@@ -2165,12 +2165,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L28677)
+- [`math.linear\glms_quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L28677)
 
   **Форма вызова [`glms_quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L28677):**
 
   ```lm2
-  math\linear\cglm\glms_quat_normalize(input_q)
+  math.linear\cglm\glms_quat_normalize(input_q)
   ```
 
   **Реализация в заголовке:** [quat.h:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-190) · [LMX adapter: math.lm2:28662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28662)
@@ -2183,12 +2183,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_quat_sub`](../../docs/core_catalog/bindings/math.lm2#L28648)
+- [`math.linear\glms_quat_sub`](../../docs/core_catalog/bindings/math.lm2#L28648)
 
   **Форма вызова [`glms_quat_sub`](../../docs/core_catalog/bindings/math.lm2#L28648):**
 
   ```lm2
-  math\linear\cglm\glms_quat_sub(input_p input_q)
+  math.linear\cglm\glms_quat_sub(input_p input_q)
   ```
 
   **Реализация в заголовке:** [quat.h:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-261) · [LMX adapter: math.lm2:28630](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28630)
@@ -2201,7 +2201,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_quatv`](../../docs/core_catalog/bindings/math.lm2#L14033)
+- [`math.linear\glms_quatv`](../../docs/core_catalog/bindings/math.lm2#L14033)
 
   создает кватернион NEW с вектором оси
 
@@ -2210,7 +2210,7 @@
   **Форма вызова [`glms_quatv`](../../docs/core_catalog/bindings/math.lm2#L14033):**
 
   ```lm2
-  math\linear\cglm\glms_quatv(input_angle input_axis)
+  math.linear\cglm\glms_quatv(input_angle input_axis)
   ```
 
   **Реализация в заголовке:** [quat.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-133) · [LMX adapter: math.lm2:14024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-14024)
@@ -2223,12 +2223,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_versor_print`](../../docs/core_catalog/bindings/math.lm2#L23698)
+- [`math.linear\glms_versor_print`](../../docs/core_catalog/bindings/math.lm2#L23698)
 
   **Форма вызова [`glms_versor_print`](../../docs/core_catalog/bindings/math.lm2#L23698):**
 
   ```lm2
-  math\linear\cglm\glms_versor_print(input_vec input_ostream)
+  math.linear\cglm\glms_versor_print(input_vec input_ostream)
   ```
 
   **Реализация в заголовке:** [io.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fio.h&lang=ru#line-91) · [LMX adapter: math.lm2:23692](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23692)
@@ -2241,14 +2241,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\qf16_add`](../../docs/core_catalog/bindings/math.lm2#L32669)
+- [`math.linear\qf16_add`](../../docs/core_catalog/bindings/math.lm2#L32669)
 
   Добавьте два кватерниона, dest = q + r
 
   **Форма вызова [`qf16_add`](../../docs/core_catalog/bindings/math.lm2#L32669):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_add(input_dest input_q input_r)
+  math.linear\libfixmatrix\qf16_add(input_dest input_q input_r)
   ```
 
   **Реализация C:** [fixquat.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-25)
@@ -2261,14 +2261,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\qf16_avg`](../../docs/core_catalog/bindings/math.lm2#L32695)
+- [`math.linear\qf16_avg`](../../docs/core_catalog/bindings/math.lm2#L32695)
 
   Средневзвешенное значение двух кватернионов. Думайте об этом как q = w * q1 + (1 - w) * q2, но внутренний алгоритм учитывает отношения.
 
   **Форма вызова [`qf16_avg`](../../docs/core_catalog/bindings/math.lm2#L32695):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_avg(input_dest input_q1 input_q2 input_weight)
+  math.linear\libfixmatrix\qf16_avg(input_dest input_q1 input_q2 input_weight)
   ```
 
   <details>
@@ -2288,14 +2288,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\qf16_conj`](../../docs/core_catalog/bindings/math.lm2#L32612)
+- [`math.linear\qf16_conj`](../../docs/core_catalog/bindings/math.lm2#L32612)
 
   Сопряженное кватерниона
 
   **Форма вызова [`qf16_conj`](../../docs/core_catalog/bindings/math.lm2#L32612):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_conj(input_dest input_q)
+  math.linear\libfixmatrix\qf16_conj(input_dest input_q)
   ```
 
   **Реализация C:** [fixquat.c:5](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-5)
@@ -2308,14 +2308,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\qf16_div_s`](../../docs/core_catalog/bindings/math.lm2#L32646)
+- [`math.linear\qf16_div_s`](../../docs/core_catalog/bindings/math.lm2#L32646)
 
   Разделить кватернион на скаляр
 
   **Форма вызова [`qf16_div_s`](../../docs/core_catalog/bindings/math.lm2#L32646):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_div_s(input_dest input_q input_s)
+  math.linear\libfixmatrix\qf16_div_s(input_dest input_q input_s)
   ```
 
   **Реализация C:** [fixquat.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-43)
@@ -2328,14 +2328,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\qf16_dot`](../../docs/core_catalog/bindings/math.lm2#L32894)
+- [`math.linear\qf16_dot`](../../docs/core_catalog/bindings/math.lm2#L32894)
 
   Скалярное произведение двух кватернионов
 
   **Форма вызова [`qf16_dot`](../../docs/core_catalog/bindings/math.lm2#L32894):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_dot(input_q input_r)
+  math.linear\libfixmatrix\qf16_dot(input_q input_r)
   ```
 
   **Реализация C:** [fixquat.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-51)
@@ -2348,12 +2348,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\qf16_from_v3d`](../../docs/core_catalog/bindings/math.lm2#L32722)
+- [`math.linear\qf16_from_v3d`](../../docs/core_catalog/bindings/math.lm2#L32722)
 
   **Форма вызова [`qf16_from_v3d`](../../docs/core_catalog/bindings/math.lm2#L32722):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_from_v3d(input_q input_v input_a)
+  math.linear\libfixmatrix\qf16_from_v3d(input_q input_v input_a)
   ```
 
   **Реализация в заголовке:** [fixquat.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-58) · [LMX adapter: math.lm2:32714](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32714)
@@ -2366,14 +2366,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\qf16_mul`](../../docs/core_catalog/bindings/math.lm2#L32679)
+- [`math.linear\qf16_mul`](../../docs/core_catalog/bindings/math.lm2#L32679)
 
   Умножьте два кватерниона, dest = q * r.
 
   **Форма вызова [`qf16_mul`](../../docs/core_catalog/bindings/math.lm2#L32679):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_mul(input_dest input_q input_r)
+  math.linear\libfixmatrix\qf16_mul(input_dest input_q input_r)
   ```
 
   <details>
@@ -2393,14 +2393,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\qf16_mul_s`](../../docs/core_catalog/bindings/math.lm2#L32654)
+- [`math.linear\qf16_mul_s`](../../docs/core_catalog/bindings/math.lm2#L32654)
 
   Умножить кватернион на скаляр
 
   **Форма вызова [`qf16_mul_s`](../../docs/core_catalog/bindings/math.lm2#L32654):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_mul_s(input_dest input_q input_s)
+  math.linear\libfixmatrix\qf16_mul_s(input_dest input_q input_s)
   ```
 
   **Реализация C:** [fixquat.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-34)
@@ -2413,14 +2413,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\qf16_norm`](../../docs/core_catalog/bindings/math.lm2#L32881)
+- [`math.linear\qf16_norm`](../../docs/core_catalog/bindings/math.lm2#L32881)
 
   Кватернионная норма
 
   **Форма вызова [`qf16_norm`](../../docs/core_catalog/bindings/math.lm2#L32881):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_norm(input_q)
+  math.linear\libfixmatrix\qf16_norm(input_q)
   ```
 
   **Реализация C:** [fixquat.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-57)
@@ -2433,14 +2433,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\qf16_normalize`](../../docs/core_catalog/bindings/math.lm2#L32619)
+- [`math.linear\qf16_normalize`](../../docs/core_catalog/bindings/math.lm2#L32619)
 
   Нормализовать кватернион
 
   **Форма вызова [`qf16_normalize`](../../docs/core_catalog/bindings/math.lm2#L32619):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_normalize(input_dest input_q)
+  math.linear\libfixmatrix\qf16_normalize(input_dest input_q)
   ```
 
   **Реализация C:** [fixquat.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-63)
@@ -2453,14 +2453,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\qf16_pow`](../../docs/core_catalog/bindings/math.lm2#L32633)
+- [`math.linear\qf16_pow`](../../docs/core_catalog/bindings/math.lm2#L32633)
 
   Степень кватерниона (возведение в степень)
 
   **Форма вызова [`qf16_pow`](../../docs/core_catalog/bindings/math.lm2#L32633):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_pow(input_dest input_q input_power)
+  math.linear\libfixmatrix\qf16_pow(input_dest input_q input_power)
   ```
 
   <details>
@@ -2480,12 +2480,12 @@
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math\linear\qf16_to_v3d`](../../docs/core_catalog/bindings/math.lm2#L32797)
+- [`math.linear\qf16_to_v3d`](../../docs/core_catalog/bindings/math.lm2#L32797)
 
   **Форма вызова [`qf16_to_v3d`](../../docs/core_catalog/bindings/math.lm2#L32797):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_to_v3d(input_v input_q)
+  math.linear\libfixmatrix\qf16_to_v3d(input_v input_q)
   ```
 
   **Реализация в заголовке:** [fixquat.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-66) · [LMX adapter: math.lm2:32791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32791)
@@ -2498,12 +2498,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\quat_conj`](../../docs/core_catalog/bindings/math.lm2#L33391)
+- [`math.linear\quat_conj`](../../docs/core_catalog/bindings/math.lm2#L33391)
 
   **Форма вызова [`quat_conj`](../../docs/core_catalog/bindings/math.lm2#L33391):**
 
   ```lm2
-  math\linear\linmath\quat_conj(input_r input_q)
+  math.linear\linmath\quat_conj(input_r input_q)
   ```
 
   **Реализация в заголовке:** [linmath.h:467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-467) · [LMX adapter: math.lm2:33385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33385)
@@ -2516,12 +2516,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\linmath\quat_mul`](../../docs/core_catalog/bindings/math.lm2#L33403)
+- [`math.linear\linmath\quat_mul`](../../docs/core_catalog/bindings/math.lm2#L33403)
 
   **Форма вызова [`quat_mul`](../../docs/core_catalog/bindings/math.lm2#L33403):**
 
   ```lm2
-  math\linear\linmath\quat_mul(input_r input_p input_q)
+  math.linear\linmath\quat_mul(input_r input_p input_q)
   ```
 
   **Реализация в заголовке:** [linmath.h:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-454) · [LMX adapter: math.lm2:33396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33396)
@@ -2534,12 +2534,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\quat_mul_vec3`](../../docs/core_catalog/bindings/math.lm2#L33483)
+- [`math.linear\quat_mul_vec3`](../../docs/core_catalog/bindings/math.lm2#L33483)
 
   **Форма вызова [`quat_mul_vec3`](../../docs/core_catalog/bindings/math.lm2#L33483):**
 
   ```lm2
-  math\linear\linmath\quat_mul_vec3(input_r input_q input_v)
+  math.linear\linmath\quat_mul_vec3(input_r input_q input_v)
   ```
 
   **Реализация в заголовке:** [linmath.h:482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-482) · [LMX adapter: math.lm2:33475](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33475)
@@ -2563,14 +2563,14 @@
 | `angle` | Угол поворота в радианах. |
 | `dest`, `r` | Результирующий вектор, кватернион или матрица соответствующего типа. |
 
-- [`math\linear\quat_angle`](../../docs/core_catalog/bindings/math.lm2#L28582)
+- [`math.linear\quat_angle`](../../docs/core_catalog/bindings/math.lm2#L28582)
 
   возвращает угол кватерниона
 
   **Форма вызова [`glm_quat_angle`](../../docs/core_catalog/bindings/math.lm2#L28582):**
 
   ```lm2
-  math\linear\cglm\quat_angle(input_q)
+  math.linear\cglm\quat_angle(input_q)
   ```
 
   <a id="worked-capi_10e69ae1930261cc"></a>
@@ -2579,7 +2579,7 @@
   Кватернион q задаёт поворот камеры на четверть оборота. Выразим угол в градусах.
 
   ```lm2
-  float: radians := math\linear\cglm\quat_angle(q), degrees := radians * 57.29578
+  float: radians := math.linear\cglm\quat_angle(q), degrees := radians * 57.29578
   ```
 
   Из 1,57 радиана получим примерно 90°.
@@ -2594,14 +2594,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\quat_axis`](../../docs/core_catalog/bindings/math.lm2#L23552)
+- [`math.linear\quat_axis`](../../docs/core_catalog/bindings/math.lm2#L23552)
 
   ось кватерниона
 
   **Форма вызова [`glm_quat_axis`](../../docs/core_catalog/bindings/math.lm2#L23552):**
 
   ```lm2
-  math\linear\cglm\quat_axis(input_q input_dest)
+  math.linear\cglm\quat_axis(input_q input_dest)
   ```
 
   **Реализация в заголовке:** [quat.h:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-437) · [LMX adapter: math.lm2:23527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23527)
@@ -2614,14 +2614,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\quat_for`](../../docs/core_catalog/bindings/math.lm2#L21628)
+- [`math.linear\quat_for`](../../docs/core_catalog/bindings/math.lm2#L21628)
 
   создает кватернион вращения взгляда
 
   **Форма вызова [`glm_quat_for`](../../docs/core_catalog/bindings/math.lm2#L21628):**
 
   ```lm2
-  math\linear\cglm\quat_for(input_dir input_up input_dest)
+  math.linear\cglm\quat_for(input_dir input_up input_dest)
   ```
 
   **Реализация в заголовке:** [quat.h:819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-819) · [LMX adapter: math.lm2:21613](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-21613)
@@ -2634,14 +2634,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\quat_forp`](../../docs/core_catalog/bindings/math.lm2#L21556)
+- [`math.linear\quat_forp`](../../docs/core_catalog/bindings/math.lm2#L21556)
 
   создает кватернион вращения взгляда, используя позиции источника и назначения. Суффикс p обозначает позицию
 
   **Форма вызова [`glm_quat_forp`](../../docs/core_catalog/bindings/math.lm2#L21556):**
 
   ```lm2
-  math\linear\cglm\quat_forp(input_from input_to input_up input_dest)
+  math.linear\cglm\quat_forp(input_from input_to input_up input_dest)
   ```
 
   **Реализация в заголовке:** [quat.h:844](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-844) · [LMX adapter: math.lm2:21539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-21539)
@@ -2654,14 +2654,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L21609)
+- [`math.linear\quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L21609)
 
   вычислить вращающий вектор кватерниона A в вектор B
 
   **Форма вызова [`glm_quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L21609):**
 
   ```lm2
-  math\linear\cglm\quat_from_vecs(input_a input_b input_dest)
+  math.linear\cglm\quat_from_vecs(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [quat.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-205) · [LMX adapter: math.lm2:21594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-21594)
@@ -2674,14 +2674,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\quat_look`](../../docs/core_catalog/bindings/math.lm2#L21816)
+- [`math.linear\quat_look`](../../docs/core_catalog/bindings/math.lm2#L21816)
 
   создает матрицу вида, используя кватернион в качестве ориентации камеры
 
   **Форма вызова [`glm_quat_look`](../../docs/core_catalog/bindings/math.lm2#L21816):**
 
   ```lm2
-  math\linear\cglm\quat_look(input_eye input_ori input_dest)
+  math.linear\cglm\quat_look(input_eye input_ori input_dest)
   ```
 
   **Реализация в заголовке:** [quat.h:801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-801) · [LMX adapter: math.lm2:21800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-21800)
@@ -2694,14 +2694,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L18111)
+- [`math.linear\quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L18111)
 
   повернуть существующую матрицу преобразования, используя кватернион
 
   **Форма вызова [`glm_quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L18111):**
 
   ```lm2
-  math\linear\cglm\quat_rotate(input_m input_q input_dest)
+  math.linear\cglm\quat_rotate(input_m input_q input_dest)
   ```
 
   **Реализация в заголовке:** [quat.h:887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-887) · [LMX adapter: math.lm2:18095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18095)
@@ -2714,14 +2714,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L18132)
+- [`math.linear\quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L18132)
 
   повернуть существующую матрицу преобразования, используя кватернион в точке поворота
 
   **Форма вызова [`glm_quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L18132):**
 
   ```lm2
-  math\linear\cglm\quat_rotate_at(input_m input_q input_pivot)
+  math.linear\cglm\quat_rotate_at(input_m input_q input_pivot)
   ```
 
   **Реализация в заголовке:** [quat.h:902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-902) · [LMX adapter: math.lm2:18116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18116)
@@ -2734,14 +2734,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L18140)
+- [`math.linear\quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L18140)
 
   повернуть матрицу преобразования NEW, используя кватернион в точке поворота
 
   **Форма вызова [`glm_quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L18140):**
 
   ```lm2
-  math\linear\cglm\quat_rotate_atm(input_m input_q input_pivot)
+  math.linear\cglm\quat_rotate_atm(input_m input_q input_pivot)
   ```
 
   <details>
@@ -2763,14 +2763,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L23590)
+- [`math.linear\quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L23590)
 
   повернуть вектор, используя кватернион
 
   **Форма вызова [`glm_quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L23590):**
 
   ```lm2
-  math\linear\cglm\quat_rotatev(input_q input_v input_dest)
+  math.linear\cglm\quat_rotatev(input_q input_v input_dest)
   ```
 
   **Реализация в заголовке:** [quat.h:859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-859) · [LMX adapter: math.lm2:23582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23582)
@@ -2783,12 +2783,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_quat_angle`](../../docs/core_catalog/bindings/math.lm2#L28561)
+- [`math.linear\glmc_quat_angle`](../../docs/core_catalog/bindings/math.lm2#L28561)
 
   **Форма вызова [`glmc_quat_angle`](../../docs/core_catalog/bindings/math.lm2#L28561):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_angle(input_q)
+  math.linear\cglm\glmc_quat_angle(input_q)
   ```
 
   **Реализация C:** [quat.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-127)
@@ -2801,12 +2801,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_quat_axis`](../../docs/core_catalog/bindings/math.lm2#L23533)
+- [`math.linear\glmc_quat_axis`](../../docs/core_catalog/bindings/math.lm2#L23533)
 
   **Форма вызова [`glmc_quat_axis`](../../docs/core_catalog/bindings/math.lm2#L23533):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_axis(input_q input_dest)
+  math.linear\cglm\glmc_quat_axis(input_q input_dest)
   ```
 
   **Реализация C:** [quat.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-133)
@@ -2819,12 +2819,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_quat_for`](../../docs/core_catalog/bindings/math.lm2#L21620)
+- [`math.linear\glmc_quat_for`](../../docs/core_catalog/bindings/math.lm2#L21620)
 
   **Форма вызова [`glmc_quat_for`](../../docs/core_catalog/bindings/math.lm2#L21620):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_for(input_dir input_up input_dest)
+  math.linear\cglm\glmc_quat_for(input_dir input_up input_dest)
   ```
 
   **Реализация C:** [quat.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-205)
@@ -2837,12 +2837,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_quat_forp`](../../docs/core_catalog/bindings/math.lm2#L21547)
+- [`math.linear\glmc_quat_forp`](../../docs/core_catalog/bindings/math.lm2#L21547)
 
   **Форма вызова [`glmc_quat_forp`](../../docs/core_catalog/bindings/math.lm2#L21547):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_forp(input_from input_to input_up input_dest)
+  math.linear\cglm\glmc_quat_forp(input_from input_to input_up input_dest)
   ```
 
   **Реализация C:** [quat.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-211)
@@ -2855,12 +2855,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L21601)
+- [`math.linear\glmc_quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L21601)
 
   **Форма вызова [`glmc_quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L21601):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_from_vecs(input_a input_b input_dest)
+  math.linear\cglm\glmc_quat_from_vecs(input_a input_b input_dest)
   ```
 
   **Реализация C:** [quat.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-49)
@@ -2873,12 +2873,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_quat_look`](../../docs/core_catalog/bindings/math.lm2#L21808)
+- [`math.linear\glmc_quat_look`](../../docs/core_catalog/bindings/math.lm2#L21808)
 
   **Форма вызова [`glmc_quat_look`](../../docs/core_catalog/bindings/math.lm2#L21808):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_look(input_eye input_ori input_dest)
+  math.linear\cglm\glmc_quat_look(input_eye input_ori input_dest)
   ```
 
   **Реализация C:** [quat.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-199)
@@ -2891,12 +2891,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L18103)
+- [`math.linear\glmc_quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L18103)
 
   **Форма вызова [`glmc_quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L18103):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_rotate(input_m input_q input_dest)
+  math.linear\cglm\glmc_quat_rotate(input_m input_q input_dest)
   ```
 
   **Реализация C:** [quat.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-223)
@@ -2909,12 +2909,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L18152)
+- [`math.linear\glmc_quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L18152)
 
   **Форма вызова [`glmc_quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L18152):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_rotate_at(input_model input_q input_pivot)
+  math.linear\cglm\glmc_quat_rotate_at(input_model input_q input_pivot)
   ```
 
   **Реализация C:** [quat.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-229)
@@ -2927,12 +2927,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L18124)
+- [`math.linear\glmc_quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L18124)
 
   **Форма вызова [`glmc_quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L18124):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_rotate_atm(input_m input_q input_pivot)
+  math.linear\cglm\glmc_quat_rotate_atm(input_m input_q input_pivot)
   ```
 
   **Реализация C:** [quat.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-235)
@@ -2945,12 +2945,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L23578)
+- [`math.linear\glmc_quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L23578)
 
   **Форма вызова [`glmc_quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L23578):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_rotatev(input_from input_to input_dest)
+  math.linear\cglm\glmc_quat_rotatev(input_from input_to input_dest)
   ```
 
   **Реализация C:** [quat.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-217)
@@ -2963,12 +2963,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_quat_angle`](../../docs/core_catalog/bindings/math.lm2#L28686)
+- [`math.linear\glms_quat_angle`](../../docs/core_catalog/bindings/math.lm2#L28686)
 
   **Форма вызова [`glms_quat_angle`](../../docs/core_catalog/bindings/math.lm2#L28686):**
 
   ```lm2
-  math\linear\cglm\glms_quat_angle(input_q)
+  math.linear\cglm\glms_quat_angle(input_q)
   ```
 
   **Реализация в заголовке:** [quat.h:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-298) · [LMX adapter: math.lm2:28681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28681)
@@ -2981,12 +2981,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_quat_axis`](../../docs/core_catalog/bindings/math.lm2#L28735)
+- [`math.linear\glms_quat_axis`](../../docs/core_catalog/bindings/math.lm2#L28735)
 
   **Форма вызова [`glms_quat_axis`](../../docs/core_catalog/bindings/math.lm2#L28735):**
 
   ```lm2
-  math\linear\cglm\glms_quat_axis(input_q)
+  math.linear\cglm\glms_quat_axis(input_q)
   ```
 
   **Реализация в заголовке:** [quat.h:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-310) · [LMX adapter: math.lm2:28730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28730)
@@ -2999,12 +2999,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_quat_for`](../../docs/core_catalog/bindings/math.lm2#L26687)
+- [`math.linear\glms_quat_for`](../../docs/core_catalog/bindings/math.lm2#L26687)
 
   **Форма вызова [`glms_quat_for`](../../docs/core_catalog/bindings/math.lm2#L26687):**
 
   ```lm2
-  math\linear\cglm\glms_quat_for(input_dir input_up)
+  math.linear\cglm\glms_quat_for(input_dir input_up)
   ```
 
   **Реализация в заголовке:** [quat.h:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-502) · [LMX adapter: math.lm2:26679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26679)
@@ -3017,12 +3017,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_quat_forp`](../../docs/core_catalog/bindings/math.lm2#L26868)
+- [`math.linear\glms_quat_forp`](../../docs/core_catalog/bindings/math.lm2#L26868)
 
   **Форма вызова [`glms_quat_forp`](../../docs/core_catalog/bindings/math.lm2#L26868):**
 
   ```lm2
-  math\linear\cglm\glms_quat_forp(input_from input_to input_up)
+  math.linear\cglm\glms_quat_forp(input_from input_to input_up)
   ```
 
   **Реализация в заголовке:** [quat.h:519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-519) · [LMX adapter: math.lm2:26858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26858)
@@ -3035,12 +3035,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L26511)
+- [`math.linear\glms_quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L26511)
 
   **Форма вызова [`glms_quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L26511):**
 
   ```lm2
-  math\linear\cglm\glms_quat_from_vecs(input_a input_b)
+  math.linear\cglm\glms_quat_from_vecs(input_a input_b)
   ```
 
   **Реализация в заголовке:** [quat.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-165) · [LMX adapter: math.lm2:26503](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26503)
@@ -3053,12 +3053,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_quat_look`](../../docs/core_catalog/bindings/math.lm2#L22464)
+- [`math.linear\glms_quat_look`](../../docs/core_catalog/bindings/math.lm2#L22464)
 
   **Форма вызова [`glms_quat_look`](../../docs/core_catalog/bindings/math.lm2#L22464):**
 
   ```lm2
-  math\linear\cglm\glms_quat_look(input_eye input_ori)
+  math.linear\cglm\glms_quat_look(input_eye input_ori)
   ```
 
   **Реализация в заголовке:** [quat.h:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-487) · [LMX adapter: math.lm2:22456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22456)
@@ -3071,12 +3071,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L19048)
+- [`math.linear\glms_quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L19048)
 
   **Форма вызова [`glms_quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L19048):**
 
   ```lm2
-  math\linear\cglm\glms_quat_rotate(input_m input_q)
+  math.linear\cglm\glms_quat_rotate(input_m input_q)
   ```
 
   **Реализация в заголовке:** [quat.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-549) · [LMX adapter: math.lm2:19039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19039)
@@ -3089,12 +3089,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L19064)
+- [`math.linear\glms_quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L19064)
 
   **Форма вызова [`glms_quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L19064):**
 
   ```lm2
-  math\linear\cglm\glms_quat_rotate_at(input_m input_q input_pivot)
+  math.linear\cglm\glms_quat_rotate_at(input_m input_q input_pivot)
   ```
 
   **Реализация в заголовке:** [quat.h:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-563) · [LMX adapter: math.lm2:19053](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19053)
@@ -3107,12 +3107,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L23723)
+- [`math.linear\glms_quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L23723)
 
   **Форма вызова [`glms_quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L23723):**
 
   ```lm2
-  math\linear\cglm\glms_quat_rotate_atm(input_q input_pivot)
+  math.linear\cglm\glms_quat_rotate_atm(input_q input_pivot)
   ```
 
   **Реализация в заголовке:** [quat.h:581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-581) · [LMX adapter: math.lm2:23716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23716)
@@ -3125,12 +3125,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L23734)
+- [`math.linear\glms_quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L23734)
 
   **Форма вызова [`glms_quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L23734):**
 
   ```lm2
-  math\linear\cglm\glms_quat_rotatev(input_q input_v)
+  math.linear\cglm\glms_quat_rotatev(input_q input_v)
   ```
 
   **Реализация в заголовке:** [quat.h:534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-534) · [LMX adapter: math.lm2:23727](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23727)
@@ -3143,14 +3143,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\qf16_from_axis_angle`](../../docs/core_catalog/bindings/math.lm2#L32710)
+- [`math.linear\qf16_from_axis_angle`](../../docs/core_catalog/bindings/math.lm2#L32710)
 
   Единичный кватернион от оси и угла. Ось должна иметь единичную длину и угол в радианах.
 
   **Форма вызова [`qf16_from_axis_angle`](../../docs/core_catalog/bindings/math.lm2#L32710):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_from_axis_angle(input_dest input_axis input_angle)
+  math.linear\libfixmatrix\qf16_from_axis_angle(input_dest input_axis input_angle)
   ```
 
   **Реализация C:** [fixquat.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-112)
@@ -3163,14 +3163,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\qf16_rotate`](../../docs/core_catalog/bindings/math.lm2#L32811)
+- [`math.linear\qf16_rotate`](../../docs/core_catalog/bindings/math.lm2#L32811)
 
   Поворот вектора с помощью кватерниона
 
   **Форма вызова [`qf16_rotate`](../../docs/core_catalog/bindings/math.lm2#L32811):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_rotate(input_dest input_q input_v)
+  math.linear\libfixmatrix\qf16_rotate(input_dest input_q input_v)
   ```
 
   **Реализация C:** [fixquat.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-142)
@@ -3183,12 +3183,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\linmath\quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L33369)
+- [`math.linear\linmath\quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L33369)
 
   **Форма вызова [`quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L33369):**
 
   ```lm2
-  math\linear\linmath\quat_rotate(input_r input_angle input_axis)
+  math.linear\linmath\quat_rotate(input_r input_angle input_axis)
   ```
 
   **Реализация в заголовке:** [linmath.h:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-474) · [LMX adapter: math.lm2:33361](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33361)
@@ -3213,16 +3213,16 @@
   LinmathQuaternionTurn:
       return: int
       run:
-          math\linear\linmath\vec3:
+          math.linear\linmath\vec3:
               axis := [0.0, 0.0, 1.0]
               direction := [1.0, 0.0, 0.0]
               turned := [0.0, 0.0, 0.0]
-          rotation :math\linear\linmath\quat [0.0, 0.0, 0.0, 1.0]
-          math\linear\linmath\quat_rotate(rotation 1.5707963267948966 axis)
-          math\linear\quat_mul_vec3(turned rotation direction)
-          Standard\assert(math\fabs(turned[0]) < 1e-6)
-          Standard\assert(math\fabs(turned[1] - 1.0) < 1e-6)
-          Standard\assert(math\fabs(turned[2]) < 1e-6)
+          rotation :math.linear\linmath\quat [0.0, 0.0, 0.0, 1.0]
+          math.linear\linmath\quat_rotate(rotation 1.5707963267948966 axis)
+          math.linear\quat_mul_vec3(turned rotation direction)
+          Standard\assert(math.fabs(turned[0]) < 1e-6)
+          Standard\assert(math.fabs(turned[1] - 1.0) < 1e-6)
+          Standard\assert(math.fabs(turned[2]) < 1e-6)
           Standard\puts("turned direction = (0, 1, 0)")
           return: 0
   ```
@@ -3240,14 +3240,14 @@
 | `q`, `src`, `dest` | Исходный кватернион и назначение при копировании; `identity` записывает единичный кватернион. |
 | `count` | Число кватернионов в массиве для `identity_array`. |
 
-- [`math\linear\quat_copy`](../../docs/core_catalog/bindings/math.lm2#L28538)
+- [`math.linear\quat_copy`](../../docs/core_catalog/bindings/math.lm2#L28538)
 
   скопировать кватернион в другой
 
   **Форма вызова [`glm_quat_copy`](../../docs/core_catalog/bindings/math.lm2#L28538):**
 
   ```lm2
-  math\linear\cglm\quat_copy(input_q input_dest)
+  math.linear\cglm\quat_copy(input_q input_dest)
   ```
 
   **Реализация в заголовке:** [quat.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-192) · [LMX adapter: math.lm2:28501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28501)
@@ -3260,14 +3260,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\quat_identity`](../../docs/core_catalog/bindings/math.lm2#L28619)
+- [`math.linear\quat_identity`](../../docs/core_catalog/bindings/math.lm2#L28619)
 
   придает значение идентичности
 
   **Форма вызова [`glm_quat_identity`](../../docs/core_catalog/bindings/math.lm2#L28619):**
 
   ```lm2
-  math\linear\cglm\quat_identity(input_q)
+  math.linear\cglm\quat_identity(input_q)
   ```
 
   <a id="worked-capi_17358ef8cfa21d14"></a>
@@ -3277,7 +3277,7 @@
 
   ```lm2
   if: hasItem
-      math\linear\cglm\quat_identity(q)
+      math.linear\cglm\quat_identity(q)
       calls += 1
   ```
 
@@ -3293,14 +3293,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L23522)
+- [`math.linear\quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L23522)
 
   создать кватернион идентификации каждого элемента данного array кватернионов
 
   **Форма вызова [`glm_quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L23522):**
 
   ```lm2
-  math\linear\cglm\quat_identity_array(input_q input_count)
+  math.linear\cglm\quat_identity_array(input_q input_count)
   ```
 
   **Реализация в заголовке:** [quat.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-116) · [LMX adapter: math.lm2:23509](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23509)
@@ -3313,14 +3313,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\quat_init`](../../docs/core_catalog/bindings/math.lm2#L23421)
+- [`math.linear\quat_init`](../../docs/core_catalog/bindings/math.lm2#L23421)
 
   инициализирует кватернион с необработанными значениями
 
   **Форма вызова [`glm_quat_init`](../../docs/core_catalog/bindings/math.lm2#L23421):**
 
   ```lm2
-  math\linear\cglm\quat_init(input_q input_x input_y input_z input_w)
+  math.linear\cglm\quat_init(input_q input_x input_y input_z input_w)
   ```
 
   **Реализация в заголовке:** [quat.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-136) · [LMX adapter: math.lm2:23402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23402)
@@ -3333,14 +3333,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\quat_make`](../../docs/core_catalog/bindings/math.lm2#L13034)
+- [`math.linear\quat_make`](../../docs/core_catalog/bindings/math.lm2#L13034)
 
   Создать кватернион из pointer
 
   **Форма вызова [`glm_quat_make`](../../docs/core_catalog/bindings/math.lm2#L13034):**
 
   ```lm2
-  math\linear\cglm\quat_make(input_src input_dest)
+  math.linear\cglm\quat_make(input_src input_dest)
   ```
 
   **Реализация в заголовке:** [quat.h:944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-944) · [LMX adapter: math.lm2:13021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-13021)
@@ -3353,12 +3353,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_quat_copy`](../../docs/core_catalog/bindings/math.lm2#L28512)
+- [`math.linear\glmc_quat_copy`](../../docs/core_catalog/bindings/math.lm2#L28512)
 
   **Форма вызова [`glmc_quat_copy`](../../docs/core_catalog/bindings/math.lm2#L28512):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_copy(input_q input_dest)
+  math.linear\cglm\glmc_quat_copy(input_q input_dest)
   ```
 
   **Реализация C:** [quat.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-43)
@@ -3371,12 +3371,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_quat_identity`](../../docs/core_catalog/bindings/math.lm2#L28608)
+- [`math.linear\glmc_quat_identity`](../../docs/core_catalog/bindings/math.lm2#L28608)
 
   **Форма вызова [`glmc_quat_identity`](../../docs/core_catalog/bindings/math.lm2#L28608):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_identity(input_q)
+  math.linear\cglm\glmc_quat_identity(input_q)
   ```
 
   **Реализация C:** [quat.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-13)
@@ -3389,12 +3389,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L23515)
+- [`math.linear\glmc_quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L23515)
 
   **Форма вызова [`glmc_quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L23515):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_identity_array(input_q input_count)
+  math.linear\cglm\glmc_quat_identity_array(input_q input_count)
   ```
 
   **Реализация C:** [quat.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-19)
@@ -3407,12 +3407,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_quat_init`](../../docs/core_catalog/bindings/math.lm2#L23411)
+- [`math.linear\glmc_quat_init`](../../docs/core_catalog/bindings/math.lm2#L23411)
 
   **Форма вызова [`glmc_quat_init`](../../docs/core_catalog/bindings/math.lm2#L23411):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_init(input_q input_x input_y input_z input_w)
+  math.linear\cglm\glmc_quat_init(input_q input_x input_y input_z input_w)
   ```
 
   **Реализация C:** [quat.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-25)
@@ -3425,12 +3425,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_quat_make`](../../docs/core_catalog/bindings/math.lm2#L13027)
+- [`math.linear\glmc_quat_make`](../../docs/core_catalog/bindings/math.lm2#L13027)
 
   **Форма вызова [`glmc_quat_make`](../../docs/core_catalog/bindings/math.lm2#L13027):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_make(input_src input_dest)
+  math.linear\cglm\glmc_quat_make(input_src input_dest)
   ```
 
   **Реализация C:** [quat.c:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-241)
@@ -3443,12 +3443,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_quat_identity`](../../docs/core_catalog/bindings/math.lm2#L23955)
+- [`math.linear\glms_quat_identity`](../../docs/core_catalog/bindings/math.lm2#L23955)
 
   **Форма вызова [`glms_quat_identity`](../../docs/core_catalog/bindings/math.lm2#L23955):**
 
   ```lm2
-  math\linear\cglm\glms_quat_identity()
+  math.linear\cglm\glms_quat_identity()
   ```
 
   **Реализация в заголовке:** [quat.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-82) · [LMX adapter: math.lm2:23950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23950)
@@ -3461,12 +3461,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L23711)
+- [`math.linear\glms_quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L23711)
 
   **Форма вызова [`glms_quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L23711):**
 
   ```lm2
-  math\linear\cglm\glms_quat_identity_array(input_q input_count)
+  math.linear\cglm\glms_quat_identity_array(input_q input_count)
   ```
 
   **Реализация в заголовке:** [quat.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-98) · [LMX adapter: math.lm2:23703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23703)
@@ -3479,12 +3479,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_quat_init`](../../docs/core_catalog/bindings/math.lm2#L9789)
+- [`math.linear\glms_quat_init`](../../docs/core_catalog/bindings/math.lm2#L9789)
 
   **Форма вызова [`glms_quat_init`](../../docs/core_catalog/bindings/math.lm2#L9789):**
 
   ```lm2
-  math\linear\cglm\glms_quat_init(input_x input_y input_z input_w)
+  math.linear\cglm\glms_quat_init(input_x input_y input_z input_w)
   ```
 
   **Реализация в заголовке:** [quat.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-118) · [LMX adapter: math.lm2:9777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9777)
@@ -3497,12 +3497,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_quat_make`](../../docs/core_catalog/bindings/math.lm2#L8788)
+- [`math.linear\glms_quat_make`](../../docs/core_catalog/bindings/math.lm2#L8788)
 
   **Форма вызова [`glms_quat_make`](../../docs/core_catalog/bindings/math.lm2#L8788):**
 
   ```lm2
-  math\linear\cglm\glms_quat_make(input_src)
+  math.linear\cglm\glms_quat_make(input_src)
   ```
 
   **Реализация в заголовке:** [quat.h:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-595) · [LMX adapter: math.lm2:8782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-8782)
@@ -3515,12 +3515,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\linmath\quat_identity`](../../docs/core_catalog/bindings/math.lm2#L33695)
+- [`math.linear\linmath\quat_identity`](../../docs/core_catalog/bindings/math.lm2#L33695)
 
   **Форма вызова [`quat_identity`](../../docs/core_catalog/bindings/math.lm2#L33695):**
 
   ```lm2
-  math\linear\linmath\quat_identity(input_q)
+  math.linear\linmath\quat_identity(input_q)
   ```
 
   **Реализация в заголовке:** [linmath.h:449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-449) · [LMX adapter: math.lm2:33691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33691)
@@ -3542,14 +3542,14 @@
 | `t` | Параметр интерполяции: 0 соответствует первому, 1 — второму кватерниону. |
 | `dest` | Результат интерполяции; `glms_*` возвращает его значением. |
 
-- [`math\linear\quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L23621)
+- [`math.linear\quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L23621)
 
   интерполирует между двумя кватернионами, используя линейную интерполяцию (LERP)
 
   **Форма вызова [`glm_quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L23621):**
 
   ```lm2
-  math\linear\cglm\quat_lerp(input_from input_to input_t input_dest)
+  math.linear\cglm\quat_lerp(input_from input_to input_t input_dest)
   ```
 
   **Реализация в заголовке:** [quat.h:659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-659) · [LMX adapter: math.lm2:23595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23595)
@@ -3562,14 +3562,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L23630)
+- [`math.linear\quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L23630)
 
   интерполирует между двумя кватернионами, используя линейную интерполяцию (LERP)
 
   **Форма вызова [`glm_quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L23630):**
 
   ```lm2
-  math\linear\cglm\quat_lerpc(input_from input_to input_t input_dest)
+  math.linear\cglm\quat_lerpc(input_from input_to input_t input_dest)
   ```
 
   **Реализация в заголовке:** [quat.h:674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-674) · [LMX adapter: math.lm2:23595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23595)
@@ -3582,14 +3582,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L23640)
+- [`math.linear\quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L23640)
 
   интерполирует между двумя кватернионами, выбирая кратчайший путь вращения, используя нормализованную линейную интерполяцию (NLERP)
 
   **Форма вызова [`glm_quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L23640):**
 
   ```lm2
-  math\linear\cglm\quat_nlerp(input_from input_to input_t input_dest)
+  math.linear\cglm\quat_nlerp(input_from input_to input_t input_dest)
   ```
 
   **Реализация в заголовке:** [quat.h:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-690) · [LMX adapter: math.lm2:23595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23595)
@@ -3602,14 +3602,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L23649)
+- [`math.linear\quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L23649)
 
   интерполирует между двумя кватернионами, используя сферическую линейную интерполяцию (SLERP)
 
   **Форма вызова [`glm_quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L23649):**
 
   ```lm2
-  math\linear\cglm\quat_slerp(input_from input_to input_t input_dest)
+  math.linear\cglm\quat_slerp(input_from input_to input_t input_dest)
   ```
 
   **Реализация в заголовке:** [quat.h:712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-712) · [LMX adapter: math.lm2:23595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23595)
@@ -3622,14 +3622,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L23658)
+- [`math.linear\quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L23658)
 
   интерполирует между двумя кватернионами, используя сферическую линейную интерполяцию (SLERP) и всегда выбирает длинный путь
 
   **Форма вызова [`glm_quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L23658):**
 
   ```lm2
-  math\linear\cglm\quat_slerp_longest(input_from input_to input_t input_dest)
+  math.linear\cglm\quat_slerp_longest(input_from input_to input_t input_dest)
   ```
 
   **Реализация в заголовке:** [quat.h:757](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-757) · [LMX adapter: math.lm2:23595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23595)
@@ -3642,12 +3642,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L23604)
+- [`math.linear\glmc_quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L23604)
 
   **Форма вызова [`glmc_quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L23604):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_lerp(input_from input_to input_t input_dest)
+  math.linear\cglm\glmc_quat_lerp(input_from input_to input_t input_dest)
   ```
 
   **Реализация C:** [quat.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-169)
@@ -3660,12 +3660,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L23612)
+- [`math.linear\glmc_quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L23612)
 
   **Форма вызова [`glmc_quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L23612):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_lerpc(input_from input_to input_t input_dest)
+  math.linear\cglm\glmc_quat_lerpc(input_from input_to input_t input_dest)
   ```
 
   **Реализация C:** [quat.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-175)
@@ -3678,12 +3678,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L23671)
+- [`math.linear\glmc_quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L23671)
 
   **Форма вызова [`glmc_quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L23671):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_nlerp(input_q input_r input_t input_dest)
+  math.linear\cglm\glmc_quat_nlerp(input_q input_r input_t input_dest)
   ```
 
   **Реализация C:** [quat.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-181)
@@ -3696,12 +3696,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L23679)
+- [`math.linear\glmc_quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L23679)
 
   **Форма вызова [`glmc_quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L23679):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_slerp(input_q input_r input_t input_dest)
+  math.linear\cglm\glmc_quat_slerp(input_q input_r input_t input_dest)
   ```
 
   **Реализация C:** [quat.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-187)
@@ -3714,12 +3714,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L23687)
+- [`math.linear\glmc_quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L23687)
 
   **Форма вызова [`glmc_quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L23687):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_slerp_longest(input_q input_r input_t input_dest)
+  math.linear\cglm\glmc_quat_slerp_longest(input_q input_r input_t input_dest)
   ```
 
   **Реализация C:** [quat.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-193)
@@ -3732,12 +3732,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L23747)
+- [`math.linear\glms_quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L23747)
 
   **Форма вызова [`glms_quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L23747):**
 
   ```lm2
-  math\linear\cglm\glms_quat_lerp(input_from input_to input_t)
+  math.linear\cglm\glms_quat_lerp(input_from input_to input_t)
   ```
 
   <a id="worked-capi_71b3229d8e8a0452"></a>
@@ -3747,12 +3747,12 @@
 
   ```lm2
   ReadGlmsQuatLerp:
-      from :math\linear\cglm\versors
-      to :math\linear\cglm\versors
+      from :math.linear\cglm\versors
+      to :math.linear\cglm\versors
       t :float
-      return: math\linear\cglm\versors
+      return: math.linear\cglm\versors
       run:
-          return: math\linear\cglm\glms_quat_lerp(from to t)
+          return: math.linear\cglm\glms_quat_lerp(from to t)
   ```
 
   При вызове `run` получим значение типа `versors`. Его можно передать следующему методу с таким же типом входа.
@@ -3767,12 +3767,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L23755)
+- [`math.linear\glms_quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L23755)
 
   **Форма вызова [`glms_quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L23755):**
 
   ```lm2
-  math\linear\cglm\glms_quat_lerpc(input_from input_to input_t)
+  math.linear\cglm\glms_quat_lerpc(input_from input_to input_t)
   ```
 
   **Реализация в заголовке:** [quat.h:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-420) · [LMX adapter: math.lm2:23739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23739)
@@ -3785,12 +3785,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L23765)
+- [`math.linear\glms_quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L23765)
 
   **Форма вызова [`glms_quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L23765):**
 
   ```lm2
-  math\linear\cglm\glms_quat_nlerp(input_from input_to input_t)
+  math.linear\cglm\glms_quat_nlerp(input_from input_to input_t)
   ```
 
   **Реализация в заголовке:** [quat.h:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-438) · [LMX adapter: math.lm2:23739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23739)
@@ -3803,12 +3803,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L23773)
+- [`math.linear\glms_quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L23773)
 
   **Форма вызова [`glms_quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L23773):**
 
   ```lm2
-  math\linear\cglm\glms_quat_slerp(input_from input_to input_t)
+  math.linear\cglm\glms_quat_slerp(input_from input_to input_t)
   ```
 
   **Реализация в заголовке:** [quat.h:455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-455) · [LMX adapter: math.lm2:23739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23739)
@@ -3821,12 +3821,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L23781)
+- [`math.linear\glms_quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L23781)
 
   **Форма вызова [`glms_quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L23781):**
 
   ```lm2
-  math\linear\cglm\glms_quat_slerp_longest(input_from input_to input_t)
+  math.linear\cglm\glms_quat_slerp_longest(input_from input_to input_t)
   ```
 
   **Реализация в заголовке:** [quat.h:472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-472) · [LMX adapter: math.lm2:23739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23739)

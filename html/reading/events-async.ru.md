@@ -1,40 +1,6 @@
 <details>
-<summary>Связанные материалы (181)</summary>
+<summary>Связанные материалы (147)</summary>
 
-- [LMX adapter: db.lm2:16844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16844)
-- [LMX adapter: db.lm2:17235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17235)
-- [LMX adapter: db.lm2:17266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17266)
-- [LMX adapter: db.lm2:17775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17775)
-- [LMX adapter: db.lm2:17845](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17845)
-- [LMX adapter: db.lm2:17857](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17857)
-- [LMX adapter: db.lm2:17869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17869)
-- [LMX adapter: db.lm2:17917](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17917)
-- [LMX adapter: db.lm2:19248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19248)
-- [LMX adapter: db.lm2:19342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19342)
-- [LMX adapter: net.lm2:1761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1761)
-- [LMX adapter: net.lm2:23115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23115)
-- [LMX adapter: net.lm2:23812](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23812)
-- [LMX adapter: net.lm2:26880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26880)
-- [LMX adapter: net.lm2:7837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7837)
-- [LMX adapter: net.lm2:7851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7851)
-- [LMX adapter: net.lm2:7861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7861)
-- [LMX adapter: net.lm2:7876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7876)
-- [LMX adapter: net.lm2:7892](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7892)
-- [LMX adapter: net.lm2:7906](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7906)
-- [LMX adapter: net.lm2:7920](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7920)
-- [LMX adapter: net.lm2:7932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7932)
-- [LMX adapter: net.lm2:7943](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7943)
-- [LMX adapter: net.lm2:7954](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7954)
-- [LMX adapter: net.lm2:7967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7967)
-- [LMX adapter: net.lm2:7991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7991)
-- [LMX adapter: net.lm2:7999](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7999)
-- [LMX adapter: net.lm2:8007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8007)
-- [LMX adapter: net.lm2:8015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8015)
-- [LMX adapter: net.lm2:8023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8023)
-- [LMX adapter: net.lm2:8042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8042)
-- [LMX adapter: net.lm2:8062](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8062)
-- [LMX adapter: net.lm2:8090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8090)
-- [Описание LMX: systems\_dyad.lmx:71](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fsystems_dyad.lmx&lang=ru#line-71)
 - [Исходник C: dyad.h:68 (dyad: dyad\_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-68)
 - [Исходник C: dyad.h:69 (dyad: dyad\_update)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-69)
 - [Исходник C: dyad.h:70 (dyad: dyad\_shutdown)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-70)
@@ -273,12 +239,10 @@ Event loop выбирает готовые события и вызывает и
 Dyad инициализирован, streams созданы, callbacks зарегистрированы. Callback — функция, которую library вызывает при событии.
 
 ```lmx
-net\dyad\dyad_update()
+net.dyad\dyad_update()
 ```
 
 Update обслуживает события. Долгая работа внутри callback задержит другие события того же loop; async не означает автоматически parallel.
-
-Пример и операции: [net\\dyad\\dyad\_update](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8037).
 
 <a id="reading-figure-4"></a>
 
@@ -293,12 +257,10 @@ Update обслуживает события. Долгая работа внут
 stream — живой Dyad stream; установим его timeout в 5 секунд.
 
 ```lmx
-net\dyad\dyad_setTimeout(stream 5.0)
+net.dyad\dyad_setTimeout(stream 5.0)
 ```
 
 Это правило library для данного stream, а не таймер, прерывающий любой участок программы. Обслуживание loop всё ещё должно продолжаться.
-
-Пример и операции: [net\\dyad\\dyad\_setTimeout](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7927).
 
 <a id="reading-figure-5"></a>
 
@@ -317,12 +279,10 @@ Graceful shutdown — завершение с отправкой уже прин
 В stream уже поставлены bytes для отправки; новых данных больше не будет.
 
 ```lmx
-net\dyad\dyad_end(stream)
+net.dyad\dyad_end(stream)
 ```
 
 End планирует закрытие после отправки queued data. Объект нельзя считать немедленно уничтоженным: завершение доводится через events.
-
-Пример и операции: [net\\dyad\\dyad\_end](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8101).
 
 <a id="reading-figure-6"></a>
 
@@ -1146,42 +1106,8 @@ End планирует закрытие после отправки queued data.
 3. Dyad.c — README — перевод [Dyad.c — asynchronous networking library: лёгкая, переносимая, простая…](https://github.com/rxi/dyad#dyadc).
 
 <details>
-<summary>Связанные материалы (181)</summary>
+<summary>Связанные материалы (147)</summary>
 
-- [LMX adapter: db.lm2:16844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16844)
-- [LMX adapter: db.lm2:17235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17235)
-- [LMX adapter: db.lm2:17266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17266)
-- [LMX adapter: db.lm2:17775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17775)
-- [LMX adapter: db.lm2:17845](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17845)
-- [LMX adapter: db.lm2:17857](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17857)
-- [LMX adapter: db.lm2:17869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17869)
-- [LMX adapter: db.lm2:17917](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17917)
-- [LMX adapter: db.lm2:19248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19248)
-- [LMX adapter: db.lm2:19342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19342)
-- [LMX adapter: net.lm2:1761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1761)
-- [LMX adapter: net.lm2:23115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23115)
-- [LMX adapter: net.lm2:23812](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23812)
-- [LMX adapter: net.lm2:26880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26880)
-- [LMX adapter: net.lm2:7837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7837)
-- [LMX adapter: net.lm2:7851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7851)
-- [LMX adapter: net.lm2:7861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7861)
-- [LMX adapter: net.lm2:7876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7876)
-- [LMX adapter: net.lm2:7892](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7892)
-- [LMX adapter: net.lm2:7906](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7906)
-- [LMX adapter: net.lm2:7920](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7920)
-- [LMX adapter: net.lm2:7932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7932)
-- [LMX adapter: net.lm2:7943](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7943)
-- [LMX adapter: net.lm2:7954](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7954)
-- [LMX adapter: net.lm2:7967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7967)
-- [LMX adapter: net.lm2:7991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7991)
-- [LMX adapter: net.lm2:7999](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7999)
-- [LMX adapter: net.lm2:8007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8007)
-- [LMX adapter: net.lm2:8015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8015)
-- [LMX adapter: net.lm2:8023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8023)
-- [LMX adapter: net.lm2:8042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8042)
-- [LMX adapter: net.lm2:8062](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8062)
-- [LMX adapter: net.lm2:8090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8090)
-- [Описание LMX: systems\_dyad.lmx:71](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fsystems_dyad.lmx&lang=ru#line-71)
 - [Исходник C: dyad.h:68 (dyad: dyad\_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-68)
 - [Исходник C: dyad.h:69 (dyad: dyad\_update)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-69)
 - [Исходник C: dyad.h:70 (dyad: dyad\_shutdown)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=ru#line-70)

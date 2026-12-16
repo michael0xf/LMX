@@ -1,0 +1,25 @@
+{
+  "result": "PASS",
+  "files": 5423,
+  "bytes": 432214193,
+  "search_documents": 4278,
+  "search_files": 258,
+  "search_bytes": 38246922,
+  "final_files_including_sitemap": 5424,
+  "final_bytes_including_sitemap": 432874880,
+  "artificial_size_limit": null,
+  "staged_assets_match_checkout": {
+    "html/reading-navigation-titles.mjs": "3286da37f7bfa5f8d7068e1503645861f46da5334e57b20e0ebc6af788f6c7de",
+    "html/navigation-context-codec.mjs": "32778c934266922a77fe85a3ce1923db3f9aee9c1e48a8a3f2b9a29dea5ce6b4",
+    "html/navigation-trail.mjs": "36c3093208a9adb34ab710097847cc861a5a5593edd1801cc6f5b6a524d74281",
+    "html/reader.js": "424b41ac8ed681bba79dbb4e79d7ea01b89232896f2af66aa86ef5ac6e9e7353",
+    "html/viewer.css": "c12c6faa1d7c775fe8b4d7d8eda7593541cfd6bc3d390483def2b7d415a2ccbf",
+    "lmx-dev/js-parser/lexer.mjs": "180d2647171f9f1f3436472f11df2837a2258c462c0ce3a70f62a9b9a7106d67",
+    "lmx-dev/js-parser/highlight.mjs": "2754170565a30e6f63209427e434d629d46a9c40374e8288daae84831f46ee26",
+    "html/introduction.ru.md": "ce80273362fdadb18ce7a9e5bd58afc906905696ce668996b561015d1eb6a342",
+    "html/introduction.en.md": "affdc1802cf36266082538baed5e3722428de59f645acb72cd639db58e460af8",
+    "html/reading/encryption.ru.md": "21401d08487df833e4b70f6576eb79e00410cc91eaa432d6b6732da48bd1a487",
+    "html/reading/terminal.ru.md": "696220fb84acb21cc63cba805d21b0d239a9fde9717c5df4b6008c41934d216a"
+  },
+  "published_to_github": false
+}

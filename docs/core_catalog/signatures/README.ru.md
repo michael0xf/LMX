@@ -27,8 +27,8 @@ math:
 ```lmx
 C99Signatures_platform_extra_sdl3:
     Facades:
-        SDL_sqrt :: math\sdl\case\double\x
-        SDL_atan :: math\sdl\case\double\x
+        SDL_sqrt :: math.sdl\case\double\x
+        SDL_atan :: math.sdl\case\double\x
 ```
 
 `case` помечает только непосредственную ветвь `double`; вложенное `x :double`
@@ -68,7 +68,7 @@ C function pointer требует соответствующей реализа�
 
 ## Нативные типы и указатели на callbacks
 
-Тип `@ml\genann\const_genann` сохраняет точное C-представление `const genann *`.
+Тип `@ml.genann\const_genann` сохраняет точное C-представление `const genann *`.
 Описание `const_genann` с полем `cType = "const genann"` находится рядом
 с адаптерами в [bindings/ml.lm2](../bindings/ml.lm2); знак `@` сохраняет
 уровень указателя. Внешний пример указывает полный путь библиотечного типа.
@@ -76,9 +76,9 @@ C function pointer требует соответствующей реализа�
 остаются без библиотечного префикса. Нативные объявления для трансляции
 сохраняются в [bindings/native/](../bindings/native/).
 
-У Jansson getter принимает `@document\json\jansson\json_malloc_t` и
-`@document\json\jansson\json_free_t` — адреса нативных ячеек. Setter принимает
-`document\json\jansson\json_malloc_t` и `document\json\jansson\json_free_t` —
+У Jansson getter принимает `@document.json\jansson\json_malloc_t` и
+`@document.json\jansson\json_free_t` — адреса нативных ячеек. Setter принимает
+`document.json\jansson\json_malloc_t` и `document.json\jansson\json_free_t` —
 сами значения указателей на функции. Описания этих типов находятся рядом
 с адаптерами Jansson и сохраняют исходные C typedef. [Пример чтения](examples/callback_cells.lm2) и
 [разбор типов и срока жизни](CALLBACK_STORAGE.ru.md) показывают это различие.

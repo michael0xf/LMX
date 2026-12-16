@@ -9,11 +9,11 @@ Open a seekable FLAC buffer and read one audio frame. Seek back to the start.
 
 ```lm2
 RestartFlac:
-    decoder :@audio\dr_flac\drflac
-    return: audio\dr_flac\drflac_bool32
+    decoder :@audio.dr_flac\drflac
+    return: audio.dr_flac\drflac_bool32
     run:
-        firstFrame :audio\dr_flac\drflac_uint64 0
-        return: audio\dr_flac\drflac_seek_to_pcm_frame(decoder firstFrame)
+        firstFrame :audio.dr_flac\drflac_uint64 0
+        return: audio.dr_flac\drflac_seek_to_pcm_frame(decoder firstFrame)
 ```
 
 A successful seek gives 1. The next read starts at frame 0. Keep the input buffer alive until the decoder closes.
@@ -56,7 +56,7 @@ DRFLAC_API void drflac_close ( drflac * pFlac )
 **Call shape [`drflac_close`](../audio.lm2#L2007):**
 
 ```lm2
-audio\dr_flac\drflac_close(input_pFlac)
+audio.dr_flac\drflac_close(input_pFlac)
 ```
 
 <details>
@@ -112,7 +112,7 @@ DRFLAC_API void drflac_free ( void * p , const drflac_allocation_callbacks * pAl
 **Call shape [`drflac_free`](../audio.lm2#L1866):**
 
 ```lm2
-audio\dr_flac\drflac_free(input_p input_pAllocationCallbacks)
+audio.dr_flac\drflac_free(input_p input_pAllocationCallbacks)
 ```
 
 <details>
@@ -151,7 +151,7 @@ DRFLAC_API void drflac_init_cuesheet_track_iterator ( drflac_cuesheet_track_iter
 **Call shape [`drflac_init_cuesheet_track_iterator`](../audio.lm2#L1882):**
 
 ```lm2
-audio\dr_flac\drflac_init_cuesheet_track_iterator(input_pIter input_trackCount input_pTrackData)
+audio.dr_flac\drflac_init_cuesheet_track_iterator(input_pIter input_trackCount input_pTrackData)
 ```
 
 **Implementation in header:** [dr_flac.h:12999](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12999) · [LMX adapter: audio.lm2:1871](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1871)
@@ -183,7 +183,7 @@ DRFLAC_API void drflac_init_vorbis_comment_iterator ( drflac_vorbis_comment_iter
 **Call shape [`drflac_init_vorbis_comment_iterator`](../audio.lm2#L1972):**
 
 ```lm2
-audio\dr_flac\drflac_init_vorbis_comment_iterator(input_pIter input_commentCount input_pComments)
+audio.dr_flac\drflac_init_vorbis_comment_iterator(input_pIter input_commentCount input_pComments)
 ```
 
 **Implementation in header:** [dr_flac.h:12958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12958) · [LMX adapter: audio.lm2:1961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1961)
@@ -216,7 +216,7 @@ DRFLAC_API drflac_bool32 drflac_next_cuesheet_track ( drflac_cuesheet_track_iter
 **Call shape [`drflac_next_cuesheet_track`](../audio.lm2#L1898):**
 
 ```lm2
-audio\dr_flac\drflac_next_cuesheet_track(input_pIter input_pCuesheetTrack)
+audio.dr_flac\drflac_next_cuesheet_track(input_pIter input_pCuesheetTrack)
 ```
 
 **Implementation in header:** [dr_flac.h:13009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-13009) · [LMX adapter: audio.lm2:1887](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1887)
@@ -249,7 +249,7 @@ DRFLAC_API const char * drflac_next_vorbis_comment ( drflac_vorbis_comment_itera
 **Call shape [`drflac_next_vorbis_comment`](../audio.lm2#L1988):**
 
 ```lm2
-audio\dr_flac\drflac_next_vorbis_comment(input_pIter input_pCommentLengthOut)
+audio.dr_flac\drflac_next_vorbis_comment(input_pIter input_pCommentLengthOut)
 ```
 
 **Implementation in header:** [dr_flac.h:12968](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12968) · [LMX adapter: audio.lm2:1977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1977)
@@ -285,7 +285,7 @@ DRFLAC_API drflac * drflac_open ( drflac_read_proc onRead , drflac_seek_proc onS
 **Call shape [`drflac_open`](../audio.lm2#L1779):**
 
 ```lm2
-audio\dr_flac\drflac_open(input_onRead input_onSeek input_onTell input_pUserData input_pAllocationCallbacks)
+audio.dr_flac\drflac_open(input_onRead input_onSeek input_onTell input_pUserData input_pAllocationCallbacks)
 ```
 
 <details>
@@ -373,7 +373,7 @@ DRFLAC_API float * drflac_open_and_read_pcm_frames_f32 ( drflac_read_proc onRead
 **Call shape [`drflac_open_and_read_pcm_frames_f32`](../audio.lm2#L1853):**
 
 ```lm2
-audio\dr_flac\drflac_open_and_read_pcm_frames_f32(input_onRead input_onSeek input_onTell input_pUserData input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
+audio.dr_flac\drflac_open_and_read_pcm_frames_f32(input_onRead input_onSeek input_onTell input_pUserData input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [dr_flac.h:12789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12789) · [LMX adapter: audio.lm2:1833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1833)
@@ -412,7 +412,7 @@ DRFLAC_API drflac_int16 * drflac_open_and_read_pcm_frames_s16 ( drflac_read_proc
 **Call shape [`drflac_open_and_read_pcm_frames_s16`](../audio.lm2#L1804):**
 
 ```lm2
-audio\dr_flac\drflac_open_and_read_pcm_frames_s16(input_onRead input_onSeek input_onTell input_pUserData input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
+audio.dr_flac\drflac_open_and_read_pcm_frames_s16(input_onRead input_onSeek input_onTell input_pUserData input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [dr_flac.h:12767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12767) · [LMX adapter: audio.lm2:1784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1784)
@@ -451,7 +451,7 @@ DRFLAC_API drflac_int32 * drflac_open_and_read_pcm_frames_s32 ( drflac_read_proc
 **Call shape [`drflac_open_and_read_pcm_frames_s32`](../audio.lm2#L1829):**
 
 ```lm2
-audio\dr_flac\drflac_open_and_read_pcm_frames_s32(input_onRead input_onSeek input_onTell input_pUserData input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
+audio.dr_flac\drflac_open_and_read_pcm_frames_s32(input_onRead input_onSeek input_onTell input_pUserData input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
 ```
 
 <details>
@@ -497,7 +497,7 @@ DRFLAC_API drflac * drflac_open_file ( const char * pFileName , const drflac_all
 **Call shape [`drflac_open_file`](../audio.lm2#L1504):**
 
 ```lm2
-audio\dr_flac\drflac_open_file(input_pFileName input_pAllocationCallbacks)
+audio.dr_flac\drflac_open_file(input_pFileName input_pAllocationCallbacks)
 ```
 
 <details>
@@ -565,7 +565,7 @@ DRFLAC_API float * drflac_open_file_and_read_pcm_frames_f32 ( const char * filen
 **Call shape [`drflac_open_file_and_read_pcm_frames_f32`](../audio.lm2#L1559):**
 
 ```lm2
-audio\dr_flac\drflac_open_file_and_read_pcm_frames_f32(input_filename input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
+audio.dr_flac\drflac_open_file_and_read_pcm_frames_f32(input_filename input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [dr_flac.h:12856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12856) · [LMX adapter: audio.lm2:1545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1545)
@@ -601,7 +601,7 @@ DRFLAC_API drflac_int16 * drflac_open_file_and_read_pcm_frames_s16 ( const char 
 **Call shape [`drflac_open_file_and_read_pcm_frames_s16`](../audio.lm2#L1523):**
 
 ```lm2
-audio\dr_flac\drflac_open_file_and_read_pcm_frames_s16(input_filename input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
+audio.dr_flac\drflac_open_file_and_read_pcm_frames_s16(input_filename input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [dr_flac.h:12834](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12834) · [LMX adapter: audio.lm2:1509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1509)
@@ -637,7 +637,7 @@ DRFLAC_API drflac_int32 * drflac_open_file_and_read_pcm_frames_s32 ( const char 
 **Call shape [`drflac_open_file_and_read_pcm_frames_s32`](../audio.lm2#L1541):**
 
 ```lm2
-audio\dr_flac\drflac_open_file_and_read_pcm_frames_s32(input_filename input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
+audio.dr_flac\drflac_open_file_and_read_pcm_frames_s32(input_filename input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [dr_flac.h:12812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12812) · [LMX adapter: audio.lm2:1527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1527)
@@ -668,7 +668,7 @@ DRFLAC_API drflac * drflac_open_file_w ( const wchar_t * pFileName , const drfla
 **Call shape [`drflac_open_file_w`](../audio.lm2#L1687):**
 
 ```lm2
-audio\dr_flac\drflac_open_file_w(input_pFileName input_pAllocationCallbacks)
+audio.dr_flac\drflac_open_file_w(input_pFileName input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [dr_flac.h:9383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-9383) · [LMX adapter: audio.lm2:1679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1679)
@@ -703,7 +703,7 @@ DRFLAC_API drflac * drflac_open_file_with_metadata ( const char * pFileName , dr
 **Call shape [`drflac_open_file_with_metadata`](../audio.lm2#L1489):**
 
 ```lm2
-audio\dr_flac\drflac_open_file_with_metadata(input_pFileName input_onMeta input_pUserData input_pAllocationCallbacks)
+audio.dr_flac\drflac_open_file_with_metadata(input_pFileName input_onMeta input_pUserData input_pAllocationCallbacks)
 ```
 
 <details>
@@ -768,7 +768,7 @@ DRFLAC_API drflac * drflac_open_file_with_metadata_w ( const wchar_t * pFileName
 **Call shape [`drflac_open_file_with_metadata_w`](../audio.lm2#L1674):**
 
 ```lm2
-audio\dr_flac\drflac_open_file_with_metadata_w(input_pFileName input_onMeta input_pUserData input_pAllocationCallbacks)
+audio.dr_flac\drflac_open_file_with_metadata_w(input_pFileName input_onMeta input_pUserData input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [dr_flac.h:9421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-9421) · [LMX adapter: audio.lm2:1662](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1662)
@@ -802,7 +802,7 @@ DRFLAC_API drflac * drflac_open_memory ( const void * pData , size_t dataSize , 
 **Call shape [`drflac_open_memory`](../audio.lm2#L1596):**
 
 ```lm2
-audio\dr_flac\drflac_open_memory(input_pData input_dataSize input_pAllocationCallbacks)
+audio.dr_flac\drflac_open_memory(input_pData input_dataSize input_pAllocationCallbacks)
 ```
 
 <details>
@@ -853,13 +853,13 @@ include: "fixtures/more_systems_media.lm3"
 MoreSystemsFlacSamples:
     return: int
     run:
-        decoder :@audio\dr_flac\drflac audio\dr_flac\drflac_open_memory(@(SystemsFixtures\flac[0]) length(SystemsFixtures\flac) 0)
+        decoder :@audio.dr_flac\drflac audio.dr_flac\drflac_open_memory(@(SystemsFixtures\flac[0]) length(SystemsFixtures\flac) 0)
         Standard\assert(decoder != 0 && decoder\channels = 1 && decoder\sampleRate = 8000)
         pcm :[4]short
-        Standard\assert(audio\dr_flac\drflac_read_pcm_frames_s16(decoder 4 @pcm[0]) = 4)
+        Standard\assert(audio.dr_flac\drflac_read_pcm_frames_s16(decoder 4 @pcm[0]) = 4)
         Standard\assert(pcm[0] = -1000 && pcm[1] = 0 && pcm[2] = 1000 && pcm[3] = 2000)
-        Standard\assert(audio\dr_flac\drflac_read_pcm_frames_s16(decoder 1 @pcm[0]) = 0)
-        audio\dr_flac\drflac_close(decoder)
+        Standard\assert(audio.dr_flac\drflac_read_pcm_frames_s16(decoder 1 @pcm[0]) = 0)
+        audio.dr_flac\drflac_close(decoder)
         Standard\puts("FLAC samples = -1000, 0, 1000, 2000")
         return: 0
 ```
@@ -896,7 +896,7 @@ DRFLAC_API float * drflac_open_memory_and_read_pcm_frames_f32 ( const void * dat
 **Call shape [`drflac_open_memory_and_read_pcm_frames_f32`](../audio.lm2#L1657):**
 
 ```lm2
-audio\dr_flac\drflac_open_memory_and_read_pcm_frames_f32(input_data input_dataSize input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
+audio.dr_flac\drflac_open_memory_and_read_pcm_frames_f32(input_data input_dataSize input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [dr_flac.h:12923](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12923) · [LMX adapter: audio.lm2:1641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1641)
@@ -933,7 +933,7 @@ DRFLAC_API drflac_int16 * drflac_open_memory_and_read_pcm_frames_s16 ( const voi
 **Call shape [`drflac_open_memory_and_read_pcm_frames_s16`](../audio.lm2#L1617):**
 
 ```lm2
-audio\dr_flac\drflac_open_memory_and_read_pcm_frames_s16(input_data input_dataSize input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
+audio.dr_flac\drflac_open_memory_and_read_pcm_frames_s16(input_data input_dataSize input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [dr_flac.h:12901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12901) · [LMX adapter: audio.lm2:1601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1601)
@@ -970,7 +970,7 @@ DRFLAC_API drflac_int32 * drflac_open_memory_and_read_pcm_frames_s32 ( const voi
 **Call shape [`drflac_open_memory_and_read_pcm_frames_s32`](../audio.lm2#L1637):**
 
 ```lm2
-audio\dr_flac\drflac_open_memory_and_read_pcm_frames_s32(input_data input_dataSize input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
+audio.dr_flac\drflac_open_memory_and_read_pcm_frames_s32(input_data input_dataSize input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [dr_flac.h:12879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12879) · [LMX adapter: audio.lm2:1621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1621)
@@ -1006,7 +1006,7 @@ DRFLAC_API drflac * drflac_open_memory_with_metadata ( const void * pData , size
 **Call shape [`drflac_open_memory_with_metadata`](../audio.lm2#L1580):**
 
 ```lm2
-audio\dr_flac\drflac_open_memory_with_metadata(input_pData input_dataSize input_onMeta input_pUserData input_pAllocationCallbacks)
+audio.dr_flac\drflac_open_memory_with_metadata(input_pData input_dataSize input_onMeta input_pUserData input_pAllocationCallbacks)
 ```
 
 <details>
@@ -1075,7 +1075,7 @@ DRFLAC_API drflac * drflac_open_relaxed ( drflac_read_proc onRead , drflac_seek_
 **Call shape [`drflac_open_relaxed`](../audio.lm2#L1710):**
 
 ```lm2
-audio\dr_flac\drflac_open_relaxed(input_onRead input_onSeek input_onTell input_container input_pUserData input_pAllocationCallbacks)
+audio.dr_flac\drflac_open_relaxed(input_onRead input_onSeek input_onTell input_container input_pUserData input_pAllocationCallbacks)
 ```
 
 <details>
@@ -1153,7 +1153,7 @@ DRFLAC_API drflac * drflac_open_with_metadata ( drflac_read_proc onRead , drflac
 **Call shape [`drflac_open_with_metadata`](../audio.lm2#L1733):**
 
 ```lm2
-audio\dr_flac\drflac_open_with_metadata(input_onRead input_onSeek input_onTell input_onMeta input_pUserData input_pAllocationCallbacks)
+audio.dr_flac\drflac_open_with_metadata(input_onRead input_onSeek input_onTell input_onMeta input_pUserData input_pAllocationCallbacks)
 ```
 
 <details>
@@ -1247,7 +1247,7 @@ DRFLAC_API drflac * drflac_open_with_metadata_relaxed ( drflac_read_proc onRead 
 **Call shape [`drflac_open_with_metadata_relaxed`](../audio.lm2#L1759):**
 
 ```lm2
-audio\dr_flac\drflac_open_with_metadata_relaxed(input_onRead input_onSeek input_onTell input_onMeta input_container input_pUserData input_pAllocationCallbacks)
+audio.dr_flac\drflac_open_with_metadata_relaxed(input_onRead input_onSeek input_onTell input_onMeta input_container input_pUserData input_pAllocationCallbacks)
 ```
 
 <details>
@@ -1291,7 +1291,7 @@ DRFLAC_API drflac_uint64 drflac_read_pcm_frames_f32 ( drflac * pFlac , drflac_ui
 **Call shape [`drflac_read_pcm_frames_f32`](../audio.lm2#L1956):**
 
 ```lm2
-audio\dr_flac\drflac_read_pcm_frames_f32(input_pFlac input_framesToRead input_pBufferOut)
+audio.dr_flac\drflac_read_pcm_frames_f32(input_pFlac input_framesToRead input_pBufferOut)
 ```
 
 <details>
@@ -1351,7 +1351,7 @@ DRFLAC_API drflac_uint64 drflac_read_pcm_frames_s16 ( drflac * pFlac , drflac_ui
 **Call shape [`drflac_read_pcm_frames_s16`](../audio.lm2#L1926):**
 
 ```lm2
-audio\dr_flac\drflac_read_pcm_frames_s16(input_pFlac input_framesToRead input_pBufferOut)
+audio.dr_flac\drflac_read_pcm_frames_s16(input_pFlac input_framesToRead input_pBufferOut)
 ```
 
 <details>
@@ -1411,7 +1411,7 @@ DRFLAC_API drflac_uint64 drflac_read_pcm_frames_s32 ( drflac * pFlac , drflac_ui
 **Call shape [`drflac_read_pcm_frames_s32`](../audio.lm2#L1941):**
 
 ```lm2
-audio\dr_flac\drflac_read_pcm_frames_s32(input_pFlac input_framesToRead input_pBufferOut)
+audio.dr_flac\drflac_read_pcm_frames_s32(input_pFlac input_framesToRead input_pBufferOut)
 ```
 
 <details>
@@ -1468,7 +1468,7 @@ DRFLAC_API drflac_bool32 drflac_seek_to_pcm_frame ( drflac * pFlac , drflac_uint
 **Call shape [`drflac_seek_to_pcm_frame`](../audio.lm2#L1911):**
 
 ```lm2
-audio\dr_flac\drflac_seek_to_pcm_frame(input_pFlac input_pcmFrameIndex)
+audio.dr_flac\drflac_seek_to_pcm_frame(input_pFlac input_pcmFrameIndex)
 ```
 
 <details>
@@ -1515,7 +1515,7 @@ DRFLAC_API void drflac_version ( drflac_uint32 * pMajor , drflac_uint32 * pMinor
 **Call shape [`drflac_version`](../audio.lm2#L2018):**
 
 ```lm2
-audio\dr_flac\drflac_version(input_pMajor input_pMinor input_pRevision)
+audio.dr_flac\drflac_version(input_pMajor input_pMinor input_pRevision)
 ```
 
 **Implementation in header:** [dr_flac.h:1656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1656) · [LMX adapter: audio.lm2:2012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2012)
@@ -1543,7 +1543,7 @@ DRFLAC_API const char * drflac_version_string ( void )
 **Call shape [`drflac_version_string`](../audio.lm2#L1997):**
 
 ```lm2
-audio\dr_flac\drflac_version_string()
+audio.dr_flac\drflac_version_string()
 ```
 
 <a id="worked-capi_c0e6c38a3e9ff2aa"></a>
@@ -1552,7 +1552,7 @@ audio\dr_flac\drflac_version_string()
 Save the address returned by `drflac_version_string` and check it before accessing the data.
 
 ```lm2
-const: address :@char audio\dr_flac\drflac_version_string()
+const: address :@char audio.dr_flac\drflac_version_string()
 hasAddress :int (address != 0)
 ```
 

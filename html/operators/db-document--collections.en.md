@@ -6,7 +6,7 @@ Collections, queries and indexes — the MongoDB C Driver library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `db\document`.
+Group: `db.document`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -28,12 +28,12 @@ Obtain a collection from a client or database. Queries select documents, update 
 | `opts`, `options`, `read_prefs` | Execution options and read/write-acknowledgment settings. Supply the operation’s options document or prepared read/write-concern object. |
 | `index_name`, `new_db`, `new_name`, `drop_target_before_rename`, `models`, `n_models` | An index name, new database/collection name or index-model array and its count. The rename flag controls an existing destination collection. |
 
-- [`db\document\mongoc_collection_copy`](../../docs/core_catalog/bindings/db.lm2#L10998)
+- [`db.document\mongoc_collection_copy`](../../docs/core_catalog/bindings/db.lm2#L10998)
 
   **Call shape [`mongoc_collection_copy`](../../docs/core_catalog/bindings/db.lm2#L10998):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_copy(input_collection)
+  db.document\mongo_c_driver\mongoc_collection_copy(input_collection)
   ```
 
   **C implementation:** [mongoc-collection.c:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-266)
@@ -46,12 +46,12 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_collection_create_indexes_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5983)
+- [`db.document\mongoc_collection_create_indexes_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5983)
 
   **Call shape [`mongoc_collection_create_indexes_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5983):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_create_indexes_with_opts(input_collection input_models input_n_models input_opts input_reply input_error)
+  db.document\mongo_c_driver\mongoc_collection_create_indexes_with_opts(input_collection input_models input_n_models input_opts input_reply input_error)
   ```
 
   **C implementation:** [mongoc-collection.c:2563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-2563)
@@ -64,7 +64,7 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_collection_destroy`](../../docs/core_catalog/bindings/db.lm2#L11020)
+- [`db.document\mongoc_collection_destroy`](../../docs/core_catalog/bindings/db.lm2#L11020)
 
   **Upstream usage excerpt:**
 
@@ -88,7 +88,7 @@ Obtain a collection from a client or database. Queries select documents, update 
   **Call shape [`mongoc_collection_destroy`](../../docs/core_catalog/bindings/db.lm2#L11020):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_destroy(input_collection)
+  db.document\mongo_c_driver\mongoc_collection_destroy(input_collection)
   ```
 
   **C implementation:** [mongoc-collection.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-214)
@@ -101,12 +101,12 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_collection_drop`](../../docs/core_catalog/bindings/db.lm2#L5525)
+- [`db.document\mongoc_collection_drop`](../../docs/core_catalog/bindings/db.lm2#L5525)
 
   **Call shape [`mongoc_collection_drop`](../../docs/core_catalog/bindings/db.lm2#L5525):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_drop(input_collection input_error)
+  db.document\mongo_c_driver\mongoc_collection_drop(input_collection input_error)
   ```
 
   **C implementation:** [mongoc-collection.c:688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-688)
@@ -119,12 +119,12 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_collection_drop_index`](../../docs/core_catalog/bindings/db.lm2#L5402)
+- [`db.document\mongoc_collection_drop_index`](../../docs/core_catalog/bindings/db.lm2#L5402)
 
   **Call shape [`mongoc_collection_drop_index`](../../docs/core_catalog/bindings/db.lm2#L5402):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_drop_index(input_collection input_index_name input_error)
+  db.document\mongo_c_driver\mongoc_collection_drop_index(input_collection input_index_name input_error)
   ```
 
   **C implementation:** [mongoc-collection.c:858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-858)
@@ -137,12 +137,12 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_collection_drop_index_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5421)
+- [`db.document\mongoc_collection_drop_index_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5421)
 
   **Call shape [`mongoc_collection_drop_index_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5421):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_drop_index_with_opts(input_collection input_index_name input_opts input_error)
+  db.document\mongo_c_driver\mongoc_collection_drop_index_with_opts(input_collection input_index_name input_opts input_error)
   ```
 
   **C implementation:** [mongoc-collection.c:867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-867)
@@ -155,12 +155,12 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_collection_drop_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5569)
+- [`db.document\mongoc_collection_drop_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5569)
 
   **Call shape [`mongoc_collection_drop_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5569):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_drop_with_opts(input_collection input_opts input_error)
+  db.document\mongo_c_driver\mongoc_collection_drop_with_opts(input_collection input_opts input_error)
   ```
 
   **C implementation:** [mongoc-collection.c:786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-786)
@@ -173,12 +173,12 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_collection_find_indexes_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5552)
+- [`db.document\mongoc_collection_find_indexes_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5552)
 
   **Call shape [`mongoc_collection_find_indexes_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5552):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_find_indexes_with_opts(input_collection input_opts)
+  db.document\mongo_c_driver\mongoc_collection_find_indexes_with_opts(input_collection input_opts)
   ```
 
   **C implementation:** [mongoc-collection.c:1093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-1093)
@@ -191,7 +191,7 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_collection_get_name`](../../docs/core_catalog/bindings/db.lm2#L11011)
+- [`db.document\mongoc_collection_get_name`](../../docs/core_catalog/bindings/db.lm2#L11011)
 
   --------------------------------------------------------------------------
 
@@ -205,7 +205,7 @@ Obtain a collection from a client or database. Queries select documents, update 
   **Call shape [`mongoc_collection_get_name`](../../docs/core_catalog/bindings/db.lm2#L11011):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_get_name(input_collection)
+  db.document\mongo_c_driver\mongoc_collection_get_name(input_collection)
   ```
 
   <details>
@@ -227,7 +227,7 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_collection_get_read_concern`](../../docs/core_catalog/bindings/db.lm2#L9621)
+- [`db.document\mongoc_collection_get_read_concern`](../../docs/core_catalog/bindings/db.lm2#L9621)
 
   --------------------------------------------------------------------------
 
@@ -241,7 +241,7 @@ Obtain a collection from a client or database. Queries select documents, update 
   **Call shape [`mongoc_collection_get_read_concern`](../../docs/core_catalog/bindings/db.lm2#L9621):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_get_read_concern(input_collection)
+  db.document\mongo_c_driver\mongoc_collection_get_read_concern(input_collection)
   ```
 
   <details>
@@ -263,7 +263,7 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_collection_get_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L9634)
+- [`db.document\mongoc_collection_get_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L9634)
 
   --------------------------------------------------------------------------
 
@@ -277,7 +277,7 @@ Obtain a collection from a client or database. Queries select documents, update 
   **Call shape [`mongoc_collection_get_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L9634):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_get_read_prefs(input_collection)
+  db.document\mongo_c_driver\mongoc_collection_get_read_prefs(input_collection)
   ```
 
   <details>
@@ -299,7 +299,7 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_collection_get_write_concern`](../../docs/core_catalog/bindings/db.lm2#L9647)
+- [`db.document\mongoc_collection_get_write_concern`](../../docs/core_catalog/bindings/db.lm2#L9647)
 
   --------------------------------------------------------------------------
 
@@ -313,7 +313,7 @@ Obtain a collection from a client or database. Queries select documents, update 
   **Call shape [`mongoc_collection_get_write_concern`](../../docs/core_catalog/bindings/db.lm2#L9647):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_get_write_concern(input_collection)
+  db.document\mongo_c_driver\mongoc_collection_get_write_concern(input_collection)
   ```
 
   <details>
@@ -335,7 +335,7 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_collection_rename`](../../docs/core_catalog/bindings/db.lm2#L5386)
+- [`db.document\mongoc_collection_rename`](../../docs/core_catalog/bindings/db.lm2#L5386)
 
   --------------------------------------------------------------------------
 
@@ -346,7 +346,7 @@ Obtain a collection from a client or database. Queries select documents, update 
   **Call shape [`mongoc_collection_rename`](../../docs/core_catalog/bindings/db.lm2#L5386):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_rename(input_collection input_new_db input_new_name input_drop_target_before_rename input_error)
+  db.document\mongo_c_driver\mongoc_collection_rename(input_collection input_new_db input_new_name input_drop_target_before_rename input_error)
   ```
 
   <details>
@@ -378,12 +378,12 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_collection_rename_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5365)
+- [`db.document\mongoc_collection_rename_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5365)
 
   **Call shape [`mongoc_collection_rename_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5365):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_rename_with_opts(input_collection input_new_db input_new_name input_drop_target_before_rename input_opts input_error)
+  db.document\mongo_c_driver\mongoc_collection_rename_with_opts(input_collection input_new_db input_new_name input_drop_target_before_rename input_opts input_error)
   ```
 
   **C implementation:** [mongoc-collection.c:2112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-2112)
@@ -396,12 +396,12 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_database_aggregate`](../../docs/core_catalog/bindings/db.lm2#L6312)
+- [`db.document\mongoc_database_aggregate`](../../docs/core_catalog/bindings/db.lm2#L6312)
 
   **Call shape [`mongoc_database_aggregate`](../../docs/core_catalog/bindings/db.lm2#L6312):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_aggregate(input_db input_pipeline input_opts input_read_prefs)
+  db.document\mongo_c_driver\mongoc_database_aggregate(input_db input_pipeline input_opts input_read_prefs)
   ```
 
   **C implementation:** [mongoc-database.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=en#line-134)
@@ -414,12 +414,12 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_database_create_collection`](../../docs/core_catalog/bindings/db.lm2#L6200)
+- [`db.document\mongoc_database_create_collection`](../../docs/core_catalog/bindings/db.lm2#L6200)
 
   **Call shape [`mongoc_database_create_collection`](../../docs/core_catalog/bindings/db.lm2#L6200):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_create_collection(input_database input_name input_options input_error)
+  db.document\mongo_c_driver\mongoc_database_create_collection(input_database input_name input_options input_error)
   ```
 
   **C implementation:** [mongoc-database.c:1173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=en#line-1173)
@@ -432,12 +432,12 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_database_find_collections_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6238)
+- [`db.document\mongoc_database_find_collections_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6238)
 
   **Call shape [`mongoc_database_find_collections_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6238):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_find_collections_with_opts(input_database input_opts)
+  db.document\mongo_c_driver\mongoc_database_find_collections_with_opts(input_database input_opts)
   ```
 
   **C implementation:** [mongoc-database.c:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=en#line-680)
@@ -450,12 +450,12 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_database_get_collection`](../../docs/core_catalog/bindings/db.lm2#L6126)
+- [`db.document\mongoc_database_get_collection`](../../docs/core_catalog/bindings/db.lm2#L6126)
 
   **Call shape [`mongoc_database_get_collection`](../../docs/core_catalog/bindings/db.lm2#L6126):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_get_collection(input_database input_name)
+  db.document\mongo_c_driver\mongoc_database_get_collection(input_database input_name)
   ```
 
   **C implementation:** [mongoc-database.c:1214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=en#line-1214)
@@ -468,12 +468,12 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_database_get_collection_names_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6271)
+- [`db.document\mongoc_database_get_collection_names_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6271)
 
   **Call shape [`mongoc_database_get_collection_names_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6271):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_get_collection_names_with_opts(input_database input_opts input_error)
+  db.document\mongo_c_driver\mongoc_database_get_collection_names_with_opts(input_database input_opts input_error)
   ```
 
   **C implementation:** [mongoc-database.c:703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=en#line-703)
@@ -486,7 +486,7 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_database_has_collection`](../../docs/core_catalog/bindings/db.lm2#L6166)
+- [`db.document\mongoc_database_has_collection`](../../docs/core_catalog/bindings/db.lm2#L6166)
 
   mongoc_database_has_collection:
 
@@ -495,7 +495,7 @@ Obtain a collection from a client or database. Queries select documents, update 
   **Call shape [`mongoc_database_has_collection`](../../docs/core_catalog/bindings/db.lm2#L6166):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_has_collection(input_database input_name input_error)
+  db.document\mongo_c_driver\mongoc_database_has_collection(input_database input_name input_error)
   ```
 
   <a id="worked-capi_1e8a8612928f6ae1"></a>
@@ -505,7 +505,7 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   ```lm2
   matches :int 0
-  flag :native_bool db\document\mongo_c_driver\mongoc_database_has_collection(database name givenError)
+  flag :native_bool db.document\mongo_c_driver\mongoc_database_has_collection(database name givenError)
   if: flag
       matches += 1
   ```
@@ -531,12 +531,12 @@ Obtain a collection from a client or database. Queries select documents, update 
 | `pipeline`, `filter`, `command` | A BSON command, pipeline, selection condition or new data. For multiple documents, n_documents specifies the array length. |
 | `opts`, `read_prefs`, `flags` | Execution options and read/write-acknowledgment settings. Supply the operation’s options document or prepared read/write-concern object. |
 
-- [`db\document\mongoc_collection_aggregate`](../../docs/core_catalog/bindings/db.lm2#L5464)
+- [`db.document\mongoc_collection_aggregate`](../../docs/core_catalog/bindings/db.lm2#L5464)
 
   **Call shape [`mongoc_collection_aggregate`](../../docs/core_catalog/bindings/db.lm2#L5464):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_aggregate(input_collection input_flags input_pipeline input_opts input_read_prefs)
+  db.document\mongo_c_driver\mongoc_collection_aggregate(input_collection input_flags input_pipeline input_opts input_read_prefs)
   ```
 
   **C implementation:** [mongoc-collection.c:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-282)
@@ -549,12 +549,12 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_collection_count_documents`](../../docs/core_catalog/bindings/db.lm2#L5767)
+- [`db.document\mongoc_collection_count_documents`](../../docs/core_catalog/bindings/db.lm2#L5767)
 
   **Call shape [`mongoc_collection_count_documents`](../../docs/core_catalog/bindings/db.lm2#L5767):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_count_documents(input_coll input_filter input_opts input_read_prefs input_reply input_error)
+  db.document\mongo_c_driver\mongoc_collection_count_documents(input_coll input_filter input_opts input_read_prefs input_reply input_error)
   ```
 
   **C implementation:** [mongoc-collection.c:600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-600)
@@ -567,7 +567,7 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_collection_find_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5786)
+- [`db.document\mongoc_collection_find_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5786)
 
   --------------------------------------------------------------------------
 
@@ -605,7 +605,7 @@ Obtain a collection from a client or database. Queries select documents, update 
   **Call shape [`mongoc_collection_find_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5786):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_find_with_opts(input_collection input_filter input_opts input_read_prefs)
+  db.document\mongo_c_driver\mongoc_collection_find_with_opts(input_collection input_filter input_opts input_read_prefs)
   ```
 
   <a id="worked-capi_bdd1c714b8d57024"></a>
@@ -614,7 +614,7 @@ Obtain a collection from a client or database. Queries select documents, update 
   Save the address returned by `mongoc_collection_find_with_opts` and check it before accessing the data.
 
   ```lm2
-  address :@db\document\mongo_c_driver\mongoc_cursor_t db\document\mongo_c_driver\mongoc_collection_find_with_opts(collection filter opts read_prefs)
+  address :@db.document\mongo_c_driver\mongoc_cursor_t db.document\mongo_c_driver\mongoc_collection_find_with_opts(collection filter opts read_prefs)
   hasAddress :int (address != 0)
   ```
 
@@ -642,12 +642,12 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_collection_read_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5854)
+- [`db.document\mongoc_collection_read_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5854)
 
   **Call shape [`mongoc_collection_read_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5854):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_read_command_with_opts(input_collection input_command input_read_prefs input_opts input_reply input_error)
+  db.document\mongo_c_driver\mongoc_collection_read_command_with_opts(input_collection input_command input_read_prefs input_opts input_reply input_error)
   ```
 
   **C implementation:** [mongoc-collection.c:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-348)
@@ -660,12 +660,12 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_collection_watch`](../../docs/core_catalog/bindings/db.lm2#L1844)
+- [`db.document\mongoc_collection_watch`](../../docs/core_catalog/bindings/db.lm2#L1844)
 
   **Call shape [`mongoc_collection_watch`](../../docs/core_catalog/bindings/db.lm2#L1844):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_watch(input_coll input_pipeline input_opts)
+  db.document\mongo_c_driver\mongoc_collection_watch(input_coll input_pipeline input_opts)
   ```
 
   **C implementation:** [mongoc-collection.c:2529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-2529)
@@ -687,12 +687,12 @@ Obtain a collection from a client or database. Queries select documents, update 
 | `selector`, `command`, `update`, `document`, `documents`, `n_documents`, `replacement`, `keys` | A BSON command, pipeline, selection condition or new data. For multiple documents, n_documents specifies the array length. |
 | `opts`, `read_prefs`, `write_concern`, `flags`, `read_concern` | Execution options and read/write-acknowledgment settings. Supply the operation’s options document or prepared read/write-concern object. |
 
-- [`db\document\mongoc_collection_command_simple`](../../docs/core_catalog/bindings/db.lm2#L5914)
+- [`db.document\mongoc_collection_command_simple`](../../docs/core_catalog/bindings/db.lm2#L5914)
 
   **Call shape [`mongoc_collection_command_simple`](../../docs/core_catalog/bindings/db.lm2#L5914):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_command_simple(input_collection input_command input_read_prefs input_reply input_error)
+  db.document\mongo_c_driver\mongoc_collection_command_simple(input_collection input_command input_read_prefs input_reply input_error)
   ```
 
   **C implementation:** [mongoc-collection.c:450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-450)
@@ -705,12 +705,12 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_collection_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5838)
+- [`db.document\mongoc_collection_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5838)
 
   **Call shape [`mongoc_collection_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5838):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_command_with_opts(input_collection input_command input_read_prefs input_opts input_reply input_error)
+  db.document\mongo_c_driver\mongoc_collection_command_with_opts(input_collection input_command input_read_prefs input_opts input_reply input_error)
   ```
 
   **C implementation:** [mongoc-collection.c:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-419)
@@ -723,12 +723,12 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_collection_delete_many`](../../docs/core_catalog/bindings/db.lm2#L5632)
+- [`db.document\mongoc_collection_delete_many`](../../docs/core_catalog/bindings/db.lm2#L5632)
 
   **Call shape [`mongoc_collection_delete_many`](../../docs/core_catalog/bindings/db.lm2#L5632):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_delete_many(input_collection input_selector input_opts input_reply input_error)
+  db.document\mongo_c_driver\mongoc_collection_delete_many(input_collection input_selector input_opts input_reply input_error)
   ```
 
   **C implementation:** [mongoc-collection.c:1857](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-1857)
@@ -741,12 +741,12 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_collection_delete_one`](../../docs/core_catalog/bindings/db.lm2#L5646)
+- [`db.document\mongoc_collection_delete_one`](../../docs/core_catalog/bindings/db.lm2#L5646)
 
   **Call shape [`mongoc_collection_delete_one`](../../docs/core_catalog/bindings/db.lm2#L5646):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_delete_one(input_collection input_selector input_opts input_reply input_error)
+  db.document\mongo_c_driver\mongoc_collection_delete_one(input_collection input_selector input_opts input_reply input_error)
   ```
 
   **C implementation:** [mongoc-collection.c:1831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-1831)
@@ -759,12 +759,12 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_collection_estimated_document_count`](../../docs/core_catalog/bindings/db.lm2#L5892)
+- [`db.document\mongoc_collection_estimated_document_count`](../../docs/core_catalog/bindings/db.lm2#L5892)
 
   **Call shape [`mongoc_collection_estimated_document_count`](../../docs/core_catalog/bindings/db.lm2#L5892):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_estimated_document_count(input_coll input_opts input_read_prefs input_reply input_error)
+  db.document\mongo_c_driver\mongoc_collection_estimated_document_count(input_coll input_opts input_read_prefs input_reply input_error)
   ```
 
   **C implementation:** [mongoc-collection.c:484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-484)
@@ -777,12 +777,12 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_collection_insert`](../../docs/core_catalog/bindings/db.lm2#L5443)
+- [`db.document\mongoc_collection_insert`](../../docs/core_catalog/bindings/db.lm2#L5443)
 
   **Call shape [`mongoc_collection_insert`](../../docs/core_catalog/bindings/db.lm2#L5443):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_insert(input_collection input_flags input_document input_write_concern input_error)
+  db.document\mongo_c_driver\mongoc_collection_insert(input_collection input_flags input_document input_write_concern input_error)
   ```
 
   **C implementation:** [mongoc-collection.c:1129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-1129)
@@ -795,7 +795,7 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_collection_insert_many`](../../docs/core_catalog/bindings/db.lm2#L6007)
+- [`db.document\mongoc_collection_insert_many`](../../docs/core_catalog/bindings/db.lm2#L6007)
 
   --------------------------------------------------------------------------
 
@@ -810,7 +810,7 @@ Obtain a collection from a client or database. Queries select documents, update 
   **Call shape [`mongoc_collection_insert_many`](../../docs/core_catalog/bindings/db.lm2#L6007):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_insert_many(input_collection input_documents input_n_documents input_opts input_reply input_error)
+  db.document\mongo_c_driver\mongoc_collection_insert_many(input_collection input_documents input_n_documents input_opts input_reply input_error)
   ```
 
   <details>
@@ -834,7 +834,7 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_collection_insert_one`](../../docs/core_catalog/bindings/db.lm2#L5611)
+- [`db.document\mongoc_collection_insert_one`](../../docs/core_catalog/bindings/db.lm2#L5611)
 
   --------------------------------------------------------------------------
 
@@ -869,7 +869,7 @@ Obtain a collection from a client or database. Queries select documents, update 
   **Call shape [`mongoc_collection_insert_one`](../../docs/core_catalog/bindings/db.lm2#L5611):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_insert_one(input_collection input_document input_opts input_reply input_error)
+  db.document\mongo_c_driver\mongoc_collection_insert_one(input_collection input_document input_opts input_reply input_error)
   ```
 
   <a id="worked-capi_53b6480514cd2f3c"></a>
@@ -879,7 +879,7 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   ```lm2
   matches :int 0
-  flag :native_bool db\document\mongo_c_driver\mongoc_collection_insert_one(collection document opts reply givenError)
+  flag :native_bool db.document\mongo_c_driver\mongoc_collection_insert_one(collection document opts reply givenError)
   if: flag
       matches += 1
   ```
@@ -907,12 +907,12 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_collection_keys_to_index_string`](../../docs/core_catalog/bindings/db.lm2#L8493)
+- [`db.document\mongoc_collection_keys_to_index_string`](../../docs/core_catalog/bindings/db.lm2#L8493)
 
   **Call shape [`mongoc_collection_keys_to_index_string`](../../docs/core_catalog/bindings/db.lm2#L8493):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_keys_to_index_string(input_keys)
+  db.document\mongo_c_driver\mongoc_collection_keys_to_index_string(input_keys)
   ```
 
   **C implementation:** [mongoc-collection.c:901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-901)
@@ -925,12 +925,12 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_collection_read_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5869)
+- [`db.document\mongoc_collection_read_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5869)
 
   **Call shape [`mongoc_collection_read_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5869):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_read_write_command_with_opts(input_collection input_command input_read_prefs input_opts input_reply input_error)
+  db.document\mongo_c_driver\mongoc_collection_read_write_command_with_opts(input_collection input_command input_read_prefs input_opts input_reply input_error)
   ```
 
   **C implementation:** [mongoc-collection.c:394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-394)
@@ -943,12 +943,12 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_collection_remove`](../../docs/core_catalog/bindings/db.lm2#L5487)
+- [`db.document\mongoc_collection_remove`](../../docs/core_catalog/bindings/db.lm2#L5487)
 
   **Call shape [`mongoc_collection_remove`](../../docs/core_catalog/bindings/db.lm2#L5487):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_remove(input_collection input_flags input_selector input_write_concern input_error)
+  db.document\mongo_c_driver\mongoc_collection_remove(input_collection input_flags input_selector input_write_concern input_error)
   ```
 
   **C implementation:** [mongoc-collection.c:1700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-1700)
@@ -961,12 +961,12 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_collection_replace_one`](../../docs/core_catalog/bindings/db.lm2#L5670)
+- [`db.document\mongoc_collection_replace_one`](../../docs/core_catalog/bindings/db.lm2#L5670)
 
   **Call shape [`mongoc_collection_replace_one`](../../docs/core_catalog/bindings/db.lm2#L5670):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_replace_one(input_collection input_selector input_replacement input_opts input_reply input_error)
+  db.document\mongo_c_driver\mongoc_collection_replace_one(input_collection input_selector input_replacement input_opts input_reply input_error)
   ```
 
   **C implementation:** [mongoc-collection.c:1654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-1654)
@@ -979,7 +979,7 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_collection_set_read_concern`](../../docs/core_catalog/bindings/db.lm2#L5929)
+- [`db.document\mongoc_collection_set_read_concern`](../../docs/core_catalog/bindings/db.lm2#L5929)
 
   --------------------------------------------------------------------------
 
@@ -993,7 +993,7 @@ Obtain a collection from a client or database. Queries select documents, update 
   **Call shape [`mongoc_collection_set_read_concern`](../../docs/core_catalog/bindings/db.lm2#L5929):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_set_read_concern(input_collection input_read_concern)
+  db.document\mongo_c_driver\mongoc_collection_set_read_concern(input_collection input_read_concern)
   ```
 
   <details>
@@ -1015,7 +1015,7 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_collection_set_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L5944)
+- [`db.document\mongoc_collection_set_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L5944)
 
   --------------------------------------------------------------------------
 
@@ -1029,7 +1029,7 @@ Obtain a collection from a client or database. Queries select documents, update 
   **Call shape [`mongoc_collection_set_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L5944):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_set_read_prefs(input_collection input_read_prefs)
+  db.document\mongo_c_driver\mongoc_collection_set_read_prefs(input_collection input_read_prefs)
   ```
 
   <details>
@@ -1051,7 +1051,7 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_collection_set_write_concern`](../../docs/core_catalog/bindings/db.lm2#L5959)
+- [`db.document\mongoc_collection_set_write_concern`](../../docs/core_catalog/bindings/db.lm2#L5959)
 
   --------------------------------------------------------------------------
 
@@ -1065,7 +1065,7 @@ Obtain a collection from a client or database. Queries select documents, update 
   **Call shape [`mongoc_collection_set_write_concern`](../../docs/core_catalog/bindings/db.lm2#L5959):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_set_write_concern(input_collection input_write_concern)
+  db.document\mongo_c_driver\mongoc_collection_set_write_concern(input_collection input_write_concern)
   ```
 
   <details>
@@ -1087,12 +1087,12 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_collection_update`](../../docs/core_catalog/bindings/db.lm2#L5511)
+- [`db.document\mongoc_collection_update`](../../docs/core_catalog/bindings/db.lm2#L5511)
 
   **Call shape [`mongoc_collection_update`](../../docs/core_catalog/bindings/db.lm2#L5511):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_update(input_collection input_flags input_selector input_update input_write_concern input_error)
+  db.document\mongo_c_driver\mongoc_collection_update(input_collection input_flags input_selector input_update input_write_concern input_error)
   ```
 
   **C implementation:** [mongoc-collection.c:1346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-1346)
@@ -1105,12 +1105,12 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_collection_update_many`](../../docs/core_catalog/bindings/db.lm2#L5693)
+- [`db.document\mongoc_collection_update_many`](../../docs/core_catalog/bindings/db.lm2#L5693)
 
   **Call shape [`mongoc_collection_update_many`](../../docs/core_catalog/bindings/db.lm2#L5693):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_update_many(input_collection input_selector input_update input_opts input_reply input_error)
+  db.document\mongo_c_driver\mongoc_collection_update_many(input_collection input_selector input_update input_opts input_reply input_error)
   ```
 
   **C implementation:** [mongoc-collection.c:1609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-1609)
@@ -1123,12 +1123,12 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_collection_update_one`](../../docs/core_catalog/bindings/db.lm2#L5709)
+- [`db.document\mongoc_collection_update_one`](../../docs/core_catalog/bindings/db.lm2#L5709)
 
   **Call shape [`mongoc_collection_update_one`](../../docs/core_catalog/bindings/db.lm2#L5709):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_update_one(input_collection input_selector input_update input_opts input_reply input_error)
+  db.document\mongo_c_driver\mongoc_collection_update_one(input_collection input_selector input_update input_opts input_reply input_error)
   ```
 
   **C implementation:** [mongoc-collection.c:1564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-1564)
@@ -1141,12 +1141,12 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_collection_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5591)
+- [`db.document\mongoc_collection_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5591)
 
   **Call shape [`mongoc_collection_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5591):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_write_command_with_opts(input_collection input_command input_opts input_reply input_error)
+  db.document\mongo_c_driver\mongoc_collection_write_command_with_opts(input_collection input_command input_opts input_reply input_error)
   ```
 
   **C implementation:** [mongoc-collection.c:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-373)
@@ -1169,14 +1169,14 @@ Obtain a collection from a client or database. Queries select documents, update 
 | `opts`, `flags` | Execution options and read/write-acknowledgment settings. Supply the operation’s options document or prepared read/write-concern object. |
 | `full_collection_name`, `ns`, `model`, `number_to_return`, `number_to_skip` | The collection namespace in the protocol and a command model; number_to_skip/return specify the requested offset and batch size. |
 
-- [`db\document\mcd_nsinfo_append`](../../docs/core_catalog/bindings/db.lm2#L2346)
+- [`db.document\mcd_nsinfo_append`](../../docs/core_catalog/bindings/db.lm2#L2346)
 
   `mcd_nsinfo_append` adds `ns`. It is the callers responsibility to ensure duplicates are not inserted. Namespaces are assigned indexes in order of insertion, starting at 0. Returns the resulting non-negative index on success. Returns -1 on error.
 
   **Call shape [`mcd_nsinfo_append`](../../docs/core_catalog/bindings/db.lm2#L2346):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_nsinfo_append(input_self input_ns input_error)
+  db.document\mongo_c_driver\mcd_nsinfo_append(input_self input_ns input_error)
   ```
 
   **C implementation:** [mcd-nsinfo.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-nsinfo.c&lang=en#line-67)
@@ -1189,14 +1189,14 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_nsinfo_as_document_sequence`](../../docs/core_catalog/bindings/db.lm2#L8506)
+- [`db.document\mcd_nsinfo_as_document_sequence`](../../docs/core_catalog/bindings/db.lm2#L8506)
 
   `mcd_nsinfo_as_document_sequence` returns a document sequence. Useful for constructing an OP_MSG Section with payloadType=1.
 
   **Call shape [`mcd_nsinfo_as_document_sequence`](../../docs/core_catalog/bindings/db.lm2#L8506):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_nsinfo_as_document_sequence(input_self)
+  db.document\mongo_c_driver\mcd_nsinfo_as_document_sequence(input_self)
   ```
 
   **C implementation:** [mcd-nsinfo.c:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-nsinfo.c&lang=en#line-136)
@@ -1209,12 +1209,12 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_nsinfo_destroy`](../../docs/core_catalog/bindings/db.lm2#L10632)
+- [`db.document\mcd_nsinfo_destroy`](../../docs/core_catalog/bindings/db.lm2#L10632)
 
   **Call shape [`mcd_nsinfo_destroy`](../../docs/core_catalog/bindings/db.lm2#L10632):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_nsinfo_destroy(input_self)
+  db.document\mongo_c_driver\mcd_nsinfo_destroy(input_self)
   ```
 
   **C implementation:** [mcd-nsinfo.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-nsinfo.c&lang=en#line-47)
@@ -1227,14 +1227,14 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_nsinfo_find`](../../docs/core_catalog/bindings/db.lm2#L1566)
+- [`db.document\mcd_nsinfo_find`](../../docs/core_catalog/bindings/db.lm2#L1566)
 
   `mcd_nsinfo_find` returns the non-negative index if found. Returns -1 if not found.
 
   **Call shape [`mcd_nsinfo_find`](../../docs/core_catalog/bindings/db.lm2#L1566):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_nsinfo_find(input_self input_ns)
+  db.document\mongo_c_driver\mcd_nsinfo_find(input_self input_ns)
   ```
 
   **C implementation:** [mcd-nsinfo.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-nsinfo.c&lang=en#line-103)
@@ -1247,14 +1247,14 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_nsinfo_get_bson_size`](../../docs/core_catalog/bindings/db.lm2#L1198)
+- [`db.document\mcd_nsinfo_get_bson_size`](../../docs/core_catalog/bindings/db.lm2#L1198)
 
   `mcd_nsinfo_get_bson_size` returns the size of the BSON document { "ns": "<ns>" } Useful for checking whether a namespace can be added without exceeding a size limit.
 
   **Call shape [`mcd_nsinfo_get_bson_size`](../../docs/core_catalog/bindings/db.lm2#L1198):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_nsinfo_get_bson_size(input_ns)
+  db.document\mongo_c_driver\mcd_nsinfo_get_bson_size(input_ns)
   ```
 
   **C implementation:** [mcd-nsinfo.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-nsinfo.c&lang=en#line-123)
@@ -1267,12 +1267,12 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`db\document\mcd_nsinfo_new`](../../docs/core_catalog/bindings/db.lm2#L8138)
+- [`db.document\mcd_nsinfo_new`](../../docs/core_catalog/bindings/db.lm2#L8138)
 
   **Call shape [`mcd_nsinfo_new`](../../docs/core_catalog/bindings/db.lm2#L8138):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_nsinfo_new()
+  db.document\mongo_c_driver\mcd_nsinfo_new()
   ```
 
   **C implementation:** [mcd-nsinfo.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-nsinfo.c&lang=en#line-39)
@@ -1285,14 +1285,14 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_delete_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L8517)
+- [`db.document\mcd_rpc_op_delete_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L8517)
 
   Get the OP_DELETE fullCollectionName field.
 
   **Call shape [`mcd_rpc_op_delete_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L8517):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_delete_get_full_collection_name(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_op_delete_get_full_collection_name(input_rpc)
   ```
 
   <details>
@@ -1312,14 +1312,14 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_delete_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L2359)
+- [`db.document\mcd_rpc_op_delete_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L2359)
 
   Set the OP_DELETE fullCollectionName field.
 
   **Call shape [`mcd_rpc_op_delete_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L2359):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_delete_set_full_collection_name(input_rpc input_full_collection_name)
+  db.document\mongo_c_driver\mcd_rpc_op_delete_set_full_collection_name(input_rpc input_full_collection_name)
   ```
 
   <details>
@@ -1339,14 +1339,14 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_get_more_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L8523)
+- [`db.document\mcd_rpc_op_get_more_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L8523)
 
   Get the OP_GET_MORE fullCollectionName field.
 
   **Call shape [`mcd_rpc_op_get_more_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L8523):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_get_more_get_full_collection_name(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_op_get_more_get_full_collection_name(input_rpc)
   ```
 
   <details>
@@ -1366,14 +1366,14 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_get_more_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L2366)
+- [`db.document\mcd_rpc_op_get_more_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L2366)
 
   Set the OP_GET_MORE fullCollectionName field.
 
   **Call shape [`mcd_rpc_op_get_more_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L2366):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_get_more_set_full_collection_name(input_rpc input_full_collection_name)
+  db.document\mongo_c_driver\mcd_rpc_op_get_more_set_full_collection_name(input_rpc input_full_collection_name)
   ```
 
   <details>
@@ -1393,14 +1393,14 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_insert_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L8529)
+- [`db.document\mcd_rpc_op_insert_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L8529)
 
   Get the OP_INSERT fullCollectionName field.
 
   **Call shape [`mcd_rpc_op_insert_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L8529):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_insert_get_full_collection_name(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_op_insert_get_full_collection_name(input_rpc)
   ```
 
   <details>
@@ -1420,14 +1420,14 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_insert_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L2373)
+- [`db.document\mcd_rpc_op_insert_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L2373)
 
   Set the OP_INSERT fullCollectionName field.
 
   **Call shape [`mcd_rpc_op_insert_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L2373):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_insert_set_full_collection_name(input_rpc input_full_collection_name)
+  db.document\mongo_c_driver\mcd_rpc_op_insert_set_full_collection_name(input_rpc input_full_collection_name)
   ```
 
   <details>
@@ -1447,14 +1447,14 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_query_get_flags`](../../docs/core_catalog/bindings/db.lm2#L8683)
+- [`db.document\mcd_rpc_op_query_get_flags`](../../docs/core_catalog/bindings/db.lm2#L8683)
 
   Get the OP_QUERY flags field.
 
   **Call shape [`mcd_rpc_op_query_get_flags`](../../docs/core_catalog/bindings/db.lm2#L8683):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_query_get_flags(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_op_query_get_flags(input_rpc)
   ```
 
   <details>
@@ -1474,14 +1474,14 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_query_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L8535)
+- [`db.document\mcd_rpc_op_query_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L8535)
 
   Get the OP_QUERY fullCollectionName field.
 
   **Call shape [`mcd_rpc_op_query_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L8535):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_query_get_full_collection_name(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_op_query_get_full_collection_name(input_rpc)
   ```
 
   <details>
@@ -1501,14 +1501,14 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_query_get_number_to_return`](../../docs/core_catalog/bindings/db.lm2#L8689)
+- [`db.document\mcd_rpc_op_query_get_number_to_return`](../../docs/core_catalog/bindings/db.lm2#L8689)
 
   Get the OP_QUERY numberToReturn field.
 
   **Call shape [`mcd_rpc_op_query_get_number_to_return`](../../docs/core_catalog/bindings/db.lm2#L8689):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_query_get_number_to_return(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_op_query_get_number_to_return(input_rpc)
   ```
 
   <details>
@@ -1528,14 +1528,14 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_query_get_number_to_skip`](../../docs/core_catalog/bindings/db.lm2#L8695)
+- [`db.document\mcd_rpc_op_query_get_number_to_skip`](../../docs/core_catalog/bindings/db.lm2#L8695)
 
   Get the OP_QUERY numberToSkip field.
 
   **Call shape [`mcd_rpc_op_query_get_number_to_skip`](../../docs/core_catalog/bindings/db.lm2#L8695):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_query_get_number_to_skip(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_op_query_get_number_to_skip(input_rpc)
   ```
 
   <a id="worked-capi_39d3eb84ff82a0b4"></a>
@@ -1544,7 +1544,7 @@ Obtain a collection from a client or database. Queries select documents, update 
   Compare the result of `mcd_rpc_op_query_get_number_to_skip` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :int32_t db\document\mongo_c_driver\mcd_rpc_op_query_get_number_to_skip(rpc)
+  measured :int32_t db.document\mongo_c_driver\mcd_rpc_op_query_get_number_to_skip(rpc)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -1567,14 +1567,14 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_query_get_query`](../../docs/core_catalog/bindings/db.lm2#L8589)
+- [`db.document\mcd_rpc_op_query_get_query`](../../docs/core_catalog/bindings/db.lm2#L8589)
 
   Get the OP_QUERY query field.
 
   **Call shape [`mcd_rpc_op_query_get_query`](../../docs/core_catalog/bindings/db.lm2#L8589):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_query_get_query(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_op_query_get_query(input_rpc)
   ```
 
   <details>
@@ -1594,14 +1594,14 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_query_get_return_fields_selector`](../../docs/core_catalog/bindings/db.lm2#L8595)
+- [`db.document\mcd_rpc_op_query_get_return_fields_selector`](../../docs/core_catalog/bindings/db.lm2#L8595)
 
   Get the OP_QUERY returnFieldsSelector field.
 
   **Call shape [`mcd_rpc_op_query_get_return_fields_selector`](../../docs/core_catalog/bindings/db.lm2#L8595):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_query_get_return_fields_selector(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_op_query_get_return_fields_selector(input_rpc)
   ```
 
   <details>
@@ -1623,14 +1623,14 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_query_set_flags`](../../docs/core_catalog/bindings/db.lm2#L2540)
+- [`db.document\mcd_rpc_op_query_set_flags`](../../docs/core_catalog/bindings/db.lm2#L2540)
 
   Set the OP_QUERY flags field.
 
   **Call shape [`mcd_rpc_op_query_set_flags`](../../docs/core_catalog/bindings/db.lm2#L2540):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_query_set_flags(input_rpc input_flags)
+  db.document\mongo_c_driver\mcd_rpc_op_query_set_flags(input_rpc input_flags)
   ```
 
   <details>
@@ -1650,14 +1650,14 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_query_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L2380)
+- [`db.document\mcd_rpc_op_query_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L2380)
 
   Set the OP_QUERY fullCollectionName field.
 
   **Call shape [`mcd_rpc_op_query_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L2380):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_query_set_full_collection_name(input_rpc input_full_collection_name)
+  db.document\mongo_c_driver\mcd_rpc_op_query_set_full_collection_name(input_rpc input_full_collection_name)
   ```
 
   <details>
@@ -1677,14 +1677,14 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_query_set_number_to_return`](../../docs/core_catalog/bindings/db.lm2#L2590)
+- [`db.document\mcd_rpc_op_query_set_number_to_return`](../../docs/core_catalog/bindings/db.lm2#L2590)
 
   Set the OP_QUERY numberToReturn field.
 
   **Call shape [`mcd_rpc_op_query_set_number_to_return`](../../docs/core_catalog/bindings/db.lm2#L2590):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_query_set_number_to_return(input_rpc input_number_to_return)
+  db.document\mongo_c_driver\mcd_rpc_op_query_set_number_to_return(input_rpc input_number_to_return)
   ```
 
   <details>
@@ -1704,14 +1704,14 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_query_set_number_to_skip`](../../docs/core_catalog/bindings/db.lm2#L2602)
+- [`db.document\mcd_rpc_op_query_set_number_to_skip`](../../docs/core_catalog/bindings/db.lm2#L2602)
 
   Set the OP_QUERY numberToSkip field.
 
   **Call shape [`mcd_rpc_op_query_set_number_to_skip`](../../docs/core_catalog/bindings/db.lm2#L2602):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_query_set_number_to_skip(input_rpc input_number_to_skip)
+  db.document\mongo_c_driver\mcd_rpc_op_query_set_number_to_skip(input_rpc input_number_to_skip)
   ```
 
   <details>
@@ -1731,14 +1731,14 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_query_set_query`](../../docs/core_catalog/bindings/db.lm2#L2416)
+- [`db.document\mcd_rpc_op_query_set_query`](../../docs/core_catalog/bindings/db.lm2#L2416)
 
   Set the OP_QUERY query field.
 
   **Call shape [`mcd_rpc_op_query_set_query`](../../docs/core_catalog/bindings/db.lm2#L2416):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_query_set_query(input_rpc input_query)
+  db.document\mongo_c_driver\mcd_rpc_op_query_set_query(input_rpc input_query)
   ```
 
   <details>
@@ -1758,14 +1758,14 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_query_set_return_fields_selector`](../../docs/core_catalog/bindings/db.lm2#L2428)
+- [`db.document\mcd_rpc_op_query_set_return_fields_selector`](../../docs/core_catalog/bindings/db.lm2#L2428)
 
   Set the OP_QUERY returnFieldsSelector field.
 
   **Call shape [`mcd_rpc_op_query_set_return_fields_selector`](../../docs/core_catalog/bindings/db.lm2#L2428):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_query_set_return_fields_selector(input_rpc input_return_fields_selector)
+  db.document\mongo_c_driver\mcd_rpc_op_query_set_return_fields_selector(input_rpc input_return_fields_selector)
   ```
 
   <details>
@@ -1787,14 +1787,14 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_update_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L8541)
+- [`db.document\mcd_rpc_op_update_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L8541)
 
   Get the OP_UPDATE fullCollectionName field.
 
   **Call shape [`mcd_rpc_op_update_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L8541):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_update_get_full_collection_name(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_op_update_get_full_collection_name(input_rpc)
   ```
 
   <details>
@@ -1814,14 +1814,14 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_update_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L2387)
+- [`db.document\mcd_rpc_op_update_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L2387)
 
   Set the OP_UPDATE fullCollectionName field.
 
   **Call shape [`mcd_rpc_op_update_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L2387):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_update_set_full_collection_name(input_rpc input_full_collection_name)
+  db.document\mongo_c_driver\mcd_rpc_op_update_set_full_collection_name(input_rpc input_full_collection_name)
   ```
 
   <details>
@@ -1841,7 +1841,7 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_get_collection`](../../docs/core_catalog/bindings/db.lm2#L4868)
+- [`db.document\mongoc_client_get_collection`](../../docs/core_catalog/bindings/db.lm2#L4868)
 
   --------------------------------------------------------------------------
 
@@ -1876,7 +1876,7 @@ Obtain a collection from a client or database. Queries select documents, update 
   **Call shape [`mongoc_client_get_collection`](../../docs/core_catalog/bindings/db.lm2#L4868):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_get_collection(input_client input_db input_collection)
+  db.document\mongo_c_driver\mongoc_client_get_collection(input_client input_db input_collection)
   ```
 
   <details>
@@ -1906,12 +1906,12 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_index_model_destroy`](../../docs/core_catalog/bindings/db.lm2#L11231)
+- [`db.document\mongoc_index_model_destroy`](../../docs/core_catalog/bindings/db.lm2#L11231)
 
   **Call shape [`mongoc_index_model_destroy`](../../docs/core_catalog/bindings/db.lm2#L11231):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_index_model_destroy(input_model)
+  db.document\mongo_c_driver\mongoc_index_model_destroy(input_model)
   ```
 
   **C implementation:** [mongoc-collection.c:2552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-2552)
@@ -1924,12 +1924,12 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_index_model_new`](../../docs/core_catalog/bindings/db.lm2#L8483)
+- [`db.document\mongoc_index_model_new`](../../docs/core_catalog/bindings/db.lm2#L8483)
 
   **Call shape [`mongoc_index_model_new`](../../docs/core_catalog/bindings/db.lm2#L8483):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_index_model_new(input_keys input_opts)
+  db.document\mongo_c_driver\mongoc_index_model_new(input_keys input_opts)
   ```
 
   **C implementation:** [mongoc-collection.c:2540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-2540)

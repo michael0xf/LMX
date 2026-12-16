@@ -34,8 +34,8 @@ C99Help_graphics_tpng:
     ---
     Fixture:
         entry :[]char "capi_fccffc9fb2add23b"
-        adapter :[]char "image\\tpng_get_rgba"
-        call :[]char "image\\tpng_get_rgba"
+        adapter :[]char "image.tpng_get_rgba"
+        call :[]char "image.tpng_get_rgba"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "rawData"
@@ -62,7 +62,7 @@ C99Help_graphics_tpng:
             @uint32_t: w h
             return: @uint8_t
             run:
-                return: image\tpng_get_rgba(rawData rawSize w h)
+                return: image.tpng_get_rgba(rawData rawSize w h)
     ---
     Tests:
         file :[]char "graphics_tpng.help.lm2"

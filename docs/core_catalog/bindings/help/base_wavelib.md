@@ -11,7 +11,7 @@ Estimate the grid size for a continuous wavelet transform of eight samples. Each
 ScalePositions:
     return: int
     run:
-        int: samples := 8, scales := math\transform\wavelib\getCWTScaleLength(samples)
+        int: samples := 8, scales := math.transform\wavelib\getCWTScaleLength(samples)
         return: scales * samples
 ```
 
@@ -56,7 +56,7 @@ conv_object conv_init ( int N , int L )
 **Call shape [`conv_init`](../math.lm2#L40078):**
 
 ```lm2
-math\transform\wavelib\conv_init(input_N input_L)
+math.transform\wavelib\conv_init(input_N input_L)
 ```
 
 **C implementation:** [conv.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fconv.c&lang=en#line-55)
@@ -85,7 +85,7 @@ void cwt ( cwt_object wt , const double * inp )
 **Call shape [`cwt`](../math.lm2#L40131):**
 
 ```lm2
-math\transform\wavelib\cwt(input_wt input_inp)
+math.transform\wavelib\cwt(input_wt input_inp)
 ```
 
 **C implementation:** [wavelib.c:1569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-1569)
@@ -113,7 +113,7 @@ void cwt_free ( cwt_object object )
 **Call shape [`cwt_free`](../math.lm2#L40049):**
 
 ```lm2
-math\transform\wavelib\cwt_free(input_object)
+math.transform\wavelib\cwt_free(input_object)
 ```
 
 <a id="worked-capi_bc0457d07f3f13ac"></a>
@@ -123,7 +123,7 @@ Finish using the resource once, even when control reaches this code repeatedly.
 
 ```lm2
 if: releasePending
-    math\transform\wavelib\cwt_free(object)
+    math.transform\wavelib\cwt_free(object)
     releasePending := 0
 ```
 
@@ -160,7 +160,7 @@ cwt_object cwt_init ( const char * wave , double param , int siglength , double 
 **Call shape [`cwt_init`](../math.lm2#L40119):**
 
 ```lm2
-math\transform\wavelib\cwt_init(input_wave input_param input_siglength input_dt input_J)
+math.transform\wavelib\cwt_init(input_wave input_param input_siglength input_dt input_J)
 ```
 
 **C implementation:** [wavelib.c:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-274)
@@ -188,7 +188,7 @@ void cwt_summary ( cwt_object wt )
 **Call shape [`cwt_summary`](../math.lm2#L40058):**
 
 ```lm2
-math\transform\wavelib\cwt_summary(input_wt)
+math.transform\wavelib\cwt_summary(input_wt)
 ```
 
 **C implementation:** [wavelib.c:4199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-4199)
@@ -290,7 +290,7 @@ void dispWT2Coeffs ( double * A , int row , int col )
 **Call shape [`dispWT2Coeffs`](../math.lm2#L40201):**
 
 ```lm2
-math\transform\wavelib\dispWT2Coeffs(input_A input_row input_col)
+math.transform\wavelib\dispWT2Coeffs(input_A input_row input_col)
 ```
 
 **C implementation:** [wavelib.c:4047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-4047)
@@ -319,7 +319,7 @@ void dwpt ( wpt_object wt , const double * inp )
 **Call shape [`dwpt`](../math.lm2#L40300):**
 
 ```lm2
-math\transform\wavelib\dwpt(input_wt input_inp)
+math.transform\wavelib\dwpt(input_wt input_inp)
 ```
 
 **C implementation:** [wavelib.c:1150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-1150)
@@ -348,7 +348,7 @@ void dwt ( wt_object wt , const double * inp )
 **Call shape [`dwt`](../math.lm2#L40469):**
 
 ```lm2
-math\transform\wavelib\dwt(input_wt input_inp)
+math.transform\wavelib\dwt(input_wt input_inp)
 ```
 
 **C implementation:** [wavelib.c:728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-728)
@@ -372,18 +372,18 @@ HaarReconstruction:
         [8]double:
             input := [1, 2, 3, 4, 5, 6, 7, 8]
             output
-        wave :math\transform\wavelib\wave_object math\transform\wave_init("haar")
+        wave :math.transform\wavelib\wave_object math.transform\wave_init("haar")
         Standard\assert(wave != 0)
-        transform :math\transform\wavelib\wt_object math\transform\wt_init(wave "dwt" 8 1)
+        transform :math.transform\wavelib\wt_object math.transform\wt_init(wave "dwt" 8 1)
         Standard\assert(transform != 0)
-        math\transform\dwt(transform @input[0])
-        math\transform\idwt(transform @output[0])
+        math.transform\dwt(transform @input[0])
+        math.transform\idwt(transform @output[0])
         i :int 0
         while: i < 8
-            Standard\assert(math\fabs(output[i] - input[i]) < 1e-12)
+            Standard\assert(math.fabs(output[i] - input[i]) < 1e-12)
             i := i + 1
-        math\transform\wt_free(transform)
-        math\transform\wave_free(wave)
+        math.transform\wt_free(transform)
+        math.transform\wave_free(wave)
         Standard\puts("Haar reconstruction = [1, 2, 3, 4, 5, 6, 7, 8]")
         return: 0
 ```
@@ -414,7 +414,7 @@ double * dwt2 ( wt2_object wt , double * inp )
 **Call shape [`dwt2`](../math.lm2#L40367):**
 
 ```lm2
-math\transform\wavelib\dwt2(input_wt input_inp)
+math.transform\wavelib\dwt2(input_wt input_inp)
 ```
 
 **C implementation:** [wavelib.c:3362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-3362)
@@ -447,7 +447,7 @@ fft_object fft_init ( int N , int sgn )
 **Call shape [`fft_init`](../math.lm2#L40089):**
 
 ```lm2
-math\transform\wavelib\fft_init(input_N input_sgn)
+math.transform\wavelib\fft_init(input_N input_sgn)
 ```
 
 <details>
@@ -488,7 +488,7 @@ fft_real_object fft_real_init ( int N , int sgn )
 **Call shape [`fft_real_init`](../math.lm2#L40100):**
 
 ```lm2
-math\transform\wavelib\fft_real_init(input_N input_sgn)
+math.transform\wavelib\fft_real_init(input_N input_sgn)
 ```
 
 <details>
@@ -526,7 +526,7 @@ int getCWTScaleLength ( int N )
 **LMX example:**
 
 ```lm2
-math\transform\wavelib\getCWTScaleLength(8)
+math.transform\wavelib\getCWTScaleLength(8)
 ```
 
 Expected result — `4`.
@@ -534,7 +534,7 @@ Expected result — `4`.
 **Call shape [`getCWTScaleLength`](../math.lm2#L40068):**
 
 ```lm2
-math\transform\wavelib\getCWTScaleLength(input_N)
+math.transform\wavelib\getCWTScaleLength(input_N)
 ```
 
 **C implementation:** [wavelib.c:1506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-1506)
@@ -566,7 +566,7 @@ void getDWPTCoeffs ( wpt_object wt , int X , int Y , double * coeffs , int N )
 **Call shape [`getDWPTCoeffs`](../math.lm2#L40330):**
 
 ```lm2
-math\transform\wavelib\getDWPTCoeffs(input_wt input_X input_Y input_coeffs input_N)
+math.transform\wavelib\getDWPTCoeffs(input_wt input_X input_Y input_coeffs input_N)
 ```
 
 **C implementation:** [wavelib.c:1455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-1455)
@@ -597,7 +597,7 @@ int getDWPTNodelength ( wpt_object wt , int X )
 **Call shape [`getDWPTNodelength`](../math.lm2#L40313):**
 
 ```lm2
-math\transform\wavelib\getDWPTNodelength(input_wt input_X)
+math.transform\wavelib\getDWPTNodelength(input_wt input_X)
 ```
 
 <a id="worked-capi_4a1f3d25be4691a1"></a>
@@ -607,7 +607,7 @@ Compare the result of `getDWPTNodelength` with a threshold of 16, including the 
 
 ```lm2
 int:
-    measured := math\transform\wavelib\getDWPTNodelength(wt X)
+    measured := math.transform\wavelib\getDWPTNodelength(wt X)
     atLeast16 := measured >= 16
 ```
 
@@ -673,7 +673,7 @@ double * getDWTmra ( wt_object wt , double * wavecoeffs )
 **Call shape [`getDWTmra`](../math.lm2#L40526):**
 
 ```lm2
-math\transform\wavelib\getDWTmra(input_wt input_wavecoeffs)
+math.transform\wavelib\getDWTmra(input_wt input_wavecoeffs)
 ```
 
 **C implementation:** [wavelib.c:986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-986)
@@ -704,7 +704,7 @@ double * getMODWTmra ( wt_object wt , double * wavecoeffs )
 **Call shape [`getMODWTmra`](../math.lm2#L40534):**
 
 ```lm2
-math\transform\wavelib\getMODWTmra(input_wt input_wavecoeffs)
+math.transform\wavelib\getMODWTmra(input_wt input_wavecoeffs)
 ```
 
 **C implementation:** [wavelib.c:2943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-2943)
@@ -735,7 +735,7 @@ double * getSWTmra ( wt_object wt , double * wavecoeffs )
 **Call shape [`getSWTmra`](../math.lm2#L40542):**
 
 ```lm2
-math\transform\wavelib\getSWTmra(input_wt input_wavecoeffs)
+math.transform\wavelib\getSWTmra(input_wt input_wavecoeffs)
 ```
 
 **C implementation:** [wavelib.c:2468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-2468)
@@ -770,7 +770,7 @@ double * getWT2Coeffs ( wt2_object wt , double * wcoeffs , int level , char * ty
 **Call shape [`getWT2Coeffs`](../math.lm2#L40401):**
 
 ```lm2
-math\transform\wavelib\getWT2Coeffs(input_wt input_wcoeffs input_level input_type input_rows input_cols)
+math.transform\wavelib\getWT2Coeffs(input_wt input_wcoeffs input_level input_type input_rows input_cols)
 ```
 
 **C implementation:** [wavelib.c:4001](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-4001)
@@ -802,7 +802,7 @@ void getWTREECoeffs ( wtree_object wt , int X , int Y , double * coeffs , int N 
 **Call shape [`getWTREECoeffs`](../math.lm2#L40596):**
 
 ```lm2
-math\transform\wavelib\getWTREECoeffs(input_wt input_X input_Y input_coeffs input_N)
+math.transform\wavelib\getWTREECoeffs(input_wt input_X input_Y input_coeffs input_N)
 ```
 
 **C implementation:** [wavelib.c:1416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-1416)
@@ -833,7 +833,7 @@ int getWTREENodelength ( wtree_object wt , int X )
 **Call shape [`getWTREENodelength`](../math.lm2#L40579):**
 
 ```lm2
-math\transform\wavelib\getWTREENodelength(input_wt input_X)
+math.transform\wavelib\getWTREENodelength(input_wt input_X)
 ```
 
 **C implementation:** [wavelib.c:1384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-1384)
@@ -862,7 +862,7 @@ void icwt ( cwt_object wt , double * cwtop )
 **Call shape [`icwt`](../math.lm2#L40189):**
 
 ```lm2
-math\transform\wavelib\icwt(input_wt input_cwtop)
+math.transform\wavelib\icwt(input_wt input_cwtop)
 ```
 
 **C implementation:** [wavelib.c:1601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-1601)
@@ -891,7 +891,7 @@ void idwpt ( wpt_object wt , double * dwtop )
 **Call shape [`idwpt`](../math.lm2#L40342):**
 
 ```lm2
-math\transform\wavelib\idwpt(input_wt input_dwtop)
+math.transform\wavelib\idwpt(input_wt input_dwtop)
 ```
 
 **C implementation:** [wavelib.c:1894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-1894)
@@ -920,7 +920,7 @@ void idwt ( wt_object wt , double * dwtop )
 **Call shape [`idwt`](../math.lm2#L40495):**
 
 ```lm2
-math\transform\wavelib\idwt(input_wt input_dwtop)
+math.transform\wavelib\idwt(input_wt input_dwtop)
 ```
 
 **C implementation:** [wavelib.c:1677](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-1677)
@@ -950,7 +950,7 @@ void idwt2 ( wt2_object wt , double * wavecoeff , double * oup )
 **Call shape [`idwt2`](../math.lm2#L40414):**
 
 ```lm2
-math\transform\wavelib\idwt2(input_wt input_wavecoeff input_oup)
+math.transform\wavelib\idwt2(input_wt input_wavecoeff input_oup)
 ```
 
 **C implementation:** [wavelib.c:3509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-3509)
@@ -979,7 +979,7 @@ void imodwt ( wt_object wt , double * dwtop )
 **Call shape [`imodwt`](../math.lm2#L40502):**
 
 ```lm2
-math\transform\wavelib\imodwt(input_wt input_dwtop)
+math.transform\wavelib\imodwt(input_wt input_dwtop)
 ```
 
 **C implementation:** [wavelib.c:3250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-3250)
@@ -1009,7 +1009,7 @@ void imodwt2 ( wt2_object wt , double * wavecoeff , double * oup )
 **Call shape [`imodwt2`](../math.lm2#L40422):**
 
 ```lm2
-math\transform\wavelib\imodwt2(input_wt input_wavecoeff input_oup)
+math.transform\wavelib\imodwt2(input_wt input_wavecoeff input_oup)
 ```
 
 **C implementation:** [wavelib.c:3940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-3940)
@@ -1038,7 +1038,7 @@ void iswt ( wt_object wt , double * swtop )
 **Call shape [`iswt`](../math.lm2#L40513):**
 
 ```lm2
-math\transform\wavelib\iswt(input_wt input_swtop)
+math.transform\wavelib\iswt(input_wt input_swtop)
 ```
 
 **C implementation:** [wavelib.c:2490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-2490)
@@ -1068,7 +1068,7 @@ void iswt2 ( wt2_object wt , double * wavecoeffs , double * oup )
 **Call shape [`iswt2`](../math.lm2#L40434):**
 
 ```lm2
-math\transform\wavelib\iswt2(input_wt input_wavecoeffs input_oup)
+math.transform\wavelib\iswt2(input_wt input_wavecoeffs input_oup)
 ```
 
 **C implementation:** [wavelib.c:3764](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-3764)
@@ -1122,7 +1122,7 @@ void modwt ( wt_object wt , const double * inp )
 **Call shape [`modwt`](../math.lm2#L40476):**
 
 ```lm2
-math\transform\wavelib\modwt(input_wt input_inp)
+math.transform\wavelib\modwt(input_wt input_inp)
 ```
 
 **C implementation:** [wavelib.c:2852](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-2852)
@@ -1153,7 +1153,7 @@ double * modwt2 ( wt2_object wt , double * inp )
 **Call shape [`modwt2`](../math.lm2#L40374):**
 
 ```lm2
-math\transform\wavelib\modwt2(input_wt input_inp)
+math.transform\wavelib\modwt2(input_wt input_inp)
 ```
 
 **C implementation:** [wavelib.c:3852](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-3852)
@@ -1211,7 +1211,7 @@ void setCWTPadding ( cwt_object wt , int pad )
 **Call shape [`setCWTPadding`](../math.lm2#L40177):**
 
 ```lm2
-math\transform\wavelib\setCWTPadding(input_wt input_pad)
+math.transform\wavelib\setCWTPadding(input_wt input_pad)
 ```
 
 **C implementation:** [wavelib.c:1560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-1560)
@@ -1243,7 +1243,7 @@ void setCWTScaleVector ( cwt_object wt , const double * scale , int J , double s
 **Call shape [`setCWTScaleVector`](../math.lm2#L40148):**
 
 ```lm2
-math\transform\wavelib\setCWTScaleVector(input_wt input_scale input_J input_s0 input_dj)
+math.transform\wavelib\setCWTScaleVector(input_wt input_scale input_J input_s0 input_dj)
 ```
 
 **C implementation:** [wavelib.c:1544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-1544)
@@ -1275,7 +1275,7 @@ void setCWTScales ( cwt_object wt , double s0 , double dj , const char * type , 
 **Call shape [`setCWTScales`](../math.lm2#L40165):**
 
 ```lm2
-math\transform\wavelib\setCWTScales(input_wt input_s0 input_dj input_type input_power)
+math.transform\wavelib\setCWTScales(input_wt input_s0 input_dj input_type input_power)
 ```
 
 **C implementation:** [wavelib.c:1518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-1518)
@@ -1305,7 +1305,7 @@ void setDWPTEntropy ( wpt_object wt , const char * entropy , double eparam )
 **Call shape [`setDWPTEntropy`](../math.lm2#L40288):**
 
 ```lm2
-math\transform\wavelib\setDWPTEntropy(input_wt input_entropy input_eparam)
+math.transform\wavelib\setDWPTEntropy(input_wt input_entropy input_eparam)
 ```
 
 **C implementation:** [wavelib.c:3328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-3328)
@@ -1334,7 +1334,7 @@ void setDWPTExtension ( wpt_object wt , const char * extension )
 **Call shape [`setDWPTExtension`](../math.lm2#L40273):**
 
 ```lm2
-math\transform\wavelib\setDWPTExtension(input_wt input_extension)
+math.transform\wavelib\setDWPTExtension(input_wt input_extension)
 ```
 
 **C implementation:** [wavelib.c:3290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-3290)
@@ -1363,7 +1363,7 @@ void setDWT2Extension ( wt2_object wt , const char * extension )
 **Call shape [`setDWT2Extension`](../math.lm2#L40354):**
 
 ```lm2
-math\transform\wavelib\setDWT2Extension(input_wt input_extension)
+math.transform\wavelib\setDWT2Extension(input_wt input_extension)
 ```
 
 **C implementation:** [wavelib.c:3303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-3303)
@@ -1392,7 +1392,7 @@ void setDWTExtension ( wt_object wt , const char * extension )
 **Call shape [`setDWTExtension`](../math.lm2#L40457):**
 
 ```lm2
-math\transform\wavelib\setDWTExtension(input_wt input_extension)
+math.transform\wavelib\setDWTExtension(input_wt input_extension)
 ```
 
 **C implementation:** [wavelib.c:3264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-3264)
@@ -1514,7 +1514,7 @@ void setWTConv ( wt_object wt , const char * cmethod )
 **Call shape [`setWTConv`](../math.lm2#L40446):**
 
 ```lm2
-math\transform\wavelib\setWTConv(input_wt input_cmethod)
+math.transform\wavelib\setWTConv(input_wt input_cmethod)
 ```
 
 **C implementation:** [wavelib.c:3349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-3349)
@@ -1543,7 +1543,7 @@ void setWTREEExtension ( wtree_object wt , const char * extension )
 **Call shape [`setWTREEExtension`](../math.lm2#L40554):**
 
 ```lm2
-math\transform\wavelib\setWTREEExtension(input_wt input_extension)
+math.transform\wavelib\setWTREEExtension(input_wt input_extension)
 ```
 
 **C implementation:** [wavelib.c:3277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-3277)
@@ -1602,7 +1602,7 @@ void swt ( wt_object wt , const double * inp )
 **Call shape [`swt`](../math.lm2#L40483):**
 
 ```lm2
-math\transform\wavelib\swt(input_wt input_inp)
+math.transform\wavelib\swt(input_wt input_inp)
 ```
 
 **C implementation:** [wavelib.c:2311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-2311)
@@ -1633,7 +1633,7 @@ double * swt2 ( wt2_object wt , double * inp )
 **Call shape [`swt2`](../math.lm2#L40381):**
 
 ```lm2
-math\transform\wavelib\swt2(input_wt input_inp)
+math.transform\wavelib\swt2(input_wt input_inp)
 ```
 
 **C implementation:** [wavelib.c:3684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-3684)
@@ -1691,7 +1691,7 @@ void wave_free ( wave_object object )
 **Call shape [`wave_free`](../math.lm2#L40615):**
 
 ```lm2
-math\transform\wavelib\wave_free(input_object)
+math.transform\wavelib\wave_free(input_object)
 ```
 
 **C implementation:** [wavelib.c:4264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-4264)
@@ -1721,7 +1721,7 @@ wave_object wave_init ( const char * wname )
 **Call shape [`wave_init`](../math.lm2#L40039):**
 
 ```lm2
-math\transform\wavelib\wave_init(input_wname)
+math.transform\wavelib\wave_init(input_wname)
 ```
 
 **C implementation:** [wavelib.c:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-14)
@@ -1749,7 +1749,7 @@ void wave_summary ( wave_object obj )
 **Call shape [`wave_summary`](../math.lm2#L40606):**
 
 ```lm2
-math\transform\wavelib\wave_summary(input_obj)
+math.transform\wavelib\wave_summary(input_obj)
 ```
 
 **C implementation:** [wavelib.c:4060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-4060)
@@ -1777,7 +1777,7 @@ void wpt_free ( wpt_object object )
 **Call shape [`wpt_free`](../math.lm2#L40625):**
 
 ```lm2
-math\transform\wavelib\wpt_free(input_object)
+math.transform\wavelib\wpt_free(input_object)
 ```
 
 **C implementation:** [wavelib.c:4276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-4276)
@@ -1809,7 +1809,7 @@ wpt_object wpt_init ( wave_object wave , int siglength , int J )
 **Call shape [`wpt_init`](../math.lm2#L40248):**
 
 ```lm2
-math\transform\wavelib\wpt_init(input_wave input_siglength input_J)
+math.transform\wavelib\wpt_init(input_wave input_siglength input_J)
 ```
 
 **C implementation:** [wavelib.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-198)
@@ -1837,7 +1837,7 @@ void wpt_summary ( wpt_object wt )
 **Call shape [`wpt_summary`](../math.lm2#L40634):**
 
 ```lm2
-math\transform\wavelib\wpt_summary(input_wt)
+math.transform\wavelib\wpt_summary(input_wt)
 ```
 
 **C implementation:** [wavelib.c:4158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-4158)
@@ -1865,7 +1865,7 @@ void wt2_free ( wt2_object wt )
 **Call shape [`wt2_free`](../math.lm2#L40644):**
 
 ```lm2
-math\transform\wavelib\wt2_free(input_wt)
+math.transform\wavelib\wt2_free(input_wt)
 ```
 
 **C implementation:** [wavelib.c:4284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-4284)
@@ -1899,7 +1899,7 @@ wt2_object wt2_init ( wave_object wave , const char * method , int rows , int co
 **Call shape [`wt2_init`](../math.lm2#L40234):**
 
 ```lm2
-math\transform\wavelib\wt2_init(input_wave input_method input_rows input_cols input_J)
+math.transform\wavelib\wt2_init(input_wave input_method input_rows input_cols input_J)
 ```
 
 **C implementation:** [wavelib.c:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-369)
@@ -1927,7 +1927,7 @@ void wt2_summary ( wt2_object wt )
 **Call shape [`wt2_summary`](../math.lm2#L40650):**
 
 ```lm2
-math\transform\wavelib\wt2_summary(input_wt)
+math.transform\wavelib\wt2_summary(input_wt)
 ```
 
 **C implementation:** [wavelib.c:4223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-4223)
@@ -1955,7 +1955,7 @@ void wt_free ( wt_object object )
 **Call shape [`wt_free`](../math.lm2#L40660):**
 
 ```lm2
-math\transform\wavelib\wt_free(input_object)
+math.transform\wavelib\wt_free(input_object)
 ```
 
 **C implementation:** [wavelib.c:4268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-4268)
@@ -1988,7 +1988,7 @@ wt_object wt_init ( wave_object wave , const char * method , int siglength , int
 **Call shape [`wt_init`](../math.lm2#L40217):**
 
 ```lm2
-math\transform\wavelib\wt_init(input_wave input_method input_siglength input_J)
+math.transform\wavelib\wt_init(input_wave input_method input_siglength input_J)
 ```
 
 **C implementation:** [wavelib.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-40)
@@ -2016,7 +2016,7 @@ void wt_summary ( wt_object wt )
 **Call shape [`wt_summary`](../math.lm2#L40669):**
 
 ```lm2
-math\transform\wavelib\wt_summary(input_wt)
+math.transform\wavelib\wt_summary(input_wt)
 ```
 
 **C implementation:** [wavelib.c:4093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-4093)
@@ -2045,7 +2045,7 @@ void wtree ( wtree_object wt , const double * inp )
 **Call shape [`wtree`](../math.lm2#L40566):**
 
 ```lm2
-math\transform\wavelib\wtree(input_wt input_inp)
+math.transform\wavelib\wtree(input_wt input_inp)
 ```
 
 **C implementation:** [wavelib.c:1008](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-1008)
@@ -2073,7 +2073,7 @@ void wtree_free ( wtree_object object )
 **Call shape [`wtree_free`](../math.lm2#L40679):**
 
 ```lm2
-math\transform\wavelib\wtree_free(input_object)
+math.transform\wavelib\wtree_free(input_object)
 ```
 
 **C implementation:** [wavelib.c:4272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-4272)
@@ -2105,7 +2105,7 @@ wtree_object wtree_init ( wave_object wave , int siglength , int J )
 **Call shape [`wtree_init`](../math.lm2#L40261):**
 
 ```lm2
-math\transform\wavelib\wtree_init(input_wave input_siglength input_J)
+math.transform\wavelib\wtree_init(input_wave input_siglength input_J)
 ```
 
 **C implementation:** [wavelib.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-136)
@@ -2133,7 +2133,7 @@ void wtree_summary ( wtree_object wt )
 **Call shape [`wtree_summary`](../math.lm2#L40688):**
 
 ```lm2
-math\transform\wavelib\wtree_summary(input_wt)
+math.transform\wavelib\wtree_summary(input_wt)
 ```
 
 **C implementation:** [wavelib.c:4126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-4126)

@@ -6,7 +6,7 @@ Modbus communication — the nanoMODBUS library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `net\modbus`.
+Group: `net.modbus`.
 
 Modbus accesses device bits and registers by address and function code. Select the transport and node address, then specify the range to read or write. Timeouts and checksums describe communication rather than register values.
 
@@ -33,7 +33,7 @@ Specify a starting address and element count; the response returns values from t
 | `ids`, `buffers`, `ids_length`, `objects_count_out` | Extended fills the ID array and corresponding string buffers. Ids_length is array capacity in entries; objects_count_out receives the returned object count. |
 | `data_out`, `data_out_len`, `timeout_ms` | Raw response writes data_out_len bytes into data_out. Timeout_ms sets the response wait in milliseconds. |
 
-- [`net\modbus\nmbs_read_coils`](../../docs/core_catalog/bindings/net.lm2#L26665)
+- [`net.modbus\nmbs_read_coils`](../../docs/core_catalog/bindings/net.lm2#L26665)
 
   Send a FC 01 (0x01) Read Coils request
 
@@ -42,7 +42,7 @@ Specify a starting address and element count; the response returns values from t
   **Call shape [`nmbs_read_coils`](../../docs/core_catalog/bindings/net.lm2#L26665):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_read_coils(input_nmbs input_address input_quantity input_coils_out)
+  net.modbus\nanomodbus\nmbs_read_coils(input_nmbs input_address input_quantity input_coils_out)
   ```
 
   **C implementation:** [nanomodbus.c:1989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-1989)
@@ -55,7 +55,7 @@ Specify a starting address and element count; the response returns values from t
 
   [Explore: How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
-- [`net\modbus\nmbs_read_device_identification`](../../docs/core_catalog/bindings/net.lm2#L26798)
+- [`net.modbus\nmbs_read_device_identification`](../../docs/core_catalog/bindings/net.lm2#L26798)
 
   Send a FC 43 / 14 (0x2B / 0x0E) Read Device Identification to retrieve a single Object Id value (Read Device ID code 4)
 
@@ -64,7 +64,7 @@ Specify a starting address and element count; the response returns values from t
   **Call shape [`nmbs_read_device_identification`](../../docs/core_catalog/bindings/net.lm2#L26798):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_read_device_identification(input_nmbs input_object_id input_buffer input_buffer_length)
+  net.modbus\nanomodbus\nmbs_read_device_identification(input_nmbs input_object_id input_buffer input_buffer_length)
   ```
 
   **C implementation:** [nanomodbus.c:2357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-2357)
@@ -77,7 +77,7 @@ Specify a starting address and element count; the response returns values from t
 
   [Explore: How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
-- [`net\modbus\nmbs_read_device_identification_basic`](../../docs/core_catalog/bindings/net.lm2#L26532)
+- [`net.modbus\nmbs_read_device_identification_basic`](../../docs/core_catalog/bindings/net.lm2#L26532)
 
   Send a FC 43 / 14 (0x2B / 0x0E) Read Device Identification to read all Basic Object Id values (Read Device ID code 1)
 
@@ -86,7 +86,7 @@ Specify a starting address and element count; the response returns values from t
   **Call shape [`nmbs_read_device_identification_basic`](../../docs/core_catalog/bindings/net.lm2#L26532):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_read_device_identification_basic(input_nmbs input_vendor_name input_product_code input_major_minor_revision input_buffers_length)
+  net.modbus\nanomodbus\nmbs_read_device_identification_basic(input_nmbs input_vendor_name input_product_code input_major_minor_revision input_buffers_length)
   ```
 
   **C implementation:** [nanomodbus.c:2249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-2249)
@@ -99,7 +99,7 @@ Specify a starting address and element count; the response returns values from t
 
   [Explore: How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
-- [`net\modbus\nmbs_read_device_identification_extended`](../../docs/core_catalog/bindings/net.lm2#L26843)
+- [`net.modbus\nmbs_read_device_identification_extended`](../../docs/core_catalog/bindings/net.lm2#L26843)
 
   Send a FC 43 / 14 (0x2B / 0x0E) Read Device Identification to read all Extended Object Id values (Read Device ID code 3)
 
@@ -109,7 +109,7 @@ Specify a starting address and element count; the response returns values from t
   **Call shape [`nmbs_read_device_identification_extended`](../../docs/core_catalog/bindings/net.lm2#L26843):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_read_device_identification_extended(input_nmbs input_object_id_start input_ids input_buffers input_ids_length input_buffer_length input_objects_count_out)
+  net.modbus\nanomodbus\nmbs_read_device_identification_extended(input_nmbs input_object_id_start input_ids input_buffers input_ids_length input_buffer_length input_objects_count_out)
   ```
 
   **C implementation:** [nanomodbus.c:2321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-2321)
@@ -122,7 +122,7 @@ Specify a starting address and element count; the response returns values from t
 
   [Explore: How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
-- [`net\modbus\nmbs_read_device_identification_regular`](../../docs/core_catalog/bindings/net.lm2#L26513)
+- [`net.modbus\nmbs_read_device_identification_regular`](../../docs/core_catalog/bindings/net.lm2#L26513)
 
   Send a FC 43 / 14 (0x2B / 0x0E) Read Device Identification to read all Regular Object Id values (Read Device ID code 2)
 
@@ -131,7 +131,7 @@ Specify a starting address and element count; the response returns values from t
   **Call shape [`nmbs_read_device_identification_regular`](../../docs/core_catalog/bindings/net.lm2#L26513):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_read_device_identification_regular(input_nmbs input_vendor_url input_product_name input_model_name input_user_application_name input_buffers_length)
+  net.modbus\nanomodbus\nmbs_read_device_identification_regular(input_nmbs input_vendor_url input_product_name input_model_name input_user_application_name input_buffers_length)
   ```
 
   **C implementation:** [nanomodbus.c:2285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-2285)
@@ -144,7 +144,7 @@ Specify a starting address and element count; the response returns values from t
 
   [Explore: How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
-- [`net\modbus\nmbs_read_discrete_inputs`](../../docs/core_catalog/bindings/net.lm2#L26681)
+- [`net.modbus\nmbs_read_discrete_inputs`](../../docs/core_catalog/bindings/net.lm2#L26681)
 
   Send a FC 02 (0x02) Read Discrete Inputs request
 
@@ -153,7 +153,7 @@ Specify a starting address and element count; the response returns values from t
   **Call shape [`nmbs_read_discrete_inputs`](../../docs/core_catalog/bindings/net.lm2#L26681):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_read_discrete_inputs(input_nmbs input_address input_quantity input_inputs_out)
+  net.modbus\nanomodbus\nmbs_read_discrete_inputs(input_nmbs input_address input_quantity input_inputs_out)
   ```
 
   **C implementation:** [nanomodbus.c:1994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-1994)
@@ -166,7 +166,7 @@ Specify a starting address and element count; the response returns values from t
 
   [Explore: How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
-- [`net\modbus\nmbs_read_file_record`](../../docs/core_catalog/bindings/net.lm2#L26727)
+- [`net.modbus\nmbs_read_file_record`](../../docs/core_catalog/bindings/net.lm2#L26727)
 
   Send a FC 20 (0x14) Read File Record
 
@@ -175,7 +175,7 @@ Specify a starting address and element count; the response returns values from t
   **Call shape [`nmbs_read_file_record`](../../docs/core_catalog/bindings/net.lm2#L26727):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_read_file_record(input_nmbs input_file_number input_record_number input_registers input_count)
+  net.modbus\nanomodbus\nmbs_read_file_record(input_nmbs input_file_number input_record_number input_registers input_count)
   ```
 
   **C implementation:** [nanomodbus.c:2141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-2141)
@@ -188,7 +188,7 @@ Specify a starting address and element count; the response returns values from t
 
   [Explore: How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
-- [`net\modbus\nmbs_read_holding_registers`](../../docs/core_catalog/bindings/net.lm2#L26698)
+- [`net.modbus\nmbs_read_holding_registers`](../../docs/core_catalog/bindings/net.lm2#L26698)
 
   Send a FC 03 (0x03) Read Holding Registers request
 
@@ -197,7 +197,7 @@ Specify a starting address and element count; the response returns values from t
   **Call shape [`nmbs_read_holding_registers`](../../docs/core_catalog/bindings/net.lm2#L26698):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_read_holding_registers(input_nmbs input_address input_quantity input_registers_out)
+  net.modbus\nanomodbus\nmbs_read_holding_registers(input_nmbs input_address input_quantity input_registers_out)
   ```
 
   **C implementation:** [nanomodbus.c:2021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-2021)
@@ -210,7 +210,7 @@ Specify a starting address and element count; the response returns values from t
 
   [Explore: How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
-- [`net\modbus\nmbs_read_input_registers`](../../docs/core_catalog/bindings/net.lm2#L26708)
+- [`net.modbus\nmbs_read_input_registers`](../../docs/core_catalog/bindings/net.lm2#L26708)
 
   Send a FC 04 (0x04) Read Input Registers request
 
@@ -219,7 +219,7 @@ Specify a starting address and element count; the response returns values from t
   **Call shape [`nmbs_read_input_registers`](../../docs/core_catalog/bindings/net.lm2#L26708):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_read_input_registers(input_nmbs input_address input_quantity input_registers_out)
+  net.modbus\nanomodbus\nmbs_read_input_registers(input_nmbs input_address input_quantity input_registers_out)
   ```
 
   **C implementation:** [nanomodbus.c:2026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-2026)
@@ -232,7 +232,7 @@ Specify a starting address and element count; the response returns values from t
 
   [Explore: How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
-- [`net\modbus\nmbs_read_write_registers`](../../docs/core_catalog/bindings/net.lm2#L26749)
+- [`net.modbus\nmbs_read_write_registers`](../../docs/core_catalog/bindings/net.lm2#L26749)
 
   Send a FC 23 (0x17) Read Write Multiple registers
 
@@ -241,7 +241,7 @@ Specify a starting address and element count; the response returns values from t
   **Call shape [`nmbs_read_write_registers`](../../docs/core_catalog/bindings/net.lm2#L26749):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_read_write_registers(input_nmbs input_read_address input_read_quantity input_registers_out input_write_address input_write_quantity input_registers)
+  net.modbus\nanomodbus\nmbs_read_write_registers(input_nmbs input_read_address input_read_quantity input_registers_out input_write_address input_write_quantity input_registers)
   ```
 
   **C implementation:** [nanomodbus.c:2206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-2206)
@@ -254,7 +254,7 @@ Specify a starting address and element count; the response returns values from t
 
   [Explore: How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
-- [`net\modbus\nmbs_receive_raw_pdu_response`](../../docs/core_catalog/bindings/net.lm2#L26564)
+- [`net.modbus\nmbs_receive_raw_pdu_response`](../../docs/core_catalog/bindings/net.lm2#L26564)
 
   Receive a raw response Modbus PDU.
 
@@ -263,7 +263,7 @@ Specify a starting address and element count; the response returns values from t
   **Call shape [`nmbs_receive_raw_pdu_response`](../../docs/core_catalog/bindings/net.lm2#L26564):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_receive_raw_pdu_response(input_nmbs input_data_out input_data_out_len)
+  net.modbus\nanomodbus\nmbs_receive_raw_pdu_response(input_nmbs input_data_out input_data_out_len)
   ```
 
   <a id="worked-capi_c6ee27c00e06ebbe"></a>
@@ -273,12 +273,12 @@ Specify a starting address and element count; the response returns values from t
 
   ```lm2
   ReadNmbsReceiveRawPduResponse:
-      nmbs :@net\modbus\nanomodbus\nmbs_t
+      nmbs :@net.modbus\nanomodbus\nmbs_t
       data_out :@uint8_t
       data_out_len :uint8_t
-      return: net\modbus\nanomodbus\nmbs_error
+      return: net.modbus\nanomodbus\nmbs_error
       run:
-          return: net\modbus\nanomodbus\nmbs_receive_raw_pdu_response(nmbs data_out data_out_len)
+          return: net.modbus\nanomodbus\nmbs_receive_raw_pdu_response(nmbs data_out data_out_len)
   ```
 
   Calling `run` yields a `nmbs_error` value that another method of the same input type can receive.
@@ -293,14 +293,14 @@ Specify a starting address and element count; the response returns values from t
 
   [Explore: How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
-- [`net\modbus\nmbs_set_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L26474)
+- [`net.modbus\nmbs_set_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L26474)
 
   Set the request/response timeout. If the target instance is a server, sets the timeout of the nmbs_server_poll() function. If the target instance is a client, sets the response timeout after sending a request. In case of timeout, the called method will return NMBS_ERROR_TIMEOUT.
 
   **Call shape [`nmbs_set_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L26474):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_set_read_timeout(input_nmbs input_timeout_ms)
+  net.modbus\nanomodbus\nmbs_set_read_timeout(input_nmbs input_timeout_ms)
   ```
 
   **C implementation:** [nanomodbus.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-252)
@@ -323,7 +323,7 @@ Writing supplies a destination address and one value or a range of values.
 | `nmbs`, `address`, `quantity`, `file_number`, `record_number`, `count` | Nmbs is the client. Address/quantity selects the coil/register range; file_number/record_number selects a file record with count 16-bit registers. |
 | `coils`, `registers`, `value`, `fc`, `data`, `data_len` | Coils/registers supplies input values; value supplies one value. Raw PDU sends function code fc and data_len bytes from data. |
 
-- [`net\modbus\nmbs_send_raw_pdu`](../../docs/core_catalog/bindings/net.lm2#L26779)
+- [`net.modbus\nmbs_send_raw_pdu`](../../docs/core_catalog/bindings/net.lm2#L26779)
 
   Send a raw Modbus PDU. CRC on RTU will be calculated and sent by this function.
 
@@ -332,7 +332,7 @@ Writing supplies a destination address and one value or a range of values.
   **Call shape [`nmbs_send_raw_pdu`](../../docs/core_catalog/bindings/net.lm2#L26779):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_send_raw_pdu(input_nmbs input_fc input_data input_data_len)
+  net.modbus\nanomodbus\nmbs_send_raw_pdu(input_nmbs input_fc input_data input_data_len)
   ```
 
   **C implementation:** [nanomodbus.c:2376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-2376)
@@ -345,7 +345,7 @@ Writing supplies a destination address and one value or a range of values.
 
   [Explore: How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
-- [`net\modbus\nmbs_write_file_record`](../../docs/core_catalog/bindings/net.lm2#L26648)
+- [`net.modbus\nmbs_write_file_record`](../../docs/core_catalog/bindings/net.lm2#L26648)
 
   Send a FC 21 (0x15) Write File Record
 
@@ -354,7 +354,7 @@ Writing supplies a destination address and one value or a range of values.
   **Call shape [`nmbs_write_file_record`](../../docs/core_catalog/bindings/net.lm2#L26648):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_write_file_record(input_nmbs input_file_number input_record_number input_registers input_count)
+  net.modbus\nanomodbus\nmbs_write_file_record(input_nmbs input_file_number input_record_number input_registers input_count)
   ```
 
   **C implementation:** [nanomodbus.c:2171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-2171)
@@ -367,7 +367,7 @@ Writing supplies a destination address and one value or a range of values.
 
   [Explore: How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
-- [`net\modbus\nmbs_write_multiple_coils`](../../docs/core_catalog/bindings/net.lm2#L26612)
+- [`net.modbus\nmbs_write_multiple_coils`](../../docs/core_catalog/bindings/net.lm2#L26612)
 
   Send a FC 15 (0x0F) Write Multiple Coils
 
@@ -376,7 +376,7 @@ Writing supplies a destination address and one value or a range of values.
   **Call shape [`nmbs_write_multiple_coils`](../../docs/core_catalog/bindings/net.lm2#L26612):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_write_multiple_coils(input_nmbs input_address input_quantity input_coils)
+  net.modbus\nanomodbus\nmbs_write_multiple_coils(input_nmbs input_address input_quantity input_coils)
   ```
 
   **C implementation:** [nanomodbus.c:2073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-2073)
@@ -389,7 +389,7 @@ Writing supplies a destination address and one value or a range of values.
 
   [Explore: How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
-- [`net\modbus\nmbs_write_multiple_registers`](../../docs/core_catalog/bindings/net.lm2#L26629)
+- [`net.modbus\nmbs_write_multiple_registers`](../../docs/core_catalog/bindings/net.lm2#L26629)
 
   Send a FC 16 (0x10) Write Multiple Registers
 
@@ -398,7 +398,7 @@ Writing supplies a destination address and one value or a range of values.
   **Call shape [`nmbs_write_multiple_registers`](../../docs/core_catalog/bindings/net.lm2#L26629):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_write_multiple_registers(input_nmbs input_address input_quantity input_registers)
+  net.modbus\nanomodbus\nmbs_write_multiple_registers(input_nmbs input_address input_quantity input_registers)
   ```
 
   **C implementation:** [nanomodbus.c:2107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-2107)
@@ -411,7 +411,7 @@ Writing supplies a destination address and one value or a range of values.
 
   [Explore: How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
-- [`net\modbus\nmbs_write_single_coil`](../../docs/core_catalog/bindings/net.lm2#L26580)
+- [`net.modbus\nmbs_write_single_coil`](../../docs/core_catalog/bindings/net.lm2#L26580)
 
   Send a FC 05 (0x05) Write Single Coil request
 
@@ -420,7 +420,7 @@ Writing supplies a destination address and one value or a range of values.
   **Call shape [`nmbs_write_single_coil`](../../docs/core_catalog/bindings/net.lm2#L26580):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_write_single_coil(input_nmbs input_address input_value)
+  net.modbus\nanomodbus\nmbs_write_single_coil(input_nmbs input_address input_value)
   ```
 
   <a id="worked-capi_429f92611ca5076b"></a>
@@ -430,12 +430,12 @@ Writing supplies a destination address and one value or a range of values.
 
   ```lm2
   ReadNmbsWriteSingleCoil:
-      nmbs :@net\modbus\nanomodbus\nmbs_t
+      nmbs :@net.modbus\nanomodbus\nmbs_t
       address :uint16_t
       givenValue :native_bool
-      return: net\modbus\nanomodbus\nmbs_error
+      return: net.modbus\nanomodbus\nmbs_error
       run:
-          return: net\modbus\nanomodbus\nmbs_write_single_coil(nmbs address givenValue)
+          return: net.modbus\nanomodbus\nmbs_write_single_coil(nmbs address givenValue)
   ```
 
   Calling `run` yields a `nmbs_error` value that another method of the same input type can receive.
@@ -450,7 +450,7 @@ Writing supplies a destination address and one value or a range of values.
 
   [Explore: How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
-- [`net\modbus\nmbs_write_single_register`](../../docs/core_catalog/bindings/net.lm2#L26595)
+- [`net.modbus\nmbs_write_single_register`](../../docs/core_catalog/bindings/net.lm2#L26595)
 
   Send a FC 06 (0x06) Write Single Register request
 
@@ -459,7 +459,7 @@ Writing supplies a destination address and one value or a range of values.
   **Call shape [`nmbs_write_single_register`](../../docs/core_catalog/bindings/net.lm2#L26595):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_write_single_register(input_nmbs input_address input_value)
+  net.modbus\nanomodbus\nmbs_write_single_register(input_nmbs input_address input_value)
   ```
 
   **C implementation:** [nanomodbus.c:2053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-2053)
@@ -483,14 +483,14 @@ The context connects transport callbacks, the node address and timeout settings.
 | `address_rtu`, `address`, `timeout_ms` | Address_rtu sets the server’s RTU unit; set_destination_rtu_address address selects the remote RTU unit. Timeout_ms limits waiting for the next byte in milliseconds. |
 | `data`, `length`, `error` | Crc_calc reads length bytes from data; error selects the strerror message. |
 
-- [`net\modbus\nmbs_callbacks_create`](../../docs/core_catalog/bindings/net.lm2#L26865)
+- [`net.modbus\nmbs_callbacks_create`](../../docs/core_catalog/bindings/net.lm2#L26865)
 
   Create a new nmbs_callbacks struct.
 
   **Call shape [`nmbs_callbacks_create`](../../docs/core_catalog/bindings/net.lm2#L26865):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_callbacks_create(input_callbacks)
+  net.modbus\nanomodbus\nmbs_callbacks_create(input_callbacks)
   ```
 
   **C implementation:** [nanomodbus.c:1895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-1895)
@@ -503,7 +503,7 @@ The context connects transport callbacks, the node address and timeout settings.
 
   [Explore: How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
-- [`net\modbus\nmbs_client_create`](../../docs/core_catalog/bindings/net.lm2#L26547)
+- [`net.modbus\nmbs_client_create`](../../docs/core_catalog/bindings/net.lm2#L26547)
 
   Create a new Modbus client.
 
@@ -512,7 +512,7 @@ The context connects transport callbacks, the node address and timeout settings.
   **Call shape [`nmbs_client_create`](../../docs/core_catalog/bindings/net.lm2#L26547):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_client_create(input_nmbs input_platform_conf)
+  net.modbus\nanomodbus\nmbs_client_create(input_nmbs input_platform_conf)
   ```
 
   **C implementation:** [nanomodbus.c:1961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-1961)
@@ -525,14 +525,14 @@ The context connects transport callbacks, the node address and timeout settings.
 
   [Explore: How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
-- [`net\modbus\nmbs_crc_calc`](../../docs/core_catalog/bindings/net.lm2#L26453)
+- [`net.modbus\nmbs_crc_calc`](../../docs/core_catalog/bindings/net.lm2#L26453)
 
   Calculate the Modbus CRC of some data.
 
   **Call shape [`nmbs_crc_calc`](../../docs/core_catalog/bindings/net.lm2#L26453):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_crc_calc(input_data input_length input_arg)
+  net.modbus\nanomodbus\nmbs_crc_calc(input_data input_length input_arg)
   ```
 
   **C implementation:** [nanomodbus.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-281)
@@ -558,10 +558,10 @@ The context connects transport callbacks, the node address and timeout settings.
       return: int
       run:
           request :[]uchar [1 3 0 0 0 10]
-          crc :ushort net\modbus\nanomodbus\nmbs_crc_calc(@request[0] 6 0)
+          crc :ushort net.modbus\nanomodbus\nmbs_crc_calc(@request[0] 6 0)
           Standard\assert(crc = 0xc5cd)
           request[5] := 11
-          Standard\assert(net\modbus\nanomodbus\nmbs_crc_calc(@request[0] 6 0) != crc)
+          Standard\assert(net.modbus\nanomodbus\nmbs_crc_calc(@request[0] 6 0) != crc)
           Standard\puts("Modbus request CRC = C5 CD")
           return: 0
   ```
@@ -570,14 +570,14 @@ The context connects transport callbacks, the node address and timeout settings.
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_modbus_crc.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_modbus_crc.lm3&lang=en&ref=main#line-1)
 
-- [`net\modbus\nmbs_platform_conf_create`](../../docs/core_catalog/bindings/net.lm2#L26875)
+- [`net.modbus\nmbs_platform_conf_create`](../../docs/core_catalog/bindings/net.lm2#L26875)
 
   Create a new nmbs_platform_conf struct.
 
   **Call shape [`nmbs_platform_conf_create`](../../docs/core_catalog/bindings/net.lm2#L26875):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_platform_conf_create(input_platform_conf)
+  net.modbus\nanomodbus\nmbs_platform_conf_create(input_platform_conf)
   ```
 
   **C implementation:** [nanomodbus.c:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-262)
@@ -590,7 +590,7 @@ The context connects transport callbacks, the node address and timeout settings.
 
   [Explore: How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
-- [`net\modbus\nmbs_server_create`](../../docs/core_catalog/bindings/net.lm2#L26818)
+- [`net.modbus\nmbs_server_create`](../../docs/core_catalog/bindings/net.lm2#L26818)
 
   Create a new Modbus server.
 
@@ -599,7 +599,7 @@ The context connects transport callbacks, the node address and timeout settings.
   **Call shape [`nmbs_server_create`](../../docs/core_catalog/bindings/net.lm2#L26818):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_server_create(input_nmbs input_address_rtu input_platform_conf input_callbacks)
+  net.modbus\nanomodbus\nmbs_server_create(input_nmbs input_address_rtu input_platform_conf input_callbacks)
   ```
 
   **C implementation:** [nanomodbus.c:1901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-1901)
@@ -612,7 +612,7 @@ The context connects transport callbacks, the node address and timeout settings.
 
   [Explore: How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
-- [`net\modbus\nmbs_server_poll`](../../docs/core_catalog/bindings/net.lm2#L26889)
+- [`net.modbus\nmbs_server_poll`](../../docs/core_catalog/bindings/net.lm2#L26889)
 
   Handle incoming requests to the server. This function should be called in a loop in order to serve any incoming request. Its maximum duration, in case of no received request, is the value set with nmbs_set_read_timeout() (unless set to < 0).
 
@@ -621,7 +621,7 @@ The context connects transport callbacks, the node address and timeout settings.
   **Call shape [`nmbs_server_poll`](../../docs/core_catalog/bindings/net.lm2#L26889):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_server_poll(input_nmbs)
+  net.modbus\nanomodbus\nmbs_server_poll(input_nmbs)
   ```
 
   **C implementation:** [nanomodbus.c:1920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-1920)
@@ -634,14 +634,14 @@ The context connects transport callbacks, the node address and timeout settings.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\modbus\nmbs_set_byte_timeout`](../../docs/core_catalog/bindings/net.lm2#L26465)
+- [`net.modbus\nmbs_set_byte_timeout`](../../docs/core_catalog/bindings/net.lm2#L26465)
 
   Set the timeout between the reception/transmission of two consecutive bytes.
 
   **Call shape [`nmbs_set_byte_timeout`](../../docs/core_catalog/bindings/net.lm2#L26465):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_set_byte_timeout(input_nmbs input_timeout_ms)
+  net.modbus\nanomodbus\nmbs_set_byte_timeout(input_nmbs input_timeout_ms)
   ```
 
   **C implementation:** [nanomodbus.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-257)
@@ -654,14 +654,14 @@ The context connects transport callbacks, the node address and timeout settings.
 
   [Explore: How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
-- [`net\modbus\nmbs_set_callbacks_arg`](../../docs/core_catalog/bindings/net.lm2#L26486)
+- [`net.modbus\nmbs_set_callbacks_arg`](../../docs/core_catalog/bindings/net.lm2#L26486)
 
   Set the pointer to user data argument passed to server request callbacks.
 
   **Call shape [`nmbs_set_callbacks_arg`](../../docs/core_catalog/bindings/net.lm2#L26486):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_set_callbacks_arg(input_nmbs input_arg)
+  net.modbus\nanomodbus\nmbs_set_callbacks_arg(input_nmbs input_arg)
   ```
 
   **C implementation:** [nanomodbus.c:1954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-1954)
@@ -674,14 +674,14 @@ The context connects transport callbacks, the node address and timeout settings.
 
   [Explore: How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
-- [`net\modbus\nmbs_set_destination_rtu_address`](../../docs/core_catalog/bindings/net.lm2#L26761)
+- [`net.modbus\nmbs_set_destination_rtu_address`](../../docs/core_catalog/bindings/net.lm2#L26761)
 
   Set the recipient server address of the next request on RTU transport.
 
   **Call shape [`nmbs_set_destination_rtu_address`](../../docs/core_catalog/bindings/net.lm2#L26761):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_set_destination_rtu_address(input_nmbs input_address)
+  net.modbus\nanomodbus\nmbs_set_destination_rtu_address(input_nmbs input_address)
   ```
 
   **C implementation:** [nanomodbus.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-271)
@@ -694,14 +694,14 @@ The context connects transport callbacks, the node address and timeout settings.
 
   [Explore: How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
-- [`net\modbus\nmbs_set_platform_arg`](../../docs/core_catalog/bindings/net.lm2#L26493)
+- [`net.modbus\nmbs_set_platform_arg`](../../docs/core_catalog/bindings/net.lm2#L26493)
 
   Set the pointer to user data argument passed to platform functions.
 
   **Call shape [`nmbs_set_platform_arg`](../../docs/core_catalog/bindings/net.lm2#L26493):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_set_platform_arg(input_nmbs input_arg)
+  net.modbus\nanomodbus\nmbs_set_platform_arg(input_nmbs input_arg)
   ```
 
   **C implementation:** [nanomodbus.c:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-276)
@@ -714,7 +714,7 @@ The context connects transport callbacks, the node address and timeout settings.
 
   [Explore: How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
-- [`net\modbus\nmbs_strerror`](../../docs/core_catalog/bindings/net.lm2#L26855)
+- [`net.modbus\nmbs_strerror`](../../docs/core_catalog/bindings/net.lm2#L26855)
 
   Convert a nmbs_error to string
 
@@ -723,7 +723,7 @@ The context connects transport callbacks, the node address and timeout settings.
   **Call shape [`nmbs_strerror`](../../docs/core_catalog/bindings/net.lm2#L26855):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_strerror(input_error)
+  net.modbus\nanomodbus\nmbs_strerror(input_error)
   ```
 
   <a id="worked-capi_3ba89788dff69a56"></a>
@@ -732,7 +732,7 @@ The context connects transport callbacks, the node address and timeout settings.
   Save the address returned by `nmbs_strerror` and check it before accessing the data.
 
   ```lm2
-  const: address :@char net\modbus\nanomodbus\nmbs_strerror(givenError)
+  const: address :@char net.modbus\nanomodbus\nmbs_strerror(givenError)
   hasAddress :int (address != 0)
   ```
 
@@ -760,7 +760,7 @@ ModbusChecksum:
     return: uint16_t
     run:
         length :uint32_t 9
-        return: net\modbus\nanomodbus\nmbs_crc_calc(digits length context)
+        return: net.modbus\nanomodbus\nmbs_crc_calc(digits length context)
 ```
 
 The result is 14155 in this library’s byte order. Use the same byte order when comparing implementations.

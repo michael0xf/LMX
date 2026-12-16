@@ -34,8 +34,8 @@ C99Help_base_sljit:
     ---
     Fixture:
         entry :[]char "capi_b9a63a4225f0c477"
-        adapter :[]char "code\\jit\\sljit_get_compiler_error"
-        call :[]char "code\\jit\\sljit_get_compiler_error"
+        adapter :[]char "code.jit\\sljit_get_compiler_error"
+        call :[]char "code.jit\\sljit_get_compiler_error"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "compiler"
@@ -43,10 +43,10 @@ C99Help_base_sljit:
     ---
     Examples:
         usage:
-            compiler :@code\jit\sljit\struct_sljit_compiler
-            return: code\jit\sljit\sljit_s32
+            compiler :@code.jit\sljit\struct_sljit_compiler
+            return: code.jit\sljit\sljit_s32
             run:
-                return: code\jit\sljit_get_compiler_error(compiler)
+                return: code.jit\sljit_get_compiler_error(compiler)
     ---
     Tests:
         file :[]char "base_sljit.help.lm2"
@@ -56,11 +56,11 @@ C99Help_base_sljit:
         result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         oracle :[]char "Inspect a freshly created compiler before emitting any instructions."
         behavior:
-            compiler :@code\jit\sljit\struct_sljit_compiler
+            compiler :@code.jit\sljit\struct_sljit_compiler
             return: int
             check:
-                input00_00 :@code\jit\sljit\struct_sljit_compiler compiler
-                actual00 :code\jit\sljit\sljit_s32 C99Help_base_sljit\Examples\usage\run(input00_00)
+                input00_00 :@code.jit\sljit\struct_sljit_compiler compiler
+                actual00 :code.jit\sljit\sljit_s32 C99Help_base_sljit\Examples\usage\run(input00_00)
                 if: actual00 != (0)
                     return: 0
                 return: 1

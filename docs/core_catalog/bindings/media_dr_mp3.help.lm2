@@ -34,8 +34,8 @@ C99Help_media_dr_mp3:
     ---
     Fixture:
         entry :[]char "capi_decf731eafcbadf0"
-        adapter :[]char "audio\\drmp3dec_decode_frame"
-        call :[]char "audio\\drmp3dec_decode_frame"
+        adapter :[]char "audio.drmp3dec_decode_frame"
+        call :[]char "audio.drmp3dec_decode_frame"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "dec"
@@ -55,18 +55,18 @@ C99Help_media_dr_mp3:
             meaning :[]char "Writable drmp3dec_frame_info initialized to a sentinel state."
     ---
     Contracts:
-        ObserveDetectedLayer :: (input0 :@audio\dr_mp3\drmp3dec; const: input1 :@audio\dr_mp3\drmp3_uint8; input2 :int; input3 :@; input4 :@audio\dr_mp3\drmp3dec_frame_info; nativeResult :int; return: int)
+        ObserveDetectedLayer :: (input0 :@audio.dr_mp3\drmp3dec; const: input1 :@audio.dr_mp3\drmp3_uint8; input2 :int; input3 :@; input4 :@audio.dr_mp3\drmp3dec_frame_info; nativeResult :int; return: int)
     ---
     Examples:
         usage:
-            dec :@audio\dr_mp3\drmp3dec
-            const: mp3 :@audio\dr_mp3\drmp3_uint8
+            dec :@audio.dr_mp3\drmp3dec
+            const: mp3 :@audio.dr_mp3\drmp3_uint8
             mp3_bytes :int
             pcm :@
-            info :@audio\dr_mp3\drmp3dec_frame_info
+            info :@audio.dr_mp3\drmp3dec_frame_info
             return: int
             run:
-                return: audio\drmp3dec_decode_frame(dec mp3 mp3_bytes pcm info)
+                return: audio.drmp3dec_decode_frame(dec mp3 mp3_bytes pcm info)
     ---
     Tests:
         file :[]char "media_dr_mp3.help.lm2"
@@ -81,21 +81,21 @@ C99Help_media_dr_mp3:
             resultType :[]char "int"
             expected :[]char "0"
         behavior:
-            dec :@audio\dr_mp3\drmp3dec
-            const: mp3 :@audio\dr_mp3\drmp3_uint8
+            dec :@audio.dr_mp3\drmp3dec
+            const: mp3 :@audio.dr_mp3\drmp3_uint8
             mp3_bytes :int
             pcm :@
-            info :@audio\dr_mp3\drmp3dec_frame_info
+            info :@audio.dr_mp3\drmp3dec_frame_info
             observeDetectedLayer :@C99Help_media_dr_mp3\Contracts\ObserveDetectedLayer
             return: int
             check:
                 throws: copy(@(observeDetectedLayer\throws))
                 savedDetectedLayer :@C99Help_media_dr_mp3\Contracts\ObserveDetectedLayer observeDetectedLayer
-                input00_00 :@audio\dr_mp3\drmp3dec dec
-                const: input00_01 :@audio\dr_mp3\drmp3_uint8 mp3
+                input00_00 :@audio.dr_mp3\drmp3dec dec
+                const: input00_01 :@audio.dr_mp3\drmp3_uint8 mp3
                 input00_02 :int mp3_bytes
                 input00_03 :@ pcm
-                input00_04 :@audio\dr_mp3\drmp3dec_frame_info info
+                input00_04 :@audio.dr_mp3\drmp3dec_frame_info info
                 actual00 :int C99Help_media_dr_mp3\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04)
                 if: actual00 != (0)
                     return: 0

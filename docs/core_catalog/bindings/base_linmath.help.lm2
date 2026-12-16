@@ -32,8 +32,8 @@ C99Help_base_linmath:
     ---
     Fixture:
         entry :[]char "capi_5c0df10b87cda4a9"
-        adapter :[]char "math\\linear\\vec2_len"
-        call :[]char "math\\linear\\vec2_len"
+        adapter :[]char "math.linear\\vec2_len"
+        call :[]char "math.linear\\vec2_len"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "v"
@@ -41,10 +41,10 @@ C99Help_base_linmath:
     ---
     Examples:
         usage:
-            const: v :math\linear\linmath\vec2
+            const: v :math.linear\linmath\vec2
             return: float
             run:
-                return: math\linear\vec2_len(v)
+                return: math.linear\vec2_len(v)
     ---
     Tests:
         file :[]char "base_linmath.help.lm2"
@@ -54,10 +54,10 @@ C99Help_base_linmath:
         result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         oracle :[]char "Compute the Euclidean length of the two-vector (3,4)."
         behavior:
-            const: v :math\linear\linmath\vec2
+            const: v :math.linear\linmath\vec2
             return: int
             check:
-                const: input00_00 :math\linear\linmath\vec2 v
+                const: input00_00 :math.linear\linmath\vec2 v
                 actual00 :float C99Help_base_linmath\Examples\usage\run(input00_00)
                 if: actual00 < (5.0) - (0.000001)
                     return: 0

@@ -9,11 +9,11 @@
 
 ```lm2
 EmptyDirectoryName:
-    directory :@os\path\tinydir\tinydir_dir
+    directory :@os.path\tinydir\tinydir_dir
     const: path :@char
     return: int
     run:
-        return: os\path\tinydir\tinydir_open(directory path)
+        return: os.path\tinydir\tinydir_open(directory path)
 ```
 
 Результат −1 означает отказ. Описание каталога ещё нельзя использовать для чтения файлов.
@@ -65,10 +65,10 @@ bail:
 **Форма вызова [`tinydir_close`](../os.lm2#L6511):**
 
 ```lm2
-os\path\tinydir\tinydir_close(input_dir)
+os.path\tinydir\tinydir_close(input_dir)
 ```
 
-**Реализация в заголовке:** [tinydir.h:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-424) · [Адаптер LMX: os.lm2:6507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6507)
+**Реализация в заголовке:** [tinydir.h:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-424) · [LMX adapter: os.lm2:6507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6507)
 
 Источник: [tinydir.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-242) · [LMX adapter: os.lm2:6507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6507) · [random_access_sample.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinydir%2Fsamples%2Frandom_access_sample.c&lang=ru#line-32)
 
@@ -116,10 +116,10 @@ printf("Path: %s\nName: %s\nExtension: %s\nIs dir? %s\nIs regular file? %s\n",
 **Форма вызова [`tinydir_file_open`](../os.lm2#L6493):**
 
 ```lm2
-os\path\tinydir\tinydir_file_open(input_file input_path)
+os.path\tinydir\tinydir_file_open(input_file input_path)
 ```
 
-**Реализация в заголовке:** [tinydir.h:640](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-640) · [Адаптер LMX: os.lm2:6485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6485)
+**Реализация в заголовке:** [tinydir.h:640](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-640) · [LMX adapter: os.lm2:6485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6485)
 
 Источник: [tinydir.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-254) · [LMX adapter: os.lm2:6485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6485) · [file_open_sample.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinydir%2Fsamples%2Ffile_open_sample.c&lang=ru#line-12)
 
@@ -141,8 +141,8 @@ MoreSystemsTinydirFile:
         Standard\assert(output != 0)
         Standard\assert(Standard\fputs("name,value\n" output) >= 0)
         Standard\assert(Standard\fclose(output) = 0)
-        file :os\path\tinydir\tinydir_file
-        Standard\assert(os\path\tinydir\tinydir_file_open(@file "report.csv") = 0)
+        file :os.path\tinydir\tinydir_file
+        Standard\assert(os.path\tinydir\tinydir_file_open(@file "report.csv") = 0)
         Standard\assert(file\is_reg != 0 && file\is_dir = 0)
         Standard\assert(Standard\strcmp(file\name "report.csv") = 0 && Standard\strcmp(file\extension "csv") = 0)
         Standard\assert(Standard\remove("report.csv") = 0)
@@ -195,10 +195,10 @@ bail:
 **Форма вызова [`tinydir_next`](../os.lm2#L6503):**
 
 ```lm2
-os\path\tinydir\tinydir_next(input_dir)
+os.path\tinydir\tinydir_next(input_dir)
 ```
 
-**Реализация в заголовке:** [tinydir.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-457) · [Адаптер LMX: os.lm2:6498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6498)
+**Реализация в заголовке:** [tinydir.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-457) · [LMX adapter: os.lm2:6498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6498)
 
 Источник: [tinydir.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-245) · [LMX adapter: os.lm2:6498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6498) · [iterate_sample.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinydir%2Fsamples%2Fiterate_sample.c&lang=ru#line-29)
 
@@ -248,10 +248,10 @@ int main(void)
 **Форма вызова [`tinydir_open`](../os.lm2#L6462):**
 
 ```lm2
-os\path\tinydir\tinydir_open(input_dir input_path)
+os.path\tinydir\tinydir_open(input_dir input_path)
 ```
 
-**Реализация в заголовке:** [tinydir.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-270) · [Адаптер LMX: os.lm2:6454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6454)
+**Реализация в заголовке:** [tinydir.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-270) · [LMX adapter: os.lm2:6454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6454)
 
 Источник: [tinydir.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-235) · [LMX adapter: os.lm2:6454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6454) · [tinydir.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-238) · [LMX adapter: os.lm2:6454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6454) · [iterate_sample.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinydir%2Fsamples%2Fiterate_sample.c&lang=ru#line-7)
 
@@ -299,10 +299,10 @@ int main(int argc, char *argv[])
 **Форма вызова [`tinydir_open_sorted`](../os.lm2#L6468):**
 
 ```lm2
-os\path\tinydir\tinydir_open_sorted(input_dir input_path)
+os.path\tinydir\tinydir_open_sorted(input_dir input_path)
 ```
 
-**Реализация в заголовке:** [tinydir.h:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-361) · [Адаптер LMX: os.lm2:6454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6454)
+**Реализация в заголовке:** [tinydir.h:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-361) · [LMX adapter: os.lm2:6454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6454)
 
 Источник: [tinydir.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-240) · [LMX adapter: os.lm2:6454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6454) · [random_access_sample.c:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinydir%2Fsamples%2Frandom_access_sample.c&lang=ru#line-8)
 
@@ -330,10 +330,10 @@ __attribute__ ( ( unused ) ) static int tinydir_open_subdir_n ( tinydir_dir * di
 **Форма вызова [`tinydir_open_subdir_n`](../os.lm2#L6480):**
 
 ```lm2
-os\path\tinydir\tinydir_open_subdir_n(input_dir input_i)
+os.path\tinydir\tinydir_open_subdir_n(input_dir input_i)
 ```
 
-**Реализация в заголовке:** [tinydir.h:614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-614) · [Адаптер LMX: os.lm2:6473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6473)
+**Реализация в заголовке:** [tinydir.h:614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-614) · [LMX adapter: os.lm2:6473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6473)
 
 Источник: [tinydir.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-251) · [LMX adapter: os.lm2:6473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6473)
 
@@ -381,10 +381,10 @@ while (dir.has_next)
 **Форма вызова [`tinydir_readfile`](../os.lm2#L6433):**
 
 ```lm2
-os\path\tinydir\tinydir_readfile(input_dir input_file)
+os.path\tinydir\tinydir_readfile(input_dir input_file)
 ```
 
-**Реализация в заголовке:** [tinydir.h:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-504) · [Адаптер LMX: os.lm2:6424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6424)
+**Реализация в заголовке:** [tinydir.h:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-504) · [LMX adapter: os.lm2:6424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6424)
 
 Источник: [tinydir.h:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-247) · [LMX adapter: os.lm2:6424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6424) · [iterate_sample.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinydir%2Fsamples%2Fiterate_sample.c&lang=ru#line-16)
 
@@ -433,10 +433,10 @@ for (i = 0; i < dir.n_files; i++)
 **Форма вызова [`tinydir_readfile_n`](../os.lm2#L6449):**
 
 ```lm2
-os\path\tinydir\tinydir_readfile_n(input_dir input_file input_i)
+os.path\tinydir\tinydir_readfile_n(input_dir input_file input_i)
 ```
 
-**Реализация в заголовке:** [tinydir.h:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-594) · [Адаптер LMX: os.lm2:6438](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6438)
+**Реализация в заголовке:** [tinydir.h:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-594) · [LMX adapter: os.lm2:6438](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6438)
 
 Источник: [tinydir.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-249) · [LMX adapter: os.lm2:6438](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6438) · [random_access_sample.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinydir%2Fsamples%2Frandom_access_sample.c&lang=ru#line-17)
 

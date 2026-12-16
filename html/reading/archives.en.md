@@ -1,46 +1,6 @@
 <details>
-<summary>Related materials (158)</summary>
+<summary>Related materials (118)</summary>
 
-- [LMX adapter: archive.lm2:282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-282)
-- [LMX adapter: archive.lm2:294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-294)
-- [LMX adapter: archive.lm2:310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-310)
-- [LMX adapter: archive.lm2:327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-327)
-- [LMX adapter: archive.lm2:344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-344)
-- [LMX adapter: archive.lm2:363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-363)
-- [LMX adapter: archive.lm2:384](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-384)
-- [LMX adapter: archive.lm2:403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-403)
-- [LMX adapter: archive.lm2:423](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-423)
-- [LMX adapter: archive.lm2:443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-443)
-- [LMX adapter: archive.lm2:463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-463)
-- [LMX adapter: archive.lm2:485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-485)
-- [LMX adapter: archive.lm2:504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-504)
-- [LMX adapter: archive.lm2:524](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-524)
-- [LMX adapter: archive.lm2:540](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-540)
-- [LMX adapter: archive.lm2:561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-561)
-- [LMX adapter: archive.lm2:583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-583)
-- [LMX adapter: archive.lm2:599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-599)
-- [LMX adapter: archive.lm2:616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-616)
-- [LMX adapter: archive.lm2:642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-642)
-- [LMX adapter: archive.lm2:656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-656)
-- [LMX adapter: archive.lm2:670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-670)
-- [LMX adapter: archive.lm2:686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-686)
-- [LMX adapter: archive.lm2:704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-704)
-- [LMX adapter: archive.lm2:721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-721)
-- [LMX adapter: archive.lm2:732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-732)
-- [LMX adapter: archive.lm2:764](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-764)
-- [LMX adapter: archive.lm2:793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-793)
-- [LMX adapter: archive.lm2:8064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8064)
-- [LMX adapter: archive.lm2:8074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8074)
-- [LMX adapter: archive.lm2:8086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8086)
-- [LMX adapter: archive.lm2:8099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8099)
-- [LMX adapter: archive.lm2:8113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8113)
-- [LMX adapter: archive.lm2:8127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8127)
-- [LMX adapter: archive.lm2:8141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8141)
-- [LMX adapter: archive.lm2:8155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8155)
-- [LMX adapter: archive.lm2:8167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8167)
-- [LMX adapter: archive.lm2:8179](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8179)
-- [LMX adapter: archive.lm2:8191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8191)
-- [LMX adapter: archive.lm2:833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-833)
 - [C source: zip.h:137 (kuba\_zip: zip\_strerror)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-137)
 - [C source: zip.h:159 (kuba\_zip: zip\_open)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-159)
 - [C source: zip.h:177 (kuba\_zip: zip\_openwitherror)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-177)
@@ -250,12 +210,10 @@ Tar places file headers and contents sequentially, traditionally in 512-byte blo
 tar is an open microtar write handle; name is the C string moon.txt. The payload will contain the five bytes hello.
 
 ```lmx
-archive\microtar\mtar_write_file_header(tar name 5)
+archive.microtar\mtar_write_file_header(tar name 5)
 ```
 
 The header records the name and payload length. The number 5 describes file contents, not the complete archive size.
-
-Example and operations: [archive\\microtar\\mtar\_write\_file\_header](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8122).
 
 <a id="reading-figure-4"></a>
 
@@ -270,12 +228,10 @@ The content length excludes the archive header.
 The preceding header was written successfully; payload points to the five bytes hello.
 
 ```lmx
-archive\microtar\mtar_write_data(tar payload 5)
+archive.microtar\mtar_write_data(tar payload 5)
 ```
 
 On success the declared contents have been written. Tar pads the entry to a block boundary; padding is not part of the extracted hello.
-
-Example and operations: [archive\\microtar\\mtar\_write\_data](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8136).
 
 <a id="reading-figure-5"></a>
 
@@ -294,12 +250,10 @@ A member name becomes a filesystem path during extraction. An extractor therefor
 All tar members have been written successfully; no further files will be added.
 
 ```lmx
-archive\microtar\mtar_finalize(tar)
+archive.microtar\mtar_finalize(tar)
 ```
 
 Finalize appends end blocks. Check the result, then close the handle separately; marking the archive end and releasing the resource are different steps.
-
-Example and operations: [archive\\microtar\\mtar\_finalize](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8201).
 
 <a id="reading-figure-6"></a>
 
@@ -580,48 +534,8 @@ Sources, translations and rights
 3. microtar — Usage — [The library consists of microtar.c and microtar.h…](https://github.com/rxi/microtar#basic-usage).
 
 <details>
-<summary>Related materials (158)</summary>
+<summary>Related materials (118)</summary>
 
-- [LMX adapter: archive.lm2:282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-282)
-- [LMX adapter: archive.lm2:294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-294)
-- [LMX adapter: archive.lm2:310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-310)
-- [LMX adapter: archive.lm2:327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-327)
-- [LMX adapter: archive.lm2:344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-344)
-- [LMX adapter: archive.lm2:363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-363)
-- [LMX adapter: archive.lm2:384](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-384)
-- [LMX adapter: archive.lm2:403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-403)
-- [LMX adapter: archive.lm2:423](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-423)
-- [LMX adapter: archive.lm2:443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-443)
-- [LMX adapter: archive.lm2:463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-463)
-- [LMX adapter: archive.lm2:485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-485)
-- [LMX adapter: archive.lm2:504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-504)
-- [LMX adapter: archive.lm2:524](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-524)
-- [LMX adapter: archive.lm2:540](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-540)
-- [LMX adapter: archive.lm2:561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-561)
-- [LMX adapter: archive.lm2:583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-583)
-- [LMX adapter: archive.lm2:599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-599)
-- [LMX adapter: archive.lm2:616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-616)
-- [LMX adapter: archive.lm2:642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-642)
-- [LMX adapter: archive.lm2:656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-656)
-- [LMX adapter: archive.lm2:670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-670)
-- [LMX adapter: archive.lm2:686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-686)
-- [LMX adapter: archive.lm2:704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-704)
-- [LMX adapter: archive.lm2:721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-721)
-- [LMX adapter: archive.lm2:732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-732)
-- [LMX adapter: archive.lm2:764](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-764)
-- [LMX adapter: archive.lm2:793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-793)
-- [LMX adapter: archive.lm2:8064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8064)
-- [LMX adapter: archive.lm2:8074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8074)
-- [LMX adapter: archive.lm2:8086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8086)
-- [LMX adapter: archive.lm2:8099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8099)
-- [LMX adapter: archive.lm2:8113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8113)
-- [LMX adapter: archive.lm2:8127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8127)
-- [LMX adapter: archive.lm2:8141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8141)
-- [LMX adapter: archive.lm2:8155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8155)
-- [LMX adapter: archive.lm2:8167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8167)
-- [LMX adapter: archive.lm2:8179](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8179)
-- [LMX adapter: archive.lm2:8191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8191)
-- [LMX adapter: archive.lm2:833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-833)
 - [C source: zip.h:137 (kuba\_zip: zip\_strerror)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-137)
 - [C source: zip.h:159 (kuba\_zip: zip\_open)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-159)
 - [C source: zip.h:177 (kuba\_zip: zip\_openwitherror)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-177)

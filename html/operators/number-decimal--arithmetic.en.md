@@ -6,7 +6,7 @@ Arithmetic — the decNumber and mpdecimal libraries.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `number\decimal`.
+Group: `number.decimal`.
 
 Arithmetic uses the selected precision and rounding mode. Division, integer division and remainder produce different results; FMA combines multiplication and addition with one final rounding.
 
@@ -27,14 +27,14 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 | `arg1` | In computational `decDouble*`, `decQuad*`, `decNumber*`, destination storage for the result. |
 | `arg2`, `arg3`, `arg4`, `arg5` | Operands follow the destination, then the context: `arg3` for unary operations, `arg4` for binary operations, `arg5` for `FMA`. |
 
-- [`number\decimal\decDoubleAbs`](../../docs/core_catalog/bindings/number.lm2#L4622)
+- [`number.decimal\decDoubleAbs`](../../docs/core_catalog/bindings/number.lm2#L4622)
 
   Computational (result is a decDouble)
 
   **Call shape [`decDoubleAbs`](../../docs/core_catalog/bindings/number.lm2#L4622):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleAbs(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decDoubleAbs(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decBasic.c:1069 (decFloatAbs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1069)
@@ -47,12 +47,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleAdd`](../../docs/core_catalog/bindings/number.lm2#L4443)
+- [`number.decimal\decDoubleAdd`](../../docs/core_catalog/bindings/number.lm2#L4443)
 
   **Call shape [`decDoubleAdd`](../../docs/core_catalog/bindings/number.lm2#L4443):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleAdd(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decDoubleAdd(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decBasic.c:1102 (decFloatAdd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1102)
@@ -77,14 +77,14 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
   DecimalInvoice:
       return: int
       run:
-          ctx :number\decimal\decnumber\decContext
-          number\decimal\decnumber\decDouble: a b total
+          ctx :number.decimal\decnumber\decContext
+          number.decimal\decnumber\decDouble: a b total
           text :[25]char
-          number\decimal\decContextDefault(@ctx DecNumberNative\decimal64Context())
-          number\decimal\decDoubleFromString(@a "0.10" @ctx)
-          number\decimal\decDoubleFromString(@b "0.20" @ctx)
-          number\decimal\decDoubleAdd(@total @a @b @ctx)
-          number\decimal\decDoubleToString(@total @text[0])
+          number.decimal\decContextDefault(@ctx DecNumberNative\decimal64Context())
+          number.decimal\decDoubleFromString(@a "0.10" @ctx)
+          number.decimal\decDoubleFromString(@b "0.20" @ctx)
+          number.decimal\decDoubleAdd(@total @a @b @ctx)
+          number.decimal\decDoubleToString(@total @text[0])
           Standard\assert(Standard\strcmp(@text[0] "0.30") = 0)
           Standard\assert(ctx\status = 0)
           Standard\puts("decimal total = 0.30")
@@ -95,12 +95,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_decimal_invoice.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_decimal_invoice.lm3&lang=en&ref=main#line-1)
 
-- [`number\decimal\decDoubleDivide`](../../docs/core_catalog/bindings/number.lm2#L4476)
+- [`number.decimal\decDoubleDivide`](../../docs/core_catalog/bindings/number.lm2#L4476)
 
   **Call shape [`decDoubleDivide`](../../docs/core_catalog/bindings/number.lm2#L4476):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleDivide(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decDoubleDivide(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decBasic.c:1963 (decFloatDivide)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1963)
@@ -113,12 +113,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleDivideInteger`](../../docs/core_catalog/bindings/number.lm2#L4484)
+- [`number.decimal\decDoubleDivideInteger`](../../docs/core_catalog/bindings/number.lm2#L4484)
 
   **Call shape [`decDoubleDivideInteger`](../../docs/core_catalog/bindings/number.lm2#L4484):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleDivideInteger(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decDoubleDivideInteger(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decBasic.c:1979 (decFloatDivideInteger)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1979)
@@ -131,12 +131,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleFMA`](../../docs/core_catalog/bindings/number.lm2#L4427)
+- [`number.decimal\decDoubleFMA`](../../docs/core_catalog/bindings/number.lm2#L4427)
 
   **Call shape [`decDoubleFMA`](../../docs/core_catalog/bindings/number.lm2#L4427):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleFMA(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+  number.decimal\decnumber\decDoubleFMA(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   **C implementation:** [decBasic.c:1996 (decFloatFMA)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1996)
@@ -149,12 +149,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleInvert`](../../docs/core_catalog/bindings/number.lm2#L4629)
+- [`number.decimal\decDoubleInvert`](../../docs/core_catalog/bindings/number.lm2#L4629)
 
   **Call shape [`decDoubleInvert`](../../docs/core_catalog/bindings/number.lm2#L4629):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleInvert(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decDoubleInvert(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decBasic.c:2339 (decFloatInvert)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2339)
@@ -167,12 +167,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleMultiply`](../../docs/core_catalog/bindings/number.lm2#L4524)
+- [`number.decimal\decDoubleMultiply`](../../docs/core_catalog/bindings/number.lm2#L4524)
 
   **Call shape [`decDoubleMultiply`](../../docs/core_catalog/bindings/number.lm2#L4524):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleMultiply(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decDoubleMultiply(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decBasic.c:2659 (decFloatMultiply)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2659)
@@ -185,12 +185,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoublePlus`](../../docs/core_catalog/bindings/number.lm2#L4664)
+- [`number.decimal\decDoublePlus`](../../docs/core_catalog/bindings/number.lm2#L4664)
 
   **Call shape [`decDoublePlus`](../../docs/core_catalog/bindings/number.lm2#L4664):**
 
   ```lm2
-  number\decimal\decnumber\decDoublePlus(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decDoublePlus(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decBasic.c:2879 (decFloatPlus)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2879)
@@ -203,12 +203,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleRemainder`](../../docs/core_catalog/bindings/number.lm2#L4556)
+- [`number.decimal\decDoubleRemainder`](../../docs/core_catalog/bindings/number.lm2#L4556)
 
   **Call shape [`decDoubleRemainder`](../../docs/core_catalog/bindings/number.lm2#L4556):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleRemainder(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decDoubleRemainder(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decBasic.c:3226 (decFloatRemainder)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3226)
@@ -221,12 +221,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleRemainderNear`](../../docs/core_catalog/bindings/number.lm2#L4564)
+- [`number.decimal\decDoubleRemainderNear`](../../docs/core_catalog/bindings/number.lm2#L4564)
 
   **Call shape [`decDoubleRemainderNear`](../../docs/core_catalog/bindings/number.lm2#L4564):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleRemainderNear(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decDoubleRemainderNear(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decBasic.c:3243 (decFloatRemainderNear)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3243)
@@ -239,12 +239,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleSubtract`](../../docs/core_catalog/bindings/number.lm2#L4599)
+- [`number.decimal\decDoubleSubtract`](../../docs/core_catalog/bindings/number.lm2#L4599)
 
   **Call shape [`decDoubleSubtract`](../../docs/core_catalog/bindings/number.lm2#L4599):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleSubtract(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decDoubleSubtract(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decBasic.c:3457 (decFloatSubtract)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3457)
@@ -257,12 +257,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleZero`](../../docs/core_catalog/bindings/number.lm2#L6305)
+- [`number.decimal\decDoubleZero`](../../docs/core_catalog/bindings/number.lm2#L6305)
 
   **Call shape [`decDoubleZero`](../../docs/core_catalog/bindings/number.lm2#L6305):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleZero(input_arg1)
+  number.decimal\decnumber\decDoubleZero(input_arg1)
   ```
 
   <a id="worked-capi_c75196c69b78055a"></a>
@@ -271,7 +271,7 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
   Save the address returned by `decDoubleZero` and check it before accessing the data.
 
   ```lm2
-  address :@number\decimal\decnumber\decDouble number\decimal\decnumber\decDoubleZero(inputDecDouble1)
+  address :@number.decimal\decnumber\decDouble number.decimal\decnumber\decDoubleZero(inputDecDouble1)
   hasAddress :int (address != 0)
   ```
 
@@ -298,14 +298,14 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 | `ctx` | Context defining decimal precision, rounding and exponent range. |
 | `status` | Result-status flags for quiet `mpd_q*` forms; ordinary forms update the context status. |
 
-- [`number\decimal\decNumberAbs`](../../docs/core_catalog/bindings/number.lm2#L5095)
+- [`number.decimal\decNumberAbs`](../../docs/core_catalog/bindings/number.lm2#L5095)
 
   Operators and elementary functions
 
   **Call shape [`decNumberAbs`](../../docs/core_catalog/bindings/number.lm2#L5095):**
 
   ```lm2
-  number\decimal\decnumber\decNumberAbs(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decNumberAbs(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decNumber.c:727](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-727)
@@ -318,14 +318,14 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decNumberAdd`](../../docs/core_catalog/bindings/number.lm2#L4857)
+- [`number.decimal\decNumberAdd`](../../docs/core_catalog/bindings/number.lm2#L4857)
 
   This just calls the routine shared with Subtract
 
   **Call shape [`decNumberAdd`](../../docs/core_catalog/bindings/number.lm2#L4857):**
 
   ```lm2
-  number\decimal\decnumber\decNumberAdd(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decNumberAdd(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decNumber.c:759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-759)
@@ -338,12 +338,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decNumberDivide`](../../docs/core_catalog/bindings/number.lm2#L4907)
+- [`number.decimal\decNumberDivide`](../../docs/core_catalog/bindings/number.lm2#L4907)
 
   **Call shape [`decNumberDivide`](../../docs/core_catalog/bindings/number.lm2#L4907):**
 
   ```lm2
-  number\decimal\decnumber\decNumberDivide(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decNumberDivide(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decNumber.c:980](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-980)
@@ -356,12 +356,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decNumberDivideInteger`](../../docs/core_catalog/bindings/number.lm2#L4916)
+- [`number.decimal\decNumberDivideInteger`](../../docs/core_catalog/bindings/number.lm2#L4916)
 
   **Call shape [`decNumberDivideInteger`](../../docs/core_catalog/bindings/number.lm2#L4916):**
 
   ```lm2
-  number\decimal\decnumber\decNumberDivideInteger(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decNumberDivideInteger(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decNumber.c:1003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1003)
@@ -374,12 +374,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decNumberFMA`](../../docs/core_catalog/bindings/number.lm2#L4841)
+- [`number.decimal\decNumberFMA`](../../docs/core_catalog/bindings/number.lm2#L4841)
 
   **Call shape [`decNumberFMA`](../../docs/core_catalog/bindings/number.lm2#L4841):**
 
   ```lm2
-  number\decimal\decnumber\decNumberFMA(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+  number.decimal\decnumber\decNumberFMA(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   **C implementation:** [decNumber.c:1092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1092)
@@ -392,12 +392,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decNumberInvert`](../../docs/core_catalog/bindings/number.lm2#L5109)
+- [`number.decimal\decNumberInvert`](../../docs/core_catalog/bindings/number.lm2#L5109)
 
   **Call shape [`decNumberInvert`](../../docs/core_catalog/bindings/number.lm2#L5109):**
 
   ```lm2
-  number\decimal\decnumber\decNumberInvert(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decNumberInvert(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decNumber.c:1183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1183)
@@ -410,12 +410,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decNumberMultiply`](../../docs/core_catalog/bindings/number.lm2#L4960)
+- [`number.decimal\decNumberMultiply`](../../docs/core_catalog/bindings/number.lm2#L4960)
 
   **Call shape [`decNumberMultiply`](../../docs/core_catalog/bindings/number.lm2#L4960):**
 
   ```lm2
-  number\decimal\decnumber\decNumberMultiply(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decNumberMultiply(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decNumber.c:1900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1900)
@@ -428,12 +428,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decNumberPlus`](../../docs/core_catalog/bindings/number.lm2#L5171)
+- [`number.decimal\decNumberPlus`](../../docs/core_catalog/bindings/number.lm2#L5171)
 
   **Call shape [`decNumberPlus`](../../docs/core_catalog/bindings/number.lm2#L5171):**
 
   ```lm2
-  number\decimal\decnumber\decNumberPlus(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decNumberPlus(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decNumber.c:1870](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1870)
@@ -446,12 +446,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decNumberRemainder`](../../docs/core_catalog/bindings/number.lm2#L5010)
+- [`number.decimal\decNumberRemainder`](../../docs/core_catalog/bindings/number.lm2#L5010)
 
   **Call shape [`decNumberRemainder`](../../docs/core_catalog/bindings/number.lm2#L5010):**
 
   ```lm2
-  number\decimal\decnumber\decNumberRemainder(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decNumberRemainder(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decNumber.c:2391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2391)
@@ -464,12 +464,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decNumberRemainderNear`](../../docs/core_catalog/bindings/number.lm2#L5019)
+- [`number.decimal\decNumberRemainderNear`](../../docs/core_catalog/bindings/number.lm2#L5019)
 
   **Call shape [`decNumberRemainderNear`](../../docs/core_catalog/bindings/number.lm2#L5019):**
 
   ```lm2
-  number\decimal\decnumber\decNumberRemainderNear(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decNumberRemainderNear(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decNumber.c:2414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2414)
@@ -482,12 +482,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decNumberSubtract`](../../docs/core_catalog/bindings/number.lm2#L5072)
+- [`number.decimal\decNumberSubtract`](../../docs/core_catalog/bindings/number.lm2#L5072)
 
   **Call shape [`decNumberSubtract`](../../docs/core_catalog/bindings/number.lm2#L5072):**
 
   ```lm2
-  number\decimal\decnumber\decNumberSubtract(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decNumberSubtract(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decNumber.c:3143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3143)
@@ -500,14 +500,14 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decNumberZero`](../../docs/core_catalog/bindings/number.lm2#L6321)
+- [`number.decimal\decNumberZero`](../../docs/core_catalog/bindings/number.lm2#L6321)
 
   Memset is not used as it is much slower in some environments.
 
   **Call shape [`decNumberZero`](../../docs/core_catalog/bindings/number.lm2#L6321):**
 
   ```lm2
-  number\decimal\decnumber\decNumberZero(input_arg1)
+  number.decimal\decnumber\decNumberZero(input_arg1)
   ```
 
   <a id="worked-capi_77e9bdf974669374"></a>
@@ -516,7 +516,7 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
   Save the address returned by `decNumberZero` and check it before accessing the data.
 
   ```lm2
-  address :@number\decimal\decnumber\decNumber number\decimal\decnumber\decNumberZero(inputDecNumber1)
+  address :@number.decimal\decnumber\decNumber number.decimal\decnumber\decNumberZero(inputDecNumber1)
   hasAddress :int (address != 0)
   ```
 
@@ -532,12 +532,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\abs`](../../docs/core_catalog/bindings/number.lm2#L9641)
+- [`number.decimal\abs`](../../docs/core_catalog/bindings/number.lm2#L9641)
 
   **Call shape [`mpd_abs`](../../docs/core_catalog/bindings/number.lm2#L9641):**
 
   ```lm2
-  number\decimal\mpdecimal\abs(input_result input_a input_ctx)
+  number.decimal\mpdecimal\abs(input_result input_a input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-457)
@@ -550,12 +550,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\abs_uint`](../../docs/core_catalog/bindings/number.lm2#L7142)
+- [`number.decimal\abs_uint`](../../docs/core_catalog/bindings/number.lm2#L7142)
 
   **Call shape [`mpd_abs_uint`](../../docs/core_catalog/bindings/number.lm2#L7142):**
 
   ```lm2
-  number\decimal\mpdecimal\abs_uint(input_a input_ctx)
+  number.decimal\mpdecimal\abs_uint(input_a input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-289)
@@ -568,12 +568,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\add`](../../docs/core_catalog/bindings/number.lm2#L9411)
+- [`number.decimal\add`](../../docs/core_catalog/bindings/number.lm2#L9411)
 
   **Call shape [`mpd_add`](../../docs/core_catalog/bindings/number.lm2#L9411):**
 
   ```lm2
-  number\decimal\mpdecimal\add(input_result input_a input_b input_ctx)
+  number.decimal\mpdecimal\add(input_result input_a input_b input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-495)
@@ -586,12 +586,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\add_i32`](../../docs/core_catalog/bindings/number.lm2#L8046)
+- [`number.decimal\add_i32`](../../docs/core_catalog/bindings/number.lm2#L8046)
 
   **Call shape [`mpd_add_i32`](../../docs/core_catalog/bindings/number.lm2#L8046):**
 
   ```lm2
-  number\decimal\mpdecimal\add_i32(input_result input_a input_b input_ctx)
+  number.decimal\mpdecimal\add_i32(input_result input_a input_b input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-519)
@@ -604,12 +604,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\add_i64`](../../docs/core_catalog/bindings/number.lm2#L8161)
+- [`number.decimal\add_i64`](../../docs/core_catalog/bindings/number.lm2#L8161)
 
   **Call shape [`mpd_add_i64`](../../docs/core_catalog/bindings/number.lm2#L8161):**
 
   ```lm2
-  number\decimal\mpdecimal\add_i64(input_result input_a input_b input_ctx)
+  number.decimal\mpdecimal\add_i64(input_result input_a input_b input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-528)
@@ -622,12 +622,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\add_ssize`](../../docs/core_catalog/bindings/number.lm2#L8335)
+- [`number.decimal\add_ssize`](../../docs/core_catalog/bindings/number.lm2#L8335)
 
   **Call shape [`mpd_add_ssize`](../../docs/core_catalog/bindings/number.lm2#L8335):**
 
   ```lm2
-  number\decimal\mpdecimal\add_ssize(input_result input_a input_b input_ctx)
+  number.decimal\mpdecimal\add_ssize(input_result input_a input_b input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-511)
@@ -640,12 +640,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\add_u32`](../../docs/core_catalog/bindings/number.lm2#L9952)
+- [`number.decimal\add_u32`](../../docs/core_catalog/bindings/number.lm2#L9952)
 
   **Call shape [`mpd_add_u32`](../../docs/core_catalog/bindings/number.lm2#L9952):**
 
   ```lm2
-  number\decimal\mpdecimal\add_u32(input_result input_a input_b input_ctx)
+  number.decimal\mpdecimal\add_u32(input_result input_a input_b input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-545)
@@ -658,12 +658,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\add_u64`](../../docs/core_catalog/bindings/number.lm2#L10067)
+- [`number.decimal\add_u64`](../../docs/core_catalog/bindings/number.lm2#L10067)
 
   **Call shape [`mpd_add_u64`](../../docs/core_catalog/bindings/number.lm2#L10067):**
 
   ```lm2
-  number\decimal\mpdecimal\add_u64(input_result input_a input_b input_ctx)
+  number.decimal\mpdecimal\add_u64(input_result input_a input_b input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-554)
@@ -676,12 +676,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\add_uint`](../../docs/core_catalog/bindings/number.lm2#L8555)
+- [`number.decimal\add_uint`](../../docs/core_catalog/bindings/number.lm2#L8555)
 
   **Call shape [`mpd_add_uint`](../../docs/core_catalog/bindings/number.lm2#L8555):**
 
   ```lm2
-  number\decimal\mpdecimal\add_uint(input_result input_a input_b input_ctx)
+  number.decimal\mpdecimal\add_uint(input_result input_a input_b input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-537)
@@ -694,12 +694,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\addstatus_raise`](../../docs/core_catalog/bindings/number.lm2#L7408)
+- [`number.decimal\addstatus_raise`](../../docs/core_catalog/bindings/number.lm2#L7408)
 
   **Call shape [`mpd_addstatus_raise`](../../docs/core_catalog/bindings/number.lm2#L7408):**
 
   ```lm2
-  number\decimal\mpdecimal\addstatus_raise(input_ctx input_flags)
+  number.decimal\mpdecimal\addstatus_raise(input_ctx input_flags)
   ```
 
   **C implementation:** [context.c:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fcontext.c&lang=en#line-278)
@@ -712,14 +712,14 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\arith_sign`](../../docs/core_catalog/bindings/number.lm2#L10761)
+- [`number.decimal\arith_sign`](../../docs/core_catalog/bindings/number.lm2#L10761)
 
   1 if dec is positive, -1 if dec is negative
 
   **Call shape [`mpd_arith_sign`](../../docs/core_catalog/bindings/number.lm2#L10761):**
 
   ```lm2
-  number\decimal\mpdecimal\arith_sign(input_dec)
+  number.decimal\mpdecimal\arith_sign(input_dec)
   ```
 
   **C implementation:** [mpdecimal.c:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-391)
@@ -732,12 +732,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\div`](../../docs/core_catalog/bindings/number.lm2#L9317)
+- [`number.decimal\div`](../../docs/core_catalog/bindings/number.lm2#L9317)
 
   **Call shape [`mpd_div`](../../docs/core_catalog/bindings/number.lm2#L9317):**
 
   ```lm2
-  number\decimal\mpdecimal\div(input_q input_a input_b input_ctx)
+  number.decimal\mpdecimal\div(input_q input_a input_b input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-615)
@@ -750,12 +750,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\div_i32`](../../docs/core_catalog/bindings/number.lm2#L8057)
+- [`number.decimal\div_i32`](../../docs/core_catalog/bindings/number.lm2#L8057)
 
   **Call shape [`mpd_div_i32`](../../docs/core_catalog/bindings/number.lm2#L8057):**
 
   ```lm2
-  number\decimal\mpdecimal\div_i32(input_result input_a input_b input_ctx)
+  number.decimal\mpdecimal\div_i32(input_result input_a input_b input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-631)
@@ -768,12 +768,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\div_i64`](../../docs/core_catalog/bindings/number.lm2#L8172)
+- [`number.decimal\div_i64`](../../docs/core_catalog/bindings/number.lm2#L8172)
 
   **Call shape [`mpd_div_i64`](../../docs/core_catalog/bindings/number.lm2#L8172):**
 
   ```lm2
-  number\decimal\mpdecimal\div_i64(input_result input_a input_b input_ctx)
+  number.decimal\mpdecimal\div_i64(input_result input_a input_b input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-640)
@@ -786,12 +786,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\div_ssize`](../../docs/core_catalog/bindings/number.lm2#L8346)
+- [`number.decimal\div_ssize`](../../docs/core_catalog/bindings/number.lm2#L8346)
 
   **Call shape [`mpd_div_ssize`](../../docs/core_catalog/bindings/number.lm2#L8346):**
 
   ```lm2
-  number\decimal\mpdecimal\div_ssize(input_result input_a input_b input_ctx)
+  number.decimal\mpdecimal\div_ssize(input_result input_a input_b input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-623)
@@ -804,12 +804,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\div_u32`](../../docs/core_catalog/bindings/number.lm2#L9963)
+- [`number.decimal\div_u32`](../../docs/core_catalog/bindings/number.lm2#L9963)
 
   **Call shape [`mpd_div_u32`](../../docs/core_catalog/bindings/number.lm2#L9963):**
 
   ```lm2
-  number\decimal\mpdecimal\div_u32(input_result input_a input_b input_ctx)
+  number.decimal\mpdecimal\div_u32(input_result input_a input_b input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-657)
@@ -822,12 +822,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\div_u64`](../../docs/core_catalog/bindings/number.lm2#L10078)
+- [`number.decimal\div_u64`](../../docs/core_catalog/bindings/number.lm2#L10078)
 
   **Call shape [`mpd_div_u64`](../../docs/core_catalog/bindings/number.lm2#L10078):**
 
   ```lm2
-  number\decimal\mpdecimal\div_u64(input_result input_a input_b input_ctx)
+  number.decimal\mpdecimal\div_u64(input_result input_a input_b input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-666)
@@ -840,12 +840,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\div_uint`](../../docs/core_catalog/bindings/number.lm2#L8566)
+- [`number.decimal\div_uint`](../../docs/core_catalog/bindings/number.lm2#L8566)
 
   **Call shape [`mpd_div_uint`](../../docs/core_catalog/bindings/number.lm2#L8566):**
 
   ```lm2
-  number\decimal\mpdecimal\div_uint(input_result input_a input_b input_ctx)
+  number.decimal\mpdecimal\div_uint(input_result input_a input_b input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-649)
@@ -858,12 +858,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\divint`](../../docs/core_catalog/bindings/number.lm2#L9327)
+- [`number.decimal\divint`](../../docs/core_catalog/bindings/number.lm2#L9327)
 
   **Call shape [`mpd_divint`](../../docs/core_catalog/bindings/number.lm2#L9327):**
 
   ```lm2
-  number\decimal\mpdecimal\divint(input_q input_a input_b input_ctx)
+  number.decimal\mpdecimal\divint(input_q input_a input_b input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-683)
@@ -876,12 +876,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\divmod`](../../docs/core_catalog/bindings/number.lm2#L10174)
+- [`number.decimal\divmod`](../../docs/core_catalog/bindings/number.lm2#L10174)
 
   **Call shape [`mpd_divmod`](../../docs/core_catalog/bindings/number.lm2#L10174):**
 
   ```lm2
-  number\decimal\mpdecimal\divmod(input_q input_r input_a input_b input_ctx)
+  number.decimal\mpdecimal\divmod(input_q input_r input_a input_b input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-675)
@@ -894,12 +894,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\fma`](../../docs/core_catalog/bindings/number.lm2#L9281)
+- [`number.decimal\fma`](../../docs/core_catalog/bindings/number.lm2#L9281)
 
   **Call shape [`mpd_fma`](../../docs/core_catalog/bindings/number.lm2#L9281):**
 
   ```lm2
-  number\decimal\mpdecimal\fma(input_result input_a input_b input_c input_ctx)
+  number.decimal\mpdecimal\fma(input_result input_a input_b input_c input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-699)
@@ -912,12 +912,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\invert`](../../docs/core_catalog/bindings/number.lm2#L9715)
+- [`number.decimal\invert`](../../docs/core_catalog/bindings/number.lm2#L9715)
 
   **Call shape [`mpd_invert`](../../docs/core_catalog/bindings/number.lm2#L9715):**
 
   ```lm2
-  number\decimal\mpdecimal\invert(input_result input_a input_ctx)
+  number.decimal\mpdecimal\invert(input_result input_a input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-374)
@@ -930,12 +930,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\mul`](../../docs/core_catalog/bindings/number.lm2#L9485)
+- [`number.decimal\mul`](../../docs/core_catalog/bindings/number.lm2#L9485)
 
   **Call shape [`mpd_mul`](../../docs/core_catalog/bindings/number.lm2#L9485):**
 
   ```lm2
-  number\decimal\mpdecimal\mul(input_result input_a input_b input_ctx)
+  number.decimal\mpdecimal\mul(input_result input_a input_b input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-764)
@@ -948,12 +948,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\mul_i32`](../../docs/core_catalog/bindings/number.lm2#L8068)
+- [`number.decimal\mul_i32`](../../docs/core_catalog/bindings/number.lm2#L8068)
 
   **Call shape [`mpd_mul_i32`](../../docs/core_catalog/bindings/number.lm2#L8068):**
 
   ```lm2
-  number\decimal\mpdecimal\mul_i32(input_result input_a input_b input_ctx)
+  number.decimal\mpdecimal\mul_i32(input_result input_a input_b input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:780](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-780)
@@ -966,12 +966,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\mul_i64`](../../docs/core_catalog/bindings/number.lm2#L8183)
+- [`number.decimal\mul_i64`](../../docs/core_catalog/bindings/number.lm2#L8183)
 
   **Call shape [`mpd_mul_i64`](../../docs/core_catalog/bindings/number.lm2#L8183):**
 
   ```lm2
-  number\decimal\mpdecimal\mul_i64(input_result input_a input_b input_ctx)
+  number.decimal\mpdecimal\mul_i64(input_result input_a input_b input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:789](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-789)
@@ -984,12 +984,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\mul_ssize`](../../docs/core_catalog/bindings/number.lm2#L8357)
+- [`number.decimal\mul_ssize`](../../docs/core_catalog/bindings/number.lm2#L8357)
 
   **Call shape [`mpd_mul_ssize`](../../docs/core_catalog/bindings/number.lm2#L8357):**
 
   ```lm2
-  number\decimal\mpdecimal\mul_ssize(input_result input_a input_b input_ctx)
+  number.decimal\mpdecimal\mul_ssize(input_result input_a input_b input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-772)
@@ -1002,12 +1002,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\mul_u32`](../../docs/core_catalog/bindings/number.lm2#L9974)
+- [`number.decimal\mul_u32`](../../docs/core_catalog/bindings/number.lm2#L9974)
 
   **Call shape [`mpd_mul_u32`](../../docs/core_catalog/bindings/number.lm2#L9974):**
 
   ```lm2
-  number\decimal\mpdecimal\mul_u32(input_result input_a input_b input_ctx)
+  number.decimal\mpdecimal\mul_u32(input_result input_a input_b input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-806)
@@ -1020,12 +1020,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\mul_u64`](../../docs/core_catalog/bindings/number.lm2#L10089)
+- [`number.decimal\mul_u64`](../../docs/core_catalog/bindings/number.lm2#L10089)
 
   **Call shape [`mpd_mul_u64`](../../docs/core_catalog/bindings/number.lm2#L10089):**
 
   ```lm2
-  number\decimal\mpdecimal\mul_u64(input_result input_a input_b input_ctx)
+  number.decimal\mpdecimal\mul_u64(input_result input_a input_b input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-815)
@@ -1038,12 +1038,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\mul_uint`](../../docs/core_catalog/bindings/number.lm2#L8577)
+- [`number.decimal\mul_uint`](../../docs/core_catalog/bindings/number.lm2#L8577)
 
   **Call shape [`mpd_mul_uint`](../../docs/core_catalog/bindings/number.lm2#L8577):**
 
   ```lm2
-  number\decimal\mpdecimal\mul_uint(input_result input_a input_b input_ctx)
+  number.decimal\mpdecimal\mul_uint(input_result input_a input_b input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:798](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-798)
@@ -1056,12 +1056,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\plus`](../../docs/core_catalog/bindings/number.lm2#L9787)
+- [`number.decimal\plus`](../../docs/core_catalog/bindings/number.lm2#L9787)
 
   **Call shape [`mpd_plus`](../../docs/core_catalog/bindings/number.lm2#L9787):**
 
   ```lm2
-  number\decimal\mpdecimal\plus(input_result input_a input_ctx)
+  number.decimal\mpdecimal\plus(input_result input_a input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:848](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-848)
@@ -1074,14 +1074,14 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qabs`](../../docs/core_catalog/bindings/number.lm2#L8628)
+- [`number.decimal\qabs`](../../docs/core_catalog/bindings/number.lm2#L8628)
 
   The absolute value of a. If a is negative, the result is the same as the result of the minus operation. Otherwise, the result is the result of the plus operation.
 
   **Call shape [`mpd_qabs`](../../docs/core_catalog/bindings/number.lm2#L8628):**
 
   ```lm2
-  number\decimal\mpdecimal\qabs(input_result input_a input_ctx input_status)
+  number.decimal\mpdecimal\qabs(input_result input_a input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:3291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-3291)
@@ -1094,14 +1094,14 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qabs_uint`](../../docs/core_catalog/bindings/number.lm2#L7233)
+- [`number.decimal\qabs_uint`](../../docs/core_catalog/bindings/number.lm2#L7233)
 
   Same as above, but gets the absolute value, i.e. the sign is ignored.
 
   **Call shape [`mpd_qabs_uint`](../../docs/core_catalog/bindings/number.lm2#L7233):**
 
   ```lm2
-  number\decimal\mpdecimal\qabs_uint(input_dec input_status)
+  number.decimal\mpdecimal\qabs_uint(input_dec input_status)
   ```
 
   **C implementation:** [mpdecimal.c:1405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-1405)
@@ -1114,14 +1114,14 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qadd`](../../docs/core_catalog/bindings/number.lm2#L9004)
+- [`number.decimal\qadd`](../../docs/core_catalog/bindings/number.lm2#L9004)
 
   Add a and b.
 
   **Call shape [`mpd_qadd`](../../docs/core_catalog/bindings/number.lm2#L9004):**
 
   ```lm2
-  number\decimal\mpdecimal\qadd(input_result input_a input_b input_ctx input_status)
+  number.decimal\mpdecimal\qadd(input_result input_a input_b input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:3493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-3493)
@@ -1134,14 +1134,14 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qadd_i32`](../../docs/core_catalog/bindings/number.lm2#L7987)
+- [`number.decimal\qadd_i32`](../../docs/core_catalog/bindings/number.lm2#L7987)
 
   Add decimal and int32_t.
 
   **Call shape [`mpd_qadd_i32`](../../docs/core_catalog/bindings/number.lm2#L7987):**
 
   ```lm2
-  number\decimal\mpdecimal\qadd_i32(input_result input_a input_b input_ctx input_status)
+  number.decimal\mpdecimal\qadd_i32(input_result input_a input_b input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:3611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-3611)
@@ -1154,14 +1154,14 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qadd_i64`](../../docs/core_catalog/bindings/number.lm2#L8101)
+- [`number.decimal\qadd_i64`](../../docs/core_catalog/bindings/number.lm2#L8101)
 
   Add decimal and int64_t.
 
   **Call shape [`mpd_qadd_i64`](../../docs/core_catalog/bindings/number.lm2#L8101):**
 
   ```lm2
-  number\decimal\mpdecimal\qadd_i64(input_result input_a input_b input_ctx input_status)
+  number.decimal\mpdecimal\qadd_i64(input_result input_a input_b input_ctx input_status)
   ```
 
   **C implementation — source variants:** [mpdecimal.c:3628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-3628) · [mpdecimal.c:3644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-3644)
@@ -1174,14 +1174,14 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qadd_ssize`](../../docs/core_catalog/bindings/number.lm2#L8216)
+- [`number.decimal\qadd_ssize`](../../docs/core_catalog/bindings/number.lm2#L8216)
 
   Add decimal and mpd_ssize_t.
 
   **Call shape [`mpd_qadd_ssize`](../../docs/core_catalog/bindings/number.lm2#L8216):**
 
   ```lm2
-  number\decimal\mpdecimal\qadd_ssize(input_result input_a input_b input_ctx input_status)
+  number.decimal\mpdecimal\qadd_ssize(input_result input_a input_b input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:3555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-3555)
@@ -1194,14 +1194,14 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qadd_u32`](../../docs/core_catalog/bindings/number.lm2#L9893)
+- [`number.decimal\qadd_u32`](../../docs/core_catalog/bindings/number.lm2#L9893)
 
   Add decimal and uint32_t.
 
   **Call shape [`mpd_qadd_u32`](../../docs/core_catalog/bindings/number.lm2#L9893):**
 
   ```lm2
-  number\decimal\mpdecimal\qadd_u32(input_result input_a input_b input_ctx input_status)
+  number.decimal\mpdecimal\qadd_u32(input_result input_a input_b input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:3619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-3619)
@@ -1214,14 +1214,14 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qadd_u64`](../../docs/core_catalog/bindings/number.lm2#L10007)
+- [`number.decimal\qadd_u64`](../../docs/core_catalog/bindings/number.lm2#L10007)
 
   Add decimal and uint64_t.
 
   **Call shape [`mpd_qadd_u64`](../../docs/core_catalog/bindings/number.lm2#L10007):**
 
   ```lm2
-  number\decimal\mpdecimal\qadd_u64(input_result input_a input_b input_ctx input_status)
+  number.decimal\mpdecimal\qadd_u64(input_result input_a input_b input_ctx input_status)
   ```
 
   **C implementation — source variants:** [mpdecimal.c:3636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-3636) · [mpdecimal.c:3658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-3658)
@@ -1234,14 +1234,14 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qadd_uint`](../../docs/core_catalog/bindings/number.lm2#L8495)
+- [`number.decimal\qadd_uint`](../../docs/core_catalog/bindings/number.lm2#L8495)
 
   Add decimal and mpd_uint_t.
 
   **Call shape [`mpd_qadd_uint`](../../docs/core_catalog/bindings/number.lm2#L8495):**
 
   ```lm2
-  number\decimal\mpdecimal\qadd_uint(input_result input_a input_b input_ctx input_status)
+  number.decimal\mpdecimal\qadd_uint(input_result input_a input_b input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:3569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-3569)
@@ -1254,14 +1254,14 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qdiv`](../../docs/core_catalog/bindings/number.lm2#L8903)
+- [`number.decimal\qdiv`](../../docs/core_catalog/bindings/number.lm2#L8903)
 
   Divide a by b.
 
   **Call shape [`mpd_qdiv`](../../docs/core_catalog/bindings/number.lm2#L8903):**
 
   ```lm2
-  number\decimal\mpdecimal\qdiv(input_q input_a input_b input_ctx input_status)
+  number.decimal\mpdecimal\qdiv(input_q input_a input_b input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:3877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-3877)
@@ -1274,14 +1274,14 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qdiv_i32`](../../docs/core_catalog/bindings/number.lm2#L8001)
+- [`number.decimal\qdiv_i32`](../../docs/core_catalog/bindings/number.lm2#L8001)
 
   Divide decimal by int32_t.
 
   **Call shape [`mpd_qdiv_i32`](../../docs/core_catalog/bindings/number.lm2#L8001):**
 
   ```lm2
-  number\decimal\mpdecimal\qdiv_i32(input_result input_a input_b input_ctx input_status)
+  number.decimal\mpdecimal\qdiv_i32(input_result input_a input_b input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:4219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-4219)
@@ -1294,14 +1294,14 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qdiv_i64`](../../docs/core_catalog/bindings/number.lm2#L8115)
+- [`number.decimal\qdiv_i64`](../../docs/core_catalog/bindings/number.lm2#L8115)
 
   Divide decimal by int64_t.
 
   **Call shape [`mpd_qdiv_i64`](../../docs/core_catalog/bindings/number.lm2#L8115):**
 
   ```lm2
-  number\decimal\mpdecimal\qdiv_i64(input_result input_a input_b input_ctx input_status)
+  number.decimal\mpdecimal\qdiv_i64(input_result input_a input_b input_ctx input_status)
   ```
 
   **C implementation — source variants:** [mpdecimal.c:4236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-4236) · [mpdecimal.c:4252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-4252)
@@ -1314,14 +1314,14 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qdiv_ssize`](../../docs/core_catalog/bindings/number.lm2#L8230)
+- [`number.decimal\qdiv_ssize`](../../docs/core_catalog/bindings/number.lm2#L8230)
 
   Divide decimal by mpd_ssize_t.
 
   **Call shape [`mpd_qdiv_ssize`](../../docs/core_catalog/bindings/number.lm2#L8230):**
 
   ```lm2
-  number\decimal\mpdecimal\qdiv_ssize(input_result input_a input_b input_ctx input_status)
+  number.decimal\mpdecimal\qdiv_ssize(input_result input_a input_b input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:4191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-4191)
@@ -1334,14 +1334,14 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qdiv_u32`](../../docs/core_catalog/bindings/number.lm2#L9907)
+- [`number.decimal\qdiv_u32`](../../docs/core_catalog/bindings/number.lm2#L9907)
 
   Divide decimal by uint32_t.
 
   **Call shape [`mpd_qdiv_u32`](../../docs/core_catalog/bindings/number.lm2#L9907):**
 
   ```lm2
-  number\decimal\mpdecimal\qdiv_u32(input_result input_a input_b input_ctx input_status)
+  number.decimal\mpdecimal\qdiv_u32(input_result input_a input_b input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:4227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-4227)
@@ -1354,14 +1354,14 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qdiv_u64`](../../docs/core_catalog/bindings/number.lm2#L10021)
+- [`number.decimal\qdiv_u64`](../../docs/core_catalog/bindings/number.lm2#L10021)
 
   Divide decimal by uint64_t.
 
   **Call shape [`mpd_qdiv_u64`](../../docs/core_catalog/bindings/number.lm2#L10021):**
 
   ```lm2
-  number\decimal\mpdecimal\qdiv_u64(input_result input_a input_b input_ctx input_status)
+  number.decimal\mpdecimal\qdiv_u64(input_result input_a input_b input_ctx input_status)
   ```
 
   **C implementation — source variants:** [mpdecimal.c:4244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-4244) · [mpdecimal.c:4266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-4266)
@@ -1374,14 +1374,14 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qdiv_uint`](../../docs/core_catalog/bindings/number.lm2#L8509)
+- [`number.decimal\qdiv_uint`](../../docs/core_catalog/bindings/number.lm2#L8509)
 
   Divide decimal by mpd_uint_t.
 
   **Call shape [`mpd_qdiv_uint`](../../docs/core_catalog/bindings/number.lm2#L8509):**
 
   ```lm2
-  number\decimal\mpdecimal\qdiv_uint(input_result input_a input_b input_ctx input_status)
+  number.decimal\mpdecimal\qdiv_uint(input_result input_a input_b input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:4205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-4205)
@@ -1394,12 +1394,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qdivint`](../../docs/core_catalog/bindings/number.lm2#L8915)
+- [`number.decimal\qdivint`](../../docs/core_catalog/bindings/number.lm2#L8915)
 
   **Call shape [`mpd_qdivint`](../../docs/core_catalog/bindings/number.lm2#L8915):**
 
   ```lm2
-  number\decimal\mpdecimal\qdivint(input_q input_a input_b input_ctx input_status)
+  number.decimal\mpdecimal\qdivint(input_q input_a input_b input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:4147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-4147)
@@ -1412,14 +1412,14 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qdivmod`](../../docs/core_catalog/bindings/number.lm2#L10158)
+- [`number.decimal\qdivmod`](../../docs/core_catalog/bindings/number.lm2#L10158)
 
   Integer division with remainder.
 
   **Call shape [`mpd_qdivmod`](../../docs/core_catalog/bindings/number.lm2#L10158):**
 
   ```lm2
-  number\decimal\mpdecimal\qdivmod(input_q input_r input_a input_b input_ctx input_status)
+  number.decimal\mpdecimal\qdivmod(input_q input_r input_a input_b input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:4094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-4094)
@@ -1432,14 +1432,14 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qfma`](../../docs/core_catalog/bindings/number.lm2#L9243)
+- [`number.decimal\qfma`](../../docs/core_catalog/bindings/number.lm2#L9243)
 
   Fused multiply-add: (a * b) + c, with a single final rounding.
 
   **Call shape [`mpd_qfma`](../../docs/core_catalog/bindings/number.lm2#L9243):**
 
   ```lm2
-  number\decimal\mpdecimal\qfma(input_result input_a input_b input_c input_ctx input_status)
+  number.decimal\mpdecimal\qfma(input_result input_a input_b input_c input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:4635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-4635)
@@ -1452,14 +1452,14 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qmul`](../../docs/core_catalog/bindings/number.lm2#L9088)
+- [`number.decimal\qmul`](../../docs/core_catalog/bindings/number.lm2#L9088)
 
   Multiply a and b.
 
   **Call shape [`mpd_qmul`](../../docs/core_catalog/bindings/number.lm2#L9088):**
 
   ```lm2
-  number\decimal\mpdecimal\qmul(input_result input_a input_b input_ctx input_status)
+  number.decimal\mpdecimal\qmul(input_result input_a input_b input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:6135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-6135)
@@ -1472,12 +1472,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qmul_i32`](../../docs/core_catalog/bindings/number.lm2#L8014)
+- [`number.decimal\qmul_i32`](../../docs/core_catalog/bindings/number.lm2#L8014)
 
   **Call shape [`mpd_qmul_i32`](../../docs/core_catalog/bindings/number.lm2#L8014):**
 
   ```lm2
-  number\decimal\mpdecimal\qmul_i32(input_result input_a input_b input_ctx input_status)
+  number.decimal\mpdecimal\qmul_i32(input_result input_a input_b input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:6185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-6185)
@@ -1490,14 +1490,14 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qmul_i64`](../../docs/core_catalog/bindings/number.lm2#L8129)
+- [`number.decimal\qmul_i64`](../../docs/core_catalog/bindings/number.lm2#L8129)
 
   Multiply decimal and int64_t.
 
   **Call shape [`mpd_qmul_i64`](../../docs/core_catalog/bindings/number.lm2#L8129):**
 
   ```lm2
-  number\decimal\mpdecimal\qmul_i64(input_result input_a input_b input_ctx input_status)
+  number.decimal\mpdecimal\qmul_i64(input_result input_a input_b input_ctx input_status)
   ```
 
   **C implementation — source variants:** [mpdecimal.c:6200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-6200) · [mpdecimal.c:6215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-6215)
@@ -1510,14 +1510,14 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qmul_ssize`](../../docs/core_catalog/bindings/number.lm2#L8244)
+- [`number.decimal\qmul_ssize`](../../docs/core_catalog/bindings/number.lm2#L8244)
 
   Multiply decimal and mpd_ssize_t.
 
   **Call shape [`mpd_qmul_ssize`](../../docs/core_catalog/bindings/number.lm2#L8244):**
 
   ```lm2
-  number\decimal\mpdecimal\qmul_ssize(input_result input_a input_b input_ctx input_status)
+  number.decimal\mpdecimal\qmul_ssize(input_result input_a input_b input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:6158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-6158)
@@ -1530,12 +1530,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qmul_u32`](../../docs/core_catalog/bindings/number.lm2#L9920)
+- [`number.decimal\qmul_u32`](../../docs/core_catalog/bindings/number.lm2#L9920)
 
   **Call shape [`mpd_qmul_u32`](../../docs/core_catalog/bindings/number.lm2#L9920):**
 
   ```lm2
-  number\decimal\mpdecimal\qmul_u32(input_result input_a input_b input_ctx input_status)
+  number.decimal\mpdecimal\qmul_u32(input_result input_a input_b input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:6192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-6192)
@@ -1548,14 +1548,14 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qmul_u64`](../../docs/core_catalog/bindings/number.lm2#L10035)
+- [`number.decimal\qmul_u64`](../../docs/core_catalog/bindings/number.lm2#L10035)
 
   Multiply decimal and uint64_t.
 
   **Call shape [`mpd_qmul_u64`](../../docs/core_catalog/bindings/number.lm2#L10035):**
 
   ```lm2
-  number\decimal\mpdecimal\qmul_u64(input_result input_a input_b input_ctx input_status)
+  number.decimal\mpdecimal\qmul_u64(input_result input_a input_b input_ctx input_status)
   ```
 
   **C implementation — source variants:** [mpdecimal.c:6207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-6207) · [mpdecimal.c:6229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-6229)
@@ -1568,14 +1568,14 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qmul_uint`](../../docs/core_catalog/bindings/number.lm2#L8523)
+- [`number.decimal\qmul_uint`](../../docs/core_catalog/bindings/number.lm2#L8523)
 
   Multiply decimal and mpd_uint_t.
 
   **Call shape [`mpd_qmul_uint`](../../docs/core_catalog/bindings/number.lm2#L8523):**
 
   ```lm2
-  number\decimal\mpdecimal\qmul_uint(input_result input_a input_b input_ctx input_status)
+  number.decimal\mpdecimal\qmul_uint(input_result input_a input_b input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:6172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-6172)
@@ -1588,14 +1588,14 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qplus`](../../docs/core_catalog/bindings/number.lm2#L8770)
+- [`number.decimal\qplus`](../../docs/core_catalog/bindings/number.lm2#L8770)
 
   Like the plus operator.
 
   **Call shape [`mpd_qplus`](../../docs/core_catalog/bindings/number.lm2#L8770):**
 
   ```lm2
-  number\decimal\mpdecimal\qplus(input_result input_a input_ctx input_status)
+  number.decimal\mpdecimal\qplus(input_result input_a input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:6265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-6265)
@@ -1608,12 +1608,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qrem`](../../docs/core_catalog/bindings/number.lm2#L8933)
+- [`number.decimal\qrem`](../../docs/core_catalog/bindings/number.lm2#L8933)
 
   **Call shape [`mpd_qrem`](../../docs/core_catalog/bindings/number.lm2#L8933):**
 
   ```lm2
-  number\decimal\mpdecimal\qrem(input_r input_a input_b input_ctx input_status)
+  number.decimal\mpdecimal\qrem(input_r input_a input_b input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:7215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-7215)
@@ -1626,12 +1626,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qrem_near`](../../docs/core_catalog/bindings/number.lm2#L8945)
+- [`number.decimal\qrem_near`](../../docs/core_catalog/bindings/number.lm2#L8945)
 
   **Call shape [`mpd_qrem_near`](../../docs/core_catalog/bindings/number.lm2#L8945):**
 
   ```lm2
-  number\decimal\mpdecimal\qrem_near(input_r input_a input_b input_ctx input_status)
+  number.decimal\mpdecimal\qrem_near(input_r input_a input_b input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:7252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-7252)
@@ -1644,14 +1644,14 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qsub`](../../docs/core_catalog/bindings/number.lm2#L9188)
+- [`number.decimal\qsub`](../../docs/core_catalog/bindings/number.lm2#L9188)
 
   Subtract b from a.
 
   **Call shape [`mpd_qsub`](../../docs/core_catalog/bindings/number.lm2#L9188):**
 
   ```lm2
-  number\decimal\mpdecimal\qsub(input_result input_a input_b input_ctx input_status)
+  number.decimal\mpdecimal\qsub(input_result input_a input_b input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:3524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-3524)
@@ -1664,14 +1664,14 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qsub_i32`](../../docs/core_catalog/bindings/number.lm2#L8028)
+- [`number.decimal\qsub_i32`](../../docs/core_catalog/bindings/number.lm2#L8028)
 
   Subtract int32_t from decimal.
 
   **Call shape [`mpd_qsub_i32`](../../docs/core_catalog/bindings/number.lm2#L8028):**
 
   ```lm2
-  number\decimal\mpdecimal\qsub_i32(input_result input_a input_b input_ctx input_status)
+  number.decimal\mpdecimal\qsub_i32(input_result input_a input_b input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:3673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-3673)
@@ -1684,14 +1684,14 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qsub_i64`](../../docs/core_catalog/bindings/number.lm2#L8143)
+- [`number.decimal\qsub_i64`](../../docs/core_catalog/bindings/number.lm2#L8143)
 
   Subtract int64_t from decimal.
 
   **Call shape [`mpd_qsub_i64`](../../docs/core_catalog/bindings/number.lm2#L8143):**
 
   ```lm2
-  number\decimal\mpdecimal\qsub_i64(input_result input_a input_b input_ctx input_status)
+  number.decimal\mpdecimal\qsub_i64(input_result input_a input_b input_ctx input_status)
   ```
 
   **C implementation — source variants:** [mpdecimal.c:3690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-3690) · [mpdecimal.c:3706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-3706)
@@ -1704,14 +1704,14 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qsub_ssize`](../../docs/core_catalog/bindings/number.lm2#L8258)
+- [`number.decimal\qsub_ssize`](../../docs/core_catalog/bindings/number.lm2#L8258)
 
   Subtract mpd_ssize_t from decimal.
 
   **Call shape [`mpd_qsub_ssize`](../../docs/core_catalog/bindings/number.lm2#L8258):**
 
   ```lm2
-  number\decimal\mpdecimal\qsub_ssize(input_result input_a input_b input_ctx input_status)
+  number.decimal\mpdecimal\qsub_ssize(input_result input_a input_b input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:3583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-3583)
@@ -1724,14 +1724,14 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qsub_u32`](../../docs/core_catalog/bindings/number.lm2#L9934)
+- [`number.decimal\qsub_u32`](../../docs/core_catalog/bindings/number.lm2#L9934)
 
   Subtract uint32_t from decimal.
 
   **Call shape [`mpd_qsub_u32`](../../docs/core_catalog/bindings/number.lm2#L9934):**
 
   ```lm2
-  number\decimal\mpdecimal\qsub_u32(input_result input_a input_b input_ctx input_status)
+  number.decimal\mpdecimal\qsub_u32(input_result input_a input_b input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:3681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-3681)
@@ -1744,14 +1744,14 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qsub_u64`](../../docs/core_catalog/bindings/number.lm2#L10049)
+- [`number.decimal\qsub_u64`](../../docs/core_catalog/bindings/number.lm2#L10049)
 
   Subtract uint64_t from decimal.
 
   **Call shape [`mpd_qsub_u64`](../../docs/core_catalog/bindings/number.lm2#L10049):**
 
   ```lm2
-  number\decimal\mpdecimal\qsub_u64(input_result input_a input_b input_ctx input_status)
+  number.decimal\mpdecimal\qsub_u64(input_result input_a input_b input_ctx input_status)
   ```
 
   **C implementation — source variants:** [mpdecimal.c:3698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-3698) · [mpdecimal.c:3720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-3720)
@@ -1764,14 +1764,14 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qsub_uint`](../../docs/core_catalog/bindings/number.lm2#L8537)
+- [`number.decimal\qsub_uint`](../../docs/core_catalog/bindings/number.lm2#L8537)
 
   Subtract mpd_uint_t from decimal.
 
   **Call shape [`mpd_qsub_uint`](../../docs/core_catalog/bindings/number.lm2#L8537):**
 
   ```lm2
-  number\decimal\mpdecimal\qsub_uint(input_result input_a input_b input_ctx input_status)
+  number.decimal\mpdecimal\qsub_uint(input_result input_a input_b input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:3597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-3597)
@@ -1784,12 +1784,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\rem`](../../docs/core_catalog/bindings/number.lm2#L9342)
+- [`number.decimal\rem`](../../docs/core_catalog/bindings/number.lm2#L9342)
 
   **Call shape [`mpd_rem`](../../docs/core_catalog/bindings/number.lm2#L9342):**
 
   ```lm2
-  number\decimal\mpdecimal\rem(input_r input_a input_b input_ctx)
+  number.decimal\mpdecimal\rem(input_r input_a input_b input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:897](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-897)
@@ -1802,12 +1802,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\rem_near`](../../docs/core_catalog/bindings/number.lm2#L9352)
+- [`number.decimal\rem_near`](../../docs/core_catalog/bindings/number.lm2#L9352)
 
   **Call shape [`mpd_rem_near`](../../docs/core_catalog/bindings/number.lm2#L9352):**
 
   ```lm2
-  number\decimal\mpdecimal\rem_near(input_r input_a input_b input_ctx)
+  number.decimal\mpdecimal\rem_near(input_r input_a input_b input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-905)
@@ -1820,12 +1820,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\sub`](../../docs/core_catalog/bindings/number.lm2#L9564)
+- [`number.decimal\sub`](../../docs/core_catalog/bindings/number.lm2#L9564)
 
   **Call shape [`mpd_sub`](../../docs/core_catalog/bindings/number.lm2#L9564):**
 
   ```lm2
-  number\decimal\mpdecimal\sub(input_result input_a input_b input_ctx)
+  number.decimal\mpdecimal\sub(input_result input_a input_b input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-503)
@@ -1838,12 +1838,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\sub_i32`](../../docs/core_catalog/bindings/number.lm2#L8079)
+- [`number.decimal\sub_i32`](../../docs/core_catalog/bindings/number.lm2#L8079)
 
   **Call shape [`mpd_sub_i32`](../../docs/core_catalog/bindings/number.lm2#L8079):**
 
   ```lm2
-  number\decimal\mpdecimal\sub_i32(input_result input_a input_b input_ctx)
+  number.decimal\mpdecimal\sub_i32(input_result input_a input_b input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-571)
@@ -1856,12 +1856,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\sub_i64`](../../docs/core_catalog/bindings/number.lm2#L8194)
+- [`number.decimal\sub_i64`](../../docs/core_catalog/bindings/number.lm2#L8194)
 
   **Call shape [`mpd_sub_i64`](../../docs/core_catalog/bindings/number.lm2#L8194):**
 
   ```lm2
-  number\decimal\mpdecimal\sub_i64(input_result input_a input_b input_ctx)
+  number.decimal\mpdecimal\sub_i64(input_result input_a input_b input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-580)
@@ -1874,12 +1874,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\sub_ssize`](../../docs/core_catalog/bindings/number.lm2#L8368)
+- [`number.decimal\sub_ssize`](../../docs/core_catalog/bindings/number.lm2#L8368)
 
   **Call shape [`mpd_sub_ssize`](../../docs/core_catalog/bindings/number.lm2#L8368):**
 
   ```lm2
-  number\decimal\mpdecimal\sub_ssize(input_result input_a input_b input_ctx)
+  number.decimal\mpdecimal\sub_ssize(input_result input_a input_b input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-563)
@@ -1892,12 +1892,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\sub_u32`](../../docs/core_catalog/bindings/number.lm2#L9985)
+- [`number.decimal\sub_u32`](../../docs/core_catalog/bindings/number.lm2#L9985)
 
   **Call shape [`mpd_sub_u32`](../../docs/core_catalog/bindings/number.lm2#L9985):**
 
   ```lm2
-  number\decimal\mpdecimal\sub_u32(input_result input_a input_b input_ctx)
+  number.decimal\mpdecimal\sub_u32(input_result input_a input_b input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-597)
@@ -1910,12 +1910,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\sub_u64`](../../docs/core_catalog/bindings/number.lm2#L10100)
+- [`number.decimal\sub_u64`](../../docs/core_catalog/bindings/number.lm2#L10100)
 
   **Call shape [`mpd_sub_u64`](../../docs/core_catalog/bindings/number.lm2#L10100):**
 
   ```lm2
-  number\decimal\mpdecimal\sub_u64(input_result input_a input_b input_ctx)
+  number.decimal\mpdecimal\sub_u64(input_result input_a input_b input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-606)
@@ -1928,12 +1928,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\sub_uint`](../../docs/core_catalog/bindings/number.lm2#L8588)
+- [`number.decimal\sub_uint`](../../docs/core_catalog/bindings/number.lm2#L8588)
 
   **Call shape [`mpd_sub_uint`](../../docs/core_catalog/bindings/number.lm2#L8588):**
 
   ```lm2
-  number\decimal\mpdecimal\sub_uint(input_result input_a input_b input_ctx)
+  number.decimal\mpdecimal\sub_uint(input_result input_a input_b input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-589)
@@ -1946,14 +1946,14 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\uint_zero`](../../docs/core_catalog/bindings/number.lm2#L10372)
+- [`number.decimal\uint_zero`](../../docs/core_catalog/bindings/number.lm2#L10372)
 
   Fill destination with zeros
 
   **Call shape [`mpd_uint_zero`](../../docs/core_catalog/bindings/number.lm2#L10372):**
 
   ```lm2
-  number\decimal\mpdecimal\uint_zero(input_dest input_len)
+  number.decimal\mpdecimal\uint_zero(input_dest input_len)
   ```
 
   **C implementation:** [mpdecimal.c:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-452)
@@ -1966,14 +1966,14 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\zerocoeff`](../../docs/core_catalog/bindings/number.lm2#L11138)
+- [`number.decimal\zerocoeff`](../../docs/core_catalog/bindings/number.lm2#L11138)
 
   set coefficient to zero or all nines
 
   **Call shape [`mpd_zerocoeff`](../../docs/core_catalog/bindings/number.lm2#L11138):**
 
   ```lm2
-  number\decimal\mpdecimal\zerocoeff(input_result)
+  number.decimal\mpdecimal\zerocoeff(input_result)
   ```
 
   <details>
@@ -2001,14 +2001,14 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 | `arg1` | In computational `decDouble*`, `decQuad*`, `decNumber*`, destination storage for the result. |
 | `arg2`, `arg3`, `arg4`, `arg5` | Operands follow the destination, then the context: `arg3` for unary operations, `arg4` for binary operations, `arg5` for `FMA`. |
 
-- [`number\decimal\decQuadAbs`](../../docs/core_catalog/bindings/number.lm2#L5573)
+- [`number.decimal\decQuadAbs`](../../docs/core_catalog/bindings/number.lm2#L5573)
 
   Computational (result is a decQuad)
 
   **Call shape [`decQuadAbs`](../../docs/core_catalog/bindings/number.lm2#L5573):**
 
   ```lm2
-  number\decimal\decnumber\decQuadAbs(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decQuadAbs(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decBasic.c:1069 (decFloatAbs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1069)
@@ -2021,12 +2021,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadAdd`](../../docs/core_catalog/bindings/number.lm2#L5394)
+- [`number.decimal\decQuadAdd`](../../docs/core_catalog/bindings/number.lm2#L5394)
 
   **Call shape [`decQuadAdd`](../../docs/core_catalog/bindings/number.lm2#L5394):**
 
   ```lm2
-  number\decimal\decnumber\decQuadAdd(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decQuadAdd(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decBasic.c:1102 (decFloatAdd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1102)
@@ -2039,12 +2039,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadDivide`](../../docs/core_catalog/bindings/number.lm2#L5427)
+- [`number.decimal\decQuadDivide`](../../docs/core_catalog/bindings/number.lm2#L5427)
 
   **Call shape [`decQuadDivide`](../../docs/core_catalog/bindings/number.lm2#L5427):**
 
   ```lm2
-  number\decimal\decnumber\decQuadDivide(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decQuadDivide(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decBasic.c:1963 (decFloatDivide)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1963)
@@ -2057,12 +2057,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadDivideInteger`](../../docs/core_catalog/bindings/number.lm2#L5435)
+- [`number.decimal\decQuadDivideInteger`](../../docs/core_catalog/bindings/number.lm2#L5435)
 
   **Call shape [`decQuadDivideInteger`](../../docs/core_catalog/bindings/number.lm2#L5435):**
 
   ```lm2
-  number\decimal\decnumber\decQuadDivideInteger(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decQuadDivideInteger(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decBasic.c:1979 (decFloatDivideInteger)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1979)
@@ -2075,12 +2075,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadFMA`](../../docs/core_catalog/bindings/number.lm2#L5378)
+- [`number.decimal\decQuadFMA`](../../docs/core_catalog/bindings/number.lm2#L5378)
 
   **Call shape [`decQuadFMA`](../../docs/core_catalog/bindings/number.lm2#L5378):**
 
   ```lm2
-  number\decimal\decnumber\decQuadFMA(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+  number.decimal\decnumber\decQuadFMA(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   **C implementation:** [decBasic.c:1996 (decFloatFMA)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1996)
@@ -2093,12 +2093,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadInvert`](../../docs/core_catalog/bindings/number.lm2#L5580)
+- [`number.decimal\decQuadInvert`](../../docs/core_catalog/bindings/number.lm2#L5580)
 
   **Call shape [`decQuadInvert`](../../docs/core_catalog/bindings/number.lm2#L5580):**
 
   ```lm2
-  number\decimal\decnumber\decQuadInvert(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decQuadInvert(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decBasic.c:2339 (decFloatInvert)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2339)
@@ -2111,12 +2111,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadMultiply`](../../docs/core_catalog/bindings/number.lm2#L5475)
+- [`number.decimal\decQuadMultiply`](../../docs/core_catalog/bindings/number.lm2#L5475)
 
   **Call shape [`decQuadMultiply`](../../docs/core_catalog/bindings/number.lm2#L5475):**
 
   ```lm2
-  number\decimal\decnumber\decQuadMultiply(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decQuadMultiply(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decBasic.c:2659 (decFloatMultiply)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2659)
@@ -2129,12 +2129,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadPlus`](../../docs/core_catalog/bindings/number.lm2#L5615)
+- [`number.decimal\decQuadPlus`](../../docs/core_catalog/bindings/number.lm2#L5615)
 
   **Call shape [`decQuadPlus`](../../docs/core_catalog/bindings/number.lm2#L5615):**
 
   ```lm2
-  number\decimal\decnumber\decQuadPlus(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decQuadPlus(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decBasic.c:2879 (decFloatPlus)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2879)
@@ -2147,12 +2147,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadRemainder`](../../docs/core_catalog/bindings/number.lm2#L5507)
+- [`number.decimal\decQuadRemainder`](../../docs/core_catalog/bindings/number.lm2#L5507)
 
   **Call shape [`decQuadRemainder`](../../docs/core_catalog/bindings/number.lm2#L5507):**
 
   ```lm2
-  number\decimal\decnumber\decQuadRemainder(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decQuadRemainder(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decBasic.c:3226 (decFloatRemainder)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3226)
@@ -2165,12 +2165,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadRemainderNear`](../../docs/core_catalog/bindings/number.lm2#L5515)
+- [`number.decimal\decQuadRemainderNear`](../../docs/core_catalog/bindings/number.lm2#L5515)
 
   **Call shape [`decQuadRemainderNear`](../../docs/core_catalog/bindings/number.lm2#L5515):**
 
   ```lm2
-  number\decimal\decnumber\decQuadRemainderNear(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decQuadRemainderNear(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decBasic.c:3243 (decFloatRemainderNear)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3243)
@@ -2183,12 +2183,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadSubtract`](../../docs/core_catalog/bindings/number.lm2#L5550)
+- [`number.decimal\decQuadSubtract`](../../docs/core_catalog/bindings/number.lm2#L5550)
 
   **Call shape [`decQuadSubtract`](../../docs/core_catalog/bindings/number.lm2#L5550):**
 
   ```lm2
-  number\decimal\decnumber\decQuadSubtract(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decQuadSubtract(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decBasic.c:3457 (decFloatSubtract)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3457)
@@ -2201,12 +2201,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadZero`](../../docs/core_catalog/bindings/number.lm2#L6331)
+- [`number.decimal\decQuadZero`](../../docs/core_catalog/bindings/number.lm2#L6331)
 
   **Call shape [`decQuadZero`](../../docs/core_catalog/bindings/number.lm2#L6331):**
 
   ```lm2
-  number\decimal\decnumber\decQuadZero(input_arg1)
+  number.decimal\decnumber\decQuadZero(input_arg1)
   ```
 
   <a id="worked-capi_eff61ca56b0e4818"></a>
@@ -2215,7 +2215,7 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
   Save the address returned by `decQuadZero` and check it before accessing the data.
 
   ```lm2
-  address :@number\decimal\decnumber\decQuad number\decimal\decnumber\decQuadZero(inputDecQuad1)
+  address :@number.decimal\decnumber\decQuad number.decimal\decnumber\decQuadZero(inputDecQuad1)
   hasAddress :int (address != 0)
   ```
 
@@ -2236,12 +2236,12 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
 
 **Arguments:** `arg1` — Mutable `decSingle` number into which `decSingleZero` writes zero.
 
-- [`number\decimal\decSingleZero`](../../docs/core_catalog/bindings/number.lm2#L6341)
+- [`number.decimal\decSingleZero`](../../docs/core_catalog/bindings/number.lm2#L6341)
 
   **Call shape [`decSingleZero`](../../docs/core_catalog/bindings/number.lm2#L6341):**
 
   ```lm2
-  number\decimal\decnumber\decSingleZero(input_arg1)
+  number.decimal\decnumber\decSingleZero(input_arg1)
   ```
 
   <a id="worked-capi_db5a651b988da88e"></a>
@@ -2250,7 +2250,7 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
   Save the address returned by `decSingleZero` and check it before accessing the data.
 
   ```lm2
-  address :@number\decimal\decnumber\decSingle number\decimal\decnumber\decSingleZero(inputDecSingle1)
+  address :@number.decimal\decnumber\decSingle number.decimal\decnumber\decSingleZero(inputDecSingle1)
   hasAddress :int (address != 0)
   ```
 

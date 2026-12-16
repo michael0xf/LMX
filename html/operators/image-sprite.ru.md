@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `image\sprite`.
+Группа: `image.sprite`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -31,14 +31,14 @@
 | `texture_id`, `w`, `h` | Идентификатор готовой текстуры атласа и её размеры. |
 | `sprites`, `sprite_count` | Массив описаний спрайтов в атласе и число описаний. |
 
-- [`image\sprite\spritebatch_register_premade_atlas`](../../docs/core_catalog/bindings/image.lm2#L73529)
+- [`image.sprite\spritebatch_register_premade_atlas`](../../docs/core_catalog/bindings/image.lm2#L73529)
 
   Регистрирует готовый атлас в дозаторе спрайтов. Эта function представлена ​​здесь в основном для удобства. Иногда у вас уже есть предварительно созданный атлас и вам нужен простой способ отрисовки всех спрайтов с помощью spritebatch.
 
   **Форма вызова [`spritebatch_register_premade_atlas`](../../docs/core_catalog/bindings/image.lm2#L73529):**
 
   ```lm2
-  image\sprite\cute_spritebatch\spritebatch_register_premade_atlas(input_sb input_texture_id input_w input_h input_sprite_count input_sprites)
+  image.sprite\cute_spritebatch\spritebatch_register_premade_atlas(input_sb input_texture_id input_w input_h input_sprite_count input_sprites)
   ```
 
   <a id="worked-capi_d9a2f8c667816cf8"></a>
@@ -48,7 +48,7 @@
 
   ```lm2
   if: hasItem
-      image\sprite\cute_spritebatch\spritebatch_register_premade_atlas(sb texture_id w h sprite_count sprites)
+      image.sprite\cute_spritebatch\spritebatch_register_premade_atlas(sb texture_id w h sprite_count sprites)
       calls += 1
   ```
 
@@ -86,12 +86,12 @@
 | `generate_texture_callback`, `delete_texture_callback`, `get_pixels_callback`, `batch_callback`, `sprites_sorter_callback`, `udata` | Обработчики создания/удаления текстур, получения пикселей, вывода пакета и сортировки; udata передаётся им как данные приложения. |
 | `aseprite`, `memory`, `size`, `path`, `mem_ctx` | Документ Aseprite, его источник в памяти/файле и контекст выделения памяти. |
 
-- [`image\sprite\cute_aseprite_free`](../../docs/core_catalog/bindings/image.lm2#L73434)
+- [`image.sprite\cute_aseprite_free`](../../docs/core_catalog/bindings/image.lm2#L73434)
 
   **Форма вызова [`cute_aseprite_free`](../../docs/core_catalog/bindings/image.lm2#L73434):**
 
   ```lm2
-  image\sprite\cute_aseprite\cute_aseprite_free(input_aseprite)
+  image.sprite\cute_aseprite\cute_aseprite_free(input_aseprite)
   ```
 
   **Реализация в заголовке:** [cute_aseprite.h:1294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_aseprite.h&lang=ru#line-1294) · [LMX adapter: image.lm2:73430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73430)
@@ -104,12 +104,12 @@
 
   [По теме: Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru)
 
-- [`image\sprite\cute_aseprite_load_from_file`](../../docs/core_catalog/bindings/image.lm2#L73411)
+- [`image.sprite\cute_aseprite_load_from_file`](../../docs/core_catalog/bindings/image.lm2#L73411)
 
   **Форма вызова [`cute_aseprite_load_from_file`](../../docs/core_catalog/bindings/image.lm2#L73411):**
 
   ```lm2
-  image\sprite\cute_aseprite\cute_aseprite_load_from_file(input_path input_mem_ctx)
+  image.sprite\cute_aseprite\cute_aseprite_load_from_file(input_path input_mem_ctx)
   ```
 
   **Реализация в заголовке:** [cute_aseprite.h:866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_aseprite.h&lang=ru#line-866) · [LMX adapter: image.lm2:73404](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73404)
@@ -122,12 +122,12 @@
 
   [По теме: Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru)
 
-- [`image\sprite\cute_aseprite_load_from_memory`](../../docs/core_catalog/bindings/image.lm2#L73425)
+- [`image.sprite\cute_aseprite_load_from_memory`](../../docs/core_catalog/bindings/image.lm2#L73425)
 
   **Форма вызова [`cute_aseprite_load_from_memory`](../../docs/core_catalog/bindings/image.lm2#L73425):**
 
   ```lm2
-  image\sprite\cute_aseprite\cute_aseprite_load_from_memory(input_memory input_size input_mem_ctx)
+  image.sprite\cute_aseprite\cute_aseprite_load_from_memory(input_memory input_size input_mem_ctx)
   ```
 
   **Реализация в заголовке:** [cute_aseprite.h:938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_aseprite.h&lang=ru#line-938) · [LMX adapter: image.lm2:73416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73416)
@@ -153,13 +153,13 @@
   MoreSystemsAsepritePixel:
       return: int
       run:
-          sprite :@image\sprite\cute_aseprite\ase_t image\sprite\cute_aseprite\cute_aseprite_load_from_memory(@(SystemsFixtures\aseprite[0]) length(SystemsFixtures\aseprite) 0)
+          sprite :@image.sprite\cute_aseprite\ase_t image.sprite\cute_aseprite\cute_aseprite_load_from_memory(@(SystemsFixtures\aseprite[0]) length(SystemsFixtures\aseprite) 0)
           Standard\assert(sprite != 0 && sprite\w = 1 && sprite\h = 1)
           Standard\assert(sprite\frame_count = 1 && sprite\layer_count = 1)
           Standard\assert(sprite\frames[0]\duration_milliseconds = 100)
           Standard\assert(sprite\frames[0]\pixels[0]\r = 23 && sprite\frames[0]\pixels[0]\g = 67)
           Standard\assert(sprite\frames[0]\pixels[0]\b = 101 && sprite\frames[0]\pixels[0]\a = 255)
-          image\sprite\cute_aseprite\cute_aseprite_free(sprite)
+          image.sprite\cute_aseprite\cute_aseprite_free(sprite)
           Standard\puts("Aseprite: 1 frame, 100 ms, RGBA (23,67,101,255)")
           return: 0
   ```
@@ -168,14 +168,14 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_aseprite_pixel.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_aseprite_pixel.lm3&lang=ru&ref=main#line-1)
 
-- [`image\sprite\spritebatch_clear`](../../docs/core_catalog/bindings/image.lm2#L73628)
+- [`image.sprite\spritebatch_clear`](../../docs/core_catalog/bindings/image.lm2#L73628)
 
   Очищает buffer из `spritebatch_flush` на тот случай, если вам нужно отказаться от рендеринга по какой-либо причине, например, при работе с отложенными context.
 
   **Форма вызова [`spritebatch_clear`](../../docs/core_catalog/bindings/image.lm2#L73628):**
 
   ```lm2
-  image\sprite\cute_spritebatch\spritebatch_clear(input_sb)
+  image.sprite\cute_spritebatch\spritebatch_clear(input_sb)
   ```
 
   **Реализация в заголовке:** [cute_spritebatch.h:1416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-1416) · [LMX adapter: image.lm2:73621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73621)
@@ -188,14 +188,14 @@
 
   [По теме: Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru)
 
-- [`image\sprite\spritebatch_defrag`](../../docs/core_catalog/bindings/image.lm2#L73607)
+- [`image.sprite\spritebatch_defrag`](../../docs/core_catalog/bindings/image.lm2#L73607)
 
   Все texture, созданные на данный момент `spritebatch_flush`, будут рассматриваться как кандидаты для создания новых внутренних атласов texture. Внутренние атласы texture сжимают изображения внутри одной texture, что значительно сокращает количество вызовов отрисовки. При создании атласа приоритет отдается последним использованным instance `image_id`, чтобы обеспечить заполнение атласов изображениями, нарисованными одновременно.
 
   **Форма вызова [`spritebatch_defrag`](../../docs/core_catalog/bindings/image.lm2#L73607):**
 
   ```lm2
-  image\sprite\cute_spritebatch\spritebatch_defrag(input_sb)
+  image.sprite\cute_spritebatch\spritebatch_defrag(input_sb)
   ```
 
   <details>
@@ -217,14 +217,14 @@
 
   [По теме: Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru)
 
-- [`image\sprite\spritebatch_fetch`](../../docs/core_catalog/bindings/image.lm2#L73488)
+- [`image.sprite\spritebatch_fetch`](../../docs/core_catalog/bindings/image.lm2#L73488)
 
   Если совпадение с `image_id` найдено, идентификатор texture и UV-координаты ищутся и возвращаются в виде instance спрайта. Иногда это полезно для рендеринга спрайтов с помощью внешнего механизма, такого как Dear ImGui. Возвращаемый результат будет действителен до следующего вызова `spritebatch_defrag`.
 
   **Форма вызова [`spritebatch_fetch`](../../docs/core_catalog/bindings/image.lm2#L73488):**
 
   ```lm2
-  image\sprite\cute_spritebatch\spritebatch_fetch(input_sb input_image_id input_w input_h)
+  image.sprite\cute_spritebatch\spritebatch_fetch(input_sb input_image_id input_w input_h)
   ```
 
   **Реализация в заголовке:** [cute_spritebatch.h:1022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-1022) · [LMX adapter: image.lm2:73473](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73473)
@@ -237,14 +237,14 @@
 
   [По теме: Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru)
 
-- [`image\sprite\spritebatch_flush`](../../docs/core_catalog/bindings/image.lm2#L73617)
+- [`image.sprite\spritebatch_flush`](../../docs/core_catalog/bindings/image.lm2#L73617)
 
   Сортирует внутренние спрайты и очищает buffer, созданный `spritebatch_push`. Вызовет function `submit_batch_fn` для каждого пакета спрайтов и вернет их в виде array. Любой `image_id` в buffer `spritebatch_push`, который еще не имеет handle texture, будет запрашивать пиксели изображения через `get_pixels_fn` и запрашивать handle texture через `generate_texture_handle_fn`. Возвращает количество созданных и отправленных пакетов.
 
   **Форма вызова [`spritebatch_flush`](../../docs/core_catalog/bindings/image.lm2#L73617):**
 
   ```lm2
-  image\sprite\cute_spritebatch\spritebatch_flush(input_sb)
+  image.sprite\cute_spritebatch\spritebatch_flush(input_sb)
   ```
 
   **Реализация в заголовке:** [cute_spritebatch.h:1321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-1321) · [LMX adapter: image.lm2:73598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73598)
@@ -257,12 +257,12 @@
 
   [По теме: Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru)
 
-- [`image\sprite\spritebatch_init`](../../docs/core_catalog/bindings/image.lm2#L73545)
+- [`image.sprite\spritebatch_init`](../../docs/core_catalog/bindings/image.lm2#L73545)
 
   **Форма вызова [`spritebatch_init`](../../docs/core_catalog/bindings/image.lm2#L73545):**
 
   ```lm2
-  image\sprite\cute_spritebatch\spritebatch_init(input_sb input_config input_udata)
+  image.sprite\cute_spritebatch\spritebatch_init(input_sb input_config input_udata)
   ```
 
   **Реализация в заголовке:** [cute_spritebatch.h:804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-804) · [LMX adapter: image.lm2:73534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73534)
@@ -275,14 +275,14 @@
 
   [По теме: Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru)
 
-- [`image\sprite\spritebatch_invalidate`](../../docs/core_catalog/bindings/image.lm2#L73468)
+- [`image.sprite\spritebatch_invalidate`](../../docs/core_catalog/bindings/image.lm2#L73468)
 
   Полезно для повторной загрузки пикселей в GPU.
 
   **Форма вызова [`spritebatch_invalidate`](../../docs/core_catalog/bindings/image.lm2#L73468):**
 
   ```lm2
-  image\sprite\cute_spritebatch\spritebatch_invalidate(input_sb input_image_id)
+  image.sprite\cute_spritebatch\spritebatch_invalidate(input_sb input_image_id)
   ```
 
   <details>
@@ -302,14 +302,14 @@
 
   [По теме: Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru)
 
-- [`image\sprite\spritebatch_prefetch`](../../docs/core_catalog/bindings/image.lm2#L73507)
+- [`image.sprite\spritebatch_prefetch`](../../docs/core_catalog/bindings/image.lm2#L73507)
 
   Гарантирует, что изображение, связанное с вашим уникальным `image_id`, загружается в пакет спрайтов. Эта function делает вид, что рисует спрайт, ссылающийся на `image_id`, но на самом деле вообще не рисует. Используйте эту function в качестве оптимизации для предварительной загрузки изображений, которые, как вы знаете, будут нарисованы очень скоро, например. выполнить предварительную выборку всех десяти изображений в одной анимации, как только она начнет воспроизводиться.
 
   **Форма вызова [`spritebatch_prefetch`](../../docs/core_catalog/bindings/image.lm2#L73507):**
 
   ```lm2
-  image\sprite\cute_spritebatch\spritebatch_prefetch(input_sb input_image_id input_w input_h)
+  image.sprite\cute_spritebatch\spritebatch_prefetch(input_sb input_image_id input_w input_h)
   ```
 
   **Реализация в заголовке:** [cute_spritebatch.h:1013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-1013) · [LMX adapter: image.lm2:73492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73492)
@@ -322,14 +322,14 @@
 
   [По теме: Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru)
 
-- [`image\sprite\spritebatch_push`](../../docs/core_catalog/bindings/image.lm2#L73582)
+- [`image.sprite\spritebatch_push`](../../docs/core_catalog/bindings/image.lm2#L73582)
 
   Помещает спрайт во внутренний buffer. Никакой другой логики.
 
   **Форма вызова [`spritebatch_push`](../../docs/core_catalog/bindings/image.lm2#L73582):**
 
   ```lm2
-  image\sprite\cute_spritebatch\spritebatch_push(input_sb input_sprite)
+  image.sprite\cute_spritebatch\spritebatch_push(input_sb input_sprite)
   ```
 
   **Реализация в заголовке:** [cute_spritebatch.h:983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-983) · [LMX adapter: image.lm2:73573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73573)
@@ -342,14 +342,14 @@
 
   [По теме: Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru)
 
-- [`image\sprite\spritebatch_reset_function_ptrs`](../../docs/core_catalog/bindings/image.lm2#L73568)
+- [`image.sprite\spritebatch_reset_function_ptrs`](../../docs/core_catalog/bindings/image.lm2#L73568)
 
   Устанавливает все pointer function, первоначально определенные в структуре `config` при вызове `spritebatch_init`. Полезно, если DLL перезагружаются, заменяются местами и т. д.
 
   **Форма вызова [`spritebatch_reset_function_ptrs`](../../docs/core_catalog/bindings/image.lm2#L73568):**
 
   ```lm2
-  image\sprite\cute_spritebatch\spritebatch_reset_function_ptrs(input_sb input_batch_callback input_get_pixels_callback input_generate_texture_callback input_delete_texture_callback input_sprites_sorter_callback)
+  image.sprite\cute_spritebatch\spritebatch_reset_function_ptrs(input_sb input_batch_callback input_get_pixels_callback input_generate_texture_callback input_delete_texture_callback input_sprites_sorter_callback)
   ```
 
   **Реализация в заголовке:** [cute_spritebatch.h:909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-909) · [LMX adapter: image.lm2:73550](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73550)
@@ -362,14 +362,14 @@
 
   [По теме: Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru)
 
-- [`image\sprite\spritebatch_set_default_config`](../../docs/core_catalog/bindings/image.lm2#L73593)
+- [`image.sprite\spritebatch_set_default_config`](../../docs/core_catalog/bindings/image.lm2#L73593)
 
   Инициализирует набор хороших параметров по умолчанию. Пользователи по-прежнему должны установить четыре callback внутри `config`.
 
   **Форма вызова [`spritebatch_set_default_config`](../../docs/core_catalog/bindings/image.lm2#L73593):**
 
   ```lm2
-  image\sprite\cute_spritebatch\spritebatch_set_default_config(input_config)
+  image.sprite\cute_spritebatch\spritebatch_set_default_config(input_config)
   ```
 
   **Реализация в заголовке:** [cute_spritebatch.h:918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-918) · [LMX adapter: image.lm2:73587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73587)
@@ -395,25 +395,25 @@
   MoreSystemsSpritebatchReuse:
       return: int
       run:
-          config :image\sprite\cute_spritebatch\spritebatch_config_t
-          batch :image\sprite\cute_spritebatch\spritebatch_t
-          sprite :image\sprite\cute_spritebatch\spritebatch_sprite_t
+          config :image.sprite\cute_spritebatch\spritebatch_config_t
+          batch :image.sprite\cute_spritebatch\spritebatch_t
+          sprite :image.sprite\cute_spritebatch\spritebatch_sprite_t
           SpritebatchNative\Counters: state
           Standard\memset(@sprite 0 sizeof(sprite))
           Standard\memset(@state 0 sizeof(state))
-          image\sprite\cute_spritebatch\spritebatch_set_default_config(@config)
+          image.sprite\cute_spritebatch\spritebatch_set_default_config(@config)
           SpritebatchNative\configureCallbacks(@config)
-          Standard\assert(image\sprite\cute_spritebatch\spritebatch_init(@batch @config @state) = 0)
+          Standard\assert(image.sprite\cute_spritebatch\spritebatch_init(@batch @config @state) = 0)
           sprite\image_id := 7
           sprite\w := 2
           sprite\h := 2
           i :int 0
           while: i < 3
-              image\sprite\cute_spritebatch\spritebatch_push(@batch sprite)
+              image.sprite\cute_spritebatch\spritebatch_push(@batch sprite)
               i += 1
-          image\sprite\cute_spritebatch\spritebatch_flush(@batch)
+          image.sprite\cute_spritebatch\spritebatch_flush(@batch)
           Standard\assert(state\submitted = 3 && state\created = 1)
-          image\sprite\cute_spritebatch\spritebatch_term(@batch)
+          image.sprite\cute_spritebatch\spritebatch_term(@batch)
           Standard\assert(state\freed = 1)
           Standard\puts("sprites submitted = 3; textures created/freed = 1/1")
           return: 0
@@ -423,12 +423,12 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_spritebatch_reuse.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_spritebatch_reuse.lm3&lang=ru&ref=main#line-1)
 
-- [`image\sprite\spritebatch_term`](../../docs/core_catalog/bindings/image.lm2#L73634)
+- [`image.sprite\spritebatch_term`](../../docs/core_catalog/bindings/image.lm2#L73634)
 
   **Форма вызова [`spritebatch_term`](../../docs/core_catalog/bindings/image.lm2#L73634):**
 
   ```lm2
-  image\sprite\cute_spritebatch\spritebatch_term(input_sb)
+  image.sprite\cute_spritebatch\spritebatch_term(input_sb)
   ```
 
   **Реализация в заголовке:** [cute_spritebatch.h:878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-878) · [LMX adapter: image.lm2:73621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73621)
@@ -441,14 +441,14 @@
 
   [По теме: Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru)
 
-- [`image\sprite\spritebatch_tick`](../../docs/core_catalog/bindings/image.lm2#L73641)
+- [`image.sprite\spritebatch_tick`](../../docs/core_catalog/bindings/image.lm2#L73641)
 
   Увеличивает внутренние timestamp всех texture для использования в `spritebatch_defrag`.
 
   **Форма вызова [`spritebatch_tick`](../../docs/core_catalog/bindings/image.lm2#L73641):**
 
   ```lm2
-  image\sprite\cute_spritebatch\spritebatch_tick(input_sb)
+  image.sprite\cute_spritebatch\spritebatch_tick(input_sb)
   ```
 
   <a id="worked-capi_14dc1957bc8d46f2"></a>
@@ -458,7 +458,7 @@
 
   ```lm2
   if: hasItem
-      image\sprite\cute_spritebatch\spritebatch_tick(sb)
+      image.sprite\cute_spritebatch\spritebatch_tick(sb)
       calls += 1
   ```
 
@@ -483,9 +483,9 @@
 OpenMissingSprite:
     const: filename :@char
     allocator :@
-    return: @image\sprite\cute_aseprite\ase_t
+    return: @image.sprite\cute_aseprite\ase_t
     run:
-        return: image\sprite\cute_aseprite\cute_aseprite_load_from_file(filename allocator)
+        return: image.sprite\cute_aseprite\cute_aseprite_load_from_file(filename allocator)
 ```
 
 Загрузчик возвращает пустой указатель. Прежде чем обращаться к кадрам, нужно проверить, удалось ли открыть документ.
@@ -503,10 +503,10 @@ OpenMissingSprite:
 
 ```lm2
 FlushEmptyBatch:
-    batch :@image\sprite\cute_spritebatch\spritebatch_t
+    batch :@image.sprite\cute_spritebatch\spritebatch_t
     return: int
     run:
-        return: image\sprite\cute_spritebatch\spritebatch_flush(batch)
+        return: image.sprite\cute_spritebatch\spritebatch_flush(batch)
 ```
 
 Число отправленных групп равно 0. Для пустой очереди обработчик рисования не вызывается.

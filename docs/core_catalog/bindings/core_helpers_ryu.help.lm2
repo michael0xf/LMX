@@ -34,8 +34,8 @@ C99Help_core_helpers_ryu:
     ---
     Fixture:
         entry :[]char "capi_03546f11cfae0158"
-        adapter :[]char "text\\d2s_buffered_n"
-        call :[]char "text\\d2s_buffered_n"
+        adapter :[]char "text.d2s_buffered_n"
+        call :[]char "text.d2s_buffered_n"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "f"
@@ -54,7 +54,7 @@ C99Help_core_helpers_ryu:
             result :@char
             return: int
             run:
-                return: text\d2s_buffered_n(f result)
+                return: text.d2s_buffered_n(f result)
     ---
     Tests:
         file :[]char "core_helpers_ryu.help.lm2"

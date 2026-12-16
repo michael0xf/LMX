@@ -14,11 +14,11 @@ Group: `db`.
 
 ## Related groups
 
-- [Document databases](db-document.en.md) — `db\document`.
-- [Flash databases](db-flash.en.md) — `db\flash`.
-- [Redis access](db-redis.en.md) — `db\redis`.
-- [SQL databases](db-sql.en.md) — `db\sql`.
-- [Vector search in SQL](db-sql-vector.en.md) — `db\sql\vector`.
+- [Document databases](db-document.en.md) — `db.document`.
+- [Flash databases](db-flash.en.md) — `db.flash`.
+- [Redis access](db-redis.en.md) — `db.redis`.
+- [SQL databases](db-sql.en.md) — `db.sql`.
+- [Vector search in SQL](db-sql-vector.en.md) — `db.sql\vector`.
 
 ## Contents
 
@@ -39,14 +39,14 @@ DBM and SDBM look up records by key and support key iteration. Memcache retrieve
 | `pathname`, `type`, `flags` | Store name/type, open mode and permissions. In memcache, timeout/ttl controls item expiry or connection lifetime according to the operation. |
 | `host`, `port`, `errcode`, `errbuf`, `errbufsize` | Server address and connection-pool limits; stats receives statistics. Diagnostics use an error code and a text buffer with explicit capacity. |
 
-- [`db\dbm_fetch`](../../docs/core_catalog/bindings/db.lm2#L275)
+- [`db.dbm_fetch`](../../docs/core_catalog/bindings/db.lm2#L275)
 
   Fetch a dbm record value by key
 
   **Call shape [`apr_dbm_fetch`](../../docs/core_catalog/bindings/db.lm2#L275):**
 
   ```lm2
-  db\apr_util\dbm_fetch(input_dbm input_key input_pvalue)
+  db.apr_util\dbm_fetch(input_dbm input_key input_pvalue)
   ```
 
   **C implementation:** [apr_dbm.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=en#line-220)
@@ -59,14 +59,14 @@ DBM and SDBM look up records by key and support key iteration. Memcache retrieve
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db\dbm_firstkey`](../../docs/core_catalog/bindings/db.lm2#L288)
+- [`db.dbm_firstkey`](../../docs/core_catalog/bindings/db.lm2#L288)
 
   Retrieve the first record key from a dbm
 
   **Call shape [`apr_dbm_firstkey`](../../docs/core_catalog/bindings/db.lm2#L288):**
 
   ```lm2
-  db\apr_util\dbm_firstkey(input_dbm input_pkey)
+  db.apr_util\dbm_firstkey(input_dbm input_pkey)
   ```
 
   **C implementation:** [apr_dbm.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=en#line-242)
@@ -79,14 +79,14 @@ DBM and SDBM look up records by key and support key iteration. Memcache retrieve
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db\dbm_get_usednames`](../../docs/core_catalog/bindings/db.lm2#L631)
+- [`db.dbm_get_usednames`](../../docs/core_catalog/bindings/db.lm2#L631)
 
   If the specified file/path were passed to apr_dbm_open(), return the actual file/path names which would be (created and) used. At most, two files may be used; used2 may be NULL if only one file is used. The dbm file(s) don't need to exist. This function only manipulates the pathnames.
 
   **Call shape [`apr_dbm_get_usednames`](../../docs/core_catalog/bindings/db.lm2#L631):**
 
   ```lm2
-  db\apr_util\dbm_get_usednames(input_pool input_pathname input_used1 input_used2)
+  db.apr_util\dbm_get_usednames(input_pool input_pathname input_used1 input_used2)
   ```
 
   **C implementation:** [apr_dbm.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=en#line-288)
@@ -99,7 +99,7 @@ DBM and SDBM look up records by key and support key iteration. Memcache retrieve
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db\dbm_get_usednames_ex`](../../docs/core_catalog/bindings/db.lm2#L613)
+- [`db.dbm_get_usednames_ex`](../../docs/core_catalog/bindings/db.lm2#L613)
 
   If the specified file/path were passed to apr_dbm_open(), return the actual file/path names which would be (created and) used. At most, two files may be used; used2 may be NULL if only one file is used. The dbm file(s) don't need to exist. This function only manipulates the pathnames.
 
@@ -108,7 +108,7 @@ DBM and SDBM look up records by key and support key iteration. Memcache retrieve
   **Call shape [`apr_dbm_get_usednames_ex`](../../docs/core_catalog/bindings/db.lm2#L613):**
 
   ```lm2
-  db\apr_util\dbm_get_usednames_ex(input_pool input_type input_pathname input_used1 input_used2)
+  db.apr_util\dbm_get_usednames_ex(input_pool input_type input_pathname input_used1 input_used2)
   ```
 
   **C implementation:** [apr_dbm.c:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=en#line-272)
@@ -121,7 +121,7 @@ DBM and SDBM look up records by key and support key iteration. Memcache retrieve
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db\dbm_geterror`](../../docs/core_catalog/bindings/db.lm2#L313)
+- [`db.dbm_geterror`](../../docs/core_catalog/bindings/db.lm2#L313)
 
   Report more information when an apr_dbm function fails.
 
@@ -130,7 +130,7 @@ DBM and SDBM look up records by key and support key iteration. Memcache retrieve
   **Call shape [`apr_dbm_geterror`](../../docs/core_catalog/bindings/db.lm2#L313):**
 
   ```lm2
-  db\apr_util\dbm_geterror(input_dbm input_errcode input_errbuf input_errbufsize)
+  db.apr_util\dbm_geterror(input_dbm input_errcode input_errbuf input_errbufsize)
   ```
 
   **C implementation:** [apr_dbm.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=en#line-257)
@@ -143,14 +143,14 @@ DBM and SDBM look up records by key and support key iteration. Memcache retrieve
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db\dbm_nextkey`](../../docs/core_catalog/bindings/db.lm2#L295)
+- [`db.dbm_nextkey`](../../docs/core_catalog/bindings/db.lm2#L295)
 
   Retrieve the next record key from a dbm
 
   **Call shape [`apr_dbm_nextkey`](../../docs/core_catalog/bindings/db.lm2#L295):**
 
   ```lm2
-  db\apr_util\dbm_nextkey(input_dbm input_pkey)
+  db.apr_util\dbm_nextkey(input_dbm input_pkey)
   ```
 
   **C implementation:** [apr_dbm.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=en#line-247)
@@ -163,14 +163,14 @@ DBM and SDBM look up records by key and support key iteration. Memcache retrieve
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db\memcache_add_multget_key`](../../docs/core_catalog/bindings/db.lm2#L645)
+- [`db.memcache_add_multget_key`](../../docs/core_catalog/bindings/db.lm2#L645)
 
   Add a key to a hash for a multiget query if the hash (*value) is NULL it will be created
 
   **Call shape [`apr_memcache_add_multget_key`](../../docs/core_catalog/bindings/db.lm2#L645):**
 
   ```lm2
-  db\apr_util\memcache_add_multget_key(input_data_pool input_key input_values)
+  db.apr_util\memcache_add_multget_key(input_data_pool input_key input_values)
   ```
 
   **C implementation:** [apr_memcache.c:1147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-1147)
@@ -183,7 +183,7 @@ DBM and SDBM look up records by key and support key iteration. Memcache retrieve
 
   [Explore: How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en)
 
-- [`db\memcache_find_server`](../../docs/core_catalog/bindings/db.lm2#L406)
+- [`db.memcache_find_server`](../../docs/core_catalog/bindings/db.lm2#L406)
 
   Finds a Server object based on a hostname/port pair
 
@@ -192,7 +192,7 @@ DBM and SDBM look up records by key and support key iteration. Memcache retrieve
   **Call shape [`apr_memcache_find_server`](../../docs/core_catalog/bindings/db.lm2#L406):**
 
   ```lm2
-  db\apr_util\memcache_find_server(input_mc input_host input_port)
+  db.apr_util\memcache_find_server(input_mc input_host input_port)
   ```
 
   **C implementation:** [apr_memcache.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-210)
@@ -205,7 +205,7 @@ DBM and SDBM look up records by key and support key iteration. Memcache retrieve
 
   [Explore: How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en)
 
-- [`db\memcache_find_server_hash`](../../docs/core_catalog/bindings/db.lm2#L357)
+- [`db.memcache_find_server_hash`](../../docs/core_catalog/bindings/db.lm2#L357)
 
   Picks a server based on a hash
 
@@ -214,7 +214,7 @@ DBM and SDBM look up records by key and support key iteration. Memcache retrieve
   **Call shape [`apr_memcache_find_server_hash`](../../docs/core_catalog/bindings/db.lm2#L357):**
 
   ```lm2
-  db\apr_util\memcache_find_server_hash(input_mc input_hash)
+  db.apr_util\memcache_find_server_hash(input_mc input_hash)
   ```
 
   <a id="worked-capi_2b6d3fc64f9f5bce"></a>
@@ -223,7 +223,7 @@ DBM and SDBM look up records by key and support key iteration. Memcache retrieve
   Save the address returned by `memcache_find_server_hash` and check it before accessing the data.
 
   ```lm2
-  address :@db\apr_util\apr_memcache_server_t db\apr_util\memcache_find_server_hash(mc hash)
+  address :@db.apr_util\apr_memcache_server_t db.apr_util\memcache_find_server_hash(mc hash)
   hasAddress :int (address != 0)
   ```
 
@@ -246,14 +246,14 @@ DBM and SDBM look up records by key and support key iteration. Memcache retrieve
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`db\memcache_find_server_hash_default`](../../docs/core_catalog/bindings/db.lm2#L210)
+- [`db.memcache_find_server_hash_default`](../../docs/core_catalog/bindings/db.lm2#L210)
 
   server selection compatible with the standard Perl Client.
 
   **Call shape [`apr_memcache_find_server_hash_default`](../../docs/core_catalog/bindings/db.lm2#L210):**
 
   ```lm2
-  db\apr_util\memcache_find_server_hash_default(input_baton input_mc input_hash)
+  db.apr_util\memcache_find_server_hash_default(input_baton input_mc input_hash)
   ```
 
   **C implementation:** [apr_memcache.c:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-160)
@@ -266,14 +266,14 @@ DBM and SDBM look up records by key and support key iteration. Memcache retrieve
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`db\memcache_getp`](../../docs/core_catalog/bindings/db.lm2#L536)
+- [`db.memcache_getp`](../../docs/core_catalog/bindings/db.lm2#L536)
 
   Gets a value from the server, allocating the value out of p
 
   **Call shape [`apr_memcache_getp`](../../docs/core_catalog/bindings/db.lm2#L536):**
 
   ```lm2
-  db\apr_util\memcache_getp(input_mc input_p input_key input_baton input_len input_flags)
+  db.apr_util\memcache_getp(input_mc input_p input_key input_baton input_len input_flags)
   ```
 
   **C implementation:** [apr_memcache.c:757](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-757)
@@ -286,14 +286,14 @@ DBM and SDBM look up records by key and support key iteration. Memcache retrieve
 
   [Explore: How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en)
 
-- [`db\memcache_multgetp`](../../docs/core_catalog/bindings/db.lm2#L553)
+- [`db.memcache_multgetp`](../../docs/core_catalog/bindings/db.lm2#L553)
 
   Gets multiple values from the server, allocating the values out of p
 
   **Call shape [`apr_memcache_multgetp`](../../docs/core_catalog/bindings/db.lm2#L553):**
 
   ```lm2
-  db\apr_util\memcache_multgetp(input_mc input_temp_pool input_data_pool input_values)
+  db.apr_util\memcache_multgetp(input_mc input_temp_pool input_data_pool input_values)
   ```
 
   **C implementation:** [apr_memcache.c:1206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-1206)
@@ -306,14 +306,14 @@ DBM and SDBM look up records by key and support key iteration. Memcache retrieve
 
   [Explore: How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en)
 
-- [`db\sdbm_fetch`](../../docs/core_catalog/bindings/db.lm2#L728)
+- [`db.sdbm_fetch`](../../docs/core_catalog/bindings/db.lm2#L728)
 
   Fetch an sdbm record value by key
 
   **Call shape [`apr_sdbm_fetch`](../../docs/core_catalog/bindings/db.lm2#L728):**
 
   ```lm2
-  db\apr_util\sdbm_fetch(input_db input_value input_key)
+  db.apr_util\sdbm_fetch(input_db input_value input_key)
   ```
 
   **C implementation:** [sdbm.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fsdbm%2Fsdbm.c&lang=en#line-186)
@@ -326,14 +326,14 @@ DBM and SDBM look up records by key and support key iteration. Memcache retrieve
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db\sdbm_firstkey`](../../docs/core_catalog/bindings/db.lm2#L706)
+- [`db.sdbm_firstkey`](../../docs/core_catalog/bindings/db.lm2#L706)
 
   Retrieve the first record key from a dbm The keys returned are not ordered. To traverse the list of keys for an sdbm opened with APR_SHARELOCK, the caller must use apr_sdbm_lock prior to retrieving the first record, and hold the lock until after the last call to apr_sdbm_nextkey.
 
   **Call shape [`apr_sdbm_firstkey`](../../docs/core_catalog/bindings/db.lm2#L706):**
 
   ```lm2
-  db\apr_util\sdbm_firstkey(input_db input_key)
+  db.apr_util\sdbm_firstkey(input_db input_key)
   ```
 
   **C implementation:** [sdbm.c:405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fsdbm%2Fsdbm.c&lang=en#line-405)
@@ -346,14 +346,14 @@ DBM and SDBM look up records by key and support key iteration. Memcache retrieve
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db\sdbm_nextkey`](../../docs/core_catalog/bindings/db.lm2#L713)
+- [`db.sdbm_nextkey`](../../docs/core_catalog/bindings/db.lm2#L713)
 
   Retrieve the next record key from an sdbm
 
   **Call shape [`apr_sdbm_nextkey`](../../docs/core_catalog/bindings/db.lm2#L713):**
 
   ```lm2
-  db\apr_util\sdbm_nextkey(input_db input_key)
+  db.apr_util\sdbm_nextkey(input_db input_key)
   ```
 
   **C implementation:** [sdbm.c:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fsdbm%2Fsdbm.c&lang=en#line-427)
@@ -378,14 +378,14 @@ Writing associates a key with a value; deletion removes that association. Local 
 | `baton` | A pool determines allocated-object lifetime; baton/cntxt passes user state to callbacks. |
 | `timeout`, `flags` | Store name/type, open mode and permissions. In memcache, timeout/ttl controls item expiry or connection lifetime according to the operation. |
 
-- [`db\dbm_delete`](../../docs/core_catalog/bindings/db.lm2#L234)
+- [`db.dbm_delete`](../../docs/core_catalog/bindings/db.lm2#L234)
 
   Delete a dbm record value by key It is not an error to delete a non-existent record.
 
   **Call shape [`apr_dbm_delete`](../../docs/core_catalog/bindings/db.lm2#L234):**
 
   ```lm2
-  db\apr_util\dbm_delete(input_dbm input_key)
+  db.apr_util\dbm_delete(input_dbm input_key)
   ```
 
   <a id="worked-capi_24b7bb54c796a78b"></a>
@@ -394,7 +394,7 @@ Writing associates a key with a value; deletion removes that association. Local 
   Call `dbm_delete` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :db\apr_util\apr_status_t db\apr_util\dbm_delete(dbm key)
+  observed :db.apr_util\apr_status_t db.apr_util\dbm_delete(dbm key)
   matched :int (observed = expectedStatus)
   ```
 
@@ -410,14 +410,14 @@ Writing associates a key with a value; deletion removes that association. Local 
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db\memcache_delete`](../../docs/core_catalog/bindings/db.lm2#L421)
+- [`db.memcache_delete`](../../docs/core_catalog/bindings/db.lm2#L421)
 
   Deletes a key from a server
 
   **Call shape [`apr_memcache_delete`](../../docs/core_catalog/bindings/db.lm2#L421):**
 
   ```lm2
-  db\apr_util\memcache_delete(input_mc input_key input_timeout)
+  db.apr_util\memcache_delete(input_mc input_key input_timeout)
   ```
 
   **C implementation:** [apr_memcache.c:889](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-889)
@@ -430,14 +430,14 @@ Writing associates a key with a value; deletion removes that association. Local 
 
   [Explore: How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en)
 
-- [`db\memcache_set`](../../docs/core_catalog/bindings/db.lm2#L483)
+- [`db.memcache_set`](../../docs/core_catalog/bindings/db.lm2#L483)
 
   Sets a value by key on the server
 
   **Call shape [`apr_memcache_set`](../../docs/core_catalog/bindings/db.lm2#L483):**
 
   ```lm2
-  db\apr_util\memcache_set(input_mc input_key input_baton input_data_size input_timeout input_flags)
+  db.apr_util\memcache_set(input_mc input_key input_baton input_data_size input_timeout input_flags)
   ```
 
   **C implementation:** [apr_memcache.c:691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-691)
@@ -450,14 +450,14 @@ Writing associates a key with a value; deletion removes that association. Local 
 
   [Explore: How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en)
 
-- [`db\sdbm_delete`](../../docs/core_catalog/bindings/db.lm2#L675)
+- [`db.sdbm_delete`](../../docs/core_catalog/bindings/db.lm2#L675)
 
   Delete an sdbm record value by key It is not an error to delete a non-existent record.
 
   **Call shape [`apr_sdbm_delete`](../../docs/core_catalog/bindings/db.lm2#L675):**
 
   ```lm2
-  db\apr_util\sdbm_delete(input_db input_key)
+  db.apr_util\sdbm_delete(input_db input_key)
   ```
 
   **C implementation:** [sdbm.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fsdbm%2Fsdbm.c&lang=en#line-218)
@@ -483,14 +483,14 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 | `name`, `mode`, `flags`, `type`, `perm`, `timeout`, `perms`, `ttl` | Store name/type, open mode and permissions. In memcache, timeout/ttl controls item expiry or connection lifetime according to the operation. |
 | `n`, `host`, `port`, `min`, `smax`, `max`, `max_servers`, `stats` | Server address and connection-pool limits; stats receives statistics. Diagnostics use an error code and a text buffer with explicit capacity. |
 
-- [`db\dbm_close`](../../docs/core_catalog/bindings/db.lm2#L809)
+- [`db.dbm_close`](../../docs/core_catalog/bindings/db.lm2#L809)
 
   Close a dbm file previously opened by apr_dbm_open
 
   **Call shape [`apr_dbm_close`](../../docs/core_catalog/bindings/db.lm2#L809):**
 
   ```lm2
-  db\apr_util\dbm_close(input_dbm)
+  db.apr_util\dbm_close(input_dbm)
   ```
 
   **C implementation:** [apr_dbm.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=en#line-215)
@@ -503,14 +503,14 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db\dbm_exists`](../../docs/core_catalog/bindings/db.lm2#L246)
+- [`db.dbm_exists`](../../docs/core_catalog/bindings/db.lm2#L246)
 
   Search for a key within the dbm
 
   **Call shape [`apr_dbm_exists`](../../docs/core_catalog/bindings/db.lm2#L246):**
 
   ```lm2
-  db\apr_util\dbm_exists(input_dbm input_key)
+  db.apr_util\dbm_exists(input_dbm input_key)
   ```
 
   **C implementation:** [apr_dbm.c:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=en#line-237)
@@ -523,14 +523,14 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db\dbm_freedatum`](../../docs/core_catalog/bindings/db.lm2#L222)
+- [`db.dbm_freedatum`](../../docs/core_catalog/bindings/db.lm2#L222)
 
   Proactively toss any memory associated with the apr_datum_t.
 
   **Call shape [`apr_dbm_freedatum`](../../docs/core_catalog/bindings/db.lm2#L222):**
 
   ```lm2
-  db\apr_util\dbm_freedatum(input_dbm input_data)
+  db.apr_util\dbm_freedatum(input_dbm input_data)
   ```
 
   **C implementation:** [apr_dbm.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=en#line-252)
@@ -543,14 +543,14 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db\dbm_open`](../../docs/core_catalog/bindings/db.lm2#L750)
+- [`db.dbm_open`](../../docs/core_catalog/bindings/db.lm2#L750)
 
   Open a dbm file by file name The dbm name may not be a true file name, as many dbm packages append suffixes for seperate data and index files.
 
   **Call shape [`apr_dbm_open`](../../docs/core_catalog/bindings/db.lm2#L750):**
 
   ```lm2
-  db\apr_util\dbm_open(input_dbm input_name input_mode input_perm input_cntxt)
+  db.apr_util\dbm_open(input_dbm input_name input_mode input_perm input_cntxt)
   ```
 
   **C implementation:** [apr_dbm.c:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=en#line-208)
@@ -563,14 +563,14 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db\dbm_open_ex`](../../docs/core_catalog/bindings/db.lm2#L776)
+- [`db.dbm_open_ex`](../../docs/core_catalog/bindings/db.lm2#L776)
 
   Open a dbm file by file name and type of DBM The dbm name may not be a true file name, as many dbm packages append suffixes for seperate data and index files. In apr-util 0.9 and 1.x, the type arg was case insensitive. This was highly inefficient, and as of 2.x the dbm name must be provided in the correct case (lower case for all bundled providers)
 
   **Call shape [`apr_dbm_open_ex`](../../docs/core_catalog/bindings/db.lm2#L776):**
 
   ```lm2
-  db\apr_util\dbm_open_ex(input_dbm input_type input_name input_mode input_perm input_cntxt)
+  db.apr_util\dbm_open_ex(input_dbm input_type input_name input_mode input_perm input_cntxt)
   ```
 
   **C implementation:** [apr_dbm.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=en#line-193)
@@ -583,14 +583,14 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db\dbm_store`](../../docs/core_catalog/bindings/db.lm2#L260)
+- [`db.dbm_store`](../../docs/core_catalog/bindings/db.lm2#L260)
 
   Store a dbm record value by key
 
   **Call shape [`apr_dbm_store`](../../docs/core_catalog/bindings/db.lm2#L260):**
 
   ```lm2
-  db\apr_util\dbm_store(input_dbm input_key input_value)
+  db.apr_util\dbm_store(input_dbm input_key input_value)
   ```
 
   **C implementation:** [apr_dbm.c:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=en#line-226)
@@ -603,7 +603,7 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db\memcache_add`](../../docs/core_catalog/bindings/db.lm2#L460)
+- [`db.memcache_add`](../../docs/core_catalog/bindings/db.lm2#L460)
 
   Adds value by key on the server
 
@@ -613,7 +613,7 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
   **Call shape [`apr_memcache_add`](../../docs/core_catalog/bindings/db.lm2#L460):**
 
   ```lm2
-  db\apr_util\memcache_add(input_mc input_key input_baton input_data_size input_timeout input_flags)
+  db.apr_util\memcache_add(input_mc input_key input_baton input_data_size input_timeout input_flags)
   ```
 
   **C implementation:** [apr_memcache.c:706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-706)
@@ -626,14 +626,14 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   [Explore: How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en)
 
-- [`db\memcache_add_server`](../../docs/core_catalog/bindings/db.lm2#L515)
+- [`db.memcache_add_server`](../../docs/core_catalog/bindings/db.lm2#L515)
 
   Adds a server to a client object Adding servers is not thread safe, and should be done once at startup.
 
   **Call shape [`apr_memcache_add_server`](../../docs/core_catalog/bindings/db.lm2#L515):**
 
   ```lm2
-  db\apr_util\memcache_add_server(input_mc input_server)
+  db.apr_util\memcache_add_server(input_mc input_server)
   ```
 
   <details>
@@ -654,14 +654,14 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   [Explore: How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en)
 
-- [`db\memcache_create`](../../docs/core_catalog/bindings/db.lm2#L570)
+- [`db.memcache_create`](../../docs/core_catalog/bindings/db.lm2#L570)
 
   Creates a new memcached client object
 
   **Call shape [`apr_memcache_create`](../../docs/core_catalog/bindings/db.lm2#L570):**
 
   ```lm2
-  db\apr_util\memcache_create(input_p input_max_servers input_flags input_mc)
+  db.apr_util\memcache_create(input_p input_max_servers input_flags input_mc)
   ```
 
   **C implementation:** [apr_memcache.c:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-448)
@@ -674,14 +674,14 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   [Explore: How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en)
 
-- [`db\memcache_decr`](../../docs/core_catalog/bindings/db.lm2#L374)
+- [`db.memcache_decr`](../../docs/core_catalog/bindings/db.lm2#L374)
 
   Decrements a value
 
   **Call shape [`apr_memcache_decr`](../../docs/core_catalog/bindings/db.lm2#L374):**
 
   ```lm2
-  db\apr_util\memcache_decr(input_mc input_key input_n input_new_value)
+  db.apr_util\memcache_decr(input_mc input_key input_n input_new_value)
   ```
 
   **C implementation:** [apr_memcache.c:1043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-1043)
@@ -694,14 +694,14 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   [Explore: How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en)
 
-- [`db\memcache_disable_server`](../../docs/core_catalog/bindings/db.lm2#L496)
+- [`db.memcache_disable_server`](../../docs/core_catalog/bindings/db.lm2#L496)
 
   Disable a Server
 
   **Call shape [`apr_memcache_disable_server`](../../docs/core_catalog/bindings/db.lm2#L496):**
 
   ```lm2
-  db\apr_util\memcache_disable_server(input_mc input_ms)
+  db.apr_util\memcache_disable_server(input_mc input_ms)
   ```
 
   **C implementation:** [apr_memcache.c:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-283)
@@ -714,14 +714,14 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   [Explore: How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en)
 
-- [`db\memcache_enable_server`](../../docs/core_catalog/bindings/db.lm2#L503)
+- [`db.memcache_enable_server`](../../docs/core_catalog/bindings/db.lm2#L503)
 
   Enables a Server for use again
 
   **Call shape [`apr_memcache_enable_server`](../../docs/core_catalog/bindings/db.lm2#L503):**
 
   ```lm2
-  db\apr_util\memcache_enable_server(input_mc input_ms)
+  db.apr_util\memcache_enable_server(input_mc input_ms)
   ```
 
   **C implementation:** [apr_memcache.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-271)
@@ -734,7 +734,7 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   [Explore: How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en)
 
-- [`db\memcache_hash`](../../docs/core_catalog/bindings/db.lm2#L438)
+- [`db.memcache_hash`](../../docs/core_catalog/bindings/db.lm2#L438)
 
   Creates a crc32 hash used to split keys between servers The crc32 hash is not compatible with old memcached clients.
 
@@ -743,7 +743,7 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
   **Call shape [`apr_memcache_hash`](../../docs/core_catalog/bindings/db.lm2#L438):**
 
   ```lm2
-  db\apr_util\memcache_hash(input_mc input_data input_data_len)
+  db.apr_util\memcache_hash(input_mc input_data input_data_len)
   ```
 
   <a id="worked-capi_8c3eacb21d55add6"></a>
@@ -753,12 +753,12 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   ```lm2
   ReadMemcacheHash:
-      mc :@db\apr_util\apr_memcache_t
+      mc :@db.apr_util\apr_memcache_t
       const: data :@char
-      const: data_len :db\apr_util\apr_size_t
-      return: db\apr_util\apr_uint32_t
+      const: data_len :db.apr_util\apr_size_t
+      return: db.apr_util\apr_uint32_t
       run:
-          return: db\apr_util\memcache_hash(mc data data_len)
+          return: db.apr_util\memcache_hash(mc data data_len)
   ```
 
   Calling `run` yields a `apr_uint32_t` value that another method of the same input type can receive.
@@ -773,14 +773,14 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`db\memcache_hash_crc32`](../../docs/core_catalog/bindings/db.lm2#L185)
+- [`db.memcache_hash_crc32`](../../docs/core_catalog/bindings/db.lm2#L185)
 
   Pure CRC32 Hash. Used by some clients.
 
   **Call shape [`apr_memcache_hash_crc32`](../../docs/core_catalog/bindings/db.lm2#L185):**
 
   ```lm2
-  db\apr_util\memcache_hash_crc32(input_baton input_data input_data_len)
+  db.apr_util\memcache_hash_crc32(input_baton input_data input_data_len)
   ```
 
   **C implementation:** [apr_memcache.c:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-542)
@@ -793,14 +793,14 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`db\memcache_hash_default`](../../docs/core_catalog/bindings/db.lm2#L194)
+- [`db.memcache_hash_default`](../../docs/core_catalog/bindings/db.lm2#L194)
 
   hash compatible with the standard Perl Client.
 
   **Call shape [`apr_memcache_hash_default`](../../docs/core_catalog/bindings/db.lm2#L194):**
 
   ```lm2
-  db\apr_util\memcache_hash_default(input_baton input_data input_data_len)
+  db.apr_util\memcache_hash_default(input_baton input_data input_data_len)
   ```
 
   **C implementation:** [apr_memcache.c:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-556)
@@ -813,14 +813,14 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`db\memcache_incr`](../../docs/core_catalog/bindings/db.lm2#L390)
+- [`db.memcache_incr`](../../docs/core_catalog/bindings/db.lm2#L390)
 
   Increments a value
 
   **Call shape [`apr_memcache_incr`](../../docs/core_catalog/bindings/db.lm2#L390):**
 
   ```lm2
-  db\apr_util\memcache_incr(input_mc input_key input_n input_nv)
+  db.apr_util\memcache_incr(input_mc input_key input_n input_nv)
   ```
 
   **C implementation:** [apr_memcache.c:1028](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-1028)
@@ -833,7 +833,7 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   [Explore: How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en)
 
-- [`db\memcache_replace`](../../docs/core_catalog/bindings/db.lm2#L472)
+- [`db.memcache_replace`](../../docs/core_catalog/bindings/db.lm2#L472)
 
   Replaces value by key on the server
 
@@ -843,7 +843,7 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
   **Call shape [`apr_memcache_replace`](../../docs/core_catalog/bindings/db.lm2#L472):**
 
   ```lm2
-  db\apr_util\memcache_replace(input_mc input_key input_baton input_data_size input_timeout input_flags)
+  db.apr_util\memcache_replace(input_mc input_key input_baton input_data_size input_timeout input_flags)
   ```
 
   **C implementation:** [apr_memcache.c:721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-721)
@@ -856,14 +856,14 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   [Explore: How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en)
 
-- [`db\memcache_server_create`](../../docs/core_catalog/bindings/db.lm2#L592)
+- [`db.memcache_server_create`](../../docs/core_catalog/bindings/db.lm2#L592)
 
   Creates a new Server Object min, smax, and max are only used when APR_HAS_THREADS
 
   **Call shape [`apr_memcache_server_create`](../../docs/core_catalog/bindings/db.lm2#L592):**
 
   ```lm2
-  db\apr_util\memcache_server_create(input_p input_host input_port input_min input_smax input_max input_ttl input_ns)
+  db.apr_util\memcache_server_create(input_p input_host input_port input_min input_smax input_max input_ttl input_ns)
   ```
 
   <details>
@@ -883,14 +883,14 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   [Explore: How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en)
 
-- [`db\memcache_stats`](../../docs/core_catalog/bindings/db.lm2#L328)
+- [`db.memcache_stats`](../../docs/core_catalog/bindings/db.lm2#L328)
 
   Query a server for statistics
 
   **Call shape [`apr_memcache_stats`](../../docs/core_catalog/bindings/db.lm2#L328):**
 
   ```lm2
-  db\apr_util\memcache_stats(input_ms input_p input_stats)
+  db.apr_util\memcache_stats(input_ms input_p input_stats)
   ```
 
   **C implementation:** [apr_memcache.c:1687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-1687)
@@ -903,14 +903,14 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   [Explore: How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en)
 
-- [`db\memcache_version`](../../docs/core_catalog/bindings/db.lm2#L343)
+- [`db.memcache_version`](../../docs/core_catalog/bindings/db.lm2#L343)
 
   Query a server's version
 
   **Call shape [`apr_memcache_version`](../../docs/core_catalog/bindings/db.lm2#L343):**
 
   ```lm2
-  db\apr_util\memcache_version(input_ms input_p input_baton)
+  db.apr_util\memcache_version(input_ms input_p input_baton)
   ```
 
   **C implementation:** [apr_memcache.c:1059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-1059)
@@ -923,14 +923,14 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   [Explore: How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en)
 
-- [`db\sdbm_close`](../../docs/core_catalog/bindings/db.lm2#L820)
+- [`db.sdbm_close`](../../docs/core_catalog/bindings/db.lm2#L820)
 
   Close an sdbm file previously opened by apr_sdbm_open
 
   **Call shape [`apr_sdbm_close`](../../docs/core_catalog/bindings/db.lm2#L820):**
 
   ```lm2
-  db\apr_util\sdbm_close(input_db)
+  db.apr_util\sdbm_close(input_db)
   ```
 
   **C implementation:** [sdbm.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fsdbm%2Fsdbm.c&lang=en#line-181)
@@ -943,14 +943,14 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db\sdbm_lock`](../../docs/core_catalog/bindings/db.lm2#L691)
+- [`db.sdbm_lock`](../../docs/core_catalog/bindings/db.lm2#L691)
 
   Lock an sdbm database for concurency of multiple operations Calls to apr_sdbm_lock may be nested. All apr_sdbm functions perform implicit locking. Since an APR_FLOCK_SHARED lock cannot be portably promoted to an APR_FLOCK_EXCLUSIVE lock, apr_sdbm_store and apr_sdbm_delete calls will fail if an APR_FLOCK_SHARED lock is held. The apr_sdbm_lock call requires the database to be opened with the APR_SHARELOCK mode value.
 
   **Call shape [`apr_sdbm_lock`](../../docs/core_catalog/bindings/db.lm2#L691):**
 
   ```lm2
-  db\apr_util\sdbm_lock(input_db input_type)
+  db.apr_util\sdbm_lock(input_db input_type)
   ```
 
   **C implementation:** [sdbm_lock.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fsdbm%2Fsdbm_lock.c&lang=en#line-25)
@@ -963,14 +963,14 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db\sdbm_open`](../../docs/core_catalog/bindings/db.lm2#L799)
+- [`db.sdbm_open`](../../docs/core_catalog/bindings/db.lm2#L799)
 
   Open an sdbm database by file name The sdbm name is not a true file name, as sdbm appends suffixes for seperate data and index files.
 
   **Call shape [`apr_sdbm_open`](../../docs/core_catalog/bindings/db.lm2#L799):**
 
   ```lm2
-  db\apr_util\sdbm_open(input_db input_name input_mode input_perms input_p)
+  db.apr_util\sdbm_open(input_db input_name input_mode input_perms input_p)
   ```
 
   **C implementation:** [sdbm.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fsdbm%2Fsdbm.c&lang=en#line-171)
@@ -983,14 +983,14 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db\sdbm_rdonly`](../../docs/core_catalog/bindings/db.lm2#L836)
+- [`db.sdbm_rdonly`](../../docs/core_catalog/bindings/db.lm2#L836)
 
   Returns true if the sdbm database opened for read-only access
 
   **Call shape [`apr_sdbm_rdonly`](../../docs/core_catalog/bindings/db.lm2#L836):**
 
   ```lm2
-  db\apr_util\sdbm_rdonly(input_db)
+  db.apr_util\sdbm_rdonly(input_db)
   ```
 
   **C implementation:** [sdbm.c:577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fsdbm%2Fsdbm.c&lang=en#line-577)
@@ -1003,14 +1003,14 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db\sdbm_store`](../../docs/core_catalog/bindings/db.lm2#L662)
+- [`db.sdbm_store`](../../docs/core_catalog/bindings/db.lm2#L662)
 
   Store an sdbm record value by key
 
   **Call shape [`apr_sdbm_store`](../../docs/core_catalog/bindings/db.lm2#L662):**
 
   ```lm2
-  db\apr_util\sdbm_store(input_db input_key input_value input_opt)
+  db.apr_util\sdbm_store(input_db input_key input_value input_opt)
   ```
 
   **C implementation:** [sdbm.c:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fsdbm%2Fsdbm.c&lang=en#line-244)
@@ -1023,14 +1023,14 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db\sdbm_unlock`](../../docs/core_catalog/bindings/db.lm2#L826)
+- [`db.sdbm_unlock`](../../docs/core_catalog/bindings/db.lm2#L826)
 
   Release an sdbm lock previously aquired by apr_sdbm_lock
 
   **Call shape [`apr_sdbm_unlock`](../../docs/core_catalog/bindings/db.lm2#L826):**
 
   ```lm2
-  db\apr_util\sdbm_unlock(input_db)
+  db.apr_util\sdbm_unlock(input_db)
   ```
 
   **C implementation:** [sdbm_lock.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fsdbm%2Fsdbm_lock.c&lang=en#line-71)

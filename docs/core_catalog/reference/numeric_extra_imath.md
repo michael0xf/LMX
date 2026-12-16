@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/numeric_extra_imath.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [number\bigint](../bindings/number.lm2#L13).
+Адаптеры: [number.bigint](../bindings/number.lm2#L13).
 
 Версия: `snapshot b7271d046214`.
 Записей: **118**; кандидатов вызова: **118**; scalar prototypes: **0**.
 
-Пакеты: `number\bigint`.
+Пакеты: `number.bigint`.
 CMake: `LMX::imath`.
 
 | Категория | Записи |

@@ -29,12 +29,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 | `b0`, `b1`, `b2`, `a0`, `a1`, `a2` | Biquad numerator `b` and denominator `a` coefficients; `order` is the compound filter order. |
 | `pConfig`, `pAllocationCallbacks`, `pHeap`, `pHeapSizeInBytes` | `pConfig` provides settings. `pAllocationCallbacks` controls allocation; preallocated-heap variants first query the size through `pHeapSizeInBytes`. |
 
-- [`audio\ma_biquad_clear_cache`](../../docs/core_catalog/bindings/audio.lm2#L50956)
+- [`audio.ma_biquad_clear_cache`](../../docs/core_catalog/bindings/audio.lm2#L50956)
 
   **Call shape [`ma_biquad_clear_cache`](../../docs/core_catalog/bindings/audio.lm2#L50956):**
 
   ```lm2
-  audio\miniaudio\ma_biquad_clear_cache(input_pBQ)
+  audio.miniaudio\ma_biquad_clear_cache(input_pBQ)
   ```
 
   **Implementation in header:** [miniaudio.h:47541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-47541) · [LMX adapter: audio.lm2:50950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50950)
@@ -47,12 +47,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_biquad_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40156)
+- [`audio.ma_biquad_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40156)
 
   **Call shape [`ma_biquad_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40156):**
 
   ```lm2
-  audio\miniaudio\ma_biquad_config_init(input_format input_channels input_b0 input_b1 input_b2 input_a0 input_a1 input_a2)
+  audio.miniaudio\ma_biquad_config_init(input_format input_channels input_b0 input_b1 input_b2 input_a0 input_a1 input_a2)
   ```
 
   **Implementation in header:** [miniaudio.h:47352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-47352) · [LMX adapter: audio.lm2:40136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40136)
@@ -65,12 +65,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_biquad_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L41547)
+- [`audio.ma_biquad_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L41547)
 
   **Call shape [`ma_biquad_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L41547):**
 
   ```lm2
-  audio\miniaudio\ma_biquad_get_heap_size(input_pConfig input_pHeapSizeInBytes)
+  audio.miniaudio\ma_biquad_get_heap_size(input_pConfig input_pHeapSizeInBytes)
   ```
 
   <a id="worked-capi_00dc8acd6a19de15"></a>
@@ -80,11 +80,11 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   ```lm2
   BiquadBudget:
-      const: stereo :@audio\miniaudio\ma_biquad_config
+      const: stereo :@audio.miniaudio\ma_biquad_config
       return: int
       run:
           bytes :size_t 0
-          status :audio\miniaudio\ma_result audio\miniaudio\ma_biquad_get_heap_size(stereo, @bytes)
+          status :audio.miniaudio\ma_result audio.miniaudio\ma_biquad_get_heap_size(stereo, @bytes)
           if: status != 0
               return: 0
           return: bytes <= 32
@@ -102,12 +102,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_biquad_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L49784)
+- [`audio.ma_biquad_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L49784)
 
   **Call shape [`ma_biquad_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L49784):**
 
   ```lm2
-  audio\miniaudio\ma_biquad_get_latency(input_pBQ)
+  audio.miniaudio\ma_biquad_get_latency(input_pBQ)
   ```
 
   **Implementation in header:** [miniaudio.h:47658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-47658) · [LMX adapter: audio.lm2:49778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49778)
@@ -120,12 +120,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_biquad_init`](../../docs/core_catalog/bindings/audio.lm2#L41506)
+- [`audio.ma_biquad_init`](../../docs/core_catalog/bindings/audio.lm2#L41506)
 
   **Call shape [`ma_biquad_init`](../../docs/core_catalog/bindings/audio.lm2#L41506):**
 
   ```lm2
-  audio\miniaudio\ma_biquad_init(input_pConfig input_pAllocationCallbacks input_pBQ)
+  audio.miniaudio\ma_biquad_init(input_pConfig input_pAllocationCallbacks input_pBQ)
   ```
 
   **Implementation in header:** [miniaudio.h:47453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-47453) · [LMX adapter: audio.lm2:41494](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41494)
@@ -138,12 +138,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_biquad_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L41489)
+- [`audio.ma_biquad_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L41489)
 
   **Call shape [`ma_biquad_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L41489):**
 
   ```lm2
-  audio\miniaudio\ma_biquad_init_preallocated(input_pConfig input_pHeap input_pBQ)
+  audio.miniaudio\ma_biquad_init_preallocated(input_pConfig input_pHeap input_pBQ)
   ```
 
   **Implementation in header:** [miniaudio.h:47428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-47428) · [LMX adapter: audio.lm2:41477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41477)
@@ -156,12 +156,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_biquad_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40663)
+- [`audio.ma_biquad_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40663)
 
   **Call shape [`ma_biquad_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40663):**
 
   ```lm2
-  audio\miniaudio\ma_biquad_node_config_init(input_channels input_b0 input_b1 input_b2 input_a0 input_a1 input_a2)
+  audio.miniaudio\ma_biquad_node_config_init(input_channels input_b0 input_b1 input_b2 input_a0 input_a1 input_a2)
   ```
 
   **Implementation in header:** [miniaudio.h:75926](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75926) · [LMX adapter: audio.lm2:40645](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40645)
@@ -174,12 +174,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_biquad_node_init`](../../docs/core_catalog/bindings/audio.lm2#L46197)
+- [`audio.ma_biquad_node_init`](../../docs/core_catalog/bindings/audio.lm2#L46197)
 
   **Call shape [`ma_biquad_node_init`](../../docs/core_catalog/bindings/audio.lm2#L46197):**
 
   ```lm2
-  audio\miniaudio\ma_biquad_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pNode)
+  audio.miniaudio\ma_biquad_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pNode)
   ```
 
   **Implementation in header:** [miniaudio.h:75955](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75955) · [LMX adapter: audio.lm2:46182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46182)
@@ -192,12 +192,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_biquad_node_reinit`](../../docs/core_catalog/bindings/audio.lm2#L41533)
+- [`audio.ma_biquad_node_reinit`](../../docs/core_catalog/bindings/audio.lm2#L41533)
 
   **Call shape [`ma_biquad_node_reinit`](../../docs/core_catalog/bindings/audio.lm2#L41533):**
 
   ```lm2
-  audio\miniaudio\ma_biquad_node_reinit(input_pConfig input_pNode)
+  audio.miniaudio\ma_biquad_node_reinit(input_pConfig input_pNode)
   ```
 
   **Implementation in header:** [miniaudio.h:75992](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75992) · [LMX adapter: audio.lm2:41525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41525)
@@ -210,12 +210,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_biquad_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44024)
+- [`audio.ma_biquad_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44024)
 
   **Call shape [`ma_biquad_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44024):**
 
   ```lm2
-  audio\miniaudio\ma_biquad_node_uninit(input_pNode input_pAllocationCallbacks)
+  audio.miniaudio\ma_biquad_node_uninit(input_pNode input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [miniaudio.h:76001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76001) · [LMX adapter: audio.lm2:44017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44017)
@@ -228,12 +228,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_biquad_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44043)
+- [`audio.ma_biquad_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44043)
 
   **Call shape [`ma_biquad_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44043):**
 
   ```lm2
-  audio\miniaudio\ma_biquad_process_pcm_frames(input_pBQ input_pFramesOut input_pFramesIn input_frameCount)
+  audio.miniaudio\ma_biquad_process_pcm_frames(input_pBQ input_pFramesOut input_pFramesIn input_frameCount)
   ```
 
   **Implementation in header:** [miniaudio.h:47622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-47622) · [LMX adapter: audio.lm2:44029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44029)
@@ -246,12 +246,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_biquad_reinit`](../../docs/core_catalog/bindings/audio.lm2#L41520)
+- [`audio.ma_biquad_reinit`](../../docs/core_catalog/bindings/audio.lm2#L41520)
 
   **Call shape [`ma_biquad_reinit`](../../docs/core_catalog/bindings/audio.lm2#L41520):**
 
   ```lm2
-  audio\miniaudio\ma_biquad_reinit(input_pConfig input_pBQ)
+  audio.miniaudio\ma_biquad_reinit(input_pConfig input_pBQ)
   ```
 
   **Implementation in header:** [miniaudio.h:47494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-47494) · [LMX adapter: audio.lm2:41511](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41511)
@@ -264,12 +264,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_biquad_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44056)
+- [`audio.ma_biquad_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44056)
 
   **Call shape [`ma_biquad_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44056):**
 
   ```lm2
-  audio\miniaudio\ma_biquad_uninit(input_pBQ input_pAllocationCallbacks)
+  audio.miniaudio\ma_biquad_uninit(input_pBQ input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [miniaudio.h:47483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-47483) · [LMX adapter: audio.lm2:44048](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44048)
@@ -294,12 +294,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 | `order` | Biquad numerator `b` and denominator `a` coefficients; `order` is the compound filter order. |
 | `pConfig`, `pAllocationCallbacks`, `pHeap`, `pHeapSizeInBytes` | `pConfig` provides settings. `pAllocationCallbacks` controls allocation; preallocated-heap variants first query the size through `pHeapSizeInBytes`. |
 
-- [`audio\ma_bpf2_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40244)
+- [`audio.ma_bpf2_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40244)
 
   **Call shape [`ma_bpf2_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40244):**
 
   ```lm2
-  audio\miniaudio\ma_bpf2_config_init(input_format input_channels input_sampleRate input_cutoffFrequency input_q)
+  audio.miniaudio\ma_bpf2_config_init(input_format input_channels input_sampleRate input_cutoffFrequency input_q)
   ```
 
   **Implementation in header:** [miniaudio.h:49384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-49384) · [LMX adapter: audio.lm2:40233](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40233)
@@ -312,12 +312,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_bpf2_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L41609)
+- [`audio.ma_bpf2_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L41609)
 
   **Call shape [`ma_bpf2_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L41609):**
 
   ```lm2
-  audio\miniaudio\ma_bpf2_get_heap_size(input_pConfig input_pHeapSizeInBytes)
+  audio.miniaudio\ma_bpf2_get_heap_size(input_pConfig input_pHeapSizeInBytes)
   ```
 
   **Implementation in header:** [miniaudio.h:49434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-49434) · [LMX adapter: audio.lm2:41600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41600)
@@ -330,12 +330,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_bpf2_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L49806)
+- [`audio.ma_bpf2_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L49806)
 
   **Call shape [`ma_bpf2_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L49806):**
 
   ```lm2
-  audio\miniaudio\ma_bpf2_get_latency(input_pBPF)
+  audio.miniaudio\ma_bpf2_get_latency(input_pBPF)
   ```
 
   **Implementation in header:** [miniaudio.h:49542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-49542) · [LMX adapter: audio.lm2:49800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49800)
@@ -348,12 +348,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_bpf2_init`](../../docs/core_catalog/bindings/audio.lm2#L41581)
+- [`audio.ma_bpf2_init`](../../docs/core_catalog/bindings/audio.lm2#L41581)
 
   **Call shape [`ma_bpf2_init`](../../docs/core_catalog/bindings/audio.lm2#L41581):**
 
   ```lm2
-  audio\miniaudio\ma_bpf2_init(input_pConfig input_pAllocationCallbacks input_pBPF)
+  audio.miniaudio\ma_bpf2_init(input_pConfig input_pAllocationCallbacks input_pBPF)
   ```
 
   **Implementation in header:** [miniaudio.h:49466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-49466) · [LMX adapter: audio.lm2:41569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41569)
@@ -366,12 +366,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_bpf2_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L41564)
+- [`audio.ma_bpf2_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L41564)
 
   **Call shape [`ma_bpf2_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L41564):**
 
   ```lm2
-  audio\miniaudio\ma_bpf2_init_preallocated(input_pConfig input_pHeap input_pBPF)
+  audio.miniaudio\ma_bpf2_init_preallocated(input_pConfig input_pHeap input_pBPF)
   ```
 
   **Implementation in header:** [miniaudio.h:49442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-49442) · [LMX adapter: audio.lm2:41552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41552)
@@ -384,12 +384,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_bpf2_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44075)
+- [`audio.ma_bpf2_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44075)
 
   **Call shape [`ma_bpf2_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44075):**
 
   ```lm2
-  audio\miniaudio\ma_bpf2_process_pcm_frames(input_pBPF input_pFramesOut input_pFramesIn input_frameCount)
+  audio.miniaudio\ma_bpf2_process_pcm_frames(input_pBPF input_pFramesOut input_pFramesIn input_frameCount)
   ```
 
   **Implementation in header:** [miniaudio.h:49533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-49533) · [LMX adapter: audio.lm2:44061](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44061)
@@ -402,12 +402,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_bpf2_reinit`](../../docs/core_catalog/bindings/audio.lm2#L41595)
+- [`audio.ma_bpf2_reinit`](../../docs/core_catalog/bindings/audio.lm2#L41595)
 
   **Call shape [`ma_bpf2_reinit`](../../docs/core_catalog/bindings/audio.lm2#L41595):**
 
   ```lm2
-  audio\miniaudio\ma_bpf2_reinit(input_pConfig input_pBPF)
+  audio.miniaudio\ma_bpf2_reinit(input_pConfig input_pBPF)
   ```
 
   **Implementation in header:** [miniaudio.h:49505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-49505) · [LMX adapter: audio.lm2:41586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41586)
@@ -420,12 +420,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_bpf2_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44088)
+- [`audio.ma_bpf2_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44088)
 
   **Call shape [`ma_bpf2_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44088):**
 
   ```lm2
-  audio\miniaudio\ma_bpf2_uninit(input_pBPF input_pAllocationCallbacks)
+  audio.miniaudio\ma_bpf2_uninit(input_pBPF input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [miniaudio.h:49496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-49496) · [LMX adapter: audio.lm2:44080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44080)
@@ -438,12 +438,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_bpf_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40371)
+- [`audio.ma_bpf_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40371)
 
   **Call shape [`ma_bpf_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40371):**
 
   ```lm2
-  audio\miniaudio\ma_bpf_config_init(input_format input_channels input_sampleRate input_cutoffFrequency input_order)
+  audio.miniaudio\ma_bpf_config_init(input_format input_channels input_sampleRate input_cutoffFrequency input_order)
   ```
 
   **Implementation in header:** [miniaudio.h:49552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-49552) · [LMX adapter: audio.lm2:40359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40359)
@@ -456,12 +456,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_bpf_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L41684)
+- [`audio.ma_bpf_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L41684)
 
   **Call shape [`ma_bpf_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L41684):**
 
   ```lm2
-  audio\miniaudio\ma_bpf_get_heap_size(input_pConfig input_pHeapSizeInBytes)
+  audio.miniaudio\ma_bpf_get_heap_size(input_pConfig input_pHeapSizeInBytes)
   ```
 
   <a id="worked-capi_626020283f98994d"></a>
@@ -471,11 +471,11 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   ```lm2
   VoiceBand:
-      const: speech :@audio\miniaudio\ma_bpf_config
+      const: speech :@audio.miniaudio\ma_bpf_config
       return: int
       run:
           bytes :size_t 0
-          status :audio\miniaudio\ma_result audio\miniaudio\ma_bpf_get_heap_size(speech, @bytes)
+          status :audio.miniaudio\ma_result audio.miniaudio\ma_bpf_get_heap_size(speech, @bytes)
           if: status != 0
               return: 0
           return: bytes <= 256
@@ -493,12 +493,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_bpf_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L49795)
+- [`audio.ma_bpf_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L49795)
 
   **Call shape [`ma_bpf_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L49795):**
 
   ```lm2
-  audio\miniaudio\ma_bpf_get_latency(input_pBPF)
+  audio.miniaudio\ma_bpf_get_latency(input_pBPF)
   ```
 
   **Implementation in header:** [miniaudio.h:49855](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-49855) · [LMX adapter: audio.lm2:49789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49789)
@@ -511,12 +511,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_bpf_init`](../../docs/core_catalog/bindings/audio.lm2#L41643)
+- [`audio.ma_bpf_init`](../../docs/core_catalog/bindings/audio.lm2#L41643)
 
   **Call shape [`ma_bpf_init`](../../docs/core_catalog/bindings/audio.lm2#L41643):**
 
   ```lm2
-  audio\miniaudio\ma_bpf_init(input_pConfig input_pAllocationCallbacks input_pBPF)
+  audio.miniaudio\ma_bpf_init(input_pConfig input_pAllocationCallbacks input_pBPF)
   ```
 
   **Implementation in header:** [miniaudio.h:49743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-49743) · [LMX adapter: audio.lm2:41631](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41631)
@@ -529,12 +529,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_bpf_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L41626)
+- [`audio.ma_bpf_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L41626)
 
   **Call shape [`ma_bpf_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L41626):**
 
   ```lm2
-  audio\miniaudio\ma_bpf_init_preallocated(input_pConfig input_pHeap input_pBPF)
+  audio.miniaudio\ma_bpf_init_preallocated(input_pConfig input_pHeap input_pBPF)
   ```
 
   **Implementation in header:** [miniaudio.h:49732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-49732) · [LMX adapter: audio.lm2:41614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41614)
@@ -547,12 +547,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_bpf_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40735)
+- [`audio.ma_bpf_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40735)
 
   **Call shape [`ma_bpf_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40735):**
 
   ```lm2
-  audio\miniaudio\ma_bpf_node_config_init(input_channels input_sampleRate input_cutoffFrequency input_order)
+  audio.miniaudio\ma_bpf_node_config_init(input_channels input_sampleRate input_cutoffFrequency input_order)
   ```
 
   **Implementation in header:** [miniaudio.h:76207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76207) · [LMX adapter: audio.lm2:40725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40725)
@@ -565,12 +565,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_bpf_node_init`](../../docs/core_catalog/bindings/audio.lm2#L46217)
+- [`audio.ma_bpf_node_init`](../../docs/core_catalog/bindings/audio.lm2#L46217)
 
   **Call shape [`ma_bpf_node_init`](../../docs/core_catalog/bindings/audio.lm2#L46217):**
 
   ```lm2
-  audio\miniaudio\ma_bpf_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pNode)
+  audio.miniaudio\ma_bpf_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pNode)
   ```
 
   **Implementation in header:** [miniaudio.h:76236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76236) · [LMX adapter: audio.lm2:46202](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46202)
@@ -583,12 +583,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_bpf_node_reinit`](../../docs/core_catalog/bindings/audio.lm2#L41670)
+- [`audio.ma_bpf_node_reinit`](../../docs/core_catalog/bindings/audio.lm2#L41670)
 
   **Call shape [`ma_bpf_node_reinit`](../../docs/core_catalog/bindings/audio.lm2#L41670):**
 
   ```lm2
-  audio\miniaudio\ma_bpf_node_reinit(input_pConfig input_pNode)
+  audio.miniaudio\ma_bpf_node_reinit(input_pConfig input_pNode)
   ```
 
   **Implementation in header:** [miniaudio.h:76273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76273) · [LMX adapter: audio.lm2:41662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41662)
@@ -601,12 +601,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_bpf_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44100)
+- [`audio.ma_bpf_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44100)
 
   **Call shape [`ma_bpf_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44100):**
 
   ```lm2
-  audio\miniaudio\ma_bpf_node_uninit(input_pNode input_pAllocationCallbacks)
+  audio.miniaudio\ma_bpf_node_uninit(input_pNode input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [miniaudio.h:76284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76284) · [LMX adapter: audio.lm2:44093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44093)
@@ -619,12 +619,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_bpf_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44119)
+- [`audio.ma_bpf_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44119)
 
   **Call shape [`ma_bpf_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44119):**
 
   ```lm2
-  audio\miniaudio\ma_bpf_process_pcm_frames(input_pBPF input_pFramesOut input_pFramesIn input_frameCount)
+  audio.miniaudio\ma_bpf_process_pcm_frames(input_pBPF input_pFramesOut input_pFramesIn input_frameCount)
   ```
 
   **Implementation in header:** [miniaudio.h:49795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-49795) · [LMX adapter: audio.lm2:44105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44105)
@@ -637,12 +637,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_bpf_reinit`](../../docs/core_catalog/bindings/audio.lm2#L41657)
+- [`audio.ma_bpf_reinit`](../../docs/core_catalog/bindings/audio.lm2#L41657)
 
   **Call shape [`ma_bpf_reinit`](../../docs/core_catalog/bindings/audio.lm2#L41657):**
 
   ```lm2
-  audio\miniaudio\ma_bpf_reinit(input_pConfig input_pBPF)
+  audio.miniaudio\ma_bpf_reinit(input_pConfig input_pBPF)
   ```
 
   **Implementation in header:** [miniaudio.h:49790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-49790) · [LMX adapter: audio.lm2:41648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41648)
@@ -655,12 +655,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_bpf_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44132)
+- [`audio.ma_bpf_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44132)
 
   **Call shape [`ma_bpf_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44132):**
 
   ```lm2
-  audio\miniaudio\ma_bpf_uninit(input_pBPF input_pAllocationCallbacks)
+  audio.miniaudio\ma_bpf_uninit(input_pBPF input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [miniaudio.h:49773](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-49773) · [LMX adapter: audio.lm2:44124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44124)
@@ -684,12 +684,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 | `delayInFrames`, `decay`, `value` | Delay length in PCM frames and decay factor; `value` sets the selected delay parameter. |
 | `pConfig`, `pAllocationCallbacks` | `pConfig` provides settings. `pAllocationCallbacks` controls allocation; preallocated-heap variants first query the size through `pHeapSizeInBytes`. |
 
-- [`audio\ma_delay_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40777)
+- [`audio.ma_delay_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40777)
 
   **Call shape [`ma_delay_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40777):**
 
   ```lm2
-  audio\miniaudio\ma_delay_config_init(input_channels input_sampleRate input_delayInFrames input_decay)
+  audio.miniaudio\ma_delay_config_init(input_channels input_sampleRate input_delayInFrames input_decay)
   ```
 
   **Implementation in header:** [miniaudio.h:50563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50563) · [LMX adapter: audio.lm2:40768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40768)
@@ -702,12 +702,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_delay_get_decay`](../../docs/core_catalog/bindings/audio.lm2#L49871)
+- [`audio.ma_delay_get_decay`](../../docs/core_catalog/bindings/audio.lm2#L49871)
 
   **Call shape [`ma_delay_get_decay`](../../docs/core_catalog/bindings/audio.lm2#L49871):**
 
   ```lm2
-  audio\miniaudio\ma_delay_get_decay(input_pDelay)
+  audio.miniaudio\ma_delay_get_decay(input_pDelay)
   ```
 
   **Implementation in header:** [miniaudio.h:50707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50707) · [LMX adapter: audio.lm2:49865](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49865)
@@ -720,12 +720,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_delay_get_dry`](../../docs/core_catalog/bindings/audio.lm2#L49877)
+- [`audio.ma_delay_get_dry`](../../docs/core_catalog/bindings/audio.lm2#L49877)
 
   **Call shape [`ma_delay_get_dry`](../../docs/core_catalog/bindings/audio.lm2#L49877):**
 
   ```lm2
-  audio\miniaudio\ma_delay_get_dry(input_pDelay)
+  audio.miniaudio\ma_delay_get_dry(input_pDelay)
   ```
 
   <a id="worked-capi_32af88b26d3a152f"></a>
@@ -735,10 +735,10 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   ```lm2
   DirectSignal:
-      const: delay :@audio\miniaudio\ma_delay
+      const: delay :@audio.miniaudio\ma_delay
       return: float
       run:
-          dry :float audio\miniaudio\ma_delay_get_dry(delay)
+          dry :float audio.miniaudio\ma_delay_get_dry(delay)
           return: dry * 0.8
   ```
 
@@ -754,12 +754,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_delay_get_wet`](../../docs/core_catalog/bindings/audio.lm2#L49883)
+- [`audio.ma_delay_get_wet`](../../docs/core_catalog/bindings/audio.lm2#L49883)
 
   **Call shape [`ma_delay_get_wet`](../../docs/core_catalog/bindings/audio.lm2#L49883):**
 
   ```lm2
-  audio\miniaudio\ma_delay_get_wet(input_pDelay)
+  audio.miniaudio\ma_delay_get_wet(input_pDelay)
   ```
 
   **Implementation in header:** [miniaudio.h:50671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50671) · [LMX adapter: audio.lm2:49865](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49865)
@@ -772,12 +772,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_delay_init`](../../docs/core_catalog/bindings/audio.lm2#L41994)
+- [`audio.ma_delay_init`](../../docs/core_catalog/bindings/audio.lm2#L41994)
 
   **Call shape [`ma_delay_init`](../../docs/core_catalog/bindings/audio.lm2#L41994):**
 
   ```lm2
-  audio\miniaudio\ma_delay_init(input_pConfig input_pAllocationCallbacks input_pDelay)
+  audio.miniaudio\ma_delay_init(input_pConfig input_pAllocationCallbacks input_pDelay)
   ```
 
   **Implementation in header:** [miniaudio.h:50580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50580) · [LMX adapter: audio.lm2:41982](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41982)
@@ -790,7 +790,7 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_delay_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40790)
+- [`audio.ma_delay_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40790)
 
   **Upstream usage excerpt:**
 
@@ -815,7 +815,7 @@ A filter is prepared from the sample rate and its coefficients or frequency para
   **Call shape [`ma_delay_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40790):**
 
   ```lm2
-  audio\miniaudio\ma_delay_node_config_init(input_channels input_sampleRate input_delayInFrames input_decay)
+  audio.miniaudio\ma_delay_node_config_init(input_channels input_sampleRate input_delayInFrames input_decay)
   ```
 
   **Implementation in header:** [miniaudio.h:76676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76676) · [LMX adapter: audio.lm2:40781](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40781)
@@ -828,12 +828,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_delay_node_get_decay`](../../docs/core_catalog/bindings/audio.lm2#L49894)
+- [`audio.ma_delay_node_get_decay`](../../docs/core_catalog/bindings/audio.lm2#L49894)
 
   **Call shape [`ma_delay_node_get_decay`](../../docs/core_catalog/bindings/audio.lm2#L49894):**
 
   ```lm2
-  audio\miniaudio\ma_delay_node_get_decay(input_pDelayNode)
+  audio.miniaudio\ma_delay_node_get_decay(input_pDelayNode)
   ```
 
   **Implementation in header:** [miniaudio.h:76791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76791) · [LMX adapter: audio.lm2:49888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49888)
@@ -846,12 +846,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_delay_node_get_dry`](../../docs/core_catalog/bindings/audio.lm2#L49900)
+- [`audio.ma_delay_node_get_dry`](../../docs/core_catalog/bindings/audio.lm2#L49900)
 
   **Call shape [`ma_delay_node_get_dry`](../../docs/core_catalog/bindings/audio.lm2#L49900):**
 
   ```lm2
-  audio\miniaudio\ma_delay_node_get_dry(input_pDelayNode)
+  audio.miniaudio\ma_delay_node_get_dry(input_pDelayNode)
   ```
 
   **Implementation in header:** [miniaudio.h:76773](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76773) · [LMX adapter: audio.lm2:49888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49888)
@@ -864,12 +864,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_delay_node_get_wet`](../../docs/core_catalog/bindings/audio.lm2#L49906)
+- [`audio.ma_delay_node_get_wet`](../../docs/core_catalog/bindings/audio.lm2#L49906)
 
   **Call shape [`ma_delay_node_get_wet`](../../docs/core_catalog/bindings/audio.lm2#L49906):**
 
   ```lm2
-  audio\miniaudio\ma_delay_node_get_wet(input_pDelayNode)
+  audio.miniaudio\ma_delay_node_get_wet(input_pDelayNode)
   ```
 
   **Implementation in header:** [miniaudio.h:76755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76755) · [LMX adapter: audio.lm2:49888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49888)
@@ -882,7 +882,7 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_delay_node_init`](../../docs/core_catalog/bindings/audio.lm2#L46257)
+- [`audio.ma_delay_node_init`](../../docs/core_catalog/bindings/audio.lm2#L46257)
 
   **Upstream usage excerpt:**
 
@@ -907,7 +907,7 @@ A filter is prepared from the sample rate and its coefficients or frequency para
   **Call shape [`ma_delay_node_init`](../../docs/core_catalog/bindings/audio.lm2#L46257):**
 
   ```lm2
-  audio\miniaudio\ma_delay_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pDelayNode)
+  audio.miniaudio\ma_delay_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pDelayNode)
   ```
 
   **Implementation in header:** [miniaudio.h:76705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76705) · [LMX adapter: audio.lm2:46242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46242)
@@ -920,12 +920,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_delay_node_set_decay`](../../docs/core_catalog/bindings/audio.lm2#L44726)
+- [`audio.ma_delay_node_set_decay`](../../docs/core_catalog/bindings/audio.lm2#L44726)
 
   **Call shape [`ma_delay_node_set_decay`](../../docs/core_catalog/bindings/audio.lm2#L44726):**
 
   ```lm2
-  audio\miniaudio\ma_delay_node_set_decay(input_pDelayNode input_value)
+  audio.miniaudio\ma_delay_node_set_decay(input_pDelayNode input_value)
   ```
 
   **Implementation in header:** [miniaudio.h:76782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76782) · [LMX adapter: audio.lm2:44719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44719)
@@ -938,12 +938,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_delay_node_set_dry`](../../docs/core_catalog/bindings/audio.lm2#L44733)
+- [`audio.ma_delay_node_set_dry`](../../docs/core_catalog/bindings/audio.lm2#L44733)
 
   **Call shape [`ma_delay_node_set_dry`](../../docs/core_catalog/bindings/audio.lm2#L44733):**
 
   ```lm2
-  audio\miniaudio\ma_delay_node_set_dry(input_pDelayNode input_value)
+  audio.miniaudio\ma_delay_node_set_dry(input_pDelayNode input_value)
   ```
 
   **Implementation in header:** [miniaudio.h:76764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76764) · [LMX adapter: audio.lm2:44719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44719)
@@ -956,12 +956,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_delay_node_set_wet`](../../docs/core_catalog/bindings/audio.lm2#L44740)
+- [`audio.ma_delay_node_set_wet`](../../docs/core_catalog/bindings/audio.lm2#L44740)
 
   **Call shape [`ma_delay_node_set_wet`](../../docs/core_catalog/bindings/audio.lm2#L44740):**
 
   ```lm2
-  audio\miniaudio\ma_delay_node_set_wet(input_pDelayNode input_value)
+  audio.miniaudio\ma_delay_node_set_wet(input_pDelayNode input_value)
   ```
 
   **Implementation in header:** [miniaudio.h:76746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76746) · [LMX adapter: audio.lm2:44719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44719)
@@ -974,7 +974,7 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_delay_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44753)
+- [`audio.ma_delay_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44753)
 
   **Upstream usage excerpt:**
 
@@ -999,7 +999,7 @@ A filter is prepared from the sample rate and its coefficients or frequency para
   **Call shape [`ma_delay_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44753):**
 
   ```lm2
-  audio\miniaudio\ma_delay_node_uninit(input_pDelayNode input_pAllocationCallbacks)
+  audio.miniaudio\ma_delay_node_uninit(input_pDelayNode input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [miniaudio.h:76735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76735) · [LMX adapter: audio.lm2:44745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44745)
@@ -1012,12 +1012,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_delay_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44772)
+- [`audio.ma_delay_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44772)
 
   **Call shape [`ma_delay_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44772):**
 
   ```lm2
-  audio\miniaudio\ma_delay_process_pcm_frames(input_pDelay input_pFramesOut input_pFramesIn input_frameCount)
+  audio.miniaudio\ma_delay_process_pcm_frames(input_pDelay input_pFramesOut input_pFramesIn input_frameCount)
   ```
 
   **Implementation in header:** [miniaudio.h:50619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50619) · [LMX adapter: audio.lm2:44758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44758)
@@ -1030,12 +1030,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_delay_set_decay`](../../docs/core_catalog/bindings/audio.lm2#L44700)
+- [`audio.ma_delay_set_decay`](../../docs/core_catalog/bindings/audio.lm2#L44700)
 
   **Call shape [`ma_delay_set_decay`](../../docs/core_catalog/bindings/audio.lm2#L44700):**
 
   ```lm2
-  audio\miniaudio\ma_delay_set_decay(input_pDelay input_value)
+  audio.miniaudio\ma_delay_set_decay(input_pDelay input_value)
   ```
 
   **Implementation in header:** [miniaudio.h:50698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50698) · [LMX adapter: audio.lm2:44693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44693)
@@ -1048,12 +1048,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_delay_set_dry`](../../docs/core_catalog/bindings/audio.lm2#L44707)
+- [`audio.ma_delay_set_dry`](../../docs/core_catalog/bindings/audio.lm2#L44707)
 
   **Call shape [`ma_delay_set_dry`](../../docs/core_catalog/bindings/audio.lm2#L44707):**
 
   ```lm2
-  audio\miniaudio\ma_delay_set_dry(input_pDelay input_value)
+  audio.miniaudio\ma_delay_set_dry(input_pDelay input_value)
   ```
 
   **Implementation in header:** [miniaudio.h:50680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50680) · [LMX adapter: audio.lm2:44693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44693)
@@ -1066,12 +1066,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_delay_set_wet`](../../docs/core_catalog/bindings/audio.lm2#L44714)
+- [`audio.ma_delay_set_wet`](../../docs/core_catalog/bindings/audio.lm2#L44714)
 
   **Call shape [`ma_delay_set_wet`](../../docs/core_catalog/bindings/audio.lm2#L44714):**
 
   ```lm2
-  audio\miniaudio\ma_delay_set_wet(input_pDelay input_value)
+  audio.miniaudio\ma_delay_set_wet(input_pDelay input_value)
   ```
 
   **Implementation in header:** [miniaudio.h:50662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50662) · [LMX adapter: audio.lm2:44693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44693)
@@ -1084,12 +1084,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_delay_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44785)
+- [`audio.ma_delay_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44785)
 
   **Call shape [`ma_delay_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44785):**
 
   ```lm2
-  audio\miniaudio\ma_delay_uninit(input_pDelay input_pAllocationCallbacks)
+  audio.miniaudio\ma_delay_uninit(input_pDelay input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [miniaudio.h:50610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50610) · [LMX adapter: audio.lm2:44777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44777)
@@ -1113,12 +1113,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 | `frequency`, `gainDB`, `q`, `shelfSlope` | Cutoff/center frequency in Hz, gain in dB, quality factor `q` or shelf slope. |
 | `pConfig`, `pAllocationCallbacks`, `pHeap`, `pHeapSizeInBytes` | `pConfig` provides settings. `pAllocationCallbacks` controls allocation; preallocated-heap variants first query the size through `pHeapSizeInBytes`. |
 
-- [`audio\ma_hishelf2_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40338)
+- [`audio.ma_hishelf2_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40338)
 
   **Call shape [`ma_hishelf2_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40338):**
 
   ```lm2
-  audio\miniaudio\ma_hishelf2_config_init(input_format input_channels input_sampleRate input_gainDB input_shelfSlope input_frequency)
+  audio.miniaudio\ma_hishelf2_config_init(input_format input_channels input_sampleRate input_gainDB input_shelfSlope input_frequency)
   ```
 
   **Implementation in header:** [miniaudio.h:50391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50391) · [LMX adapter: audio.lm2:40326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40326)
@@ -1131,12 +1131,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_hishelf2_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L42323)
+- [`audio.ma_hishelf2_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L42323)
 
   **Call shape [`ma_hishelf2_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L42323):**
 
   ```lm2
-  audio\miniaudio\ma_hishelf2_get_heap_size(input_pConfig input_pHeapSizeInBytes)
+  audio.miniaudio\ma_hishelf2_get_heap_size(input_pConfig input_pHeapSizeInBytes)
   ```
 
   **Implementation in header:** [miniaudio.h:50441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50441) · [LMX adapter: audio.lm2:42314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42314)
@@ -1149,12 +1149,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_hishelf2_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L50008)
+- [`audio.ma_hishelf2_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L50008)
 
   **Call shape [`ma_hishelf2_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L50008):**
 
   ```lm2
-  audio\miniaudio\ma_hishelf2_get_latency(input_pFilter)
+  audio.miniaudio\ma_hishelf2_get_latency(input_pFilter)
   ```
 
   **Implementation in header:** [miniaudio.h:50549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50549) · [LMX adapter: audio.lm2:50002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50002)
@@ -1167,12 +1167,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_hishelf2_init`](../../docs/core_catalog/bindings/audio.lm2#L42295)
+- [`audio.ma_hishelf2_init`](../../docs/core_catalog/bindings/audio.lm2#L42295)
 
   **Call shape [`ma_hishelf2_init`](../../docs/core_catalog/bindings/audio.lm2#L42295):**
 
   ```lm2
-  audio\miniaudio\ma_hishelf2_init(input_pConfig input_pAllocationCallbacks input_pFilter)
+  audio.miniaudio\ma_hishelf2_init(input_pConfig input_pAllocationCallbacks input_pFilter)
   ```
 
   **Implementation in header:** [miniaudio.h:50473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50473) · [LMX adapter: audio.lm2:42283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42283)
@@ -1185,12 +1185,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_hishelf2_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L42278)
+- [`audio.ma_hishelf2_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L42278)
 
   **Call shape [`ma_hishelf2_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L42278):**
 
   ```lm2
-  audio\miniaudio\ma_hishelf2_init_preallocated(input_pConfig input_pHeap input_pFilter)
+  audio.miniaudio\ma_hishelf2_init_preallocated(input_pConfig input_pHeap input_pFilter)
   ```
 
   **Implementation in header:** [miniaudio.h:50449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50449) · [LMX adapter: audio.lm2:42266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42266)
@@ -1203,12 +1203,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_hishelf2_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45479)
+- [`audio.ma_hishelf2_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45479)
 
   **Call shape [`ma_hishelf2_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45479):**
 
   ```lm2
-  audio\miniaudio\ma_hishelf2_process_pcm_frames(input_pFilter input_pFramesOut input_pFramesIn input_frameCount)
+  audio.miniaudio\ma_hishelf2_process_pcm_frames(input_pFilter input_pFramesOut input_pFramesIn input_frameCount)
   ```
 
   **Implementation in header:** [miniaudio.h:50540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50540) · [LMX adapter: audio.lm2:45465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45465)
@@ -1221,12 +1221,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_hishelf2_reinit`](../../docs/core_catalog/bindings/audio.lm2#L42309)
+- [`audio.ma_hishelf2_reinit`](../../docs/core_catalog/bindings/audio.lm2#L42309)
 
   **Call shape [`ma_hishelf2_reinit`](../../docs/core_catalog/bindings/audio.lm2#L42309):**
 
   ```lm2
-  audio\miniaudio\ma_hishelf2_reinit(input_pConfig input_pFilter)
+  audio.miniaudio\ma_hishelf2_reinit(input_pConfig input_pFilter)
   ```
 
   **Implementation in header:** [miniaudio.h:50512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50512) · [LMX adapter: audio.lm2:42300](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42300)
@@ -1239,12 +1239,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_hishelf2_uninit`](../../docs/core_catalog/bindings/audio.lm2#L45492)
+- [`audio.ma_hishelf2_uninit`](../../docs/core_catalog/bindings/audio.lm2#L45492)
 
   **Call shape [`ma_hishelf2_uninit`](../../docs/core_catalog/bindings/audio.lm2#L45492):**
 
   ```lm2
-  audio\miniaudio\ma_hishelf2_uninit(input_pFilter input_pAllocationCallbacks)
+  audio.miniaudio\ma_hishelf2_uninit(input_pFilter input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [miniaudio.h:50503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50503) · [LMX adapter: audio.lm2:45484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45484)
@@ -1257,12 +1257,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_hishelf_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40692)
+- [`audio.ma_hishelf_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40692)
 
   **Call shape [`ma_hishelf_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40692):**
 
   ```lm2
-  audio\miniaudio\ma_hishelf_node_config_init(input_channels input_sampleRate input_gainDB input_q input_frequency)
+  audio.miniaudio\ma_hishelf_node_config_init(input_channels input_sampleRate input_gainDB input_q input_frequency)
   ```
 
   **Implementation in header:** [miniaudio.h:76584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76584) · [LMX adapter: audio.lm2:40682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40682)
@@ -1275,12 +1275,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_hishelf_node_init`](../../docs/core_catalog/bindings/audio.lm2#L46277)
+- [`audio.ma_hishelf_node_init`](../../docs/core_catalog/bindings/audio.lm2#L46277)
 
   **Call shape [`ma_hishelf_node_init`](../../docs/core_catalog/bindings/audio.lm2#L46277):**
 
   ```lm2
-  audio\miniaudio\ma_hishelf_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pNode)
+  audio.miniaudio\ma_hishelf_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pNode)
   ```
 
   **Implementation in header:** [miniaudio.h:76613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76613) · [LMX adapter: audio.lm2:46262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46262)
@@ -1293,12 +1293,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_hishelf_node_reinit`](../../docs/core_catalog/bindings/audio.lm2#L42337)
+- [`audio.ma_hishelf_node_reinit`](../../docs/core_catalog/bindings/audio.lm2#L42337)
 
   **Call shape [`ma_hishelf_node_reinit`](../../docs/core_catalog/bindings/audio.lm2#L42337):**
 
   ```lm2
-  audio\miniaudio\ma_hishelf_node_reinit(input_pConfig input_pNode)
+  audio.miniaudio\ma_hishelf_node_reinit(input_pConfig input_pNode)
   ```
 
   **Implementation in header:** [miniaudio.h:76650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76650) · [LMX adapter: audio.lm2:42328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42328)
@@ -1311,12 +1311,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_hishelf_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L45505)
+- [`audio.ma_hishelf_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L45505)
 
   **Call shape [`ma_hishelf_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L45505):**
 
   ```lm2
-  audio\miniaudio\ma_hishelf_node_uninit(input_pNode input_pAllocationCallbacks)
+  audio.miniaudio\ma_hishelf_node_uninit(input_pNode input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [miniaudio.h:76661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76661) · [LMX adapter: audio.lm2:45497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45497)
@@ -1329,12 +1329,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_loshelf2_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40354)
+- [`audio.ma_loshelf2_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40354)
 
   **Call shape [`ma_loshelf2_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40354):**
 
   ```lm2
-  audio\miniaudio\ma_loshelf2_config_init(input_format input_channels input_sampleRate input_gainDB input_shelfSlope input_frequency)
+  audio.miniaudio\ma_loshelf2_config_init(input_format input_channels input_sampleRate input_gainDB input_shelfSlope input_frequency)
   ```
 
   **Implementation in header:** [miniaudio.h:50218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50218) · [LMX adapter: audio.lm2:40342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40342)
@@ -1347,12 +1347,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_loshelf2_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L42723)
+- [`audio.ma_loshelf2_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L42723)
 
   **Call shape [`ma_loshelf2_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L42723):**
 
   ```lm2
-  audio\miniaudio\ma_loshelf2_get_heap_size(input_pConfig input_pHeapSizeInBytes)
+  audio.miniaudio\ma_loshelf2_get_heap_size(input_pConfig input_pHeapSizeInBytes)
   ```
 
   **Implementation in header:** [miniaudio.h:50268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50268) · [LMX adapter: audio.lm2:42714](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42714)
@@ -1365,12 +1365,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_loshelf2_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L50069)
+- [`audio.ma_loshelf2_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L50069)
 
   **Call shape [`ma_loshelf2_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L50069):**
 
   ```lm2
-  audio\miniaudio\ma_loshelf2_get_latency(input_pFilter)
+  audio.miniaudio\ma_loshelf2_get_latency(input_pFilter)
   ```
 
   **Implementation in header:** [miniaudio.h:50376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50376) · [LMX adapter: audio.lm2:50063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50063)
@@ -1383,12 +1383,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_loshelf2_init`](../../docs/core_catalog/bindings/audio.lm2#L42695)
+- [`audio.ma_loshelf2_init`](../../docs/core_catalog/bindings/audio.lm2#L42695)
 
   **Call shape [`ma_loshelf2_init`](../../docs/core_catalog/bindings/audio.lm2#L42695):**
 
   ```lm2
-  audio\miniaudio\ma_loshelf2_init(input_pConfig input_pAllocationCallbacks input_pFilter)
+  audio.miniaudio\ma_loshelf2_init(input_pConfig input_pAllocationCallbacks input_pFilter)
   ```
 
   **Implementation in header:** [miniaudio.h:50300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50300) · [LMX adapter: audio.lm2:42683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42683)
@@ -1401,12 +1401,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_loshelf2_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L42678)
+- [`audio.ma_loshelf2_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L42678)
 
   **Call shape [`ma_loshelf2_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L42678):**
 
   ```lm2
-  audio\miniaudio\ma_loshelf2_init_preallocated(input_pConfig input_pHeap input_pFilter)
+  audio.miniaudio\ma_loshelf2_init_preallocated(input_pConfig input_pHeap input_pFilter)
   ```
 
   **Implementation in header:** [miniaudio.h:50276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50276) · [LMX adapter: audio.lm2:42666](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42666)
@@ -1419,12 +1419,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_loshelf2_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45998)
+- [`audio.ma_loshelf2_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45998)
 
   **Call shape [`ma_loshelf2_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45998):**
 
   ```lm2
-  audio\miniaudio\ma_loshelf2_process_pcm_frames(input_pFilter input_pFramesOut input_pFramesIn input_frameCount)
+  audio.miniaudio\ma_loshelf2_process_pcm_frames(input_pFilter input_pFramesOut input_pFramesIn input_frameCount)
   ```
 
   **Implementation in header:** [miniaudio.h:50367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50367) · [LMX adapter: audio.lm2:45984](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45984)
@@ -1437,12 +1437,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_loshelf2_reinit`](../../docs/core_catalog/bindings/audio.lm2#L42709)
+- [`audio.ma_loshelf2_reinit`](../../docs/core_catalog/bindings/audio.lm2#L42709)
 
   **Call shape [`ma_loshelf2_reinit`](../../docs/core_catalog/bindings/audio.lm2#L42709):**
 
   ```lm2
-  audio\miniaudio\ma_loshelf2_reinit(input_pConfig input_pFilter)
+  audio.miniaudio\ma_loshelf2_reinit(input_pConfig input_pFilter)
   ```
 
   **Implementation in header:** [miniaudio.h:50339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50339) · [LMX adapter: audio.lm2:42700](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42700)
@@ -1455,12 +1455,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_loshelf2_uninit`](../../docs/core_catalog/bindings/audio.lm2#L46011)
+- [`audio.ma_loshelf2_uninit`](../../docs/core_catalog/bindings/audio.lm2#L46011)
 
   **Call shape [`ma_loshelf2_uninit`](../../docs/core_catalog/bindings/audio.lm2#L46011):**
 
   ```lm2
-  audio\miniaudio\ma_loshelf2_uninit(input_pFilter input_pAllocationCallbacks)
+  audio.miniaudio\ma_loshelf2_uninit(input_pFilter input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [miniaudio.h:50330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50330) · [LMX adapter: audio.lm2:46003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46003)
@@ -1473,12 +1473,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_loshelf_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40706)
+- [`audio.ma_loshelf_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40706)
 
   **Call shape [`ma_loshelf_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40706):**
 
   ```lm2
-  audio\miniaudio\ma_loshelf_node_config_init(input_channels input_sampleRate input_gainDB input_q input_frequency)
+  audio.miniaudio\ma_loshelf_node_config_init(input_channels input_sampleRate input_gainDB input_q input_frequency)
   ```
 
   **Implementation in header:** [miniaudio.h:76490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76490) · [LMX adapter: audio.lm2:40696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40696)
@@ -1491,12 +1491,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_loshelf_node_init`](../../docs/core_catalog/bindings/audio.lm2#L46317)
+- [`audio.ma_loshelf_node_init`](../../docs/core_catalog/bindings/audio.lm2#L46317)
 
   **Call shape [`ma_loshelf_node_init`](../../docs/core_catalog/bindings/audio.lm2#L46317):**
 
   ```lm2
-  audio\miniaudio\ma_loshelf_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pNode)
+  audio.miniaudio\ma_loshelf_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pNode)
   ```
 
   **Implementation in header:** [miniaudio.h:76519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76519) · [LMX adapter: audio.lm2:46302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46302)
@@ -1509,12 +1509,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_loshelf_node_reinit`](../../docs/core_catalog/bindings/audio.lm2#L42737)
+- [`audio.ma_loshelf_node_reinit`](../../docs/core_catalog/bindings/audio.lm2#L42737)
 
   **Call shape [`ma_loshelf_node_reinit`](../../docs/core_catalog/bindings/audio.lm2#L42737):**
 
   ```lm2
-  audio\miniaudio\ma_loshelf_node_reinit(input_pConfig input_pNode)
+  audio.miniaudio\ma_loshelf_node_reinit(input_pConfig input_pNode)
   ```
 
   **Implementation in header:** [miniaudio.h:76556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76556) · [LMX adapter: audio.lm2:42728](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42728)
@@ -1527,12 +1527,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_loshelf_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L46024)
+- [`audio.ma_loshelf_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L46024)
 
   **Call shape [`ma_loshelf_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L46024):**
 
   ```lm2
-  audio\miniaudio\ma_loshelf_node_uninit(input_pNode input_pAllocationCallbacks)
+  audio.miniaudio\ma_loshelf_node_uninit(input_pNode input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [miniaudio.h:76567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76567) · [LMX adapter: audio.lm2:46016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46016)
@@ -1545,12 +1545,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_peak2_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40322)
+- [`audio.ma_peak2_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40322)
 
   **Call shape [`ma_peak2_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40322):**
 
   ```lm2
-  audio\miniaudio\ma_peak2_config_init(input_format input_channels input_sampleRate input_gainDB input_q input_frequency)
+  audio.miniaudio\ma_peak2_config_init(input_format input_channels input_sampleRate input_gainDB input_q input_frequency)
   ```
 
   **Implementation in header:** [miniaudio.h:50043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50043) · [LMX adapter: audio.lm2:40310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40310)
@@ -1563,12 +1563,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_peak2_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L43243)
+- [`audio.ma_peak2_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L43243)
 
   **Call shape [`ma_peak2_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L43243):**
 
   ```lm2
-  audio\miniaudio\ma_peak2_get_heap_size(input_pConfig input_pHeapSizeInBytes)
+  audio.miniaudio\ma_peak2_get_heap_size(input_pConfig input_pHeapSizeInBytes)
   ```
 
   <a id="worked-capi_f69ee4c50297bfdc"></a>
@@ -1578,11 +1578,11 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   ```lm2
   EqualizerBand:
-      const: band :@audio\miniaudio\ma_peak2_config
+      const: band :@audio.miniaudio\ma_peak2_config
       return: int
       run:
           bytes :size_t 0
-          status :audio\miniaudio\ma_result audio\miniaudio\ma_peak2_get_heap_size(band, @bytes)
+          status :audio.miniaudio\ma_result audio.miniaudio\ma_peak2_get_heap_size(band, @bytes)
           if: status != 0
               return: 0
           return: bytes <= 64
@@ -1600,12 +1600,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_peak2_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L50246)
+- [`audio.ma_peak2_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L50246)
 
   **Call shape [`ma_peak2_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L50246):**
 
   ```lm2
-  audio\miniaudio\ma_peak2_get_latency(input_pFilter)
+  audio.miniaudio\ma_peak2_get_latency(input_pFilter)
   ```
 
   **Implementation in header:** [miniaudio.h:50203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50203) · [LMX adapter: audio.lm2:50240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50240)
@@ -1618,12 +1618,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_peak2_init`](../../docs/core_catalog/bindings/audio.lm2#L43215)
+- [`audio.ma_peak2_init`](../../docs/core_catalog/bindings/audio.lm2#L43215)
 
   **Call shape [`ma_peak2_init`](../../docs/core_catalog/bindings/audio.lm2#L43215):**
 
   ```lm2
-  audio\miniaudio\ma_peak2_init(input_pConfig input_pAllocationCallbacks input_pFilter)
+  audio.miniaudio\ma_peak2_init(input_pConfig input_pAllocationCallbacks input_pFilter)
   ```
 
   **Implementation in header:** [miniaudio.h:50127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50127) · [LMX adapter: audio.lm2:43203](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43203)
@@ -1636,12 +1636,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_peak2_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L43198)
+- [`audio.ma_peak2_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L43198)
 
   **Call shape [`ma_peak2_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L43198):**
 
   ```lm2
-  audio\miniaudio\ma_peak2_init_preallocated(input_pConfig input_pHeap input_pFilter)
+  audio.miniaudio\ma_peak2_init_preallocated(input_pConfig input_pHeap input_pFilter)
   ```
 
   **Implementation in header:** [miniaudio.h:50103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50103) · [LMX adapter: audio.lm2:43186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43186)
@@ -1654,12 +1654,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_peak2_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46991)
+- [`audio.ma_peak2_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46991)
 
   **Call shape [`ma_peak2_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46991):**
 
   ```lm2
-  audio\miniaudio\ma_peak2_process_pcm_frames(input_pFilter input_pFramesOut input_pFramesIn input_frameCount)
+  audio.miniaudio\ma_peak2_process_pcm_frames(input_pFilter input_pFramesOut input_pFramesIn input_frameCount)
   ```
 
   **Implementation in header:** [miniaudio.h:50194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50194) · [LMX adapter: audio.lm2:46977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46977)
@@ -1672,12 +1672,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_peak2_reinit`](../../docs/core_catalog/bindings/audio.lm2#L43229)
+- [`audio.ma_peak2_reinit`](../../docs/core_catalog/bindings/audio.lm2#L43229)
 
   **Call shape [`ma_peak2_reinit`](../../docs/core_catalog/bindings/audio.lm2#L43229):**
 
   ```lm2
-  audio\miniaudio\ma_peak2_reinit(input_pConfig input_pFilter)
+  audio.miniaudio\ma_peak2_reinit(input_pConfig input_pFilter)
   ```
 
   **Implementation in header:** [miniaudio.h:50166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50166) · [LMX adapter: audio.lm2:43220](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43220)
@@ -1690,12 +1690,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_peak2_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47004)
+- [`audio.ma_peak2_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47004)
 
   **Call shape [`ma_peak2_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47004):**
 
   ```lm2
-  audio\miniaudio\ma_peak2_uninit(input_pFilter input_pAllocationCallbacks)
+  audio.miniaudio\ma_peak2_uninit(input_pFilter input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [miniaudio.h:50157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50157) · [LMX adapter: audio.lm2:46996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46996)
@@ -1708,12 +1708,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_peak_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40720)
+- [`audio.ma_peak_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40720)
 
   **Call shape [`ma_peak_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40720):**
 
   ```lm2
-  audio\miniaudio\ma_peak_node_config_init(input_channels input_sampleRate input_gainDB input_q input_frequency)
+  audio.miniaudio\ma_peak_node_config_init(input_channels input_sampleRate input_gainDB input_q input_frequency)
   ```
 
   **Implementation in header:** [miniaudio.h:76395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76395) · [LMX adapter: audio.lm2:40710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40710)
@@ -1726,12 +1726,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_peak_node_init`](../../docs/core_catalog/bindings/audio.lm2#L46434)
+- [`audio.ma_peak_node_init`](../../docs/core_catalog/bindings/audio.lm2#L46434)
 
   **Call shape [`ma_peak_node_init`](../../docs/core_catalog/bindings/audio.lm2#L46434):**
 
   ```lm2
-  audio\miniaudio\ma_peak_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pNode)
+  audio.miniaudio\ma_peak_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pNode)
   ```
 
   **Implementation in header:** [miniaudio.h:76424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76424) · [LMX adapter: audio.lm2:46419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46419)
@@ -1744,12 +1744,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_peak_node_reinit`](../../docs/core_catalog/bindings/audio.lm2#L43257)
+- [`audio.ma_peak_node_reinit`](../../docs/core_catalog/bindings/audio.lm2#L43257)
 
   **Call shape [`ma_peak_node_reinit`](../../docs/core_catalog/bindings/audio.lm2#L43257):**
 
   ```lm2
-  audio\miniaudio\ma_peak_node_reinit(input_pConfig input_pNode)
+  audio.miniaudio\ma_peak_node_reinit(input_pConfig input_pNode)
   ```
 
   **Implementation in header:** [miniaudio.h:76462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76462) · [LMX adapter: audio.lm2:43248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43248)
@@ -1762,12 +1762,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_peak_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47017)
+- [`audio.ma_peak_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47017)
 
   **Call shape [`ma_peak_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47017):**
 
   ```lm2
-  audio\miniaudio\ma_peak_node_uninit(input_pNode input_pAllocationCallbacks)
+  audio.miniaudio\ma_peak_node_uninit(input_pNode input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [miniaudio.h:76473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76473) · [LMX adapter: audio.lm2:47009](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47009)
@@ -1792,12 +1792,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 | `order` | Biquad numerator `b` and denominator `a` coefficients; `order` is the compound filter order. |
 | `pConfig`, `pAllocationCallbacks`, `pHeap`, `pHeapSizeInBytes` | `pConfig` provides settings. `pAllocationCallbacks` controls allocation; preallocated-heap variants first query the size through `pHeapSizeInBytes`. |
 
-- [`audio\ma_hpf1_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40214)
+- [`audio.ma_hpf1_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40214)
 
   **Call shape [`ma_hpf1_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40214):**
 
   ```lm2
-  audio\miniaudio\ma_hpf1_config_init(input_format input_channels input_sampleRate input_cutoffFrequency)
+  audio.miniaudio\ma_hpf1_config_init(input_format input_channels input_sampleRate input_cutoffFrequency)
   ```
 
   **Implementation in header:** [miniaudio.h:48561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48561) · [LMX adapter: audio.lm2:40204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40204)
@@ -1810,12 +1810,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_hpf1_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L42399)
+- [`audio.ma_hpf1_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L42399)
 
   **Call shape [`ma_hpf1_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L42399):**
 
   ```lm2
-  audio\miniaudio\ma_hpf1_get_heap_size(input_pConfig input_pHeapSizeInBytes)
+  audio.miniaudio\ma_hpf1_get_heap_size(input_pConfig input_pHeapSizeInBytes)
   ```
 
   **Implementation in header:** [miniaudio.h:48626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48626) · [LMX adapter: audio.lm2:42390](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42390)
@@ -1828,12 +1828,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_hpf1_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L50030)
+- [`audio.ma_hpf1_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L50030)
 
   **Call shape [`ma_hpf1_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L50030):**
 
   ```lm2
-  audio\miniaudio\ma_hpf1_get_latency(input_pHPF)
+  audio.miniaudio\ma_hpf1_get_latency(input_pHPF)
   ```
 
   **Implementation in header:** [miniaudio.h:48821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48821) · [LMX adapter: audio.lm2:50024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50024)
@@ -1846,12 +1846,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_hpf1_init`](../../docs/core_catalog/bindings/audio.lm2#L42371)
+- [`audio.ma_hpf1_init`](../../docs/core_catalog/bindings/audio.lm2#L42371)
 
   **Call shape [`ma_hpf1_init`](../../docs/core_catalog/bindings/audio.lm2#L42371):**
 
   ```lm2
-  audio\miniaudio\ma_hpf1_init(input_pConfig input_pAllocationCallbacks input_pHPF)
+  audio.miniaudio\ma_hpf1_init(input_pConfig input_pAllocationCallbacks input_pHPF)
   ```
 
   **Implementation in header:** [miniaudio.h:48669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48669) · [LMX adapter: audio.lm2:42359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42359)
@@ -1864,12 +1864,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_hpf1_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L42354)
+- [`audio.ma_hpf1_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L42354)
 
   **Call shape [`ma_hpf1_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L42354):**
 
   ```lm2
-  audio\miniaudio\ma_hpf1_init_preallocated(input_pConfig input_pHeap input_pLPF)
+  audio.miniaudio\ma_hpf1_init_preallocated(input_pConfig input_pHeap input_pLPF)
   ```
 
   **Implementation in header:** [miniaudio.h:48645](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48645) · [LMX adapter: audio.lm2:42342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42342)
@@ -1882,12 +1882,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_hpf1_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45524)
+- [`audio.ma_hpf1_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45524)
 
   **Call shape [`ma_hpf1_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45524):**
 
   ```lm2
-  audio\miniaudio\ma_hpf1_process_pcm_frames(input_pHPF input_pFramesOut input_pFramesIn input_frameCount)
+  audio.miniaudio\ma_hpf1_process_pcm_frames(input_pHPF input_pFramesOut input_pFramesIn input_frameCount)
   ```
 
   **Implementation in header:** [miniaudio.h:48785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48785) · [LMX adapter: audio.lm2:45510](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45510)
@@ -1900,12 +1900,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_hpf1_reinit`](../../docs/core_catalog/bindings/audio.lm2#L42385)
+- [`audio.ma_hpf1_reinit`](../../docs/core_catalog/bindings/audio.lm2#L42385)
 
   **Call shape [`ma_hpf1_reinit`](../../docs/core_catalog/bindings/audio.lm2#L42385):**
 
   ```lm2
-  audio\miniaudio\ma_hpf1_reinit(input_pConfig input_pHPF)
+  audio.miniaudio\ma_hpf1_reinit(input_pConfig input_pHPF)
   ```
 
   **Implementation in header:** [miniaudio.h:48710](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48710) · [LMX adapter: audio.lm2:42376](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42376)
@@ -1918,12 +1918,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_hpf1_uninit`](../../docs/core_catalog/bindings/audio.lm2#L45537)
+- [`audio.ma_hpf1_uninit`](../../docs/core_catalog/bindings/audio.lm2#L45537)
 
   **Call shape [`ma_hpf1_uninit`](../../docs/core_catalog/bindings/audio.lm2#L45537):**
 
   ```lm2
-  audio\miniaudio\ma_hpf1_uninit(input_pHPF input_pAllocationCallbacks)
+  audio.miniaudio\ma_hpf1_uninit(input_pHPF input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [miniaudio.h:48699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48699) · [LMX adapter: audio.lm2:45529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45529)
@@ -1936,12 +1936,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_hpf2_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40259)
+- [`audio.ma_hpf2_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40259)
 
   **Call shape [`ma_hpf2_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40259):**
 
   ```lm2
-  audio\miniaudio\ma_hpf2_config_init(input_format input_channels input_sampleRate input_cutoffFrequency input_q)
+  audio.miniaudio\ma_hpf2_config_init(input_format input_channels input_sampleRate input_cutoffFrequency input_q)
   ```
 
   **Implementation in header:** [miniaudio.h:48574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48574) · [LMX adapter: audio.lm2:40248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40248)
@@ -1954,12 +1954,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_hpf2_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L42461)
+- [`audio.ma_hpf2_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L42461)
 
   **Call shape [`ma_hpf2_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L42461):**
 
   ```lm2
-  audio\miniaudio\ma_hpf2_get_heap_size(input_pConfig input_pHeapSizeInBytes)
+  audio.miniaudio\ma_hpf2_get_heap_size(input_pConfig input_pHeapSizeInBytes)
   ```
 
   **Implementation in header:** [miniaudio.h:48861](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48861) · [LMX adapter: audio.lm2:42452](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42452)
@@ -1972,12 +1972,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_hpf2_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L50041)
+- [`audio.ma_hpf2_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L50041)
 
   **Call shape [`ma_hpf2_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L50041):**
 
   ```lm2
-  audio\miniaudio\ma_hpf2_get_latency(input_pHPF)
+  audio.miniaudio\ma_hpf2_get_latency(input_pHPF)
   ```
 
   **Implementation in header:** [miniaudio.h:48969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48969) · [LMX adapter: audio.lm2:50035](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50035)
@@ -1990,12 +1990,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_hpf2_init`](../../docs/core_catalog/bindings/audio.lm2#L42433)
+- [`audio.ma_hpf2_init`](../../docs/core_catalog/bindings/audio.lm2#L42433)
 
   **Call shape [`ma_hpf2_init`](../../docs/core_catalog/bindings/audio.lm2#L42433):**
 
   ```lm2
-  audio\miniaudio\ma_hpf2_init(input_pConfig input_pAllocationCallbacks input_pHPF)
+  audio.miniaudio\ma_hpf2_init(input_pConfig input_pAllocationCallbacks input_pHPF)
   ```
 
   **Implementation in header:** [miniaudio.h:48893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48893) · [LMX adapter: audio.lm2:42421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42421)
@@ -2008,12 +2008,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_hpf2_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L42416)
+- [`audio.ma_hpf2_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L42416)
 
   **Call shape [`ma_hpf2_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L42416):**
 
   ```lm2
-  audio\miniaudio\ma_hpf2_init_preallocated(input_pConfig input_pHeap input_pHPF)
+  audio.miniaudio\ma_hpf2_init_preallocated(input_pConfig input_pHeap input_pHPF)
   ```
 
   **Implementation in header:** [miniaudio.h:48869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48869) · [LMX adapter: audio.lm2:42404](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42404)
@@ -2026,12 +2026,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_hpf2_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45556)
+- [`audio.ma_hpf2_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45556)
 
   **Call shape [`ma_hpf2_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45556):**
 
   ```lm2
-  audio\miniaudio\ma_hpf2_process_pcm_frames(input_pHPF input_pFramesOut input_pFramesIn input_frameCount)
+  audio.miniaudio\ma_hpf2_process_pcm_frames(input_pHPF input_pFramesOut input_pFramesIn input_frameCount)
   ```
 
   **Implementation in header:** [miniaudio.h:48960](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48960) · [LMX adapter: audio.lm2:45542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45542)
@@ -2044,12 +2044,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_hpf2_reinit`](../../docs/core_catalog/bindings/audio.lm2#L42447)
+- [`audio.ma_hpf2_reinit`](../../docs/core_catalog/bindings/audio.lm2#L42447)
 
   **Call shape [`ma_hpf2_reinit`](../../docs/core_catalog/bindings/audio.lm2#L42447):**
 
   ```lm2
-  audio\miniaudio\ma_hpf2_reinit(input_pConfig input_pHPF)
+  audio.miniaudio\ma_hpf2_reinit(input_pConfig input_pHPF)
   ```
 
   **Implementation in header:** [miniaudio.h:48932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48932) · [LMX adapter: audio.lm2:42438](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42438)
@@ -2062,12 +2062,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_hpf2_uninit`](../../docs/core_catalog/bindings/audio.lm2#L45569)
+- [`audio.ma_hpf2_uninit`](../../docs/core_catalog/bindings/audio.lm2#L45569)
 
   **Call shape [`ma_hpf2_uninit`](../../docs/core_catalog/bindings/audio.lm2#L45569):**
 
   ```lm2
-  audio\miniaudio\ma_hpf2_uninit(input_pHPF input_pAllocationCallbacks)
+  audio.miniaudio\ma_hpf2_uninit(input_pHPF input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [miniaudio.h:48923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48923) · [LMX adapter: audio.lm2:45561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45561)
@@ -2080,12 +2080,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_hpf_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40387)
+- [`audio.ma_hpf_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40387)
 
   **Call shape [`ma_hpf_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40387):**
 
   ```lm2
-  audio\miniaudio\ma_hpf_config_init(input_format input_channels input_sampleRate input_cutoffFrequency input_order)
+  audio.miniaudio\ma_hpf_config_init(input_format input_channels input_sampleRate input_cutoffFrequency input_order)
   ```
 
   **Implementation in header:** [miniaudio.h:48979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48979) · [LMX adapter: audio.lm2:40375](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40375)
@@ -2098,12 +2098,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_hpf_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L42536)
+- [`audio.ma_hpf_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L42536)
 
   **Call shape [`ma_hpf_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L42536):**
 
   ```lm2
-  audio\miniaudio\ma_hpf_get_heap_size(input_pConfig input_pHeapSizeInBytes)
+  audio.miniaudio\ma_hpf_get_heap_size(input_pConfig input_pHeapSizeInBytes)
   ```
 
   <a id="worked-capi_21e3932b005fe599"></a>
@@ -2113,11 +2113,11 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   ```lm2
   RemoveRumble:
-      const: highPass :@audio\miniaudio\ma_hpf_config
+      const: highPass :@audio.miniaudio\ma_hpf_config
       return: int
       run:
           bytes :size_t 0
-          status :audio\miniaudio\ma_result audio\miniaudio\ma_hpf_get_heap_size(highPass, @bytes)
+          status :audio.miniaudio\ma_result audio.miniaudio\ma_hpf_get_heap_size(highPass, @bytes)
           if: status != 0
               return: 0
           return: bytes <= 512
@@ -2135,12 +2135,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_hpf_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L50019)
+- [`audio.ma_hpf_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L50019)
 
   **Call shape [`ma_hpf_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L50019):**
 
   ```lm2
-  audio\miniaudio\ma_hpf_get_latency(input_pHPF)
+  audio.miniaudio\ma_hpf_get_latency(input_pHPF)
   ```
 
   **Implementation in header:** [miniaudio.h:49369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-49369) · [LMX adapter: audio.lm2:50013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50013)
@@ -2153,12 +2153,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_hpf_init`](../../docs/core_catalog/bindings/audio.lm2#L42495)
+- [`audio.ma_hpf_init`](../../docs/core_catalog/bindings/audio.lm2#L42495)
 
   **Call shape [`ma_hpf_init`](../../docs/core_catalog/bindings/audio.lm2#L42495):**
 
   ```lm2
-  audio\miniaudio\ma_hpf_init(input_pConfig input_pAllocationCallbacks input_pHPF)
+  audio.miniaudio\ma_hpf_init(input_pConfig input_pAllocationCallbacks input_pHPF)
   ```
 
   **Implementation in header:** [miniaudio.h:49236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-49236) · [LMX adapter: audio.lm2:42483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42483)
@@ -2171,12 +2171,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_hpf_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L42478)
+- [`audio.ma_hpf_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L42478)
 
   **Call shape [`ma_hpf_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L42478):**
 
   ```lm2
-  audio\miniaudio\ma_hpf_init_preallocated(input_pConfig input_pHeap input_pLPF)
+  audio.miniaudio\ma_hpf_init_preallocated(input_pConfig input_pHeap input_pLPF)
   ```
 
   **Implementation in header:** [miniaudio.h:49225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-49225) · [LMX adapter: audio.lm2:42466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42466)
@@ -2189,12 +2189,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_hpf_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40749)
+- [`audio.ma_hpf_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40749)
 
   **Call shape [`ma_hpf_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40749):**
 
   ```lm2
-  audio\miniaudio\ma_hpf_node_config_init(input_channels input_sampleRate input_cutoffFrequency input_order)
+  audio.miniaudio\ma_hpf_node_config_init(input_channels input_sampleRate input_cutoffFrequency input_order)
   ```
 
   **Implementation in header:** [miniaudio.h:76112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76112) · [LMX adapter: audio.lm2:40739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40739)
@@ -2207,12 +2207,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_hpf_node_init`](../../docs/core_catalog/bindings/audio.lm2#L46297)
+- [`audio.ma_hpf_node_init`](../../docs/core_catalog/bindings/audio.lm2#L46297)
 
   **Call shape [`ma_hpf_node_init`](../../docs/core_catalog/bindings/audio.lm2#L46297):**
 
   ```lm2
-  audio\miniaudio\ma_hpf_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pNode)
+  audio.miniaudio\ma_hpf_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pNode)
   ```
 
   **Implementation in header:** [miniaudio.h:76141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76141) · [LMX adapter: audio.lm2:46282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46282)
@@ -2225,12 +2225,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_hpf_node_reinit`](../../docs/core_catalog/bindings/audio.lm2#L42522)
+- [`audio.ma_hpf_node_reinit`](../../docs/core_catalog/bindings/audio.lm2#L42522)
 
   **Call shape [`ma_hpf_node_reinit`](../../docs/core_catalog/bindings/audio.lm2#L42522):**
 
   ```lm2
-  audio\miniaudio\ma_hpf_node_reinit(input_pConfig input_pNode)
+  audio.miniaudio\ma_hpf_node_reinit(input_pConfig input_pNode)
   ```
 
   **Implementation in header:** [miniaudio.h:76178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76178) · [LMX adapter: audio.lm2:42514](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42514)
@@ -2243,12 +2243,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_hpf_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L45581)
+- [`audio.ma_hpf_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L45581)
 
   **Call shape [`ma_hpf_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L45581):**
 
   ```lm2
-  audio\miniaudio\ma_hpf_node_uninit(input_pNode input_pAllocationCallbacks)
+  audio.miniaudio\ma_hpf_node_uninit(input_pNode input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [miniaudio.h:76189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76189) · [LMX adapter: audio.lm2:45574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45574)
@@ -2261,12 +2261,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_hpf_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45600)
+- [`audio.ma_hpf_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45600)
 
   **Call shape [`ma_hpf_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45600):**
 
   ```lm2
-  audio\miniaudio\ma_hpf_process_pcm_frames(input_pHPF input_pFramesOut input_pFramesIn input_frameCount)
+  audio.miniaudio\ma_hpf_process_pcm_frames(input_pHPF input_pFramesOut input_pFramesIn input_frameCount)
   ```
 
   **Implementation in header:** [miniaudio.h:49293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-49293) · [LMX adapter: audio.lm2:45586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45586)
@@ -2279,12 +2279,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_hpf_reinit`](../../docs/core_catalog/bindings/audio.lm2#L42509)
+- [`audio.ma_hpf_reinit`](../../docs/core_catalog/bindings/audio.lm2#L42509)
 
   **Call shape [`ma_hpf_reinit`](../../docs/core_catalog/bindings/audio.lm2#L42509):**
 
   ```lm2
-  audio\miniaudio\ma_hpf_reinit(input_pConfig input_pHPF)
+  audio.miniaudio\ma_hpf_reinit(input_pConfig input_pHPF)
   ```
 
   **Implementation in header:** [miniaudio.h:49288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-49288) · [LMX adapter: audio.lm2:42500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42500)
@@ -2297,12 +2297,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_hpf_uninit`](../../docs/core_catalog/bindings/audio.lm2#L45613)
+- [`audio.ma_hpf_uninit`](../../docs/core_catalog/bindings/audio.lm2#L45613)
 
   **Call shape [`ma_hpf_uninit`](../../docs/core_catalog/bindings/audio.lm2#L45613):**
 
   ```lm2
-  audio\miniaudio\ma_hpf_uninit(input_pHPF input_pAllocationCallbacks)
+  audio.miniaudio\ma_hpf_uninit(input_pHPF input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [miniaudio.h:49266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-49266) · [LMX adapter: audio.lm2:45605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45605)
@@ -2327,12 +2327,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 | `order` | Biquad numerator `b` and denominator `a` coefficients; `order` is the compound filter order. |
 | `pConfig`, `pAllocationCallbacks`, `pHeap`, `pHeapSizeInBytes` | `pConfig` provides settings. `pAllocationCallbacks` controls allocation; preallocated-heap variants first query the size through `pHeapSizeInBytes`. |
 
-- [`audio\ma_lpf1_clear_cache`](../../docs/core_catalog/bindings/audio.lm2#L51373)
+- [`audio.ma_lpf1_clear_cache`](../../docs/core_catalog/bindings/audio.lm2#L51373)
 
   **Call shape [`ma_lpf1_clear_cache`](../../docs/core_catalog/bindings/audio.lm2#L51373):**
 
   ```lm2
-  audio\miniaudio\ma_lpf1_clear_cache(input_pLPF)
+  audio.miniaudio\ma_lpf1_clear_cache(input_pLPF)
   ```
 
   **Implementation in header:** [miniaudio.h:47859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-47859) · [LMX adapter: audio.lm2:51367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51367)
@@ -2345,12 +2345,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_lpf1_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40228)
+- [`audio.ma_lpf1_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40228)
 
   **Call shape [`ma_lpf1_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40228):**
 
   ```lm2
-  audio\miniaudio\ma_lpf1_config_init(input_format input_channels input_sampleRate input_cutoffFrequency)
+  audio.miniaudio\ma_lpf1_config_init(input_format input_channels input_sampleRate input_cutoffFrequency)
   ```
 
   **Implementation in header:** [miniaudio.h:47673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-47673) · [LMX adapter: audio.lm2:40218](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40218)
@@ -2363,12 +2363,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_lpf1_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L42799)
+- [`audio.ma_lpf1_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L42799)
 
   **Call shape [`ma_lpf1_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L42799):**
 
   ```lm2
-  audio\miniaudio\ma_lpf1_get_heap_size(input_pConfig input_pHeapSizeInBytes)
+  audio.miniaudio\ma_lpf1_get_heap_size(input_pConfig input_pHeapSizeInBytes)
   ```
 
   **Implementation in header:** [miniaudio.h:47739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-47739) · [LMX adapter: audio.lm2:42790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42790)
@@ -2381,12 +2381,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_lpf1_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L50091)
+- [`audio.ma_lpf1_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L50091)
 
   **Call shape [`ma_lpf1_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L50091):**
 
   ```lm2
-  audio\miniaudio\ma_lpf1_get_latency(input_pLPF)
+  audio.miniaudio\ma_lpf1_get_latency(input_pLPF)
   ```
 
   **Implementation in header:** [miniaudio.h:47949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-47949) · [LMX adapter: audio.lm2:50085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50085)
@@ -2399,12 +2399,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_lpf1_init`](../../docs/core_catalog/bindings/audio.lm2#L42771)
+- [`audio.ma_lpf1_init`](../../docs/core_catalog/bindings/audio.lm2#L42771)
 
   **Call shape [`ma_lpf1_init`](../../docs/core_catalog/bindings/audio.lm2#L42771):**
 
   ```lm2
-  audio\miniaudio\ma_lpf1_init(input_pConfig input_pAllocationCallbacks input_pLPF)
+  audio.miniaudio\ma_lpf1_init(input_pConfig input_pAllocationCallbacks input_pLPF)
   ```
 
   **Implementation in header:** [miniaudio.h:47782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-47782) · [LMX adapter: audio.lm2:42759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42759)
@@ -2417,12 +2417,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_lpf1_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L42754)
+- [`audio.ma_lpf1_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L42754)
 
   **Call shape [`ma_lpf1_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L42754):**
 
   ```lm2
-  audio\miniaudio\ma_lpf1_init_preallocated(input_pConfig input_pHeap input_pLPF)
+  audio.miniaudio\ma_lpf1_init_preallocated(input_pConfig input_pHeap input_pLPF)
   ```
 
   **Implementation in header:** [miniaudio.h:47758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-47758) · [LMX adapter: audio.lm2:42742](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42742)
@@ -2435,12 +2435,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_lpf1_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46043)
+- [`audio.ma_lpf1_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46043)
 
   **Call shape [`ma_lpf1_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46043):**
 
   ```lm2
-  audio\miniaudio\ma_lpf1_process_pcm_frames(input_pLPF input_pFramesOut input_pFramesIn input_frameCount)
+  audio.miniaudio\ma_lpf1_process_pcm_frames(input_pLPF input_pFramesOut input_pFramesIn input_frameCount)
   ```
 
   **Implementation in header:** [miniaudio.h:47913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-47913) · [LMX adapter: audio.lm2:46029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46029)
@@ -2453,12 +2453,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_lpf1_reinit`](../../docs/core_catalog/bindings/audio.lm2#L42785)
+- [`audio.ma_lpf1_reinit`](../../docs/core_catalog/bindings/audio.lm2#L42785)
 
   **Call shape [`ma_lpf1_reinit`](../../docs/core_catalog/bindings/audio.lm2#L42785):**
 
   ```lm2
-  audio\miniaudio\ma_lpf1_reinit(input_pConfig input_pLPF)
+  audio.miniaudio\ma_lpf1_reinit(input_pConfig input_pLPF)
   ```
 
   **Implementation in header:** [miniaudio.h:47823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-47823) · [LMX adapter: audio.lm2:42776](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42776)
@@ -2471,12 +2471,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_lpf1_uninit`](../../docs/core_catalog/bindings/audio.lm2#L46056)
+- [`audio.ma_lpf1_uninit`](../../docs/core_catalog/bindings/audio.lm2#L46056)
 
   **Call shape [`ma_lpf1_uninit`](../../docs/core_catalog/bindings/audio.lm2#L46056):**
 
   ```lm2
-  audio\miniaudio\ma_lpf1_uninit(input_pLPF input_pAllocationCallbacks)
+  audio.miniaudio\ma_lpf1_uninit(input_pLPF input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [miniaudio.h:47812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-47812) · [LMX adapter: audio.lm2:46048](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46048)
@@ -2489,12 +2489,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_lpf2_clear_cache`](../../docs/core_catalog/bindings/audio.lm2#L51384)
+- [`audio.ma_lpf2_clear_cache`](../../docs/core_catalog/bindings/audio.lm2#L51384)
 
   **Call shape [`ma_lpf2_clear_cache`](../../docs/core_catalog/bindings/audio.lm2#L51384):**
 
   ```lm2
-  audio\miniaudio\ma_lpf2_clear_cache(input_pLPF)
+  audio.miniaudio\ma_lpf2_clear_cache(input_pLPF)
   ```
 
   **Implementation in header:** [miniaudio.h:48078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48078) · [LMX adapter: audio.lm2:51378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51378)
@@ -2507,12 +2507,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_lpf2_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40274)
+- [`audio.ma_lpf2_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40274)
 
   **Call shape [`ma_lpf2_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40274):**
 
   ```lm2
-  audio\miniaudio\ma_lpf2_config_init(input_format input_channels input_sampleRate input_cutoffFrequency input_q)
+  audio.miniaudio\ma_lpf2_config_init(input_format input_channels input_sampleRate input_cutoffFrequency input_q)
   ```
 
   **Implementation in header:** [miniaudio.h:47687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-47687) · [LMX adapter: audio.lm2:40263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40263)
@@ -2525,12 +2525,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_lpf2_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L42861)
+- [`audio.ma_lpf2_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L42861)
 
   **Call shape [`ma_lpf2_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L42861):**
 
   ```lm2
-  audio\miniaudio\ma_lpf2_get_heap_size(input_pConfig input_pHeapSizeInBytes)
+  audio.miniaudio\ma_lpf2_get_heap_size(input_pConfig input_pHeapSizeInBytes)
   ```
 
   **Implementation in header:** [miniaudio.h:47989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-47989) · [LMX adapter: audio.lm2:42852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42852)
@@ -2543,12 +2543,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_lpf2_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L50102)
+- [`audio.ma_lpf2_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L50102)
 
   **Call shape [`ma_lpf2_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L50102):**
 
   ```lm2
-  audio\miniaudio\ma_lpf2_get_latency(input_pLPF)
+  audio.miniaudio\ma_lpf2_get_latency(input_pLPF)
   ```
 
   **Implementation in header:** [miniaudio.h:48108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48108) · [LMX adapter: audio.lm2:50096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50096)
@@ -2561,12 +2561,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_lpf2_init`](../../docs/core_catalog/bindings/audio.lm2#L42833)
+- [`audio.ma_lpf2_init`](../../docs/core_catalog/bindings/audio.lm2#L42833)
 
   **Call shape [`ma_lpf2_init`](../../docs/core_catalog/bindings/audio.lm2#L42833):**
 
   ```lm2
-  audio\miniaudio\ma_lpf2_init(input_pConfig input_pAllocationCallbacks input_pLPF)
+  audio.miniaudio\ma_lpf2_init(input_pConfig input_pAllocationCallbacks input_pLPF)
   ```
 
   **Implementation in header:** [miniaudio.h:48021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48021) · [LMX adapter: audio.lm2:42821](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42821)
@@ -2579,12 +2579,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_lpf2_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L42816)
+- [`audio.ma_lpf2_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L42816)
 
   **Call shape [`ma_lpf2_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L42816):**
 
   ```lm2
-  audio\miniaudio\ma_lpf2_init_preallocated(input_pConfig input_pHeap input_pHPF)
+  audio.miniaudio\ma_lpf2_init_preallocated(input_pConfig input_pHeap input_pHPF)
   ```
 
   **Implementation in header:** [miniaudio.h:47997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-47997) · [LMX adapter: audio.lm2:42804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42804)
@@ -2597,12 +2597,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_lpf2_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46075)
+- [`audio.ma_lpf2_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46075)
 
   **Call shape [`ma_lpf2_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46075):**
 
   ```lm2
-  audio\miniaudio\ma_lpf2_process_pcm_frames(input_pLPF input_pFramesOut input_pFramesIn input_frameCount)
+  audio.miniaudio\ma_lpf2_process_pcm_frames(input_pLPF input_pFramesOut input_pFramesIn input_frameCount)
   ```
 
   **Implementation in header:** [miniaudio.h:48099](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48099) · [LMX adapter: audio.lm2:46061](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46061)
@@ -2615,12 +2615,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_lpf2_reinit`](../../docs/core_catalog/bindings/audio.lm2#L42847)
+- [`audio.ma_lpf2_reinit`](../../docs/core_catalog/bindings/audio.lm2#L42847)
 
   **Call shape [`ma_lpf2_reinit`](../../docs/core_catalog/bindings/audio.lm2#L42847):**
 
   ```lm2
-  audio\miniaudio\ma_lpf2_reinit(input_pConfig input_pLPF)
+  audio.miniaudio\ma_lpf2_reinit(input_pConfig input_pLPF)
   ```
 
   **Implementation in header:** [miniaudio.h:48060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48060) · [LMX adapter: audio.lm2:42838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42838)
@@ -2633,12 +2633,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_lpf2_uninit`](../../docs/core_catalog/bindings/audio.lm2#L46088)
+- [`audio.ma_lpf2_uninit`](../../docs/core_catalog/bindings/audio.lm2#L46088)
 
   **Call shape [`ma_lpf2_uninit`](../../docs/core_catalog/bindings/audio.lm2#L46088):**
 
   ```lm2
-  audio\miniaudio\ma_lpf2_uninit(input_pLPF input_pAllocationCallbacks)
+  audio.miniaudio\ma_lpf2_uninit(input_pLPF input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [miniaudio.h:48051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48051) · [LMX adapter: audio.lm2:46080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46080)
@@ -2651,12 +2651,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_lpf_clear_cache`](../../docs/core_catalog/bindings/audio.lm2#L51362)
+- [`audio.ma_lpf_clear_cache`](../../docs/core_catalog/bindings/audio.lm2#L51362)
 
   **Call shape [`ma_lpf_clear_cache`](../../docs/core_catalog/bindings/audio.lm2#L51362):**
 
   ```lm2
-  audio\miniaudio\ma_lpf_clear_cache(input_pLPF)
+  audio.miniaudio\ma_lpf_clear_cache(input_pLPF)
   ```
 
   **Implementation in header:** [miniaudio.h:48432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48432) · [LMX adapter: audio.lm2:51356](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51356)
@@ -2669,12 +2669,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_lpf_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40403)
+- [`audio.ma_lpf_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40403)
 
   **Call shape [`ma_lpf_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40403):**
 
   ```lm2
-  audio\miniaudio\ma_lpf_config_init(input_format input_channels input_sampleRate input_cutoffFrequency input_order)
+  audio.miniaudio\ma_lpf_config_init(input_format input_channels input_sampleRate input_cutoffFrequency input_order)
   ```
 
   **Implementation in header:** [miniaudio.h:48118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48118) · [LMX adapter: audio.lm2:40391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40391)
@@ -2687,12 +2687,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_lpf_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L42936)
+- [`audio.ma_lpf_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L42936)
 
   **Call shape [`ma_lpf_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L42936):**
 
   ```lm2
-  audio\miniaudio\ma_lpf_get_heap_size(input_pConfig input_pHeapSizeInBytes)
+  audio.miniaudio\ma_lpf_get_heap_size(input_pConfig input_pHeapSizeInBytes)
   ```
 
   <a id="worked-capi_c744461ae794c69f"></a>
@@ -2702,11 +2702,11 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   ```lm2
   SoftenTreble:
-      const: lowPass :@audio\miniaudio\ma_lpf_config
+      const: lowPass :@audio.miniaudio\ma_lpf_config
       return: int
       run:
           bytes :size_t 0
-          status :audio\miniaudio\ma_result audio\miniaudio\ma_lpf_get_heap_size(lowPass, @bytes)
+          status :audio.miniaudio\ma_result audio.miniaudio\ma_lpf_get_heap_size(lowPass, @bytes)
           if: status != 0
               return: 0
           return: bytes <= 512
@@ -2724,12 +2724,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_lpf_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L50080)
+- [`audio.ma_lpf_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L50080)
 
   **Call shape [`ma_lpf_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L50080):**
 
   ```lm2
-  audio\miniaudio\ma_lpf_get_latency(input_pLPF)
+  audio.miniaudio\ma_lpf_get_latency(input_pLPF)
   ```
 
   **Implementation in header:** [miniaudio.h:48546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48546) · [LMX adapter: audio.lm2:50074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50074)
@@ -2742,12 +2742,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_lpf_init`](../../docs/core_catalog/bindings/audio.lm2#L42895)
+- [`audio.ma_lpf_init`](../../docs/core_catalog/bindings/audio.lm2#L42895)
 
   **Call shape [`ma_lpf_init`](../../docs/core_catalog/bindings/audio.lm2#L42895):**
 
   ```lm2
-  audio\miniaudio\ma_lpf_init(input_pConfig input_pAllocationCallbacks input_pLPF)
+  audio.miniaudio\ma_lpf_init(input_pConfig input_pAllocationCallbacks input_pLPF)
   ```
 
   **Implementation in header:** [miniaudio.h:48375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48375) · [LMX adapter: audio.lm2:42883](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42883)
@@ -2760,12 +2760,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_lpf_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L42878)
+- [`audio.ma_lpf_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L42878)
 
   **Call shape [`ma_lpf_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L42878):**
 
   ```lm2
-  audio\miniaudio\ma_lpf_init_preallocated(input_pConfig input_pHeap input_pLPF)
+  audio.miniaudio\ma_lpf_init_preallocated(input_pConfig input_pHeap input_pLPF)
   ```
 
   **Implementation in header:** [miniaudio.h:48364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48364) · [LMX adapter: audio.lm2:42866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42866)
@@ -2778,7 +2778,7 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_lpf_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40763)
+- [`audio.ma_lpf_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40763)
 
   **Upstream usage excerpt:**
 
@@ -2803,7 +2803,7 @@ A filter is prepared from the sample rate and its coefficients or frequency para
   **Call shape [`ma_lpf_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40763):**
 
   ```lm2
-  audio\miniaudio\ma_lpf_node_config_init(input_channels input_sampleRate input_cutoffFrequency input_order)
+  audio.miniaudio\ma_lpf_node_config_init(input_channels input_sampleRate input_cutoffFrequency input_order)
   ```
 
   **Implementation in header:** [miniaudio.h:76018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76018) · [LMX adapter: audio.lm2:40753](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40753)
@@ -2816,7 +2816,7 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_lpf_node_init`](../../docs/core_catalog/bindings/audio.lm2#L46337)
+- [`audio.ma_lpf_node_init`](../../docs/core_catalog/bindings/audio.lm2#L46337)
 
   **Upstream usage excerpt:**
 
@@ -2841,7 +2841,7 @@ A filter is prepared from the sample rate and its coefficients or frequency para
   **Call shape [`ma_lpf_node_init`](../../docs/core_catalog/bindings/audio.lm2#L46337):**
 
   ```lm2
-  audio\miniaudio\ma_lpf_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pNode)
+  audio.miniaudio\ma_lpf_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pNode)
   ```
 
   **Implementation in header:** [miniaudio.h:76047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76047) · [LMX adapter: audio.lm2:46322](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46322)
@@ -2854,12 +2854,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_lpf_node_reinit`](../../docs/core_catalog/bindings/audio.lm2#L42922)
+- [`audio.ma_lpf_node_reinit`](../../docs/core_catalog/bindings/audio.lm2#L42922)
 
   **Call shape [`ma_lpf_node_reinit`](../../docs/core_catalog/bindings/audio.lm2#L42922):**
 
   ```lm2
-  audio\miniaudio\ma_lpf_node_reinit(input_pConfig input_pNode)
+  audio.miniaudio\ma_lpf_node_reinit(input_pConfig input_pNode)
   ```
 
   **Implementation in header:** [miniaudio.h:76084](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76084) · [LMX adapter: audio.lm2:42914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42914)
@@ -2872,7 +2872,7 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_lpf_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L46100)
+- [`audio.ma_lpf_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L46100)
 
   **Upstream usage excerpt:**
 
@@ -2897,7 +2897,7 @@ A filter is prepared from the sample rate and its coefficients or frequency para
   **Call shape [`ma_lpf_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L46100):**
 
   ```lm2
-  audio\miniaudio\ma_lpf_node_uninit(input_pNode input_pAllocationCallbacks)
+  audio.miniaudio\ma_lpf_node_uninit(input_pNode input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [miniaudio.h:76095](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76095) · [LMX adapter: audio.lm2:46093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46093)
@@ -2910,12 +2910,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_lpf_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46119)
+- [`audio.ma_lpf_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46119)
 
   **Call shape [`ma_lpf_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46119):**
 
   ```lm2
-  audio\miniaudio\ma_lpf_process_pcm_frames(input_pLPF input_pFramesOut input_pFramesIn input_frameCount)
+  audio.miniaudio\ma_lpf_process_pcm_frames(input_pLPF input_pFramesOut input_pFramesIn input_frameCount)
   ```
 
   **Implementation in header:** [miniaudio.h:48488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48488) · [LMX adapter: audio.lm2:46105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46105)
@@ -2928,12 +2928,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_lpf_reinit`](../../docs/core_catalog/bindings/audio.lm2#L42909)
+- [`audio.ma_lpf_reinit`](../../docs/core_catalog/bindings/audio.lm2#L42909)
 
   **Call shape [`ma_lpf_reinit`](../../docs/core_catalog/bindings/audio.lm2#L42909):**
 
   ```lm2
-  audio\miniaudio\ma_lpf_reinit(input_pConfig input_pLPF)
+  audio.miniaudio\ma_lpf_reinit(input_pConfig input_pLPF)
   ```
 
   **Implementation in header:** [miniaudio.h:48427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48427) · [LMX adapter: audio.lm2:42900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42900)
@@ -2946,12 +2946,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_lpf_uninit`](../../docs/core_catalog/bindings/audio.lm2#L46132)
+- [`audio.ma_lpf_uninit`](../../docs/core_catalog/bindings/audio.lm2#L46132)
 
   **Call shape [`ma_lpf_uninit`](../../docs/core_catalog/bindings/audio.lm2#L46132):**
 
   ```lm2
-  audio\miniaudio\ma_lpf_uninit(input_pLPF input_pAllocationCallbacks)
+  audio.miniaudio\ma_lpf_uninit(input_pLPF input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [miniaudio.h:48405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-48405) · [LMX adapter: audio.lm2:46124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46124)
@@ -2975,12 +2975,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 | `frequency`, `q` | Cutoff/center frequency in Hz, gain in dB, quality factor `q` or shelf slope. |
 | `pConfig`, `pAllocationCallbacks`, `pHeap`, `pHeapSizeInBytes` | `pConfig` provides settings. `pAllocationCallbacks` controls allocation; preallocated-heap variants first query the size through `pHeapSizeInBytes`. |
 
-- [`audio\ma_notch2_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40289)
+- [`audio.ma_notch2_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40289)
 
   **Call shape [`ma_notch2_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40289):**
 
   ```lm2
-  audio\miniaudio\ma_notch2_config_init(input_format input_channels input_sampleRate input_q input_frequency)
+  audio.miniaudio\ma_notch2_config_init(input_format input_channels input_sampleRate input_q input_frequency)
   ```
 
   **Implementation in header:** [miniaudio.h:49870](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-49870) · [LMX adapter: audio.lm2:40278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40278)
@@ -2993,12 +2993,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_notch2_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L43140)
+- [`audio.ma_notch2_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L43140)
 
   **Call shape [`ma_notch2_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L43140):**
 
   ```lm2
-  audio\miniaudio\ma_notch2_get_heap_size(input_pConfig input_pHeapSizeInBytes)
+  audio.miniaudio\ma_notch2_get_heap_size(input_pConfig input_pHeapSizeInBytes)
   ```
 
   <a id="worked-capi_ff861ef6b2869495"></a>
@@ -3008,11 +3008,11 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   ```lm2
   RejectHum:
-      const: notch :@audio\miniaudio\ma_notch2_config
+      const: notch :@audio.miniaudio\ma_notch2_config
       return: int
       run:
           bytes :size_t 0
-          status :audio\miniaudio\ma_result audio\miniaudio\ma_notch2_get_heap_size(notch, @bytes)
+          status :audio.miniaudio\ma_result audio.miniaudio\ma_notch2_get_heap_size(notch, @bytes)
           if: status != 0
               return: 0
           return: bytes <= 64
@@ -3030,12 +3030,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_notch2_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L50187)
+- [`audio.ma_notch2_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L50187)
 
   **Call shape [`ma_notch2_get_latency`](../../docs/core_catalog/bindings/audio.lm2#L50187):**
 
   ```lm2
-  audio\miniaudio\ma_notch2_get_latency(input_pFilter)
+  audio.miniaudio\ma_notch2_get_latency(input_pFilter)
   ```
 
   **Implementation in header:** [miniaudio.h:50027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50027) · [LMX adapter: audio.lm2:50181](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50181)
@@ -3048,12 +3048,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_notch2_init`](../../docs/core_catalog/bindings/audio.lm2#L43112)
+- [`audio.ma_notch2_init`](../../docs/core_catalog/bindings/audio.lm2#L43112)
 
   **Call shape [`ma_notch2_init`](../../docs/core_catalog/bindings/audio.lm2#L43112):**
 
   ```lm2
-  audio\miniaudio\ma_notch2_init(input_pConfig input_pAllocationCallbacks input_pFilter)
+  audio.miniaudio\ma_notch2_init(input_pConfig input_pAllocationCallbacks input_pFilter)
   ```
 
   **Implementation in header:** [miniaudio.h:49951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-49951) · [LMX adapter: audio.lm2:43100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43100)
@@ -3066,12 +3066,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_notch2_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L43095)
+- [`audio.ma_notch2_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L43095)
 
   **Call shape [`ma_notch2_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L43095):**
 
   ```lm2
-  audio\miniaudio\ma_notch2_init_preallocated(input_pConfig input_pHeap input_pFilter)
+  audio.miniaudio\ma_notch2_init_preallocated(input_pConfig input_pHeap input_pFilter)
   ```
 
   **Implementation in header:** [miniaudio.h:49927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-49927) · [LMX adapter: audio.lm2:43083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43083)
@@ -3084,12 +3084,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_notch2_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46646)
+- [`audio.ma_notch2_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46646)
 
   **Call shape [`ma_notch2_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46646):**
 
   ```lm2
-  audio\miniaudio\ma_notch2_process_pcm_frames(input_pFilter input_pFramesOut input_pFramesIn input_frameCount)
+  audio.miniaudio\ma_notch2_process_pcm_frames(input_pFilter input_pFramesOut input_pFramesIn input_frameCount)
   ```
 
   **Implementation in header:** [miniaudio.h:50018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50018) · [LMX adapter: audio.lm2:46632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46632)
@@ -3102,12 +3102,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_notch2_reinit`](../../docs/core_catalog/bindings/audio.lm2#L43126)
+- [`audio.ma_notch2_reinit`](../../docs/core_catalog/bindings/audio.lm2#L43126)
 
   **Call shape [`ma_notch2_reinit`](../../docs/core_catalog/bindings/audio.lm2#L43126):**
 
   ```lm2
-  audio\miniaudio\ma_notch2_reinit(input_pConfig input_pFilter)
+  audio.miniaudio\ma_notch2_reinit(input_pConfig input_pFilter)
   ```
 
   **Implementation in header:** [miniaudio.h:49990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-49990) · [LMX adapter: audio.lm2:43117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43117)
@@ -3120,12 +3120,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_notch2_uninit`](../../docs/core_catalog/bindings/audio.lm2#L46659)
+- [`audio.ma_notch2_uninit`](../../docs/core_catalog/bindings/audio.lm2#L46659)
 
   **Call shape [`ma_notch2_uninit`](../../docs/core_catalog/bindings/audio.lm2#L46659):**
 
   ```lm2
-  audio\miniaudio\ma_notch2_uninit(input_pFilter input_pAllocationCallbacks)
+  audio.miniaudio\ma_notch2_uninit(input_pFilter input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [miniaudio.h:49981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-49981) · [LMX adapter: audio.lm2:46651](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46651)
@@ -3138,12 +3138,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_notch_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40677)
+- [`audio.ma_notch_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40677)
 
   **Call shape [`ma_notch_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40677):**
 
   ```lm2
-  audio\miniaudio\ma_notch_node_config_init(input_channels input_sampleRate input_q input_frequency)
+  audio.miniaudio\ma_notch_node_config_init(input_channels input_sampleRate input_q input_frequency)
   ```
 
   **Implementation in header:** [miniaudio.h:76301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76301) · [LMX adapter: audio.lm2:40668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40668)
@@ -3156,12 +3156,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_notch_node_init`](../../docs/core_catalog/bindings/audio.lm2#L46414)
+- [`audio.ma_notch_node_init`](../../docs/core_catalog/bindings/audio.lm2#L46414)
 
   **Call shape [`ma_notch_node_init`](../../docs/core_catalog/bindings/audio.lm2#L46414):**
 
   ```lm2
-  audio\miniaudio\ma_notch_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pNode)
+  audio.miniaudio\ma_notch_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pNode)
   ```
 
   **Implementation in header:** [miniaudio.h:76330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76330) · [LMX adapter: audio.lm2:46399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46399)
@@ -3174,12 +3174,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_notch_node_reinit`](../../docs/core_catalog/bindings/audio.lm2#L43153)
+- [`audio.ma_notch_node_reinit`](../../docs/core_catalog/bindings/audio.lm2#L43153)
 
   **Call shape [`ma_notch_node_reinit`](../../docs/core_catalog/bindings/audio.lm2#L43153):**
 
   ```lm2
-  audio\miniaudio\ma_notch_node_reinit(input_pConfig input_pNode)
+  audio.miniaudio\ma_notch_node_reinit(input_pConfig input_pNode)
   ```
 
   **Implementation in header:** [miniaudio.h:76367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76367) · [LMX adapter: audio.lm2:43145](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43145)
@@ -3192,12 +3192,12 @@ A filter is prepared from the sample rate and its coefficients or frequency para
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\ma_notch_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L46671)
+- [`audio.ma_notch_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L46671)
 
   **Call shape [`ma_notch_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L46671):**
 
   ```lm2
-  audio\miniaudio\ma_notch_node_uninit(input_pNode input_pAllocationCallbacks)
+  audio.miniaudio\ma_notch_node_uninit(input_pNode input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [miniaudio.h:76378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76378) · [LMX adapter: audio.lm2:46664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46664)

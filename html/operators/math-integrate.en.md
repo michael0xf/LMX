@@ -43,12 +43,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 | `alpha`, `beta`, `option` | Weight-function parameters and quadrature-rule variant. |
 | `expon` | Monomial exponent array for the n coordinates. |
 
-- [`math\integrate\lmx_stroud_cn_geg_00_1`](../../docs/core_catalog/bindings/math.lm2#L6090)
+- [`math.integrate\lmx_stroud_cn_geg_00_1`](../../docs/core_catalog/bindings/math.lm2#L6090)
 
   **Call shape [`lmx_stroud_cn_geg_00_1`](../../docs/core_catalog/bindings/math.lm2#L6090):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_cn_geg_00_1(input_n input_alpha input_o input_x input_w)
+  math.integrate\stroud_rule\lmx_stroud_cn_geg_00_1(input_n input_alpha input_o input_x input_w)
   ```
 
   **C implementation:** [stroud_rule.c:3543 (cn_geg_00_1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-3543)
@@ -61,12 +61,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_cn_geg_00_1_size`](../../docs/core_catalog/bindings/math.lm2#L5651)
+- [`math.integrate\lmx_stroud_cn_geg_00_1_size`](../../docs/core_catalog/bindings/math.lm2#L5651)
 
   **Call shape [`lmx_stroud_cn_geg_00_1_size`](../../docs/core_catalog/bindings/math.lm2#L5651):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_cn_geg_00_1_size(input_n input_alpha)
+  math.integrate\stroud_rule\lmx_stroud_cn_geg_00_1_size(input_n input_alpha)
   ```
 
   **C implementation:** [stroud_rule.c:3620 (cn_geg_00_1_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-3620)
@@ -79,12 +79,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_cn_geg_01_1`](../../docs/core_catalog/bindings/math.lm2#L6099)
+- [`math.integrate\lmx_stroud_cn_geg_01_1`](../../docs/core_catalog/bindings/math.lm2#L6099)
 
   **Call shape [`lmx_stroud_cn_geg_01_1`](../../docs/core_catalog/bindings/math.lm2#L6099):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_cn_geg_01_1(input_n input_alpha input_o input_x input_w)
+  math.integrate\stroud_rule\lmx_stroud_cn_geg_01_1(input_n input_alpha input_o input_x input_w)
   ```
 
   **C implementation:** [stroud_rule.c:3680 (cn_geg_01_1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-3680)
@@ -97,12 +97,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_cn_geg_01_1_size`](../../docs/core_catalog/bindings/math.lm2#L5657)
+- [`math.integrate\lmx_stroud_cn_geg_01_1_size`](../../docs/core_catalog/bindings/math.lm2#L5657)
 
   **Call shape [`lmx_stroud_cn_geg_01_1_size`](../../docs/core_catalog/bindings/math.lm2#L5657):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_cn_geg_01_1_size(input_n input_alpha)
+  math.integrate\stroud_rule\lmx_stroud_cn_geg_01_1_size(input_n input_alpha)
   ```
 
   **C implementation:** [stroud_rule.c:3767 (cn_geg_01_1_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-3767)
@@ -115,12 +115,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_cn_geg_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L6108)
+- [`math.integrate\lmx_stroud_cn_geg_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L6108)
 
   **Call shape [`lmx_stroud_cn_geg_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L6108):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_cn_geg_02_xiu(input_n input_alpha input_o input_x input_w)
+  math.integrate\stroud_rule\lmx_stroud_cn_geg_02_xiu(input_n input_alpha input_o input_x input_w)
   ```
 
   **C implementation:** [stroud_rule.c:3827 (cn_geg_02_xiu)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-3827)
@@ -133,12 +133,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_cn_geg_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L5663)
+- [`math.integrate\lmx_stroud_cn_geg_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L5663)
 
   **Call shape [`lmx_stroud_cn_geg_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L5663):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_cn_geg_02_xiu_size(input_n input_alpha)
+  math.integrate\stroud_rule\lmx_stroud_cn_geg_02_xiu_size(input_n input_alpha)
   ```
 
   **C implementation:** [stroud_rule.c:3948 (cn_geg_02_xiu_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-3948)
@@ -151,12 +151,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_cn_geg_03_xiu`](../../docs/core_catalog/bindings/math.lm2#L6117)
+- [`math.integrate\lmx_stroud_cn_geg_03_xiu`](../../docs/core_catalog/bindings/math.lm2#L6117)
 
   **Call shape [`lmx_stroud_cn_geg_03_xiu`](../../docs/core_catalog/bindings/math.lm2#L6117):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_cn_geg_03_xiu(input_n input_alpha input_o input_x input_w)
+  math.integrate\stroud_rule\lmx_stroud_cn_geg_03_xiu(input_n input_alpha input_o input_x input_w)
   ```
 
   **C implementation:** [stroud_rule.c:4017 (cn_geg_03_xiu)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-4017)
@@ -169,12 +169,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_cn_geg_03_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L5669)
+- [`math.integrate\lmx_stroud_cn_geg_03_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L5669)
 
   **Call shape [`lmx_stroud_cn_geg_03_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L5669):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_cn_geg_03_xiu_size(input_n input_alpha)
+  math.integrate\stroud_rule\lmx_stroud_cn_geg_03_xiu_size(input_n input_alpha)
   ```
 
   **C implementation:** [stroud_rule.c:4127 (cn_geg_03_xiu_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-4127)
@@ -187,12 +187,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_cn_geg_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L6061)
+- [`math.integrate\lmx_stroud_cn_geg_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L6061)
 
   **Call shape [`lmx_stroud_cn_geg_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L6061):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_cn_geg_monomial_integral(input_n input_alpha input_expon)
+  math.integrate\stroud_rule\lmx_stroud_cn_geg_monomial_integral(input_n input_alpha input_expon)
   ```
 
   **C implementation:** [stroud_rule.c:4196 (cn_geg_monomial_integral)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-4196)
@@ -205,12 +205,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_cn_jac_00_1`](../../docs/core_catalog/bindings/math.lm2#L6025)
+- [`math.integrate\lmx_stroud_cn_jac_00_1`](../../docs/core_catalog/bindings/math.lm2#L6025)
 
   **Call shape [`lmx_stroud_cn_jac_00_1`](../../docs/core_catalog/bindings/math.lm2#L6025):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_cn_jac_00_1(input_n input_alpha input_beta input_o input_x input_w)
+  math.integrate\stroud_rule\lmx_stroud_cn_jac_00_1(input_n input_alpha input_beta input_o input_x input_w)
   ```
 
   **C implementation:** [stroud_rule.c:4264 (cn_jac_00_1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-4264)
@@ -223,12 +223,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_cn_jac_00_1_size`](../../docs/core_catalog/bindings/math.lm2#L5913)
+- [`math.integrate\lmx_stroud_cn_jac_00_1_size`](../../docs/core_catalog/bindings/math.lm2#L5913)
 
   **Call shape [`lmx_stroud_cn_jac_00_1_size`](../../docs/core_catalog/bindings/math.lm2#L5913):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_cn_jac_00_1_size(input_n input_alpha input_beta)
+  math.integrate\stroud_rule\lmx_stroud_cn_jac_00_1_size(input_n input_alpha input_beta)
   ```
 
   **C implementation:** [stroud_rule.c:4350 (cn_jac_00_1_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-4350)
@@ -241,12 +241,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_cn_jac_01_1`](../../docs/core_catalog/bindings/math.lm2#L6036)
+- [`math.integrate\lmx_stroud_cn_jac_01_1`](../../docs/core_catalog/bindings/math.lm2#L6036)
 
   **Call shape [`lmx_stroud_cn_jac_01_1`](../../docs/core_catalog/bindings/math.lm2#L6036):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_cn_jac_01_1(input_n input_alpha input_beta input_o input_x input_w)
+  math.integrate\stroud_rule\lmx_stroud_cn_jac_01_1(input_n input_alpha input_beta input_o input_x input_w)
   ```
 
   **C implementation:** [stroud_rule.c:4418 (cn_jac_01_1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-4418)
@@ -259,12 +259,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_cn_jac_01_1_size`](../../docs/core_catalog/bindings/math.lm2#L5921)
+- [`math.integrate\lmx_stroud_cn_jac_01_1_size`](../../docs/core_catalog/bindings/math.lm2#L5921)
 
   **Call shape [`lmx_stroud_cn_jac_01_1_size`](../../docs/core_catalog/bindings/math.lm2#L5921):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_cn_jac_01_1_size(input_n input_alpha input_beta)
+  math.integrate\stroud_rule\lmx_stroud_cn_jac_01_1_size(input_n input_alpha input_beta)
   ```
 
   **C implementation:** [stroud_rule.c:4514 (cn_jac_01_1_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-4514)
@@ -277,12 +277,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_cn_jac_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L6047)
+- [`math.integrate\lmx_stroud_cn_jac_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L6047)
 
   **Call shape [`lmx_stroud_cn_jac_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L6047):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_cn_jac_02_xiu(input_n input_alpha input_beta input_o input_x input_w)
+  math.integrate\stroud_rule\lmx_stroud_cn_jac_02_xiu(input_n input_alpha input_beta input_o input_x input_w)
   ```
 
   **C implementation:** [stroud_rule.c:4582 (cn_jac_02_xiu)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-4582)
@@ -295,12 +295,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_cn_jac_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L5929)
+- [`math.integrate\lmx_stroud_cn_jac_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L5929)
 
   **Call shape [`lmx_stroud_cn_jac_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L5929):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_cn_jac_02_xiu_size(input_n input_alpha input_beta)
+  math.integrate\stroud_rule\lmx_stroud_cn_jac_02_xiu_size(input_n input_alpha input_beta)
   ```
 
   **C implementation:** [stroud_rule.c:4713 (cn_jac_02_xiu_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-4713)
@@ -313,12 +313,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_cn_jac_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L6007)
+- [`math.integrate\lmx_stroud_cn_jac_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L6007)
 
   **Call shape [`lmx_stroud_cn_jac_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L6007):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_cn_jac_monomial_integral(input_n input_alpha input_beta input_expon)
+  math.integrate\stroud_rule\lmx_stroud_cn_jac_monomial_integral(input_n input_alpha input_beta input_expon)
   ```
 
   **C implementation:** [stroud_rule.c:4790 (cn_jac_monomial_integral)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-4790)
@@ -331,12 +331,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_cn_leg_01_1`](../../docs/core_catalog/bindings/math.lm2#L6263)
+- [`math.integrate\lmx_stroud_cn_leg_01_1`](../../docs/core_catalog/bindings/math.lm2#L6263)
 
   **Call shape [`lmx_stroud_cn_leg_01_1`](../../docs/core_catalog/bindings/math.lm2#L6263):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_cn_leg_01_1(input_n input_o input_x input_w)
+  math.integrate\stroud_rule\lmx_stroud_cn_leg_01_1(input_n input_o input_x input_w)
   ```
 
   **C implementation:** [stroud_rule.c:4846 (cn_leg_01_1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-4846)
@@ -349,12 +349,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_cn_leg_01_1_size`](../../docs/core_catalog/bindings/math.lm2#L4863)
+- [`math.integrate\lmx_stroud_cn_leg_01_1_size`](../../docs/core_catalog/bindings/math.lm2#L4863)
 
   **Call shape [`lmx_stroud_cn_leg_01_1_size`](../../docs/core_catalog/bindings/math.lm2#L4863):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_cn_leg_01_1_size(input_n)
+  math.integrate\stroud_rule\lmx_stroud_cn_leg_01_1_size(input_n)
   ```
 
   **C implementation:** [stroud_rule.c:4910 (cn_leg_01_1_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-4910)
@@ -367,12 +367,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_cn_leg_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L6271)
+- [`math.integrate\lmx_stroud_cn_leg_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L6271)
 
   **Call shape [`lmx_stroud_cn_leg_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L6271):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_cn_leg_02_xiu(input_n input_o input_x input_w)
+  math.integrate\stroud_rule\lmx_stroud_cn_leg_02_xiu(input_n input_o input_x input_w)
   ```
 
   **C implementation:** [stroud_rule.c:4957 (cn_leg_02_xiu)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-4957)
@@ -385,12 +385,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_cn_leg_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L4868)
+- [`math.integrate\lmx_stroud_cn_leg_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L4868)
 
   **Call shape [`lmx_stroud_cn_leg_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L4868):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_cn_leg_02_xiu_size(input_n)
+  math.integrate\stroud_rule\lmx_stroud_cn_leg_02_xiu_size(input_n)
   ```
 
   **C implementation:** [stroud_rule.c:5066 (cn_leg_02_xiu_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-5066)
@@ -403,12 +403,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_cn_leg_03_1`](../../docs/core_catalog/bindings/math.lm2#L6279)
+- [`math.integrate\lmx_stroud_cn_leg_03_1`](../../docs/core_catalog/bindings/math.lm2#L6279)
 
   **Call shape [`lmx_stroud_cn_leg_03_1`](../../docs/core_catalog/bindings/math.lm2#L6279):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_cn_leg_03_1(input_n input_o input_x input_w)
+  math.integrate\stroud_rule\lmx_stroud_cn_leg_03_1(input_n input_o input_x input_w)
   ```
 
   **C implementation:** [stroud_rule.c:5122 (cn_leg_03_1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-5122)
@@ -438,8 +438,8 @@ The weight is part of the integral's definition. Use a rule and region designed 
           double:
               integral := 0
               mass := 0
-          Standard\assert(math\integrate\lmx_stroud_cn_leg_03_1_size(2) = 4)
-          math\integrate\lmx_stroud_cn_leg_03_1(2 4 @nodes[0] @weights[0])
+          Standard\assert(math.integrate\lmx_stroud_cn_leg_03_1_size(2) = 4)
+          math.integrate\lmx_stroud_cn_leg_03_1(2 4 @nodes[0] @weights[0])
           i :int 0
           while: i < 4
               double:
@@ -448,8 +448,8 @@ The weight is part of the integral's definition. Use a rule and region designed 
               integral := integral + weights[i] * (x * x + y * y)
               mass := mass + weights[i]
               i := i + 1
-          Standard\assert(math\fabs(mass - 4) < 1e-12)
-          Standard\assert(math\fabs(integral - 8.0 / 3.0) < 1e-12)
+          Standard\assert(math.fabs(mass - 4) < 1e-12)
+          Standard\assert(math.fabs(integral - 8.0 / 3.0) < 1e-12)
           Standard\puts("square area = 4; integral (x^2+y^2) = 8/3")
           return: 0
   ```
@@ -458,12 +458,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_square_energy_integral.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_square_energy_integral.lm3&lang=en&ref=main#line-1)
 
-- [`math\integrate\lmx_stroud_cn_leg_03_1_size`](../../docs/core_catalog/bindings/math.lm2#L4873)
+- [`math.integrate\lmx_stroud_cn_leg_03_1_size`](../../docs/core_catalog/bindings/math.lm2#L4873)
 
   **Call shape [`lmx_stroud_cn_leg_03_1_size`](../../docs/core_catalog/bindings/math.lm2#L4873):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_cn_leg_03_1_size(input_n)
+  math.integrate\stroud_rule\lmx_stroud_cn_leg_03_1_size(input_n)
   ```
 
   **C implementation:** [stroud_rule.c:5227 (cn_leg_03_1_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-5227)
@@ -476,12 +476,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_cn_leg_03_xiu`](../../docs/core_catalog/bindings/math.lm2#L6287)
+- [`math.integrate\lmx_stroud_cn_leg_03_xiu`](../../docs/core_catalog/bindings/math.lm2#L6287)
 
   **Call shape [`lmx_stroud_cn_leg_03_xiu`](../../docs/core_catalog/bindings/math.lm2#L6287):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_cn_leg_03_xiu(input_n input_o input_x input_w)
+  math.integrate\stroud_rule\lmx_stroud_cn_leg_03_xiu(input_n input_o input_x input_w)
   ```
 
   **C implementation:** [stroud_rule.c:5284 (cn_leg_03_xiu)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-5284)
@@ -494,12 +494,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_cn_leg_03_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L4878)
+- [`math.integrate\lmx_stroud_cn_leg_03_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L4878)
 
   **Call shape [`lmx_stroud_cn_leg_03_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L4878):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_cn_leg_03_xiu_size(input_n)
+  math.integrate\stroud_rule\lmx_stroud_cn_leg_03_xiu_size(input_n)
   ```
 
   **C implementation:** [stroud_rule.c:5383 (cn_leg_03_xiu_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-5383)
@@ -512,12 +512,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_cn_leg_05_1`](../../docs/core_catalog/bindings/math.lm2#L6561)
+- [`math.integrate\lmx_stroud_cn_leg_05_1`](../../docs/core_catalog/bindings/math.lm2#L6561)
 
   **Call shape [`lmx_stroud_cn_leg_05_1`](../../docs/core_catalog/bindings/math.lm2#L6561):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_cn_leg_05_1(input_n input_option input_o input_x input_w)
+  math.integrate\stroud_rule\lmx_stroud_cn_leg_05_1(input_n input_option input_o input_x input_w)
   ```
 
   **C implementation:** [stroud_rule.c:5439 (cn_leg_05_1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-5439)
@@ -530,12 +530,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_cn_leg_05_1_size`](../../docs/core_catalog/bindings/math.lm2#L4883)
+- [`math.integrate\lmx_stroud_cn_leg_05_1_size`](../../docs/core_catalog/bindings/math.lm2#L4883)
 
   **Call shape [`lmx_stroud_cn_leg_05_1_size`](../../docs/core_catalog/bindings/math.lm2#L4883):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_cn_leg_05_1_size(input_n)
+  math.integrate\stroud_rule\lmx_stroud_cn_leg_05_1_size(input_n)
   ```
 
   **C implementation:** [stroud_rule.c:5662 (cn_leg_05_1_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-5662)
@@ -548,12 +548,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_cn_leg_05_2`](../../docs/core_catalog/bindings/math.lm2#L6295)
+- [`math.integrate\lmx_stroud_cn_leg_05_2`](../../docs/core_catalog/bindings/math.lm2#L6295)
 
   **Call shape [`lmx_stroud_cn_leg_05_2`](../../docs/core_catalog/bindings/math.lm2#L6295):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_cn_leg_05_2(input_n input_o input_x input_w)
+  math.integrate\stroud_rule\lmx_stroud_cn_leg_05_2(input_n input_o input_x input_w)
   ```
 
   **C implementation:** [stroud_rule.c:5719 (cn_leg_05_2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-5719)
@@ -566,12 +566,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_cn_leg_05_2_size`](../../docs/core_catalog/bindings/math.lm2#L4888)
+- [`math.integrate\lmx_stroud_cn_leg_05_2_size`](../../docs/core_catalog/bindings/math.lm2#L4888)
 
   **Call shape [`lmx_stroud_cn_leg_05_2_size`](../../docs/core_catalog/bindings/math.lm2#L4888):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_cn_leg_05_2_size(input_n)
+  math.integrate\stroud_rule\lmx_stroud_cn_leg_05_2_size(input_n)
   ```
 
   **C implementation:** [stroud_rule.c:5875 (cn_leg_05_2_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-5875)
@@ -584,12 +584,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_cn_leg_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L6167)
+- [`math.integrate\lmx_stroud_cn_leg_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L6167)
 
   **Call shape [`lmx_stroud_cn_leg_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L6167):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_cn_leg_monomial_integral(input_n input_expon)
+  math.integrate\stroud_rule\lmx_stroud_cn_leg_monomial_integral(input_n input_expon)
   ```
 
   **C implementation:** [stroud_rule.c:5932 (cn_leg_monomial_integral)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-5932)
@@ -602,12 +602,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_en_r2_01_1`](../../docs/core_catalog/bindings/math.lm2#L6303)
+- [`math.integrate\lmx_stroud_en_r2_01_1`](../../docs/core_catalog/bindings/math.lm2#L6303)
 
   **Call shape [`lmx_stroud_en_r2_01_1`](../../docs/core_catalog/bindings/math.lm2#L6303):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_en_r2_01_1(input_n input_o input_x input_w)
+  math.integrate\stroud_rule\lmx_stroud_en_r2_01_1(input_n input_o input_x input_w)
   ```
 
   **C implementation:** [stroud_rule.c:6856 (en_r2_01_1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-6856)
@@ -620,12 +620,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_en_r2_01_1_size`](../../docs/core_catalog/bindings/math.lm2#L4893)
+- [`math.integrate\lmx_stroud_en_r2_01_1_size`](../../docs/core_catalog/bindings/math.lm2#L4893)
 
   **Call shape [`lmx_stroud_en_r2_01_1_size`](../../docs/core_catalog/bindings/math.lm2#L4893):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_en_r2_01_1_size(input_n)
+  math.integrate\stroud_rule\lmx_stroud_en_r2_01_1_size(input_n)
   ```
 
   **C implementation:** [stroud_rule.c:6925 (en_r2_01_1_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-6925)
@@ -638,12 +638,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_en_r2_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L6311)
+- [`math.integrate\lmx_stroud_en_r2_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L6311)
 
   **Call shape [`lmx_stroud_en_r2_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L6311):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_en_r2_02_xiu(input_n input_o input_x input_w)
+  math.integrate\stroud_rule\lmx_stroud_en_r2_02_xiu(input_n input_o input_x input_w)
   ```
 
   **C implementation:** [stroud_rule.c:6974 (en_r2_02_xiu)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-6974)
@@ -656,12 +656,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_en_r2_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L4898)
+- [`math.integrate\lmx_stroud_en_r2_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L4898)
 
   **Call shape [`lmx_stroud_en_r2_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L4898):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_en_r2_02_xiu_size(input_n)
+  math.integrate\stroud_rule\lmx_stroud_en_r2_02_xiu_size(input_n)
   ```
 
   **C implementation:** [stroud_rule.c:7081 (en_r2_02_xiu_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-7081)
@@ -674,12 +674,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_en_r2_03_1`](../../docs/core_catalog/bindings/math.lm2#L6319)
+- [`math.integrate\lmx_stroud_en_r2_03_1`](../../docs/core_catalog/bindings/math.lm2#L6319)
 
   **Call shape [`lmx_stroud_en_r2_03_1`](../../docs/core_catalog/bindings/math.lm2#L6319):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_en_r2_03_1(input_n input_o input_x input_w)
+  math.integrate\stroud_rule\lmx_stroud_en_r2_03_1(input_n input_o input_x input_w)
   ```
 
   **C implementation:** [stroud_rule.c:7129 (en_r2_03_1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-7129)
@@ -692,12 +692,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_en_r2_03_1_size`](../../docs/core_catalog/bindings/math.lm2#L4903)
+- [`math.integrate\lmx_stroud_en_r2_03_1_size`](../../docs/core_catalog/bindings/math.lm2#L4903)
 
   **Call shape [`lmx_stroud_en_r2_03_1_size`](../../docs/core_catalog/bindings/math.lm2#L4903):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_en_r2_03_1_size(input_n)
+  math.integrate\stroud_rule\lmx_stroud_en_r2_03_1_size(input_n)
   ```
 
   **C implementation:** [stroud_rule.c:7212 (en_r2_03_1_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-7212)
@@ -710,12 +710,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_en_r2_03_2`](../../docs/core_catalog/bindings/math.lm2#L6327)
+- [`math.integrate\lmx_stroud_en_r2_03_2`](../../docs/core_catalog/bindings/math.lm2#L6327)
 
   **Call shape [`lmx_stroud_en_r2_03_2`](../../docs/core_catalog/bindings/math.lm2#L6327):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_en_r2_03_2(input_n input_o input_x input_w)
+  math.integrate\stroud_rule\lmx_stroud_en_r2_03_2(input_n input_o input_x input_w)
   ```
 
   **C implementation:** [stroud_rule.c:7261 (en_r2_03_2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-7261)
@@ -728,12 +728,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_en_r2_03_2_size`](../../docs/core_catalog/bindings/math.lm2#L4908)
+- [`math.integrate\lmx_stroud_en_r2_03_2_size`](../../docs/core_catalog/bindings/math.lm2#L4908)
 
   **Call shape [`lmx_stroud_en_r2_03_2_size`](../../docs/core_catalog/bindings/math.lm2#L4908):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_en_r2_03_2_size(input_n)
+  math.integrate\stroud_rule\lmx_stroud_en_r2_03_2_size(input_n)
   ```
 
   **C implementation:** [stroud_rule.c:7367 (en_r2_03_2_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-7367)
@@ -746,12 +746,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_en_r2_03_xiu`](../../docs/core_catalog/bindings/math.lm2#L6335)
+- [`math.integrate\lmx_stroud_en_r2_03_xiu`](../../docs/core_catalog/bindings/math.lm2#L6335)
 
   **Call shape [`lmx_stroud_en_r2_03_xiu`](../../docs/core_catalog/bindings/math.lm2#L6335):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_en_r2_03_xiu(input_n input_o input_x input_w)
+  math.integrate\stroud_rule\lmx_stroud_en_r2_03_xiu(input_n input_o input_x input_w)
   ```
 
   **C implementation:** [stroud_rule.c:7416 (en_r2_03_xiu)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-7416)
@@ -764,12 +764,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_en_r2_03_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L4913)
+- [`math.integrate\lmx_stroud_en_r2_03_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L4913)
 
   **Call shape [`lmx_stroud_en_r2_03_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L4913):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_en_r2_03_xiu_size(input_n)
+  math.integrate\stroud_rule\lmx_stroud_en_r2_03_xiu_size(input_n)
   ```
 
   **C implementation:** [stroud_rule.c:7507 (en_r2_03_xiu_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-7507)
@@ -782,12 +782,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_en_r2_05_1`](../../docs/core_catalog/bindings/math.lm2#L6570)
+- [`math.integrate\lmx_stroud_en_r2_05_1`](../../docs/core_catalog/bindings/math.lm2#L6570)
 
   **Call shape [`lmx_stroud_en_r2_05_1`](../../docs/core_catalog/bindings/math.lm2#L6570):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_en_r2_05_1(input_n input_option input_o input_x input_w)
+  math.integrate\stroud_rule\lmx_stroud_en_r2_05_1(input_n input_option input_o input_x input_w)
   ```
 
   **C implementation:** [stroud_rule.c:7563 (en_r2_05_1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-7563)
@@ -800,12 +800,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_en_r2_05_1_size`](../../docs/core_catalog/bindings/math.lm2#L4918)
+- [`math.integrate\lmx_stroud_en_r2_05_1_size`](../../docs/core_catalog/bindings/math.lm2#L4918)
 
   **Call shape [`lmx_stroud_en_r2_05_1_size`](../../docs/core_catalog/bindings/math.lm2#L4918):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_en_r2_05_1_size(input_n)
+  math.integrate\stroud_rule\lmx_stroud_en_r2_05_1_size(input_n)
   ```
 
   **C implementation:** [stroud_rule.c:7842 (en_r2_05_1_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-7842)
@@ -818,12 +818,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_en_r2_05_2`](../../docs/core_catalog/bindings/math.lm2#L6343)
+- [`math.integrate\lmx_stroud_en_r2_05_2`](../../docs/core_catalog/bindings/math.lm2#L6343)
 
   **Call shape [`lmx_stroud_en_r2_05_2`](../../docs/core_catalog/bindings/math.lm2#L6343):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_en_r2_05_2(input_n input_o input_x input_w)
+  math.integrate\stroud_rule\lmx_stroud_en_r2_05_2(input_n input_o input_x input_w)
   ```
 
   **C implementation:** [stroud_rule.c:7891 (en_r2_05_2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-7891)
@@ -836,12 +836,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_en_r2_05_2_size`](../../docs/core_catalog/bindings/math.lm2#L4923)
+- [`math.integrate\lmx_stroud_en_r2_05_2_size`](../../docs/core_catalog/bindings/math.lm2#L4923)
 
   **Call shape [`lmx_stroud_en_r2_05_2_size`](../../docs/core_catalog/bindings/math.lm2#L4923):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_en_r2_05_2_size(input_n)
+  math.integrate\stroud_rule\lmx_stroud_en_r2_05_2_size(input_n)
   ```
 
   **C implementation:** [stroud_rule.c:8012 (en_r2_05_2_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-8012)
@@ -854,12 +854,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_en_r2_05_3`](../../docs/core_catalog/bindings/math.lm2#L6351)
+- [`math.integrate\lmx_stroud_en_r2_05_3`](../../docs/core_catalog/bindings/math.lm2#L6351)
 
   **Call shape [`lmx_stroud_en_r2_05_3`](../../docs/core_catalog/bindings/math.lm2#L6351):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_en_r2_05_3(input_n input_o input_x input_w)
+  math.integrate\stroud_rule\lmx_stroud_en_r2_05_3(input_n input_o input_x input_w)
   ```
 
   **C implementation:** [stroud_rule.c:8061 (en_r2_05_3)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-8061)
@@ -872,12 +872,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_en_r2_05_3_size`](../../docs/core_catalog/bindings/math.lm2#L4928)
+- [`math.integrate\lmx_stroud_en_r2_05_3_size`](../../docs/core_catalog/bindings/math.lm2#L4928)
 
   **Call shape [`lmx_stroud_en_r2_05_3_size`](../../docs/core_catalog/bindings/math.lm2#L4928):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_en_r2_05_3_size(input_n)
+  math.integrate\stroud_rule\lmx_stroud_en_r2_05_3_size(input_n)
   ```
 
   **C implementation:** [stroud_rule.c:8194 (en_r2_05_3_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-8194)
@@ -890,12 +890,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_en_r2_05_4`](../../docs/core_catalog/bindings/math.lm2#L6359)
+- [`math.integrate\lmx_stroud_en_r2_05_4`](../../docs/core_catalog/bindings/math.lm2#L6359)
 
   **Call shape [`lmx_stroud_en_r2_05_4`](../../docs/core_catalog/bindings/math.lm2#L6359):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_en_r2_05_4(input_n input_o input_x input_w)
+  math.integrate\stroud_rule\lmx_stroud_en_r2_05_4(input_n input_o input_x input_w)
   ```
 
   **C implementation:** [stroud_rule.c:8243 (en_r2_05_4)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-8243)
@@ -908,12 +908,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_en_r2_05_4_size`](../../docs/core_catalog/bindings/math.lm2#L4933)
+- [`math.integrate\lmx_stroud_en_r2_05_4_size`](../../docs/core_catalog/bindings/math.lm2#L4933)
 
   **Call shape [`lmx_stroud_en_r2_05_4_size`](../../docs/core_catalog/bindings/math.lm2#L4933):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_en_r2_05_4_size(input_n)
+  math.integrate\stroud_rule\lmx_stroud_en_r2_05_4_size(input_n)
   ```
 
   **C implementation:** [stroud_rule.c:8364 (en_r2_05_4_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-8364)
@@ -926,12 +926,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_en_r2_05_5`](../../docs/core_catalog/bindings/math.lm2#L6367)
+- [`math.integrate\lmx_stroud_en_r2_05_5`](../../docs/core_catalog/bindings/math.lm2#L6367)
 
   **Call shape [`lmx_stroud_en_r2_05_5`](../../docs/core_catalog/bindings/math.lm2#L6367):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_en_r2_05_5(input_n input_o input_x input_w)
+  math.integrate\stroud_rule\lmx_stroud_en_r2_05_5(input_n input_o input_x input_w)
   ```
 
   **C implementation:** [stroud_rule.c:8413 (en_r2_05_5)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-8413)
@@ -944,12 +944,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_en_r2_05_5_size`](../../docs/core_catalog/bindings/math.lm2#L4938)
+- [`math.integrate\lmx_stroud_en_r2_05_5_size`](../../docs/core_catalog/bindings/math.lm2#L4938)
 
   **Call shape [`lmx_stroud_en_r2_05_5_size`](../../docs/core_catalog/bindings/math.lm2#L4938):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_en_r2_05_5_size(input_n)
+  math.integrate\stroud_rule\lmx_stroud_en_r2_05_5_size(input_n)
   ```
 
   **C implementation:** [stroud_rule.c:8561 (en_r2_05_5_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-8561)
@@ -962,12 +962,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_en_r2_05_6`](../../docs/core_catalog/bindings/math.lm2#L6375)
+- [`math.integrate\lmx_stroud_en_r2_05_6`](../../docs/core_catalog/bindings/math.lm2#L6375)
 
   **Call shape [`lmx_stroud_en_r2_05_6`](../../docs/core_catalog/bindings/math.lm2#L6375):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_en_r2_05_6(input_n input_o input_x input_w)
+  math.integrate\stroud_rule\lmx_stroud_en_r2_05_6(input_n input_o input_x input_w)
   ```
 
   **C implementation:** [stroud_rule.c:8610 (en_r2_05_6)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-8610)
@@ -980,12 +980,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_en_r2_05_6_size`](../../docs/core_catalog/bindings/math.lm2#L4943)
+- [`math.integrate\lmx_stroud_en_r2_05_6_size`](../../docs/core_catalog/bindings/math.lm2#L4943)
 
   **Call shape [`lmx_stroud_en_r2_05_6_size`](../../docs/core_catalog/bindings/math.lm2#L4943):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_en_r2_05_6_size(input_n)
+  math.integrate\stroud_rule\lmx_stroud_en_r2_05_6_size(input_n)
   ```
 
   **C implementation:** [stroud_rule.c:8778 (en_r2_05_6_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-8778)
@@ -998,12 +998,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_en_r2_07_1`](../../docs/core_catalog/bindings/math.lm2#L6579)
+- [`math.integrate\lmx_stroud_en_r2_07_1`](../../docs/core_catalog/bindings/math.lm2#L6579)
 
   **Call shape [`lmx_stroud_en_r2_07_1`](../../docs/core_catalog/bindings/math.lm2#L6579):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_en_r2_07_1(input_n input_option input_o input_x input_w)
+  math.integrate\stroud_rule\lmx_stroud_en_r2_07_1(input_n input_option input_o input_x input_w)
   ```
 
   **C implementation:** [stroud_rule.c:8827 (en_r2_07_1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-8827)
@@ -1016,12 +1016,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_en_r2_07_1_size`](../../docs/core_catalog/bindings/math.lm2#L4948)
+- [`math.integrate\lmx_stroud_en_r2_07_1_size`](../../docs/core_catalog/bindings/math.lm2#L4948)
 
   **Call shape [`lmx_stroud_en_r2_07_1_size`](../../docs/core_catalog/bindings/math.lm2#L4948):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_en_r2_07_1_size(input_n)
+  math.integrate\stroud_rule\lmx_stroud_en_r2_07_1_size(input_n)
   ```
 
   **C implementation:** [stroud_rule.c:9044 (en_r2_07_1_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-9044)
@@ -1034,12 +1034,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_en_r2_07_2`](../../docs/core_catalog/bindings/math.lm2#L6383)
+- [`math.integrate\lmx_stroud_en_r2_07_2`](../../docs/core_catalog/bindings/math.lm2#L6383)
 
   **Call shape [`lmx_stroud_en_r2_07_2`](../../docs/core_catalog/bindings/math.lm2#L6383):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_en_r2_07_2(input_n input_o input_x input_w)
+  math.integrate\stroud_rule\lmx_stroud_en_r2_07_2(input_n input_o input_x input_w)
   ```
 
   **C implementation:** [stroud_rule.c:9093 (en_r2_07_2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-9093)
@@ -1052,12 +1052,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_en_r2_07_2_size`](../../docs/core_catalog/bindings/math.lm2#L4953)
+- [`math.integrate\lmx_stroud_en_r2_07_2_size`](../../docs/core_catalog/bindings/math.lm2#L4953)
 
   **Call shape [`lmx_stroud_en_r2_07_2_size`](../../docs/core_catalog/bindings/math.lm2#L4953):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_en_r2_07_2_size(input_n)
+  math.integrate\stroud_rule\lmx_stroud_en_r2_07_2_size(input_n)
   ```
 
   **C implementation:** [stroud_rule.c:9320 (en_r2_07_2_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-9320)
@@ -1070,12 +1070,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_en_r2_07_3`](../../docs/core_catalog/bindings/math.lm2#L6588)
+- [`math.integrate\lmx_stroud_en_r2_07_3`](../../docs/core_catalog/bindings/math.lm2#L6588)
 
   **Call shape [`lmx_stroud_en_r2_07_3`](../../docs/core_catalog/bindings/math.lm2#L6588):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_en_r2_07_3(input_n input_option input_o input_x input_w)
+  math.integrate\stroud_rule\lmx_stroud_en_r2_07_3(input_n input_option input_o input_x input_w)
   ```
 
   **C implementation:** [stroud_rule.c:9369 (en_r2_07_3)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-9369)
@@ -1088,12 +1088,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_en_r2_07_3_size`](../../docs/core_catalog/bindings/math.lm2#L4958)
+- [`math.integrate\lmx_stroud_en_r2_07_3_size`](../../docs/core_catalog/bindings/math.lm2#L4958)
 
   **Call shape [`lmx_stroud_en_r2_07_3_size`](../../docs/core_catalog/bindings/math.lm2#L4958):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_en_r2_07_3_size(input_n)
+  math.integrate\stroud_rule\lmx_stroud_en_r2_07_3_size(input_n)
   ```
 
   **C implementation:** [stroud_rule.c:9700 (en_r2_07_3_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-9700)
@@ -1106,12 +1106,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_en_r2_09_1`](../../docs/core_catalog/bindings/math.lm2#L6597)
+- [`math.integrate\lmx_stroud_en_r2_09_1`](../../docs/core_catalog/bindings/math.lm2#L6597)
 
   **Call shape [`lmx_stroud_en_r2_09_1`](../../docs/core_catalog/bindings/math.lm2#L6597):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_en_r2_09_1(input_n input_option input_o input_x input_w)
+  math.integrate\stroud_rule\lmx_stroud_en_r2_09_1(input_n input_option input_o input_x input_w)
   ```
 
   **C implementation:** [stroud_rule.c:9749 (en_r2_09_1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-9749)
@@ -1124,12 +1124,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_en_r2_09_1_size`](../../docs/core_catalog/bindings/math.lm2#L4963)
+- [`math.integrate\lmx_stroud_en_r2_09_1_size`](../../docs/core_catalog/bindings/math.lm2#L4963)
 
   **Call shape [`lmx_stroud_en_r2_09_1_size`](../../docs/core_catalog/bindings/math.lm2#L4963):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_en_r2_09_1_size(input_n)
+  math.integrate\stroud_rule\lmx_stroud_en_r2_09_1_size(input_n)
   ```
 
   **C implementation:** [stroud_rule.c:10290 (en_r2_09_1_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-10290)
@@ -1142,12 +1142,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_en_r2_11_1`](../../docs/core_catalog/bindings/math.lm2#L6606)
+- [`math.integrate\lmx_stroud_en_r2_11_1`](../../docs/core_catalog/bindings/math.lm2#L6606)
 
   **Call shape [`lmx_stroud_en_r2_11_1`](../../docs/core_catalog/bindings/math.lm2#L6606):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_en_r2_11_1(input_n input_option input_o input_x input_w)
+  math.integrate\stroud_rule\lmx_stroud_en_r2_11_1(input_n input_option input_o input_x input_w)
   ```
 
   **C implementation:** [stroud_rule.c:10343 (en_r2_11_1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-10343)
@@ -1160,12 +1160,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_en_r2_11_1_size`](../../docs/core_catalog/bindings/math.lm2#L4968)
+- [`math.integrate\lmx_stroud_en_r2_11_1_size`](../../docs/core_catalog/bindings/math.lm2#L4968)
 
   **Call shape [`lmx_stroud_en_r2_11_1_size`](../../docs/core_catalog/bindings/math.lm2#L4968):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_en_r2_11_1_size(input_n)
+  math.integrate\stroud_rule\lmx_stroud_en_r2_11_1_size(input_n)
   ```
 
   **C implementation:** [stroud_rule.c:11547 (en_r2_11_1_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-11547)
@@ -1178,12 +1178,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_en_r2_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L6156)
+- [`math.integrate\lmx_stroud_en_r2_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L6156)
 
   **Call shape [`lmx_stroud_en_r2_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L6156):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_en_r2_monomial_integral(input_n input_alpha)
+  math.integrate\stroud_rule\lmx_stroud_en_r2_monomial_integral(input_n input_alpha)
   ```
 
   **C implementation:** [stroud_rule.c:11602 (en_r2_monomial_integral)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-11602)
@@ -1196,12 +1196,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_epn_glg_00_1`](../../docs/core_catalog/bindings/math.lm2#L6126)
+- [`math.integrate\lmx_stroud_epn_glg_00_1`](../../docs/core_catalog/bindings/math.lm2#L6126)
 
   **Call shape [`lmx_stroud_epn_glg_00_1`](../../docs/core_catalog/bindings/math.lm2#L6126):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_epn_glg_00_1(input_n input_alpha input_o input_x input_w)
+  math.integrate\stroud_rule\lmx_stroud_epn_glg_00_1(input_n input_alpha input_o input_x input_w)
   ```
 
   **C implementation:** [stroud_rule.c:11787 (epn_glg_00_1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-11787)
@@ -1214,12 +1214,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_epn_glg_00_1_size`](../../docs/core_catalog/bindings/math.lm2#L5675)
+- [`math.integrate\lmx_stroud_epn_glg_00_1_size`](../../docs/core_catalog/bindings/math.lm2#L5675)
 
   **Call shape [`lmx_stroud_epn_glg_00_1_size`](../../docs/core_catalog/bindings/math.lm2#L5675):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_epn_glg_00_1_size(input_n input_alpha)
+  math.integrate\stroud_rule\lmx_stroud_epn_glg_00_1_size(input_n input_alpha)
   ```
 
   **C implementation:** [stroud_rule.c:11868 (epn_glg_00_1_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-11868)
@@ -1232,12 +1232,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_epn_glg_01_1`](../../docs/core_catalog/bindings/math.lm2#L6135)
+- [`math.integrate\lmx_stroud_epn_glg_01_1`](../../docs/core_catalog/bindings/math.lm2#L6135)
 
   **Call shape [`lmx_stroud_epn_glg_01_1`](../../docs/core_catalog/bindings/math.lm2#L6135):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_epn_glg_01_1(input_n input_alpha input_o input_x input_w)
+  math.integrate\stroud_rule\lmx_stroud_epn_glg_01_1(input_n input_alpha input_o input_x input_w)
   ```
 
   **C implementation:** [stroud_rule.c:11927 (epn_glg_01_1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-11927)
@@ -1250,12 +1250,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_epn_glg_01_1_size`](../../docs/core_catalog/bindings/math.lm2#L5681)
+- [`math.integrate\lmx_stroud_epn_glg_01_1_size`](../../docs/core_catalog/bindings/math.lm2#L5681)
 
   **Call shape [`lmx_stroud_epn_glg_01_1_size`](../../docs/core_catalog/bindings/math.lm2#L5681):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_epn_glg_01_1_size(input_n input_alpha)
+  math.integrate\stroud_rule\lmx_stroud_epn_glg_01_1_size(input_n input_alpha)
   ```
 
   **C implementation:** [stroud_rule.c:12013 (epn_glg_01_1_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-12013)
@@ -1268,12 +1268,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_epn_glg_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L6144)
+- [`math.integrate\lmx_stroud_epn_glg_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L6144)
 
   **Call shape [`lmx_stroud_epn_glg_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L6144):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_epn_glg_02_xiu(input_n input_alpha input_o input_x input_w)
+  math.integrate\stroud_rule\lmx_stroud_epn_glg_02_xiu(input_n input_alpha input_o input_x input_w)
   ```
 
   **C implementation:** [stroud_rule.c:12072 (epn_glg_02_xiu)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-12072)
@@ -1286,12 +1286,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_epn_glg_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L5687)
+- [`math.integrate\lmx_stroud_epn_glg_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L5687)
 
   **Call shape [`lmx_stroud_epn_glg_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L5687):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_epn_glg_02_xiu_size(input_n input_alpha)
+  math.integrate\stroud_rule\lmx_stroud_epn_glg_02_xiu_size(input_n input_alpha)
   ```
 
   **C implementation:** [stroud_rule.c:12193 (epn_glg_02_xiu_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-12193)
@@ -1304,12 +1304,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_epn_glg_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L6219)
+- [`math.integrate\lmx_stroud_epn_glg_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L6219)
 
   **Call shape [`lmx_stroud_epn_glg_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L6219):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_epn_glg_monomial_integral(input_n input_expon input_alpha)
+  math.integrate\stroud_rule\lmx_stroud_epn_glg_monomial_integral(input_n input_expon input_alpha)
   ```
 
   **C implementation:** [stroud_rule.c:12261 (epn_glg_monomial_integral)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-12261)
@@ -1322,12 +1322,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_epn_lag_00_1`](../../docs/core_catalog/bindings/math.lm2#L6391)
+- [`math.integrate\lmx_stroud_epn_lag_00_1`](../../docs/core_catalog/bindings/math.lm2#L6391)
 
   **Call shape [`lmx_stroud_epn_lag_00_1`](../../docs/core_catalog/bindings/math.lm2#L6391):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_epn_lag_00_1(input_n input_o input_x input_w)
+  math.integrate\stroud_rule\lmx_stroud_epn_lag_00_1(input_n input_o input_x input_w)
   ```
 
   **C implementation:** [stroud_rule.c:12320 (epn_lag_00_1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-12320)
@@ -1340,12 +1340,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_epn_lag_00_1_size`](../../docs/core_catalog/bindings/math.lm2#L4973)
+- [`math.integrate\lmx_stroud_epn_lag_00_1_size`](../../docs/core_catalog/bindings/math.lm2#L4973)
 
   **Call shape [`lmx_stroud_epn_lag_00_1_size`](../../docs/core_catalog/bindings/math.lm2#L4973):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_epn_lag_00_1_size(input_n)
+  math.integrate\stroud_rule\lmx_stroud_epn_lag_00_1_size(input_n)
   ```
 
   **C implementation:** [stroud_rule.c:12390 (epn_lag_00_1_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-12390)
@@ -1358,12 +1358,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_epn_lag_01_1`](../../docs/core_catalog/bindings/math.lm2#L6399)
+- [`math.integrate\lmx_stroud_epn_lag_01_1`](../../docs/core_catalog/bindings/math.lm2#L6399)
 
   **Call shape [`lmx_stroud_epn_lag_01_1`](../../docs/core_catalog/bindings/math.lm2#L6399):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_epn_lag_01_1(input_n input_o input_x input_w)
+  math.integrate\stroud_rule\lmx_stroud_epn_lag_01_1(input_n input_o input_x input_w)
   ```
 
   **C implementation:** [stroud_rule.c:12438 (epn_lag_01_1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-12438)
@@ -1376,12 +1376,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_epn_lag_01_1_size`](../../docs/core_catalog/bindings/math.lm2#L4978)
+- [`math.integrate\lmx_stroud_epn_lag_01_1_size`](../../docs/core_catalog/bindings/math.lm2#L4978)
 
   **Call shape [`lmx_stroud_epn_lag_01_1_size`](../../docs/core_catalog/bindings/math.lm2#L4978):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_epn_lag_01_1_size(input_n)
+  math.integrate\stroud_rule\lmx_stroud_epn_lag_01_1_size(input_n)
   ```
 
   **C implementation:** [stroud_rule.c:12513 (epn_lag_01_1_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-12513)
@@ -1394,12 +1394,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_epn_lag_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L6407)
+- [`math.integrate\lmx_stroud_epn_lag_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L6407)
 
   **Call shape [`lmx_stroud_epn_lag_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L6407):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_epn_lag_02_xiu(input_n input_o input_x input_w)
+  math.integrate\stroud_rule\lmx_stroud_epn_lag_02_xiu(input_n input_o input_x input_w)
   ```
 
   **C implementation:** [stroud_rule.c:12561 (epn_lag_02_xiu)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-12561)
@@ -1412,12 +1412,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_epn_lag_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L4983)
+- [`math.integrate\lmx_stroud_epn_lag_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L4983)
 
   **Call shape [`lmx_stroud_epn_lag_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L4983):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_epn_lag_02_xiu_size(input_n)
+  math.integrate\stroud_rule\lmx_stroud_epn_lag_02_xiu_size(input_n)
   ```
 
   **C implementation:** [stroud_rule.c:12670 (epn_lag_02_xiu_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-12670)
@@ -1430,12 +1430,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_epn_lag_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L6173)
+- [`math.integrate\lmx_stroud_epn_lag_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L6173)
 
   **Call shape [`lmx_stroud_epn_lag_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L6173):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_epn_lag_monomial_integral(input_n input_expon)
+  math.integrate\stroud_rule\lmx_stroud_epn_lag_monomial_integral(input_n input_expon)
   ```
 
   **C implementation:** [stroud_rule.c:12727 (epn_lag_monomial_integral)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-12727)
@@ -1448,12 +1448,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_gw_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L6515)
+- [`math.integrate\lmx_stroud_gw_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L6515)
 
   **Call shape [`lmx_stroud_gw_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L6515):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_gw_02_xiu(input_n input_o input_gamma0 input_delta0 input_c1 input_volume_1d input_x input_w)
+  math.integrate\stroud_rule\lmx_stroud_gw_02_xiu(input_n input_o input_gamma0 input_delta0 input_c1 input_volume_1d input_x input_w)
   ```
 
   **C implementation:** [stroud_rule.c:12783 (gw_02_xiu)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-12783)
@@ -1466,12 +1466,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_gw_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L4988)
+- [`math.integrate\lmx_stroud_gw_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L4988)
 
   **Call shape [`lmx_stroud_gw_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L4988):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_gw_02_xiu_size(input_n)
+  math.integrate\stroud_rule\lmx_stroud_gw_02_xiu_size(input_n)
   ```
 
   <a id="worked-capi_f4de8928e99cfac6"></a>
@@ -1481,7 +1481,7 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   ```lm2
   int:
-      measured := math\integrate\stroud_rule\lmx_stroud_gw_02_xiu_size(n)
+      measured := math.integrate\stroud_rule\lmx_stroud_gw_02_xiu_size(n)
       atLeast16 := measured >= 16
   ```
 
@@ -1509,12 +1509,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 | `r`, `h` | Radii, height or domain bounds in the coordinate system’s units. |
 | `xtab`, `ytab`, `weight` | Node-coordinate and weight arrays; setup fills them and sum applies them to the function. |
 
-- [`math\integrate\lmx_stroud_hexagon_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4541)
+- [`math.integrate\lmx_stroud_hexagon_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4541)
 
   **Call shape [`lmx_stroud_hexagon_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4541):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_hexagon_area_2d(input_r)
+  math.integrate\stroud_rule\lmx_stroud_hexagon_area_2d(input_r)
   ```
 
   <a id="worked-capi_c76c47c23ddadf36"></a>
@@ -1524,7 +1524,7 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   ```lm2
   double:
-      observed := math\integrate\stroud_rule\lmx_stroud_hexagon_area_2d(r)
+      observed := math.integrate\stroud_rule\lmx_stroud_hexagon_area_2d(r)
       difference := observed - reference
   ```
 
@@ -1540,12 +1540,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_hexagon_sum`](../../docs/core_catalog/bindings/math.lm2#L6785)
+- [`math.integrate\lmx_stroud_hexagon_sum`](../../docs/core_catalog/bindings/math.lm2#L6785)
 
   **Call shape [`lmx_stroud_hexagon_sum`](../../docs/core_catalog/bindings/math.lm2#L6785):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_hexagon_sum(input_func input_center input_r input_order input_xtab input_ytab input_weight)
+  math.integrate\stroud_rule\lmx_stroud_hexagon_sum(input_func input_center input_r input_order input_xtab input_ytab input_weight)
   ```
 
   **C implementation:** [stroud_rule.c:13090 (hexagon_sum)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-13090)
@@ -1558,12 +1558,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_hexagon_unit_area_2d`](../../docs/core_catalog/bindings/math.lm2#L7202)
+- [`math.integrate\lmx_stroud_hexagon_unit_area_2d`](../../docs/core_catalog/bindings/math.lm2#L7202)
 
   **Call shape [`lmx_stroud_hexagon_unit_area_2d`](../../docs/core_catalog/bindings/math.lm2#L7202):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_hexagon_unit_area_2d()
+  math.integrate\stroud_rule\lmx_stroud_hexagon_unit_area_2d()
   ```
 
   **C implementation:** [stroud_rule.c:13173 (hexagon_unit_area_2d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-13173)
@@ -1576,12 +1576,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_hexagon_unit_set`](../../docs/core_catalog/bindings/math.lm2#L6453)
+- [`math.integrate\lmx_stroud_hexagon_unit_set`](../../docs/core_catalog/bindings/math.lm2#L6453)
 
   **Call shape [`lmx_stroud_hexagon_unit_set`](../../docs/core_catalog/bindings/math.lm2#L6453):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_hexagon_unit_set(input_rule input_order input_xtab input_ytab input_weight)
+  math.integrate\stroud_rule\lmx_stroud_hexagon_unit_set(input_rule input_order input_xtab input_ytab input_weight)
   ```
 
   **C implementation:** [stroud_rule.c:13220 (hexagon_unit_set)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-13220)
@@ -1594,12 +1594,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_hexagon_unit_size`](../../docs/core_catalog/bindings/math.lm2#L5087)
+- [`math.integrate\lmx_stroud_hexagon_unit_size`](../../docs/core_catalog/bindings/math.lm2#L5087)
 
   **Call shape [`lmx_stroud_hexagon_unit_size`](../../docs/core_catalog/bindings/math.lm2#L5087):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_hexagon_unit_size(input_rule)
+  math.integrate\stroud_rule\lmx_stroud_hexagon_unit_size(input_rule)
   ```
 
   **C implementation:** [stroud_rule.c:13407 (hexagon_unit_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-13407)
@@ -1612,12 +1612,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_polygon_1_2d`](../../docs/core_catalog/bindings/math.lm2#L5770)
+- [`math.integrate\lmx_stroud_polygon_1_2d`](../../docs/core_catalog/bindings/math.lm2#L5770)
 
   **Call shape [`lmx_stroud_polygon_1_2d`](../../docs/core_catalog/bindings/math.lm2#L5770):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_polygon_1_2d(input_n input_x input_y)
+  math.integrate\stroud_rule\lmx_stroud_polygon_1_2d(input_n input_x input_y)
   ```
 
   **C implementation:** [stroud_rule.c:17491 (polygon_1_2d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-17491)
@@ -1630,12 +1630,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_polygon_x_2d`](../../docs/core_catalog/bindings/math.lm2#L5779)
+- [`math.integrate\lmx_stroud_polygon_x_2d`](../../docs/core_catalog/bindings/math.lm2#L5779)
 
   **Call shape [`lmx_stroud_polygon_x_2d`](../../docs/core_catalog/bindings/math.lm2#L5779):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_polygon_x_2d(input_n input_x input_y)
+  math.integrate\stroud_rule\lmx_stroud_polygon_x_2d(input_n input_x input_y)
   ```
 
   **C implementation:** [stroud_rule.c:17577 (polygon_x_2d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-17577)
@@ -1648,12 +1648,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_polygon_xx_2d`](../../docs/core_catalog/bindings/math.lm2#L5788)
+- [`math.integrate\lmx_stroud_polygon_xx_2d`](../../docs/core_catalog/bindings/math.lm2#L5788)
 
   **Call shape [`lmx_stroud_polygon_xx_2d`](../../docs/core_catalog/bindings/math.lm2#L5788):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_polygon_xx_2d(input_n input_x input_y)
+  math.integrate\stroud_rule\lmx_stroud_polygon_xx_2d(input_n input_x input_y)
   ```
 
   **C implementation:** [stroud_rule.c:17663 (polygon_xx_2d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-17663)
@@ -1666,12 +1666,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_polygon_xy_2d`](../../docs/core_catalog/bindings/math.lm2#L5797)
+- [`math.integrate\lmx_stroud_polygon_xy_2d`](../../docs/core_catalog/bindings/math.lm2#L5797)
 
   **Call shape [`lmx_stroud_polygon_xy_2d`](../../docs/core_catalog/bindings/math.lm2#L5797):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_polygon_xy_2d(input_n input_x input_y)
+  math.integrate\stroud_rule\lmx_stroud_polygon_xy_2d(input_n input_x input_y)
   ```
 
   **C implementation:** [stroud_rule.c:17753 (polygon_xy_2d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-17753)
@@ -1684,12 +1684,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_polygon_y_2d`](../../docs/core_catalog/bindings/math.lm2#L5806)
+- [`math.integrate\lmx_stroud_polygon_y_2d`](../../docs/core_catalog/bindings/math.lm2#L5806)
 
   **Call shape [`lmx_stroud_polygon_y_2d`](../../docs/core_catalog/bindings/math.lm2#L5806):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_polygon_y_2d(input_n input_x input_y)
+  math.integrate\stroud_rule\lmx_stroud_polygon_y_2d(input_n input_x input_y)
   ```
 
   **C implementation:** [stroud_rule.c:17845 (polygon_y_2d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-17845)
@@ -1702,12 +1702,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_polygon_yy_2d`](../../docs/core_catalog/bindings/math.lm2#L5815)
+- [`math.integrate\lmx_stroud_polygon_yy_2d`](../../docs/core_catalog/bindings/math.lm2#L5815)
 
   **Call shape [`lmx_stroud_polygon_yy_2d`](../../docs/core_catalog/bindings/math.lm2#L5815):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_polygon_yy_2d(input_n input_x input_y)
+  math.integrate\stroud_rule\lmx_stroud_polygon_yy_2d(input_n input_x input_y)
   ```
 
   **C implementation:** [stroud_rule.c:17933 (polygon_yy_2d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-17933)
@@ -1720,12 +1720,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_pyramid_unit_monomial_3d`](../../docs/core_catalog/bindings/math.lm2#L4796)
+- [`math.integrate\lmx_stroud_pyramid_unit_monomial_3d`](../../docs/core_catalog/bindings/math.lm2#L4796)
 
   **Call shape [`lmx_stroud_pyramid_unit_monomial_3d`](../../docs/core_catalog/bindings/math.lm2#L4796):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_pyramid_unit_monomial_3d(input_alpha input_beta input_gamma)
+  math.integrate\stroud_rule\lmx_stroud_pyramid_unit_monomial_3d(input_alpha input_beta input_gamma)
   ```
 
   **C implementation:** [stroud_rule.c:19426 (pyramid_unit_monomial_3d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-19426)
@@ -1738,12 +1738,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_pyramid_unit_o01_3d`](../../docs/core_catalog/bindings/math.lm2#L5189)
+- [`math.integrate\lmx_stroud_pyramid_unit_o01_3d`](../../docs/core_catalog/bindings/math.lm2#L5189)
 
   **Call shape [`lmx_stroud_pyramid_unit_o01_3d`](../../docs/core_catalog/bindings/math.lm2#L5189):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o01_3d(input_func)
+  math.integrate\stroud_rule\lmx_stroud_pyramid_unit_o01_3d(input_func)
   ```
 
   **C implementation:** [stroud_rule.c:18026 (pyramid_unit_o01_3d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-18026)
@@ -1756,12 +1756,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_pyramid_unit_o05_3d`](../../docs/core_catalog/bindings/math.lm2#L5200)
+- [`math.integrate\lmx_stroud_pyramid_unit_o05_3d`](../../docs/core_catalog/bindings/math.lm2#L5200)
 
   **Call shape [`lmx_stroud_pyramid_unit_o05_3d`](../../docs/core_catalog/bindings/math.lm2#L5200):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o05_3d(input_func)
+  math.integrate\stroud_rule\lmx_stroud_pyramid_unit_o05_3d(input_func)
   ```
 
   **C implementation:** [stroud_rule.c:18110 (pyramid_unit_o05_3d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-18110)
@@ -1774,12 +1774,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_pyramid_unit_o06_3d`](../../docs/core_catalog/bindings/math.lm2#L5211)
+- [`math.integrate\lmx_stroud_pyramid_unit_o06_3d`](../../docs/core_catalog/bindings/math.lm2#L5211)
 
   **Call shape [`lmx_stroud_pyramid_unit_o06_3d`](../../docs/core_catalog/bindings/math.lm2#L5211):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o06_3d(input_func)
+  math.integrate\stroud_rule\lmx_stroud_pyramid_unit_o06_3d(input_func)
   ```
 
   **C implementation:** [stroud_rule.c:18213 (pyramid_unit_o06_3d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-18213)
@@ -1792,12 +1792,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_pyramid_unit_o08_3d`](../../docs/core_catalog/bindings/math.lm2#L5222)
+- [`math.integrate\lmx_stroud_pyramid_unit_o08_3d`](../../docs/core_catalog/bindings/math.lm2#L5222)
 
   **Call shape [`lmx_stroud_pyramid_unit_o08_3d`](../../docs/core_catalog/bindings/math.lm2#L5222):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o08_3d(input_func)
+  math.integrate\stroud_rule\lmx_stroud_pyramid_unit_o08_3d(input_func)
   ```
 
   **C implementation:** [stroud_rule.c:18320 (pyramid_unit_o08_3d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-18320)
@@ -1810,12 +1810,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_pyramid_unit_o08b_3d`](../../docs/core_catalog/bindings/math.lm2#L5233)
+- [`math.integrate\lmx_stroud_pyramid_unit_o08b_3d`](../../docs/core_catalog/bindings/math.lm2#L5233)
 
   **Call shape [`lmx_stroud_pyramid_unit_o08b_3d`](../../docs/core_catalog/bindings/math.lm2#L5233):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o08b_3d(input_func)
+  math.integrate\stroud_rule\lmx_stroud_pyramid_unit_o08b_3d(input_func)
   ```
 
   **C implementation:** [stroud_rule.c:18435 (pyramid_unit_o08b_3d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-18435)
@@ -1828,12 +1828,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_pyramid_unit_o09_3d`](../../docs/core_catalog/bindings/math.lm2#L5244)
+- [`math.integrate\lmx_stroud_pyramid_unit_o09_3d`](../../docs/core_catalog/bindings/math.lm2#L5244)
 
   **Call shape [`lmx_stroud_pyramid_unit_o09_3d`](../../docs/core_catalog/bindings/math.lm2#L5244):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o09_3d(input_func)
+  math.integrate\stroud_rule\lmx_stroud_pyramid_unit_o09_3d(input_func)
   ```
 
   **C implementation:** [stroud_rule.c:18550 (pyramid_unit_o09_3d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-18550)
@@ -1846,12 +1846,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_pyramid_unit_o13_3d`](../../docs/core_catalog/bindings/math.lm2#L5255)
+- [`math.integrate\lmx_stroud_pyramid_unit_o13_3d`](../../docs/core_catalog/bindings/math.lm2#L5255)
 
   **Call shape [`lmx_stroud_pyramid_unit_o13_3d`](../../docs/core_catalog/bindings/math.lm2#L5255):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o13_3d(input_func)
+  math.integrate\stroud_rule\lmx_stroud_pyramid_unit_o13_3d(input_func)
   ```
 
   **C implementation:** [stroud_rule.c:18669 (pyramid_unit_o13_3d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-18669)
@@ -1864,12 +1864,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_pyramid_unit_o18_3d`](../../docs/core_catalog/bindings/math.lm2#L5266)
+- [`math.integrate\lmx_stroud_pyramid_unit_o18_3d`](../../docs/core_catalog/bindings/math.lm2#L5266)
 
   **Call shape [`lmx_stroud_pyramid_unit_o18_3d`](../../docs/core_catalog/bindings/math.lm2#L5266):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o18_3d(input_func)
+  math.integrate\stroud_rule\lmx_stroud_pyramid_unit_o18_3d(input_func)
   ```
 
   **C implementation:** [stroud_rule.c:18804 (pyramid_unit_o18_3d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-18804)
@@ -1882,12 +1882,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_pyramid_unit_o27_3d`](../../docs/core_catalog/bindings/math.lm2#L5277)
+- [`math.integrate\lmx_stroud_pyramid_unit_o27_3d`](../../docs/core_catalog/bindings/math.lm2#L5277)
 
   **Call shape [`lmx_stroud_pyramid_unit_o27_3d`](../../docs/core_catalog/bindings/math.lm2#L5277):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o27_3d(input_func)
+  math.integrate\stroud_rule\lmx_stroud_pyramid_unit_o27_3d(input_func)
   ```
 
   **C implementation:** [stroud_rule.c:18959 (pyramid_unit_o27_3d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-18959)
@@ -1900,12 +1900,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_pyramid_unit_o48_3d`](../../docs/core_catalog/bindings/math.lm2#L5288)
+- [`math.integrate\lmx_stroud_pyramid_unit_o48_3d`](../../docs/core_catalog/bindings/math.lm2#L5288)
 
   **Call shape [`lmx_stroud_pyramid_unit_o48_3d`](../../docs/core_catalog/bindings/math.lm2#L5288):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o48_3d(input_func)
+  math.integrate\stroud_rule\lmx_stroud_pyramid_unit_o48_3d(input_func)
   ```
 
   **C implementation:** [stroud_rule.c:19150 (pyramid_unit_o48_3d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-19150)
@@ -1918,12 +1918,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_pyramid_unit_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L7207)
+- [`math.integrate\lmx_stroud_pyramid_unit_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L7207)
 
   **Call shape [`lmx_stroud_pyramid_unit_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L7207):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_pyramid_unit_volume_3d()
+  math.integrate\stroud_rule\lmx_stroud_pyramid_unit_volume_3d()
   ```
 
   **C implementation:** [stroud_rule.c:19500 (pyramid_unit_volume_3d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-19500)
@@ -1936,12 +1936,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_pyramid_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4696)
+- [`math.integrate\lmx_stroud_pyramid_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4696)
 
   **Call shape [`lmx_stroud_pyramid_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4696):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_pyramid_volume_3d(input_r input_h)
+  math.integrate\stroud_rule\lmx_stroud_pyramid_volume_3d(input_r input_h)
   ```
 
   **C implementation:** [stroud_rule.c:19543 (pyramid_volume_3d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-19543)
@@ -1966,12 +1966,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 | `theta1`, `theta2` | Sector start/end angles in radians. |
 | `xtab`, `weight` | Node-coordinate and weight arrays; setup fills them and sum applies them to the function. |
 
-- [`math\integrate\lmx_stroud_legendre_set`](../../docs/core_catalog/bindings/math.lm2#L5826)
+- [`math.integrate\lmx_stroud_legendre_set`](../../docs/core_catalog/bindings/math.lm2#L5826)
 
   **Call shape [`lmx_stroud_legendre_set`](../../docs/core_catalog/bindings/math.lm2#L5826):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_legendre_set(input_order input_xtab input_weight)
+  math.integrate\stroud_rule\lmx_stroud_legendre_set(input_order input_xtab input_weight)
   ```
 
   **C implementation:** [stroud_rule.c:14031 (legendre_set)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-14031)
@@ -1984,12 +1984,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_legendre_set_x1`](../../docs/core_catalog/bindings/math.lm2#L5833)
+- [`math.integrate\lmx_stroud_legendre_set_x1`](../../docs/core_catalog/bindings/math.lm2#L5833)
 
   **Call shape [`lmx_stroud_legendre_set_x1`](../../docs/core_catalog/bindings/math.lm2#L5833):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_legendre_set_x1(input_order input_xtab input_weight)
+  math.integrate\stroud_rule\lmx_stroud_legendre_set_x1(input_order input_xtab input_weight)
   ```
 
   **C implementation:** [stroud_rule.c:16416 (legendre_set_x1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-16416)
@@ -2002,12 +2002,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_legendre_set_x2`](../../docs/core_catalog/bindings/math.lm2#L5840)
+- [`math.integrate\lmx_stroud_legendre_set_x2`](../../docs/core_catalog/bindings/math.lm2#L5840)
 
   **Call shape [`lmx_stroud_legendre_set_x2`](../../docs/core_catalog/bindings/math.lm2#L5840):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_legendre_set_x2(input_order input_xtab input_weight)
+  math.integrate\stroud_rule\lmx_stroud_legendre_set_x2(input_order input_xtab input_weight)
   ```
 
   **C implementation:** [stroud_rule.c:16606 (legendre_set_x2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-16606)
@@ -2020,12 +2020,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_qmult_1d`](../../docs/core_catalog/bindings/math.lm2#L6819)
+- [`math.integrate\lmx_stroud_qmult_1d`](../../docs/core_catalog/bindings/math.lm2#L6819)
 
   **Call shape [`lmx_stroud_qmult_1d`](../../docs/core_catalog/bindings/math.lm2#L6819):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_qmult_1d(input_func input_a input_b)
+  math.integrate\stroud_rule\lmx_stroud_qmult_1d(input_func input_a input_b)
   ```
 
   **C implementation:** [stroud_rule.c:19681 (qmult_1d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-19681)
@@ -2038,12 +2038,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_qmult_2d`](../../docs/core_catalog/bindings/math.lm2#L6837)
+- [`math.integrate\lmx_stroud_qmult_2d`](../../docs/core_catalog/bindings/math.lm2#L6837)
 
   **Call shape [`lmx_stroud_qmult_2d`](../../docs/core_catalog/bindings/math.lm2#L6837):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_qmult_2d(input_func input_a input_b input_fup input_flo)
+  math.integrate\stroud_rule\lmx_stroud_qmult_2d(input_func input_a input_b input_fup input_flo)
   ```
 
   **C implementation:** [stroud_rule.c:19761 (qmult_2d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-19761)
@@ -2056,12 +2056,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_qmult_3d`](../../docs/core_catalog/bindings/math.lm2#L6861)
+- [`math.integrate\lmx_stroud_qmult_3d`](../../docs/core_catalog/bindings/math.lm2#L6861)
 
   **Call shape [`lmx_stroud_qmult_3d`](../../docs/core_catalog/bindings/math.lm2#L6861):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_qmult_3d(input_func input_a input_b input_fup1 input_flo1 input_fup2 input_flo2)
+  math.integrate\stroud_rule\lmx_stroud_qmult_3d(input_func input_a input_b input_fup1 input_flo1 input_fup2 input_flo2)
   ```
 
   **C implementation:** [stroud_rule.c:19866 (qmult_3d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-19866)
@@ -2074,12 +2074,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_sin_power_int`](../../docs/core_catalog/bindings/math.lm2#L5381)
+- [`math.integrate\lmx_stroud_sin_power_int`](../../docs/core_catalog/bindings/math.lm2#L5381)
 
   **Call shape [`lmx_stroud_sin_power_int`](../../docs/core_catalog/bindings/math.lm2#L5381):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_sin_power_int(input_a input_b input_n)
+  math.integrate\stroud_rule\lmx_stroud_sin_power_int(input_a input_b input_n)
   ```
 
   **C implementation:** [stroud_rule.c:22800 (sin_power_int)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-22800)
@@ -2092,12 +2092,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_sphere_monomial_int_nd`](../../docs/core_catalog/bindings/math.lm2#L6074)
+- [`math.integrate\lmx_stroud_sphere_monomial_int_nd`](../../docs/core_catalog/bindings/math.lm2#L6074)
 
   **Call shape [`lmx_stroud_sphere_monomial_int_nd`](../../docs/core_catalog/bindings/math.lm2#L6074):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_sphere_monomial_int_nd(input_n input_r input_e)
+  math.integrate\stroud_rule\lmx_stroud_sphere_monomial_int_nd(input_n input_r input_e)
   ```
 
   **C implementation:** [stroud_rule.c:23797 (sphere_monomial_int_nd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-23797)
@@ -2110,12 +2110,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_tvec_even`](../../docs/core_catalog/bindings/math.lm2#L5058)
+- [`math.integrate\lmx_stroud_tvec_even`](../../docs/core_catalog/bindings/math.lm2#L5058)
 
   **Call shape [`lmx_stroud_tvec_even`](../../docs/core_catalog/bindings/math.lm2#L5058):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_tvec_even(input_nt)
+  math.integrate\stroud_rule\lmx_stroud_tvec_even(input_nt)
   ```
 
   <a id="worked-capi_53c913ac511ebbec"></a>
@@ -2124,7 +2124,7 @@ The weight is part of the integral's definition. Use a rule and region designed 
   Save the address returned by `lmx_stroud_tvec_even` and check it before accessing the data.
 
   ```lm2
-  address :@double math\integrate\stroud_rule\lmx_stroud_tvec_even(nt)
+  address :@double math.integrate\stroud_rule\lmx_stroud_tvec_even(nt)
   hasAddress :int (address != 0)
   ```
 
@@ -2140,12 +2140,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_tvec_even2`](../../docs/core_catalog/bindings/math.lm2#L5063)
+- [`math.integrate\lmx_stroud_tvec_even2`](../../docs/core_catalog/bindings/math.lm2#L5063)
 
   **Call shape [`lmx_stroud_tvec_even2`](../../docs/core_catalog/bindings/math.lm2#L5063):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_tvec_even2(input_nt)
+  math.integrate\stroud_rule\lmx_stroud_tvec_even2(input_nt)
   ```
 
   **C implementation:** [stroud_rule.c:31056 (tvec_even2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-31056)
@@ -2158,12 +2158,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_tvec_even3`](../../docs/core_catalog/bindings/math.lm2#L5068)
+- [`math.integrate\lmx_stroud_tvec_even3`](../../docs/core_catalog/bindings/math.lm2#L5068)
 
   **Call shape [`lmx_stroud_tvec_even3`](../../docs/core_catalog/bindings/math.lm2#L5068):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_tvec_even3(input_nt)
+  math.integrate\stroud_rule\lmx_stroud_tvec_even3(input_nt)
   ```
 
   **C implementation:** [stroud_rule.c:31116 (tvec_even3)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-31116)
@@ -2176,12 +2176,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_tvec_even_bracket`](../../docs/core_catalog/bindings/math.lm2#L5962)
+- [`math.integrate\lmx_stroud_tvec_even_bracket`](../../docs/core_catalog/bindings/math.lm2#L5962)
 
   **Call shape [`lmx_stroud_tvec_even_bracket`](../../docs/core_catalog/bindings/math.lm2#L5962):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_tvec_even_bracket(input_nt input_theta1 input_theta2)
+  math.integrate\stroud_rule\lmx_stroud_tvec_even_bracket(input_nt input_theta1 input_theta2)
   ```
 
   **C implementation:** [stroud_rule.c:31182 (tvec_even_bracket)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-31182)
@@ -2194,12 +2194,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_tvec_even_bracket2`](../../docs/core_catalog/bindings/math.lm2#L5969)
+- [`math.integrate\lmx_stroud_tvec_even_bracket2`](../../docs/core_catalog/bindings/math.lm2#L5969)
 
   **Call shape [`lmx_stroud_tvec_even_bracket2`](../../docs/core_catalog/bindings/math.lm2#L5969):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_tvec_even_bracket2(input_nt input_theta1 input_theta2)
+  math.integrate\stroud_rule\lmx_stroud_tvec_even_bracket2(input_nt input_theta1 input_theta2)
   ```
 
   **C implementation:** [stroud_rule.c:31256 (tvec_even_bracket2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-31256)
@@ -2212,12 +2212,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_tvec_even_bracket3`](../../docs/core_catalog/bindings/math.lm2#L5976)
+- [`math.integrate\lmx_stroud_tvec_even_bracket3`](../../docs/core_catalog/bindings/math.lm2#L5976)
 
   **Call shape [`lmx_stroud_tvec_even_bracket3`](../../docs/core_catalog/bindings/math.lm2#L5976):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_tvec_even_bracket3(input_nt input_theta1 input_theta2)
+  math.integrate\stroud_rule\lmx_stroud_tvec_even_bracket3(input_nt input_theta1 input_theta2)
   ```
 
   **C implementation:** [stroud_rule.c:31322 (tvec_even_bracket3)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-31322)
@@ -2240,12 +2240,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 | `center` | Domain vertex or center coordinates. |
 | `r`, `r1`, `r2`, `r3`, `h` | Radii, height or domain bounds in the coordinate system’s units. |
 
-- [`math\integrate\lmx_stroud_ball_f1_nd`](../../docs/core_catalog/bindings/math.lm2#L5543)
+- [`math.integrate\lmx_stroud_ball_f1_nd`](../../docs/core_catalog/bindings/math.lm2#L5543)
 
   **Call shape [`lmx_stroud_ball_f1_nd`](../../docs/core_catalog/bindings/math.lm2#L5543):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_ball_f1_nd(input_func input_n input_center input_r)
+  math.integrate\stroud_rule\lmx_stroud_ball_f1_nd(input_func input_n input_center input_r)
   ```
 
   **C implementation:** [stroud_rule.c:11 (ball_f1_nd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-11)
@@ -2258,12 +2258,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_ball_f3_nd`](../../docs/core_catalog/bindings/math.lm2#L5552)
+- [`math.integrate\lmx_stroud_ball_f3_nd`](../../docs/core_catalog/bindings/math.lm2#L5552)
 
   **Call shape [`lmx_stroud_ball_f3_nd`](../../docs/core_catalog/bindings/math.lm2#L5552):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_ball_f3_nd(input_func input_n input_center input_r)
+  math.integrate\stroud_rule\lmx_stroud_ball_f3_nd(input_func input_n input_center input_r)
   ```
 
   **C implementation:** [stroud_rule.c:171 (ball_f3_nd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-171)
@@ -2276,12 +2276,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_ball_monomial_nd`](../../docs/core_catalog/bindings/math.lm2#L6232)
+- [`math.integrate\lmx_stroud_ball_monomial_nd`](../../docs/core_catalog/bindings/math.lm2#L6232)
 
   **Call shape [`lmx_stroud_ball_monomial_nd`](../../docs/core_catalog/bindings/math.lm2#L6232):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_ball_monomial_nd(input_n input_p input_r)
+  math.integrate\stroud_rule\lmx_stroud_ball_monomial_nd(input_n input_p input_r)
   ```
 
   **C implementation:** [stroud_rule.c:316 (ball_monomial_nd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-316)
@@ -2294,12 +2294,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_ball_unit_07_3d`](../../docs/core_catalog/bindings/math.lm2#L5134)
+- [`math.integrate\lmx_stroud_ball_unit_07_3d`](../../docs/core_catalog/bindings/math.lm2#L5134)
 
   **Call shape [`lmx_stroud_ball_unit_07_3d`](../../docs/core_catalog/bindings/math.lm2#L5134):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_ball_unit_07_3d(input_func)
+  math.integrate\stroud_rule\lmx_stroud_ball_unit_07_3d(input_func)
   ```
 
   **C implementation:** [stroud_rule.c:378 (ball_unit_07_3d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-378)
@@ -2312,12 +2312,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_ball_unit_14_3d`](../../docs/core_catalog/bindings/math.lm2#L5145)
+- [`math.integrate\lmx_stroud_ball_unit_14_3d`](../../docs/core_catalog/bindings/math.lm2#L5145)
 
   **Call shape [`lmx_stroud_ball_unit_14_3d`](../../docs/core_catalog/bindings/math.lm2#L5145):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_ball_unit_14_3d(input_func)
+  math.integrate\stroud_rule\lmx_stroud_ball_unit_14_3d(input_func)
   ```
 
   **C implementation:** [stroud_rule.c:498 (ball_unit_14_3d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-498)
@@ -2330,12 +2330,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_ball_unit_15_3d`](../../docs/core_catalog/bindings/math.lm2#L5156)
+- [`math.integrate\lmx_stroud_ball_unit_15_3d`](../../docs/core_catalog/bindings/math.lm2#L5156)
 
   **Call shape [`lmx_stroud_ball_unit_15_3d`](../../docs/core_catalog/bindings/math.lm2#L5156):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_ball_unit_15_3d(input_func)
+  math.integrate\stroud_rule\lmx_stroud_ball_unit_15_3d(input_func)
   ```
 
   **C implementation:** [stroud_rule.c:638 (ball_unit_15_3d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-638)
@@ -2348,12 +2348,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_ball_unit_f1_nd`](../../docs/core_catalog/bindings/math.lm2#L5438)
+- [`math.integrate\lmx_stroud_ball_unit_f1_nd`](../../docs/core_catalog/bindings/math.lm2#L5438)
 
   **Call shape [`lmx_stroud_ball_unit_f1_nd`](../../docs/core_catalog/bindings/math.lm2#L5438):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_ball_unit_f1_nd(input_func input_n)
+  math.integrate\stroud_rule\lmx_stroud_ball_unit_f1_nd(input_func input_n)
   ```
 
   **C implementation:** [stroud_rule.c:746 (ball_unit_f1_nd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-746)
@@ -2366,12 +2366,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_ball_unit_f3_nd`](../../docs/core_catalog/bindings/math.lm2#L5445)
+- [`math.integrate\lmx_stroud_ball_unit_f3_nd`](../../docs/core_catalog/bindings/math.lm2#L5445)
 
   **Call shape [`lmx_stroud_ball_unit_f3_nd`](../../docs/core_catalog/bindings/math.lm2#L5445):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_ball_unit_f3_nd(input_func input_n)
+  math.integrate\stroud_rule\lmx_stroud_ball_unit_f3_nd(input_func input_n)
   ```
 
   **C implementation:** [stroud_rule.c:896 (ball_unit_f3_nd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-896)
@@ -2384,12 +2384,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_ball_unit_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L7197)
+- [`math.integrate\lmx_stroud_ball_unit_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L7197)
 
   **LMX example:**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_ball_unit_volume_3d()
+  math.integrate\stroud_rule\lmx_stroud_ball_unit_volume_3d()
   ```
 
   Expected result — `4.1887902047863905`.
@@ -2397,7 +2397,7 @@ The weight is part of the integral's definition. Use a rule and region designed 
   **Call shape [`lmx_stroud_ball_unit_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L7197):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_ball_unit_volume_3d()
+  math.integrate\stroud_rule\lmx_stroud_ball_unit_volume_3d()
   ```
 
   **C implementation:** [stroud_rule.c:1026 (ball_unit_volume_3d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-1026)
@@ -2410,12 +2410,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_ball_unit_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5008)
+- [`math.integrate\lmx_stroud_ball_unit_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5008)
 
   **Call shape [`lmx_stroud_ball_unit_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5008):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_ball_unit_volume_nd(input_n)
+  math.integrate\stroud_rule\lmx_stroud_ball_unit_volume_nd(input_n)
   ```
 
   **C implementation:** [stroud_rule.c:1064 (ball_unit_volume_nd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-1064)
@@ -2428,12 +2428,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_ball_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4531)
+- [`math.integrate\lmx_stroud_ball_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4531)
 
   **Call shape [`lmx_stroud_ball_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4531):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_ball_volume_3d(input_r)
+  math.integrate\stroud_rule\lmx_stroud_ball_volume_3d(input_r)
   ```
 
   <a id="worked-capi_cf2e9df10c3e64ab"></a>
@@ -2443,7 +2443,7 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   ```lm2
   double:
-      observed := math\integrate\stroud_rule\lmx_stroud_ball_volume_3d(r)
+      observed := math.integrate\stroud_rule\lmx_stroud_ball_volume_3d(r)
       difference := observed - reference
   ```
 
@@ -2459,12 +2459,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_ball_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5698)
+- [`math.integrate\lmx_stroud_ball_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5698)
 
   **Call shape [`lmx_stroud_ball_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5698):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_ball_volume_nd(input_n input_r)
+  math.integrate\stroud_rule\lmx_stroud_ball_volume_nd(input_n input_r)
   ```
 
   **C implementation:** [stroud_rule.c:1178 (ball_volume_nd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-1178)
@@ -2477,12 +2477,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_cube_shell_nd`](../../docs/core_catalog/bindings/math.lm2#L5604)
+- [`math.integrate\lmx_stroud_cube_shell_nd`](../../docs/core_catalog/bindings/math.lm2#L5604)
 
   **Call shape [`lmx_stroud_cube_shell_nd`](../../docs/core_catalog/bindings/math.lm2#L5604):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_cube_shell_nd(input_func input_n input_r1 input_r2)
+  math.integrate\stroud_rule\lmx_stroud_cube_shell_nd(input_func input_n input_r1 input_r2)
   ```
 
   **C implementation:** [stroud_rule.c:6183 (cube_shell_nd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-6183)
@@ -2495,12 +2495,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_cube_shell_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5943)
+- [`math.integrate\lmx_stroud_cube_shell_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5943)
 
   **Call shape [`lmx_stroud_cube_shell_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5943):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_cube_shell_volume_nd(input_n input_r1 input_r2)
+  math.integrate\stroud_rule\lmx_stroud_cube_shell_volume_nd(input_n input_r1 input_r2)
   ```
 
   **C implementation:** [stroud_rule.c:6297 (cube_shell_volume_nd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-6297)
@@ -2513,12 +2513,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_ellipsoid_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4613)
+- [`math.integrate\lmx_stroud_ellipsoid_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4613)
 
   **Call shape [`lmx_stroud_ellipsoid_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4613):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_ellipsoid_volume_3d(input_r1 input_r2 input_r3)
+  math.integrate\stroud_rule\lmx_stroud_ellipsoid_volume_3d(input_r1 input_r2 input_r3)
   ```
 
   **C implementation:** [stroud_rule.c:6807 (ellipsoid_volume_3d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-6807)
@@ -2531,12 +2531,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_sphere_05_nd`](../../docs/core_catalog/bindings/math.lm2#L5560)
+- [`math.integrate\lmx_stroud_sphere_05_nd`](../../docs/core_catalog/bindings/math.lm2#L5560)
 
   **Call shape [`lmx_stroud_sphere_05_nd`](../../docs/core_catalog/bindings/math.lm2#L5560):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_sphere_05_nd(input_func input_n input_center input_r)
+  math.integrate\stroud_rule\lmx_stroud_sphere_05_nd(input_func input_n input_center input_r)
   ```
 
   **C implementation:** [stroud_rule.c:22887 (sphere_05_nd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-22887)
@@ -2549,12 +2549,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_sphere_07_1_nd`](../../docs/core_catalog/bindings/math.lm2#L5568)
+- [`math.integrate\lmx_stroud_sphere_07_1_nd`](../../docs/core_catalog/bindings/math.lm2#L5568)
 
   **Call shape [`lmx_stroud_sphere_07_1_nd`](../../docs/core_catalog/bindings/math.lm2#L5568):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_sphere_07_1_nd(input_func input_n input_center input_r)
+  math.integrate\stroud_rule\lmx_stroud_sphere_07_1_nd(input_func input_n input_center input_r)
   ```
 
   **C implementation:** [stroud_rule.c:23007 (sphere_07_1_nd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-23007)
@@ -2567,12 +2567,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_sphere_area_3d`](../../docs/core_catalog/bindings/math.lm2#L4546)
+- [`math.integrate\lmx_stroud_sphere_area_3d`](../../docs/core_catalog/bindings/math.lm2#L4546)
 
   **Call shape [`lmx_stroud_sphere_area_3d`](../../docs/core_catalog/bindings/math.lm2#L4546):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_sphere_area_3d(input_r)
+  math.integrate\stroud_rule\lmx_stroud_sphere_area_3d(input_r)
   ```
 
   **C implementation:** [stroud_rule.c:23167 (sphere_area_3d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-23167)
@@ -2585,12 +2585,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_sphere_area_nd`](../../docs/core_catalog/bindings/math.lm2#L5704)
+- [`math.integrate\lmx_stroud_sphere_area_nd`](../../docs/core_catalog/bindings/math.lm2#L5704)
 
   **Call shape [`lmx_stroud_sphere_area_nd`](../../docs/core_catalog/bindings/math.lm2#L5704):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_sphere_area_nd(input_n input_r)
+  math.integrate\stroud_rule\lmx_stroud_sphere_area_nd(input_n input_r)
   ```
 
   **C implementation:** [stroud_rule.c:23209 (sphere_area_nd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-23209)
@@ -2603,12 +2603,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_sphere_cap_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4702)
+- [`math.integrate\lmx_stroud_sphere_cap_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4702)
 
   **Call shape [`lmx_stroud_sphere_cap_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4702):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_sphere_cap_area_2d(input_r input_h)
+  math.integrate\stroud_rule\lmx_stroud_sphere_cap_area_2d(input_r input_h)
   ```
 
   **C implementation:** [stroud_rule.c:23263 (sphere_cap_area_2d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-23263)
@@ -2621,12 +2621,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_sphere_cap_area_3d`](../../docs/core_catalog/bindings/math.lm2#L4708)
+- [`math.integrate\lmx_stroud_sphere_cap_area_3d`](../../docs/core_catalog/bindings/math.lm2#L4708)
 
   **Call shape [`lmx_stroud_sphere_cap_area_3d`](../../docs/core_catalog/bindings/math.lm2#L4708):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_sphere_cap_area_3d(input_r input_h)
+  math.integrate\stroud_rule\lmx_stroud_sphere_cap_area_3d(input_r input_h)
   ```
 
   **C implementation:** [stroud_rule.c:23332 (sphere_cap_area_3d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-23332)
@@ -2639,12 +2639,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_sphere_cap_area_nd`](../../docs/core_catalog/bindings/math.lm2#L5893)
+- [`math.integrate\lmx_stroud_sphere_cap_area_nd`](../../docs/core_catalog/bindings/math.lm2#L5893)
 
   **Call shape [`lmx_stroud_sphere_cap_area_nd`](../../docs/core_catalog/bindings/math.lm2#L5893):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_sphere_cap_area_nd(input_dim_num input_r input_h)
+  math.integrate\stroud_rule\lmx_stroud_sphere_cap_area_nd(input_dim_num input_r input_h)
   ```
 
   **C implementation:** [stroud_rule.c:23393 (sphere_cap_area_nd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-23393)
@@ -2657,12 +2657,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_sphere_cap_volume_2d`](../../docs/core_catalog/bindings/math.lm2#L4714)
+- [`math.integrate\lmx_stroud_sphere_cap_volume_2d`](../../docs/core_catalog/bindings/math.lm2#L4714)
 
   **Call shape [`lmx_stroud_sphere_cap_volume_2d`](../../docs/core_catalog/bindings/math.lm2#L4714):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_sphere_cap_volume_2d(input_r input_h)
+  math.integrate\stroud_rule\lmx_stroud_sphere_cap_volume_2d(input_r input_h)
   ```
 
   **C implementation:** [stroud_rule.c:23508 (sphere_cap_volume_2d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-23508)
@@ -2675,12 +2675,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_sphere_cap_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4720)
+- [`math.integrate\lmx_stroud_sphere_cap_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4720)
 
   **Call shape [`lmx_stroud_sphere_cap_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4720):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_sphere_cap_volume_3d(input_r input_h)
+  math.integrate\stroud_rule\lmx_stroud_sphere_cap_volume_3d(input_r input_h)
   ```
 
   **C implementation:** [stroud_rule.c:23573 (sphere_cap_volume_3d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-23573)
@@ -2693,12 +2693,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_sphere_cap_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5900)
+- [`math.integrate\lmx_stroud_sphere_cap_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5900)
 
   **Call shape [`lmx_stroud_sphere_cap_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5900):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_sphere_cap_volume_nd(input_dim_num input_r input_h)
+  math.integrate\stroud_rule\lmx_stroud_sphere_cap_volume_nd(input_dim_num input_r input_h)
   ```
 
   **C implementation:** [stroud_rule.c:23633 (sphere_cap_volume_nd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-23633)
@@ -2711,12 +2711,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_sphere_k`](../../docs/core_catalog/bindings/math.lm2#L5034)
+- [`math.integrate\lmx_stroud_sphere_k`](../../docs/core_catalog/bindings/math.lm2#L5034)
 
   **Call shape [`lmx_stroud_sphere_k`](../../docs/core_catalog/bindings/math.lm2#L5034):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_sphere_k(input_n)
+  math.integrate\stroud_rule\lmx_stroud_sphere_k(input_n)
   ```
 
   **C implementation:** [stroud_rule.c:23744 (sphere_k)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-23744)
@@ -2729,12 +2729,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_sphere_shell_03_nd`](../../docs/core_catalog/bindings/math.lm2#L5587)
+- [`math.integrate\lmx_stroud_sphere_shell_03_nd`](../../docs/core_catalog/bindings/math.lm2#L5587)
 
   **Call shape [`lmx_stroud_sphere_shell_03_nd`](../../docs/core_catalog/bindings/math.lm2#L5587):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_sphere_shell_03_nd(input_func input_n input_center input_r1 input_r2)
+  math.integrate\stroud_rule\lmx_stroud_sphere_shell_03_nd(input_func input_n input_center input_r1 input_r2)
   ```
 
   **C implementation:** [stroud_rule.c:23926 (sphere_shell_03_nd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-23926)
@@ -2747,12 +2747,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_sphere_shell_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5950)
+- [`math.integrate\lmx_stroud_sphere_shell_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5950)
 
   **Call shape [`lmx_stroud_sphere_shell_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5950):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_sphere_shell_volume_nd(input_n input_r1 input_r2)
+  math.integrate\stroud_rule\lmx_stroud_sphere_shell_volume_nd(input_n input_r1 input_r2)
   ```
 
   **C implementation:** [stroud_rule.c:24028 (sphere_shell_volume_nd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-24028)
@@ -2765,12 +2765,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_sphere_unit_03_nd`](../../docs/core_catalog/bindings/math.lm2#L5481)
+- [`math.integrate\lmx_stroud_sphere_unit_03_nd`](../../docs/core_catalog/bindings/math.lm2#L5481)
 
   **Call shape [`lmx_stroud_sphere_unit_03_nd`](../../docs/core_catalog/bindings/math.lm2#L5481):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_sphere_unit_03_nd(input_func input_n)
+  math.integrate\stroud_rule\lmx_stroud_sphere_unit_03_nd(input_func input_n)
   ```
 
   **C implementation:** [stroud_rule.c:24073 (sphere_unit_03_nd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-24073)
@@ -2783,12 +2783,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_sphere_unit_04_nd`](../../docs/core_catalog/bindings/math.lm2#L5487)
+- [`math.integrate\lmx_stroud_sphere_unit_04_nd`](../../docs/core_catalog/bindings/math.lm2#L5487)
 
   **Call shape [`lmx_stroud_sphere_unit_04_nd`](../../docs/core_catalog/bindings/math.lm2#L5487):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_sphere_unit_04_nd(input_func input_n)
+  math.integrate\stroud_rule\lmx_stroud_sphere_unit_04_nd(input_func input_n)
   ```
 
   **C implementation:** [stroud_rule.c:24155 (sphere_unit_04_nd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-24155)
@@ -2801,12 +2801,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_sphere_unit_05_nd`](../../docs/core_catalog/bindings/math.lm2#L5493)
+- [`math.integrate\lmx_stroud_sphere_unit_05_nd`](../../docs/core_catalog/bindings/math.lm2#L5493)
 
   **Call shape [`lmx_stroud_sphere_unit_05_nd`](../../docs/core_catalog/bindings/math.lm2#L5493):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_sphere_unit_05_nd(input_func input_n)
+  math.integrate\stroud_rule\lmx_stroud_sphere_unit_05_nd(input_func input_n)
   ```
 
   **C implementation:** [stroud_rule.c:24270 (sphere_unit_05_nd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-24270)
@@ -2819,12 +2819,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_sphere_unit_07_1_nd`](../../docs/core_catalog/bindings/math.lm2#L5499)
+- [`math.integrate\lmx_stroud_sphere_unit_07_1_nd`](../../docs/core_catalog/bindings/math.lm2#L5499)
 
   **Call shape [`lmx_stroud_sphere_unit_07_1_nd`](../../docs/core_catalog/bindings/math.lm2#L5499):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_sphere_unit_07_1_nd(input_func input_n)
+  math.integrate\stroud_rule\lmx_stroud_sphere_unit_07_1_nd(input_func input_n)
   ```
 
   **C implementation:** [stroud_rule.c:24500 (sphere_unit_07_1_nd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-24500)
@@ -2837,12 +2837,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_sphere_unit_07_2_nd`](../../docs/core_catalog/bindings/math.lm2#L5505)
+- [`math.integrate\lmx_stroud_sphere_unit_07_2_nd`](../../docs/core_catalog/bindings/math.lm2#L5505)
 
   **Call shape [`lmx_stroud_sphere_unit_07_2_nd`](../../docs/core_catalog/bindings/math.lm2#L5505):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_sphere_unit_07_2_nd(input_func input_n)
+  math.integrate\stroud_rule\lmx_stroud_sphere_unit_07_2_nd(input_func input_n)
   ```
 
   **C implementation:** [stroud_rule.c:24652 (sphere_unit_07_2_nd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-24652)
@@ -2855,12 +2855,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_sphere_unit_07_3d`](../../docs/core_catalog/bindings/math.lm2#L5299)
+- [`math.integrate\lmx_stroud_sphere_unit_07_3d`](../../docs/core_catalog/bindings/math.lm2#L5299)
 
   **Call shape [`lmx_stroud_sphere_unit_07_3d`](../../docs/core_catalog/bindings/math.lm2#L5299):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_sphere_unit_07_3d(input_func)
+  math.integrate\stroud_rule\lmx_stroud_sphere_unit_07_3d(input_func)
   ```
 
   **C implementation:** [stroud_rule.c:24386 (sphere_unit_07_3d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-24386)
@@ -2873,12 +2873,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_sphere_unit_11_3d`](../../docs/core_catalog/bindings/math.lm2#L5310)
+- [`math.integrate\lmx_stroud_sphere_unit_11_3d`](../../docs/core_catalog/bindings/math.lm2#L5310)
 
   **Call shape [`lmx_stroud_sphere_unit_11_3d`](../../docs/core_catalog/bindings/math.lm2#L5310):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_sphere_unit_11_3d(input_func)
+  math.integrate\stroud_rule\lmx_stroud_sphere_unit_11_3d(input_func)
   ```
 
   **C implementation:** [stroud_rule.c:24784 (sphere_unit_11_3d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-24784)
@@ -2891,12 +2891,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_sphere_unit_11_nd`](../../docs/core_catalog/bindings/math.lm2#L5511)
+- [`math.integrate\lmx_stroud_sphere_unit_11_nd`](../../docs/core_catalog/bindings/math.lm2#L5511)
 
   **Call shape [`lmx_stroud_sphere_unit_11_nd`](../../docs/core_catalog/bindings/math.lm2#L5511):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_sphere_unit_11_nd(input_func input_n)
+  math.integrate\stroud_rule\lmx_stroud_sphere_unit_11_nd(input_func input_n)
   ```
 
   **C implementation:** [stroud_rule.c:24934 (sphere_unit_11_nd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-24934)
@@ -2909,12 +2909,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_sphere_unit_14_3d`](../../docs/core_catalog/bindings/math.lm2#L5321)
+- [`math.integrate\lmx_stroud_sphere_unit_14_3d`](../../docs/core_catalog/bindings/math.lm2#L5321)
 
   **Call shape [`lmx_stroud_sphere_unit_14_3d`](../../docs/core_catalog/bindings/math.lm2#L5321):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_sphere_unit_14_3d(input_func)
+  math.integrate\stroud_rule\lmx_stroud_sphere_unit_14_3d(input_func)
   ```
 
   **C implementation:** [stroud_rule.c:25321 (sphere_unit_14_3d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-25321)
@@ -2927,12 +2927,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_sphere_unit_15_3d`](../../docs/core_catalog/bindings/math.lm2#L5332)
+- [`math.integrate\lmx_stroud_sphere_unit_15_3d`](../../docs/core_catalog/bindings/math.lm2#L5332)
 
   **Call shape [`lmx_stroud_sphere_unit_15_3d`](../../docs/core_catalog/bindings/math.lm2#L5332):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_sphere_unit_15_3d(input_func)
+  math.integrate\stroud_rule\lmx_stroud_sphere_unit_15_3d(input_func)
   ```
 
   **C implementation:** [stroud_rule.c:25445 (sphere_unit_15_3d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-25445)
@@ -2945,12 +2945,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_sphere_unit_area_3d`](../../docs/core_catalog/bindings/math.lm2#L7212)
+- [`math.integrate\lmx_stroud_sphere_unit_area_3d`](../../docs/core_catalog/bindings/math.lm2#L7212)
 
   **Call shape [`lmx_stroud_sphere_unit_area_3d`](../../docs/core_catalog/bindings/math.lm2#L7212):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_sphere_unit_area_3d()
+  math.integrate\stroud_rule\lmx_stroud_sphere_unit_area_3d()
   ```
 
   **C implementation:** [stroud_rule.c:25540 (sphere_unit_area_3d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-25540)
@@ -2963,12 +2963,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_sphere_unit_area_nd`](../../docs/core_catalog/bindings/math.lm2#L5039)
+- [`math.integrate\lmx_stroud_sphere_unit_area_nd`](../../docs/core_catalog/bindings/math.lm2#L5039)
 
   **Call shape [`lmx_stroud_sphere_unit_area_nd`](../../docs/core_catalog/bindings/math.lm2#L5039):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_sphere_unit_area_nd(input_n)
+  math.integrate\stroud_rule\lmx_stroud_sphere_unit_area_nd(input_n)
   ```
 
   **C implementation:** [stroud_rule.c:25578 (sphere_unit_area_nd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-25578)
@@ -2981,12 +2981,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_sphere_unit_area_values`](../../docs/core_catalog/bindings/math.lm2#L7176)
+- [`math.integrate\lmx_stroud_sphere_unit_area_values`](../../docs/core_catalog/bindings/math.lm2#L7176)
 
   **Call shape [`lmx_stroud_sphere_unit_area_values`](../../docs/core_catalog/bindings/math.lm2#L7176):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_sphere_unit_area_values(input_n_data input_n input_area)
+  math.integrate\stroud_rule\lmx_stroud_sphere_unit_area_values(input_n_data input_n input_area)
   ```
 
   **C implementation:** [stroud_rule.c:25650 (sphere_unit_area_values)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-25650)
@@ -2999,12 +2999,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_sphere_unit_monomial_nd`](../../docs/core_catalog/bindings/math.lm2#L6205)
+- [`math.integrate\lmx_stroud_sphere_unit_monomial_nd`](../../docs/core_catalog/bindings/math.lm2#L6205)
 
   **Call shape [`lmx_stroud_sphere_unit_monomial_nd`](../../docs/core_catalog/bindings/math.lm2#L6205):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_sphere_unit_monomial_nd(input_n input_p)
+  math.integrate\stroud_rule\lmx_stroud_sphere_unit_monomial_nd(input_n input_p)
   ```
 
   **C implementation:** [stroud_rule.c:25788 (sphere_unit_monomial_nd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-25788)
@@ -3017,12 +3017,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_sphere_unit_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L4805)
+- [`math.integrate\lmx_stroud_sphere_unit_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L4805)
 
   **Call shape [`lmx_stroud_sphere_unit_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L4805):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_sphere_unit_volume_nd(input_dim_num)
+  math.integrate\stroud_rule\lmx_stroud_sphere_unit_volume_nd(input_dim_num)
   ```
 
   **C implementation:** [stroud_rule.c:25864 (sphere_unit_volume_nd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-25864)
@@ -3035,12 +3035,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_sphere_unit_volume_values`](../../docs/core_catalog/bindings/math.lm2#L7188)
+- [`math.integrate\lmx_stroud_sphere_unit_volume_values`](../../docs/core_catalog/bindings/math.lm2#L7188)
 
   **Call shape [`lmx_stroud_sphere_unit_volume_values`](../../docs/core_catalog/bindings/math.lm2#L7188):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_sphere_unit_volume_values(input_n_data input_n input_volume)
+  math.integrate\stroud_rule\lmx_stroud_sphere_unit_volume_values(input_n_data input_n input_volume)
   ```
 
   **C implementation:** [stroud_rule.c:25943 (sphere_unit_volume_values)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-25943)
@@ -3053,12 +3053,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_sphere_volume_2d`](../../docs/core_catalog/bindings/math.lm2#L4551)
+- [`math.integrate\lmx_stroud_sphere_volume_2d`](../../docs/core_catalog/bindings/math.lm2#L4551)
 
   **Call shape [`lmx_stroud_sphere_volume_2d`](../../docs/core_catalog/bindings/math.lm2#L4551):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_sphere_volume_2d(input_r)
+  math.integrate\stroud_rule\lmx_stroud_sphere_volume_2d(input_r)
   ```
 
   **C implementation:** [stroud_rule.c:26075 (sphere_volume_2d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-26075)
@@ -3071,12 +3071,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_sphere_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4556)
+- [`math.integrate\lmx_stroud_sphere_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4556)
 
   **Call shape [`lmx_stroud_sphere_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4556):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_sphere_volume_3d(input_r)
+  math.integrate\stroud_rule\lmx_stroud_sphere_volume_3d(input_r)
   ```
 
   **C implementation:** [stroud_rule.c:26119 (sphere_volume_3d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-26119)
@@ -3089,12 +3089,12 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_sphere_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5629)
+- [`math.integrate\lmx_stroud_sphere_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5629)
 
   **Call shape [`lmx_stroud_sphere_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5629):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_sphere_volume_nd(input_dim_num input_r)
+  math.integrate\stroud_rule\lmx_stroud_sphere_volume_nd(input_dim_num input_r)
   ```
 
   **C implementation:** [stroud_rule.c:26163 (sphere_volume_nd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-26163)
@@ -3116,7 +3116,7 @@ Stroud supplies the volume of a unit ball. Find the volume of a ball of radius 2
 BallOfRadiusTwo:
     return: double
     run:
-        unitVolume :double math\integrate\stroud_rule\lmx_stroud_ball_unit_volume_3d()
+        unitVolume :double math.integrate\stroud_rule\lmx_stroud_ball_unit_volume_3d()
         return: unitVolume * 8.0
 ```
 
@@ -3141,12 +3141,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 | `theta1`, `theta2` | Sector start/end angles in radians. |
 | `xtab`, `ytab`, `ztab`, `weight` | Node-coordinate and weight arrays; setup fills them and sum applies them to the function. |
 
-- [`math\integrate\lmx_stroud_circle_triangle_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4635)
+- [`math.integrate\lmx_stroud_circle_triangle_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4635)
 
   **Call shape [`lmx_stroud_circle_triangle_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4635):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_circle_triangle_area_2d(input_r input_theta1 input_theta2)
+  math.integrate\stroud_rule\lmx_stroud_circle_triangle_area_2d(input_r input_theta1 input_theta2)
   ```
 
   **C implementation:** [stroud_rule.c:2677 (circle_triangle_area_2d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-2677)
@@ -3159,12 +3159,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_simplex_nd`](../../docs/core_catalog/bindings/math.lm2#L5526)
+- [`math.integrate\lmx_stroud_simplex_nd`](../../docs/core_catalog/bindings/math.lm2#L5526)
 
   **Call shape [`lmx_stroud_simplex_nd`](../../docs/core_catalog/bindings/math.lm2#L5526):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_simplex_nd(input_func input_n input_v)
+  math.integrate\stroud_rule\lmx_stroud_simplex_nd(input_func input_n input_v)
   ```
 
   **C implementation:** [stroud_rule.c:21953 (simplex_nd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-21953)
@@ -3177,12 +3177,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_simplex_unit_01_nd`](../../docs/core_catalog/bindings/math.lm2#L5457)
+- [`math.integrate\lmx_stroud_simplex_unit_01_nd`](../../docs/core_catalog/bindings/math.lm2#L5457)
 
   **Call shape [`lmx_stroud_simplex_unit_01_nd`](../../docs/core_catalog/bindings/math.lm2#L5457):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_simplex_unit_01_nd(input_func input_n)
+  math.integrate\stroud_rule\lmx_stroud_simplex_unit_01_nd(input_func input_n)
   ```
 
   **C implementation:** [stroud_rule.c:22057 (simplex_unit_01_nd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-22057)
@@ -3195,12 +3195,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_simplex_unit_03_nd`](../../docs/core_catalog/bindings/math.lm2#L5463)
+- [`math.integrate\lmx_stroud_simplex_unit_03_nd`](../../docs/core_catalog/bindings/math.lm2#L5463)
 
   **Call shape [`lmx_stroud_simplex_unit_03_nd`](../../docs/core_catalog/bindings/math.lm2#L5463):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_simplex_unit_03_nd(input_func input_n)
+  math.integrate\stroud_rule\lmx_stroud_simplex_unit_03_nd(input_func input_n)
   ```
 
   **C implementation:** [stroud_rule.c:22138 (simplex_unit_03_nd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-22138)
@@ -3213,12 +3213,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_simplex_unit_05_2_nd`](../../docs/core_catalog/bindings/math.lm2#L5469)
+- [`math.integrate\lmx_stroud_simplex_unit_05_2_nd`](../../docs/core_catalog/bindings/math.lm2#L5469)
 
   **Call shape [`lmx_stroud_simplex_unit_05_2_nd`](../../docs/core_catalog/bindings/math.lm2#L5469):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_simplex_unit_05_2_nd(input_func input_n)
+  math.integrate\stroud_rule\lmx_stroud_simplex_unit_05_2_nd(input_func input_n)
   ```
 
   **C implementation:** [stroud_rule.c:22534 (simplex_unit_05_2_nd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-22534)
@@ -3231,12 +3231,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_simplex_unit_05_nd`](../../docs/core_catalog/bindings/math.lm2#L5475)
+- [`math.integrate\lmx_stroud_simplex_unit_05_nd`](../../docs/core_catalog/bindings/math.lm2#L5475)
 
   **Call shape [`lmx_stroud_simplex_unit_05_nd`](../../docs/core_catalog/bindings/math.lm2#L5475):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_simplex_unit_05_nd(input_func input_n)
+  math.integrate\stroud_rule\lmx_stroud_simplex_unit_05_nd(input_func input_n)
   ```
 
   **C implementation:** [stroud_rule.c:22240 (simplex_unit_05_nd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-22240)
@@ -3249,12 +3249,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_simplex_unit_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5029)
+- [`math.integrate\lmx_stroud_simplex_unit_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5029)
 
   **Call shape [`lmx_stroud_simplex_unit_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5029):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_simplex_unit_volume_nd(input_n)
+  math.integrate\stroud_rule\lmx_stroud_simplex_unit_volume_nd(input_n)
   ```
 
   **C implementation:** [stroud_rule.c:22677 (simplex_unit_volume_nd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-22677)
@@ -3267,12 +3267,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_simplex_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5743)
+- [`math.integrate\lmx_stroud_simplex_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5743)
 
   **Call shape [`lmx_stroud_simplex_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5743):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_simplex_volume_nd(input_n input_v)
+  math.integrate\stroud_rule\lmx_stroud_simplex_volume_nd(input_n input_v)
   ```
 
   **C implementation:** [stroud_rule.c:22721 (simplex_volume_nd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-22721)
@@ -3285,12 +3285,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_tetra_07`](../../docs/core_catalog/bindings/math.lm2#L6946)
+- [`math.integrate\lmx_stroud_tetra_07`](../../docs/core_catalog/bindings/math.lm2#L6946)
 
   **Call shape [`lmx_stroud_tetra_07`](../../docs/core_catalog/bindings/math.lm2#L6946):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_tetra_07(input_func input_x input_y input_z)
+  math.integrate\stroud_rule\lmx_stroud_tetra_07(input_func input_x input_y input_z)
   ```
 
   **C implementation:** [stroud_rule.c:26844 (tetra_07)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-26844)
@@ -3303,12 +3303,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_tetra_sum`](../../docs/core_catalog/bindings/math.lm2#L6968)
+- [`math.integrate\lmx_stroud_tetra_sum`](../../docs/core_catalog/bindings/math.lm2#L6968)
 
   **Call shape [`lmx_stroud_tetra_sum`](../../docs/core_catalog/bindings/math.lm2#L6968):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_tetra_sum(input_func input_x input_y input_z input_order input_xtab input_ytab input_ztab input_weight)
+  math.integrate\stroud_rule\lmx_stroud_tetra_sum(input_func input_x input_y input_z input_order input_xtab input_ytab input_ztab input_weight)
   ```
 
   **C implementation:** [stroud_rule.c:26979 (tetra_sum)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-26979)
@@ -3321,12 +3321,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_tetra_tproduct`](../../docs/core_catalog/bindings/math.lm2#L6985)
+- [`math.integrate\lmx_stroud_tetra_tproduct`](../../docs/core_catalog/bindings/math.lm2#L6985)
 
   **Call shape [`lmx_stroud_tetra_tproduct`](../../docs/core_catalog/bindings/math.lm2#L6985):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_tetra_tproduct(input_func input_order input_x input_y input_z)
+  math.integrate\stroud_rule\lmx_stroud_tetra_tproduct(input_func input_order input_x input_y input_z)
   ```
 
   **C implementation:** [stroud_rule.c:27059 (tetra_tproduct)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-27059)
@@ -3339,12 +3339,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_tetra_unit_set`](../../docs/core_catalog/bindings/math.lm2#L6425)
+- [`math.integrate\lmx_stroud_tetra_unit_set`](../../docs/core_catalog/bindings/math.lm2#L6425)
 
   **Call shape [`lmx_stroud_tetra_unit_set`](../../docs/core_catalog/bindings/math.lm2#L6425):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_tetra_unit_set(input_rule input_order input_xtab input_ytab input_ztab input_weight)
+  math.integrate\stroud_rule\lmx_stroud_tetra_unit_set(input_rule input_order input_xtab input_ytab input_ztab input_weight)
   ```
 
   **C implementation:** [stroud_rule.c:27232 (tetra_unit_set)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-27232)
@@ -3357,12 +3357,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_tetra_unit_size`](../../docs/core_catalog/bindings/math.lm2#L5102)
+- [`math.integrate\lmx_stroud_tetra_unit_size`](../../docs/core_catalog/bindings/math.lm2#L5102)
 
   **Call shape [`lmx_stroud_tetra_unit_size`](../../docs/core_catalog/bindings/math.lm2#L5102):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_tetra_unit_size(input_rule)
+  math.integrate\stroud_rule\lmx_stroud_tetra_unit_size(input_rule)
   ```
 
   <a id="worked-capi_17bdfe1fcdbaefee"></a>
@@ -3372,7 +3372,7 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   ```lm2
   int:
-      measured := math\integrate\stroud_rule\lmx_stroud_tetra_unit_size(rule)
+      measured := math.integrate\stroud_rule\lmx_stroud_tetra_unit_size(rule)
       atLeast16 := measured >= 16
   ```
 
@@ -3388,12 +3388,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_tetra_unit_sum`](../../docs/core_catalog/bindings/math.lm2#L7003)
+- [`math.integrate\lmx_stroud_tetra_unit_sum`](../../docs/core_catalog/bindings/math.lm2#L7003)
 
   **Call shape [`lmx_stroud_tetra_unit_sum`](../../docs/core_catalog/bindings/math.lm2#L7003):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_tetra_unit_sum(input_func input_order input_xtab input_ytab input_ztab input_weight)
+  math.integrate\stroud_rule\lmx_stroud_tetra_unit_sum(input_func input_order input_xtab input_ytab input_ztab input_weight)
   ```
 
   **C implementation:** [stroud_rule.c:27889 (tetra_unit_sum)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-27889)
@@ -3406,12 +3406,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_tetra_unit_volume`](../../docs/core_catalog/bindings/math.lm2#L7217)
+- [`math.integrate\lmx_stroud_tetra_unit_volume`](../../docs/core_catalog/bindings/math.lm2#L7217)
 
   **Call shape [`lmx_stroud_tetra_unit_volume`](../../docs/core_catalog/bindings/math.lm2#L7217):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_tetra_unit_volume()
+  math.integrate\stroud_rule\lmx_stroud_tetra_unit_volume()
   ```
 
   **C implementation:** [stroud_rule.c:27956 (tetra_unit_volume)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-27956)
@@ -3424,12 +3424,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_tetra_volume`](../../docs/core_catalog/bindings/math.lm2#L4781)
+- [`math.integrate\lmx_stroud_tetra_volume`](../../docs/core_catalog/bindings/math.lm2#L4781)
 
   **Call shape [`lmx_stroud_tetra_volume`](../../docs/core_catalog/bindings/math.lm2#L4781):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_tetra_volume(input_x input_y input_z)
+  math.integrate\stroud_rule\lmx_stroud_tetra_volume(input_x input_y input_z)
   ```
 
   **C implementation:** [stroud_rule.c:27998 (tetra_volume)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-27998)
@@ -3442,12 +3442,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_triangle_rule_adjust`](../../docs/core_catalog/bindings/math.lm2#L5351)
+- [`math.integrate\lmx_stroud_triangle_rule_adjust`](../../docs/core_catalog/bindings/math.lm2#L5351)
 
   **Call shape [`lmx_stroud_triangle_rule_adjust`](../../docs/core_catalog/bindings/math.lm2#L5351):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_triangle_rule_adjust(input_xval input_yval input_order input_xtab input_ytab input_weight input_xtab2 input_ytab2 input_weight2)
+  math.integrate\stroud_rule\lmx_stroud_triangle_rule_adjust(input_xval input_yval input_order input_xtab input_ytab input_weight input_xtab2 input_ytab2 input_weight2)
   ```
 
   **C implementation:** [stroud_rule.c:28859 (triangle_rule_adjust)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-28859)
@@ -3460,12 +3460,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_triangle_sub`](../../docs/core_catalog/bindings/math.lm2#L7112)
+- [`math.integrate\lmx_stroud_triangle_sub`](../../docs/core_catalog/bindings/math.lm2#L7112)
 
   **Call shape [`lmx_stroud_triangle_sub`](../../docs/core_catalog/bindings/math.lm2#L7112):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_triangle_sub(input_func input_xval input_yval input_nsub input_order input_xtab input_ytab input_weight)
+  math.integrate\stroud_rule\lmx_stroud_triangle_sub(input_func input_xval input_yval input_nsub input_order input_xtab input_ytab input_weight)
   ```
 
   **C implementation:** [stroud_rule.c:28941 (triangle_sub)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-28941)
@@ -3478,12 +3478,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_triangle_sum`](../../docs/core_catalog/bindings/math.lm2#L7147)
+- [`math.integrate\lmx_stroud_triangle_sum`](../../docs/core_catalog/bindings/math.lm2#L7147)
 
   **Call shape [`lmx_stroud_triangle_sum`](../../docs/core_catalog/bindings/math.lm2#L7147):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_triangle_sum(input_func input_xval input_yval input_order input_xtab input_ytab input_weight)
+  math.integrate\stroud_rule\lmx_stroud_triangle_sum(input_func input_xval input_yval input_order input_xtab input_ytab input_weight)
   ```
 
   **C implementation:** [stroud_rule.c:29089 (triangle_sum)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-29089)
@@ -3496,12 +3496,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_triangle_sum_adjusted`](../../docs/core_catalog/bindings/math.lm2#L7128)
+- [`math.integrate\lmx_stroud_triangle_sum_adjusted`](../../docs/core_catalog/bindings/math.lm2#L7128)
 
   **Call shape [`lmx_stroud_triangle_sum_adjusted`](../../docs/core_catalog/bindings/math.lm2#L7128):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_triangle_sum_adjusted(input_func input_order input_xtab input_ytab input_weight)
+  math.integrate\stroud_rule\lmx_stroud_triangle_sum_adjusted(input_func input_order input_xtab input_ytab input_weight)
   ```
 
   **C implementation:** [stroud_rule.c:29168 (triangle_sum_adjusted)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-29168)
@@ -3514,12 +3514,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_triangle_unit_product_set`](../../docs/core_catalog/bindings/math.lm2#L6473)
+- [`math.integrate\lmx_stroud_triangle_unit_product_set`](../../docs/core_catalog/bindings/math.lm2#L6473)
 
   **Call shape [`lmx_stroud_triangle_unit_product_set`](../../docs/core_catalog/bindings/math.lm2#L6473):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_triangle_unit_product_set(input_rule input_order input_xtab input_ytab input_weight)
+  math.integrate\stroud_rule\lmx_stroud_triangle_unit_product_set(input_rule input_order input_xtab input_ytab input_weight)
   ```
 
   **C implementation:** [stroud_rule.c:29235 (triangle_unit_product_set)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-29235)
@@ -3532,12 +3532,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_triangle_unit_product_size`](../../docs/core_catalog/bindings/math.lm2#L5107)
+- [`math.integrate\lmx_stroud_triangle_unit_product_size`](../../docs/core_catalog/bindings/math.lm2#L5107)
 
   **Call shape [`lmx_stroud_triangle_unit_product_size`](../../docs/core_catalog/bindings/math.lm2#L5107):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_triangle_unit_product_size(input_rule)
+  math.integrate\stroud_rule\lmx_stroud_triangle_unit_product_size(input_rule)
   ```
 
   **C implementation:** [stroud_rule.c:29347 (triangle_unit_product_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-29347)
@@ -3550,12 +3550,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_triangle_unit_set`](../../docs/core_catalog/bindings/math.lm2#L6482)
+- [`math.integrate\lmx_stroud_triangle_unit_set`](../../docs/core_catalog/bindings/math.lm2#L6482)
 
   **Call shape [`lmx_stroud_triangle_unit_set`](../../docs/core_catalog/bindings/math.lm2#L6482):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_triangle_unit_set(input_rule input_order input_xtab input_ytab input_weight)
+  math.integrate\stroud_rule\lmx_stroud_triangle_unit_set(input_rule input_order input_xtab input_ytab input_weight)
   ```
 
   **C implementation:** [stroud_rule.c:29402 (triangle_unit_set)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-29402)
@@ -3568,12 +3568,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_triangle_unit_size`](../../docs/core_catalog/bindings/math.lm2#L5123)
+- [`math.integrate\lmx_stroud_triangle_unit_size`](../../docs/core_catalog/bindings/math.lm2#L5123)
 
   **Call shape [`lmx_stroud_triangle_unit_size`](../../docs/core_catalog/bindings/math.lm2#L5123):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_triangle_unit_size(input_rule)
+  math.integrate\stroud_rule\lmx_stroud_triangle_unit_size(input_rule)
   ```
 
   **C implementation:** [stroud_rule.c:30660 (triangle_unit_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-30660)
@@ -3586,12 +3586,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_triangle_unit_sum`](../../docs/core_catalog/bindings/math.lm2#L7163)
+- [`math.integrate\lmx_stroud_triangle_unit_sum`](../../docs/core_catalog/bindings/math.lm2#L7163)
 
   **Call shape [`lmx_stroud_triangle_unit_sum`](../../docs/core_catalog/bindings/math.lm2#L7163):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_triangle_unit_sum(input_func input_order input_xtab input_ytab input_weight)
+  math.integrate\stroud_rule\lmx_stroud_triangle_unit_sum(input_func input_order input_xtab input_ytab input_weight)
   ```
 
   **C implementation:** [stroud_rule.c:30850 (triangle_unit_sum)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-30850)
@@ -3604,12 +3604,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_triangle_unit_volume`](../../docs/core_catalog/bindings/math.lm2#L7222)
+- [`math.integrate\lmx_stroud_triangle_unit_volume`](../../docs/core_catalog/bindings/math.lm2#L7222)
 
   **Call shape [`lmx_stroud_triangle_unit_volume`](../../docs/core_catalog/bindings/math.lm2#L7222):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_triangle_unit_volume()
+  math.integrate\stroud_rule\lmx_stroud_triangle_unit_volume()
   ```
 
   **C implementation:** [stroud_rule.c:30911 (triangle_unit_volume)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-30911)
@@ -3622,12 +3622,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_triangle_volume`](../../docs/core_catalog/bindings/math.lm2#L4759)
+- [`math.integrate\lmx_stroud_triangle_volume`](../../docs/core_catalog/bindings/math.lm2#L4759)
 
   **Call shape [`lmx_stroud_triangle_volume`](../../docs/core_catalog/bindings/math.lm2#L4759):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_triangle_volume(input_x input_y)
+  math.integrate\stroud_rule\lmx_stroud_triangle_volume(input_x input_y)
   ```
 
   **C implementation:** [stroud_rule.c:30957 (triangle_volume)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-30957)
@@ -3652,12 +3652,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 | `r`, `r1`, `r2`, `a`, `b` | Radii, height or domain bounds in the coordinate system’s units. |
 | `xtab`, `ytab`, `weight` | Node-coordinate and weight arrays; setup fills them and sum applies them to the function. |
 
-- [`math\integrate\lmx_stroud_cube_unit_3d`](../../docs/core_catalog/bindings/math.lm2#L5178)
+- [`math.integrate\lmx_stroud_cube_unit_3d`](../../docs/core_catalog/bindings/math.lm2#L5178)
 
   **Call shape [`lmx_stroud_cube_unit_3d`](../../docs/core_catalog/bindings/math.lm2#L5178):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_cube_unit_3d(input_func)
+  math.integrate\stroud_rule\lmx_stroud_cube_unit_3d(input_func)
   ```
 
   **C implementation:** [stroud_rule.c:6344 (cube_unit_3d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-6344)
@@ -3670,12 +3670,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_cube_unit_nd`](../../docs/core_catalog/bindings/math.lm2#L5425)
+- [`math.integrate\lmx_stroud_cube_unit_nd`](../../docs/core_catalog/bindings/math.lm2#L5425)
 
   **Call shape [`lmx_stroud_cube_unit_nd`](../../docs/core_catalog/bindings/math.lm2#L5425):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_cube_unit_nd(input_func input_qa input_qb input_n input_k)
+  math.integrate\stroud_rule\lmx_stroud_cube_unit_nd(input_func input_qa input_qb input_n input_k)
   ```
 
   **C implementation:** [stroud_rule.c:6423 (cube_unit_nd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-6423)
@@ -3688,12 +3688,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_cube_unit_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5013)
+- [`math.integrate\lmx_stroud_cube_unit_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5013)
 
   **Call shape [`lmx_stroud_cube_unit_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5013):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_cube_unit_volume_nd(input_n)
+  math.integrate\stroud_rule\lmx_stroud_cube_unit_volume_nd(input_n)
   ```
 
   **C implementation:** [stroud_rule.c:6573 (cube_unit_volume_nd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-6573)
@@ -3706,12 +3706,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_rectangle_3d`](../../docs/core_catalog/bindings/math.lm2#L6874)
+- [`math.integrate\lmx_stroud_rectangle_3d`](../../docs/core_catalog/bindings/math.lm2#L6874)
 
   **Call shape [`lmx_stroud_rectangle_3d`](../../docs/core_catalog/bindings/math.lm2#L6874):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_rectangle_3d(input_func input_a input_b)
+  math.integrate\stroud_rule\lmx_stroud_rectangle_3d(input_func input_a input_b)
   ```
 
   **C implementation:** [stroud_rule.c:21607 (rectangle_3d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-21607)
@@ -3724,12 +3724,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_rectangle_sub_2d`](../../docs/core_catalog/bindings/math.lm2#L6895)
+- [`math.integrate\lmx_stroud_rectangle_sub_2d`](../../docs/core_catalog/bindings/math.lm2#L6895)
 
   **Call shape [`lmx_stroud_rectangle_sub_2d`](../../docs/core_catalog/bindings/math.lm2#L6895):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_rectangle_sub_2d(input_func input_xval input_yval input_nsub input_order input_xtab input_ytab input_weight)
+  math.integrate\stroud_rule\lmx_stroud_rectangle_sub_2d(input_func input_xval input_yval input_nsub input_order input_xtab input_ytab input_weight)
   ```
 
   **C implementation:** [stroud_rule.c:21704 (rectangle_sub_2d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-21704)
@@ -3742,12 +3742,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_square_sum`](../../docs/core_catalog/bindings/math.lm2#L6915)
+- [`math.integrate\lmx_stroud_square_sum`](../../docs/core_catalog/bindings/math.lm2#L6915)
 
   **Call shape [`lmx_stroud_square_sum`](../../docs/core_catalog/bindings/math.lm2#L6915):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_square_sum(input_func input_center input_r input_order input_xtab input_ytab input_weight)
+  math.integrate\stroud_rule\lmx_stroud_square_sum(input_func input_center input_r input_order input_xtab input_ytab input_weight)
   ```
 
   **C implementation:** [stroud_rule.c:26221 (square_sum)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-26221)
@@ -3760,12 +3760,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_square_unit_set`](../../docs/core_catalog/bindings/math.lm2#L6464)
+- [`math.integrate\lmx_stroud_square_unit_set`](../../docs/core_catalog/bindings/math.lm2#L6464)
 
   **Call shape [`lmx_stroud_square_unit_set`](../../docs/core_catalog/bindings/math.lm2#L6464):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_square_unit_set(input_rule input_order input_xtab input_ytab input_weight)
+  math.integrate\stroud_rule\lmx_stroud_square_unit_set(input_rule input_order input_xtab input_ytab input_weight)
   ```
 
   **C implementation:** [stroud_rule.c:26291 (square_unit_set)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-26291)
@@ -3778,12 +3778,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_square_unit_size`](../../docs/core_catalog/bindings/math.lm2#L5094)
+- [`math.integrate\lmx_stroud_square_unit_size`](../../docs/core_catalog/bindings/math.lm2#L5094)
 
   **Call shape [`lmx_stroud_square_unit_size`](../../docs/core_catalog/bindings/math.lm2#L5094):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_square_unit_size(input_rule)
+  math.integrate\stroud_rule\lmx_stroud_square_unit_size(input_rule)
   ```
 
   <a id="worked-capi_4cdb1c8af4b16393"></a>
@@ -3793,7 +3793,7 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   ```lm2
   int:
-      measured := math\integrate\stroud_rule\lmx_stroud_square_unit_size(rule)
+      measured := math.integrate\stroud_rule\lmx_stroud_square_unit_size(rule)
       atLeast16 := measured >= 16
   ```
 
@@ -3809,12 +3809,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_square_unit_sum`](../../docs/core_catalog/bindings/math.lm2#L6931)
+- [`math.integrate\lmx_stroud_square_unit_sum`](../../docs/core_catalog/bindings/math.lm2#L6931)
 
   **Call shape [`lmx_stroud_square_unit_sum`](../../docs/core_catalog/bindings/math.lm2#L6931):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_square_unit_sum(input_func input_order input_xtab input_ytab input_weight)
+  math.integrate\stroud_rule\lmx_stroud_square_unit_sum(input_func input_order input_xtab input_ytab input_weight)
   ```
 
   **C implementation:** [stroud_rule.c:26663 (square_unit_sum)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-26663)
@@ -3827,12 +3827,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_torus_square_14c`](../../docs/core_catalog/bindings/math.lm2#L7074)
+- [`math.integrate\lmx_stroud_torus_square_14c`](../../docs/core_catalog/bindings/math.lm2#L7074)
 
   **Call shape [`lmx_stroud_torus_square_14c`](../../docs/core_catalog/bindings/math.lm2#L7074):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_torus_square_14c(input_func input_r1 input_r2)
+  math.integrate\stroud_rule\lmx_stroud_torus_square_14c(input_func input_r1 input_r2)
   ```
 
   **C implementation:** [stroud_rule.c:28509 (torus_square_14c)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-28509)
@@ -3845,12 +3845,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_torus_square_5c2`](../../docs/core_catalog/bindings/math.lm2#L7088)
+- [`math.integrate\lmx_stroud_torus_square_5c2`](../../docs/core_catalog/bindings/math.lm2#L7088)
 
   **Call shape [`lmx_stroud_torus_square_5c2`](../../docs/core_catalog/bindings/math.lm2#L7088):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_torus_square_5c2(input_func input_r1 input_r2)
+  math.integrate\stroud_rule\lmx_stroud_torus_square_5c2(input_func input_r1 input_r2)
   ```
 
   **C implementation:** [stroud_rule.c:28617 (torus_square_5c2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-28617)
@@ -3863,12 +3863,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_torus_square_area_3d`](../../docs/core_catalog/bindings/math.lm2#L4590)
+- [`math.integrate\lmx_stroud_torus_square_area_3d`](../../docs/core_catalog/bindings/math.lm2#L4590)
 
   **Call shape [`lmx_stroud_torus_square_area_3d`](../../docs/core_catalog/bindings/math.lm2#L4590):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_torus_square_area_3d(input_r1 input_r2)
+  math.integrate\stroud_rule\lmx_stroud_torus_square_area_3d(input_r1 input_r2)
   ```
 
   **C implementation:** [stroud_rule.c:28729 (torus_square_area_3d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-28729)
@@ -3881,12 +3881,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_torus_square_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4596)
+- [`math.integrate\lmx_stroud_torus_square_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4596)
 
   **Call shape [`lmx_stroud_torus_square_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4596):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_torus_square_volume_3d(input_r1 input_r2)
+  math.integrate\stroud_rule\lmx_stroud_torus_square_volume_3d(input_r1 input_r2)
   ```
 
   **C implementation:** [stroud_rule.c:28773 (torus_square_volume_3d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-28773)
@@ -3912,12 +3912,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 | `theta1`, `theta2` | Sector start/end angles in radians. |
 | `xtab`, `ytab`, `weight`, `ra`, `rw`, `ta`, `tw` | Node-coordinate and weight arrays; setup fills them and sum applies them to the function. |
 
-- [`math\integrate\lmx_stroud_circle_annulus`](../../docs/core_catalog/bindings/math.lm2#L6657)
+- [`math.integrate\lmx_stroud_circle_annulus`](../../docs/core_catalog/bindings/math.lm2#L6657)
 
   **Call shape [`lmx_stroud_circle_annulus`](../../docs/core_catalog/bindings/math.lm2#L6657):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_circle_annulus(input_func input_center input_radius1 input_radius2 input_nr)
+  math.integrate\stroud_rule\lmx_stroud_circle_annulus(input_func input_center input_radius1 input_radius2 input_nr)
   ```
 
   **C implementation:** [stroud_rule.c:1455 (circle_annulus)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-1455)
@@ -3930,12 +3930,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_circle_annulus_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4654)
+- [`math.integrate\lmx_stroud_circle_annulus_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4654)
 
   **Call shape [`lmx_stroud_circle_annulus_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4654):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_circle_annulus_area_2d(input_radius1 input_radius2)
+  math.integrate\stroud_rule\lmx_stroud_circle_annulus_area_2d(input_radius1 input_radius2)
   ```
 
   **C implementation:** [stroud_rule.c:1575 (circle_annulus_area_2d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-1575)
@@ -3948,12 +3948,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_circle_annulus_sector`](../../docs/core_catalog/bindings/math.lm2#L6679)
+- [`math.integrate\lmx_stroud_circle_annulus_sector`](../../docs/core_catalog/bindings/math.lm2#L6679)
 
   **Call shape [`lmx_stroud_circle_annulus_sector`](../../docs/core_catalog/bindings/math.lm2#L6679):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_circle_annulus_sector(input_func input_center input_radius1 input_radius2 input_theta1 input_theta2 input_nr)
+  math.integrate\stroud_rule\lmx_stroud_circle_annulus_sector(input_func input_center input_radius1 input_radius2 input_theta1 input_theta2 input_nr)
   ```
 
   **C implementation:** [stroud_rule.c:1617 (circle_annulus_sector)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-1617)
@@ -3966,12 +3966,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_circle_annulus_sector_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4668)
+- [`math.integrate\lmx_stroud_circle_annulus_sector_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4668)
 
   **Call shape [`lmx_stroud_circle_annulus_sector_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4668):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_circle_annulus_sector_area_2d(input_radius1 input_radius2 input_theta1 input_theta2)
+  math.integrate\stroud_rule\lmx_stroud_circle_annulus_sector_area_2d(input_radius1 input_radius2 input_theta1 input_theta2)
   ```
 
   **C implementation:** [stroud_rule.c:1750 (circle_annulus_sector_area_2d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-1750)
@@ -3984,12 +3984,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_circle_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4536)
+- [`math.integrate\lmx_stroud_circle_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4536)
 
   **Call shape [`lmx_stroud_circle_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4536):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_circle_area_2d(input_r)
+  math.integrate\stroud_rule\lmx_stroud_circle_area_2d(input_r)
   ```
 
   <a id="worked-capi_a3dc068ea23ecc18"></a>
@@ -4000,7 +4000,7 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
   ```lm2
   double:
       diameter := 1.2
-      area := math\integrate\stroud_rule\lmx_stroud_circle_area_2d(diameter / 2.0)
+      area := math.integrate\stroud_rule\lmx_stroud_circle_area_2d(diameter / 2.0)
   ```
 
   The tabletop covers about 1.131 square metres.
@@ -4015,12 +4015,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_circle_cap_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4678)
+- [`math.integrate\lmx_stroud_circle_cap_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4678)
 
   **Call shape [`lmx_stroud_circle_cap_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4678):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_circle_cap_area_2d(input_r input_h)
+  math.integrate\stroud_rule\lmx_stroud_circle_cap_area_2d(input_r input_h)
   ```
 
   **C implementation:** [stroud_rule.c:1840 (circle_cap_area_2d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-1840)
@@ -4033,12 +4033,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_circle_cum`](../../docs/core_catalog/bindings/math.lm2#L6695)
+- [`math.integrate\lmx_stroud_circle_cum`](../../docs/core_catalog/bindings/math.lm2#L6695)
 
   **Call shape [`lmx_stroud_circle_cum`](../../docs/core_catalog/bindings/math.lm2#L6695):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_circle_cum(input_func input_center input_radius input_order)
+  math.integrate\stroud_rule\lmx_stroud_circle_cum(input_func input_center input_radius input_order)
   ```
 
   **C implementation:** [stroud_rule.c:1907 (circle_cum)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-1907)
@@ -4051,12 +4051,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_circle_rt_set`](../../docs/core_catalog/bindings/math.lm2#L6625)
+- [`math.integrate\lmx_stroud_circle_rt_set`](../../docs/core_catalog/bindings/math.lm2#L6625)
 
   **Call shape [`lmx_stroud_circle_rt_set`](../../docs/core_catalog/bindings/math.lm2#L6625):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_circle_rt_set(input_rule input_nr input_nt input_nc input_ra input_rw input_ta input_tw input_cw)
+  math.integrate\stroud_rule\lmx_stroud_circle_rt_set(input_rule input_nr input_nt input_nc input_ra input_rw input_ta input_tw input_cw)
   ```
 
   **C implementation:** [stroud_rule.c:1990 (circle_rt_set)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-1990)
@@ -4069,12 +4069,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_circle_rt_size`](../../docs/core_catalog/bindings/math.lm2#L6638)
+- [`math.integrate\lmx_stroud_circle_rt_size`](../../docs/core_catalog/bindings/math.lm2#L6638)
 
   **Call shape [`lmx_stroud_circle_rt_size`](../../docs/core_catalog/bindings/math.lm2#L6638):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_circle_rt_size(input_rule input_nr input_nt input_nc)
+  math.integrate\stroud_rule\lmx_stroud_circle_rt_size(input_rule input_nr input_nt input_nc)
   ```
 
   **C implementation:** [stroud_rule.c:2265 (circle_rt_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-2265)
@@ -4087,12 +4087,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_circle_rt_sum`](../../docs/core_catalog/bindings/math.lm2#L6721)
+- [`math.integrate\lmx_stroud_circle_rt_sum`](../../docs/core_catalog/bindings/math.lm2#L6721)
 
   **Call shape [`lmx_stroud_circle_rt_sum`](../../docs/core_catalog/bindings/math.lm2#L6721):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_circle_rt_sum(input_func input_center input_radius input_nr input_ra input_rw input_nt input_ta input_tw input_zw)
+  math.integrate\stroud_rule\lmx_stroud_circle_rt_sum(input_func input_center input_radius input_nr input_ra input_rw input_nt input_ta input_tw input_zw)
   ```
 
   **C implementation:** [stroud_rule.c:2411 (circle_rt_sum)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-2411)
@@ -4105,12 +4105,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_circle_sector`](../../docs/core_catalog/bindings/math.lm2#L6742)
+- [`math.integrate\lmx_stroud_circle_sector`](../../docs/core_catalog/bindings/math.lm2#L6742)
 
   **Call shape [`lmx_stroud_circle_sector`](../../docs/core_catalog/bindings/math.lm2#L6742):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_circle_sector(input_func input_center input_radius input_theta1 input_theta2 input_nr)
+  math.integrate\stroud_rule\lmx_stroud_circle_sector(input_func input_center input_radius input_theta1 input_theta2 input_nr)
   ```
 
   **C implementation:** [stroud_rule.c:2507 (circle_sector)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-2507)
@@ -4123,12 +4123,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_circle_sector_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4626)
+- [`math.integrate\lmx_stroud_circle_sector_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4626)
 
   **Call shape [`lmx_stroud_circle_sector_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4626):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_circle_sector_area_2d(input_r input_theta1 input_theta2)
+  math.integrate\stroud_rule\lmx_stroud_circle_sector_area_2d(input_r input_theta1 input_theta2)
   ```
 
   **C implementation:** [stroud_rule.c:2632 (circle_sector_area_2d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-2632)
@@ -4141,12 +4141,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_circle_xy_set`](../../docs/core_catalog/bindings/math.lm2#L6443)
+- [`math.integrate\lmx_stroud_circle_xy_set`](../../docs/core_catalog/bindings/math.lm2#L6443)
 
   **Call shape [`lmx_stroud_circle_xy_set`](../../docs/core_catalog/bindings/math.lm2#L6443):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_circle_xy_set(input_rule input_order input_xtab input_ytab input_weight)
+  math.integrate\stroud_rule\lmx_stroud_circle_xy_set(input_rule input_order input_xtab input_ytab input_weight)
   ```
 
   **C implementation:** [stroud_rule.c:2727 (circle_xy_set)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-2727)
@@ -4159,12 +4159,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_circle_xy_size`](../../docs/core_catalog/bindings/math.lm2#L5081)
+- [`math.integrate\lmx_stroud_circle_xy_size`](../../docs/core_catalog/bindings/math.lm2#L5081)
 
   **Call shape [`lmx_stroud_circle_xy_size`](../../docs/core_catalog/bindings/math.lm2#L5081):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_circle_xy_size(input_rule)
+  math.integrate\stroud_rule\lmx_stroud_circle_xy_size(input_rule)
   ```
 
   **C implementation:** [stroud_rule.c:3341 (circle_xy_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-3341)
@@ -4177,12 +4177,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_circle_xy_sum`](../../docs/core_catalog/bindings/math.lm2#L6764)
+- [`math.integrate\lmx_stroud_circle_xy_sum`](../../docs/core_catalog/bindings/math.lm2#L6764)
 
   **Call shape [`lmx_stroud_circle_xy_sum`](../../docs/core_catalog/bindings/math.lm2#L6764):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_circle_xy_sum(input_func input_center input_r input_order input_xtab input_ytab input_weight)
+  math.integrate\stroud_rule\lmx_stroud_circle_xy_sum(input_func input_center input_r input_order input_xtab input_ytab input_weight)
   ```
 
   **C implementation:** [stroud_rule.c:3473 (circle_xy_sum)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-3473)
@@ -4195,12 +4195,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_cone_unit_3d`](../../docs/core_catalog/bindings/math.lm2#L5167)
+- [`math.integrate\lmx_stroud_cone_unit_3d`](../../docs/core_catalog/bindings/math.lm2#L5167)
 
   **Call shape [`lmx_stroud_cone_unit_3d`](../../docs/core_catalog/bindings/math.lm2#L5167):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_cone_unit_3d(input_func)
+  math.integrate\stroud_rule\lmx_stroud_cone_unit_3d(input_func)
   ```
 
   **C implementation:** [stroud_rule.c:5986 (cone_unit_3d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-5986)
@@ -4213,12 +4213,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_cone_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4684)
+- [`math.integrate\lmx_stroud_cone_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4684)
 
   **Call shape [`lmx_stroud_cone_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4684):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_cone_volume_3d(input_r input_h)
+  math.integrate\stroud_rule\lmx_stroud_cone_volume_3d(input_r input_h)
   ```
 
   **C implementation:** [stroud_rule.c:6143 (cone_volume_3d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-6143)
@@ -4231,12 +4231,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_torus_1`](../../docs/core_catalog/bindings/math.lm2#L7033)
+- [`math.integrate\lmx_stroud_torus_1`](../../docs/core_catalog/bindings/math.lm2#L7033)
 
   **Call shape [`lmx_stroud_torus_1`](../../docs/core_catalog/bindings/math.lm2#L7033):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_torus_1(input_func input_r1 input_r2 input_n)
+  math.integrate\stroud_rule\lmx_stroud_torus_1(input_func input_r1 input_r2 input_n)
   ```
 
   **C implementation:** [stroud_rule.c:28041 (torus_1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-28041)
@@ -4249,12 +4249,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_torus_14s`](../../docs/core_catalog/bindings/math.lm2#L7017)
+- [`math.integrate\lmx_stroud_torus_14s`](../../docs/core_catalog/bindings/math.lm2#L7017)
 
   **Call shape [`lmx_stroud_torus_14s`](../../docs/core_catalog/bindings/math.lm2#L7017):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_torus_14s(input_func input_r1 input_r2)
+  math.integrate\stroud_rule\lmx_stroud_torus_14s(input_func input_r1 input_r2)
   ```
 
   **C implementation:** [stroud_rule.c:28135 (torus_14s)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-28135)
@@ -4267,12 +4267,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_torus_5s2`](../../docs/core_catalog/bindings/math.lm2#L7047)
+- [`math.integrate\lmx_stroud_torus_5s2`](../../docs/core_catalog/bindings/math.lm2#L7047)
 
   **Call shape [`lmx_stroud_torus_5s2`](../../docs/core_catalog/bindings/math.lm2#L7047):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_torus_5s2(input_func input_r1 input_r2)
+  math.integrate\stroud_rule\lmx_stroud_torus_5s2(input_func input_r1 input_r2)
   ```
 
   **C implementation:** [stroud_rule.c:28238 (torus_5s2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-28238)
@@ -4285,12 +4285,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_torus_6s2`](../../docs/core_catalog/bindings/math.lm2#L7060)
+- [`math.integrate\lmx_stroud_torus_6s2`](../../docs/core_catalog/bindings/math.lm2#L7060)
 
   **Call shape [`lmx_stroud_torus_6s2`](../../docs/core_catalog/bindings/math.lm2#L7060):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_torus_6s2(input_func input_r1 input_r2)
+  math.integrate\stroud_rule\lmx_stroud_torus_6s2(input_func input_r1 input_r2)
   ```
 
   **C implementation:** [stroud_rule.c:28345 (torus_6s2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-28345)
@@ -4303,12 +4303,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_torus_area_3d`](../../docs/core_catalog/bindings/math.lm2#L4584)
+- [`math.integrate\lmx_stroud_torus_area_3d`](../../docs/core_catalog/bindings/math.lm2#L4584)
 
   **Call shape [`lmx_stroud_torus_area_3d`](../../docs/core_catalog/bindings/math.lm2#L4584):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_torus_area_3d(input_r1 input_r2)
+  math.integrate\stroud_rule\lmx_stroud_torus_area_3d(input_r1 input_r2)
   ```
 
   **C implementation:** [stroud_rule.c:28467 (torus_area_3d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-28467)
@@ -4321,12 +4321,12 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_torus_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4602)
+- [`math.integrate\lmx_stroud_torus_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4602)
 
   **Call shape [`lmx_stroud_torus_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4602):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_torus_volume_3d(input_r1 input_r2)
+  math.integrate\stroud_rule\lmx_stroud_torus_volume_3d(input_r1 input_r2)
   ```
 
   **C implementation:** [stroud_rule.c:28817 (torus_volume_3d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-28817)
@@ -4352,14 +4352,14 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
 | `x`, `w`, `n`, `l` | For rule generators: nodes, weights, their count and rule level. |
 | `boun`, `inf` | Finite bound and direction of an infinite interval. |
 
-- [`math\integrate\lmx_quadpack_G_K15`](../../docs/core_catalog/bindings/math.lm2#L3451)
+- [`math.integrate\lmx_quadpack_G_K15`](../../docs/core_catalog/bindings/math.lm2#L3451)
 
   Gauss-Kronrod for integration over finite range.
 
   **Call shape [`lmx_quadpack_G_K15`](../../docs/core_catalog/bindings/math.lm2#L3451):**
 
   ```lm2
-  math\integrate\cquadpack\lmx_quadpack_G_K15(input_f input_a input_b input_abserr input_resabs input_resasc input_user_data)
+  math.integrate\cquadpack\lmx_quadpack_G_K15(input_f input_a input_b input_abserr input_resabs input_resasc input_user_data)
   ```
 
   **C implementation:** [dqk15.c:3 (G_K15)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqk15.c&lang=en#line-3)
@@ -4372,14 +4372,14 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_quadpack_G_K15I`](../../docs/core_catalog/bindings/math.lm2#L3554)
+- [`math.integrate\lmx_quadpack_G_K15I`](../../docs/core_catalog/bindings/math.lm2#L3554)
 
   Gauss-Kronrod for integration over infinite range.
 
   **Call shape [`lmx_quadpack_G_K15I`](../../docs/core_catalog/bindings/math.lm2#L3554):**
 
   ```lm2
-  math\integrate\cquadpack\lmx_quadpack_G_K15I(input_f input_boun input_inf input_a input_b input_abserr input_resabs input_resasc input_user_data)
+  math.integrate\cquadpack\lmx_quadpack_G_K15I(input_f input_boun input_inf input_a input_b input_abserr input_resabs input_resasc input_user_data)
   ```
 
   **C implementation:** [dqk15i.c:3 (G_K15I)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqk15i.c&lang=en#line-3)
@@ -4392,14 +4392,14 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_quadpack_G_K15W`](../../docs/core_catalog/bindings/math.lm2#L3584)
+- [`math.integrate\lmx_quadpack_G_K15W`](../../docs/core_catalog/bindings/math.lm2#L3584)
 
   Gauss-Kronrod for integration of weighted function.
 
   **Call shape [`lmx_quadpack_G_K15W`](../../docs/core_catalog/bindings/math.lm2#L3584):**
 
   ```lm2
-  math\integrate\cquadpack\lmx_quadpack_G_K15W(input_f input_w input_p1 input_p2 input_p3 input_p4 input_kp input_a input_b input_abserr input_resabs input_resasc input_user_data)
+  math.integrate\cquadpack\lmx_quadpack_G_K15W(input_f input_w input_p1 input_p2 input_p3 input_p4 input_kp input_a input_b input_abserr input_resabs input_resasc input_user_data)
   ```
 
   **C implementation:** [dqk15w.c:3 (G_K15W)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqk15w.c&lang=en#line-3)
@@ -4412,12 +4412,12 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_quadpack_G_K21`](../../docs/core_catalog/bindings/math.lm2#L3462)
+- [`math.integrate\lmx_quadpack_G_K21`](../../docs/core_catalog/bindings/math.lm2#L3462)
 
   **Call shape [`lmx_quadpack_G_K21`](../../docs/core_catalog/bindings/math.lm2#L3462):**
 
   ```lm2
-  math\integrate\cquadpack\lmx_quadpack_G_K21(input_f input_a input_b input_abserr input_resabs input_resasc input_user_data)
+  math.integrate\cquadpack\lmx_quadpack_G_K21(input_f input_a input_b input_abserr input_resabs input_resasc input_user_data)
   ```
 
   **C implementation:** [dqk21.c:3 (G_K21)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqk21.c&lang=en#line-3)
@@ -4430,12 +4430,12 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_quadpack_G_K31`](../../docs/core_catalog/bindings/math.lm2#L3473)
+- [`math.integrate\lmx_quadpack_G_K31`](../../docs/core_catalog/bindings/math.lm2#L3473)
 
   **Call shape [`lmx_quadpack_G_K31`](../../docs/core_catalog/bindings/math.lm2#L3473):**
 
   ```lm2
-  math\integrate\cquadpack\lmx_quadpack_G_K31(input_f input_a input_b input_abserr input_resabs input_resasc input_user_data)
+  math.integrate\cquadpack\lmx_quadpack_G_K31(input_f input_a input_b input_abserr input_resabs input_resasc input_user_data)
   ```
 
   **C implementation:** [dqk31.c:3 (G_K31)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqk31.c&lang=en#line-3)
@@ -4448,12 +4448,12 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_quadpack_G_K41`](../../docs/core_catalog/bindings/math.lm2#L3484)
+- [`math.integrate\lmx_quadpack_G_K41`](../../docs/core_catalog/bindings/math.lm2#L3484)
 
   **Call shape [`lmx_quadpack_G_K41`](../../docs/core_catalog/bindings/math.lm2#L3484):**
 
   ```lm2
-  math\integrate\cquadpack\lmx_quadpack_G_K41(input_f input_a input_b input_abserr input_resabs input_resasc input_user_data)
+  math.integrate\cquadpack\lmx_quadpack_G_K41(input_f input_a input_b input_abserr input_resabs input_resasc input_user_data)
   ```
 
   **C implementation:** [dqk41.c:5 (G_K41)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqk41.c&lang=en#line-5)
@@ -4466,12 +4466,12 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_quadpack_G_K51`](../../docs/core_catalog/bindings/math.lm2#L3495)
+- [`math.integrate\lmx_quadpack_G_K51`](../../docs/core_catalog/bindings/math.lm2#L3495)
 
   **Call shape [`lmx_quadpack_G_K51`](../../docs/core_catalog/bindings/math.lm2#L3495):**
 
   ```lm2
-  math\integrate\cquadpack\lmx_quadpack_G_K51(input_f input_a input_b input_abserr input_resabs input_resasc input_user_data)
+  math.integrate\cquadpack\lmx_quadpack_G_K51(input_f input_a input_b input_abserr input_resabs input_resasc input_user_data)
   ```
 
   **C implementation:** [dqk51.c:5 (G_K51)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqk51.c&lang=en#line-5)
@@ -4484,12 +4484,12 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_quadpack_G_K61`](../../docs/core_catalog/bindings/math.lm2#L3506)
+- [`math.integrate\lmx_quadpack_G_K61`](../../docs/core_catalog/bindings/math.lm2#L3506)
 
   **Call shape [`lmx_quadpack_G_K61`](../../docs/core_catalog/bindings/math.lm2#L3506):**
 
   ```lm2
-  math\integrate\cquadpack\lmx_quadpack_G_K61(input_f input_a input_b input_abserr input_resabs input_resasc input_user_data)
+  math.integrate\cquadpack\lmx_quadpack_G_K61(input_f input_a input_b input_abserr input_resabs input_resasc input_user_data)
   ```
 
   **C implementation:** [dqk61.c:5 (G_K61)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqk61.c&lang=en#line-5)
@@ -4502,12 +4502,12 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_cc`](../../docs/core_catalog/bindings/math.lm2#L3898)
+- [`math.integrate\lmx_sparse_cc`](../../docs/core_catalog/bindings/math.lm2#L3898)
 
   **Call shape [`lmx_sparse_cc`](../../docs/core_catalog/bindings/math.lm2#L3898):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_cc(input_n input_x input_w)
+  math.integrate\sparse_grid_hw\lmx_sparse_cc(input_n input_x input_w)
   ```
 
   **C implementation:** [sparse_grid_hw.c:202 (cc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-202)
@@ -4520,12 +4520,12 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_cce_order`](../../docs/core_catalog/bindings/math.lm2#L3771)
+- [`math.integrate\lmx_sparse_cce_order`](../../docs/core_catalog/bindings/math.lm2#L3771)
 
   **LMX example:**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_cce_order(3)
+  math.integrate\sparse_grid_hw\lmx_sparse_cce_order(3)
   ```
 
   Expected result — `5`.
@@ -4533,7 +4533,7 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
   **Call shape [`lmx_sparse_cce_order`](../../docs/core_catalog/bindings/math.lm2#L3771):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_cce_order(input_l)
+  math.integrate\sparse_grid_hw\lmx_sparse_cce_order(input_l)
   ```
 
   **C implementation:** [sparse_grid_hw.c:10 (cce_order)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-10)
@@ -4546,12 +4546,12 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_ccl_order`](../../docs/core_catalog/bindings/math.lm2#L3776)
+- [`math.integrate\lmx_sparse_ccl_order`](../../docs/core_catalog/bindings/math.lm2#L3776)
 
   **Call shape [`lmx_sparse_ccl_order`](../../docs/core_catalog/bindings/math.lm2#L3776):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_ccl_order(input_l)
+  math.integrate\sparse_grid_hw\lmx_sparse_ccl_order(input_l)
   ```
 
   <a id="worked-capi_0bb0caf1568caef1"></a>
@@ -4561,7 +4561,7 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
 
   ```lm2
   int:
-      observed := math\integrate\sparse_grid_hw\lmx_sparse_ccl_order(l)
+      observed := math.integrate\sparse_grid_hw\lmx_sparse_ccl_order(l)
       matches := observed = expected
   ```
 
@@ -4577,12 +4577,12 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_ccs_order`](../../docs/core_catalog/bindings/math.lm2#L3781)
+- [`math.integrate\lmx_sparse_ccs_order`](../../docs/core_catalog/bindings/math.lm2#L3781)
 
   **Call shape [`lmx_sparse_ccs_order`](../../docs/core_catalog/bindings/math.lm2#L3781):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_ccs_order(input_l)
+  math.integrate\sparse_grid_hw\lmx_sparse_ccs_order(input_l)
   ```
 
   **C implementation:** [sparse_grid_hw.c:110 (ccs_order)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-110)
@@ -4595,12 +4595,12 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_gqn`](../../docs/core_catalog/bindings/math.lm2#L3905)
+- [`math.integrate\lmx_sparse_gqn`](../../docs/core_catalog/bindings/math.lm2#L3905)
 
   **Call shape [`lmx_sparse_gqn`](../../docs/core_catalog/bindings/math.lm2#L3905):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_gqn(input_n input_x input_w)
+  math.integrate\sparse_grid_hw\lmx_sparse_gqn(input_n input_x input_w)
   ```
 
   **C implementation:** [sparse_grid_hw.c:639 (gqn)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-639)
@@ -4613,12 +4613,12 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_gqn2_order`](../../docs/core_catalog/bindings/math.lm2#L3786)
+- [`math.integrate\lmx_sparse_gqn2_order`](../../docs/core_catalog/bindings/math.lm2#L3786)
 
   **Call shape [`lmx_sparse_gqn2_order`](../../docs/core_catalog/bindings/math.lm2#L3786):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_gqn2_order(input_l)
+  math.integrate\sparse_grid_hw\lmx_sparse_gqn2_order(input_l)
   ```
 
   **C implementation:** [sparse_grid_hw.c:1163 (gqn2_order)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-1163)
@@ -4631,12 +4631,12 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_gqn_order`](../../docs/core_catalog/bindings/math.lm2#L3791)
+- [`math.integrate\lmx_sparse_gqn_order`](../../docs/core_catalog/bindings/math.lm2#L3791)
 
   **Call shape [`lmx_sparse_gqn_order`](../../docs/core_catalog/bindings/math.lm2#L3791):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_gqn_order(input_l)
+  math.integrate\sparse_grid_hw\lmx_sparse_gqn_order(input_l)
   ```
 
   **C implementation:** [sparse_grid_hw.c:1106 (gqn_order)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-1106)
@@ -4649,12 +4649,12 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_gqu`](../../docs/core_catalog/bindings/math.lm2#L3912)
+- [`math.integrate\lmx_sparse_gqu`](../../docs/core_catalog/bindings/math.lm2#L3912)
 
   **Call shape [`lmx_sparse_gqu`](../../docs/core_catalog/bindings/math.lm2#L3912):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_gqu(input_n input_x input_w)
+  math.integrate\sparse_grid_hw\lmx_sparse_gqu(input_n input_x input_w)
   ```
 
   **C implementation:** [sparse_grid_hw.c:1226 (gqu)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-1226)
@@ -4683,14 +4683,14 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
           double:
               value := 0
               mass := 0
-          math\integrate\lmx_sparse_gqu(3 @x[0] @w[0])
+          math.integrate\lmx_sparse_gqu(3 @x[0] @w[0])
           i :int 0
           while: i < 3
               value := value + w[i] * x[i] * x[i] * x[i] * x[i]
               mass := mass + w[i]
               i := i + 1
-          Standard\assert(math\fabs(mass - 1.0) < 1e-14)
-          Standard\assert(math\fabs(value - 0.2) < 1e-14)
+          Standard\assert(math.fabs(mass - 1.0) < 1e-14)
+          Standard\assert(math.fabs(value - 0.2) < 1e-14)
           Standard\puts("integral x^4 on [0,1] = 0.2; weight sum = 1")
           return: 0
   ```
@@ -4699,12 +4699,12 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_gaussian_quadrature.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_gaussian_quadrature.lm3&lang=en&ref=main#line-1)
 
-- [`math\integrate\lmx_sparse_gqu_order`](../../docs/core_catalog/bindings/math.lm2#L3796)
+- [`math.integrate\lmx_sparse_gqu_order`](../../docs/core_catalog/bindings/math.lm2#L3796)
 
   **Call shape [`lmx_sparse_gqu_order`](../../docs/core_catalog/bindings/math.lm2#L3796):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_gqu_order(input_l)
+  math.integrate\sparse_grid_hw\lmx_sparse_gqu_order(input_l)
   ```
 
   **C implementation:** [sparse_grid_hw.c:1692 (gqu_order)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-1692)
@@ -4717,12 +4717,12 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_kpn`](../../docs/core_catalog/bindings/math.lm2#L3919)
+- [`math.integrate\lmx_sparse_kpn`](../../docs/core_catalog/bindings/math.lm2#L3919)
 
   **Call shape [`lmx_sparse_kpn`](../../docs/core_catalog/bindings/math.lm2#L3919):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_kpn(input_n input_x input_w)
+  math.integrate\sparse_grid_hw\lmx_sparse_kpn(input_n input_x input_w)
   ```
 
   **C implementation:** [sparse_grid_hw.c:2546 (kpn)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-2546)
@@ -4735,12 +4735,12 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_kpn_order`](../../docs/core_catalog/bindings/math.lm2#L3801)
+- [`math.integrate\lmx_sparse_kpn_order`](../../docs/core_catalog/bindings/math.lm2#L3801)
 
   **Call shape [`lmx_sparse_kpn_order`](../../docs/core_catalog/bindings/math.lm2#L3801):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_kpn_order(input_l)
+  math.integrate\sparse_grid_hw\lmx_sparse_kpn_order(input_l)
   ```
 
   **C implementation:** [sparse_grid_hw.c:2786 (kpn_order)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-2786)
@@ -4753,12 +4753,12 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_kpu`](../../docs/core_catalog/bindings/math.lm2#L3926)
+- [`math.integrate\lmx_sparse_kpu`](../../docs/core_catalog/bindings/math.lm2#L3926)
 
   **Call shape [`lmx_sparse_kpu`](../../docs/core_catalog/bindings/math.lm2#L3926):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_kpu(input_n input_x input_w)
+  math.integrate\sparse_grid_hw\lmx_sparse_kpu(input_n input_x input_w)
   ```
 
   **C implementation:** [sparse_grid_hw.c:2874 (kpu)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-2874)
@@ -4771,12 +4771,12 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_kpu_order`](../../docs/core_catalog/bindings/math.lm2#L3806)
+- [`math.integrate\lmx_sparse_kpu_order`](../../docs/core_catalog/bindings/math.lm2#L3806)
 
   **Call shape [`lmx_sparse_kpu_order`](../../docs/core_catalog/bindings/math.lm2#L3806):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_kpu_order(input_l)
+  math.integrate\sparse_grid_hw\lmx_sparse_kpu_order(input_l)
   ```
 
   **C implementation:** [sparse_grid_hw.c:3233 (kpu_order)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-3233)
@@ -4789,12 +4789,12 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_quad_rule_print`](../../docs/core_catalog/bindings/math.lm2#L4166)
+- [`math.integrate\lmx_sparse_quad_rule_print`](../../docs/core_catalog/bindings/math.lm2#L4166)
 
   **Call shape [`lmx_sparse_quad_rule_print`](../../docs/core_catalog/bindings/math.lm2#L4166):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_quad_rule_print(input_m input_n input_x input_w input_title)
+  math.integrate\sparse_grid_hw\lmx_sparse_quad_rule_print(input_m input_n input_x input_w input_title)
   ```
 
   **C implementation:** [sparse_grid_hw.c:3823 (quad_rule_print)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-3823)
@@ -4807,12 +4807,12 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_rule_adjust`](../../docs/core_catalog/bindings/math.lm2#L3851)
+- [`math.integrate\lmx_sparse_rule_adjust`](../../docs/core_catalog/bindings/math.lm2#L3851)
 
   **Call shape [`lmx_sparse_rule_adjust`](../../docs/core_catalog/bindings/math.lm2#L3851):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_rule_adjust(input_a input_b input_c input_d input_n input_x input_w)
+  math.integrate\sparse_grid_hw\lmx_sparse_rule_adjust(input_a input_b input_c input_d input_n input_x input_w)
   ```
 
   **C implementation:** [sparse_grid_hw.c:5413 (rule_adjust)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-5413)
@@ -4825,12 +4825,12 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_rule_sort`](../../docs/core_catalog/bindings/math.lm2#L4151)
+- [`math.integrate\lmx_sparse_rule_sort`](../../docs/core_catalog/bindings/math.lm2#L4151)
 
   **Call shape [`lmx_sparse_rule_sort`](../../docs/core_catalog/bindings/math.lm2#L4151):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_rule_sort(input_m input_n input_x input_w)
+  math.integrate\sparse_grid_hw\lmx_sparse_rule_sort(input_m input_n input_x input_w)
   ```
 
   **C implementation:** [sparse_grid_hw.c:5482 (rule_sort)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-5482)
@@ -4843,12 +4843,12 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_rule_adjust`](../../docs/core_catalog/bindings/math.lm2#L5368)
+- [`math.integrate\lmx_stroud_rule_adjust`](../../docs/core_catalog/bindings/math.lm2#L5368)
 
   **Call shape [`lmx_stroud_rule_adjust`](../../docs/core_catalog/bindings/math.lm2#L5368):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_rule_adjust(input_a input_b input_c input_d input_order input_x input_w)
+  math.integrate\stroud_rule\lmx_stroud_rule_adjust(input_a input_b input_c input_d input_order input_x input_w)
   ```
 
   **C implementation:** [stroud_rule.c:21835 (rule_adjust)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-21835)
@@ -4872,7 +4872,7 @@ GridPoints:
     run:
         int:
             level := 3
-            nodes := math\integrate\sparse_grid_hw\lmx_sparse_cce_order(level)
+            nodes := math.integrate\sparse_grid_hw\lmx_sparse_cce_order(level)
         return: nodes * nodes
 ```
 
@@ -4897,12 +4897,12 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 | `seed` | Mutable random-generator state in auxiliary operations. |
 | `roff`, `i`, `j`, `i1`, `i2`, `ilo`, `jlo`, `ihi`, `jhi` | Offset/indices and bounds of the selected array region. |
 
-- [`math\integrate\lmx_sparse_fn_integral`](../../docs/core_catalog/bindings/math.lm2#L3722)
+- [`math.integrate\lmx_sparse_fn_integral`](../../docs/core_catalog/bindings/math.lm2#L3722)
 
   **Call shape [`lmx_sparse_fn_integral`](../../docs/core_catalog/bindings/math.lm2#L3722):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_fn_integral(input_d)
+  math.integrate\sparse_grid_hw\lmx_sparse_fn_integral(input_d)
   ```
 
   **C implementation:** [sparse_grid_hw.c:321 (fn_integral)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-321)
@@ -4915,12 +4915,12 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_fn_value`](../../docs/core_catalog/bindings/math.lm2#L4116)
+- [`math.integrate\lmx_sparse_fn_value`](../../docs/core_catalog/bindings/math.lm2#L4116)
 
   **Call shape [`lmx_sparse_fn_value`](../../docs/core_catalog/bindings/math.lm2#L4116):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_fn_value(input_d input_n input_x)
+  math.integrate\sparse_grid_hw\lmx_sparse_fn_value(input_d input_n input_x)
   ```
 
   **C implementation:** [sparse_grid_hw.c:359 (fn_value)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-359)
@@ -4933,12 +4933,12 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_fu_integral`](../../docs/core_catalog/bindings/math.lm2#L3727)
+- [`math.integrate\lmx_sparse_fu_integral`](../../docs/core_catalog/bindings/math.lm2#L3727)
 
   **Call shape [`lmx_sparse_fu_integral`](../../docs/core_catalog/bindings/math.lm2#L3727):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_fu_integral(input_d)
+  math.integrate\sparse_grid_hw\lmx_sparse_fu_integral(input_d)
   ```
 
   **C implementation:** [sparse_grid_hw.c:407 (fu_integral)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-407)
@@ -4951,12 +4951,12 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_fu_value`](../../docs/core_catalog/bindings/math.lm2#L4123)
+- [`math.integrate\lmx_sparse_fu_value`](../../docs/core_catalog/bindings/math.lm2#L4123)
 
   **Call shape [`lmx_sparse_fu_value`](../../docs/core_catalog/bindings/math.lm2#L4123):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_fu_value(input_d input_n input_x)
+  math.integrate\sparse_grid_hw\lmx_sparse_fu_value(input_d input_n input_x)
   ```
 
   **C implementation:** [sparse_grid_hw.c:449 (fu_value)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-449)
@@ -4969,12 +4969,12 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_get_seq`](../../docs/core_catalog/bindings/math.lm2#L3713)
+- [`math.integrate\lmx_sparse_get_seq`](../../docs/core_catalog/bindings/math.lm2#L3713)
 
   **Call shape [`lmx_sparse_get_seq`](../../docs/core_catalog/bindings/math.lm2#L3713):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_get_seq(input_d input_norm input_seq_num)
+  math.integrate\sparse_grid_hw\lmx_sparse_get_seq(input_d input_norm input_seq_num)
   ```
 
   **C implementation:** [sparse_grid_hw.c:503 (get_seq)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-503)
@@ -4987,12 +4987,12 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_i4_choose`](../../docs/core_catalog/bindings/math.lm2#L3826)
+- [`math.integrate\lmx_sparse_i4_choose`](../../docs/core_catalog/bindings/math.lm2#L3826)
 
   **Call shape [`lmx_sparse_i4_choose`](../../docs/core_catalog/bindings/math.lm2#L3826):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_i4_choose(input_n input_k)
+  math.integrate\sparse_grid_hw\lmx_sparse_i4_choose(input_n input_k)
   ```
 
   **C implementation:** [sparse_grid_hw.c:1749 (i4_choose)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-1749)
@@ -5005,12 +5005,12 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_i4_factorial2`](../../docs/core_catalog/bindings/math.lm2#L3816)
+- [`math.integrate\lmx_sparse_i4_factorial2`](../../docs/core_catalog/bindings/math.lm2#L3816)
 
   **Call shape [`lmx_sparse_i4_factorial2`](../../docs/core_catalog/bindings/math.lm2#L3816):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_i4_factorial2(input_n)
+  math.integrate\sparse_grid_hw\lmx_sparse_i4_factorial2(input_n)
   ```
 
   **C implementation:** [sparse_grid_hw.c:1826 (i4_factorial2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-1826)
@@ -5023,12 +5023,12 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_i4_max`](../../docs/core_catalog/bindings/math.lm2#L3746)
+- [`math.integrate\lmx_sparse_i4_max`](../../docs/core_catalog/bindings/math.lm2#L3746)
 
   **Call shape [`lmx_sparse_i4_max`](../../docs/core_catalog/bindings/math.lm2#L3746):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_i4_max(input_i1 input_i2)
+  math.integrate\sparse_grid_hw\lmx_sparse_i4_max(input_i1 input_i2)
   ```
 
   **C implementation:** [sparse_grid_hw.c:1883 (i4_max)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-1883)
@@ -5041,12 +5041,12 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_i4_min`](../../docs/core_catalog/bindings/math.lm2#L3752)
+- [`math.integrate\lmx_sparse_i4_min`](../../docs/core_catalog/bindings/math.lm2#L3752)
 
   **Call shape [`lmx_sparse_i4_min`](../../docs/core_catalog/bindings/math.lm2#L3752):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_i4_min(input_i1 input_i2)
+  math.integrate\sparse_grid_hw\lmx_sparse_i4_min(input_i1 input_i2)
   ```
 
   **C implementation:** [sparse_grid_hw.c:1926 (i4_min)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-1926)
@@ -5059,12 +5059,12 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_i4_mop`](../../docs/core_catalog/bindings/math.lm2#L3736)
+- [`math.integrate\lmx_sparse_i4_mop`](../../docs/core_catalog/bindings/math.lm2#L3736)
 
   **Call shape [`lmx_sparse_i4_mop`](../../docs/core_catalog/bindings/math.lm2#L3736):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_i4_mop(input_i)
+  math.integrate\sparse_grid_hw\lmx_sparse_i4_mop(input_i)
   ```
 
   **C implementation:** [sparse_grid_hw.c:1969 (i4_mop)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-1969)
@@ -5077,12 +5077,12 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_i4_power`](../../docs/core_catalog/bindings/math.lm2#L3762)
+- [`math.integrate\lmx_sparse_i4_power`](../../docs/core_catalog/bindings/math.lm2#L3762)
 
   **Call shape [`lmx_sparse_i4_power`](../../docs/core_catalog/bindings/math.lm2#L3762):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_i4_power(input_i input_j)
+  math.integrate\sparse_grid_hw\lmx_sparse_i4_power(input_i input_j)
   ```
 
   **C implementation:** [sparse_grid_hw.c:2017 (i4_power)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-2017)
@@ -5095,12 +5095,12 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_i4mat_print`](../../docs/core_catalog/bindings/math.lm2#L4269)
+- [`math.integrate\lmx_sparse_i4mat_print`](../../docs/core_catalog/bindings/math.lm2#L4269)
 
   **Call shape [`lmx_sparse_i4mat_print`](../../docs/core_catalog/bindings/math.lm2#L4269):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_i4mat_print(input_m input_n input_a input_title)
+  math.integrate\sparse_grid_hw\lmx_sparse_i4mat_print(input_m input_n input_a input_title)
   ```
 
   **C implementation:** [sparse_grid_hw.c:2097 (i4mat_print)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-2097)
@@ -5113,12 +5113,12 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_i4mat_print_some`](../../docs/core_catalog/bindings/math.lm2#L4255)
+- [`math.integrate\lmx_sparse_i4mat_print_some`](../../docs/core_catalog/bindings/math.lm2#L4255)
 
   **Call shape [`lmx_sparse_i4mat_print_some`](../../docs/core_catalog/bindings/math.lm2#L4255):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_i4mat_print_some(input_m input_n input_a input_ilo input_jlo input_ihi input_jhi input_title)
+  math.integrate\sparse_grid_hw\lmx_sparse_i4mat_print_some(input_m input_n input_a input_ilo input_jlo input_ihi input_jhi input_title)
   ```
 
   **C implementation:** [sparse_grid_hw.c:2138 (i4mat_print_some)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-2138)
@@ -5131,12 +5131,12 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_i4vec_cum0_new`](../../docs/core_catalog/bindings/math.lm2#L4062)
+- [`math.integrate\lmx_sparse_i4vec_cum0_new`](../../docs/core_catalog/bindings/math.lm2#L4062)
 
   **Call shape [`lmx_sparse_i4vec_cum0_new`](../../docs/core_catalog/bindings/math.lm2#L4062):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_i4vec_cum0_new(input_n input_a)
+  math.integrate\sparse_grid_hw\lmx_sparse_i4vec_cum0_new(input_n input_a)
   ```
 
   **C implementation:** [sparse_grid_hw.c:2245 (i4vec_cum0_new)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-2245)
@@ -5149,12 +5149,12 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_i4vec_print`](../../docs/core_catalog/bindings/math.lm2#L4096)
+- [`math.integrate\lmx_sparse_i4vec_print`](../../docs/core_catalog/bindings/math.lm2#L4096)
 
   **Call shape [`lmx_sparse_i4vec_print`](../../docs/core_catalog/bindings/math.lm2#L4096):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_i4vec_print(input_n input_a input_title)
+  math.integrate\sparse_grid_hw\lmx_sparse_i4vec_print(input_n input_a input_title)
   ```
 
   **C implementation:** [sparse_grid_hw.c:2309 (i4vec_print)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-2309)
@@ -5167,12 +5167,12 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_i4vec_product`](../../docs/core_catalog/bindings/math.lm2#L4045)
+- [`math.integrate\lmx_sparse_i4vec_product`](../../docs/core_catalog/bindings/math.lm2#L4045)
 
   **Call shape [`lmx_sparse_i4vec_product`](../../docs/core_catalog/bindings/math.lm2#L4045):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_i4vec_product(input_n input_a)
+  math.integrate\sparse_grid_hw\lmx_sparse_i4vec_product(input_n input_a)
   ```
 
   **C implementation:** [sparse_grid_hw.c:2356 (i4vec_product)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-2356)
@@ -5185,12 +5185,12 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_i4vec_sum`](../../docs/core_catalog/bindings/math.lm2#L4051)
+- [`math.integrate\lmx_sparse_i4vec_sum`](../../docs/core_catalog/bindings/math.lm2#L4051)
 
   **Call shape [`lmx_sparse_i4vec_sum`](../../docs/core_catalog/bindings/math.lm2#L4051):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_i4vec_sum(input_n input_a)
+  math.integrate\sparse_grid_hw\lmx_sparse_i4vec_sum(input_n input_a)
   ```
 
   **C implementation:** [sparse_grid_hw.c:2414 (i4vec_sum)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-2414)
@@ -5203,12 +5203,12 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_i4vec_transpose_print`](../../docs/core_catalog/bindings/math.lm2#L4103)
+- [`math.integrate\lmx_sparse_i4vec_transpose_print`](../../docs/core_catalog/bindings/math.lm2#L4103)
 
   **Call shape [`lmx_sparse_i4vec_transpose_print`](../../docs/core_catalog/bindings/math.lm2#L4103):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_i4vec_transpose_print(input_n input_a input_title)
+  math.integrate\sparse_grid_hw\lmx_sparse_i4vec_transpose_print(input_n input_a input_title)
   ```
 
   **C implementation:** [sparse_grid_hw.c:2472 (i4vec_transpose_print)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-2472)
@@ -5221,12 +5221,12 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_num_seq`](../../docs/core_catalog/bindings/math.lm2#L3832)
+- [`math.integrate\lmx_sparse_num_seq`](../../docs/core_catalog/bindings/math.lm2#L3832)
 
   **Call shape [`lmx_sparse_num_seq`](../../docs/core_catalog/bindings/math.lm2#L3832):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_num_seq(input_n input_k)
+  math.integrate\sparse_grid_hw\lmx_sparse_num_seq(input_n input_k)
   ```
 
   **C implementation:** [sparse_grid_hw.c:3310 (num_seq)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-3310)
@@ -5239,12 +5239,12 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_nwspgr`](../../docs/core_catalog/bindings/math.lm2#L4365)
+- [`math.integrate\lmx_sparse_nwspgr`](../../docs/core_catalog/bindings/math.lm2#L4365)
 
   **Call shape [`lmx_sparse_nwspgr`](../../docs/core_catalog/bindings/math.lm2#L4365):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_nwspgr(input_rule input_rule_order input_dim input_k input_r_size input_s_size input_nodes input_weights)
+  math.integrate\sparse_grid_hw\lmx_sparse_nwspgr(input_rule input_rule_order input_dim input_k input_r_size input_s_size input_nodes input_weights)
   ```
 
   **C implementation:** [sparse_grid_hw.c:3386 (nwspgr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-3386)
@@ -5257,12 +5257,12 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_nwspgr_size`](../../docs/core_catalog/bindings/math.lm2#L4343)
+- [`math.integrate\lmx_sparse_nwspgr_size`](../../docs/core_catalog/bindings/math.lm2#L4343)
 
   **Call shape [`lmx_sparse_nwspgr_size`](../../docs/core_catalog/bindings/math.lm2#L4343):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_nwspgr_size(input_rule_order input_dim input_k)
+  math.integrate\sparse_grid_hw\lmx_sparse_nwspgr_size(input_rule_order input_dim input_k)
   ```
 
   <a id="worked-capi_40334215c1498655"></a>
@@ -5272,7 +5272,7 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   ```lm2
   int:
-      measured := math\integrate\sparse_grid_hw\lmx_sparse_nwspgr_size(rule_order dim k)
+      measured := math.integrate\sparse_grid_hw\lmx_sparse_nwspgr_size(rule_order dim k)
       atLeast16 := measured >= 16
   ```
 
@@ -5288,12 +5288,12 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_r8_uniform_01`](../../docs/core_catalog/bindings/math.lm2#L4375)
+- [`math.integrate\lmx_sparse_r8_uniform_01`](../../docs/core_catalog/bindings/math.lm2#L4375)
 
   **Call shape [`lmx_sparse_r8_uniform_01`](../../docs/core_catalog/bindings/math.lm2#L4375):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_r8_uniform_01(input_seed)
+  math.integrate\sparse_grid_hw\lmx_sparse_r8_uniform_01(input_seed)
   ```
 
   **C implementation:** [sparse_grid_hw.c:3884 (r8_uniform_01)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-3884)
@@ -5306,12 +5306,12 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_r8cvv_offset`](../../docs/core_catalog/bindings/math.lm2#L4034)
+- [`math.integrate\lmx_sparse_r8cvv_offset`](../../docs/core_catalog/bindings/math.lm2#L4034)
 
   **Call shape [`lmx_sparse_r8cvv_offset`](../../docs/core_catalog/bindings/math.lm2#L4034):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_r8cvv_offset(input_m input_nr)
+  math.integrate\sparse_grid_hw\lmx_sparse_r8cvv_offset(input_m input_nr)
   ```
 
   **C implementation:** [sparse_grid_hw.c:3977 (r8cvv_offset)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-3977)
@@ -5324,12 +5324,12 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_r8cvv_print`](../../docs/core_catalog/bindings/math.lm2#L4002)
+- [`math.integrate\lmx_sparse_r8cvv_print`](../../docs/core_catalog/bindings/math.lm2#L4002)
 
   **Call shape [`lmx_sparse_r8cvv_print`](../../docs/core_catalog/bindings/math.lm2#L4002):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_r8cvv_print(input_mn input_a input_m input_roff input_title)
+  math.integrate\sparse_grid_hw\lmx_sparse_r8cvv_print(input_mn input_a input_m input_roff input_title)
   ```
 
   **C implementation:** [sparse_grid_hw.c:4027 (r8cvv_print)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-4027)
@@ -5342,12 +5342,12 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_r8cvv_rget_new`](../../docs/core_catalog/bindings/math.lm2#L3966)
+- [`math.integrate\lmx_sparse_r8cvv_rget_new`](../../docs/core_catalog/bindings/math.lm2#L3966)
 
   **Call shape [`lmx_sparse_r8cvv_rget_new`](../../docs/core_catalog/bindings/math.lm2#L3966):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_r8cvv_rget_new(input_mn input_a input_m input_roff input_i)
+  math.integrate\sparse_grid_hw\lmx_sparse_r8cvv_rget_new(input_mn input_a input_m input_roff input_i)
   ```
 
   **C implementation:** [sparse_grid_hw.c:4103 (r8cvv_rget_new)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-4103)
@@ -5360,12 +5360,12 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_r8cvv_rset`](../../docs/core_catalog/bindings/math.lm2#L3985)
+- [`math.integrate\lmx_sparse_r8cvv_rset`](../../docs/core_catalog/bindings/math.lm2#L3985)
 
   **Call shape [`lmx_sparse_r8cvv_rset`](../../docs/core_catalog/bindings/math.lm2#L3985):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_r8cvv_rset(input_mn input_a input_m input_roff input_i input_ai)
+  math.integrate\sparse_grid_hw\lmx_sparse_r8cvv_rset(input_mn input_a input_m input_roff input_i input_ai)
   ```
 
   **C implementation:** [sparse_grid_hw.c:4164 (r8cvv_rset)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-4164)
@@ -5378,12 +5378,12 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_r8mat_normal_01_new`](../../docs/core_catalog/bindings/math.lm2#L4282)
+- [`math.integrate\lmx_sparse_r8mat_normal_01_new`](../../docs/core_catalog/bindings/math.lm2#L4282)
 
   **Call shape [`lmx_sparse_r8mat_normal_01_new`](../../docs/core_catalog/bindings/math.lm2#L4282):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_r8mat_normal_01_new(input_m input_n input_seed)
+  math.integrate\sparse_grid_hw\lmx_sparse_r8mat_normal_01_new(input_m input_n input_seed)
   ```
 
   **C implementation:** [sparse_grid_hw.c:4225 (r8mat_normal_01_new)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-4225)
@@ -5396,12 +5396,12 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_r8mat_transpose_print`](../../docs/core_catalog/bindings/math.lm2#L4232)
+- [`math.integrate\lmx_sparse_r8mat_transpose_print`](../../docs/core_catalog/bindings/math.lm2#L4232)
 
   **Call shape [`lmx_sparse_r8mat_transpose_print`](../../docs/core_catalog/bindings/math.lm2#L4232):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_r8mat_transpose_print(input_m input_n input_a input_title)
+  math.integrate\sparse_grid_hw\lmx_sparse_r8mat_transpose_print(input_m input_n input_a input_title)
   ```
 
   **C implementation:** [sparse_grid_hw.c:4284 (r8mat_transpose_print)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-4284)
@@ -5414,12 +5414,12 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_r8mat_transpose_print_some`](../../docs/core_catalog/bindings/math.lm2#L4218)
+- [`math.integrate\lmx_sparse_r8mat_transpose_print_some`](../../docs/core_catalog/bindings/math.lm2#L4218)
 
   **Call shape [`lmx_sparse_r8mat_transpose_print_some`](../../docs/core_catalog/bindings/math.lm2#L4218):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_r8mat_transpose_print_some(input_m input_n input_a input_ilo input_jlo input_ihi input_jhi input_title)
+  math.integrate\sparse_grid_hw\lmx_sparse_r8mat_transpose_print_some(input_m input_n input_a input_ilo input_jlo input_ihi input_jhi input_title)
   ```
 
   **C implementation:** [sparse_grid_hw.c:4324 (r8mat_transpose_print_some)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-4324)
@@ -5432,12 +5432,12 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_r8mat_uniform_01_new`](../../docs/core_catalog/bindings/math.lm2#L4289)
+- [`math.integrate\lmx_sparse_r8mat_uniform_01_new`](../../docs/core_catalog/bindings/math.lm2#L4289)
 
   **Call shape [`lmx_sparse_r8mat_uniform_01_new`](../../docs/core_catalog/bindings/math.lm2#L4289):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_r8mat_uniform_01_new(input_m input_n input_seed)
+  math.integrate\sparse_grid_hw\lmx_sparse_r8mat_uniform_01_new(input_m input_n input_seed)
   ```
 
   **C implementation:** [sparse_grid_hw.c:4422 (r8mat_uniform_01_new)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-4422)
@@ -5450,12 +5450,12 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_r8vec_copy`](../../docs/core_catalog/bindings/math.lm2#L3887)
+- [`math.integrate\lmx_sparse_r8vec_copy`](../../docs/core_catalog/bindings/math.lm2#L3887)
 
   **Call shape [`lmx_sparse_r8vec_copy`](../../docs/core_catalog/bindings/math.lm2#L3887):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_r8vec_copy(input_n input_a1 input_a2)
+  math.integrate\sparse_grid_hw\lmx_sparse_r8vec_copy(input_n input_a1 input_a2)
   ```
 
   **C implementation:** [sparse_grid_hw.c:4513 (r8vec_copy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-4513)
@@ -5468,12 +5468,12 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_r8vec_direct_product`](../../docs/core_catalog/bindings/math.lm2#L4199)
+- [`math.integrate\lmx_sparse_r8vec_direct_product`](../../docs/core_catalog/bindings/math.lm2#L4199)
 
   **Call shape [`lmx_sparse_r8vec_direct_product`](../../docs/core_catalog/bindings/math.lm2#L4199):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_r8vec_direct_product(input_factor_index input_factor_order input_factor_value input_factor_num input_point_num input_x)
+  math.integrate\sparse_grid_hw\lmx_sparse_r8vec_direct_product(input_factor_index input_factor_order input_factor_value input_factor_num input_point_num input_x)
   ```
 
   **C implementation:** [sparse_grid_hw.c:4556 (r8vec_direct_product)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-4556)
@@ -5486,12 +5486,12 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_r8vec_direct_product2`](../../docs/core_catalog/bindings/math.lm2#L4183)
+- [`math.integrate\lmx_sparse_r8vec_direct_product2`](../../docs/core_catalog/bindings/math.lm2#L4183)
 
   **Call shape [`lmx_sparse_r8vec_direct_product2`](../../docs/core_catalog/bindings/math.lm2#L4183):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_r8vec_direct_product2(input_factor_index input_factor_order input_factor_value input_factor_num input_point_num input_w)
+  math.integrate\sparse_grid_hw\lmx_sparse_r8vec_direct_product2(input_factor_index input_factor_order input_factor_value input_factor_num input_point_num input_w)
   ```
 
   **C implementation:** [sparse_grid_hw.c:4729 (r8vec_direct_product2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-4729)
@@ -5504,12 +5504,12 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_r8vec_dot_product`](../../docs/core_catalog/bindings/math.lm2#L3876)
+- [`math.integrate\lmx_sparse_r8vec_dot_product`](../../docs/core_catalog/bindings/math.lm2#L3876)
 
   **Call shape [`lmx_sparse_r8vec_dot_product`](../../docs/core_catalog/bindings/math.lm2#L3876):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_r8vec_dot_product(input_n input_a1 input_a2)
+  math.integrate\sparse_grid_hw\lmx_sparse_r8vec_dot_product(input_n input_a1 input_a2)
   ```
 
   **C implementation:** [sparse_grid_hw.c:4900 (r8vec_dot_product)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-4900)
@@ -5522,12 +5522,12 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_r8vec_normal_01_new`](../../docs/core_catalog/bindings/math.lm2#L4303)
+- [`math.integrate\lmx_sparse_r8vec_normal_01_new`](../../docs/core_catalog/bindings/math.lm2#L4303)
 
   **Call shape [`lmx_sparse_r8vec_normal_01_new`](../../docs/core_catalog/bindings/math.lm2#L4303):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_r8vec_normal_01_new(input_n input_seed)
+  math.integrate\sparse_grid_hw\lmx_sparse_r8vec_normal_01_new(input_n input_seed)
   ```
 
   **C implementation:** [sparse_grid_hw.c:4943 (r8vec_normal_01_new)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-4943)
@@ -5540,12 +5540,12 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_r8vec_print`](../../docs/core_catalog/bindings/math.lm2#L4015)
+- [`math.integrate\lmx_sparse_r8vec_print`](../../docs/core_catalog/bindings/math.lm2#L4015)
 
   **Call shape [`lmx_sparse_r8vec_print`](../../docs/core_catalog/bindings/math.lm2#L4015):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_r8vec_print(input_n input_a input_title)
+  math.integrate\sparse_grid_hw\lmx_sparse_r8vec_print(input_n input_a input_title)
   ```
 
   **C implementation:** [sparse_grid_hw.c:5141 (r8vec_print)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-5141)
@@ -5558,12 +5558,12 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_r8vec_sum`](../../docs/core_catalog/bindings/math.lm2#L3863)
+- [`math.integrate\lmx_sparse_r8vec_sum`](../../docs/core_catalog/bindings/math.lm2#L3863)
 
   **Call shape [`lmx_sparse_r8vec_sum`](../../docs/core_catalog/bindings/math.lm2#L3863):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_r8vec_sum(input_n input_a)
+  math.integrate\sparse_grid_hw\lmx_sparse_r8vec_sum(input_n input_a)
   ```
 
   **C implementation:** [sparse_grid_hw.c:5188 (r8vec_sum)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-5188)
@@ -5576,12 +5576,12 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_r8vec_transpose_print`](../../docs/core_catalog/bindings/math.lm2#L4022)
+- [`math.integrate\lmx_sparse_r8vec_transpose_print`](../../docs/core_catalog/bindings/math.lm2#L4022)
 
   **Call shape [`lmx_sparse_r8vec_transpose_print`](../../docs/core_catalog/bindings/math.lm2#L4022):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_r8vec_transpose_print(input_n input_a input_title)
+  math.integrate\sparse_grid_hw\lmx_sparse_r8vec_transpose_print(input_n input_a input_title)
   ```
 
   **C implementation:** [sparse_grid_hw.c:5236 (r8vec_transpose_print)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-5236)
@@ -5594,12 +5594,12 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_r8vec_uniform_01_new`](../../docs/core_catalog/bindings/math.lm2#L4309)
+- [`math.integrate\lmx_sparse_r8vec_uniform_01_new`](../../docs/core_catalog/bindings/math.lm2#L4309)
 
   **Call shape [`lmx_sparse_r8vec_uniform_01_new`](../../docs/core_catalog/bindings/math.lm2#L4309):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_r8vec_uniform_01_new(input_n input_seed)
+  math.integrate\sparse_grid_hw\lmx_sparse_r8vec_uniform_01_new(input_n input_seed)
   ```
 
   **C implementation:** [sparse_grid_hw.c:5308 (r8vec_uniform_01_new)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-5308)
@@ -5612,12 +5612,12 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_sort_heap_external`](../../docs/core_catalog/bindings/math.lm2#L4327)
+- [`math.integrate\lmx_sparse_sort_heap_external`](../../docs/core_catalog/bindings/math.lm2#L4327)
 
   **Call shape [`lmx_sparse_sort_heap_external`](../../docs/core_catalog/bindings/math.lm2#L4327):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_sort_heap_external(input_n input_indx input_i input_j input_isgn)
+  math.integrate\sparse_grid_hw\lmx_sparse_sort_heap_external(input_n input_indx input_i input_j input_isgn)
   ```
 
   **C implementation:** [sparse_grid_hw.c:5597 (sort_heap_external)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-5597)
@@ -5630,12 +5630,12 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_symmetric_sparse_size`](../../docs/core_catalog/bindings/math.lm2#L4138)
+- [`math.integrate\lmx_sparse_symmetric_sparse_size`](../../docs/core_catalog/bindings/math.lm2#L4138)
 
   **Call shape [`lmx_sparse_symmetric_sparse_size`](../../docs/core_catalog/bindings/math.lm2#L4138):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_symmetric_sparse_size(input_nr input_dim input_nodes input_x0)
+  math.integrate\sparse_grid_hw\lmx_sparse_symmetric_sparse_size(input_nr input_dim input_nodes input_x0)
   ```
 
   **C implementation:** [sparse_grid_hw.c:5791 (symmetric_sparse_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-5791)
@@ -5648,12 +5648,12 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_tensor_product`](../../docs/core_catalog/bindings/math.lm2#L4083)
+- [`math.integrate\lmx_sparse_tensor_product`](../../docs/core_catalog/bindings/math.lm2#L4083)
 
   **Call shape [`lmx_sparse_tensor_product`](../../docs/core_catalog/bindings/math.lm2#L4083):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_tensor_product(input_d input_order1d input_n1d input_x1d input_w1d input_n input_xnd input_wnd)
+  math.integrate\sparse_grid_hw\lmx_sparse_tensor_product(input_d input_order1d input_n1d input_x1d input_w1d input_n input_xnd input_wnd)
   ```
 
   **C implementation:** [sparse_grid_hw.c:5862 (tensor_product)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-5862)
@@ -5666,12 +5666,12 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_sparse_tensor_product_cell`](../../docs/core_catalog/bindings/math.lm2#L3948)
+- [`math.integrate\lmx_sparse_tensor_product_cell`](../../docs/core_catalog/bindings/math.lm2#L3948)
 
   **Call shape [`lmx_sparse_tensor_product_cell`](../../docs/core_catalog/bindings/math.lm2#L3948):**
 
   ```lm2
-  math\integrate\sparse_grid_hw\lmx_sparse_tensor_product_cell(input_nc input_xc input_wc input_dim input_nr input_roff input_np input_xp input_wp)
+  math.integrate\sparse_grid_hw\lmx_sparse_tensor_product_cell(input_nc input_xc input_wc input_dim input_nr input_roff input_np input_xp input_wp)
   ```
 
   **C implementation:** [sparse_grid_hw.c:5950 (tensor_product_cell)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-5950)
@@ -5698,14 +5698,14 @@ The integrand method synchronously returns a value at the requested point. Bound
 | `omega`, `integr`, `alfa`, `beta`, `c` | Weight/singularity parameters: oscillation frequency, weight type, endpoint powers or Cauchy-singularity position. |
 | `chebmo`, `maxp1` | Work table of Chebyshev moments and its size. |
 
-- [`math\integrate\c99_quad_dqagi`](../../docs/core_catalog/bindings/math.lm2#L2938)
+- [`math.integrate\c99_quad_dqagi`](../../docs/core_catalog/bindings/math.lm2#L2938)
 
   inf=1: [bound,+infinity); inf=-1: (-infinity,bound]; inf=2: entire real line.
 
   **Call shape [`c99_quad_dqagi`](../../docs/core_catalog/bindings/math.lm2#L2938):**
 
   ```lm2
-  math\integrate\cquadpack\c99_quad_dqagi(input_func input_bound input_inf input_epsabs input_epsrel input_abserr input_neval input_ier)
+  math.integrate\cquadpack\c99_quad_dqagi(input_func input_bound input_inf input_epsabs input_epsrel input_abserr input_neval input_ier)
   ```
 
   **C implementation:** [quadrature_api.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fquadrature_api.c&lang=en#line-35)
@@ -5718,14 +5718,14 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\c99_quad_dqags`](../../docs/core_catalog/bindings/math.lm2#L2897)
+- [`math.integrate\c99_quad_dqags`](../../docs/core_catalog/bindings/math.lm2#L2897)
 
   Simple callbacks matching the proposed interface; use lmx_quadpack_* when a callback needs userdata. Invalid arguments return NAN and ier=6 when supplied.
 
   **Call shape [`c99_quad_dqags`](../../docs/core_catalog/bindings/math.lm2#L2897):**
 
   ```lm2
-  math\integrate\cquadpack\c99_quad_dqags(input_func input_a input_b input_epsabs input_epsrel input_abserr input_neval input_ier)
+  math.integrate\cquadpack\c99_quad_dqags(input_func input_a input_b input_epsabs input_epsrel input_abserr input_neval input_ier)
   ```
 
   **C implementation:** [quadrature_api.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fquadrature_api.c&lang=en#line-24)
@@ -5738,14 +5738,14 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\c99_quad_dqk21`](../../docs/core_catalog/bindings/math.lm2#L2915)
+- [`math.integrate\c99_quad_dqk21`](../../docs/core_catalog/bindings/math.lm2#L2915)
 
   CQUADPACK's native 21-point routine is named G_K21, not dqk21.
 
   **Call shape [`c99_quad_dqk21`](../../docs/core_catalog/bindings/math.lm2#L2915):**
 
   ```lm2
-  math\integrate\cquadpack\c99_quad_dqk21(input_func input_a input_b input_abserr input_resabs input_resasc)
+  math.integrate\cquadpack\c99_quad_dqk21(input_func input_a input_b input_abserr input_resabs input_resasc)
   ```
 
   **C implementation:** [quadrature_api.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fquadrature_api.c&lang=en#line-46)
@@ -5758,14 +5758,14 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\c99_quad_qmc_sobol`](../../docs/core_catalog/bindings/math.lm2#L2956)
+- [`math.integrate\c99_quad_qmc_sobol`](../../docs/core_catalog/bindings/math.lm2#L2956)
 
   Deterministic Sobol quadrature on [0,1]^dim; no probabilistic error estimate. This convenient wrapper intentionally limits dim to 40; native Sobol supports up to 1111. Invalid arguments/nonfinite integrand results return NAN. The first sample is the all-zero point, so endpoint singularities need care.
 
   **Call shape [`c99_quad_qmc_sobol`](../../docs/core_catalog/bindings/math.lm2#L2956):**
 
   ```lm2
-  math\integrate\cquadpack\c99_quad_qmc_sobol(input_func input_dim input_num_samples input_userdata)
+  math.integrate\cquadpack\c99_quad_qmc_sobol(input_func input_dim input_num_samples input_userdata)
   ```
 
   <a id="worked-capi_bfe184924f58ef50"></a>
@@ -5775,7 +5775,7 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   ```lm2
   double:
-      observed := math\integrate\cquadpack\c99_quad_qmc_sobol(func dim num_samples userdata)
+      observed := math.integrate\cquadpack\c99_quad_qmc_sobol(func dim num_samples userdata)
       difference := observed - reference
   ```
 
@@ -5791,12 +5791,12 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_quadpack_dqag`](../../docs/core_catalog/bindings/math.lm2#L3131)
+- [`math.integrate\lmx_quadpack_dqag`](../../docs/core_catalog/bindings/math.lm2#L3131)
 
   **Call shape [`lmx_quadpack_dqag`](../../docs/core_catalog/bindings/math.lm2#L3131):**
 
   ```lm2
-  math\integrate\cquadpack\lmx_quadpack_dqag(input_f input_a input_b input_epsabs input_epsrel input_irule input_abserr input_neval input_ier input_user_data)
+  math.integrate\cquadpack\lmx_quadpack_dqag(input_f input_a input_b input_epsabs input_epsrel input_irule input_abserr input_neval input_ier input_user_data)
   ```
 
   **C implementation:** [dqag.c:37 (dqag)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqag.c&lang=en#line-37)
@@ -5809,12 +5809,12 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_quadpack_dqage`](../../docs/core_catalog/bindings/math.lm2#L3156)
+- [`math.integrate\lmx_quadpack_dqage`](../../docs/core_catalog/bindings/math.lm2#L3156)
 
   **Call shape [`lmx_quadpack_dqage`](../../docs/core_catalog/bindings/math.lm2#L3156):**
 
   ```lm2
-  math\integrate\cquadpack\lmx_quadpack_dqage(input_f input_a input_b input_epsabs input_epsrel input_irule input_abserr input_neval input_ier input_last input_user_data)
+  math.integrate\cquadpack\lmx_quadpack_dqage(input_f input_a input_b input_epsabs input_epsrel input_irule input_abserr input_neval input_ier input_last input_user_data)
   ```
 
   **C implementation:** [dqage.c:29 (dqage)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqage.c&lang=en#line-29)
@@ -5827,12 +5827,12 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_quadpack_dqagi`](../../docs/core_catalog/bindings/math.lm2#L3530)
+- [`math.integrate\lmx_quadpack_dqagi`](../../docs/core_catalog/bindings/math.lm2#L3530)
 
   **Call shape [`lmx_quadpack_dqagi`](../../docs/core_catalog/bindings/math.lm2#L3530):**
 
   ```lm2
-  math\integrate\cquadpack\lmx_quadpack_dqagi(input_f input_bound input_inf input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
+  math.integrate\cquadpack\lmx_quadpack_dqagi(input_f input_bound input_inf input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
   ```
 
   **C implementation:** [dqagi.c:38 (dqagi)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqagi.c&lang=en#line-38)
@@ -5859,9 +5859,9 @@ The integrand method synchronously returns a value at the requested point. Bound
       run:
           error :double
           int: evaluations status
-          integral :double math\integrate\lmx_quadpack_dqagi(QuadpackNative\exponentialIntegrand() 0 1 1e-10 1e-10 @error @evaluations @status 0)
+          integral :double math.integrate\lmx_quadpack_dqagi(QuadpackNative\exponentialIntegrand() 0 1 1e-10 1e-10 @error @evaluations @status 0)
           Standard\assert(status = 0 && evaluations > 0)
-          Standard\assert(math\fabs(integral - 1) < 1e-9 && error < 1e-9)
+          Standard\assert(math.fabs(integral - 1) < 1e-9 && error < 1e-9)
           Standard\puts("integral exp(-x) on [0,+infinity) = 1 within 1e-9")
           return: 0
   ```
@@ -5870,12 +5870,12 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_infinite_decay_integral.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_infinite_decay_integral.lm3&lang=en&ref=main#line-1)
 
-- [`math\integrate\lmx_quadpack_dqagp`](../../docs/core_catalog/bindings/math.lm2#L3431)
+- [`math.integrate\lmx_quadpack_dqagp`](../../docs/core_catalog/bindings/math.lm2#L3431)
 
   **Call shape [`lmx_quadpack_dqagp`](../../docs/core_catalog/bindings/math.lm2#L3431):**
 
   ```lm2
-  math\integrate\cquadpack\lmx_quadpack_dqagp(input_f input_a input_b input_npts2 input_points input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
+  math.integrate\cquadpack\lmx_quadpack_dqagp(input_f input_a input_b input_npts2 input_points input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
   ```
 
   **C implementation:** [dqagp.c:35 (dqagp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqagp.c&lang=en#line-35)
@@ -5888,12 +5888,12 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_quadpack_dqags`](../../docs/core_catalog/bindings/math.lm2#L3221)
+- [`math.integrate\lmx_quadpack_dqags`](../../docs/core_catalog/bindings/math.lm2#L3221)
 
   **Call shape [`lmx_quadpack_dqags`](../../docs/core_catalog/bindings/math.lm2#L3221):**
 
   ```lm2
-  math\integrate\cquadpack\lmx_quadpack_dqags(input_f input_a input_b input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
+  math.integrate\cquadpack\lmx_quadpack_dqags(input_f input_a input_b input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
   ```
 
   **C implementation:** [dqags.c:29 (dqags)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqags.c&lang=en#line-29)
@@ -5906,12 +5906,12 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_quadpack_dqawc`](../../docs/core_catalog/bindings/math.lm2#L3062)
+- [`math.integrate\lmx_quadpack_dqawc`](../../docs/core_catalog/bindings/math.lm2#L3062)
 
   **Call shape [`lmx_quadpack_dqawc`](../../docs/core_catalog/bindings/math.lm2#L3062):**
 
   ```lm2
-  math\integrate\cquadpack\lmx_quadpack_dqawc(input_f input_a input_b input_c input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
+  math.integrate\cquadpack\lmx_quadpack_dqawc(input_f input_a input_b input_c input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
   ```
 
   **C implementation:** [dqawc.c:25 (dqawc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqawc.c&lang=en#line-25)
@@ -5924,12 +5924,12 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_quadpack_dqawce`](../../docs/core_catalog/bindings/math.lm2#L3076)
+- [`math.integrate\lmx_quadpack_dqawce`](../../docs/core_catalog/bindings/math.lm2#L3076)
 
   **Call shape [`lmx_quadpack_dqawce`](../../docs/core_catalog/bindings/math.lm2#L3076):**
 
   ```lm2
-  math\integrate\cquadpack\lmx_quadpack_dqawce(input_f input_a input_b input_c input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
+  math.integrate\cquadpack\lmx_quadpack_dqawce(input_f input_a input_b input_c input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
   ```
 
   **C implementation:** [dqawce.c:25 (dqawce)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqawce.c&lang=en#line-25)
@@ -5942,12 +5942,12 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_quadpack_dqawf`](../../docs/core_catalog/bindings/math.lm2#L3404)
+- [`math.integrate\lmx_quadpack_dqawf`](../../docs/core_catalog/bindings/math.lm2#L3404)
 
   **Call shape [`lmx_quadpack_dqawf`](../../docs/core_catalog/bindings/math.lm2#L3404):**
 
   ```lm2
-  math\integrate\cquadpack\lmx_quadpack_dqawf(input_f input_a input_omega input_integr input_epsabs input_abserr input_neval input_ier input_user_data)
+  math.integrate\cquadpack\lmx_quadpack_dqawf(input_f input_a input_omega input_integr input_epsabs input_abserr input_neval input_ier input_user_data)
   ```
 
   **C implementation:** [dqawf.c:26 (dqawf)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqawf.c&lang=en#line-26)
@@ -5960,12 +5960,12 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_quadpack_dqawfe`](../../docs/core_catalog/bindings/math.lm2#L3380)
+- [`math.integrate\lmx_quadpack_dqawfe`](../../docs/core_catalog/bindings/math.lm2#L3380)
 
   **Call shape [`lmx_quadpack_dqawfe`](../../docs/core_catalog/bindings/math.lm2#L3380):**
 
   ```lm2
-  math\integrate\cquadpack\lmx_quadpack_dqawfe(input_f input_a input_omega input_integr input_epsabs input_limlst input_maxp1 input_abserr input_neval input_ier input_rslst input_erlist input_ierlst input_chebmo input_user_data)
+  math.integrate\cquadpack\lmx_quadpack_dqawfe(input_f input_a input_omega input_integr input_epsabs input_limlst input_maxp1 input_abserr input_neval input_ier input_rslst input_erlist input_ierlst input_chebmo input_user_data)
   ```
 
   **C implementation:** [dqawfe.c:29 (dqawfe)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqawfe.c&lang=en#line-29)
@@ -5978,12 +5978,12 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_quadpack_dqawo`](../../docs/core_catalog/bindings/math.lm2#L3292)
+- [`math.integrate\lmx_quadpack_dqawo`](../../docs/core_catalog/bindings/math.lm2#L3292)
 
   **Call shape [`lmx_quadpack_dqawo`](../../docs/core_catalog/bindings/math.lm2#L3292):**
 
   ```lm2
-  math\integrate\cquadpack\lmx_quadpack_dqawo(input_f input_a input_b input_omega input_integr input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
+  math.integrate\cquadpack\lmx_quadpack_dqawo(input_f input_a input_b input_omega input_integr input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
   ```
 
   **C implementation:** [dqawo.c:6 (dqawo)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqawo.c&lang=en#line-6)
@@ -5996,12 +5996,12 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_quadpack_dqaws`](../../docs/core_catalog/bindings/math.lm2#L3183)
+- [`math.integrate\lmx_quadpack_dqaws`](../../docs/core_catalog/bindings/math.lm2#L3183)
 
   **Call shape [`lmx_quadpack_dqaws`](../../docs/core_catalog/bindings/math.lm2#L3183):**
 
   ```lm2
-  math\integrate\cquadpack\lmx_quadpack_dqaws(input_f input_a input_b input_alfa input_beta input_wgtfunc input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
+  math.integrate\cquadpack\lmx_quadpack_dqaws(input_f input_a input_b input_alfa input_beta input_wgtfunc input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
   ```
 
   **C implementation:** [dqaws.c:29 (dqaws)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqaws.c&lang=en#line-29)
@@ -6014,12 +6014,12 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_quadpack_dqawse`](../../docs/core_catalog/bindings/math.lm2#L3199)
+- [`math.integrate\lmx_quadpack_dqawse`](../../docs/core_catalog/bindings/math.lm2#L3199)
 
   **Call shape [`lmx_quadpack_dqawse`](../../docs/core_catalog/bindings/math.lm2#L3199):**
 
   ```lm2
-  math\integrate\cquadpack\lmx_quadpack_dqawse(input_f input_a input_b input_alfa input_beta input_wgtfunc input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
+  math.integrate\cquadpack\lmx_quadpack_dqawse(input_f input_a input_b input_alfa input_beta input_wgtfunc input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
   ```
 
   **C implementation:** [dqawse.c:29 (dqawse)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqawse.c&lang=en#line-29)
@@ -6032,12 +6032,12 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_quadpack_dqc25c`](../../docs/core_catalog/bindings/math.lm2#L3346)
+- [`math.integrate\lmx_quadpack_dqc25c`](../../docs/core_catalog/bindings/math.lm2#L3346)
 
   **Call shape [`lmx_quadpack_dqc25c`](../../docs/core_catalog/bindings/math.lm2#L3346):**
 
   ```lm2
-  math\integrate\cquadpack\lmx_quadpack_dqc25c(input_f input_a input_b input_c input_abserr input_krul input_neval input_user_data)
+  math.integrate\cquadpack\lmx_quadpack_dqc25c(input_f input_a input_b input_c input_abserr input_krul input_neval input_user_data)
   ```
 
   **C implementation:** [dqc25c.c:23 (dqc25c)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqc25c.c&lang=en#line-23)
@@ -6050,12 +6050,12 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_quadpack_dqc25o`](../../docs/core_catalog/bindings/math.lm2#L3324)
+- [`math.integrate\lmx_quadpack_dqc25o`](../../docs/core_catalog/bindings/math.lm2#L3324)
 
   **Call shape [`lmx_quadpack_dqc25o`](../../docs/core_catalog/bindings/math.lm2#L3324):**
 
   ```lm2
-  math\integrate\cquadpack\lmx_quadpack_dqc25o(input_f input_a input_b input_omega input_integr input_nrmom input_maxp1 input_ksave input_abserr input_neval input_resabs input_resasc input_momcom input_chebmo input_user_data)
+  math.integrate\cquadpack\lmx_quadpack_dqc25o(input_f input_a input_b input_omega input_integr input_nrmom input_maxp1 input_ksave input_abserr input_neval input_resabs input_resasc input_momcom input_chebmo input_user_data)
   ```
 
   **C implementation:** [dqc25o.c:5 (dqc25o)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqc25o.c&lang=en#line-5)
@@ -6068,12 +6068,12 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_quadpack_dqc25s`](../../docs/core_catalog/bindings/math.lm2#L3107)
+- [`math.integrate\lmx_quadpack_dqc25s`](../../docs/core_catalog/bindings/math.lm2#L3107)
 
   **Call shape [`lmx_quadpack_dqc25s`](../../docs/core_catalog/bindings/math.lm2#L3107):**
 
   ```lm2
-  math\integrate\cquadpack\lmx_quadpack_dqc25s(input_f input_a input_b input_bl input_br input_alfa input_beta input_ri input_rj input_rg input_rh input_abserr input_resasc input_wgtfunc input_nev input_user_data)
+  math.integrate\cquadpack\lmx_quadpack_dqc25s(input_f input_a input_b input_bl input_br input_alfa input_beta input_ri input_rj input_rg input_rh input_abserr input_resasc input_wgtfunc input_nev input_user_data)
   ```
 
   **C implementation:** [dqc25s.c:3 (dqc25s)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqc25s.c&lang=en#line-3)
@@ -6086,12 +6086,12 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_quadpack_dqcheb`](../../docs/core_catalog/bindings/math.lm2#L3615)
+- [`math.integrate\lmx_quadpack_dqcheb`](../../docs/core_catalog/bindings/math.lm2#L3615)
 
   **Call shape [`lmx_quadpack_dqcheb`](../../docs/core_catalog/bindings/math.lm2#L3615):**
 
   ```lm2
-  math\integrate\cquadpack\lmx_quadpack_dqcheb(input_x input_fval input_cheb12 input_cheb24)
+  math.integrate\cquadpack\lmx_quadpack_dqcheb(input_x input_fval input_cheb12 input_cheb24)
   ```
 
   **C implementation:** [dqcheb.c:3 (dqcheb)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqcheb.c&lang=en#line-3)
@@ -6104,12 +6104,12 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_quadpack_dqext`](../../docs/core_catalog/bindings/math.lm2#L3602)
+- [`math.integrate\lmx_quadpack_dqext`](../../docs/core_catalog/bindings/math.lm2#L3602)
 
   **Call shape [`lmx_quadpack_dqext`](../../docs/core_catalog/bindings/math.lm2#L3602):**
 
   ```lm2
-  math\integrate\cquadpack\lmx_quadpack_dqext(input_n input_epstab input_abserr input_res3la input_nres)
+  math.integrate\cquadpack\lmx_quadpack_dqext(input_n input_epstab input_abserr input_res3la input_nres)
   ```
 
   **C implementation:** [dqext.c:4 (dqext)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqext.c&lang=en#line-4)
@@ -6122,12 +6122,12 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_quadpack_dqfour`](../../docs/core_catalog/bindings/math.lm2#L3266)
+- [`math.integrate\lmx_quadpack_dqfour`](../../docs/core_catalog/bindings/math.lm2#L3266)
 
   **Call shape [`lmx_quadpack_dqfour`](../../docs/core_catalog/bindings/math.lm2#L3266):**
 
   ```lm2
-  math\integrate\cquadpack\lmx_quadpack_dqfour(input_f input_a input_b input_omega input_integr input_epsabs input_epsrel input_icall input_maxp1 input_abserr input_neval input_ier input_momcom input_chebmo input_user_data)
+  math.integrate\cquadpack\lmx_quadpack_dqfour(input_f input_a input_b input_omega input_integr input_epsabs input_epsrel input_icall input_maxp1 input_abserr input_neval input_ier input_momcom input_chebmo input_user_data)
   ```
 
   **C implementation:** [dqfour.c:33 (dqfour)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqfour.c&lang=en#line-33)
@@ -6140,12 +6140,12 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_quadpack_dqmomo`](../../docs/core_catalog/bindings/math.lm2#L2973)
+- [`math.integrate\lmx_quadpack_dqmomo`](../../docs/core_catalog/bindings/math.lm2#L2973)
 
   **Call shape [`lmx_quadpack_dqmomo`](../../docs/core_catalog/bindings/math.lm2#L2973):**
 
   ```lm2
-  math\integrate\cquadpack\lmx_quadpack_dqmomo(input_alfa input_beta input_ri input_rj input_rg input_rh input_wgtfunc)
+  math.integrate\cquadpack\lmx_quadpack_dqmomo(input_alfa input_beta input_ri input_rj input_rg input_rh input_wgtfunc)
   ```
 
   **C implementation:** [dqmomo.c:5 (dqmomo)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqmomo.c&lang=en#line-5)
@@ -6158,12 +6158,12 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_quadpack_dqng`](../../docs/core_catalog/bindings/math.lm2#L3234)
+- [`math.integrate\lmx_quadpack_dqng`](../../docs/core_catalog/bindings/math.lm2#L3234)
 
   **Call shape [`lmx_quadpack_dqng`](../../docs/core_catalog/bindings/math.lm2#L3234):**
 
   ```lm2
-  math\integrate\cquadpack\lmx_quadpack_dqng(input_f input_a input_b input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
+  math.integrate\cquadpack\lmx_quadpack_dqng(input_f input_a input_b input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
   ```
 
   **C implementation:** [dqng.c:5 (dqng)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqng.c&lang=en#line-5)
@@ -6176,12 +6176,12 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_quadpack_dqsort`](../../docs/core_catalog/bindings/math.lm2#L3039)
+- [`math.integrate\lmx_quadpack_dqsort`](../../docs/core_catalog/bindings/math.lm2#L3039)
 
   **Call shape [`lmx_quadpack_dqsort`](../../docs/core_catalog/bindings/math.lm2#L3039):**
 
   ```lm2
-  math\integrate\cquadpack\lmx_quadpack_dqsort(input_limit input_last input_maxerr input_ermax input_elist input_iord input_nrmax)
+  math.integrate\cquadpack\lmx_quadpack_dqsort(input_limit input_last input_maxerr input_ermax input_elist input_iord input_nrmax)
   ```
 
   **C implementation:** [dqsort.c:5 (dqsort)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqsort.c&lang=en#line-5)
@@ -6194,12 +6194,12 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_quadpack_dqwgtc`](../../docs/core_catalog/bindings/math.lm2#L3004)
+- [`math.integrate\lmx_quadpack_dqwgtc`](../../docs/core_catalog/bindings/math.lm2#L3004)
 
   **LMX example:**
 
   ```lm2
-  math\integrate\cquadpack\lmx_quadpack_dqwgtc(3.0 1.0 0.0 0.0 0.0 0)
+  math.integrate\cquadpack\lmx_quadpack_dqwgtc(3.0 1.0 0.0 0.0 0.0 0)
   ```
 
   Expected result — `0.5`.
@@ -6207,7 +6207,7 @@ The integrand method synchronously returns a value at the requested point. Bound
   **Call shape [`lmx_quadpack_dqwgtc`](../../docs/core_catalog/bindings/math.lm2#L3004):**
 
   ```lm2
-  math\integrate\cquadpack\lmx_quadpack_dqwgtc(input_x input_c input_p2 input_p3 input_p4 input_kp)
+  math.integrate\cquadpack\lmx_quadpack_dqwgtc(input_x input_c input_p2 input_p3 input_p4 input_kp)
   ```
 
   **C implementation:** [dqwgt.c:5 (dqwgtc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqwgt.c&lang=en#line-5)
@@ -6220,12 +6220,12 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_quadpack_dqwgto`](../../docs/core_catalog/bindings/math.lm2#L3019)
+- [`math.integrate\lmx_quadpack_dqwgto`](../../docs/core_catalog/bindings/math.lm2#L3019)
 
   **Call shape [`lmx_quadpack_dqwgto`](../../docs/core_catalog/bindings/math.lm2#L3019):**
 
   ```lm2
-  math\integrate\cquadpack\lmx_quadpack_dqwgto(input_x input_omega input_p2 input_p3 input_p4 input_integr)
+  math.integrate\cquadpack\lmx_quadpack_dqwgto(input_x input_omega input_p2 input_p3 input_p4 input_integr)
   ```
 
   **C implementation:** [dqwgt.c:10 (dqwgto)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqwgt.c&lang=en#line-10)
@@ -6238,12 +6238,12 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_quadpack_dqwgts`](../../docs/core_catalog/bindings/math.lm2#L2989)
+- [`math.integrate\lmx_quadpack_dqwgts`](../../docs/core_catalog/bindings/math.lm2#L2989)
 
   **Call shape [`lmx_quadpack_dqwgts`](../../docs/core_catalog/bindings/math.lm2#L2989):**
 
   ```lm2
-  math\integrate\cquadpack\lmx_quadpack_dqwgts(input_x input_a input_b input_alpha input_beta input_integr)
+  math.integrate\cquadpack\lmx_quadpack_dqwgts(input_x input_a input_b input_alpha input_beta input_integr)
   ```
 
   **C implementation:** [dqwgt.c:21 (dqwgts)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqwgt.c&lang=en#line-21)
@@ -6272,7 +6272,7 @@ WeightedValue:
             unused3 := 0.0
             unused4 := 0.0
         rule :int 0
-        weight :double math\integrate\cquadpack\lmx_quadpack_dqwgtc(point centre unused2 unused3 unused4 rule)
+        weight :double math.integrate\cquadpack\lmx_quadpack_dqwgtc(point centre unused2 unused3 unused4 rule)
         return: weight * 8.0
 ```
 
@@ -6295,12 +6295,12 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 | `x`, `y`, `z`, `v`, `point_num` | Evaluation points and their count, or domain vertices. |
 | `alpha`, `beta`, `r`, `r1`, `r2`, `theta1`, `theta2`, `h` | Weight and geometry parameters; sector angles are in radians. |
 
-- [`math\integrate\lmx_stroud_c1_geg_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L5405)
+- [`math.integrate\lmx_stroud_c1_geg_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L5405)
 
   **Call shape [`lmx_stroud_c1_geg_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L5405):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_c1_geg_monomial_integral(input_alpha input_expon)
+  math.integrate\stroud_rule\lmx_stroud_c1_geg_monomial_integral(input_alpha input_expon)
   ```
 
   **C implementation:** [stroud_rule.c:1232 (c1_geg_monomial_integral)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-1232)
@@ -6313,12 +6313,12 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_c1_jac_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L5393)
+- [`math.integrate\lmx_stroud_c1_jac_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L5393)
 
   **Call shape [`lmx_stroud_c1_jac_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L5393):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_c1_jac_monomial_integral(input_alpha input_beta input_expon)
+  math.integrate\stroud_rule\lmx_stroud_c1_jac_monomial_integral(input_alpha input_beta input_expon)
   ```
 
   **C implementation:** [stroud_rule.c:1313 (c1_jac_monomial_integral)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-1313)
@@ -6331,12 +6331,12 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_c1_leg_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L4814)
+- [`math.integrate\lmx_stroud_c1_leg_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L4814)
 
   **Call shape [`lmx_stroud_c1_leg_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L4814):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_c1_leg_monomial_integral(input_expon)
+  math.integrate\stroud_rule\lmx_stroud_c1_leg_monomial_integral(input_expon)
   ```
 
   **C implementation:** [stroud_rule.c:1395 (c1_leg_monomial_integral)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-1395)
@@ -6349,12 +6349,12 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_ellipse_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4566)
+- [`math.integrate\lmx_stroud_ellipse_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4566)
 
   **Call shape [`lmx_stroud_ellipse_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4566):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_ellipse_area_2d(input_r1 input_r2)
+  math.integrate\stroud_rule\lmx_stroud_ellipse_area_2d(input_r1 input_r2)
   ```
 
   **C implementation:** [stroud_rule.c:6615 (ellipse_area_2d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-6615)
@@ -6367,12 +6367,12 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_ep1_glg_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L5640)
+- [`math.integrate\lmx_stroud_ep1_glg_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L5640)
 
   **Call shape [`lmx_stroud_ep1_glg_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L5640):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_ep1_glg_monomial_integral(input_expon input_alpha)
+  math.integrate\stroud_rule\lmx_stroud_ep1_glg_monomial_integral(input_expon input_alpha)
   ```
 
   **C implementation:** [stroud_rule.c:11689 (ep1_glg_monomial_integral)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-11689)
@@ -6385,12 +6385,12 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_ep1_lag_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L4819)
+- [`math.integrate\lmx_stroud_ep1_lag_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L4819)
 
   **Call shape [`lmx_stroud_ep1_lag_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L4819):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_ep1_lag_monomial_integral(input_expon)
+  math.integrate\stroud_rule\lmx_stroud_ep1_lag_monomial_integral(input_expon)
   ```
 
   **C implementation:** [stroud_rule.c:11741 (ep1_lag_monomial_integral)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-11741)
@@ -6403,12 +6403,12 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_lens_half_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4644)
+- [`math.integrate\lmx_stroud_lens_half_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4644)
 
   **Call shape [`lmx_stroud_lens_half_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4644):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_lens_half_area_2d(input_r input_theta1 input_theta2)
+  math.integrate\stroud_rule\lmx_stroud_lens_half_area_2d(input_r input_theta1 input_theta2)
   ```
 
   **C implementation:** [stroud_rule.c:16977 (lens_half_area_2d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-16977)
@@ -6421,12 +6421,12 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_lens_half_h_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4690)
+- [`math.integrate\lmx_stroud_lens_half_h_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4690)
 
   **Call shape [`lmx_stroud_lens_half_h_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4690):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_lens_half_h_area_2d(input_r input_h)
+  math.integrate\stroud_rule\lmx_stroud_lens_half_h_area_2d(input_r input_h)
   ```
 
   <a id="worked-capi_354fd849422721c6"></a>
@@ -6436,7 +6436,7 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   ```lm2
   double:
-      observed := math\integrate\stroud_rule\lmx_stroud_lens_half_h_area_2d(r h)
+      observed := math.integrate\stroud_rule\lmx_stroud_lens_half_h_area_2d(r h)
       difference := observed - reference
   ```
 
@@ -6452,12 +6452,12 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_lens_half_w_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4730)
+- [`math.integrate\lmx_stroud_lens_half_w_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4730)
 
   **Call shape [`lmx_stroud_lens_half_w_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4730):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_lens_half_w_area_2d(input_r input_w)
+  math.integrate\stroud_rule\lmx_stroud_lens_half_w_area_2d(input_r input_w)
   ```
 
   **C implementation:** [stroud_rule.c:17093 (lens_half_w_area_2d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-17093)
@@ -6470,12 +6470,12 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_monomial_value`](../../docs/core_catalog/bindings/math.lm2#L6497)
+- [`math.integrate\lmx_stroud_monomial_value`](../../docs/core_catalog/bindings/math.lm2#L6497)
 
   **Call shape [`lmx_stroud_monomial_value`](../../docs/core_catalog/bindings/math.lm2#L6497):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_monomial_value(input_dim_num input_point_num input_x input_expon)
+  math.integrate\stroud_rule\lmx_stroud_monomial_value(input_dim_num input_point_num input_x input_expon)
   ```
 
   **C implementation:** [stroud_rule.c:17162 (monomial_value)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-17162)
@@ -6488,12 +6488,12 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_octahedron_unit_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5018)
+- [`math.integrate\lmx_stroud_octahedron_unit_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5018)
 
   **Call shape [`lmx_stroud_octahedron_unit_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5018):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_octahedron_unit_volume_nd(input_n)
+  math.integrate\stroud_rule\lmx_stroud_octahedron_unit_volume_nd(input_n)
   ```
 
   **C implementation:** [stroud_rule.c:17324 (octahedron_unit_volume_nd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-17324)
@@ -6506,12 +6506,12 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_parallelipiped_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4774)
+- [`math.integrate\lmx_stroud_parallelipiped_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4774)
 
   **Call shape [`lmx_stroud_parallelipiped_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4774):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_parallelipiped_volume_3d(input_x input_y input_z)
+  math.integrate\stroud_rule\lmx_stroud_parallelipiped_volume_3d(input_x input_y input_z)
   ```
 
   **C implementation:** [stroud_rule.c:17371 (parallelipiped_volume_3d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-17371)
@@ -6524,12 +6524,12 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_parallelipiped_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5737)
+- [`math.integrate\lmx_stroud_parallelipiped_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5737)
 
   **Call shape [`lmx_stroud_parallelipiped_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5737):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_parallelipiped_volume_nd(input_n input_v)
+  math.integrate\stroud_rule\lmx_stroud_parallelipiped_volume_nd(input_n input_v)
   ```
 
   **C implementation:** [stroud_rule.c:17416 (parallelipiped_volume_nd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-17416)
@@ -6552,12 +6552,12 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 | `pivot`, `more` | Pivot permutation and iteration-continuation state. |
 | `func`, `center`, `r`, `theta1` | Function callback and geometric evaluation parameters. |
 
-- [`math\integrate\lmx_stroud_ellipse_circumference_2d`](../../docs/core_catalog/bindings/math.lm2#L4572)
+- [`math.integrate\lmx_stroud_ellipse_circumference_2d`](../../docs/core_catalog/bindings/math.lm2#L4572)
 
   **Call shape [`lmx_stroud_ellipse_circumference_2d`](../../docs/core_catalog/bindings/math.lm2#L4572):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_ellipse_circumference_2d(input_r1 input_r2)
+  math.integrate\stroud_rule\lmx_stroud_ellipse_circumference_2d(input_r1 input_r2)
   ```
 
   **C implementation:** [stroud_rule.c:6657 (ellipse_circumference_2d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-6657)
@@ -6570,12 +6570,12 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_ellipse_eccentricity_2d`](../../docs/core_catalog/bindings/math.lm2#L4578)
+- [`math.integrate\lmx_stroud_ellipse_eccentricity_2d`](../../docs/core_catalog/bindings/math.lm2#L4578)
 
   **Call shape [`lmx_stroud_ellipse_eccentricity_2d`](../../docs/core_catalog/bindings/math.lm2#L4578):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_ellipse_eccentricity_2d(input_r1 input_r2)
+  math.integrate\stroud_rule\lmx_stroud_ellipse_eccentricity_2d(input_r1 input_r2)
   ```
 
   **C implementation:** [stroud_rule.c:6754 (ellipse_eccentricity_2d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-6754)
@@ -6588,12 +6588,12 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_i4_factorial`](../../docs/core_catalog/bindings/math.lm2#L4993)
+- [`math.integrate\lmx_stroud_i4_factorial`](../../docs/core_catalog/bindings/math.lm2#L4993)
 
   **Call shape [`lmx_stroud_i4_factorial`](../../docs/core_catalog/bindings/math.lm2#L4993):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_i4_factorial(input_n)
+  math.integrate\stroud_rule\lmx_stroud_i4_factorial(input_n)
   ```
 
   **C implementation:** [stroud_rule.c:13505 (i4_factorial)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-13505)
@@ -6606,12 +6606,12 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_i4_factorial2`](../../docs/core_catalog/bindings/math.lm2#L4999)
+- [`math.integrate\lmx_stroud_i4_factorial2`](../../docs/core_catalog/bindings/math.lm2#L4999)
 
   **Call shape [`lmx_stroud_i4_factorial2`](../../docs/core_catalog/bindings/math.lm2#L4999):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_i4_factorial2(input_n)
+  math.integrate\stroud_rule\lmx_stroud_i4_factorial2(input_n)
   ```
 
   **C implementation:** [stroud_rule.c:13563 (i4_factorial2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-13563)
@@ -6624,12 +6624,12 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_i4_max`](../../docs/core_catalog/bindings/math.lm2#L4829)
+- [`math.integrate\lmx_stroud_i4_max`](../../docs/core_catalog/bindings/math.lm2#L4829)
 
   **Call shape [`lmx_stroud_i4_max`](../../docs/core_catalog/bindings/math.lm2#L4829):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_i4_max(input_i1 input_i2)
+  math.integrate\stroud_rule\lmx_stroud_i4_max(input_i1 input_i2)
   ```
 
   **C implementation:** [stroud_rule.c:13619 (i4_max)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-13619)
@@ -6642,12 +6642,12 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_i4_min`](../../docs/core_catalog/bindings/math.lm2#L4835)
+- [`math.integrate\lmx_stroud_i4_min`](../../docs/core_catalog/bindings/math.lm2#L4835)
 
   **Call shape [`lmx_stroud_i4_min`](../../docs/core_catalog/bindings/math.lm2#L4835):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_i4_min(input_i1 input_i2)
+  math.integrate\stroud_rule\lmx_stroud_i4_min(input_i1 input_i2)
   ```
 
   **C implementation:** [stroud_rule.c:13662 (i4_min)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-13662)
@@ -6660,12 +6660,12 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_i4_power`](../../docs/core_catalog/bindings/math.lm2#L4854)
+- [`math.integrate\lmx_stroud_i4_power`](../../docs/core_catalog/bindings/math.lm2#L4854)
 
   **Call shape [`lmx_stroud_i4_power`](../../docs/core_catalog/bindings/math.lm2#L4854):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_i4_power(input_i input_j)
+  math.integrate\stroud_rule\lmx_stroud_i4_power(input_i input_j)
   ```
 
   **C implementation:** [stroud_rule.c:13705 (i4_power)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-13705)
@@ -6678,12 +6678,12 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_i4vec_sum`](../../docs/core_catalog/bindings/math.lm2#L6184)
+- [`math.integrate\lmx_stroud_i4vec_sum`](../../docs/core_catalog/bindings/math.lm2#L6184)
 
   **Call shape [`lmx_stroud_i4vec_sum`](../../docs/core_catalog/bindings/math.lm2#L6184):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_i4vec_sum(input_n input_a)
+  math.integrate\stroud_rule\lmx_stroud_i4vec_sum(input_n input_a)
   ```
 
   **C implementation:** [stroud_rule.c:13785 (i4vec_sum)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-13785)
@@ -6696,12 +6696,12 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_i4vec_zero`](../../docs/core_catalog/bindings/math.lm2#L6194)
+- [`math.integrate\lmx_stroud_i4vec_zero`](../../docs/core_catalog/bindings/math.lm2#L6194)
 
   **Call shape [`lmx_stroud_i4vec_zero`](../../docs/core_catalog/bindings/math.lm2#L6194):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_i4vec_zero(input_n input_a)
+  math.integrate\stroud_rule\lmx_stroud_i4vec_zero(input_n input_a)
   ```
 
   **C implementation:** [stroud_rule.c:13843 (i4vec_zero)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-13843)
@@ -6714,12 +6714,12 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_ksub_next2`](../../docs/core_catalog/bindings/math.lm2#L6546)
+- [`math.integrate\lmx_stroud_ksub_next2`](../../docs/core_catalog/bindings/math.lm2#L6546)
 
   **Call shape [`lmx_stroud_ksub_next2`](../../docs/core_catalog/bindings/math.lm2#L6546):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_ksub_next2(input_n input_k input_a input_in input_iout)
+  math.integrate\stroud_rule\lmx_stroud_ksub_next2(input_n input_k input_a input_in input_iout)
   ```
 
   **C implementation:** [stroud_rule.c:13886 (ksub_next2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-13886)
@@ -6732,12 +6732,12 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_lens_half_2d`](../../docs/core_catalog/bindings/math.lm2#L6806)
+- [`math.integrate\lmx_stroud_lens_half_2d`](../../docs/core_catalog/bindings/math.lm2#L6806)
 
   **Call shape [`lmx_stroud_lens_half_2d`](../../docs/core_catalog/bindings/math.lm2#L6806):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_lens_half_2d(input_func input_center input_r input_theta1 input_theta2 input_order)
+  math.integrate\stroud_rule\lmx_stroud_lens_half_2d(input_func input_center input_r input_theta1 input_theta2 input_order)
   ```
 
   **C implementation:** [stroud_rule.c:16796 (lens_half_2d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-16796)
@@ -6750,12 +6750,12 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_octahedron_unit_nd`](../../docs/core_catalog/bindings/math.lm2#L5451)
+- [`math.integrate\lmx_stroud_octahedron_unit_nd`](../../docs/core_catalog/bindings/math.lm2#L5451)
 
   **Call shape [`lmx_stroud_octahedron_unit_nd`](../../docs/core_catalog/bindings/math.lm2#L5451):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_octahedron_unit_nd(input_func input_n)
+  math.integrate\stroud_rule\lmx_stroud_octahedron_unit_nd(input_func input_n)
   ```
 
   **C implementation:** [stroud_rule.c:17234 (octahedron_unit_nd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-17234)
@@ -6768,12 +6768,12 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_qmdpt`](../../docs/core_catalog/bindings/math.lm2#L5617)
+- [`math.integrate\lmx_stroud_qmdpt`](../../docs/core_catalog/bindings/math.lm2#L5617)
 
   **Call shape [`lmx_stroud_qmdpt`](../../docs/core_catalog/bindings/math.lm2#L5617):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_qmdpt(input_func input_n input_nsub)
+  math.integrate\stroud_rule\lmx_stroud_qmdpt(input_func input_n input_nsub)
   ```
 
   **C implementation:** [stroud_rule.c:19594 (qmdpt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-19594)
@@ -6786,12 +6786,12 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_r8_asin`](../../docs/core_catalog/bindings/math.lm2#L4739)
+- [`math.integrate\lmx_stroud_r8_asin`](../../docs/core_catalog/bindings/math.lm2#L4739)
 
   **Call shape [`lmx_stroud_r8_asin`](../../docs/core_catalog/bindings/math.lm2#L4739):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_r8_asin(input_s)
+  math.integrate\stroud_rule\lmx_stroud_r8_asin(input_s)
   ```
 
   **C implementation:** [stroud_rule.c:19991 (r8_asin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-19991)
@@ -6804,12 +6804,12 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_r8_choose`](../../docs/core_catalog/bindings/math.lm2#L5049)
+- [`math.integrate\lmx_stroud_r8_choose`](../../docs/core_catalog/bindings/math.lm2#L5049)
 
   **Call shape [`lmx_stroud_r8_choose`](../../docs/core_catalog/bindings/math.lm2#L5049):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_r8_choose(input_n input_k)
+  math.integrate\stroud_rule\lmx_stroud_r8_choose(input_n input_k)
   ```
 
   **C implementation:** [stroud_rule.c:20040 (r8_choose)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-20040)
@@ -6822,12 +6822,12 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_r8_factorial`](../../docs/core_catalog/bindings/math.lm2#L5024)
+- [`math.integrate\lmx_stroud_r8_factorial`](../../docs/core_catalog/bindings/math.lm2#L5024)
 
   **Call shape [`lmx_stroud_r8_factorial`](../../docs/core_catalog/bindings/math.lm2#L5024):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_r8_factorial(input_n)
+  math.integrate\stroud_rule\lmx_stroud_r8_factorial(input_n)
   ```
 
   **C implementation:** [stroud_rule.c:20117 (r8_factorial)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-20117)
@@ -6840,12 +6840,12 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_r8_hyper_2f1`](../../docs/core_catalog/bindings/math.lm2#L4522)
+- [`math.integrate\lmx_stroud_r8_hyper_2f1`](../../docs/core_catalog/bindings/math.lm2#L4522)
 
   **Call shape [`lmx_stroud_r8_hyper_2f1`](../../docs/core_catalog/bindings/math.lm2#L4522):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_r8_hyper_2f1(input_a input_b input_c input_x)
+  math.integrate\stroud_rule\lmx_stroud_r8_hyper_2f1(input_a input_b input_c input_x)
   ```
 
   **C implementation:** [stroud_rule.c:20165 (r8_hyper_2f1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-20165)
@@ -6858,12 +6858,12 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_r8_mop`](../../docs/core_catalog/bindings/math.lm2#L4844)
+- [`math.integrate\lmx_stroud_r8_mop`](../../docs/core_catalog/bindings/math.lm2#L4844)
 
   **Call shape [`lmx_stroud_r8_mop`](../../docs/core_catalog/bindings/math.lm2#L4844):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_r8_mop(input_i)
+  math.integrate\stroud_rule\lmx_stroud_r8_mop(input_i)
   ```
 
   **C implementation:** [stroud_rule.c:20622 (r8_mop)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-20622)
@@ -6876,12 +6876,12 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_r8_psi`](../../docs/core_catalog/bindings/math.lm2#L4748)
+- [`math.integrate\lmx_stroud_r8_psi`](../../docs/core_catalog/bindings/math.lm2#L4748)
 
   **Call shape [`lmx_stroud_r8_psi`](../../docs/core_catalog/bindings/math.lm2#L4748):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_r8_psi(input_xx)
+  math.integrate\stroud_rule\lmx_stroud_r8_psi(input_xx)
   ```
 
   <a id="worked-capi_594e080715f4c13e"></a>
@@ -6890,7 +6890,7 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
   Compute Euler’s constant using the digamma function. Its value at 1 is the negative of this constant.
 
   ```lm2
-  double: x := 1.0, gamma := 0.0 - math\integrate\stroud_rule\lmx_stroud_r8_psi(x)
+  double: x := 1.0, gamma := 0.0 - math.integrate\stroud_rule\lmx_stroud_r8_psi(x)
   ```
 
   The result is approximately 0.577216.
@@ -6905,12 +6905,12 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_r8_swap`](../../docs/core_catalog/bindings/math.lm2#L7242)
+- [`math.integrate\lmx_stroud_r8_swap`](../../docs/core_catalog/bindings/math.lm2#L7242)
 
   **Call shape [`lmx_stroud_r8_swap`](../../docs/core_catalog/bindings/math.lm2#L7242):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_r8_swap(input_x input_y)
+  math.integrate\stroud_rule\lmx_stroud_r8_swap(input_x input_y)
   ```
 
   **C implementation:** [stroud_rule.c:20913 (r8_swap)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-20913)
@@ -6923,12 +6923,12 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_r8_swap3`](../../docs/core_catalog/bindings/math.lm2#L7252)
+- [`math.integrate\lmx_stroud_r8_swap3`](../../docs/core_catalog/bindings/math.lm2#L7252)
 
   **Call shape [`lmx_stroud_r8_swap3`](../../docs/core_catalog/bindings/math.lm2#L7252):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_r8_swap3(input_x input_y input_z)
+  math.integrate\stroud_rule\lmx_stroud_r8_swap3(input_x input_y input_z)
   ```
 
   **C implementation:** [stroud_rule.c:20952 (r8_swap3)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-20952)
@@ -6941,12 +6941,12 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_r8_uniform_01`](../../docs/core_catalog/bindings/math.lm2#L7262)
+- [`math.integrate\lmx_stroud_r8_uniform_01`](../../docs/core_catalog/bindings/math.lm2#L7262)
 
   **Call shape [`lmx_stroud_r8_uniform_01`](../../docs/core_catalog/bindings/math.lm2#L7262):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_r8_uniform_01(input_seed)
+  math.integrate\stroud_rule\lmx_stroud_r8_uniform_01(input_seed)
   ```
 
   **C implementation:** [stroud_rule.c:21002 (r8_uniform_01)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-21002)
@@ -6959,12 +6959,12 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_r8ge_det`](../../docs/core_catalog/bindings/math.lm2#L5854)
+- [`math.integrate\lmx_stroud_r8ge_det`](../../docs/core_catalog/bindings/math.lm2#L5854)
 
   **Call shape [`lmx_stroud_r8ge_det`](../../docs/core_catalog/bindings/math.lm2#L5854):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_r8ge_det(input_n input_a_lu input_pivot)
+  math.integrate\stroud_rule\lmx_stroud_r8ge_det(input_n input_a_lu input_pivot)
   ```
 
   **C implementation:** [stroud_rule.c:21075 (r8ge_det)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-21075)
@@ -6977,12 +6977,12 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_r8ge_fa`](../../docs/core_catalog/bindings/math.lm2#L5867)
+- [`math.integrate\lmx_stroud_r8ge_fa`](../../docs/core_catalog/bindings/math.lm2#L5867)
 
   **Call shape [`lmx_stroud_r8ge_fa`](../../docs/core_catalog/bindings/math.lm2#L5867):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_r8ge_fa(input_n input_a input_pivot)
+  math.integrate\stroud_rule\lmx_stroud_r8ge_fa(input_n input_a input_pivot)
   ```
 
   **C implementation:** [stroud_rule.c:21140 (r8ge_fa)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-21140)
@@ -6995,12 +6995,12 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_r8vec_dot_product`](../../docs/core_catalog/bindings/math.lm2#L5756)
+- [`math.integrate\lmx_stroud_r8vec_dot_product`](../../docs/core_catalog/bindings/math.lm2#L5756)
 
   **Call shape [`lmx_stroud_r8vec_dot_product`](../../docs/core_catalog/bindings/math.lm2#L5756):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_r8vec_dot_product(input_n input_a1 input_a2)
+  math.integrate\stroud_rule\lmx_stroud_r8vec_dot_product(input_n input_a1 input_a2)
   ```
 
   **C implementation:** [stroud_rule.c:21282 (r8vec_dot_product)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-21282)
@@ -7013,12 +7013,12 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_r8vec_even_select`](../../docs/core_catalog/bindings/math.lm2#L5992)
+- [`math.integrate\lmx_stroud_r8vec_even_select`](../../docs/core_catalog/bindings/math.lm2#L5992)
 
   **Call shape [`lmx_stroud_r8vec_even_select`](../../docs/core_catalog/bindings/math.lm2#L5992):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_r8vec_even_select(input_n input_xlo input_xhi input_ival)
+  math.integrate\stroud_rule\lmx_stroud_r8vec_even_select(input_n input_xlo input_xhi input_ival)
   ```
 
   **C implementation:** [stroud_rule.c:21329 (r8vec_even_select)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-21329)
@@ -7031,12 +7031,12 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_r8vec_mirror_next`](../../docs/core_catalog/bindings/math.lm2#L5716)
+- [`math.integrate\lmx_stroud_r8vec_mirror_next`](../../docs/core_catalog/bindings/math.lm2#L5716)
 
   **Call shape [`lmx_stroud_r8vec_mirror_next`](../../docs/core_catalog/bindings/math.lm2#L5716):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_r8vec_mirror_next(input_n input_a)
+  math.integrate\stroud_rule\lmx_stroud_r8vec_mirror_next(input_n input_a)
   ```
 
   **C implementation:** [stroud_rule.c:21387 (r8vec_mirror_next)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-21387)
@@ -7049,12 +7049,12 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_r8vec_print`](../../docs/core_catalog/bindings/math.lm2#L5880)
+- [`math.integrate\lmx_stroud_r8vec_print`](../../docs/core_catalog/bindings/math.lm2#L5880)
 
   **Call shape [`lmx_stroud_r8vec_print`](../../docs/core_catalog/bindings/math.lm2#L5880):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_r8vec_print(input_n input_a input_title)
+  math.integrate\stroud_rule\lmx_stroud_r8vec_print(input_n input_a input_title)
   ```
 
   **C implementation:** [stroud_rule.c:21517 (r8vec_print)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-21517)
@@ -7067,12 +7067,12 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_r8vec_zero`](../../docs/core_catalog/bindings/math.lm2#L5726)
+- [`math.integrate\lmx_stroud_r8vec_zero`](../../docs/core_catalog/bindings/math.lm2#L5726)
 
   **Call shape [`lmx_stroud_r8vec_zero`](../../docs/core_catalog/bindings/math.lm2#L5726):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_r8vec_zero(input_n input_a)
+  math.integrate\stroud_rule\lmx_stroud_r8vec_zero(input_n input_a)
   ```
 
   **C implementation:** [stroud_rule.c:21564 (r8vec_zero)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-21564)
@@ -7085,12 +7085,12 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_s_len_trim`](../../docs/core_catalog/bindings/math.lm2#L7232)
+- [`math.integrate\lmx_stroud_s_len_trim`](../../docs/core_catalog/bindings/math.lm2#L7232)
 
   **Call shape [`lmx_stroud_s_len_trim`](../../docs/core_catalog/bindings/math.lm2#L7232):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_s_len_trim(input_s)
+  math.integrate\stroud_rule\lmx_stroud_s_len_trim(input_s)
   ```
 
   **C implementation:** [stroud_rule.c:21899 (s_len_trim)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-21899)
@@ -7103,12 +7103,12 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_subset_gray_next`](../../docs/core_catalog/bindings/math.lm2#L6250)
+- [`math.integrate\lmx_stroud_subset_gray_next`](../../docs/core_catalog/bindings/math.lm2#L6250)
 
   **Call shape [`lmx_stroud_subset_gray_next`](../../docs/core_catalog/bindings/math.lm2#L6250):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_subset_gray_next(input_n input_a input_more input_ncard input_iadd)
+  math.integrate\stroud_rule\lmx_stroud_subset_gray_next(input_n input_a input_more input_ncard input_iadd)
   ```
 
   **C implementation:** [stroud_rule.c:26724 (subset_gray_next)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-26724)
@@ -7121,12 +7121,12 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
-- [`math\integrate\lmx_stroud_vec_lex_next`](../../docs/core_catalog/bindings/math.lm2#L6530)
+- [`math.integrate\lmx_stroud_vec_lex_next`](../../docs/core_catalog/bindings/math.lm2#L6530)
 
   **Call shape [`lmx_stroud_vec_lex_next`](../../docs/core_catalog/bindings/math.lm2#L6530):**
 
   ```lm2
-  math\integrate\stroud_rule\lmx_stroud_vec_lex_next(input_dim_num input_base input_a input_more)
+  math.integrate\stroud_rule\lmx_stroud_vec_lex_next(input_dim_num input_base input_a input_more)
   ```
 
   **C implementation:** [stroud_rule.c:31383 (vec_lex_next)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=en#line-31383)

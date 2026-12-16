@@ -9,10 +9,10 @@
 
 ```lm2
 FitsOneFrame:
-    const: encoder :@audio\modem\quiet\quiet_encoder
+    const: encoder :@audio.modem\quiet\quiet_encoder
     return: int
     run:
-        capacity :size_t audio\modem\quiet\quiet_encoder_get_frame_len(encoder)
+        capacity :size_t audio.modem\quiet\quiet_encoder_get_frame_len(encoder)
         return: capacity >= 60
 ```
 
@@ -59,7 +59,7 @@ size_t constrained_write ( sample_t * src , size_t src_len , sample_t * dst , si
 **Форма вызова [`constrained_write`](../audio.lm2#L56528):**
 
 ```lm2
-audio\modem\quiet\constrained_write(input_src input_src_len input_dst input_dest_len)
+audio.modem\quiet\constrained_write(input_src input_src_len input_dst input_dest_len)
 ```
 
 **Реализация C:** [utility.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Futility.c&lang=ru#line-29)
@@ -89,7 +89,7 @@ static size_t decoder_max_len ( decoder * d )
 **Форма вызова [`decoder_max_len`](../audio.lm2#L56640):**
 
 ```lm2
-audio\modem\quiet\decoder_max_len(input_d)
+audio.modem\quiet\decoder_max_len(input_d)
 ```
 
 **Реализация C:** [decoder.c:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-492)
@@ -118,7 +118,7 @@ static void decoder_modem_create ( const decoder_options * opt , decoder * d )
 **Форма вызова [`decoder_modem_create`](../audio.lm2#L56032):**
 
 ```lm2
-audio\modem\quiet\decoder_modem_create(input_opt input_d)
+audio.modem\quiet\decoder_modem_create(input_opt input_d)
 ```
 
 **Реализация C:** [decoder.c:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-185)
@@ -147,7 +147,7 @@ static void decoder_ofdm_create ( const decoder_options * opt , decoder * d )
 **Форма вызова [`decoder_ofdm_create`](../audio.lm2#L56040):**
 
 ```lm2
-audio\modem\quiet\decoder_ofdm_create(input_opt input_d)
+audio.modem\quiet\decoder_ofdm_create(input_opt input_d)
 ```
 
 **Реализация C:** [decoder.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-151)
@@ -183,7 +183,7 @@ static int decoder_on_decode ( unsigned char * header , int header_valid , unsig
 **Форма вызова [`decoder_on_decode`](../audio.lm2#L56552):**
 
 ```lm2
-audio\modem\quiet\decoder_on_decode(input_header input_header_valid input_payload input_payload_len input_payload_valid input_stats input_dvoid)
+audio.modem\quiet\decoder_on_decode(input_header input_header_valid input_payload input_payload_len input_payload_valid input_stats input_dvoid)
 ```
 
 **Реализация C:** [decoder.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-111)
@@ -213,7 +213,7 @@ demodulator * demodulator_create ( const demodulator_options * opt )
 **Форма вызова [`demodulator_create`](../audio.lm2#L56583):**
 
 ```lm2
-audio\modem\quiet\demodulator_create(input_opt)
+audio.modem\quiet\demodulator_create(input_opt)
 ```
 
 **Реализация C:** [demodulator.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdemodulator.c&lang=ru#line-3)
@@ -241,7 +241,7 @@ void demodulator_destroy ( demodulator * d )
 **Форма вызова [`demodulator_destroy`](../audio.lm2#L56649):**
 
 ```lm2
-audio\modem\quiet\demodulator_destroy(input_d)
+audio.modem\quiet\demodulator_destroy(input_d)
 ```
 
 **Реализация C:** [demodulator.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdemodulator.c&lang=ru#line-83)
@@ -272,7 +272,7 @@ size_t demodulator_flush ( demodulator * d , float complex * symbols )
 **Форма вызова [`demodulator_flush`](../audio.lm2#L56175):**
 
 ```lm2
-audio\modem\quiet\demodulator_flush(input_d input_symbols)
+audio.modem\quiet\demodulator_flush(input_d input_symbols)
 ```
 
 **Реализация C:** [demodulator.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdemodulator.c&lang=ru#line-69)
@@ -302,7 +302,7 @@ size_t demodulator_flush_symbol_len ( const demodulator * d )
 **Форма вызова [`demodulator_flush_symbol_len`](../audio.lm2#L56572):**
 
 ```lm2
-audio\modem\quiet\demodulator_flush_symbol_len(input_d)
+audio.modem\quiet\demodulator_flush_symbol_len(input_d)
 ```
 
 **Реализация C:** [demodulator.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdemodulator.c&lang=ru#line-61)
@@ -335,7 +335,7 @@ size_t demodulator_recv ( demodulator * d , const sample_t * samples , size_t sa
 **Форма вызова [`demodulator_recv`](../audio.lm2#L56163):**
 
 ```lm2
-audio\modem\quiet\demodulator_recv(input_d input_samples input_sample_len input_symbols)
+audio.modem\quiet\demodulator_recv(input_d input_samples input_sample_len input_symbols)
 ```
 
 **Реализация C:** [demodulator.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdemodulator.c&lang=ru#line-28)
@@ -366,7 +366,7 @@ static size_t encoder_fillsymbols ( encoder * e , size_t requested_length )
 **Форма вызова [`encoder_fillsymbols`](../audio.lm2#L56189):**
 
 ```lm2
-audio\modem\quiet\encoder_fillsymbols(input_e input_requested_length)
+audio.modem\quiet\encoder_fillsymbols(input_e input_requested_length)
 ```
 
 **Реализация C:** [encoder.c:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=ru#line-323)
@@ -396,7 +396,7 @@ static int encoder_is_assembled ( encoder * e )
 **Форма вызова [`encoder_is_assembled`](../audio.lm2#L56660):**
 
 ```lm2
-audio\modem\quiet\encoder_is_assembled(input_e)
+audio.modem\quiet\encoder_is_assembled(input_e)
 ```
 
 **Реализация C:** [encoder.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=ru#line-199)
@@ -425,7 +425,7 @@ static void encoder_modem_create ( const encoder_options * opt , encoder * e )
 **Форма вызова [`encoder_modem_create`](../audio.lm2#L56053):**
 
 ```lm2
-audio\modem\quiet\encoder_modem_create(input_opt input_e)
+audio.modem\quiet\encoder_modem_create(input_opt input_e)
 ```
 
 **Реализация C:** [encoder.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=ru#line-39)
@@ -454,7 +454,7 @@ static void encoder_ofdm_create ( const encoder_options * opt , encoder * e )
 **Форма вызова [`encoder_ofdm_create`](../audio.lm2#L56061):**
 
 ```lm2
-audio\modem\quiet\encoder_ofdm_create(input_opt input_e)
+audio.modem\quiet\encoder_ofdm_create(input_opt input_e)
 ```
 
 **Реализация C:** [encoder.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=ru#line-3)
@@ -484,7 +484,7 @@ modulator * modulator_create ( const modulator_options * opt )
 **Форма вызова [`modulator_create`](../audio.lm2#L56594):**
 
 ```lm2
-audio\modem\quiet\modulator_create(input_opt)
+audio.modem\quiet\modulator_create(input_opt)
 ```
 
 **Реализация C:** [modulator.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=ru#line-3)
@@ -512,7 +512,7 @@ void modulator_destroy ( modulator * m )
 **Форма вызова [`modulator_destroy`](../audio.lm2#L56680):**
 
 ```lm2
-audio\modem\quiet\modulator_destroy(input_m)
+audio.modem\quiet\modulator_destroy(input_m)
 ```
 
 **Реализация C:** [modulator.c:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=ru#line-114)
@@ -547,7 +547,7 @@ size_t modulator_emit ( modulator * m , const float complex * symbols , size_t s
 **Форма вызова [`modulator_emit`](../audio.lm2#L56208):**
 
 ```lm2
-audio\modem\quiet\modulator_emit(input_m input_symbols input_symbol_len input_samples)
+audio.modem\quiet\modulator_emit(input_m input_symbols input_symbol_len input_samples)
 ```
 
 **Реализация C:** [modulator.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=ru#line-50)
@@ -578,7 +578,7 @@ size_t modulator_flush ( modulator * m , sample_t * samples )
 **Форма вызова [`modulator_flush`](../audio.lm2#L56221):**
 
 ```lm2
-audio\modem\quiet\modulator_flush(input_m input_samples)
+audio.modem\quiet\modulator_flush(input_m input_samples)
 ```
 
 **Реализация C:** [modulator.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=ru#line-87)
@@ -608,7 +608,7 @@ size_t modulator_flush_sample_len ( modulator * m )
 **Форма вызова [`modulator_flush_sample_len`](../audio.lm2#L56671):**
 
 ```lm2
-audio\modem\quiet\modulator_flush_sample_len(input_m)
+audio.modem\quiet\modulator_flush_sample_len(input_m)
 ```
 
 **Реализация C:** [modulator.c:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=ru#line-79)
@@ -636,7 +636,7 @@ void modulator_reset ( modulator * m )
 **Форма вызова [`modulator_reset`](../audio.lm2#L56686):**
 
 ```lm2
-audio\modem\quiet\modulator_reset(input_m)
+audio.modem\quiet\modulator_reset(input_m)
 ```
 
 **Реализация C:** [modulator.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=ru#line-105)
@@ -667,7 +667,7 @@ size_t modulator_sample_len ( const modulator * m , size_t symbol_len )
 **Форма вызова [`modulator_sample_len`](../audio.lm2#L56086):**
 
 ```lm2
-audio\modem\quiet\modulator_sample_len(input_m input_symbol_len)
+audio.modem\quiet\modulator_sample_len(input_m input_symbol_len)
 ```
 
 **Реализация C:** [modulator.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=ru#line-31)
@@ -698,7 +698,7 @@ size_t modulator_symbol_len ( const modulator * m , size_t sample_len )
 **Форма вызова [`modulator_symbol_len`](../audio.lm2#L56074):**
 
 ```lm2
-audio\modem\quiet\modulator_symbol_len(input_m input_sample_len)
+audio.modem\quiet\modulator_symbol_len(input_m input_sample_len)
 ```
 
 **Реализация C:** [modulator.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=ru#line-39)
@@ -728,7 +728,7 @@ unsigned char * ofdm_subcarriers_create ( const ofdm_options * opt )
 **Форма вызова [`ofdm_subcarriers_create`](../audio.lm2#L56604):**
 
 ```lm2
-audio\modem\quiet\ofdm_subcarriers_create(input_opt)
+audio.modem\quiet\ofdm_subcarriers_create(input_opt)
 ```
 
 **Реализация C:** [utility.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Futility.c&lang=ru#line-3)
@@ -760,7 +760,7 @@ unsigned int quiet_decoder_checksum_fails ( const quiet_decoder * d )
 **Форма вызова [`quiet_decoder_checksum_fails`](../audio.lm2#L56617):**
 
 ```lm2
-audio\modem\quiet\quiet_decoder_checksum_fails(input_d)
+audio.modem\quiet\quiet_decoder_checksum_fails(input_d)
 ```
 
 **Реализация C:** [decoder.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-3)
@@ -790,7 +790,7 @@ void quiet_decoder_close ( quiet_decoder * d )
 **Форма вызова [`quiet_decoder_close`](../audio.lm2#L56726):**
 
 ```lm2
-audio\modem\quiet\quiet_decoder_close(input_d)
+audio.modem\quiet\quiet_decoder_close(input_d)
 ```
 
 **Реализация C:** [decoder.c:686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-686)
@@ -824,7 +824,7 @@ ssize_t quiet_decoder_consume ( quiet_decoder * d , const quiet_sample_t * sampl
 **Форма вызова [`quiet_decoder_consume`](../audio.lm2#L56241):**
 
 ```lm2
-audio\modem\quiet\quiet_decoder_consume(input_d input_samplebuf input_sample_len)
+audio.modem\quiet\quiet_decoder_consume(input_d input_samplebuf input_sample_len)
 ```
 
 **Реализация C:** [decoder.c:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-500)
@@ -857,7 +857,7 @@ const quiet_decoder_frame_stats * quiet_decoder_consume_stats ( quiet_decoder * 
 **Форма вызова [`quiet_decoder_consume_stats`](../audio.lm2#L56260):**
 
 ```lm2
-audio\modem\quiet\quiet_decoder_consume_stats(input_d input_num_frames)
+audio.modem\quiet\quiet_decoder_consume_stats(input_d input_num_frames)
 ```
 
 **Реализация C:** [decoder.c:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-360)
@@ -890,7 +890,7 @@ quiet_decoder * quiet_decoder_create ( const quiet_decoder_options * opt , float
 **Форма вызова [`quiet_decoder_create`](../audio.lm2#L56102):**
 
 ```lm2
-audio\modem\quiet\quiet_decoder_create(input_opt input_sample_rate)
+audio.modem\quiet\quiet_decoder_create(input_opt input_sample_rate)
 ```
 
 **Реализация C:** [decoder.c:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-229)
@@ -920,7 +920,7 @@ void quiet_decoder_destroy ( quiet_decoder * d )
 **Форма вызова [`quiet_decoder_destroy`](../audio.lm2#L56734):**
 
 ```lm2
-audio\modem\quiet\quiet_decoder_destroy(input_d)
+audio.modem\quiet\quiet_decoder_destroy(input_d)
 ```
 
 **Реализация C:** [decoder.c:698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-698)
@@ -950,7 +950,7 @@ void quiet_decoder_disable_stats ( quiet_decoder * d )
 **Форма вызова [`quiet_decoder_disable_stats`](../audio.lm2#L56741):**
 
 ```lm2
-audio\modem\quiet\quiet_decoder_disable_stats(input_d)
+audio.modem\quiet\quiet_decoder_disable_stats(input_d)
 ```
 
 **Реализация C:** [decoder.c:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-327)
@@ -980,7 +980,7 @@ void quiet_decoder_enable_stats ( quiet_decoder * d )
 **Форма вызова [`quiet_decoder_enable_stats`](../audio.lm2#L56750):**
 
 ```lm2
-audio\modem\quiet\quiet_decoder_enable_stats(input_d)
+audio.modem\quiet\quiet_decoder_enable_stats(input_d)
 ```
 
 **Реализация C:** [decoder.c:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-310)
@@ -1010,7 +1010,7 @@ void quiet_decoder_flush ( quiet_decoder * d )
 **Форма вызова [`quiet_decoder_flush`](../audio.lm2#L56759):**
 
 ```lm2
-audio\modem\quiet\quiet_decoder_flush(input_d)
+audio.modem\quiet\quiet_decoder_flush(input_d)
 ```
 
 **Реализация C:** [decoder.c:615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-615)
@@ -1042,7 +1042,7 @@ bool quiet_decoder_frame_in_progress ( quiet_decoder * d )
 **Форма вызова [`quiet_decoder_frame_in_progress`](../audio.lm2#L56703):**
 
 ```lm2
-audio\modem\quiet\quiet_decoder_frame_in_progress(input_d)
+audio.modem\quiet\quiet_decoder_frame_in_progress(input_d)
 ```
 
 <a id="worked-capi_e38f27c7853fe360"></a>
@@ -1052,7 +1052,7 @@ audio\modem\quiet\quiet_decoder_frame_in_progress(input_d)
 
 ```lm2
 matches :int 0
-flag :native_bool audio\modem\quiet\quiet_decoder_frame_in_progress(d)
+flag :native_bool audio.modem\quiet\quiet_decoder_frame_in_progress(d)
 if: flag
     matches += 1
 ```
@@ -1089,7 +1089,7 @@ quiet_decoder_options * quiet_decoder_profile_file ( FILE * f , const char * pro
 **Форма вызова [`quiet_decoder_profile_file`](../audio.lm2#L55987):**
 
 ```lm2
-audio\modem\quiet\quiet_decoder_profile_file(input_f input_profilename)
+audio.modem\quiet\quiet_decoder_profile_file(input_f input_profilename)
 ```
 
 **Реализация C:** [profile.c:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fprofile.c&lang=ru#line-310)
@@ -1122,7 +1122,7 @@ quiet_decoder_options * quiet_decoder_profile_filename ( const char * fname , co
 **Форма вызова [`quiet_decoder_profile_filename`](../audio.lm2#L55889):**
 
 ```lm2
-audio\modem\quiet\quiet_decoder_profile_filename(input_fname input_profilename)
+audio.modem\quiet\quiet_decoder_profile_filename(input_fname input_profilename)
 ```
 
 **Реализация C:** [profile.c:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fprofile.c&lang=ru#line-324)
@@ -1155,7 +1155,7 @@ quiet_decoder_options * quiet_decoder_profile_str ( const char * input , const c
 **Форма вызова [`quiet_decoder_profile_str`](../audio.lm2#L55919):**
 
 ```lm2
-audio\modem\quiet\quiet_decoder_profile_str(input_input input_profilename)
+audio.modem\quiet\quiet_decoder_profile_str(input_input input_profilename)
 ```
 
 **Реализация C:** [profile.c:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fprofile.c&lang=ru#line-339)
@@ -1189,7 +1189,7 @@ ssize_t quiet_decoder_recv ( quiet_decoder * d , uint8_t * data , size_t len )
 **Форма вызова [`quiet_decoder_recv`](../audio.lm2#L56286):**
 
 ```lm2
-audio\modem\quiet\quiet_decoder_recv(input_d input_data input_len)
+audio.modem\quiet\quiet_decoder_recv(input_d input_data input_len)
 ```
 
 **Реализация C:** [decoder.c:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-447)
@@ -1219,7 +1219,7 @@ const quiet_decoder_frame_stats * quiet_decoder_recv_stats ( quiet_decoder * d )
 **Форма вызова [`quiet_decoder_recv_stats`](../audio.lm2#L56713):**
 
 ```lm2
-audio\modem\quiet\quiet_decoder_recv_stats(input_d)
+audio.modem\quiet\quiet_decoder_recv_stats(input_d)
 ```
 
 **Реализация C:** [decoder.c:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-366)
@@ -1251,7 +1251,7 @@ void quiet_decoder_set_blocking ( quiet_decoder * d , time_t sec , long nano )
 **Форма вызова [`quiet_decoder_set_blocking`](../audio.lm2#L56304):**
 
 ```lm2
-audio\modem\quiet\quiet_decoder_set_blocking(input_d input_sec input_nano)
+audio.modem\quiet\quiet_decoder_set_blocking(input_d input_sec input_nano)
 ```
 
 **Реализация C:** [decoder.c:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-282)
@@ -1281,7 +1281,7 @@ void quiet_decoder_set_nonblocking ( quiet_decoder * d )
 **Форма вызова [`quiet_decoder_set_nonblocking`](../audio.lm2#L56767):**
 
 ```lm2
-audio\modem\quiet\quiet_decoder_set_nonblocking(input_d)
+audio.modem\quiet\quiet_decoder_set_nonblocking(input_d)
 ```
 
 **Реализация C:** [decoder.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-288)
@@ -1311,7 +1311,7 @@ void quiet_decoder_set_stats_blocking ( quiet_decoder * d , time_t sec , long na
 **Форма вызова [`quiet_decoder_set_stats_blocking`](../audio.lm2#L56313):**
 
 ```lm2
-audio\modem\quiet\quiet_decoder_set_stats_blocking(input_d input_sec input_nano)
+audio.modem\quiet\quiet_decoder_set_stats_blocking(input_d input_sec input_nano)
 ```
 
 **Реализация C:** [decoder.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-294)
@@ -1339,7 +1339,7 @@ void quiet_decoder_set_stats_nonblocking ( quiet_decoder * d )
 **Форма вызова [`quiet_decoder_set_stats_nonblocking`](../audio.lm2#L56773):**
 
 ```lm2
-audio\modem\quiet\quiet_decoder_set_stats_nonblocking(input_d)
+audio.modem\quiet\quiet_decoder_set_stats_nonblocking(input_d)
 ```
 
 **Реализация C:** [decoder.c:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-302)
@@ -1372,7 +1372,7 @@ size_t quiet_encoder_clamp_frame_len ( quiet_encoder * e , size_t sample_len )
 **Форма вызова [`quiet_encoder_clamp_frame_len`](../audio.lm2#L56402):**
 
 ```lm2
-audio\modem\quiet\quiet_encoder_clamp_frame_len(input_e input_sample_len)
+audio.modem\quiet\quiet_encoder_clamp_frame_len(input_e input_sample_len)
 ```
 
 **Реализация C:** [encoder.c:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=ru#line-143)
@@ -1402,7 +1402,7 @@ void quiet_encoder_close ( quiet_encoder * e )
 **Форма вызова [`quiet_encoder_close`](../audio.lm2#L56785):**
 
 ```lm2
-audio\modem\quiet\quiet_encoder_close(input_e)
+audio.modem\quiet\quiet_encoder_close(input_e)
 ```
 
 **Реализация C:** [encoder.c:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=ru#line-243)
@@ -1435,7 +1435,7 @@ quiet_encoder * quiet_encoder_create ( const quiet_encoder_options * opt , float
 **Форма вызова [`quiet_encoder_create`](../audio.lm2#L56118):**
 
 ```lm2
-audio\modem\quiet\quiet_encoder_create(input_opt input_sample_rate)
+audio.modem\quiet\quiet_encoder_create(input_opt input_sample_rate)
 ```
 
 **Реализация C:** [encoder.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=ru#line-83)
@@ -1465,7 +1465,7 @@ void quiet_encoder_destroy ( quiet_encoder * e )
 **Форма вызова [`quiet_encoder_destroy`](../audio.lm2#L56793):**
 
 ```lm2
-audio\modem\quiet\quiet_encoder_destroy(input_e)
+audio.modem\quiet\quiet_encoder_destroy(input_e)
 ```
 
 **Реализация C:** [encoder.c:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=ru#line-489)
@@ -1501,7 +1501,7 @@ ssize_t quiet_encoder_emit ( quiet_encoder * e , quiet_sample_t * samplebuf , si
 **Форма вызова [`quiet_encoder_emit`](../audio.lm2#L56369):**
 
 ```lm2
-audio\modem\quiet\quiet_encoder_emit(input_e input_samplebuf input_samplebuf_len)
+audio.modem\quiet\quiet_encoder_emit(input_e input_samplebuf input_samplebuf_len)
 ```
 
 **Реализация C:** [encoder.c:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=ru#line-374)
@@ -1533,7 +1533,7 @@ size_t quiet_encoder_get_frame_len ( const quiet_encoder * e )
 **Форма вызова [`quiet_encoder_get_frame_len`](../audio.lm2#L56629):**
 
 ```lm2
-audio\modem\quiet\quiet_encoder_get_frame_len(input_e)
+audio.modem\quiet\quiet_encoder_get_frame_len(input_e)
 ```
 
 **Реализация C:** [encoder.c:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=ru#line-139)
@@ -1566,7 +1566,7 @@ quiet_encoder_options * quiet_encoder_profile_file ( FILE * f , const char * pro
 **Форма вызова [`quiet_encoder_profile_file`](../audio.lm2#L56002):**
 
 ```lm2
-audio\modem\quiet\quiet_encoder_profile_file(input_f input_profilename)
+audio.modem\quiet\quiet_encoder_profile_file(input_f input_profilename)
 ```
 
 **Реализация C:** [profile.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fprofile.c&lang=ru#line-150)
@@ -1599,7 +1599,7 @@ quiet_encoder_options * quiet_encoder_profile_filename ( const char * fname , co
 **Форма вызова [`quiet_encoder_profile_filename`](../audio.lm2#L55905):**
 
 ```lm2
-audio\modem\quiet\quiet_encoder_profile_filename(input_fname input_profilename)
+audio.modem\quiet\quiet_encoder_profile_filename(input_fname input_profilename)
 ```
 
 <a id="worked-capi_7b5d017764978fc6"></a>
@@ -1608,7 +1608,7 @@ audio\modem\quiet\quiet_encoder_profile_filename(input_fname input_profilename)
 Сохраним адрес, возвращённый `quiet_encoder_profile_filename`, и проверим его перед обращением к данным.
 
 ```lm2
-address :@audio\modem\quiet\quiet_encoder_options audio\modem\quiet\quiet_encoder_profile_filename(fname profilename)
+address :@audio.modem\quiet\quiet_encoder_options audio.modem\quiet\quiet_encoder_profile_filename(fname profilename)
 hasAddress :int (address != 0)
 ```
 
@@ -1644,7 +1644,7 @@ quiet_encoder_options * quiet_encoder_profile_str ( const char * input , const c
 **Форма вызова [`quiet_encoder_profile_str`](../audio.lm2#L55933):**
 
 ```lm2
-audio\modem\quiet\quiet_encoder_profile_str(input_input input_profilename)
+audio.modem\quiet\quiet_encoder_profile_str(input_input input_profilename)
 ```
 
 **Реализация C:** [profile.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fprofile.c&lang=ru#line-179)
@@ -1675,7 +1675,7 @@ static size_t quiet_encoder_sample_len ( quiet_encoder * e , size_t data_len )
 **Форма вызова [`quiet_encoder_sample_len`](../audio.lm2#L56382):**
 
 ```lm2
-audio\modem\quiet\quiet_encoder_sample_len(input_e input_data_len)
+audio.modem\quiet\quiet_encoder_sample_len(input_e input_data_len)
 ```
 
 **Реализация C:** [encoder.c:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=ru#line-293)
@@ -1709,7 +1709,7 @@ ssize_t quiet_encoder_send ( quiet_encoder * e , const void * buf , size_t len )
 **Форма вызова [`quiet_encoder_send`](../audio.lm2#L56338):**
 
 ```lm2
-audio\modem\quiet\quiet_encoder_send(input_e input_buf input_len)
+audio.modem\quiet\quiet_encoder_send(input_e input_buf input_len)
 ```
 
 **Реализация C:** [encoder.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=ru#line-210)
@@ -1732,41 +1732,41 @@ PcmMessageRoundtrip:
     return: int
     run:
         const: profile :@char QuietProfiles\audible
-        eo :@audio\modem\quiet\quiet_encoder_options audio\modem\quiet_encoder_profile_str(profile "audible")
-        decoder_options :@audio\modem\quiet\quiet_decoder_options audio\modem\quiet_decoder_profile_str(profile "audible")
+        eo :@audio.modem\quiet\quiet_encoder_options audio.modem\quiet_encoder_profile_str(profile "audible")
+        decoder_options :@audio.modem\quiet\quiet_decoder_options audio.modem\quiet_decoder_profile_str(profile "audible")
         Standard\assert(eo != 0 && decoder_options != 0)
-        encoder :@audio\modem\quiet\quiet_encoder audio\modem\quiet_encoder_create(eo 44100)
-        decoder :@audio\modem\quiet\quiet_decoder audio\modem\quiet_decoder_create(decoder_options 44100)
+        encoder :@audio.modem\quiet\quiet_encoder audio.modem\quiet_encoder_create(eo 44100)
+        decoder :@audio.modem\quiet\quiet_decoder audio.modem\quiet_decoder_create(decoder_options 44100)
         Standard\assert(encoder != 0 && decoder != 0)
-        audio\modem\quiet_decoder_set_nonblocking(decoder)
-        Standard\assert(audio\modem\quiet_encoder_send(encoder "LMX" 3) = 3)
-        audio\modem\quiet_encoder_close(encoder)
+        audio.modem\quiet_decoder_set_nonblocking(decoder)
+        Standard\assert(audio.modem\quiet_encoder_send(encoder "LMX" 3) = 3)
+        audio.modem\quiet_encoder_close(encoder)
         samples :[1024]float
         int:
             blocks := 0
             emitting := 1
         while: emitting
-            count :ssize_t audio\modem\quiet_encoder_emit(encoder @samples[0] 1024)
+            count :ssize_t audio.modem\quiet_encoder_emit(encoder @samples[0] 1024)
             blocks := blocks + 1
             Standard\assert(count >= 0 && blocks < 1000)
             if: count = 0
                 emitting := 0
             else:
-                Standard\assert(audio\modem\quiet_decoder_consume(decoder @samples[0] count) = count)
+                Standard\assert(audio.modem\quiet_decoder_consume(decoder @samples[0] count) = count)
         sample :size_t 0
         while: sample < length(@samples)
             samples[sample] := 0
             sample := sample + 1
         i :int 0
         while: i < 4
-            Standard\assert(audio\modem\quiet_decoder_consume(decoder @samples[0] 1024) = 1024)
+            Standard\assert(audio.modem\quiet_decoder_consume(decoder @samples[0] 1024) = 1024)
             i := i + 1
-        audio\modem\quiet_decoder_flush(decoder)
+        audio.modem\quiet_decoder_flush(decoder)
         message :[16]uint8_t
-        Standard\assert(audio\modem\quiet_decoder_recv(decoder @message[0] 16) = 3)
+        Standard\assert(audio.modem\quiet_decoder_recv(decoder @message[0] 16) = 3)
         Standard\assert(Standard\memcmp(@message[0] "LMX" 3) = 0)
-        audio\modem\quiet_decoder_destroy(decoder)
-        audio\modem\quiet_encoder_destroy(encoder)
+        audio.modem\quiet_decoder_destroy(decoder)
+        audio.modem\quiet_encoder_destroy(encoder)
         Standard\free(decoder_options)
         Standard\free(eo)
         Standard\puts("PCM modem round trip = LMX (3 bytes)")
@@ -1800,7 +1800,7 @@ void quiet_encoder_set_blocking ( quiet_encoder * e , time_t sec , long nano )
 **Форма вызова [`quiet_encoder_set_blocking`](../audio.lm2#L56420):**
 
 ```lm2
-audio\modem\quiet\quiet_encoder_set_blocking(input_e input_sec input_nano)
+audio.modem\quiet\quiet_encoder_set_blocking(input_e input_sec input_nano)
 ```
 
 **Реализация C:** [encoder.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=ru#line-187)
@@ -1880,7 +1880,7 @@ void quiet_encoder_set_nonblocking ( quiet_encoder * e )
 **Форма вызова [`quiet_encoder_set_nonblocking`](../audio.lm2#L56801):**
 
 ```lm2
-audio\modem\quiet\quiet_encoder_set_nonblocking(input_e)
+audio.modem\quiet\quiet_encoder_set_nonblocking(input_e)
 ```
 
 **Реализация C:** [encoder.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=ru#line-193)
@@ -1947,7 +1947,7 @@ char * * quiet_profile_keys_file ( FILE * f , size_t * numkeys )
 **Форма вызова [`quiet_profile_keys_file`](../audio.lm2#L56019):**
 
 ```lm2
-audio\modem\quiet\quiet_profile_keys_file(input_f input_numkeys)
+audio.modem\quiet\quiet_profile_keys_file(input_f input_numkeys)
 ```
 
 **Реализация C:** [profile.c:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fprofile.c&lang=ru#line-374)
@@ -1981,7 +1981,7 @@ char * * quiet_profile_keys_filename ( const char * fname , size_t * numkeys )
 **Форма вызова [`quiet_profile_keys_filename`](../audio.lm2#L55950):**
 
 ```lm2
-audio\modem\quiet\quiet_profile_keys_filename(input_fname input_numkeys)
+audio.modem\quiet\quiet_profile_keys_filename(input_fname input_numkeys)
 ```
 
 <a id="worked-capi_8a4f9dcad6189c63"></a>
@@ -1990,7 +1990,7 @@ audio\modem\quiet\quiet_profile_keys_filename(input_fname input_numkeys)
 Сохраним адрес, возвращённый `quiet_profile_keys_filename`, и проверим его перед обращением к данным.
 
 ```lm2
-address :@@char audio\modem\quiet\quiet_profile_keys_filename(fname numkeys)
+address :@@char audio.modem\quiet\quiet_profile_keys_filename(fname numkeys)
 hasAddress :int (address != 0)
 ```
 
@@ -2027,7 +2027,7 @@ char * * quiet_profile_keys_str ( const char * input , size_t * numkeys )
 **Форма вызова [`quiet_profile_keys_str`](../audio.lm2#L55966):**
 
 ```lm2
-audio\modem\quiet\quiet_profile_keys_str(input_input input_numkeys)
+audio.modem\quiet\quiet_profile_keys_str(input_input input_numkeys)
 ```
 
 **Реализация C:** [profile.c:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fprofile.c&lang=ru#line-402)
@@ -2055,7 +2055,7 @@ void quiet_set_last_error ( quiet_error err )
 **Форма вызова [`quiet_set_last_error`](../audio.lm2#L56561):**
 
 ```lm2
-audio\modem\quiet\quiet_set_last_error(input_err)
+audio.modem\quiet\quiet_set_last_error(input_err)
 ```
 
 <a id="worked-capi_d204261396b003a6"></a>
@@ -2065,7 +2065,7 @@ audio\modem\quiet\quiet_set_last_error(input_err)
 
 ```lm2
 if: settingsChanged
-    audio\modem\quiet\quiet_set_last_error(err)
+    audio.modem\quiet\quiet_set_last_error(err)
     settingsChanged := 0
 ```
 
@@ -2099,7 +2099,7 @@ void ring_advance_reader ( ring * r , size_t len )
 **Форма вызова [`ring_advance_reader`](../audio.lm2#L56486):**
 
 ```lm2
-audio\modem\quiet\ring_advance_reader(input_r input_len)
+audio.modem\quiet\ring_advance_reader(input_r input_len)
 ```
 
 **Реализация C — варианты исходников:** [ring.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=ru#line-111) · [ring_atomic.c:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=ru#line-134) · [ring_blocking.c:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-354)
@@ -2131,7 +2131,7 @@ uint8_t * ring_calculate_advance ( const ring * r , uint8_t * p , size_t adv )
 **Форма вызова [`ring_calculate_advance`](../audio.lm2#L56147):**
 
 ```lm2
-audio\modem\quiet\ring_calculate_advance(input_r input_p input_adv)
+audio.modem\quiet\ring_calculate_advance(input_r input_p input_adv)
 ```
 
 **Реализация C — варианты исходников:** [ring.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=ru#line-32) · [ring_atomic.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=ru#line-35) · [ring_blocking.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-101)
@@ -2163,7 +2163,7 @@ size_t ring_calculate_distance ( const ring * r , const uint8_t * src , const ui
 **Форма вызова [`ring_calculate_distance`](../audio.lm2#L56132):**
 
 ```lm2
-audio\modem\quiet\ring_calculate_distance(input_r input_src input_dst)
+audio.modem\quiet\ring_calculate_distance(input_r input_src input_dst)
 ```
 
 **Реализация C — варианты исходников:** [ring.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=ru#line-27) · [ring_atomic.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=ru#line-30) · [ring_blocking.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-96)
@@ -2193,7 +2193,7 @@ void ring_close ( ring * r )
 **Форма вызова [`ring_close`](../audio.lm2#L56833):**
 
 ```lm2
-audio\modem\quiet\ring_close(input_r)
+audio.modem\quiet\ring_close(input_r)
 ```
 
 **Реализация C — варианты исходников:** [ring.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=ru#line-103) · [ring.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=ru#line-107) · [ring_atomic.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=ru#line-126) · [ring_blocking.c:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-347)
@@ -2223,7 +2223,7 @@ ring * ring_create ( size_t length )
 **Форма вызова [`ring_create`](../audio.lm2#L56892):**
 
 ```lm2
-audio\modem\quiet\ring_create(input_length)
+audio.modem\quiet\ring_create(input_length)
 ```
 
 **Реализация C — варианты исходников:** [ring.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=ru#line-3) · [ring_atomic.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=ru#line-3) · [ring_blocking.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-68)
@@ -2253,7 +2253,7 @@ void ring_destroy ( ring * r )
 **Форма вызова [`ring_destroy`](../audio.lm2#L56840):**
 
 ```lm2
-audio\modem\quiet\ring_destroy(input_r)
+audio.modem\quiet\ring_destroy(input_r)
 ```
 
 **Реализация C — варианты исходников:** [ring.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=ru#line-22) · [ring_atomic.c:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=ru#line-23) · [ring_blocking.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-88)
@@ -2285,7 +2285,7 @@ bool ring_is_closed ( ring * r )
 **Форма вызова [`ring_is_closed`](../audio.lm2#L56813):**
 
 ```lm2
-audio\modem\quiet\ring_is_closed(input_r)
+audio.modem\quiet\ring_is_closed(input_r)
 ```
 
 **Реализация C — варианты исходников:** [ring_atomic.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=ru#line-130) · [ring_blocking.c:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-359)
@@ -2319,7 +2319,7 @@ ssize_t ring_read ( ring * r , void * dst , size_t len )
 **Форма вызова [`ring_read`](../audio.lm2#L56460):**
 
 ```lm2
-audio\modem\quiet\ring_read(input_r input_dst input_len)
+audio.modem\quiet\ring_read(input_r input_dst input_len)
 ```
 
 **Реализация C — варианты исходников:** [ring.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=ru#line-78) · [ring_atomic.c:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=ru#line-95) · [ring_blocking.c:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-293)
@@ -2349,7 +2349,7 @@ void ring_reader_lock ( ring * r )
 **Форма вызова [`ring_reader_lock`](../audio.lm2#L56847):**
 
 ```lm2
-audio\modem\quiet\ring_reader_lock(input_r)
+audio.modem\quiet\ring_reader_lock(input_r)
 ```
 
 **Реализация C — варианты исходников:** [ring.c:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=ru#line-208) · [ring_atomic.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=ru#line-246) · [ring_blocking.c:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-363)
@@ -2377,7 +2377,7 @@ void ring_reader_unlock ( ring * r )
 **Форма вызова [`ring_reader_unlock`](../audio.lm2#L56853):**
 
 ```lm2
-audio\modem\quiet\ring_reader_unlock(input_r)
+audio.modem\quiet\ring_reader_unlock(input_r)
 ```
 
 **Реализация C — варианты исходников:** [ring.c:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=ru#line-212) · [ring_atomic.c:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=ru#line-250) · [ring_blocking.c:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-367)
@@ -2409,7 +2409,7 @@ void ring_set_reader_blocking ( ring * r , time_t sec , long nano )
 **Форма вызова [`ring_set_reader_blocking`](../audio.lm2#L56502):**
 
 ```lm2
-audio\modem\quiet\ring_set_reader_blocking(input_r input_sec input_nano)
+audio.modem\quiet\ring_set_reader_blocking(input_r input_sec input_nano)
 ```
 
 **Реализация C:** [ring_blocking.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-107)
@@ -2439,7 +2439,7 @@ void ring_set_reader_nonblocking ( ring * r )
 **Форма вызова [`ring_set_reader_nonblocking`](../audio.lm2#L56860):**
 
 ```lm2
-audio\modem\quiet\ring_set_reader_nonblocking(input_r)
+audio.modem\quiet\ring_set_reader_nonblocking(input_r)
 ```
 
 **Реализация C:** [ring_blocking.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-112)
@@ -2471,7 +2471,7 @@ void ring_set_writer_blocking ( ring * r , time_t sec , long nano )
 **Форма вызова [`ring_set_writer_blocking`](../audio.lm2#L56512):**
 
 ```lm2
-audio\modem\quiet\ring_set_writer_blocking(input_r input_sec input_nano)
+audio.modem\quiet\ring_set_writer_blocking(input_r input_sec input_nano)
 ```
 
 **Реализация C:** [ring_blocking.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-117)
@@ -2501,7 +2501,7 @@ void ring_set_writer_nonblocking ( ring * r )
 **Форма вызова [`ring_set_writer_nonblocking`](../audio.lm2#L56867):**
 
 ```lm2
-audio\modem\quiet\ring_set_writer_nonblocking(input_r)
+audio.modem\quiet\ring_set_writer_nonblocking(input_r)
 ```
 
 **Реализация C:** [ring_blocking.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-122)
@@ -2535,7 +2535,7 @@ ssize_t ring_write ( ring * r , const void * buf , size_t len )
 **Форма вызова [`ring_write`](../audio.lm2#L56436):**
 
 ```lm2
-audio\modem\quiet\ring_write(input_r input_buf input_len)
+audio.modem\quiet\ring_write(input_r input_buf input_len)
 ```
 
 **Реализация C — варианты исходников:** [ring.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=ru#line-37) · [ring_atomic.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=ru#line-40) · [ring_blocking.c:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-127)
@@ -2567,7 +2567,7 @@ ssize_t ring_write_partial ( ring * r , const void * buf , size_t len )
 **Форма вызова [`ring_write_partial`](../audio.lm2#L56444):**
 
 ```lm2
-audio\modem\quiet\ring_write_partial(input_r input_buf input_len)
+audio.modem\quiet\ring_write_partial(input_r input_buf input_len)
 ```
 
 **Реализация C — варианты исходников:** [ring.c:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=ru#line-148) · [ring_atomic.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=ru#line-176) · [ring_blocking.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-247)
@@ -2597,7 +2597,7 @@ ssize_t ring_write_partial_commit ( ring * r )
 **Форма вызова [`ring_write_partial_commit`](../audio.lm2#L56823):**
 
 ```lm2
-audio\modem\quiet\ring_write_partial_commit(input_r)
+audio.modem\quiet\ring_write_partial_commit(input_r)
 ```
 
 **Реализация C — варианты исходников:** [ring.c:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=ru#line-173) · [ring_atomic.c:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=ru#line-201) · [ring_blocking.c:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-272)
@@ -2630,7 +2630,7 @@ ssize_t ring_write_partial_init ( ring * r , size_t len )
 **Форма вызова [`ring_write_partial_init`](../audio.lm2#L56474):**
 
 ```lm2
-audio\modem\quiet\ring_write_partial_init(input_r input_len)
+audio.modem\quiet\ring_write_partial_init(input_r input_len)
 ```
 
 **Реализация C — варианты исходников:** [ring.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=ru#line-115) · [ring_atomic.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=ru#line-140) · [ring_blocking.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-193)
@@ -2660,7 +2660,7 @@ void ring_writer_lock ( ring * r )
 **Форма вызова [`ring_writer_lock`](../audio.lm2#L56876):**
 
 ```lm2
-audio\modem\quiet\ring_writer_lock(input_r)
+audio.modem\quiet\ring_writer_lock(input_r)
 ```
 
 **Реализация C — варианты исходников:** [ring.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=ru#line-216) · [ring_atomic.c:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=ru#line-238) · [ring_blocking.c:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-371)
@@ -2688,7 +2688,7 @@ void ring_writer_unlock ( ring * r )
 **Форма вызова [`ring_writer_unlock`](../audio.lm2#L56882):**
 
 ```lm2
-audio\modem\quiet\ring_writer_unlock(input_r)
+audio.modem\quiet\ring_writer_unlock(input_r)
 ```
 
 **Реализация C — варианты исходников:** [ring.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=ru#line-220) · [ring_atomic.c:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=ru#line-242) · [ring_blocking.c:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-375)

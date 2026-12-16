@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `document\netcdf`.
+Группа: `document.netcdf`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -30,14 +30,14 @@ varn задаёт несколько прямоугольных областей
 | `bufcount`, `buftype`, `filetype` | Обобщённый PnetCDF-интерфейс описывает память количеством и MPI datatype; filetype задаёт расположение данных в файле для vard. |
 | `req` | Получает идентификатор неблокирующего запроса. Его передают wait/wait_all; используемый запросом буфер сохраняют до завершения. |
 
-- [`document\netcdf\ncmpi_get_vard`](../../docs/core_catalog/bindings/document.lm2#L79055)
+- [`document.netcdf\ncmpi_get_vard`](../../docs/core_catalog/bindings/document.lm2#L79055)
 
   Начать {put,get}_vard
 
   **Форма вызова [`ncmpi_get_vard`](../../docs/core_catalog/bindings/document.lm2#L79055):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vard(input_ncid input_varid input_filetype input_ip input_bufcount input_buftype)
+  document.netcdf\pnetcdf\ncmpi_get_vard(input_ncid input_varid input_filetype input_ip input_bufcount input_buftype)
   ```
 
   <a id="worked-capi_f2348fdc9e63b128"></a>
@@ -47,7 +47,7 @@ varn задаёт несколько прямоугольных областей
 
   ```lm2
   int:
-      status := document\netcdf\pnetcdf\ncmpi_get_vard(ncid varid filetype ip bufcount buftype)
+      status := document.netcdf\pnetcdf\ncmpi_get_vard(ncid varid filetype ip bufcount buftype)
       succeeded := status = 0
   ```
 
@@ -61,12 +61,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_vard_all`](../../docs/core_catalog/bindings/document.lm2#L79068)
+- [`document.netcdf\ncmpi_get_vard_all`](../../docs/core_catalog/bindings/document.lm2#L79068)
 
   **Форма вызова [`ncmpi_get_vard_all`](../../docs/core_catalog/bindings/document.lm2#L79068):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vard_all(input_ncid input_varid input_filetype input_ip input_bufcount input_buftype)
+  document.netcdf\pnetcdf\ncmpi_get_vard_all(input_ncid input_varid input_filetype input_ip input_bufcount input_buftype)
   ```
 
   Источник: [pnetcdf.h.in:2330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2330) · [LMX adapter: document.lm2:79037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-79037) · [var_getput.m4:376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L376)
@@ -77,12 +77,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_varn`](../../docs/core_catalog/bindings/document.lm2#L80502)
+- [`document.netcdf\ncmpi_get_varn`](../../docs/core_catalog/bindings/document.lm2#L80502)
 
   **Форма вызова [`ncmpi_get_varn`](../../docs/core_catalog/bindings/document.lm2#L80502):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_varn(input_ncid input_varid input_num input_starts input_counts input_ip input_bufcount input_buftype)
+  document.netcdf\pnetcdf\ncmpi_get_varn(input_ncid input_varid input_num input_starts input_counts input_ip input_bufcount input_buftype)
   ```
 
   Источник: [pnetcdf.h.in:2089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2089) · [LMX adapter: document.lm2:80482](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-80482) · [var_getput.m4:376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L376)
@@ -93,12 +93,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_varn_all`](../../docs/core_catalog/bindings/document.lm2#L80518)
+- [`document.netcdf\ncmpi_get_varn_all`](../../docs/core_catalog/bindings/document.lm2#L80518)
 
   **Форма вызова [`ncmpi_get_varn_all`](../../docs/core_catalog/bindings/document.lm2#L80518):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_varn_all(input_ncid input_varid input_num input_starts input_counts input_ip input_bufcount input_buftype)
+  document.netcdf\pnetcdf\ncmpi_get_varn_all(input_ncid input_varid input_num input_starts input_counts input_ip input_bufcount input_buftype)
   ```
 
   Источник: [pnetcdf.h.in:2093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2093) · [LMX adapter: document.lm2:80482](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-80482) · [var_getput.m4:376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L376)
@@ -109,12 +109,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_varn_double`](../../docs/core_catalog/bindings/document.lm2#L81383)
+- [`document.netcdf\ncmpi_get_varn_double`](../../docs/core_catalog/bindings/document.lm2#L81383)
 
   **Форма вызова [`ncmpi_get_varn_double`](../../docs/core_catalog/bindings/document.lm2#L81383):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_varn_double(input_ncid input_varid input_num input_starts input_counts input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_varn_double(input_ncid input_varid input_num input_starts input_counts input_ip)
   ```
 
   Источник: [pnetcdf.h.in:2256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2256) · [LMX adapter: document.lm2:81369](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-81369) · [var_getput.m4:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L514)
@@ -125,12 +125,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_varn_double_all`](../../docs/core_catalog/bindings/document.lm2#L81395)
+- [`document.netcdf\ncmpi_get_varn_double_all`](../../docs/core_catalog/bindings/document.lm2#L81395)
 
   **Форма вызова [`ncmpi_get_varn_double_all`](../../docs/core_catalog/bindings/document.lm2#L81395):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_varn_double_all(input_ncid input_varid input_num input_starts input_counts input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_varn_double_all(input_ncid input_varid input_num input_starts input_counts input_ip)
   ```
 
   Источник: [pnetcdf.h.in:2260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2260) · [LMX adapter: document.lm2:81369](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-81369) · [var_getput.m4:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L514)
@@ -141,12 +141,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_varn_float`](../../docs/core_catalog/bindings/document.lm2#L81436)
+- [`document.netcdf\ncmpi_get_varn_float`](../../docs/core_catalog/bindings/document.lm2#L81436)
 
   **Форма вызова [`ncmpi_get_varn_float`](../../docs/core_catalog/bindings/document.lm2#L81436):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_varn_float(input_ncid input_varid input_num input_starts input_counts input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_varn_float(input_ncid input_varid input_num input_starts input_counts input_ip)
   ```
 
   Источник: [pnetcdf.h.in:2247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2247) · [LMX adapter: document.lm2:81422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-81422) · [var_getput.m4:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L514)
@@ -157,12 +157,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_varn_float_all`](../../docs/core_catalog/bindings/document.lm2#L81448)
+- [`document.netcdf\ncmpi_get_varn_float_all`](../../docs/core_catalog/bindings/document.lm2#L81448)
 
   **Форма вызова [`ncmpi_get_varn_float_all`](../../docs/core_catalog/bindings/document.lm2#L81448):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_varn_float_all(input_ncid input_varid input_num input_starts input_counts input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_varn_float_all(input_ncid input_varid input_num input_starts input_counts input_ip)
   ```
 
   Источник: [pnetcdf.h.in:2251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2251) · [LMX adapter: document.lm2:81422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-81422) · [var_getput.m4:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L514)
@@ -173,12 +173,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_varn_int`](../../docs/core_catalog/bindings/document.lm2#L81489)
+- [`document.netcdf\ncmpi_get_varn_int`](../../docs/core_catalog/bindings/document.lm2#L81489)
 
   **Форма вызова [`ncmpi_get_varn_int`](../../docs/core_catalog/bindings/document.lm2#L81489):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_varn_int(input_ncid input_varid input_num input_starts input_counts input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_varn_int(input_ncid input_varid input_num input_starts input_counts input_ip)
   ```
 
   Источник: [pnetcdf.h.in:2238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2238) · [LMX adapter: document.lm2:81475](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-81475) · [var_getput.m4:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L514)
@@ -189,12 +189,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_varn_int_all`](../../docs/core_catalog/bindings/document.lm2#L81501)
+- [`document.netcdf\ncmpi_get_varn_int_all`](../../docs/core_catalog/bindings/document.lm2#L81501)
 
   **Форма вызова [`ncmpi_get_varn_int_all`](../../docs/core_catalog/bindings/document.lm2#L81501):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_varn_int_all(input_ncid input_varid input_num input_starts input_counts input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_varn_int_all(input_ncid input_varid input_num input_starts input_counts input_ip)
   ```
 
   Источник: [pnetcdf.h.in:2242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2242) · [LMX adapter: document.lm2:81475](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-81475) · [var_getput.m4:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L514)
@@ -205,12 +205,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_varn_long`](../../docs/core_catalog/bindings/document.lm2#L81541)
+- [`document.netcdf\ncmpi_get_varn_long`](../../docs/core_catalog/bindings/document.lm2#L81541)
 
   **Форма вызова [`ncmpi_get_varn_long`](../../docs/core_catalog/bindings/document.lm2#L81541):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_varn_long(input_ncid input_varid input_num input_starts input_counts input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_varn_long(input_ncid input_varid input_num input_starts input_counts input_ip)
   ```
 
   Источник: [pnetcdf.h.in:2304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2304) · [LMX adapter: document.lm2:81527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-81527) · [var_getput.m4:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L514)
@@ -221,12 +221,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_varn_long_all`](../../docs/core_catalog/bindings/document.lm2#L81553)
+- [`document.netcdf\ncmpi_get_varn_long_all`](../../docs/core_catalog/bindings/document.lm2#L81553)
 
   **Форма вызова [`ncmpi_get_varn_long_all`](../../docs/core_catalog/bindings/document.lm2#L81553):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_varn_long_all(input_ncid input_varid input_num input_starts input_counts input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_varn_long_all(input_ncid input_varid input_num input_starts input_counts input_ip)
   ```
 
   Источник: [pnetcdf.h.in:2308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2308) · [LMX adapter: document.lm2:81527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-81527) · [var_getput.m4:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L514)
@@ -237,12 +237,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_varn_longlong`](../../docs/core_catalog/bindings/document.lm2#L81594)
+- [`document.netcdf\ncmpi_get_varn_longlong`](../../docs/core_catalog/bindings/document.lm2#L81594)
 
   **Форма вызова [`ncmpi_get_varn_longlong`](../../docs/core_catalog/bindings/document.lm2#L81594):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_varn_longlong(input_ncid input_varid input_num input_starts input_counts input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_varn_longlong(input_ncid input_varid input_num input_starts input_counts input_ip)
   ```
 
   Источник: [pnetcdf.h.in:2265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2265) · [LMX adapter: document.lm2:81580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-81580) · [var_getput.m4:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L514)
@@ -253,12 +253,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_varn_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L81606)
+- [`document.netcdf\ncmpi_get_varn_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L81606)
 
   **Форма вызова [`ncmpi_get_varn_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L81606):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_varn_longlong_all(input_ncid input_varid input_num input_starts input_counts input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_varn_longlong_all(input_ncid input_varid input_num input_starts input_counts input_ip)
   ```
 
   Источник: [pnetcdf.h.in:2269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2269) · [LMX adapter: document.lm2:81580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-81580) · [var_getput.m4:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L514)
@@ -269,12 +269,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_varn_schar`](../../docs/core_catalog/bindings/document.lm2#L81647)
+- [`document.netcdf\ncmpi_get_varn_schar`](../../docs/core_catalog/bindings/document.lm2#L81647)
 
   **Форма вызова [`ncmpi_get_varn_schar`](../../docs/core_catalog/bindings/document.lm2#L81647):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_varn_schar(input_ncid input_varid input_num input_starts input_counts input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_varn_schar(input_ncid input_varid input_num input_starts input_counts input_ip)
   ```
 
   Источник: [pnetcdf.h.in:2220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2220) · [LMX adapter: document.lm2:81633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-81633) · [var_getput.m4:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L514)
@@ -285,12 +285,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_varn_schar_all`](../../docs/core_catalog/bindings/document.lm2#L81659)
+- [`document.netcdf\ncmpi_get_varn_schar_all`](../../docs/core_catalog/bindings/document.lm2#L81659)
 
   **Форма вызова [`ncmpi_get_varn_schar_all`](../../docs/core_catalog/bindings/document.lm2#L81659):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_varn_schar_all(input_ncid input_varid input_num input_starts input_counts input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_varn_schar_all(input_ncid input_varid input_num input_starts input_counts input_ip)
   ```
 
   Источник: [pnetcdf.h.in:2224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2224) · [LMX adapter: document.lm2:81633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-81633) · [var_getput.m4:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L514)
@@ -301,12 +301,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_varn_short`](../../docs/core_catalog/bindings/document.lm2#L81700)
+- [`document.netcdf\ncmpi_get_varn_short`](../../docs/core_catalog/bindings/document.lm2#L81700)
 
   **Форма вызова [`ncmpi_get_varn_short`](../../docs/core_catalog/bindings/document.lm2#L81700):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_varn_short(input_ncid input_varid input_num input_starts input_counts input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_varn_short(input_ncid input_varid input_num input_starts input_counts input_ip)
   ```
 
   Источник: [pnetcdf.h.in:2229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2229) · [LMX adapter: document.lm2:81686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-81686) · [var_getput.m4:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L514)
@@ -317,12 +317,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_varn_short_all`](../../docs/core_catalog/bindings/document.lm2#L81712)
+- [`document.netcdf\ncmpi_get_varn_short_all`](../../docs/core_catalog/bindings/document.lm2#L81712)
 
   **Форма вызова [`ncmpi_get_varn_short_all`](../../docs/core_catalog/bindings/document.lm2#L81712):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_varn_short_all(input_ncid input_varid input_num input_starts input_counts input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_varn_short_all(input_ncid input_varid input_num input_starts input_counts input_ip)
   ```
 
   Источник: [pnetcdf.h.in:2233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2233) · [LMX adapter: document.lm2:81686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-81686) · [var_getput.m4:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L514)
@@ -333,14 +333,14 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_varn_text`](../../docs/core_catalog/bindings/document.lm2#L81329)
+- [`document.netcdf\ncmpi_get_varn_text`](../../docs/core_catalog/bindings/document.lm2#L81329)
 
   Прототипы End Skip для binding Fortran
 
   **Форма вызова [`ncmpi_get_varn_text`](../../docs/core_catalog/bindings/document.lm2#L81329):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_varn_text(input_ncid input_varid input_num input_starts input_counts input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_varn_text(input_ncid input_varid input_num input_starts input_counts input_ip)
   ```
 
   Источник: [pnetcdf.h.in:2208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2208) · [LMX adapter: document.lm2:81314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-81314) · [pnetcdf.h.in:2211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2211) · [LMX adapter: document.lm2:81314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-81314)
@@ -351,12 +351,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_varn_text_all`](../../docs/core_catalog/bindings/document.lm2#L81341)
+- [`document.netcdf\ncmpi_get_varn_text_all`](../../docs/core_catalog/bindings/document.lm2#L81341)
 
   **Форма вызова [`ncmpi_get_varn_text_all`](../../docs/core_catalog/bindings/document.lm2#L81341):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_varn_text_all(input_ncid input_varid input_num input_starts input_counts input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_varn_text_all(input_ncid input_varid input_num input_starts input_counts input_ip)
   ```
 
   Источник: [pnetcdf.h.in:2215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2215) · [LMX adapter: document.lm2:81314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-81314) · [var_getput.m4:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L514)
@@ -367,14 +367,14 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_varn_uchar`](../../docs/core_catalog/bindings/document.lm2#L81754)
+- [`document.netcdf\ncmpi_get_varn_uchar`](../../docs/core_catalog/bindings/document.lm2#L81754)
 
   type пропуска: uchar, ubyte, ushort, uint, long, ulonglong string.
 
   **Форма вызова [`ncmpi_get_varn_uchar`](../../docs/core_catalog/bindings/document.lm2#L81754):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_varn_uchar(input_ncid input_varid input_num input_starts input_counts input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_varn_uchar(input_ncid input_varid input_num input_starts input_counts input_ip)
   ```
 
   Источник: [pnetcdf.h.in:2274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2274) · [LMX adapter: document.lm2:81739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-81739) · [pnetcdf.h.in:2277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2277) · [LMX adapter: document.lm2:81739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-81739)
@@ -385,12 +385,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_varn_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L81766)
+- [`document.netcdf\ncmpi_get_varn_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L81766)
 
   **Форма вызова [`ncmpi_get_varn_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L81766):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_varn_uchar_all(input_ncid input_varid input_num input_starts input_counts input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_varn_uchar_all(input_ncid input_varid input_num input_starts input_counts input_ip)
   ```
 
   Источник: [pnetcdf.h.in:2281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2281) · [LMX adapter: document.lm2:81739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-81739) · [var_getput.m4:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L514)
@@ -401,12 +401,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_varn_uint`](../../docs/core_catalog/bindings/document.lm2#L81808)
+- [`document.netcdf\ncmpi_get_varn_uint`](../../docs/core_catalog/bindings/document.lm2#L81808)
 
   **Форма вызова [`ncmpi_get_varn_uint`](../../docs/core_catalog/bindings/document.lm2#L81808):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_varn_uint(input_ncid input_varid input_num input_starts input_counts input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_varn_uint(input_ncid input_varid input_num input_starts input_counts input_ip)
   ```
 
   Источник: [pnetcdf.h.in:2295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2295) · [LMX adapter: document.lm2:81794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-81794) · [var_getput.m4:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L514)
@@ -417,12 +417,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_varn_uint_all`](../../docs/core_catalog/bindings/document.lm2#L81820)
+- [`document.netcdf\ncmpi_get_varn_uint_all`](../../docs/core_catalog/bindings/document.lm2#L81820)
 
   **Форма вызова [`ncmpi_get_varn_uint_all`](../../docs/core_catalog/bindings/document.lm2#L81820):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_varn_uint_all(input_ncid input_varid input_num input_starts input_counts input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_varn_uint_all(input_ncid input_varid input_num input_starts input_counts input_ip)
   ```
 
   Источник: [pnetcdf.h.in:2299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2299) · [LMX adapter: document.lm2:81794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-81794) · [var_getput.m4:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L514)
@@ -433,12 +433,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_varn_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L81861)
+- [`document.netcdf\ncmpi_get_varn_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L81861)
 
   **Форма вызова [`ncmpi_get_varn_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L81861):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_varn_ulonglong(input_ncid input_varid input_num input_starts input_counts input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_varn_ulonglong(input_ncid input_varid input_num input_starts input_counts input_ip)
   ```
 
   Источник: [pnetcdf.h.in:2313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2313) · [LMX adapter: document.lm2:81847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-81847) · [var_getput.m4:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L514)
@@ -449,12 +449,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_varn_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L81873)
+- [`document.netcdf\ncmpi_get_varn_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L81873)
 
   **Форма вызова [`ncmpi_get_varn_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L81873):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_varn_ulonglong_all(input_ncid input_varid input_num input_starts input_counts input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_varn_ulonglong_all(input_ncid input_varid input_num input_starts input_counts input_ip)
   ```
 
   Источник: [pnetcdf.h.in:2317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2317) · [LMX adapter: document.lm2:81847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-81847) · [var_getput.m4:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L514)
@@ -465,12 +465,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_varn_ushort`](../../docs/core_catalog/bindings/document.lm2#L81892)
+- [`document.netcdf\ncmpi_get_varn_ushort`](../../docs/core_catalog/bindings/document.lm2#L81892)
 
   **Форма вызова [`ncmpi_get_varn_ushort`](../../docs/core_catalog/bindings/document.lm2#L81892):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_varn_ushort(input_ncid input_varid input_num input_starts input_counts input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_varn_ushort(input_ncid input_varid input_num input_starts input_counts input_ip)
   ```
 
   Источник: [pnetcdf.h.in:2286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2286) · [LMX adapter: document.lm2:81878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-81878) · [var_getput.m4:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L514)
@@ -481,12 +481,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_varn_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L81904)
+- [`document.netcdf\ncmpi_get_varn_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L81904)
 
   **Форма вызова [`ncmpi_get_varn_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L81904):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_varn_ushort_all(input_ncid input_varid input_num input_starts input_counts input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_varn_ushort_all(input_ncid input_varid input_num input_starts input_counts input_ip)
   ```
 
   Источник: [pnetcdf.h.in:2290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2290) · [LMX adapter: document.lm2:81878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-81878) · [var_getput.m4:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L514)
@@ -497,12 +497,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_varn`](../../docs/core_catalog/bindings/document.lm2#L80786)
+- [`document.netcdf\ncmpi_iget_varn`](../../docs/core_catalog/bindings/document.lm2#L80786)
 
   **Форма вызова [`ncmpi_iget_varn`](../../docs/core_catalog/bindings/document.lm2#L80786):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_varn(input_ncid input_varid input_num input_starts input_counts input_op input_bufcount input_buftype input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_varn(input_ncid input_varid input_num input_starts input_counts input_op input_bufcount input_buftype input_req)
   ```
 
   Источник: [pnetcdf.h.in:3263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-3263) · [LMX adapter: document.lm2:80763](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-80763) · [var_getput.m4:376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L376)
@@ -513,12 +513,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_varn_double`](../../docs/core_catalog/bindings/document.lm2#L81417)
+- [`document.netcdf\ncmpi_iget_varn_double`](../../docs/core_catalog/bindings/document.lm2#L81417)
 
   **Форма вызова [`ncmpi_iget_varn_double`](../../docs/core_catalog/bindings/document.lm2#L81417):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_varn_double(input_ncid input_varid input_num input_starts input_counts input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_varn_double(input_ncid input_varid input_num input_starts input_counts input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:3359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-3359) · [LMX adapter: document.lm2:81400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-81400) · [var_getput.m4:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L514)
@@ -529,12 +529,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_varn_float`](../../docs/core_catalog/bindings/document.lm2#L81470)
+- [`document.netcdf\ncmpi_iget_varn_float`](../../docs/core_catalog/bindings/document.lm2#L81470)
 
   **Форма вызова [`ncmpi_iget_varn_float`](../../docs/core_catalog/bindings/document.lm2#L81470):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_varn_float(input_ncid input_varid input_num input_starts input_counts input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_varn_float(input_ncid input_varid input_num input_starts input_counts input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:3354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-3354) · [LMX adapter: document.lm2:81453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-81453) · [var_getput.m4:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L514)
@@ -545,12 +545,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_varn_int`](../../docs/core_catalog/bindings/document.lm2#L81522)
+- [`document.netcdf\ncmpi_iget_varn_int`](../../docs/core_catalog/bindings/document.lm2#L81522)
 
   **Форма вызова [`ncmpi_iget_varn_int`](../../docs/core_catalog/bindings/document.lm2#L81522):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_varn_int(input_ncid input_varid input_num input_starts input_counts input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_varn_int(input_ncid input_varid input_num input_starts input_counts input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:3349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-3349) · [LMX adapter: document.lm2:81506](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-81506) · [var_getput.m4:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L514)
@@ -561,12 +561,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_varn_long`](../../docs/core_catalog/bindings/document.lm2#L81575)
+- [`document.netcdf\ncmpi_iget_varn_long`](../../docs/core_catalog/bindings/document.lm2#L81575)
 
   **Форма вызова [`ncmpi_iget_varn_long`](../../docs/core_catalog/bindings/document.lm2#L81575):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_varn_long(input_ncid input_varid input_num input_starts input_counts input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_varn_long(input_ncid input_varid input_num input_starts input_counts input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:3388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-3388) · [LMX adapter: document.lm2:81558](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-81558) · [var_getput.m4:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L514)
@@ -577,12 +577,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_varn_longlong`](../../docs/core_catalog/bindings/document.lm2#L81628)
+- [`document.netcdf\ncmpi_iget_varn_longlong`](../../docs/core_catalog/bindings/document.lm2#L81628)
 
   **Форма вызова [`ncmpi_iget_varn_longlong`](../../docs/core_catalog/bindings/document.lm2#L81628):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_varn_longlong(input_ncid input_varid input_num input_starts input_counts input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_varn_longlong(input_ncid input_varid input_num input_starts input_counts input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:3364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-3364) · [LMX adapter: document.lm2:81611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-81611) · [var_getput.m4:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L514)
@@ -593,12 +593,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_varn_schar`](../../docs/core_catalog/bindings/document.lm2#L81681)
+- [`document.netcdf\ncmpi_iget_varn_schar`](../../docs/core_catalog/bindings/document.lm2#L81681)
 
   **Форма вызова [`ncmpi_iget_varn_schar`](../../docs/core_catalog/bindings/document.lm2#L81681):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_varn_schar(input_ncid input_varid input_num input_starts input_counts input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_varn_schar(input_ncid input_varid input_num input_starts input_counts input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:3339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-3339) · [LMX adapter: document.lm2:81664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-81664) · [var_getput.m4:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L514)
@@ -609,12 +609,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_varn_short`](../../docs/core_catalog/bindings/document.lm2#L81734)
+- [`document.netcdf\ncmpi_iget_varn_short`](../../docs/core_catalog/bindings/document.lm2#L81734)
 
   **Форма вызова [`ncmpi_iget_varn_short`](../../docs/core_catalog/bindings/document.lm2#L81734):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_varn_short(input_ncid input_varid input_num input_starts input_counts input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_varn_short(input_ncid input_varid input_num input_starts input_counts input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:3344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-3344) · [LMX adapter: document.lm2:81717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-81717) · [var_getput.m4:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L514)
@@ -625,14 +625,14 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_varn_text`](../../docs/core_catalog/bindings/document.lm2#L81364)
+- [`document.netcdf\ncmpi_iget_varn_text`](../../docs/core_catalog/bindings/document.lm2#L81364)
 
   Прототипы End Skip для binding Fortran
 
   **Форма вызова [`ncmpi_iget_varn_text`](../../docs/core_catalog/bindings/document.lm2#L81364):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_varn_text(input_ncid input_varid input_num input_starts input_counts input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_varn_text(input_ncid input_varid input_num input_starts input_counts input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:3331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-3331) · [LMX adapter: document.lm2:81346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-81346) · [pnetcdf.h.in:3334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-3334) · [LMX adapter: document.lm2:81346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-81346)
@@ -643,14 +643,14 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_varn_uchar`](../../docs/core_catalog/bindings/document.lm2#L81789)
+- [`document.netcdf\ncmpi_iget_varn_uchar`](../../docs/core_catalog/bindings/document.lm2#L81789)
 
   type пропуска: uchar, ubyte, ushort, uint, long, ulonglong string.
 
   **Форма вызова [`ncmpi_iget_varn_uchar`](../../docs/core_catalog/bindings/document.lm2#L81789):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_varn_uchar(input_ncid input_varid input_num input_starts input_counts input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_varn_uchar(input_ncid input_varid input_num input_starts input_counts input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:3370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-3370) · [LMX adapter: document.lm2:81771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-81771) · [pnetcdf.h.in:3373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-3373) · [LMX adapter: document.lm2:81771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-81771)
@@ -673,14 +673,14 @@ varn задаёт несколько прямоугольных областей
 | `bufcount`, `buftype` | Обобщённый PnetCDF-интерфейс описывает память количеством и MPI datatype; filetype задаёт расположение данных в файле для vard. |
 | `req` | Получает идентификатор неблокирующего запроса. Его передают wait/wait_all; используемый запросом буфер сохраняют до завершения. |
 
-- [`document\netcdf\nc_get_var1`](../../docs/core_catalog/bindings/document.lm2#L74354)
+- [`document.netcdf\nc_get_var1`](../../docs/core_catalog/bindings/document.lm2#L74354)
 
   Прочитайте одно значение.
 
   **Форма вызова [`nc_get_var1`](../../docs/core_catalog/bindings/document.lm2#L74354):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_var1(input_ncid input_varid input_indexp input_ip)
+  document.netcdf\netcdf\nc_get_var1(input_ncid input_varid input_indexp input_ip)
   ```
 
   <a id="worked-capi_a471243a43cccbbb"></a>
@@ -690,7 +690,7 @@ varn задаёт несколько прямоугольных областей
 
   ```lm2
   int:
-      status := document\netcdf\netcdf\nc_get_var1(ncid varid indexp ip)
+      status := document.netcdf\netcdf\nc_get_var1(ncid varid indexp ip)
       succeeded := status = 0
   ```
 
@@ -706,12 +706,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_var1_double`](../../docs/core_catalog/bindings/document.lm2#L74388)
+- [`document.netcdf\nc_get_var1_double`](../../docs/core_catalog/bindings/document.lm2#L74388)
 
   **Форма вызова [`nc_get_var1_double`](../../docs/core_catalog/bindings/document.lm2#L74388):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_var1_double(input_ncid input_varid input_indexp input_ip)
+  document.netcdf\netcdf\nc_get_var1_double(input_ncid input_varid input_indexp input_ip)
   ```
 
   **Реализация C:** [dvarget.c:944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-944)
@@ -724,12 +724,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_var1_float`](../../docs/core_catalog/bindings/document.lm2#L74405)
+- [`document.netcdf\nc_get_var1_float`](../../docs/core_catalog/bindings/document.lm2#L74405)
 
   **Форма вызова [`nc_get_var1_float`](../../docs/core_catalog/bindings/document.lm2#L74405):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_var1_float(input_ncid input_varid input_indexp input_ip)
+  document.netcdf\netcdf\nc_get_var1_float(input_ncid input_varid input_indexp input_ip)
   ```
 
   **Реализация C:** [dvarget.c:937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-937)
@@ -742,12 +742,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_var1_int`](../../docs/core_catalog/bindings/document.lm2#L74422)
+- [`document.netcdf\nc_get_var1_int`](../../docs/core_catalog/bindings/document.lm2#L74422)
 
   **Форма вызова [`nc_get_var1_int`](../../docs/core_catalog/bindings/document.lm2#L74422):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_var1_int(input_ncid input_varid input_indexp input_ip)
+  document.netcdf\netcdf\nc_get_var1_int(input_ncid input_varid input_indexp input_ip)
   ```
 
   **Реализация C:** [dvarget.c:924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-924)
@@ -760,12 +760,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_var1_long`](../../docs/core_catalog/bindings/document.lm2#L74439)
+- [`document.netcdf\nc_get_var1_long`](../../docs/core_catalog/bindings/document.lm2#L74439)
 
   **Форма вызова [`nc_get_var1_long`](../../docs/core_catalog/bindings/document.lm2#L74439):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_var1_long(input_ncid input_varid input_indexp input_ip)
+  document.netcdf\netcdf\nc_get_var1_long(input_ncid input_varid input_indexp input_ip)
   ```
 
   **Реализация C:** [dvarget.c:930](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-930)
@@ -778,12 +778,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_var1_longlong`](../../docs/core_catalog/bindings/document.lm2#L74456)
+- [`document.netcdf\nc_get_var1_longlong`](../../docs/core_catalog/bindings/document.lm2#L74456)
 
   **Форма вызова [`nc_get_var1_longlong`](../../docs/core_catalog/bindings/document.lm2#L74456):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_var1_longlong(input_ncid input_varid input_indexp input_ip)
+  document.netcdf\netcdf\nc_get_var1_longlong(input_ncid input_varid input_indexp input_ip)
   ```
 
   **Реализация C:** [dvarget.c:972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-972)
@@ -796,12 +796,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_var1_schar`](../../docs/core_catalog/bindings/document.lm2#L74490)
+- [`document.netcdf\nc_get_var1_schar`](../../docs/core_catalog/bindings/document.lm2#L74490)
 
   **Форма вызова [`nc_get_var1_schar`](../../docs/core_catalog/bindings/document.lm2#L74490):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_var1_schar(input_ncid input_varid input_indexp input_ip)
+  document.netcdf\netcdf\nc_get_var1_schar(input_ncid input_varid input_indexp input_ip)
   ```
 
   **Реализация C:** [dvarget.c:906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-906)
@@ -814,12 +814,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_var1_short`](../../docs/core_catalog/bindings/document.lm2#L74507)
+- [`document.netcdf\nc_get_var1_short`](../../docs/core_catalog/bindings/document.lm2#L74507)
 
   **Форма вызова [`nc_get_var1_short`](../../docs/core_catalog/bindings/document.lm2#L74507):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_var1_short(input_ncid input_varid input_indexp input_ip)
+  document.netcdf\netcdf\nc_get_var1_short(input_ncid input_varid input_indexp input_ip)
   ```
 
   **Реализация C:** [dvarget.c:918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-918)
@@ -832,12 +832,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_var1_string`](../../docs/core_catalog/bindings/document.lm2#L74473)
+- [`document.netcdf\nc_get_var1_string`](../../docs/core_catalog/bindings/document.lm2#L74473)
 
   **Форма вызова [`nc_get_var1_string`](../../docs/core_catalog/bindings/document.lm2#L74473):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_var1_string(input_ncid input_varid input_indexp input_ip)
+  document.netcdf\netcdf\nc_get_var1_string(input_ncid input_varid input_indexp input_ip)
   ```
 
   **Реализация C:** [dvarget.c:986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-986)
@@ -850,12 +850,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_var1_text`](../../docs/core_catalog/bindings/document.lm2#L74371)
+- [`document.netcdf\nc_get_var1_text`](../../docs/core_catalog/bindings/document.lm2#L74371)
 
   **Форма вызова [`nc_get_var1_text`](../../docs/core_catalog/bindings/document.lm2#L74371):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_var1_text(input_ncid input_varid input_indexp input_ip)
+  document.netcdf\netcdf\nc_get_var1_text(input_ncid input_varid input_indexp input_ip)
   ```
 
   **Реализация C:** [dvarget.c:900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-900)
@@ -868,12 +868,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_var1_ubyte`](../../docs/core_catalog/bindings/document.lm2#L74524)
+- [`document.netcdf\nc_get_var1_ubyte`](../../docs/core_catalog/bindings/document.lm2#L74524)
 
   **Форма вызова [`nc_get_var1_ubyte`](../../docs/core_catalog/bindings/document.lm2#L74524):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_var1_ubyte(input_ncid input_varid input_indexp input_ip)
+  document.netcdf\netcdf\nc_get_var1_ubyte(input_ncid input_varid input_indexp input_ip)
   ```
 
   **Реализация C:** [dvarget.c:951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-951)
@@ -886,12 +886,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_var1_uchar`](../../docs/core_catalog/bindings/document.lm2#L74534)
+- [`document.netcdf\nc_get_var1_uchar`](../../docs/core_catalog/bindings/document.lm2#L74534)
 
   **Форма вызова [`nc_get_var1_uchar`](../../docs/core_catalog/bindings/document.lm2#L74534):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_var1_uchar(input_ncid input_varid input_indexp input_ip)
+  document.netcdf\netcdf\nc_get_var1_uchar(input_ncid input_varid input_indexp input_ip)
   ```
 
   **Реализация C:** [dvarget.c:912](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-912)
@@ -904,12 +904,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_var1_uint`](../../docs/core_catalog/bindings/document.lm2#L74551)
+- [`document.netcdf\nc_get_var1_uint`](../../docs/core_catalog/bindings/document.lm2#L74551)
 
   **Форма вызова [`nc_get_var1_uint`](../../docs/core_catalog/bindings/document.lm2#L74551):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_var1_uint(input_ncid input_varid input_indexp input_ip)
+  document.netcdf\netcdf\nc_get_var1_uint(input_ncid input_varid input_indexp input_ip)
   ```
 
   **Реализация C:** [dvarget.c:965](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-965)
@@ -922,12 +922,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_var1_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L74568)
+- [`document.netcdf\nc_get_var1_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L74568)
 
   **Форма вызова [`nc_get_var1_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L74568):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_var1_ulonglong(input_ncid input_varid input_indexp input_ip)
+  document.netcdf\netcdf\nc_get_var1_ulonglong(input_ncid input_varid input_indexp input_ip)
   ```
 
   **Реализация C:** [dvarget.c:979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-979)
@@ -940,12 +940,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_var1_ushort`](../../docs/core_catalog/bindings/document.lm2#L74585)
+- [`document.netcdf\nc_get_var1_ushort`](../../docs/core_catalog/bindings/document.lm2#L74585)
 
   **Форма вызова [`nc_get_var1_ushort`](../../docs/core_catalog/bindings/document.lm2#L74585):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_var1_ushort(input_ncid input_varid input_indexp input_ip)
+  document.netcdf\netcdf\nc_get_var1_ushort(input_ncid input_varid input_indexp input_ip)
   ```
 
   **Реализация C:** [dvarget.c:958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-958)
@@ -958,12 +958,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_var1`](../../docs/core_catalog/bindings/document.lm2#L82899)
+- [`document.netcdf\ncmpi_get_var1`](../../docs/core_catalog/bindings/document.lm2#L82899)
 
   **Форма вызова [`ncmpi_get_var1`](../../docs/core_catalog/bindings/document.lm2#L82899):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_var1(input_ncid input_varid input_start input_ip input_bufcount input_buftype)
+  document.netcdf\pnetcdf\ncmpi_get_var1(input_ncid input_varid input_start input_ip input_bufcount input_buftype)
   ```
 
   Источник: [pnetcdf.h.in:1127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1127) · [LMX adapter: document.lm2:82882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-82882) · [var_getput.m4:376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L376)
@@ -974,12 +974,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_var1_all`](../../docs/core_catalog/bindings/document.lm2#L82912)
+- [`document.netcdf\ncmpi_get_var1_all`](../../docs/core_catalog/bindings/document.lm2#L82912)
 
   **Форма вызова [`ncmpi_get_var1_all`](../../docs/core_catalog/bindings/document.lm2#L82912):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_var1_all(input_ncid input_varid input_start input_ip input_bufcount input_buftype)
+  document.netcdf\pnetcdf\ncmpi_get_var1_all(input_ncid input_varid input_start input_ip input_bufcount input_buftype)
   ```
 
   Источник: [pnetcdf.h.in:1130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1130) · [LMX adapter: document.lm2:82882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-82882) · [var_getput.m4:376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L376)
@@ -990,12 +990,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_var1_double`](../../docs/core_catalog/bindings/document.lm2#L88067)
+- [`document.netcdf\ncmpi_get_var1_double`](../../docs/core_catalog/bindings/document.lm2#L88067)
 
   **Форма вызова [`ncmpi_get_var1_double`](../../docs/core_catalog/bindings/document.lm2#L88067):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_var1_double(input_ncid input_varid input_start input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_var1_double(input_ncid input_varid input_start input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1169) · [LMX adapter: document.lm2:88056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-88056) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -1006,12 +1006,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_var1_double_all`](../../docs/core_catalog/bindings/document.lm2#L88076)
+- [`document.netcdf\ncmpi_get_var1_double_all`](../../docs/core_catalog/bindings/document.lm2#L88076)
 
   **Форма вызова [`ncmpi_get_var1_double_all`](../../docs/core_catalog/bindings/document.lm2#L88076):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_var1_double_all(input_ncid input_varid input_start input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_var1_double_all(input_ncid input_varid input_start input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1172) · [LMX adapter: document.lm2:88056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-88056) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -1022,12 +1022,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_var1_float`](../../docs/core_catalog/bindings/document.lm2#L88111)
+- [`document.netcdf\ncmpi_get_var1_float`](../../docs/core_catalog/bindings/document.lm2#L88111)
 
   **Форма вызова [`ncmpi_get_var1_float`](../../docs/core_catalog/bindings/document.lm2#L88111):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_var1_float(input_ncid input_varid input_start input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_var1_float(input_ncid input_varid input_start input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1162) · [LMX adapter: document.lm2:88100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-88100) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -1038,12 +1038,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_var1_float_all`](../../docs/core_catalog/bindings/document.lm2#L88120)
+- [`document.netcdf\ncmpi_get_var1_float_all`](../../docs/core_catalog/bindings/document.lm2#L88120)
 
   **Форма вызова [`ncmpi_get_var1_float_all`](../../docs/core_catalog/bindings/document.lm2#L88120):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_var1_float_all(input_ncid input_varid input_start input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_var1_float_all(input_ncid input_varid input_start input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1165) · [LMX adapter: document.lm2:88100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-88100) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -1054,12 +1054,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_var1_int`](../../docs/core_catalog/bindings/document.lm2#L88155)
+- [`document.netcdf\ncmpi_get_var1_int`](../../docs/core_catalog/bindings/document.lm2#L88155)
 
   **Форма вызова [`ncmpi_get_var1_int`](../../docs/core_catalog/bindings/document.lm2#L88155):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_var1_int(input_ncid input_varid input_start input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_var1_int(input_ncid input_varid input_start input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1155) · [LMX adapter: document.lm2:88144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-88144) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -1070,12 +1070,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_var1_int_all`](../../docs/core_catalog/bindings/document.lm2#L88164)
+- [`document.netcdf\ncmpi_get_var1_int_all`](../../docs/core_catalog/bindings/document.lm2#L88164)
 
   **Форма вызова [`ncmpi_get_var1_int_all`](../../docs/core_catalog/bindings/document.lm2#L88164):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_var1_int_all(input_ncid input_varid input_start input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_var1_int_all(input_ncid input_varid input_start input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1158) · [LMX adapter: document.lm2:88144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-88144) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -1086,12 +1086,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_var1_long`](../../docs/core_catalog/bindings/document.lm2#L88198)
+- [`document.netcdf\ncmpi_get_var1_long`](../../docs/core_catalog/bindings/document.lm2#L88198)
 
   **Форма вызова [`ncmpi_get_var1_long`](../../docs/core_catalog/bindings/document.lm2#L88198):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_var1_long(input_ncid input_varid input_start input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_var1_long(input_ncid input_varid input_start input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1242) · [LMX adapter: document.lm2:88187](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-88187) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -1102,12 +1102,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_var1_long_all`](../../docs/core_catalog/bindings/document.lm2#L88207)
+- [`document.netcdf\ncmpi_get_var1_long_all`](../../docs/core_catalog/bindings/document.lm2#L88207)
 
   **Форма вызова [`ncmpi_get_var1_long_all`](../../docs/core_catalog/bindings/document.lm2#L88207):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_var1_long_all(input_ncid input_varid input_start input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_var1_long_all(input_ncid input_varid input_start input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1245) · [LMX adapter: document.lm2:88187](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-88187) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -1118,12 +1118,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_var1_longlong`](../../docs/core_catalog/bindings/document.lm2#L88242)
+- [`document.netcdf\ncmpi_get_var1_longlong`](../../docs/core_catalog/bindings/document.lm2#L88242)
 
   **Форма вызова [`ncmpi_get_var1_longlong`](../../docs/core_catalog/bindings/document.lm2#L88242):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_var1_longlong(input_ncid input_varid input_start input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_var1_longlong(input_ncid input_varid input_start input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1176) · [LMX adapter: document.lm2:88231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-88231) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -1134,12 +1134,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_var1_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L88251)
+- [`document.netcdf\ncmpi_get_var1_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L88251)
 
   **Форма вызова [`ncmpi_get_var1_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L88251):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_var1_longlong_all(input_ncid input_varid input_start input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_var1_longlong_all(input_ncid input_varid input_start input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1179) · [LMX adapter: document.lm2:88231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-88231) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -1150,12 +1150,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_var1_schar`](../../docs/core_catalog/bindings/document.lm2#L88286)
+- [`document.netcdf\ncmpi_get_var1_schar`](../../docs/core_catalog/bindings/document.lm2#L88286)
 
   **Форма вызова [`ncmpi_get_var1_schar`](../../docs/core_catalog/bindings/document.lm2#L88286):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_var1_schar(input_ncid input_varid input_start input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_var1_schar(input_ncid input_varid input_start input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1141) · [LMX adapter: document.lm2:88275](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-88275) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -1166,12 +1166,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_var1_schar_all`](../../docs/core_catalog/bindings/document.lm2#L88295)
+- [`document.netcdf\ncmpi_get_var1_schar_all`](../../docs/core_catalog/bindings/document.lm2#L88295)
 
   **Форма вызова [`ncmpi_get_var1_schar_all`](../../docs/core_catalog/bindings/document.lm2#L88295):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_var1_schar_all(input_ncid input_varid input_start input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_var1_schar_all(input_ncid input_varid input_start input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1144) · [LMX adapter: document.lm2:88275](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-88275) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -1182,12 +1182,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_var1_short`](../../docs/core_catalog/bindings/document.lm2#L88330)
+- [`document.netcdf\ncmpi_get_var1_short`](../../docs/core_catalog/bindings/document.lm2#L88330)
 
   **Форма вызова [`ncmpi_get_var1_short`](../../docs/core_catalog/bindings/document.lm2#L88330):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_var1_short(input_ncid input_varid input_start input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_var1_short(input_ncid input_varid input_start input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1148) · [LMX adapter: document.lm2:88319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-88319) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -1198,12 +1198,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_var1_short_all`](../../docs/core_catalog/bindings/document.lm2#L88339)
+- [`document.netcdf\ncmpi_get_var1_short_all`](../../docs/core_catalog/bindings/document.lm2#L88339)
 
   **Форма вызова [`ncmpi_get_var1_short_all`](../../docs/core_catalog/bindings/document.lm2#L88339):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_var1_short_all(input_ncid input_varid input_start input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_var1_short_all(input_ncid input_varid input_start input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1151) · [LMX adapter: document.lm2:88319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-88319) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -1214,12 +1214,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_var1_text`](../../docs/core_catalog/bindings/document.lm2#L82953)
+- [`document.netcdf\ncmpi_get_var1_text`](../../docs/core_catalog/bindings/document.lm2#L82953)
 
   **Форма вызова [`ncmpi_get_var1_text`](../../docs/core_catalog/bindings/document.lm2#L82953):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_var1_text(input_ncid input_varid input_start input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_var1_text(input_ncid input_varid input_start input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1134) · [LMX adapter: document.lm2:82942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-82942) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -1230,12 +1230,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_var1_text_all`](../../docs/core_catalog/bindings/document.lm2#L82962)
+- [`document.netcdf\ncmpi_get_var1_text_all`](../../docs/core_catalog/bindings/document.lm2#L82962)
 
   **Форма вызова [`ncmpi_get_var1_text_all`](../../docs/core_catalog/bindings/document.lm2#L82962):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_var1_text_all(input_ncid input_varid input_start input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_var1_text_all(input_ncid input_varid input_start input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1137) · [LMX adapter: document.lm2:82942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-82942) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -1246,12 +1246,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_var1_uchar`](../../docs/core_catalog/bindings/document.lm2#L88374)
+- [`document.netcdf\ncmpi_get_var1_uchar`](../../docs/core_catalog/bindings/document.lm2#L88374)
 
   **Форма вызова [`ncmpi_get_var1_uchar`](../../docs/core_catalog/bindings/document.lm2#L88374):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_var1_uchar(input_ncid input_varid input_start input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_var1_uchar(input_ncid input_varid input_start input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1221) · [LMX adapter: document.lm2:88363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-88363) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -1262,12 +1262,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_var1_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L88383)
+- [`document.netcdf\ncmpi_get_var1_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L88383)
 
   **Форма вызова [`ncmpi_get_var1_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L88383):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_var1_uchar_all(input_ncid input_varid input_start input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_var1_uchar_all(input_ncid input_varid input_start input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1224) · [LMX adapter: document.lm2:88363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-88363) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -1278,12 +1278,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_var1_uint`](../../docs/core_catalog/bindings/document.lm2#L88418)
+- [`document.netcdf\ncmpi_get_var1_uint`](../../docs/core_catalog/bindings/document.lm2#L88418)
 
   **Форма вызова [`ncmpi_get_var1_uint`](../../docs/core_catalog/bindings/document.lm2#L88418):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_var1_uint(input_ncid input_varid input_start input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_var1_uint(input_ncid input_varid input_start input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1235) · [LMX adapter: document.lm2:88407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-88407) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -1294,12 +1294,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_var1_uint_all`](../../docs/core_catalog/bindings/document.lm2#L88427)
+- [`document.netcdf\ncmpi_get_var1_uint_all`](../../docs/core_catalog/bindings/document.lm2#L88427)
 
   **Форма вызова [`ncmpi_get_var1_uint_all`](../../docs/core_catalog/bindings/document.lm2#L88427):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_var1_uint_all(input_ncid input_varid input_start input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_var1_uint_all(input_ncid input_varid input_start input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1238) · [LMX adapter: document.lm2:88407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-88407) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -1310,12 +1310,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_var1_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L88462)
+- [`document.netcdf\ncmpi_get_var1_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L88462)
 
   **Форма вызова [`ncmpi_get_var1_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L88462):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_var1_ulonglong(input_ncid input_varid input_start input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_var1_ulonglong(input_ncid input_varid input_start input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1249) · [LMX adapter: document.lm2:88451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-88451) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -1326,12 +1326,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_var1_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L88471)
+- [`document.netcdf\ncmpi_get_var1_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L88471)
 
   **Форма вызова [`ncmpi_get_var1_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L88471):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_var1_ulonglong_all(input_ncid input_varid input_start input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_var1_ulonglong_all(input_ncid input_varid input_start input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1252) · [LMX adapter: document.lm2:88451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-88451) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -1342,12 +1342,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_var1_ushort`](../../docs/core_catalog/bindings/document.lm2#L88506)
+- [`document.netcdf\ncmpi_get_var1_ushort`](../../docs/core_catalog/bindings/document.lm2#L88506)
 
   **Форма вызова [`ncmpi_get_var1_ushort`](../../docs/core_catalog/bindings/document.lm2#L88506):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_var1_ushort(input_ncid input_varid input_start input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_var1_ushort(input_ncid input_varid input_start input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1228) · [LMX adapter: document.lm2:88495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-88495) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -1358,12 +1358,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_var1_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L88515)
+- [`document.netcdf\ncmpi_get_var1_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L88515)
 
   **Форма вызова [`ncmpi_get_var1_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L88515):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_var1_ushort_all(input_ncid input_varid input_start input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_var1_ushort_all(input_ncid input_varid input_start input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1231) · [LMX adapter: document.lm2:88495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-88495) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -1374,12 +1374,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_var1`](../../docs/core_catalog/bindings/document.lm2#L82937)
+- [`document.netcdf\ncmpi_iget_var1`](../../docs/core_catalog/bindings/document.lm2#L82937)
 
   **Форма вызова [`ncmpi_iget_var1`](../../docs/core_catalog/bindings/document.lm2#L82937):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_var1(input_ncid input_varid input_start input_ip input_bufcount input_buftype input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_var1(input_ncid input_varid input_start input_ip input_bufcount input_buftype input_req)
   ```
 
   Источник: [pnetcdf.h.in:2405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2405) · [LMX adapter: document.lm2:82917](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-82917) · [var_getput.m4:376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L376)
@@ -1390,12 +1390,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_var1_double`](../../docs/core_catalog/bindings/document.lm2#L88095)
+- [`document.netcdf\ncmpi_iget_var1_double`](../../docs/core_catalog/bindings/document.lm2#L88095)
 
   **Форма вызова [`ncmpi_iget_var1_double`](../../docs/core_catalog/bindings/document.lm2#L88095):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_var1_double(input_ncid input_varid input_start input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_var1_double(input_ncid input_varid input_start input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:2429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2429) · [LMX adapter: document.lm2:88081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-88081) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -1406,12 +1406,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_var1_float`](../../docs/core_catalog/bindings/document.lm2#L88139)
+- [`document.netcdf\ncmpi_iget_var1_float`](../../docs/core_catalog/bindings/document.lm2#L88139)
 
   **Форма вызова [`ncmpi_iget_var1_float`](../../docs/core_catalog/bindings/document.lm2#L88139):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_var1_float(input_ncid input_varid input_start input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_var1_float(input_ncid input_varid input_start input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:2425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2425) · [LMX adapter: document.lm2:88125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-88125) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -1422,12 +1422,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_var1_int`](../../docs/core_catalog/bindings/document.lm2#L88182)
+- [`document.netcdf\ncmpi_iget_var1_int`](../../docs/core_catalog/bindings/document.lm2#L88182)
 
   **Форма вызова [`ncmpi_iget_var1_int`](../../docs/core_catalog/bindings/document.lm2#L88182):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_var1_int(input_ncid input_varid input_start input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_var1_int(input_ncid input_varid input_start input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:2421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2421) · [LMX adapter: document.lm2:88169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-88169) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -1438,12 +1438,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_var1_long`](../../docs/core_catalog/bindings/document.lm2#L88226)
+- [`document.netcdf\ncmpi_iget_var1_long`](../../docs/core_catalog/bindings/document.lm2#L88226)
 
   **Форма вызова [`ncmpi_iget_var1_long`](../../docs/core_catalog/bindings/document.lm2#L88226):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_var1_long(input_ncid input_varid input_start input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_var1_long(input_ncid input_varid input_start input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:2504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2504) · [LMX adapter: document.lm2:88212](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-88212) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -1454,12 +1454,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_var1_longlong`](../../docs/core_catalog/bindings/document.lm2#L88270)
+- [`document.netcdf\ncmpi_iget_var1_longlong`](../../docs/core_catalog/bindings/document.lm2#L88270)
 
   **Форма вызова [`ncmpi_iget_var1_longlong`](../../docs/core_catalog/bindings/document.lm2#L88270):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_var1_longlong(input_ncid input_varid input_start input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_var1_longlong(input_ncid input_varid input_start input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:2433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2433) · [LMX adapter: document.lm2:88256](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-88256) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -1470,12 +1470,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_var1_schar`](../../docs/core_catalog/bindings/document.lm2#L88314)
+- [`document.netcdf\ncmpi_iget_var1_schar`](../../docs/core_catalog/bindings/document.lm2#L88314)
 
   **Форма вызова [`ncmpi_iget_var1_schar`](../../docs/core_catalog/bindings/document.lm2#L88314):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_var1_schar(input_ncid input_varid input_start input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_var1_schar(input_ncid input_varid input_start input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:2409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2409) · [LMX adapter: document.lm2:88300](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-88300) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -1486,12 +1486,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_var1_short`](../../docs/core_catalog/bindings/document.lm2#L88358)
+- [`document.netcdf\ncmpi_iget_var1_short`](../../docs/core_catalog/bindings/document.lm2#L88358)
 
   **Форма вызова [`ncmpi_iget_var1_short`](../../docs/core_catalog/bindings/document.lm2#L88358):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_var1_short(input_ncid input_varid input_start input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_var1_short(input_ncid input_varid input_start input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:2417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2417) · [LMX adapter: document.lm2:88344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-88344) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -1502,12 +1502,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_var1_text`](../../docs/core_catalog/bindings/document.lm2#L82981)
+- [`document.netcdf\ncmpi_iget_var1_text`](../../docs/core_catalog/bindings/document.lm2#L82981)
 
   **Форма вызова [`ncmpi_iget_var1_text`](../../docs/core_catalog/bindings/document.lm2#L82981):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_var1_text(input_ncid input_varid input_start input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_var1_text(input_ncid input_varid input_start input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:2413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2413) · [LMX adapter: document.lm2:82967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-82967) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -1518,12 +1518,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_var1_uchar`](../../docs/core_catalog/bindings/document.lm2#L88402)
+- [`document.netcdf\ncmpi_iget_var1_uchar`](../../docs/core_catalog/bindings/document.lm2#L88402)
 
   **Форма вызова [`ncmpi_iget_var1_uchar`](../../docs/core_catalog/bindings/document.lm2#L88402):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_var1_uchar(input_ncid input_varid input_start input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_var1_uchar(input_ncid input_varid input_start input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:2492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2492) · [LMX adapter: document.lm2:88388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-88388) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -1534,12 +1534,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_var1_uint`](../../docs/core_catalog/bindings/document.lm2#L88446)
+- [`document.netcdf\ncmpi_iget_var1_uint`](../../docs/core_catalog/bindings/document.lm2#L88446)
 
   **Форма вызова [`ncmpi_iget_var1_uint`](../../docs/core_catalog/bindings/document.lm2#L88446):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_var1_uint(input_ncid input_varid input_start input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_var1_uint(input_ncid input_varid input_start input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:2500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2500) · [LMX adapter: document.lm2:88432](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-88432) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -1550,12 +1550,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_var1_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L88490)
+- [`document.netcdf\ncmpi_iget_var1_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L88490)
 
   **Форма вызова [`ncmpi_iget_var1_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L88490):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_var1_ulonglong(input_ncid input_varid input_start input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_var1_ulonglong(input_ncid input_varid input_start input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:2508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2508) · [LMX adapter: document.lm2:88476](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-88476) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -1566,12 +1566,12 @@ varn задаёт несколько прямоугольных областей
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_var1_ushort`](../../docs/core_catalog/bindings/document.lm2#L88534)
+- [`document.netcdf\ncmpi_iget_var1_ushort`](../../docs/core_catalog/bindings/document.lm2#L88534)
 
   **Форма вызова [`ncmpi_iget_var1_ushort`](../../docs/core_catalog/bindings/document.lm2#L88534):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_var1_ushort(input_ncid input_varid input_start input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_var1_ushort(input_ncid input_varid input_start input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:2496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2496) · [LMX adapter: document.lm2:88520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-88520) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -1594,14 +1594,14 @@ start задаёт начало, count — число элементов по к
 | `bufcount`, `buftype` | Обобщённый PnetCDF-интерфейс описывает память количеством и MPI datatype; filetype задаёт расположение данных в файле для vard. |
 | `req` | Получает идентификатор неблокирующего запроса. Его передают wait/wait_all; используемый запросом буфер сохраняют до завершения. |
 
-- [`document\netcdf\nc_get_vara`](../../docs/core_catalog/bindings/document.lm2#L73982)
+- [`document.netcdf\nc_get_vara`](../../docs/core_catalog/bindings/document.lm2#L73982)
 
   Прочитайте array значений.
 
   **Форма вызова [`nc_get_vara`](../../docs/core_catalog/bindings/document.lm2#L73982):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_vara(input_ncid input_varid input_startp input_countp input_ip)
+  document.netcdf\netcdf\nc_get_vara(input_ncid input_varid input_startp input_countp input_ip)
   ```
 
   <a id="worked-capi_3331d2877bd62314"></a>
@@ -1611,7 +1611,7 @@ start задаёт начало, count — число элементов по к
 
   ```lm2
   int:
-      status := document\netcdf\netcdf\nc_get_vara(ncid varid startp countp ip)
+      status := document.netcdf\netcdf\nc_get_vara(ncid varid startp countp ip)
       succeeded := status = 0
   ```
 
@@ -1627,12 +1627,12 @@ start задаёт начало, count — число элементов по к
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_vara_double`](../../docs/core_catalog/bindings/document.lm2#L74020)
+- [`document.netcdf\nc_get_vara_double`](../../docs/core_catalog/bindings/document.lm2#L74020)
 
   **Форма вызова [`nc_get_vara_double`](../../docs/core_catalog/bindings/document.lm2#L74020):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_vara_double(input_ncid input_varid input_startp input_countp input_ip)
+  document.netcdf\netcdf\nc_get_vara_double(input_ncid input_varid input_startp input_countp input_ip)
   ```
 
   **Реализация C:** [dvarget.c:808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-808)
@@ -1645,12 +1645,12 @@ start задаёт начало, count — число элементов по к
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_vara_float`](../../docs/core_catalog/bindings/document.lm2#L74039)
+- [`document.netcdf\nc_get_vara_float`](../../docs/core_catalog/bindings/document.lm2#L74039)
 
   **Форма вызова [`nc_get_vara_float`](../../docs/core_catalog/bindings/document.lm2#L74039):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_vara_float(input_ncid input_varid input_startp input_countp input_ip)
+  document.netcdf\netcdf\nc_get_vara_float(input_ncid input_varid input_startp input_countp input_ip)
   ```
 
   **Реализация C:** [dvarget.c:801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-801)
@@ -1663,12 +1663,12 @@ start задаёт начало, count — число элементов по к
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_vara_int`](../../docs/core_catalog/bindings/document.lm2#L74058)
+- [`document.netcdf\nc_get_vara_int`](../../docs/core_catalog/bindings/document.lm2#L74058)
 
   **Форма вызова [`nc_get_vara_int`](../../docs/core_catalog/bindings/document.lm2#L74058):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_vara_int(input_ncid input_varid input_startp input_countp input_ip)
+  document.netcdf\netcdf\nc_get_vara_int(input_ncid input_varid input_startp input_countp input_ip)
   ```
 
   **Реализация C:** [dvarget.c:787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-787)
@@ -1681,12 +1681,12 @@ start задаёт начало, count — число элементов по к
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_vara_long`](../../docs/core_catalog/bindings/document.lm2#L74077)
+- [`document.netcdf\nc_get_vara_long`](../../docs/core_catalog/bindings/document.lm2#L74077)
 
   **Форма вызова [`nc_get_vara_long`](../../docs/core_catalog/bindings/document.lm2#L74077):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_vara_long(input_ncid input_varid input_startp input_countp input_ip)
+  document.netcdf\netcdf\nc_get_vara_long(input_ncid input_varid input_startp input_countp input_ip)
   ```
 
   **Реализация C:** [dvarget.c:794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-794)
@@ -1699,12 +1699,12 @@ start задаёт начало, count — число элементов по к
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_vara_longlong`](../../docs/core_catalog/bindings/document.lm2#L74096)
+- [`document.netcdf\nc_get_vara_longlong`](../../docs/core_catalog/bindings/document.lm2#L74096)
 
   **Форма вызова [`nc_get_vara_longlong`](../../docs/core_catalog/bindings/document.lm2#L74096):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_vara_longlong(input_ncid input_varid input_startp input_countp input_ip)
+  document.netcdf\netcdf\nc_get_vara_longlong(input_ncid input_varid input_startp input_countp input_ip)
   ```
 
   **Реализация C:** [dvarget.c:836](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-836)
@@ -1717,12 +1717,12 @@ start задаёт начало, count — число элементов по к
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_vara_schar`](../../docs/core_catalog/bindings/document.lm2#L74134)
+- [`document.netcdf\nc_get_vara_schar`](../../docs/core_catalog/bindings/document.lm2#L74134)
 
   **Форма вызова [`nc_get_vara_schar`](../../docs/core_catalog/bindings/document.lm2#L74134):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_vara_schar(input_ncid input_varid input_startp input_countp input_ip)
+  document.netcdf\netcdf\nc_get_vara_schar(input_ncid input_varid input_startp input_countp input_ip)
   ```
 
   **Реализация C:** [dvarget.c:766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-766)
@@ -1735,12 +1735,12 @@ start задаёт начало, count — число элементов по к
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_vara_short`](../../docs/core_catalog/bindings/document.lm2#L74153)
+- [`document.netcdf\nc_get_vara_short`](../../docs/core_catalog/bindings/document.lm2#L74153)
 
   **Форма вызова [`nc_get_vara_short`](../../docs/core_catalog/bindings/document.lm2#L74153):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_vara_short(input_ncid input_varid input_startp input_countp input_ip)
+  document.netcdf\netcdf\nc_get_vara_short(input_ncid input_varid input_startp input_countp input_ip)
   ```
 
   **Реализация C:** [dvarget.c:780](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-780)
@@ -1753,12 +1753,12 @@ start задаёт начало, count — число элементов по к
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_vara_string`](../../docs/core_catalog/bindings/document.lm2#L74115)
+- [`document.netcdf\nc_get_vara_string`](../../docs/core_catalog/bindings/document.lm2#L74115)
 
   **Форма вызова [`nc_get_vara_string`](../../docs/core_catalog/bindings/document.lm2#L74115):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_vara_string(input_ncid input_varid input_startp input_countp input_ip)
+  document.netcdf\netcdf\nc_get_vara_string(input_ncid input_varid input_startp input_countp input_ip)
   ```
 
   **Реализация C:** [dvarget.c:850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-850)
@@ -1771,12 +1771,12 @@ start задаёт начало, count — число элементов по к
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_vara_text`](../../docs/core_catalog/bindings/document.lm2#L74001)
+- [`document.netcdf\nc_get_vara_text`](../../docs/core_catalog/bindings/document.lm2#L74001)
 
   **Форма вызова [`nc_get_vara_text`](../../docs/core_catalog/bindings/document.lm2#L74001):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_vara_text(input_ncid input_varid input_startp input_countp input_ip)
+  document.netcdf\netcdf\nc_get_vara_text(input_ncid input_varid input_startp input_countp input_ip)
   ```
 
   **Реализация C:** [dvarget.c:759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-759)
@@ -1789,12 +1789,12 @@ start задаёт начало, count — число элементов по к
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_vara_ubyte`](../../docs/core_catalog/bindings/document.lm2#L74172)
+- [`document.netcdf\nc_get_vara_ubyte`](../../docs/core_catalog/bindings/document.lm2#L74172)
 
   **Форма вызова [`nc_get_vara_ubyte`](../../docs/core_catalog/bindings/document.lm2#L74172):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_vara_ubyte(input_ncid input_varid input_startp input_countp input_ip)
+  document.netcdf\netcdf\nc_get_vara_ubyte(input_ncid input_varid input_startp input_countp input_ip)
   ```
 
   **Реализация C:** [dvarget.c:815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-815)
@@ -1807,12 +1807,12 @@ start задаёт начало, count — число элементов по к
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_vara_uchar`](../../docs/core_catalog/bindings/document.lm2#L74184)
+- [`document.netcdf\nc_get_vara_uchar`](../../docs/core_catalog/bindings/document.lm2#L74184)
 
   **Форма вызова [`nc_get_vara_uchar`](../../docs/core_catalog/bindings/document.lm2#L74184):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_vara_uchar(input_ncid input_varid input_startp input_countp input_ip)
+  document.netcdf\netcdf\nc_get_vara_uchar(input_ncid input_varid input_startp input_countp input_ip)
   ```
 
   **Реализация C:** [dvarget.c:773](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-773)
@@ -1825,12 +1825,12 @@ start задаёт начало, count — число элементов по к
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_vara_uint`](../../docs/core_catalog/bindings/document.lm2#L74203)
+- [`document.netcdf\nc_get_vara_uint`](../../docs/core_catalog/bindings/document.lm2#L74203)
 
   **Форма вызова [`nc_get_vara_uint`](../../docs/core_catalog/bindings/document.lm2#L74203):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_vara_uint(input_ncid input_varid input_startp input_countp input_ip)
+  document.netcdf\netcdf\nc_get_vara_uint(input_ncid input_varid input_startp input_countp input_ip)
   ```
 
   **Реализация C:** [dvarget.c:829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-829)
@@ -1843,12 +1843,12 @@ start задаёт начало, count — число элементов по к
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_vara_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L74222)
+- [`document.netcdf\nc_get_vara_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L74222)
 
   **Форма вызова [`nc_get_vara_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L74222):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_vara_ulonglong(input_ncid input_varid input_startp input_countp input_ip)
+  document.netcdf\netcdf\nc_get_vara_ulonglong(input_ncid input_varid input_startp input_countp input_ip)
   ```
 
   **Реализация C:** [dvarget.c:843](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-843)
@@ -1861,12 +1861,12 @@ start задаёт начало, count — число элементов по к
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_vara_ushort`](../../docs/core_catalog/bindings/document.lm2#L74241)
+- [`document.netcdf\nc_get_vara_ushort`](../../docs/core_catalog/bindings/document.lm2#L74241)
 
   **Форма вызова [`nc_get_vara_ushort`](../../docs/core_catalog/bindings/document.lm2#L74241):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_vara_ushort(input_ncid input_varid input_startp input_countp input_ip)
+  document.netcdf\netcdf\nc_get_vara_ushort(input_ncid input_varid input_startp input_countp input_ip)
   ```
 
   **Реализация C:** [dvarget.c:822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-822)
@@ -1879,12 +1879,12 @@ start задаёт начало, count — число элементов по к
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_vara`](../../docs/core_catalog/bindings/document.lm2#L83875)
+- [`document.netcdf\ncmpi_get_vara`](../../docs/core_catalog/bindings/document.lm2#L83875)
 
   **Форма вызова [`ncmpi_get_vara`](../../docs/core_catalog/bindings/document.lm2#L83875):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vara(input_ncid input_varid input_start input_count input_ip input_bufcount input_buftype)
+  document.netcdf\pnetcdf\ncmpi_get_vara(input_ncid input_varid input_start input_count input_ip input_bufcount input_buftype)
   ```
 
   Источник: [pnetcdf.h.in:1463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1463) · [LMX adapter: document.lm2:83856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-83856) · [var_getput.m4:376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L376)
@@ -1895,12 +1895,12 @@ start задаёт начало, count — число элементов по к
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_vara_all`](../../docs/core_catalog/bindings/document.lm2#L83890)
+- [`document.netcdf\ncmpi_get_vara_all`](../../docs/core_catalog/bindings/document.lm2#L83890)
 
   **Форма вызова [`ncmpi_get_vara_all`](../../docs/core_catalog/bindings/document.lm2#L83890):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vara_all(input_ncid input_varid input_start input_count input_ip input_bufcount input_buftype)
+  document.netcdf\pnetcdf\ncmpi_get_vara_all(input_ncid input_varid input_start input_count input_ip input_bufcount input_buftype)
   ```
 
   Источник: [pnetcdf.h.in:1467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1467) · [LMX adapter: document.lm2:83856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-83856) · [var_getput.m4:376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L376)
@@ -1911,12 +1911,12 @@ start задаёт начало, count — число элементов по к
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_vara_double`](../../docs/core_catalog/bindings/document.lm2#L87520)
+- [`document.netcdf\ncmpi_get_vara_double`](../../docs/core_catalog/bindings/document.lm2#L87520)
 
   **Форма вызова [`ncmpi_get_vara_double`](../../docs/core_catalog/bindings/document.lm2#L87520):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vara_double(input_ncid input_varid input_start input_count input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_vara_double(input_ncid input_varid input_start input_count input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1507) · [LMX adapter: document.lm2:87507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-87507) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -1927,12 +1927,12 @@ start задаёт начало, count — число элементов по к
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_vara_double_all`](../../docs/core_catalog/bindings/document.lm2#L87531)
+- [`document.netcdf\ncmpi_get_vara_double_all`](../../docs/core_catalog/bindings/document.lm2#L87531)
 
   **Форма вызова [`ncmpi_get_vara_double_all`](../../docs/core_catalog/bindings/document.lm2#L87531):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vara_double_all(input_ncid input_varid input_start input_count input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_vara_double_all(input_ncid input_varid input_start input_count input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1510) · [LMX adapter: document.lm2:87507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-87507) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -1943,12 +1943,12 @@ start задаёт начало, count — число элементов по к
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_vara_float`](../../docs/core_catalog/bindings/document.lm2#L87570)
+- [`document.netcdf\ncmpi_get_vara_float`](../../docs/core_catalog/bindings/document.lm2#L87570)
 
   **Форма вызова [`ncmpi_get_vara_float`](../../docs/core_catalog/bindings/document.lm2#L87570):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vara_float(input_ncid input_varid input_start input_count input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_vara_float(input_ncid input_varid input_start input_count input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1500) · [LMX adapter: document.lm2:87557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-87557) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -1959,12 +1959,12 @@ start задаёт начало, count — число элементов по к
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_vara_float_all`](../../docs/core_catalog/bindings/document.lm2#L87581)
+- [`document.netcdf\ncmpi_get_vara_float_all`](../../docs/core_catalog/bindings/document.lm2#L87581)
 
   **Форма вызова [`ncmpi_get_vara_float_all`](../../docs/core_catalog/bindings/document.lm2#L87581):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vara_float_all(input_ncid input_varid input_start input_count input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_vara_float_all(input_ncid input_varid input_start input_count input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1503) · [LMX adapter: document.lm2:87557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-87557) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -1975,12 +1975,12 @@ start задаёт начало, count — число элементов по к
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_vara_int`](../../docs/core_catalog/bindings/document.lm2#L87620)
+- [`document.netcdf\ncmpi_get_vara_int`](../../docs/core_catalog/bindings/document.lm2#L87620)
 
   **Форма вызова [`ncmpi_get_vara_int`](../../docs/core_catalog/bindings/document.lm2#L87620):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vara_int(input_ncid input_varid input_start input_count input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_vara_int(input_ncid input_varid input_start input_count input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1493) · [LMX adapter: document.lm2:87607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-87607) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -1991,12 +1991,12 @@ start задаёт начало, count — число элементов по к
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_vara_int_all`](../../docs/core_catalog/bindings/document.lm2#L87631)
+- [`document.netcdf\ncmpi_get_vara_int_all`](../../docs/core_catalog/bindings/document.lm2#L87631)
 
   **Форма вызова [`ncmpi_get_vara_int_all`](../../docs/core_catalog/bindings/document.lm2#L87631):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vara_int_all(input_ncid input_varid input_start input_count input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_vara_int_all(input_ncid input_varid input_start input_count input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1496) · [LMX adapter: document.lm2:87607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-87607) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2007,12 +2007,12 @@ start задаёт начало, count — число элементов по к
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_vara_long`](../../docs/core_catalog/bindings/document.lm2#L87669)
+- [`document.netcdf\ncmpi_get_vara_long`](../../docs/core_catalog/bindings/document.lm2#L87669)
 
   **Форма вызова [`ncmpi_get_vara_long`](../../docs/core_catalog/bindings/document.lm2#L87669):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vara_long(input_ncid input_varid input_start input_count input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_vara_long(input_ncid input_varid input_start input_count input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1580) · [LMX adapter: document.lm2:87656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-87656) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2023,12 +2023,12 @@ start задаёт начало, count — число элементов по к
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_vara_long_all`](../../docs/core_catalog/bindings/document.lm2#L87680)
+- [`document.netcdf\ncmpi_get_vara_long_all`](../../docs/core_catalog/bindings/document.lm2#L87680)
 
   **Форма вызова [`ncmpi_get_vara_long_all`](../../docs/core_catalog/bindings/document.lm2#L87680):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vara_long_all(input_ncid input_varid input_start input_count input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_vara_long_all(input_ncid input_varid input_start input_count input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1583) · [LMX adapter: document.lm2:87656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-87656) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2039,12 +2039,12 @@ start задаёт начало, count — число элементов по к
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_vara_longlong`](../../docs/core_catalog/bindings/document.lm2#L87719)
+- [`document.netcdf\ncmpi_get_vara_longlong`](../../docs/core_catalog/bindings/document.lm2#L87719)
 
   **Форма вызова [`ncmpi_get_vara_longlong`](../../docs/core_catalog/bindings/document.lm2#L87719):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vara_longlong(input_ncid input_varid input_start input_count input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_vara_longlong(input_ncid input_varid input_start input_count input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1514) · [LMX adapter: document.lm2:87706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-87706) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2055,12 +2055,12 @@ start задаёт начало, count — число элементов по к
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_vara_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L87730)
+- [`document.netcdf\ncmpi_get_vara_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L87730)
 
   **Форма вызова [`ncmpi_get_vara_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L87730):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vara_longlong_all(input_ncid input_varid input_start input_count input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_vara_longlong_all(input_ncid input_varid input_start input_count input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1517) · [LMX adapter: document.lm2:87706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-87706) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2071,12 +2071,12 @@ start задаёт начало, count — число элементов по к
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_vara_schar`](../../docs/core_catalog/bindings/document.lm2#L87769)
+- [`document.netcdf\ncmpi_get_vara_schar`](../../docs/core_catalog/bindings/document.lm2#L87769)
 
   **Форма вызова [`ncmpi_get_vara_schar`](../../docs/core_catalog/bindings/document.lm2#L87769):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vara_schar(input_ncid input_varid input_start input_count input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_vara_schar(input_ncid input_varid input_start input_count input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1479) · [LMX adapter: document.lm2:87756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-87756) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2087,12 +2087,12 @@ start задаёт начало, count — число элементов по к
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_vara_schar_all`](../../docs/core_catalog/bindings/document.lm2#L87780)
+- [`document.netcdf\ncmpi_get_vara_schar_all`](../../docs/core_catalog/bindings/document.lm2#L87780)
 
   **Форма вызова [`ncmpi_get_vara_schar_all`](../../docs/core_catalog/bindings/document.lm2#L87780):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vara_schar_all(input_ncid input_varid input_start input_count input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_vara_schar_all(input_ncid input_varid input_start input_count input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1482) · [LMX adapter: document.lm2:87756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-87756) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2103,12 +2103,12 @@ start задаёт начало, count — число элементов по к
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_vara_short`](../../docs/core_catalog/bindings/document.lm2#L87819)
+- [`document.netcdf\ncmpi_get_vara_short`](../../docs/core_catalog/bindings/document.lm2#L87819)
 
   **Форма вызова [`ncmpi_get_vara_short`](../../docs/core_catalog/bindings/document.lm2#L87819):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vara_short(input_ncid input_varid input_start input_count input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_vara_short(input_ncid input_varid input_start input_count input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1486) · [LMX adapter: document.lm2:87806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-87806) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2119,12 +2119,12 @@ start задаёт начало, count — число элементов по к
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_vara_short_all`](../../docs/core_catalog/bindings/document.lm2#L87830)
+- [`document.netcdf\ncmpi_get_vara_short_all`](../../docs/core_catalog/bindings/document.lm2#L87830)
 
   **Форма вызова [`ncmpi_get_vara_short_all`](../../docs/core_catalog/bindings/document.lm2#L87830):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vara_short_all(input_ncid input_varid input_start input_count input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_vara_short_all(input_ncid input_varid input_start input_count input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1489) · [LMX adapter: document.lm2:87806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-87806) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2135,12 +2135,12 @@ start задаёт начало, count — число элементов по к
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_vara_text`](../../docs/core_catalog/bindings/document.lm2#L83908)
+- [`document.netcdf\ncmpi_get_vara_text`](../../docs/core_catalog/bindings/document.lm2#L83908)
 
   **Форма вызова [`ncmpi_get_vara_text`](../../docs/core_catalog/bindings/document.lm2#L83908):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vara_text(input_ncid input_varid input_start input_count input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_vara_text(input_ncid input_varid input_start input_count input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1472) · [LMX adapter: document.lm2:83895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-83895) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2151,12 +2151,12 @@ start задаёт начало, count — число элементов по к
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_vara_text_all`](../../docs/core_catalog/bindings/document.lm2#L83919)
+- [`document.netcdf\ncmpi_get_vara_text_all`](../../docs/core_catalog/bindings/document.lm2#L83919)
 
   **Форма вызова [`ncmpi_get_vara_text_all`](../../docs/core_catalog/bindings/document.lm2#L83919):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vara_text_all(input_ncid input_varid input_start input_count input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_vara_text_all(input_ncid input_varid input_start input_count input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1475) · [LMX adapter: document.lm2:83895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-83895) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2167,12 +2167,12 @@ start задаёт начало, count — число элементов по к
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_vara_uchar`](../../docs/core_catalog/bindings/document.lm2#L87869)
+- [`document.netcdf\ncmpi_get_vara_uchar`](../../docs/core_catalog/bindings/document.lm2#L87869)
 
   **Форма вызова [`ncmpi_get_vara_uchar`](../../docs/core_catalog/bindings/document.lm2#L87869):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vara_uchar(input_ncid input_varid input_start input_count input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_vara_uchar(input_ncid input_varid input_start input_count input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1559) · [LMX adapter: document.lm2:87856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-87856) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2183,12 +2183,12 @@ start задаёт начало, count — число элементов по к
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_vara_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L87880)
+- [`document.netcdf\ncmpi_get_vara_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L87880)
 
   **Форма вызова [`ncmpi_get_vara_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L87880):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vara_uchar_all(input_ncid input_varid input_start input_count input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_vara_uchar_all(input_ncid input_varid input_start input_count input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1562) · [LMX adapter: document.lm2:87856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-87856) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2199,12 +2199,12 @@ start задаёт начало, count — число элементов по к
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_vara_uint`](../../docs/core_catalog/bindings/document.lm2#L87919)
+- [`document.netcdf\ncmpi_get_vara_uint`](../../docs/core_catalog/bindings/document.lm2#L87919)
 
   **Форма вызова [`ncmpi_get_vara_uint`](../../docs/core_catalog/bindings/document.lm2#L87919):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vara_uint(input_ncid input_varid input_start input_count input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_vara_uint(input_ncid input_varid input_start input_count input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1573) · [LMX adapter: document.lm2:87906](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-87906) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2215,12 +2215,12 @@ start задаёт начало, count — число элементов по к
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_vara_uint_all`](../../docs/core_catalog/bindings/document.lm2#L87930)
+- [`document.netcdf\ncmpi_get_vara_uint_all`](../../docs/core_catalog/bindings/document.lm2#L87930)
 
   **Форма вызова [`ncmpi_get_vara_uint_all`](../../docs/core_catalog/bindings/document.lm2#L87930):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vara_uint_all(input_ncid input_varid input_start input_count input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_vara_uint_all(input_ncid input_varid input_start input_count input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1576) · [LMX adapter: document.lm2:87906](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-87906) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2231,12 +2231,12 @@ start задаёт начало, count — число элементов по к
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_vara_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L87969)
+- [`document.netcdf\ncmpi_get_vara_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L87969)
 
   **Форма вызова [`ncmpi_get_vara_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L87969):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vara_ulonglong(input_ncid input_varid input_start input_count input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_vara_ulonglong(input_ncid input_varid input_start input_count input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1587) · [LMX adapter: document.lm2:87956](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-87956) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2247,12 +2247,12 @@ start задаёт начало, count — число элементов по к
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_vara_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L87980)
+- [`document.netcdf\ncmpi_get_vara_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L87980)
 
   **Форма вызова [`ncmpi_get_vara_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L87980):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vara_ulonglong_all(input_ncid input_varid input_start input_count input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_vara_ulonglong_all(input_ncid input_varid input_start input_count input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1590) · [LMX adapter: document.lm2:87956](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-87956) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2263,12 +2263,12 @@ start задаёт начало, count — число элементов по к
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_vara_ushort`](../../docs/core_catalog/bindings/document.lm2#L88019)
+- [`document.netcdf\ncmpi_get_vara_ushort`](../../docs/core_catalog/bindings/document.lm2#L88019)
 
   **Форма вызова [`ncmpi_get_vara_ushort`](../../docs/core_catalog/bindings/document.lm2#L88019):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vara_ushort(input_ncid input_varid input_start input_count input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_vara_ushort(input_ncid input_varid input_start input_count input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1566) · [LMX adapter: document.lm2:88006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-88006) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2279,12 +2279,12 @@ start задаёт начало, count — число элементов по к
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_vara_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L88030)
+- [`document.netcdf\ncmpi_get_vara_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L88030)
 
   **Форма вызова [`ncmpi_get_vara_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L88030):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vara_ushort_all(input_ncid input_varid input_start input_count input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_vara_ushort_all(input_ncid input_varid input_start input_count input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1569) · [LMX adapter: document.lm2:88006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-88006) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2295,12 +2295,12 @@ start задаёт начало, count — число элементов по к
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_vara`](../../docs/core_catalog/bindings/document.lm2#L83851)
+- [`document.netcdf\ncmpi_iget_vara`](../../docs/core_catalog/bindings/document.lm2#L83851)
 
   **Форма вызова [`ncmpi_iget_vara`](../../docs/core_catalog/bindings/document.lm2#L83851):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_vara(input_ncid input_varid input_start input_count input_ip input_bufcount input_buftype input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_vara(input_ncid input_varid input_start input_count input_ip input_bufcount input_buftype input_req)
   ```
 
   Источник: [pnetcdf.h.in:2702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2702) · [LMX adapter: document.lm2:83829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-83829) · [var_getput.m4:376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L376)
@@ -2311,12 +2311,12 @@ start задаёт начало, count — число элементов по к
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_vara_double`](../../docs/core_catalog/bindings/document.lm2#L87552)
+- [`document.netcdf\ncmpi_iget_vara_double`](../../docs/core_catalog/bindings/document.lm2#L87552)
 
   **Форма вызова [`ncmpi_iget_vara_double`](../../docs/core_catalog/bindings/document.lm2#L87552):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_vara_double(input_ncid input_varid input_start input_count input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_vara_double(input_ncid input_varid input_start input_count input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:2727](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2727) · [LMX adapter: document.lm2:87536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-87536) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2327,12 +2327,12 @@ start задаёт начало, count — число элементов по к
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_vara_float`](../../docs/core_catalog/bindings/document.lm2#L87602)
+- [`document.netcdf\ncmpi_iget_vara_float`](../../docs/core_catalog/bindings/document.lm2#L87602)
 
   **Форма вызова [`ncmpi_iget_vara_float`](../../docs/core_catalog/bindings/document.lm2#L87602):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_vara_float(input_ncid input_varid input_start input_count input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_vara_float(input_ncid input_varid input_start input_count input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:2723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2723) · [LMX adapter: document.lm2:87586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-87586) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2343,12 +2343,12 @@ start задаёт начало, count — число элементов по к
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_vara_int`](../../docs/core_catalog/bindings/document.lm2#L87651)
+- [`document.netcdf\ncmpi_iget_vara_int`](../../docs/core_catalog/bindings/document.lm2#L87651)
 
   **Форма вызова [`ncmpi_iget_vara_int`](../../docs/core_catalog/bindings/document.lm2#L87651):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_vara_int(input_ncid input_varid input_start input_count input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_vara_int(input_ncid input_varid input_start input_count input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:2719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2719) · [LMX adapter: document.lm2:87636](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-87636) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2359,12 +2359,12 @@ start задаёт начало, count — число элементов по к
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_vara_long`](../../docs/core_catalog/bindings/document.lm2#L87701)
+- [`document.netcdf\ncmpi_iget_vara_long`](../../docs/core_catalog/bindings/document.lm2#L87701)
 
   **Форма вызова [`ncmpi_iget_vara_long`](../../docs/core_catalog/bindings/document.lm2#L87701):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_vara_long(input_ncid input_varid input_start input_count input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_vara_long(input_ncid input_varid input_start input_count input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:2804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2804) · [LMX adapter: document.lm2:87685](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-87685) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2375,12 +2375,12 @@ start задаёт начало, count — число элементов по к
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_vara_longlong`](../../docs/core_catalog/bindings/document.lm2#L87751)
+- [`document.netcdf\ncmpi_iget_vara_longlong`](../../docs/core_catalog/bindings/document.lm2#L87751)
 
   **Форма вызова [`ncmpi_iget_vara_longlong`](../../docs/core_catalog/bindings/document.lm2#L87751):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_vara_longlong(input_ncid input_varid input_start input_count input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_vara_longlong(input_ncid input_varid input_start input_count input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:2731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2731) · [LMX adapter: document.lm2:87735](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-87735) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2391,12 +2391,12 @@ start задаёт начало, count — число элементов по к
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_vara_schar`](../../docs/core_catalog/bindings/document.lm2#L87801)
+- [`document.netcdf\ncmpi_iget_vara_schar`](../../docs/core_catalog/bindings/document.lm2#L87801)
 
   **Форма вызова [`ncmpi_iget_vara_schar`](../../docs/core_catalog/bindings/document.lm2#L87801):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_vara_schar(input_ncid input_varid input_start input_count input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_vara_schar(input_ncid input_varid input_start input_count input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:2707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2707) · [LMX adapter: document.lm2:87785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-87785) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2407,12 +2407,12 @@ start задаёт начало, count — число элементов по к
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_vara_short`](../../docs/core_catalog/bindings/document.lm2#L87851)
+- [`document.netcdf\ncmpi_iget_vara_short`](../../docs/core_catalog/bindings/document.lm2#L87851)
 
   **Форма вызова [`ncmpi_iget_vara_short`](../../docs/core_catalog/bindings/document.lm2#L87851):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_vara_short(input_ncid input_varid input_start input_count input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_vara_short(input_ncid input_varid input_start input_count input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:2715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2715) · [LMX adapter: document.lm2:87835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-87835) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2423,12 +2423,12 @@ start задаёт начало, count — число элементов по к
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_vara_text`](../../docs/core_catalog/bindings/document.lm2#L83940)
+- [`document.netcdf\ncmpi_iget_vara_text`](../../docs/core_catalog/bindings/document.lm2#L83940)
 
   **Форма вызова [`ncmpi_iget_vara_text`](../../docs/core_catalog/bindings/document.lm2#L83940):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_vara_text(input_ncid input_varid input_start input_count input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_vara_text(input_ncid input_varid input_start input_count input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:2711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2711) · [LMX adapter: document.lm2:83924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-83924) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2439,12 +2439,12 @@ start задаёт начало, count — число элементов по к
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_vara_uchar`](../../docs/core_catalog/bindings/document.lm2#L87901)
+- [`document.netcdf\ncmpi_iget_vara_uchar`](../../docs/core_catalog/bindings/document.lm2#L87901)
 
   **Форма вызова [`ncmpi_iget_vara_uchar`](../../docs/core_catalog/bindings/document.lm2#L87901):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_vara_uchar(input_ncid input_varid input_start input_count input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_vara_uchar(input_ncid input_varid input_start input_count input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:2792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2792) · [LMX adapter: document.lm2:87885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-87885) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2455,12 +2455,12 @@ start задаёт начало, count — число элементов по к
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_vara_uint`](../../docs/core_catalog/bindings/document.lm2#L87951)
+- [`document.netcdf\ncmpi_iget_vara_uint`](../../docs/core_catalog/bindings/document.lm2#L87951)
 
   **Форма вызова [`ncmpi_iget_vara_uint`](../../docs/core_catalog/bindings/document.lm2#L87951):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_vara_uint(input_ncid input_varid input_start input_count input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_vara_uint(input_ncid input_varid input_start input_count input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:2800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2800) · [LMX adapter: document.lm2:87935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-87935) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2471,12 +2471,12 @@ start задаёт начало, count — число элементов по к
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_vara_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L88001)
+- [`document.netcdf\ncmpi_iget_vara_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L88001)
 
   **Форма вызова [`ncmpi_iget_vara_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L88001):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_vara_ulonglong(input_ncid input_varid input_start input_count input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_vara_ulonglong(input_ncid input_varid input_start input_count input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:2808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2808) · [LMX adapter: document.lm2:87985](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-87985) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2487,12 +2487,12 @@ start задаёт начало, count — число элементов по к
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_vara_ushort`](../../docs/core_catalog/bindings/document.lm2#L88051)
+- [`document.netcdf\ncmpi_iget_vara_ushort`](../../docs/core_catalog/bindings/document.lm2#L88051)
 
   **Форма вызова [`ncmpi_iget_vara_ushort`](../../docs/core_catalog/bindings/document.lm2#L88051):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_vara_ushort(input_ncid input_varid input_start input_count input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_vara_ushort(input_ncid input_varid input_start input_count input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:2796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2796) · [LMX adapter: document.lm2:88035](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-88035) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2515,14 +2515,14 @@ stride выбирает расстояние между соседними эл�
 | `stride`, `stridep` | Stride задаёт шаг по координатам файла. Imap задаёт шаг между элементами по осям в памяти, в единицах элементов, а не байтов; массивы относятся к отдельным переменным. |
 | `bufcount`, `buftype` | Обобщённый PnetCDF-интерфейс описывает память количеством и MPI datatype; filetype задаёт расположение данных в файле для vard. |
 
-- [`document\netcdf\nc_get_vars`](../../docs/core_catalog/bindings/document.lm2#L73498)
+- [`document.netcdf\nc_get_vars`](../../docs/core_catalog/bindings/document.lm2#L73498)
 
   Чтение фрагментов array значений.
 
   **Форма вызова [`nc_get_vars`](../../docs/core_catalog/bindings/document.lm2#L73498):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_vars(input_ncid input_varid input_startp input_countp input_stridep input_ip)
+  document.netcdf\netcdf\nc_get_vars(input_ncid input_varid input_startp input_countp input_stridep input_ip)
   ```
 
   <a id="worked-capi_e8141bdc3075ef89"></a>
@@ -2532,7 +2532,7 @@ stride выбирает расстояние между соседними эл�
 
   ```lm2
   int:
-      status := document\netcdf\netcdf\nc_get_vars(ncid varid startp countp stridep ip)
+      status := document.netcdf\netcdf\nc_get_vars(ncid varid startp countp stridep ip)
       succeeded := status = 0
   ```
 
@@ -2548,12 +2548,12 @@ stride выбирает расстояние между соседними эл�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_vars_double`](../../docs/core_catalog/bindings/document.lm2#L73542)
+- [`document.netcdf\nc_get_vars_double`](../../docs/core_catalog/bindings/document.lm2#L73542)
 
   **Форма вызова [`nc_get_vars_double`](../../docs/core_catalog/bindings/document.lm2#L73542):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_vars_double(input_ncid input_varid input_startp input_countp input_stridep input_ip)
+  document.netcdf\netcdf\nc_get_vars_double(input_ncid input_varid input_startp input_countp input_stridep input_ip)
   ```
 
   **Реализация C:** [dvarget.c:1245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1245)
@@ -2566,12 +2566,12 @@ stride выбирает расстояние между соседними эл�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_vars_float`](../../docs/core_catalog/bindings/document.lm2#L73564)
+- [`document.netcdf\nc_get_vars_float`](../../docs/core_catalog/bindings/document.lm2#L73564)
 
   **Форма вызова [`nc_get_vars_float`](../../docs/core_catalog/bindings/document.lm2#L73564):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_vars_float(input_ncid input_varid input_startp input_countp input_stridep input_ip)
+  document.netcdf\netcdf\nc_get_vars_float(input_ncid input_varid input_startp input_countp input_stridep input_ip)
   ```
 
   **Реализация C:** [dvarget.c:1236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1236)
@@ -2584,12 +2584,12 @@ stride выбирает расстояние между соседними эл�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_vars_int`](../../docs/core_catalog/bindings/document.lm2#L73586)
+- [`document.netcdf\nc_get_vars_int`](../../docs/core_catalog/bindings/document.lm2#L73586)
 
   **Форма вызова [`nc_get_vars_int`](../../docs/core_catalog/bindings/document.lm2#L73586):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_vars_int(input_ncid input_varid input_startp input_countp input_stridep input_ip)
+  document.netcdf\netcdf\nc_get_vars_int(input_ncid input_varid input_startp input_countp input_stridep input_ip)
   ```
 
   **Реализация C:** [dvarget.c:1218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1218)
@@ -2602,12 +2602,12 @@ stride выбирает расстояние между соседними эл�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_vars_long`](../../docs/core_catalog/bindings/document.lm2#L73608)
+- [`document.netcdf\nc_get_vars_long`](../../docs/core_catalog/bindings/document.lm2#L73608)
 
   **Форма вызова [`nc_get_vars_long`](../../docs/core_catalog/bindings/document.lm2#L73608):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_vars_long(input_ncid input_varid input_startp input_countp input_stridep input_ip)
+  document.netcdf\netcdf\nc_get_vars_long(input_ncid input_varid input_startp input_countp input_stridep input_ip)
   ```
 
   **Реализация C:** [dvarget.c:1227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1227)
@@ -2620,12 +2620,12 @@ stride выбирает расстояние между соседними эл�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_vars_longlong`](../../docs/core_catalog/bindings/document.lm2#L73630)
+- [`document.netcdf\nc_get_vars_longlong`](../../docs/core_catalog/bindings/document.lm2#L73630)
 
   **Форма вызова [`nc_get_vars_longlong`](../../docs/core_catalog/bindings/document.lm2#L73630):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_vars_longlong(input_ncid input_varid input_startp input_countp input_stridep input_ip)
+  document.netcdf\netcdf\nc_get_vars_longlong(input_ncid input_varid input_startp input_countp input_stridep input_ip)
   ```
 
   **Реализация C:** [dvarget.c:1281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1281)
@@ -2638,12 +2638,12 @@ stride выбирает расстояние между соседними эл�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_vars_schar`](../../docs/core_catalog/bindings/document.lm2#L73674)
+- [`document.netcdf\nc_get_vars_schar`](../../docs/core_catalog/bindings/document.lm2#L73674)
 
   **Форма вызова [`nc_get_vars_schar`](../../docs/core_catalog/bindings/document.lm2#L73674):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_vars_schar(input_ncid input_varid input_startp input_countp input_stridep input_ip)
+  document.netcdf\netcdf\nc_get_vars_schar(input_ncid input_varid input_startp input_countp input_stridep input_ip)
   ```
 
   **Реализация C:** [dvarget.c:1191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1191)
@@ -2656,12 +2656,12 @@ stride выбирает расстояние между соседними эл�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_vars_short`](../../docs/core_catalog/bindings/document.lm2#L73696)
+- [`document.netcdf\nc_get_vars_short`](../../docs/core_catalog/bindings/document.lm2#L73696)
 
   **Форма вызова [`nc_get_vars_short`](../../docs/core_catalog/bindings/document.lm2#L73696):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_vars_short(input_ncid input_varid input_startp input_countp input_stridep input_ip)
+  document.netcdf\netcdf\nc_get_vars_short(input_ncid input_varid input_startp input_countp input_stridep input_ip)
   ```
 
   **Реализация C:** [dvarget.c:1209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1209)
@@ -2674,12 +2674,12 @@ stride выбирает расстояние между соседними эл�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_vars_string`](../../docs/core_catalog/bindings/document.lm2#L73652)
+- [`document.netcdf\nc_get_vars_string`](../../docs/core_catalog/bindings/document.lm2#L73652)
 
   **Форма вызова [`nc_get_vars_string`](../../docs/core_catalog/bindings/document.lm2#L73652):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_vars_string(input_ncid input_varid input_startp input_countp input_stridep input_ip)
+  document.netcdf\netcdf\nc_get_vars_string(input_ncid input_varid input_startp input_countp input_stridep input_ip)
   ```
 
   **Реализация C:** [dvarget.c:1299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1299)
@@ -2692,12 +2692,12 @@ stride выбирает расстояние между соседними эл�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_vars_text`](../../docs/core_catalog/bindings/document.lm2#L73520)
+- [`document.netcdf\nc_get_vars_text`](../../docs/core_catalog/bindings/document.lm2#L73520)
 
   **Форма вызова [`nc_get_vars_text`](../../docs/core_catalog/bindings/document.lm2#L73520):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_vars_text(input_ncid input_varid input_startp input_countp input_stridep input_ip)
+  document.netcdf\netcdf\nc_get_vars_text(input_ncid input_varid input_startp input_countp input_stridep input_ip)
   ```
 
   **Реализация C:** [dvarget.c:1182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1182)
@@ -2710,12 +2710,12 @@ stride выбирает расстояние между соседними эл�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_vars_ubyte`](../../docs/core_catalog/bindings/document.lm2#L73718)
+- [`document.netcdf\nc_get_vars_ubyte`](../../docs/core_catalog/bindings/document.lm2#L73718)
 
   **Форма вызова [`nc_get_vars_ubyte`](../../docs/core_catalog/bindings/document.lm2#L73718):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_vars_ubyte(input_ncid input_varid input_startp input_countp input_stridep input_ip)
+  document.netcdf\netcdf\nc_get_vars_ubyte(input_ncid input_varid input_startp input_countp input_stridep input_ip)
   ```
 
   **Реализация C:** [dvarget.c:1254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1254)
@@ -2728,12 +2728,12 @@ stride выбирает расстояние между соседними эл�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_vars_uchar`](../../docs/core_catalog/bindings/document.lm2#L73732)
+- [`document.netcdf\nc_get_vars_uchar`](../../docs/core_catalog/bindings/document.lm2#L73732)
 
   **Форма вызова [`nc_get_vars_uchar`](../../docs/core_catalog/bindings/document.lm2#L73732):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_vars_uchar(input_ncid input_varid input_startp input_countp input_stridep input_ip)
+  document.netcdf\netcdf\nc_get_vars_uchar(input_ncid input_varid input_startp input_countp input_stridep input_ip)
   ```
 
   **Реализация C:** [dvarget.c:1200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1200)
@@ -2746,12 +2746,12 @@ stride выбирает расстояние между соседними эл�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_vars_uint`](../../docs/core_catalog/bindings/document.lm2#L73754)
+- [`document.netcdf\nc_get_vars_uint`](../../docs/core_catalog/bindings/document.lm2#L73754)
 
   **Форма вызова [`nc_get_vars_uint`](../../docs/core_catalog/bindings/document.lm2#L73754):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_vars_uint(input_ncid input_varid input_startp input_countp input_stridep input_ip)
+  document.netcdf\netcdf\nc_get_vars_uint(input_ncid input_varid input_startp input_countp input_stridep input_ip)
   ```
 
   **Реализация C:** [dvarget.c:1272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1272)
@@ -2764,12 +2764,12 @@ stride выбирает расстояние между соседними эл�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_vars_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L73776)
+- [`document.netcdf\nc_get_vars_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L73776)
 
   **Форма вызова [`nc_get_vars_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L73776):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_vars_ulonglong(input_ncid input_varid input_startp input_countp input_stridep input_ip)
+  document.netcdf\netcdf\nc_get_vars_ulonglong(input_ncid input_varid input_startp input_countp input_stridep input_ip)
   ```
 
   **Реализация C:** [dvarget.c:1290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1290)
@@ -2782,12 +2782,12 @@ stride выбирает расстояние между соседними эл�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_vars_ushort`](../../docs/core_catalog/bindings/document.lm2#L73798)
+- [`document.netcdf\nc_get_vars_ushort`](../../docs/core_catalog/bindings/document.lm2#L73798)
 
   **Форма вызова [`nc_get_vars_ushort`](../../docs/core_catalog/bindings/document.lm2#L73798):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_vars_ushort(input_ncid input_varid input_startp input_countp input_stridep input_ip)
+  document.netcdf\netcdf\nc_get_vars_ushort(input_ncid input_varid input_startp input_countp input_stridep input_ip)
   ```
 
   **Реализация C:** [dvarget.c:1263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1263)
@@ -2800,12 +2800,12 @@ stride выбирает расстояние между соседними эл�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_vars`](../../docs/core_catalog/bindings/document.lm2#L85932)
+- [`document.netcdf\ncmpi_get_vars`](../../docs/core_catalog/bindings/document.lm2#L85932)
 
   **Форма вызова [`ncmpi_get_vars`](../../docs/core_catalog/bindings/document.lm2#L85932):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vars(input_ncid input_varid input_start input_count input_stride input_ip input_bufcount input_buftype)
+  document.netcdf\pnetcdf\ncmpi_get_vars(input_ncid input_varid input_start input_count input_stride input_ip input_bufcount input_buftype)
   ```
 
   Источник: [pnetcdf.h.in:1672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1672) · [LMX adapter: document.lm2:85911](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-85911) · [var_getput.m4:376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L376)
@@ -2816,12 +2816,12 @@ stride выбирает расстояние между соседними эл�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_vars_all`](../../docs/core_catalog/bindings/document.lm2#L85949)
+- [`document.netcdf\ncmpi_get_vars_all`](../../docs/core_catalog/bindings/document.lm2#L85949)
 
   **Форма вызова [`ncmpi_get_vars_all`](../../docs/core_catalog/bindings/document.lm2#L85949):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vars_all(input_ncid input_varid input_start input_count input_stride input_ip input_bufcount input_buftype)
+  document.netcdf\pnetcdf\ncmpi_get_vars_all(input_ncid input_varid input_start input_count input_stride input_ip input_bufcount input_buftype)
   ```
 
   Источник: [pnetcdf.h.in:1676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1676) · [LMX adapter: document.lm2:85911](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-85911) · [var_getput.m4:376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L376)
@@ -2832,12 +2832,12 @@ stride выбирает расстояние между соседними эл�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_vars_double`](../../docs/core_catalog/bindings/document.lm2#L83993)
+- [`document.netcdf\ncmpi_get_vars_double`](../../docs/core_catalog/bindings/document.lm2#L83993)
 
   **Форма вызова [`ncmpi_get_vars_double`](../../docs/core_catalog/bindings/document.lm2#L83993):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vars_double(input_ncid input_varid input_start input_count input_stride input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_vars_double(input_ncid input_varid input_start input_count input_stride input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1718) · [LMX adapter: document.lm2:83978](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-83978) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2848,12 +2848,12 @@ stride выбирает расстояние между соседними эл�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_vars_double_all`](../../docs/core_catalog/bindings/document.lm2#L84006)
+- [`document.netcdf\ncmpi_get_vars_double_all`](../../docs/core_catalog/bindings/document.lm2#L84006)
 
   **Форма вызова [`ncmpi_get_vars_double_all`](../../docs/core_catalog/bindings/document.lm2#L84006):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vars_double_all(input_ncid input_varid input_start input_count input_stride input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_vars_double_all(input_ncid input_varid input_start input_count input_stride input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1721) · [LMX adapter: document.lm2:83978](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-83978) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2864,12 +2864,12 @@ stride выбирает расстояние между соседними эл�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_vars_float`](../../docs/core_catalog/bindings/document.lm2#L84026)
+- [`document.netcdf\ncmpi_get_vars_float`](../../docs/core_catalog/bindings/document.lm2#L84026)
 
   **Форма вызова [`ncmpi_get_vars_float`](../../docs/core_catalog/bindings/document.lm2#L84026):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vars_float(input_ncid input_varid input_start input_count input_stride input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_vars_float(input_ncid input_varid input_start input_count input_stride input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1711) · [LMX adapter: document.lm2:84011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-84011) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2880,12 +2880,12 @@ stride выбирает расстояние между соседними эл�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_vars_float_all`](../../docs/core_catalog/bindings/document.lm2#L84039)
+- [`document.netcdf\ncmpi_get_vars_float_all`](../../docs/core_catalog/bindings/document.lm2#L84039)
 
   **Форма вызова [`ncmpi_get_vars_float_all`](../../docs/core_catalog/bindings/document.lm2#L84039):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vars_float_all(input_ncid input_varid input_start input_count input_stride input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_vars_float_all(input_ncid input_varid input_start input_count input_stride input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1714) · [LMX adapter: document.lm2:84011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-84011) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2896,12 +2896,12 @@ stride выбирает расстояние между соседними эл�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_vars_int`](../../docs/core_catalog/bindings/document.lm2#L84059)
+- [`document.netcdf\ncmpi_get_vars_int`](../../docs/core_catalog/bindings/document.lm2#L84059)
 
   **Форма вызова [`ncmpi_get_vars_int`](../../docs/core_catalog/bindings/document.lm2#L84059):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vars_int(input_ncid input_varid input_start input_count input_stride input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_vars_int(input_ncid input_varid input_start input_count input_stride input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1704) · [LMX adapter: document.lm2:84044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-84044) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2912,12 +2912,12 @@ stride выбирает расстояние между соседними эл�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_vars_int_all`](../../docs/core_catalog/bindings/document.lm2#L84072)
+- [`document.netcdf\ncmpi_get_vars_int_all`](../../docs/core_catalog/bindings/document.lm2#L84072)
 
   **Форма вызова [`ncmpi_get_vars_int_all`](../../docs/core_catalog/bindings/document.lm2#L84072):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vars_int_all(input_ncid input_varid input_start input_count input_stride input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_vars_int_all(input_ncid input_varid input_start input_count input_stride input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1707) · [LMX adapter: document.lm2:84044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-84044) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2928,12 +2928,12 @@ stride выбирает расстояние между соседними эл�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_vars_long`](../../docs/core_catalog/bindings/document.lm2#L84092)
+- [`document.netcdf\ncmpi_get_vars_long`](../../docs/core_catalog/bindings/document.lm2#L84092)
 
   **Форма вызова [`ncmpi_get_vars_long`](../../docs/core_catalog/bindings/document.lm2#L84092):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vars_long(input_ncid input_varid input_start input_count input_stride input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_vars_long(input_ncid input_varid input_start input_count input_stride input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1809) · [LMX adapter: document.lm2:84077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-84077) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2944,12 +2944,12 @@ stride выбирает расстояние между соседними эл�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_vars_long_all`](../../docs/core_catalog/bindings/document.lm2#L84105)
+- [`document.netcdf\ncmpi_get_vars_long_all`](../../docs/core_catalog/bindings/document.lm2#L84105)
 
   **Форма вызова [`ncmpi_get_vars_long_all`](../../docs/core_catalog/bindings/document.lm2#L84105):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vars_long_all(input_ncid input_varid input_start input_count input_stride input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_vars_long_all(input_ncid input_varid input_start input_count input_stride input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1813) · [LMX adapter: document.lm2:84077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-84077) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2960,12 +2960,12 @@ stride выбирает расстояние между соседними эл�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_vars_longlong`](../../docs/core_catalog/bindings/document.lm2#L85893)
+- [`document.netcdf\ncmpi_get_vars_longlong`](../../docs/core_catalog/bindings/document.lm2#L85893)
 
   **Форма вызова [`ncmpi_get_vars_longlong`](../../docs/core_catalog/bindings/document.lm2#L85893):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vars_longlong(input_ncid input_varid input_start input_count input_stride input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_vars_longlong(input_ncid input_varid input_start input_count input_stride input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1725) · [LMX adapter: document.lm2:85878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-85878) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2976,12 +2976,12 @@ stride выбирает расстояние между соседними эл�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_vars_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L85906)
+- [`document.netcdf\ncmpi_get_vars_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L85906)
 
   **Форма вызова [`ncmpi_get_vars_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L85906):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vars_longlong_all(input_ncid input_varid input_start input_count input_stride input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_vars_longlong_all(input_ncid input_varid input_start input_count input_stride input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1729) · [LMX adapter: document.lm2:85878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-85878) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -2992,12 +2992,12 @@ stride выбирает расстояние между соседними эл�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_vars_schar`](../../docs/core_catalog/bindings/document.lm2#L84125)
+- [`document.netcdf\ncmpi_get_vars_schar`](../../docs/core_catalog/bindings/document.lm2#L84125)
 
   **Форма вызова [`ncmpi_get_vars_schar`](../../docs/core_catalog/bindings/document.lm2#L84125):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vars_schar(input_ncid input_varid input_start input_count input_stride input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_vars_schar(input_ncid input_varid input_start input_count input_stride input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1681) · [LMX adapter: document.lm2:84110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-84110) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3008,12 +3008,12 @@ stride выбирает расстояние между соседними эл�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_vars_schar_all`](../../docs/core_catalog/bindings/document.lm2#L84138)
+- [`document.netcdf\ncmpi_get_vars_schar_all`](../../docs/core_catalog/bindings/document.lm2#L84138)
 
   **Форма вызова [`ncmpi_get_vars_schar_all`](../../docs/core_catalog/bindings/document.lm2#L84138):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vars_schar_all(input_ncid input_varid input_start input_count input_stride input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_vars_schar_all(input_ncid input_varid input_start input_count input_stride input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1685) · [LMX adapter: document.lm2:84110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-84110) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3024,12 +3024,12 @@ stride выбирает расстояние между соседними эл�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_vars_short`](../../docs/core_catalog/bindings/document.lm2#L84158)
+- [`document.netcdf\ncmpi_get_vars_short`](../../docs/core_catalog/bindings/document.lm2#L84158)
 
   **Форма вызова [`ncmpi_get_vars_short`](../../docs/core_catalog/bindings/document.lm2#L84158):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vars_short(input_ncid input_varid input_start input_count input_stride input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_vars_short(input_ncid input_varid input_start input_count input_stride input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1697) · [LMX adapter: document.lm2:84143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-84143) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3040,12 +3040,12 @@ stride выбирает расстояние между соседними эл�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_vars_short_all`](../../docs/core_catalog/bindings/document.lm2#L84171)
+- [`document.netcdf\ncmpi_get_vars_short_all`](../../docs/core_catalog/bindings/document.lm2#L84171)
 
   **Форма вызова [`ncmpi_get_vars_short_all`](../../docs/core_catalog/bindings/document.lm2#L84171):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vars_short_all(input_ncid input_varid input_start input_count input_stride input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_vars_short_all(input_ncid input_varid input_start input_count input_stride input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1700) · [LMX adapter: document.lm2:84143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-84143) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3056,12 +3056,12 @@ stride выбирает расстояние между соседними эл�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_vars_text`](../../docs/core_catalog/bindings/document.lm2#L83960)
+- [`document.netcdf\ncmpi_get_vars_text`](../../docs/core_catalog/bindings/document.lm2#L83960)
 
   **Форма вызова [`ncmpi_get_vars_text`](../../docs/core_catalog/bindings/document.lm2#L83960):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vars_text(input_ncid input_varid input_start input_count input_stride input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_vars_text(input_ncid input_varid input_start input_count input_stride input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1690) · [LMX adapter: document.lm2:83945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-83945) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3072,12 +3072,12 @@ stride выбирает расстояние между соседними эл�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_vars_text_all`](../../docs/core_catalog/bindings/document.lm2#L83973)
+- [`document.netcdf\ncmpi_get_vars_text_all`](../../docs/core_catalog/bindings/document.lm2#L83973)
 
   **Форма вызова [`ncmpi_get_vars_text_all`](../../docs/core_catalog/bindings/document.lm2#L83973):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vars_text_all(input_ncid input_varid input_start input_count input_stride input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_vars_text_all(input_ncid input_varid input_start input_count input_stride input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1693) · [LMX adapter: document.lm2:83945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-83945) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3088,12 +3088,12 @@ stride выбирает расстояние между соседними эл�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_vars_uchar`](../../docs/core_catalog/bindings/document.lm2#L84191)
+- [`document.netcdf\ncmpi_get_vars_uchar`](../../docs/core_catalog/bindings/document.lm2#L84191)
 
   **Форма вызова [`ncmpi_get_vars_uchar`](../../docs/core_catalog/bindings/document.lm2#L84191):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vars_uchar(input_ncid input_varid input_start input_count input_stride input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_vars_uchar(input_ncid input_varid input_start input_count input_stride input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1782) · [LMX adapter: document.lm2:84176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-84176) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3104,12 +3104,12 @@ stride выбирает расстояние между соседними эл�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_vars_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L84204)
+- [`document.netcdf\ncmpi_get_vars_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L84204)
 
   **Форма вызова [`ncmpi_get_vars_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L84204):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vars_uchar_all(input_ncid input_varid input_start input_count input_stride input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_vars_uchar_all(input_ncid input_varid input_start input_count input_stride input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1786) · [LMX adapter: document.lm2:84176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-84176) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3120,12 +3120,12 @@ stride выбирает расстояние между соседними эл�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_vars_uint`](../../docs/core_catalog/bindings/document.lm2#L84224)
+- [`document.netcdf\ncmpi_get_vars_uint`](../../docs/core_catalog/bindings/document.lm2#L84224)
 
   **Форма вызова [`ncmpi_get_vars_uint`](../../docs/core_catalog/bindings/document.lm2#L84224):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vars_uint(input_ncid input_varid input_start input_count input_stride input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_vars_uint(input_ncid input_varid input_start input_count input_stride input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1800) · [LMX adapter: document.lm2:84209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-84209) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3136,12 +3136,12 @@ stride выбирает расстояние между соседними эл�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_vars_uint_all`](../../docs/core_catalog/bindings/document.lm2#L84237)
+- [`document.netcdf\ncmpi_get_vars_uint_all`](../../docs/core_catalog/bindings/document.lm2#L84237)
 
   **Форма вызова [`ncmpi_get_vars_uint_all`](../../docs/core_catalog/bindings/document.lm2#L84237):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vars_uint_all(input_ncid input_varid input_start input_count input_stride input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_vars_uint_all(input_ncid input_varid input_start input_count input_stride input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1804) · [LMX adapter: document.lm2:84209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-84209) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3152,12 +3152,12 @@ stride выбирает расстояние между соседними эл�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_vars_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L84531)
+- [`document.netcdf\ncmpi_get_vars_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L84531)
 
   **Форма вызова [`ncmpi_get_vars_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L84531):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vars_ulonglong(input_ncid input_varid input_start input_count input_stride input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_vars_ulonglong(input_ncid input_varid input_start input_count input_stride input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1818) · [LMX adapter: document.lm2:84516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-84516) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3168,12 +3168,12 @@ stride выбирает расстояние между соседними эл�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_vars_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L84544)
+- [`document.netcdf\ncmpi_get_vars_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L84544)
 
   **Форма вызова [`ncmpi_get_vars_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L84544):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vars_ulonglong_all(input_ncid input_varid input_start input_count input_stride input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_vars_ulonglong_all(input_ncid input_varid input_start input_count input_stride input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1822) · [LMX adapter: document.lm2:84516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-84516) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3184,12 +3184,12 @@ stride выбирает расстояние между соседними эл�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_vars_ushort`](../../docs/core_catalog/bindings/document.lm2#L84257)
+- [`document.netcdf\ncmpi_get_vars_ushort`](../../docs/core_catalog/bindings/document.lm2#L84257)
 
   **Форма вызова [`ncmpi_get_vars_ushort`](../../docs/core_catalog/bindings/document.lm2#L84257):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vars_ushort(input_ncid input_varid input_start input_count input_stride input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_vars_ushort(input_ncid input_varid input_start input_count input_stride input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1791) · [LMX adapter: document.lm2:84242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-84242) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3200,12 +3200,12 @@ stride выбирает расстояние между соседними эл�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_vars_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L84270)
+- [`document.netcdf\ncmpi_get_vars_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L84270)
 
   **Форма вызова [`ncmpi_get_vars_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L84270):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_vars_ushort_all(input_ncid input_varid input_start input_count input_stride input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_vars_ushort_all(input_ncid input_varid input_start input_count input_stride input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1795) · [LMX adapter: document.lm2:84242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-84242) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3230,7 +3230,7 @@ imap задаёт расстояния между элементами по ос
 | `bufcount`, `buftype` | Обобщённый PnetCDF-интерфейс описывает память количеством и MPI datatype; filetype задаёт расположение данных в файле для vard. |
 | `req` | Получает идентификатор неблокирующего запроса. Его передают wait/wait_all; используемый запросом буфер сохраняют до завершения. |
 
-- [`document\netcdf\NC_NOTNC3_get_varm`](../../docs/core_catalog/bindings/document.lm2#L73090)
+- [`document.netcdf\NC_NOTNC3_get_varm`](../../docs/core_catalog/bindings/document.lm2#L73090)
 
   Эти function предназначены для уровней диспетчеризации, которые не хотят реализовывать устаревшие function varm. Они возвращают NC_ENOTNC3.
 
@@ -3239,7 +3239,7 @@ imap задаёт расстояния между элементами по ос
   **Форма вызова [`NC_NOTNC3_get_varm`](../../docs/core_catalog/bindings/document.lm2#L73090):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC3_get_varm(input_ncid input_varid input_start input_edges input_stride input_imapp input_value0 input_memtype)
+  document.netcdf\netcdf\NC_NOTNC3_get_varm(input_ncid input_varid input_start input_edges input_stride input_imapp input_value0 input_memtype)
   ```
 
   <details>
@@ -3259,14 +3259,14 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_varm`](../../docs/core_catalog/bindings/document.lm2#L72465)
+- [`document.netcdf\nc_get_varm`](../../docs/core_catalog/bindings/document.lm2#L72465)
 
   Чтение сопоставленных фрагментов array значений.
 
   **Форма вызова [`nc_get_varm`](../../docs/core_catalog/bindings/document.lm2#L72465):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_varm(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
+  document.netcdf\netcdf\nc_get_varm(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
   ```
 
   <a id="worked-capi_4458c297146ec4d4"></a>
@@ -3276,7 +3276,7 @@ imap задаёт расстояния между элементами по ос
 
   ```lm2
   int:
-      status := document\netcdf\netcdf\nc_get_varm(ncid varid startp countp stridep imapp ip)
+      status := document.netcdf\netcdf\nc_get_varm(ncid varid startp countp stridep imapp ip)
       succeeded := status = 0
   ```
 
@@ -3292,12 +3292,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_varm_double`](../../docs/core_catalog/bindings/document.lm2#L72489)
+- [`document.netcdf\nc_get_varm_double`](../../docs/core_catalog/bindings/document.lm2#L72489)
 
   **Форма вызова [`nc_get_varm_double`](../../docs/core_catalog/bindings/document.lm2#L72489):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_varm_double(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
+  document.netcdf\netcdf\nc_get_varm_double(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
   ```
 
   **Реализация C:** [dvarget.c:1432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1432)
@@ -3310,12 +3310,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_varm_float`](../../docs/core_catalog/bindings/document.lm2#L72932)
+- [`document.netcdf\nc_get_varm_float`](../../docs/core_catalog/bindings/document.lm2#L72932)
 
   **Форма вызова [`nc_get_varm_float`](../../docs/core_catalog/bindings/document.lm2#L72932):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_varm_float(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
+  document.netcdf\netcdf\nc_get_varm_float(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
   ```
 
   **Реализация C:** [dvarget.c:1423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1423)
@@ -3328,12 +3328,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_varm_int`](../../docs/core_catalog/bindings/document.lm2#L73003)
+- [`document.netcdf\nc_get_varm_int`](../../docs/core_catalog/bindings/document.lm2#L73003)
 
   **Форма вызова [`nc_get_varm_int`](../../docs/core_catalog/bindings/document.lm2#L73003):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_varm_int(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
+  document.netcdf\netcdf\nc_get_varm_int(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
   ```
 
   **Реализация C:** [dvarget.c:1405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1405)
@@ -3346,12 +3346,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_varm_long`](../../docs/core_catalog/bindings/document.lm2#L72633)
+- [`document.netcdf\nc_get_varm_long`](../../docs/core_catalog/bindings/document.lm2#L72633)
 
   **Форма вызова [`nc_get_varm_long`](../../docs/core_catalog/bindings/document.lm2#L72633):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_varm_long(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
+  document.netcdf\netcdf\nc_get_varm_long(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
   ```
 
   **Реализация C:** [dvarget.c:1414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1414)
@@ -3364,12 +3364,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_varm_longlong`](../../docs/core_catalog/bindings/document.lm2#L73114)
+- [`document.netcdf\nc_get_varm_longlong`](../../docs/core_catalog/bindings/document.lm2#L73114)
 
   **Форма вызова [`nc_get_varm_longlong`](../../docs/core_catalog/bindings/document.lm2#L73114):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_varm_longlong(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
+  document.netcdf\netcdf\nc_get_varm_longlong(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
   ```
 
   **Реализация C:** [dvarget.c:1471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1471)
@@ -3382,12 +3382,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_varm_schar`](../../docs/core_catalog/bindings/document.lm2#L72908)
+- [`document.netcdf\nc_get_varm_schar`](../../docs/core_catalog/bindings/document.lm2#L72908)
 
   **Форма вызова [`nc_get_varm_schar`](../../docs/core_catalog/bindings/document.lm2#L72908):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_varm_schar(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
+  document.netcdf\netcdf\nc_get_varm_schar(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
   ```
 
   **Реализация C:** [dvarget.c:1378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1378)
@@ -3400,12 +3400,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_varm_short`](../../docs/core_catalog/bindings/document.lm2#L73475)
+- [`document.netcdf\nc_get_varm_short`](../../docs/core_catalog/bindings/document.lm2#L73475)
 
   **Форма вызова [`nc_get_varm_short`](../../docs/core_catalog/bindings/document.lm2#L73475):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_varm_short(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
+  document.netcdf\netcdf\nc_get_varm_short(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
   ```
 
   **Реализация C:** [dvarget.c:1397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1397)
@@ -3418,12 +3418,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_varm_string`](../../docs/core_catalog/bindings/document.lm2#L72838)
+- [`document.netcdf\nc_get_varm_string`](../../docs/core_catalog/bindings/document.lm2#L72838)
 
   **Форма вызова [`nc_get_varm_string`](../../docs/core_catalog/bindings/document.lm2#L72838):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_varm_string(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
+  document.netcdf\netcdf\nc_get_varm_string(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
   ```
 
   **Реализация C:** [dvarget.c:1499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1499)
@@ -3436,12 +3436,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_varm_text`](../../docs/core_catalog/bindings/document.lm2#L72513)
+- [`document.netcdf\nc_get_varm_text`](../../docs/core_catalog/bindings/document.lm2#L72513)
 
   **Форма вызова [`nc_get_varm_text`](../../docs/core_catalog/bindings/document.lm2#L72513):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_varm_text(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
+  document.netcdf\netcdf\nc_get_varm_text(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
   ```
 
   **Реализация C:** [dvarget.c:1490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1490)
@@ -3454,12 +3454,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_varm_ubyte`](../../docs/core_catalog/bindings/document.lm2#L72751)
+- [`document.netcdf\nc_get_varm_ubyte`](../../docs/core_catalog/bindings/document.lm2#L72751)
 
   **Форма вызова [`nc_get_varm_ubyte`](../../docs/core_catalog/bindings/document.lm2#L72751):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_varm_ubyte(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
+  document.netcdf\netcdf\nc_get_varm_ubyte(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
   ```
 
   **Реализация C:** [dvarget.c:1441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1441)
@@ -3472,12 +3472,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_varm_uchar`](../../docs/core_catalog/bindings/document.lm2#L72767)
+- [`document.netcdf\nc_get_varm_uchar`](../../docs/core_catalog/bindings/document.lm2#L72767)
 
   **Форма вызова [`nc_get_varm_uchar`](../../docs/core_catalog/bindings/document.lm2#L72767):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_varm_uchar(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
+  document.netcdf\netcdf\nc_get_varm_uchar(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
   ```
 
   **Реализация C:** [dvarget.c:1388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1388)
@@ -3490,12 +3490,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_varm_uint`](../../docs/core_catalog/bindings/document.lm2#L72585)
+- [`document.netcdf\nc_get_varm_uint`](../../docs/core_catalog/bindings/document.lm2#L72585)
 
   **Форма вызова [`nc_get_varm_uint`](../../docs/core_catalog/bindings/document.lm2#L72585):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_varm_uint(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
+  document.netcdf\netcdf\nc_get_varm_uint(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
   ```
 
   **Реализация C:** [dvarget.c:1461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1461)
@@ -3508,12 +3508,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_varm_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L72561)
+- [`document.netcdf\nc_get_varm_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L72561)
 
   **Форма вызова [`nc_get_varm_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L72561):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_varm_ulonglong(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
+  document.netcdf\netcdf\nc_get_varm_ulonglong(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
   ```
 
   **Реализация C:** [dvarget.c:1480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1480)
@@ -3526,12 +3526,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_varm_ushort`](../../docs/core_catalog/bindings/document.lm2#L72704)
+- [`document.netcdf\nc_get_varm_ushort`](../../docs/core_catalog/bindings/document.lm2#L72704)
 
   **Форма вызова [`nc_get_varm_ushort`](../../docs/core_catalog/bindings/document.lm2#L72704):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_varm_ushort(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
+  document.netcdf\netcdf\nc_get_varm_ushort(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
   ```
 
   **Реализация C:** [dvarget.c:1451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1451)
@@ -3544,12 +3544,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_varm`](../../docs/core_catalog/bindings/document.lm2#L85734)
+- [`document.netcdf\ncmpi_get_varm`](../../docs/core_catalog/bindings/document.lm2#L85734)
 
   **Форма вызова [`ncmpi_get_varm`](../../docs/core_catalog/bindings/document.lm2#L85734):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_varm(input_ncid input_varid input_start input_count input_stride input_imap input_ip input_bufcount input_buftype)
+  document.netcdf\pnetcdf\ncmpi_get_varm(input_ncid input_varid input_start input_count input_stride input_imap input_ip input_bufcount input_buftype)
   ```
 
   Источник: [pnetcdf.h.in:1907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1907) · [LMX adapter: document.lm2:85711](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-85711) · [var_getput.m4:376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L376)
@@ -3560,12 +3560,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_varm_all`](../../docs/core_catalog/bindings/document.lm2#L85753)
+- [`document.netcdf\ncmpi_get_varm_all`](../../docs/core_catalog/bindings/document.lm2#L85753)
 
   **Форма вызова [`ncmpi_get_varm_all`](../../docs/core_catalog/bindings/document.lm2#L85753):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_varm_all(input_ncid input_varid input_start input_count input_stride input_imap input_ip input_bufcount input_buftype)
+  document.netcdf\pnetcdf\ncmpi_get_varm_all(input_ncid input_varid input_start input_count input_stride input_imap input_ip input_bufcount input_buftype)
   ```
 
   Источник: [pnetcdf.h.in:1912](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1912) · [LMX adapter: document.lm2:85711](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-85711) · [var_getput.m4:376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L376)
@@ -3576,12 +3576,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_varm_double`](../../docs/core_catalog/bindings/document.lm2#L86044)
+- [`document.netcdf\ncmpi_get_varm_double`](../../docs/core_catalog/bindings/document.lm2#L86044)
 
   **Форма вызова [`ncmpi_get_varm_double`](../../docs/core_catalog/bindings/document.lm2#L86044):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_varm_double(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_varm_double(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1963](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1963) · [LMX adapter: document.lm2:86027](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-86027) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3592,12 +3592,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_varm_double_all`](../../docs/core_catalog/bindings/document.lm2#L86059)
+- [`document.netcdf\ncmpi_get_varm_double_all`](../../docs/core_catalog/bindings/document.lm2#L86059)
 
   **Форма вызова [`ncmpi_get_varm_double_all`](../../docs/core_catalog/bindings/document.lm2#L86059):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_varm_double_all(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_varm_double_all(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1967) · [LMX adapter: document.lm2:86027](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-86027) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3608,12 +3608,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_varm_float`](../../docs/core_catalog/bindings/document.lm2#L85549)
+- [`document.netcdf\ncmpi_get_varm_float`](../../docs/core_catalog/bindings/document.lm2#L85549)
 
   **Форма вызова [`ncmpi_get_varm_float`](../../docs/core_catalog/bindings/document.lm2#L85549):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_varm_float(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_varm_float(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1954) · [LMX adapter: document.lm2:85532](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-85532) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3624,12 +3624,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_varm_float_all`](../../docs/core_catalog/bindings/document.lm2#L85564)
+- [`document.netcdf\ncmpi_get_varm_float_all`](../../docs/core_catalog/bindings/document.lm2#L85564)
 
   **Форма вызова [`ncmpi_get_varm_float_all`](../../docs/core_catalog/bindings/document.lm2#L85564):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_varm_float_all(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_varm_float_all(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1958) · [LMX adapter: document.lm2:85532](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-85532) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3640,12 +3640,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_varm_int`](../../docs/core_catalog/bindings/document.lm2#L84679)
+- [`document.netcdf\ncmpi_get_varm_int`](../../docs/core_catalog/bindings/document.lm2#L84679)
 
   **Форма вызова [`ncmpi_get_varm_int`](../../docs/core_catalog/bindings/document.lm2#L84679):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_varm_int(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_varm_int(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1945) · [LMX adapter: document.lm2:84662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-84662) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3656,12 +3656,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_varm_int_all`](../../docs/core_catalog/bindings/document.lm2#L84694)
+- [`document.netcdf\ncmpi_get_varm_int_all`](../../docs/core_catalog/bindings/document.lm2#L84694)
 
   **Форма вызова [`ncmpi_get_varm_int_all`](../../docs/core_catalog/bindings/document.lm2#L84694):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_varm_int_all(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_varm_int_all(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1949) · [LMX adapter: document.lm2:84662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-84662) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3672,12 +3672,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_varm_long`](../../docs/core_catalog/bindings/document.lm2#L86616)
+- [`document.netcdf\ncmpi_get_varm_long`](../../docs/core_catalog/bindings/document.lm2#L86616)
 
   **Форма вызова [`ncmpi_get_varm_long`](../../docs/core_catalog/bindings/document.lm2#L86616):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_varm_long(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_varm_long(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
   ```
 
   Источник: [pnetcdf.h.in:2056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2056) · [LMX adapter: document.lm2:86599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-86599) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3688,12 +3688,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_varm_long_all`](../../docs/core_catalog/bindings/document.lm2#L86631)
+- [`document.netcdf\ncmpi_get_varm_long_all`](../../docs/core_catalog/bindings/document.lm2#L86631)
 
   **Форма вызова [`ncmpi_get_varm_long_all`](../../docs/core_catalog/bindings/document.lm2#L86631):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_varm_long_all(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_varm_long_all(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
   ```
 
   Источник: [pnetcdf.h.in:2060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2060) · [LMX adapter: document.lm2:86599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-86599) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3704,12 +3704,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_varm_longlong`](../../docs/core_catalog/bindings/document.lm2#L86977)
+- [`document.netcdf\ncmpi_get_varm_longlong`](../../docs/core_catalog/bindings/document.lm2#L86977)
 
   **Форма вызова [`ncmpi_get_varm_longlong`](../../docs/core_catalog/bindings/document.lm2#L86977):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_varm_longlong(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_varm_longlong(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1972) · [LMX adapter: document.lm2:86960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-86960) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3720,12 +3720,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_varm_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L86992)
+- [`document.netcdf\ncmpi_get_varm_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L86992)
 
   **Форма вызова [`ncmpi_get_varm_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L86992):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_varm_longlong_all(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_varm_longlong_all(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1976) · [LMX adapter: document.lm2:86960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-86960) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3736,12 +3736,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_varm_schar`](../../docs/core_catalog/bindings/document.lm2#L87238)
+- [`document.netcdf\ncmpi_get_varm_schar`](../../docs/core_catalog/bindings/document.lm2#L87238)
 
   **Форма вызова [`ncmpi_get_varm_schar`](../../docs/core_catalog/bindings/document.lm2#L87238):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_varm_schar(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_varm_schar(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1918) · [LMX adapter: document.lm2:87221](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-87221) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3752,12 +3752,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_varm_schar_all`](../../docs/core_catalog/bindings/document.lm2#L87253)
+- [`document.netcdf\ncmpi_get_varm_schar_all`](../../docs/core_catalog/bindings/document.lm2#L87253)
 
   **Форма вызова [`ncmpi_get_varm_schar_all`](../../docs/core_catalog/bindings/document.lm2#L87253):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_varm_schar_all(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_varm_schar_all(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1922) · [LMX adapter: document.lm2:87221](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-87221) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3768,12 +3768,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_varm_short`](../../docs/core_catalog/bindings/document.lm2#L85011)
+- [`document.netcdf\ncmpi_get_varm_short`](../../docs/core_catalog/bindings/document.lm2#L85011)
 
   **Форма вызова [`ncmpi_get_varm_short`](../../docs/core_catalog/bindings/document.lm2#L85011):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_varm_short(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_varm_short(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1936) · [LMX adapter: document.lm2:84994](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-84994) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3784,12 +3784,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_varm_short_all`](../../docs/core_catalog/bindings/document.lm2#L85026)
+- [`document.netcdf\ncmpi_get_varm_short_all`](../../docs/core_catalog/bindings/document.lm2#L85026)
 
   **Форма вызова [`ncmpi_get_varm_short_all`](../../docs/core_catalog/bindings/document.lm2#L85026):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_varm_short_all(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_varm_short_all(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1940) · [LMX adapter: document.lm2:84994](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-84994) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3800,12 +3800,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_varm_text`](../../docs/core_catalog/bindings/document.lm2#L87201)
+- [`document.netcdf\ncmpi_get_varm_text`](../../docs/core_catalog/bindings/document.lm2#L87201)
 
   **Форма вызова [`ncmpi_get_varm_text`](../../docs/core_catalog/bindings/document.lm2#L87201):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_varm_text(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_varm_text(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1927) · [LMX adapter: document.lm2:87184](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-87184) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3816,12 +3816,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_varm_text_all`](../../docs/core_catalog/bindings/document.lm2#L87216)
+- [`document.netcdf\ncmpi_get_varm_text_all`](../../docs/core_catalog/bindings/document.lm2#L87216)
 
   **Форма вызова [`ncmpi_get_varm_text_all`](../../docs/core_catalog/bindings/document.lm2#L87216):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_varm_text_all(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_varm_text_all(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1931) · [LMX adapter: document.lm2:87184](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-87184) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3832,12 +3832,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_varm_uchar`](../../docs/core_catalog/bindings/document.lm2#L86800)
+- [`document.netcdf\ncmpi_get_varm_uchar`](../../docs/core_catalog/bindings/document.lm2#L86800)
 
   **Форма вызова [`ncmpi_get_varm_uchar`](../../docs/core_catalog/bindings/document.lm2#L86800):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_varm_uchar(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_varm_uchar(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
   ```
 
   Источник: [pnetcdf.h.in:2029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2029) · [LMX adapter: document.lm2:86783](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-86783) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3848,12 +3848,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_varm_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L86815)
+- [`document.netcdf\ncmpi_get_varm_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L86815)
 
   **Форма вызова [`ncmpi_get_varm_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L86815):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_varm_uchar_all(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_varm_uchar_all(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
   ```
 
   Источник: [pnetcdf.h.in:2033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2033) · [LMX adapter: document.lm2:86783](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-86783) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3864,12 +3864,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_varm_uint`](../../docs/core_catalog/bindings/document.lm2#L87118)
+- [`document.netcdf\ncmpi_get_varm_uint`](../../docs/core_catalog/bindings/document.lm2#L87118)
 
   **Форма вызова [`ncmpi_get_varm_uint`](../../docs/core_catalog/bindings/document.lm2#L87118):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_varm_uint(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_varm_uint(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
   ```
 
   Источник: [pnetcdf.h.in:2047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2047) · [LMX adapter: document.lm2:87101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-87101) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3880,12 +3880,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_varm_uint_all`](../../docs/core_catalog/bindings/document.lm2#L87133)
+- [`document.netcdf\ncmpi_get_varm_uint_all`](../../docs/core_catalog/bindings/document.lm2#L87133)
 
   **Форма вызова [`ncmpi_get_varm_uint_all`](../../docs/core_catalog/bindings/document.lm2#L87133):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_varm_uint_all(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_varm_uint_all(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
   ```
 
   Источник: [pnetcdf.h.in:2051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2051) · [LMX adapter: document.lm2:87101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-87101) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3896,12 +3896,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_varm_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L84820)
+- [`document.netcdf\ncmpi_get_varm_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L84820)
 
   **Форма вызова [`ncmpi_get_varm_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L84820):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_varm_ulonglong(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_varm_ulonglong(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
   ```
 
   Источник: [pnetcdf.h.in:2065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2065) · [LMX adapter: document.lm2:84803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-84803) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3912,12 +3912,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_varm_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L84835)
+- [`document.netcdf\ncmpi_get_varm_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L84835)
 
   **Форма вызова [`ncmpi_get_varm_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L84835):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_varm_ulonglong_all(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_varm_ulonglong_all(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
   ```
 
   Источник: [pnetcdf.h.in:2069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2069) · [LMX adapter: document.lm2:84803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-84803) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3928,12 +3928,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_varm_ushort`](../../docs/core_catalog/bindings/document.lm2#L84899)
+- [`document.netcdf\ncmpi_get_varm_ushort`](../../docs/core_catalog/bindings/document.lm2#L84899)
 
   **Форма вызова [`ncmpi_get_varm_ushort`](../../docs/core_catalog/bindings/document.lm2#L84899):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_varm_ushort(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_varm_ushort(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
   ```
 
   Источник: [pnetcdf.h.in:2038](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2038) · [LMX adapter: document.lm2:84882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-84882) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3944,12 +3944,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_varm_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L84914)
+- [`document.netcdf\ncmpi_get_varm_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L84914)
 
   **Форма вызова [`ncmpi_get_varm_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L84914):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_varm_ushort_all(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_varm_ushort_all(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
   ```
 
   Источник: [pnetcdf.h.in:2042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2042) · [LMX adapter: document.lm2:84882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-84882) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3960,12 +3960,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_varm`](../../docs/core_catalog/bindings/document.lm2#L85595)
+- [`document.netcdf\ncmpi_iget_varm`](../../docs/core_catalog/bindings/document.lm2#L85595)
 
   **Форма вызова [`ncmpi_iget_varm`](../../docs/core_catalog/bindings/document.lm2#L85595):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_varm(input_ncid input_varid input_start input_count input_stride input_imap input_ip input_bufcount input_buftype input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_varm(input_ncid input_varid input_start input_count input_stride input_imap input_ip input_bufcount input_buftype input_req)
   ```
 
   Источник: [pnetcdf.h.in:3087](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-3087) · [LMX adapter: document.lm2:85569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-85569) · [var_getput.m4:376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L376)
@@ -3976,12 +3976,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_varm_double`](../../docs/core_catalog/bindings/document.lm2#L85811)
+- [`document.netcdf\ncmpi_iget_varm_double`](../../docs/core_catalog/bindings/document.lm2#L85811)
 
   **Форма вызова [`ncmpi_iget_varm_double`](../../docs/core_catalog/bindings/document.lm2#L85811):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_varm_double(input_ncid input_varid input_start input_count input_stride input_imap input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_varm_double(input_ncid input_varid input_start input_count input_stride input_imap input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:3118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-3118) · [LMX adapter: document.lm2:85791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-85791) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -3992,12 +3992,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_varm_float`](../../docs/core_catalog/bindings/document.lm2#L87350)
+- [`document.netcdf\ncmpi_iget_varm_float`](../../docs/core_catalog/bindings/document.lm2#L87350)
 
   **Форма вызова [`ncmpi_iget_varm_float`](../../docs/core_catalog/bindings/document.lm2#L87350):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_varm_float(input_ncid input_varid input_start input_count input_stride input_imap input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_varm_float(input_ncid input_varid input_start input_count input_stride input_imap input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:3113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-3113) · [LMX adapter: document.lm2:87330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-87330) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -4008,12 +4008,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_varm_int`](../../docs/core_catalog/bindings/document.lm2#L85835)
+- [`document.netcdf\ncmpi_iget_varm_int`](../../docs/core_catalog/bindings/document.lm2#L85835)
 
   **Форма вызова [`ncmpi_iget_varm_int`](../../docs/core_catalog/bindings/document.lm2#L85835):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_varm_int(input_ncid input_varid input_start input_count input_stride input_imap input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_varm_int(input_ncid input_varid input_start input_count input_stride input_imap input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:3108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-3108) · [LMX adapter: document.lm2:85816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-85816) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -4024,12 +4024,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_varm_long`](../../docs/core_catalog/bindings/document.lm2#L86230)
+- [`document.netcdf\ncmpi_iget_varm_long`](../../docs/core_catalog/bindings/document.lm2#L86230)
 
   **Форма вызова [`ncmpi_iget_varm_long`](../../docs/core_catalog/bindings/document.lm2#L86230):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_varm_long(input_ncid input_varid input_start input_count input_stride input_imap input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_varm_long(input_ncid input_varid input_start input_count input_stride input_imap input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:3213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-3213) · [LMX adapter: document.lm2:86210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-86210) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -4040,12 +4040,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_varm_longlong`](../../docs/core_catalog/bindings/document.lm2#L85974)
+- [`document.netcdf\ncmpi_iget_varm_longlong`](../../docs/core_catalog/bindings/document.lm2#L85974)
 
   **Форма вызова [`ncmpi_iget_varm_longlong`](../../docs/core_catalog/bindings/document.lm2#L85974):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_varm_longlong(input_ncid input_varid input_start input_count input_stride input_imap input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_varm_longlong(input_ncid input_varid input_start input_count input_stride input_imap input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:3123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-3123) · [LMX adapter: document.lm2:85954](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-85954) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -4056,12 +4056,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_varm_schar`](../../docs/core_catalog/bindings/document.lm2#L87400)
+- [`document.netcdf\ncmpi_iget_varm_schar`](../../docs/core_catalog/bindings/document.lm2#L87400)
 
   **Форма вызова [`ncmpi_iget_varm_schar`](../../docs/core_catalog/bindings/document.lm2#L87400):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_varm_schar(input_ncid input_varid input_start input_count input_stride input_imap input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_varm_schar(input_ncid input_varid input_start input_count input_stride input_imap input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:3093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-3093) · [LMX adapter: document.lm2:87380](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-87380) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -4072,12 +4072,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_varm_short`](../../docs/core_catalog/bindings/document.lm2#L86022)
+- [`document.netcdf\ncmpi_iget_varm_short`](../../docs/core_catalog/bindings/document.lm2#L86022)
 
   **Форма вызова [`ncmpi_iget_varm_short`](../../docs/core_catalog/bindings/document.lm2#L86022):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_varm_short(input_ncid input_varid input_start input_count input_stride input_imap input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_varm_short(input_ncid input_varid input_start input_count input_stride input_imap input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:3103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-3103) · [LMX adapter: document.lm2:86002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-86002) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -4088,12 +4088,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_varm_text`](../../docs/core_catalog/bindings/document.lm2#L86561)
+- [`document.netcdf\ncmpi_iget_varm_text`](../../docs/core_catalog/bindings/document.lm2#L86561)
 
   **Форма вызова [`ncmpi_iget_varm_text`](../../docs/core_catalog/bindings/document.lm2#L86561):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_varm_text(input_ncid input_varid input_start input_count input_stride input_imap input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_varm_text(input_ncid input_varid input_start input_count input_stride input_imap input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:3098](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-3098) · [LMX adapter: document.lm2:86541](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-86541) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -4104,12 +4104,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_varm_uchar`](../../docs/core_catalog/bindings/document.lm2#L85243)
+- [`document.netcdf\ncmpi_iget_varm_uchar`](../../docs/core_catalog/bindings/document.lm2#L85243)
 
   **Форма вызова [`ncmpi_iget_varm_uchar`](../../docs/core_catalog/bindings/document.lm2#L85243):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_varm_uchar(input_ncid input_varid input_start input_count input_stride input_imap input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_varm_uchar(input_ncid input_varid input_start input_count input_stride input_imap input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:3198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-3198) · [LMX adapter: document.lm2:85223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-85223) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -4120,12 +4120,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_varm_uint`](../../docs/core_catalog/bindings/document.lm2#L87375)
+- [`document.netcdf\ncmpi_iget_varm_uint`](../../docs/core_catalog/bindings/document.lm2#L87375)
 
   **Форма вызова [`ncmpi_iget_varm_uint`](../../docs/core_catalog/bindings/document.lm2#L87375):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_varm_uint(input_ncid input_varid input_start input_count input_stride input_imap input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_varm_uint(input_ncid input_varid input_start input_count input_stride input_imap input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:3208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-3208) · [LMX adapter: document.lm2:87355](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-87355) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -4136,12 +4136,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_varm_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L86536)
+- [`document.netcdf\ncmpi_iget_varm_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L86536)
 
   **Форма вызова [`ncmpi_iget_varm_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L86536):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_varm_ulonglong(input_ncid input_varid input_start input_count input_stride input_imap input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_varm_ulonglong(input_ncid input_varid input_start input_count input_stride input_imap input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:3218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-3218) · [LMX adapter: document.lm2:86516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-86516) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -4152,12 +4152,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_varm_ushort`](../../docs/core_catalog/bindings/document.lm2#L86292)
+- [`document.netcdf\ncmpi_iget_varm_ushort`](../../docs/core_catalog/bindings/document.lm2#L86292)
 
   **Форма вызова [`ncmpi_iget_varm_ushort`](../../docs/core_catalog/bindings/document.lm2#L86292):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_varm_ushort(input_ncid input_varid input_start input_count input_stride input_imap input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_varm_ushort(input_ncid input_varid input_start input_count input_stride input_imap input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:3203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-3203) · [LMX adapter: document.lm2:86272](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-86272) · [pnetcdf.m4:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1195)
@@ -4179,7 +4179,7 @@ imap задаёт расстояния между элементами по ос
 | `bufcount`, `buftype` | Обобщённый PnetCDF-интерфейс описывает память количеством и MPI datatype; filetype задаёт расположение данных в файле для vard. |
 | `req` | Получает идентификатор неблокирующего запроса. Его передают wait/wait_all; используемый запросом буфер сохраняют до завершения. |
 
-- [`document\netcdf\NC_NOTNC4_get_var_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L75462)
+- [`document.netcdf\NC_NOTNC4_get_var_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L75462)
 
   Не реализовано для таблицы отправки.
 
@@ -4188,7 +4188,7 @@ imap задаёт расстояния между элементами по ос
   **Форма вызова [`NC_NOTNC4_get_var_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L75462):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_get_var_chunk_cache(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+  document.netcdf\netcdf\NC_NOTNC4_get_var_chunk_cache(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   **Реализация C:** [dnotnc4.c:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-474)
@@ -4201,14 +4201,14 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_var`](../../docs/core_catalog/bindings/document.lm2#L74828)
+- [`document.netcdf\nc_get_var`](../../docs/core_catalog/bindings/document.lm2#L74828)
 
   Прочитать всю переменную любого type.
 
   **Форма вызова [`nc_get_var`](../../docs/core_catalog/bindings/document.lm2#L74828):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_var(input_ncid input_varid input_ip)
+  document.netcdf\netcdf\nc_get_var(input_ncid input_varid input_ip)
   ```
 
   <a id="worked-capi_80ad593fed319566"></a>
@@ -4217,7 +4217,7 @@ imap задаёт расстояния между элементами по ос
   Проверим, успешно ли завершился вызов `nc_get_var`.
 
   ```lm2
-  int: status := document\netcdf\netcdf\nc_get_var(ncid varid ip), succeeded := status = 0
+  int: status := document.netcdf\netcdf\nc_get_var(ncid varid ip), succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -4232,7 +4232,7 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_var_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L75485)
+- [`document.netcdf\nc_get_var_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L75485)
 
   Получите размер cache для каждой переменной, нелемы и политику вытеснения.
 
@@ -4245,7 +4245,7 @@ imap задаёт расстояния между элементами по ос
   **Форма вызова [`nc_get_var_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L75485):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_var_chunk_cache(input_ncid input_varid input_sizep input_nelemsp input_preemptionp)
+  document.netcdf\netcdf\nc_get_var_chunk_cache(input_ncid input_varid input_sizep input_nelemsp input_preemptionp)
   ```
 
   <details>
@@ -4267,12 +4267,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_var_double`](../../docs/core_catalog/bindings/document.lm2#L75029)
+- [`document.netcdf\nc_get_var_double`](../../docs/core_catalog/bindings/document.lm2#L75029)
 
   **Форма вызова [`nc_get_var_double`](../../docs/core_catalog/bindings/document.lm2#L75029):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_var_double(input_ncid input_varid input_ip)
+  document.netcdf\netcdf\nc_get_var_double(input_ncid input_varid input_ip)
   ```
 
   **Реализация C:** [dvarget.c:1086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1086)
@@ -4285,12 +4285,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_var_float`](../../docs/core_catalog/bindings/document.lm2#L75043)
+- [`document.netcdf\nc_get_var_float`](../../docs/core_catalog/bindings/document.lm2#L75043)
 
   **Форма вызова [`nc_get_var_float`](../../docs/core_catalog/bindings/document.lm2#L75043):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_var_float(input_ncid input_varid input_ip)
+  document.netcdf\netcdf\nc_get_var_float(input_ncid input_varid input_ip)
   ```
 
   **Реализация C:** [dvarget.c:1080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1080)
@@ -4303,12 +4303,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_var_int`](../../docs/core_catalog/bindings/document.lm2#L75134)
+- [`document.netcdf\nc_get_var_int`](../../docs/core_catalog/bindings/document.lm2#L75134)
 
   **Форма вызова [`nc_get_var_int`](../../docs/core_catalog/bindings/document.lm2#L75134):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_var_int(input_ncid input_varid input_ip)
+  document.netcdf\netcdf\nc_get_var_int(input_ncid input_varid input_ip)
   ```
 
   **Реализация C:** [dvarget.c:1068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1068)
@@ -4321,12 +4321,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_var_long`](../../docs/core_catalog/bindings/document.lm2#L75343)
+- [`document.netcdf\nc_get_var_long`](../../docs/core_catalog/bindings/document.lm2#L75343)
 
   **Форма вызова [`nc_get_var_long`](../../docs/core_catalog/bindings/document.lm2#L75343):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_var_long(input_ncid input_varid input_ip)
+  document.netcdf\netcdf\nc_get_var_long(input_ncid input_varid input_ip)
   ```
 
   **Реализация C:** [dvarget.c:1074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1074)
@@ -4339,12 +4339,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_var_longlong`](../../docs/core_catalog/bindings/document.lm2#L75357)
+- [`document.netcdf\nc_get_var_longlong`](../../docs/core_catalog/bindings/document.lm2#L75357)
 
   **Форма вызова [`nc_get_var_longlong`](../../docs/core_catalog/bindings/document.lm2#L75357):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_var_longlong(input_ncid input_varid input_ip)
+  document.netcdf\netcdf\nc_get_var_longlong(input_ncid input_varid input_ip)
   ```
 
   **Реализация C:** [dvarget.c:1110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1110)
@@ -4357,12 +4357,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_var_schar`](../../docs/core_catalog/bindings/document.lm2#L75401)
+- [`document.netcdf\nc_get_var_schar`](../../docs/core_catalog/bindings/document.lm2#L75401)
 
   **Форма вызова [`nc_get_var_schar`](../../docs/core_catalog/bindings/document.lm2#L75401):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_var_schar(input_ncid input_varid input_ip)
+  document.netcdf\netcdf\nc_get_var_schar(input_ncid input_varid input_ip)
   ```
 
   **Реализация C:** [dvarget.c:1050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1050)
@@ -4375,12 +4375,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_var_short`](../../docs/core_catalog/bindings/document.lm2#L75415)
+- [`document.netcdf\nc_get_var_short`](../../docs/core_catalog/bindings/document.lm2#L75415)
 
   **Форма вызова [`nc_get_var_short`](../../docs/core_catalog/bindings/document.lm2#L75415):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_var_short(input_ncid input_varid input_ip)
+  document.netcdf\netcdf\nc_get_var_short(input_ncid input_varid input_ip)
   ```
 
   **Реализация C:** [dvarget.c:1062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1062)
@@ -4393,12 +4393,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_var_string`](../../docs/core_catalog/bindings/document.lm2#L75387)
+- [`document.netcdf\nc_get_var_string`](../../docs/core_catalog/bindings/document.lm2#L75387)
 
   **Форма вызова [`nc_get_var_string`](../../docs/core_catalog/bindings/document.lm2#L75387):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_var_string(input_ncid input_varid input_ip)
+  document.netcdf\netcdf\nc_get_var_string(input_ncid input_varid input_ip)
   ```
 
   **Реализация C:** [dvarget.c:1122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1122)
@@ -4411,12 +4411,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_var_text`](../../docs/core_catalog/bindings/document.lm2#L74928)
+- [`document.netcdf\nc_get_var_text`](../../docs/core_catalog/bindings/document.lm2#L74928)
 
   **Форма вызова [`nc_get_var_text`](../../docs/core_catalog/bindings/document.lm2#L74928):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_var_text(input_ncid input_varid input_ip)
+  document.netcdf\netcdf\nc_get_var_text(input_ncid input_varid input_ip)
   ```
 
   **Реализация C:** [dvarget.c:1044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1044)
@@ -4429,12 +4429,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_var_ubyte`](../../docs/core_catalog/bindings/document.lm2#L75539)
+- [`document.netcdf\nc_get_var_ubyte`](../../docs/core_catalog/bindings/document.lm2#L75539)
 
   **Форма вызова [`nc_get_var_ubyte`](../../docs/core_catalog/bindings/document.lm2#L75539):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_var_ubyte(input_ncid input_varid input_ip)
+  document.netcdf\netcdf\nc_get_var_ubyte(input_ncid input_varid input_ip)
   ```
 
   **Реализация C:** [dvarget.c:1092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1092)
@@ -4447,12 +4447,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_var_uchar`](../../docs/core_catalog/bindings/document.lm2#L75547)
+- [`document.netcdf\nc_get_var_uchar`](../../docs/core_catalog/bindings/document.lm2#L75547)
 
   **Форма вызова [`nc_get_var_uchar`](../../docs/core_catalog/bindings/document.lm2#L75547):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_var_uchar(input_ncid input_varid input_ip)
+  document.netcdf\netcdf\nc_get_var_uchar(input_ncid input_varid input_ip)
   ```
 
   **Реализация C:** [dvarget.c:1056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1056)
@@ -4465,12 +4465,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_var_uint`](../../docs/core_catalog/bindings/document.lm2#L75561)
+- [`document.netcdf\nc_get_var_uint`](../../docs/core_catalog/bindings/document.lm2#L75561)
 
   **Форма вызова [`nc_get_var_uint`](../../docs/core_catalog/bindings/document.lm2#L75561):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_var_uint(input_ncid input_varid input_ip)
+  document.netcdf\netcdf\nc_get_var_uint(input_ncid input_varid input_ip)
   ```
 
   **Реализация C:** [dvarget.c:1104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1104)
@@ -4483,12 +4483,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_var_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L75598)
+- [`document.netcdf\nc_get_var_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L75598)
 
   **Форма вызова [`nc_get_var_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L75598):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_var_ulonglong(input_ncid input_varid input_ip)
+  document.netcdf\netcdf\nc_get_var_ulonglong(input_ncid input_varid input_ip)
   ```
 
   **Реализация C:** [dvarget.c:1116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1116)
@@ -4501,12 +4501,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_var_ushort`](../../docs/core_catalog/bindings/document.lm2#L75612)
+- [`document.netcdf\nc_get_var_ushort`](../../docs/core_catalog/bindings/document.lm2#L75612)
 
   **Форма вызова [`nc_get_var_ushort`](../../docs/core_catalog/bindings/document.lm2#L75612):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_var_ushort(input_ncid input_varid input_ip)
+  document.netcdf\netcdf\nc_get_var_ushort(input_ncid input_varid input_ip)
   ```
 
   **Реализация C:** [dvarget.c:1098](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-1098)
@@ -4519,12 +4519,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_var`](../../docs/core_catalog/bindings/document.lm2#L82011)
+- [`document.netcdf\ncmpi_get_var`](../../docs/core_catalog/bindings/document.lm2#L82011)
 
   **Форма вызова [`ncmpi_get_var`](../../docs/core_catalog/bindings/document.lm2#L82011):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_var(input_ncid input_varid input_ip input_bufcount input_buftype)
+  document.netcdf\pnetcdf\ncmpi_get_var(input_ncid input_varid input_ip input_bufcount input_buftype)
   ```
 
   Источник: [pnetcdf.h.in:1304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1304) · [LMX adapter: document.lm2:81997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-81997) · [var_getput.m4:376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L376)
@@ -4535,12 +4535,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_var_all`](../../docs/core_catalog/bindings/document.lm2#L82022)
+- [`document.netcdf\ncmpi_get_var_all`](../../docs/core_catalog/bindings/document.lm2#L82022)
 
   **Форма вызова [`ncmpi_get_var_all`](../../docs/core_catalog/bindings/document.lm2#L82022):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_var_all(input_ncid input_varid input_ip input_bufcount input_buftype)
+  document.netcdf\pnetcdf\ncmpi_get_var_all(input_ncid input_varid input_ip input_bufcount input_buftype)
   ```
 
   Источник: [pnetcdf.h.in:1307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1307) · [LMX adapter: document.lm2:81997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-81997) · [var_getput.m4:376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L376)
@@ -4551,12 +4551,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_var_double`](../../docs/core_catalog/bindings/document.lm2#L88547)
+- [`document.netcdf\ncmpi_get_var_double`](../../docs/core_catalog/bindings/document.lm2#L88547)
 
   **Форма вызова [`ncmpi_get_var_double`](../../docs/core_catalog/bindings/document.lm2#L88547):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_var_double(input_ncid input_varid input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_var_double(input_ncid input_varid input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1336) · [LMX adapter: document.lm2:88539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-88539) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -4567,12 +4567,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_var_double_all`](../../docs/core_catalog/bindings/document.lm2#L88554)
+- [`document.netcdf\ncmpi_get_var_double_all`](../../docs/core_catalog/bindings/document.lm2#L88554)
 
   **Форма вызова [`ncmpi_get_var_double_all`](../../docs/core_catalog/bindings/document.lm2#L88554):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_var_double_all(input_ncid input_varid input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_var_double_all(input_ncid input_varid input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1338) · [LMX adapter: document.lm2:88539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-88539) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -4583,12 +4583,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_var_float`](../../docs/core_catalog/bindings/document.lm2#L88583)
+- [`document.netcdf\ncmpi_get_var_float`](../../docs/core_catalog/bindings/document.lm2#L88583)
 
   **Форма вызова [`ncmpi_get_var_float`](../../docs/core_catalog/bindings/document.lm2#L88583):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_var_float(input_ncid input_varid input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_var_float(input_ncid input_varid input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1331) · [LMX adapter: document.lm2:88575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-88575) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -4599,12 +4599,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_var_float_all`](../../docs/core_catalog/bindings/document.lm2#L88590)
+- [`document.netcdf\ncmpi_get_var_float_all`](../../docs/core_catalog/bindings/document.lm2#L88590)
 
   **Форма вызова [`ncmpi_get_var_float_all`](../../docs/core_catalog/bindings/document.lm2#L88590):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_var_float_all(input_ncid input_varid input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_var_float_all(input_ncid input_varid input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1333) · [LMX adapter: document.lm2:88575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-88575) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -4615,12 +4615,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_var_int`](../../docs/core_catalog/bindings/document.lm2#L88656)
+- [`document.netcdf\ncmpi_get_var_int`](../../docs/core_catalog/bindings/document.lm2#L88656)
 
   **Форма вызова [`ncmpi_get_var_int`](../../docs/core_catalog/bindings/document.lm2#L88656):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_var_int(input_ncid input_varid input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_var_int(input_ncid input_varid input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1326) · [LMX adapter: document.lm2:88648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-88648) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -4631,12 +4631,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_var_int_all`](../../docs/core_catalog/bindings/document.lm2#L88663)
+- [`document.netcdf\ncmpi_get_var_int_all`](../../docs/core_catalog/bindings/document.lm2#L88663)
 
   **Форма вызова [`ncmpi_get_var_int_all`](../../docs/core_catalog/bindings/document.lm2#L88663):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_var_int_all(input_ncid input_varid input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_var_int_all(input_ncid input_varid input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1328) · [LMX adapter: document.lm2:88648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-88648) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -4647,12 +4647,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_var_long`](../../docs/core_catalog/bindings/document.lm2#L93609)
+- [`document.netcdf\ncmpi_get_var_long`](../../docs/core_catalog/bindings/document.lm2#L93609)
 
   **Форма вызова [`ncmpi_get_var_long`](../../docs/core_catalog/bindings/document.lm2#L93609):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_var_long(input_ncid input_varid input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_var_long(input_ncid input_varid input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1389) · [LMX adapter: document.lm2:93601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-93601) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -4663,12 +4663,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_var_long_all`](../../docs/core_catalog/bindings/document.lm2#L93616)
+- [`document.netcdf\ncmpi_get_var_long_all`](../../docs/core_catalog/bindings/document.lm2#L93616)
 
   **Форма вызова [`ncmpi_get_var_long_all`](../../docs/core_catalog/bindings/document.lm2#L93616):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_var_long_all(input_ncid input_varid input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_var_long_all(input_ncid input_varid input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1391) · [LMX adapter: document.lm2:93601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-93601) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -4679,12 +4679,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_var_longlong`](../../docs/core_catalog/bindings/document.lm2#L93645)
+- [`document.netcdf\ncmpi_get_var_longlong`](../../docs/core_catalog/bindings/document.lm2#L93645)
 
   **Форма вызова [`ncmpi_get_var_longlong`](../../docs/core_catalog/bindings/document.lm2#L93645):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_var_longlong(input_ncid input_varid input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_var_longlong(input_ncid input_varid input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1341) · [LMX adapter: document.lm2:93637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-93637) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -4695,12 +4695,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_var_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L93652)
+- [`document.netcdf\ncmpi_get_var_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L93652)
 
   **Форма вызова [`ncmpi_get_var_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L93652):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_var_longlong_all(input_ncid input_varid input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_var_longlong_all(input_ncid input_varid input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1343) · [LMX adapter: document.lm2:93637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-93637) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -4711,12 +4711,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_var_schar`](../../docs/core_catalog/bindings/document.lm2#L93736)
+- [`document.netcdf\ncmpi_get_var_schar`](../../docs/core_catalog/bindings/document.lm2#L93736)
 
   **Форма вызова [`ncmpi_get_var_schar`](../../docs/core_catalog/bindings/document.lm2#L93736):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_var_schar(input_ncid input_varid input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_var_schar(input_ncid input_varid input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1316) · [LMX adapter: document.lm2:93728](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-93728) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -4727,12 +4727,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_var_schar_all`](../../docs/core_catalog/bindings/document.lm2#L93743)
+- [`document.netcdf\ncmpi_get_var_schar_all`](../../docs/core_catalog/bindings/document.lm2#L93743)
 
   **Форма вызова [`ncmpi_get_var_schar_all`](../../docs/core_catalog/bindings/document.lm2#L93743):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_var_schar_all(input_ncid input_varid input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_var_schar_all(input_ncid input_varid input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1318) · [LMX adapter: document.lm2:93728](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-93728) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -4743,12 +4743,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_var_short`](../../docs/core_catalog/bindings/document.lm2#L93772)
+- [`document.netcdf\ncmpi_get_var_short`](../../docs/core_catalog/bindings/document.lm2#L93772)
 
   **Форма вызова [`ncmpi_get_var_short`](../../docs/core_catalog/bindings/document.lm2#L93772):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_var_short(input_ncid input_varid input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_var_short(input_ncid input_varid input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1321) · [LMX adapter: document.lm2:93764](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-93764) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -4759,12 +4759,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_var_short_all`](../../docs/core_catalog/bindings/document.lm2#L93779)
+- [`document.netcdf\ncmpi_get_var_short_all`](../../docs/core_catalog/bindings/document.lm2#L93779)
 
   **Форма вызова [`ncmpi_get_var_short_all`](../../docs/core_catalog/bindings/document.lm2#L93779):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_var_short_all(input_ncid input_varid input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_var_short_all(input_ncid input_varid input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1323) · [LMX adapter: document.lm2:93764](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-93764) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -4775,12 +4775,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_var_text`](../../docs/core_catalog/bindings/document.lm2#L82069)
+- [`document.netcdf\ncmpi_get_var_text`](../../docs/core_catalog/bindings/document.lm2#L82069)
 
   **Форма вызова [`ncmpi_get_var_text`](../../docs/core_catalog/bindings/document.lm2#L82069):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_var_text(input_ncid input_varid input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_var_text(input_ncid input_varid input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1311) · [LMX adapter: document.lm2:82061](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-82061) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -4791,12 +4791,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_var_text_all`](../../docs/core_catalog/bindings/document.lm2#L82076)
+- [`document.netcdf\ncmpi_get_var_text_all`](../../docs/core_catalog/bindings/document.lm2#L82076)
 
   **Форма вызова [`ncmpi_get_var_text_all`](../../docs/core_catalog/bindings/document.lm2#L82076):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_var_text_all(input_ncid input_varid input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_var_text_all(input_ncid input_varid input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1313) · [LMX adapter: document.lm2:82061](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-82061) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -4807,12 +4807,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_var_uchar`](../../docs/core_catalog/bindings/document.lm2#L93808)
+- [`document.netcdf\ncmpi_get_var_uchar`](../../docs/core_catalog/bindings/document.lm2#L93808)
 
   **Форма вызова [`ncmpi_get_var_uchar`](../../docs/core_catalog/bindings/document.lm2#L93808):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_var_uchar(input_ncid input_varid input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_var_uchar(input_ncid input_varid input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1374) · [LMX adapter: document.lm2:93800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-93800) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -4823,12 +4823,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_var_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L93815)
+- [`document.netcdf\ncmpi_get_var_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L93815)
 
   **Форма вызова [`ncmpi_get_var_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L93815):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_var_uchar_all(input_ncid input_varid input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_var_uchar_all(input_ncid input_varid input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1376) · [LMX adapter: document.lm2:93800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-93800) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -4839,12 +4839,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_var_uint`](../../docs/core_catalog/bindings/document.lm2#L93844)
+- [`document.netcdf\ncmpi_get_var_uint`](../../docs/core_catalog/bindings/document.lm2#L93844)
 
   **Форма вызова [`ncmpi_get_var_uint`](../../docs/core_catalog/bindings/document.lm2#L93844):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_var_uint(input_ncid input_varid input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_var_uint(input_ncid input_varid input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1384) · [LMX adapter: document.lm2:93836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-93836) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -4855,12 +4855,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_var_uint_all`](../../docs/core_catalog/bindings/document.lm2#L93851)
+- [`document.netcdf\ncmpi_get_var_uint_all`](../../docs/core_catalog/bindings/document.lm2#L93851)
 
   **Форма вызова [`ncmpi_get_var_uint_all`](../../docs/core_catalog/bindings/document.lm2#L93851):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_var_uint_all(input_ncid input_varid input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_var_uint_all(input_ncid input_varid input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1386) · [LMX adapter: document.lm2:93836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-93836) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -4871,12 +4871,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_var_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L93880)
+- [`document.netcdf\ncmpi_get_var_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L93880)
 
   **Форма вызова [`ncmpi_get_var_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L93880):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_var_ulonglong(input_ncid input_varid input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_var_ulonglong(input_ncid input_varid input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1394) · [LMX adapter: document.lm2:93872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-93872) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -4887,12 +4887,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_var_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L93887)
+- [`document.netcdf\ncmpi_get_var_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L93887)
 
   **Форма вызова [`ncmpi_get_var_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L93887):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_var_ulonglong_all(input_ncid input_varid input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_var_ulonglong_all(input_ncid input_varid input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1396) · [LMX adapter: document.lm2:93872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-93872) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -4903,12 +4903,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_var_ushort`](../../docs/core_catalog/bindings/document.lm2#L93916)
+- [`document.netcdf\ncmpi_get_var_ushort`](../../docs/core_catalog/bindings/document.lm2#L93916)
 
   **Форма вызова [`ncmpi_get_var_ushort`](../../docs/core_catalog/bindings/document.lm2#L93916):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_var_ushort(input_ncid input_varid input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_var_ushort(input_ncid input_varid input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1379) · [LMX adapter: document.lm2:93908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-93908) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -4919,12 +4919,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_var_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L93923)
+- [`document.netcdf\ncmpi_get_var_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L93923)
 
   **Форма вызова [`ncmpi_get_var_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L93923):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_var_ushort_all(input_ncid input_varid input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_var_ushort_all(input_ncid input_varid input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1381) · [LMX adapter: document.lm2:93908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-93908) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -4935,12 +4935,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_var`](../../docs/core_catalog/bindings/document.lm2#L82044)
+- [`document.netcdf\ncmpi_iget_var`](../../docs/core_catalog/bindings/document.lm2#L82044)
 
   **Форма вызова [`ncmpi_iget_var`](../../docs/core_catalog/bindings/document.lm2#L82044):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_var(input_ncid input_varid input_ip input_bufcount input_buftype input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_var(input_ncid input_varid input_ip input_bufcount input_buftype input_req)
   ```
 
   Источник: [pnetcdf.h.in:2563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2563) · [LMX adapter: document.lm2:82027](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-82027) · [var_getput.m4:376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/var_getput.m4#L376)
@@ -4951,12 +4951,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_var_double`](../../docs/core_catalog/bindings/document.lm2#L88570)
+- [`document.netcdf\ncmpi_iget_var_double`](../../docs/core_catalog/bindings/document.lm2#L88570)
 
   **Форма вызова [`ncmpi_iget_var_double`](../../docs/core_catalog/bindings/document.lm2#L88570):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_var_double(input_ncid input_varid input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_var_double(input_ncid input_varid input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:2582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2582) · [LMX adapter: document.lm2:88559](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-88559) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -4967,12 +4967,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_var_float`](../../docs/core_catalog/bindings/document.lm2#L88606)
+- [`document.netcdf\ncmpi_iget_var_float`](../../docs/core_catalog/bindings/document.lm2#L88606)
 
   **Форма вызова [`ncmpi_iget_var_float`](../../docs/core_catalog/bindings/document.lm2#L88606):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_var_float(input_ncid input_varid input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_var_float(input_ncid input_varid input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:2579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2579) · [LMX adapter: document.lm2:88595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-88595) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -4983,12 +4983,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_var_int`](../../docs/core_catalog/bindings/document.lm2#L93177)
+- [`document.netcdf\ncmpi_iget_var_int`](../../docs/core_catalog/bindings/document.lm2#L93177)
 
   **Форма вызова [`ncmpi_iget_var_int`](../../docs/core_catalog/bindings/document.lm2#L93177):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_var_int(input_ncid input_varid input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_var_int(input_ncid input_varid input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:2576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2576) · [LMX adapter: document.lm2:93167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-93167) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -4999,12 +4999,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_var_long`](../../docs/core_catalog/bindings/document.lm2#L93632)
+- [`document.netcdf\ncmpi_iget_var_long`](../../docs/core_catalog/bindings/document.lm2#L93632)
 
   **Форма вызова [`ncmpi_iget_var_long`](../../docs/core_catalog/bindings/document.lm2#L93632):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_var_long(input_ncid input_varid input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_var_long(input_ncid input_varid input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:2641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2641) · [LMX adapter: document.lm2:93621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-93621) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -5015,12 +5015,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_var_longlong`](../../docs/core_catalog/bindings/document.lm2#L93668)
+- [`document.netcdf\ncmpi_iget_var_longlong`](../../docs/core_catalog/bindings/document.lm2#L93668)
 
   **Форма вызова [`ncmpi_iget_var_longlong`](../../docs/core_catalog/bindings/document.lm2#L93668):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_var_longlong(input_ncid input_varid input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_var_longlong(input_ncid input_varid input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:2585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2585) · [LMX adapter: document.lm2:93657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-93657) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -5031,12 +5031,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_var_schar`](../../docs/core_catalog/bindings/document.lm2#L93759)
+- [`document.netcdf\ncmpi_iget_var_schar`](../../docs/core_catalog/bindings/document.lm2#L93759)
 
   **Форма вызова [`ncmpi_iget_var_schar`](../../docs/core_catalog/bindings/document.lm2#L93759):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_var_schar(input_ncid input_varid input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_var_schar(input_ncid input_varid input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:2567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2567) · [LMX adapter: document.lm2:93748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-93748) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -5047,12 +5047,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_var_short`](../../docs/core_catalog/bindings/document.lm2#L93795)
+- [`document.netcdf\ncmpi_iget_var_short`](../../docs/core_catalog/bindings/document.lm2#L93795)
 
   **Форма вызова [`ncmpi_iget_var_short`](../../docs/core_catalog/bindings/document.lm2#L93795):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_var_short(input_ncid input_varid input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_var_short(input_ncid input_varid input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:2573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2573) · [LMX adapter: document.lm2:93784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-93784) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -5063,12 +5063,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_var_text`](../../docs/core_catalog/bindings/document.lm2#L82119)
+- [`document.netcdf\ncmpi_iget_var_text`](../../docs/core_catalog/bindings/document.lm2#L82119)
 
   **Форма вызова [`ncmpi_iget_var_text`](../../docs/core_catalog/bindings/document.lm2#L82119):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_var_text(input_ncid input_varid input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_var_text(input_ncid input_varid input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:2570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2570) · [LMX adapter: document.lm2:82108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-82108) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -5079,12 +5079,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_var_uchar`](../../docs/core_catalog/bindings/document.lm2#L93831)
+- [`document.netcdf\ncmpi_iget_var_uchar`](../../docs/core_catalog/bindings/document.lm2#L93831)
 
   **Форма вызова [`ncmpi_iget_var_uchar`](../../docs/core_catalog/bindings/document.lm2#L93831):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_var_uchar(input_ncid input_varid input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_var_uchar(input_ncid input_varid input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:2632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2632) · [LMX adapter: document.lm2:93820](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-93820) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -5095,12 +5095,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_var_uint`](../../docs/core_catalog/bindings/document.lm2#L93867)
+- [`document.netcdf\ncmpi_iget_var_uint`](../../docs/core_catalog/bindings/document.lm2#L93867)
 
   **Форма вызова [`ncmpi_iget_var_uint`](../../docs/core_catalog/bindings/document.lm2#L93867):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_var_uint(input_ncid input_varid input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_var_uint(input_ncid input_varid input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:2638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2638) · [LMX adapter: document.lm2:93856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-93856) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -5111,12 +5111,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_var_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L93903)
+- [`document.netcdf\ncmpi_iget_var_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L93903)
 
   **Форма вызова [`ncmpi_iget_var_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L93903):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_var_ulonglong(input_ncid input_varid input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_var_ulonglong(input_ncid input_varid input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:2644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2644) · [LMX adapter: document.lm2:93892](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-93892) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -5127,12 +5127,12 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_iget_var_ushort`](../../docs/core_catalog/bindings/document.lm2#L93939)
+- [`document.netcdf\ncmpi_iget_var_ushort`](../../docs/core_catalog/bindings/document.lm2#L93939)
 
   **Форма вызова [`ncmpi_iget_var_ushort`](../../docs/core_catalog/bindings/document.lm2#L93939):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_iget_var_ushort(input_ncid input_varid input_ip input_req)
+  document.netcdf\pnetcdf\ncmpi_iget_var_ushort(input_ncid input_varid input_ip input_req)
   ```
 
   Источник: [pnetcdf.h.in:2635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-2635) · [LMX adapter: document.lm2:93928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-93928) · [pnetcdf.m4:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L900)
@@ -5152,7 +5152,7 @@ imap задаёт расстояния между элементами по ос
 | `vlen_element`, `len`, `data`, `typeid1` | Variable-length значение, число его элементов и данные. get_vlen_element читает содержимое, put_vlen_element формирует значение заданного типа. |
 | `arg1`, `arg2`, `arg3`, `arg4`, `arg5` | В сигнатурах NC_NOTNC4_get/put_vlen_element позиции arg1–5 соответствуют ncid, typeid1, vlen_element, len и data. У get len передаётся как место результата, у put — как число элементов. |
 
-- [`document\netcdf\NC_NOTNC4_get_vlen_element`](../../docs/core_catalog/bindings/document.lm2#L74682)
+- [`document.netcdf\NC_NOTNC4_get_vlen_element`](../../docs/core_catalog/bindings/document.lm2#L74682)
 
   Не реализовано для таблицы отправки.
 
@@ -5161,7 +5161,7 @@ imap задаёт расстояния между элементами по ос
   **Форма вызова [`NC_NOTNC4_get_vlen_element`](../../docs/core_catalog/bindings/document.lm2#L74682):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_get_vlen_element(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+  document.netcdf\netcdf\NC_NOTNC4_get_vlen_element(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   <a id="worked-capi_e0c5f9110dca339a"></a>
@@ -5171,7 +5171,7 @@ imap задаёт расстояния между элементами по ос
 
   ```lm2
   int:
-      status := document\netcdf\netcdf\NC_NOTNC4_get_vlen_element(fileId typeId element lengthAddress buffer)
+      status := document.netcdf\netcdf\NC_NOTNC4_get_vlen_element(fileId typeId element lengthAddress buffer)
       unsupported := status = -111
   ```
 
@@ -5187,7 +5187,7 @@ imap задаёт расстояния между элементами по ос
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_vlen_element`](../../docs/core_catalog/bindings/document.lm2#L74700)
+- [`document.netcdf\nc_get_vlen_element`](../../docs/core_catalog/bindings/document.lm2#L74700)
 
   **Результат:** ::NC_NOERR Нет ошибок.
   ::NC_EBADID Неверный `ncid`.
@@ -5198,7 +5198,7 @@ imap задаёт расстояния между элементами по ос
   **Форма вызова [`nc_get_vlen_element`](../../docs/core_catalog/bindings/document.lm2#L74700):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_vlen_element(input_ncid input_typeid1 input_vlen_element input_len input_data)
+  document.netcdf\netcdf\nc_get_vlen_element(input_ncid input_typeid1 input_vlen_element input_len input_data)
   ```
 
   **Реализация C:** [dvlen.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvlen.c&lang=ru#line-178)

@@ -9,10 +9,10 @@ A CPU tensor has dimensions 2 × 3 × 4. Count its elements for a linear travers
 
 ```lm2
 TensorElements:
-    samples :@tensor\mint\mt_tensor
+    samples :@tensor.mint\mt_tensor
     return: int
     run:
-        return: tensor\mint\mt_tensor_count_element(samples)
+        return: tensor.mint\mt_tensor_count_element(samples)
 ```
 
 There are 24 elements, with linear indices 0 through 23.
@@ -66,7 +66,7 @@ static inline mt_tensor * mt_adaptive_avg_pool_2d ( mt_tensor * x , int out_h , 
 **Call shape [`mt_adaptive_avg_pool_2d`](../tensor.lm2#L313):**
 
 ```lm2
-tensor\mint\mt_adaptive_avg_pool_2d(input_x input_out_h input_out_w)
+tensor.mint\mt_adaptive_avg_pool_2d(input_x input_out_h input_out_w)
 ```
 
 **Implementation in header:** [mint.h:765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-765) · [LMX adapter: tensor.lm2:298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-298)
@@ -104,7 +104,7 @@ static inline mt_tensor * mt_add ( mt_tensor * a , mt_tensor * b )
 **Call shape [`mt_add`](../tensor.lm2#L643):**
 
 ```lm2
-tensor\mint\mt_add(input_a input_b)
+tensor.mint\mt_add(input_a input_b)
 ```
 
 **Implementation in header:** [mint.h:1233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-1233) · [LMX adapter: tensor.lm2:631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-631)
@@ -143,7 +143,7 @@ static inline mt_tensor * mt_affine ( mt_tensor * x , mt_tensor * w , mt_tensor 
 **Call shape [`mt_affine`](../tensor.lm2#L823):**
 
 ```lm2
-tensor\mint\mt_affine(input_x input_w input_b)
+tensor.mint\mt_affine(input_x input_w input_b)
 ```
 
 **Implementation in header:** [mint.h:1249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-1249) · [LMX adapter: tensor.lm2:809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-809)
@@ -183,7 +183,7 @@ static inline mt_tensor * mt_avg_pool_2d ( mt_tensor * x , int kernel_size , int
 **Call shape [`mt_avg_pool_2d`](../tensor.lm2#L334):**
 
 ```lm2
-tensor\mint\mt_avg_pool_2d(input_x input_kernel_size input_stride input_pad)
+tensor.mint\mt_avg_pool_2d(input_x input_kernel_size input_stride input_pad)
 ```
 
 **Implementation in header:** [mint.h:1269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-1269) · [LMX adapter: tensor.lm2:318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-318)
@@ -222,7 +222,7 @@ static inline mt_tensor * mt_concat ( mt_tensor * * inputs , int num_inputs , in
 **Call shape [`mt_concat`](../tensor.lm2#L565):**
 
 ```lm2
-tensor\mint\mt_concat(input_inputs input_num_inputs input_axis)
+tensor.mint\mt_concat(input_inputs input_num_inputs input_axis)
 ```
 
 **Implementation in header:** [mint.h:1322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-1322) · [LMX adapter: tensor.lm2:551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-551)
@@ -265,7 +265,7 @@ static inline mt_tensor * mt_convolve_2d ( mt_tensor * x , mt_tensor * w , mt_te
 **Call shape [`mt_convolve_2d`](../tensor.lm2#L546):**
 
 ```lm2
-tensor\mint\mt_convolve_2d(input_x input_w input_b input_stride input_pads input_dilations input_group)
+tensor.mint\mt_convolve_2d(input_x input_w input_b input_stride input_pads input_dilations input_group)
 ```
 
 **Implementation in header:** [mint.h:1520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-1520) · [LMX adapter: tensor.lm2:526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-526)
@@ -303,7 +303,7 @@ static inline mt_tensor * mt_div ( mt_tensor * a , mt_tensor * b )
 **Call shape [`mt_div`](../tensor.lm2#L655):**
 
 ```lm2
-tensor\mint\mt_div(input_a input_b)
+tensor.mint\mt_div(input_a input_b)
 ```
 
 **Implementation in header:** [mint.h:1689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-1689) · [LMX adapter: tensor.lm2:631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-631)
@@ -340,7 +340,7 @@ static inline mt_tensor * mt_exp ( mt_tensor * a )
 **Call shape [`mt_exp`](../tensor.lm2#L627):**
 
 ```lm2
-tensor\mint\mt_exp(input_a)
+tensor.mint\mt_exp(input_a)
 ```
 
 <a id="worked-capi_4587ad6c4485d03e"></a>
@@ -349,7 +349,7 @@ tensor\mint\mt_exp(input_a)
 Save the address returned by `mt_exp` and check it before accessing the data.
 
 ```lm2
-address :@tensor\mint\mt_tensor tensor\mint\mt_exp(a)
+address :@tensor.mint\mt_tensor tensor.mint\mt_exp(a)
 hasAddress :int (address != 0)
 ```
 
@@ -389,7 +389,7 @@ static inline mt_tensor * mt_global_avg_pool_2d ( mt_tensor * x )
 **Call shape [`mt_global_avg_pool_2d`](../tensor.lm2#L805):**
 
 ```lm2
-tensor\mint\mt_global_avg_pool_2d(input_x)
+tensor.mint\mt_global_avg_pool_2d(input_x)
 ```
 
 **Implementation in header:** [mint.h:1696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-1696) · [LMX adapter: tensor.lm2:794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-794)
@@ -428,7 +428,7 @@ static inline mt_tensor * mt_image_resize ( mt_tensor * t , int target_height , 
 **Call shape [`mt_image_resize`](../tensor.lm2#L294):**
 
 ```lm2
-tensor\mint\mt_image_resize(input_t input_target_height input_target_width)
+tensor.mint\mt_image_resize(input_t input_target_height input_target_width)
 ```
 
 <a id="worked-capi_790bfbde82b171bc"></a>
@@ -437,7 +437,7 @@ tensor\mint\mt_image_resize(input_t input_target_height input_target_width)
 Save the address returned by `mt_image_resize` and check it before accessing the data.
 
 ```lm2
-address :@tensor\mint\mt_tensor tensor\mint\mt_image_resize(t target_height target_width)
+address :@tensor.mint\mt_tensor tensor.mint\mt_image_resize(t target_height target_width)
 hasAddress :int (address != 0)
 ```
 
@@ -477,7 +477,7 @@ static inline void mt_image_standardize ( mt_tensor * t , float * mu , float * s
 **Call shape [`mt_image_standardize`](../tensor.lm2#L421):**
 
 ```lm2
-tensor\mint\mt_image_standardize(input_t input_mu input_std)
+tensor.mint\mt_image_standardize(input_t input_mu input_std)
 ```
 
 **Implementation in header:** [mint.h:1798](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-1798) · [LMX adapter: tensor.lm2:408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-408)
@@ -517,7 +517,7 @@ static inline mt_tensor * mt_instance_normalize ( mt_tensor * t , mt_tensor * sc
 **Call shape [`mt_instance_normalize`](../tensor.lm2#L521):**
 
 ```lm2
-tensor\mint\mt_instance_normalize(input_t input_scale input_b input_epsilon)
+tensor.mint\mt_instance_normalize(input_t input_scale input_b input_epsilon)
 ```
 
 **Implementation in header:** [mint.h:1812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-1812) · [LMX adapter: tensor.lm2:506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-506)
@@ -545,7 +545,7 @@ static inline void mt_layer_debug_info ( mt_layer * l )
 **Call shape [`mt_layer_debug_info`](../tensor.lm2#L602):**
 
 ```lm2
-tensor\mint\mt_layer_debug_info(input_l)
+tensor.mint\mt_layer_debug_info(input_l)
 ```
 
 **Implementation in header:** [mint.h:4187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-4187) · [LMX adapter: tensor.lm2:597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-597)
@@ -575,7 +575,7 @@ static inline const char * mt_layer_kind_to_string ( mt_layer_kind kind )
 **Call shape [`mt_layer_kind_to_string`](../tensor.lm2#L575):**
 
 ```lm2
-tensor\mint\mt_layer_kind_to_string(input_kind)
+tensor.mint\mt_layer_kind_to_string(input_kind)
 ```
 
 <a id="worked-capi_6d1b16293d2ef2f6"></a>
@@ -584,7 +584,7 @@ tensor\mint\mt_layer_kind_to_string(input_kind)
 Save the address returned by `mt_layer_kind_to_string` and check it before accessing the data.
 
 ```lm2
-const: address :@char tensor\mint\mt_layer_kind_to_string(kind)
+const: address :@char tensor.mint\mt_layer_kind_to_string(kind)
 hasAddress :int (address != 0)
 ```
 
@@ -623,7 +623,7 @@ static inline void mt_leaky_relu_inplace ( mt_tensor * t , float alpha )
 **Call shape [`mt_leaky_relu_inplace`](../tensor.lm2#L140):**
 
 ```lm2
-tensor\mint\mt_leaky_relu_inplace(input_t input_alpha)
+tensor.mint\mt_leaky_relu_inplace(input_t input_alpha)
 ```
 
 **Implementation in header:** [mint.h:1869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-1869) · [LMX adapter: tensor.lm2:128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-128)
@@ -664,7 +664,7 @@ static inline mt_tensor * mt_local_response_norm ( mt_tensor * t , int size , fl
 **Call shape [`mt_local_response_norm`](../tensor.lm2#L218):**
 
 ```lm2
-tensor\mint\mt_local_response_norm(input_t input_size input_alpha input_beta input_k)
+tensor.mint\mt_local_response_norm(input_t input_size input_alpha input_beta input_k)
 ```
 
 **Implementation in header:** [mint.h:1875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-1875) · [LMX adapter: tensor.lm2:201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-201)
@@ -702,7 +702,7 @@ static inline mt_tensor * mt_matmul ( mt_tensor * a , mt_tensor * b )
 **Call shape [`mt_matmul`](../tensor.lm2#L667):**
 
 ```lm2
-tensor\mint\mt_matmul(input_a input_b)
+tensor.mint\mt_matmul(input_a input_b)
 ```
 
 <a id="worked-capi_0a4443a4477ca02f"></a>
@@ -711,7 +711,7 @@ tensor\mint\mt_matmul(input_a input_b)
 Save the address returned by `mt_matmul` and check it before accessing the data.
 
 ```lm2
-address :@tensor\mint\mt_tensor tensor\mint\mt_matmul(a b)
+address :@tensor.mint\mt_tensor tensor.mint\mt_matmul(a b)
 hasAddress :int (address != 0)
 ```
 
@@ -740,20 +740,20 @@ MintMatrixProduct:
             av := [1, 2, 3, 4]
             bv := [2, 0, 1, 2]
             expected := [4, 4, 10, 8]
-        @tensor\mint\mt_tensor:
-            a := tensor\mt_tensor_alloc_values(@shape[0] 2 @av[0])
-            b := tensor\mt_tensor_alloc_values(@shape[0] 2 @bv[0])
+        @tensor.mint\mt_tensor:
+            a := tensor.mt_tensor_alloc_values(@shape[0] 2 @av[0])
+            b := tensor.mt_tensor_alloc_values(@shape[0] 2 @bv[0])
         Standard\assert(a != 0 && b != 0)
-        out :@tensor\mint\mt_tensor tensor\mt_matmul(a b)
+        out :@tensor.mint\mt_tensor tensor.mt_matmul(a b)
         Standard\assert(out != 0)
         Standard\assert(out\ndim = 2 && out\shape[0] = 2 && out\shape[1] = 2)
         i :int 0
         while: i < 4
             Standard\assert(out\data[i] = expected[i])
             i := i + 1
-        tensor\mt_tensor_free(out)
-        tensor\mt_tensor_free(b)
-        tensor\mt_tensor_free(a)
+        tensor.mt_tensor_free(out)
+        tensor.mt_tensor_free(b)
+        tensor.mt_tensor_free(a)
         Standard\puts("matrix product = [[4, 4], [10, 8]]")
         return: 0
 ```
@@ -792,7 +792,7 @@ static inline mt_tensor * mt_max ( mt_tensor * input , int axis , int keep_dims 
 **Call shape [`mt_max`](../tensor.lm2#L237):**
 
 ```lm2
-tensor\mint\mt_max(input_input input_axis input_keep_dims)
+tensor.mint\mt_max(input_input input_axis input_keep_dims)
 ```
 
 <a id="worked-capi_e14346718031e20b"></a>
@@ -801,7 +801,7 @@ tensor\mint\mt_max(input_input input_axis input_keep_dims)
 Save the address returned by `mt_max` and check it before accessing the data.
 
 ```lm2
-address :@tensor\mint\mt_tensor tensor\mint\mt_max(input axis keep_dims)
+address :@tensor.mint\mt_tensor tensor.mint\mt_max(input axis keep_dims)
 hasAddress :int (address != 0)
 ```
 
@@ -844,7 +844,7 @@ static inline mt_tensor * mt_maxpool_2d ( mt_tensor * x , int kernel_size , int 
 **Call shape [`mt_maxpool_2d`](../tensor.lm2#L355):**
 
 ```lm2
-tensor\mint\mt_maxpool_2d(input_x input_kernel_size input_stride input_pads)
+tensor.mint\mt_maxpool_2d(input_x input_kernel_size input_stride input_pads)
 ```
 
 **Implementation in header:** [mint.h:2204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-2204) · [LMX adapter: tensor.lm2:338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-338)
@@ -883,7 +883,7 @@ static inline mt_tensor * mt_mean ( mt_tensor * input , int axis , int keep_dims
 **Call shape [`mt_mean`](../tensor.lm2#L250):**
 
 ```lm2
-tensor\mint\mt_mean(input_input input_axis input_keep_dims)
+tensor.mint\mt_mean(input_input input_axis input_keep_dims)
 ```
 
 **Implementation in header:** [mint.h:2433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-2433) · [LMX adapter: tensor.lm2:223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-223)
@@ -922,7 +922,7 @@ static inline mt_tensor * mt_min ( mt_tensor * input , int axis , int keep_dims 
 **Call shape [`mt_min`](../tensor.lm2#L263):**
 
 ```lm2
-tensor\mint\mt_min(input_input input_axis input_keep_dims)
+tensor.mint\mt_min(input_input input_axis input_keep_dims)
 ```
 
 **Implementation in header:** [mint.h:2448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-2448) · [LMX adapter: tensor.lm2:223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-223)
@@ -950,7 +950,7 @@ static inline void mt_model_free ( mt_model * model )
 **Call shape [`mt_model_free`](../tensor.lm2#L611):**
 
 ```lm2
-tensor\mint\mt_model_free(input_model)
+tensor.mint\mt_model_free(input_model)
 ```
 
 **Implementation in header:** [mint.h:3590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-3590) · [LMX adapter: tensor.lm2:607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-607)
@@ -981,7 +981,7 @@ static inline mt_tensor * mt_model_get_output ( mt_model * model , const char * 
 **Call shape [`mt_model_get_output`](../tensor.lm2#L96):**
 
 ```lm2
-tensor\mint\mt_model_get_output(input_model input_name)
+tensor.mint\mt_model_get_output(input_model input_name)
 ```
 
 **Implementation in header:** [mint.h:4105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-4105) · [LMX adapter: tensor.lm2:89](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-89)
@@ -1011,7 +1011,7 @@ static inline mt_model * mt_model_load ( const char * filename )
 **Call shape [`mt_model_load`](../tensor.lm2#L14):**
 
 ```lm2
-tensor\mint\mt_model_load(input_filename)
+tensor.mint\mt_model_load(input_filename)
 ```
 
 **Implementation in header:** [mint.h:3570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-3570) · [LMX adapter: tensor.lm2:9](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-9)
@@ -1041,7 +1041,7 @@ static inline void mt_model_run ( mt_model * model , void ( * callbak ) ( int la
 **Call shape [`mt_model_run`](../tensor.lm2#L123):**
 
 ```lm2
-tensor\mint\mt_model_run(input_model input_callbak input_data)
+tensor.mint\mt_model_run(input_model input_callbak input_data)
 ```
 
 **Implementation in header:** [mint.h:4120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-4120) · [LMX adapter: tensor.lm2:114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-114)
@@ -1071,7 +1071,7 @@ static inline void mt_model_set_input ( mt_model * model , const char * name , m
 **Call shape [`mt_model_set_input`](../tensor.lm2#L109):**
 
 ```lm2
-tensor\mint\mt_model_set_input(input_model input_name input_t)
+tensor.mint\mt_model_set_input(input_model input_name input_t)
 ```
 
 **Implementation in header:** [mint.h:4172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-4172) · [LMX adapter: tensor.lm2:101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-101)
@@ -1109,7 +1109,7 @@ static inline mt_tensor * mt_mul ( mt_tensor * a , mt_tensor * b )
 **Call shape [`mt_mul`](../tensor.lm2#L679):**
 
 ```lm2
-tensor\mint\mt_mul(input_a input_b)
+tensor.mint\mt_mul(input_a input_b)
 ```
 
 **Implementation in header:** [mint.h:2453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-2453) · [LMX adapter: tensor.lm2:631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-631)
@@ -1150,7 +1150,7 @@ static inline mt_tensor * mt_reduce ( mt_tensor * t , int axis , mt_reduce_func 
 **Call shape [`mt_reduce`](../tensor.lm2#L380):**
 
 ```lm2
-tensor\mint\mt_reduce(input_t input_axis input_reduce_op input_init_val input_keep_dims)
+tensor.mint\mt_reduce(input_t input_axis input_reduce_op input_init_val input_keep_dims)
 ```
 
 **Implementation in header:** [mint.h:2675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-2675) · [LMX adapter: tensor.lm2:360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-360)
@@ -1185,7 +1185,7 @@ static inline void mt_relu_inplace ( mt_tensor * t )
 **Call shape [`mt_relu_inplace`](../tensor.lm2#L735):**
 
 ```lm2
-tensor\mint\mt_relu_inplace(input_t)
+tensor.mint\mt_relu_inplace(input_t)
 ```
 
 <a id="worked-capi_2fee9d9ad6b51807"></a>
@@ -1195,7 +1195,7 @@ Count calls to `mt_relu_inplace` while processing the next item.
 
 ```lm2
 if: hasItem
-    tensor\mint\mt_relu_inplace(t)
+    tensor.mint\mt_relu_inplace(t)
     calls += 1
 ```
 
@@ -1233,7 +1233,7 @@ static inline void mt_sigmoid_inplace ( mt_tensor * t )
 **Call shape [`mt_sigmoid_inplace`](../tensor.lm2#L746):**
 
 ```lm2
-tensor\mint\mt_sigmoid_inplace(input_t)
+tensor.mint\mt_sigmoid_inplace(input_t)
 ```
 
 **Implementation in header:** [mint.h:2771](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-2771) · [LMX adapter: tensor.lm2:725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-725)
@@ -1271,7 +1271,7 @@ static inline mt_tensor * mt_softmax ( mt_tensor * input , int axis )
 **Call shape [`mt_softmax`](../tensor.lm2#L180):**
 
 ```lm2
-tensor\mint\mt_softmax(input_input input_axis)
+tensor.mint\mt_softmax(input_input input_axis)
 ```
 
 **Implementation in header:** [mint.h:2780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-2780) · [LMX adapter: tensor.lm2:167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-167)
@@ -1309,7 +1309,7 @@ static inline mt_tensor * mt_sub ( mt_tensor * a , mt_tensor * b )
 **Call shape [`mt_sub`](../tensor.lm2#L691):**
 
 ```lm2
-tensor\mint\mt_sub(input_a input_b)
+tensor.mint\mt_sub(input_a input_b)
 ```
 
 **Implementation in header:** [mint.h:2804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-2804) · [LMX adapter: tensor.lm2:631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-631)
@@ -1348,7 +1348,7 @@ static inline mt_tensor * mt_sum ( mt_tensor * input , int axis , int keep_dims 
 **Call shape [`mt_sum`](../tensor.lm2#L276):**
 
 ```lm2
-tensor\mint\mt_sum(input_input input_axis input_keep_dims)
+tensor.mint\mt_sum(input_input input_axis input_keep_dims)
 ```
 
 **Implementation in header:** [mint.h:2809](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-2809) · [LMX adapter: tensor.lm2:223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-223)
@@ -1386,7 +1386,7 @@ static inline mt_tensor * mt_tensor_alloc ( int * shape , int ndim )
 **Call shape [`mt_tensor_alloc`](../tensor.lm2#L32):**
 
 ```lm2
-tensor\mint\mt_tensor_alloc(input_shape input_ndim)
+tensor.mint\mt_tensor_alloc(input_shape input_ndim)
 ```
 
 **Implementation in header:** [mint.h:3185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-3185) · [LMX adapter: tensor.lm2:19](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-19)
@@ -1425,7 +1425,7 @@ static inline mt_tensor * mt_tensor_alloc_fill ( int * shape , int ndim , float 
 **Call shape [`mt_tensor_alloc_fill`](../tensor.lm2#L64):**
 
 ```lm2
-tensor\mint\mt_tensor_alloc_fill(input_shape input_ndim input_value)
+tensor.mint\mt_tensor_alloc_fill(input_shape input_ndim input_value)
 ```
 
 **Implementation in header:** [mint.h:3199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-3199) · [LMX adapter: tensor.lm2:49](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-49)
@@ -1463,7 +1463,7 @@ static inline mt_tensor * mt_tensor_alloc_random ( int * shape , int ndim )
 **Call shape [`mt_tensor_alloc_random`](../tensor.lm2#L44):**
 
 ```lm2
-tensor\mint\mt_tensor_alloc_random(input_shape input_ndim)
+tensor.mint\mt_tensor_alloc_random(input_shape input_ndim)
 ```
 
 **Implementation in header:** [mint.h:3217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-3217) · [LMX adapter: tensor.lm2:19](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-19)
@@ -1502,7 +1502,7 @@ static inline mt_tensor * mt_tensor_alloc_values ( int * shape , int ndim , floa
 **Call shape [`mt_tensor_alloc_values`](../tensor.lm2#L84):**
 
 ```lm2
-tensor\mint\mt_tensor_alloc_values(input_shape input_ndim input_values)
+tensor.mint\mt_tensor_alloc_values(input_shape input_ndim input_values)
 ```
 
 **Implementation in header:** [mint.h:3208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-3208) · [LMX adapter: tensor.lm2:69](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-69)
@@ -1539,7 +1539,7 @@ static inline mt_tensor * mt_tensor_clone ( mt_tensor * t )
 **Call shape [`mt_tensor_clone`](../tensor.lm2#L706):**
 
 ```lm2
-tensor\mint\mt_tensor_clone(input_t)
+tensor.mint\mt_tensor_clone(input_t)
 ```
 
 **Implementation in header:** [mint.h:744](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-744) · [LMX adapter: tensor.lm2:695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-695)
@@ -1576,7 +1576,7 @@ static inline int mt_tensor_count_element ( mt_tensor * t )
 **Call shape [`mt_tensor_count_element`](../tensor.lm2#L721):**
 
 ```lm2
-tensor\mint\mt_tensor_count_element(input_t)
+tensor.mint\mt_tensor_count_element(input_t)
 ```
 
 **Implementation in header:** [mint.h:748](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-748) · [LMX adapter: tensor.lm2:710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-710)
@@ -1611,7 +1611,7 @@ static inline void mt_tensor_debug_info ( mt_tensor * t )
 **Call shape [`mt_tensor_debug_info`](../tensor.lm2#L757):**
 
 ```lm2
-tensor\mint\mt_tensor_debug_info(input_t)
+tensor.mint\mt_tensor_debug_info(input_t)
 ```
 
 **Implementation in header:** [mint.h:3226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-3226) · [LMX adapter: tensor.lm2:725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-725)
@@ -1646,7 +1646,7 @@ static inline void mt_tensor_free ( mt_tensor * t )
 **Call shape [`mt_tensor_free`](../tensor.lm2#L768):**
 
 ```lm2
-tensor\mint\mt_tensor_free(input_t)
+tensor.mint\mt_tensor_free(input_t)
 ```
 
 <a id="worked-capi_71ba831c07f927f5"></a>
@@ -1656,7 +1656,7 @@ Finish using the resource once, even when control reaches this code repeatedly.
 
 ```lm2
 if: releasePending
-    tensor\mint\mt_tensor_free(t)
+    tensor.mint\mt_tensor_free(t)
     releasePending := 0
 ```
 
@@ -1696,7 +1696,7 @@ mt_tensor * mt_tensor_load_image ( char * filename )
 **Call shape [`mt_tensor_load_image`](../tensor.lm2#L592):**
 
 ```lm2
-tensor\mint\mt_tensor_load_image(input_filename)
+tensor.mint\mt_tensor_load_image(input_filename)
 ```
 
 <a id="worked-capi_2e17e0f214a978b2"></a>
@@ -1705,7 +1705,7 @@ tensor\mint\mt_tensor_load_image(input_filename)
 Save the address returned by `mt_tensor_load_image` and check it before accessing the data.
 
 ```lm2
-address :@tensor\mint\mt_tensor tensor\mint\mt_tensor_load_image(filename)
+address :@tensor.mint\mt_tensor tensor.mint\mt_tensor_load_image(filename)
 hasAddress :int (address != 0)
 ```
 
@@ -1747,7 +1747,7 @@ static inline mt_tensor * mt_tensor_pad ( mt_tensor * t , int * pads , mt_pad_mo
 **Call shape [`mt_tensor_pad`](../tensor.lm2#L478):**
 
 ```lm2
-tensor\mint\mt_tensor_pad(input_t input_pads input_mode)
+tensor.mint\mt_tensor_pad(input_t input_pads input_mode)
 ```
 
 <details>
@@ -1792,7 +1792,7 @@ static inline mt_tensor * mt_tensor_permute_dims ( mt_tensor * t , int * dims )
 **Call shape [`mt_tensor_permute_dims`](../tensor.lm2#L439):**
 
 ```lm2
-tensor\mint\mt_tensor_permute_dims(input_t input_dims)
+tensor.mint\mt_tensor_permute_dims(input_t input_dims)
 ```
 
 **Implementation in header:** [mint.h:2660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-2660) · [LMX adapter: tensor.lm2:426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-426)
@@ -1827,7 +1827,7 @@ static inline void mt_tensor_print ( mt_tensor * t )
 **Call shape [`mt_tensor_print`](../tensor.lm2#L779):**
 
 ```lm2
-tensor\mint\mt_tensor_print(input_t)
+tensor.mint\mt_tensor_print(input_t)
 ```
 
 **Implementation in header:** [mint.h:3035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-3035) · [LMX adapter: tensor.lm2:725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-725)
@@ -1864,7 +1864,7 @@ static inline void mt_tensor_reshape_inplace ( mt_tensor * t , int * new_shape ,
 **Call shape [`mt_tensor_reshape_inplace`](../tensor.lm2#L458):**
 
 ```lm2
-tensor\mint\mt_tensor_reshape_inplace(input_t input_new_shape input_new_ndim)
+tensor.mint\mt_tensor_reshape_inplace(input_t input_new_shape input_new_ndim)
 ```
 
 **Implementation in header:** [mint.h:3070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-3070) · [LMX adapter: tensor.lm2:444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-444)
@@ -1906,7 +1906,7 @@ static inline mt_tensor * mt_tensor_slice ( mt_tensor * t , int * starts , int *
 **Call shape [`mt_tensor_slice`](../tensor.lm2#L501):**
 
 ```lm2
-tensor\mint\mt_tensor_slice(input_t input_starts input_ends input_axes input_steps input_num_axes)
+tensor.mint\mt_tensor_slice(input_t input_starts input_ends input_axes input_steps input_num_axes)
 ```
 
 **Implementation in header:** [mint.h:2883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-2883) · [LMX adapter: tensor.lm2:483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-483)
@@ -1945,7 +1945,7 @@ static inline void mt_tensor_split ( mt_tensor * t , int axis , int * splits , i
 **Call shape [`mt_tensor_split`](../tensor.lm2#L403):**
 
 ```lm2
-tensor\mint\mt_tensor_split(input_t input_axis input_splits input_n_split input_out)
+tensor.mint\mt_tensor_split(input_t input_axis input_splits input_n_split input_out)
 ```
 
 **Implementation in header:** [mint.h:3095](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-3095) · [LMX adapter: tensor.lm2:385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-385)
@@ -1980,7 +1980,7 @@ static inline void mt_tensor_squeeze_inplace ( mt_tensor * t )
 **Call shape [`mt_tensor_squeeze_inplace`](../tensor.lm2#L790):**
 
 ```lm2
-tensor\mint\mt_tensor_squeeze_inplace(input_t)
+tensor.mint\mt_tensor_squeeze_inplace(input_t)
 ```
 
 **Implementation in header:** [mint.h:3160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-3160) · [LMX adapter: tensor.lm2:725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-725)
@@ -2016,7 +2016,7 @@ static inline void mt_tensor_unsqueeze_inplace ( mt_tensor * t , int axis )
 **Call shape [`mt_tensor_unsqueeze_inplace`](../tensor.lm2#L196):**
 
 ```lm2
-tensor\mint\mt_tensor_unsqueeze_inplace(input_t input_axis)
+tensor.mint\mt_tensor_unsqueeze_inplace(input_t input_axis)
 ```
 
 **Implementation in header:** [mint.h:3152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-3152) · [LMX adapter: tensor.lm2:184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-184)
@@ -2056,7 +2056,7 @@ static inline mt_tensor * mt_upsample ( mt_tensor * input , float x_scale , floa
 **Call shape [`mt_upsample`](../tensor.lm2#L162):**
 
 ```lm2
-tensor\mint\mt_upsample(input_input input_x_scale input_y_scale input_mode)
+tensor.mint\mt_upsample(input_input input_x_scale input_y_scale input_mode)
 ```
 
 **Implementation in header:** [mint.h:2813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-2813) · [LMX adapter: tensor.lm2:145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-145)

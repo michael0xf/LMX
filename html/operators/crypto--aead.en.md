@@ -30,12 +30,12 @@ This family combines encrypt/decrypt, detached forms and key, nonce and tag size
 | `ad`, `adlen` | Additional data is authenticated and supplied unchanged for decrypt. |
 | `mac`, `mlen_p`, `clen_p`, `maclen_p` | The MAC is 32 bytes. Combined form appends it to ciphertext; detached writes it separately to mac. Output pointers report written lengths. |
 
-- [`crypto\crypto_aead_aegis128l_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L6439)
+- [`crypto.crypto_aead_aegis128l_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L6439)
 
   **LMX example:**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aegis128l_abytes()
+  crypto.libsodium\crypto_aead_aegis128l_abytes()
   ```
 
   Expected result — `32`.
@@ -43,7 +43,7 @@ This family combines encrypt/decrypt, detached forms and key, nonce and tag size
   **Call shape [`crypto_aead_aegis128l_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L6439):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aegis128l_abytes()
+  crypto.libsodium\crypto_aead_aegis128l_abytes()
   ```
 
   **C implementation:** [aead_aegis128l.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=en#line-43)
@@ -56,12 +56,12 @@ This family combines encrypt/decrypt, detached forms and key, nonce and tag size
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_aegis128l_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5386)
+- [`crypto.crypto_aead_aegis128l_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5386)
 
   **Call shape [`crypto_aead_aegis128l_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5386):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aegis128l_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
+  crypto.libsodium\crypto_aead_aegis128l_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
   ```
 
   **C implementation:** [aead_aegis128l.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=en#line-84)
@@ -74,12 +74,12 @@ This family combines encrypt/decrypt, detached forms and key, nonce and tag size
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_aegis128l_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4873)
+- [`crypto.crypto_aead_aegis128l_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4873)
 
   **Call shape [`crypto_aead_aegis128l_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4873):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aegis128l_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
+  crypto.libsodium\crypto_aead_aegis128l_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
   ```
 
   **C implementation:** [aead_aegis128l.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=en#line-128)
@@ -92,12 +92,12 @@ This family combines encrypt/decrypt, detached forms and key, nonce and tag size
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_aegis128l_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5131)
+- [`crypto.crypto_aead_aegis128l_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5131)
 
   **Call shape [`crypto_aead_aegis128l_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5131):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aegis128l_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
+  crypto.libsodium\crypto_aead_aegis128l_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
   ```
 
   **C implementation:** [aead_aegis128l.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=en#line-61)
@@ -110,12 +110,12 @@ This family combines encrypt/decrypt, detached forms and key, nonce and tag size
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_aegis128l_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4983)
+- [`crypto.crypto_aead_aegis128l_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4983)
 
   **Call shape [`crypto_aead_aegis128l_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4983):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aegis128l_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
+  crypto.libsodium\crypto_aead_aegis128l_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
   ```
 
   **C implementation:** [aead_aegis128l.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=en#line-107)
@@ -128,12 +128,12 @@ This family combines encrypt/decrypt, detached forms and key, nonce and tag size
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_aegis128l_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6444)
+- [`crypto.crypto_aead_aegis128l_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6444)
 
   **Call shape [`crypto_aead_aegis128l_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6444):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aegis128l_keybytes()
+  crypto.libsodium\crypto_aead_aegis128l_keybytes()
   ```
 
   <a id="worked-capi_2154608646f83f89"></a>
@@ -142,7 +142,7 @@ This family combines encrypt/decrypt, detached forms and key, nonce and tag size
   How much space does a hexadecimal display of `crypto_aead_aegis128l_keybytes()` bytes take?
 
   ```lm2
-  size_t: bytes := crypto\libsodium\crypto_aead_aegis128l_keybytes(), hexDigits := bytes * 2
+  size_t: bytes := crypto.libsodium\crypto_aead_aegis128l_keybytes(), hexDigits := bytes * 2
   ```
 
   One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -157,12 +157,12 @@ This family combines encrypt/decrypt, detached forms and key, nonce and tag size
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_aegis128l_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8374)
+- [`crypto.crypto_aead_aegis128l_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8374)
 
   **Call shape [`crypto_aead_aegis128l_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8374):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aegis128l_keygen(input_k)
+  crypto.libsodium\crypto_aead_aegis128l_keygen(input_k)
   ```
 
   **C implementation:** [aead_aegis128l.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=en#line-55)
@@ -175,12 +175,12 @@ This family combines encrypt/decrypt, detached forms and key, nonce and tag size
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_aegis128l_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6449)
+- [`crypto.crypto_aead_aegis128l_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6449)
 
   **Call shape [`crypto_aead_aegis128l_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6449):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aegis128l_messagebytes_max()
+  crypto.libsodium\crypto_aead_aegis128l_messagebytes_max()
   ```
 
   **C implementation:** [aead_aegis128l.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=en#line-49)
@@ -193,12 +193,12 @@ This family combines encrypt/decrypt, detached forms and key, nonce and tag size
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_aegis128l_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6454)
+- [`crypto.crypto_aead_aegis128l_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6454)
 
   **Call shape [`crypto_aead_aegis128l_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6454):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aegis128l_npubbytes()
+  crypto.libsodium\crypto_aead_aegis128l_npubbytes()
   ```
 
   **C implementation:** [aead_aegis128l.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=en#line-37)
@@ -211,12 +211,12 @@ This family combines encrypt/decrypt, detached forms and key, nonce and tag size
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_aegis128l_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6459)
+- [`crypto.crypto_aead_aegis128l_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6459)
 
   **Call shape [`crypto_aead_aegis128l_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6459):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aegis128l_nsecbytes()
+  crypto.libsodium\crypto_aead_aegis128l_nsecbytes()
   ```
 
   **C implementation:** [aead_aegis128l.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=en#line-31)
@@ -238,7 +238,7 @@ A record holds 100 data bytes and an AEGIS-128L authentication tag. Ask the libr
 TaggedSize:
     return: size_t
     run:
-        tagLength :size_t crypto\libsodium\crypto_aead_aegis128l_abytes()
+        tagLength :size_t crypto.libsodium\crypto_aead_aegis128l_abytes()
         return: tagLength + 100
 ```
 
@@ -261,12 +261,12 @@ Family functions use the matching key, nonce and tag sizes of the selected algor
 | `ad`, `adlen` | Additional data is authenticated and supplied unchanged for decrypt. |
 | `mac`, `mlen_p`, `clen_p`, `maclen_p` | The MAC is 32 bytes. Combined form appends it to ciphertext; detached writes it separately to mac. Output pointers report written lengths. |
 
-- [`crypto\crypto_aead_aegis256_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L6464)
+- [`crypto.crypto_aead_aegis256_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L6464)
 
   **Call shape [`crypto_aead_aegis256_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L6464):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aegis256_abytes()
+  crypto.libsodium\crypto_aead_aegis256_abytes()
   ```
 
   <a id="worked-capi_dc13ee77f628a020"></a>
@@ -275,7 +275,7 @@ Family functions use the matching key, nonce and tag sizes of the selected algor
   How much space does a hexadecimal display of `crypto_aead_aegis256_abytes()` bytes take?
 
   ```lm2
-  size_t: bytes := crypto\libsodium\crypto_aead_aegis256_abytes(), hexDigits := bytes * 2
+  size_t: bytes := crypto.libsodium\crypto_aead_aegis256_abytes(), hexDigits := bytes * 2
   ```
 
   One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -290,12 +290,12 @@ Family functions use the matching key, nonce and tag sizes of the selected algor
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_aegis256_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5401)
+- [`crypto.crypto_aead_aegis256_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5401)
 
   **Call shape [`crypto_aead_aegis256_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5401):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aegis256_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
+  crypto.libsodium\crypto_aead_aegis256_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
   ```
 
   **C implementation:** [aead_aegis256.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis256%2Faead_aegis256.c&lang=en#line-84)
@@ -308,12 +308,12 @@ Family functions use the matching key, nonce and tag sizes of the selected algor
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_aegis256_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4889)
+- [`crypto.crypto_aead_aegis256_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4889)
 
   **Call shape [`crypto_aead_aegis256_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4889):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aegis256_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
+  crypto.libsodium\crypto_aead_aegis256_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
   ```
 
   **C implementation:** [aead_aegis256.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis256%2Faead_aegis256.c&lang=en#line-128)
@@ -326,12 +326,12 @@ Family functions use the matching key, nonce and tag sizes of the selected algor
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_aegis256_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5147)
+- [`crypto.crypto_aead_aegis256_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5147)
 
   **Call shape [`crypto_aead_aegis256_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5147):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aegis256_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
+  crypto.libsodium\crypto_aead_aegis256_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
   ```
 
   **C implementation:** [aead_aegis256.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis256%2Faead_aegis256.c&lang=en#line-61)
@@ -344,12 +344,12 @@ Family functions use the matching key, nonce and tag sizes of the selected algor
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_aegis256_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L5002)
+- [`crypto.crypto_aead_aegis256_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L5002)
 
   **Call shape [`crypto_aead_aegis256_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L5002):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aegis256_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
+  crypto.libsodium\crypto_aead_aegis256_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
   ```
 
   **C implementation:** [aead_aegis256.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis256%2Faead_aegis256.c&lang=en#line-107)
@@ -362,12 +362,12 @@ Family functions use the matching key, nonce and tag sizes of the selected algor
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_aegis256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6469)
+- [`crypto.crypto_aead_aegis256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6469)
 
   **Call shape [`crypto_aead_aegis256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6469):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aegis256_keybytes()
+  crypto.libsodium\crypto_aead_aegis256_keybytes()
   ```
 
   **C implementation:** [aead_aegis256.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis256%2Faead_aegis256.c&lang=en#line-25)
@@ -380,12 +380,12 @@ Family functions use the matching key, nonce and tag sizes of the selected algor
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_aegis256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8384)
+- [`crypto.crypto_aead_aegis256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8384)
 
   **Call shape [`crypto_aead_aegis256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8384):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aegis256_keygen(input_k)
+  crypto.libsodium\crypto_aead_aegis256_keygen(input_k)
   ```
 
   **C implementation:** [aead_aegis256.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis256%2Faead_aegis256.c&lang=en#line-55)
@@ -398,12 +398,12 @@ Family functions use the matching key, nonce and tag sizes of the selected algor
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_aegis256_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6474)
+- [`crypto.crypto_aead_aegis256_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6474)
 
   **Call shape [`crypto_aead_aegis256_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6474):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aegis256_messagebytes_max()
+  crypto.libsodium\crypto_aead_aegis256_messagebytes_max()
   ```
 
   **C implementation:** [aead_aegis256.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis256%2Faead_aegis256.c&lang=en#line-49)
@@ -416,12 +416,12 @@ Family functions use the matching key, nonce and tag sizes of the selected algor
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_aegis256_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6479)
+- [`crypto.crypto_aead_aegis256_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6479)
 
   **Call shape [`crypto_aead_aegis256_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6479):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aegis256_npubbytes()
+  crypto.libsodium\crypto_aead_aegis256_npubbytes()
   ```
 
   **C implementation:** [aead_aegis256.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis256%2Faead_aegis256.c&lang=en#line-37)
@@ -434,12 +434,12 @@ Family functions use the matching key, nonce and tag sizes of the selected algor
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_aegis256_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6484)
+- [`crypto.crypto_aead_aegis256_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6484)
 
   **Call shape [`crypto_aead_aegis256_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6484):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aegis256_nsecbytes()
+  crypto.libsodium\crypto_aead_aegis256_nsecbytes()
   ```
 
   **C implementation:** [aead_aegis256.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis256%2Faead_aegis256.c&lang=en#line-31)
@@ -467,12 +467,12 @@ State associates the key, nonce and additional data with the encrypted message.
 | `input_len`, `input_length` | Input byte count for the current CCM/GCM update call. |
 | `verbose` | A nonzero value enables self-test result output. |
 
-- [`crypto\crypto_aead_aes256gcm_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L6489)
+- [`crypto.crypto_aead_aes256gcm_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L6489)
 
   **Call shape [`crypto_aead_aes256gcm_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L6489):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aes256gcm_abytes()
+  crypto.libsodium\crypto_aead_aes256gcm_abytes()
   ```
 
   **C implementation:** [aead_aes256gcm.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=en#line-27)
@@ -485,14 +485,14 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_aes256gcm_beforenm`](../../docs/core_catalog/bindings/crypto.lm2#L2601)
+- [`crypto.crypto_aead_aes256gcm_beforenm`](../../docs/core_catalog/bindings/crypto.lm2#L2601)
 
   -- Precomputation interface --
 
   **Call shape [`crypto_aead_aes256gcm_beforenm`](../../docs/core_catalog/bindings/crypto.lm2#L2601):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aes256gcm_beforenm(input_ctx_ input_k)
+  crypto.libsodium\crypto_aead_aes256gcm_beforenm(input_ctx_ input_k)
   ```
 
   **C implementation — source variants:** [aead_aes256gcm.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=en#line-100) · [aead_aes256gcm_aesni.c:720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faesni%2Faead_aes256gcm_aesni.c&lang=en#line-720) · [aead_aes256gcm_armcrypto.c:772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Farmcrypto%2Faead_aes256gcm_armcrypto.c&lang=en#line-772)
@@ -505,12 +505,12 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_aes256gcm_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5416)
+- [`crypto.crypto_aead_aes256gcm_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5416)
 
   **Call shape [`crypto_aead_aes256gcm_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5416):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aes256gcm_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
+  crypto.libsodium\crypto_aead_aes256gcm_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
   ```
 
   **C implementation — source variants:** [aead_aes256gcm.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=en#line-90) · [aead_aes256gcm_aesni.c:989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faesni%2Faead_aes256gcm_aesni.c&lang=en#line-989) · [aead_aes256gcm_armcrypto.c:1041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Farmcrypto%2Faead_aes256gcm_armcrypto.c&lang=en#line-1041)
@@ -523,12 +523,12 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_aes256gcm_decrypt_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L5359)
+- [`crypto.crypto_aead_aes256gcm_decrypt_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L5359)
 
   **Call shape [`crypto_aead_aes256gcm_decrypt_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L5359):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aes256gcm_decrypt_afternm(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_ctx_)
+  crypto.libsodium\crypto_aead_aes256gcm_decrypt_afternm(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_ctx_)
   ```
 
   **C implementation — source variants:** [aead_aes256gcm.c:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=en#line-141) · [aead_aes256gcm_aesni.c:943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faesni%2Faead_aes256gcm_aesni.c&lang=en#line-943) · [aead_aes256gcm_armcrypto.c:995](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Farmcrypto%2Faead_aes256gcm_armcrypto.c&lang=en#line-995)
@@ -541,12 +541,12 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_aes256gcm_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4905)
+- [`crypto.crypto_aead_aes256gcm_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4905)
 
   **Call shape [`crypto_aead_aes256gcm_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4905):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aes256gcm_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
+  crypto.libsodium\crypto_aead_aes256gcm_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
   ```
 
   **C implementation — source variants:** [aead_aes256gcm.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=en#line-79) · [aead_aes256gcm_aesni.c:966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faesni%2Faead_aes256gcm_aesni.c&lang=en#line-966) · [aead_aes256gcm_armcrypto.c:1018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Farmcrypto%2Faead_aes256gcm_armcrypto.c&lang=en#line-1018)
@@ -559,12 +559,12 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_aes256gcm_decrypt_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4790)
+- [`crypto.crypto_aead_aes256gcm_decrypt_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4790)
 
   **Call shape [`crypto_aead_aes256gcm_decrypt_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4790):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aes256gcm_decrypt_detached_afternm(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_ctx_)
+  crypto.libsodium\crypto_aead_aes256gcm_decrypt_detached_afternm(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_ctx_)
   ```
 
   **C implementation — source variants:** [aead_aes256gcm.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=en#line-130) · [aead_aes256gcm_aesni.c:898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faesni%2Faead_aes256gcm_aesni.c&lang=en#line-898) · [aead_aes256gcm_armcrypto.c:950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Farmcrypto%2Faead_aes256gcm_armcrypto.c&lang=en#line-950)
@@ -577,12 +577,12 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_aes256gcm_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5163)
+- [`crypto.crypto_aead_aes256gcm_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5163)
 
   **Call shape [`crypto_aead_aes256gcm_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5163):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aes256gcm_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
+  crypto.libsodium\crypto_aead_aes256gcm_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
   ```
 
   **C implementation — source variants:** [aead_aes256gcm.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=en#line-69) · [aead_aes256gcm_aesni.c:779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faesni%2Faead_aes256gcm_aesni.c&lang=en#line-779) · [aead_aes256gcm_armcrypto.c:831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Farmcrypto%2Faead_aes256gcm_armcrypto.c&lang=en#line-831)
@@ -595,12 +595,12 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_aes256gcm_encrypt_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L5236)
+- [`crypto.crypto_aead_aes256gcm_encrypt_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L5236)
 
   **Call shape [`crypto_aead_aes256gcm_encrypt_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L5236):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aes256gcm_encrypt_afternm(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_ctx_)
+  crypto.libsodium\crypto_aead_aes256gcm_encrypt_afternm(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_ctx_)
   ```
 
   **C implementation — source variants:** [aead_aes256gcm.c:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=en#line-119) · [aead_aes256gcm_aesni.c:819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faesni%2Faead_aes256gcm_aesni.c&lang=en#line-819) · [aead_aes256gcm_armcrypto.c:871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Farmcrypto%2Faead_aes256gcm_armcrypto.c&lang=en#line-871)
@@ -613,12 +613,12 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_aes256gcm_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L5021)
+- [`crypto.crypto_aead_aes256gcm_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L5021)
 
   **Call shape [`crypto_aead_aes256gcm_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L5021):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aes256gcm_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
+  crypto.libsodium\crypto_aead_aes256gcm_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
   ```
 
   **C implementation — source variants:** [aead_aes256gcm.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=en#line-58) · [aead_aes256gcm_aesni.c:797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faesni%2Faead_aes256gcm_aesni.c&lang=en#line-797) · [aead_aes256gcm_armcrypto.c:849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Farmcrypto%2Faead_aes256gcm_armcrypto.c&lang=en#line-849)
@@ -631,12 +631,12 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_aes256gcm_encrypt_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L5104)
+- [`crypto.crypto_aead_aes256gcm_encrypt_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L5104)
 
   **Call shape [`crypto_aead_aes256gcm_encrypt_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L5104):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aes256gcm_encrypt_detached_afternm(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_ctx_)
+  crypto.libsodium\crypto_aead_aes256gcm_encrypt_detached_afternm(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_ctx_)
   ```
 
   **C implementation — source variants:** [aead_aes256gcm.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=en#line-107) · [aead_aes256gcm_aesni.c:737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faesni%2Faead_aes256gcm_aesni.c&lang=en#line-737) · [aead_aes256gcm_armcrypto.c:789](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Farmcrypto%2Faead_aes256gcm_armcrypto.c&lang=en#line-789)
@@ -649,12 +649,12 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_aes256gcm_is_available`](../../docs/core_catalog/bindings/crypto.lm2#L6401)
+- [`crypto.crypto_aead_aes256gcm_is_available`](../../docs/core_catalog/bindings/crypto.lm2#L6401)
 
   **Call shape [`crypto_aead_aes256gcm_is_available`](../../docs/core_catalog/bindings/crypto.lm2#L6401):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aes256gcm_is_available()
+  crypto.libsodium\crypto_aead_aes256gcm_is_available()
   ```
 
   **C implementation — source variants:** [aead_aes256gcm.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=en#line-152) · [aead_aes256gcm_aesni.c:1011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faesni%2Faead_aes256gcm_aesni.c&lang=en#line-1011) · [aead_aes256gcm_armcrypto.c:1063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Farmcrypto%2Faead_aes256gcm_armcrypto.c&lang=en#line-1063)
@@ -667,12 +667,12 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_aes256gcm_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6494)
+- [`crypto.crypto_aead_aes256gcm_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6494)
 
   **Call shape [`crypto_aead_aes256gcm_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6494):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aes256gcm_keybytes()
+  crypto.libsodium\crypto_aead_aes256gcm_keybytes()
   ```
 
   **C implementation:** [aead_aes256gcm.c:9](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=en#line-9)
@@ -685,12 +685,12 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_aes256gcm_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8394)
+- [`crypto.crypto_aead_aes256gcm_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8394)
 
   **Call shape [`crypto_aead_aes256gcm_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8394):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aes256gcm_keygen(input_k)
+  crypto.libsodium\crypto_aead_aes256gcm_keygen(input_k)
   ```
 
   **C implementation:** [aead_aes256gcm.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=en#line-45)
@@ -703,12 +703,12 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_aes256gcm_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6499)
+- [`crypto.crypto_aead_aes256gcm_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6499)
 
   **Call shape [`crypto_aead_aes256gcm_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6499):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aes256gcm_messagebytes_max()
+  crypto.libsodium\crypto_aead_aes256gcm_messagebytes_max()
   ```
 
   **C implementation:** [aead_aes256gcm.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=en#line-39)
@@ -721,12 +721,12 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_aes256gcm_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6504)
+- [`crypto.crypto_aead_aes256gcm_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6504)
 
   **Call shape [`crypto_aead_aes256gcm_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6504):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aes256gcm_npubbytes()
+  crypto.libsodium\crypto_aead_aes256gcm_npubbytes()
   ```
 
   **C implementation:** [aead_aes256gcm.c:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=en#line-21)
@@ -739,12 +739,12 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_aes256gcm_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6509)
+- [`crypto.crypto_aead_aes256gcm_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6509)
 
   **Call shape [`crypto_aead_aes256gcm_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6509):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aes256gcm_nsecbytes()
+  crypto.libsodium\crypto_aead_aes256gcm_nsecbytes()
   ```
 
   **C implementation:** [aead_aes256gcm.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=en#line-15)
@@ -757,12 +757,12 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_aes256gcm_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6514)
+- [`crypto.crypto_aead_aes256gcm_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6514)
 
   **Call shape [`crypto_aead_aes256gcm_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6514):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aes256gcm_statebytes()
+  crypto.libsodium\crypto_aead_aes256gcm_statebytes()
   ```
 
   **C implementation:** [aead_aes256gcm.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=en#line-33)
@@ -775,7 +775,7 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_ccm_auth_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L14239)
+- [`crypto.mbedtls_ccm_auth_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L14239)
 
   This function performs a CCM authenticated decryption of a buffer.
 
@@ -786,7 +786,7 @@ State associates the key, nonce and additional data with the encrypted message.
   **Call shape [`mbedtls_ccm_auth_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L14239):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ccm_auth_decrypt(input_ctx input_length input_iv input_iv_len input_ad input_ad_len input_input input_output input_tag input_tag_len)
+  crypto.mbedtls\mbedtls_ccm_auth_decrypt(input_ctx input_length input_iv input_iv_len input_ad input_ad_len input_input input_output input_tag input_tag_len)
   ```
 
   **C implementation:** [ccm.c:633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fccm.c&lang=en#line-633)
@@ -799,7 +799,7 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_ccm_encrypt_and_tag`](../../docs/core_catalog/bindings/crypto.lm2#L14299)
+- [`crypto.mbedtls_ccm_encrypt_and_tag`](../../docs/core_catalog/bindings/crypto.lm2#L14299)
 
   This function encrypts a buffer using CCM.
 
@@ -809,7 +809,7 @@ State associates the key, nonce and additional data with the encrypted message.
   **Call shape [`mbedtls_ccm_encrypt_and_tag`](../../docs/core_catalog/bindings/crypto.lm2#L14299):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ccm_encrypt_and_tag(input_ctx input_length input_iv input_iv_len input_ad input_ad_len input_input input_output input_tag input_tag_len)
+  crypto.mbedtls\mbedtls_ccm_encrypt_and_tag(input_ctx input_length input_iv input_iv_len input_ad input_ad_len input_input input_output input_tag input_tag_len)
   ```
 
   <details>
@@ -834,7 +834,7 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_ccm_finish`](../../docs/core_catalog/bindings/crypto.lm2#L14201)
+- [`crypto.mbedtls_ccm_finish`](../../docs/core_catalog/bindings/crypto.lm2#L14201)
 
   This function finishes the CCM operation and generates the authentication tag.
 
@@ -844,7 +844,7 @@ State associates the key, nonce and additional data with the encrypted message.
   **Call shape [`mbedtls_ccm_finish`](../../docs/core_catalog/bindings/crypto.lm2#L14201):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ccm_finish(input_ctx input_tag input_tag_len)
+  crypto.mbedtls\mbedtls_ccm_finish(input_ctx input_tag input_tag_len)
   ```
 
   <details>
@@ -877,14 +877,14 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_ccm_free`](../../docs/core_catalog/bindings/crypto.lm2#L21813)
+- [`crypto.mbedtls_ccm_free`](../../docs/core_catalog/bindings/crypto.lm2#L21813)
 
   This function releases and clears the specified CCM context and underlying cipher sub-context.
 
   **Call shape [`mbedtls_ccm_free`](../../docs/core_catalog/bindings/crypto.lm2#L21813):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ccm_free(input_ctx)
+  crypto.mbedtls\mbedtls_ccm_free(input_ctx)
   ```
 
   <details>
@@ -904,14 +904,14 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_ccm_init`](../../docs/core_catalog/bindings/crypto.lm2#L21820)
+- [`crypto.mbedtls_ccm_init`](../../docs/core_catalog/bindings/crypto.lm2#L21820)
 
   This function initializes the specified CCM context, to make references valid, and prepare the context for mbedtls_ccm_setkey() or mbedtls_ccm_free().
 
   **Call shape [`mbedtls_ccm_init`](../../docs/core_catalog/bindings/crypto.lm2#L21820):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ccm_init(input_ctx)
+  crypto.mbedtls\mbedtls_ccm_init(input_ctx)
   ```
 
   <details>
@@ -931,7 +931,7 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_ccm_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10071)
+- [`crypto.mbedtls_ccm_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10071)
 
   The CCM checkup routine.
 
@@ -941,7 +941,7 @@ State associates the key, nonce and additional data with the encrypted message.
   **Call shape [`mbedtls_ccm_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10071):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ccm_self_test(input_verbose)
+  crypto.mbedtls\mbedtls_ccm_self_test(input_verbose)
   ```
 
   <a id="worked-capi_9f830c39cb741946"></a>
@@ -952,7 +952,7 @@ State associates the key, nonce and additional data with the encrypted message.
   ```lm2
   int:
       verbose := 0
-      status := crypto\mbedtls\mbedtls_ccm_self_test(verbose)
+      status := crypto.mbedtls\mbedtls_ccm_self_test(verbose)
       passed := status = 0
   ```
 
@@ -968,7 +968,7 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_ccm_set_lengths`](../../docs/core_catalog/bindings/crypto.lm2#L14341)
+- [`crypto.mbedtls_ccm_set_lengths`](../../docs/core_catalog/bindings/crypto.lm2#L14341)
 
   This function declares the lengths of the message and additional data for a CCM encryption or decryption operation.
 
@@ -978,7 +978,7 @@ State associates the key, nonce and additional data with the encrypted message.
   **Call shape [`mbedtls_ccm_set_lengths`](../../docs/core_catalog/bindings/crypto.lm2#L14341):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ccm_set_lengths(input_ctx input_total_ad_len input_plaintext_len input_tag_len)
+  crypto.mbedtls\mbedtls_ccm_set_lengths(input_ctx input_total_ad_len input_plaintext_len input_tag_len)
   ```
 
   <details>
@@ -1006,7 +1006,7 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_ccm_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L14182)
+- [`crypto.mbedtls_ccm_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L14182)
 
   This function initializes the CCM context set in the ctx parameter and sets the encryption key.
 
@@ -1016,7 +1016,7 @@ State associates the key, nonce and additional data with the encrypted message.
   **Call shape [`mbedtls_ccm_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L14182):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ccm_setkey(input_ctx input_cipher input_key input_keybits)
+  crypto.mbedtls\mbedtls_ccm_setkey(input_ctx input_cipher input_key input_keybits)
   ```
 
   **C implementation:** [ccm.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fccm.c&lang=en#line-52)
@@ -1029,7 +1029,7 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_ccm_star_auth_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L14263)
+- [`crypto.mbedtls_ccm_star_auth_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L14263)
 
   This function performs a CCM* authenticated decryption of a buffer.
 
@@ -1040,7 +1040,7 @@ State associates the key, nonce and additional data with the encrypted message.
   **Call shape [`mbedtls_ccm_star_auth_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L14263):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ccm_star_auth_decrypt(input_ctx input_length input_iv input_iv_len input_ad input_ad_len input_input input_output input_tag input_tag_len)
+  crypto.mbedtls\mbedtls_ccm_star_auth_decrypt(input_ctx input_length input_iv input_iv_len input_ad input_ad_len input_input input_output input_tag input_tag_len)
   ```
 
   <details>
@@ -1066,7 +1066,7 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_ccm_star_encrypt_and_tag`](../../docs/core_catalog/bindings/crypto.lm2#L14322)
+- [`crypto.mbedtls_ccm_star_encrypt_and_tag`](../../docs/core_catalog/bindings/crypto.lm2#L14322)
 
   This function encrypts a buffer using CCM*.
 
@@ -1076,7 +1076,7 @@ State associates the key, nonce and additional data with the encrypted message.
   **Call shape [`mbedtls_ccm_star_encrypt_and_tag`](../../docs/core_catalog/bindings/crypto.lm2#L14322):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ccm_star_encrypt_and_tag(input_ctx input_length input_iv input_iv_len input_ad input_ad_len input_input input_output input_tag input_tag_len)
+  crypto.mbedtls\mbedtls_ccm_star_encrypt_and_tag(input_ctx input_length input_iv input_iv_len input_ad input_ad_len input_input input_output input_tag input_tag_len)
   ```
 
   <details>
@@ -1109,7 +1109,7 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_ccm_starts`](../../docs/core_catalog/bindings/crypto.lm2#L14164)
+- [`crypto.mbedtls_ccm_starts`](../../docs/core_catalog/bindings/crypto.lm2#L14164)
 
   This function starts a CCM encryption or decryption operation.
 
@@ -1119,7 +1119,7 @@ State associates the key, nonce and additional data with the encrypted message.
   **Call shape [`mbedtls_ccm_starts`](../../docs/core_catalog/bindings/crypto.lm2#L14164):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ccm_starts(input_ctx input_mode input_iv input_iv_len)
+  crypto.mbedtls\mbedtls_ccm_starts(input_ctx input_mode input_iv input_iv_len)
   ```
 
   <details>
@@ -1149,7 +1149,7 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_ccm_update`](../../docs/core_catalog/bindings/crypto.lm2#L14143)
+- [`crypto.mbedtls_ccm_update`](../../docs/core_catalog/bindings/crypto.lm2#L14143)
 
   This function feeds an input buffer into an ongoing CCM encryption or decryption operation.
 
@@ -1159,7 +1159,7 @@ State associates the key, nonce and additional data with the encrypted message.
   **Call shape [`mbedtls_ccm_update`](../../docs/core_catalog/bindings/crypto.lm2#L14143):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ccm_update(input_ctx input_input input_input_len input_output input_output_size input_output_len)
+  crypto.mbedtls\mbedtls_ccm_update(input_ctx input_input input_input_len input_output input_output_size input_output_len)
   ```
 
   <details>
@@ -1216,7 +1216,7 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_ccm_update_ad`](../../docs/core_catalog/bindings/crypto.lm2#L14116)
+- [`crypto.mbedtls_ccm_update_ad`](../../docs/core_catalog/bindings/crypto.lm2#L14116)
 
   This function feeds an input buffer as associated data (authenticated but not encrypted data) in a CCM encryption or decryption operation.
 
@@ -1226,7 +1226,7 @@ State associates the key, nonce and additional data with the encrypted message.
   **Call shape [`mbedtls_ccm_update_ad`](../../docs/core_catalog/bindings/crypto.lm2#L14116):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ccm_update_ad(input_ctx input_ad input_ad_len)
+  crypto.mbedtls\mbedtls_ccm_update_ad(input_ctx input_ad input_ad_len)
   ```
 
   <details>
@@ -1259,7 +1259,7 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_gcm_auth_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L16487)
+- [`crypto.mbedtls_gcm_auth_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L16487)
 
   This function performs a GCM authenticated decryption of a buffer.
 
@@ -1272,7 +1272,7 @@ State associates the key, nonce and additional data with the encrypted message.
   **Call shape [`mbedtls_gcm_auth_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L16487):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_gcm_auth_decrypt(input_ctx input_length input_iv input_iv_len input_add input_add_len input_tag input_tag_len input_input input_output)
+  crypto.mbedtls\mbedtls_gcm_auth_decrypt(input_ctx input_length input_iv input_iv_len input_add input_add_len input_tag input_tag_len input_input input_output)
   ```
 
   <details>
@@ -1296,7 +1296,7 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_gcm_crypt_and_tag`](../../docs/core_catalog/bindings/crypto.lm2#L16402)
+- [`crypto.mbedtls_gcm_crypt_and_tag`](../../docs/core_catalog/bindings/crypto.lm2#L16402)
 
   This function performs GCM encryption or decryption of a buffer.
 
@@ -1310,7 +1310,7 @@ State associates the key, nonce and additional data with the encrypted message.
   **Call shape [`mbedtls_gcm_crypt_and_tag`](../../docs/core_catalog/bindings/crypto.lm2#L16402):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_gcm_crypt_and_tag(input_ctx input_mode input_length input_iv input_iv_len input_add input_add_len input_input input_output input_tag_len input_tag)
+  crypto.mbedtls\mbedtls_gcm_crypt_and_tag(input_ctx input_mode input_length input_iv input_iv_len input_add input_add_len input_input input_output input_tag_len input_tag)
   ```
 
   <details>
@@ -1337,7 +1337,7 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_gcm_finish`](../../docs/core_catalog/bindings/crypto.lm2#L16450)
+- [`crypto.mbedtls_gcm_finish`](../../docs/core_catalog/bindings/crypto.lm2#L16450)
 
   This function finishes the GCM operation and generates the authentication tag.
 
@@ -1349,7 +1349,7 @@ State associates the key, nonce and additional data with the encrypted message.
   **Call shape [`mbedtls_gcm_finish`](../../docs/core_catalog/bindings/crypto.lm2#L16450):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_gcm_finish(input_ctx input_output input_output_size input_output_length input_tag input_tag_len)
+  crypto.mbedtls\mbedtls_gcm_finish(input_ctx input_output input_output_size input_output_length input_tag input_tag_len)
   ```
 
   <details>
@@ -1370,14 +1370,14 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_gcm_free`](../../docs/core_catalog/bindings/crypto.lm2#L22138)
+- [`crypto.mbedtls_gcm_free`](../../docs/core_catalog/bindings/crypto.lm2#L22138)
 
   This function clears a GCM context and the underlying cipher sub-context.
 
   **Call shape [`mbedtls_gcm_free`](../../docs/core_catalog/bindings/crypto.lm2#L22138):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_gcm_free(input_ctx)
+  crypto.mbedtls\mbedtls_gcm_free(input_ctx)
   ```
 
   **C implementation:** [gcm.c:770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fgcm.c&lang=en#line-770)
@@ -1390,14 +1390,14 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_gcm_init`](../../docs/core_catalog/bindings/crypto.lm2#L22145)
+- [`crypto.mbedtls_gcm_init`](../../docs/core_catalog/bindings/crypto.lm2#L22145)
 
   This function initializes the specified GCM context, to make references valid, and prepares the context for mbedtls_gcm_setkey() or mbedtls_gcm_free().
 
   **Call shape [`mbedtls_gcm_init`](../../docs/core_catalog/bindings/crypto.lm2#L22145):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_gcm_init(input_ctx)
+  crypto.mbedtls\mbedtls_gcm_init(input_ctx)
   ```
 
   <details>
@@ -1421,7 +1421,7 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_gcm_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10127)
+- [`crypto.mbedtls_gcm_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10127)
 
   The GCM checkup routine.
 
@@ -1431,7 +1431,7 @@ State associates the key, nonce and additional data with the encrypted message.
   **Call shape [`mbedtls_gcm_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10127):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_gcm_self_test(input_verbose)
+  crypto.mbedtls\mbedtls_gcm_self_test(input_verbose)
   ```
 
   **C implementation:** [gcm.c:1017](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fgcm.c&lang=en#line-1017)
@@ -1444,7 +1444,7 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_gcm_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L16421)
+- [`crypto.mbedtls_gcm_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L16421)
 
   This function associates a GCM context with a cipher algorithm and a key.
 
@@ -1454,7 +1454,7 @@ State associates the key, nonce and additional data with the encrypted message.
   **Call shape [`mbedtls_gcm_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L16421):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_gcm_setkey(input_ctx input_cipher input_key input_keybits)
+  crypto.mbedtls\mbedtls_gcm_setkey(input_ctx input_cipher input_key input_keybits)
   ```
 
   **C implementation:** [gcm.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fgcm.c&lang=en#line-162)
@@ -1467,7 +1467,7 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_gcm_starts`](../../docs/core_catalog/bindings/crypto.lm2#L16359)
+- [`crypto.mbedtls_gcm_starts`](../../docs/core_catalog/bindings/crypto.lm2#L16359)
 
   This function starts a GCM encryption or decryption operation.
 
@@ -1476,7 +1476,7 @@ State associates the key, nonce and additional data with the encrypted message.
   **Call shape [`mbedtls_gcm_starts`](../../docs/core_catalog/bindings/crypto.lm2#L16359):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_gcm_starts(input_ctx input_mode input_iv input_iv_len)
+  crypto.mbedtls\mbedtls_gcm_starts(input_ctx input_mode input_iv input_iv_len)
   ```
 
   **C implementation:** [gcm.c:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fgcm.c&lang=en#line-377)
@@ -1489,7 +1489,7 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_gcm_update`](../../docs/core_catalog/bindings/crypto.lm2#L16340)
+- [`crypto.mbedtls_gcm_update`](../../docs/core_catalog/bindings/crypto.lm2#L16340)
 
   This function feeds an input buffer into an ongoing GCM encryption or decryption operation.
 
@@ -1502,7 +1502,7 @@ State associates the key, nonce and additional data with the encrypted message.
   **Call shape [`mbedtls_gcm_update`](../../docs/core_catalog/bindings/crypto.lm2#L16340):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_gcm_update(input_ctx input_input input_input_length input_output input_output_size input_output_length)
+  crypto.mbedtls\mbedtls_gcm_update(input_ctx input_input input_input_length input_output input_output_size input_output_length)
   ```
 
   <details>
@@ -1548,7 +1548,7 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_gcm_update_ad`](../../docs/core_catalog/bindings/crypto.lm2#L16313)
+- [`crypto.mbedtls_gcm_update_ad`](../../docs/core_catalog/bindings/crypto.lm2#L16313)
 
   This function feeds an input buffer as associated data (authenticated but not encrypted data) in a GCM encryption or decryption operation.
 
@@ -1557,7 +1557,7 @@ State associates the key, nonce and additional data with the encrypted message.
   **Call shape [`mbedtls_gcm_update_ad`](../../docs/core_catalog/bindings/crypto.lm2#L16313):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_gcm_update_ad(input_ctx input_add input_add_len)
+  crypto.mbedtls\mbedtls_gcm_update_ad(input_ctx input_add input_add_len)
   ```
 
   <details>
@@ -1611,12 +1611,12 @@ Encryption and tag verification use the same selected variant and nonce format.
 | `ctx`, `mode` | The Mbed TLS context goes through setkey → starts → update_aad → update → finish. Use decrypt output after tag verification. |
 | `verbose` | A nonzero value enables self-test result output. |
 
-- [`crypto\crypto_aead_chacha20poly1305_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L6519)
+- [`crypto.crypto_aead_chacha20poly1305_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L6519)
 
   **Call shape [`crypto_aead_chacha20poly1305_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L6519):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_chacha20poly1305_abytes()
+  crypto.libsodium\crypto_aead_chacha20poly1305_abytes()
   ```
 
   **C implementation:** [aead_chacha20poly1305.c:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=en#line-387)
@@ -1629,12 +1629,12 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_chacha20poly1305_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5431)
+- [`crypto.crypto_aead_chacha20poly1305_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5431)
 
   **Call shape [`crypto_aead_chacha20poly1305_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5431):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_chacha20poly1305_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
+  crypto.libsodium\crypto_aead_chacha20poly1305_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
   ```
 
   **C implementation:** [aead_chacha20poly1305.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=en#line-218)
@@ -1647,12 +1647,12 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_chacha20poly1305_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4921)
+- [`crypto.crypto_aead_chacha20poly1305_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4921)
 
   **Call shape [`crypto_aead_chacha20poly1305_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4921):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_chacha20poly1305_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
+  crypto.libsodium\crypto_aead_chacha20poly1305_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
   ```
 
   **C implementation:** [aead_chacha20poly1305.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=en#line-167)
@@ -1665,12 +1665,12 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_chacha20poly1305_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5179)
+- [`crypto.crypto_aead_chacha20poly1305_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5179)
 
   **Call shape [`crypto_aead_chacha20poly1305_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5179):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_chacha20poly1305_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
+  crypto.libsodium\crypto_aead_chacha20poly1305_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
   ```
 
   **C implementation:** [aead_chacha20poly1305.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=en#line-61)
@@ -1683,12 +1683,12 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_chacha20poly1305_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L5040)
+- [`crypto.crypto_aead_chacha20poly1305_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L5040)
 
   **Call shape [`crypto_aead_chacha20poly1305_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L5040):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_chacha20poly1305_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
+  crypto.libsodium\crypto_aead_chacha20poly1305_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
   ```
 
   **C implementation:** [aead_chacha20poly1305.c:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=en#line-21)
@@ -1701,12 +1701,12 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_chacha20poly1305_ietf_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L6524)
+- [`crypto.crypto_aead_chacha20poly1305_ietf_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L6524)
 
   **Call shape [`crypto_aead_chacha20poly1305_ietf_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L6524):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_chacha20poly1305_ietf_abytes()
+  crypto.libsodium\crypto_aead_chacha20poly1305_ietf_abytes()
   ```
 
   **C implementation:** [aead_chacha20poly1305.c:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=en#line-351)
@@ -1719,12 +1719,12 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_chacha20poly1305_ietf_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5446)
+- [`crypto.crypto_aead_chacha20poly1305_ietf_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5446)
 
   **Call shape [`crypto_aead_chacha20poly1305_ietf_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5446):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_chacha20poly1305_ietf_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
+  crypto.libsodium\crypto_aead_chacha20poly1305_ietf_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
   ```
 
   **C implementation:** [aead_chacha20poly1305.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=en#line-303)
@@ -1737,12 +1737,12 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_chacha20poly1305_ietf_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4937)
+- [`crypto.crypto_aead_chacha20poly1305_ietf_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4937)
 
   **Call shape [`crypto_aead_chacha20poly1305_ietf_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4937):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_chacha20poly1305_ietf_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
+  crypto.libsodium\crypto_aead_chacha20poly1305_ietf_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
   ```
 
   **C implementation:** [aead_chacha20poly1305.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=en#line-248)
@@ -1755,12 +1755,12 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_chacha20poly1305_ietf_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5195)
+- [`crypto.crypto_aead_chacha20poly1305_ietf_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5195)
 
   **Call shape [`crypto_aead_chacha20poly1305_ietf_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5195):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_chacha20poly1305_ietf_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
+  crypto.libsodium\crypto_aead_chacha20poly1305_ietf_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
   ```
 
   **C implementation:** [aead_chacha20poly1305.c:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=en#line-136)
@@ -1773,12 +1773,12 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_chacha20poly1305_ietf_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L5059)
+- [`crypto.crypto_aead_chacha20poly1305_ietf_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L5059)
 
   **Call shape [`crypto_aead_chacha20poly1305_ietf_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L5059):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_chacha20poly1305_ietf_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
+  crypto.libsodium\crypto_aead_chacha20poly1305_ietf_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
   ```
 
   **C implementation:** [aead_chacha20poly1305.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=en#line-92)
@@ -1791,14 +1791,14 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_chacha20poly1305_ietf_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6530)
+- [`crypto.crypto_aead_chacha20poly1305_ietf_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6530)
 
   -- IETF ChaCha20-Poly1305 construction with a 96-bit nonce and a 32-bit internal counter --
 
   **Call shape [`crypto_aead_chacha20poly1305_ietf_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6530):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_chacha20poly1305_ietf_keybytes()
+  crypto.libsodium\crypto_aead_chacha20poly1305_ietf_keybytes()
   ```
 
   **C implementation:** [aead_chacha20poly1305.c:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=en#line-333)
@@ -1811,12 +1811,12 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_chacha20poly1305_ietf_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8414)
+- [`crypto.crypto_aead_chacha20poly1305_ietf_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8414)
 
   **Call shape [`crypto_aead_chacha20poly1305_ietf_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8414):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_chacha20poly1305_ietf_keygen(input_k)
+  crypto.libsodium\crypto_aead_chacha20poly1305_ietf_keygen(input_k)
   ```
 
   **C implementation:** [aead_chacha20poly1305.c:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=en#line-363)
@@ -1829,12 +1829,12 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_chacha20poly1305_ietf_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6535)
+- [`crypto.crypto_aead_chacha20poly1305_ietf_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6535)
 
   **Call shape [`crypto_aead_chacha20poly1305_ietf_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6535):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_chacha20poly1305_ietf_messagebytes_max()
+  crypto.libsodium\crypto_aead_chacha20poly1305_ietf_messagebytes_max()
   ```
 
   **C implementation:** [aead_chacha20poly1305.c:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=en#line-357)
@@ -1847,12 +1847,12 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_chacha20poly1305_ietf_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6540)
+- [`crypto.crypto_aead_chacha20poly1305_ietf_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6540)
 
   **Call shape [`crypto_aead_chacha20poly1305_ietf_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6540):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_chacha20poly1305_ietf_npubbytes()
+  crypto.libsodium\crypto_aead_chacha20poly1305_ietf_npubbytes()
   ```
 
   **C implementation:** [aead_chacha20poly1305.c:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=en#line-339)
@@ -1865,12 +1865,12 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_chacha20poly1305_ietf_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6545)
+- [`crypto.crypto_aead_chacha20poly1305_ietf_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6545)
 
   **Call shape [`crypto_aead_chacha20poly1305_ietf_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6545):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_chacha20poly1305_ietf_nsecbytes()
+  crypto.libsodium\crypto_aead_chacha20poly1305_ietf_nsecbytes()
   ```
 
   **C implementation:** [aead_chacha20poly1305.c:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=en#line-345)
@@ -1883,14 +1883,14 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_chacha20poly1305_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6551)
+- [`crypto.crypto_aead_chacha20poly1305_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6551)
 
   -- Original ChaCha20-Poly1305 construction with a 64-bit nonce and a 64-bit internal counter --
 
   **Call shape [`crypto_aead_chacha20poly1305_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6551):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_chacha20poly1305_keybytes()
+  crypto.libsodium\crypto_aead_chacha20poly1305_keybytes()
   ```
 
   <a id="worked-capi_aba3d3ddede0c026"></a>
@@ -1900,7 +1900,7 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   ```lm2
   size_t:
-      bytes := crypto\libsodium\crypto_aead_chacha20poly1305_keybytes()
+      bytes := crypto.libsodium\crypto_aead_chacha20poly1305_keybytes()
       hexDigits := bytes * 2
   ```
 
@@ -1916,12 +1916,12 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_chacha20poly1305_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8404)
+- [`crypto.crypto_aead_chacha20poly1305_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8404)
 
   **Call shape [`crypto_aead_chacha20poly1305_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8404):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_chacha20poly1305_keygen(input_k)
+  crypto.libsodium\crypto_aead_chacha20poly1305_keygen(input_k)
   ```
 
   **C implementation:** [aead_chacha20poly1305.c:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=en#line-399)
@@ -1934,12 +1934,12 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_chacha20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6556)
+- [`crypto.crypto_aead_chacha20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6556)
 
   **Call shape [`crypto_aead_chacha20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6556):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_chacha20poly1305_messagebytes_max()
+  crypto.libsodium\crypto_aead_chacha20poly1305_messagebytes_max()
   ```
 
   **C implementation:** [aead_chacha20poly1305.c:393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=en#line-393)
@@ -1952,12 +1952,12 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_chacha20poly1305_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6561)
+- [`crypto.crypto_aead_chacha20poly1305_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6561)
 
   **Call shape [`crypto_aead_chacha20poly1305_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6561):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_chacha20poly1305_npubbytes()
+  crypto.libsodium\crypto_aead_chacha20poly1305_npubbytes()
   ```
 
   **C implementation:** [aead_chacha20poly1305.c:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=en#line-375)
@@ -1970,12 +1970,12 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_chacha20poly1305_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6566)
+- [`crypto.crypto_aead_chacha20poly1305_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6566)
 
   **Call shape [`crypto_aead_chacha20poly1305_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6566):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_chacha20poly1305_nsecbytes()
+  crypto.libsodium\crypto_aead_chacha20poly1305_nsecbytes()
   ```
 
   **C implementation:** [aead_chacha20poly1305.c:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=en#line-381)
@@ -1988,12 +1988,12 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_xchacha20poly1305_ietf_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L6571)
+- [`crypto.crypto_aead_xchacha20poly1305_ietf_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L6571)
 
   **Call shape [`crypto_aead_xchacha20poly1305_ietf_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L6571):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_abytes()
+  crypto.libsodium\crypto_aead_xchacha20poly1305_ietf_abytes()
   ```
 
   **C implementation:** [aead_xchacha20poly1305.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=en#line-248)
@@ -2006,12 +2006,12 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_xchacha20poly1305_ietf_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5461)
+- [`crypto.crypto_aead_xchacha20poly1305_ietf_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5461)
 
   **Call shape [`crypto_aead_xchacha20poly1305_ietf_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5461):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
+  crypto.libsodium\crypto_aead_xchacha20poly1305_ietf_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
   ```
 
   **C implementation:** [aead_xchacha20poly1305.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=en#line-200)
@@ -2024,12 +2024,12 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_xchacha20poly1305_ietf_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4953)
+- [`crypto.crypto_aead_xchacha20poly1305_ietf_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4953)
 
   **Call shape [`crypto_aead_xchacha20poly1305_ietf_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4953):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
+  crypto.libsodium\crypto_aead_xchacha20poly1305_ietf_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
   ```
 
   **C implementation:** [aead_xchacha20poly1305.c:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=en#line-176)
@@ -2042,12 +2042,12 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_xchacha20poly1305_ietf_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5211)
+- [`crypto.crypto_aead_xchacha20poly1305_ietf_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5211)
 
   **Call shape [`crypto_aead_xchacha20poly1305_ietf_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5211):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
+  crypto.libsodium\crypto_aead_xchacha20poly1305_ietf_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
   ```
 
   **C implementation:** [aead_xchacha20poly1305.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=en#line-148)
@@ -2060,12 +2060,12 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_xchacha20poly1305_ietf_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L5078)
+- [`crypto.crypto_aead_xchacha20poly1305_ietf_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L5078)
 
   **Call shape [`crypto_aead_xchacha20poly1305_ietf_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L5078):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
+  crypto.libsodium\crypto_aead_xchacha20poly1305_ietf_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
   ```
 
   **C implementation:** [aead_xchacha20poly1305.c:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=en#line-122)
@@ -2078,12 +2078,12 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_xchacha20poly1305_ietf_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6576)
+- [`crypto.crypto_aead_xchacha20poly1305_ietf_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6576)
 
   **Call shape [`crypto_aead_xchacha20poly1305_ietf_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6576):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_keybytes()
+  crypto.libsodium\crypto_aead_xchacha20poly1305_ietf_keybytes()
   ```
 
   **C implementation:** [aead_xchacha20poly1305.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=en#line-230)
@@ -2096,12 +2096,12 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_xchacha20poly1305_ietf_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8424)
+- [`crypto.crypto_aead_xchacha20poly1305_ietf_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8424)
 
   **Call shape [`crypto_aead_xchacha20poly1305_ietf_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8424):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_keygen(input_k)
+  crypto.libsodium\crypto_aead_xchacha20poly1305_ietf_keygen(input_k)
   ```
 
   **C implementation:** [aead_xchacha20poly1305.c:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=en#line-260)
@@ -2114,12 +2114,12 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_xchacha20poly1305_ietf_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6581)
+- [`crypto.crypto_aead_xchacha20poly1305_ietf_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6581)
 
   **Call shape [`crypto_aead_xchacha20poly1305_ietf_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6581):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_messagebytes_max()
+  crypto.libsodium\crypto_aead_xchacha20poly1305_ietf_messagebytes_max()
   ```
 
   **C implementation:** [aead_xchacha20poly1305.c:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=en#line-254)
@@ -2132,12 +2132,12 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_xchacha20poly1305_ietf_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6586)
+- [`crypto.crypto_aead_xchacha20poly1305_ietf_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6586)
 
   **Call shape [`crypto_aead_xchacha20poly1305_ietf_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6586):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_npubbytes()
+  crypto.libsodium\crypto_aead_xchacha20poly1305_ietf_npubbytes()
   ```
 
   **C implementation:** [aead_xchacha20poly1305.c:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=en#line-236)
@@ -2150,12 +2150,12 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_xchacha20poly1305_ietf_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6591)
+- [`crypto.crypto_aead_xchacha20poly1305_ietf_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6591)
 
   **Call shape [`crypto_aead_xchacha20poly1305_ietf_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6591):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_nsecbytes()
+  crypto.libsodium\crypto_aead_xchacha20poly1305_ietf_nsecbytes()
   ```
 
   **C implementation:** [aead_xchacha20poly1305.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=en#line-242)
@@ -2168,12 +2168,12 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_secretbox_xchacha20poly1305_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4847)
+- [`crypto.crypto_secretbox_xchacha20poly1305_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4847)
 
   **Call shape [`crypto_secretbox_xchacha20poly1305_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4847):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_xchacha20poly1305_detached(input_c input_mac input_m input_mlen input_n input_k)
+  crypto.libsodium\crypto_secretbox_xchacha20poly1305_detached(input_c input_mac input_m input_mlen input_n input_k)
   ```
 
   **C implementation:** [secretbox_xchacha20poly1305.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxchacha20poly1305%2Fsecretbox_xchacha20poly1305.c&lang=en#line-19)
@@ -2186,12 +2186,12 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_secretbox_xchacha20poly1305_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4359)
+- [`crypto.crypto_secretbox_xchacha20poly1305_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4359)
 
   **Call shape [`crypto_secretbox_xchacha20poly1305_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4359):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_xchacha20poly1305_easy(input_c input_m input_mlen input_n input_k)
+  crypto.libsodium\crypto_secretbox_xchacha20poly1305_easy(input_c input_m input_mlen input_n input_k)
   ```
 
   **C implementation:** [secretbox_xchacha20poly1305.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxchacha20poly1305%2Fsecretbox_xchacha20poly1305.c&lang=en#line-75)
@@ -2204,12 +2204,12 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_secretbox_xchacha20poly1305_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7705)
+- [`crypto.crypto_secretbox_xchacha20poly1305_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7705)
 
   **Call shape [`crypto_secretbox_xchacha20poly1305_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7705):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_xchacha20poly1305_keybytes()
+  crypto.libsodium\crypto_secretbox_xchacha20poly1305_keybytes()
   ```
 
   **C implementation:** [secretbox_xchacha20poly1305.c:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxchacha20poly1305%2Fsecretbox_xchacha20poly1305.c&lang=en#line-159)
@@ -2222,12 +2222,12 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_secretbox_xchacha20poly1305_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7710)
+- [`crypto.crypto_secretbox_xchacha20poly1305_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7710)
 
   **Call shape [`crypto_secretbox_xchacha20poly1305_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7710):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_xchacha20poly1305_macbytes()
+  crypto.libsodium\crypto_secretbox_xchacha20poly1305_macbytes()
   ```
 
   **C implementation:** [secretbox_xchacha20poly1305.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxchacha20poly1305%2Fsecretbox_xchacha20poly1305.c&lang=en#line-171)
@@ -2240,12 +2240,12 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_secretbox_xchacha20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7715)
+- [`crypto.crypto_secretbox_xchacha20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7715)
 
   **Call shape [`crypto_secretbox_xchacha20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7715):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_xchacha20poly1305_messagebytes_max()
+  crypto.libsodium\crypto_secretbox_xchacha20poly1305_messagebytes_max()
   ```
 
   **C implementation:** [secretbox_xchacha20poly1305.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxchacha20poly1305%2Fsecretbox_xchacha20poly1305.c&lang=en#line-177)
@@ -2258,12 +2258,12 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_secretbox_xchacha20poly1305_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7720)
+- [`crypto.crypto_secretbox_xchacha20poly1305_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7720)
 
   **Call shape [`crypto_secretbox_xchacha20poly1305_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7720):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_xchacha20poly1305_noncebytes()
+  crypto.libsodium\crypto_secretbox_xchacha20poly1305_noncebytes()
   ```
 
   **C implementation:** [secretbox_xchacha20poly1305.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxchacha20poly1305%2Fsecretbox_xchacha20poly1305.c&lang=en#line-165)
@@ -2276,12 +2276,12 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_secretbox_xchacha20poly1305_open_detached`](../../docs/core_catalog/bindings/crypto.lm2#L3965)
+- [`crypto.crypto_secretbox_xchacha20poly1305_open_detached`](../../docs/core_catalog/bindings/crypto.lm2#L3965)
 
   **Call shape [`crypto_secretbox_xchacha20poly1305_open_detached`](../../docs/core_catalog/bindings/crypto.lm2#L3965):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_xchacha20poly1305_open_detached(input_m input_c input_mac input_clen input_n input_k)
+  crypto.libsodium\crypto_secretbox_xchacha20poly1305_open_detached(input_m input_c input_mac input_clen input_n input_k)
   ```
 
   **C implementation:** [secretbox_xchacha20poly1305.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxchacha20poly1305%2Fsecretbox_xchacha20poly1305.c&lang=en#line-89)
@@ -2294,12 +2294,12 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_secretbox_xchacha20poly1305_open_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4542)
+- [`crypto.crypto_secretbox_xchacha20poly1305_open_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4542)
 
   **Call shape [`crypto_secretbox_xchacha20poly1305_open_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4542):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_xchacha20poly1305_open_easy(input_m input_c input_clen input_n input_k)
+  crypto.libsodium\crypto_secretbox_xchacha20poly1305_open_easy(input_m input_c input_clen input_n input_k)
   ```
 
   **C implementation:** [secretbox_xchacha20poly1305.c:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxchacha20poly1305%2Fsecretbox_xchacha20poly1305.c&lang=en#line-144)
@@ -2312,12 +2312,12 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_secretbox_xsalsa20poly1305`](../../docs/core_catalog/bindings/crypto.lm2#L4371)
+- [`crypto.crypto_secretbox_xsalsa20poly1305`](../../docs/core_catalog/bindings/crypto.lm2#L4371)
 
   **Call shape [`crypto_secretbox_xsalsa20poly1305`](../../docs/core_catalog/bindings/crypto.lm2#L4371):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_xsalsa20poly1305(input_c input_m input_mlen input_n input_k)
+  crypto.libsodium\crypto_secretbox_xsalsa20poly1305(input_c input_m input_mlen input_n input_k)
   ```
 
   **C implementation:** [secretbox_xsalsa20poly1305.c:8](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxsalsa20poly1305%2Fsecretbox_xsalsa20poly1305.c&lang=en#line-8)
@@ -2330,14 +2330,14 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_secretbox_xsalsa20poly1305_boxzerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L7726)
+- [`crypto.crypto_secretbox_xsalsa20poly1305_boxzerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L7726)
 
   -- NaCl compatibility interface ; Requires padding --
 
   **Call shape [`crypto_secretbox_xsalsa20poly1305_boxzerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L7726):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_xsalsa20poly1305_boxzerobytes()
+  crypto.libsodium\crypto_secretbox_xsalsa20poly1305_boxzerobytes()
   ```
 
   **C implementation:** [secretbox_xsalsa20poly1305.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxsalsa20poly1305%2Fsecretbox_xsalsa20poly1305.c&lang=en#line-70)
@@ -2350,12 +2350,12 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_secretbox_xsalsa20poly1305_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7731)
+- [`crypto.crypto_secretbox_xsalsa20poly1305_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7731)
 
   **Call shape [`crypto_secretbox_xsalsa20poly1305_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7731):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_xsalsa20poly1305_keybytes()
+  crypto.libsodium\crypto_secretbox_xsalsa20poly1305_keybytes()
   ```
 
   **C implementation:** [secretbox_xsalsa20poly1305.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxsalsa20poly1305%2Fsecretbox_xsalsa20poly1305.c&lang=en#line-52)
@@ -2368,12 +2368,12 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_secretbox_xsalsa20poly1305_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8587)
+- [`crypto.crypto_secretbox_xsalsa20poly1305_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8587)
 
   **Call shape [`crypto_secretbox_xsalsa20poly1305_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8587):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_xsalsa20poly1305_keygen(input_k)
+  crypto.libsodium\crypto_secretbox_xsalsa20poly1305_keygen(input_k)
   ```
 
   **C implementation:** [secretbox_xsalsa20poly1305.c:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxsalsa20poly1305%2Fsecretbox_xsalsa20poly1305.c&lang=en#line-88)
@@ -2386,12 +2386,12 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_secretbox_xsalsa20poly1305_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7736)
+- [`crypto.crypto_secretbox_xsalsa20poly1305_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7736)
 
   **Call shape [`crypto_secretbox_xsalsa20poly1305_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7736):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_xsalsa20poly1305_macbytes()
+  crypto.libsodium\crypto_secretbox_xsalsa20poly1305_macbytes()
   ```
 
   **C implementation:** [secretbox_xsalsa20poly1305.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxsalsa20poly1305%2Fsecretbox_xsalsa20poly1305.c&lang=en#line-76)
@@ -2404,12 +2404,12 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_secretbox_xsalsa20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7741)
+- [`crypto.crypto_secretbox_xsalsa20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7741)
 
   **Call shape [`crypto_secretbox_xsalsa20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7741):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_xsalsa20poly1305_messagebytes_max()
+  crypto.libsodium\crypto_secretbox_xsalsa20poly1305_messagebytes_max()
   ```
 
   **C implementation:** [secretbox_xsalsa20poly1305.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxsalsa20poly1305%2Fsecretbox_xsalsa20poly1305.c&lang=en#line-82)
@@ -2422,12 +2422,12 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_secretbox_xsalsa20poly1305_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7746)
+- [`crypto.crypto_secretbox_xsalsa20poly1305_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7746)
 
   **Call shape [`crypto_secretbox_xsalsa20poly1305_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7746):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_xsalsa20poly1305_noncebytes()
+  crypto.libsodium\crypto_secretbox_xsalsa20poly1305_noncebytes()
   ```
 
   **C implementation:** [secretbox_xsalsa20poly1305.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxsalsa20poly1305%2Fsecretbox_xsalsa20poly1305.c&lang=en#line-58)
@@ -2440,12 +2440,12 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_secretbox_xsalsa20poly1305_open`](../../docs/core_catalog/bindings/crypto.lm2#L4554)
+- [`crypto.crypto_secretbox_xsalsa20poly1305_open`](../../docs/core_catalog/bindings/crypto.lm2#L4554)
 
   **Call shape [`crypto_secretbox_xsalsa20poly1305_open`](../../docs/core_catalog/bindings/crypto.lm2#L4554):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_xsalsa20poly1305_open(input_m input_c input_clen input_n input_k)
+  crypto.libsodium\crypto_secretbox_xsalsa20poly1305_open(input_m input_c input_clen input_n input_k)
   ```
 
   **C implementation:** [secretbox_xsalsa20poly1305.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxsalsa20poly1305%2Fsecretbox_xsalsa20poly1305.c&lang=en#line-27)
@@ -2458,12 +2458,12 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_secretbox_xsalsa20poly1305_zerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L7751)
+- [`crypto.crypto_secretbox_xsalsa20poly1305_zerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L7751)
 
   **Call shape [`crypto_secretbox_xsalsa20poly1305_zerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L7751):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_xsalsa20poly1305_zerobytes()
+  crypto.libsodium\crypto_secretbox_xsalsa20poly1305_zerobytes()
   ```
 
   **C implementation:** [secretbox_xsalsa20poly1305.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxsalsa20poly1305%2Fsecretbox_xsalsa20poly1305.c&lang=en#line-64)
@@ -2476,7 +2476,7 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\mbedtls_chachapoly_auth_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L14479)
+- [`crypto.mbedtls_chachapoly_auth_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L14479)
 
   This function performs a complete ChaCha20-Poly1305 authenticated decryption with the previously-set key.
 
@@ -2491,7 +2491,7 @@ Encryption and tag verification use the same selected variant and nonce format.
   **Call shape [`mbedtls_chachapoly_auth_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L14479):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_chachapoly_auth_decrypt(input_ctx input_length input_nonce input_aad input_aad_len input_tag input_input input_output)
+  crypto.mbedtls\mbedtls_chachapoly_auth_decrypt(input_ctx input_length input_nonce input_aad input_aad_len input_tag input_input input_output)
   ```
 
   <details>
@@ -2513,7 +2513,7 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_chachapoly_encrypt_and_tag`](../../docs/core_catalog/bindings/crypto.lm2#L14511)
+- [`crypto.mbedtls_chachapoly_encrypt_and_tag`](../../docs/core_catalog/bindings/crypto.lm2#L14511)
 
   This function performs a complete ChaCha20-Poly1305 authenticated encryption with the previously-set key.
 
@@ -2526,7 +2526,7 @@ Encryption and tag verification use the same selected variant and nonce format.
   **Call shape [`mbedtls_chachapoly_encrypt_and_tag`](../../docs/core_catalog/bindings/crypto.lm2#L14511):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_chachapoly_encrypt_and_tag(input_ctx input_length input_nonce input_aad input_aad_len input_input input_output input_tag)
+  crypto.mbedtls\mbedtls_chachapoly_encrypt_and_tag(input_ctx input_length input_nonce input_aad input_aad_len input_input input_output input_tag)
   ```
 
   <details>
@@ -2552,7 +2552,7 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_chachapoly_finish`](../../docs/core_catalog/bindings/crypto.lm2#L14548)
+- [`crypto.mbedtls_chachapoly_finish`](../../docs/core_catalog/bindings/crypto.lm2#L14548)
 
   This function finished the ChaCha20-Poly1305 operation and generates the MAC (authentication tag).
 
@@ -2565,7 +2565,7 @@ Encryption and tag verification use the same selected variant and nonce format.
   **Call shape [`mbedtls_chachapoly_finish`](../../docs/core_catalog/bindings/crypto.lm2#L14548):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_chachapoly_finish(input_ctx input_mac)
+  crypto.mbedtls\mbedtls_chachapoly_finish(input_ctx input_mac)
   ```
 
   <details>
@@ -2586,14 +2586,14 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_chachapoly_free`](../../docs/core_catalog/bindings/crypto.lm2#L21848)
+- [`crypto.mbedtls_chachapoly_free`](../../docs/core_catalog/bindings/crypto.lm2#L21848)
 
   This function releases and clears the specified ChaCha20-Poly1305 context.
 
   **Call shape [`mbedtls_chachapoly_free`](../../docs/core_catalog/bindings/crypto.lm2#L21848):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_chachapoly_free(input_ctx)
+  crypto.mbedtls\mbedtls_chachapoly_free(input_ctx)
   ```
 
   **C implementation:** [chachapoly.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchachapoly.c&lang=en#line-82)
@@ -2606,14 +2606,14 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_chachapoly_init`](../../docs/core_catalog/bindings/crypto.lm2#L21854)
+- [`crypto.mbedtls_chachapoly_init`](../../docs/core_catalog/bindings/crypto.lm2#L21854)
 
   This function initializes the specified ChaCha20-Poly1305 context.
 
   **Call shape [`mbedtls_chachapoly_init`](../../docs/core_catalog/bindings/crypto.lm2#L21854):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_chachapoly_init(input_ctx)
+  crypto.mbedtls\mbedtls_chachapoly_init(input_ctx)
   ```
 
   <details>
@@ -2669,7 +2669,7 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_chachapoly_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10085)
+- [`crypto.mbedtls_chachapoly_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10085)
 
   The ChaCha20-Poly1305 checkup routine.
 
@@ -2679,7 +2679,7 @@ Encryption and tag verification use the same selected variant and nonce format.
   **Call shape [`mbedtls_chachapoly_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10085):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_chachapoly_self_test(input_verbose)
+  crypto.mbedtls\mbedtls_chachapoly_self_test(input_verbose)
   ```
 
   **C implementation:** [chachapoly.c:436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchachapoly.c&lang=en#line-436)
@@ -2692,7 +2692,7 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_chachapoly_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L14428)
+- [`crypto.mbedtls_chachapoly_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L14428)
 
   This function sets the ChaCha20-Poly1305 symmetric encryption key.
 
@@ -2702,7 +2702,7 @@ Encryption and tag verification use the same selected variant and nonce format.
   **Call shape [`mbedtls_chachapoly_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L14428):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_chachapoly_setkey(input_ctx input_key)
+  crypto.mbedtls\mbedtls_chachapoly_setkey(input_ctx input_key)
   ```
 
   **C implementation:** [chachapoly.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchachapoly.c&lang=en#line-96)
@@ -2715,7 +2715,7 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_chachapoly_starts`](../../docs/core_catalog/bindings/crypto.lm2#L14413)
+- [`crypto.mbedtls_chachapoly_starts`](../../docs/core_catalog/bindings/crypto.lm2#L14413)
 
   This function starts a ChaCha20-Poly1305 encryption or decryption operation.
 
@@ -2725,7 +2725,7 @@ Encryption and tag verification use the same selected variant and nonce format.
   **Call shape [`mbedtls_chachapoly_starts`](../../docs/core_catalog/bindings/crypto.lm2#L14413):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_chachapoly_starts(input_ctx input_nonce input_mode)
+  crypto.mbedtls\mbedtls_chachapoly_starts(input_ctx input_nonce input_mode)
   ```
 
   <details>
@@ -2754,7 +2754,7 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_chachapoly_update`](../../docs/core_catalog/bindings/crypto.lm2#L14533)
+- [`crypto.mbedtls_chachapoly_update`](../../docs/core_catalog/bindings/crypto.lm2#L14533)
 
   Thus function feeds data to be encrypted or decrypted into an on-going ChaCha20-Poly1305 operation.
 
@@ -2770,7 +2770,7 @@ Encryption and tag verification use the same selected variant and nonce format.
   **Call shape [`mbedtls_chachapoly_update`](../../docs/core_catalog/bindings/crypto.lm2#L14533):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_chachapoly_update(input_ctx input_len input_input input_output)
+  crypto.mbedtls\mbedtls_chachapoly_update(input_ctx input_len input_input input_output)
   ```
 
   <details>
@@ -2800,7 +2800,7 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_chachapoly_update_aad`](../../docs/core_catalog/bindings/crypto.lm2#L14447)
+- [`crypto.mbedtls_chachapoly_update_aad`](../../docs/core_catalog/bindings/crypto.lm2#L14447)
 
   This function feeds additional data to be authenticated into an ongoing ChaCha20-Poly1305 operation.
 
@@ -2814,7 +2814,7 @@ Encryption and tag verification use the same selected variant and nonce format.
   **Call shape [`mbedtls_chachapoly_update_aad`](../../docs/core_catalog/bindings/crypto.lm2#L14447):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_chachapoly_update_aad(input_ctx input_aad input_aad_len)
+  crypto.mbedtls\mbedtls_chachapoly_update_aad(input_ctx input_aad input_aad_len)
   ```
 
   <details>
@@ -2867,12 +2867,12 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 | `tag`, `tag_size`, `tag_length`, `m`, `mlen`, `c`, `clen`, `n`, `k` | PSA finish/verify passes a separate tag. Libsodium secretbox uses plaintext m, ciphertext c, nonce n and key k; its size functions specify buffer sizes. |
 | `ad_length`, `plaintext_length`, `ciphertext_length`, `input_length`, `output_length`, `nonce_size` | `set_lengths` takes total additional-data and message lengths. `input_length` is the next chunk length; output `*_length` pointers receive bytes written. In one-shot calls, the input length is a value and the output length is a pointer. `nonce_size` is the capacity of the generated-nonce buffer. |
 
-- [`crypto\crypto_aead_init_djb`](../../docs/core_catalog/bindings/crypto.lm2#L25721)
+- [`crypto.crypto_aead_init_djb`](../../docs/core_catalog/bindings/crypto.lm2#L25721)
 
   **Call shape [`crypto_aead_init_djb`](../../docs/core_catalog/bindings/crypto.lm2#L25721):**
 
   ```lm2
-  crypto\monocypher\crypto_aead_init_djb(input_ctx input_key input_nonce)
+  crypto.monocypher\crypto_aead_init_djb(input_ctx input_key input_nonce)
   ```
 
   **C implementation:** [monocypher.c:2915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=en#line-2915)
@@ -2885,12 +2885,12 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_init_ietf`](../../docs/core_catalog/bindings/crypto.lm2#L25733)
+- [`crypto.crypto_aead_init_ietf`](../../docs/core_catalog/bindings/crypto.lm2#L25733)
 
   **Call shape [`crypto_aead_init_ietf`](../../docs/core_catalog/bindings/crypto.lm2#L25733):**
 
   ```lm2
-  crypto\monocypher\crypto_aead_init_ietf(input_ctx input_key input_nonce)
+  crypto.monocypher\crypto_aead_init_ietf(input_ctx input_key input_nonce)
   ```
 
   **C implementation:** [monocypher.c:2923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=en#line-2923)
@@ -2903,12 +2903,12 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_init_x`](../../docs/core_catalog/bindings/crypto.lm2#L25709)
+- [`crypto.crypto_aead_init_x`](../../docs/core_catalog/bindings/crypto.lm2#L25709)
 
   **Call shape [`crypto_aead_init_x`](../../docs/core_catalog/bindings/crypto.lm2#L25709):**
 
   ```lm2
-  crypto\monocypher\crypto_aead_init_x(input_ctx input_key input_nonce)
+  crypto.monocypher\crypto_aead_init_x(input_ctx input_key input_nonce)
   ```
 
   **C implementation:** [monocypher.c:2907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=en#line-2907)
@@ -2921,12 +2921,12 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_lock`](../../docs/core_catalog/bindings/crypto.lm2#L26156)
+- [`crypto.crypto_aead_lock`](../../docs/core_catalog/bindings/crypto.lm2#L26156)
 
   **Call shape [`crypto_aead_lock`](../../docs/core_catalog/bindings/crypto.lm2#L26156):**
 
   ```lm2
-  crypto\monocypher\crypto_aead_lock(input_cipher_text input_mac input_key input_nonce input_ad input_ad_size input_plain_text input_text_size)
+  crypto.monocypher\crypto_aead_lock(input_cipher_text input_mac input_key input_nonce input_ad input_ad_size input_plain_text input_text_size)
   ```
 
   **C implementation:** [monocypher.c:2963](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=en#line-2963)
@@ -2939,12 +2939,12 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_read`](../../docs/core_catalog/bindings/crypto.lm2#L25756)
+- [`crypto.crypto_aead_read`](../../docs/core_catalog/bindings/crypto.lm2#L25756)
 
   **Call shape [`crypto_aead_read`](../../docs/core_catalog/bindings/crypto.lm2#L25756):**
 
   ```lm2
-  crypto\monocypher\crypto_aead_read(input_ctx input_plain_text input_mac input_ad input_ad_size input_cipher_text input_text_size)
+  crypto.monocypher\crypto_aead_read(input_ctx input_plain_text input_mac input_ad input_ad_size input_cipher_text input_text_size)
   ```
 
   **C implementation:** [monocypher.c:2944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=en#line-2944)
@@ -2957,12 +2957,12 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_aead_unlock`](../../docs/core_catalog/bindings/crypto.lm2#L25959)
+- [`crypto.crypto_aead_unlock`](../../docs/core_catalog/bindings/crypto.lm2#L25959)
 
   **Call shape [`crypto_aead_unlock`](../../docs/core_catalog/bindings/crypto.lm2#L25959):**
 
   ```lm2
-  crypto\monocypher\crypto_aead_unlock(input_plain_text input_mac input_key input_nonce input_ad input_ad_size input_cipher_text input_text_size)
+  crypto.monocypher\crypto_aead_unlock(input_plain_text input_mac input_key input_nonce input_ad input_ad_size input_cipher_text input_text_size)
   ```
 
   **C implementation:** [monocypher.c:2974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=en#line-2974)
@@ -3002,19 +3002,19 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
           while: i < 24
               nonce[i] := 80 + i
               i += 1
-          crypto\crypto_aead_lock(@ciphertext[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @message[0] 14)
-          ok :int (crypto\crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0)
+          crypto.crypto_aead_lock(@ciphertext[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @message[0] 14)
+          ok :int (crypto.crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0)
           if: ok != 0
               ok := Standard\memcmp(@restored[0] @message[0] 14) = 0
           ciphertext[0] ^= 1
-          if: crypto\crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0
+          if: crypto.crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0
               ok := 0
           ciphertext[0] ^= 1
           header[0] ^= 1
-          if: crypto\crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0
+          if: crypto.crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0
               ok := 0
-          crypto\crypto_wipe(@key[0] 32)
-          crypto\crypto_wipe(@restored[0] 14)
+          crypto.crypto_wipe(@key[0] 32)
+          crypto.crypto_wipe(@restored[0] 14)
           if: ok = 0
               return: 1
           Standard\puts("monocypher-authenticated-message: ok")
@@ -3025,12 +3025,12 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-authenticated-message.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-authenticated-message.lm3&lang=en&ref=main#line-1)
 
-- [`crypto\crypto_aead_write`](../../docs/core_catalog/bindings/crypto.lm2#L25778)
+- [`crypto.crypto_aead_write`](../../docs/core_catalog/bindings/crypto.lm2#L25778)
 
   **Call shape [`crypto_aead_write`](../../docs/core_catalog/bindings/crypto.lm2#L25778):**
 
   ```lm2
-  crypto\monocypher\crypto_aead_write(input_ctx input_cipher_text input_mac input_ad input_ad_size input_plain_text input_text_size)
+  crypto.monocypher\crypto_aead_write(input_ctx input_cipher_text input_mac input_ad input_ad_size input_plain_text input_text_size)
   ```
 
   **C implementation:** [monocypher.c:2931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=en#line-2931)
@@ -3043,12 +3043,12 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_secretbox`](../../docs/core_catalog/bindings/crypto.lm2#L4339)
+- [`crypto.crypto_secretbox`](../../docs/core_catalog/bindings/crypto.lm2#L4339)
 
   **Call shape [`crypto_secretbox`](../../docs/core_catalog/bindings/crypto.lm2#L4339):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox(input_c input_m input_mlen input_n input_k)
+  crypto.libsodium\crypto_secretbox(input_c input_m input_mlen input_n input_k)
   ```
 
   **C implementation:** [crypto_secretbox.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox.c&lang=en#line-48)
@@ -3061,12 +3061,12 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_secretbox_boxzerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L7680)
+- [`crypto.crypto_secretbox_boxzerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L7680)
 
   **Call shape [`crypto_secretbox_boxzerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L7680):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_boxzerobytes()
+  crypto.libsodium\crypto_secretbox_boxzerobytes()
   ```
 
   **C implementation:** [crypto_secretbox.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox.c&lang=en#line-24)
@@ -3079,12 +3079,12 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_secretbox_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4834)
+- [`crypto.crypto_secretbox_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4834)
 
   **Call shape [`crypto_secretbox_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4834):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_detached(input_c input_mac input_m input_mlen input_n input_k)
+  crypto.libsodium\crypto_secretbox_detached(input_c input_mac input_m input_mlen input_n input_k)
   ```
 
   **C implementation:** [crypto_secretbox_easy.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox_easy.c&lang=en#line-17)
@@ -3097,12 +3097,12 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_secretbox_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4348)
+- [`crypto.crypto_secretbox_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4348)
 
   **Call shape [`crypto_secretbox_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4348):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_easy(input_c input_m input_mlen input_n input_k)
+  crypto.libsodium\crypto_secretbox_easy(input_c input_m input_mlen input_n input_k)
   ```
 
   **C implementation:** [crypto_secretbox_easy.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox_easy.c&lang=en#line-71)
@@ -3115,12 +3115,12 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_secretbox_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7685)
+- [`crypto.crypto_secretbox_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7685)
 
   **Call shape [`crypto_secretbox_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7685):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_keybytes()
+  crypto.libsodium\crypto_secretbox_keybytes()
   ```
 
   **C implementation:** [crypto_secretbox.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox.c&lang=en#line-6)
@@ -3133,12 +3133,12 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_secretbox_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8577)
+- [`crypto.crypto_secretbox_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8577)
 
   **Call shape [`crypto_secretbox_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8577):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_keygen(input_k)
+  crypto.libsodium\crypto_secretbox_keygen(input_k)
   ```
 
   **C implementation:** [crypto_secretbox.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox.c&lang=en#line-64)
@@ -3151,12 +3151,12 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_secretbox_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7690)
+- [`crypto.crypto_secretbox_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7690)
 
   **Call shape [`crypto_secretbox_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7690):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_macbytes()
+  crypto.libsodium\crypto_secretbox_macbytes()
   ```
 
   **C implementation:** [crypto_secretbox.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox.c&lang=en#line-30)
@@ -3169,12 +3169,12 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_secretbox_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7695)
+- [`crypto.crypto_secretbox_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7695)
 
   **Call shape [`crypto_secretbox_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7695):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_messagebytes_max()
+  crypto.libsodium\crypto_secretbox_messagebytes_max()
   ```
 
   **C implementation:** [crypto_secretbox.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox.c&lang=en#line-36)
@@ -3187,12 +3187,12 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_secretbox_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7700)
+- [`crypto.crypto_secretbox_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7700)
 
   **Call shape [`crypto_secretbox_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7700):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_noncebytes()
+  crypto.libsodium\crypto_secretbox_noncebytes()
   ```
 
   **C implementation:** [crypto_secretbox.c:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox.c&lang=en#line-12)
@@ -3205,12 +3205,12 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_secretbox_open`](../../docs/core_catalog/bindings/crypto.lm2#L4520)
+- [`crypto.crypto_secretbox_open`](../../docs/core_catalog/bindings/crypto.lm2#L4520)
 
   **Call shape [`crypto_secretbox_open`](../../docs/core_catalog/bindings/crypto.lm2#L4520):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_open(input_m input_c input_clen input_n input_k)
+  crypto.libsodium\crypto_secretbox_open(input_m input_c input_clen input_n input_k)
   ```
 
   **C implementation:** [crypto_secretbox.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox.c&lang=en#line-56)
@@ -3223,12 +3223,12 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_secretbox_open_detached`](../../docs/core_catalog/bindings/crypto.lm2#L3952)
+- [`crypto.crypto_secretbox_open_detached`](../../docs/core_catalog/bindings/crypto.lm2#L3952)
 
   **Call shape [`crypto_secretbox_open_detached`](../../docs/core_catalog/bindings/crypto.lm2#L3952):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_open_detached(input_m input_c input_mac input_clen input_n input_k)
+  crypto.libsodium\crypto_secretbox_open_detached(input_m input_c input_mac input_clen input_n input_k)
   ```
 
   **C implementation:** [crypto_secretbox_easy.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox_easy.c&lang=en#line-83)
@@ -3241,12 +3241,12 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_secretbox_open_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4530)
+- [`crypto.crypto_secretbox_open_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4530)
 
   **Call shape [`crypto_secretbox_open_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4530):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_open_easy(input_m input_c input_clen input_n input_k)
+  crypto.libsodium\crypto_secretbox_open_easy(input_m input_c input_clen input_n input_k)
   ```
 
   **C implementation:** [crypto_secretbox_easy.c:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox_easy.c&lang=en#line-138)
@@ -3259,12 +3259,12 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_secretbox_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6378)
+- [`crypto.crypto_secretbox_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6378)
 
   **Call shape [`crypto_secretbox_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6378):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_primitive()
+  crypto.libsodium\crypto_secretbox_primitive()
   ```
 
   **C implementation:** [crypto_secretbox.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox.c&lang=en#line-42)
@@ -3277,14 +3277,14 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_secretbox_zerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L7757)
+- [`crypto.crypto_secretbox_zerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L7757)
 
   -- NaCl compatibility interface ; Requires padding --
 
   **Call shape [`crypto_secretbox_zerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L7757):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_zerobytes()
+  crypto.libsodium\crypto_secretbox_zerobytes()
   ```
 
   **C implementation:** [crypto_secretbox.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox.c&lang=en#line-18)
@@ -3297,7 +3297,7 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_aead_abort`](../../docs/core_catalog/bindings/crypto.lm2#L22566)
+- [`crypto.psa_aead_abort`](../../docs/core_catalog/bindings/crypto.lm2#L22566)
 
   Abort an AEAD operation.
 
@@ -3333,7 +3333,7 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
   **Call shape [`psa_aead_abort`](../../docs/core_catalog/bindings/crypto.lm2#L22566):**
 
   ```lm2
-  crypto\mbedtls\psa_aead_abort(input_operation)
+  crypto.mbedtls\psa_aead_abort(input_operation)
   ```
 
   <details>
@@ -3365,7 +3365,7 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_aead_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L11189)
+- [`crypto.psa_aead_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L11189)
 
   Process an authenticated decryption operation.
 
@@ -3391,7 +3391,7 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
   **Call shape [`psa_aead_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L11189):**
 
   ```lm2
-  crypto\mbedtls\psa_aead_decrypt(input_key input_alg input_nonce input_nonce_length input_additional_data input_additional_data_length input_ciphertext input_ciphertext_length input_plaintext input_plaintext_size input_plaintext_length)
+  crypto.mbedtls\psa_aead_decrypt(input_key input_alg input_nonce input_nonce_length input_additional_data input_additional_data_length input_ciphertext input_ciphertext_length input_plaintext input_plaintext_size input_plaintext_length)
   ```
 
   <details>
@@ -3424,7 +3424,7 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_aead_decrypt_setup`](../../docs/core_catalog/bindings/crypto.lm2#L18801)
+- [`crypto.psa_aead_decrypt_setup`](../../docs/core_catalog/bindings/crypto.lm2#L18801)
 
   Set the key for a multipart authenticated decryption operation.
 
@@ -3448,7 +3448,7 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
   **Call shape [`psa_aead_decrypt_setup`](../../docs/core_catalog/bindings/crypto.lm2#L18801):**
 
   ```lm2
-  crypto\mbedtls\psa_aead_decrypt_setup(input_operation input_key input_alg)
+  crypto.mbedtls\psa_aead_decrypt_setup(input_operation input_key input_alg)
   ```
 
   <details>
@@ -3501,7 +3501,7 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_aead_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L11232)
+- [`crypto.psa_aead_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L11232)
 
   Process an authenticated encryption operation.
 
@@ -3525,7 +3525,7 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
   **Call shape [`psa_aead_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L11232):**
 
   ```lm2
-  crypto\mbedtls\psa_aead_encrypt(input_key input_alg input_nonce input_nonce_length input_additional_data input_additional_data_length input_plaintext input_plaintext_length input_ciphertext input_ciphertext_size input_ciphertext_length)
+  crypto.mbedtls\psa_aead_encrypt(input_key input_alg input_nonce input_nonce_length input_additional_data input_additional_data_length input_plaintext input_plaintext_length input_ciphertext input_ciphertext_size input_ciphertext_length)
   ```
 
   <details>
@@ -3558,7 +3558,7 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_aead_encrypt_setup`](../../docs/core_catalog/bindings/crypto.lm2#L18819)
+- [`crypto.psa_aead_encrypt_setup`](../../docs/core_catalog/bindings/crypto.lm2#L18819)
 
   Set the key for a multipart authenticated encryption operation.
 
@@ -3603,7 +3603,7 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
   **Call shape [`psa_aead_encrypt_setup`](../../docs/core_catalog/bindings/crypto.lm2#L18819):**
 
   ```lm2
-  crypto\mbedtls\psa_aead_encrypt_setup(input_operation input_key input_alg)
+  crypto.mbedtls\psa_aead_encrypt_setup(input_operation input_key input_alg)
   ```
 
   <details>
@@ -3659,7 +3659,7 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_aead_finish`](../../docs/core_catalog/bindings/crypto.lm2#L18913)
+- [`crypto.psa_aead_finish`](../../docs/core_catalog/bindings/crypto.lm2#L18913)
 
   Finish encrypting a message in an AEAD operation.
 
@@ -3712,7 +3712,7 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
   **Call shape [`psa_aead_finish`](../../docs/core_catalog/bindings/crypto.lm2#L18913):**
 
   ```lm2
-  crypto\mbedtls\psa_aead_finish(input_operation input_ciphertext input_ciphertext_size input_ciphertext_length input_tag input_tag_size input_tag_length)
+  crypto.mbedtls\psa_aead_finish(input_operation input_ciphertext input_ciphertext_size input_ciphertext_length input_tag input_tag_size input_tag_length)
   ```
 
   <details>
@@ -3764,7 +3764,7 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_aead_generate_nonce`](../../docs/core_catalog/bindings/crypto.lm2#L18842)
+- [`crypto.psa_aead_generate_nonce`](../../docs/core_catalog/bindings/crypto.lm2#L18842)
 
   Generate a random nonce for an authenticated encryption operation.
 
@@ -3787,7 +3787,7 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
   **Call shape [`psa_aead_generate_nonce`](../../docs/core_catalog/bindings/crypto.lm2#L18842):**
 
   ```lm2
-  crypto\mbedtls\psa_aead_generate_nonce(input_operation input_nonce input_nonce_size input_nonce_length)
+  crypto.mbedtls\psa_aead_generate_nonce(input_operation input_nonce input_nonce_size input_nonce_length)
   ```
 
   <details>
@@ -3817,14 +3817,14 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_aead_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20787)
+- [`crypto.psa_aead_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20787)
 
   Return an initial value for an AEAD operation object.
 
   **Call shape [`psa_aead_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20787):**
 
   ```lm2
-  crypto\mbedtls\psa_aead_operation_init()
+  crypto.mbedtls\psa_aead_operation_init()
   ```
 
   **Implementation in header:** [crypto_struct.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-192) · [LMX adapter: crypto.lm2:20781](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20781)
@@ -3837,7 +3837,7 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_aead_set_lengths`](../../docs/core_catalog/bindings/crypto.lm2#L18933)
+- [`crypto.psa_aead_set_lengths`](../../docs/core_catalog/bindings/crypto.lm2#L18933)
 
   Declare the lengths of the message and additional data for AEAD.
 
@@ -3861,7 +3861,7 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
   **Call shape [`psa_aead_set_lengths`](../../docs/core_catalog/bindings/crypto.lm2#L18933):**
 
   ```lm2
-  crypto\mbedtls\psa_aead_set_lengths(input_operation input_ad_length input_plaintext_length)
+  crypto.mbedtls\psa_aead_set_lengths(input_operation input_ad_length input_plaintext_length)
   ```
 
   <a id="worked-capi_1f24662b2c8e3974"></a>
@@ -3870,7 +3870,7 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
   Call `psa_aead_set_lengths` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :crypto\mbedtls\psa_status_t crypto\mbedtls\psa_aead_set_lengths(operation ad_length plaintext_length)
+  observed :crypto.mbedtls\psa_status_t crypto.mbedtls\psa_aead_set_lengths(operation ad_length plaintext_length)
   matched :int (observed = expectedStatus)
   ```
 
@@ -3912,7 +3912,7 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_aead_set_nonce`](../../docs/core_catalog/bindings/crypto.lm2#L18742)
+- [`crypto.psa_aead_set_nonce`](../../docs/core_catalog/bindings/crypto.lm2#L18742)
 
   Set the nonce for an authenticated encryption or decryption operation.
 
@@ -3955,7 +3955,7 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
   **Call shape [`psa_aead_set_nonce`](../../docs/core_catalog/bindings/crypto.lm2#L18742):**
 
   ```lm2
-  crypto\mbedtls\psa_aead_set_nonce(input_operation input_nonce input_nonce_length)
+  crypto.mbedtls\psa_aead_set_nonce(input_operation input_nonce input_nonce_length)
   ```
 
   <details>
@@ -3989,7 +3989,7 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_aead_update`](../../docs/core_catalog/bindings/crypto.lm2#L18776)
+- [`crypto.psa_aead_update`](../../docs/core_catalog/bindings/crypto.lm2#L18776)
 
   Encrypt or decrypt a message fragment in an active AEAD operation.
 
@@ -4042,7 +4042,7 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
   **Call shape [`psa_aead_update`](../../docs/core_catalog/bindings/crypto.lm2#L18776):**
 
   ```lm2
-  crypto\mbedtls\psa_aead_update(input_operation input_input input_input_length input_output input_output_size input_output_length)
+  crypto.mbedtls\psa_aead_update(input_operation input_input input_input_length input_output input_output_size input_output_length)
   ```
 
   <details>
@@ -4104,7 +4104,7 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_aead_update_ad`](../../docs/core_catalog/bindings/crypto.lm2#L18722)
+- [`crypto.psa_aead_update_ad`](../../docs/core_catalog/bindings/crypto.lm2#L18722)
 
   Pass additional data to an active AEAD operation.
 
@@ -4149,7 +4149,7 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
   **Call shape [`psa_aead_update_ad`](../../docs/core_catalog/bindings/crypto.lm2#L18722):**
 
   ```lm2
-  crypto\mbedtls\psa_aead_update_ad(input_operation input_input input_input_length)
+  crypto.mbedtls\psa_aead_update_ad(input_operation input_input input_input_length)
   ```
 
   <details>
@@ -4188,7 +4188,7 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_aead_verify`](../../docs/core_catalog/bindings/crypto.lm2#L18877)
+- [`crypto.psa_aead_verify`](../../docs/core_catalog/bindings/crypto.lm2#L18877)
 
   Finish authenticating and decrypting a message in an AEAD operation.
 
@@ -4224,7 +4224,7 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
   **Call shape [`psa_aead_verify`](../../docs/core_catalog/bindings/crypto.lm2#L18877):**
 
   ```lm2
-  crypto\mbedtls\psa_aead_verify(input_operation input_plaintext input_plaintext_size input_plaintext_length input_tag input_tag_length)
+  crypto.mbedtls\psa_aead_verify(input_operation input_plaintext input_plaintext_size input_plaintext_length input_tag input_tag_length)
   ```
 
   <details>
@@ -4286,12 +4286,12 @@ Stream state links successive messages; push and pull handle sending and receivi
 | `ad`, `adlen` | Additional data is authenticated for an individual message; pull receives the same bytes. |
 | `tag`, `tag_p` | This is a message-type tag: MESSAGE, PUSH, REKEY or FINAL. Push takes tag and pull writes tag_p; the MAC is handled within ciphertext. |
 
-- [`crypto\crypto_secretstream_xchacha20poly1305_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L7762)
+- [`crypto.crypto_secretstream_xchacha20poly1305_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L7762)
 
   **Call shape [`crypto_secretstream_xchacha20poly1305_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L7762):**
 
   ```lm2
-  crypto\libsodium\crypto_secretstream_xchacha20poly1305_abytes()
+  crypto.libsodium\crypto_secretstream_xchacha20poly1305_abytes()
   ```
 
   <a id="worked-capi_129ebac4408885bd"></a>
@@ -4301,7 +4301,7 @@ Stream state links successive messages; push and pull handle sending and receivi
 
   ```lm2
   size_t:
-      bytes := crypto\libsodium\crypto_secretstream_xchacha20poly1305_abytes()
+      bytes := crypto.libsodium\crypto_secretstream_xchacha20poly1305_abytes()
       hexDigits := bytes * 2
   ```
 
@@ -4317,12 +4317,12 @@ Stream state links successive messages; push and pull handle sending and receivi
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_secretstream_xchacha20poly1305_headerbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7767)
+- [`crypto.crypto_secretstream_xchacha20poly1305_headerbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7767)
 
   **Call shape [`crypto_secretstream_xchacha20poly1305_headerbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7767):**
 
   ```lm2
-  crypto\libsodium\crypto_secretstream_xchacha20poly1305_headerbytes()
+  crypto.libsodium\crypto_secretstream_xchacha20poly1305_headerbytes()
   ```
 
   **C implementation:** [secretstream_xchacha20poly1305.c:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=en#line-277)
@@ -4335,12 +4335,12 @@ Stream state links successive messages; push and pull handle sending and receivi
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_secretstream_xchacha20poly1305_init_pull`](../../docs/core_catalog/bindings/crypto.lm2#L3134)
+- [`crypto.crypto_secretstream_xchacha20poly1305_init_pull`](../../docs/core_catalog/bindings/crypto.lm2#L3134)
 
   **Call shape [`crypto_secretstream_xchacha20poly1305_init_pull`](../../docs/core_catalog/bindings/crypto.lm2#L3134):**
 
   ```lm2
-  crypto\libsodium\crypto_secretstream_xchacha20poly1305_init_pull(input_state input_header input_k)
+  crypto.libsodium\crypto_secretstream_xchacha20poly1305_init_pull(input_state input_header input_k)
   ```
 
   **C implementation:** [secretstream_xchacha20poly1305.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=en#line-68)
@@ -4353,12 +4353,12 @@ Stream state links successive messages; push and pull handle sending and receivi
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_secretstream_xchacha20poly1305_init_push`](../../docs/core_catalog/bindings/crypto.lm2#L3199)
+- [`crypto.crypto_secretstream_xchacha20poly1305_init_push`](../../docs/core_catalog/bindings/crypto.lm2#L3199)
 
   **Call shape [`crypto_secretstream_xchacha20poly1305_init_push`](../../docs/core_catalog/bindings/crypto.lm2#L3199):**
 
   ```lm2
-  crypto\libsodium\crypto_secretstream_xchacha20poly1305_init_push(input_state input_header input_k)
+  crypto.libsodium\crypto_secretstream_xchacha20poly1305_init_push(input_state input_header input_k)
   ```
 
   **C implementation:** [secretstream_xchacha20poly1305.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=en#line-43)
@@ -4371,12 +4371,12 @@ Stream state links successive messages; push and pull handle sending and receivi
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_secretstream_xchacha20poly1305_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7772)
+- [`crypto.crypto_secretstream_xchacha20poly1305_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7772)
 
   **Call shape [`crypto_secretstream_xchacha20poly1305_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7772):**
 
   ```lm2
-  crypto\libsodium\crypto_secretstream_xchacha20poly1305_keybytes()
+  crypto.libsodium\crypto_secretstream_xchacha20poly1305_keybytes()
   ```
 
   **C implementation:** [secretstream_xchacha20poly1305.c:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=en#line-283)
@@ -4389,12 +4389,12 @@ Stream state links successive messages; push and pull handle sending and receivi
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_secretstream_xchacha20poly1305_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8597)
+- [`crypto.crypto_secretstream_xchacha20poly1305_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8597)
 
   **Call shape [`crypto_secretstream_xchacha20poly1305_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8597):**
 
   ```lm2
-  crypto\libsodium\crypto_secretstream_xchacha20poly1305_keygen(input_k)
+  crypto.libsodium\crypto_secretstream_xchacha20poly1305_keygen(input_k)
   ```
 
   **C implementation:** [secretstream_xchacha20poly1305.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=en#line-36)
@@ -4407,12 +4407,12 @@ Stream state links successive messages; push and pull handle sending and receivi
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_secretstream_xchacha20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7777)
+- [`crypto.crypto_secretstream_xchacha20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7777)
 
   **Call shape [`crypto_secretstream_xchacha20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7777):**
 
   ```lm2
-  crypto\libsodium\crypto_secretstream_xchacha20poly1305_messagebytes_max()
+  crypto.libsodium\crypto_secretstream_xchacha20poly1305_messagebytes_max()
   ```
 
   **C implementation:** [secretstream_xchacha20poly1305.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=en#line-289)
@@ -4425,12 +4425,12 @@ Stream state links successive messages; push and pull handle sending and receivi
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_secretstream_xchacha20poly1305_pull`](../../docs/core_catalog/bindings/crypto.lm2#L3159)
+- [`crypto.crypto_secretstream_xchacha20poly1305_pull`](../../docs/core_catalog/bindings/crypto.lm2#L3159)
 
   **Call shape [`crypto_secretstream_xchacha20poly1305_pull`](../../docs/core_catalog/bindings/crypto.lm2#L3159):**
 
   ```lm2
-  crypto\libsodium\crypto_secretstream_xchacha20poly1305_pull(input_state input_m input_mlen_p input_tag_p input_c input_clen input_ad input_adlen)
+  crypto.libsodium\crypto_secretstream_xchacha20poly1305_pull(input_state input_m input_mlen_p input_tag_p input_c input_clen input_ad input_adlen)
   ```
 
   **C implementation:** [secretstream_xchacha20poly1305.c:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=en#line-180)
@@ -4443,12 +4443,12 @@ Stream state links successive messages; push and pull handle sending and receivi
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_secretstream_xchacha20poly1305_push`](../../docs/core_catalog/bindings/crypto.lm2#L3183)
+- [`crypto.crypto_secretstream_xchacha20poly1305_push`](../../docs/core_catalog/bindings/crypto.lm2#L3183)
 
   **Call shape [`crypto_secretstream_xchacha20poly1305_push`](../../docs/core_catalog/bindings/crypto.lm2#L3183):**
 
   ```lm2
-  crypto\libsodium\crypto_secretstream_xchacha20poly1305_push(input_state input_c input_clen_p input_m input_mlen input_ad input_adlen input_tag)
+  crypto.libsodium\crypto_secretstream_xchacha20poly1305_push(input_state input_c input_clen_p input_m input_mlen input_ad input_adlen input_tag)
   ```
 
   **C implementation:** [secretstream_xchacha20poly1305.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=en#line-111)
@@ -4461,12 +4461,12 @@ Stream state links successive messages; push and pull handle sending and receivi
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_secretstream_xchacha20poly1305_rekey`](../../docs/core_catalog/bindings/crypto.lm2#L8197)
+- [`crypto.crypto_secretstream_xchacha20poly1305_rekey`](../../docs/core_catalog/bindings/crypto.lm2#L8197)
 
   **Call shape [`crypto_secretstream_xchacha20poly1305_rekey`](../../docs/core_catalog/bindings/crypto.lm2#L8197):**
 
   ```lm2
-  crypto\libsodium\crypto_secretstream_xchacha20poly1305_rekey(input_state)
+  crypto.libsodium\crypto_secretstream_xchacha20poly1305_rekey(input_state)
   ```
 
   **C implementation:** [secretstream_xchacha20poly1305.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=en#line-83)
@@ -4479,12 +4479,12 @@ Stream state links successive messages; push and pull handle sending and receivi
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_secretstream_xchacha20poly1305_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7782)
+- [`crypto.crypto_secretstream_xchacha20poly1305_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7782)
 
   **Call shape [`crypto_secretstream_xchacha20poly1305_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7782):**
 
   ```lm2
-  crypto\libsodium\crypto_secretstream_xchacha20poly1305_statebytes()
+  crypto.libsodium\crypto_secretstream_xchacha20poly1305_statebytes()
   ```
 
   **C implementation:** [secretstream_xchacha20poly1305.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=en#line-265)
@@ -4497,12 +4497,12 @@ Stream state links successive messages; push and pull handle sending and receivi
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_secretstream_xchacha20poly1305_tag_final`](../../docs/core_catalog/bindings/crypto.lm2#L8059)
+- [`crypto.crypto_secretstream_xchacha20poly1305_tag_final`](../../docs/core_catalog/bindings/crypto.lm2#L8059)
 
   **Call shape [`crypto_secretstream_xchacha20poly1305_tag_final`](../../docs/core_catalog/bindings/crypto.lm2#L8059):**
 
   ```lm2
-  crypto\libsodium\crypto_secretstream_xchacha20poly1305_tag_final()
+  crypto.libsodium\crypto_secretstream_xchacha20poly1305_tag_final()
   ```
 
   **C implementation:** [secretstream_xchacha20poly1305.c:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=en#line-313)
@@ -4515,12 +4515,12 @@ Stream state links successive messages; push and pull handle sending and receivi
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_secretstream_xchacha20poly1305_tag_message`](../../docs/core_catalog/bindings/crypto.lm2#L8064)
+- [`crypto.crypto_secretstream_xchacha20poly1305_tag_message`](../../docs/core_catalog/bindings/crypto.lm2#L8064)
 
   **Call shape [`crypto_secretstream_xchacha20poly1305_tag_message`](../../docs/core_catalog/bindings/crypto.lm2#L8064):**
 
   ```lm2
-  crypto\libsodium\crypto_secretstream_xchacha20poly1305_tag_message()
+  crypto.libsodium\crypto_secretstream_xchacha20poly1305_tag_message()
   ```
 
   **C implementation:** [secretstream_xchacha20poly1305.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=en#line-295)
@@ -4533,12 +4533,12 @@ Stream state links successive messages; push and pull handle sending and receivi
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_secretstream_xchacha20poly1305_tag_push`](../../docs/core_catalog/bindings/crypto.lm2#L8069)
+- [`crypto.crypto_secretstream_xchacha20poly1305_tag_push`](../../docs/core_catalog/bindings/crypto.lm2#L8069)
 
   **Call shape [`crypto_secretstream_xchacha20poly1305_tag_push`](../../docs/core_catalog/bindings/crypto.lm2#L8069):**
 
   ```lm2
-  crypto\libsodium\crypto_secretstream_xchacha20poly1305_tag_push()
+  crypto.libsodium\crypto_secretstream_xchacha20poly1305_tag_push()
   ```
 
   **C implementation:** [secretstream_xchacha20poly1305.c:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=en#line-301)
@@ -4551,12 +4551,12 @@ Stream state links successive messages; push and pull handle sending and receivi
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_secretstream_xchacha20poly1305_tag_rekey`](../../docs/core_catalog/bindings/crypto.lm2#L8074)
+- [`crypto.crypto_secretstream_xchacha20poly1305_tag_rekey`](../../docs/core_catalog/bindings/crypto.lm2#L8074)
 
   **Call shape [`crypto_secretstream_xchacha20poly1305_tag_rekey`](../../docs/core_catalog/bindings/crypto.lm2#L8074):**
 
   ```lm2
-  crypto\libsodium\crypto_secretstream_xchacha20poly1305_tag_rekey()
+  crypto.libsodium\crypto_secretstream_xchacha20poly1305_tag_rekey()
   ```
 
   **C implementation:** [secretstream_xchacha20poly1305.c:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=en#line-307)

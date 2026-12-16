@@ -6,7 +6,7 @@ Filters — the liquid-dsp library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `audio\dsp`.
+Group: `audio.dsp`.
 
 An IIR filter uses feedback and retains internal state. SOS variants represent it as a cascade of second-order sections; order-statistic filters select a result from a sample window. Prepare an object once for successive processing of a stream.
 
@@ -32,14 +32,14 @@ Design filters and process sample sequences.
 | `_ftype` | Prototype type; for pulse-shaping filters, `_k` is samples per symbol, `_m` delay in symbols, `_beta` roll-off, and `_dt`/`_mu` a fractional-sample offset. |
 | `_fc`, `_f0`, `_as`, `_ap` | Frequency/bandwidth are normalized to sample rate; attenuation `_as`/`_As` and passband ripple `_ap` are in dB. |
 
-- [`audio\dsp\iirdecim_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L8998)
+- [`audio.dsp\iirdecim_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L8998)
 
   Copy object including all internal objects and state
 
   **Call shape [`iirdecim_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L8998):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_cccf_copy(input__q)
+  audio.dsp\liquid_dsp\iirdecim_cccf_copy(input__q)
   ```
 
   <a id="worked-capi_f951827394502537"></a>
@@ -49,10 +49,10 @@ Design filters and process sample sequences.
 
   ```lm2
   ReadIirdecimCccfCopy:
-      _q :audio\dsp\liquid_dsp\iirdecim_cccf
-      return: audio\dsp\liquid_dsp\iirdecim_cccf
+      _q :audio.dsp\liquid_dsp\iirdecim_cccf
+      return: audio.dsp\liquid_dsp\iirdecim_cccf
       run:
-          return: audio\dsp\liquid_dsp\iirdecim_cccf_copy(_q)
+          return: audio.dsp\liquid_dsp\iirdecim_cccf_copy(_q)
   ```
 
   Calling `run` yields a `iirdecim_cccf` value that another method of the same input type can receive.
@@ -67,14 +67,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirdecim_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L25509)
+- [`audio.dsp\iirdecim_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L25509)
 
   Create infinite impulse response decimator from external coefficients. Note that the number of feed-forward and feed-back coefficients do not need to be equal, but they do need to be non-zero. Furthermore, the first feed-back coefficient \(a_0\) cannot be equal to zero, otherwise the filter will be invalid as this value is factored out from all coefficients. For stability reasons the number of coefficients should reasonably not exceed about 8 for single-precision floating-point.
 
   **Call shape [`iirdecim_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L25509):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_cccf_create(input__M input__b input__nb input__a input__na)
+  audio.dsp\liquid_dsp\iirdecim_cccf_create(input__M input__b input__nb input__a input__na)
   ```
 
   **C implementation:** [iirdecim.proto.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=en#line-47)
@@ -87,14 +87,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirdecim_cccf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30364)
+- [`audio.dsp\iirdecim_cccf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30364)
 
   Create decimator object with default Butterworth prototype
 
   **Call shape [`iirdecim_cccf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30364):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_cccf_create_default(input__M input__order)
+  audio.dsp\liquid_dsp\iirdecim_cccf_create_default(input__M input__order)
   ```
 
   **C implementation:** [iirdecim.proto.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=en#line-71)
@@ -107,14 +107,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirdecim_cccf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L24929)
+- [`audio.dsp\iirdecim_cccf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L24929)
 
   Create IIR decimator from prototype
 
   **Call shape [`iirdecim_cccf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L24929):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_cccf_create_prototype(input__M input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
+  audio.dsp\liquid_dsp\iirdecim_cccf_create_prototype(input__M input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
   ```
 
   **C implementation:** [iirdecim.proto.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=en#line-87)
@@ -127,14 +127,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirdecim_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9008)
+- [`audio.dsp\iirdecim_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9008)
 
   Destroy decimator object and free internal memory
 
   **Call shape [`iirdecim_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9008):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_cccf_destroy(input__q)
+  audio.dsp\liquid_dsp\iirdecim_cccf_destroy(input__q)
   ```
 
   **C implementation:** [iirdecim.proto.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=en#line-129)
@@ -147,14 +147,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirdecim_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L14840)
+- [`audio.dsp\iirdecim_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L14840)
 
   Execute decimator on _M input samples
 
   **Call shape [`iirdecim_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L14840):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_cccf_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\iirdecim_cccf_execute(input__q input__x input__y)
   ```
 
   **C implementation:** [iirdecim.proto.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=en#line-154)
@@ -167,14 +167,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirdecim_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L14857)
+- [`audio.dsp\iirdecim_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L14857)
 
   Execute decimator on block of _n*_M input samples
 
   **Call shape [`iirdecim_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L14857):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_cccf_execute_block(input__q input__x input__n input__y)
+  audio.dsp\liquid_dsp\iirdecim_cccf_execute_block(input__q input__x input__n input__y)
   ```
 
   **C implementation:** [iirdecim.proto.c:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=en#line-176)
@@ -187,14 +187,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirdecim_cccf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L14826)
+- [`audio.dsp\iirdecim_cccf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L14826)
 
   Compute and return group delay of object
 
   **Call shape [`iirdecim_cccf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L14826):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_cccf_groupdelay(input__q input__fc)
+  audio.dsp\liquid_dsp\iirdecim_cccf_groupdelay(input__q input__fc)
   ```
 
   **C implementation:** [iirdecim.proto.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=en#line-192)
@@ -207,14 +207,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirdecim_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L9014)
+- [`audio.dsp\iirdecim_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L9014)
 
   Print decimator object internals
 
   **Call shape [`iirdecim_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L9014):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_cccf_print(input__q)
+  audio.dsp\liquid_dsp\iirdecim_cccf_print(input__q)
   ```
 
   **C implementation:** [iirdecim.proto.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=en#line-137)
@@ -227,14 +227,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirdecim_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9020)
+- [`audio.dsp\iirdecim_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9020)
 
   Reset decimator object
 
   **Call shape [`iirdecim_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9020):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_cccf_reset(input__q)
+  audio.dsp\liquid_dsp\iirdecim_cccf_reset(input__q)
   ```
 
   **C implementation:** [iirdecim.proto.c:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=en#line-144)
@@ -247,14 +247,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirdecim_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9031)
+- [`audio.dsp\iirdecim_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9031)
 
   Copy object including all internal objects and state
 
   **Call shape [`iirdecim_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9031):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_crcf_copy(input__q)
+  audio.dsp\liquid_dsp\iirdecim_crcf_copy(input__q)
   ```
 
   **C implementation:** [iirdecim.proto.c:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=en#line-113)
@@ -267,14 +267,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirdecim_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L25259)
+- [`audio.dsp\iirdecim_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L25259)
 
   Create infinite impulse response decimator from external coefficients. Note that the number of feed-forward and feed-back coefficients do not need to be equal, but they do need to be non-zero. Furthermore, the first feed-back coefficient \(a_0\) cannot be equal to zero, otherwise the filter will be invalid as this value is factored out from all coefficients. For stability reasons the number of coefficients should reasonably not exceed about 8 for single-precision floating-point.
 
   **Call shape [`iirdecim_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L25259):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_crcf_create(input__M input__b input__nb input__a input__na)
+  audio.dsp\liquid_dsp\iirdecim_crcf_create(input__M input__b input__nb input__a input__na)
   ```
 
   **C implementation:** [iirdecim.proto.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=en#line-47)
@@ -287,14 +287,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirdecim_crcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30375)
+- [`audio.dsp\iirdecim_crcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30375)
 
   Create decimator object with default Butterworth prototype
 
   **Call shape [`iirdecim_crcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30375):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_crcf_create_default(input__M input__order)
+  audio.dsp\liquid_dsp\iirdecim_crcf_create_default(input__M input__order)
   ```
 
   **C implementation:** [iirdecim.proto.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=en#line-71)
@@ -307,14 +307,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirdecim_crcf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L24952)
+- [`audio.dsp\iirdecim_crcf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L24952)
 
   Create IIR decimator from prototype
 
   **Call shape [`iirdecim_crcf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L24952):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_crcf_create_prototype(input__M input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
+  audio.dsp\liquid_dsp\iirdecim_crcf_create_prototype(input__M input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
   ```
 
   **C implementation:** [iirdecim.proto.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=en#line-87)
@@ -327,14 +327,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirdecim_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9041)
+- [`audio.dsp\iirdecim_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9041)
 
   Destroy decimator object and free internal memory
 
   **Call shape [`iirdecim_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9041):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_crcf_destroy(input__q)
+  audio.dsp\liquid_dsp\iirdecim_crcf_destroy(input__q)
   ```
 
   **C implementation:** [iirdecim.proto.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=en#line-129)
@@ -347,14 +347,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirdecim_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L14884)
+- [`audio.dsp\iirdecim_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L14884)
 
   Execute decimator on _M input samples
 
   **Call shape [`iirdecim_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L14884):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_crcf_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\iirdecim_crcf_execute(input__q input__x input__y)
   ```
 
   **C implementation:** [iirdecim.proto.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=en#line-154)
@@ -367,14 +367,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirdecim_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L14901)
+- [`audio.dsp\iirdecim_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L14901)
 
   Execute decimator on block of _n*_M input samples
 
   **Call shape [`iirdecim_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L14901):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_crcf_execute_block(input__q input__x input__n input__y)
+  audio.dsp\liquid_dsp\iirdecim_crcf_execute_block(input__q input__x input__n input__y)
   ```
 
   **C implementation:** [iirdecim.proto.c:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=en#line-176)
@@ -387,14 +387,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirdecim_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L14870)
+- [`audio.dsp\iirdecim_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L14870)
 
   Compute and return group delay of object
 
   **Call shape [`iirdecim_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L14870):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_crcf_groupdelay(input__q input__fc)
+  audio.dsp\liquid_dsp\iirdecim_crcf_groupdelay(input__q input__fc)
   ```
 
   **C implementation:** [iirdecim.proto.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=en#line-192)
@@ -407,14 +407,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirdecim_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L9047)
+- [`audio.dsp\iirdecim_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L9047)
 
   Print decimator object internals
 
   **Call shape [`iirdecim_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L9047):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_crcf_print(input__q)
+  audio.dsp\liquid_dsp\iirdecim_crcf_print(input__q)
   ```
 
   **C implementation:** [iirdecim.proto.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=en#line-137)
@@ -427,14 +427,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirdecim_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9053)
+- [`audio.dsp\iirdecim_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9053)
 
   Reset decimator object
 
   **Call shape [`iirdecim_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9053):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_crcf_reset(input__q)
+  audio.dsp\liquid_dsp\iirdecim_crcf_reset(input__q)
   ```
 
   **C implementation:** [iirdecim.proto.c:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=en#line-144)
@@ -447,14 +447,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirdecim_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9064)
+- [`audio.dsp\iirdecim_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9064)
 
   Copy object including all internal objects and state
 
   **Call shape [`iirdecim_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9064):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_rrrf_copy(input__q)
+  audio.dsp\liquid_dsp\iirdecim_rrrf_copy(input__q)
   ```
 
   **C implementation:** [iirdecim.proto.c:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=en#line-113)
@@ -467,14 +467,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirdecim_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L25280)
+- [`audio.dsp\iirdecim_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L25280)
 
   Create infinite impulse response decimator from external coefficients. Note that the number of feed-forward and feed-back coefficients do not need to be equal, but they do need to be non-zero. Furthermore, the first feed-back coefficient \(a_0\) cannot be equal to zero, otherwise the filter will be invalid as this value is factored out from all coefficients. For stability reasons the number of coefficients should reasonably not exceed about 8 for single-precision floating-point.
 
   **Call shape [`iirdecim_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L25280):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_rrrf_create(input__M input__b input__nb input__a input__na)
+  audio.dsp\liquid_dsp\iirdecim_rrrf_create(input__M input__b input__nb input__a input__na)
   ```
 
   **C implementation:** [iirdecim.proto.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=en#line-47)
@@ -487,14 +487,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirdecim_rrrf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30386)
+- [`audio.dsp\iirdecim_rrrf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30386)
 
   Create decimator object with default Butterworth prototype
 
   **Call shape [`iirdecim_rrrf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30386):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_rrrf_create_default(input__M input__order)
+  audio.dsp\liquid_dsp\iirdecim_rrrf_create_default(input__M input__order)
   ```
 
   **C implementation:** [iirdecim.proto.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=en#line-71)
@@ -507,14 +507,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirdecim_rrrf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L24975)
+- [`audio.dsp\iirdecim_rrrf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L24975)
 
   Create IIR decimator from prototype
 
   **Call shape [`iirdecim_rrrf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L24975):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_rrrf_create_prototype(input__M input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
+  audio.dsp\liquid_dsp\iirdecim_rrrf_create_prototype(input__M input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
   ```
 
   **C implementation:** [iirdecim.proto.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=en#line-87)
@@ -527,14 +527,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirdecim_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9074)
+- [`audio.dsp\iirdecim_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9074)
 
   Destroy decimator object and free internal memory
 
   **Call shape [`iirdecim_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9074):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_rrrf_destroy(input__q)
+  audio.dsp\liquid_dsp\iirdecim_rrrf_destroy(input__q)
   ```
 
   **C implementation:** [iirdecim.proto.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=en#line-129)
@@ -547,14 +547,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirdecim_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L14928)
+- [`audio.dsp\iirdecim_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L14928)
 
   Execute decimator on _M input samples
 
   **Call shape [`iirdecim_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L14928):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_rrrf_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\iirdecim_rrrf_execute(input__q input__x input__y)
   ```
 
   **C implementation:** [iirdecim.proto.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=en#line-154)
@@ -567,14 +567,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirdecim_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L14945)
+- [`audio.dsp\iirdecim_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L14945)
 
   Execute decimator on block of _n*_M input samples
 
   **Call shape [`iirdecim_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L14945):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_rrrf_execute_block(input__q input__x input__n input__y)
+  audio.dsp\liquid_dsp\iirdecim_rrrf_execute_block(input__q input__x input__n input__y)
   ```
 
   **C implementation:** [iirdecim.proto.c:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=en#line-176)
@@ -587,14 +587,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirdecim_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L14914)
+- [`audio.dsp\iirdecim_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L14914)
 
   Compute and return group delay of object
 
   **Call shape [`iirdecim_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L14914):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_rrrf_groupdelay(input__q input__fc)
+  audio.dsp\liquid_dsp\iirdecim_rrrf_groupdelay(input__q input__fc)
   ```
 
   **C implementation:** [iirdecim.proto.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=en#line-192)
@@ -607,14 +607,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirdecim_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L9080)
+- [`audio.dsp\iirdecim_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L9080)
 
   Print decimator object internals
 
   **Call shape [`iirdecim_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L9080):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_rrrf_print(input__q)
+  audio.dsp\liquid_dsp\iirdecim_rrrf_print(input__q)
   ```
 
   **C implementation:** [iirdecim.proto.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=en#line-137)
@@ -627,14 +627,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirdecim_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9086)
+- [`audio.dsp\iirdecim_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9086)
 
   Reset decimator object
 
   **Call shape [`iirdecim_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9086):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_rrrf_reset(input__q)
+  audio.dsp\liquid_dsp\iirdecim_rrrf_reset(input__q)
   ```
 
   **C implementation:** [iirdecim.proto.c:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=en#line-144)
@@ -658,14 +658,14 @@ Design filters and process sample sequences.
 | `_fc`, `_f0`, `_as`, `_ap` | Frequency/bandwidth are normalized to sample rate; attenuation `_as`/`_As` and passband ripple `_ap` are in dB. |
 | `_w`, `_zeta`, `_K` | Frequency, damping ratio and gain for PLL-loop design. |
 
-- [`audio\dsp\iirdes_dzpk2sosf`](../../docs/core_catalog/bindings/audio.lm2#L20831)
+- [`audio.dsp\iirdes_dzpk2sosf`](../../docs/core_catalog/bindings/audio.lm2#L20831)
 
   convert discrete z/p/k form to second-order sections where r = _n%2, L = (_n-r)/2
 
   **Call shape [`iirdes_dzpk2sosf`](../../docs/core_catalog/bindings/audio.lm2#L20831):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdes_dzpk2sosf(input__zd input__pd input__n input__kd input__b input__a)
+  audio.dsp\liquid_dsp\iirdes_dzpk2sosf(input__zd input__pd input__n input__kd input__b input__a)
   ```
 
   **C implementation:** [iirdes.c:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdes.c&lang=en#line-415)
@@ -678,14 +678,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirdes_dzpk2tff`](../../docs/core_catalog/bindings/audio.lm2#L20842)
+- [`audio.dsp\iirdes_dzpk2tff`](../../docs/core_catalog/bindings/audio.lm2#L20842)
 
   convert discrete z/p/k form to transfer function
 
   **Call shape [`iirdes_dzpk2tff`](../../docs/core_catalog/bindings/audio.lm2#L20842):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdes_dzpk2tff(input__zd input__pd input__n input__kd input__b input__a)
+  audio.dsp\liquid_dsp\iirdes_dzpk2tff(input__zd input__pd input__n input__kd input__b input__a)
   ```
 
   **C implementation:** [iirdes.c:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdes.c&lang=en#line-376)
@@ -698,14 +698,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirdes_dzpk_lp2bp`](../../docs/core_catalog/bindings/audio.lm2#L20812)
+- [`audio.dsp\iirdes_dzpk_lp2bp`](../../docs/core_catalog/bindings/audio.lm2#L20812)
 
   digital z/p/k low-pass to band-pass
 
   **Call shape [`iirdes_dzpk_lp2bp`](../../docs/core_catalog/bindings/audio.lm2#L20812):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdes_dzpk_lp2bp(input__zd input__pd input__n input__f0 input__zdt input__pdt)
+  audio.dsp\liquid_dsp\iirdes_dzpk_lp2bp(input__zd input__pd input__n input__f0 input__zdt input__pdt)
   ```
 
   <details>
@@ -725,14 +725,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirdes_dzpk_lp2hp`](../../docs/core_catalog/bindings/audio.lm2#L20875)
+- [`audio.dsp\iirdes_dzpk_lp2hp`](../../docs/core_catalog/bindings/audio.lm2#L20875)
 
   digital z/p/k low-pass to high-pass
 
   **Call shape [`iirdes_dzpk_lp2hp`](../../docs/core_catalog/bindings/audio.lm2#L20875):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdes_dzpk_lp2hp(input__zd input__pd input__n input__zdt input__pdt)
+  audio.dsp\liquid_dsp\iirdes_dzpk_lp2hp(input__zd input__pd input__n input__zdt input__pdt)
   ```
 
   <details>
@@ -752,14 +752,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirdes_freqprewarp`](../../docs/core_catalog/bindings/audio.lm2#L16398)
+- [`audio.dsp\iirdes_freqprewarp`](../../docs/core_catalog/bindings/audio.lm2#L16398)
 
   compute frequency pre-warping factor
 
   **Call shape [`iirdes_freqprewarp`](../../docs/core_catalog/bindings/audio.lm2#L16398):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdes_freqprewarp(input__btype input__fc input__f0)
+  audio.dsp\liquid_dsp\iirdes_freqprewarp(input__btype input__fc input__f0)
   ```
 
   <a id="worked-capi_8ebe600ae186a43e"></a>
@@ -769,7 +769,7 @@ Design filters and process sample sequences.
 
   ```lm2
   float:
-      observed := audio\dsp\liquid_dsp\iirdes_freqprewarp(_btype _fc _f0)
+      observed := audio.dsp\liquid_dsp\iirdes_freqprewarp(_btype _fc _f0)
       difference := observed - reference
   ```
 
@@ -794,14 +794,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirdes_isstable`](../../docs/core_catalog/bindings/audio.lm2#L19085)
+- [`audio.dsp\iirdes_isstable`](../../docs/core_catalog/bindings/audio.lm2#L19085)
 
   checks stability of iir filter
 
   **Call shape [`iirdes_isstable`](../../docs/core_catalog/bindings/audio.lm2#L19085):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdes_isstable(input__b input__a input__n)
+  audio.dsp\liquid_dsp\iirdes_isstable(input__b input__a input__n)
   ```
 
   <details>
@@ -821,14 +821,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirdes_pll_active_PI`](../../docs/core_catalog/bindings/audio.lm2#L14043)
+- [`audio.dsp\iirdes_pll_active_PI`](../../docs/core_catalog/bindings/audio.lm2#L14043)
 
   design 2nd-order IIR filter (active PI) 1 + t2 * s F(s) = ------------ t1 * s
 
   **Call shape [`iirdes_pll_active_PI`](../../docs/core_catalog/bindings/audio.lm2#L14043):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdes_pll_active_PI(input__w input__zeta input__K input__b input__a)
+  audio.dsp\liquid_dsp\iirdes_pll_active_PI(input__w input__zeta input__K input__b input__a)
   ```
 
   <details>
@@ -851,14 +851,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirdes_pll_active_lag`](../../docs/core_catalog/bindings/audio.lm2#L14053)
+- [`audio.dsp\iirdes_pll_active_lag`](../../docs/core_catalog/bindings/audio.lm2#L14053)
 
   additional IIR filter design templates
 
   **Call shape [`iirdes_pll_active_lag`](../../docs/core_catalog/bindings/audio.lm2#L14053):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdes_pll_active_lag(input__w input__zeta input__K input__b input__a)
+  audio.dsp\liquid_dsp\iirdes_pll_active_lag(input__w input__zeta input__K input__b input__a)
   ```
 
   <details>
@@ -886,14 +886,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\liquid_firdes_arkaiser`](../../docs/core_catalog/bindings/audio.lm2#L25879)
+- [`audio.dsp\liquid_firdes_arkaiser`](../../docs/core_catalog/bindings/audio.lm2#L25879)
 
   Design (approximate) root-Nyquist Kaiser filter
 
   **Call shape [`liquid_firdes_arkaiser`](../../docs/core_catalog/bindings/audio.lm2#L25879):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_arkaiser(input__k input__m input__beta input__dt input__h)
+  audio.dsp\liquid_dsp\liquid_firdes_arkaiser(input__k input__m input__beta input__dt input__h)
   ```
 
   <details>
@@ -914,14 +914,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\liquid_firdes_doppler`](../../docs/core_catalog/bindings/audio.lm2#L24622)
+- [`audio.dsp\liquid_firdes_doppler`](../../docs/core_catalog/bindings/audio.lm2#L24622)
 
   Design FIR doppler filter
 
   **Call shape [`liquid_firdes_doppler`](../../docs/core_catalog/bindings/audio.lm2#L24622):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_doppler(input__n input__fd input__K input__theta input__h)
+  audio.dsp\liquid_dsp\liquid_firdes_doppler(input__n input__fd input__K input__theta input__h)
   ```
 
   **C implementation:** [firdes.c:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdes.c&lang=en#line-460)
@@ -934,14 +934,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\liquid_firdes_farcsech`](../../docs/core_catalog/bindings/audio.lm2#L25889)
+- [`audio.dsp\liquid_firdes_farcsech`](../../docs/core_catalog/bindings/audio.lm2#L25889)
 
   Design flipped arc-hyperbolic secant Nyquist/root-Nyquist filters
 
   **Call shape [`liquid_firdes_farcsech`](../../docs/core_catalog/bindings/audio.lm2#L25889):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_farcsech(input__k input__m input__beta input__dt input__h)
+  audio.dsp\liquid_dsp\liquid_firdes_farcsech(input__k input__m input__beta input__dt input__h)
   ```
 
   <details>
@@ -961,14 +961,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\liquid_firdes_fexp`](../../docs/core_catalog/bindings/audio.lm2#L25899)
+- [`audio.dsp\liquid_firdes_fexp`](../../docs/core_catalog/bindings/audio.lm2#L25899)
 
   Design flipped exponential Nyquist/root-Nyquist filters
 
   **Call shape [`liquid_firdes_fexp`](../../docs/core_catalog/bindings/audio.lm2#L25899):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_fexp(input__k input__m input__beta input__dt input__h)
+  audio.dsp\liquid_dsp\liquid_firdes_fexp(input__k input__m input__beta input__dt input__h)
   ```
 
   <details>
@@ -988,14 +988,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\liquid_firdes_fsech`](../../docs/core_catalog/bindings/audio.lm2#L25909)
+- [`audio.dsp\liquid_firdes_fsech`](../../docs/core_catalog/bindings/audio.lm2#L25909)
 
   Design flipped hyperbolic secant Nyquist/root-Nyquist filters
 
   **Call shape [`liquid_firdes_fsech`](../../docs/core_catalog/bindings/audio.lm2#L25909):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_fsech(input__k input__m input__beta input__dt input__h)
+  audio.dsp\liquid_dsp\liquid_firdes_fsech(input__k input__m input__beta input__dt input__h)
   ```
 
   <details>
@@ -1015,14 +1015,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\liquid_firdes_gmskrx`](../../docs/core_catalog/bindings/audio.lm2#L25919)
+- [`audio.dsp\liquid_firdes_gmskrx`](../../docs/core_catalog/bindings/audio.lm2#L25919)
 
   Design GMSK receive filter
 
   **Call shape [`liquid_firdes_gmskrx`](../../docs/core_catalog/bindings/audio.lm2#L25919):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_gmskrx(input__k input__m input__beta input__dt input__h)
+  audio.dsp\liquid_dsp\liquid_firdes_gmskrx(input__k input__m input__beta input__dt input__h)
   ```
 
   **C implementation:** [gmsk.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fgmsk.c&lang=en#line-86)
@@ -1035,14 +1035,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\liquid_firdes_gmsktx`](../../docs/core_catalog/bindings/audio.lm2#L25929)
+- [`audio.dsp\liquid_firdes_gmsktx`](../../docs/core_catalog/bindings/audio.lm2#L25929)
 
   Design GMSK transmit and receive filters
 
   **Call shape [`liquid_firdes_gmsktx`](../../docs/core_catalog/bindings/audio.lm2#L25929):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_gmsktx(input__k input__m input__beta input__dt input__h)
+  audio.dsp\liquid_dsp\liquid_firdes_gmsktx(input__k input__m input__beta input__dt input__h)
   ```
 
   <details>
@@ -1062,14 +1062,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\liquid_firdes_hM3`](../../docs/core_catalog/bindings/audio.lm2#L25939)
+- [`audio.dsp\liquid_firdes_hM3`](../../docs/core_catalog/bindings/audio.lm2#L25939)
 
   Design root-Nyquist harris-Moerder filter
 
   **Call shape [`liquid_firdes_hM3`](../../docs/core_catalog/bindings/audio.lm2#L25939):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_hM3(input__k input__m input__beta input__dt input__h)
+  audio.dsp\liquid_dsp\liquid_firdes_hM3(input__k input__m input__beta input__dt input__h)
   ```
 
   <details>
@@ -1090,14 +1090,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\liquid_firdes_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L24606)
+- [`audio.dsp\liquid_firdes_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L24606)
 
   Design FIR using Kaiser window
 
   **Call shape [`liquid_firdes_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L24606):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_kaiser(input__n input__fc input__as input__mu input__h)
+  audio.dsp\liquid_dsp\liquid_firdes_kaiser(input__n input__fc input__as input__mu input__h)
   ```
 
   <details>
@@ -1117,14 +1117,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\liquid_firdes_notch`](../../docs/core_catalog/bindings/audio.lm2#L24638)
+- [`audio.dsp\liquid_firdes_notch`](../../docs/core_catalog/bindings/audio.lm2#L24638)
 
   Design finite impulse response notch filter
 
   **Call shape [`liquid_firdes_notch`](../../docs/core_catalog/bindings/audio.lm2#L24638):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_notch(input__m input__f0 input__as input__h)
+  audio.dsp\liquid_dsp\liquid_firdes_notch(input__m input__f0 input__as input__h)
   ```
 
   **C implementation:** [firdes.c:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdes.c&lang=en#line-353)
@@ -1137,14 +1137,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\liquid_firdes_prototype`](../../docs/core_catalog/bindings/audio.lm2#L16357)
+- [`audio.dsp\liquid_firdes_prototype`](../../docs/core_catalog/bindings/audio.lm2#L16357)
 
   Design (root-)Nyquist filter from prototype
 
   **Call shape [`liquid_firdes_prototype`](../../docs/core_catalog/bindings/audio.lm2#L16357):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_prototype(input__type input__k input__m input__beta input__dt input__h)
+  audio.dsp\liquid_dsp\liquid_firdes_prototype(input__type input__k input__m input__beta input__dt input__h)
   ```
 
   <details>
@@ -1164,14 +1164,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\liquid_firdes_rcos`](../../docs/core_catalog/bindings/audio.lm2#L25949)
+- [`audio.dsp\liquid_firdes_rcos`](../../docs/core_catalog/bindings/audio.lm2#L25949)
 
   Design Nyquist raised-cosine filter
 
   **Call shape [`liquid_firdes_rcos`](../../docs/core_catalog/bindings/audio.lm2#L25949):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_rcos(input__k input__m input__beta input__dt input__h)
+  audio.dsp\liquid_dsp\liquid_firdes_rcos(input__k input__m input__beta input__dt input__h)
   ```
 
   **C implementation:** [rcos.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frcos.c&lang=en#line-39)
@@ -1184,14 +1184,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\liquid_firdes_rfarcsech`](../../docs/core_catalog/bindings/audio.lm2#L25959)
+- [`audio.dsp\liquid_firdes_rfarcsech`](../../docs/core_catalog/bindings/audio.lm2#L25959)
 
   Design farcsech square-root Nyquist filter
 
   **Call shape [`liquid_firdes_rfarcsech`](../../docs/core_catalog/bindings/audio.lm2#L25959):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_rfarcsech(input__k input__m input__beta input__dt input__h)
+  audio.dsp\liquid_dsp\liquid_firdes_rfarcsech(input__k input__m input__beta input__dt input__h)
   ```
 
   **C implementation:** [fnyquist.c:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffnyquist.c&lang=en#line-276)
@@ -1204,14 +1204,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\liquid_firdes_rfexp`](../../docs/core_catalog/bindings/audio.lm2#L25969)
+- [`audio.dsp\liquid_firdes_rfexp`](../../docs/core_catalog/bindings/audio.lm2#L25969)
 
   Design fexp square-root Nyquist filter
 
   **Call shape [`liquid_firdes_rfexp`](../../docs/core_catalog/bindings/audio.lm2#L25969):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_rfexp(input__k input__m input__beta input__dt input__h)
+  audio.dsp\liquid_dsp\liquid_firdes_rfexp(input__k input__m input__beta input__dt input__h)
   ```
 
   **C implementation:** [fnyquist.c:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffnyquist.c&lang=en#line-122)
@@ -1224,14 +1224,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\liquid_firdes_rfsech`](../../docs/core_catalog/bindings/audio.lm2#L25979)
+- [`audio.dsp\liquid_firdes_rfsech`](../../docs/core_catalog/bindings/audio.lm2#L25979)
 
   Design fsech square-root Nyquist filter
 
   **Call shape [`liquid_firdes_rfsech`](../../docs/core_catalog/bindings/audio.lm2#L25979):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_rfsech(input__k input__m input__beta input__dt input__h)
+  audio.dsp\liquid_dsp\liquid_firdes_rfsech(input__k input__m input__beta input__dt input__h)
   ```
 
   **C implementation:** [fnyquist.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffnyquist.c&lang=en#line-199)
@@ -1244,14 +1244,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\liquid_firdes_rkaiser`](../../docs/core_catalog/bindings/audio.lm2#L25989)
+- [`audio.dsp\liquid_firdes_rkaiser`](../../docs/core_catalog/bindings/audio.lm2#L25989)
 
   Design root-Nyquist Kaiser filter
 
   **Call shape [`liquid_firdes_rkaiser`](../../docs/core_catalog/bindings/audio.lm2#L25989):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_rkaiser(input__k input__m input__beta input__dt input__h)
+  audio.dsp\liquid_dsp\liquid_firdes_rkaiser(input__k input__m input__beta input__dt input__h)
   ```
 
   <details>
@@ -1272,14 +1272,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\liquid_firdes_rrcos`](../../docs/core_catalog/bindings/audio.lm2#L25999)
+- [`audio.dsp\liquid_firdes_rrcos`](../../docs/core_catalog/bindings/audio.lm2#L25999)
 
   Design root-Nyquist raised-cosine filter
 
   **Call shape [`liquid_firdes_rrcos`](../../docs/core_catalog/bindings/audio.lm2#L25999):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_rrcos(input__k input__m input__beta input__dt input__h)
+  audio.dsp\liquid_dsp\liquid_firdes_rrcos(input__k input__m input__beta input__dt input__h)
   ```
 
   <details>
@@ -1299,14 +1299,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\liquid_firdes_windowf`](../../docs/core_catalog/bindings/audio.lm2#L15739)
+- [`audio.dsp\liquid_firdes_windowf`](../../docs/core_catalog/bindings/audio.lm2#L15739)
 
   Design FIR filter using generic window/taper method
 
   **Call shape [`liquid_firdes_windowf`](../../docs/core_catalog/bindings/audio.lm2#L15739):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_windowf(input__wtype input__n input__fc input__arg input__h)
+  audio.dsp\liquid_dsp\liquid_firdes_windowf(input__wtype input__n input__fc input__arg input__h)
   ```
 
   **C implementation:** [firdes.c:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdes.c&lang=en#line-272)
@@ -1319,14 +1319,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\liquid_firdespm_halfband_as`](../../docs/core_catalog/bindings/audio.lm2#L24686)
+- [`audio.dsp\liquid_firdespm_halfband_as`](../../docs/core_catalog/bindings/audio.lm2#L24686)
 
   Design halfband filter using Parks-McClellan algorithm given the filter length and desired stop-band suppression
 
   **Call shape [`liquid_firdespm_halfband_as`](../../docs/core_catalog/bindings/audio.lm2#L24686):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdespm_halfband_as(input__m input__as input__h)
+  audio.dsp\liquid_dsp\liquid_firdespm_halfband_as(input__m input__as input__h)
   ```
 
   <details>
@@ -1348,14 +1348,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\liquid_firdespm_halfband_ft`](../../docs/core_catalog/bindings/audio.lm2#L24700)
+- [`audio.dsp\liquid_firdespm_halfband_ft`](../../docs/core_catalog/bindings/audio.lm2#L24700)
 
   Design halfband filter using Parks-McClellan algorithm given the filter length and desired transition band
 
   **Call shape [`liquid_firdespm_halfband_ft`](../../docs/core_catalog/bindings/audio.lm2#L24700):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdespm_halfband_ft(input__m input__ft input__h)
+  audio.dsp\liquid_dsp\liquid_firdespm_halfband_ft(input__m input__ft input__h)
   ```
 
   **C implementation — source variants:** [firdespm.c:989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdespm.c&lang=en#line-989) · [firdespm_halfband.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdespm_halfband.c&lang=en#line-203)
@@ -1368,14 +1368,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\liquid_iirdes`](../../docs/core_catalog/bindings/audio.lm2#L16487)
+- [`audio.dsp\liquid_iirdes`](../../docs/core_catalog/bindings/audio.lm2#L16487)
 
   IIR filter design template
 
   **Call shape [`liquid_iirdes`](../../docs/core_catalog/bindings/audio.lm2#L16487):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_iirdes(input__ftype input__btype input__format input__n input__fc input__f0 input__ap input__as input__b input__a)
+  audio.dsp\liquid_dsp\liquid_iirdes(input__ftype input__btype input__format input__n input__fc input__f0 input__ap input__as input__b input__a)
   ```
 
   **C implementation:** [iirdes.c:581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdes.c&lang=en#line-581)
@@ -1401,14 +1401,14 @@ Design filters and process sample sequences.
 | `_scale` | Output-sample scale: a value for `set_scale`, a result location for `get_scale`. |
 | `_w`, `_zeta`, `_K`, `_alpha` | PLL parameters or the DC-blocker coefficient, according to the constructor. |
 
-- [`audio\dsp\iirfilt_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9098)
+- [`audio.dsp\iirfilt_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9098)
 
   Copy object including all internal objects and state
 
   **Call shape [`iirfilt_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9098):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_copy(input__q)
+  audio.dsp\liquid_dsp\iirfilt_cccf_copy(input__q)
   ```
 
   **C implementation:** [iirfilt.proto.c:434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-434)
@@ -1421,14 +1421,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L21413)
+- [`audio.dsp\iirfilt_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L21413)
 
   Create infinite impulse response filter from external coefficients. Note that the number of feed-forward and feed-back coefficients do not need to be equal, but they do need to be non-zero. Furthermore, the first feed-back coefficient \(a_0\) cannot be equal to zero, otherwise the filter will be invalid as this value is factored out from all coefficients. For stability reasons the number of coefficients should reasonably not exceed about 8 for single-precision floating-point.
 
   **Call shape [`iirfilt_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L21413):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_create(input__b input__nb input__a input__na)
+  audio.dsp\liquid_dsp\iirfilt_cccf_create(input__b input__nb input__a input__na)
   ```
 
   **C implementation:** [iirfilt.proto.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-95)
@@ -1441,14 +1441,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_cccf_create_dc_blocker`](../../docs/core_catalog/bindings/audio.lm2#L7983)
+- [`audio.dsp\iirfilt_cccf_create_dc_blocker`](../../docs/core_catalog/bindings/audio.lm2#L7983)
 
   Create simple first-order DC-blocking filter with transfer function \( H(z) = \frac{1 - z^{-1}}{1 - (1-\alpha)z^{-1}} \)
 
   **Call shape [`iirfilt_cccf_create_dc_blocker`](../../docs/core_catalog/bindings/audio.lm2#L7983):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_create_dc_blocker(input__alpha)
+  audio.dsp\liquid_dsp\iirfilt_cccf_create_dc_blocker(input__alpha)
   ```
 
   **C implementation:** [iirfilt.proto.c:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-382)
@@ -1461,14 +1461,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_cccf_create_differentiator`](../../docs/core_catalog/bindings/audio.lm2#L27451)
+- [`audio.dsp\iirfilt_cccf_create_differentiator`](../../docs/core_catalog/bindings/audio.lm2#L27451)
 
   Create 8th-order differentiator filter
 
   **Call shape [`iirfilt_cccf_create_differentiator`](../../docs/core_catalog/bindings/audio.lm2#L27451):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_create_differentiator()
+  audio.dsp\liquid_dsp\iirfilt_cccf_create_differentiator()
   ```
 
   **C implementation:** [iirfilt.proto.c:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-329)
@@ -1481,14 +1481,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_cccf_create_integrator`](../../docs/core_catalog/bindings/audio.lm2#L27457)
+- [`audio.dsp\iirfilt_cccf_create_integrator`](../../docs/core_catalog/bindings/audio.lm2#L27457)
 
   Create 8th-order integrator filter
 
   **Call shape [`iirfilt_cccf_create_integrator`](../../docs/core_catalog/bindings/audio.lm2#L27457):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_create_integrator()
+  audio.dsp\liquid_dsp\iirfilt_cccf_create_integrator()
   ```
 
   **C implementation:** [iirfilt.proto.c:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-280)
@@ -1501,14 +1501,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_cccf_create_lowpass`](../../docs/core_catalog/bindings/audio.lm2#L24352)
+- [`audio.dsp\iirfilt_cccf_create_lowpass`](../../docs/core_catalog/bindings/audio.lm2#L24352)
 
   Create simplified low-pass Butterworth IIR filter
 
   **Call shape [`iirfilt_cccf_create_lowpass`](../../docs/core_catalog/bindings/audio.lm2#L24352):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_create_lowpass(input__order input__fc)
+  audio.dsp\liquid_dsp\iirfilt_cccf_create_lowpass(input__order input__fc)
   ```
 
   **C implementation:** [iirfilt.proto.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-267)
@@ -1521,14 +1521,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_cccf_create_pll`](../../docs/core_catalog/bindings/audio.lm2#L8177)
+- [`audio.dsp\iirfilt_cccf_create_pll`](../../docs/core_catalog/bindings/audio.lm2#L8177)
 
   Create filter to operate as second-order integrating phase-locked loop (active lag design)
 
   **Call shape [`iirfilt_cccf_create_pll`](../../docs/core_catalog/bindings/audio.lm2#L8177):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_create_pll(input__w input__zeta input__K)
+  audio.dsp\liquid_dsp\iirfilt_cccf_create_pll(input__w input__zeta input__K)
   ```
 
   **C implementation:** [iirfilt.proto.c:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-406)
@@ -1541,14 +1541,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_cccf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L16420)
+- [`audio.dsp\iirfilt_cccf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L16420)
 
   Create IIR filter from design template
 
   **Call shape [`iirfilt_cccf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L16420):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_create_prototype(input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
+  audio.dsp\liquid_dsp\iirfilt_cccf_create_prototype(input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
   ```
 
   **C implementation:** [iirfilt.proto.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-213)
@@ -1561,14 +1561,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_cccf_create_sos`](../../docs/core_catalog/bindings/audio.lm2#L20793)
+- [`audio.dsp\iirfilt_cccf_create_sos`](../../docs/core_catalog/bindings/audio.lm2#L20793)
 
   Create IIR filter using 2nd-order sections from external coefficients.
 
   **Call shape [`iirfilt_cccf_create_sos`](../../docs/core_catalog/bindings/audio.lm2#L20793):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_create_sos(input__b input__a input__nsos)
+  audio.dsp\liquid_dsp\iirfilt_cccf_create_sos(input__b input__a input__nsos)
   ```
 
   **C implementation:** [iirfilt.proto.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-164)
@@ -1581,14 +1581,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9109)
+- [`audio.dsp\iirfilt_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9109)
 
   Destroy iirfilt object, freeing all internal memory
 
   **Call shape [`iirfilt_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9109):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_destroy(input__q)
+  audio.dsp\liquid_dsp\iirfilt_cccf_destroy(input__q)
   ```
 
   **C implementation:** [iirfilt.proto.c:481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-481)
@@ -1601,14 +1601,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15008)
+- [`audio.dsp\iirfilt_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15008)
 
   Compute filter output given a single input sample
 
   **Call shape [`iirfilt_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15008):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\iirfilt_cccf_execute(input__q input__x input__y)
   ```
 
   **C implementation:** [iirfilt.proto.c:636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-636)
@@ -1621,14 +1621,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15039)
+- [`audio.dsp\iirfilt_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15039)
 
   Execute the filter on a block of input samples; in-place operation is permitted (the input and output buffers may be the same)
 
   **Call shape [`iirfilt_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15039):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_execute_block(input__q input__x input__n input__y)
+  audio.dsp\liquid_dsp\iirfilt_cccf_execute_block(input__q input__x input__n input__y)
   ```
 
   **C implementation:** [iirfilt.proto.c:654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-654)
@@ -1641,14 +1641,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_cccf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L14980)
+- [`audio.dsp\iirfilt_cccf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L14980)
 
   Compute complex frequency response of filter object
 
   **Call shape [`iirfilt_cccf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L14980):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_freqresponse(input__q input__fc input__H)
+  audio.dsp\liquid_dsp\iirfilt_cccf_freqresponse(input__q input__fc input__H)
   ```
 
   **C implementation:** [iirfilt.proto.c:678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-678)
@@ -1661,14 +1661,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_cccf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L9135)
+- [`audio.dsp\iirfilt_cccf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L9135)
 
   Return number of coefficients for iirfilt object (maximum between the feed-forward and feed-back coefficients). Note that the filter length = filter order + 1
 
   **Call shape [`iirfilt_cccf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L9135):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_get_length(input__q)
+  audio.dsp\liquid_dsp\iirfilt_cccf_get_length(input__q)
   ```
 
   <a id="worked-capi_66ee32d55eb0c8d7"></a>
@@ -1677,7 +1677,7 @@ Design filters and process sample sequences.
   Compare the result of `iirfilt_cccf_get_length` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :uint audio\dsp\liquid_dsp\iirfilt_cccf_get_length(_q)
+  measured :uint audio.dsp\liquid_dsp\iirfilt_cccf_get_length(_q)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -1693,14 +1693,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_cccf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L14958)
+- [`audio.dsp\iirfilt_cccf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L14958)
 
   Compute power spectral density response of filter object in dB
 
   **Call shape [`iirfilt_cccf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L14958):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_get_psd(input__q input__fc)
+  audio.dsp\liquid_dsp\iirfilt_cccf_get_psd(input__q input__fc)
   ```
 
   **C implementation:** [iirfilt.proto.c:723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-723)
@@ -1713,14 +1713,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L15021)
+- [`audio.dsp\iirfilt_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L15021)
 
   Get output scaling for filter
 
   **Call shape [`iirfilt_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L15021):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_get_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\iirfilt_cccf_get_scale(input__q input__scale)
   ```
 
   **C implementation:** [iirfilt.proto.c:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-560)
@@ -1733,14 +1733,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_cccf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L14965)
+- [`audio.dsp\iirfilt_cccf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L14965)
 
   Compute and return group delay of filter object
 
   **Call shape [`iirfilt_cccf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L14965):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_groupdelay(input__q input__fc)
+  audio.dsp\liquid_dsp\iirfilt_cccf_groupdelay(input__q input__fc)
   ```
 
   **C implementation:** [iirfilt.proto.c:733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-733)
@@ -1753,14 +1753,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L9116)
+- [`audio.dsp\iirfilt_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L9116)
 
   Print iirfilt object properties to stdout
 
   **Call shape [`iirfilt_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L9116):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_print(input__q)
+  audio.dsp\liquid_dsp\iirfilt_cccf_print(input__q)
   ```
 
   **C implementation:** [iirfilt.proto.c:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-506)
@@ -1773,14 +1773,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9123)
+- [`audio.dsp\iirfilt_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9123)
 
   Reset iirfilt object internals
 
   **Call shape [`iirfilt_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9123):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_reset(input__q)
+  audio.dsp\liquid_dsp\iirfilt_cccf_reset(input__q)
   ```
 
   **C implementation:** [iirfilt.proto.c:535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-535)
@@ -1793,14 +1793,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L14993)
+- [`audio.dsp\iirfilt_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L14993)
 
   Set output scaling for filter
 
   **Call shape [`iirfilt_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L14993):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_set_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\iirfilt_cccf_set_scale(input__q input__scale)
   ```
 
   **C implementation:** [iirfilt.proto.c:553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-553)
@@ -1813,14 +1813,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9147)
+- [`audio.dsp\iirfilt_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9147)
 
   Copy object including all internal objects and state
 
   **Call shape [`iirfilt_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9147):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_copy(input__q)
+  audio.dsp\liquid_dsp\iirfilt_crcf_copy(input__q)
   ```
 
   **C implementation:** [iirfilt.proto.c:434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-434)
@@ -1833,14 +1833,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L19676)
+- [`audio.dsp\iirfilt_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L19676)
 
   Create infinite impulse response filter from external coefficients. Note that the number of feed-forward and feed-back coefficients do not need to be equal, but they do need to be non-zero. Furthermore, the first feed-back coefficient \(a_0\) cannot be equal to zero, otherwise the filter will be invalid as this value is factored out from all coefficients. For stability reasons the number of coefficients should reasonably not exceed about 8 for single-precision floating-point.
 
   **Call shape [`iirfilt_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L19676):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_create(input__b input__nb input__a input__na)
+  audio.dsp\liquid_dsp\iirfilt_crcf_create(input__b input__nb input__a input__na)
   ```
 
   **C implementation:** [iirfilt.proto.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-95)
@@ -1853,14 +1853,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_crcf_create_dc_blocker`](../../docs/core_catalog/bindings/audio.lm2#L7994)
+- [`audio.dsp\iirfilt_crcf_create_dc_blocker`](../../docs/core_catalog/bindings/audio.lm2#L7994)
 
   Create simple first-order DC-blocking filter with transfer function \( H(z) = \frac{1 - z^{-1}}{1 - (1-\alpha)z^{-1}} \)
 
   **Call shape [`iirfilt_crcf_create_dc_blocker`](../../docs/core_catalog/bindings/audio.lm2#L7994):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_create_dc_blocker(input__alpha)
+  audio.dsp\liquid_dsp\iirfilt_crcf_create_dc_blocker(input__alpha)
   ```
 
   **C implementation:** [iirfilt.proto.c:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-382)
@@ -1873,14 +1873,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_crcf_create_differentiator`](../../docs/core_catalog/bindings/audio.lm2#L27466)
+- [`audio.dsp\iirfilt_crcf_create_differentiator`](../../docs/core_catalog/bindings/audio.lm2#L27466)
 
   Create 8th-order differentiator filter
 
   **Call shape [`iirfilt_crcf_create_differentiator`](../../docs/core_catalog/bindings/audio.lm2#L27466):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_create_differentiator()
+  audio.dsp\liquid_dsp\iirfilt_crcf_create_differentiator()
   ```
 
   **C implementation:** [iirfilt.proto.c:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-329)
@@ -1893,14 +1893,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_crcf_create_integrator`](../../docs/core_catalog/bindings/audio.lm2#L27472)
+- [`audio.dsp\iirfilt_crcf_create_integrator`](../../docs/core_catalog/bindings/audio.lm2#L27472)
 
   Create 8th-order integrator filter
 
   **Call shape [`iirfilt_crcf_create_integrator`](../../docs/core_catalog/bindings/audio.lm2#L27472):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_create_integrator()
+  audio.dsp\liquid_dsp\iirfilt_crcf_create_integrator()
   ```
 
   **C implementation:** [iirfilt.proto.c:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-280)
@@ -1913,14 +1913,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_crcf_create_lowpass`](../../docs/core_catalog/bindings/audio.lm2#L24364)
+- [`audio.dsp\iirfilt_crcf_create_lowpass`](../../docs/core_catalog/bindings/audio.lm2#L24364)
 
   Create simplified low-pass Butterworth IIR filter
 
   **Call shape [`iirfilt_crcf_create_lowpass`](../../docs/core_catalog/bindings/audio.lm2#L24364):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_create_lowpass(input__order input__fc)
+  audio.dsp\liquid_dsp\iirfilt_crcf_create_lowpass(input__order input__fc)
   ```
 
   **C implementation:** [iirfilt.proto.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-267)
@@ -1933,14 +1933,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_crcf_create_pll`](../../docs/core_catalog/bindings/audio.lm2#L8189)
+- [`audio.dsp\iirfilt_crcf_create_pll`](../../docs/core_catalog/bindings/audio.lm2#L8189)
 
   Create filter to operate as second-order integrating phase-locked loop (active lag design)
 
   **Call shape [`iirfilt_crcf_create_pll`](../../docs/core_catalog/bindings/audio.lm2#L8189):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_create_pll(input__w input__zeta input__K)
+  audio.dsp\liquid_dsp\iirfilt_crcf_create_pll(input__w input__zeta input__K)
   ```
 
   **C implementation:** [iirfilt.proto.c:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-406)
@@ -1953,14 +1953,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_crcf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L16441)
+- [`audio.dsp\iirfilt_crcf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L16441)
 
   Create IIR filter from design template
 
   **Call shape [`iirfilt_crcf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L16441):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_create_prototype(input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
+  audio.dsp\liquid_dsp\iirfilt_crcf_create_prototype(input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
   ```
 
   **C implementation:** [iirfilt.proto.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-213)
@@ -1973,14 +1973,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_crcf_create_sos`](../../docs/core_catalog/bindings/audio.lm2#L19098)
+- [`audio.dsp\iirfilt_crcf_create_sos`](../../docs/core_catalog/bindings/audio.lm2#L19098)
 
   Create IIR filter using 2nd-order sections from external coefficients.
 
   **Call shape [`iirfilt_crcf_create_sos`](../../docs/core_catalog/bindings/audio.lm2#L19098):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_create_sos(input__b input__a input__nsos)
+  audio.dsp\liquid_dsp\iirfilt_crcf_create_sos(input__b input__a input__nsos)
   ```
 
   **C implementation:** [iirfilt.proto.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-164)
@@ -1993,14 +1993,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9158)
+- [`audio.dsp\iirfilt_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9158)
 
   Destroy iirfilt object, freeing all internal memory
 
   **Call shape [`iirfilt_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9158):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_destroy(input__q)
+  audio.dsp\liquid_dsp\iirfilt_crcf_destroy(input__q)
   ```
 
   **C implementation:** [iirfilt.proto.c:481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-481)
@@ -2013,14 +2013,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15101)
+- [`audio.dsp\iirfilt_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15101)
 
   Compute filter output given a single input sample
 
   **Call shape [`iirfilt_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15101):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\iirfilt_crcf_execute(input__q input__x input__y)
   ```
 
   **C implementation:** [iirfilt.proto.c:636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-636)
@@ -2033,14 +2033,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15132)
+- [`audio.dsp\iirfilt_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15132)
 
   Execute the filter on a block of input samples; in-place operation is permitted (the input and output buffers may be the same)
 
   **Call shape [`iirfilt_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15132):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_execute_block(input__q input__x input__n input__y)
+  audio.dsp\liquid_dsp\iirfilt_crcf_execute_block(input__q input__x input__n input__y)
   ```
 
   **C implementation:** [iirfilt.proto.c:654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-654)
@@ -2053,14 +2053,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_crcf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L15086)
+- [`audio.dsp\iirfilt_crcf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L15086)
 
   Compute complex frequency response of filter object
 
   **Call shape [`iirfilt_crcf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L15086):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_freqresponse(input__q input__fc input__H)
+  audio.dsp\liquid_dsp\iirfilt_crcf_freqresponse(input__q input__fc input__H)
   ```
 
   **C implementation:** [iirfilt.proto.c:678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-678)
@@ -2073,14 +2073,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_crcf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L9184)
+- [`audio.dsp\iirfilt_crcf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L9184)
 
   Return number of coefficients for iirfilt object (maximum between the feed-forward and feed-back coefficients). Note that the filter length = filter order + 1
 
   **Call shape [`iirfilt_crcf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L9184):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_get_length(input__q)
+  audio.dsp\liquid_dsp\iirfilt_crcf_get_length(input__q)
   ```
 
   **C implementation:** [iirfilt.proto.c:669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-669)
@@ -2093,14 +2093,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_crcf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L15052)
+- [`audio.dsp\iirfilt_crcf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L15052)
 
   Compute power spectral density response of filter object in dB
 
   **Call shape [`iirfilt_crcf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L15052):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_get_psd(input__q input__fc)
+  audio.dsp\liquid_dsp\iirfilt_crcf_get_psd(input__q input__fc)
   ```
 
   **C implementation:** [iirfilt.proto.c:723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-723)
@@ -2113,14 +2113,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L15114)
+- [`audio.dsp\iirfilt_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L15114)
 
   Get output scaling for filter
 
   **Call shape [`iirfilt_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L15114):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_get_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\iirfilt_crcf_get_scale(input__q input__scale)
   ```
 
   **C implementation:** [iirfilt.proto.c:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-560)
@@ -2133,14 +2133,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15059)
+- [`audio.dsp\iirfilt_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15059)
 
   Compute and return group delay of filter object
 
   **Call shape [`iirfilt_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15059):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_groupdelay(input__q input__fc)
+  audio.dsp\liquid_dsp\iirfilt_crcf_groupdelay(input__q input__fc)
   ```
 
   **C implementation:** [iirfilt.proto.c:733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-733)
@@ -2153,14 +2153,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L9165)
+- [`audio.dsp\iirfilt_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L9165)
 
   Print iirfilt object properties to stdout
 
   **Call shape [`iirfilt_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L9165):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_print(input__q)
+  audio.dsp\liquid_dsp\iirfilt_crcf_print(input__q)
   ```
 
   **C implementation:** [iirfilt.proto.c:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-506)
@@ -2173,14 +2173,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9172)
+- [`audio.dsp\iirfilt_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9172)
 
   Reset iirfilt object internals
 
   **Call shape [`iirfilt_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9172):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_reset(input__q)
+  audio.dsp\liquid_dsp\iirfilt_crcf_reset(input__q)
   ```
 
   **C implementation:** [iirfilt.proto.c:535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-535)
@@ -2193,14 +2193,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L15071)
+- [`audio.dsp\iirfilt_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L15071)
 
   Set output scaling for filter
 
   **Call shape [`iirfilt_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L15071):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_set_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\iirfilt_crcf_set_scale(input__q input__scale)
   ```
 
   **C implementation:** [iirfilt.proto.c:553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-553)
@@ -2213,14 +2213,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9196)
+- [`audio.dsp\iirfilt_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9196)
 
   Copy object including all internal objects and state
 
   **Call shape [`iirfilt_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9196):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_copy(input__q)
+  audio.dsp\liquid_dsp\iirfilt_rrrf_copy(input__q)
   ```
 
   **C implementation:** [iirfilt.proto.c:434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-434)
@@ -2233,14 +2233,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L19695)
+- [`audio.dsp\iirfilt_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L19695)
 
   Create infinite impulse response filter from external coefficients. Note that the number of feed-forward and feed-back coefficients do not need to be equal, but they do need to be non-zero. Furthermore, the first feed-back coefficient \(a_0\) cannot be equal to zero, otherwise the filter will be invalid as this value is factored out from all coefficients. For stability reasons the number of coefficients should reasonably not exceed about 8 for single-precision floating-point.
 
   **Call shape [`iirfilt_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L19695):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_create(input__b input__nb input__a input__na)
+  audio.dsp\liquid_dsp\iirfilt_rrrf_create(input__b input__nb input__a input__na)
   ```
 
   **C implementation:** [iirfilt.proto.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-95)
@@ -2253,14 +2253,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_rrrf_create_dc_blocker`](../../docs/core_catalog/bindings/audio.lm2#L8005)
+- [`audio.dsp\iirfilt_rrrf_create_dc_blocker`](../../docs/core_catalog/bindings/audio.lm2#L8005)
 
   Create simple first-order DC-blocking filter with transfer function \( H(z) = \frac{1 - z^{-1}}{1 - (1-\alpha)z^{-1}} \)
 
   **Call shape [`iirfilt_rrrf_create_dc_blocker`](../../docs/core_catalog/bindings/audio.lm2#L8005):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_create_dc_blocker(input__alpha)
+  audio.dsp\liquid_dsp\iirfilt_rrrf_create_dc_blocker(input__alpha)
   ```
 
   **C implementation:** [iirfilt.proto.c:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-382)
@@ -2273,14 +2273,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_rrrf_create_differentiator`](../../docs/core_catalog/bindings/audio.lm2#L27481)
+- [`audio.dsp\iirfilt_rrrf_create_differentiator`](../../docs/core_catalog/bindings/audio.lm2#L27481)
 
   Create 8th-order differentiator filter
 
   **Call shape [`iirfilt_rrrf_create_differentiator`](../../docs/core_catalog/bindings/audio.lm2#L27481):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_create_differentiator()
+  audio.dsp\liquid_dsp\iirfilt_rrrf_create_differentiator()
   ```
 
   **C implementation:** [iirfilt.proto.c:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-329)
@@ -2293,14 +2293,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_rrrf_create_integrator`](../../docs/core_catalog/bindings/audio.lm2#L27487)
+- [`audio.dsp\iirfilt_rrrf_create_integrator`](../../docs/core_catalog/bindings/audio.lm2#L27487)
 
   Create 8th-order integrator filter
 
   **Call shape [`iirfilt_rrrf_create_integrator`](../../docs/core_catalog/bindings/audio.lm2#L27487):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_create_integrator()
+  audio.dsp\liquid_dsp\iirfilt_rrrf_create_integrator()
   ```
 
   **C implementation:** [iirfilt.proto.c:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-280)
@@ -2313,14 +2313,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_rrrf_create_lowpass`](../../docs/core_catalog/bindings/audio.lm2#L24376)
+- [`audio.dsp\iirfilt_rrrf_create_lowpass`](../../docs/core_catalog/bindings/audio.lm2#L24376)
 
   Create simplified low-pass Butterworth IIR filter
 
   **Call shape [`iirfilt_rrrf_create_lowpass`](../../docs/core_catalog/bindings/audio.lm2#L24376):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_create_lowpass(input__order input__fc)
+  audio.dsp\liquid_dsp\iirfilt_rrrf_create_lowpass(input__order input__fc)
   ```
 
   **C implementation:** [iirfilt.proto.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-267)
@@ -2333,14 +2333,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_rrrf_create_pll`](../../docs/core_catalog/bindings/audio.lm2#L8201)
+- [`audio.dsp\iirfilt_rrrf_create_pll`](../../docs/core_catalog/bindings/audio.lm2#L8201)
 
   Create filter to operate as second-order integrating phase-locked loop (active lag design)
 
   **Call shape [`iirfilt_rrrf_create_pll`](../../docs/core_catalog/bindings/audio.lm2#L8201):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_create_pll(input__w input__zeta input__K)
+  audio.dsp\liquid_dsp\iirfilt_rrrf_create_pll(input__w input__zeta input__K)
   ```
 
   **C implementation:** [iirfilt.proto.c:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-406)
@@ -2353,14 +2353,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_rrrf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L16462)
+- [`audio.dsp\iirfilt_rrrf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L16462)
 
   Create IIR filter from design template
 
   **Call shape [`iirfilt_rrrf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L16462):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_create_prototype(input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
+  audio.dsp\liquid_dsp\iirfilt_rrrf_create_prototype(input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
   ```
 
   **C implementation:** [iirfilt.proto.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-213)
@@ -2373,14 +2373,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_rrrf_create_sos`](../../docs/core_catalog/bindings/audio.lm2#L19111)
+- [`audio.dsp\iirfilt_rrrf_create_sos`](../../docs/core_catalog/bindings/audio.lm2#L19111)
 
   Create IIR filter using 2nd-order sections from external coefficients.
 
   **Call shape [`iirfilt_rrrf_create_sos`](../../docs/core_catalog/bindings/audio.lm2#L19111):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_create_sos(input__b input__a input__nsos)
+  audio.dsp\liquid_dsp\iirfilt_rrrf_create_sos(input__b input__a input__nsos)
   ```
 
   **C implementation:** [iirfilt.proto.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-164)
@@ -2393,14 +2393,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9207)
+- [`audio.dsp\iirfilt_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9207)
 
   Destroy iirfilt object, freeing all internal memory
 
   **Call shape [`iirfilt_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9207):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_destroy(input__q)
+  audio.dsp\liquid_dsp\iirfilt_rrrf_destroy(input__q)
   ```
 
   **C implementation:** [iirfilt.proto.c:481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-481)
@@ -2413,14 +2413,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15179)
+- [`audio.dsp\iirfilt_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15179)
 
   Compute filter output given a single input sample
 
   **Call shape [`iirfilt_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15179):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\iirfilt_rrrf_execute(input__q input__x input__y)
   ```
 
   **C implementation:** [iirfilt.proto.c:636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-636)
@@ -2433,14 +2433,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15225)
+- [`audio.dsp\iirfilt_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15225)
 
   Execute the filter on a block of input samples; in-place operation is permitted (the input and output buffers may be the same)
 
   **Call shape [`iirfilt_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15225):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_execute_block(input__q input__x input__n input__y)
+  audio.dsp\liquid_dsp\iirfilt_rrrf_execute_block(input__q input__x input__n input__y)
   ```
 
   **C implementation:** [iirfilt.proto.c:654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-654)
@@ -2453,14 +2453,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_rrrf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L15194)
+- [`audio.dsp\iirfilt_rrrf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L15194)
 
   Compute complex frequency response of filter object
 
   **Call shape [`iirfilt_rrrf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L15194):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_freqresponse(input__q input__fc input__H)
+  audio.dsp\liquid_dsp\iirfilt_rrrf_freqresponse(input__q input__fc input__H)
   ```
 
   **C implementation:** [iirfilt.proto.c:678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-678)
@@ -2473,14 +2473,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_rrrf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L9233)
+- [`audio.dsp\iirfilt_rrrf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L9233)
 
   Return number of coefficients for iirfilt object (maximum between the feed-forward and feed-back coefficients). Note that the filter length = filter order + 1
 
   **Call shape [`iirfilt_rrrf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L9233):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_get_length(input__q)
+  audio.dsp\liquid_dsp\iirfilt_rrrf_get_length(input__q)
   ```
 
   **C implementation:** [iirfilt.proto.c:669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-669)
@@ -2493,14 +2493,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_rrrf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L15145)
+- [`audio.dsp\iirfilt_rrrf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L15145)
 
   Compute power spectral density response of filter object in dB
 
   **Call shape [`iirfilt_rrrf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L15145):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_get_psd(input__q input__fc)
+  audio.dsp\liquid_dsp\iirfilt_rrrf_get_psd(input__q input__fc)
   ```
 
   **C implementation:** [iirfilt.proto.c:723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-723)
@@ -2513,14 +2513,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L15207)
+- [`audio.dsp\iirfilt_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L15207)
 
   Get output scaling for filter
 
   **Call shape [`iirfilt_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L15207):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_get_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\iirfilt_rrrf_get_scale(input__q input__scale)
   ```
 
   **C implementation:** [iirfilt.proto.c:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-560)
@@ -2533,14 +2533,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15152)
+- [`audio.dsp\iirfilt_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15152)
 
   Compute and return group delay of filter object
 
   **Call shape [`iirfilt_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15152):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_groupdelay(input__q input__fc)
+  audio.dsp\liquid_dsp\iirfilt_rrrf_groupdelay(input__q input__fc)
   ```
 
   **C implementation:** [iirfilt.proto.c:733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-733)
@@ -2553,14 +2553,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L9214)
+- [`audio.dsp\iirfilt_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L9214)
 
   Print iirfilt object properties to stdout
 
   **Call shape [`iirfilt_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L9214):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_print(input__q)
+  audio.dsp\liquid_dsp\iirfilt_rrrf_print(input__q)
   ```
 
   **C implementation:** [iirfilt.proto.c:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-506)
@@ -2573,14 +2573,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9221)
+- [`audio.dsp\iirfilt_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9221)
 
   Reset iirfilt object internals
 
   **Call shape [`iirfilt_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9221):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_reset(input__q)
+  audio.dsp\liquid_dsp\iirfilt_rrrf_reset(input__q)
   ```
 
   **C implementation:** [iirfilt.proto.c:535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-535)
@@ -2593,14 +2593,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfilt_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L15164)
+- [`audio.dsp\iirfilt_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L15164)
 
   Set output scaling for filter
 
   **Call shape [`iirfilt_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L15164):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_set_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\iirfilt_rrrf_set_scale(input__q input__scale)
   ```
 
   **C implementation:** [iirfilt.proto.c:553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=en#line-553)
@@ -2623,14 +2623,14 @@ Design filters and process sample sequences.
 | `_x`, `_y` | One input sample and destination for one output sample. |
 | `_fc` | Normalized frequency for evaluating group delay. |
 
-- [`audio\dsp\iirfiltsos_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9244)
+- [`audio.dsp\iirfiltsos_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9244)
 
   Copy object including all internal objects and state
 
   **Call shape [`iirfiltsos_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9244):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_cccf_copy(input__q)
+  audio.dsp\liquid_dsp\iirfiltsos_cccf_copy(input__q)
   ```
 
   <a id="worked-capi_bed88f9e91f5635b"></a>
@@ -2640,10 +2640,10 @@ Design filters and process sample sequences.
 
   ```lm2
   ReadIirfiltsosCccfCopy:
-      _q :audio\dsp\liquid_dsp\iirfiltsos_cccf
-      return: audio\dsp\liquid_dsp\iirfiltsos_cccf
+      _q :audio.dsp\liquid_dsp\iirfiltsos_cccf
+      return: audio.dsp\liquid_dsp\iirfiltsos_cccf
       run:
-          return: audio\dsp\liquid_dsp\iirfiltsos_cccf_copy(_q)
+          return: audio.dsp\liquid_dsp\iirfiltsos_cccf_copy(_q)
   ```
 
   Calling `run` yields a `iirfiltsos_cccf` value that another method of the same input type can receive.
@@ -2658,14 +2658,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfiltsos_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L28569)
+- [`audio.dsp\iirfiltsos_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L28569)
 
   create 2nd-order infinite impulse response filter
 
   **Call shape [`iirfiltsos_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L28569):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_cccf_create(input__b input__a)
+  audio.dsp\liquid_dsp\iirfiltsos_cccf_create(input__b input__a)
   ```
 
   **C implementation:** [iirfiltsos.proto.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=en#line-57)
@@ -2678,14 +2678,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfiltsos_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9254)
+- [`audio.dsp\iirfiltsos_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9254)
 
   destroy iirfiltsos object, freeing all internal memory
 
   **Call shape [`iirfiltsos_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9254):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_cccf_destroy(input__q)
+  audio.dsp\liquid_dsp\iirfiltsos_cccf_destroy(input__q)
   ```
 
   **C implementation:** [iirfiltsos.proto.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=en#line-124)
@@ -2698,14 +2698,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfiltsos_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15253)
+- [`audio.dsp\iirfiltsos_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15253)
 
   compute filter output
 
   **Call shape [`iirfiltsos_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15253):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_cccf_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\iirfiltsos_cccf_execute(input__q input__x input__y)
   ```
 
   **C implementation:** [iirfiltsos.proto.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=en#line-175)
@@ -2718,14 +2718,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfiltsos_cccf_execute_df1`](../../docs/core_catalog/bindings/audio.lm2#L15261)
+- [`audio.dsp\iirfiltsos_cccf_execute_df1`](../../docs/core_catalog/bindings/audio.lm2#L15261)
 
   compute filter output, direct-form I method
 
   **Call shape [`iirfiltsos_cccf_execute_df1`](../../docs/core_catalog/bindings/audio.lm2#L15261):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_cccf_execute_df1(input__q input__x input__y)
+  audio.dsp\liquid_dsp\iirfiltsos_cccf_execute_df1(input__q input__x input__y)
   ```
 
   **C implementation:** [iirfiltsos.proto.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=en#line-188)
@@ -2738,14 +2738,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfiltsos_cccf_execute_df2`](../../docs/core_catalog/bindings/audio.lm2#L15269)
+- [`audio.dsp\iirfiltsos_cccf_execute_df2`](../../docs/core_catalog/bindings/audio.lm2#L15269)
 
   compute filter output, direct-form II method
 
   **Call shape [`iirfiltsos_cccf_execute_df2`](../../docs/core_catalog/bindings/audio.lm2#L15269):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_cccf_execute_df2(input__q input__x input__y)
+  audio.dsp\liquid_dsp\iirfiltsos_cccf_execute_df2(input__q input__x input__y)
   ```
 
   **C implementation:** [iirfiltsos.proto.c:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=en#line-232)
@@ -2758,14 +2758,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfiltsos_cccf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15238)
+- [`audio.dsp\iirfiltsos_cccf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15238)
 
   compute and return group delay of filter object
 
   **Call shape [`iirfiltsos_cccf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15238):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_cccf_groupdelay(input__q input__fc)
+  audio.dsp\liquid_dsp\iirfiltsos_cccf_groupdelay(input__q input__fc)
   ```
 
   **C implementation:** [iirfiltsos.proto.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=en#line-267)
@@ -2778,14 +2778,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfiltsos_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L9260)
+- [`audio.dsp\iirfiltsos_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L9260)
 
   print iirfiltsos object properties to stdout
 
   **Call shape [`iirfiltsos_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L9260):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_cccf_print(input__q)
+  audio.dsp\liquid_dsp\iirfiltsos_cccf_print(input__q)
   ```
 
   **C implementation:** [iirfiltsos.proto.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=en#line-135)
@@ -2798,14 +2798,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfiltsos_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9266)
+- [`audio.dsp\iirfiltsos_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9266)
 
   clear/reset iirfiltsos object internals
 
   **Call shape [`iirfiltsos_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9266):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_cccf_reset(input__q)
+  audio.dsp\liquid_dsp\iirfiltsos_cccf_reset(input__q)
   ```
 
   **C implementation:** [iirfiltsos.proto.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=en#line-154)
@@ -2818,14 +2818,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfiltsos_cccf_set_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L15283)
+- [`audio.dsp\iirfiltsos_cccf_set_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L15283)
 
   explicitly set 2nd-order IIR filter coefficients
 
   **Call shape [`iirfiltsos_cccf_set_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L15283):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_cccf_set_coefficients(input__q input__b input__a)
+  audio.dsp\liquid_dsp\iirfiltsos_cccf_set_coefficients(input__q input__b input__a)
   ```
 
   **C implementation:** [iirfiltsos.proto.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=en#line-78)
@@ -2838,14 +2838,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfiltsos_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9277)
+- [`audio.dsp\iirfiltsos_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9277)
 
   Copy object including all internal objects and state
 
   **Call shape [`iirfiltsos_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9277):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_crcf_copy(input__q)
+  audio.dsp\liquid_dsp\iirfiltsos_crcf_copy(input__q)
   ```
 
   **C implementation:** [iirfiltsos.proto.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=en#line-103)
@@ -2858,14 +2858,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfiltsos_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L28499)
+- [`audio.dsp\iirfiltsos_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L28499)
 
   create 2nd-order infinite impulse response filter
 
   **Call shape [`iirfiltsos_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L28499):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_crcf_create(input__b input__a)
+  audio.dsp\liquid_dsp\iirfiltsos_crcf_create(input__b input__a)
   ```
 
   **C implementation:** [iirfiltsos.proto.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=en#line-57)
@@ -2878,14 +2878,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfiltsos_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9287)
+- [`audio.dsp\iirfiltsos_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9287)
 
   destroy iirfiltsos object, freeing all internal memory
 
   **Call shape [`iirfiltsos_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9287):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_crcf_destroy(input__q)
+  audio.dsp\liquid_dsp\iirfiltsos_crcf_destroy(input__q)
   ```
 
   **C implementation:** [iirfiltsos.proto.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=en#line-124)
@@ -2898,14 +2898,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfiltsos_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15311)
+- [`audio.dsp\iirfiltsos_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15311)
 
   compute filter output
 
   **Call shape [`iirfiltsos_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15311):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_crcf_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\iirfiltsos_crcf_execute(input__q input__x input__y)
   ```
 
   **C implementation:** [iirfiltsos.proto.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=en#line-175)
@@ -2918,14 +2918,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfiltsos_crcf_execute_df1`](../../docs/core_catalog/bindings/audio.lm2#L15319)
+- [`audio.dsp\iirfiltsos_crcf_execute_df1`](../../docs/core_catalog/bindings/audio.lm2#L15319)
 
   compute filter output, direct-form I method
 
   **Call shape [`iirfiltsos_crcf_execute_df1`](../../docs/core_catalog/bindings/audio.lm2#L15319):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_crcf_execute_df1(input__q input__x input__y)
+  audio.dsp\liquid_dsp\iirfiltsos_crcf_execute_df1(input__q input__x input__y)
   ```
 
   **C implementation:** [iirfiltsos.proto.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=en#line-188)
@@ -2938,14 +2938,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfiltsos_crcf_execute_df2`](../../docs/core_catalog/bindings/audio.lm2#L15327)
+- [`audio.dsp\iirfiltsos_crcf_execute_df2`](../../docs/core_catalog/bindings/audio.lm2#L15327)
 
   compute filter output, direct-form II method
 
   **Call shape [`iirfiltsos_crcf_execute_df2`](../../docs/core_catalog/bindings/audio.lm2#L15327):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_crcf_execute_df2(input__q input__x input__y)
+  audio.dsp\liquid_dsp\iirfiltsos_crcf_execute_df2(input__q input__x input__y)
   ```
 
   **C implementation:** [iirfiltsos.proto.c:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=en#line-232)
@@ -2958,14 +2958,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfiltsos_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15296)
+- [`audio.dsp\iirfiltsos_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15296)
 
   compute and return group delay of filter object
 
   **Call shape [`iirfiltsos_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15296):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_crcf_groupdelay(input__q input__fc)
+  audio.dsp\liquid_dsp\iirfiltsos_crcf_groupdelay(input__q input__fc)
   ```
 
   **C implementation:** [iirfiltsos.proto.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=en#line-267)
@@ -2978,14 +2978,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfiltsos_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L9293)
+- [`audio.dsp\iirfiltsos_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L9293)
 
   print iirfiltsos object properties to stdout
 
   **Call shape [`iirfiltsos_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L9293):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_crcf_print(input__q)
+  audio.dsp\liquid_dsp\iirfiltsos_crcf_print(input__q)
   ```
 
   **C implementation:** [iirfiltsos.proto.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=en#line-135)
@@ -2998,14 +2998,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfiltsos_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9299)
+- [`audio.dsp\iirfiltsos_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9299)
 
   clear/reset iirfiltsos object internals
 
   **Call shape [`iirfiltsos_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9299):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_crcf_reset(input__q)
+  audio.dsp\liquid_dsp\iirfiltsos_crcf_reset(input__q)
   ```
 
   **C implementation:** [iirfiltsos.proto.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=en#line-154)
@@ -3018,14 +3018,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfiltsos_crcf_set_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L15341)
+- [`audio.dsp\iirfiltsos_crcf_set_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L15341)
 
   explicitly set 2nd-order IIR filter coefficients
 
   **Call shape [`iirfiltsos_crcf_set_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L15341):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_crcf_set_coefficients(input__q input__b input__a)
+  audio.dsp\liquid_dsp\iirfiltsos_crcf_set_coefficients(input__q input__b input__a)
   ```
 
   **C implementation:** [iirfiltsos.proto.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=en#line-78)
@@ -3038,14 +3038,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfiltsos_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9310)
+- [`audio.dsp\iirfiltsos_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9310)
 
   Copy object including all internal objects and state
 
   **Call shape [`iirfiltsos_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9310):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_rrrf_copy(input__q)
+  audio.dsp\liquid_dsp\iirfiltsos_rrrf_copy(input__q)
   ```
 
   **C implementation:** [iirfiltsos.proto.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=en#line-103)
@@ -3058,14 +3058,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfiltsos_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L28510)
+- [`audio.dsp\iirfiltsos_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L28510)
 
   create 2nd-order infinite impulse response filter
 
   **Call shape [`iirfiltsos_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L28510):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_rrrf_create(input__b input__a)
+  audio.dsp\liquid_dsp\iirfiltsos_rrrf_create(input__b input__a)
   ```
 
   **C implementation:** [iirfiltsos.proto.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=en#line-57)
@@ -3078,14 +3078,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfiltsos_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9320)
+- [`audio.dsp\iirfiltsos_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9320)
 
   destroy iirfiltsos object, freeing all internal memory
 
   **Call shape [`iirfiltsos_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9320):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_rrrf_destroy(input__q)
+  audio.dsp\liquid_dsp\iirfiltsos_rrrf_destroy(input__q)
   ```
 
   **C implementation:** [iirfiltsos.proto.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=en#line-124)
@@ -3098,14 +3098,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfiltsos_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15369)
+- [`audio.dsp\iirfiltsos_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15369)
 
   compute filter output
 
   **Call shape [`iirfiltsos_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15369):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_rrrf_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\iirfiltsos_rrrf_execute(input__q input__x input__y)
   ```
 
   **C implementation:** [iirfiltsos.proto.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=en#line-175)
@@ -3118,14 +3118,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfiltsos_rrrf_execute_df1`](../../docs/core_catalog/bindings/audio.lm2#L15377)
+- [`audio.dsp\iirfiltsos_rrrf_execute_df1`](../../docs/core_catalog/bindings/audio.lm2#L15377)
 
   compute filter output, direct-form I method
 
   **Call shape [`iirfiltsos_rrrf_execute_df1`](../../docs/core_catalog/bindings/audio.lm2#L15377):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_rrrf_execute_df1(input__q input__x input__y)
+  audio.dsp\liquid_dsp\iirfiltsos_rrrf_execute_df1(input__q input__x input__y)
   ```
 
   **C implementation:** [iirfiltsos.proto.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=en#line-188)
@@ -3138,14 +3138,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfiltsos_rrrf_execute_df2`](../../docs/core_catalog/bindings/audio.lm2#L15385)
+- [`audio.dsp\iirfiltsos_rrrf_execute_df2`](../../docs/core_catalog/bindings/audio.lm2#L15385)
 
   compute filter output, direct-form II method
 
   **Call shape [`iirfiltsos_rrrf_execute_df2`](../../docs/core_catalog/bindings/audio.lm2#L15385):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_rrrf_execute_df2(input__q input__x input__y)
+  audio.dsp\liquid_dsp\iirfiltsos_rrrf_execute_df2(input__q input__x input__y)
   ```
 
   **C implementation:** [iirfiltsos.proto.c:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=en#line-232)
@@ -3158,14 +3158,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfiltsos_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15354)
+- [`audio.dsp\iirfiltsos_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15354)
 
   compute and return group delay of filter object
 
   **Call shape [`iirfiltsos_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15354):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_rrrf_groupdelay(input__q input__fc)
+  audio.dsp\liquid_dsp\iirfiltsos_rrrf_groupdelay(input__q input__fc)
   ```
 
   **C implementation:** [iirfiltsos.proto.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=en#line-267)
@@ -3178,14 +3178,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfiltsos_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L9326)
+- [`audio.dsp\iirfiltsos_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L9326)
 
   print iirfiltsos object properties to stdout
 
   **Call shape [`iirfiltsos_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L9326):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_rrrf_print(input__q)
+  audio.dsp\liquid_dsp\iirfiltsos_rrrf_print(input__q)
   ```
 
   **C implementation:** [iirfiltsos.proto.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=en#line-135)
@@ -3198,14 +3198,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfiltsos_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9332)
+- [`audio.dsp\iirfiltsos_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9332)
 
   clear/reset iirfiltsos object internals
 
   **Call shape [`iirfiltsos_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9332):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_rrrf_reset(input__q)
+  audio.dsp\liquid_dsp\iirfiltsos_rrrf_reset(input__q)
   ```
 
   **C implementation:** [iirfiltsos.proto.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=en#line-154)
@@ -3218,14 +3218,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirfiltsos_rrrf_set_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L15399)
+- [`audio.dsp\iirfiltsos_rrrf_set_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L15399)
 
   explicitly set 2nd-order IIR filter coefficients
 
   **Call shape [`iirfiltsos_rrrf_set_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L15399):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_rrrf_set_coefficients(input__q input__b input__a)
+  audio.dsp\liquid_dsp\iirfiltsos_rrrf_set_coefficients(input__q input__b input__a)
   ```
 
   **C implementation:** [iirfiltsos.proto.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=en#line-78)
@@ -3247,14 +3247,14 @@ Design filters and process sample sequences.
 | `_x`, `_y`, `_n` | Hilbert decimator: `2×_n` real input samples → `_n` complex outputs. Interpolator: `_n` complex inputs → `2×_n` real outputs. |
 | `_ftype`, `_as`, `_ap` | FIR semi-length or IIR prototype type; attenuation/ripple are in dB. |
 
-- [`audio\dsp\iirhilbf_c2r_execute`](../../docs/core_catalog/bindings/audio.lm2#L15429)
+- [`audio.dsp\iirhilbf_c2r_execute`](../../docs/core_catalog/bindings/audio.lm2#L15429)
 
   Execute Hilbert transform (complex to real)
 
   **Call shape [`iirhilbf_c2r_execute`](../../docs/core_catalog/bindings/audio.lm2#L15429):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirhilbf_c2r_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\iirhilbf_c2r_execute(input__q input__x input__y)
   ```
 
   **C implementation:** [iirhilb.proto.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirhilb.proto.c&lang=en#line-190)
@@ -3267,14 +3267,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirhilbf_c2r_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15495)
+- [`audio.dsp\iirhilbf_c2r_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15495)
 
   Execute Hilbert transform (complex to real) on a block of samples
 
   **Call shape [`iirhilbf_c2r_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15495):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirhilbf_c2r_execute_block(input__q input__x input__n input__y)
+  audio.dsp\liquid_dsp\iirhilbf_c2r_execute_block(input__q input__x input__n input__y)
   ```
 
   **C implementation:** [iirhilb.proto.c:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirhilb.proto.c&lang=en#line-226)
@@ -3287,14 +3287,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirhilbf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9343)
+- [`audio.dsp\iirhilbf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9343)
 
   Copy object including all internal objects and state
 
   **Call shape [`iirhilbf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9343):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirhilbf_copy(input__q)
+  audio.dsp\liquid_dsp\iirhilbf_copy(input__q)
   ```
 
   <a id="worked-capi_06031fdb66c1548b"></a>
@@ -3304,10 +3304,10 @@ Design filters and process sample sequences.
 
   ```lm2
   ReadIirhilbfCopy:
-      _q :audio\dsp\liquid_dsp\iirhilbf
-      return: audio\dsp\liquid_dsp\iirhilbf
+      _q :audio.dsp\liquid_dsp\iirhilbf
+      return: audio.dsp\liquid_dsp\iirhilbf
       run:
-          return: audio\dsp\liquid_dsp\iirhilbf_copy(_q)
+          return: audio.dsp\liquid_dsp\iirhilbf_copy(_q)
   ```
 
   Calling `run` yields a `iirhilbf` value that another method of the same input type can receive.
@@ -3322,14 +3322,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirhilbf_create`](../../docs/core_catalog/bindings/audio.lm2#L16503)
+- [`audio.dsp\iirhilbf_create`](../../docs/core_catalog/bindings/audio.lm2#L16503)
 
   Create a iirhilb object with a particular filter type, order, and desired pass- and stop-band attenuation.
 
   **Call shape [`iirhilbf_create`](../../docs/core_catalog/bindings/audio.lm2#L16503):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirhilbf_create(input__ftype input__n input__ap input__as)
+  audio.dsp\liquid_dsp\iirhilbf_create(input__ftype input__n input__ap input__as)
   ```
 
   **C implementation:** [iirhilb.proto.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirhilb.proto.c&lang=en#line-42)
@@ -3342,14 +3342,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirhilbf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30941)
+- [`audio.dsp\iirhilbf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30941)
 
   Create a default iirhilb object with a particular filter order.
 
   **Call shape [`iirhilbf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30941):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirhilbf_create_default(input__n)
+  audio.dsp\liquid_dsp\iirhilbf_create_default(input__n)
   ```
 
   **C implementation:** [iirhilb.proto.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirhilb.proto.c&lang=en#line-69)
@@ -3362,14 +3362,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirhilbf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L15452)
+- [`audio.dsp\iirhilbf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L15452)
 
   Execute Hilbert transform decimator (real to complex)
 
   **Call shape [`iirhilbf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L15452):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirhilbf_decim_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\iirhilbf_decim_execute(input__q input__x input__y)
   ```
 
   **C implementation:** [iirhilb.proto.c:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirhilb.proto.c&lang=en#line-241)
@@ -3382,14 +3382,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirhilbf_decim_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15469)
+- [`audio.dsp\iirhilbf_decim_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15469)
 
   Execute Hilbert transform decimator (real to complex) on a block of samples
 
   **Call shape [`iirhilbf_decim_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15469):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirhilbf_decim_execute_block(input__q input__x input__n input__y)
+  audio.dsp\liquid_dsp\iirhilbf_decim_execute_block(input__q input__x input__n input__y)
   ```
 
   **C implementation:** [iirhilb.proto.c:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirhilb.proto.c&lang=en#line-273)
@@ -3402,14 +3402,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirhilbf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9353)
+- [`audio.dsp\iirhilbf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9353)
 
   Destroy finite impulse response Hilbert transform, freeing all internally-allocated memory and objects.
 
   **Call shape [`iirhilbf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9353):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirhilbf_destroy(input__q)
+  audio.dsp\liquid_dsp\iirhilbf_destroy(input__q)
   ```
 
   **C implementation:** [iirhilb.proto.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirhilb.proto.c&lang=en#line-99)
@@ -3422,14 +3422,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirhilbf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L15437)
+- [`audio.dsp\iirhilbf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L15437)
 
   Execute Hilbert transform interpolator (real to complex)
 
   **Call shape [`iirhilbf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L15437):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirhilbf_interp_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\iirhilbf_interp_execute(input__q input__x input__y)
   ```
 
   **C implementation:** [iirhilb.proto.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirhilb.proto.c&lang=en#line-289)
@@ -3442,14 +3442,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirhilbf_interp_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15504)
+- [`audio.dsp\iirhilbf_interp_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15504)
 
   Execute Hilbert transform interpolator (complex to real) on a block of samples
 
   **Call shape [`iirhilbf_interp_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15504):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirhilbf_interp_execute_block(input__q input__x input__n input__y)
+  audio.dsp\liquid_dsp\iirhilbf_interp_execute_block(input__q input__x input__n input__y)
   ```
 
   **C implementation:** [iirhilb.proto.c:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirhilb.proto.c&lang=en#line-321)
@@ -3462,14 +3462,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirhilbf_print`](../../docs/core_catalog/bindings/audio.lm2#L9359)
+- [`audio.dsp\iirhilbf_print`](../../docs/core_catalog/bindings/audio.lm2#L9359)
 
   Print iirhilb object internals to stdout
 
   **Call shape [`iirhilbf_print`](../../docs/core_catalog/bindings/audio.lm2#L9359):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirhilbf_print(input__q)
+  audio.dsp\liquid_dsp\iirhilbf_print(input__q)
   ```
 
   **C implementation:** [iirhilb.proto.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirhilb.proto.c&lang=en#line-114)
@@ -3482,14 +3482,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirhilbf_r2c_execute`](../../docs/core_catalog/bindings/audio.lm2#L15414)
+- [`audio.dsp\iirhilbf_r2c_execute`](../../docs/core_catalog/bindings/audio.lm2#L15414)
 
   Execute Hilbert transform (real to complex)
 
   **Call shape [`iirhilbf_r2c_execute`](../../docs/core_catalog/bindings/audio.lm2#L15414):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirhilbf_r2c_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\iirhilbf_r2c_execute(input__q input__x input__y)
   ```
 
   **C implementation:** [iirhilb.proto.c:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirhilb.proto.c&lang=en#line-138)
@@ -3502,14 +3502,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirhilbf_r2c_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15478)
+- [`audio.dsp\iirhilbf_r2c_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15478)
 
   Execute Hilbert transform (real to complex) on a block of samples
 
   **Call shape [`iirhilbf_r2c_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15478):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirhilbf_r2c_execute_block(input__q input__x input__n input__y)
+  audio.dsp\liquid_dsp\iirhilbf_r2c_execute_block(input__q input__x input__n input__y)
   ```
 
   **C implementation:** [iirhilb.proto.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirhilb.proto.c&lang=en#line-175)
@@ -3522,14 +3522,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirhilbf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9365)
+- [`audio.dsp\iirhilbf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9365)
 
   Reset iirhilb object internal state
 
   **Call shape [`iirhilbf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9365):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirhilbf_reset(input__q)
+  audio.dsp\liquid_dsp\iirhilbf_reset(input__q)
   ```
 
   **C implementation:** [iirhilb.proto.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirhilb.proto.c&lang=en#line-121)
@@ -3554,14 +3554,14 @@ Design filters and process sample sequences.
 | `_ftype` | Prototype type; for pulse-shaping filters, `_k` is samples per symbol, `_m` delay in symbols, `_beta` roll-off, and `_dt`/`_mu` a fractional-sample offset. |
 | `_fc`, `_f0`, `_as`, `_ap` | Frequency/bandwidth are normalized to sample rate; attenuation `_as`/`_As` and passband ripple `_ap` are in dB. |
 
-- [`audio\dsp\iirinterp_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9376)
+- [`audio.dsp\iirinterp_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9376)
 
   Copy object including all internal objects and state
 
   **Call shape [`iirinterp_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9376):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_cccf_copy(input__q)
+  audio.dsp\liquid_dsp\iirinterp_cccf_copy(input__q)
   ```
 
   <a id="worked-capi_b832d9d742c8849e"></a>
@@ -3571,10 +3571,10 @@ Design filters and process sample sequences.
 
   ```lm2
   ReadIirinterpCccfCopy:
-      _q :audio\dsp\liquid_dsp\iirinterp_cccf
-      return: audio\dsp\liquid_dsp\iirinterp_cccf
+      _q :audio.dsp\liquid_dsp\iirinterp_cccf
+      return: audio.dsp\liquid_dsp\iirinterp_cccf
       run:
-          return: audio\dsp\liquid_dsp\iirinterp_cccf_copy(_q)
+          return: audio.dsp\liquid_dsp\iirinterp_cccf_copy(_q)
   ```
 
   Calling `run` yields a `iirinterp_cccf` value that another method of the same input type can receive.
@@ -3589,14 +3589,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirinterp_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L25530)
+- [`audio.dsp\iirinterp_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L25530)
 
   Create infinite impulse response interpolator from external coefficients. Note that the number of feed-forward and feed-back coefficients do not need to be equal, but they do need to be non-zero. Furthermore, the first feed-back coefficient \(a_0\) cannot be equal to zero, otherwise the filter will be invalid as this value is factored out from all coefficients. For stability reasons the number of coefficients should reasonably not exceed about 8 for single-precision floating-point.
 
   **Call shape [`iirinterp_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L25530):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_cccf_create(input__M input__b input__nb input__a input__na)
+  audio.dsp\liquid_dsp\iirinterp_cccf_create(input__M input__b input__nb input__a input__na)
   ```
 
   **C implementation:** [iirinterp.proto.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=en#line-45)
@@ -3609,14 +3609,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirinterp_cccf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30397)
+- [`audio.dsp\iirinterp_cccf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30397)
 
   Create interpolator object with default Butterworth prototype
 
   **Call shape [`iirinterp_cccf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30397):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_cccf_create_default(input__M input__order)
+  audio.dsp\liquid_dsp\iirinterp_cccf_create_default(input__M input__order)
   ```
 
   **C implementation:** [iirinterp.proto.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=en#line-69)
@@ -3629,14 +3629,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirinterp_cccf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L24998)
+- [`audio.dsp\iirinterp_cccf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L24998)
 
   Create IIR interpolator from prototype
 
   **Call shape [`iirinterp_cccf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L24998):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_cccf_create_prototype(input__M input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
+  audio.dsp\liquid_dsp\iirinterp_cccf_create_prototype(input__M input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
   ```
 
   **C implementation:** [iirinterp.proto.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=en#line-85)
@@ -3649,14 +3649,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirinterp_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9386)
+- [`audio.dsp\iirinterp_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9386)
 
   Destroy interpolator object and free internal memory
 
   **Call shape [`iirinterp_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9386):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_cccf_destroy(input__q)
+  audio.dsp\liquid_dsp\iirinterp_cccf_destroy(input__q)
   ```
 
   **C implementation:** [iirinterp.proto.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=en#line-131)
@@ -3669,14 +3669,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirinterp_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15532)
+- [`audio.dsp\iirinterp_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15532)
 
   Execute interpolation on single input sample and write \(M\) output samples (\(M\) is the interpolation factor)
 
   **Call shape [`iirinterp_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15532):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_cccf_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\iirinterp_cccf_execute(input__q input__x input__y)
   ```
 
   **C implementation:** [iirinterp.proto.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=en#line-155)
@@ -3689,14 +3689,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirinterp_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15549)
+- [`audio.dsp\iirinterp_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15549)
 
   Execute interpolation on block of input samples
 
   **Call shape [`iirinterp_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15549):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_cccf_execute_block(input__q input__x input__n input__y)
+  audio.dsp\liquid_dsp\iirinterp_cccf_execute_block(input__q input__x input__n input__y)
   ```
 
   **C implementation:** [iirinterp.proto.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=en#line-171)
@@ -3709,14 +3709,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirinterp_cccf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15517)
+- [`audio.dsp\iirinterp_cccf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15517)
 
   Compute and return group delay of object
 
   **Call shape [`iirinterp_cccf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15517):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_cccf_groupdelay(input__q input__fc)
+  audio.dsp\liquid_dsp\iirinterp_cccf_groupdelay(input__q input__fc)
   ```
 
   **C implementation:** [iirinterp.proto.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=en#line-187)
@@ -3729,14 +3729,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirinterp_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L9392)
+- [`audio.dsp\iirinterp_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L9392)
 
   Print interpolator object internals to stdout
 
   **Call shape [`iirinterp_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L9392):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_cccf_print(input__q)
+  audio.dsp\liquid_dsp\iirinterp_cccf_print(input__q)
   ```
 
   **C implementation:** [iirinterp.proto.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=en#line-139)
@@ -3749,14 +3749,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirinterp_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9398)
+- [`audio.dsp\iirinterp_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9398)
 
   Reset interpolator object
 
   **Call shape [`iirinterp_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9398):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_cccf_reset(input__q)
+  audio.dsp\liquid_dsp\iirinterp_cccf_reset(input__q)
   ```
 
   **C implementation:** [iirinterp.proto.c:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=en#line-146)
@@ -3769,14 +3769,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirinterp_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9409)
+- [`audio.dsp\iirinterp_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9409)
 
   Copy object including all internal objects and state
 
   **Call shape [`iirinterp_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9409):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_crcf_copy(input__q)
+  audio.dsp\liquid_dsp\iirinterp_crcf_copy(input__q)
   ```
 
   **C implementation:** [iirinterp.proto.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=en#line-115)
@@ -3789,14 +3789,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirinterp_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L25301)
+- [`audio.dsp\iirinterp_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L25301)
 
   Create infinite impulse response interpolator from external coefficients. Note that the number of feed-forward and feed-back coefficients do not need to be equal, but they do need to be non-zero. Furthermore, the first feed-back coefficient \(a_0\) cannot be equal to zero, otherwise the filter will be invalid as this value is factored out from all coefficients. For stability reasons the number of coefficients should reasonably not exceed about 8 for single-precision floating-point.
 
   **Call shape [`iirinterp_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L25301):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_crcf_create(input__M input__b input__nb input__a input__na)
+  audio.dsp\liquid_dsp\iirinterp_crcf_create(input__M input__b input__nb input__a input__na)
   ```
 
   **C implementation:** [iirinterp.proto.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=en#line-45)
@@ -3809,14 +3809,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirinterp_crcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30408)
+- [`audio.dsp\iirinterp_crcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30408)
 
   Create interpolator object with default Butterworth prototype
 
   **Call shape [`iirinterp_crcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30408):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_crcf_create_default(input__M input__order)
+  audio.dsp\liquid_dsp\iirinterp_crcf_create_default(input__M input__order)
   ```
 
   **C implementation:** [iirinterp.proto.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=en#line-69)
@@ -3829,14 +3829,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirinterp_crcf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L25021)
+- [`audio.dsp\iirinterp_crcf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L25021)
 
   Create IIR interpolator from prototype
 
   **Call shape [`iirinterp_crcf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L25021):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_crcf_create_prototype(input__M input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
+  audio.dsp\liquid_dsp\iirinterp_crcf_create_prototype(input__M input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
   ```
 
   **C implementation:** [iirinterp.proto.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=en#line-85)
@@ -3849,14 +3849,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirinterp_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9419)
+- [`audio.dsp\iirinterp_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9419)
 
   Destroy interpolator object and free internal memory
 
   **Call shape [`iirinterp_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9419):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_crcf_destroy(input__q)
+  audio.dsp\liquid_dsp\iirinterp_crcf_destroy(input__q)
   ```
 
   **C implementation:** [iirinterp.proto.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=en#line-131)
@@ -3869,14 +3869,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirinterp_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15577)
+- [`audio.dsp\iirinterp_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15577)
 
   Execute interpolation on single input sample and write \(M\) output samples (\(M\) is the interpolation factor)
 
   **Call shape [`iirinterp_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15577):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_crcf_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\iirinterp_crcf_execute(input__q input__x input__y)
   ```
 
   **C implementation:** [iirinterp.proto.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=en#line-155)
@@ -3889,14 +3889,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirinterp_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15594)
+- [`audio.dsp\iirinterp_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15594)
 
   Execute interpolation on block of input samples
 
   **Call shape [`iirinterp_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15594):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_crcf_execute_block(input__q input__x input__n input__y)
+  audio.dsp\liquid_dsp\iirinterp_crcf_execute_block(input__q input__x input__n input__y)
   ```
 
   **C implementation:** [iirinterp.proto.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=en#line-171)
@@ -3909,14 +3909,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirinterp_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15562)
+- [`audio.dsp\iirinterp_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15562)
 
   Compute and return group delay of object
 
   **Call shape [`iirinterp_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15562):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_crcf_groupdelay(input__q input__fc)
+  audio.dsp\liquid_dsp\iirinterp_crcf_groupdelay(input__q input__fc)
   ```
 
   **C implementation:** [iirinterp.proto.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=en#line-187)
@@ -3929,14 +3929,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirinterp_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L9425)
+- [`audio.dsp\iirinterp_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L9425)
 
   Print interpolator object internals to stdout
 
   **Call shape [`iirinterp_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L9425):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_crcf_print(input__q)
+  audio.dsp\liquid_dsp\iirinterp_crcf_print(input__q)
   ```
 
   **C implementation:** [iirinterp.proto.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=en#line-139)
@@ -3949,14 +3949,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirinterp_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9431)
+- [`audio.dsp\iirinterp_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9431)
 
   Reset interpolator object
 
   **Call shape [`iirinterp_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9431):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_crcf_reset(input__q)
+  audio.dsp\liquid_dsp\iirinterp_crcf_reset(input__q)
   ```
 
   **C implementation:** [iirinterp.proto.c:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=en#line-146)
@@ -3969,14 +3969,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirinterp_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9442)
+- [`audio.dsp\iirinterp_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9442)
 
   Copy object including all internal objects and state
 
   **Call shape [`iirinterp_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9442):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_rrrf_copy(input__q)
+  audio.dsp\liquid_dsp\iirinterp_rrrf_copy(input__q)
   ```
 
   **C implementation:** [iirinterp.proto.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=en#line-115)
@@ -3989,14 +3989,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirinterp_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L25322)
+- [`audio.dsp\iirinterp_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L25322)
 
   Create infinite impulse response interpolator from external coefficients. Note that the number of feed-forward and feed-back coefficients do not need to be equal, but they do need to be non-zero. Furthermore, the first feed-back coefficient \(a_0\) cannot be equal to zero, otherwise the filter will be invalid as this value is factored out from all coefficients. For stability reasons the number of coefficients should reasonably not exceed about 8 for single-precision floating-point.
 
   **Call shape [`iirinterp_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L25322):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_rrrf_create(input__M input__b input__nb input__a input__na)
+  audio.dsp\liquid_dsp\iirinterp_rrrf_create(input__M input__b input__nb input__a input__na)
   ```
 
   **C implementation:** [iirinterp.proto.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=en#line-45)
@@ -4009,14 +4009,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirinterp_rrrf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30419)
+- [`audio.dsp\iirinterp_rrrf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30419)
 
   Create interpolator object with default Butterworth prototype
 
   **Call shape [`iirinterp_rrrf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30419):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_rrrf_create_default(input__M input__order)
+  audio.dsp\liquid_dsp\iirinterp_rrrf_create_default(input__M input__order)
   ```
 
   **C implementation:** [iirinterp.proto.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=en#line-69)
@@ -4029,14 +4029,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirinterp_rrrf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L25044)
+- [`audio.dsp\iirinterp_rrrf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L25044)
 
   Create IIR interpolator from prototype
 
   **Call shape [`iirinterp_rrrf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L25044):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_rrrf_create_prototype(input__M input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
+  audio.dsp\liquid_dsp\iirinterp_rrrf_create_prototype(input__M input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
   ```
 
   **C implementation:** [iirinterp.proto.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=en#line-85)
@@ -4049,14 +4049,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirinterp_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9452)
+- [`audio.dsp\iirinterp_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9452)
 
   Destroy interpolator object and free internal memory
 
   **Call shape [`iirinterp_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9452):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_rrrf_destroy(input__q)
+  audio.dsp\liquid_dsp\iirinterp_rrrf_destroy(input__q)
   ```
 
   **C implementation:** [iirinterp.proto.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=en#line-131)
@@ -4069,14 +4069,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirinterp_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15622)
+- [`audio.dsp\iirinterp_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15622)
 
   Execute interpolation on single input sample and write \(M\) output samples (\(M\) is the interpolation factor)
 
   **Call shape [`iirinterp_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15622):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_rrrf_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\iirinterp_rrrf_execute(input__q input__x input__y)
   ```
 
   **C implementation:** [iirinterp.proto.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=en#line-155)
@@ -4089,14 +4089,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirinterp_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15639)
+- [`audio.dsp\iirinterp_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15639)
 
   Execute interpolation on block of input samples
 
   **Call shape [`iirinterp_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15639):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_rrrf_execute_block(input__q input__x input__n input__y)
+  audio.dsp\liquid_dsp\iirinterp_rrrf_execute_block(input__q input__x input__n input__y)
   ```
 
   **C implementation:** [iirinterp.proto.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=en#line-171)
@@ -4109,14 +4109,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirinterp_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15607)
+- [`audio.dsp\iirinterp_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15607)
 
   Compute and return group delay of object
 
   **Call shape [`iirinterp_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15607):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_rrrf_groupdelay(input__q input__fc)
+  audio.dsp\liquid_dsp\iirinterp_rrrf_groupdelay(input__q input__fc)
   ```
 
   **C implementation:** [iirinterp.proto.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=en#line-187)
@@ -4129,14 +4129,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirinterp_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L9458)
+- [`audio.dsp\iirinterp_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L9458)
 
   Print interpolator object internals to stdout
 
   **Call shape [`iirinterp_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L9458):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_rrrf_print(input__q)
+  audio.dsp\liquid_dsp\iirinterp_rrrf_print(input__q)
   ```
 
   **C implementation:** [iirinterp.proto.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=en#line-139)
@@ -4149,14 +4149,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\iirinterp_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9464)
+- [`audio.dsp\iirinterp_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9464)
 
   Reset interpolator object
 
   **Call shape [`iirinterp_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9464):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_rrrf_reset(input__q)
+  audio.dsp\liquid_dsp\iirinterp_rrrf_reset(input__q)
   ```
 
   **C implementation:** [iirinterp.proto.c:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=en#line-146)
@@ -4179,14 +4179,14 @@ Design filters and process sample sequences.
 | `_fc`, `_H`, `_nfft` | Normalized frequency, complex-response destination and FFT size for response evaluation. |
 | `_rms`, `_max` | Output RMS and maximum values of the characteristic computed by the selected function. |
 
-- [`audio\dsp\liquid_filter_autocorr`](../../docs/core_catalog/bindings/audio.lm2#L19518)
+- [`audio.dsp\liquid_filter_autocorr`](../../docs/core_catalog/bindings/audio.lm2#L19518)
 
   liquid_filter_autocorr()
 
   **Call shape [`liquid_filter_autocorr`](../../docs/core_catalog/bindings/audio.lm2#L19518):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_filter_autocorr(input__h input__h_len input__lag)
+  audio.dsp\liquid_dsp\liquid_filter_autocorr(input__h input__h_len input__lag)
   ```
 
   <a id="worked-capi_bb3d0c17aae3734f"></a>
@@ -4196,7 +4196,7 @@ Design filters and process sample sequences.
 
   ```lm2
   float:
-      observed := audio\dsp\liquid_dsp\liquid_filter_autocorr(_h _h_len _lag)
+      observed := audio.dsp\liquid_dsp\liquid_filter_autocorr(_h _h_len _lag)
       difference := observed - reference
   ```
 
@@ -4225,14 +4225,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\liquid_filter_crosscorr`](../../docs/core_catalog/bindings/audio.lm2#L19733)
+- [`audio.dsp\liquid_filter_crosscorr`](../../docs/core_catalog/bindings/audio.lm2#L19733)
 
   liquid_filter_crosscorr()
 
   **Call shape [`liquid_filter_crosscorr`](../../docs/core_catalog/bindings/audio.lm2#L19733):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_filter_crosscorr(input__h input__h_len input__g input__g_len input__lag)
+  audio.dsp\liquid_dsp\liquid_filter_crosscorr(input__h input__h_len input__g input__g_len input__lag)
   ```
 
   <details>
@@ -4256,14 +4256,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\liquid_filter_energy`](../../docs/core_catalog/bindings/audio.lm2#L19503)
+- [`audio.dsp\liquid_filter_energy`](../../docs/core_catalog/bindings/audio.lm2#L19503)
 
   Compute relative out-of-band energy
 
   **Call shape [`liquid_filter_energy`](../../docs/core_catalog/bindings/audio.lm2#L19503):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_filter_energy(input__h input__h_len input__fc input__nfft)
+  audio.dsp\liquid_dsp\liquid_filter_energy(input__h input__h_len input__fc input__nfft)
   ```
 
   <details>
@@ -4283,14 +4283,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\liquid_filter_isi`](../../docs/core_catalog/bindings/audio.lm2#L20006)
+- [`audio.dsp\liquid_filter_isi`](../../docs/core_catalog/bindings/audio.lm2#L20006)
 
   liquid_filter_isi()
 
   **Call shape [`liquid_filter_isi`](../../docs/core_catalog/bindings/audio.lm2#L20006):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_filter_isi(input__h input__k input__m input__rms input__max)
+  audio.dsp\liquid_dsp\liquid_filter_isi(input__h input__k input__m input__rms input__max)
   ```
 
   <details>
@@ -4316,14 +4316,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\liquid_freqrespcf`](../../docs/core_catalog/bindings/audio.lm2#L21146)
+- [`audio.dsp\liquid_freqrespcf`](../../docs/core_catalog/bindings/audio.lm2#L21146)
 
   Get static frequency response from filter coefficients at particular frequency with complex coefficients
 
   **Call shape [`liquid_freqrespcf`](../../docs/core_catalog/bindings/audio.lm2#L21146):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_freqrespcf(input__h input__h_len input__fc input__H)
+  audio.dsp\liquid_dsp\liquid_freqrespcf(input__h input__h_len input__fc input__H)
   ```
 
   **C implementation:** [firdes.c:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdes.c&lang=en#line-702)
@@ -4336,14 +4336,14 @@ Design filters and process sample sequences.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_freqrespf`](../../docs/core_catalog/bindings/audio.lm2#L19486)
+- [`audio.dsp\liquid_freqrespf`](../../docs/core_catalog/bindings/audio.lm2#L19486)
 
   Get static frequency response from filter coefficients at particular frequency with real-valued coefficients
 
   **Call shape [`liquid_freqrespf`](../../docs/core_catalog/bindings/audio.lm2#L19486):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_freqrespf(input__h input__h_len input__fc input__H)
+  audio.dsp\liquid_dsp\liquid_freqrespf(input__h input__h_len input__fc input__H)
   ```
 
   **C implementation:** [firdes.c:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdes.c&lang=en#line-680)
@@ -4356,14 +4356,14 @@ Design filters and process sample sequences.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_levinson`](../../docs/core_catalog/bindings/audio.lm2#L19628)
+- [`audio.dsp\liquid_levinson`](../../docs/core_catalog/bindings/audio.lm2#L19628)
 
   solve the Yule-Walker equations using Levinson-Durbin recursion for _symmetric_ autocorrelation
 
   **Call shape [`liquid_levinson`](../../docs/core_catalog/bindings/audio.lm2#L19628):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_levinson(input__r input__p input__a input__e)
+  audio.dsp\liquid_dsp\liquid_levinson(input__r input__p input__a input__e)
   ```
 
   <details>
@@ -4390,14 +4390,14 @@ Design filters and process sample sequences.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_lpc`](../../docs/core_catalog/bindings/audio.lm2#L20022)
+- [`audio.dsp\liquid_lpc`](../../docs/core_catalog/bindings/audio.lm2#L20022)
 
   linear prediction
 
   **Call shape [`liquid_lpc`](../../docs/core_catalog/bindings/audio.lm2#L20022):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_lpc(input__x input__n input__p input__a input__g)
+  audio.dsp\liquid_dsp\liquid_lpc(input__x input__n input__p input__a input__g)
   ```
 
   <details>
@@ -4430,14 +4430,14 @@ Design filters and process sample sequences.
 | `_n`, `_k`, `_m` | Window length and selected rank; the constructor specifies a window of `_n` or `2×_m+1`. |
 | `_x`, `_y`, `_n` | Input `_x` and output `_y` samples; block forms process `_n` elements. |
 
-- [`audio\dsp\ordfilt_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L27750)
+- [`audio.dsp\ordfilt_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L27750)
 
   Copy object including all internal objects and state
 
   **Call shape [`ordfilt_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L27750):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ordfilt_rrrf_copy(input__q)
+  audio.dsp\liquid_dsp\ordfilt_rrrf_copy(input__q)
   ```
 
   <a id="worked-capi_b6d2ad944d6ef065"></a>
@@ -4447,10 +4447,10 @@ Design filters and process sample sequences.
 
   ```lm2
   ReadOrdfiltRrrfCopy:
-      _q :audio\dsp\liquid_dsp\ordfilt_rrrf
-      return: audio\dsp\liquid_dsp\ordfilt_rrrf
+      _q :audio.dsp\liquid_dsp\ordfilt_rrrf
+      return: audio.dsp\liquid_dsp\ordfilt_rrrf
       run:
-          return: audio\dsp\liquid_dsp\ordfilt_rrrf_copy(_q)
+          return: audio.dsp\liquid_dsp\ordfilt_rrrf_copy(_q)
   ```
 
   Calling `run` yields a `ordfilt_rrrf` value that another method of the same input type can receive.
@@ -4465,14 +4465,14 @@ Design filters and process sample sequences.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ordfilt_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L30891)
+- [`audio.dsp\ordfilt_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L30891)
 
   Create a order-statistic filter (ordfilt) object by specifying the buffer size and appropriate sample index of order statistic.
 
   **Call shape [`ordfilt_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L30891):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ordfilt_rrrf_create(input__n input__k)
+  audio.dsp\liquid_dsp\ordfilt_rrrf_create(input__n input__k)
   ```
 
   **C implementation:** [ordfilt.proto.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fordfilt.proto.c&lang=en#line-66)
@@ -4485,14 +4485,14 @@ Design filters and process sample sequences.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ordfilt_rrrf_create_medfilt`](../../docs/core_catalog/bindings/audio.lm2#L30802)
+- [`audio.dsp\ordfilt_rrrf_create_medfilt`](../../docs/core_catalog/bindings/audio.lm2#L30802)
 
   Create a median filter by specifying buffer semi-length.
 
   **Call shape [`ordfilt_rrrf_create_medfilt`](../../docs/core_catalog/bindings/audio.lm2#L30802):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ordfilt_rrrf_create_medfilt(input__m)
+  audio.dsp\liquid_dsp\ordfilt_rrrf_create_medfilt(input__m)
   ```
 
   **C implementation:** [ordfilt.proto.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fordfilt.proto.c&lang=en#line-94)
@@ -4505,14 +4505,14 @@ Design filters and process sample sequences.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ordfilt_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27760)
+- [`audio.dsp\ordfilt_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27760)
 
   Destroy filter object and free all internal memory
 
   **Call shape [`ordfilt_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27760):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ordfilt_rrrf_destroy(input__q)
+  audio.dsp\liquid_dsp\ordfilt_rrrf_destroy(input__q)
   ```
 
   **C implementation:** [ordfilt.proto.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fordfilt.proto.c&lang=en#line-124)
@@ -4525,14 +4525,14 @@ Design filters and process sample sequences.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ordfilt_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17735)
+- [`audio.dsp\ordfilt_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17735)
 
   Execute on the filter's internal buffer
 
   **Call shape [`ordfilt_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17735):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ordfilt_rrrf_execute(input__q input__y)
+  audio.dsp\liquid_dsp\ordfilt_rrrf_execute(input__q input__y)
   ```
 
   **C implementation:** [ordfilt.proto.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fordfilt.proto.c&lang=en#line-183)
@@ -4545,14 +4545,14 @@ Design filters and process sample sequences.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ordfilt_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L17768)
+- [`audio.dsp\ordfilt_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L17768)
 
   Execute the filter on a block of input samples; in-place operation is permitted (_x and _y may point to the same place in memory)
 
   **Call shape [`ordfilt_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L17768):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ordfilt_rrrf_execute_block(input__q input__x input__n input__y)
+  audio.dsp\liquid_dsp\ordfilt_rrrf_execute_block(input__q input__x input__n input__y)
   ```
 
   **C implementation:** [ordfilt.proto.c:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fordfilt.proto.c&lang=en#line-222)
@@ -4565,14 +4565,14 @@ Design filters and process sample sequences.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ordfilt_rrrf_execute_one`](../../docs/core_catalog/bindings/audio.lm2#L17722)
+- [`audio.dsp\ordfilt_rrrf_execute_one`](../../docs/core_catalog/bindings/audio.lm2#L17722)
 
   Execute filter on one sample, equivalent to push() and execute()
 
   **Call shape [`ordfilt_rrrf_execute_one`](../../docs/core_catalog/bindings/audio.lm2#L17722):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ordfilt_rrrf_execute_one(input__q input__x input__y)
+  audio.dsp\liquid_dsp\ordfilt_rrrf_execute_one(input__q input__x input__y)
   ```
 
   **C implementation:** [ordfilt.proto.c:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fordfilt.proto.c&lang=en#line-208)
@@ -4585,14 +4585,14 @@ Design filters and process sample sequences.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ordfilt_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L27766)
+- [`audio.dsp\ordfilt_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L27766)
 
   Print filter object information to stdout
 
   **Call shape [`ordfilt_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L27766):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ordfilt_rrrf_print(input__q)
+  audio.dsp\liquid_dsp\ordfilt_rrrf_print(input__q)
   ```
 
   **C implementation:** [ordfilt.proto.c:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fordfilt.proto.c&lang=en#line-146)
@@ -4605,14 +4605,14 @@ Design filters and process sample sequences.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ordfilt_rrrf_push`](../../docs/core_catalog/bindings/audio.lm2#L17707)
+- [`audio.dsp\ordfilt_rrrf_push`](../../docs/core_catalog/bindings/audio.lm2#L17707)
 
   Push sample into filter object's internal buffer
 
   **Call shape [`ordfilt_rrrf_push`](../../docs/core_catalog/bindings/audio.lm2#L17707):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ordfilt_rrrf_push(input__q input__x)
+  audio.dsp\liquid_dsp\ordfilt_rrrf_push(input__q input__x)
   ```
 
   **C implementation:** [ordfilt.proto.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fordfilt.proto.c&lang=en#line-155)
@@ -4625,14 +4625,14 @@ Design filters and process sample sequences.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ordfilt_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27772)
+- [`audio.dsp\ordfilt_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27772)
 
   Reset filter object's internal buffer
 
   **Call shape [`ordfilt_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27772):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ordfilt_rrrf_reset(input__q)
+  audio.dsp\liquid_dsp\ordfilt_rrrf_reset(input__q)
   ```
 
   **C implementation:** [ordfilt.proto.c:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fordfilt.proto.c&lang=en#line-136)
@@ -4645,14 +4645,14 @@ Design filters and process sample sequences.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ordfilt_rrrf_write`](../../docs/core_catalog/bindings/audio.lm2#L17750)
+- [`audio.dsp\ordfilt_rrrf_write`](../../docs/core_catalog/bindings/audio.lm2#L17750)
 
   Write block of samples into object's internal buffer
 
   **Call shape [`ordfilt_rrrf_write`](../../docs/core_catalog/bindings/audio.lm2#L17750):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ordfilt_rrrf_write(input__q input__x input__n)
+  audio.dsp\liquid_dsp\ordfilt_rrrf_write(input__q input__x input__n)
   ```
 
   **C implementation:** [ordfilt.proto.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fordfilt.proto.c&lang=en#line-169)
@@ -4673,14 +4673,14 @@ Design filters and process sample sequences.
 | `_q` | Processing object with current settings and history; `copy` takes the original object, `reset` resets its state. |
 | `_x`, `_y0`, `_y1` | Two input samples `_x` and the bank’s low-pass `_y0` and high-pass `_y1` outputs. |
 
-- [`audio\dsp\resamp2_cccf_filter_execute`](../../docs/core_catalog/bindings/audio.lm2#L22156)
+- [`audio.dsp\resamp2_cccf_filter_execute`](../../docs/core_catalog/bindings/audio.lm2#L22156)
 
   Execute resampler as half-band filter for a single input sample \(x\) where \(y_0\) is the output of the effective low-pass filter, and \(y_1\) is the output of the effective high-pass filter.
 
   **Call shape [`resamp2_cccf_filter_execute`](../../docs/core_catalog/bindings/audio.lm2#L22156):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_cccf_filter_execute(input__q input__x input__y0 input__y1)
+  audio.dsp\liquid_dsp\resamp2_cccf_filter_execute(input__q input__x input__y0 input__y1)
   ```
 
   <a id="worked-capi_5fa3003f71bfeae4"></a>
@@ -4690,7 +4690,7 @@ Design filters and process sample sequences.
 
   ```lm2
   int:
-      observed := audio\dsp\liquid_dsp\resamp2_cccf_filter_execute(_q _x _y0 _y1)
+      observed := audio.dsp\liquid_dsp\resamp2_cccf_filter_execute(_q _x _y0 _y1)
       matches := observed = expected
   ```
 
@@ -4706,14 +4706,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp2_crcf_filter_execute`](../../docs/core_catalog/bindings/audio.lm2#L22263)
+- [`audio.dsp\resamp2_crcf_filter_execute`](../../docs/core_catalog/bindings/audio.lm2#L22263)
 
   Execute resampler as half-band filter for a single input sample \(x\) where \(y_0\) is the output of the effective low-pass filter, and \(y_1\) is the output of the effective high-pass filter.
 
   **Call shape [`resamp2_crcf_filter_execute`](../../docs/core_catalog/bindings/audio.lm2#L22263):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_crcf_filter_execute(input__q input__x input__y0 input__y1)
+  audio.dsp\liquid_dsp\resamp2_crcf_filter_execute(input__q input__x input__y0 input__y1)
   ```
 
   **C implementation:** [resamp2.proto.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=en#line-250)
@@ -4726,14 +4726,14 @@ Design filters and process sample sequences.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp2_rrrf_filter_execute`](../../docs/core_catalog/bindings/audio.lm2#L22370)
+- [`audio.dsp\resamp2_rrrf_filter_execute`](../../docs/core_catalog/bindings/audio.lm2#L22370)
 
   Execute resampler as half-band filter for a single input sample \(x\) where \(y_0\) is the output of the effective low-pass filter, and \(y_1\) is the output of the effective high-pass filter.
 
   **Call shape [`resamp2_rrrf_filter_execute`](../../docs/core_catalog/bindings/audio.lm2#L22370):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_rrrf_filter_execute(input__q input__x input__y0 input__y1)
+  audio.dsp\liquid_dsp\resamp2_rrrf_filter_execute(input__q input__x input__y0 input__y1)
   ```
 
   **C implementation:** [resamp2.proto.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=en#line-250)

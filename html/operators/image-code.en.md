@@ -6,7 +6,7 @@ QR codes — the QR Code Generator and quirc libraries.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `image\code`.
+Group: `image.code`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -35,14 +35,14 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 | `qrcode`, `tempBuffer`, `dataAndTemp` | Result array and encoder work storage. For qrcodegen, size them for the largest allowed QR version. |
 | `ecl`, `boostEcl`, `minVersion`, `maxVersion`, `mask` | Error-correction level, permission to increase it, QR-version bounds and module mask. |
 
-- [`image\code\qrcodegen_encodeBinary`](../../docs/core_catalog/bindings/image.lm2#L1958)
+- [`image.code\qrcodegen_encodeBinary`](../../docs/core_catalog/bindings/image.lm2#L1958)
 
   Encodes the given binary data to a QR Code, returning true if successful. If the data is too long to fit in any version in the given range at the given ECC level, then false is returned.
 
   **Call shape [`qrcodegen_encodeBinary`](../../docs/core_catalog/bindings/image.lm2#L1958):**
 
   ```lm2
-  image\code\qrcodegen\qrcodegen_encodeBinary(input_dataAndTemp input_dataLen input_qrcode input_ecl input_minVersion input_maxVersion input_mask input_boostEcl)
+  image.code\qrcodegen\qrcodegen_encodeBinary(input_dataAndTemp input_dataLen input_qrcode input_ecl input_minVersion input_maxVersion input_mask input_boostEcl)
   ```
 
   <details>
@@ -111,17 +111,17 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
           while: i < 40
               data[i] := (i * 7) & 255
               i += 1
-          if: image\code\qrcodegen_encodeBinary(@data[0] 40 @code[0] QrcodeNative\qrcodegen_Ecc_MEDIUM() 1 1 QrcodeNative\qrcodegen_Mask_1() 0) != 0
+          if: image.code\qrcodegen_encodeBinary(@data[0] 40 @code[0] QrcodeNative\qrcodegen_Ecc_MEDIUM() 1 1 QrcodeNative\qrcodegen_Mask_1() 0) != 0
               return: 1
           i := 0
           while: i < 40
               data[i] := (i * 7) & 255
               i += 1
-          if: image\code\qrcodegen_encodeBinary(@data[0] 40 @code[0] QrcodeNative\qrcodegen_Ecc_MEDIUM() 1 4 QrcodeNative\qrcodegen_Mask_1() 0) = 0
+          if: image.code\qrcodegen_encodeBinary(@data[0] 40 @code[0] QrcodeNative\qrcodegen_Ecc_MEDIUM() 1 4 QrcodeNative\qrcodegen_Mask_1() 0) = 0
               return: 1
-          if: image\code\qrcodegen_getSize(@code[0]) != 29
+          if: image.code\qrcodegen_getSize(@code[0]) != 29
               return: 1
-          if: image\code\qrcodegen_getModule(@code[0] 28 0) = 0 || image\code\qrcodegen_getModule(@code[0] 27 1) != 0
+          if: image.code\qrcodegen_getModule(@code[0] 28 0) = 0 || image.code\qrcodegen_getModule(@code[0] 27 1) != 0
               return: 1
           Standard\puts("qr-binary-capacity: ok")
           return: 0
@@ -131,7 +131,7 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-binary-capacity.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-binary-capacity.lm3&lang=en&ref=main#line-1)
 
-- [`image\code\qrcodegen_encodeSegments`](../../docs/core_catalog/bindings/image.lm2#L1870)
+- [`image.code\qrcodegen_encodeSegments`](../../docs/core_catalog/bindings/image.lm2#L1870)
 
   Encodes the given segments to a QR Code, returning true if successful. If the data is too long to fit in any version at the given ECC level, then false is returned.
 
@@ -158,7 +158,7 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
   **Call shape [`qrcodegen_encodeSegments`](../../docs/core_catalog/bindings/image.lm2#L1870):**
 
   ```lm2
-  image\code\qrcodegen\qrcodegen_encodeSegments(input_segs input_len input_ecl input_tempBuffer input_qrcode)
+  image.code\qrcodegen\qrcodegen_encodeSegments(input_segs input_len input_ecl input_tempBuffer input_qrcode)
   ```
 
   <details>
@@ -204,14 +204,14 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\code\qrcodegen_encodeSegmentsAdvanced`](../../docs/core_catalog/bindings/image.lm2#L1851)
+- [`image.code\qrcodegen_encodeSegmentsAdvanced`](../../docs/core_catalog/bindings/image.lm2#L1851)
 
   Encodes the given segments to a QR Code, returning true if successful. If the data is too long to fit in any version in the given range at the given ECC level, then false is returned.
 
   **Call shape [`qrcodegen_encodeSegmentsAdvanced`](../../docs/core_catalog/bindings/image.lm2#L1851):**
 
   ```lm2
-  image\code\qrcodegen\qrcodegen_encodeSegmentsAdvanced(input_segs input_len input_ecl input_minVersion input_maxVersion input_mask input_boostEcl input_tempBuffer input_qrcode)
+  image.code\qrcodegen\qrcodegen_encodeSegmentsAdvanced(input_segs input_len input_ecl input_minVersion input_maxVersion input_mask input_boostEcl input_tempBuffer input_qrcode)
   ```
 
   <details>
@@ -261,7 +261,7 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\code\qrcodegen_encodeText`](../../docs/core_catalog/bindings/image.lm2#L1825)
+- [`image.code\qrcodegen_encodeText`](../../docs/core_catalog/bindings/image.lm2#L1825)
 
   Encodes the given text string to a QR Code, returning true if successful. If the data is too long to fit in any version in the given range at the given ECC level, then false is returned.
 
@@ -288,7 +288,7 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
   **Call shape [`qrcodegen_encodeText`](../../docs/core_catalog/bindings/image.lm2#L1825):**
 
   ```lm2
-  image\code\qrcodegen\qrcodegen_encodeText(input_text input_tempBuffer input_qrcode input_ecl input_minVersion input_maxVersion input_mask input_boostEcl)
+  image.code\qrcodegen\qrcodegen_encodeText(input_text input_tempBuffer input_qrcode input_ecl input_minVersion input_maxVersion input_mask input_boostEcl)
   ```
 
   <details>
@@ -356,12 +356,12 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
           payload :[]char "HELLO WORLD\0"
           work :[QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uint8_t
           code :[QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uint8_t
-          if: image\code\qrcodegen_encodeText(@payload[0] @work[0] @code[0] QrcodeNative\qrcodegen_Ecc_MEDIUM() 1 1 QrcodeNative\qrcodegen_Mask_0() 0) = 0
+          if: image.code\qrcodegen_encodeText(@payload[0] @work[0] @code[0] QrcodeNative\qrcodegen_Ecc_MEDIUM() 1 1 QrcodeNative\qrcodegen_Mask_0() 0) = 0
               return: 1
-          size :int image\code\qrcodegen_getSize(@code[0])
-          if: size != 21 || image\code\qrcodegen_getModule(@code[0] 0 0) = 0
+          size :int image.code\qrcodegen_getSize(@code[0])
+          if: size != 21 || image.code\qrcodegen_getModule(@code[0] 0 0) = 0
               return: 1
-          if: image\code\qrcodegen_getModule(@code[0] 1 1) != 0 || image\code\qrcodegen_getModule(@code[0] 3 3) = 0
+          if: image.code\qrcodegen_getModule(@code[0] 1 1) != 0 || image.code\qrcodegen_getModule(@code[0] 3 3) = 0
               return: 1
           int:
               dark := 0
@@ -369,7 +369,7 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
           while: y < size
               x :int 0
               while: x < size
-                  dark += image\code\qrcodegen_getModule(@code[0] x y)
+                  dark += image.code\qrcodegen_getModule(@code[0] x y)
                   x += 1
               y += 1
           if: dark <= 0 || dark >= size * size
@@ -382,7 +382,7 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-text-grid.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-text-grid.lm3&lang=en&ref=main#line-1)
 
-- [`image\code\qrcodegen_makeAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L1801)
+- [`image.code\qrcodegen_makeAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L1801)
 
   Returns a segment representing the given text string encoded in alphanumeric mode. The characters allowed are: 0 to 9, A to Z (uppercase only), space, dollar, percent, asterisk, plus, hyphen, period, slash, colon.
 
@@ -409,7 +409,7 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
   **Call shape [`qrcodegen_makeAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L1801):**
 
   ```lm2
-  image\code\qrcodegen\qrcodegen_makeAlphanumeric(input_text input_buf)
+  image.code\qrcodegen\qrcodegen_makeAlphanumeric(input_text input_buf)
   ```
 
   <details>
@@ -429,7 +429,7 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\code\qrcodegen_makeBytes`](../../docs/core_catalog/bindings/image.lm2#L1902)
+- [`image.code\qrcodegen_makeBytes`](../../docs/core_catalog/bindings/image.lm2#L1902)
 
   Returns a segment representing the given binary data encoded in byte mode. All input byte arrays are acceptable. Any text string can be converted to UTF-8 bytes and encoded as a byte mode segment.
 
@@ -456,7 +456,7 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
   **Call shape [`qrcodegen_makeBytes`](../../docs/core_catalog/bindings/image.lm2#L1902):**
 
   ```lm2
-  image\code\qrcodegen\qrcodegen_makeBytes(input_data input_len input_buf)
+  image.code\qrcodegen\qrcodegen_makeBytes(input_data input_len input_buf)
   ```
 
   <details>
@@ -476,14 +476,14 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\code\qrcodegen_makeEci`](../../docs/core_catalog/bindings/image.lm2#L1933)
+- [`image.code\qrcodegen_makeEci`](../../docs/core_catalog/bindings/image.lm2#L1933)
 
   Returns a segment representing an Extended Channel Interpretation (ECI) designator with the given assignment value.
 
   **Call shape [`qrcodegen_makeEci`](../../docs/core_catalog/bindings/image.lm2#L1933):**
 
   ```lm2
-  image\code\qrcodegen\qrcodegen_makeEci(input_assignVal input_buf)
+  image.code\qrcodegen\qrcodegen_makeEci(input_assignVal input_buf)
   ```
 
   <details>
@@ -503,7 +503,7 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\code\qrcodegen_makeNumeric`](../../docs/core_catalog/bindings/image.lm2#L1788)
+- [`image.code\qrcodegen_makeNumeric`](../../docs/core_catalog/bindings/image.lm2#L1788)
 
   Returns a segment representing the given string of decimal digits encoded in numeric mode.
 
@@ -530,7 +530,7 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
   **Call shape [`qrcodegen_makeNumeric`](../../docs/core_catalog/bindings/image.lm2#L1788):**
 
   ```lm2
-  image\code\qrcodegen\qrcodegen_makeNumeric(input_digits input_buf)
+  image.code\qrcodegen\qrcodegen_makeNumeric(input_digits input_buf)
   ```
 
   <a id="worked-capi_d61d105219a1b755"></a>
@@ -542,9 +542,9 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
   ReadQrcodegenMakeNumeric:
       const: digits :@char
       buf :@[]uint8_t
-      return: image\code\qrcodegen\struct_qrcodegen_Segment
+      return: image.code\qrcodegen\struct_qrcodegen_Segment
       run:
-          return: image\code\qrcodegen\qrcodegen_makeNumeric(digits buf)
+          return: image.code\qrcodegen\qrcodegen_makeNumeric(digits buf)
   ```
 
   Calling `run` yields a `struct_qrcodegen_Segment` value that another method of the same input type can receive.
@@ -581,7 +581,7 @@ A module is one square cell of a QR symbol. After encoding, obtain the grid size
 | `w`, `h` | Recognizer image dimensions. |
 | `mode`, `numChars` | Segment mode and character count used to calculate size. |
 
-- [`image\code\qrcodegen_calcSegmentBufferSize`](../../docs/core_catalog/bindings/image.lm2#L1919)
+- [`image.code\qrcodegen_calcSegmentBufferSize`](../../docs/core_catalog/bindings/image.lm2#L1919)
 
   Returns the number of bytes (uint8_t) needed for the data buffer of a segment containing the given number of characters using the given mode.
 
@@ -608,7 +608,7 @@ A module is one square cell of a QR symbol. After encoding, obtain the grid size
   **Call shape [`qrcodegen_calcSegmentBufferSize`](../../docs/core_catalog/bindings/image.lm2#L1919):**
 
   ```lm2
-  image\code\qrcodegen\qrcodegen_calcSegmentBufferSize(input_mode input_numChars)
+  image.code\qrcodegen\qrcodegen_calcSegmentBufferSize(input_mode input_numChars)
   ```
 
   <details>
@@ -632,7 +632,7 @@ A module is one square cell of a QR symbol. After encoding, obtain the grid size
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\code\qrcodegen_getModule`](../../docs/core_catalog/bindings/image.lm2#L1886)
+- [`image.code\qrcodegen_getModule`](../../docs/core_catalog/bindings/image.lm2#L1886)
 
   Returns the color of the module (pixel) at the given coordinates, which is false for light or true for dark. The top left corner has the coordinates (x=0, y=0). If the given coordinates are out of bounds, then false (light) is returned.
 
@@ -657,7 +657,7 @@ A module is one square cell of a QR symbol. After encoding, obtain the grid size
   **Call shape [`qrcodegen_getModule`](../../docs/core_catalog/bindings/image.lm2#L1886):**
 
   ```lm2
-  image\code\qrcodegen\qrcodegen_getModule(input_qrcode input_x input_y)
+  image.code\qrcodegen\qrcodegen_getModule(input_qrcode input_x input_y)
   ```
 
   <details>
@@ -677,7 +677,7 @@ A module is one square cell of a QR symbol. After encoding, obtain the grid size
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\code\qrcodegen_getSize`](../../docs/core_catalog/bindings/image.lm2#L1775)
+- [`image.code\qrcodegen_getSize`](../../docs/core_catalog/bindings/image.lm2#L1775)
 
   Returns the side length of the given QR Code, assuming that encoding succeeded. The result is in the range [21, 177]. Note that the length of the array buffer is related to the side length - every 'uint8_t qrcode[]' must have length at least qrcodegen_BUFFER_LEN_FOR_VERSION(version), which equals ceil(size^2 / 8 + 1).
 
@@ -704,7 +704,7 @@ A module is one square cell of a QR symbol. After encoding, obtain the grid size
   **Call shape [`qrcodegen_getSize`](../../docs/core_catalog/bindings/image.lm2#L1775):**
 
   ```lm2
-  image\code\qrcodegen\qrcodegen_getSize(input_qrcode)
+  image.code\qrcodegen\qrcodegen_getSize(input_qrcode)
   ```
 
   <a id="worked-capi_be22a293de9daf6d"></a>
@@ -714,7 +714,7 @@ A module is one square cell of a QR symbol. After encoding, obtain the grid size
 
   ```lm2
   int:
-      measured := image\code\qrcodegen\qrcodegen_getSize(qrcode)
+      measured := image.code\qrcodegen\qrcodegen_getSize(qrcode)
       atLeast16 := measured >= 16
   ```
 
@@ -737,14 +737,14 @@ A module is one square cell of a QR symbol. After encoding, obtain the grid size
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\code\quirc_resize`](../../docs/core_catalog/bindings/image.lm2#L2066)
+- [`image.code\quirc_resize`](../../docs/core_catalog/bindings/image.lm2#L2066)
 
   Resize the QR-code recognizer. The size of an image must be specified before codes can be analyzed.
 
   **Call shape [`quirc_resize`](../../docs/core_catalog/bindings/image.lm2#L2066):**
 
   ```lm2
-  image\code\quirc\quirc_resize(input_q input_w input_h)
+  image.code\quirc\quirc_resize(input_q input_w input_h)
   ```
 
   <details>
@@ -779,14 +779,14 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 | `text` | Text checked when selecting a QR mode. |
 | `err` | Error code to describe as text. |
 
-- [`image\code\qrcodegen_isAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L1755)
+- [`image.code\qrcodegen_isAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L1755)
 
   Tests whether the given string can be encoded as a segment in alphanumeric mode. A string is encodable iff each character is in the following set: 0 to 9, A to Z (uppercase only), space, dollar, percent, asterisk, plus, hyphen, period, slash, colon.
 
   **Call shape [`qrcodegen_isAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L1755):**
 
   ```lm2
-  image\code\qrcodegen\qrcodegen_isAlphanumeric(input_text)
+  image.code\qrcodegen\qrcodegen_isAlphanumeric(input_text)
   ```
 
   <details>
@@ -806,14 +806,14 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\code\qrcodegen_isNumeric`](../../docs/core_catalog/bindings/image.lm2#L1762)
+- [`image.code\qrcodegen_isNumeric`](../../docs/core_catalog/bindings/image.lm2#L1762)
 
   Tests whether the given string can be encoded as a segment in numeric mode. A string is encodable iff each character is in the range 0 to 9.
 
   **Call shape [`qrcodegen_isNumeric`](../../docs/core_catalog/bindings/image.lm2#L1762):**
 
   ```lm2
-  image\code\qrcodegen\qrcodegen_isNumeric(input_text)
+  image.code\qrcodegen\qrcodegen_isNumeric(input_text)
   ```
 
   <details>
@@ -833,14 +833,14 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\code\quirc_begin`](../../docs/core_catalog/bindings/image.lm2#L2082)
+- [`image.code\quirc_begin`](../../docs/core_catalog/bindings/image.lm2#L2082)
 
   These functions are used to process images for QR-code recognition. quirc_begin() must first be called to obtain access to a buffer into which the input image should be placed. Optionally, the current width and height may be returned.
 
   **Call shape [`quirc_begin`](../../docs/core_catalog/bindings/image.lm2#L2082):**
 
   ```lm2
-  image\code\quirc\quirc_begin(input_q input_w input_h)
+  image.code\quirc\quirc_begin(input_q input_w input_h)
   ```
 
   <details>
@@ -862,14 +862,14 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\code\quirc_count`](../../docs/core_catalog/bindings/image.lm2#L2123)
+- [`image.code\quirc_count`](../../docs/core_catalog/bindings/image.lm2#L2123)
 
   Return the number of QR-codes identified in the last processed image.
 
   **Call shape [`quirc_count`](../../docs/core_catalog/bindings/image.lm2#L2123):**
 
   ```lm2
-  image\code\quirc\quirc_count(input_q)
+  image.code\quirc\quirc_count(input_q)
   ```
 
   **C implementation:** [quirc.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=en#line-143)
@@ -882,14 +882,14 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\code\quirc_decode`](../../docs/core_catalog/bindings/image.lm2#L2038)
+- [`image.code\quirc_decode`](../../docs/core_catalog/bindings/image.lm2#L2038)
 
   Decode a QR-code, returning the payload data.
 
   **Call shape [`quirc_decode`](../../docs/core_catalog/bindings/image.lm2#L2038):**
 
   ```lm2
-  image\code\quirc\quirc_decode(input_code input_data)
+  image.code\quirc\quirc_decode(input_code input_data)
   ```
 
   **C implementation:** [decode.c:883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fdecode.c&lang=en#line-883)
@@ -902,14 +902,14 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\code\quirc_destroy`](../../docs/core_catalog/bindings/image.lm2#L2133)
+- [`image.code\quirc_destroy`](../../docs/core_catalog/bindings/image.lm2#L2133)
 
   Destroy a QR-code recognizer.
 
   **Call shape [`quirc_destroy`](../../docs/core_catalog/bindings/image.lm2#L2133):**
 
   ```lm2
-  image\code\quirc\quirc_destroy(input_q)
+  image.code\quirc\quirc_destroy(input_q)
   ```
 
   **C implementation:** [quirc.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=en#line-37)
@@ -922,12 +922,12 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\code\quirc_end`](../../docs/core_catalog/bindings/image.lm2#L2138)
+- [`image.code\quirc_end`](../../docs/core_catalog/bindings/image.lm2#L2138)
 
   **Call shape [`quirc_end`](../../docs/core_catalog/bindings/image.lm2#L2138):**
 
   ```lm2
-  image\code\quirc\quirc_end(input_q)
+  image.code\quirc\quirc_end(input_q)
   ```
 
   **C implementation:** [identify.c:1104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fidentify.c&lang=en#line-1104)
@@ -940,14 +940,14 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\code\quirc_extract`](../../docs/core_catalog/bindings/image.lm2#L2052)
+- [`image.code\quirc_extract`](../../docs/core_catalog/bindings/image.lm2#L2052)
 
   Extract the QR-code specified by the given index.
 
   **Call shape [`quirc_extract`](../../docs/core_catalog/bindings/image.lm2#L2052):**
 
   ```lm2
-  image\code\quirc\quirc_extract(input_q input_index input_code)
+  image.code\quirc\quirc_extract(input_q input_index input_code)
   ```
 
   **C implementation:** [identify.c:1118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fidentify.c&lang=en#line-1118)
@@ -960,14 +960,14 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\code\quirc_flip`](../../docs/core_catalog/bindings/image.lm2#L2148)
+- [`image.code\quirc_flip`](../../docs/core_catalog/bindings/image.lm2#L2148)
 
   Flip a QR-code according to optional mirror feature of ISO 18004:2015
 
   **Call shape [`quirc_flip`](../../docs/core_catalog/bindings/image.lm2#L2148):**
 
   ```lm2
-  image\code\quirc\quirc_flip(input_code)
+  image.code\quirc\quirc_flip(input_code)
   ```
 
   **C implementation:** [decode.c:935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fdecode.c&lang=en#line-935)
@@ -980,14 +980,14 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\code\quirc_new`](../../docs/core_catalog/bindings/image.lm2#L2101)
+- [`image.code\quirc_new`](../../docs/core_catalog/bindings/image.lm2#L2101)
 
   Construct a new QR-code recognizer. This function will return NULL if sufficient memory could not be allocated.
 
   **Call shape [`quirc_new`](../../docs/core_catalog/bindings/image.lm2#L2101):**
 
   ```lm2
-  image\code\quirc\quirc_new()
+  image.code\quirc\quirc_new()
   ```
 
   **C implementation:** [quirc.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=en#line-26)
@@ -1014,26 +1014,26 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
   MoreSystemsQuircReadCode:
       return: int
       run:
-          reader :@image\code\quirc\struct_quirc image\code\quirc\quirc_new()
+          reader :@image.code\quirc\struct_quirc image.code\quirc\quirc_new()
           Standard\assert(reader != 0)
           temporary :[QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uchar
           qr :[QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uchar
-          Standard\assert(image\code\qrcodegen\qrcodegen_encodeText("LMX" @temporary[0] @qr[0] QrcodeNative\qrcodegen_Ecc_LOW() 1 1 QrcodeNative\qrcodegen_Mask_0() 0))
+          Standard\assert(image.code\qrcodegen\qrcodegen_encodeText("LMX" @temporary[0] @qr[0] QrcodeNative\qrcodegen_Ecc_LOW() 1 1 QrcodeNative\qrcodegen_Mask_0() 0))
           int:
-              modules := image\code\qrcodegen\qrcodegen_getSize(@qr[0])
+              modules := image.code\qrcodegen\qrcodegen_getSize(@qr[0])
               side := (modules + 8) * 4
-          Standard\assert(image\code\quirc\quirc_resize(reader side side) = 0)
+          Standard\assert(image.code\quirc\quirc_resize(reader side side) = 0)
           int:
               width := 0
               height := 0
-          pixels :@uchar image\code\quirc\quirc_begin(reader @width @height)
+          pixels :@uchar image.code\quirc\quirc_begin(reader @width @height)
           Standard\assert(pixels != 0 && width = side && height = side)
           Standard\memset(pixels 255 side * side)
           y :int 0
           while: y < modules
               x :int 0
               while: x < modules
-                  if: image\code\qrcodegen\qrcodegen_getModule(@qr[0] x y)
+                  if: image.code\qrcodegen\qrcodegen_getModule(@qr[0] x y)
                       dy :int 0
                       while: dy < 4
                           dx :int 0
@@ -1043,14 +1043,14 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
                           dy += 1
                   x += 1
               y += 1
-          image\code\quirc\quirc_end(reader)
-          Standard\assert(image\code\quirc\quirc_count(reader) = 1)
-          code :image\code\quirc\struct_quirc_code
-          data :image\code\quirc\struct_quirc_data
-          image\code\quirc\quirc_extract(reader 0 @code)
-          Standard\assert(image\code\quirc\quirc_decode(@code @data) = QuircNative\QUIRC_SUCCESS())
+          image.code\quirc\quirc_end(reader)
+          Standard\assert(image.code\quirc\quirc_count(reader) = 1)
+          code :image.code\quirc\struct_quirc_code
+          data :image.code\quirc\struct_quirc_data
+          image.code\quirc\quirc_extract(reader 0 @code)
+          Standard\assert(image.code\quirc\quirc_decode(@code @data) = QuircNative\QUIRC_SUCCESS())
           Standard\assert(data\payload_len = 3 && Standard\memcmp(data\payload "LMX" 3) = 0)
-          image\code\quirc\quirc_destroy(reader)
+          image.code\quirc\quirc_destroy(reader)
           Standard\puts("QR decoded text = LMX")
           return: 0
   ```
@@ -1059,14 +1059,14 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_quirc_read_code.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_quirc_read_code.lm3&lang=en&ref=main#line-1)
 
-- [`image\code\quirc_strerror`](../../docs/core_catalog/bindings/image.lm2#L2112)
+- [`image.code\quirc_strerror`](../../docs/core_catalog/bindings/image.lm2#L2112)
 
   Return a string error message for an error code.
 
   **Call shape [`quirc_strerror`](../../docs/core_catalog/bindings/image.lm2#L2112):**
 
   ```lm2
-  image\code\quirc\quirc_strerror(input_err)
+  image.code\quirc\quirc_strerror(input_err)
   ```
 
   **C implementation:** [quirc.c:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=en#line-159)
@@ -1079,14 +1079,14 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\code\quirc_version`](../../docs/core_catalog/bindings/image.lm2#L2092)
+- [`image.code\quirc_version`](../../docs/core_catalog/bindings/image.lm2#L2092)
 
   Obtain the library version string.
 
   **Call shape [`quirc_version`](../../docs/core_catalog/bindings/image.lm2#L2092):**
 
   ```lm2
-  image\code\quirc\quirc_version()
+  image.code\quirc\quirc_version()
   ```
 
   <a id="worked-capi_8f7438bdf0f21bf5"></a>
@@ -1095,7 +1095,7 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
   Save the address returned by `quirc_version` and check it before accessing the data.
 
   ```lm2
-  const: address :@char image\code\quirc\quirc_version()
+  const: address :@char image.code\quirc\quirc_version()
   hasAddress :int (address != 0)
   ```
 
@@ -1121,7 +1121,7 @@ NumericQr:
     const: text :@char
     return: native_bool
     run:
-        return: image\code\qrcodegen\qrcodegen_isNumeric(text)
+        return: image.code\qrcodegen\qrcodegen_isNumeric(text)
 ```
 
 All six characters are digits, so the result is true. Adding a letter would require another mode.
@@ -1140,10 +1140,10 @@ Set all pixels of a 32 × 32 image to white (255) and finish detection with `qui
 
 ```lm2
 FoundQr:
-    const: decoder :@image\code\quirc\struct_quirc
+    const: decoder :@image.code\quirc\struct_quirc
     return: int
     run:
-        count :int image\code\quirc\quirc_count(decoder)
+        count :int image.code\quirc\quirc_count(decoder)
         return: count > 0
 ```
 

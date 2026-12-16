@@ -6,7 +6,7 @@ BSON documents — the libbson library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `document\bson`.
+Group: `document.bson`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -36,12 +36,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 | `value`, `child`, `iter`, `array`, `scope` | A value, prepared array/document or child document for a begin/end pair. Child is built in the parent’s storage and completed by the matching end operation. |
 | `length`, `binary`, `subtype`, `javascript`, `oid`, `regex`, `options`, `regex_length` | The chosen BSON type’s contents: binary data with subtype/length, ObjectId, regex/options or a timestamp with seconds and increment. |
 
-- [`document\bson\bson_array_builder_append_array`](../../docs/core_catalog/bindings/document.lm2#L19040)
+- [`document.bson\bson_array_builder_append_array`](../../docs/core_catalog/bindings/document.lm2#L19040)
 
   **Call shape [`bson_array_builder_append_array`](../../docs/core_catalog/bindings/document.lm2#L19040):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_array(input_bab input_array)
+  document.bson\mongo_c_driver\bson_array_builder_append_array(input_bab input_array)
   ```
 
   **C implementation:** [bson.c:2599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2599)
@@ -54,12 +54,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_array_builder_append_array_builder_begin`](../../docs/core_catalog/bindings/document.lm2#L19081)
+- [`document.bson\bson_array_builder_append_array_builder_begin`](../../docs/core_catalog/bindings/document.lm2#L19081)
 
   **Call shape [`bson_array_builder_append_array_builder_begin`](../../docs/core_catalog/bindings/document.lm2#L19081):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_array_builder_begin(input_bab input_child)
+  document.bson\mongo_c_driver\bson_array_builder_append_array_builder_begin(input_bab input_child)
   ```
 
   **C implementation:** [bson.c:2818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2818)
@@ -72,12 +72,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_array_builder_append_array_builder_end`](../../docs/core_catalog/bindings/document.lm2#L21038)
+- [`document.bson\bson_array_builder_append_array_builder_end`](../../docs/core_catalog/bindings/document.lm2#L21038)
 
   **Call shape [`bson_array_builder_append_array_builder_end`](../../docs/core_catalog/bindings/document.lm2#L21038):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_array_builder_end(input_bab input_child)
+  document.bson\mongo_c_driver\bson_array_builder_append_array_builder_end(input_bab input_child)
   ```
 
   **C implementation:** [bson.c:2824](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2824)
@@ -90,12 +90,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_array_builder_append_array_from_vector`](../../docs/core_catalog/bindings/document.lm2#L19005)
+- [`document.bson\bson_array_builder_append_array_from_vector`](../../docs/core_catalog/bindings/document.lm2#L19005)
 
   **Call shape [`bson_array_builder_append_array_from_vector`](../../docs/core_catalog/bindings/document.lm2#L19005):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_array_from_vector(input_bab input_iter)
+  document.bson\mongo_c_driver\bson_array_builder_append_array_from_vector(input_bab input_iter)
   ```
 
   **C implementation:** [bson.c:2606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2606)
@@ -108,12 +108,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_array_builder_append_binary`](../../docs/core_catalog/bindings/document.lm2#L18769)
+- [`document.bson\bson_array_builder_append_binary`](../../docs/core_catalog/bindings/document.lm2#L18769)
 
   **Call shape [`bson_array_builder_append_binary`](../../docs/core_catalog/bindings/document.lm2#L18769):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_binary(input_bab input_subtype input_binary input_length)
+  document.bson\mongo_c_driver\bson_array_builder_append_binary(input_bab input_subtype input_binary input_length)
   ```
 
   **C implementation:** [bson.c:2613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2613)
@@ -126,12 +126,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_array_builder_append_binary_uninit`](../../docs/core_catalog/bindings/document.lm2#L18786)
+- [`document.bson\bson_array_builder_append_binary_uninit`](../../docs/core_catalog/bindings/document.lm2#L18786)
 
   **Call shape [`bson_array_builder_append_binary_uninit`](../../docs/core_catalog/bindings/document.lm2#L18786):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_binary_uninit(input_bab input_subtype input_binary input_length)
+  document.bson\mongo_c_driver\bson_array_builder_append_binary_uninit(input_bab input_subtype input_binary input_length)
   ```
 
   **C implementation:** [bson.c:2623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2623)
@@ -144,12 +144,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_array_builder_append_bool`](../../docs/core_catalog/bindings/document.lm2#L18943)
+- [`document.bson\bson_array_builder_append_bool`](../../docs/core_catalog/bindings/document.lm2#L18943)
 
   **Call shape [`bson_array_builder_append_bool`](../../docs/core_catalog/bindings/document.lm2#L18943):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_bool(input_bab input_value)
+  document.bson\mongo_c_driver\bson_array_builder_append_bool(input_bab input_value)
   ```
 
   **C implementation:** [bson.c:2633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2633)
@@ -162,12 +162,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_array_builder_append_code`](../../docs/core_catalog/bindings/document.lm2#L18799)
+- [`document.bson\bson_array_builder_append_code`](../../docs/core_catalog/bindings/document.lm2#L18799)
 
   **Call shape [`bson_array_builder_append_code`](../../docs/core_catalog/bindings/document.lm2#L18799):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_code(input_bab input_javascript)
+  document.bson\mongo_c_driver\bson_array_builder_append_code(input_bab input_javascript)
   ```
 
   **C implementation:** [bson.c:2640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2640)
@@ -180,12 +180,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_array_builder_append_code_with_scope`](../../docs/core_catalog/bindings/document.lm2#L18884)
+- [`document.bson\bson_array_builder_append_code_with_scope`](../../docs/core_catalog/bindings/document.lm2#L18884)
 
   **Call shape [`bson_array_builder_append_code_with_scope`](../../docs/core_catalog/bindings/document.lm2#L18884):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_code_with_scope(input_bab input_javascript input_scope)
+  document.bson\mongo_c_driver\bson_array_builder_append_code_with_scope(input_bab input_javascript input_scope)
   ```
 
   **C implementation:** [bson.c:2647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2647)
@@ -198,12 +198,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_array_builder_append_date_time`](../../docs/core_catalog/bindings/document.lm2#L18923)
+- [`document.bson\bson_array_builder_append_date_time`](../../docs/core_catalog/bindings/document.lm2#L18923)
 
   **Call shape [`bson_array_builder_append_date_time`](../../docs/core_catalog/bindings/document.lm2#L18923):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_date_time(input_bab input_value)
+  document.bson\mongo_c_driver\bson_array_builder_append_date_time(input_bab input_value)
   ```
 
   **C implementation:** [bson.c:2790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2790)
@@ -216,12 +216,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_array_builder_append_dbpointer`](../../docs/core_catalog/bindings/document.lm2#L18868)
+- [`document.bson\bson_array_builder_append_dbpointer`](../../docs/core_catalog/bindings/document.lm2#L18868)
 
   **Call shape [`bson_array_builder_append_dbpointer`](../../docs/core_catalog/bindings/document.lm2#L18868):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_dbpointer(input_bab input_collection input_oid)
+  document.bson\mongo_c_driver\bson_array_builder_append_dbpointer(input_bab input_collection input_oid)
   ```
 
   **C implementation:** [bson.c:2654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2654)
@@ -234,12 +234,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_array_builder_append_decimal128`](../../docs/core_catalog/bindings/document.lm2#L18991)
+- [`document.bson\bson_array_builder_append_decimal128`](../../docs/core_catalog/bindings/document.lm2#L18991)
 
   **Call shape [`bson_array_builder_append_decimal128`](../../docs/core_catalog/bindings/document.lm2#L18991):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_decimal128(input_bab input_value)
+  document.bson\mongo_c_driver\bson_array_builder_append_decimal128(input_bab input_value)
   ```
 
   **C implementation:** [bson.c:2703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2703)
@@ -252,12 +252,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_array_builder_append_document`](../../docs/core_catalog/bindings/document.lm2#L19053)
+- [`document.bson\bson_array_builder_append_document`](../../docs/core_catalog/bindings/document.lm2#L19053)
 
   **Call shape [`bson_array_builder_append_document`](../../docs/core_catalog/bindings/document.lm2#L19053):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_document(input_bab input_value)
+  document.bson\mongo_c_driver\bson_array_builder_append_document(input_bab input_value)
   ```
 
   **C implementation:** [bson.c:2668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2668)
@@ -270,12 +270,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_array_builder_append_document_begin`](../../docs/core_catalog/bindings/document.lm2#L18957)
+- [`document.bson\bson_array_builder_append_document_begin`](../../docs/core_catalog/bindings/document.lm2#L18957)
 
   **Call shape [`bson_array_builder_append_document_begin`](../../docs/core_catalog/bindings/document.lm2#L18957):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_document_begin(input_bab input_child)
+  document.bson\mongo_c_driver\bson_array_builder_append_document_begin(input_bab input_child)
   ```
 
   **C implementation:** [bson.c:2675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2675)
@@ -288,12 +288,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_array_builder_append_document_end`](../../docs/core_catalog/bindings/document.lm2#L18965)
+- [`document.bson\bson_array_builder_append_document_end`](../../docs/core_catalog/bindings/document.lm2#L18965)
 
   **Call shape [`bson_array_builder_append_document_end`](../../docs/core_catalog/bindings/document.lm2#L18965):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_document_end(input_bab input_child)
+  document.bson\mongo_c_driver\bson_array_builder_append_document_end(input_bab input_child)
   ```
 
   **C implementation:** [bson.c:2682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2682)
@@ -306,12 +306,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_array_builder_append_double`](../../docs/core_catalog/bindings/document.lm2#L18897)
+- [`document.bson\bson_array_builder_append_double`](../../docs/core_catalog/bindings/document.lm2#L18897)
 
   **Call shape [`bson_array_builder_append_double`](../../docs/core_catalog/bindings/document.lm2#L18897):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_double(input_bab input_value)
+  document.bson\mongo_c_driver\bson_array_builder_append_double(input_bab input_value)
   ```
 
   **C implementation:** [bson.c:2661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2661)
@@ -324,7 +324,7 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_array_builder_append_int32`](../../docs/core_catalog/bindings/document.lm2#L18910)
+- [`document.bson\bson_array_builder_append_int32`](../../docs/core_catalog/bindings/document.lm2#L18910)
 
   **Upstream usage excerpt:**
 
@@ -349,7 +349,7 @@ An array builder appends elements in call order and supplies the numeric keys of
   **Call shape [`bson_array_builder_append_int32`](../../docs/core_catalog/bindings/document.lm2#L18910):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_int32(input_bab input_value)
+  document.bson\mongo_c_driver\bson_array_builder_append_int32(input_bab input_value)
   ```
 
   **C implementation:** [bson.c:2689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2689)
@@ -362,12 +362,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_array_builder_append_int64`](../../docs/core_catalog/bindings/document.lm2#L18930)
+- [`document.bson\bson_array_builder_append_int64`](../../docs/core_catalog/bindings/document.lm2#L18930)
 
   **Call shape [`bson_array_builder_append_int64`](../../docs/core_catalog/bindings/document.lm2#L18930):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_int64(input_bab input_value)
+  document.bson\mongo_c_driver\bson_array_builder_append_int64(input_bab input_value)
   ```
 
   **C implementation:** [bson.c:2696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2696)
@@ -380,12 +380,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_array_builder_append_iter`](../../docs/core_catalog/bindings/document.lm2#L19013)
+- [`document.bson\bson_array_builder_append_iter`](../../docs/core_catalog/bindings/document.lm2#L19013)
 
   **Call shape [`bson_array_builder_append_iter`](../../docs/core_catalog/bindings/document.lm2#L19013):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_iter(input_bab input_iter)
+  document.bson\mongo_c_driver\bson_array_builder_append_iter(input_bab input_iter)
   ```
 
   **C implementation:** [bson.c:2710](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2710)
@@ -398,12 +398,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_array_builder_append_maxkey`](../../docs/core_catalog/bindings/document.lm2#L21048)
+- [`document.bson\bson_array_builder_append_maxkey`](../../docs/core_catalog/bindings/document.lm2#L21048)
 
   **Call shape [`bson_array_builder_append_maxkey`](../../docs/core_catalog/bindings/document.lm2#L21048):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_maxkey(input_bab)
+  document.bson\mongo_c_driver\bson_array_builder_append_maxkey(input_bab)
   ```
 
   **C implementation:** [bson.c:2724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2724)
@@ -416,12 +416,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_array_builder_append_minkey`](../../docs/core_catalog/bindings/document.lm2#L21054)
+- [`document.bson\bson_array_builder_append_minkey`](../../docs/core_catalog/bindings/document.lm2#L21054)
 
   **Call shape [`bson_array_builder_append_minkey`](../../docs/core_catalog/bindings/document.lm2#L21054):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_minkey(input_bab)
+  document.bson\mongo_c_driver\bson_array_builder_append_minkey(input_bab)
   ```
 
   **C implementation:** [bson.c:2717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2717)
@@ -434,12 +434,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_array_builder_append_now_utc`](../../docs/core_catalog/bindings/document.lm2#L21060)
+- [`document.bson\bson_array_builder_append_now_utc`](../../docs/core_catalog/bindings/document.lm2#L21060)
 
   **Call shape [`bson_array_builder_append_now_utc`](../../docs/core_catalog/bindings/document.lm2#L21060):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_now_utc(input_bab)
+  document.bson\mongo_c_driver\bson_array_builder_append_now_utc(input_bab)
   ```
 
   **C implementation:** [bson.c:2797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2797)
@@ -452,12 +452,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_array_builder_append_null`](../../docs/core_catalog/bindings/document.lm2#L21066)
+- [`document.bson\bson_array_builder_append_null`](../../docs/core_catalog/bindings/document.lm2#L21066)
 
   **Call shape [`bson_array_builder_append_null`](../../docs/core_catalog/bindings/document.lm2#L21066):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_null(input_bab)
+  document.bson\mongo_c_driver\bson_array_builder_append_null(input_bab)
   ```
 
   <a id="worked-capi_987a0345c0bb7f75"></a>
@@ -467,7 +467,7 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   ```lm2
   matches :int 0
-  flag :native_bool document\bson\mongo_c_driver\bson_array_builder_append_null(bab)
+  flag :native_bool document.bson\mongo_c_driver\bson_array_builder_append_null(bab)
   if: flag
       matches += 1
   ```
@@ -484,12 +484,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_array_builder_append_oid`](../../docs/core_catalog/bindings/document.lm2#L19026)
+- [`document.bson\bson_array_builder_append_oid`](../../docs/core_catalog/bindings/document.lm2#L19026)
 
   **Call shape [`bson_array_builder_append_oid`](../../docs/core_catalog/bindings/document.lm2#L19026):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_oid(input_bab input_oid)
+  document.bson\mongo_c_driver\bson_array_builder_append_oid(input_bab input_oid)
   ```
 
   **C implementation:** [bson.c:2738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2738)
@@ -502,12 +502,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_array_builder_append_regex`](../../docs/core_catalog/bindings/document.lm2#L18813)
+- [`document.bson\bson_array_builder_append_regex`](../../docs/core_catalog/bindings/document.lm2#L18813)
 
   **Call shape [`bson_array_builder_append_regex`](../../docs/core_catalog/bindings/document.lm2#L18813):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_regex(input_bab input_regex input_options)
+  document.bson\mongo_c_driver\bson_array_builder_append_regex(input_bab input_regex input_options)
   ```
 
   **C implementation:** [bson.c:2745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2745)
@@ -520,12 +520,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_array_builder_append_regex_w_len`](../../docs/core_catalog/bindings/document.lm2#L18853)
+- [`document.bson\bson_array_builder_append_regex_w_len`](../../docs/core_catalog/bindings/document.lm2#L18853)
 
   **Call shape [`bson_array_builder_append_regex_w_len`](../../docs/core_catalog/bindings/document.lm2#L18853):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_regex_w_len(input_bab input_regex input_regex_length input_options)
+  document.bson\mongo_c_driver\bson_array_builder_append_regex_w_len(input_bab input_regex input_regex_length input_options)
   ```
 
   **C implementation:** [bson.c:2752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2752)
@@ -538,12 +538,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_array_builder_append_symbol`](../../docs/core_catalog/bindings/document.lm2#L18828)
+- [`document.bson\bson_array_builder_append_symbol`](../../docs/core_catalog/bindings/document.lm2#L18828)
 
   **Call shape [`bson_array_builder_append_symbol`](../../docs/core_catalog/bindings/document.lm2#L18828):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_symbol(input_bab input_value input_length)
+  document.bson\mongo_c_driver\bson_array_builder_append_symbol(input_bab input_value input_length)
   ```
 
   **C implementation:** [bson.c:2769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2769)
@@ -556,12 +556,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_array_builder_append_time_t`](../../docs/core_catalog/bindings/document.lm2#L19107)
+- [`document.bson\bson_array_builder_append_time_t`](../../docs/core_catalog/bindings/document.lm2#L19107)
 
   **Call shape [`bson_array_builder_append_time_t`](../../docs/core_catalog/bindings/document.lm2#L19107):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_time_t(input_bab input_value)
+  document.bson\mongo_c_driver\bson_array_builder_append_time_t(input_bab input_value)
   ```
 
   **C implementation:** [bson.c:2776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2776)
@@ -574,12 +574,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_array_builder_append_timestamp`](../../docs/core_catalog/bindings/document.lm2#L19121)
+- [`document.bson\bson_array_builder_append_timestamp`](../../docs/core_catalog/bindings/document.lm2#L19121)
 
   **Call shape [`bson_array_builder_append_timestamp`](../../docs/core_catalog/bindings/document.lm2#L19121):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_timestamp(input_bab input_timestamp input_increment)
+  document.bson\mongo_c_driver\bson_array_builder_append_timestamp(input_bab input_timestamp input_increment)
   ```
 
   **C implementation:** [bson.c:2804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2804)
@@ -592,12 +592,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_array_builder_append_timeval`](../../docs/core_catalog/bindings/document.lm2#L19094)
+- [`document.bson\bson_array_builder_append_timeval`](../../docs/core_catalog/bindings/document.lm2#L19094)
 
   **Call shape [`bson_array_builder_append_timeval`](../../docs/core_catalog/bindings/document.lm2#L19094):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_timeval(input_bab input_value)
+  document.bson\mongo_c_driver\bson_array_builder_append_timeval(input_bab input_value)
   ```
 
   **C implementation:** [bson.c:2783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2783)
@@ -610,12 +610,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_array_builder_append_undefined`](../../docs/core_catalog/bindings/document.lm2#L21072)
+- [`document.bson\bson_array_builder_append_undefined`](../../docs/core_catalog/bindings/document.lm2#L21072)
 
   **Call shape [`bson_array_builder_append_undefined`](../../docs/core_catalog/bindings/document.lm2#L21072):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_undefined(input_bab)
+  document.bson\mongo_c_driver\bson_array_builder_append_undefined(input_bab)
   ```
 
   **C implementation:** [bson.c:2811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2811)
@@ -628,12 +628,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_array_builder_append_utf8`](../../docs/core_catalog/bindings/document.lm2#L18836)
+- [`document.bson\bson_array_builder_append_utf8`](../../docs/core_catalog/bindings/document.lm2#L18836)
 
   **Call shape [`bson_array_builder_append_utf8`](../../docs/core_catalog/bindings/document.lm2#L18836):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_utf8(input_bab input_value input_length)
+  document.bson\mongo_c_driver\bson_array_builder_append_utf8(input_bab input_value input_length)
   ```
 
   **C implementation:** [bson.c:2762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2762)
@@ -646,12 +646,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_array_builder_append_value`](../../docs/core_catalog/bindings/document.lm2#L19067)
+- [`document.bson\bson_array_builder_append_value`](../../docs/core_catalog/bindings/document.lm2#L19067)
 
   **Call shape [`bson_array_builder_append_value`](../../docs/core_catalog/bindings/document.lm2#L19067):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_value(input_bab input_value)
+  document.bson\mongo_c_driver\bson_array_builder_append_value(input_bab input_value)
   ```
 
   **C implementation:** [bson.c:2592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2592)
@@ -664,12 +664,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_array_builder_append_vector_elements`](../../docs/core_catalog/bindings/document.lm2#L20913)
+- [`document.bson\bson_array_builder_append_vector_elements`](../../docs/core_catalog/bindings/document.lm2#L20913)
 
   **Call shape [`bson_array_builder_append_vector_elements`](../../docs/core_catalog/bindings/document.lm2#L20913):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_vector_elements(input_builder input_iter)
+  document.bson\mongo_c_driver\bson_array_builder_append_vector_elements(input_builder input_iter)
   ```
 
   **C implementation:** [bson-vector.c:602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=en#line-602)
@@ -682,12 +682,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_array_builder_append_vector_float32_elements`](../../docs/core_catalog/bindings/document.lm2#L20873)
+- [`document.bson\bson_array_builder_append_vector_float32_elements`](../../docs/core_catalog/bindings/document.lm2#L20873)
 
   **Call shape [`bson_array_builder_append_vector_float32_elements`](../../docs/core_catalog/bindings/document.lm2#L20873):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_vector_float32_elements(input_builder input_view)
+  document.bson\mongo_c_driver\bson_array_builder_append_vector_float32_elements(input_builder input_view)
   ```
 
   **C implementation:** [bson-vector.c:570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=en#line-570)
@@ -700,12 +700,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_array_builder_append_vector_int8_elements`](../../docs/core_catalog/bindings/document.lm2#L20886)
+- [`document.bson\bson_array_builder_append_vector_int8_elements`](../../docs/core_catalog/bindings/document.lm2#L20886)
 
   **Call shape [`bson_array_builder_append_vector_int8_elements`](../../docs/core_catalog/bindings/document.lm2#L20886):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_vector_int8_elements(input_builder input_view)
+  document.bson\mongo_c_driver\bson_array_builder_append_vector_int8_elements(input_builder input_view)
   ```
 
   **C implementation:** [bson-vector.c:553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=en#line-553)
@@ -718,12 +718,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_array_builder_append_vector_packed_bit_elements`](../../docs/core_catalog/bindings/document.lm2#L20899)
+- [`document.bson\bson_array_builder_append_vector_packed_bit_elements`](../../docs/core_catalog/bindings/document.lm2#L20899)
 
   **Call shape [`bson_array_builder_append_vector_packed_bit_elements`](../../docs/core_catalog/bindings/document.lm2#L20899):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_vector_packed_bit_elements(input_builder input_view)
+  document.bson\mongo_c_driver\bson_array_builder_append_vector_packed_bit_elements(input_builder input_view)
   ```
 
   **C implementation:** [bson-vector.c:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=en#line-585)
@@ -736,7 +736,7 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_array_builder_build`](../../docs/core_catalog/bindings/document.lm2#L18978)
+- [`document.bson\bson_array_builder_build`](../../docs/core_catalog/bindings/document.lm2#L18978)
 
   **Upstream usage excerpt:**
 
@@ -761,7 +761,7 @@ An array builder appends elements in call order and supplies the numeric keys of
   **Call shape [`bson_array_builder_build`](../../docs/core_catalog/bindings/document.lm2#L18978):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_build(input_bab input_out)
+  document.bson\mongo_c_driver\bson_array_builder_build(input_bab input_out)
   ```
 
   **C implementation:** [bson.c:2831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2831)
@@ -774,7 +774,7 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_array_builder_destroy`](../../docs/core_catalog/bindings/document.lm2#L21081)
+- [`document.bson\bson_array_builder_destroy`](../../docs/core_catalog/bindings/document.lm2#L21081)
 
   **Upstream usage excerpt:**
 
@@ -797,7 +797,7 @@ An array builder appends elements in call order and supplies the numeric keys of
   **Call shape [`bson_array_builder_destroy`](../../docs/core_catalog/bindings/document.lm2#L21081):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_destroy(input_bab)
+  document.bson\mongo_c_driver\bson_array_builder_destroy(input_bab)
   ```
 
   **C implementation:** [bson.c:2844](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2844)
@@ -810,7 +810,7 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_array_builder_new`](../../docs/core_catalog/bindings/document.lm2#L20991)
+- [`document.bson\bson_array_builder_new`](../../docs/core_catalog/bindings/document.lm2#L20991)
 
   bson_array_builder_new may be used to build a top-level BSON array. Example: `[1,2,3]`. To append an array field to a document (Example: `{ "field": [1,2,3] }`), use `bson_append_array_builder_begin`.
 
@@ -837,7 +837,7 @@ An array builder appends elements in call order and supplies the numeric keys of
   **Call shape [`bson_array_builder_new`](../../docs/core_catalog/bindings/document.lm2#L20991):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_new()
+  document.bson\mongo_c_driver\bson_array_builder_new()
   ```
 
   **C implementation:** [bson.c:2546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2546)
@@ -859,12 +859,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 | `view_out`, `view`, `element_count` | A dense-vector view and an element array. element_count and vector_offset_elements count elements; view_out receives the constructed view. |
 | `binary_data`, `binary_data_len` | A vector’s binary/packed representation. Lengths and offsets named bytes/byte count bytes, separately from logical-element counts. |
 
-- [`document\bson\bson_append_array_from_vector`](../../docs/core_catalog/bindings/document.lm2#L19876)
+- [`document.bson\bson_append_array_from_vector`](../../docs/core_catalog/bindings/document.lm2#L19876)
 
   **Call shape [`bson_append_array_from_vector`](../../docs/core_catalog/bindings/document.lm2#L19876):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_array_from_vector(input_bson input_key input_key_length input_iter)
+  document.bson\mongo_c_driver\bson_append_array_from_vector(input_bson input_key input_key_length input_iter)
   ```
 
   **C implementation:** [bson-vector.c:678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=en#line-678)
@@ -877,12 +877,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_append_array_from_vector_float32`](../../docs/core_catalog/bindings/document.lm2#L19596)
+- [`document.bson\bson_append_array_from_vector_float32`](../../docs/core_catalog/bindings/document.lm2#L19596)
 
   **Call shape [`bson_append_array_from_vector_float32`](../../docs/core_catalog/bindings/document.lm2#L19596):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_array_from_vector_float32(input_bson input_key input_key_length input_view)
+  document.bson\mongo_c_driver\bson_append_array_from_vector_float32(input_bson input_key input_key_length input_view)
   ```
 
   **C implementation:** [bson-vector.c:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=en#line-643)
@@ -895,12 +895,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_append_array_from_vector_int8`](../../docs/core_catalog/bindings/document.lm2#L19613)
+- [`document.bson\bson_append_array_from_vector_int8`](../../docs/core_catalog/bindings/document.lm2#L19613)
 
   **Call shape [`bson_append_array_from_vector_int8`](../../docs/core_catalog/bindings/document.lm2#L19613):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_array_from_vector_int8(input_bson input_key input_key_length input_view)
+  document.bson\mongo_c_driver\bson_append_array_from_vector_int8(input_bson input_key input_key_length input_view)
   ```
 
   **C implementation:** [bson-vector.c:629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=en#line-629)
@@ -913,12 +913,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_append_array_from_vector_packed_bit`](../../docs/core_catalog/bindings/document.lm2#L19630)
+- [`document.bson\bson_append_array_from_vector_packed_bit`](../../docs/core_catalog/bindings/document.lm2#L19630)
 
   **Call shape [`bson_append_array_from_vector_packed_bit`](../../docs/core_catalog/bindings/document.lm2#L19630):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_array_from_vector_packed_bit(input_bson input_key input_key_length input_view)
+  document.bson\mongo_c_driver\bson_append_array_from_vector_packed_bit(input_bson input_key input_key_length input_view)
   ```
 
   **C implementation:** [bson-vector.c:660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=en#line-660)
@@ -931,12 +931,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_append_vector_float32_from_array`](../../docs/core_catalog/bindings/document.lm2#L19905)
+- [`document.bson\bson_append_vector_float32_from_array`](../../docs/core_catalog/bindings/document.lm2#L19905)
 
   **Call shape [`bson_append_vector_float32_from_array`](../../docs/core_catalog/bindings/document.lm2#L19905):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_vector_float32_from_array(input_bson input_key input_key_length input_iter input_error)
+  document.bson\mongo_c_driver\bson_append_vector_float32_from_array(input_bson input_key input_key_length input_iter input_error)
   ```
 
   **C implementation:** [bson-vector.c:458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=en#line-458)
@@ -949,12 +949,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_append_vector_float32_uninit`](../../docs/core_catalog/bindings/document.lm2#L20047)
+- [`document.bson\bson_append_vector_float32_uninit`](../../docs/core_catalog/bindings/document.lm2#L20047)
 
   **Call shape [`bson_append_vector_float32_uninit`](../../docs/core_catalog/bindings/document.lm2#L20047):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_vector_float32_uninit(input_bson input_key input_key_length input_element_count input_view_out)
+  document.bson\mongo_c_driver\bson_append_vector_float32_uninit(input_bson input_key input_key_length input_element_count input_view_out)
   ```
 
   **C implementation:** [bson-vector.c:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=en#line-321)
@@ -967,12 +967,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_append_vector_int8_from_array`](../../docs/core_catalog/bindings/document.lm2#L19917)
+- [`document.bson\bson_append_vector_int8_from_array`](../../docs/core_catalog/bindings/document.lm2#L19917)
 
   **Call shape [`bson_append_vector_int8_from_array`](../../docs/core_catalog/bindings/document.lm2#L19917):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_vector_int8_from_array(input_bson input_key input_key_length input_iter input_error)
+  document.bson\mongo_c_driver\bson_append_vector_int8_from_array(input_bson input_key input_key_length input_iter input_error)
   ```
 
   **C implementation:** [bson-vector.c:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=en#line-406)
@@ -985,12 +985,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_append_vector_int8_uninit`](../../docs/core_catalog/bindings/document.lm2#L20066)
+- [`document.bson\bson_append_vector_int8_uninit`](../../docs/core_catalog/bindings/document.lm2#L20066)
 
   **Call shape [`bson_append_vector_int8_uninit`](../../docs/core_catalog/bindings/document.lm2#L20066):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_vector_int8_uninit(input_bson input_key input_key_length input_element_count input_view_out)
+  document.bson\mongo_c_driver\bson_append_vector_int8_uninit(input_bson input_key input_key_length input_element_count input_view_out)
   ```
 
   **C implementation:** [bson-vector.c:296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=en#line-296)
@@ -1003,12 +1003,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_append_vector_packed_bit_from_array`](../../docs/core_catalog/bindings/document.lm2#L19929)
+- [`document.bson\bson_append_vector_packed_bit_from_array`](../../docs/core_catalog/bindings/document.lm2#L19929)
 
   **Call shape [`bson_append_vector_packed_bit_from_array`](../../docs/core_catalog/bindings/document.lm2#L19929):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_vector_packed_bit_from_array(input_bson input_key input_key_length input_iter input_error)
+  document.bson\mongo_c_driver\bson_append_vector_packed_bit_from_array(input_bson input_key input_key_length input_iter input_error)
   ```
 
   **C implementation:** [bson-vector.c:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=en#line-500)
@@ -1021,12 +1021,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_append_vector_packed_bit_uninit`](../../docs/core_catalog/bindings/document.lm2#L20085)
+- [`document.bson\bson_append_vector_packed_bit_uninit`](../../docs/core_catalog/bindings/document.lm2#L20085)
 
   **Call shape [`bson_append_vector_packed_bit_uninit`](../../docs/core_catalog/bindings/document.lm2#L20085):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_vector_packed_bit_uninit(input_bson input_key input_key_length input_element_count input_view_out)
+  document.bson\mongo_c_driver\bson_append_vector_packed_bit_uninit(input_bson input_key input_key_length input_element_count input_view_out)
   ```
 
   **C implementation:** [bson-vector.c:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=en#line-346)
@@ -1039,12 +1039,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_vector_float32_const_view_init`](../../docs/core_catalog/bindings/document.lm2#L20220)
+- [`document.bson\bson_vector_float32_const_view_init`](../../docs/core_catalog/bindings/document.lm2#L20220)
 
   **Call shape [`bson_vector_float32_const_view_init`](../../docs/core_catalog/bindings/document.lm2#L20220):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_float32_const_view_init(input_view_out input_binary_data input_binary_data_len)
+  document.bson\mongo_c_driver\bson_vector_float32_const_view_init(input_view_out input_binary_data input_binary_data_len)
   ```
 
   **C implementation:** [bson-vector.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=en#line-139)
@@ -1057,12 +1057,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_vector_float32_view_init`](../../docs/core_catalog/bindings/document.lm2#L20260)
+- [`document.bson\bson_vector_float32_view_init`](../../docs/core_catalog/bindings/document.lm2#L20260)
 
   **Call shape [`bson_vector_float32_view_init`](../../docs/core_catalog/bindings/document.lm2#L20260):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_float32_view_init(input_view_out input_binary_data input_binary_data_len)
+  document.bson\mongo_c_driver\bson_vector_float32_view_init(input_view_out input_binary_data input_binary_data_len)
   ```
 
   **C implementation:** [bson-vector.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=en#line-121)
@@ -1075,12 +1075,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_vector_int8_const_view_init`](../../docs/core_catalog/bindings/document.lm2#L20275)
+- [`document.bson\bson_vector_int8_const_view_init`](../../docs/core_catalog/bindings/document.lm2#L20275)
 
   **Call shape [`bson_vector_int8_const_view_init`](../../docs/core_catalog/bindings/document.lm2#L20275):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_int8_const_view_init(input_view_out input_binary_data input_binary_data_len)
+  document.bson\mongo_c_driver\bson_vector_int8_const_view_init(input_view_out input_binary_data input_binary_data_len)
   ```
 
   <a id="worked-capi_3d8c9848db716794"></a>
@@ -1090,7 +1090,7 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   ```lm2
   matches :int 0
-  flag :native_bool document\bson\mongo_c_driver\bson_vector_int8_const_view_init(view_out binary_data binary_data_len)
+  flag :native_bool document.bson\mongo_c_driver\bson_vector_int8_const_view_init(view_out binary_data binary_data_len)
   if: flag
       matches += 1
   ```
@@ -1107,12 +1107,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_vector_int8_view_init`](../../docs/core_catalog/bindings/document.lm2#L20315)
+- [`document.bson\bson_vector_int8_view_init`](../../docs/core_catalog/bindings/document.lm2#L20315)
 
   **Call shape [`bson_vector_int8_view_init`](../../docs/core_catalog/bindings/document.lm2#L20315):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_int8_view_init(input_view_out input_binary_data input_binary_data_len)
+  document.bson\mongo_c_driver\bson_vector_int8_view_init(input_view_out input_binary_data input_binary_data_len)
   ```
 
   **C implementation:** [bson-vector.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=en#line-83)
@@ -1125,12 +1125,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_vector_packed_bit_const_view_init`](../../docs/core_catalog/bindings/document.lm2#L20330)
+- [`document.bson\bson_vector_packed_bit_const_view_init`](../../docs/core_catalog/bindings/document.lm2#L20330)
 
   **Call shape [`bson_vector_packed_bit_const_view_init`](../../docs/core_catalog/bindings/document.lm2#L20330):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_init(input_view_out input_binary_data input_binary_data_len)
+  document.bson\mongo_c_driver\bson_vector_packed_bit_const_view_init(input_view_out input_binary_data input_binary_data_len)
   ```
 
   **C implementation:** [bson-vector.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=en#line-179)
@@ -1143,12 +1143,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_vector_packed_bit_view_init`](../../docs/core_catalog/bindings/document.lm2#L20370)
+- [`document.bson\bson_vector_packed_bit_view_init`](../../docs/core_catalog/bindings/document.lm2#L20370)
 
   **Call shape [`bson_vector_packed_bit_view_init`](../../docs/core_catalog/bindings/document.lm2#L20370):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_view_init(input_view_out input_binary_data input_binary_data_len)
+  document.bson\mongo_c_driver\bson_vector_packed_bit_view_init(input_view_out input_binary_data input_binary_data_len)
   ```
 
   **C implementation:** [bson-vector.c:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=en#line-159)
@@ -1169,12 +1169,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 | `key`, `key_length` | Field name and its byte length; key_length accepts −1 for NUL-terminated text. dotkey is a descendant-search path, and first_exclude begins the excluded-key list for copying. |
 | `child`, `value`, `array` | A value, prepared array/document or child document for a begin/end pair. Child is built in the parent’s storage and completed by the matching end operation. |
 
-- [`document\bson\bson_append_array`](../../docs/core_catalog/bindings/document.lm2#L19961)
+- [`document.bson\bson_append_array`](../../docs/core_catalog/bindings/document.lm2#L19961)
 
   **Call shape [`bson_append_array`](../../docs/core_catalog/bindings/document.lm2#L19961):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_array(input_bson input_key input_key_length input_array)
+  document.bson\mongo_c_driver\bson_append_array(input_bson input_key input_key_length input_array)
   ```
 
   **C implementation:** [bson.c:659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-659)
@@ -1187,7 +1187,7 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_append_array_begin`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_86d8096c51438810)
+- [`document.bson\bson_append_array_begin`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_86d8096c51438810)
 
   **Call form `bson_append_array_begin`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -1201,7 +1201,7 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_append_array_builder_begin`](../../docs/core_catalog/bindings/document.lm2#L20012)
+- [`document.bson\bson_append_array_builder_begin`](../../docs/core_catalog/bindings/document.lm2#L20012)
 
   **Upstream usage excerpt:**
 
@@ -1226,7 +1226,7 @@ An array builder appends elements in call order and supplies the numeric keys of
   **Call shape [`bson_append_array_builder_begin`](../../docs/core_catalog/bindings/document.lm2#L20012):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_array_builder_begin(input_bson input_key input_key_length input_child)
+  document.bson\mongo_c_driver\bson_append_array_builder_begin(input_bson input_key input_key_length input_child)
   ```
 
   **C implementation:** [bson.c:2854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2854)
@@ -1239,7 +1239,7 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_append_array_builder_end`](../../docs/core_catalog/bindings/document.lm2#L20178)
+- [`document.bson\bson_append_array_builder_end`](../../docs/core_catalog/bindings/document.lm2#L20178)
 
   **Upstream usage excerpt:**
 
@@ -1264,7 +1264,7 @@ An array builder appends elements in call order and supplies the numeric keys of
   **Call shape [`bson_append_array_builder_end`](../../docs/core_catalog/bindings/document.lm2#L20178):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_array_builder_end(input_bson input_child)
+  document.bson\mongo_c_driver\bson_append_array_builder_end(input_bson input_child)
   ```
 
   **C implementation:** [bson.c:2869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2869)
@@ -1277,12 +1277,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_append_array_end`](../../docs/core_catalog/bindings/document.lm2#L21198)
+- [`document.bson\bson_append_array_end`](../../docs/core_catalog/bindings/document.lm2#L21198)
 
   **Call shape [`bson_append_array_end`](../../docs/core_catalog/bindings/document.lm2#L21198):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_array_end(input_bson input_child)
+  document.bson\mongo_c_driver\bson_append_array_end(input_bson input_child)
   ```
 
   <a id="worked-capi_cee4358a3d95c185"></a>
@@ -1292,7 +1292,7 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   ```lm2
   matches :int 0
-  flag :native_bool document\bson\mongo_c_driver\bson_append_array_end(bson child)
+  flag :native_bool document.bson\mongo_c_driver\bson_append_array_end(bson child)
   if: flag
       matches += 1
   ```
@@ -1309,12 +1309,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_append_array_unsafe_begin`](../../docs/core_catalog/bindings/document.lm2#L19836)
+- [`document.bson\bson_append_array_unsafe_begin`](../../docs/core_catalog/bindings/document.lm2#L19836)
 
   **Call shape [`bson_append_array_unsafe_begin`](../../docs/core_catalog/bindings/document.lm2#L19836):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_array_unsafe_begin(input_bson input_key input_key_length input_child)
+  document.bson\mongo_c_driver\bson_append_array_unsafe_begin(input_bson input_key input_key_length input_child)
   ```
 
   **C implementation:** [bson.c:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-528)
@@ -1327,12 +1327,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_append_document`](../../docs/core_catalog/bindings/document.lm2#L19976)
+- [`document.bson\bson_append_document`](../../docs/core_catalog/bindings/document.lm2#L19976)
 
   **Call shape [`bson_append_document`](../../docs/core_catalog/bindings/document.lm2#L19976):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_document(input_bson input_key input_key_length input_value)
+  document.bson\mongo_c_driver\bson_append_document(input_bson input_key input_key_length input_value)
   ```
 
   **C implementation:** [bson.c:1119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-1119)
@@ -1345,7 +1345,7 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_append_document_begin`](../../docs/core_catalog/bindings/document.lm2#L19844)
+- [`document.bson\bson_append_document_begin`](../../docs/core_catalog/bindings/document.lm2#L19844)
 
   **Upstream usage excerpt:**
 
@@ -1370,7 +1370,7 @@ An array builder appends elements in call order and supplies the numeric keys of
   **Call shape [`bson_append_document_begin`](../../docs/core_catalog/bindings/document.lm2#L19844):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_document_begin(input_bson input_key input_key_length input_child)
+  document.bson\mongo_c_driver\bson_append_document_begin(input_bson input_key input_key_length input_child)
   ```
 
   **C implementation:** [bson.c:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-596)
@@ -1383,7 +1383,7 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_append_document_end`](../../docs/core_catalog/bindings/document.lm2#L21204)
+- [`document.bson\bson_append_document_end`](../../docs/core_catalog/bindings/document.lm2#L21204)
 
   **Upstream usage excerpt:**
 
@@ -1408,7 +1408,7 @@ An array builder appends elements in call order and supplies the numeric keys of
   **Call shape [`bson_append_document_end`](../../docs/core_catalog/bindings/document.lm2#L21204):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_document_end(input_bson input_child)
+  document.bson\mongo_c_driver\bson_append_document_end(input_bson input_child)
   ```
 
   **C implementation:** [bson.c:629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-629)
@@ -1430,12 +1430,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 | `value`, `scope`, `iter` | A value, prepared array/document or child document for a begin/end pair. Child is built in the parent’s storage and completed by the matching end operation. |
 | `length`, `binary`, `subtype`, `javascript`, `oid`, `regex`, `options`, `regex_length` | The chosen BSON type’s contents: binary data with subtype/length, ObjectId, regex/options or a timestamp with seconds and increment. |
 
-- [`document\bson\bson_append_binary`](../../docs/core_catalog/bindings/document.lm2#L19558)
+- [`document.bson\bson_append_binary`](../../docs/core_catalog/bindings/document.lm2#L19558)
 
   **Call shape [`bson_append_binary`](../../docs/core_catalog/bindings/document.lm2#L19558):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_binary(input_bson input_key input_key_length input_subtype input_binary input_length)
+  document.bson\mongo_c_driver\bson_append_binary(input_bson input_key input_key_length input_subtype input_binary input_length)
   ```
 
   **C implementation:** [bson.c:804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-804)
@@ -1448,12 +1448,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_append_binary_uninit`](../../docs/core_catalog/bindings/document.lm2#L19579)
+- [`document.bson\bson_append_binary_uninit`](../../docs/core_catalog/bindings/document.lm2#L19579)
 
   **Call shape [`bson_append_binary_uninit`](../../docs/core_catalog/bindings/document.lm2#L19579):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_binary_uninit(input_bson input_key input_key_length input_subtype input_binary input_length)
+  document.bson\mongo_c_driver\bson_append_binary_uninit(input_bson input_key input_key_length input_subtype input_binary input_length)
   ```
 
   **C implementation:** [bson.c:844](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-844)
@@ -1466,12 +1466,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_append_bool`](../../docs/core_catalog/bindings/document.lm2#L19818)
+- [`document.bson\bson_append_bool`](../../docs/core_catalog/bindings/document.lm2#L19818)
 
   **Call shape [`bson_append_bool`](../../docs/core_catalog/bindings/document.lm2#L19818):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_bool(input_bson input_key input_key_length input_value)
+  document.bson\mongo_c_driver\bson_append_bool(input_bson input_key input_key_length input_value)
   ```
 
   **C implementation:** [bson.c:879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-879)
@@ -1484,12 +1484,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_append_code`](../../docs/core_catalog/bindings/document.lm2#L19646)
+- [`document.bson\bson_append_code`](../../docs/core_catalog/bindings/document.lm2#L19646)
 
   **Call shape [`bson_append_code`](../../docs/core_catalog/bindings/document.lm2#L19646):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_code(input_bson input_key input_key_length input_javascript)
+  document.bson\mongo_c_driver\bson_append_code(input_bson input_key input_key_length input_javascript)
   ```
 
   **C implementation:** [bson.c:931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-931)
@@ -1502,12 +1502,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_append_code_with_scope`](../../docs/core_catalog/bindings/document.lm2#L19746)
+- [`document.bson\bson_append_code_with_scope`](../../docs/core_catalog/bindings/document.lm2#L19746)
 
   **Call shape [`bson_append_code_with_scope`](../../docs/core_catalog/bindings/document.lm2#L19746):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_code_with_scope(input_bson input_key input_key_length input_javascript input_scope)
+  document.bson\mongo_c_driver\bson_append_code_with_scope(input_bson input_key input_key_length input_javascript input_scope)
   ```
 
   **C implementation:** [bson.c:984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-984)
@@ -1520,12 +1520,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_append_date_time`](../../docs/core_catalog/bindings/document.lm2#L19794)
+- [`document.bson\bson_append_date_time`](../../docs/core_catalog/bindings/document.lm2#L19794)
 
   **Call shape [`bson_append_date_time`](../../docs/core_catalog/bindings/document.lm2#L19794):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_date_time(input_bson input_key input_key_length input_value)
+  document.bson\mongo_c_driver\bson_append_date_time(input_bson input_key input_key_length input_value)
   ```
 
   **C implementation:** [bson.c:1695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-1695)
@@ -1538,12 +1538,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_append_dbpointer`](../../docs/core_catalog/bindings/document.lm2#L19728)
+- [`document.bson\bson_append_dbpointer`](../../docs/core_catalog/bindings/document.lm2#L19728)
 
   **Call shape [`bson_append_dbpointer`](../../docs/core_catalog/bindings/document.lm2#L19728):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_dbpointer(input_bson input_key input_key_length input_collection input_oid)
+  document.bson\mongo_c_driver\bson_append_dbpointer(input_bson input_key input_key_length input_collection input_oid)
   ```
 
   **C implementation:** [bson.c:1057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-1057)
@@ -1556,12 +1556,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_append_decimal128`](../../docs/core_catalog/bindings/document.lm2#L19860)
+- [`document.bson\bson_append_decimal128`](../../docs/core_catalog/bindings/document.lm2#L19860)
 
   **Call shape [`bson_append_decimal128`](../../docs/core_catalog/bindings/document.lm2#L19860):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_decimal128(input_bson input_key input_key_length input_value)
+  document.bson\mongo_c_driver\bson_append_decimal128(input_bson input_key input_key_length input_value)
   ```
 
   **C implementation:** [bson.c:1225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-1225)
@@ -1574,12 +1574,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_append_double`](../../docs/core_catalog/bindings/document.lm2#L19762)
+- [`document.bson\bson_append_double`](../../docs/core_catalog/bindings/document.lm2#L19762)
 
   **Call shape [`bson_append_double`](../../docs/core_catalog/bindings/document.lm2#L19762):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_double(input_bson input_key input_key_length input_value)
+  document.bson\mongo_c_driver\bson_append_double(input_bson input_key input_key_length input_value)
   ```
 
   **C implementation:** [bson.c:1147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-1147)
@@ -1592,7 +1592,7 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_append_int32`](../../docs/core_catalog/bindings/document.lm2#L19778)
+- [`document.bson\bson_append_int32`](../../docs/core_catalog/bindings/document.lm2#L19778)
 
   **Upstream usage excerpt:**
 
@@ -1617,7 +1617,7 @@ An array builder appends elements in call order and supplies the numeric keys of
   **Call shape [`bson_append_int32`](../../docs/core_catalog/bindings/document.lm2#L19778):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_int32(input_bson input_key input_key_length input_value)
+  document.bson\mongo_c_driver\bson_append_int32(input_bson input_key input_key_length input_value)
   ```
 
   **C implementation:** [bson.c:1173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-1173)
@@ -1642,17 +1642,17 @@ An array builder appends elements in call order and supplies the numeric keys of
   BsonDocument:
       return: int
       run:
-          sensorDocument :@document\bson\mongo_c_driver\bson_t document\bson\bson_new()
-          field :document\bson\mongo_c_driver\bson_iter_t
+          sensorDocument :@document.bson\mongo_c_driver\bson_t document.bson\bson_new()
+          field :document.bson\mongo_c_driver\bson_iter_t
           length :uint32_t
           Standard\assert(sensorDocument != 0)
-          Standard\assert(document\bson\bson_append_utf8(sensorDocument, "name", -1, "north", -1))
-          Standard\assert(document\bson\bson_append_int32(sensorDocument, "rate", -1, 42))
-          Standard\assert(document\bson\bson_iter_init_find(@field, sensorDocument, "rate") && document\bson\bson_iter_int32(@field) = 42)
-          Standard\assert(document\bson\bson_iter_init_find(@field, sensorDocument, "name"))
-          const: name :@char document\bson\bson_iter_utf8(@field, @length)
+          Standard\assert(document.bson\bson_append_utf8(sensorDocument, "name", -1, "north", -1))
+          Standard\assert(document.bson\bson_append_int32(sensorDocument, "rate", -1, 42))
+          Standard\assert(document.bson\bson_iter_init_find(@field, sensorDocument, "rate") && document.bson\bson_iter_int32(@field) = 42)
+          Standard\assert(document.bson\bson_iter_init_find(@field, sensorDocument, "name"))
+          const: name :@char document.bson\bson_iter_utf8(@field, @length)
           Standard\assert(length = 5 && Standard\strcmp(name, "north") = 0)
-          document\bson\bson_destroy(sensorDocument)
+          document.bson\bson_destroy(sensorDocument)
           Standard\puts("BSON sensor north: rate 42")
           return: 0
   ```
@@ -1661,12 +1661,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_bson_document.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_bson_document.lm3&lang=en&ref=main#line-1)
 
-- [`document\bson\bson_append_int64`](../../docs/core_catalog/bindings/document.lm2#L19802)
+- [`document.bson\bson_append_int64`](../../docs/core_catalog/bindings/document.lm2#L19802)
 
   **Call shape [`bson_append_int64`](../../docs/core_catalog/bindings/document.lm2#L19802):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_int64(input_bson input_key input_key_length input_value)
+  document.bson\mongo_c_driver\bson_append_int64(input_bson input_key input_key_length input_value)
   ```
 
   **C implementation:** [bson.c:1199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-1199)
@@ -1679,12 +1679,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_append_iter`](../../docs/core_catalog/bindings/document.lm2#L19884)
+- [`document.bson\bson_append_iter`](../../docs/core_catalog/bindings/document.lm2#L19884)
 
   **Call shape [`bson_append_iter`](../../docs/core_catalog/bindings/document.lm2#L19884):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_iter(input_bson input_key input_key_length input_iter)
+  document.bson\mongo_c_driver\bson_append_iter(input_bson input_key input_key_length input_iter)
   ```
 
   **C implementation:** [bson.c:1254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-1254)
@@ -1697,12 +1697,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_append_maxkey`](../../docs/core_catalog/bindings/document.lm2#L19510)
+- [`document.bson\bson_append_maxkey`](../../docs/core_catalog/bindings/document.lm2#L19510)
 
   **Call shape [`bson_append_maxkey`](../../docs/core_catalog/bindings/document.lm2#L19510):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_maxkey(input_bson input_key input_key_length)
+  document.bson\mongo_c_driver\bson_append_maxkey(input_bson input_key input_key_length)
   ```
 
   **C implementation:** [bson.c:1406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-1406)
@@ -1715,12 +1715,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_append_minkey`](../../docs/core_catalog/bindings/document.lm2#L19517)
+- [`document.bson\bson_append_minkey`](../../docs/core_catalog/bindings/document.lm2#L19517)
 
   **Call shape [`bson_append_minkey`](../../docs/core_catalog/bindings/document.lm2#L19517):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_minkey(input_bson input_key input_key_length)
+  document.bson\mongo_c_driver\bson_append_minkey(input_bson input_key input_key_length)
   ```
 
   **C implementation:** [bson.c:1429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-1429)
@@ -1733,12 +1733,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_append_now_utc`](../../docs/core_catalog/bindings/document.lm2#L19524)
+- [`document.bson\bson_append_now_utc`](../../docs/core_catalog/bindings/document.lm2#L19524)
 
   **Call shape [`bson_append_now_utc`](../../docs/core_catalog/bindings/document.lm2#L19524):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_now_utc(input_bson input_key input_key_length)
+  document.bson\mongo_c_driver\bson_append_now_utc(input_bson input_key input_key_length)
   ```
 
   **C implementation:** [bson.c:1684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-1684)
@@ -1751,12 +1751,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_append_null`](../../docs/core_catalog/bindings/document.lm2#L19531)
+- [`document.bson\bson_append_null`](../../docs/core_catalog/bindings/document.lm2#L19531)
 
   **Call shape [`bson_append_null`](../../docs/core_catalog/bindings/document.lm2#L19531):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_null(input_bson input_key input_key_length)
+  document.bson\mongo_c_driver\bson_append_null(input_bson input_key input_key_length)
   ```
 
   <a id="worked-capi_63bbe01d450d0ecc"></a>
@@ -1766,7 +1766,7 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   ```lm2
   matches :int 0
-  flag :native_bool document\bson\mongo_c_driver\bson_append_null(bson key key_length)
+  flag :native_bool document.bson\mongo_c_driver\bson_append_null(bson key key_length)
   if: flag
       matches += 1
   ```
@@ -1783,12 +1783,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_append_oid`](../../docs/core_catalog/bindings/document.lm2#L19945)
+- [`document.bson\bson_append_oid`](../../docs/core_catalog/bindings/document.lm2#L19945)
 
   **Call shape [`bson_append_oid`](../../docs/core_catalog/bindings/document.lm2#L19945):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_oid(input_bson input_key input_key_length input_oid)
+  document.bson\mongo_c_driver\bson_append_oid(input_bson input_key input_key_length input_oid)
   ```
 
   **C implementation:** [bson.c:1475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-1475)
@@ -1801,12 +1801,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_append_regex`](../../docs/core_catalog/bindings/document.lm2#L19663)
+- [`document.bson\bson_append_regex`](../../docs/core_catalog/bindings/document.lm2#L19663)
 
   **Call shape [`bson_append_regex`](../../docs/core_catalog/bindings/document.lm2#L19663):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_regex(input_bson input_key input_key_length input_regex input_options)
+  document.bson\mongo_c_driver\bson_append_regex(input_bson input_key input_key_length input_regex input_options)
   ```
 
   **C implementation:** [bson.c:1500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-1500)
@@ -1819,12 +1819,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_append_regex_w_len`](../../docs/core_catalog/bindings/document.lm2#L19710)
+- [`document.bson\bson_append_regex_w_len`](../../docs/core_catalog/bindings/document.lm2#L19710)
 
   **Call shape [`bson_append_regex_w_len`](../../docs/core_catalog/bindings/document.lm2#L19710):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_regex_w_len(input_bson input_key input_key_length input_regex input_regex_length input_options)
+  document.bson\mongo_c_driver\bson_append_regex_w_len(input_bson input_key input_key_length input_regex input_regex_length input_options)
   ```
 
   **C implementation:** [bson.c:1507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-1507)
@@ -1837,12 +1837,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_append_symbol`](../../docs/core_catalog/bindings/document.lm2#L19681)
+- [`document.bson\bson_append_symbol`](../../docs/core_catalog/bindings/document.lm2#L19681)
 
   **Call shape [`bson_append_symbol`](../../docs/core_catalog/bindings/document.lm2#L19681):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_symbol(input_bson input_key input_key_length input_value input_length)
+  document.bson\mongo_c_driver\bson_append_symbol(input_bson input_key input_key_length input_value input_length)
   ```
 
   **C implementation:** [bson.c:1598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-1598)
@@ -1855,12 +1855,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_append_time_t`](../../docs/core_catalog/bindings/document.lm2#L20101)
+- [`document.bson\bson_append_time_t`](../../docs/core_catalog/bindings/document.lm2#L20101)
 
   **Call shape [`bson_append_time_t`](../../docs/core_catalog/bindings/document.lm2#L20101):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_time_t(input_bson input_key input_key_length input_value)
+  document.bson\mongo_c_driver\bson_append_time_t(input_bson input_key input_key_length input_value)
   ```
 
   **C implementation:** [bson.c:1642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-1642)
@@ -1873,12 +1873,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_append_timestamp`](../../docs/core_catalog/bindings/document.lm2#L20118)
+- [`document.bson\bson_append_timestamp`](../../docs/core_catalog/bindings/document.lm2#L20118)
 
   **Call shape [`bson_append_timestamp`](../../docs/core_catalog/bindings/document.lm2#L20118):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_timestamp(input_bson input_key input_key_length input_timestamp input_increment)
+  document.bson\mongo_c_driver\bson_append_timestamp(input_bson input_key input_key_length input_timestamp input_increment)
   ```
 
   **C implementation:** [bson.c:1658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-1658)
@@ -1891,12 +1891,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_append_timeval`](../../docs/core_catalog/bindings/document.lm2#L20028)
+- [`document.bson\bson_append_timeval`](../../docs/core_catalog/bindings/document.lm2#L20028)
 
   **Call shape [`bson_append_timeval`](../../docs/core_catalog/bindings/document.lm2#L20028):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_timeval(input_bson input_key input_key_length input_value)
+  document.bson\mongo_c_driver\bson_append_timeval(input_bson input_key input_key_length input_value)
   ```
 
   **C implementation:** [bson.c:1721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-1721)
@@ -1909,12 +1909,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_append_undefined`](../../docs/core_catalog/bindings/document.lm2#L19538)
+- [`document.bson\bson_append_undefined`](../../docs/core_catalog/bindings/document.lm2#L19538)
 
   **Call shape [`bson_append_undefined`](../../docs/core_catalog/bindings/document.lm2#L19538):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_undefined(input_bson input_key input_key_length)
+  document.bson\mongo_c_driver\bson_append_undefined(input_bson input_key input_key_length)
   ```
 
   **C implementation:** [bson.c:1735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-1735)
@@ -1927,12 +1927,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_append_utf8`](../../docs/core_catalog/bindings/document.lm2#L19690)
+- [`document.bson\bson_append_utf8`](../../docs/core_catalog/bindings/document.lm2#L19690)
 
   **Call shape [`bson_append_utf8`](../../docs/core_catalog/bindings/document.lm2#L19690):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_utf8(input_bson input_key input_key_length input_value input_length)
+  document.bson\mongo_c_driver\bson_append_utf8(input_bson input_key input_key_length input_value input_length)
   ```
 
   **C implementation:** [bson.c:1554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-1554)
@@ -1945,12 +1945,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_append_value`](../../docs/core_catalog/bindings/document.lm2#L19994)
+- [`document.bson\bson_append_value`](../../docs/core_catalog/bindings/document.lm2#L19994)
 
   **Call shape [`bson_append_value`](../../docs/core_catalog/bindings/document.lm2#L19994):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_value(input_bson input_key input_key_length input_value)
+  document.bson\mongo_c_driver\bson_append_value(input_bson input_key input_key_length input_value)
   ```
 
   **C implementation:** [bson.c:1758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-1758)
@@ -1972,12 +1972,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 | `data`, `src`, `dst`, `length`, `buf`, `str`, `len`, `size` | Source document/bytes, copy destination, length or requested capacity. Steal operations transfer buffer ownership; a view over external memory does not take ownership of it. |
 | `error`, `allow_multiple`, `fd`, `close_on_destroy`, `realloc_func`, `realloc_func_ctx`, `flags`, `mode` | Read/JSON-output mode, length limit, diagnostics and memory callbacks. close_on_destroy controls whether destroying the reader closes its file descriptor. |
 
-- [`document\bson\bson_concat`](../../docs/core_catalog/bindings/document.lm2#L20192)
+- [`document.bson\bson_concat`](../../docs/core_catalog/bindings/document.lm2#L20192)
 
   **Call shape [`bson_concat`](../../docs/core_catalog/bindings/document.lm2#L20192):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_concat(input_dst input_src)
+  document.bson\mongo_c_driver\bson_concat(input_dst input_src)
   ```
 
   **C implementation:** [bson.c:2521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2521)
@@ -1990,12 +1990,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_context_new`](../../docs/core_catalog/bindings/document.lm2#L18033)
+- [`document.bson\bson_context_new`](../../docs/core_catalog/bindings/document.lm2#L18033)
 
   **Call shape [`bson_context_new`](../../docs/core_catalog/bindings/document.lm2#L18033):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_context_new(input_flags)
+  document.bson\mongo_c_driver\bson_context_new(input_flags)
   ```
 
   **C implementation:** [bson-context.c:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-context.c&lang=en#line-312)
@@ -2008,12 +2008,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_copy`](../../docs/core_catalog/bindings/document.lm2#L21588)
+- [`document.bson\bson_copy`](../../docs/core_catalog/bindings/document.lm2#L21588)
 
   **Call shape [`bson_copy`](../../docs/core_catalog/bindings/document.lm2#L21588):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_copy(input_bson)
+  document.bson\mongo_c_driver\bson_copy(input_bson)
   ```
 
   **C implementation:** [bson.c:2067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2067)
@@ -2026,12 +2026,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_copy_to`](../../docs/core_catalog/bindings/document.lm2#L20737)
+- [`document.bson\bson_copy_to`](../../docs/core_catalog/bindings/document.lm2#L20737)
 
   **Call shape [`bson_copy_to`](../../docs/core_catalog/bindings/document.lm2#L20737):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_copy_to(input_src input_dst)
+  document.bson\mongo_c_driver\bson_copy_to(input_src input_dst)
   ```
 
   **C implementation:** [bson.c:2079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2079)
@@ -2044,7 +2044,7 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_copy_to_excluding_noinit`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_41cb49475db49c0b)
+- [`document.bson\bson_copy_to_excluding_noinit`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_41cb49475db49c0b)
 
   **Call form `bson_copy_to_excluding_noinit`:** variadic arguments require a finite typed specialization
 
@@ -2058,12 +2058,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_copy_to_excluding_noinit_va`](../../docs/core_catalog/bindings/document.lm2#L20754)
+- [`document.bson\bson_copy_to_excluding_noinit_va`](../../docs/core_catalog/bindings/document.lm2#L20754)
 
   **Call shape [`bson_copy_to_excluding_noinit_va`](../../docs/core_catalog/bindings/document.lm2#L20754):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_copy_to_excluding_noinit_va(input_src input_dst input_first_exclude input_args)
+  document.bson\mongo_c_driver\bson_copy_to_excluding_noinit_va(input_src input_dst input_first_exclude input_args)
   ```
 
   **C implementation:** [bson.c:2137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2137)
@@ -2076,7 +2076,7 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_init`](../../docs/core_catalog/bindings/document.lm2#L21183)
+- [`document.bson\bson_init`](../../docs/core_catalog/bindings/document.lm2#L21183)
 
   **Upstream usage excerpt:**
 
@@ -2101,7 +2101,7 @@ An array builder appends elements in call order and supplies the numeric keys of
   **Call shape [`bson_init`](../../docs/core_catalog/bindings/document.lm2#L21183):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_init(input_b)
+  document.bson\mongo_c_driver\bson_init(input_b)
   ```
 
   **C implementation:** [bson.c:1857](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-1857)
@@ -2114,12 +2114,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_init_from_json`](../../docs/core_catalog/bindings/document.lm2#L20136)
+- [`document.bson\bson_init_from_json`](../../docs/core_catalog/bindings/document.lm2#L20136)
 
   **Call shape [`bson_init_from_json`](../../docs/core_catalog/bindings/document.lm2#L20136):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_init_from_json(input_bson input_data input_len input_error)
+  document.bson\mongo_c_driver\bson_init_from_json(input_bson input_data input_len input_error)
   ```
 
   **C implementation:** [bson-json.c:2304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-json.c&lang=en#line-2304)
@@ -2132,12 +2132,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_init_static`](../../docs/core_catalog/bindings/document.lm2#L20150)
+- [`document.bson\bson_init_static`](../../docs/core_catalog/bindings/document.lm2#L20150)
 
   **Call shape [`bson_init_static`](../../docs/core_catalog/bindings/document.lm2#L20150):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_init_static(input_b input_data input_length)
+  document.bson\mongo_c_driver\bson_init_static(input_b input_data input_length)
   ```
 
   **C implementation:** [bson.c:1893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-1893)
@@ -2150,12 +2150,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_init`](../../docs/core_catalog/bindings/document.lm2#L19310)
+- [`document.bson\bson_iter_init`](../../docs/core_catalog/bindings/document.lm2#L19310)
 
   **Call shape [`bson_iter_init`](../../docs/core_catalog/bindings/document.lm2#L19310):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_init(input_iter input_bson)
+  document.bson\mongo_c_driver\bson_iter_init(input_iter input_bson)
   ```
 
   **C implementation:** [bson-iter.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=en#line-47)
@@ -2168,12 +2168,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_init_find`](../../docs/core_catalog/bindings/document.lm2#L19325)
+- [`document.bson\bson_iter_init_find`](../../docs/core_catalog/bindings/document.lm2#L19325)
 
   **Call shape [`bson_iter_init_find`](../../docs/core_catalog/bindings/document.lm2#L19325):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_init_find(input_iter input_bson input_key)
+  document.bson\mongo_c_driver\bson_iter_init_find(input_iter input_bson input_key)
   ```
 
   **C implementation:** [bson-iter.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=en#line-206)
@@ -2186,12 +2186,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_init_find_case`](../../docs/core_catalog/bindings/document.lm2#L19333)
+- [`document.bson\bson_iter_init_find_case`](../../docs/core_catalog/bindings/document.lm2#L19333)
 
   **Call shape [`bson_iter_init_find_case`](../../docs/core_catalog/bindings/document.lm2#L19333):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_init_find_case(input_iter input_bson input_key)
+  document.bson\mongo_c_driver\bson_iter_init_find_case(input_iter input_bson input_key)
   ```
 
   **C implementation:** [bson-iter.c:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=en#line-266)
@@ -2204,12 +2204,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_init_find_w_len`](../../docs/core_catalog/bindings/document.lm2#L19350)
+- [`document.bson\bson_iter_init_find_w_len`](../../docs/core_catalog/bindings/document.lm2#L19350)
 
   **Call shape [`bson_iter_init_find_w_len`](../../docs/core_catalog/bindings/document.lm2#L19350):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_init_find_w_len(input_iter input_bson input_key input_keylen)
+  document.bson\mongo_c_driver\bson_iter_init_find_w_len(input_iter input_bson input_key input_keylen)
   ```
 
   **C implementation:** [bson-iter.c:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=en#line-236)
@@ -2222,12 +2222,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_init_from_data`](../../docs/core_catalog/bindings/document.lm2#L19198)
+- [`document.bson\bson_iter_init_from_data`](../../docs/core_catalog/bindings/document.lm2#L19198)
 
   **Call shape [`bson_iter_init_from_data`](../../docs/core_catalog/bindings/document.lm2#L19198):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_init_from_data(input_iter input_data input_length)
+  document.bson\mongo_c_driver\bson_iter_init_from_data(input_iter input_data input_length)
   ```
 
   **C implementation:** [bson-iter.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=en#line-92)
@@ -2240,12 +2240,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_init_from_data_at_offset`](../../docs/core_catalog/bindings/document.lm2#L19216)
+- [`document.bson\bson_iter_init_from_data_at_offset`](../../docs/core_catalog/bindings/document.lm2#L19216)
 
   **Call shape [`bson_iter_init_from_data_at_offset`](../../docs/core_catalog/bindings/document.lm2#L19216):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_init_from_data_at_offset(input_iter input_data input_length input_offset input_keylen)
+  document.bson\mongo_c_driver\bson_iter_init_from_data_at_offset(input_iter input_data input_length input_offset input_keylen)
   ```
 
   **C implementation:** [bson-iter.c:2590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=en#line-2590)
@@ -2258,12 +2258,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_json_data_reader_new`](../../docs/core_catalog/bindings/document.lm2#L18680)
+- [`document.bson\bson_json_data_reader_new`](../../docs/core_catalog/bindings/document.lm2#L18680)
 
   **Call shape [`bson_json_data_reader_new`](../../docs/core_catalog/bindings/document.lm2#L18680):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_json_data_reader_new(input_allow_multiple input_size)
+  document.bson\mongo_c_driver\bson_json_data_reader_new(input_allow_multiple input_size)
   ```
 
   **C implementation:** [bson-json.c:2247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-json.c&lang=en#line-2247)
@@ -2276,12 +2276,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_json_opts_new`](../../docs/core_catalog/bindings/document.lm2#L18256)
+- [`document.bson\bson_json_opts_new`](../../docs/core_catalog/bindings/document.lm2#L18256)
 
   **Call shape [`bson_json_opts_new`](../../docs/core_catalog/bindings/document.lm2#L18256):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_json_opts_new(input_mode input_max_len)
+  document.bson\mongo_c_driver\bson_json_opts_new(input_mode input_max_len)
   ```
 
   **C implementation:** [bson-json.c:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-json.c&lang=en#line-404)
@@ -2294,12 +2294,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_json_reader_new`](../../docs/core_catalog/bindings/document.lm2#L18698)
+- [`document.bson\bson_json_reader_new`](../../docs/core_catalog/bindings/document.lm2#L18698)
 
   **Call shape [`bson_json_reader_new`](../../docs/core_catalog/bindings/document.lm2#L18698):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_json_reader_new(input_data input_cb input_dcb input_allow_multiple input_buf_size)
+  document.bson\mongo_c_driver\bson_json_reader_new(input_data input_cb input_dcb input_allow_multiple input_buf_size)
   ```
 
   **C implementation:** [bson-json.c:2133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-json.c&lang=en#line-2133)
@@ -2312,12 +2312,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_json_reader_new_from_fd`](../../docs/core_catalog/bindings/document.lm2#L18642)
+- [`document.bson\bson_json_reader_new_from_fd`](../../docs/core_catalog/bindings/document.lm2#L18642)
 
   **Call shape [`bson_json_reader_new_from_fd`](../../docs/core_catalog/bindings/document.lm2#L18642):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_json_reader_new_from_fd(input_fd input_close_on_destroy)
+  document.bson\mongo_c_driver\bson_json_reader_new_from_fd(input_fd input_close_on_destroy)
   ```
 
   **C implementation:** [bson-json.c:2382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-json.c&lang=en#line-2382)
@@ -2330,12 +2330,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_json_reader_new_from_file`](../../docs/core_catalog/bindings/document.lm2#L18503)
+- [`document.bson\bson_json_reader_new_from_file`](../../docs/core_catalog/bindings/document.lm2#L18503)
 
   **Call shape [`bson_json_reader_new_from_file`](../../docs/core_catalog/bindings/document.lm2#L18503):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_json_reader_new_from_file(input_filename input_error)
+  document.bson\mongo_c_driver\bson_json_reader_new_from_file(input_filename input_error)
   ```
 
   **C implementation:** [bson-json.c:2399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-json.c&lang=en#line-2399)
@@ -2348,7 +2348,7 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_new`](../../docs/core_catalog/bindings/document.lm2#L21009)
+- [`document.bson\bson_new`](../../docs/core_catalog/bindings/document.lm2#L21009)
 
   bson_new:
 
@@ -2357,7 +2357,7 @@ An array builder appends elements in call order and supplies the numeric keys of
   **Call shape [`bson_new`](../../docs/core_catalog/bindings/document.lm2#L21009):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_new()
+  document.bson\mongo_c_driver\bson_new()
   ```
 
   <details>
@@ -2379,12 +2379,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_new_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L20842)
+- [`document.bson\bson_new_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L20842)
 
   **Call shape [`bson_new_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L20842):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_new_from_buffer(input_buf input_buf_len input_realloc_func input_realloc_func_ctx)
+  document.bson\mongo_c_driver\bson_new_from_buffer(input_buf input_buf_len input_realloc_func input_realloc_func_ctx)
   ```
 
   **C implementation:** [bson.c:2016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2016)
@@ -2397,12 +2397,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_new_from_data`](../../docs/core_catalog/bindings/document.lm2#L18630)
+- [`document.bson\bson_new_from_data`](../../docs/core_catalog/bindings/document.lm2#L18630)
 
   **Call shape [`bson_new_from_data`](../../docs/core_catalog/bindings/document.lm2#L18630):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_new_from_data(input_data input_length)
+  document.bson\mongo_c_driver\bson_new_from_data(input_data input_length)
   ```
 
   **C implementation:** [bson.c:1991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-1991)
@@ -2415,12 +2415,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_new_from_json`](../../docs/core_catalog/bindings/document.lm2#L18607)
+- [`document.bson\bson_new_from_json`](../../docs/core_catalog/bindings/document.lm2#L18607)
 
   **Call shape [`bson_new_from_json`](../../docs/core_catalog/bindings/document.lm2#L18607):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_new_from_json(input_data input_len input_error)
+  document.bson\mongo_c_driver\bson_new_from_json(input_data input_len input_error)
   ```
 
   **C implementation:** [bson-json.c:2270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-json.c&lang=en#line-2270)
@@ -2433,12 +2433,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_oid_copy`](../../docs/core_catalog/bindings/document.lm2#L20661)
+- [`document.bson\bson_oid_copy`](../../docs/core_catalog/bindings/document.lm2#L20661)
 
   **Call shape [`bson_oid_copy`](../../docs/core_catalog/bindings/document.lm2#L20661):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_copy(input_src input_dst)
+  document.bson\mongo_c_driver\bson_oid_copy(input_src input_dst)
   ```
 
   **C implementation:** [bson-oid.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.c&lang=en#line-213)
@@ -2451,14 +2451,14 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_oid_copy_unsafe`](../../docs/core_catalog/bindings/document.lm2#L20670)
+- [`document.bson\bson_oid_copy_unsafe`](../../docs/core_catalog/bindings/document.lm2#L20670)
 
   bson_oid_copy_unsafe:
 
   **Call shape [`bson_oid_copy_unsafe`](../../docs/core_catalog/bindings/document.lm2#L20670):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_copy_unsafe(input_src input_dst)
+  document.bson\mongo_c_driver\bson_oid_copy_unsafe(input_src input_dst)
   ```
 
   **Implementation in header:** [bson-oid.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.h&lang=en#line-135) · [LMX adapter: document.lm2:20655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-20655)
@@ -2471,12 +2471,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_oid_init`](../../docs/core_catalog/bindings/document.lm2#L19462)
+- [`document.bson\bson_oid_init`](../../docs/core_catalog/bindings/document.lm2#L19462)
 
   **Call shape [`bson_oid_init`](../../docs/core_catalog/bindings/document.lm2#L19462):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_init(input_oid input_context)
+  document.bson\mongo_c_driver\bson_oid_init(input_oid input_context)
   ```
 
   **C implementation:** [bson-oid.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.c&lang=en#line-82)
@@ -2489,12 +2489,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_oid_init_from_data`](../../docs/core_catalog/bindings/document.lm2#L19451)
+- [`document.bson\bson_oid_init_from_data`](../../docs/core_catalog/bindings/document.lm2#L19451)
 
   **Call shape [`bson_oid_init_from_data`](../../docs/core_catalog/bindings/document.lm2#L19451):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_init_from_data(input_oid input_data)
+  document.bson\mongo_c_driver\bson_oid_init_from_data(input_oid input_data)
   ```
 
   **C implementation:** [bson-oid.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.c&lang=en#line-103)
@@ -2507,12 +2507,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_oid_init_from_string`](../../docs/core_catalog/bindings/document.lm2#L19430)
+- [`document.bson\bson_oid_init_from_string`](../../docs/core_catalog/bindings/document.lm2#L19430)
 
   **Call shape [`bson_oid_init_from_string`](../../docs/core_catalog/bindings/document.lm2#L19430):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_init_from_string(input_oid input_str)
+  document.bson\mongo_c_driver\bson_oid_init_from_string(input_oid input_str)
   ```
 
   **C implementation:** [bson-oid.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.c&lang=en#line-114)
@@ -2525,14 +2525,14 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_oid_init_from_string_unsafe`](../../docs/core_catalog/bindings/document.lm2#L19440)
+- [`document.bson\bson_oid_init_from_string_unsafe`](../../docs/core_catalog/bindings/document.lm2#L19440)
 
   bson_oid_init_from_string_unsafe:
 
   **Call shape [`bson_oid_init_from_string_unsafe`](../../docs/core_catalog/bindings/document.lm2#L19440):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_init_from_string_unsafe(input_oid input_str)
+  document.bson\mongo_c_driver\bson_oid_init_from_string_unsafe(input_oid input_str)
   ```
 
   **Implementation in header:** [bson-oid.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.h&lang=en#line-211) · [LMX adapter: document.lm2:19424](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-19424)
@@ -2545,12 +2545,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_reader_new_from_data`](../../docs/core_catalog/bindings/document.lm2#L18619)
+- [`document.bson\bson_reader_new_from_data`](../../docs/core_catalog/bindings/document.lm2#L18619)
 
   **Call shape [`bson_reader_new_from_data`](../../docs/core_catalog/bindings/document.lm2#L18619):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_reader_new_from_data(input_data input_length)
+  document.bson\mongo_c_driver\bson_reader_new_from_data(input_data input_length)
   ```
 
   **C implementation:** [bson-reader.c:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-reader.c&lang=en#line-521)
@@ -2563,12 +2563,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_reader_new_from_fd`](../../docs/core_catalog/bindings/document.lm2#L18653)
+- [`document.bson\bson_reader_new_from_fd`](../../docs/core_catalog/bindings/document.lm2#L18653)
 
   **Call shape [`bson_reader_new_from_fd`](../../docs/core_catalog/bindings/document.lm2#L18653):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_reader_new_from_fd(input_fd input_close_on_destroy)
+  document.bson\mongo_c_driver\bson_reader_new_from_fd(input_fd input_close_on_destroy)
   ```
 
   **C implementation:** [bson-reader.c:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-reader.c&lang=en#line-292)
@@ -2581,12 +2581,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_reader_new_from_file`](../../docs/core_catalog/bindings/document.lm2#L18515)
+- [`document.bson\bson_reader_new_from_file`](../../docs/core_catalog/bindings/document.lm2#L18515)
 
   **Call shape [`bson_reader_new_from_file`](../../docs/core_catalog/bindings/document.lm2#L18515):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_reader_new_from_file(input_path input_error)
+  document.bson\mongo_c_driver\bson_reader_new_from_file(input_path input_error)
   ```
 
   **C implementation:** [bson-reader.c:768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-reader.c&lang=en#line-768)
@@ -2599,7 +2599,7 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_reader_new_from_handle`](../../docs/core_catalog/bindings/document.lm2#L18716)
+- [`document.bson\bson_reader_new_from_handle`](../../docs/core_catalog/bindings/document.lm2#L18716)
 
   --------------------------------------------------------------------------
 
@@ -2614,7 +2614,7 @@ An array builder appends elements in call order and supplies the numeric keys of
   **Call shape [`bson_reader_new_from_handle`](../../docs/core_catalog/bindings/document.lm2#L18716):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_reader_new_from_handle(input_handle input_rf input_df)
+  document.bson\mongo_c_driver\bson_reader_new_from_handle(input_handle input_rf input_df)
   ```
 
   <details>
@@ -2639,12 +2639,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_reinit`](../../docs/core_catalog/bindings/document.lm2#L21188)
+- [`document.bson\bson_reinit`](../../docs/core_catalog/bindings/document.lm2#L21188)
 
   **Call shape [`bson_reinit`](../../docs/core_catalog/bindings/document.lm2#L21188):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_reinit(input_b)
+  document.bson\mongo_c_driver\bson_reinit(input_b)
   ```
 
   **C implementation:** [bson.c:1874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-1874)
@@ -2657,12 +2657,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_sized_new`](../../docs/core_catalog/bindings/document.lm2#L21691)
+- [`document.bson\bson_sized_new`](../../docs/core_catalog/bindings/document.lm2#L21691)
 
   **Call shape [`bson_sized_new`](../../docs/core_catalog/bindings/document.lm2#L21691):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_sized_new(input_size)
+  document.bson\mongo_c_driver\bson_sized_new(input_size)
   ```
 
   <a id="worked-capi_3e2380ee66efd6c6"></a>
@@ -2671,7 +2671,7 @@ An array builder appends elements in call order and supplies the numeric keys of
   Save the address returned by `bson_sized_new` and check it before accessing the data.
 
   ```lm2
-  address :@document\bson\mongo_c_driver\bson_t document\bson\mongo_c_driver\bson_sized_new(size)
+  address :@document.bson\mongo_c_driver\bson_t document.bson\mongo_c_driver\bson_sized_new(size)
   hasAddress :int (address != 0)
   ```
 
@@ -2687,12 +2687,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_value_copy`](../../docs/core_catalog/bindings/document.lm2#L20826)
+- [`document.bson\bson_value_copy`](../../docs/core_catalog/bindings/document.lm2#L20826)
 
   **Call shape [`bson_value_copy`](../../docs/core_catalog/bindings/document.lm2#L20826):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_value_copy(input_src input_dst)
+  document.bson\mongo_c_driver\bson_value_copy(input_src input_dst)
   ```
 
   **C implementation:** [bson-value.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-value.c&lang=en#line-29)
@@ -2705,12 +2705,12 @@ An array builder appends elements in call order and supplies the numeric keys of
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_writer_new`](../../docs/core_catalog/bindings/document.lm2#L20860)
+- [`document.bson\bson_writer_new`](../../docs/core_catalog/bindings/document.lm2#L20860)
 
   **Call shape [`bson_writer_new`](../../docs/core_catalog/bindings/document.lm2#L20860):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_writer_new(input_buf input_buflen input_offset input_realloc_func input_realloc_func_ctx)
+  document.bson\mongo_c_driver\bson_writer_new(input_buf input_buflen input_offset input_realloc_func input_realloc_func_ctx)
   ```
 
   **C implementation:** [bson-writer.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-writer.c&lang=en#line-62)
@@ -2736,12 +2736,12 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 | `length`, `data`, `len` | Source document/bytes, copy destination, length or requested capacity. Steal operations transfer buffer ownership; a view over external memory does not take ownership of it. |
 | `opts`, `error` | Read/JSON-output mode, length limit, diagnostics and memory callbacks. close_on_destroy controls whether destroying the reader closes its file descriptor. |
 
-- [`document\bson\bson_array_as_canonical_extended_json`](../../docs/core_catalog/bindings/document.lm2#L20767)
+- [`document.bson\bson_array_as_canonical_extended_json`](../../docs/core_catalog/bindings/document.lm2#L20767)
 
   **Call shape [`bson_array_as_canonical_extended_json`](../../docs/core_catalog/bindings/document.lm2#L20767):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_as_canonical_extended_json(input_bson input_length)
+  document.bson\mongo_c_driver\bson_array_as_canonical_extended_json(input_bson input_length)
   ```
 
   **C implementation:** [bson.c:2477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2477)
@@ -2754,12 +2754,12 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_array_as_legacy_extended_json`](../../docs/core_catalog/bindings/document.lm2#L20774)
+- [`document.bson\bson_array_as_legacy_extended_json`](../../docs/core_catalog/bindings/document.lm2#L20774)
 
   **Call shape [`bson_array_as_legacy_extended_json`](../../docs/core_catalog/bindings/document.lm2#L20774):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_as_legacy_extended_json(input_bson input_length)
+  document.bson\mongo_c_driver\bson_array_as_legacy_extended_json(input_bson input_length)
   ```
 
   **C implementation:** [bson.c:2461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2461)
@@ -2772,7 +2772,7 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_array_as_relaxed_extended_json`](../../docs/core_catalog/bindings/document.lm2#L20781)
+- [`document.bson\bson_array_as_relaxed_extended_json`](../../docs/core_catalog/bindings/document.lm2#L20781)
 
   **Upstream usage excerpt:**
 
@@ -2797,7 +2797,7 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
   **Call shape [`bson_array_as_relaxed_extended_json`](../../docs/core_catalog/bindings/document.lm2#L20781):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_as_relaxed_extended_json(input_bson input_length)
+  document.bson\mongo_c_driver\bson_array_as_relaxed_extended_json(input_bson input_length)
   ```
 
   **C implementation:** [bson.c:2469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2469)
@@ -2810,7 +2810,7 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_as_canonical_extended_json`](../../docs/core_catalog/bindings/document.lm2#L20787)
+- [`document.bson\bson_as_canonical_extended_json`](../../docs/core_catalog/bindings/document.lm2#L20787)
 
   **Upstream usage excerpt:**
 
@@ -2835,7 +2835,7 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
   **Call shape [`bson_as_canonical_extended_json`](../../docs/core_catalog/bindings/document.lm2#L20787):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_as_canonical_extended_json(input_bson input_length)
+  document.bson\mongo_c_driver\bson_as_canonical_extended_json(input_bson input_length)
   ```
 
   **C implementation:** [bson.c:2437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2437)
@@ -2848,12 +2848,12 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_as_json_with_opts`](../../docs/core_catalog/bindings/document.lm2#L20813)
+- [`document.bson\bson_as_json_with_opts`](../../docs/core_catalog/bindings/document.lm2#L20813)
 
   **Call shape [`bson_as_json_with_opts`](../../docs/core_catalog/bindings/document.lm2#L20813):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_as_json_with_opts(input_bson input_length input_opts)
+  document.bson\mongo_c_driver\bson_as_json_with_opts(input_bson input_length input_opts)
   ```
 
   **C implementation:** [bson.c:2400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2400)
@@ -2866,12 +2866,12 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_as_legacy_extended_json`](../../docs/core_catalog/bindings/document.lm2#L20793)
+- [`document.bson\bson_as_legacy_extended_json`](../../docs/core_catalog/bindings/document.lm2#L20793)
 
   **Call shape [`bson_as_legacy_extended_json`](../../docs/core_catalog/bindings/document.lm2#L20793):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_as_legacy_extended_json(input_bson input_length)
+  document.bson\mongo_c_driver\bson_as_legacy_extended_json(input_bson input_length)
   ```
 
   **C implementation:** [bson.c:2445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2445)
@@ -2884,7 +2884,7 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_as_relaxed_extended_json`](../../docs/core_catalog/bindings/document.lm2#L20799)
+- [`document.bson\bson_as_relaxed_extended_json`](../../docs/core_catalog/bindings/document.lm2#L20799)
 
   **Upstream usage excerpt:**
 
@@ -2909,7 +2909,7 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
   **Call shape [`bson_as_relaxed_extended_json`](../../docs/core_catalog/bindings/document.lm2#L20799):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_as_relaxed_extended_json(input_bson input_length)
+  document.bson\mongo_c_driver\bson_as_relaxed_extended_json(input_bson input_length)
   ```
 
   **C implementation:** [bson.c:2453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2453)
@@ -2922,12 +2922,12 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_json_data_reader_ingest`](../../docs/core_catalog/bindings/document.lm2#L19403)
+- [`document.bson\bson_json_data_reader_ingest`](../../docs/core_catalog/bindings/document.lm2#L19403)
 
   **Call shape [`bson_json_data_reader_ingest`](../../docs/core_catalog/bindings/document.lm2#L19403):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_json_data_reader_ingest(input_reader input_data input_len)
+  document.bson\mongo_c_driver\bson_json_data_reader_ingest(input_reader input_data input_len)
   ```
 
   **C implementation:** [bson-json.c:2257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-json.c&lang=en#line-2257)
@@ -2940,12 +2940,12 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_json_opts_destroy`](../../docs/core_catalog/bindings/document.lm2#L21141)
+- [`document.bson\bson_json_opts_destroy`](../../docs/core_catalog/bindings/document.lm2#L21141)
 
   **Call shape [`bson_json_opts_destroy`](../../docs/core_catalog/bindings/document.lm2#L21141):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_json_opts_destroy(input_opts)
+  document.bson\mongo_c_driver\bson_json_opts_destroy(input_opts)
   ```
 
   **C implementation:** [bson-json.c:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-json.c&lang=en#line-419)
@@ -2958,12 +2958,12 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_json_opts_set_outermost_array`](../../docs/core_catalog/bindings/document.lm2#L19390)
+- [`document.bson\bson_json_opts_set_outermost_array`](../../docs/core_catalog/bindings/document.lm2#L19390)
 
   **Call shape [`bson_json_opts_set_outermost_array`](../../docs/core_catalog/bindings/document.lm2#L19390):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_json_opts_set_outermost_array(input_opts input_is_outermost_array)
+  document.bson\mongo_c_driver\bson_json_opts_set_outermost_array(input_opts input_is_outermost_array)
   ```
 
   **C implementation:** [bson-json.c:2213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-json.c&lang=en#line-2213)
@@ -2976,12 +2976,12 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_json_reader_destroy`](../../docs/core_catalog/bindings/document.lm2#L21150)
+- [`document.bson\bson_json_reader_destroy`](../../docs/core_catalog/bindings/document.lm2#L21150)
 
   **Call shape [`bson_json_reader_destroy`](../../docs/core_catalog/bindings/document.lm2#L21150):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_json_reader_destroy(input_reader)
+  document.bson\mongo_c_driver\bson_json_reader_destroy(input_reader)
   ```
 
   **C implementation:** [bson-json.c:2166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-json.c&lang=en#line-2166)
@@ -2994,12 +2994,12 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_json_reader_read`](../../docs/core_catalog/bindings/document.lm2#L19419)
+- [`document.bson\bson_json_reader_read`](../../docs/core_catalog/bindings/document.lm2#L19419)
 
   **Call shape [`bson_json_reader_read`](../../docs/core_catalog/bindings/document.lm2#L19419):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_json_reader_read(input_reader input_bson input_error)
+  document.bson\mongo_c_driver\bson_json_reader_read(input_reader input_bson input_error)
   ```
 
   **C implementation:** [bson-json.c:2040](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-json.c&lang=en#line-2040)
@@ -3012,12 +3012,12 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_reader_set_destroy_func`](../../docs/core_catalog/bindings/document.lm2#L19473)
+- [`document.bson\bson_reader_set_destroy_func`](../../docs/core_catalog/bindings/document.lm2#L19473)
 
   **Call shape [`bson_reader_set_destroy_func`](../../docs/core_catalog/bindings/document.lm2#L19473):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_reader_set_destroy_func(input_reader input_func)
+  document.bson\mongo_c_driver\bson_reader_set_destroy_func(input_reader input_func)
   ```
 
   **C implementation:** [bson-reader.c:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-reader.c&lang=en#line-366)
@@ -3030,12 +3030,12 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_reader_set_read_func`](../../docs/core_catalog/bindings/document.lm2#L19484)
+- [`document.bson\bson_reader_set_read_func`](../../docs/core_catalog/bindings/document.lm2#L19484)
 
   **Call shape [`bson_reader_set_read_func`](../../docs/core_catalog/bindings/document.lm2#L19484):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_reader_set_read_func(input_reader input_func)
+  document.bson\mongo_c_driver\bson_reader_set_read_func(input_reader input_func)
   ```
 
   **C implementation:** [bson-reader.c:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-reader.c&lang=en#line-335)
@@ -3048,12 +3048,12 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_utf8_escape_for_json`](../../docs/core_catalog/bindings/document.lm2#L18477)
+- [`document.bson\bson_utf8_escape_for_json`](../../docs/core_catalog/bindings/document.lm2#L18477)
 
   **Call shape [`bson_utf8_escape_for_json`](../../docs/core_catalog/bindings/document.lm2#L18477):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_utf8_escape_for_json(input_utf8 input_utf8_len)
+  document.bson\mongo_c_driver\bson_utf8_escape_for_json(input_utf8 input_utf8_len)
   ```
 
   <a id="worked-capi_938bc0703f6911dc"></a>
@@ -3062,7 +3062,7 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
   Save the address returned by `bson_utf8_escape_for_json` and check it before accessing the data.
 
   ```lm2
-  address :@char document\bson\mongo_c_driver\bson_utf8_escape_for_json(utf8 utf8_len)
+  address :@char document.bson\mongo_c_driver\bson_utf8_escape_for_json(utf8 utf8_len)
   hasAddress :int (address != 0)
   ```
 
@@ -3084,12 +3084,12 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 | --- | --- |
 | `oid`, `oid1`, `oid2`, `dec`, `str`, `string`, `len`, `length` | An ObjectId/Decimal128 and its text representation. ObjectId uses 24 hexadecimal characters; comparison functions take two OIDs. |
 
-- [`document\bson\bson_decimal128_from_string`](../../docs/core_catalog/bindings/document.lm2#L18490)
+- [`document.bson\bson_decimal128_from_string`](../../docs/core_catalog/bindings/document.lm2#L18490)
 
   **Call shape [`bson_decimal128_from_string`](../../docs/core_catalog/bindings/document.lm2#L18490):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_decimal128_from_string(input_string input_dec)
+  document.bson\mongo_c_driver\bson_decimal128_from_string(input_string input_dec)
   ```
 
   **C implementation:** [bson-decimal128.c:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-decimal128.c&lang=en#line-448)
@@ -3102,12 +3102,12 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_decimal128_from_string_w_len`](../../docs/core_catalog/bindings/document.lm2#L18465)
+- [`document.bson\bson_decimal128_from_string_w_len`](../../docs/core_catalog/bindings/document.lm2#L18465)
 
   **Call shape [`bson_decimal128_from_string_w_len`](../../docs/core_catalog/bindings/document.lm2#L18465):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_decimal128_from_string_w_len(input_string input_len input_dec)
+  document.bson\mongo_c_driver\bson_decimal128_from_string_w_len(input_string input_len input_dec)
   ```
 
   **C implementation:** [bson-decimal128.c:481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-decimal128.c&lang=en#line-481)
@@ -3120,12 +3120,12 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_decimal128_to_string`](../../docs/core_catalog/bindings/document.lm2#L20423)
+- [`document.bson\bson_decimal128_to_string`](../../docs/core_catalog/bindings/document.lm2#L20423)
 
   **Call shape [`bson_decimal128_to_string`](../../docs/core_catalog/bindings/document.lm2#L20423):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_decimal128_to_string(input_dec input_str)
+  document.bson\mongo_c_driver\bson_decimal128_to_string(input_dec input_str)
   ```
 
   **C implementation:** [bson-decimal128.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-decimal128.c&lang=en#line-131)
@@ -3138,12 +3138,12 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_oid_compare`](../../docs/core_catalog/bindings/document.lm2#L21483)
+- [`document.bson\bson_oid_compare`](../../docs/core_catalog/bindings/document.lm2#L21483)
 
   **Call shape [`bson_oid_compare`](../../docs/core_catalog/bindings/document.lm2#L21483):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_compare(input_oid1 input_oid2)
+  document.bson\mongo_c_driver\bson_oid_compare(input_oid1 input_oid2)
   ```
 
   **C implementation:** [bson-oid.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.c&lang=en#line-191)
@@ -3156,7 +3156,7 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_oid_compare_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21494)
+- [`document.bson\bson_oid_compare_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21494)
 
   bson_oid_compare_unsafe:
 
@@ -3166,7 +3166,7 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
   **Call shape [`bson_oid_compare_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21494):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_compare_unsafe(input_oid1 input_oid2)
+  document.bson\mongo_c_driver\bson_oid_compare_unsafe(input_oid1 input_oid2)
   ```
 
   **Implementation in header:** [bson-oid.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.h&lang=en#line-71) · [LMX adapter: document.lm2:21477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-21477)
@@ -3179,12 +3179,12 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_oid_equal`](../../docs/core_catalog/bindings/document.lm2#L21504)
+- [`document.bson\bson_oid_equal`](../../docs/core_catalog/bindings/document.lm2#L21504)
 
   **Call shape [`bson_oid_equal`](../../docs/core_catalog/bindings/document.lm2#L21504):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_equal(input_oid1 input_oid2)
+  document.bson\mongo_c_driver\bson_oid_equal(input_oid1 input_oid2)
   ```
 
   **C implementation:** [bson-oid.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.c&lang=en#line-202)
@@ -3197,7 +3197,7 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_oid_equal_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21514)
+- [`document.bson\bson_oid_equal_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21514)
 
   bson_oid_equal_unsafe:
 
@@ -3206,7 +3206,7 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
   **Call shape [`bson_oid_equal_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21514):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_equal_unsafe(input_oid1 input_oid2)
+  document.bson\mongo_c_driver\bson_oid_equal_unsafe(input_oid1 input_oid2)
   ```
 
   <a id="worked-capi_4c00eede778f1dfd"></a>
@@ -3216,7 +3216,7 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   ```lm2
   matches :int 0
-  flag :native_bool document\bson\mongo_c_driver\bson_oid_equal_unsafe(oid1 oid2)
+  flag :native_bool document.bson\mongo_c_driver\bson_oid_equal_unsafe(oid1 oid2)
   if: flag
       matches += 1
   ```
@@ -3233,12 +3233,12 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_oid_get_time_t`](../../docs/core_catalog/bindings/document.lm2#L21523)
+- [`document.bson\bson_oid_get_time_t`](../../docs/core_catalog/bindings/document.lm2#L21523)
 
   **Call shape [`bson_oid_get_time_t`](../../docs/core_catalog/bindings/document.lm2#L21523):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_get_time_t(input_oid)
+  document.bson\mongo_c_driver\bson_oid_get_time_t(input_oid)
   ```
 
   **C implementation:** [bson-oid.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.c&lang=en#line-125)
@@ -3251,7 +3251,7 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_oid_get_time_t_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21530)
+- [`document.bson\bson_oid_get_time_t_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21530)
 
   bson_oid_get_time_t_unsafe:
 
@@ -3260,7 +3260,7 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
   **Call shape [`bson_oid_get_time_t_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21530):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_get_time_t_unsafe(input_oid)
+  document.bson\mongo_c_driver\bson_oid_get_time_t_unsafe(input_oid)
   ```
 
   **Implementation in header:** [bson-oid.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.h&lang=en#line-232) · [LMX adapter: document.lm2:21518](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-21518)
@@ -3273,12 +3273,12 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_oid_hash`](../../docs/core_catalog/bindings/document.lm2#L21539)
+- [`document.bson\bson_oid_hash`](../../docs/core_catalog/bindings/document.lm2#L21539)
 
   **Call shape [`bson_oid_hash`](../../docs/core_catalog/bindings/document.lm2#L21539):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_hash(input_oid)
+  document.bson\mongo_c_driver\bson_oid_hash(input_oid)
   ```
 
   **C implementation:** [bson-oid.c:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.c&lang=en#line-182)
@@ -3291,7 +3291,7 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_oid_hash_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21549)
+- [`document.bson\bson_oid_hash_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21549)
 
   bson_oid_hash_unsafe:
 
@@ -3300,7 +3300,7 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
   **Call shape [`bson_oid_hash_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21549):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_hash_unsafe(input_oid)
+  document.bson\mongo_c_driver\bson_oid_hash_unsafe(input_oid)
   ```
 
   **Implementation in header:** [bson-oid.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.h&lang=en#line-109) · [LMX adapter: document.lm2:21534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-21534)
@@ -3313,12 +3313,12 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_oid_is_valid`](../../docs/core_catalog/bindings/document.lm2#L18555)
+- [`document.bson\bson_oid_is_valid`](../../docs/core_catalog/bindings/document.lm2#L18555)
 
   **Call shape [`bson_oid_is_valid`](../../docs/core_catalog/bindings/document.lm2#L18555):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_is_valid(input_str input_length)
+  document.bson\mongo_c_driver\bson_oid_is_valid(input_str input_length)
   ```
 
   **C implementation:** [bson-oid.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.c&lang=en#line-224)
@@ -3331,7 +3331,7 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_oid_parse_hex_char`](../../docs/core_catalog/bindings/document.lm2#L18184)
+- [`document.bson\bson_oid_parse_hex_char`](../../docs/core_catalog/bindings/document.lm2#L18184)
 
   bson_oid_parse_hex_char:
 
@@ -3340,7 +3340,7 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
   **Call shape [`bson_oid_parse_hex_char`](../../docs/core_catalog/bindings/document.lm2#L18184):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_parse_hex_char(input_hex)
+  document.bson\mongo_c_driver\bson_oid_parse_hex_char(input_hex)
   ```
 
   **Implementation in header:** [bson-oid.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.h&lang=en#line-152) · [LMX adapter: document.lm2:18175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-18175)
@@ -3353,12 +3353,12 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_oid_to_string`](../../docs/core_catalog/bindings/document.lm2#L20650)
+- [`document.bson\bson_oid_to_string`](../../docs/core_catalog/bindings/document.lm2#L20650)
 
   **Call shape [`bson_oid_to_string`](../../docs/core_catalog/bindings/document.lm2#L20650):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_to_string(input_oid input_str)
+  document.bson\mongo_c_driver\bson_oid_to_string(input_oid input_str)
   ```
 
   **C implementation:** [bson-oid.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.c&lang=en#line-134)
@@ -3377,12 +3377,12 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 | --- | --- |
 | `utf8`, `utf8_len`, `len`, `unichar`, `allow_null` | UTF-8 with its byte length, or one Unicode code point. allow_null permits a NUL byte inside the validated range. |
 
-- [`document\bson\bson_utf8_from_unichar`](../../docs/core_catalog/bindings/document.lm2#L18269)
+- [`document.bson\bson_utf8_from_unichar`](../../docs/core_catalog/bindings/document.lm2#L18269)
 
   **Call shape [`bson_utf8_from_unichar`](../../docs/core_catalog/bindings/document.lm2#L18269):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_utf8_from_unichar(input_unichar input_utf8 input_len)
+  document.bson\mongo_c_driver\bson_utf8_from_unichar(input_unichar input_utf8 input_len)
   ```
 
   **C implementation:** [bson-utf8.c:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-utf8.c&lang=en#line-358)
@@ -3395,12 +3395,12 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_utf8_get_char`](../../docs/core_catalog/bindings/document.lm2#L18222)
+- [`document.bson\bson_utf8_get_char`](../../docs/core_catalog/bindings/document.lm2#L18222)
 
   **Call shape [`bson_utf8_get_char`](../../docs/core_catalog/bindings/document.lm2#L18222):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_utf8_get_char(input_utf8)
+  document.bson\mongo_c_driver\bson_utf8_get_char(input_utf8)
   ```
 
   **C implementation:** [bson-utf8.c:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-utf8.c&lang=en#line-280)
@@ -3413,12 +3413,12 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_utf8_next_char`](../../docs/core_catalog/bindings/document.lm2#L18213)
+- [`document.bson\bson_utf8_next_char`](../../docs/core_catalog/bindings/document.lm2#L18213)
 
   **Call shape [`bson_utf8_next_char`](../../docs/core_catalog/bindings/document.lm2#L18213):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_utf8_next_char(input_utf8)
+  document.bson\mongo_c_driver\bson_utf8_next_char(input_utf8)
   ```
 
   **C implementation:** [bson-utf8.c:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-utf8.c&lang=en#line-321)
@@ -3431,12 +3431,12 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_utf8_validate`](../../docs/core_catalog/bindings/document.lm2#L18580)
+- [`document.bson\bson_utf8_validate`](../../docs/core_catalog/bindings/document.lm2#L18580)
 
   **Call shape [`bson_utf8_validate`](../../docs/core_catalog/bindings/document.lm2#L18580):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_utf8_validate(input_utf8 input_utf8_len input_allow_null)
+  document.bson\mongo_c_driver\bson_utf8_validate(input_utf8 input_utf8_len input_allow_null)
   ```
 
   <a id="worked-capi_8d00c5b16d2bf8be"></a>
@@ -3446,7 +3446,7 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   ```lm2
   matches :int 0
-  flag :native_bool document\bson\mongo_c_driver\bson_utf8_validate(utf8 utf8_len allow_null)
+  flag :native_bool document.bson\mongo_c_driver\bson_utf8_validate(utf8 utf8_len allow_null)
   if: flag
       matches += 1
   ```
@@ -3470,12 +3470,12 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 | `bson` | A BSON document, array builder, reader/writer or iterator. Iterators and nested builders work with their document’s storage. |
 | `view`, `v`, `value`, `key`, `vtable`, `error`, `domain`, `code` | A BSON value/view, lookup key or allocator table. Domain/code and format build a diagnostic error. |
 
-- [`document\bson\bson_context_get_default`](../../docs/core_catalog/bindings/document.lm2#L20999)
+- [`document.bson\bson_context_get_default`](../../docs/core_catalog/bindings/document.lm2#L20999)
 
   **Call shape [`bson_context_get_default`](../../docs/core_catalog/bindings/document.lm2#L20999):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_context_get_default()
+  document.bson\mongo_c_driver\bson_context_get_default()
   ```
 
   **C implementation:** [bson-context.c:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-context.c&lang=en#line-337)
@@ -3488,12 +3488,12 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_get_data`](../../docs/core_catalog/bindings/document.lm2#L21579)
+- [`document.bson\bson_get_data`](../../docs/core_catalog/bindings/document.lm2#L21579)
 
   **Call shape [`bson_get_data`](../../docs/core_catalog/bindings/document.lm2#L21579):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_get_data(input_bson)
+  document.bson\mongo_c_driver\bson_get_data(input_bson)
   ```
 
   **C implementation:** [bson.c:2320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2320)
@@ -3506,14 +3506,14 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_get_major_version`](../../docs/core_catalog/bindings/document.lm2#L20958)
+- [`document.bson\bson_get_major_version`](../../docs/core_catalog/bindings/document.lm2#L20958)
 
   bson_get_major_version:
 
   **Call shape [`bson_get_major_version`](../../docs/core_catalog/bindings/document.lm2#L20958):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_get_major_version()
+  document.bson\mongo_c_driver\bson_get_major_version()
   ```
 
   <details>
@@ -3533,14 +3533,14 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_get_micro_version`](../../docs/core_catalog/bindings/document.lm2#L20964)
+- [`document.bson\bson_get_micro_version`](../../docs/core_catalog/bindings/document.lm2#L20964)
 
   bson_get_micro_version:
 
   **Call shape [`bson_get_micro_version`](../../docs/core_catalog/bindings/document.lm2#L20964):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_get_micro_version()
+  document.bson\mongo_c_driver\bson_get_micro_version()
   ```
 
   <details>
@@ -3560,14 +3560,14 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_get_minor_version`](../../docs/core_catalog/bindings/document.lm2#L20970)
+- [`document.bson\bson_get_minor_version`](../../docs/core_catalog/bindings/document.lm2#L20970)
 
   bson_get_minor_version:
 
   **Call shape [`bson_get_minor_version`](../../docs/core_catalog/bindings/document.lm2#L20970):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_get_minor_version()
+  document.bson\mongo_c_driver\bson_get_minor_version()
   ```
 
   <details>
@@ -3587,7 +3587,7 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_get_monotonic_time`](../../docs/core_catalog/bindings/document.lm2#L20981)
+- [`document.bson\bson_get_monotonic_time`](../../docs/core_catalog/bindings/document.lm2#L20981)
 
   --------------------------------------------------------------------------
 
@@ -3601,7 +3601,7 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
   **Call shape [`bson_get_monotonic_time`](../../docs/core_catalog/bindings/document.lm2#L20981):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_get_monotonic_time()
+  document.bson\mongo_c_driver\bson_get_monotonic_time()
   ```
 
   <details>
@@ -3625,14 +3625,14 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_get_version`](../../docs/core_catalog/bindings/document.lm2#L20949)
+- [`document.bson\bson_get_version`](../../docs/core_catalog/bindings/document.lm2#L20949)
 
   bson_get_version:
 
   **Call shape [`bson_get_version`](../../docs/core_catalog/bindings/document.lm2#L20949):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_get_version()
+  document.bson\mongo_c_driver\bson_get_version()
   ```
 
   <a id="worked-capi_7ee1338abd8c6261"></a>
@@ -3641,7 +3641,7 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
   Save the address returned by `bson_get_version` and check it before accessing the data.
 
   ```lm2
-  const: address :@char document\bson\mongo_c_driver\bson_get_version()
+  const: address :@char document.bson\mongo_c_driver\bson_get_version()
   hasAddress :int (address != 0)
   ```
 
@@ -3664,12 +3664,12 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_has_field`](../../docs/core_catalog/bindings/document.lm2#L20726)
+- [`document.bson\bson_has_field`](../../docs/core_catalog/bindings/document.lm2#L20726)
 
   **Call shape [`bson_has_field`](../../docs/core_catalog/bindings/document.lm2#L20726):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_has_field(input_bson input_key)
+  document.bson\mongo_c_driver\bson_has_field(input_bson input_key)
   ```
 
   **C implementation:** [bson.c:2347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2347)
@@ -3682,12 +3682,12 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_is_power_of_two`](../../docs/core_catalog/bindings/document.lm2#L21713)
+- [`document.bson\bson_is_power_of_two`](../../docs/core_catalog/bindings/document.lm2#L21713)
 
   **Call shape [`bson_is_power_of_two`](../../docs/core_catalog/bindings/document.lm2#L21713):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_is_power_of_two(input_v)
+  document.bson\mongo_c_driver\bson_is_power_of_two(input_v)
   ```
 
   **Implementation in header:** [bson-types.h:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-types.h&lang=en#line-466) · [LMX adapter: document.lm2:21708](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-21708)
@@ -3700,7 +3700,7 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_mem_set_vtable`](../../docs/core_catalog/bindings/document.lm2#L21472)
+- [`document.bson\bson_mem_set_vtable`](../../docs/core_catalog/bindings/document.lm2#L21472)
 
   --------------------------------------------------------------------------
 
@@ -3714,7 +3714,7 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
   **Call shape [`bson_mem_set_vtable`](../../docs/core_catalog/bindings/document.lm2#L21472):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_mem_set_vtable(input_vtable)
+  document.bson\mongo_c_driver\bson_mem_set_vtable(input_vtable)
   ```
 
   <details>
@@ -3740,7 +3740,7 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_next_power_of_two`](../../docs/core_catalog/bindings/document.lm2#L21703)
+- [`document.bson\bson_next_power_of_two`](../../docs/core_catalog/bindings/document.lm2#L21703)
 
   bson_next_power_of_two:
 
@@ -3749,7 +3749,7 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
   **Call shape [`bson_next_power_of_two`](../../docs/core_catalog/bindings/document.lm2#L21703):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_next_power_of_two(input_v)
+  document.bson\mongo_c_driver\bson_next_power_of_two(input_v)
   ```
 
   **Implementation in header:** [bson-types.h:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-types.h&lang=en#line-448) · [LMX adapter: document.lm2:21695](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-21695)
@@ -3762,7 +3762,7 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_set_error`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a2e8e6ae5474efe1)
+- [`document.bson\bson_set_error`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a2e8e6ae5474efe1)
 
   **Call form `bson_set_error`:** variadic arguments require a finite typed specialization
 
@@ -3776,12 +3776,12 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_value_destroy`](../../docs/core_catalog/bindings/document.lm2#L21234)
+- [`document.bson\bson_value_destroy`](../../docs/core_catalog/bindings/document.lm2#L21234)
 
   **Call shape [`bson_value_destroy`](../../docs/core_catalog/bindings/document.lm2#L21234):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_value_destroy(input_value)
+  document.bson\mongo_c_driver\bson_value_destroy(input_value)
   ```
 
   **C implementation:** [bson-value.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-value.c&lang=en#line-152)
@@ -3794,14 +3794,14 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_vector_binary_view_impl_as_const`](../../docs/core_catalog/bindings/document.lm2#L18045)
+- [`document.bson\bson_vector_binary_view_impl_as_const`](../../docs/core_catalog/bindings/document.lm2#L18045)
 
   Implementation detail. Obtain a const reference from a non-const reference without re-validating.
 
   **Call shape [`bson_vector_binary_view_impl_as_const`](../../docs/core_catalog/bindings/document.lm2#L18045):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_binary_view_impl_as_const(input_view)
+  document.bson\mongo_c_driver\bson_vector_binary_view_impl_as_const(input_view)
   ```
 
   **Implementation in header:** [bson-vector.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=en#line-67) · [LMX adapter: document.lm2:18038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-18038)
@@ -3814,12 +3814,12 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_vector_float32_view_as_const`](../../docs/core_catalog/bindings/document.lm2#L18065)
+- [`document.bson\bson_vector_float32_view_as_const`](../../docs/core_catalog/bindings/document.lm2#L18065)
 
   **Call shape [`bson_vector_float32_view_as_const`](../../docs/core_catalog/bindings/document.lm2#L18065):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_float32_view_as_const(input_view)
+  document.bson\mongo_c_driver\bson_vector_float32_view_as_const(input_view)
   ```
 
   **Implementation in header:** [bson-vector.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=en#line-117) · [LMX adapter: document.lm2:18060](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-18060)
@@ -3832,12 +3832,12 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_vector_int8_view_as_const`](../../docs/core_catalog/bindings/document.lm2#L18103)
+- [`document.bson\bson_vector_int8_view_as_const`](../../docs/core_catalog/bindings/document.lm2#L18103)
 
   **Call shape [`bson_vector_int8_view_as_const`](../../docs/core_catalog/bindings/document.lm2#L18103):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_int8_view_as_const(input_view)
+  document.bson\mongo_c_driver\bson_vector_int8_view_as_const(input_view)
   ```
 
   **Implementation in header:** [bson-vector.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=en#line-109) · [LMX adapter: document.lm2:18098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-18098)
@@ -3850,12 +3850,12 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_vector_packed_bit_view_as_const`](../../docs/core_catalog/bindings/document.lm2#L18151)
+- [`document.bson\bson_vector_packed_bit_view_as_const`](../../docs/core_catalog/bindings/document.lm2#L18151)
 
   **Call shape [`bson_vector_packed_bit_view_as_const`](../../docs/core_catalog/bindings/document.lm2#L18151):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_view_as_const(input_view)
+  document.bson\mongo_c_driver\bson_vector_packed_bit_view_as_const(input_view)
   ```
 
   **Implementation in header:** [bson-vector.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=en#line-125) · [LMX adapter: document.lm2:18146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-18146)
@@ -3877,7 +3877,7 @@ Check whether the library for binary BSON documents belongs to the 2.x series.
 BsonSeriesTwo:
     return: int
     run:
-        major :int document\bson\mongo_c_driver\bson_get_major_version()
+        major :int document.bson\mongo_c_driver\bson_get_major_version()
         return: major = 2
 ```
 
@@ -3902,12 +3902,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 | `key`, `keylen`, `dotkey` | Field name and its byte length; key_length accepts −1 for NUL-terminated text. dotkey is a descendant-search path, and first_exclude begins the excluded-key list for copying. |
 | `descendant`, `child`, `visitor`, `data` | Descendant/child receives an iterator for a found/nested field. Visitor supplies type-specific callbacks, with data passed as user context. |
 
-- [`document\bson\bson_iter_find`](../../docs/core_catalog/bindings/document.lm2#L19148)
+- [`document.bson\bson_iter_find`](../../docs/core_catalog/bindings/document.lm2#L19148)
 
   **Call shape [`bson_iter_find`](../../docs/core_catalog/bindings/document.lm2#L19148):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_find(input_iter input_key)
+  document.bson\mongo_c_driver\bson_iter_find(input_iter input_key)
   ```
 
   **C implementation:** [bson-iter.c:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=en#line-338)
@@ -3920,12 +3920,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_find_case`](../../docs/core_catalog/bindings/document.lm2#L19154)
+- [`document.bson\bson_iter_find_case`](../../docs/core_catalog/bindings/document.lm2#L19154)
 
   **Call shape [`bson_iter_find_case`](../../docs/core_catalog/bindings/document.lm2#L19154):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_find_case(input_iter input_key)
+  document.bson\mongo_c_driver\bson_iter_find_case(input_iter input_key)
   ```
 
   **C implementation:** [bson-iter.c:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=en#line-367)
@@ -3938,12 +3938,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_find_descendant`](../../docs/core_catalog/bindings/document.lm2#L19183)
+- [`document.bson\bson_iter_find_descendant`](../../docs/core_catalog/bindings/document.lm2#L19183)
 
   **Call shape [`bson_iter_find_descendant`](../../docs/core_catalog/bindings/document.lm2#L19183):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_find_descendant(input_iter input_dotkey input_descendant)
+  document.bson\mongo_c_driver\bson_iter_find_descendant(input_iter input_dotkey input_descendant)
   ```
 
   **C implementation:** [bson-iter.c:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=en#line-402)
@@ -3956,12 +3956,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_find_w_len`](../../docs/core_catalog/bindings/document.lm2#L19168)
+- [`document.bson\bson_iter_find_w_len`](../../docs/core_catalog/bindings/document.lm2#L19168)
 
   **Call shape [`bson_iter_find_w_len`](../../docs/core_catalog/bindings/document.lm2#L19168):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_find_w_len(input_iter input_key input_keylen)
+  document.bson\mongo_c_driver\bson_iter_find_w_len(input_iter input_key input_keylen)
   ```
 
   **C implementation:** [bson-iter.c:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=en#line-297)
@@ -3974,12 +3974,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_key`](../../docs/core_catalog/bindings/document.lm2#L21309)
+- [`document.bson\bson_iter_key`](../../docs/core_catalog/bindings/document.lm2#L21309)
 
   **Call shape [`bson_iter_key`](../../docs/core_catalog/bindings/document.lm2#L21309):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_key(input_iter)
+  document.bson\mongo_c_driver\bson_iter_key(input_iter)
   ```
 
   **C implementation:** [bson-iter.c:455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=en#line-455)
@@ -3992,12 +3992,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_key_len`](../../docs/core_catalog/bindings/document.lm2#L21453)
+- [`document.bson\bson_iter_key_len`](../../docs/core_catalog/bindings/document.lm2#L21453)
 
   **Call shape [`bson_iter_key_len`](../../docs/core_catalog/bindings/document.lm2#L21453):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_key_len(input_iter)
+  document.bson\mongo_c_driver\bson_iter_key_len(input_iter)
   ```
 
   **C implementation:** [bson-iter.c:2576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=en#line-2576)
@@ -4010,7 +4010,7 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_key_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21316)
+- [`document.bson\bson_iter_key_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21316)
 
   bson_iter_key_unsafe:
 
@@ -4019,7 +4019,7 @@ An iterator points to one document field. Initialize it and move to a field befo
   **Call shape [`bson_iter_key_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21316):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_key_unsafe(input_iter)
+  document.bson\mongo_c_driver\bson_iter_key_unsafe(input_iter)
   ```
 
   **Implementation in header:** [bson-iter.h:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=en#line-365) · [LMX adapter: document.lm2:21303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-21303)
@@ -4032,12 +4032,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_next`](../../docs/core_catalog/bindings/document.lm2#L21112)
+- [`document.bson\bson_iter_next`](../../docs/core_catalog/bindings/document.lm2#L21112)
 
   **Call shape [`bson_iter_next`](../../docs/core_catalog/bindings/document.lm2#L21112):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_next(input_iter)
+  document.bson\mongo_c_driver\bson_iter_next(input_iter)
   ```
 
   <a id="worked-capi_dceece65b10dd4fa"></a>
@@ -4047,7 +4047,7 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   ```lm2
   matches :int 0
-  flag :native_bool document\bson\mongo_c_driver\bson_iter_next(iter)
+  flag :native_bool document.bson\mongo_c_driver\bson_iter_next(iter)
   if: flag
       matches += 1
   ```
@@ -4064,12 +4064,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_offset`](../../docs/core_catalog/bindings/document.lm2#L21132)
+- [`document.bson\bson_iter_offset`](../../docs/core_catalog/bindings/document.lm2#L21132)
 
   **Call shape [`bson_iter_offset`](../../docs/core_catalog/bindings/document.lm2#L21132):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_offset(input_iter)
+  document.bson\mongo_c_driver\bson_iter_offset(input_iter)
   ```
 
   **C implementation:** [bson-iter.c:2622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=en#line-2622)
@@ -4082,12 +4082,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_overwrite_binary`](../../docs/core_catalog/bindings/document.lm2#L19136)
+- [`document.bson\bson_iter_overwrite_binary`](../../docs/core_catalog/bindings/document.lm2#L19136)
 
   **Call shape [`bson_iter_overwrite_binary`](../../docs/core_catalog/bindings/document.lm2#L19136):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_overwrite_binary(input_iter input_subtype input_binary_len input_binary)
+  document.bson\mongo_c_driver\bson_iter_overwrite_binary(input_iter input_subtype input_binary_len input_binary)
   ```
 
   **C implementation:** [bson-iter.c:964](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=en#line-964)
@@ -4100,12 +4100,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_overwrite_bool`](../../docs/core_catalog/bindings/document.lm2#L19271)
+- [`document.bson\bson_iter_overwrite_bool`](../../docs/core_catalog/bindings/document.lm2#L19271)
 
   **Call shape [`bson_iter_overwrite_bool`](../../docs/core_catalog/bindings/document.lm2#L19271):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_overwrite_bool(input_iter input_value)
+  document.bson\mongo_c_driver\bson_iter_overwrite_bool(input_iter input_value)
   ```
 
   **C implementation:** [bson-iter.c:2306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=en#line-2306)
@@ -4118,12 +4118,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_overwrite_date_time`](../../docs/core_catalog/bindings/document.lm2#L19252)
+- [`document.bson\bson_iter_overwrite_date_time`](../../docs/core_catalog/bindings/document.lm2#L19252)
 
   **Call shape [`bson_iter_overwrite_date_time`](../../docs/core_catalog/bindings/document.lm2#L19252):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_overwrite_date_time(input_iter input_value)
+  document.bson\mongo_c_driver\bson_iter_overwrite_date_time(input_iter input_value)
   ```
 
   **C implementation:** [bson-iter.c:2341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=en#line-2341)
@@ -4136,12 +4136,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_overwrite_decimal128`](../../docs/core_catalog/bindings/document.lm2#L19284)
+- [`document.bson\bson_iter_overwrite_decimal128`](../../docs/core_catalog/bindings/document.lm2#L19284)
 
   **Call shape [`bson_iter_overwrite_decimal128`](../../docs/core_catalog/bindings/document.lm2#L19284):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_overwrite_decimal128(input_iter input_value)
+  document.bson\mongo_c_driver\bson_iter_overwrite_decimal128(input_iter input_value)
   ```
 
   **C implementation:** [bson-iter.c:2455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=en#line-2455)
@@ -4154,12 +4154,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_overwrite_double`](../../docs/core_catalog/bindings/document.lm2#L19228)
+- [`document.bson\bson_iter_overwrite_double`](../../docs/core_catalog/bindings/document.lm2#L19228)
 
   **Call shape [`bson_iter_overwrite_double`](../../docs/core_catalog/bindings/document.lm2#L19228):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_overwrite_double(input_iter input_value)
+  document.bson\mongo_c_driver\bson_iter_overwrite_double(input_iter input_value)
   ```
 
   **C implementation:** [bson-iter.c:2427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=en#line-2427)
@@ -4172,12 +4172,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_overwrite_int32`](../../docs/core_catalog/bindings/document.lm2#L19240)
+- [`document.bson\bson_iter_overwrite_int32`](../../docs/core_catalog/bindings/document.lm2#L19240)
 
   **Call shape [`bson_iter_overwrite_int32`](../../docs/core_catalog/bindings/document.lm2#L19240):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_overwrite_int32(input_iter input_value)
+  document.bson\mongo_c_driver\bson_iter_overwrite_int32(input_iter input_value)
   ```
 
   **C implementation:** [bson-iter.c:2369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=en#line-2369)
@@ -4190,12 +4190,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_overwrite_int64`](../../docs/core_catalog/bindings/document.lm2#L19259)
+- [`document.bson\bson_iter_overwrite_int64`](../../docs/core_catalog/bindings/document.lm2#L19259)
 
   **Call shape [`bson_iter_overwrite_int64`](../../docs/core_catalog/bindings/document.lm2#L19259):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_overwrite_int64(input_iter input_value)
+  document.bson\mongo_c_driver\bson_iter_overwrite_int64(input_iter input_value)
   ```
 
   **C implementation:** [bson-iter.c:2398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=en#line-2398)
@@ -4208,12 +4208,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_overwrite_oid`](../../docs/core_catalog/bindings/document.lm2#L19296)
+- [`document.bson\bson_iter_overwrite_oid`](../../docs/core_catalog/bindings/document.lm2#L19296)
 
   **Call shape [`bson_iter_overwrite_oid`](../../docs/core_catalog/bindings/document.lm2#L19296):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_overwrite_oid(input_iter input_value)
+  document.bson\mongo_c_driver\bson_iter_overwrite_oid(input_iter input_value)
   ```
 
   **C implementation:** [bson-iter.c:2318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=en#line-2318)
@@ -4226,12 +4226,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_overwrite_timestamp`](../../docs/core_catalog/bindings/document.lm2#L19378)
+- [`document.bson\bson_iter_overwrite_timestamp`](../../docs/core_catalog/bindings/document.lm2#L19378)
 
   **Call shape [`bson_iter_overwrite_timestamp`](../../docs/core_catalog/bindings/document.lm2#L19378):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_overwrite_timestamp(input_iter input_timestamp input_increment)
+  document.bson\mongo_c_driver\bson_iter_overwrite_timestamp(input_iter input_timestamp input_increment)
   ```
 
   **C implementation:** [bson-iter.c:2329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=en#line-2329)
@@ -4244,12 +4244,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_recurse`](../../docs/core_catalog/bindings/document.lm2#L20478)
+- [`document.bson\bson_iter_recurse`](../../docs/core_catalog/bindings/document.lm2#L20478)
 
   **Call shape [`bson_iter_recurse`](../../docs/core_catalog/bindings/document.lm2#L20478):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_recurse(input_iter input_child)
+  document.bson\mongo_c_driver\bson_iter_recurse(input_iter input_child)
   ```
 
   **C implementation:** [bson-iter.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=en#line-155)
@@ -4262,12 +4262,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_type`](../../docs/core_catalog/bindings/document.lm2#L21292)
+- [`document.bson\bson_iter_type`](../../docs/core_catalog/bindings/document.lm2#L21292)
 
   **Call shape [`bson_iter_type`](../../docs/core_catalog/bindings/document.lm2#L21292):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_type(input_iter)
+  document.bson\mongo_c_driver\bson_iter_type(input_iter)
   ```
 
   **C implementation:** [bson-iter.c:481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=en#line-481)
@@ -4280,7 +4280,7 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_type_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21299)
+- [`document.bson\bson_iter_type_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21299)
 
   bson_iter_type_unsafe:
 
@@ -4289,7 +4289,7 @@ An iterator points to one document field. Initialize it and move to a field befo
   **Call shape [`bson_iter_type_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21299):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_type_unsafe(input_iter)
+  document.bson\mongo_c_driver\bson_iter_type_unsafe(input_iter)
   ```
 
   **Implementation in header:** [bson-iter.h:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=en#line-500) · [LMX adapter: document.lm2:21286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-21286)
@@ -4302,12 +4302,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_visit_all`](../../docs/core_catalog/bindings/document.lm2#L19365)
+- [`document.bson\bson_iter_visit_all`](../../docs/core_catalog/bindings/document.lm2#L19365)
 
   **Call shape [`bson_iter_visit_all`](../../docs/core_catalog/bindings/document.lm2#L19365):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_visit_all(input_iter input_visitor input_data)
+  document.bson\mongo_c_driver\bson_iter_visit_all(input_iter input_visitor input_data)
   ```
 
   **C implementation:** [bson-iter.c:2016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=en#line-2016)
@@ -4328,12 +4328,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 | `length`, `array_len`, `array`, `document_len`, `document`, `binary_len`, `binary`, `subtype` | Locations for the read value and its length. Array, document, binary and scope ranges refer to BSON data and share the document’s lifetime. |
 | `view_out`, `dec`, `tv`, `collection_len`, `collection`, `timestamp`, `increment`, `iter_a` | A vector view, Decimal128, time or components of a special value; iter_a/iter_b selects two binary values for equality testing. |
 
-- [`document\bson\bson_iter_array`](../../docs/core_catalog/bindings/document.lm2#L20600)
+- [`document.bson\bson_iter_array`](../../docs/core_catalog/bindings/document.lm2#L20600)
 
   **Call shape [`bson_iter_array`](../../docs/core_catalog/bindings/document.lm2#L20600):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_array(input_iter input_array_len input_array)
+  document.bson\mongo_c_driver\bson_iter_array(input_iter input_array_len input_array)
   ```
 
   **C implementation:** [bson-iter.c:1968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=en#line-1968)
@@ -4346,12 +4346,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_as_bool`](../../docs/core_catalog/bindings/document.lm2#L21396)
+- [`document.bson\bson_iter_as_bool`](../../docs/core_catalog/bindings/document.lm2#L21396)
 
   **Call shape [`bson_iter_as_bool`](../../docs/core_catalog/bindings/document.lm2#L21396):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_as_bool(input_iter)
+  document.bson\mongo_c_driver\bson_iter_as_bool(input_iter)
   ```
 
   **C implementation:** [bson-iter.c:1123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=en#line-1123)
@@ -4364,12 +4364,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_as_double`](../../docs/core_catalog/bindings/document.lm2#L21326)
+- [`document.bson\bson_iter_as_double`](../../docs/core_catalog/bindings/document.lm2#L21326)
 
   **Call shape [`bson_iter_as_double`](../../docs/core_catalog/bindings/document.lm2#L21326):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_as_double(input_iter)
+  document.bson\mongo_c_driver\bson_iter_as_double(input_iter)
   ```
 
   **C implementation:** [bson-iter.c:1197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=en#line-1197)
@@ -4382,12 +4382,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_as_int64`](../../docs/core_catalog/bindings/document.lm2#L21367)
+- [`document.bson\bson_iter_as_int64`](../../docs/core_catalog/bindings/document.lm2#L21367)
 
   **Call shape [`bson_iter_as_int64`](../../docs/core_catalog/bindings/document.lm2#L21367):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_as_int64(input_iter)
+  document.bson\mongo_c_driver\bson_iter_as_int64(input_iter)
   ```
 
   **C implementation:** [bson-iter.c:1296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=en#line-1296)
@@ -4400,12 +4400,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_binary`](../../docs/core_catalog/bindings/document.lm2#L20493)
+- [`document.bson\bson_iter_binary`](../../docs/core_catalog/bindings/document.lm2#L20493)
 
   **Call shape [`bson_iter_binary`](../../docs/core_catalog/bindings/document.lm2#L20493):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_binary(input_iter input_subtype input_binary_len input_binary)
+  document.bson\mongo_c_driver\bson_iter_binary(input_iter input_subtype input_binary_len input_binary)
   ```
 
   **C implementation:** [bson-iter.c:886](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=en#line-886)
@@ -4418,12 +4418,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_binary_equal`](../../docs/core_catalog/bindings/document.lm2#L21273)
+- [`document.bson\bson_iter_binary_equal`](../../docs/core_catalog/bindings/document.lm2#L21273)
 
   **Call shape [`bson_iter_binary_equal`](../../docs/core_catalog/bindings/document.lm2#L21273):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_binary_equal(input_iter_a input_iter_b)
+  document.bson\mongo_c_driver\bson_iter_binary_equal(input_iter_a input_iter_b)
   ```
 
   **C implementation:** [bson-iter.c:1055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=en#line-1055)
@@ -4436,12 +4436,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_binary_subtype`](../../docs/core_catalog/bindings/document.lm2#L21282)
+- [`document.bson\bson_iter_binary_subtype`](../../docs/core_catalog/bindings/document.lm2#L21282)
 
   **Call shape [`bson_iter_binary_subtype`](../../docs/core_catalog/bindings/document.lm2#L21282):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_binary_subtype(input_iter)
+  document.bson\mongo_c_driver\bson_iter_binary_subtype(input_iter)
   ```
 
   **C implementation:** [bson-iter.c:1025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=en#line-1025)
@@ -4454,12 +4454,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_bool`](../../docs/core_catalog/bindings/document.lm2#L21402)
+- [`document.bson\bson_iter_bool`](../../docs/core_catalog/bindings/document.lm2#L21402)
 
   **Call shape [`bson_iter_bool`](../../docs/core_catalog/bindings/document.lm2#L21402):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_bool(input_iter)
+  document.bson\mongo_c_driver\bson_iter_bool(input_iter)
   ```
 
   **C implementation:** [bson-iter.c:1090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=en#line-1090)
@@ -4472,7 +4472,7 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_bool_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21409)
+- [`document.bson\bson_iter_bool_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21409)
 
   bson_iter_bool_unsafe:
 
@@ -4481,7 +4481,7 @@ An iterator points to one document field. Initialize it and move to a field befo
   **Call shape [`bson_iter_bool_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21409):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_bool_unsafe(input_iter)
+  document.bson\mongo_c_driver\bson_iter_bool_unsafe(input_iter)
   ```
 
   <a id="worked-capi_bea4310726c3eb09"></a>
@@ -4491,7 +4491,7 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   ```lm2
   matches :int 0
-  flag :native_bool document\bson\mongo_c_driver\bson_iter_bool_unsafe(iter)
+  flag :native_bool document.bson\mongo_c_driver\bson_iter_bool_unsafe(iter)
   if: flag
       matches += 1
   ```
@@ -4508,12 +4508,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_code`](../../docs/core_catalog/bindings/document.lm2#L20539)
+- [`document.bson\bson_iter_code`](../../docs/core_catalog/bindings/document.lm2#L20539)
 
   **Call shape [`bson_iter_code`](../../docs/core_catalog/bindings/document.lm2#L20539):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_code(input_iter input_length)
+  document.bson\mongo_c_driver\bson_iter_code(input_iter input_length)
   ```
 
   **C implementation:** [bson-iter.c:1525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=en#line-1525)
@@ -4526,7 +4526,7 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_code_unsafe`](../../docs/core_catalog/bindings/document.lm2#L20548)
+- [`document.bson\bson_iter_code_unsafe`](../../docs/core_catalog/bindings/document.lm2#L20548)
 
   bson_iter_code_unsafe:
 
@@ -4535,7 +4535,7 @@ An iterator points to one document field. Initialize it and move to a field befo
   **Call shape [`bson_iter_code_unsafe`](../../docs/core_catalog/bindings/document.lm2#L20548):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_code_unsafe(input_iter input_length)
+  document.bson\mongo_c_driver\bson_iter_code_unsafe(input_iter input_length)
   ```
 
   **Implementation in header:** [bson-iter.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=en#line-151) · [LMX adapter: document.lm2:20532](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-20532)
@@ -4548,12 +4548,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_codewscope`](../../docs/core_catalog/bindings/document.lm2#L20639)
+- [`document.bson\bson_iter_codewscope`](../../docs/core_catalog/bindings/document.lm2#L20639)
 
   **Call shape [`bson_iter_codewscope`](../../docs/core_catalog/bindings/document.lm2#L20639):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_codewscope(input_iter input_length input_scope_len input_scope)
+  document.bson\mongo_c_driver\bson_iter_codewscope(input_iter input_length input_scope_len input_scope)
   ```
 
   **C implementation:** [bson-iter.c:1574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=en#line-1574)
@@ -4566,12 +4566,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_date_time`](../../docs/core_catalog/bindings/document.lm2#L21373)
+- [`document.bson\bson_iter_date_time`](../../docs/core_catalog/bindings/document.lm2#L21373)
 
   **Call shape [`bson_iter_date_time`](../../docs/core_catalog/bindings/document.lm2#L21373):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_date_time(input_iter)
+  document.bson\mongo_c_driver\bson_iter_date_time(input_iter)
   ```
 
   **C implementation:** [bson-iter.c:1738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=en#line-1738)
@@ -4584,12 +4584,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_dbpointer`](../../docs/core_catalog/bindings/document.lm2#L20587)
+- [`document.bson\bson_iter_dbpointer`](../../docs/core_catalog/bindings/document.lm2#L20587)
 
   **Call shape [`bson_iter_dbpointer`](../../docs/core_catalog/bindings/document.lm2#L20587):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_dbpointer(input_iter input_collection_len input_collection input_oid)
+  document.bson\mongo_c_driver\bson_iter_dbpointer(input_iter input_collection_len input_collection input_oid)
   ```
 
   **C implementation:** [bson-iter.c:1641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=en#line-1641)
@@ -4602,12 +4602,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_decimal128`](../../docs/core_catalog/bindings/document.lm2#L20450)
+- [`document.bson\bson_iter_decimal128`](../../docs/core_catalog/bindings/document.lm2#L20450)
 
   **Call shape [`bson_iter_decimal128`](../../docs/core_catalog/bindings/document.lm2#L20450):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_decimal128(input_iter input_dec)
+  document.bson\mongo_c_driver\bson_iter_decimal128(input_iter input_dec)
   ```
 
   **C implementation:** [bson-iter.c:1334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=en#line-1334)
@@ -4620,7 +4620,7 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_decimal128_unsafe`](../../docs/core_catalog/bindings/document.lm2#L20464)
+- [`document.bson\bson_iter_decimal128_unsafe`](../../docs/core_catalog/bindings/document.lm2#L20464)
 
   bson_iter_decimal128_unsafe:
 
@@ -4629,7 +4629,7 @@ An iterator points to one document field. Initialize it and move to a field befo
   **Call shape [`bson_iter_decimal128_unsafe`](../../docs/core_catalog/bindings/document.lm2#L20464):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_decimal128_unsafe(input_iter input_dec)
+  document.bson\mongo_c_driver\bson_iter_decimal128_unsafe(input_iter input_dec)
   ```
 
   **Implementation in header:** [bson-iter.h:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=en#line-334) · [LMX adapter: document.lm2:20454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-20454)
@@ -4642,12 +4642,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_document`](../../docs/core_catalog/bindings/document.lm2#L20612)
+- [`document.bson\bson_iter_document`](../../docs/core_catalog/bindings/document.lm2#L20612)
 
   **Call shape [`bson_iter_document`](../../docs/core_catalog/bindings/document.lm2#L20612):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_document(input_iter input_document_len input_document)
+  document.bson\mongo_c_driver\bson_iter_document(input_iter input_document_len input_document)
   ```
 
   **C implementation:** [bson-iter.c:1907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=en#line-1907)
@@ -4660,12 +4660,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_double`](../../docs/core_catalog/bindings/document.lm2#L21332)
+- [`document.bson\bson_iter_double`](../../docs/core_catalog/bindings/document.lm2#L21332)
 
   **Call shape [`bson_iter_double`](../../docs/core_catalog/bindings/document.lm2#L21332):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_double(input_iter)
+  document.bson\mongo_c_driver\bson_iter_double(input_iter)
   ```
 
   **C implementation:** [bson-iter.c:1164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=en#line-1164)
@@ -4678,7 +4678,7 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_double_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21340)
+- [`document.bson\bson_iter_double_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21340)
 
   bson_iter_double_unsafe:
 
@@ -4687,7 +4687,7 @@ An iterator points to one document field. Initialize it and move to a field befo
   **Call shape [`bson_iter_double_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21340):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_double_unsafe(input_iter)
+  document.bson\mongo_c_driver\bson_iter_double_unsafe(input_iter)
   ```
 
   **Implementation in header:** [bson-iter.h:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=en#line-187) · [LMX adapter: document.lm2:21320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-21320)
@@ -4700,12 +4700,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_dup_utf8`](../../docs/core_catalog/bindings/document.lm2#L20572)
+- [`document.bson\bson_iter_dup_utf8`](../../docs/core_catalog/bindings/document.lm2#L20572)
 
   **Call shape [`bson_iter_dup_utf8`](../../docs/core_catalog/bindings/document.lm2#L20572):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_dup_utf8(input_iter input_length)
+  document.bson\mongo_c_driver\bson_iter_dup_utf8(input_iter input_length)
   ```
 
   **C implementation:** [bson-iter.c:1479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=en#line-1479)
@@ -4718,12 +4718,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_int32`](../../docs/core_catalog/bindings/document.lm2#L21350)
+- [`document.bson\bson_iter_int32`](../../docs/core_catalog/bindings/document.lm2#L21350)
 
   **Call shape [`bson_iter_int32`](../../docs/core_catalog/bindings/document.lm2#L21350):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_int32(input_iter)
+  document.bson\mongo_c_driver\bson_iter_int32(input_iter)
   ```
 
   **C implementation:** [bson-iter.c:1233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=en#line-1233)
@@ -4736,7 +4736,7 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_int32_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21357)
+- [`document.bson\bson_iter_int32_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21357)
 
   bson_iter_int32_unsafe:
 
@@ -4745,7 +4745,7 @@ An iterator points to one document field. Initialize it and move to a field befo
   **Call shape [`bson_iter_int32_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21357):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_int32_unsafe(input_iter)
+  document.bson\mongo_c_driver\bson_iter_int32_unsafe(input_iter)
   ```
 
   **Implementation in header:** [bson-iter.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=en#line-233) · [LMX adapter: document.lm2:21344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-21344)
@@ -4758,12 +4758,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_int64`](../../docs/core_catalog/bindings/document.lm2#L21379)
+- [`document.bson\bson_iter_int64`](../../docs/core_catalog/bindings/document.lm2#L21379)
 
   **Call shape [`bson_iter_int64`](../../docs/core_catalog/bindings/document.lm2#L21379):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_int64(input_iter)
+  document.bson\mongo_c_driver\bson_iter_int64(input_iter)
   ```
 
   **C implementation:** [bson-iter.c:1262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=en#line-1262)
@@ -4776,7 +4776,7 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_int64_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21386)
+- [`document.bson\bson_iter_int64_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21386)
 
   bson_iter_int64_unsafe:
 
@@ -4785,7 +4785,7 @@ An iterator points to one document field. Initialize it and move to a field befo
   **Call shape [`bson_iter_int64_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21386):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_int64_unsafe(input_iter)
+  document.bson\mongo_c_driver\bson_iter_int64_unsafe(input_iter)
   ```
 
   **Implementation in header:** [bson-iter.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=en#line-265) · [LMX adapter: document.lm2:21361](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-21361)
@@ -4798,12 +4798,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_oid`](../../docs/core_catalog/bindings/document.lm2#L21419)
+- [`document.bson\bson_iter_oid`](../../docs/core_catalog/bindings/document.lm2#L21419)
 
   **Call shape [`bson_iter_oid`](../../docs/core_catalog/bindings/document.lm2#L21419):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_oid(input_iter)
+  document.bson\mongo_c_driver\bson_iter_oid(input_iter)
   ```
 
   **C implementation:** [bson-iter.c:1366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=en#line-1366)
@@ -4816,7 +4816,7 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_oid_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21426)
+- [`document.bson\bson_iter_oid_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21426)
 
   bson_iter_oid_unsafe:
 
@@ -4825,7 +4825,7 @@ An iterator points to one document field. Initialize it and move to a field befo
   **Call shape [`bson_iter_oid_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21426):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_oid_unsafe(input_iter)
+  document.bson\mongo_c_driver\bson_iter_oid_unsafe(input_iter)
   ```
 
   **Implementation in header:** [bson-iter.h:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=en#line-313) · [LMX adapter: document.lm2:21413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-21413)
@@ -4838,12 +4838,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_regex`](../../docs/core_catalog/bindings/document.lm2#L20436)
+- [`document.bson\bson_iter_regex`](../../docs/core_catalog/bindings/document.lm2#L20436)
 
   **Call shape [`bson_iter_regex`](../../docs/core_catalog/bindings/document.lm2#L20436):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_regex(input_iter input_options)
+  document.bson\mongo_c_driver\bson_iter_regex(input_iter input_options)
   ```
 
   **C implementation:** [bson-iter.c:1396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=en#line-1396)
@@ -4856,12 +4856,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_symbol`](../../docs/core_catalog/bindings/document.lm2#L20554)
+- [`document.bson\bson_iter_symbol`](../../docs/core_catalog/bindings/document.lm2#L20554)
 
   **Call shape [`bson_iter_symbol`](../../docs/core_catalog/bindings/document.lm2#L20554):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_symbol(input_iter input_length)
+  document.bson\mongo_c_driver\bson_iter_symbol(input_iter input_length)
   ```
 
   **C implementation:** [bson-iter.c:1699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=en#line-1699)
@@ -4874,12 +4874,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_time_t`](../../docs/core_catalog/bindings/document.lm2#L21436)
+- [`document.bson\bson_iter_time_t`](../../docs/core_catalog/bindings/document.lm2#L21436)
 
   **Call shape [`bson_iter_time_t`](../../docs/core_catalog/bindings/document.lm2#L21436):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_time_t(input_iter)
+  document.bson\mongo_c_driver\bson_iter_time_t(input_iter)
   ```
 
   **C implementation:** [bson-iter.c:1768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=en#line-1768)
@@ -4892,7 +4892,7 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_time_t_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21443)
+- [`document.bson\bson_iter_time_t_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21443)
 
   bson_iter_time_t_unsafe:
 
@@ -4902,7 +4902,7 @@ An iterator points to one document field. Initialize it and move to a field befo
   **Call shape [`bson_iter_time_t_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21443):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_time_t_unsafe(input_iter)
+  document.bson\mongo_c_driver\bson_iter_time_t_unsafe(input_iter)
   ```
 
   **Implementation in header:** [bson-iter.h:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=en#line-416) · [LMX adapter: document.lm2:21430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-21430)
@@ -4915,12 +4915,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_timestamp`](../../docs/core_catalog/bindings/document.lm2#L20624)
+- [`document.bson\bson_iter_timestamp`](../../docs/core_catalog/bindings/document.lm2#L20624)
 
   **Call shape [`bson_iter_timestamp`](../../docs/core_catalog/bindings/document.lm2#L20624):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_timestamp(input_iter input_timestamp input_increment)
+  document.bson\mongo_c_driver\bson_iter_timestamp(input_iter input_timestamp input_increment)
   ```
 
   **C implementation:** [bson-iter.c:1803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=en#line-1803)
@@ -4933,12 +4933,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_timeval`](../../docs/core_catalog/bindings/document.lm2#L20520)
+- [`document.bson\bson_iter_timeval`](../../docs/core_catalog/bindings/document.lm2#L20520)
 
   **Call shape [`bson_iter_timeval`](../../docs/core_catalog/bindings/document.lm2#L20520):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_timeval(input_iter input_tv)
+  document.bson\mongo_c_driver\bson_iter_timeval(input_iter input_tv)
   ```
 
   **C implementation:** [bson-iter.c:1849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=en#line-1849)
@@ -4951,14 +4951,14 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_timeval_unsafe`](../../docs/core_catalog/bindings/document.lm2#L20527)
+- [`document.bson\bson_iter_timeval_unsafe`](../../docs/core_catalog/bindings/document.lm2#L20527)
 
   bson_iter_timeval_unsafe:
 
   **Call shape [`bson_iter_timeval_unsafe`](../../docs/core_catalog/bindings/document.lm2#L20527):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_timeval_unsafe(input_iter input_tv)
+  document.bson\mongo_c_driver\bson_iter_timeval_unsafe(input_iter input_tv)
   ```
 
   **Implementation in header:** [bson-iter.h:434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=en#line-434) · [LMX adapter: document.lm2:20513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-20513)
@@ -4971,12 +4971,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_utf8`](../../docs/core_catalog/bindings/document.lm2#L20560)
+- [`document.bson\bson_iter_utf8`](../../docs/core_catalog/bindings/document.lm2#L20560)
 
   **Call shape [`bson_iter_utf8`](../../docs/core_catalog/bindings/document.lm2#L20560):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_utf8(input_iter input_length)
+  document.bson\mongo_c_driver\bson_iter_utf8(input_iter input_length)
   ```
 
   **C implementation:** [bson-iter.c:1439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=en#line-1439)
@@ -4989,14 +4989,14 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_utf8_len_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21461)
+- [`document.bson\bson_iter_utf8_len_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21461)
 
   bson_iter_utf8_len_unsafe:
 
   **Call shape [`bson_iter_utf8_len_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21461):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_utf8_len_unsafe(input_iter)
+  document.bson\mongo_c_driver\bson_iter_utf8_len_unsafe(input_iter)
   ```
 
   **Implementation in header:** [bson-iter.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=en#line-104) · [LMX adapter: document.lm2:21447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-21447)
@@ -5009,7 +5009,7 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_utf8_unsafe`](../../docs/core_catalog/bindings/document.lm2#L20508)
+- [`document.bson\bson_iter_utf8_unsafe`](../../docs/core_catalog/bindings/document.lm2#L20508)
 
   bson_iter_utf8_unsafe:
 
@@ -5018,7 +5018,7 @@ An iterator points to one document field. Initialize it and move to a field befo
   **Call shape [`bson_iter_utf8_unsafe`](../../docs/core_catalog/bindings/document.lm2#L20508):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_utf8_unsafe(input_iter input_length)
+  document.bson\mongo_c_driver\bson_iter_utf8_unsafe(input_iter input_length)
   ```
 
   <details>
@@ -5038,12 +5038,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_iter_value`](../../docs/core_catalog/bindings/document.lm2#L21122)
+- [`document.bson\bson_iter_value`](../../docs/core_catalog/bindings/document.lm2#L21122)
 
   **Call shape [`bson_iter_value`](../../docs/core_catalog/bindings/document.lm2#L21122):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_value(input_iter)
+  document.bson\mongo_c_driver\bson_iter_value(input_iter)
   ```
 
   **C implementation:** [bson-iter.c:2489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=en#line-2489)
@@ -5056,12 +5056,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_vector_float32_const_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L20233)
+- [`document.bson\bson_vector_float32_const_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L20233)
 
   **Call shape [`bson_vector_float32_const_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L20233):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_float32_const_view_from_iter(input_view_out input_iter)
+  document.bson\mongo_c_driver\bson_vector_float32_const_view_from_iter(input_view_out input_iter)
   ```
 
   **C implementation:** [bson-vector.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=en#line-246)
@@ -5074,12 +5074,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_vector_float32_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L20246)
+- [`document.bson\bson_vector_float32_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L20246)
 
   **Call shape [`bson_vector_float32_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L20246):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_float32_view_from_iter(input_view_out input_iter)
+  document.bson\mongo_c_driver\bson_vector_float32_view_from_iter(input_view_out input_iter)
   ```
 
   **C implementation:** [bson-vector.c:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=en#line-231)
@@ -5092,12 +5092,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_vector_int8_const_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L20288)
+- [`document.bson\bson_vector_int8_const_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L20288)
 
   **Call shape [`bson_vector_int8_const_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L20288):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_int8_const_view_from_iter(input_view_out input_iter)
+  document.bson\mongo_c_driver\bson_vector_int8_const_view_from_iter(input_view_out input_iter)
   ```
 
   **C implementation:** [bson-vector.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=en#line-215)
@@ -5110,12 +5110,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_vector_int8_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L20301)
+- [`document.bson\bson_vector_int8_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L20301)
 
   **Call shape [`bson_vector_int8_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L20301):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_int8_view_from_iter(input_view_out input_iter)
+  document.bson\mongo_c_driver\bson_vector_int8_view_from_iter(input_view_out input_iter)
   ```
 
   **C implementation:** [bson-vector.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=en#line-200)
@@ -5128,12 +5128,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_vector_packed_bit_const_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L20343)
+- [`document.bson\bson_vector_packed_bit_const_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L20343)
 
   **Call shape [`bson_vector_packed_bit_const_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L20343):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_from_iter(input_view_out input_iter)
+  document.bson\mongo_c_driver\bson_vector_packed_bit_const_view_from_iter(input_view_out input_iter)
   ```
 
   **C implementation:** [bson-vector.c:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=en#line-278)
@@ -5146,12 +5146,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_vector_packed_bit_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L20356)
+- [`document.bson\bson_vector_packed_bit_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L20356)
 
   **Call shape [`bson_vector_packed_bit_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L20356):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_view_from_iter(input_view_out input_iter)
+  document.bson\mongo_c_driver\bson_vector_packed_bit_view_from_iter(input_view_out input_iter)
   ```
 
   **C implementation:** [bson-vector.c:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=en#line-263)
@@ -5164,12 +5164,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_writer_begin`](../../docs/core_catalog/bindings/document.lm2#L20382)
+- [`document.bson\bson_writer_begin`](../../docs/core_catalog/bindings/document.lm2#L20382)
 
   **Call shape [`bson_writer_begin`](../../docs/core_catalog/bindings/document.lm2#L20382):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_writer_begin(input_writer input_bson)
+  document.bson\mongo_c_driver\bson_writer_begin(input_writer input_bson)
   ```
 
   **C implementation:** [bson-writer.c:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-writer.c&lang=en#line-160)
@@ -5182,12 +5182,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_writer_destroy`](../../docs/core_catalog/bindings/document.lm2#L21252)
+- [`document.bson\bson_writer_destroy`](../../docs/core_catalog/bindings/document.lm2#L21252)
 
   **Call shape [`bson_writer_destroy`](../../docs/core_catalog/bindings/document.lm2#L21252):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_writer_destroy(input_writer)
+  document.bson\mongo_c_driver\bson_writer_destroy(input_writer)
   ```
 
   **C implementation:** [bson-writer.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-writer.c&lang=en#line-101)
@@ -5200,12 +5200,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_writer_end`](../../docs/core_catalog/bindings/document.lm2#L21257)
+- [`document.bson\bson_writer_end`](../../docs/core_catalog/bindings/document.lm2#L21257)
 
   **Call shape [`bson_writer_end`](../../docs/core_catalog/bindings/document.lm2#L21257):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_writer_end(input_writer)
+  document.bson\mongo_c_driver\bson_writer_end(input_writer)
   ```
 
   **C implementation:** [bson-writer.c:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-writer.c&lang=en#line-231)
@@ -5218,12 +5218,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_writer_get_length`](../../docs/core_catalog/bindings/document.lm2#L21244)
+- [`document.bson\bson_writer_get_length`](../../docs/core_catalog/bindings/document.lm2#L21244)
 
   **Call shape [`bson_writer_get_length`](../../docs/core_catalog/bindings/document.lm2#L21244):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_writer_get_length(input_writer)
+  document.bson\mongo_c_driver\bson_writer_get_length(input_writer)
   ```
 
   **C implementation:** [bson-writer.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-writer.c&lang=en#line-130)
@@ -5236,12 +5236,12 @@ An iterator points to one document field. Initialize it and move to a field befo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_writer_rollback`](../../docs/core_catalog/bindings/document.lm2#L21262)
+- [`document.bson\bson_writer_rollback`](../../docs/core_catalog/bindings/document.lm2#L21262)
 
   **Call shape [`bson_writer_rollback`](../../docs/core_catalog/bindings/document.lm2#L21262):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_writer_rollback(input_writer)
+  document.bson\mongo_c_driver\bson_writer_rollback(input_writer)
   ```
 
   **C implementation:** [bson-writer.c:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-writer.c&lang=en#line-262)
@@ -5264,14 +5264,14 @@ BSON validation detects format violations and can report an error position. Docu
 | `bson` | A BSON document, array builder, reader/writer or iterator. Iterators and nested builders work with their document’s storage. |
 | `flags`, `offset`, `error`, `other`, `required_major`, `required_minor`, `required_micro` | BSON-validation flags and error/byte-offset storage. Other is the second document for comparison; required_* supplies the version triple to check. |
 
-- [`document\bson\bson_check_version`](../../docs/core_catalog/bindings/document.lm2#L18244)
+- [`document.bson\bson_check_version`](../../docs/core_catalog/bindings/document.lm2#L18244)
 
   bson_check_version:
 
   **Call shape [`bson_check_version`](../../docs/core_catalog/bindings/document.lm2#L18244):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_check_version(input_required_major input_required_minor input_required_micro)
+  document.bson\mongo_c_driver\bson_check_version(input_required_major input_required_minor input_required_micro)
   ```
 
   <a id="worked-capi_4af9a5c5b9c069a3"></a>
@@ -5284,7 +5284,7 @@ BSON validation detects format violations and can report an error position. Docu
       major := 1
       minor := 20
       patch := 0
-  compatible :native_bool document\bson\mongo_c_driver\bson_check_version(major minor patch)
+  compatible :native_bool document.bson\mongo_c_driver\bson_check_version(major minor patch)
   ```
 
   Check the version once before processing documents.
@@ -5307,12 +5307,12 @@ BSON validation detects format violations and can report an error position. Docu
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_compare`](../../docs/core_catalog/bindings/document.lm2#L21560)
+- [`document.bson\bson_compare`](../../docs/core_catalog/bindings/document.lm2#L21560)
 
   **Call shape [`bson_compare`](../../docs/core_catalog/bindings/document.lm2#L21560):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_compare(input_bson input_other)
+  document.bson\mongo_c_driver\bson_compare(input_bson input_other)
   ```
 
   **C implementation:** [bson.c:2364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2364)
@@ -5325,12 +5325,12 @@ BSON validation detects format violations and can report an error position. Docu
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_count_keys`](../../docs/core_catalog/bindings/document.lm2#L21597)
+- [`document.bson\bson_count_keys`](../../docs/core_catalog/bindings/document.lm2#L21597)
 
   **Call shape [`bson_count_keys`](../../docs/core_catalog/bindings/document.lm2#L21597):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_count_keys(input_bson)
+  document.bson\mongo_c_driver\bson_count_keys(input_bson)
   ```
 
   **C implementation:** [bson.c:2329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2329)
@@ -5343,12 +5343,12 @@ BSON validation detects format violations and can report an error position. Docu
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_equal`](../../docs/core_catalog/bindings/document.lm2#L21570)
+- [`document.bson\bson_equal`](../../docs/core_catalog/bindings/document.lm2#L21570)
 
   **Call shape [`bson_equal`](../../docs/core_catalog/bindings/document.lm2#L21570):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_equal(input_bson input_other)
+  document.bson\mongo_c_driver\bson_equal(input_bson input_other)
   ```
 
   **C implementation:** [bson.c:2393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2393)
@@ -5361,12 +5361,12 @@ BSON validation detects format violations and can report an error position. Docu
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_validate`](../../docs/core_catalog/bindings/document.lm2#L20698)
+- [`document.bson\bson_validate`](../../docs/core_catalog/bindings/document.lm2#L20698)
 
   **Call shape [`bson_validate`](../../docs/core_catalog/bindings/document.lm2#L20698):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_validate(input_bson input_flags input_offset)
+  document.bson\mongo_c_driver\bson_validate(input_bson input_flags input_offset)
   ```
 
   **C implementation:** [bson.c:2485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2485)
@@ -5379,12 +5379,12 @@ BSON validation detects format violations and can report an error position. Docu
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_validate_with_error`](../../docs/core_catalog/bindings/document.lm2#L20684)
+- [`document.bson\bson_validate_with_error`](../../docs/core_catalog/bindings/document.lm2#L20684)
 
   **Call shape [`bson_validate_with_error`](../../docs/core_catalog/bindings/document.lm2#L20684):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_validate_with_error(input_bson input_flags input_error)
+  document.bson\mongo_c_driver\bson_validate_with_error(input_bson input_flags input_error)
   ```
 
   **C implementation:** [bson.c:2492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2492)
@@ -5397,12 +5397,12 @@ BSON validation detects format violations and can report an error position. Docu
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_validate_with_error_and_offset`](../../docs/core_catalog/bindings/document.lm2#L20714)
+- [`document.bson\bson_validate_with_error_and_offset`](../../docs/core_catalog/bindings/document.lm2#L20714)
 
   **Call shape [`bson_validate_with_error_and_offset`](../../docs/core_catalog/bindings/document.lm2#L20714):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_validate_with_error_and_offset(input_bson input_flags input_offset input_error)
+  document.bson\mongo_c_driver\bson_validate_with_error_and_offset(input_bson input_flags input_offset input_error)
   ```
 
   **C implementation:** [bson.c:2498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2498)
@@ -5427,12 +5427,12 @@ A reader consumes BSON documents sequentially from its source. Vector views sepa
 | `byte_count`, `vector_offset_bytes`, `packed_values_out`, `packed_values` | A vector’s binary/packed representation. Lengths and offsets named bytes/byte count bytes, separately from logical-element counts. |
 | `reader`, `reached_eof` | Reader retains the position in a BSON sequence; reached_eof receives the end-of-input flag. |
 
-- [`document\bson\bson_reader_destroy`](../../docs/core_catalog/bindings/document.lm2#L21168)
+- [`document.bson\bson_reader_destroy`](../../docs/core_catalog/bindings/document.lm2#L21168)
 
   **Call shape [`bson_reader_destroy`](../../docs/core_catalog/bindings/document.lm2#L21168):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_reader_destroy(input_reader)
+  document.bson\mongo_c_driver\bson_reader_destroy(input_reader)
   ```
 
   **C implementation:** [bson-reader.c:631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-reader.c&lang=en#line-631)
@@ -5445,12 +5445,12 @@ A reader consumes BSON documents sequentially from its source. Vector views sepa
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_reader_read`](../../docs/core_catalog/bindings/document.lm2#L19496)
+- [`document.bson\bson_reader_read`](../../docs/core_catalog/bindings/document.lm2#L19496)
 
   **Call shape [`bson_reader_read`](../../docs/core_catalog/bindings/document.lm2#L19496):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_reader_read(input_reader input_reached_eof)
+  document.bson\mongo_c_driver\bson_reader_read(input_reader input_reached_eof)
   ```
 
   **C implementation:** [bson-reader.c:691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-reader.c&lang=en#line-691)
@@ -5463,14 +5463,14 @@ A reader consumes BSON documents sequentially from its source. Vector views sepa
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_reader_reset`](../../docs/core_catalog/bindings/document.lm2#L21174)
+- [`document.bson\bson_reader_reset`](../../docs/core_catalog/bindings/document.lm2#L21174)
 
   --------------------------------------------------------------------------
 
   **Call shape [`bson_reader_reset`](../../docs/core_catalog/bindings/document.lm2#L21174):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_reader_reset(input_reader)
+  document.bson\mongo_c_driver\bson_reader_reset(input_reader)
   ```
 
   <details>
@@ -5495,12 +5495,12 @@ A reader consumes BSON documents sequentially from its source. Vector views sepa
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_reader_tell`](../../docs/core_catalog/bindings/document.lm2#L21160)
+- [`document.bson\bson_reader_tell`](../../docs/core_catalog/bindings/document.lm2#L21160)
 
   **Call shape [`bson_reader_tell`](../../docs/core_catalog/bindings/document.lm2#L21160):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_reader_tell(input_reader)
+  document.bson\mongo_c_driver\bson_reader_tell(input_reader)
   ```
 
   **C implementation:** [bson-reader.c:730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-reader.c&lang=en#line-730)
@@ -5513,12 +5513,12 @@ A reader consumes BSON documents sequentially from its source. Vector views sepa
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_vector_float32_const_view_read`](../../docs/core_catalog/bindings/document.lm2#L18284)
+- [`document.bson\bson_vector_float32_const_view_read`](../../docs/core_catalog/bindings/document.lm2#L18284)
 
   **Call shape [`bson_vector_float32_const_view_read`](../../docs/core_catalog/bindings/document.lm2#L18284):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_float32_const_view_read(input_view input_values_out input_element_count input_vector_offset_elements)
+  document.bson\mongo_c_driver\bson_vector_float32_const_view_read(input_view input_values_out input_element_count input_vector_offset_elements)
   ```
 
   **Implementation in header:** [bson-vector.h:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=en#line-427) · [LMX adapter: document.lm2:18274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-18274)
@@ -5531,12 +5531,12 @@ A reader consumes BSON documents sequentially from its source. Vector views sepa
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_vector_float32_view_read`](../../docs/core_catalog/bindings/document.lm2#L18314)
+- [`document.bson\bson_vector_float32_view_read`](../../docs/core_catalog/bindings/document.lm2#L18314)
 
   **Call shape [`bson_vector_float32_view_read`](../../docs/core_catalog/bindings/document.lm2#L18314):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_float32_view_read(input_view input_values_out input_element_count input_vector_offset_elements)
+  document.bson\mongo_c_driver\bson_vector_float32_view_read(input_view input_values_out input_element_count input_vector_offset_elements)
   ```
 
   **Implementation in header:** [bson-vector.h:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=en#line-454) · [LMX adapter: document.lm2:18304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-18304)
@@ -5549,12 +5549,12 @@ A reader consumes BSON documents sequentially from its source. Vector views sepa
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_vector_float32_view_write`](../../docs/core_catalog/bindings/document.lm2#L18299)
+- [`document.bson\bson_vector_float32_view_write`](../../docs/core_catalog/bindings/document.lm2#L18299)
 
   **Call shape [`bson_vector_float32_view_write`](../../docs/core_catalog/bindings/document.lm2#L18299):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_float32_view_write(input_view input_values input_element_count input_vector_offset_elements)
+  document.bson\mongo_c_driver\bson_vector_float32_view_write(input_view input_values input_element_count input_vector_offset_elements)
   ```
 
   **Implementation in header:** [bson-vector.h:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=en#line-464) · [LMX adapter: document.lm2:18289](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-18289)
@@ -5567,12 +5567,12 @@ A reader consumes BSON documents sequentially from its source. Vector views sepa
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_vector_int8_const_view_read`](../../docs/core_catalog/bindings/document.lm2#L18329)
+- [`document.bson\bson_vector_int8_const_view_read`](../../docs/core_catalog/bindings/document.lm2#L18329)
 
   **Call shape [`bson_vector_int8_const_view_read`](../../docs/core_catalog/bindings/document.lm2#L18329):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_int8_const_view_read(input_view input_values_out input_element_count input_vector_offset_elements)
+  document.bson\mongo_c_driver\bson_vector_int8_const_view_read(input_view input_values_out input_element_count input_vector_offset_elements)
   ```
 
   **Implementation in header:** [bson-vector.h:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=en#line-380) · [LMX adapter: document.lm2:18319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-18319)
@@ -5585,12 +5585,12 @@ A reader consumes BSON documents sequentially from its source. Vector views sepa
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_vector_int8_view_read`](../../docs/core_catalog/bindings/document.lm2#L18360)
+- [`document.bson\bson_vector_int8_view_read`](../../docs/core_catalog/bindings/document.lm2#L18360)
 
   **Call shape [`bson_vector_int8_view_read`](../../docs/core_catalog/bindings/document.lm2#L18360):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_int8_view_read(input_view input_values_out input_element_count input_vector_offset_elements)
+  document.bson\mongo_c_driver\bson_vector_int8_view_read(input_view input_values_out input_element_count input_vector_offset_elements)
   ```
 
   <a id="worked-capi_90d39ee2f8f07c6e"></a>
@@ -5600,7 +5600,7 @@ A reader consumes BSON documents sequentially from its source. Vector views sepa
 
   ```lm2
   matches :int 0
-  flag :native_bool document\bson\mongo_c_driver\bson_vector_int8_view_read(view values_out element_count vector_offset_elements)
+  flag :native_bool document.bson\mongo_c_driver\bson_vector_int8_view_read(view values_out element_count vector_offset_elements)
   if: flag
       matches += 1
   ```
@@ -5617,12 +5617,12 @@ A reader consumes BSON documents sequentially from its source. Vector views sepa
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_vector_int8_view_write`](../../docs/core_catalog/bindings/document.lm2#L18344)
+- [`document.bson\bson_vector_int8_view_write`](../../docs/core_catalog/bindings/document.lm2#L18344)
 
   **Call shape [`bson_vector_int8_view_write`](../../docs/core_catalog/bindings/document.lm2#L18344):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_int8_view_write(input_view input_values input_element_count input_vector_offset_elements)
+  document.bson\mongo_c_driver\bson_vector_int8_view_write(input_view input_values input_element_count input_vector_offset_elements)
   ```
 
   **Implementation in header:** [bson-vector.h:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=en#line-407) · [LMX adapter: document.lm2:18334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-18334)
@@ -5635,12 +5635,12 @@ A reader consumes BSON documents sequentially from its source. Vector views sepa
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_vector_packed_bit_const_view_read_packed`](../../docs/core_catalog/bindings/document.lm2#L18390)
+- [`document.bson\bson_vector_packed_bit_const_view_read_packed`](../../docs/core_catalog/bindings/document.lm2#L18390)
 
   **Call shape [`bson_vector_packed_bit_const_view_read_packed`](../../docs/core_catalog/bindings/document.lm2#L18390):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_read_packed(input_view input_packed_values_out input_byte_count input_vector_offset_bytes)
+  document.bson\mongo_c_driver\bson_vector_packed_bit_const_view_read_packed(input_view input_packed_values_out input_byte_count input_vector_offset_bytes)
   ```
 
   **Implementation in header:** [bson-vector.h:491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=en#line-491) · [LMX adapter: document.lm2:18380](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-18380)
@@ -5653,12 +5653,12 @@ A reader consumes BSON documents sequentially from its source. Vector views sepa
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_vector_packed_bit_view_read_packed`](../../docs/core_catalog/bindings/document.lm2#L18450)
+- [`document.bson\bson_vector_packed_bit_view_read_packed`](../../docs/core_catalog/bindings/document.lm2#L18450)
 
   **Call shape [`bson_vector_packed_bit_view_read_packed`](../../docs/core_catalog/bindings/document.lm2#L18450):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_view_read_packed(input_view input_packed_values_out input_byte_count input_vector_offset_bytes)
+  document.bson\mongo_c_driver\bson_vector_packed_bit_view_read_packed(input_view input_packed_values_out input_byte_count input_vector_offset_bytes)
   ```
 
   **Implementation in header:** [bson-vector.h:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=en#line-508) · [LMX adapter: document.lm2:18440](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-18440)
@@ -5671,12 +5671,12 @@ A reader consumes BSON documents sequentially from its source. Vector views sepa
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_vector_packed_bit_view_write_packed`](../../docs/core_catalog/bindings/document.lm2#L18435)
+- [`document.bson\bson_vector_packed_bit_view_write_packed`](../../docs/core_catalog/bindings/document.lm2#L18435)
 
   **Call shape [`bson_vector_packed_bit_view_write_packed`](../../docs/core_catalog/bindings/document.lm2#L18435):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_view_write_packed(input_view input_packed_values input_byte_count input_vector_offset_bytes)
+  document.bson\mongo_c_driver\bson_vector_packed_bit_view_write_packed(input_view input_packed_values input_byte_count input_vector_offset_bytes)
   ```
 
   **Implementation in header:** [bson-vector.h:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=en#line-518) · [LMX adapter: document.lm2:18425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-18425)
@@ -5701,12 +5701,12 @@ Creation, copying and destruction determine ownership of a document and its memo
 | `bson`, `context`, `ctx` | A BSON document, array builder, reader/writer or iterator. Iterators and nested builders work with their document’s storage. |
 | `mem`, `num_bytes`, `src`, `dst`, `length`, `total_size`, `steal` | Source document/bytes, copy destination, length or requested capacity. Steal operations transfer buffer ownership; a view over external memory does not take ownership of it. |
 
-- [`document\bson\bson_bcon_magic`](../../docs/core_catalog/bindings/document.lm2#L20938)
+- [`document.bson\bson_bcon_magic`](../../docs/core_catalog/bindings/document.lm2#L20938)
 
   **Call shape [`bson_bcon_magic`](../../docs/core_catalog/bindings/document.lm2#L20938):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_bcon_magic()
+  document.bson\mongo_c_driver\bson_bcon_magic()
   ```
 
   **C implementation:** [bson-bcon.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.c&lang=en#line-186)
@@ -5719,12 +5719,12 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_bcone_magic`](../../docs/core_catalog/bindings/document.lm2#L20943)
+- [`document.bson\bson_bcone_magic`](../../docs/core_catalog/bindings/document.lm2#L20943)
 
   **Call shape [`bson_bcone_magic`](../../docs/core_catalog/bindings/document.lm2#L20943):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_bcone_magic()
+  document.bson\mongo_c_driver\bson_bcone_magic()
   ```
 
   **C implementation:** [bson-bcon.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.c&lang=en#line-193)
@@ -5737,12 +5737,12 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_context_destroy`](../../docs/core_catalog/bindings/document.lm2#L21090)
+- [`document.bson\bson_context_destroy`](../../docs/core_catalog/bindings/document.lm2#L21090)
 
   **Call shape [`bson_context_destroy`](../../docs/core_catalog/bindings/document.lm2#L21090):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_context_destroy(input_context)
+  document.bson\mongo_c_driver\bson_context_destroy(input_context)
   ```
 
   **C implementation:** [bson-context.c:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-context.c&lang=en#line-324)
@@ -5755,7 +5755,7 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_destroy`](../../docs/core_catalog/bindings/document.lm2#L21212)
+- [`document.bson\bson_destroy`](../../docs/core_catalog/bindings/document.lm2#L21212)
 
   **Upstream usage excerpt:**
 
@@ -5776,7 +5776,7 @@ Creation, copying and destruction determine ownership of a document and its memo
   **Call shape [`bson_destroy`](../../docs/core_catalog/bindings/document.lm2#L21212):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_destroy(input_bson)
+  document.bson\mongo_c_driver\bson_destroy(input_bson)
   ```
 
   **C implementation:** [bson.c:2173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2173)
@@ -5789,12 +5789,12 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_destroy_with_steal`](../../docs/core_catalog/bindings/document.lm2#L20164)
+- [`document.bson\bson_destroy_with_steal`](../../docs/core_catalog/bindings/document.lm2#L20164)
 
   **Call shape [`bson_destroy_with_steal`](../../docs/core_catalog/bindings/document.lm2#L20164):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_destroy_with_steal(input_bson input_steal input_length)
+  document.bson\mongo_c_driver\bson_destroy_with_steal(input_bson input_steal input_length)
   ```
 
   **C implementation:** [bson.c:2281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2281)
@@ -5807,12 +5807,12 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_realloc`](../../docs/core_catalog/bindings/document.lm2#L18728)
+- [`document.bson\bson_realloc`](../../docs/core_catalog/bindings/document.lm2#L18728)
 
   **Call shape [`bson_realloc`](../../docs/core_catalog/bindings/document.lm2#L18728):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_realloc(input_mem input_num_bytes)
+  document.bson\mongo_c_driver\bson_realloc(input_mem input_num_bytes)
   ```
 
   **C implementation:** [memory.c:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fmemory.c&lang=en#line-331)
@@ -5825,12 +5825,12 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_realloc_ctx`](../../docs/core_catalog/bindings/document.lm2#L18752)
+- [`document.bson\bson_realloc_ctx`](../../docs/core_catalog/bindings/document.lm2#L18752)
 
   **Call shape [`bson_realloc_ctx`](../../docs/core_catalog/bindings/document.lm2#L18752):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_realloc_ctx(input_mem input_num_bytes input_ctx)
+  document.bson\mongo_c_driver\bson_realloc_ctx(input_mem input_num_bytes input_ctx)
   ```
 
   **C implementation:** [memory.c:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fmemory.c&lang=en#line-380)
@@ -5843,12 +5843,12 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_reserve_buffer`](../../docs/core_catalog/bindings/document.lm2#L20205)
+- [`document.bson\bson_reserve_buffer`](../../docs/core_catalog/bindings/document.lm2#L20205)
 
   **Call shape [`bson_reserve_buffer`](../../docs/core_catalog/bindings/document.lm2#L20205):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_reserve_buffer(input_bson input_total_size)
+  document.bson\mongo_c_driver\bson_reserve_buffer(input_bson input_total_size)
   ```
 
   **C implementation:** [bson.c:2195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-2195)
@@ -5861,12 +5861,12 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_steal`](../../docs/core_catalog/bindings/document.lm2#L21224)
+- [`document.bson\bson_steal`](../../docs/core_catalog/bindings/document.lm2#L21224)
 
   **Call shape [`bson_steal`](../../docs/core_catalog/bindings/document.lm2#L21224):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_steal(input_dst input_src)
+  document.bson\mongo_c_driver\bson_steal(input_dst input_src)
   ```
 
   <a id="worked-capi_f89c3aedbc0fa77f"></a>
@@ -5876,7 +5876,7 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   ```lm2
   matches :int 0
-  flag :native_bool document\bson\mongo_c_driver\bson_steal(dst src)
+  flag :native_bool document.bson\mongo_c_driver\bson_steal(dst src)
   if: flag
       matches += 1
   ```
@@ -5900,12 +5900,12 @@ Creation, copying and destruction determine ownership of a document and its memo
 | `view`, `element_count`, `vector_offset_elements`, `unpacked_values_out`, `unpacked_values` | A dense-vector view and an element array. element_count and vector_offset_elements count elements; view_out receives the constructed view. |
 | `byte_1` | A vector’s binary/packed representation. Lengths and offsets named bytes/byte count bytes, separately from logical-element counts. |
 
-- [`document\bson\bson_vector_float32_binary_data_length`](../../docs/core_catalog/bindings/document.lm2#L21642)
+- [`document.bson\bson_vector_float32_binary_data_length`](../../docs/core_catalog/bindings/document.lm2#L21642)
 
   **Call shape [`bson_vector_float32_binary_data_length`](../../docs/core_catalog/bindings/document.lm2#L21642):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_float32_binary_data_length(input_element_count)
+  document.bson\mongo_c_driver\bson_vector_float32_binary_data_length(input_element_count)
   ```
 
   **Implementation in header:** [bson-vector.h:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=en#line-290) · [LMX adapter: document.lm2:21637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-21637)
@@ -5918,12 +5918,12 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_vector_float32_const_view_length`](../../docs/core_catalog/bindings/document.lm2#L18055)
+- [`document.bson\bson_vector_float32_const_view_length`](../../docs/core_catalog/bindings/document.lm2#L18055)
 
   **Call shape [`bson_vector_float32_const_view_length`](../../docs/core_catalog/bindings/document.lm2#L18055):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_float32_const_view_length(input_view)
+  document.bson\mongo_c_driver\bson_vector_float32_const_view_length(input_view)
   ```
 
   **Implementation in header:** [bson-vector.h:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=en#line-322) · [LMX adapter: document.lm2:18050](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-18050)
@@ -5936,12 +5936,12 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_vector_float32_view_length`](../../docs/core_catalog/bindings/document.lm2#L18074)
+- [`document.bson\bson_vector_float32_view_length`](../../docs/core_catalog/bindings/document.lm2#L18074)
 
   **Call shape [`bson_vector_float32_view_length`](../../docs/core_catalog/bindings/document.lm2#L18074):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_float32_view_length(input_view)
+  document.bson\mongo_c_driver\bson_vector_float32_view_length(input_view)
   ```
 
   **Implementation in header:** [bson-vector.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=en#line-328) · [LMX adapter: document.lm2:18069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-18069)
@@ -5954,12 +5954,12 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_vector_int8_binary_data_length`](../../docs/core_catalog/bindings/document.lm2#L21647)
+- [`document.bson\bson_vector_int8_binary_data_length`](../../docs/core_catalog/bindings/document.lm2#L21647)
 
   **Call shape [`bson_vector_int8_binary_data_length`](../../docs/core_catalog/bindings/document.lm2#L21647):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_int8_binary_data_length(input_element_count)
+  document.bson\mongo_c_driver\bson_vector_int8_binary_data_length(input_element_count)
   ```
 
   **Implementation in header:** [bson-vector.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=en#line-283) · [LMX adapter: document.lm2:21637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-21637)
@@ -5972,12 +5972,12 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_vector_int8_const_view_length`](../../docs/core_catalog/bindings/document.lm2#L18093)
+- [`document.bson\bson_vector_int8_const_view_length`](../../docs/core_catalog/bindings/document.lm2#L18093)
 
   **Call shape [`bson_vector_int8_const_view_length`](../../docs/core_catalog/bindings/document.lm2#L18093):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_int8_const_view_length(input_view)
+  document.bson\mongo_c_driver\bson_vector_int8_const_view_length(input_view)
   ```
 
   **Implementation in header:** [bson-vector.h:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=en#line-310) · [LMX adapter: document.lm2:18088](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-18088)
@@ -5990,12 +5990,12 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_vector_int8_const_view_pointer`](../../docs/core_catalog/bindings/document.lm2#L18084)
+- [`document.bson\bson_vector_int8_const_view_pointer`](../../docs/core_catalog/bindings/document.lm2#L18084)
 
   **Call shape [`bson_vector_int8_const_view_pointer`](../../docs/core_catalog/bindings/document.lm2#L18084):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_int8_const_view_pointer(input_view)
+  document.bson\mongo_c_driver\bson_vector_int8_const_view_pointer(input_view)
   ```
 
   **Implementation in header:** [bson-vector.h:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=en#line-266) · [LMX adapter: document.lm2:18079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-18079)
@@ -6008,12 +6008,12 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_vector_int8_view_length`](../../docs/core_catalog/bindings/document.lm2#L18121)
+- [`document.bson\bson_vector_int8_view_length`](../../docs/core_catalog/bindings/document.lm2#L18121)
 
   **Call shape [`bson_vector_int8_view_length`](../../docs/core_catalog/bindings/document.lm2#L18121):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_int8_view_length(input_view)
+  document.bson\mongo_c_driver\bson_vector_int8_view_length(input_view)
   ```
 
   <a id="worked-capi_bb82b5c5ae26e2db"></a>
@@ -6022,7 +6022,7 @@ Creation, copying and destruction determine ownership of a document and its memo
   Compare the result of `bson_vector_int8_view_length` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :size_t document\bson\mongo_c_driver\bson_vector_int8_view_length(view)
+  measured :size_t document.bson\mongo_c_driver\bson_vector_int8_view_length(view)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -6038,12 +6038,12 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_vector_int8_view_pointer`](../../docs/core_catalog/bindings/document.lm2#L18112)
+- [`document.bson\bson_vector_int8_view_pointer`](../../docs/core_catalog/bindings/document.lm2#L18112)
 
   **Call shape [`bson_vector_int8_view_pointer`](../../docs/core_catalog/bindings/document.lm2#L18112):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_int8_view_pointer(input_view)
+  document.bson\mongo_c_driver\bson_vector_int8_view_pointer(input_view)
   ```
 
   **Implementation in header:** [bson-vector.h:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=en#line-274) · [LMX adapter: document.lm2:18107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-18107)
@@ -6056,12 +6056,12 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_vector_packed_bit_binary_data_length`](../../docs/core_catalog/bindings/document.lm2#L21652)
+- [`document.bson\bson_vector_packed_bit_binary_data_length`](../../docs/core_catalog/bindings/document.lm2#L21652)
 
   **Call shape [`bson_vector_packed_bit_binary_data_length`](../../docs/core_catalog/bindings/document.lm2#L21652):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_binary_data_length(input_element_count)
+  document.bson\mongo_c_driver\bson_vector_packed_bit_binary_data_length(input_element_count)
   ```
 
   **Implementation in header:** [bson-vector.h:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=en#line-299) · [LMX adapter: document.lm2:21637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-21637)
@@ -6074,12 +6074,12 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_vector_packed_bit_const_view_length`](../../docs/core_catalog/bindings/document.lm2#L18131)
+- [`document.bson\bson_vector_packed_bit_const_view_length`](../../docs/core_catalog/bindings/document.lm2#L18131)
 
   **Call shape [`bson_vector_packed_bit_const_view_length`](../../docs/core_catalog/bindings/document.lm2#L18131):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_length(input_view)
+  document.bson\mongo_c_driver\bson_vector_packed_bit_const_view_length(input_view)
   ```
 
   **Implementation in header:** [bson-vector.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=en#line-367) · [LMX adapter: document.lm2:18126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-18126)
@@ -6092,12 +6092,12 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_vector_packed_bit_const_view_length_bytes`](../../docs/core_catalog/bindings/document.lm2#L18136)
+- [`document.bson\bson_vector_packed_bit_const_view_length_bytes`](../../docs/core_catalog/bindings/document.lm2#L18136)
 
   **Call shape [`bson_vector_packed_bit_const_view_length_bytes`](../../docs/core_catalog/bindings/document.lm2#L18136):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_length_bytes(input_view)
+  document.bson\mongo_c_driver\bson_vector_packed_bit_const_view_length_bytes(input_view)
   ```
 
   **Implementation in header:** [bson-vector.h:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=en#line-334) · [LMX adapter: document.lm2:18126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-18126)
@@ -6110,12 +6110,12 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_vector_packed_bit_const_view_padding`](../../docs/core_catalog/bindings/document.lm2#L18141)
+- [`document.bson\bson_vector_packed_bit_const_view_padding`](../../docs/core_catalog/bindings/document.lm2#L18141)
 
   **Call shape [`bson_vector_packed_bit_const_view_padding`](../../docs/core_catalog/bindings/document.lm2#L18141):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_padding(input_view)
+  document.bson\mongo_c_driver\bson_vector_packed_bit_const_view_padding(input_view)
   ```
 
   **Implementation in header:** [bson-vector.h:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=en#line-353) · [LMX adapter: document.lm2:18126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-18126)
@@ -6128,12 +6128,12 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_vector_packed_bit_const_view_unpack_bool`](../../docs/core_catalog/bindings/document.lm2#L18375)
+- [`document.bson\bson_vector_packed_bit_const_view_unpack_bool`](../../docs/core_catalog/bindings/document.lm2#L18375)
 
   **Call shape [`bson_vector_packed_bit_const_view_unpack_bool`](../../docs/core_catalog/bindings/document.lm2#L18375):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_unpack_bool(input_view input_unpacked_values_out input_element_count input_vector_offset_elements)
+  document.bson\mongo_c_driver\bson_vector_packed_bit_const_view_unpack_bool(input_view input_unpacked_values_out input_element_count input_vector_offset_elements)
   ```
 
   **Implementation in header:** [bson-vector.h:545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=en#line-545) · [LMX adapter: document.lm2:18365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-18365)
@@ -6146,12 +6146,12 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_vector_packed_bit_view_length`](../../docs/core_catalog/bindings/document.lm2#L18160)
+- [`document.bson\bson_vector_packed_bit_view_length`](../../docs/core_catalog/bindings/document.lm2#L18160)
 
   **Call shape [`bson_vector_packed_bit_view_length`](../../docs/core_catalog/bindings/document.lm2#L18160):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_view_length(input_view)
+  document.bson\mongo_c_driver\bson_vector_packed_bit_view_length(input_view)
   ```
 
   **Implementation in header:** [bson-vector.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=en#line-373) · [LMX adapter: document.lm2:18155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-18155)
@@ -6164,12 +6164,12 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_vector_packed_bit_view_length_bytes`](../../docs/core_catalog/bindings/document.lm2#L18165)
+- [`document.bson\bson_vector_packed_bit_view_length_bytes`](../../docs/core_catalog/bindings/document.lm2#L18165)
 
   **Call shape [`bson_vector_packed_bit_view_length_bytes`](../../docs/core_catalog/bindings/document.lm2#L18165):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_view_length_bytes(input_view)
+  document.bson\mongo_c_driver\bson_vector_packed_bit_view_length_bytes(input_view)
   ```
 
   **Implementation in header:** [bson-vector.h:340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=en#line-340) · [LMX adapter: document.lm2:18155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-18155)
@@ -6182,12 +6182,12 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_vector_packed_bit_view_pack_bool`](../../docs/core_catalog/bindings/document.lm2#L18420)
+- [`document.bson\bson_vector_packed_bit_view_pack_bool`](../../docs/core_catalog/bindings/document.lm2#L18420)
 
   **Call shape [`bson_vector_packed_bit_view_pack_bool`](../../docs/core_catalog/bindings/document.lm2#L18420):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_view_pack_bool(input_view input_unpacked_values input_element_count input_vector_offset_elements)
+  document.bson\mongo_c_driver\bson_vector_packed_bit_view_pack_bool(input_view input_unpacked_values input_element_count input_vector_offset_elements)
   ```
 
   **Implementation in header:** [bson-vector.h:577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=en#line-577) · [LMX adapter: document.lm2:18410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-18410)
@@ -6200,12 +6200,12 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_vector_packed_bit_view_padding`](../../docs/core_catalog/bindings/document.lm2#L18170)
+- [`document.bson\bson_vector_packed_bit_view_padding`](../../docs/core_catalog/bindings/document.lm2#L18170)
 
   **Call shape [`bson_vector_packed_bit_view_padding`](../../docs/core_catalog/bindings/document.lm2#L18170):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_view_padding(input_view)
+  document.bson\mongo_c_driver\bson_vector_packed_bit_view_padding(input_view)
   ```
 
   **Implementation in header:** [bson-vector.h:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=en#line-361) · [LMX adapter: document.lm2:18155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-18155)
@@ -6218,12 +6218,12 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_vector_packed_bit_view_unpack_bool`](../../docs/core_catalog/bindings/document.lm2#L18405)
+- [`document.bson\bson_vector_packed_bit_view_unpack_bool`](../../docs/core_catalog/bindings/document.lm2#L18405)
 
   **Call shape [`bson_vector_packed_bit_view_unpack_bool`](../../docs/core_catalog/bindings/document.lm2#L18405):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_view_unpack_bool(input_view input_unpacked_values_out input_element_count input_vector_offset_elements)
+  document.bson\mongo_c_driver\bson_vector_packed_bit_view_unpack_bool(input_view input_unpacked_values_out input_element_count input_vector_offset_elements)
   ```
 
   **Implementation in header:** [bson-vector.h:567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=en#line-567) · [LMX adapter: document.lm2:18395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-18395)
@@ -6236,14 +6236,14 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_vector_padding_from_header_byte_1`](../../docs/core_catalog/bindings/document.lm2#L21724)
+- [`document.bson\bson_vector_padding_from_header_byte_1`](../../docs/core_catalog/bindings/document.lm2#L21724)
 
   Implementation detail, not part of documented API.
 
   **Call shape [`bson_vector_padding_from_header_byte_1`](../../docs/core_catalog/bindings/document.lm2#L21724):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_padding_from_header_byte_1(input_byte_1)
+  document.bson\mongo_c_driver\bson_vector_padding_from_header_byte_1(input_byte_1)
   ```
 
   **Implementation in header:** [bson-vector.h:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=en#line-347) · [LMX adapter: document.lm2:21718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-21718)
@@ -6263,12 +6263,12 @@ Creation, copying and destruction determine ownership of a document and its memo
 | `str`, `size`, `num_bytes`, `mem`, `src`, `dst`, `buf` | Source document/bytes, copy destination, length or requested capacity. Steal operations transfer buffer ownership; a view over external memory does not take ownership of it. |
 | `format`, `alignment`, `num_elems`, `elem_size`, `varargs`, `args`, `ap`, `strv` | Allocation alignment/element count/element size, a string format and values, or a numeric parsing base. Endptr points to the first unconsumed character. |
 
-- [`document\bson\bson_aligned_alloc`](../../docs/core_catalog/bindings/document.lm2#L21627)
+- [`document.bson\bson_aligned_alloc`](../../docs/core_catalog/bindings/document.lm2#L21627)
 
   **Call shape [`bson_aligned_alloc`](../../docs/core_catalog/bindings/document.lm2#L21627):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_aligned_alloc(input_alignment input_num_bytes)
+  document.bson\mongo_c_driver\bson_aligned_alloc(input_alignment input_num_bytes)
   ```
 
   **C implementation:** [memory.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fmemory.c&lang=en#line-181)
@@ -6281,12 +6281,12 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_aligned_alloc0`](../../docs/core_catalog/bindings/document.lm2#L21633)
+- [`document.bson\bson_aligned_alloc0`](../../docs/core_catalog/bindings/document.lm2#L21633)
 
   **Call shape [`bson_aligned_alloc0`](../../docs/core_catalog/bindings/document.lm2#L21633):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_aligned_alloc0(input_alignment input_num_bytes)
+  document.bson\mongo_c_driver\bson_aligned_alloc0(input_alignment input_num_bytes)
   ```
 
   **C implementation:** [memory.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fmemory.c&lang=en#line-219)
@@ -6299,12 +6299,12 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_array_alloc`](../../docs/core_catalog/bindings/document.lm2#L21676)
+- [`document.bson\bson_array_alloc`](../../docs/core_catalog/bindings/document.lm2#L21676)
 
   **Call shape [`bson_array_alloc`](../../docs/core_catalog/bindings/document.lm2#L21676):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_alloc(input_num_elems input_elem_size)
+  document.bson\mongo_c_driver\bson_array_alloc(input_num_elems input_elem_size)
   ```
 
   **C implementation:** [memory.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fmemory.c&lang=en#line-257)
@@ -6317,12 +6317,12 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_array_alloc0`](../../docs/core_catalog/bindings/document.lm2#L21682)
+- [`document.bson\bson_array_alloc0`](../../docs/core_catalog/bindings/document.lm2#L21682)
 
   **Call shape [`bson_array_alloc0`](../../docs/core_catalog/bindings/document.lm2#L21682):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_alloc0(input_num_elems input_elem_size)
+  document.bson\mongo_c_driver\bson_array_alloc0(input_num_elems input_elem_size)
   ```
 
   **C implementation:** [memory.c:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fmemory.c&lang=en#line-292)
@@ -6335,7 +6335,7 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_ascii_strtoll`](../../docs/core_catalog/bindings/document.lm2#L18532)
+- [`document.bson\bson_ascii_strtoll`](../../docs/core_catalog/bindings/document.lm2#L18532)
 
   --------------------------------------------------------------------------
 
@@ -6349,7 +6349,7 @@ Creation, copying and destruction determine ownership of a document and its memo
   **Call shape [`bson_ascii_strtoll`](../../docs/core_catalog/bindings/document.lm2#L18532):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_ascii_strtoll(input_str input_endptr input_base)
+  document.bson\mongo_c_driver\bson_ascii_strtoll(input_str input_endptr input_base)
   ```
 
   <details>
@@ -6386,14 +6386,14 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_error_clear`](../../docs/core_catalog/bindings/document.lm2#L21101)
+- [`document.bson\bson_error_clear`](../../docs/core_catalog/bindings/document.lm2#L21101)
 
   Reset the content of a bson_error_t to indicate no error.
 
   **Call shape [`bson_error_clear`](../../docs/core_catalog/bindings/document.lm2#L21101):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_error_clear(input_error)
+  document.bson\mongo_c_driver\bson_error_clear(input_error)
   ```
 
   **Implementation in header:** [error.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Ferror.h&lang=en#line-60) · [LMX adapter: document.lm2:21095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-21095)
@@ -6406,7 +6406,7 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_free`](../../docs/core_catalog/bindings/document.lm2#L21025)
+- [`document.bson\bson_free`](../../docs/core_catalog/bindings/document.lm2#L21025)
 
   **Upstream usage excerpt:**
 
@@ -6428,7 +6428,7 @@ Creation, copying and destruction determine ownership of a document and its memo
   **Call shape [`bson_free`](../../docs/core_catalog/bindings/document.lm2#L21025):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_free(input_mem)
+  document.bson\mongo_c_driver\bson_free(input_mem)
   ```
 
   **C implementation:** [memory.c:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fmemory.c&lang=en#line-413)
@@ -6441,12 +6441,12 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_gettimeofday`](../../docs/core_catalog/bindings/document.lm2#L21616)
+- [`document.bson\bson_gettimeofday`](../../docs/core_catalog/bindings/document.lm2#L21616)
 
   **Call shape [`bson_gettimeofday`](../../docs/core_catalog/bindings/document.lm2#L21616):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_gettimeofday(input_tv)
+  document.bson\mongo_c_driver\bson_gettimeofday(input_tv)
   ```
 
   **C implementation:** [bson-clock.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-clock.c&lang=en#line-49)
@@ -6459,12 +6459,12 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_isspace`](../../docs/core_catalog/bindings/document.lm2#L18232)
+- [`document.bson\bson_isspace`](../../docs/core_catalog/bindings/document.lm2#L18232)
 
   **Call shape [`bson_isspace`](../../docs/core_catalog/bindings/document.lm2#L18232):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_isspace(input_c)
+  document.bson\mongo_c_driver\bson_isspace(input_c)
   ```
 
   <a id="worked-capi_066c3c725df59ae6"></a>
@@ -6474,7 +6474,7 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   ```lm2
   matches :int 0
-  flag :native_bool document\bson\mongo_c_driver\bson_isspace(c)
+  flag :native_bool document.bson\mongo_c_driver\bson_isspace(c)
   if: flag
       matches += 1
   ```
@@ -6491,12 +6491,12 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_malloc`](../../docs/core_catalog/bindings/document.lm2#L21661)
+- [`document.bson\bson_malloc`](../../docs/core_catalog/bindings/document.lm2#L21661)
 
   **Call shape [`bson_malloc`](../../docs/core_catalog/bindings/document.lm2#L21661):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_malloc(input_num_bytes)
+  document.bson\mongo_c_driver\bson_malloc(input_num_bytes)
   ```
 
   **C implementation:** [memory.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fmemory.c&lang=en#line-101)
@@ -6509,12 +6509,12 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_malloc0`](../../docs/core_catalog/bindings/document.lm2#L21666)
+- [`document.bson\bson_malloc0`](../../docs/core_catalog/bindings/document.lm2#L21666)
 
   **Call shape [`bson_malloc0`](../../docs/core_catalog/bindings/document.lm2#L21666):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_malloc0(input_num_bytes)
+  document.bson\mongo_c_driver\bson_malloc0(input_num_bytes)
   ```
 
   **C implementation:** [memory.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fmemory.c&lang=en#line-139)
@@ -6527,12 +6527,12 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_mem_restore_vtable`](../../docs/core_catalog/bindings/document.lm2#L21016)
+- [`document.bson\bson_mem_restore_vtable`](../../docs/core_catalog/bindings/document.lm2#L21016)
 
   **Call shape [`bson_mem_restore_vtable`](../../docs/core_catalog/bindings/document.lm2#L21016):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_mem_restore_vtable()
+  document.bson\mongo_c_driver\bson_mem_restore_vtable()
   ```
 
   **C implementation:** [memory.c:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fmemory.c&lang=en#line-502)
@@ -6545,7 +6545,7 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_snprintf`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_778040cac0392684)
+- [`document.bson\bson_snprintf`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_778040cac0392684)
 
   **Call form `bson_snprintf`:** variadic arguments require a finite typed specialization
 
@@ -6559,12 +6559,12 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_strcasecmp`](../../docs/core_catalog/bindings/document.lm2#L18195)
+- [`document.bson\bson_strcasecmp`](../../docs/core_catalog/bindings/document.lm2#L18195)
 
   **Call shape [`bson_strcasecmp`](../../docs/core_catalog/bindings/document.lm2#L18195):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_strcasecmp(input_s1 input_s2)
+  document.bson\mongo_c_driver\bson_strcasecmp(input_s1 input_s2)
   ```
 
   **C implementation:** [bson-string.c:541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-string.c&lang=en#line-541)
@@ -6577,7 +6577,7 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_strdup`](../../docs/core_catalog/bindings/document.lm2#L18204)
+- [`document.bson\bson_strdup`](../../docs/core_catalog/bindings/document.lm2#L18204)
 
   **Upstream usage excerpt:**
 
@@ -6602,7 +6602,7 @@ Creation, copying and destruction determine ownership of a document and its memo
   **Call shape [`bson_strdup`](../../docs/core_catalog/bindings/document.lm2#L18204):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_strdup(input_str)
+  document.bson\mongo_c_driver\bson_strdup(input_str)
   ```
 
   **C implementation:** [bson-string.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-string.c&lang=en#line-55)
@@ -6615,7 +6615,7 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_strdup_printf`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5d22b1f93b2295e8)
+- [`document.bson\bson_strdup_printf`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5d22b1f93b2295e8)
 
   **Call form `bson_strdup_printf`:** variadic arguments require a finite typed specialization
 
@@ -6649,12 +6649,12 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_strdupv_printf`](../../docs/core_catalog/bindings/document.lm2#L18592)
+- [`document.bson\bson_strdupv_printf`](../../docs/core_catalog/bindings/document.lm2#L18592)
 
   **Call shape [`bson_strdupv_printf`](../../docs/core_catalog/bindings/document.lm2#L18592):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_strdupv_printf(input_format input_args)
+  document.bson\mongo_c_driver\bson_strdupv_printf(input_format input_args)
   ```
 
   **C implementation:** [bson-string.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-string.c&lang=en#line-94)
@@ -6667,12 +6667,12 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_strerror_r`](../../docs/core_catalog/bindings/document.lm2#L18667)
+- [`document.bson\bson_strerror_r`](../../docs/core_catalog/bindings/document.lm2#L18667)
 
   **Call shape [`bson_strerror_r`](../../docs/core_catalog/bindings/document.lm2#L18667):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_strerror_r(input_err_code input_buf input_buflen)
+  document.bson\mongo_c_driver\bson_strerror_r(input_err_code input_buf input_buflen)
   ```
 
   **C implementation:** [error.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Ferror.c&lang=en#line-108)
@@ -6685,12 +6685,12 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_strfreev`](../../docs/core_catalog/bindings/document.lm2#L21606)
+- [`document.bson\bson_strfreev`](../../docs/core_catalog/bindings/document.lm2#L21606)
 
   **Call shape [`bson_strfreev`](../../docs/core_catalog/bindings/document.lm2#L21606):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_strfreev(input_strv)
+  document.bson\mongo_c_driver\bson_strfreev(input_strv)
   ```
 
   **C implementation:** [bson-string.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-string.c&lang=en#line-209)
@@ -6703,12 +6703,12 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_strncpy`](../../docs/core_catalog/bindings/document.lm2#L20395)
+- [`document.bson\bson_strncpy`](../../docs/core_catalog/bindings/document.lm2#L20395)
 
   **Call shape [`bson_strncpy`](../../docs/core_catalog/bindings/document.lm2#L20395):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_strncpy(input_dst input_src input_size)
+  document.bson\mongo_c_driver\bson_strncpy(input_dst input_src input_size)
   ```
 
   **C implementation:** [bson-string.c:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-string.c&lang=en#line-277)
@@ -6721,12 +6721,12 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_strndup`](../../docs/core_catalog/bindings/document.lm2#L18566)
+- [`document.bson\bson_strndup`](../../docs/core_catalog/bindings/document.lm2#L18566)
 
   **Call shape [`bson_strndup`](../../docs/core_catalog/bindings/document.lm2#L18566):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_strndup(input_str input_n_bytes)
+  document.bson\mongo_c_driver\bson_strndup(input_str input_n_bytes)
   ```
 
   **C implementation:** [bson-string.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-string.c&lang=en#line-177)
@@ -6739,12 +6739,12 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_strnlen`](../../docs/core_catalog/bindings/document.lm2#L18544)
+- [`document.bson\bson_strnlen`](../../docs/core_catalog/bindings/document.lm2#L18544)
 
   **Call shape [`bson_strnlen`](../../docs/core_catalog/bindings/document.lm2#L18544):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_strnlen(input_s input_maxlen)
+  document.bson\mongo_c_driver\bson_strnlen(input_s input_maxlen)
   ```
 
   **C implementation:** [bson-string.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-string.c&lang=en#line-238)
@@ -6757,12 +6757,12 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_uint32_to_string`](../../docs/core_catalog/bindings/document.lm2#L20929)
+- [`document.bson\bson_uint32_to_string`](../../docs/core_catalog/bindings/document.lm2#L20929)
 
   **Call shape [`bson_uint32_to_string`](../../docs/core_catalog/bindings/document.lm2#L20929):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_uint32_to_string(input_value input_strptr input_str input_size)
+  document.bson\mongo_c_driver\bson_uint32_to_string(input_value input_strptr input_str input_size)
   ```
 
   **C implementation:** [bson-keys.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-keys.c&lang=en#line-128)
@@ -6775,12 +6775,12 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_vsnprintf`](../../docs/core_catalog/bindings/document.lm2#L20411)
+- [`document.bson\bson_vsnprintf`](../../docs/core_catalog/bindings/document.lm2#L20411)
 
   **Call shape [`bson_vsnprintf`](../../docs/core_catalog/bindings/document.lm2#L20411):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vsnprintf(input_str input_size input_format input_ap)
+  document.bson\mongo_c_driver\bson_vsnprintf(input_str input_size input_format input_ap)
   ```
 
   **C implementation:** [bson-string.c:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-string.c&lang=en#line-321)
@@ -6793,12 +6793,12 @@ Creation, copying and destruction determine ownership of a document and its memo
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\bson\bson_zero_free`](../../docs/core_catalog/bindings/document.lm2#L18738)
+- [`document.bson\bson_zero_free`](../../docs/core_catalog/bindings/document.lm2#L18738)
 
   **Call shape [`bson_zero_free`](../../docs/core_catalog/bindings/document.lm2#L18738):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_zero_free(input_mem input_size)
+  document.bson\mongo_c_driver\bson_zero_free(input_mem input_size)
   ```
 
   **C implementation:** [memory.c:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fmemory.c&lang=en#line-442)

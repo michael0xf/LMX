@@ -35,12 +35,12 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 | `ppPCMFramesOut`, `pFrameCountOut` | Allocated buffer containing all decoded PCM and its PCM-frame count. |
 | `pAvailableFrames`, `pCursor`, `pFormat`, `pChannels`, `pSampleRate`, `pChannelMap`, `channelMapCap` | Destinations for decoder properties; cursor and remaining data are in PCM frames, `channelMapCap` is the channel-map capacity. |
 
-- [`audio\ma_decoding_backend_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40112)
+- [`audio.ma_decoding_backend_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40112)
 
   **Call shape [`ma_decoding_backend_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40112):**
 
   ```lm2
-  audio\miniaudio\ma_decoding_backend_config_init(input_preferredFormat input_seekPointCount)
+  audio.miniaudio\ma_decoding_backend_config_init(input_preferredFormat input_seekPointCount)
   ```
 
   **Implementation in header:** [miniaudio.h:63087](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-63087) · [LMX adapter: audio.lm2:40104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40104)
@@ -53,12 +53,12 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_decode_file`](../../docs/core_catalog/bindings/audio.lm2#L39850)
+- [`audio.ma_decode_file`](../../docs/core_catalog/bindings/audio.lm2#L39850)
 
   **Call shape [`ma_decode_file`](../../docs/core_catalog/bindings/audio.lm2#L39850):**
 
   ```lm2
-  audio\miniaudio\ma_decode_file(input_pFilePath input_pConfig input_pFrameCountOut input_ppPCMFramesOut)
+  audio.miniaudio\ma_decode_file(input_pFilePath input_pConfig input_pFrameCountOut input_ppPCMFramesOut)
   ```
 
   **Implementation in header:** [miniaudio.h:68015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68015) · [LMX adapter: audio.lm2:39837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39837)
@@ -71,14 +71,14 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_decode_from_vfs`](../../docs/core_catalog/bindings/audio.lm2#L49287)
+- [`audio.ma_decode_from_vfs`](../../docs/core_catalog/bindings/audio.lm2#L49287)
 
   Helper for opening and decoding a file into a heap allocated block of memory. Free the returned pointer with ma_free(). On input, pConfig should be set to what you want. On output it will be set to what you got.
 
   **Call shape [`ma_decode_from_vfs`](../../docs/core_catalog/bindings/audio.lm2#L49287):**
 
   ```lm2
-  audio\miniaudio\ma_decode_from_vfs(input_pVFS input_pFilePath input_pConfig input_pFrameCountOut input_ppPCMFramesOut)
+  audio.miniaudio\ma_decode_from_vfs(input_pVFS input_pFilePath input_pConfig input_pFrameCountOut input_ppPCMFramesOut)
   ```
 
   **Implementation in header:** [miniaudio.h:67990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-67990) · [LMX adapter: audio.lm2:49269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49269)
@@ -91,12 +91,12 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_decode_memory`](../../docs/core_catalog/bindings/audio.lm2#L39959)
+- [`audio.ma_decode_memory`](../../docs/core_catalog/bindings/audio.lm2#L39959)
 
   **Call shape [`ma_decode_memory`](../../docs/core_catalog/bindings/audio.lm2#L39959):**
 
   ```lm2
-  audio\miniaudio\ma_decode_memory(input_pData input_dataSize input_pConfig input_pFrameCountOut input_ppPCMFramesOut)
+  audio.miniaudio\ma_decode_memory(input_pData input_dataSize input_pConfig input_pFrameCountOut input_ppPCMFramesOut)
   ```
 
   **Implementation in header:** [miniaudio.h:68020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68020) · [LMX adapter: audio.lm2:39944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39944)
@@ -109,7 +109,7 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_decoder_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40199)
+- [`audio.ma_decoder_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40199)
 
   **Upstream usage excerpt:**
 
@@ -134,7 +134,7 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   **Call shape [`ma_decoder_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40199):**
 
   ```lm2
-  audio\miniaudio\ma_decoder_config_init(input_outputFormat input_outputChannels input_outputSampleRate)
+  audio.miniaudio\ma_decoder_config_init(input_outputFormat input_outputChannels input_outputSampleRate)
   ```
 
   **Implementation in header:** [miniaudio.h:63099](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-63099) · [LMX adapter: audio.lm2:40191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40191)
@@ -147,12 +147,12 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_decoder_config_init_default`](../../docs/core_catalog/bindings/audio.lm2#L49665)
+- [`audio.ma_decoder_config_init_default`](../../docs/core_catalog/bindings/audio.lm2#L49665)
 
   **Call shape [`ma_decoder_config_init_default`](../../docs/core_catalog/bindings/audio.lm2#L49665):**
 
   ```lm2
-  audio\miniaudio\ma_decoder_config_init_default()
+  audio.miniaudio\ma_decoder_config_init_default()
   ```
 
   **Implementation in header:** [miniaudio.h:63114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-63114) · [LMX adapter: audio.lm2:49660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49660)
@@ -165,14 +165,14 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_decoder_get_available_frames`](../../docs/core_catalog/bindings/audio.lm2#L44648)
+- [`audio.ma_decoder_get_available_frames`](../../docs/core_catalog/bindings/audio.lm2#L44648)
 
   Retrieves the number of frames that can be read before reaching the end.
 
   **Call shape [`ma_decoder_get_available_frames`](../../docs/core_catalog/bindings/audio.lm2#L44648):**
 
   ```lm2
-  audio\miniaudio\ma_decoder_get_available_frames(input_pDecoder input_pAvailableFrames)
+  audio.miniaudio\ma_decoder_get_available_frames(input_pDecoder input_pAvailableFrames)
   ```
 
   <details>
@@ -196,14 +196,14 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_decoder_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44661)
+- [`audio.ma_decoder_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44661)
 
   Retrieves the current position of the read cursor in PCM frames.
 
   **Call shape [`ma_decoder_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44661):**
 
   ```lm2
-  audio\miniaudio\ma_decoder_get_cursor_in_pcm_frames(input_pDecoder input_pCursor)
+  audio.miniaudio\ma_decoder_get_cursor_in_pcm_frames(input_pDecoder input_pCursor)
   ```
 
   **Implementation in header:** [miniaudio.h:67825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-67825) · [LMX adapter: audio.lm2:44652](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44652)
@@ -216,14 +216,14 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_decoder_get_data_format`](../../docs/core_catalog/bindings/audio.lm2#L44634)
+- [`audio.ma_decoder_get_data_format`](../../docs/core_catalog/bindings/audio.lm2#L44634)
 
   Retrieves the decoder's output data format.
 
   **Call shape [`ma_decoder_get_data_format`](../../docs/core_catalog/bindings/audio.lm2#L44634):**
 
   ```lm2
-  audio\miniaudio\ma_decoder_get_data_format(input_pDecoder input_pFormat input_pChannels input_pSampleRate input_pChannelMap input_channelMapCap)
+  audio.miniaudio\ma_decoder_get_data_format(input_pDecoder input_pFormat input_pChannels input_pSampleRate input_pChannelMap input_channelMapCap)
   ```
 
   **Implementation in header:** [miniaudio.h:67800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-67800) · [LMX adapter: audio.lm2:44618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44618)
@@ -236,14 +236,14 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_decoder_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44674)
+- [`audio.ma_decoder_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44674)
 
   Retrieves the length of the decoder in PCM frames.
 
   **Call shape [`ma_decoder_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44674):**
 
   ```lm2
-  audio\miniaudio\ma_decoder_get_length_in_pcm_frames(input_pDecoder input_pLength)
+  audio.miniaudio\ma_decoder_get_length_in_pcm_frames(input_pDecoder input_pLength)
   ```
 
   <a id="worked-capi_f6ef15ef3ff2a9e5"></a>
@@ -253,11 +253,11 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   ```lm2
   DecodedLength:
-      decoder :@audio\miniaudio\ma_decoder
-      frames :@audio\miniaudio\ma_uint64
-      return: audio\miniaudio\ma_result
+      decoder :@audio.miniaudio\ma_decoder
+      frames :@audio.miniaudio\ma_uint64
+      return: audio.miniaudio\ma_result
       run:
-          return: audio\miniaudio\ma_decoder_get_length_in_pcm_frames(decoder frames)
+          return: audio.miniaudio\ma_decoder_get_length_in_pcm_frames(decoder frames)
   ```
 
   Status 0 yields 48,000 frames. Use this count to size the output array.
@@ -288,12 +288,12 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_decoder_init`](../../docs/core_catalog/bindings/audio.lm2#L40026)
+- [`audio.ma_decoder_init`](../../docs/core_catalog/bindings/audio.lm2#L40026)
 
   **Call shape [`ma_decoder_init`](../../docs/core_catalog/bindings/audio.lm2#L40026):**
 
   ```lm2
-  audio\miniaudio\ma_decoder_init(input_onRead input_onSeek input_pUserData input_pConfig input_pDecoder)
+  audio.miniaudio\ma_decoder_init(input_onRead input_onSeek input_pUserData input_pConfig input_pDecoder)
   ```
 
   **Implementation in header:** [miniaudio.h:66581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-66581) · [LMX adapter: audio.lm2:40010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40010)
@@ -306,7 +306,7 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_decoder_init_file`](../../docs/core_catalog/bindings/audio.lm2#L39803)
+- [`audio.ma_decoder_init_file`](../../docs/core_catalog/bindings/audio.lm2#L39803)
 
   **Upstream usage excerpt:**
 
@@ -331,7 +331,7 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   **Call shape [`ma_decoder_init_file`](../../docs/core_catalog/bindings/audio.lm2#L39803):**
 
   ```lm2
-  audio\miniaudio\ma_decoder_init_file(input_pFilePath input_pConfig input_pDecoder)
+  audio.miniaudio\ma_decoder_init_file(input_pFilePath input_pConfig input_pDecoder)
   ```
 
   **Implementation in header:** [miniaudio.h:67295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-67295) · [LMX adapter: audio.lm2:39791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39791)
@@ -344,12 +344,12 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_decoder_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L39976)
+- [`audio.ma_decoder_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L39976)
 
   **Call shape [`ma_decoder_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L39976):**
 
   ```lm2
-  audio\miniaudio\ma_decoder_init_file_w(input_pFilePath input_pConfig input_pDecoder)
+  audio.miniaudio\ma_decoder_init_file_w(input_pFilePath input_pConfig input_pDecoder)
   ```
 
   **Implementation in header:** [miniaudio.h:67437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-67437) · [LMX adapter: audio.lm2:39964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39964)
@@ -362,12 +362,12 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_decoder_init_memory`](../../docs/core_catalog/bindings/audio.lm2#L39939)
+- [`audio.ma_decoder_init_memory`](../../docs/core_catalog/bindings/audio.lm2#L39939)
 
   **Call shape [`ma_decoder_init_memory`](../../docs/core_catalog/bindings/audio.lm2#L39939):**
 
   ```lm2
-  audio\miniaudio\ma_decoder_init_memory(input_pData input_dataSize input_pConfig input_pDecoder)
+  audio.miniaudio\ma_decoder_init_memory(input_pData input_dataSize input_pConfig input_pDecoder)
   ```
 
   **Implementation in header:** [miniaudio.h:66700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-66700) · [LMX adapter: audio.lm2:39925](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39925)
@@ -380,12 +380,12 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_decoder_init_vfs`](../../docs/core_catalog/bindings/audio.lm2#L49245)
+- [`audio.ma_decoder_init_vfs`](../../docs/core_catalog/bindings/audio.lm2#L49245)
 
   **Call shape [`ma_decoder_init_vfs`](../../docs/core_catalog/bindings/audio.lm2#L49245):**
 
   ```lm2
-  audio\miniaudio\ma_decoder_init_vfs(input_pVFS input_pFilePath input_pConfig input_pDecoder)
+  audio.miniaudio\ma_decoder_init_vfs(input_pVFS input_pFilePath input_pConfig input_pDecoder)
   ```
 
   **Implementation in header:** [miniaudio.h:67045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-67045) · [LMX adapter: audio.lm2:49230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49230)
@@ -398,12 +398,12 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_decoder_init_vfs_w`](../../docs/core_catalog/bindings/audio.lm2#L49345)
+- [`audio.ma_decoder_init_vfs_w`](../../docs/core_catalog/bindings/audio.lm2#L49345)
 
   **Call shape [`ma_decoder_init_vfs_w`](../../docs/core_catalog/bindings/audio.lm2#L49345):**
 
   ```lm2
-  audio\miniaudio\ma_decoder_init_vfs_w(input_pVFS input_pFilePath input_pConfig input_pDecoder)
+  audio.miniaudio\ma_decoder_init_vfs_w(input_pVFS input_pFilePath input_pConfig input_pDecoder)
   ```
 
   **Implementation in header:** [miniaudio.h:67176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-67176) · [LMX adapter: audio.lm2:49330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49330)
@@ -416,7 +416,7 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_decoder_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44613)
+- [`audio.ma_decoder_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44613)
 
   Reads PCM frames from the given decoder.
 
@@ -443,7 +443,7 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   **Call shape [`ma_decoder_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44613):**
 
   ```lm2
-  audio\miniaudio\ma_decoder_read_pcm_frames(input_pDecoder input_pFramesOut input_frameCount input_pFramesRead)
+  audio.miniaudio\ma_decoder_read_pcm_frames(input_pDecoder input_pFramesOut input_frameCount input_pFramesRead)
   ```
 
   <details>
@@ -463,14 +463,14 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_decoder_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L44591)
+- [`audio.ma_decoder_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L44591)
 
   Seeks to a PCM frame based on its absolute index.
 
   **Call shape [`ma_decoder_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L44591):**
 
   ```lm2
-  audio\miniaudio\ma_decoder_seek_to_pcm_frame(input_pDecoder input_frameIndex)
+  audio.miniaudio\ma_decoder_seek_to_pcm_frame(input_pDecoder input_frameIndex)
   ```
 
   <details>
@@ -490,7 +490,7 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_decoder_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51067)
+- [`audio.ma_decoder_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51067)
 
   Uninitializes a decoder.
 
@@ -517,7 +517,7 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   **Call shape [`ma_decoder_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51067):**
 
   ```lm2
-  audio\miniaudio\ma_decoder_uninit(input_pDecoder)
+  audio.miniaudio\ma_decoder_uninit(input_pDecoder)
   ```
 
   **Implementation in header:** [miniaudio.h:67563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-67563) · [LMX adapter: audio.lm2:51060](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51060)
@@ -541,7 +541,7 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 | `spec`, `audio_buf`, `audio_len` | SDL returns the format, allocated PCM buffer and its byte size. |
 | `onRead`, `onSeek`, `onTell`, `pUserData`, `pAllocationCallbacks` | Input and allocation callbacks; user data is passed to the callbacks. |
 
-- [`audio\LoadWAV`](../../docs/core_catalog/bindings/audio.lm2#L57678)
+- [`audio.LoadWAV`](../../docs/core_catalog/bindings/audio.lm2#L57678)
 
   Loads a WAV from a file path.
 
@@ -559,7 +559,7 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   **Call shape [`SDL_LoadWAV`](../../docs/core_catalog/bindings/audio.lm2#L57678):**
 
   ```lm2
-  audio\sdl\LoadWAV(input_path input_spec input_audio_buf input_audio_len)
+  audio.sdl\LoadWAV(input_path input_spec input_audio_buf input_audio_len)
   ```
 
   <a id="worked-capi_0c91dc97821361fb"></a>
@@ -570,12 +570,12 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   ```lm2
   LoadChime:
       const: filename :@char
-      format :@audio\sdl\SDL_AudioSpec
-      data :@@audio\sdl\Uint8
-      bytes :@audio\sdl\Uint32
+      format :@audio.sdl\SDL_AudioSpec
+      data :@@audio.sdl\Uint8
+      bytes :@audio.sdl\Uint32
       return: native_bool
       run:
-          return: audio\sdl\LoadWAV(filename format data bytes)
+          return: audio.sdl\LoadWAV(filename format data bytes)
   ```
 
   On success SDL fills all three outputs. Release the returned audio buffer with SDL_free after playback.
@@ -608,7 +608,7 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\LoadWAV_IO`](../../docs/core_catalog/bindings/audio.lm2#L57918)
+- [`audio.LoadWAV_IO`](../../docs/core_catalog/bindings/audio.lm2#L57918)
 
   Load the audio data of a WAVE file into memory.
 
@@ -626,7 +626,7 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   **Call shape [`SDL_LoadWAV_IO`](../../docs/core_catalog/bindings/audio.lm2#L57918):**
 
   ```lm2
-  audio\sdl\LoadWAV_IO(input_src input_closeio input_spec input_audio_buf input_audio_len)
+  audio.sdl\LoadWAV_IO(input_src input_closeio input_spec input_audio_buf input_audio_len)
   ```
 
   <details>
@@ -699,14 +699,14 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\cs_load_wav`](../../docs/core_catalog/bindings/audio.lm2#L1049)
+- [`audio.cs_load_wav`](../../docs/core_catalog/bindings/audio.lm2#L1049)
 
   Load a WAV file from disk or memory.
 
   **Call shape [`cs_load_wav`](../../docs/core_catalog/bindings/audio.lm2#L1049):**
 
   ```lm2
-  audio\cute_sound\cs_load_wav(input_path input_err)
+  audio.cute_sound\cs_load_wav(input_path input_err)
   ```
 
   <details>
@@ -734,14 +734,14 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\cs_load_wav_rw`](../../docs/core_catalog/bindings/audio.lm2#L1181)
+- [`audio.cs_load_wav_rw`](../../docs/core_catalog/bindings/audio.lm2#L1181)
 
   Provides the ability to use cs_load_wav with an SDL_RWops object.
 
   **Call shape [`cs_load_wav_rw`](../../docs/core_catalog/bindings/audio.lm2#L1181):**
 
   ```lm2
-  audio\cute_sound\cs_load_wav_rw(input_context input_err)
+  audio.cute_sound\cs_load_wav_rw(input_context input_err)
   ```
 
   **Implementation in header:** [cute_sound.h:1783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-1783) · [LMX adapter: audio.lm2:1173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1173)
@@ -754,12 +754,12 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\cs_read_mem_wav`](../../docs/core_catalog/bindings/audio.lm2#L1071)
+- [`audio.cs_read_mem_wav`](../../docs/core_catalog/bindings/audio.lm2#L1071)
 
   **Call shape [`cs_read_mem_wav`](../../docs/core_catalog/bindings/audio.lm2#L1071):**
 
   ```lm2
-  audio\cute_sound\cs_read_mem_wav(input_memory input_size input_err)
+  audio.cute_sound\cs_read_mem_wav(input_memory input_size input_err)
   ```
 
   **Implementation in header:** [cute_sound.h:1592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-1592) · [LMX adapter: audio.lm2:1054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1054)
@@ -786,13 +786,13 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   MoreSystemsCuteSoundWav:
       return: int
       run:
-          error :audio\cute_sound\cs_error_t
-          source :@audio\cute_sound\cs_audio_source_t audio\cute_sound\cs_read_mem_wav(@(SystemsFixtures\wav[0]) length(SystemsFixtures\wav) @error)
+          error :audio.cute_sound\cs_error_t
+          source :@audio.cute_sound\cs_audio_source_t audio.cute_sound\cs_read_mem_wav(@(SystemsFixtures\wav[0]) length(SystemsFixtures\wav) @error)
           Standard\assert(source != 0 && error = CuteSoundNative\CUTE_SOUND_ERROR_NONE())
-          Standard\assert(audio\cute_sound\cs_get_sample_rate(source) = 8000 && audio\cute_sound\cs_get_channel_count(source) = 1)
-          Standard\assert(audio\cute_sound\cs_get_sample_count(source) = 4)
-          audio\cute_sound\cs_free_audio_source(source)
-          Standard\assert(audio\cute_sound\cs_read_mem_wav(@(SystemsFixtures\wav[0]) 8 @error) = 0)
+          Standard\assert(audio.cute_sound\cs_get_sample_rate(source) = 8000 && audio.cute_sound\cs_get_channel_count(source) = 1)
+          Standard\assert(audio.cute_sound\cs_get_sample_count(source) = 4)
+          audio.cute_sound\cs_free_audio_source(source)
+          Standard\assert(audio.cute_sound\cs_read_mem_wav(@(SystemsFixtures\wav[0]) 8 @error) = 0)
           Standard\assert(error = CuteSoundNative\CUTE_SOUND_ERROR_THE_FILE_IS_NOT_A_WAV_FILE())
           Standard\puts("cute_sound source: 8000 Hz, mono, 4 samples")
           return: 0
@@ -802,12 +802,12 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_cute_sound_wav.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_cute_sound_wav.lm3&lang=en&ref=main#line-1)
 
-- [`audio\drwav_open_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L3131)
+- [`audio.drwav_open_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L3131)
 
   **Call shape [`drwav_open_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L3131):**
 
   ```lm2
-  audio\dr_wav\drwav_open_and_read_pcm_frames_f32(input_onRead input_onSeek input_onTell input_pUserData input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
+  audio.dr_wav\drwav_open_and_read_pcm_frames_f32(input_onRead input_onSeek input_onTell input_pUserData input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [dr_wav.h:8332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8332) · [LMX adapter: audio.lm2:3110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3110)
@@ -820,14 +820,14 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drwav_open_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L3157)
+- [`audio.drwav_open_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L3157)
 
   Opens and reads an entire wav file in a single operation.
 
   **Call shape [`drwav_open_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L3157):**
 
   ```lm2
-  audio\dr_wav\drwav_open_and_read_pcm_frames_s16(input_onRead input_onSeek input_onTell input_pUserData input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
+  audio.dr_wav\drwav_open_and_read_pcm_frames_s16(input_onRead input_onSeek input_onTell input_pUserData input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
   ```
 
   <details>
@@ -847,12 +847,12 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drwav_open_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L3106)
+- [`audio.drwav_open_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L3106)
 
   **Call shape [`drwav_open_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L3106):**
 
   ```lm2
-  audio\dr_wav\drwav_open_and_read_pcm_frames_s32(input_onRead input_onSeek input_onTell input_pUserData input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
+  audio.dr_wav\drwav_open_and_read_pcm_frames_s32(input_onRead input_onSeek input_onTell input_pUserData input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [dr_wav.h:8353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8353) · [LMX adapter: audio.lm2:3085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3085)
@@ -865,12 +865,12 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drwav_open_file_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L2969)
+- [`audio.drwav_open_file_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L2969)
 
   **Call shape [`drwav_open_file_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L2969):**
 
   ```lm2
-  audio\dr_wav\drwav_open_file_and_read_pcm_frames_f32(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
+  audio.dr_wav\drwav_open_file_and_read_pcm_frames_f32(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [dr_wav.h:8396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8396) · [LMX adapter: audio.lm2:2956](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2956)
@@ -883,12 +883,12 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drwav_open_file_and_read_pcm_frames_f32_w`](../../docs/core_catalog/bindings/audio.lm2#L3080)
+- [`audio.drwav_open_file_and_read_pcm_frames_f32_w`](../../docs/core_catalog/bindings/audio.lm2#L3080)
 
   **Call shape [`drwav_open_file_and_read_pcm_frames_f32_w`](../../docs/core_catalog/bindings/audio.lm2#L3080):**
 
   ```lm2
-  audio\dr_wav\drwav_open_file_and_read_pcm_frames_f32_w(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
+  audio.dr_wav\drwav_open_file_and_read_pcm_frames_f32_w(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [dr_wav.h:8461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8461) · [LMX adapter: audio.lm2:3067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3067)
@@ -901,14 +901,14 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drwav_open_file_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L2952)
+- [`audio.drwav_open_file_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L2952)
 
   Opens and decodes an entire wav file in a single operation.
 
   **Call shape [`drwav_open_file_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L2952):**
 
   ```lm2
-  audio\dr_wav\drwav_open_file_and_read_pcm_frames_s16(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
+  audio.dr_wav\drwav_open_file_and_read_pcm_frames_s16(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
   ```
 
   <details>
@@ -928,12 +928,12 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drwav_open_file_and_read_pcm_frames_s16_w`](../../docs/core_catalog/bindings/audio.lm2#L3063)
+- [`audio.drwav_open_file_and_read_pcm_frames_s16_w`](../../docs/core_catalog/bindings/audio.lm2#L3063)
 
   **Call shape [`drwav_open_file_and_read_pcm_frames_s16_w`](../../docs/core_catalog/bindings/audio.lm2#L3063):**
 
   ```lm2
-  audio\dr_wav\drwav_open_file_and_read_pcm_frames_s16_w(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
+  audio.dr_wav\drwav_open_file_and_read_pcm_frames_s16_w(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [dr_wav.h:8440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8440) · [LMX adapter: audio.lm2:3050](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3050)
@@ -946,12 +946,12 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drwav_open_file_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L2934)
+- [`audio.drwav_open_file_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L2934)
 
   **Call shape [`drwav_open_file_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L2934):**
 
   ```lm2
-  audio\dr_wav\drwav_open_file_and_read_pcm_frames_s32(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
+  audio.dr_wav\drwav_open_file_and_read_pcm_frames_s32(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [dr_wav.h:8417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8417) · [LMX adapter: audio.lm2:2921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2921)
@@ -964,12 +964,12 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drwav_open_file_and_read_pcm_frames_s32_w`](../../docs/core_catalog/bindings/audio.lm2#L3046)
+- [`audio.drwav_open_file_and_read_pcm_frames_s32_w`](../../docs/core_catalog/bindings/audio.lm2#L3046)
 
   **Call shape [`drwav_open_file_and_read_pcm_frames_s32_w`](../../docs/core_catalog/bindings/audio.lm2#L3046):**
 
   ```lm2
-  audio\dr_wav\drwav_open_file_and_read_pcm_frames_s32_w(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
+  audio.dr_wav\drwav_open_file_and_read_pcm_frames_s32_w(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [dr_wav.h:8482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8482) · [LMX adapter: audio.lm2:3033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3033)
@@ -982,12 +982,12 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drwav_open_memory_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L3009)
+- [`audio.drwav_open_memory_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L3009)
 
   **Call shape [`drwav_open_memory_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L3009):**
 
   ```lm2
-  audio\dr_wav\drwav_open_memory_and_read_pcm_frames_f32(input_data input_dataSize input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
+  audio.dr_wav\drwav_open_memory_and_read_pcm_frames_f32(input_data input_dataSize input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [dr_wav.h:8526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8526) · [LMX adapter: audio.lm2:2994](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2994)
@@ -1000,14 +1000,14 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drwav_open_memory_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L2990)
+- [`audio.drwav_open_memory_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L2990)
 
   Opens and decodes an entire wav file from a block of memory in a single operation.
 
   **Call shape [`drwav_open_memory_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L2990):**
 
   ```lm2
-  audio\dr_wav\drwav_open_memory_and_read_pcm_frames_s16(input_data input_dataSize input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
+  audio.dr_wav\drwav_open_memory_and_read_pcm_frames_s16(input_data input_dataSize input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
   ```
 
   <details>
@@ -1027,12 +1027,12 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drwav_open_memory_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L3028)
+- [`audio.drwav_open_memory_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L3028)
 
   **Call shape [`drwav_open_memory_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L3028):**
 
   ```lm2
-  audio\dr_wav\drwav_open_memory_and_read_pcm_frames_s32(input_data input_dataSize input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
+  audio.dr_wav\drwav_open_memory_and_read_pcm_frames_s32(input_data input_dataSize input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [dr_wav.h:8547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8547) · [LMX adapter: audio.lm2:3013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3013)
@@ -1045,14 +1045,14 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drwav_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3645)
+- [`audio.drwav_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3645)
 
   Reads up to the specified number of PCM frames from the WAV file.
 
   **Call shape [`drwav_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3645):**
 
   ```lm2
-  audio\dr_wav\drwav_read_pcm_frames(input_pWav input_framesToRead input_pBufferOut)
+  audio.dr_wav\drwav_read_pcm_frames(input_pWav input_framesToRead input_pBufferOut)
   ```
 
   <details>
@@ -1081,12 +1081,12 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drwav_read_pcm_frames_be`](../../docs/core_catalog/bindings/audio.lm2#L3654)
+- [`audio.drwav_read_pcm_frames_be`](../../docs/core_catalog/bindings/audio.lm2#L3654)
 
   **Call shape [`drwav_read_pcm_frames_be`](../../docs/core_catalog/bindings/audio.lm2#L3654):**
 
   ```lm2
-  audio\dr_wav\drwav_read_pcm_frames_be(input_pWav input_framesToRead input_pBufferOut)
+  audio.dr_wav\drwav_read_pcm_frames_be(input_pWav input_framesToRead input_pBufferOut)
   ```
 
   **Implementation in header:** [dr_wav.h:6051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-6051) · [LMX adapter: audio.lm2:3633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3633)
@@ -1099,14 +1099,14 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drwav_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L3750)
+- [`audio.drwav_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L3750)
 
   Reads a chunk of audio data and converts it to IEEE 32-bit floating point samples.
 
   **Call shape [`drwav_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L3750):**
 
   ```lm2
-  audio\dr_wav\drwav_read_pcm_frames_f32(input_pWav input_framesToRead input_pBufferOut)
+  audio.dr_wav\drwav_read_pcm_frames_f32(input_pWav input_framesToRead input_pBufferOut)
   ```
 
   <details>
@@ -1130,12 +1130,12 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drwav_read_pcm_frames_f32be`](../../docs/core_catalog/bindings/audio.lm2#L3759)
+- [`audio.drwav_read_pcm_frames_f32be`](../../docs/core_catalog/bindings/audio.lm2#L3759)
 
   **Call shape [`drwav_read_pcm_frames_f32be`](../../docs/core_catalog/bindings/audio.lm2#L3759):**
 
   ```lm2
-  audio\dr_wav\drwav_read_pcm_frames_f32be(input_pWav input_framesToRead input_pBufferOut)
+  audio.dr_wav\drwav_read_pcm_frames_f32be(input_pWav input_framesToRead input_pBufferOut)
   ```
 
   **Implementation in header:** [dr_wav.h:7614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-7614) · [LMX adapter: audio.lm2:3738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3738)
@@ -1148,12 +1148,12 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drwav_read_pcm_frames_f32le`](../../docs/core_catalog/bindings/audio.lm2#L3768)
+- [`audio.drwav_read_pcm_frames_f32le`](../../docs/core_catalog/bindings/audio.lm2#L3768)
 
   **Call shape [`drwav_read_pcm_frames_f32le`](../../docs/core_catalog/bindings/audio.lm2#L3768):**
 
   ```lm2
-  audio\dr_wav\drwav_read_pcm_frames_f32le(input_pWav input_framesToRead input_pBufferOut)
+  audio.dr_wav\drwav_read_pcm_frames_f32le(input_pWav input_framesToRead input_pBufferOut)
   ```
 
   **Implementation in header:** [dr_wav.h:7604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-7604) · [LMX adapter: audio.lm2:3738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3738)
@@ -1166,12 +1166,12 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drwav_read_pcm_frames_le`](../../docs/core_catalog/bindings/audio.lm2#L3663)
+- [`audio.drwav_read_pcm_frames_le`](../../docs/core_catalog/bindings/audio.lm2#L3663)
 
   **Call shape [`drwav_read_pcm_frames_le`](../../docs/core_catalog/bindings/audio.lm2#L3663):**
 
   ```lm2
-  audio\dr_wav\drwav_read_pcm_frames_le(input_pWav input_framesToRead input_pBufferOut)
+  audio.dr_wav\drwav_read_pcm_frames_le(input_pWav input_framesToRead input_pBufferOut)
   ```
 
   **Implementation in header:** [dr_wav.h:6009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-6009) · [LMX adapter: audio.lm2:3633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3633)
@@ -1184,14 +1184,14 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drwav_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L3680)
+- [`audio.drwav_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L3680)
 
   Reads a chunk of audio data and converts it to signed 16-bit PCM samples.
 
   **Call shape [`drwav_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L3680):**
 
   ```lm2
-  audio\dr_wav\drwav_read_pcm_frames_s16(input_pWav input_framesToRead input_pBufferOut)
+  audio.dr_wav\drwav_read_pcm_frames_s16(input_pWav input_framesToRead input_pBufferOut)
   ```
 
   <details>
@@ -1215,12 +1215,12 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drwav_read_pcm_frames_s16be`](../../docs/core_catalog/bindings/audio.lm2#L3689)
+- [`audio.drwav_read_pcm_frames_s16be`](../../docs/core_catalog/bindings/audio.lm2#L3689)
 
   **Call shape [`drwav_read_pcm_frames_s16be`](../../docs/core_catalog/bindings/audio.lm2#L3689):**
 
   ```lm2
-  audio\dr_wav\drwav_read_pcm_frames_s16be(input_pWav input_framesToRead input_pBufferOut)
+  audio.dr_wav\drwav_read_pcm_frames_s16be(input_pWav input_framesToRead input_pBufferOut)
   ```
 
   **Implementation in header:** [dr_wav.h:7173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-7173) · [LMX adapter: audio.lm2:3668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3668)
@@ -1233,12 +1233,12 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drwav_read_pcm_frames_s16le`](../../docs/core_catalog/bindings/audio.lm2#L3698)
+- [`audio.drwav_read_pcm_frames_s16le`](../../docs/core_catalog/bindings/audio.lm2#L3698)
 
   **Call shape [`drwav_read_pcm_frames_s16le`](../../docs/core_catalog/bindings/audio.lm2#L3698):**
 
   ```lm2
-  audio\dr_wav\drwav_read_pcm_frames_s16le(input_pWav input_framesToRead input_pBufferOut)
+  audio.dr_wav\drwav_read_pcm_frames_s16le(input_pWav input_framesToRead input_pBufferOut)
   ```
 
   **Implementation in header:** [dr_wav.h:7163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-7163) · [LMX adapter: audio.lm2:3668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3668)
@@ -1251,14 +1251,14 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drwav_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L3715)
+- [`audio.drwav_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L3715)
 
   Reads a chunk of audio data and converts it to signed 32-bit PCM samples.
 
   **Call shape [`drwav_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L3715):**
 
   ```lm2
-  audio\dr_wav\drwav_read_pcm_frames_s32(input_pWav input_framesToRead input_pBufferOut)
+  audio.dr_wav\drwav_read_pcm_frames_s32(input_pWav input_framesToRead input_pBufferOut)
   ```
 
   <details>
@@ -1282,12 +1282,12 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drwav_read_pcm_frames_s32be`](../../docs/core_catalog/bindings/audio.lm2#L3724)
+- [`audio.drwav_read_pcm_frames_s32be`](../../docs/core_catalog/bindings/audio.lm2#L3724)
 
   **Call shape [`drwav_read_pcm_frames_s32be`](../../docs/core_catalog/bindings/audio.lm2#L3724):**
 
   ```lm2
-  audio\dr_wav\drwav_read_pcm_frames_s32be(input_pWav input_framesToRead input_pBufferOut)
+  audio.dr_wav\drwav_read_pcm_frames_s32be(input_pWav input_framesToRead input_pBufferOut)
   ```
 
   **Implementation in header:** [dr_wav.h:8053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8053) · [LMX adapter: audio.lm2:3703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3703)
@@ -1300,12 +1300,12 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drwav_read_pcm_frames_s32le`](../../docs/core_catalog/bindings/audio.lm2#L3733)
+- [`audio.drwav_read_pcm_frames_s32le`](../../docs/core_catalog/bindings/audio.lm2#L3733)
 
   **Call shape [`drwav_read_pcm_frames_s32le`](../../docs/core_catalog/bindings/audio.lm2#L3733):**
 
   ```lm2
-  audio\dr_wav\drwav_read_pcm_frames_s32le(input_pWav input_framesToRead input_pBufferOut)
+  audio.dr_wav\drwav_read_pcm_frames_s32le(input_pWav input_framesToRead input_pBufferOut)
   ```
 
   **Implementation in header:** [dr_wav.h:8043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8043) · [LMX adapter: audio.lm2:3703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3703)
@@ -1318,14 +1318,14 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drwav_read_raw`](../../docs/core_catalog/bindings/audio.lm2#L4157)
+- [`audio.drwav_read_raw`](../../docs/core_catalog/bindings/audio.lm2#L4157)
 
   Reads raw audio data.
 
   **Call shape [`drwav_read_raw`](../../docs/core_catalog/bindings/audio.lm2#L4157):**
 
   ```lm2
-  audio\dr_wav\drwav_read_raw(input_pWav input_bytesToRead input_pBufferOut)
+  audio.dr_wav\drwav_read_raw(input_pWav input_bytesToRead input_pBufferOut)
   ```
 
   <details>
@@ -1361,14 +1361,14 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 | `path`, `rw`, `memory`, `size` | Ogg source: file, SDL stream or `memory` buffer of `size` bytes. |
 | `err` | Destination for an error message; a successful call returns loaded audio data. |
 
-- [`audio\cs_load_ogg`](../../docs/core_catalog/bindings/audio.lm2#L1042)
+- [`audio.cs_load_ogg`](../../docs/core_catalog/bindings/audio.lm2#L1042)
 
   If stb_vorbis was included *before* cute_sound go ahead and create some functions for dealing with OGG files.
 
   **Call shape [`cs_load_ogg`](../../docs/core_catalog/bindings/audio.lm2#L1042):**
 
   ```lm2
-  audio\cute_sound\cs_load_ogg(input_path input_err)
+  audio.cute_sound\cs_load_ogg(input_path input_err)
   ```
 
   <a id="worked-capi_4ad2585d388c7fbc"></a>
@@ -1377,7 +1377,7 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   Save the address returned by `cs_load_ogg` and check it before accessing the data.
 
   ```lm2
-  address :@audio\cute_sound\cs_audio_source_t audio\cute_sound\cs_load_ogg(path err)
+  address :@audio.cute_sound\cs_audio_source_t audio.cute_sound\cs_load_ogg(path err)
   hasAddress :int (address != 0)
   ```
 
@@ -1393,14 +1393,14 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\cs_load_ogg_rw`](../../docs/core_catalog/bindings/audio.lm2#L1193)
+- [`audio.cs_load_ogg_rw`](../../docs/core_catalog/bindings/audio.lm2#L1193)
 
   Provides the ability to use cs_load_ogg with an SDL_RWops object.
 
   **Call shape [`cs_load_ogg_rw`](../../docs/core_catalog/bindings/audio.lm2#L1193):**
 
   ```lm2
-  audio\cute_sound\cs_load_ogg_rw(input_rw input_err)
+  audio.cute_sound\cs_load_ogg_rw(input_rw input_err)
   ```
 
   **Implementation in header:** [cute_sound.h:1884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-1884) · [LMX adapter: audio.lm2:1185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1185)
@@ -1413,14 +1413,14 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\cs_read_mem_ogg`](../../docs/core_catalog/bindings/audio.lm2#L1064)
+- [`audio.cs_read_mem_ogg`](../../docs/core_catalog/bindings/audio.lm2#L1064)
 
   If stb_vorbis was included *before* cute_sound go ahead and create some functions for dealing with OGG files.
 
   **Call shape [`cs_read_mem_ogg`](../../docs/core_catalog/bindings/audio.lm2#L1064):**
 
   ```lm2
-  audio\cute_sound\cs_read_mem_ogg(input_memory input_size input_err)
+  audio.cute_sound\cs_read_mem_ogg(input_memory input_size input_err)
   ```
 
   **Implementation in header:** [cute_sound.h:1799](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-1799) · [LMX adapter: audio.lm2:1054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1054)
@@ -1445,14 +1445,14 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 | `onRead`, `onSeek`, `onTell`, `onMeta`, `pUserData` | Read, seek, tell and metadata callbacks; `pUserData` is passed to them. |
 | `pAllocationCallbacks` | Allocation/free callbacks for decoder state and results. |
 
-- [`audio\drflac_close`](../../docs/core_catalog/bindings/audio.lm2#L2007)
+- [`audio.drflac_close`](../../docs/core_catalog/bindings/audio.lm2#L2007)
 
   Closes the given FLAC decoder.
 
   **Call shape [`drflac_close`](../../docs/core_catalog/bindings/audio.lm2#L2007):**
 
   ```lm2
-  audio\dr_flac\drflac_close(input_pFlac)
+  audio.dr_flac\drflac_close(input_pFlac)
   ```
 
   <details>
@@ -1490,14 +1490,14 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drflac_free`](../../docs/core_catalog/bindings/audio.lm2#L1866)
+- [`audio.drflac_free`](../../docs/core_catalog/bindings/audio.lm2#L1866)
 
   Frees memory that was allocated internally by dr_flac.
 
   **Call shape [`drflac_free`](../../docs/core_catalog/bindings/audio.lm2#L1866):**
 
   ```lm2
-  audio\dr_flac\drflac_free(input_p input_pAllocationCallbacks)
+  audio.dr_flac\drflac_free(input_p input_pAllocationCallbacks)
   ```
 
   <details>
@@ -1517,14 +1517,14 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drflac_init_cuesheet_track_iterator`](../../docs/core_catalog/bindings/audio.lm2#L1882)
+- [`audio.drflac_init_cuesheet_track_iterator`](../../docs/core_catalog/bindings/audio.lm2#L1882)
 
   Initializes a cuesheet track iterator. This can be used for iterating over the cuesheet tracks in a CUESHEET metadata block.
 
   **Call shape [`drflac_init_cuesheet_track_iterator`](../../docs/core_catalog/bindings/audio.lm2#L1882):**
 
   ```lm2
-  audio\dr_flac\drflac_init_cuesheet_track_iterator(input_pIter input_trackCount input_pTrackData)
+  audio.dr_flac\drflac_init_cuesheet_track_iterator(input_pIter input_trackCount input_pTrackData)
   ```
 
   **Implementation in header:** [dr_flac.h:12999](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12999) · [LMX adapter: audio.lm2:1871](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1871)
@@ -1537,14 +1537,14 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drflac_init_vorbis_comment_iterator`](../../docs/core_catalog/bindings/audio.lm2#L1972)
+- [`audio.drflac_init_vorbis_comment_iterator`](../../docs/core_catalog/bindings/audio.lm2#L1972)
 
   Initializes a vorbis comment iterator. This can be used for iterating over the vorbis comments in a VORBIS_COMMENT metadata block.
 
   **Call shape [`drflac_init_vorbis_comment_iterator`](../../docs/core_catalog/bindings/audio.lm2#L1972):**
 
   ```lm2
-  audio\dr_flac\drflac_init_vorbis_comment_iterator(input_pIter input_commentCount input_pComments)
+  audio.dr_flac\drflac_init_vorbis_comment_iterator(input_pIter input_commentCount input_pComments)
   ```
 
   **Implementation in header:** [dr_flac.h:12958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12958) · [LMX adapter: audio.lm2:1961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1961)
@@ -1557,14 +1557,14 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drflac_next_cuesheet_track`](../../docs/core_catalog/bindings/audio.lm2#L1898)
+- [`audio.drflac_next_cuesheet_track`](../../docs/core_catalog/bindings/audio.lm2#L1898)
 
   Goes to the next cuesheet track in the given iterator. If DRFLAC_FALSE is returned it means there are no more comments.
 
   **Call shape [`drflac_next_cuesheet_track`](../../docs/core_catalog/bindings/audio.lm2#L1898):**
 
   ```lm2
-  audio\dr_flac\drflac_next_cuesheet_track(input_pIter input_pCuesheetTrack)
+  audio.dr_flac\drflac_next_cuesheet_track(input_pIter input_pCuesheetTrack)
   ```
 
   **Implementation in header:** [dr_flac.h:13009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-13009) · [LMX adapter: audio.lm2:1887](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1887)
@@ -1577,14 +1577,14 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drflac_next_vorbis_comment`](../../docs/core_catalog/bindings/audio.lm2#L1988)
+- [`audio.drflac_next_vorbis_comment`](../../docs/core_catalog/bindings/audio.lm2#L1988)
 
   Goes to the next vorbis comment in the given iterator. If null is returned it means there are no more comments. The returned string is NOT null terminated.
 
   **Call shape [`drflac_next_vorbis_comment`](../../docs/core_catalog/bindings/audio.lm2#L1988):**
 
   ```lm2
-  audio\dr_flac\drflac_next_vorbis_comment(input_pIter input_pCommentLengthOut)
+  audio.dr_flac\drflac_next_vorbis_comment(input_pIter input_pCommentLengthOut)
   ```
 
   **Implementation in header:** [dr_flac.h:12968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12968) · [LMX adapter: audio.lm2:1977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1977)
@@ -1597,14 +1597,14 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drflac_open`](../../docs/core_catalog/bindings/audio.lm2#L1779)
+- [`audio.drflac_open`](../../docs/core_catalog/bindings/audio.lm2#L1779)
 
   Opens a FLAC decoder.
 
   **Call shape [`drflac_open`](../../docs/core_catalog/bindings/audio.lm2#L1779):**
 
   ```lm2
-  audio\dr_flac\drflac_open(input_onRead input_onSeek input_onTell input_pUserData input_pAllocationCallbacks)
+  audio.dr_flac\drflac_open(input_onRead input_onSeek input_onTell input_pUserData input_pAllocationCallbacks)
   ```
 
   <details>
@@ -1666,14 +1666,14 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drflac_open_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L1853)
+- [`audio.drflac_open_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L1853)
 
   Same as drflac_open_and_read_pcm_frames_s32(), except returns 32-bit floating-point samples.
 
   **Call shape [`drflac_open_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L1853):**
 
   ```lm2
-  audio\dr_flac\drflac_open_and_read_pcm_frames_f32(input_onRead input_onSeek input_onTell input_pUserData input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
+  audio.dr_flac\drflac_open_and_read_pcm_frames_f32(input_onRead input_onSeek input_onTell input_pUserData input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [dr_flac.h:12789](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12789) · [LMX adapter: audio.lm2:1833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1833)
@@ -1686,14 +1686,14 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drflac_open_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L1804)
+- [`audio.drflac_open_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L1804)
 
   Same as drflac_open_and_read_pcm_frames_s32(), except returns signed 16-bit integer samples.
 
   **Call shape [`drflac_open_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L1804):**
 
   ```lm2
-  audio\dr_flac\drflac_open_and_read_pcm_frames_s16(input_onRead input_onSeek input_onTell input_pUserData input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
+  audio.dr_flac\drflac_open_and_read_pcm_frames_s16(input_onRead input_onSeek input_onTell input_pUserData input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [dr_flac.h:12767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12767) · [LMX adapter: audio.lm2:1784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1784)
@@ -1706,14 +1706,14 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drflac_open_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L1829)
+- [`audio.drflac_open_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L1829)
 
   Opens a FLAC stream from the given callbacks and fully decodes it in a single operation. The return value is a pointer to the sample data as interleaved signed 32-bit PCM. The returned data must be freed with drflac_free().
 
   **Call shape [`drflac_open_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L1829):**
 
   ```lm2
-  audio\dr_flac\drflac_open_and_read_pcm_frames_s32(input_onRead input_onSeek input_onTell input_pUserData input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
+  audio.dr_flac\drflac_open_and_read_pcm_frames_s32(input_onRead input_onSeek input_onTell input_pUserData input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
   ```
 
   <details>
@@ -1739,14 +1739,14 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drflac_open_file`](../../docs/core_catalog/bindings/audio.lm2#L1504)
+- [`audio.drflac_open_file`](../../docs/core_catalog/bindings/audio.lm2#L1504)
 
   Opens a FLAC decoder from the file at the given path.
 
   **Call shape [`drflac_open_file`](../../docs/core_catalog/bindings/audio.lm2#L1504):**
 
   ```lm2
-  audio\dr_flac\drflac_open_file(input_pFileName input_pAllocationCallbacks)
+  audio.dr_flac\drflac_open_file(input_pFileName input_pAllocationCallbacks)
   ```
 
   <details>
@@ -1791,14 +1791,14 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drflac_open_file_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L1559)
+- [`audio.drflac_open_file_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L1559)
 
   Same as drflac_open_file_and_read_pcm_frames_s32(), except returns 32-bit floating-point samples.
 
   **Call shape [`drflac_open_file_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L1559):**
 
   ```lm2
-  audio\dr_flac\drflac_open_file_and_read_pcm_frames_f32(input_filename input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
+  audio.dr_flac\drflac_open_file_and_read_pcm_frames_f32(input_filename input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [dr_flac.h:12856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12856) · [LMX adapter: audio.lm2:1545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1545)
@@ -1811,14 +1811,14 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drflac_open_file_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L1523)
+- [`audio.drflac_open_file_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L1523)
 
   Same as drflac_open_file_and_read_pcm_frames_s32(), except returns signed 16-bit integer samples.
 
   **Call shape [`drflac_open_file_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L1523):**
 
   ```lm2
-  audio\dr_flac\drflac_open_file_and_read_pcm_frames_s16(input_filename input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
+  audio.dr_flac\drflac_open_file_and_read_pcm_frames_s16(input_filename input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [dr_flac.h:12834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12834) · [LMX adapter: audio.lm2:1509](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1509)
@@ -1831,14 +1831,14 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drflac_open_file_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L1541)
+- [`audio.drflac_open_file_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L1541)
 
   Same as drflac_open_and_read_pcm_frames_s32() except opens the decoder from a file.
 
   **Call shape [`drflac_open_file_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L1541):**
 
   ```lm2
-  audio\dr_flac\drflac_open_file_and_read_pcm_frames_s32(input_filename input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
+  audio.dr_flac\drflac_open_file_and_read_pcm_frames_s32(input_filename input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [dr_flac.h:12812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12812) · [LMX adapter: audio.lm2:1527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1527)
@@ -1851,12 +1851,12 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drflac_open_file_w`](../../docs/core_catalog/bindings/audio.lm2#L1687)
+- [`audio.drflac_open_file_w`](../../docs/core_catalog/bindings/audio.lm2#L1687)
 
   **Call shape [`drflac_open_file_w`](../../docs/core_catalog/bindings/audio.lm2#L1687):**
 
   ```lm2
-  audio\dr_flac\drflac_open_file_w(input_pFileName input_pAllocationCallbacks)
+  audio.dr_flac\drflac_open_file_w(input_pFileName input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [dr_flac.h:9383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-9383) · [LMX adapter: audio.lm2:1679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1679)
@@ -1869,14 +1869,14 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drflac_open_file_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L1489)
+- [`audio.drflac_open_file_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L1489)
 
   Opens a FLAC decoder from the file at the given path and notifies the caller of the metadata chunks (album art, etc.)
 
   **Call shape [`drflac_open_file_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L1489):**
 
   ```lm2
-  audio\dr_flac\drflac_open_file_with_metadata(input_pFileName input_onMeta input_pUserData input_pAllocationCallbacks)
+  audio.dr_flac\drflac_open_file_with_metadata(input_pFileName input_onMeta input_pUserData input_pAllocationCallbacks)
   ```
 
   <details>
@@ -1921,12 +1921,12 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drflac_open_file_with_metadata_w`](../../docs/core_catalog/bindings/audio.lm2#L1674)
+- [`audio.drflac_open_file_with_metadata_w`](../../docs/core_catalog/bindings/audio.lm2#L1674)
 
   **Call shape [`drflac_open_file_with_metadata_w`](../../docs/core_catalog/bindings/audio.lm2#L1674):**
 
   ```lm2
-  audio\dr_flac\drflac_open_file_with_metadata_w(input_pFileName input_onMeta input_pUserData input_pAllocationCallbacks)
+  audio.dr_flac\drflac_open_file_with_metadata_w(input_pFileName input_onMeta input_pUserData input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [dr_flac.h:9421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-9421) · [LMX adapter: audio.lm2:1662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1662)
@@ -1939,14 +1939,14 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drflac_open_memory`](../../docs/core_catalog/bindings/audio.lm2#L1596)
+- [`audio.drflac_open_memory`](../../docs/core_catalog/bindings/audio.lm2#L1596)
 
   Opens a FLAC decoder from a pre-allocated block of memory
 
   **Call shape [`drflac_open_memory`](../../docs/core_catalog/bindings/audio.lm2#L1596):**
 
   ```lm2
-  audio\dr_flac\drflac_open_memory(input_pData input_dataSize input_pAllocationCallbacks)
+  audio.dr_flac\drflac_open_memory(input_pData input_dataSize input_pAllocationCallbacks)
   ```
 
   <details>
@@ -2001,13 +2001,13 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   MoreSystemsFlacSamples:
       return: int
       run:
-          decoder :@audio\dr_flac\drflac audio\dr_flac\drflac_open_memory(@(SystemsFixtures\flac[0]) length(SystemsFixtures\flac) 0)
+          decoder :@audio.dr_flac\drflac audio.dr_flac\drflac_open_memory(@(SystemsFixtures\flac[0]) length(SystemsFixtures\flac) 0)
           Standard\assert(decoder != 0 && decoder\channels = 1 && decoder\sampleRate = 8000)
           pcm :[4]short
-          Standard\assert(audio\dr_flac\drflac_read_pcm_frames_s16(decoder 4 @pcm[0]) = 4)
+          Standard\assert(audio.dr_flac\drflac_read_pcm_frames_s16(decoder 4 @pcm[0]) = 4)
           Standard\assert(pcm[0] = -1000 && pcm[1] = 0 && pcm[2] = 1000 && pcm[3] = 2000)
-          Standard\assert(audio\dr_flac\drflac_read_pcm_frames_s16(decoder 1 @pcm[0]) = 0)
-          audio\dr_flac\drflac_close(decoder)
+          Standard\assert(audio.dr_flac\drflac_read_pcm_frames_s16(decoder 1 @pcm[0]) = 0)
+          audio.dr_flac\drflac_close(decoder)
           Standard\puts("FLAC samples = -1000, 0, 1000, 2000")
           return: 0
   ```
@@ -2016,14 +2016,14 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_flac_samples.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_flac_samples.lm3&lang=en&ref=main#line-1)
 
-- [`audio\drflac_open_memory_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L1657)
+- [`audio.drflac_open_memory_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L1657)
 
   Same as drflac_open_memory_and_read_pcm_frames_s32(), except returns 32-bit floating-point samples.
 
   **Call shape [`drflac_open_memory_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L1657):**
 
   ```lm2
-  audio\dr_flac\drflac_open_memory_and_read_pcm_frames_f32(input_data input_dataSize input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
+  audio.dr_flac\drflac_open_memory_and_read_pcm_frames_f32(input_data input_dataSize input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [dr_flac.h:12923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12923) · [LMX adapter: audio.lm2:1641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1641)
@@ -2036,14 +2036,14 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drflac_open_memory_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L1617)
+- [`audio.drflac_open_memory_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L1617)
 
   Same as drflac_open_memory_and_read_pcm_frames_s32(), except returns signed 16-bit integer samples.
 
   **Call shape [`drflac_open_memory_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L1617):**
 
   ```lm2
-  audio\dr_flac\drflac_open_memory_and_read_pcm_frames_s16(input_data input_dataSize input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
+  audio.dr_flac\drflac_open_memory_and_read_pcm_frames_s16(input_data input_dataSize input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [dr_flac.h:12901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12901) · [LMX adapter: audio.lm2:1601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1601)
@@ -2056,14 +2056,14 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drflac_open_memory_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L1637)
+- [`audio.drflac_open_memory_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L1637)
 
   Same as drflac_open_and_read_pcm_frames_s32() except opens the decoder from a block of memory.
 
   **Call shape [`drflac_open_memory_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L1637):**
 
   ```lm2
-  audio\dr_flac\drflac_open_memory_and_read_pcm_frames_s32(input_data input_dataSize input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
+  audio.dr_flac\drflac_open_memory_and_read_pcm_frames_s32(input_data input_dataSize input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [dr_flac.h:12879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12879) · [LMX adapter: audio.lm2:1621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1621)
@@ -2076,14 +2076,14 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drflac_open_memory_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L1580)
+- [`audio.drflac_open_memory_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L1580)
 
   Opens a FLAC decoder from a pre-allocated block of memory and notifies the caller of the metadata chunks (album art, etc.)
 
   **Call shape [`drflac_open_memory_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L1580):**
 
   ```lm2
-  audio\dr_flac\drflac_open_memory_with_metadata(input_pData input_dataSize input_onMeta input_pUserData input_pAllocationCallbacks)
+  audio.dr_flac\drflac_open_memory_with_metadata(input_pData input_dataSize input_onMeta input_pUserData input_pAllocationCallbacks)
   ```
 
   <details>
@@ -2128,14 +2128,14 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drflac_open_relaxed`](../../docs/core_catalog/bindings/audio.lm2#L1710)
+- [`audio.drflac_open_relaxed`](../../docs/core_catalog/bindings/audio.lm2#L1710)
 
   Opens a FLAC stream with relaxed validation of the header block.
 
   **Call shape [`drflac_open_relaxed`](../../docs/core_catalog/bindings/audio.lm2#L1710):**
 
   ```lm2
-  audio\dr_flac\drflac_open_relaxed(input_onRead input_onSeek input_onTell input_container input_pUserData input_pAllocationCallbacks)
+  audio.dr_flac\drflac_open_relaxed(input_onRead input_onSeek input_onTell input_container input_pUserData input_pAllocationCallbacks)
   ```
 
   <details>
@@ -2189,14 +2189,14 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drflac_open_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L1733)
+- [`audio.drflac_open_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L1733)
 
   Opens a FLAC decoder and notifies the caller of the metadata chunks (album art, etc.).
 
   **Call shape [`drflac_open_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L1733):**
 
   ```lm2
-  audio\dr_flac\drflac_open_with_metadata(input_onRead input_onSeek input_onTell input_onMeta input_pUserData input_pAllocationCallbacks)
+  audio.dr_flac\drflac_open_with_metadata(input_onRead input_onSeek input_onTell input_onMeta input_pUserData input_pAllocationCallbacks)
   ```
 
   <details>
@@ -2265,14 +2265,14 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drflac_open_with_metadata_relaxed`](../../docs/core_catalog/bindings/audio.lm2#L1759)
+- [`audio.drflac_open_with_metadata_relaxed`](../../docs/core_catalog/bindings/audio.lm2#L1759)
 
   The same as drflac_open_with_metadata(), except attempts to open the stream even when a header block is not present.
 
   **Call shape [`drflac_open_with_metadata_relaxed`](../../docs/core_catalog/bindings/audio.lm2#L1759):**
 
   ```lm2
-  audio\dr_flac\drflac_open_with_metadata_relaxed(input_onRead input_onSeek input_onTell input_onMeta input_container input_pUserData input_pAllocationCallbacks)
+  audio.dr_flac\drflac_open_with_metadata_relaxed(input_onRead input_onSeek input_onTell input_onMeta input_container input_pUserData input_pAllocationCallbacks)
   ```
 
   <details>
@@ -2295,14 +2295,14 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drflac_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L1956)
+- [`audio.drflac_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L1956)
 
   Reads sample data from the given FLAC decoder, output as interleaved 32-bit floating point PCM.
 
   **Call shape [`drflac_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L1956):**
 
   ```lm2
-  audio\dr_flac\drflac_read_pcm_frames_f32(input_pFlac input_framesToRead input_pBufferOut)
+  audio.dr_flac\drflac_read_pcm_frames_f32(input_pFlac input_framesToRead input_pBufferOut)
   ```
 
   <details>
@@ -2341,14 +2341,14 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drflac_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L1926)
+- [`audio.drflac_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L1926)
 
   Reads sample data from the given FLAC decoder, output as interleaved signed 16-bit PCM.
 
   **Call shape [`drflac_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L1926):**
 
   ```lm2
-  audio\dr_flac\drflac_read_pcm_frames_s16(input_pFlac input_framesToRead input_pBufferOut)
+  audio.dr_flac\drflac_read_pcm_frames_s16(input_pFlac input_framesToRead input_pBufferOut)
   ```
 
   <details>
@@ -2387,14 +2387,14 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drflac_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L1941)
+- [`audio.drflac_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L1941)
 
   Reads sample data from the given FLAC decoder, output as interleaved signed 32-bit PCM.
 
   **Call shape [`drflac_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L1941):**
 
   ```lm2
-  audio\dr_flac\drflac_read_pcm_frames_s32(input_pFlac input_framesToRead input_pBufferOut)
+  audio.dr_flac\drflac_read_pcm_frames_s32(input_pFlac input_framesToRead input_pBufferOut)
   ```
 
   <details>
@@ -2431,14 +2431,14 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drflac_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L1911)
+- [`audio.drflac_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L1911)
 
   Seeks to the PCM frame at the given index.
 
   **Call shape [`drflac_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L1911):**
 
   ```lm2
-  audio\dr_flac\drflac_seek_to_pcm_frame(input_pFlac input_pcmFrameIndex)
+  audio.dr_flac\drflac_seek_to_pcm_frame(input_pFlac input_pcmFrameIndex)
   ```
 
   <details>
@@ -2468,12 +2468,12 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drflac_version`](../../docs/core_catalog/bindings/audio.lm2#L2018)
+- [`audio.drflac_version`](../../docs/core_catalog/bindings/audio.lm2#L2018)
 
   **Call shape [`drflac_version`](../../docs/core_catalog/bindings/audio.lm2#L2018):**
 
   ```lm2
-  audio\dr_flac\drflac_version(input_pMajor input_pMinor input_pRevision)
+  audio.dr_flac\drflac_version(input_pMajor input_pMinor input_pRevision)
   ```
 
   **Implementation in header:** [dr_flac.h:1656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1656) · [LMX adapter: audio.lm2:2012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2012)
@@ -2486,12 +2486,12 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drflac_version_string`](../../docs/core_catalog/bindings/audio.lm2#L1997)
+- [`audio.drflac_version_string`](../../docs/core_catalog/bindings/audio.lm2#L1997)
 
   **Call shape [`drflac_version_string`](../../docs/core_catalog/bindings/audio.lm2#L1997):**
 
   ```lm2
-  audio\dr_flac\drflac_version_string()
+  audio.dr_flac\drflac_version_string()
   ```
 
   <a id="worked-capi_c0e6c38a3e9ff2aa"></a>
@@ -2500,7 +2500,7 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   Save the address returned by `drflac_version_string` and check it before accessing the data.
 
   ```lm2
-  const: address :@char audio\dr_flac\drflac_version_string()
+  const: address :@char audio.dr_flac\drflac_version_string()
   hasAddress :int (address != 0)
   ```
 
@@ -2523,11 +2523,11 @@ Open a seekable FLAC buffer and read one audio frame. Seek back to the start.
 
 ```lm2
 RestartFlac:
-    decoder :@audio\dr_flac\drflac
-    return: audio\dr_flac\drflac_bool32
+    decoder :@audio.dr_flac\drflac
+    return: audio.dr_flac\drflac_bool32
     run:
-        firstFrame :audio\dr_flac\drflac_uint64 0
-        return: audio\dr_flac\drflac_seek_to_pcm_frame(decoder firstFrame)
+        firstFrame :audio.dr_flac\drflac_uint64 0
+        return: audio.dr_flac\drflac_seek_to_pcm_frame(decoder firstFrame)
 ```
 
 A successful seek gives 1. The next read starts at frame 0. Keep the input buffer alive until the decoder closes.
@@ -2550,14 +2550,14 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 | `onRead`, `onSeek`, `onTell`, `onMeta`, `io`, `callback`, `progress_cb`, `pUserData`, `user_data` | Input, metadata or progress callbacks with user data. |
 | `flags`, `pAllocationCallbacks` | Decoding flags and allocation callbacks. |
 
-- [`audio\drmp3_bind_seek_table`](../../docs/core_catalog/bindings/audio.lm2#L2523)
+- [`audio.drmp3_bind_seek_table`](../../docs/core_catalog/bindings/audio.lm2#L2523)
 
   Binds a seek table to the decoder.
 
   **Call shape [`drmp3_bind_seek_table`](../../docs/core_catalog/bindings/audio.lm2#L2523):**
 
   ```lm2
-  audio\dr_mp3\drmp3_bind_seek_table(input_pMP3 input_seekPointCount input_pSeekPoints)
+  audio.dr_mp3\drmp3_bind_seek_table(input_pMP3 input_seekPointCount input_pSeekPoints)
   ```
 
   <details>
@@ -2580,14 +2580,14 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drmp3_calculate_seek_points`](../../docs/core_catalog/bindings/audio.lm2#L2586)
+- [`audio.drmp3_calculate_seek_points`](../../docs/core_catalog/bindings/audio.lm2#L2586)
 
   Calculates the seekpoints based on PCM frames. This is slow.
 
   **Call shape [`drmp3_calculate_seek_points`](../../docs/core_catalog/bindings/audio.lm2#L2586):**
 
   ```lm2
-  audio\dr_mp3\drmp3_calculate_seek_points(input_pMP3 input_pSeekPointCount input_pSeekPoints)
+  audio.dr_mp3\drmp3_calculate_seek_points(input_pMP3 input_pSeekPointCount input_pSeekPoints)
   ```
 
   <details>
@@ -2611,14 +2611,14 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drmp3_free`](../../docs/core_catalog/bindings/audio.lm2#L2375)
+- [`audio.drmp3_free`](../../docs/core_catalog/bindings/audio.lm2#L2375)
 
   Frees any memory that was allocated by a public drmp3 API.
 
   **Call shape [`drmp3_free`](../../docs/core_catalog/bindings/audio.lm2#L2375):**
 
   ```lm2
-  audio\dr_mp3\drmp3_free(input_p input_pAllocationCallbacks)
+  audio.dr_mp3\drmp3_free(input_p input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [dr_mp3.h:5159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-5159) · [LMX adapter: audio.lm2:2367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2367)
@@ -2631,14 +2631,14 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drmp3_get_mp3_and_pcm_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L2601)
+- [`audio.drmp3_get_mp3_and_pcm_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L2601)
 
   Calculates the total number of MP3 and PCM frames in the MP3 stream. Cannot be used for infinite streams such as internet radio. Runs in linear time. Returns 0 on error.
 
   **Call shape [`drmp3_get_mp3_and_pcm_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L2601):**
 
   ```lm2
-  audio\dr_mp3\drmp3_get_mp3_and_pcm_frame_count(input_pMP3 input_pMP3FrameCount input_pPCMFrameCount)
+  audio.dr_mp3\drmp3_get_mp3_and_pcm_frame_count(input_pMP3 input_pMP3FrameCount input_pPCMFrameCount)
   ```
 
   <details>
@@ -2658,14 +2658,14 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drmp3_get_mp3_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L2656)
+- [`audio.drmp3_get_mp3_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L2656)
 
   Calculates the total number of MP3 frames in the MP3 stream. Cannot be used for infinite streams such as internet radio. Runs in linear time. Returns 0 on error.
 
   **Call shape [`drmp3_get_mp3_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L2656):**
 
   ```lm2
-  audio\dr_mp3\drmp3_get_mp3_frame_count(input_pMP3)
+  audio.dr_mp3\drmp3_get_mp3_frame_count(input_pMP3)
   ```
 
   <a id="worked-capi_3af2fcdadc405762"></a>
@@ -2675,10 +2675,10 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   ```lm2
   ReadDrmp3GetMp3FrameCount:
-      pMP3 :@audio\dr_mp3\drmp3
-      return: audio\dr_mp3\drmp3_uint64
+      pMP3 :@audio.dr_mp3\drmp3
+      return: audio.dr_mp3\drmp3_uint64
       run:
-          return: audio\dr_mp3\drmp3_get_mp3_frame_count(pMP3)
+          return: audio.dr_mp3\drmp3_get_mp3_frame_count(pMP3)
   ```
 
   Calling `run` yields a `drmp3_uint64` value that another method of the same input type can receive.
@@ -2693,14 +2693,14 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drmp3_get_pcm_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L2664)
+- [`audio.drmp3_get_pcm_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L2664)
 
   Calculates the total number of PCM frames in the MP3 stream. Cannot be used for infinite streams such as internet radio. Should be considered a hint. Unreliable for malformed streams. Runs in linear time. Returns 0 on error.
 
   **Call shape [`drmp3_get_pcm_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L2664):**
 
   ```lm2
-  audio\dr_mp3\drmp3_get_pcm_frame_count(input_pMP3)
+  audio.dr_mp3\drmp3_get_pcm_frame_count(input_pMP3)
   ```
 
   **Implementation in header:** [dr_mp3.h:4751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-4751) · [LMX adapter: audio.lm2:2649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2649)
@@ -2713,14 +2713,14 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drmp3_init`](../../docs/core_catalog/bindings/audio.lm2#L2507)
+- [`audio.drmp3_init`](../../docs/core_catalog/bindings/audio.lm2#L2507)
 
   Initializes an MP3 decoder.
 
   **Call shape [`drmp3_init`](../../docs/core_catalog/bindings/audio.lm2#L2507):**
 
   ```lm2
-  audio\dr_mp3\drmp3_init(input_pMP3 input_onRead input_onSeek input_onTell input_onMeta input_pUserData input_pAllocationCallbacks)
+  audio.dr_mp3\drmp3_init(input_pMP3 input_onRead input_onSeek input_onTell input_onMeta input_pUserData input_pAllocationCallbacks)
   ```
 
   <details>
@@ -2749,12 +2749,12 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drmp3_init_file`](../../docs/core_catalog/bindings/audio.lm2#L2410)
+- [`audio.drmp3_init_file`](../../docs/core_catalog/bindings/audio.lm2#L2410)
 
   **Call shape [`drmp3_init_file`](../../docs/core_catalog/bindings/audio.lm2#L2410):**
 
   ```lm2
-  audio\dr_mp3\drmp3_init_file(input_pMP3 input_pFilePath input_pAllocationCallbacks)
+  audio.dr_mp3\drmp3_init_file(input_pMP3 input_pFilePath input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [dr_mp3.h:4237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-4237) · [LMX adapter: audio.lm2:2400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2400)
@@ -2767,12 +2767,12 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drmp3_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L2483)
+- [`audio.drmp3_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L2483)
 
   **Call shape [`drmp3_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L2483):**
 
   ```lm2
-  audio\dr_mp3\drmp3_init_file_w(input_pMP3 input_pFilePath input_pAllocationCallbacks)
+  audio.dr_mp3\drmp3_init_file_w(input_pMP3 input_pFilePath input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [dr_mp3.h:4242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-4242) · [LMX adapter: audio.lm2:2473](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2473)
@@ -2785,14 +2785,14 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drmp3_init_file_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L2395)
+- [`audio.drmp3_init_file_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L2395)
 
   Initializes an MP3 decoder from a file.
 
   **Call shape [`drmp3_init_file_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L2395):**
 
   ```lm2
-  audio\dr_mp3\drmp3_init_file_with_metadata(input_pMP3 input_pFilePath input_onMeta input_pUserDataMeta input_pAllocationCallbacks)
+  audio.dr_mp3\drmp3_init_file_with_metadata(input_pMP3 input_pFilePath input_onMeta input_pUserDataMeta input_pAllocationCallbacks)
   ```
 
   <details>
@@ -2814,12 +2814,12 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drmp3_init_file_with_metadata_w`](../../docs/core_catalog/bindings/audio.lm2#L2468)
+- [`audio.drmp3_init_file_with_metadata_w`](../../docs/core_catalog/bindings/audio.lm2#L2468)
 
   **Call shape [`drmp3_init_file_with_metadata_w`](../../docs/core_catalog/bindings/audio.lm2#L2468):**
 
   ```lm2
-  audio\dr_mp3\drmp3_init_file_with_metadata_w(input_pMP3 input_pFilePath input_onMeta input_pUserDataMeta input_pAllocationCallbacks)
+  audio.dr_mp3\drmp3_init_file_with_metadata_w(input_pMP3 input_pFilePath input_onMeta input_pUserDataMeta input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [dr_mp3.h:4213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-4213) · [LMX adapter: audio.lm2:2454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2454)
@@ -2832,12 +2832,12 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drmp3_init_memory`](../../docs/core_catalog/bindings/audio.lm2#L2449)
+- [`audio.drmp3_init_memory`](../../docs/core_catalog/bindings/audio.lm2#L2449)
 
   **Call shape [`drmp3_init_memory`](../../docs/core_catalog/bindings/audio.lm2#L2449):**
 
   ```lm2
-  audio\dr_mp3\drmp3_init_memory(input_pMP3 input_pData input_dataSize input_pAllocationCallbacks)
+  audio.dr_mp3\drmp3_init_memory(input_pMP3 input_pData input_dataSize input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [dr_mp3.h:3573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-3573) · [LMX adapter: audio.lm2:2437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2437)
@@ -2850,14 +2850,14 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drmp3_init_memory_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L2432)
+- [`audio.drmp3_init_memory_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L2432)
 
   Initializes an MP3 decoder from a block of memory.
 
   **Call shape [`drmp3_init_memory_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L2432):**
 
   ```lm2
-  audio\dr_mp3\drmp3_init_memory_with_metadata(input_pMP3 input_pData input_dataSize input_onMeta input_pUserDataMeta input_pAllocationCallbacks)
+  audio.dr_mp3\drmp3_init_memory_with_metadata(input_pMP3 input_pData input_dataSize input_onMeta input_pUserDataMeta input_pAllocationCallbacks)
   ```
 
   <details>
@@ -2880,14 +2880,14 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drmp3_malloc`](../../docs/core_catalog/bindings/audio.lm2#L2635)
+- [`audio.drmp3_malloc`](../../docs/core_catalog/bindings/audio.lm2#L2635)
 
   Allocates a block of memory on the heap.
 
   **Call shape [`drmp3_malloc`](../../docs/core_catalog/bindings/audio.lm2#L2635):**
 
   ```lm2
-  audio\dr_mp3\drmp3_malloc(input_sz input_pAllocationCallbacks)
+  audio.dr_mp3\drmp3_malloc(input_sz input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [dr_mp3.h:5150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-5150) · [LMX adapter: audio.lm2:2626](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2626)
@@ -2900,14 +2900,14 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drmp3_open_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L2362)
+- [`audio.drmp3_open_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L2362)
 
   Opens an decodes an entire MP3 stream as a single operation.
 
   **Call shape [`drmp3_open_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L2362):**
 
   ```lm2
-  audio\dr_mp3\drmp3_open_and_read_pcm_frames_f32(input_onRead input_onSeek input_onTell input_pUserData input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
+  audio.dr_mp3\drmp3_open_and_read_pcm_frames_f32(input_onRead input_onSeek input_onTell input_pUserData input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
   ```
 
   <details>
@@ -2929,12 +2929,12 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drmp3_open_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L2339)
+- [`audio.drmp3_open_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L2339)
 
   **Call shape [`drmp3_open_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L2339):**
 
   ```lm2
-  audio\dr_mp3\drmp3_open_and_read_pcm_frames_s16(input_onRead input_onSeek input_onTell input_pUserData input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
+  audio.dr_mp3\drmp3_open_and_read_pcm_frames_s16(input_onRead input_onSeek input_onTell input_pUserData input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [dr_mp3.h:5096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-5096) · [LMX adapter: audio.lm2:2321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2321)
@@ -2947,12 +2947,12 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drmp3_open_file_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L2265)
+- [`audio.drmp3_open_file_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L2265)
 
   **Call shape [`drmp3_open_file_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L2265):**
 
   ```lm2
-  audio\dr_mp3\drmp3_open_file_and_read_pcm_frames_f32(input_filePath input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
+  audio.dr_mp3\drmp3_open_file_and_read_pcm_frames_f32(input_filePath input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [dr_mp3.h:5129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-5129) · [LMX adapter: audio.lm2:2253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2253)
@@ -2965,12 +2965,12 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drmp3_open_file_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L2249)
+- [`audio.drmp3_open_file_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L2249)
 
   **Call shape [`drmp3_open_file_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L2249):**
 
   ```lm2
-  audio\dr_mp3\drmp3_open_file_and_read_pcm_frames_s16(input_filePath input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
+  audio.dr_mp3\drmp3_open_file_and_read_pcm_frames_s16(input_filePath input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [dr_mp3.h:5139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-5139) · [LMX adapter: audio.lm2:2237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2237)
@@ -2983,12 +2983,12 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drmp3_open_memory_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L2316)
+- [`audio.drmp3_open_memory_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L2316)
 
   **Call shape [`drmp3_open_memory_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L2316):**
 
   ```lm2
-  audio\dr_mp3\drmp3_open_memory_and_read_pcm_frames_f32(input_pData input_dataSize input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
+  audio.dr_mp3\drmp3_open_memory_and_read_pcm_frames_f32(input_pData input_dataSize input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [dr_mp3.h:5107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-5107) · [LMX adapter: audio.lm2:2302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2302)
@@ -3001,12 +3001,12 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drmp3_open_memory_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L2298)
+- [`audio.drmp3_open_memory_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L2298)
 
   **Call shape [`drmp3_open_memory_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L2298):**
 
   ```lm2
-  audio\dr_mp3\drmp3_open_memory_and_read_pcm_frames_s16(input_pData input_dataSize input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
+  audio.dr_mp3\drmp3_open_memory_and_read_pcm_frames_s16(input_pData input_dataSize input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [dr_mp3.h:5117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-5117) · [LMX adapter: audio.lm2:2284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2284)
@@ -3019,14 +3019,14 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drmp3_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L2569)
+- [`audio.drmp3_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L2569)
 
   Reads PCM frames as interleaved 32-bit IEEE floating point PCM.
 
   **Call shape [`drmp3_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L2569):**
 
   ```lm2
-  audio\dr_mp3\drmp3_read_pcm_frames_f32(input_pMP3 input_framesToRead input_pBufferOut)
+  audio.dr_mp3\drmp3_read_pcm_frames_f32(input_pMP3 input_framesToRead input_pBufferOut)
   ```
 
   <details>
@@ -3046,14 +3046,14 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drmp3_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L2553)
+- [`audio.drmp3_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L2553)
 
   Reads PCM frames as interleaved signed 16-bit integer PCM.
 
   **Call shape [`drmp3_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L2553):**
 
   ```lm2
-  audio\dr_mp3\drmp3_read_pcm_frames_s16(input_pMP3 input_framesToRead input_pBufferOut)
+  audio.dr_mp3\drmp3_read_pcm_frames_s16(input_pMP3 input_framesToRead input_pBufferOut)
   ```
 
   <details>
@@ -3073,14 +3073,14 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drmp3_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L2537)
+- [`audio.drmp3_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L2537)
 
   Seeks to a specific frame.
 
   **Call shape [`drmp3_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L2537):**
 
   ```lm2
-  audio\dr_mp3\drmp3_seek_to_pcm_frame(input_pMP3 input_frameIndex)
+  audio.dr_mp3\drmp3_seek_to_pcm_frame(input_pMP3 input_frameIndex)
   ```
 
   <details>
@@ -3100,14 +3100,14 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\drmp3_uninit`](../../docs/core_catalog/bindings/audio.lm2#L2673)
+- [`audio.drmp3_uninit`](../../docs/core_catalog/bindings/audio.lm2#L2673)
 
   Uninitializes an MP3 decoder.
 
   **Call shape [`drmp3_uninit`](../../docs/core_catalog/bindings/audio.lm2#L2673):**
 
   ```lm2
-  audio\dr_mp3\drmp3_uninit(input_pMP3)
+  audio.dr_mp3\drmp3_uninit(input_pMP3)
   ```
 
   **Implementation in header:** [dr_mp3.h:4248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-4248) · [LMX adapter: audio.lm2:2668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2668)
@@ -3120,14 +3120,14 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drmp3_version`](../../docs/core_catalog/bindings/audio.lm2#L2685)
+- [`audio.drmp3_version`](../../docs/core_catalog/bindings/audio.lm2#L2685)
 
   End Inline
 
   **Call shape [`drmp3_version`](../../docs/core_catalog/bindings/audio.lm2#L2685):**
 
   ```lm2
-  audio\dr_mp3\drmp3_version(input_pMajor input_pMinor input_pRevision)
+  audio.dr_mp3\drmp3_version(input_pMajor input_pMinor input_pRevision)
   ```
 
   **Implementation in header:** [dr_mp3.h:604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-604) · [LMX adapter: audio.lm2:2678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2678)
@@ -3140,12 +3140,12 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drmp3_version_string`](../../docs/core_catalog/bindings/audio.lm2#L2644)
+- [`audio.drmp3_version_string`](../../docs/core_catalog/bindings/audio.lm2#L2644)
 
   **Call shape [`drmp3_version_string`](../../docs/core_catalog/bindings/audio.lm2#L2644):**
 
   ```lm2
-  audio\dr_mp3\drmp3_version_string()
+  audio.dr_mp3\drmp3_version_string()
   ```
 
   **Implementation in header:** [dr_mp3.h:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-619) · [LMX adapter: audio.lm2:2639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2639)
@@ -3158,14 +3158,14 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drmp3dec_decode_frame`](../../docs/core_catalog/bindings/audio.lm2#L2621)
+- [`audio.drmp3dec_decode_frame`](../../docs/core_catalog/bindings/audio.lm2#L2621)
 
   Reads a frame from a low level decoder.
 
   **Call shape [`drmp3dec_decode_frame`](../../docs/core_catalog/bindings/audio.lm2#L2621):**
 
   ```lm2
-  audio\dr_mp3\drmp3dec_decode_frame(input_dec input_mp3 input_mp3_bytes input_pcm input_info)
+  audio.dr_mp3\drmp3dec_decode_frame(input_dec input_mp3 input_mp3_bytes input_pcm input_info)
   ```
 
   **Implementation in header:** [dr_mp3.h:2342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-2342) · [LMX adapter: audio.lm2:2606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2606)
@@ -3178,14 +3178,14 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\drmp3dec_f32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L2279)
+- [`audio.drmp3dec_f32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L2279)
 
   Helper for converting between f32 and s16.
 
   **Call shape [`drmp3dec_f32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L2279):**
 
   ```lm2
-  audio\dr_mp3\drmp3dec_f32_to_s16(input_in input_out input_num_samples)
+  audio.dr_mp3\drmp3dec_f32_to_s16(input_in input_out input_num_samples)
   ```
 
   **Implementation in header:** [dr_mp3.h:2440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-2440) · [LMX adapter: audio.lm2:2270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2270)
@@ -3212,7 +3212,7 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
       run:
           samples :[]float [-1.0, -0.5, 0.0, 0.5, 1.0]
           pcm :[5]short
-          audio\dr_mp3\drmp3dec_f32_to_s16(@samples[0] @pcm[0] 5)
+          audio.dr_mp3\drmp3dec_f32_to_s16(@samples[0] @pcm[0] 5)
           Standard\assert(pcm[0] = -32768 && pcm[1] = -16384 && pcm[2] = 0)
           Standard\assert(pcm[3] = 16384 && pcm[4] = 32767)
           Standard\puts("PCM16 = -32768, -16384, 0, 16384, 32767")
@@ -3223,14 +3223,14 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mp3_pcm_quantize.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mp3_pcm_quantize.lm3&lang=en&ref=main#line-1)
 
-- [`audio\drmp3dec_init`](../../docs/core_catalog/bindings/audio.lm2#L2695)
+- [`audio.drmp3dec_init`](../../docs/core_catalog/bindings/audio.lm2#L2695)
 
   Initializes a low level decoder.
 
   **Call shape [`drmp3dec_init`](../../docs/core_catalog/bindings/audio.lm2#L2695):**
 
   ```lm2
-  audio\dr_mp3\drmp3dec_init(input_dec)
+  audio.dr_mp3\drmp3dec_init(input_dec)
   ```
 
   **Implementation in header:** [dr_mp3.h:2337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-2337) · [LMX adapter: audio.lm2:2690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2690)
@@ -3243,7 +3243,7 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\mp3dec_decode_frame`](../../docs/core_catalog/bindings/audio.lm2#L55677)
+- [`audio.mp3dec_decode_frame`](../../docs/core_catalog/bindings/audio.lm2#L55677)
 
   Decodes one MPEG frame, first locating the next frame and skipping any leading garbage or ID3v2 tag.
 
@@ -3252,7 +3252,7 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
   **Call shape [`mp3dec_decode_frame`](../../docs/core_catalog/bindings/audio.lm2#L55677):**
 
   ```lm2
-  audio\minimp3\mp3dec_decode_frame(input_dec input_mp3 input_mp3_bytes input_pcm input_info)
+  audio.minimp3\mp3dec_decode_frame(input_dec input_mp3 input_mp3_bytes input_pcm input_info)
   ```
 
   **Implementation in header:** [minimp3.h:1802](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3.h&lang=en#line-1802) · [LMX adapter: audio.lm2:55661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55661)
@@ -3265,14 +3265,14 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\mp3dec_detect`](../../docs/core_catalog/bindings/audio.lm2#L55402)
+- [`audio.mp3dec_detect`](../../docs/core_catalog/bindings/audio.lm2#L55402)
 
   stdio versions of file detect, load, iterate and stream
 
   **Call shape [`mp3dec_detect`](../../docs/core_catalog/bindings/audio.lm2#L55402):**
 
   ```lm2
-  audio\minimp3\mp3dec_detect(input_file_name)
+  audio.minimp3\mp3dec_detect(input_file_name)
   ```
 
   **Implementation in header:** [minimp3_ex.h:1429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-1429) · [LMX adapter: audio.lm2:55396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55396)
@@ -3285,14 +3285,14 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\mp3dec_detect_buf`](../../docs/core_catalog/bindings/audio.lm2#L55453)
+- [`audio.mp3dec_detect_buf`](../../docs/core_catalog/bindings/audio.lm2#L55453)
 
   detect mp3/mpa format
 
   **Call shape [`mp3dec_detect_buf`](../../docs/core_catalog/bindings/audio.lm2#L55453):**
 
   ```lm2
-  audio\minimp3\mp3dec_detect_buf(input_buf input_buf_size)
+  audio.minimp3\mp3dec_detect_buf(input_buf input_buf_size)
   ```
 
   **Implementation in header:** [minimp3_ex.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-285) · [LMX adapter: audio.lm2:55445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55445)
@@ -3305,12 +3305,12 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\mp3dec_detect_cb`](../../docs/core_catalog/bindings/audio.lm2#L55617)
+- [`audio.mp3dec_detect_cb`](../../docs/core_catalog/bindings/audio.lm2#L55617)
 
   **Call shape [`mp3dec_detect_cb`](../../docs/core_catalog/bindings/audio.lm2#L55617):**
 
   ```lm2
-  audio\minimp3\mp3dec_detect_cb(input_io input_buf input_buf_size)
+  audio.minimp3\mp3dec_detect_cb(input_io input_buf input_buf_size)
   ```
 
   **Implementation in header:** [minimp3_ex.h:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-290) · [LMX adapter: audio.lm2:55608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55608)
@@ -3323,12 +3323,12 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\mp3dec_detect_w`](../../docs/core_catalog/bindings/audio.lm2#L55412)
+- [`audio.mp3dec_detect_w`](../../docs/core_catalog/bindings/audio.lm2#L55412)
 
   **Call shape [`mp3dec_detect_w`](../../docs/core_catalog/bindings/audio.lm2#L55412):**
 
   ```lm2
-  audio\minimp3\mp3dec_detect_w(input_file_name)
+  audio.minimp3\mp3dec_detect_w(input_file_name)
   ```
 
   **Implementation in header:** [minimp3_ex.h:1483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-1483) · [LMX adapter: audio.lm2:55407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55407)
@@ -3341,12 +3341,12 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\mp3dec_ex_close`](../../docs/core_catalog/bindings/audio.lm2#L55754)
+- [`audio.mp3dec_ex_close`](../../docs/core_catalog/bindings/audio.lm2#L55754)
 
   **Call shape [`mp3dec_ex_close`](../../docs/core_catalog/bindings/audio.lm2#L55754):**
 
   ```lm2
-  audio\minimp3\mp3dec_ex_close(input_dec)
+  audio.minimp3\mp3dec_ex_close(input_dec)
   ```
 
   **Implementation in header — source variants:** [minimp3_ex.h:1466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-1466) · [LMX adapter: audio.lm2:55749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55749) · [minimp3_ex.h:1519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-1519) · [LMX adapter: audio.lm2:55749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55749)
@@ -3359,12 +3359,12 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\mp3dec_ex_open`](../../docs/core_catalog/bindings/audio.lm2#L55502)
+- [`audio.mp3dec_ex_open`](../../docs/core_catalog/bindings/audio.lm2#L55502)
 
   **Call shape [`mp3dec_ex_open`](../../docs/core_catalog/bindings/audio.lm2#L55502):**
 
   ```lm2
-  audio\minimp3\mp3dec_ex_open(input_dec input_file_name input_flags)
+  audio.minimp3\mp3dec_ex_open(input_dec input_file_name input_flags)
   ```
 
   **Implementation in header:** [minimp3_ex.h:1456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-1456) · [LMX adapter: audio.lm2:55491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55491)
@@ -3377,14 +3377,14 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\mp3dec_ex_open_buf`](../../docs/core_catalog/bindings/audio.lm2#L55521)
+- [`audio.mp3dec_ex_open_buf`](../../docs/core_catalog/bindings/audio.lm2#L55521)
 
   streaming decoder with seeking capability
 
   **Call shape [`mp3dec_ex_open_buf`](../../docs/core_catalog/bindings/audio.lm2#L55521):**
 
   ```lm2
-  audio\minimp3\mp3dec_ex_open_buf(input_dec input_buf input_buf_size input_flags)
+  audio.minimp3\mp3dec_ex_open_buf(input_dec input_buf input_buf_size input_flags)
   ```
 
   **Implementation in header:** [minimp3_ex.h:737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-737) · [LMX adapter: audio.lm2:55507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55507)
@@ -3397,12 +3397,12 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\mp3dec_ex_open_cb`](../../docs/core_catalog/bindings/audio.lm2#L55569)
+- [`audio.mp3dec_ex_open_cb`](../../docs/core_catalog/bindings/audio.lm2#L55569)
 
   **Call shape [`mp3dec_ex_open_cb`](../../docs/core_catalog/bindings/audio.lm2#L55569):**
 
   ```lm2
-  audio\minimp3\mp3dec_ex_open_cb(input_dec input_io input_flags)
+  audio.minimp3\mp3dec_ex_open_cb(input_dec input_io input_flags)
   ```
 
   **Implementation in header:** [minimp3_ex.h:1064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-1064) · [LMX adapter: audio.lm2:55558](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55558)
@@ -3415,12 +3415,12 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\mp3dec_ex_open_w`](../../docs/core_catalog/bindings/audio.lm2#L55537)
+- [`audio.mp3dec_ex_open_w`](../../docs/core_catalog/bindings/audio.lm2#L55537)
 
   **Call shape [`mp3dec_ex_open_w`](../../docs/core_catalog/bindings/audio.lm2#L55537):**
 
   ```lm2
-  audio\minimp3\mp3dec_ex_open_w(input_dec input_file_name input_flags)
+  audio.minimp3\mp3dec_ex_open_w(input_dec input_file_name input_flags)
   ```
 
   **Implementation in header:** [minimp3_ex.h:1510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-1510) · [LMX adapter: audio.lm2:55526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55526)
@@ -3433,12 +3433,12 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\mp3dec_ex_read`](../../docs/core_catalog/bindings/audio.lm2#L55553)
+- [`audio.mp3dec_ex_read`](../../docs/core_catalog/bindings/audio.lm2#L55553)
 
   **Call shape [`mp3dec_ex_read`](../../docs/core_catalog/bindings/audio.lm2#L55553):**
 
   ```lm2
-  audio\minimp3\mp3dec_ex_read(input_dec input_buf input_samples)
+  audio.minimp3\mp3dec_ex_read(input_dec input_buf input_samples)
   ```
 
   **Implementation in header:** [minimp3_ex.h:1037](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-1037) · [LMX adapter: audio.lm2:55542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55542)
@@ -3451,12 +3451,12 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\mp3dec_ex_read_frame`](../../docs/core_catalog/bindings/audio.lm2#L55589)
+- [`audio.mp3dec_ex_read_frame`](../../docs/core_catalog/bindings/audio.lm2#L55589)
 
   **Call shape [`mp3dec_ex_read_frame`](../../docs/core_catalog/bindings/audio.lm2#L55589):**
 
   ```lm2
-  audio\minimp3\mp3dec_ex_read_frame(input_dec input_buf input_frame_info input_max_samples)
+  audio.minimp3\mp3dec_ex_read_frame(input_dec input_buf input_frame_info input_max_samples)
   ```
 
   **Implementation in header:** [minimp3_ex.h:937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-937) · [LMX adapter: audio.lm2:55574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55574)
@@ -3469,12 +3469,12 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\mp3dec_ex_seek`](../../docs/core_catalog/bindings/audio.lm2#L55603)
+- [`audio.mp3dec_ex_seek`](../../docs/core_catalog/bindings/audio.lm2#L55603)
 
   **Call shape [`mp3dec_ex_seek`](../../docs/core_catalog/bindings/audio.lm2#L55603):**
 
   ```lm2
-  audio\minimp3\mp3dec_ex_seek(input_dec input_position)
+  audio.minimp3\mp3dec_ex_seek(input_dec input_position)
   ```
 
   **Implementation in header:** [minimp3_ex.h:781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-781) · [LMX adapter: audio.lm2:55594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55594)
@@ -3487,12 +3487,12 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\mp3dec_f32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L55440)
+- [`audio.mp3dec_f32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L55440)
 
   **Call shape [`mp3dec_f32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L55440):**
 
   ```lm2
-  audio\minimp3\mp3dec_f32_to_s16(input_in input_out input_num_samples)
+  audio.minimp3\mp3dec_f32_to_s16(input_in input_out input_num_samples)
   ```
 
   **Implementation in header:** [minimp3.h:1899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3.h&lang=en#line-1899) · [LMX adapter: audio.lm2:55432](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55432)
@@ -3505,12 +3505,12 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\mp3dec_init`](../../docs/core_catalog/bindings/audio.lm2#L55763)
+- [`audio.mp3dec_init`](../../docs/core_catalog/bindings/audio.lm2#L55763)
 
   **Call shape [`mp3dec_init`](../../docs/core_catalog/bindings/audio.lm2#L55763):**
 
   ```lm2
-  audio\minimp3\mp3dec_init(input_dec)
+  audio.minimp3\mp3dec_init(input_dec)
   ```
 
   **Implementation in header:** [minimp3.h:1786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3.h&lang=en#line-1786) · [LMX adapter: audio.lm2:55759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55759)
@@ -3540,11 +3540,11 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
           frame[0] := 0xff
           frame[1] := 0xfb
           frame[2] := 0x90
-          decoder :audio\minimp3\mp3dec_t
-          info :audio\minimp3\mp3dec_frame_info_t
+          decoder :audio.minimp3\mp3dec_t
+          info :audio.minimp3\mp3dec_frame_info_t
           pcm :[2304]short
-          audio\minimp3\mp3dec_init(@decoder)
-          samples :int audio\minimp3\mp3dec_decode_frame(@decoder @frame[0] 417 @pcm[0] @info)
+          audio.minimp3\mp3dec_init(@decoder)
+          samples :int audio.minimp3\mp3dec_decode_frame(@decoder @frame[0] 417 @pcm[0] @info)
           Standard\assert(samples = 1152 && info\channels = 2 && info\hz = 44100)
           Standard\assert(info\frame_bytes = 417)
           i :int 0
@@ -3559,12 +3559,12 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mp3_silent_frame.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mp3_silent_frame.lm3&lang=en&ref=main#line-1)
 
-- [`audio\mp3dec_iterate`](../../docs/core_catalog/bindings/audio.lm2#L55427)
+- [`audio.mp3dec_iterate`](../../docs/core_catalog/bindings/audio.lm2#L55427)
 
   **Call shape [`mp3dec_iterate`](../../docs/core_catalog/bindings/audio.lm2#L55427):**
 
   ```lm2
-  audio\minimp3\mp3dec_iterate(input_file_name input_callback input_user_data)
+  audio.minimp3\mp3dec_iterate(input_file_name input_callback input_user_data)
   ```
 
   **Implementation in header:** [minimp3_ex.h:1447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-1447) · [LMX adapter: audio.lm2:55417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55417)
@@ -3577,14 +3577,14 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\mp3dec_iterate_buf`](../../docs/core_catalog/bindings/audio.lm2#L55471)
+- [`audio.mp3dec_iterate_buf`](../../docs/core_catalog/bindings/audio.lm2#L55471)
 
   iterate through frames
 
   **Call shape [`mp3dec_iterate_buf`](../../docs/core_catalog/bindings/audio.lm2#L55471):**
 
   ```lm2
-  audio\minimp3\mp3dec_iterate_buf(input_buf input_buf_size input_callback input_user_data)
+  audio.minimp3\mp3dec_iterate_buf(input_buf input_buf_size input_callback input_user_data)
   ```
 
   **Implementation in header:** [minimp3_ex.h:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-557) · [LMX adapter: audio.lm2:55458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55458)
@@ -3597,12 +3597,12 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\mp3dec_iterate_cb`](../../docs/core_catalog/bindings/audio.lm2#L55636)
+- [`audio.mp3dec_iterate_cb`](../../docs/core_catalog/bindings/audio.lm2#L55636)
 
   **Call shape [`mp3dec_iterate_cb`](../../docs/core_catalog/bindings/audio.lm2#L55636):**
 
   ```lm2
-  audio\minimp3\mp3dec_iterate_cb(input_io input_buf input_buf_size input_callback input_user_data)
+  audio.minimp3\mp3dec_iterate_cb(input_io input_buf input_buf_size input_callback input_user_data)
   ```
 
   **Implementation in header:** [minimp3_ex.h:597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-597) · [LMX adapter: audio.lm2:55622](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55622)
@@ -3615,12 +3615,12 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\mp3dec_iterate_w`](../../docs/core_catalog/bindings/audio.lm2#L55486)
+- [`audio.mp3dec_iterate_w`](../../docs/core_catalog/bindings/audio.lm2#L55486)
 
   **Call shape [`mp3dec_iterate_w`](../../docs/core_catalog/bindings/audio.lm2#L55486):**
 
   ```lm2
-  audio\minimp3\mp3dec_iterate_w(input_file_name input_callback input_user_data)
+  audio.minimp3\mp3dec_iterate_w(input_file_name input_callback input_user_data)
   ```
 
   **Implementation in header:** [minimp3_ex.h:1501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-1501) · [LMX adapter: audio.lm2:55476](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55476)
@@ -3633,12 +3633,12 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\mp3dec_load`](../../docs/core_catalog/bindings/audio.lm2#L55656)
+- [`audio.mp3dec_load`](../../docs/core_catalog/bindings/audio.lm2#L55656)
 
   **Call shape [`mp3dec_load`](../../docs/core_catalog/bindings/audio.lm2#L55656):**
 
   ```lm2
-  audio\minimp3\mp3dec_load(input_dec input_file_name input_info input_progress_cb input_user_data)
+  audio.minimp3\mp3dec_load(input_dec input_file_name input_info input_progress_cb input_user_data)
   ```
 
   **Implementation in header:** [minimp3_ex.h:1438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-1438) · [LMX adapter: audio.lm2:55641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55641)
@@ -3651,14 +3651,14 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\mp3dec_load_buf`](../../docs/core_catalog/bindings/audio.lm2#L55700)
+- [`audio.mp3dec_load_buf`](../../docs/core_catalog/bindings/audio.lm2#L55700)
 
   decode whole buffer block
 
   **Call shape [`mp3dec_load_buf`](../../docs/core_catalog/bindings/audio.lm2#L55700):**
 
   ```lm2
-  audio\minimp3\mp3dec_load_buf(input_dec input_buf input_buf_size input_info input_progress_cb input_user_data)
+  audio.minimp3\mp3dec_load_buf(input_dec input_buf input_buf_size input_info input_progress_cb input_user_data)
   ```
 
   **Implementation in header:** [minimp3_ex.h:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-329) · [LMX adapter: audio.lm2:55682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55682)
@@ -3671,12 +3671,12 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\mp3dec_load_cb`](../../docs/core_catalog/bindings/audio.lm2#L55744)
+- [`audio.mp3dec_load_cb`](../../docs/core_catalog/bindings/audio.lm2#L55744)
 
   **Call shape [`mp3dec_load_cb`](../../docs/core_catalog/bindings/audio.lm2#L55744):**
 
   ```lm2
-  audio\minimp3\mp3dec_load_cb(input_dec input_io input_buf input_buf_size input_info input_progress_cb input_user_data)
+  audio.minimp3\mp3dec_load_cb(input_dec input_io input_buf input_buf_size input_info input_progress_cb input_user_data)
   ```
 
   **Implementation in header:** [minimp3_ex.h:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-334) · [LMX adapter: audio.lm2:55725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55725)
@@ -3689,12 +3689,12 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
-- [`audio\mp3dec_load_w`](../../docs/core_catalog/bindings/audio.lm2#L55720)
+- [`audio.mp3dec_load_w`](../../docs/core_catalog/bindings/audio.lm2#L55720)
 
   **Call shape [`mp3dec_load_w`](../../docs/core_catalog/bindings/audio.lm2#L55720):**
 
   ```lm2
-  audio\minimp3\mp3dec_load_w(input_dec input_file_name input_info input_progress_cb input_user_data)
+  audio.minimp3\mp3dec_load_w(input_dec input_file_name input_info input_progress_cb input_user_data)
   ```
 
   **Implementation in header:** [minimp3_ex.h:1492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-1492) · [LMX adapter: audio.lm2:55705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55705)
@@ -3714,14 +3714,14 @@ After `drmp3dec_init`, supply 16 zero bytes. Reserve frame information and space
 
 ```lm2
 ReadMp3Frame:
-    decoder :@audio\dr_mp3\drmp3dec
-    const: data :@audio\dr_mp3\drmp3_uint8
+    decoder :@audio.dr_mp3\drmp3dec
+    const: data :@audio.dr_mp3\drmp3_uint8
     samples :@
-    information :@audio\dr_mp3\drmp3dec_frame_info
+    information :@audio.dr_mp3\drmp3dec_frame_info
     return: int
     run:
         size :int 16
-        return: audio\dr_mp3\drmp3dec_decode_frame(decoder data size samples information)
+        return: audio.dr_mp3\drmp3dec_decode_frame(decoder data size samples information)
 ```
 
 The input contains no audio frame. The result is 0, so there are no samples to read from the output.
@@ -3743,7 +3743,7 @@ DetectMp3:
     return: int
     run:
         length :size_t 16
-        return: audio\minimp3\mp3dec_detect_buf(bytes length)
+        return: audio.minimp3\mp3dec_detect_buf(bytes length)
 ```
 
 Result −4 means there is neither an ID3 tag nor an MP3 audio frame. The buffer cannot be accepted as an MP3 start.
@@ -3763,12 +3763,12 @@ Result −4 means there is neither an ID3 tag nor an MP3 audio frame. The buffer
 | `pFramesOut`, `frameCount` | Output buffer, requested PCM frames and actual frames read. |
 | `loop` | Allows reading to wrap to the buffer beginning at its end. |
 
-- [`audio\ma_audio_buffer_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L43903)
+- [`audio.ma_audio_buffer_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L43903)
 
   **Call shape [`ma_audio_buffer_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L43903):**
 
   ```lm2
-  audio\miniaudio\ma_audio_buffer_read_pcm_frames(input_pAudioBuffer input_pFramesOut input_frameCount input_loop)
+  audio.miniaudio\ma_audio_buffer_read_pcm_frames(input_pAudioBuffer input_pFramesOut input_frameCount input_loop)
   ```
 
   <a id="worked-capi_521a9bfbad8a2922"></a>
@@ -3778,13 +3778,13 @@ Result −4 means there is neither an ID3 tag nor an MP3 audio frame. The buffer
 
   ```lm2
   ReadTail:
-      clip :@audio\miniaudio\ma_audio_buffer
+      clip :@audio.miniaudio\ma_audio_buffer
       output :@
-      return: audio\miniaudio\ma_uint64
+      return: audio.miniaudio\ma_uint64
       run:
-          requested :audio\miniaudio\ma_uint64 256
-          loop :audio\miniaudio\ma_bool32 0
-          return: audio\miniaudio\ma_audio_buffer_read_pcm_frames(clip output requested loop)
+          requested :audio.miniaudio\ma_uint64 256
+          loop :audio.miniaudio\ma_bool32 0
+          return: audio.miniaudio\ma_audio_buffer_read_pcm_frames(clip output requested loop)
   ```
 
   The method returns 80. Fill the remainder separately, for example with silence.
@@ -3799,12 +3799,12 @@ Result −4 means there is neither an ID3 tag nor an MP3 audio frame. The buffer
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_audio_buffer_ref_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L43963)
+- [`audio.ma_audio_buffer_ref_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L43963)
 
   **Call shape [`ma_audio_buffer_ref_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L43963):**
 
   ```lm2
-  audio\miniaudio\ma_audio_buffer_ref_read_pcm_frames(input_pAudioBufferRef input_pFramesOut input_frameCount input_loop)
+  audio.miniaudio\ma_audio_buffer_ref_read_pcm_frames(input_pAudioBufferRef input_pFramesOut input_frameCount input_loop)
   ```
 
   **Implementation in header:** [miniaudio.h:60294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60294) · [LMX adapter: audio.lm2:43949](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43949)
@@ -3825,14 +3825,14 @@ Result −4 means there is neither an ID3 tag nor an MP3 audio frame. The buffer
 | `pDataSource` | PCM source and its current read position. |
 | `pFramesOut`, `frameCount`, `pFramesRead` | Output buffer, requested PCM frames and actual frames read. |
 
-- [`audio\ma_data_source_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44506)
+- [`audio.ma_data_source_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44506)
 
   Must support pFramesOut = NULL in which case a forward seek should be performed.
 
   **Call shape [`ma_data_source_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44506):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_read_pcm_frames(input_pDataSource input_pFramesOut input_frameCount input_pFramesRead)
+  audio.miniaudio\ma_data_source_read_pcm_frames(input_pDataSource input_pFramesOut input_frameCount input_pFramesRead)
   ```
 
   <a id="worked-capi_a52772972a3599e4"></a>
@@ -3842,13 +3842,13 @@ Result −4 means there is neither an ID3 tag nor an MP3 audio frame. The buffer
 
   ```lm2
   ReadChunk:
-      source :@audio\miniaudio\ma_data_source
+      source :@audio.miniaudio\ma_data_source
       output :@
-      framesRead :@audio\miniaudio\ma_uint64
-      return: audio\miniaudio\ma_result
+      framesRead :@audio.miniaudio\ma_uint64
+      return: audio.miniaudio\ma_result
       run:
-          requested :audio\miniaudio\ma_uint64 480
-          return: audio\miniaudio\ma_data_source_read_pcm_frames(source output requested framesRead)
+          requested :audio.miniaudio\ma_uint64 480
+          return: audio.miniaudio\ma_data_source_read_pcm_frames(source output requested framesRead)
   ```
 
   A complete read reports 480. At the end of a clip inspect both status and the actual count.
@@ -3872,12 +3872,12 @@ Result −4 means there is neither an ID3 tag nor an MP3 audio frame. The buffer
 | `pFramesOut`, `frameCount`, `pFramesRead` | Output buffer, requested PCM frames and actual frames read. |
 | `pResourceManager`, `pName`, `pData`, `format`, `channels`, `sampleRate` | PCM registration specifies manager, name, data, format, channels and sample rate in Hz. |
 
-- [`audio\ma_resource_manager_data_buffer_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L47614)
+- [`audio.ma_resource_manager_data_buffer_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L47614)
 
   **Call shape [`ma_resource_manager_data_buffer_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L47614):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_buffer_read_pcm_frames(input_pDataBuffer input_pFramesOut input_frameCount input_pFramesRead)
+  audio.miniaudio\ma_resource_manager_data_buffer_read_pcm_frames(input_pDataBuffer input_pFramesOut input_frameCount input_pFramesRead)
   ```
 
   <a id="worked-capi_790295cf67e1abf5"></a>
@@ -3887,13 +3887,13 @@ Result −4 means there is neither an ID3 tag nor an MP3 audio frame. The buffer
 
   ```lm2
   ReadIntro:
-      clip :@audio\miniaudio\ma_resource_manager_data_buffer
+      clip :@audio.miniaudio\ma_resource_manager_data_buffer
       output :@
-      count :@audio\miniaudio\ma_uint64
-      return: audio\miniaudio\ma_result
+      count :@audio.miniaudio\ma_uint64
+      return: audio.miniaudio\ma_result
       run:
-          request :audio\miniaudio\ma_uint64 128
-          return: audio\miniaudio\ma_resource_manager_data_buffer_read_pcm_frames(clip output request count)
+          request :audio.miniaudio\ma_uint64 128
+          return: audio.miniaudio\ma_resource_manager_data_buffer_read_pcm_frames(clip output request count)
   ```
 
   On success count holds the frame count read. The next read starts at the new position.
@@ -3908,12 +3908,12 @@ Result −4 means there is neither an ID3 tag nor an MP3 audio frame. The buffer
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_data_source_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L47716)
+- [`audio.ma_resource_manager_data_source_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L47716)
 
   **Call shape [`ma_resource_manager_data_source_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L47716):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_source_read_pcm_frames(input_pDataSource input_pFramesOut input_frameCount input_pFramesRead)
+  audio.miniaudio\ma_resource_manager_data_source_read_pcm_frames(input_pDataSource input_pFramesOut input_frameCount input_pFramesRead)
   ```
 
   **Implementation in header:** [miniaudio.h:72868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72868) · [LMX adapter: audio.lm2:47702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47702)
@@ -3926,12 +3926,12 @@ Result −4 means there is neither an ID3 tag nor an MP3 audio frame. The buffer
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_data_stream_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L47818)
+- [`audio.ma_resource_manager_data_stream_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L47818)
 
   **Call shape [`ma_resource_manager_data_stream_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L47818):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_stream_read_pcm_frames(input_pDataStream input_pFramesOut input_frameCount input_pFramesRead)
+  audio.miniaudio\ma_resource_manager_data_stream_read_pcm_frames(input_pDataStream input_pFramesOut input_frameCount input_pFramesRead)
   ```
 
   **Implementation in header:** [miniaudio.h:72478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72478) · [LMX adapter: audio.lm2:47804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47804)
@@ -3944,14 +3944,14 @@ Result −4 means there is neither an ID3 tag nor an MP3 audio frame. The buffer
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_register_decoded_data`](../../docs/core_catalog/bindings/audio.lm2#L47308)
+- [`audio.ma_resource_manager_register_decoded_data`](../../docs/core_catalog/bindings/audio.lm2#L47308)
 
   Does not copy. Increments the reference count if already exists and returns MA_SUCCESS.
 
   **Call shape [`ma_resource_manager_register_decoded_data`](../../docs/core_catalog/bindings/audio.lm2#L47308):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_register_decoded_data(input_pResourceManager input_pName input_pData input_frameCount input_format input_channels input_sampleRate)
+  audio.miniaudio\ma_resource_manager_register_decoded_data(input_pResourceManager input_pName input_pData input_frameCount input_format input_channels input_sampleRate)
   ```
 
   **Implementation in header:** [miniaudio.h:71974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-71974) · [LMX adapter: audio.lm2:47288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47288)
@@ -3964,12 +3964,12 @@ Result −4 means there is neither an ID3 tag nor an MP3 audio frame. The buffer
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_register_decoded_data_w`](../../docs/core_catalog/bindings/audio.lm2#L47465)
+- [`audio.ma_resource_manager_register_decoded_data_w`](../../docs/core_catalog/bindings/audio.lm2#L47465)
 
   **Call shape [`ma_resource_manager_register_decoded_data_w`](../../docs/core_catalog/bindings/audio.lm2#L47465):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_register_decoded_data_w(input_pResourceManager input_pName input_pData input_frameCount input_format input_channels input_sampleRate)
+  audio.miniaudio\ma_resource_manager_register_decoded_data_w(input_pResourceManager input_pName input_pData input_frameCount input_format input_channels input_sampleRate)
   ```
 
   **Implementation in header:** [miniaudio.h:71979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-71979) · [LMX adapter: audio.lm2:47446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47446)

@@ -9,10 +9,10 @@
 
 ```lm2
 PixelBits:
-    const: colorMode :@image\lodepng\LodePNGColorMode
+    const: colorMode :@image.lodepng\LodePNGColorMode
     return: uint
     run:
-        return: image\lodepng\lodepng_get_bpp(colorMode)
+        return: image.lodepng\lodepng_get_bpp(colorMode)
 ```
 
 Один пиксель требует 32 бита. Это четыре байта данных до сжатия.
@@ -64,7 +64,7 @@ unsigned lodepng_add_itext ( LodePNGInfo * info , const char * key , const char 
 **Форма вызова [`lodepng_add_itext`](../image.lm2#L69041):**
 
 ```lm2
-image\lodepng\lodepng_add_itext(input_info input_key input_langtag input_transkey input_str)
+image.lodepng\lodepng_add_itext(input_info input_key input_langtag input_transkey input_str)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3293)
@@ -98,7 +98,7 @@ unsigned lodepng_add_text ( LodePNGInfo * info , const char * key , const char *
 **Форма вызова [`lodepng_add_text`](../image.lm2#L69025):**
 
 ```lm2
-image\lodepng\lodepng_add_text(input_info input_key input_str)
+image.lodepng\lodepng_add_text(input_info input_key input_str)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3215)
@@ -130,7 +130,7 @@ unsigned lodepng_can_have_alpha ( const LodePNGColorMode * info )
 **Форма вызова [`lodepng_can_have_alpha`](../image.lm2#L69652):**
 
 ```lm2
-image\lodepng\lodepng_can_have_alpha(input_info)
+image.lodepng\lodepng_can_have_alpha(input_info)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3079](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3079)
@@ -162,7 +162,7 @@ unsigned char lodepng_chunk_ancillary ( const unsigned char * chunk )
 **Форма вызова [`lodepng_chunk_ancillary`](../image.lm2#L68807):**
 
 ```lm2
-image\lodepng\lodepng_chunk_ancillary(input_chunk)
+image.lodepng\lodepng_chunk_ancillary(input_chunk)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2755)
@@ -196,7 +196,7 @@ unsigned lodepng_chunk_append ( unsigned char * * out , size_t * outsize , const
 **Форма вызова [`lodepng_chunk_append`](../image.lm2#L69151):**
 
 ```lm2
-image\lodepng\lodepng_chunk_append(input_out input_outsize input_chunk)
+image.lodepng\lodepng_chunk_append(input_out input_outsize input_chunk)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2842)
@@ -228,7 +228,7 @@ unsigned lodepng_chunk_check_crc ( const unsigned char * chunk )
 **Форма вызова [`lodepng_chunk_check_crc`](../image.lm2#L68829):**
 
 ```lm2
-image\lodepng\lodepng_chunk_check_crc(input_chunk)
+image.lodepng\lodepng_chunk_check_crc(input_chunk)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2781)
@@ -264,7 +264,7 @@ unsigned lodepng_chunk_create ( unsigned char * * out , size_t * outsize , size_
 **Форма вызова [`lodepng_chunk_create`](../image.lm2#L69309):**
 
 ```lm2
-image\lodepng\lodepng_chunk_create(input_out input_outsize input_length input_type input_data)
+image.lodepng\lodepng_chunk_create(input_out input_outsize input_length input_type input_data)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2905](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2905)
@@ -296,7 +296,7 @@ unsigned char * lodepng_chunk_data ( unsigned char * chunk )
 **Форма вызова [`lodepng_chunk_data`](../image.lm2#L69701):**
 
 ```lm2
-image\lodepng\lodepng_chunk_data(input_chunk)
+image.lodepng\lodepng_chunk_data(input_chunk)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2773)
@@ -326,7 +326,7 @@ const unsigned char * lodepng_chunk_data_const ( const unsigned char * chunk )
 **Форма вызова [`lodepng_chunk_data_const`](../image.lm2#L68787):**
 
 ```lm2
-image\lodepng\lodepng_chunk_data_const(input_chunk)
+image.lodepng\lodepng_chunk_data_const(input_chunk)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2777)
@@ -360,7 +360,7 @@ unsigned char * lodepng_chunk_find ( unsigned char * chunk , unsigned char * end
 **Форма вызова [`lodepng_chunk_find`](../image.lm2#L69466):**
 
 ```lm2
-image\lodepng\lodepng_chunk_find(input_chunk input_end input_type)
+image.lodepng\lodepng_chunk_find(input_chunk input_end input_type)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2826)
@@ -392,7 +392,7 @@ const unsigned char * lodepng_chunk_find_const ( const unsigned char * chunk , c
 **Форма вызова [`lodepng_chunk_find_const`](../image.lm2#L68933):**
 
 ```lm2
-image\lodepng\lodepng_chunk_find_const(input_chunk input_end input_type)
+image.lodepng\lodepng_chunk_find_const(input_chunk input_end input_type)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2834](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2834)
@@ -422,7 +422,7 @@ void lodepng_chunk_generate_crc ( unsigned char * chunk )
 **Форма вызова [`lodepng_chunk_generate_crc`](../image.lm2#L69724):**
 
 ```lm2
-image\lodepng\lodepng_chunk_generate_crc(input_chunk)
+image.lodepng\lodepng_chunk_generate_crc(input_chunk)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2790)
@@ -454,7 +454,7 @@ unsigned lodepng_chunk_length ( const unsigned char * chunk )
 **Форма вызова [`lodepng_chunk_length`](../image.lm2#L68836):**
 
 ```lm2
-image\lodepng\lodepng_chunk_length(input_chunk)
+image.lodepng\lodepng_chunk_length(input_chunk)
 ```
 
 <a id="worked-capi_e2c04f972e478c6c"></a>
@@ -463,7 +463,7 @@ image\lodepng\lodepng_chunk_length(input_chunk)
 Сравним результат `lodepng_chunk_length` с порогом 16, включая саму границу.
 
 ```lm2
-measured :uint image\lodepng\lodepng_chunk_length(chunk)
+measured :uint image.lodepng\lodepng_chunk_length(chunk)
 atLeast16 :int (measured >= 16)
 ```
 
@@ -499,7 +499,7 @@ unsigned char * lodepng_chunk_next ( unsigned char * chunk , unsigned char * end
 **Форма вызова [`lodepng_chunk_next`](../image.lm2#L69715):**
 
 ```lm2
-image\lodepng\lodepng_chunk_next(input_chunk input_end)
+image.lodepng\lodepng_chunk_next(input_chunk input_end)
 ```
 
 <details>
@@ -537,7 +537,7 @@ const unsigned char * lodepng_chunk_next_const ( const unsigned char * chunk , c
 **Форма вызова [`lodepng_chunk_next_const`](../image.lm2#L68797):**
 
 ```lm2
-image\lodepng\lodepng_chunk_next_const(input_chunk input_end)
+image.lodepng\lodepng_chunk_next_const(input_chunk input_end)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2811)
@@ -569,7 +569,7 @@ unsigned char lodepng_chunk_private ( const unsigned char * chunk )
 **Форма вызова [`lodepng_chunk_private`](../image.lm2#L68813):**
 
 ```lm2
-image\lodepng\lodepng_chunk_private(input_chunk)
+image.lodepng\lodepng_chunk_private(input_chunk)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2759)
@@ -601,7 +601,7 @@ unsigned char lodepng_chunk_safetocopy ( const unsigned char * chunk )
 **Форма вызова [`lodepng_chunk_safetocopy`](../image.lm2#L68819):**
 
 ```lm2
-image\lodepng\lodepng_chunk_safetocopy(input_chunk)
+image.lodepng\lodepng_chunk_safetocopy(input_chunk)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2769](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2769)
@@ -632,7 +632,7 @@ void lodepng_chunk_type ( char type [ 5 ] , const unsigned char * chunk )
 **Форма вызова [`lodepng_chunk_type`](../image.lm2#L68861):**
 
 ```lm2
-image\lodepng\lodepng_chunk_type(input_type input_chunk)
+image.lodepng\lodepng_chunk_type(input_type input_chunk)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2732)
@@ -665,7 +665,7 @@ unsigned char lodepng_chunk_type_equals ( const unsigned char * chunk , const ch
 **Форма вызова [`lodepng_chunk_type_equals`](../image.lm2#L68920):**
 
 ```lm2
-image\lodepng\lodepng_chunk_type_equals(input_chunk input_type)
+image.lodepng\lodepng_chunk_type_equals(input_chunk input_type)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2738)
@@ -695,7 +695,7 @@ void lodepng_clear_exif ( LodePNGInfo * info )
 **Форма вызова [`lodepng_clear_exif`](../image.lm2#L69592):**
 
 ```lm2
-image\lodepng\lodepng_clear_exif(input_info)
+image.lodepng\lodepng_clear_exif(input_info)
 ```
 
 <a id="worked-capi_8e2df04a927711c7"></a>
@@ -705,7 +705,7 @@ image\lodepng\lodepng_clear_exif(input_info)
 
 ```lm2
 if: settingsChanged
-    image\lodepng\lodepng_clear_exif(info)
+    image.lodepng\lodepng_clear_exif(info)
     settingsChanged := 0
 ```
 
@@ -738,7 +738,7 @@ void lodepng_clear_icc ( LodePNGInfo * info )
 **Форма вызова [`lodepng_clear_icc`](../image.lm2#L69598):**
 
 ```lm2
-image\lodepng\lodepng_clear_icc(input_info)
+image.lodepng\lodepng_clear_icc(input_info)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3326)
@@ -768,7 +768,7 @@ void lodepng_clear_itext ( LodePNGInfo * info )
 **Форма вызова [`lodepng_clear_itext`](../image.lm2#L69604):**
 
 ```lm2
-image\lodepng\lodepng_clear_itext(input_info)
+image.lodepng\lodepng_clear_itext(input_info)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3263)
@@ -798,7 +798,7 @@ void lodepng_clear_text ( LodePNGInfo * info )
 **Форма вызова [`lodepng_clear_text`](../image.lm2#L69610):**
 
 ```lm2
-image\lodepng\lodepng_clear_text(input_info)
+image.lodepng\lodepng_clear_text(input_info)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3219)
@@ -826,7 +826,7 @@ void lodepng_color_mode_cleanup ( LodePNGColorMode * info )
 **Форма вызова [`lodepng_color_mode_cleanup`](../image.lm2#L69526):**
 
 ```lm2
-image\lodepng\lodepng_color_mode_cleanup(input_info)
+image.lodepng\lodepng_color_mode_cleanup(input_info)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2979](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2979)
@@ -859,7 +859,7 @@ unsigned lodepng_color_mode_copy ( LodePNGColorMode * dest , const LodePNGColorM
 **Форма вызова [`lodepng_color_mode_copy`](../image.lm2#L68976):**
 
 ```lm2
-image\lodepng\lodepng_color_mode_copy(input_dest input_source)
+image.lodepng\lodepng_color_mode_copy(input_dest input_source)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2983)
@@ -889,7 +889,7 @@ void lodepng_color_mode_init ( LodePNGColorMode * info )
 **Форма вызова [`lodepng_color_mode_init`](../image.lm2#L69532):**
 
 ```lm2
-image\lodepng\lodepng_color_mode_init(input_info)
+image.lodepng\lodepng_color_mode_init(input_info)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2952](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2952)
@@ -922,7 +922,7 @@ LodePNGColorMode lodepng_color_mode_make ( LodePNGColorType colortype , unsigned
 **Форма вызова [`lodepng_color_mode_make`](../image.lm2#L68849):**
 
 ```lm2
-image\lodepng\lodepng_color_mode_make(input_colortype input_bitdepth)
+image.lodepng\lodepng_color_mode_make(input_colortype input_bitdepth)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2994)
@@ -950,7 +950,7 @@ void lodepng_color_stats_init ( LodePNGColorStats * stats )
 **Форма вызова [`lodepng_color_stats_init`](../image.lm2#L69546):**
 
 ```lm2
-image\lodepng\lodepng_color_stats_init(input_stats)
+image.lodepng\lodepng_color_stats_init(input_stats)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:4015](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-4015)
@@ -978,7 +978,7 @@ void lodepng_compress_settings_init ( LodePNGCompressSettings * settings )
 **Форма вызова [`lodepng_compress_settings_init`](../image.lm2#L69555):**
 
 ```lm2
-image\lodepng\lodepng_compress_settings_init(input_settings)
+image.lodepng\lodepng_compress_settings_init(input_settings)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2319)
@@ -1014,7 +1014,7 @@ unsigned lodepng_compute_color_stats ( LodePNGColorStats * stats , const unsigne
 **Форма вызова [`lodepng_compute_color_stats`](../image.lm2#L69011):**
 
 ```lm2
-image\lodepng\lodepng_compute_color_stats(input_stats input_image input_w input_h input_mode_in)
+image.lodepng\lodepng_compute_color_stats(input_stats input_image input_w input_h input_mode_in)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:4050](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-4050)
@@ -1051,7 +1051,7 @@ unsigned lodepng_convert ( unsigned char * out , const unsigned char * in , cons
 **Форма вызова [`lodepng_convert`](../image.lm2#L69452):**
 
 ```lm2
-image\lodepng\lodepng_convert(input_out input_in input_mode_out input_mode_in input_w input_h)
+image.lodepng\lodepng_convert(input_out input_in input_mode_out input_mode_in input_w input_h)
 ```
 
 <details>
@@ -1093,7 +1093,7 @@ unsigned lodepng_crc32 ( const unsigned char * buf , size_t len )
 **Форма вызова [`lodepng_crc32`](../image.lm2#L68946):**
 
 ```lm2
-image\lodepng\lodepng_crc32(input_buf input_len)
+image.lodepng\lodepng_crc32(input_buf input_len)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2650)
@@ -1150,7 +1150,7 @@ free(png);
 **Форма вызова [`lodepng_decode`](../image.lm2#L69430):**
 
 ```lm2
-image\lodepng\lodepng_decode(input_out input_w input_h input_state input_in input_insize)
+image.lodepng\lodepng_decode(input_out input_w input_h input_state input_in input_insize)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:5532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-5532)
@@ -1186,7 +1186,7 @@ unsigned lodepng_decode24 ( unsigned char * * out , unsigned * w , unsigned * h 
 **Форма вызова [`lodepng_decode24`](../image.lm2#L69373):**
 
 ```lm2
-image\lodepng\lodepng_decode24(input_out input_w input_h input_in input_insize)
+image.lodepng\lodepng_decode24(input_out input_w input_h input_in input_insize)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:5598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-5598)
@@ -1221,7 +1221,7 @@ unsigned lodepng_decode24_file ( unsigned char * * out , unsigned * w , unsigned
 **Форма вызова [`lodepng_decode24_file`](../image.lm2#L69325):**
 
 ```lm2
-image\lodepng\lodepng_decode24_file(input_out input_w input_h input_filename)
+image.lodepng\lodepng_decode24_file(input_out input_w input_h input_filename)
 ```
 
 <details>
@@ -1284,7 +1284,7 @@ free(image);
 **Форма вызова [`lodepng_decode32`](../image.lm2#L69383):**
 
 ```lm2
-image\lodepng\lodepng_decode32(input_out input_w input_h input_in input_insize)
+image.lodepng\lodepng_decode32(input_out input_w input_h input_in input_insize)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:5594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-5594)
@@ -1339,7 +1339,7 @@ void decodeOneStep(const char* filename) {
 **Форма вызова [`lodepng_decode32_file`](../image.lm2#L69334):**
 
 ```lm2
-image\lodepng\lodepng_decode32_file(input_out input_w input_h input_filename)
+image.lodepng\lodepng_decode32_file(input_out input_w input_h input_filename)
 ```
 
 <details>
@@ -1383,7 +1383,7 @@ unsigned lodepng_decode_file ( unsigned char * * out , unsigned * w , unsigned *
 **Форма вызова [`lodepng_decode_file`](../image.lm2#L69355):**
 
 ```lm2
-image\lodepng\lodepng_decode_file(input_out input_w input_h input_filename input_colortype input_bitdepth)
+image.lodepng\lodepng_decode_file(input_out input_w input_h input_filename input_colortype input_bitdepth)
 ```
 
 <details>
@@ -1428,7 +1428,7 @@ unsigned lodepng_decode_memory ( unsigned char * * out , unsigned * w , unsigned
 **Форма вызова [`lodepng_decode_memory`](../image.lm2#L69409):**
 
 ```lm2
-image\lodepng\lodepng_decode_memory(input_out input_w input_h input_in input_insize input_colortype input_bitdepth)
+image.lodepng\lodepng_decode_memory(input_out input_w input_h input_in input_insize input_colortype input_bitdepth)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:5577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-5577)
@@ -1456,7 +1456,7 @@ void lodepng_decoder_settings_init ( LodePNGDecoderSettings * settings )
 **Форма вызова [`lodepng_decoder_settings_init`](../image.lm2#L69564):**
 
 ```lm2
-image\lodepng\lodepng_decoder_settings_init(input_settings)
+image.lodepng\lodepng_decoder_settings_init(input_settings)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:5626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-5626)
@@ -1484,7 +1484,7 @@ void lodepng_decompress_settings_init ( LodePNGDecompressSettings * settings )
 **Форма вызова [`lodepng_decompress_settings_init`](../image.lm2#L69573):**
 
 ```lm2
-image\lodepng\lodepng_decompress_settings_init(input_settings)
+image.lodepng\lodepng_decompress_settings_init(input_settings)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2340)
@@ -1520,7 +1520,7 @@ unsigned lodepng_deflate ( unsigned char * * out , size_t * outsize , const unsi
 **Форма вызова [`lodepng_deflate`](../image.lm2#L69170):**
 
 ```lm2
-image\lodepng\lodepng_deflate(input_out input_outsize input_in input_insize input_settings)
+image.lodepng\lodepng_deflate(input_out input_outsize input_in input_insize input_settings)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2101)
@@ -1577,7 +1577,7 @@ free(png);
 **Форма вызова [`lodepng_encode`](../image.lm2#L69288):**
 
 ```lm2
-image\lodepng\lodepng_encode(input_out input_outsize input_image input_w input_h input_state)
+image.lodepng\lodepng_encode(input_out input_outsize input_image input_w input_h input_state)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:6510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-6510)
@@ -1613,7 +1613,7 @@ unsigned lodepng_encode24 ( unsigned char * * out , size_t * outsize , const uns
 **Форма вызова [`lodepng_encode24`](../image.lm2#L69233):**
 
 ```lm2
-image\lodepng\lodepng_encode24(input_out input_outsize input_image input_w input_h)
+image.lodepng\lodepng_encode24(input_out input_outsize input_image input_w input_h)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:6881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-6881)
@@ -1648,7 +1648,7 @@ unsigned lodepng_encode24_file ( const char * filename , const unsigned char * i
 **Форма вызова [`lodepng_encode24_file`](../image.lm2#L68877):**
 
 ```lm2
-image\lodepng\lodepng_encode24_file(input_filename input_image input_w input_h)
+image.lodepng\lodepng_encode24_file(input_filename input_image input_w input_h)
 ```
 
 <details>
@@ -1711,7 +1711,7 @@ void encodeTwoSteps(const char* filename, const unsigned char* image, unsigned w
 **Форма вызова [`lodepng_encode32`](../image.lm2#L69243):**
 
 ```lm2
-image\lodepng\lodepng_encode32(input_out input_outsize input_image input_w input_h)
+image.lodepng\lodepng_encode32(input_out input_outsize input_image input_w input_h)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:6877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-6877)
@@ -1740,11 +1740,11 @@ PngRgbaRoundtrip:
         uint:
             width := 0
             height := 0
-            error := image\lodepng_encode32(@png @size @pixels[0] 2 2)
+            error := image.lodepng_encode32(@png @size @pixels[0] 2 2)
         if: error != 0
             Standard\free(png)
             return: 1
-        error := image\lodepng_decode32(@restored @width @height png size)
+        error := image.lodepng_decode32(@restored @width @height png size)
         Standard\free(png)
         if: error != 0
             Standard\free(restored)
@@ -1807,7 +1807,7 @@ Example 2
 **Форма вызова [`lodepng_encode32_file`](../image.lm2#L68886):**
 
 ```lm2
-image\lodepng\lodepng_encode32_file(input_filename input_image input_w input_h)
+image.lodepng\lodepng_encode32_file(input_filename input_image input_w input_h)
 ```
 
 <details>
@@ -1851,7 +1851,7 @@ unsigned lodepng_encode_file ( const char * filename , const unsigned char * ima
 **Форма вызова [`lodepng_encode_file`](../image.lm2#L68907):**
 
 ```lm2
-image\lodepng\lodepng_encode_file(input_filename input_image input_w input_h input_colortype input_bitdepth)
+image.lodepng\lodepng_encode_file(input_filename input_image input_w input_h input_colortype input_bitdepth)
 ```
 
 <details>
@@ -1898,7 +1898,7 @@ unsigned lodepng_encode_memory ( unsigned char * * out , size_t * outsize , cons
 **Форма вызова [`lodepng_encode_memory`](../image.lm2#L69268):**
 
 ```lm2
-image\lodepng\lodepng_encode_memory(input_out input_outsize input_image input_w input_h input_colortype input_bitdepth)
+image.lodepng\lodepng_encode_memory(input_out input_outsize input_image input_w input_h input_colortype input_bitdepth)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:6863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-6863)
@@ -1928,18 +1928,18 @@ PngGrayToRgba:
         uint:
             width := 0
             height := 0
-            error := image\lodepng_encode_memory(@png @size @gray[0] 4 1 LodepngNative\LCT_GREY() 8)
+            error := image.lodepng_encode_memory(@png @size @gray[0] 4 1 LodepngNative\LCT_GREY() 8)
         if: error != 0
             Standard\free(png)
             return: 1
-        state :image\lodepng\LodePNGState
-        image\lodepng_state_init(@state)
-        error := image\lodepng_inspect(@width @height @state png size)
-        image\lodepng_state_cleanup(@state)
+        state :image.lodepng\LodePNGState
+        image.lodepng_state_init(@state)
+        error := image.lodepng_inspect(@width @height @state png size)
+        image.lodepng_state_cleanup(@state)
         if: error != 0 || width != 4 || height != 1
             Standard\free(png)
             return: 1
-        error := image\lodepng_decode32(@rgba @width @height png size)
+        error := image.lodepng_decode32(@rgba @width @height png size)
         Standard\free(png)
         if: error != 0
             Standard\free(rgba)
@@ -1980,7 +1980,7 @@ void lodepng_encoder_settings_init ( LodePNGEncoderSettings * settings )
 **Форма вызова [`lodepng_encoder_settings_init`](../image.lm2#L69582):**
 
 ```lm2
-image\lodepng\lodepng_encoder_settings_init(input_settings)
+image.lodepng\lodepng_encoder_settings_init(input_settings)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:6905](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-6905)
@@ -2032,7 +2032,7 @@ const char * lodepng_error_text ( unsigned code )
 **Форма вызова [`lodepng_error_text`](../image.lm2#L69735):**
 
 ```lm2
-image\lodepng\lodepng_error_text(input_code)
+image.lodepng\lodepng_error_text(input_code)
 ```
 
 <a id="worked-capi_239ae9440e2ecd14"></a>
@@ -2041,7 +2041,7 @@ image\lodepng\lodepng_error_text(input_code)
 Сохраним адрес, возвращённый `lodepng_error_text`, и проверим его перед обращением к данным.
 
 ```lm2
-const: address :@char image\lodepng\lodepng_error_text(code)
+const: address :@char image.lodepng\lodepng_error_text(code)
 hasAddress :int (address != 0)
 ```
 
@@ -2076,7 +2076,7 @@ unsigned lodepng_get_bpp ( const LodePNGColorMode * info )
 **Форма вызова [`lodepng_get_bpp`](../image.lm2#L69658):**
 
 ```lm2
-image\lodepng\lodepng_get_bpp(input_info)
+image.lodepng\lodepng_get_bpp(input_info)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3051)
@@ -2108,7 +2108,7 @@ unsigned lodepng_get_channels ( const LodePNGColorMode * info )
 **Форма вызова [`lodepng_get_channels`](../image.lm2#L69665):**
 
 ```lm2
-image\lodepng\lodepng_get_channels(input_info)
+image.lodepng\lodepng_get_channels(input_info)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3055)
@@ -2142,7 +2142,7 @@ size_t lodepng_get_raw_size ( unsigned w , unsigned h , const LodePNGColorMode *
 **Форма вызова [`lodepng_get_raw_size`](../image.lm2#L69517):**
 
 ```lm2
-image\lodepng\lodepng_get_raw_size(input_w input_h input_color)
+image.lodepng\lodepng_get_raw_size(input_w input_h input_color)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3091](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3091)
@@ -2174,7 +2174,7 @@ unsigned lodepng_has_palette_alpha ( const LodePNGColorMode * info )
 **Форма вызова [`lodepng_has_palette_alpha`](../image.lm2#L69672):**
 
 ```lm2
-image\lodepng\lodepng_has_palette_alpha(input_info)
+image.lodepng\lodepng_has_palette_alpha(input_info)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3071](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3071)
@@ -2209,7 +2209,7 @@ unsigned lodepng_huffman_code_lengths ( unsigned * lengths , const unsigned * fr
 **Форма вызова [`lodepng_huffman_code_lengths`](../image.lm2#L69484):**
 
 ```lm2
-image\lodepng\lodepng_huffman_code_lengths(input_lengths input_frequencies input_numcodes input_maxbitlen)
+image.lodepng\lodepng_huffman_code_lengths(input_lengths input_frequencies input_numcodes input_maxbitlen)
 ```
 
 <a id="worked-capi_2b3eeeea8f4cc6d0"></a>
@@ -2221,7 +2221,7 @@ image\lodepng\lodepng_huffman_code_lengths(input_lengths input_frequencies input
 symbols :size_t 4
 uint:
     bitLimit := 3
-    status := image\lodepng\lodepng_huffman_code_lengths(lengths frequencies symbols bitLimit)
+    status := image.lodepng\lodepng_huffman_code_lengths(lengths frequencies symbols bitLimit)
 ready :int (status = 0)
 ```
 
@@ -2260,7 +2260,7 @@ unsigned lodepng_inflate ( unsigned char * * out , size_t * outsize , const unsi
 **Форма вызова [`lodepng_inflate`](../image.lm2#L69202):**
 
 ```lm2
-image\lodepng\lodepng_inflate(input_out input_outsize input_in input_insize input_settings)
+image.lodepng\lodepng_inflate(input_out input_outsize input_in input_insize input_settings)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:1399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-1399)
@@ -2290,7 +2290,7 @@ void lodepng_info_cleanup ( LodePNGInfo * info )
 **Форма вызова [`lodepng_info_cleanup`](../image.lm2#L69616):**
 
 ```lm2
-image\lodepng\lodepng_info_cleanup(input_info)
+image.lodepng\lodepng_info_cleanup(input_info)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3404)
@@ -2323,7 +2323,7 @@ unsigned lodepng_info_copy ( LodePNGInfo * dest , const LodePNGInfo * source )
 **Форма вызова [`lodepng_info_copy`](../image.lm2#L69086):**
 
 ```lm2
-image\lodepng\lodepng_info_copy(input_dest input_source)
+image.lodepng\lodepng_info_copy(input_dest input_source)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3417)
@@ -2353,7 +2353,7 @@ void lodepng_info_init ( LodePNGInfo * info )
 **Форма вызова [`lodepng_info_init`](../image.lm2#L69622):**
 
 ```lm2
-image\lodepng\lodepng_info_init(input_info)
+image.lodepng\lodepng_info_init(input_info)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3357)
@@ -2389,7 +2389,7 @@ unsigned lodepng_inspect ( unsigned * w , unsigned * h , LodePNGState * state , 
 **Форма вызова [`lodepng_inspect`](../image.lm2#L69503):**
 
 ```lm2
-image\lodepng\lodepng_inspect(input_w input_h input_state input_in input_insize)
+image.lodepng\lodepng_inspect(input_w input_h input_state input_in input_insize)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:4403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-4403)
@@ -2424,7 +2424,7 @@ unsigned lodepng_inspect_chunk ( LodePNGState * state , size_t pos , const unsig
 **Форма вызова [`lodepng_inspect_chunk`](../image.lm2#L69118):**
 
 ```lm2
-image\lodepng\lodepng_inspect_chunk(input_state input_pos input_in input_insize)
+image.lodepng\lodepng_inspect_chunk(input_state input_pos input_in input_insize)
 ```
 
 <details>
@@ -2465,7 +2465,7 @@ unsigned lodepng_is_alpha_type ( const LodePNGColorMode * info )
 **Форма вызова [`lodepng_is_alpha_type`](../image.lm2#L69678):**
 
 ```lm2
-image\lodepng\lodepng_is_alpha_type(input_info)
+image.lodepng\lodepng_is_alpha_type(input_info)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3063](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3063)
@@ -2497,7 +2497,7 @@ unsigned lodepng_is_greyscale_type ( const LodePNGColorMode * info )
 **Форма вызова [`lodepng_is_greyscale_type`](../image.lm2#L69684):**
 
 ```lm2
-image\lodepng\lodepng_is_greyscale_type(input_info)
+image.lodepng\lodepng_is_greyscale_type(input_info)
 ```
 
 <a id="worked-capi_d1be6f62220fd214"></a>
@@ -2507,7 +2507,7 @@ image\lodepng\lodepng_is_greyscale_type(input_info)
 
 ```lm2
 matches :int 0
-flag :uint image\lodepng\lodepng_is_greyscale_type(info)
+flag :uint image.lodepng\lodepng_is_greyscale_type(info)
 if: flag
     matches += 1
 ```
@@ -2543,7 +2543,7 @@ unsigned lodepng_is_palette_type ( const LodePNGColorMode * info )
 **Форма вызова [`lodepng_is_palette_type`](../image.lm2#L69690):**
 
 ```lm2
-image\lodepng\lodepng_is_palette_type(input_info)
+image.lodepng\lodepng_is_palette_type(input_info)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3067)
@@ -2599,7 +2599,7 @@ free(png);
 **Форма вызова [`lodepng_load_file`](../image.lm2#L69135):**
 
 ```lm2
-image\lodepng\lodepng_load_file(input_out input_outsize input_filename)
+image.lodepng\lodepng_load_file(input_out input_outsize input_filename)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-377)
@@ -2635,7 +2635,7 @@ unsigned lodepng_palette_add ( LodePNGColorMode * info , unsigned char r , unsig
 **Форма вызова [`lodepng_palette_add`](../image.lm2#L68992):**
 
 ```lm2
-image\lodepng\lodepng_palette_add(input_info input_r input_g input_b input_a)
+image.lodepng\lodepng_palette_add(input_info input_r input_g input_b input_a)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3033](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3033)
@@ -2663,7 +2663,7 @@ void lodepng_palette_clear ( LodePNGColorMode * info )
 **Форма вызова [`lodepng_palette_clear`](../image.lm2#L69537):**
 
 ```lm2
-image\lodepng\lodepng_palette_clear(input_info)
+image.lodepng\lodepng_palette_clear(input_info)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3027)
@@ -2719,7 +2719,7 @@ void encodeTwoSteps(const char* filename, const unsigned char* image, unsigned w
 **Форма вызова [`lodepng_save_file`](../image.lm2#L68963):**
 
 ```lm2
-image\lodepng\lodepng_save_file(input_buffer input_buffersize input_filename)
+image.lodepng\lodepng_save_file(input_buffer input_buffersize input_filename)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-387)
@@ -2753,7 +2753,7 @@ unsigned lodepng_set_exif ( LodePNGInfo * info , const unsigned char * exif , un
 **Форма вызова [`lodepng_set_exif`](../image.lm2#L69073):**
 
 ```lm2
-image\lodepng\lodepng_set_exif(input_info input_exif input_exif_size)
+image.lodepng\lodepng_set_exif(input_info input_exif input_exif_size)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3332)
@@ -2788,7 +2788,7 @@ unsigned lodepng_set_icc ( LodePNGInfo * info , const char * name , const unsign
 **Форма вызова [`lodepng_set_icc`](../image.lm2#L69058):**
 
 ```lm2
-image\lodepng\lodepng_set_icc(input_info input_name input_profile input_profile_size)
+image.lodepng\lodepng_set_icc(input_info input_name input_profile input_profile_size)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3298)
@@ -2838,7 +2838,7 @@ int main(int argc, char *argv[]) {
 **Форма вызова [`lodepng_state_cleanup`](../image.lm2#L69632):**
 
 ```lm2
-image\lodepng\lodepng_state_cleanup(input_state)
+image.lodepng\lodepng_state_cleanup(input_state)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:5656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-5656)
@@ -2871,7 +2871,7 @@ unsigned lodepng_state_copy ( LodePNGState * dest , const LodePNGState * source 
 **Форма вызова [`lodepng_state_copy`](../image.lm2#L69099):**
 
 ```lm2
-image\lodepng\lodepng_state_copy(input_dest input_source)
+image.lodepng\lodepng_state_copy(input_dest input_source)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:5661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-5661)
@@ -2921,7 +2921,7 @@ free(png);
 **Форма вызова [`lodepng_state_init`](../image.lm2#L69638):**
 
 ```lm2
-image\lodepng\lodepng_state_init(input_state)
+image.lodepng\lodepng_state_init(input_state)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:5644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-5644)
@@ -2957,7 +2957,7 @@ unsigned lodepng_zlib_compress ( unsigned char * * out , size_t * outsize , cons
 **Форма вызова [`lodepng_zlib_compress`](../image.lm2#L69182):**
 
 ```lm2
-image\lodepng\lodepng_zlib_compress(input_out input_outsize input_in input_insize input_settings)
+image.lodepng\lodepng_zlib_compress(input_out input_outsize input_in input_insize input_settings)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2241)
@@ -2993,7 +2993,7 @@ unsigned lodepng_zlib_decompress ( unsigned char * * out , size_t * outsize , co
 **Форма вызова [`lodepng_zlib_decompress`](../image.lm2#L69215):**
 
 ```lm2
-image\lodepng\lodepng_zlib_decompress(input_out input_outsize input_in input_insize input_settings)
+image.lodepng\lodepng_zlib_decompress(input_out input_outsize input_in input_insize input_settings)
 ```
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2202)

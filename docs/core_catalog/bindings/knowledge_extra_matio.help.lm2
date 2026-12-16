@@ -32,8 +32,8 @@ C99Help_knowledge_extra_matio:
     ---
     Fixture:
         entry :[]char "capi_4b7870784a51d670"
-        adapter :[]char "document\\matrix\\Mat_CalcSingleSubscript"
-        call :[]char "document\\matrix\\Mat_CalcSingleSubscript"
+        adapter :[]char "document.matrix\\Mat_CalcSingleSubscript"
+        call :[]char "document.matrix\\Mat_CalcSingleSubscript"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "rank"
@@ -50,9 +50,9 @@ C99Help_knowledge_extra_matio:
         usage:
             rank :int
             const: @int: dims subs
-            return: document\matrix\matio\EXTERN_int
+            return: document.matrix\matio\EXTERN_int
             run:
-                return: document\matrix\Mat_CalcSingleSubscript(rank dims subs)
+                return: document.matrix\Mat_CalcSingleSubscript(rank dims subs)
     ---
     Tests:
         file :[]char "knowledge_extra_matio.help.lm2"
@@ -70,7 +70,7 @@ C99Help_knowledge_extra_matio:
                 const: @int:
                     input00_01 := dims
                     input00_02 := subs
-                actual00 :document\matrix\matio\EXTERN_int C99Help_knowledge_extra_matio\Examples\usage\run(input00_00 input00_01 input00_02)
+                actual00 :document.matrix\matio\EXTERN_int C99Help_knowledge_extra_matio\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (5)
                     return: 0
                 return: 1

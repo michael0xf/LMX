@@ -1,12 +1,15 @@
 /*! LMX | (c) 2026 Mikhail Kravchenko | https://michael0xf.github.io/LMX/ | MIT License */
 /** Portable navigation tuples with readable references, positions and captions. */
+import {READING_NAVIGATION_TITLES} from './reading-navigation-titles.mjs?v=55';
+
 export const COMPACT_CONTEXT_PREFIX = 'v2:';
 const MAX_CONTEXT_LENGTH = 65536;
 const BASE = 'https://navigation.invalid/';
 const RESERVED = /[~;|!\u0000-\u001f\u007f]/;
 
-// These aliases are part of the URL format. Keep existing keys and their exact
-// captions stable; a changed caption gets a new key or the literal fallback.
+// Built-in aliases are part of the URL format. Keep their exact captions stable.
+// Reading aliases use the current generated document titles. A custom clicked
+// label stays literal unless it exactly matches one of those titles.
 const CAPTIONS = new Map(Object.entries({
   'project-documents.en':'Project documents LMX', 'project-documents.ru':'Документы проекта LMX',
   'introduction.en':'Introduction', 'introduction.ru':'Введение',
@@ -26,6 +29,8 @@ const CAPTIONS = new Map(Object.entries({
   'c99-prototype.en':'C99 prototype', 'c99-prototype.ru':'Прототип C99',
   'lmx-example.en':'LMX example', 'lmx-example.ru':'Пример LMX',
 }));
+for (const [key, caption] of Object.entries(READING_NAVIGATION_TITLES))
+  CAPTIONS.set('reading/' + key, caption);
 const CAPTION_ALIASES = new Map([...CAPTIONS].map(([key, value]) => [value, key]));
 
 function invalid() { return new TypeError('Malformed compact navigation context'); }
@@ -78,8 +83,13 @@ for (const language of ['en', 'ru']) {
   REFERENCES.set('types.' + language,
     readerReference('docs/core_catalog/types/README.' + language + '.md', language));
 }
+for (const key of Object.keys(READING_NAVIGATION_TITLES)) {
+  const language = key.slice(-2);
+  REFERENCES.set('reading/' + key, readerReference('html/reading/' + key + '.md', language));
+}
 const REFERENCE_ALIASES = new Map([...REFERENCES].map(([key, value]) => [value, key]));
 const PATHS = [
+  ['reading/', 'html/reading/', '.md'],
   ['ops/', 'html/operators/', '.md'],
   ['help/', 'docs/core_catalog/bindings/help/', '.md'],
   ['types/', 'docs/core_catalog/types/', ''],
@@ -194,10 +204,10 @@ function decodeCaption(value) {
   throw invalid();
 }
 
-// These defaults are format aliases, not document headings fetched at runtime.
-// They may replace a caption only when its exact text matches the stable value.
+// Defaults replace a caption only when its exact text matches the registry.
 function defaultCaption(reference) {
   if (REFERENCES.has(reference)) {
+    if (reference.startsWith('reading/')) return CAPTIONS.get(reference);
     const key = reference.replace(/^intro\./, 'project-documents.').replace(/^types\./, 'argument-types.');
     return CAPTIONS.get(key);
   }

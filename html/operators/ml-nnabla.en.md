@@ -6,7 +6,7 @@ Neural-network computation — the NNabla C Runtime library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `ml\nnabla`.
+Group: `ml.nnabla`.
 
 Prepare the context, input tensors and storage before executing a network and reading its outputs. Individual operations use function contexts; serialized-network format and tensor parameters are specified separately.
 
@@ -33,14 +33,14 @@ Prepare the context, input tensors and storage before executing a network and re
 | `data`, `size` | Serialized-network buffer and its byte size for NNB reading/validation. |
 | `context` | Runtime context to bind to the loaded NNB network. |
 
-- [`ml\nnabla\allocate_flip_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2348)
+- [`ml.nnabla\allocate_flip_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2348)
 
   Allocate Flip local context
 
   **Call shape [`allocate_flip_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2348):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_flip_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_flip_local_context(input_f)
   ```
 
   <details>
@@ -60,14 +60,14 @@ Prepare the context, input tensors and storage before executing a network and re
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\allocate_identity_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2354)
+- [`ml.nnabla\allocate_identity_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2354)
 
   @}
 
   **Call shape [`allocate_identity_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2354):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_identity_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_identity_local_context(input_f)
   ```
 
   <details>
@@ -87,14 +87,14 @@ Prepare the context, input tensors and storage before executing a network and re
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\allocate_matrix_diag_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2372)
+- [`ml.nnabla\allocate_matrix_diag_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2372)
 
   @}
 
   **Call shape [`allocate_matrix_diag_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2372):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_matrix_diag_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_matrix_diag_local_context(input_f)
   ```
 
   <details>
@@ -114,14 +114,14 @@ Prepare the context, input tensors and storage before executing a network and re
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\allocate_matrix_diag_part_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2378)
+- [`ml.nnabla\allocate_matrix_diag_part_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2378)
 
   @}
 
   **Call shape [`allocate_matrix_diag_part_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2378):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_matrix_diag_part_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_matrix_diag_part_local_context(input_f)
   ```
 
   <details>
@@ -141,14 +141,14 @@ Prepare the context, input tensors and storage before executing a network and re
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\allocate_shift_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2498)
+- [`ml.nnabla\allocate_shift_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2498)
 
   Allocate Shift local context
 
   **Call shape [`allocate_shift_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2498):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_shift_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_shift_local_context(input_f)
   ```
 
   <details>
@@ -168,14 +168,14 @@ Prepare the context, input tensors and storage before executing a network and re
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_flip_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3092)
+- [`ml.nnabla\free_flip_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3092)
 
   Free Flip local context
 
   **Call shape [`free_flip_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3092):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_flip_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_flip_local_context(input_f)
   ```
 
   <a id="worked-capi_b4aaf2256969bab9"></a>
@@ -184,7 +184,7 @@ Prepare the context, input tensors and storage before executing a network and re
   Call `free_flip_local_context` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :ml\nnabla\nnabla_c_runtime\rt_function_error_t ml\nnabla\nnabla_c_runtime\free_flip_local_context(f)
+  observed :ml.nnabla\nnabla_c_runtime\rt_function_error_t ml.nnabla\nnabla_c_runtime\free_flip_local_context(f)
   matched :int (observed = expectedStatus)
   ```
 
@@ -200,14 +200,14 @@ Prepare the context, input tensors and storage before executing a network and re
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_identity_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3098)
+- [`ml.nnabla\free_identity_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3098)
 
   Free Identity local context
 
   **Call shape [`free_identity_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3098):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_identity_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_identity_local_context(input_f)
   ```
 
   **C implementation:** [identity.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Fidentity.c&lang=en#line-70)
@@ -220,14 +220,14 @@ Prepare the context, input tensors and storage before executing a network and re
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_matrix_diag_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3116)
+- [`ml.nnabla\free_matrix_diag_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3116)
 
   Free MatrixDiag local context
 
   **Call shape [`free_matrix_diag_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3116):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_matrix_diag_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_matrix_diag_local_context(input_f)
   ```
 
   **C implementation:** [matrix_diag.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fmatrix_diag.c&lang=en#line-77)
@@ -240,14 +240,14 @@ Prepare the context, input tensors and storage before executing a network and re
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_matrix_diag_part_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3122)
+- [`ml.nnabla\free_matrix_diag_part_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3122)
 
   Free MatrixDiagPart local context
 
   **Call shape [`free_matrix_diag_part_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3122):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_matrix_diag_part_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_matrix_diag_part_local_context(input_f)
   ```
 
   **C implementation:** [matrix_diag_part.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fmatrix_diag_part.c&lang=en#line-77)
@@ -260,14 +260,14 @@ Prepare the context, input tensors and storage before executing a network and re
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_shift_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3242)
+- [`ml.nnabla\free_shift_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3242)
 
   Free Shift local context
 
   **Call shape [`free_shift_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3242):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_shift_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_shift_local_context(input_f)
   ```
 
   **C implementation:** [shift.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fshift.c&lang=en#line-102)
@@ -280,12 +280,12 @@ Prepare the context, input tensors and storage before executing a network and re
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\lmx_nnabla_initialize_nnb`](../../docs/core_catalog/bindings/ml.lm2#L2027)
+- [`ml.nnabla\lmx_nnabla_initialize_nnb`](../../docs/core_catalog/bindings/ml.lm2#L2027)
 
   **Call shape [`lmx_nnabla_initialize_nnb`](../../docs/core_catalog/bindings/ml.lm2#L2027):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\lmx_nnabla_initialize_nnb(input_context input_data input_size)
+  ml.nnabla\nnabla_c_runtime\lmx_nnabla_initialize_nnb(input_context input_data input_size)
   ```
 
   **C implementation:** [nnb_checked.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fsrc%2Fnnb_checked.c&lang=en#line-126)
@@ -306,14 +306,14 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
 **Arguments:** `f` — `rt_function_t`: `inputs`/`outputs` describe tensors (`shape`, `type`, `data`), and `local_context` stores operation parameters. `allocate_*` prepares workspace, `exec_*` computes outputs, `free_*` releases workspace.
 
-- [`ml\nnabla\free_slice_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3260)
+- [`ml.nnabla\free_slice_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3260)
 
   Free Slice local context
 
   **Call shape [`free_slice_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3260):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_slice_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_slice_local_context(input_f)
   ```
 
   **C implementation:** [slice.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fslice.c&lang=en#line-94)
@@ -326,14 +326,14 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\allocate_slice_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2516)
+- [`ml.nnabla\allocate_slice_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2516)
 
   Allocate Slice local context
 
   **Call shape [`allocate_slice_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2516):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_slice_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_slice_local_context(input_f)
   ```
 
   <details>
@@ -353,14 +353,14 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\allocate_concatenate_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2294)
+- [`ml.nnabla\allocate_concatenate_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2294)
 
   Allocate Concatenate local context
 
   **Call shape [`allocate_concatenate_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2294):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_concatenate_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_concatenate_local_context(input_f)
   ```
 
   <details>
@@ -380,14 +380,14 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\allocate_pad_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2432)
+- [`ml.nnabla\allocate_pad_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2432)
 
   Allocate Pad local context
 
   **Call shape [`allocate_pad_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2432):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_pad_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_pad_local_context(input_f)
   ```
 
   <details>
@@ -407,14 +407,14 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\allocate_reshape_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2480)
+- [`ml.nnabla\allocate_reshape_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2480)
 
   Allocate Reshape local context
 
   **Call shape [`allocate_reshape_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2480):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_reshape_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_reshape_local_context(input_f)
   ```
 
   <details>
@@ -434,14 +434,14 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\allocate_split_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2528)
+- [`ml.nnabla\allocate_split_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2528)
 
   Allocate Split local context
 
   **Call shape [`allocate_split_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2528):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_split_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_split_local_context(input_f)
   ```
 
   <details>
@@ -461,14 +461,14 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\allocate_stack_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2534)
+- [`ml.nnabla\allocate_stack_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2534)
 
   Allocate Stack local context
 
   **Call shape [`allocate_stack_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2534):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_stack_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_stack_local_context(input_f)
   ```
 
   <details>
@@ -488,14 +488,14 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\allocate_transpose_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2570)
+- [`ml.nnabla\allocate_transpose_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2570)
 
   Allocate Transpose local context
 
   **Call shape [`allocate_transpose_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2570):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_transpose_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_transpose_local_context(input_f)
   ```
 
   <details>
@@ -515,14 +515,14 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_concatenate`](../../docs/core_catalog/bindings/ml.lm2#L2666)
+- [`ml.nnabla\exec_concatenate`](../../docs/core_catalog/bindings/ml.lm2#L2666)
 
   Exec Concatenate
 
   **Call shape [`exec_concatenate`](../../docs/core_catalog/bindings/ml.lm2#L2666):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_concatenate(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_concatenate(input_f)
   ```
 
   **C implementation:** [concatenate.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fconcatenate.c&lang=en#line-96)
@@ -535,14 +535,14 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_reshape`](../../docs/core_catalog/bindings/ml.lm2#L2852)
+- [`ml.nnabla\exec_reshape`](../../docs/core_catalog/bindings/ml.lm2#L2852)
 
   Exec Reshape
 
   **Call shape [`exec_reshape`](../../docs/core_catalog/bindings/ml.lm2#L2852):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_reshape(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_reshape(input_f)
   ```
 
   **C implementation:** [reshape.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Freshape.c&lang=en#line-89)
@@ -555,14 +555,14 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_slice`](../../docs/core_catalog/bindings/ml.lm2#L2888)
+- [`ml.nnabla\exec_slice`](../../docs/core_catalog/bindings/ml.lm2#L2888)
 
   Exec Slice
 
   **Call shape [`exec_slice`](../../docs/core_catalog/bindings/ml.lm2#L2888):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_slice(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_slice(input_f)
   ```
 
   <a id="worked-capi_8b99bffc782babe6"></a>
@@ -571,7 +571,7 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
   Call `exec_slice` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :ml\nnabla\nnabla_c_runtime\rt_function_error_t ml\nnabla\nnabla_c_runtime\exec_slice(f)
+  observed :ml.nnabla\nnabla_c_runtime\rt_function_error_t ml.nnabla\nnabla_c_runtime\exec_slice(f)
   matched :int (observed = expectedStatus)
   ```
 
@@ -587,14 +587,14 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_split`](../../docs/core_catalog/bindings/ml.lm2#L2900)
+- [`ml.nnabla\exec_split`](../../docs/core_catalog/bindings/ml.lm2#L2900)
 
   Exec Split
 
   **Call shape [`exec_split`](../../docs/core_catalog/bindings/ml.lm2#L2900):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_split(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_split(input_f)
   ```
 
   **C implementation:** [split.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fsplit.c&lang=en#line-81)
@@ -607,14 +607,14 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_stack`](../../docs/core_catalog/bindings/ml.lm2#L2906)
+- [`ml.nnabla\exec_stack`](../../docs/core_catalog/bindings/ml.lm2#L2906)
 
   Exec Stack
 
   **Call shape [`exec_stack`](../../docs/core_catalog/bindings/ml.lm2#L2906):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_stack(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_stack(input_f)
   ```
 
   **C implementation:** [stack.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fstack.c&lang=en#line-78)
@@ -627,14 +627,14 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_transpose`](../../docs/core_catalog/bindings/ml.lm2#L2942)
+- [`ml.nnabla\exec_transpose`](../../docs/core_catalog/bindings/ml.lm2#L2942)
 
   Exec Transpose
 
   **Call shape [`exec_transpose`](../../docs/core_catalog/bindings/ml.lm2#L2942):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_transpose(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_transpose(input_f)
   ```
 
   **C implementation:** [transpose.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Ftranspose.c&lang=en#line-105)
@@ -647,14 +647,14 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_concatenate_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3038)
+- [`ml.nnabla\free_concatenate_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3038)
 
   Free Concatenate local context
 
   **Call shape [`free_concatenate_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3038):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_concatenate_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_concatenate_local_context(input_f)
   ```
 
   **C implementation:** [concatenate.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fconcatenate.c&lang=en#line-83)
@@ -667,14 +667,14 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_pad_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3176)
+- [`ml.nnabla\free_pad_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3176)
 
   Free Pad local context
 
   **Call shape [`free_pad_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3176):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_pad_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_pad_local_context(input_f)
   ```
 
   **C implementation:** [pad.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fpad.c&lang=en#line-90)
@@ -687,14 +687,14 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_reshape_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3224)
+- [`ml.nnabla\free_reshape_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3224)
 
   Free Reshape local context
 
   **Call shape [`free_reshape_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3224):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_reshape_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_reshape_local_context(input_f)
   ```
 
   **C implementation:** [reshape.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Freshape.c&lang=en#line-83)
@@ -707,14 +707,14 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_split_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3272)
+- [`ml.nnabla\free_split_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3272)
 
   Free Split local context
 
   **Call shape [`free_split_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3272):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_split_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_split_local_context(input_f)
   ```
 
   **C implementation:** [split.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fsplit.c&lang=en#line-73)
@@ -727,14 +727,14 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_stack_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3278)
+- [`ml.nnabla\free_stack_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3278)
 
   Free Stack local context
 
   **Call shape [`free_stack_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3278):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_stack_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_stack_local_context(input_f)
   ```
 
   **C implementation:** [stack.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fstack.c&lang=en#line-70)
@@ -747,14 +747,14 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_transpose_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3314)
+- [`ml.nnabla\free_transpose_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3314)
 
   Free Transpose local context
 
   **Call shape [`free_transpose_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3314):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_transpose_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_transpose_local_context(input_f)
   ```
 
   **C implementation:** [transpose.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Ftranspose.c&lang=en#line-92)
@@ -778,14 +778,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 **Arguments:** `f` — `rt_function_t`: `inputs`/`outputs` describe tensors (`shape`, `type`, `data`), and `local_context` stores operation parameters. `allocate_*` prepares workspace, `exec_*` computes outputs, `free_*` releases workspace.
 
-- [`ml\nnabla\allocate_abs_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2210)
+- [`ml.nnabla\allocate_abs_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2210)
 
   @}
 
   **Call shape [`allocate_abs_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2210):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_abs_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_abs_local_context(input_f)
   ```
 
   <details>
@@ -805,14 +805,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\allocate_add2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2216)
+- [`ml.nnabla\allocate_add2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2216)
 
   Allocate Add2 local context
 
   **Call shape [`allocate_add2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2216):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_add2_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_add2_local_context(input_f)
   ```
 
   <details>
@@ -832,14 +832,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\allocate_add_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2222)
+- [`ml.nnabla\allocate_add_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2222)
 
   Allocate AddScalar local context
 
   **Call shape [`allocate_add_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2222):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_add_scalar_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_add_scalar_local_context(input_f)
   ```
 
   <details>
@@ -859,14 +859,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\allocate_div2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2324)
+- [`ml.nnabla\allocate_div2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2324)
 
   Allocate Div2 local context
 
   **Call shape [`allocate_div2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2324):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_div2_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_div2_local_context(input_f)
   ```
 
   <details>
@@ -886,14 +886,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\allocate_exp_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2342)
+- [`ml.nnabla\allocate_exp_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2342)
 
   @}
 
   **Call shape [`allocate_exp_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2342):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_exp_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_exp_local_context(input_f)
   ```
 
   <details>
@@ -913,14 +913,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\allocate_log_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2366)
+- [`ml.nnabla\allocate_log_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2366)
 
   @}
 
   **Call shape [`allocate_log_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2366):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_log_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_log_local_context(input_f)
   ```
 
   <details>
@@ -940,14 +940,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\allocate_maximum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2390)
+- [`ml.nnabla\allocate_maximum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2390)
 
   @}
 
   **Call shape [`allocate_maximum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2390):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_maximum2_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_maximum2_local_context(input_f)
   ```
 
   <details>
@@ -967,14 +967,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\allocate_maximum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2396)
+- [`ml.nnabla\allocate_maximum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2396)
 
   Allocate MaximumScalar local context
 
   **Call shape [`allocate_maximum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2396):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_maximum_scalar_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_maximum_scalar_local_context(input_f)
   ```
 
   <details>
@@ -994,14 +994,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\allocate_minimum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2408)
+- [`ml.nnabla\allocate_minimum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2408)
 
   @}
 
   **Call shape [`allocate_minimum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2408):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_minimum2_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_minimum2_local_context(input_f)
   ```
 
   <details>
@@ -1021,14 +1021,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\allocate_minimum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2414)
+- [`ml.nnabla\allocate_minimum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2414)
 
   Allocate MinimumScalar local context
 
   **Call shape [`allocate_minimum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2414):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_minimum_scalar_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_minimum_scalar_local_context(input_f)
   ```
 
   <details>
@@ -1048,14 +1048,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\allocate_mul2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2420)
+- [`ml.nnabla\allocate_mul2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2420)
 
   Allocate Mul2 local context
 
   **Call shape [`allocate_mul2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2420):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_mul2_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_mul2_local_context(input_f)
   ```
 
   <details>
@@ -1075,14 +1075,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\allocate_mul_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2426)
+- [`ml.nnabla\allocate_mul_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2426)
 
   Allocate MulScalar local context
 
   **Call shape [`allocate_mul_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2426):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_mul_scalar_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_mul_scalar_local_context(input_f)
   ```
 
   <details>
@@ -1102,14 +1102,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\allocate_pow2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2438)
+- [`ml.nnabla\allocate_pow2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2438)
 
   Allocate Pow2 local context
 
   **Call shape [`allocate_pow2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2438):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_pow2_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_pow2_local_context(input_f)
   ```
 
   <details>
@@ -1129,14 +1129,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\allocate_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2444)
+- [`ml.nnabla\allocate_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2444)
 
   Allocate PowScalar local context
 
   **Call shape [`allocate_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2444):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_pow_scalar_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_pow_scalar_local_context(input_f)
   ```
 
   <details>
@@ -1156,14 +1156,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\allocate_r_div_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2456)
+- [`ml.nnabla\allocate_r_div_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2456)
 
   Allocate RDivScalar local context
 
   **Call shape [`allocate_r_div_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2456):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_r_div_scalar_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_r_div_scalar_local_context(input_f)
   ```
 
   <details>
@@ -1183,14 +1183,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\allocate_r_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2462)
+- [`ml.nnabla\allocate_r_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2462)
 
   Allocate RPowScalar local context
 
   **Call shape [`allocate_r_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2462):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_r_pow_scalar_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_r_pow_scalar_local_context(input_f)
   ```
 
   <details>
@@ -1210,14 +1210,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\allocate_r_sub_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2468)
+- [`ml.nnabla\allocate_r_sub_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2468)
 
   Allocate RSubScalar local context
 
   **Call shape [`allocate_r_sub_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2468):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_r_sub_scalar_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_r_sub_scalar_local_context(input_f)
   ```
 
   <details>
@@ -1237,14 +1237,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\allocate_round_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2486)
+- [`ml.nnabla\allocate_round_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2486)
 
   @}
 
   **Call shape [`allocate_round_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2486):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_round_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_round_local_context(input_f)
   ```
 
   <details>
@@ -1264,14 +1264,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\allocate_sign_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2510)
+- [`ml.nnabla\allocate_sign_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2510)
 
   Allocate Sign local context
 
   **Call shape [`allocate_sign_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2510):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_sign_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_sign_local_context(input_f)
   ```
 
   <details>
@@ -1291,14 +1291,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\allocate_sub2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2540)
+- [`ml.nnabla\allocate_sub2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2540)
 
   Allocate Sub2 local context
 
   **Call shape [`allocate_sub2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2540):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_sub2_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_sub2_local_context(input_f)
   ```
 
   <details>
@@ -1318,14 +1318,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_abs`](../../docs/core_catalog/bindings/ml.lm2#L2582)
+- [`ml.nnabla\exec_abs`](../../docs/core_catalog/bindings/ml.lm2#L2582)
 
   Exec Abs
 
   **Call shape [`exec_abs`](../../docs/core_catalog/bindings/ml.lm2#L2582):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_abs(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_abs(input_f)
   ```
 
   <a id="worked-capi_7086e769364ea4bd"></a>
@@ -1334,7 +1334,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   Call `exec_abs` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :ml\nnabla\nnabla_c_runtime\rt_function_error_t ml\nnabla\nnabla_c_runtime\exec_abs(f)
+  observed :ml.nnabla\nnabla_c_runtime\rt_function_error_t ml.nnabla\nnabla_c_runtime\exec_abs(f)
   matched :int (observed = expectedStatus)
   ```
 
@@ -1350,14 +1350,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_add2`](../../docs/core_catalog/bindings/ml.lm2#L2588)
+- [`ml.nnabla\exec_add2`](../../docs/core_catalog/bindings/ml.lm2#L2588)
 
   Exec Add2
 
   **Call shape [`exec_add2`](../../docs/core_catalog/bindings/ml.lm2#L2588):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_add2(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_add2(input_f)
   ```
 
   **C implementation:** [add2.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fadd2.c&lang=en#line-80)
@@ -1370,14 +1370,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_add_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2594)
+- [`ml.nnabla\exec_add_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2594)
 
   Exec AddScalar
 
   **Call shape [`exec_add_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2594):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_add_scalar(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_add_scalar(input_f)
   ```
 
   **C implementation:** [add_scalar.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fadd_scalar.c&lang=en#line-69)
@@ -1390,14 +1390,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_div2`](../../docs/core_catalog/bindings/ml.lm2#L2696)
+- [`ml.nnabla\exec_div2`](../../docs/core_catalog/bindings/ml.lm2#L2696)
 
   Exec Div2
 
   **Call shape [`exec_div2`](../../docs/core_catalog/bindings/ml.lm2#L2696):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_div2(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_div2(input_f)
   ```
 
   **C implementation:** [div2.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fdiv2.c&lang=en#line-78)
@@ -1410,14 +1410,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_exp`](../../docs/core_catalog/bindings/ml.lm2#L2714)
+- [`ml.nnabla\exec_exp`](../../docs/core_catalog/bindings/ml.lm2#L2714)
 
   Exec Exp
 
   **Call shape [`exec_exp`](../../docs/core_catalog/bindings/ml.lm2#L2714):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_exp(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_exp(input_f)
   ```
 
   **C implementation:** [exp.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Fexp.c&lang=en#line-81)
@@ -1430,14 +1430,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_log`](../../docs/core_catalog/bindings/ml.lm2#L2738)
+- [`ml.nnabla\exec_log`](../../docs/core_catalog/bindings/ml.lm2#L2738)
 
   Exec Log
 
   **Call shape [`exec_log`](../../docs/core_catalog/bindings/ml.lm2#L2738):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_log(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_log(input_f)
   ```
 
   **C implementation:** [log.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Flog.c&lang=en#line-80)
@@ -1450,14 +1450,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_maximum2`](../../docs/core_catalog/bindings/ml.lm2#L2762)
+- [`ml.nnabla\exec_maximum2`](../../docs/core_catalog/bindings/ml.lm2#L2762)
 
   Exec Maximum2
 
   **Call shape [`exec_maximum2`](../../docs/core_catalog/bindings/ml.lm2#L2762):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_maximum2(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_maximum2(input_f)
   ```
 
   **C implementation:** [maximum2.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Flogical%2Fmaximum2.c&lang=en#line-58)
@@ -1470,14 +1470,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_maximum_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2768)
+- [`ml.nnabla\exec_maximum_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2768)
 
   Exec MaximumScalar
 
   **Call shape [`exec_maximum_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2768):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_maximum_scalar(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_maximum_scalar(input_f)
   ```
 
   **C implementation:** [maximum_scalar.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Flogical%2Fmaximum_scalar.c&lang=en#line-56)
@@ -1490,14 +1490,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_minimum2`](../../docs/core_catalog/bindings/ml.lm2#L2780)
+- [`ml.nnabla\exec_minimum2`](../../docs/core_catalog/bindings/ml.lm2#L2780)
 
   Exec Minimum2
 
   **Call shape [`exec_minimum2`](../../docs/core_catalog/bindings/ml.lm2#L2780):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_minimum2(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_minimum2(input_f)
   ```
 
   **C implementation:** [minimum2.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Flogical%2Fminimum2.c&lang=en#line-58)
@@ -1510,14 +1510,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_minimum_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2786)
+- [`ml.nnabla\exec_minimum_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2786)
 
   Exec MinimumScalar
 
   **Call shape [`exec_minimum_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2786):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_minimum_scalar(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_minimum_scalar(input_f)
   ```
 
   **C implementation:** [minimum_scalar.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Flogical%2Fminimum_scalar.c&lang=en#line-56)
@@ -1530,14 +1530,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_mul2`](../../docs/core_catalog/bindings/ml.lm2#L2792)
+- [`ml.nnabla\exec_mul2`](../../docs/core_catalog/bindings/ml.lm2#L2792)
 
   Exec Mul2
 
   **Call shape [`exec_mul2`](../../docs/core_catalog/bindings/ml.lm2#L2792):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_mul2(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_mul2(input_f)
   ```
 
   **C implementation:** [mul2.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fmul2.c&lang=en#line-79)
@@ -1550,14 +1550,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_mul_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2798)
+- [`ml.nnabla\exec_mul_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2798)
 
   Exec MulScalar
 
   **Call shape [`exec_mul_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2798):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_mul_scalar(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_mul_scalar(input_f)
   ```
 
   **C implementation:** [mul_scalar.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fmul_scalar.c&lang=en#line-74)
@@ -1570,14 +1570,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_pow2`](../../docs/core_catalog/bindings/ml.lm2#L2810)
+- [`ml.nnabla\exec_pow2`](../../docs/core_catalog/bindings/ml.lm2#L2810)
 
   Exec Pow2
 
   **Call shape [`exec_pow2`](../../docs/core_catalog/bindings/ml.lm2#L2810):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_pow2(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_pow2(input_f)
   ```
 
   **C implementation:** [pow2.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fpow2.c&lang=en#line-58)
@@ -1590,14 +1590,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_pow_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2816)
+- [`ml.nnabla\exec_pow_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2816)
 
   Exec PowScalar
 
   **Call shape [`exec_pow_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2816):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_pow_scalar(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_pow_scalar(input_f)
   ```
 
   **C implementation:** [pow_scalar.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fpow_scalar.c&lang=en#line-56)
@@ -1610,14 +1610,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_r_div_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2828)
+- [`ml.nnabla\exec_r_div_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2828)
 
   Exec RDivScalar
 
   **Call shape [`exec_r_div_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2828):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_r_div_scalar(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_r_div_scalar(input_f)
   ```
 
   **C implementation:** [r_div_scalar.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fr_div_scalar.c&lang=en#line-56)
@@ -1630,14 +1630,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_r_pow_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2834)
+- [`ml.nnabla\exec_r_pow_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2834)
 
   Exec RPowScalar
 
   **Call shape [`exec_r_pow_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2834):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_r_pow_scalar(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_r_pow_scalar(input_f)
   ```
 
   **C implementation:** [r_pow_scalar.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fr_pow_scalar.c&lang=en#line-56)
@@ -1650,14 +1650,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_r_sub_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2840)
+- [`ml.nnabla\exec_r_sub_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2840)
 
   Exec RSubScalar
 
   **Call shape [`exec_r_sub_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2840):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_r_sub_scalar(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_r_sub_scalar(input_f)
   ```
 
   **C implementation:** [r_sub_scalar.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fr_sub_scalar.c&lang=en#line-56)
@@ -1670,14 +1670,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_round`](../../docs/core_catalog/bindings/ml.lm2#L2858)
+- [`ml.nnabla\exec_round`](../../docs/core_catalog/bindings/ml.lm2#L2858)
 
   Exec Round
 
   **Call shape [`exec_round`](../../docs/core_catalog/bindings/ml.lm2#L2858):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_round(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_round(input_f)
   ```
 
   **C implementation:** [round.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Fround.c&lang=en#line-80)
@@ -1690,14 +1690,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_sign`](../../docs/core_catalog/bindings/ml.lm2#L2882)
+- [`ml.nnabla\exec_sign`](../../docs/core_catalog/bindings/ml.lm2#L2882)
 
   Exec Sign
 
   **Call shape [`exec_sign`](../../docs/core_catalog/bindings/ml.lm2#L2882):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_sign(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_sign(input_f)
   ```
 
   **C implementation:** [sign.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Flogical%2Fsign.c&lang=en#line-45)
@@ -1710,14 +1710,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_sub2`](../../docs/core_catalog/bindings/ml.lm2#L2912)
+- [`ml.nnabla\exec_sub2`](../../docs/core_catalog/bindings/ml.lm2#L2912)
 
   Exec Sub2
 
   **Call shape [`exec_sub2`](../../docs/core_catalog/bindings/ml.lm2#L2912):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_sub2(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_sub2(input_f)
   ```
 
   **C implementation:** [sub2.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fsub2.c&lang=en#line-79)
@@ -1730,14 +1730,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_abs_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2954)
+- [`ml.nnabla\free_abs_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2954)
 
   Free Abs local context
 
   **Call shape [`free_abs_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2954):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_abs_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_abs_local_context(input_f)
   ```
 
   **C implementation:** [abs.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Fabs.c&lang=en#line-77)
@@ -1750,14 +1750,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_add2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2960)
+- [`ml.nnabla\free_add2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2960)
 
   Free Add2 local context
 
   **Call shape [`free_add2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2960):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_add2_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_add2_local_context(input_f)
   ```
 
   **C implementation:** [add2.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fadd2.c&lang=en#line-75)
@@ -1770,14 +1770,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_add_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2966)
+- [`ml.nnabla\free_add_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2966)
 
   Free AddScalar local context
 
   **Call shape [`free_add_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2966):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_add_scalar_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_add_scalar_local_context(input_f)
   ```
 
   **C implementation:** [add_scalar.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fadd_scalar.c&lang=en#line-64)
@@ -1790,14 +1790,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_div2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3068)
+- [`ml.nnabla\free_div2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3068)
 
   Free Div2 local context
 
   **Call shape [`free_div2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3068):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_div2_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_div2_local_context(input_f)
   ```
 
   **C implementation:** [div2.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fdiv2.c&lang=en#line-73)
@@ -1810,14 +1810,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_exp_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3086)
+- [`ml.nnabla\free_exp_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3086)
 
   Free Exp local context
 
   **Call shape [`free_exp_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3086):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_exp_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_exp_local_context(input_f)
   ```
 
   **C implementation:** [exp.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Fexp.c&lang=en#line-76)
@@ -1830,14 +1830,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_log_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3110)
+- [`ml.nnabla\free_log_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3110)
 
   Free Log local context
 
   **Call shape [`free_log_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3110):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_log_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_log_local_context(input_f)
   ```
 
   **C implementation:** [log.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Flog.c&lang=en#line-75)
@@ -1850,14 +1850,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_maximum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3134)
+- [`ml.nnabla\free_maximum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3134)
 
   Free Maximum2 local context
 
   **Call shape [`free_maximum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3134):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_maximum2_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_maximum2_local_context(input_f)
   ```
 
   **C implementation:** [maximum2.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Flogical%2Fmaximum2.c&lang=en#line-53)
@@ -1870,14 +1870,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_maximum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3140)
+- [`ml.nnabla\free_maximum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3140)
 
   Free MaximumScalar local context
 
   **Call shape [`free_maximum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3140):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_maximum_scalar_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_maximum_scalar_local_context(input_f)
   ```
 
   **C implementation:** [maximum_scalar.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Flogical%2Fmaximum_scalar.c&lang=en#line-51)
@@ -1890,14 +1890,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_minimum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3152)
+- [`ml.nnabla\free_minimum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3152)
 
   Free Minimum2 local context
 
   **Call shape [`free_minimum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3152):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_minimum2_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_minimum2_local_context(input_f)
   ```
 
   **C implementation:** [minimum2.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Flogical%2Fminimum2.c&lang=en#line-53)
@@ -1910,14 +1910,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_minimum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3158)
+- [`ml.nnabla\free_minimum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3158)
 
   Free MinimumScalar local context
 
   **Call shape [`free_minimum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3158):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_minimum_scalar_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_minimum_scalar_local_context(input_f)
   ```
 
   **C implementation:** [minimum_scalar.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Flogical%2Fminimum_scalar.c&lang=en#line-51)
@@ -1930,14 +1930,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_mul2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3164)
+- [`ml.nnabla\free_mul2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3164)
 
   Free Mul2 local context
 
   **Call shape [`free_mul2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3164):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_mul2_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_mul2_local_context(input_f)
   ```
 
   **C implementation:** [mul2.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fmul2.c&lang=en#line-74)
@@ -1950,14 +1950,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_mul_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3170)
+- [`ml.nnabla\free_mul_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3170)
 
   Free MulScalar local context
 
   **Call shape [`free_mul_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3170):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_mul_scalar_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_mul_scalar_local_context(input_f)
   ```
 
   **C implementation:** [mul_scalar.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fmul_scalar.c&lang=en#line-69)
@@ -1970,14 +1970,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_pow2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3182)
+- [`ml.nnabla\free_pow2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3182)
 
   Free Pow2 local context
 
   **Call shape [`free_pow2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3182):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_pow2_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_pow2_local_context(input_f)
   ```
 
   **C implementation:** [pow2.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fpow2.c&lang=en#line-53)
@@ -1990,14 +1990,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3188)
+- [`ml.nnabla\free_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3188)
 
   Free PowScalar local context
 
   **Call shape [`free_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3188):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_pow_scalar_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_pow_scalar_local_context(input_f)
   ```
 
   **C implementation:** [pow_scalar.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fpow_scalar.c&lang=en#line-51)
@@ -2010,14 +2010,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_r_div_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3200)
+- [`ml.nnabla\free_r_div_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3200)
 
   Free RDivScalar local context
 
   **Call shape [`free_r_div_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3200):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_r_div_scalar_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_r_div_scalar_local_context(input_f)
   ```
 
   **C implementation:** [r_div_scalar.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fr_div_scalar.c&lang=en#line-51)
@@ -2030,14 +2030,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_r_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3206)
+- [`ml.nnabla\free_r_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3206)
 
   Free RPowScalar local context
 
   **Call shape [`free_r_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3206):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_r_pow_scalar_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_r_pow_scalar_local_context(input_f)
   ```
 
   **C implementation:** [r_pow_scalar.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fr_pow_scalar.c&lang=en#line-51)
@@ -2050,14 +2050,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_r_sub_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3212)
+- [`ml.nnabla\free_r_sub_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3212)
 
   Free RSubScalar local context
 
   **Call shape [`free_r_sub_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3212):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_r_sub_scalar_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_r_sub_scalar_local_context(input_f)
   ```
 
   **C implementation:** [r_sub_scalar.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fr_sub_scalar.c&lang=en#line-51)
@@ -2070,14 +2070,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_round_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3230)
+- [`ml.nnabla\free_round_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3230)
 
   Free Round local context
 
   **Call shape [`free_round_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3230):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_round_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_round_local_context(input_f)
   ```
 
   **C implementation:** [round.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Fround.c&lang=en#line-75)
@@ -2090,14 +2090,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_sign_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3254)
+- [`ml.nnabla\free_sign_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3254)
 
   Free Sign local context
 
   **Call shape [`free_sign_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3254):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_sign_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_sign_local_context(input_f)
   ```
 
   **C implementation:** [sign.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Flogical%2Fsign.c&lang=en#line-40)
@@ -2110,14 +2110,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_sub2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3284)
+- [`ml.nnabla\free_sub2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3284)
 
   Free Sub2 local context
 
   **Call shape [`free_sub2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3284):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_sub2_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_sub2_local_context(input_f)
   ```
 
   **C implementation:** [sub2.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fsub2.c&lang=en#line-74)
@@ -2135,14 +2135,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 **Arguments:** `f` — `rt_function_t`: `inputs`/`outputs` describe tensors (`shape`, `type`, `data`), and `local_context` stores operation parameters. `allocate_*` prepares workspace, `exec_*` computes outputs, `free_*` releases workspace.
 
-- [`ml\nnabla\allocate_batch_matmul_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2240)
+- [`ml.nnabla\allocate_batch_matmul_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2240)
 
   Allocate BatchMatmul local context
 
   **Call shape [`allocate_batch_matmul_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2240):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_batch_matmul_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_batch_matmul_local_context(input_f)
   ```
 
   <details>
@@ -2162,14 +2162,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_batch_matmul`](../../docs/core_catalog/bindings/ml.lm2#L2612)
+- [`ml.nnabla\exec_batch_matmul`](../../docs/core_catalog/bindings/ml.lm2#L2612)
 
   Exec BatchMatmul
 
   **Call shape [`exec_batch_matmul`](../../docs/core_catalog/bindings/ml.lm2#L2612):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_batch_matmul(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_batch_matmul(input_f)
   ```
 
   <a id="worked-capi_1af3c3f7fbccb42f"></a>
@@ -2178,7 +2178,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   Call `exec_batch_matmul` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :ml\nnabla\nnabla_c_runtime\rt_function_error_t ml\nnabla\nnabla_c_runtime\exec_batch_matmul(f)
+  observed :ml.nnabla\nnabla_c_runtime\rt_function_error_t ml.nnabla\nnabla_c_runtime\exec_batch_matmul(f)
   matched :int (observed = expectedStatus)
   ```
 
@@ -2194,14 +2194,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_batch_matmul_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2984)
+- [`ml.nnabla\free_batch_matmul_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2984)
 
   Free BatchMatmul local context
 
   **Call shape [`free_batch_matmul_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2984):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_batch_matmul_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_batch_matmul_local_context(input_f)
   ```
 
   **C implementation:** [batch_matmul.c:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Fbatch_matmul.c&lang=en#line-110)
@@ -2219,14 +2219,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 **Arguments:** `f` — `rt_function_t`: `inputs`/`outputs` describe tensors (`shape`, `type`, `data`), and `local_context` stores operation parameters. `allocate_*` prepares workspace, `exec_*` computes outputs, `free_*` releases workspace.
 
-- [`ml\nnabla\allocate_batch_normalization_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2246)
+- [`ml.nnabla\allocate_batch_normalization_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2246)
 
   Allocate BatchNormalization local context
 
   **Call shape [`allocate_batch_normalization_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2246):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_batch_normalization_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_batch_normalization_local_context(input_f)
   ```
 
   <details>
@@ -2246,14 +2246,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_batch_normalization`](../../docs/core_catalog/bindings/ml.lm2#L2618)
+- [`ml.nnabla\exec_batch_normalization`](../../docs/core_catalog/bindings/ml.lm2#L2618)
 
   Exec BatchNormalization
 
   **Call shape [`exec_batch_normalization`](../../docs/core_catalog/bindings/ml.lm2#L2618):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_batch_normalization(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_batch_normalization(input_f)
   ```
 
   <a id="worked-capi_1c38ae42c07e6d5a"></a>
@@ -2262,7 +2262,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   Call `exec_batch_normalization` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :ml\nnabla\nnabla_c_runtime\rt_function_error_t ml\nnabla\nnabla_c_runtime\exec_batch_normalization(f)
+  observed :ml.nnabla\nnabla_c_runtime\rt_function_error_t ml.nnabla\nnabla_c_runtime\exec_batch_normalization(f)
   matched :int (observed = expectedStatus)
   ```
 
@@ -2278,14 +2278,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_batch_normalization_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2990)
+- [`ml.nnabla\free_batch_normalization_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2990)
 
   Free BatchNormalization local context
 
   **Call shape [`free_batch_normalization_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2990):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_batch_normalization_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_batch_normalization_local_context(input_f)
   ```
 
   **C implementation:** [batch_normalization.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fnormalization%2Fbatch_normalization.c&lang=en#line-94)
@@ -2303,14 +2303,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 **Arguments:** `f` — `rt_function_t`: `inputs`/`outputs` describe tensors (`shape`, `type`, `data`), and `local_context` stores operation parameters. `allocate_*` prepares workspace, `exec_*` computes outputs, `free_*` releases workspace.
 
-- [`ml\nnabla\allocate_mean_subtraction_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2402)
+- [`ml.nnabla\allocate_mean_subtraction_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2402)
 
   Allocate MeanSubtraction local context
 
   **Call shape [`allocate_mean_subtraction_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2402):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_mean_subtraction_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_mean_subtraction_local_context(input_f)
   ```
 
   <details>
@@ -2330,14 +2330,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_mean_subtraction`](../../docs/core_catalog/bindings/ml.lm2#L2774)
+- [`ml.nnabla\exec_mean_subtraction`](../../docs/core_catalog/bindings/ml.lm2#L2774)
 
   Exec MeanSubtraction
 
   **Call shape [`exec_mean_subtraction`](../../docs/core_catalog/bindings/ml.lm2#L2774):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_mean_subtraction(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_mean_subtraction(input_f)
   ```
 
   <a id="worked-capi_b63a70e5b2148838"></a>
@@ -2346,7 +2346,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   Call `exec_mean_subtraction` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :ml\nnabla\nnabla_c_runtime\rt_function_error_t ml\nnabla\nnabla_c_runtime\exec_mean_subtraction(f)
+  observed :ml.nnabla\nnabla_c_runtime\rt_function_error_t ml.nnabla\nnabla_c_runtime\exec_mean_subtraction(f)
   matched :int (observed = expectedStatus)
   ```
 
@@ -2370,14 +2370,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_mean_subtraction_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3146)
+- [`ml.nnabla\free_mean_subtraction_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3146)
 
   Free MeanSubtraction local context
 
   **Call shape [`free_mean_subtraction_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3146):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_mean_subtraction_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_mean_subtraction_local_context(input_f)
   ```
 
   **C implementation:** [mean_subtraction.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fnormalization%2Fmean_subtraction.c&lang=en#line-53)
@@ -2395,14 +2395,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 **Arguments:** `f` — `rt_function_t`: `inputs`/`outputs` describe tensors (`shape`, `type`, `data`), and `local_context` stores operation parameters. `allocate_*` prepares workspace, `exec_*` computes outputs, `free_*` releases workspace.
 
-- [`ml\nnabla\allocate_sum_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2546)
+- [`ml.nnabla\allocate_sum_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2546)
 
   Allocate Sum local context
 
   **Call shape [`allocate_sum_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2546):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_sum_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_sum_local_context(input_f)
   ```
 
   <details>
@@ -2422,14 +2422,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_sum`](../../docs/core_catalog/bindings/ml.lm2#L2918)
+- [`ml.nnabla\exec_sum`](../../docs/core_catalog/bindings/ml.lm2#L2918)
 
   Exec Sum
 
   **Call shape [`exec_sum`](../../docs/core_catalog/bindings/ml.lm2#L2918):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_sum(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_sum(input_f)
   ```
 
   <a id="worked-capi_a05a946e247687a2"></a>
@@ -2438,7 +2438,7 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   Call `exec_sum` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :ml\nnabla\nnabla_c_runtime\rt_function_error_t ml\nnabla\nnabla_c_runtime\exec_sum(f)
+  observed :ml.nnabla\nnabla_c_runtime\rt_function_error_t ml.nnabla\nnabla_c_runtime\exec_sum(f)
   matched :int (observed = expectedStatus)
   ```
 
@@ -2454,14 +2454,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_sum_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3290)
+- [`ml.nnabla\free_sum_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3290)
 
   Free Sum local context
 
   **Call shape [`free_sum_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3290):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_sum_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_sum_local_context(input_f)
   ```
 
   **C implementation:** [sum.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Freduction%2Fsum.c&lang=en#line-76)
@@ -2485,14 +2485,14 @@ An activation transforms a neuron or layer output. During training, its derivati
 
 **Arguments:** `f` — `rt_function_t`: `inputs`/`outputs` describe tensors (`shape`, `type`, `data`), and `local_context` stores operation parameters. `allocate_*` prepares workspace, `exec_*` computes outputs, `free_*` releases workspace.
 
-- [`ml\nnabla\allocate_binary_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2264)
+- [`ml.nnabla\allocate_binary_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2264)
 
   @}
 
   **Call shape [`allocate_binary_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2264):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_binary_sigmoid_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_binary_sigmoid_local_context(input_f)
   ```
 
   <details>
@@ -2516,14 +2516,14 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\allocate_binary_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2270)
+- [`ml.nnabla\allocate_binary_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2270)
 
   @}
 
   **Call shape [`allocate_binary_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2270):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_binary_tanh_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_binary_tanh_local_context(input_f)
   ```
 
   <details>
@@ -2543,14 +2543,14 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\allocate_crelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2306)
+- [`ml.nnabla\allocate_crelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2306)
 
   Allocate CReLU local context
 
   **Call shape [`allocate_crelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2306):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_crelu_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_crelu_local_context(input_f)
   ```
 
   <details>
@@ -2570,14 +2570,14 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\allocate_leaky_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2360)
+- [`ml.nnabla\allocate_leaky_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2360)
 
   Allocate LeakyReLU local context
 
   **Call shape [`allocate_leaky_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2360):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_leaky_relu_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_leaky_relu_local_context(input_f)
   ```
 
   <details>
@@ -2597,14 +2597,14 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\allocate_prelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2450)
+- [`ml.nnabla\allocate_prelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2450)
 
   Allocate PReLU local context
 
   **Call shape [`allocate_prelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2450):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_prelu_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_prelu_local_context(input_f)
   ```
 
   <details>
@@ -2624,14 +2624,14 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\allocate_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2474)
+- [`ml.nnabla\allocate_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2474)
 
   Allocate ReLU local context
 
   **Call shape [`allocate_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2474):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_relu_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_relu_local_context(input_f)
   ```
 
   <details>
@@ -2651,14 +2651,14 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\allocate_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2504)
+- [`ml.nnabla\allocate_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2504)
 
   @}
 
   **Call shape [`allocate_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2504):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_sigmoid_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_sigmoid_local_context(input_f)
   ```
 
   <details>
@@ -2682,14 +2682,14 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\allocate_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2564)
+- [`ml.nnabla\allocate_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2564)
 
   @}
 
   **Call shape [`allocate_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2564):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_tanh_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_tanh_local_context(input_f)
   ```
 
   <details>
@@ -2709,14 +2709,14 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_binary_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L2636)
+- [`ml.nnabla\exec_binary_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L2636)
 
   Exec BinarySigmoid
 
   **Call shape [`exec_binary_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L2636):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_binary_sigmoid(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_binary_sigmoid(input_f)
   ```
 
   **C implementation:** [binary_sigmoid.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fquantization%2Fbinary_sigmoid.c&lang=en#line-76)
@@ -2729,14 +2729,14 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_binary_tanh`](../../docs/core_catalog/bindings/ml.lm2#L2642)
+- [`ml.nnabla\exec_binary_tanh`](../../docs/core_catalog/bindings/ml.lm2#L2642)
 
   Exec BinaryTanh
 
   **Call shape [`exec_binary_tanh`](../../docs/core_catalog/bindings/ml.lm2#L2642):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_binary_tanh(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_binary_tanh(input_f)
   ```
 
   **C implementation:** [binary_tanh.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fquantization%2Fbinary_tanh.c&lang=en#line-76)
@@ -2749,14 +2749,14 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_crelu`](../../docs/core_catalog/bindings/ml.lm2#L2678)
+- [`ml.nnabla\exec_crelu`](../../docs/core_catalog/bindings/ml.lm2#L2678)
 
   Exec CReLU
 
   **Call shape [`exec_crelu`](../../docs/core_catalog/bindings/ml.lm2#L2678):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_crelu(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_crelu(input_f)
   ```
 
   <details>
@@ -2778,14 +2778,14 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_leaky_relu`](../../docs/core_catalog/bindings/ml.lm2#L2732)
+- [`ml.nnabla\exec_leaky_relu`](../../docs/core_catalog/bindings/ml.lm2#L2732)
 
   Exec LeakyReLU
 
   **Call shape [`exec_leaky_relu`](../../docs/core_catalog/bindings/ml.lm2#L2732):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_leaky_relu(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_leaky_relu(input_f)
   ```
 
   **C implementation:** [leakyrelu.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fleakyrelu.c&lang=en#line-62)
@@ -2798,14 +2798,14 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_prelu`](../../docs/core_catalog/bindings/ml.lm2#L2822)
+- [`ml.nnabla\exec_prelu`](../../docs/core_catalog/bindings/ml.lm2#L2822)
 
   Exec PReLU
 
   **Call shape [`exec_prelu`](../../docs/core_catalog/bindings/ml.lm2#L2822):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_prelu(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_prelu(input_f)
   ```
 
   **C implementation:** [prelu.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fprelu.c&lang=en#line-86)
@@ -2818,14 +2818,14 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_relu`](../../docs/core_catalog/bindings/ml.lm2#L2846)
+- [`ml.nnabla\exec_relu`](../../docs/core_catalog/bindings/ml.lm2#L2846)
 
   Exec ReLU
 
   **Call shape [`exec_relu`](../../docs/core_catalog/bindings/ml.lm2#L2846):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_relu(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_relu(input_f)
   ```
 
   <a id="worked-capi_042a9c4f38cc5ef9"></a>
@@ -2834,7 +2834,7 @@ An activation transforms a neuron or layer output. During training, its derivati
   Call `exec_relu` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :ml\nnabla\nnabla_c_runtime\rt_function_error_t ml\nnabla\nnabla_c_runtime\exec_relu(f)
+  observed :ml.nnabla\nnabla_c_runtime\rt_function_error_t ml.nnabla\nnabla_c_runtime\exec_relu(f)
   matched :int (observed = expectedStatus)
   ```
 
@@ -2883,7 +2883,7 @@ An activation transforms a neuron or layer output. During training, its derivati
               inputs := [@input]
               outputs := [@output]
           NnablaNative\ReluContext: local
-          operation :ml\nnabla\nnabla_c_runtime\rt_function_t
+          operation :ml.nnabla\nnabla_c_runtime\rt_function_t
           Standard\memset(@local 0 sizeof(local))
           Standard\memset(@operation 0 sizeof(operation))
           operation\num_of_inputs := 1
@@ -2891,13 +2891,13 @@ An activation transforms a neuron or layer output. During training, its derivati
           operation\num_of_outputs := 1
           operation\outputs := @outputs[0]
           operation\local_context := @local
-          Standard\assert(ml\nnabla\allocate_relu_local_context(@operation) = NnablaNative\success())
-          Standard\assert(ml\nnabla\exec_relu(@operation) = NnablaNative\success())
+          Standard\assert(ml.nnabla\allocate_relu_local_context(@operation) = NnablaNative\success())
+          Standard\assert(ml.nnabla\exec_relu(@operation) = NnablaNative\success())
           i :int 0
           while: i < 4
               Standard\assert(result[i] = expected[i])
               i := i + 1
-          Standard\assert(ml\nnabla\free_relu_local_context(@operation) = NnablaNative\success())
+          Standard\assert(ml.nnabla\free_relu_local_context(@operation) = NnablaNative\success())
           Standard\puts("NNabla ReLU = [0, 0, 3, 0]")
           return: 0
   ```
@@ -2906,14 +2906,14 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_relu_tensor.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_relu_tensor.lm3&lang=en&ref=main#line-1)
 
-- [`ml\nnabla\exec_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L2876)
+- [`ml.nnabla\exec_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L2876)
 
   Exec Sigmoid
 
   **Call shape [`exec_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L2876):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_sigmoid(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_sigmoid(input_f)
   ```
 
   **C implementation:** [sigmoid.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fsigmoid.c&lang=en#line-83)
@@ -2926,14 +2926,14 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_tanh`](../../docs/core_catalog/bindings/ml.lm2#L2936)
+- [`ml.nnabla\exec_tanh`](../../docs/core_catalog/bindings/ml.lm2#L2936)
 
   Exec Tanh
 
   **Call shape [`exec_tanh`](../../docs/core_catalog/bindings/ml.lm2#L2936):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_tanh(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_tanh(input_f)
   ```
 
   **C implementation:** [tanh.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Ftanh.c&lang=en#line-77)
@@ -2946,14 +2946,14 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_binary_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3008)
+- [`ml.nnabla\free_binary_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3008)
 
   Free BinarySigmoid local context
 
   **Call shape [`free_binary_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3008):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_binary_sigmoid_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_binary_sigmoid_local_context(input_f)
   ```
 
   **C implementation:** [binary_sigmoid.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fquantization%2Fbinary_sigmoid.c&lang=en#line-71)
@@ -2966,14 +2966,14 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_binary_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3014)
+- [`ml.nnabla\free_binary_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3014)
 
   Free BinaryTanh local context
 
   **Call shape [`free_binary_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3014):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_binary_tanh_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_binary_tanh_local_context(input_f)
   ```
 
   **C implementation:** [binary_tanh.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fquantization%2Fbinary_tanh.c&lang=en#line-71)
@@ -2986,14 +2986,14 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_crelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3050)
+- [`ml.nnabla\free_crelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3050)
 
   Free CReLU local context
 
   **Call shape [`free_crelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3050):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_crelu_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_crelu_local_context(input_f)
   ```
 
   **C implementation:** [crelu.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fcrelu.c&lang=en#line-80)
@@ -3006,14 +3006,14 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_leaky_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3104)
+- [`ml.nnabla\free_leaky_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3104)
 
   Free LeakyReLU local context
 
   **Call shape [`free_leaky_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3104):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_leaky_relu_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_leaky_relu_local_context(input_f)
   ```
 
   **C implementation:** [leakyrelu.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fleakyrelu.c&lang=en#line-57)
@@ -3026,14 +3026,14 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_prelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3194)
+- [`ml.nnabla\free_prelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3194)
 
   Free PReLU local context
 
   **Call shape [`free_prelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3194):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_prelu_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_prelu_local_context(input_f)
   ```
 
   **C implementation:** [prelu.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fprelu.c&lang=en#line-76)
@@ -3046,14 +3046,14 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3218)
+- [`ml.nnabla\free_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3218)
 
   Free ReLU local context
 
   **Call shape [`free_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3218):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_relu_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_relu_local_context(input_f)
   ```
 
   **C implementation:** [relu.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Frelu.c&lang=en#line-90)
@@ -3066,14 +3066,14 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3248)
+- [`ml.nnabla\free_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3248)
 
   Free Sigmoid local context
 
   **Call shape [`free_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3248):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_sigmoid_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_sigmoid_local_context(input_f)
   ```
 
   **C implementation:** [sigmoid.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fsigmoid.c&lang=en#line-78)
@@ -3086,14 +3086,14 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3308)
+- [`ml.nnabla\free_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3308)
 
   Free Tanh local context
 
   **Call shape [`free_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3308):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_tanh_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_tanh_local_context(input_f)
   ```
 
   **C implementation:** [tanh.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Ftanh.c&lang=en#line-72)
@@ -3111,14 +3111,14 @@ An activation transforms a neuron or layer output. During training, its derivati
 
 **Arguments:** `f` — `rt_function_t`: `inputs`/`outputs` describe tensors (`shape`, `type`, `data`), and `local_context` stores operation parameters. `allocate_*` prepares workspace, `exec_*` computes outputs, `free_*` releases workspace.
 
-- [`ml\nnabla\allocate_celu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2288)
+- [`ml.nnabla\allocate_celu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2288)
 
   Allocate CELU local context
 
   **Call shape [`allocate_celu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2288):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_celu_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_celu_local_context(input_f)
   ```
 
   <details>
@@ -3138,14 +3138,14 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\allocate_elu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2336)
+- [`ml.nnabla\allocate_elu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2336)
 
   Allocate ELU local context
 
   **Call shape [`allocate_elu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2336):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_elu_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_elu_local_context(input_f)
   ```
 
   **C implementation:** [elu.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Felu.c&lang=en#line-26)
@@ -3158,14 +3158,14 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\allocate_selu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2492)
+- [`ml.nnabla\allocate_selu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2492)
 
   Allocate SELU local context
 
   **Call shape [`allocate_selu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2492):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_selu_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_selu_local_context(input_f)
   ```
 
   **C implementation:** [selu.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fselu.c&lang=en#line-26)
@@ -3178,14 +3178,14 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\allocate_swish_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2558)
+- [`ml.nnabla\allocate_swish_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2558)
 
   @}
 
   **Call shape [`allocate_swish_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2558):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_swish_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_swish_local_context(input_f)
   ```
 
   <details>
@@ -3205,14 +3205,14 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_celu`](../../docs/core_catalog/bindings/ml.lm2#L2660)
+- [`ml.nnabla\exec_celu`](../../docs/core_catalog/bindings/ml.lm2#L2660)
 
   Exec CELU
 
   **Call shape [`exec_celu`](../../docs/core_catalog/bindings/ml.lm2#L2660):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_celu(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_celu(input_f)
   ```
 
   <details>
@@ -3234,14 +3234,14 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_elu`](../../docs/core_catalog/bindings/ml.lm2#L2708)
+- [`ml.nnabla\exec_elu`](../../docs/core_catalog/bindings/ml.lm2#L2708)
 
   Exec ELU
 
   **Call shape [`exec_elu`](../../docs/core_catalog/bindings/ml.lm2#L2708):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_elu(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_elu(input_f)
   ```
 
   <a id="worked-capi_553420b88ae17257"></a>
@@ -3250,7 +3250,7 @@ An activation transforms a neuron or layer output. During training, its derivati
   Call `exec_elu` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :ml\nnabla\nnabla_c_runtime\rt_function_error_t ml\nnabla\nnabla_c_runtime\exec_elu(f)
+  observed :ml.nnabla\nnabla_c_runtime\rt_function_error_t ml.nnabla\nnabla_c_runtime\exec_elu(f)
   matched :int (observed = expectedStatus)
   ```
 
@@ -3266,14 +3266,14 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_selu`](../../docs/core_catalog/bindings/ml.lm2#L2864)
+- [`ml.nnabla\exec_selu`](../../docs/core_catalog/bindings/ml.lm2#L2864)
 
   Exec SELU
 
   **Call shape [`exec_selu`](../../docs/core_catalog/bindings/ml.lm2#L2864):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_selu(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_selu(input_f)
   ```
 
   **C implementation:** [selu.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fselu.c&lang=en#line-45)
@@ -3286,14 +3286,14 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_swish`](../../docs/core_catalog/bindings/ml.lm2#L2930)
+- [`ml.nnabla\exec_swish`](../../docs/core_catalog/bindings/ml.lm2#L2930)
 
   Exec Swish
 
   **Call shape [`exec_swish`](../../docs/core_catalog/bindings/ml.lm2#L2930):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_swish(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_swish(input_f)
   ```
 
   **C implementation:** [swish.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fswish.c&lang=en#line-82)
@@ -3306,14 +3306,14 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_celu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3032)
+- [`ml.nnabla\free_celu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3032)
 
   Free CELU local context
 
   **Call shape [`free_celu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3032):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_celu_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_celu_local_context(input_f)
   ```
 
   **C implementation:** [celu.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fcelu.c&lang=en#line-79)
@@ -3326,14 +3326,14 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_elu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3080)
+- [`ml.nnabla\free_elu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3080)
 
   Free ELU local context
 
   **Call shape [`free_elu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3080):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_elu_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_elu_local_context(input_f)
   ```
 
   **C implementation:** [elu.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Felu.c&lang=en#line-40)
@@ -3346,14 +3346,14 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_selu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3236)
+- [`ml.nnabla\free_selu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3236)
 
   Free SELU local context
 
   **Call shape [`free_selu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3236):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_selu_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_selu_local_context(input_f)
   ```
 
   **C implementation:** [selu.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fselu.c&lang=en#line-40)
@@ -3366,14 +3366,14 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_swish_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3302)
+- [`ml.nnabla\free_swish_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3302)
 
   Free Swish local context
 
   **Call shape [`free_swish_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3302):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_swish_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_swish_local_context(input_f)
   ```
 
   **C implementation:** [swish.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fswish.c&lang=en#line-77)
@@ -3391,14 +3391,14 @@ An activation transforms a neuron or layer output. During training, its derivati
 
 **Arguments:** `f` — `rt_function_t`: `inputs`/`outputs` describe tensors (`shape`, `type`, `data`), and `local_context` stores operation parameters. `allocate_*` prepares workspace, `exec_*` computes outputs, `free_*` releases workspace.
 
-- [`ml\nnabla\allocate_softmax_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2522)
+- [`ml.nnabla\allocate_softmax_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2522)
 
   Allocate Softmax local context
 
   **Call shape [`allocate_softmax_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2522):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_softmax_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_softmax_local_context(input_f)
   ```
 
   **C implementation:** [softmax.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fsoftmax.c&lang=en#line-35)
@@ -3411,14 +3411,14 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_softmax`](../../docs/core_catalog/bindings/ml.lm2#L2894)
+- [`ml.nnabla\exec_softmax`](../../docs/core_catalog/bindings/ml.lm2#L2894)
 
   Exec Softmax
 
   **Call shape [`exec_softmax`](../../docs/core_catalog/bindings/ml.lm2#L2894):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_softmax(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_softmax(input_f)
   ```
 
   <a id="worked-capi_37a9350ce8f5a4e4"></a>
@@ -3427,7 +3427,7 @@ An activation transforms a neuron or layer output. During training, its derivati
   Call `exec_softmax` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :ml\nnabla\nnabla_c_runtime\rt_function_error_t ml\nnabla\nnabla_c_runtime\exec_softmax(f)
+  observed :ml.nnabla\nnabla_c_runtime\rt_function_error_t ml.nnabla\nnabla_c_runtime\exec_softmax(f)
   matched :int (observed = expectedStatus)
   ```
 
@@ -3443,14 +3443,14 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_softmax_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3266)
+- [`ml.nnabla\free_softmax_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3266)
 
   Free Softmax local context
 
   **Call shape [`free_softmax_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3266):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_softmax_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_softmax_local_context(input_f)
   ```
 
   **C implementation:** [softmax.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fsoftmax.c&lang=en#line-73)
@@ -3470,14 +3470,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 **Arguments:** `f` — `rt_function_t`: `inputs`/`outputs` describe tensors (`shape`, `type`, `data`), and `local_context` stores operation parameters. `allocate_*` prepares workspace, `exec_*` computes outputs, `free_*` releases workspace.
 
-- [`ml\nnabla\allocate_average_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2234)
+- [`ml.nnabla\allocate_average_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2234)
 
   Allocate AveragePooling local context
 
   **Call shape [`allocate_average_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2234):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_average_pooling_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_average_pooling_local_context(input_f)
   ```
 
   **C implementation:** [average_pooling.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Faverage_pooling.c&lang=en#line-22)
@@ -3490,14 +3490,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\allocate_binary_connect_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2258)
+- [`ml.nnabla\allocate_binary_connect_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2258)
 
   Allocate BinaryConnectConvolution local context
 
   **Call shape [`allocate_binary_connect_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2258):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_binary_connect_convolution_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_binary_connect_convolution_local_context(input_f)
   ```
 
   **C implementation:** [binary_connect_convolution.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fconvolution%2Fbinary_connect_convolution.c&lang=en#line-29)
@@ -3510,14 +3510,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\allocate_binary_weight_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2282)
+- [`ml.nnabla\allocate_binary_weight_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2282)
 
   Allocate BinaryWeightConvolution local context
 
   **Call shape [`allocate_binary_weight_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2282):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_binary_weight_convolution_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_binary_weight_convolution_local_context(input_f)
   ```
 
   **C implementation:** [binary_weight_convolution.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fconvolution%2Fbinary_weight_convolution.c&lang=en#line-29)
@@ -3530,14 +3530,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\allocate_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2300)
+- [`ml.nnabla\allocate_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2300)
 
   Allocate Convolution local context
 
   **Call shape [`allocate_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2300):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_convolution_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_convolution_local_context(input_f)
   ```
 
   **C implementation — source variants:** [compat/src/functions/implements/neural_network/convolution/convolution.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fconvolution%2Fconvolution.c&lang=en#line-35) · [nnabla_c_runtime/src/functions/implements/neural_network/convolution/convolution.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fconvolution%2Fconvolution.c&lang=en#line-35)
@@ -3550,14 +3550,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\allocate_deconvolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2312)
+- [`ml.nnabla\allocate_deconvolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2312)
 
   Allocate Deconvolution local context
 
   **Call shape [`allocate_deconvolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2312):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_deconvolution_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_deconvolution_local_context(input_f)
   ```
 
   <details>
@@ -3577,14 +3577,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\allocate_depthwise_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2318)
+- [`ml.nnabla\allocate_depthwise_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2318)
 
   Allocate DepthwiseConvolution local context
 
   **Call shape [`allocate_depthwise_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2318):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_depthwise_convolution_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_depthwise_convolution_local_context(input_f)
   ```
 
   **C implementation — source variants:** [compat/src/functions/implements/neural_network/convolution/depthwise_convolution.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fconvolution%2Fdepthwise_convolution.c&lang=en#line-27) · [nnabla_c_runtime/src/functions/implements/neural_network/convolution/depthwise_convolution.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fconvolution%2Fdepthwise_convolution.c&lang=en#line-25)
@@ -3597,14 +3597,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\allocate_max_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2384)
+- [`ml.nnabla\allocate_max_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2384)
 
   Allocate MaxPooling local context
 
   **Call shape [`allocate_max_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2384):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_max_pooling_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_max_pooling_local_context(input_f)
   ```
 
   **C implementation:** [max_pooling.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fmax_pooling.c&lang=en#line-25)
@@ -3617,14 +3617,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\allocate_sum_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2552)
+- [`ml.nnabla\allocate_sum_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2552)
 
   Allocate SumPooling local context
 
   **Call shape [`allocate_sum_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2552):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_sum_pooling_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_sum_pooling_local_context(input_f)
   ```
 
   **C implementation:** [sum_pooling.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fsum_pooling.c&lang=en#line-24)
@@ -3637,14 +3637,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\allocate_unpooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2576)
+- [`ml.nnabla\allocate_unpooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2576)
 
   Allocate Unpooling local context
 
   **Call shape [`allocate_unpooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2576):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_unpooling_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_unpooling_local_context(input_f)
   ```
 
   **C implementation:** [unpooling.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Funpooling.c&lang=en#line-39)
@@ -3657,14 +3657,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_average_pooling`](../../docs/core_catalog/bindings/ml.lm2#L2606)
+- [`ml.nnabla\exec_average_pooling`](../../docs/core_catalog/bindings/ml.lm2#L2606)
 
   Exec AveragePooling
 
   **Call shape [`exec_average_pooling`](../../docs/core_catalog/bindings/ml.lm2#L2606):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_average_pooling(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_average_pooling(input_f)
   ```
 
   **C implementation:** [average_pooling.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Faverage_pooling.c&lang=en#line-41)
@@ -3677,14 +3677,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_binary_connect_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2630)
+- [`ml.nnabla\exec_binary_connect_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2630)
 
   Exec BinaryConnectConvolution
 
   **Call shape [`exec_binary_connect_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2630):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_binary_connect_convolution(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_binary_connect_convolution(input_f)
   ```
 
   **C implementation:** [binary_connect_convolution.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fconvolution%2Fbinary_connect_convolution.c&lang=en#line-58)
@@ -3697,14 +3697,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_binary_weight_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2654)
+- [`ml.nnabla\exec_binary_weight_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2654)
 
   Exec BinaryWeightConvolution
 
   **Call shape [`exec_binary_weight_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2654):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_binary_weight_convolution(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_binary_weight_convolution(input_f)
   ```
 
   **C implementation:** [binary_weight_convolution.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fconvolution%2Fbinary_weight_convolution.c&lang=en#line-58)
@@ -3717,14 +3717,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2672)
+- [`ml.nnabla\exec_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2672)
 
   Exec Convolution
 
   **Call shape [`exec_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2672):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_convolution(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_convolution(input_f)
   ```
 
   **C implementation:** [convolution_float.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fconvolution%2Fconvolution_float.c&lang=en#line-143)
@@ -3737,14 +3737,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_deconvolution`](../../docs/core_catalog/bindings/ml.lm2#L2684)
+- [`ml.nnabla\exec_deconvolution`](../../docs/core_catalog/bindings/ml.lm2#L2684)
 
   Exec Deconvolution
 
   **Call shape [`exec_deconvolution`](../../docs/core_catalog/bindings/ml.lm2#L2684):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_deconvolution(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_deconvolution(input_f)
   ```
 
   **C implementation:** [deconvolution.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fdeconvolution.c&lang=en#line-133)
@@ -3757,14 +3757,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_depthwise_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2690)
+- [`ml.nnabla\exec_depthwise_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2690)
 
   Exec DepthwiseConvolution
 
   **Call shape [`exec_depthwise_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2690):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_depthwise_convolution(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_depthwise_convolution(input_f)
   ```
 
   <a id="worked-capi_f4615defc46f9b8a"></a>
@@ -3773,7 +3773,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Call `exec_depthwise_convolution` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :ml\nnabla\nnabla_c_runtime\rt_function_error_t ml\nnabla\nnabla_c_runtime\exec_depthwise_convolution(f)
+  observed :ml.nnabla\nnabla_c_runtime\rt_function_error_t ml.nnabla\nnabla_c_runtime\exec_depthwise_convolution(f)
   matched :int (observed = expectedStatus)
   ```
 
@@ -3789,14 +3789,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_max_pooling`](../../docs/core_catalog/bindings/ml.lm2#L2756)
+- [`ml.nnabla\exec_max_pooling`](../../docs/core_catalog/bindings/ml.lm2#L2756)
 
   Exec MaxPooling
 
   **Call shape [`exec_max_pooling`](../../docs/core_catalog/bindings/ml.lm2#L2756):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_max_pooling(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_max_pooling(input_f)
   ```
 
   **C implementation:** [max_pooling.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fmax_pooling.c&lang=en#line-43)
@@ -3809,14 +3809,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_sum_pooling`](../../docs/core_catalog/bindings/ml.lm2#L2924)
+- [`ml.nnabla\exec_sum_pooling`](../../docs/core_catalog/bindings/ml.lm2#L2924)
 
   Exec SumPooling
 
   **Call shape [`exec_sum_pooling`](../../docs/core_catalog/bindings/ml.lm2#L2924):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_sum_pooling(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_sum_pooling(input_f)
   ```
 
   **C implementation:** [sum_pooling.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fsum_pooling.c&lang=en#line-42)
@@ -3829,14 +3829,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_unpooling`](../../docs/core_catalog/bindings/ml.lm2#L2948)
+- [`ml.nnabla\exec_unpooling`](../../docs/core_catalog/bindings/ml.lm2#L2948)
 
   Exec Unpooling
 
   **Call shape [`exec_unpooling`](../../docs/core_catalog/bindings/ml.lm2#L2948):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_unpooling(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_unpooling(input_f)
   ```
 
   **C implementation:** [unpooling.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Funpooling.c&lang=en#line-190)
@@ -3849,14 +3849,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_average_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2978)
+- [`ml.nnabla\free_average_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2978)
 
   Free AveragePooling local context
 
   **Call shape [`free_average_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2978):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_average_pooling_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_average_pooling_local_context(input_f)
   ```
 
   **C implementation:** [average_pooling.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Faverage_pooling.c&lang=en#line-34)
@@ -3869,14 +3869,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_binary_connect_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3002)
+- [`ml.nnabla\free_binary_connect_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3002)
 
   Free BinaryConnectConvolution local context
 
   **Call shape [`free_binary_connect_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3002):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_binary_connect_convolution_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_binary_connect_convolution_local_context(input_f)
   ```
 
   **C implementation:** [binary_connect_convolution.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fconvolution%2Fbinary_connect_convolution.c&lang=en#line-53)
@@ -3889,14 +3889,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_binary_weight_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3026)
+- [`ml.nnabla\free_binary_weight_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3026)
 
   Free BinaryWeightConvolution local context
 
   **Call shape [`free_binary_weight_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3026):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_binary_weight_convolution_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_binary_weight_convolution_local_context(input_f)
   ```
 
   **C implementation:** [binary_weight_convolution.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fconvolution%2Fbinary_weight_convolution.c&lang=en#line-53)
@@ -3909,14 +3909,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3044)
+- [`ml.nnabla\free_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3044)
 
   Free Convolution local context
 
   **Call shape [`free_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3044):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_convolution_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_convolution_local_context(input_f)
   ```
 
   **C implementation — source variants:** [compat/src/functions/implements/neural_network/convolution/convolution.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fconvolution%2Fconvolution.c&lang=en#line-52) · [nnabla_c_runtime/src/functions/implements/neural_network/convolution/convolution.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fconvolution%2Fconvolution.c&lang=en#line-99)
@@ -3929,14 +3929,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_deconvolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3056)
+- [`ml.nnabla\free_deconvolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3056)
 
   Free Deconvolution local context
 
   **Call shape [`free_deconvolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3056):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_deconvolution_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_deconvolution_local_context(input_f)
   ```
 
   **C implementation:** [deconvolution.c:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fdeconvolution.c&lang=en#line-119)
@@ -3949,14 +3949,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_depthwise_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3062)
+- [`ml.nnabla\free_depthwise_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3062)
 
   Free DepthwiseConvolution local context
 
   **Call shape [`free_depthwise_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3062):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_depthwise_convolution_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_depthwise_convolution_local_context(input_f)
   ```
 
   **C implementation — source variants:** [compat/src/functions/implements/neural_network/convolution/depthwise_convolution.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fconvolution%2Fdepthwise_convolution.c&lang=en#line-71) · [nnabla_c_runtime/src/functions/implements/neural_network/convolution/depthwise_convolution.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fconvolution%2Fdepthwise_convolution.c&lang=en#line-203)
@@ -3969,14 +3969,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_max_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3128)
+- [`ml.nnabla\free_max_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3128)
 
   Free MaxPooling local context
 
   **Call shape [`free_max_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3128):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_max_pooling_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_max_pooling_local_context(input_f)
   ```
 
   **C implementation:** [max_pooling.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fmax_pooling.c&lang=en#line-36)
@@ -3989,14 +3989,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_sum_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3296)
+- [`ml.nnabla\free_sum_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3296)
 
   Free SumPooling local context
 
   **Call shape [`free_sum_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3296):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_sum_pooling_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_sum_pooling_local_context(input_f)
   ```
 
   **C implementation:** [sum_pooling.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fsum_pooling.c&lang=en#line-35)
@@ -4009,14 +4009,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_unpooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3320)
+- [`ml.nnabla\free_unpooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3320)
 
   Free Unpooling local context
 
   **Call shape [`free_unpooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3320):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_unpooling_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_unpooling_local_context(input_f)
   ```
 
   **C implementation:** [unpooling.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Funpooling.c&lang=en#line-87)
@@ -4039,7 +4039,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 | `f`, `type`, `allocate_local_context` | Function object, function type and local-state allocation callback for registering an operation. |
 | `user_malloc`, `user_free` | Runtime variable allocation and release callbacks. |
 
-- [`ml\nnabla\rt_add_callback`](../../docs/core_catalog/bindings/ml.lm2#L2012)
+- [`ml.nnabla\rt_add_callback`](../../docs/core_catalog/bindings/ml.lm2#L2012)
 
   Add callback function to runtime context.
 
@@ -4048,7 +4048,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   **Call shape [`rt_add_callback`](../../docs/core_catalog/bindings/ml.lm2#L2012):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_add_callback(input_context input_type input_allocate_local_context)
+  ml.nnabla\nnabla_c_runtime\rt_add_callback(input_context input_type input_allocate_local_context)
   ```
 
   **C implementation — source variants:** [compat/src/runtime/runtime.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-44) · [nnabla_c_runtime/src/runtime/runtime.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-74)
@@ -4061,14 +4061,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\allocate_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2228)
+- [`ml.nnabla\allocate_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2228)
 
   Allocate Affine local context
 
   **Call shape [`allocate_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2228):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_affine_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_affine_local_context(input_f)
   ```
 
   <details>
@@ -4088,14 +4088,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\allocate_binary_connect_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2252)
+- [`ml.nnabla\allocate_binary_connect_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2252)
 
   Allocate BinaryConnectAffine local context
 
   **Call shape [`allocate_binary_connect_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2252):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_binary_connect_affine_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_binary_connect_affine_local_context(input_f)
   ```
 
   <details>
@@ -4115,14 +4115,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\allocate_binary_weight_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2276)
+- [`ml.nnabla\allocate_binary_weight_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2276)
 
   Allocate BinaryWeightAffine local context
 
   **Call shape [`allocate_binary_weight_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2276):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_binary_weight_affine_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_binary_weight_affine_local_context(input_f)
   ```
 
   <details>
@@ -4142,14 +4142,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\allocate_dropout_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2330)
+- [`ml.nnabla\allocate_dropout_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2330)
 
   Allocate Dropout local context
 
   **Call shape [`allocate_dropout_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2330):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_dropout_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_dropout_local_context(input_f)
   ```
 
   <details>
@@ -4169,14 +4169,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_affine`](../../docs/core_catalog/bindings/ml.lm2#L2600)
+- [`ml.nnabla\exec_affine`](../../docs/core_catalog/bindings/ml.lm2#L2600)
 
   Exec Affine
 
   **Call shape [`exec_affine`](../../docs/core_catalog/bindings/ml.lm2#L2600):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_affine(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_affine(input_f)
   ```
 
   **C implementation:** [affine.c:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Faffine%2Faffine.c&lang=en#line-119)
@@ -4189,14 +4189,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_binary_connect_affine`](../../docs/core_catalog/bindings/ml.lm2#L2624)
+- [`ml.nnabla\exec_binary_connect_affine`](../../docs/core_catalog/bindings/ml.lm2#L2624)
 
   Exec BinaryConnectAffine
 
   **Call shape [`exec_binary_connect_affine`](../../docs/core_catalog/bindings/ml.lm2#L2624):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_binary_connect_affine(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_binary_connect_affine(input_f)
   ```
 
   **C implementation:** [binary_connect_affine.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fquantization%2Fbinary_connect_affine.c&lang=en#line-101)
@@ -4209,14 +4209,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_binary_weight_affine`](../../docs/core_catalog/bindings/ml.lm2#L2648)
+- [`ml.nnabla\exec_binary_weight_affine`](../../docs/core_catalog/bindings/ml.lm2#L2648)
 
   Exec BinaryWeightAffine
 
   **Call shape [`exec_binary_weight_affine`](../../docs/core_catalog/bindings/ml.lm2#L2648):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_binary_weight_affine(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_binary_weight_affine(input_f)
   ```
 
   **C implementation:** [binary_weight_affine.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fquantization%2Fbinary_weight_affine.c&lang=en#line-103)
@@ -4229,14 +4229,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_dropout`](../../docs/core_catalog/bindings/ml.lm2#L2702)
+- [`ml.nnabla\exec_dropout`](../../docs/core_catalog/bindings/ml.lm2#L2702)
 
   Exec Dropout
 
   **Call shape [`exec_dropout`](../../docs/core_catalog/bindings/ml.lm2#L2702):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_dropout(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_dropout(input_f)
   ```
 
   **C implementation:** [dropout.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fstochasticity%2Fdropout.c&lang=en#line-76)
@@ -4249,14 +4249,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2972)
+- [`ml.nnabla\free_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2972)
 
   Free Affine local context
 
   **Call shape [`free_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2972):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_affine_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_affine_local_context(input_f)
   ```
 
   **C implementation:** [affine.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Faffine%2Faffine.c&lang=en#line-114)
@@ -4269,14 +4269,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_binary_connect_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2996)
+- [`ml.nnabla\free_binary_connect_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2996)
 
   Free BinaryConnectAffine local context
 
   **Call shape [`free_binary_connect_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2996):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_binary_connect_affine_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_binary_connect_affine_local_context(input_f)
   ```
 
   **C implementation:** [binary_connect_affine.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fquantization%2Fbinary_connect_affine.c&lang=en#line-95)
@@ -4289,14 +4289,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_binary_weight_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3020)
+- [`ml.nnabla\free_binary_weight_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3020)
 
   Free BinaryWeightAffine local context
 
   **Call shape [`free_binary_weight_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3020):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_binary_weight_affine_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_binary_weight_affine_local_context(input_f)
   ```
 
   **C implementation:** [binary_weight_affine.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fquantization%2Fbinary_weight_affine.c&lang=en#line-97)
@@ -4309,14 +4309,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\free_dropout_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3074)
+- [`ml.nnabla\free_dropout_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3074)
 
   Free Dropout local context
 
   **Call shape [`free_dropout_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3074):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_dropout_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_dropout_local_context(input_f)
   ```
 
   **C implementation:** [dropout.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fstochasticity%2Fdropout.c&lang=en#line-71)
@@ -4329,7 +4329,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\rt_allocate_context`](../../docs/core_catalog/bindings/ml.lm2#L2192)
+- [`ml.nnabla\rt_allocate_context`](../../docs/core_catalog/bindings/ml.lm2#L2192)
 
   Create runtime context. In this function only allocates runtime context. You must initialize context with `rt_initialize_context`
 
@@ -4338,7 +4338,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   **Call shape [`rt_allocate_context`](../../docs/core_catalog/bindings/ml.lm2#L2192):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_allocate_context(input_context)
+  ml.nnabla\nnabla_c_runtime\rt_allocate_context(input_context)
   ```
 
   **C implementation — source variants:** [compat/src/runtime/runtime.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-30) · [nnabla_c_runtime/src/runtime/runtime.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-30)
@@ -4351,14 +4351,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\rt_c_runtime_version`](../../docs/core_catalog/bindings/ml.lm2#L2158)
+- [`ml.nnabla\rt_c_runtime_version`](../../docs/core_catalog/bindings/ml.lm2#L2158)
 
   return c runtime version string
 
   **Call shape [`rt_c_runtime_version`](../../docs/core_catalog/bindings/ml.lm2#L2158):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_c_runtime_version()
+  ml.nnabla\nnabla_c_runtime\rt_c_runtime_version()
   ```
 
   **C implementation — source variants:** [compat/src/runtime/runtime.c:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-237) · [nnabla_c_runtime/src/runtime/runtime.c:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-399)
@@ -4371,7 +4371,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\rt_forward`](../../docs/core_catalog/bindings/ml.lm2#L3350)
+- [`ml.nnabla\rt_forward`](../../docs/core_catalog/bindings/ml.lm2#L3350)
 
   Execute feed forward calculation.
 
@@ -4380,7 +4380,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   **Call shape [`rt_forward`](../../docs/core_catalog/bindings/ml.lm2#L3350):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_forward(input_context)
+  ml.nnabla\nnabla_c_runtime\rt_forward(input_context)
   ```
 
   **C implementation — source variants:** [compat/src/runtime/runtime.c:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-226) · [nnabla_c_runtime/src/runtime/runtime.c:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-373)
@@ -4393,7 +4393,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\rt_free_context`](../../docs/core_catalog/bindings/ml.lm2#L2199)
+- [`ml.nnabla\rt_free_context`](../../docs/core_catalog/bindings/ml.lm2#L2199)
 
   Free context.
 
@@ -4402,7 +4402,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   **Call shape [`rt_free_context`](../../docs/core_catalog/bindings/ml.lm2#L2199):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_free_context(input_context)
+  ml.nnabla\nnabla_c_runtime\rt_free_context(input_context)
   ```
 
   **C implementation — source variants:** [compat/src/runtime/runtime.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-161) · [nnabla_c_runtime/src/runtime/runtime.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-248)
@@ -4415,7 +4415,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\rt_initialize_context`](../../docs/core_catalog/bindings/ml.lm2#L2042)
+- [`ml.nnabla\rt_initialize_context`](../../docs/core_catalog/bindings/ml.lm2#L2042)
 
   Initialize runtime context with parsing `nn_network_t`. Initialize all functions in context and prepare forward calculation.
 
@@ -4424,7 +4424,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   **Call shape [`rt_initialize_context`](../../docs/core_catalog/bindings/ml.lm2#L2042):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_initialize_context(input_context input_network)
+  ml.nnabla\nnabla_c_runtime\rt_initialize_context(input_context input_network)
   ```
 
   <details>
@@ -4465,7 +4465,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\rt_input_buffer`](../../docs/core_catalog/bindings/ml.lm2#L2093)
+- [`ml.nnabla\rt_input_buffer`](../../docs/core_catalog/bindings/ml.lm2#L2093)
 
   Get input buffer at index NOTE: This function may use for debug purpose.
 
@@ -4474,7 +4474,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   **Call shape [`rt_input_buffer`](../../docs/core_catalog/bindings/ml.lm2#L2093):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_input_buffer(input_context input_index)
+  ml.nnabla\nnabla_c_runtime\rt_input_buffer(input_context input_index)
   ```
 
   **C implementation — source variants:** [compat/src/runtime/runtime.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-215) · [nnabla_c_runtime/src/runtime/runtime.c:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-318)
@@ -4487,7 +4487,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\rt_input_dimension`](../../docs/core_catalog/bindings/ml.lm2#L2056)
+- [`ml.nnabla\rt_input_dimension`](../../docs/core_catalog/bindings/ml.lm2#L2056)
 
   Get dimension of input data at index
 
@@ -4496,7 +4496,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   **Call shape [`rt_input_dimension`](../../docs/core_catalog/bindings/ml.lm2#L2056):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_input_dimension(input_context input_index)
+  ml.nnabla\nnabla_c_runtime\rt_input_dimension(input_context input_index)
   ```
 
   **C implementation — source variants:** [compat/src/runtime/runtime.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-211) · [nnabla_c_runtime/src/runtime/runtime.c:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-307)
@@ -4509,7 +4509,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\rt_input_shape`](../../docs/core_catalog/bindings/ml.lm2#L2139)
+- [`ml.nnabla\rt_input_shape`](../../docs/core_catalog/bindings/ml.lm2#L2139)
 
   Shape size at shape_index.
 
@@ -4518,7 +4518,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   **Call shape [`rt_input_shape`](../../docs/core_catalog/bindings/ml.lm2#L2139):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_input_shape(input_context input_index input_shape_index)
+  ml.nnabla\nnabla_c_runtime\rt_input_shape(input_context input_index input_shape_index)
   ```
 
   **C implementation — source variants:** [compat/src/runtime/runtime.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-213) · [nnabla_c_runtime/src/runtime/runtime.c:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-312)
@@ -4531,7 +4531,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\rt_input_size`](../../docs/core_catalog/bindings/ml.lm2#L2064)
+- [`ml.nnabla\rt_input_size`](../../docs/core_catalog/bindings/ml.lm2#L2064)
 
   Size of input data at index
 
@@ -4540,7 +4540,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   **Call shape [`rt_input_size`](../../docs/core_catalog/bindings/ml.lm2#L2064):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_input_size(input_context input_index)
+  ml.nnabla\nnabla_c_runtime\rt_input_size(input_context input_index)
   ```
 
   <a id="worked-capi_8687f6f531099ef7"></a>
@@ -4550,7 +4550,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   ```lm2
   int:
-      measured := ml\nnabla\nnabla_c_runtime\rt_input_size(context index)
+      measured := ml.nnabla\nnabla_c_runtime\rt_input_size(context index)
       atLeast16 := measured >= 16
   ```
 
@@ -4566,7 +4566,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\rt_input_variable`](../../docs/core_catalog/bindings/ml.lm2#L2115)
+- [`ml.nnabla\rt_input_variable`](../../docs/core_catalog/bindings/ml.lm2#L2115)
 
   Get input variable description at index This function obtains variable description such as data type, floating point position(e.g.0.5 means fp=1), and so on. NOTE: This function may use for debug purpose.
 
@@ -4575,7 +4575,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   **Call shape [`rt_input_variable`](../../docs/core_catalog/bindings/ml.lm2#L2115):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_input_variable(input_context input_index)
+  ml.nnabla\nnabla_c_runtime\rt_input_variable(input_context input_index)
   ```
 
   **C implementation — source variants:** [compat/src/runtime/runtime.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-224) · [nnabla_c_runtime/src/runtime/runtime.c:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-357)
@@ -4588,14 +4588,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\rt_nnabla_version`](../../docs/core_catalog/bindings/ml.lm2#L2164)
+- [`ml.nnabla\rt_nnabla_version`](../../docs/core_catalog/bindings/ml.lm2#L2164)
 
   return nnabla version string
 
   **Call shape [`rt_nnabla_version`](../../docs/core_catalog/bindings/ml.lm2#L2164):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_nnabla_version()
+  ml.nnabla\nnabla_c_runtime\rt_nnabla_version()
   ```
 
   **C implementation — source variants:** [compat/src/runtime/runtime.c:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-236) · [nnabla_c_runtime/src/runtime/runtime.c:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-397)
@@ -4608,14 +4608,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\rt_nnb_revision`](../../docs/core_catalog/bindings/ml.lm2#L2170)
+- [`ml.nnabla\rt_nnb_revision`](../../docs/core_catalog/bindings/ml.lm2#L2170)
 
   return nnb revision
 
   **Call shape [`rt_nnb_revision`](../../docs/core_catalog/bindings/ml.lm2#L2170):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_nnb_revision()
+  ml.nnabla\nnabla_c_runtime\rt_nnb_revision()
   ```
 
   **C implementation — source variants:** [compat/src/runtime/runtime.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-242) · [nnabla_c_runtime/src/runtime/runtime.c:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-403)
@@ -4628,14 +4628,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\rt_nnb_version`](../../docs/core_catalog/bindings/ml.lm2#L2179)
+- [`ml.nnabla\rt_nnb_version`](../../docs/core_catalog/bindings/ml.lm2#L2179)
 
   return nnb version number
 
   **LMX example:**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_nnb_version()
+  ml.nnabla\nnabla_c_runtime\rt_nnb_version()
   ```
 
   Expected result — `3`.
@@ -4643,7 +4643,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   **Call shape [`rt_nnb_version`](../../docs/core_catalog/bindings/ml.lm2#L2179):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_nnb_version()
+  ml.nnabla\nnabla_c_runtime\rt_nnb_version()
   ```
 
   **C implementation — source variants:** [compat/src/runtime/runtime.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-238) · [nnabla_c_runtime/src/runtime/runtime.c:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-401)
@@ -4656,7 +4656,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\rt_num_of_input`](../../docs/core_catalog/bindings/ml.lm2#L3332)
+- [`ml.nnabla\rt_num_of_input`](../../docs/core_catalog/bindings/ml.lm2#L3332)
 
   Get number of network inputs.
 
@@ -4665,7 +4665,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   **Call shape [`rt_num_of_input`](../../docs/core_catalog/bindings/ml.lm2#L3332):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_num_of_input(input_context)
+  ml.nnabla\nnabla_c_runtime\rt_num_of_input(input_context)
   ```
 
   **C implementation — source variants:** [compat/src/runtime/runtime.c:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-207) · [nnabla_c_runtime/src/runtime/runtime.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-289)
@@ -4678,7 +4678,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\rt_num_of_output`](../../docs/core_catalog/bindings/ml.lm2#L3339)
+- [`ml.nnabla\rt_num_of_output`](../../docs/core_catalog/bindings/ml.lm2#L3339)
 
   Get number of network outputs.
 
@@ -4687,7 +4687,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   **Call shape [`rt_num_of_output`](../../docs/core_catalog/bindings/ml.lm2#L3339):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_num_of_output(input_context)
+  ml.nnabla\nnabla_c_runtime\rt_num_of_output(input_context)
   ```
 
   **C implementation — source variants:** [compat/src/runtime/runtime.c:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-208) · [nnabla_c_runtime/src/runtime/runtime.c:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-323)
@@ -4700,7 +4700,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\rt_output_buffer`](../../docs/core_catalog/bindings/ml.lm2#L2101)
+- [`ml.nnabla\rt_output_buffer`](../../docs/core_catalog/bindings/ml.lm2#L2101)
 
   Get output buffer at index NOTE: This function may use for debug purpose.
 
@@ -4709,7 +4709,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   **Call shape [`rt_output_buffer`](../../docs/core_catalog/bindings/ml.lm2#L2101):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_output_buffer(input_context input_index)
+  ml.nnabla\nnabla_c_runtime\rt_output_buffer(input_context input_index)
   ```
 
   **C implementation — source variants:** [compat/src/runtime/runtime.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-216) · [nnabla_c_runtime/src/runtime/runtime.c:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-352)
@@ -4722,7 +4722,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\rt_output_dimension`](../../docs/core_catalog/bindings/ml.lm2#L2072)
+- [`ml.nnabla\rt_output_dimension`](../../docs/core_catalog/bindings/ml.lm2#L2072)
 
   Get dimension of output data at index
 
@@ -4731,7 +4731,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   **Call shape [`rt_output_dimension`](../../docs/core_catalog/bindings/ml.lm2#L2072):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_output_dimension(input_context input_index)
+  ml.nnabla\nnabla_c_runtime\rt_output_dimension(input_context input_index)
   ```
 
   **C implementation — source variants:** [compat/src/runtime/runtime.c:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-212) · [nnabla_c_runtime/src/runtime/runtime.c:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-341)
@@ -4744,7 +4744,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\rt_output_shape`](../../docs/core_catalog/bindings/ml.lm2#L2148)
+- [`ml.nnabla\rt_output_shape`](../../docs/core_catalog/bindings/ml.lm2#L2148)
 
   Shape size at shape_index.
 
@@ -4753,7 +4753,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   **Call shape [`rt_output_shape`](../../docs/core_catalog/bindings/ml.lm2#L2148):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_output_shape(input_context input_index input_shape_index)
+  ml.nnabla\nnabla_c_runtime\rt_output_shape(input_context input_index input_shape_index)
   ```
 
   **C implementation — source variants:** [compat/src/runtime/runtime.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-214) · [nnabla_c_runtime/src/runtime/runtime.c:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-346)
@@ -4766,7 +4766,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\rt_output_size`](../../docs/core_catalog/bindings/ml.lm2#L2080)
+- [`ml.nnabla\rt_output_size`](../../docs/core_catalog/bindings/ml.lm2#L2080)
 
   Size of output data at index
 
@@ -4775,7 +4775,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   **Call shape [`rt_output_size`](../../docs/core_catalog/bindings/ml.lm2#L2080):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_output_size(input_context input_index)
+  ml.nnabla\nnabla_c_runtime\rt_output_size(input_context input_index)
   ```
 
   **C implementation — source variants:** [compat/src/runtime/runtime.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-210) · [nnabla_c_runtime/src/runtime/runtime.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-327)
@@ -4788,7 +4788,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\rt_output_variable`](../../docs/core_catalog/bindings/ml.lm2#L2124)
+- [`ml.nnabla\rt_output_variable`](../../docs/core_catalog/bindings/ml.lm2#L2124)
 
   Get output variable description at index This function obtains variable description such as data type, floating point position(e.g.0.5 means fp=1), and so on. NOTE: This function may use for debug purpose.
 
@@ -4797,7 +4797,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   **Call shape [`rt_output_variable`](../../docs/core_catalog/bindings/ml.lm2#L2124):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_output_variable(input_context input_index)
+  ml.nnabla\nnabla_c_runtime\rt_output_variable(input_context input_index)
   ```
 
   **C implementation — source variants:** [compat/src/runtime/runtime.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-225) · [nnabla_c_runtime/src/runtime/runtime.c:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-365)
@@ -4810,14 +4810,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\rt_set_free`](../../docs/core_catalog/bindings/ml.lm2#L1953)
+- [`ml.nnabla\rt_set_free`](../../docs/core_catalog/bindings/ml.lm2#L1953)
 
   user set free func.
 
   **Call shape [`rt_set_free`](../../docs/core_catalog/bindings/ml.lm2#L1953):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_set_free(input_user_free)
+  ml.nnabla\nnabla_c_runtime\rt_set_free(input_user_free)
   ```
 
   **C implementation — source variants:** [compat/src/runtime/runtime.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-42) · [nnabla_c_runtime/src/runtime/runtime.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-66)
@@ -4830,14 +4830,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\rt_set_malloc`](../../docs/core_catalog/bindings/ml.lm2#L1963)
+- [`ml.nnabla\rt_set_malloc`](../../docs/core_catalog/bindings/ml.lm2#L1963)
 
   user set malloc func.
 
   **Call shape [`rt_set_malloc`](../../docs/core_catalog/bindings/ml.lm2#L1963):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_set_malloc(input_user_malloc)
+  ml.nnabla\nnabla_c_runtime\rt_set_malloc(input_user_malloc)
   ```
 
   **C implementation — source variants:** [compat/src/runtime/runtime.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-41) · [nnabla_c_runtime/src/runtime/runtime.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-58)
@@ -4850,14 +4850,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\rt_set_variable_free`](../../docs/core_catalog/bindings/ml.lm2#L1973)
+- [`ml.nnabla\rt_set_variable_free`](../../docs/core_catalog/bindings/ml.lm2#L1973)
 
   user set variable free func.
 
   **Call shape [`rt_set_variable_free`](../../docs/core_catalog/bindings/ml.lm2#L1973):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_set_variable_free(input_user_free)
+  ml.nnabla\nnabla_c_runtime\rt_set_variable_free(input_user_free)
   ```
 
   **C implementation — source variants:** [compat/src/runtime/runtime.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-40) · [nnabla_c_runtime/src/runtime/runtime.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-50)
@@ -4870,14 +4870,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\rt_set_variable_malloc`](../../docs/core_catalog/bindings/ml.lm2#L1983)
+- [`ml.nnabla\rt_set_variable_malloc`](../../docs/core_catalog/bindings/ml.lm2#L1983)
 
   user set variable malloc func.
 
   **Call shape [`rt_set_variable_malloc`](../../docs/core_catalog/bindings/ml.lm2#L1983):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_set_variable_malloc(input_user_malloc)
+  ml.nnabla\nnabla_c_runtime\rt_set_variable_malloc(input_user_malloc)
   ```
 
   **C implementation — source variants:** [compat/src/runtime/runtime.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-39) · [nnabla_c_runtime/src/runtime/runtime.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-42)
@@ -4899,7 +4899,7 @@ A saved NNabla model declares binary format 3. Compare it with the format expect
 MatchesModelVersion:
     return: int
     run:
-        const: version :int ml\nnabla\nnabla_c_runtime\rt_nnb_version()
+        const: version :int ml.nnabla\nnabla_c_runtime\rt_nnb_version()
         return: version = 3
 ```
 
@@ -4919,14 +4919,14 @@ Both versions are 3 here. The reader must still check the model dimensions and c
 | `f` | `rt_function_t`: `inputs`/`outputs` describe tensors (`shape`, `type`, `data`), and `local_context` stores operation parameters. `allocate_*` prepares workspace, `exec_*` computes outputs, `free_*` releases workspace. |
 | `data`, `size` | Serialized-network buffer and its byte size for NNB reading/validation. |
 
-- [`ml\nnabla\exec_flip`](../../docs/core_catalog/bindings/ml.lm2#L2720)
+- [`ml.nnabla\exec_flip`](../../docs/core_catalog/bindings/ml.lm2#L2720)
 
   Exec Flip
 
   **Call shape [`exec_flip`](../../docs/core_catalog/bindings/ml.lm2#L2720):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_flip(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_flip(input_f)
   ```
 
   **C implementation:** [flip.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fflip.c&lang=en#line-83)
@@ -4939,14 +4939,14 @@ Both versions are 3 here. The reader must still check the model dimensions and c
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_identity`](../../docs/core_catalog/bindings/ml.lm2#L2726)
+- [`ml.nnabla\exec_identity`](../../docs/core_catalog/bindings/ml.lm2#L2726)
 
   Exec Identity
 
   **Call shape [`exec_identity`](../../docs/core_catalog/bindings/ml.lm2#L2726):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_identity(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_identity(input_f)
   ```
 
   **C implementation:** [identity.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Fidentity.c&lang=en#line-75)
@@ -4959,14 +4959,14 @@ Both versions are 3 here. The reader must still check the model dimensions and c
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_matrix_diag`](../../docs/core_catalog/bindings/ml.lm2#L2744)
+- [`ml.nnabla\exec_matrix_diag`](../../docs/core_catalog/bindings/ml.lm2#L2744)
 
   Exec MatrixDiag
 
   **Call shape [`exec_matrix_diag`](../../docs/core_catalog/bindings/ml.lm2#L2744):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_matrix_diag(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_matrix_diag(input_f)
   ```
 
   **C implementation:** [matrix_diag.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fmatrix_diag.c&lang=en#line-82)
@@ -4979,14 +4979,14 @@ Both versions are 3 here. The reader must still check the model dimensions and c
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_matrix_diag_part`](../../docs/core_catalog/bindings/ml.lm2#L2750)
+- [`ml.nnabla\exec_matrix_diag_part`](../../docs/core_catalog/bindings/ml.lm2#L2750)
 
   Exec MatrixDiagPart
 
   **Call shape [`exec_matrix_diag_part`](../../docs/core_catalog/bindings/ml.lm2#L2750):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_matrix_diag_part(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_matrix_diag_part(input_f)
   ```
 
   **C implementation:** [matrix_diag_part.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fmatrix_diag_part.c&lang=en#line-82)
@@ -4999,14 +4999,14 @@ Both versions are 3 here. The reader must still check the model dimensions and c
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_pad`](../../docs/core_catalog/bindings/ml.lm2#L2804)
+- [`ml.nnabla\exec_pad`](../../docs/core_catalog/bindings/ml.lm2#L2804)
 
   Exec Pad
 
   **Call shape [`exec_pad`](../../docs/core_catalog/bindings/ml.lm2#L2804):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_pad(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_pad(input_f)
   ```
 
   <a id="worked-capi_4d1bf3072e26bec3"></a>
@@ -5015,7 +5015,7 @@ Both versions are 3 here. The reader must still check the model dimensions and c
   Call `exec_pad` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :ml\nnabla\nnabla_c_runtime\rt_function_error_t ml\nnabla\nnabla_c_runtime\exec_pad(f)
+  observed :ml.nnabla\nnabla_c_runtime\rt_function_error_t ml.nnabla\nnabla_c_runtime\exec_pad(f)
   matched :int (observed = expectedStatus)
   ```
 
@@ -5031,14 +5031,14 @@ Both versions are 3 here. The reader must still check the model dimensions and c
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\exec_shift`](../../docs/core_catalog/bindings/ml.lm2#L2870)
+- [`ml.nnabla\exec_shift`](../../docs/core_catalog/bindings/ml.lm2#L2870)
 
   Exec Shift
 
   **Call shape [`exec_shift`](../../docs/core_catalog/bindings/ml.lm2#L2870):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_shift(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_shift(input_f)
   ```
 
   **C implementation:** [shift.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fshift.c&lang=en#line-118)
@@ -5051,12 +5051,12 @@ Both versions are 3 here. The reader must still check the model dimensions and c
 
   [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
-- [`ml\nnabla\lmx_nnabla_validate_nnb`](../../docs/core_catalog/bindings/ml.lm2#L1996)
+- [`ml.nnabla\lmx_nnabla_validate_nnb`](../../docs/core_catalog/bindings/ml.lm2#L1996)
 
   **Call shape [`lmx_nnabla_validate_nnb`](../../docs/core_catalog/bindings/ml.lm2#L1996):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\lmx_nnabla_validate_nnb(input_data input_size)
+  ml.nnabla\nnabla_c_runtime\lmx_nnabla_validate_nnb(input_data input_size)
   ```
 
   **C implementation:** [nnb_checked.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fsrc%2Fnnb_checked.c&lang=en#line-65)

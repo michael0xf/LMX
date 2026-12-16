@@ -34,8 +34,8 @@ C99Help_geospatial_rtree:
     ---
     Fixture:
         entry :[]char "capi_d9aef1298360f406"
-        adapter :[]char "geo\\rtree_count"
-        call :[]char "geo\\rtree_count"
+        adapter :[]char "geo.rtree_count"
+        call :[]char "geo.rtree_count"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "tr"
@@ -43,10 +43,10 @@ C99Help_geospatial_rtree:
     ---
     Examples:
         usage:
-            const: tr :@geo\rtree\struct_rtree
+            const: tr :@geo.rtree\struct_rtree
             return: size_t
             run:
-                return: geo\rtree_count(tr)
+                return: geo.rtree_count(tr)
     ---
     Tests:
         file :[]char "geospatial_rtree.help.lm2"
@@ -56,10 +56,10 @@ C99Help_geospatial_rtree:
         result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         oracle :[]char "Count two successfully inserted disjoint rectangles."
         behavior:
-            const: tr :@geo\rtree\struct_rtree
+            const: tr :@geo.rtree\struct_rtree
             return: int
             check:
-                const: input00_00 :@geo\rtree\struct_rtree tr
+                const: input00_00 :@geo.rtree\struct_rtree tr
                 actual00 :size_t C99Help_geospatial_rtree\Examples\usage\run(input00_00)
                 if: actual00 != (2)
                     return: 0

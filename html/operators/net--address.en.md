@@ -35,12 +35,12 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 | `eth_ret`, `ip_ret`, `hwaddrp`, `q`, `ip6addr` | Neighbor lookup takes an IP address and returns located addresses through eth_ret/ip_ret or hwaddrp. Q is the packet lwIP queues while resolving the next-hop address. |
 | `dataptr`, `len`, `proto`, `proto_len`, `chksum_len`, `src_addr`, `dest_addr`, `c`, `src`, `dest` | Checksum reads len bytes from dataptr or a pbuf; proto and source/destination addresses src/dest form the pseudo-header, while proto_len/chksum_len are total/checked byte lengths. Chksum_copy copies src to dst. ICMP c is a reason code; src_addr/dest_addr are message addresses. |
 
-- [`net\acd_netif_ip_addr_changed`](../../docs/core_catalog/bindings/net.lm2#L20957)
+- [`net.acd_netif_ip_addr_changed`](../../docs/core_catalog/bindings/net.lm2#L20957)
 
   **Call shape [`acd_netif_ip_addr_changed`](../../docs/core_catalog/bindings/net.lm2#L20957):**
 
   ```lm2
-  net\lwip\acd_netif_ip_addr_changed(input_netif input_old_addr input_new_addr)
+  net.lwip\acd_netif_ip_addr_changed(input_netif input_old_addr input_new_addr)
   ```
 
   **C implementation:** [acd.c:525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Facd.c&lang=en#line-525)
@@ -53,14 +53,14 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\ipsubnet_create`](../../docs/core_catalog/bindings/net.lm2#L696)
+- [`net.ipsubnet_create`](../../docs/core_catalog/bindings/net.lm2#L696)
 
   Build an ip-subnet representation from an IP address and optional netmask or number-of-bits.
 
   **Call shape [`apr_ipsubnet_create`](../../docs/core_catalog/bindings/net.lm2#L696):**
 
   ```lm2
-  net\apr\ipsubnet_create(input_ipsub input_ipstr input_mask_or_numbits input_p)
+  net.apr\ipsubnet_create(input_ipsub input_ipstr input_mask_or_numbits input_p)
   ```
 
   **C implementation:** [sockaddr.c:1132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockaddr.c&lang=en#line-1132)
@@ -73,7 +73,7 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`net\ipsubnet_test`](../../docs/core_catalog/bindings/net.lm2#L202)
+- [`net.ipsubnet_test`](../../docs/core_catalog/bindings/net.lm2#L202)
 
   Test the IP address in an apr_sockaddr_t against a pre-built ip-subnet representation.
 
@@ -82,7 +82,7 @@ Conversions connect textual addresses with their fields; comparison and subnet t
   **Call shape [`apr_ipsubnet_test`](../../docs/core_catalog/bindings/net.lm2#L202):**
 
   ```lm2
-  net\apr\ipsubnet_test(input_ipsub input_sa)
+  net.apr\ipsubnet_test(input_ipsub input_sa)
   ```
 
   **C implementation:** [sockaddr.c:1198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockaddr.c&lang=en#line-1198)
@@ -95,14 +95,14 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`net\parse_addr_port`](../../docs/core_catalog/bindings/net.lm2#L837)
+- [`net.parse_addr_port`](../../docs/core_catalog/bindings/net.lm2#L837)
 
   Parse hostname/IP address with scope id and port.
 
   **Call shape [`apr_parse_addr_port`](../../docs/core_catalog/bindings/net.lm2#L837):**
 
   ```lm2
-  net\apr\parse_addr_port(input_addr input_scope_id input_port input_str input_p)
+  net.apr\parse_addr_port(input_addr input_scope_id input_port input_str input_p)
   ```
 
   <details>
@@ -137,14 +137,14 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`net\sockaddr_equal`](../../docs/core_catalog/bindings/net.lm2#L861)
+- [`net.sockaddr_equal`](../../docs/core_catalog/bindings/net.lm2#L861)
 
   See if the IP addresses in two APR socket addresses are equivalent. Appropriate logic is present for comparing IPv4-mapped IPv6 addresses with IPv4 addresses.
 
   **Call shape [`apr_sockaddr_equal`](../../docs/core_catalog/bindings/net.lm2#L861):**
 
   ```lm2
-  net\apr\sockaddr_equal(input_addr1 input_addr2)
+  net.apr\sockaddr_equal(input_addr1 input_addr2)
   ```
 
   <details>
@@ -165,14 +165,14 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\sockaddr_info_copy`](../../docs/core_catalog/bindings/net.lm2#L753)
+- [`net.sockaddr_info_copy`](../../docs/core_catalog/bindings/net.lm2#L753)
 
   Copy apr_sockaddr_t src to dst on pool p.
 
   **Call shape [`apr_sockaddr_info_copy`](../../docs/core_catalog/bindings/net.lm2#L753):**
 
   ```lm2
-  net\apr\sockaddr_info_copy(input_dst input_src input_p)
+  net.apr\sockaddr_info_copy(input_dst input_src input_p)
   ```
 
   **C implementation:** [sockaddr.c:705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockaddr.c&lang=en#line-705)
@@ -185,14 +185,14 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\sockaddr_info_get`](../../docs/core_catalog/bindings/net.lm2#L738)
+- [`net.sockaddr_info_get`](../../docs/core_catalog/bindings/net.lm2#L738)
 
   Create apr_sockaddr_t from hostname, address family, and port.
 
   **Call shape [`apr_sockaddr_info_get`](../../docs/core_catalog/bindings/net.lm2#L738):**
 
   ```lm2
-  net\apr\sockaddr_info_get(input_sa input_hostname input_family input_port input_flags input_p)
+  net.apr\sockaddr_info_get(input_sa input_hostname input_family input_port input_flags input_p)
   ```
 
   **C implementation:** [sockaddr.c:644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockaddr.c&lang=en#line-644)
@@ -205,14 +205,14 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\sockaddr_ip_get`](../../docs/core_catalog/bindings/net.lm2#L800)
+- [`net.sockaddr_ip_get`](../../docs/core_catalog/bindings/net.lm2#L800)
 
   Return the IP address (in numeric address string format) in an APR socket address. APR will allocate storage for the IP address string from the pool of the apr_sockaddr_t.
 
   **Call shape [`apr_sockaddr_ip_get`](../../docs/core_catalog/bindings/net.lm2#L800):**
 
   ```lm2
-  net\apr\sockaddr_ip_get(input_addr input_sockaddr)
+  net.apr\sockaddr_ip_get(input_addr input_sockaddr)
   ```
 
   **C implementation:** [sockaddr.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockaddr.c&lang=en#line-173)
@@ -225,14 +225,14 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\sockaddr_ip_getbuf`](../../docs/core_catalog/bindings/net.lm2#L629)
+- [`net.sockaddr_ip_getbuf`](../../docs/core_catalog/bindings/net.lm2#L629)
 
   Write the IP address (in numeric address string format) of the APR socket address `sockaddr` into the buffer `buf` (of size `buflen`).
 
   **Call shape [`apr_sockaddr_ip_getbuf`](../../docs/core_catalog/bindings/net.lm2#L629):**
 
   ```lm2
-  net\apr\sockaddr_ip_getbuf(input_buf input_buflen input_sockaddr)
+  net.apr\sockaddr_ip_getbuf(input_buf input_buflen input_sockaddr)
   ```
 
   **C implementation:** [sockaddr.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockaddr.c&lang=en#line-118)
@@ -245,14 +245,14 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\sockaddr_is_wildcard`](../../docs/core_catalog/bindings/net.lm2#L872)
+- [`net.sockaddr_is_wildcard`](../../docs/core_catalog/bindings/net.lm2#L872)
 
   See if the IP address in an APR socket address refers to the wildcard address for the protocol family (e.g., INADDR_ANY for IPv4).
 
   **Call shape [`apr_sockaddr_is_wildcard`](../../docs/core_catalog/bindings/net.lm2#L872):**
 
   ```lm2
-  net\apr\sockaddr_is_wildcard(input_addr)
+  net.apr\sockaddr_is_wildcard(input_addr)
   ```
 
   <a id="worked-capi_97abe7954c805e0b"></a>
@@ -261,7 +261,7 @@ Conversions connect textual addresses with their fields; comparison and subnet t
   Record the answer from `sockaddr_is_wildcard` and count true results.
 
   ```lm2
-  int: matches := 0, flag := net\apr\sockaddr_is_wildcard(addr)
+  int: matches := 0, flag := net.apr\sockaddr_is_wildcard(addr)
   if: flag
       matches += 1
   ```
@@ -286,7 +286,7 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\sockaddr_zone_get`](../../docs/core_catalog/bindings/net.lm2#L665)
+- [`net.sockaddr_zone_get`](../../docs/core_catalog/bindings/net.lm2#L665)
 
   Retrieve the zone of an IPv6 link-local address object. Both name and id may be NULL, neither are modified if non-NULL in error cases.
 
@@ -296,7 +296,7 @@ Conversions connect textual addresses with their fields; comparison and subnet t
   **Call shape [`apr_sockaddr_zone_get`](../../docs/core_catalog/bindings/net.lm2#L665):**
 
   ```lm2
-  net\apr\sockaddr_zone_get(input_sa input_name input_id input_p)
+  net.apr\sockaddr_zone_get(input_sa input_name input_id input_p)
   ```
 
   **C implementation:** [sockaddr.c:1270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockaddr.c&lang=en#line-1270)
@@ -309,7 +309,7 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\sockaddr_zone_set`](../../docs/core_catalog/bindings/net.lm2#L216)
+- [`net.sockaddr_zone_set`](../../docs/core_catalog/bindings/net.lm2#L216)
 
   Set the zone of an IPv6 link-local address object.
 
@@ -319,7 +319,7 @@ Conversions connect textual addresses with their fields; comparison and subnet t
   **Call shape [`apr_sockaddr_zone_set`](../../docs/core_catalog/bindings/net.lm2#L216):**
 
   ```lm2
-  net\apr\sockaddr_zone_set(input_sa input_zone_id)
+  net.apr\sockaddr_zone_set(input_sa input_zone_id)
   ```
 
   **C implementation:** [sockaddr.c:1234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockaddr.c&lang=en#line-1234)
@@ -332,14 +332,14 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\socket_addr_get`](../../docs/core_catalog/bindings/net.lm2#L712)
+- [`net.socket_addr_get`](../../docs/core_catalog/bindings/net.lm2#L712)
 
   Return an address associated with a socket; either the address to which the socket is bound locally or the address of the peer to which the socket is connected.
 
   **Call shape [`apr_socket_addr_get`](../../docs/core_catalog/bindings/net.lm2#L712):**
 
   ```lm2
-  net\apr\socket_addr_get(input_sa input_which input_sock)
+  net.apr\socket_addr_get(input_sa input_which input_sock)
   ```
 
   **C implementation:** [sockaddr.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockaddr.c&lang=en#line-219)
@@ -352,7 +352,7 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\autoip_supplied_address`](../../docs/core_catalog/bindings/net.lm2#L23808)
+- [`net.autoip_supplied_address`](../../docs/core_catalog/bindings/net.lm2#L23808)
 
   check if AutoIP supplied netif->ip_addr
 
@@ -362,7 +362,7 @@ Conversions connect textual addresses with their fields; comparison and subnet t
   **Call shape [`autoip_supplied_address`](../../docs/core_catalog/bindings/net.lm2#L23808):**
 
   ```lm2
-  net\lwip\autoip_supplied_address(input_netif)
+  net.lwip\autoip_supplied_address(input_netif)
   ```
 
   **C implementation:** [autoip.c:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fautoip.c&lang=en#line-363)
@@ -375,12 +375,12 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\cn_endpoint_equals`](../../docs/core_catalog/bindings/net.lm2#L3661)
+- [`net.cn_endpoint_equals`](../../docs/core_catalog/bindings/net.lm2#L3661)
 
   **Call shape [`cn_endpoint_equals`](../../docs/core_catalog/bindings/net.lm2#L3661):**
 
   ```lm2
-  net\cute_net\cn_endpoint_equals(input_a input_b)
+  net.cute_net\cn_endpoint_equals(input_a input_b)
   ```
 
   **Implementation in header:** [cute_net.h:4898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-4898) · [LMX adapter: net.lm2:3655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3655)
@@ -393,12 +393,12 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\cn_endpoint_init`](../../docs/core_catalog/bindings/net.lm2#L3843)
+- [`net.cn_endpoint_init`](../../docs/core_catalog/bindings/net.lm2#L3843)
 
   **Call shape [`cn_endpoint_init`](../../docs/core_catalog/bindings/net.lm2#L3843):**
 
   ```lm2
-  net\cute_net\cn_endpoint_init(input_endpoint input_address_and_port_string)
+  net.cute_net\cn_endpoint_init(input_endpoint input_address_and_port_string)
   ```
 
   **Implementation in header:** [cute_net.h:4817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-4817) · [LMX adapter: net.lm2:3836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3836)
@@ -423,14 +423,14 @@ Conversions connect textual addresses with their fields; comparison and subnet t
   MoreSystemsCuteEndpoint:
       return: int
       run:
-          net\cute_net\cn_endpoint_t: first restored other
+          net.cute_net\cn_endpoint_t: first restored other
           text :[128]char
-          Standard\assert(net\cute_net\cn_endpoint_init(@first "127.0.0.1:4000") = 0)
-          net\cute_net\cn_endpoint_to_string(first @text[0] 128)
+          Standard\assert(net.cute_net\cn_endpoint_init(@first "127.0.0.1:4000") = 0)
+          net.cute_net\cn_endpoint_to_string(first @text[0] 128)
           Standard\assert(Standard\strcmp(@text[0] "127.0.0.1:4000") = 0)
-          Standard\assert(net\cute_net\cn_endpoint_init(@restored @text[0]) = 0 && net\cute_net\cn_endpoint_equals(first restored))
-          Standard\assert(net\cute_net\cn_endpoint_init(@other "127.0.0.1:4001") = 0 && net\cute_net\cn_endpoint_equals(first other) = 0)
-          Standard\assert(net\cute_net\cn_endpoint_init(@other "invalid") != 0)
+          Standard\assert(net.cute_net\cn_endpoint_init(@restored @text[0]) = 0 && net.cute_net\cn_endpoint_equals(first restored))
+          Standard\assert(net.cute_net\cn_endpoint_init(@other "127.0.0.1:4001") = 0 && net.cute_net\cn_endpoint_equals(first other) = 0)
+          Standard\assert(net.cute_net\cn_endpoint_init(@other "invalid") != 0)
           Standard\puts("endpoint = 127.0.0.1:4000; port change detected")
           return: 0
   ```
@@ -439,12 +439,12 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_cute_endpoint.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_cute_endpoint.lm3&lang=en&ref=main#line-1)
 
-- [`net\cn_endpoint_to_string`](../../docs/core_catalog/bindings/net.lm2#L3705)
+- [`net.cn_endpoint_to_string`](../../docs/core_catalog/bindings/net.lm2#L3705)
 
   **Call shape [`cn_endpoint_to_string`](../../docs/core_catalog/bindings/net.lm2#L3705):**
 
   ```lm2
-  net\cute_net\cn_endpoint_to_string(input_endpoint input_buffer input_buffer_size)
+  net.cute_net\cn_endpoint_to_string(input_endpoint input_buffer input_buffer_size)
   ```
 
   **Implementation in header:** [cute_net.h:4858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-4858) · [LMX adapter: net.lm2:3697](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3697)
@@ -457,7 +457,7 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\dhcp_supplied_address`](../../docs/core_catalog/bindings/net.lm2#L23513)
+- [`net.dhcp_supplied_address`](../../docs/core_catalog/bindings/net.lm2#L23513)
 
   check if DHCP supplied netif->ip_addr
 
@@ -467,7 +467,7 @@ Conversions connect textual addresses with their fields; comparison and subnet t
   **Call shape [`dhcp_supplied_address`](../../docs/core_catalog/bindings/net.lm2#L23513):**
 
   ```lm2
-  net\lwip\dhcp_supplied_address(input_netif)
+  net.lwip\dhcp_supplied_address(input_netif)
   ```
 
   **C implementation:** [dhcp.c:2000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-2000)
@@ -480,14 +480,14 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\dns_gethostbyname`](../../docs/core_catalog/bindings/net.lm2#L19029)
+- [`net.dns_gethostbyname`](../../docs/core_catalog/bindings/net.lm2#L19029)
 
   **Result:** a err_t return code.
 
   **Call shape [`dns_gethostbyname`](../../docs/core_catalog/bindings/net.lm2#L19029):**
 
   ```lm2
-  net\lwip\dns_gethostbyname(input_hostname input_addr input_found input_callback_arg)
+  net.lwip\dns_gethostbyname(input_hostname input_addr input_found input_callback_arg)
   ```
 
   **C implementation:** [dns.c:1549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=en#line-1549)
@@ -500,12 +500,12 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns_gethostbyname_addrtype`](../../docs/core_catalog/bindings/net.lm2#L19051)
+- [`net.dns_gethostbyname_addrtype`](../../docs/core_catalog/bindings/net.lm2#L19051)
 
   **Call shape [`dns_gethostbyname_addrtype`](../../docs/core_catalog/bindings/net.lm2#L19051):**
 
   ```lm2
-  net\lwip\dns_gethostbyname_addrtype(input_hostname input_addr input_found input_callback_arg input_dns_addrtype)
+  net.lwip\dns_gethostbyname_addrtype(input_hostname input_addr input_found input_callback_arg input_dns_addrtype)
   ```
 
   **C implementation:** [dns.c:1570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=en#line-1570)
@@ -518,14 +518,14 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns_init`](../../docs/core_catalog/bindings/net.lm2#L23149)
+- [`net.dns_init`](../../docs/core_catalog/bindings/net.lm2#L23149)
 
   Initialize the resolver: set up the UDP pcb and configure the default server (if DNS_SERVER_ADDRESS is set).
 
   **Call shape [`dns_init`](../../docs/core_catalog/bindings/net.lm2#L23149):**
 
   ```lm2
-  net\lwip\dns_init()
+  net.lwip\dns_init()
   ```
 
   **C implementation:** [dns.c:315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=en#line-315)
@@ -538,14 +538,14 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns_local_addhost`](../../docs/core_catalog/bindings/net.lm2#L18943)
+- [`net.dns_local_addhost`](../../docs/core_catalog/bindings/net.lm2#L18943)
 
   **Result:** ERR_OK if succeeded or ERR_MEM on memory error
 
   **Call shape [`dns_local_addhost`](../../docs/core_catalog/bindings/net.lm2#L18943):**
 
   ```lm2
-  net\lwip\dns_local_addhost(input_hostname input_addr)
+  net.lwip\dns_local_addhost(input_hostname input_addr)
   ```
 
   **C implementation:** [dns.c:577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=en#line-577)
@@ -558,14 +558,14 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns_local_iterate`](../../docs/core_catalog/bindings/net.lm2#L19156)
+- [`net.dns_local_iterate`](../../docs/core_catalog/bindings/net.lm2#L19156)
 
   **Result:** the number of entries in the local host-list
 
   **Call shape [`dns_local_iterate`](../../docs/core_catalog/bindings/net.lm2#L19156):**
 
   ```lm2
-  net\lwip\dns_local_iterate(input_iterator_fn input_iterator_arg)
+  net.lwip\dns_local_iterate(input_iterator_fn input_iterator_arg)
   ```
 
   **C implementation:** [dns.c:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=en#line-440)
@@ -578,14 +578,14 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns_local_lookup`](../../docs/core_catalog/bindings/net.lm2#L19068)
+- [`net.dns_local_lookup`](../../docs/core_catalog/bindings/net.lm2#L19068)
 
   **Result:** ERR_OK if found, ERR_ARG if not found
 
   **Call shape [`dns_local_lookup`](../../docs/core_catalog/bindings/net.lm2#L19068):**
 
   ```lm2
-  net\lwip\dns_local_lookup(input_hostname input_addr input_dns_addrtype)
+  net.lwip\dns_local_lookup(input_hostname input_addr input_dns_addrtype)
   ```
 
   **C implementation:** [dns.c:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=en#line-477)
@@ -598,14 +598,14 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns_local_removehost`](../../docs/core_catalog/bindings/net.lm2#L18955)
+- [`net.dns_local_removehost`](../../docs/core_catalog/bindings/net.lm2#L18955)
 
   **Result:** the number of removed entries
 
   **Call shape [`dns_local_removehost`](../../docs/core_catalog/bindings/net.lm2#L18955):**
 
   ```lm2
-  net\lwip\dns_local_removehost(input_hostname input_addr)
+  net.lwip\dns_local_removehost(input_hostname input_addr)
   ```
 
   **C implementation:** [dns.c:541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=en#line-541)
@@ -618,12 +618,12 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns_setserver`](../../docs/core_catalog/bindings/net.lm2#L22975)
+- [`net.dns_setserver`](../../docs/core_catalog/bindings/net.lm2#L22975)
 
   **Call shape [`dns_setserver`](../../docs/core_catalog/bindings/net.lm2#L22975):**
 
   ```lm2
-  net\lwip\dns_setserver(input_numdns input_dnsserver)
+  net.lwip\dns_setserver(input_numdns input_dnsserver)
   ```
 
   **C implementation:** [dns.c:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=en#line-361)
@@ -636,14 +636,14 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns_tmr`](../../docs/core_catalog/bindings/net.lm2#L23156)
+- [`net.dns_tmr`](../../docs/core_catalog/bindings/net.lm2#L23156)
 
   The DNS resolver client timer - handle retries and timeouts and should be called every DNS_TMR_INTERVAL milliseconds (every second by default).
 
   **Call shape [`dns_tmr`](../../docs/core_catalog/bindings/net.lm2#L23156):**
 
   ```lm2
-  net\lwip\dns_tmr()
+  net.lwip\dns_tmr()
   ```
 
   **C implementation:** [dns.c:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=en#line-395)
@@ -656,7 +656,7 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dyad_getAddress`](../../docs/core_catalog/bindings/net.lm2#L8048)
+- [`net.dyad_getAddress`](../../docs/core_catalog/bindings/net.lm2#L8048)
 
   **Upstream usage excerpt:**
 
@@ -681,7 +681,7 @@ Conversions connect textual addresses with their fields; comparison and subnet t
   **Call shape [`dyad_getAddress`](../../docs/core_catalog/bindings/net.lm2#L8048):**
 
   ```lm2
-  net\dyad\dyad_getAddress(input_stream)
+  net.dyad\dyad_getAddress(input_stream)
   ```
 
   **C implementation:** [dyad.c:1134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-1134)
@@ -694,7 +694,7 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\enet_address_get_host`](../../docs/core_catalog/bindings/net.lm2#L9055)
+- [`net.enet_address_get_host`](../../docs/core_catalog/bindings/net.lm2#L9055)
 
   Attempts to do a reverse lookup of the host field in the address parameter.
 
@@ -705,7 +705,7 @@ Conversions connect textual addresses with their fields; comparison and subnet t
   **Call shape [`enet_address_get_host`](../../docs/core_catalog/bindings/net.lm2#L9055):**
 
   ```lm2
-  net\enet\enet_address_get_host(input_address input_hostName input_nameLength)
+  net.enet\enet_address_get_host(input_address input_hostName input_nameLength)
   ```
 
   **C implementation — source variants:** [unix.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-192) · [win32.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-121)
@@ -718,7 +718,7 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_address_get_host_ip`](../../docs/core_catalog/bindings/net.lm2#L9064)
+- [`net.enet_address_get_host_ip`](../../docs/core_catalog/bindings/net.lm2#L9064)
 
   Gives the printable form of the IP address specified in the address parameter.
 
@@ -729,7 +729,7 @@ Conversions connect textual addresses with their fields; comparison and subnet t
   **Call shape [`enet_address_get_host_ip`](../../docs/core_catalog/bindings/net.lm2#L9064):**
 
   ```lm2
-  net\enet\enet_address_get_host_ip(input_address input_hostName input_nameLength)
+  net.enet\enet_address_get_host_ip(input_address input_hostName input_nameLength)
   ```
 
   **C implementation — source variants:** [unix.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-172) · [win32.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-105)
@@ -742,7 +742,7 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_address_set_host`](../../docs/core_catalog/bindings/net.lm2#L8680)
+- [`net.enet_address_set_host`](../../docs/core_catalog/bindings/net.lm2#L8680)
 
   Attempts to resolve the host named by the parameter hostName and sets the host field in the address parameter if successful.
 
@@ -753,7 +753,7 @@ Conversions connect textual addresses with their fields; comparison and subnet t
   **Call shape [`enet_address_set_host`](../../docs/core_catalog/bindings/net.lm2#L8680):**
 
   ```lm2
-  net\enet\enet_address_set_host(input_address input_hostName)
+  net.enet\enet_address_set_host(input_address input_hostName)
   ```
 
   **C implementation — source variants:** [unix.c:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-117) · [win32.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-90)
@@ -766,7 +766,7 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_address_set_host_ip`](../../docs/core_catalog/bindings/net.lm2#L8689)
+- [`net.enet_address_set_host_ip`](../../docs/core_catalog/bindings/net.lm2#L8689)
 
   Attempts to parse the printable form of the IP address in the parameter hostName and sets the host field in the address parameter if successful.
 
@@ -777,7 +777,7 @@ Conversions connect textual addresses with their fields; comparison and subnet t
   **Call shape [`enet_address_set_host_ip`](../../docs/core_catalog/bindings/net.lm2#L8689):**
 
   ```lm2
-  net\enet\enet_address_set_host_ip(input_address input_hostName)
+  net.enet\enet_address_set_host_ip(input_address input_hostName)
   ```
 
   **C implementation — source variants:** [unix.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-104) · [win32.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-64)
@@ -790,12 +790,12 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_socket_get_address`](../../docs/core_catalog/bindings/net.lm2#L8550)
+- [`net.enet_socket_get_address`](../../docs/core_catalog/bindings/net.lm2#L8550)
 
   **Call shape [`enet_socket_get_address`](../../docs/core_catalog/bindings/net.lm2#L8550):**
 
   ```lm2
-  net\enet\enet_socket_get_address(input_arg1 input_arg2)
+  net.enet\enet_socket_get_address(input_arg1 input_arg2)
   ```
 
   **C implementation — source variants:** [unix.c:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-273) · [win32.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-168)
@@ -808,7 +808,7 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\etharp_find_addr`](../../docs/core_catalog/bindings/net.lm2#L20852)
+- [`net.etharp_find_addr`](../../docs/core_catalog/bindings/net.lm2#L20852)
 
   Finds (stable) ethernet/IP address pair from ARP table using interface and IP address index.
 
@@ -817,7 +817,7 @@ Conversions connect textual addresses with their fields; comparison and subnet t
   **Call shape [`etharp_find_addr`](../../docs/core_catalog/bindings/net.lm2#L20852):**
 
   ```lm2
-  net\lwip\etharp_find_addr(input_netif input_ipaddr input_eth_ret input_ip_ret)
+  net.lwip\etharp_find_addr(input_netif input_ipaddr input_eth_ret input_ip_ret)
   ```
 
   <details>
@@ -837,14 +837,14 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\icmp6_time_exceeded_with_addrs`](../../docs/core_catalog/bindings/net.lm2#L21300)
+- [`net.icmp6_time_exceeded_with_addrs`](../../docs/core_catalog/bindings/net.lm2#L21300)
 
   Send an icmpv6 'time exceeded' packet, with explicit source and destination addresses.
 
   **Call shape [`icmp6_time_exceeded_with_addrs`](../../docs/core_catalog/bindings/net.lm2#L21300):**
 
   ```lm2
-  net\lwip\icmp6_time_exceeded_with_addrs(input_p input_c input_src_addr input_dest_addr)
+  net.lwip\icmp6_time_exceeded_with_addrs(input_p input_c input_src_addr input_dest_addr)
   ```
 
   <details>
@@ -866,7 +866,7 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\inet_chksum`](../../docs/core_catalog/bindings/net.lm2#L19143)
+- [`net.inet_chksum`](../../docs/core_catalog/bindings/net.lm2#L19143)
 
   inet_chksum:
 
@@ -875,7 +875,7 @@ Conversions connect textual addresses with their fields; comparison and subnet t
   **Call shape [`inet_chksum`](../../docs/core_catalog/bindings/net.lm2#L19143):**
 
   ```lm2
-  net\lwip\inet_chksum(input_dataptr input_len)
+  net.lwip\inet_chksum(input_dataptr input_len)
   ```
 
   <details>
@@ -896,7 +896,7 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\inet_chksum_pbuf`](../../docs/core_catalog/bindings/net.lm2#L24028)
+- [`net.inet_chksum_pbuf`](../../docs/core_catalog/bindings/net.lm2#L24028)
 
   Calculate a checksum over a chain of pbufs (without pseudo-header, much like inet_chksum only pbufs are used).
 
@@ -905,7 +905,7 @@ Conversions connect textual addresses with their fields; comparison and subnet t
   **Call shape [`inet_chksum_pbuf`](../../docs/core_catalog/bindings/net.lm2#L24028):**
 
   ```lm2
-  net\lwip\inet_chksum_pbuf(input_p)
+  net.lwip\inet_chksum_pbuf(input_p)
   ```
 
   **C implementation:** [inet_chksum.c:568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=en#line-568)
@@ -918,7 +918,7 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\inet_chksum_pseudo`](../../docs/core_catalog/bindings/net.lm2#L21924)
+- [`net.inet_chksum_pseudo`](../../docs/core_catalog/bindings/net.lm2#L21924)
 
   inet_chksum_pseudo:
 
@@ -927,7 +927,7 @@ Conversions connect textual addresses with their fields; comparison and subnet t
   **Call shape [`inet_chksum_pseudo`](../../docs/core_catalog/bindings/net.lm2#L21924):**
 
   ```lm2
-  net\lwip\inet_chksum_pseudo(input_p input_proto input_proto_len input_src input_dest)
+  net.lwip\inet_chksum_pseudo(input_p input_proto input_proto_len input_src input_dest)
   ```
 
   <details>
@@ -948,7 +948,7 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\inet_chksum_pseudo_partial`](../../docs/core_catalog/bindings/net.lm2#L21983)
+- [`net.inet_chksum_pseudo_partial`](../../docs/core_catalog/bindings/net.lm2#L21983)
 
   inet_chksum_pseudo_partial:
 
@@ -957,7 +957,7 @@ Conversions connect textual addresses with their fields; comparison and subnet t
   **Call shape [`inet_chksum_pseudo_partial`](../../docs/core_catalog/bindings/net.lm2#L21983):**
 
   ```lm2
-  net\lwip\inet_chksum_pseudo_partial(input_p input_proto input_proto_len input_chksum_len input_src input_dest)
+  net.lwip\inet_chksum_pseudo_partial(input_p input_proto input_proto_len input_chksum_len input_src input_dest)
   ```
 
   <details>
@@ -978,7 +978,7 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\ip_chksum_pseudo`](../../docs/core_catalog/bindings/net.lm2#L21963)
+- [`net.ip_chksum_pseudo`](../../docs/core_catalog/bindings/net.lm2#L21963)
 
   ip_chksum_pseudo:
 
@@ -987,7 +987,7 @@ Conversions connect textual addresses with their fields; comparison and subnet t
   **Call shape [`ip_chksum_pseudo`](../../docs/core_catalog/bindings/net.lm2#L21963):**
 
   ```lm2
-  net\lwip\ip_chksum_pseudo(input_p input_proto input_proto_len input_src input_dest)
+  net.lwip\ip_chksum_pseudo(input_p input_proto input_proto_len input_src input_dest)
   ```
 
   <details>
@@ -1008,7 +1008,7 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\ip_chksum_pseudo_partial`](../../docs/core_catalog/bindings/net.lm2#L22024)
+- [`net.ip_chksum_pseudo_partial`](../../docs/core_catalog/bindings/net.lm2#L22024)
 
   ip_chksum_pseudo_partial:
 
@@ -1017,7 +1017,7 @@ Conversions connect textual addresses with their fields; comparison and subnet t
   **Call shape [`ip_chksum_pseudo_partial`](../../docs/core_catalog/bindings/net.lm2#L22024):**
 
   ```lm2
-  net\lwip\ip_chksum_pseudo_partial(input_p input_proto input_proto_len input_chksum_len input_src input_dest)
+  net.lwip\ip_chksum_pseudo_partial(input_p input_proto input_proto_len input_chksum_len input_src input_dest)
   ```
 
   <details>
@@ -1037,7 +1037,7 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\ipaddr_addr`](../../docs/core_catalog/bindings/net.lm2#L18697)
+- [`net.ipaddr_addr`](../../docs/core_catalog/bindings/net.lm2#L18697)
 
   For backwards compatibility
 
@@ -1046,7 +1046,7 @@ Conversions connect textual addresses with their fields; comparison and subnet t
   **Call shape [`ipaddr_addr`](../../docs/core_catalog/bindings/net.lm2#L18697):**
 
   ```lm2
-  net\lwip\ipaddr_addr(input_cp)
+  net.lwip\ipaddr_addr(input_cp)
   ```
 
   <details>
@@ -1067,14 +1067,14 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\ipaddr_aton`](../../docs/core_catalog/bindings/net.lm2#L18999)
+- [`net.ipaddr_aton`](../../docs/core_catalog/bindings/net.lm2#L18999)
 
   **Result:** 1 on success, 0 on error
 
   **Call shape [`ipaddr_aton`](../../docs/core_catalog/bindings/net.lm2#L18999):**
 
   ```lm2
-  net\lwip\ipaddr_aton(input_cp input_addr)
+  net.lwip\ipaddr_aton(input_cp input_addr)
   ```
 
   **C implementation:** [ip.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fip.c&lang=en#line-123)
@@ -1087,7 +1087,7 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\ipaddr_ntoa`](../../docs/core_catalog/bindings/net.lm2#L23491)
+- [`net.ipaddr_ntoa`](../../docs/core_catalog/bindings/net.lm2#L23491)
 
   **Result:** pointer to a global static (!) buffer that holds the ASCII
   representation of addr
@@ -1095,7 +1095,7 @@ Conversions connect textual addresses with their fields; comparison and subnet t
   **Call shape [`ipaddr_ntoa`](../../docs/core_catalog/bindings/net.lm2#L23491):**
 
   ```lm2
-  net\lwip\ipaddr_ntoa(input_addr)
+  net.lwip\ipaddr_ntoa(input_addr)
   ```
 
   **C implementation:** [ip.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fip.c&lang=en#line-79)
@@ -1108,7 +1108,7 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\ipaddr_ntoa_r`](../../docs/core_catalog/bindings/net.lm2#L19782)
+- [`net.ipaddr_ntoa_r`](../../docs/core_catalog/bindings/net.lm2#L19782)
 
   **Result:** either pointer to buf which now holds the ASCII
   representation of addr or NULL if buf was too small
@@ -1116,7 +1116,7 @@ Conversions connect textual addresses with their fields; comparison and subnet t
   **Call shape [`ipaddr_ntoa_r`](../../docs/core_catalog/bindings/net.lm2#L19782):**
 
   ```lm2
-  net\lwip\ipaddr_ntoa_r(input_addr input_buf input_buflen)
+  net.lwip\ipaddr_ntoa_r(input_addr input_buf input_buflen)
   ```
 
   **C implementation:** [ip.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fip.c&lang=en#line-101)
@@ -1129,14 +1129,14 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\lwip_chksum_copy`](../../docs/core_catalog/bindings/net.lm2#L19582)
+- [`net.lwip_chksum_copy`](../../docs/core_catalog/bindings/net.lm2#L19582)
 
   Safe but slow: first call MEMCPY, then call LWIP_CHKSUM. For architectures with big caches, data might still be in cache when generating the checksum after copying.
 
   **Call shape [`lwip_chksum_copy`](../../docs/core_catalog/bindings/net.lm2#L19582):**
 
   ```lm2
-  net\lwip\lwip_chksum_copy(input_dst input_src input_len)
+  net.lwip\lwip_chksum_copy(input_dst input_src input_len)
   ```
 
   **C implementation:** [inet_chksum.c:603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=en#line-603)
@@ -1149,12 +1149,12 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\lwip_gethostbyname`](../../docs/core_catalog/bindings/net.lm2#L18715)
+- [`net.lwip_gethostbyname`](../../docs/core_catalog/bindings/net.lm2#L18715)
 
   **Call shape [`lwip_gethostbyname`](../../docs/core_catalog/bindings/net.lm2#L18715):**
 
   ```lm2
-  net\lwip\lwip_gethostbyname(input_name)
+  net.lwip\lwip_gethostbyname(input_name)
   ```
 
   Source: [netdb.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetdb.h&lang=en#line-122) · [LMX adapter: net.lm2:18710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18710)
@@ -1165,12 +1165,12 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\lwip_gethostbyname_r`](../../docs/core_catalog/bindings/net.lm2#L19101)
+- [`net.lwip_gethostbyname_r`](../../docs/core_catalog/bindings/net.lm2#L19101)
 
   **Call shape [`lwip_gethostbyname_r`](../../docs/core_catalog/bindings/net.lm2#L19101):**
 
   ```lm2
-  net\lwip\lwip_gethostbyname_r(input_name input_ret input_buf input_buflen input_result input_h_errnop)
+  net.lwip\lwip_gethostbyname_r(input_name input_ret input_buf input_buflen input_result input_h_errnop)
   ```
 
   Source: [netdb.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetdb.h&lang=en#line-123) · [LMX adapter: net.lm2:19086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19086)
@@ -1181,12 +1181,12 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\lwip_inet_ntop`](../../docs/core_catalog/bindings/net.lm2#L19200)
+- [`net.lwip_inet_ntop`](../../docs/core_catalog/bindings/net.lm2#L19200)
 
   **Call shape [`lwip_inet_ntop`](../../docs/core_catalog/bindings/net.lm2#L19200):**
 
   ```lm2
-  net\lwip\lwip_inet_ntop(input_af input_src input_dst input_size)
+  net.lwip\lwip_inet_ntop(input_af input_src input_dst input_size)
   ```
 
   Source: [sockets.h:627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-627) · [LMX adapter: net.lm2:19189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19189)
@@ -1197,12 +1197,12 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\lwip_inet_pton`](../../docs/core_catalog/bindings/net.lm2#L19184)
+- [`net.lwip_inet_pton`](../../docs/core_catalog/bindings/net.lm2#L19184)
 
   **Call shape [`lwip_inet_pton`](../../docs/core_catalog/bindings/net.lm2#L19184):**
 
   ```lm2
-  net\lwip\lwip_inet_pton(input_af input_src input_dst)
+  net.lwip\lwip_inet_pton(input_af input_src input_dst)
   ```
 
   Source: [sockets.h:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-628) · [LMX adapter: net.lm2:19175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19175)
@@ -1213,7 +1213,7 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\nd6_get_next_hop_addr_or_queue`](../../docs/core_catalog/bindings/net.lm2#L21128)
+- [`net.nd6_get_next_hop_addr_or_queue`](../../docs/core_catalog/bindings/net.lm2#L21128)
 
   A packet is to be transmitted to a specific IPv6 destination on a specific interface. Check if we can find the hardware address of the next hop to use for the packet. If so, give the hardware address to the caller, which should use it to send the packet right away. Otherwise, enqueue the packet for later transmission while looking up the hardware address, if possible.
 
@@ -1223,7 +1223,7 @@ Conversions connect textual addresses with their fields; comparison and subnet t
   **Call shape [`nd6_get_next_hop_addr_or_queue`](../../docs/core_catalog/bindings/net.lm2#L21128):**
 
   ```lm2
-  net\lwip\nd6_get_next_hop_addr_or_queue(input_netif input_q input_ip6addr input_hwaddrp)
+  net.lwip\nd6_get_next_hop_addr_or_queue(input_netif input_q input_ip6addr input_hwaddrp)
   ```
 
   <details>
@@ -1247,14 +1247,14 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netconn_getaddr`](../../docs/core_catalog/bindings/net.lm2#L20414)
+- [`net.netconn_getaddr`](../../docs/core_catalog/bindings/net.lm2#L20414)
 
   Get the type of a netconn (as enum netconn_type).
 
   **Call shape [`netconn_getaddr`](../../docs/core_catalog/bindings/net.lm2#L20414):**
 
   ```lm2
-  net\lwip\netconn_getaddr(input_conn input_addr input_port input_local)
+  net.lwip\netconn_getaddr(input_conn input_addr input_port input_local)
   ```
 
   Source: [api.h:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-316) · [LMX adapter: net.lm2:20402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20402) · [api.h:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-319) · [LMX adapter: net.lm2:20402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20402)
@@ -1265,12 +1265,12 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netconn_gethostbyname`](../../docs/core_catalog/bindings/net.lm2#L19010)
+- [`net.netconn_gethostbyname`](../../docs/core_catalog/bindings/net.lm2#L19010)
 
   **Call shape [`netconn_gethostbyname`](../../docs/core_catalog/bindings/net.lm2#L19010):**
 
   ```lm2
-  net\lwip\netconn_gethostbyname(input_name input_addr)
+  net.lwip\netconn_gethostbyname(input_name input_addr)
   ```
 
   Source: [api.h:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-364) · [LMX adapter: net.lm2:19003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19003)
@@ -1281,12 +1281,12 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\netconn_gethostbyname_addrtype`](../../docs/core_catalog/bindings/net.lm2#L19081)
+- [`net.netconn_gethostbyname_addrtype`](../../docs/core_catalog/bindings/net.lm2#L19081)
 
   **Call shape [`netconn_gethostbyname_addrtype`](../../docs/core_catalog/bindings/net.lm2#L19081):**
 
   ```lm2
-  net\lwip\netconn_gethostbyname_addrtype(input_name input_addr input_dns_addrtype)
+  net.lwip\netconn_gethostbyname_addrtype(input_name input_addr input_dns_addrtype)
   ```
 
   Source: [api.h:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-361) · [LMX adapter: net.lm2:19072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19072)
@@ -1297,12 +1297,12 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\netif_add_noaddr`](../../docs/core_catalog/bindings/net.lm2#L20662)
+- [`net.netif_add_noaddr`](../../docs/core_catalog/bindings/net.lm2#L20662)
 
   **Call shape [`netif_add_noaddr`](../../docs/core_catalog/bindings/net.lm2#L20662):**
 
   ```lm2
-  net\lwip\netif_add_noaddr(input_netif input_state input_init input_input)
+  net.lwip\netif_add_noaddr(input_netif input_state input_init input_input)
   ```
 
   **C implementation:** [netif.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-250)
@@ -1315,12 +1315,12 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netif_set_addr`](../../docs/core_catalog/bindings/net.lm2#L20834)
+- [`net.netif_set_addr`](../../docs/core_catalog/bindings/net.lm2#L20834)
 
   **Call shape [`netif_set_addr`](../../docs/core_catalog/bindings/net.lm2#L20834):**
 
   ```lm2
-  net\lwip\netif_set_addr(input_netif input_ipaddr input_netmask input_gw)
+  net.lwip\netif_set_addr(input_netif input_ipaddr input_netmask input_gw)
   ```
 
   **C implementation:** [netif.c:681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-681)
@@ -1333,12 +1333,12 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netif_set_ipaddr`](../../docs/core_catalog/bindings/net.lm2#L20759)
+- [`net.netif_set_ipaddr`](../../docs/core_catalog/bindings/net.lm2#L20759)
 
   **Call shape [`netif_set_ipaddr`](../../docs/core_catalog/bindings/net.lm2#L20759):**
 
   ```lm2
-  net\lwip\netif_set_ipaddr(input_netif input_ipaddr)
+  net.lwip\netif_set_ipaddr(input_netif input_ipaddr)
   ```
 
   <details>
@@ -1359,12 +1359,12 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netifapi_netif_set_addr`](../../docs/core_catalog/bindings/net.lm2#L20822)
+- [`net.netifapi_netif_set_addr`](../../docs/core_catalog/bindings/net.lm2#L20822)
 
   **Call shape [`netifapi_netif_set_addr`](../../docs/core_catalog/bindings/net.lm2#L20822):**
 
   ```lm2
-  net\lwip\netifapi_netif_set_addr(input_netif input_ipaddr input_netmask input_gw)
+  net.lwip\netifapi_netif_set_addr(input_netif input_ipaddr input_netmask input_gw)
   ```
 
   Source: [netifapi.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-78) · [LMX adapter: net.lm2:20813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20813)
@@ -1375,14 +1375,14 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\udp_netif_ip_addr_changed`](../../docs/core_catalog/bindings/net.lm2#L23501)
+- [`net.udp_netif_ip_addr_changed`](../../docs/core_catalog/bindings/net.lm2#L23501)
 
   This function is called from netif.c when address is changed
 
   **Call shape [`udp_netif_ip_addr_changed`](../../docs/core_catalog/bindings/net.lm2#L23501):**
 
   ```lm2
-  net\lwip\udp_netif_ip_addr_changed(input_old_addr input_new_addr)
+  net.lwip\udp_netif_ip_addr_changed(input_old_addr input_new_addr)
   ```
 
   **C implementation:** [udp.c:1288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-1288)
@@ -1402,11 +1402,11 @@ Two records hold IPv4 address `127.0.0.1` and port 4000. Do they identify the sa
 
 ```lm2
 SameEndpoint:
-    original :net\cute_net\cn_endpoint_t
-    copyOfEndpoint :net\cute_net\cn_endpoint_t
+    original :net.cute_net\cn_endpoint_t
+    copyOfEndpoint :net.cute_net\cn_endpoint_t
     return: int
     run:
-        return: net\cute_net\cn_endpoint_equals(original copyOfEndpoint)
+        return: net.cute_net\cn_endpoint_equals(original copyOfEndpoint)
 ```
 
 The result 1 confirms that both address and port match. The comparison requires no connection.
@@ -1428,12 +1428,12 @@ Host and service names are mapped to network addresses and ports.
 | `nodename`, `hints`, `res`, `ai` | GetAddrInfo takes a node/service name and hints, returning a list through res; FreeAddrInfo releases that list as ai. |
 | `numdns` | Index of the configured DNS server whose address is returned. |
 
-- [`net\altcp_get_tcp_addrinfo`](../../docs/core_catalog/bindings/net.lm2#L20106)
+- [`net.altcp_get_tcp_addrinfo`](../../docs/core_catalog/bindings/net.lm2#L20106)
 
   **Call shape [`altcp_get_tcp_addrinfo`](../../docs/core_catalog/bindings/net.lm2#L20106):**
 
   ```lm2
-  net\lwip\altcp_get_tcp_addrinfo(input_conn input_local input_addr input_port)
+  net.lwip\altcp_get_tcp_addrinfo(input_conn input_local input_addr input_port)
   ```
 
   **C implementation:** [altcp.c:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-478)
@@ -1446,14 +1446,14 @@ Host and service names are mapped to network addresses and ports.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\gethostname`](../../docs/core_catalog/bindings/net.lm2#L645)
+- [`net.gethostname`](../../docs/core_catalog/bindings/net.lm2#L645)
 
   Get name of the current machine If the buffer was not large enough, an error will be returned.
 
   **Call shape [`apr_gethostname`](../../docs/core_catalog/bindings/net.lm2#L645):**
 
   ```lm2
-  net\apr\gethostname(input_buf input_len input_cont)
+  net.apr\gethostname(input_buf input_len input_cont)
   ```
 
   **C implementation — source variants:** [os2/sockopt.c:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockopt.c&lang=en#line-132) · [unix/sockopt.c:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockopt.c&lang=en#line-389) · [win32/sockopt.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockopt.c&lang=en#line-289)
@@ -1466,14 +1466,14 @@ Host and service names are mapped to network addresses and ports.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`net\getnameinfo`](../../docs/core_catalog/bindings/net.lm2#L816)
+- [`net.getnameinfo`](../../docs/core_catalog/bindings/net.lm2#L816)
 
   Look up the host name from an apr_sockaddr_t. Results can vary significantly between platforms when processing wildcard socket addresses.
 
   **Call shape [`apr_getnameinfo`](../../docs/core_catalog/bindings/net.lm2#L816):**
 
   ```lm2
-  net\apr\getnameinfo(input_hostname input_sa input_flags)
+  net.apr\getnameinfo(input_hostname input_sa input_flags)
   ```
 
   **C implementation:** [sockaddr.c:741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockaddr.c&lang=en#line-741)
@@ -1486,14 +1486,14 @@ Host and service names are mapped to network addresses and ports.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`net\getservbyname`](../../docs/core_catalog/bindings/net.lm2#L228)
+- [`net.getservbyname`](../../docs/core_catalog/bindings/net.lm2#L228)
 
   Given an apr_sockaddr_t and a service name, set the port for the service
 
   **Call shape [`apr_getservbyname`](../../docs/core_catalog/bindings/net.lm2#L228):**
 
   ```lm2
-  net\apr\getservbyname(input_sockaddr input_servname)
+  net.apr\getservbyname(input_sockaddr input_servname)
   ```
 
   **C implementation:** [sockaddr.c:871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockaddr.c&lang=en#line-871)
@@ -1506,7 +1506,7 @@ Host and service names are mapped to network addresses and ports.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`net\dns_getserver`](../../docs/core_catalog/bindings/net.lm2#L24407)
+- [`net.dns_getserver`](../../docs/core_catalog/bindings/net.lm2#L24407)
 
   **Result:** IP address of the indexed DNS server or "ip_addr_any" if the DNS
   server has not been configured.
@@ -1514,7 +1514,7 @@ Host and service names are mapped to network addresses and ports.
   **Call shape [`dns_getserver`](../../docs/core_catalog/bindings/net.lm2#L24407):**
 
   ```lm2
-  net\lwip\dns_getserver(input_numdns)
+  net.lwip\dns_getserver(input_numdns)
   ```
 
   <a id="worked-capi_4e688b14f5cd2869"></a>
@@ -1523,7 +1523,7 @@ Host and service names are mapped to network addresses and ports.
   Save the address returned by `dns_getserver` and check it before accessing the data.
 
   ```lm2
-  const: address :@net\lwip\ip_addr_t net\lwip\dns_getserver(numdns)
+  const: address :@net.lwip\ip_addr_t net.lwip\dns_getserver(numdns)
   hasAddress :int (address != 0)
   ```
 
@@ -1539,12 +1539,12 @@ Host and service names are mapped to network addresses and ports.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\lwip_freeaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L23553)
+- [`net.lwip_freeaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L23553)
 
   **Call shape [`lwip_freeaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L23553):**
 
   ```lm2
-  net\lwip\lwip_freeaddrinfo(input_ai)
+  net.lwip\lwip_freeaddrinfo(input_ai)
   ```
 
   Source: [netdb.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetdb.h&lang=en#line-125) · [LMX adapter: net.lm2:23549](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23549)
@@ -1555,12 +1555,12 @@ Host and service names are mapped to network addresses and ports.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\lwip_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L18878)
+- [`net.lwip_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L18878)
 
   **Call shape [`lwip_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L18878):**
 
   ```lm2
-  net\lwip\lwip_getaddrinfo(input_nodename input_servname input_hints input_res)
+  net.lwip\lwip_getaddrinfo(input_nodename input_servname input_hints input_res)
   ```
 
   Source: [netdb.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetdb.h&lang=en#line-126) · [LMX adapter: net.lm2:18867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18867)
@@ -1571,12 +1571,12 @@ Host and service names are mapped to network addresses and ports.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\tcp_tcp_get_tcp_addrinfo`](../../docs/core_catalog/bindings/net.lm2#L22235)
+- [`net.tcp_tcp_get_tcp_addrinfo`](../../docs/core_catalog/bindings/net.lm2#L22235)
 
   **Call shape [`tcp_tcp_get_tcp_addrinfo`](../../docs/core_catalog/bindings/net.lm2#L22235):**
 
   ```lm2
-  net\lwip\tcp_tcp_get_tcp_addrinfo(input_pcb input_local input_addr input_port)
+  net.lwip\tcp_tcp_get_tcp_addrinfo(input_pcb input_local input_addr input_port)
   ```
 
   **C implementation:** [tcp.c:2370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-2370)
@@ -1599,7 +1599,7 @@ This family handles numeric IPv4 addresses, their text form and subnet masks.
 | `buf`, `buflen` | IPv4 text output and its byte capacity, including the terminating NUL. |
 | `netmask`, `netif` | Netmask is the IPv4 mask to validate; netif supplies the interface context for a broadcast-address test. |
 
-- [`net\ip4_addr_isbroadcast_u32`](../../docs/core_catalog/bindings/net.lm2#L22875)
+- [`net.ip4_addr_isbroadcast_u32`](../../docs/core_catalog/bindings/net.lm2#L22875)
 
   Determine if an address is a broadcast address on a network interface
 
@@ -1608,7 +1608,7 @@ This family handles numeric IPv4 addresses, their text form and subnet masks.
   **Call shape [`ip4_addr_isbroadcast_u32`](../../docs/core_catalog/bindings/net.lm2#L22875):**
 
   ```lm2
-  net\lwip\ip4_addr_isbroadcast_u32(input_addr input_netif)
+  net.lwip\ip4_addr_isbroadcast_u32(input_addr input_netif)
   ```
 
   <details>
@@ -1628,7 +1628,7 @@ This family handles numeric IPv4 addresses, their text form and subnet masks.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\ip4_addr_netmask_valid`](../../docs/core_catalog/bindings/net.lm2#L24347)
+- [`net.ip4_addr_netmask_valid`](../../docs/core_catalog/bindings/net.lm2#L24347)
 
   Checks if a netmask is valid (starting with ones, then only zeros)
 
@@ -1637,7 +1637,7 @@ This family handles numeric IPv4 addresses, their text form and subnet masks.
   **Call shape [`ip4_addr_netmask_valid`](../../docs/core_catalog/bindings/net.lm2#L24347):**
 
   ```lm2
-  net\lwip\ip4_addr_netmask_valid(input_netmask)
+  net.lwip\ip4_addr_netmask_valid(input_netmask)
   ```
 
   **C implementation:** [ip4_addr.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=en#line-93)
@@ -1650,7 +1650,7 @@ This family handles numeric IPv4 addresses, their text form and subnet masks.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\ip4addr_aton`](../../docs/core_catalog/bindings/net.lm2#L18971)
+- [`net.ip4addr_aton`](../../docs/core_catalog/bindings/net.lm2#L18971)
 
   Check whether "cp" is a valid ascii representation of an Internet address and convert to a binary address. Returns 1 if the address is valid, 0 if not. This replaces inet_addr, the return value from which cannot distinguish between failure and a local broadcast address.
 
@@ -1659,7 +1659,7 @@ This family handles numeric IPv4 addresses, their text form and subnet masks.
   **Call shape [`ip4addr_aton`](../../docs/core_catalog/bindings/net.lm2#L18971):**
 
   ```lm2
-  net\lwip\ip4addr_aton(input_cp input_addr)
+  net.lwip\ip4addr_aton(input_cp input_addr)
   ```
 
   **C implementation:** [ip4_addr.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=en#line-145)
@@ -1684,14 +1684,14 @@ This family handles numeric IPv4 addresses, their text form and subnet masks.
   MoreSystemsLwipIpv4Text:
       return: int
       run:
-          net\lwip\ip4_addr_t: address mask
+          net.lwip\ip4_addr_t: address mask
           text :[16]char
-          Standard\assert(net\lwip\ip4addr_aton("192.0.2.25" @address))
-          Standard\assert(net\lwip\ip4addr_ntoa_r(@address @text[0] 16) = @text[0])
+          Standard\assert(net.lwip\ip4addr_aton("192.0.2.25" @address))
+          Standard\assert(net.lwip\ip4addr_ntoa_r(@address @text[0] 16) = @text[0])
           Standard\assert(Standard\strcmp(@text[0] "192.0.2.25") = 0)
-          Standard\assert(net\lwip\ip4addr_aton("255.255.255.0" @mask) && net\lwip\ip4_addr_netmask_valid(mask\addr))
-          Standard\assert(net\lwip\ip4addr_aton("255.0.255.0" @mask) && net\lwip\ip4_addr_netmask_valid(mask\addr) = 0)
-          Standard\assert(net\lwip\ip4addr_aton("300.0.0.1" @address) = 0)
+          Standard\assert(net.lwip\ip4addr_aton("255.255.255.0" @mask) && net.lwip\ip4_addr_netmask_valid(mask\addr))
+          Standard\assert(net.lwip\ip4addr_aton("255.0.255.0" @mask) && net.lwip\ip4_addr_netmask_valid(mask\addr) = 0)
+          Standard\assert(net.lwip\ip4addr_aton("300.0.0.1" @address) = 0)
           Standard\puts("IPv4 preserved; /24 mask valid; broken mask rejected")
           return: 0
   ```
@@ -1700,7 +1700,7 @@ This family handles numeric IPv4 addresses, their text form and subnet masks.
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_lwip_ipv4_text.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_lwip_ipv4_text.lm3&lang=en&ref=main#line-1)
 
-- [`net\ip4addr_ntoa`](../../docs/core_catalog/bindings/net.lm2#L23356)
+- [`net.ip4addr_ntoa`](../../docs/core_catalog/bindings/net.lm2#L23356)
 
   returns ptr to static buffer; not reentrant!
 
@@ -1710,7 +1710,7 @@ This family handles numeric IPv4 addresses, their text form and subnet masks.
   **Call shape [`ip4addr_ntoa`](../../docs/core_catalog/bindings/net.lm2#L23356):**
 
   ```lm2
-  net\lwip\ip4addr_ntoa(input_addr)
+  net.lwip\ip4addr_ntoa(input_addr)
   ```
 
   <a id="worked-capi_02c15d2561ad512e"></a>
@@ -1719,7 +1719,7 @@ This family handles numeric IPv4 addresses, their text form and subnet masks.
   Save the address returned by `ip4addr_ntoa` and check it before accessing the data.
 
   ```lm2
-  address :@char net\lwip\ip4addr_ntoa(addr)
+  address :@char net.lwip\ip4addr_ntoa(addr)
   hasAddress :int (address != 0)
   ```
 
@@ -1743,7 +1743,7 @@ This family handles numeric IPv4 addresses, their text form and subnet masks.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\ip4addr_ntoa_r`](../../docs/core_catalog/bindings/net.lm2#L19708)
+- [`net.ip4addr_ntoa_r`](../../docs/core_catalog/bindings/net.lm2#L19708)
 
   Same as ip4addr_ntoa, but reentrant since a user-supplied buffer is used.
 
@@ -1753,7 +1753,7 @@ This family handles numeric IPv4 addresses, their text form and subnet masks.
   **Call shape [`ip4addr_ntoa_r`](../../docs/core_catalog/bindings/net.lm2#L19708):**
 
   ```lm2
-  net\lwip\ip4addr_ntoa_r(input_addr input_buf input_buflen)
+  net.lwip\ip4addr_ntoa_r(input_addr input_buf input_buflen)
   ```
 
   **C implementation:** [ip4_addr.c:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=en#line-285)
@@ -1773,10 +1773,10 @@ Validate IPv4 mask `255.255.255.255`. All 32 bits are set.
 
 ```lm2
 SingleAddressMask:
-    return: net\lwip\u8_t
+    return: net.lwip\u8_t
     run:
-        mask :net\lwip\u32_t 0xFFFFFFFF
-        return: net\lwip\ip4_addr_netmask_valid(mask)
+        mask :net.lwip\u32_t 0xFFFFFFFF
+        return: net.lwip\ip4_addr_netmask_valid(mask)
 ```
 
 The result 1 indicates a valid mask. No address bits are left free, so it selects a single address.
@@ -1798,7 +1798,7 @@ This family handles IPv6 addresses, their text form and interface state.
 | `from_mac_48bit`, `i0`, `i1`, `i2`, `i3` | From_mac_48bit selects link-local address construction from a 48-bit MAC. I0…i3 supply the four IPv6 words when setting an address in parts. |
 | `p`, `proto`, `proto_len`, `chksum_len`, `src` | P holds the message to checksum; src/dest and proto form the IPv6 pseudo-header. Proto_len is the message length and chksum_len the checked portion, in bytes. |
 
-- [`net\ip6_chksum_pseudo`](../../docs/core_catalog/bindings/net.lm2#L21944)
+- [`net.ip6_chksum_pseudo`](../../docs/core_catalog/bindings/net.lm2#L21944)
 
   Calculates the checksum with IPv6 pseudo header used by TCP and UDP for a pbuf chain. IPv6 addresses are expected to be in network byte order.
 
@@ -1807,7 +1807,7 @@ This family handles IPv6 addresses, their text form and interface state.
   **Call shape [`ip6_chksum_pseudo`](../../docs/core_catalog/bindings/net.lm2#L21944):**
 
   ```lm2
-  net\lwip\ip6_chksum_pseudo(input_p input_proto input_proto_len input_src input_dest)
+  net.lwip\ip6_chksum_pseudo(input_p input_proto input_proto_len input_src input_dest)
   ```
 
   **C implementation:** [inet_chksum.c:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=en#line-343)
@@ -1820,7 +1820,7 @@ This family handles IPv6 addresses, their text form and interface state.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\ip6_chksum_pseudo_partial`](../../docs/core_catalog/bindings/net.lm2#L22004)
+- [`net.ip6_chksum_pseudo_partial`](../../docs/core_catalog/bindings/net.lm2#L22004)
 
   Calculates the checksum with IPv6 pseudo header used by TCP and UDP for a pbuf chain. IPv6 addresses are expected to be in network byte order. Will only compute for a portion of the payload.
 
@@ -1829,7 +1829,7 @@ This family handles IPv6 addresses, their text form and interface state.
   **Call shape [`ip6_chksum_pseudo_partial`](../../docs/core_catalog/bindings/net.lm2#L22004):**
 
   ```lm2
-  net\lwip\ip6_chksum_pseudo_partial(input_p input_proto input_proto_len input_chksum_len input_src input_dest)
+  net.lwip\ip6_chksum_pseudo_partial(input_p input_proto input_proto_len input_chksum_len input_src input_dest)
   ```
 
   **C implementation:** [inet_chksum.c:491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=en#line-491)
@@ -1842,7 +1842,7 @@ This family handles IPv6 addresses, their text form and interface state.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\ip6_select_source_address`](../../docs/core_catalog/bindings/net.lm2#L20898)
+- [`net.ip6_select_source_address`](../../docs/core_catalog/bindings/net.lm2#L20898)
 
   **Result:** the most suitable source address to use, or NULL if no suitable
   source address is found
@@ -1850,7 +1850,7 @@ This family handles IPv6 addresses, their text form and interface state.
   **Call shape [`ip6_select_source_address`](../../docs/core_catalog/bindings/net.lm2#L20898):**
 
   ```lm2
-  net\lwip\ip6_select_source_address(input_netif input_dest)
+  net.lwip\ip6_select_source_address(input_netif input_dest)
   ```
 
   **C implementation:** [ip6.c:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=en#line-283)
@@ -1863,7 +1863,7 @@ This family handles IPv6 addresses, their text form and interface state.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\ip6addr_aton`](../../docs/core_catalog/bindings/net.lm2#L18986)
+- [`net.ip6addr_aton`](../../docs/core_catalog/bindings/net.lm2#L18986)
 
   Check whether "cp" is a valid ascii representation of an IPv6 address and convert to a binary address. Returns 1 if the address is valid, 0 if not.
 
@@ -1872,7 +1872,7 @@ This family handles IPv6 addresses, their text form and interface state.
   **Call shape [`ip6addr_aton`](../../docs/core_catalog/bindings/net.lm2#L18986):**
 
   ```lm2
-  net\lwip\ip6addr_aton(input_cp input_addr)
+  net.lwip\ip6addr_aton(input_cp input_addr)
   ```
 
   **C implementation:** [ip6_addr.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6_addr.c&lang=en#line-72)
@@ -1885,7 +1885,7 @@ This family handles IPv6 addresses, their text form and interface state.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\ip6addr_ntoa`](../../docs/core_catalog/bindings/net.lm2#L23422)
+- [`net.ip6addr_ntoa`](../../docs/core_catalog/bindings/net.lm2#L23422)
 
   returns ptr to static buffer; not reentrant!
 
@@ -1895,7 +1895,7 @@ This family handles IPv6 addresses, their text form and interface state.
   **Call shape [`ip6addr_ntoa`](../../docs/core_catalog/bindings/net.lm2#L23422):**
 
   ```lm2
-  net\lwip\ip6addr_ntoa(input_addr)
+  net.lwip\ip6addr_ntoa(input_addr)
   ```
 
   <a id="worked-capi_fbb2e1839d1607d5"></a>
@@ -1904,7 +1904,7 @@ This family handles IPv6 addresses, their text form and interface state.
   Save the address returned by `ip6addr_ntoa` and check it before accessing the data.
 
   ```lm2
-  address :@char net\lwip\ip6addr_ntoa(addr)
+  address :@char net.lwip\ip6addr_ntoa(addr)
   hasAddress :int (address != 0)
   ```
 
@@ -1928,7 +1928,7 @@ This family handles IPv6 addresses, their text form and interface state.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\ip6addr_ntoa_r`](../../docs/core_catalog/bindings/net.lm2#L19753)
+- [`net.ip6addr_ntoa_r`](../../docs/core_catalog/bindings/net.lm2#L19753)
 
   Same as ipaddr_ntoa, but reentrant since a user-supplied buffer is used.
 
@@ -1938,7 +1938,7 @@ This family handles IPv6 addresses, their text form and interface state.
   **Call shape [`ip6addr_ntoa_r`](../../docs/core_catalog/bindings/net.lm2#L19753):**
 
   ```lm2
-  net\lwip\ip6addr_ntoa_r(input_addr input_buf input_buflen)
+  net.lwip\ip6addr_ntoa_r(input_addr input_buf input_buflen)
   ```
 
   **C implementation:** [ip6_addr.c:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6_addr.c&lang=en#line-234)
@@ -1951,12 +1951,12 @@ This family handles IPv6 addresses, their text form and interface state.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netif_add_ip6_address`](../../docs/core_catalog/bindings/net.lm2#L20945)
+- [`net.netif_add_ip6_address`](../../docs/core_catalog/bindings/net.lm2#L20945)
 
   **Call shape [`netif_add_ip6_address`](../../docs/core_catalog/bindings/net.lm2#L20945):**
 
   ```lm2
-  net\lwip\netif_add_ip6_address(input_netif input_ip6addr input_chosen_idx)
+  net.lwip\netif_add_ip6_address(input_netif input_ip6addr input_chosen_idx)
   ```
 
   **C implementation:** [netif.c:1621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1621)
@@ -1969,12 +1969,12 @@ This family handles IPv6 addresses, their text form and interface state.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netif_create_ip6_linklocal_address`](../../docs/core_catalog/bindings/net.lm2#L21197)
+- [`net.netif_create_ip6_linklocal_address`](../../docs/core_catalog/bindings/net.lm2#L21197)
 
   **Call shape [`netif_create_ip6_linklocal_address`](../../docs/core_catalog/bindings/net.lm2#L21197):**
 
   ```lm2
-  net\lwip\netif_create_ip6_linklocal_address(input_netif input_from_mac_48bit)
+  net.lwip\netif_create_ip6_linklocal_address(input_netif input_from_mac_48bit)
   ```
 
   **C implementation:** [netif.c:1553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1553)
@@ -1987,7 +1987,7 @@ This family handles IPv6 addresses, their text form and interface state.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netif_get_ip6_addr_match`](../../docs/core_catalog/bindings/net.lm2#L20931)
+- [`net.netif_get_ip6_addr_match`](../../docs/core_catalog/bindings/net.lm2#L20931)
 
   Checks if a specific local address is present on the netif and returns its index. Depending on its state, it may or may not be assigned to the interface (as per RFC terminology).
 
@@ -1997,7 +1997,7 @@ This family handles IPv6 addresses, their text form and interface state.
   **Call shape [`netif_get_ip6_addr_match`](../../docs/core_catalog/bindings/net.lm2#L20931):**
 
   ```lm2
-  net\lwip\netif_get_ip6_addr_match(input_netif input_ip6addr)
+  net.lwip\netif_get_ip6_addr_match(input_netif input_ip6addr)
   ```
 
   <details>
@@ -2019,12 +2019,12 @@ This family handles IPv6 addresses, their text form and interface state.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netif_ip6_addr_set`](../../docs/core_catalog/bindings/net.lm2#L21141)
+- [`net.netif_ip6_addr_set`](../../docs/core_catalog/bindings/net.lm2#L21141)
 
   **Call shape [`netif_ip6_addr_set`](../../docs/core_catalog/bindings/net.lm2#L21141):**
 
   ```lm2
-  net\lwip\netif_ip6_addr_set(input_netif input_addr_idx input_addr6)
+  net.lwip\netif_ip6_addr_set(input_netif input_addr_idx input_addr6)
   ```
 
   <details>
@@ -2044,14 +2044,14 @@ This family handles IPv6 addresses, their text form and interface state.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netif_ip6_addr_set_parts`](../../docs/core_catalog/bindings/net.lm2#L21158)
+- [`net.netif_ip6_addr_set_parts`](../../docs/core_catalog/bindings/net.lm2#L21158)
 
   Change an IPv6 address of a network interface (internal version taking 4 * u32_t)
 
   **Call shape [`netif_ip6_addr_set_parts`](../../docs/core_catalog/bindings/net.lm2#L21158):**
 
   ```lm2
-  net\lwip\netif_ip6_addr_set_parts(input_netif input_addr_idx input_i0 input_i1 input_i2 input_i3)
+  net.lwip\netif_ip6_addr_set_parts(input_netif input_addr_idx input_i0 input_i1 input_i2 input_i3)
   ```
 
   **C implementation:** [netif.c:1392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1392)
@@ -2064,12 +2064,12 @@ This family handles IPv6 addresses, their text form and interface state.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netif_ip6_addr_set_state`](../../docs/core_catalog/bindings/net.lm2#L21185)
+- [`net.netif_ip6_addr_set_state`](../../docs/core_catalog/bindings/net.lm2#L21185)
 
   **Call shape [`netif_ip6_addr_set_state`](../../docs/core_catalog/bindings/net.lm2#L21185):**
 
   ```lm2
-  net\lwip\netif_ip6_addr_set_state(input_netif input_addr_idx input_state)
+  net.lwip\netif_ip6_addr_set_state(input_netif input_addr_idx input_state)
   ```
 
   **C implementation:** [netif.c:1449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1449)

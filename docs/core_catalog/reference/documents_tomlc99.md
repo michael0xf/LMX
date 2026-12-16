@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/documents_tomlc99.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\config](../bindings/document.lm2#L23708).
+Адаптеры: [document.config](../bindings/document.lm2#L23708).
 
 Версия: `62ce93ceb713`.
 Записей: **38**; кандидатов вызова: **38**; scalar prototypes: **0**.
 
-Пакеты: `document\config`.
+Пакеты: `document.config`.
 CMake: `LMX::tomlc99`.
 
 | Категория | Записи |

@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `image\capture`.
+Группа: `image.capture`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -32,7 +32,7 @@
 | `timestampNS` | Выходная временная метка кадра в наносекундах. |
 | `frame` | Поверхность кадра, полученная через AcquireCameraFrame. |
 
-- [`image\capture\AcquireCameraFrame`](../../docs/core_catalog/bindings/image.lm2#L1615)
+- [`image.capture\AcquireCameraFrame`](../../docs/core_catalog/bindings/image.lm2#L1615)
 
   Приобретите рамку.
 
@@ -41,7 +41,7 @@
   **Форма вызова [`SDL_AcquireCameraFrame`](../../docs/core_catalog/bindings/image.lm2#L1615):**
 
   ```lm2
-  image\capture\sdl\AcquireCameraFrame(input_camera input_timestampNS)
+  image.capture\sdl\AcquireCameraFrame(input_camera input_timestampNS)
   ```
 
   <a id="worked-capi_9bcd0b3f8791c65b"></a>
@@ -50,7 +50,7 @@
   Сохраним адрес, возвращённый `AcquireCameraFrame`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@image\capture\sdl\SDL_Surface image\capture\sdl\AcquireCameraFrame(camera timestampNS)
+  address :@image.capture\sdl\SDL_Surface image.capture\sdl\AcquireCameraFrame(camera timestampNS)
   hasAddress :int (address != 0)
   ```
 
@@ -89,14 +89,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`image\capture\ReleaseCameraFrame`](../../docs/core_catalog/bindings/image.lm2#L1601)
+- [`image.capture\ReleaseCameraFrame`](../../docs/core_catalog/bindings/image.lm2#L1601)
 
   Выпустите frame видео, полученного с камеры.
 
   **Форма вызова [`SDL_ReleaseCameraFrame`](../../docs/core_catalog/bindings/image.lm2#L1601):**
 
   ```lm2
-  image\capture\sdl\ReleaseCameraFrame(input_camera input_frame)
+  image.capture\sdl\ReleaseCameraFrame(input_camera input_frame)
   ```
 
   <details>
@@ -142,14 +142,14 @@
 | `count` | Место для количества найденных устройств или режимов. |
 | `index` | Индекс драйвера в перечисляемом списке. |
 
-- [`image\capture\CloseCamera`](../../docs/core_catalog/bindings/image.lm2#L1681)
+- [`image.capture\CloseCamera`](../../docs/core_catalog/bindings/image.lm2#L1681)
 
   Используйте эту function, чтобы выключить обработку камеры и закрыть устройство камеры.
 
   **Форма вызова [`SDL_CloseCamera`](../../docs/core_catalog/bindings/image.lm2#L1681):**
 
   ```lm2
-  image\capture\sdl\CloseCamera(input_camera)
+  image.capture\sdl\CloseCamera(input_camera)
   ```
 
   <details>
@@ -173,7 +173,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`image\capture\GetCameraDriver`](../../docs/core_catalog/bindings/image.lm2#L1546)
+- [`image.capture\GetCameraDriver`](../../docs/core_catalog/bindings/image.lm2#L1546)
 
   Используйте эту function, чтобы получить имя встроенного драйвера камеры.
 
@@ -182,7 +182,7 @@
   **Форма вызова [`SDL_GetCameraDriver`](../../docs/core_catalog/bindings/image.lm2#L1546):**
 
   ```lm2
-  image\capture\sdl\GetCameraDriver(input_index)
+  image.capture\sdl\GetCameraDriver(input_index)
   ```
 
   <details>
@@ -211,7 +211,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`image\capture\GetCameraFormat`](../../docs/core_catalog/bindings/image.lm2#L1589)
+- [`image.capture\GetCameraFormat`](../../docs/core_catalog/bindings/image.lm2#L1589)
 
   Получите спецификацию, которую камера использует при создании изображений.
 
@@ -220,7 +220,7 @@
   **Форма вызова [`SDL_GetCameraFormat`](../../docs/core_catalog/bindings/image.lm2#L1589):**
 
   ```lm2
-  image\capture\sdl\GetCameraFormat(input_camera input_spec)
+  image.capture\sdl\GetCameraFormat(input_camera input_spec)
   ```
 
   <details>
@@ -248,7 +248,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`image\capture\GetCameraID`](../../docs/core_catalog/bindings/image.lm2#L1649)
+- [`image.capture\GetCameraID`](../../docs/core_catalog/bindings/image.lm2#L1649)
 
   Получите instance ID открытой камеры.
 
@@ -257,7 +257,7 @@
   **Форма вызова [`SDL_GetCameraID`](../../docs/core_catalog/bindings/image.lm2#L1649):**
 
   ```lm2
-  image\capture\sdl\GetCameraID(input_camera)
+  image.capture\sdl\GetCameraID(input_camera)
   ```
 
   <details>
@@ -281,7 +281,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`image\capture\GetCameraName`](../../docs/core_catalog/bindings/image.lm2#L1534)
+- [`image.capture\GetCameraName`](../../docs/core_catalog/bindings/image.lm2#L1534)
 
   Получите удобочитаемое имя устройства для камеры.
 
@@ -290,7 +290,7 @@
   **Форма вызова [`SDL_GetCameraName`](../../docs/core_catalog/bindings/image.lm2#L1534):**
 
   ```lm2
-  image\capture\sdl\GetCameraName(input_instance_id)
+  image.capture\sdl\GetCameraName(input_instance_id)
   ```
 
   <details>
@@ -314,7 +314,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`image\capture\GetCameraPermissionState`](../../docs/core_catalog/bindings/image.lm2#L1661)
+- [`image.capture\GetCameraPermissionState`](../../docs/core_catalog/bindings/image.lm2#L1661)
 
   Запросить, разрешен ли доступ к камере пользователем.
 
@@ -323,7 +323,7 @@
   **Форма вызова [`SDL_GetCameraPermissionState`](../../docs/core_catalog/bindings/image.lm2#L1661):**
 
   ```lm2
-  image\capture\sdl\GetCameraPermissionState(input_camera)
+  image.capture\sdl\GetCameraPermissionState(input_camera)
   ```
 
   <details>
@@ -356,7 +356,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`image\capture\GetCameraPosition`](../../docs/core_catalog/bindings/image.lm2#L1523)
+- [`image.capture\GetCameraPosition`](../../docs/core_catalog/bindings/image.lm2#L1523)
 
   Получите положение камеры относительно системы.
 
@@ -365,7 +365,7 @@
   **Форма вызова [`SDL_GetCameraPosition`](../../docs/core_catalog/bindings/image.lm2#L1523):**
 
   ```lm2
-  image\capture\sdl\GetCameraPosition(input_instance_id)
+  image.capture\sdl\GetCameraPosition(input_instance_id)
   ```
 
   <details>
@@ -391,7 +391,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`image\capture\GetCameraProperties`](../../docs/core_catalog/bindings/image.lm2#L1672)
+- [`image.capture\GetCameraProperties`](../../docs/core_catalog/bindings/image.lm2#L1672)
 
   Получите свойства, связанные с открытой камерой.
 
@@ -400,7 +400,7 @@
   **Форма вызова [`SDL_GetCameraProperties`](../../docs/core_catalog/bindings/image.lm2#L1672):**
 
   ```lm2
-  image\capture\sdl\GetCameraProperties(input_camera)
+  image.capture\sdl\GetCameraProperties(input_camera)
   ```
 
   <details>
@@ -422,7 +422,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`image\capture\GetCameraSupportedFormats`](../../docs/core_catalog/bindings/image.lm2#L1575)
+- [`image.capture\GetCameraSupportedFormats`](../../docs/core_catalog/bindings/image.lm2#L1575)
 
   Получите список собственных format/размеров, которые поддерживает камера.
 
@@ -431,7 +431,7 @@
   **Форма вызова [`SDL_GetCameraSupportedFormats`](../../docs/core_catalog/bindings/image.lm2#L1575):**
 
   ```lm2
-  image\capture\sdl\GetCameraSupportedFormats(input_instance_id input_count)
+  image.capture\sdl\GetCameraSupportedFormats(input_instance_id input_count)
   ```
 
   <details>
@@ -464,7 +464,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`image\capture\GetCameras`](../../docs/core_catalog/bindings/image.lm2#L1694)
+- [`image.capture\GetCameras`](../../docs/core_catalog/bindings/image.lm2#L1694)
 
   Получите список подключенных в данный момент устройств камер.
 
@@ -473,7 +473,7 @@
   **Форма вызова [`SDL_GetCameras`](../../docs/core_catalog/bindings/image.lm2#L1694):**
 
   ```lm2
-  image\capture\sdl\GetCameras(input_count)
+  image.capture\sdl\GetCameras(input_count)
   ```
 
   <details>
@@ -497,7 +497,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`image\capture\GetCurrentCameraDriver`](../../docs/core_catalog/bindings/image.lm2#L1626)
+- [`image.capture\GetCurrentCameraDriver`](../../docs/core_catalog/bindings/image.lm2#L1626)
 
   Получите имя текущего драйвера камеры.
 
@@ -506,7 +506,7 @@
   **Форма вызова [`SDL_GetCurrentCameraDriver`](../../docs/core_catalog/bindings/image.lm2#L1626):**
 
   ```lm2
-  image\capture\sdl\GetCurrentCameraDriver()
+  image.capture\sdl\GetCurrentCameraDriver()
   ```
 
   <details>
@@ -531,7 +531,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`image\capture\GetNumCameraDrivers`](../../docs/core_catalog/bindings/image.lm2#L1636)
+- [`image.capture\GetNumCameraDrivers`](../../docs/core_catalog/bindings/image.lm2#L1636)
 
   Используйте эту function, чтобы получить количество встроенных драйверов камеры.
 
@@ -540,7 +540,7 @@
   **Форма вызова [`SDL_GetNumCameraDrivers`](../../docs/core_catalog/bindings/image.lm2#L1636):**
 
   ```lm2
-  image\capture\sdl\GetNumCameraDrivers()
+  image.capture\sdl\GetNumCameraDrivers()
   ```
 
   <a id="worked-capi_0f15ddd576f7c122"></a>
@@ -549,7 +549,7 @@
   Сравним результат `GetNumCameraDrivers` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured := image\capture\sdl\GetNumCameraDrivers(), atLeast16 := measured >= 16
+  int: measured := image.capture\sdl\GetNumCameraDrivers(), atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -579,7 +579,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`image\capture\OpenCamera`](../../docs/core_catalog/bindings/image.lm2#L1560)
+- [`image.capture\OpenCamera`](../../docs/core_catalog/bindings/image.lm2#L1560)
 
   Откройте устройство видеозаписи ("camera").
 
@@ -588,7 +588,7 @@
   **Форма вызова [`SDL_OpenCamera`](../../docs/core_catalog/bindings/image.lm2#L1560):**
 
   ```lm2
-  image\capture\sdl\OpenCamera(input_instance_id input_spec)
+  image.capture\sdl\OpenCamera(input_instance_id input_spec)
   ```
 
   <details>

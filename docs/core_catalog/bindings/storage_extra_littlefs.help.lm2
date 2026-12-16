@@ -34,8 +34,8 @@ C99Help_storage_extra_littlefs:
     ---
     Fixture:
         entry :[]char "capi_f288d7d026fe4d39"
-        adapter :[]char "fs\\lfs_crc"
-        call :[]char "fs\\lfs_crc"
+        adapter :[]char "fs.lfs_crc"
+        call :[]char "fs.lfs_crc"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "crc"
@@ -56,7 +56,7 @@ C99Help_storage_extra_littlefs:
             size :size_t
             return: uint32_t
             run:
-                return: fs\lfs_crc(crc buffer size)
+                return: fs.lfs_crc(crc buffer size)
     ---
     Tests:
         file :[]char "storage_extra_littlefs.help.lm2"

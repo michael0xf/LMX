@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `db\document`.
+Группа: `db.document`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -26,12 +26,12 @@
 | `opts` | Объект настроек сессии/транзакции или требований к чтению и записи. Его заполняют перед запуском транзакции либо подключают к клиенту/базе. |
 | `timestamp`, `increment`, `cluster_time`, `cb`, `ctx` | Логическое время, режим причинной согласованности или snapshot и предел commit в миллисекундах. cb получает callback-контекст ctx при выполнении транзакции. |
 
-- [`db\document\mongoc_client_session_abort_transaction`](../../docs/core_catalog/bindings/db.lm2#L4764)
+- [`db.document\mongoc_client_session_abort_transaction`](../../docs/core_catalog/bindings/db.lm2#L4764)
 
   **Форма вызова [`mongoc_client_session_abort_transaction`](../../docs/core_catalog/bindings/db.lm2#L4764):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_abort_transaction(input_session input_error)
+  db.document\mongo_c_driver\mongoc_client_session_abort_transaction(input_session input_error)
   ```
 
   **Реализация C:** [mongoc-client-session.c:1329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-1329)
@@ -44,12 +44,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_session_advance_cluster_time`](../../docs/core_catalog/bindings/db.lm2#L4794)
+- [`db.document\mongoc_client_session_advance_cluster_time`](../../docs/core_catalog/bindings/db.lm2#L4794)
 
   **Форма вызова [`mongoc_client_session_advance_cluster_time`](../../docs/core_catalog/bindings/db.lm2#L4794):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_advance_cluster_time(input_session input_cluster_time)
+  db.document\mongo_c_driver\mongoc_client_session_advance_cluster_time(input_session input_cluster_time)
   ```
 
   **Реализация C:** [mongoc-client-session.c:886](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-886)
@@ -62,12 +62,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_session_advance_operation_time`](../../docs/core_catalog/bindings/db.lm2#L4823)
+- [`db.document\mongoc_client_session_advance_operation_time`](../../docs/core_catalog/bindings/db.lm2#L4823)
 
   **Форма вызова [`mongoc_client_session_advance_operation_time`](../../docs/core_catalog/bindings/db.lm2#L4823):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_advance_operation_time(input_session input_timestamp input_increment)
+  db.document\mongo_c_driver\mongoc_client_session_advance_operation_time(input_session input_timestamp input_increment)
   ```
 
   **Реализация C:** [mongoc-client-session.c:920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-920)
@@ -80,12 +80,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_session_append`](../../docs/core_catalog/bindings/db.lm2#L1785)
+- [`db.document\mongoc_client_session_append`](../../docs/core_catalog/bindings/db.lm2#L1785)
 
   **Форма вызова [`mongoc_client_session_append`](../../docs/core_catalog/bindings/db.lm2#L1785):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_append(input_client_session input_opts input_error)
+  db.document\mongo_c_driver\mongoc_client_session_append(input_client_session input_opts input_error)
   ```
 
   **Реализация C:** [mongoc-client-session.c:1654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-1654)
@@ -98,12 +98,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_session_commit_transaction`](../../docs/core_catalog/bindings/db.lm2#L4781)
+- [`db.document\mongoc_client_session_commit_transaction`](../../docs/core_catalog/bindings/db.lm2#L4781)
 
   **Форма вызова [`mongoc_client_session_commit_transaction`](../../docs/core_catalog/bindings/db.lm2#L4781):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_commit_transaction(input_session input_reply input_error)
+  db.document\mongo_c_driver\mongoc_client_session_commit_transaction(input_session input_reply input_error)
   ```
 
   **Реализация C:** [mongoc-client-session.c:1256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-1256)
@@ -116,12 +116,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_session_destroy`](../../docs/core_catalog/bindings/db.lm2#L10945)
+- [`db.document\mongoc_client_session_destroy`](../../docs/core_catalog/bindings/db.lm2#L10945)
 
   **Форма вызова [`mongoc_client_session_destroy`](../../docs/core_catalog/bindings/db.lm2#L10945):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_destroy(input_session)
+  db.document\mongo_c_driver\mongoc_client_session_destroy(input_session)
   ```
 
   **Реализация C:** [mongoc-client-session.c:1672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-1672)
@@ -134,12 +134,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_session_get_client`](../../docs/core_catalog/bindings/db.lm2#L9525)
+- [`db.document\mongoc_client_session_get_client`](../../docs/core_catalog/bindings/db.lm2#L9525)
 
   **Форма вызова [`mongoc_client_session_get_client`](../../docs/core_catalog/bindings/db.lm2#L9525):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_get_client(input_session)
+  db.document\mongo_c_driver\mongoc_client_session_get_client(input_session)
   ```
 
   **Реализация C:** [mongoc-client-session.c:812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-812)
@@ -152,12 +152,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_session_get_cluster_time`](../../docs/core_catalog/bindings/db.lm2#L9499)
+- [`db.document\mongoc_client_session_get_cluster_time`](../../docs/core_catalog/bindings/db.lm2#L9499)
 
   **Форма вызова [`mongoc_client_session_get_cluster_time`](../../docs/core_catalog/bindings/db.lm2#L9499):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_get_cluster_time(input_session)
+  db.document\mongo_c_driver\mongoc_client_session_get_cluster_time(input_session)
   ```
 
   **Реализация C:** [mongoc-client-session.c:838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-838)
@@ -170,12 +170,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_session_get_dirty`](../../docs/core_catalog/bindings/db.lm2#L10936)
+- [`db.document\mongoc_client_session_get_dirty`](../../docs/core_catalog/bindings/db.lm2#L10936)
 
   **Форма вызова [`mongoc_client_session_get_dirty`](../../docs/core_catalog/bindings/db.lm2#L10936):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_get_dirty(input_session)
+  db.document\mongo_c_driver\mongoc_client_session_get_dirty(input_session)
   ```
 
   <a id="worked-capi_27f3286ddb63bf91"></a>
@@ -185,7 +185,7 @@
 
   ```lm2
   matches :int 0
-  flag :native_bool db\document\mongo_c_driver\mongoc_client_session_get_dirty(session)
+  flag :native_bool db.document\mongo_c_driver\mongoc_client_session_get_dirty(session)
   if: flag
       matches += 1
   ```
@@ -202,12 +202,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_session_get_lsid`](../../docs/core_catalog/bindings/db.lm2#L9505)
+- [`db.document\mongoc_client_session_get_lsid`](../../docs/core_catalog/bindings/db.lm2#L9505)
 
   **Форма вызова [`mongoc_client_session_get_lsid`](../../docs/core_catalog/bindings/db.lm2#L9505):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_get_lsid(input_session)
+  db.document\mongo_c_driver\mongoc_client_session_get_lsid(input_session)
   ```
 
   **Реализация C:** [mongoc-client-session.c:830](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-830)
@@ -220,12 +220,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_session_get_operation_time`](../../docs/core_catalog/bindings/db.lm2#L1798)
+- [`db.document\mongoc_client_session_get_operation_time`](../../docs/core_catalog/bindings/db.lm2#L1798)
 
   **Форма вызова [`mongoc_client_session_get_operation_time`](../../docs/core_catalog/bindings/db.lm2#L1798):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_get_operation_time(input_session input_timestamp input_increment)
+  db.document\mongo_c_driver\mongoc_client_session_get_operation_time(input_session input_timestamp input_increment)
   ```
 
   **Реализация C:** [mongoc-client-session.c:907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-907)
@@ -238,12 +238,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_session_get_opts`](../../docs/core_catalog/bindings/db.lm2#L9515)
+- [`db.document\mongoc_client_session_get_opts`](../../docs/core_catalog/bindings/db.lm2#L9515)
 
   **Форма вызова [`mongoc_client_session_get_opts`](../../docs/core_catalog/bindings/db.lm2#L9515):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_get_opts(input_session)
+  db.document\mongo_c_driver\mongoc_client_session_get_opts(input_session)
   ```
 
   **Реализация C:** [mongoc-client-session.c:821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-821)
@@ -256,12 +256,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_session_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L9545)
+- [`db.document\mongoc_client_session_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L9545)
 
   **Форма вызова [`mongoc_client_session_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L9545):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_get_server_id(input_session)
+  db.document\mongo_c_driver\mongoc_client_session_get_server_id(input_session)
   ```
 
   **Реализация C:** [mongoc-client-session.c:850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-850)
@@ -274,12 +274,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_session_get_snapshot_time`](../../docs/core_catalog/bindings/db.lm2#L1815)
+- [`db.document\mongoc_client_session_get_snapshot_time`](../../docs/core_catalog/bindings/db.lm2#L1815)
 
   **Форма вызова [`mongoc_client_session_get_snapshot_time`](../../docs/core_catalog/bindings/db.lm2#L1815):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_get_snapshot_time(input_session input_timestamp input_increment input_error)
+  db.document\mongo_c_driver\mongoc_client_session_get_snapshot_time(input_session input_timestamp input_increment input_error)
   ```
 
   **Реализация C:** [mongoc-client-session.c:858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-858)
@@ -292,12 +292,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_session_in_transaction`](../../docs/core_catalog/bindings/db.lm2#L9489)
+- [`db.document\mongoc_client_session_in_transaction`](../../docs/core_catalog/bindings/db.lm2#L9489)
 
   **Форма вызова [`mongoc_client_session_in_transaction`](../../docs/core_catalog/bindings/db.lm2#L9489):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_in_transaction(input_session)
+  db.document\mongo_c_driver\mongoc_client_session_in_transaction(input_session)
   ```
 
   **Реализация C:** [mongoc-client-session.c:1215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-1215)
@@ -310,12 +310,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_session_start_transaction`](../../docs/core_catalog/bindings/db.lm2#L4810)
+- [`db.document\mongoc_client_session_start_transaction`](../../docs/core_catalog/bindings/db.lm2#L4810)
 
   **Форма вызова [`mongoc_client_session_start_transaction`](../../docs/core_catalog/bindings/db.lm2#L4810):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_start_transaction(input_session input_opts input_error)
+  db.document\mongo_c_driver\mongoc_client_session_start_transaction(input_session input_opts input_error)
   ```
 
   **Реализация C:** [mongoc-client-session.c:1129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-1129)
@@ -328,12 +328,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_session_with_transaction`](../../docs/core_catalog/bindings/db.lm2#L4750)
+- [`db.document\mongoc_client_session_with_transaction`](../../docs/core_catalog/bindings/db.lm2#L4750)
 
   **Форма вызова [`mongoc_client_session_with_transaction`](../../docs/core_catalog/bindings/db.lm2#L4750):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_with_transaction(input_session input_cb input_opts input_ctx input_reply input_error)
+  db.document\mongo_c_driver\mongoc_client_session_with_transaction(input_session input_cb input_opts input_ctx input_reply input_error)
   ```
 
   **Реализация C:** [mongoc-client-session.c:968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-968)
@@ -346,7 +346,7 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_start_session`](../../docs/core_catalog/bindings/db.lm2#L5238)
+- [`db.document\mongoc_client_start_session`](../../docs/core_catalog/bindings/db.lm2#L5238)
 
   --------------------------------------------------------------------------
 
@@ -360,7 +360,7 @@
   **Форма вызова [`mongoc_client_start_session`](../../docs/core_catalog/bindings/db.lm2#L5238):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_start_session(input_client input_opts input_error)
+  db.document\mongo_c_driver\mongoc_client_start_session(input_client input_opts input_error)
   ```
 
   <details>
@@ -393,12 +393,12 @@
 | `opts`, `txn_opts`, `read_concern`, `read_prefs`, `write_concern` | Объект настроек сессии/транзакции или требований к чтению и записи. Его заполняют перед запуском транзакции либо подключают к клиенту/базе. |
 | `timestamp`, `increment`, `causal_consistency`, `snapshot`, `max_commit_time_ms` | Логическое время, режим причинной согласованности или snapshot и предел commit в миллисекундах. cb получает callback-контекст ctx при выполнении транзакции. |
 
-- [`db\document\mongoc_session_opts_clone`](../../docs/core_catalog/bindings/db.lm2#L10117)
+- [`db.document\mongoc_session_opts_clone`](../../docs/core_catalog/bindings/db.lm2#L10117)
 
   **Форма вызова [`mongoc_session_opts_clone`](../../docs/core_catalog/bindings/db.lm2#L10117):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_session_opts_clone(input_opts)
+  db.document\mongo_c_driver\mongoc_session_opts_clone(input_opts)
   ```
 
   **Реализация C:** [mongoc-client-session.c:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-529)
@@ -411,12 +411,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\document\mongoc_session_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L11321)
+- [`db.document\mongoc_session_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L11321)
 
   **Форма вызова [`mongoc_session_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L11321):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_session_opts_destroy(input_opts)
+  db.document\mongo_c_driver\mongoc_session_opts_destroy(input_opts)
   ```
 
   **Реализация C:** [mongoc-client-session.c:545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-545)
@@ -429,12 +429,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\document\mongoc_session_opts_get_causal_consistency`](../../docs/core_catalog/bindings/db.lm2#L10094)
+- [`db.document\mongoc_session_opts_get_causal_consistency`](../../docs/core_catalog/bindings/db.lm2#L10094)
 
   **Форма вызова [`mongoc_session_opts_get_causal_consistency`](../../docs/core_catalog/bindings/db.lm2#L10094):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_session_opts_get_causal_consistency(input_opts)
+  db.document\mongo_c_driver\mongoc_session_opts_get_causal_consistency(input_opts)
   ```
 
   **Реализация C:** [mongoc-client-session.c:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-380)
@@ -447,12 +447,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\document\mongoc_session_opts_get_default_transaction_opts`](../../docs/core_catalog/bindings/db.lm2#L10108)
+- [`db.document\mongoc_session_opts_get_default_transaction_opts`](../../docs/core_catalog/bindings/db.lm2#L10108)
 
   **Форма вызова [`mongoc_session_opts_get_default_transaction_opts`](../../docs/core_catalog/bindings/db.lm2#L10108):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_session_opts_get_default_transaction_opts(input_opts)
+  db.document\mongo_c_driver\mongoc_session_opts_get_default_transaction_opts(input_opts)
   ```
 
   **Реализация C:** [mongoc-client-session.c:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-492)
@@ -465,12 +465,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\document\mongoc_session_opts_get_snapshot`](../../docs/core_catalog/bindings/db.lm2#L10099)
+- [`db.document\mongoc_session_opts_get_snapshot`](../../docs/core_catalog/bindings/db.lm2#L10099)
 
   **Форма вызова [`mongoc_session_opts_get_snapshot`](../../docs/core_catalog/bindings/db.lm2#L10099):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_session_opts_get_snapshot(input_opts)
+  db.document\mongo_c_driver\mongoc_session_opts_get_snapshot(input_opts)
   ```
 
   <a id="worked-capi_9f3326b44fc5f719"></a>
@@ -480,7 +480,7 @@
 
   ```lm2
   matches :int 0
-  flag :native_bool db\document\mongo_c_driver\mongoc_session_opts_get_snapshot(opts)
+  flag :native_bool db.document\mongo_c_driver\mongoc_session_opts_get_snapshot(opts)
   if: flag
       matches += 1
   ```
@@ -497,12 +497,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\document\mongoc_session_opts_get_snapshot_time`](../../docs/core_catalog/bindings/db.lm2#L1933)
+- [`db.document\mongoc_session_opts_get_snapshot_time`](../../docs/core_catalog/bindings/db.lm2#L1933)
 
   **Форма вызова [`mongoc_session_opts_get_snapshot_time`](../../docs/core_catalog/bindings/db.lm2#L1933):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_session_opts_get_snapshot_time(input_opts input_timestamp input_increment)
+  db.document\mongo_c_driver\mongoc_session_opts_get_snapshot_time(input_opts input_timestamp input_increment)
   ```
 
   **Реализация C:** [mongoc-client-session.c:444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-444)
@@ -515,12 +515,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\document\mongoc_session_opts_get_transaction_opts`](../../docs/core_catalog/bindings/db.lm2#L9535)
+- [`db.document\mongoc_session_opts_get_transaction_opts`](../../docs/core_catalog/bindings/db.lm2#L9535)
 
   **Форма вызова [`mongoc_session_opts_get_transaction_opts`](../../docs/core_catalog/bindings/db.lm2#L9535):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_session_opts_get_transaction_opts(input_session)
+  db.document\mongo_c_driver\mongoc_session_opts_get_transaction_opts(input_session)
   ```
 
   **Реализация C:** [mongoc-client-session.c:503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-503)
@@ -533,12 +533,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\document\mongoc_session_opts_new`](../../docs/core_catalog/bindings/db.lm2#L8333)
+- [`db.document\mongoc_session_opts_new`](../../docs/core_catalog/bindings/db.lm2#L8333)
 
   **Форма вызова [`mongoc_session_opts_new`](../../docs/core_catalog/bindings/db.lm2#L8333):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_session_opts_new()
+  db.document\mongo_c_driver\mongoc_session_opts_new()
   ```
 
   **Реализация C:** [mongoc-client-session.c:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-463)
@@ -551,12 +551,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\document\mongoc_session_opts_set_causal_consistency`](../../docs/core_catalog/bindings/db.lm2#L7084)
+- [`db.document\mongoc_session_opts_set_causal_consistency`](../../docs/core_catalog/bindings/db.lm2#L7084)
 
   **Форма вызова [`mongoc_session_opts_set_causal_consistency`](../../docs/core_catalog/bindings/db.lm2#L7084):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_session_opts_set_causal_consistency(input_opts input_causal_consistency)
+  db.document\mongo_c_driver\mongoc_session_opts_set_causal_consistency(input_opts input_causal_consistency)
   ```
 
   **Реализация C:** [mongoc-client-session.c:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-406)
@@ -569,12 +569,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\document\mongoc_session_opts_set_default_transaction_opts`](../../docs/core_catalog/bindings/db.lm2#L7105)
+- [`db.document\mongoc_session_opts_set_default_transaction_opts`](../../docs/core_catalog/bindings/db.lm2#L7105)
 
   **Форма вызова [`mongoc_session_opts_set_default_transaction_opts`](../../docs/core_catalog/bindings/db.lm2#L7105):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_session_opts_set_default_transaction_opts(input_opts input_txn_opts)
+  db.document\mongo_c_driver\mongoc_session_opts_set_default_transaction_opts(input_opts input_txn_opts)
   ```
 
   **Реализация C:** [mongoc-client-session.c:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-474)
@@ -587,12 +587,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\document\mongoc_session_opts_set_snapshot`](../../docs/core_catalog/bindings/db.lm2#L7094)
+- [`db.document\mongoc_session_opts_set_snapshot`](../../docs/core_catalog/bindings/db.lm2#L7094)
 
   **Форма вызова [`mongoc_session_opts_set_snapshot`](../../docs/core_catalog/bindings/db.lm2#L7094):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_session_opts_set_snapshot(input_opts input_snapshot)
+  db.document\mongo_c_driver\mongoc_session_opts_set_snapshot(input_opts input_snapshot)
   ```
 
   **Реализация C:** [mongoc-client-session.c:418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-418)
@@ -605,12 +605,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\document\mongoc_session_opts_set_snapshot_time`](../../docs/core_catalog/bindings/db.lm2#L7117)
+- [`db.document\mongoc_session_opts_set_snapshot_time`](../../docs/core_catalog/bindings/db.lm2#L7117)
 
   **Форма вызова [`mongoc_session_opts_set_snapshot_time`](../../docs/core_catalog/bindings/db.lm2#L7117):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_session_opts_set_snapshot_time(input_opts input_timestamp input_increment)
+  db.document\mongo_c_driver\mongoc_session_opts_set_snapshot_time(input_opts input_timestamp input_increment)
   ```
 
   **Реализация C:** [mongoc-client-session.c:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-430)
@@ -623,12 +623,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\document\mongoc_transaction_opts_clone`](../../docs/core_catalog/bindings/db.lm2#L10241)
+- [`db.document\mongoc_transaction_opts_clone`](../../docs/core_catalog/bindings/db.lm2#L10241)
 
   **Форма вызова [`mongoc_transaction_opts_clone`](../../docs/core_catalog/bindings/db.lm2#L10241):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_transaction_opts_clone(input_opts)
+  db.document\mongo_c_driver\mongoc_transaction_opts_clone(input_opts)
   ```
 
   **Реализация C:** [mongoc-client-session.c:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-282)
@@ -641,12 +641,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\document\mongoc_transaction_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L11522)
+- [`db.document\mongoc_transaction_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L11522)
 
   **Форма вызова [`mongoc_transaction_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L11522):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_transaction_opts_destroy(input_opts)
+  db.document\mongo_c_driver\mongoc_transaction_opts_destroy(input_opts)
   ```
 
   **Реализация C:** [mongoc-client-session.c:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-298)
@@ -659,12 +659,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\document\mongoc_transaction_opts_get_max_commit_time_ms`](../../docs/core_catalog/bindings/db.lm2#L11514)
+- [`db.document\mongoc_transaction_opts_get_max_commit_time_ms`](../../docs/core_catalog/bindings/db.lm2#L11514)
 
   **Форма вызова [`mongoc_transaction_opts_get_max_commit_time_ms`](../../docs/core_catalog/bindings/db.lm2#L11514):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_transaction_opts_get_max_commit_time_ms(input_opts)
+  db.document\mongo_c_driver\mongoc_transaction_opts_get_max_commit_time_ms(input_opts)
   ```
 
   **Реализация C:** [mongoc-client-session.c:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-322)
@@ -677,12 +677,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\document\mongoc_transaction_opts_get_read_concern`](../../docs/core_catalog/bindings/db.lm2#L10214)
+- [`db.document\mongoc_transaction_opts_get_read_concern`](../../docs/core_catalog/bindings/db.lm2#L10214)
 
   **Форма вызова [`mongoc_transaction_opts_get_read_concern`](../../docs/core_catalog/bindings/db.lm2#L10214):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_transaction_opts_get_read_concern(input_opts)
+  db.document\mongo_c_driver\mongoc_transaction_opts_get_read_concern(input_opts)
   ```
 
   **Реализация C:** [mongoc-client-session.c:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-339)
@@ -695,12 +695,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\document\mongoc_transaction_opts_get_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L10223)
+- [`db.document\mongoc_transaction_opts_get_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L10223)
 
   **Форма вызова [`mongoc_transaction_opts_get_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L10223):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_transaction_opts_get_read_prefs(input_opts)
+  db.document\mongo_c_driver\mongoc_transaction_opts_get_read_prefs(input_opts)
   ```
 
   **Реализация C:** [mongoc-client-session.c:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-373)
@@ -713,12 +713,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\document\mongoc_transaction_opts_get_write_concern`](../../docs/core_catalog/bindings/db.lm2#L10232)
+- [`db.document\mongoc_transaction_opts_get_write_concern`](../../docs/core_catalog/bindings/db.lm2#L10232)
 
   **Форма вызова [`mongoc_transaction_opts_get_write_concern`](../../docs/core_catalog/bindings/db.lm2#L10232):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_transaction_opts_get_write_concern(input_opts)
+  db.document\mongo_c_driver\mongoc_transaction_opts_get_write_concern(input_opts)
   ```
 
   **Реализация C:** [mongoc-client-session.c:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-356)
@@ -731,12 +731,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\document\mongoc_transaction_opts_new`](../../docs/core_catalog/bindings/db.lm2#L8349)
+- [`db.document\mongoc_transaction_opts_new`](../../docs/core_catalog/bindings/db.lm2#L8349)
 
   **Форма вызова [`mongoc_transaction_opts_new`](../../docs/core_catalog/bindings/db.lm2#L8349):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_transaction_opts_new()
+  db.document\mongo_c_driver\mongoc_transaction_opts_new()
   ```
 
   **Реализация C:** [mongoc-client-session.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-271)
@@ -749,12 +749,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\document\mongoc_transaction_opts_set_max_commit_time_ms`](../../docs/core_catalog/bindings/db.lm2#L7514)
+- [`db.document\mongoc_transaction_opts_set_max_commit_time_ms`](../../docs/core_catalog/bindings/db.lm2#L7514)
 
   **Форма вызова [`mongoc_transaction_opts_set_max_commit_time_ms`](../../docs/core_catalog/bindings/db.lm2#L7514):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_transaction_opts_set_max_commit_time_ms(input_opts input_max_commit_time_ms)
+  db.document\mongo_c_driver\mongoc_transaction_opts_set_max_commit_time_ms(input_opts input_max_commit_time_ms)
   ```
 
   **Реализация C:** [mongoc-client-session.c:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-314)
@@ -767,12 +767,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\document\mongoc_transaction_opts_set_read_concern`](../../docs/core_catalog/bindings/db.lm2#L7526)
+- [`db.document\mongoc_transaction_opts_set_read_concern`](../../docs/core_catalog/bindings/db.lm2#L7526)
 
   **Форма вызова [`mongoc_transaction_opts_set_read_concern`](../../docs/core_catalog/bindings/db.lm2#L7526):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_transaction_opts_set_read_concern(input_opts input_read_concern)
+  db.document\mongo_c_driver\mongoc_transaction_opts_set_read_concern(input_opts input_read_concern)
   ```
 
   **Реализация C:** [mongoc-client-session.c:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-330)
@@ -785,12 +785,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\document\mongoc_transaction_opts_set_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L7538)
+- [`db.document\mongoc_transaction_opts_set_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L7538)
 
   **Форма вызова [`mongoc_transaction_opts_set_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L7538):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_transaction_opts_set_read_prefs(input_opts input_read_prefs)
+  db.document\mongo_c_driver\mongoc_transaction_opts_set_read_prefs(input_opts input_read_prefs)
   ```
 
   **Реализация C:** [mongoc-client-session.c:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-364)
@@ -803,12 +803,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\document\mongoc_transaction_opts_set_write_concern`](../../docs/core_catalog/bindings/db.lm2#L7550)
+- [`db.document\mongoc_transaction_opts_set_write_concern`](../../docs/core_catalog/bindings/db.lm2#L7550)
 
   **Форма вызова [`mongoc_transaction_opts_set_write_concern`](../../docs/core_catalog/bindings/db.lm2#L7550):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_transaction_opts_set_write_concern(input_opts input_write_concern)
+  db.document\mongo_c_driver\mongoc_transaction_opts_set_write_concern(input_opts input_write_concern)
   ```
 
   **Реализация C:** [mongoc-client-session.c:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-session.c&lang=ru#line-347)
@@ -829,7 +829,7 @@
 | `read_concern`, `rc` | Объект настроек сессии/транзакции или требований к чтению и записи. Его заполняют перед запуском транзакции либо подключают к клиенту/базе. |
 | `level`, `doc` | Уровень чтения, требуемое подтверждение записи или выбор реплики. Таймаут записи измеряется в миллисекундах, допустимое отставание — в секундах; doc получает BSON-представление настроек. |
 
-- [`db\document\mongoc_client_get_read_concern`](../../docs/core_catalog/bindings/db.lm2#L9569)
+- [`db.document\mongoc_client_get_read_concern`](../../docs/core_catalog/bindings/db.lm2#L9569)
 
   --------------------------------------------------------------------------
 
@@ -843,7 +843,7 @@
   **Форма вызова [`mongoc_client_get_read_concern`](../../docs/core_catalog/bindings/db.lm2#L9569):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_get_read_concern(input_client)
+  db.document\mongo_c_driver\mongoc_client_get_read_concern(input_client)
   ```
 
   <details>
@@ -865,7 +865,7 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_set_read_concern`](../../docs/core_catalog/bindings/db.lm2#L5188)
+- [`db.document\mongoc_client_set_read_concern`](../../docs/core_catalog/bindings/db.lm2#L5188)
 
   --------------------------------------------------------------------------
 
@@ -879,7 +879,7 @@
   **Форма вызова [`mongoc_client_set_read_concern`](../../docs/core_catalog/bindings/db.lm2#L5188):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_set_read_concern(input_client input_read_concern)
+  db.document\mongo_c_driver\mongoc_client_set_read_concern(input_client input_read_concern)
   ```
 
   <details>
@@ -901,7 +901,7 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_database_get_read_concern`](../../docs/core_catalog/bindings/db.lm2#L9720)
+- [`db.document\mongoc_database_get_read_concern`](../../docs/core_catalog/bindings/db.lm2#L9720)
 
   --------------------------------------------------------------------------
 
@@ -915,7 +915,7 @@
   **Форма вызова [`mongoc_database_get_read_concern`](../../docs/core_catalog/bindings/db.lm2#L9720):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_get_read_concern(input_database)
+  db.document\mongo_c_driver\mongoc_database_get_read_concern(input_database)
   ```
 
   <details>
@@ -937,7 +937,7 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_database_set_read_concern`](../../docs/core_catalog/bindings/db.lm2#L6427)
+- [`db.document\mongoc_database_set_read_concern`](../../docs/core_catalog/bindings/db.lm2#L6427)
 
   --------------------------------------------------------------------------
 
@@ -951,7 +951,7 @@
   **Форма вызова [`mongoc_database_set_read_concern`](../../docs/core_catalog/bindings/db.lm2#L6427):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_set_read_concern(input_database input_read_concern)
+  db.document\mongo_c_driver\mongoc_database_set_read_concern(input_database input_read_concern)
   ```
 
   <details>
@@ -973,14 +973,14 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_read_concern_append`](../../docs/core_catalog/bindings/db.lm2#L7003)
+- [`db.document\mongoc_read_concern_append`](../../docs/core_catalog/bindings/db.lm2#L7003)
 
   mongoc_read_concern_append:
 
   **Форма вызова [`mongoc_read_concern_append`](../../docs/core_catalog/bindings/db.lm2#L7003):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_read_concern_append(input_read_concern input_doc)
+  db.document\mongo_c_driver\mongoc_read_concern_append(input_read_concern input_doc)
   ```
 
   **Реализация C:** [mongoc-read-concern.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-read-concern.c&lang=ru#line-129)
@@ -993,12 +993,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_read_concern_copy`](../../docs/core_catalog/bindings/db.lm2#L9906)
+- [`db.document\mongoc_read_concern_copy`](../../docs/core_catalog/bindings/db.lm2#L9906)
 
   **Форма вызова [`mongoc_read_concern_copy`](../../docs/core_catalog/bindings/db.lm2#L9906):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_read_concern_copy(input_read_concern)
+  db.document\mongo_c_driver\mongoc_read_concern_copy(input_read_concern)
   ```
 
   **Реализация C:** [mongoc-read-concern.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-read-concern.c&lang=ru#line-52)
@@ -1011,14 +1011,14 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_read_concern_destroy`](../../docs/core_catalog/bindings/db.lm2#L11282)
+- [`db.document\mongoc_read_concern_destroy`](../../docs/core_catalog/bindings/db.lm2#L11282)
 
   mongoc_read_concern_destroy:
 
   **Форма вызова [`mongoc_read_concern_destroy`](../../docs/core_catalog/bindings/db.lm2#L11282):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_read_concern_destroy(input_read_concern)
+  db.document\mongo_c_driver\mongoc_read_concern_destroy(input_read_concern)
   ```
 
   **Реализация C:** [mongoc-read-concern.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-read-concern.c&lang=ru#line-72)
@@ -1031,12 +1031,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_read_concern_get_level`](../../docs/core_catalog/bindings/db.lm2#L9885)
+- [`db.document\mongoc_read_concern_get_level`](../../docs/core_catalog/bindings/db.lm2#L9885)
 
   **Форма вызова [`mongoc_read_concern_get_level`](../../docs/core_catalog/bindings/db.lm2#L9885):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_read_concern_get_level(input_read_concern)
+  db.document\mongo_c_driver\mongoc_read_concern_get_level(input_read_concern)
   ```
 
   **Реализация C:** [mongoc-read-concern.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-read-concern.c&lang=ru#line-83)
@@ -1049,14 +1049,14 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_read_concern_is_default`](../../docs/core_catalog/bindings/db.lm2#L9896)
+- [`db.document\mongoc_read_concern_is_default`](../../docs/core_catalog/bindings/db.lm2#L9896)
 
   mongoc_read_concern_is_default:
 
   **Форма вызова [`mongoc_read_concern_is_default`](../../docs/core_catalog/bindings/db.lm2#L9896):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_read_concern_is_default(input_read_concern)
+  db.document\mongo_c_driver\mongoc_read_concern_is_default(input_read_concern)
   ```
 
   <a id="worked-capi_f105d281b8fd6478"></a>
@@ -1066,7 +1066,7 @@
 
   ```lm2
   matches :int 0
-  flag :native_bool db\document\mongo_c_driver\mongoc_read_concern_is_default(read_concern)
+  flag :native_bool db.document\mongo_c_driver\mongoc_read_concern_is_default(read_concern)
   if: flag
       matches += 1
   ```
@@ -1083,7 +1083,7 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_read_concern_new`](../../docs/core_catalog/bindings/db.lm2#L8325)
+- [`db.document\mongoc_read_concern_new`](../../docs/core_catalog/bindings/db.lm2#L8325)
 
   mongoc_read_concern_new:
 
@@ -1092,7 +1092,7 @@
   **Форма вызова [`mongoc_read_concern_new`](../../docs/core_catalog/bindings/db.lm2#L8325):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_read_concern_new()
+  db.document\mongo_c_driver\mongoc_read_concern_new()
   ```
 
   <details>
@@ -1112,14 +1112,14 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_read_concern_set_level`](../../docs/core_catalog/bindings/db.lm2#L6989)
+- [`db.document\mongoc_read_concern_set_level`](../../docs/core_catalog/bindings/db.lm2#L6989)
 
   mongoc_read_concern_set_level:
 
   **Форма вызова [`mongoc_read_concern_set_level`](../../docs/core_catalog/bindings/db.lm2#L6989):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_read_concern_set_level(input_read_concern input_level)
+  db.document\mongo_c_driver\mongoc_read_concern_set_level(input_read_concern input_level)
   ```
 
   **Реализация C:** [mongoc-read-concern.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-read-concern.c&lang=ru#line-106)
@@ -1132,12 +1132,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_uri_get_read_concern`](../../docs/core_catalog/bindings/db.lm2#L10364)
+- [`db.document\mongoc_uri_get_read_concern`](../../docs/core_catalog/bindings/db.lm2#L10364)
 
   **Форма вызова [`mongoc_uri_get_read_concern`](../../docs/core_catalog/bindings/db.lm2#L10364):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_read_concern(input_uri)
+  db.document\mongo_c_driver\mongoc_uri_get_read_concern(input_uri)
   ```
 
   **Реализация C:** [mongoc-uri.c:2862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2862)
@@ -1150,12 +1150,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_uri_set_read_concern`](../../docs/core_catalog/bindings/db.lm2#L7725)
+- [`db.document\mongoc_uri_set_read_concern`](../../docs/core_catalog/bindings/db.lm2#L7725)
 
   **Форма вызова [`mongoc_uri_set_read_concern`](../../docs/core_catalog/bindings/db.lm2#L7725):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_set_read_concern(input_uri input_rc)
+  db.document\mongo_c_driver\mongoc_uri_set_read_concern(input_uri input_rc)
   ```
 
   **Реализация C:** [mongoc-uri.c:2871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2871)
@@ -1176,7 +1176,7 @@
 | `write_concern`, `wc` | Объект настроек сессии/транзакции или требований к чтению и записи. Его заполняют перед запуском транзакции либо подключают к клиенту/базе. |
 | `wtimeout_msec`, `journal`, `w`, `tag`, `doc` | Уровень чтения, требуемое подтверждение записи или выбор реплики. Таймаут записи измеряется в миллисекундах, допустимое отставание — в секундах; doc получает BSON-представление настроек. |
 
-- [`db\document\mongoc_client_get_write_concern`](../../docs/core_catalog/bindings/db.lm2#L9607)
+- [`db.document\mongoc_client_get_write_concern`](../../docs/core_catalog/bindings/db.lm2#L9607)
 
   --------------------------------------------------------------------------
 
@@ -1190,7 +1190,7 @@
   **Форма вызова [`mongoc_client_get_write_concern`](../../docs/core_catalog/bindings/db.lm2#L9607):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_get_write_concern(input_client)
+  db.document\mongo_c_driver\mongoc_client_get_write_concern(input_client)
   ```
 
   <details>
@@ -1212,7 +1212,7 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_set_write_concern`](../../docs/core_catalog/bindings/db.lm2#L5280)
+- [`db.document\mongoc_client_set_write_concern`](../../docs/core_catalog/bindings/db.lm2#L5280)
 
   --------------------------------------------------------------------------
 
@@ -1226,7 +1226,7 @@
   **Форма вызова [`mongoc_client_set_write_concern`](../../docs/core_catalog/bindings/db.lm2#L5280):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_set_write_concern(input_client input_write_concern)
+  db.document\mongo_c_driver\mongoc_client_set_write_concern(input_client input_write_concern)
   ```
 
   <details>
@@ -1248,7 +1248,7 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_database_get_write_concern`](../../docs/core_catalog/bindings/db.lm2#L9743)
+- [`db.document\mongoc_database_get_write_concern`](../../docs/core_catalog/bindings/db.lm2#L9743)
 
   --------------------------------------------------------------------------
 
@@ -1262,7 +1262,7 @@
   **Форма вызова [`mongoc_database_get_write_concern`](../../docs/core_catalog/bindings/db.lm2#L9743):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_get_write_concern(input_database)
+  db.document\mongo_c_driver\mongoc_database_get_write_concern(input_database)
   ```
 
   <details>
@@ -1284,7 +1284,7 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_database_set_write_concern`](../../docs/core_catalog/bindings/db.lm2#L6457)
+- [`db.document\mongoc_database_set_write_concern`](../../docs/core_catalog/bindings/db.lm2#L6457)
 
   --------------------------------------------------------------------------
 
@@ -1298,7 +1298,7 @@
   **Форма вызова [`mongoc_database_set_write_concern`](../../docs/core_catalog/bindings/db.lm2#L6457):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_set_write_concern(input_database input_write_concern)
+  db.document\mongo_c_driver\mongoc_database_set_write_concern(input_database input_write_concern)
   ```
 
   <details>
@@ -1320,12 +1320,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_uri_get_write_concern`](../../docs/core_catalog/bindings/db.lm2#L10384)
+- [`db.document\mongoc_uri_get_write_concern`](../../docs/core_catalog/bindings/db.lm2#L10384)
 
   **Форма вызова [`mongoc_uri_get_write_concern`](../../docs/core_catalog/bindings/db.lm2#L10384):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_write_concern(input_uri)
+  db.document\mongo_c_driver\mongoc_uri_get_write_concern(input_uri)
   ```
 
   **Реализация C:** [mongoc-uri.c:2882](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2882)
@@ -1338,12 +1338,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_uri_set_write_concern`](../../docs/core_catalog/bindings/db.lm2#L7751)
+- [`db.document\mongoc_uri_set_write_concern`](../../docs/core_catalog/bindings/db.lm2#L7751)
 
   **Форма вызова [`mongoc_uri_set_write_concern`](../../docs/core_catalog/bindings/db.lm2#L7751):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_set_write_concern(input_uri input_wc)
+  db.document\mongo_c_driver\mongoc_uri_set_write_concern(input_uri input_wc)
   ```
 
   **Реализация C:** [mongoc-uri.c:2891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2891)
@@ -1356,14 +1356,14 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_write_concern_append`](../../docs/core_catalog/bindings/db.lm2#L7840)
+- [`db.document\mongoc_write_concern_append`](../../docs/core_catalog/bindings/db.lm2#L7840)
 
   mongoc_write_concern_append:
 
   **Форма вызова [`mongoc_write_concern_append`](../../docs/core_catalog/bindings/db.lm2#L7840):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_append(input_write_concern input_doc)
+  db.document\mongo_c_driver\mongoc_write_concern_append(input_write_concern input_doc)
   ```
 
   **Реализация C:** [mongoc-write-concern.c:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=ru#line-417)
@@ -1376,12 +1376,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_write_concern_copy`](../../docs/core_catalog/bindings/db.lm2#L10506)
+- [`db.document\mongoc_write_concern_copy`](../../docs/core_catalog/bindings/db.lm2#L10506)
 
   **Форма вызова [`mongoc_write_concern_copy`](../../docs/core_catalog/bindings/db.lm2#L10506):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_copy(input_write_concern)
+  db.document\mongo_c_driver\mongoc_write_concern_copy(input_write_concern)
   ```
 
   **Реализация C:** [mongoc-write-concern.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=ru#line-55)
@@ -1394,14 +1394,14 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_write_concern_destroy`](../../docs/core_catalog/bindings/db.lm2#L11543)
+- [`db.document\mongoc_write_concern_destroy`](../../docs/core_catalog/bindings/db.lm2#L11543)
 
   mongoc_write_concern_destroy:
 
   **Форма вызова [`mongoc_write_concern_destroy`](../../docs/core_catalog/bindings/db.lm2#L11543):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_destroy(input_write_concern)
+  db.document\mongo_c_driver\mongoc_write_concern_destroy(input_write_concern)
   ```
 
   **Реализация C:** [mongoc-write-concern.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=ru#line-79)
@@ -1414,12 +1414,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_write_concern_get_journal`](../../docs/core_catalog/bindings/db.lm2#L10461)
+- [`db.document\mongoc_write_concern_get_journal`](../../docs/core_catalog/bindings/db.lm2#L10461)
 
   **Форма вызова [`mongoc_write_concern_get_journal`](../../docs/core_catalog/bindings/db.lm2#L10461):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_get_journal(input_write_concern)
+  db.document\mongo_c_driver\mongoc_write_concern_get_journal(input_write_concern)
   ```
 
   **Реализация C:** [mongoc-write-concern.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=ru#line-89)
@@ -1432,12 +1432,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_write_concern_get_w`](../../docs/core_catalog/bindings/db.lm2#L10435)
+- [`db.document\mongoc_write_concern_get_w`](../../docs/core_catalog/bindings/db.lm2#L10435)
 
   **Форма вызова [`mongoc_write_concern_get_w`](../../docs/core_catalog/bindings/db.lm2#L10435):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_get_w(input_write_concern)
+  db.document\mongo_c_driver\mongoc_write_concern_get_w(input_write_concern)
   ```
 
   **Реализация C:** [mongoc-write-concern.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=ru#line-121)
@@ -1450,12 +1450,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_write_concern_get_wmajority`](../../docs/core_catalog/bindings/db.lm2#L10467)
+- [`db.document\mongoc_write_concern_get_wmajority`](../../docs/core_catalog/bindings/db.lm2#L10467)
 
   **Форма вызова [`mongoc_write_concern_get_wmajority`](../../docs/core_catalog/bindings/db.lm2#L10467):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_get_wmajority(input_write_concern)
+  db.document\mongo_c_driver\mongoc_write_concern_get_wmajority(input_write_concern)
   ```
 
   **Реализация C:** [mongoc-write-concern.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=ru#line-185)
@@ -1468,12 +1468,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_write_concern_get_wtag`](../../docs/core_catalog/bindings/db.lm2#L10425)
+- [`db.document\mongoc_write_concern_get_wtag`](../../docs/core_catalog/bindings/db.lm2#L10425)
 
   **Форма вызова [`mongoc_write_concern_get_wtag`](../../docs/core_catalog/bindings/db.lm2#L10425):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_get_wtag(input_write_concern)
+  db.document\mongo_c_driver\mongoc_write_concern_get_wtag(input_write_concern)
   ```
 
   **Реализация C:** [mongoc-write-concern.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=ru#line-218)
@@ -1486,12 +1486,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_write_concern_get_wtimeout`](../../docs/core_catalog/bindings/db.lm2#L10441)
+- [`db.document\mongoc_write_concern_get_wtimeout`](../../docs/core_catalog/bindings/db.lm2#L10441)
 
   **Форма вызова [`mongoc_write_concern_get_wtimeout`](../../docs/core_catalog/bindings/db.lm2#L10441):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_get_wtimeout(input_write_concern)
+  db.document\mongo_c_driver\mongoc_write_concern_get_wtimeout(input_write_concern)
   ```
 
   **Реализация C:** [mongoc-write-concern.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=ru#line-152)
@@ -1504,12 +1504,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_write_concern_get_wtimeout_int64`](../../docs/core_catalog/bindings/db.lm2#L10451)
+- [`db.document\mongoc_write_concern_get_wtimeout_int64`](../../docs/core_catalog/bindings/db.lm2#L10451)
 
   **Форма вызова [`mongoc_write_concern_get_wtimeout_int64`](../../docs/core_catalog/bindings/db.lm2#L10451):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_get_wtimeout_int64(input_write_concern)
+  db.document\mongo_c_driver\mongoc_write_concern_get_wtimeout_int64(input_write_concern)
   ```
 
   **Реализация C:** [mongoc-write-concern.c:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=ru#line-158)
@@ -1522,7 +1522,7 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_write_concern_is_acknowledged`](../../docs/core_catalog/bindings/db.lm2#L10475)
+- [`db.document\mongoc_write_concern_is_acknowledged`](../../docs/core_catalog/bindings/db.lm2#L10475)
 
   mongoc_write_concern_is_acknowledged:
 
@@ -1531,7 +1531,7 @@
   **Форма вызова [`mongoc_write_concern_is_acknowledged`](../../docs/core_catalog/bindings/db.lm2#L10475):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_is_acknowledged(input_write_concern)
+  db.document\mongo_c_driver\mongoc_write_concern_is_acknowledged(input_write_concern)
   ```
 
   **Реализация C:** [mongoc-write-concern.c:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=ru#line-325)
@@ -1544,14 +1544,14 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_write_concern_is_default`](../../docs/core_catalog/bindings/db.lm2#L10482)
+- [`db.document\mongoc_write_concern_is_default`](../../docs/core_catalog/bindings/db.lm2#L10482)
 
   mongoc_write_concern_is_default:
 
   **Форма вызова [`mongoc_write_concern_is_default`](../../docs/core_catalog/bindings/db.lm2#L10482):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_is_default(input_write_concern)
+  db.document\mongo_c_driver\mongoc_write_concern_is_default(input_write_concern)
   ```
 
   **Реализация C:** [mongoc-write-concern.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=ru#line-268)
@@ -1564,7 +1564,7 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_write_concern_is_valid`](../../docs/core_catalog/bindings/db.lm2#L10490)
+- [`db.document\mongoc_write_concern_is_valid`](../../docs/core_catalog/bindings/db.lm2#L10490)
 
   mongoc_write_concern_is_valid:
 
@@ -1573,7 +1573,7 @@
   **Форма вызова [`mongoc_write_concern_is_valid`](../../docs/core_catalog/bindings/db.lm2#L10490):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_is_valid(input_write_concern)
+  db.document\mongo_c_driver\mongoc_write_concern_is_valid(input_write_concern)
   ```
 
   <a id="worked-capi_f7ded853716b9051"></a>
@@ -1583,7 +1583,7 @@
 
   ```lm2
   matches :int 0
-  flag :native_bool db\document\mongo_c_driver\mongoc_write_concern_is_valid(write_concern)
+  flag :native_bool db.document\mongo_c_driver\mongoc_write_concern_is_valid(write_concern)
   if: flag
       matches += 1
   ```
@@ -1600,12 +1600,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_write_concern_journal_is_set`](../../docs/core_catalog/bindings/db.lm2#L10496)
+- [`db.document\mongoc_write_concern_journal_is_set`](../../docs/core_catalog/bindings/db.lm2#L10496)
 
   **Форма вызова [`mongoc_write_concern_journal_is_set`](../../docs/core_catalog/bindings/db.lm2#L10496):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_journal_is_set(input_write_concern)
+  db.document\mongo_c_driver\mongoc_write_concern_journal_is_set(input_write_concern)
   ```
 
   **Реализация C:** [mongoc-write-concern.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=ru#line-96)
@@ -1618,7 +1618,7 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_write_concern_new`](../../docs/core_catalog/bindings/db.lm2#L8359)
+- [`db.document\mongoc_write_concern_new`](../../docs/core_catalog/bindings/db.lm2#L8359)
 
   mongoc_write_concern_new:
 
@@ -1627,7 +1627,7 @@
   **Форма вызова [`mongoc_write_concern_new`](../../docs/core_catalog/bindings/db.lm2#L8359):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_new()
+  db.document\mongo_c_driver\mongoc_write_concern_new()
   ```
 
   <details>
@@ -1647,14 +1647,14 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_write_concern_set_journal`](../../docs/core_catalog/bindings/db.lm2#L7826)
+- [`db.document\mongoc_write_concern_set_journal`](../../docs/core_catalog/bindings/db.lm2#L7826)
 
   mongoc_write_concern_set_journal:
 
   **Форма вызова [`mongoc_write_concern_set_journal`](../../docs/core_catalog/bindings/db.lm2#L7826):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_set_journal(input_write_concern input_journal)
+  db.document\mongo_c_driver\mongoc_write_concern_set_journal(input_write_concern input_journal)
   ```
 
   **Реализация C:** [mongoc-write-concern.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=ru#line-111)
@@ -1667,14 +1667,14 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_write_concern_set_w`](../../docs/core_catalog/bindings/db.lm2#L7778)
+- [`db.document\mongoc_write_concern_set_w`](../../docs/core_catalog/bindings/db.lm2#L7778)
 
   mongoc_write_concern_set_w:
 
   **Форма вызова [`mongoc_write_concern_set_w`](../../docs/core_catalog/bindings/db.lm2#L7778):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_set_w(input_write_concern input_w)
+  db.document\mongo_c_driver\mongoc_write_concern_set_w(input_write_concern input_w)
   ```
 
   **Реализация C:** [mongoc-write-concern.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=ru#line-139)
@@ -1687,14 +1687,14 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_write_concern_set_wmajority`](../../docs/core_catalog/bindings/db.lm2#L7792)
+- [`db.document\mongoc_write_concern_set_wmajority`](../../docs/core_catalog/bindings/db.lm2#L7792)
 
   mongoc_write_concern_set_wmajority:
 
   **Форма вызова [`mongoc_write_concern_set_wmajority`](../../docs/core_catalog/bindings/db.lm2#L7792):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_set_wmajority(input_write_concern input_wtimeout_msec)
+  db.document\mongo_c_driver\mongoc_write_concern_set_wmajority(input_write_concern input_wtimeout_msec)
   ```
 
   **Реализация C:** [mongoc-write-concern.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=ru#line-204)
@@ -1707,12 +1707,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_write_concern_set_wtag`](../../docs/core_catalog/bindings/db.lm2#L7763)
+- [`db.document\mongoc_write_concern_set_wtag`](../../docs/core_catalog/bindings/db.lm2#L7763)
 
   **Форма вызова [`mongoc_write_concern_set_wtag`](../../docs/core_catalog/bindings/db.lm2#L7763):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_set_wtag(input_write_concern input_tag)
+  db.document\mongo_c_driver\mongoc_write_concern_set_wtag(input_write_concern input_tag)
   ```
 
   **Реализация C:** [mongoc-write-concern.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=ru#line-230)
@@ -1725,12 +1725,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_write_concern_set_wtimeout`](../../docs/core_catalog/bindings/db.lm2#L7800)
+- [`db.document\mongoc_write_concern_set_wtimeout`](../../docs/core_catalog/bindings/db.lm2#L7800)
 
   **Форма вызова [`mongoc_write_concern_set_wtimeout`](../../docs/core_catalog/bindings/db.lm2#L7800):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_set_wtimeout(input_write_concern input_wtimeout_msec)
+  db.document\mongo_c_driver\mongoc_write_concern_set_wtimeout(input_write_concern input_wtimeout_msec)
   ```
 
   **Реализация C:** [mongoc-write-concern.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=ru#line-165)
@@ -1743,12 +1743,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_write_concern_set_wtimeout_int64`](../../docs/core_catalog/bindings/db.lm2#L7813)
+- [`db.document\mongoc_write_concern_set_wtimeout_int64`](../../docs/core_catalog/bindings/db.lm2#L7813)
 
   **Форма вызова [`mongoc_write_concern_set_wtimeout_int64`](../../docs/core_catalog/bindings/db.lm2#L7813):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_set_wtimeout_int64(input_write_concern input_wtimeout_msec)
+  db.document\mongo_c_driver\mongoc_write_concern_set_wtimeout_int64(input_write_concern input_wtimeout_msec)
   ```
 
   **Реализация C:** [mongoc-write-concern.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=ru#line-171)
@@ -1769,7 +1769,7 @@
 | `read_prefs`, `prefs` | Объект настроек сессии/транзакции или требований к чтению и записи. Его заполняют перед запуском транзакции либо подключают к клиенту/базе. |
 | `tag`, `tags`, `read_mode`, `mode`, `hedge`, `max_staleness_seconds` | Уровень чтения, требуемое подтверждение записи или выбор реплики. Таймаут записи измеряется в миллисекундах, допустимое отставание — в секундах; doc получает BSON-представление настроек. |
 
-- [`db\document\mongoc_client_get_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L9581)
+- [`db.document\mongoc_client_get_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L9581)
 
   --------------------------------------------------------------------------
 
@@ -1783,7 +1783,7 @@
   **Форма вызова [`mongoc_client_get_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L9581):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_get_read_prefs(input_client)
+  db.document\mongo_c_driver\mongoc_client_get_read_prefs(input_client)
   ```
 
   <details>
@@ -1805,7 +1805,7 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_set_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L5203)
+- [`db.document\mongoc_client_set_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L5203)
 
   --------------------------------------------------------------------------
 
@@ -1819,7 +1819,7 @@
   **Форма вызова [`mongoc_client_set_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L5203):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_set_read_prefs(input_client input_read_prefs)
+  db.document\mongo_c_driver\mongoc_client_set_read_prefs(input_client input_read_prefs)
   ```
 
   <details>
@@ -1841,12 +1841,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_database_get_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L9730)
+- [`db.document\mongoc_database_get_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L9730)
 
   **Форма вызова [`mongoc_database_get_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L9730):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_get_read_prefs(input_database)
+  db.document\mongo_c_driver\mongoc_database_get_read_prefs(input_database)
   ```
 
   **Реализация C:** [mongoc-database.c:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=ru#line-464)
@@ -1859,7 +1859,7 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_database_set_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L6442)
+- [`db.document\mongoc_database_set_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L6442)
 
   --------------------------------------------------------------------------
 
@@ -1873,7 +1873,7 @@
   **Форма вызова [`mongoc_database_set_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L6442):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_set_read_prefs(input_database input_read_prefs)
+  db.document\mongo_c_driver\mongoc_database_set_read_prefs(input_database input_read_prefs)
   ```
 
   <details>
@@ -1895,12 +1895,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_read_prefs_add_tag`](../../docs/core_catalog/bindings/db.lm2#L7040)
+- [`db.document\mongoc_read_prefs_add_tag`](../../docs/core_catalog/bindings/db.lm2#L7040)
 
   **Форма вызова [`mongoc_read_prefs_add_tag`](../../docs/core_catalog/bindings/db.lm2#L7040):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_read_prefs_add_tag(input_read_prefs input_tag)
+  db.document\mongo_c_driver\mongoc_read_prefs_add_tag(input_read_prefs input_tag)
   ```
 
   **Реализация C:** [mongoc-read-prefs.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-read-prefs.c&lang=ru#line-82)
@@ -1913,12 +1913,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_read_prefs_copy`](../../docs/core_catalog/bindings/db.lm2#L9957)
+- [`db.document\mongoc_read_prefs_copy`](../../docs/core_catalog/bindings/db.lm2#L9957)
 
   **Форма вызова [`mongoc_read_prefs_copy`](../../docs/core_catalog/bindings/db.lm2#L9957):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_read_prefs_copy(input_read_prefs)
+  db.document\mongo_c_driver\mongoc_read_prefs_copy(input_read_prefs)
   ```
 
   **Реализация C:** [mongoc-read-prefs.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-read-prefs.c&lang=ru#line-183)
@@ -1931,12 +1931,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_read_prefs_destroy`](../../docs/core_catalog/bindings/db.lm2#L11292)
+- [`db.document\mongoc_read_prefs_destroy`](../../docs/core_catalog/bindings/db.lm2#L11292)
 
   **Форма вызова [`mongoc_read_prefs_destroy`](../../docs/core_catalog/bindings/db.lm2#L11292):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_read_prefs_destroy(input_read_prefs)
+  db.document\mongo_c_driver\mongoc_read_prefs_destroy(input_read_prefs)
   ```
 
   **Реализация C:** [mongoc-read-prefs.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-read-prefs.c&lang=ru#line-172)
@@ -1949,7 +1949,7 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_read_prefs_get_hedge`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_3cabf8d54f87447c)
+- [`db.document\mongoc_read_prefs_get_hedge`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_3cabf8d54f87447c)
 
   **Форма вызова `mongoc_read_prefs_get_hedge`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -1963,12 +1963,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_read_prefs_get_max_staleness_seconds`](../../docs/core_catalog/bindings/db.lm2#L9917)
+- [`db.document\mongoc_read_prefs_get_max_staleness_seconds`](../../docs/core_catalog/bindings/db.lm2#L9917)
 
   **Форма вызова [`mongoc_read_prefs_get_max_staleness_seconds`](../../docs/core_catalog/bindings/db.lm2#L9917):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_read_prefs_get_max_staleness_seconds(input_read_prefs)
+  db.document\mongo_c_driver\mongoc_read_prefs_get_max_staleness_seconds(input_read_prefs)
   ```
 
   **Реализация C:** [mongoc-read-prefs.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-read-prefs.c&lang=ru#line-106)
@@ -1981,12 +1981,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_read_prefs_get_mode`](../../docs/core_catalog/bindings/db.lm2#L9927)
+- [`db.document\mongoc_read_prefs_get_mode`](../../docs/core_catalog/bindings/db.lm2#L9927)
 
   **Форма вызова [`mongoc_read_prefs_get_mode`](../../docs/core_catalog/bindings/db.lm2#L9927):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_read_prefs_get_mode(input_read_prefs)
+  db.document\mongo_c_driver\mongoc_read_prefs_get_mode(input_read_prefs)
   ```
 
   **Реализация C:** [mongoc-read-prefs.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-read-prefs.c&lang=ru#line-42)
@@ -1999,12 +1999,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_read_prefs_get_tags`](../../docs/core_catalog/bindings/db.lm2#L9947)
+- [`db.document\mongoc_read_prefs_get_tags`](../../docs/core_catalog/bindings/db.lm2#L9947)
 
   **Форма вызова [`mongoc_read_prefs_get_tags`](../../docs/core_catalog/bindings/db.lm2#L9947):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_read_prefs_get_tags(input_read_prefs)
+  db.document\mongo_c_driver\mongoc_read_prefs_get_tags(input_read_prefs)
   ```
 
   **Реализация C:** [mongoc-read-prefs.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-read-prefs.c&lang=ru#line-59)
@@ -2017,12 +2017,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_read_prefs_is_valid`](../../docs/core_catalog/bindings/db.lm2#L9937)
+- [`db.document\mongoc_read_prefs_is_valid`](../../docs/core_catalog/bindings/db.lm2#L9937)
 
   **Форма вызова [`mongoc_read_prefs_is_valid`](../../docs/core_catalog/bindings/db.lm2#L9937):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_read_prefs_is_valid(input_read_prefs)
+  db.document\mongo_c_driver\mongoc_read_prefs_is_valid(input_read_prefs)
   ```
 
   <a id="worked-capi_3c162ebeb3f361db"></a>
@@ -2032,7 +2032,7 @@
 
   ```lm2
   matches :int 0
-  flag :native_bool db\document\mongo_c_driver\mongoc_read_prefs_is_valid(read_prefs)
+  flag :native_bool db.document\mongo_c_driver\mongoc_read_prefs_is_valid(read_prefs)
   if: flag
       matches += 1
   ```
@@ -2049,12 +2049,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_read_prefs_new`](../../docs/core_catalog/bindings/db.lm2#L8014)
+- [`db.document\mongoc_read_prefs_new`](../../docs/core_catalog/bindings/db.lm2#L8014)
 
   **Форма вызова [`mongoc_read_prefs_new`](../../docs/core_catalog/bindings/db.lm2#L8014):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_read_prefs_new(input_read_mode)
+  db.document\mongo_c_driver\mongoc_read_prefs_new(input_read_mode)
   ```
 
   **Реализация C:** [mongoc-read-prefs.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-read-prefs.c&lang=ru#line-27)
@@ -2067,7 +2067,7 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_read_prefs_set_hedge`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_8529bcffcb548468)
+- [`db.document\mongoc_read_prefs_set_hedge`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_8529bcffcb548468)
 
   **Форма вызова `mongoc_read_prefs_set_hedge`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -2081,12 +2081,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_read_prefs_set_max_staleness_seconds`](../../docs/core_catalog/bindings/db.lm2#L7015)
+- [`db.document\mongoc_read_prefs_set_max_staleness_seconds`](../../docs/core_catalog/bindings/db.lm2#L7015)
 
   **Форма вызова [`mongoc_read_prefs_set_max_staleness_seconds`](../../docs/core_catalog/bindings/db.lm2#L7015):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_read_prefs_set_max_staleness_seconds(input_read_prefs input_max_staleness_seconds)
+  db.document\mongo_c_driver\mongoc_read_prefs_set_max_staleness_seconds(input_read_prefs input_max_staleness_seconds)
   ```
 
   **Реализация C:** [mongoc-read-prefs.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-read-prefs.c&lang=ru#line-115)
@@ -2099,12 +2099,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_read_prefs_set_mode`](../../docs/core_catalog/bindings/db.lm2#L7027)
+- [`db.document\mongoc_read_prefs_set_mode`](../../docs/core_catalog/bindings/db.lm2#L7027)
 
   **Форма вызова [`mongoc_read_prefs_set_mode`](../../docs/core_catalog/bindings/db.lm2#L7027):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_read_prefs_set_mode(input_read_prefs input_mode)
+  db.document\mongo_c_driver\mongoc_read_prefs_set_mode(input_read_prefs input_mode)
   ```
 
   **Реализация C:** [mongoc-read-prefs.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-read-prefs.c&lang=ru#line-49)
@@ -2117,12 +2117,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_read_prefs_set_tags`](../../docs/core_catalog/bindings/db.lm2#L7052)
+- [`db.document\mongoc_read_prefs_set_tags`](../../docs/core_catalog/bindings/db.lm2#L7052)
 
   **Форма вызова [`mongoc_read_prefs_set_tags`](../../docs/core_catalog/bindings/db.lm2#L7052):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_read_prefs_set_tags(input_read_prefs input_tags)
+  db.document\mongo_c_driver\mongoc_read_prefs_set_tags(input_read_prefs input_tags)
   ```
 
   **Реализация C:** [mongoc-read-prefs.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-read-prefs.c&lang=ru#line-67)
@@ -2135,12 +2135,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_uri_get_read_prefs_t`](../../docs/core_catalog/bindings/db.lm2#L10374)
+- [`db.document\mongoc_uri_get_read_prefs_t`](../../docs/core_catalog/bindings/db.lm2#L10374)
 
   **Форма вызова [`mongoc_uri_get_read_prefs_t`](../../docs/core_catalog/bindings/db.lm2#L10374):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_read_prefs_t(input_uri)
+  db.document\mongo_c_driver\mongoc_uri_get_read_prefs_t(input_uri)
   ```
 
   **Реализация C:** [mongoc-uri.c:2842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2842)
@@ -2153,12 +2153,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_uri_set_read_prefs_t`](../../docs/core_catalog/bindings/db.lm2#L7738)
+- [`db.document\mongoc_uri_set_read_prefs_t`](../../docs/core_catalog/bindings/db.lm2#L7738)
 
   **Форма вызова [`mongoc_uri_set_read_prefs_t`](../../docs/core_catalog/bindings/db.lm2#L7738):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_set_read_prefs_t(input_uri input_prefs)
+  db.document\mongo_c_driver\mongoc_uri_set_read_prefs_t(input_uri input_prefs)
   ```
 
   **Реализация C:** [mongoc-uri.c:2851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2851)

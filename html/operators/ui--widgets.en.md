@@ -29,12 +29,12 @@ A tree node or header expands a nested widget region.
 | `initial_state`, `selected`, `state` | Initial_state supplies initial collapse state. State and selected are pointers: the widget reads and updates expansion and selection. |
 | `hash`, `len`, `seed`, `seed` (`line`) | The len input hash bytes and seed form a stable node ID independent of the displayed title. |
 
-- [`ui\mu_begin_treenode_ex`](../../docs/core_catalog/bindings/ui.lm2#L112)
+- [`ui.mu_begin_treenode_ex`](../../docs/core_catalog/bindings/ui.lm2#L112)
 
   **Call shape [`mu_begin_treenode_ex`](../../docs/core_catalog/bindings/ui.lm2#L112):**
 
   ```lm2
-  ui\microui\mu_begin_treenode_ex(input_ctx input_label input_opt)
+  ui.microui\mu_begin_treenode_ex(input_ctx input_label input_opt)
   ```
 
   **C implementation:** [microui.c:972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=en#line-972)
@@ -47,12 +47,12 @@ A tree node or header expands a nested widget region.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\mu_end_treenode`](../../docs/core_catalog/bindings/ui.lm2#L661)
+- [`ui.mu_end_treenode`](../../docs/core_catalog/bindings/ui.lm2#L661)
 
   **Call shape [`mu_end_treenode`](../../docs/core_catalog/bindings/ui.lm2#L661):**
 
   ```lm2
-  ui\microui\mu_end_treenode(input_ctx)
+  ui.microui\mu_end_treenode(input_ctx)
   ```
 
   **C implementation:** [microui.c:982](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=en#line-982)
@@ -65,12 +65,12 @@ A tree node or header expands a nested widget region.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\mu_header_ex`](../../docs/core_catalog/bindings/ui.lm2#L119)
+- [`ui.mu_header_ex`](../../docs/core_catalog/bindings/ui.lm2#L119)
 
   **Call shape [`mu_header_ex`](../../docs/core_catalog/bindings/ui.lm2#L119):**
 
   ```lm2
-  ui\microui\mu_header_ex(input_ctx input_label input_opt)
+  ui.microui\mu_header_ex(input_ctx input_label input_opt)
   ```
 
   **C implementation:** [microui.c:967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=en#line-967)
@@ -83,7 +83,7 @@ A tree node or header expands a nested widget region.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_tree_element_pop`](../../docs/core_catalog/bindings/ui.lm2#L8133)
+- [`ui.nk_tree_element_pop`](../../docs/core_catalog/bindings/ui.lm2#L8133)
 
   **Upstream usage excerpt:**
 
@@ -108,7 +108,7 @@ A tree node or header expands a nested widget region.
   **Call shape [`nk_tree_element_pop`](../../docs/core_catalog/bindings/ui.lm2#L8133):**
 
   ```lm2
-  ui\nuklear\nk_tree_element_pop(input_arg1)
+  ui.nuklear\nk_tree_element_pop(input_arg1)
   ```
 
   **Implementation in header:** [nuklear.h:23364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23364) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
@@ -121,12 +121,12 @@ A tree node or header expands a nested widget region.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_tree_element_push_hashed`](../../docs/core_catalog/bindings/ui.lm2#L4961)
+- [`ui.nk_tree_element_push_hashed`](../../docs/core_catalog/bindings/ui.lm2#L4961)
 
   **Call shape [`nk_tree_element_push_hashed`](../../docs/core_catalog/bindings/ui.lm2#L4961):**
 
   ```lm2
-  ui\nuklear\nk_tree_element_push_hashed(input_arg1 input_arg2 input_title input_initial_state input_selected input_hash input_len input_seed)
+  ui.nuklear\nk_tree_element_push_hashed(input_arg1 input_arg2 input_title input_initial_state input_selected input_hash input_len input_seed)
   ```
 
   **Implementation in header:** [nuklear.h:23350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23350) · [LMX adapter: ui.lm2:4942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4942)
@@ -139,7 +139,7 @@ A tree node or header expands a nested widget region.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_tree_pop`](../../docs/core_catalog/bindings/ui.lm2#L8140)
+- [`ui.nk_tree_pop`](../../docs/core_catalog/bindings/ui.lm2#L8140)
 
   # # nk_tree_pop Ends a collapsabale UI section ```c void nk_tree_pop(struct nk_context*); ```
 
@@ -166,7 +166,7 @@ A tree node or header expands a nested widget region.
   **Call shape [`nk_tree_pop`](../../docs/core_catalog/bindings/ui.lm2#L8140):**
 
   ```lm2
-  ui\nuklear\nk_tree_pop(input_arg1)
+  ui.nuklear\nk_tree_pop(input_arg1)
   ```
 
   <a id="worked-capi_32608a5b40f2167e"></a>
@@ -176,7 +176,7 @@ A tree node or header expands a nested widget region.
 
   ```lm2
   if: hasItem
-      ui\nuklear\nk_tree_pop(inputStructNkContext1)
+      ui.nuklear\nk_tree_pop(inputStructNkContext1)
       calls += 1
   ```
 
@@ -200,7 +200,7 @@ A tree node or header expands a nested widget region.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_tree_push_hashed`](../../docs/core_catalog/bindings/ui.lm2#L4937)
+- [`ui.nk_tree_push_hashed`](../../docs/core_catalog/bindings/ui.lm2#L4937)
 
   # # nk_tree_push_hashed Start a collapsible UI section with internal state management with full control over internal unique ID used to store state ```c nk_bool nk_tree_push_hashed(struct nk_context*, enum nk_tree_type, const char *title, enum nk_collapse_states initial_state, const char *hash, int len,int seed); ```
 
@@ -209,7 +209,7 @@ A tree node or header expands a nested widget region.
   **Call shape [`nk_tree_push_hashed`](../../docs/core_catalog/bindings/ui.lm2#L4937):**
 
   ```lm2
-  ui\nuklear\nk_tree_push_hashed(input_arg1 input_arg2 input_title input_initial_state input_hash input_len input_seed)
+  ui.nuklear\nk_tree_push_hashed(input_arg1 input_arg2 input_title input_initial_state input_hash input_len input_seed)
   ```
 
   <details>
@@ -230,14 +230,14 @@ A tree node or header expands a nested widget region.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_tree_state_pop`](../../docs/core_catalog/bindings/ui.lm2#L8147)
+- [`ui.nk_tree_state_pop`](../../docs/core_catalog/bindings/ui.lm2#L8147)
 
   # # nk_tree_state_pop Ends a collapsabale UI section ```c void nk_tree_state_pop(struct nk_context*); ```
 
   **Call shape [`nk_tree_state_pop`](../../docs/core_catalog/bindings/ui.lm2#L8147):**
 
   ```lm2
-  ui\nuklear\nk_tree_state_pop(input_arg1)
+  ui.nuklear\nk_tree_state_pop(input_arg1)
   ```
 
   <details>
@@ -258,7 +258,7 @@ A tree node or header expands a nested widget region.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_tree_state_push`](../../docs/core_catalog/bindings/ui.lm2#L4983)
+- [`ui.nk_tree_state_push`](../../docs/core_catalog/bindings/ui.lm2#L4983)
 
   # # nk_tree_state_push Start a collapsible UI section with external state management ```c nk_bool nk_tree_state_push(struct nk_context*, enum nk_tree_type, const char *title, enum nk_collapse_states *state); ```
 
@@ -287,7 +287,7 @@ A tree node or header expands a nested widget region.
   **Call shape [`nk_tree_state_push`](../../docs/core_catalog/bindings/ui.lm2#L4983):**
 
   ```lm2
-  ui\nuklear\nk_tree_state_push(input_arg1 input_arg2 input_title input_state)
+  ui.nuklear\nk_tree_state_push(input_arg1 input_arg2 input_title input_state)
   ```
 
   <details>
@@ -319,12 +319,12 @@ A button reports activation, while a toggle edits selection state.
 | `arg2` (`behavior`) | The NK_BUTTON_DEFAULT or NK_BUTTON_REPEATER response mode; push/pop changes it temporarily. |
 | `arg2` (`id`), `x`, `y`, `down` | Input_button takes a mouse-button ID, coordinates and the new down state. |
 
-- [`ui\mu_button_ex`](../../docs/core_catalog/bindings/ui.lm2#L146)
+- [`ui.mu_button_ex`](../../docs/core_catalog/bindings/ui.lm2#L146)
 
   **Call shape [`mu_button_ex`](../../docs/core_catalog/bindings/ui.lm2#L146):**
 
   ```lm2
-  ui\microui\mu_button_ex(input_ctx input_label input_icon input_opt)
+  ui.microui\mu_button_ex(input_ctx input_label input_icon input_opt)
   ```
 
   **C implementation:** [microui.c:732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=en#line-732)
@@ -337,12 +337,12 @@ A button reports activation, while a toggle edits selection state.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\mu_checkbox`](../../docs/core_catalog/bindings/ui.lm2#L192)
+- [`ui.mu_checkbox`](../../docs/core_catalog/bindings/ui.lm2#L192)
 
   **Call shape [`mu_checkbox`](../../docs/core_catalog/bindings/ui.lm2#L192):**
 
   ```lm2
-  ui\microui\mu_checkbox(input_ctx input_label input_state)
+  ui.microui\mu_checkbox(input_ctx input_label input_state)
   ```
 
   **C implementation:** [microui.c:750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=en#line-750)
@@ -355,7 +355,7 @@ A button reports activation, while a toggle edits selection state.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_button_color`](../../docs/core_catalog/bindings/ui.lm2#L6146)
+- [`ui.nk_button_color`](../../docs/core_catalog/bindings/ui.lm2#L6146)
 
   **Upstream usage excerpt:**
 
@@ -380,7 +380,7 @@ A button reports activation, while a toggle edits selection state.
   **Call shape [`nk_button_color`](../../docs/core_catalog/bindings/ui.lm2#L6146):**
 
   ```lm2
-  ui\nuklear\nk_button_color(input_arg1 input_arg2)
+  ui.nuklear\nk_button_color(input_arg1 input_arg2)
   ```
 
   **Implementation in header:** [nuklear.h:25420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-25420) · [LMX adapter: ui.lm2:6138](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6138)
@@ -393,12 +393,12 @@ A button reports activation, while a toggle edits selection state.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_button_pop_behavior`](../../docs/core_catalog/bindings/ui.lm2#L7900)
+- [`ui.nk_button_pop_behavior`](../../docs/core_catalog/bindings/ui.lm2#L7900)
 
   **Call shape [`nk_button_pop_behavior`](../../docs/core_catalog/bindings/ui.lm2#L7900):**
 
   ```lm2
-  ui\nuklear\nk_button_pop_behavior(input_arg1)
+  ui.nuklear\nk_button_pop_behavior(input_arg1)
   ```
 
   <a id="worked-capi_d2e8a8b76dcd5aee"></a>
@@ -408,7 +408,7 @@ A button reports activation, while a toggle edits selection state.
 
   ```lm2
   matches :int 0
-  flag :ui\nuklear\nk_bool ui\nuklear\nk_button_pop_behavior(inputStructNkContext1)
+  flag :ui.nuklear\nk_bool ui.nuklear\nk_button_pop_behavior(inputStructNkContext1)
   if: flag
       matches += 1
   ```
@@ -425,12 +425,12 @@ A button reports activation, while a toggle edits selection state.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_button_push_behavior`](../../docs/core_catalog/bindings/ui.lm2#L4464)
+- [`ui.nk_button_push_behavior`](../../docs/core_catalog/bindings/ui.lm2#L4464)
 
   **Call shape [`nk_button_push_behavior`](../../docs/core_catalog/bindings/ui.lm2#L4464):**
 
   ```lm2
-  ui\nuklear\nk_button_push_behavior(input_arg1 input_arg2)
+  ui.nuklear\nk_button_push_behavior(input_arg1 input_arg2)
   ```
 
   **Implementation in header:** [nuklear.h:25339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-25339) · [LMX adapter: ui.lm2:4456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4456)
@@ -443,7 +443,7 @@ A button reports activation, while a toggle edits selection state.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_button_set_behavior`](../../docs/core_catalog/bindings/ui.lm2#L4475)
+- [`ui.nk_button_set_behavior`](../../docs/core_catalog/bindings/ui.lm2#L4475)
 
   **Upstream usage excerpt:**
 
@@ -468,7 +468,7 @@ A button reports activation, while a toggle edits selection state.
   **Call shape [`nk_button_set_behavior`](../../docs/core_catalog/bindings/ui.lm2#L4475):**
 
   ```lm2
-  ui\nuklear\nk_button_set_behavior(input_arg1 input_arg2)
+  ui.nuklear\nk_button_set_behavior(input_arg1 input_arg2)
   ```
 
   **Implementation in header:** [nuklear.h:25332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-25332) · [LMX adapter: ui.lm2:4468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4468)
@@ -481,14 +481,14 @@ A button reports activation, while a toggle edits selection state.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_input_button`](../../docs/core_catalog/bindings/ui.lm2#L4492)
+- [`ui.nk_input_button`](../../docs/core_catalog/bindings/ui.lm2#L4492)
 
   Mirrors the state of a specific mouse button to nuklear
 
   **Call shape [`nk_input_button`](../../docs/core_catalog/bindings/ui.lm2#L4492):**
 
   ```lm2
-  ui\nuklear\nk_input_button(input_arg1 input_arg2 input_x input_y input_down)
+  ui.nuklear\nk_input_button(input_arg1 input_arg2 input_x input_y input_down)
   ```
 
   <details>
@@ -524,12 +524,12 @@ A widget defines the range and step for editing a value.
 | `arg2` (`color`) | Color_picker takes a color by value and returns the selected color; color_pick reads and updates it through a pointer. Nk_colorf components range from 0 to 1. |
 | `modifyable`, `modifyable` (`is_modifyable`) | Permits user changes to the progress value. |
 
-- [`ui\mu_number_ex`](../../docs/core_catalog/bindings/ui.lm2#L577)
+- [`ui.mu_number_ex`](../../docs/core_catalog/bindings/ui.lm2#L577)
 
   **Call shape [`mu_number_ex`](../../docs/core_catalog/bindings/ui.lm2#L577):**
 
   ```lm2
-  ui\microui\mu_number_ex(input_ctx input_value input_step input_fmt input_opt)
+  ui.microui\mu_number_ex(input_ctx input_value input_step input_fmt input_opt)
   ```
 
   <a id="worked-capi_583ebf2abbe13ba1"></a>
@@ -538,8 +538,8 @@ A widget defines the range and step for editing a value.
   Display a number field with step 0.5. Redraw the related graph only if the value changes.
 
   ```lm2
-  step :ui\microui\mu_Real 0.5
-  int: flags := ui\microui\mu_number_ex(ctx amount step format options), redraw := flags = 4
+  step :ui.microui\mu_Real 0.5
+  int: flags := ui.microui\mu_number_ex(ctx amount step format options), redraw := flags = 4
   ```
 
   Dragging to a new value sets `MU_RES_CHANGE`, which has value 4. This makes `redraw` equal to 1.
@@ -554,12 +554,12 @@ A widget defines the range and step for editing a value.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\mu_slider_ex`](../../docs/core_catalog/bindings/ui.lm2#L597)
+- [`ui.mu_slider_ex`](../../docs/core_catalog/bindings/ui.lm2#L597)
 
   **Call shape [`mu_slider_ex`](../../docs/core_catalog/bindings/ui.lm2#L597):**
 
   ```lm2
-  ui\microui\mu_slider_ex(input_ctx input_value input_low input_high input_step input_fmt input_opt)
+  ui.microui\mu_slider_ex(input_ctx input_value input_low input_high input_step input_fmt input_opt)
   ```
 
   **C implementation:** [microui.c:852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=en#line-852)
@@ -572,12 +572,12 @@ A widget defines the range and step for editing a value.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_color_pick`](../../docs/core_catalog/bindings/ui.lm2#L6062)
+- [`ui.nk_color_pick`](../../docs/core_catalog/bindings/ui.lm2#L6062)
 
   **Call shape [`nk_color_pick`](../../docs/core_catalog/bindings/ui.lm2#L6062):**
 
   ```lm2
-  ui\nuklear\nk_color_pick(input_arg1 input_arg2 input_arg3)
+  ui.nuklear\nk_color_pick(input_arg1 input_arg2 input_arg3)
   ```
 
   **Implementation in header:** [nuklear.h:30284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-30284) · [LMX adapter: ui.lm2:6052](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6052)
@@ -590,7 +590,7 @@ A widget defines the range and step for editing a value.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_color_picker`](../../docs/core_catalog/bindings/ui.lm2#L6207)
+- [`ui.nk_color_picker`](../../docs/core_catalog/bindings/ui.lm2#L6207)
 
   **Upstream usage excerpt:**
 
@@ -615,7 +615,7 @@ A widget defines the range and step for editing a value.
   **Call shape [`nk_color_picker`](../../docs/core_catalog/bindings/ui.lm2#L6207):**
 
   ```lm2
-  ui\nuklear\nk_color_picker(input_arg1 input_arg2 input_arg3)
+  ui.nuklear\nk_color_picker(input_arg1 input_arg2 input_arg3)
   ```
 
   **Implementation in header:** [nuklear.h:30312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-30312) · [LMX adapter: ui.lm2:6197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6197)
@@ -628,7 +628,7 @@ A widget defines the range and step for editing a value.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_knob_float`](../../docs/core_catalog/bindings/ui.lm2#L5273)
+- [`ui.nk_knob_float`](../../docs/core_catalog/bindings/ui.lm2#L5273)
 
   **Upstream usage excerpt:**
 
@@ -653,7 +653,7 @@ A widget defines the range and step for editing a value.
   **Call shape [`nk_knob_float`](../../docs/core_catalog/bindings/ui.lm2#L5273):**
 
   ```lm2
-  ui\nuklear\nk_knob_float(input_arg1 input_min input_val input_max input_step input_zero_direction input_dead_zone_degrees)
+  ui.nuklear\nk_knob_float(input_arg1 input_min input_val input_max input_step input_zero_direction input_dead_zone_degrees)
   ```
 
   **Implementation in header:** [nuklear.h:26852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-26852) · [LMX adapter: ui.lm2:5256](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5256)
@@ -666,7 +666,7 @@ A widget defines the range and step for editing a value.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_knob_int`](../../docs/core_catalog/bindings/ui.lm2#L5354)
+- [`ui.nk_knob_int`](../../docs/core_catalog/bindings/ui.lm2#L5354)
 
   **Upstream usage excerpt:**
 
@@ -691,7 +691,7 @@ A widget defines the range and step for editing a value.
   **Call shape [`nk_knob_int`](../../docs/core_catalog/bindings/ui.lm2#L5354):**
 
   ```lm2
-  ui\nuklear\nk_knob_int(input_arg1 input_min input_val input_max input_step input_zero_direction input_dead_zone_degrees)
+  ui.nuklear\nk_knob_int(input_arg1 input_min input_val input_max input_step input_zero_direction input_dead_zone_degrees)
   ```
 
   **Implementation in header:** [nuklear.h:26888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-26888) · [LMX adapter: ui.lm2:5337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5337)
@@ -704,12 +704,12 @@ A widget defines the range and step for editing a value.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_prog`](../../docs/core_catalog/bindings/ui.lm2#L5560)
+- [`ui.nk_prog`](../../docs/core_catalog/bindings/ui.lm2#L5560)
 
   **Call shape [`nk_prog`](../../docs/core_catalog/bindings/ui.lm2#L5560):**
 
   ```lm2
-  ui\nuklear\nk_prog(input_arg1 input_cur input_max input_modifyable)
+  ui.nuklear\nk_prog(input_arg1 input_cur input_max input_modifyable)
   ```
 
   **Implementation in header:** [nuklear.h:27050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-27050) · [LMX adapter: ui.lm2:5549](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5549)
@@ -722,7 +722,7 @@ A widget defines the range and step for editing a value.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_progress`](../../docs/core_catalog/bindings/ui.lm2#L5960)
+- [`ui.nk_progress`](../../docs/core_catalog/bindings/ui.lm2#L5960)
 
   **Upstream usage excerpt:**
 
@@ -747,7 +747,7 @@ A widget defines the range and step for editing a value.
   **Call shape [`nk_progress`](../../docs/core_catalog/bindings/ui.lm2#L5960):**
 
   ```lm2
-  ui\nuklear\nk_progress(input_arg1 input_cur input_max input_modifyable)
+  ui.nuklear\nk_progress(input_arg1 input_cur input_max input_modifyable)
   ```
 
   **Implementation in header:** [nuklear.h:27019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-27019) · [LMX adapter: ui.lm2:5948](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5948)
@@ -760,7 +760,7 @@ A widget defines the range and step for editing a value.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_property_double`](../../docs/core_catalog/bindings/ui.lm2#L2970)
+- [`ui.nk_property_double`](../../docs/core_catalog/bindings/ui.lm2#L2970)
 
   # # nk_property_double Double property directly modifying a passed in value
 
@@ -769,7 +769,7 @@ A widget defines the range and step for editing a value.
   **Call shape [`nk_property_double`](../../docs/core_catalog/bindings/ui.lm2#L2970):**
 
   ```lm2
-  ui\nuklear\nk_property_double(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
+  ui.nuklear\nk_property_double(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
   ```
 
   <details>
@@ -797,7 +797,7 @@ A widget defines the range and step for editing a value.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_property_float`](../../docs/core_catalog/bindings/ui.lm2#L3140)
+- [`ui.nk_property_float`](../../docs/core_catalog/bindings/ui.lm2#L3140)
 
   # # nk_property_float Float property directly modifying a passed in value
 
@@ -826,7 +826,7 @@ A widget defines the range and step for editing a value.
   **Call shape [`nk_property_float`](../../docs/core_catalog/bindings/ui.lm2#L3140):**
 
   ```lm2
-  ui\nuklear\nk_property_float(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
+  ui.nuklear\nk_property_float(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
   ```
 
   <details>
@@ -854,7 +854,7 @@ A widget defines the range and step for editing a value.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_property_int`](../../docs/core_catalog/bindings/ui.lm2#L3604)
+- [`ui.nk_property_int`](../../docs/core_catalog/bindings/ui.lm2#L3604)
 
   Properties Properties are the main value modification widgets in Nuklear. Changing a value can be achieved by dragging, adding/removing incremental steps on button click or by directly typing a number.
 
@@ -883,7 +883,7 @@ A widget defines the range and step for editing a value.
   **Call shape [`nk_property_int`](../../docs/core_catalog/bindings/ui.lm2#L3604):**
 
   ```lm2
-  ui\nuklear\nk_property_int(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
+  ui.nuklear\nk_property_int(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
   ```
 
   <details>
@@ -979,7 +979,7 @@ A widget defines the range and step for editing a value.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_propertyd`](../../docs/core_catalog/bindings/ui.lm2#L2946)
+- [`ui.nk_propertyd`](../../docs/core_catalog/bindings/ui.lm2#L2946)
 
   # # nk_propertyd Float property modifying a passed in value and returning the new value
 
@@ -988,7 +988,7 @@ A widget defines the range and step for editing a value.
   **Call shape [`nk_propertyd`](../../docs/core_catalog/bindings/ui.lm2#L2946):**
 
   ```lm2
-  ui\nuklear\nk_propertyd(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
+  ui.nuklear\nk_propertyd(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
   ```
 
   <details>
@@ -1013,7 +1013,7 @@ A widget defines the range and step for editing a value.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_propertyf`](../../docs/core_catalog/bindings/ui.lm2#L3117)
+- [`ui.nk_propertyf`](../../docs/core_catalog/bindings/ui.lm2#L3117)
 
   # # nk_propertyf Float property modifying a passed in value and returning the new value
 
@@ -1042,7 +1042,7 @@ A widget defines the range and step for editing a value.
   **Call shape [`nk_propertyf`](../../docs/core_catalog/bindings/ui.lm2#L3117):**
 
   ```lm2
-  ui\nuklear\nk_propertyf(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
+  ui.nuklear\nk_propertyf(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
   ```
 
   <details>
@@ -1067,7 +1067,7 @@ A widget defines the range and step for editing a value.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_propertyi`](../../docs/core_catalog/bindings/ui.lm2#L3230)
+- [`ui.nk_propertyi`](../../docs/core_catalog/bindings/ui.lm2#L3230)
 
   # # nk_propertyi Integer property modifying a passed in value and returning the new value
 
@@ -1096,7 +1096,7 @@ A widget defines the range and step for editing a value.
   **Call shape [`nk_propertyi`](../../docs/core_catalog/bindings/ui.lm2#L3230):**
 
   ```lm2
-  ui\nuklear\nk_propertyi(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
+  ui.nuklear\nk_propertyi(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
   ```
 
   <details>
@@ -1121,12 +1121,12 @@ A widget defines the range and step for editing a value.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_slide_float`](../../docs/core_catalog/bindings/ui.lm2#L5186)
+- [`ui.nk_slide_float`](../../docs/core_catalog/bindings/ui.lm2#L5186)
 
   **Call shape [`nk_slide_float`](../../docs/core_catalog/bindings/ui.lm2#L5186):**
 
   ```lm2
-  ui\nuklear\nk_slide_float(input_arg1 input_min input_val input_max input_step)
+  ui.nuklear\nk_slide_float(input_arg1 input_min input_val input_max input_step)
   ```
 
   **Implementation in header:** [nuklear.h:26623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-26623) · [LMX adapter: ui.lm2:5175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5175)
@@ -1139,7 +1139,7 @@ A widget defines the range and step for editing a value.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_slide_int`](../../docs/core_catalog/bindings/ui.lm2#L5314)
+- [`ui.nk_slide_int`](../../docs/core_catalog/bindings/ui.lm2#L5314)
 
   **Upstream usage excerpt:**
 
@@ -1164,7 +1164,7 @@ A widget defines the range and step for editing a value.
   **Call shape [`nk_slide_int`](../../docs/core_catalog/bindings/ui.lm2#L5314):**
 
   ```lm2
-  ui\nuklear\nk_slide_int(input_arg1 input_min input_val input_max input_step)
+  ui.nuklear\nk_slide_int(input_arg1 input_min input_val input_max input_step)
   ```
 
   **Implementation in header:** [nuklear.h:26628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-26628) · [LMX adapter: ui.lm2:5303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5303)
@@ -1177,7 +1177,7 @@ A widget defines the range and step for editing a value.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_slider_float`](../../docs/core_catalog/bindings/ui.lm2#L5251)
+- [`ui.nk_slider_float`](../../docs/core_catalog/bindings/ui.lm2#L5251)
 
   **Upstream usage excerpt:**
 
@@ -1202,7 +1202,7 @@ A widget defines the range and step for editing a value.
   **Call shape [`nk_slider_float`](../../docs/core_catalog/bindings/ui.lm2#L5251):**
 
   ```lm2
-  ui\nuklear\nk_slider_float(input_arg1 input_min input_val input_max input_step)
+  ui.nuklear\nk_slider_float(input_arg1 input_min input_val input_max input_step)
   ```
 
   **Implementation in header:** [nuklear.h:26589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-26589) · [LMX adapter: ui.lm2:5238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5238)
@@ -1215,7 +1215,7 @@ A widget defines the range and step for editing a value.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_slider_int`](../../docs/core_catalog/bindings/ui.lm2#L5332)
+- [`ui.nk_slider_int`](../../docs/core_catalog/bindings/ui.lm2#L5332)
 
   **Upstream usage excerpt:**
 
@@ -1240,7 +1240,7 @@ A widget defines the range and step for editing a value.
   **Call shape [`nk_slider_int`](../../docs/core_catalog/bindings/ui.lm2#L5332):**
 
   ```lm2
-  ui\nuklear\nk_slider_int(input_arg1 input_min input_val input_max input_step)
+  ui.nuklear\nk_slider_int(input_arg1 input_min input_val input_max input_step)
   ```
 
   **Implementation in header:** [nuklear.h:26635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-26635) · [LMX adapter: ui.lm2:5319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5319)
@@ -1264,12 +1264,12 @@ Queries read widget bounds and interaction; settings control whether it is enabl
 | `arg1` (`bounds`) | Nk_widget writes the allocated widget rectangle to output bounds. |
 | `arg2` (`btn`), `down` | The selected mouse button and press state to test. |
 
-- [`ui\mu_update_control`](../../docs/core_catalog/bindings/ui.lm2#L386)
+- [`ui.mu_update_control`](../../docs/core_catalog/bindings/ui.lm2#L386)
 
   **Call shape [`mu_update_control`](../../docs/core_catalog/bindings/ui.lm2#L386):**
 
   ```lm2
-  ui\microui\mu_update_control(input_ctx input_id input_rect input_opt)
+  ui.microui\mu_update_control(input_ctx input_id input_rect input_opt)
   ```
 
   **C implementation:** [microui.c:679](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=en#line-679)
@@ -1282,7 +1282,7 @@ Queries read widget bounds and interaction; settings control whether it is enabl
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_widget`](../../docs/core_catalog/bindings/ui.lm2#L7072)
+- [`ui.nk_widget`](../../docs/core_catalog/bindings/ui.lm2#L7072)
 
   **Upstream usage excerpt:**
 
@@ -1307,7 +1307,7 @@ Queries read widget bounds and interaction; settings control whether it is enabl
   **Call shape [`nk_widget`](../../docs/core_catalog/bindings/ui.lm2#L7072):**
 
   ```lm2
-  ui\nuklear\nk_widget(input_arg1 input_arg2)
+  ui.nuklear\nk_widget(input_arg1 input_arg2)
   ```
 
   **Implementation in header:** [nuklear.h:23846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23846) · [LMX adapter: ui.lm2:7064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7064)
@@ -1320,7 +1320,7 @@ Queries read widget bounds and interaction; settings control whether it is enabl
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_widget_disable_begin`](../../docs/core_catalog/bindings/ui.lm2#L8170)
+- [`ui.nk_widget_disable_begin`](../../docs/core_catalog/bindings/ui.lm2#L8170)
 
   **Upstream usage excerpt:**
 
@@ -1345,7 +1345,7 @@ Queries read widget bounds and interaction; settings control whether it is enabl
   **Call shape [`nk_widget_disable_begin`](../../docs/core_catalog/bindings/ui.lm2#L8170):**
 
   ```lm2
-  ui\nuklear\nk_widget_disable_begin(input_ctx)
+  ui.nuklear\nk_widget_disable_begin(input_ctx)
   ```
 
   **Implementation in header:** [nuklear.h:23927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23927) · [LMX adapter: ui.lm2:8151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8151)
@@ -1358,7 +1358,7 @@ Queries read widget bounds and interaction; settings control whether it is enabl
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_widget_disable_end`](../../docs/core_catalog/bindings/ui.lm2#L8175)
+- [`ui.nk_widget_disable_end`](../../docs/core_catalog/bindings/ui.lm2#L8175)
 
   **Upstream usage excerpt:**
 
@@ -1383,7 +1383,7 @@ Queries read widget bounds and interaction; settings control whether it is enabl
   **Call shape [`nk_widget_disable_end`](../../docs/core_catalog/bindings/ui.lm2#L8175):**
 
   ```lm2
-  ui\nuklear\nk_widget_disable_end(input_ctx)
+  ui.nuklear\nk_widget_disable_end(input_ctx)
   ```
 
   **Implementation in header:** [nuklear.h:23991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23991) · [LMX adapter: ui.lm2:8151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8151)
@@ -1396,12 +1396,12 @@ Queries read widget bounds and interaction; settings control whether it is enabl
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_widget_has_mouse_click_down`](../../docs/core_catalog/bindings/ui.lm2#L1663)
+- [`ui.nk_widget_has_mouse_click_down`](../../docs/core_catalog/bindings/ui.lm2#L1663)
 
   **Call shape [`nk_widget_has_mouse_click_down`](../../docs/core_catalog/bindings/ui.lm2#L1663):**
 
   ```lm2
-  ui\nuklear\nk_widget_has_mouse_click_down(input_arg1 input_arg2 input_down)
+  ui.nuklear\nk_widget_has_mouse_click_down(input_arg1 input_arg2 input_down)
   ```
 
   **Implementation in header:** [nuklear.h:23823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23823) · [LMX adapter: ui.lm2:1653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1653)
@@ -1414,12 +1414,12 @@ Queries read widget bounds and interaction; settings control whether it is enabl
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_widget_height`](../../docs/core_catalog/bindings/ui.lm2#L7591)
+- [`ui.nk_widget_height`](../../docs/core_catalog/bindings/ui.lm2#L7591)
 
   **Call shape [`nk_widget_height`](../../docs/core_catalog/bindings/ui.lm2#L7591):**
 
   ```lm2
-  ui\nuklear\nk_widget_height(input_arg1)
+  ui.nuklear\nk_widget_height(input_arg1)
   ```
 
   **Implementation in header:** [nuklear.h:23765](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23765) · [LMX adapter: ui.lm2:7585](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7585)
@@ -1432,12 +1432,12 @@ Queries read widget bounds and interaction; settings control whether it is enabl
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_widget_is_hovered`](../../docs/core_catalog/bindings/ui.lm2#L7607)
+- [`ui.nk_widget_is_hovered`](../../docs/core_catalog/bindings/ui.lm2#L7607)
 
   **Call shape [`nk_widget_is_hovered`](../../docs/core_catalog/bindings/ui.lm2#L7607):**
 
   ```lm2
-  ui\nuklear\nk_widget_is_hovered(input_arg1)
+  ui.nuklear\nk_widget_is_hovered(input_arg1)
   ```
 
   **Implementation in header:** [nuklear.h:23777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23777) · [LMX adapter: ui.lm2:7601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7601)
@@ -1450,12 +1450,12 @@ Queries read widget bounds and interaction; settings control whether it is enabl
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_widget_is_mouse_clicked`](../../docs/core_catalog/bindings/ui.lm2#L1648)
+- [`ui.nk_widget_is_mouse_clicked`](../../docs/core_catalog/bindings/ui.lm2#L1648)
 
   **Call shape [`nk_widget_is_mouse_clicked`](../../docs/core_catalog/bindings/ui.lm2#L1648):**
 
   ```lm2
-  ui\nuklear\nk_widget_is_mouse_clicked(input_arg1 input_arg2)
+  ui.nuklear\nk_widget_is_mouse_clicked(input_arg1 input_arg2)
   ```
 
   **Implementation in header:** [nuklear.h:23800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23800) · [LMX adapter: ui.lm2:1640](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1640)
@@ -1468,12 +1468,12 @@ Queries read widget bounds and interaction; settings control whether it is enabl
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_widget_width`](../../docs/core_catalog/bindings/ui.lm2#L7597)
+- [`ui.nk_widget_width`](../../docs/core_catalog/bindings/ui.lm2#L7597)
 
   **Call shape [`nk_widget_width`](../../docs/core_catalog/bindings/ui.lm2#L7597):**
 
   ```lm2
-  ui\nuklear\nk_widget_width(input_arg1)
+  ui.nuklear\nk_widget_width(input_arg1)
   ```
 
   <a id="worked-capi_a690eca7f174f7ec"></a>
@@ -1483,7 +1483,7 @@ Queries read widget bounds and interaction; settings control whether it is enabl
 
   ```lm2
   float:
-      observed := ui\nuklear\nk_widget_width(inputStructNkContext1)
+      observed := ui.nuklear\nk_widget_width(inputStructNkContext1)
       difference := observed - reference
   ```
 
@@ -1512,7 +1512,7 @@ A plot accepts a sequence of values, while an indicator displays a current value
 | `userdata`, `value_getter` | Plot_function calls value_getter with userdata and a point index instead of reading an array. |
 | `prefix`, `prefix` (`p`) | The text preceding the displayed value. |
 
-- [`ui\nk_chart_add_slot`](../../docs/core_catalog/bindings/ui.lm2#L4420)
+- [`ui.nk_chart_add_slot`](../../docs/core_catalog/bindings/ui.lm2#L4420)
 
   **Upstream usage excerpt:**
 
@@ -1537,7 +1537,7 @@ A plot accepts a sequence of values, while an indicator displays a current value
   **Call shape [`nk_chart_add_slot`](../../docs/core_catalog/bindings/ui.lm2#L4420):**
 
   ```lm2
-  ui\nuklear\nk_chart_add_slot(input_ctx input_arg2 input_count input_min_value input_max_value)
+  ui.nuklear\nk_chart_add_slot(input_ctx input_arg2 input_count input_min_value input_max_value)
   ```
 
   **Implementation in header:** [nuklear.h:29893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-29893) · [LMX adapter: ui.lm2:4409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4409)
@@ -1550,7 +1550,7 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_chart_add_slot_colored`](../../docs/core_catalog/bindings/ui.lm2#L4439)
+- [`ui.nk_chart_add_slot_colored`](../../docs/core_catalog/bindings/ui.lm2#L4439)
 
   **Upstream usage excerpt:**
 
@@ -1575,7 +1575,7 @@ A plot accepts a sequence of values, while an indicator displays a current value
   **Call shape [`nk_chart_add_slot_colored`](../../docs/core_catalog/bindings/ui.lm2#L4439):**
 
   ```lm2
-  ui\nuklear\nk_chart_add_slot_colored(input_ctx input_arg2 input_arg3 input_active input_count input_min_value input_max_value)
+  ui.nuklear\nk_chart_add_slot_colored(input_ctx input_arg2 input_arg3 input_active input_count input_min_value input_max_value)
   ```
 
   **Implementation in header:** [nuklear.h:29865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-29865) · [LMX adapter: ui.lm2:4425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4425)
@@ -1588,7 +1588,7 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_chart_begin`](../../docs/core_catalog/bindings/ui.lm2#L4527)
+- [`ui.nk_chart_begin`](../../docs/core_catalog/bindings/ui.lm2#L4527)
 
   **Upstream usage excerpt:**
 
@@ -1613,7 +1613,7 @@ A plot accepts a sequence of values, while an indicator displays a current value
   **Call shape [`nk_chart_begin`](../../docs/core_catalog/bindings/ui.lm2#L4527):**
 
   ```lm2
-  ui\nuklear\nk_chart_begin(input_arg1 input_arg2 input_num input_min input_max)
+  ui.nuklear\nk_chart_begin(input_arg1 input_arg2 input_num input_min input_max)
   ```
 
   **Implementation in header:** [nuklear.h:29858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-29858) · [LMX adapter: ui.lm2:4514](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4514)
@@ -1626,7 +1626,7 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_chart_begin_colored`](../../docs/core_catalog/bindings/ui.lm2#L4567)
+- [`ui.nk_chart_begin_colored`](../../docs/core_catalog/bindings/ui.lm2#L4567)
 
   **Upstream usage excerpt:**
 
@@ -1651,7 +1651,7 @@ A plot accepts a sequence of values, while an indicator displays a current value
   **Call shape [`nk_chart_begin_colored`](../../docs/core_catalog/bindings/ui.lm2#L4567):**
 
   ```lm2
-  ui\nuklear\nk_chart_begin_colored(input_arg1 input_arg2 input_arg3 input_active input_num input_min input_max)
+  ui.nuklear\nk_chart_begin_colored(input_arg1 input_arg2 input_arg3 input_active input_num input_min input_max)
   ```
 
   **Implementation in header:** [nuklear.h:29791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-29791) · [LMX adapter: ui.lm2:4551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4551)
@@ -1664,7 +1664,7 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_chart_end`](../../docs/core_catalog/bindings/ui.lm2#L7957)
+- [`ui.nk_chart_end`](../../docs/core_catalog/bindings/ui.lm2#L7957)
 
   **Upstream usage excerpt:**
 
@@ -1689,7 +1689,7 @@ A plot accepts a sequence of values, while an indicator displays a current value
   **Call shape [`nk_chart_end`](../../docs/core_catalog/bindings/ui.lm2#L7957):**
 
   ```lm2
-  ui\nuklear\nk_chart_end(input_arg1)
+  ui.nuklear\nk_chart_end(input_arg1)
   ```
 
   <a id="worked-capi_4b2713901acb3abe"></a>
@@ -1699,7 +1699,7 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   ```lm2
   if: hasItem
-      ui\nuklear\nk_chart_end(inputStructNkContext1)
+      ui.nuklear\nk_chart_end(inputStructNkContext1)
       calls += 1
   ```
 
@@ -1715,7 +1715,7 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_chart_push`](../../docs/core_catalog/bindings/ui.lm2#L5077)
+- [`ui.nk_chart_push`](../../docs/core_catalog/bindings/ui.lm2#L5077)
 
   **Upstream usage excerpt:**
 
@@ -1740,7 +1740,7 @@ A plot accepts a sequence of values, while an indicator displays a current value
   **Call shape [`nk_chart_push`](../../docs/core_catalog/bindings/ui.lm2#L5077):**
 
   ```lm2
-  ui\nuklear\nk_chart_push(input_arg1 input_arg2)
+  ui.nuklear\nk_chart_push(input_arg1 input_arg2)
   ```
 
   **Implementation in header:** [nuklear.h:30046](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-30046) · [LMX adapter: ui.lm2:5069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5069)
@@ -1753,7 +1753,7 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_chart_push_slot`](../../docs/core_catalog/bindings/ui.lm2#L5201)
+- [`ui.nk_chart_push_slot`](../../docs/core_catalog/bindings/ui.lm2#L5201)
 
   **Upstream usage excerpt:**
 
@@ -1778,7 +1778,7 @@ A plot accepts a sequence of values, while an indicator displays a current value
   **Call shape [`nk_chart_push_slot`](../../docs/core_catalog/bindings/ui.lm2#L5201):**
 
   ```lm2
-  ui\nuklear\nk_chart_push_slot(input_arg1 input_arg2 input_arg3)
+  ui.nuklear\nk_chart_push_slot(input_arg1 input_arg2 input_arg3)
   ```
 
   **Implementation in header:** [nuklear.h:30020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-30020) · [LMX adapter: ui.lm2:5191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5191)
@@ -1791,12 +1791,12 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_plot`](../../docs/core_catalog/bindings/ui.lm2#L4509)
+- [`ui.nk_plot`](../../docs/core_catalog/bindings/ui.lm2#L4509)
 
   **Call shape [`nk_plot`](../../docs/core_catalog/bindings/ui.lm2#L4509):**
 
   ```lm2
-  ui\nuklear\nk_plot(input_arg1 input_arg2 input_values input_count input_offset)
+  ui.nuklear\nk_plot(input_arg1 input_arg2 input_values input_count input_offset)
   ```
 
   **Implementation in header:** [nuklear.h:30067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-30067) · [LMX adapter: ui.lm2:4497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4497)
@@ -1809,12 +1809,12 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_plot_function`](../../docs/core_catalog/bindings/ui.lm2#L4546)
+- [`ui.nk_plot_function`](../../docs/core_catalog/bindings/ui.lm2#L4546)
 
   **Call shape [`nk_plot_function`](../../docs/core_catalog/bindings/ui.lm2#L4546):**
 
   ```lm2
-  ui\nuklear\nk_plot_function(input_arg1 input_arg2 input_userdata input_value_getter input_count input_offset)
+  ui.nuklear\nk_plot_function(input_arg1 input_arg2 input_userdata input_value_getter input_count input_offset)
   ```
 
   **Implementation in header:** [nuklear.h:30092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-30092) · [LMX adapter: ui.lm2:4532](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4532)
@@ -1827,12 +1827,12 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_value_bool`](../../docs/core_catalog/bindings/ui.lm2#L3167)
+- [`ui.nk_value_bool`](../../docs/core_catalog/bindings/ui.lm2#L3167)
 
   **Call shape [`nk_value_bool`](../../docs/core_catalog/bindings/ui.lm2#L3167):**
 
   ```lm2
-  ui\nuklear\nk_value_bool(input_arg1 input_prefix input_arg3)
+  ui.nuklear\nk_value_bool(input_arg1 input_prefix input_arg3)
   ```
 
   **Implementation in header:** [nuklear.h:24278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24278) · [LMX adapter: ui.lm2:3158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3158)
@@ -1845,12 +1845,12 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_value_color_byte`](../../docs/core_catalog/bindings/ui.lm2#L4195)
+- [`ui.nk_value_color_byte`](../../docs/core_catalog/bindings/ui.lm2#L4195)
 
   **Call shape [`nk_value_color_byte`](../../docs/core_catalog/bindings/ui.lm2#L4195):**
 
   ```lm2
-  ui\nuklear\nk_value_color_byte(input_arg1 input_prefix input_arg3)
+  ui.nuklear\nk_value_color_byte(input_arg1 input_prefix input_arg3)
   ```
 
   **Implementation in header:** [nuklear.h:24299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24299) · [LMX adapter: ui.lm2:4186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4186)
@@ -1863,12 +1863,12 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_value_color_float`](../../docs/core_catalog/bindings/ui.lm2#L4203)
+- [`ui.nk_value_color_float`](../../docs/core_catalog/bindings/ui.lm2#L4203)
 
   **Call shape [`nk_value_color_float`](../../docs/core_catalog/bindings/ui.lm2#L4203):**
 
   ```lm2
-  ui\nuklear\nk_value_color_float(input_arg1 input_prefix input_arg3)
+  ui.nuklear\nk_value_color_float(input_arg1 input_prefix input_arg3)
   ```
 
   **Implementation in header:** [nuklear.h:24304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24304) · [LMX adapter: ui.lm2:4186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4186)
@@ -1881,12 +1881,12 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_value_color_hex`](../../docs/core_catalog/bindings/ui.lm2#L4211)
+- [`ui.nk_value_color_hex`](../../docs/core_catalog/bindings/ui.lm2#L4211)
 
   **Call shape [`nk_value_color_hex`](../../docs/core_catalog/bindings/ui.lm2#L4211):**
 
   ```lm2
-  ui\nuklear\nk_value_color_hex(input_arg1 input_prefix input_arg3)
+  ui.nuklear\nk_value_color_hex(input_arg1 input_prefix input_arg3)
   ```
 
   **Implementation in header:** [nuklear.h:24311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24311) · [LMX adapter: ui.lm2:4186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4186)
@@ -1899,12 +1899,12 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_value_float`](../../docs/core_catalog/bindings/ui.lm2#L3096)
+- [`ui.nk_value_float`](../../docs/core_catalog/bindings/ui.lm2#L3096)
 
   **Call shape [`nk_value_float`](../../docs/core_catalog/bindings/ui.lm2#L3096):**
 
   ```lm2
-  ui\nuklear\nk_value_float(input_arg1 input_prefix input_arg3)
+  ui.nuklear\nk_value_float(input_arg1 input_prefix input_arg3)
   ```
 
   **Implementation in header:** [nuklear.h:24293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24293) · [LMX adapter: ui.lm2:3087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3087)
@@ -1917,12 +1917,12 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_value_int`](../../docs/core_catalog/bindings/ui.lm2#L3175)
+- [`ui.nk_value_int`](../../docs/core_catalog/bindings/ui.lm2#L3175)
 
   **Call shape [`nk_value_int`](../../docs/core_catalog/bindings/ui.lm2#L3175):**
 
   ```lm2
-  ui\nuklear\nk_value_int(input_arg1 input_prefix input_arg3)
+  ui.nuklear\nk_value_int(input_arg1 input_prefix input_arg3)
   ```
 
   **Implementation in header:** [nuklear.h:24283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24283) · [LMX adapter: ui.lm2:3158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3158)
@@ -1935,12 +1935,12 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_value_uint`](../../docs/core_catalog/bindings/ui.lm2#L4388)
+- [`ui.nk_value_uint`](../../docs/core_catalog/bindings/ui.lm2#L4388)
 
   **Call shape [`nk_value_uint`](../../docs/core_catalog/bindings/ui.lm2#L4388):**
 
   ```lm2
-  ui\nuklear\nk_value_uint(input_arg1 input_prefix input_arg3)
+  ui.nuklear\nk_value_uint(input_arg1 input_prefix input_arg3)
   ```
 
   **Implementation in header:** [nuklear.h:24288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24288) · [LMX adapter: ui.lm2:4379](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4379)
@@ -1970,7 +1970,7 @@ A container opens a selection region and associates it with the current interfac
 | `arg1`, `arg2`, `varargs` | Tooltipf: arg1 is the context, arg2 the format, and varargs its values. |
 | `arg1`, `arg2`, `arg3`, `arg4`, `varargs` | Tooltipf_offset: arg1 is the context, arg2 position, arg3 offset, arg4 the format, and varargs its values. |
 
-- [`ui\nk_combo`](../../docs/core_catalog/bindings/ui.lm2#L2903)
+- [`ui.nk_combo`](../../docs/core_catalog/bindings/ui.lm2#L2903)
 
   **Upstream usage excerpt:**
 
@@ -1995,7 +1995,7 @@ A container opens a selection region and associates it with the current interfac
   **Call shape [`nk_combo`](../../docs/core_catalog/bindings/ui.lm2#L2903):**
 
   ```lm2
-  ui\nuklear\nk_combo(input_arg1 input_items input_count input_selected input_item_height input_size)
+  ui.nuklear\nk_combo(input_arg1 input_items input_count input_selected input_item_height input_size)
   ```
 
   **Implementation in header:** [nuklear.h:31040](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31040) · [LMX adapter: ui.lm2:2889](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2889)
@@ -2008,7 +2008,7 @@ A container opens a selection region and associates it with the current interfac
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_combo_begin_color`](../../docs/core_catalog/bindings/ui.lm2#L6192)
+- [`ui.nk_combo_begin_color`](../../docs/core_catalog/bindings/ui.lm2#L6192)
 
   **Upstream usage excerpt:**
 
@@ -2033,7 +2033,7 @@ A container opens a selection region and associates it with the current interfac
   **Call shape [`nk_combo_begin_color`](../../docs/core_catalog/bindings/ui.lm2#L6192):**
 
   ```lm2
-  ui\nuklear\nk_combo_begin_color(input_arg1 input_color input_size)
+  ui.nuklear\nk_combo_begin_color(input_arg1 input_color input_size)
   ```
 
   **Implementation in header:** [nuklear.h:30492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-30492) · [LMX adapter: ui.lm2:6182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6182)
@@ -2046,12 +2046,12 @@ A container opens a selection region and associates it with the current interfac
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_combo_callback`](../../docs/core_catalog/bindings/ui.lm2#L5375)
+- [`ui.nk_combo_callback`](../../docs/core_catalog/bindings/ui.lm2#L5375)
 
   **Call shape [`nk_combo_callback`](../../docs/core_catalog/bindings/ui.lm2#L5375):**
 
   ```lm2
-  ui\nuklear\nk_combo_callback(input_arg1 input_item_getter input_userdata input_selected input_count input_item_height input_size)
+  ui.nuklear\nk_combo_callback(input_arg1 input_item_getter input_userdata input_selected input_count input_item_height input_size)
   ```
 
   **Implementation in header:** [nuklear.h:31114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31114) · [LMX adapter: ui.lm2:5359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5359)
@@ -2064,7 +2064,7 @@ A container opens a selection region and associates it with the current interfac
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_combo_close`](../../docs/core_catalog/bindings/ui.lm2#L7969)
+- [`ui.nk_combo_close`](../../docs/core_catalog/bindings/ui.lm2#L7969)
 
   **Upstream usage excerpt:**
 
@@ -2089,7 +2089,7 @@ A container opens a selection region and associates it with the current interfac
   **Call shape [`nk_combo_close`](../../docs/core_catalog/bindings/ui.lm2#L7969):**
 
   ```lm2
-  ui\nuklear\nk_combo_close(input_arg1)
+  ui.nuklear\nk_combo_close(input_arg1)
   ```
 
   **Implementation in header:** [nuklear.h:31035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31035) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
@@ -2102,7 +2102,7 @@ A container opens a selection region and associates it with the current interfac
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_combo_end`](../../docs/core_catalog/bindings/ui.lm2#L7975)
+- [`ui.nk_combo_end`](../../docs/core_catalog/bindings/ui.lm2#L7975)
 
   **Upstream usage excerpt:**
 
@@ -2127,7 +2127,7 @@ A container opens a selection region and associates it with the current interfac
   **Call shape [`nk_combo_end`](../../docs/core_catalog/bindings/ui.lm2#L7975):**
 
   ```lm2
-  ui\nuklear\nk_combo_end(input_arg1)
+  ui.nuklear\nk_combo_end(input_arg1)
   ```
 
   **Implementation in header:** [nuklear.h:31031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31031) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
@@ -2140,12 +2140,12 @@ A container opens a selection region and associates it with the current interfac
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_combo_separator`](../../docs/core_catalog/bindings/ui.lm2#L3250)
+- [`ui.nk_combo_separator`](../../docs/core_catalog/bindings/ui.lm2#L3250)
 
   **Call shape [`nk_combo_separator`](../../docs/core_catalog/bindings/ui.lm2#L3250):**
 
   ```lm2
-  ui\nuklear\nk_combo_separator(input_arg1 input_items_separated_by_separator input_separator input_selected input_count input_item_height input_size)
+  ui.nuklear\nk_combo_separator(input_arg1 input_items_separated_by_separator input_separator input_selected input_count input_item_height input_size)
   ```
 
   **Implementation in header:** [nuklear.h:31065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31065) · [LMX adapter: ui.lm2:3235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3235)
@@ -2158,12 +2158,12 @@ A container opens a selection region and associates it with the current interfac
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_combobox`](../../docs/core_catalog/bindings/ui.lm2#L2924)
+- [`ui.nk_combobox`](../../docs/core_catalog/bindings/ui.lm2#L2924)
 
   **Call shape [`nk_combobox`](../../docs/core_catalog/bindings/ui.lm2#L2924):**
 
   ```lm2
-  ui\nuklear\nk_combobox(input_arg1 input_items input_count input_selected input_item_height input_size)
+  ui.nuklear\nk_combobox(input_arg1 input_items input_count input_selected input_item_height input_size)
   ```
 
   **Implementation in header:** [nuklear.h:31141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31141) · [LMX adapter: ui.lm2:2908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2908)
@@ -2176,12 +2176,12 @@ A container opens a selection region and associates it with the current interfac
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_combobox_callback`](../../docs/core_catalog/bindings/ui.lm2#L5397)
+- [`ui.nk_combobox_callback`](../../docs/core_catalog/bindings/ui.lm2#L5397)
 
   **Call shape [`nk_combobox_callback`](../../docs/core_catalog/bindings/ui.lm2#L5397):**
 
   ```lm2
-  ui\nuklear\nk_combobox_callback(input_arg1 input_item_getter input_arg3 input_selected input_count input_item_height input_size)
+  ui.nuklear\nk_combobox_callback(input_arg1 input_item_getter input_arg3 input_selected input_count input_item_height input_size)
   ```
 
   **Implementation in header:** [nuklear.h:31166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31166) · [LMX adapter: ui.lm2:5380](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5380)
@@ -2194,12 +2194,12 @@ A container opens a selection region and associates it with the current interfac
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_combobox_separator`](../../docs/core_catalog/bindings/ui.lm2#L3626)
+- [`ui.nk_combobox_separator`](../../docs/core_catalog/bindings/ui.lm2#L3626)
 
   **Call shape [`nk_combobox_separator`](../../docs/core_catalog/bindings/ui.lm2#L3626):**
 
   ```lm2
-  ui\nuklear\nk_combobox_separator(input_arg1 input_items_separated_by_separator input_separator input_selected input_count input_item_height input_size)
+  ui.nuklear\nk_combobox_separator(input_arg1 input_items_separated_by_separator input_separator input_selected input_count input_item_height input_size)
   ```
 
   **Implementation in header:** [nuklear.h:31157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31157) · [LMX adapter: ui.lm2:3609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3609)
@@ -2212,12 +2212,12 @@ A container opens a selection region and associates it with the current interfac
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_do_tooltip`](../../docs/core_catalog/bindings/ui.lm2#L4260)
+- [`ui.nk_do_tooltip`](../../docs/core_catalog/bindings/ui.lm2#L4260)
 
   **Call shape [`nk_do_tooltip`](../../docs/core_catalog/bindings/ui.lm2#L4260):**
 
   ```lm2
-  ui\nuklear\nk_do_tooltip(input_arg1 input_arg2 input_arg3)
+  ui.nuklear\nk_do_tooltip(input_arg1 input_arg2 input_arg3)
   ```
 
   **Implementation in header:** [nuklear.h:31285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31285) · [LMX adapter: ui.lm2:4251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4251)
@@ -2230,7 +2230,7 @@ A container opens a selection region and associates it with the current interfac
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_do_tooltip_delay`](../../docs/core_catalog/bindings/ui.lm2#L4313)
+- [`ui.nk_do_tooltip_delay`](../../docs/core_catalog/bindings/ui.lm2#L4313)
 
   **Upstream usage excerpt:**
 
@@ -2255,7 +2255,7 @@ A container opens a selection region and associates it with the current interfac
   **Call shape [`nk_do_tooltip_delay`](../../docs/core_catalog/bindings/ui.lm2#L4313):**
 
   ```lm2
-  ui\nuklear\nk_do_tooltip_delay(input_arg1 input_arg2 input_arg3 input_arg4)
+  ui.nuklear\nk_do_tooltip_delay(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Implementation in header:** [nuklear.h:31298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31298) · [LMX adapter: ui.lm2:4302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4302)
@@ -2268,7 +2268,7 @@ A container opens a selection region and associates it with the current interfac
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_do_tooltip_delay_clicked`](../../docs/core_catalog/bindings/ui.lm2#L4331)
+- [`ui.nk_do_tooltip_delay_clicked`](../../docs/core_catalog/bindings/ui.lm2#L4331)
 
   **Upstream usage excerpt:**
 
@@ -2293,7 +2293,7 @@ A container opens a selection region and associates it with the current interfac
   **Call shape [`nk_do_tooltip_delay_clicked`](../../docs/core_catalog/bindings/ui.lm2#L4331):**
 
   ```lm2
-  ui\nuklear\nk_do_tooltip_delay_clicked(input_arg1 input_arg2 input_arg3 input_timer input_arg5)
+  ui.nuklear\nk_do_tooltip_delay_clicked(input_arg1 input_arg2 input_arg3 input_timer input_arg5)
   ```
 
   **Implementation in header:** [nuklear.h:31312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31312) · [LMX adapter: ui.lm2:4318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4318)
@@ -2306,12 +2306,12 @@ A container opens a selection region and associates it with the current interfac
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_menu_close`](../../docs/core_catalog/bindings/ui.lm2#L8073)
+- [`ui.nk_menu_close`](../../docs/core_catalog/bindings/ui.lm2#L8073)
 
   **Call shape [`nk_menu_close`](../../docs/core_catalog/bindings/ui.lm2#L8073):**
 
   ```lm2
-  ui\nuklear\nk_menu_close(input_arg1)
+  ui.nuklear\nk_menu_close(input_arg1)
   ```
 
   **Implementation in header:** [nuklear.h:22238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22238) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
@@ -2324,7 +2324,7 @@ A container opens a selection region and associates it with the current interfac
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_menu_end`](../../docs/core_catalog/bindings/ui.lm2#L8079)
+- [`ui.nk_menu_end`](../../docs/core_catalog/bindings/ui.lm2#L8079)
 
   **Upstream usage excerpt:**
 
@@ -2349,7 +2349,7 @@ A container opens a selection region and associates it with the current interfac
   **Call shape [`nk_menu_end`](../../docs/core_catalog/bindings/ui.lm2#L8079):**
 
   ```lm2
-  ui\nuklear\nk_menu_end(input_arg1)
+  ui.nuklear\nk_menu_end(input_arg1)
   ```
 
   <a id="worked-capi_3009e3ae6440a38c"></a>
@@ -2359,7 +2359,7 @@ A container opens a selection region and associates it with the current interfac
 
   ```lm2
   if: hasItem
-      ui\nuklear\nk_menu_end(inputStructNkContext1)
+      ui.nuklear\nk_menu_end(inputStructNkContext1)
       calls += 1
   ```
 
@@ -2375,7 +2375,7 @@ A container opens a selection region and associates it with the current interfac
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_menubar_begin`](../../docs/core_catalog/bindings/ui.lm2#L8085)
+- [`ui.nk_menubar_begin`](../../docs/core_catalog/bindings/ui.lm2#L8085)
 
   **Upstream usage excerpt:**
 
@@ -2400,7 +2400,7 @@ A container opens a selection region and associates it with the current interfac
   **Call shape [`nk_menubar_begin`](../../docs/core_catalog/bindings/ui.lm2#L8085):**
 
   ```lm2
-  ui\nuklear\nk_menubar_begin(input_arg1)
+  ui.nuklear\nk_menubar_begin(input_arg1)
   ```
 
   **Implementation in header:** [nuklear.h:21960](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21960) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
@@ -2413,7 +2413,7 @@ A container opens a selection region and associates it with the current interfac
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_menubar_end`](../../docs/core_catalog/bindings/ui.lm2#L8091)
+- [`ui.nk_menubar_end`](../../docs/core_catalog/bindings/ui.lm2#L8091)
 
   **Upstream usage excerpt:**
 
@@ -2438,7 +2438,7 @@ A container opens a selection region and associates it with the current interfac
   **Call shape [`nk_menubar_end`](../../docs/core_catalog/bindings/ui.lm2#L8091):**
 
   ```lm2
-  ui\nuklear\nk_menubar_end(input_arg1)
+  ui.nuklear\nk_menubar_end(input_arg1)
   ```
 
   **Implementation in header:** [nuklear.h:21997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21997) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
@@ -2451,7 +2451,7 @@ A container opens a selection region and associates it with the current interfac
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_tooltip`](../../docs/core_catalog/bindings/ui.lm2#L2809)
+- [`ui.nk_tooltip`](../../docs/core_catalog/bindings/ui.lm2#L2809)
 
   **Upstream usage excerpt:**
 
@@ -2476,7 +2476,7 @@ A container opens a selection region and associates it with the current interfac
   **Call shape [`nk_tooltip`](../../docs/core_catalog/bindings/ui.lm2#L2809):**
 
   ```lm2
-  ui\nuklear\nk_tooltip(input_arg1 input_arg2)
+  ui.nuklear\nk_tooltip(input_arg1 input_arg2)
   ```
 
   **Implementation in header:** [nuklear.h:31359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31359) · [LMX adapter: ui.lm2:2795](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2795)
@@ -2489,12 +2489,12 @@ A container opens a selection region and associates it with the current interfac
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_tooltip_begin`](../../docs/core_catalog/bindings/ui.lm2#L5140)
+- [`ui.nk_tooltip_begin`](../../docs/core_catalog/bindings/ui.lm2#L5140)
 
   **Call shape [`nk_tooltip_begin`](../../docs/core_catalog/bindings/ui.lm2#L5140):**
 
   ```lm2
-  ui\nuklear\nk_tooltip_begin(input_arg1 input_width)
+  ui.nuklear\nk_tooltip_begin(input_arg1 input_width)
   ```
 
   **Implementation in header:** [nuklear.h:31184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31184) · [LMX adapter: ui.lm2:5132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5132)
@@ -2507,12 +2507,12 @@ A container opens a selection region and associates it with the current interfac
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_tooltip_begin_offset`](../../docs/core_catalog/bindings/ui.lm2#L5170)
+- [`ui.nk_tooltip_begin_offset`](../../docs/core_catalog/bindings/ui.lm2#L5170)
 
   **Call shape [`nk_tooltip_begin_offset`](../../docs/core_catalog/bindings/ui.lm2#L5170):**
 
   ```lm2
-  ui\nuklear\nk_tooltip_begin_offset(input_arg1 input_arg2 input_arg3 input_arg4)
+  ui.nuklear\nk_tooltip_begin_offset(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Implementation in header:** [nuklear.h:31191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31191) · [LMX adapter: ui.lm2:5158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5158)
@@ -2525,12 +2525,12 @@ A container opens a selection region and associates it with the current interfac
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_tooltip_end`](../../docs/core_catalog/bindings/ui.lm2#L8127)
+- [`ui.nk_tooltip_end`](../../docs/core_catalog/bindings/ui.lm2#L8127)
 
   **Call shape [`nk_tooltip_end`](../../docs/core_catalog/bindings/ui.lm2#L8127):**
 
   ```lm2
-  ui\nuklear\nk_tooltip_end(input_arg1)
+  ui.nuklear\nk_tooltip_end(input_arg1)
   ```
 
   **Implementation in header:** [nuklear.h:31271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31271) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
@@ -2543,7 +2543,7 @@ A container opens a selection region and associates it with the current interfac
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_tooltip_offset`](../../docs/core_catalog/bindings/ui.lm2#L3082)
+- [`ui.nk_tooltip_offset`](../../docs/core_catalog/bindings/ui.lm2#L3082)
 
   **Upstream usage excerpt:**
 
@@ -2568,7 +2568,7 @@ A container opens a selection region and associates it with the current interfac
   **Call shape [`nk_tooltip_offset`](../../docs/core_catalog/bindings/ui.lm2#L3082):**
 
   ```lm2
-  ui\nuklear\nk_tooltip_offset(input_ctx input_text input_position input_offset)
+  ui.nuklear\nk_tooltip_offset(input_ctx input_text input_position input_offset)
   ```
 
   **Implementation in header:** [nuklear.h:31321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31321) · [LMX adapter: ui.lm2:3072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3072)
@@ -2581,7 +2581,7 @@ A container opens a selection region and associates it with the current interfac
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_tooltipf`](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_b0309f1d9e234ef1)
+- [`ui.nk_tooltipf`](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_b0309f1d9e234ef1)
 
   **Call form `nk_tooltipf`:** variadic arguments require a finite typed specialization
 
@@ -2615,7 +2615,7 @@ A container opens a selection region and associates it with the current interfac
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_tooltipf_offset`](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_40bb0246da276755)
+- [`ui.nk_tooltipf_offset`](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_40bb0246da276755)
 
   **Call form `nk_tooltipf_offset`:** variadic arguments require a finite typed specialization
 
@@ -2629,12 +2629,12 @@ A container opens a selection region and associates it with the current interfac
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_tooltipfv`](../../docs/core_catalog/bindings/ui.lm2#L5607)
+- [`ui.nk_tooltipfv`](../../docs/core_catalog/bindings/ui.lm2#L5607)
 
   **Call shape [`nk_tooltipfv`](../../docs/core_catalog/bindings/ui.lm2#L5607):**
 
   ```lm2
-  ui\nuklear\nk_tooltipfv(input_arg1 input_arg2 input_arg3)
+  ui.nuklear\nk_tooltipfv(input_arg1 input_arg2 input_arg3)
   ```
 
   **Implementation in header:** [nuklear.h:31389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31389) · [LMX adapter: ui.lm2:5590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5590)
@@ -2647,12 +2647,12 @@ A container opens a selection region and associates it with the current interfac
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_tooltipfv_offset`](../../docs/core_catalog/bindings/ui.lm2#L4910)
+- [`ui.nk_tooltipfv_offset`](../../docs/core_catalog/bindings/ui.lm2#L4910)
 
   **Call shape [`nk_tooltipfv_offset`](../../docs/core_catalog/bindings/ui.lm2#L4910):**
 
   ```lm2
-  ui\nuklear\nk_tooltipfv_offset(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+  ui.nuklear\nk_tooltipfv_offset(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   **Implementation in header:** [nuklear.h:31382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31382) · [LMX adapter: ui.lm2:4897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4897)

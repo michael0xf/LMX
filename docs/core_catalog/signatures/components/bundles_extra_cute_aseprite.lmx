@@ -79,13 +79,13 @@ C99SignatureData_bundles_extra_cute_aseprite:
 
 C99Signatures_bundles_extra_cute_aseprite:
     Facades:
-        cute_aseprite_free :: image\sprite\cute_aseprite\case\ref_ase_t\aseprite_to_void
-        cute_aseprite_load_from_file :: image\sprite\cute_aseprite\case\mixed_const_char_ptr_ref_\path_mem_ctx_to_ref_ase_t
-        cute_aseprite_load_from_memory :: image\sprite\cute_aseprite\case\mixed_const_void_ptr_int_ref_\memory_size_mem_ctx_to_ref_ase_t
+        cute_aseprite_free :: image.sprite\cute_aseprite\case\ref_ase_t\aseprite_to_void
+        cute_aseprite_load_from_file :: image.sprite\cute_aseprite\case\mixed_const_char_ptr_ref_\path_mem_ctx_to_ref_ase_t
+        cute_aseprite_load_from_memory :: image.sprite\cute_aseprite\case\mixed_const_void_ptr_int_ref_\memory_size_mem_ctx_to_ref_ase_t
     Native:
-        cute_aseprite_free :: image\sprite\cute_aseprite\case\ref_ase_t\aseprite_to_void
-        cute_aseprite_load_from_file :: image\sprite\cute_aseprite\case\mixed_const_char_ptr_ref_\path_mem_ctx_to_ref_ase_t
-        cute_aseprite_load_from_memory :: image\sprite\cute_aseprite\case\mixed_const_void_ptr_int_ref_\memory_size_mem_ctx_to_ref_ase_t
+        cute_aseprite_free :: image.sprite\cute_aseprite\case\ref_ase_t\aseprite_to_void
+        cute_aseprite_load_from_file :: image.sprite\cute_aseprite\case\mixed_const_char_ptr_ref_\path_mem_ctx_to_ref_ase_t
+        cute_aseprite_load_from_memory :: image.sprite\cute_aseprite\case\mixed_const_void_ptr_int_ref_\memory_size_mem_ctx_to_ref_ase_t
         cute_aseprite_warning :: C99SignatureData_bundles_extra_cute_aseprite\d_dc5bdd5d2b692a69f063
         s_blend :: C99SignatureData_bundles_extra_cute_aseprite\d_0b6999d019eee4b800d5
         s_block :: C99SignatureData_bundles_extra_cute_aseprite\d_8416a272ed902b2710d4

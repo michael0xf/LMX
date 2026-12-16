@@ -6,7 +6,7 @@ Hierarchical scientific data — the HDF5 library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `document\hdf5`.
+Group: `document.hdf5`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -43,7 +43,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 | `start`, `op`, `stride`, `count`, `block` | Start, stride, count and block give per-axis origin, spacing, block count and block size. Op selects replacement, union or intersection with the existing selection. |
 | `spaceid`, `buf`, `space1_id`, `space2_id`, `src_id`, `dst_id`, `nalloc`, `offset` | A dataspace or two spaces to compare/copy. Buf/nalloc is used to serialize the description; elmt_size specifies iterator element size in bytes. |
 
-- [`document\hdf5\H5Sclose`](../../docs/core_catalog/bindings/document.lm2#L42591)
+- [`document.hdf5\H5Sclose`](../../docs/core_catalog/bindings/document.lm2#L42591)
 
   1.4.0 Fortran subroutine introduced in this release.
 
@@ -54,7 +54,7 @@ A dataspace describes dimensions and selected elements separately from values. S
   **Call shape [`H5Sclose`](../../docs/core_catalog/bindings/document.lm2#L42591):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sclose(input_space_id)
+  document.hdf5\hdf5\H5Sclose(input_space_id)
   ```
 
   <details>
@@ -79,7 +79,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Scombine_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L46124)
+- [`document.hdf5\H5Scombine_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L46124)
 
   H5Scombine_hyperslab() combines a hyperslab selection specified by `start`, `stride`, `count` and `block` with the current selection for the dataspace `space_id`, creating a new dataspace to return the generated selection. If the current selection is not a hyperslab, it is freed and the hyperslab parameters passed in are combined with the #H5S_SEL_ALL hyperslab (ie. a selection composing the entire current extent). If either `stride` or block is NULL, then it will be set to `1.`
 
@@ -88,7 +88,7 @@ A dataspace describes dimensions and selected elements separately from values. S
   **Call shape [`H5Scombine_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L46124):**
 
   ```lm2
-  document\hdf5\hdf5\H5Scombine_hyperslab(input_space_id input_op input_start input_stride input_count input_block)
+  document.hdf5\hdf5\H5Scombine_hyperslab(input_space_id input_op input_start input_stride input_count input_block)
   ```
 
   <details>
@@ -141,7 +141,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Scombine_select`](../../docs/core_catalog/bindings/document.lm2#L46161)
+- [`document.hdf5\H5Scombine_select`](../../docs/core_catalog/bindings/document.lm2#L46161)
 
   H5Scombine_select() combines two hyperslab selections space1_id and `space2_id` with an operation, returning a new dataspace with the resulting selection. The dataspace extent from `space1_id` is copied for the dataspace extent of the newly created dataspace.
 
@@ -150,7 +150,7 @@ A dataspace describes dimensions and selected elements separately from values. S
   **Call shape [`H5Scombine_select`](../../docs/core_catalog/bindings/document.lm2#L46161):**
 
   ```lm2
-  document\hdf5\hdf5\H5Scombine_select(input_space1_id input_op input_space2_id)
+  document.hdf5\hdf5\H5Scombine_select(input_space1_id input_op input_space2_id)
   ```
 
   <details>
@@ -195,7 +195,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Scopy`](../../docs/core_catalog/bindings/document.lm2#L42567)
+- [`document.hdf5\H5Scopy`](../../docs/core_catalog/bindings/document.lm2#L42567)
 
   1.4.0 Fortran subroutine introduced.
 
@@ -208,7 +208,7 @@ A dataspace describes dimensions and selected elements separately from values. S
   **Call shape [`H5Scopy`](../../docs/core_catalog/bindings/document.lm2#L42567):**
 
   ```lm2
-  document\hdf5\hdf5\H5Scopy(input_space_id)
+  document.hdf5\hdf5\H5Scopy(input_space_id)
   ```
 
   <details>
@@ -233,7 +233,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Screate`](../../docs/core_catalog/bindings/document.lm2#L41215)
+- [`document.hdf5\H5Screate`](../../docs/core_catalog/bindings/document.lm2#L41215)
 
   H5Screate() creates a new dataspace of a particular type. Currently supported types are #H5S_SCALAR, #H5S_SIMPLE, and #H5S_NULL.
 
@@ -242,7 +242,7 @@ A dataspace describes dimensions and selected elements separately from values. S
   **Call shape [`H5Screate`](../../docs/core_catalog/bindings/document.lm2#L41215):**
 
   ```lm2
-  document\hdf5\hdf5\H5Screate(input_type)
+  document.hdf5\hdf5\H5Screate(input_type)
   ```
 
   <details>
@@ -298,7 +298,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Screate_simple`](../../docs/core_catalog/bindings/document.lm2#L56130)
+- [`document.hdf5\H5Screate_simple`](../../docs/core_catalog/bindings/document.lm2#L56130)
 
   H5Screate_simple() creates a new simple dataspace and opens it for access, returning a dataspace identifier.
 
@@ -307,7 +307,7 @@ A dataspace describes dimensions and selected elements separately from values. S
   **Call shape [`H5Screate_simple`](../../docs/core_catalog/bindings/document.lm2#L56130):**
 
   ```lm2
-  document\hdf5\hdf5\H5Screate_simple(input_rank input_dims input_maxdims)
+  document.hdf5\hdf5\H5Screate_simple(input_rank input_dims input_maxdims)
   ```
 
   <details>
@@ -363,7 +363,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Sdecode`](../../docs/core_catalog/bindings/document.lm2#L41383)
+- [`document.hdf5\H5Sdecode`](../../docs/core_catalog/bindings/document.lm2#L41383)
 
   Given an object description of a dataspace in binary in a buffer, H5Sdecode() reconstructs the HDF5 data type object and returns a new object handle for it. The binary description of the object is encoded by H5Sencode(). The user is responsible for passing in the right buffer. The types of dataspace addressed in this function are null, scalar, and simple space. For a simple dataspace, the selection information (for example, hyperslab selection) is also encoded and decoded. A complex dataspace has not been implemented in the library.
 
@@ -378,7 +378,7 @@ A dataspace describes dimensions and selected elements separately from values. S
   **Call shape [`H5Sdecode`](../../docs/core_catalog/bindings/document.lm2#L41383):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sdecode(input_buf)
+  document.hdf5\hdf5\H5Sdecode(input_buf)
   ```
 
   <details>
@@ -404,7 +404,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Sencode1`](../../docs/core_catalog/bindings/document.lm2#L52753)
+- [`document.hdf5\H5Sencode1`](../../docs/core_catalog/bindings/document.lm2#L52753)
 
   Given the data space identifier `obj_id`, H5Sencode1() converts a data space description into binary form in a buffer. Using this binary form in the buffer, a data space object can be reconstructed using H5Sdecode() to return a new object handle (`hid_t`) for this data space.
 
@@ -418,7 +418,7 @@ A dataspace describes dimensions and selected elements separately from values. S
   **Call shape [`H5Sencode1`](../../docs/core_catalog/bindings/document.lm2#L52753):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sencode1(input_obj_id input_buf input_nalloc)
+  document.hdf5\hdf5\H5Sencode1(input_obj_id input_buf input_nalloc)
   ```
 
   <details>
@@ -464,7 +464,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Sencode2`](../../docs/core_catalog/bindings/document.lm2#L52803)
+- [`document.hdf5\H5Sencode2`](../../docs/core_catalog/bindings/document.lm2#L52803)
 
   Given the data space identifier `obj_id`, H5Sencode2() converts a data space description into binary form in a buffer. Using this binary form in the buffer, a data space object can be reconstructed with H5Sdecode() to return a new object handle (#hid_t) for this data space.
 
@@ -478,7 +478,7 @@ A dataspace describes dimensions and selected elements separately from values. S
   **Call shape [`H5Sencode2`](../../docs/core_catalog/bindings/document.lm2#L52803):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sencode2(input_obj_id input_buf input_nalloc input_fapl)
+  document.hdf5\hdf5\H5Sencode2(input_obj_id input_buf input_nalloc input_fapl)
   ```
 
   <details>
@@ -534,7 +534,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Sextent_copy`](../../docs/core_catalog/bindings/document.lm2#L41715)
+- [`document.hdf5\H5Sextent_copy`](../../docs/core_catalog/bindings/document.lm2#L41715)
 
   1.4.0 Fortran subroutine was introduced.
 
@@ -545,7 +545,7 @@ A dataspace describes dimensions and selected elements separately from values. S
   **Call shape [`H5Sextent_copy`](../../docs/core_catalog/bindings/document.lm2#L41715):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sextent_copy(input_dst_id input_src_id)
+  document.hdf5\hdf5\H5Sextent_copy(input_dst_id input_src_id)
   ```
 
   <details>
@@ -570,7 +570,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Sextent_equal`](../../docs/core_catalog/bindings/document.lm2#L42545)
+- [`document.hdf5\H5Sextent_equal`](../../docs/core_catalog/bindings/document.lm2#L42545)
 
   ------------------------------------------------------------------------- Function: H5Sextent_equal
 
@@ -583,7 +583,7 @@ A dataspace describes dimensions and selected elements separately from values. S
   **Call shape [`H5Sextent_equal`](../../docs/core_catalog/bindings/document.lm2#L42545):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sextent_equal(input_space1_id input_space2_id)
+  document.hdf5\hdf5\H5Sextent_equal(input_space1_id input_space2_id)
   ```
 
   <details>
@@ -603,7 +603,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Sget_regular_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L51357)
+- [`document.hdf5\H5Sget_regular_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L51357)
 
   H5Sget_regular_hyperslab() takes the dataspace identifier, spaceid, and retrieves the values of `start`, `stride`, count, and `block` for the regular hyperslab selection.
 
@@ -612,7 +612,7 @@ A dataspace describes dimensions and selected elements separately from values. S
   **Call shape [`H5Sget_regular_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L51357):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sget_regular_hyperslab(input_spaceid input_start input_stride input_count input_block)
+  document.hdf5\hdf5\H5Sget_regular_hyperslab(input_spaceid input_start input_stride input_count input_block)
   ```
 
   <details>
@@ -646,7 +646,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Sget_select_bounds`](../../docs/core_catalog/bindings/document.lm2#L51339)
+- [`document.hdf5\H5Sget_select_bounds`](../../docs/core_catalog/bindings/document.lm2#L51339)
 
   H5Sget_select_bounds() retrieves the coordinates of the bounding box containing the current selection and places them into user-supplied buffers.
 
@@ -655,7 +655,7 @@ A dataspace describes dimensions and selected elements separately from values. S
   **Call shape [`H5Sget_select_bounds`](../../docs/core_catalog/bindings/document.lm2#L51339):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sget_select_bounds(input_spaceid input_start input_end)
+  document.hdf5\hdf5\H5Sget_select_bounds(input_spaceid input_start input_end)
   ```
 
   <details>
@@ -692,14 +692,14 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Sget_select_elem_npoints`](../../docs/core_catalog/bindings/document.lm2#L42674)
+- [`document.hdf5\H5Sget_select_elem_npoints`](../../docs/core_catalog/bindings/document.lm2#L42674)
 
   -------------------------------------------------------------------------- NAME H5Sget_select_elem_npoints PURPOSE Get the number of points in current element selection USAGE hssize_t H5Sget_select_elem_npoints(dsid) hid_t dsid; IN: Dataspace ID of selection to query RETURNS The number of element points in selection on success, negative on failure DESCRIPTION Returns the number of element points in current selection for dataspace. GLOBAL VARIABLES COMMENTS, BUGS, ASSUMPTIONS EXAMPLES REVISION LOG --------------------------------------------------------------------------
 
   **Call shape [`H5Sget_select_elem_npoints`](../../docs/core_catalog/bindings/document.lm2#L42674):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sget_select_elem_npoints(input_spaceid)
+  document.hdf5\hdf5\H5Sget_select_elem_npoints(input_spaceid)
   ```
 
   **C implementation:** [H5Spoint.c:1001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spoint.c&lang=en#line-1001)
@@ -712,7 +712,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Sget_select_elem_pointlist`](../../docs/core_catalog/bindings/document.lm2#L51450)
+- [`document.hdf5\H5Sget_select_elem_pointlist`](../../docs/core_catalog/bindings/document.lm2#L51450)
 
   H5Sget_select_elem_pointlist() returns the list of element points in the current dataspace selection `space_id.` Starting with the `startpoint` in the list of points, `numpoints` points are put into the user's buffer. If the user's buffer fills up before `numpoints` points are inserted, the buffer will contain only as many points as fit.
 
@@ -721,7 +721,7 @@ A dataspace describes dimensions and selected elements separately from values. S
   **Call shape [`H5Sget_select_elem_pointlist`](../../docs/core_catalog/bindings/document.lm2#L51450):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sget_select_elem_pointlist(input_spaceid input_startpoint input_numpoints input_buf)
+  document.hdf5\hdf5\H5Sget_select_elem_pointlist(input_spaceid input_startpoint input_numpoints input_buf)
   ```
 
   <details>
@@ -752,7 +752,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Sget_select_hyper_blocklist`](../../docs/core_catalog/bindings/document.lm2#L51431)
+- [`document.hdf5\H5Sget_select_hyper_blocklist`](../../docs/core_catalog/bindings/document.lm2#L51431)
 
   H5Sget_select_hyper_blocklist() returns a list of the hyperslab blocks currently selected. Starting with the `startblock`-th block in the list of blocks, `numblocks` blocks are put into the user's buffer. If the user's buffer fills up before `numblocks` blocks are inserted, the buffer will contain only as many blocks as fit.
 
@@ -761,7 +761,7 @@ A dataspace describes dimensions and selected elements separately from values. S
   **Call shape [`H5Sget_select_hyper_blocklist`](../../docs/core_catalog/bindings/document.lm2#L51431):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sget_select_hyper_blocklist(input_spaceid input_startblock input_numblocks input_buf)
+  document.hdf5\hdf5\H5Sget_select_hyper_blocklist(input_spaceid input_startblock input_numblocks input_buf)
   ```
 
   <details>
@@ -790,14 +790,14 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Sget_select_hyper_nblocks`](../../docs/core_catalog/bindings/document.lm2#L42683)
+- [`document.hdf5\H5Sget_select_hyper_nblocks`](../../docs/core_catalog/bindings/document.lm2#L42683)
 
   -------------------------------------------------------------------------- NAME H5Sget_select_hyper_nblocks PURPOSE Get the number of hyperslab blocks in current hyperslab selection USAGE hssize_t H5Sget_select_hyper_nblocks(dsid) hid_t dsid; IN: Dataspace ID of selection to query RETURNS The number of hyperslab blocks in selection on success, negative on failure DESCRIPTION Returns the number of hyperslab blocks in current selection for dataspace. GLOBAL VARIABLES COMMENTS, BUGS, ASSUMPTIONS EXAMPLES REVISION LOG --------------------------------------------------------------------------
 
   **Call shape [`H5Sget_select_hyper_nblocks`](../../docs/core_catalog/bindings/document.lm2#L42683):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sget_select_hyper_nblocks(input_spaceid)
+  document.hdf5\hdf5\H5Sget_select_hyper_nblocks(input_spaceid)
   ```
 
   **C implementation:** [H5Shyper.c:3503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=en#line-3503)
@@ -810,14 +810,14 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Sget_select_npoints`](../../docs/core_catalog/bindings/document.lm2#L42689)
+- [`document.hdf5\H5Sget_select_npoints`](../../docs/core_catalog/bindings/document.lm2#L42689)
 
   1.4.0 Fortran subroutine introduced in this release.
 
   **Call shape [`H5Sget_select_npoints`](../../docs/core_catalog/bindings/document.lm2#L42689):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sget_select_npoints(input_spaceid)
+  document.hdf5\hdf5\H5Sget_select_npoints(input_spaceid)
   ```
 
   <details>
@@ -855,14 +855,14 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Sget_select_type`](../../docs/core_catalog/bindings/document.lm2#L42645)
+- [`document.hdf5\H5Sget_select_type`](../../docs/core_catalog/bindings/document.lm2#L42645)
 
   -------------------------------------------------------------------------- NAME H5Sget_select_type PURPOSE Retrieve the type of selection in a dataspace USAGE H5S_sel_type H5Sget_select_type(space_id) hid_t space_id; IN: Dataspace object to query RETURNS Non-negative on success/Negative on failure. Return value is from the set of values in the H5S_sel_type enumerated type. DESCRIPTION This function retrieves the type of selection currently defined for a dataspace. --------------------------------------------------------------------------
 
   **Call shape [`H5Sget_select_type`](../../docs/core_catalog/bindings/document.lm2#L42645):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sget_select_type(input_spaceid)
+  document.hdf5\hdf5\H5Sget_select_type(input_spaceid)
   ```
 
   **C implementation:** [H5Sselect.c:1547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-1547)
@@ -875,7 +875,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Sget_simple_extent_dims`](../../docs/core_catalog/bindings/document.lm2#L51323)
+- [`document.hdf5\H5Sget_simple_extent_dims`](../../docs/core_catalog/bindings/document.lm2#L51323)
 
   H5Sget_simple_extent_dims() returns the size and maximum sizes of each dimension of a dataspace `space_id` through the `dims` and `maxdims` parameters.
 
@@ -885,7 +885,7 @@ A dataspace describes dimensions and selected elements separately from values. S
   **Call shape [`H5Sget_simple_extent_dims`](../../docs/core_catalog/bindings/document.lm2#L51323):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sget_simple_extent_dims(input_space_id input_dims input_maxdims)
+  document.hdf5\hdf5\H5Sget_simple_extent_dims(input_space_id input_dims input_maxdims)
   ```
 
   <details>
@@ -912,7 +912,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Sget_simple_extent_ndims`](../../docs/core_catalog/bindings/document.lm2#L42632)
+- [`document.hdf5\H5Sget_simple_extent_ndims`](../../docs/core_catalog/bindings/document.lm2#L42632)
 
   1.4.0 Fortran subroutine introduced.
 
@@ -924,7 +924,7 @@ A dataspace describes dimensions and selected elements separately from values. S
   **Call shape [`H5Sget_simple_extent_ndims`](../../docs/core_catalog/bindings/document.lm2#L42632):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sget_simple_extent_ndims(input_space_id)
+  document.hdf5\hdf5\H5Sget_simple_extent_ndims(input_space_id)
   ```
 
   <details>
@@ -949,7 +949,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Sget_simple_extent_npoints`](../../docs/core_catalog/bindings/document.lm2#L42610)
+- [`document.hdf5\H5Sget_simple_extent_npoints`](../../docs/core_catalog/bindings/document.lm2#L42610)
 
   1.4.0 Fortran subroutine introduced.
 
@@ -961,7 +961,7 @@ A dataspace describes dimensions and selected elements separately from values. S
   **Call shape [`H5Sget_simple_extent_npoints`](../../docs/core_catalog/bindings/document.lm2#L42610):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sget_simple_extent_npoints(input_space_id)
+  document.hdf5\hdf5\H5Sget_simple_extent_npoints(input_space_id)
   ```
 
   <details>
@@ -986,7 +986,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Sget_simple_extent_type`](../../docs/core_catalog/bindings/document.lm2#L42579)
+- [`document.hdf5\H5Sget_simple_extent_type`](../../docs/core_catalog/bindings/document.lm2#L42579)
 
   1.4.0 Fortran subroutine was introduced.
 
@@ -999,7 +999,7 @@ A dataspace describes dimensions and selected elements separately from values. S
   **Call shape [`H5Sget_simple_extent_type`](../../docs/core_catalog/bindings/document.lm2#L42579):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sget_simple_extent_type(input_space_id)
+  document.hdf5\hdf5\H5Sget_simple_extent_type(input_space_id)
   ```
 
   <a id="worked-capi_27e0aa890a1b54c7"></a>
@@ -1009,10 +1009,10 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   ```lm2
   ReadH5SgetSimpleExtentType:
-      space_id :document\hdf5\hdf5\hid_t
-      return: document\hdf5\hdf5\H5S_class_t
+      space_id :document.hdf5\hdf5\hid_t
+      return: document.hdf5\hdf5\H5S_class_t
       run:
-          return: document\hdf5\hdf5\H5Sget_simple_extent_type(space_id)
+          return: document.hdf5\hdf5\H5Sget_simple_extent_type(space_id)
   ```
 
   Calling `run` yields a `H5S_class_t` value that another method of the same input type can receive.
@@ -1039,14 +1039,14 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Sis_regular_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L42699)
+- [`document.hdf5\H5Sis_regular_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L42699)
 
   spaceid, and queries the type of the hyperslab selection.
 
   **Call shape [`H5Sis_regular_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L42699):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sis_regular_hyperslab(input_spaceid)
+  document.hdf5\hdf5\H5Sis_regular_hyperslab(input_spaceid)
   ```
 
   <details>
@@ -1093,14 +1093,14 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Sis_simple`](../../docs/core_catalog/bindings/document.lm2#L42620)
+- [`document.hdf5\H5Sis_simple`](../../docs/core_catalog/bindings/document.lm2#L42620)
 
   1.4.0 Fortran subroutine was introduced.
 
   **Call shape [`H5Sis_simple`](../../docs/core_catalog/bindings/document.lm2#L42620):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sis_simple(input_space_id)
+  document.hdf5\hdf5\H5Sis_simple(input_space_id)
   ```
 
   <details>
@@ -1135,7 +1135,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Smodify_select`](../../docs/core_catalog/bindings/document.lm2#L46178)
+- [`document.hdf5\H5Smodify_select`](../../docs/core_catalog/bindings/document.lm2#L46178)
 
   H5Smodify_select() refines an existing hyperslab selection space1_id with an operation `op`, using a second hyperslab space2_id. The first selection is modified to contain the result of `space1_id` operated on by `space2_id.`
 
@@ -1144,7 +1144,7 @@ A dataspace describes dimensions and selected elements separately from values. S
   **Call shape [`H5Smodify_select`](../../docs/core_catalog/bindings/document.lm2#L46178):**
 
   ```lm2
-  document\hdf5\hdf5\H5Smodify_select(input_space1_id input_op input_space2_id)
+  document.hdf5\hdf5\H5Smodify_select(input_space1_id input_op input_space2_id)
   ```
 
   <details>
@@ -1190,7 +1190,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Soffset_simple`](../../docs/core_catalog/bindings/document.lm2#L53282)
+- [`document.hdf5\H5Soffset_simple`](../../docs/core_catalog/bindings/document.lm2#L53282)
 
   H5Soffset_simple() sets the offset of a simple dataspace space_id. The offset array must be the same number of elements as the number of dimensions for the dataspace. If the offset array is set to NULL, the offset for the dataspace is reset to 0 in all dimensions.
 
@@ -1199,7 +1199,7 @@ A dataspace describes dimensions and selected elements separately from values. S
   **Call shape [`H5Soffset_simple`](../../docs/core_catalog/bindings/document.lm2#L53282):**
 
   ```lm2
-  document\hdf5\hdf5\H5Soffset_simple(input_space_id input_offset)
+  document.hdf5\hdf5\H5Soffset_simple(input_space_id input_offset)
   ```
 
   <details>
@@ -1246,7 +1246,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Ssel_iter_close`](../../docs/core_catalog/bindings/document.lm2#L42532)
+- [`document.hdf5\H5Ssel_iter_close`](../../docs/core_catalog/bindings/document.lm2#L42532)
 
   H5Ssel_iter_close() closes a dataspace selection iterator specified by `sel_iter_id`, releasing its state.
 
@@ -1255,7 +1255,7 @@ A dataspace describes dimensions and selected elements separately from values. S
   **Call shape [`H5Ssel_iter_close`](../../docs/core_catalog/bindings/document.lm2#L42532):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ssel_iter_close(input_sel_iter_id)
+  document.hdf5\hdf5\H5Ssel_iter_close(input_sel_iter_id)
   ```
 
   <details>
@@ -1294,7 +1294,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Ssel_iter_create`](../../docs/core_catalog/bindings/document.lm2#L55310)
+- [`document.hdf5\H5Ssel_iter_create`](../../docs/core_catalog/bindings/document.lm2#L55310)
 
   `H5S_SEL_ITER_GET_SEQ_LIST_SORTED` `H5S_SEL_ITER_SHARE_WITH_DATASPACE` H5Ssel_iter_create() creates a selection iterator and initializes it to start at the first element selected in the dataspace.
 
@@ -1303,7 +1303,7 @@ A dataspace describes dimensions and selected elements separately from values. S
   **Call shape [`H5Ssel_iter_create`](../../docs/core_catalog/bindings/document.lm2#L55310):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ssel_iter_create(input_spaceid input_elmt_size input_flags)
+  document.hdf5\hdf5\H5Ssel_iter_create(input_spaceid input_elmt_size input_flags)
   ```
 
   <details>
@@ -1343,7 +1343,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Ssel_iter_get_seq_list`](../../docs/core_catalog/bindings/document.lm2#L55254)
+- [`document.hdf5\H5Ssel_iter_get_seq_list`](../../docs/core_catalog/bindings/document.lm2#L55254)
 
   H5Ssel_iter_get_seq_list() retrieves a list of offset / length pairs (a list of "sequences") matching the selected elements for an iterator `sel_iter_id`, according to the iteration order for the iterator. The lengths returned are in bytes, not elements.
 
@@ -1352,7 +1352,7 @@ A dataspace describes dimensions and selected elements separately from values. S
   **Call shape [`H5Ssel_iter_get_seq_list`](../../docs/core_catalog/bindings/document.lm2#L55254):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ssel_iter_get_seq_list(input_sel_iter_id input_maxseq input_maxelmts input_nseq input_nelmts input_off input_len)
+  document.hdf5\hdf5\H5Ssel_iter_get_seq_list(input_sel_iter_id input_maxseq input_maxelmts input_nseq input_nelmts input_off input_len)
   ```
 
   <details>
@@ -1394,7 +1394,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Ssel_iter_reset`](../../docs/core_catalog/bindings/document.lm2#L42521)
+- [`document.hdf5\H5Ssel_iter_reset`](../../docs/core_catalog/bindings/document.lm2#L42521)
 
   H5Ssel_iter_reset() resets a dataspace selection iterator back to an initial state so that the iterator may be used for iteration once again.
 
@@ -1403,7 +1403,7 @@ A dataspace describes dimensions and selected elements separately from values. S
   **Call shape [`H5Ssel_iter_reset`](../../docs/core_catalog/bindings/document.lm2#L42521):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ssel_iter_reset(input_sel_iter_id input_space_id)
+  document.hdf5\hdf5\H5Ssel_iter_reset(input_sel_iter_id input_space_id)
   ```
 
   <details>
@@ -1445,7 +1445,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Sselect_adjust`](../../docs/core_catalog/bindings/document.lm2#L53295)
+- [`document.hdf5\H5Sselect_adjust`](../../docs/core_catalog/bindings/document.lm2#L53295)
 
   H5Sselect_adjust() shifts a dataspace selection by a specified logical offset within the dataspace extent.
 
@@ -1454,7 +1454,7 @@ A dataspace describes dimensions and selected elements separately from values. S
   **Call shape [`H5Sselect_adjust`](../../docs/core_catalog/bindings/document.lm2#L53295):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sselect_adjust(input_spaceid input_offset)
+  document.hdf5\hdf5\H5Sselect_adjust(input_spaceid input_offset)
   ```
 
   <details>
@@ -1495,14 +1495,14 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Sselect_all`](../../docs/core_catalog/bindings/document.lm2#L42655)
+- [`document.hdf5\H5Sselect_all`](../../docs/core_catalog/bindings/document.lm2#L42655)
 
   dspace_id.
 
   **Call shape [`H5Sselect_all`](../../docs/core_catalog/bindings/document.lm2#L42655):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sselect_all(input_spaceid)
+  document.hdf5\hdf5\H5Sselect_all(input_spaceid)
   ```
 
   <details>
@@ -1544,14 +1544,14 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Sselect_copy`](../../docs/core_catalog/bindings/document.lm2#L41724)
+- [`document.hdf5\H5Sselect_copy`](../../docs/core_catalog/bindings/document.lm2#L41724)
 
   -------------------------------------------------------------------------- NAME H5Sselect_copy PURPOSE Copy a selection from one dataspace to another USAGE herr_t H5Sselect_copy(dst, src) hid_t dst; OUT: ID of the destination dataspace hid_t src; IN: ID of the source dataspace
 
   **Call shape [`H5Sselect_copy`](../../docs/core_catalog/bindings/document.lm2#L41724):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sselect_copy(input_dst_id input_src_id)
+  document.hdf5\hdf5\H5Sselect_copy(input_dst_id input_src_id)
   ```
 
   <details>
@@ -1581,7 +1581,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Sselect_elements`](../../docs/core_catalog/bindings/document.lm2#L46199)
+- [`document.hdf5\H5Sselect_elements`](../../docs/core_catalog/bindings/document.lm2#L46199)
 
   H5Sselect_elements() selects array elements to be included in the selection for the `space_id` dataspace. This is referred to as a point selection.
 
@@ -1590,7 +1590,7 @@ A dataspace describes dimensions and selected elements separately from values. S
   **Call shape [`H5Sselect_elements`](../../docs/core_catalog/bindings/document.lm2#L46199):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sselect_elements(input_space_id input_op input_num_elem input_coord)
+  document.hdf5\hdf5\H5Sselect_elements(input_space_id input_op input_num_elem input_coord)
   ```
 
   <details>
@@ -1722,7 +1722,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Sselect_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L46143)
+- [`document.hdf5\H5Sselect_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L46143)
 
   H5Sselect_hyperslab() selects a hyperslab region to add to the current selected region for the dataspace specified by space_id.
 
@@ -1731,7 +1731,7 @@ A dataspace describes dimensions and selected elements separately from values. S
   **Call shape [`H5Sselect_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L46143):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sselect_hyperslab(input_space_id input_op input_start input_stride input_count input_block)
+  document.hdf5\hdf5\H5Sselect_hyperslab(input_space_id input_op input_start input_stride input_count input_block)
   ```
 
   <details>
@@ -1864,7 +1864,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Sselect_intersect_block`](../../docs/core_catalog/bindings/document.lm2#L53204)
+- [`document.hdf5\H5Sselect_intersect_block`](../../docs/core_catalog/bindings/document.lm2#L53204)
 
   H5Sselect_intersect_block() checks to see if the current selection `space_id` in the dataspace intersects with the block specified by `start` and `end.`
 
@@ -1873,7 +1873,7 @@ A dataspace describes dimensions and selected elements separately from values. S
   **Call shape [`H5Sselect_intersect_block`](../../docs/core_catalog/bindings/document.lm2#L53204):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sselect_intersect_block(input_space_id input_start input_end)
+  document.hdf5\hdf5\H5Sselect_intersect_block(input_space_id input_start input_end)
   ```
 
   <details>
@@ -1919,14 +1919,14 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Sselect_none`](../../docs/core_catalog/bindings/document.lm2#L42661)
+- [`document.hdf5\H5Sselect_none`](../../docs/core_catalog/bindings/document.lm2#L42661)
 
   space_id to include no elements.
 
   **Call shape [`H5Sselect_none`](../../docs/core_catalog/bindings/document.lm2#L42661):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sselect_none(input_spaceid)
+  document.hdf5\hdf5\H5Sselect_none(input_spaceid)
   ```
 
   <details>
@@ -1964,14 +1964,14 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Sselect_project_intersection`](../../docs/core_catalog/bindings/document.lm2#L42733)
+- [`document.hdf5\H5Sselect_project_intersection`](../../docs/core_catalog/bindings/document.lm2#L42733)
 
   src_intersect_space_id and `src_space_id` projected from src_space to `dst_space` on success, negative on failure.
 
   **Call shape [`H5Sselect_project_intersection`](../../docs/core_catalog/bindings/document.lm2#L42733):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sselect_project_intersection(input_src_space_id input_dst_space_id input_src_intersect_space_id)
+  document.hdf5\hdf5\H5Sselect_project_intersection(input_src_space_id input_dst_space_id input_src_intersect_space_id)
   ```
 
   <details>
@@ -2029,14 +2029,14 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Sselect_shape_same`](../../docs/core_catalog/bindings/document.lm2#L42555)
+- [`document.hdf5\H5Sselect_shape_same`](../../docs/core_catalog/bindings/document.lm2#L42555)
 
   -------------------------------------------------------------------------- NAME H5Sselect_shape_same PURPOSE Check if two selections are the same shape USAGE htri_t H5Sselect_shape_same(space1_id, space2_id) hid_t space1_id; IN: ID of 1st Dataspace pointer to compare hid_t space2_id; IN: ID of 2nd Dataspace pointer to compare RETURNS true/false/FAIL DESCRIPTION Checks to see if the current selection in the dataspaces are the same dimensionality and shape.
 
   **Call shape [`H5Sselect_shape_same`](../../docs/core_catalog/bindings/document.lm2#L42555):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sselect_shape_same(input_space1_id input_space2_id)
+  document.hdf5\hdf5\H5Sselect_shape_same(input_space1_id input_space2_id)
   ```
 
   <details>
@@ -2056,14 +2056,14 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Sselect_valid`](../../docs/core_catalog/bindings/document.lm2#L42705)
+- [`document.hdf5\H5Sselect_valid`](../../docs/core_catalog/bindings/document.lm2#L42705)
 
   space_id is within the extent of the dataspace if the current offset for the dataspace is used.
 
   **Call shape [`H5Sselect_valid`](../../docs/core_catalog/bindings/document.lm2#L42705):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sselect_valid(input_spaceid)
+  document.hdf5\hdf5\H5Sselect_valid(input_spaceid)
   ```
 
   <details>
@@ -2106,14 +2106,14 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Sset_extent_none`](../../docs/core_catalog/bindings/document.lm2#L42598)
+- [`document.hdf5\H5Sset_extent_none`](../../docs/core_catalog/bindings/document.lm2#L42598)
 
   1.10.7, 1.12.1 The function behavior changed. The previous behavior was to set the class to #H5S_NO_CLASS. 1.4.0 Fortran subroutine was introduced.
 
   **Call shape [`H5Sset_extent_none`](../../docs/core_catalog/bindings/document.lm2#L42598):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sset_extent_none(input_space_id)
+  document.hdf5\hdf5\H5Sset_extent_none(input_space_id)
   ```
 
   <details>
@@ -2148,7 +2148,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Sset_extent_simple`](../../docs/core_catalog/bindings/document.lm2#L51525)
+- [`document.hdf5\H5Sset_extent_simple`](../../docs/core_catalog/bindings/document.lm2#L51525)
 
   H5Sset_extent_simple() sets or resets the size of an existing dataspace.
 
@@ -2157,7 +2157,7 @@ A dataspace describes dimensions and selected elements separately from values. S
   **Call shape [`H5Sset_extent_simple`](../../docs/core_catalog/bindings/document.lm2#L51525):**
 
   ```lm2
-  document\hdf5\hdf5\H5Sset_extent_simple(input_space_id input_rank input_dims input_max)
+  document.hdf5\hdf5\H5Sset_extent_simple(input_space_id input_rank input_dims input_max)
   ```
 
   <details>
@@ -2187,7 +2187,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5set_free_list_limits`](../../docs/core_catalog/bindings/document.lm2#L43124)
+- [`document.hdf5\H5set_free_list_limits`](../../docs/core_catalog/bindings/document.lm2#L43124)
 
   H5set_free_list_limits() sets size limits on all types of free lists. The HDF5 library uses free lists internally to manage memory. The types of free lists used are as follows: Regular free lists manage memory for single internal data structures. Array free lists manage memory for arrays of internal data structures. Block free lists manage memory for arbitrarily-sized blocks of bytes. Factory free lists manage memory for fixed-size blocks of bytes.
 
@@ -2202,7 +2202,7 @@ A dataspace describes dimensions and selected elements separately from values. S
   **Call shape [`H5set_free_list_limits`](../../docs/core_catalog/bindings/document.lm2#L43124):**
 
   ```lm2
-  document\hdf5\hdf5\H5set_free_list_limits(input_reg_global_lim input_reg_list_lim input_arr_global_lim input_arr_list_lim input_blk_global_lim input_blk_list_lim)
+  document.hdf5\hdf5\H5set_free_list_limits(input_reg_global_lim input_reg_list_lim input_arr_global_lim input_arr_list_lim input_blk_global_lim input_blk_list_lim)
   ```
 
   <details>
@@ -2269,10 +2269,10 @@ Create a two-dimensional HDF5 dataspace with extents 2 × 3 and pass its identif
 
 ```lm2
 DataPoints:
-    space :document\hdf5\hdf5\hid_t
-    return: document\hdf5\hdf5\hssize_t
+    space :document.hdf5\hdf5\hid_t
+    return: document.hdf5\hdf5\hssize_t
     run:
-        return: document\hdf5\hdf5\H5Sget_simple_extent_npoints(space)
+        return: document.hdf5\hdf5\H5Sget_simple_extent_npoints(space)
 ```
 
 There are 6 positions. Their number depends on the shape regardless of the type of data stored.
@@ -2298,7 +2298,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 | `op_data`, `func`, `ctx` | An iteration/conversion callback and its user state. The callback receives current-object information according to its contract. |
 | `idx_type`, `order`, `n`, `buf`, `idx`, `ainfo`, `size` | Index kind, iteration order and position n select an object. An info structure or capacity-bounded buffer receives metadata/name; fields selects requested information. |
 
-- [`document\hdf5\H5Aclose`](../../docs/core_catalog/bindings/document.lm2#L41457)
+- [`document.hdf5\H5Aclose`](../../docs/core_catalog/bindings/document.lm2#L41457)
 
   attr_id and releases the identifier.
 
@@ -2309,7 +2309,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   **Call shape [`H5Aclose`](../../docs/core_catalog/bindings/document.lm2#L41457):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aclose(input_attr_id)
+  document.hdf5\hdf5\H5Aclose(input_attr_id)
   ```
 
   <details>
@@ -2341,7 +2341,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Aclose_async`](../../docs/core_catalog/bindings/document.lm2#L44483)
+- [`document.hdf5\H5Aclose_async`](../../docs/core_catalog/bindings/document.lm2#L44483)
 
   ------------------------------------------------------------------------- Function: H5Aclose_async
 
@@ -2352,7 +2352,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   **Call shape [`H5Aclose_async`](../../docs/core_catalog/bindings/document.lm2#L44483):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aclose_async(input_app_file input_app_func input_app_line input_attr_id input_es_id)
+  document.hdf5\hdf5\H5Aclose_async(input_app_file input_app_func input_app_line input_attr_id input_es_id)
   ```
 
   <details>
@@ -2372,7 +2372,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Acreate1`](../../docs/core_catalog/bindings/document.lm2#L49170)
+- [`document.hdf5\H5Acreate1`](../../docs/core_catalog/bindings/document.lm2#L49170)
 
   H5Acreate1() creates an attribute, `name`, which is attached to the object specified by the identifier `loc_id.`
 
@@ -2385,7 +2385,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   **Call shape [`H5Acreate1`](../../docs/core_catalog/bindings/document.lm2#L49170):**
 
   ```lm2
-  document\hdf5\hdf5\H5Acreate1(input_loc_id input_name input_type_id input_space_id input_acpl_id)
+  document.hdf5\hdf5\H5Acreate1(input_loc_id input_name input_type_id input_space_id input_acpl_id)
   ```
 
   <details>
@@ -2443,7 +2443,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Acreate2`](../../docs/core_catalog/bindings/document.lm2#L49215)
+- [`document.hdf5\H5Acreate2`](../../docs/core_catalog/bindings/document.lm2#L49215)
 
   H5Acreate2() creates an attribute, `attr_name`, which is attached to the object specified by the identifier `loc_id.`
 
@@ -2458,7 +2458,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   **Call shape [`H5Acreate2`](../../docs/core_catalog/bindings/document.lm2#L49215):**
 
   ```lm2
-  document\hdf5\hdf5\H5Acreate2(input_loc_id input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id)
+  document.hdf5\hdf5\H5Acreate2(input_loc_id input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id)
   ```
 
   <details>
@@ -2523,7 +2523,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Acreate_async`](../../docs/core_catalog/bindings/document.lm2#L44045)
+- [`document.hdf5\H5Acreate_async`](../../docs/core_catalog/bindings/document.lm2#L44045)
 
   -------------------------------------------------------------------------- Function: H5Acreate_sync
 
@@ -2535,7 +2535,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   **Call shape [`H5Acreate_async`](../../docs/core_catalog/bindings/document.lm2#L44045):**
 
   ```lm2
-  document\hdf5\hdf5\H5Acreate_async(input_app_file input_app_func input_app_line input_loc_id input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id input_es_id)
+  document.hdf5\hdf5\H5Acreate_async(input_app_file input_app_func input_app_line input_loc_id input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id input_es_id)
   ```
 
   <details>
@@ -2555,7 +2555,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Acreate_by_name`](../../docs/core_catalog/bindings/document.lm2#L48414)
+- [`document.hdf5\H5Acreate_by_name`](../../docs/core_catalog/bindings/document.lm2#L48414)
 
   H5Acreate_by_name() creates an attribute, `attr_name`, which is attached to the object specified by `loc_id` and `obj_name.`
 
@@ -2564,7 +2564,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   **Call shape [`H5Acreate_by_name`](../../docs/core_catalog/bindings/document.lm2#L48414):**
 
   ```lm2
-  document\hdf5\hdf5\H5Acreate_by_name(input_loc_id input_obj_name input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id input_lapl_id)
+  document.hdf5\hdf5\H5Acreate_by_name(input_loc_id input_obj_name input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id input_lapl_id)
   ```
 
   <details>
@@ -2629,7 +2629,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Acreate_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L43797)
+- [`document.hdf5\H5Acreate_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L43797)
 
   -------------------------------------------------------------------------- Function: H5Acreate_by_name_async
 
@@ -2641,7 +2641,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   **Call shape [`H5Acreate_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L43797):**
 
   ```lm2
-  document\hdf5\hdf5\H5Acreate_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id input_lapl_id input_es_id)
+  document.hdf5\hdf5\H5Acreate_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id input_lapl_id input_es_id)
   ```
 
   <details>
@@ -2661,7 +2661,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Adelete`](../../docs/core_catalog/bindings/document.lm2#L46918)
+- [`document.hdf5\H5Adelete`](../../docs/core_catalog/bindings/document.lm2#L46918)
 
   H5Adelete() removes the attribute specified by its name, attr_name, from a file, dataset, group, or named datatype.
 
@@ -2670,7 +2670,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   **Call shape [`H5Adelete`](../../docs/core_catalog/bindings/document.lm2#L46918):**
 
   ```lm2
-  document\hdf5\hdf5\H5Adelete(input_loc_id input_attr_name)
+  document.hdf5\hdf5\H5Adelete(input_loc_id input_attr_name)
   ```
 
   <details>
@@ -2713,7 +2713,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Adelete_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47484)
+- [`document.hdf5\H5Adelete_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47484)
 
   H5Adelete_by_idx() removes an attribute specified by its location in an index, from an object.
 
@@ -2722,7 +2722,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   **Call shape [`H5Adelete_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47484):**
 
   ```lm2
-  document\hdf5\hdf5\H5Adelete_by_idx(input_loc_id input_obj_name input_idx_type input_order input_n input_lapl_id)
+  document.hdf5\hdf5\H5Adelete_by_idx(input_loc_id input_obj_name input_idx_type input_order input_n input_lapl_id)
   ```
 
   <details>
@@ -2785,7 +2785,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Adelete_by_name`](../../docs/core_catalog/bindings/document.lm2#L48354)
+- [`document.hdf5\H5Adelete_by_name`](../../docs/core_catalog/bindings/document.lm2#L48354)
 
   H5Adelete_by_name() removes the attribute `attr_name` from an object specified by location and name, `loc_id` and obj_name, respectively.
 
@@ -2794,7 +2794,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   **Call shape [`H5Adelete_by_name`](../../docs/core_catalog/bindings/document.lm2#L48354):**
 
   ```lm2
-  document\hdf5\hdf5\H5Adelete_by_name(input_loc_id input_obj_name input_attr_name input_lapl_id)
+  document.hdf5\hdf5\H5Adelete_by_name(input_loc_id input_obj_name input_attr_name input_lapl_id)
   ```
 
   <details>
@@ -2835,7 +2835,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Aexists`](../../docs/core_catalog/bindings/document.lm2#L47049)
+- [`document.hdf5\H5Aexists`](../../docs/core_catalog/bindings/document.lm2#L47049)
 
   H5Aexists() determines whether the attribute `attr_name` exists on the object specified by `obj_id.`
 
@@ -2849,7 +2849,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   **Call shape [`H5Aexists`](../../docs/core_catalog/bindings/document.lm2#L47049):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aexists(input_obj_id input_attr_name)
+  document.hdf5\hdf5\H5Aexists(input_obj_id input_attr_name)
   ```
 
   <details>
@@ -2875,14 +2875,14 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Aexists_async`](../../docs/core_catalog/bindings/document.lm2#L44437)
+- [`document.hdf5\H5Aexists_async`](../../docs/core_catalog/bindings/document.lm2#L44437)
 
   -------------------------------------------------------------------------- NAME H5Aexists_async PURPOSE Asynchronous version of H5Aexists RETURNS Non-negative on success/Negative on failure --------------------------------------------------------------------------
 
   **Call shape [`H5Aexists_async`](../../docs/core_catalog/bindings/document.lm2#L44437):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aexists_async(input_app_file input_app_func input_app_line input_obj_id input_attr_name input_exists input_es_id)
+  document.hdf5\hdf5\H5Aexists_async(input_app_file input_app_func input_app_line input_obj_id input_attr_name input_exists input_es_id)
   ```
 
   **C implementation:** [H5A.c:2443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-2443)
@@ -2895,7 +2895,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Aexists_by_name`](../../docs/core_catalog/bindings/document.lm2#L48373)
+- [`document.hdf5\H5Aexists_by_name`](../../docs/core_catalog/bindings/document.lm2#L48373)
 
   H5Aexists_by_name() determines whether the attribute attr_name exists on an object. That object is specified by its location and name, `loc_id` and `obj_name`, respectively.
 
@@ -2909,7 +2909,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   **Call shape [`H5Aexists_by_name`](../../docs/core_catalog/bindings/document.lm2#L48373):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aexists_by_name(input_obj_id input_obj_name input_attr_name input_lapl_id)
+  document.hdf5\hdf5\H5Aexists_by_name(input_obj_id input_obj_name input_attr_name input_lapl_id)
   ```
 
   <details>
@@ -2943,14 +2943,14 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Aexists_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L43852)
+- [`document.hdf5\H5Aexists_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L43852)
 
   -------------------------------------------------------------------------- NAME H5Aexists_by_name_async PURPOSE Asynchronous version of H5Aexists_by_name RETURNS Non-negative on success/Negative on failure --------------------------------------------------------------------------
 
   **Call shape [`H5Aexists_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L43852):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aexists_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_attr_name input_exists input_lapl_id input_es_id)
+  document.hdf5\hdf5\H5Aexists_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_attr_name input_exists input_lapl_id input_es_id)
   ```
 
   **C implementation:** [H5A.c:2556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-2556)
@@ -2963,14 +2963,14 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Aget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L41430)
+- [`document.hdf5\H5Aget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L41430)
 
   -------------------------------------------------------------------------- NAME H5Aget_create_plist PURPOSE Gets a copy of the creation property list for an attribute USAGE hssize_t H5Aget_create_plist (attr_id, buf_size, buf) hid_t attr_id; IN: Attribute to get the name of RETURNS This function returns the ID of a copy of the attribute's creation property list, or H5I_INVALID_HID on failure.
 
   **Call shape [`H5Aget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L41430):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aget_create_plist(input_attr_id)
+  document.hdf5\hdf5\H5Aget_create_plist(input_attr_id)
   ```
 
   <details>
@@ -2996,7 +2996,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Aget_info`](../../docs/core_catalog/bindings/document.lm2#L51955)
+- [`document.hdf5\H5Aget_info`](../../docs/core_catalog/bindings/document.lm2#L51955)
 
   H5Aget_info() retrieves attribute information, locating the attribute with an attribute identifier, `attr_id.` The attribute information is returned in the `ainfo` struct.
 
@@ -3005,7 +3005,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   **Call shape [`H5Aget_info`](../../docs/core_catalog/bindings/document.lm2#L51955):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aget_info(input_attr_id input_ainfo)
+  document.hdf5\hdf5\H5Aget_info(input_attr_id input_ainfo)
   ```
 
   <details>
@@ -3025,7 +3025,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Aget_info_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47535)
+- [`document.hdf5\H5Aget_info_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47535)
 
   H5Aget_info_by_idx() retrieves information for an attribute that is attached to an object, which is specified by its location and name, `loc_id` and `obj_name`, respectively. The attribute is located by its index position, and the attribute information is returned in the `ainfo` struct.
 
@@ -3034,7 +3034,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   **Call shape [`H5Aget_info_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47535):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aget_info_by_idx(input_loc_id input_obj_name input_idx_type input_order input_n input_ainfo input_lapl_id)
+  document.hdf5\hdf5\H5Aget_info_by_idx(input_loc_id input_obj_name input_idx_type input_order input_n input_ainfo input_lapl_id)
   ```
 
   <details>
@@ -3062,7 +3062,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Aget_info_by_name`](../../docs/core_catalog/bindings/document.lm2#L48480)
+- [`document.hdf5\H5Aget_info_by_name`](../../docs/core_catalog/bindings/document.lm2#L48480)
 
   H5Aget_info_by_name() retrieves information for an attribute, attr_name, that is attached to an object specified by its location and name, `loc_id` and `obj_name`, respectively. The attribute information is returned in the `ainfo` struct.
 
@@ -3071,7 +3071,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   **Call shape [`H5Aget_info_by_name`](../../docs/core_catalog/bindings/document.lm2#L48480):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aget_info_by_name(input_loc_id input_obj_name input_attr_name input_ainfo input_lapl_id)
+  document.hdf5\hdf5\H5Aget_info_by_name(input_loc_id input_obj_name input_attr_name input_ainfo input_lapl_id)
   ```
 
   <details>
@@ -3095,7 +3095,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Aget_name`](../../docs/core_catalog/bindings/document.lm2#L55070)
+- [`document.hdf5\H5Aget_name`](../../docs/core_catalog/bindings/document.lm2#L55070)
 
   H5Aget_name() retrieves the name of an attribute specified by the identifier, `attr_id.`
 
@@ -3106,7 +3106,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   **Call shape [`H5Aget_name`](../../docs/core_catalog/bindings/document.lm2#L55070):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aget_name(input_attr_id input_buf_size input_buf)
+  document.hdf5\hdf5\H5Aget_name(input_attr_id input_buf_size input_buf)
   ```
 
   <details>
@@ -3128,7 +3128,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Aget_name_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47800)
+- [`document.hdf5\H5Aget_name_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47800)
 
   H5Aget_name_by_idx() retrieves the name of an attribute that is attached to an object, which is specified by its location and name, `loc_id` and `obj_name`, respectively. The attribute is located by its index position, the size of the name is specified in `size`, and the attribute name is returned in `name.`
 
@@ -3138,7 +3138,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   **Call shape [`H5Aget_name_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47800):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aget_name_by_idx(input_loc_id input_obj_name input_idx_type input_order input_n input_name input_size input_lapl_id)
+  document.hdf5\hdf5\H5Aget_name_by_idx(input_loc_id input_obj_name input_idx_type input_order input_n input_name input_size input_lapl_id)
   ```
 
   <details>
@@ -3168,14 +3168,14 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Aget_num_attrs`](../../docs/core_catalog/bindings/document.lm2#L42119)
+- [`document.hdf5\H5Aget_num_attrs`](../../docs/core_catalog/bindings/document.lm2#L42119)
 
   -------------------------------------------------------------------------- NAME H5Aget_num_attrs PURPOSE Determines the number of attributes attached to an object NOTE Deprecated in favor of H5Oget_info[_by_idx] USAGE int H5Aget_num_attrs (loc_id) hid_t loc_id; IN: Object (dataset or group) to be queried RETURNS Number of attributes on success, negative on failure DESCRIPTION This function returns the number of attributes attached to a dataset or group, 'location_id'. NOTE Deprecated in favor of H5Oget_info --------------------------------------------------------------------------
 
   **Call shape [`H5Aget_num_attrs`](../../docs/core_catalog/bindings/document.lm2#L42119):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aget_num_attrs(input_loc_id)
+  document.hdf5\hdf5\H5Aget_num_attrs(input_loc_id)
   ```
 
   **C implementation:** [H5Adeprec.c:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Adeprec.c&lang=en#line-312)
@@ -3188,14 +3188,14 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Aget_space`](../../docs/core_catalog/bindings/document.lm2#L41438)
+- [`document.hdf5\H5Aget_space`](../../docs/core_catalog/bindings/document.lm2#L41438)
 
   -------------------------------------------------------------------------- NAME H5Aget_space PURPOSE Gets a copy of the dataspace for an attribute USAGE hid_t H5Aget_space (attr_id) hid_t attr_id; IN: Attribute to get dataspace of RETURNS A dataspace ID on success, H5I_INVALID_HID on failure
 
   **Call shape [`H5Aget_space`](../../docs/core_catalog/bindings/document.lm2#L41438):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aget_space(input_attr_id)
+  document.hdf5\hdf5\H5Aget_space(input_attr_id)
   ```
 
   <details>
@@ -3219,7 +3219,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Aget_storage_size`](../../docs/core_catalog/bindings/document.lm2#L41469)
+- [`document.hdf5\H5Aget_storage_size`](../../docs/core_catalog/bindings/document.lm2#L41469)
 
   ------------------------------------------------------------------------- Function: H5Aget_storage_size
 
@@ -3234,7 +3234,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   **Call shape [`H5Aget_storage_size`](../../docs/core_catalog/bindings/document.lm2#L41469):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aget_storage_size(input_attr_id)
+  document.hdf5\hdf5\H5Aget_storage_size(input_attr_id)
   ```
 
   <a id="worked-capi_5356d9e14626f9b1"></a>
@@ -3244,10 +3244,10 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   ```lm2
   ReadH5AgetStorageSize:
-      attr_id :document\hdf5\hdf5\hid_t
-      return: document\hdf5\hdf5\hsize_t
+      attr_id :document.hdf5\hdf5\hid_t
+      return: document.hdf5\hdf5\hsize_t
       run:
-          return: document\hdf5\hdf5\H5Aget_storage_size(attr_id)
+          return: document.hdf5\hdf5\H5Aget_storage_size(attr_id)
   ```
 
   Calling `run` yields a `hsize_t` value that another method of the same input type can receive.
@@ -3270,14 +3270,14 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Aget_type`](../../docs/core_catalog/bindings/document.lm2#L41446)
+- [`document.hdf5\H5Aget_type`](../../docs/core_catalog/bindings/document.lm2#L41446)
 
   -------------------------------------------------------------------------- NAME H5Aget_type PURPOSE Gets a copy of the datatype for an attribute USAGE hid_t H5Aget_type (attr_id) hid_t attr_id; IN: Attribute to get datatype of RETURNS A datatype ID on success, H5I_INVALID_HID on failure
 
   **Call shape [`H5Aget_type`](../../docs/core_catalog/bindings/document.lm2#L41446):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aget_type(input_attr_id)
+  document.hdf5\hdf5\H5Aget_type(input_attr_id)
   ```
 
   <details>
@@ -3301,7 +3301,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Aiterate1`](../../docs/core_catalog/bindings/document.lm2#L54643)
+- [`document.hdf5\H5Aiterate1`](../../docs/core_catalog/bindings/document.lm2#L54643)
 
   H5Aiterate1() iterates over the attributes of the object specified by its identifier, `loc_id.` The object can be a group, dataset, or named datatype. For each attribute of the object, the `op_data` and some additional information specified below are passed to the operator function `op.` The iteration begins with the attribute specified by its index, `idx`; the index for the next attribute to be processed by the operator, op, is returned in `idx.` If `idx` is the null pointer, then all attributes are processed.
 
@@ -3312,7 +3312,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   **Call shape [`H5Aiterate1`](../../docs/core_catalog/bindings/document.lm2#L54643):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aiterate1(input_loc_id input_idx input_op input_op_data)
+  document.hdf5\hdf5\H5Aiterate1(input_loc_id input_idx input_op input_op_data)
   ```
 
   <details>
@@ -3340,7 +3340,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Aiterate2`](../../docs/core_catalog/bindings/document.lm2#L46704)
+- [`document.hdf5\H5Aiterate2`](../../docs/core_catalog/bindings/document.lm2#L46704)
 
   H5Aiterate2() iterates over the attributes attached to a dataset, named datatype, or group, as specified by `loc_id.` For each attribute, user-provided data, `op_data`, with additional information, as defined below, is passed to a user-defined function, `op`, which operates on that attribute.
 
@@ -3353,7 +3353,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   **Call shape [`H5Aiterate2`](../../docs/core_catalog/bindings/document.lm2#L46704):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aiterate2(input_loc_id input_idx_type input_order input_idx input_op input_op_data)
+  document.hdf5\hdf5\H5Aiterate2(input_loc_id input_idx_type input_order input_idx input_op input_op_data)
   ```
 
   <details>
@@ -3400,7 +3400,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Aiterate_by_name`](../../docs/core_catalog/bindings/document.lm2#L47865)
+- [`document.hdf5\H5Aiterate_by_name`](../../docs/core_catalog/bindings/document.lm2#L47865)
 
   H5Aiterate_by_name() iterates over the attributes attached to the dataset or group specified with `loc_id` and `obj_name.` For each attribute, user-provided data, `op_data`, with additional information, as defined below, is passed to a user-defined function, `op`, which operates on that attribute.
 
@@ -3413,7 +3413,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   **Call shape [`H5Aiterate_by_name`](../../docs/core_catalog/bindings/document.lm2#L47865):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aiterate_by_name(input_loc_id input_obj_name input_idx_type input_order input_idx input_op input_op_data input_lapl_id)
+  document.hdf5\hdf5\H5Aiterate_by_name(input_loc_id input_obj_name input_idx_type input_order input_idx input_op input_op_data input_lapl_id)
   ```
 
   <details>
@@ -3460,7 +3460,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Aopen`](../../docs/core_catalog/bindings/document.lm2#L48984)
+- [`document.hdf5\H5Aopen`](../../docs/core_catalog/bindings/document.lm2#L48984)
 
   H5Aopen() opens an existing attribute, `attr_name`, that is attached to the object specified by an object identifier, `obj_id.`
 
@@ -3469,7 +3469,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   **Call shape [`H5Aopen`](../../docs/core_catalog/bindings/document.lm2#L48984):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aopen(input_obj_id input_attr_name input_aapl_id)
+  document.hdf5\hdf5\H5Aopen(input_obj_id input_attr_name input_aapl_id)
   ```
 
   <details>
@@ -3523,14 +3523,14 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Aopen_async`](../../docs/core_catalog/bindings/document.lm2#L44306)
+- [`document.hdf5\H5Aopen_async`](../../docs/core_catalog/bindings/document.lm2#L44306)
 
   -------------------------------------------------------------------------- NAME H5Aopen_async PURPOSE Asynchronous version of H5Aopen
 
   **Call shape [`H5Aopen_async`](../../docs/core_catalog/bindings/document.lm2#L44306):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aopen_async(input_app_file input_app_func input_app_line input_obj_id input_attr_name input_aapl_id input_es_id)
+  document.hdf5\hdf5\H5Aopen_async(input_app_file input_app_func input_app_line input_obj_id input_attr_name input_aapl_id input_es_id)
   ```
 
   <details>
@@ -3553,7 +3553,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Aopen_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47508)
+- [`document.hdf5\H5Aopen_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47508)
 
   H5Aopen_by_idx() opens an existing attribute that is attached to an object specified by location and name, `loc_id` and obj_name, respectively.
 
@@ -3562,7 +3562,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   **Call shape [`H5Aopen_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47508):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aopen_by_idx(input_loc_id input_obj_name input_idx_type input_order input_n input_aapl_id input_lapl_id)
+  document.hdf5\hdf5\H5Aopen_by_idx(input_loc_id input_obj_name input_idx_type input_order input_n input_aapl_id input_lapl_id)
   ```
 
   <details>
@@ -3624,14 +3624,14 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Aopen_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L43764)
+- [`document.hdf5\H5Aopen_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L43764)
 
   -------------------------------------------------------------------------- NAME H5Aopen_by_idx_async PURPOSE Asynchronous version of H5Aopen_by_idx
 
   **Call shape [`H5Aopen_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L43764):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aopen_by_idx_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_idx_type input_order input_n input_aapl_id input_lapl_id input_es_id)
+  document.hdf5\hdf5\H5Aopen_by_idx_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_idx_type input_order input_n input_aapl_id input_lapl_id input_es_id)
   ```
 
   <details>
@@ -3654,7 +3654,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Aopen_by_name`](../../docs/core_catalog/bindings/document.lm2#L48392)
+- [`document.hdf5\H5Aopen_by_name`](../../docs/core_catalog/bindings/document.lm2#L48392)
 
   H5Aopen_by_name() opens an existing attribute, `attr_name`, that is attached to an object specified by location and name, loc_id and `obj_name`, respectively.
 
@@ -3663,7 +3663,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   **Call shape [`H5Aopen_by_name`](../../docs/core_catalog/bindings/document.lm2#L48392):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aopen_by_name(input_loc_id input_obj_name input_attr_name input_aapl_id input_lapl_id)
+  document.hdf5\hdf5\H5Aopen_by_name(input_loc_id input_obj_name input_attr_name input_aapl_id input_lapl_id)
   ```
 
   <details>
@@ -3722,14 +3722,14 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Aopen_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L43826)
+- [`document.hdf5\H5Aopen_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L43826)
 
   -------------------------------------------------------------------------- NAME H5Aopen_by_name_async PURPOSE Asynchronous version of H5Aopen_by_name
 
   **Call shape [`H5Aopen_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L43826):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aopen_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_attr_name input_aapl_id input_lapl_id input_es_id)
+  document.hdf5\hdf5\H5Aopen_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_attr_name input_aapl_id input_lapl_id input_es_id)
   ```
 
   <details>
@@ -3752,7 +3752,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Aopen_idx`](../../docs/core_catalog/bindings/document.lm2#L55441)
+- [`document.hdf5\H5Aopen_idx`](../../docs/core_catalog/bindings/document.lm2#L55441)
 
   H5Aopen_idx() opens an attribute that is attached to the object specified with `loc_id.` The location object may be either a group, dataset, or named datatype, all of which may have any sort of attribute. The attribute specified by the index, idx, indicates the attribute to access. The value of `idx` is a 0-based, non-negative integer. The attribute identifier returned from this function must be released with H5Aclose() or resource leaks will develop.
 
@@ -3763,7 +3763,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   **Call shape [`H5Aopen_idx`](../../docs/core_catalog/bindings/document.lm2#L55441):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aopen_idx(input_loc_id input_idx)
+  document.hdf5\hdf5\H5Aopen_idx(input_loc_id input_idx)
   ```
 
   <details>
@@ -3806,7 +3806,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Aopen_name`](../../docs/core_catalog/bindings/document.lm2#L46951)
+- [`document.hdf5\H5Aopen_name`](../../docs/core_catalog/bindings/document.lm2#L46951)
 
   H5Aopen_name() opens an attribute specified by its name, name, which is attached to the object specified with loc_id. The location object may be either a group, dataset, or named datatype, which may have any sort of attribute. The attribute identifier returned from this function must be released with H5Aclose() or resource leaks will develop.
 
@@ -3817,7 +3817,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   **Call shape [`H5Aopen_name`](../../docs/core_catalog/bindings/document.lm2#L46951):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aopen_name(input_loc_id input_name)
+  document.hdf5\hdf5\H5Aopen_name(input_loc_id input_name)
   ```
 
   <details>
@@ -3860,7 +3860,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Aread`](../../docs/core_catalog/bindings/document.lm2#L50861)
+- [`document.hdf5\H5Aread`](../../docs/core_catalog/bindings/document.lm2#L50861)
 
   H5Aread() reads an attribute, specified with `attr_id.` The attribute's in-memory datatype is specified with `type_id.` The entire attribute is read into `buf` from the file.
 
@@ -3869,7 +3869,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   **Call shape [`H5Aread`](../../docs/core_catalog/bindings/document.lm2#L50861):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aread(input_attr_id input_type_id input_buf)
+  document.hdf5\hdf5\H5Aread(input_attr_id input_type_id input_buf)
   ```
 
   <details>
@@ -3901,12 +3901,12 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Aread_async`](../../docs/core_catalog/bindings/document.lm2#L44855)
+- [`document.hdf5\H5Aread_async`](../../docs/core_catalog/bindings/document.lm2#L44855)
 
   **Call shape [`H5Aread_async`](../../docs/core_catalog/bindings/document.lm2#L44855):**
 
   ```lm2
-  document\hdf5\hdf5\H5Aread_async(input_app_file input_app_func input_app_line input_attr_id input_dtype_id input_buf input_es_id)
+  document.hdf5\hdf5\H5Aread_async(input_app_file input_app_func input_app_line input_attr_id input_dtype_id input_buf input_es_id)
   ```
 
   **C implementation:** [H5A.c:1052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1052)
@@ -3919,7 +3919,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Arename`](../../docs/core_catalog/bindings/document.lm2#L47971)
+- [`document.hdf5\H5Arename`](../../docs/core_catalog/bindings/document.lm2#L47971)
 
   H5Arename() changes the name of the attribute located at loc_id.
 
@@ -3933,7 +3933,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   **Call shape [`H5Arename`](../../docs/core_catalog/bindings/document.lm2#L47971):**
 
   ```lm2
-  document\hdf5\hdf5\H5Arename(input_loc_id input_old_name input_new_name)
+  document.hdf5\hdf5\H5Arename(input_loc_id input_old_name input_new_name)
   ```
 
   <details>
@@ -3961,14 +3961,14 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Arename_async`](../../docs/core_catalog/bindings/document.lm2#L43879)
+- [`document.hdf5\H5Arename_async`](../../docs/core_catalog/bindings/document.lm2#L43879)
 
   -------------------------------------------------------------------------- NAME H5Arename_async PURPOSE Asynchronous version of H5Arename RETURNS Non-negative on success/Negative on failure --------------------------------------------------------------------------
 
   **Call shape [`H5Arename_async`](../../docs/core_catalog/bindings/document.lm2#L43879):**
 
   ```lm2
-  document\hdf5\hdf5\H5Arename_async(input_app_file input_app_func input_app_line input_loc_id input_old_name input_new_name input_es_id)
+  document.hdf5\hdf5\H5Arename_async(input_app_file input_app_func input_app_line input_loc_id input_old_name input_new_name input_es_id)
   ```
 
   **C implementation:** [H5A.c:1696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1696)
@@ -3981,7 +3981,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Arename_by_name`](../../docs/core_catalog/bindings/document.lm2#L48045)
+- [`document.hdf5\H5Arename_by_name`](../../docs/core_catalog/bindings/document.lm2#L48045)
 
   H5Arename_by_name() changes the name of attribute that is attached to the object specified by `loc_id` and `obj_name.` The attribute named `old_attr_name` is renamed new_attr_name.
 
@@ -3993,7 +3993,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   **Call shape [`H5Arename_by_name`](../../docs/core_catalog/bindings/document.lm2#L48045):**
 
   ```lm2
-  document\hdf5\hdf5\H5Arename_by_name(input_loc_id input_obj_name input_old_attr_name input_new_attr_name input_lapl_id)
+  document.hdf5\hdf5\H5Arename_by_name(input_loc_id input_obj_name input_old_attr_name input_new_attr_name input_lapl_id)
   ```
 
   <details>
@@ -4022,14 +4022,14 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Arename_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L43908)
+- [`document.hdf5\H5Arename_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L43908)
 
   -------------------------------------------------------------------------- NAME H5Arename_by_name_async PURPOSE Asynchronous version of H5Arename_by_name RETURNS Non-negative on success/Negative on failure --------------------------------------------------------------------------
 
   **Call shape [`H5Arename_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L43908):**
 
   ```lm2
-  document\hdf5\hdf5\H5Arename_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_old_attr_name input_new_attr_name input_lapl_id input_es_id)
+  document.hdf5\hdf5\H5Arename_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_old_attr_name input_new_attr_name input_lapl_id input_es_id)
   ```
 
   **C implementation:** [H5A.c:1810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1810)
@@ -4042,7 +4042,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Awrite`](../../docs/core_catalog/bindings/document.lm2#L50569)
+- [`document.hdf5\H5Awrite`](../../docs/core_catalog/bindings/document.lm2#L50569)
 
   H5Awrite() writes an attribute, specified with `attr_id.` The attribute's in-memory datatype is specified with `type_id.` The entire attribute is written from `buf` to the file.
 
@@ -4051,7 +4051,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   **Call shape [`H5Awrite`](../../docs/core_catalog/bindings/document.lm2#L50569):**
 
   ```lm2
-  document\hdf5\hdf5\H5Awrite(input_attr_id input_type_id input_buf)
+  document.hdf5\hdf5\H5Awrite(input_attr_id input_type_id input_buf)
   ```
 
   <details>
@@ -4098,14 +4098,14 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Awrite_async`](../../docs/core_catalog/bindings/document.lm2#L44773)
+- [`document.hdf5\H5Awrite_async`](../../docs/core_catalog/bindings/document.lm2#L44773)
 
   -------------------------------------------------------------------------- NAME H5Awrite_async PURPOSE Asynchronous version of H5Awrite RETURNS Non-negative on success/Negative on failure --------------------------------------------------------------------------
 
   **Call shape [`H5Awrite_async`](../../docs/core_catalog/bindings/document.lm2#L44773):**
 
   ```lm2
-  document\hdf5\hdf5\H5Awrite_async(input_app_file input_app_func input_app_line input_attr_id input_type_id input_buf input_es_id)
+  document.hdf5\hdf5\H5Awrite_async(input_app_file input_app_func input_app_line input_attr_id input_type_id input_buf input_es_id)
   ```
 
   **C implementation:** [H5A.c:946](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-946)
@@ -4118,7 +4118,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5allocate_memory`](../../docs/core_catalog/bindings/document.lm2#L58084)
+- [`document.hdf5\H5allocate_memory`](../../docs/core_catalog/bindings/document.lm2#L58084)
 
   H5allocate_memory() allocates a memory buffer of size bytes that will later be freed internally by the HDF5 library.
 
@@ -4136,7 +4136,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   **Call shape [`H5allocate_memory`](../../docs/core_catalog/bindings/document.lm2#L58084):**
 
   ```lm2
-  document\hdf5\hdf5\H5allocate_memory(input_size input_clear)
+  document.hdf5\hdf5\H5allocate_memory(input_size input_clear)
   ```
 
   <details>
@@ -4218,7 +4218,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5atclose`](../../docs/core_catalog/bindings/document.lm2#L43430)
+- [`document.hdf5\H5atclose`](../../docs/core_catalog/bindings/document.lm2#L43430)
 
   H5atclose() registers a callback that the HDF5 library will invoke when closing. The full capabilities of the HDF5 library are available to callbacks invoked through this mechanism, and library shutdown will only begin in earnest when all callbacks have been invoked and have returned.
 
@@ -4231,7 +4231,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   **Call shape [`H5atclose`](../../docs/core_catalog/bindings/document.lm2#L43430):**
 
   ```lm2
-  document\hdf5\hdf5\H5atclose(input_func input_ctx)
+  document.hdf5\hdf5\H5atclose(input_func input_ctx)
   ```
 
   <details>
@@ -4277,7 +4277,7 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 | --- | --- |
 | `search_path`, `index`, `plugin_control_mask`, `path_buf`, `buf_size`, `num_paths`, `filter`, `filter_config_flags` | A plugin search path and list position; the mask enables loading categories. Filter/cls supplies a filter or its description, and config_flags reports capabilities. |
 
-- [`document\hdf5\H5PLappend`](../../docs/core_catalog/bindings/document.lm2#L41350)
+- [`document.hdf5\H5PLappend`](../../docs/core_catalog/bindings/document.lm2#L41350)
 
   H5PLappend() inserts a plugin path at the end of the plugin search path list.
 
@@ -4291,7 +4291,7 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
   **Call shape [`H5PLappend`](../../docs/core_catalog/bindings/document.lm2#L41350):**
 
   ```lm2
-  document\hdf5\hdf5\H5PLappend(input_search_path)
+  document.hdf5\hdf5\H5PLappend(input_search_path)
   ```
 
   <details>
@@ -4316,7 +4316,7 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5PLget`](../../docs/core_catalog/bindings/document.lm2#L58189)
+- [`document.hdf5\H5PLget`](../../docs/core_catalog/bindings/document.lm2#L58189)
 
   H5PLget() queries the plugin path at a specified index. If `path_buf` is non-NULL then it writes up to `buf_size` bytes into that buffer and always returns the length of the path name.
 
@@ -4331,7 +4331,7 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
   **Call shape [`H5PLget`](../../docs/core_catalog/bindings/document.lm2#L58189):**
 
   ```lm2
-  document\hdf5\hdf5\H5PLget(input_index input_path_buf input_buf_size)
+  document.hdf5\hdf5\H5PLget(input_index input_path_buf input_buf_size)
   ```
 
   <details>
@@ -4377,7 +4377,7 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5PLget_loading_state`](../../docs/core_catalog/bindings/document.lm2#L58590)
+- [`document.hdf5\H5PLget_loading_state`](../../docs/core_catalog/bindings/document.lm2#L58590)
 
   H5PLget_loading_state() retrieves the bitmask that controls whether a certain type of plugin (e.g.: filters, VOL drivers) will be loaded by the HDF5 library.
 
@@ -4386,7 +4386,7 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
   **Call shape [`H5PLget_loading_state`](../../docs/core_catalog/bindings/document.lm2#L58590):**
 
   ```lm2
-  document\hdf5\hdf5\H5PLget_loading_state(input_plugin_control_mask)
+  document.hdf5\hdf5\H5PLget_loading_state(input_plugin_control_mask)
   ```
 
   <details>
@@ -4409,12 +4409,12 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5PLget_plugin_info`](../../docs/core_catalog/bindings/document.lm2#L58292)
+- [`document.hdf5\H5PLget_plugin_info`](../../docs/core_catalog/bindings/document.lm2#L58292)
 
   **Call shape [`H5PLget_plugin_info`](../../docs/core_catalog/bindings/document.lm2#L58292):**
 
   ```lm2
-  document\hdf5\hdf5\H5PLget_plugin_info()
+  document.hdf5\hdf5\H5PLget_plugin_info()
   ```
 
   Source: [H5PLextern.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLextern.h&lang=en#line-37) · [LMX adapter: document.lm2:58287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-58287)
@@ -4425,14 +4425,14 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5PLget_plugin_type`](../../docs/core_catalog/bindings/document.lm2#L58214)
+- [`document.hdf5\H5PLget_plugin_type`](../../docs/core_catalog/bindings/document.lm2#L58214)
 
   These two functions are necessary to load this plugin using the HDF5 library.
 
   **Call shape [`H5PLget_plugin_type`](../../docs/core_catalog/bindings/document.lm2#L58214):**
 
   ```lm2
-  document\hdf5\hdf5\H5PLget_plugin_type()
+  document.hdf5\hdf5\H5PLget_plugin_type()
   ```
 
   Source: [null_vfd_plugin.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Ftest%2Fnull_vfd_plugin.c&lang=en#line-153) · [H5PLextern.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLextern.h&lang=en#line-36) · [LMX adapter: document.lm2:58208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-58208)
@@ -4443,7 +4443,7 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5PLinsert`](../../docs/core_catalog/bindings/document.lm2#L45257)
+- [`document.hdf5\H5PLinsert`](../../docs/core_catalog/bindings/document.lm2#L45257)
 
   H5PLinsert() inserts a plugin path at the specified index in the plugin search path list, moving other paths after `index.`
 
@@ -4457,7 +4457,7 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
   **Call shape [`H5PLinsert`](../../docs/core_catalog/bindings/document.lm2#L45257):**
 
   ```lm2
-  document\hdf5\hdf5\H5PLinsert(input_search_path input_index)
+  document.hdf5\hdf5\H5PLinsert(input_search_path input_index)
   ```
 
   <details>
@@ -4483,7 +4483,7 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5PLprepend`](../../docs/core_catalog/bindings/document.lm2#L41358)
+- [`document.hdf5\H5PLprepend`](../../docs/core_catalog/bindings/document.lm2#L41358)
 
   H5PLprepend() inserts a plugin path at the end of the plugin search path list.
 
@@ -4497,7 +4497,7 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
   **Call shape [`H5PLprepend`](../../docs/core_catalog/bindings/document.lm2#L41358):**
 
   ```lm2
-  document\hdf5\hdf5\H5PLprepend(input_search_path)
+  document.hdf5\hdf5\H5PLprepend(input_search_path)
   ```
 
   <details>
@@ -4522,7 +4522,7 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5PLremove`](../../docs/core_catalog/bindings/document.lm2#L58603)
+- [`document.hdf5\H5PLremove`](../../docs/core_catalog/bindings/document.lm2#L58603)
 
   H5PLremove() removes a plugin path at the specified `index` and compacts the plugin search path list.
 
@@ -4538,7 +4538,7 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
   **Call shape [`H5PLremove`](../../docs/core_catalog/bindings/document.lm2#L58603):**
 
   ```lm2
-  document\hdf5\hdf5\H5PLremove(input_index)
+  document.hdf5\hdf5\H5PLremove(input_index)
   ```
 
   <details>
@@ -4564,7 +4564,7 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5PLreplace`](../../docs/core_catalog/bindings/document.lm2#L45266)
+- [`document.hdf5\H5PLreplace`](../../docs/core_catalog/bindings/document.lm2#L45266)
 
   H5PLreplace() replaces a plugin path at the specified index in the plugin search path list.
 
@@ -4577,7 +4577,7 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
   **Call shape [`H5PLreplace`](../../docs/core_catalog/bindings/document.lm2#L45266):**
 
   ```lm2
-  document\hdf5\hdf5\H5PLreplace(input_search_path input_index)
+  document.hdf5\hdf5\H5PLreplace(input_search_path input_index)
   ```
 
   <details>
@@ -4603,7 +4603,7 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5PLset_loading_state`](../../docs/core_catalog/bindings/document.lm2#L58646)
+- [`document.hdf5\H5PLset_loading_state`](../../docs/core_catalog/bindings/document.lm2#L58646)
 
   H5PLset_loading_state() uses one argument to enable or disable individual plugin types.
 
@@ -4617,7 +4617,7 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
   **Call shape [`H5PLset_loading_state`](../../docs/core_catalog/bindings/document.lm2#L58646):**
 
   ```lm2
-  document\hdf5\hdf5\H5PLset_loading_state(input_plugin_control_mask)
+  document.hdf5\hdf5\H5PLset_loading_state(input_plugin_control_mask)
   ```
 
   <details>
@@ -4675,7 +4675,7 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5PLsize`](../../docs/core_catalog/bindings/document.lm2#L58574)
+- [`document.hdf5\H5PLsize`](../../docs/core_catalog/bindings/document.lm2#L58574)
 
   H5PLsize() retrieves the number of paths stored in the plugin search path list.
 
@@ -4688,7 +4688,7 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
   **Call shape [`H5PLsize`](../../docs/core_catalog/bindings/document.lm2#L58574):**
 
   ```lm2
-  document\hdf5\hdf5\H5PLsize(input_num_paths)
+  document.hdf5\hdf5\H5PLsize(input_num_paths)
   ```
 
   <a id="worked-capi_8fefa2e716363228"></a>
@@ -4697,7 +4697,7 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
   Check the HDF5 status after `H5PLsize`.
 
   ```lm2
-  status :document\hdf5\hdf5\herr_t document\hdf5\hdf5\H5PLsize(num_paths)
+  status :document.hdf5\hdf5\herr_t document.hdf5\hdf5\H5PLsize(num_paths)
   failed :int (status < 0)
   ```
 
@@ -4726,7 +4726,7 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Zfilter_avail`](../../docs/core_catalog/bindings/document.lm2#L41268)
+- [`document.hdf5\H5Zfilter_avail`](../../docs/core_catalog/bindings/document.lm2#L41268)
 
   H5Zfilter_avail() determines whether the filter specified in `id` is available to the application.
 
@@ -4738,7 +4738,7 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
   **Call shape [`H5Zfilter_avail`](../../docs/core_catalog/bindings/document.lm2#L41268):**
 
   ```lm2
-  document\hdf5\hdf5\H5Zfilter_avail(input_id)
+  document.hdf5\hdf5\H5Zfilter_avail(input_id)
   ```
 
   <details>
@@ -4763,7 +4763,7 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`document\hdf5\H5Zget_filter_info`](../../docs/core_catalog/bindings/document.lm2#L43413)
+- [`document.hdf5\H5Zget_filter_info`](../../docs/core_catalog/bindings/document.lm2#L43413)
 
   H5Zget_filter_info() retrieves information about a filter. At present, this means that the function retrieves a filter's configuration flags, indicating whether the filter is configured to decode data, encode data, neither, or both.
 
@@ -4778,7 +4778,7 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
   **Call shape [`H5Zget_filter_info`](../../docs/core_catalog/bindings/document.lm2#L43413):**
 
   ```lm2
-  document\hdf5\hdf5\H5Zget_filter_info(input_filter input_filter_config_flags)
+  document.hdf5\hdf5\H5Zget_filter_info(input_filter input_filter_config_flags)
   ```
 
   <details>
@@ -4834,7 +4834,7 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`document\hdf5\H5Zregister`](../../docs/core_catalog/bindings/document.lm2#L41405)
+- [`document.hdf5\H5Zregister`](../../docs/core_catalog/bindings/document.lm2#L41405)
 
   H5Zregister() registers a new filter with the HDF5 library.
 
@@ -4846,7 +4846,7 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
   **Call shape [`H5Zregister`](../../docs/core_catalog/bindings/document.lm2#L41405):**
 
   ```lm2
-  document\hdf5\hdf5\H5Zregister(input_cls)
+  document.hdf5\hdf5\H5Zregister(input_cls)
   ```
 
   <details>
@@ -5097,7 +5097,7 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`document\hdf5\H5Zunregister`](../../docs/core_catalog/bindings/document.lm2#L41256)
+- [`document.hdf5\H5Zunregister`](../../docs/core_catalog/bindings/document.lm2#L41256)
 
   H5Zunregister() unregisters the filter specified in `id.`
 
@@ -5110,7 +5110,7 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
   **Call shape [`H5Zunregister`](../../docs/core_catalog/bindings/document.lm2#L41256):**
 
   ```lm2
-  document\hdf5\hdf5\H5Zunregister(input_id)
+  document.hdf5\hdf5\H5Zunregister(input_id)
   ```
 
   <details>
@@ -5165,7 +5165,7 @@ An identifier denotes an open object and its category. Reference counts control 
 | `op_data`, `func` | An iteration/conversion callback and its user state. The callback receives current-object information according to its contract. |
 | `type`, `id`, `key`, `value`, `key_type_id`, `val_type_id`, `object`, `free_func` | An ID and its class, or a key/value in an HDF5 map. Registration associates object with a class and free_func; force controls forced identifier-group cleanup. |
 
-- [`document\hdf5\H5Iclear_type`](../../docs/core_catalog/bindings/document.lm2#L43272)
+- [`document.hdf5\H5Iclear_type`](../../docs/core_catalog/bindings/document.lm2#L43272)
 
   H5Iclear_type() deletes all identifiers of the type identified by the argument `type.`
 
@@ -5178,7 +5178,7 @@ An identifier denotes an open object and its category. Reference counts control 
   **Call shape [`H5Iclear_type`](../../docs/core_catalog/bindings/document.lm2#L43272):**
 
   ```lm2
-  document\hdf5\hdf5\H5Iclear_type(input_type input_force)
+  document.hdf5\hdf5\H5Iclear_type(input_type input_force)
   ```
 
   <details>
@@ -5214,7 +5214,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Idec_ref`](../../docs/core_catalog/bindings/document.lm2#L42030)
+- [`document.hdf5\H5Idec_ref`](../../docs/core_catalog/bindings/document.lm2#L42030)
 
   ------------------------------------------------------------------------- Function: H5Idec_ref
 
@@ -5226,7 +5226,7 @@ An identifier denotes an open object and its category. Reference counts control 
   **Call shape [`H5Idec_ref`](../../docs/core_catalog/bindings/document.lm2#L42030):**
 
   ```lm2
-  document\hdf5\hdf5\H5Idec_ref(input_id)
+  document.hdf5\hdf5\H5Idec_ref(input_id)
   ```
 
   <details>
@@ -5248,7 +5248,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Idec_type_ref`](../../docs/core_catalog/bindings/document.lm2#L41157)
+- [`document.hdf5\H5Idec_type_ref`](../../docs/core_catalog/bindings/document.lm2#L41157)
 
   H5Idec_type_ref() decrements the reference count on an identifier type. The reference count is used by the library to indicate when an identifier type can be destroyed. If the reference count reaches zero, this function will destroy it.
 
@@ -5262,7 +5262,7 @@ An identifier denotes an open object and its category. Reference counts control 
   **Call shape [`H5Idec_type_ref`](../../docs/core_catalog/bindings/document.lm2#L41157):**
 
   ```lm2
-  document\hdf5\hdf5\H5Idec_type_ref(input_type)
+  document.hdf5\hdf5\H5Idec_type_ref(input_type)
   ```
 
   <details>
@@ -5305,7 +5305,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Idestroy_type`](../../docs/core_catalog/bindings/document.lm2#L41132)
+- [`document.hdf5\H5Idestroy_type`](../../docs/core_catalog/bindings/document.lm2#L41132)
 
   H5Idestroy_type deletes an entire identifier type `type.` All identifiers of this type are destroyed and no new identifiers of this type can be registered.
 
@@ -5318,7 +5318,7 @@ An identifier denotes an open object and its category. Reference counts control 
   **Call shape [`H5Idestroy_type`](../../docs/core_catalog/bindings/document.lm2#L41132):**
 
   ```lm2
-  document\hdf5\hdf5\H5Idestroy_type(input_type)
+  document.hdf5\hdf5\H5Idestroy_type(input_type)
   ```
 
   <details>
@@ -5355,7 +5355,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Iget_file_id`](../../docs/core_catalog/bindings/document.lm2#L41982)
+- [`document.hdf5\H5Iget_file_id`](../../docs/core_catalog/bindings/document.lm2#L41982)
 
   ------------------------------------------------------------------------- Function: H5Iget_file_id
 
@@ -5368,7 +5368,7 @@ An identifier denotes an open object and its category. Reference counts control 
   **Call shape [`H5Iget_file_id`](../../docs/core_catalog/bindings/document.lm2#L41982):**
 
   ```lm2
-  document\hdf5\hdf5\H5Iget_file_id(input_id)
+  document.hdf5\hdf5\H5Iget_file_id(input_id)
   ```
 
   <details>
@@ -5389,7 +5389,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Iget_name`](../../docs/core_catalog/bindings/document.lm2#L52982)
+- [`document.hdf5\H5Iget_name`](../../docs/core_catalog/bindings/document.lm2#L52982)
 
   H5Iget_name() retrieves a name for the object identified by `id.`
 
@@ -5398,7 +5398,7 @@ An identifier denotes an open object and its category. Reference counts control 
   **Call shape [`H5Iget_name`](../../docs/core_catalog/bindings/document.lm2#L52982):**
 
   ```lm2
-  document\hdf5\hdf5\H5Iget_name(input_id input_name input_size)
+  document.hdf5\hdf5\H5Iget_name(input_id input_name input_size)
   ```
 
   <details>
@@ -5437,7 +5437,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Iget_ref`](../../docs/core_catalog/bindings/document.lm2#L42038)
+- [`document.hdf5\H5Iget_ref`](../../docs/core_catalog/bindings/document.lm2#L42038)
 
   ------------------------------------------------------------------------- Function: H5Iget_ref
 
@@ -5449,7 +5449,7 @@ An identifier denotes an open object and its category. Reference counts control 
   **Call shape [`H5Iget_ref`](../../docs/core_catalog/bindings/document.lm2#L42038):**
 
   ```lm2
-  document\hdf5\hdf5\H5Iget_ref(input_id)
+  document.hdf5\hdf5\H5Iget_ref(input_id)
   ```
 
   <details>
@@ -5469,7 +5469,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Iget_type`](../../docs/core_catalog/bindings/document.lm2#L42006)
+- [`document.hdf5\H5Iget_type`](../../docs/core_catalog/bindings/document.lm2#L42006)
 
   id. If no valid type can be determined or the identifier submitted is invalid, the function returns #H5I_BADID.
 
@@ -5483,7 +5483,7 @@ An identifier denotes an open object and its category. Reference counts control 
   **Call shape [`H5Iget_type`](../../docs/core_catalog/bindings/document.lm2#L42006):**
 
   ```lm2
-  document\hdf5\hdf5\H5Iget_type(input_id)
+  document.hdf5\hdf5\H5Iget_type(input_id)
   ```
 
   <details>
@@ -5520,7 +5520,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Iget_type_ref`](../../docs/core_catalog/bindings/document.lm2#L41166)
+- [`document.hdf5\H5Iget_type_ref`](../../docs/core_catalog/bindings/document.lm2#L41166)
 
   H5Iget_type_ref() retrieves the reference count on an ID type. The reference count is used by the library to indicate when an ID type can be destroyed.
 
@@ -5534,7 +5534,7 @@ An identifier denotes an open object and its category. Reference counts control 
   **Call shape [`H5Iget_type_ref`](../../docs/core_catalog/bindings/document.lm2#L41166):**
 
   ```lm2
-  document\hdf5\hdf5\H5Iget_type_ref(input_type)
+  document.hdf5\hdf5\H5Iget_type_ref(input_type)
   ```
 
   <details>
@@ -5563,7 +5563,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Iinc_ref`](../../docs/core_catalog/bindings/document.lm2#L42046)
+- [`document.hdf5\H5Iinc_ref`](../../docs/core_catalog/bindings/document.lm2#L42046)
 
   ------------------------------------------------------------------------- Function: H5Iinc_ref
 
@@ -5575,7 +5575,7 @@ An identifier denotes an open object and its category. Reference counts control 
   **Call shape [`H5Iinc_ref`](../../docs/core_catalog/bindings/document.lm2#L42046):**
 
   ```lm2
-  document\hdf5\hdf5\H5Iinc_ref(input_id)
+  document.hdf5\hdf5\H5Iinc_ref(input_id)
   ```
 
   <details>
@@ -5595,7 +5595,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Iinc_type_ref`](../../docs/core_catalog/bindings/document.lm2#L41175)
+- [`document.hdf5\H5Iinc_type_ref`](../../docs/core_catalog/bindings/document.lm2#L41175)
 
   H5Iinc_type_ref() increments the reference count on an ID type. The reference count is used by the library to indicate when an ID type can be destroyed.
 
@@ -5609,7 +5609,7 @@ An identifier denotes an open object and its category. Reference counts control 
   **Call shape [`H5Iinc_type_ref`](../../docs/core_catalog/bindings/document.lm2#L41175):**
 
   ```lm2
-  document\hdf5\hdf5\H5Iinc_type_ref(input_type)
+  document.hdf5\hdf5\H5Iinc_type_ref(input_type)
   ```
 
   <details>
@@ -5638,7 +5638,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Iis_valid`](../../docs/core_catalog/bindings/document.lm2#L42018)
+- [`document.hdf5\H5Iis_valid`](../../docs/core_catalog/bindings/document.lm2#L42018)
 
   Out-of-range values: negative, for example Previously-valid identifiers that have been released: for example, a dataset identifier for which the dataset has been closed
 
@@ -5649,7 +5649,7 @@ An identifier denotes an open object and its category. Reference counts control 
   **Call shape [`H5Iis_valid`](../../docs/core_catalog/bindings/document.lm2#L42018):**
 
   ```lm2
-  document\hdf5\hdf5\H5Iis_valid(input_id)
+  document.hdf5\hdf5\H5Iis_valid(input_id)
   ```
 
   <details>
@@ -5680,7 +5680,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Iiterate`](../../docs/core_catalog/bindings/document.lm2#L43200)
+- [`document.hdf5\H5Iiterate`](../../docs/core_catalog/bindings/document.lm2#L43200)
 
   H5Iiterate() calls the callback function `op` for each member of the identifier type `type.` The callback function type for `op`, H5I_iterate_func_t, is defined in H5Ipublic.h as: this H5I_iterate_func_t_snip op takes as parameters the identifier and a pass through of op_data, and returns an herr_t.
 
@@ -5693,7 +5693,7 @@ An identifier denotes an open object and its category. Reference counts control 
   **Call shape [`H5Iiterate`](../../docs/core_catalog/bindings/document.lm2#L43200):**
 
   ```lm2
-  document\hdf5\hdf5\H5Iiterate(input_type input_op input_op_data)
+  document.hdf5\hdf5\H5Iiterate(input_type input_op input_op_data)
   ```
 
   <details>
@@ -5741,7 +5741,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Inmembers`](../../docs/core_catalog/bindings/document.lm2#L43286)
+- [`document.hdf5\H5Inmembers`](../../docs/core_catalog/bindings/document.lm2#L43286)
 
   H5Inmembers() returns the number of identifiers of the identifier type specified in `type.`
 
@@ -5754,7 +5754,7 @@ An identifier denotes an open object and its category. Reference counts control 
   **Call shape [`H5Inmembers`](../../docs/core_catalog/bindings/document.lm2#L43286):**
 
   ```lm2
-  document\hdf5\hdf5\H5Inmembers(input_type input_num_members)
+  document.hdf5\hdf5\H5Inmembers(input_type input_num_members)
   ```
 
   <details>
@@ -5787,7 +5787,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Iobject_verify`](../../docs/core_catalog/bindings/document.lm2#L45897)
+- [`document.hdf5\H5Iobject_verify`](../../docs/core_catalog/bindings/document.lm2#L45897)
 
   H5Iobject_verify() returns a pointer to the memory referenced by id after verifying that `id` is of type `type.` This function is analogous to dereferencing a pointer in C with type checking.
 
@@ -5802,7 +5802,7 @@ An identifier denotes an open object and its category. Reference counts control 
   **Call shape [`H5Iobject_verify`](../../docs/core_catalog/bindings/document.lm2#L45897):**
 
   ```lm2
-  document\hdf5\hdf5\H5Iobject_verify(input_id input_type)
+  document.hdf5\hdf5\H5Iobject_verify(input_id input_type)
   ```
 
   <details>
@@ -5835,7 +5835,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Iregister`](../../docs/core_catalog/bindings/document.lm2#L43236)
+- [`document.hdf5\H5Iregister`](../../docs/core_catalog/bindings/document.lm2#L43236)
 
   H5Iregister() creates and returns a new ID for an object.
 
@@ -5849,7 +5849,7 @@ An identifier denotes an open object and its category. Reference counts control 
   **Call shape [`H5Iregister`](../../docs/core_catalog/bindings/document.lm2#L43236):**
 
   ```lm2
-  document\hdf5\hdf5\H5Iregister(input_type input_object)
+  document.hdf5\hdf5\H5Iregister(input_type input_object)
   ```
 
   <details>
@@ -5882,7 +5882,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Iregister_future`](../../docs/core_catalog/bindings/document.lm2#L43258)
+- [`document.hdf5\H5Iregister_future`](../../docs/core_catalog/bindings/document.lm2#L43258)
 
   H5Iregister_future() creates and returns a new ID for a "future" object. Future objects are a special kind of object and represent a placeholder for an object that has not yet been created or opened. The `realize_cb` will be invoked by the HDF5 library to 'realize' the future object as an actual object. A call to H5Iobject_verify() will invoke the `realize_cb` callback and if it successfully returns, will return the actual object, not the future object.
 
@@ -5896,7 +5896,7 @@ An identifier denotes an open object and its category. Reference counts control 
   **Call shape [`H5Iregister_future`](../../docs/core_catalog/bindings/document.lm2#L43258):**
 
   ```lm2
-  document\hdf5\hdf5\H5Iregister_future(input_type input_object input_realize_cb input_discard_cb)
+  document.hdf5\hdf5\H5Iregister_future(input_type input_object input_realize_cb input_discard_cb)
   ```
 
   <details>
@@ -5974,7 +5974,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Iregister_type1`](../../docs/core_catalog/bindings/document.lm2#L58101)
+- [`document.hdf5\H5Iregister_type1`](../../docs/core_catalog/bindings/document.lm2#L58101)
 
   H5Iregister_type1() allocates space for a new ID type and returns an identifier for it.
 
@@ -5983,7 +5983,7 @@ An identifier denotes an open object and its category. Reference counts control 
   **Call shape [`H5Iregister_type1`](../../docs/core_catalog/bindings/document.lm2#L58101):**
 
   ```lm2
-  document\hdf5\hdf5\H5Iregister_type1(input_hash_size input_reserved input_free_func)
+  document.hdf5\hdf5\H5Iregister_type1(input_hash_size input_reserved input_free_func)
   ```
 
   <details>
@@ -6020,7 +6020,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Iregister_type2`](../../docs/core_catalog/bindings/document.lm2#L58170)
+- [`document.hdf5\H5Iregister_type2`](../../docs/core_catalog/bindings/document.lm2#L58170)
 
   H5Iregister_type2() allocates space for a new ID type and returns an identifier for it.
 
@@ -6034,7 +6034,7 @@ An identifier denotes an open object and its category. Reference counts control 
   **Call shape [`H5Iregister_type2`](../../docs/core_catalog/bindings/document.lm2#L58170):**
 
   ```lm2
-  document\hdf5\hdf5\H5Iregister_type2(input_reserved input_free_func)
+  document.hdf5\hdf5\H5Iregister_type2(input_reserved input_free_func)
   ```
 
   <details>
@@ -6077,7 +6077,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Iremove_verify`](../../docs/core_catalog/bindings/document.lm2#L45909)
+- [`document.hdf5\H5Iremove_verify`](../../docs/core_catalog/bindings/document.lm2#L45909)
 
   H5Iremove_verify() first ensures that `id` belongs to `type.` If so, it removes `id` from its type and returns the pointer to the memory it referred to. This pointer is the same pointer that was placed in storage by H5Iregister(). If id does not belong to type, then NULL is returned.
 
@@ -6094,7 +6094,7 @@ An identifier denotes an open object and its category. Reference counts control 
   **Call shape [`H5Iremove_verify`](../../docs/core_catalog/bindings/document.lm2#L45909):**
 
   ```lm2
-  document\hdf5\hdf5\H5Iremove_verify(input_id input_type)
+  document.hdf5\hdf5\H5Iremove_verify(input_id input_type)
   ```
 
   <details>
@@ -6131,7 +6131,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Isearch`](../../docs/core_catalog/bindings/document.lm2#L43221)
+- [`document.hdf5\H5Isearch`](../../docs/core_catalog/bindings/document.lm2#L43221)
 
   H5Isearch() searches through a given ID type to find an object that satisfies the criteria defined by `func.` If such an object is found, the pointer to the memory containing this object is returned. Otherwise, NULL is returned. To do this, `func` is called on every member of type `type.` The first member to satisfy func is returned.
 
@@ -6149,7 +6149,7 @@ An identifier denotes an open object and its category. Reference counts control 
   **Call shape [`H5Isearch`](../../docs/core_catalog/bindings/document.lm2#L43221):**
 
   ```lm2
-  document\hdf5\hdf5\H5Isearch(input_type input_func input_key)
+  document.hdf5\hdf5\H5Isearch(input_type input_func input_key)
   ```
 
   <details>
@@ -6204,7 +6204,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Itype_exists`](../../docs/core_catalog/bindings/document.lm2#L41143)
+- [`document.hdf5\H5Itype_exists`](../../docs/core_catalog/bindings/document.lm2#L41143)
 
   H5Itype_exists() determines whether the given identifier type, type, is registered with the library.
 
@@ -6217,7 +6217,7 @@ An identifier denotes an open object and its category. Reference counts control 
   **Call shape [`H5Itype_exists`](../../docs/core_catalog/bindings/document.lm2#L41143):**
 
   ```lm2
-  document\hdf5\hdf5\H5Itype_exists(input_type)
+  document.hdf5\hdf5\H5Itype_exists(input_type)
   ```
 
   <details>
@@ -6243,7 +6243,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Mclose`](../../docs/core_catalog/bindings/document.lm2#L42206)
+- [`document.hdf5\H5Mclose`](../../docs/core_catalog/bindings/document.lm2#L42206)
 
   ------------------------------------------------------------------------- Function: H5Mclose
 
@@ -6254,7 +6254,7 @@ An identifier denotes an open object and its category. Reference counts control 
   **Call shape [`H5Mclose`](../../docs/core_catalog/bindings/document.lm2#L42206):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mclose(input_map_id)
+  document.hdf5\hdf5\H5Mclose(input_map_id)
   ```
 
   <details>
@@ -6276,7 +6276,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Mclose_async`](../../docs/core_catalog/bindings/document.lm2#L44606)
+- [`document.hdf5\H5Mclose_async`](../../docs/core_catalog/bindings/document.lm2#L44606)
 
   ------------------------------------------------------------------------- Function: H5Mclose_async
 
@@ -6287,7 +6287,7 @@ An identifier denotes an open object and its category. Reference counts control 
   **Call shape [`H5Mclose_async`](../../docs/core_catalog/bindings/document.lm2#L44606):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mclose_async(input_app_file input_app_func input_app_line input_map_id input_es_id)
+  document.hdf5\hdf5\H5Mclose_async(input_app_file input_app_func input_app_line input_map_id input_es_id)
   ```
 
   <details>
@@ -6307,7 +6307,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Mcreate`](../../docs/core_catalog/bindings/document.lm2#L49263)
+- [`document.hdf5\H5Mcreate`](../../docs/core_catalog/bindings/document.lm2#L49263)
 
   H5Mcreate() creates a new map object for storing key-value pairs. The in-file datatype for keys is defined by `key_type_id` and the in-file datatype for values is defined by `val_type_id.` \p loc_id specifies the location to create the map object and \p name specifies the name of the link to the map object relative to loc_id.
 
@@ -6322,7 +6322,7 @@ An identifier denotes an open object and its category. Reference counts control 
   **Call shape [`H5Mcreate`](../../docs/core_catalog/bindings/document.lm2#L49263):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mcreate(input_loc_id input_name input_key_type_id input_val_type_id input_lcpl_id input_mcpl_id input_mapl_id)
+  document.hdf5\hdf5\H5Mcreate(input_loc_id input_name input_key_type_id input_val_type_id input_lcpl_id input_mcpl_id input_mapl_id)
   ```
 
   <details>
@@ -6353,7 +6353,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Mcreate_anon`](../../docs/core_catalog/bindings/document.lm2#L42106)
+- [`document.hdf5\H5Mcreate_anon`](../../docs/core_catalog/bindings/document.lm2#L42106)
 
   ------------------------------------------------------------------------- Function: H5Mcreate_anon
 
@@ -6370,7 +6370,7 @@ An identifier denotes an open object and its category. Reference counts control 
   **Call shape [`H5Mcreate_anon`](../../docs/core_catalog/bindings/document.lm2#L42106):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mcreate_anon(input_loc_id input_key_type_id input_val_type_id input_mcpl_id input_mapl_id)
+  document.hdf5\hdf5\H5Mcreate_anon(input_loc_id input_key_type_id input_val_type_id input_mcpl_id input_mapl_id)
   ```
 
   <details>
@@ -6398,7 +6398,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Mcreate_async`](../../docs/core_catalog/bindings/document.lm2#L43939)
+- [`document.hdf5\H5Mcreate_async`](../../docs/core_catalog/bindings/document.lm2#L43939)
 
   ------------------------------------------------------------------------- Function: H5Mcreate_async
 
@@ -6411,7 +6411,7 @@ An identifier denotes an open object and its category. Reference counts control 
   **Call shape [`H5Mcreate_async`](../../docs/core_catalog/bindings/document.lm2#L43939):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mcreate_async(input_app_file input_app_func input_app_line input_loc_id input_name input_key_type_id input_val_type_id input_lcpl_id input_mcpl_id input_mapl_id input_es_id)
+  document.hdf5\hdf5\H5Mcreate_async(input_app_file input_app_func input_app_line input_loc_id input_name input_key_type_id input_val_type_id input_lcpl_id input_mcpl_id input_mapl_id input_es_id)
   ```
 
   <details>
@@ -6431,7 +6431,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Mdelete`](../../docs/core_catalog/bindings/document.lm2#L50637)
+- [`document.hdf5\H5Mdelete`](../../docs/core_catalog/bindings/document.lm2#L50637)
 
   H5Mdelete() deletes a key-value pair from the map object specified by `map_id.` `key_mem_type_id` specifies the datatype for the provided key buffer key, and if different from that used to create the map object, the key will be internally converted to the datatype for the map object.
 
@@ -6444,7 +6444,7 @@ An identifier denotes an open object and its category. Reference counts control 
   **Call shape [`H5Mdelete`](../../docs/core_catalog/bindings/document.lm2#L50637):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mdelete(input_map_id input_key_mem_type_id input_key input_dxpl_id)
+  document.hdf5\hdf5\H5Mdelete(input_map_id input_key_mem_type_id input_key input_dxpl_id)
   ```
 
   <details>
@@ -6477,7 +6477,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Mexists`](../../docs/core_catalog/bindings/document.lm2#L50703)
+- [`document.hdf5\H5Mexists`](../../docs/core_catalog/bindings/document.lm2#L50703)
 
   H5Mexists() checks if the provided key is stored in the map object specified by `map_id.` If `key_mem_type_id` is different from that used to create the map object the key will be internally converted to the datatype for the map object for the query.
 
@@ -6490,7 +6490,7 @@ An identifier denotes an open object and its category. Reference counts control 
   **Call shape [`H5Mexists`](../../docs/core_catalog/bindings/document.lm2#L50703):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mexists(input_map_id input_key_mem_type_id input_key input_exists input_dxpl_id)
+  document.hdf5\hdf5\H5Mexists(input_map_id input_key_mem_type_id input_key input_exists input_dxpl_id)
   ```
 
   <details>
@@ -6522,7 +6522,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Mget`](../../docs/core_catalog/bindings/document.lm2#L50682)
+- [`document.hdf5\H5Mget`](../../docs/core_catalog/bindings/document.lm2#L50682)
 
   H5Mget() retrieves from a map object specified by `map_id`, the value associated with the provided key `key.` `key_mem_type_id` and `val_mem_type_id` specify the datatypes for the provided key and value buffers.
 
@@ -6535,7 +6535,7 @@ An identifier denotes an open object and its category. Reference counts control 
   **Call shape [`H5Mget`](../../docs/core_catalog/bindings/document.lm2#L50682):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mget(input_map_id input_key_mem_type_id input_key input_val_mem_type_id input_value input_dxpl_id)
+  document.hdf5\hdf5\H5Mget(input_map_id input_key_mem_type_id input_key input_val_mem_type_id input_value input_dxpl_id)
   ```
 
   <details>
@@ -6575,7 +6575,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Mget_access_plist`](../../docs/core_catalog/bindings/document.lm2#L42171)
+- [`document.hdf5\H5Mget_access_plist`](../../docs/core_catalog/bindings/document.lm2#L42171)
 
   ------------------------------------------------------------------------- Function: H5Mget_access_plist
 
@@ -6590,7 +6590,7 @@ An identifier denotes an open object and its category. Reference counts control 
   **Call shape [`H5Mget_access_plist`](../../docs/core_catalog/bindings/document.lm2#L42171):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mget_access_plist(input_map_id)
+  document.hdf5\hdf5\H5Mget_access_plist(input_map_id)
   ```
 
   <details>
@@ -6613,7 +6613,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Mget_async`](../../docs/core_catalog/bindings/document.lm2#L44716)
+- [`document.hdf5\H5Mget_async`](../../docs/core_catalog/bindings/document.lm2#L44716)
 
   ------------------------------------------------------------------------- Function: H5Mget_async
 
@@ -6624,7 +6624,7 @@ An identifier denotes an open object and its category. Reference counts control 
   **Call shape [`H5Mget_async`](../../docs/core_catalog/bindings/document.lm2#L44716):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mget_async(input_app_file input_app_func input_app_line input_map_id input_key_mem_type_id input_key input_val_mem_type_id input_value input_dxpl_id input_es_id)
+  document.hdf5\hdf5\H5Mget_async(input_app_file input_app_func input_app_line input_map_id input_key_mem_type_id input_key input_val_mem_type_id input_value input_dxpl_id input_es_id)
   ```
 
   <details>
@@ -6644,7 +6644,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Mget_count`](../../docs/core_catalog/bindings/document.lm2#L53543)
+- [`document.hdf5\H5Mget_count`](../../docs/core_catalog/bindings/document.lm2#L53543)
 
   H5Mget_count() retrieves the number of key-value pairs stored in a map specified by map_id.
 
@@ -6653,7 +6653,7 @@ An identifier denotes an open object and its category. Reference counts control 
   **Call shape [`H5Mget_count`](../../docs/core_catalog/bindings/document.lm2#L53543):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mget_count(input_map_id input_count input_dxpl_id)
+  document.hdf5\hdf5\H5Mget_count(input_map_id input_count input_dxpl_id)
   ```
 
   <a id="worked-capi_53553a851c4a1597"></a>
@@ -6662,7 +6662,7 @@ An identifier denotes an open object and its category. Reference counts control 
   Check the HDF5 status after `H5Mget_count`.
 
   ```lm2
-  status :document\hdf5\hdf5\herr_t document\hdf5\hdf5\H5Mget_count(map_id count dxpl_id)
+  status :document.hdf5\hdf5\herr_t document.hdf5\hdf5\H5Mget_count(map_id count dxpl_id)
   failed :int (status < 0)
   ```
 
@@ -6685,7 +6685,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Mget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L42179)
+- [`document.hdf5\H5Mget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L42179)
 
   ------------------------------------------------------------------------- Function: H5Mget_create_plist
 
@@ -6700,7 +6700,7 @@ An identifier denotes an open object and its category. Reference counts control 
   **Call shape [`H5Mget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L42179):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mget_create_plist(input_map_id)
+  document.hdf5\hdf5\H5Mget_create_plist(input_map_id)
   ```
 
   <details>
@@ -6720,7 +6720,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Mget_key_type`](../../docs/core_catalog/bindings/document.lm2#L42187)
+- [`document.hdf5\H5Mget_key_type`](../../docs/core_catalog/bindings/document.lm2#L42187)
 
   ------------------------------------------------------------------------- Function: H5Mget_key_type
 
@@ -6735,7 +6735,7 @@ An identifier denotes an open object and its category. Reference counts control 
   **Call shape [`H5Mget_key_type`](../../docs/core_catalog/bindings/document.lm2#L42187):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mget_key_type(input_map_id)
+  document.hdf5\hdf5\H5Mget_key_type(input_map_id)
   ```
 
   <details>
@@ -6755,7 +6755,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Mget_val_type`](../../docs/core_catalog/bindings/document.lm2#L42195)
+- [`document.hdf5\H5Mget_val_type`](../../docs/core_catalog/bindings/document.lm2#L42195)
 
   ------------------------------------------------------------------------- Function: H5Mget_val_type
 
@@ -6770,7 +6770,7 @@ An identifier denotes an open object and its category. Reference counts control 
   **Call shape [`H5Mget_val_type`](../../docs/core_catalog/bindings/document.lm2#L42195):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mget_val_type(input_map_id)
+  document.hdf5\hdf5\H5Mget_val_type(input_map_id)
   ```
 
   <details>
@@ -6790,7 +6790,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Miterate`](../../docs/core_catalog/bindings/document.lm2#L53569)
+- [`document.hdf5\H5Miterate`](../../docs/core_catalog/bindings/document.lm2#L53569)
 
   H5Miterate() iterates over all key-value pairs stored in the map object specified by `map_id`, making the callback specified by \p op for each. The `idx` parameter is an in/out parameter that may be used to restart a previously interrupted iteration. At the start of iteration `idx` should be set to 0, and to restart iteration at the same location on a subsequent call to H5Miterate(), `idx` should be the same value as returned by the previous call.
 
@@ -6803,7 +6803,7 @@ An identifier denotes an open object and its category. Reference counts control 
   **Call shape [`H5Miterate`](../../docs/core_catalog/bindings/document.lm2#L53569):**
 
   ```lm2
-  document\hdf5\hdf5\H5Miterate(input_map_id input_idx input_key_mem_type_id input_op input_op_data input_dxpl_id)
+  document.hdf5\hdf5\H5Miterate(input_map_id input_idx input_key_mem_type_id input_op input_op_data input_dxpl_id)
   ```
 
   <details>
@@ -6861,7 +6861,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Miterate_by_name`](../../docs/core_catalog/bindings/document.lm2#L49948)
+- [`document.hdf5\H5Miterate_by_name`](../../docs/core_catalog/bindings/document.lm2#L49948)
 
   H5Miterate_by_name() iterates over all key-value pairs stored in the map object specified by `map_id`, making the callback specified by op for each. The `idx` parameter is an in/out parameter that may be used to restart a previously interrupted iteration. At the start of iteration `idx` should be set to 0, and to restart iteration at the same location on a subsequent call to H5Miterate(), `idx` should be the same value as returned by the previous call.
 
@@ -6874,7 +6874,7 @@ An identifier denotes an open object and its category. Reference counts control 
   **Call shape [`H5Miterate_by_name`](../../docs/core_catalog/bindings/document.lm2#L49948):**
 
   ```lm2
-  document\hdf5\hdf5\H5Miterate_by_name(input_loc_id input_map_name input_idx input_key_mem_type_id input_op input_op_data input_dxpl_id input_lapl_id)
+  document.hdf5\hdf5\H5Miterate_by_name(input_loc_id input_map_name input_idx input_key_mem_type_id input_op input_op_data input_dxpl_id input_lapl_id)
   ```
 
   <details>
@@ -6932,7 +6932,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Mopen`](../../docs/core_catalog/bindings/document.lm2#L48933)
+- [`document.hdf5\H5Mopen`](../../docs/core_catalog/bindings/document.lm2#L48933)
 
   H5Mopen() finds a map object specified by `name` under the location specified by `loc_id.` The map object should be close with H5Mclose() when the application is not longer interested in accessing it.
 
@@ -6947,7 +6947,7 @@ An identifier denotes an open object and its category. Reference counts control 
   **Call shape [`H5Mopen`](../../docs/core_catalog/bindings/document.lm2#L48933):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mopen(input_loc_id input_name input_mapl_id)
+  document.hdf5\hdf5\H5Mopen(input_loc_id input_name input_mapl_id)
   ```
 
   <details>
@@ -6976,7 +6976,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Mopen_async`](../../docs/core_catalog/bindings/document.lm2#L44258)
+- [`document.hdf5\H5Mopen_async`](../../docs/core_catalog/bindings/document.lm2#L44258)
 
   ------------------------------------------------------------------------ Function: H5Mopen_async
 
@@ -6989,7 +6989,7 @@ An identifier denotes an open object and its category. Reference counts control 
   **Call shape [`H5Mopen_async`](../../docs/core_catalog/bindings/document.lm2#L44258):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mopen_async(input_app_file input_app_func input_app_line input_loc_id input_name input_mapl_id input_es_id)
+  document.hdf5\hdf5\H5Mopen_async(input_app_file input_app_func input_app_line input_loc_id input_name input_mapl_id input_es_id)
   ```
 
   <details>
@@ -7009,7 +7009,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Mput`](../../docs/core_catalog/bindings/document.lm2#L50659)
+- [`document.hdf5\H5Mput`](../../docs/core_catalog/bindings/document.lm2#L50659)
 
   H5Mput() adds a key-value pair to a map object specified by \p map_id, or updates the value for the specified key if one was set previously.
 
@@ -7022,7 +7022,7 @@ An identifier denotes an open object and its category. Reference counts control 
   **Call shape [`H5Mput`](../../docs/core_catalog/bindings/document.lm2#L50659):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mput(input_map_id input_key_mem_type_id input_key input_val_mem_type_id input_value input_dxpl_id)
+  document.hdf5\hdf5\H5Mput(input_map_id input_key_mem_type_id input_key input_val_mem_type_id input_value input_dxpl_id)
   ```
 
   <details>
@@ -7062,7 +7062,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Mput_async`](../../docs/core_catalog/bindings/document.lm2#L44746)
+- [`document.hdf5\H5Mput_async`](../../docs/core_catalog/bindings/document.lm2#L44746)
 
   ------------------------------------------------------------------------- Function: H5Mput_async
 
@@ -7073,7 +7073,7 @@ An identifier denotes an open object and its category. Reference counts control 
   **Call shape [`H5Mput_async`](../../docs/core_catalog/bindings/document.lm2#L44746):**
 
   ```lm2
-  document\hdf5\hdf5\H5Mput_async(input_app_file input_app_func input_app_line input_map_id input_key_mem_type_id input_key input_val_mem_type_id input_value input_dxpl_id input_es_id)
+  document.hdf5\hdf5\H5Mput_async(input_app_file input_app_func input_app_line input_map_id input_key_mem_type_id input_key input_val_mem_type_id input_value input_dxpl_id input_es_id)
   ```
 
   <details>
@@ -7093,7 +7093,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5check_version`](../../docs/core_catalog/bindings/document.lm2#L58618)
+- [`document.hdf5\H5check_version`](../../docs/core_catalog/bindings/document.lm2#L58618)
 
   H5check_version() verifies that the version of the HDF5 library with which an application was compiled, as indicated by the passed parameters, matches the version of the HDF5 library against which the application is currently linked.
 
@@ -7102,7 +7102,7 @@ An identifier denotes an open object and its category. Reference counts control 
   **Call shape [`H5check_version`](../../docs/core_catalog/bindings/document.lm2#L58618):**
 
   ```lm2
-  document\hdf5\hdf5\H5check_version(input_majnum input_minnum input_relnum)
+  document.hdf5\hdf5\H5check_version(input_majnum input_minnum input_relnum)
   ```
 
   <details>
@@ -7154,7 +7154,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5close`](../../docs/core_catalog/bindings/document.lm2#L58233)
+- [`document.hdf5\H5close`](../../docs/core_catalog/bindings/document.lm2#L58233)
 
   ------------------------------------------------------------------------- Function: H5close
 
@@ -7165,7 +7165,7 @@ An identifier denotes an open object and its category. Reference counts control 
   **Call shape [`H5close`](../../docs/core_catalog/bindings/document.lm2#L58233):**
 
   ```lm2
-  document\hdf5\hdf5\H5close()
+  document.hdf5\hdf5\H5close()
   ```
 
   <details>
@@ -7185,7 +7185,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5is_library_terminating`](../../docs/core_catalog/bindings/document.lm2#L58470)
+- [`document.hdf5\H5is_library_terminating`](../../docs/core_catalog/bindings/document.lm2#L58470)
 
   H5is_library_terminating() queries whether the HDF5 library is in the process of shutting down. The `is_terminating` flag will only be set to true after shutdown starts, it will be false before the library has been initialized, while the library is initialized, and after it has been closed. The value of `is_terminating` is undefined if this routine fails.
 
@@ -7194,7 +7194,7 @@ An identifier denotes an open object and its category. Reference counts control 
   **Call shape [`H5is_library_terminating`](../../docs/core_catalog/bindings/document.lm2#L58470):**
 
   ```lm2
-  document\hdf5\hdf5\H5is_library_terminating(input_is_terminating)
+  document.hdf5\hdf5\H5is_library_terminating(input_is_terminating)
   ```
 
   <details>
@@ -7214,7 +7214,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5is_library_threadsafe`](../../docs/core_catalog/bindings/document.lm2#L58483)
+- [`document.hdf5\H5is_library_threadsafe`](../../docs/core_catalog/bindings/document.lm2#L58483)
 
   The HDF5 library, although not internally multi-threaded, can be built with a thread-safety feature enabled that protects internal data structures with a mutex. In certain circumstances, it may be useful to determine, at run-time, whether the linked HDF5 library was built with the thread-safety feature enabled.
 
@@ -7223,7 +7223,7 @@ An identifier denotes an open object and its category. Reference counts control 
   **Call shape [`H5is_library_threadsafe`](../../docs/core_catalog/bindings/document.lm2#L58483):**
 
   ```lm2
-  document\hdf5\hdf5\H5is_library_threadsafe(input_is_ts)
+  document.hdf5\hdf5\H5is_library_threadsafe(input_is_ts)
   ```
 
   <details>
@@ -7255,7 +7255,7 @@ An error stack retains details of failed operations. An event set collects async
 | `err_stack`, `stack_id`, `msg`, `estack_id`, `direction`, `size`, `maj`, `min` | An error stack, traversal direction and message with major/minor codes. Stream is the diagnostic output, and file/line identifies its origin. |
 | `es_id`, `err_occurred`, `request`, `requests`, `timeout`, `num_in_progress`, `num_not_canceled` | An event set or asynchronous request; wait/cancel reports state and counts of pending/not-cancelled operations. Timeout bounds the wait as specified by HDF5. |
 
-- [`document\hdf5\H5EScancel`](../../docs/core_catalog/bindings/document.lm2#L54154)
+- [`document.hdf5\H5EScancel`](../../docs/core_catalog/bindings/document.lm2#L54154)
 
   H5EScancel() attempts to cancel operations in an event set specified by `es_id.` H5ES_NONE is a valid value for `es_id`, but functions as a no-op.
 
@@ -7264,7 +7264,7 @@ An error stack retains details of failed operations. An event set collects async
   **Call shape [`H5EScancel`](../../docs/core_catalog/bindings/document.lm2#L54154):**
 
   ```lm2
-  document\hdf5\hdf5\H5EScancel(input_es_id input_num_not_canceled input_err_occurred)
+  document.hdf5\hdf5\H5EScancel(input_es_id input_num_not_canceled input_err_occurred)
   ```
 
   <details>
@@ -7284,7 +7284,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5ESclose`](../../docs/core_catalog/bindings/document.lm2#L41784)
+- [`document.hdf5\H5ESclose`](../../docs/core_catalog/bindings/document.lm2#L41784)
 
   ------------------------------------------------------------------------- Function: H5ESclose
 
@@ -7295,7 +7295,7 @@ An error stack retains details of failed operations. An event set collects async
   **Call shape [`H5ESclose`](../../docs/core_catalog/bindings/document.lm2#L41784):**
 
   ```lm2
-  document\hdf5\hdf5\H5ESclose(input_es_id)
+  document.hdf5\hdf5\H5ESclose(input_es_id)
   ```
 
   <details>
@@ -7319,7 +7319,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5EScreate`](../../docs/core_catalog/bindings/document.lm2#L58268)
+- [`document.hdf5\H5EScreate`](../../docs/core_catalog/bindings/document.lm2#L58268)
 
   ------------------------------------------------------------------------- Function: H5EScreate
 
@@ -7331,7 +7331,7 @@ An error stack retains details of failed operations. An event set collects async
   **Call shape [`H5EScreate`](../../docs/core_catalog/bindings/document.lm2#L58268):**
 
   ```lm2
-  document\hdf5\hdf5\H5EScreate()
+  document.hdf5\hdf5\H5EScreate()
   ```
 
   <details>
@@ -7351,7 +7351,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5ESfree_err_info`](../../docs/core_catalog/bindings/document.lm2#L58018)
+- [`document.hdf5\H5ESfree_err_info`](../../docs/core_catalog/bindings/document.lm2#L58018)
 
   ------------------------------------------------------------------------- Function: H5ESfree_err_info
 
@@ -7364,7 +7364,7 @@ An error stack retains details of failed operations. An event set collects async
   **Call shape [`H5ESfree_err_info`](../../docs/core_catalog/bindings/document.lm2#L58018):**
 
   ```lm2
-  document\hdf5\hdf5\H5ESfree_err_info(input_num_err_info input_err_info)
+  document.hdf5\hdf5\H5ESfree_err_info(input_num_err_info input_err_info)
   ```
 
   <details>
@@ -7386,7 +7386,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5ESget_count`](../../docs/core_catalog/bindings/document.lm2#L54059)
+- [`document.hdf5\H5ESget_count`](../../docs/core_catalog/bindings/document.lm2#L54059)
 
   H5ESget_count() retrieves number of events in an event set specified by `es_id.`
 
@@ -7395,7 +7395,7 @@ An error stack retains details of failed operations. An event set collects async
   **Call shape [`H5ESget_count`](../../docs/core_catalog/bindings/document.lm2#L54059):**
 
   ```lm2
-  document\hdf5\hdf5\H5ESget_count(input_es_id input_count)
+  document.hdf5\hdf5\H5ESget_count(input_es_id input_count)
   ```
 
   <details>
@@ -7415,7 +7415,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5ESget_err_count`](../../docs/core_catalog/bindings/document.lm2#L54072)
+- [`document.hdf5\H5ESget_err_count`](../../docs/core_catalog/bindings/document.lm2#L54072)
 
   H5ESget_err_count() retrieves the number of failed operations in an event set specified by `es_id.`
 
@@ -7424,7 +7424,7 @@ An error stack retains details of failed operations. An event set collects async
   **Call shape [`H5ESget_err_count`](../../docs/core_catalog/bindings/document.lm2#L54072):**
 
   ```lm2
-  document\hdf5\hdf5\H5ESget_err_count(input_es_id input_num_errs)
+  document.hdf5\hdf5\H5ESget_err_count(input_es_id input_num_errs)
   ```
 
   <details>
@@ -7447,7 +7447,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5ESget_err_info`](../../docs/core_catalog/bindings/document.lm2#L54957)
+- [`document.hdf5\H5ESget_err_info`](../../docs/core_catalog/bindings/document.lm2#L54957)
 
   H5ESget_err_info() retrieves information about failed operations in an event set specified by `es_id.` The strings retrieved for each error info must be released by calling H5free_memory().
 
@@ -7456,7 +7456,7 @@ An error stack retains details of failed operations. An event set collects async
   **Call shape [`H5ESget_err_info`](../../docs/core_catalog/bindings/document.lm2#L54957):**
 
   ```lm2
-  document\hdf5\hdf5\H5ESget_err_info(input_es_id input_num_err_info input_err_info input_err_cleared)
+  document.hdf5\hdf5\H5ESget_err_info(input_es_id input_num_err_info input_err_info input_err_cleared)
   ```
 
   <details>
@@ -7480,7 +7480,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5ESget_err_status`](../../docs/core_catalog/bindings/document.lm2#L53689)
+- [`document.hdf5\H5ESget_err_status`](../../docs/core_catalog/bindings/document.lm2#L53689)
 
   H5ESget_err_status() checks if event set specified by es_id has failed operations.
 
@@ -7489,7 +7489,7 @@ An error stack retains details of failed operations. An event set collects async
   **Call shape [`H5ESget_err_status`](../../docs/core_catalog/bindings/document.lm2#L53689):**
 
   ```lm2
-  document\hdf5\hdf5\H5ESget_err_status(input_es_id input_err_occurred)
+  document.hdf5\hdf5\H5ESget_err_status(input_es_id input_err_occurred)
   ```
 
   <details>
@@ -7509,7 +7509,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5ESget_op_counter`](../../docs/core_catalog/bindings/document.lm2#L54594)
+- [`document.hdf5\H5ESget_op_counter`](../../docs/core_catalog/bindings/document.lm2#L54594)
 
   H5ESget_op_counter() retrieves the current accumulative count of event set operations since the event set creation of `es_id.`
 
@@ -7518,7 +7518,7 @@ An error stack retains details of failed operations. An event set collects async
   **Call shape [`H5ESget_op_counter`](../../docs/core_catalog/bindings/document.lm2#L54594):**
 
   ```lm2
-  document\hdf5\hdf5\H5ESget_op_counter(input_es_id input_counter)
+  document.hdf5\hdf5\H5ESget_op_counter(input_es_id input_counter)
   ```
 
   <details>
@@ -7542,12 +7542,12 @@ An error stack retains details of failed operations. An event set collects async
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5ESget_requests`](../../docs/core_catalog/bindings/document.lm2#L46782)
+- [`document.hdf5\H5ESget_requests`](../../docs/core_catalog/bindings/document.lm2#L46782)
 
   **Call shape [`H5ESget_requests`](../../docs/core_catalog/bindings/document.lm2#L46782):**
 
   ```lm2
-  document\hdf5\hdf5\H5ESget_requests(input_es_id input_order input_connector_ids input_requests input_array_len input_count)
+  document.hdf5\hdf5\H5ESget_requests(input_es_id input_order input_connector_ids input_requests input_array_len input_count)
   ```
 
   **C implementation:** [H5ES.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-235)
@@ -7560,7 +7560,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5ESinsert_request`](../../docs/core_catalog/bindings/document.lm2#L50875)
+- [`document.hdf5\H5ESinsert_request`](../../docs/core_catalog/bindings/document.lm2#L50875)
 
   ------------------------------------------------------------------------- Function: H5ESinsert_request
 
@@ -7571,7 +7571,7 @@ An error stack retains details of failed operations. An event set collects async
   **Call shape [`H5ESinsert_request`](../../docs/core_catalog/bindings/document.lm2#L50875):**
 
   ```lm2
-  document\hdf5\hdf5\H5ESinsert_request(input_es_id input_connector_id input_request)
+  document.hdf5\hdf5\H5ESinsert_request(input_es_id input_connector_id input_request)
   ```
 
   <details>
@@ -7594,7 +7594,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5ESregister_complete_func`](../../docs/core_catalog/bindings/document.lm2#L45556)
+- [`document.hdf5\H5ESregister_complete_func`](../../docs/core_catalog/bindings/document.lm2#L45556)
 
   Only one complete callback can be registered for each event set. Registering a new callback will replace the existing one. H5ES_NONE is a valid value for 'es_id', but functions as a no-op
 
@@ -7607,7 +7607,7 @@ An error stack retains details of failed operations. An event set collects async
   **Call shape [`H5ESregister_complete_func`](../../docs/core_catalog/bindings/document.lm2#L45556):**
 
   ```lm2
-  document\hdf5\hdf5\H5ESregister_complete_func(input_es_id input_func input_ctx)
+  document.hdf5\hdf5\H5ESregister_complete_func(input_es_id input_func input_ctx)
   ```
 
   <details>
@@ -7638,7 +7638,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5ESregister_insert_func`](../../docs/core_catalog/bindings/document.lm2#L45573)
+- [`document.hdf5\H5ESregister_insert_func`](../../docs/core_catalog/bindings/document.lm2#L45573)
 
   Only one insert callback can be registered for each event set. Registering a new callback will replace the existing one. H5ES_NONE is a valid value for 'es_id', but functions as a no-op
 
@@ -7651,7 +7651,7 @@ An error stack retains details of failed operations. An event set collects async
   **Call shape [`H5ESregister_insert_func`](../../docs/core_catalog/bindings/document.lm2#L45573):**
 
   ```lm2
-  document\hdf5\hdf5\H5ESregister_insert_func(input_es_id input_func input_ctx)
+  document.hdf5\hdf5\H5ESregister_insert_func(input_es_id input_func input_ctx)
   ```
 
   <details>
@@ -7682,7 +7682,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5ESwait`](../../docs/core_catalog/bindings/document.lm2#L55693)
+- [`document.hdf5\H5ESwait`](../../docs/core_catalog/bindings/document.lm2#L55693)
 
   H5ESwait() waits for operations in an event set `es_id` to wait with `timeout.`
 
@@ -7691,7 +7691,7 @@ An error stack retains details of failed operations. An event set collects async
   **Call shape [`H5ESwait`](../../docs/core_catalog/bindings/document.lm2#L55693):**
 
   ```lm2
-  document\hdf5\hdf5\H5ESwait(input_es_id input_timeout input_num_in_progress input_err_occurred)
+  document.hdf5\hdf5\H5ESwait(input_es_id input_timeout input_num_in_progress input_err_occurred)
   ```
 
   <details>
@@ -7724,7 +7724,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Eappend_stack`](../../docs/core_catalog/bindings/document.lm2#L50845)
+- [`document.hdf5\H5Eappend_stack`](../../docs/core_catalog/bindings/document.lm2#L50845)
 
   -------------------------------------------------------------------------- H5Eappend_stack() appends the messages from error stack src_stack_id to the error stack `dst_stack_id.` If `close_source_stack` is `true`, the source error stack will be closed.
 
@@ -7737,7 +7737,7 @@ An error stack retains details of failed operations. An event set collects async
   **Call shape [`H5Eappend_stack`](../../docs/core_catalog/bindings/document.lm2#L50845):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eappend_stack(input_dst_stack_id input_src_stack_id input_close_source_stack)
+  document.hdf5\hdf5\H5Eappend_stack(input_dst_stack_id input_src_stack_id input_close_source_stack)
   ```
 
   <details>
@@ -7763,7 +7763,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Eauto_is_v2`](../../docs/core_catalog/bindings/document.lm2#L54344)
+- [`document.hdf5\H5Eauto_is_v2`](../../docs/core_catalog/bindings/document.lm2#L54344)
 
   -------------------------------------------------------------------------- H5Eauto_is_v2() determines whether the error auto reporting function for an error stack conforms to the #H5E_auto2_t `typedef` or the #H5E_auto1_t `typedef.`
 
@@ -7776,7 +7776,7 @@ An error stack retains details of failed operations. An event set collects async
   **Call shape [`H5Eauto_is_v2`](../../docs/core_catalog/bindings/document.lm2#L54344):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eauto_is_v2(input_err_stack input_is_stack)
+  document.hdf5\hdf5\H5Eauto_is_v2(input_err_stack input_is_stack)
   ```
 
   <details>
@@ -7807,7 +7807,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Eclear1`](../../docs/core_catalog/bindings/document.lm2#L58225)
+- [`document.hdf5\H5Eclear1`](../../docs/core_catalog/bindings/document.lm2#L58225)
 
   ------------------------------------------------------------------------- Function: H5Eclear1
 
@@ -7818,7 +7818,7 @@ An error stack retains details of failed operations. An event set collects async
   **Call shape [`H5Eclear1`](../../docs/core_catalog/bindings/document.lm2#L58225):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eclear1()
+  document.hdf5\hdf5\H5Eclear1()
   ```
 
   <details>
@@ -7839,7 +7839,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Eclear2`](../../docs/core_catalog/bindings/document.lm2#L41761)
+- [`document.hdf5\H5Eclear2`](../../docs/core_catalog/bindings/document.lm2#L41761)
 
   -------------------------------------------------------------------------- err_stack is set to #H5E_DEFAULT, the error stack for the current thread.
 
@@ -7850,7 +7850,7 @@ An error stack retains details of failed operations. An event set collects async
   **Call shape [`H5Eclear2`](../../docs/core_catalog/bindings/document.lm2#L41761):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eclear2(input_err_stack)
+  document.hdf5\hdf5\H5Eclear2(input_err_stack)
   ```
 
   <details>
@@ -7882,7 +7882,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Eclose_msg`](../../docs/core_catalog/bindings/document.lm2#L41736)
+- [`document.hdf5\H5Eclose_msg`](../../docs/core_catalog/bindings/document.lm2#L41736)
 
   -------------------------------------------------------------------------- H5Eclose_msg() closes an error message identifier, which can be either a major or minor message.
 
@@ -7895,7 +7895,7 @@ An error stack retains details of failed operations. An event set collects async
   **Call shape [`H5Eclose_msg`](../../docs/core_catalog/bindings/document.lm2#L41736):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eclose_msg(input_err_id)
+  document.hdf5\hdf5\H5Eclose_msg(input_err_id)
   ```
 
   <details>
@@ -7920,7 +7920,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Eclose_stack`](../../docs/core_catalog/bindings/document.lm2#L42745)
+- [`document.hdf5\H5Eclose_stack`](../../docs/core_catalog/bindings/document.lm2#L42745)
 
   ------------------------------------------------------------------------- Function: H5Eclose_stack
 
@@ -7931,7 +7931,7 @@ An error stack retains details of failed operations. An event set collects async
   **Call shape [`H5Eclose_stack`](../../docs/core_catalog/bindings/document.lm2#L42745):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eclose_stack(input_stack_id)
+  document.hdf5\hdf5\H5Eclose_stack(input_stack_id)
   ```
 
   <details>
@@ -7951,7 +7951,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Ecreate_msg`](../../docs/core_catalog/bindings/document.lm2#L45632)
+- [`document.hdf5\H5Ecreate_msg`](../../docs/core_catalog/bindings/document.lm2#L45632)
 
   -------------------------------------------------------------------------- H5Ecreate_msg() adds an error message to an error class defined by client library or application program. The error message can be either major or minor as indicated by the parameter `msg_type.`
 
@@ -7965,7 +7965,7 @@ An error stack retains details of failed operations. An event set collects async
   **Call shape [`H5Ecreate_msg`](../../docs/core_catalog/bindings/document.lm2#L45632):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ecreate_msg(input_cls input_msg_type input_msg)
+  document.hdf5\hdf5\H5Ecreate_msg(input_cls input_msg_type input_msg)
   ```
 
   <details>
@@ -7993,7 +7993,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Ecreate_stack`](../../docs/core_catalog/bindings/document.lm2#L58276)
+- [`document.hdf5\H5Ecreate_stack`](../../docs/core_catalog/bindings/document.lm2#L58276)
 
   ------------------------------------------------------------------------- Function: H5Ecreate_stack
 
@@ -8005,7 +8005,7 @@ An error stack retains details of failed operations. An event set collects async
   **Call shape [`H5Ecreate_stack`](../../docs/core_catalog/bindings/document.lm2#L58276):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ecreate_stack()
+  document.hdf5\hdf5\H5Ecreate_stack()
   ```
 
   <details>
@@ -8025,7 +8025,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Eget_auto1`](../../docs/core_catalog/bindings/document.lm2#L56146)
+- [`document.hdf5\H5Eget_auto1`](../../docs/core_catalog/bindings/document.lm2#L56146)
 
   -------------------------------------------------------------------------- H5Eget_auto1() returns the current settings for the automatic error stack traversal function, `func`, and its data, client_data. Either or both arguments may be `NULL`, in which case the value is not returned.
 
@@ -8034,7 +8034,7 @@ An error stack retains details of failed operations. An event set collects async
   **Call shape [`H5Eget_auto1`](../../docs/core_catalog/bindings/document.lm2#L56146):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eget_auto1(input_func input_client_data)
+  document.hdf5\hdf5\H5Eget_auto1(input_func input_client_data)
   ```
 
   <details>
@@ -8078,7 +8078,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Eget_auto2`](../../docs/core_catalog/bindings/document.lm2#L52110)
+- [`document.hdf5\H5Eget_auto2`](../../docs/core_catalog/bindings/document.lm2#L52110)
 
   -------------------------------------------------------------------------- H5Eget_auto2() returns the settings for the automatic error stack traversal function, `func`, and its data, `client_data`, that are associated with the error stack specified by `estack_id.`
 
@@ -8087,7 +8087,7 @@ An error stack retains details of failed operations. An event set collects async
   **Call shape [`H5Eget_auto2`](../../docs/core_catalog/bindings/document.lm2#L52110):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eget_auto2(input_estack_id input_func input_client_data)
+  document.hdf5\hdf5\H5Eget_auto2(input_estack_id input_func input_client_data)
   ```
 
   <details>
@@ -8131,7 +8131,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Eget_class_name`](../../docs/core_catalog/bindings/document.lm2#L52901)
+- [`document.hdf5\H5Eget_class_name`](../../docs/core_catalog/bindings/document.lm2#L52901)
 
   -------------------------------------------------------------------------- H5Eget_class_name() retrieves the name of the error class specified by the class identifier. If a non-NULL pointer is passed in for \p name and `size` is greater than zero, the class name of `size` long is returned. The length of the error class name is also returned.
 
@@ -8140,7 +8140,7 @@ An error stack retains details of failed operations. An event set collects async
   **Call shape [`H5Eget_class_name`](../../docs/core_catalog/bindings/document.lm2#L52901):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eget_class_name(input_class_id input_name input_size)
+  document.hdf5\hdf5\H5Eget_class_name(input_class_id input_name input_size)
   ```
 
   <details>
@@ -8164,7 +8164,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Eget_current_stack`](../../docs/core_catalog/bindings/document.lm2#L58284)
+- [`document.hdf5\H5Eget_current_stack`](../../docs/core_catalog/bindings/document.lm2#L58284)
 
   ------------------------------------------------------------------------- Function: H5Eget_current_stack
 
@@ -8176,7 +8176,7 @@ An error stack retains details of failed operations. An event set collects async
   **Call shape [`H5Eget_current_stack`](../../docs/core_catalog/bindings/document.lm2#L58284):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eget_current_stack()
+  document.hdf5\hdf5\H5Eget_current_stack()
   ```
 
   <details>
@@ -8197,7 +8197,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Eget_major`](../../docs/core_catalog/bindings/document.lm2#L41091)
+- [`document.hdf5\H5Eget_major`](../../docs/core_catalog/bindings/document.lm2#L41091)
 
   -------------------------------------------------------------------------- H5Eget_major() returns a constant character string that describes the error, given a major error number.
 
@@ -8211,7 +8211,7 @@ An error stack retains details of failed operations. An event set collects async
   **Call shape [`H5Eget_major`](../../docs/core_catalog/bindings/document.lm2#L41091):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eget_major(input_maj)
+  document.hdf5\hdf5\H5Eget_major(input_maj)
   ```
 
   <details>
@@ -8242,7 +8242,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Eget_minor`](../../docs/core_catalog/bindings/document.lm2#L41105)
+- [`document.hdf5\H5Eget_minor`](../../docs/core_catalog/bindings/document.lm2#L41105)
 
   -------------------------------------------------------------------------- H5Eget_minor() returns a constant character string that describes the error, given a minor error number.
 
@@ -8256,7 +8256,7 @@ An error stack retains details of failed operations. An event set collects async
   **Call shape [`H5Eget_minor`](../../docs/core_catalog/bindings/document.lm2#L41105):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eget_minor(input_min)
+  document.hdf5\hdf5\H5Eget_minor(input_min)
   ```
 
   <details>
@@ -8289,7 +8289,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Eget_msg`](../../docs/core_catalog/bindings/document.lm2#L52131)
+- [`document.hdf5\H5Eget_msg`](../../docs/core_catalog/bindings/document.lm2#L52131)
 
   -------------------------------------------------------------------------- H5Eget_msg() retrieves the error message including its length and type. The error message is specified by `msg_id.` The user is responsible for passing in sufficient buffer space for the message. If `msg` is not NULL and `size` is greater than zero, the error message of `size` long is returned. The length of the message is also returned. If NULL is passed in as `msg`, only the length and type of the message is returned. If the return value is zero, it means there is no message.
 
@@ -8299,7 +8299,7 @@ An error stack retains details of failed operations. An event set collects async
   **Call shape [`H5Eget_msg`](../../docs/core_catalog/bindings/document.lm2#L52131):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eget_msg(input_msg_id input_type input_msg input_size)
+  document.hdf5\hdf5\H5Eget_msg(input_msg_id input_type input_msg input_size)
   ```
 
   <details>
@@ -8319,7 +8319,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Eget_num`](../../docs/core_catalog/bindings/document.lm2#L41773)
+- [`document.hdf5\H5Eget_num`](../../docs/core_catalog/bindings/document.lm2#L41773)
 
   ------------------------------------------------------------------------- Function: H5Eget_num
 
@@ -8331,7 +8331,7 @@ An error stack retains details of failed operations. An event set collects async
   **Call shape [`H5Eget_num`](../../docs/core_catalog/bindings/document.lm2#L41773):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eget_num(input_error_stack_id)
+  document.hdf5\hdf5\H5Eget_num(input_error_stack_id)
   ```
 
   <a id="worked-capi_0c78f8eda4e94572"></a>
@@ -8341,10 +8341,10 @@ An error stack retains details of failed operations. An event set collects async
 
   ```lm2
   ReadH5EgetNum:
-      error_stack_id :document\hdf5\hdf5\hid_t
+      error_stack_id :document.hdf5\hdf5\hid_t
       return: native_ssize_t
       run:
-          return: document\hdf5\hdf5\H5Eget_num(error_stack_id)
+          return: document.hdf5\hdf5\H5Eget_num(error_stack_id)
   ```
 
   Calling `run` yields a `native_ssize_t` value that another method of the same input type can receive.
@@ -8366,7 +8366,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Eis_paused`](../../docs/core_catalog/bindings/document.lm2#L53868)
+- [`document.hdf5\H5Eis_paused`](../../docs/core_catalog/bindings/document.lm2#L53868)
 
   -------------------------------------------------------------------------- H5Eis_paused() can be used within HDF5 VOL connectors and other dynamically loaded components to check if the HDF5 library, or other component has paused pushing error on the default error stack or an application stack.
 
@@ -8379,7 +8379,7 @@ An error stack retains details of failed operations. An event set collects async
   **Call shape [`H5Eis_paused`](../../docs/core_catalog/bindings/document.lm2#L53868):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eis_paused(input_stack_id input_is_paused)
+  document.hdf5\hdf5\H5Eis_paused(input_stack_id input_is_paused)
   ```
 
   <details>
@@ -8413,7 +8413,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Epause_stack`](../../docs/core_catalog/bindings/document.lm2#L42753)
+- [`document.hdf5\H5Epause_stack`](../../docs/core_catalog/bindings/document.lm2#L42753)
 
   ------------------------------------------------------------------------- Function: H5Epause_stack
 
@@ -8424,7 +8424,7 @@ An error stack retains details of failed operations. An event set collects async
   **Call shape [`H5Epause_stack`](../../docs/core_catalog/bindings/document.lm2#L42753):**
 
   ```lm2
-  document\hdf5\hdf5\H5Epause_stack(input_stack_id)
+  document.hdf5\hdf5\H5Epause_stack(input_stack_id)
   ```
 
   <details>
@@ -8444,7 +8444,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Epop`](../../docs/core_catalog/bindings/document.lm2#L54814)
+- [`document.hdf5\H5Epop`](../../docs/core_catalog/bindings/document.lm2#L54814)
 
   -------------------------------------------------------------------------- H5Epop() deletes the number of error records specified in `count` from the top of the error stack specified by `err_stack` (including major, minor messages and description). The number of error messages to be deleted is specified by `count.`
 
@@ -8457,7 +8457,7 @@ An error stack retains details of failed operations. An event set collects async
   **Call shape [`H5Epop`](../../docs/core_catalog/bindings/document.lm2#L54814):**
 
   ```lm2
-  document\hdf5\hdf5\H5Epop(input_err_stack input_count)
+  document.hdf5\hdf5\H5Epop(input_err_stack input_count)
   ```
 
   <details>
@@ -8482,7 +8482,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Eprint1`](../../docs/core_catalog/bindings/document.lm2#L58346)
+- [`document.hdf5\H5Eprint1`](../../docs/core_catalog/bindings/document.lm2#L58346)
 
   -------------------------------------------------------------------------- H5Eprint1() prints the error stack for the current thread on the specified stream, `stream.` Even if the error stack is empty, a one-line message of the following form will be printed: H5Eprint1() is a convenience function for H5Ewalk1() with a function that prints error messages. Users are encouraged to write their own more specific error handlers.
 
@@ -8501,7 +8501,7 @@ An error stack retains details of failed operations. An event set collects async
   **Call shape [`H5Eprint1`](../../docs/core_catalog/bindings/document.lm2#L58346):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eprint1(input_stream)
+  document.hdf5\hdf5\H5Eprint1(input_stream)
   ```
 
   <details>
@@ -8533,7 +8533,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Eprint2`](../../docs/core_catalog/bindings/document.lm2#L51872)
+- [`document.hdf5\H5Eprint2`](../../docs/core_catalog/bindings/document.lm2#L51872)
 
   -------------------------------------------------------------------------- H5Eprint2() prints the error stack specified by `err_stack` on the specified stream, `stream.` Even if the error stack is empty, a one-line message of the following form will be printed:
 
@@ -8552,7 +8552,7 @@ An error stack retains details of failed operations. An event set collects async
   **Call shape [`H5Eprint2`](../../docs/core_catalog/bindings/document.lm2#L51872):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eprint2(input_err_stack input_stream)
+  document.hdf5\hdf5\H5Eprint2(input_err_stack input_stream)
   ```
 
   <details>
@@ -8591,7 +8591,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Epush1`](../../docs/core_catalog/bindings/document.lm2#L43497)
+- [`document.hdf5\H5Epush1`](../../docs/core_catalog/bindings/document.lm2#L43497)
 
   -------------------------------------------------------------------------- H5Epush1() pushes a new error record onto the error stack for the current thread.\n The error has major and minor numbers `maj_num` and `min_num`, the function `func` where the error was detected, the name of the file `file` where the error was detected, the line `line` within that file, and an error description string `str.`\n The function name, filename, and error description strings must be statically allocated.
 
@@ -8604,7 +8604,7 @@ An error stack retains details of failed operations. An event set collects async
   **Call shape [`H5Epush1`](../../docs/core_catalog/bindings/document.lm2#L43497):**
 
   ```lm2
-  document\hdf5\hdf5\H5Epush1(input_file input_func input_line input_maj input_min input_str)
+  document.hdf5\hdf5\H5Epush1(input_file input_func input_line input_maj input_min input_str)
   ```
 
   <details>
@@ -8640,7 +8640,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Epush2`](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_3b513c4d16c9b10b)
+- [`document.hdf5\H5Epush2`](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_3b513c4d16c9b10b)
 
   -------------------------------------------------------------------------- H5Epush2() pushes a new error record onto the error stack specified by `err_stack.`\n The error record contains the error class identifier `cls_id`, the major and minor message identifiers `maj_id` and `min_id`, the function name `func` where the error was detected, the file name \p file and line number `line` in the file where the error was detected, and an error description `msg.`\n The major and minor errors must be in the same error class.\n The function name, filename, and error description strings must be statically allocated.\n msg can be a format control string with additional arguments.
 
@@ -8669,7 +8669,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Eregister_class`](../../docs/core_catalog/bindings/document.lm2#L41287)
+- [`document.hdf5\H5Eregister_class`](../../docs/core_catalog/bindings/document.lm2#L41287)
 
   -------------------------------------------------------------------------- H5Eregister_class() registers a client library or application program to the HDF5 error API so that the client library or application program can report errors together with the HDF5 library. It receives an identifier for this error class for further error operations. The library name and version number will be printed out in the error message as a preamble.
 
@@ -8683,7 +8683,7 @@ An error stack retains details of failed operations. An event set collects async
   **Call shape [`H5Eregister_class`](../../docs/core_catalog/bindings/document.lm2#L41287):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eregister_class(input_cls_name input_lib_name input_version)
+  document.hdf5\hdf5\H5Eregister_class(input_cls_name input_lib_name input_version)
   ```
 
   <details>
@@ -8708,7 +8708,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Eresume_stack`](../../docs/core_catalog/bindings/document.lm2#L42761)
+- [`document.hdf5\H5Eresume_stack`](../../docs/core_catalog/bindings/document.lm2#L42761)
 
   ------------------------------------------------------------------------- Function: H5Eresume_stack
 
@@ -8719,7 +8719,7 @@ An error stack retains details of failed operations. An event set collects async
   **Call shape [`H5Eresume_stack`](../../docs/core_catalog/bindings/document.lm2#L42761):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eresume_stack(input_stack_id)
+  document.hdf5\hdf5\H5Eresume_stack(input_stack_id)
   ```
 
   <details>
@@ -8739,7 +8739,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Eset_auto1`](../../docs/core_catalog/bindings/document.lm2#L43163)
+- [`document.hdf5\H5Eset_auto1`](../../docs/core_catalog/bindings/document.lm2#L43163)
 
   -------------------------------------------------------------------------- H5Eset_auto1() turns on or off automatic printing of errors. When turned on (non-null `func` pointer), any API function which returns an error indication will first call `func`, passing it \p client_data as an argument.
 
@@ -8752,7 +8752,7 @@ An error stack retains details of failed operations. An event set collects async
   **Call shape [`H5Eset_auto1`](../../docs/core_catalog/bindings/document.lm2#L43163):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eset_auto1(input_func input_client_data)
+  document.hdf5\hdf5\H5Eset_auto1(input_func input_client_data)
   ```
 
   <details>
@@ -8802,7 +8802,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Eset_auto2`](../../docs/core_catalog/bindings/document.lm2#L45592)
+- [`document.hdf5\H5Eset_auto2`](../../docs/core_catalog/bindings/document.lm2#L45592)
 
   -------------------------------------------------------------------------- H5Eset_auto2() turns on or off automatic printing of errors for the error stack specified with `estack_id.` An `estack_id` value of #H5E_DEFAULT indicates the current stack.
 
@@ -8815,7 +8815,7 @@ An error stack retains details of failed operations. An event set collects async
   **Call shape [`H5Eset_auto2`](../../docs/core_catalog/bindings/document.lm2#L45592):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eset_auto2(input_estack_id input_func input_client_data)
+  document.hdf5\hdf5\H5Eset_auto2(input_estack_id input_func input_client_data)
   ```
 
   <details>
@@ -8868,7 +8868,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Eset_current_stack`](../../docs/core_catalog/bindings/document.lm2#L41748)
+- [`document.hdf5\H5Eset_current_stack`](../../docs/core_catalog/bindings/document.lm2#L41748)
 
   ------------------------------------------------------------------------- Function: H5Eset_current_stack
 
@@ -8879,7 +8879,7 @@ An error stack retains details of failed operations. An event set collects async
   **Call shape [`H5Eset_current_stack`](../../docs/core_catalog/bindings/document.lm2#L41748):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eset_current_stack(input_err_stack_id)
+  document.hdf5\hdf5\H5Eset_current_stack(input_err_stack_id)
   ```
 
   <details>
@@ -8900,7 +8900,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Eunregister_class`](../../docs/core_catalog/bindings/document.lm2#L41516)
+- [`document.hdf5\H5Eunregister_class`](../../docs/core_catalog/bindings/document.lm2#L41516)
 
   -------------------------------------------------------------------------- H5Eunregister_class() removes the error class specified by \p class_id. All the major and minor errors in this class will also be closed.
 
@@ -8913,7 +8913,7 @@ An error stack retains details of failed operations. An event set collects async
   **Call shape [`H5Eunregister_class`](../../docs/core_catalog/bindings/document.lm2#L41516):**
 
   ```lm2
-  document\hdf5\hdf5\H5Eunregister_class(input_class_id)
+  document.hdf5\hdf5\H5Eunregister_class(input_class_id)
   ```
 
   <details>
@@ -8938,7 +8938,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Ewalk1`](../../docs/core_catalog/bindings/document.lm2#L43181)
+- [`document.hdf5\H5Ewalk1`](../../docs/core_catalog/bindings/document.lm2#L43181)
 
   -------------------------------------------------------------------------- H5Ewalk1() walks the error stack for the current thread and calls the function specified in `func` for each error along the way.
 
@@ -8951,7 +8951,7 @@ An error stack retains details of failed operations. An event set collects async
   **Call shape [`H5Ewalk1`](../../docs/core_catalog/bindings/document.lm2#L43181):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ewalk1(input_direction input_func input_client_data)
+  document.hdf5\hdf5\H5Ewalk1(input_direction input_func input_client_data)
   ```
 
   <details>
@@ -8995,7 +8995,7 @@ An error stack retains details of failed operations. An event set collects async
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Ewalk2`](../../docs/core_catalog/bindings/document.lm2#L45613)
+- [`document.hdf5\H5Ewalk2`](../../docs/core_catalog/bindings/document.lm2#L45613)
 
   -------------------------------------------------------------------------- H5Ewalk2() walks the error stack specified by err_stack for the current thread and calls the function specified in `func` for each error along the way.
 
@@ -9008,7 +9008,7 @@ An error stack retains details of failed operations. An event set collects async
   **Call shape [`H5Ewalk2`](../../docs/core_catalog/bindings/document.lm2#L45613):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ewalk2(input_err_stack input_direction input_func input_client_data)
+  document.hdf5\hdf5\H5Ewalk2(input_err_stack input_direction input_func input_client_data)
   ```
 
   <details>

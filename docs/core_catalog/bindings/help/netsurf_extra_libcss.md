@@ -9,10 +9,10 @@ Represent 2 for CSS layout using a fixed-point number with ten fractional bits.
 
 ```lm2
 FixedCssValue:
-    return: document\css\libcss\css_fixed
+    return: document.css\libcss\css_fixed
     run:
         const: whole :int 2
-        return: document\css\libcss\css_int_to_fixed(whole)
+        return: document.css\libcss\css_int_to_fixed(whole)
 ```
 
 One unit contains 1024 steps, so 2 is encoded as integer 2048.
@@ -58,7 +58,7 @@ static inline css_fixed css_add_fixed ( const css_fixed x , const css_fixed y )
 **Call shape [`css_add_fixed`](../document.lm2#L24365):**
 
 ```lm2
-document\css\libcss\css_add_fixed(input_x input_y)
+document.css\libcss\css_add_fixed(input_x input_y)
 ```
 
 **Implementation in header:** [fpmath.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-29) · [LMX adapter: document.lm2:24359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24359)
@@ -88,7 +88,7 @@ uint8_t css_computed_align_content ( const css_computed_style * style )
 **Call shape [`css_computed_align_content`](../document.lm2#L25497):**
 
 ```lm2
-document\css\libcss\css_computed_align_content(input_style)
+document.css\libcss\css_computed_align_content(input_style)
 ```
 
 **C implementation:** [computed.c:1200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1200)
@@ -118,7 +118,7 @@ uint8_t css_computed_align_items ( const css_computed_style * style )
 **Call shape [`css_computed_align_items`](../document.lm2#L25502):**
 
 ```lm2
-document\css\libcss\css_computed_align_items(input_style)
+document.css\libcss\css_computed_align_items(input_style)
 ```
 
 **C implementation:** [computed.c:1205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1205)
@@ -148,7 +148,7 @@ uint8_t css_computed_align_self ( const css_computed_style * style )
 **Call shape [`css_computed_align_self`](../document.lm2#L25507):**
 
 ```lm2
-document\css\libcss\css_computed_align_self(input_style)
+document.css\libcss\css_computed_align_self(input_style)
 ```
 
 **C implementation:** [computed.c:1210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1210)
@@ -178,7 +178,7 @@ uint8_t css_computed_background_attachment ( const css_computed_style * style )
 **Call shape [`css_computed_background_attachment`](../document.lm2#L25512):**
 
 ```lm2
-document\css\libcss\css_computed_background_attachment(input_style)
+document.css\libcss\css_computed_background_attachment(input_style)
 ```
 
 **C implementation:** [computed.c:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-724)
@@ -209,7 +209,7 @@ uint8_t css_computed_background_color ( const css_computed_style * style , css_c
 **Call shape [`css_computed_background_color`](../document.lm2#L24546):**
 
 ```lm2
-document\css\libcss\css_computed_background_color(input_style input_color)
+document.css\libcss\css_computed_background_color(input_style input_color)
 ```
 
 **C implementation:** [computed.c:688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-688)
@@ -240,7 +240,7 @@ uint8_t css_computed_background_image ( const css_computed_style * style , lwc_s
 **Call shape [`css_computed_background_image`](../document.lm2#L25057):**
 
 ```lm2
-document\css\libcss\css_computed_background_image(input_style input_url)
+document.css\libcss\css_computed_background_image(input_style input_url)
 ```
 
 **C implementation:** [computed.c:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-448)
@@ -274,7 +274,7 @@ uint8_t css_computed_background_position ( const css_computed_style * style , cs
 **Call shape [`css_computed_background_position`](../document.lm2#L24945):**
 
 ```lm2
-document\css\libcss\css_computed_background_position(input_style input_hlength input_hunit input_vlength input_vunit)
+document.css\libcss\css_computed_background_position(input_style input_hlength input_hunit input_vlength input_vunit)
 ```
 
 **C implementation:** [computed.c:965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-965)
@@ -304,7 +304,7 @@ uint8_t css_computed_background_repeat ( const css_computed_style * style )
 **Call shape [`css_computed_background_repeat`](../document.lm2#L25517):**
 
 ```lm2
-document\css\libcss\css_computed_background_repeat(input_style)
+document.css\libcss\css_computed_background_repeat(input_style)
 ```
 
 **C implementation:** [computed.c:882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-882)
@@ -335,7 +335,7 @@ uint8_t css_computed_border_bottom_color ( const css_computed_style * style , cs
 **Call shape [`css_computed_border_bottom_color`](../document.lm2#L24552):**
 
 ```lm2
-document\css\libcss\css_computed_border_bottom_color(input_style input_color)
+document.css\libcss\css_computed_border_bottom_color(input_style input_color)
 ```
 
 **C implementation:** [computed.c:659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-659)
@@ -365,7 +365,7 @@ uint8_t css_computed_border_bottom_style ( const css_computed_style * style )
 **Call shape [`css_computed_border_bottom_style`](../document.lm2#L25522):**
 
 ```lm2
-document\css\libcss\css_computed_border_bottom_style(input_style)
+document.css\libcss\css_computed_border_bottom_style(input_style)
 ```
 
 **C implementation:** [computed.c:1123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1123)
@@ -397,7 +397,7 @@ uint8_t css_computed_border_bottom_width ( const css_computed_style * style , cs
 **Call shape [`css_computed_border_bottom_width`](../document.lm2#L24666):**
 
 ```lm2
-document\css\libcss\css_computed_border_bottom_width(input_style input_length input_unit)
+document.css\libcss\css_computed_border_bottom_width(input_style input_length input_unit)
 ```
 
 **C implementation:** [computed.c:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-436)
@@ -427,7 +427,7 @@ uint8_t css_computed_border_collapse ( const css_computed_style * style )
 **Call shape [`css_computed_border_collapse`](../document.lm2#L25527):**
 
 ```lm2
-document\css\libcss\css_computed_border_collapse(input_style)
+document.css\libcss\css_computed_border_collapse(input_style)
 ```
 
 **C implementation:** [computed.c:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-729)
@@ -458,7 +458,7 @@ uint8_t css_computed_border_left_color ( const css_computed_style * style , css_
 **Call shape [`css_computed_border_left_color`](../document.lm2#L24558):**
 
 ```lm2
-document\css\libcss\css_computed_border_left_color(input_style input_color)
+document.css\libcss\css_computed_border_left_color(input_style input_color)
 ```
 
 **C implementation:** [computed.c:665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-665)
@@ -488,7 +488,7 @@ uint8_t css_computed_border_left_style ( const css_computed_style * style )
 **Call shape [`css_computed_border_left_style`](../document.lm2#L25532):**
 
 ```lm2
-document\css\libcss\css_computed_border_left_style(input_style)
+document.css\libcss\css_computed_border_left_style(input_style)
 ```
 
 **C implementation:** [computed.c:1128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1128)
@@ -520,7 +520,7 @@ uint8_t css_computed_border_left_width ( const css_computed_style * style , css_
 **Call shape [`css_computed_border_left_width`](../document.lm2#L24674):**
 
 ```lm2
-document\css\libcss\css_computed_border_left_width(input_style input_length input_unit)
+document.css\libcss\css_computed_border_left_width(input_style input_length input_unit)
 ```
 
 **C implementation:** [computed.c:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-442)
@@ -551,7 +551,7 @@ uint8_t css_computed_border_right_color ( const css_computed_style * style , css
 **Call shape [`css_computed_border_right_color`](../document.lm2#L24564):**
 
 ```lm2
-document\css\libcss\css_computed_border_right_color(input_style input_color)
+document.css\libcss\css_computed_border_right_color(input_style input_color)
 ```
 
 **C implementation:** [computed.c:653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-653)
@@ -581,7 +581,7 @@ uint8_t css_computed_border_right_style ( const css_computed_style * style )
 **Call shape [`css_computed_border_right_style`](../document.lm2#L25537):**
 
 ```lm2
-document\css\libcss\css_computed_border_right_style(input_style)
+document.css\libcss\css_computed_border_right_style(input_style)
 ```
 
 **C implementation:** [computed.c:1118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1118)
@@ -613,7 +613,7 @@ uint8_t css_computed_border_right_width ( const css_computed_style * style , css
 **Call shape [`css_computed_border_right_width`](../document.lm2#L24682):**
 
 ```lm2
-document\css\libcss\css_computed_border_right_width(input_style input_length input_unit)
+document.css\libcss\css_computed_border_right_width(input_style input_length input_unit)
 ```
 
 **C implementation:** [computed.c:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-430)
@@ -647,7 +647,7 @@ uint8_t css_computed_border_spacing ( const css_computed_style * style , css_fix
 **Call shape [`css_computed_border_spacing`](../document.lm2#L24956):**
 
 ```lm2
-document\css\libcss\css_computed_border_spacing(input_style input_hlength input_hunit input_vlength input_vunit)
+document.css\libcss\css_computed_border_spacing(input_style input_hlength input_hunit input_vlength input_vunit)
 ```
 
 **C implementation:** [computed.c:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-364)
@@ -678,7 +678,7 @@ uint8_t css_computed_border_top_color ( const css_computed_style * style , css_c
 **Call shape [`css_computed_border_top_color`](../document.lm2#L24570):**
 
 ```lm2
-document\css\libcss\css_computed_border_top_color(input_style input_color)
+document.css\libcss\css_computed_border_top_color(input_style input_color)
 ```
 
 **C implementation:** [computed.c:647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-647)
@@ -708,7 +708,7 @@ uint8_t css_computed_border_top_style ( const css_computed_style * style )
 **Call shape [`css_computed_border_top_style`](../document.lm2#L25542):**
 
 ```lm2
-document\css\libcss\css_computed_border_top_style(input_style)
+document.css\libcss\css_computed_border_top_style(input_style)
 ```
 
 **C implementation:** [computed.c:1113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1113)
@@ -740,7 +740,7 @@ uint8_t css_computed_border_top_width ( const css_computed_style * style , css_f
 **Call shape [`css_computed_border_top_width`](../document.lm2#L24690):**
 
 ```lm2
-document\css\libcss\css_computed_border_top_width(input_style input_length input_unit)
+document.css\libcss\css_computed_border_top_width(input_style input_length input_unit)
 ```
 
 **C implementation:** [computed.c:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-424)
@@ -772,7 +772,7 @@ uint8_t css_computed_bottom ( const css_computed_style * style , css_fixed * len
 **Call shape [`css_computed_bottom`](../document.lm2#L24697):**
 
 ```lm2
-document\css\libcss\css_computed_bottom(input_style input_length input_unit)
+document.css\libcss\css_computed_bottom(input_style input_length input_unit)
 ```
 
 **C implementation:** [computed.c:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-560)
@@ -802,7 +802,7 @@ uint8_t css_computed_box_sizing ( const css_computed_style * style )
 **Call shape [`css_computed_box_sizing`](../document.lm2#L25547):**
 
 ```lm2
-document\css\libcss\css_computed_box_sizing(input_style)
+document.css\libcss\css_computed_box_sizing(input_style)
 ```
 
 **C implementation:** [computed.c:671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-671)
@@ -832,7 +832,7 @@ uint8_t css_computed_break_after ( const css_computed_style * style )
 **Call shape [`css_computed_break_after`](../document.lm2#L25552):**
 
 ```lm2
-document\css\libcss\css_computed_break_after(input_style)
+document.css\libcss\css_computed_break_after(input_style)
 ```
 
 **C implementation:** [computed.c:972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-972)
@@ -862,7 +862,7 @@ uint8_t css_computed_break_before ( const css_computed_style * style )
 **Call shape [`css_computed_break_before`](../document.lm2#L25557):**
 
 ```lm2
-document\css\libcss\css_computed_break_before(input_style)
+document.css\libcss\css_computed_break_before(input_style)
 ```
 
 **C implementation:** [computed.c:977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-977)
@@ -892,7 +892,7 @@ uint8_t css_computed_break_inside ( const css_computed_style * style )
 **Call shape [`css_computed_break_inside`](../document.lm2#L25562):**
 
 ```lm2
-document\css\libcss\css_computed_break_inside(input_style)
+document.css\libcss\css_computed_break_inside(input_style)
 ```
 
 **C implementation:** [computed.c:982](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-982)
@@ -922,7 +922,7 @@ uint8_t css_computed_caption_side ( const css_computed_style * style )
 **Call shape [`css_computed_caption_side`](../document.lm2#L25567):**
 
 ```lm2
-document\css\libcss\css_computed_caption_side(input_style)
+document.css\libcss\css_computed_caption_side(input_style)
 ```
 
 **C implementation:** [computed.c:734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-734)
@@ -952,7 +952,7 @@ uint8_t css_computed_clear ( const css_computed_style * style )
 **Call shape [`css_computed_clear`](../document.lm2#L25572):**
 
 ```lm2
-document\css\libcss\css_computed_clear(input_style)
+document.css\libcss\css_computed_clear(input_style)
 ```
 
 **C implementation:** [computed.c:887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-887)
@@ -983,7 +983,7 @@ uint8_t css_computed_clip ( const css_computed_style * style , css_computed_clip
 **Call shape [`css_computed_clip`](../document.lm2#L24600):**
 
 ```lm2
-document\css\libcss\css_computed_clip(input_style input_rect)
+document.css\libcss\css_computed_clip(input_style input_rect)
 ```
 
 **C implementation:** [computed.c:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-400)
@@ -1014,7 +1014,7 @@ uint8_t css_computed_color ( const css_computed_style * style , css_color * colo
 **Call shape [`css_computed_color`](../document.lm2#L24576):**
 
 ```lm2
-document\css\libcss\css_computed_color(input_style input_color)
+document.css\libcss\css_computed_color(input_style input_color)
 ```
 
 **C implementation:** [computed.c:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-454)
@@ -1045,7 +1045,7 @@ uint8_t css_computed_column_count ( const css_computed_style * style , int32_t *
 **Call shape [`css_computed_column_count`](../document.lm2#L24968):**
 
 ```lm2
-document\css\libcss\css_computed_column_count(input_style input_column_count)
+document.css\libcss\css_computed_column_count(input_style input_column_count)
 ```
 
 **C implementation:** [computed.c:987](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-987)
@@ -1075,7 +1075,7 @@ uint8_t css_computed_column_fill ( const css_computed_style * style )
 **Call shape [`css_computed_column_fill`](../document.lm2#L25577):**
 
 ```lm2
-document\css\libcss\css_computed_column_fill(input_style)
+document.css\libcss\css_computed_column_fill(input_style)
 ```
 
 **C implementation:** [computed.c:993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-993)
@@ -1107,7 +1107,7 @@ uint8_t css_computed_column_gap ( const css_computed_style * style , css_fixed *
 **Call shape [`css_computed_column_gap`](../document.lm2#L24705):**
 
 ```lm2
-document\css\libcss\css_computed_column_gap(input_style input_length input_unit)
+document.css\libcss\css_computed_column_gap(input_style input_length input_unit)
 ```
 
 **C implementation:** [computed.c:998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-998)
@@ -1138,7 +1138,7 @@ uint8_t css_computed_column_rule_color ( const css_computed_style * style , css_
 **Call shape [`css_computed_column_rule_color`](../document.lm2#L24582):**
 
 ```lm2
-document\css\libcss\css_computed_column_rule_color(input_style input_color)
+document.css\libcss\css_computed_column_rule_color(input_style input_color)
 ```
 
 **C implementation:** [computed.c:1010](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1010)
@@ -1168,7 +1168,7 @@ uint8_t css_computed_column_rule_style ( const css_computed_style * style )
 **Call shape [`css_computed_column_rule_style`](../document.lm2#L25582):**
 
 ```lm2
-document\css\libcss\css_computed_column_rule_style(input_style)
+document.css\libcss\css_computed_column_rule_style(input_style)
 ```
 
 **C implementation:** [computed.c:1022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1022)
@@ -1200,7 +1200,7 @@ uint8_t css_computed_column_rule_width ( const css_computed_style * style , css_
 **Call shape [`css_computed_column_rule_width`](../document.lm2#L24713):**
 
 ```lm2
-document\css\libcss\css_computed_column_rule_width(input_style input_length input_unit)
+document.css\libcss\css_computed_column_rule_width(input_style input_length input_unit)
 ```
 
 **C implementation:** [computed.c:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1027)
@@ -1230,7 +1230,7 @@ uint8_t css_computed_column_span ( const css_computed_style * style )
 **Call shape [`css_computed_column_span`](../document.lm2#L25587):**
 
 ```lm2
-document\css\libcss\css_computed_column_span(input_style)
+document.css\libcss\css_computed_column_span(input_style)
 ```
 
 **C implementation:** [computed.c:1041](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1041)
@@ -1262,7 +1262,7 @@ uint8_t css_computed_column_width ( const css_computed_style * style , css_fixed
 **Call shape [`css_computed_column_width`](../document.lm2#L24721):**
 
 ```lm2
-document\css\libcss\css_computed_column_width(input_style input_length input_unit)
+document.css\libcss\css_computed_column_width(input_style input_length input_unit)
 ```
 
 **C implementation:** [computed.c:1046](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1046)
@@ -1293,7 +1293,7 @@ uint8_t css_computed_content ( const css_computed_style * style , const css_comp
 **Call shape [`css_computed_content`](../document.lm2#L25025):**
 
 ```lm2
-document\css\libcss\css_computed_content(input_style input_content)
+document.css\libcss\css_computed_content(input_style input_content)
 ```
 
 **C implementation:** [computed.c:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-406)
@@ -1324,7 +1324,7 @@ uint8_t css_computed_counter_increment ( const css_computed_style * style , cons
 **Call shape [`css_computed_counter_increment`](../document.lm2#L25038):**
 
 ```lm2
-document\css\libcss\css_computed_counter_increment(input_style input_counters)
+document.css\libcss\css_computed_counter_increment(input_style input_counters)
 ```
 
 **C implementation:** [computed.c:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-382)
@@ -1355,7 +1355,7 @@ uint8_t css_computed_counter_reset ( const css_computed_style * style , const cs
 **Call shape [`css_computed_counter_reset`](../document.lm2#L25045):**
 
 ```lm2
-document\css\libcss\css_computed_counter_reset(input_style input_counters)
+document.css\libcss\css_computed_counter_reset(input_style input_counters)
 ```
 
 **C implementation:** [computed.c:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-388)
@@ -1386,7 +1386,7 @@ uint8_t css_computed_cursor ( const css_computed_style * style , lwc_string * * 
 **Call shape [`css_computed_cursor`](../document.lm2#L25098):**
 
 ```lm2
-document\css\libcss\css_computed_cursor(input_style input_urls)
+document.css\libcss\css_computed_cursor(input_style input_urls)
 ```
 
 **C implementation:** [computed.c:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-394)
@@ -1416,7 +1416,7 @@ uint8_t css_computed_direction ( const css_computed_style * style )
 **Call shape [`css_computed_direction`](../document.lm2#L25592):**
 
 ```lm2
-document\css\libcss\css_computed_direction(input_style)
+document.css\libcss\css_computed_direction(input_style)
 ```
 
 **C implementation:** [computed.c:739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-739)
@@ -1447,7 +1447,7 @@ uint8_t css_computed_display ( const css_computed_style * style , bool root )
 **Call shape [`css_computed_display`](../document.lm2#L24478):**
 
 ```lm2
-document\css\libcss\css_computed_display(input_style input_root)
+document.css\libcss\css_computed_display(input_style input_root)
 ```
 
 **C implementation:** [computed.c:1052](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1052)
@@ -1477,7 +1477,7 @@ uint8_t css_computed_display_static ( const css_computed_style * style )
 **Call shape [`css_computed_display_static`](../document.lm2#L25597):**
 
 ```lm2
-document\css\libcss\css_computed_display_static(input_style)
+document.css\libcss\css_computed_display_static(input_style)
 ```
 
 **C implementation:** [computed.c:1092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1092)
@@ -1507,7 +1507,7 @@ uint8_t css_computed_empty_cells ( const css_computed_style * style )
 **Call shape [`css_computed_empty_cells`](../document.lm2#L25602):**
 
 ```lm2
-document\css\libcss\css_computed_empty_cells(input_style)
+document.css\libcss\css_computed_empty_cells(input_style)
 ```
 
 **C implementation:** [computed.c:821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-821)
@@ -1538,7 +1538,7 @@ uint8_t css_computed_fill_opacity ( const css_computed_style * style , css_fixed
 **Call shape [`css_computed_fill_opacity`](../document.lm2#L24612):**
 
 ```lm2
-document\css\libcss\css_computed_fill_opacity(input_style input_fill_opacity)
+document.css\libcss\css_computed_fill_opacity(input_style input_fill_opacity)
 ```
 
 **C implementation:** [computed.c:937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-937)
@@ -1570,7 +1570,7 @@ uint8_t css_computed_flex_basis ( const css_computed_style * style , css_fixed *
 **Call shape [`css_computed_flex_basis`](../document.lm2#L24729):**
 
 ```lm2
-document\css\libcss\css_computed_flex_basis(input_style input_length input_unit)
+document.css\libcss\css_computed_flex_basis(input_style input_length input_unit)
 ```
 
 **C implementation:** [computed.c:1215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1215)
@@ -1600,7 +1600,7 @@ uint8_t css_computed_flex_direction ( const css_computed_style * style )
 **Call shape [`css_computed_flex_direction`](../document.lm2#L25607):**
 
 ```lm2
-document\css\libcss\css_computed_flex_direction(input_style)
+document.css\libcss\css_computed_flex_direction(input_style)
 ```
 
 **C implementation:** [computed.c:1221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1221)
@@ -1631,7 +1631,7 @@ uint8_t css_computed_flex_grow ( const css_computed_style * style , css_fixed * 
 **Call shape [`css_computed_flex_grow`](../document.lm2#L24623):**
 
 ```lm2
-document\css\libcss\css_computed_flex_grow(input_style input_number)
+document.css\libcss\css_computed_flex_grow(input_style input_number)
 ```
 
 **C implementation:** [computed.c:1226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1226)
@@ -1662,7 +1662,7 @@ uint8_t css_computed_flex_shrink ( const css_computed_style * style , css_fixed 
 **Call shape [`css_computed_flex_shrink`](../document.lm2#L24629):**
 
 ```lm2
-document\css\libcss\css_computed_flex_shrink(input_style input_number)
+document.css\libcss\css_computed_flex_shrink(input_style input_number)
 ```
 
 **C implementation:** [computed.c:1232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1232)
@@ -1692,7 +1692,7 @@ uint8_t css_computed_flex_wrap ( const css_computed_style * style )
 **Call shape [`css_computed_flex_wrap`](../document.lm2#L25612):**
 
 ```lm2
-document\css\libcss\css_computed_flex_wrap(input_style)
+document.css\libcss\css_computed_flex_wrap(input_style)
 ```
 
 **C implementation:** [computed.c:1238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1238)
@@ -1722,7 +1722,7 @@ uint8_t css_computed_float ( const css_computed_style * style )
 **Call shape [`css_computed_float`](../document.lm2#L25617):**
 
 ```lm2
-document\css\libcss\css_computed_float(input_style)
+document.css\libcss\css_computed_float(input_style)
 ```
 
 **C implementation:** [computed.c:826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-826)
@@ -1753,7 +1753,7 @@ uint8_t css_computed_font_family ( const css_computed_style * style , lwc_string
 **Call shape [`css_computed_font_family`](../document.lm2#L25075):**
 
 ```lm2
-document\css\libcss\css_computed_font_family(input_style input_names)
+document.css\libcss\css_computed_font_family(input_style input_names)
 ```
 
 **C implementation:** [computed.c:1107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1107)
@@ -1785,7 +1785,7 @@ uint8_t css_computed_font_size ( const css_computed_style * style , css_fixed * 
 **Call shape [`css_computed_font_size`](../document.lm2#L24737):**
 
 ```lm2
-document\css\libcss\css_computed_font_size(input_style input_length input_unit)
+document.css\libcss\css_computed_font_size(input_style input_length input_unit)
 ```
 
 **C implementation:** [computed.c:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-418)
@@ -1815,7 +1815,7 @@ uint8_t css_computed_font_style ( const css_computed_style * style )
 **Call shape [`css_computed_font_style`](../document.lm2#L25622):**
 
 ```lm2
-document\css\libcss\css_computed_font_style(input_style)
+document.css\libcss\css_computed_font_style(input_style)
 ```
 
 **C implementation:** [computed.c:839](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-839)
@@ -1845,7 +1845,7 @@ uint8_t css_computed_font_variant ( const css_computed_style * style )
 **Call shape [`css_computed_font_variant`](../document.lm2#L25627):**
 
 ```lm2
-document\css\libcss\css_computed_font_variant(input_style)
+document.css\libcss\css_computed_font_variant(input_style)
 ```
 
 **C implementation:** [computed.c:1097](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1097)
@@ -1875,7 +1875,7 @@ uint8_t css_computed_font_weight ( const css_computed_style * style )
 **Call shape [`css_computed_font_weight`](../document.lm2#L25632):**
 
 ```lm2
-document\css\libcss\css_computed_font_weight(input_style)
+document.css\libcss\css_computed_font_weight(input_style)
 ```
 
 **C implementation:** [computed.c:1133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1133)
@@ -1911,7 +1911,7 @@ css_error css_computed_format_list_style ( const css_computed_style * style , in
 **Call shape [`css_computed_format_list_style`](../document.lm2#L24466):**
 
 ```lm2
-document\css\libcss\css_computed_format_list_style(input_style input_value input_buffer input_buffer_length input_format_length)
+document.css\libcss\css_computed_format_list_style(input_style input_value input_buffer input_buffer_length input_format_length)
 ```
 
 <details>
@@ -1950,7 +1950,7 @@ uint8_t css_computed_height ( const css_computed_style * style , css_fixed * len
 **Call shape [`css_computed_height`](../document.lm2#L24744):**
 
 ```lm2
-document\css\libcss\css_computed_height(input_style input_length input_unit)
+document.css\libcss\css_computed_height(input_style input_length input_unit)
 ```
 
 **C implementation:** [computed.c:676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-676)
@@ -1980,7 +1980,7 @@ uint8_t css_computed_justify_content ( const css_computed_style * style )
 **Call shape [`css_computed_justify_content`](../document.lm2#L25637):**
 
 ```lm2
-document\css\libcss\css_computed_justify_content(input_style)
+document.css\libcss\css_computed_justify_content(input_style)
 ```
 
 **C implementation:** [computed.c:1243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1243)
@@ -2012,7 +2012,7 @@ uint8_t css_computed_left ( const css_computed_style * style , css_fixed * lengt
 **Call shape [`css_computed_left`](../document.lm2#L24751):**
 
 ```lm2
-document\css\libcss\css_computed_left(input_style input_length input_unit)
+document.css\libcss\css_computed_left(input_style input_length input_unit)
 ```
 
 **C implementation:** [computed.c:598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-598)
@@ -2046,7 +2046,7 @@ uint8_t css_computed_letter_spacing ( const css_computed_style * style , css_fix
 **Call shape [`css_computed_letter_spacing`](../document.lm2#L24761):**
 
 ```lm2
-document\css\libcss\css_computed_letter_spacing(input_style input_length input_unit)
+document.css\libcss\css_computed_letter_spacing(input_style input_length input_unit)
 ```
 
 **C implementation:** [computed.c:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-339)
@@ -2078,7 +2078,7 @@ uint8_t css_computed_line_height ( const css_computed_style * style , css_fixed 
 **Call shape [`css_computed_line_height`](../document.lm2#L24769):**
 
 ```lm2
-document\css\libcss\css_computed_line_height(input_style input_length input_unit)
+document.css\libcss\css_computed_line_height(input_style input_length input_unit)
 ```
 
 **C implementation:** [computed.c:682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-682)
@@ -2109,7 +2109,7 @@ uint8_t css_computed_list_style_image ( const css_computed_style * style , lwc_s
 **Call shape [`css_computed_list_style_image`](../document.lm2#L25063):**
 
 ```lm2
-document\css\libcss\css_computed_list_style_image(input_style input_url)
+document.css\libcss\css_computed_list_style_image(input_style input_url)
 ```
 
 **C implementation:** [computed.c:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-460)
@@ -2139,7 +2139,7 @@ uint8_t css_computed_list_style_position ( const css_computed_style * style )
 **Call shape [`css_computed_list_style_position`](../document.lm2#L25642):**
 
 ```lm2
-document\css\libcss\css_computed_list_style_position(input_style)
+document.css\libcss\css_computed_list_style_position(input_style)
 ```
 
 **C implementation:** [computed.c:1163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1163)
@@ -2169,7 +2169,7 @@ uint8_t css_computed_list_style_type ( const css_computed_style * style )
 **Call shape [`css_computed_list_style_type`](../document.lm2#L25647):**
 
 ```lm2
-document\css\libcss\css_computed_list_style_type(input_style)
+document.css\libcss\css_computed_list_style_type(input_style)
 ```
 
 **C implementation:** [computed.c:1138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1138)
@@ -2201,7 +2201,7 @@ uint8_t css_computed_margin_bottom ( const css_computed_style * style , css_fixe
 **Call shape [`css_computed_margin_bottom`](../document.lm2#L24777):**
 
 ```lm2
-document\css\libcss\css_computed_margin_bottom(input_style input_length input_unit)
+document.css\libcss\css_computed_margin_bottom(input_style input_length input_unit)
 ```
 
 **C implementation:** [computed.c:712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-712)
@@ -2233,7 +2233,7 @@ uint8_t css_computed_margin_left ( const css_computed_style * style , css_fixed 
 **Call shape [`css_computed_margin_left`](../document.lm2#L24785):**
 
 ```lm2
-document\css\libcss\css_computed_margin_left(input_style input_length input_unit)
+document.css\libcss\css_computed_margin_left(input_style input_length input_unit)
 ```
 
 **C implementation:** [computed.c:718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-718)
@@ -2265,7 +2265,7 @@ uint8_t css_computed_margin_right ( const css_computed_style * style , css_fixed
 **Call shape [`css_computed_margin_right`](../document.lm2#L24793):**
 
 ```lm2
-document\css\libcss\css_computed_margin_right(input_style input_length input_unit)
+document.css\libcss\css_computed_margin_right(input_style input_length input_unit)
 ```
 
 **C implementation:** [computed.c:706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-706)
@@ -2297,7 +2297,7 @@ uint8_t css_computed_margin_top ( const css_computed_style * style , css_fixed *
 **Call shape [`css_computed_margin_top`](../document.lm2#L24801):**
 
 ```lm2
-document\css\libcss\css_computed_margin_top(input_style input_length input_unit)
+document.css\libcss\css_computed_margin_top(input_style input_length input_unit)
 ```
 
 **C implementation:** [computed.c:700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-700)
@@ -2329,7 +2329,7 @@ uint8_t css_computed_max_height ( const css_computed_style * style , css_fixed *
 **Call shape [`css_computed_max_height`](../document.lm2#L24809):**
 
 ```lm2
-document\css\libcss\css_computed_max_height(input_style input_length input_unit)
+document.css\libcss\css_computed_max_height(input_style input_length input_unit)
 ```
 
 **C implementation:** [computed.c:744](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-744)
@@ -2361,7 +2361,7 @@ uint8_t css_computed_max_width ( const css_computed_style * style , css_fixed * 
 **Call shape [`css_computed_max_width`](../document.lm2#L24817):**
 
 ```lm2
-document\css\libcss\css_computed_max_width(input_style input_length input_unit)
+document.css\libcss\css_computed_max_width(input_style input_length input_unit)
 ```
 
 **C implementation:** [computed.c:750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-750)
@@ -2393,7 +2393,7 @@ uint8_t css_computed_min_height ( const css_computed_style * style , css_fixed *
 **Call shape [`css_computed_min_height`](../document.lm2#L24825):**
 
 ```lm2
-document\css\libcss\css_computed_min_height(input_style input_length input_unit)
+document.css\libcss\css_computed_min_height(input_style input_length input_unit)
 ```
 
 **C implementation:** [computed.c:844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-844)
@@ -2425,7 +2425,7 @@ uint8_t css_computed_min_width ( const css_computed_style * style , css_fixed * 
 **Call shape [`css_computed_min_width`](../document.lm2#L24833):**
 
 ```lm2
-document\css\libcss\css_computed_min_width(input_style input_length input_unit)
+document.css\libcss\css_computed_min_width(input_style input_length input_unit)
 ```
 
 **C implementation:** [computed.c:863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-863)
@@ -2456,7 +2456,7 @@ uint8_t css_computed_opacity ( const css_computed_style * style , css_fixed * op
 **Call shape [`css_computed_opacity`](../document.lm2#L24640):**
 
 ```lm2
-document\css\libcss\css_computed_opacity(input_style input_opacity)
+document.css\libcss\css_computed_opacity(input_style input_opacity)
 ```
 
 **C implementation:** [computed.c:931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-931)
@@ -2487,7 +2487,7 @@ uint8_t css_computed_order ( const css_computed_style * style , int32_t * order 
 **Call shape [`css_computed_order`](../document.lm2#L24979):**
 
 ```lm2
-document\css\libcss\css_computed_order(input_style input_order)
+document.css\libcss\css_computed_order(input_style input_order)
 ```
 
 **C implementation:** [computed.c:1248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1248)
@@ -2518,7 +2518,7 @@ uint8_t css_computed_orphans ( const css_computed_style * style , int32_t * orph
 **Call shape [`css_computed_orphans`](../document.lm2#L24990):**
 
 ```lm2
-document\css\libcss\css_computed_orphans(input_style input_orphans)
+document.css\libcss\css_computed_orphans(input_style input_orphans)
 ```
 
 **C implementation:** [computed.c:1188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1188)
@@ -2549,7 +2549,7 @@ uint8_t css_computed_outline_color ( const css_computed_style * style , css_colo
 **Call shape [`css_computed_outline_color`](../document.lm2#L24588):**
 
 ```lm2
-document\css\libcss\css_computed_outline_color(input_style input_color)
+document.css\libcss\css_computed_outline_color(input_style input_color)
 ```
 
 **C implementation:** [computed.c:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-345)
@@ -2579,7 +2579,7 @@ uint8_t css_computed_outline_style ( const css_computed_style * style )
 **Call shape [`css_computed_outline_style`](../document.lm2#L25652):**
 
 ```lm2
-document\css\libcss\css_computed_outline_style(input_style)
+document.css\libcss\css_computed_outline_style(input_style)
 ```
 
 **C implementation:** [computed.c:1143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1143)
@@ -2611,7 +2611,7 @@ uint8_t css_computed_outline_width ( const css_computed_style * style , css_fixe
 **Call shape [`css_computed_outline_width`](../document.lm2#L24841):**
 
 ```lm2
-document\css\libcss\css_computed_outline_width(input_style input_length input_unit)
+document.css\libcss\css_computed_outline_width(input_style input_length input_unit)
 ```
 
 **C implementation:** [computed.c:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-351)
@@ -2641,7 +2641,7 @@ uint8_t css_computed_overflow_x ( const css_computed_style * style )
 **Call shape [`css_computed_overflow_x`](../document.lm2#L25657):**
 
 ```lm2
-document\css\libcss\css_computed_overflow_x(input_style)
+document.css\libcss\css_computed_overflow_x(input_style)
 ```
 
 **C implementation:** [computed.c:916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-916)
@@ -2671,7 +2671,7 @@ uint8_t css_computed_overflow_y ( const css_computed_style * style )
 **Call shape [`css_computed_overflow_y`](../document.lm2#L25662):**
 
 ```lm2
-document\css\libcss\css_computed_overflow_y(input_style)
+document.css\libcss\css_computed_overflow_y(input_style)
 ```
 
 **C implementation:** [computed.c:921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-921)
@@ -2703,7 +2703,7 @@ uint8_t css_computed_padding_bottom ( const css_computed_style * style , css_fix
 **Call shape [`css_computed_padding_bottom`](../document.lm2#L24849):**
 
 ```lm2
-document\css\libcss\css_computed_padding_bottom(input_style input_length input_unit)
+document.css\libcss\css_computed_padding_bottom(input_style input_length input_unit)
 ```
 
 **C implementation:** [computed.c:904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-904)
@@ -2735,7 +2735,7 @@ uint8_t css_computed_padding_left ( const css_computed_style * style , css_fixed
 **Call shape [`css_computed_padding_left`](../document.lm2#L24857):**
 
 ```lm2
-document\css\libcss\css_computed_padding_left(input_style input_length input_unit)
+document.css\libcss\css_computed_padding_left(input_style input_length input_unit)
 ```
 
 **C implementation:** [computed.c:910](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-910)
@@ -2767,7 +2767,7 @@ uint8_t css_computed_padding_right ( const css_computed_style * style , css_fixe
 **Call shape [`css_computed_padding_right`](../document.lm2#L24865):**
 
 ```lm2
-document\css\libcss\css_computed_padding_right(input_style input_length input_unit)
+document.css\libcss\css_computed_padding_right(input_style input_length input_unit)
 ```
 
 **C implementation:** [computed.c:898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-898)
@@ -2799,7 +2799,7 @@ uint8_t css_computed_padding_top ( const css_computed_style * style , css_fixed 
 **Call shape [`css_computed_padding_top`](../document.lm2#L24873):**
 
 ```lm2
-document\css\libcss\css_computed_padding_top(input_style input_length input_unit)
+document.css\libcss\css_computed_padding_top(input_style input_length input_unit)
 ```
 
 **C implementation:** [computed.c:892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-892)
@@ -2829,7 +2829,7 @@ uint8_t css_computed_page_break_after ( const css_computed_style * style )
 **Call shape [`css_computed_page_break_after`](../document.lm2#L25667):**
 
 ```lm2
-document\css\libcss\css_computed_page_break_after(input_style)
+document.css\libcss\css_computed_page_break_after(input_style)
 ```
 
 **C implementation:** [computed.c:1173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1173)
@@ -2859,7 +2859,7 @@ uint8_t css_computed_page_break_before ( const css_computed_style * style )
 **Call shape [`css_computed_page_break_before`](../document.lm2#L25672):**
 
 ```lm2
-document\css\libcss\css_computed_page_break_before(input_style)
+document.css\libcss\css_computed_page_break_before(input_style)
 ```
 
 **C implementation:** [computed.c:1178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1178)
@@ -2889,7 +2889,7 @@ uint8_t css_computed_page_break_inside ( const css_computed_style * style )
 **Call shape [`css_computed_page_break_inside`](../document.lm2#L25677):**
 
 ```lm2
-document\css\libcss\css_computed_page_break_inside(input_style)
+document.css\libcss\css_computed_page_break_inside(input_style)
 ```
 
 **C implementation:** [computed.c:1183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1183)
@@ -2919,7 +2919,7 @@ uint8_t css_computed_position ( const css_computed_style * style )
 **Call shape [`css_computed_position`](../document.lm2#L25682):**
 
 ```lm2
-document\css\libcss\css_computed_position(input_style)
+document.css\libcss\css_computed_position(input_style)
 ```
 
 **C implementation:** [computed.c:926](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-926)
@@ -2950,7 +2950,7 @@ uint8_t css_computed_quotes ( const css_computed_style * style , lwc_string * * 
 **Call shape [`css_computed_quotes`](../document.lm2#L25087):**
 
 ```lm2
-document\css\libcss\css_computed_quotes(input_style input_quotes)
+document.css\libcss\css_computed_quotes(input_style input_quotes)
 ```
 
 **C implementation:** [computed.c:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-466)
@@ -2982,7 +2982,7 @@ uint8_t css_computed_right ( const css_computed_style * style , css_fixed * leng
 **Call shape [`css_computed_right`](../document.lm2#L24880):**
 
 ```lm2
-document\css\libcss\css_computed_right(input_style input_length input_unit)
+document.css\libcss\css_computed_right(input_style input_length input_unit)
 ```
 
 **C implementation:** [computed.c:511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-511)
@@ -3014,7 +3014,7 @@ uint8_t css_computed_row_gap ( const css_computed_style * style , css_fixed * le
 **Call shape [`css_computed_row_gap`](../document.lm2#L24887):**
 
 ```lm2
-document\css\libcss\css_computed_row_gap(input_style input_length input_unit)
+document.css\libcss\css_computed_row_gap(input_style input_length input_unit)
 ```
 
 **C implementation:** [computed.c:1004](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1004)
@@ -3045,7 +3045,7 @@ uint8_t css_computed_stroke_opacity ( const css_computed_style * style , css_fix
 **Call shape [`css_computed_stroke_opacity`](../document.lm2#L24651):**
 
 ```lm2
-document\css\libcss\css_computed_stroke_opacity(input_style input_stroke_opacity)
+document.css\libcss\css_computed_stroke_opacity(input_style input_stroke_opacity)
 ```
 
 **C implementation:** [computed.c:943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-943)
@@ -3080,7 +3080,7 @@ css_error css_computed_style_compose ( const css_computed_style * restrict paren
 **Call shape [`css_computed_style_compose`](../document.lm2#L24445):**
 
 ```lm2
-document\css\libcss\css_computed_style_compose(input_parent input_child input_unit_ctx input_result)
+document.css\libcss\css_computed_style_compose(input_parent input_child input_unit_ctx input_result)
 ```
 
 <details>
@@ -3119,7 +3119,7 @@ css_error css_computed_style_destroy ( css_computed_style * style )
 **Call shape [`css_computed_style_destroy`](../document.lm2#L25778):**
 
 ```lm2
-document\css\libcss\css_computed_style_destroy(input_style)
+document.css\libcss\css_computed_style_destroy(input_style)
 ```
 
 **C implementation:** [computed.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-107)
@@ -3149,7 +3149,7 @@ uint8_t css_computed_table_layout ( const css_computed_style * style )
 **Call shape [`css_computed_table_layout`](../document.lm2#L25687):**
 
 ```lm2
-document\css\libcss\css_computed_table_layout(input_style)
+document.css\libcss\css_computed_table_layout(input_style)
 ```
 
 **C implementation:** [computed.c:1148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1148)
@@ -3179,7 +3179,7 @@ uint8_t css_computed_text_align ( const css_computed_style * style )
 **Call shape [`css_computed_text_align`](../document.lm2#L25692):**
 
 ```lm2
-document\css\libcss\css_computed_text_align(input_style)
+document.css\libcss\css_computed_text_align(input_style)
 ```
 
 **C implementation:** [computed.c:1168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1168)
@@ -3209,7 +3209,7 @@ uint8_t css_computed_text_decoration ( const css_computed_style * style )
 **Call shape [`css_computed_text_decoration`](../document.lm2#L25697):**
 
 ```lm2
-document\css\libcss\css_computed_text_decoration(input_style)
+document.css\libcss\css_computed_text_decoration(input_style)
 ```
 
 **C implementation:** [computed.c:1102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1102)
@@ -3241,7 +3241,7 @@ uint8_t css_computed_text_indent ( const css_computed_style * style , css_fixed 
 **Call shape [`css_computed_text_indent`](../document.lm2#L24895):**
 
 ```lm2
-document\css\libcss\css_computed_text_indent(input_style input_length input_unit)
+document.css\libcss\css_computed_text_indent(input_style input_length input_unit)
 ```
 
 **C implementation:** [computed.c:954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-954)
@@ -3271,7 +3271,7 @@ uint8_t css_computed_text_transform ( const css_computed_style * style )
 **Call shape [`css_computed_text_transform`](../document.lm2#L25702):**
 
 ```lm2
-document\css\libcss\css_computed_text_transform(input_style)
+document.css\libcss\css_computed_text_transform(input_style)
 ```
 
 **C implementation:** [computed.c:949](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-949)
@@ -3303,7 +3303,7 @@ uint8_t css_computed_top ( const css_computed_style * style , css_fixed * length
 **Call shape [`css_computed_top`](../document.lm2#L24902):**
 
 ```lm2
-document\css\libcss\css_computed_top(input_style input_length input_unit)
+document.css\libcss\css_computed_top(input_style input_length input_unit)
 ```
 
 **C implementation:** [computed.c:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-472)
@@ -3333,7 +3333,7 @@ uint8_t css_computed_unicode_bidi ( const css_computed_style * style )
 **Call shape [`css_computed_unicode_bidi`](../document.lm2#L25707):**
 
 ```lm2
-document\css\libcss\css_computed_unicode_bidi(input_style)
+document.css\libcss\css_computed_unicode_bidi(input_style)
 ```
 
 **C implementation:** [computed.c:1153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1153)
@@ -3365,7 +3365,7 @@ uint8_t css_computed_vertical_align ( const css_computed_style * style , css_fix
 **Call shape [`css_computed_vertical_align`](../document.lm2#L24910):**
 
 ```lm2
-document\css\libcss\css_computed_vertical_align(input_style input_length input_unit)
+document.css\libcss\css_computed_vertical_align(input_style input_length input_unit)
 ```
 
 **C implementation:** [computed.c:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-412)
@@ -3395,7 +3395,7 @@ uint8_t css_computed_visibility ( const css_computed_style * style )
 **Call shape [`css_computed_visibility`](../document.lm2#L25712):**
 
 ```lm2
-document\css\libcss\css_computed_visibility(input_style)
+document.css\libcss\css_computed_visibility(input_style)
 ```
 
 <a id="worked-capi_98aec801991de0e3"></a>
@@ -3404,7 +3404,7 @@ document\css\libcss\css_computed_visibility(input_style)
 Compare the result of `css_computed_visibility` with a reference value `expected` of the same type.
 
 ```lm2
-observed :uint8_t document\css\libcss\css_computed_visibility(style)
+observed :uint8_t document.css\libcss\css_computed_visibility(style)
 matches :int (observed = expected)
 ```
 
@@ -3437,7 +3437,7 @@ uint8_t css_computed_white_space ( const css_computed_style * style )
 **Call shape [`css_computed_white_space`](../document.lm2#L25717):**
 
 ```lm2
-document\css\libcss\css_computed_white_space(input_style)
+document.css\libcss\css_computed_white_space(input_style)
 ```
 
 **C implementation:** [computed.c:960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-960)
@@ -3468,7 +3468,7 @@ uint8_t css_computed_widows ( const css_computed_style * style , int32_t * widow
 **Call shape [`css_computed_widows`](../document.lm2#L25001):**
 
 ```lm2
-document\css\libcss\css_computed_widows(input_style input_widows)
+document.css\libcss\css_computed_widows(input_style input_widows)
 ```
 
 **C implementation:** [computed.c:1194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1194)
@@ -3500,7 +3500,7 @@ uint8_t css_computed_width ( const css_computed_style * style , css_fixed * leng
 **Call shape [`css_computed_width`](../document.lm2#L24917):**
 
 ```lm2
-document\css\libcss\css_computed_width(input_style input_length input_unit)
+document.css\libcss\css_computed_width(input_style input_length input_unit)
 ```
 
 **C implementation:** [computed.c:807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-807)
@@ -3535,7 +3535,7 @@ uint8_t css_computed_width_px ( const css_computed_style * style , const css_uni
 **Call shape [`css_computed_width_px`](../document.lm2#L24534):**
 
 ```lm2
-document\css\libcss\css_computed_width_px(input_style input_unit_ctx input_available_px input_px_out)
+document.css\libcss\css_computed_width_px(input_style input_unit_ctx input_available_px input_px_out)
 ```
 
 <a id="worked-capi_e0caeb8b00940f70"></a>
@@ -3544,7 +3544,7 @@ document\css\libcss\css_computed_width_px(input_style input_unit_ctx input_avail
 Compare the result of `css_computed_width_px` with a threshold of 16, including the boundary.
 
 ```lm2
-measured :uint8_t document\css\libcss\css_computed_width_px(style unit_ctx available_px px_out)
+measured :uint8_t document.css\libcss\css_computed_width_px(style unit_ctx available_px px_out)
 atLeast16 :int (measured >= 16)
 ```
 
@@ -3590,7 +3590,7 @@ uint8_t css_computed_word_spacing ( const css_computed_style * style , css_fixed
 **Call shape [`css_computed_word_spacing`](../document.lm2#L24925):**
 
 ```lm2
-document\css\libcss\css_computed_word_spacing(input_style input_length input_unit)
+document.css\libcss\css_computed_word_spacing(input_style input_length input_unit)
 ```
 
 **C implementation:** [computed.c:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-371)
@@ -3620,7 +3620,7 @@ uint8_t css_computed_writing_mode ( const css_computed_style * style )
 **Call shape [`css_computed_writing_mode`](../document.lm2#L25722):**
 
 ```lm2
-document\css\libcss\css_computed_writing_mode(input_style)
+document.css\libcss\css_computed_writing_mode(input_style)
 ```
 
 **C implementation:** [computed.c:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-377)
@@ -3651,7 +3651,7 @@ uint8_t css_computed_z_index ( const css_computed_style * style , int32_t * z_in
 **Call shape [`css_computed_z_index`](../document.lm2#L25012):**
 
 ```lm2
-document\css\libcss\css_computed_z_index(input_style input_z_index)
+document.css\libcss\css_computed_z_index(input_style input_z_index)
 ```
 
 **C implementation:** [computed.c:694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-694)
@@ -3682,7 +3682,7 @@ static inline css_fixed css_divide_fixed ( const css_fixed x , const css_fixed y
 **Call shape [`css_divide_fixed`](../document.lm2#L24371):**
 
 ```lm2
-document\css\libcss\css_divide_fixed(input_x input_y)
+document.css\libcss\css_divide_fixed(input_x input_y)
 ```
 
 **Implementation in header:** [fpmath.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-55) · [LMX adapter: document.lm2:24359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24359)
@@ -3714,7 +3714,7 @@ const char * css_error_to_string ( css_error error )
 **Call shape [`css_error_to_string`](../document.lm2#L24415):**
 
 ```lm2
-document\css\libcss\css_error_to_string(input_error)
+document.css\libcss\css_error_to_string(input_error)
 ```
 
 <details>
@@ -3751,7 +3751,7 @@ static inline css_fixed css_float_to_fixed ( const float a )
 **Call shape [`css_float_to_fixed`](../document.lm2#L24393):**
 
 ```lm2
-document\css\libcss\css_float_to_fixed(input_a)
+document.css\libcss\css_float_to_fixed(input_a)
 ```
 
 **Implementation in header:** [fpmath.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-94) · [LMX adapter: document.lm2:24388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24388)
@@ -3785,7 +3785,7 @@ CSS_BADPARM on bad parameters.
 **Call shape [`css_font_face_count_srcs`](../document.lm2#L25126):**
 
 ```lm2
-document\css\libcss\css_font_face_count_srcs(input_font_face input_count)
+document.css\libcss\css_font_face_count_srcs(input_font_face input_count)
 ```
 
 <a id="worked-capi_fd7a9b136d1567cb"></a>
@@ -3794,7 +3794,7 @@ document\css\libcss\css_font_face_count_srcs(input_font_face input_count)
 Call `css_font_face_count_srcs` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :document\css\libcss\css_error document\css\libcss\css_font_face_count_srcs(font_face count)
+observed :document.css\libcss\css_error document.css\libcss\css_font_face_count_srcs(font_face count)
 matched :int (observed = expectedStatus)
 ```
 
@@ -3829,7 +3829,7 @@ uint8_t css_font_face_font_style ( const css_font_face * font_face )
 **Call shape [`css_font_face_font_style`](../document.lm2#L25735):**
 
 ```lm2
-document\css\libcss\css_font_face_font_style(input_font_face)
+document.css\libcss\css_font_face_font_style(input_font_face)
 ```
 
 **C implementation:** [font_face.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-128)
@@ -3861,7 +3861,7 @@ uint8_t css_font_face_font_weight ( const css_font_face * font_face )
 **Call shape [`css_font_face_font_weight`](../document.lm2#L25743):**
 
 ```lm2
-document\css\libcss\css_font_face_font_weight(input_font_face)
+document.css\libcss\css_font_face_font_weight(input_font_face)
 ```
 
 **C implementation:** [font_face.c:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-139)
@@ -3895,7 +3895,7 @@ CSS_BADPARM on bad parameters.
 **Call shape [`css_font_face_get_font_family`](../document.lm2#L25112):**
 
 ```lm2
-document\css\libcss\css_font_face_get_font_family(input_font_face input_font_family)
+document.css\libcss\css_font_face_get_font_family(input_font_face input_font_family)
 ```
 
 **C implementation:** [font_face.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-111)
@@ -3930,7 +3930,7 @@ CSS_BADPARM on bad parameters.
 **Call shape [`css_font_face_get_src`](../document.lm2#L25158):**
 
 ```lm2
-document\css\libcss\css_font_face_get_src(input_font_face input_index input_src)
+document.css\libcss\css_font_face_get_src(input_font_face input_index input_src)
 ```
 
 **C implementation:** [font_face.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-171)
@@ -3962,7 +3962,7 @@ css_font_face_format css_font_face_src_format ( const css_font_face_src * src )
 **Call shape [`css_font_face_src_format`](../document.lm2#L25755):**
 
 ```lm2
-document\css\libcss\css_font_face_src_format(input_src)
+document.css\libcss\css_font_face_src_format(input_src)
 ```
 
 **C implementation:** [font_face.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-223)
@@ -3996,7 +3996,7 @@ CSS_BADPARM on bad parameters.
 **Call shape [`css_font_face_src_get_location`](../document.lm2#L25142):**
 
 ```lm2
-document\css\libcss\css_font_face_src_get_location(input_src input_location)
+document.css\libcss\css_font_face_src_get_location(input_src input_location)
 ```
 
 <details>
@@ -4037,7 +4037,7 @@ css_font_face_location_type css_font_face_src_location_type ( const css_font_fac
 **Call shape [`css_font_face_src_location_type`](../document.lm2#L25766):**
 
 ```lm2
-document\css\libcss\css_font_face_src_location_type(input_src)
+document.css\libcss\css_font_face_src_location_type(input_src)
 ```
 
 **C implementation:** [font_face.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-211)
@@ -4067,7 +4067,7 @@ static inline css_fixed css_int_to_fixed ( const int a )
 **Call shape [`css_int_to_fixed`](../document.lm2#L24403):**
 
 ```lm2
-document\css\libcss\css_int_to_fixed(input_a)
+document.css\libcss\css_int_to_fixed(input_a)
 ```
 
 **Implementation in header:** [fpmath.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-81) · [LMX adapter: document.lm2:24398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24398)
@@ -4104,7 +4104,7 @@ css_error css_libcss_node_data_handler ( css_select_handler * handler , css_node
 **Call shape [`css_libcss_node_data_handler`](../document.lm2#L25341):**
 
 ```lm2
-document\css\libcss\css_libcss_node_data_handler(input_handler input_action input_pw input_node input_clone_node input_libcss_node_data)
+document.css\libcss\css_libcss_node_data_handler(input_handler input_action input_pw input_node input_clone_node input_libcss_node_data)
 ```
 
 <details>
@@ -4158,7 +4158,7 @@ static inline css_fixed css_multiply_fixed ( const css_fixed x , const css_fixed
 **Call shape [`css_multiply_fixed`](../document.lm2#L24377):**
 
 ```lm2
-document\css\libcss\css_multiply_fixed(input_x input_y)
+document.css\libcss\css_multiply_fixed(input_x input_y)
 ```
 
 **Implementation in header:** [fpmath.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-68) · [LMX adapter: document.lm2:24359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24359)
@@ -4190,7 +4190,7 @@ static inline css_fixed css_round_fixed ( css_fixed value )
 **Call shape [`css_round_fixed`](../document.lm2#L24427):**
 
 ```lm2
-document\css\libcss\css_round_fixed(input_value)
+document.css\libcss\css_round_fixed(input_value)
 ```
 
 <a id="worked-capi_a6202453d30e45bb"></a>
@@ -4200,10 +4200,10 @@ Collect the inputs of `css_round_fixed` in one method description.
 
 ```lm2
 ReadCssRoundFixed:
-    givenValue :document\css\libcss\css_fixed
-    return: document\css\libcss\css_fixed
+    givenValue :document.css\libcss\css_fixed
+    return: document.css\libcss\css_fixed
     run:
-        return: document\css\libcss\css_round_fixed(givenValue)
+        return: document.css\libcss\css_round_fixed(givenValue)
 ```
 
 Calling `run` yields a `css_fixed` value that another method of the same input type can receive.
@@ -4247,7 +4247,7 @@ css_error css_select_ctx_append_sheet ( css_select_ctx * ctx , const css_stylesh
 **Call shape [`css_select_ctx_append_sheet`](../document.lm2#L25254):**
 
 ```lm2
-document\css\libcss\css_select_ctx_append_sheet(input_ctx input_sheet input_origin input_media)
+document.css\libcss\css_select_ctx_append_sheet(input_ctx input_sheet input_origin input_media)
 ```
 
 **C implementation:** [select.c:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-309)
@@ -4280,7 +4280,7 @@ css_error css_select_ctx_count_sheets ( css_select_ctx * ctx , uint32_t * count 
 **Call shape [`css_select_ctx_count_sheets`](../document.lm2#L25306):**
 
 ```lm2
-document\css\libcss\css_select_ctx_count_sheets(input_ctx input_count)
+document.css\libcss\css_select_ctx_count_sheets(input_ctx input_count)
 ```
 
 **C implementation:** [select.c:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-428)
@@ -4312,7 +4312,7 @@ css_error css_select_ctx_create ( css_select_ctx * * result )
 **Call shape [`css_select_ctx_create`](../document.lm2#L25858):**
 
 ```lm2
-document\css\libcss\css_select_ctx_create(input_result)
+document.css\libcss\css_select_ctx_create(input_result)
 ```
 
 <a id="worked-capi_515eca50da17d0ac"></a>
@@ -4321,7 +4321,7 @@ document\css\libcss\css_select_ctx_create(input_result)
 Call `css_select_ctx_create` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :document\css\libcss\css_error document\css\libcss\css_select_ctx_create(givenResult)
+observed :document.css\libcss\css_error document.css\libcss\css_select_ctx_create(givenResult)
 matched :int (observed = expectedStatus)
 ```
 
@@ -4356,7 +4356,7 @@ css_error css_select_ctx_destroy ( css_select_ctx * ctx )
 **Call shape [`css_select_ctx_destroy`](../document.lm2#L25790):**
 
 ```lm2
-document\css\libcss\css_select_ctx_destroy(input_ctx)
+document.css\libcss\css_select_ctx_destroy(input_ctx)
 ```
 
 **C implementation:** [select.c:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-276)
@@ -4390,7 +4390,7 @@ css_error css_select_ctx_get_sheet ( css_select_ctx * ctx , uint32_t index , con
 **Call shape [`css_select_ctx_get_sheet`](../document.lm2#L25322):**
 
 ```lm2
-document\css\libcss\css_select_ctx_get_sheet(input_ctx input_index input_sheet)
+document.css\libcss\css_select_ctx_get_sheet(input_ctx input_index input_sheet)
 ```
 
 **C implementation:** [select.c:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-446)
@@ -4426,7 +4426,7 @@ css_error css_select_ctx_insert_sheet ( css_select_ctx * ctx , const css_stylesh
 **Call shape [`css_select_ctx_insert_sheet`](../document.lm2#L25274):**
 
 ```lm2
-document\css\libcss\css_select_ctx_insert_sheet(input_ctx input_sheet input_index input_origin input_media)
+document.css\libcss\css_select_ctx_insert_sheet(input_ctx input_sheet input_index input_origin input_media)
 ```
 
 **C implementation:** [select.c:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-330)
@@ -4459,7 +4459,7 @@ css_error css_select_ctx_remove_sheet ( css_select_ctx * ctx , const css_stylesh
 **Call shape [`css_select_ctx_remove_sheet`](../document.lm2#L25236):**
 
 ```lm2
-document\css\libcss\css_select_ctx_remove_sheet(input_ctx input_sheet)
+document.css\libcss\css_select_ctx_remove_sheet(input_ctx input_sheet)
 ```
 
 **C implementation:** [select.c:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-394)
@@ -4494,7 +4494,7 @@ css_error css_select_default_style ( css_select_ctx * ctx , css_select_handler *
 **Call shape [`css_select_default_style`](../document.lm2#L25292):**
 
 ```lm2
-document\css\libcss\css_select_default_style(input_ctx input_handler input_pw input_style)
+document.css\libcss\css_select_default_style(input_ctx input_handler input_pw input_style)
 ```
 
 **C implementation:** [select.c:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-507)
@@ -4530,7 +4530,7 @@ css_error css_select_font_faces ( css_select_ctx * ctx , const css_media * media
 **Call shape [`css_select_font_faces`](../document.lm2#L25222):**
 
 ```lm2
-document\css\libcss\css_select_font_faces(input_ctx input_media input_unit_ctx input_font_family input_result)
+document.css\libcss\css_select_font_faces(input_ctx input_media input_unit_ctx input_font_family input_result)
 ```
 
 **C implementation:** [select.c:1567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-1567)
@@ -4562,7 +4562,7 @@ css_error css_select_font_faces_results_destroy ( css_select_font_faces_results 
 **Call shape [`css_select_font_faces_results_destroy`](../document.lm2#L25802):**
 
 ```lm2
-document\css\libcss\css_select_font_faces_results_destroy(input_results)
+document.css\libcss\css_select_font_faces_results_destroy(input_results)
 ```
 
 <a id="worked-capi_a40eaf1db7860b35"></a>
@@ -4571,7 +4571,7 @@ document\css\libcss\css_select_font_faces_results_destroy(input_results)
 Call `css_select_font_faces_results_destroy` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :document\css\libcss\css_error document\css\libcss\css_select_font_faces_results_destroy(results)
+observed :document.css\libcss\css_error document.css\libcss\css_select_font_faces_results_destroy(results)
 matched :int (observed = expectedStatus)
 ```
 
@@ -4606,7 +4606,7 @@ css_error css_select_results_destroy ( css_select_results * results )
 **Call shape [`css_select_results_destroy`](../document.lm2#L25814):**
 
 ```lm2
-document\css\libcss\css_select_results_destroy(input_results)
+document.css\libcss\css_select_results_destroy(input_results)
 ```
 
 **C implementation:** [select.c:1540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-1540)
@@ -4654,7 +4654,7 @@ update the fully computed style for a node when layout changes.
 **Call shape [`css_select_style`](../document.lm2#L25202):**
 
 ```lm2
-document\css\libcss\css_select_style(input_ctx input_node input_unit_ctx input_media input_inline_style input_handler input_pw input_result)
+document.css\libcss\css_select_style(input_ctx input_node input_unit_ctx input_media input_inline_style input_handler input_pw input_result)
 ```
 
 **C implementation:** [select.c:1255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-1255)
@@ -4688,7 +4688,7 @@ css_error css_stylesheet_append_data ( css_stylesheet * sheet , const uint8_t * 
 **Call shape [`css_stylesheet_append_data`](../document.lm2#L25384):**
 
 ```lm2
-document\css\libcss\css_stylesheet_append_data(input_sheet input_data input_len)
+document.css\libcss\css_stylesheet_append_data(input_sheet input_data input_len)
 ```
 
 **C implementation:** [stylesheet.c:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-314)
@@ -4713,8 +4713,8 @@ CssStylesheet:
         text :[]char "h1 { color: red; font-size: 20px; }\0"
         CssNative\Parameters: options
         Standard\memset(@options, 0, sizeof(options))
-        sheet :@document\css\libcss\css_stylesheet
-        context :@document\css\libcss\css_select_ctx
+        sheet :@document.css\libcss\css_stylesheet
+        context :@document.css\libcss\css_select_ctx
         size_t: before after
         count :uint32_t
         options\params_version := CssNative\CSS_STYLESHEET_PARAMS_VERSION_1()
@@ -4722,19 +4722,19 @@ CssStylesheet:
         options\charset := "UTF-8"
         options\url := "fixture.css"
         options\resolve := CssNative\resolveUrlCallback()
-        Standard\assert(document\css\css_stylesheet_create(@options, @sheet) = CssNative\CSS_OK())
-        Standard\assert(document\css\css_stylesheet_size(sheet, @before) = CssNative\CSS_OK())
-        status :document\css\libcss\css_error document\css\css_stylesheet_append_data(sheet, (cast: (const: @uint8_t) @text[0]), Standard\strlen(@text[0]))
+        Standard\assert(document.css\css_stylesheet_create(@options, @sheet) = CssNative\CSS_OK())
+        Standard\assert(document.css\css_stylesheet_size(sheet, @before) = CssNative\CSS_OK())
+        status :document.css\libcss\css_error document.css\css_stylesheet_append_data(sheet, (cast: (const: @uint8_t) @text[0]), Standard\strlen(@text[0]))
         Standard\assert(status = CssNative\CSS_OK() || status = CssNative\CSS_NEEDDATA())
-        Standard\assert(document\css\css_stylesheet_data_done(sheet) = CssNative\CSS_OK())
-        Standard\assert(document\css\css_stylesheet_size(sheet, @after) = CssNative\CSS_OK() && after > before)
-        Standard\assert(document\css\css_select_ctx_create(@context) = CssNative\CSS_OK())
-        Standard\assert(document\css\css_select_ctx_append_sheet(context, sheet, CssNative\CSS_ORIGIN_AUTHOR(), 0) = CssNative\CSS_OK())
-        Standard\assert(document\css\css_select_ctx_count_sheets(context, @count) = CssNative\CSS_OK() && count = 1)
-        Standard\assert(document\css\css_select_ctx_remove_sheet(context, sheet) = CssNative\CSS_OK())
-        Standard\assert(document\css\css_select_ctx_count_sheets(context, @count) = CssNative\CSS_OK() && count = 0)
-        Standard\assert(document\css\css_select_ctx_destroy(context) = CssNative\CSS_OK())
-        Standard\assert(document\css\css_stylesheet_destroy(sheet) = CssNative\CSS_OK())
+        Standard\assert(document.css\css_stylesheet_data_done(sheet) = CssNative\CSS_OK())
+        Standard\assert(document.css\css_stylesheet_size(sheet, @after) = CssNative\CSS_OK() && after > before)
+        Standard\assert(document.css\css_select_ctx_create(@context) = CssNative\CSS_OK())
+        Standard\assert(document.css\css_select_ctx_append_sheet(context, sheet, CssNative\CSS_ORIGIN_AUTHOR(), 0) = CssNative\CSS_OK())
+        Standard\assert(document.css\css_select_ctx_count_sheets(context, @count) = CssNative\CSS_OK() && count = 1)
+        Standard\assert(document.css\css_select_ctx_remove_sheet(context, sheet) = CssNative\CSS_OK())
+        Standard\assert(document.css\css_select_ctx_count_sheets(context, @count) = CssNative\CSS_OK() && count = 0)
+        Standard\assert(document.css\css_select_ctx_destroy(context) = CssNative\CSS_OK())
+        Standard\assert(document.css\css_stylesheet_destroy(sheet) = CssNative\CSS_OK())
         Standard\puts("CSS rule parsed; cascade sheet count: 1 -> 0")
         return: 0
 ```
@@ -4769,7 +4769,7 @@ CSS_NOMEM on memory exhaustion
 **Call shape [`css_stylesheet_create`](../document.lm2#L25172):**
 
 ```lm2
-document\css\libcss\css_stylesheet_create(input_params input_stylesheet)
+document.css\libcss\css_stylesheet_create(input_params input_stylesheet)
 ```
 
 **C implementation:** [stylesheet.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-128)
@@ -4803,7 +4803,7 @@ appropriate error otherwise
 **Call shape [`css_stylesheet_data_done`](../document.lm2#L25839):**
 
 ```lm2
-document\css\libcss\css_stylesheet_data_done(input_sheet)
+document.css\libcss\css_stylesheet_data_done(input_sheet)
 ```
 
 **C implementation:** [stylesheet.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-334)
@@ -4835,7 +4835,7 @@ css_error css_stylesheet_destroy ( css_stylesheet * sheet )
 **Call shape [`css_stylesheet_destroy`](../document.lm2#L25846):**
 
 ```lm2
-document\css\libcss\css_stylesheet_destroy(input_sheet)
+document.css\libcss\css_stylesheet_destroy(input_sheet)
 ```
 
 **C implementation:** [stylesheet.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-255)
@@ -4868,7 +4868,7 @@ css_error css_stylesheet_get_disabled ( css_stylesheet * sheet , bool * disabled
 **Call shape [`css_stylesheet_get_disabled`](../document.lm2#L25439):**
 
 ```lm2
-document\css\libcss\css_stylesheet_get_disabled(input_sheet input_disabled)
+document.css\libcss\css_stylesheet_get_disabled(input_sheet input_disabled)
 ```
 
 **C implementation:** [stylesheet.c:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-557)
@@ -4901,7 +4901,7 @@ css_error css_stylesheet_get_language_level ( css_stylesheet * sheet , css_langu
 **Call shape [`css_stylesheet_get_language_level`](../document.lm2#L25412):**
 
 ```lm2
-document\css\libcss\css_stylesheet_get_language_level(input_sheet input_level)
+document.css\libcss\css_stylesheet_get_language_level(input_sheet input_level)
 ```
 
 **C implementation:** [stylesheet.c:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-470)
@@ -4934,7 +4934,7 @@ css_error css_stylesheet_get_title ( css_stylesheet * sheet , const char * * tit
 **Call shape [`css_stylesheet_get_title`](../document.lm2#L25355):**
 
 ```lm2
-document\css\libcss\css_stylesheet_get_title(input_sheet input_title)
+document.css\libcss\css_stylesheet_get_title(input_sheet input_title)
 ```
 
 **C implementation:** [stylesheet.c:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-505)
@@ -4967,7 +4967,7 @@ css_error css_stylesheet_get_url ( css_stylesheet * sheet , const char * * url )
 **Call shape [`css_stylesheet_get_url`](../document.lm2#L25368):**
 
 ```lm2
-document\css\libcss\css_stylesheet_get_url(input_sheet input_url)
+document.css\libcss\css_stylesheet_get_url(input_sheet input_url)
 ```
 
 **C implementation:** [stylesheet.c:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-488)
@@ -5014,7 +5014,7 @@ register an empty stylesheet with the parent in its place.
 **Call shape [`css_stylesheet_next_pending_import`](../document.lm2#L25473):**
 
 ```lm2
-document\css\libcss\css_stylesheet_next_pending_import(input_parent input_url)
+document.css\libcss\css_stylesheet_next_pending_import(input_parent input_url)
 ```
 
 **C implementation:** [stylesheet.c:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-400)
@@ -5047,7 +5047,7 @@ css_error css_stylesheet_quirks_allowed ( css_stylesheet * sheet , bool * allowe
 **Call shape [`css_stylesheet_quirks_allowed`](../document.lm2#L25426):**
 
 ```lm2
-document\css\libcss\css_stylesheet_quirks_allowed(input_sheet input_allowed)
+document.css\libcss\css_stylesheet_quirks_allowed(input_sheet input_allowed)
 ```
 
 **C implementation:** [stylesheet.c:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-522)
@@ -5084,7 +5084,7 @@ Ownership of the imported stylesheet is retained by the client.
 **Call shape [`css_stylesheet_register_import`](../document.lm2#L25828):**
 
 ```lm2
-document\css\libcss\css_stylesheet_register_import(input_parent input_child)
+document.css\libcss\css_stylesheet_register_import(input_parent input_child)
 ```
 
 **C implementation:** [stylesheet.c:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-437)
@@ -5117,7 +5117,7 @@ css_error css_stylesheet_set_disabled ( css_stylesheet * sheet , bool disabled )
 **Call shape [`css_stylesheet_set_disabled`](../document.lm2#L25398):**
 
 ```lm2
-document\css\libcss\css_stylesheet_set_disabled(input_sheet input_disabled)
+document.css\libcss\css_stylesheet_set_disabled(input_sheet input_disabled)
 ```
 
 **C implementation:** [stylesheet.c:574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-574)
@@ -5150,7 +5150,7 @@ css_error css_stylesheet_size ( css_stylesheet * sheet , size_t * size )
 **Call shape [`css_stylesheet_size`](../document.lm2#L25487):**
 
 ```lm2
-document\css\libcss\css_stylesheet_size(input_sheet input_size)
+document.css\libcss\css_stylesheet_size(input_sheet input_size)
 ```
 
 <a id="worked-capi_722bc72dad943bde"></a>
@@ -5159,7 +5159,7 @@ document\css\libcss\css_stylesheet_size(input_sheet input_size)
 Call `css_stylesheet_size` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :document\css\libcss\css_error document\css\libcss\css_stylesheet_size(sheet size)
+observed :document.css\libcss\css_error document.css\libcss\css_stylesheet_size(sheet size)
 matched :int (observed = expectedStatus)
 ```
 
@@ -5203,7 +5203,7 @@ css_error css_stylesheet_used_quirks ( css_stylesheet * sheet , bool * quirks )
 **Call shape [`css_stylesheet_used_quirks`](../document.lm2#L25452):**
 
 ```lm2
-document\css\libcss\css_stylesheet_used_quirks(input_sheet input_quirks)
+document.css\libcss\css_stylesheet_used_quirks(input_sheet input_quirks)
 ```
 
 **C implementation:** [stylesheet.c:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-540)
@@ -5234,7 +5234,7 @@ static inline css_fixed css_subtract_fixed ( const css_fixed x , const css_fixed
 **Call shape [`css_subtract_fixed`](../document.lm2#L24383):**
 
 ```lm2
-document\css\libcss\css_subtract_fixed(input_x input_y)
+document.css\libcss\css_subtract_fixed(input_x input_y)
 ```
 
 **Implementation in header:** [fpmath.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-42) · [LMX adapter: document.lm2:24359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24359)
@@ -5267,7 +5267,7 @@ static inline css_fixed css_unit_css2device_px ( const css_fixed css_pixels , co
 **Call shape [`css_unit_css2device_px`](../document.lm2#L24343):**
 
 ```lm2
-document\css\libcss\css_unit_css2device_px(input_css_pixels input_device_dpi)
+document.css\libcss\css_unit_css2device_px(input_css_pixels input_device_dpi)
 ```
 
 **Implementation in header:** [unit.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-85) · [LMX adapter: document.lm2:24335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24335)
@@ -5300,7 +5300,7 @@ static inline css_fixed css_unit_device2css_px ( const css_fixed device_pixels ,
 **Call shape [`css_unit_device2css_px`](../document.lm2#L24355):**
 
 ```lm2
-document\css\libcss\css_unit_device2css_px(input_device_pixels input_device_dpi)
+document.css\libcss\css_unit_device2css_px(input_device_pixels input_device_dpi)
 ```
 
 **Implementation in header:** [unit.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-99) · [LMX adapter: document.lm2:24347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24347)
@@ -5335,7 +5335,7 @@ css_fixed css_unit_font_size_len2pt ( const css_computed_style * style , const c
 **Call shape [`css_unit_font_size_len2pt`](../document.lm2#L24496):**
 
 ```lm2
-document\css\libcss\css_unit_font_size_len2pt(input_style input_ctx input_length input_unit)
+document.css\libcss\css_unit_font_size_len2pt(input_style input_ctx input_length input_unit)
 ```
 
 <details>
@@ -5377,7 +5377,7 @@ css_fixed css_unit_len2css_px ( const css_computed_style * style , const css_uni
 **Call shape [`css_unit_len2css_px`](../document.lm2#L24506):**
 
 ```lm2
-document\css\libcss\css_unit_len2css_px(input_style input_ctx input_length input_unit)
+document.css\libcss\css_unit_len2css_px(input_style input_ctx input_length input_unit)
 ```
 
 <details>
@@ -5419,7 +5419,7 @@ css_fixed css_unit_len2device_px ( const css_computed_style * style , const css_
 **Call shape [`css_unit_len2device_px`](../document.lm2#L24516):**
 
 ```lm2
-document\css\libcss\css_unit_len2device_px(input_style input_ctx input_length input_unit)
+document.css\libcss\css_unit_len2device_px(input_style input_ctx input_length input_unit)
 ```
 
 <details>

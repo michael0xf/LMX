@@ -20,8 +20,8 @@ Choose the representation that fits the task: geographic coordinates, grid cells
 
 ## Related groups
 
-- [Intersections and collisions](geo-collision.en.md) — `geo\collision`.
-- [Tessellation](geo-tessellation.en.md) — `geo\tessellation`.
+- [Intersections and collisions](geo-collision.en.md) — `geo.collision`.
+- [Tessellation](geo-tessellation.en.md) — `geo.tessellation`.
 
 ## Contents
 
@@ -45,7 +45,7 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 | `plat2`, `plon2`, `pazi2`, `ps12`, `pm12`, `pM12`, `pM21`, `pS12` | Output coordinates/azimuth, distance and reduced length in meters, geodesic scales and area in m². |
 | `pA`, `pP` | Output area in m² and perimeter in meters. |
 
-- [`geo\radsToDegs`](../../docs/core_catalog/bindings/geo.lm2#L2716)
+- [`geo.radsToDegs`](../../docs/core_catalog/bindings/geo.lm2#L2716)
 
   **Upstream usage excerpt:**
 
@@ -70,7 +70,7 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
   **Call shape [`radsToDegs`](../../docs/core_catalog/bindings/geo.lm2#L2716):**
 
   ```lm2
-  geo\h3\radsToDegs(input_radians)
+  geo.h3\radsToDegs(input_radians)
   ```
 
   <a id="worked-capi_18a4a69943cea89d"></a>
@@ -79,7 +79,7 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
   Convert latitude from radians to degrees for a map label.
 
   ```lm2
-  double: latitude := 0.785398163397, degrees := geo\h3\radsToDegs(latitude)
+  double: latitude := 0.785398163397, degrees := geo.h3\radsToDegs(latitude)
   ```
 
   The result is approximately 45° north.
@@ -94,7 +94,7 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\degsToRads`](../../docs/core_catalog/bindings/geo.lm2#L2707)
+- [`geo.degsToRads`](../../docs/core_catalog/bindings/geo.lm2#L2707)
 
   **Upstream usage excerpt:**
 
@@ -119,7 +119,7 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
   **Call shape [`degsToRads`](../../docs/core_catalog/bindings/geo.lm2#L2707):**
 
   ```lm2
-  geo\h3\degsToRads(input_degrees)
+  geo.h3\degsToRads(input_degrees)
   ```
 
   **C implementation:** [latLng.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=en#line-101)
@@ -132,7 +132,7 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\cellToLatLng`](../../docs/core_catalog/bindings/geo.lm2#L3060)
+- [`geo.cellToLatLng`](../../docs/core_catalog/bindings/geo.lm2#L3060)
 
   **Upstream usage excerpt:**
 
@@ -156,7 +156,7 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
   **Call shape [`cellToLatLng`](../../docs/core_catalog/bindings/geo.lm2#L3060):**
 
   ```lm2
-  geo\h3\cellToLatLng(input_h3 input_g)
+  geo.h3\cellToLatLng(input_h3 input_g)
   ```
 
   **C implementation:** [h3Index.c:1195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-1195)
@@ -169,7 +169,7 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\geod_direct`](../../docs/core_catalog/bindings/geo.lm2#L2040)
+- [`geo.geod_direct`](../../docs/core_catalog/bindings/geo.lm2#L2040)
 
   Solve the direct geodesic problem.
 
@@ -186,7 +186,7 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
   **Call shape [`geod_direct`](../../docs/core_catalog/bindings/geo.lm2#L2040):**
 
   ```lm2
-  geo\geodesic\geod_direct(input_g input_lat1 input_lon1 input_azi1 input_s12 input_plat2 input_plon2 input_pazi2)
+  geo.geodesic\geod_direct(input_g input_lat1 input_lon1 input_azi1 input_s12 input_plat2 input_plon2 input_pazi2)
   ```
 
   <details>
@@ -220,14 +220,14 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
-- [`geo\geod_directline`](../../docs/core_catalog/bindings/geo.lm2#L2336)
+- [`geo.geod_directline`](../../docs/core_catalog/bindings/geo.lm2#L2336)
 
   Initialize a geod_geodesicline object in terms of the direct geodesic problem.
 
   **Call shape [`geod_directline`](../../docs/core_catalog/bindings/geo.lm2#L2336):**
 
   ```lm2
-  geo\geodesic\geod_directline(input_l input_g input_lat1 input_lon1 input_azi1 input_s12 input_caps)
+  geo.geodesic\geod_directline(input_l input_g input_lat1 input_lon1 input_azi1 input_s12 input_caps)
   ```
 
   **C implementation:** [geodesic.c:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-438)
@@ -240,7 +240,7 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
-- [`geo\geod_gendirect`](../../docs/core_catalog/bindings/geo.lm2#L2115)
+- [`geo.geod_gendirect`](../../docs/core_catalog/bindings/geo.lm2#L2115)
 
   The general direct geodesic problem.
 
@@ -249,7 +249,7 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
   **Call shape [`geod_gendirect`](../../docs/core_catalog/bindings/geo.lm2#L2115):**
 
   ```lm2
-  geo\geodesic\geod_gendirect(input_g input_lat1 input_lon1 input_azi1 input_flags input_s12_a12 input_plat2 input_plon2 input_pazi2 input_ps12 input_pm12 input_pM12 input_pM21 input_pS12)
+  geo.geodesic\geod_gendirect(input_g input_lat1 input_lon1 input_azi1 input_flags input_s12_a12 input_plat2 input_plon2 input_pazi2 input_ps12 input_pm12 input_pM12 input_pM21 input_pS12)
   ```
 
   <details>
@@ -278,14 +278,14 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
-- [`geo\geod_gendirectline`](../../docs/core_catalog/bindings/geo.lm2#L2388)
+- [`geo.geod_gendirectline`](../../docs/core_catalog/bindings/geo.lm2#L2388)
 
   Initialize a geod_geodesicline object in terms of the direct geodesic problem specified in terms of either distance or arc length.
 
   **Call shape [`geod_gendirectline`](../../docs/core_catalog/bindings/geo.lm2#L2388):**
 
   ```lm2
-  geo\geodesic\geod_gendirectline(input_l input_g input_lat1 input_lon1 input_azi1 input_flags input_s12_a12 input_caps)
+  geo.geodesic\geod_gendirectline(input_l input_g input_lat1 input_lon1 input_azi1 input_flags input_s12_a12 input_caps)
   ```
 
   **C implementation:** [geodesic.c:429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-429)
@@ -298,7 +298,7 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
-- [`geo\geod_geninverse`](../../docs/core_catalog/bindings/geo.lm2#L2084)
+- [`geo.geod_geninverse`](../../docs/core_catalog/bindings/geo.lm2#L2084)
 
   The general inverse geodesic calculation.
 
@@ -307,7 +307,7 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
   **Call shape [`geod_geninverse`](../../docs/core_catalog/bindings/geo.lm2#L2084):**
 
   ```lm2
-  geo\geodesic\geod_geninverse(input_g input_lat1 input_lon1 input_lat2 input_lon2 input_ps12 input_pazi1 input_pazi2 input_pm12 input_pM12 input_pM21 input_pS12)
+  geo.geodesic\geod_geninverse(input_g input_lat1 input_lon1 input_lat2 input_lon2 input_ps12 input_pazi1 input_pazi2 input_pm12 input_pM12 input_pM21 input_pS12)
   ```
 
   <details>
@@ -331,7 +331,7 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
-- [`geo\geod_genposition`](../../docs/core_catalog/bindings/geo.lm2#L2283)
+- [`geo.geod_genposition`](../../docs/core_catalog/bindings/geo.lm2#L2283)
 
   The general position function.
 
@@ -357,7 +357,7 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
   **Call shape [`geod_genposition`](../../docs/core_catalog/bindings/geo.lm2#L2283):**
 
   ```lm2
-  geo\geodesic\geod_genposition(input_l input_flags input_s12_a12 input_plat2 input_plon2 input_pazi2 input_ps12 input_pm12 input_pM12 input_pM21 input_pS12)
+  geo.geodesic\geod_genposition(input_l input_flags input_s12_a12 input_plat2 input_plon2 input_pazi2 input_ps12 input_pm12 input_pM12 input_pM21 input_pS12)
   ```
 
   <details>
@@ -393,14 +393,14 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
-- [`geo\geod_gensetdistance`](../../docs/core_catalog/bindings/geo.lm2#L2428)
+- [`geo.geod_gensetdistance`](../../docs/core_catalog/bindings/geo.lm2#L2428)
 
   Specify position of point 3 in terms of either distance or arc length.
 
   **Call shape [`geod_gensetdistance`](../../docs/core_catalog/bindings/geo.lm2#L2428):**
 
   ```lm2
-  geo\geodesic\geod_gensetdistance(input_l input_flags input_s13_a13)
+  geo.geodesic\geod_gensetdistance(input_l input_flags input_s13_a13)
   ```
 
   **C implementation:** [geodesic.c:655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-655)
@@ -413,7 +413,7 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
-- [`geo\geod_init`](../../docs/core_catalog/bindings/geo.lm2#L2297)
+- [`geo.geod_init`](../../docs/core_catalog/bindings/geo.lm2#L2297)
 
   Initialize a geod_geodesic object.
 
@@ -439,7 +439,7 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
   **Call shape [`geod_init`](../../docs/core_catalog/bindings/geo.lm2#L2297):**
 
   ```lm2
-  geo\geodesic\geod_init(input_g input_a input_f)
+  geo.geodesic\geod_init(input_g input_a input_f)
   ```
 
   **C implementation:** [geodesic.c:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-302)
@@ -452,7 +452,7 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
-- [`geo\geod_inverse`](../../docs/core_catalog/bindings/geo.lm2#L2059)
+- [`geo.geod_inverse`](../../docs/core_catalog/bindings/geo.lm2#L2059)
 
   Solve the inverse geodesic problem.
 
@@ -469,7 +469,7 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
   **Call shape [`geod_inverse`](../../docs/core_catalog/bindings/geo.lm2#L2059):**
 
   ```lm2
-  geo\geodesic\geod_inverse(input_g input_lat1 input_lon1 input_lat2 input_lon2 input_ps12 input_pazi1 input_pazi2)
+  geo.geodesic\geod_inverse(input_g input_lat1 input_lon1 input_lat2 input_lon2 input_ps12 input_pazi1 input_pazi2)
   ```
 
   <details>
@@ -518,20 +518,20 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
   GeodesicEquatorRoundtrip:
       return: int
       run:
-          earth :geo\geodesic\struct_geod_geodesic
+          earth :geo.geodesic\struct_geod_geodesic
           double:
               distance := 0.0
               bearing := 0.0
               endBearing := 0.0
               latitude := 0.0
               longitude := 0.0
-          geo\geod_init(@earth 6378137.0 1.0 / 298.257223563)
-          geo\geod_inverse(@earth 0.0 0.0 0.0 1.0 @distance @bearing @endBearing)
-          Standard\assert(math\fabs(distance - 111319.49079327357) < 1e-6)
-          Standard\assert(math\fabs(bearing - 90.0) < 1e-12)
-          geo\geod_direct(@earth 0.0 0.0 bearing distance @latitude @longitude @endBearing)
-          Standard\assert(math\fabs(latitude) < 1e-12)
-          Standard\assert(math\fabs(longitude - 1.0) < 1e-12)
+          geo.geod_init(@earth 6378137.0 1.0 / 298.257223563)
+          geo.geod_inverse(@earth 0.0 0.0 0.0 1.0 @distance @bearing @endBearing)
+          Standard\assert(math.fabs(distance - 111319.49079327357) < 1e-6)
+          Standard\assert(math.fabs(bearing - 90.0) < 1e-12)
+          geo.geod_direct(@earth 0.0 0.0 bearing distance @latitude @longitude @endBearing)
+          Standard\assert(math.fabs(latitude) < 1e-12)
+          Standard\assert(math.fabs(longitude - 1.0) < 1e-12)
           Standard\puts("equatorial distance = 111319.491 m; endpoint = (0, 1)")
           return: 0
   ```
@@ -540,14 +540,14 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-equator-roundtrip.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-equator-roundtrip.lm3&lang=en&ref=main#line-1)
 
-- [`geo\geod_inverseline`](../../docs/core_catalog/bindings/geo.lm2#L2359)
+- [`geo.geod_inverseline`](../../docs/core_catalog/bindings/geo.lm2#L2359)
 
   Initialize a geod_geodesicline object in terms of the inverse geodesic problem.
 
   **Call shape [`geod_inverseline`](../../docs/core_catalog/bindings/geo.lm2#L2359):**
 
   ```lm2
-  geo\geodesic\geod_inverseline(input_l input_g input_lat1 input_lon1 input_lat2 input_lon2 input_caps)
+  geo.geodesic\geod_inverseline(input_l input_g input_lat1 input_lon1 input_lat2 input_lon2 input_caps)
   ```
 
   **C implementation:** [geodesic.c:1068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-1068)
@@ -560,14 +560,14 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
-- [`geo\geod_lineinit`](../../docs/core_catalog/bindings/geo.lm2#L2409)
+- [`geo.geod_lineinit`](../../docs/core_catalog/bindings/geo.lm2#L2409)
 
   Initialize a geod_geodesicline object.
 
   **Call shape [`geod_lineinit`](../../docs/core_catalog/bindings/geo.lm2#L2409):**
 
   ```lm2
-  geo\geodesic\geod_lineinit(input_l input_g input_lat1 input_lon1 input_azi1 input_caps)
+  geo.geodesic\geod_lineinit(input_l input_g input_lat1 input_lon1 input_azi1 input_caps)
   ```
 
   <details>
@@ -611,14 +611,14 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
-- [`geo\geod_polygon_addedge`](../../docs/core_catalog/bindings/geo.lm2#L2214)
+- [`geo.geod_polygon_addedge`](../../docs/core_catalog/bindings/geo.lm2#L2214)
 
   Add an edge to the polygon or polyline.
 
   **Call shape [`geod_polygon_addedge`](../../docs/core_catalog/bindings/geo.lm2#L2214):**
 
   ```lm2
-  geo\geodesic\geod_polygon_addedge(input_g input_p input_azi input_s)
+  geo.geodesic\geod_polygon_addedge(input_g input_p input_azi input_s)
   ```
 
   <details>
@@ -643,7 +643,7 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
-- [`geo\geod_polygon_addpoint`](../../docs/core_catalog/bindings/geo.lm2#L2229)
+- [`geo.geod_polygon_addpoint`](../../docs/core_catalog/bindings/geo.lm2#L2229)
 
   Add a point to the polygon or polyline.
 
@@ -667,7 +667,7 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
   **Call shape [`geod_polygon_addpoint`](../../docs/core_catalog/bindings/geo.lm2#L2229):**
 
   ```lm2
-  geo\geodesic\geod_polygon_addpoint(input_g input_p input_lat input_lon)
+  geo.geodesic\geod_polygon_addpoint(input_g input_p input_lat input_lon)
   ```
 
   <details>
@@ -694,14 +694,14 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
-- [`geo\geod_polygon_clear`](../../docs/core_catalog/bindings/geo.lm2#L2460)
+- [`geo.geod_polygon_clear`](../../docs/core_catalog/bindings/geo.lm2#L2460)
 
   Clear the polygon, allowing a new polygon to be started.
 
   **Call shape [`geod_polygon_clear`](../../docs/core_catalog/bindings/geo.lm2#L2460):**
 
   ```lm2
-  geo\geodesic\geod_polygon_clear(input_p)
+  geo.geodesic\geod_polygon_clear(input_p)
   ```
 
   **C implementation:** [geodesic.c:1819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-1819)
@@ -714,7 +714,7 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
-- [`geo\geod_polygon_compute`](../../docs/core_catalog/bindings/geo.lm2#L2198)
+- [`geo.geod_polygon_compute`](../../docs/core_catalog/bindings/geo.lm2#L2198)
 
   Return the results for a polygon.
 
@@ -747,7 +747,7 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
   **Call shape [`geod_polygon_compute`](../../docs/core_catalog/bindings/geo.lm2#L2198):**
 
   ```lm2
-  geo\geodesic\geod_polygon_compute(input_g input_p input_reverse input_sign input_pA input_pP)
+  geo.geodesic\geod_polygon_compute(input_g input_p input_reverse input_sign input_pA input_pP)
   ```
 
   <details>
@@ -790,20 +790,20 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
           double:
               radius := 6371000.0
               pi := 3.14159265358979323846
-          sphere :geo\geodesic\struct_geod_geodesic
-          triangle :geo\geodesic\struct_geod_polygon
+          sphere :geo.geodesic\struct_geod_geodesic
+          triangle :geo.geodesic\struct_geod_polygon
           double:
               area := 0.0
               perimeter := 0.0
-          geo\geod_init(@sphere radius 0.0)
-          geo\geod_polygon_init(@triangle 0)
-          geo\geod_polygon_addpoint(@sphere @triangle 0.0 0.0)
-          geo\geod_polygon_addpoint(@sphere @triangle 0.0 90.0)
-          geo\geod_polygon_addpoint(@sphere @triangle 90.0 0.0)
-          vertices :geo\geodesic\unsigned_GEOD_DLL geo\geod_polygon_compute(@sphere @triangle 0 1 @area @perimeter)
+          geo.geod_init(@sphere radius 0.0)
+          geo.geod_polygon_init(@triangle 0)
+          geo.geod_polygon_addpoint(@sphere @triangle 0.0 0.0)
+          geo.geod_polygon_addpoint(@sphere @triangle 0.0 90.0)
+          geo.geod_polygon_addpoint(@sphere @triangle 90.0 0.0)
+          vertices :geo.geodesic\unsigned_GEOD_DLL geo.geod_polygon_compute(@sphere @triangle 0 1 @area @perimeter)
           Standard\assert(vertices = 3)
-          Standard\assert(math\fabs(area / (0.5 * pi * radius * radius) - 1.0) < 1e-12)
-          Standard\assert(math\fabs(perimeter / (1.5 * pi * radius) - 1.0) < 1e-12)
+          Standard\assert(math.fabs(area / (0.5 * pi * radius * radius) - 1.0) < 1e-12)
+          Standard\assert(math.fabs(perimeter / (1.5 * pi * radius) - 1.0) < 1e-12)
           Standard\puts("vertices = 3; area = pi*R^2/2; perimeter = 3*pi*R/2")
           return: 0
   ```
@@ -812,7 +812,7 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-spherical-triangle.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-spherical-triangle.lm3&lang=en&ref=main#line-1)
 
-- [`geo\geod_polygon_init`](../../docs/core_catalog/bindings/geo.lm2#L2448)
+- [`geo.geod_polygon_init`](../../docs/core_catalog/bindings/geo.lm2#L2448)
 
   Initialize a geod_polygon object.
 
@@ -839,7 +839,7 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
   **Call shape [`geod_polygon_init`](../../docs/core_catalog/bindings/geo.lm2#L2448):**
 
   ```lm2
-  geo\geodesic\geod_polygon_init(input_p input_polylinep)
+  geo.geodesic\geod_polygon_init(input_p input_polylinep)
   ```
 
   **C implementation:** [geodesic.c:1814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-1814)
@@ -852,7 +852,7 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
-- [`geo\geod_polygon_testedge`](../../docs/core_catalog/bindings/geo.lm2#L2143)
+- [`geo.geod_polygon_testedge`](../../docs/core_catalog/bindings/geo.lm2#L2143)
 
   Return the results assuming a tentative final test point is added via an azimuth and distance; however, the data for the test point is not saved. This lets you report a running result for the perimeter and area as the user moves the mouse cursor. Ordinary floating point arithmetic is used to accumulate the data for the test point; thus the area and perimeter returned are less accurate than if geod_polygon_addedge() and geod_polygon_compute() are used.
 
@@ -862,7 +862,7 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
   **Call shape [`geod_polygon_testedge`](../../docs/core_catalog/bindings/geo.lm2#L2143):**
 
   ```lm2
-  geo\geodesic\geod_polygon_testedge(input_g input_p input_azi input_s input_reverse input_sign input_pA input_pP)
+  geo.geodesic\geod_polygon_testedge(input_g input_p input_azi input_s input_reverse input_sign input_pA input_pP)
   ```
 
   **C implementation:** [geodesic.c:1932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-1932)
@@ -875,7 +875,7 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
-- [`geo\geod_polygon_testpoint`](../../docs/core_catalog/bindings/geo.lm2#L2171)
+- [`geo.geod_polygon_testpoint`](../../docs/core_catalog/bindings/geo.lm2#L2171)
 
   Return the results assuming a tentative final test point is added; however, the data for the test point is not saved. This lets you report a running result for the perimeter and area as the user moves the mouse cursor. Ordinary floating point arithmetic is used to accumulate the data for the test point; thus the area and perimeter returned are less accurate than if geod_polygon_addpoint() and geod_polygon_compute() are used.
 
@@ -884,7 +884,7 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
   **Call shape [`geod_polygon_testpoint`](../../docs/core_catalog/bindings/geo.lm2#L2171):**
 
   ```lm2
-  geo\geodesic\geod_polygon_testpoint(input_g input_p input_lat input_lon input_reverse input_sign input_pA input_pP)
+  geo.geodesic\geod_polygon_testpoint(input_g input_p input_lat input_lon input_reverse input_sign input_pA input_pP)
   ```
 
   <details>
@@ -905,7 +905,7 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
-- [`geo\geod_polygonarea`](../../docs/core_catalog/bindings/geo.lm2#L2020)
+- [`geo.geod_polygonarea`](../../docs/core_catalog/bindings/geo.lm2#L2020)
 
   A simple interface for computing the area of a geodesic polygon.
 
@@ -927,7 +927,7 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
   **Call shape [`geod_polygonarea`](../../docs/core_catalog/bindings/geo.lm2#L2020):**
 
   ```lm2
-  geo\geodesic\geod_polygonarea(input_g input_lats input_lons input_n input_pA input_pP)
+  geo.geodesic\geod_polygonarea(input_g input_lats input_lons input_n input_pA input_pP)
   ```
 
   <details>
@@ -956,7 +956,7 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
-- [`geo\geod_position`](../../docs/core_catalog/bindings/geo.lm2#L2248)
+- [`geo.geod_position`](../../docs/core_catalog/bindings/geo.lm2#L2248)
 
   Compute the position along a geod_geodesicline.
 
@@ -977,7 +977,7 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
   **Call shape [`geod_position`](../../docs/core_catalog/bindings/geo.lm2#L2248):**
 
   ```lm2
-  geo\geodesic\geod_position(input_l input_s12 input_plat2 input_plon2 input_pazi2)
+  geo.geodesic\geod_position(input_l input_s12 input_plat2 input_plon2 input_pazi2)
   ```
 
   <details>
@@ -1006,14 +1006,14 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
-- [`geo\geod_setdistance`](../../docs/core_catalog/bindings/geo.lm2#L2312)
+- [`geo.geod_setdistance`](../../docs/core_catalog/bindings/geo.lm2#L2312)
 
   Specify position of point 3 in terms of distance.
 
   **Call shape [`geod_setdistance`](../../docs/core_catalog/bindings/geo.lm2#L2312):**
 
   ```lm2
-  geo\geodesic\geod_setdistance(input_l input_s13)
+  geo.geodesic\geod_setdistance(input_l input_s13)
   ```
 
   **C implementation:** [geodesic.c:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-643)
@@ -1026,7 +1026,7 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
-- [`geo\latLngToCell`](../../docs/core_catalog/bindings/geo.lm2#L3442)
+- [`geo.latLngToCell`](../../docs/core_catalog/bindings/geo.lm2#L3442)
 
   **Upstream usage excerpt:**
 
@@ -1051,7 +1051,7 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
   **Call shape [`latLngToCell`](../../docs/core_catalog/bindings/geo.lm2#L3442):**
 
   ```lm2
-  geo\h3\latLngToCell(input_g input_res input_out)
+  geo.h3\latLngToCell(input_g input_res input_out)
   ```
 
   **C implementation:** [h3Index.c:1042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-1042)
@@ -1064,7 +1064,7 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\minmea_tocoord`](../../docs/core_catalog/bindings/geo.lm2#L3897)
+- [`geo.minmea_tocoord`](../../docs/core_catalog/bindings/geo.lm2#L3897)
 
   Convert a raw coordinate to a floating point DD.DDD... value. Returns NaN for "unknown" values.
 
@@ -1091,7 +1091,7 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
   **Call shape [`minmea_tocoord`](../../docs/core_catalog/bindings/geo.lm2#L3897):**
 
   ```lm2
-  geo\minmea\minmea_tocoord(input_f)
+  geo.minmea\minmea_tocoord(input_f)
   ```
 
   **Implementation in header:** [minmea.h:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-293) · [LMX adapter: geo.lm2:3890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3890)
@@ -1104,12 +1104,12 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
-- [`geo\vertexToLatLng`](../../docs/core_catalog/bindings/geo.lm2#L3071)
+- [`geo.vertexToLatLng`](../../docs/core_catalog/bindings/geo.lm2#L3071)
 
   **Call shape [`vertexToLatLng`](../../docs/core_catalog/bindings/geo.lm2#L3071):**
 
   ```lm2
-  geo\h3\vertexToLatLng(input_vertex input_point)
+  geo.h3\vertexToLatLng(input_vertex input_point)
   ```
 
   **C implementation:** [vertex.c:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fvertex.c&lang=en#line-364)
@@ -1132,7 +1132,7 @@ EquatorLatitude:
     return: double
     run:
         degrees :double 0.0
-        return: geo\h3\degsToRads(degrees)
+        return: geo.h3\degsToRads(degrees)
 ```
 
 A latitude of zero stays zero. Apply the same conversion to longitude when preparing the coordinate pair.
@@ -1150,16 +1150,16 @@ On a WGS84 model both points have latitude and longitude 0°. Supply storage for
 
 ```lm2
 SamePlace:
-    const: earth :@geo\geodesic\struct_geod_geodesic
+    const: earth :@geo.geodesic\struct_geod_geodesic
     @double: distance azimuthA azimuthB reducedLength scaleA scaleB area
-    return: geo\geodesic\double_GEOD_DLL
+    return: geo.geodesic\double_GEOD_DLL
     run:
         double:
             latA := 0.0
             lonA := 0.0
             latB := 0.0
             lonB := 0.0
-        return: geo\geodesic\geod_geninverse(earth latA lonA latB lonB distance azimuthA azimuthB reducedLength scaleA scaleB area)
+        return: geo.geodesic\geod_geninverse(earth latA lonA latB lonB distance azimuthA azimuthB reducedLength scaleA scaleB area)
 ```
 
 The returned arc length is 0°. The separate distance output is measured in metres and is also zero.
@@ -1183,7 +1183,7 @@ An R-tree selects objects by intersection of their bounding rectangles. Applicat
 | `pnShapeCount` | Destination for the number of matching shapes. |
 | `iter`, `udata` | Callback processing matching R-tree items and user data. |
 
-- [`geo\SHPTreeFindLikelyShapes`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_d3c56df7173035f8)
+- [`geo.SHPTreeFindLikelyShapes`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_d3c56df7173035f8)
 
   **Call form `SHPTreeFindLikelyShapes`:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
 
@@ -1197,7 +1197,7 @@ An R-tree selects objects by intersection of their bounding rectangles. Applicat
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\SHPSearchDiskTreeEx`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_1e152f7c09b5ebbe)
+- [`geo.SHPSearchDiskTreeEx`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_1e152f7c09b5ebbe)
 
   **Call form `SHPSearchDiskTreeEx`:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
 
@@ -1211,7 +1211,7 @@ An R-tree selects objects by intersection of their bounding rectangles. Applicat
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\SHPSearchDiskTree`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_f0a5bf44ffab8850)
+- [`geo.SHPSearchDiskTree`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_f0a5bf44ffab8850)
 
   **Call form `SHPSearchDiskTree`:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
 
@@ -1225,7 +1225,7 @@ An R-tree selects objects by intersection of their bounding rectangles. Applicat
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\SBNSearchDiskTreeInteger`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_791a9652eb0b7669)
+- [`geo.SBNSearchDiskTreeInteger`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_791a9652eb0b7669)
 
   **Call form `SBNSearchDiskTreeInteger`:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
 
@@ -1239,7 +1239,7 @@ An R-tree selects objects by intersection of their bounding rectangles. Applicat
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\SBNSearchDiskTree`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_f530265a350a0308)
+- [`geo.SBNSearchDiskTree`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_f530265a350a0308)
 
   **Call form `SBNSearchDiskTree`:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
 
@@ -1253,14 +1253,14 @@ An R-tree selects objects by intersection of their bounding rectangles. Applicat
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\rtree_search`](../../docs/core_catalog/bindings/geo.lm2#L4106)
+- [`geo.rtree_search`](../../docs/core_catalog/bindings/geo.lm2#L4106)
 
   rtree_search searches the rtree and iterates over each item that intersect the provided rectangle.
 
   **Call shape [`rtree_search`](../../docs/core_catalog/bindings/geo.lm2#L4106):**
 
   ```lm2
-  geo\rtree\rtree_search(input_tr input_min input_max input_iter input_udata)
+  geo.rtree\rtree_search(input_tr input_min input_max input_iter input_udata)
   ```
 
   <details>
@@ -1292,7 +1292,7 @@ An R-tree selects objects by intersection of their bounding rectangles. Applicat
   RectangleSearch:
       return: int
       run:
-          tree :@geo\rtree\struct_rtree geo\rtree_new()
+          tree :@geo.rtree\struct_rtree geo.rtree_new()
           Standard\assert(tree != 0)
           [2]double:
               amin := [0, 0]
@@ -1305,12 +1305,12 @@ An R-tree selects objects by intersection of their bounding rectangles. Applicat
               first := 7
               second := 9
           result :[2]int [0, 0]
-          Standard\assert(geo\rtree_insert(tree @amin[0] @amax[0] @first))
-          Standard\assert(geo\rtree_insert(tree @bmin[0] @bmax[0] @second))
-          Standard\assert(geo\rtree_count(tree) = 2)
-          geo\rtree_search(tree @qmin[0] @qmax[0] RtreeNative\collectMatchedIds() @result[0])
+          Standard\assert(geo.rtree_insert(tree @amin[0] @amax[0] @first))
+          Standard\assert(geo.rtree_insert(tree @bmin[0] @bmax[0] @second))
+          Standard\assert(geo.rtree_count(tree) = 2)
+          geo.rtree_search(tree @qmin[0] @qmax[0] RtreeNative\collectMatchedIds() @result[0])
           Standard\assert(result[0] = 1 && result[1] = 7)
-          geo\rtree_free(tree)
+          geo.rtree_free(tree)
           Standard\puts("R-tree: 2 objects; query matched ID 7")
           return: 0
   ```
@@ -1319,12 +1319,12 @@ An R-tree selects objects by intersection of their bounding rectangles. Applicat
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_rectangle_search.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_rectangle_search.lm3&lang=en&ref=main#line-1)
 
-- [`geo\SHPCheckBoundsOverlap`](../../docs/core_catalog/bindings/geo.lm2#L5076)
+- [`geo.SHPCheckBoundsOverlap`](../../docs/core_catalog/bindings/geo.lm2#L5076)
 
   **Call shape [`SHPCheckBoundsOverlap`](../../docs/core_catalog/bindings/geo.lm2#L5076):**
 
   ```lm2
-  geo\shapelib\SHPCheckBoundsOverlap(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+  geo.shapelib\SHPCheckBoundsOverlap(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   <a id="worked-capi_37a064636768b6f6"></a>
@@ -1334,7 +1334,7 @@ An R-tree selects objects by intersection of their bounding rectangles. Applicat
 
   ```lm2
   int:
-      observed := geo\shapelib\SHPCheckBoundsOverlap(inputDoublePtr1 inputDoublePtr2 inputDoublePtr3 inputDoublePtr4 inputInt5)
+      observed := geo.shapelib\SHPCheckBoundsOverlap(inputDoublePtr1 inputDoublePtr2 inputDoublePtr3 inputDoublePtr4 inputInt5)
       matches := observed = expected
   ```
 
@@ -1362,7 +1362,7 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 | `out`, `gb`, `originDestination`, `edges`, `size` | Destinations for boundaries, cell pairs, edges or required element count. |
 | `h3Set`, `numHexes` | Cell array and element count when reconstructing the set’s boundary. |
 
-- [`geo\cellToBoundary`](../../docs/core_catalog/bindings/geo.lm2#L2977)
+- [`geo.cellToBoundary`](../../docs/core_catalog/bindings/geo.lm2#L2977)
 
   **Upstream usage excerpt:**
 
@@ -1387,7 +1387,7 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
   **Call shape [`cellToBoundary`](../../docs/core_catalog/bindings/geo.lm2#L2977):**
 
   ```lm2
-  geo\h3\cellToBoundary(input_h3 input_gp)
+  geo.h3\cellToBoundary(input_h3 input_gp)
   ```
 
   **C implementation:** [h3Index.c:1211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-1211)
@@ -1400,7 +1400,7 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\cellsToDirectedEdge`](../../docs/core_catalog/bindings/geo.lm2#L2729)
+- [`geo.cellsToDirectedEdge`](../../docs/core_catalog/bindings/geo.lm2#L2729)
 
   **Upstream usage excerpt:**
 
@@ -1425,7 +1425,7 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
   **Call shape [`cellsToDirectedEdge`](../../docs/core_catalog/bindings/geo.lm2#L2729):**
 
   ```lm2
-  geo\h3\cellsToDirectedEdge(input_origin input_destination input_out)
+  geo.h3\cellsToDirectedEdge(input_origin input_destination input_out)
   ```
 
   **C implementation:** [directedEdge.c:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=en#line-132)
@@ -1438,12 +1438,12 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\cellsToLinkedMultiPolygon`](../../docs/core_catalog/bindings/geo.lm2#L3414)
+- [`geo.cellsToLinkedMultiPolygon`](../../docs/core_catalog/bindings/geo.lm2#L3414)
 
   **Call shape [`cellsToLinkedMultiPolygon`](../../docs/core_catalog/bindings/geo.lm2#L3414):**
 
   ```lm2
-  geo\h3\cellsToLinkedMultiPolygon(input_h3Set input_numHexes input_out)
+  geo.h3\cellsToLinkedMultiPolygon(input_h3Set input_numHexes input_out)
   ```
 
   **C implementation:** [algos.c:1193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=en#line-1193)
@@ -1456,12 +1456,12 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\destroyLinkedMultiPolygon`](../../docs/core_catalog/bindings/geo.lm2#L3476)
+- [`geo.destroyLinkedMultiPolygon`](../../docs/core_catalog/bindings/geo.lm2#L3476)
 
   **Call shape [`destroyLinkedMultiPolygon`](../../docs/core_catalog/bindings/geo.lm2#L3476):**
 
   ```lm2
-  geo\h3\destroyLinkedMultiPolygon(input_polygon)
+  geo.h3\destroyLinkedMultiPolygon(input_polygon)
   ```
 
   **C implementation:** [linkedGeo.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlinkedGeo.c&lang=en#line-112)
@@ -1474,7 +1474,7 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\directedEdgeToBoundary`](../../docs/core_catalog/bindings/geo.lm2#L2966)
+- [`geo.directedEdgeToBoundary`](../../docs/core_catalog/bindings/geo.lm2#L2966)
 
   **Upstream usage excerpt:**
 
@@ -1499,7 +1499,7 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
   **Call shape [`directedEdgeToBoundary`](../../docs/core_catalog/bindings/geo.lm2#L2966):**
 
   ```lm2
-  geo\h3\directedEdgeToBoundary(input_edge input_gb)
+  geo.h3\directedEdgeToBoundary(input_edge input_gb)
   ```
 
   **C implementation:** [directedEdge.c:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=en#line-258)
@@ -1512,12 +1512,12 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\directedEdgeToCells`](../../docs/core_catalog/bindings/geo.lm2#L2990)
+- [`geo.directedEdgeToCells`](../../docs/core_catalog/bindings/geo.lm2#L2990)
 
   **Call shape [`directedEdgeToCells`](../../docs/core_catalog/bindings/geo.lm2#L2990):**
 
   ```lm2
-  geo\h3\directedEdgeToCells(input_edge input_originDestination)
+  geo.h3\directedEdgeToCells(input_edge input_originDestination)
   ```
 
   **C implementation:** [directedEdge.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=en#line-214)
@@ -1530,12 +1530,12 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\getDirectedEdgeDestination`](../../docs/core_catalog/bindings/geo.lm2#L3001)
+- [`geo.getDirectedEdgeDestination`](../../docs/core_catalog/bindings/geo.lm2#L3001)
 
   **Call shape [`getDirectedEdgeDestination`](../../docs/core_catalog/bindings/geo.lm2#L3001):**
 
   ```lm2
-  geo\h3\getDirectedEdgeDestination(input_edge input_out)
+  geo.h3\getDirectedEdgeDestination(input_edge input_out)
   ```
 
   **C implementation:** [directedEdge.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=en#line-172)
@@ -1548,12 +1548,12 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\getDirectedEdgeOrigin`](../../docs/core_catalog/bindings/geo.lm2#L3007)
+- [`geo.getDirectedEdgeOrigin`](../../docs/core_catalog/bindings/geo.lm2#L3007)
 
   **Call shape [`getDirectedEdgeOrigin`](../../docs/core_catalog/bindings/geo.lm2#L3007):**
 
   ```lm2
-  geo\h3\getDirectedEdgeOrigin(input_edge input_out)
+  geo.h3\getDirectedEdgeOrigin(input_edge input_out)
   ```
 
   **C implementation:** [directedEdge.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=en#line-156)
@@ -1566,12 +1566,12 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\greatCircleDistanceKm`](../../docs/core_catalog/bindings/geo.lm2#L3487)
+- [`geo.greatCircleDistanceKm`](../../docs/core_catalog/bindings/geo.lm2#L3487)
 
   **Call shape [`greatCircleDistanceKm`](../../docs/core_catalog/bindings/geo.lm2#L3487):**
 
   ```lm2
-  geo\h3\greatCircleDistanceKm(input_a input_b)
+  geo.h3\greatCircleDistanceKm(input_a input_b)
   ```
 
   **C implementation:** [latLng.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=en#line-199)
@@ -1584,12 +1584,12 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\greatCircleDistanceM`](../../docs/core_catalog/bindings/geo.lm2#L3493)
+- [`geo.greatCircleDistanceM`](../../docs/core_catalog/bindings/geo.lm2#L3493)
 
   **Call shape [`greatCircleDistanceM`](../../docs/core_catalog/bindings/geo.lm2#L3493):**
 
   ```lm2
-  geo\h3\greatCircleDistanceM(input_a input_b)
+  geo.h3\greatCircleDistanceM(input_a input_b)
   ```
 
   **C implementation:** [latLng.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=en#line-211)
@@ -1602,12 +1602,12 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\greatCircleDistanceRads`](../../docs/core_catalog/bindings/geo.lm2#L3499)
+- [`geo.greatCircleDistanceRads`](../../docs/core_catalog/bindings/geo.lm2#L3499)
 
   **Call shape [`greatCircleDistanceRads`](../../docs/core_catalog/bindings/geo.lm2#L3499):**
 
   ```lm2
-  geo\h3\greatCircleDistanceRads(input_a input_b)
+  geo.h3\greatCircleDistanceRads(input_a input_b)
   ```
 
   **C implementation:** [latLng.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=en#line-171)
@@ -1620,12 +1620,12 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\isValidDirectedEdge`](../../docs/core_catalog/bindings/geo.lm2#L2654)
+- [`geo.isValidDirectedEdge`](../../docs/core_catalog/bindings/geo.lm2#L2654)
 
   **Call shape [`isValidDirectedEdge`](../../docs/core_catalog/bindings/geo.lm2#L2654):**
 
   ```lm2
-  geo\h3\isValidDirectedEdge(input_edge)
+  geo.h3\isValidDirectedEdge(input_edge)
   ```
 
   **C implementation:** [directedEdge.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=en#line-189)
@@ -1638,12 +1638,12 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\maxPolygonToCellsSize`](../../docs/core_catalog/bindings/geo.lm2#L3348)
+- [`geo.maxPolygonToCellsSize`](../../docs/core_catalog/bindings/geo.lm2#L3348)
 
   **Call shape [`maxPolygonToCellsSize`](../../docs/core_catalog/bindings/geo.lm2#L3348):**
 
   ```lm2
-  geo\h3\maxPolygonToCellsSize(input_geoPolygon input_res input_flags input_out)
+  geo.h3\maxPolygonToCellsSize(input_geoPolygon input_res input_flags input_out)
   ```
 
   <a id="worked-capi_184917989a2e6a8e"></a>
@@ -1653,13 +1653,13 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   ```lm2
   ReadMaxPolygonToCellsSize:
-      const: geoPolygon :@geo\h3\GeoPolygon
+      const: geoPolygon :@geo.h3\GeoPolygon
       res :int
       flags :uint32_t
       givenOut :@int64_t
-      return: geo\h3\H3Error
+      return: geo.h3\H3Error
       run:
-          return: geo\h3\maxPolygonToCellsSize(geoPolygon res flags givenOut)
+          return: geo.h3\maxPolygonToCellsSize(geoPolygon res flags givenOut)
   ```
 
   Calling `run` yields a `H3Error` value that another method of the same input type can receive.
@@ -1674,12 +1674,12 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\maxPolygonToCellsSizeExperimental`](../../docs/core_catalog/bindings/geo.lm2#L3364)
+- [`geo.maxPolygonToCellsSizeExperimental`](../../docs/core_catalog/bindings/geo.lm2#L3364)
 
   **Call shape [`maxPolygonToCellsSizeExperimental`](../../docs/core_catalog/bindings/geo.lm2#L3364):**
 
   ```lm2
-  geo\h3\maxPolygonToCellsSizeExperimental(input_polygon input_res input_flags input_out)
+  geo.h3\maxPolygonToCellsSizeExperimental(input_polygon input_res input_flags input_out)
   ```
 
   **C implementation:** [polyfill.c:732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fpolyfill.c&lang=en#line-732)
@@ -1692,12 +1692,12 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\originToDirectedEdges`](../../docs/core_catalog/bindings/geo.lm2#L3024)
+- [`geo.originToDirectedEdges`](../../docs/core_catalog/bindings/geo.lm2#L3024)
 
   **Call shape [`originToDirectedEdges`](../../docs/core_catalog/bindings/geo.lm2#L3024):**
 
   ```lm2
-  geo\h3\originToDirectedEdges(input_origin input_edges)
+  geo.h3\originToDirectedEdges(input_origin input_edges)
   ```
 
   **C implementation:** [directedEdge.c:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=en#line-234)
@@ -1710,12 +1710,12 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\polygonToCells`](../../docs/core_catalog/bindings/geo.lm2#L3331)
+- [`geo.polygonToCells`](../../docs/core_catalog/bindings/geo.lm2#L3331)
 
   **Call shape [`polygonToCells`](../../docs/core_catalog/bindings/geo.lm2#L3331):**
 
   ```lm2
-  geo\h3\polygonToCells(input_geoPolygon input_res input_flags input_out)
+  geo.h3\polygonToCells(input_geoPolygon input_res input_flags input_out)
   ```
 
   **C implementation:** [algos.c:1004](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=en#line-1004)
@@ -1728,12 +1728,12 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\polygonToCellsExperimental`](../../docs/core_catalog/bindings/geo.lm2#L3314)
+- [`geo.polygonToCellsExperimental`](../../docs/core_catalog/bindings/geo.lm2#L3314)
 
   **Call shape [`polygonToCellsExperimental`](../../docs/core_catalog/bindings/geo.lm2#L3314):**
 
   ```lm2
-  geo\h3\polygonToCellsExperimental(input_polygon input_res input_flags input_size input_out)
+  geo.h3\polygonToCellsExperimental(input_polygon input_res input_flags input_size input_out)
   ```
 
   **C implementation:** [polyfill.c:700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fpolyfill.c&lang=en#line-700)
@@ -1746,12 +1746,12 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\reverseDirectedEdge`](../../docs/core_catalog/bindings/geo.lm2#L3013)
+- [`geo.reverseDirectedEdge`](../../docs/core_catalog/bindings/geo.lm2#L3013)
 
   **Call shape [`reverseDirectedEdge`](../../docs/core_catalog/bindings/geo.lm2#L3013):**
 
   ```lm2
-  geo\h3\reverseDirectedEdge(input_edge input_out)
+  geo.h3\reverseDirectedEdge(input_edge input_out)
   ```
 
   **C implementation:** [directedEdge.c:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=en#line-301)
@@ -1764,14 +1764,14 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\rtree_rect`](../../docs/core_catalog/bindings/geo.lm2#L4197)
+- [`geo.rtree_rect`](../../docs/core_catalog/bindings/geo.lm2#L4197)
 
   rtree_rect returns the MBR.
 
   **Call shape [`rtree_rect`](../../docs/core_catalog/bindings/geo.lm2#L4197):**
 
   ```lm2
-  geo\rtree\rtree_rect(input_tr input_min input_max)
+  geo.rtree\rtree_rect(input_tr input_min input_max)
   ```
 
   **C implementation:** [rtree.c:801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-801)
@@ -1793,12 +1793,12 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 | `vertex`, `edge`, `v1`, `v2` | Vertex/edge index or vertex numbers when converting representations. |
 | `out`, `vertexes` | Destination for one vertex index or a cell’s vertex array. |
 
-- [`geo\cellToVertex`](../../docs/core_catalog/bindings/geo.lm2#L2881)
+- [`geo.cellToVertex`](../../docs/core_catalog/bindings/geo.lm2#L2881)
 
   **Call shape [`cellToVertex`](../../docs/core_catalog/bindings/geo.lm2#L2881):**
 
   ```lm2
-  geo\h3\cellToVertex(input_origin input_vertexNum input_out)
+  geo.h3\cellToVertex(input_origin input_vertexNum input_out)
   ```
 
   **C implementation:** [vertex.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fvertex.c&lang=en#line-213)
@@ -1811,12 +1811,12 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\cellToVertexes`](../../docs/core_catalog/bindings/geo.lm2#L3035)
+- [`geo.cellToVertexes`](../../docs/core_catalog/bindings/geo.lm2#L3035)
 
   **Call shape [`cellToVertexes`](../../docs/core_catalog/bindings/geo.lm2#L3035):**
 
   ```lm2
-  geo\h3\cellToVertexes(input_origin input_vertexes)
+  geo.h3\cellToVertexes(input_origin input_vertexes)
   ```
 
   **C implementation:** [vertex.c:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fvertex.c&lang=en#line-301)
@@ -1829,12 +1829,12 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\edgeToVertexes`](../../docs/core_catalog/bindings/geo.lm2#L3048)
+- [`geo.edgeToVertexes`](../../docs/core_catalog/bindings/geo.lm2#L3048)
 
   **Call shape [`edgeToVertexes`](../../docs/core_catalog/bindings/geo.lm2#L3048):**
 
   ```lm2
-  geo\h3\edgeToVertexes(input_edge input_v1 input_v2)
+  geo.h3\edgeToVertexes(input_edge input_v1 input_v2)
   ```
 
   **C implementation:** [vertex.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fvertex.c&lang=en#line-327)
@@ -1847,12 +1847,12 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\isValidVertex`](../../docs/core_catalog/bindings/geo.lm2#L2697)
+- [`geo.isValidVertex`](../../docs/core_catalog/bindings/geo.lm2#L2697)
 
   **Call shape [`isValidVertex`](../../docs/core_catalog/bindings/geo.lm2#L2697):**
 
   ```lm2
-  geo\h3\isValidVertex(input_vertex)
+  geo.h3\isValidVertex(input_vertex)
   ```
 
   <a id="worked-capi_503af3039c6f7c7a"></a>
@@ -1861,7 +1861,7 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
   Compare the result of `isValidVertex` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := geo\h3\isValidVertex(vertex), matches := observed = expected
+  int: observed := geo.h3\isValidVertex(vertex), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1888,12 +1888,12 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 | `k` | Neighborhood radius in grid steps rather than physical units. |
 | `out`, `length`, `distance`, `distances` | Result destinations; Km/M/Rads suffixes specify units, areas use their squares, and grid distance counts steps. |
 
-- [`geo\getHexagonEdgeLengthAvgM`](../../docs/core_catalog/bindings/geo.lm2#L3251)
+- [`geo.getHexagonEdgeLengthAvgM`](../../docs/core_catalog/bindings/geo.lm2#L3251)
 
   **Call shape [`getHexagonEdgeLengthAvgM`](../../docs/core_catalog/bindings/geo.lm2#L3251):**
 
   ```lm2
-  geo\h3\getHexagonEdgeLengthAvgM(input_res input_out)
+  geo.h3\getHexagonEdgeLengthAvgM(input_res input_out)
   ```
 
   <a id="worked-capi_aea13d36c02cf902"></a>
@@ -1905,9 +1905,9 @@ Area, length and distance use the units of the selected representation. Ellipsoi
   ReadGetHexagonEdgeLengthAvgM:
       res :int
       givenOut :@double
-      return: geo\h3\H3Error
+      return: geo.h3\H3Error
       run:
-          return: geo\h3\getHexagonEdgeLengthAvgM(res givenOut)
+          return: geo.h3\getHexagonEdgeLengthAvgM(res givenOut)
   ```
 
   Calling `run` yields a `H3Error` value that another method of the same input type can receive.
@@ -1922,12 +1922,12 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\getHexagonEdgeLengthAvgKm`](../../docs/core_catalog/bindings/geo.lm2#L3245)
+- [`geo.getHexagonEdgeLengthAvgKm`](../../docs/core_catalog/bindings/geo.lm2#L3245)
 
   **Call shape [`getHexagonEdgeLengthAvgKm`](../../docs/core_catalog/bindings/geo.lm2#L3245):**
 
   ```lm2
-  geo\h3\getHexagonEdgeLengthAvgKm(input_res input_out)
+  geo.h3\getHexagonEdgeLengthAvgKm(input_res input_out)
   ```
 
   **C implementation:** [latLng.c:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=en#line-253)
@@ -1940,12 +1940,12 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\edgeLengthRads`](../../docs/core_catalog/bindings/geo.lm2#L3125)
+- [`geo.edgeLengthRads`](../../docs/core_catalog/bindings/geo.lm2#L3125)
 
   **Call shape [`edgeLengthRads`](../../docs/core_catalog/bindings/geo.lm2#L3125):**
 
   ```lm2
-  geo\h3\edgeLengthRads(input_edge input_length)
+  geo.h3\edgeLengthRads(input_edge input_length)
   ```
 
   **C implementation:** [latLng.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=en#line-294)
@@ -1958,12 +1958,12 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\edgeLengthM`](../../docs/core_catalog/bindings/geo.lm2#L3119)
+- [`geo.edgeLengthM`](../../docs/core_catalog/bindings/geo.lm2#L3119)
 
   **Call shape [`edgeLengthM`](../../docs/core_catalog/bindings/geo.lm2#L3119):**
 
   ```lm2
-  geo\h3\edgeLengthM(input_edge input_length)
+  geo.h3\edgeLengthM(input_edge input_length)
   ```
 
   **C implementation:** [latLng.c:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=en#line-331)
@@ -1976,12 +1976,12 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\edgeLengthKm`](../../docs/core_catalog/bindings/geo.lm2#L3113)
+- [`geo.edgeLengthKm`](../../docs/core_catalog/bindings/geo.lm2#L3113)
 
   **Call shape [`edgeLengthKm`](../../docs/core_catalog/bindings/geo.lm2#L3113):**
 
   ```lm2
-  geo\h3\edgeLengthKm(input_edge input_length)
+  geo.h3\edgeLengthKm(input_edge input_length)
   ```
 
   **C implementation:** [latLng.c:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=en#line-318)
@@ -1994,12 +1994,12 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\cellAreaKm2`](../../docs/core_catalog/bindings/geo.lm2#L3136)
+- [`geo.cellAreaKm2`](../../docs/core_catalog/bindings/geo.lm2#L3136)
 
   **Call shape [`cellAreaKm2`](../../docs/core_catalog/bindings/geo.lm2#L3136):**
 
   ```lm2
-  geo\h3\cellAreaKm2(input_h input_out)
+  geo.h3\cellAreaKm2(input_h input_out)
   ```
 
   **C implementation:** [area.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Farea.c&lang=en#line-210)
@@ -2012,12 +2012,12 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\cellAreaM2`](../../docs/core_catalog/bindings/geo.lm2#L3142)
+- [`geo.cellAreaM2`](../../docs/core_catalog/bindings/geo.lm2#L3142)
 
   **Call shape [`cellAreaM2`](../../docs/core_catalog/bindings/geo.lm2#L3142):**
 
   ```lm2
-  geo\h3\cellAreaM2(input_h input_out)
+  geo.h3\cellAreaM2(input_h input_out)
   ```
 
   **C implementation:** [area.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Farea.c&lang=en#line-225)
@@ -2030,12 +2030,12 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\cellAreaRads2`](../../docs/core_catalog/bindings/geo.lm2#L3148)
+- [`geo.cellAreaRads2`](../../docs/core_catalog/bindings/geo.lm2#L3148)
 
   **Call shape [`cellAreaRads2`](../../docs/core_catalog/bindings/geo.lm2#L3148):**
 
   ```lm2
-  geo\h3\cellAreaRads2(input_h input_out)
+  geo.h3\cellAreaRads2(input_h input_out)
   ```
 
   **C implementation:** [area.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Farea.c&lang=en#line-120)
@@ -2048,12 +2048,12 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\getHexagonAreaAvgKm2`](../../docs/core_catalog/bindings/geo.lm2#L3233)
+- [`geo.getHexagonAreaAvgKm2`](../../docs/core_catalog/bindings/geo.lm2#L3233)
 
   **Call shape [`getHexagonAreaAvgKm2`](../../docs/core_catalog/bindings/geo.lm2#L3233):**
 
   ```lm2
-  geo\h3\getHexagonAreaAvgKm2(input_res input_out)
+  geo.h3\getHexagonAreaAvgKm2(input_res input_out)
   ```
 
   **C implementation:** [latLng.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=en#line-223)
@@ -2066,12 +2066,12 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\getHexagonAreaAvgM2`](../../docs/core_catalog/bindings/geo.lm2#L3239)
+- [`geo.getHexagonAreaAvgM2`](../../docs/core_catalog/bindings/geo.lm2#L3239)
 
   **Call shape [`getHexagonAreaAvgM2`](../../docs/core_catalog/bindings/geo.lm2#L3239):**
 
   ```lm2
-  geo\h3\getHexagonAreaAvgM2(input_res input_out)
+  geo.h3\getHexagonAreaAvgM2(input_res input_out)
   ```
 
   **C implementation:** [latLng.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=en#line-238)
@@ -2084,12 +2084,12 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\gridDiskDistances`](../../docs/core_catalog/bindings/geo.lm2#L2897)
+- [`geo.gridDiskDistances`](../../docs/core_catalog/bindings/geo.lm2#L2897)
 
   **Call shape [`gridDiskDistances`](../../docs/core_catalog/bindings/geo.lm2#L2897):**
 
   ```lm2
-  geo\h3\gridDiskDistances(input_origin input_k input_out input_distances)
+  geo.h3\gridDiskDistances(input_origin input_k input_out input_distances)
   ```
 
   **C implementation:** [algos.c:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=en#line-222)
@@ -2102,12 +2102,12 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\gridDiskDistancesSafe`](../../docs/core_catalog/bindings/geo.lm2#L2905)
+- [`geo.gridDiskDistancesSafe`](../../docs/core_catalog/bindings/geo.lm2#L2905)
 
   **Call shape [`gridDiskDistancesSafe`](../../docs/core_catalog/bindings/geo.lm2#L2905):**
 
   ```lm2
-  geo\h3\gridDiskDistancesSafe(input_origin input_k input_out input_distances)
+  geo.h3\gridDiskDistancesSafe(input_origin input_k input_out input_distances)
   ```
 
   **C implementation:** [algos.c:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=en#line-328)
@@ -2120,12 +2120,12 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\gridDiskDistancesUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L2913)
+- [`geo.gridDiskDistancesUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L2913)
 
   **Call shape [`gridDiskDistancesUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L2913):**
 
   ```lm2
-  geo\h3\gridDiskDistancesUnsafe(input_origin input_k input_out input_distances)
+  geo.h3\gridDiskDistancesUnsafe(input_origin input_k input_out input_distances)
   ```
 
   **C implementation:** [algos.c:671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=en#line-671)
@@ -2138,7 +2138,7 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\gridDistance`](../../docs/core_catalog/bindings/geo.lm2#L2767)
+- [`geo.gridDistance`](../../docs/core_catalog/bindings/geo.lm2#L2767)
 
   **Upstream usage excerpt:**
 
@@ -2163,7 +2163,7 @@ Area, length and distance use the units of the selected representation. Ellipsoi
   **Call shape [`gridDistance`](../../docs/core_catalog/bindings/geo.lm2#L2767):**
 
   ```lm2
-  geo\h3\gridDistance(input_origin input_h3 input_distance)
+  geo.h3\gridDistance(input_origin input_h3 input_distance)
   ```
 
   **C implementation:** [localij.c:597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Flocalij.c&lang=en#line-597)
@@ -2190,14 +2190,14 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 | `data` | Item user data associated with its bounds. |
 | `iter`, `compare`, `clone`, `free`, `udata` | Traversal, comparison, cloning and item-release callbacks with user data. |
 
-- [`geo\rtree_clone`](../../docs/core_catalog/bindings/geo.lm2#L4247)
+- [`geo.rtree_clone`](../../docs/core_catalog/bindings/geo.lm2#L4247)
 
   rtree_clone makes an instant copy of the btree.
 
   **Call shape [`rtree_clone`](../../docs/core_catalog/bindings/geo.lm2#L4247):**
 
   ```lm2
-  geo\rtree\rtree_clone(input_tr)
+  geo.rtree\rtree_clone(input_tr)
   ```
 
   <details>
@@ -2217,14 +2217,14 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\rtree_count`](../../docs/core_catalog/bindings/geo.lm2#L4236)
+- [`geo.rtree_count`](../../docs/core_catalog/bindings/geo.lm2#L4236)
 
   rtree_count returns the number of items in the rtree.
 
   **Call shape [`rtree_count`](../../docs/core_catalog/bindings/geo.lm2#L4236):**
 
   ```lm2
-  geo\rtree\rtree_count(input_tr)
+  geo.rtree\rtree_count(input_tr)
   ```
 
   **C implementation:** [rtree.c:627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-627)
@@ -2237,14 +2237,14 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\rtree_delete`](../../docs/core_catalog/bindings/geo.lm2#L4163)
+- [`geo.rtree_delete`](../../docs/core_catalog/bindings/geo.lm2#L4163)
 
   rtree_delete deletes an item from the rtree.
 
   **Call shape [`rtree_delete`](../../docs/core_catalog/bindings/geo.lm2#L4163):**
 
   ```lm2
-  geo\rtree\rtree_delete(input_tr input_min input_max input_data)
+  geo.rtree\rtree_delete(input_tr input_min input_max input_data)
   ```
 
   <a id="worked-capi_7a3095ca44af00de"></a>
@@ -2254,7 +2254,7 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   ```lm2
   matches :int 0
-  flag :native_bool geo\rtree\rtree_delete(tr min max data)
+  flag :native_bool geo.rtree\rtree_delete(tr min max data)
   if: flag
       matches += 1
   ```
@@ -2282,14 +2282,14 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\rtree_delete_with_comparator`](../../docs/core_catalog/bindings/geo.lm2#L4146)
+- [`geo.rtree_delete_with_comparator`](../../docs/core_catalog/bindings/geo.lm2#L4146)
 
   rtree_delete_with_comparator deletes an item from the rtree. This searches the tree for an item that is contained within the provided rectangle, and perform a comparison of its data to the provided data using a compare function. The first item that is found is deleted.
 
   **Call shape [`rtree_delete_with_comparator`](../../docs/core_catalog/bindings/geo.lm2#L4146):**
 
   ```lm2
-  geo\rtree\rtree_delete_with_comparator(input_tr input_min input_max input_data input_compare input_udata)
+  geo.rtree\rtree_delete_with_comparator(input_tr input_min input_max input_data input_compare input_udata)
   ```
 
   <details>
@@ -2309,14 +2309,14 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\rtree_free`](../../docs/core_catalog/bindings/geo.lm2#L4256)
+- [`geo.rtree_free`](../../docs/core_catalog/bindings/geo.lm2#L4256)
 
   rtree_free frees an rtree
 
   **Call shape [`rtree_free`](../../docs/core_catalog/bindings/geo.lm2#L4256):**
 
   ```lm2
-  geo\rtree\rtree_free(input_tr)
+  geo.rtree\rtree_free(input_tr)
   ```
 
   **C implementation:** [rtree.c:544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-544)
@@ -2329,14 +2329,14 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\rtree_insert`](../../docs/core_catalog/bindings/geo.lm2#L4172)
+- [`geo.rtree_insert`](../../docs/core_catalog/bindings/geo.lm2#L4172)
 
   rtree_insert inserts an item into the rtree.
 
   **Call shape [`rtree_insert`](../../docs/core_catalog/bindings/geo.lm2#L4172):**
 
   ```lm2
-  geo\rtree\rtree_insert(input_tr input_min input_max input_data)
+  geo.rtree\rtree_insert(input_tr input_min input_max input_data)
   ```
 
   <details>
@@ -2364,14 +2364,14 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\rtree_new`](../../docs/core_catalog/bindings/geo.lm2#L4224)
+- [`geo.rtree_new`](../../docs/core_catalog/bindings/geo.lm2#L4224)
 
   rtree_new returns a new rtree
 
   **Call shape [`rtree_new`](../../docs/core_catalog/bindings/geo.lm2#L4224):**
 
   ```lm2
-  geo\rtree\rtree_new()
+  geo.rtree\rtree_new()
   ```
 
   <details>
@@ -2391,14 +2391,14 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\rtree_new_with_allocator`](../../docs/core_catalog/bindings/geo.lm2#L4087)
+- [`geo.rtree_new_with_allocator`](../../docs/core_catalog/bindings/geo.lm2#L4087)
 
   rtree_new returns a new rtree using a custom allocator
 
   **Call shape [`rtree_new_with_allocator`](../../docs/core_catalog/bindings/geo.lm2#L4087):**
 
   ```lm2
-  geo\rtree\rtree_new_with_allocator(input_malloc input_free)
+  geo.rtree\rtree_new_with_allocator(input_malloc input_free)
   ```
 
   <details>
@@ -2418,14 +2418,14 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\rtree_opt_relaxed_atomics`](../../docs/core_catalog/bindings/geo.lm2#L4262)
+- [`geo.rtree_opt_relaxed_atomics`](../../docs/core_catalog/bindings/geo.lm2#L4262)
 
   deprecated
 
   **Call shape [`rtree_opt_relaxed_atomics`](../../docs/core_catalog/bindings/geo.lm2#L4262):**
 
   ```lm2
-  geo\rtree\rtree_opt_relaxed_atomics(input_tr)
+  geo.rtree\rtree_opt_relaxed_atomics(input_tr)
   ```
 
   **C implementation:** [rtree.c:809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-809)
@@ -2438,14 +2438,14 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\rtree_scan`](../../docs/core_catalog/bindings/geo.lm2#L4122)
+- [`geo.rtree_scan`](../../docs/core_catalog/bindings/geo.lm2#L4122)
 
   rtree_scan iterates over every item in the rtree.
 
   **Call shape [`rtree_scan`](../../docs/core_catalog/bindings/geo.lm2#L4122):**
 
   ```lm2
-  geo\rtree\rtree_scan(input_tr input_iter input_udata)
+  geo.rtree\rtree_scan(input_tr input_iter input_udata)
   ```
 
   <details>
@@ -2465,14 +2465,14 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\rtree_set_item_callbacks`](../../docs/core_catalog/bindings/geo.lm2#L4214)
+- [`geo.rtree_set_item_callbacks`](../../docs/core_catalog/bindings/geo.lm2#L4214)
 
   rtree_set_item_callbacks sets the item clone and free callbacks that will be called internally by the rtree when items are inserted and removed.
 
   **Call shape [`rtree_set_item_callbacks`](../../docs/core_catalog/bindings/geo.lm2#L4214):**
 
   ```lm2
-  geo\rtree\rtree_set_item_callbacks(input_tr input_clone input_free)
+  geo.rtree\rtree_set_item_callbacks(input_tr input_clone input_free)
   ```
 
   <details>
@@ -2496,14 +2496,14 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\rtree_set_udata`](../../docs/core_catalog/bindings/geo.lm2#L4184)
+- [`geo.rtree_set_udata`](../../docs/core_catalog/bindings/geo.lm2#L4184)
 
   rtree_set_udata sets the user-defined data.
 
   **Call shape [`rtree_set_udata`](../../docs/core_catalog/bindings/geo.lm2#L4184):**
 
   ```lm2
-  geo\rtree\rtree_set_udata(input_tr input_udata)
+  geo.rtree\rtree_set_udata(input_tr input_udata)
   ```
 
   <details>
@@ -2531,10 +2531,10 @@ Insert two disjoint rectangles into a spatial index, from (0, 0) to (1, 1) and f
 
 ```lm2
 IndexedObjects:
-    const: tree :@geo\rtree\struct_rtree
+    const: tree :@geo.rtree\struct_rtree
     return: size_t
     run:
-        return: geo\rtree\rtree_count(tree)
+        return: geo.rtree\rtree_count(tree)
 ```
 
 The count is 2. Each object contributes one entry regardless of its area.
@@ -2556,12 +2556,12 @@ The count is 2. Each object contributes one entry regardless of its area.
 | `pValue`, `bIsDeleted`, `panMap` | Field value, deleted-record flag and field permutation. |
 | `pszDBFFile`, `pszFilename`, `pszAccess`, `pszCodePage`, `psHooks` | File, access mode, code page and file-I/O callbacks. |
 
-- [`geo\DBFWriteAttributeDirectly`](../../docs/core_catalog/bindings/geo.lm2#L4755)
+- [`geo.DBFWriteAttributeDirectly`](../../docs/core_catalog/bindings/geo.lm2#L4755)
 
   **Call shape [`DBFWriteAttributeDirectly`](../../docs/core_catalog/bindings/geo.lm2#L4755):**
 
   ```lm2
-  geo\shapelib\DBFWriteAttributeDirectly(input_psDBF input_hEntity input_iField input_pValue)
+  geo.shapelib\DBFWriteAttributeDirectly(input_psDBF input_hEntity input_iField input_pValue)
   ```
 
   **C implementation:** [dbfopen.c:1516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-1516)
@@ -2574,12 +2574,12 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\DBFCloneEmpty`](../../docs/core_catalog/bindings/geo.lm2#L4860)
+- [`geo.DBFCloneEmpty`](../../docs/core_catalog/bindings/geo.lm2#L4860)
 
   **Call shape [`DBFCloneEmpty`](../../docs/core_catalog/bindings/geo.lm2#L4860):**
 
   ```lm2
-  geo\shapelib\DBFCloneEmpty(input_psDBF input_pszFilename)
+  geo.shapelib\DBFCloneEmpty(input_psDBF input_pszFilename)
   ```
 
   **C implementation:** [dbfopen.c:1747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-1747)
@@ -2592,7 +2592,7 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\DBFAddField`](../../docs/core_catalog/bindings/geo.lm2#L4570)
+- [`geo.DBFAddField`](../../docs/core_catalog/bindings/geo.lm2#L4570)
 
   **Upstream usage excerpt:**
 
@@ -2617,7 +2617,7 @@ The count is 2. Each object contributes one entry regardless of its area.
   **Call shape [`DBFAddField`](../../docs/core_catalog/bindings/geo.lm2#L4570):**
 
   ```lm2
-  geo\shapelib\DBFAddField(input_hDBF input_pszFieldName input_eType input_nWidth input_nDecimals)
+  geo.shapelib\DBFAddField(input_hDBF input_pszFieldName input_eType input_nWidth input_nDecimals)
   ```
 
   **C implementation:** [dbfopen.c:786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-786)
@@ -2630,12 +2630,12 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\DBFAddNativeFieldType`](../../docs/core_catalog/bindings/geo.lm2#L4587)
+- [`geo.DBFAddNativeFieldType`](../../docs/core_catalog/bindings/geo.lm2#L4587)
 
   **Call shape [`DBFAddNativeFieldType`](../../docs/core_catalog/bindings/geo.lm2#L4587):**
 
   ```lm2
-  geo\shapelib\DBFAddNativeFieldType(input_hDBF input_pszFieldName input_chType input_nWidth input_nDecimals)
+  geo.shapelib\DBFAddNativeFieldType(input_hDBF input_pszFieldName input_chType input_nWidth input_nDecimals)
   ```
 
   **C implementation:** [dbfopen.c:831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-831)
@@ -2648,12 +2648,12 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\DBFAlterFieldDefn`](../../docs/core_catalog/bindings/geo.lm2#L4640)
+- [`geo.DBFAlterFieldDefn`](../../docs/core_catalog/bindings/geo.lm2#L4640)
 
   **Call shape [`DBFAlterFieldDefn`](../../docs/core_catalog/bindings/geo.lm2#L4640):**
 
   ```lm2
-  geo\shapelib\DBFAlterFieldDefn(input_psDBF input_iField input_pszFieldName input_chType input_nWidth input_nDecimals)
+  geo.shapelib\DBFAlterFieldDefn(input_psDBF input_iField input_pszFieldName input_chType input_nWidth input_nDecimals)
   ```
 
   **C implementation:** [dbfopen.c:2191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-2191)
@@ -2666,7 +2666,7 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\DBFClose`](../../docs/core_catalog/bindings/geo.lm2#L4459)
+- [`geo.DBFClose`](../../docs/core_catalog/bindings/geo.lm2#L4459)
 
   **Upstream usage excerpt:**
 
@@ -2691,7 +2691,7 @@ The count is 2. Each object contributes one entry regardless of its area.
   **Call shape [`DBFClose`](../../docs/core_catalog/bindings/geo.lm2#L4459):**
 
   ```lm2
-  geo\shapelib\DBFClose(input_hDBF)
+  geo.shapelib\DBFClose(input_hDBF)
   ```
 
   **C implementation:** [dbfopen.c:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-594)
@@ -2704,7 +2704,7 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\DBFCreate`](../../docs/core_catalog/bindings/geo.lm2#L4542)
+- [`geo.DBFCreate`](../../docs/core_catalog/bindings/geo.lm2#L4542)
 
   **Upstream usage excerpt:**
 
@@ -2729,7 +2729,7 @@ The count is 2. Each object contributes one entry regardless of its area.
   **Call shape [`DBFCreate`](../../docs/core_catalog/bindings/geo.lm2#L4542):**
 
   ```lm2
-  geo\shapelib\DBFCreate(input_pszDBFFile)
+  geo.shapelib\DBFCreate(input_pszDBFFile)
   ```
 
   **C implementation:** [dbfopen.c:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-643)
@@ -2742,12 +2742,12 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\DBFCreateEx`](../../docs/core_catalog/bindings/geo.lm2#L4533)
+- [`geo.DBFCreateEx`](../../docs/core_catalog/bindings/geo.lm2#L4533)
 
   **Call shape [`DBFCreateEx`](../../docs/core_catalog/bindings/geo.lm2#L4533):**
 
   ```lm2
-  geo\shapelib\DBFCreateEx(input_pszDBFFile input_pszCodePage)
+  geo.shapelib\DBFCreateEx(input_pszDBFFile input_pszCodePage)
   ```
 
   **C implementation:** [dbfopen.c:654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-654)
@@ -2760,12 +2760,12 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\DBFCreateLL`](../../docs/core_catalog/bindings/geo.lm2#L4967)
+- [`geo.DBFCreateLL`](../../docs/core_catalog/bindings/geo.lm2#L4967)
 
   **Call shape [`DBFCreateLL`](../../docs/core_catalog/bindings/geo.lm2#L4967):**
 
   ```lm2
-  geo\shapelib\DBFCreateLL(input_pszDBFFile input_pszCodePage input_psHooks)
+  geo.shapelib\DBFCreateLL(input_pszDBFFile input_pszCodePage input_psHooks)
   ```
 
   **C implementation:** [dbfopen.c:670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-670)
@@ -2778,12 +2778,12 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\DBFDeleteField`](../../docs/core_catalog/bindings/geo.lm2#L4611)
+- [`geo.DBFDeleteField`](../../docs/core_catalog/bindings/geo.lm2#L4611)
 
   **Call shape [`DBFDeleteField`](../../docs/core_catalog/bindings/geo.lm2#L4611):**
 
   ```lm2
-  geo\shapelib\DBFDeleteField(input_hDBF input_iField)
+  geo.shapelib\DBFDeleteField(input_hDBF input_iField)
   ```
 
   **C implementation:** [dbfopen.c:1917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-1917)
@@ -2796,7 +2796,7 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\DBFGetCodePage`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_9ad92e988e9cfd97)
+- [`geo.DBFGetCodePage`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_9ad92e988e9cfd97)
 
   **Call form `DBFGetCodePage`:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
 
@@ -2810,7 +2810,7 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\DBFGetFieldCount`](../../docs/core_catalog/bindings/geo.lm2#L4506)
+- [`geo.DBFGetFieldCount`](../../docs/core_catalog/bindings/geo.lm2#L4506)
 
   **Upstream usage excerpt:**
 
@@ -2835,7 +2835,7 @@ The count is 2. Each object contributes one entry regardless of its area.
   **Call shape [`DBFGetFieldCount`](../../docs/core_catalog/bindings/geo.lm2#L4506):**
 
   ```lm2
-  geo\shapelib\DBFGetFieldCount(input_psDBF)
+  geo.shapelib\DBFGetFieldCount(input_psDBF)
   ```
 
   **C implementation:** [dbfopen.c:1304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-1304)
@@ -2848,12 +2848,12 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\DBFGetFieldIndex`](../../docs/core_catalog/bindings/geo.lm2#L4849)
+- [`geo.DBFGetFieldIndex`](../../docs/core_catalog/bindings/geo.lm2#L4849)
 
   **Call shape [`DBFGetFieldIndex`](../../docs/core_catalog/bindings/geo.lm2#L4849):**
 
   ```lm2
-  geo\shapelib\DBFGetFieldIndex(input_psDBF input_pszFieldName)
+  geo.shapelib\DBFGetFieldIndex(input_psDBF input_pszFieldName)
   ```
 
   **C implementation:** [dbfopen.c:1824](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-1824)
@@ -2866,7 +2866,7 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\DBFGetFieldInfo`](../../docs/core_catalog/bindings/geo.lm2#L4913)
+- [`geo.DBFGetFieldInfo`](../../docs/core_catalog/bindings/geo.lm2#L4913)
 
   **Upstream usage excerpt:**
 
@@ -2891,7 +2891,7 @@ The count is 2. Each object contributes one entry regardless of its area.
   **Call shape [`DBFGetFieldInfo`](../../docs/core_catalog/bindings/geo.lm2#L4913):**
 
   ```lm2
-  geo\shapelib\DBFGetFieldInfo(input_psDBF input_iField input_pszFieldName input_pnWidth input_pnDecimals)
+  geo.shapelib\DBFGetFieldInfo(input_psDBF input_iField input_pszFieldName input_pnWidth input_pnDecimals)
   ```
 
   **C implementation:** [dbfopen.c:1328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-1328)
@@ -2904,7 +2904,7 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\DBFGetNativeFieldType`](../../docs/core_catalog/bindings/geo.lm2#L4872)
+- [`geo.DBFGetNativeFieldType`](../../docs/core_catalog/bindings/geo.lm2#L4872)
 
   **Upstream usage excerpt:**
 
@@ -2929,7 +2929,7 @@ The count is 2. Each object contributes one entry regardless of its area.
   **Call shape [`DBFGetNativeFieldType`](../../docs/core_catalog/bindings/geo.lm2#L4872):**
 
   ```lm2
-  geo\shapelib\DBFGetNativeFieldType(input_hDBF input_iField)
+  geo.shapelib\DBFGetNativeFieldType(input_hDBF input_iField)
   ```
 
   **C implementation:** [dbfopen.c:1808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-1808)
@@ -2942,7 +2942,7 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\DBFGetRecordCount`](../../docs/core_catalog/bindings/geo.lm2#L4511)
+- [`geo.DBFGetRecordCount`](../../docs/core_catalog/bindings/geo.lm2#L4511)
 
   **Upstream usage excerpt:**
 
@@ -2967,7 +2967,7 @@ The count is 2. Each object contributes one entry regardless of its area.
   **Call shape [`DBFGetRecordCount`](../../docs/core_catalog/bindings/geo.lm2#L4511):**
 
   ```lm2
-  geo\shapelib\DBFGetRecordCount(input_psDBF)
+  geo.shapelib\DBFGetRecordCount(input_psDBF)
   ```
 
   <a id="worked-capi_f8c7fffdff3fb2f1"></a>
@@ -2976,7 +2976,7 @@ The count is 2. Each object contributes one entry regardless of its area.
   Compare the result of `DBFGetRecordCount` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured := geo\shapelib\DBFGetRecordCount(psDBF), atLeast16 := measured >= 16
+  int: measured := geo.shapelib\DBFGetRecordCount(psDBF), atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -2991,7 +2991,7 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\DBFIsAttributeNULL`](../../docs/core_catalog/bindings/geo.lm2#L4896)
+- [`geo.DBFIsAttributeNULL`](../../docs/core_catalog/bindings/geo.lm2#L4896)
 
   **Upstream usage excerpt:**
 
@@ -3016,7 +3016,7 @@ The count is 2. Each object contributes one entry regardless of its area.
   **Call shape [`DBFIsAttributeNULL`](../../docs/core_catalog/bindings/geo.lm2#L4896):**
 
   ```lm2
-  geo\shapelib\DBFIsAttributeNULL(input_hDBF input_iShape input_iField)
+  geo.shapelib\DBFIsAttributeNULL(input_hDBF input_iShape input_iField)
   ```
 
   **C implementation:** [dbfopen.c:1286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-1286)
@@ -3029,7 +3029,7 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\DBFIsRecordDeleted`](../../docs/core_catalog/bindings/geo.lm2#L4883)
+- [`geo.DBFIsRecordDeleted`](../../docs/core_catalog/bindings/geo.lm2#L4883)
 
   **Upstream usage excerpt:**
 
@@ -3054,7 +3054,7 @@ The count is 2. Each object contributes one entry regardless of its area.
   **Call shape [`DBFIsRecordDeleted`](../../docs/core_catalog/bindings/geo.lm2#L4883):**
 
   ```lm2
-  geo\shapelib\DBFIsRecordDeleted(input_psDBF input_iShape)
+  geo.shapelib\DBFIsRecordDeleted(input_psDBF input_iShape)
   ```
 
   **C implementation:** [dbfopen.c:1845](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-1845)
@@ -3067,12 +3067,12 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\DBFMarkRecordDeleted`](../../docs/core_catalog/bindings/geo.lm2#L4710)
+- [`geo.DBFMarkRecordDeleted`](../../docs/core_catalog/bindings/geo.lm2#L4710)
 
   **Call shape [`DBFMarkRecordDeleted`](../../docs/core_catalog/bindings/geo.lm2#L4710):**
 
   ```lm2
-  geo\shapelib\DBFMarkRecordDeleted(input_psDBF input_iShape input_bIsDeleted)
+  geo.shapelib\DBFMarkRecordDeleted(input_psDBF input_iShape input_bIsDeleted)
   ```
 
   **C implementation:** [dbfopen.c:1869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-1869)
@@ -3085,7 +3085,7 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\DBFOpen`](../../docs/core_catalog/bindings/geo.lm2#L4523)
+- [`geo.DBFOpen`](../../docs/core_catalog/bindings/geo.lm2#L4523)
 
   Normally only 254 characters should be used. We tolerate 255 historically
 
@@ -3112,7 +3112,7 @@ The count is 2. Each object contributes one entry regardless of its area.
   **Call shape [`DBFOpen`](../../docs/core_catalog/bindings/geo.lm2#L4523):**
 
   ```lm2
-  geo\shapelib\DBFOpen(input_pszDBFFile input_pszAccess)
+  geo.shapelib\DBFOpen(input_pszDBFFile input_pszAccess)
   ```
 
   **C implementation:** [dbfopen.c:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-304)
@@ -3125,12 +3125,12 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\DBFOpenLL`](../../docs/core_catalog/bindings/geo.lm2#L4954)
+- [`geo.DBFOpenLL`](../../docs/core_catalog/bindings/geo.lm2#L4954)
 
   **Call shape [`DBFOpenLL`](../../docs/core_catalog/bindings/geo.lm2#L4954):**
 
   ```lm2
-  geo\shapelib\DBFOpenLL(input_pszDBFFile input_pszAccess input_psHooks)
+  geo.shapelib\DBFOpenLL(input_pszDBFFile input_pszAccess input_psHooks)
   ```
 
   **C implementation:** [dbfopen.c:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-337)
@@ -3143,12 +3143,12 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\DBFReadDateAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4667)
+- [`geo.DBFReadDateAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4667)
 
   **Call shape [`DBFReadDateAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4667):**
 
   ```lm2
-  geo\shapelib\DBFReadDateAttribute(input_hDBF input_iShape input_iField)
+  geo.shapelib\DBFReadDateAttribute(input_hDBF input_iShape input_iField)
   ```
 
   **C implementation:** [dbfopen.c:1195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-1195)
@@ -3161,7 +3161,7 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\DBFReadDoubleAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4679)
+- [`geo.DBFReadDoubleAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4679)
 
   **Upstream usage excerpt:**
 
@@ -3186,7 +3186,7 @@ The count is 2. Each object contributes one entry regardless of its area.
   **Call shape [`DBFReadDoubleAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4679):**
 
   ```lm2
-  geo\shapelib\DBFReadDoubleAttribute(input_hDBF input_iShape input_iField)
+  geo.shapelib\DBFReadDoubleAttribute(input_hDBF input_iShape input_iField)
   ```
 
   **C implementation:** [dbfopen.c:1151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-1151)
@@ -3199,7 +3199,7 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\DBFReadIntegerAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4691)
+- [`geo.DBFReadIntegerAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4691)
 
   **Upstream usage excerpt:**
 
@@ -3224,7 +3224,7 @@ The count is 2. Each object contributes one entry regardless of its area.
   **Call shape [`DBFReadIntegerAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4691):**
 
   ```lm2
-  geo\shapelib\DBFReadIntegerAttribute(input_hDBF input_iShape input_iField)
+  geo.shapelib\DBFReadIntegerAttribute(input_hDBF input_iShape input_iField)
   ```
 
   **C implementation:** [dbfopen.c:1133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-1133)
@@ -3237,7 +3237,7 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\DBFReadLogicalAttribute`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_e6eb346035c2fa30)
+- [`geo.DBFReadLogicalAttribute`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_e6eb346035c2fa30)
 
   **Call form `DBFReadLogicalAttribute`:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
 
@@ -3271,7 +3271,7 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\DBFReadStringAttribute`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_bbb4707e8936138d)
+- [`geo.DBFReadStringAttribute`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_bbb4707e8936138d)
 
   **Call form `DBFReadStringAttribute`:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
 
@@ -3305,7 +3305,7 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\DBFReadTuple`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_a6f5a02774453f3e)
+- [`geo.DBFReadTuple`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_a6f5a02774453f3e)
 
   **Call form `DBFReadTuple`:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
 
@@ -3319,12 +3319,12 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\DBFReorderFields`](../../docs/core_catalog/bindings/geo.lm2#L4599)
+- [`geo.DBFReorderFields`](../../docs/core_catalog/bindings/geo.lm2#L4599)
 
   **Call shape [`DBFReorderFields`](../../docs/core_catalog/bindings/geo.lm2#L4599):**
 
   ```lm2
-  geo\shapelib\DBFReorderFields(input_psDBF input_panMap)
+  geo.shapelib\DBFReorderFields(input_psDBF input_panMap)
   ```
 
   **C implementation:** [dbfopen.c:2045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-2045)
@@ -3337,12 +3337,12 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\DBFSetLastModifiedDate`](../../docs/core_catalog/bindings/geo.lm2#L4796)
+- [`geo.DBFSetLastModifiedDate`](../../docs/core_catalog/bindings/geo.lm2#L4796)
 
   **Call shape [`DBFSetLastModifiedDate`](../../docs/core_catalog/bindings/geo.lm2#L4796):**
 
   ```lm2
-  geo\shapelib\DBFSetLastModifiedDate(input_psDBF input_nYYSince1900 input_nMM input_nDD)
+  geo.shapelib\DBFSetLastModifiedDate(input_psDBF input_nYYSince1900 input_nMM input_nDD)
   ```
 
   **C implementation:** [dbfopen.c:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-290)
@@ -3355,12 +3355,12 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\DBFSetWriteEndOfFileChar`](../../docs/core_catalog/bindings/geo.lm2#L4621)
+- [`geo.DBFSetWriteEndOfFileChar`](../../docs/core_catalog/bindings/geo.lm2#L4621)
 
   **Call shape [`DBFSetWriteEndOfFileChar`](../../docs/core_catalog/bindings/geo.lm2#L4621):**
 
   ```lm2
-  geo\shapelib\DBFSetWriteEndOfFileChar(input_psDBF input_bWriteFlag)
+  geo.shapelib\DBFSetWriteEndOfFileChar(input_psDBF input_bWriteFlag)
   ```
 
   **C implementation:** [dbfopen.c:2464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-2464)
@@ -3373,12 +3373,12 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\DBFUpdateHeader`](../../docs/core_catalog/bindings/geo.lm2#L4464)
+- [`geo.DBFUpdateHeader`](../../docs/core_catalog/bindings/geo.lm2#L4464)
 
   **Call shape [`DBFUpdateHeader`](../../docs/core_catalog/bindings/geo.lm2#L4464):**
 
   ```lm2
-  geo\shapelib\DBFUpdateHeader(input_hDBF)
+  geo.shapelib\DBFUpdateHeader(input_hDBF)
   ```
 
   **C implementation:** [dbfopen.c:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-256)
@@ -3391,7 +3391,7 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\DBFWriteDateAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4811)
+- [`geo.DBFWriteDateAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4811)
 
   **Upstream usage excerpt:**
 
@@ -3416,7 +3416,7 @@ The count is 2. Each object contributes one entry regardless of its area.
   **Call shape [`DBFWriteDateAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4811):**
 
   ```lm2
-  geo\shapelib\DBFWriteDateAttribute(input_hDBF input_iShape input_iField input_dateFieldValue)
+  geo.shapelib\DBFWriteDateAttribute(input_hDBF input_iShape input_iField input_dateFieldValue)
   ```
 
   **C implementation:** [dbfopen.c:1653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-1653)
@@ -3429,7 +3429,7 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\DBFWriteDoubleAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4770)
+- [`geo.DBFWriteDoubleAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4770)
 
   **Upstream usage excerpt:**
 
@@ -3453,7 +3453,7 @@ The count is 2. Each object contributes one entry regardless of its area.
   **Call shape [`DBFWriteDoubleAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4770):**
 
   ```lm2
-  geo\shapelib\DBFWriteDoubleAttribute(input_hDBF input_iShape input_iField input_dFieldValue)
+  geo.shapelib\DBFWriteDoubleAttribute(input_hDBF input_iShape input_iField input_dFieldValue)
   ```
 
   **C implementation:** [dbfopen.c:1586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-1586)
@@ -3478,16 +3478,16 @@ The count is 2. Each object contributes one entry regardless of its area.
   AttributeTableRoundtrip:
       return: int
       run:
-          table :geo\shapelib\DBFHandle geo\DBFCreate("attributes.dbf")
+          table :geo.shapelib\DBFHandle geo.DBFCreate("attributes.dbf")
           Standard\assert(table != 0)
-          Standard\assert(geo\DBFAddField(table "HEIGHT" ShapelibNative\doubleField() 10 2) = 0)
-          Standard\assert(geo\DBFWriteDoubleAttribute(table 0 0 31.25))
-          geo\DBFClose(table)
-          table := geo\DBFOpen("attributes.dbf" "rb")
+          Standard\assert(geo.DBFAddField(table "HEIGHT" ShapelibNative\doubleField() 10 2) = 0)
+          Standard\assert(geo.DBFWriteDoubleAttribute(table 0 0 31.25))
+          geo.DBFClose(table)
+          table := geo.DBFOpen("attributes.dbf" "rb")
           Standard\assert(table != 0)
-          Standard\assert(geo\DBFGetRecordCount(table) = 1 && geo\DBFGetFieldCount(table) = 1)
-          Standard\assert(geo\DBFReadDoubleAttribute(table 0 0) = 31.25)
-          geo\DBFClose(table)
+          Standard\assert(geo.DBFGetRecordCount(table) = 1 && geo.DBFGetFieldCount(table) = 1)
+          Standard\assert(geo.DBFReadDoubleAttribute(table 0 0) = 31.25)
+          geo.DBFClose(table)
           Standard\assert(Standard\remove("attributes.dbf") = 0)
           Standard\puts("DBF: one record; HEIGHT = 31.25")
           return: 0
@@ -3497,12 +3497,12 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_attribute_table_roundtrip.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_attribute_table_roundtrip.lm3&lang=en&ref=main#line-1)
 
-- [`geo\DBFWriteIntegerAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4784)
+- [`geo.DBFWriteIntegerAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4784)
 
   **Call shape [`DBFWriteIntegerAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4784):**
 
   ```lm2
-  geo\shapelib\DBFWriteIntegerAttribute(input_hDBF input_iShape input_iField input_nFieldValue)
+  geo.shapelib\DBFWriteIntegerAttribute(input_hDBF input_iShape input_iField input_nFieldValue)
   ```
 
   **C implementation:** [dbfopen.c:1599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-1599)
@@ -3515,7 +3515,7 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\DBFWriteLogicalAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4725)
+- [`geo.DBFWriteLogicalAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4725)
 
   **Upstream usage excerpt:**
 
@@ -3540,7 +3540,7 @@ The count is 2. Each object contributes one entry regardless of its area.
   **Call shape [`DBFWriteLogicalAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4725):**
 
   ```lm2
-  geo\shapelib\DBFWriteLogicalAttribute(input_hDBF input_iShape input_iField input_lFieldValue)
+  geo.shapelib\DBFWriteLogicalAttribute(input_hDBF input_iShape input_iField input_lFieldValue)
   ```
 
   **C implementation:** [dbfopen.c:1639](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-1639)
@@ -3553,7 +3553,7 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\DBFWriteNULLAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4698)
+- [`geo.DBFWriteNULLAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4698)
 
   **Upstream usage excerpt:**
 
@@ -3578,7 +3578,7 @@ The count is 2. Each object contributes one entry regardless of its area.
   **Call shape [`DBFWriteNULLAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4698):**
 
   ```lm2
-  geo\shapelib\DBFWriteNULLAttribute(input_hDBF input_iShape input_iField)
+  geo.shapelib\DBFWriteNULLAttribute(input_hDBF input_iShape input_iField)
   ```
 
   **C implementation:** [dbfopen.c:1628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-1628)
@@ -3591,7 +3591,7 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\DBFWriteStringAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4740)
+- [`geo.DBFWriteStringAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4740)
 
   **Upstream usage excerpt:**
 
@@ -3616,7 +3616,7 @@ The count is 2. Each object contributes one entry regardless of its area.
   **Call shape [`DBFWriteStringAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4740):**
 
   ```lm2
-  geo\shapelib\DBFWriteStringAttribute(input_hDBF input_iShape input_iField input_pszFieldValue)
+  geo.shapelib\DBFWriteStringAttribute(input_hDBF input_iShape input_iField input_pszFieldValue)
   ```
 
   **C implementation:** [dbfopen.c:1614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-1614)
@@ -3629,12 +3629,12 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\DBFWriteTuple`](../../docs/core_catalog/bindings/geo.lm2#L4654)
+- [`geo.DBFWriteTuple`](../../docs/core_catalog/bindings/geo.lm2#L4654)
 
   **Call shape [`DBFWriteTuple`](../../docs/core_catalog/bindings/geo.lm2#L4654):**
 
   ```lm2
-  geo\shapelib\DBFWriteTuple(input_psDBF input_hEntity input_pRawTuple)
+  geo.shapelib\DBFWriteTuple(input_psDBF input_hEntity input_pRawTuple)
   ```
 
   **C implementation:** [dbfopen.c:1677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-1677)
@@ -3654,10 +3654,10 @@ An open DBF attribute table has a text field `NAME` and a numeric field `VALUE`.
 
 ```lm2
 ColumnCount:
-    const: dbf :geo\shapelib\DBFHandle
+    const: dbf :geo.shapelib\DBFHandle
     return: int
     run:
-        return: geo\shapelib\DBFGetFieldCount(dbf)
+        return: geo.shapelib\DBFGetFieldCount(dbf)
 ```
 
 The result is 2. Adding rows does not change the number of fields.
@@ -3679,12 +3679,12 @@ The result is 2. Adding rows does not change the number of fields.
 | `nShapeType`, `nSHPType`, `iShape`, `nShapeId`, `panShapeId` | Shape type and IDs of objects to read/write. |
 | `pszShapeFile`, `pszFilename`, `pszSBNFilename`, `pszAccess`, `psHooks` | Path, access mode and file-I/O callbacks. |
 
-- [`geo\SASetupDefaultHooks`](../../docs/core_catalog/bindings/geo.lm2#L5124)
+- [`geo.SASetupDefaultHooks`](../../docs/core_catalog/bindings/geo.lm2#L5124)
 
   **Call shape [`SASetupDefaultHooks`](../../docs/core_catalog/bindings/geo.lm2#L5124):**
 
   ```lm2
-  geo\shapelib\SASetupDefaultHooks(input_psHooks)
+  geo.shapelib\SASetupDefaultHooks(input_psHooks)
   ```
 
   **C implementation:** [safileio.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fsafileio.c&lang=en#line-91)
@@ -3697,12 +3697,12 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\SASetupUtf8Hooks`](../../docs/core_catalog/bindings/geo.lm2#L5129)
+- [`geo.SASetupUtf8Hooks`](../../docs/core_catalog/bindings/geo.lm2#L5129)
 
   **Call shape [`SASetupUtf8Hooks`](../../docs/core_catalog/bindings/geo.lm2#L5129):**
 
   ```lm2
-  geo\shapelib\SASetupUtf8Hooks(input_psHooks)
+  geo.shapelib\SASetupUtf8Hooks(input_psHooks)
   ```
 
   **C implementation:** [safileio.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fsafileio.c&lang=en#line-172)
@@ -3715,12 +3715,12 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\SBNCloseDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L4473)
+- [`geo.SBNCloseDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L4473)
 
   **Call shape [`SBNCloseDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L4473):**
 
   ```lm2
-  geo\shapelib\SBNCloseDiskTree(input_hSBN)
+  geo.shapelib\SBNCloseDiskTree(input_hSBN)
   ```
 
   **C implementation:** [sbnsearch.c:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fsbnsearch.c&lang=en#line-498)
@@ -3733,12 +3733,12 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\SBNOpenDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L5061)
+- [`geo.SBNOpenDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L5061)
 
   **Call shape [`SBNOpenDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L5061):**
 
   ```lm2
-  geo\shapelib\SBNOpenDiskTree(input_pszSBNFilename input_psHooks)
+  geo.shapelib\SBNOpenDiskTree(input_pszSBNFilename input_psHooks)
   ```
 
   **C implementation:** [sbnsearch.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fsbnsearch.c&lang=en#line-123)
@@ -3751,12 +3751,12 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\SBNSearchFreeIds`](../../docs/core_catalog/bindings/geo.lm2#L5166)
+- [`geo.SBNSearchFreeIds`](../../docs/core_catalog/bindings/geo.lm2#L5166)
 
   **Call shape [`SBNSearchFreeIds`](../../docs/core_catalog/bindings/geo.lm2#L5166):**
 
   ```lm2
-  geo\shapelib\SBNSearchFreeIds(input_panShapeId)
+  geo.shapelib\SBNSearchFreeIds(input_panShapeId)
   ```
 
   **C implementation:** [sbnsearch.c:1015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fsbnsearch.c&lang=en#line-1015)
@@ -3769,7 +3769,7 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\SHPClose`](../../docs/core_catalog/bindings/geo.lm2#L4482)
+- [`geo.SHPClose`](../../docs/core_catalog/bindings/geo.lm2#L4482)
 
   **Upstream usage excerpt:**
 
@@ -3794,7 +3794,7 @@ The result is 2. Adding rows does not change the number of fields.
   **Call shape [`SHPClose`](../../docs/core_catalog/bindings/geo.lm2#L4482):**
 
   ```lm2
-  geo\shapelib\SHPClose(input_hSHP)
+  geo.shapelib\SHPClose(input_hSHP)
   ```
 
   **C implementation:** [shpopen.c:896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=en#line-896)
@@ -3807,12 +3807,12 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\SHPCloseDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L4496)
+- [`geo.SHPCloseDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L4496)
 
   **Call shape [`SHPCloseDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L4496):**
 
   ```lm2
-  geo\shapelib\SHPCloseDiskTree(input_hDiskTree)
+  geo.shapelib\SHPCloseDiskTree(input_hDiskTree)
   ```
 
   **C implementation:** [shptree.c:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=en#line-704)
@@ -3825,12 +3825,12 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\SHPComputeExtents`](../../docs/core_catalog/bindings/geo.lm2#L5138)
+- [`geo.SHPComputeExtents`](../../docs/core_catalog/bindings/geo.lm2#L5138)
 
   **Call shape [`SHPComputeExtents`](../../docs/core_catalog/bindings/geo.lm2#L5138):**
 
   ```lm2
-  geo\shapelib\SHPComputeExtents(input_psObject)
+  geo.shapelib\SHPComputeExtents(input_psObject)
   ```
 
   **C implementation:** [shpopen.c:1203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=en#line-1203)
@@ -3843,7 +3843,7 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\SHPCreate`](../../docs/core_catalog/bindings/geo.lm2#L5021)
+- [`geo.SHPCreate`](../../docs/core_catalog/bindings/geo.lm2#L5021)
 
   **Upstream usage excerpt:**
 
@@ -3868,7 +3868,7 @@ The result is 2. Adding rows does not change the number of fields.
   **Call shape [`SHPCreate`](../../docs/core_catalog/bindings/geo.lm2#L5021):**
 
   ```lm2
-  geo\shapelib\SHPCreate(input_pszShapeFile input_nShapeType)
+  geo.shapelib\SHPCreate(input_pszShapeFile input_nShapeType)
   ```
 
   **C implementation:** [shpopen.c:992](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=en#line-992)
@@ -3881,12 +3881,12 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\SHPCreateLL`](../../docs/core_catalog/bindings/geo.lm2#L5036)
+- [`geo.SHPCreateLL`](../../docs/core_catalog/bindings/geo.lm2#L5036)
 
   **Call shape [`SHPCreateLL`](../../docs/core_catalog/bindings/geo.lm2#L5036):**
 
   ```lm2
-  geo\shapelib\SHPCreateLL(input_pszShapeFile input_nShapeType input_psHooks)
+  geo.shapelib\SHPCreateLL(input_pszShapeFile input_nShapeType input_psHooks)
   ```
 
   **C implementation:** [shpopen.c:1008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=en#line-1008)
@@ -3899,7 +3899,7 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\SHPCreateObject`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_b3659026b8636f48)
+- [`geo.SHPCreateObject`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_b3659026b8636f48)
 
   **Call form `SHPCreateObject`:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
 
@@ -3933,7 +3933,7 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\SHPCreateSimpleObject`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_0566945f89c56218)
+- [`geo.SHPCreateSimpleObject`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_0566945f89c56218)
 
   **Call form `SHPCreateSimpleObject`:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
 
@@ -3947,7 +3947,7 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\SHPCreateTree`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_31ecc794d54302bf)
+- [`geo.SHPCreateTree`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_31ecc794d54302bf)
 
   **Call form `SHPCreateTree`:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
 
@@ -3961,7 +3961,7 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\SHPDestroyObject`](../../docs/core_catalog/bindings/geo.lm2#L5143)
+- [`geo.SHPDestroyObject`](../../docs/core_catalog/bindings/geo.lm2#L5143)
 
   **Upstream usage excerpt:**
 
@@ -3986,7 +3986,7 @@ The result is 2. Adding rows does not change the number of fields.
   **Call shape [`SHPDestroyObject`](../../docs/core_catalog/bindings/geo.lm2#L5143):**
 
   ```lm2
-  geo\shapelib\SHPDestroyObject(input_psObject)
+  geo.shapelib\SHPDestroyObject(input_psObject)
   ```
 
   **C implementation:** [shpopen.c:2859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=en#line-2859)
@@ -3999,12 +3999,12 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\SHPDestroyTree`](../../docs/core_catalog/bindings/geo.lm2#L5152)
+- [`geo.SHPDestroyTree`](../../docs/core_catalog/bindings/geo.lm2#L5152)
 
   **Call shape [`SHPDestroyTree`](../../docs/core_catalog/bindings/geo.lm2#L5152):**
 
   ```lm2
-  geo\shapelib\SHPDestroyTree(input_hTree)
+  geo.shapelib\SHPDestroyTree(input_hTree)
   ```
 
   **C implementation:** [shptree.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=en#line-227)
@@ -4017,7 +4017,7 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\SHPGetInfo`](../../docs/core_catalog/bindings/geo.lm2#L4940)
+- [`geo.SHPGetInfo`](../../docs/core_catalog/bindings/geo.lm2#L4940)
 
   **Upstream usage excerpt:**
 
@@ -4042,7 +4042,7 @@ The result is 2. Adding rows does not change the number of fields.
   **Call shape [`SHPGetInfo`](../../docs/core_catalog/bindings/geo.lm2#L4940):**
 
   ```lm2
-  geo\shapelib\SHPGetInfo(input_hSHP input_pnEntities input_pnShapeType input_padfMinBound input_padfMaxBound)
+  geo.shapelib\SHPGetInfo(input_hSHP input_pnEntities input_pnShapeType input_padfMinBound input_padfMaxBound)
   ```
 
   **C implementation:** [shpopen.c:963](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=en#line-963)
@@ -4055,7 +4055,7 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\SHPOpen`](../../docs/core_catalog/bindings/geo.lm2#L4553)
+- [`geo.SHPOpen`](../../docs/core_catalog/bindings/geo.lm2#L4553)
 
   will be NULL as it is not necessary to keep the SHX file open
 
@@ -4082,7 +4082,7 @@ The result is 2. Adding rows does not change the number of fields.
   **Call shape [`SHPOpen`](../../docs/core_catalog/bindings/geo.lm2#L4553):**
 
   ```lm2
-  geo\shapelib\SHPOpen(input_pszShapeFile input_pszAccess)
+  geo.shapelib\SHPOpen(input_pszShapeFile input_pszAccess)
   ```
 
   <a id="worked-capi_b18d30bf83dba872"></a>
@@ -4094,9 +4094,9 @@ The result is 2. Adding rows does not change the number of fields.
   ReadSHPOpen:
       const: pszShapeFile :@char
       const: pszAccess :@char
-      return: geo\shapelib\SHPHandle
+      return: geo.shapelib\SHPHandle
       run:
-          return: geo\shapelib\SHPOpen(pszShapeFile pszAccess)
+          return: geo.shapelib\SHPOpen(pszShapeFile pszAccess)
   ```
 
   Calling `run` yields a `SHPHandle` value that another method of the same input type can receive.
@@ -4111,12 +4111,12 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\SHPOpenDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L5049)
+- [`geo.SHPOpenDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L5049)
 
   **Call shape [`SHPOpenDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L5049):**
 
   ```lm2
-  geo\shapelib\SHPOpenDiskTree(input_pszQIXFilename input_psHooks)
+  geo.shapelib\SHPOpenDiskTree(input_pszQIXFilename input_psHooks)
   ```
 
   **C implementation:** [shptree.c:674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=en#line-674)
@@ -4129,12 +4129,12 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\SHPOpenLL`](../../docs/core_catalog/bindings/geo.lm2#L4980)
+- [`geo.SHPOpenLL`](../../docs/core_catalog/bindings/geo.lm2#L4980)
 
   **Call shape [`SHPOpenLL`](../../docs/core_catalog/bindings/geo.lm2#L4980):**
 
   ```lm2
-  geo\shapelib\SHPOpenLL(input_pszShapeFile input_pszAccess input_psHooks)
+  geo.shapelib\SHPOpenLL(input_pszShapeFile input_pszAccess input_psHooks)
   ```
 
   **C implementation:** [shpopen.c:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=en#line-259)
@@ -4147,12 +4147,12 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\SHPOpenLLEx`](../../docs/core_catalog/bindings/geo.lm2#L5009)
+- [`geo.SHPOpenLLEx`](../../docs/core_catalog/bindings/geo.lm2#L5009)
 
   **Call shape [`SHPOpenLLEx`](../../docs/core_catalog/bindings/geo.lm2#L5009):**
 
   ```lm2
-  geo\shapelib\SHPOpenLLEx(input_pszShapeFile input_pszAccess input_psHooks input_bRestoreSHX)
+  geo.shapelib\SHPOpenLLEx(input_pszShapeFile input_pszAccess input_psHooks input_bRestoreSHX)
   ```
 
   **C implementation:** [shpopen.c:630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=en#line-630)
@@ -4165,7 +4165,7 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\SHPPartTypeName`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_991d29616347106a)
+- [`geo.SHPPartTypeName`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_991d29616347106a)
 
   **Call form `SHPPartTypeName`:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
 
@@ -4199,7 +4199,7 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\SHPReadObject`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_2fe98898c5771bee)
+- [`geo.SHPReadObject`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_2fe98898c5771bee)
 
   **Call form `SHPReadObject`:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
 
@@ -4233,12 +4233,12 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\SHPRestoreSHX`](../../docs/core_catalog/bindings/geo.lm2#L4993)
+- [`geo.SHPRestoreSHX`](../../docs/core_catalog/bindings/geo.lm2#L4993)
 
   **Call shape [`SHPRestoreSHX`](../../docs/core_catalog/bindings/geo.lm2#L4993):**
 
   ```lm2
-  geo\shapelib\SHPRestoreSHX(input_pszShapeFile input_pszAccess input_psHooks)
+  geo.shapelib\SHPRestoreSHX(input_pszShapeFile input_pszAccess input_psHooks)
   ```
 
   **C implementation:** [shpopen.c:653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=en#line-653)
@@ -4251,7 +4251,7 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\SHPRewindObject`](../../docs/core_catalog/bindings/geo.lm2#L4925)
+- [`geo.SHPRewindObject`](../../docs/core_catalog/bindings/geo.lm2#L4925)
 
   **Upstream usage excerpt:**
 
@@ -4276,7 +4276,7 @@ The result is 2. Adding rows does not change the number of fields.
   **Call shape [`SHPRewindObject`](../../docs/core_catalog/bindings/geo.lm2#L4925):**
 
   ```lm2
-  geo\shapelib\SHPRewindObject(input_hSHP input_psObject)
+  geo.shapelib\SHPRewindObject(input_hSHP input_psObject)
   ```
 
   **C implementation:** [shpopen.c:2999](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=en#line-2999)
@@ -4289,14 +4289,14 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\SHPSetFastModeReadObject`](../../docs/core_catalog/bindings/geo.lm2#L4823)
+- [`geo.SHPSetFastModeReadObject`](../../docs/core_catalog/bindings/geo.lm2#L4823)
 
   type. It is illegal to free at hand any of the pointer members of the SHPObject structure
 
   **Call shape [`SHPSetFastModeReadObject`](../../docs/core_catalog/bindings/geo.lm2#L4823):**
 
   ```lm2
-  geo\shapelib\SHPSetFastModeReadObject(input_hSHP input_bFastMode)
+  geo.shapelib\SHPSetFastModeReadObject(input_hSHP input_bFastMode)
   ```
 
   **C implementation:** [shpopen.c:942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=en#line-942)
@@ -4309,12 +4309,12 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\SHPTreeAddShapeId`](../../docs/core_catalog/bindings/geo.lm2#L5115)
+- [`geo.SHPTreeAddShapeId`](../../docs/core_catalog/bindings/geo.lm2#L5115)
 
   **Call shape [`SHPTreeAddShapeId`](../../docs/core_catalog/bindings/geo.lm2#L5115):**
 
   ```lm2
-  geo\shapelib\SHPTreeAddShapeId(input_hTree input_psObject)
+  geo.shapelib\SHPTreeAddShapeId(input_hTree input_psObject)
   ```
 
   **C implementation:** [shptree.c:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=en#line-488)
@@ -4327,12 +4327,12 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\SHPTreeTrimExtraNodes`](../../docs/core_catalog/bindings/geo.lm2#L5157)
+- [`geo.SHPTreeTrimExtraNodes`](../../docs/core_catalog/bindings/geo.lm2#L5157)
 
   **Call shape [`SHPTreeTrimExtraNodes`](../../docs/core_catalog/bindings/geo.lm2#L5157):**
 
   ```lm2
-  geo\shapelib\SHPTreeTrimExtraNodes(input_hTree)
+  geo.shapelib\SHPTreeTrimExtraNodes(input_hTree)
   ```
 
   **C implementation:** [shptree.c:659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=en#line-659)
@@ -4345,7 +4345,7 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\SHPTypeName`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_613f2e10d654faa4)
+- [`geo.SHPTypeName`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_613f2e10d654faa4)
 
   **Call form `SHPTypeName`:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
 
@@ -4379,12 +4379,12 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\SHPWriteHeader`](../../docs/core_catalog/bindings/geo.lm2#L4487)
+- [`geo.SHPWriteHeader`](../../docs/core_catalog/bindings/geo.lm2#L4487)
 
   **Call shape [`SHPWriteHeader`](../../docs/core_catalog/bindings/geo.lm2#L4487):**
 
   ```lm2
-  geo\shapelib\SHPWriteHeader(input_hSHP)
+  geo.shapelib\SHPWriteHeader(input_hSHP)
   ```
 
   **C implementation:** [shpopen.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=en#line-62)
@@ -4397,7 +4397,7 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\SHPWriteObject`](../../docs/core_catalog/bindings/geo.lm2#L4837)
+- [`geo.SHPWriteObject`](../../docs/core_catalog/bindings/geo.lm2#L4837)
 
   **Upstream usage excerpt:**
 
@@ -4422,7 +4422,7 @@ The result is 2. Adding rows does not change the number of fields.
   **Call shape [`SHPWriteObject`](../../docs/core_catalog/bindings/geo.lm2#L4837):**
 
   ```lm2
-  geo\shapelib\SHPWriteObject(input_hSHP input_iShape input_psObject)
+  geo.shapelib\SHPWriteObject(input_hSHP input_iShape input_psObject)
   ```
 
   **C implementation:** [shpopen.c:1390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=en#line-1390)
@@ -4435,12 +4435,12 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\SHPWriteTree`](../../docs/core_catalog/bindings/geo.lm2#L5088)
+- [`geo.SHPWriteTree`](../../docs/core_catalog/bindings/geo.lm2#L5088)
 
   **Call shape [`SHPWriteTree`](../../docs/core_catalog/bindings/geo.lm2#L5088):**
 
   ```lm2
-  geo\shapelib\SHPWriteTree(input_hTree input_pszFilename)
+  geo.shapelib\SHPWriteTree(input_hTree input_pszFilename)
   ```
 
   **C implementation:** [shptree.c:1042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=en#line-1042)
@@ -4453,12 +4453,12 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
-- [`geo\SHPWriteTreeLL`](../../docs/core_catalog/bindings/geo.lm2#L5103)
+- [`geo.SHPWriteTreeLL`](../../docs/core_catalog/bindings/geo.lm2#L5103)
 
   **Call shape [`SHPWriteTreeLL`](../../docs/core_catalog/bindings/geo.lm2#L5103):**
 
   ```lm2
-  geo\shapelib\SHPWriteTreeLL(input_hTree input_pszFilename input_psHooks)
+  geo.shapelib\SHPWriteTreeLL(input_hTree input_pszFilename input_psHooks)
   ```
 
   **C implementation:** [shptree.c:1055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=en#line-1055)
@@ -4482,12 +4482,12 @@ The result is 2. Adding rows does not change the number of fields.
 | `h3Set`, `numHexes`, `compactedSet`, `numCompacted`, `children`, `out` | Input/output cell sets and counts; query the required result-array size with the corresponding size operation first. |
 | `str`, `childPos` | Text H3 index or a child’s ordinal position in the hierarchy. |
 
-- [`geo\areNeighborCells`](../../docs/core_catalog/bindings/geo.lm2#L2754)
+- [`geo.areNeighborCells`](../../docs/core_catalog/bindings/geo.lm2#L2754)
 
   **Call shape [`areNeighborCells`](../../docs/core_catalog/bindings/geo.lm2#L2754):**
 
   ```lm2
-  geo\h3\areNeighborCells(input_origin input_destination input_out)
+  geo.h3\areNeighborCells(input_origin input_destination input_out)
   ```
 
   **C implementation:** [directedEdge.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=en#line-38)
@@ -4500,12 +4500,12 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\cellToCenterChild`](../../docs/core_catalog/bindings/geo.lm2#L2808)
+- [`geo.cellToCenterChild`](../../docs/core_catalog/bindings/geo.lm2#L2808)
 
   **Call shape [`cellToCenterChild`](../../docs/core_catalog/bindings/geo.lm2#L2808):**
 
   ```lm2
-  geo\h3\cellToCenterChild(input_h input_childRes input_child)
+  geo.h3\cellToCenterChild(input_h input_childRes input_child)
   ```
 
   **C implementation:** [h3Index.c:536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-536)
@@ -4518,12 +4518,12 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\cellToChildPos`](../../docs/core_catalog/bindings/geo.lm2#L2941)
+- [`geo.cellToChildPos`](../../docs/core_catalog/bindings/geo.lm2#L2941)
 
   **Call shape [`cellToChildPos`](../../docs/core_catalog/bindings/geo.lm2#L2941):**
 
   ```lm2
-  geo\h3\cellToChildPos(input_child input_parentRes input_out)
+  geo.h3\cellToChildPos(input_child input_parentRes input_out)
   ```
 
   **C implementation:** [h3Index.c:1387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-1387)
@@ -4536,12 +4536,12 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\cellToChildren`](../../docs/core_catalog/bindings/geo.lm2#L2821)
+- [`geo.cellToChildren`](../../docs/core_catalog/bindings/geo.lm2#L2821)
 
   **Call shape [`cellToChildren`](../../docs/core_catalog/bindings/geo.lm2#L2821):**
 
   ```lm2
-  geo\h3\cellToChildren(input_h input_childRes input_children)
+  geo.h3\cellToChildren(input_h input_childRes input_children)
   ```
 
   **C implementation:** [h3Index.c:499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-499)
@@ -4554,12 +4554,12 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\cellToChildrenSize`](../../docs/core_catalog/bindings/geo.lm2#L2954)
+- [`geo.cellToChildrenSize`](../../docs/core_catalog/bindings/geo.lm2#L2954)
 
   **Call shape [`cellToChildrenSize`](../../docs/core_catalog/bindings/geo.lm2#L2954):**
 
   ```lm2
-  geo\h3\cellToChildrenSize(input_h input_childRes input_out)
+  geo.h3\cellToChildrenSize(input_h input_childRes input_out)
   ```
 
   **C implementation:** [h3Index.c:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-460)
@@ -4572,12 +4572,12 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\cellToLocalIj`](../../docs/core_catalog/bindings/geo.lm2#L2794)
+- [`geo.cellToLocalIj`](../../docs/core_catalog/bindings/geo.lm2#L2794)
 
   **Call shape [`cellToLocalIj`](../../docs/core_catalog/bindings/geo.lm2#L2794):**
 
   ```lm2
-  geo\h3\cellToLocalIj(input_origin input_h3 input_mode input_out)
+  geo.h3\cellToLocalIj(input_origin input_h3 input_mode input_out)
   ```
 
   **C implementation:** [localij.c:536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Flocalij.c&lang=en#line-536)
@@ -4590,12 +4590,12 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\cellToParent`](../../docs/core_catalog/bindings/geo.lm2#L2834)
+- [`geo.cellToParent`](../../docs/core_catalog/bindings/geo.lm2#L2834)
 
   **Call shape [`cellToParent`](../../docs/core_catalog/bindings/geo.lm2#L2834):**
 
   ```lm2
-  geo\h3\cellToParent(input_h input_parentRes input_parent)
+  geo.h3\cellToParent(input_h input_parentRes input_parent)
   ```
 
   **C implementation:** [h3Index.c:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-416)
@@ -4620,13 +4620,13 @@ The result is 2. Adding rows does not change the number of fields.
   CellParentAggregation:
       return: int
       run:
-          geo\h3\H3Index: cell parent
+          geo.h3\H3Index: cell parent
           text :[17]char
-          Standard\assert(geo\stringToH3("8928308280fffff" @cell) = H3Native\success())
-          Standard\assert(geo\isValidCell(cell) && geo\getResolution(cell) = 9)
-          Standard\assert(geo\cellToParent(cell 7 @parent) = H3Native\success())
-          Standard\assert(geo\isValidCell(parent) && geo\getResolution(parent) = 7)
-          Standard\assert(geo\h3ToString(parent @text[0] 17) = H3Native\success())
+          Standard\assert(geo.stringToH3("8928308280fffff" @cell) = H3Native\success())
+          Standard\assert(geo.isValidCell(cell) && geo.getResolution(cell) = 9)
+          Standard\assert(geo.cellToParent(cell 7 @parent) = H3Native\success())
+          Standard\assert(geo.isValidCell(parent) && geo.getResolution(parent) = 7)
+          Standard\assert(geo.h3ToString(parent @text[0] 17) = H3Native\success())
           Standard\assert(Standard\strcmp(@text[0] "872830828ffffff") = 0)
           Standard\puts("H3 resolution 9 -> 7: 8928308280fffff -> 872830828ffffff")
           return: 0
@@ -4636,12 +4636,12 @@ The result is 2. Adding rows does not change the number of fields.
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_cell_parent_aggregation.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_cell_parent_aggregation.lm3&lang=en&ref=main#line-1)
 
-- [`geo\childPosToCell`](../../docs/core_catalog/bindings/geo.lm2#L3194)
+- [`geo.childPosToCell`](../../docs/core_catalog/bindings/geo.lm2#L3194)
 
   **Call shape [`childPosToCell`](../../docs/core_catalog/bindings/geo.lm2#L3194):**
 
   ```lm2
-  geo\h3\childPosToCell(input_childPos input_parent input_childRes input_child)
+  geo.h3\childPosToCell(input_childPos input_parent input_childRes input_child)
   ```
 
   **C implementation:** [h3Index.c:1467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-1467)
@@ -4654,7 +4654,7 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\compactCells`](../../docs/core_catalog/bindings/geo.lm2#L3428)
+- [`geo.compactCells`](../../docs/core_catalog/bindings/geo.lm2#L3428)
 
   **Upstream usage excerpt:**
 
@@ -4679,7 +4679,7 @@ The result is 2. Adding rows does not change the number of fields.
   **Call shape [`compactCells`](../../docs/core_catalog/bindings/geo.lm2#L3428):**
 
   ```lm2
-  geo\h3\compactCells(input_h3Set input_compactedSet input_numHexes)
+  geo.h3\compactCells(input_h3Set input_compactedSet input_numHexes)
   ```
 
   **C implementation:** [h3Index.c:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-556)
@@ -4692,12 +4692,12 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\constructCell`](../../docs/core_catalog/bindings/geo.lm2#L3209)
+- [`geo.constructCell`](../../docs/core_catalog/bindings/geo.lm2#L3209)
 
   **Call shape [`constructCell`](../../docs/core_catalog/bindings/geo.lm2#L3209):**
 
   ```lm2
-  geo\h3\constructCell(input_res input_baseCellNumber input_digits input_out)
+  geo.h3\constructCell(input_res input_baseCellNumber input_digits input_out)
   ```
 
   **C implementation:** [h3Index.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-135)
@@ -4710,12 +4710,12 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\describeH3Error`](../../docs/core_catalog/bindings/geo.lm2#L2644)
+- [`geo.describeH3Error`](../../docs/core_catalog/bindings/geo.lm2#L2644)
 
   **Call shape [`describeH3Error`](../../docs/core_catalog/bindings/geo.lm2#L2644):**
 
   ```lm2
-  geo\h3\describeH3Error(input_err)
+  geo.h3\describeH3Error(input_err)
   ```
 
   **C implementation:** [h3Index.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-74)
@@ -4728,12 +4728,12 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\getBaseCellNumber`](../../docs/core_catalog/bindings/geo.lm2#L2663)
+- [`geo.getBaseCellNumber`](../../docs/core_catalog/bindings/geo.lm2#L2663)
 
   **Call shape [`getBaseCellNumber`](../../docs/core_catalog/bindings/geo.lm2#L2663):**
 
   ```lm2
-  geo\h3\getBaseCellNumber(input_h)
+  geo.h3\getBaseCellNumber(input_h)
   ```
 
   <a id="worked-capi_31873a8f9b583c71"></a>
@@ -4742,7 +4742,7 @@ The result is 2. Adding rows does not change the number of fields.
   Compare the result of `getBaseCellNumber` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured := geo\h3\getBaseCellNumber(h), atLeast16 := measured >= 16
+  int: measured := geo.h3\getBaseCellNumber(h), atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -4757,12 +4757,12 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\getIcosahedronFaces`](../../docs/core_catalog/bindings/geo.lm2#L3160)
+- [`geo.getIcosahedronFaces`](../../docs/core_catalog/bindings/geo.lm2#L3160)
 
   **Call shape [`getIcosahedronFaces`](../../docs/core_catalog/bindings/geo.lm2#L3160):**
 
   ```lm2
-  geo\h3\getIcosahedronFaces(input_h3 input_out)
+  geo.h3\getIcosahedronFaces(input_h3 input_out)
   ```
 
   **C implementation:** [h3Index.c:1249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-1249)
@@ -4775,12 +4775,12 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\getIndexDigit`](../../docs/core_catalog/bindings/geo.lm2#L2927)
+- [`geo.getIndexDigit`](../../docs/core_catalog/bindings/geo.lm2#L2927)
 
   **Call shape [`getIndexDigit`](../../docs/core_catalog/bindings/geo.lm2#L2927):**
 
   ```lm2
-  geo\h3\getIndexDigit(input_h input_res input_out)
+  geo.h3\getIndexDigit(input_h input_res input_out)
   ```
 
   **C implementation:** [h3Index.c:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-116)
@@ -4793,12 +4793,12 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\getNumCells`](../../docs/core_catalog/bindings/geo.lm2#L3280)
+- [`geo.getNumCells`](../../docs/core_catalog/bindings/geo.lm2#L3280)
 
   **Call shape [`getNumCells`](../../docs/core_catalog/bindings/geo.lm2#L3280):**
 
   ```lm2
-  geo\h3\getNumCells(input_res input_out)
+  geo.h3\getNumCells(input_res input_out)
   ```
 
   **C implementation:** [latLng.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=en#line-279)
@@ -4811,12 +4811,12 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\getPentagons`](../../docs/core_catalog/bindings/geo.lm2#L3221)
+- [`geo.getPentagons`](../../docs/core_catalog/bindings/geo.lm2#L3221)
 
   **Call shape [`getPentagons`](../../docs/core_catalog/bindings/geo.lm2#L3221):**
 
   ```lm2
-  geo\h3\getPentagons(input_res input_out)
+  geo.h3\getPentagons(input_res input_out)
   ```
 
   **C implementation:** [h3Index.c:1337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-1337)
@@ -4829,12 +4829,12 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\getRes0Cells`](../../docs/core_catalog/bindings/geo.lm2#L3466)
+- [`geo.getRes0Cells`](../../docs/core_catalog/bindings/geo.lm2#L3466)
 
   **Call shape [`getRes0Cells`](../../docs/core_catalog/bindings/geo.lm2#L3466):**
 
   ```lm2
-  geo\h3\getRes0Cells(input_out)
+  geo.h3\getRes0Cells(input_out)
   ```
 
   **C implementation:** [baseCells.c:931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FbaseCells.c&lang=en#line-931)
@@ -4847,12 +4847,12 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\getResolution`](../../docs/core_catalog/bindings/geo.lm2#L2668)
+- [`geo.getResolution`](../../docs/core_catalog/bindings/geo.lm2#L2668)
 
   **Call shape [`getResolution`](../../docs/core_catalog/bindings/geo.lm2#L2668):**
 
   ```lm2
-  geo\h3\getResolution(input_h)
+  geo.h3\getResolution(input_h)
   ```
 
   **C implementation:** [h3Index.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-87)
@@ -4865,7 +4865,7 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\gridDisk`](../../docs/core_catalog/bindings/geo.lm2#L2847)
+- [`geo.gridDisk`](../../docs/core_catalog/bindings/geo.lm2#L2847)
 
   **Upstream usage excerpt:**
 
@@ -4890,7 +4890,7 @@ The result is 2. Adding rows does not change the number of fields.
   **Call shape [`gridDisk`](../../docs/core_catalog/bindings/geo.lm2#L2847):**
 
   ```lm2
-  geo\h3\gridDisk(input_origin input_k input_out)
+  geo.h3\gridDisk(input_origin input_k input_out)
   ```
 
   **C implementation:** [algos.c:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=en#line-201)
@@ -4903,12 +4903,12 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\gridDiskUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L2854)
+- [`geo.gridDiskUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L2854)
 
   **Call shape [`gridDiskUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L2854):**
 
   ```lm2
-  geo\h3\gridDiskUnsafe(input_origin input_k input_out)
+  geo.h3\gridDiskUnsafe(input_origin input_k input_out)
   ```
 
   **C implementation:** [algos.c:649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=en#line-649)
@@ -4921,12 +4921,12 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\gridDisksUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L3295)
+- [`geo.gridDisksUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L3295)
 
   **Call shape [`gridDisksUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L3295):**
 
   ```lm2
-  geo\h3\gridDisksUnsafe(input_h3Set input_length input_k input_out)
+  geo.h3\gridDisksUnsafe(input_h3Set input_length input_k input_out)
   ```
 
   **C implementation:** [algos.c:767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=en#line-767)
@@ -4939,12 +4939,12 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\gridPathCells`](../../docs/core_catalog/bindings/geo.lm2#L2741)
+- [`geo.gridPathCells`](../../docs/core_catalog/bindings/geo.lm2#L2741)
 
   **Call shape [`gridPathCells`](../../docs/core_catalog/bindings/geo.lm2#L2741):**
 
   ```lm2
-  geo\h3\gridPathCells(input_start input_end input_out)
+  geo.h3\gridPathCells(input_start input_end input_out)
   ```
 
   **C implementation:** [localij.c:768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Flocalij.c&lang=en#line-768)
@@ -4957,12 +4957,12 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\gridPathCellsSize`](../../docs/core_catalog/bindings/geo.lm2#L2779)
+- [`geo.gridPathCellsSize`](../../docs/core_catalog/bindings/geo.lm2#L2779)
 
   **Call shape [`gridPathCellsSize`](../../docs/core_catalog/bindings/geo.lm2#L2779):**
 
   ```lm2
-  geo\h3\gridPathCellsSize(input_start input_end input_size)
+  geo.h3\gridPathCellsSize(input_start input_end input_size)
   ```
 
   **C implementation:** [localij.c:624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Flocalij.c&lang=en#line-624)
@@ -4975,12 +4975,12 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\gridRing`](../../docs/core_catalog/bindings/geo.lm2#L2861)
+- [`geo.gridRing`](../../docs/core_catalog/bindings/geo.lm2#L2861)
 
   **Call shape [`gridRing`](../../docs/core_catalog/bindings/geo.lm2#L2861):**
 
   ```lm2
-  geo\h3\gridRing(input_origin input_k input_out)
+  geo.h3\gridRing(input_origin input_k input_out)
   ```
 
   **C implementation:** [algos.c:369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=en#line-369)
@@ -4993,12 +4993,12 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\gridRingUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L2868)
+- [`geo.gridRingUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L2868)
 
   **Call shape [`gridRingUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L2868):**
 
   ```lm2
-  geo\h3\gridRingUnsafe(input_origin input_k input_out)
+  geo.h3\gridRingUnsafe(input_origin input_k input_out)
   ```
 
   **C implementation:** [algos.c:797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=en#line-797)
@@ -5011,12 +5011,12 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\h3ToString`](../../docs/core_catalog/bindings/geo.lm2#L3085)
+- [`geo.h3ToString`](../../docs/core_catalog/bindings/geo.lm2#L3085)
 
   **Call shape [`h3ToString`](../../docs/core_catalog/bindings/geo.lm2#L3085):**
 
   ```lm2
-  geo\h3\h3ToString(input_h input_str input_sz)
+  geo.h3\h3ToString(input_h input_str input_sz)
   ```
 
   **C implementation:** [h3Index.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-196)
@@ -5029,12 +5029,12 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\isPentagon`](../../docs/core_catalog/bindings/geo.lm2#L2673)
+- [`geo.isPentagon`](../../docs/core_catalog/bindings/geo.lm2#L2673)
 
   **Call shape [`isPentagon`](../../docs/core_catalog/bindings/geo.lm2#L2673):**
 
   ```lm2
-  geo\h3\isPentagon(input_h)
+  geo.h3\isPentagon(input_h)
   ```
 
   **C implementation:** [h3Index.c:845](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-845)
@@ -5047,12 +5047,12 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\isResClassIII`](../../docs/core_catalog/bindings/geo.lm2#L2678)
+- [`geo.isResClassIII`](../../docs/core_catalog/bindings/geo.lm2#L2678)
 
   **Call shape [`isResClassIII`](../../docs/core_catalog/bindings/geo.lm2#L2678):**
 
   ```lm2
-  geo\h3\isResClassIII(input_h)
+  geo.h3\isResClassIII(input_h)
   ```
 
   **C implementation:** [h3Index.c:838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-838)
@@ -5065,12 +5065,12 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\isValidCell`](../../docs/core_catalog/bindings/geo.lm2#L2683)
+- [`geo.isValidCell`](../../docs/core_catalog/bindings/geo.lm2#L2683)
 
   **Call shape [`isValidCell`](../../docs/core_catalog/bindings/geo.lm2#L2683):**
 
   ```lm2
-  geo\h3\isValidCell(input_h)
+  geo.h3\isValidCell(input_h)
   ```
 
   **C implementation:** [h3Index.c:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-343)
@@ -5083,12 +5083,12 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\isValidIndex`](../../docs/core_catalog/bindings/geo.lm2#L2688)
+- [`geo.isValidIndex`](../../docs/core_catalog/bindings/geo.lm2#L2688)
 
   **Call shape [`isValidIndex`](../../docs/core_catalog/bindings/geo.lm2#L2688):**
 
   ```lm2
-  geo\h3\isValidIndex(input_h)
+  geo.h3\isValidIndex(input_h)
   ```
 
   **C implementation:** [h3Index.c:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-388)
@@ -5101,12 +5101,12 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\localIjToCell`](../../docs/core_catalog/bindings/geo.lm2#L3101)
+- [`geo.localIjToCell`](../../docs/core_catalog/bindings/geo.lm2#L3101)
 
   **Call shape [`localIjToCell`](../../docs/core_catalog/bindings/geo.lm2#L3101):**
 
   ```lm2
-  geo\h3\localIjToCell(input_origin input_ij input_mode input_out)
+  geo.h3\localIjToCell(input_origin input_ij input_mode input_out)
   ```
 
   **C implementation:** [localij.c:570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Flocalij.c&lang=en#line-570)
@@ -5119,12 +5119,12 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\maxFaceCount`](../../docs/core_catalog/bindings/geo.lm2#L3166)
+- [`geo.maxFaceCount`](../../docs/core_catalog/bindings/geo.lm2#L3166)
 
   **Call shape [`maxFaceCount`](../../docs/core_catalog/bindings/geo.lm2#L3166):**
 
   ```lm2
-  geo\h3\maxFaceCount(input_h3 input_out)
+  geo.h3\maxFaceCount(input_h3 input_out)
   ```
 
   **C implementation:** [h3Index.c:1233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-1233)
@@ -5137,7 +5137,7 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\maxGridDiskSize`](../../docs/core_catalog/bindings/geo.lm2#L3263)
+- [`geo.maxGridDiskSize`](../../docs/core_catalog/bindings/geo.lm2#L3263)
 
   **Upstream usage excerpt:**
 
@@ -5162,7 +5162,7 @@ The result is 2. Adding rows does not change the number of fields.
   **Call shape [`maxGridDiskSize`](../../docs/core_catalog/bindings/geo.lm2#L3263):**
 
   ```lm2
-  geo\h3\maxGridDiskSize(input_k input_out)
+  geo.h3\maxGridDiskSize(input_k input_out)
   ```
 
   **C implementation:** [algos.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=en#line-169)
@@ -5175,12 +5175,12 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\maxGridRingSize`](../../docs/core_catalog/bindings/geo.lm2#L3269)
+- [`geo.maxGridRingSize`](../../docs/core_catalog/bindings/geo.lm2#L3269)
 
   **Call shape [`maxGridRingSize`](../../docs/core_catalog/bindings/geo.lm2#L3269):**
 
   ```lm2
-  geo\h3\maxGridRingSize(input_k input_out)
+  geo.h3\maxGridRingSize(input_k input_out)
   ```
 
   **C implementation:** [algos.c:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=en#line-345)
@@ -5193,12 +5193,12 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\pentagonCount`](../../docs/core_catalog/bindings/geo.lm2#L3451)
+- [`geo.pentagonCount`](../../docs/core_catalog/bindings/geo.lm2#L3451)
 
   **Call shape [`pentagonCount`](../../docs/core_catalog/bindings/geo.lm2#L3451):**
 
   ```lm2
-  geo\h3\pentagonCount()
+  geo.h3\pentagonCount()
   ```
 
   **C implementation:** [h3Index.c:1329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-1329)
@@ -5211,12 +5211,12 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\res0CellCount`](../../docs/core_catalog/bindings/geo.lm2#L3456)
+- [`geo.res0CellCount`](../../docs/core_catalog/bindings/geo.lm2#L3456)
 
   **Call shape [`res0CellCount`](../../docs/core_catalog/bindings/geo.lm2#L3456):**
 
   ```lm2
-  geo\h3\res0CellCount()
+  geo.h3\res0CellCount()
   ```
 
   **C implementation:** [baseCells.c:922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FbaseCells.c&lang=en#line-922)
@@ -5229,7 +5229,7 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\stringToH3`](../../docs/core_catalog/bindings/geo.lm2#L3178)
+- [`geo.stringToH3`](../../docs/core_catalog/bindings/geo.lm2#L3178)
 
   **Upstream usage excerpt:**
 
@@ -5254,7 +5254,7 @@ The result is 2. Adding rows does not change the number of fields.
   **Call shape [`stringToH3`](../../docs/core_catalog/bindings/geo.lm2#L3178):**
 
   ```lm2
-  geo\h3\stringToH3(input_str input_out)
+  geo.h3\stringToH3(input_str input_out)
   ```
 
   **C implementation:** [h3Index.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-179)
@@ -5267,7 +5267,7 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\uncompactCells`](../../docs/core_catalog/bindings/geo.lm2#L3400)
+- [`geo.uncompactCells`](../../docs/core_catalog/bindings/geo.lm2#L3400)
 
   **Upstream usage excerpt:**
 
@@ -5292,7 +5292,7 @@ The result is 2. Adding rows does not change the number of fields.
   **Call shape [`uncompactCells`](../../docs/core_catalog/bindings/geo.lm2#L3400):**
 
   ```lm2
-  geo\h3\uncompactCells(input_compactedSet input_numCompacted input_outSet input_numOut input_res)
+  geo.h3\uncompactCells(input_compactedSet input_numCompacted input_outSet input_numOut input_res)
   ```
 
   **C implementation:** [h3Index.c:779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-779)
@@ -5305,7 +5305,7 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
-- [`geo\uncompactCellsSize`](../../docs/core_catalog/bindings/geo.lm2#L3381)
+- [`geo.uncompactCellsSize`](../../docs/core_catalog/bindings/geo.lm2#L3381)
 
   **Upstream usage excerpt:**
 
@@ -5330,7 +5330,7 @@ The result is 2. Adding rows does not change the number of fields.
   **Call shape [`uncompactCellsSize`](../../docs/core_catalog/bindings/geo.lm2#L3381):**
 
   ```lm2
-  geo\h3\uncompactCellsSize(input_compactedSet input_numCompacted input_res input_out)
+  geo.h3\uncompactCellsSize(input_compactedSet input_numCompacted input_res input_out)
   ```
 
   **C implementation:** [h3Index.c:806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=en#line-806)
@@ -5354,14 +5354,14 @@ The result is 2. Adding rows does not change the number of fields.
 | `f`, `new_scale` | minmea value/scale number and a new scale for rescaling. |
 | `format`, `varargs`, `talker`, `id` | Parsing format with output arguments or sender/message-type identifiers. |
 
-- [`geo\minmea_check`](../../docs/core_catalog/bindings/geo.lm2#L3714)
+- [`geo.minmea_check`](../../docs/core_catalog/bindings/geo.lm2#L3714)
 
   Check sentence validity and checksum. Returns true for valid sentences.
 
   **Call shape [`minmea_check`](../../docs/core_catalog/bindings/geo.lm2#L3714):**
 
   ```lm2
-  geo\minmea\minmea_check(input_sentence input_strict)
+  geo.minmea\minmea_check(input_sentence input_strict)
   ```
 
   <a id="worked-capi_ffe28c23608dfadc"></a>
@@ -5371,7 +5371,7 @@ The result is 2. Adding rows does not change the number of fields.
 
   ```lm2
   matches :int 0
-  flag :native_bool geo\minmea\minmea_check(sentence strict)
+  flag :native_bool geo.minmea\minmea_check(sentence strict)
   if: flag
       matches += 1
   ```
@@ -5388,14 +5388,14 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
-- [`geo\minmea_checksum`](../../docs/core_catalog/bindings/geo.lm2#L3660)
+- [`geo.minmea_checksum`](../../docs/core_catalog/bindings/geo.lm2#L3660)
 
   Calculate raw sentence checksum. Does not check sentence integrity.
 
   **Call shape [`minmea_checksum`](../../docs/core_catalog/bindings/geo.lm2#L3660):**
 
   ```lm2
-  geo\minmea\minmea_checksum(input_sentence)
+  geo.minmea\minmea_checksum(input_sentence)
   ```
 
   **C implementation:** [minmea.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-29)
@@ -5408,14 +5408,14 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
-- [`geo\minmea_getdatetime`](../../docs/core_catalog/bindings/geo.lm2#L3885)
+- [`geo.minmea_getdatetime`](../../docs/core_catalog/bindings/geo.lm2#L3885)
 
   Convert GPS UTC date/time representation to a UNIX calendar time.
 
   **Call shape [`minmea_getdatetime`](../../docs/core_catalog/bindings/geo.lm2#L3885):**
 
   ```lm2
-  geo\minmea\minmea_getdatetime(input_tm input_date input_time_)
+  geo.minmea\minmea_getdatetime(input_tm input_date input_time_)
   ```
 
   **C implementation:** [minmea.c:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-643)
@@ -5428,14 +5428,14 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
-- [`geo\minmea_gettime`](../../docs/core_catalog/bindings/geo.lm2#L3870)
+- [`geo.minmea_gettime`](../../docs/core_catalog/bindings/geo.lm2#L3870)
 
   Convert GPS UTC date/time representation to a UNIX timestamp.
 
   **Call shape [`minmea_gettime`](../../docs/core_catalog/bindings/geo.lm2#L3870):**
 
   ```lm2
-  geo\minmea\minmea_gettime(input_ts input_date input_time_)
+  geo.minmea\minmea_gettime(input_ts input_date input_time_)
   ```
 
   **C implementation:** [minmea.c:665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-665)
@@ -5448,14 +5448,14 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
-- [`geo\minmea_isfield`](../../docs/core_catalog/bindings/geo.lm2#L3648)
+- [`geo.minmea_isfield`](../../docs/core_catalog/bindings/geo.lm2#L3648)
 
   Check whether a character belongs to the set of characters allowed in a sentence data field.
 
   **Call shape [`minmea_isfield`](../../docs/core_catalog/bindings/geo.lm2#L3648):**
 
   ```lm2
-  geo\minmea\minmea_isfield(input_c)
+  geo.minmea\minmea_isfield(input_c)
   ```
 
   **Implementation in header:** [minmea.h:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-310) · [LMX adapter: geo.lm2:3642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3642)
@@ -5468,14 +5468,14 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
-- [`geo\minmea_parse_gbs`](../../docs/core_catalog/bindings/geo.lm2#L3743)
+- [`geo.minmea_parse_gbs`](../../docs/core_catalog/bindings/geo.lm2#L3743)
 
   Parse a specific type of sentence. Return true on success.
 
   **Call shape [`minmea_parse_gbs`](../../docs/core_catalog/bindings/geo.lm2#L3743):**
 
   ```lm2
-  geo\minmea\minmea_parse_gbs(input_frame input_sentence)
+  geo.minmea\minmea_parse_gbs(input_frame input_sentence)
   ```
 
   **C implementation:** [minmea.c:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-395)
@@ -5488,7 +5488,7 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
-- [`geo\minmea_parse_gga`](../../docs/core_catalog/bindings/geo.lm2#L3757)
+- [`geo.minmea_parse_gga`](../../docs/core_catalog/bindings/geo.lm2#L3757)
 
   **Upstream usage excerpt:**
 
@@ -5513,7 +5513,7 @@ The result is 2. Adding rows does not change the number of fields.
   **Call shape [`minmea_parse_gga`](../../docs/core_catalog/bindings/geo.lm2#L3757):**
 
   ```lm2
-  geo\minmea\minmea_parse_gga(input_frame input_sentence)
+  geo.minmea\minmea_parse_gga(input_frame input_sentence)
   ```
 
   **C implementation:** [minmea.c:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-445)
@@ -5526,12 +5526,12 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
-- [`geo\minmea_parse_gll`](../../docs/core_catalog/bindings/geo.lm2#L3771)
+- [`geo.minmea_parse_gll`](../../docs/core_catalog/bindings/geo.lm2#L3771)
 
   **Call shape [`minmea_parse_gll`](../../docs/core_catalog/bindings/geo.lm2#L3771):**
 
   ```lm2
-  geo\minmea\minmea_parse_gll(input_frame input_sentence)
+  geo.minmea\minmea_parse_gll(input_frame input_sentence)
   ```
 
   **C implementation:** [minmea.c:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-502)
@@ -5544,12 +5544,12 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
-- [`geo\minmea_parse_gsa`](../../docs/core_catalog/bindings/geo.lm2#L3785)
+- [`geo.minmea_parse_gsa`](../../docs/core_catalog/bindings/geo.lm2#L3785)
 
   **Call shape [`minmea_parse_gsa`](../../docs/core_catalog/bindings/geo.lm2#L3785):**
 
   ```lm2
-  geo\minmea\minmea_parse_gsa(input_frame input_sentence)
+  geo.minmea\minmea_parse_gsa(input_frame input_sentence)
   ```
 
   **C implementation:** [minmea.c:472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-472)
@@ -5562,7 +5562,7 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
-- [`geo\minmea_parse_gst`](../../docs/core_catalog/bindings/geo.lm2#L3799)
+- [`geo.minmea_parse_gst`](../../docs/core_catalog/bindings/geo.lm2#L3799)
 
   **Upstream usage excerpt:**
 
@@ -5587,7 +5587,7 @@ The result is 2. Adding rows does not change the number of fields.
   **Call shape [`minmea_parse_gst`](../../docs/core_catalog/bindings/geo.lm2#L3799):**
 
   ```lm2
-  geo\minmea\minmea_parse_gst(input_frame input_sentence)
+  geo.minmea\minmea_parse_gst(input_frame input_sentence)
   ```
 
   **C implementation:** [minmea.c:525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-525)
@@ -5600,7 +5600,7 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
-- [`geo\minmea_parse_gsv`](../../docs/core_catalog/bindings/geo.lm2#L3813)
+- [`geo.minmea_parse_gsv`](../../docs/core_catalog/bindings/geo.lm2#L3813)
 
   **Upstream usage excerpt:**
 
@@ -5625,7 +5625,7 @@ The result is 2. Adding rows does not change the number of fields.
   **Call shape [`minmea_parse_gsv`](../../docs/core_catalog/bindings/geo.lm2#L3813):**
 
   ```lm2
-  geo\minmea\minmea_parse_gsv(input_frame input_sentence)
+  geo.minmea\minmea_parse_gsv(input_frame input_sentence)
   ```
 
   **C implementation:** [minmea.c:545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-545)
@@ -5638,7 +5638,7 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
-- [`geo\minmea_parse_rmc`](../../docs/core_catalog/bindings/geo.lm2#L3827)
+- [`geo.minmea_parse_rmc`](../../docs/core_catalog/bindings/geo.lm2#L3827)
 
   **Upstream usage excerpt:**
 
@@ -5663,7 +5663,7 @@ The result is 2. Adding rows does not change the number of fields.
   **Call shape [`minmea_parse_rmc`](../../docs/core_catalog/bindings/geo.lm2#L3827):**
 
   ```lm2
-  geo\minmea\minmea_parse_rmc(input_frame input_sentence)
+  geo.minmea\minmea_parse_rmc(input_frame input_sentence)
   ```
 
   **C implementation:** [minmea.c:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-416)
@@ -5690,11 +5690,11 @@ The result is 2. Adding rows does not change the number of fields.
       return: int
       run:
           const: sentence :@char "$GPRMC,123519,A,4807.038,N,01131.000,E,022.4,084.4,230394,003.1,W*6A"
-          fix :geo\minmea\struct_minmea_sentence_rmc
-          Standard\assert(geo\minmea_check(sentence 1))
-          Standard\assert(geo\minmea_parse_rmc(@fix sentence) && fix\valid)
-          Standard\assert(math\fabs(geo\minmea_tocoord(@(fix\latitude)) - 48.1173) < 1e-5)
-          Standard\assert(math\fabs(geo\minmea_tocoord(@(fix\longitude)) - 11.5166666667) < 1e-5)
+          fix :geo.minmea\struct_minmea_sentence_rmc
+          Standard\assert(geo.minmea_check(sentence 1))
+          Standard\assert(geo.minmea_parse_rmc(@fix sentence) && fix\valid)
+          Standard\assert(math.fabs(geo.minmea_tocoord(@(fix\latitude)) - 48.1173) < 1e-5)
+          Standard\assert(math.fabs(geo.minmea_tocoord(@(fix\longitude)) - 11.5166666667) < 1e-5)
           Standard\assert(fix\time\hours = 12 && fix\time\minutes = 35 && fix\time\seconds = 19)
           Standard\puts("GPS = 48.117300, 11.516667; time = 12:35:19")
           return: 0
@@ -5704,7 +5704,7 @@ The result is 2. Adding rows does not change the number of fields.
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_gps_position.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_gps_position.lm3&lang=en&ref=main#line-1)
 
-- [`geo\minmea_parse_vtg`](../../docs/core_catalog/bindings/geo.lm2#L3841)
+- [`geo.minmea_parse_vtg`](../../docs/core_catalog/bindings/geo.lm2#L3841)
 
   **Upstream usage excerpt:**
 
@@ -5729,7 +5729,7 @@ The result is 2. Adding rows does not change the number of fields.
   **Call shape [`minmea_parse_vtg`](../../docs/core_catalog/bindings/geo.lm2#L3841):**
 
   ```lm2
-  geo\minmea\minmea_parse_vtg(input_frame input_sentence)
+  geo.minmea\minmea_parse_vtg(input_frame input_sentence)
   ```
 
   **C implementation:** [minmea.c:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-583)
@@ -5742,7 +5742,7 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
-- [`geo\minmea_parse_zda`](../../docs/core_catalog/bindings/geo.lm2#L3855)
+- [`geo.minmea_parse_zda`](../../docs/core_catalog/bindings/geo.lm2#L3855)
 
   **Upstream usage excerpt:**
 
@@ -5767,7 +5767,7 @@ The result is 2. Adding rows does not change the number of fields.
   **Call shape [`minmea_parse_zda`](../../docs/core_catalog/bindings/geo.lm2#L3855):**
 
   ```lm2
-  geo\minmea\minmea_parse_zda(input_frame input_sentence)
+  geo.minmea\minmea_parse_zda(input_frame input_sentence)
   ```
 
   **C implementation:** [minmea.c:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-619)
@@ -5780,7 +5780,7 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
-- [`geo\minmea_rescale`](../../docs/core_catalog/bindings/geo.lm2#L3728)
+- [`geo.minmea_rescale`](../../docs/core_catalog/bindings/geo.lm2#L3728)
 
   Rescale a fixed-point value to a different scale. Rounds towards zero.
 
@@ -5807,7 +5807,7 @@ The result is 2. Adding rows does not change the number of fields.
   **Call shape [`minmea_rescale`](../../docs/core_catalog/bindings/geo.lm2#L3728):**
 
   ```lm2
-  geo\minmea\minmea_rescale(input_f input_new_scale)
+  geo.minmea\minmea_rescale(input_f input_new_scale)
   ```
 
   **Implementation in header:** [minmea.h:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-266) · [LMX adapter: geo.lm2:3719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3719)
@@ -5820,7 +5820,7 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
-- [`geo\minmea_scan`](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_22cb006ea8444816)
+- [`geo.minmea_scan`](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_22cb006ea8444816)
 
   Scanf-like processor for NMEA sentences. Supports the following formats: c - single character (char *) d - direction, returned as 1/-1, default 0 (int *) f - fractional, returned as value + scale (struct minmea_float *) i - decimal, default zero (int *) s - string (char *) t - talker identifier and type (union minmea_type *) D - date (struct minmea_date *) T - time stamp (struct minmea_time *) _ - ignore this field ; - following fields are optional Returns true on success. See library source code for details.
 
@@ -5836,14 +5836,14 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
-- [`geo\minmea_sentence`](../../docs/core_catalog/bindings/geo.lm2#L3671)
+- [`geo.minmea_sentence`](../../docs/core_catalog/bindings/geo.lm2#L3671)
 
   Get sentence id as string.
 
   **Call shape [`minmea_sentence`](../../docs/core_catalog/bindings/geo.lm2#L3671):**
 
   ```lm2
-  geo\minmea\minmea_sentence(input_id)
+  geo.minmea\minmea_sentence(input_id)
   ```
 
   **C implementation:** [minmea.c:370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-370)
@@ -5856,7 +5856,7 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
-- [`geo\minmea_sentence_id`](../../docs/core_catalog/bindings/geo.lm2#L3700)
+- [`geo.minmea_sentence_id`](../../docs/core_catalog/bindings/geo.lm2#L3700)
 
   Determine sentence identifier.
 
@@ -5883,7 +5883,7 @@ The result is 2. Adding rows does not change the number of fields.
   **Call shape [`minmea_sentence_id`](../../docs/core_catalog/bindings/geo.lm2#L3700):**
 
   ```lm2
-  geo\minmea\minmea_sentence_id(input_sentence input_strict)
+  geo.minmea\minmea_sentence_id(input_sentence input_strict)
   ```
 
   **C implementation:** [minmea.c:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-377)
@@ -5896,14 +5896,14 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
-- [`geo\minmea_talker_id`](../../docs/core_catalog/bindings/geo.lm2#L3685)
+- [`geo.minmea_talker_id`](../../docs/core_catalog/bindings/geo.lm2#L3685)
 
   Determine talker identifier.
 
   **Call shape [`minmea_talker_id`](../../docs/core_catalog/bindings/geo.lm2#L3685):**
 
   ```lm2
-  geo\minmea\minmea_talker_id(input_talker input_sentence)
+  geo.minmea\minmea_talker_id(input_talker input_sentence)
   ```
 
   **C implementation:** [minmea.c:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-339)
@@ -5916,7 +5916,7 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
-- [`geo\minmea_tofloat`](../../docs/core_catalog/bindings/geo.lm2#L3903)
+- [`geo.minmea_tofloat`](../../docs/core_catalog/bindings/geo.lm2#L3903)
 
   Convert a fixed-point value to a floating-point value. Returns NaN for "unknown" values.
 
@@ -5943,7 +5943,7 @@ The result is 2. Adding rows does not change the number of fields.
   **Call shape [`minmea_tofloat`](../../docs/core_catalog/bindings/geo.lm2#L3903):**
 
   ```lm2
-  geo\minmea\minmea_tofloat(input_f)
+  geo.minmea\minmea_tofloat(input_f)
   ```
 
   **Implementation in header:** [minmea.h:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-282) · [LMX adapter: geo.lm2:3890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3890)
@@ -5963,10 +5963,10 @@ After parsing a receiver message, the field `reading` holds integer 25 and scale
 
 ```lm2
 ReadDecimal:
-    const: reading :@geo\minmea\struct_minmea_float
+    const: reading :@geo.minmea\struct_minmea_float
     return: float
     run:
-        return: geo\minmea\minmea_tofloat(reading)
+        return: geo.minmea\minmea_tofloat(reading)
 ```
 
 Dividing by the scale gives 2.5. The source field determines the unit.

@@ -31,8 +31,8 @@ C99Help_base_kissfft:
     ---
     Fixture:
         entry :[]char "capi_4488a19c73e22051"
-        adapter :[]char "math\\transform\\kiss_fft_next_fast_size"
-        call :[]char "math\\transform\\kiss_fft_next_fast_size"
+        adapter :[]char "math.transform\\kiss_fft_next_fast_size"
+        call :[]char "math.transform\\kiss_fft_next_fast_size"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
     ---
     Examples:
@@ -40,7 +40,7 @@ C99Help_base_kissfft:
             n :int 17
             return: int
             run:
-                return: math\transform\kiss_fft_next_fast_size(n)
+                return: math.transform\kiss_fft_next_fast_size(n)
     ---
     Tests:
         file :[]char "base_kissfft.help.lm2"

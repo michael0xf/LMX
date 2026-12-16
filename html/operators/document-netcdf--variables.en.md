@@ -6,7 +6,7 @@ Variable definitions — the netCDF and PnetCDF libraries.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `document\netcdf`.
+Group: `document.netcdf`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -28,7 +28,7 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 | `dimidsp`, `ndims`, `ndimsp`, `dimids` | A dimension and its length; a variable receives ndims entries in dimids. Include_parents includes parent-group dimensions in a query. |
 | `varidp`, `dimidsp`, `xtypep`, `ndimsp`, `nattsp`, `nvars`, `varids` | Variable lookup/description outputs: ID, datatype, dimensions and attribute count; varids/nvars returns the variable list. |
 
-- [`document\netcdf\NC_NOTNC4_inq_varids`](../../docs/core_catalog/bindings/document.lm2#L76790)
+- [`document.netcdf\NC_NOTNC4_inq_varids`](../../docs/core_catalog/bindings/document.lm2#L76790)
 
   Not implemented for a dispatch table.
 
@@ -37,7 +37,7 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
   **Call shape [`NC_NOTNC4_inq_varids`](../../docs/core_catalog/bindings/document.lm2#L76790):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_inq_varids(input_arg1 input_arg2 input_arg3)
+  document.netcdf\netcdf\NC_NOTNC4_inq_varids(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [dnotnc4.c:670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-670)
@@ -50,7 +50,7 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\NC_RO_def_var`](../../docs/core_catalog/bindings/document.lm2#L70712)
+- [`document.netcdf\NC_RO_def_var`](../../docs/core_catalog/bindings/document.lm2#L70712)
 
   Not allowed for read-only access.
 
@@ -59,7 +59,7 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
   **Call shape [`NC_RO_def_var`](../../docs/core_catalog/bindings/document.lm2#L70712):**
 
   ```lm2
-  document\netcdf\netcdf\NC_RO_def_var(input_ncid input_name input_xtype input_ndims input_dimidsp input_varidp)
+  document.netcdf\netcdf\NC_RO_def_var(input_ncid input_name input_xtype input_ndims input_dimidsp input_varidp)
   ```
 
   **C implementation:** [dreadonly.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=en#line-114)
@@ -72,7 +72,7 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\NC_RO_rename_var`](../../docs/core_catalog/bindings/document.lm2#L71033)
+- [`document.netcdf\NC_RO_rename_var`](../../docs/core_catalog/bindings/document.lm2#L71033)
 
   Not allowed for read-only access.
 
@@ -81,7 +81,7 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
   **Call shape [`NC_RO_rename_var`](../../docs/core_catalog/bindings/document.lm2#L71033):**
 
   ```lm2
-  document\netcdf\netcdf\NC_RO_rename_var(input_ncid input_varid input_name)
+  document.netcdf\netcdf\NC_RO_rename_var(input_ncid input_varid input_name)
   ```
 
   **C implementation:** [dreadonly.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=en#line-149)
@@ -94,14 +94,14 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\cdl_hdr_inq_var`](../../docs/core_catalog/bindings/document.lm2#L93723)
+- [`document.netcdf\cdl_hdr_inq_var`](../../docs/core_catalog/bindings/document.lm2#L93723)
 
   Returns the metadata of a variable, specified by its ID, 'varid'. The returned metadata includes the variable's name, external netCDF data type, number of dimensions, and a pointer to an arrays storing all the dimension IDs. Note users should not alter the contents pointed by arguments 'name' and 'dimids'.
 
   **Call shape [`cdl_hdr_inq_var`](../../docs/core_catalog/bindings/document.lm2#L93723):**
 
   ```lm2
-  document\netcdf\pnetcdf\cdl_hdr_inq_var(input_hid input_varid input_name input_xtype input_ndims input_dimids)
+  document.netcdf\pnetcdf\cdl_hdr_inq_var(input_hid input_varid input_name input_xtype input_ndims input_dimids)
   ```
 
   **C implementation:** [cdl_header_parser.c:961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fcdl_header_parser.c&lang=en#line-961)
@@ -114,7 +114,7 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_def_var`](../../docs/core_catalog/bindings/document.lm2#L70734)
+- [`document.netcdf\nc_def_var`](../../docs/core_catalog/bindings/document.lm2#L70734)
 
   Begin _var
 
@@ -161,7 +161,7 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
   **Call shape [`nc_def_var`](../../docs/core_catalog/bindings/document.lm2#L70734):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_var(input_ncid input_name input_xtype input_ndims input_dimidsp input_varidp)
+  document.netcdf\netcdf\nc_def_var(input_ncid input_name input_xtype input_ndims input_dimidsp input_varidp)
   ```
 
   <details>
@@ -192,7 +192,7 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_var`](../../docs/core_catalog/bindings/document.lm2#L74981)
+- [`document.netcdf\nc_inq_var`](../../docs/core_catalog/bindings/document.lm2#L74981)
 
   nc_inq_var_example_id_query_2 Example (find ID of a variable)
 
@@ -226,7 +226,7 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
   **Call shape [`nc_inq_var`](../../docs/core_catalog/bindings/document.lm2#L74981):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_var(input_ncid input_varid input_name input_xtypep input_ndimsp input_dimidsp input_nattsp)
+  document.netcdf\netcdf\nc_inq_var(input_ncid input_varid input_name input_xtypep input_ndimsp input_dimidsp input_nattsp)
   ```
 
   <details>
@@ -247,7 +247,7 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_varid`](../../docs/core_catalog/bindings/document.lm2#L70887)
+- [`document.netcdf\nc_inq_varid`](../../docs/core_catalog/bindings/document.lm2#L70887)
 
   nc_inq_varid_example_id_query Example (find ID of a variable)
 
@@ -272,7 +272,7 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
   **Call shape [`nc_inq_varid`](../../docs/core_catalog/bindings/document.lm2#L70887):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_varid(input_ncid input_name input_varidp)
+  document.netcdf\netcdf\nc_inq_varid(input_ncid input_name input_varidp)
   ```
 
   <details>
@@ -293,7 +293,7 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_varids`](../../docs/core_catalog/bindings/document.lm2#L76868)
+- [`document.netcdf\nc_inq_varids`](../../docs/core_catalog/bindings/document.lm2#L76868)
 
   Get a list of ids for all the variables in a group.
 
@@ -303,7 +303,7 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
   **Call shape [`nc_inq_varids`](../../docs/core_catalog/bindings/document.lm2#L76868):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_varids(input_ncid input_nvars input_varids)
+  document.netcdf\netcdf\nc_inq_varids(input_ncid input_nvars input_varids)
   ```
 
   **C implementation:** [dgroup.c:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-207)
@@ -316,7 +316,7 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_varname`](../../docs/core_catalog/bindings/document.lm2#L74943)
+- [`document.netcdf\nc_inq_varname`](../../docs/core_catalog/bindings/document.lm2#L74943)
 
   **Result:** ::NC_NOERR No error.
   ::NC_EBADID Bad ncid.
@@ -325,7 +325,7 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
   **Call shape [`nc_inq_varname`](../../docs/core_catalog/bindings/document.lm2#L74943):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_varname(input_ncid input_varid input_name)
+  document.netcdf\netcdf\nc_inq_varname(input_ncid input_varid input_name)
   ```
 
   **C implementation:** [dvarinq.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=en#line-156)
@@ -338,7 +338,7 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_varnatts`](../../docs/core_catalog/bindings/document.lm2#L75149)
+- [`document.netcdf\nc_inq_varnatts`](../../docs/core_catalog/bindings/document.lm2#L75149)
 
   Learn how many attributes are associated with a variable.
 
@@ -349,7 +349,7 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
   **Call shape [`nc_inq_varnatts`](../../docs/core_catalog/bindings/document.lm2#L75149):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_varnatts(input_ncid input_varid input_nattsp)
+  document.netcdf\netcdf\nc_inq_varnatts(input_ncid input_varid input_nattsp)
   ```
 
   **C implementation:** [dvarinq.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=en#line-249)
@@ -362,7 +362,7 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_varndims`](../../docs/core_catalog/bindings/document.lm2#L75164)
+- [`document.netcdf\nc_inq_varndims`](../../docs/core_catalog/bindings/document.lm2#L75164)
 
   Learn how many dimensions are associated with a variable.
 
@@ -373,7 +373,7 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
   **Call shape [`nc_inq_varndims`](../../docs/core_catalog/bindings/document.lm2#L75164):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_varndims(input_ncid input_varid input_ndimsp)
+  document.netcdf\netcdf\nc_inq_varndims(input_ncid input_varid input_ndimsp)
   ```
 
   **C implementation:** [dvarinq.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=en#line-202)
@@ -386,7 +386,7 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_vartype`](../../docs/core_catalog/bindings/document.lm2#L75373)
+- [`document.netcdf\nc_inq_vartype`](../../docs/core_catalog/bindings/document.lm2#L75373)
 
   Learn the type of a variable.
 
@@ -397,7 +397,7 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
   **Call shape [`nc_inq_vartype`](../../docs/core_catalog/bindings/document.lm2#L75373):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_vartype(input_ncid input_varid input_xtypep)
+  document.netcdf\netcdf\nc_inq_vartype(input_ncid input_varid input_xtypep)
   ```
 
   **C implementation:** [dvarinq.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=en#line-178)
@@ -410,7 +410,7 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_rename_var`](../../docs/core_catalog/bindings/document.lm2#L71057)
+- [`document.netcdf\nc_rename_var`](../../docs/core_catalog/bindings/document.lm2#L71057)
 
   Rename a variable.
 
@@ -447,7 +447,7 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
   **Call shape [`nc_rename_var`](../../docs/core_catalog/bindings/document.lm2#L71057):**
 
   ```lm2
-  document\netcdf\netcdf\nc_rename_var(input_ncid input_varid input_name)
+  document.netcdf\netcdf\nc_rename_var(input_ncid input_varid input_name)
   ```
 
   <a id="worked-capi_8ed84bddddd0cca2"></a>
@@ -457,7 +457,7 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   ```lm2
   int:
-      status := document\netcdf\netcdf\nc_rename_var(ncid varid name)
+      status := document.netcdf\netcdf\nc_rename_var(ncid varid name)
       succeeded := status = 0
   ```
 
@@ -495,12 +495,12 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_def_var`](../../docs/core_catalog/bindings/document.lm2#L78970)
+- [`document.netcdf\ncmpi_def_var`](../../docs/core_catalog/bindings/document.lm2#L78970)
 
   **Call shape [`ncmpi_def_var`](../../docs/core_catalog/bindings/document.lm2#L78970):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_def_var(input_ncid input_name input_xtype input_ndims input_dimidsp input_varidp)
+  document.netcdf\pnetcdf\ncmpi_def_var(input_ncid input_name input_xtype input_ndims input_dimidsp input_varidp)
   ```
 
   **C implementation:** [variable.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fvariable.c&lang=en#line-24)
@@ -513,12 +513,12 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_inq_var`](../../docs/core_catalog/bindings/document.lm2#L82138)
+- [`document.netcdf\ncmpi_inq_var`](../../docs/core_catalog/bindings/document.lm2#L82138)
 
   **Call shape [`ncmpi_inq_var`](../../docs/core_catalog/bindings/document.lm2#L82138):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_var(input_ncid input_varid input_name input_xtypep input_ndimsp input_dimidsp input_nattsp)
+  document.netcdf\pnetcdf\ncmpi_inq_var(input_ncid input_varid input_name input_xtypep input_ndimsp input_dimidsp input_nattsp)
   ```
 
   **C implementation:** [variable.c:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fvariable.c&lang=en#line-311)
@@ -531,12 +531,12 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_inq_varid`](../../docs/core_catalog/bindings/document.lm2#L78997)
+- [`document.netcdf\ncmpi_inq_varid`](../../docs/core_catalog/bindings/document.lm2#L78997)
 
   **Call shape [`ncmpi_inq_varid`](../../docs/core_catalog/bindings/document.lm2#L78997):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_varid(input_ncid input_name input_varidp)
+  document.netcdf\pnetcdf\ncmpi_inq_varid(input_ncid input_name input_varidp)
   ```
 
   **C implementation:** [variable.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fvariable.c&lang=en#line-289)
@@ -549,12 +549,12 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_inq_varname`](../../docs/core_catalog/bindings/document.lm2#L82088)
+- [`document.netcdf\ncmpi_inq_varname`](../../docs/core_catalog/bindings/document.lm2#L82088)
 
   **Call shape [`ncmpi_inq_varname`](../../docs/core_catalog/bindings/document.lm2#L82088):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_varname(input_ncid input_varid input_name)
+  document.netcdf\pnetcdf\ncmpi_inq_varname(input_ncid input_varid input_name)
   ```
 
   **C implementation:** [variable.c:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fvariable.c&lang=en#line-345)
@@ -567,12 +567,12 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_inq_varnatts`](../../docs/core_catalog/bindings/document.lm2#L88675)
+- [`document.netcdf\ncmpi_inq_varnatts`](../../docs/core_catalog/bindings/document.lm2#L88675)
 
   **Call shape [`ncmpi_inq_varnatts`](../../docs/core_catalog/bindings/document.lm2#L88675):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_varnatts(input_ncid input_varid input_nattsp)
+  document.netcdf\pnetcdf\ncmpi_inq_varnatts(input_ncid input_varid input_nattsp)
   ```
 
   **C implementation:** [variable.c:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fvariable.c&lang=en#line-463)
@@ -585,12 +585,12 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_inq_varndims`](../../docs/core_catalog/bindings/document.lm2#L88687)
+- [`document.netcdf\ncmpi_inq_varndims`](../../docs/core_catalog/bindings/document.lm2#L88687)
 
   **Call shape [`ncmpi_inq_varndims`](../../docs/core_catalog/bindings/document.lm2#L88687):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_varndims(input_ncid input_varid input_ndimsp)
+  document.netcdf\pnetcdf\ncmpi_inq_varndims(input_ncid input_varid input_ndimsp)
   ```
 
   **C implementation:** [variable.c:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fvariable.c&lang=en#line-404)
@@ -603,12 +603,12 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_inq_vartype`](../../docs/core_catalog/bindings/document.lm2#L93681)
+- [`document.netcdf\ncmpi_inq_vartype`](../../docs/core_catalog/bindings/document.lm2#L93681)
 
   **Call shape [`ncmpi_inq_vartype`](../../docs/core_catalog/bindings/document.lm2#L93681):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_vartype(input_ncid input_varid input_xtypep)
+  document.netcdf\pnetcdf\ncmpi_inq_vartype(input_ncid input_varid input_xtypep)
   ```
 
   **C implementation:** [variable.c:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fvariable.c&lang=en#line-372)
@@ -621,12 +621,12 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_rename_var`](../../docs/core_catalog/bindings/document.lm2#L79115)
+- [`document.netcdf\ncmpi_rename_var`](../../docs/core_catalog/bindings/document.lm2#L79115)
 
   **Call shape [`ncmpi_rename_var`](../../docs/core_catalog/bindings/document.lm2#L79115):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_rename_var(input_ncid input_varid input_name)
+  document.netcdf\pnetcdf\ncmpi_rename_var(input_ncid input_varid input_name)
   ```
 
   **C implementation:** [variable.c:603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fvariable.c&lang=en#line-603)
@@ -651,7 +651,7 @@ MissingVariable:
     variableId :@int
     return: int
     run:
-        return: document\netcdf\netcdf\nc_inq_varid(dataset name variableId)
+        return: document.netcdf\netcdf\nc_inq_varid(dataset name variableId)
 ```
 
 Code `NC_ENOTVAR` (−49) indicates an absent name. Read the identifier only on success.
@@ -674,7 +674,7 @@ ParallelLookup:
     variableId :@int
     return: int
     run:
-        return: document\netcdf\pnetcdf\ncmpi_inq_varid(dataset name variableId)
+        return: document.netcdf\pnetcdf\ncmpi_inq_varid(dataset name variableId)
 ```
 
 Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading data.
@@ -695,7 +695,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
 | `nparams`, `id`, `params`, `filterids`, `nfilters`, `size`, `nelems`, `preemption` | Chunk-cache capacity/entry count, eviction policy, alignment or a filter and parameter array. Inq retrieves current settings; set/def supplies new ones. |
 | `no_fill`, `fill_value`, `chunksizesp`, `storage`, `shuffle`, `deflate`, `deflate_level`, `endian` | Storage layout/chunk dimensions, fill, filters, byte order and quantization. Fill_value has the variable’s datatype. |
 
-- [`document\netcdf\NC_NOOP_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L75502)
+- [`document.netcdf\NC_NOOP_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L75502)
 
   No-op for filter inquiry. Reports zero filters.
 
@@ -704,7 +704,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   **Call shape [`NC_NOOP_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L75502):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOOP_inq_var_filter_ids(input_ncid input_varid input_nfilters input_filterids)
+  document.netcdf\netcdf\NC_NOOP_inq_var_filter_ids(input_ncid input_varid input_nfilters input_filterids)
   ```
 
   **C implementation:** [dnotnc4.c:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-122)
@@ -717,7 +717,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\NC_NOOP_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L75671)
+- [`document.netcdf\NC_NOOP_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L75671)
 
   No-op for filter info inquiry. Always returns NC_ENOFILTER.
 
@@ -726,7 +726,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   **Call shape [`NC_NOOP_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L75671):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOOP_inq_var_filter_info(input_ncid input_varid input_id input_nparams input_params)
+  document.netcdf\netcdf\NC_NOOP_inq_var_filter_info(input_ncid input_varid input_id input_nparams input_params)
   ```
 
   **C implementation:** [dnotnc4.c:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-141)
@@ -739,7 +739,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\NC_NOTNC4_def_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L74716)
+- [`document.netcdf\NC_NOTNC4_def_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L74716)
 
   Not implemented for a dispatch table.
 
@@ -748,7 +748,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   **Call shape [`NC_NOTNC4_def_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L74716):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_def_var_chunking(input_arg1 input_arg2 input_arg3 input_arg4)
+  document.netcdf\netcdf\NC_NOTNC4_def_var_chunking(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [dnotnc4.c:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-527)
@@ -761,7 +761,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\NC_NOTNC4_def_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L69716)
+- [`document.netcdf\NC_NOTNC4_def_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L69716)
 
   Not implemented for a dispatch table.
 
@@ -770,7 +770,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   **Call shape [`NC_NOTNC4_def_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L69716):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_def_var_deflate(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+  document.netcdf\netcdf\NC_NOTNC4_def_var_deflate(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   **C implementation:** [dnotnc4.c:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-493)
@@ -783,7 +783,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\NC_NOTNC4_def_var_endian`](../../docs/core_catalog/bindings/document.lm2#L69669)
+- [`document.netcdf\NC_NOTNC4_def_var_endian`](../../docs/core_catalog/bindings/document.lm2#L69669)
 
   Not implemented for a dispatch table.
 
@@ -792,7 +792,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   **Call shape [`NC_NOTNC4_def_var_endian`](../../docs/core_catalog/bindings/document.lm2#L69669):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_def_var_endian(input_arg1 input_arg2 input_arg3)
+  document.netcdf\netcdf\NC_NOTNC4_def_var_endian(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [dnotnc4.c:544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-544)
@@ -805,7 +805,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\NC_NOTNC4_def_var_filter`](../../docs/core_catalog/bindings/document.lm2#L75715)
+- [`document.netcdf\NC_NOTNC4_def_var_filter`](../../docs/core_catalog/bindings/document.lm2#L75715)
 
   These functions are for dispatch layers that don't implement the enhanced model. They return NC_ENOTNC4.
 
@@ -814,7 +814,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   **Call shape [`NC_NOTNC4_def_var_filter`](../../docs/core_catalog/bindings/document.lm2#L75715):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_def_var_filter(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+  document.netcdf\netcdf\NC_NOTNC4_def_var_filter(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   <details>
@@ -834,7 +834,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\NC_NOTNC4_def_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L69678)
+- [`document.netcdf\NC_NOTNC4_def_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L69678)
 
   Not implemented for a dispatch table.
 
@@ -843,7 +843,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   **Call shape [`NC_NOTNC4_def_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L69678):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_def_var_fletcher32(input_arg1 input_arg2 input_arg3)
+  document.netcdf\netcdf\NC_NOTNC4_def_var_fletcher32(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [dnotnc4.c:510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-510)
@@ -856,7 +856,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\NC_NOTNC4_def_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L69701)
+- [`document.netcdf\NC_NOTNC4_def_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L69701)
 
   Not implemented in some dispatch tables
 
@@ -865,7 +865,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   **Call shape [`NC_NOTNC4_def_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L69701):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_def_var_quantize(input_arg1 input_arg2 input_arg3 input_arg4)
+  document.netcdf\netcdf\NC_NOTNC4_def_var_quantize(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [dnotnc4.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-34)
@@ -878,7 +878,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\NC_NOTNC4_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L75512)
+- [`document.netcdf\NC_NOTNC4_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L75512)
 
   Not implemented for a dispatch table.
 
@@ -887,7 +887,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   **Call shape [`NC_NOTNC4_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L75512):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_inq_var_filter_ids(input_ncid input_varid input_nfilters input_filterids)
+  document.netcdf\netcdf\NC_NOTNC4_inq_var_filter_ids(input_ncid input_varid input_nfilters input_filterids)
   ```
 
   **C implementation:** [dnotnc4.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-87)
@@ -900,7 +900,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\NC_NOTNC4_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L75682)
+- [`document.netcdf\NC_NOTNC4_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L75682)
 
   Not implemented for a dispatch table.
 
@@ -909,7 +909,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   **Call shape [`NC_NOTNC4_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L75682):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_inq_var_filter_info(input_ncid input_varid input_id input_nparams input_params)
+  document.netcdf\netcdf\NC_NOTNC4_inq_var_filter_info(input_ncid input_varid input_id input_nparams input_params)
   ```
 
   **C implementation:** [dnotnc4.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-105)
@@ -922,7 +922,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\NC_NOTNC4_inq_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L75199)
+- [`document.netcdf\NC_NOTNC4_inq_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L75199)
 
   Not implemented in some dispatch tables
 
@@ -931,7 +931,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   **Call shape [`NC_NOTNC4_inq_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L75199):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_inq_var_quantize(input_arg1 input_arg2 input_arg3 input_arg4)
+  document.netcdf\netcdf\NC_NOTNC4_inq_var_quantize(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [dnotnc4.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-51)
@@ -944,7 +944,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\NC_NOTNC4_set_var_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L75630)
+- [`document.netcdf\NC_NOTNC4_set_var_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L75630)
 
   Not implemented for a dispatch table.
 
@@ -953,7 +953,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   **Call shape [`NC_NOTNC4_set_var_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L75630):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_set_var_chunk_cache(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+  document.netcdf\netcdf\NC_NOTNC4_set_var_chunk_cache(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   **C implementation:** [dnotnc4.c:455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-455)
@@ -966,7 +966,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\NC_NOTNC4_var_par_access`](../../docs/core_catalog/bindings/document.lm2#L69687)
+- [`document.netcdf\NC_NOTNC4_var_par_access`](../../docs/core_catalog/bindings/document.lm2#L69687)
 
   Not implemented for a dispatch table.
 
@@ -975,7 +975,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   **Call shape [`NC_NOTNC4_var_par_access`](../../docs/core_catalog/bindings/document.lm2#L69687):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_var_par_access(input_arg1 input_arg2 input_arg3)
+  document.netcdf\netcdf\NC_NOTNC4_var_par_access(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [dnotnc4.c:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-560)
@@ -988,7 +988,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\NC_RO_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L74761)
+- [`document.netcdf\NC_RO_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L74761)
 
   Not allowed for classic model access.
 
@@ -997,7 +997,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   **Call shape [`NC_RO_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L74761):**
 
   ```lm2
-  document\netcdf\netcdf\NC_RO_def_var_fill(input_arg1 input_arg2 input_arg3 input_arg4)
+  document.netcdf\netcdf\NC_RO_def_var_fill(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [dreadonly.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=en#line-133)
@@ -1010,7 +1010,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_copy_var`](../../docs/core_catalog/bindings/document.lm2#L69849)
+- [`document.netcdf\nc_copy_var`](../../docs/core_catalog/bindings/document.lm2#L69849)
 
   This will copy a variable that is an array of primitive type and its attributes from one file to another, assuming dimensions in the output file are already defined and have same dimension IDs and length. However it doesn't work for copying netCDF-4 variables of type string or a user-defined type.
 
@@ -1019,7 +1019,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   **Call shape [`nc_copy_var`](../../docs/core_catalog/bindings/document.lm2#L69849):**
 
   ```lm2
-  document\netcdf\netcdf\nc_copy_var(input_ncid_in input_varid input_ncid_out)
+  document.netcdf\netcdf\nc_copy_var(input_ncid_in input_varid input_ncid_out)
   ```
 
   <details>
@@ -1051,7 +1051,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_def_var_blosc`](../../docs/core_catalog/bindings/document.lm2#L75751)
+- [`document.netcdf\nc_def_var_blosc`](../../docs/core_catalog/bindings/document.lm2#L75751)
 
   Turn on blosc for a variable.
 
@@ -1060,7 +1060,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   **Call shape [`nc_def_var_blosc`](../../docs/core_catalog/bindings/document.lm2#L75751):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_var_blosc(input_ncid input_varid input_subcompressor input_level input_blocksize input_addshuffle)
+  document.netcdf\netcdf\nc_def_var_blosc(input_ncid input_varid input_subcompressor input_level input_blocksize input_addshuffle)
   ```
 
   <details>
@@ -1080,7 +1080,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_def_var_bzip2`](../../docs/core_catalog/bindings/document.lm2#L69910)
+- [`document.netcdf\nc_def_var_bzip2`](../../docs/core_catalog/bindings/document.lm2#L69910)
 
   Functions for accessing standardized filters
 
@@ -1089,7 +1089,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   **Call shape [`nc_def_var_bzip2`](../../docs/core_catalog/bindings/document.lm2#L69910):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_var_bzip2(input_ncid input_varid input_level)
+  document.netcdf\netcdf\nc_def_var_bzip2(input_ncid input_varid input_level)
   ```
 
   <details>
@@ -1111,7 +1111,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_def_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L74745)
+- [`document.netcdf\nc_def_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L74745)
 
   Define chunking for a variable. This must be done after nc_def_var and before nc_enddef.
 
@@ -1177,7 +1177,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   **Call shape [`nc_def_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L74745):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_var_chunking(input_ncid input_varid input_storage input_chunksizesp)
+  document.netcdf\netcdf\nc_def_var_chunking(input_ncid input_varid input_storage input_chunksizesp)
   ```
 
   <details>
@@ -1233,7 +1233,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_def_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L70005)
+- [`document.netcdf\nc_def_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L70005)
 
   Set compression settings for a variable. Lower is faster, higher is better. Must be called after nc_def_var and before nc_enddef.
 
@@ -1297,7 +1297,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   **Call shape [`nc_def_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L70005):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_var_deflate(input_ncid input_varid input_shuffle input_deflate input_deflate_level)
+  document.netcdf\netcdf\nc_def_var_deflate(input_ncid input_varid input_shuffle input_deflate input_deflate_level)
   ```
 
   <details>
@@ -1382,7 +1382,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_def_var_endian`](../../docs/core_catalog/bindings/document.lm2#L69880)
+- [`document.netcdf\nc_def_var_endian`](../../docs/core_catalog/bindings/document.lm2#L69880)
 
   Define the endianness of a variable.
 
@@ -1429,7 +1429,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   **Call shape [`nc_def_var_endian`](../../docs/core_catalog/bindings/document.lm2#L69880):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_var_endian(input_ncid input_varid input_endian)
+  document.netcdf\netcdf\nc_def_var_endian(input_ncid input_varid input_endian)
   ```
 
   <details>
@@ -1466,7 +1466,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L74783)
+- [`document.netcdf\nc_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L74783)
 
   Define fill value behavior for a variable. This must be done after nc_def_var and before nc_enddef.
 
@@ -1518,7 +1518,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   **Call shape [`nc_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L74783):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_var_fill(input_ncid input_varid input_no_fill input_fill_value)
+  document.netcdf\netcdf\nc_def_var_fill(input_ncid input_varid input_no_fill input_fill_value)
   ```
 
   <details>
@@ -1560,7 +1560,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_def_var_filter`](../../docs/core_catalog/bindings/document.lm2#L75733)
+- [`document.netcdf\nc_def_var_filter`](../../docs/core_catalog/bindings/document.lm2#L75733)
 
   Define a filter for a variable
 
@@ -1571,7 +1571,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   **Call shape [`nc_def_var_filter`](../../docs/core_catalog/bindings/document.lm2#L75733):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_var_filter(input_ncid input_varid input_id input_nparams input_parms)
+  document.netcdf\netcdf\nc_def_var_filter(input_ncid input_varid input_id input_nparams input_parms)
   ```
 
   <details>
@@ -1593,7 +1593,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_def_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L69896)
+- [`document.netcdf\nc_def_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L69896)
 
   Set fletcher32 checksum for a var. This must be done after nc_def_var and before nc_enddef.
 
@@ -1610,7 +1610,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   **Call shape [`nc_def_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L69896):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_var_fletcher32(input_ncid input_varid input_fletcher32)
+  document.netcdf\netcdf\nc_def_var_fletcher32(input_ncid input_varid input_fletcher32)
   ```
 
   <details>
@@ -1646,7 +1646,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_def_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L69981)
+- [`document.netcdf\nc_def_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L69981)
 
   Set quantization settings for a variable. Quantizing data improves later compression. Must be called after nc_def_var and before nc_enddef.
 
@@ -1664,7 +1664,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   **Call shape [`nc_def_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L69981):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_var_quantize(input_ncid input_varid input_quantize_mode input_nsd)
+  document.netcdf\netcdf\nc_def_var_quantize(input_ncid input_varid input_quantize_mode input_nsd)
   ```
 
   <details>
@@ -1747,7 +1747,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_def_var_szip`](../../docs/core_catalog/bindings/document.lm2#L69942)
+- [`document.netcdf\nc_def_var_szip`](../../docs/core_catalog/bindings/document.lm2#L69942)
 
   Set szip compression for a variable.
 
@@ -1764,7 +1764,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   **Call shape [`nc_def_var_szip`](../../docs/core_catalog/bindings/document.lm2#L69942):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_var_szip(input_ncid input_varid input_options_mask input_pixels_per_block)
+  document.netcdf\netcdf\nc_def_var_szip(input_ncid input_varid input_options_mask input_pixels_per_block)
   ```
 
   <details>
@@ -1809,7 +1809,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_def_var_zstandard`](../../docs/core_catalog/bindings/document.lm2#L69922)
+- [`document.netcdf\nc_def_var_zstandard`](../../docs/core_catalog/bindings/document.lm2#L69922)
 
   Note use of 'zstandard' instead of 'zstd'
 
@@ -1818,7 +1818,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   **Call shape [`nc_def_var_zstandard`](../../docs/core_catalog/bindings/document.lm2#L69922):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_var_zstandard(input_ncid input_varid input_level)
+  document.netcdf\netcdf\nc_def_var_zstandard(input_ncid input_varid input_level)
   ```
 
   <details>
@@ -1840,7 +1840,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_type_equal`](../../docs/core_catalog/bindings/document.lm2#L76057)
+- [`document.netcdf\nc_inq_type_equal`](../../docs/core_catalog/bindings/document.lm2#L76057)
 
   Are two types equal?
 
@@ -1855,7 +1855,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   **Call shape [`nc_inq_type_equal`](../../docs/core_catalog/bindings/document.lm2#L76057):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_type_equal(input_ncid1 input_typeid1 input_ncid2 input_typeid2 input_equal)
+  document.netcdf\netcdf\nc_inq_type_equal(input_ncid1 input_typeid1 input_ncid2 input_typeid2 input_equal)
   ```
 
   **C implementation:** [dtype.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdtype.c&lang=en#line-69)
@@ -1868,7 +1868,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_var_blosc`](../../docs/core_catalog/bindings/document.lm2#L75329)
+- [`document.netcdf\nc_inq_var_blosc`](../../docs/core_catalog/bindings/document.lm2#L75329)
 
   Learn whether Blosc compression is on for a variable, and, if so, the settings.
 
@@ -1877,7 +1877,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   **Call shape [`nc_inq_var_blosc`](../../docs/core_catalog/bindings/document.lm2#L75329):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_var_blosc(input_ncid input_varid input_hasfilterp input_subcompressorp input_levelp input_blocksizep input_addshufflep)
+  document.netcdf\netcdf\nc_inq_var_blosc(input_ncid input_varid input_hasfilterp input_subcompressorp input_levelp input_blocksizep input_addshufflep)
   ```
 
   <details>
@@ -1897,7 +1897,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_var_bzip2`](../../docs/core_catalog/bindings/document.lm2#L75215)
+- [`document.netcdf\nc_inq_var_bzip2`](../../docs/core_catalog/bindings/document.lm2#L75215)
 
   Learn whether bzip2 compression is on for a variable, and, if so, the level setting.
 
@@ -1906,7 +1906,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   **Call shape [`nc_inq_var_bzip2`](../../docs/core_catalog/bindings/document.lm2#L75215):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_var_bzip2(input_ncid input_varid input_hasfilterp input_levelp)
+  document.netcdf\netcdf\nc_inq_var_bzip2(input_ncid input_varid input_hasfilterp input_levelp)
   ```
 
   <details>
@@ -1926,7 +1926,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L75307)
+- [`document.netcdf\nc_inq_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L75307)
 
   Inq chunking stuff for a var.
 
@@ -1974,7 +1974,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   **Call shape [`nc_inq_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L75307):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_var_chunking(input_ncid input_varid input_storagep input_chunksizesp)
+  document.netcdf\netcdf\nc_inq_var_chunking(input_ncid input_varid input_storagep input_chunksizesp)
   ```
 
   <details>
@@ -1994,7 +1994,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L75286)
+- [`document.netcdf\nc_inq_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L75286)
 
   Find out compression settings of a var.
 
@@ -2005,7 +2005,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   **Call shape [`nc_inq_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L75286):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_var_deflate(input_ncid input_varid input_shufflep input_deflatep input_deflate_levelp)
+  document.netcdf\netcdf\nc_inq_var_deflate(input_ncid input_varid input_shufflep input_deflatep input_deflate_levelp)
   ```
 
   **C implementation:** [dvarinq.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=en#line-295)
@@ -2018,7 +2018,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_var_endian`](../../docs/core_catalog/bindings/document.lm2#L75104)
+- [`document.netcdf\nc_inq_var_endian`](../../docs/core_catalog/bindings/document.lm2#L75104)
 
   Learn about the endianness of a variable.
 
@@ -2030,7 +2030,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   **Call shape [`nc_inq_var_endian`](../../docs/core_catalog/bindings/document.lm2#L75104):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_var_endian(input_ncid input_varid input_endianp)
+  document.netcdf\netcdf\nc_inq_var_endian(input_ncid input_varid input_endianp)
   ```
 
   **C implementation:** [dvarinq.c:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=en#line-583)
@@ -2043,7 +2043,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_var_fill`](../../docs/core_catalog/bindings/document.lm2#L75183)
+- [`document.netcdf\nc_inq_var_fill`](../../docs/core_catalog/bindings/document.lm2#L75183)
 
   Inq fill value setting for a var.
 
@@ -2054,7 +2054,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   **Call shape [`nc_inq_var_fill`](../../docs/core_catalog/bindings/document.lm2#L75183):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_var_fill(input_ncid input_varid input_no_fill input_fill_valuep)
+  document.netcdf\netcdf\nc_inq_var_fill(input_ncid input_varid input_no_fill input_fill_valuep)
   ```
 
   **C implementation:** [dvarinq.c:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=en#line-502)
@@ -2067,7 +2067,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_var_filter`](../../docs/core_catalog/bindings/document.lm2#L75584)
+- [`document.netcdf\nc_inq_var_filter`](../../docs/core_catalog/bindings/document.lm2#L75584)
 
   Learn about the first filter on a variable
 
@@ -2079,7 +2079,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   **Call shape [`nc_inq_var_filter`](../../docs/core_catalog/bindings/document.lm2#L75584):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_var_filter(input_ncid input_varid input_idp input_nparams input_params)
+  document.netcdf\netcdf\nc_inq_var_filter(input_ncid input_varid input_idp input_nparams input_params)
   ```
 
   <details>
@@ -2100,7 +2100,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L75525)
+- [`document.netcdf\nc_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L75525)
 
   As is usual, it is expected that this will be called twice: once to get the number of filters, and then a second time to read the ids
 
@@ -2113,7 +2113,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   **Call shape [`nc_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L75525):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_var_filter_ids(input_ncid input_varid input_nfilters input_filterids)
+  document.netcdf\netcdf\nc_inq_var_filter_ids(input_ncid input_varid input_nfilters input_filterids)
   ```
 
   <details>
@@ -2134,7 +2134,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L75696)
+- [`document.netcdf\nc_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L75696)
 
   Learn about the filter with specified id wrt a variable
 
@@ -2147,7 +2147,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   **Call shape [`nc_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L75696):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_var_filter_info(input_ncid input_varid input_id input_nparams input_params)
+  document.netcdf\netcdf\nc_inq_var_filter_info(input_ncid input_varid input_id input_nparams input_params)
   ```
 
   <details>
@@ -2169,7 +2169,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L75121)
+- [`document.netcdf\nc_inq_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L75121)
 
   Inquire about fletcher32 checksum for a var.
 
@@ -2181,7 +2181,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   **Call shape [`nc_inq_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L75121):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_var_fletcher32(input_ncid input_varid input_fletcher32p)
+  document.netcdf\netcdf\nc_inq_var_fletcher32(input_ncid input_varid input_fletcher32p)
   ```
 
   **C implementation:** [dvarinq.c:378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=en#line-378)
@@ -2194,7 +2194,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L75264)
+- [`document.netcdf\nc_inq_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L75264)
 
   Find out quantization settings of a var.
 
@@ -2203,7 +2203,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   **Call shape [`nc_inq_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L75264):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_var_quantize(input_ncid input_varid input_quantize_modep input_nsdp)
+  document.netcdf\netcdf\nc_inq_var_quantize(input_ncid input_varid input_quantize_modep input_nsdp)
   ```
 
   <details>
@@ -2223,7 +2223,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_var_szip`](../../docs/core_catalog/bindings/document.lm2#L75248)
+- [`document.netcdf\nc_inq_var_szip`](../../docs/core_catalog/bindings/document.lm2#L75248)
 
   Find out szip settings of a var.
 
@@ -2235,7 +2235,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   **Call shape [`nc_inq_var_szip`](../../docs/core_catalog/bindings/document.lm2#L75248):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_var_szip(input_ncid input_varid input_options_maskp input_pixels_per_blockp)
+  document.netcdf\netcdf\nc_inq_var_szip(input_ncid input_varid input_options_maskp input_pixels_per_blockp)
   ```
 
   **C implementation:** [dvarinq.c:733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=en#line-733)
@@ -2248,7 +2248,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_var_zstandard`](../../docs/core_catalog/bindings/document.lm2#L75227)
+- [`document.netcdf\nc_inq_var_zstandard`](../../docs/core_catalog/bindings/document.lm2#L75227)
 
   Learn whether Zstandard compression is on for a variable, and, if so, the level setting.
 
@@ -2257,7 +2257,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   **Call shape [`nc_inq_var_zstandard`](../../docs/core_catalog/bindings/document.lm2#L75227):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_var_zstandard(input_ncid input_varid input_hasfilterp input_levelp)
+  document.netcdf\netcdf\nc_inq_var_zstandard(input_ncid input_varid input_hasfilterp input_levelp)
   ```
 
   <details>
@@ -2277,7 +2277,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_set_var_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L75652)
+- [`document.netcdf\nc_set_var_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L75652)
 
   Set the per-variable cache size, nelems, and preemption policy.
 
@@ -2316,7 +2316,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   **Call shape [`nc_set_var_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L75652):**
 
   ```lm2
-  document\netcdf\netcdf\nc_set_var_chunk_cache(input_ncid input_varid input_size input_nelems input_preemption)
+  document.netcdf\netcdf\nc_set_var_chunk_cache(input_ncid input_varid input_size input_nelems input_preemption)
   ```
 
   <details>
@@ -2351,7 +2351,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_var_par_access`](../../docs/core_catalog/bindings/document.lm2#L69958)
+- [`document.netcdf\nc_var_par_access`](../../docs/core_catalog/bindings/document.lm2#L69958)
 
   Change a variable from independent (the default) to collective access.
 
@@ -2403,7 +2403,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   **Call shape [`nc_var_par_access`](../../docs/core_catalog/bindings/document.lm2#L69958):**
 
   ```lm2
-  document\netcdf\netcdf\nc_var_par_access(input_ncid input_varid input_par_access)
+  document.netcdf\netcdf\nc_var_par_access(input_ncid input_varid input_par_access)
   ```
 
   <details>
@@ -2426,12 +2426,12 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L80321)
+- [`document.netcdf\ncmpi_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L80321)
 
   **Call shape [`ncmpi_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L80321):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_def_var_fill(input_ncid input_varid input_no_fill input_fill_value)
+  document.netcdf\pnetcdf\ncmpi_def_var_fill(input_ncid input_varid input_no_fill input_fill_value)
   ```
 
   **C implementation:** [variable.c:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fvariable.c&lang=en#line-241)
@@ -2444,14 +2444,14 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_fill_var_rec`](../../docs/core_catalog/bindings/document.lm2#L79082)
+- [`document.netcdf\ncmpi_fill_var_rec`](../../docs/core_catalog/bindings/document.lm2#L79082)
 
   this API is collective and can only be called in collective data mode
 
   **Call shape [`ncmpi_fill_var_rec`](../../docs/core_catalog/bindings/document.lm2#L79082):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_fill_var_rec(input_ncid input_varid input_recno)
+  document.netcdf\pnetcdf\ncmpi_fill_var_rec(input_ncid input_varid input_recno)
   ```
 
   **C implementation:** [variable.c:541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fvariable.c&lang=en#line-541)
@@ -2464,14 +2464,14 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_inq_num_fix_vars`](../../docs/core_catalog/bindings/document.lm2#L94163)
+- [`document.netcdf\ncmpi_inq_num_fix_vars`](../../docs/core_catalog/bindings/document.lm2#L94163)
 
   This is an independent subroutine.
 
   **Call shape [`ncmpi_inq_num_fix_vars`](../../docs/core_catalog/bindings/document.lm2#L94163):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_num_fix_vars(input_ncid input_nvarsp)
+  document.netcdf\pnetcdf\ncmpi_inq_num_fix_vars(input_ncid input_nvarsp)
   ```
 
   <a id="worked-capi_9390036dd809a723"></a>
@@ -2481,7 +2481,7 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
 
   ```lm2
   int:
-      status := document\netcdf\pnetcdf\ncmpi_inq_num_fix_vars(ncid nvarsp)
+      status := document.netcdf\pnetcdf\ncmpi_inq_num_fix_vars(ncid nvarsp)
       succeeded := status = 0
   ```
 
@@ -2497,14 +2497,14 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_inq_num_rec_vars`](../../docs/core_catalog/bindings/document.lm2#L94170)
+- [`document.netcdf\ncmpi_inq_num_rec_vars`](../../docs/core_catalog/bindings/document.lm2#L94170)
 
   This is an independent subroutine.
 
   **Call shape [`ncmpi_inq_num_rec_vars`](../../docs/core_catalog/bindings/document.lm2#L94170):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_num_rec_vars(input_ncid input_nvarsp)
+  document.netcdf\pnetcdf\ncmpi_inq_num_rec_vars(input_ncid input_nvarsp)
   ```
 
   **C implementation:** [file.c:2347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=en#line-2347)
@@ -2517,12 +2517,12 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_inq_var_fill`](../../docs/core_catalog/bindings/document.lm2#L89028)
+- [`document.netcdf\ncmpi_inq_var_fill`](../../docs/core_catalog/bindings/document.lm2#L89028)
 
   **Call shape [`ncmpi_inq_var_fill`](../../docs/core_catalog/bindings/document.lm2#L89028):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_var_fill(input_ncid input_varid input_no_fill input_fill_value)
+  document.netcdf\pnetcdf\ncmpi_inq_var_fill(input_ncid input_varid input_no_fill input_fill_value)
   ```
 
   **C implementation:** [variable.c:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fvariable.c&lang=en#line-513)
@@ -2535,12 +2535,12 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_inq_varoffset`](../../docs/core_catalog/bindings/document.lm2#L81992)
+- [`document.netcdf\ncmpi_inq_varoffset`](../../docs/core_catalog/bindings/document.lm2#L81992)
 
   **Call shape [`ncmpi_inq_varoffset`](../../docs/core_catalog/bindings/document.lm2#L81992):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_varoffset(input_ncid input_varid input_offset)
+  document.netcdf\pnetcdf\ncmpi_inq_varoffset(input_ncid input_varid input_offset)
   ```
 
   **C implementation:** [variable.c:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fvariable.c&lang=en#line-486)
@@ -2553,14 +2553,14 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncvardef`](../../docs/core_catalog/bindings/document.lm2#L70690)
+- [`document.netcdf\ncvardef`](../../docs/core_catalog/bindings/document.lm2#L70690)
 
   **Result:** varid or -1 for failure.
 
   **Call shape [`ncvardef`](../../docs/core_catalog/bindings/document.lm2#L70690):**
 
   ```lm2
-  document\netcdf\netcdf\ncvardef(input_ncid input_name input_xtype input_ndims input_dimidsp)
+  document.netcdf\netcdf\ncvardef(input_ncid input_name input_xtype input_ndims input_dimidsp)
   ```
 
   **C implementation:** [dv2i.c:856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-856)
@@ -2573,14 +2573,14 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncvarid`](../../docs/core_catalog/bindings/document.lm2#L70625)
+- [`document.netcdf\ncvarid`](../../docs/core_catalog/bindings/document.lm2#L70625)
 
   **Result:** varid or -1 for failure.
 
   **Call shape [`ncvarid`](../../docs/core_catalog/bindings/document.lm2#L70625):**
 
   ```lm2
-  document\netcdf\netcdf\ncvarid(input_ncid input_name)
+  document.netcdf\netcdf\ncvarid(input_ncid input_name)
   ```
 
   **C implementation:** [dv2i.c:887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-887)

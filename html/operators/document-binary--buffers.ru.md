@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `document\binary`.
+Группа: `document.binary`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -27,14 +27,14 @@
 | `uOffset`, `uAmount` | Смещение, длина среза или новая длина буфера в байтах. Realloc-варианты получают старую область, занятый объём и требуемую ёмкость. |
 | `BytesToSearch`, `BytesToFind`, `szString`, `value`, `d`, `f`, `u32`, `u64` | Искомый/просматриваемый диапазон, строка либо скаляр для преобразования между числом и его битовым представлением. |
 
-- [`document\binary\UsefulBufC_Unconst`](../../docs/core_catalog/bindings/document.lm2#L8779)
+- [`document.binary\UsefulBufC_Unconst`](../../docs/core_catalog/bindings/document.lm2#L8779)
 
   Устаревшая function; вместо этого используйте UsefulBuf_Unconst()
 
   **Форма вызова [`UsefulBufC_Unconst`](../../docs/core_catalog/bindings/document.lm2#L8779):**
 
   ```lm2
-  document\binary\qcbor\UsefulBufC_Unconst(input_UBC)
+  document.binary\qcbor\UsefulBufC_Unconst(input_UBC)
   ```
 
   **Реализация в заголовке:** [UsefulBuf.h:697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-697) · [LMX adapter: document.lm2:8773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8773)
@@ -47,7 +47,7 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\UsefulBufUtil_CopyDoubleToUint64`](../../docs/core_catalog/bindings/document.lm2#L8827)
+- [`document.binary\UsefulBufUtil_CopyDoubleToUint64`](../../docs/core_catalog/bindings/document.lm2#L8827)
 
   Скопируйте `double` в `uint64_t.`.
 
@@ -58,7 +58,7 @@
   **Форма вызова [`UsefulBufUtil_CopyDoubleToUint64`](../../docs/core_catalog/bindings/document.lm2#L8827):**
 
   ```lm2
-  document\binary\qcbor\UsefulBufUtil_CopyDoubleToUint64(input_d)
+  document.binary\qcbor\UsefulBufUtil_CopyDoubleToUint64(input_d)
   ```
 
   **Реализация в заголовке:** [UsefulBuf.h:1953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-1953) · [LMX adapter: document.lm2:8819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8819)
@@ -71,7 +71,7 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\UsefulBufUtil_CopyFloatToUint32`](../../docs/core_catalog/bindings/document.lm2#L8840)
+- [`document.binary\UsefulBufUtil_CopyFloatToUint32`](../../docs/core_catalog/bindings/document.lm2#L8840)
 
   Скопируйте `float` в `uint32_t.`.
 
@@ -82,7 +82,7 @@
   **Форма вызова [`UsefulBufUtil_CopyFloatToUint32`](../../docs/core_catalog/bindings/document.lm2#L8840):**
 
   ```lm2
-  document\binary\qcbor\UsefulBufUtil_CopyFloatToUint32(input_f)
+  document.binary\qcbor\UsefulBufUtil_CopyFloatToUint32(input_f)
   ```
 
   **Реализация в заголовке:** [UsefulBuf.h:1946](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-1946) · [LMX adapter: document.lm2:8832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8832)
@@ -95,7 +95,7 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\UsefulBufUtil_CopyUint32ToFloat`](../../docs/core_catalog/bindings/document.lm2#L14437)
+- [`document.binary\UsefulBufUtil_CopyUint32ToFloat`](../../docs/core_catalog/bindings/document.lm2#L14437)
 
   Скопируйте `uint32_t` в `float.`.
 
@@ -106,7 +106,7 @@
   **Форма вызова [`UsefulBufUtil_CopyUint32ToFloat`](../../docs/core_catalog/bindings/document.lm2#L14437):**
 
   ```lm2
-  document\binary\qcbor\UsefulBufUtil_CopyUint32ToFloat(input_u32)
+  document.binary\qcbor\UsefulBufUtil_CopyUint32ToFloat(input_u32)
   ```
 
   **Реализация в заголовке:** [UsefulBuf.h:1967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-1967) · [LMX adapter: document.lm2:14429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-14429)
@@ -119,7 +119,7 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\UsefulBufUtil_CopyUint64ToDouble`](../../docs/core_catalog/bindings/document.lm2#L14450)
+- [`document.binary\UsefulBufUtil_CopyUint64ToDouble`](../../docs/core_catalog/bindings/document.lm2#L14450)
 
   Скопируйте `uint64_t` в `double.`.
 
@@ -130,7 +130,7 @@
   **Форма вызова [`UsefulBufUtil_CopyUint64ToDouble`](../../docs/core_catalog/bindings/document.lm2#L14450):**
 
   ```lm2
-  document\binary\qcbor\UsefulBufUtil_CopyUint64ToDouble(input_u64)
+  document.binary\qcbor\UsefulBufUtil_CopyUint64ToDouble(input_u64)
   ```
 
   **Реализация в заголовке:** [UsefulBuf.h:1960](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-1960) · [LMX adapter: document.lm2:14442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-14442)
@@ -143,7 +143,7 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\UsefulBuf_Compare`](../../docs/core_catalog/bindings/document.lm2#L8769)
+- [`document.binary\UsefulBuf_Compare`](../../docs/core_catalog/bindings/document.lm2#L8769)
 
   Сравните один `UsefulBufC` с другим.
 
@@ -160,7 +160,7 @@
   **Форма вызова [`UsefulBuf_Compare`](../../docs/core_catalog/bindings/document.lm2#L8769):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_Compare(input_UB1 input_UB2)
+  document.binary\qcbor\UsefulBuf_Compare(input_UB1 input_UB2)
   ```
 
   <details>
@@ -180,7 +180,7 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\UsefulBuf_Const`](../../docs/core_catalog/bindings/document.lm2#L8802)
+- [`document.binary\UsefulBuf_Const`](../../docs/core_catalog/bindings/document.lm2#L8802)
 
   Преобразуйте неконстантный `UsefulBuf` в константный `UsefulBufC`.
 
@@ -189,7 +189,7 @@
   **Форма вызова [`UsefulBuf_Const`](../../docs/core_catalog/bindings/document.lm2#L8802):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_Const(input_UB)
+  document.binary\qcbor\UsefulBuf_Const(input_UB)
   ```
 
   **Реализация в заголовке:** [UsefulBuf.h:1818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-1818) · [LMX adapter: document.lm2:8795](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8795)
@@ -202,7 +202,7 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\UsefulBuf_Copy`](../../docs/core_catalog/bindings/document.lm2#L8907)
+- [`document.binary\UsefulBuf_Copy`](../../docs/core_catalog/bindings/document.lm2#L8907)
 
   Скопируйте один `UsefulBuf` в другой.
 
@@ -217,7 +217,7 @@
   **Форма вызова [`UsefulBuf_Copy`](../../docs/core_catalog/bindings/document.lm2#L8907):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_Copy(input_Dest input_Src)
+  document.binary\qcbor\UsefulBuf_Copy(input_Dest input_Src)
   ```
 
   **Реализация в заголовке:** [UsefulBuf.h:1851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-1851) · [LMX adapter: document.lm2:8896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8896)
@@ -230,7 +230,7 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\UsefulBuf_CopyOffset`](../../docs/core_catalog/bindings/document.lm2#L8945)
+- [`document.binary\UsefulBuf_CopyOffset`](../../docs/core_catalog/bindings/document.lm2#L8945)
 
   Скопируйте один `UsefulBuf` в другой со offset.
 
@@ -247,7 +247,7 @@
   **Форма вызова [`UsefulBuf_CopyOffset`](../../docs/core_catalog/bindings/document.lm2#L8945):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_CopyOffset(input_Dest input_uOffset input_Src)
+  document.binary\qcbor\UsefulBuf_CopyOffset(input_Dest input_uOffset input_Src)
   ```
 
   <details>
@@ -267,7 +267,7 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\UsefulBuf_CopyPtr`](../../docs/core_catalog/bindings/document.lm2#L8925)
+- [`document.binary\UsefulBuf_CopyPtr`](../../docs/core_catalog/bindings/document.lm2#L8925)
 
   Скопируйте pointer в `UsefulBuf`.
 
@@ -280,7 +280,7 @@
   **Форма вызова [`UsefulBuf_CopyPtr`](../../docs/core_catalog/bindings/document.lm2#L8925):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_CopyPtr(input_Dest input_ptr input_uLen)
+  document.binary\qcbor\UsefulBuf_CopyPtr(input_Dest input_ptr input_uLen)
   ```
 
   **Реализация в заголовке:** [UsefulBuf.h:1869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-1869) · [LMX adapter: document.lm2:8912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8912)
@@ -293,7 +293,7 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\UsefulBuf_FindBytes`](../../docs/core_catalog/bindings/document.lm2#L8698)
+- [`document.binary\UsefulBuf_FindBytes`](../../docs/core_catalog/bindings/document.lm2#L8698)
 
   Найдите один `UsefulBufC` в другом.
 
@@ -302,7 +302,7 @@
   **Форма вызова [`UsefulBuf_FindBytes`](../../docs/core_catalog/bindings/document.lm2#L8698):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_FindBytes(input_BytesToSearch input_BytesToFind)
+  document.binary\qcbor\UsefulBuf_FindBytes(input_BytesToSearch input_BytesToFind)
   ```
 
   <a id="worked-capi_23e430ef57d7f276"></a>
@@ -311,7 +311,7 @@
   Сверим ответ `UsefulBuf_FindBytes` с контрольным значением `expected` того же типа.
 
   ```lm2
-  observed :size_t document\binary\qcbor\UsefulBuf_FindBytes(BytesToSearch BytesToFind)
+  observed :size_t document.binary\qcbor\UsefulBuf_FindBytes(BytesToSearch BytesToFind)
   matches :int (observed = expected)
   ```
 
@@ -334,7 +334,7 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\UsefulBuf_FromSZ`](../../docs/core_catalog/bindings/document.lm2#L8814)
+- [`document.binary\UsefulBuf_FromSZ`](../../docs/core_catalog/bindings/document.lm2#L8814)
 
   Преобразуйте string, завершающуюся NULL, в `UsefulBufC`.
 
@@ -343,7 +343,7 @@
   **Форма вызова [`UsefulBuf_FromSZ`](../../docs/core_catalog/bindings/document.lm2#L8814):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_FromSZ(input_szString)
+  document.binary\qcbor\UsefulBuf_FromSZ(input_szString)
   ```
 
   <details>
@@ -365,7 +365,7 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\UsefulBuf_Head`](../../docs/core_catalog/bindings/document.lm2#L8868)
+- [`document.binary\UsefulBuf_Head`](../../docs/core_catalog/bindings/document.lm2#L8868)
 
   Возвращает усечение `UsefulBufC`.
 
@@ -374,7 +374,7 @@
   **Форма вызова [`UsefulBuf_Head`](../../docs/core_catalog/bindings/document.lm2#L8868):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_Head(input_UB input_uAmount)
+  document.binary\qcbor\UsefulBuf_Head(input_UB input_uAmount)
   ```
 
   **Реализация в заголовке:** [UsefulBuf.h:1878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-1878) · [LMX adapter: document.lm2:8859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8859)
@@ -387,7 +387,7 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\UsefulBuf_OffsetToPointer`](../../docs/core_catalog/bindings/document.lm2#L8891)
+- [`document.binary\UsefulBuf_OffsetToPointer`](../../docs/core_catalog/bindings/document.lm2#L8891)
 
   Преобразуйте offset в pointer с проверкой границ.
 
@@ -396,7 +396,7 @@
   **Форма вызова [`UsefulBuf_OffsetToPointer`](../../docs/core_catalog/bindings/document.lm2#L8891):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_OffsetToPointer(input_UB input_uOffset)
+  document.binary\qcbor\UsefulBuf_OffsetToPointer(input_UB input_uOffset)
   ```
 
   **Реализация в заголовке:** [UsefulBuf.h:1933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-1933) · [LMX adapter: document.lm2:8882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8882)
@@ -409,7 +409,7 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\UsefulBuf_PointerToOffset`](../../docs/core_catalog/bindings/document.lm2#L8854)
+- [`document.binary\UsefulBuf_PointerToOffset`](../../docs/core_catalog/bindings/document.lm2#L8854)
 
   Преобразуйте pointer в offset с проверкой границ.
 
@@ -418,7 +418,7 @@
   **Форма вызова [`UsefulBuf_PointerToOffset`](../../docs/core_catalog/bindings/document.lm2#L8854):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_PointerToOffset(input_UB input_p)
+  document.binary\qcbor\UsefulBuf_PointerToOffset(input_UB input_p)
   ```
 
   **Реализация в заголовке:** [UsefulBuf.h:1910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-1910) · [LMX adapter: document.lm2:8845](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8845)
@@ -431,14 +431,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\UsefulBuf_Set`](../../docs/core_catalog/bindings/document.lm2#L8959)
+- [`document.binary\UsefulBuf_Set`](../../docs/core_catalog/bindings/document.lm2#L8959)
 
   Установите для всех byte в `UsefulBuf` значение, например 0.
 
   **Форма вызова [`UsefulBuf_Set`](../../docs/core_catalog/bindings/document.lm2#L8959):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_Set(input_pDest input_value)
+  document.binary\qcbor\UsefulBuf_Set(input_pDest input_value)
   ```
 
   **Реализация в заголовке:** [UsefulBuf.h:1857](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-1857) · [LMX adapter: document.lm2:8950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8950)
@@ -451,7 +451,7 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\UsefulBuf_Tail`](../../docs/core_catalog/bindings/document.lm2#L8878)
+- [`document.binary\UsefulBuf_Tail`](../../docs/core_catalog/bindings/document.lm2#L8878)
 
   Возвращает byte с конца `UsefulBufC`.
 
@@ -462,7 +462,7 @@
   **Форма вызова [`UsefulBuf_Tail`](../../docs/core_catalog/bindings/document.lm2#L8878):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_Tail(input_UB input_uAmount)
+  document.binary\qcbor\UsefulBuf_Tail(input_UB input_uAmount)
   ```
 
   **Реализация в заголовке:** [UsefulBuf.h:1892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-1892) · [LMX adapter: document.lm2:8859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8859)
@@ -475,7 +475,7 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\UsefulBuf_Unconst`](../../docs/core_catalog/bindings/document.lm2#L8790)
+- [`document.binary\UsefulBuf_Unconst`](../../docs/core_catalog/bindings/document.lm2#L8790)
 
   Преобразуйте константный `UsefulBufC` в неконстантный `UsefulBuf`.
 
@@ -488,7 +488,7 @@
   **Форма вызова [`UsefulBuf_Unconst`](../../docs/core_catalog/bindings/document.lm2#L8790):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_Unconst(input_UBC)
+  document.binary\qcbor\UsefulBuf_Unconst(input_UBC)
   ```
 
   **Реализация в заголовке:** [UsefulBuf.h:1827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-1827) · [LMX adapter: document.lm2:8773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8773)
@@ -501,7 +501,7 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\UsefulOutBuf_CopyOut`](../../docs/core_catalog/bindings/document.lm2#L13536)
+- [`document.binary\UsefulOutBuf_CopyOut`](../../docs/core_catalog/bindings/document.lm2#L13536)
 
   Копирует действительные данные в предоставленный buffer.
 
@@ -512,7 +512,7 @@
   **Форма вызова [`UsefulOutBuf_CopyOut`](../../docs/core_catalog/bindings/document.lm2#L13536):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_CopyOut(input_pUOutBuf input_Dest)
+  document.binary\qcbor\UsefulOutBuf_CopyOut(input_pUOutBuf input_Dest)
   ```
 
   <details>
@@ -544,7 +544,7 @@
 | `s1`, `s2` | Искомый/просматриваемый диапазон, строка либо скаляр для преобразования между числом и его битовым представлением. |
 | `track`, `n`, `type`, `read`, `count`, `cancel` | Track хранит незавершённые контейнеры MessagePack; type/count описывают ожидаемое содержимое, cancel выбирает отмену при завершении. |
 
-- [`document\binary\UsefulInputBuf_BytesAvailable`](../../docs/core_catalog/bindings/document.lm2#L13449)
+- [`document.binary\UsefulInputBuf_BytesAvailable`](../../docs/core_catalog/bindings/document.lm2#L13449)
 
   Проверьте, есть ли неизрасходованные byte.
 
@@ -553,7 +553,7 @@
   **Форма вызова [`UsefulInputBuf_BytesAvailable`](../../docs/core_catalog/bindings/document.lm2#L13449):**
 
   ```lm2
-  document\binary\qcbor\UsefulInputBuf_BytesAvailable(input_pUInBuf input_uLen)
+  document.binary\qcbor\UsefulInputBuf_BytesAvailable(input_pUInBuf input_uLen)
   ```
 
   **Реализация в заголовке:** [UsefulBuf.h:2345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-2345) · [LMX adapter: document.lm2:13440](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-13440)
@@ -566,7 +566,7 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\UsefulInputBuf_BytesUnconsumed`](../../docs/core_catalog/bindings/document.lm2#L14258)
+- [`document.binary\UsefulInputBuf_BytesUnconsumed`](../../docs/core_catalog/bindings/document.lm2#L14258)
 
   Возвращает количество byte от курсора до конца buffer (неизрасходованные byte).
 
@@ -577,7 +577,7 @@
   **Форма вызова [`UsefulInputBuf_BytesUnconsumed`](../../docs/core_catalog/bindings/document.lm2#L14258):**
 
   ```lm2
-  document\binary\qcbor\UsefulInputBuf_BytesUnconsumed(input_pUInBuf)
+  document.binary\qcbor\UsefulInputBuf_BytesUnconsumed(input_pUInBuf)
   ```
 
   <a id="worked-capi_1ff3f3cbafe681ee"></a>
@@ -586,7 +586,7 @@
   Сравним результат `UsefulInputBuf_BytesUnconsumed` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :size_t document\binary\qcbor\UsefulInputBuf_BytesUnconsumed(pUInBuf)
+  measured :size_t document.binary\qcbor\UsefulInputBuf_BytesUnconsumed(pUInBuf)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -609,14 +609,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\UsefulInputBuf_Init`](../../docs/core_catalog/bindings/document.lm2#L13421)
+- [`document.binary\UsefulInputBuf_Init`](../../docs/core_catalog/bindings/document.lm2#L13421)
 
   Перед использованием инициализируйте structure `UsefulInputBuf`.
 
   **Форма вызова [`UsefulInputBuf_Init`](../../docs/core_catalog/bindings/document.lm2#L13421):**
 
   ```lm2
-  document\binary\qcbor\UsefulInputBuf_Init(input_pUInBuf input_UB)
+  document.binary\qcbor\UsefulInputBuf_Init(input_pUInBuf input_UB)
   ```
 
   **Реализация в заголовке:** [UsefulBuf.h:2289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-2289) · [LMX adapter: document.lm2:13414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-13414)
@@ -629,7 +629,7 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\UsefulInputBuf_OffsetToPointer`](../../docs/core_catalog/bindings/document.lm2#L13508)
+- [`document.binary\UsefulInputBuf_OffsetToPointer`](../../docs/core_catalog/bindings/document.lm2#L13508)
 
   Преобразуйте offset в pointer с проверкой границ.
 
@@ -638,7 +638,7 @@
   **Форма вызова [`UsefulInputBuf_OffsetToPointer`](../../docs/core_catalog/bindings/document.lm2#L13508):**
 
   ```lm2
-  document\binary\qcbor\UsefulInputBuf_OffsetToPointer(input_pUInBuf input_uOffset)
+  document.binary\qcbor\UsefulInputBuf_OffsetToPointer(input_pUInBuf input_uOffset)
   ```
 
   **Реализация в заголовке:** [UsefulBuf.h:2357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-2357) · [LMX adapter: document.lm2:13499](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-13499)
@@ -651,7 +651,7 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\UsefulInputBuf_PointerToOffset`](../../docs/core_catalog/bindings/document.lm2#L13435)
+- [`document.binary\UsefulInputBuf_PointerToOffset`](../../docs/core_catalog/bindings/document.lm2#L13435)
 
   Преобразуйте pointer в offset с проверкой границ.
 
@@ -660,7 +660,7 @@
   **Форма вызова [`UsefulInputBuf_PointerToOffset`](../../docs/core_catalog/bindings/document.lm2#L13435):**
 
   ```lm2
-  document\binary\qcbor\UsefulInputBuf_PointerToOffset(input_pUInBuf input_p)
+  document.binary\qcbor\UsefulInputBuf_PointerToOffset(input_pUInBuf input_p)
   ```
 
   **Реализация в заголовке:** [UsefulBuf.h:2351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-2351) · [LMX adapter: document.lm2:13426](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-13426)
@@ -673,14 +673,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\UsefulInputBuf_Seek`](../../docs/core_catalog/bindings/document.lm2#L13521)
+- [`document.binary\UsefulInputBuf_Seek`](../../docs/core_catalog/bindings/document.lm2#L13521)
 
   Устанавливает текущую позицию во input buffer.
 
   **Форма вызова [`UsefulInputBuf_Seek`](../../docs/core_catalog/bindings/document.lm2#L13521):**
 
   ```lm2
-  document\binary\qcbor\UsefulInputBuf_Seek(input_pUInBuf input_uPos)
+  document.binary\qcbor\UsefulInputBuf_Seek(input_pUInBuf input_uPos)
   ```
 
   **Реализация в заголовке:** [UsefulBuf.h:2309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-2309) · [LMX adapter: document.lm2:13512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-13512)
@@ -693,14 +693,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\UsefulInputBuf_SetBufferLength`](../../docs/core_catalog/bindings/document.lm2#L13465)
+- [`document.binary\UsefulInputBuf_SetBufferLength`](../../docs/core_catalog/bindings/document.lm2#L13465)
 
   Изменяет длину input buffer (используйте с осторожностью).
 
   **Форма вызова [`UsefulInputBuf_SetBufferLength`](../../docs/core_catalog/bindings/document.lm2#L13465):**
 
   ```lm2
-  document\binary\qcbor\UsefulInputBuf_SetBufferLength(input_pUInBuf input_uNewLen)
+  document.binary\qcbor\UsefulInputBuf_SetBufferLength(input_pUInBuf input_uNewLen)
   ```
 
   <details>
@@ -720,7 +720,7 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\UsefulInputBuf_Tell`](../../docs/core_catalog/bindings/document.lm2#L14273)
+- [`document.binary\UsefulInputBuf_Tell`](../../docs/core_catalog/bindings/document.lm2#L14273)
 
   Возвращает текущую позицию во input buffer.
 
@@ -731,7 +731,7 @@
   **Форма вызова [`UsefulInputBuf_Tell`](../../docs/core_catalog/bindings/document.lm2#L14273):**
 
   ```lm2
-  document\binary\qcbor\UsefulInputBuf_Tell(input_pUInBuf)
+  document.binary\qcbor\UsefulInputBuf_Tell(input_pUInBuf)
   ```
 
   **Реализация в заголовке:** [UsefulBuf.h:2297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-2297) · [LMX adapter: document.lm2:14251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-14251)
@@ -744,14 +744,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\UsefulOutBuf_Init`](../../docs/core_catalog/bindings/document.lm2#L13550)
+- [`document.binary\UsefulOutBuf_Init`](../../docs/core_catalog/bindings/document.lm2#L13550)
 
   Инициализируйте и предоставьте фактический output buffer.
 
   **Форма вызова [`UsefulOutBuf_Init`](../../docs/core_catalog/bindings/document.lm2#L13550):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_Init(input_pUOutBuf input_Storage)
+  document.binary\qcbor\UsefulOutBuf_Init(input_pUOutBuf input_Storage)
   ```
 
   <details>
@@ -773,7 +773,7 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\UsefulOutBuf_OutUBuf`](../../docs/core_catalog/bindings/document.lm2#L14362)
+- [`document.binary\UsefulOutBuf_OutUBuf`](../../docs/core_catalog/bindings/document.lm2#L14362)
 
   Возвращает результирующие действительные данные в UsefulOutBuf.
 
@@ -782,7 +782,7 @@
   **Форма вызова [`UsefulOutBuf_OutUBuf`](../../docs/core_catalog/bindings/document.lm2#L14362):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_OutUBuf(input_pUOutBuf)
+  document.binary\qcbor\UsefulOutBuf_OutUBuf(input_pUOutBuf)
   ```
 
   <details>
@@ -808,14 +808,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\UsefulOutBuf_Reset`](../../docs/core_catalog/bindings/document.lm2#L14424)
+- [`document.binary\UsefulOutBuf_Reset`](../../docs/core_catalog/bindings/document.lm2#L14424)
 
   Сбросьте `UsefulOutBuf` для повторного использования.
 
   **Форма вызова [`UsefulOutBuf_Reset`](../../docs/core_catalog/bindings/document.lm2#L14424):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_Reset(input_pUOutBuf)
+  document.binary\qcbor\UsefulOutBuf_Reset(input_pUOutBuf)
   ```
 
   **Реализация в заголовке:** [UsefulBuf.h:1978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-1978) · [LMX adapter: document.lm2:14417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-14417)
@@ -828,7 +828,7 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\UsefulOutBuf_RetrieveOutputStorage`](../../docs/core_catalog/bindings/document.lm2#L14351)
+- [`document.binary\UsefulOutBuf_RetrieveOutputStorage`](../../docs/core_catalog/bindings/document.lm2#L14351)
 
   Получите buffer хранения, переданный в UsefulOutBuf_Init().
 
@@ -839,7 +839,7 @@
   **Форма вызова [`UsefulOutBuf_RetrieveOutputStorage`](../../docs/core_catalog/bindings/document.lm2#L14351):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_RetrieveOutputStorage(input_pUOutBuf)
+  document.binary\qcbor\UsefulOutBuf_RetrieveOutputStorage(input_pUOutBuf)
   ```
 
   **Реализация в заголовке:** [UsefulBuf.h:2281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-2281) · [LMX adapter: document.lm2:14330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-14330)
@@ -852,7 +852,7 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\UsefulOutBuf_RoomLeft`](../../docs/core_catalog/bindings/document.lm2#L14413)
+- [`document.binary\UsefulOutBuf_RoomLeft`](../../docs/core_catalog/bindings/document.lm2#L14413)
 
   Возвращает количество неиспользованных byte, использованных в output buffer.
 
@@ -863,7 +863,7 @@
   **Форма вызова [`UsefulOutBuf_RoomLeft`](../../docs/core_catalog/bindings/document.lm2#L14413):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_RoomLeft(input_pUOutBuf)
+  document.binary\qcbor\UsefulOutBuf_RoomLeft(input_pUOutBuf)
   ```
 
   **Реализация в заголовке:** [UsefulBuf.h:2248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-2248) · [LMX adapter: document.lm2:14396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-14396)
@@ -876,14 +876,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\UsefulOutBuf_SubString`](../../docs/core_catalog/bindings/document.lm2#L13619)
+- [`document.binary\UsefulOutBuf_SubString`](../../docs/core_catalog/bindings/document.lm2#L13619)
 
   Возвращает подстроку выходных данных.
 
   **Форма вызова [`UsefulOutBuf_SubString`](../../docs/core_catalog/bindings/document.lm2#L13619):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_SubString(input_pUOutBuf input_uStart input_uLen)
+  document.binary\qcbor\UsefulOutBuf_SubString(input_pUOutBuf input_uStart input_uLen)
   ```
 
   <details>
@@ -905,7 +905,7 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\UsefulOutBuf_WillItFit`](../../docs/core_catalog/bindings/document.lm2#L13736)
+- [`document.binary\UsefulOutBuf_WillItFit`](../../docs/core_catalog/bindings/document.lm2#L13736)
 
   Возвращает 1, если некоторое количество byte помещается в `UsefulOutBuf`.
 
@@ -916,7 +916,7 @@
   **Форма вызова [`UsefulOutBuf_WillItFit`](../../docs/core_catalog/bindings/document.lm2#L13736):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_WillItFit(input_pUOutBuf input_uLen)
+  document.binary\qcbor\UsefulOutBuf_WillItFit(input_pUOutBuf input_uLen)
   ```
 
   **Реализация в заголовке:** [UsefulBuf.h:2254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-2254) · [LMX adapter: document.lm2:13726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-13726)
@@ -929,14 +929,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_memcmp`](../../docs/core_catalog/bindings/document.lm2#L3056)
+- [`document.binary\mpack_memcmp`](../../docs/core_catalog/bindings/document.lm2#L3056)
 
   Если у нас нет этих function stdlib, нам нужно определить их самостоятельно. В любом случае мы даем им имена в нижнем регистре, чтобы сделать код немного удобнее.
 
   **Форма вызова [`mpack_memcmp`](../../docs/core_catalog/bindings/document.lm2#L3056):**
 
   ```lm2
-  document\binary\mpack\mpack_memcmp(input_s1 input_s2 input_n)
+  document.binary\mpack\mpack_memcmp(input_s1 input_s2 input_n)
   ```
 
   <details>
@@ -957,12 +957,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_memcpy`](../../docs/core_catalog/bindings/document.lm2#L5707)
+- [`document.binary\mpack_memcpy`](../../docs/core_catalog/bindings/document.lm2#L5707)
 
   **Форма вызова [`mpack_memcpy`](../../docs/core_catalog/bindings/document.lm2#L5707):**
 
   ```lm2
-  document\binary\mpack\mpack_memcpy(input_s1 input_s2 input_n)
+  document.binary\mpack\mpack_memcpy(input_s1 input_s2 input_n)
   ```
 
   **Реализация C:** [mpack-platform.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-platform.c&lang=ru#line-157)
@@ -975,12 +975,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_memmove`](../../docs/core_catalog/bindings/document.lm2#L3501)
+- [`document.binary\mpack_memmove`](../../docs/core_catalog/bindings/document.lm2#L3501)
 
   **Форма вызова [`mpack_memmove`](../../docs/core_catalog/bindings/document.lm2#L3501):**
 
   ```lm2
-  document\binary\mpack\mpack_memmove(input_s1 input_s2 input_n)
+  document.binary\mpack\mpack_memmove(input_s1 input_s2 input_n)
   ```
 
   **Реализация C:** [mpack-platform.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-platform.c&lang=ru#line-167)
@@ -993,12 +993,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_memset`](../../docs/core_catalog/bindings/document.lm2#L3515)
+- [`document.binary\mpack_memset`](../../docs/core_catalog/bindings/document.lm2#L3515)
 
   **Форма вызова [`mpack_memset`](../../docs/core_catalog/bindings/document.lm2#L3515):**
 
   ```lm2
-  document\binary\mpack\mpack_memset(input_s input_c input_n)
+  document.binary\mpack\mpack_memset(input_s input_c input_n)
   ```
 
   **Реализация C:** [mpack-platform.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-platform.c&lang=ru#line-183)
@@ -1011,12 +1011,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_realloc`](../../docs/core_catalog/bindings/document.lm2#L3528)
+- [`document.binary\mpack_realloc`](../../docs/core_catalog/bindings/document.lm2#L3528)
 
   **Форма вызова [`mpack_realloc`](../../docs/core_catalog/bindings/document.lm2#L3528):**
 
   ```lm2
-  document\binary\mpack\mpack_realloc(input_old_ptr input_used_size input_new_size)
+  document.binary\mpack\mpack_realloc(input_old_ptr input_used_size input_new_size)
   ```
 
   **Реализация C:** [mpack-platform.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-platform.c&lang=ru#line-204)
@@ -1031,12 +1031,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_strlen`](../../docs/core_catalog/bindings/document.lm2#L2883)
+- [`document.binary\mpack_strlen`](../../docs/core_catalog/bindings/document.lm2#L2883)
 
   **Форма вызова [`mpack_strlen`](../../docs/core_catalog/bindings/document.lm2#L2883):**
 
   ```lm2
-  document\binary\mpack\mpack_strlen(input_s)
+  document.binary\mpack\mpack_strlen(input_s)
   ```
 
   **Реализация C:** [mpack-platform.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-platform.c&lang=ru#line-193)
@@ -1049,12 +1049,12 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\mpack_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L4904)
+- [`document.binary\mpack_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L4904)
 
   **Форма вызова [`mpack_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L4904):**
 
   ```lm2
-  document\binary\mpack\mpack_track_bytes(input_track input_read input_count)
+  document.binary\mpack\mpack_track_bytes(input_track input_read input_count)
   ```
 
   **Реализация C:** [mpack-common.c:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=ru#line-528)
@@ -1067,12 +1067,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_track_check_empty`](../../docs/core_catalog/bindings/document.lm2#L6577)
+- [`document.binary\mpack_track_check_empty`](../../docs/core_catalog/bindings/document.lm2#L6577)
 
   **Форма вызова [`mpack_track_check_empty`](../../docs/core_catalog/bindings/document.lm2#L6577):**
 
   ```lm2
-  document\binary\mpack\mpack_track_check_empty(input_track)
+  document.binary\mpack\mpack_track_check_empty(input_track)
   ```
 
   **Реализация C:** [mpack-common.c:581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=ru#line-581)
@@ -1085,12 +1085,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_track_destroy`](../../docs/core_catalog/bindings/document.lm2#L4873)
+- [`document.binary\mpack_track_destroy`](../../docs/core_catalog/bindings/document.lm2#L4873)
 
   **Форма вызова [`mpack_track_destroy`](../../docs/core_catalog/bindings/document.lm2#L4873):**
 
   ```lm2
-  document\binary\mpack\mpack_track_destroy(input_track input_cancel)
+  document.binary\mpack\mpack_track_destroy(input_track input_cancel)
   ```
 
   **Реализация C:** [mpack-common.c:589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=ru#line-589)
@@ -1103,12 +1103,12 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\mpack_track_element`](../../docs/core_catalog/bindings/document.lm2#L4884)
+- [`document.binary\mpack_track_element`](../../docs/core_catalog/bindings/document.lm2#L4884)
 
   **Форма вызова [`mpack_track_element`](../../docs/core_catalog/bindings/document.lm2#L4884):**
 
   ```lm2
-  document\binary\mpack\mpack_track_element(input_track input_read)
+  document.binary\mpack\mpack_track_element(input_track input_read)
   ```
 
   **Реализация C:** [mpack-common.c:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=ru#line-508)
@@ -1121,12 +1121,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_track_grow`](../../docs/core_catalog/bindings/document.lm2#L6582)
+- [`document.binary\mpack_track_grow`](../../docs/core_catalog/bindings/document.lm2#L6582)
 
   **Форма вызова [`mpack_track_grow`](../../docs/core_catalog/bindings/document.lm2#L6582):**
 
   ```lm2
-  document\binary\mpack\mpack_track_grow(input_track)
+  document.binary\mpack\mpack_track_grow(input_track)
   ```
 
   **Реализация C:** [mpack-common.c:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=ru#line-376)
@@ -1139,14 +1139,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_track_init`](../../docs/core_catalog/bindings/document.lm2#L6589)
+- [`document.binary\mpack_track_init`](../../docs/core_catalog/bindings/document.lm2#L6589)
 
   кажется разумным числом. мы растем за счет удвоения, и его длина должна быть равна максимальной глубине сообщения.
 
   **Форма вызова [`mpack_track_init`](../../docs/core_catalog/bindings/document.lm2#L6589):**
 
   ```lm2
-  document\binary\mpack\mpack_track_init(input_track)
+  document.binary\mpack\mpack_track_init(input_track)
   ```
 
   **Реализация C:** [mpack-common.c:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=ru#line-367)
@@ -1159,12 +1159,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_track_pop`](../../docs/core_catalog/bindings/document.lm2#L4833)
+- [`document.binary\mpack_track_pop`](../../docs/core_catalog/bindings/document.lm2#L4833)
 
   **Форма вызова [`mpack_track_pop`](../../docs/core_catalog/bindings/document.lm2#L4833):**
 
   ```lm2
-  document\binary\mpack\mpack_track_pop(input_track input_type)
+  document.binary\mpack\mpack_track_pop(input_track input_type)
   ```
 
   **Реализация C:** [mpack-common.c:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=ru#line-475)
@@ -1177,12 +1177,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_track_pop_builder`](../../docs/core_catalog/bindings/document.lm2#L4839)
+- [`document.binary\mpack_track_pop_builder`](../../docs/core_catalog/bindings/document.lm2#L4839)
 
   **Форма вызова [`mpack_track_pop_builder`](../../docs/core_catalog/bindings/document.lm2#L4839):**
 
   ```lm2
-  document\binary\mpack\mpack_track_pop_builder(input_track input_type)
+  document.binary\mpack\mpack_track_pop_builder(input_track input_type)
   ```
 
   **Реализация C:** [mpack-common.c:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=ru#line-479)
@@ -1195,12 +1195,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_track_push`](../../docs/core_catalog/bindings/document.lm2#L4860)
+- [`document.binary\mpack_track_push`](../../docs/core_catalog/bindings/document.lm2#L4860)
 
   **Форма вызова [`mpack_track_push`](../../docs/core_catalog/bindings/document.lm2#L4860):**
 
   ```lm2
-  document\binary\mpack\mpack_track_push(input_track input_type input_count)
+  document.binary\mpack\mpack_track_push(input_track input_type input_count)
   ```
 
   **Реализация C:** [mpack-common.c:392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=ru#line-392)
@@ -1213,14 +1213,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_track_push_builder`](../../docs/core_catalog/bindings/document.lm2#L4846)
+- [`document.binary\mpack_track_push_builder`](../../docs/core_catalog/bindings/document.lm2#L4846)
 
   TODO дедупликация этого
 
   **Форма вызова [`mpack_track_push_builder`](../../docs/core_catalog/bindings/document.lm2#L4846):**
 
   ```lm2
-  document\binary\mpack\mpack_track_push_builder(input_track input_type)
+  document.binary\mpack\mpack_track_push_builder(input_track input_type)
   ```
 
   **Реализация C:** [mpack-common.c:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=ru#line-413)
@@ -1233,12 +1233,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_track_str_bytes_all`](../../docs/core_catalog/bindings/document.lm2#L4911)
+- [`document.binary\mpack_track_str_bytes_all`](../../docs/core_catalog/bindings/document.lm2#L4911)
 
   **Форма вызова [`mpack_track_str_bytes_all`](../../docs/core_catalog/bindings/document.lm2#L4911):**
 
   ```lm2
-  document\binary\mpack\mpack_track_str_bytes_all(input_track input_read input_count)
+  document.binary\mpack\mpack_track_str_bytes_all(input_track input_read input_count)
   ```
 
   **Реализация C:** [mpack-common.c:561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=ru#line-561)

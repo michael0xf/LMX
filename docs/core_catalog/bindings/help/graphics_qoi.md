@@ -10,11 +10,11 @@ Supply the QOI decoder with 22 zero bytes, space for an image descriptor and a r
 ```lm2
 DecodeInvalidHeader:
     const: data :@
-    descriptor :@image\qoi\qoi_desc
+    descriptor :@image.qoi\qoi_desc
     return: @
     run:
         int: size := 22, channels := 4
-        return: image\qoi\qoi_decode(data size descriptor channels)
+        return: image.qoi\qoi_decode(data size descriptor channels)
 ```
 
 With no QOI signature, decoding returns a null pointer. Discard the descriptor fields on this error path.
@@ -58,7 +58,7 @@ void * qoi_decode ( const void * data , int size , qoi_desc * desc , int channel
 **Call shape [`qoi_decode`](../image.lm2#L70624):**
 
 ```lm2
-image\qoi\qoi_decode(input_data input_size input_desc input_channels)
+image.qoi\qoi_decode(input_data input_size input_desc input_channels)
 ```
 
 <details>
@@ -103,7 +103,7 @@ void * qoi_encode ( const void * data , const qoi_desc * desc , int * out_len )
 **Call shape [`qoi_encode`](../image.lm2#L70639):**
 
 ```lm2
-image\qoi\qoi_encode(input_data input_desc input_out_len)
+image.qoi\qoi_encode(input_data input_desc input_out_len)
 ```
 
 <details>
@@ -137,15 +137,15 @@ MoreSystemsQoiPixels:
     return: int
     run:
         pixels :[]uchar [255 0 0 255 0 255 0 128 0 0 255 0]
-        image\qoi\qoi_desc: format restored
+        image.qoi\qoi_desc: format restored
         format\width := 3
         format\height := 1
         format\channels := 4
         format\colorspace := QoiNative\QOI_SRGB()
         size :int 0
-        encoded :@ image\qoi\qoi_encode(@pixels[0] @format @size)
+        encoded :@ image.qoi\qoi_encode(@pixels[0] @format @size)
         Standard\assert(encoded != 0 && size > 0)
-        decoded :@ image\qoi\qoi_decode(encoded size @restored 4)
+        decoded :@ image.qoi\qoi_decode(encoded size @restored 4)
         Standard\assert(decoded != 0 && restored\width = 3 && restored\height = 1 && restored\channels = 4)
         Standard\assert(Standard\memcmp(decoded @pixels[0] 12) = 0)
         Standard\free(decoded)
@@ -203,7 +203,7 @@ Supply a PNG or QOI input and an output filename ending in .png or .qoi. Example
 **Call shape [`qoi_read`](../image.lm2#L70607):**
 
 ```lm2
-image\qoi\qoi_read(input_filename input_desc input_channels)
+image.qoi\qoi_read(input_filename input_desc input_channels)
 ```
 
 <details>
@@ -268,7 +268,7 @@ Supply a PNG or QOI input and an output filename ending in .png or .qoi. Example
 **Call shape [`qoi_write`](../image.lm2#L70591):**
 
 ```lm2
-image\qoi\qoi_write(input_filename input_data input_desc)
+image.qoi\qoi_write(input_filename input_data input_desc)
 ```
 
 <details>

@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `document\pdf`.
+Группа: `document.pdf`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -35,14 +35,14 @@
 | `filename`, `error_cb`, `error_data`, `fp`, `data`, `datalen`, `buffer`, `bufsize` | Файл или байтовое содержимое и callbacks ввода-вывода, ошибок/пароля. Пользовательское состояние передаётся вместе с каждым callback. |
 | `version`, `media_box`, `crop_box`, `encryption`, `permissions`, `owner_password`, `user_password` | Версия PDF, размер страницы/область обрезки и параметры шифрования. Permissions задаёт разрешённые действия, пароли относятся к владельцу и читателю документа. |
 
-- [`document\pdf\pdf_clear_err`](../../docs/core_catalog/bindings/document.lm2#L97695)
+- [`document.pdf\pdf_clear_err`](../../docs/core_catalog/bindings/document.lm2#L97695)
 
   Подтвердите выдающуюся ошибку PDF
 
   **Форма вызова [`pdf_clear_err`](../../docs/core_catalog/bindings/document.lm2#L97695):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_clear_err(input_pdf)
+  document.pdf\pdfgen\pdf_clear_err(input_pdf)
   ```
 
   **Реализация C:** [pdfgen.c:574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-574)
@@ -55,7 +55,7 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdf_create`](../../docs/core_catalog/bindings/document.lm2#L97186)
+- [`document.pdf\pdf_create`](../../docs/core_catalog/bindings/document.lm2#L97186)
 
   Создайте новый object PDF с заданной шириной/высотой страницы.
 
@@ -64,7 +64,7 @@
   **Форма вызова [`pdf_create`](../../docs/core_catalog/bindings/document.lm2#L97186):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_create(input_width input_height input_info)
+  document.pdf\pdfgen\pdf_create(input_width input_height input_info)
   ```
 
   **Реализация C:** [pdfgen.c:686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-686)
@@ -90,21 +90,21 @@
   PdfgenPage:
       return: int
       run:
-          pdfDocument :@document\pdf\pdfgen\struct_pdf_doc document\pdf\pdf_create(200, 100, 0)
+          pdfDocument :@document.pdf\pdfgen\struct_pdf_doc document.pdf\pdf_create(200, 100, 0)
           width :float
           signature :[5]char
           file :@Standard\File Standard\tmpfile()
           Standard\assert(pdfDocument != 0 && file != 0)
-          Standard\assert(document\pdf\pdf_set_font(pdfDocument, "Courier") = 0)
-          page :@document\pdf\pdfgen\struct_pdf_object document\pdf\pdf_append_page(pdfDocument)
+          Standard\assert(document.pdf\pdf_set_font(pdfDocument, "Courier") = 0)
+          page :@document.pdf\pdfgen\struct_pdf_object document.pdf\pdf_append_page(pdfDocument)
           Standard\assert(page != 0)
-          Standard\assert(document\pdf\pdf_add_text(pdfDocument, page, "Hello", 10, 20, 50, PdfgenNative\PDF_BLACK()) = 0)
-          Standard\assert(document\pdf\pdf_get_font_text_width(pdfDocument, "Courier", "Hello", 10, @width) = 0 && width > 29.95 && width < 29.97)
-          Standard\assert(document\pdf\pdf_save_file(pdfDocument, file) = 0)
+          Standard\assert(document.pdf\pdf_add_text(pdfDocument, page, "Hello", 10, 20, 50, PdfgenNative\PDF_BLACK()) = 0)
+          Standard\assert(document.pdf\pdf_get_font_text_width(pdfDocument, "Courier", "Hello", 10, @width) = 0 && width > 29.95 && width < 29.97)
+          Standard\assert(document.pdf\pdf_save_file(pdfDocument, file) = 0)
           Standard\rewind(file)
           Standard\assert(Standard\fread(@signature[0], 1, 5, file) = 5 && Standard\memcmp(@signature[0], "%PDF-", 5) = 0)
           Standard\assert(Standard\fclose(file) = 0)
-          document\pdf\pdf_destroy(pdfDocument)
+          document.pdf\pdf_destroy(pdfDocument)
           Standard\puts("PDF page: 200 x 100; text width: 29.96")
           return: 0
   ```
@@ -113,14 +113,14 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_pdfgen_page.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_pdfgen_page.lm3&lang=ru&ref=main#line-1)
 
-- [`document\pdf\pdf_destroy`](../../docs/core_catalog/bindings/document.lm2#L97701)
+- [`document.pdf\pdf_destroy`](../../docs/core_catalog/bindings/document.lm2#L97701)
 
   Уничтожить object PDF и всю связанную с ним memory.
 
   **Форма вызова [`pdf_destroy`](../../docs/core_catalog/bindings/document.lm2#L97701):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_destroy(input_pdf)
+  document.pdf\pdfgen\pdf_destroy(input_pdf)
   ```
 
   **Реализация C:** [pdfgen.c:763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-763)
@@ -133,7 +133,7 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdf_get_err`](../../docs/core_catalog/bindings/document.lm2#L97200)
+- [`document.pdf\pdf_get_err`](../../docs/core_catalog/bindings/document.lm2#L97200)
 
   Получить сообщение об ошибке, если какая-либо операция завершилась неудачно
 
@@ -142,7 +142,7 @@
   **Форма вызова [`pdf_get_err`](../../docs/core_catalog/bindings/document.lm2#L97200):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_get_err(input_pdf input_errval)
+  document.pdf\pdfgen\pdf_get_err(input_pdf input_errval)
   ```
 
   **Реализация C:** [pdfgen.c:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-563)
@@ -155,7 +155,7 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdf_save`](../../docs/core_catalog/bindings/document.lm2#L97214)
+- [`document.pdf\pdf_save`](../../docs/core_catalog/bindings/document.lm2#L97214)
 
   Сохраните данный PDF-документ с указанным именем файла.
 
@@ -164,7 +164,7 @@
   **Форма вызова [`pdf_save`](../../docs/core_catalog/bindings/document.lm2#L97214):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_save(input_pdf input_filename)
+  document.pdf\pdfgen\pdf_save(input_pdf input_filename)
   ```
 
   **Реализация C:** [pdfgen.c:1130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-1130)
@@ -177,7 +177,7 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdf_save_file`](../../docs/core_catalog/bindings/document.lm2#L97265)
+- [`document.pdf\pdf_save_file`](../../docs/core_catalog/bindings/document.lm2#L97265)
 
   Сохраните данный PDF-документ в указанный вывод FILE.
 
@@ -186,7 +186,7 @@
   **Форма вызова [`pdf_save_file`](../../docs/core_catalog/bindings/document.lm2#L97265):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_save_file(input_pdf input_fp)
+  document.pdf\pdfgen\pdf_save_file(input_pdf input_fp)
   ```
 
   **Реализация C:** [pdfgen.c:1080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-1080)
@@ -199,14 +199,14 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioFileAddOutputIntent`](../../docs/core_catalog/bindings/document.lm2#L98541)
+- [`document.pdf\pdfioFileAddOutputIntent`](../../docs/core_catalog/bindings/document.lm2#L98541)
 
   Ресурсные помощники...
 
   **Форма вызова [`pdfioFileAddOutputIntent`](../../docs/core_catalog/bindings/document.lm2#L98541):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileAddOutputIntent(input_pdf input_subtype input_condition input_cond_id input_reg_name input_info input_profile)
+  document.pdf\pdfio\pdfioFileAddOutputIntent(input_pdf input_subtype input_condition input_cond_id input_reg_name input_info input_profile)
   ```
 
   **Реализация C:** [pdfio-content.c:1606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-1606)
@@ -219,12 +219,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioFileClose`](../../docs/core_catalog/bindings/document.lm2#L99667)
+- [`document.pdf\pdfioFileClose`](../../docs/core_catalog/bindings/document.lm2#L99667)
 
   **Форма вызова [`pdfioFileClose`](../../docs/core_catalog/bindings/document.lm2#L99667):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileClose(input_pdf)
+  document.pdf\pdfio\pdfioFileClose(input_pdf)
   ```
 
   **Реализация C:** [pdfio-file.c:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-file.c&lang=ru#line-113)
@@ -237,12 +237,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioFileCreate`](../../docs/core_catalog/bindings/document.lm2#L97815)
+- [`document.pdf\pdfioFileCreate`](../../docs/core_catalog/bindings/document.lm2#L97815)
 
   **Форма вызова [`pdfioFileCreate`](../../docs/core_catalog/bindings/document.lm2#L97815):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileCreate(input_filename input_version input_media_box input_crop_box input_error_cb input_error_data)
+  document.pdf\pdfio\pdfioFileCreate(input_filename input_version input_media_box input_crop_box input_error_cb input_error_data)
   ```
 
   **Реализация C:** [pdfio-file.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-file.c&lang=ru#line-224)
@@ -255,12 +255,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioFileCreateArrayObj`](../../docs/core_catalog/bindings/document.lm2#L98686)
+- [`document.pdf\pdfioFileCreateArrayObj`](../../docs/core_catalog/bindings/document.lm2#L98686)
 
   **Форма вызова [`pdfioFileCreateArrayObj`](../../docs/core_catalog/bindings/document.lm2#L98686):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileCreateArrayObj(input_pdf input_array)
+  document.pdf\pdfio\pdfioFileCreateArrayObj(input_pdf input_array)
   ```
 
   **Реализация C:** [pdfio-file.c:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-file.c&lang=ru#line-273)
@@ -273,12 +273,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioFileCreateICCObjFromData`](../../docs/core_catalog/bindings/document.lm2#L98597)
+- [`document.pdf\pdfioFileCreateICCObjFromData`](../../docs/core_catalog/bindings/document.lm2#L98597)
 
   **Форма вызова [`pdfioFileCreateICCObjFromData`](../../docs/core_catalog/bindings/document.lm2#L98597):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileCreateICCObjFromData(input_pdf input_data input_datalen input_num_colors)
+  document.pdf\pdfio\pdfioFileCreateICCObjFromData(input_pdf input_data input_datalen input_num_colors)
   ```
 
   **Реализация C:** [pdfio-content.c:1927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-1927)
@@ -291,12 +291,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioFileCreateICCObjFromFile`](../../docs/core_catalog/bindings/document.lm2#L98582)
+- [`document.pdf\pdfioFileCreateICCObjFromFile`](../../docs/core_catalog/bindings/document.lm2#L98582)
 
   **Форма вызова [`pdfioFileCreateICCObjFromFile`](../../docs/core_catalog/bindings/document.lm2#L98582):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileCreateICCObjFromFile(input_pdf input_filename input_num_colors)
+  document.pdf\pdfio\pdfioFileCreateICCObjFromFile(input_pdf input_filename input_num_colors)
   ```
 
   **Реализация C:** [pdfio-content.c:1981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-1981)
@@ -309,12 +309,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioFileCreateNameObj`](../../docs/core_catalog/bindings/document.lm2#L98461)
+- [`document.pdf\pdfioFileCreateNameObj`](../../docs/core_catalog/bindings/document.lm2#L98461)
 
   **Форма вызова [`pdfioFileCreateNameObj`](../../docs/core_catalog/bindings/document.lm2#L98461):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileCreateNameObj(input_pdf input_name)
+  document.pdf\pdfio\pdfioFileCreateNameObj(input_pdf input_name)
   ```
 
   **Реализация C:** [pdfio-file.c:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-file.c&lang=ru#line-301)
@@ -327,12 +327,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioFileCreateNumberObj`](../../docs/core_catalog/bindings/document.lm2#L98646)
+- [`document.pdf\pdfioFileCreateNumberObj`](../../docs/core_catalog/bindings/document.lm2#L98646)
 
   **Форма вызова [`pdfioFileCreateNumberObj`](../../docs/core_catalog/bindings/document.lm2#L98646):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileCreateNumberObj(input_pdf input_number)
+  document.pdf\pdfio\pdfioFileCreateNumberObj(input_pdf input_number)
   ```
 
   **Реализация C:** [pdfio-file.c:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-file.c&lang=ru#line-332)
@@ -345,12 +345,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioFileCreateObj`](../../docs/core_catalog/bindings/document.lm2#L98709)
+- [`document.pdf\pdfioFileCreateObj`](../../docs/core_catalog/bindings/document.lm2#L98709)
 
   **Форма вызова [`pdfioFileCreateObj`](../../docs/core_catalog/bindings/document.lm2#L98709):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileCreateObj(input_pdf input_dict)
+  document.pdf\pdfio\pdfioFileCreateObj(input_pdf input_dict)
   ```
 
   **Реализация C:** [pdfio-file.c:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-file.c&lang=ru#line-355)
@@ -363,12 +363,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioFileCreateOutput`](../../docs/core_catalog/bindings/document.lm2#L97888)
+- [`document.pdf\pdfioFileCreateOutput`](../../docs/core_catalog/bindings/document.lm2#L97888)
 
   **Форма вызова [`pdfioFileCreateOutput`](../../docs/core_catalog/bindings/document.lm2#L97888):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileCreateOutput(input_output_cb input_output_ctx input_version input_media_box input_crop_box input_error_cb input_error_data)
+  document.pdf\pdfio\pdfioFileCreateOutput(input_output_cb input_output_ctx input_version input_media_box input_crop_box input_error_cb input_error_data)
   ```
 
   **Реализация C:** [pdfio-file.c:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-file.c&lang=ru#line-493)
@@ -381,12 +381,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioFileCreateTemporary`](../../docs/core_catalog/bindings/document.lm2#L97909)
+- [`document.pdf\pdfioFileCreateTemporary`](../../docs/core_catalog/bindings/document.lm2#L97909)
 
   **Форма вызова [`pdfioFileCreateTemporary`](../../docs/core_catalog/bindings/document.lm2#L97909):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileCreateTemporary(input_buffer input_bufsize input_version input_media_box input_crop_box input_error_cb input_error_data)
+  document.pdf\pdfio\pdfioFileCreateTemporary(input_buffer input_bufsize input_version input_media_box input_crop_box input_error_cb input_error_data)
   ```
 
   **Реализация C:** [pdfio-file.c:645](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-file.c&lang=ru#line-645)
@@ -399,12 +399,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioFileFindObj`](../../docs/core_catalog/bindings/document.lm2#L98797)
+- [`document.pdf\pdfioFileFindObj`](../../docs/core_catalog/bindings/document.lm2#L98797)
 
   **Форма вызова [`pdfioFileFindObj`](../../docs/core_catalog/bindings/document.lm2#L98797):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileFindObj(input_pdf input_number)
+  document.pdf\pdfio\pdfioFileFindObj(input_pdf input_number)
   ```
 
   **Реализация C:** [pdfio-file.c:770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-file.c&lang=ru#line-770)
@@ -417,12 +417,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioFileGetAuthor`](../../docs/core_catalog/bindings/document.lm2#L99618)
+- [`document.pdf\pdfioFileGetAuthor`](../../docs/core_catalog/bindings/document.lm2#L99618)
 
   **Форма вызова [`pdfioFileGetAuthor`](../../docs/core_catalog/bindings/document.lm2#L99618):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileGetAuthor(input_pdf)
+  document.pdf\pdfio\pdfioFileGetAuthor(input_pdf)
   ```
 
   **Реализация C:** [pdfio-file.c:843](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-file.c&lang=ru#line-843)
@@ -435,12 +435,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioFileGetCatalog`](../../docs/core_catalog/bindings/document.lm2#L99695)
+- [`document.pdf\pdfioFileGetCatalog`](../../docs/core_catalog/bindings/document.lm2#L99695)
 
   **Форма вызова [`pdfioFileGetCatalog`](../../docs/core_catalog/bindings/document.lm2#L99695):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileGetCatalog(input_pdf)
+  document.pdf\pdfio\pdfioFileGetCatalog(input_pdf)
   ```
 
   **Реализация C:** [pdfio-file.c:856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-file.c&lang=ru#line-856)
@@ -453,12 +453,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioFileGetCreationDate`](../../docs/core_catalog/bindings/document.lm2#L99718)
+- [`document.pdf\pdfioFileGetCreationDate`](../../docs/core_catalog/bindings/document.lm2#L99718)
 
   **Форма вызова [`pdfioFileGetCreationDate`](../../docs/core_catalog/bindings/document.lm2#L99718):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileGetCreationDate(input_pdf)
+  document.pdf\pdfio\pdfioFileGetCreationDate(input_pdf)
   ```
 
   **Реализация C:** [pdfio-file.c:867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-file.c&lang=ru#line-867)
@@ -471,12 +471,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioFileGetCreator`](../../docs/core_catalog/bindings/document.lm2#L99623)
+- [`document.pdf\pdfioFileGetCreator`](../../docs/core_catalog/bindings/document.lm2#L99623)
 
   **Форма вызова [`pdfioFileGetCreator`](../../docs/core_catalog/bindings/document.lm2#L99623):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileGetCreator(input_pdf)
+  document.pdf\pdfio\pdfioFileGetCreator(input_pdf)
   ```
 
   **Реализация C:** [pdfio-file.c:879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-file.c&lang=ru#line-879)
@@ -489,12 +489,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioFileGetID`](../../docs/core_catalog/bindings/document.lm2#L99681)
+- [`document.pdf\pdfioFileGetID`](../../docs/core_catalog/bindings/document.lm2#L99681)
 
   **Форма вызова [`pdfioFileGetID`](../../docs/core_catalog/bindings/document.lm2#L99681):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileGetID(input_pdf)
+  document.pdf\pdfio\pdfioFileGetID(input_pdf)
   ```
 
   **Реализация C:** [pdfio-file.c:890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-file.c&lang=ru#line-890)
@@ -507,12 +507,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioFileGetKeywords`](../../docs/core_catalog/bindings/document.lm2#L99628)
+- [`document.pdf\pdfioFileGetKeywords`](../../docs/core_catalog/bindings/document.lm2#L99628)
 
   **Форма вызова [`pdfioFileGetKeywords`](../../docs/core_catalog/bindings/document.lm2#L99628):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileGetKeywords(input_pdf)
+  document.pdf\pdfio\pdfioFileGetKeywords(input_pdf)
   ```
 
   **Реализация C:** [pdfio-file.c:901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-file.c&lang=ru#line-901)
@@ -525,12 +525,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioFileGetLanguage`](../../docs/core_catalog/bindings/document.lm2#L99633)
+- [`document.pdf\pdfioFileGetLanguage`](../../docs/core_catalog/bindings/document.lm2#L99633)
 
   **Форма вызова [`pdfioFileGetLanguage`](../../docs/core_catalog/bindings/document.lm2#L99633):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileGetLanguage(input_pdf)
+  document.pdf\pdfio\pdfioFileGetLanguage(input_pdf)
   ```
 
   **Реализация C:** [pdfio-file.c:919](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-file.c&lang=ru#line-919)
@@ -543,12 +543,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioFileGetModificationDate`](../../docs/core_catalog/bindings/document.lm2#L99723)
+- [`document.pdf\pdfioFileGetModificationDate`](../../docs/core_catalog/bindings/document.lm2#L99723)
 
   **Форма вызова [`pdfioFileGetModificationDate`](../../docs/core_catalog/bindings/document.lm2#L99723):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileGetModificationDate(input_pdf)
+  document.pdf\pdfio\pdfioFileGetModificationDate(input_pdf)
   ```
 
   **Реализация C:** [pdfio-file.c:930](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-file.c&lang=ru#line-930)
@@ -561,12 +561,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioFileGetName`](../../docs/core_catalog/bindings/document.lm2#L99638)
+- [`document.pdf\pdfioFileGetName`](../../docs/core_catalog/bindings/document.lm2#L99638)
 
   **Форма вызова [`pdfioFileGetName`](../../docs/core_catalog/bindings/document.lm2#L99638):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileGetName(input_pdf)
+  document.pdf\pdfio\pdfioFileGetName(input_pdf)
   ```
 
   **Реализация C:** [pdfio-file.c:942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-file.c&lang=ru#line-942)
@@ -579,12 +579,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioFileGetNumObjs`](../../docs/core_catalog/bindings/document.lm2#L99704)
+- [`document.pdf\pdfioFileGetNumObjs`](../../docs/core_catalog/bindings/document.lm2#L99704)
 
   **Форма вызова [`pdfioFileGetNumObjs`](../../docs/core_catalog/bindings/document.lm2#L99704):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileGetNumObjs(input_pdf)
+  document.pdf\pdfio\pdfioFileGetNumObjs(input_pdf)
   ```
 
   **Реализация C:** [pdfio-file.c:953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-file.c&lang=ru#line-953)
@@ -597,12 +597,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioFileGetObj`](../../docs/core_catalog/bindings/document.lm2#L98780)
+- [`document.pdf\pdfioFileGetObj`](../../docs/core_catalog/bindings/document.lm2#L98780)
 
   **Форма вызова [`pdfioFileGetObj`](../../docs/core_catalog/bindings/document.lm2#L98780):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileGetObj(input_pdf input_n)
+  document.pdf\pdfio\pdfioFileGetObj(input_pdf input_n)
   ```
 
   **Реализация C:** [pdfio-file.c:976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-file.c&lang=ru#line-976)
@@ -615,12 +615,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioFileGetPermissions`](../../docs/core_catalog/bindings/document.lm2#L98733)
+- [`document.pdf\pdfioFileGetPermissions`](../../docs/core_catalog/bindings/document.lm2#L98733)
 
   **Форма вызова [`pdfioFileGetPermissions`](../../docs/core_catalog/bindings/document.lm2#L98733):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileGetPermissions(input_pdf input_encryption)
+  document.pdf\pdfio\pdfioFileGetPermissions(input_pdf input_encryption)
   ```
 
   **Реализация C:** [pdfio-file.c:1009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-file.c&lang=ru#line-1009)
@@ -633,12 +633,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioFileGetProducer`](../../docs/core_catalog/bindings/document.lm2#L99643)
+- [`document.pdf\pdfioFileGetProducer`](../../docs/core_catalog/bindings/document.lm2#L99643)
 
   **Форма вызова [`pdfioFileGetProducer`](../../docs/core_catalog/bindings/document.lm2#L99643):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileGetProducer(input_pdf)
+  document.pdf\pdfio\pdfioFileGetProducer(input_pdf)
   ```
 
   **Реализация C:** [pdfio-file.c:1035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-file.c&lang=ru#line-1035)
@@ -651,12 +651,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioFileGetSubject`](../../docs/core_catalog/bindings/document.lm2#L99648)
+- [`document.pdf\pdfioFileGetSubject`](../../docs/core_catalog/bindings/document.lm2#L99648)
 
   **Форма вызова [`pdfioFileGetSubject`](../../docs/core_catalog/bindings/document.lm2#L99648):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileGetSubject(input_pdf)
+  document.pdf\pdfio\pdfioFileGetSubject(input_pdf)
   ```
 
   **Реализация C:** [pdfio-file.c:1046](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-file.c&lang=ru#line-1046)
@@ -669,12 +669,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioFileGetTitle`](../../docs/core_catalog/bindings/document.lm2#L99653)
+- [`document.pdf\pdfioFileGetTitle`](../../docs/core_catalog/bindings/document.lm2#L99653)
 
   **Форма вызова [`pdfioFileGetTitle`](../../docs/core_catalog/bindings/document.lm2#L99653):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileGetTitle(input_pdf)
+  document.pdf\pdfio\pdfioFileGetTitle(input_pdf)
   ```
 
   **Реализация C:** [pdfio-file.c:1057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-file.c&lang=ru#line-1057)
@@ -687,12 +687,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioFileGetVersion`](../../docs/core_catalog/bindings/document.lm2#L99658)
+- [`document.pdf\pdfioFileGetVersion`](../../docs/core_catalog/bindings/document.lm2#L99658)
 
   **Форма вызова [`pdfioFileGetVersion`](../../docs/core_catalog/bindings/document.lm2#L99658):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileGetVersion(input_pdf)
+  document.pdf\pdfio\pdfioFileGetVersion(input_pdf)
   ```
 
   **Реализация C:** [pdfio-file.c:1068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-file.c&lang=ru#line-1068)
@@ -705,12 +705,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioFileOpen`](../../docs/core_catalog/bindings/document.lm2#L97833)
+- [`document.pdf\pdfioFileOpen`](../../docs/core_catalog/bindings/document.lm2#L97833)
 
   **Форма вызова [`pdfioFileOpen`](../../docs/core_catalog/bindings/document.lm2#L97833):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileOpen(input_filename input_password_cb input_password_data input_error_cb input_error_data)
+  document.pdf\pdfio\pdfioFileOpen(input_filename input_password_cb input_password_data input_error_cb input_error_data)
   ```
 
   **Реализация C:** [pdfio-file.c:1113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-file.c&lang=ru#line-1113)
@@ -723,12 +723,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioFileSetAuthor`](../../docs/core_catalog/bindings/document.lm2#L98493)
+- [`document.pdf\pdfioFileSetAuthor`](../../docs/core_catalog/bindings/document.lm2#L98493)
 
   **Форма вызова [`pdfioFileSetAuthor`](../../docs/core_catalog/bindings/document.lm2#L98493):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileSetAuthor(input_pdf input_value)
+  document.pdf\pdfio\pdfioFileSetAuthor(input_pdf input_value)
   ```
 
   **Реализация C:** [pdfio-file.c:1262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-file.c&lang=ru#line-1262)
@@ -741,12 +741,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioFileSetCreationDate`](../../docs/core_catalog/bindings/document.lm2#L98876)
+- [`document.pdf\pdfioFileSetCreationDate`](../../docs/core_catalog/bindings/document.lm2#L98876)
 
   **Форма вызова [`pdfioFileSetCreationDate`](../../docs/core_catalog/bindings/document.lm2#L98876):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileSetCreationDate(input_pdf input_value)
+  document.pdf\pdfio\pdfioFileSetCreationDate(input_pdf input_value)
   ```
 
   **Реализация C:** [pdfio-file.c:1275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-file.c&lang=ru#line-1275)
@@ -759,12 +759,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioFileSetCreator`](../../docs/core_catalog/bindings/document.lm2#L98499)
+- [`document.pdf\pdfioFileSetCreator`](../../docs/core_catalog/bindings/document.lm2#L98499)
 
   **Форма вызова [`pdfioFileSetCreator`](../../docs/core_catalog/bindings/document.lm2#L98499):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileSetCreator(input_pdf input_value)
+  document.pdf\pdfio\pdfioFileSetCreator(input_pdf input_value)
   ```
 
   **Реализация C:** [pdfio-file.c:1289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-file.c&lang=ru#line-1289)
@@ -777,12 +777,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioFileSetKeywords`](../../docs/core_catalog/bindings/document.lm2#L98505)
+- [`document.pdf\pdfioFileSetKeywords`](../../docs/core_catalog/bindings/document.lm2#L98505)
 
   **Форма вызова [`pdfioFileSetKeywords`](../../docs/core_catalog/bindings/document.lm2#L98505):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileSetKeywords(input_pdf input_value)
+  document.pdf\pdfio\pdfioFileSetKeywords(input_pdf input_value)
   ```
 
   **Реализация C:** [pdfio-file.c:1302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-file.c&lang=ru#line-1302)
@@ -795,12 +795,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioFileSetLanguage`](../../docs/core_catalog/bindings/document.lm2#L98511)
+- [`document.pdf\pdfioFileSetLanguage`](../../docs/core_catalog/bindings/document.lm2#L98511)
 
   **Форма вызова [`pdfioFileSetLanguage`](../../docs/core_catalog/bindings/document.lm2#L98511):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileSetLanguage(input_pdf input_value)
+  document.pdf\pdfio\pdfioFileSetLanguage(input_pdf input_value)
   ```
 
   **Реализация C:** [pdfio-file.c:1323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-file.c&lang=ru#line-1323)
@@ -813,12 +813,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioFileSetModificationDate`](../../docs/core_catalog/bindings/document.lm2#L98882)
+- [`document.pdf\pdfioFileSetModificationDate`](../../docs/core_catalog/bindings/document.lm2#L98882)
 
   **Форма вызова [`pdfioFileSetModificationDate`](../../docs/core_catalog/bindings/document.lm2#L98882):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileSetModificationDate(input_pdf input_value)
+  document.pdf\pdfio\pdfioFileSetModificationDate(input_pdf input_value)
   ```
 
   **Реализация C:** [pdfio-file.c:1336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-file.c&lang=ru#line-1336)
@@ -831,12 +831,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioFileSetPermissions`](../../docs/core_catalog/bindings/document.lm2#L98663)
+- [`document.pdf\pdfioFileSetPermissions`](../../docs/core_catalog/bindings/document.lm2#L98663)
 
   **Форма вызова [`pdfioFileSetPermissions`](../../docs/core_catalog/bindings/document.lm2#L98663):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileSetPermissions(input_pdf input_permissions input_encryption input_owner_password input_user_password)
+  document.pdf\pdfio\pdfioFileSetPermissions(input_pdf input_permissions input_encryption input_owner_password input_user_password)
   ```
 
   **Реализация C:** [pdfio-file.c:1358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-file.c&lang=ru#line-1358)
@@ -849,12 +849,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioFileSetSubject`](../../docs/core_catalog/bindings/document.lm2#L98517)
+- [`document.pdf\pdfioFileSetSubject`](../../docs/core_catalog/bindings/document.lm2#L98517)
 
   **Форма вызова [`pdfioFileSetSubject`](../../docs/core_catalog/bindings/document.lm2#L98517):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileSetSubject(input_pdf input_value)
+  document.pdf\pdfio\pdfioFileSetSubject(input_pdf input_value)
   ```
 
   **Реализация C:** [pdfio-file.c:1393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-file.c&lang=ru#line-1393)
@@ -867,12 +867,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioFileSetTitle`](../../docs/core_catalog/bindings/document.lm2#L98523)
+- [`document.pdf\pdfioFileSetTitle`](../../docs/core_catalog/bindings/document.lm2#L98523)
 
   **Форма вызова [`pdfioFileSetTitle`](../../docs/core_catalog/bindings/document.lm2#L98523):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileSetTitle(input_pdf input_value)
+  document.pdf\pdfio\pdfioFileSetTitle(input_pdf input_value)
   ```
 
   **Реализация C:** [pdfio-file.c:1407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-file.c&lang=ru#line-1407)
@@ -885,12 +885,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioObjClose`](../../docs/core_catalog/bindings/document.lm2#L99766)
+- [`document.pdf\pdfioObjClose`](../../docs/core_catalog/bindings/document.lm2#L99766)
 
   **Форма вызова [`pdfioObjClose`](../../docs/core_catalog/bindings/document.lm2#L99766):**
 
   ```lm2
-  document\pdf\pdfio\pdfioObjClose(input_obj)
+  document.pdf\pdfio\pdfioObjClose(input_obj)
   ```
 
   **Реализация C:** [pdfio-object.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-object.c&lang=ru#line-19)
@@ -903,12 +903,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioObjCopy`](../../docs/core_catalog/bindings/document.lm2#L98757)
+- [`document.pdf\pdfioObjCopy`](../../docs/core_catalog/bindings/document.lm2#L98757)
 
   **Форма вызова [`pdfioObjCopy`](../../docs/core_catalog/bindings/document.lm2#L98757):**
 
   ```lm2
-  document\pdf\pdfio\pdfioObjCopy(input_pdf input_srcobj)
+  document.pdf\pdfio\pdfioObjCopy(input_pdf input_srcobj)
   ```
 
   **Реализация C:** [pdfio-object.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-object.c&lang=ru#line-62)
@@ -921,12 +921,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioObjCreateStream`](../../docs/core_catalog/bindings/document.lm2#L98920)
+- [`document.pdf\pdfioObjCreateStream`](../../docs/core_catalog/bindings/document.lm2#L98920)
 
   **Форма вызова [`pdfioObjCreateStream`](../../docs/core_catalog/bindings/document.lm2#L98920):**
 
   ```lm2
-  document\pdf\pdfio\pdfioObjCreateStream(input_obj input_compression)
+  document.pdf\pdfio\pdfioObjCreateStream(input_obj input_compression)
   ```
 
   **Реализация C:** [pdfio-object.c:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-object.c&lang=ru#line-158)
@@ -939,12 +939,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioObjGetArray`](../../docs/core_catalog/bindings/document.lm2#L99775)
+- [`document.pdf\pdfioObjGetArray`](../../docs/core_catalog/bindings/document.lm2#L99775)
 
   **Форма вызова [`pdfioObjGetArray`](../../docs/core_catalog/bindings/document.lm2#L99775):**
 
   ```lm2
-  document\pdf\pdfio\pdfioObjGetArray(input_obj)
+  document.pdf\pdfio\pdfioObjGetArray(input_obj)
   ```
 
   **Реализация C:** [pdfio-object.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-object.c&lang=ru#line-252)
@@ -957,12 +957,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioObjGetDict`](../../docs/core_catalog/bindings/document.lm2#L99784)
+- [`document.pdf\pdfioObjGetDict`](../../docs/core_catalog/bindings/document.lm2#L99784)
 
   **Форма вызова [`pdfioObjGetDict`](../../docs/core_catalog/bindings/document.lm2#L99784):**
 
   ```lm2
-  document\pdf\pdfio\pdfioObjGetDict(input_obj)
+  document.pdf\pdfio\pdfioObjGetDict(input_obj)
   ```
 
   **Реализация C:** [pdfio-object.c:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-object.c&lang=ru#line-272)
@@ -975,12 +975,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioObjGetGeneration`](../../docs/core_catalog/bindings/document.lm2#L99813)
+- [`document.pdf\pdfioObjGetGeneration`](../../docs/core_catalog/bindings/document.lm2#L99813)
 
   **Форма вызова [`pdfioObjGetGeneration`](../../docs/core_catalog/bindings/document.lm2#L99813):**
 
   ```lm2
-  document\pdf\pdfio\pdfioObjGetGeneration(input_obj)
+  document.pdf\pdfio\pdfioObjGetGeneration(input_obj)
   ```
 
   **Реализация C:** [pdfio-object.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-object.c&lang=ru#line-303)
@@ -993,12 +993,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioObjGetLength`](../../docs/core_catalog/bindings/document.lm2#L99799)
+- [`document.pdf\pdfioObjGetLength`](../../docs/core_catalog/bindings/document.lm2#L99799)
 
   **Форма вызова [`pdfioObjGetLength`](../../docs/core_catalog/bindings/document.lm2#L99799):**
 
   ```lm2
-  document\pdf\pdfio\pdfioObjGetLength(input_obj)
+  document.pdf\pdfio\pdfioObjGetLength(input_obj)
   ```
 
   <a id="worked-capi_b90ea813a21b7f01"></a>
@@ -1007,7 +1007,7 @@
   Сравним результат `pdfioObjGetLength` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :size_t document\pdf\pdfio\pdfioObjGetLength(obj)
+  measured :size_t document.pdf\pdfio\pdfioObjGetLength(obj)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -1023,12 +1023,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioObjGetName`](../../docs/core_catalog/bindings/document.lm2#L99733)
+- [`document.pdf\pdfioObjGetName`](../../docs/core_catalog/bindings/document.lm2#L99733)
 
   **Форма вызова [`pdfioObjGetName`](../../docs/core_catalog/bindings/document.lm2#L99733):**
 
   ```lm2
-  document\pdf\pdfio\pdfioObjGetName(input_obj)
+  document.pdf\pdfio\pdfioObjGetName(input_obj)
   ```
 
   **Реализация C:** [pdfio-object.c:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-object.c&lang=ru#line-359)
@@ -1041,12 +1041,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioObjGetNumber`](../../docs/core_catalog/bindings/document.lm2#L99804)
+- [`document.pdf\pdfioObjGetNumber`](../../docs/core_catalog/bindings/document.lm2#L99804)
 
   **Форма вызова [`pdfioObjGetNumber`](../../docs/core_catalog/bindings/document.lm2#L99804):**
 
   ```lm2
-  document\pdf\pdfio\pdfioObjGetNumber(input_obj)
+  document.pdf\pdfio\pdfioObjGetNumber(input_obj)
   ```
 
   **Реализация C:** [pdfio-object.c:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-object.c&lang=ru#line-379)
@@ -1059,12 +1059,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioObjGetSubtype`](../../docs/core_catalog/bindings/document.lm2#L99738)
+- [`document.pdf\pdfioObjGetSubtype`](../../docs/core_catalog/bindings/document.lm2#L99738)
 
   **Форма вызова [`pdfioObjGetSubtype`](../../docs/core_catalog/bindings/document.lm2#L99738):**
 
   ```lm2
-  document\pdf\pdfio\pdfioObjGetSubtype(input_obj)
+  document.pdf\pdfio\pdfioObjGetSubtype(input_obj)
   ```
 
   **Реализация C:** [pdfio-object.c:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-object.c&lang=ru#line-403)
@@ -1077,12 +1077,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioObjGetType`](../../docs/core_catalog/bindings/document.lm2#L99743)
+- [`document.pdf\pdfioObjGetType`](../../docs/core_catalog/bindings/document.lm2#L99743)
 
   **Форма вызова [`pdfioObjGetType`](../../docs/core_catalog/bindings/document.lm2#L99743):**
 
   ```lm2
-  document\pdf\pdfio\pdfioObjGetType(input_obj)
+  document.pdf\pdfio\pdfioObjGetType(input_obj)
   ```
 
   **Реализация C:** [pdfio-object.c:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-object.c&lang=ru#line-433)
@@ -1095,12 +1095,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioObjOpenStream`](../../docs/core_catalog/bindings/document.lm2#L98908)
+- [`document.pdf\pdfioObjOpenStream`](../../docs/core_catalog/bindings/document.lm2#L98908)
 
   **Форма вызова [`pdfioObjOpenStream`](../../docs/core_catalog/bindings/document.lm2#L98908):**
 
   ```lm2
-  document\pdf\pdfio\pdfioObjOpenStream(input_obj input_decode)
+  document.pdf\pdfio\pdfioObjOpenStream(input_obj input_decode)
   ```
 
   **Реализация C:** [pdfio-object.c:562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-object.c&lang=ru#line-562)
@@ -1120,14 +1120,14 @@
 | `dict`, `a`, `pdf` | Документ, страница, PDF-объект, словарь/массив, поток содержимого или шрифт. Эти объекты создаются в контексте соответствующего документа. |
 | `key`, `value`, `n`, `valuelen`, `length`, `cb`, `cb_data` | Ключ словаря или индекс массива, устанавливаемое значение и его длина. Callback получает ключи при обходе словаря вместе с cb_data. |
 
-- [`document\pdf\pdfioArrayAppendArray`](../../docs/core_catalog/bindings/document.lm2#L99598)
+- [`document.pdf\pdfioArrayAppendArray`](../../docs/core_catalog/bindings/document.lm2#L99598)
 
   function...
 
   **Форма вызова [`pdfioArrayAppendArray`](../../docs/core_catalog/bindings/document.lm2#L99598):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayAppendArray(input_a input_value)
+  document.pdf\pdfio\pdfioArrayAppendArray(input_a input_value)
   ```
 
   **Реализация C:** [pdfio-array.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-array.c&lang=ru#line-25)
@@ -1140,12 +1140,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioArrayAppendBinary`](../../docs/core_catalog/bindings/document.lm2#L97941)
+- [`document.pdf\pdfioArrayAppendBinary`](../../docs/core_catalog/bindings/document.lm2#L97941)
 
   **Форма вызова [`pdfioArrayAppendBinary`](../../docs/core_catalog/bindings/document.lm2#L97941):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayAppendBinary(input_a input_value input_valuelen)
+  document.pdf\pdfio\pdfioArrayAppendBinary(input_a input_value input_valuelen)
   ```
 
   **Реализация C:** [pdfio-array.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-array.c&lang=ru#line-49)
@@ -1158,12 +1158,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioArrayAppendBoolean`](../../docs/core_catalog/bindings/document.lm2#L97965)
+- [`document.pdf\pdfioArrayAppendBoolean`](../../docs/core_catalog/bindings/document.lm2#L97965)
 
   **Форма вызова [`pdfioArrayAppendBoolean`](../../docs/core_catalog/bindings/document.lm2#L97965):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayAppendBoolean(input_a input_value)
+  document.pdf\pdfio\pdfioArrayAppendBoolean(input_a input_value)
   ```
 
   **Реализация C:** [pdfio-array.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-array.c&lang=ru#line-87)
@@ -1176,12 +1176,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioArrayAppendDate`](../../docs/core_catalog/bindings/document.lm2#L98116)
+- [`document.pdf\pdfioArrayAppendDate`](../../docs/core_catalog/bindings/document.lm2#L98116)
 
   **Форма вызова [`pdfioArrayAppendDate`](../../docs/core_catalog/bindings/document.lm2#L98116):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayAppendDate(input_a input_value)
+  document.pdf\pdfio\pdfioArrayAppendDate(input_a input_value)
   ```
 
   **Реализация C:** [pdfio-array.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-array.c&lang=ru#line-111)
@@ -1194,12 +1194,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioArrayAppendDict`](../../docs/core_catalog/bindings/document.lm2#L97977)
+- [`document.pdf\pdfioArrayAppendDict`](../../docs/core_catalog/bindings/document.lm2#L97977)
 
   **Форма вызова [`pdfioArrayAppendDict`](../../docs/core_catalog/bindings/document.lm2#L97977):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayAppendDict(input_a input_value)
+  document.pdf\pdfio\pdfioArrayAppendDict(input_a input_value)
   ```
 
   **Реализация C:** [pdfio-array.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-array.c&lang=ru#line-135)
@@ -1212,12 +1212,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioArrayAppendName`](../../docs/core_catalog/bindings/document.lm2#L97921)
+- [`document.pdf\pdfioArrayAppendName`](../../docs/core_catalog/bindings/document.lm2#L97921)
 
   **Форма вызова [`pdfioArrayAppendName`](../../docs/core_catalog/bindings/document.lm2#L97921):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayAppendName(input_a input_value)
+  document.pdf\pdfio\pdfioArrayAppendName(input_a input_value)
   ```
 
   **Реализация C:** [pdfio-array.c:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-array.c&lang=ru#line-159)
@@ -1230,12 +1230,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioArrayAppendNumber`](../../docs/core_catalog/bindings/document.lm2#L97953)
+- [`document.pdf\pdfioArrayAppendNumber`](../../docs/core_catalog/bindings/document.lm2#L97953)
 
   **Форма вызова [`pdfioArrayAppendNumber`](../../docs/core_catalog/bindings/document.lm2#L97953):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayAppendNumber(input_a input_value)
+  document.pdf\pdfio\pdfioArrayAppendNumber(input_a input_value)
   ```
 
   **Реализация C:** [pdfio-array.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-array.c&lang=ru#line-183)
@@ -1248,12 +1248,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioArrayAppendObj`](../../docs/core_catalog/bindings/document.lm2#L97989)
+- [`document.pdf\pdfioArrayAppendObj`](../../docs/core_catalog/bindings/document.lm2#L97989)
 
   **Форма вызова [`pdfioArrayAppendObj`](../../docs/core_catalog/bindings/document.lm2#L97989):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayAppendObj(input_a input_value)
+  document.pdf\pdfio\pdfioArrayAppendObj(input_a input_value)
   ```
 
   **Реализация C:** [pdfio-array.c:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-array.c&lang=ru#line-207)
@@ -1266,12 +1266,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioArrayCopy`](../../docs/core_catalog/bindings/document.lm2#L98675)
+- [`document.pdf\pdfioArrayCopy`](../../docs/core_catalog/bindings/document.lm2#L98675)
 
   **Форма вызова [`pdfioArrayCopy`](../../docs/core_catalog/bindings/document.lm2#L98675):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayCopy(input_pdf input_a)
+  document.pdf\pdfio\pdfioArrayCopy(input_pdf input_a)
   ```
 
   **Реализация C:** [pdfio-array.c:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-array.c&lang=ru#line-256)
@@ -1284,12 +1284,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioArrayCreate`](../../docs/core_catalog/bindings/document.lm2#L99676)
+- [`document.pdf\pdfioArrayCreate`](../../docs/core_catalog/bindings/document.lm2#L99676)
 
   **Форма вызова [`pdfioArrayCreate`](../../docs/core_catalog/bindings/document.lm2#L99676):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayCreate(input_pdf)
+  document.pdf\pdfio\pdfioArrayCreate(input_pdf)
   ```
 
   **Реализация C:** [pdfio-array.c:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-array.c&lang=ru#line-301)
@@ -1302,12 +1302,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioArrayGetArray`](../../docs/core_catalog/bindings/document.lm2#L98001)
+- [`document.pdf\pdfioArrayGetArray`](../../docs/core_catalog/bindings/document.lm2#L98001)
 
   **Форма вызова [`pdfioArrayGetArray`](../../docs/core_catalog/bindings/document.lm2#L98001):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayGetArray(input_a input_n)
+  document.pdf\pdfio\pdfioArrayGetArray(input_a input_n)
   ```
 
   **Реализация C:** [pdfio-array.c:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-array.c&lang=ru#line-406)
@@ -1320,12 +1320,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioArrayGetBinary`](../../docs/core_catalog/bindings/document.lm2#L98104)
+- [`document.pdf\pdfioArrayGetBinary`](../../docs/core_catalog/bindings/document.lm2#L98104)
 
   **Форма вызова [`pdfioArrayGetBinary`](../../docs/core_catalog/bindings/document.lm2#L98104):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayGetBinary(input_a input_n input_length)
+  document.pdf\pdfio\pdfioArrayGetBinary(input_a input_n input_length)
   ```
 
   **Реализация C:** [pdfio-array.c:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-array.c&lang=ru#line-421)
@@ -1338,12 +1338,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioArrayGetBoolean`](../../docs/core_catalog/bindings/document.lm2#L98040)
+- [`document.pdf\pdfioArrayGetBoolean`](../../docs/core_catalog/bindings/document.lm2#L98040)
 
   **Форма вызова [`pdfioArrayGetBoolean`](../../docs/core_catalog/bindings/document.lm2#L98040):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayGetBoolean(input_a input_n)
+  document.pdf\pdfio\pdfioArrayGetBoolean(input_a input_n)
   ```
 
   **Реализация C:** [pdfio-array.c:455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-array.c&lang=ru#line-455)
@@ -1356,12 +1356,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioArrayGetDate`](../../docs/core_catalog/bindings/document.lm2#L98090)
+- [`document.pdf\pdfioArrayGetDate`](../../docs/core_catalog/bindings/document.lm2#L98090)
 
   **Форма вызова [`pdfioArrayGetDate`](../../docs/core_catalog/bindings/document.lm2#L98090):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayGetDate(input_a input_n)
+  document.pdf\pdfio\pdfioArrayGetDate(input_a input_n)
   ```
 
   **Реализация C:** [pdfio-array.c:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-array.c&lang=ru#line-470)
@@ -1374,12 +1374,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioArrayGetDict`](../../docs/core_catalog/bindings/document.lm2#L98068)
+- [`document.pdf\pdfioArrayGetDict`](../../docs/core_catalog/bindings/document.lm2#L98068)
 
   **Форма вызова [`pdfioArrayGetDict`](../../docs/core_catalog/bindings/document.lm2#L98068):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayGetDict(input_a input_n)
+  document.pdf\pdfio\pdfioArrayGetDict(input_a input_n)
   ```
 
   **Реализация C:** [pdfio-array.c:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-array.c&lang=ru#line-485)
@@ -1392,12 +1392,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioArrayGetName`](../../docs/core_catalog/bindings/document.lm2#L98012)
+- [`document.pdf\pdfioArrayGetName`](../../docs/core_catalog/bindings/document.lm2#L98012)
 
   **Форма вызова [`pdfioArrayGetName`](../../docs/core_catalog/bindings/document.lm2#L98012):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayGetName(input_a input_n)
+  document.pdf\pdfio\pdfioArrayGetName(input_a input_n)
   ```
 
   **Реализация C:** [pdfio-array.c:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-array.c&lang=ru#line-500)
@@ -1410,12 +1410,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioArrayGetNumber`](../../docs/core_catalog/bindings/document.lm2#L98029)
+- [`document.pdf\pdfioArrayGetNumber`](../../docs/core_catalog/bindings/document.lm2#L98029)
 
   **Форма вызова [`pdfioArrayGetNumber`](../../docs/core_catalog/bindings/document.lm2#L98029):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayGetNumber(input_a input_n)
+  document.pdf\pdfio\pdfioArrayGetNumber(input_a input_n)
   ```
 
   **Реализация C:** [pdfio-array.c:515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-array.c&lang=ru#line-515)
@@ -1428,12 +1428,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioArrayGetObj`](../../docs/core_catalog/bindings/document.lm2#L98079)
+- [`document.pdf\pdfioArrayGetObj`](../../docs/core_catalog/bindings/document.lm2#L98079)
 
   **Форма вызова [`pdfioArrayGetObj`](../../docs/core_catalog/bindings/document.lm2#L98079):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayGetObj(input_a input_n)
+  document.pdf\pdfio\pdfioArrayGetObj(input_a input_n)
   ```
 
   **Реализация C:** [pdfio-array.c:530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-array.c&lang=ru#line-530)
@@ -1446,12 +1446,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioArrayGetType`](../../docs/core_catalog/bindings/document.lm2#L98057)
+- [`document.pdf\pdfioArrayGetType`](../../docs/core_catalog/bindings/document.lm2#L98057)
 
   **Форма вызова [`pdfioArrayGetType`](../../docs/core_catalog/bindings/document.lm2#L98057):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayGetType(input_a input_n)
+  document.pdf\pdfio\pdfioArrayGetType(input_a input_n)
   ```
 
   **Реализация C:** [pdfio-array.c:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-array.c&lang=ru#line-595)
@@ -1464,12 +1464,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioArrayRemove`](../../docs/core_catalog/bindings/document.lm2#L98046)
+- [`document.pdf\pdfioArrayRemove`](../../docs/core_catalog/bindings/document.lm2#L98046)
 
   **Форма вызова [`pdfioArrayRemove`](../../docs/core_catalog/bindings/document.lm2#L98046):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayRemove(input_a input_n)
+  document.pdf\pdfio\pdfioArrayRemove(input_a input_n)
   ```
 
   **Реализация C:** [pdfio-array.c:675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-array.c&lang=ru#line-675)
@@ -1482,12 +1482,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioDictClear`](../../docs/core_catalog/bindings/document.lm2#L98167)
+- [`document.pdf\pdfioDictClear`](../../docs/core_catalog/bindings/document.lm2#L98167)
 
   **Форма вызова [`pdfioDictClear`](../../docs/core_catalog/bindings/document.lm2#L98167):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictClear(input_dict input_key)
+  document.pdf\pdfio\pdfioDictClear(input_dict input_key)
   ```
 
   **Реализация C:** [pdfio-dict.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-dict.c&lang=ru#line-28)
@@ -1500,12 +1500,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioDictCopy`](../../docs/core_catalog/bindings/document.lm2#L98698)
+- [`document.pdf\pdfioDictCopy`](../../docs/core_catalog/bindings/document.lm2#L98698)
 
   **Форма вызова [`pdfioDictCopy`](../../docs/core_catalog/bindings/document.lm2#L98698):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictCopy(input_pdf input_dict)
+  document.pdf\pdfio\pdfioDictCopy(input_pdf input_dict)
   ```
 
   **Реализация C:** [pdfio-dict.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-dict.c&lang=ru#line-71)
@@ -1518,12 +1518,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioDictCreate`](../../docs/core_catalog/bindings/document.lm2#L99690)
+- [`document.pdf\pdfioDictCreate`](../../docs/core_catalog/bindings/document.lm2#L99690)
 
   **Форма вызова [`pdfioDictCreate`](../../docs/core_catalog/bindings/document.lm2#L99690):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictCreate(input_pdf)
+  document.pdf\pdfio\pdfioDictCreate(input_pdf)
   ```
 
   **Реализация C:** [pdfio-dict.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-dict.c&lang=ru#line-157)
@@ -1536,12 +1536,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioDictGetArray`](../../docs/core_catalog/bindings/document.lm2#L98201)
+- [`document.pdf\pdfioDictGetArray`](../../docs/core_catalog/bindings/document.lm2#L98201)
 
   **Форма вызова [`pdfioDictGetArray`](../../docs/core_catalog/bindings/document.lm2#L98201):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictGetArray(input_dict input_key)
+  document.pdf\pdfio\pdfioDictGetArray(input_dict input_key)
   ```
 
   **Реализация C:** [pdfio-dict.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-dict.c&lang=ru#line-267)
@@ -1554,12 +1554,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioDictGetBinary`](../../docs/core_catalog/bindings/document.lm2#L98404)
+- [`document.pdf\pdfioDictGetBinary`](../../docs/core_catalog/bindings/document.lm2#L98404)
 
   **Форма вызова [`pdfioDictGetBinary`](../../docs/core_catalog/bindings/document.lm2#L98404):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictGetBinary(input_dict input_key input_length)
+  document.pdf\pdfio\pdfioDictGetBinary(input_dict input_key input_length)
   ```
 
   **Реализация C:** [pdfio-dict.c:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-dict.c&lang=ru#line-285)
@@ -1572,12 +1572,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioDictGetBoolean`](../../docs/core_catalog/bindings/document.lm2#L98173)
+- [`document.pdf\pdfioDictGetBoolean`](../../docs/core_catalog/bindings/document.lm2#L98173)
 
   **Форма вызова [`pdfioDictGetBoolean`](../../docs/core_catalog/bindings/document.lm2#L98173):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictGetBoolean(input_dict input_key)
+  document.pdf\pdfio\pdfioDictGetBoolean(input_dict input_key)
   ```
 
   **Реализация C:** [pdfio-dict.c:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-dict.c&lang=ru#line-318)
@@ -1590,12 +1590,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioDictGetDate`](../../docs/core_catalog/bindings/document.lm2#L98223)
+- [`document.pdf\pdfioDictGetDate`](../../docs/core_catalog/bindings/document.lm2#L98223)
 
   **Форма вызова [`pdfioDictGetDate`](../../docs/core_catalog/bindings/document.lm2#L98223):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictGetDate(input_dict input_key)
+  document.pdf\pdfio\pdfioDictGetDate(input_dict input_key)
   ```
 
   **Реализация C:** [pdfio-dict.c:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-dict.c&lang=ru#line-336)
@@ -1608,12 +1608,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioDictGetDict`](../../docs/core_catalog/bindings/document.lm2#L98128)
+- [`document.pdf\pdfioDictGetDict`](../../docs/core_catalog/bindings/document.lm2#L98128)
 
   **Форма вызова [`pdfioDictGetDict`](../../docs/core_catalog/bindings/document.lm2#L98128):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictGetDict(input_dict input_key)
+  document.pdf\pdfio\pdfioDictGetDict(input_dict input_key)
   ```
 
   **Реализация C:** [pdfio-dict.c:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-dict.c&lang=ru#line-354)
@@ -1626,12 +1626,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioDictGetKey`](../../docs/core_catalog/bindings/document.lm2#L98443)
+- [`document.pdf\pdfioDictGetKey`](../../docs/core_catalog/bindings/document.lm2#L98443)
 
   **Форма вызова [`pdfioDictGetKey`](../../docs/core_catalog/bindings/document.lm2#L98443):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictGetKey(input_dict input_n)
+  document.pdf\pdfio\pdfioDictGetKey(input_dict input_n)
   ```
 
   **Реализация C:** [pdfio-dict.c:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-dict.c&lang=ru#line-395)
@@ -1644,12 +1644,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioDictGetName`](../../docs/core_catalog/bindings/document.lm2#L98139)
+- [`document.pdf\pdfioDictGetName`](../../docs/core_catalog/bindings/document.lm2#L98139)
 
   **Форма вызова [`pdfioDictGetName`](../../docs/core_catalog/bindings/document.lm2#L98139):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictGetName(input_dict input_key)
+  document.pdf\pdfio\pdfioDictGetName(input_dict input_key)
   ```
 
   **Реализация C:** [pdfio-dict.c:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-dict.c&lang=ru#line-407)
@@ -1662,12 +1662,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioDictGetNumPairs`](../../docs/core_catalog/bindings/document.lm2#L99608)
+- [`document.pdf\pdfioDictGetNumPairs`](../../docs/core_catalog/bindings/document.lm2#L99608)
 
   **Форма вызова [`pdfioDictGetNumPairs`](../../docs/core_catalog/bindings/document.lm2#L99608):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictGetNumPairs(input_dict)
+  document.pdf\pdfio\pdfioDictGetNumPairs(input_dict)
   ```
 
   <a id="worked-capi_2a874837a6573db7"></a>
@@ -1676,7 +1676,7 @@
   Сравним результат `pdfioDictGetNumPairs` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :size_t document\pdf\pdfio\pdfioDictGetNumPairs(dict)
+  measured :size_t document.pdf\pdfio\pdfioDictGetNumPairs(dict)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -1692,12 +1692,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioDictGetNumber`](../../docs/core_catalog/bindings/document.lm2#L98156)
+- [`document.pdf\pdfioDictGetNumber`](../../docs/core_catalog/bindings/document.lm2#L98156)
 
   **Форма вызова [`pdfioDictGetNumber`](../../docs/core_catalog/bindings/document.lm2#L98156):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictGetNumber(input_dict input_key)
+  document.pdf\pdfio\pdfioDictGetNumber(input_dict input_key)
   ```
 
   **Реализация C:** [pdfio-dict.c:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-dict.c&lang=ru#line-438)
@@ -1710,12 +1710,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioDictGetObj`](../../docs/core_catalog/bindings/document.lm2#L98212)
+- [`document.pdf\pdfioDictGetObj`](../../docs/core_catalog/bindings/document.lm2#L98212)
 
   **Форма вызова [`pdfioDictGetObj`](../../docs/core_catalog/bindings/document.lm2#L98212):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictGetObj(input_dict input_key)
+  document.pdf\pdfio\pdfioDictGetObj(input_dict input_key)
   ```
 
   **Реализация C:** [pdfio-dict.c:456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-dict.c&lang=ru#line-456)
@@ -1728,12 +1728,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioDictGetType`](../../docs/core_catalog/bindings/document.lm2#L98190)
+- [`document.pdf\pdfioDictGetType`](../../docs/core_catalog/bindings/document.lm2#L98190)
 
   **Форма вызова [`pdfioDictGetType`](../../docs/core_catalog/bindings/document.lm2#L98190):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictGetType(input_dict input_key)
+  document.pdf\pdfio\pdfioDictGetType(input_dict input_key)
   ```
 
   **Реализация C:** [pdfio-dict.c:582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-dict.c&lang=ru#line-582)
@@ -1746,12 +1746,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioDictIterateKeys`](../../docs/core_catalog/bindings/document.lm2#L98431)
+- [`document.pdf\pdfioDictIterateKeys`](../../docs/core_catalog/bindings/document.lm2#L98431)
 
   **Форма вызова [`pdfioDictIterateKeys`](../../docs/core_catalog/bindings/document.lm2#L98431):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictIterateKeys(input_dict input_cb input_cb_data)
+  document.pdf\pdfio\pdfioDictIterateKeys(input_dict input_cb input_cb_data)
   ```
 
   **Реализация C:** [pdfio-dict.c:651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-dict.c&lang=ru#line-651)
@@ -1764,12 +1764,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioDictSetArray`](../../docs/core_catalog/bindings/document.lm2#L98301)
+- [`document.pdf\pdfioDictSetArray`](../../docs/core_catalog/bindings/document.lm2#L98301)
 
   **Форма вызова [`pdfioDictSetArray`](../../docs/core_catalog/bindings/document.lm2#L98301):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictSetArray(input_dict input_key input_value)
+  document.pdf\pdfio\pdfioDictSetArray(input_dict input_key input_value)
   ```
 
   **Реализация C:** [pdfio-dict.c:744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-dict.c&lang=ru#line-744)
@@ -1782,12 +1782,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioDictSetBinary`](../../docs/core_catalog/bindings/document.lm2#L98259)
+- [`document.pdf\pdfioDictSetBinary`](../../docs/core_catalog/bindings/document.lm2#L98259)
 
   **Форма вызова [`pdfioDictSetBinary`](../../docs/core_catalog/bindings/document.lm2#L98259):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictSetBinary(input_dict input_key input_value input_valuelen)
+  document.pdf\pdfio\pdfioDictSetBinary(input_dict input_key input_value input_valuelen)
   ```
 
   **Реализация C:** [pdfio-dict.c:769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-dict.c&lang=ru#line-769)
@@ -1800,12 +1800,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioDictSetBoolean`](../../docs/core_catalog/bindings/document.lm2#L98287)
+- [`document.pdf\pdfioDictSetBoolean`](../../docs/core_catalog/bindings/document.lm2#L98287)
 
   **Форма вызова [`pdfioDictSetBoolean`](../../docs/core_catalog/bindings/document.lm2#L98287):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictSetBoolean(input_dict input_key input_value)
+  document.pdf\pdfio\pdfioDictSetBoolean(input_dict input_key input_value)
   ```
 
   **Реализация C:** [pdfio-dict.c:806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-dict.c&lang=ru#line-806)
@@ -1818,12 +1818,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioDictSetDate`](../../docs/core_catalog/bindings/document.lm2#L98418)
+- [`document.pdf\pdfioDictSetDate`](../../docs/core_catalog/bindings/document.lm2#L98418)
 
   **Форма вызова [`pdfioDictSetDate`](../../docs/core_catalog/bindings/document.lm2#L98418):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictSetDate(input_dict input_key input_value)
+  document.pdf\pdfio\pdfioDictSetDate(input_dict input_key input_value)
   ```
 
   **Реализация C:** [pdfio-dict.c:830](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-dict.c&lang=ru#line-830)
@@ -1836,12 +1836,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioDictSetDict`](../../docs/core_catalog/bindings/document.lm2#L98329)
+- [`document.pdf\pdfioDictSetDict`](../../docs/core_catalog/bindings/document.lm2#L98329)
 
   **Форма вызова [`pdfioDictSetDict`](../../docs/core_catalog/bindings/document.lm2#L98329):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictSetDict(input_dict input_key input_value)
+  document.pdf\pdfio\pdfioDictSetDict(input_dict input_key input_value)
   ```
 
   **Реализация C:** [pdfio-dict.c:854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-dict.c&lang=ru#line-854)
@@ -1854,12 +1854,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioDictSetName`](../../docs/core_catalog/bindings/document.lm2#L98236)
+- [`document.pdf\pdfioDictSetName`](../../docs/core_catalog/bindings/document.lm2#L98236)
 
   **Форма вызова [`pdfioDictSetName`](../../docs/core_catalog/bindings/document.lm2#L98236):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictSetName(input_dict input_key input_value)
+  document.pdf\pdfio\pdfioDictSetName(input_dict input_key input_value)
   ```
 
   **Реализация C:** [pdfio-dict.c:878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-dict.c&lang=ru#line-878)
@@ -1872,12 +1872,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioDictSetNull`](../../docs/core_catalog/bindings/document.lm2#L98179)
+- [`document.pdf\pdfioDictSetNull`](../../docs/core_catalog/bindings/document.lm2#L98179)
 
   **Форма вызова [`pdfioDictSetNull`](../../docs/core_catalog/bindings/document.lm2#L98179):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictSetNull(input_dict input_key)
+  document.pdf\pdfio\pdfioDictSetNull(input_dict input_key)
   ```
 
   **Реализация C:** [pdfio-dict.c:902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-dict.c&lang=ru#line-902)
@@ -1890,12 +1890,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioDictSetNumber`](../../docs/core_catalog/bindings/document.lm2#L98273)
+- [`document.pdf\pdfioDictSetNumber`](../../docs/core_catalog/bindings/document.lm2#L98273)
 
   **Форма вызова [`pdfioDictSetNumber`](../../docs/core_catalog/bindings/document.lm2#L98273):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictSetNumber(input_dict input_key input_value)
+  document.pdf\pdfio\pdfioDictSetNumber(input_dict input_key input_value)
   ```
 
   **Реализация C:** [pdfio-dict.c:924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-dict.c&lang=ru#line-924)
@@ -1908,12 +1908,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioDictSetObj`](../../docs/core_catalog/bindings/document.lm2#L98343)
+- [`document.pdf\pdfioDictSetObj`](../../docs/core_catalog/bindings/document.lm2#L98343)
 
   **Форма вызова [`pdfioDictSetObj`](../../docs/core_catalog/bindings/document.lm2#L98343):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictSetObj(input_dict input_key input_value)
+  document.pdf\pdfio\pdfioDictSetObj(input_dict input_key input_value)
   ```
 
   **Реализация C:** [pdfio-dict.c:948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-dict.c&lang=ru#line-948)
@@ -1933,12 +1933,12 @@
 | `st` | Документ, страница, PDF-объект, словарь/массив, поток содержимого или шрифт. Эти объекты создаются в контексте соответствующего документа. |
 | `buffer`, `bytes`, `bufsize`, `s`, `format`, `varargs` | Читаемые/записываемые байты и длина, либо строка/формат вывода. Поток хранит текущую позицию между последовательными вызовами. |
 
-- [`document\pdf\pdfioStreamClose`](../../docs/core_catalog/bindings/document.lm2#L99882)
+- [`document.pdf\pdfioStreamClose`](../../docs/core_catalog/bindings/document.lm2#L99882)
 
   **Форма вызова [`pdfioStreamClose`](../../docs/core_catalog/bindings/document.lm2#L99882):**
 
   ```lm2
-  document\pdf\pdfio\pdfioStreamClose(input_st)
+  document.pdf\pdfio\pdfioStreamClose(input_st)
   ```
 
   <a id="worked-capi_b25329a67df41f71"></a>
@@ -1948,7 +1948,7 @@
 
   ```lm2
   matches :int 0
-  flag :native_bool document\pdf\pdfio\pdfioStreamClose(st)
+  flag :native_bool document.pdf\pdfio\pdfioStreamClose(st)
   if: flag
       matches += 1
   ```
@@ -1965,12 +1965,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioStreamConsume`](../../docs/core_catalog/bindings/document.lm2#L99525)
+- [`document.pdf\pdfioStreamConsume`](../../docs/core_catalog/bindings/document.lm2#L99525)
 
   **Форма вызова [`pdfioStreamConsume`](../../docs/core_catalog/bindings/document.lm2#L99525):**
 
   ```lm2
-  document\pdf\pdfio\pdfioStreamConsume(input_st input_bytes)
+  document.pdf\pdfio\pdfioStreamConsume(input_st input_bytes)
   ```
 
   **Реализация C:** [pdfio-stream.c:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-stream.c&lang=ru#line-347)
@@ -1983,12 +1983,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioStreamGetToken`](../../docs/core_catalog/bindings/document.lm2#L99513)
+- [`document.pdf\pdfioStreamGetToken`](../../docs/core_catalog/bindings/document.lm2#L99513)
 
   **Форма вызова [`pdfioStreamGetToken`](../../docs/core_catalog/bindings/document.lm2#L99513):**
 
   ```lm2
-  document\pdf\pdfio\pdfioStreamGetToken(input_st input_buffer input_bufsize)
+  document.pdf\pdfio\pdfioStreamGetToken(input_st input_buffer input_bufsize)
   ```
 
   **Реализация C:** [pdfio-stream.c:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-stream.c&lang=ru#line-395)
@@ -2001,12 +2001,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioStreamPeek`](../../docs/core_catalog/bindings/document.lm2#L99492)
+- [`document.pdf\pdfioStreamPeek`](../../docs/core_catalog/bindings/document.lm2#L99492)
 
   **Форма вызова [`pdfioStreamPeek`](../../docs/core_catalog/bindings/document.lm2#L99492):**
 
   ```lm2
-  document\pdf\pdfio\pdfioStreamPeek(input_st input_buffer input_bytes)
+  document.pdf\pdfio\pdfioStreamPeek(input_st input_buffer input_bytes)
   ```
 
   **Реализация C:** [pdfio-stream.c:661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-stream.c&lang=ru#line-661)
@@ -2019,7 +2019,7 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioStreamPrintf`](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_fe9c9099165e144e)
+- [`document.pdf\pdfioStreamPrintf`](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_fe9c9099165e144e)
 
   **Форма вызова `pdfioStreamPrintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -2033,12 +2033,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioStreamPuts`](../../docs/core_catalog/bindings/document.lm2#L98963)
+- [`document.pdf\pdfioStreamPuts`](../../docs/core_catalog/bindings/document.lm2#L98963)
 
   **Форма вызова [`pdfioStreamPuts`](../../docs/core_catalog/bindings/document.lm2#L98963):**
 
   ```lm2
-  document\pdf\pdfio\pdfioStreamPuts(input_st input_s)
+  document.pdf\pdfio\pdfioStreamPuts(input_st input_s)
   ```
 
   **Реализация C:** [pdfio-stream.c:760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-stream.c&lang=ru#line-760)
@@ -2051,12 +2051,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioStreamRead`](../../docs/core_catalog/bindings/document.lm2#L99499)
+- [`document.pdf\pdfioStreamRead`](../../docs/core_catalog/bindings/document.lm2#L99499)
 
   **Форма вызова [`pdfioStreamRead`](../../docs/core_catalog/bindings/document.lm2#L99499):**
 
   ```lm2
-  document\pdf\pdfio\pdfioStreamRead(input_st input_buffer input_bytes)
+  document.pdf\pdfio\pdfioStreamRead(input_st input_buffer input_bytes)
   ```
 
   **Реализация C:** [pdfio-stream.c:780](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-stream.c&lang=ru#line-780)
@@ -2069,12 +2069,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioStreamWrite`](../../docs/core_catalog/bindings/document.lm2#L99023)
+- [`document.pdf\pdfioStreamWrite`](../../docs/core_catalog/bindings/document.lm2#L99023)
 
   **Форма вызова [`pdfioStreamWrite`](../../docs/core_catalog/bindings/document.lm2#L99023):**
 
   ```lm2
-  document\pdf\pdfio\pdfioStreamWrite(input_st input_buffer input_bytes)
+  document.pdf\pdfio\pdfioStreamWrite(input_st input_buffer input_bytes)
   ```
 
   **Реализация C:** [pdfio-stream.c:846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-stream.c&lang=ru#line-846)
@@ -2095,7 +2095,7 @@
 | `width`, `x`, `y`, `x1`, `y1`, `x2`, `y2`, `tx` | Координаты и размеры в пространстве страницы PDF. Display_width/display_height задают размер размещения изображения отдельно от его пиксельных размеров. |
 | `colour`, `fill_colour`, `border_width`, `xradius`, `yradius`, `m`, `sx`, `sy` | Цвета обводки/заливки, толщина и геометрия контура. Матрица/масштабы меняют координаты, even_odd выбирает правило заливки. |
 
-- [`document\pdf\pdf_add_cubic_bezier`](../../docs/core_catalog/bindings/document.lm2#L97394)
+- [`document.pdf\pdf_add_cubic_bezier`](../../docs/core_catalog/bindings/document.lm2#L97394)
 
   Добавьте в документ кубическую кривую Безье
 
@@ -2104,7 +2104,7 @@
   **Форма вызова [`pdf_add_cubic_bezier`](../../docs/core_catalog/bindings/document.lm2#L97394):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_add_cubic_bezier(input_pdf input_page input_x1 input_y1 input_x2 input_y2 input_xq1 input_yq1 input_xq2 input_yq2 input_width input_colour)
+  document.pdf\pdfgen\pdf_add_cubic_bezier(input_pdf input_page input_x1 input_y1 input_x2 input_y2 input_xq1 input_yq1 input_xq2 input_yq2 input_width input_colour)
   ```
 
   **Реализация C:** [pdfgen.c:1805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-1805)
@@ -2117,7 +2117,7 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdf_add_ellipse`](../../docs/core_catalog/bindings/document.lm2#L97440)
+- [`document.pdf\pdf_add_ellipse`](../../docs/core_catalog/bindings/document.lm2#L97440)
 
   Добавьте эллипс в документ
 
@@ -2126,7 +2126,7 @@
   **Форма вызова [`pdf_add_ellipse`](../../docs/core_catalog/bindings/document.lm2#L97440):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_add_ellipse(input_pdf input_page input_x input_y input_xradius input_yradius input_width input_colour input_fill_colour)
+  document.pdf\pdfgen\pdf_add_ellipse(input_pdf input_page input_x input_y input_xradius input_yradius input_width input_colour input_fill_colour)
   ```
 
   **Реализация C:** [pdfgen.c:1899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-1899)
@@ -2139,7 +2139,7 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdf_add_polygon`](../../docs/core_catalog/bindings/document.lm2#L97351)
+- [`document.pdf\pdf_add_polygon`](../../docs/core_catalog/bindings/document.lm2#L97351)
 
   Добавьте контурный многоугольник в документ
 
@@ -2148,7 +2148,7 @@
   **Форма вызова [`pdf_add_polygon`](../../docs/core_catalog/bindings/document.lm2#L97351):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_add_polygon(input_pdf input_page input_x input_y input_count input_border_width input_colour)
+  document.pdf\pdfgen\pdf_add_polygon(input_pdf input_page input_x input_y input_count input_border_width input_colour)
   ```
 
   **Реализация C:** [pdfgen.c:1992](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-1992)
@@ -2161,7 +2161,7 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdf_add_quadratic_bezier`](../../docs/core_catalog/bindings/document.lm2#L97464)
+- [`document.pdf\pdf_add_quadratic_bezier`](../../docs/core_catalog/bindings/document.lm2#L97464)
 
   Добавьте в документ квадратичную кривую Безье
 
@@ -2170,7 +2170,7 @@
   **Форма вызова [`pdf_add_quadratic_bezier`](../../docs/core_catalog/bindings/document.lm2#L97464):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_add_quadratic_bezier(input_pdf input_page input_x1 input_y1 input_x2 input_y2 input_xq1 input_yq1 input_width input_colour)
+  document.pdf\pdfgen\pdf_add_quadratic_bezier(input_pdf input_page input_x1 input_y1 input_x2 input_y2 input_xq1 input_yq1 input_width input_colour)
   ```
 
   **Реализация C:** [pdfgen.c:1827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-1827)
@@ -2183,14 +2183,14 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentBeginMarked`](../../docs/core_catalog/bindings/document.lm2#L99009)
+- [`document.pdf\pdfioContentBeginMarked`](../../docs/core_catalog/bindings/document.lm2#L99009)
 
   PDF function рисования контента...
 
   **Форма вызова [`pdfioContentBeginMarked`](../../docs/core_catalog/bindings/document.lm2#L99009):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentBeginMarked(input_st input_tag input_dict)
+  document.pdf\pdfio\pdfioContentBeginMarked(input_st input_tag input_dict)
   ```
 
   **Реализация C:** [pdfio-content.c:484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-484)
@@ -2203,12 +2203,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentEndMarked`](../../docs/core_catalog/bindings/document.lm2#L99832)
+- [`document.pdf\pdfioContentEndMarked`](../../docs/core_catalog/bindings/document.lm2#L99832)
 
   **Форма вызова [`pdfioContentEndMarked`](../../docs/core_catalog/bindings/document.lm2#L99832):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentEndMarked(input_st)
+  document.pdf\pdfio\pdfioContentEndMarked(input_st)
   ```
 
   **Реализация C:** [pdfio-content.c:567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-567)
@@ -2221,12 +2221,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentMatrixConcat`](../../docs/core_catalog/bindings/document.lm2#L99460)
+- [`document.pdf\pdfioContentMatrixConcat`](../../docs/core_catalog/bindings/document.lm2#L99460)
 
   **Форма вызова [`pdfioContentMatrixConcat`](../../docs/core_catalog/bindings/document.lm2#L99460):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentMatrixConcat(input_st input_m)
+  document.pdf\pdfio\pdfioContentMatrixConcat(input_st input_m)
   ```
 
   **Реализация C:** [pdfio-content.c:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-606)
@@ -2239,12 +2239,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentMatrixScale`](../../docs/core_catalog/bindings/document.lm2#L99160)
+- [`document.pdf\pdfioContentMatrixScale`](../../docs/core_catalog/bindings/document.lm2#L99160)
 
   **Форма вызова [`pdfioContentMatrixScale`](../../docs/core_catalog/bindings/document.lm2#L99160):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentMatrixScale(input_st input_sx input_sy)
+  document.pdf\pdfio\pdfioContentMatrixScale(input_st input_sx input_sy)
   ```
 
   **Реализация C:** [pdfio-content.c:638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-638)
@@ -2257,12 +2257,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentMatrixTranslate`](../../docs/core_catalog/bindings/document.lm2#L99172)
+- [`document.pdf\pdfioContentMatrixTranslate`](../../docs/core_catalog/bindings/document.lm2#L99172)
 
   **Форма вызова [`pdfioContentMatrixTranslate`](../../docs/core_catalog/bindings/document.lm2#L99172):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentMatrixTranslate(input_st input_tx input_ty)
+  document.pdf\pdfio\pdfioContentMatrixTranslate(input_st input_tx input_ty)
   ```
 
   **Реализация C:** [pdfio-content.c:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-652)
@@ -2275,12 +2275,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentRestore`](../../docs/core_catalog/bindings/document.lm2#L99847)
+- [`document.pdf\pdfioContentRestore`](../../docs/core_catalog/bindings/document.lm2#L99847)
 
   **Форма вызова [`pdfioContentRestore`](../../docs/core_catalog/bindings/document.lm2#L99847):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentRestore(input_st)
+  document.pdf\pdfio\pdfioContentRestore(input_st)
   ```
 
   **Реализация C:** [pdfio-content.c:785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-785)
@@ -2293,12 +2293,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentSave`](../../docs/core_catalog/bindings/document.lm2#L99852)
+- [`document.pdf\pdfioContentSave`](../../docs/core_catalog/bindings/document.lm2#L99852)
 
   **Форма вызова [`pdfioContentSave`](../../docs/core_catalog/bindings/document.lm2#L99852):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSave(input_st)
+  document.pdf\pdfio\pdfioContentSave(input_st)
   ```
 
   <a id="worked-capi_4f83d7353c43eb0f"></a>
@@ -2308,7 +2308,7 @@
 
   ```lm2
   matches :int 0
-  flag :native_bool document\pdf\pdfio\pdfioContentSave(st)
+  flag :native_bool document.pdf\pdfio\pdfioContentSave(st)
   if: flag
       matches += 1
   ```
@@ -2325,12 +2325,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentSetFlatness`](../../docs/core_catalog/bindings/document.lm2#L99046)
+- [`document.pdf\pdfioContentSetFlatness`](../../docs/core_catalog/bindings/document.lm2#L99046)
 
   **Форма вызова [`pdfioContentSetFlatness`](../../docs/core_catalog/bindings/document.lm2#L99046):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSetFlatness(input_st input_f)
+  document.pdf\pdfio\pdfioContentSetFlatness(input_st input_f)
   ```
 
   **Реализация C:** [pdfio-content.c:916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-916)
@@ -2343,12 +2343,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentSetMiterLimit`](../../docs/core_catalog/bindings/document.lm2#L99097)
+- [`document.pdf\pdfioContentSetMiterLimit`](../../docs/core_catalog/bindings/document.lm2#L99097)
 
   **Форма вызова [`pdfioContentSetMiterLimit`](../../docs/core_catalog/bindings/document.lm2#L99097):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSetMiterLimit(input_st input_limit)
+  document.pdf\pdfio\pdfioContentSetMiterLimit(input_st input_limit)
   ```
 
   **Реализация C:** [pdfio-content.c:968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-968)
@@ -2369,14 +2369,14 @@
 | `err_cb`, `err_data`, `filename`, `data`, `data_size` | Файл или байтовое содержимое и callbacks ввода-вывода, ошибок/пароля. Пользовательское состояние передаётся вместе с каждым callback. |
 | `font`, `s`, `size` | Шрифт, текст, размер и параметры расположения. Wrap_width ограничивает перенос, align выбирает выравнивание, text_width принимает рассчитанную ширину. |
 
-- [`document\pdf\ttfCreate`](../../docs/core_catalog/bindings/document.lm2#L97850)
+- [`document.pdf\ttfCreate`](../../docs/core_catalog/bindings/document.lm2#L97850)
 
   function...
 
   **Форма вызова [`ttfCreate`](../../docs/core_catalog/bindings/document.lm2#L97850):**
 
   ```lm2
-  document\pdf\pdfio\ttfCreate(input_filename input_idx input_err_cb input_err_data)
+  document.pdf\pdfio\ttfCreate(input_filename input_idx input_err_cb input_err_data)
   ```
 
   **Реализация C:** [ttf.c:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fttf.c&lang=ru#line-342)
@@ -2389,12 +2389,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\ttfCreateData`](../../docs/core_catalog/bindings/document.lm2#L97867)
+- [`document.pdf\ttfCreateData`](../../docs/core_catalog/bindings/document.lm2#L97867)
 
   **Форма вызова [`ttfCreateData`](../../docs/core_catalog/bindings/document.lm2#L97867):**
 
   ```lm2
-  document\pdf\pdfio\ttfCreateData(input_data input_data_size input_idx input_err_cb input_err_data)
+  document.pdf\pdfio\ttfCreateData(input_data input_data_size input_idx input_err_cb input_err_data)
   ```
 
   **Реализация C:** [ttf.c:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fttf.c&lang=ru#line-390)
@@ -2407,12 +2407,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\ttfDelete`](../../docs/core_catalog/bindings/document.lm2#L100003)
+- [`document.pdf\ttfDelete`](../../docs/core_catalog/bindings/document.lm2#L100003)
 
   **Форма вызова [`ttfDelete`](../../docs/core_catalog/bindings/document.lm2#L100003):**
 
   ```lm2
-  document\pdf\pdfio\ttfDelete(input_font)
+  document.pdf\pdfio\ttfDelete(input_font)
   ```
 
   **Реализация C:** [ttf.c:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fttf.c&lang=ru#line-415)
@@ -2425,12 +2425,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\ttfGetAscent`](../../docs/core_catalog/bindings/document.lm2#L99925)
+- [`document.pdf\ttfGetAscent`](../../docs/core_catalog/bindings/document.lm2#L99925)
 
   **Форма вызова [`ttfGetAscent`](../../docs/core_catalog/bindings/document.lm2#L99925):**
 
   ```lm2
-  document\pdf\pdfio\ttfGetAscent(input_font)
+  document.pdf\pdfio\ttfGetAscent(input_font)
   ```
 
   **Реализация C:** [ttf.c:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fttf.c&lang=ru#line-452)
@@ -2443,12 +2443,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\ttfGetBounds`](../../docs/core_catalog/bindings/document.lm2#L99577)
+- [`document.pdf\ttfGetBounds`](../../docs/core_catalog/bindings/document.lm2#L99577)
 
   **Форма вызова [`ttfGetBounds`](../../docs/core_catalog/bindings/document.lm2#L99577):**
 
   ```lm2
-  document\pdf\pdfio\ttfGetBounds(input_font input_bounds)
+  document.pdf\pdfio\ttfGetBounds(input_font input_bounds)
   ```
 
   **Реализация C:** [ttf.c:467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fttf.c&lang=ru#line-467)
@@ -2461,12 +2461,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\ttfGetCMap`](../../docs/core_catalog/bindings/document.lm2#L99565)
+- [`document.pdf\ttfGetCMap`](../../docs/core_catalog/bindings/document.lm2#L99565)
 
   **Форма вызова [`ttfGetCMap`](../../docs/core_catalog/bindings/document.lm2#L99565):**
 
   ```lm2
-  document\pdf\pdfio\ttfGetCMap(input_font input_num_cmap)
+  document.pdf\pdfio\ttfGetCMap(input_font input_num_cmap)
   ```
 
   **Реализация C:** [ttf.c:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fttf.c&lang=ru#line-504)
@@ -2479,12 +2479,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\ttfGetCopyright`](../../docs/core_catalog/bindings/document.lm2#L99892)
+- [`document.pdf\ttfGetCopyright`](../../docs/core_catalog/bindings/document.lm2#L99892)
 
   **Форма вызова [`ttfGetCopyright`](../../docs/core_catalog/bindings/document.lm2#L99892):**
 
   ```lm2
-  document\pdf\pdfio\ttfGetCopyright(input_font)
+  document.pdf\pdfio\ttfGetCopyright(input_font)
   ```
 
   **Реализация C:** [ttf.c:526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fttf.c&lang=ru#line-526)
@@ -2497,12 +2497,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\ttfGetDescent`](../../docs/core_catalog/bindings/document.lm2#L99935)
+- [`document.pdf\ttfGetDescent`](../../docs/core_catalog/bindings/document.lm2#L99935)
 
   **Форма вызова [`ttfGetDescent`](../../docs/core_catalog/bindings/document.lm2#L99935):**
 
   ```lm2
-  document\pdf\pdfio\ttfGetDescent(input_font)
+  document.pdf\pdfio\ttfGetDescent(input_font)
   ```
 
   **Реализация C:** [ttf.c:537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fttf.c&lang=ru#line-537)
@@ -2515,12 +2515,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\ttfGetExtents`](../../docs/core_catalog/bindings/document.lm2#L99541)
+- [`document.pdf\ttfGetExtents`](../../docs/core_catalog/bindings/document.lm2#L99541)
 
   **Форма вызова [`ttfGetExtents`](../../docs/core_catalog/bindings/document.lm2#L99541):**
 
   ```lm2
-  document\pdf\pdfio\ttfGetExtents(input_font input_size input_s input_extents)
+  document.pdf\pdfio\ttfGetExtents(input_font input_size input_s input_extents)
   ```
 
   **Реализация C:** [ttf.c:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fttf.c&lang=ru#line-554)
@@ -2533,12 +2533,12 @@
 
   [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
-- [`document\pdf\ttfGetFamily`](../../docs/core_catalog/bindings/document.lm2#L99897)
+- [`document.pdf\ttfGetFamily`](../../docs/core_catalog/bindings/document.lm2#L99897)
 
   **Форма вызова [`ttfGetFamily`](../../docs/core_catalog/bindings/document.lm2#L99897):**
 
   ```lm2
-  document\pdf\pdfio\ttfGetFamily(input_font)
+  document.pdf\pdfio\ttfGetFamily(input_font)
   ```
 
   **Реализация C:** [ttf.c:650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fttf.c&lang=ru#line-650)
@@ -2551,12 +2551,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\ttfGetItalicAngle`](../../docs/core_catalog/bindings/document.lm2#L99916)
+- [`document.pdf\ttfGetItalicAngle`](../../docs/core_catalog/bindings/document.lm2#L99916)
 
   **Форма вызова [`ttfGetItalicAngle`](../../docs/core_catalog/bindings/document.lm2#L99916):**
 
   ```lm2
-  document\pdf\pdfio\ttfGetItalicAngle(input_font)
+  document.pdf\pdfio\ttfGetItalicAngle(input_font)
   ```
 
   **Реализация C:** [ttf.c:661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fttf.c&lang=ru#line-661)
@@ -2569,12 +2569,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\ttfGetPostScriptName`](../../docs/core_catalog/bindings/document.lm2#L99902)
+- [`document.pdf\ttfGetPostScriptName`](../../docs/core_catalog/bindings/document.lm2#L99902)
 
   **Форма вызова [`ttfGetPostScriptName`](../../docs/core_catalog/bindings/document.lm2#L99902):**
 
   ```lm2
-  document\pdf\pdfio\ttfGetPostScriptName(input_font)
+  document.pdf\pdfio\ttfGetPostScriptName(input_font)
   ```
 
   **Реализация C:** [ttf.c:705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fttf.c&lang=ru#line-705)
@@ -2587,12 +2587,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\ttfGetStretch`](../../docs/core_catalog/bindings/document.lm2#L99977)
+- [`document.pdf\ttfGetStretch`](../../docs/core_catalog/bindings/document.lm2#L99977)
 
   **Форма вызова [`ttfGetStretch`](../../docs/core_catalog/bindings/document.lm2#L99977):**
 
   ```lm2
-  document\pdf\pdfio\ttfGetStretch(input_font)
+  document.pdf\pdfio\ttfGetStretch(input_font)
   ```
 
   **Реализация C:** [ttf.c:717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fttf.c&lang=ru#line-717)
@@ -2605,12 +2605,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\ttfGetStyle`](../../docs/core_catalog/bindings/document.lm2#L99986)
+- [`document.pdf\ttfGetStyle`](../../docs/core_catalog/bindings/document.lm2#L99986)
 
   **Форма вызова [`ttfGetStyle`](../../docs/core_catalog/bindings/document.lm2#L99986):**
 
   ```lm2
-  document\pdf\pdfio\ttfGetStyle(input_font)
+  document.pdf\pdfio\ttfGetStyle(input_font)
   ```
 
   **Реализация C:** [ttf.c:728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fttf.c&lang=ru#line-728)
@@ -2623,12 +2623,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\ttfGetVersion`](../../docs/core_catalog/bindings/document.lm2#L99907)
+- [`document.pdf\ttfGetVersion`](../../docs/core_catalog/bindings/document.lm2#L99907)
 
   **Форма вызова [`ttfGetVersion`](../../docs/core_catalog/bindings/document.lm2#L99907):**
 
   ```lm2
-  document\pdf\pdfio\ttfGetVersion(input_font)
+  document.pdf\pdfio\ttfGetVersion(input_font)
   ```
 
   <a id="worked-capi_fe09e61d9d12d481"></a>
@@ -2637,7 +2637,7 @@
   Сохраним адрес, возвращённый `ttfGetVersion`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: address :@char document\pdf\pdfio\ttfGetVersion(font)
+  const: address :@char document.pdf\pdfio\ttfGetVersion(font)
   hasAddress :int (address != 0)
   ```
 
@@ -2653,12 +2653,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\ttfGetWeight`](../../docs/core_catalog/bindings/document.lm2#L99995)
+- [`document.pdf\ttfGetWeight`](../../docs/core_catalog/bindings/document.lm2#L99995)
 
   **Форма вызова [`ttfGetWeight`](../../docs/core_catalog/bindings/document.lm2#L99995):**
 
   ```lm2
-  document\pdf\pdfio\ttfGetWeight(input_font)
+  document.pdf\pdfio\ttfGetWeight(input_font)
   ```
 
   **Реализация C:** [ttf.c:750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fttf.c&lang=ru#line-750)
@@ -2671,12 +2671,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\ttfIsFixedPitch`](../../docs/core_catalog/bindings/document.lm2#L99959)
+- [`document.pdf\ttfIsFixedPitch`](../../docs/core_catalog/bindings/document.lm2#L99959)
 
   **Форма вызова [`ttfIsFixedPitch`](../../docs/core_catalog/bindings/document.lm2#L99959):**
 
   ```lm2
-  document\pdf\pdfio\ttfIsFixedPitch(input_font)
+  document.pdf\pdfio\ttfIsFixedPitch(input_font)
   ```
 
   **Реализация C:** [ttf.c:796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fttf.c&lang=ru#line-796)
@@ -2700,7 +2700,7 @@
 | `width`, `height` | Координаты и размеры в пространстве страницы PDF. Display_width/display_height задают размер размещения изображения отдельно от его пиксельных размеров. |
 | `n`, `srcpage`, `dict`, `degrees`, `decode`, `ch` | Номер/исходная страница, словарь параметров и угол поворота. Decode выбирает декодирование открываемого потока страницы, ch используется для ширины символа. |
 
-- [`document\pdf\pdf_append_page`](../../docs/core_catalog/bindings/document.lm2#L97686)
+- [`document.pdf\pdf_append_page`](../../docs/core_catalog/bindings/document.lm2#L97686)
 
   Добавить новую страницу в данный PDF-файл
 
@@ -2709,7 +2709,7 @@
   **Форма вызова [`pdf_append_page`](../../docs/core_catalog/bindings/document.lm2#L97686):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_append_page(input_pdf)
+  document.pdf\pdfgen\pdf_append_page(input_pdf)
   ```
 
   **Реализация C:** [pdfgen.c:816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-816)
@@ -2722,7 +2722,7 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdf_height`](../../docs/core_catalog/bindings/document.lm2#L97667)
+- [`document.pdf\pdf_height`](../../docs/core_catalog/bindings/document.lm2#L97667)
 
   Получает высоту документа PDF.
 
@@ -2731,7 +2731,7 @@
   **Форма вызова [`pdf_height`](../../docs/core_catalog/bindings/document.lm2#L97667):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_height(input_pdf)
+  document.pdf\pdfgen\pdf_height(input_pdf)
   ```
 
   <a id="worked-capi_0664010e65fe2217"></a>
@@ -2740,7 +2740,7 @@
   Измерим отклонение результата `pdf_height` от опорного значения `reference`.
 
   ```lm2
-  float: observed := document\pdf\pdfgen\pdf_height(pdf), difference := observed - reference
+  float: observed := document.pdf\pdfgen\pdf_height(pdf), difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -2755,7 +2755,7 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdf_page_set_size`](../../docs/core_catalog/bindings/document.lm2#L97368)
+- [`document.pdf\pdf_page_set_size`](../../docs/core_catalog/bindings/document.lm2#L97368)
 
   Отрегулируйте ширину/высоту конкретной страницы
 
@@ -2764,7 +2764,7 @@
   **Форма вызова [`pdf_page_set_size`](../../docs/core_catalog/bindings/document.lm2#L97368):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_page_set_size(input_pdf input_page input_width input_height)
+  document.pdf\pdfgen\pdf_page_set_size(input_pdf input_page input_width input_height)
   ```
 
   **Реализация C:** [pdfgen.c:831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-831)
@@ -2777,7 +2777,7 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdf_width`](../../docs/core_catalog/bindings/document.lm2#L97674)
+- [`document.pdf\pdf_width`](../../docs/core_catalog/bindings/document.lm2#L97674)
 
   Получает ширину документа PDF.
 
@@ -2786,7 +2786,7 @@
   **Форма вызова [`pdf_width`](../../docs/core_catalog/bindings/document.lm2#L97674):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_width(input_pdf)
+  document.pdf\pdfgen\pdf_width(input_pdf)
   ```
 
   **Реализация C:** [pdfgen.c:753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-753)
@@ -2799,12 +2799,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioArrayGetSize`](../../docs/core_catalog/bindings/document.lm2#L99587)
+- [`document.pdf\pdfioArrayGetSize`](../../docs/core_catalog/bindings/document.lm2#L99587)
 
   **Форма вызова [`pdfioArrayGetSize`](../../docs/core_catalog/bindings/document.lm2#L99587):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayGetSize(input_a)
+  document.pdf\pdfio\pdfioArrayGetSize(input_a)
   ```
 
   **Реализация C:** [pdfio-array.c:545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-array.c&lang=ru#line-545)
@@ -2817,12 +2817,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentMatrixRotate`](../../docs/core_catalog/bindings/document.lm2#L99035)
+- [`document.pdf\pdfioContentMatrixRotate`](../../docs/core_catalog/bindings/document.lm2#L99035)
 
   **Форма вызова [`pdfioContentMatrixRotate`](../../docs/core_catalog/bindings/document.lm2#L99035):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentMatrixRotate(input_st input_degrees)
+  document.pdf\pdfio\pdfioContentMatrixRotate(input_st input_degrees)
   ```
 
   **Реализация C:** [pdfio-content.c:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-619)
@@ -2835,14 +2835,14 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioFileCreatePage`](../../docs/core_catalog/bindings/document.lm2#L98721)
+- [`document.pdf\pdfioFileCreatePage`](../../docs/core_catalog/bindings/document.lm2#L98721)
 
   TODO: Добавить номер, array, string и т. д. версии pdfioFileCreateObject?
 
   **Форма вызова [`pdfioFileCreatePage`](../../docs/core_catalog/bindings/document.lm2#L98721):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileCreatePage(input_pdf input_dict)
+  document.pdf\pdfio\pdfioFileCreatePage(input_pdf input_dict)
   ```
 
   **Реализация C:** [pdfio-file.c:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-file.c&lang=ru#line-513)
@@ -2867,24 +2867,24 @@
   PdfioMetadata:
       return: int
       run:
-          box :document\pdf\pdfio\pdfio_rect_t
+          box :document.pdf\pdfio\pdfio_rect_t
           box\x1 := 0
           box\y1 := 0
           box\x2 := 200
           box\y2 := 100
-          file :@document\pdf\pdfio\pdfio_file_t document\pdf\pdfioFileCreate("notes.pdf", "1.7", @box, @box, 0, 0)
+          file :@document.pdf\pdfio\pdfio_file_t document.pdf\pdfioFileCreate("notes.pdf", "1.7", @box, @box, 0, 0)
           Standard\assert(file != 0)
-          document\pdf\pdfioFileSetTitle(file, "Field notes")
-          page :@document\pdf\pdfio\pdfio_dict_t document\pdf\pdfioDictCreate(file)
+          document.pdf\pdfioFileSetTitle(file, "Field notes")
+          page :@document.pdf\pdfio\pdfio_dict_t document.pdf\pdfioDictCreate(file)
           Standard\assert(page != 0)
-          stream :@document\pdf\pdfio\pdfio_stream_t document\pdf\pdfioFileCreatePage(file, page)
+          stream :@document.pdf\pdfio\pdfio_stream_t document.pdf\pdfioFileCreatePage(file, page)
           Standard\assert(stream != 0)
-          Standard\assert(document\pdf\pdfioStreamClose(stream))
-          Standard\assert(document\pdf\pdfioFileClose(file))
-          file := document\pdf\pdfioFileOpen("notes.pdf", 0, 0, 0, 0)
+          Standard\assert(document.pdf\pdfioStreamClose(stream))
+          Standard\assert(document.pdf\pdfioFileClose(file))
+          file := document.pdf\pdfioFileOpen("notes.pdf", 0, 0, 0, 0)
           Standard\assert(file != 0)
-          Standard\assert(document\pdf\pdfioFileGetNumPages(file) = 1 && Standard\strcmp(document\pdf\pdfioFileGetTitle(file), "Field notes") = 0)
-          Standard\assert(document\pdf\pdfioFileClose(file))
+          Standard\assert(document.pdf\pdfioFileGetNumPages(file) = 1 && Standard\strcmp(document.pdf\pdfioFileGetTitle(file), "Field notes") = 0)
+          Standard\assert(document.pdf\pdfioFileClose(file))
           Standard\assert(Standard\remove("notes.pdf") = 0)
           Standard\puts("PDF title: Field notes; pages: 1")
           return: 0
@@ -2894,12 +2894,12 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_pdfio_metadata.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_pdfio_metadata.lm3&lang=ru&ref=main#line-1)
 
-- [`document\pdf\pdfioFileGetNumPages`](../../docs/core_catalog/bindings/document.lm2#L99709)
+- [`document.pdf\pdfioFileGetNumPages`](../../docs/core_catalog/bindings/document.lm2#L99709)
 
   **Форма вызова [`pdfioFileGetNumPages`](../../docs/core_catalog/bindings/document.lm2#L99709):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileGetNumPages(input_pdf)
+  document.pdf\pdfio\pdfioFileGetNumPages(input_pdf)
   ```
 
   **Реализация C:** [pdfio-file.c:965](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-file.c&lang=ru#line-965)
@@ -2912,12 +2912,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioFileGetPage`](../../docs/core_catalog/bindings/document.lm2#L98786)
+- [`document.pdf\pdfioFileGetPage`](../../docs/core_catalog/bindings/document.lm2#L98786)
 
   **Форма вызова [`pdfioFileGetPage`](../../docs/core_catalog/bindings/document.lm2#L98786):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileGetPage(input_pdf input_n)
+  document.pdf\pdfio\pdfioFileGetPage(input_pdf input_n)
   ```
 
   **Реализация C:** [pdfio-file.c:991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-file.c&lang=ru#line-991)
@@ -2930,12 +2930,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioPageCopy`](../../docs/core_catalog/bindings/document.lm2#L98768)
+- [`document.pdf\pdfioPageCopy`](../../docs/core_catalog/bindings/document.lm2#L98768)
 
   **Форма вызова [`pdfioPageCopy`](../../docs/core_catalog/bindings/document.lm2#L98768):**
 
   ```lm2
-  document\pdf\pdfio\pdfioPageCopy(input_pdf input_srcpage)
+  document.pdf\pdfio\pdfioPageCopy(input_pdf input_srcpage)
   ```
 
   **Реализация C:** [pdfio-page.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-page.c&lang=ru#line-25)
@@ -2948,12 +2948,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioPageGetNumStreams`](../../docs/core_catalog/bindings/document.lm2#L99822)
+- [`document.pdf\pdfioPageGetNumStreams`](../../docs/core_catalog/bindings/document.lm2#L99822)
 
   **Форма вызова [`pdfioPageGetNumStreams`](../../docs/core_catalog/bindings/document.lm2#L99822):**
 
   ```lm2
-  document\pdf\pdfio\pdfioPageGetNumStreams(input_page)
+  document.pdf\pdfio\pdfioPageGetNumStreams(input_page)
   ```
 
   **Реализация C:** [pdfio-page.c:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-page.c&lang=ru#line-141)
@@ -2966,12 +2966,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioPageOpenStream`](../../docs/core_catalog/bindings/document.lm2#L98934)
+- [`document.pdf\pdfioPageOpenStream`](../../docs/core_catalog/bindings/document.lm2#L98934)
 
   **Форма вызова [`pdfioPageOpenStream`](../../docs/core_catalog/bindings/document.lm2#L98934):**
 
   ```lm2
-  document\pdf\pdfio\pdfioPageOpenStream(input_page input_n input_decode)
+  document.pdf\pdfio\pdfioPageOpenStream(input_page input_n input_decode)
   ```
 
   **Реализация C:** [pdfio-page.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-page.c&lang=ru#line-162)
@@ -2984,12 +2984,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\ttfGetCapHeight`](../../docs/core_catalog/bindings/document.lm2#L99930)
+- [`document.pdf\ttfGetCapHeight`](../../docs/core_catalog/bindings/document.lm2#L99930)
 
   **Форма вызова [`ttfGetCapHeight`](../../docs/core_catalog/bindings/document.lm2#L99930):**
 
   ```lm2
-  document\pdf\pdfio\ttfGetCapHeight(input_font)
+  document.pdf\pdfio\ttfGetCapHeight(input_font)
   ```
 
   **Реализация C:** [ttf.c:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fttf.c&lang=ru#line-493)
@@ -3002,12 +3002,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\ttfGetWidth`](../../docs/core_catalog/bindings/document.lm2#L99553)
+- [`document.pdf\ttfGetWidth`](../../docs/core_catalog/bindings/document.lm2#L99553)
 
   **Форма вызова [`ttfGetWidth`](../../docs/core_catalog/bindings/document.lm2#L99553):**
 
   ```lm2
-  document\pdf\pdfio\ttfGetWidth(input_font input_ch)
+  document.pdf\pdfio\ttfGetWidth(input_font input_ch)
   ```
 
   **Реализация C:** [ttf.c:761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fttf.c&lang=ru#line-761)
@@ -3020,12 +3020,12 @@
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\ttfGetXHeight`](../../docs/core_catalog/bindings/document.lm2#L99950)
+- [`document.pdf\ttfGetXHeight`](../../docs/core_catalog/bindings/document.lm2#L99950)
 
   **Форма вызова [`ttfGetXHeight`](../../docs/core_catalog/bindings/document.lm2#L99950):**
 
   ```lm2
-  document\pdf\pdfio\ttfGetXHeight(input_font)
+  document.pdf\pdfio\ttfGetXHeight(input_font)
   ```
 
   **Реализация C:** [ttf.c:785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fttf.c&lang=ru#line-785)
@@ -3045,10 +3045,10 @@
 
 ```lm2
 TextWidth:
-    const: page :@document\pdf\pdfgen\struct_pdf_doc
+    const: page :@document.pdf\pdfgen\struct_pdf_doc
     return: float
     run:
-        width :float document\pdf\pdfgen\pdf_width(page)
+        width :float document.pdf\pdfgen\pdf_width(page)
         return: width - 40.0
 ```
 
@@ -3067,10 +3067,10 @@ TextWidth:
 
 ```lm2
 PdfArraySize:
-    numbers :@document\pdf\pdfio\pdfio_array_t
+    numbers :@document.pdf\pdfio\pdfio_array_t
     return: size_t
     run:
-        return: document\pdf\pdfio\pdfioArrayGetSize(numbers)
+        return: document.pdf\pdfio\pdfioArrayGetSize(numbers)
 ```
 
 Размер равен 2. При нумерации с нуля последний элемент имеет индекс 1.
@@ -3092,7 +3092,7 @@ PdfArraySize:
 | `tx`, `ty`, `xoff`, `yoff`, `height` | Координаты и размеры в пространстве страницы PDF. Display_width/display_height задают размер размещения изображения отдельно от его пиксельных размеров. |
 | `unicode`, `font`, `s`, `size`, `name`, `text`, `spacing`, `font_name` | Шрифт, текст, размер и параметры расположения. Wrap_width ограничивает перенос, align выбирает выравнивание, text_width принимает рассчитанную ширину. |
 
-- [`document\pdf\pdf_add_text`](../../docs/core_catalog/bindings/document.lm2#L97315)
+- [`document.pdf\pdf_add_text`](../../docs/core_catalog/bindings/document.lm2#L97315)
 
   Добавьте текстовую string в документ
 
@@ -3101,7 +3101,7 @@ PdfArraySize:
   **Форма вызова [`pdf_add_text`](../../docs/core_catalog/bindings/document.lm2#L97315):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_add_text(input_pdf input_page input_text input_size input_xoff input_yoff input_colour)
+  document.pdf\pdfgen\pdf_add_text(input_pdf input_page input_text input_size input_xoff input_yoff input_colour)
   ```
 
   **Реализация C:** [pdfgen.c:1338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-1338)
@@ -3114,7 +3114,7 @@ PdfArraySize:
 
   [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
-- [`document\pdf\pdf_add_text_wrap`](../../docs/core_catalog/bindings/document.lm2#L97293)
+- [`document.pdf\pdf_add_text_wrap`](../../docs/core_catalog/bindings/document.lm2#L97293)
 
   Добавьте в документ текстовую string, перенеся ее, если она слишком длинная.
 
@@ -3123,7 +3123,7 @@ PdfArraySize:
   **Форма вызова [`pdf_add_text_wrap`](../../docs/core_catalog/bindings/document.lm2#L97293):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_add_text_wrap(input_pdf input_page input_text input_size input_xoff input_yoff input_colour input_wrap_width input_align input_height)
+  document.pdf\pdfgen\pdf_add_text_wrap(input_pdf input_page input_text input_size input_xoff input_yoff input_colour input_wrap_width input_align input_height)
   ```
 
   **Реализация C:** [pdfgen.c:1675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-1675)
@@ -3136,7 +3136,7 @@ PdfArraySize:
 
   [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
-- [`document\pdf\pdf_get_font_text_width`](../../docs/core_catalog/bindings/document.lm2#L97251)
+- [`document.pdf\pdf_get_font_text_width`](../../docs/core_catalog/bindings/document.lm2#L97251)
 
   Вычислить ширину заданной string в текущем шрифте
 
@@ -3145,7 +3145,7 @@ PdfArraySize:
   **Форма вызова [`pdf_get_font_text_width`](../../docs/core_catalog/bindings/document.lm2#L97251):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_get_font_text_width(input_pdf input_font_name input_text input_size input_text_width)
+  document.pdf\pdfgen\pdf_get_font_text_width(input_pdf input_font_name input_text input_size input_text_width)
   ```
 
   **Реализация C:** [pdfgen.c:1654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-1654)
@@ -3158,7 +3158,7 @@ PdfArraySize:
 
   [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
-- [`document\pdf\pdf_set_font`](../../docs/core_catalog/bindings/document.lm2#L97230)
+- [`document.pdf\pdf_set_font`](../../docs/core_catalog/bindings/document.lm2#L97230)
 
   Устанавливает шрифт, используемый для текстовых object. Значением по умолчанию является Times-Roman, если эта function не вызывается. Примечание. Выбор шрифта должен быть выполнен до вывода текста и останется до тех пор, пока pdf_set_font не будет вызван снова.
 
@@ -3167,7 +3167,7 @@ PdfArraySize:
   **Форма вызова [`pdf_set_font`](../../docs/core_catalog/bindings/document.lm2#L97230):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_set_font(input_pdf input_font)
+  document.pdf\pdfgen\pdf_set_font(input_pdf input_font)
   ```
 
   **Реализация C:** [pdfgen.c:789](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-789)
@@ -3180,12 +3180,12 @@ PdfArraySize:
 
   [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
-- [`document\pdf\pdfioArrayAppendString`](../../docs/core_catalog/bindings/document.lm2#L97927)
+- [`document.pdf\pdfioArrayAppendString`](../../docs/core_catalog/bindings/document.lm2#L97927)
 
   **Форма вызова [`pdfioArrayAppendString`](../../docs/core_catalog/bindings/document.lm2#L97927):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayAppendString(input_a input_value)
+  document.pdf\pdfio\pdfioArrayAppendString(input_a input_value)
   ```
 
   **Реализация C:** [pdfio-array.c:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-array.c&lang=ru#line-232)
@@ -3198,12 +3198,12 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioArrayGetString`](../../docs/core_catalog/bindings/document.lm2#L98018)
+- [`document.pdf\pdfioArrayGetString`](../../docs/core_catalog/bindings/document.lm2#L98018)
 
   **Форма вызова [`pdfioArrayGetString`](../../docs/core_catalog/bindings/document.lm2#L98018):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayGetString(input_a input_n)
+  document.pdf\pdfio\pdfioArrayGetString(input_a input_n)
   ```
 
   **Реализация C:** [pdfio-array.c:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-array.c&lang=ru#line-580)
@@ -3216,12 +3216,12 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentSetTextCharacterSpacing`](../../docs/core_catalog/bindings/document.lm2#L99130)
+- [`document.pdf\pdfioContentSetTextCharacterSpacing`](../../docs/core_catalog/bindings/document.lm2#L99130)
 
   **Форма вызова [`pdfioContentSetTextCharacterSpacing`](../../docs/core_catalog/bindings/document.lm2#L99130):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSetTextCharacterSpacing(input_st input_spacing)
+  document.pdf\pdfio\pdfioContentSetTextCharacterSpacing(input_st input_spacing)
   ```
 
   **Реализация C:** [pdfio-content.c:1066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-1066)
@@ -3234,12 +3234,12 @@ PdfArraySize:
 
   [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentSetTextFont`](../../docs/core_catalog/bindings/document.lm2#L98977)
+- [`document.pdf\pdfioContentSetTextFont`](../../docs/core_catalog/bindings/document.lm2#L98977)
 
   **Форма вызова [`pdfioContentSetTextFont`](../../docs/core_catalog/bindings/document.lm2#L98977):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSetTextFont(input_st input_name input_size)
+  document.pdf\pdfio\pdfioContentSetTextFont(input_st input_name input_size)
   ```
 
   **Реализация C:** [pdfio-content.c:1079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-1079)
@@ -3252,12 +3252,12 @@ PdfArraySize:
 
   [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentSetTextLeading`](../../docs/core_catalog/bindings/document.lm2#L99086)
+- [`document.pdf\pdfioContentSetTextLeading`](../../docs/core_catalog/bindings/document.lm2#L99086)
 
   **Форма вызова [`pdfioContentSetTextLeading`](../../docs/core_catalog/bindings/document.lm2#L99086):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSetTextLeading(input_st input_leading)
+  document.pdf\pdfio\pdfioContentSetTextLeading(input_st input_leading)
   ```
 
   **Реализация C:** [pdfio-content.c:1093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-1093)
@@ -3270,12 +3270,12 @@ PdfArraySize:
 
   [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentSetTextMatrix`](../../docs/core_catalog/bindings/document.lm2#L99466)
+- [`document.pdf\pdfioContentSetTextMatrix`](../../docs/core_catalog/bindings/document.lm2#L99466)
 
   **Форма вызова [`pdfioContentSetTextMatrix`](../../docs/core_catalog/bindings/document.lm2#L99466):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSetTextMatrix(input_st input_m)
+  document.pdf\pdfio\pdfioContentSetTextMatrix(input_st input_m)
   ```
 
   **Реализация C:** [pdfio-content.c:1106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-1106)
@@ -3288,12 +3288,12 @@ PdfArraySize:
 
   [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentSetTextRenderingMode`](../../docs/core_catalog/bindings/document.lm2#L99478)
+- [`document.pdf\pdfioContentSetTextRenderingMode`](../../docs/core_catalog/bindings/document.lm2#L99478)
 
   **Форма вызова [`pdfioContentSetTextRenderingMode`](../../docs/core_catalog/bindings/document.lm2#L99478):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSetTextRenderingMode(input_st input_mode)
+  document.pdf\pdfio\pdfioContentSetTextRenderingMode(input_st input_mode)
   ```
 
   **Реализация C:** [pdfio-content.c:1119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-1119)
@@ -3306,12 +3306,12 @@ PdfArraySize:
 
   [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentSetTextRise`](../../docs/core_catalog/bindings/document.lm2#L99119)
+- [`document.pdf\pdfioContentSetTextRise`](../../docs/core_catalog/bindings/document.lm2#L99119)
 
   **Форма вызова [`pdfioContentSetTextRise`](../../docs/core_catalog/bindings/document.lm2#L99119):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSetTextRise(input_st input_rise)
+  document.pdf\pdfio\pdfioContentSetTextRise(input_st input_rise)
   ```
 
   **Реализация C:** [pdfio-content.c:1132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-1132)
@@ -3324,12 +3324,12 @@ PdfArraySize:
 
   [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentSetTextWordSpacing`](../../docs/core_catalog/bindings/document.lm2#L99136)
+- [`document.pdf\pdfioContentSetTextWordSpacing`](../../docs/core_catalog/bindings/document.lm2#L99136)
 
   **Форма вызова [`pdfioContentSetTextWordSpacing`](../../docs/core_catalog/bindings/document.lm2#L99136):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSetTextWordSpacing(input_st input_spacing)
+  document.pdf\pdfio\pdfioContentSetTextWordSpacing(input_st input_spacing)
   ```
 
   **Реализация C:** [pdfio-content.c:1145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-1145)
@@ -3342,12 +3342,12 @@ PdfArraySize:
 
   [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentSetTextXScaling`](../../docs/core_catalog/bindings/document.lm2#L99108)
+- [`document.pdf\pdfioContentSetTextXScaling`](../../docs/core_catalog/bindings/document.lm2#L99108)
 
   **Форма вызова [`pdfioContentSetTextXScaling`](../../docs/core_catalog/bindings/document.lm2#L99108):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSetTextXScaling(input_st input_percent)
+  document.pdf\pdfio\pdfioContentSetTextXScaling(input_st input_percent)
   ```
 
   **Реализация C:** [pdfio-content.c:1158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-1158)
@@ -3360,12 +3360,12 @@ PdfArraySize:
 
   [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentTextBegin`](../../docs/core_catalog/bindings/document.lm2#L99862)
+- [`document.pdf\pdfioContentTextBegin`](../../docs/core_catalog/bindings/document.lm2#L99862)
 
   **Форма вызова [`pdfioContentTextBegin`](../../docs/core_catalog/bindings/document.lm2#L99862):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentTextBegin(input_st)
+  document.pdf\pdfio\pdfioContentTextBegin(input_st)
   ```
 
   **Реализация C:** [pdfio-content.c:1182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-1182)
@@ -3378,12 +3378,12 @@ PdfArraySize:
 
   [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentTextEnd`](../../docs/core_catalog/bindings/document.lm2#L99867)
+- [`document.pdf\pdfioContentTextEnd`](../../docs/core_catalog/bindings/document.lm2#L99867)
 
   **Форма вызова [`pdfioContentTextEnd`](../../docs/core_catalog/bindings/document.lm2#L99867):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentTextEnd(input_st)
+  document.pdf\pdfio\pdfioContentTextEnd(input_st)
   ```
 
   **Реализация C:** [pdfio-content.c:1194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-1194)
@@ -3396,12 +3396,12 @@ PdfArraySize:
 
   [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentTextMeasure`](../../docs/core_catalog/bindings/document.lm2#L98896)
+- [`document.pdf\pdfioContentTextMeasure`](../../docs/core_catalog/bindings/document.lm2#L98896)
 
   **Форма вызова [`pdfioContentTextMeasure`](../../docs/core_catalog/bindings/document.lm2#L98896):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentTextMeasure(input_font input_s input_size)
+  document.pdf\pdfio\pdfioContentTextMeasure(input_font input_s input_size)
   ```
 
   **Реализация C:** [pdfio-content.c:1211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-1211)
@@ -3414,12 +3414,12 @@ PdfArraySize:
 
   [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentTextMoveLine`](../../docs/core_catalog/bindings/document.lm2#L99179)
+- [`document.pdf\pdfioContentTextMoveLine`](../../docs/core_catalog/bindings/document.lm2#L99179)
 
   **Форма вызова [`pdfioContentTextMoveLine`](../../docs/core_catalog/bindings/document.lm2#L99179):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentTextMoveLine(input_st input_tx input_ty)
+  document.pdf\pdfio\pdfioContentTextMoveLine(input_st input_tx input_ty)
   ```
 
   **Реализация C:** [pdfio-content.c:1339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-1339)
@@ -3432,12 +3432,12 @@ PdfArraySize:
 
   [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentTextMoveTo`](../../docs/core_catalog/bindings/document.lm2#L99186)
+- [`document.pdf\pdfioContentTextMoveTo`](../../docs/core_catalog/bindings/document.lm2#L99186)
 
   **Форма вызова [`pdfioContentTextMoveTo`](../../docs/core_catalog/bindings/document.lm2#L99186):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentTextMoveTo(input_st input_tx input_ty)
+  document.pdf\pdfio\pdfioContentTextMoveTo(input_st input_tx input_ty)
   ```
 
   **Реализация C:** [pdfio-content.c:1353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-1353)
@@ -3450,12 +3450,12 @@ PdfArraySize:
 
   [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentTextNewLine`](../../docs/core_catalog/bindings/document.lm2#L99872)
+- [`document.pdf\pdfioContentTextNewLine`](../../docs/core_catalog/bindings/document.lm2#L99872)
 
   **Форма вызова [`pdfioContentTextNewLine`](../../docs/core_catalog/bindings/document.lm2#L99872):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentTextNewLine(input_st)
+  document.pdf\pdfio\pdfioContentTextNewLine(input_st)
   ```
 
   **Реализация C:** [pdfio-content.c:1369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-1369)
@@ -3468,12 +3468,12 @@ PdfArraySize:
 
   [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentTextNewLineShow`](../../docs/core_catalog/bindings/document.lm2#L99356)
+- [`document.pdf\pdfioContentTextNewLineShow`](../../docs/core_catalog/bindings/document.lm2#L99356)
 
   **Форма вызова [`pdfioContentTextNewLineShow`](../../docs/core_catalog/bindings/document.lm2#L99356):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentTextNewLineShow(input_st input_ws input_cs input_unicode input_s)
+  document.pdf\pdfio\pdfioContentTextNewLineShow(input_st input_ws input_cs input_unicode input_s)
   ```
 
   **Реализация C:** [pdfio-content.c:1402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-1402)
@@ -3486,7 +3486,7 @@ PdfArraySize:
 
   [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentTextNewLineShowf`](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_5b95c2427c2d51dc)
+- [`document.pdf\pdfioContentTextNewLineShowf`](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_5b95c2427c2d51dc)
 
   **Форма вызова `pdfioContentTextNewLineShowf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -3500,12 +3500,12 @@ PdfArraySize:
 
   [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentTextNextLine`](../../docs/core_catalog/bindings/document.lm2#L99877)
+- [`document.pdf\pdfioContentTextNextLine`](../../docs/core_catalog/bindings/document.lm2#L99877)
 
   **Форма вызова [`pdfioContentTextNextLine`](../../docs/core_catalog/bindings/document.lm2#L99877):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentTextNextLine(input_st)
+  document.pdf\pdfio\pdfioContentTextNextLine(input_st)
   ```
 
   **Реализация C:** [pdfio-content.c:1383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-1383)
@@ -3518,12 +3518,12 @@ PdfArraySize:
 
   [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentTextShow`](../../docs/core_catalog/bindings/document.lm2#L99406)
+- [`document.pdf\pdfioContentTextShow`](../../docs/core_catalog/bindings/document.lm2#L99406)
 
   **Форма вызова [`pdfioContentTextShow`](../../docs/core_catalog/bindings/document.lm2#L99406):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentTextShow(input_st input_unicode input_s)
+  document.pdf\pdfio\pdfioContentTextShow(input_st input_unicode input_s)
   ```
 
   **Реализация C:** [pdfio-content.c:1483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-1483)
@@ -3536,12 +3536,12 @@ PdfArraySize:
 
   [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentTextShowJustified`](../../docs/core_catalog/bindings/document.lm2#L99424)
+- [`document.pdf\pdfioContentTextShowJustified`](../../docs/core_catalog/bindings/document.lm2#L99424)
 
   **Форма вызова [`pdfioContentTextShowJustified`](../../docs/core_catalog/bindings/document.lm2#L99424):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentTextShowJustified(input_st input_unicode input_num_fragments input_offsets input_fragments)
+  document.pdf\pdfio\pdfioContentTextShowJustified(input_st input_unicode input_num_fragments input_offsets input_fragments)
   ```
 
   **Реализация C:** [pdfio-content.c:1549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-1549)
@@ -3554,7 +3554,7 @@ PdfArraySize:
 
   [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentTextShowf`](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_65eedb18d8721ca4)
+- [`document.pdf\pdfioContentTextShowf`](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_65eedb18d8721ca4)
 
   **Форма вызова `pdfioContentTextShowf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -3568,12 +3568,12 @@ PdfArraySize:
 
   [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
-- [`document\pdf\pdfioDictGetString`](../../docs/core_catalog/bindings/document.lm2#L98145)
+- [`document.pdf\pdfioDictGetString`](../../docs/core_catalog/bindings/document.lm2#L98145)
 
   **Форма вызова [`pdfioDictGetString`](../../docs/core_catalog/bindings/document.lm2#L98145):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictGetString(input_dict input_key)
+  document.pdf\pdfio\pdfioDictGetString(input_dict input_key)
   ```
 
   **Реализация C:** [pdfio-dict.c:523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-dict.c&lang=ru#line-523)
@@ -3586,12 +3586,12 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioDictSetString`](../../docs/core_catalog/bindings/document.lm2#L98243)
+- [`document.pdf\pdfioDictSetString`](../../docs/core_catalog/bindings/document.lm2#L98243)
 
   **Форма вызова [`pdfioDictSetString`](../../docs/core_catalog/bindings/document.lm2#L98243):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictSetString(input_dict input_key input_value)
+  document.pdf\pdfio\pdfioDictSetString(input_dict input_key input_value)
   ```
 
   **Реализация C:** [pdfio-dict.c:1002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-dict.c&lang=ru#line-1002)
@@ -3604,7 +3604,7 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioDictSetStringf`](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_7ded590aebc08b0b)
+- [`document.pdf\pdfioDictSetStringf`](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_7ded590aebc08b0b)
 
   **Форма вызова `pdfioDictSetStringf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -3618,12 +3618,12 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioFileCreateFontObjFromBase`](../../docs/core_catalog/bindings/document.lm2#L98455)
+- [`document.pdf\pdfioFileCreateFontObjFromBase`](../../docs/core_catalog/bindings/document.lm2#L98455)
 
   **Форма вызова [`pdfioFileCreateFontObjFromBase`](../../docs/core_catalog/bindings/document.lm2#L98455):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileCreateFontObjFromBase(input_pdf input_name)
+  document.pdf\pdfio\pdfioFileCreateFontObjFromBase(input_pdf input_name)
   ```
 
   **Реализация C:** [pdfio-content.c:1708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-1708)
@@ -3636,12 +3636,12 @@ PdfArraySize:
 
   [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
-- [`document\pdf\pdfioFileCreateFontObjFromData`](../../docs/core_catalog/bindings/document.lm2#L98634)
+- [`document.pdf\pdfioFileCreateFontObjFromData`](../../docs/core_catalog/bindings/document.lm2#L98634)
 
   **Форма вызова [`pdfioFileCreateFontObjFromData`](../../docs/core_catalog/bindings/document.lm2#L98634):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileCreateFontObjFromData(input_pdf input_data input_datasize input_unicode)
+  document.pdf\pdfio\pdfioFileCreateFontObjFromData(input_pdf input_data input_datasize input_unicode)
   ```
 
   **Реализация C:** [pdfio-content.c:1768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-1768)
@@ -3654,12 +3654,12 @@ PdfArraySize:
 
   [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
-- [`document\pdf\pdfioFileCreateFontObjFromFile`](../../docs/core_catalog/bindings/document.lm2#L98568)
+- [`document.pdf\pdfioFileCreateFontObjFromFile`](../../docs/core_catalog/bindings/document.lm2#L98568)
 
   **Форма вызова [`pdfioFileCreateFontObjFromFile`](../../docs/core_catalog/bindings/document.lm2#L98568):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileCreateFontObjFromFile(input_pdf input_filename input_unicode)
+  document.pdf\pdfio\pdfioFileCreateFontObjFromFile(input_pdf input_filename input_unicode)
   ```
 
   **Реализация C:** [pdfio-content.c:1843](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-1843)
@@ -3672,12 +3672,12 @@ PdfArraySize:
 
   [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
-- [`document\pdf\pdfioFileCreateStringObj`](../../docs/core_catalog/bindings/document.lm2#L98483)
+- [`document.pdf\pdfioFileCreateStringObj`](../../docs/core_catalog/bindings/document.lm2#L98483)
 
   **Форма вызова [`pdfioFileCreateStringObj`](../../docs/core_catalog/bindings/document.lm2#L98483):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileCreateStringObj(input_pdf input_s)
+  document.pdf\pdfio\pdfioFileCreateStringObj(input_pdf input_s)
   ```
 
   **Реализация C:** [pdfio-file.c:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-file.c&lang=ru#line-592)
@@ -3690,12 +3690,12 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioPageDictAddFont`](../../docs/core_catalog/bindings/document.lm2#L98356)
+- [`document.pdf\pdfioPageDictAddFont`](../../docs/core_catalog/bindings/document.lm2#L98356)
 
   **Форма вызова [`pdfioPageDictAddFont`](../../docs/core_catalog/bindings/document.lm2#L98356):**
 
   ```lm2
-  document\pdf\pdfio\pdfioPageDictAddFont(input_dict input_name input_obj)
+  document.pdf\pdfio\pdfioPageDictAddFont(input_dict input_name input_obj)
   ```
 
   **Реализация C:** [pdfio-content.c:2379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-2379)
@@ -3708,12 +3708,12 @@ PdfArraySize:
 
   [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
-- [`document\pdf\pdfioStreamPutChar`](../../docs/core_catalog/bindings/document.lm2#L99368)
+- [`document.pdf\pdfioStreamPutChar`](../../docs/core_catalog/bindings/document.lm2#L99368)
 
   **Форма вызова [`pdfioStreamPutChar`](../../docs/core_catalog/bindings/document.lm2#L99368):**
 
   ```lm2
-  document\pdf\pdfio\pdfioStreamPutChar(input_st input_ch)
+  document.pdf\pdfio\pdfioStreamPutChar(input_st input_ch)
   ```
 
   **Реализация C:** [pdfio-stream.c:740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-stream.c&lang=ru#line-740)
@@ -3726,12 +3726,12 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioStringCreate`](../../docs/core_catalog/bindings/document.lm2#L98472)
+- [`document.pdf\pdfioStringCreate`](../../docs/core_catalog/bindings/document.lm2#L98472)
 
   **Форма вызова [`pdfioStringCreate`](../../docs/core_catalog/bindings/document.lm2#L98472):**
 
   ```lm2
-  document\pdf\pdfio\pdfioStringCreate(input_pdf input_s)
+  document.pdf\pdfio\pdfioStringCreate(input_pdf input_s)
   ```
 
   **Реализация C:** [pdfio-string.c:717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-string.c&lang=ru#line-717)
@@ -3744,7 +3744,7 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioStringCreatef`](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_c9bc6f4ed40c468d)
+- [`document.pdf\pdfioStringCreatef`](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_c9bc6f4ed40c468d)
 
   **Форма вызова `pdfioStringCreatef`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -3758,12 +3758,12 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\ttfGetMaxChar`](../../docs/core_catalog/bindings/document.lm2#L99940)
+- [`document.pdf\ttfGetMaxChar`](../../docs/core_catalog/bindings/document.lm2#L99940)
 
   **Форма вызова [`ttfGetMaxChar`](../../docs/core_catalog/bindings/document.lm2#L99940):**
 
   ```lm2
-  document\pdf\pdfio\ttfGetMaxChar(input_font)
+  document.pdf\pdfio\ttfGetMaxChar(input_font)
   ```
 
   **Реализация C:** [ttf.c:672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fttf.c&lang=ru#line-672)
@@ -3776,12 +3776,12 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\ttfGetMinChar`](../../docs/core_catalog/bindings/document.lm2#L99945)
+- [`document.pdf\ttfGetMinChar`](../../docs/core_catalog/bindings/document.lm2#L99945)
 
   **Форма вызова [`ttfGetMinChar`](../../docs/core_catalog/bindings/document.lm2#L99945):**
 
   ```lm2
-  document\pdf\pdfio\ttfGetMinChar(input_font)
+  document.pdf\pdfio\ttfGetMinChar(input_font)
   ```
 
   **Реализация C:** [ttf.c:683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fttf.c&lang=ru#line-683)
@@ -3794,12 +3794,12 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\ttfGetNumFonts`](../../docs/core_catalog/bindings/document.lm2#L99968)
+- [`document.pdf\ttfGetNumFonts`](../../docs/core_catalog/bindings/document.lm2#L99968)
 
   **Форма вызова [`ttfGetNumFonts`](../../docs/core_catalog/bindings/document.lm2#L99968):**
 
   ```lm2
-  document\pdf\pdfio\ttfGetNumFonts(input_font)
+  document.pdf\pdfio\ttfGetNumFonts(input_font)
   ```
 
   <a id="worked-capi_2dc6f4ffcce21db2"></a>
@@ -3808,7 +3808,7 @@ PdfArraySize:
   Сравним результат `ttfGetNumFonts` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :size_t document\pdf\pdfio\ttfGetNumFonts(font)
+  measured :size_t document.pdf\pdfio\ttfGetNumFonts(font)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -3836,7 +3836,7 @@ PdfArraySize:
 | `colour`, `border_width`, `even_odd`, `fill_colour`, `m`, `stroke_colour`, `stroke_width`, `radius` | Цвета обводки/заливки, толщина и геометрия контура. Матрица/масштабы меняют координаты, even_odd выбирает правило заливки. |
 | `g`, `r`, `b`, `num_colors`, `name`, `c`, `m`, `k` | Компоненты RGB/CMYK, параметры цветового пространства или массив команд рисования с числом операций. |
 
-- [`document\pdf\pdf_add_barcode`](../../docs/core_catalog/bindings/document.lm2#L97632)
+- [`document.pdf\pdf_add_barcode`](../../docs/core_catalog/bindings/document.lm2#L97632)
 
   Добавьте штрих-код в документ
 
@@ -3845,7 +3845,7 @@ PdfArraySize:
   **Форма вызова [`pdf_add_barcode`](../../docs/core_catalog/bindings/document.lm2#L97632):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_add_barcode(input_pdf input_page input_code input_x input_y input_width input_height input_string input_colour)
+  document.pdf\pdfgen\pdf_add_barcode(input_pdf input_page input_code input_x input_y input_width input_height input_string input_colour)
   ```
 
   **Реализация C:** [pdfgen.c:2237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-2237)
@@ -3858,7 +3858,7 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdf_add_circle`](../../docs/core_catalog/bindings/document.lm2#L97588)
+- [`document.pdf\pdf_add_circle`](../../docs/core_catalog/bindings/document.lm2#L97588)
 
   Добавьте круг в документ
 
@@ -3867,7 +3867,7 @@ PdfArraySize:
   **Форма вызова [`pdf_add_circle`](../../docs/core_catalog/bindings/document.lm2#L97588):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_add_circle(input_pdf input_page input_x input_y input_radius input_width input_colour input_fill_colour)
+  document.pdf\pdfgen\pdf_add_circle(input_pdf input_page input_x input_y input_radius input_width input_colour input_fill_colour)
   ```
 
   **Реализация C:** [pdfgen.c:1948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-1948)
@@ -3880,7 +3880,7 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdf_add_custom_path`](../../docs/core_catalog/bindings/document.lm2#L97655)
+- [`document.pdf\pdf_add_custom_path`](../../docs/core_catalog/bindings/document.lm2#L97655)
 
   Добавьте собственный путь к документу
 
@@ -3889,7 +3889,7 @@ PdfArraySize:
   **Форма вызова [`pdf_add_custom_path`](../../docs/core_catalog/bindings/document.lm2#L97655):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_add_custom_path(input_pdf input_page input_operations input_operation_count input_stroke_width input_stroke_colour input_fill_colour)
+  document.pdf\pdfgen\pdf_add_custom_path(input_pdf input_page input_operations input_operation_count input_stroke_width input_stroke_colour input_fill_colour)
   ```
 
   **Реализация C:** [pdfgen.c:1840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-1840)
@@ -3902,7 +3902,7 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdf_add_filled_polygon`](../../docs/core_catalog/bindings/document.lm2#L97338)
+- [`document.pdf\pdf_add_filled_polygon`](../../docs/core_catalog/bindings/document.lm2#L97338)
 
   Добавьте в документ заполненный многоугольник
 
@@ -3911,7 +3911,7 @@ PdfArraySize:
   **Форма вызова [`pdf_add_filled_polygon`](../../docs/core_catalog/bindings/document.lm2#L97338):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_add_filled_polygon(input_pdf input_page input_x input_y input_count input_border_width input_colour)
+  document.pdf\pdfgen\pdf_add_filled_polygon(input_pdf input_page input_x input_y input_count input_border_width input_colour)
   ```
 
   **Реализация C:** [pdfgen.c:2013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-2013)
@@ -3924,7 +3924,7 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdf_add_filled_rectangle`](../../docs/core_catalog/bindings/document.lm2#L97552)
+- [`document.pdf\pdf_add_filled_rectangle`](../../docs/core_catalog/bindings/document.lm2#L97552)
 
   Добавьте в документ закрашенный прямоугольник
 
@@ -3933,7 +3933,7 @@ PdfArraySize:
   **Форма вызова [`pdf_add_filled_rectangle`](../../docs/core_catalog/bindings/document.lm2#L97552):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_add_filled_rectangle(input_pdf input_page input_x input_y input_width input_height input_border_width input_colour)
+  document.pdf\pdfgen\pdf_add_filled_rectangle(input_pdf input_page input_x input_y input_width input_height input_border_width input_colour)
   ```
 
   **Реализация C:** [pdfgen.c:1974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-1974)
@@ -3946,7 +3946,7 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdf_add_line`](../../docs/core_catalog/bindings/document.lm2#L97531)
+- [`document.pdf\pdf_add_line`](../../docs/core_catalog/bindings/document.lm2#L97531)
 
   Добавьте строку в документ
 
@@ -3955,7 +3955,7 @@ PdfArraySize:
   **Форма вызова [`pdf_add_line`](../../docs/core_catalog/bindings/document.lm2#L97531):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_add_line(input_pdf input_page input_x1 input_y1 input_x2 input_y2 input_width input_colour)
+  document.pdf\pdfgen\pdf_add_line(input_pdf input_page input_x1 input_y1 input_x2 input_y2 input_width input_colour)
   ```
 
   **Реализация C:** [pdfgen.c:1786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-1786)
@@ -3968,7 +3968,7 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdf_add_rectangle`](../../docs/core_catalog/bindings/document.lm2#L97566)
+- [`document.pdf\pdf_add_rectangle`](../../docs/core_catalog/bindings/document.lm2#L97566)
 
   Добавьте контурный прямоугольник в документ
 
@@ -3977,7 +3977,7 @@ PdfArraySize:
   **Форма вызова [`pdf_add_rectangle`](../../docs/core_catalog/bindings/document.lm2#L97566):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_add_rectangle(input_pdf input_page input_x input_y input_width input_height input_border_width input_colour)
+  document.pdf\pdfgen\pdf_add_rectangle(input_pdf input_page input_x input_y input_width input_height input_border_width input_colour)
   ```
 
   **Реализация C:** [pdfgen.c:1956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-1956)
@@ -3990,7 +3990,7 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdf_add_rgb24`](../../docs/core_catalog/bindings/document.lm2#L97488)
+- [`document.pdf\pdf_add_rgb24`](../../docs/core_catalog/bindings/document.lm2#L97488)
 
   Добавьте в документ необработанный buffer 24 bit на пиксель RGB в качестве изображения.
 
@@ -3999,7 +3999,7 @@ PdfArraySize:
   **Форма вызова [`pdf_add_rgb24`](../../docs/core_catalog/bindings/document.lm2#L97488):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_add_rgb24(input_pdf input_page input_x input_y input_display_width input_display_height input_data input_width input_height)
+  document.pdf\pdfgen\pdf_add_rgb24(input_pdf input_page input_x input_y input_display_width input_display_height input_data input_width input_height)
   ```
 
   **Реализация C:** [pdfgen.c:2502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-2502)
@@ -4012,14 +4012,14 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioArrayCreateColorFromICCObj`](../../docs/core_catalog/bindings/document.lm2#L98746)
+- [`document.pdf\pdfioArrayCreateColorFromICCObj`](../../docs/core_catalog/bindings/document.lm2#L98746)
 
   function...
 
   **Форма вызова [`pdfioArrayCreateColorFromICCObj`](../../docs/core_catalog/bindings/document.lm2#L98746):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayCreateColorFromICCObj(input_pdf input_icc_object)
+  document.pdf\pdfio\pdfioArrayCreateColorFromICCObj(input_pdf input_icc_object)
   ```
 
   <details>
@@ -4039,12 +4039,12 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioArrayCreateColorFromMatrix`](../../docs/core_catalog/bindings/document.lm2#L98829)
+- [`document.pdf\pdfioArrayCreateColorFromMatrix`](../../docs/core_catalog/bindings/document.lm2#L98829)
 
   **Форма вызова [`pdfioArrayCreateColorFromMatrix`](../../docs/core_catalog/bindings/document.lm2#L98829):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayCreateColorFromMatrix(input_pdf input_num_colors input_gamma input_matrix input_white_point)
+  document.pdf\pdfio\pdfioArrayCreateColorFromMatrix(input_pdf input_num_colors input_gamma input_matrix input_white_point)
   ```
 
   **Реализация C:** [pdfio-content.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-227)
@@ -4057,12 +4057,12 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioArrayCreateColorFromPalette`](../../docs/core_catalog/bindings/document.lm2#L98811)
+- [`document.pdf\pdfioArrayCreateColorFromPalette`](../../docs/core_catalog/bindings/document.lm2#L98811)
 
   **Форма вызова [`pdfioArrayCreateColorFromPalette`](../../docs/core_catalog/bindings/document.lm2#L98811):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayCreateColorFromPalette(input_pdf input_num_colors input_colors)
+  document.pdf\pdfio\pdfioArrayCreateColorFromPalette(input_pdf input_num_colors input_colors)
   ```
 
   **Реализация C:** [pdfio-content.c:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-313)
@@ -4075,12 +4075,12 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioArrayCreateColorFromPrimaries`](../../docs/core_catalog/bindings/document.lm2#L98851)
+- [`document.pdf\pdfioArrayCreateColorFromPrimaries`](../../docs/core_catalog/bindings/document.lm2#L98851)
 
   **Форма вызова [`pdfioArrayCreateColorFromPrimaries`](../../docs/core_catalog/bindings/document.lm2#L98851):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayCreateColorFromPrimaries(input_pdf input_num_colors input_gamma input_wx input_wy input_rx input_ry input_gx input_gy input_bx input_by)
+  document.pdf\pdfio\pdfioArrayCreateColorFromPrimaries(input_pdf input_num_colors input_gamma input_wx input_wy input_rx input_ry input_gx input_gy input_bx input_by)
   ```
 
   **Реализация C:** [pdfio-content.c:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-343)
@@ -4093,12 +4093,12 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioArrayCreateColorFromStandard`](../../docs/core_catalog/bindings/document.lm2#L98865)
+- [`document.pdf\pdfioArrayCreateColorFromStandard`](../../docs/core_catalog/bindings/document.lm2#L98865)
 
   **Форма вызова [`pdfioArrayCreateColorFromStandard`](../../docs/core_catalog/bindings/document.lm2#L98865):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayCreateColorFromStandard(input_pdf input_num_colors input_cs)
+  document.pdf\pdfio\pdfioArrayCreateColorFromStandard(input_pdf input_num_colors input_cs)
   ```
 
   **Реализация C:** [pdfio-content.c:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-419)
@@ -4111,12 +4111,12 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentClip`](../../docs/core_catalog/bindings/document.lm2#L99380)
+- [`document.pdf\pdfioContentClip`](../../docs/core_catalog/bindings/document.lm2#L99380)
 
   **Форма вызова [`pdfioContentClip`](../../docs/core_catalog/bindings/document.lm2#L99380):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentClip(input_st input_even_odd)
+  document.pdf\pdfio\pdfioContentClip(input_st input_even_odd)
   ```
 
   **Реализация C:** [pdfio-content.c:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-529)
@@ -4129,12 +4129,12 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentFill`](../../docs/core_catalog/bindings/document.lm2#L99386)
+- [`document.pdf\pdfioContentFill`](../../docs/core_catalog/bindings/document.lm2#L99386)
 
   **Форма вызова [`pdfioContentFill`](../../docs/core_catalog/bindings/document.lm2#L99386):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentFill(input_st input_even_odd)
+  document.pdf\pdfio\pdfioContentFill(input_st input_even_odd)
   ```
 
   **Реализация C:** [pdfio-content.c:579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-579)
@@ -4147,12 +4147,12 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentFillAndStroke`](../../docs/core_catalog/bindings/document.lm2#L99392)
+- [`document.pdf\pdfioContentFillAndStroke`](../../docs/core_catalog/bindings/document.lm2#L99392)
 
   **Форма вызова [`pdfioContentFillAndStroke`](../../docs/core_catalog/bindings/document.lm2#L99392):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentFillAndStroke(input_st input_even_odd)
+  document.pdf\pdfio\pdfioContentFillAndStroke(input_st input_even_odd)
   ```
 
   **Реализация C:** [pdfio-content.c:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-592)
@@ -4165,12 +4165,12 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentPathClose`](../../docs/core_catalog/bindings/document.lm2#L99837)
+- [`document.pdf\pdfioContentPathClose`](../../docs/core_catalog/bindings/document.lm2#L99837)
 
   **Форма вызова [`pdfioContentPathClose`](../../docs/core_catalog/bindings/document.lm2#L99837):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentPathClose(input_st)
+  document.pdf\pdfio\pdfioContentPathClose(input_st)
   ```
 
   **Реализация C:** [pdfio-content.c:666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-666)
@@ -4183,12 +4183,12 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentPathCurve`](../../docs/core_catalog/bindings/document.lm2#L99339)
+- [`document.pdf\pdfioContentPathCurve`](../../docs/core_catalog/bindings/document.lm2#L99339)
 
   **Форма вызова [`pdfioContentPathCurve`](../../docs/core_catalog/bindings/document.lm2#L99339):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentPathCurve(input_st input_x1 input_y1 input_x2 input_y2 input_x3 input_y3)
+  document.pdf\pdfio\pdfioContentPathCurve(input_st input_x1 input_y1 input_x2 input_y2 input_x3 input_y3)
   ```
 
   **Реализация C:** [pdfio-content.c:678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-678)
@@ -4201,12 +4201,12 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentPathCurve13`](../../docs/core_catalog/bindings/document.lm2#L99294)
+- [`document.pdf\pdfioContentPathCurve13`](../../docs/core_catalog/bindings/document.lm2#L99294)
 
   **Форма вызова [`pdfioContentPathCurve13`](../../docs/core_catalog/bindings/document.lm2#L99294):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentPathCurve13(input_st input_x1 input_y1 input_x3 input_y3)
+  document.pdf\pdfio\pdfioContentPathCurve13(input_st input_x1 input_y1 input_x3 input_y3)
   ```
 
   **Реализация C:** [pdfio-content.c:696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-696)
@@ -4219,12 +4219,12 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentPathCurve23`](../../docs/core_catalog/bindings/document.lm2#L99308)
+- [`document.pdf\pdfioContentPathCurve23`](../../docs/core_catalog/bindings/document.lm2#L99308)
 
   **Форма вызова [`pdfioContentPathCurve23`](../../docs/core_catalog/bindings/document.lm2#L99308):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentPathCurve23(input_st input_x2 input_y2 input_x3 input_y3)
+  document.pdf\pdfio\pdfioContentPathCurve23(input_st input_x2 input_y2 input_x3 input_y3)
   ```
 
   **Реализация C:** [pdfio-content.c:712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-712)
@@ -4237,12 +4237,12 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentPathEnd`](../../docs/core_catalog/bindings/document.lm2#L99842)
+- [`document.pdf\pdfioContentPathEnd`](../../docs/core_catalog/bindings/document.lm2#L99842)
 
   **Форма вызова [`pdfioContentPathEnd`](../../docs/core_catalog/bindings/document.lm2#L99842):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentPathEnd(input_st)
+  document.pdf\pdfio\pdfioContentPathEnd(input_st)
   ```
 
   **Реализация C:** [pdfio-content.c:730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-730)
@@ -4255,12 +4255,12 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentPathLineTo`](../../docs/core_catalog/bindings/document.lm2#L99198)
+- [`document.pdf\pdfioContentPathLineTo`](../../docs/core_catalog/bindings/document.lm2#L99198)
 
   **Форма вызова [`pdfioContentPathLineTo`](../../docs/core_catalog/bindings/document.lm2#L99198):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentPathLineTo(input_st input_x input_y)
+  document.pdf\pdfio\pdfioContentPathLineTo(input_st input_x input_y)
   ```
 
   **Реализация C:** [pdfio-content.c:741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-741)
@@ -4273,12 +4273,12 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentPathMoveTo`](../../docs/core_catalog/bindings/document.lm2#L99205)
+- [`document.pdf\pdfioContentPathMoveTo`](../../docs/core_catalog/bindings/document.lm2#L99205)
 
   **Форма вызова [`pdfioContentPathMoveTo`](../../docs/core_catalog/bindings/document.lm2#L99205):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentPathMoveTo(input_st input_x input_y)
+  document.pdf\pdfio\pdfioContentPathMoveTo(input_st input_x input_y)
   ```
 
   **Реализация C:** [pdfio-content.c:755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-755)
@@ -4291,12 +4291,12 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentPathRect`](../../docs/core_catalog/bindings/document.lm2#L99322)
+- [`document.pdf\pdfioContentPathRect`](../../docs/core_catalog/bindings/document.lm2#L99322)
 
   **Форма вызова [`pdfioContentPathRect`](../../docs/core_catalog/bindings/document.lm2#L99322):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentPathRect(input_st input_x input_y input_width input_height)
+  document.pdf\pdfio\pdfioContentPathRect(input_st input_x input_y input_width input_height)
   ```
 
   **Реализация C:** [pdfio-content.c:769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-769)
@@ -4309,12 +4309,12 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentSetDashPattern`](../../docs/core_catalog/bindings/document.lm2#L99219)
+- [`document.pdf\pdfioContentSetDashPattern`](../../docs/core_catalog/bindings/document.lm2#L99219)
 
   **Форма вызова [`pdfioContentSetDashPattern`](../../docs/core_catalog/bindings/document.lm2#L99219):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSetDashPattern(input_st input_phase input_on input_off)
+  document.pdf\pdfio\pdfioContentSetDashPattern(input_st input_phase input_on input_off)
   ```
 
   **Реализация C:** [pdfio-content.c:811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-811)
@@ -4327,12 +4327,12 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentSetFillColorDeviceCMYK`](../../docs/core_catalog/bindings/document.lm2#L99271)
+- [`document.pdf\pdfioContentSetFillColorDeviceCMYK`](../../docs/core_catalog/bindings/document.lm2#L99271)
 
   **Форма вызова [`pdfioContentSetFillColorDeviceCMYK`](../../docs/core_catalog/bindings/document.lm2#L99271):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSetFillColorDeviceCMYK(input_st input_c input_m input_y input_k)
+  document.pdf\pdfio\pdfioContentSetFillColorDeviceCMYK(input_st input_c input_m input_y input_k)
   ```
 
   **Реализация C:** [pdfio-content.c:831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-831)
@@ -4345,12 +4345,12 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentSetFillColorDeviceGray`](../../docs/core_catalog/bindings/document.lm2#L99057)
+- [`document.pdf\pdfioContentSetFillColorDeviceGray`](../../docs/core_catalog/bindings/document.lm2#L99057)
 
   **Форма вызова [`pdfioContentSetFillColorDeviceGray`](../../docs/core_catalog/bindings/document.lm2#L99057):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSetFillColorDeviceGray(input_st input_g)
+  document.pdf\pdfio\pdfioContentSetFillColorDeviceGray(input_st input_g)
   ```
 
   **Реализация C:** [pdfio-content.c:847](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-847)
@@ -4363,12 +4363,12 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentSetFillColorDeviceRGB`](../../docs/core_catalog/bindings/document.lm2#L99232)
+- [`document.pdf\pdfioContentSetFillColorDeviceRGB`](../../docs/core_catalog/bindings/document.lm2#L99232)
 
   **Форма вызова [`pdfioContentSetFillColorDeviceRGB`](../../docs/core_catalog/bindings/document.lm2#L99232):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSetFillColorDeviceRGB(input_st input_r input_g input_b)
+  document.pdf\pdfio\pdfioContentSetFillColorDeviceRGB(input_st input_r input_g input_b)
   ```
 
   **Реализация C:** [pdfio-content.c:860](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-860)
@@ -4381,12 +4381,12 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentSetFillColorGray`](../../docs/core_catalog/bindings/document.lm2#L99063)
+- [`document.pdf\pdfioContentSetFillColorGray`](../../docs/core_catalog/bindings/document.lm2#L99063)
 
   **Форма вызова [`pdfioContentSetFillColorGray`](../../docs/core_catalog/bindings/document.lm2#L99063):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSetFillColorGray(input_st input_g)
+  document.pdf\pdfio\pdfioContentSetFillColorGray(input_st input_g)
   ```
 
   **Реализация C:** [pdfio-content.c:875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-875)
@@ -4399,12 +4399,12 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentSetFillColorRGB`](../../docs/core_catalog/bindings/document.lm2#L99240)
+- [`document.pdf\pdfioContentSetFillColorRGB`](../../docs/core_catalog/bindings/document.lm2#L99240)
 
   **Форма вызова [`pdfioContentSetFillColorRGB`](../../docs/core_catalog/bindings/document.lm2#L99240):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSetFillColorRGB(input_st input_r input_g input_b)
+  document.pdf\pdfio\pdfioContentSetFillColorRGB(input_st input_r input_g input_b)
   ```
 
   **Реализация C:** [pdfio-content.c:888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-888)
@@ -4417,12 +4417,12 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentSetFillColorSpace`](../../docs/core_catalog/bindings/document.lm2#L98946)
+- [`document.pdf\pdfioContentSetFillColorSpace`](../../docs/core_catalog/bindings/document.lm2#L98946)
 
   **Форма вызова [`pdfioContentSetFillColorSpace`](../../docs/core_catalog/bindings/document.lm2#L98946):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSetFillColorSpace(input_st input_name)
+  document.pdf\pdfio\pdfioContentSetFillColorSpace(input_st input_name)
   ```
 
   **Реализация C:** [pdfio-content.c:903](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-903)
@@ -4435,12 +4435,12 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentSetLineCap`](../../docs/core_catalog/bindings/document.lm2#L99436)
+- [`document.pdf\pdfioContentSetLineCap`](../../docs/core_catalog/bindings/document.lm2#L99436)
 
   **Форма вызова [`pdfioContentSetLineCap`](../../docs/core_catalog/bindings/document.lm2#L99436):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSetLineCap(input_st input_lc)
+  document.pdf\pdfio\pdfioContentSetLineCap(input_st input_lc)
   ```
 
   **Реализация C:** [pdfio-content.c:929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-929)
@@ -4453,12 +4453,12 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentSetLineJoin`](../../docs/core_catalog/bindings/document.lm2#L99448)
+- [`document.pdf\pdfioContentSetLineJoin`](../../docs/core_catalog/bindings/document.lm2#L99448)
 
   **Форма вызова [`pdfioContentSetLineJoin`](../../docs/core_catalog/bindings/document.lm2#L99448):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSetLineJoin(input_st input_lj)
+  document.pdf\pdfio\pdfioContentSetLineJoin(input_st input_lj)
   ```
 
   **Реализация C:** [pdfio-content.c:942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-942)
@@ -4471,12 +4471,12 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentSetLineWidth`](../../docs/core_catalog/bindings/document.lm2#L99147)
+- [`document.pdf\pdfioContentSetLineWidth`](../../docs/core_catalog/bindings/document.lm2#L99147)
 
   **Форма вызова [`pdfioContentSetLineWidth`](../../docs/core_catalog/bindings/document.lm2#L99147):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSetLineWidth(input_st input_width)
+  document.pdf\pdfio\pdfioContentSetLineWidth(input_st input_width)
   ```
 
   **Реализация C:** [pdfio-content.c:955](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-955)
@@ -4489,12 +4489,12 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentSetStrokeColorDeviceCMYK`](../../docs/core_catalog/bindings/document.lm2#L99280)
+- [`document.pdf\pdfioContentSetStrokeColorDeviceCMYK`](../../docs/core_catalog/bindings/document.lm2#L99280)
 
   **Форма вызова [`pdfioContentSetStrokeColorDeviceCMYK`](../../docs/core_catalog/bindings/document.lm2#L99280):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSetStrokeColorDeviceCMYK(input_st input_c input_m input_y input_k)
+  document.pdf\pdfio\pdfioContentSetStrokeColorDeviceCMYK(input_st input_c input_m input_y input_k)
   ```
 
   **Реализация C:** [pdfio-content.c:981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-981)
@@ -4507,12 +4507,12 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentSetStrokeColorDeviceGray`](../../docs/core_catalog/bindings/document.lm2#L99069)
+- [`document.pdf\pdfioContentSetStrokeColorDeviceGray`](../../docs/core_catalog/bindings/document.lm2#L99069)
 
   **Форма вызова [`pdfioContentSetStrokeColorDeviceGray`](../../docs/core_catalog/bindings/document.lm2#L99069):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSetStrokeColorDeviceGray(input_st input_g)
+  document.pdf\pdfio\pdfioContentSetStrokeColorDeviceGray(input_st input_g)
   ```
 
   **Реализация C:** [pdfio-content.c:997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-997)
@@ -4525,12 +4525,12 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentSetStrokeColorDeviceRGB`](../../docs/core_catalog/bindings/document.lm2#L99248)
+- [`document.pdf\pdfioContentSetStrokeColorDeviceRGB`](../../docs/core_catalog/bindings/document.lm2#L99248)
 
   **Форма вызова [`pdfioContentSetStrokeColorDeviceRGB`](../../docs/core_catalog/bindings/document.lm2#L99248):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSetStrokeColorDeviceRGB(input_st input_r input_g input_b)
+  document.pdf\pdfio\pdfioContentSetStrokeColorDeviceRGB(input_st input_r input_g input_b)
   ```
 
   **Реализация C:** [pdfio-content.c:1010](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-1010)
@@ -4543,12 +4543,12 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentSetStrokeColorGray`](../../docs/core_catalog/bindings/document.lm2#L99075)
+- [`document.pdf\pdfioContentSetStrokeColorGray`](../../docs/core_catalog/bindings/document.lm2#L99075)
 
   **Форма вызова [`pdfioContentSetStrokeColorGray`](../../docs/core_catalog/bindings/document.lm2#L99075):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSetStrokeColorGray(input_st input_g)
+  document.pdf\pdfio\pdfioContentSetStrokeColorGray(input_st input_g)
   ```
 
   **Реализация C:** [pdfio-content.c:1025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-1025)
@@ -4561,12 +4561,12 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentSetStrokeColorRGB`](../../docs/core_catalog/bindings/document.lm2#L99256)
+- [`document.pdf\pdfioContentSetStrokeColorRGB`](../../docs/core_catalog/bindings/document.lm2#L99256)
 
   **Форма вызова [`pdfioContentSetStrokeColorRGB`](../../docs/core_catalog/bindings/document.lm2#L99256):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSetStrokeColorRGB(input_st input_r input_g input_b)
+  document.pdf\pdfio\pdfioContentSetStrokeColorRGB(input_st input_r input_g input_b)
   ```
 
   **Реализация C:** [pdfio-content.c:1038](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-1038)
@@ -4579,12 +4579,12 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentSetStrokeColorSpace`](../../docs/core_catalog/bindings/document.lm2#L98952)
+- [`document.pdf\pdfioContentSetStrokeColorSpace`](../../docs/core_catalog/bindings/document.lm2#L98952)
 
   **Форма вызова [`pdfioContentSetStrokeColorSpace`](../../docs/core_catalog/bindings/document.lm2#L98952):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSetStrokeColorSpace(input_st input_name)
+  document.pdf\pdfio\pdfioContentSetStrokeColorSpace(input_st input_name)
   ```
 
   **Реализация C:** [pdfio-content.c:1053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-1053)
@@ -4597,12 +4597,12 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentStroke`](../../docs/core_catalog/bindings/document.lm2#L99857)
+- [`document.pdf\pdfioContentStroke`](../../docs/core_catalog/bindings/document.lm2#L99857)
 
   **Форма вызова [`pdfioContentStroke`](../../docs/core_catalog/bindings/document.lm2#L99857):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentStroke(input_st)
+  document.pdf\pdfio\pdfioContentStroke(input_st)
   ```
 
   <a id="worked-capi_67d88a5d3f4d66eb"></a>
@@ -4612,7 +4612,7 @@ PdfArraySize:
 
   ```lm2
   matches :int 0
-  flag :native_bool document\pdf\pdfio\pdfioContentStroke(st)
+  flag :native_bool document.pdf\pdfio\pdfioContentStroke(st)
   if: flag
       matches += 1
   ```
@@ -4629,12 +4629,12 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioDictGetRect`](../../docs/core_catalog/bindings/document.lm2#L98377)
+- [`document.pdf\pdfioDictGetRect`](../../docs/core_catalog/bindings/document.lm2#L98377)
 
   **Форма вызова [`pdfioDictGetRect`](../../docs/core_catalog/bindings/document.lm2#L98377):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictGetRect(input_dict input_key input_rect)
+  document.pdf\pdfio\pdfioDictGetRect(input_dict input_key input_rect)
   ```
 
   **Реализация C:** [pdfio-dict.c:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-dict.c&lang=ru#line-474)
@@ -4647,12 +4647,12 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioDictSetRect`](../../docs/core_catalog/bindings/document.lm2#L98390)
+- [`document.pdf\pdfioDictSetRect`](../../docs/core_catalog/bindings/document.lm2#L98390)
 
   **Форма вызова [`pdfioDictSetRect`](../../docs/core_catalog/bindings/document.lm2#L98390):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictSetRect(input_dict input_key input_value)
+  document.pdf\pdfio\pdfioDictSetRect(input_dict input_key input_value)
   ```
 
   **Реализация C:** [pdfio-dict.c:973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-dict.c&lang=ru#line-973)
@@ -4665,14 +4665,14 @@ PdfArraySize:
 
   [По теме: Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
-- [`document\pdf\pdfioPageDictAddColorSpace`](../../docs/core_catalog/bindings/document.lm2#L98315)
+- [`document.pdf\pdfioPageDictAddColorSpace`](../../docs/core_catalog/bindings/document.lm2#L98315)
 
   Помощники по словарям страниц...
 
   **Форма вызова [`pdfioPageDictAddColorSpace`](../../docs/core_catalog/bindings/document.lm2#L98315):**
 
   ```lm2
-  document\pdf\pdfio\pdfioPageDictAddColorSpace(input_dict input_name input_data)
+  document.pdf\pdfio\pdfioPageDictAddColorSpace(input_dict input_name input_data)
   ```
 
   **Реализация C:** [pdfio-content.c:2333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-2333)
@@ -4696,7 +4696,7 @@ PdfArraySize:
 | `x`, `y`, `display_width`, `display_height`, `width`, `height` | Координаты и размеры в пространстве страницы PDF. Display_width/display_height задают размер размещения изображения отдельно от его пиксельных размеров. |
 | `data`, `interpolate`, `len`, `color_data`, `w`, `h`, `width`, `height` | Исходные пиксели с размерами/числом каналов либо файл изображения. Alpha описывает прозрачность, interpolate выбирает интерполяцию при масштабировании. |
 
-- [`document\pdf\pdf_add_image_data`](../../docs/core_catalog/bindings/document.lm2#L97417)
+- [`document.pdf\pdf_add_image_data`](../../docs/core_catalog/bindings/document.lm2#L97417)
 
   Добавьте данные изображения в качестве изображения в документ. Данные изображения должны быть в одном из format: JPEG, PNG, PPM  или BMP.
 
@@ -4705,7 +4705,7 @@ PdfArraySize:
   **Форма вызова [`pdf_add_image_data`](../../docs/core_catalog/bindings/document.lm2#L97417):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_add_image_data(input_pdf input_page input_x input_y input_display_width input_display_height input_data input_len)
+  document.pdf\pdfgen\pdf_add_image_data(input_pdf input_page input_x input_y input_display_width input_display_height input_data input_len)
   ```
 
   **Реализация C:** [pdfgen.c:2803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-2803)
@@ -4718,7 +4718,7 @@ PdfArraySize:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`document\pdf\pdf_add_image_file`](../../docs/core_catalog/bindings/document.lm2#L97509)
+- [`document.pdf\pdf_add_image_file`](../../docs/core_catalog/bindings/document.lm2#L97509)
 
   Добавьте файл изображения в качестве изображения в документ. Поддержка format изображений: JPEG, PNG, BMP  и PPM.
 
@@ -4727,7 +4727,7 @@ PdfArraySize:
   **Форма вызова [`pdf_add_image_file`](../../docs/core_catalog/bindings/document.lm2#L97509):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_add_image_file(input_pdf input_page input_x input_y input_display_width input_display_height input_image_filename)
+  document.pdf\pdfgen\pdf_add_image_file(input_pdf input_page input_x input_y input_display_width input_display_height input_image_filename)
   ```
 
   **Реализация C:** [pdfgen.c:2829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-2829)
@@ -4740,12 +4740,12 @@ PdfArraySize:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`document\pdf\pdfioContentDrawImage`](../../docs/core_catalog/bindings/document.lm2#L98994)
+- [`document.pdf\pdfioContentDrawImage`](../../docs/core_catalog/bindings/document.lm2#L98994)
 
   **Форма вызова [`pdfioContentDrawImage`](../../docs/core_catalog/bindings/document.lm2#L98994):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentDrawImage(input_st input_name input_x input_y input_w input_h)
+  document.pdf\pdfio\pdfioContentDrawImage(input_st input_name input_x input_y input_w input_h)
   ```
 
   **Реализация C:** [pdfio-content.c:545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-545)
@@ -4758,12 +4758,12 @@ PdfArraySize:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`document\pdf\pdfioFileCreateImageObjFromData`](../../docs/core_catalog/bindings/document.lm2#L98618)
+- [`document.pdf\pdfioFileCreateImageObjFromData`](../../docs/core_catalog/bindings/document.lm2#L98618)
 
   **Форма вызова [`pdfioFileCreateImageObjFromData`](../../docs/core_catalog/bindings/document.lm2#L98618):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileCreateImageObjFromData(input_pdf input_data input_width input_height input_num_colors input_color_data input_alpha input_interpolate)
+  document.pdf\pdfio\pdfioFileCreateImageObjFromData(input_pdf input_data input_width input_height input_num_colors input_color_data input_alpha input_interpolate)
   ```
 
   **Реализация C:** [pdfio-content.c:2076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-2076)
@@ -4776,12 +4776,12 @@ PdfArraySize:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`document\pdf\pdfioFileCreateImageObjFromFile`](../../docs/core_catalog/bindings/document.lm2#L98555)
+- [`document.pdf\pdfioFileCreateImageObjFromFile`](../../docs/core_catalog/bindings/document.lm2#L98555)
 
   **Форма вызова [`pdfioFileCreateImageObjFromFile`](../../docs/core_catalog/bindings/document.lm2#L98555):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileCreateImageObjFromFile(input_pdf input_filename input_interpolate)
+  document.pdf\pdfio\pdfioFileCreateImageObjFromFile(input_pdf input_filename input_interpolate)
   ```
 
   **Реализация C:** [pdfio-content.c:2141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-2141)
@@ -4794,14 +4794,14 @@ PdfArraySize:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`document\pdf\pdfioImageGetBytesPerLine`](../../docs/core_catalog/bindings/document.lm2#L99794)
+- [`document.pdf\pdfioImageGetBytesPerLine`](../../docs/core_catalog/bindings/document.lm2#L99794)
 
   Помощники object изображения...
 
   **Форма вызова [`pdfioImageGetBytesPerLine`](../../docs/core_catalog/bindings/document.lm2#L99794):**
 
   ```lm2
-  document\pdf\pdfio\pdfioImageGetBytesPerLine(input_obj)
+  document.pdf\pdfio\pdfioImageGetBytesPerLine(input_obj)
   ```
 
   <a id="worked-capi_663a1ea8da87e7af"></a>
@@ -4810,7 +4810,7 @@ PdfArraySize:
   Сравним результат `pdfioImageGetBytesPerLine` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :size_t document\pdf\pdfio\pdfioImageGetBytesPerLine(obj)
+  measured :size_t document.pdf\pdfio\pdfioImageGetBytesPerLine(obj)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -4826,12 +4826,12 @@ PdfArraySize:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`document\pdf\pdfioImageGetHeight`](../../docs/core_catalog/bindings/document.lm2#L99752)
+- [`document.pdf\pdfioImageGetHeight`](../../docs/core_catalog/bindings/document.lm2#L99752)
 
   **Форма вызова [`pdfioImageGetHeight`](../../docs/core_catalog/bindings/document.lm2#L99752):**
 
   ```lm2
-  document\pdf\pdfio\pdfioImageGetHeight(input_obj)
+  document.pdf\pdfio\pdfioImageGetHeight(input_obj)
   ```
 
   **Реализация C:** [pdfio-content.c:2293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-2293)
@@ -4844,12 +4844,12 @@ PdfArraySize:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`document\pdf\pdfioImageGetWidth`](../../docs/core_catalog/bindings/document.lm2#L99757)
+- [`document.pdf\pdfioImageGetWidth`](../../docs/core_catalog/bindings/document.lm2#L99757)
 
   **Форма вызова [`pdfioImageGetWidth`](../../docs/core_catalog/bindings/document.lm2#L99757):**
 
   ```lm2
-  document\pdf\pdfio\pdfioImageGetWidth(input_obj)
+  document.pdf\pdfio\pdfioImageGetWidth(input_obj)
   ```
 
   **Реализация C:** [pdfio-content.c:2307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-2307)
@@ -4862,12 +4862,12 @@ PdfArraySize:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`document\pdf\pdfioPageDictAddImage`](../../docs/core_catalog/bindings/document.lm2#L98363)
+- [`document.pdf\pdfioPageDictAddImage`](../../docs/core_catalog/bindings/document.lm2#L98363)
 
   **Форма вызова [`pdfioPageDictAddImage`](../../docs/core_catalog/bindings/document.lm2#L98363):**
 
   ```lm2
-  document\pdf\pdfio\pdfioPageDictAddImage(input_dict input_name input_obj)
+  document.pdf\pdfio\pdfioPageDictAddImage(input_dict input_name input_obj)
   ```
 
   **Реализация C:** [pdfio-content.c:2422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-2422)
@@ -4890,7 +4890,7 @@ PdfArraySize:
 | `pdf`, `page` | Документ, страница, PDF-объект, словарь/массив, поток содержимого или шрифт. Эти объекты создаются в контексте соответствующего документа. |
 | `parent`, `name`, `page` | Родительская закладка, её подпись и целевая страница. Parent задаёт место новой записи в дереве навигации. |
 
-- [`document\pdf\pdf_add_bookmark`](../../docs/core_catalog/bindings/document.lm2#L97607)
+- [`document.pdf\pdf_add_bookmark`](../../docs/core_catalog/bindings/document.lm2#L97607)
 
   Добавить закладку в документ
 
@@ -4899,7 +4899,7 @@ PdfArraySize:
   **Форма вызова [`pdf_add_bookmark`](../../docs/core_catalog/bindings/document.lm2#L97607):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_add_bookmark(input_pdf input_page input_parent input_name)
+  document.pdf\pdfgen\pdf_add_bookmark(input_pdf input_page input_parent input_name)
   ```
 
   <a id="worked-capi_03b8acb9845478f8"></a>
@@ -4909,7 +4909,7 @@ PdfArraySize:
 
   ```lm2
   int:
-      observed := document\pdf\pdfgen\pdf_add_bookmark(pdf page parent name)
+      observed := document.pdf\pdfgen\pdf_add_bookmark(pdf page parent name)
       matches := observed = expected
   ```
 

@@ -11,10 +11,10 @@
 LastMatrixOffset:
     const: dimensions :@int
     const: indices :@int
-    return: document\matrix\matio\EXTERN_int
+    return: document.matrix\matio\EXTERN_int
     run:
         rank :int 2
-        return: document\matrix\matio\Mat_CalcSingleSubscript(rank dimensions indices)
+        return: document.matrix\matio\Mat_CalcSingleSubscript(rank dimensions indices)
 ```
 
 Линейный отсчёт начинается с нуля. Для шестой ячейки смещение равно 5.
@@ -61,7 +61,7 @@ EXTERN int Mat_CalcSingleSubscript ( int rank , const int * dims , const int * s
 **Форма вызова [`Mat_CalcSingleSubscript`](../document.lm2#L68669):**
 
 ```lm2
-document\matrix\matio\Mat_CalcSingleSubscript(input_rank input_dims input_subs)
+document.matrix\matio\Mat_CalcSingleSubscript(input_rank input_dims input_subs)
 ```
 
 <details>
@@ -106,7 +106,7 @@ EXTERN int Mat_CalcSingleSubscript2 ( int rank , const size_t * dims , const siz
 **Форма вызова [`Mat_CalcSingleSubscript2`](../document.lm2#L68702):**
 
 ```lm2
-document\matrix\matio\Mat_CalcSingleSubscript2(input_rank input_dims input_subs input_index)
+document.matrix\matio\Mat_CalcSingleSubscript2(input_rank input_dims input_subs input_index)
 ```
 
 <details>
@@ -148,7 +148,7 @@ EXTERN int * Mat_CalcSubscripts ( int rank , const int * dims , int index )
 **Форма вызова [`Mat_CalcSubscripts`](../document.lm2#L68685):**
 
 ```lm2
-document\matrix\matio\Mat_CalcSubscripts(input_rank input_dims input_index)
+document.matrix\matio\Mat_CalcSubscripts(input_rank input_dims input_index)
 ```
 
 <details>
@@ -190,7 +190,7 @@ EXTERN size_t * Mat_CalcSubscripts2 ( int rank , const size_t * dims , size_t in
 **Форма вызова [`Mat_CalcSubscripts2`](../document.lm2#L68718):**
 
 ```lm2
-document\matrix\matio\Mat_CalcSubscripts2(input_rank input_dims input_index)
+document.matrix\matio\Mat_CalcSubscripts2(input_rank input_dims input_index)
 ```
 
 <details>
@@ -230,7 +230,7 @@ EXTERN int Mat_Close ( mat_t * mat )
 **Форма вызова [`Mat_Close`](../document.lm2#L69270):**
 
 ```lm2
-document\matrix\matio\Mat_Close(input_mat)
+document.matrix\matio\Mat_Close(input_mat)
 ```
 
 <details>
@@ -271,7 +271,7 @@ EXTERN mat_t * Mat_CreateVer ( const char * matname , const char * hdr_str , enu
 **Форма вызова [`Mat_CreateVer`](../document.lm2#L68572):**
 
 ```lm2
-document\matrix\matio\Mat_CreateVer(input_matname input_hdr_str input_mat_file_ver)
+document.matrix\matio\Mat_CreateVer(input_matname input_hdr_str input_mat_file_ver)
 ```
 
 <details>
@@ -402,7 +402,7 @@ EXTERN char * const * Mat_GetDir ( mat_t * mat , size_t * n )
 **Форма вызова [`Mat_GetDir`](../document.lm2#L69075):**
 
 ```lm2
-document\matrix\matio\Mat_GetDir(input_mat input_n)
+document.matrix\matio\Mat_GetDir(input_mat input_n)
 ```
 
 <details>
@@ -441,7 +441,7 @@ EXTERN enum mat_acc Mat_GetFileAccessMode ( const mat_t * mat )
 **Форма вызова [`Mat_GetFileAccessMode`](../document.lm2#L69171):**
 
 ```lm2
-document\matrix\matio\Mat_GetFileAccessMode(input_mat)
+document.matrix\matio\Mat_GetFileAccessMode(input_mat)
 ```
 
 <details>
@@ -480,7 +480,7 @@ EXTERN const char * Mat_GetFilename ( const mat_t * mat )
 **Форма вызова [`Mat_GetFilename`](../document.lm2#L69193):**
 
 ```lm2
-document\matrix\matio\Mat_GetFilename(input_mat)
+document.matrix\matio\Mat_GetFilename(input_mat)
 ```
 
 <details>
@@ -519,7 +519,7 @@ EXTERN const char * Mat_GetHeader ( const mat_t * mat )
 **Форма вызова [`Mat_GetHeader`](../document.lm2#L69200):**
 
 ```lm2
-document\matrix\matio\Mat_GetHeader(input_mat)
+document.matrix\matio\Mat_GetHeader(input_mat)
 ```
 
 <details>
@@ -560,7 +560,7 @@ EXTERN void Mat_GetLibraryVersion ( int * major , int * minor , int * release )
 **Форма вызова [`Mat_GetLibraryVersion`](../document.lm2#L69258):**
 
 ```lm2
-document\matrix\matio\Mat_GetLibraryVersion(input_major input_minor input_release)
+document.matrix\matio\Mat_GetLibraryVersion(input_major input_minor input_release)
 ```
 
 <details>
@@ -601,7 +601,7 @@ EXTERN enum mat_ft Mat_GetVersion ( const mat_t * mat )
 **Форма вызова [`Mat_GetVersion`](../document.lm2#L69182):**
 
 ```lm2
-document\matrix\matio\Mat_GetVersion(input_mat)
+document.matrix\matio\Mat_GetVersion(input_mat)
 ```
 
 <details>
@@ -647,7 +647,7 @@ Mat_Help(helpstr);
 **Форма вызова [`Mat_Help`](../document.lm2#L68497):**
 
 ```lm2
-document\matrix\matio\Mat_Help(input_helpstr)
+document.matrix\matio\Mat_Help(input_helpstr)
 ```
 
 <details>
@@ -684,7 +684,7 @@ EXTERN int Mat_LogClose ( void )
 **Форма вызова [`Mat_LogClose`](../document.lm2#L69150):**
 
 ```lm2
-document\matrix\matio\Mat_LogClose()
+document.matrix\matio\Mat_LogClose()
 ```
 
 **Реализация C:** [io.c:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=ru#line-434)
@@ -716,7 +716,7 @@ EXTERN int Mat_LogInit ( const char * prog_name )
 **Форма вызова [`Mat_LogInit`](../document.lm2#L68486):**
 
 ```lm2
-document\matrix\matio\Mat_LogInit(input_prog_name)
+document.matrix\matio\Mat_LogInit(input_prog_name)
 ```
 
 **Реализация C:** [io.c:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=ru#line-450)
@@ -749,7 +749,7 @@ EXTERN int Mat_LogInitFunc ( const char * prog_name , void ( * log_func ) ( int 
 **Форма вызова [`Mat_LogInitFunc`](../document.lm2#L68556):**
 
 ```lm2
-document\matrix\matio\Mat_LogInitFunc(input_prog_name input_log_func)
+document.matrix\matio\Mat_LogInitFunc(input_prog_name input_log_func)
 ```
 
 **Реализация C:** [io.c:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=ru#line-471)
@@ -811,7 +811,7 @@ EXTERN mat_t * Mat_Open ( const char * matname , int mode )
 **Форма вызова [`Mat_Open`](../document.lm2#L68616):**
 
 ```lm2
-document\matrix\matio\Mat_Open(input_matname input_mode)
+document.matrix\matio\Mat_Open(input_matname input_mode)
 ```
 
 <details>
@@ -850,7 +850,7 @@ EXTERN int Mat_Rewind ( mat_t * mat )
 **Форма вызова [`Mat_Rewind`](../document.lm2#L69277):**
 
 ```lm2
-document\matrix\matio\Mat_Rewind(input_mat)
+document.matrix\matio\Mat_Rewind(input_mat)
 ```
 
 <details>
@@ -889,7 +889,7 @@ EXTERN int Mat_SetDebug ( int d )
 **Форма вызова [`Mat_SetDebug`](../document.lm2#L68531):**
 
 ```lm2
-document\matrix\matio\Mat_SetDebug(input_d)
+document.matrix\matio\Mat_SetDebug(input_d)
 ```
 
 <details>
@@ -929,7 +929,7 @@ EXTERN int Mat_SetVerbose ( int verb , int s )
 **Форма вызова [`Mat_SetVerbose`](../document.lm2#L68542):**
 
 ```lm2
-document\matrix\matio\Mat_SetVerbose(input_verb input_s)
+document.matrix\matio\Mat_SetVerbose(input_verb input_s)
 ```
 
 <details>
@@ -970,7 +970,7 @@ EXTERN size_t Mat_SizeOf ( enum matio_types data_type )
 **Форма вызова [`Mat_SizeOf`](../document.lm2#L68509):**
 
 ```lm2
-document\matrix\matio\Mat_SizeOf(input_data_type)
+document.matrix\matio\Mat_SizeOf(input_data_type)
 ```
 
 <a id="worked-capi_3ded817195ca9354"></a>
@@ -980,10 +980,10 @@ document\matrix\matio\Mat_SizeOf(input_data_type)
 
 ```lm2
 ReadMatSizeOf:
-    data_type :document\matrix\matio\enum_matio_types
-    return: document\matrix\matio\EXTERN_size_t
+    data_type :document.matrix\matio\enum_matio_types
+    return: document.matrix\matio\EXTERN_size_t
     run:
-        return: document\matrix\matio\Mat_SizeOf(data_type)
+        return: document.matrix\matio\Mat_SizeOf(data_type)
 ```
 
 При вызове `run` получим значение типа `EXTERN_size_t`. Его можно передать следующему методу с таким же типом входа.
@@ -1017,7 +1017,7 @@ EXTERN size_t Mat_SizeOfClass ( int class_type )
 **Форма вызова [`Mat_SizeOfClass`](../document.lm2#L68521):**
 
 ```lm2
-document\matrix\matio\Mat_SizeOfClass(input_class_type)
+document.matrix\matio\Mat_SizeOfClass(input_class_type)
 ```
 
 <details>
@@ -1057,7 +1057,7 @@ EXTERN int Mat_VarAddStructField ( matvar_t * matvar , const char * fieldname )
 **Форма вызова [`Mat_VarAddStructField`](../document.lm2#L69089):**
 
 ```lm2
-document\matrix\matio\Mat_VarAddStructField(input_matvar input_fieldname)
+document.matrix\matio\Mat_VarAddStructField(input_matvar input_fieldname)
 ```
 
 <details>
@@ -1096,7 +1096,7 @@ EXTERN matvar_t * Mat_VarCalloc ( void )
 **Форма вызова [`Mat_VarCalloc`](../document.lm2#L69159):**
 
 ```lm2
-document\matrix\matio\Mat_VarCalloc()
+document.matrix\matio\Mat_VarCalloc()
 ```
 
 <details>
@@ -1166,7 +1166,7 @@ EXTERN matvar_t * Mat_VarCreate ( const char * name , enum matio_classes class_t
 **Форма вызова [`Mat_VarCreate`](../document.lm2#L68601):**
 
 ```lm2
-document\matrix\matio\Mat_VarCreate(input_name input_class_type input_data_type input_rank input_dims input_data input_opt)
+document.matrix\matio\Mat_VarCreate(input_name input_class_type input_data_type input_rank input_dims input_data input_opt)
 ```
 
 <details>
@@ -1218,7 +1218,7 @@ EXTERN MATIO_DEPRECATED matvar_t * Mat_VarCreateStruct ( const char * name , int
 **Форма вызова [`Mat_VarCreateStruct`](../document.lm2#L68654):**
 
 ```lm2
-document\matrix\matio\Mat_VarCreateStruct(input_name input_rank input_dims input_fields input_nfields)
+document.matrix\matio\Mat_VarCreateStruct(input_name input_rank input_dims input_fields input_nfields)
 ```
 
 **Реализация C:** [matvar_struct.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=ru#line-91)
@@ -1253,7 +1253,7 @@ EXTERN matvar_t * Mat_VarCreateStruct2 ( const char * name , int rank , const si
 **Форма вызова [`Mat_VarCreateStruct2`](../document.lm2#L68634):**
 
 ```lm2
-document\matrix\matio\Mat_VarCreateStruct2(input_name input_rank input_dims input_fields)
+document.matrix\matio\Mat_VarCreateStruct2(input_name input_rank input_dims input_fields)
 ```
 
 **Реализация C:** [matvar_struct.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=ru#line-107)
@@ -1286,7 +1286,7 @@ EXTERN int Mat_VarDelete ( mat_t * mat , const char * name )
 **Форма вызова [`Mat_VarDelete`](../document.lm2#L68924):**
 
 ```lm2
-document\matrix\matio\Mat_VarDelete(input_mat input_name)
+document.matrix\matio\Mat_VarDelete(input_mat input_name)
 ```
 
 **Реализация C:** [mat.c:1597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-1597)
@@ -1319,7 +1319,7 @@ EXTERN matvar_t * Mat_VarDuplicate ( const matvar_t * in , int opt )
 **Форма вызова [`Mat_VarDuplicate`](../document.lm2#L68819):**
 
 ```lm2
-document\matrix\matio\Mat_VarDuplicate(input_in input_opt)
+document.matrix\matio\Mat_VarDuplicate(input_in input_opt)
 ```
 
 <details>
@@ -1358,7 +1358,7 @@ EXTERN void Mat_VarFree ( matvar_t * matvar )
 **Форма вызова [`Mat_VarFree`](../document.lm2#L69306):**
 
 ```lm2
-document\matrix\matio\Mat_VarFree(input_matvar)
+document.matrix\matio\Mat_VarFree(input_matvar)
 ```
 
 <details>
@@ -1398,7 +1398,7 @@ EXTERN matvar_t * Mat_VarGetCell ( const matvar_t * matvar , int index )
 **Форма вызова [`Mat_VarGetCell`](../document.lm2#L68832):**
 
 ```lm2
-document\matrix\matio\Mat_VarGetCell(input_matvar input_index)
+document.matrix\matio\Mat_VarGetCell(input_matvar input_index)
 ```
 
 <details>
@@ -1441,7 +1441,7 @@ EXTERN matvar_t * * Mat_VarGetCells ( const matvar_t * matvar , const int * star
 **Форма вызова [`Mat_VarGetCells`](../document.lm2#L68784):**
 
 ```lm2
-document\matrix\matio\Mat_VarGetCells(input_matvar input_start input_stride input_edge)
+document.matrix\matio\Mat_VarGetCells(input_matvar input_start input_stride input_edge)
 ```
 
 <details>
@@ -1486,7 +1486,7 @@ EXTERN matvar_t * * Mat_VarGetCellsLinear ( const matvar_t * matvar , int start 
 **Форма вызова [`Mat_VarGetCellsLinear`](../document.lm2#L68860):**
 
 ```lm2
-document\matrix\matio\Mat_VarGetCellsLinear(input_matvar input_start input_stride input_edge)
+document.matrix\matio\Mat_VarGetCellsLinear(input_matvar input_start input_stride input_edge)
 ```
 
 <details>
@@ -1527,7 +1527,7 @@ EXTERN const char * Mat_VarGetClassName ( const matvar_t * matvar )
 **Форма вызова [`Mat_VarGetClassName`](../document.lm2#L69245):**
 
 ```lm2
-document\matrix\matio\Mat_VarGetClassName(input_matvar)
+document.matrix\matio\Mat_VarGetClassName(input_matvar)
 ```
 
 **Реализация C:** [mat.c:2649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2649)
@@ -1559,7 +1559,7 @@ EXTERN unsigned Mat_VarGetNumberOfFields ( const matvar_t * matvar )
 **Форма вызова [`Mat_VarGetNumberOfFields`](../document.lm2#L69223):**
 
 ```lm2
-document\matrix\matio\Mat_VarGetNumberOfFields(input_matvar)
+document.matrix\matio\Mat_VarGetNumberOfFields(input_matvar)
 ```
 
 <details>
@@ -1598,7 +1598,7 @@ EXTERN size_t Mat_VarGetSize ( const matvar_t * matvar )
 **Форма вызова [`Mat_VarGetSize`](../document.lm2#L69212):**
 
 ```lm2
-document\matrix\matio\Mat_VarGetSize(input_matvar)
+document.matrix\matio\Mat_VarGetSize(input_matvar)
 ```
 
 <a id="worked-capi_566426dd470ad09a"></a>
@@ -1608,10 +1608,10 @@ document\matrix\matio\Mat_VarGetSize(input_matvar)
 
 ```lm2
 ReadMatVarGetSize:
-    const: matvar :@document\matrix\matio\matvar_t
-    return: document\matrix\matio\EXTERN_size_t
+    const: matvar :@document.matrix\matio\matvar_t
+    return: document.matrix\matio\EXTERN_size_t
     run:
-        return: document\matrix\matio\Mat_VarGetSize(matvar)
+        return: document.matrix\matio\Mat_VarGetSize(matvar)
 ```
 
 При вызове `run` получим значение типа `EXTERN_size_t`. Его можно передать следующему методу с таким же типом входа.
@@ -1648,7 +1648,7 @@ EXTERN matvar_t * Mat_VarGetStructField ( const matvar_t * matvar , void * name_
 **Форма вызова [`Mat_VarGetStructField`](../document.lm2#L68895):**
 
 ```lm2
-document\matrix\matio\Mat_VarGetStructField(input_matvar input_name_or_index input_opt input_index)
+document.matrix\matio\Mat_VarGetStructField(input_matvar input_name_or_index input_opt input_index)
 ```
 
 <details>
@@ -1689,7 +1689,7 @@ EXTERN matvar_t * Mat_VarGetStructFieldByIndex ( const matvar_t * matvar , size_
 **Форма вызова [`Mat_VarGetStructFieldByIndex`](../document.lm2#L68910):**
 
 ```lm2
-document\matrix\matio\Mat_VarGetStructFieldByIndex(input_matvar input_field_index input_index)
+document.matrix\matio\Mat_VarGetStructFieldByIndex(input_matvar input_field_index input_index)
 ```
 
 <details>
@@ -1730,7 +1730,7 @@ EXTERN matvar_t * Mat_VarGetStructFieldByName ( const matvar_t * matvar , const 
 **Форма вызова [`Mat_VarGetStructFieldByName`](../document.lm2#L68768):**
 
 ```lm2
-document\matrix\matio\Mat_VarGetStructFieldByName(input_matvar input_field_name input_index)
+document.matrix\matio\Mat_VarGetStructFieldByName(input_matvar input_field_name input_index)
 ```
 
 <details>
@@ -1769,7 +1769,7 @@ EXTERN char * const * Mat_VarGetStructFieldnames ( const matvar_t * matvar )
 **Форма вызова [`Mat_VarGetStructFieldnames`](../document.lm2#L69234):**
 
 ```lm2
-document\matrix\matio\Mat_VarGetStructFieldnames(input_matvar)
+document.matrix\matio\Mat_VarGetStructFieldnames(input_matvar)
 ```
 
 <details>
@@ -1812,7 +1812,7 @@ EXTERN matvar_t * Mat_VarGetStructs ( const matvar_t * matvar , const int * star
 **Форма вызова [`Mat_VarGetStructs`](../document.lm2#L68802):**
 
 ```lm2
-document\matrix\matio\Mat_VarGetStructs(input_matvar input_start input_stride input_edge input_copy_fields)
+document.matrix\matio\Mat_VarGetStructs(input_matvar input_start input_stride input_edge input_copy_fields)
 ```
 
 <details>
@@ -1857,7 +1857,7 @@ EXTERN matvar_t * Mat_VarGetStructsLinear ( const matvar_t * matvar , int start 
 **Форма вызова [`Mat_VarGetStructsLinear`](../document.lm2#L68877):**
 
 ```lm2
-document\matrix\matio\Mat_VarGetStructsLinear(input_matvar input_start input_stride input_edge input_copy_fields)
+document.matrix\matio\Mat_VarGetStructsLinear(input_matvar input_start input_stride input_edge input_copy_fields)
 ```
 
 <details>
@@ -1898,7 +1898,7 @@ EXTERN void Mat_VarPrint ( const matvar_t * matvar , int printdata )
 **Форма вызова [`Mat_VarPrint`](../document.lm2#L68844):**
 
 ```lm2
-document\matrix\matio\Mat_VarPrint(input_matvar input_printdata)
+document.matrix\matio\Mat_VarPrint(input_matvar input_printdata)
 ```
 
 <details>
@@ -1938,7 +1938,7 @@ EXTERN matvar_t * Mat_VarRead ( mat_t * mat , const char * name )
 **Форма вызова [`Mat_VarRead`](../document.lm2#L68937):**
 
 ```lm2
-document\matrix\matio\Mat_VarRead(input_mat input_name)
+document.matrix\matio\Mat_VarRead(input_mat input_name)
 ```
 
 <details>
@@ -1982,7 +1982,7 @@ EXTERN int Mat_VarReadData ( mat_t * mat , matvar_t * matvar , void * data , con
 **Форма вызова [`Mat_VarReadData`](../document.lm2#L69041):**
 
 ```lm2
-document\matrix\matio\Mat_VarReadData(input_mat input_matvar input_data input_start input_stride input_edge)
+document.matrix\matio\Mat_VarReadData(input_mat input_matvar input_data input_start input_stride input_edge)
 ```
 
 <details>
@@ -2022,7 +2022,7 @@ EXTERN int Mat_VarReadDataAll ( mat_t * mat , matvar_t * matvar )
 **Форма вызова [`Mat_VarReadDataAll`](../document.lm2#L68985):**
 
 ```lm2
-document\matrix\matio\Mat_VarReadDataAll(input_mat input_matvar)
+document.matrix\matio\Mat_VarReadDataAll(input_mat input_matvar)
 ```
 
 <details>
@@ -2066,7 +2066,7 @@ EXTERN int Mat_VarReadDataLinear ( mat_t * mat , matvar_t * matvar , void * data
 **Форма вызова [`Mat_VarReadDataLinear`](../document.lm2#L69061):**
 
 ```lm2
-document\matrix\matio\Mat_VarReadDataLinear(input_mat input_matvar input_data input_start input_stride input_edge)
+document.matrix\matio\Mat_VarReadDataLinear(input_mat input_matvar input_data input_start input_stride input_edge)
 ```
 
 <details>
@@ -2106,7 +2106,7 @@ EXTERN matvar_t * Mat_VarReadInfo ( mat_t * mat , const char * name )
 **Форма вызова [`Mat_VarReadInfo`](../document.lm2#L68945):**
 
 ```lm2
-document\matrix\matio\Mat_VarReadInfo(input_mat input_name)
+document.matrix\matio\Mat_VarReadInfo(input_mat input_name)
 ```
 
 <details>
@@ -2145,7 +2145,7 @@ EXTERN matvar_t * Mat_VarReadNext ( mat_t * mat )
 **Форма вызова [`Mat_VarReadNext`](../document.lm2#L69288):**
 
 ```lm2
-document\matrix\matio\Mat_VarReadNext(input_mat)
+document.matrix\matio\Mat_VarReadNext(input_mat)
 ```
 
 <details>
@@ -2184,7 +2184,7 @@ EXTERN matvar_t * Mat_VarReadNextInfo ( mat_t * mat )
 **Форма вызова [`Mat_VarReadNextInfo`](../document.lm2#L69295):**
 
 ```lm2
-document\matrix\matio\Mat_VarReadNextInfo(input_mat)
+document.matrix\matio\Mat_VarReadNextInfo(input_mat)
 ```
 
 <details>
@@ -2225,7 +2225,7 @@ EXTERN matvar_t * Mat_VarReadNextInfoPredicate ( mat_t * mat , mat_iter_pred_t p
 **Форма вызова [`Mat_VarReadNextInfoPredicate`](../document.lm2#L68961):**
 
 ```lm2
-document\matrix\matio\Mat_VarReadNextInfoPredicate(input_mat input_pred input_user_data)
+document.matrix\matio\Mat_VarReadNextInfoPredicate(input_mat input_pred input_user_data)
 ```
 
 <details>
@@ -2268,7 +2268,7 @@ EXTERN matvar_t * Mat_VarReadNextPredicate ( mat_t * mat , mat_iter_pred_t pred 
 **Форма вызова [`Mat_VarReadNextPredicate`](../document.lm2#L68971):**
 
 ```lm2
-document\matrix\matio\Mat_VarReadNextPredicate(input_mat input_pred input_user_data)
+document.matrix\matio\Mat_VarReadNextPredicate(input_mat input_pred input_user_data)
 ```
 
 <details>
@@ -2310,7 +2310,7 @@ EXTERN matvar_t * Mat_VarSetCell ( matvar_t * matvar , int index , matvar_t * ce
 **Форма вызова [`Mat_VarSetCell`](../document.lm2#L69123):**
 
 ```lm2
-document\matrix\matio\Mat_VarSetCell(input_matvar input_index input_cell)
+document.matrix\matio\Mat_VarSetCell(input_matvar input_index input_cell)
 ```
 
 <details>
@@ -2352,7 +2352,7 @@ EXTERN matvar_t * Mat_VarSetStructFieldByIndex ( matvar_t * matvar , size_t fiel
 **Форма вызова [`Mat_VarSetStructFieldByIndex`](../document.lm2#L69140):**
 
 ```lm2
-document\matrix\matio\Mat_VarSetStructFieldByIndex(input_matvar input_field_index input_index input_field)
+document.matrix\matio\Mat_VarSetStructFieldByIndex(input_matvar input_field_index input_index input_field)
 ```
 
 <details>
@@ -2394,7 +2394,7 @@ EXTERN matvar_t * Mat_VarSetStructFieldByName ( matvar_t * matvar , const char *
 **Форма вызова [`Mat_VarSetStructFieldByName`](../document.lm2#L69107):**
 
 ```lm2
-document\matrix\matio\Mat_VarSetStructFieldByName(input_matvar input_field_name input_index input_field)
+document.matrix\matio\Mat_VarSetStructFieldByName(input_matvar input_field_name input_index input_field)
 ```
 
 <details>
@@ -2435,7 +2435,7 @@ EXTERN int Mat_VarWrite ( mat_t * mat , matvar_t * matvar , enum matio_compressi
 **Форма вызова [`Mat_VarWrite`](../document.lm2#L69002):**
 
 ```lm2
-document\matrix\matio\Mat_VarWrite(input_mat input_matvar input_compress)
+document.matrix\matio\Mat_VarWrite(input_mat input_matvar input_compress)
 ```
 
 <details>
@@ -2467,19 +2467,19 @@ MatioMatrix:
     run:
         dimensions :[2]size_t [2, 2]
         values :[4]double [1, 2, 3, 4]
-        file :@document\matrix\matio\mat_t document\matrix\Mat_CreateVer("matrix.mat", "Example matrix", MatioNative\MAT_FT_MAT5())
+        file :@document.matrix\matio\mat_t document.matrix\Mat_CreateVer("matrix.mat", "Example matrix", MatioNative\MAT_FT_MAT5())
         Standard\assert(file != 0)
-        variable :@document\matrix\matio\matvar_t document\matrix\Mat_VarCreate("samples", MatioNative\MAT_C_DOUBLE(), MatioNative\MAT_T_DOUBLE(), 2, @dimensions[0], @values[0], 0)
-        Standard\assert(variable != 0 && document\matrix\Mat_VarWrite(file, variable, MatioNative\MAT_COMPRESSION_NONE()) = 0)
-        document\matrix\Mat_VarFree(variable)
-        Standard\assert(document\matrix\Mat_Close(file) = 0)
-        file := document\matrix\Mat_Open("matrix.mat", MatioNative\MAT_ACC_RDONLY())
+        variable :@document.matrix\matio\matvar_t document.matrix\Mat_VarCreate("samples", MatioNative\MAT_C_DOUBLE(), MatioNative\MAT_T_DOUBLE(), 2, @dimensions[0], @values[0], 0)
+        Standard\assert(variable != 0 && document.matrix\Mat_VarWrite(file, variable, MatioNative\MAT_COMPRESSION_NONE()) = 0)
+        document.matrix\Mat_VarFree(variable)
+        Standard\assert(document.matrix\Mat_Close(file) = 0)
+        file := document.matrix\Mat_Open("matrix.mat", MatioNative\MAT_ACC_RDONLY())
         Standard\assert(file != 0)
-        variable := document\matrix\Mat_VarRead(file, "samples")
+        variable := document.matrix\Mat_VarRead(file, "samples")
         Standard\assert(variable != 0 && variable\rank = 2 && variable\dims[0] = 2 && variable\dims[1] = 2)
         Standard\assert(variable\class_type = MatioNative\MAT_C_DOUBLE() && Standard\memcmp(variable\data, @values[0], 4 * sizeof(values[0])) = 0)
-        document\matrix\Mat_VarFree(variable)
-        Standard\assert(document\matrix\Mat_Close(file) = 0)
+        document.matrix\Mat_VarFree(variable)
+        Standard\assert(document.matrix\Mat_Close(file) = 0)
         Standard\assert(Standard\remove("matrix.mat") = 0)
         Standard\puts("MAT samples: 2 x 2 matrix restored")
         return: 0
@@ -2515,7 +2515,7 @@ EXTERN int Mat_VarWriteAppend ( mat_t * mat , matvar_t * matvar , enum matio_com
 **Форма вызова [`Mat_VarWriteAppend`](../document.lm2#L69021):**
 
 ```lm2
-document\matrix\matio\Mat_VarWriteAppend(input_mat input_matvar input_compress input_dim)
+document.matrix\matio\Mat_VarWriteAppend(input_mat input_matvar input_compress input_dim)
 ```
 
 <details>
@@ -2559,7 +2559,7 @@ EXTERN int Mat_VarWriteData ( const mat_t * mat , matvar_t * matvar , void * dat
 **Форма вызова [`Mat_VarWriteData`](../document.lm2#L68752):**
 
 ```lm2
-document\matrix\matio\Mat_VarWriteData(input_mat input_matvar input_data input_start input_stride input_edge)
+document.matrix\matio\Mat_VarWriteData(input_mat input_matvar input_data input_start input_stride input_edge)
 ```
 
 <details>
@@ -2602,7 +2602,7 @@ EXTERN int Mat_VarWriteInfo ( const mat_t * mat , matvar_t * matvar )
 **Форма вызова [`Mat_VarWriteInfo`](../document.lm2#L68732):**
 
 ```lm2
-document\matrix\matio\Mat_VarWriteInfo(input_mat input_matvar)
+document.matrix\matio\Mat_VarWriteInfo(input_mat input_matvar)
 ```
 
 <details>

@@ -10,11 +10,11 @@
 ```lm2
 SharedName:
     const: letters :@char
-    result :@@text\libwapcaplet\lwc_string
-    return: text\libwapcaplet\lwc_error
+    result :@@text.libwapcaplet\lwc_string
+    return: text.libwapcaplet\lwc_error
     run:
         length :size_t 3
-        return: text\libwapcaplet\lwc_intern_string(letters length result)
+        return: text.libwapcaplet\lwc_intern_string(letters length result)
 ```
 
 Код 0 означает, что в `result` записана ссылка на строку. Верните её вызовом `lwc_string_unref`, когда имя больше не нужно.
@@ -55,7 +55,7 @@ extern lwc_error lwc_intern_string ( const char * s , size_t slen , lwc_string *
 **Форма вызова [`lwc_intern_string`](../text.lm2#L3717):**
 
 ```lm2
-text\libwapcaplet\lwc_intern_string(input_s input_slen input_ret)
+text.libwapcaplet\lwc_intern_string(input_s input_slen input_ret)
 ```
 
 <details>
@@ -89,13 +89,13 @@ include: "../bindings/extensions/netsurf_extra_libwapcaplet.lm2"
 WapcapletIntern:
     return: int
     run:
-        @text\libwapcaplet\lwc_string: first again upper
+        @text.libwapcaplet\lwc_string: first again upper
         equal :native_bool false
-        Standard\assert(text\lwc_intern_string("color", 5, @first) = WapcapletNative\lwc_error_ok())
-        Standard\assert(text\lwc_intern_string("color", 5, @again) = WapcapletNative\lwc_error_ok())
-        Standard\assert(text\lwc_intern_string("COLOR", 5, @upper) = WapcapletNative\lwc_error_ok())
+        Standard\assert(text.lwc_intern_string("color", 5, @first) = WapcapletNative\lwc_error_ok())
+        Standard\assert(text.lwc_intern_string("color", 5, @again) = WapcapletNative\lwc_error_ok())
+        Standard\assert(text.lwc_intern_string("COLOR", 5, @upper) = WapcapletNative\lwc_error_ok())
         Standard\assert(first = again)
-        Standard\assert(text\lwc_string_caseless_isequal(first, upper, @equal) = WapcapletNative\lwc_error_ok() && equal)
+        Standard\assert(text.lwc_string_caseless_isequal(first, upper, @equal) = WapcapletNative\lwc_error_ok() && equal)
         WapcapletNative\unref(first)
         WapcapletNative\unref(again)
         WapcapletNative\unref(upper)
@@ -133,7 +133,7 @@ extern lwc_error lwc_intern_substring ( lwc_string * str , size_t ssoffset , siz
 **Форма вызова [`lwc_intern_substring`](../text.lm2#L3789):**
 
 ```lm2
-text\libwapcaplet\lwc_intern_substring(input_str input_ssoffset input_sslen input_ret)
+text.libwapcaplet\lwc_intern_substring(input_str input_ssoffset input_sslen input_ret)
 ```
 
 <details>
@@ -171,7 +171,7 @@ extern void lwc_iterate_strings ( lwc_iteration_callback_fn cb , void * pw )
 **Форма вызова [`lwc_iterate_strings`](../text.lm2#L3729):**
 
 ```lm2
-text\libwapcaplet\lwc_iterate_strings(input_cb input_pw)
+text.libwapcaplet\lwc_iterate_strings(input_cb input_pw)
 ```
 
 <details>
@@ -213,10 +213,10 @@ static inline lwc_error lwc_string_caseless_hash_value ( lwc_string * str , lwc_
 **Форма вызова [`lwc_string_caseless_hash_value`](../text.lm2#L3743):**
 
 ```lm2
-text\libwapcaplet\lwc_string_caseless_hash_value(input_str input_hash)
+text.libwapcaplet\lwc_string_caseless_hash_value(input_str input_hash)
 ```
 
-**Реализация в заголовке:** [libwapcaplet.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=ru#line-308) · [Адаптер LMX: text.lm2:3734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3734)
+**Реализация в заголовке:** [libwapcaplet.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=ru#line-308) · [LMX adapter: text.lm2:3734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3734)
 
 Источник: [libwapcaplet.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=ru#line-300) · [LMX adapter: text.lm2:3734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3734) · [libwapcaplet.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=ru#line-308) · [LMX adapter: text.lm2:3734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3734)
 
@@ -247,10 +247,10 @@ static inline lwc_error lwc_string_caseless_isequal ( lwc_string * str1 , lwc_st
 **Форма вызова [`lwc_string_caseless_isequal`](../text.lm2#L3758):**
 
 ```lm2
-text\libwapcaplet\lwc_string_caseless_isequal(input_str1 input_str2 input_ret)
+text.libwapcaplet\lwc_string_caseless_isequal(input_str1 input_str2 input_ret)
 ```
 
-**Реализация в заголовке:** [libwapcaplet.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=ru#line-243) · [Адаптер LMX: text.lm2:3748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3748)
+**Реализация в заголовке:** [libwapcaplet.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=ru#line-243) · [LMX adapter: text.lm2:3748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3748)
 
 Источник: [libwapcaplet.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=ru#line-233) · [LMX adapter: text.lm2:3748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3748) · [libwapcaplet.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=ru#line-243) · [LMX adapter: text.lm2:3748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3748)
 
@@ -277,7 +277,7 @@ extern void lwc_string_destroy ( lwc_string * str )
 **Форма вызова [`lwc_string_destroy`](../text.lm2#L3810):**
 
 ```lm2
-text\libwapcaplet\lwc_string_destroy(input_str)
+text.libwapcaplet\lwc_string_destroy(input_str)
 ```
 
 <details>
@@ -322,7 +322,7 @@ static inline lwc_string * lwc_string_ref ( lwc_string * str )
 **Форма вызова [`lwc_string_ref`](../text.lm2#L3801):**
 
 ```lm2
-text\libwapcaplet\lwc_string_ref(input_str)
+text.libwapcaplet\lwc_string_ref(input_str)
 ```
 
 <details>
@@ -334,7 +334,7 @@ text\libwapcaplet\lwc_string_ref(input_str)
 
 </details>
 
-**Реализация в заголовке:** [libwapcaplet.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=ru#line-140) · [Адаптер LMX: text.lm2:3794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3794)
+**Реализация в заголовке:** [libwapcaplet.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=ru#line-140) · [LMX adapter: text.lm2:3794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3794)
 
 Источник: [libwapcaplet.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=ru#line-119) · [LMX adapter: text.lm2:3794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3794) · [libwapcaplet.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=ru#line-140) · [LMX adapter: text.lm2:3794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3794)
 
@@ -364,7 +364,7 @@ extern lwc_error lwc_string_tolower ( lwc_string * str , lwc_string * * ret )
 **Форма вызова [`lwc_string_tolower`](../text.lm2#L3772):**
 
 ```lm2
-text\libwapcaplet\lwc_string_tolower(input_str input_ret)
+text.libwapcaplet\lwc_string_tolower(input_str input_ret)
 ```
 
 **Реализация C:** [libwapcaplet.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Fsrc%2Flibwapcaplet.c&lang=ru#line-168)

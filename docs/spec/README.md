@@ -35,6 +35,13 @@ sides. `@x` takes an address, `p@` dereferences, and leading `\` selects lexical
 scope. To address a complete path, write `@(S\field)`. A whole transition is one
 Structure headed by `\` with ready pointers and computed pointer steps.
 
+Every kernel package uses one dot at its first field boundary and `\` for later
+steps: `math.cephes\sqrt`, `sys.c\layout`, `crypto.monocypher\crypto_aead_lock`.
+Import the package as `import: math.*`. Ordinary user Structures keep their own
+paths, including a local `net\layers`. Any identifier root may use the first dot,
+as in `library.member\child` and `import: library.*`; the parser does not need
+a known package name. Name existence and meaning are resolved later.
+
 `case` marks its direct children as branches. `choose` selects the first admitted
 case branch, `switch` selects by name, and `dispatch(methods, code, args)` returns
 the selected call's result. A computed path step is written, for example,

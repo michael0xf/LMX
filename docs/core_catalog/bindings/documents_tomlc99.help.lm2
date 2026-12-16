@@ -33,8 +33,8 @@ C99Help_documents_tomlc99:
     ---
     Fixture:
         entry :[]char "capi_f17a05b71ce615c8"
-        adapter :[]char "document\\config\\toml_array_nelem"
-        call :[]char "document\\config\\toml_array_nelem"
+        adapter :[]char "document.config\\toml_array_nelem"
+        call :[]char "document.config\\toml_array_nelem"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "arr"
@@ -42,10 +42,10 @@ C99Help_documents_tomlc99:
     ---
     Examples:
         usage:
-            const: arr :@document\config\tomlc99\toml_array_t
+            const: arr :@document.config\tomlc99\toml_array_t
             return: int
             run:
-                return: document\config\toml_array_nelem(arr)
+                return: document.config\toml_array_nelem(arr)
     ---
     Tests:
         file :[]char "documents_tomlc99.help.lm2"
@@ -55,10 +55,10 @@ C99Help_documents_tomlc99:
         result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         oracle :[]char "Count the three elements in values = [1, 2, 3]."
         behavior:
-            const: arr :@document\config\tomlc99\toml_array_t
+            const: arr :@document.config\tomlc99\toml_array_t
             return: int
             check:
-                const: input00_00 :@document\config\tomlc99\toml_array_t arr
+                const: input00_00 :@document.config\tomlc99\toml_array_t arr
                 actual00 :int C99Help_documents_tomlc99\Examples\usage\run(input00_00)
                 if: actual00 != (3)
                     return: 0

@@ -9,10 +9,10 @@
 
 ```lm2
 HttpSeries:
-    parser :@net\http\llhttp\llhttp_t
+    parser :@net.http\llhttp\llhttp_t
     return: uint8_t
     run:
-        return: net\http\llhttp\llhttp_get_http_major(parser)
+        return: net.http\llhttp\llhttp_get_http_major(parser)
 ```
 
 Получим 1. Чтобы отличить 1.1 от 1.0, понадобится ещё и младший номер.
@@ -61,7 +61,7 @@ int llhttp__internal_execute ( llhttp__internal_t * s , const char * p , const c
 **Форма вызова [`llhttp__internal_execute`](../net.lm2#L18124):**
 
 ```lm2
-net\http\llhttp\llhttp__internal_execute(input_s input_p input_endp)
+net.http\llhttp\llhttp__internal_execute(input_s input_p input_endp)
 ```
 
 **Реализация C:** [llhttp.c:10162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fllhttp.c&lang=ru#line-10162)
@@ -91,7 +91,7 @@ int llhttp__internal_init ( llhttp__internal_t * s )
 **Форма вызова [`llhttp__internal_init`](../net.lm2#L18330):**
 
 ```lm2
-net\http\llhttp\llhttp__internal_init(input_s)
+net.http\llhttp\llhttp__internal_init(input_s)
 ```
 
 **Реализация C:** [llhttp.c:1214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fllhttp.c&lang=ru#line-1214)
@@ -121,7 +121,7 @@ LLHTTP_EXPORT llhttp_t * llhttp_alloc ( llhttp_type_t type )
 **Форма вызова [`llhttp_alloc`](../net.lm2#L18110):**
 
 ```lm2
-net\http\llhttp\llhttp_alloc(input_type)
+net.http\llhttp\llhttp_alloc(input_type)
 ```
 
 **Реализация C:** [api.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-71)
@@ -153,7 +153,7 @@ LLHTTP_EXPORT const char * llhttp_errno_name ( llhttp_errno_t err )
 **Форма вызова [`llhttp_errno_name`](../net.lm2#L18078):**
 
 ```lm2
-net\http\llhttp\llhttp_errno_name(input_err)
+net.http\llhttp\llhttp_errno_name(input_err)
 ```
 
 **Реализация C:** [api.c:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-208)
@@ -187,7 +187,7 @@ LLHTTP_EXPORT llhttp_errno_t llhttp_execute ( llhttp_t * parser , const char * d
 **Форма вызова [`llhttp_execute`](../net.lm2#L18154):**
 
 ```lm2
-net\http\llhttp\llhttp_execute(input_parser input_data input_len)
+net.http\llhttp\llhttp_execute(input_parser input_data input_len)
 ```
 
 <details>
@@ -224,19 +224,19 @@ HttpRequestInPieces:
         []char:
             first := "GET /status HTTP/1.1\r\nHo"
             second := "st: localhost\r\n\r\n"
-        parser :net\http\llhttp\llhttp_t
-        settings :net\http\llhttp\llhttp_settings_t
-        net\http\llhttp_settings_init(@settings)
-        net\http\llhttp_init(@parser LlhttpNative\HTTP_REQUEST() @settings)
-        if: net\http\llhttp_execute(@parser @first[0] length(first)) != LlhttpNative\HPE_OK()
+        parser :net.http\llhttp\llhttp_t
+        settings :net.http\llhttp\llhttp_settings_t
+        net.http\llhttp_settings_init(@settings)
+        net.http\llhttp_init(@parser LlhttpNative\HTTP_REQUEST() @settings)
+        if: net.http\llhttp_execute(@parser @first[0] length(first)) != LlhttpNative\HPE_OK()
             return: 1
-        if: net\http\llhttp_execute(@parser @second[0] length(second)) != LlhttpNative\HPE_OK()
+        if: net.http\llhttp_execute(@parser @second[0] length(second)) != LlhttpNative\HPE_OK()
             return: 1
-        if: net\http\llhttp_get_method(@parser) != LlhttpNative\HTTP_GET()
+        if: net.http\llhttp_get_method(@parser) != LlhttpNative\HTTP_GET()
             return: 1
-        if: net\http\llhttp_get_http_major(@parser) != 1 || net\http\llhttp_get_http_minor(@parser) != 1
+        if: net.http\llhttp_get_http_major(@parser) != 1 || net.http\llhttp_get_http_minor(@parser) != 1
             return: 1
-        if: net\http\llhttp_finish(@parser) != LlhttpNative\HPE_OK()
+        if: net.http\llhttp_finish(@parser) != LlhttpNative\HPE_OK()
             return: 1
         Standard\puts("http-request-in-pieces: ok")
         return: 0
@@ -269,7 +269,7 @@ LLHTTP_EXPORT llhttp_errno_t llhttp_finish ( llhttp_t * parser )
 **Форма вызова [`llhttp_finish`](../net.lm2#L18364):**
 
 ```lm2
-net\http\llhttp\llhttp_finish(input_parser)
+net.http\llhttp\llhttp_finish(input_parser)
 ```
 
 <a id="worked-capi_9dded0483d0a4c93"></a>
@@ -279,10 +279,10 @@ net\http\llhttp\llhttp_finish(input_parser)
 
 ```lm2
 ReadLlhttpFinish:
-    parser :@net\http\llhttp\llhttp_t
-    return: net\http\llhttp\llhttp_errno_t
+    parser :@net.http\llhttp\llhttp_t
+    return: net.http\llhttp\llhttp_errno_t
     run:
-        return: net\http\llhttp\llhttp_finish(parser)
+        return: net.http\llhttp\llhttp_finish(parser)
 ```
 
 При вызове `run` получим значение типа `llhttp_errno_t`. Его можно передать следующему методу с таким же типом входа.
@@ -319,7 +319,7 @@ LLHTTP_EXPORT void llhttp_free ( llhttp_t * parser )
 **Форма вызова [`llhttp_free`](../net.lm2#L18408):**
 
 ```lm2
-net\http\llhttp\llhttp_free(input_parser)
+net.http\llhttp\llhttp_free(input_parser)
 ```
 
 **Реализация C:** [api.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-77)
@@ -351,7 +351,7 @@ LLHTTP_EXPORT llhttp_errno_t llhttp_get_errno ( const llhttp_t * parser )
 **Форма вызова [`llhttp_get_errno`](../net.lm2#L18319):**
 
 ```lm2
-net\http\llhttp\llhttp_get_errno(input_parser)
+net.http\llhttp\llhttp_get_errno(input_parser)
 ```
 
 <a id="worked-capi_8c3ca10bcbee7957"></a>
@@ -361,10 +361,10 @@ net\http\llhttp\llhttp_get_errno(input_parser)
 
 ```lm2
 ReadLlhttpGetErrno:
-    const: parser :@net\http\llhttp\llhttp_t
-    return: net\http\llhttp\llhttp_errno_t
+    const: parser :@net.http\llhttp\llhttp_t
+    return: net.http\llhttp\llhttp_errno_t
     run:
-        return: net\http\llhttp\llhttp_get_errno(parser)
+        return: net.http\llhttp\llhttp_get_errno(parser)
 ```
 
 При вызове `run` получим значение типа `llhttp_errno_t`. Его можно передать следующему методу с таким же типом входа.
@@ -391,20 +391,20 @@ HttpInvalidLength:
         []char:
             bad := "POST / HTTP/1.1\r\nHost: local\r\nContent-Length: cats\r\n\r\n"
             good := "GET / HTTP/1.1\r\nHost: local\r\n\r\n"
-        parser :net\http\llhttp\llhttp_t
-        settings :net\http\llhttp\llhttp_settings_t
-        net\http\llhttp_settings_init(@settings)
-        net\http\llhttp_init(@parser LlhttpNative\HTTP_REQUEST() @settings)
-        if: net\http\llhttp_execute(@parser @bad[0] length(bad)) != LlhttpNative\HPE_INVALID_CONTENT_LENGTH()
+        parser :net.http\llhttp\llhttp_t
+        settings :net.http\llhttp\llhttp_settings_t
+        net.http\llhttp_settings_init(@settings)
+        net.http\llhttp_init(@parser LlhttpNative\HTTP_REQUEST() @settings)
+        if: net.http\llhttp_execute(@parser @bad[0] length(bad)) != LlhttpNative\HPE_INVALID_CONTENT_LENGTH()
             return: 1
-        if: net\http\llhttp_get_errno(@parser) != LlhttpNative\HPE_INVALID_CONTENT_LENGTH()
+        if: net.http\llhttp_get_errno(@parser) != LlhttpNative\HPE_INVALID_CONTENT_LENGTH()
             return: 1
-        if: net\http\llhttp_get_error_reason(@parser) = 0
+        if: net.http\llhttp_get_error_reason(@parser) = 0
             return: 1
-        net\http\llhttp_reset(@parser)
-        if: net\http\llhttp_execute(@parser @good[0] length(good)) != LlhttpNative\HPE_OK()
+        net.http\llhttp_reset(@parser)
+        if: net.http\llhttp_execute(@parser @good[0] length(good)) != LlhttpNative\HPE_OK()
             return: 1
-        if: net\http\llhttp_get_errno(@parser) != LlhttpNative\HPE_OK() || net\http\llhttp_finish(@parser) != LlhttpNative\HPE_OK()
+        if: net.http\llhttp_get_errno(@parser) != LlhttpNative\HPE_OK() || net.http\llhttp_finish(@parser) != LlhttpNative\HPE_OK()
             return: 1
         Standard\puts("http-invalid-length: ok")
         return: 0
@@ -437,7 +437,7 @@ LLHTTP_EXPORT const char * llhttp_get_error_pos ( const llhttp_t * parser )
 **Форма вызова [`llhttp_get_error_pos`](../net.lm2#L18282):**
 
 ```lm2
-net\http\llhttp\llhttp_get_error_pos(input_parser)
+net.http\llhttp\llhttp_get_error_pos(input_parser)
 ```
 
 <details>
@@ -476,7 +476,7 @@ LLHTTP_EXPORT const char * llhttp_get_error_reason ( const llhttp_t * parser )
 **Форма вызова [`llhttp_get_error_reason`](../net.lm2#L18289):**
 
 ```lm2
-net\http\llhttp\llhttp_get_error_reason(input_parser)
+net.http\llhttp\llhttp_get_error_reason(input_parser)
 ```
 
 <details>
@@ -513,7 +513,7 @@ LLHTTP_EXPORT uint8_t llhttp_get_http_major ( llhttp_t * parser )
 **Форма вызова [`llhttp_get_http_major`](../net.lm2#L18374):**
 
 ```lm2
-net\http\llhttp\llhttp_get_http_major(input_parser)
+net.http\llhttp\llhttp_get_http_major(input_parser)
 ```
 
 **Реализация C:** [api.c:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-89)
@@ -543,7 +543,7 @@ LLHTTP_EXPORT uint8_t llhttp_get_http_minor ( llhttp_t * parser )
 **Форма вызова [`llhttp_get_http_minor`](../net.lm2#L18380):**
 
 ```lm2
-net\http\llhttp\llhttp_get_http_minor(input_parser)
+net.http\llhttp\llhttp_get_http_minor(input_parser)
 ```
 
 **Реализация C:** [api.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-93)
@@ -573,7 +573,7 @@ LLHTTP_EXPORT uint8_t llhttp_get_method ( llhttp_t * parser )
 **Форма вызова [`llhttp_get_method`](../net.lm2#L18386):**
 
 ```lm2
-net\http\llhttp\llhttp_get_method(input_parser)
+net.http\llhttp\llhttp_get_method(input_parser)
 ```
 
 **Реализация C:** [api.c:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-97)
@@ -603,7 +603,7 @@ LLHTTP_EXPORT int llhttp_get_status_code ( llhttp_t * parser )
 **Форма вызова [`llhttp_get_status_code`](../net.lm2#L18352):**
 
 ```lm2
-net\http\llhttp\llhttp_get_status_code(input_parser)
+net.http\llhttp\llhttp_get_status_code(input_parser)
 ```
 
 **Реализация C:** [api.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-101)
@@ -626,25 +626,25 @@ HttpChunkedResponse:
     return: int
     run:
         message :[]char "HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n4\r\nWiki\r\n5\r\npedia\r\n0\r\n\r\n"
-        parser :net\http\llhttp\llhttp_t
-        settings :net\http\llhttp\llhttp_settings_t
-        net\http\llhttp_settings_init(@settings)
-        net\http\llhttp_init(@parser LlhttpNative\HTTP_RESPONSE() @settings)
+        parser :net.http\llhttp\llhttp_t
+        settings :net.http\llhttp\llhttp_settings_t
+        net.http\llhttp_settings_init(@settings)
+        net.http\llhttp_init(@parser LlhttpNative\HTTP_RESPONSE() @settings)
         size_t:
             count := length(message)
             i := 0
         while: i < count
-            if: net\http\llhttp_execute(@parser @message[i] 1) != LlhttpNative\HPE_OK()
+            if: net.http\llhttp_execute(@parser @message[i] 1) != LlhttpNative\HPE_OK()
                 return: 1
             i += 1
-        if: net\http\llhttp_get_status_code(@parser) != 200
+        if: net.http\llhttp_get_status_code(@parser) != 200
             return: 1
         following :[]char "HTTP/1.1 204 No Content\r\n\r\n"
-        if: net\http\llhttp_execute(@parser @following[0] length(following)) != LlhttpNative\HPE_OK()
+        if: net.http\llhttp_execute(@parser @following[0] length(following)) != LlhttpNative\HPE_OK()
             return: 1
-        if: net\http\llhttp_get_status_code(@parser) != 204
+        if: net.http\llhttp_get_status_code(@parser) != 204
             return: 1
-        if: net\http\llhttp_finish(@parser) != LlhttpNative\HPE_OK()
+        if: net.http\llhttp_finish(@parser) != LlhttpNative\HPE_OK()
             return: 1
         Standard\puts("http-chunked-response: ok")
         return: 0
@@ -677,7 +677,7 @@ LLHTTP_EXPORT uint8_t llhttp_get_type ( llhttp_t * parser )
 **Форма вызова [`llhttp_get_type`](../net.lm2#L18393):**
 
 ```lm2
-net\http\llhttp\llhttp_get_type(input_parser)
+net.http\llhttp\llhttp_get_type(input_parser)
 ```
 
 <a id="worked-capi_a7b3dc8ff7a08572"></a>
@@ -686,7 +686,7 @@ net\http\llhttp\llhttp_get_type(input_parser)
 Сверим ответ `llhttp_get_type` с контрольным значением `expected` того же типа.
 
 ```lm2
-observed :uint8_t net\http\llhttp\llhttp_get_type(parser)
+observed :uint8_t net.http\llhttp\llhttp_get_type(parser)
 matches :int (observed = expected)
 ```
 
@@ -719,7 +719,7 @@ LLHTTP_EXPORT uint8_t llhttp_get_upgrade ( llhttp_t * parser )
 **Форма вызова [`llhttp_get_upgrade`](../net.lm2#L18399):**
 
 ```lm2
-net\http\llhttp\llhttp_get_upgrade(input_parser)
+net.http\llhttp\llhttp_get_upgrade(input_parser)
 ```
 
 **Реализация C:** [api.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-105)
@@ -751,7 +751,7 @@ LLHTTP_EXPORT void llhttp_init ( llhttp_t * parser , llhttp_type_t type , const 
 **Форма вызова [`llhttp_init`](../net.lm2#L18269):**
 
 ```lm2
-net\http\llhttp\llhttp_init(input_parser input_type input_settings)
+net.http\llhttp\llhttp_init(input_parser input_type input_settings)
 ```
 
 <details>
@@ -790,7 +790,7 @@ LLHTTP_EXPORT int llhttp_message_needs_eof ( const llhttp_t * parser )
 **Форма вызова [`llhttp_message_needs_eof`](../net.lm2#L18301):**
 
 ```lm2
-net\http\llhttp\llhttp_message_needs_eof(input_parser)
+net.http\llhttp\llhttp_message_needs_eof(input_parser)
 ```
 
 **Реализация C:** [http.c:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fhttp.c&lang=ru#line-129)
@@ -822,7 +822,7 @@ LLHTTP_EXPORT const char * llhttp_method_name ( llhttp_method_t method )
 **Форма вызова [`llhttp_method_name`](../net.lm2#L18089):**
 
 ```lm2
-net\http\llhttp\llhttp_method_name(input_method)
+net.http\llhttp\llhttp_method_name(input_method)
 ```
 
 <a id="worked-capi_ce7f75bb3e5c46ef"></a>
@@ -831,7 +831,7 @@ net\http\llhttp\llhttp_method_name(input_method)
 Сохраним адрес, возвращённый `llhttp_method_name`, и проверим его перед обращением к данным.
 
 ```lm2
-const: address :@char net\http\llhttp\llhttp_method_name(method)
+const: address :@char net.http\llhttp\llhttp_method_name(method)
 hasAddress :int (address != 0)
 ```
 
@@ -864,7 +864,7 @@ LLHTTP_EXPORT void llhttp_pause ( llhttp_t * parser )
 **Форма вызова [`llhttp_pause`](../net.lm2#L18415):**
 
 ```lm2
-net\http\llhttp\llhttp_pause(input_parser)
+net.http\llhttp\llhttp_pause(input_parser)
 ```
 
 <details>
@@ -901,7 +901,7 @@ LLHTTP_EXPORT void llhttp_reset ( llhttp_t * parser )
 **Форма вызова [`llhttp_reset`](../net.lm2#L18423):**
 
 ```lm2
-net\http\llhttp\llhttp_reset(input_parser)
+net.http\llhttp\llhttp_reset(input_parser)
 ```
 
 <a id="worked-capi_131c4ec415023bfc"></a>
@@ -911,7 +911,7 @@ net\http\llhttp\llhttp_reset(input_parser)
 
 ```lm2
 if: settingsChanged
-    net\http\llhttp\llhttp_reset(parser)
+    net.http\llhttp\llhttp_reset(parser)
     settingsChanged := 0
 ```
 
@@ -944,7 +944,7 @@ LLHTTP_EXPORT void llhttp_resume ( llhttp_t * parser )
 **Форма вызова [`llhttp_resume`](../net.lm2#L18431):**
 
 ```lm2
-net\http\llhttp\llhttp_resume(input_parser)
+net.http\llhttp\llhttp_resume(input_parser)
 ```
 
 <details>
@@ -981,7 +981,7 @@ LLHTTP_EXPORT void llhttp_resume_after_upgrade ( llhttp_t * parser )
 **Форма вызова [`llhttp_resume_after_upgrade`](../net.lm2#L18439):**
 
 ```lm2
-net\http\llhttp\llhttp_resume_after_upgrade(input_parser)
+net.http\llhttp\llhttp_resume_after_upgrade(input_parser)
 ```
 
 <details>
@@ -1019,7 +1019,7 @@ LLHTTP_EXPORT void llhttp_set_error_reason ( llhttp_t * parser , const char * re
 **Форма вызова [`llhttp_set_error_reason`](../net.lm2#L18138):**
 
 ```lm2
-net\http\llhttp\llhttp_set_error_reason(input_parser input_reason)
+net.http\llhttp\llhttp_set_error_reason(input_parser input_reason)
 ```
 
 <details>
@@ -1057,7 +1057,7 @@ LLHTTP_EXPORT void llhttp_set_lenient_chunked_length ( llhttp_t * parser , int e
 **Форма вызова [`llhttp_set_lenient_chunked_length`](../net.lm2#L18168):**
 
 ```lm2
-net\http\llhttp\llhttp_set_lenient_chunked_length(input_parser input_enabled)
+net.http\llhttp\llhttp_set_lenient_chunked_length(input_parser input_enabled)
 ```
 
 <details>
@@ -1097,7 +1097,7 @@ LLHTTP_EXPORT void llhttp_set_lenient_data_after_close ( llhttp_t * parser , int
 **Форма вызова [`llhttp_set_lenient_data_after_close`](../net.lm2#L18176):**
 
 ```lm2
-net\http\llhttp\llhttp_set_lenient_data_after_close(input_parser input_enabled)
+net.http\llhttp\llhttp_set_lenient_data_after_close(input_parser input_enabled)
 ```
 
 <details>
@@ -1138,7 +1138,7 @@ LLHTTP_EXPORT void llhttp_set_lenient_header_value_relaxed ( llhttp_t * parser ,
 **Форма вызова [`llhttp_set_lenient_header_value_relaxed`](../net.lm2#L18185):**
 
 ```lm2
-net\http\llhttp\llhttp_set_lenient_header_value_relaxed(input_parser input_enabled)
+net.http\llhttp\llhttp_set_lenient_header_value_relaxed(input_parser input_enabled)
 ```
 
 <details>
@@ -1181,7 +1181,7 @@ LLHTTP_EXPORT void llhttp_set_lenient_headers ( llhttp_t * parser , int enabled 
 **Форма вызова [`llhttp_set_lenient_headers`](../net.lm2#L18193):**
 
 ```lm2
-net\http\llhttp\llhttp_set_lenient_headers(input_parser input_enabled)
+net.http\llhttp\llhttp_set_lenient_headers(input_parser input_enabled)
 ```
 
 <details>
@@ -1221,7 +1221,7 @@ LLHTTP_EXPORT void llhttp_set_lenient_keep_alive ( llhttp_t * parser , int enabl
 **Форма вызова [`llhttp_set_lenient_keep_alive`](../net.lm2#L18201):**
 
 ```lm2
-net\http\llhttp\llhttp_set_lenient_keep_alive(input_parser input_enabled)
+net.http\llhttp\llhttp_set_lenient_keep_alive(input_parser input_enabled)
 ```
 
 <details>
@@ -1261,7 +1261,7 @@ LLHTTP_EXPORT void llhttp_set_lenient_optional_cr_before_lf ( llhttp_t * parser 
 **Форма вызова [`llhttp_set_lenient_optional_cr_before_lf`](../net.lm2#L18210):**
 
 ```lm2
-net\http\llhttp\llhttp_set_lenient_optional_cr_before_lf(input_parser input_enabled)
+net.http\llhttp\llhttp_set_lenient_optional_cr_before_lf(input_parser input_enabled)
 ```
 
 <details>
@@ -1302,7 +1302,7 @@ LLHTTP_EXPORT void llhttp_set_lenient_optional_crlf_after_chunk ( llhttp_t * par
 **Форма вызова [`llhttp_set_lenient_optional_crlf_after_chunk`](../net.lm2#L18219):**
 
 ```lm2
-net\http\llhttp\llhttp_set_lenient_optional_crlf_after_chunk(input_parser input_enabled)
+net.http\llhttp\llhttp_set_lenient_optional_crlf_after_chunk(input_parser input_enabled)
 ```
 
 <details>
@@ -1343,7 +1343,7 @@ LLHTTP_EXPORT void llhttp_set_lenient_optional_lf_after_cr ( llhttp_t * parser ,
 **Форма вызова [`llhttp_set_lenient_optional_lf_after_cr`](../net.lm2#L18228):**
 
 ```lm2
-net\http\llhttp\llhttp_set_lenient_optional_lf_after_cr(input_parser input_enabled)
+net.http\llhttp\llhttp_set_lenient_optional_lf_after_cr(input_parser input_enabled)
 ```
 
 <details>
@@ -1384,7 +1384,7 @@ LLHTTP_EXPORT void llhttp_set_lenient_spaces_after_chunk_size ( llhttp_t * parse
 **Форма вызова [`llhttp_set_lenient_spaces_after_chunk_size`](../net.lm2#L18237):**
 
 ```lm2
-net\http\llhttp\llhttp_set_lenient_spaces_after_chunk_size(input_parser input_enabled)
+net.http\llhttp\llhttp_set_lenient_spaces_after_chunk_size(input_parser input_enabled)
 ```
 
 <a id="worked-capi_f59ed200d23fba79"></a>
@@ -1394,7 +1394,7 @@ net\http\llhttp\llhttp_set_lenient_spaces_after_chunk_size(input_parser input_en
 
 ```lm2
 if: settingsChanged
-    net\http\llhttp\llhttp_set_lenient_spaces_after_chunk_size(parser enabled)
+    net.http\llhttp\llhttp_set_lenient_spaces_after_chunk_size(parser enabled)
     settingsChanged := 0
 ```
 
@@ -1438,7 +1438,7 @@ LLHTTP_EXPORT void llhttp_set_lenient_transfer_encoding ( llhttp_t * parser , in
 **Форма вызова [`llhttp_set_lenient_transfer_encoding`](../net.lm2#L18245):**
 
 ```lm2
-net\http\llhttp\llhttp_set_lenient_transfer_encoding(input_parser input_enabled)
+net.http\llhttp\llhttp_set_lenient_transfer_encoding(input_parser input_enabled)
 ```
 
 <details>
@@ -1480,7 +1480,7 @@ LLHTTP_EXPORT void llhttp_set_lenient_version ( llhttp_t * parser , int enabled 
 **Форма вызова [`llhttp_set_lenient_version`](../net.lm2#L18253):**
 
 ```lm2
-net\http\llhttp\llhttp_set_lenient_version(input_parser input_enabled)
+net.http\llhttp\llhttp_set_lenient_version(input_parser input_enabled)
 ```
 
 <a id="worked-capi_7b71ad9fa2ab275f"></a>
@@ -1490,7 +1490,7 @@ net\http\llhttp\llhttp_set_lenient_version(input_parser input_enabled)
 
 ```lm2
 if: settingsChanged
-    net\http\llhttp\llhttp_set_lenient_version(parser enabled)
+    net.http\llhttp\llhttp_set_lenient_version(parser enabled)
     settingsChanged := 0
 ```
 
@@ -1533,7 +1533,7 @@ LLHTTP_EXPORT void llhttp_settings_init ( llhttp_settings_t * settings )
 **Форма вызова [`llhttp_settings_init`](../net.lm2#L18341):**
 
 ```lm2
-net\http\llhttp\llhttp_settings_init(input_settings)
+net.http\llhttp\llhttp_settings_init(input_settings)
 ```
 
 **Реализация C:** [api.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-130)
@@ -1565,7 +1565,7 @@ LLHTTP_EXPORT int llhttp_should_keep_alive ( const llhttp_t * parser )
 **Форма вызова [`llhttp_should_keep_alive`](../net.lm2#L18308):**
 
 ```lm2
-net\http\llhttp\llhttp_should_keep_alive(input_parser)
+net.http\llhttp\llhttp_should_keep_alive(input_parser)
 ```
 
 **Реализация C:** [http.c:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fhttp.c&lang=ru#line-156)
@@ -1597,7 +1597,7 @@ LLHTTP_EXPORT const char * llhttp_status_name ( llhttp_status_t status )
 **Форма вызова [`llhttp_status_name`](../net.lm2#L18100):**
 
 ```lm2
-net\http\llhttp\llhttp_status_name(input_status)
+net.http\llhttp\llhttp_status_name(input_status)
 ```
 
 **Реализация C:** [api.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-227)

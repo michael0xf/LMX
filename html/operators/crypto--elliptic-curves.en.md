@@ -28,12 +28,12 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 | `p`, `q`, `r` | Encoded Ristretto255 points are 32 bytes; add/sub reads p/q and writes r, while is_valid_point checks p. |
 | `x`, `y`, `z`, `s`, `comp`, `recip`, `neg` | A scalar is 32 bytes; reduce takes 64 bytes and writes 32. Arithmetic and unary scalar functions use a separate output buffer. |
 
-- [`crypto\crypto_core_ristretto255_add`](../../docs/core_catalog/bindings/crypto.lm2#L3795)
+- [`crypto.crypto_core_ristretto255_add`](../../docs/core_catalog/bindings/crypto.lm2#L3795)
 
   **Call shape [`crypto_core_ristretto255_add`](../../docs/core_catalog/bindings/crypto.lm2#L3795):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_add(input_r input_p input_q)
+  crypto.libsodium\crypto_core_ristretto255_add(input_r input_p input_q)
   ```
 
   **C implementation:** [core_ristretto255.c:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=en#line-23)
@@ -46,12 +46,12 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_core_ristretto255_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6860)
+- [`crypto.crypto_core_ristretto255_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6860)
 
   **Call shape [`crypto_core_ristretto255_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6860):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_bytes()
+  crypto.libsodium\crypto_core_ristretto255_bytes()
   ```
 
   **C implementation:** [core_ristretto255.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=en#line-135)
@@ -64,12 +64,12 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_core_ristretto255_is_valid_point`](../../docs/core_catalog/bindings/crypto.lm2#L2172)
+- [`crypto.crypto_core_ristretto255_is_valid_point`](../../docs/core_catalog/bindings/crypto.lm2#L2172)
 
   **Call shape [`crypto_core_ristretto255_is_valid_point`](../../docs/core_catalog/bindings/crypto.lm2#L2172):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_is_valid_point(input_p)
+  crypto.libsodium\crypto_core_ristretto255_is_valid_point(input_p)
   ```
 
   <a id="worked-capi_a1428480f3d53039"></a>
@@ -78,7 +78,7 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
   Record the answer from `crypto_core_ristretto255_is_valid_point` and count true results.
 
   ```lm2
-  int: matches := 0, flag := crypto\libsodium\crypto_core_ristretto255_is_valid_point(p)
+  int: matches := 0, flag := crypto.libsodium\crypto_core_ristretto255_is_valid_point(p)
   if: flag
       matches += 1
   ```
@@ -95,12 +95,12 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_core_ristretto255_nonreducedscalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6870)
+- [`crypto.crypto_core_ristretto255_nonreducedscalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6870)
 
   **Call shape [`crypto_core_ristretto255_nonreducedscalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6870):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_nonreducedscalarbytes()
+  crypto.libsodium\crypto_core_ristretto255_nonreducedscalarbytes()
   ```
 
   **C implementation:** [core_ristretto255.c:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=en#line-141)
@@ -113,12 +113,12 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_core_ristretto255_random`](../../docs/core_catalog/bindings/crypto.lm2#L8275)
+- [`crypto.crypto_core_ristretto255_random`](../../docs/core_catalog/bindings/crypto.lm2#L8275)
 
   **Call shape [`crypto_core_ristretto255_random`](../../docs/core_catalog/bindings/crypto.lm2#L8275):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_random(input_p)
+  crypto.libsodium\crypto_core_ristretto255_random(input_p)
   ```
 
   **C implementation:** [core_ristretto255.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=en#line-71)
@@ -131,12 +131,12 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
   [Explore: Where keys come from and why security needs special randomness](../read.html?doc=html/reading/keys-randomness.en.md&lang=en)
 
-- [`crypto\crypto_core_ristretto255_scalar_add`](../../docs/core_catalog/bindings/crypto.lm2#L3847)
+- [`crypto.crypto_core_ristretto255_scalar_add`](../../docs/core_catalog/bindings/crypto.lm2#L3847)
 
   **Call shape [`crypto_core_ristretto255_scalar_add`](../../docs/core_catalog/bindings/crypto.lm2#L3847):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_scalar_add(input_z input_x input_y)
+  crypto.libsodium\crypto_core_ristretto255_scalar_add(input_z input_x input_y)
   ```
 
   **C implementation:** [core_ristretto255.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=en#line-107)
@@ -149,12 +149,12 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_core_ristretto255_scalar_complement`](../../docs/core_catalog/bindings/crypto.lm2#L3507)
+- [`crypto.crypto_core_ristretto255_scalar_complement`](../../docs/core_catalog/bindings/crypto.lm2#L3507)
 
   **Call shape [`crypto_core_ristretto255_scalar_complement`](../../docs/core_catalog/bindings/crypto.lm2#L3507):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_scalar_complement(input_comp input_s)
+  crypto.libsodium\crypto_core_ristretto255_scalar_complement(input_comp input_s)
   ```
 
   **C implementation:** [core_ristretto255.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=en#line-100)
@@ -167,12 +167,12 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_core_ristretto255_scalar_invert`](../../docs/core_catalog/bindings/crypto.lm2#L3639)
+- [`crypto.crypto_core_ristretto255_scalar_invert`](../../docs/core_catalog/bindings/crypto.lm2#L3639)
 
   **Call shape [`crypto_core_ristretto255_scalar_invert`](../../docs/core_catalog/bindings/crypto.lm2#L3639):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_scalar_invert(input_recip input_s)
+  crypto.libsodium\crypto_core_ristretto255_scalar_invert(input_recip input_s)
   ```
 
   **C implementation:** [core_ristretto255.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=en#line-86)
@@ -185,12 +185,12 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_core_ristretto255_scalar_mul`](../../docs/core_catalog/bindings/crypto.lm2#L3854)
+- [`crypto.crypto_core_ristretto255_scalar_mul`](../../docs/core_catalog/bindings/crypto.lm2#L3854)
 
   **Call shape [`crypto_core_ristretto255_scalar_mul`](../../docs/core_catalog/bindings/crypto.lm2#L3854):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_scalar_mul(input_z input_x input_y)
+  crypto.libsodium\crypto_core_ristretto255_scalar_mul(input_z input_x input_y)
   ```
 
   **C implementation:** [core_ristretto255.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=en#line-121)
@@ -203,12 +203,12 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_core_ristretto255_scalar_negate`](../../docs/core_catalog/bindings/crypto.lm2#L3545)
+- [`crypto.crypto_core_ristretto255_scalar_negate`](../../docs/core_catalog/bindings/crypto.lm2#L3545)
 
   **Call shape [`crypto_core_ristretto255_scalar_negate`](../../docs/core_catalog/bindings/crypto.lm2#L3545):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_scalar_negate(input_neg input_s)
+  crypto.libsodium\crypto_core_ristretto255_scalar_negate(input_neg input_s)
   ```
 
   **C implementation:** [core_ristretto255.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=en#line-93)
@@ -221,12 +221,12 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_core_ristretto255_scalar_random`](../../docs/core_catalog/bindings/crypto.lm2#L8341)
+- [`crypto.crypto_core_ristretto255_scalar_random`](../../docs/core_catalog/bindings/crypto.lm2#L8341)
 
   **Call shape [`crypto_core_ristretto255_scalar_random`](../../docs/core_catalog/bindings/crypto.lm2#L8341):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_scalar_random(input_r)
+  crypto.libsodium\crypto_core_ristretto255_scalar_random(input_r)
   ```
 
   **C implementation:** [core_ristretto255.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=en#line-80)
@@ -239,14 +239,14 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
   [Explore: Where keys come from and why security needs special randomness](../read.html?doc=html/reading/keys-randomness.en.md&lang=en)
 
-- [`crypto\crypto_core_ristretto255_scalar_reduce`](../../docs/core_catalog/bindings/crypto.lm2#L3657)
+- [`crypto.crypto_core_ristretto255_scalar_reduce`](../../docs/core_catalog/bindings/crypto.lm2#L3657)
 
   The interval `s` is sampled from should be at least 317 bits to ensure almost uniformity of `r` over `L`.
 
   **Call shape [`crypto_core_ristretto255_scalar_reduce`](../../docs/core_catalog/bindings/crypto.lm2#L3657):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_scalar_reduce(input_r input_s)
+  crypto.libsodium\crypto_core_ristretto255_scalar_reduce(input_r input_s)
   ```
 
   **C implementation:** [core_ristretto255.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=en#line-128)
@@ -259,12 +259,12 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_core_ristretto255_scalar_sub`](../../docs/core_catalog/bindings/crypto.lm2#L3861)
+- [`crypto.crypto_core_ristretto255_scalar_sub`](../../docs/core_catalog/bindings/crypto.lm2#L3861)
 
   **Call shape [`crypto_core_ristretto255_scalar_sub`](../../docs/core_catalog/bindings/crypto.lm2#L3861):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_scalar_sub(input_z input_x input_y)
+  crypto.libsodium\crypto_core_ristretto255_scalar_sub(input_z input_x input_y)
   ```
 
   **C implementation:** [core_ristretto255.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=en#line-114)
@@ -277,12 +277,12 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_core_ristretto255_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6875)
+- [`crypto.crypto_core_ristretto255_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6875)
 
   **Call shape [`crypto_core_ristretto255_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6875):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_scalarbytes()
+  crypto.libsodium\crypto_core_ristretto255_scalarbytes()
   ```
 
   **C implementation:** [core_ristretto255.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=en#line-153)
@@ -295,12 +295,12 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_core_ristretto255_sub`](../../docs/core_catalog/bindings/crypto.lm2#L3802)
+- [`crypto.crypto_core_ristretto255_sub`](../../docs/core_catalog/bindings/crypto.lm2#L3802)
 
   **Call shape [`crypto_core_ristretto255_sub`](../../docs/core_catalog/bindings/crypto.lm2#L3802):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_sub(input_r input_p input_q)
+  crypto.libsodium\crypto_core_ristretto255_sub(input_r input_p input_q)
   ```
 
   **C implementation:** [core_ristretto255.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=en#line-43)
@@ -313,12 +313,12 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_core_ristretto255_from_hash`](../../docs/core_catalog/bindings/crypto.lm2#L3587)
+- [`crypto.crypto_core_ristretto255_from_hash`](../../docs/core_catalog/bindings/crypto.lm2#L3587)
 
   **Call shape [`crypto_core_ristretto255_from_hash`](../../docs/core_catalog/bindings/crypto.lm2#L3587):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_from_hash(input_p input_r)
+  crypto.libsodium\crypto_core_ristretto255_from_hash(input_p input_r)
   ```
 
   **C implementation:** [core_ristretto255.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=en#line-63)
@@ -331,12 +331,12 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_core_ristretto255_hashbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6865)
+- [`crypto.crypto_core_ristretto255_hashbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6865)
 
   **Call shape [`crypto_core_ristretto255_hashbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6865):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_hashbytes()
+  crypto.libsodium\crypto_core_ristretto255_hashbytes()
   ```
 
   **C implementation:** [core_ristretto255.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=en#line-147)
@@ -364,14 +364,14 @@ Load group parameters, prepare a point or key and use the matching representatio
 | `pt`, `ctx`, `dst`, `src`, `radix`, `len`, `blen` | `pt` is the point to read, write, check or release; `ctx` is restart state. Group copying reads `src` and updates `dst`. `radix` selects the coordinate-string base; `len` bounds TLS input, and `blen` is output capacity, in bytes. |
 | `verbose` | A nonzero value enables self-test result output. |
 
-- [`crypto\crypto_elligator_key_pair`](../../docs/core_catalog/bindings/crypto.lm2#L26445)
+- [`crypto.crypto_elligator_key_pair`](../../docs/core_catalog/bindings/crypto.lm2#L26445)
 
   Easy to use key pair generation
 
   **Call shape [`crypto_elligator_key_pair`](../../docs/core_catalog/bindings/crypto.lm2#L26445):**
 
   ```lm2
-  crypto\monocypher\crypto_elligator_key_pair(input_hidden input_secret_key input_seed)
+  crypto.monocypher\crypto_elligator_key_pair(input_hidden input_secret_key input_seed)
   ```
 
   **C implementation:** [monocypher.c:2746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=en#line-2746)
@@ -384,12 +384,12 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_elligator_map`](../../docs/core_catalog/bindings/crypto.lm2#L26184)
+- [`crypto.crypto_elligator_map`](../../docs/core_catalog/bindings/crypto.lm2#L26184)
 
   **Call shape [`crypto_elligator_map`](../../docs/core_catalog/bindings/crypto.lm2#L26184):**
 
   ```lm2
-  crypto\monocypher\crypto_elligator_map(input_curve input_hidden)
+  crypto.monocypher\crypto_elligator_map(input_curve input_hidden)
   ```
 
   **C implementation:** [monocypher.c:2655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=en#line-2655)
@@ -402,12 +402,12 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_elligator_rev`](../../docs/core_catalog/bindings/crypto.lm2#L26323)
+- [`crypto.crypto_elligator_rev`](../../docs/core_catalog/bindings/crypto.lm2#L26323)
 
   **Call shape [`crypto_elligator_rev`](../../docs/core_catalog/bindings/crypto.lm2#L26323):**
 
   ```lm2
-  crypto\monocypher\crypto_elligator_rev(input_hidden input_curve input_tweak)
+  crypto.monocypher\crypto_elligator_rev(input_hidden input_curve input_tweak)
   ```
 
   **C implementation:** [monocypher.c:2715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=en#line-2715)
@@ -420,7 +420,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_ecc_group_from_psa`](../../docs/core_catalog/bindings/crypto.lm2#L11784)
+- [`crypto.mbedtls_ecc_group_from_psa`](../../docs/core_catalog/bindings/crypto.lm2#L11784)
 
   Convert an ECC curve identifier from the PSA encoding to Mbed TLS.
 
@@ -433,7 +433,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Call shape [`mbedtls_ecc_group_from_psa`](../../docs/core_catalog/bindings/crypto.lm2#L11784):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecc_group_from_psa(input_family input_bits)
+  crypto.mbedtls\mbedtls_ecc_group_from_psa(input_family input_bits)
   ```
 
   **C implementation:** [psa_util.c:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_util.c&lang=en#line-262)
@@ -446,7 +446,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecc_group_to_psa`](../../docs/core_catalog/bindings/crypto.lm2#L10891)
+- [`crypto.mbedtls_ecc_group_to_psa`](../../docs/core_catalog/bindings/crypto.lm2#L10891)
 
   Convert an ECC curve identifier from the Mbed TLS encoding to PSA.
 
@@ -459,7 +459,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Call shape [`mbedtls_ecc_group_to_psa`](../../docs/core_catalog/bindings/crypto.lm2#L10891):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecc_group_to_psa(input_grpid input_bits)
+  crypto.mbedtls\mbedtls_ecc_group_to_psa(input_grpid input_bits)
   ```
 
   **C implementation:** [psa_util.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_util.c&lang=en#line-189)
@@ -472,7 +472,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecp_check_budget`](../../docs/core_catalog/bindings/crypto.lm2#L12406)
+- [`crypto.mbedtls_ecp_check_budget`](../../docs/core_catalog/bindings/crypto.lm2#L12406)
 
   Internal; for restartable functions in other modules. Check and update basic ops budget.
 
@@ -482,7 +482,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Call shape [`mbedtls_ecp_check_budget`](../../docs/core_catalog/bindings/crypto.lm2#L12406):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_check_budget(input_grp input_rs_ctx input_ops)
+  crypto.mbedtls\mbedtls_ecp_check_budget(input_grp input_rs_ctx input_ops)
   ```
 
   <details>
@@ -502,7 +502,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecp_check_privkey`](../../docs/core_catalog/bindings/crypto.lm2#L12349)
+- [`crypto.mbedtls_ecp_check_privkey`](../../docs/core_catalog/bindings/crypto.lm2#L12349)
 
   This function checks that an `mbedtls_mpi` is a valid private key for this curve.
 
@@ -514,7 +514,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Call shape [`mbedtls_ecp_check_privkey`](../../docs/core_catalog/bindings/crypto.lm2#L12349):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_check_privkey(input_grp input_d)
+  crypto.mbedtls\mbedtls_ecp_check_privkey(input_grp input_d)
   ```
 
   <details>
@@ -539,7 +539,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecp_check_pub_priv`](../../docs/core_catalog/bindings/crypto.lm2#L12491)
+- [`crypto.mbedtls_ecp_check_pub_priv`](../../docs/core_catalog/bindings/crypto.lm2#L12491)
 
   This function checks that the keypair objects pub and `prv` have the same group and the same public point, and that the private key in prv is consistent with the public key.
 
@@ -551,7 +551,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Call shape [`mbedtls_ecp_check_pub_priv`](../../docs/core_catalog/bindings/crypto.lm2#L12491):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_check_pub_priv(input_pub input_prv input_f_rng input_p_rng)
+  crypto.mbedtls\mbedtls_ecp_check_pub_priv(input_pub input_prv input_f_rng input_p_rng)
   ```
 
   **C implementation:** [ecp.c:3357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=en#line-3357)
@@ -564,7 +564,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecp_check_pubkey`](../../docs/core_catalog/bindings/crypto.lm2#L12281)
+- [`crypto.mbedtls_ecp_check_pubkey`](../../docs/core_catalog/bindings/crypto.lm2#L12281)
 
   This function checks that a point is a valid public key on this curve.
 
@@ -576,7 +576,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Call shape [`mbedtls_ecp_check_pubkey`](../../docs/core_catalog/bindings/crypto.lm2#L12281):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_check_pubkey(input_grp input_pt)
+  crypto.mbedtls\mbedtls_ecp_check_pubkey(input_grp input_pt)
   ```
 
   <details>
@@ -609,7 +609,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecp_copy`](../../docs/core_catalog/bindings/crypto.lm2#L16295)
+- [`crypto.mbedtls_ecp_copy`](../../docs/core_catalog/bindings/crypto.lm2#L16295)
 
   This function copies the contents of point `Q` into point `P.`
 
@@ -620,7 +620,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Call shape [`mbedtls_ecp_copy`](../../docs/core_catalog/bindings/crypto.lm2#L16295):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_copy(input_P input_Q)
+  crypto.mbedtls\mbedtls_ecp_copy(input_P input_Q)
   ```
 
   <details>
@@ -640,7 +640,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecp_curve_info_from_grp_id`](../../docs/core_catalog/bindings/crypto.lm2#L10291)
+- [`crypto.mbedtls_ecp_curve_info_from_grp_id`](../../docs/core_catalog/bindings/crypto.lm2#L10291)
 
   This function retrieves curve information from an internal group identifier.
 
@@ -670,7 +670,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Call shape [`mbedtls_ecp_curve_info_from_grp_id`](../../docs/core_catalog/bindings/crypto.lm2#L10291):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_curve_info_from_grp_id(input_grp_id)
+  crypto.mbedtls\mbedtls_ecp_curve_info_from_grp_id(input_grp_id)
   ```
 
   <details>
@@ -690,7 +690,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecp_curve_info_from_name`](../../docs/core_catalog/bindings/crypto.lm2#L9952)
+- [`crypto.mbedtls_ecp_curve_info_from_name`](../../docs/core_catalog/bindings/crypto.lm2#L9952)
 
   This function retrieves curve information from a human-readable name.
 
@@ -700,7 +700,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Call shape [`mbedtls_ecp_curve_info_from_name`](../../docs/core_catalog/bindings/crypto.lm2#L9952):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_curve_info_from_name(input_name)
+  crypto.mbedtls\mbedtls_ecp_curve_info_from_name(input_name)
   ```
 
   <details>
@@ -720,7 +720,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecp_curve_info_from_tls_id`](../../docs/core_catalog/bindings/crypto.lm2#L22810)
+- [`crypto.mbedtls_ecp_curve_info_from_tls_id`](../../docs/core_catalog/bindings/crypto.lm2#L22810)
 
   This function retrieves curve information from a TLS NamedCurve value.
 
@@ -730,7 +730,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Call shape [`mbedtls_ecp_curve_info_from_tls_id`](../../docs/core_catalog/bindings/crypto.lm2#L22810):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_curve_info_from_tls_id(input_tls_id)
+  crypto.mbedtls\mbedtls_ecp_curve_info_from_tls_id(input_tls_id)
   ```
 
   <details>
@@ -750,7 +750,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecp_curve_list`](../../docs/core_catalog/bindings/crypto.lm2#L20883)
+- [`crypto.mbedtls_ecp_curve_list`](../../docs/core_catalog/bindings/crypto.lm2#L20883)
 
   This function retrieves the information defined in mbedtls_ecp_curve_info() for all supported curves.
 
@@ -759,7 +759,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Call shape [`mbedtls_ecp_curve_list`](../../docs/core_catalog/bindings/crypto.lm2#L20883):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_curve_list()
+  crypto.mbedtls\mbedtls_ecp_curve_list()
   ```
 
   <details>
@@ -785,7 +785,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecp_export`](../../docs/core_catalog/bindings/crypto.lm2#L12513)
+- [`crypto.mbedtls_ecp_export`](../../docs/core_catalog/bindings/crypto.lm2#L12513)
 
   This function exports generic key-pair parameters.
 
@@ -818,7 +818,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Call shape [`mbedtls_ecp_export`](../../docs/core_catalog/bindings/crypto.lm2#L12513):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_export(input_key input_grp input_d input_Q)
+  crypto.mbedtls\mbedtls_ecp_export(input_key input_grp input_d input_Q)
   ```
 
   <details>
@@ -845,7 +845,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecp_gen_key`](../../docs/core_catalog/bindings/crypto.lm2#L10875)
+- [`crypto.mbedtls_ecp_gen_key`](../../docs/core_catalog/bindings/crypto.lm2#L10875)
 
   This function generates an ECP key.
 
@@ -856,7 +856,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Call shape [`mbedtls_ecp_gen_key`](../../docs/core_catalog/bindings/crypto.lm2#L10875):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_gen_key(input_grp_id input_key input_f_rng input_p_rng)
+  crypto.mbedtls\mbedtls_ecp_gen_key(input_grp_id input_key input_f_rng input_p_rng)
   ```
 
   **C implementation:** [ecp.c:3160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=en#line-3160)
@@ -869,7 +869,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecp_gen_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L16089)
+- [`crypto.mbedtls_ecp_gen_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L16089)
 
   This function generates an ECP keypair.
 
@@ -880,7 +880,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Call shape [`mbedtls_ecp_gen_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L16089):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_gen_keypair(input_grp input_d input_Q input_f_rng input_p_rng)
+  crypto.mbedtls\mbedtls_ecp_gen_keypair(input_grp input_d input_Q input_f_rng input_p_rng)
   ```
 
   <details>
@@ -903,7 +903,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecp_gen_keypair_base`](../../docs/core_catalog/bindings/crypto.lm2#L15921)
+- [`crypto.mbedtls_ecp_gen_keypair_base`](../../docs/core_catalog/bindings/crypto.lm2#L15921)
 
   This function generates a keypair with a configurable base point.
 
@@ -914,7 +914,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Call shape [`mbedtls_ecp_gen_keypair_base`](../../docs/core_catalog/bindings/crypto.lm2#L15921):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_gen_keypair_base(input_grp input_G input_d input_Q input_f_rng input_p_rng)
+  crypto.mbedtls\mbedtls_ecp_gen_keypair_base(input_grp input_G input_d input_Q input_f_rng input_p_rng)
   ```
 
   <details>
@@ -937,7 +937,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecp_gen_privkey`](../../docs/core_catalog/bindings/crypto.lm2#L12425)
+- [`crypto.mbedtls_ecp_gen_privkey`](../../docs/core_catalog/bindings/crypto.lm2#L12425)
 
   This function generates a private key.
 
@@ -948,7 +948,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Call shape [`mbedtls_ecp_gen_privkey`](../../docs/core_catalog/bindings/crypto.lm2#L12425):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_gen_privkey(input_grp input_d input_f_rng input_p_rng)
+  crypto.mbedtls\mbedtls_ecp_gen_privkey(input_grp input_d input_f_rng input_p_rng)
   ```
 
   <details>
@@ -968,14 +968,14 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecp_get_type`](../../docs/core_catalog/bindings/crypto.lm2#L21283)
+- [`crypto.mbedtls_ecp_get_type`](../../docs/core_catalog/bindings/crypto.lm2#L21283)
 
   Get the type of a curve
 
   **Call shape [`mbedtls_ecp_get_type`](../../docs/core_catalog/bindings/crypto.lm2#L21283):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_get_type(input_grp)
+  crypto.mbedtls\mbedtls_ecp_get_type(input_grp)
   ```
 
   **C implementation:** [ecp.c:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=en#line-488)
@@ -988,7 +988,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecp_group_a_is_minus_3`](../../docs/core_catalog/bindings/crypto.lm2#L21273)
+- [`crypto.mbedtls_ecp_group_a_is_minus_3`](../../docs/core_catalog/bindings/crypto.lm2#L21273)
 
   This function checks if domain parameter A of the curve is -3.
 
@@ -998,7 +998,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Call shape [`mbedtls_ecp_group_a_is_minus_3`](../../docs/core_catalog/bindings/crypto.lm2#L21273):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_group_a_is_minus_3(input_grp)
+  crypto.mbedtls\mbedtls_ecp_group_a_is_minus_3(input_grp)
   ```
 
   <details>
@@ -1020,7 +1020,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecp_group_copy`](../../docs/core_catalog/bindings/crypto.lm2#L15896)
+- [`crypto.mbedtls_ecp_group_copy`](../../docs/core_catalog/bindings/crypto.lm2#L15896)
 
   This function copies the contents of group `src` into group `dst.`
 
@@ -1031,7 +1031,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Call shape [`mbedtls_ecp_group_copy`](../../docs/core_catalog/bindings/crypto.lm2#L15896):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_group_copy(input_dst input_src)
+  crypto.mbedtls\mbedtls_ecp_group_copy(input_dst input_src)
   ```
 
   <details>
@@ -1051,14 +1051,14 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecp_group_free`](../../docs/core_catalog/bindings/crypto.lm2#L22052)
+- [`crypto.mbedtls_ecp_group_free`](../../docs/core_catalog/bindings/crypto.lm2#L22052)
 
   This function frees the components of an ECP group.
 
   **Call shape [`mbedtls_ecp_group_free`](../../docs/core_catalog/bindings/crypto.lm2#L22052):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_group_free(input_grp)
+  crypto.mbedtls\mbedtls_ecp_group_free(input_grp)
   ```
 
   <details>
@@ -1080,14 +1080,14 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecp_group_init`](../../docs/core_catalog/bindings/crypto.lm2#L22058)
+- [`crypto.mbedtls_ecp_group_init`](../../docs/core_catalog/bindings/crypto.lm2#L22058)
 
   This function initializes an ECP group context without loading any domain parameters.
 
   **Call shape [`mbedtls_ecp_group_init`](../../docs/core_catalog/bindings/crypto.lm2#L22058):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_group_init(input_grp)
+  crypto.mbedtls\mbedtls_ecp_group_init(input_grp)
   ```
 
   <details>
@@ -1112,7 +1112,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecp_group_load`](../../docs/core_catalog/bindings/crypto.lm2#L15881)
+- [`crypto.mbedtls_ecp_group_load`](../../docs/core_catalog/bindings/crypto.lm2#L15881)
 
   This function sets up an ECP group context from a standardized set of domain parameters.
 
@@ -1124,7 +1124,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Call shape [`mbedtls_ecp_group_load`](../../docs/core_catalog/bindings/crypto.lm2#L15881):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_group_load(input_grp input_id)
+  crypto.mbedtls\mbedtls_ecp_group_load(input_grp input_id)
   ```
 
   <details>
@@ -1149,7 +1149,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecp_grp_id_list`](../../docs/core_catalog/bindings/crypto.lm2#L20894)
+- [`crypto.mbedtls_ecp_grp_id_list`](../../docs/core_catalog/bindings/crypto.lm2#L20894)
 
   This function retrieves the list of internal group identifiers of all supported curves in the order of preference.
 
@@ -1159,7 +1159,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Call shape [`mbedtls_ecp_grp_id_list`](../../docs/core_catalog/bindings/crypto.lm2#L20894):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_grp_id_list()
+  crypto.mbedtls\mbedtls_ecp_grp_id_list()
   ```
 
   <details>
@@ -1185,7 +1185,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecp_is_zero`](../../docs/core_catalog/bindings/crypto.lm2#L22087)
+- [`crypto.mbedtls_ecp_is_zero`](../../docs/core_catalog/bindings/crypto.lm2#L22087)
 
   This function checks if a point is the point at infinity.
 
@@ -1196,7 +1196,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Call shape [`mbedtls_ecp_is_zero`](../../docs/core_catalog/bindings/crypto.lm2#L22087):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_is_zero(input_pt)
+  crypto.mbedtls\mbedtls_ecp_is_zero(input_pt)
   ```
 
   <a id="worked-capi_f9de9a19508f4f61"></a>
@@ -1205,7 +1205,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   Compare the result of `mbedtls_ecp_is_zero` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := crypto\mbedtls\mbedtls_ecp_is_zero(pt), matches := observed = expected
+  int: observed := crypto.mbedtls\mbedtls_ecp_is_zero(pt), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1227,7 +1227,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecp_keypair_calc_public`](../../docs/core_catalog/bindings/crypto.lm2#L16239)
+- [`crypto.mbedtls_ecp_keypair_calc_public`](../../docs/core_catalog/bindings/crypto.lm2#L16239)
 
   Calculate the public key from a private key in a key pair.
 
@@ -1239,7 +1239,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Call shape [`mbedtls_ecp_keypair_calc_public`](../../docs/core_catalog/bindings/crypto.lm2#L16239):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_keypair_calc_public(input_key input_f_rng input_p_rng)
+  crypto.mbedtls\mbedtls_ecp_keypair_calc_public(input_key input_f_rng input_p_rng)
   ```
 
   **C implementation:** [ecp.c:3395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=en#line-3395)
@@ -1252,14 +1252,14 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecp_keypair_free`](../../docs/core_catalog/bindings/crypto.lm2#L22069)
+- [`crypto.mbedtls_ecp_keypair_free`](../../docs/core_catalog/bindings/crypto.lm2#L22069)
 
   This function frees the components of a key pair.
 
   **Call shape [`mbedtls_ecp_keypair_free`](../../docs/core_catalog/bindings/crypto.lm2#L22069):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_keypair_free(input_key)
+  crypto.mbedtls\mbedtls_ecp_keypair_free(input_key)
   ```
 
   <details>
@@ -1281,7 +1281,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecp_keypair_get_group_id`](../../docs/core_catalog/bindings/crypto.lm2#L21296)
+- [`crypto.mbedtls_ecp_keypair_get_group_id`](../../docs/core_catalog/bindings/crypto.lm2#L21296)
 
   Query the group that a key pair belongs to.
 
@@ -1313,7 +1313,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Call shape [`mbedtls_ecp_keypair_get_group_id`](../../docs/core_catalog/bindings/crypto.lm2#L21296):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_keypair_get_group_id(input_key)
+  crypto.mbedtls\mbedtls_ecp_keypair_get_group_id(input_key)
   ```
 
   **C implementation:** [ecp.c:3404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=en#line-3404)
@@ -1326,14 +1326,14 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecp_keypair_init`](../../docs/core_catalog/bindings/crypto.lm2#L22075)
+- [`crypto.mbedtls_ecp_keypair_init`](../../docs/core_catalog/bindings/crypto.lm2#L22075)
 
   This function initializes a key pair as an invalid one.
 
   **Call shape [`mbedtls_ecp_keypair_init`](../../docs/core_catalog/bindings/crypto.lm2#L22075):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_keypair_init(input_key)
+  crypto.mbedtls\mbedtls_ecp_keypair_init(input_key)
   ```
 
   <details>
@@ -1353,7 +1353,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecp_mul`](../../docs/core_catalog/bindings/crypto.lm2#L16002)
+- [`crypto.mbedtls_ecp_mul`](../../docs/core_catalog/bindings/crypto.lm2#L16002)
 
   This function performs a scalar multiplication of a point by an integer: `R` = `m` * `P.`
 
@@ -1366,7 +1366,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Call shape [`mbedtls_ecp_mul`](../../docs/core_catalog/bindings/crypto.lm2#L16002):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_mul(input_grp input_R input_m input_P input_f_rng input_p_rng)
+  crypto.mbedtls\mbedtls_ecp_mul(input_grp input_R input_m input_P input_f_rng input_p_rng)
   ```
 
   <details>
@@ -1393,7 +1393,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecp_mul_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L15950)
+- [`crypto.mbedtls_ecp_mul_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L15950)
 
   This function performs multiplication of a point by an integer: `R` = `m` * `P` in a restartable way.
 
@@ -1408,7 +1408,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Call shape [`mbedtls_ecp_mul_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L15950):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_mul_restartable(input_grp input_R input_m input_P input_f_rng input_p_rng input_rs_ctx)
+  crypto.mbedtls\mbedtls_ecp_mul_restartable(input_grp input_R input_m input_P input_f_rng input_p_rng input_rs_ctx)
   ```
 
   <details>
@@ -1432,7 +1432,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecp_muladd`](../../docs/core_catalog/bindings/crypto.lm2#L15976)
+- [`crypto.mbedtls_ecp_muladd`](../../docs/core_catalog/bindings/crypto.lm2#L15976)
 
   This function performs multiplication and addition of two points by integers: `R` = `m` * `P` + `n` * `Q`
 
@@ -1448,7 +1448,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Call shape [`mbedtls_ecp_muladd`](../../docs/core_catalog/bindings/crypto.lm2#L15976):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_muladd(input_grp input_R input_m input_P input_n input_Q)
+  crypto.mbedtls\mbedtls_ecp_muladd(input_grp input_R input_m input_P input_n input_Q)
   ```
 
   <details>
@@ -1478,7 +1478,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecp_muladd_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L16032)
+- [`crypto.mbedtls_ecp_muladd_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L16032)
 
   This function performs multiplication and addition of two points by integers: `R` = `m` * `P` + `n` * `Q` in a restartable way.
 
@@ -1496,7 +1496,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Call shape [`mbedtls_ecp_muladd_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L16032):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_muladd_restartable(input_grp input_R input_m input_P input_n input_Q input_rs_ctx)
+  crypto.mbedtls\mbedtls_ecp_muladd_restartable(input_grp input_R input_m input_P input_n input_Q input_rs_ctx)
   ```
 
   <details>
@@ -1527,7 +1527,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecp_point_cmp`](../../docs/core_catalog/bindings/crypto.lm2#L21309)
+- [`crypto.mbedtls_ecp_point_cmp`](../../docs/core_catalog/bindings/crypto.lm2#L21309)
 
   This function compares two points.
 
@@ -1537,7 +1537,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Call shape [`mbedtls_ecp_point_cmp`](../../docs/core_catalog/bindings/crypto.lm2#L21309):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_point_cmp(input_P input_Q)
+  crypto.mbedtls\mbedtls_ecp_point_cmp(input_P input_Q)
   ```
 
   <details>
@@ -1560,7 +1560,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecp_point_free`](../../docs/core_catalog/bindings/crypto.lm2#L22104)
+- [`crypto.mbedtls_ecp_point_free`](../../docs/core_catalog/bindings/crypto.lm2#L22104)
 
   This function frees the components of a point.
 
@@ -1587,7 +1587,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Call shape [`mbedtls_ecp_point_free`](../../docs/core_catalog/bindings/crypto.lm2#L22104):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_point_free(input_pt)
+  crypto.mbedtls\mbedtls_ecp_point_free(input_pt)
   ```
 
   <details>
@@ -1607,7 +1607,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecp_point_init`](../../docs/core_catalog/bindings/crypto.lm2#L22110)
+- [`crypto.mbedtls_ecp_point_init`](../../docs/core_catalog/bindings/crypto.lm2#L22110)
 
   This function initializes a point as zero.
 
@@ -1634,7 +1634,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Call shape [`mbedtls_ecp_point_init`](../../docs/core_catalog/bindings/crypto.lm2#L22110):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_point_init(input_pt)
+  crypto.mbedtls\mbedtls_ecp_point_init(input_pt)
   ```
 
   <details>
@@ -1654,7 +1654,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecp_point_read_binary`](../../docs/core_catalog/bindings/crypto.lm2#L12390)
+- [`crypto.mbedtls_ecp_point_read_binary`](../../docs/core_catalog/bindings/crypto.lm2#L12390)
 
   This function imports a point from unsigned binary data.
 
@@ -1667,7 +1667,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Call shape [`mbedtls_ecp_point_read_binary`](../../docs/core_catalog/bindings/crypto.lm2#L12390):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_point_read_binary(input_grp input_P input_buf input_ilen)
+  crypto.mbedtls\mbedtls_ecp_point_read_binary(input_grp input_P input_buf input_ilen)
   ```
 
   <details>
@@ -1694,7 +1694,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecp_point_read_string`](../../docs/core_catalog/bindings/crypto.lm2#L16280)
+- [`crypto.mbedtls_ecp_point_read_string`](../../docs/core_catalog/bindings/crypto.lm2#L16280)
 
   This function imports a non-zero point from two ASCII strings.
 
@@ -1704,7 +1704,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Call shape [`mbedtls_ecp_point_read_string`](../../docs/core_catalog/bindings/crypto.lm2#L16280):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_point_read_string(input_P input_radix input_x input_y)
+  crypto.mbedtls\mbedtls_ecp_point_read_string(input_P input_radix input_x input_y)
   ```
 
   <details>
@@ -1724,7 +1724,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecp_point_write_binary`](../../docs/core_catalog/bindings/crypto.lm2#L12308)
+- [`crypto.mbedtls_ecp_point_write_binary`](../../docs/core_catalog/bindings/crypto.lm2#L12308)
 
   This function exports a point into unsigned binary data.
 
@@ -1738,7 +1738,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Call shape [`mbedtls_ecp_point_write_binary`](../../docs/core_catalog/bindings/crypto.lm2#L12308):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_point_write_binary(input_grp input_P input_format input_olen input_buf input_buflen)
+  crypto.mbedtls\mbedtls_ecp_point_write_binary(input_grp input_P input_format input_olen input_buf input_buflen)
   ```
 
   <details>
@@ -1758,7 +1758,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecp_read_key`](../../docs/core_catalog/bindings/crypto.lm2#L10834)
+- [`crypto.mbedtls_ecp_read_key`](../../docs/core_catalog/bindings/crypto.lm2#L10834)
 
   This function reads an elliptic curve private key.
 
@@ -1773,7 +1773,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Call shape [`mbedtls_ecp_read_key`](../../docs/core_catalog/bindings/crypto.lm2#L10834):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_read_key(input_grp_id input_key input_buf input_buflen)
+  crypto.mbedtls\mbedtls_ecp_read_key(input_grp_id input_key input_buf input_buflen)
   ```
 
   <details>
@@ -1808,14 +1808,14 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecp_restart_free`](../../docs/core_catalog/bindings/crypto.lm2#L22121)
+- [`crypto.mbedtls_ecp_restart_free`](../../docs/core_catalog/bindings/crypto.lm2#L22121)
 
   Free the components of a restart context.
 
   **Call shape [`mbedtls_ecp_restart_free`](../../docs/core_catalog/bindings/crypto.lm2#L22121):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_restart_free(input_ctx)
+  crypto.mbedtls\mbedtls_ecp_restart_free(input_ctx)
   ```
 
   <details>
@@ -1837,14 +1837,14 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecp_restart_init`](../../docs/core_catalog/bindings/crypto.lm2#L22127)
+- [`crypto.mbedtls_ecp_restart_init`](../../docs/core_catalog/bindings/crypto.lm2#L22127)
 
   Initialize a restart context.
 
   **Call shape [`mbedtls_ecp_restart_init`](../../docs/core_catalog/bindings/crypto.lm2#L22127):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_restart_init(input_ctx)
+  crypto.mbedtls\mbedtls_ecp_restart_init(input_ctx)
   ```
 
   <details>
@@ -1864,7 +1864,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecp_restart_is_enabled`](../../docs/core_catalog/bindings/crypto.lm2#L20760)
+- [`crypto.mbedtls_ecp_restart_is_enabled`](../../docs/core_catalog/bindings/crypto.lm2#L20760)
 
   Check if restart is enabled (max_ops != 0)
 
@@ -1874,7 +1874,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Call shape [`mbedtls_ecp_restart_is_enabled`](../../docs/core_catalog/bindings/crypto.lm2#L20760):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_restart_is_enabled()
+  crypto.mbedtls\mbedtls_ecp_restart_is_enabled()
   ```
 
   <details>
@@ -1894,7 +1894,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecp_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10120)
+- [`crypto.mbedtls_ecp_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10120)
 
   The ECP checkup routine.
 
@@ -1904,7 +1904,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Call shape [`mbedtls_ecp_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10120):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_self_test(input_verbose)
+  crypto.mbedtls\mbedtls_ecp_self_test(input_verbose)
   ```
 
   <details>
@@ -1924,14 +1924,14 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecp_set_max_ops`](../../docs/core_catalog/bindings/crypto.lm2#L22798)
+- [`crypto.mbedtls_ecp_set_max_ops`](../../docs/core_catalog/bindings/crypto.lm2#L22798)
 
   Set the maximum number of basic operations done in a row.
 
   **Call shape [`mbedtls_ecp_set_max_ops`](../../docs/core_catalog/bindings/crypto.lm2#L22798):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_set_max_ops(input_max_ops)
+  crypto.mbedtls\mbedtls_ecp_set_max_ops(input_max_ops)
   ```
 
   <details>
@@ -2006,7 +2006,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecp_set_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L10856)
+- [`crypto.mbedtls_ecp_set_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L10856)
 
   Set the public key in a key pair object.
 
@@ -2041,7 +2041,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Call shape [`mbedtls_ecp_set_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L10856):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_set_public_key(input_grp_id input_key input_Q)
+  crypto.mbedtls\mbedtls_ecp_set_public_key(input_grp_id input_key input_Q)
   ```
 
   <details>
@@ -2069,7 +2069,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecp_set_zero`](../../docs/core_catalog/bindings/crypto.lm2#L22095)
+- [`crypto.mbedtls_ecp_set_zero`](../../docs/core_catalog/bindings/crypto.lm2#L22095)
 
   This function sets a point to the point at infinity.
 
@@ -2080,7 +2080,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Call shape [`mbedtls_ecp_set_zero`](../../docs/core_catalog/bindings/crypto.lm2#L22095):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_set_zero(input_pt)
+  crypto.mbedtls\mbedtls_ecp_set_zero(input_pt)
   ```
 
   <details>
@@ -2100,7 +2100,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecp_tls_read_group`](../../docs/core_catalog/bindings/crypto.lm2#L15797)
+- [`crypto.mbedtls_ecp_tls_read_group`](../../docs/core_catalog/bindings/crypto.lm2#L15797)
 
   This function sets up an ECP group context from a TLS ECParameters record as defined in RFC 4492, Section 5.4.
 
@@ -2113,7 +2113,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Call shape [`mbedtls_ecp_tls_read_group`](../../docs/core_catalog/bindings/crypto.lm2#L15797):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_tls_read_group(input_grp input_buf input_len)
+  crypto.mbedtls\mbedtls_ecp_tls_read_group(input_grp input_buf input_len)
   ```
 
   <details>
@@ -2136,7 +2136,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecp_tls_read_group_id`](../../docs/core_catalog/bindings/crypto.lm2#L15866)
+- [`crypto.mbedtls_ecp_tls_read_group_id`](../../docs/core_catalog/bindings/crypto.lm2#L15866)
 
   This function extracts an elliptic curve group ID from a TLS ECParameters record as defined in RFC 4492, Section 5.4.
 
@@ -2149,7 +2149,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Call shape [`mbedtls_ecp_tls_read_group_id`](../../docs/core_catalog/bindings/crypto.lm2#L15866):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_tls_read_group_id(input_grp input_buf input_len)
+  crypto.mbedtls\mbedtls_ecp_tls_read_group_id(input_grp input_buf input_len)
   ```
 
   <details>
@@ -2173,7 +2173,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecp_tls_read_point`](../../docs/core_catalog/bindings/crypto.lm2#L12369)
+- [`crypto.mbedtls_ecp_tls_read_point`](../../docs/core_catalog/bindings/crypto.lm2#L12369)
 
   This function imports a point from a TLS ECPoint record.
 
@@ -2185,7 +2185,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Call shape [`mbedtls_ecp_tls_read_point`](../../docs/core_catalog/bindings/crypto.lm2#L12369):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_tls_read_point(input_grp input_pt input_buf input_len)
+  crypto.mbedtls\mbedtls_ecp_tls_read_point(input_grp input_pt input_buf input_len)
   ```
 
   <details>
@@ -2211,7 +2211,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecp_tls_write_group`](../../docs/core_catalog/bindings/crypto.lm2#L12445)
+- [`crypto.mbedtls_ecp_tls_write_group`](../../docs/core_catalog/bindings/crypto.lm2#L12445)
 
   This function exports an elliptic curve as a TLS ECParameters record as defined in RFC 4492, Section 5.4.
 
@@ -2223,7 +2223,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Call shape [`mbedtls_ecp_tls_write_group`](../../docs/core_catalog/bindings/crypto.lm2#L12445):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_tls_write_group(input_grp input_olen input_buf input_blen)
+  crypto.mbedtls\mbedtls_ecp_tls_write_group(input_grp input_olen input_buf input_blen)
   ```
 
   <details>
@@ -2243,7 +2243,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecp_tls_write_point`](../../docs/core_catalog/bindings/crypto.lm2#L12333)
+- [`crypto.mbedtls_ecp_tls_write_point`](../../docs/core_catalog/bindings/crypto.lm2#L12333)
 
   This function exports a point as a TLS ECPoint record defined in RFC 4492, Section 5.4.
 
@@ -2256,7 +2256,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Call shape [`mbedtls_ecp_tls_write_point`](../../docs/core_catalog/bindings/crypto.lm2#L12333):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_tls_write_point(input_grp input_pt input_format input_olen input_buf input_blen)
+  crypto.mbedtls\mbedtls_ecp_tls_write_point(input_grp input_pt input_format input_olen input_buf input_blen)
   ```
 
   <details>
@@ -2279,7 +2279,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecp_write_key`](../../docs/core_catalog/bindings/crypto.lm2#L16263)
+- [`crypto.mbedtls_ecp_write_key`](../../docs/core_catalog/bindings/crypto.lm2#L16263)
 
   This function exports an elliptic curve private key.
 
@@ -2292,7 +2292,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Call shape [`mbedtls_ecp_write_key`](../../docs/core_catalog/bindings/crypto.lm2#L16263):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_write_key(input_key input_buf input_buflen)
+  crypto.mbedtls\mbedtls_ecp_write_key(input_key input_buf input_buflen)
   ```
 
   <details>
@@ -2329,7 +2329,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecp_write_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L12534)
+- [`crypto.mbedtls_ecp_write_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L12534)
 
   This function exports an elliptic curve private key.
 
@@ -2343,7 +2343,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Call shape [`mbedtls_ecp_write_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L12534):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_write_key_ext(input_key input_olen input_buf input_buflen)
+  crypto.mbedtls\mbedtls_ecp_write_key_ext(input_key input_olen input_buf input_buflen)
   ```
 
   **C implementation:** [ecp.c:3309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=en#line-3309)
@@ -2356,7 +2356,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecp_write_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L12469)
+- [`crypto.mbedtls_ecp_write_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L12469)
 
   This function exports an elliptic curve public key.
 
@@ -2390,7 +2390,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   **Call shape [`mbedtls_ecp_write_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L12469):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_write_public_key(input_key input_format input_olen input_buf input_buflen)
+  crypto.mbedtls\mbedtls_ecp_write_public_key(input_key input_format input_olen input_buf input_buflen)
   ```
 
   <details>

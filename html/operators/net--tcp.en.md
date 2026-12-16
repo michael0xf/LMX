@@ -27,12 +27,12 @@ Creation, address binding and connect or listen prepare a connection for communi
 | `ipaddr`, `port`, `backlog` | Bind sets the local address/port; connect sets the remote address/port. Backlog limits connections awaiting acceptance. |
 | `accept`, `connected`, `err` | Accept and connected are acceptance and connection-completion callbacks. In listen_with_backlog_and_err, err receives the error code. |
 
-- [`net\altcp_abort`](../../docs/core_catalog/bindings/net.lm2#L23622)
+- [`net.altcp_abort`](../../docs/core_catalog/bindings/net.lm2#L23622)
 
   **Call shape [`altcp_abort`](../../docs/core_catalog/bindings/net.lm2#L23622):**
 
   ```lm2
-  net\lwip\altcp_abort(input_conn)
+  net.lwip\altcp_abort(input_conn)
   ```
 
   **C implementation:** [altcp.c:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-342)
@@ -45,12 +45,12 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\altcp_accept`](../../docs/core_catalog/bindings/net.lm2#L19991)
+- [`net.altcp_accept`](../../docs/core_catalog/bindings/net.lm2#L19991)
 
   **Call shape [`altcp_accept`](../../docs/core_catalog/bindings/net.lm2#L19991):**
 
   ```lm2
-  net\lwip\altcp_accept(input_conn input_accept)
+  net.lwip\altcp_accept(input_conn input_accept)
   ```
 
   **C implementation:** [altcp.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-225)
@@ -63,12 +63,12 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\altcp_bind`](../../docs/core_catalog/bindings/net.lm2#L20131)
+- [`net.altcp_bind`](../../docs/core_catalog/bindings/net.lm2#L20131)
 
   **Call shape [`altcp_bind`](../../docs/core_catalog/bindings/net.lm2#L20131):**
 
   ```lm2
-  net\lwip\altcp_bind(input_conn input_ipaddr input_port)
+  net.lwip\altcp_bind(input_conn input_ipaddr input_port)
   ```
 
   **C implementation:** [altcp.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-303)
@@ -81,12 +81,12 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\altcp_close`](../../docs/core_catalog/bindings/net.lm2#L23572)
+- [`net.altcp_close`](../../docs/core_catalog/bindings/net.lm2#L23572)
 
   **Call shape [`altcp_close`](../../docs/core_catalog/bindings/net.lm2#L23572):**
 
   ```lm2
-  net\lwip\altcp_close(input_conn)
+  net.lwip\altcp_close(input_conn)
   ```
 
   **C implementation:** [altcp.c:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-354)
@@ -99,12 +99,12 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\altcp_connect`](../../docs/core_catalog/bindings/net.lm2#L20147)
+- [`net.altcp_connect`](../../docs/core_catalog/bindings/net.lm2#L20147)
 
   **Call shape [`altcp_connect`](../../docs/core_catalog/bindings/net.lm2#L20147):**
 
   ```lm2
-  net\lwip\altcp_connect(input_conn input_ipaddr input_port input_connected)
+  net.lwip\altcp_connect(input_conn input_ipaddr input_port input_connected)
   ```
 
   **C implementation:** [altcp.c:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-316)
@@ -117,14 +117,14 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\altcp_listen_with_backlog_and_err`](../../docs/core_catalog/bindings/net.lm2#L20221)
+- [`net.altcp_listen_with_backlog_and_err`](../../docs/core_catalog/bindings/net.lm2#L20221)
 
   return conn for source code compatibility to tcp callback API only
 
   **Call shape [`altcp_listen_with_backlog_and_err`](../../docs/core_catalog/bindings/net.lm2#L20221):**
 
   ```lm2
-  net\lwip\altcp_listen_with_backlog_and_err(input_conn input_backlog input_err)
+  net.lwip\altcp_listen_with_backlog_and_err(input_conn input_backlog input_err)
   ```
 
   **C implementation:** [altcp.c:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-329)
@@ -137,12 +137,12 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\altcp_new`](../../docs/core_catalog/bindings/net.lm2#L23339)
+- [`net.altcp_new`](../../docs/core_catalog/bindings/net.lm2#L23339)
 
   **Call shape [`altcp_new`](../../docs/core_catalog/bindings/net.lm2#L23339):**
 
   ```lm2
-  net\lwip\altcp_new(input_allocator)
+  net.lwip\altcp_new(input_allocator)
   ```
 
   **C implementation:** [altcp.c:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-174)
@@ -155,12 +155,12 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\altcp_new_ip6`](../../docs/core_catalog/bindings/net.lm2#L23344)
+- [`net.altcp_new_ip6`](../../docs/core_catalog/bindings/net.lm2#L23344)
 
   **Call shape [`altcp_new_ip6`](../../docs/core_catalog/bindings/net.lm2#L23344):**
 
   ```lm2
-  net\lwip\altcp_new_ip6(input_allocator)
+  net.lwip\altcp_new_ip6(input_allocator)
   ```
 
   **C implementation:** [altcp.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-164)
@@ -173,12 +173,12 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\tcp_abort`](../../docs/core_catalog/bindings/net.lm2#L24108)
+- [`net.tcp_abort`](../../docs/core_catalog/bindings/net.lm2#L24108)
 
   **Call shape [`tcp_abort`](../../docs/core_catalog/bindings/net.lm2#L24108):**
 
   ```lm2
-  net\lwip\tcp_abort(input_pcb)
+  net.lwip\tcp_abort(input_pcb)
   ```
 
   **C implementation:** [tcp.c:638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-638)
@@ -191,12 +191,12 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\tcp_accept`](../../docs/core_catalog/bindings/net.lm2#L22304)
+- [`net.tcp_accept`](../../docs/core_catalog/bindings/net.lm2#L22304)
 
   **Call shape [`tcp_accept`](../../docs/core_catalog/bindings/net.lm2#L22304):**
 
   ```lm2
-  net\lwip\tcp_accept(input_pcb input_accept)
+  net.lwip\tcp_accept(input_pcb input_accept)
   ```
 
   **C implementation:** [tcp.c:2086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-2086)
@@ -209,12 +209,12 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\tcp_backlog_accepted`](../../docs/core_catalog/bindings/net.lm2#L24113)
+- [`net.tcp_backlog_accepted`](../../docs/core_catalog/bindings/net.lm2#L24113)
 
   **Call shape [`tcp_backlog_accepted`](../../docs/core_catalog/bindings/net.lm2#L24113):**
 
   ```lm2
-  net\lwip\tcp_backlog_accepted(input_pcb)
+  net.lwip\tcp_backlog_accepted(input_pcb)
   ```
 
   **C implementation:** [tcp.c:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-317)
@@ -227,7 +227,7 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\tcp_bind`](../../docs/core_catalog/bindings/net.lm2#L22262)
+- [`net.tcp_bind`](../../docs/core_catalog/bindings/net.lm2#L22262)
 
   **Result:** ERR_USE if the port is already in use
   ERR_VAL if bind failed because the PCB is not in a valid state
@@ -236,7 +236,7 @@ Creation, address binding and connect or listen prepare a connection for communi
   **Call shape [`tcp_bind`](../../docs/core_catalog/bindings/net.lm2#L22262):**
 
   ```lm2
-  net\lwip\tcp_bind(input_pcb input_ipaddr input_port)
+  net.lwip\tcp_bind(input_pcb input_ipaddr input_port)
   ```
 
   **C implementation:** [tcp.c:662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-662)
@@ -249,7 +249,7 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\tcp_close`](../../docs/core_catalog/bindings/net.lm2#L24094)
+- [`net.tcp_close`](../../docs/core_catalog/bindings/net.lm2#L24094)
 
   **Result:** ERR_OK if connection has been closed
   another err_t if closing failed and pcb is not freed
@@ -257,7 +257,7 @@ Creation, address binding and connect or listen prepare a connection for communi
   **Call shape [`tcp_close`](../../docs/core_catalog/bindings/net.lm2#L24094):**
 
   ```lm2
-  net\lwip\tcp_close(input_pcb)
+  net.lwip\tcp_close(input_pcb)
   ```
 
   **C implementation:** [tcp.c:484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-484)
@@ -270,7 +270,7 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\tcp_connect`](../../docs/core_catalog/bindings/net.lm2#L22281)
+- [`net.tcp_connect`](../../docs/core_catalog/bindings/net.lm2#L22281)
 
   **Result:** ERR_VAL if invalid arguments are given
   ERR_OK if connect request has been sent
@@ -279,7 +279,7 @@ Creation, address binding and connect or listen prepare a connection for communi
   **Call shape [`tcp_connect`](../../docs/core_catalog/bindings/net.lm2#L22281):**
 
   ```lm2
-  net\lwip\tcp_connect(input_pcb input_ipaddr input_port input_connected)
+  net.lwip\tcp_connect(input_pcb input_ipaddr input_port input_connected)
   ```
 
   **C implementation:** [tcp.c:1071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-1071)
@@ -292,14 +292,14 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\tcp_listen_with_backlog`](../../docs/core_catalog/bindings/net.lm2#L22374)
+- [`net.tcp_listen_with_backlog`](../../docs/core_catalog/bindings/net.lm2#L22374)
 
   **Result:** tcp_pcb used for listening, consumes less memory.
 
   **Call shape [`tcp_listen_with_backlog`](../../docs/core_catalog/bindings/net.lm2#L22374):**
 
   ```lm2
-  net\lwip\tcp_listen_with_backlog(input_pcb input_backlog)
+  net.lwip\tcp_listen_with_backlog(input_pcb input_backlog)
   ```
 
   <details>
@@ -321,14 +321,14 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\tcp_listen_with_backlog_and_err`](../../docs/core_catalog/bindings/net.lm2#L22426)
+- [`net.tcp_listen_with_backlog_and_err`](../../docs/core_catalog/bindings/net.lm2#L22426)
 
   **Result:** tcp_pcb used for listening, consumes less memory.
 
   **Call shape [`tcp_listen_with_backlog_and_err`](../../docs/core_catalog/bindings/net.lm2#L22426):**
 
   ```lm2
-  net\lwip\tcp_listen_with_backlog_and_err(input_pcb input_backlog input_err)
+  net.lwip\tcp_listen_with_backlog_and_err(input_pcb input_backlog input_err)
   ```
 
   <details>
@@ -350,7 +350,7 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\tcp_new`](../../docs/core_catalog/bindings/net.lm2#L23060)
+- [`net.tcp_new`](../../docs/core_catalog/bindings/net.lm2#L23060)
 
   Application program's interface:
 
@@ -359,7 +359,7 @@ Creation, address binding and connect or listen prepare a connection for communi
   **Call shape [`tcp_new`](../../docs/core_catalog/bindings/net.lm2#L23060):**
 
   ```lm2
-  net\lwip\tcp_new()
+  net.lwip\tcp_new()
   ```
 
   <a id="worked-capi_ed342546807edecb"></a>
@@ -368,7 +368,7 @@ Creation, address binding and connect or listen prepare a connection for communi
   Save the address returned by `tcp_new` and check it before accessing the data.
 
   ```lm2
-  address :@net\lwip\struct_tcp_pcb net\lwip\tcp_new()
+  address :@net.lwip\struct_tcp_pcb net.lwip\tcp_new()
   hasAddress :int (address != 0)
   ```
 
@@ -397,12 +397,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 | `prio`, `shut_rx`, `shut_tx` | Prio sets PCB priority; shut_rx/shut_tx independently shut down reception and transmission. |
 | `arg3`, `p`, `size` | In lwip_tcp_event, arg3 selects the event; p supplies the packet, size the acknowledged byte count, and err the event result code. |
 
-- [`net\altcp_arg`](../../docs/core_catalog/bindings/net.lm2#L20117)
+- [`net.altcp_arg`](../../docs/core_catalog/bindings/net.lm2#L20117)
 
   **Call shape [`altcp_arg`](../../docs/core_catalog/bindings/net.lm2#L20117):**
 
   ```lm2
-  net\lwip\altcp_arg(input_conn input_arg)
+  net.lwip\altcp_arg(input_conn input_arg)
   ```
 
   **C implementation:** [altcp.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-213)
@@ -415,12 +415,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\altcp_dbg_get_tcp_state`](../../docs/core_catalog/bindings/net.lm2#L23563)
+- [`net.altcp_dbg_get_tcp_state`](../../docs/core_catalog/bindings/net.lm2#L23563)
 
   **Call shape [`altcp_dbg_get_tcp_state`](../../docs/core_catalog/bindings/net.lm2#L23563):**
 
   ```lm2
-  net\lwip\altcp_dbg_get_tcp_state(input_conn)
+  net.lwip\altcp_dbg_get_tcp_state(input_conn)
   ```
 
   **C implementation:** [altcp.c:524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-524)
@@ -433,12 +433,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\altcp_err`](../../docs/core_catalog/bindings/net.lm2#L20002)
+- [`net.altcp_err`](../../docs/core_catalog/bindings/net.lm2#L20002)
 
   **Call shape [`altcp_err`](../../docs/core_catalog/bindings/net.lm2#L20002):**
 
   ```lm2
-  net\lwip\altcp_err(input_conn input_err)
+  net.lwip\altcp_err(input_conn input_err)
   ```
 
   **C implementation:** [altcp.c:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-277)
@@ -451,12 +451,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\altcp_get_ip`](../../docs/core_catalog/bindings/net.lm2#L20066)
+- [`net.altcp_get_ip`](../../docs/core_catalog/bindings/net.lm2#L20066)
 
   **Call shape [`altcp_get_ip`](../../docs/core_catalog/bindings/net.lm2#L20066):**
 
   ```lm2
-  net\lwip\altcp_get_ip(input_conn input_local)
+  net.lwip\altcp_get_ip(input_conn input_local)
   ```
 
   **C implementation:** [altcp.c:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-487)
@@ -469,12 +469,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\altcp_get_port`](../../docs/core_catalog/bindings/net.lm2#L20077)
+- [`net.altcp_get_port`](../../docs/core_catalog/bindings/net.lm2#L20077)
 
   **Call shape [`altcp_get_port`](../../docs/core_catalog/bindings/net.lm2#L20077):**
 
   ```lm2
-  net\lwip\altcp_get_port(input_conn input_local)
+  net.lwip\altcp_get_port(input_conn input_local)
   ```
 
   **C implementation:** [altcp.c:496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-496)
@@ -487,12 +487,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\altcp_keepalive_disable`](../../docs/core_catalog/bindings/net.lm2#L23627)
+- [`net.altcp_keepalive_disable`](../../docs/core_catalog/bindings/net.lm2#L23627)
 
   **Call shape [`altcp_keepalive_disable`](../../docs/core_catalog/bindings/net.lm2#L23627):**
 
   ```lm2
-  net\lwip\altcp_keepalive_disable(input_conn)
+  net.lwip\altcp_keepalive_disable(input_conn)
   ```
 
   **C implementation:** [altcp.c:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-506)
@@ -505,12 +505,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\altcp_keepalive_enable`](../../docs/core_catalog/bindings/net.lm2#L20195)
+- [`net.altcp_keepalive_enable`](../../docs/core_catalog/bindings/net.lm2#L20195)
 
   **Call shape [`altcp_keepalive_enable`](../../docs/core_catalog/bindings/net.lm2#L20195):**
 
   ```lm2
-  net\lwip\altcp_keepalive_enable(input_conn input_idle input_intvl input_count)
+  net.lwip\altcp_keepalive_enable(input_conn input_idle input_intvl input_count)
   ```
 
   **C implementation:** [altcp.c:514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-514)
@@ -523,12 +523,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\altcp_mss`](../../docs/core_catalog/bindings/net.lm2#L23604)
+- [`net.altcp_mss`](../../docs/core_catalog/bindings/net.lm2#L23604)
 
   **Call shape [`altcp_mss`](../../docs/core_catalog/bindings/net.lm2#L23604):**
 
   ```lm2
-  net\lwip\altcp_mss(input_conn)
+  net.lwip\altcp_mss(input_conn)
   ```
 
   **C implementation:** [altcp.c:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-406)
@@ -541,12 +541,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\altcp_nagle_disable`](../../docs/core_catalog/bindings/net.lm2#L23632)
+- [`net.altcp_nagle_disable`](../../docs/core_catalog/bindings/net.lm2#L23632)
 
   **Call shape [`altcp_nagle_disable`](../../docs/core_catalog/bindings/net.lm2#L23632):**
 
   ```lm2
-  net\lwip\altcp_nagle_disable(input_conn)
+  net.lwip\altcp_nagle_disable(input_conn)
   ```
 
   **C implementation:** [altcp.c:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-441)
@@ -559,12 +559,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\altcp_nagle_disabled`](../../docs/core_catalog/bindings/net.lm2#L23586)
+- [`net.altcp_nagle_disabled`](../../docs/core_catalog/bindings/net.lm2#L23586)
 
   **Call shape [`altcp_nagle_disabled`](../../docs/core_catalog/bindings/net.lm2#L23586):**
 
   ```lm2
-  net\lwip\altcp_nagle_disabled(input_conn)
+  net.lwip\altcp_nagle_disabled(input_conn)
   ```
 
   **C implementation:** [altcp.c:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-457)
@@ -577,12 +577,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\altcp_nagle_enable`](../../docs/core_catalog/bindings/net.lm2#L23637)
+- [`net.altcp_nagle_enable`](../../docs/core_catalog/bindings/net.lm2#L23637)
 
   **Call shape [`altcp_nagle_enable`](../../docs/core_catalog/bindings/net.lm2#L23637):**
 
   ```lm2
-  net\lwip\altcp_nagle_enable(input_conn)
+  net.lwip\altcp_nagle_enable(input_conn)
   ```
 
   **C implementation:** [altcp.c:449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-449)
@@ -595,12 +595,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\altcp_poll`](../../docs/core_catalog/bindings/net.lm2#L20015)
+- [`net.altcp_poll`](../../docs/core_catalog/bindings/net.lm2#L20015)
 
   **Call shape [`altcp_poll`](../../docs/core_catalog/bindings/net.lm2#L20015):**
 
   ```lm2
-  net\lwip\altcp_poll(input_conn input_poll input_interval)
+  net.lwip\altcp_poll(input_conn input_poll input_interval)
   ```
 
   **C implementation:** [altcp.c:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-261)
@@ -613,12 +613,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\altcp_sent`](../../docs/core_catalog/bindings/net.lm2#L20037)
+- [`net.altcp_sent`](../../docs/core_catalog/bindings/net.lm2#L20037)
 
   **Call shape [`altcp_sent`](../../docs/core_catalog/bindings/net.lm2#L20037):**
 
   ```lm2
-  net\lwip\altcp_sent(input_conn input_sent)
+  net.lwip\altcp_sent(input_conn input_sent)
   ```
 
   **C implementation:** [altcp.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-249)
@@ -631,12 +631,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\altcp_setprio`](../../docs/core_catalog/bindings/net.lm2#L20206)
+- [`net.altcp_setprio`](../../docs/core_catalog/bindings/net.lm2#L20206)
 
   **Call shape [`altcp_setprio`](../../docs/core_catalog/bindings/net.lm2#L20206):**
 
   ```lm2
-  net\lwip\altcp_setprio(input_conn input_prio)
+  net.lwip\altcp_setprio(input_conn input_prio)
   ```
 
   **C implementation:** [altcp.c:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-470)
@@ -649,12 +649,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\altcp_shutdown`](../../docs/core_catalog/bindings/net.lm2#L20090)
+- [`net.altcp_shutdown`](../../docs/core_catalog/bindings/net.lm2#L20090)
 
   **Call shape [`altcp_shutdown`](../../docs/core_catalog/bindings/net.lm2#L20090):**
 
   ```lm2
-  net\lwip\altcp_shutdown(input_conn input_shut_rx input_shut_tx)
+  net.lwip\altcp_shutdown(input_conn input_shut_rx input_shut_tx)
   ```
 
   **C implementation:** [altcp.c:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-367)
@@ -667,12 +667,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\altcp_sndbuf`](../../docs/core_catalog/bindings/net.lm2#L23609)
+- [`net.altcp_sndbuf`](../../docs/core_catalog/bindings/net.lm2#L23609)
 
   **Call shape [`altcp_sndbuf`](../../docs/core_catalog/bindings/net.lm2#L23609):**
 
   ```lm2
-  net\lwip\altcp_sndbuf(input_conn)
+  net.lwip\altcp_sndbuf(input_conn)
   ```
 
   **C implementation:** [altcp.c:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-419)
@@ -685,12 +685,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\altcp_sndqueuelen`](../../docs/core_catalog/bindings/net.lm2#L23614)
+- [`net.altcp_sndqueuelen`](../../docs/core_catalog/bindings/net.lm2#L23614)
 
   **Call shape [`altcp_sndqueuelen`](../../docs/core_catalog/bindings/net.lm2#L23614):**
 
   ```lm2
-  net\lwip\altcp_sndqueuelen(input_conn)
+  net.lwip\altcp_sndqueuelen(input_conn)
   ```
 
   <a id="worked-capi_bad06242905a6e43"></a>
@@ -700,10 +700,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   ```lm2
   ReadAltcpSndqueuelen:
-      conn :@net\lwip\struct_altcp_pcb
-      return: net\lwip\u16_t
+      conn :@net.lwip\struct_altcp_pcb
+      return: net.lwip\u16_t
       run:
-          return: net\lwip\altcp_sndqueuelen(conn)
+          return: net.lwip\altcp_sndqueuelen(conn)
   ```
 
   Calling `run` yields a `u16_t` value that another method of the same input type can receive.
@@ -718,14 +718,14 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\altcp_tcp_alloc`](../../docs/core_catalog/bindings/net.lm2#L19646)
+- [`net.altcp_tcp_alloc`](../../docs/core_catalog/bindings/net.lm2#L19646)
 
   altcp_tcp allocator function fitting to `altcp_allocator_t` / `altcp_new`.
 
   **Call shape [`altcp_tcp_alloc`](../../docs/core_catalog/bindings/net.lm2#L19646):**
 
   ```lm2
-  net\lwip\altcp_tcp_alloc(input_arg input_ip_type)
+  net.lwip\altcp_tcp_alloc(input_arg input_ip_type)
   ```
 
   <details>
@@ -745,12 +745,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\altcp_tcp_wrap`](../../docs/core_catalog/bindings/net.lm2#L24127)
+- [`net.altcp_tcp_wrap`](../../docs/core_catalog/bindings/net.lm2#L24127)
 
   **Call shape [`altcp_tcp_wrap`](../../docs/core_catalog/bindings/net.lm2#L24127):**
 
   ```lm2
-  net\lwip\altcp_tcp_wrap(input_tpcb)
+  net.lwip\altcp_tcp_wrap(input_tpcb)
   ```
 
   **C implementation:** [altcp_tcp.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp_tcp.c&lang=en#line-225)
@@ -763,12 +763,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\lwip_tcp_event`](../../docs/core_catalog/bindings/net.lm2#L19614)
+- [`net.lwip_tcp_event`](../../docs/core_catalog/bindings/net.lm2#L19614)
 
   **Call shape [`lwip_tcp_event`](../../docs/core_catalog/bindings/net.lm2#L19614):**
 
   ```lm2
-  net\lwip\lwip_tcp_event(input_arg input_pcb input_arg3 input_p input_size input_err)
+  net.lwip\lwip_tcp_event(input_arg input_pcb input_arg3 input_p input_size input_err)
   ```
 
   Source: [tcp.h:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-402) · [LMX adapter: net.lm2:19599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19599)
@@ -779,12 +779,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\tcp_arg`](../../docs/core_catalog/bindings/net.lm2#L22246)
+- [`net.tcp_arg`](../../docs/core_catalog/bindings/net.lm2#L22246)
 
   **Call shape [`tcp_arg`](../../docs/core_catalog/bindings/net.lm2#L22246):**
 
   ```lm2
-  net\lwip\tcp_arg(input_pcb input_arg)
+  net.lwip\tcp_arg(input_pcb input_arg)
   ```
 
   **C implementation:** [tcp.c:1997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-1997)
@@ -797,12 +797,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\tcp_backlog_delayed`](../../docs/core_catalog/bindings/net.lm2#L24118)
+- [`net.tcp_backlog_delayed`](../../docs/core_catalog/bindings/net.lm2#L24118)
 
   **Call shape [`tcp_backlog_delayed`](../../docs/core_catalog/bindings/net.lm2#L24118):**
 
   ```lm2
-  net\lwip\tcp_backlog_delayed(input_pcb)
+  net.lwip\tcp_backlog_delayed(input_pcb)
   ```
 
   **C implementation:** [tcp.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-294)
@@ -815,14 +815,14 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\tcp_debug_state_str`](../../docs/core_catalog/bindings/net.lm2#L18758)
+- [`net.tcp_debug_state_str`](../../docs/core_catalog/bindings/net.lm2#L18758)
 
   Flags for "apiflags" parameter in tcp_write
 
   **Call shape [`tcp_debug_state_str`](../../docs/core_catalog/bindings/net.lm2#L18758):**
 
   ```lm2
-  net\lwip\tcp_debug_state_str(input_s)
+  net.lwip\tcp_debug_state_str(input_s)
   ```
 
   **C implementation:** [tcp.c:2364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-2364)
@@ -835,12 +835,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\tcp_err`](../../docs/core_catalog/bindings/net.lm2#L22315)
+- [`net.tcp_err`](../../docs/core_catalog/bindings/net.lm2#L22315)
 
   **Call shape [`tcp_err`](../../docs/core_catalog/bindings/net.lm2#L22315):**
 
   ```lm2
-  net\lwip\tcp_err(input_pcb input_err)
+  net.lwip\tcp_err(input_pcb input_err)
   ```
 
   **C implementation:** [tcp.c:2066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-2066)
@@ -853,14 +853,14 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\tcp_ext_arg_alloc_id`](../../docs/core_catalog/bindings/net.lm2#L23112)
+- [`net.tcp_ext_arg_alloc_id`](../../docs/core_catalog/bindings/net.lm2#L23112)
 
   for compatibility with older implementation
 
   **Call shape [`tcp_ext_arg_alloc_id`](../../docs/core_catalog/bindings/net.lm2#L23112):**
 
   ```lm2
-  net\lwip\tcp_ext_arg_alloc_id()
+  net.lwip\tcp_ext_arg_alloc_id()
   ```
 
   **C implementation:** [tcp.c:2581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-2581)
@@ -873,14 +873,14 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\tcp_ext_arg_get`](../../docs/core_catalog/bindings/net.lm2#L19908)
+- [`net.tcp_ext_arg_get`](../../docs/core_catalog/bindings/net.lm2#L19908)
 
   **Result:** data pointer at the given index
 
   **Call shape [`tcp_ext_arg_get`](../../docs/core_catalog/bindings/net.lm2#L19908):**
 
   ```lm2
-  net\lwip\tcp_ext_arg_get(input_pcb input_id)
+  net.lwip\tcp_ext_arg_get(input_pcb input_id)
   ```
 
   **C implementation:** [tcp.c:2641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-2641)
@@ -893,12 +893,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\tcp_ext_arg_set`](../../docs/core_catalog/bindings/net.lm2#L22411)
+- [`net.tcp_ext_arg_set`](../../docs/core_catalog/bindings/net.lm2#L22411)
 
   **Call shape [`tcp_ext_arg_set`](../../docs/core_catalog/bindings/net.lm2#L22411):**
 
   ```lm2
-  net\lwip\tcp_ext_arg_set(input_pcb input_id input_arg)
+  net.lwip\tcp_ext_arg_set(input_pcb input_id input_arg)
   ```
 
   **C implementation:** [tcp.c:2623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-2623)
@@ -911,12 +911,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\tcp_poll`](../../docs/core_catalog/bindings/net.lm2#L22328)
+- [`net.tcp_poll`](../../docs/core_catalog/bindings/net.lm2#L22328)
 
   **Call shape [`tcp_poll`](../../docs/core_catalog/bindings/net.lm2#L22328):**
 
   ```lm2
-  net\lwip\tcp_poll(input_pcb input_poll input_interval)
+  net.lwip\tcp_poll(input_pcb input_poll input_interval)
   ```
 
   **C implementation:** [tcp.c:2115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-2115)
@@ -929,12 +929,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\tcp_sent`](../../docs/core_catalog/bindings/net.lm2#L22350)
+- [`net.tcp_sent`](../../docs/core_catalog/bindings/net.lm2#L22350)
 
   **Call shape [`tcp_sent`](../../docs/core_catalog/bindings/net.lm2#L22350):**
 
   ```lm2
-  net\lwip\tcp_sent(input_pcb input_sent)
+  net.lwip\tcp_sent(input_pcb input_sent)
   ```
 
   **C implementation:** [tcp.c:2040](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-2040)
@@ -947,12 +947,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\tcp_setprio`](../../docs/core_catalog/bindings/net.lm2#L22384)
+- [`net.tcp_setprio`](../../docs/core_catalog/bindings/net.lm2#L22384)
 
   **Call shape [`tcp_setprio`](../../docs/core_catalog/bindings/net.lm2#L22384):**
 
   ```lm2
-  net\lwip\tcp_setprio(input_pcb input_prio)
+  net.lwip\tcp_setprio(input_pcb input_prio)
   ```
 
   **C implementation:** [tcp.c:1648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-1648)
@@ -965,7 +965,7 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\tcp_shutdown`](../../docs/core_catalog/bindings/net.lm2#L22219)
+- [`net.tcp_shutdown`](../../docs/core_catalog/bindings/net.lm2#L22219)
 
   **Result:** ERR_OK if shutdown succeeded (or the PCB has already been shut down)
   another err_t on error.
@@ -973,7 +973,7 @@ Options control timeouts, buffer sizes and how a connection is serviced.
   **Call shape [`tcp_shutdown`](../../docs/core_catalog/bindings/net.lm2#L22219):**
 
   ```lm2
-  net\lwip\tcp_shutdown(input_pcb input_shut_rx input_shut_tx)
+  net.lwip\tcp_shutdown(input_pcb input_shut_rx input_shut_tx)
   ```
 
   **C implementation:** [tcp.c:515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-515)
@@ -995,12 +995,12 @@ Operations transfer the next chunk or report received data; interpret the result
 | `conn`, `pcb`, `recv` | Conn/pcb selects the connection; recv installs the incoming-data callback. |
 | `dataptr`, `len`, `apiflags` | Write queues len bytes from dataptr; apiflags controls copying and the more-data flag. Recved/tcp_recvd takes the number of bytes consumed by the application and releases receive-window space. |
 
-- [`net\altcp_output`](../../docs/core_catalog/bindings/net.lm2#L23577)
+- [`net.altcp_output`](../../docs/core_catalog/bindings/net.lm2#L23577)
 
   **Call shape [`altcp_output`](../../docs/core_catalog/bindings/net.lm2#L23577):**
 
   ```lm2
-  net\lwip\altcp_output(input_conn)
+  net.lwip\altcp_output(input_conn)
   ```
 
   **C implementation:** [altcp.c:393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-393)
@@ -1013,12 +1013,12 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\altcp_recv`](../../docs/core_catalog/bindings/net.lm2#L20026)
+- [`net.altcp_recv`](../../docs/core_catalog/bindings/net.lm2#L20026)
 
   **Call shape [`altcp_recv`](../../docs/core_catalog/bindings/net.lm2#L20026):**
 
   ```lm2
-  net\lwip\altcp_recv(input_conn input_recv)
+  net.lwip\altcp_recv(input_conn input_recv)
   ```
 
   **C implementation:** [altcp.c:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-237)
@@ -1031,12 +1031,12 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\altcp_recved`](../../docs/core_catalog/bindings/net.lm2#L20182)
+- [`net.altcp_recved`](../../docs/core_catalog/bindings/net.lm2#L20182)
 
   **Call shape [`altcp_recved`](../../docs/core_catalog/bindings/net.lm2#L20182):**
 
   ```lm2
-  net\lwip\altcp_recved(input_conn input_len)
+  net.lwip\altcp_recved(input_conn input_len)
   ```
 
   **C implementation:** [altcp.c:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-291)
@@ -1049,12 +1049,12 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\altcp_write`](../../docs/core_catalog/bindings/net.lm2#L20054)
+- [`net.altcp_write`](../../docs/core_catalog/bindings/net.lm2#L20054)
 
   **Call shape [`altcp_write`](../../docs/core_catalog/bindings/net.lm2#L20054):**
 
   ```lm2
-  net\lwip\altcp_write(input_conn input_dataptr input_len input_apiflags)
+  net.lwip\altcp_write(input_conn input_dataptr input_len input_apiflags)
   ```
 
   **C implementation:** [altcp.c:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-380)
@@ -1067,12 +1067,12 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netconn_tcp_recvd`](../../docs/core_catalog/bindings/net.lm2#L20545)
+- [`net.netconn_tcp_recvd`](../../docs/core_catalog/bindings/net.lm2#L20545)
 
   **Call shape [`netconn_tcp_recvd`](../../docs/core_catalog/bindings/net.lm2#L20545):**
 
   ```lm2
-  net\lwip\netconn_tcp_recvd(input_conn input_len)
+  net.lwip\netconn_tcp_recvd(input_conn input_len)
   ```
 
   Source: [api.h:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-339) · [LMX adapter: net.lm2:20538](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20538)
@@ -1083,7 +1083,7 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\tcp_output`](../../docs/core_catalog/bindings/net.lm2#L24100)
+- [`net.tcp_output`](../../docs/core_catalog/bindings/net.lm2#L24100)
 
   **Result:** ERR_OK if data has been sent or nothing to send
   another err_t on error
@@ -1091,7 +1091,7 @@ Operations transfer the next chunk or report received data; interpret the result
   **Call shape [`tcp_output`](../../docs/core_catalog/bindings/net.lm2#L24100):**
 
   ```lm2
-  net\lwip\tcp_output(input_pcb)
+  net.lwip\tcp_output(input_pcb)
   ```
 
   <a id="worked-capi_d34d9d4475a2cdf1"></a>
@@ -1100,7 +1100,7 @@ Operations transfer the next chunk or report received data; interpret the result
   Call `tcp_output` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :net\lwip\err_t net\lwip\tcp_output(pcb)
+  observed :net.lwip\err_t net.lwip\tcp_output(pcb)
   matched :int (observed = expectedStatus)
   ```
 
@@ -1116,12 +1116,12 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\tcp_recv`](../../docs/core_catalog/bindings/net.lm2#L22339)
+- [`net.tcp_recv`](../../docs/core_catalog/bindings/net.lm2#L22339)
 
   **Call shape [`tcp_recv`](../../docs/core_catalog/bindings/net.lm2#L22339):**
 
   ```lm2
-  net\lwip\tcp_recv(input_pcb input_recv)
+  net.lwip\tcp_recv(input_pcb input_recv)
   ```
 
   **C implementation:** [tcp.c:2020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-2020)
@@ -1134,12 +1134,12 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\tcp_recved`](../../docs/core_catalog/bindings/net.lm2#L22361)
+- [`net.tcp_recved`](../../docs/core_catalog/bindings/net.lm2#L22361)
 
   **Call shape [`tcp_recved`](../../docs/core_catalog/bindings/net.lm2#L22361):**
 
   ```lm2
-  net\lwip\tcp_recved(input_pcb input_len)
+  net.lwip\tcp_recved(input_pcb input_len)
   ```
 
   **C implementation:** [tcp.c:972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-972)
@@ -1152,14 +1152,14 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\tcp_write`](../../docs/core_catalog/bindings/net.lm2#L22205)
+- [`net.tcp_write`](../../docs/core_catalog/bindings/net.lm2#L22205)
 
   **Result:** ERR_OK if enqueued, another err_t on error
 
   **Call shape [`tcp_write`](../../docs/core_catalog/bindings/net.lm2#L22205):**
 
   ```lm2
-  net\lwip\tcp_write(input_pcb input_dataptr input_len input_apiflags)
+  net.lwip\tcp_write(input_pcb input_dataptr input_len input_apiflags)
   ```
 
   **C implementation:** [tcp_out.c:393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp_out.c&lang=en#line-393)
@@ -1183,12 +1183,12 @@ Queues retain pending work and event servicing advances communication.
 | `p`, `inp`, `input_fn` | P is the incoming packet, inp its receiving interface; input_fn selects the packet handler. |
 | `msecs`, `h`, `arg` | Timeout schedules h(arg) after msecs milliseconds; untimeout cancels by the same h/arg pair. |
 
-- [`net\tcp_ext_arg_set_callbacks`](../../docs/core_catalog/bindings/net.lm2#L22398)
+- [`net.tcp_ext_arg_set_callbacks`](../../docs/core_catalog/bindings/net.lm2#L22398)
 
   **Call shape [`tcp_ext_arg_set_callbacks`](../../docs/core_catalog/bindings/net.lm2#L22398):**
 
   ```lm2
-  net\lwip\tcp_ext_arg_set_callbacks(input_pcb input_id input_callbacks)
+  net.lwip\tcp_ext_arg_set_callbacks(input_pcb input_id input_callbacks)
   ```
 
   **C implementation:** [tcp.c:2604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-2604)
@@ -1201,12 +1201,12 @@ Queues retain pending work and event servicing advances communication.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\tcpip_callback`](../../docs/core_catalog/bindings/net.lm2#L22827)
+- [`net.tcpip_callback`](../../docs/core_catalog/bindings/net.lm2#L22827)
 
   **Call shape [`tcpip_callback`](../../docs/core_catalog/bindings/net.lm2#L22827):**
 
   ```lm2
-  net\lwip\tcpip_callback(input_function input_ctx)
+  net.lwip\tcpip_callback(input_function input_ctx)
   ```
 
   Source: [tcpip.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-83) · [LMX adapter: net.lm2:22820](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22820)
@@ -1217,12 +1217,12 @@ Queues retain pending work and event servicing advances communication.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\tcpip_callback_wait`](../../docs/core_catalog/bindings/net.lm2#L22833)
+- [`net.tcpip_callback_wait`](../../docs/core_catalog/bindings/net.lm2#L22833)
 
   **Call shape [`tcpip_callback_wait`](../../docs/core_catalog/bindings/net.lm2#L22833):**
 
   ```lm2
-  net\lwip\tcpip_callback_wait(input_function input_ctx)
+  net.lwip\tcpip_callback_wait(input_function input_ctx)
   ```
 
   Source: [tcpip.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-84) · [LMX adapter: net.lm2:22820](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22820)
@@ -1233,12 +1233,12 @@ Queues retain pending work and event servicing advances communication.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\tcpip_callbackmsg_delete`](../../docs/core_catalog/bindings/net.lm2#L24153)
+- [`net.tcpip_callbackmsg_delete`](../../docs/core_catalog/bindings/net.lm2#L24153)
 
   **Call shape [`tcpip_callbackmsg_delete`](../../docs/core_catalog/bindings/net.lm2#L24153):**
 
   ```lm2
-  net\lwip\tcpip_callbackmsg_delete(input_msg)
+  net.lwip\tcpip_callbackmsg_delete(input_msg)
   ```
 
   Source: [tcpip.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-91) · [LMX adapter: net.lm2:24148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24148)
@@ -1249,12 +1249,12 @@ Queues retain pending work and event servicing advances communication.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\tcpip_callbackmsg_new`](../../docs/core_catalog/bindings/net.lm2#L22850)
+- [`net.tcpip_callbackmsg_new`](../../docs/core_catalog/bindings/net.lm2#L22850)
 
   **Call shape [`tcpip_callbackmsg_new`](../../docs/core_catalog/bindings/net.lm2#L22850):**
 
   ```lm2
-  net\lwip\tcpip_callbackmsg_new(input_function input_ctx)
+  net.lwip\tcpip_callbackmsg_new(input_function input_ctx)
   ```
 
   Source: [tcpip.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-85) · [LMX adapter: net.lm2:22843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22843) · [tcpip.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-90) · [LMX adapter: net.lm2:22843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22843)
@@ -1265,12 +1265,12 @@ Queues retain pending work and event servicing advances communication.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\tcpip_callbackmsg_trycallback`](../../docs/core_catalog/bindings/net.lm2#L24138)
+- [`net.tcpip_callbackmsg_trycallback`](../../docs/core_catalog/bindings/net.lm2#L24138)
 
   **Call shape [`tcpip_callbackmsg_trycallback`](../../docs/core_catalog/bindings/net.lm2#L24138):**
 
   ```lm2
-  net\lwip\tcpip_callbackmsg_trycallback(input_msg)
+  net.lwip\tcpip_callbackmsg_trycallback(input_msg)
   ```
 
   <a id="worked-capi_b1664999002c8d07"></a>
@@ -1279,7 +1279,7 @@ Queues retain pending work and event servicing advances communication.
   Call `tcpip_callbackmsg_trycallback` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :net\lwip\err_t net\lwip\tcpip_callbackmsg_trycallback(msg)
+  observed :net.lwip\err_t net.lwip\tcpip_callbackmsg_trycallback(msg)
   matched :int (observed = expectedStatus)
   ```
 
@@ -1293,12 +1293,12 @@ Queues retain pending work and event servicing advances communication.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\tcpip_callbackmsg_trycallback_fromisr`](../../docs/core_catalog/bindings/net.lm2#L24144)
+- [`net.tcpip_callbackmsg_trycallback_fromisr`](../../docs/core_catalog/bindings/net.lm2#L24144)
 
   **Call shape [`tcpip_callbackmsg_trycallback_fromisr`](../../docs/core_catalog/bindings/net.lm2#L24144):**
 
   ```lm2
-  net\lwip\tcpip_callbackmsg_trycallback_fromisr(input_msg)
+  net.lwip\tcpip_callbackmsg_trycallback_fromisr(input_msg)
   ```
 
   Source: [tcpip.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-93) · [LMX adapter: net.lm2:24132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24132)
@@ -1309,12 +1309,12 @@ Queues retain pending work and event servicing advances communication.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\tcpip_init`](../../docs/core_catalog/bindings/net.lm2#L22861)
+- [`net.tcpip_init`](../../docs/core_catalog/bindings/net.lm2#L22861)
 
   **Call shape [`tcpip_init`](../../docs/core_catalog/bindings/net.lm2#L22861):**
 
   ```lm2
-  net\lwip\tcpip_init(input_tcpip_init_done input_arg)
+  net.lwip\tcpip_init(input_tcpip_init_done input_arg)
   ```
 
   Source: [tcpip.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-77) · [LMX adapter: net.lm2:22855](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22855)
@@ -1325,12 +1325,12 @@ Queues retain pending work and event servicing advances communication.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\tcpip_inpkt`](../../docs/core_catalog/bindings/net.lm2#L21706)
+- [`net.tcpip_inpkt`](../../docs/core_catalog/bindings/net.lm2#L21706)
 
   **Call shape [`tcpip_inpkt`](../../docs/core_catalog/bindings/net.lm2#L21706):**
 
   ```lm2
-  net\lwip\tcpip_inpkt(input_p input_inp input_input_fn)
+  net.lwip\tcpip_inpkt(input_p input_inp input_input_fn)
   ```
 
   Source: [tcpip.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-79) · [LMX adapter: net.lm2:21697](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21697)
@@ -1341,12 +1341,12 @@ Queues retain pending work and event servicing advances communication.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\tcpip_input`](../../docs/core_catalog/bindings/net.lm2#L21641)
+- [`net.tcpip_input`](../../docs/core_catalog/bindings/net.lm2#L21641)
 
   **Call shape [`tcpip_input`](../../docs/core_catalog/bindings/net.lm2#L21641):**
 
   ```lm2
-  net\lwip\tcpip_input(input_p input_inp)
+  net.lwip\tcpip_input(input_p input_inp)
   ```
 
   Source: [tcpip.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-80) · [LMX adapter: net.lm2:21600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21600)
@@ -1357,12 +1357,12 @@ Queues retain pending work and event servicing advances communication.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\tcpip_thread_poll_one`](../../docs/core_catalog/bindings/net.lm2#L23025)
+- [`net.tcpip_thread_poll_one`](../../docs/core_catalog/bindings/net.lm2#L23025)
 
   **Call shape [`tcpip_thread_poll_one`](../../docs/core_catalog/bindings/net.lm2#L23025):**
 
   ```lm2
-  net\lwip\tcpip_thread_poll_one()
+  net.lwip\tcpip_thread_poll_one()
   ```
 
   Source: [tcpip.h:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-105) · [LMX adapter: net.lm2:23020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23020)
@@ -1373,12 +1373,12 @@ Queues retain pending work and event servicing advances communication.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\tcpip_timeout`](../../docs/core_catalog/bindings/net.lm2#L22889)
+- [`net.tcpip_timeout`](../../docs/core_catalog/bindings/net.lm2#L22889)
 
   **Call shape [`tcpip_timeout`](../../docs/core_catalog/bindings/net.lm2#L22889):**
 
   ```lm2
-  net\lwip\tcpip_timeout(input_msecs input_h input_arg)
+  net.lwip\tcpip_timeout(input_msecs input_h input_arg)
   ```
 
   Source: [tcpip.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-100) · [LMX adapter: net.lm2:22880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22880)
@@ -1389,12 +1389,12 @@ Queues retain pending work and event servicing advances communication.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\tcpip_try_callback`](../../docs/core_catalog/bindings/net.lm2#L22839)
+- [`net.tcpip_try_callback`](../../docs/core_catalog/bindings/net.lm2#L22839)
 
   **Call shape [`tcpip_try_callback`](../../docs/core_catalog/bindings/net.lm2#L22839):**
 
   ```lm2
-  net\lwip\tcpip_try_callback(input_function input_ctx)
+  net.lwip\tcpip_try_callback(input_function input_ctx)
   ```
 
   Source: [tcpip.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-82) · [LMX adapter: net.lm2:22820](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22820)
@@ -1405,12 +1405,12 @@ Queues retain pending work and event servicing advances communication.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\tcpip_untimeout`](../../docs/core_catalog/bindings/net.lm2#L22803)
+- [`net.tcpip_untimeout`](../../docs/core_catalog/bindings/net.lm2#L22803)
 
   **Call shape [`tcpip_untimeout`](../../docs/core_catalog/bindings/net.lm2#L22803):**
 
   ```lm2
-  net\lwip\tcpip_untimeout(input_h input_arg)
+  net.lwip\tcpip_untimeout(input_h input_arg)
   ```
 
   Source: [tcpip.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-101) · [LMX adapter: net.lm2:22796](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22796)

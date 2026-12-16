@@ -12,57 +12,57 @@
 
 | Метод | Форма | Действие |
 | --- | --- | --- |
-| `graph\equalFields` | `equalFields(first, second, same)` | Рекурсивно сравнить соответствующие поля в их порядке. По умолчанию: `same` — `0`. |
+| `graph.equalFields` | `equalFields(first, second, same)` | Рекурсивно сравнить соответствующие поля в их порядке. По умолчанию: `same` — `0`. |
 
 ### Поля, свойства и адаптация операций
 
 | Метод | Форма | Действие |
 | --- | --- | --- |
-| `graph\asOperand` | `asOperand(operation template)` | Регистрирует тот же метод в `sys.operators` по шаблону prefix, suffix или binary; отдельный приоритет не принимается. |
-| `graph\assoc` | `assoc(rows, key, same, keyIndex)` | Найти первую строку с подходящим ключом и вернуть её в Maybe. По умолчанию: `same` — `0`, `keyIndex` — `0`. |
-| `graph\getProperties` | `getProperties(properties, indicators, same)` | Найти первое свойство с одним из указанных ключей; вернуть ключ, значение и индекс. По умолчанию: `same` — `0`. |
-| `graph\getProperty` | `getProperty(properties, key, same)` | Найти первое значение свойства по ключу и вернуть его в Maybe. По умолчанию: `same` — `0`. |
-| `graph\mismatch` | `mismatch(first, second, same)` | Найти первый различающийся индекс или границу общего префикса при разной длине. По умолчанию: `same` — `0`. |
-| `graph\pairlis` | `pairlis(keys, values, tail)` | Составить строки ключ-значение из двух последовательностей и добавить указанный хвост. По умолчанию: `tail` — `()`. |
-| `graph\removeProperty` | `removeProperty(properties, key, same)` | Удалить первую пару с данным ключом и вернуть признак удаления. По умолчанию: `same` — `0`. |
-| `graph\searchSequence` | `searchSequence(items, pattern, same, start)` | Найти начало первого полного совпадения подпоследовательности с указанной позиции. По умолчанию: `same` — `0`, `start` — `0`. |
-| `graph\setProperty` | `setProperty(properties, key, value, same)` | Изменить первое совпавшее свойство или добавить новую пару ключ-значение. По умолчанию: `same` — `0`. |
-| `graph\substitute` | `substitute(items, oldValue, newValue, same)` | Создать массив с заменой всех элементов, равных указанному значению. По умолчанию: `same` — `0`. |
+| `graph.asOperand` | `asOperand(operation template)` | Регистрирует тот же метод в `sys.operators` по шаблону prefix, suffix или binary; отдельный приоритет не принимается. |
+| `graph.assoc` | `assoc(rows, key, same, keyIndex)` | Найти первую строку с подходящим ключом и вернуть её в Maybe. По умолчанию: `same` — `0`, `keyIndex` — `0`. |
+| `graph.getProperties` | `getProperties(properties, indicators, same)` | Найти первое свойство с одним из указанных ключей; вернуть ключ, значение и индекс. По умолчанию: `same` — `0`. |
+| `graph.getProperty` | `getProperty(properties, key, same)` | Найти первое значение свойства по ключу и вернуть его в Maybe. По умолчанию: `same` — `0`. |
+| `graph.mismatch` | `mismatch(first, second, same)` | Найти первый различающийся индекс или границу общего префикса при разной длине. По умолчанию: `same` — `0`. |
+| `graph.pairlis` | `pairlis(keys, values, tail)` | Составить строки ключ-значение из двух последовательностей и добавить указанный хвост. По умолчанию: `tail` — `()`. |
+| `graph.removeProperty` | `removeProperty(properties, key, same)` | Удалить первую пару с данным ключом и вернуть признак удаления. По умолчанию: `same` — `0`. |
+| `graph.searchSequence` | `searchSequence(items, pattern, same, start)` | Найти начало первого полного совпадения подпоследовательности с указанной позиции. По умолчанию: `same` — `0`, `start` — `0`. |
+| `graph.setProperty` | `setProperty(properties, key, value, same)` | Изменить первое совпавшее свойство или добавить новую пару ключ-значение. По умолчанию: `same` — `0`. |
+| `graph.substitute` | `substitute(items, oldValue, newValue, same)` | Создать массив с заменой всех элементов, равных указанному значению. По умолчанию: `same` — `0`. |
 
 ### Тип значения
 
 | Метод | Форма | Действие |
 | --- | --- | --- |
-| `graph\type` | `type(x)` | Получить `lmx` из поля `type` записи `{type value}`. Для переменной кадра это объявленный тип. |
+| `graph.type` | `type(x)` | Получить `lmx` из поля `type` записи `{type value}`. Для переменной кадра это объявленный тип. |
 
 ### Типы полей
 
 | Метод | Форма | Действие |
 | --- | --- | --- |
-| `graph\types` | `types(source)` | Вернуть TypeRef непосредственных полей в их порядке, сохраняя общие описания типов. |
+| `graph.types` | `types(source)` | Вернуть TypeRef непосредственных полей в их порядке, сохраняя общие описания типов. |
 
 ### Имена и сигнатуры
 
 | Метод | Форма | Действие |
 | --- | --- | --- |
-| `graph\names` | `names(source)` | Вернуть имена непосредственных полей; безымянные позиции сохраняют типизированное отсутствие имени. |
-| `graph\rename` | `rename(source, indices, labels)` | Скопировать граф и заменить имена выбранных полей. |
-| `graph\signature` | `signature(operation)` | Получить позиционное описание входов и результата метода. |
+| `graph.names` | `names(source)` | Вернуть имена непосредственных полей; безымянные позиции сохраняют типизированное отсутствие имени. |
+| `graph.rename` | `rename(source, indices, labels)` | Скопировать граф и заменить имена выбранных полей. |
+| `graph.signature` | `signature(operation)` | Получить позиционное описание входов и результата метода. |
 
 ### Выбор и композиция полей
 
 | Метод | Форма | Действие |
 | --- | --- | --- |
-| `graph\bindFields` | `bindFields(operation, bindings)` | Задать значения DATA по умолчанию через merge, сохранив входные позиции метода. |
-| `graph\composeData` | `composeData(code, overlay)` | Объединить фактическую DATA метода с явно переданными данными. |
-| `graph\defaults` | `defaults(source, fallback)` | Дополнить источник резервными полями; существующие поля источника сохраняются. |
-| `graph\derive` | `derive(base, extension)` | Построить производную структуру обычной композицией merge. |
-| `graph\diff` | `diff(before, after)` | Описать различия последовательностей по идентичности записей полей. |
-| `graph\omit` | `omit(source, indices)` | Создать последовательность без полей с указанными индексами. |
-| `graph\patch` | `patch(source, change)` | Применить заранее проверенные изменения к новому контейнеру полей. |
-| `graph\project` | `project(source, indices)` | Глубоко скопировать выбранные поля через одну общую карту графа. |
-| `graph\reorder` | `reorder(source, permutation)` | Создать последовательность полей по полной проверенной перестановке. |
-| `graph\select` | `select(source, indices)` | Выбрать поля по индексам, сохранив их типы и профиль хранения. |
+| `graph.bindFields` | `bindFields(operation, bindings)` | Задать значения DATA по умолчанию через merge, сохранив входные позиции метода. |
+| `graph.composeData` | `composeData(code, overlay)` | Объединить фактическую DATA метода с явно переданными данными. |
+| `graph.defaults` | `defaults(source, fallback)` | Дополнить источник резервными полями; существующие поля источника сохраняются. |
+| `graph.derive` | `derive(base, extension)` | Построить производную структуру обычной композицией merge. |
+| `graph.diff` | `diff(before, after)` | Описать различия последовательностей по идентичности записей полей. |
+| `graph.omit` | `omit(source, indices)` | Создать последовательность без полей с указанными индексами. |
+| `graph.patch` | `patch(source, change)` | Применить заранее проверенные изменения к новому контейнеру полей. |
+| `graph.project` | `project(source, indices)` | Глубоко скопировать выбранные поля через одну общую карту графа. |
+| `graph.reorder` | `reorder(source, permutation)` | Создать последовательность полей по полной проверенной перестановке. |
+| `graph.select` | `select(source, indices)` | Выбрать поля по индексам, сохранив их типы и профиль хранения. |
 
 [Полные контракты методов](../../docs/core_catalog/core/inventory.lmx)
 

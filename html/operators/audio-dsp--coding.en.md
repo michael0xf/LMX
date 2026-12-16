@@ -6,7 +6,7 @@ Coding and error detection — the liquid-dsp library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `audio\dsp`.
+Group: `audio.dsp`.
 
 CRC provides an integrity check, FEC adds redundancy for error correction, and interleaving permutes data before transmission. The selected scheme determines encoded and original block sizes.
 
@@ -30,14 +30,14 @@ Encode bit sequences and detect or correct errors.
 | `_sym_in_bps`, `_sym_out_bps`, `_bps`, `_num_written` | Symbol bit widths before/after conversion and destination for the actual symbol count written. |
 | `_soft_bits`, `_k` | Soft decisions for individual bits and their count. |
 
-- [`audio\dsp\count_bit_errors`](../../docs/core_catalog/bindings/audio.lm2#L31219)
+- [`audio.dsp\count_bit_errors`](../../docs/core_catalog/bindings/audio.lm2#L31219)
 
   useful functions
 
   **Call shape [`count_bit_errors`](../../docs/core_catalog/bindings/audio.lm2#L31219):**
 
   ```lm2
-  audio\dsp\liquid_dsp\count_bit_errors(input__s1 input__s2)
+  audio.dsp\liquid_dsp\count_bit_errors(input__s1 input__s2)
   ```
 
   <details>
@@ -59,14 +59,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\count_bit_errors_array`](../../docs/core_catalog/bindings/audio.lm2#L21792)
+- [`audio.dsp\count_bit_errors_array`](../../docs/core_catalog/bindings/audio.lm2#L21792)
 
   counts the number of different bits between two arrays of symbols
 
   **Call shape [`count_bit_errors_array`](../../docs/core_catalog/bindings/audio.lm2#L21792):**
 
   ```lm2
-  audio\dsp\liquid_dsp\count_bit_errors_array(input__msg0 input__msg1 input__n)
+  audio.dsp\liquid_dsp\count_bit_errors_array(input__msg0 input__msg1 input__n)
   ```
 
   <details>
@@ -86,14 +86,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\gray_decode`](../../docs/core_catalog/bindings/audio.lm2#L31346)
+- [`audio.dsp\gray_decode`](../../docs/core_catalog/bindings/audio.lm2#L31346)
 
   converts a gray-encoded symbol to binary-coded decimal (BCD)
 
   **Call shape [`gray_decode`](../../docs/core_catalog/bindings/audio.lm2#L31346):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gray_decode(input_symbol_in)
+  audio.dsp\liquid_dsp\gray_decode(input_symbol_in)
   ```
 
   <details>
@@ -113,14 +113,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\gray_encode`](../../docs/core_catalog/bindings/audio.lm2#L31352)
+- [`audio.dsp\gray_encode`](../../docs/core_catalog/bindings/audio.lm2#L31352)
 
   converts binary-coded decimal (BCD) to gray, ensuring successive values differ by exactly one bit
 
   **Call shape [`gray_encode`](../../docs/core_catalog/bindings/audio.lm2#L31352):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gray_encode(input_symbol_in)
+  audio.dsp\liquid_dsp\gray_encode(input_symbol_in)
   ```
 
   <details>
@@ -140,14 +140,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_count_leading_zeros`](../../docs/core_catalog/bindings/audio.lm2#L31261)
+- [`audio.dsp\liquid_count_leading_zeros`](../../docs/core_catalog/bindings/audio.lm2#L31261)
 
   Count leading zeros in an integer
 
   **Call shape [`liquid_count_leading_zeros`](../../docs/core_catalog/bindings/audio.lm2#L31261):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_count_leading_zeros(input__x)
+  audio.dsp\liquid_dsp\liquid_count_leading_zeros(input__x)
   ```
 
   <details>
@@ -168,14 +168,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_count_ones`](../../docs/core_catalog/bindings/audio.lm2#L31267)
+- [`audio.dsp\liquid_count_ones`](../../docs/core_catalog/bindings/audio.lm2#L31267)
 
   Count the number of ones in an integer (native length)
 
   **Call shape [`liquid_count_ones`](../../docs/core_catalog/bindings/audio.lm2#L31267):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_count_ones(input__x)
+  audio.dsp\liquid_dsp\liquid_count_ones(input__x)
   ```
 
   <a id="worked-capi_cbdf6e17c21cdbbc"></a>
@@ -184,7 +184,7 @@ Encode bit sequences and detect or correct errors.
   Count the flags set in the byte 0x35.
 
   ```lm2
-  uint: mask := 0x35, active := audio\dsp\liquid_dsp\liquid_count_ones(mask)
+  uint: mask := 0x35, active := audio.dsp\liquid_dsp\liquid_count_ones(mask)
   ```
 
   The binary spelling 00110101 has four set bits.
@@ -206,14 +206,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_count_ones_mod2`](../../docs/core_catalog/bindings/audio.lm2#L31273)
+- [`audio.dsp\liquid_count_ones_mod2`](../../docs/core_catalog/bindings/audio.lm2#L31273)
 
   Count number of ones in an integer (native length), modulo 2
 
   **Call shape [`liquid_count_ones_mod2`](../../docs/core_catalog/bindings/audio.lm2#L31273):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_count_ones_mod2(input__x)
+  audio.dsp\liquid_dsp\liquid_count_ones_mod2(input__x)
   ```
 
   <details>
@@ -233,14 +233,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_count_ones_mod2_uint16`](../../docs/core_catalog/bindings/audio.lm2#L31374)
+- [`audio.dsp\liquid_count_ones_mod2_uint16`](../../docs/core_catalog/bindings/audio.lm2#L31374)
 
   Count the number of ones in a 16-bit integer, modulo 2
 
   **Call shape [`liquid_count_ones_mod2_uint16`](../../docs/core_catalog/bindings/audio.lm2#L31374):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_count_ones_mod2_uint16(input__x)
+  audio.dsp\liquid_dsp\liquid_count_ones_mod2_uint16(input__x)
   ```
 
   **C implementation:** [byte_utilities.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fbyte_utilities.c&lang=en#line-71)
@@ -253,14 +253,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_count_ones_mod2_uint32`](../../docs/core_catalog/bindings/audio.lm2#L31402)
+- [`audio.dsp\liquid_count_ones_mod2_uint32`](../../docs/core_catalog/bindings/audio.lm2#L31402)
 
   Count the number of ones in a 32-bit integer, modulo 2
 
   **Call shape [`liquid_count_ones_mod2_uint32`](../../docs/core_catalog/bindings/audio.lm2#L31402):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_count_ones_mod2_uint32(input__x)
+  audio.dsp\liquid_dsp\liquid_count_ones_mod2_uint32(input__x)
   ```
 
   **C implementation:** [byte_utilities.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fbyte_utilities.c&lang=en#line-77)
@@ -273,14 +273,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_count_ones_uint16`](../../docs/core_catalog/bindings/audio.lm2#L31380)
+- [`audio.dsp\liquid_count_ones_uint16`](../../docs/core_catalog/bindings/audio.lm2#L31380)
 
   Count the number of ones in a 16-bit integer
 
   **Call shape [`liquid_count_ones_uint16`](../../docs/core_catalog/bindings/audio.lm2#L31380):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_count_ones_uint16(input__x)
+  audio.dsp\liquid_dsp\liquid_count_ones_uint16(input__x)
   ```
 
   **C implementation:** [byte_utilities.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fbyte_utilities.c&lang=en#line-35)
@@ -293,14 +293,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_count_ones_uint32`](../../docs/core_catalog/bindings/audio.lm2#L31408)
+- [`audio.dsp\liquid_count_ones_uint32`](../../docs/core_catalog/bindings/audio.lm2#L31408)
 
   Count the number of ones in a 32-bit integer
 
   **Call shape [`liquid_count_ones_uint32`](../../docs/core_catalog/bindings/audio.lm2#L31408):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_count_ones_uint32(input__x)
+  audio.dsp\liquid_dsp\liquid_count_ones_uint32(input__x)
   ```
 
   **C implementation:** [byte_utilities.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fbyte_utilities.c&lang=en#line-42)
@@ -313,14 +313,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_hamming`](../../docs/core_catalog/bindings/audio.lm2#L30604)
+- [`audio.dsp\liquid_hamming`](../../docs/core_catalog/bindings/audio.lm2#L30604)
 
   Hamming window
 
   **Call shape [`liquid_hamming`](../../docs/core_catalog/bindings/audio.lm2#L30604):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_hamming(input__i input__wlen)
+  audio.dsp\liquid_dsp\liquid_hamming(input__i input__wlen)
   ```
 
   <details>
@@ -340,14 +340,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_lbcircshift`](../../docs/core_catalog/bindings/audio.lm2#L21934)
+- [`audio.dsp\liquid_lbcircshift`](../../docs/core_catalog/bindings/audio.lm2#L21934)
 
   circular shift array to the left _b bits
 
   **Call shape [`liquid_lbcircshift`](../../docs/core_catalog/bindings/audio.lm2#L21934):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_lbcircshift(input__src input__n input__b)
+  audio.dsp\liquid_dsp\liquid_lbcircshift(input__src input__n input__b)
   ```
 
   <details>
@@ -367,14 +367,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_lbshift`](../../docs/core_catalog/bindings/audio.lm2#L21942)
+- [`audio.dsp\liquid_lbshift`](../../docs/core_catalog/bindings/audio.lm2#L21942)
 
   shift array to the left _b bits, filling in zeros
 
   **Call shape [`liquid_lbshift`](../../docs/core_catalog/bindings/audio.lm2#L21942):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_lbshift(input__src input__n input__b)
+  audio.dsp\liquid_dsp\liquid_lbshift(input__src input__n input__b)
   ```
 
   <details>
@@ -394,14 +394,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_lcircshift`](../../docs/core_catalog/bindings/audio.lm2#L21950)
+- [`audio.dsp\liquid_lcircshift`](../../docs/core_catalog/bindings/audio.lm2#L21950)
 
   circular shift array to the left _b bytes
 
   **Call shape [`liquid_lcircshift`](../../docs/core_catalog/bindings/audio.lm2#L21950):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_lcircshift(input__src input__n input__b)
+  audio.dsp\liquid_dsp\liquid_lcircshift(input__src input__n input__b)
   ```
 
   <details>
@@ -421,14 +421,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_lshift`](../../docs/core_catalog/bindings/audio.lm2#L21958)
+- [`audio.dsp\liquid_lshift`](../../docs/core_catalog/bindings/audio.lm2#L21958)
 
   shift array to the left _b bytes, filling in zeros
 
   **Call shape [`liquid_lshift`](../../docs/core_catalog/bindings/audio.lm2#L21958):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_lshift(input__src input__n input__b)
+  audio.dsp\liquid_dsp\liquid_lshift(input__src input__n input__b)
   ```
 
   <details>
@@ -448,14 +448,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_msb_index`](../../docs/core_catalog/bindings/audio.lm2#L31279)
+- [`audio.dsp\liquid_msb_index`](../../docs/core_catalog/bindings/audio.lm2#L31279)
 
   Most-significant bit index
 
   **Call shape [`liquid_msb_index`](../../docs/core_catalog/bindings/audio.lm2#L31279):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_msb_index(input__x)
+  audio.dsp\liquid_dsp\liquid_msb_index(input__x)
   ```
 
   <details>
@@ -501,14 +501,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_pack_array`](../../docs/core_catalog/bindings/audio.lm2#L22098)
+- [`audio.dsp\liquid_pack_array`](../../docs/core_catalog/bindings/audio.lm2#L22098)
 
   pack binary array with symbol(s)
 
   **Call shape [`liquid_pack_array`](../../docs/core_catalog/bindings/audio.lm2#L22098):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_pack_array(input__src input__n input__k input__b input__sym_in)
+  audio.dsp\liquid_dsp\liquid_pack_array(input__src input__n input__k input__b input__sym_in)
   ```
 
   <details>
@@ -528,14 +528,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_pack_bytes`](../../docs/core_catalog/bindings/audio.lm2#L21878)
+- [`audio.dsp\liquid_pack_bytes`](../../docs/core_catalog/bindings/audio.lm2#L21878)
 
   pack one-bit symbols into bytes (8-bit symbols)
 
   **Call shape [`liquid_pack_bytes`](../../docs/core_catalog/bindings/audio.lm2#L21878):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_pack_bytes(input__sym_in input__sym_in_len input__sym_out input__sym_out_len input__num_written)
+  audio.dsp\liquid_dsp\liquid_pack_bytes(input__sym_in input__sym_in_len input__sym_out input__sym_out_len input__num_written)
   ```
 
   <details>
@@ -555,14 +555,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_pack_soft_bits`](../../docs/core_catalog/bindings/audio.lm2#L21903)
+- [`audio.dsp\liquid_pack_soft_bits`](../../docs/core_catalog/bindings/audio.lm2#L21903)
 
   pack soft bits into symbol
 
   **Call shape [`liquid_pack_soft_bits`](../../docs/core_catalog/bindings/audio.lm2#L21903):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_pack_soft_bits(input__soft_bits input__bps input__sym_out)
+  audio.dsp\liquid_dsp\liquid_pack_soft_bits(input__soft_bits input__bps input__sym_out)
   ```
 
   <details>
@@ -582,14 +582,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_rbcircshift`](../../docs/core_catalog/bindings/audio.lm2#L21966)
+- [`audio.dsp\liquid_rbcircshift`](../../docs/core_catalog/bindings/audio.lm2#L21966)
 
   circular shift array to the right _b bits
 
   **Call shape [`liquid_rbcircshift`](../../docs/core_catalog/bindings/audio.lm2#L21966):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_rbcircshift(input__src input__n input__b)
+  audio.dsp\liquid_dsp\liquid_rbcircshift(input__src input__n input__b)
   ```
 
   <details>
@@ -609,14 +609,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_rbshift`](../../docs/core_catalog/bindings/audio.lm2#L21974)
+- [`audio.dsp\liquid_rbshift`](../../docs/core_catalog/bindings/audio.lm2#L21974)
 
   shift array to the right _b bits, filling in zeros
 
   **Call shape [`liquid_rbshift`](../../docs/core_catalog/bindings/audio.lm2#L21974):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_rbshift(input__src input__n input__b)
+  audio.dsp\liquid_dsp\liquid_rbshift(input__src input__n input__b)
   ```
 
   <details>
@@ -636,14 +636,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_rcircshift`](../../docs/core_catalog/bindings/audio.lm2#L21982)
+- [`audio.dsp\liquid_rcircshift`](../../docs/core_catalog/bindings/audio.lm2#L21982)
 
   circular shift array to the right _b bytes
 
   **Call shape [`liquid_rcircshift`](../../docs/core_catalog/bindings/audio.lm2#L21982):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_rcircshift(input__src input__n input__b)
+  audio.dsp\liquid_dsp\liquid_rcircshift(input__src input__n input__b)
   ```
 
   <details>
@@ -663,14 +663,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_repack_bytes`](../../docs/core_catalog/bindings/audio.lm2#L22047)
+- [`audio.dsp\liquid_repack_bytes`](../../docs/core_catalog/bindings/audio.lm2#L22047)
 
   repack bytes with arbitrary symbol sizes
 
   **Call shape [`liquid_repack_bytes`](../../docs/core_catalog/bindings/audio.lm2#L22047):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_repack_bytes(input__sym_in input__sym_in_bps input__sym_in_len input__sym_out input__sym_out_bps input__sym_out_len input__num_written)
+  audio.dsp\liquid_dsp\liquid_repack_bytes(input__sym_in input__sym_in_bps input__sym_in_len input__sym_out input__sym_out_bps input__sym_out_len input__num_written)
   ```
 
   <details>
@@ -690,14 +690,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_reverse_byte`](../../docs/core_catalog/bindings/audio.lm2#L30352)
+- [`audio.dsp\liquid_reverse_byte`](../../docs/core_catalog/bindings/audio.lm2#L30352)
 
   reverse byte, word, etc.
 
   **Call shape [`liquid_reverse_byte`](../../docs/core_catalog/bindings/audio.lm2#L30352):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_reverse_byte(input__x)
+  audio.dsp\liquid_dsp\liquid_reverse_byte(input__x)
   ```
 
   <details>
@@ -719,14 +719,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_reverse_uint16`](../../docs/core_catalog/bindings/audio.lm2#L31292)
+- [`audio.dsp\liquid_reverse_uint16`](../../docs/core_catalog/bindings/audio.lm2#L31292)
 
   reverse integer with 16 bits of data
 
   **Call shape [`liquid_reverse_uint16`](../../docs/core_catalog/bindings/audio.lm2#L31292):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_reverse_uint16(input__x)
+  audio.dsp\liquid_dsp\liquid_reverse_uint16(input__x)
   ```
 
   **C implementation:** [byte_utilities.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fbyte_utilities.c&lang=en#line-225)
@@ -739,14 +739,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_reverse_uint24`](../../docs/core_catalog/bindings/audio.lm2#L31298)
+- [`audio.dsp\liquid_reverse_uint24`](../../docs/core_catalog/bindings/audio.lm2#L31298)
 
   reverse integer with 24 bits of data
 
   **Call shape [`liquid_reverse_uint24`](../../docs/core_catalog/bindings/audio.lm2#L31298):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_reverse_uint24(input__x)
+  audio.dsp\liquid_dsp\liquid_reverse_uint24(input__x)
   ```
 
   **C implementation:** [byte_utilities.c:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fbyte_utilities.c&lang=en#line-232)
@@ -759,14 +759,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_reverse_uint32`](../../docs/core_catalog/bindings/audio.lm2#L31304)
+- [`audio.dsp\liquid_reverse_uint32`](../../docs/core_catalog/bindings/audio.lm2#L31304)
 
   reverse integer with 32 bits of data
 
   **Call shape [`liquid_reverse_uint32`](../../docs/core_catalog/bindings/audio.lm2#L31304):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_reverse_uint32(input__x)
+  audio.dsp\liquid_dsp\liquid_reverse_uint32(input__x)
   ```
 
   **C implementation:** [byte_utilities.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fbyte_utilities.c&lang=en#line-240)
@@ -779,14 +779,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_rshift`](../../docs/core_catalog/bindings/audio.lm2#L21990)
+- [`audio.dsp\liquid_rshift`](../../docs/core_catalog/bindings/audio.lm2#L21990)
 
   shift array to the right _b bytes, filling in zeros
 
   **Call shape [`liquid_rshift`](../../docs/core_catalog/bindings/audio.lm2#L21990):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_rshift(input__src input__n input__b)
+  audio.dsp\liquid_dsp\liquid_rshift(input__src input__n input__b)
   ```
 
   <details>
@@ -806,14 +806,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_sprintf_bitstring`](../../docs/core_catalog/bindings/audio.lm2#L18401)
+- [`audio.dsp\liquid_sprintf_bitstring`](../../docs/core_catalog/bindings/audio.lm2#L18401)
 
   print bitstring to char array
 
   **Call shape [`liquid_sprintf_bitstring`](../../docs/core_catalog/bindings/audio.lm2#L18401):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_sprintf_bitstring(input__str input__x input__n)
+  audio.dsp\liquid_dsp\liquid_sprintf_bitstring(input__str input__x input__n)
   ```
 
   **C implementation:** [byte_utilities.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fbyte_utilities.c&lang=en#line-161)
@@ -826,14 +826,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_unpack_array`](../../docs/core_catalog/bindings/audio.lm2#L22081)
+- [`audio.dsp\liquid_unpack_array`](../../docs/core_catalog/bindings/audio.lm2#L22081)
 
   unpack symbols from binary array
 
   **Call shape [`liquid_unpack_array`](../../docs/core_catalog/bindings/audio.lm2#L22081):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_unpack_array(input__src input__n input__k input__b input__sym_out)
+  audio.dsp\liquid_dsp\liquid_unpack_array(input__src input__n input__k input__b input__sym_out)
   ```
 
   <details>
@@ -853,14 +853,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_unpack_bytes`](../../docs/core_catalog/bindings/audio.lm2#L21888)
+- [`audio.dsp\liquid_unpack_bytes`](../../docs/core_catalog/bindings/audio.lm2#L21888)
 
   unpack 8-bit symbols (full bytes) into one-bit symbols
 
   **Call shape [`liquid_unpack_bytes`](../../docs/core_catalog/bindings/audio.lm2#L21888):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_unpack_bytes(input__sym_in input__sym_in_len input__sym_out input__sym_out_len input__num_written)
+  audio.dsp\liquid_dsp\liquid_unpack_bytes(input__sym_in input__sym_in_len input__sym_out input__sym_out_len input__num_written)
   ```
 
   <details>
@@ -880,14 +880,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_unpack_soft_bits`](../../docs/core_catalog/bindings/audio.lm2#L26233)
+- [`audio.dsp\liquid_unpack_soft_bits`](../../docs/core_catalog/bindings/audio.lm2#L26233)
 
   unpack soft bits into symbol
 
   **Call shape [`liquid_unpack_soft_bits`](../../docs/core_catalog/bindings/audio.lm2#L26233):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_unpack_soft_bits(input__sym_in input__bps input__soft_bits)
+  audio.dsp\liquid_dsp\liquid_unpack_soft_bits(input__sym_in input__bps input__soft_bits)
   ```
 
   <details>
@@ -916,14 +916,14 @@ Encode bit sequences and detect or correct errors.
 | `_msg`, `_n` | Message buffer and payload byte length. For append, the buffer also holds the CRC. |
 | `_key` | Computed CRC value for a separate check. |
 
-- [`audio\dsp\crc_append_key`](../../docs/core_catalog/bindings/audio.lm2#L10836)
+- [`audio.dsp\crc_append_key`](../../docs/core_catalog/bindings/audio.lm2#L10836)
 
   generate error-detection key and append to end of message
 
   **Call shape [`crc_append_key`](../../docs/core_catalog/bindings/audio.lm2#L10836):**
 
   ```lm2
-  audio\dsp\liquid_dsp\crc_append_key(input__scheme input__msg input__n)
+  audio.dsp\liquid_dsp\crc_append_key(input__scheme input__msg input__n)
   ```
 
   **C implementation:** [crc.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fcrc.c&lang=en#line-142)
@@ -936,14 +936,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\crc_check_key`](../../docs/core_catalog/bindings/audio.lm2#L10844)
+- [`audio.dsp\crc_check_key`](../../docs/core_catalog/bindings/audio.lm2#L10844)
 
   check message with key appended to end of array
 
   **Call shape [`crc_check_key`](../../docs/core_catalog/bindings/audio.lm2#L10844):**
 
   ```lm2
-  audio\dsp\liquid_dsp\crc_check_key(input__scheme input__msg input__n)
+  audio.dsp\liquid_dsp\crc_check_key(input__scheme input__msg input__n)
   ```
 
   **C implementation:** [crc.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fcrc.c&lang=en#line-183)
@@ -956,14 +956,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\crc_generate_key`](../../docs/core_catalog/bindings/audio.lm2#L10858)
+- [`audio.dsp\crc_generate_key`](../../docs/core_catalog/bindings/audio.lm2#L10858)
 
   generate error-detection key
 
   **Call shape [`crc_generate_key`](../../docs/core_catalog/bindings/audio.lm2#L10858):**
 
   ```lm2
-  audio\dsp\liquid_dsp\crc_generate_key(input__scheme input__msg input__n)
+  audio.dsp\liquid_dsp\crc_generate_key(input__scheme input__msg input__n)
   ```
 
   **C implementation:** [crc.c:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fcrc.c&lang=en#line-117)
@@ -976,14 +976,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\crc_get_length`](../../docs/core_catalog/bindings/audio.lm2#L6066)
+- [`audio.dsp\crc_get_length`](../../docs/core_catalog/bindings/audio.lm2#L6066)
 
   get length of CRC (bytes)
 
   **Call shape [`crc_get_length`](../../docs/core_catalog/bindings/audio.lm2#L6066):**
 
   ```lm2
-  audio\dsp\liquid_dsp\crc_get_length(input__scheme)
+  audio.dsp\liquid_dsp\crc_get_length(input__scheme)
   ```
 
   <a id="worked-capi_54d00b8371389dc9"></a>
@@ -992,7 +992,7 @@ Encode bit sequences and detect or correct errors.
   Compare the result of `crc_get_length` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :uint audio\dsp\liquid_dsp\crc_get_length(_scheme)
+  measured :uint audio.dsp\liquid_dsp\crc_get_length(_scheme)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -1008,14 +1008,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\crc_sizeof_key`](../../docs/core_catalog/bindings/audio.lm2#L6072)
+- [`audio.dsp\crc_sizeof_key`](../../docs/core_catalog/bindings/audio.lm2#L6072)
 
   get size of key (bytes)
 
   **Call shape [`crc_sizeof_key`](../../docs/core_catalog/bindings/audio.lm2#L6072):**
 
   ```lm2
-  audio\dsp\liquid_dsp\crc_sizeof_key(input__scheme)
+  audio.dsp\liquid_dsp\crc_sizeof_key(input__scheme)
   ```
 
   **C implementation:** [crc.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fcrc.c&lang=en#line-203)
@@ -1028,14 +1028,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\crc_validate_message`](../../docs/core_catalog/bindings/audio.lm2#L10874)
+- [`audio.dsp\crc_validate_message`](../../docs/core_catalog/bindings/audio.lm2#L10874)
 
   validate message using error-detection key
 
   **Call shape [`crc_validate_message`](../../docs/core_catalog/bindings/audio.lm2#L10874):**
 
   ```lm2
-  audio\dsp\liquid_dsp\crc_validate_message(input__scheme input__msg input__n input__key)
+  audio.dsp\liquid_dsp\crc_validate_message(input__scheme input__msg input__n input__key)
   ```
 
   **C implementation:** [crc.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fcrc.c&lang=en#line-164)
@@ -1058,14 +1058,14 @@ Encode bit sequences and detect or correct errors.
 | `_msg_dec`, `_dec_msg_len`, `_msg_enc` | Source/decoded bytes, their length and encoded buffer. Obtain encoded capacity through `fec_get_enc_msg_length`. |
 | `_msg_len` | Message length used to calculate the selected scheme’s parameters. |
 
-- [`audio\dsp\fec_copy`](../../docs/core_catalog/bindings/audio.lm2#L6805)
+- [`audio.dsp\fec_copy`](../../docs/core_catalog/bindings/audio.lm2#L6805)
 
   Copy object including all internal objects and state
 
   **Call shape [`fec_copy`](../../docs/core_catalog/bindings/audio.lm2#L6805):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fec_copy(input__q)
+  audio.dsp\liquid_dsp\fec_copy(input__q)
   ```
 
   <details>
@@ -1085,14 +1085,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\fec_create`](../../docs/core_catalog/bindings/audio.lm2#L12108)
+- [`audio.dsp\fec_create`](../../docs/core_catalog/bindings/audio.lm2#L12108)
 
   Create a fec object of a particular scheme
 
   **Call shape [`fec_create`](../../docs/core_catalog/bindings/audio.lm2#L12108):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fec_create(input__scheme input__opts)
+  audio.dsp\liquid_dsp\fec_create(input__scheme input__opts)
   ```
 
   <details>
@@ -1112,14 +1112,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\fec_decode`](../../docs/core_catalog/bindings/audio.lm2#L12152)
+- [`audio.dsp\fec_decode`](../../docs/core_catalog/bindings/audio.lm2#L12152)
 
   Decode a block of data using a fec scheme
 
   **Call shape [`fec_decode`](../../docs/core_catalog/bindings/audio.lm2#L12152):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fec_decode(input__q input__dec_msg_len input__msg_enc input__msg_dec)
+  audio.dsp\liquid_dsp\fec_decode(input__q input__dec_msg_len input__msg_enc input__msg_dec)
   ```
 
   <details>
@@ -1139,14 +1139,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\fec_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L12161)
+- [`audio.dsp\fec_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L12161)
 
   Decode a block of data using a fec scheme (soft decision)
 
   **Call shape [`fec_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L12161):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fec_decode_soft(input__q input__dec_msg_len input__msg_enc input__msg_dec)
+  audio.dsp\liquid_dsp\fec_decode_soft(input__q input__dec_msg_len input__msg_enc input__msg_dec)
   ```
 
   <details>
@@ -1166,14 +1166,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\fec_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6815)
+- [`audio.dsp\fec_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6815)
 
   Destroy fec object, freeing all internal memory
 
   **Call shape [`fec_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6815):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fec_destroy(input__q)
+  audio.dsp\liquid_dsp\fec_destroy(input__q)
   ```
 
   <details>
@@ -1193,14 +1193,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\fec_encode`](../../docs/core_catalog/bindings/audio.lm2#L12137)
+- [`audio.dsp\fec_encode`](../../docs/core_catalog/bindings/audio.lm2#L12137)
 
   Encode a block of data using a fec scheme
 
   **Call shape [`fec_encode`](../../docs/core_catalog/bindings/audio.lm2#L12137):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fec_encode(input__q input__dec_msg_len input__msg_dec input__msg_enc)
+  audio.dsp\liquid_dsp\fec_encode(input__q input__dec_msg_len input__msg_dec input__msg_enc)
   ```
 
   <details>
@@ -1220,14 +1220,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\fec_get_enc_msg_length`](../../docs/core_catalog/bindings/audio.lm2#L12121)
+- [`audio.dsp\fec_get_enc_msg_length`](../../docs/core_catalog/bindings/audio.lm2#L12121)
 
   Return the encoded message length using a particular error- correction scheme (object-independent method)
 
   **Call shape [`fec_get_enc_msg_length`](../../docs/core_catalog/bindings/audio.lm2#L12121):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fec_get_enc_msg_length(input__scheme input__msg_len)
+  audio.dsp\liquid_dsp\fec_get_enc_msg_length(input__scheme input__msg_len)
   ```
 
   <details>
@@ -1248,14 +1248,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\fec_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L6832)
+- [`audio.dsp\fec_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L6832)
 
   Get the theoretical rate of a particular forward error- correction scheme (object-independent method)
 
   **Call shape [`fec_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L6832):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fec_get_rate(input__scheme)
+  audio.dsp\liquid_dsp\fec_get_rate(input__scheme)
   ```
 
   <a id="worked-capi_2291a0af825c61a3"></a>
@@ -1265,7 +1265,7 @@ Encode bit sequences and detect or correct errors.
 
   ```lm2
   float:
-      observed := audio\dsp\liquid_dsp\fec_get_rate(_scheme)
+      observed := audio.dsp\liquid_dsp\fec_get_rate(_scheme)
       difference := observed - reference
   ```
 
@@ -1289,14 +1289,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\fec_print`](../../docs/core_catalog/bindings/audio.lm2#L6821)
+- [`audio.dsp\fec_print`](../../docs/core_catalog/bindings/audio.lm2#L6821)
 
   Print fec object internals to stdout
 
   **Call shape [`fec_print`](../../docs/core_catalog/bindings/audio.lm2#L6821):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fec_print(input__q)
+  audio.dsp\liquid_dsp\fec_print(input__q)
   ```
 
   <details>
@@ -1316,14 +1316,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\fec_recreate`](../../docs/core_catalog/bindings/audio.lm2#L12095)
+- [`audio.dsp\fec_recreate`](../../docs/core_catalog/bindings/audio.lm2#L12095)
 
   Recreate fec object with new scheme, handling internal memory allocation and re-allocation appropriately
 
   **Call shape [`fec_recreate`](../../docs/core_catalog/bindings/audio.lm2#L12095):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fec_recreate(input__q input__scheme input__opts)
+  audio.dsp\liquid_dsp\fec_recreate(input__q input__scheme input__opts)
   ```
 
   <details>
@@ -1343,12 +1343,12 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\hamming`](../../docs/core_catalog/bindings/audio.lm2#L30570)
+- [`audio.dsp\hamming`](../../docs/core_catalog/bindings/audio.lm2#L30570)
 
   **Call shape [`hamming`](../../docs/core_catalog/bindings/audio.lm2#L30570):**
 
   ```lm2
-  audio\dsp\liquid_dsp\hamming(input__i input__wlen)
+  audio.dsp\liquid_dsp\hamming(input__i input__wlen)
   ```
 
   **C implementation:** [windows.c:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-377)
@@ -1370,14 +1370,14 @@ Encode bit sequences and detect or correct errors.
 | `_n`, `_depth` | Message byte length and interleaver depth. |
 | `_msg_dec`, `_msg_enc` | Original and interleaved sequences; decode restores the original order. |
 
-- [`audio\dsp\interleaver_copy`](../../docs/core_catalog/bindings/audio.lm2#L9487)
+- [`audio.dsp\interleaver_copy`](../../docs/core_catalog/bindings/audio.lm2#L9487)
 
   Copy object including all internal objects and state
 
   **Call shape [`interleaver_copy`](../../docs/core_catalog/bindings/audio.lm2#L9487):**
 
   ```lm2
-  audio\dsp\liquid_dsp\interleaver_copy(input__q)
+  audio.dsp\liquid_dsp\interleaver_copy(input__q)
   ```
 
   <details>
@@ -1397,14 +1397,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\interleaver_create`](../../docs/core_catalog/bindings/audio.lm2#L30961)
+- [`audio.dsp\interleaver_create`](../../docs/core_catalog/bindings/audio.lm2#L30961)
 
   Create interleaver for a specified number of input bytes
 
   **Call shape [`interleaver_create`](../../docs/core_catalog/bindings/audio.lm2#L30961):**
 
   ```lm2
-  audio\dsp\liquid_dsp\interleaver_create(input__n)
+  audio.dsp\liquid_dsp\interleaver_create(input__n)
   ```
 
   <details>
@@ -1424,14 +1424,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\interleaver_decode`](../../docs/core_catalog/bindings/audio.lm2#L16288)
+- [`audio.dsp\interleaver_decode`](../../docs/core_catalog/bindings/audio.lm2#L16288)
 
   Execute reverse interleaver (decoder)
 
   **Call shape [`interleaver_decode`](../../docs/core_catalog/bindings/audio.lm2#L16288):**
 
   ```lm2
-  audio\dsp\liquid_dsp\interleaver_decode(input__q input__msg_enc input__msg_dec)
+  audio.dsp\liquid_dsp\interleaver_decode(input__q input__msg_enc input__msg_dec)
   ```
 
   <details>
@@ -1451,14 +1451,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\interleaver_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L16296)
+- [`audio.dsp\interleaver_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L16296)
 
   Execute reverse interleaver (decoder) on soft bits
 
   **Call shape [`interleaver_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L16296):**
 
   ```lm2
-  audio\dsp\liquid_dsp\interleaver_decode_soft(input__q input__msg_enc input__msg_dec)
+  audio.dsp\liquid_dsp\interleaver_decode_soft(input__q input__msg_enc input__msg_dec)
   ```
 
   <details>
@@ -1478,14 +1478,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\interleaver_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9497)
+- [`audio.dsp\interleaver_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9497)
 
   Destroy interleaver object
 
   **Call shape [`interleaver_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9497):**
 
   ```lm2
-  audio\dsp\liquid_dsp\interleaver_destroy(input__q)
+  audio.dsp\liquid_dsp\interleaver_destroy(input__q)
   ```
 
   <details>
@@ -1505,14 +1505,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\interleaver_encode`](../../docs/core_catalog/bindings/audio.lm2#L16267)
+- [`audio.dsp\interleaver_encode`](../../docs/core_catalog/bindings/audio.lm2#L16267)
 
   Execute forward interleaver (encoder)
 
   **Call shape [`interleaver_encode`](../../docs/core_catalog/bindings/audio.lm2#L16267):**
 
   ```lm2
-  audio\dsp\liquid_dsp\interleaver_encode(input__q input__msg_dec input__msg_enc)
+  audio.dsp\liquid_dsp\interleaver_encode(input__q input__msg_dec input__msg_enc)
   ```
 
   <details>
@@ -1532,14 +1532,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\interleaver_encode_soft`](../../docs/core_catalog/bindings/audio.lm2#L16275)
+- [`audio.dsp\interleaver_encode_soft`](../../docs/core_catalog/bindings/audio.lm2#L16275)
 
   Execute forward interleaver (encoder) on soft bits
 
   **Call shape [`interleaver_encode_soft`](../../docs/core_catalog/bindings/audio.lm2#L16275):**
 
   ```lm2
-  audio\dsp\liquid_dsp\interleaver_encode_soft(input__q input__msg_dec input__msg_enc)
+  audio.dsp\liquid_dsp\interleaver_encode_soft(input__q input__msg_dec input__msg_enc)
   ```
 
   <details>
@@ -1559,14 +1559,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\interleaver_print`](../../docs/core_catalog/bindings/audio.lm2#L9503)
+- [`audio.dsp\interleaver_print`](../../docs/core_catalog/bindings/audio.lm2#L9503)
 
   Print interleaver object internals
 
   **Call shape [`interleaver_print`](../../docs/core_catalog/bindings/audio.lm2#L9503):**
 
   ```lm2
-  audio\dsp\liquid_dsp\interleaver_print(input__q)
+  audio.dsp\liquid_dsp\interleaver_print(input__q)
   ```
 
   <details>
@@ -1586,14 +1586,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\interleaver_set_depth`](../../docs/core_catalog/bindings/audio.lm2#L16309)
+- [`audio.dsp\interleaver_set_depth`](../../docs/core_catalog/bindings/audio.lm2#L16309)
 
   Set depth (number of internal iterations)
 
   **Call shape [`interleaver_set_depth`](../../docs/core_catalog/bindings/audio.lm2#L16309):**
 
   ```lm2
-  audio\dsp\liquid_dsp\interleaver_set_depth(input__q input__depth)
+  audio.dsp\liquid_dsp\interleaver_set_depth(input__q input__depth)
   ```
 
   <a id="worked-capi_cbd8aa831ae1f199"></a>
@@ -1603,7 +1603,7 @@ Encode bit sequences and detect or correct errors.
 
   ```lm2
   int:
-      observed := audio\dsp\liquid_dsp\interleaver_set_depth(_q _depth)
+      observed := audio.dsp\liquid_dsp\interleaver_set_depth(_q _depth)
       matches := observed = expected
   ```
 
@@ -1631,14 +1631,14 @@ Encode bit sequences and detect or correct errors.
 
 **Arguments:** `_x`, `_len` — Array and message byte length; scramble/unscramble modifies it in place. The soft form stores eight soft bits per byte.
 
-- [`audio\dsp\scramble_data`](../../docs/core_catalog/bindings/audio.lm2#L21816)
+- [`audio.dsp\scramble_data`](../../docs/core_catalog/bindings/audio.lm2#L21816)
 
   Data scrambler : whiten data sequence
 
   **Call shape [`scramble_data`](../../docs/core_catalog/bindings/audio.lm2#L21816):**
 
   ```lm2
-  audio\dsp\liquid_dsp\scramble_data(input__x input__len)
+  audio.dsp\liquid_dsp\scramble_data(input__x input__len)
   ```
 
   <a id="worked-capi_f1e6a776d07fe440"></a>
@@ -1648,7 +1648,7 @@ Encode bit sequences and detect or correct errors.
 
   ```lm2
   if: hasItem
-      audio\dsp\liquid_dsp\scramble_data(_x _len)
+      audio.dsp\liquid_dsp\scramble_data(_x _len)
       calls += 1
   ```
 
@@ -1671,12 +1671,12 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\unscramble_data`](../../docs/core_catalog/bindings/audio.lm2#L21822)
+- [`audio.dsp\unscramble_data`](../../docs/core_catalog/bindings/audio.lm2#L21822)
 
   **Call shape [`unscramble_data`](../../docs/core_catalog/bindings/audio.lm2#L21822):**
 
   ```lm2
-  audio\dsp\liquid_dsp\unscramble_data(input__x input__len)
+  audio.dsp\liquid_dsp\unscramble_data(input__x input__len)
   ```
 
   **C implementation:** [scramble.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Fscramble.c&lang=en#line-53)
@@ -1689,14 +1689,14 @@ Encode bit sequences and detect or correct errors.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\unscramble_data_soft`](../../docs/core_catalog/bindings/audio.lm2#L21829)
+- [`audio.dsp\unscramble_data_soft`](../../docs/core_catalog/bindings/audio.lm2#L21829)
 
   unscramble soft bits _n : original message length (bytes)
 
   **Call shape [`unscramble_data_soft`](../../docs/core_catalog/bindings/audio.lm2#L21829):**
 
   ```lm2
-  audio\dsp\liquid_dsp\unscramble_data_soft(input__x input__len)
+  audio.dsp\liquid_dsp\unscramble_data_soft(input__x input__len)
   ```
 
   **C implementation:** [scramble.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Fscramble.c&lang=en#line-63)

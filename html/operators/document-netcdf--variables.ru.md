@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `document\netcdf`.
+Группа: `document.netcdf`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -28,7 +28,7 @@
 | `dimidsp`, `ndims`, `ndimsp`, `dimids` | Измерение и его длина; переменная получает массив dimids из ndims элементов. Include_parents включает измерения родительских групп в запрос. |
 | `varidp`, `dimidsp`, `xtypep`, `ndimsp`, `nattsp`, `nvars`, `varids` | Результаты поиска/описания переменной: ID, тип, размерности и число атрибутов; varids/nvars возвращают перечень переменных. |
 
-- [`document\netcdf\NC_NOTNC4_inq_varids`](../../docs/core_catalog/bindings/document.lm2#L76790)
+- [`document.netcdf\NC_NOTNC4_inq_varids`](../../docs/core_catalog/bindings/document.lm2#L76790)
 
   Не реализовано для таблицы отправки.
 
@@ -37,7 +37,7 @@
   **Форма вызова [`NC_NOTNC4_inq_varids`](../../docs/core_catalog/bindings/document.lm2#L76790):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_inq_varids(input_arg1 input_arg2 input_arg3)
+  document.netcdf\netcdf\NC_NOTNC4_inq_varids(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [dnotnc4.c:670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-670)
@@ -50,7 +50,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\NC_RO_def_var`](../../docs/core_catalog/bindings/document.lm2#L70712)
+- [`document.netcdf\NC_RO_def_var`](../../docs/core_catalog/bindings/document.lm2#L70712)
 
   Запрещен доступ read-only.
 
@@ -59,7 +59,7 @@
   **Форма вызова [`NC_RO_def_var`](../../docs/core_catalog/bindings/document.lm2#L70712):**
 
   ```lm2
-  document\netcdf\netcdf\NC_RO_def_var(input_ncid input_name input_xtype input_ndims input_dimidsp input_varidp)
+  document.netcdf\netcdf\NC_RO_def_var(input_ncid input_name input_xtype input_ndims input_dimidsp input_varidp)
   ```
 
   **Реализация C:** [dreadonly.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=ru#line-114)
@@ -72,7 +72,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\NC_RO_rename_var`](../../docs/core_catalog/bindings/document.lm2#L71033)
+- [`document.netcdf\NC_RO_rename_var`](../../docs/core_catalog/bindings/document.lm2#L71033)
 
   Запрещен доступ read-only.
 
@@ -81,7 +81,7 @@
   **Форма вызова [`NC_RO_rename_var`](../../docs/core_catalog/bindings/document.lm2#L71033):**
 
   ```lm2
-  document\netcdf\netcdf\NC_RO_rename_var(input_ncid input_varid input_name)
+  document.netcdf\netcdf\NC_RO_rename_var(input_ncid input_varid input_name)
   ```
 
   **Реализация C:** [dreadonly.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=ru#line-149)
@@ -94,14 +94,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\cdl_hdr_inq_var`](../../docs/core_catalog/bindings/document.lm2#L93723)
+- [`document.netcdf\cdl_hdr_inq_var`](../../docs/core_catalog/bindings/document.lm2#L93723)
 
   Возвращает метаданные переменной, заданные ее ID, 'varid'. . Возвращенные метаданные включают имя переменной, внешний datatype netCDF, количество измерений и pointer на array, хранящие все идентификаторы измерений. Примечание. Пользователи не должны изменять содержимое, указанное argument 'name' и 'dimids'.
 
   **Форма вызова [`cdl_hdr_inq_var`](../../docs/core_catalog/bindings/document.lm2#L93723):**
 
   ```lm2
-  document\netcdf\pnetcdf\cdl_hdr_inq_var(input_hid input_varid input_name input_xtype input_ndims input_dimids)
+  document.netcdf\pnetcdf\cdl_hdr_inq_var(input_hid input_varid input_name input_xtype input_ndims input_dimids)
   ```
 
   **Реализация C:** [cdl_header_parser.c:961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fcdl_header_parser.c&lang=ru#line-961)
@@ -114,7 +114,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_def_var`](../../docs/core_catalog/bindings/document.lm2#L70734)
+- [`document.netcdf\nc_def_var`](../../docs/core_catalog/bindings/document.lm2#L70734)
 
   Начать _var
 
@@ -161,7 +161,7 @@
   **Форма вызова [`nc_def_var`](../../docs/core_catalog/bindings/document.lm2#L70734):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_var(input_ncid input_name input_xtype input_ndims input_dimidsp input_varidp)
+  document.netcdf\netcdf\nc_def_var(input_ncid input_name input_xtype input_ndims input_dimidsp input_varidp)
   ```
 
   <details>
@@ -189,7 +189,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_var`](../../docs/core_catalog/bindings/document.lm2#L74981)
+- [`document.netcdf\nc_inq_var`](../../docs/core_catalog/bindings/document.lm2#L74981)
 
   Пример nc_inq_var_example_id_query_2 (найти ID переменной)
 
@@ -223,7 +223,7 @@
   **Форма вызова [`nc_inq_var`](../../docs/core_catalog/bindings/document.lm2#L74981):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_var(input_ncid input_varid input_name input_xtypep input_ndimsp input_dimidsp input_nattsp)
+  document.netcdf\netcdf\nc_inq_var(input_ncid input_varid input_name input_xtypep input_ndimsp input_dimidsp input_nattsp)
   ```
 
   <details>
@@ -243,7 +243,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_varid`](../../docs/core_catalog/bindings/document.lm2#L70887)
+- [`document.netcdf\nc_inq_varid`](../../docs/core_catalog/bindings/document.lm2#L70887)
 
   Пример nc_inq_varid_example_id_query (найти ID переменной)
 
@@ -268,7 +268,7 @@
   **Форма вызова [`nc_inq_varid`](../../docs/core_catalog/bindings/document.lm2#L70887):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_varid(input_ncid input_name input_varidp)
+  document.netcdf\netcdf\nc_inq_varid(input_ncid input_name input_varidp)
   ```
 
   <details>
@@ -288,7 +288,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_varids`](../../docs/core_catalog/bindings/document.lm2#L76868)
+- [`document.netcdf\nc_inq_varids`](../../docs/core_catalog/bindings/document.lm2#L76868)
 
   Получите список идентификаторов для всех переменных в группе.
 
@@ -298,7 +298,7 @@
   **Форма вызова [`nc_inq_varids`](../../docs/core_catalog/bindings/document.lm2#L76868):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_varids(input_ncid input_nvars input_varids)
+  document.netcdf\netcdf\nc_inq_varids(input_ncid input_nvars input_varids)
   ```
 
   **Реализация C:** [dgroup.c:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=ru#line-207)
@@ -311,7 +311,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_varname`](../../docs/core_catalog/bindings/document.lm2#L74943)
+- [`document.netcdf\nc_inq_varname`](../../docs/core_catalog/bindings/document.lm2#L74943)
 
   **Результат:** ::NC_NOERR Нет ошибок.
   ::NC_EBADID Неверный NCID.
@@ -320,7 +320,7 @@
   **Форма вызова [`nc_inq_varname`](../../docs/core_catalog/bindings/document.lm2#L74943):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_varname(input_ncid input_varid input_name)
+  document.netcdf\netcdf\nc_inq_varname(input_ncid input_varid input_name)
   ```
 
   **Реализация C:** [dvarinq.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=ru#line-156)
@@ -333,7 +333,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_varnatts`](../../docs/core_catalog/bindings/document.lm2#L75149)
+- [`document.netcdf\nc_inq_varnatts`](../../docs/core_catalog/bindings/document.lm2#L75149)
 
   Узнайте, сколько атрибутов связано с переменной.
 
@@ -344,7 +344,7 @@
   **Форма вызова [`nc_inq_varnatts`](../../docs/core_catalog/bindings/document.lm2#L75149):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_varnatts(input_ncid input_varid input_nattsp)
+  document.netcdf\netcdf\nc_inq_varnatts(input_ncid input_varid input_nattsp)
   ```
 
   **Реализация C:** [dvarinq.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=ru#line-249)
@@ -357,7 +357,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_varndims`](../../docs/core_catalog/bindings/document.lm2#L75164)
+- [`document.netcdf\nc_inq_varndims`](../../docs/core_catalog/bindings/document.lm2#L75164)
 
   Узнайте, сколько измерений связано с переменной.
 
@@ -368,7 +368,7 @@
   **Форма вызова [`nc_inq_varndims`](../../docs/core_catalog/bindings/document.lm2#L75164):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_varndims(input_ncid input_varid input_ndimsp)
+  document.netcdf\netcdf\nc_inq_varndims(input_ncid input_varid input_ndimsp)
   ```
 
   **Реализация C:** [dvarinq.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=ru#line-202)
@@ -381,7 +381,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_vartype`](../../docs/core_catalog/bindings/document.lm2#L75373)
+- [`document.netcdf\nc_inq_vartype`](../../docs/core_catalog/bindings/document.lm2#L75373)
 
   Узнайте type переменной.
 
@@ -392,7 +392,7 @@
   **Форма вызова [`nc_inq_vartype`](../../docs/core_catalog/bindings/document.lm2#L75373):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_vartype(input_ncid input_varid input_xtypep)
+  document.netcdf\netcdf\nc_inq_vartype(input_ncid input_varid input_xtypep)
   ```
 
   **Реализация C:** [dvarinq.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=ru#line-178)
@@ -405,7 +405,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_rename_var`](../../docs/core_catalog/bindings/document.lm2#L71057)
+- [`document.netcdf\nc_rename_var`](../../docs/core_catalog/bindings/document.lm2#L71057)
 
   Переименуйте переменную.
 
@@ -442,7 +442,7 @@
   **Форма вызова [`nc_rename_var`](../../docs/core_catalog/bindings/document.lm2#L71057):**
 
   ```lm2
-  document\netcdf\netcdf\nc_rename_var(input_ncid input_varid input_name)
+  document.netcdf\netcdf\nc_rename_var(input_ncid input_varid input_name)
   ```
 
   <a id="worked-capi_8ed84bddddd0cca2"></a>
@@ -452,7 +452,7 @@
 
   ```lm2
   int:
-      status := document\netcdf\netcdf\nc_rename_var(ncid varid name)
+      status := document.netcdf\netcdf\nc_rename_var(ncid varid name)
       succeeded := status = 0
   ```
 
@@ -483,12 +483,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_def_var`](../../docs/core_catalog/bindings/document.lm2#L78970)
+- [`document.netcdf\ncmpi_def_var`](../../docs/core_catalog/bindings/document.lm2#L78970)
 
   **Форма вызова [`ncmpi_def_var`](../../docs/core_catalog/bindings/document.lm2#L78970):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_def_var(input_ncid input_name input_xtype input_ndims input_dimidsp input_varidp)
+  document.netcdf\pnetcdf\ncmpi_def_var(input_ncid input_name input_xtype input_ndims input_dimidsp input_varidp)
   ```
 
   **Реализация C:** [variable.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fvariable.c&lang=ru#line-24)
@@ -501,12 +501,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_inq_var`](../../docs/core_catalog/bindings/document.lm2#L82138)
+- [`document.netcdf\ncmpi_inq_var`](../../docs/core_catalog/bindings/document.lm2#L82138)
 
   **Форма вызова [`ncmpi_inq_var`](../../docs/core_catalog/bindings/document.lm2#L82138):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_var(input_ncid input_varid input_name input_xtypep input_ndimsp input_dimidsp input_nattsp)
+  document.netcdf\pnetcdf\ncmpi_inq_var(input_ncid input_varid input_name input_xtypep input_ndimsp input_dimidsp input_nattsp)
   ```
 
   **Реализация C:** [variable.c:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fvariable.c&lang=ru#line-311)
@@ -519,12 +519,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_inq_varid`](../../docs/core_catalog/bindings/document.lm2#L78997)
+- [`document.netcdf\ncmpi_inq_varid`](../../docs/core_catalog/bindings/document.lm2#L78997)
 
   **Форма вызова [`ncmpi_inq_varid`](../../docs/core_catalog/bindings/document.lm2#L78997):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_varid(input_ncid input_name input_varidp)
+  document.netcdf\pnetcdf\ncmpi_inq_varid(input_ncid input_name input_varidp)
   ```
 
   **Реализация C:** [variable.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fvariable.c&lang=ru#line-289)
@@ -537,12 +537,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_inq_varname`](../../docs/core_catalog/bindings/document.lm2#L82088)
+- [`document.netcdf\ncmpi_inq_varname`](../../docs/core_catalog/bindings/document.lm2#L82088)
 
   **Форма вызова [`ncmpi_inq_varname`](../../docs/core_catalog/bindings/document.lm2#L82088):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_varname(input_ncid input_varid input_name)
+  document.netcdf\pnetcdf\ncmpi_inq_varname(input_ncid input_varid input_name)
   ```
 
   **Реализация C:** [variable.c:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fvariable.c&lang=ru#line-345)
@@ -555,12 +555,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_inq_varnatts`](../../docs/core_catalog/bindings/document.lm2#L88675)
+- [`document.netcdf\ncmpi_inq_varnatts`](../../docs/core_catalog/bindings/document.lm2#L88675)
 
   **Форма вызова [`ncmpi_inq_varnatts`](../../docs/core_catalog/bindings/document.lm2#L88675):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_varnatts(input_ncid input_varid input_nattsp)
+  document.netcdf\pnetcdf\ncmpi_inq_varnatts(input_ncid input_varid input_nattsp)
   ```
 
   **Реализация C:** [variable.c:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fvariable.c&lang=ru#line-463)
@@ -573,12 +573,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_inq_varndims`](../../docs/core_catalog/bindings/document.lm2#L88687)
+- [`document.netcdf\ncmpi_inq_varndims`](../../docs/core_catalog/bindings/document.lm2#L88687)
 
   **Форма вызова [`ncmpi_inq_varndims`](../../docs/core_catalog/bindings/document.lm2#L88687):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_varndims(input_ncid input_varid input_ndimsp)
+  document.netcdf\pnetcdf\ncmpi_inq_varndims(input_ncid input_varid input_ndimsp)
   ```
 
   **Реализация C:** [variable.c:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fvariable.c&lang=ru#line-404)
@@ -591,12 +591,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_inq_vartype`](../../docs/core_catalog/bindings/document.lm2#L93681)
+- [`document.netcdf\ncmpi_inq_vartype`](../../docs/core_catalog/bindings/document.lm2#L93681)
 
   **Форма вызова [`ncmpi_inq_vartype`](../../docs/core_catalog/bindings/document.lm2#L93681):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_vartype(input_ncid input_varid input_xtypep)
+  document.netcdf\pnetcdf\ncmpi_inq_vartype(input_ncid input_varid input_xtypep)
   ```
 
   **Реализация C:** [variable.c:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fvariable.c&lang=ru#line-372)
@@ -609,12 +609,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_rename_var`](../../docs/core_catalog/bindings/document.lm2#L79115)
+- [`document.netcdf\ncmpi_rename_var`](../../docs/core_catalog/bindings/document.lm2#L79115)
 
   **Форма вызова [`ncmpi_rename_var`](../../docs/core_catalog/bindings/document.lm2#L79115):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_rename_var(input_ncid input_varid input_name)
+  document.netcdf\pnetcdf\ncmpi_rename_var(input_ncid input_varid input_name)
   ```
 
   **Реализация C:** [variable.c:603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fvariable.c&lang=ru#line-603)
@@ -639,7 +639,7 @@ MissingVariable:
     variableId :@int
     return: int
     run:
-        return: document\netcdf\netcdf\nc_inq_varid(dataset name variableId)
+        return: document.netcdf\netcdf\nc_inq_varid(dataset name variableId)
 ```
 
 Код `NC_ENOTVAR` (−49) означает, что такого имени нет. Использовать идентификатор можно только при успешном поиске.
@@ -662,7 +662,7 @@ ParallelLookup:
     variableId :@int
     return: int
     run:
-        return: document\netcdf\pnetcdf\ncmpi_inq_varid(dataset name variableId)
+        return: document.netcdf\pnetcdf\ncmpi_inq_varid(dataset name variableId)
 ```
 
 Код −49 соответствует `NC_ENOTVAR`. Прежде чем читать данные, нужно выбрать имя из существующих переменных.
@@ -683,7 +683,7 @@ ParallelLookup:
 | `nparams`, `id`, `params`, `filterids`, `nfilters`, `size`, `nelems`, `preemption` | Ёмкость и число элементов chunk cache, политика вытеснения, выравнивание или фильтр с массивом параметров. Inq получает текущие настройки, set/def задаёт новые. |
 | `no_fill`, `fill_value`, `chunksizesp`, `storage`, `shuffle`, `deflate`, `deflate_level`, `endian` | Способ размещения и размеры chunk, заполнение, фильтры, порядок байтов и квантование. Fill_value имеет тип переменной. |
 
-- [`document\netcdf\NC_NOOP_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L75502)
+- [`document.netcdf\NC_NOOP_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L75502)
 
   Нет операции для запроса фильтра. Сообщает об отсутствии фильтров.
 
@@ -692,7 +692,7 @@ ParallelLookup:
   **Форма вызова [`NC_NOOP_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L75502):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOOP_inq_var_filter_ids(input_ncid input_varid input_nfilters input_filterids)
+  document.netcdf\netcdf\NC_NOOP_inq_var_filter_ids(input_ncid input_varid input_nfilters input_filterids)
   ```
 
   **Реализация C:** [dnotnc4.c:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-122)
@@ -705,7 +705,7 @@ ParallelLookup:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\NC_NOOP_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L75671)
+- [`document.netcdf\NC_NOOP_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L75671)
 
   Нет операций для запроса информации о фильтре. Всегда возвращает NC_ENOFILTER.
 
@@ -714,7 +714,7 @@ ParallelLookup:
   **Форма вызова [`NC_NOOP_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L75671):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOOP_inq_var_filter_info(input_ncid input_varid input_id input_nparams input_params)
+  document.netcdf\netcdf\NC_NOOP_inq_var_filter_info(input_ncid input_varid input_id input_nparams input_params)
   ```
 
   **Реализация C:** [dnotnc4.c:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-141)
@@ -727,7 +727,7 @@ ParallelLookup:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\NC_NOTNC4_def_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L74716)
+- [`document.netcdf\NC_NOTNC4_def_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L74716)
 
   Не реализовано для таблицы отправки.
 
@@ -736,7 +736,7 @@ ParallelLookup:
   **Форма вызова [`NC_NOTNC4_def_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L74716):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_def_var_chunking(input_arg1 input_arg2 input_arg3 input_arg4)
+  document.netcdf\netcdf\NC_NOTNC4_def_var_chunking(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация C:** [dnotnc4.c:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-527)
@@ -749,7 +749,7 @@ ParallelLookup:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\NC_NOTNC4_def_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L69716)
+- [`document.netcdf\NC_NOTNC4_def_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L69716)
 
   Не реализовано для таблицы отправки.
 
@@ -758,7 +758,7 @@ ParallelLookup:
   **Форма вызова [`NC_NOTNC4_def_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L69716):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_def_var_deflate(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+  document.netcdf\netcdf\NC_NOTNC4_def_var_deflate(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   **Реализация C:** [dnotnc4.c:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-493)
@@ -771,7 +771,7 @@ ParallelLookup:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\NC_NOTNC4_def_var_endian`](../../docs/core_catalog/bindings/document.lm2#L69669)
+- [`document.netcdf\NC_NOTNC4_def_var_endian`](../../docs/core_catalog/bindings/document.lm2#L69669)
 
   Не реализовано для таблицы отправки.
 
@@ -780,7 +780,7 @@ ParallelLookup:
   **Форма вызова [`NC_NOTNC4_def_var_endian`](../../docs/core_catalog/bindings/document.lm2#L69669):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_def_var_endian(input_arg1 input_arg2 input_arg3)
+  document.netcdf\netcdf\NC_NOTNC4_def_var_endian(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [dnotnc4.c:544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-544)
@@ -793,7 +793,7 @@ ParallelLookup:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\NC_NOTNC4_def_var_filter`](../../docs/core_catalog/bindings/document.lm2#L75715)
+- [`document.netcdf\NC_NOTNC4_def_var_filter`](../../docs/core_catalog/bindings/document.lm2#L75715)
 
   Эти function предназначены для уровней диспетчеризации, которые не реализуют расширенную модель. Они возвращают NC_ENOTNC4.
 
@@ -802,7 +802,7 @@ ParallelLookup:
   **Форма вызова [`NC_NOTNC4_def_var_filter`](../../docs/core_catalog/bindings/document.lm2#L75715):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_def_var_filter(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+  document.netcdf\netcdf\NC_NOTNC4_def_var_filter(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   <details>
@@ -822,7 +822,7 @@ ParallelLookup:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\NC_NOTNC4_def_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L69678)
+- [`document.netcdf\NC_NOTNC4_def_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L69678)
 
   Не реализовано для таблицы отправки.
 
@@ -831,7 +831,7 @@ ParallelLookup:
   **Форма вызова [`NC_NOTNC4_def_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L69678):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_def_var_fletcher32(input_arg1 input_arg2 input_arg3)
+  document.netcdf\netcdf\NC_NOTNC4_def_var_fletcher32(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [dnotnc4.c:510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-510)
@@ -844,7 +844,7 @@ ParallelLookup:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\NC_NOTNC4_def_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L69701)
+- [`document.netcdf\NC_NOTNC4_def_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L69701)
 
   Не реализовано в некоторых таблицах диспетчеризации.
 
@@ -853,7 +853,7 @@ ParallelLookup:
   **Форма вызова [`NC_NOTNC4_def_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L69701):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_def_var_quantize(input_arg1 input_arg2 input_arg3 input_arg4)
+  document.netcdf\netcdf\NC_NOTNC4_def_var_quantize(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация C:** [dnotnc4.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-34)
@@ -866,7 +866,7 @@ ParallelLookup:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\NC_NOTNC4_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L75512)
+- [`document.netcdf\NC_NOTNC4_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L75512)
 
   Не реализовано для таблицы отправки.
 
@@ -875,7 +875,7 @@ ParallelLookup:
   **Форма вызова [`NC_NOTNC4_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L75512):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_inq_var_filter_ids(input_ncid input_varid input_nfilters input_filterids)
+  document.netcdf\netcdf\NC_NOTNC4_inq_var_filter_ids(input_ncid input_varid input_nfilters input_filterids)
   ```
 
   **Реализация C:** [dnotnc4.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-87)
@@ -888,7 +888,7 @@ ParallelLookup:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\NC_NOTNC4_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L75682)
+- [`document.netcdf\NC_NOTNC4_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L75682)
 
   Не реализовано для таблицы отправки.
 
@@ -897,7 +897,7 @@ ParallelLookup:
   **Форма вызова [`NC_NOTNC4_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L75682):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_inq_var_filter_info(input_ncid input_varid input_id input_nparams input_params)
+  document.netcdf\netcdf\NC_NOTNC4_inq_var_filter_info(input_ncid input_varid input_id input_nparams input_params)
   ```
 
   **Реализация C:** [dnotnc4.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-105)
@@ -910,7 +910,7 @@ ParallelLookup:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\NC_NOTNC4_inq_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L75199)
+- [`document.netcdf\NC_NOTNC4_inq_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L75199)
 
   Не реализовано в некоторых таблицах диспетчеризации.
 
@@ -919,7 +919,7 @@ ParallelLookup:
   **Форма вызова [`NC_NOTNC4_inq_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L75199):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_inq_var_quantize(input_arg1 input_arg2 input_arg3 input_arg4)
+  document.netcdf\netcdf\NC_NOTNC4_inq_var_quantize(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация C:** [dnotnc4.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-51)
@@ -932,7 +932,7 @@ ParallelLookup:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\NC_NOTNC4_set_var_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L75630)
+- [`document.netcdf\NC_NOTNC4_set_var_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L75630)
 
   Не реализовано для таблицы отправки.
 
@@ -941,7 +941,7 @@ ParallelLookup:
   **Форма вызова [`NC_NOTNC4_set_var_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L75630):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_set_var_chunk_cache(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+  document.netcdf\netcdf\NC_NOTNC4_set_var_chunk_cache(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   **Реализация C:** [dnotnc4.c:455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-455)
@@ -954,7 +954,7 @@ ParallelLookup:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\NC_NOTNC4_var_par_access`](../../docs/core_catalog/bindings/document.lm2#L69687)
+- [`document.netcdf\NC_NOTNC4_var_par_access`](../../docs/core_catalog/bindings/document.lm2#L69687)
 
   Не реализовано для таблицы отправки.
 
@@ -963,7 +963,7 @@ ParallelLookup:
   **Форма вызова [`NC_NOTNC4_var_par_access`](../../docs/core_catalog/bindings/document.lm2#L69687):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_var_par_access(input_arg1 input_arg2 input_arg3)
+  document.netcdf\netcdf\NC_NOTNC4_var_par_access(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [dnotnc4.c:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-560)
@@ -976,7 +976,7 @@ ParallelLookup:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\NC_RO_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L74761)
+- [`document.netcdf\NC_RO_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L74761)
 
   Доступ к классической модели запрещен.
 
@@ -985,7 +985,7 @@ ParallelLookup:
   **Форма вызова [`NC_RO_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L74761):**
 
   ```lm2
-  document\netcdf\netcdf\NC_RO_def_var_fill(input_arg1 input_arg2 input_arg3 input_arg4)
+  document.netcdf\netcdf\NC_RO_def_var_fill(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация C:** [dreadonly.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=ru#line-133)
@@ -998,7 +998,7 @@ ParallelLookup:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_copy_var`](../../docs/core_catalog/bindings/document.lm2#L69849)
+- [`document.netcdf\nc_copy_var`](../../docs/core_catalog/bindings/document.lm2#L69849)
 
   Это скопирует переменную, которая представляет собой array примитивного type, и ее атрибуты из одного файла в другой, при условии, что измерения в выходном файле уже определены и имеют одинаковые dimension IDs и длину. Однако это не работает для копирования переменных netCDF-4  строкового type или пользовательского type.
 
@@ -1007,7 +1007,7 @@ ParallelLookup:
   **Форма вызова [`nc_copy_var`](../../docs/core_catalog/bindings/document.lm2#L69849):**
 
   ```lm2
-  document\netcdf\netcdf\nc_copy_var(input_ncid_in input_varid input_ncid_out)
+  document.netcdf\netcdf\nc_copy_var(input_ncid_in input_varid input_ncid_out)
   ```
 
   <details>
@@ -1031,7 +1031,7 @@ ParallelLookup:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_def_var_blosc`](../../docs/core_catalog/bindings/document.lm2#L75751)
+- [`document.netcdf\nc_def_var_blosc`](../../docs/core_catalog/bindings/document.lm2#L75751)
 
   Включите blosc для переменной.
 
@@ -1040,7 +1040,7 @@ ParallelLookup:
   **Форма вызова [`nc_def_var_blosc`](../../docs/core_catalog/bindings/document.lm2#L75751):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_var_blosc(input_ncid input_varid input_subcompressor input_level input_blocksize input_addshuffle)
+  document.netcdf\netcdf\nc_def_var_blosc(input_ncid input_varid input_subcompressor input_level input_blocksize input_addshuffle)
   ```
 
   <details>
@@ -1060,7 +1060,7 @@ ParallelLookup:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_def_var_bzip2`](../../docs/core_catalog/bindings/document.lm2#L69910)
+- [`document.netcdf\nc_def_var_bzip2`](../../docs/core_catalog/bindings/document.lm2#L69910)
 
   function доступа к стандартизированным фильтрам
 
@@ -1069,7 +1069,7 @@ ParallelLookup:
   **Форма вызова [`nc_def_var_bzip2`](../../docs/core_catalog/bindings/document.lm2#L69910):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_var_bzip2(input_ncid input_varid input_level)
+  document.netcdf\netcdf\nc_def_var_bzip2(input_ncid input_varid input_level)
   ```
 
   <details>
@@ -1091,7 +1091,7 @@ ParallelLookup:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_def_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L74745)
+- [`document.netcdf\nc_def_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L74745)
 
   Определите фрагментацию для переменной. Это необходимо сделать после nc_def_var и до nc_enddef.
 
@@ -1146,7 +1146,7 @@ ParallelLookup:
   **Форма вызова [`nc_def_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L74745):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_var_chunking(input_ncid input_varid input_storage input_chunksizesp)
+  document.netcdf\netcdf\nc_def_var_chunking(input_ncid input_varid input_storage input_chunksizesp)
   ```
 
   <details>
@@ -1184,7 +1184,7 @@ ParallelLookup:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_def_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L70005)
+- [`document.netcdf\nc_def_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L70005)
 
   Установите параметры сжатия для переменной. Ниже – быстрее, выше – лучше. Должен вызываться после nc_def_var и перед nc_enddef.
 
@@ -1246,7 +1246,7 @@ ParallelLookup:
   **Форма вызова [`nc_def_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L70005):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_var_deflate(input_ncid input_varid input_shuffle input_deflate input_deflate_level)
+  document.netcdf\netcdf\nc_def_var_deflate(input_ncid input_varid input_shuffle input_deflate input_deflate_level)
   ```
 
   <details>
@@ -1293,7 +1293,7 @@ ParallelLookup:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_def_var_endian`](../../docs/core_catalog/bindings/document.lm2#L69880)
+- [`document.netcdf\nc_def_var_endian`](../../docs/core_catalog/bindings/document.lm2#L69880)
 
   Определите byte order переменной.
 
@@ -1334,7 +1334,7 @@ ParallelLookup:
   **Форма вызова [`nc_def_var_endian`](../../docs/core_catalog/bindings/document.lm2#L69880):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_var_endian(input_ncid input_varid input_endian)
+  document.netcdf\netcdf\nc_def_var_endian(input_ncid input_varid input_endian)
   ```
 
   <details>
@@ -1364,7 +1364,7 @@ ParallelLookup:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L74783)
+- [`document.netcdf\nc_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L74783)
 
   Определите поведение значения заполнения для переменной. Это необходимо сделать после nc_def_var и до nc_enddef.
 
@@ -1411,7 +1411,7 @@ ParallelLookup:
   **Форма вызова [`nc_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L74783):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_var_fill(input_ncid input_varid input_no_fill input_fill_value)
+  document.netcdf\netcdf\nc_def_var_fill(input_ncid input_varid input_no_fill input_fill_value)
   ```
 
   <details>
@@ -1439,7 +1439,7 @@ ParallelLookup:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_def_var_filter`](../../docs/core_catalog/bindings/document.lm2#L75733)
+- [`document.netcdf\nc_def_var_filter`](../../docs/core_catalog/bindings/document.lm2#L75733)
 
   Определить фильтр для переменной
 
@@ -1450,7 +1450,7 @@ ParallelLookup:
   **Форма вызова [`nc_def_var_filter`](../../docs/core_catalog/bindings/document.lm2#L75733):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_var_filter(input_ncid input_varid input_id input_nparams input_parms)
+  document.netcdf\netcdf\nc_def_var_filter(input_ncid input_varid input_id input_nparams input_parms)
   ```
 
   <details>
@@ -1471,7 +1471,7 @@ ParallelLookup:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_def_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L69896)
+- [`document.netcdf\nc_def_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L69896)
 
   Установите контрольную сумму fletcher32 для переменной. Это необходимо сделать после nc_def_var и до nc_enddef.
 
@@ -1486,7 +1486,7 @@ ParallelLookup:
   **Форма вызова [`nc_def_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L69896):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_var_fletcher32(input_ncid input_varid input_fletcher32)
+  document.netcdf\netcdf\nc_def_var_fletcher32(input_ncid input_varid input_fletcher32)
   ```
 
   <details>
@@ -1513,7 +1513,7 @@ ParallelLookup:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_def_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L69981)
+- [`document.netcdf\nc_def_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L69981)
 
   Установите настройки квантования для переменной. Квантование данных улучшает последующее сжатие. Должен вызываться после nc_def_var и перед nc_enddef.
 
@@ -1529,7 +1529,7 @@ ParallelLookup:
   **Форма вызова [`nc_def_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L69981):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_var_quantize(input_ncid input_varid input_quantize_mode input_nsd)
+  document.netcdf\netcdf\nc_def_var_quantize(input_ncid input_varid input_quantize_mode input_nsd)
   ```
 
   <details>
@@ -1578,7 +1578,7 @@ ParallelLookup:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_def_var_szip`](../../docs/core_catalog/bindings/document.lm2#L69942)
+- [`document.netcdf\nc_def_var_szip`](../../docs/core_catalog/bindings/document.lm2#L69942)
 
   Установите сжатие szip для переменной.
 
@@ -1593,7 +1593,7 @@ ParallelLookup:
   **Форма вызова [`nc_def_var_szip`](../../docs/core_catalog/bindings/document.lm2#L69942):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_var_szip(input_ncid input_varid input_options_mask input_pixels_per_block)
+  document.netcdf\netcdf\nc_def_var_szip(input_ncid input_varid input_options_mask input_pixels_per_block)
   ```
 
   <details>
@@ -1627,7 +1627,7 @@ ParallelLookup:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_def_var_zstandard`](../../docs/core_catalog/bindings/document.lm2#L69922)
+- [`document.netcdf\nc_def_var_zstandard`](../../docs/core_catalog/bindings/document.lm2#L69922)
 
   Обратите внимание на использование 'zstandard' вместо 'zstd'.
 
@@ -1636,7 +1636,7 @@ ParallelLookup:
   **Форма вызова [`nc_def_var_zstandard`](../../docs/core_catalog/bindings/document.lm2#L69922):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_var_zstandard(input_ncid input_varid input_level)
+  document.netcdf\netcdf\nc_def_var_zstandard(input_ncid input_varid input_level)
   ```
 
   <details>
@@ -1658,7 +1658,7 @@ ParallelLookup:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_type_equal`](../../docs/core_catalog/bindings/document.lm2#L76057)
+- [`document.netcdf\nc_inq_type_equal`](../../docs/core_catalog/bindings/document.lm2#L76057)
 
   Два type равны?
 
@@ -1671,7 +1671,7 @@ ParallelLookup:
   **Форма вызова [`nc_inq_type_equal`](../../docs/core_catalog/bindings/document.lm2#L76057):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_type_equal(input_ncid1 input_typeid1 input_ncid2 input_typeid2 input_equal)
+  document.netcdf\netcdf\nc_inq_type_equal(input_ncid1 input_typeid1 input_ncid2 input_typeid2 input_equal)
   ```
 
   **Реализация C:** [dtype.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdtype.c&lang=ru#line-69)
@@ -1684,7 +1684,7 @@ ParallelLookup:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_var_blosc`](../../docs/core_catalog/bindings/document.lm2#L75329)
+- [`document.netcdf\nc_inq_var_blosc`](../../docs/core_catalog/bindings/document.lm2#L75329)
 
   Узнайте, включено ли сжатие Blosc для переменной, и если да, то какие настройки.
 
@@ -1693,7 +1693,7 @@ ParallelLookup:
   **Форма вызова [`nc_inq_var_blosc`](../../docs/core_catalog/bindings/document.lm2#L75329):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_var_blosc(input_ncid input_varid input_hasfilterp input_subcompressorp input_levelp input_blocksizep input_addshufflep)
+  document.netcdf\netcdf\nc_inq_var_blosc(input_ncid input_varid input_hasfilterp input_subcompressorp input_levelp input_blocksizep input_addshufflep)
   ```
 
   <details>
@@ -1713,7 +1713,7 @@ ParallelLookup:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_var_bzip2`](../../docs/core_catalog/bindings/document.lm2#L75215)
+- [`document.netcdf\nc_inq_var_bzip2`](../../docs/core_catalog/bindings/document.lm2#L75215)
 
   Узнайте, включено ли сжатие bzip2 для переменной, и, если да, настройку уровня.
 
@@ -1722,7 +1722,7 @@ ParallelLookup:
   **Форма вызова [`nc_inq_var_bzip2`](../../docs/core_catalog/bindings/document.lm2#L75215):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_var_bzip2(input_ncid input_varid input_hasfilterp input_levelp)
+  document.netcdf\netcdf\nc_inq_var_bzip2(input_ncid input_varid input_hasfilterp input_levelp)
   ```
 
   <details>
@@ -1742,7 +1742,7 @@ ParallelLookup:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L75307)
+- [`document.netcdf\nc_inq_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L75307)
 
   Inq фрагментирование данных для var.
 
@@ -1790,7 +1790,7 @@ ParallelLookup:
   **Форма вызова [`nc_inq_var_chunking`](../../docs/core_catalog/bindings/document.lm2#L75307):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_var_chunking(input_ncid input_varid input_storagep input_chunksizesp)
+  document.netcdf\netcdf\nc_inq_var_chunking(input_ncid input_varid input_storagep input_chunksizesp)
   ```
 
   <details>
@@ -1810,7 +1810,7 @@ ParallelLookup:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L75286)
+- [`document.netcdf\nc_inq_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L75286)
 
   Узнайте настройки сжатия var.
 
@@ -1821,7 +1821,7 @@ ParallelLookup:
   **Форма вызова [`nc_inq_var_deflate`](../../docs/core_catalog/bindings/document.lm2#L75286):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_var_deflate(input_ncid input_varid input_shufflep input_deflatep input_deflate_levelp)
+  document.netcdf\netcdf\nc_inq_var_deflate(input_ncid input_varid input_shufflep input_deflatep input_deflate_levelp)
   ```
 
   **Реализация C:** [dvarinq.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=ru#line-295)
@@ -1834,7 +1834,7 @@ ParallelLookup:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_var_endian`](../../docs/core_catalog/bindings/document.lm2#L75104)
+- [`document.netcdf\nc_inq_var_endian`](../../docs/core_catalog/bindings/document.lm2#L75104)
 
   Узнайте о byte order переменной.
 
@@ -1846,7 +1846,7 @@ ParallelLookup:
   **Форма вызова [`nc_inq_var_endian`](../../docs/core_catalog/bindings/document.lm2#L75104):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_var_endian(input_ncid input_varid input_endianp)
+  document.netcdf\netcdf\nc_inq_var_endian(input_ncid input_varid input_endianp)
   ```
 
   **Реализация C:** [dvarinq.c:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=ru#line-583)
@@ -1859,7 +1859,7 @@ ParallelLookup:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_var_fill`](../../docs/core_catalog/bindings/document.lm2#L75183)
+- [`document.netcdf\nc_inq_var_fill`](../../docs/core_catalog/bindings/document.lm2#L75183)
 
   Настройка значения заполнения Inq для переменной.
 
@@ -1870,7 +1870,7 @@ ParallelLookup:
   **Форма вызова [`nc_inq_var_fill`](../../docs/core_catalog/bindings/document.lm2#L75183):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_var_fill(input_ncid input_varid input_no_fill input_fill_valuep)
+  document.netcdf\netcdf\nc_inq_var_fill(input_ncid input_varid input_no_fill input_fill_valuep)
   ```
 
   **Реализация C:** [dvarinq.c:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=ru#line-502)
@@ -1883,7 +1883,7 @@ ParallelLookup:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_var_filter`](../../docs/core_catalog/bindings/document.lm2#L75584)
+- [`document.netcdf\nc_inq_var_filter`](../../docs/core_catalog/bindings/document.lm2#L75584)
 
   Узнайте о первом фильтре по переменной.
 
@@ -1895,7 +1895,7 @@ ParallelLookup:
   **Форма вызова [`nc_inq_var_filter`](../../docs/core_catalog/bindings/document.lm2#L75584):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_var_filter(input_ncid input_varid input_idp input_nparams input_params)
+  document.netcdf\netcdf\nc_inq_var_filter(input_ncid input_varid input_idp input_nparams input_params)
   ```
 
   <details>
@@ -1916,7 +1916,7 @@ ParallelLookup:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L75525)
+- [`document.netcdf\nc_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L75525)
 
   Как обычно, ожидается, что это будет вызвано дважды: один раз для получения количества фильтров, а затем второй раз для чтения идентификаторов.
 
@@ -1928,7 +1928,7 @@ ParallelLookup:
   **Форма вызова [`nc_inq_var_filter_ids`](../../docs/core_catalog/bindings/document.lm2#L75525):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_var_filter_ids(input_ncid input_varid input_nfilters input_filterids)
+  document.netcdf\netcdf\nc_inq_var_filter_ids(input_ncid input_varid input_nfilters input_filterids)
   ```
 
   <details>
@@ -1949,7 +1949,7 @@ ParallelLookup:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L75696)
+- [`document.netcdf\nc_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L75696)
 
   Узнайте о фильтре с указанным идентификатором по переменной.
 
@@ -1962,7 +1962,7 @@ ParallelLookup:
   **Форма вызова [`nc_inq_var_filter_info`](../../docs/core_catalog/bindings/document.lm2#L75696):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_var_filter_info(input_ncid input_varid input_id input_nparams input_params)
+  document.netcdf\netcdf\nc_inq_var_filter_info(input_ncid input_varid input_id input_nparams input_params)
   ```
 
   <details>
@@ -1983,7 +1983,7 @@ ParallelLookup:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L75121)
+- [`document.netcdf\nc_inq_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L75121)
 
   Запросите контрольную сумму fletcher32 для переменной.
 
@@ -1995,7 +1995,7 @@ ParallelLookup:
   **Форма вызова [`nc_inq_var_fletcher32`](../../docs/core_catalog/bindings/document.lm2#L75121):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_var_fletcher32(input_ncid input_varid input_fletcher32p)
+  document.netcdf\netcdf\nc_inq_var_fletcher32(input_ncid input_varid input_fletcher32p)
   ```
 
   **Реализация C:** [dvarinq.c:378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=ru#line-378)
@@ -2008,7 +2008,7 @@ ParallelLookup:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L75264)
+- [`document.netcdf\nc_inq_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L75264)
 
   Узнайте настройки квантования переменной.
 
@@ -2017,7 +2017,7 @@ ParallelLookup:
   **Форма вызова [`nc_inq_var_quantize`](../../docs/core_catalog/bindings/document.lm2#L75264):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_var_quantize(input_ncid input_varid input_quantize_modep input_nsdp)
+  document.netcdf\netcdf\nc_inq_var_quantize(input_ncid input_varid input_quantize_modep input_nsdp)
   ```
 
   <details>
@@ -2037,7 +2037,7 @@ ParallelLookup:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_var_szip`](../../docs/core_catalog/bindings/document.lm2#L75248)
+- [`document.netcdf\nc_inq_var_szip`](../../docs/core_catalog/bindings/document.lm2#L75248)
 
   Узнайте настройки szip var.
 
@@ -2049,7 +2049,7 @@ ParallelLookup:
   **Форма вызова [`nc_inq_var_szip`](../../docs/core_catalog/bindings/document.lm2#L75248):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_var_szip(input_ncid input_varid input_options_maskp input_pixels_per_blockp)
+  document.netcdf\netcdf\nc_inq_var_szip(input_ncid input_varid input_options_maskp input_pixels_per_blockp)
   ```
 
   **Реализация C:** [dvarinq.c:733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=ru#line-733)
@@ -2062,7 +2062,7 @@ ParallelLookup:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_var_zstandard`](../../docs/core_catalog/bindings/document.lm2#L75227)
+- [`document.netcdf\nc_inq_var_zstandard`](../../docs/core_catalog/bindings/document.lm2#L75227)
 
   Узнайте, включено ли сжатие Zstandard для переменной, и, если да, настройку уровня.
 
@@ -2071,7 +2071,7 @@ ParallelLookup:
   **Форма вызова [`nc_inq_var_zstandard`](../../docs/core_catalog/bindings/document.lm2#L75227):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_var_zstandard(input_ncid input_varid input_hasfilterp input_levelp)
+  document.netcdf\netcdf\nc_inq_var_zstandard(input_ncid input_varid input_hasfilterp input_levelp)
   ```
 
   <details>
@@ -2091,7 +2091,7 @@ ParallelLookup:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_set_var_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L75652)
+- [`document.netcdf\nc_set_var_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L75652)
 
   Установите размер cache для каждой переменной, нелемы и политику вытеснения.
 
@@ -2129,7 +2129,7 @@ ParallelLookup:
   **Форма вызова [`nc_set_var_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L75652):**
 
   ```lm2
-  document\netcdf\netcdf\nc_set_var_chunk_cache(input_ncid input_varid input_size input_nelems input_preemption)
+  document.netcdf\netcdf\nc_set_var_chunk_cache(input_ncid input_varid input_size input_nelems input_preemption)
   ```
 
   <details>
@@ -2157,7 +2157,7 @@ ParallelLookup:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_var_par_access`](../../docs/core_catalog/bindings/document.lm2#L69958)
+- [`document.netcdf\nc_var_par_access`](../../docs/core_catalog/bindings/document.lm2#L69958)
 
   Измените переменную с независимого (по умолчанию) на коллективный доступ.
 
@@ -2208,7 +2208,7 @@ ParallelLookup:
   **Форма вызова [`nc_var_par_access`](../../docs/core_catalog/bindings/document.lm2#L69958):**
 
   ```lm2
-  document\netcdf\netcdf\nc_var_par_access(input_ncid input_varid input_par_access)
+  document.netcdf\netcdf\nc_var_par_access(input_ncid input_varid input_par_access)
   ```
 
   <details>
@@ -2230,12 +2230,12 @@ ParallelLookup:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L80321)
+- [`document.netcdf\ncmpi_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L80321)
 
   **Форма вызова [`ncmpi_def_var_fill`](../../docs/core_catalog/bindings/document.lm2#L80321):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_def_var_fill(input_ncid input_varid input_no_fill input_fill_value)
+  document.netcdf\pnetcdf\ncmpi_def_var_fill(input_ncid input_varid input_no_fill input_fill_value)
   ```
 
   **Реализация C:** [variable.c:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fvariable.c&lang=ru#line-241)
@@ -2248,14 +2248,14 @@ ParallelLookup:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_fill_var_rec`](../../docs/core_catalog/bindings/document.lm2#L79082)
+- [`document.netcdf\ncmpi_fill_var_rec`](../../docs/core_catalog/bindings/document.lm2#L79082)
 
   этот API является коллективным и может вызываться только в режиме коллективных данных.
 
   **Форма вызова [`ncmpi_fill_var_rec`](../../docs/core_catalog/bindings/document.lm2#L79082):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_fill_var_rec(input_ncid input_varid input_recno)
+  document.netcdf\pnetcdf\ncmpi_fill_var_rec(input_ncid input_varid input_recno)
   ```
 
   **Реализация C:** [variable.c:541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fvariable.c&lang=ru#line-541)
@@ -2268,14 +2268,14 @@ ParallelLookup:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_inq_num_fix_vars`](../../docs/core_catalog/bindings/document.lm2#L94163)
+- [`document.netcdf\ncmpi_inq_num_fix_vars`](../../docs/core_catalog/bindings/document.lm2#L94163)
 
   Это независимая подпрограмма.
 
   **Форма вызова [`ncmpi_inq_num_fix_vars`](../../docs/core_catalog/bindings/document.lm2#L94163):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_num_fix_vars(input_ncid input_nvarsp)
+  document.netcdf\pnetcdf\ncmpi_inq_num_fix_vars(input_ncid input_nvarsp)
   ```
 
   <a id="worked-capi_9390036dd809a723"></a>
@@ -2285,7 +2285,7 @@ ParallelLookup:
 
   ```lm2
   int:
-      status := document\netcdf\pnetcdf\ncmpi_inq_num_fix_vars(ncid nvarsp)
+      status := document.netcdf\pnetcdf\ncmpi_inq_num_fix_vars(ncid nvarsp)
       succeeded := status = 0
   ```
 
@@ -2301,14 +2301,14 @@ ParallelLookup:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_inq_num_rec_vars`](../../docs/core_catalog/bindings/document.lm2#L94170)
+- [`document.netcdf\ncmpi_inq_num_rec_vars`](../../docs/core_catalog/bindings/document.lm2#L94170)
 
   Это независимая подпрограмма.
 
   **Форма вызова [`ncmpi_inq_num_rec_vars`](../../docs/core_catalog/bindings/document.lm2#L94170):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_num_rec_vars(input_ncid input_nvarsp)
+  document.netcdf\pnetcdf\ncmpi_inq_num_rec_vars(input_ncid input_nvarsp)
   ```
 
   **Реализация C:** [file.c:2347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=ru#line-2347)
@@ -2321,12 +2321,12 @@ ParallelLookup:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_inq_var_fill`](../../docs/core_catalog/bindings/document.lm2#L89028)
+- [`document.netcdf\ncmpi_inq_var_fill`](../../docs/core_catalog/bindings/document.lm2#L89028)
 
   **Форма вызова [`ncmpi_inq_var_fill`](../../docs/core_catalog/bindings/document.lm2#L89028):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_var_fill(input_ncid input_varid input_no_fill input_fill_value)
+  document.netcdf\pnetcdf\ncmpi_inq_var_fill(input_ncid input_varid input_no_fill input_fill_value)
   ```
 
   **Реализация C:** [variable.c:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fvariable.c&lang=ru#line-513)
@@ -2339,12 +2339,12 @@ ParallelLookup:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_inq_varoffset`](../../docs/core_catalog/bindings/document.lm2#L81992)
+- [`document.netcdf\ncmpi_inq_varoffset`](../../docs/core_catalog/bindings/document.lm2#L81992)
 
   **Форма вызова [`ncmpi_inq_varoffset`](../../docs/core_catalog/bindings/document.lm2#L81992):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_varoffset(input_ncid input_varid input_offset)
+  document.netcdf\pnetcdf\ncmpi_inq_varoffset(input_ncid input_varid input_offset)
   ```
 
   **Реализация C:** [variable.c:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fvariable.c&lang=ru#line-486)
@@ -2357,14 +2357,14 @@ ParallelLookup:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncvardef`](../../docs/core_catalog/bindings/document.lm2#L70690)
+- [`document.netcdf\ncvardef`](../../docs/core_catalog/bindings/document.lm2#L70690)
 
   **Результат:** varid или -1 в случае сбоя.
 
   **Форма вызова [`ncvardef`](../../docs/core_catalog/bindings/document.lm2#L70690):**
 
   ```lm2
-  document\netcdf\netcdf\ncvardef(input_ncid input_name input_xtype input_ndims input_dimidsp)
+  document.netcdf\netcdf\ncvardef(input_ncid input_name input_xtype input_ndims input_dimidsp)
   ```
 
   **Реализация C:** [dv2i.c:856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-856)
@@ -2377,14 +2377,14 @@ ParallelLookup:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncvarid`](../../docs/core_catalog/bindings/document.lm2#L70625)
+- [`document.netcdf\ncvarid`](../../docs/core_catalog/bindings/document.lm2#L70625)
 
   **Результат:** varid или -1 в случае сбоя.
 
   **Форма вызова [`ncvarid`](../../docs/core_catalog/bindings/document.lm2#L70625):**
 
   ```lm2
-  document\netcdf\netcdf\ncvarid(input_ncid input_name)
+  document.netcdf\netcdf\ncvarid(input_ncid input_name)
   ```
 
   **Реализация C:** [dv2i.c:887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-887)

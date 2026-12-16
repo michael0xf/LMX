@@ -12,7 +12,7 @@ CaptionStorage:
     const: text :@char
     return: int
     run:
-        length :int ui\nuklear\nk_strlen(text)
+        length :int ui.nuklear\nk_strlen(text)
         return: length + 1
 ```
 
@@ -72,7 +72,7 @@ NK_API const struct nk_command * nk__begin ( struct nk_context * )
 **Call shape [`nk__begin`](../ui.lm2#L7948):**
 
 ```lm2
-ui\nuklear\nk__begin(input_arg1)
+ui.nuklear\nk__begin(input_arg1)
 ```
 
 <a id="worked-capi_4751e2be561dd940"></a>
@@ -81,7 +81,7 @@ ui\nuklear\nk__begin(input_arg1)
 Save the address returned by `nk__begin` and check it before accessing the data.
 
 ```lm2
-const: address :@ui\nuklear\struct_nk_command ui\nuklear\nk__begin(inputStructNkContext1)
+const: address :@ui.nuklear\struct_nk_command ui.nuklear\nk__begin(inputStructNkContext1)
 hasAddress :int (address != 0)
 ```
 
@@ -126,7 +126,7 @@ NK_API const struct nk_draw_command * nk__draw_begin ( const struct nk_context *
 **Call shape [`nk__draw_begin`](../ui.lm2#L1694):**
 
 ```lm2
-ui\nuklear\nk__draw_begin(input_arg1 input_arg2)
+ui.nuklear\nk__draw_begin(input_arg1 input_arg2)
 ```
 
 <details>
@@ -176,7 +176,7 @@ vertex draw command pointer pointing to the end of the last vertex draw command 
 **Call shape [`nk__draw_end`](../ui.lm2#L1707):**
 
 ```lm2
-ui\nuklear\nk__draw_end(input_arg1 input_arg2)
+ui.nuklear\nk__draw_end(input_arg1 input_arg2)
 ```
 
 **Implementation in header:** [nuklear.h:11179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-11179) · [LMX adapter: ui.lm2:1683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1683)
@@ -209,7 +209,7 @@ NK_API const struct nk_draw_command * nk__draw_list_begin ( const struct nk_draw
 **Call shape [`nk__draw_list_begin`](../ui.lm2#L1879):**
 
 ```lm2
-ui\nuklear\nk__draw_list_begin(input_arg1 input_arg2)
+ui.nuklear\nk__draw_list_begin(input_arg1 input_arg2)
 ```
 
 **Implementation in header:** [nuklear.h:9903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-9903) · [LMX adapter: ui.lm2:1869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1869)
@@ -240,7 +240,7 @@ NK_API const struct nk_draw_command * nk__draw_list_end ( const struct nk_draw_l
 **Call shape [`nk__draw_list_end`](../ui.lm2#L1887):**
 
 ```lm2
-ui\nuklear\nk__draw_list_end(input_arg1 input_arg2)
+ui.nuklear\nk__draw_list_end(input_arg1 input_arg2)
 ```
 
 **Implementation in header:** [nuklear.h:9919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-9919) · [LMX adapter: ui.lm2:1869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1869)
@@ -272,7 +272,7 @@ NK_API const struct nk_draw_command * nk__draw_list_next ( const struct nk_draw_
 **Call shape [`nk__draw_list_next`](../ui.lm2#L1864):**
 
 ```lm2
-ui\nuklear\nk__draw_list_next(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk__draw_list_next(input_arg1 input_arg2 input_arg3)
 ```
 
 **Implementation in header:** [nuklear.h:9939](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-9939) · [LMX adapter: ui.lm2:1852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1852)
@@ -306,7 +306,7 @@ NK_API const struct nk_draw_command * nk__draw_next ( const struct nk_draw_comma
 **Call shape [`nk__draw_next`](../ui.lm2#L1847):**
 
 ```lm2
-ui\nuklear\nk__draw_next(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk__draw_next(input_arg1 input_arg2 input_arg3)
 ```
 
 <details>
@@ -351,7 +351,7 @@ NK_API const struct nk_command * nk__next ( struct nk_context * , const struct n
 **Call shape [`nk__next`](../ui.lm2#L5677):**
 
 ```lm2
-ui\nuklear\nk__next(input_arg1 input_arg2)
+ui.nuklear\nk__next(input_arg1 input_arg2)
 ```
 
 <details>
@@ -415,7 +415,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_begin`](../ui.lm2#L4297):**
 
 ```lm2
-ui\nuklear\nk_begin(input_ctx input_title input_bounds input_flags)
+ui.nuklear\nk_begin(input_ctx input_title input_bounds input_flags)
 ```
 
 <details>
@@ -464,7 +464,7 @@ until `nk_end` or `false(0)` otherwise for example if minimized
 **Call shape [`nk_begin_titled`](../ui.lm2#L2884):**
 
 ```lm2
-ui\nuklear\nk_begin_titled(input_ctx input_name input_title input_bounds input_flags)
+ui.nuklear\nk_begin_titled(input_ctx input_name input_title input_bounds input_flags)
 ```
 
 <details>
@@ -504,7 +504,7 @@ NK_API void nk_buffer_clear ( struct nk_buffer * )
 **Call shape [`nk_buffer_clear`](../ui.lm2#L7877):**
 
 ```lm2
-ui\nuklear\nk_buffer_clear(input_arg1)
+ui.nuklear\nk_buffer_clear(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:8792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8792) · [LMX adapter: ui.lm2:7872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7872)
@@ -532,7 +532,7 @@ NK_API void nk_buffer_free ( struct nk_buffer * )
 **Call shape [`nk_buffer_free`](../ui.lm2#L7883):**
 
 ```lm2
-ui\nuklear\nk_buffer_free(input_arg1)
+ui.nuklear\nk_buffer_free(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:8802](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8802) · [LMX adapter: ui.lm2:7872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7872)
@@ -561,7 +561,7 @@ NK_API void nk_buffer_info ( struct nk_memory_status * , const struct nk_buffer 
 **Call shape [`nk_buffer_info`](../ui.lm2#L7059):**
 
 ```lm2
-ui\nuklear\nk_buffer_info(input_arg1 input_arg2)
+ui.nuklear\nk_buffer_info(input_arg1 input_arg2)
 ```
 
 **Implementation in header:** [nuklear.h:8812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8812) · [LMX adapter: ui.lm2:7052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7052)
@@ -591,7 +591,7 @@ NK_API void nk_buffer_init ( struct nk_buffer * , const struct nk_allocator * , 
 **Call shape [`nk_buffer_init`](../ui.lm2#L2448):**
 
 ```lm2
-ui\nuklear\nk_buffer_init(input_arg1 input_arg2 input_size)
+ui.nuklear\nk_buffer_init(input_arg1 input_arg2 input_size)
 ```
 
 **Implementation in header:** [nuklear.h:8602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8602) · [LMX adapter: ui.lm2:2438](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2438)
@@ -619,7 +619,7 @@ NK_API void nk_buffer_init_default ( struct nk_buffer * )
 **Call shape [`nk_buffer_init_default`](../ui.lm2#L7889):**
 
 ```lm2
-ui\nuklear\nk_buffer_init_default(input_arg1)
+ui.nuklear\nk_buffer_init_default(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:8591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8591) · [LMX adapter: ui.lm2:7872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7872)
@@ -649,7 +649,7 @@ NK_API void nk_buffer_init_fixed ( struct nk_buffer * , void * memory , nk_size 
 **Call shape [`nk_buffer_init_fixed`](../ui.lm2#L2433):**
 
 ```lm2
-ui\nuklear\nk_buffer_init_fixed(input_arg1 input_memory input_size)
+ui.nuklear\nk_buffer_init_fixed(input_arg1 input_memory input_size)
 ```
 
 **Implementation in header:** [nuklear.h:8619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8619) · [LMX adapter: ui.lm2:2424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2424)
@@ -678,7 +678,7 @@ NK_API void nk_buffer_mark ( struct nk_buffer * , enum nk_buffer_allocation_type
 **Call shape [`nk_buffer_mark`](../ui.lm2#L2395):**
 
 ```lm2
-ui\nuklear\nk_buffer_mark(input_arg1 input_type)
+ui.nuklear\nk_buffer_mark(input_arg1 input_type)
 ```
 
 **Implementation in header:** [nuklear.h:8761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8761) · [LMX adapter: ui.lm2:2388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2388)
@@ -708,7 +708,7 @@ NK_API void * nk_buffer_memory ( struct nk_buffer * )
 **Call shape [`nk_buffer_memory`](../ui.lm2#L7868):**
 
 ```lm2
-ui\nuklear\nk_buffer_memory(input_arg1)
+ui.nuklear\nk_buffer_memory(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:8824](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8824) · [LMX adapter: ui.lm2:7862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7862)
@@ -738,7 +738,7 @@ NK_API const void * nk_buffer_memory_const ( const struct nk_buffer * )
 **Call shape [`nk_buffer_memory_const`](../ui.lm2#L7570):**
 
 ```lm2
-ui\nuklear\nk_buffer_memory_const(input_arg1)
+ui.nuklear\nk_buffer_memory_const(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:8831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8831) · [LMX adapter: ui.lm2:7564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7564)
@@ -770,7 +770,7 @@ NK_API void nk_buffer_push ( struct nk_buffer * , enum nk_buffer_allocation_type
 **Call shape [`nk_buffer_push`](../ui.lm2#L2419):**
 
 ```lm2
-ui\nuklear\nk_buffer_push(input_arg1 input_type input_memory input_size input_align)
+ui.nuklear\nk_buffer_push(input_arg1 input_type input_memory input_size input_align)
 ```
 
 **Implementation in header:** [nuklear.h:8753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8753) · [LMX adapter: ui.lm2:2407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2407)
@@ -799,7 +799,7 @@ NK_API void nk_buffer_reset ( struct nk_buffer * , enum nk_buffer_allocation_typ
 **Call shape [`nk_buffer_reset`](../ui.lm2#L2402):**
 
 ```lm2
-ui\nuklear\nk_buffer_reset(input_arg1 input_type)
+ui.nuklear\nk_buffer_reset(input_arg1 input_type)
 ```
 
 **Implementation in header:** [nuklear.h:8771](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8771) · [LMX adapter: ui.lm2:2388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2388)
@@ -829,7 +829,7 @@ NK_API nk_size nk_buffer_total ( const struct nk_buffer * )
 **Call shape [`nk_buffer_total`](../ui.lm2#L7580):**
 
 ```lm2
-ui\nuklear\nk_buffer_total(input_arg1)
+ui.nuklear\nk_buffer_total(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:8838](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8838) · [LMX adapter: ui.lm2:7574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7574)
@@ -880,7 +880,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_button_color`](../ui.lm2#L6146):**
 
 ```lm2
-ui\nuklear\nk_button_color(input_arg1 input_arg2)
+ui.nuklear\nk_button_color(input_arg1 input_arg2)
 ```
 
 **Implementation in header:** [nuklear.h:25420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-25420) · [LMX adapter: ui.lm2:6138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6138)
@@ -911,7 +911,7 @@ NK_API nk_bool nk_button_image ( struct nk_context * , struct nk_image img )
 **Call shape [`nk_button_image`](../ui.lm2#L6233):**
 
 ```lm2
-ui\nuklear\nk_button_image(input_arg1 input_img)
+ui.nuklear\nk_button_image(input_arg1 input_img)
 ```
 
 <a id="worked-capi_669a3ac3f8f755da"></a>
@@ -921,7 +921,7 @@ Record the answer from `nk_button_image` and count true results.
 
 ```lm2
 matches :int 0
-flag :ui\nuklear\nk_bool ui\nuklear\nk_button_image(inputStructNkContext1 img)
+flag :ui.nuklear\nk_bool ui.nuklear\nk_button_image(inputStructNkContext1 img)
 if: flag
     matches += 1
 ```
@@ -958,7 +958,7 @@ NK_API nk_bool nk_button_image_label ( struct nk_context * , struct nk_image img
 **Call shape [`nk_button_image_label`](../ui.lm2#L6401):**
 
 ```lm2
-ui\nuklear\nk_button_image_label(input_arg1 input_img input_arg3 input_text_alignment)
+ui.nuklear\nk_button_image_label(input_arg1 input_img input_arg3 input_text_alignment)
 ```
 
 **Implementation in header:** [nuklear.h:25600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-25600) · [LMX adapter: ui.lm2:6388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6388)
@@ -992,7 +992,7 @@ NK_API nk_bool nk_button_image_label_styled ( struct nk_context * , const struct
 **Call shape [`nk_button_image_label_styled`](../ui.lm2#L5801):**
 
 ```lm2
-ui\nuklear\nk_button_image_label_styled(input_arg1 input_arg2 input_img input_arg4 input_text_alignment)
+ui.nuklear\nk_button_image_label_styled(input_arg1 input_arg2 input_img input_arg4 input_text_alignment)
 ```
 
 **Implementation in header:** [nuklear.h:25605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-25605) · [LMX adapter: ui.lm2:5785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5785)
@@ -1024,7 +1024,7 @@ NK_API nk_bool nk_button_image_styled ( struct nk_context * , const struct nk_st
 **Call shape [`nk_button_image_styled`](../ui.lm2#L5841):**
 
 ```lm2
-ui\nuklear\nk_button_image_styled(input_arg1 input_arg2 input_img)
+ui.nuklear\nk_button_image_styled(input_arg1 input_arg2 input_img)
 ```
 
 **Implementation in header:** [nuklear.h:25487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-25487) · [LMX adapter: ui.lm2:5829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5829)
@@ -1058,7 +1058,7 @@ NK_API nk_bool nk_button_image_text ( struct nk_context * , struct nk_image img 
 **Call shape [`nk_button_image_text`](../ui.lm2#L6302):**
 
 ```lm2
-ui\nuklear\nk_button_image_text(input_arg1 input_img input_arg3 input_arg4 input_alignment)
+ui.nuklear\nk_button_image_text(input_arg1 input_img input_arg3 input_arg4 input_alignment)
 ```
 
 **Implementation in header:** [nuklear.h:25595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-25595) · [LMX adapter: ui.lm2:6287](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6287)
@@ -1093,7 +1093,7 @@ NK_API nk_bool nk_button_image_text_styled ( struct nk_context * , const struct 
 **Call shape [`nk_button_image_text_styled`](../ui.lm2#L5824):**
 
 ```lm2
-ui\nuklear\nk_button_image_text_styled(input_arg1 input_arg2 input_img input_arg4 input_arg5 input_alignment)
+ui.nuklear\nk_button_image_text_styled(input_arg1 input_arg2 input_img input_arg4 input_arg5 input_alignment)
 ```
 
 **Implementation in header:** [nuklear.h:25567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-25567) · [LMX adapter: ui.lm2:5806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5806)
@@ -1144,7 +1144,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_button_label`](../ui.lm2#L2821):**
 
 ```lm2
-ui\nuklear\nk_button_label(input_arg1 input_title)
+ui.nuklear\nk_button_label(input_arg1 input_title)
 ```
 
 **Implementation in header:** [nuklear.h:25415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-25415) · [LMX adapter: ui.lm2:2813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2813)
@@ -1176,7 +1176,7 @@ NK_API nk_bool nk_button_label_styled ( struct nk_context * , const struct nk_st
 **Call shape [`nk_button_label_styled`](../ui.lm2#L5705):**
 
 ```lm2
-ui\nuklear\nk_button_label_styled(input_arg1 input_arg2 input_title)
+ui.nuklear\nk_button_label_styled(input_arg1 input_arg2 input_title)
 ```
 
 **Implementation in header:** [nuklear.h:25410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-25410) · [LMX adapter: ui.lm2:5694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5694)
@@ -1206,7 +1206,7 @@ NK_API nk_bool nk_button_pop_behavior ( struct nk_context * )
 **Call shape [`nk_button_pop_behavior`](../ui.lm2#L7900):**
 
 ```lm2
-ui\nuklear\nk_button_pop_behavior(input_arg1)
+ui.nuklear\nk_button_pop_behavior(input_arg1)
 ```
 
 <a id="worked-capi_d2e8a8b76dcd5aee"></a>
@@ -1216,7 +1216,7 @@ Record the answer from `nk_button_pop_behavior` and count true results.
 
 ```lm2
 matches :int 0
-flag :ui\nuklear\nk_bool ui\nuklear\nk_button_pop_behavior(inputStructNkContext1)
+flag :ui.nuklear\nk_bool ui.nuklear\nk_button_pop_behavior(inputStructNkContext1)
 if: flag
     matches += 1
 ```
@@ -1251,7 +1251,7 @@ NK_API nk_bool nk_button_push_behavior ( struct nk_context * , enum nk_button_be
 **Call shape [`nk_button_push_behavior`](../ui.lm2#L4464):**
 
 ```lm2
-ui\nuklear\nk_button_push_behavior(input_arg1 input_arg2)
+ui.nuklear\nk_button_push_behavior(input_arg1 input_arg2)
 ```
 
 **Implementation in header:** [nuklear.h:25339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-25339) · [LMX adapter: ui.lm2:4456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4456)
@@ -1300,7 +1300,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_button_set_behavior`](../ui.lm2#L4475):**
 
 ```lm2
-ui\nuklear\nk_button_set_behavior(input_arg1 input_arg2)
+ui.nuklear\nk_button_set_behavior(input_arg1 input_arg2)
 ```
 
 **Implementation in header:** [nuklear.h:25332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-25332) · [LMX adapter: ui.lm2:4468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4468)
@@ -1351,7 +1351,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_button_symbol`](../ui.lm2#L4697):**
 
 ```lm2
-ui\nuklear\nk_button_symbol(input_arg1 input_arg2)
+ui.nuklear\nk_button_symbol(input_arg1 input_arg2)
 ```
 
 **Implementation in header:** [nuklear.h:25480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-25480) · [LMX adapter: ui.lm2:4689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4689)
@@ -1404,7 +1404,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_button_symbol_label`](../ui.lm2#L4839):**
 
 ```lm2
-ui\nuklear\nk_button_symbol_label(input_arg1 input_arg2 input_arg3 input_text_alignment)
+ui.nuklear\nk_button_symbol_label(input_arg1 input_arg2 input_arg3 input_text_alignment)
 ```
 
 **Implementation in header:** [nuklear.h:25555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-25555) · [LMX adapter: ui.lm2:4827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4827)
@@ -1438,7 +1438,7 @@ NK_API nk_bool nk_button_symbol_label_styled ( struct nk_context * ctx , const s
 **Call shape [`nk_button_symbol_label_styled`](../ui.lm2#L5764):**
 
 ```lm2
-ui\nuklear\nk_button_symbol_label_styled(input_ctx input_style input_symbol input_title input_align)
+ui.nuklear\nk_button_symbol_label_styled(input_ctx input_style input_symbol input_title input_align)
 ```
 
 **Implementation in header:** [nuklear.h:25560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-25560) · [LMX adapter: ui.lm2:5750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5750)
@@ -1470,7 +1470,7 @@ NK_API nk_bool nk_button_symbol_styled ( struct nk_context * , const struct nk_s
 **Call shape [`nk_button_symbol_styled`](../ui.lm2#L5780):**
 
 ```lm2
-ui\nuklear\nk_button_symbol_styled(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_button_symbol_styled(input_arg1 input_arg2 input_arg3)
 ```
 
 **Implementation in header:** [nuklear.h:25455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-25455) · [LMX adapter: ui.lm2:5769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5769)
@@ -1504,7 +1504,7 @@ NK_API nk_bool nk_button_symbol_text ( struct nk_context * , enum nk_symbol_type
 **Call shape [`nk_button_symbol_text`](../ui.lm2#L4716):**
 
 ```lm2
-ui\nuklear\nk_button_symbol_text(input_arg1 input_arg2 input_arg3 input_arg4 input_alignment)
+ui.nuklear\nk_button_symbol_text(input_arg1 input_arg2 input_arg3 input_arg4 input_alignment)
 ```
 
 **Implementation in header:** [nuklear.h:25548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-25548) · [LMX adapter: ui.lm2:4702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4702)
@@ -1539,7 +1539,7 @@ NK_API nk_bool nk_button_symbol_text_styled ( struct nk_context * , const struct
 **Call shape [`nk_button_symbol_text_styled`](../ui.lm2#L5745):**
 
 ```lm2
-ui\nuklear\nk_button_symbol_text_styled(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_alignment)
+ui.nuklear\nk_button_symbol_text_styled(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_alignment)
 ```
 
 **Implementation in header:** [nuklear.h:25520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-25520) · [LMX adapter: ui.lm2:5728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5728)
@@ -1591,7 +1591,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_button_text`](../ui.lm2#L3189):**
 
 ```lm2
-ui\nuklear\nk_button_text(input_arg1 input_title input_len)
+ui.nuklear\nk_button_text(input_arg1 input_title input_len)
 ```
 
 **Implementation in header:** [nuklear.h:25404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-25404) · [LMX adapter: ui.lm2:3179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3179)
@@ -1624,7 +1624,7 @@ NK_API nk_bool nk_button_text_styled ( struct nk_context * , const struct nk_sty
 **Call shape [`nk_button_text_styled`](../ui.lm2#L5723):**
 
 ```lm2
-ui\nuklear\nk_button_text_styled(input_arg1 input_arg2 input_title input_len)
+ui.nuklear\nk_button_text_styled(input_arg1 input_arg2 input_title input_len)
 ```
 
 **Implementation in header:** [nuklear.h:25377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-25377) · [LMX adapter: ui.lm2:5710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5710)
@@ -1676,7 +1676,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_chart_add_slot`](../ui.lm2#L4420):**
 
 ```lm2
-ui\nuklear\nk_chart_add_slot(input_ctx input_arg2 input_count input_min_value input_max_value)
+ui.nuklear\nk_chart_add_slot(input_ctx input_arg2 input_count input_min_value input_max_value)
 ```
 
 **Implementation in header:** [nuklear.h:29893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-29893) · [LMX adapter: ui.lm2:4409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4409)
@@ -1730,7 +1730,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_chart_add_slot_colored`](../ui.lm2#L4439):**
 
 ```lm2
-ui\nuklear\nk_chart_add_slot_colored(input_ctx input_arg2 input_arg3 input_active input_count input_min_value input_max_value)
+ui.nuklear\nk_chart_add_slot_colored(input_ctx input_arg2 input_arg3 input_active input_count input_min_value input_max_value)
 ```
 
 **Implementation in header:** [nuklear.h:29865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-29865) · [LMX adapter: ui.lm2:4425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4425)
@@ -1784,7 +1784,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_chart_begin`](../ui.lm2#L4527):**
 
 ```lm2
-ui\nuklear\nk_chart_begin(input_arg1 input_arg2 input_num input_min input_max)
+ui.nuklear\nk_chart_begin(input_arg1 input_arg2 input_num input_min input_max)
 ```
 
 **Implementation in header:** [nuklear.h:29858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-29858) · [LMX adapter: ui.lm2:4514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4514)
@@ -1840,7 +1840,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_chart_begin_colored`](../ui.lm2#L4567):**
 
 ```lm2
-ui\nuklear\nk_chart_begin_colored(input_arg1 input_arg2 input_arg3 input_active input_num input_min input_max)
+ui.nuklear\nk_chart_begin_colored(input_arg1 input_arg2 input_arg3 input_active input_num input_min input_max)
 ```
 
 **Implementation in header:** [nuklear.h:29791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-29791) · [LMX adapter: ui.lm2:4551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4551)
@@ -1888,7 +1888,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_chart_end`](../ui.lm2#L7957):**
 
 ```lm2
-ui\nuklear\nk_chart_end(input_arg1)
+ui.nuklear\nk_chart_end(input_arg1)
 ```
 
 <a id="worked-capi_4b2713901acb3abe"></a>
@@ -1898,7 +1898,7 @@ Count calls to `nk_chart_end` while processing the next item.
 
 ```lm2
 if: hasItem
-    ui\nuklear\nk_chart_end(inputStructNkContext1)
+    ui.nuklear\nk_chart_end(inputStructNkContext1)
     calls += 1
 ```
 
@@ -1952,7 +1952,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_chart_push`](../ui.lm2#L5077):**
 
 ```lm2
-ui\nuklear\nk_chart_push(input_arg1 input_arg2)
+ui.nuklear\nk_chart_push(input_arg1 input_arg2)
 ```
 
 **Implementation in header:** [nuklear.h:30046](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-30046) · [LMX adapter: ui.lm2:5069](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5069)
@@ -2004,7 +2004,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_chart_push_slot`](../ui.lm2#L5201):**
 
 ```lm2
-ui\nuklear\nk_chart_push_slot(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_chart_push_slot(input_arg1 input_arg2 input_arg3)
 ```
 
 **Implementation in header:** [nuklear.h:30020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-30020) · [LMX adapter: ui.lm2:5191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5191)
@@ -2037,7 +2037,7 @@ NK_API unsigned nk_check_flags_label ( struct nk_context * , const char * , unsi
 **Call shape [`nk_check_flags_label`](../ui.lm2#L4404):**
 
 ```lm2
-ui\nuklear\nk_check_flags_label(input_arg1 input_arg2 input_flags input_value)
+ui.nuklear\nk_check_flags_label(input_arg1 input_arg2 input_flags input_value)
 ```
 
 **Implementation in header:** [nuklear.h:25928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-25928) · [LMX adapter: ui.lm2:4393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4393)
@@ -2071,7 +2071,7 @@ NK_API unsigned nk_check_flags_text ( struct nk_context * , const char * , int ,
 **Call shape [`nk_check_flags_text`](../ui.lm2#L3771):**
 
 ```lm2
-ui\nuklear\nk_check_flags_text(input_arg1 input_arg2 input_arg3 input_flags input_value)
+ui.nuklear\nk_check_flags_text(input_arg1 input_arg2 input_arg3 input_flags input_value)
 ```
 
 **Implementation in header:** [nuklear.h:25869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-25869) · [LMX adapter: ui.lm2:3758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3758)
@@ -2103,7 +2103,7 @@ NK_API nk_bool nk_check_label ( struct nk_context * , const char * , nk_bool act
 **Call shape [`nk_check_label`](../ui.lm2#L3786):**
 
 ```lm2
-ui\nuklear\nk_check_label(input_arg1 input_arg2 input_active)
+ui.nuklear\nk_check_label(input_arg1 input_arg2 input_active)
 ```
 
 <a id="worked-capi_b6445d88bd15ac1c"></a>
@@ -2113,7 +2113,7 @@ Record the answer from `nk_check_label` and count true results.
 
 ```lm2
 matches :int 0
-flag :ui\nuklear\nk_bool ui\nuklear\nk_check_label(inputStructNkContext1 inputCharPtr2 active)
+flag :ui.nuklear\nk_bool ui.nuklear\nk_check_label(inputStructNkContext1 inputCharPtr2 active)
 if: flag
     matches += 1
 ```
@@ -2150,7 +2150,7 @@ NK_API nk_bool nk_check_text ( struct nk_context * , const char * , int , nk_boo
 **Call shape [`nk_check_text`](../ui.lm2#L3286):**
 
 ```lm2
-ui\nuklear\nk_check_text(input_arg1 input_arg2 input_arg3 input_active)
+ui.nuklear\nk_check_text(input_arg1 input_arg2 input_arg3 input_active)
 ```
 
 **Implementation in header:** [nuklear.h:25813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-25813) · [LMX adapter: ui.lm2:3274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3274)
@@ -2185,7 +2185,7 @@ NK_API nk_bool nk_check_text_align ( struct nk_context * , const char * , int , 
 **Call shape [`nk_check_text_align`](../ui.lm2#L3315):**
 
 ```lm2
-ui\nuklear\nk_check_text_align(input_arg1 input_arg2 input_arg3 input_active input_widget_alignment input_text_alignment)
+ui.nuklear\nk_check_text_align(input_arg1 input_arg2 input_arg3 input_active input_widget_alignment input_text_alignment)
 ```
 
 **Implementation in header:** [nuklear.h:25841](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-25841) · [LMX adapter: ui.lm2:3300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3300)
@@ -2238,7 +2238,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_checkbox_flags_label`](../ui.lm2#L4168):**
 
 ```lm2
-ui\nuklear\nk_checkbox_flags_label(input_arg1 input_arg2 input_flags input_value)
+ui.nuklear\nk_checkbox_flags_label(input_arg1 input_arg2 input_flags input_value)
 ```
 
 **Implementation in header:** [nuklear.h:25941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-25941) · [LMX adapter: ui.lm2:4156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4156)
@@ -2272,7 +2272,7 @@ NK_API nk_bool nk_checkbox_flags_text ( struct nk_context * , const char * , int
 **Call shape [`nk_checkbox_flags_text`](../ui.lm2#L3700):**
 
 ```lm2
-ui\nuklear\nk_checkbox_flags_text(input_arg1 input_arg2 input_arg3 input_flags input_value)
+ui.nuklear\nk_checkbox_flags_text(input_arg1 input_arg2 input_arg3 input_flags input_value)
 ```
 
 **Implementation in header:** [nuklear.h:25907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-25907) · [LMX adapter: ui.lm2:3686](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3686)
@@ -2324,7 +2324,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_checkbox_label`](../ui.lm2#L4100):**
 
 ```lm2
-ui\nuklear\nk_checkbox_label(input_arg1 input_arg2 input_active)
+ui.nuklear\nk_checkbox_label(input_arg1 input_arg2 input_active)
 ```
 
 **Implementation in header:** [nuklear.h:25933](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-25933) · [LMX adapter: ui.lm2:4090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4090)
@@ -2378,7 +2378,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_checkbox_label_align`](../ui.lm2#L4125):**
 
 ```lm2
-ui\nuklear\nk_checkbox_label_align(input_ctx input_label input_active input_widget_alignment input_text_alignment)
+ui.nuklear\nk_checkbox_label_align(input_ctx input_label input_active input_widget_alignment input_text_alignment)
 ```
 
 **Implementation in header:** [nuklear.h:25937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-25937) · [LMX adapter: ui.lm2:4113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4113)
@@ -2411,7 +2411,7 @@ NK_API nk_bool nk_checkbox_text ( struct nk_context * , const char * , int , nk_
 **Call shape [`nk_checkbox_text`](../ui.lm2#L3643):**
 
 ```lm2
-ui\nuklear\nk_checkbox_text(input_arg1 input_arg2 input_arg3 input_active)
+ui.nuklear\nk_checkbox_text(input_arg1 input_arg2 input_arg3 input_active)
 ```
 
 **Implementation in header:** [nuklear.h:25883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-25883) · [LMX adapter: ui.lm2:3631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3631)
@@ -2446,7 +2446,7 @@ NK_API nk_bool nk_checkbox_text_align ( struct nk_context * ctx , const char * t
 **Call shape [`nk_checkbox_text_align`](../ui.lm2#L3671):**
 
 ```lm2
-ui\nuklear\nk_checkbox_text_align(input_ctx input_text input_len input_active input_widget_alignment input_text_alignment)
+ui.nuklear\nk_checkbox_text_align(input_ctx input_text input_len input_active input_widget_alignment input_text_alignment)
 ```
 
 **Implementation in header:** [nuklear.h:25895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-25895) · [LMX adapter: ui.lm2:3657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3657)
@@ -2476,7 +2476,7 @@ NK_API void nk_clear ( struct nk_context * )
 **Call shape [`nk_clear`](../ui.lm2#L7963):**
 
 ```lm2
-ui\nuklear\nk_clear(input_arg1)
+ui.nuklear\nk_clear(input_arg1)
 ```
 
 <details>
@@ -2518,7 +2518,7 @@ NK_API struct nk_colorf nk_color_cf ( struct nk_color )
 **Call shape [`nk_color_cf`](../ui.lm2#L8335):**
 
 ```lm2
-ui\nuklear\nk_color_cf(input_arg1)
+ui.nuklear\nk_color_cf(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:8286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8286) · [LMX adapter: ui.lm2:8330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8330)
@@ -2550,7 +2550,7 @@ NK_API void nk_color_d ( double * r , double * g , double * b , double * a , str
 **Call shape [`nk_color_d`](../ui.lm2#L2179):**
 
 ```lm2
-ui\nuklear\nk_color_d(input_r input_g input_b input_a input_arg5)
+ui.nuklear\nk_color_d(input_r input_g input_b input_a input_arg5)
 ```
 
 **Implementation in header:** [nuklear.h:8293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8293) · [LMX adapter: ui.lm2:2170](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2170)
@@ -2579,7 +2579,7 @@ NK_API void nk_color_dv ( double * rgba_out , struct nk_color )
 **Call shape [`nk_color_dv`](../ui.lm2#L2190):**
 
 ```lm2
-ui\nuklear\nk_color_dv(input_rgba_out input_arg2)
+ui.nuklear\nk_color_dv(input_rgba_out input_arg2)
 ```
 
 **Implementation in header:** [nuklear.h:8302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8302) · [LMX adapter: ui.lm2:2184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2184)
@@ -2613,7 +2613,7 @@ NK_API void nk_color_f ( float * r , float * g , float * b , float * a , struct 
 **Call shape [`nk_color_f`](../ui.lm2#L2218):**
 
 ```lm2
-ui\nuklear\nk_color_f(input_r input_g input_b input_a input_arg5)
+ui.nuklear\nk_color_f(input_r input_g input_b input_a input_arg5)
 ```
 
 **Implementation in header:** [nuklear.h:8272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8272) · [LMX adapter: ui.lm2:2208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2208)
@@ -2642,7 +2642,7 @@ NK_API void nk_color_fv ( float * rgba_out , struct nk_color )
 **Call shape [`nk_color_fv`](../ui.lm2#L2276):**
 
 ```lm2
-ui\nuklear\nk_color_fv(input_rgba_out input_arg2)
+ui.nuklear\nk_color_fv(input_rgba_out input_arg2)
 ```
 
 **Implementation in header:** [nuklear.h:8281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8281) · [LMX adapter: ui.lm2:2270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2270)
@@ -2671,7 +2671,7 @@ NK_API void nk_color_hex_rgb ( char * output , struct nk_color )
 **Call shape [`nk_color_hex_rgb`](../ui.lm2#L1567):**
 
 ```lm2
-ui\nuklear\nk_color_hex_rgb(input_output input_arg2)
+ui.nuklear\nk_color_hex_rgb(input_output input_arg2)
 ```
 
 **Implementation in header:** [nuklear.h:8083](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8083) · [LMX adapter: ui.lm2:1561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1561)
@@ -2700,7 +2700,7 @@ NK_API void nk_color_hex_rgba ( char * output , struct nk_color )
 **Call shape [`nk_color_hex_rgba`](../ui.lm2#L1573):**
 
 ```lm2
-ui\nuklear\nk_color_hex_rgba(input_output input_arg2)
+ui.nuklear\nk_color_hex_rgba(input_output input_arg2)
 ```
 
 **Implementation in header:** [nuklear.h:8068](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8068) · [LMX adapter: ui.lm2:1561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1561)
@@ -2731,7 +2731,7 @@ NK_API void nk_color_hsv_b ( nk_byte * out_h , nk_byte * out_s , nk_byte * out_v
 **Call shape [`nk_color_hsv_b`](../ui.lm2#L2362):**
 
 ```lm2
-ui\nuklear\nk_color_hsv_b(input_out_h input_out_s input_out_v input_arg4)
+ui.nuklear\nk_color_hsv_b(input_out_h input_out_s input_out_v input_arg4)
 ```
 
 **Implementation in header:** [nuklear.h:8400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8400) · [LMX adapter: ui.lm2:2354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2354)
@@ -2760,7 +2760,7 @@ NK_API void nk_color_hsv_bv ( nk_byte * hsv_out , struct nk_color )
 **Call shape [`nk_color_hsv_bv`](../ui.lm2#L2373):**
 
 ```lm2
-ui\nuklear\nk_color_hsv_bv(input_hsv_out input_arg2)
+ui.nuklear\nk_color_hsv_bv(input_hsv_out input_arg2)
 ```
 
 **Implementation in header:** [nuklear.h:8414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8414) · [LMX adapter: ui.lm2:2367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2367)
@@ -2791,7 +2791,7 @@ NK_API void nk_color_hsv_f ( float * out_h , float * out_s , float * out_v , str
 **Call shape [`nk_color_hsv_f`](../ui.lm2#L2245):**
 
 ```lm2
-ui\nuklear\nk_color_hsv_f(input_out_h input_out_s input_out_v input_arg4)
+ui.nuklear\nk_color_hsv_f(input_out_h input_out_s input_out_v input_arg4)
 ```
 
 **Implementation in header:** [nuklear.h:8307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8307) · [LMX adapter: ui.lm2:2237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2237)
@@ -2820,7 +2820,7 @@ NK_API void nk_color_hsv_fv ( float * hsv_out , struct nk_color )
 **Call shape [`nk_color_hsv_fv`](../ui.lm2#L2256):**
 
 ```lm2
-ui\nuklear\nk_color_hsv_fv(input_hsv_out input_arg2)
+ui.nuklear\nk_color_hsv_fv(input_hsv_out input_arg2)
 ```
 
 **Implementation in header:** [nuklear.h:8313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8313) · [LMX adapter: ui.lm2:2250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2250)
@@ -2851,7 +2851,7 @@ NK_API void nk_color_hsv_i ( int * out_h , int * out_s , int * out_v , struct nk
 **Call shape [`nk_color_hsv_i`](../ui.lm2#L2314):**
 
 ```lm2
-ui\nuklear\nk_color_hsv_i(input_out_h input_out_s input_out_v input_arg4)
+ui.nuklear\nk_color_hsv_i(input_out_h input_out_s input_out_v input_arg4)
 ```
 
 **Implementation in header:** [nuklear.h:8394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8394) · [LMX adapter: ui.lm2:2306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2306)
@@ -2880,7 +2880,7 @@ NK_API void nk_color_hsv_iv ( int * hsv_out , struct nk_color )
 **Call shape [`nk_color_hsv_iv`](../ui.lm2#L2325):**
 
 ```lm2
-ui\nuklear\nk_color_hsv_iv(input_hsv_out input_arg2)
+ui.nuklear\nk_color_hsv_iv(input_hsv_out input_arg2)
 ```
 
 **Implementation in header:** [nuklear.h:8409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8409) · [LMX adapter: ui.lm2:2319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2319)
@@ -2912,7 +2912,7 @@ NK_API void nk_color_hsva_b ( nk_byte * h , nk_byte * s , nk_byte * v , nk_byte 
 **Call shape [`nk_color_hsva_b`](../ui.lm2#L2349):**
 
 ```lm2
-ui\nuklear\nk_color_hsva_b(input_h input_s input_v input_a input_arg5)
+ui.nuklear\nk_color_hsva_b(input_h input_s input_v input_a input_arg5)
 ```
 
 **Implementation in header:** [nuklear.h:8384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8384) · [LMX adapter: ui.lm2:2340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2340)
@@ -2941,7 +2941,7 @@ NK_API void nk_color_hsva_bv ( nk_byte * hsva_out , struct nk_color )
 **Call shape [`nk_color_hsva_bv`](../ui.lm2#L2383):**
 
 ```lm2
-ui\nuklear\nk_color_hsva_bv(input_hsva_out input_arg2)
+ui.nuklear\nk_color_hsva_bv(input_hsva_out input_arg2)
 ```
 
 **Implementation in header:** [nuklear.h:8374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8374) · [LMX adapter: ui.lm2:2377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2377)
@@ -2973,7 +2973,7 @@ NK_API void nk_color_hsva_f ( float * out_h , float * out_s , float * out_v , fl
 **Call shape [`nk_color_hsva_f`](../ui.lm2#L2204):**
 
 ```lm2
-ui\nuklear\nk_color_hsva_f(input_out_h input_out_s input_out_v input_out_a input_arg5)
+ui.nuklear\nk_color_hsva_f(input_out_h input_out_s input_out_v input_out_a input_arg5)
 ```
 
 **Implementation in header:** [nuklear.h:8345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8345) · [LMX adapter: ui.lm2:2195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2195)
@@ -3002,7 +3002,7 @@ NK_API void nk_color_hsva_fv ( float * hsva_out , struct nk_color )
 **Call shape [`nk_color_hsva_fv`](../ui.lm2#L2266):**
 
 ```lm2
-ui\nuklear\nk_color_hsva_fv(input_hsva_out input_arg2)
+ui.nuklear\nk_color_hsva_fv(input_hsva_out input_arg2)
 ```
 
 **Implementation in header:** [nuklear.h:8353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8353) · [LMX adapter: ui.lm2:2260](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2260)
@@ -3034,7 +3034,7 @@ NK_API void nk_color_hsva_i ( int * h , int * s , int * v , int * a , struct nk_
 **Call shape [`nk_color_hsva_i`](../ui.lm2#L2301):**
 
 ```lm2
-ui\nuklear\nk_color_hsva_i(input_h input_s input_v input_a input_arg5)
+ui.nuklear\nk_color_hsva_i(input_h input_s input_v input_a input_arg5)
 ```
 
 **Implementation in header:** [nuklear.h:8358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8358) · [LMX adapter: ui.lm2:2292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2292)
@@ -3063,7 +3063,7 @@ NK_API void nk_color_hsva_iv ( int * hsva_out , struct nk_color )
 **Call shape [`nk_color_hsva_iv`](../ui.lm2#L2335):**
 
 ```lm2
-ui\nuklear\nk_color_hsva_iv(input_hsva_out input_arg2)
+ui.nuklear\nk_color_hsva_iv(input_hsva_out input_arg2)
 ```
 
 **Implementation in header:** [nuklear.h:8369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8369) · [LMX adapter: ui.lm2:2329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2329)
@@ -3095,7 +3095,7 @@ NK_API nk_bool nk_color_pick ( struct nk_context * , struct nk_colorf * , enum n
 **Call shape [`nk_color_pick`](../ui.lm2#L6062):**
 
 ```lm2
-ui\nuklear\nk_color_pick(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_color_pick(input_arg1 input_arg2 input_arg3)
 ```
 
 **Implementation in header:** [nuklear.h:30284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-30284) · [LMX adapter: ui.lm2:6052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6052)
@@ -3147,7 +3147,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_color_picker`](../ui.lm2#L6207):**
 
 ```lm2
-ui\nuklear\nk_color_picker(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_color_picker(input_arg1 input_arg2 input_arg3)
 ```
 
 **Implementation in header:** [nuklear.h:30312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-30312) · [LMX adapter: ui.lm2:6197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6197)
@@ -3177,7 +3177,7 @@ NK_API nk_uint nk_color_u32 ( struct nk_color )
 **Call shape [`nk_color_u32`](../ui.lm2#L8326):**
 
 ```lm2
-ui\nuklear\nk_color_u32(input_arg1)
+ui.nuklear\nk_color_u32(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:8263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8263) · [LMX adapter: ui.lm2:8321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8321)
@@ -3209,7 +3209,7 @@ NK_API void nk_colorf_hsva_f ( float * out_h , float * out_s , float * out_v , f
 **Call shape [`nk_colorf_hsva_f`](../ui.lm2#L2232):**
 
 ```lm2
-ui\nuklear\nk_colorf_hsva_f(input_out_h input_out_s input_out_v input_out_a input_in)
+ui.nuklear\nk_colorf_hsva_f(input_out_h input_out_s input_out_v input_out_a input_in)
 ```
 
 **Implementation in header:** [nuklear.h:8319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8319) · [LMX adapter: ui.lm2:2223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2223)
@@ -3258,7 +3258,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_colorf_hsva_fv`](../ui.lm2#L2287):**
 
 ```lm2
-ui\nuklear\nk_colorf_hsva_fv(input_hsva input_in)
+ui.nuklear\nk_colorf_hsva_fv(input_hsva input_in)
 ```
 
 **Implementation in header:** [nuklear.h:8340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8340) · [LMX adapter: ui.lm2:2281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2281)
@@ -3313,7 +3313,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_combo`](../ui.lm2#L2903):**
 
 ```lm2
-ui\nuklear\nk_combo(input_arg1 input_items input_count input_selected input_item_height input_size)
+ui.nuklear\nk_combo(input_arg1 input_items input_count input_selected input_item_height input_size)
 ```
 
 **Implementation in header:** [nuklear.h:31040](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31040) · [LMX adapter: ui.lm2:2889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2889)
@@ -3365,7 +3365,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_combo_begin_color`](../ui.lm2#L6192):**
 
 ```lm2
-ui\nuklear\nk_combo_begin_color(input_arg1 input_color input_size)
+ui.nuklear\nk_combo_begin_color(input_arg1 input_color input_size)
 ```
 
 **Implementation in header:** [nuklear.h:30492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-30492) · [LMX adapter: ui.lm2:6182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6182)
@@ -3397,7 +3397,7 @@ NK_API nk_bool nk_combo_begin_image ( struct nk_context * , struct nk_image img 
 **Call shape [`nk_combo_begin_image`](../ui.lm2#L6472):**
 
 ```lm2
-ui\nuklear\nk_combo_begin_image(input_arg1 input_img input_size)
+ui.nuklear\nk_combo_begin_image(input_arg1 input_img input_size)
 ```
 
 **Implementation in header:** [nuklear.h:30786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-30786) · [LMX adapter: ui.lm2:6461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6461)
@@ -3430,7 +3430,7 @@ NK_API nk_bool nk_combo_begin_image_label ( struct nk_context * , const char * s
 **Call shape [`nk_combo_begin_image_label`](../ui.lm2#L4246):**
 
 ```lm2
-ui\nuklear\nk_combo_begin_image_label(input_arg1 input_selected input_arg3 input_size)
+ui.nuklear\nk_combo_begin_image_label(input_arg1 input_selected input_arg3 input_size)
 ```
 
 **Implementation in header:** [nuklear.h:30992](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-30992) · [LMX adapter: ui.lm2:4233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4233)
@@ -3464,7 +3464,7 @@ NK_API nk_bool nk_combo_begin_image_text ( struct nk_context * , const char * se
 **Call shape [`nk_combo_begin_image_text`](../ui.lm2#L3736):**
 
 ```lm2
-ui\nuklear\nk_combo_begin_image_text(input_arg1 input_selected input_arg3 input_arg4 input_size)
+ui.nuklear\nk_combo_begin_image_text(input_arg1 input_selected input_arg3 input_arg4 input_size)
 ```
 
 **Implementation in header:** [nuklear.h:30877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-30877) · [LMX adapter: ui.lm2:3721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3721)
@@ -3516,7 +3516,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_combo_begin_label`](../ui.lm2#L4346):**
 
 ```lm2
-ui\nuklear\nk_combo_begin_label(input_arg1 input_selected input_size)
+ui.nuklear\nk_combo_begin_label(input_arg1 input_selected input_size)
 ```
 
 **Implementation in header:** [nuklear.h:30487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-30487) · [LMX adapter: ui.lm2:4336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4336)
@@ -3548,7 +3548,7 @@ NK_API nk_bool nk_combo_begin_symbol ( struct nk_context * , enum nk_symbol_type
 **Call shape [`nk_combo_begin_symbol`](../ui.lm2#L4892):**
 
 ```lm2
-ui\nuklear\nk_combo_begin_symbol(input_arg1 input_arg2 input_size)
+ui.nuklear\nk_combo_begin_symbol(input_arg1 input_arg2 input_size)
 ```
 
 **Implementation in header:** [nuklear.h:30583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-30583) · [LMX adapter: ui.lm2:4882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4882)
@@ -3581,7 +3581,7 @@ NK_API nk_bool nk_combo_begin_symbol_label ( struct nk_context * , const char * 
 **Call shape [`nk_combo_begin_symbol_label`](../ui.lm2#L3067):**
 
 ```lm2
-ui\nuklear\nk_combo_begin_symbol_label(input_arg1 input_selected input_arg3 input_size)
+ui.nuklear\nk_combo_begin_symbol_label(input_arg1 input_selected input_arg3 input_size)
 ```
 
 **Implementation in header:** [nuklear.h:30986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-30986) · [LMX adapter: ui.lm2:3055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3055)
@@ -3615,7 +3615,7 @@ NK_API nk_bool nk_combo_begin_symbol_text ( struct nk_context * , const char * s
 **Call shape [`nk_combo_begin_symbol_text`](../ui.lm2#L3208):**
 
 ```lm2
-ui\nuklear\nk_combo_begin_symbol_text(input_arg1 input_selected input_arg3 input_arg4 input_size)
+ui.nuklear\nk_combo_begin_symbol_text(input_arg1 input_selected input_arg3 input_arg4 input_size)
 ```
 
 **Implementation in header:** [nuklear.h:30679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-30679) · [LMX adapter: ui.lm2:3194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3194)
@@ -3648,7 +3648,7 @@ NK_API nk_bool nk_combo_begin_text ( struct nk_context * , const char * selected
 **Call shape [`nk_combo_begin_text`](../ui.lm2#L3753):**
 
 ```lm2
-ui\nuklear\nk_combo_begin_text(input_arg1 input_selected input_arg3 input_size)
+ui.nuklear\nk_combo_begin_text(input_arg1 input_selected input_arg3 input_size)
 ```
 
 **Implementation in header:** [nuklear.h:30379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-30379) · [LMX adapter: ui.lm2:3741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3741)
@@ -3684,7 +3684,7 @@ NK_API int nk_combo_callback ( struct nk_context * , void ( * item_getter ) ( vo
 **Call shape [`nk_combo_callback`](../ui.lm2#L5375):**
 
 ```lm2
-ui\nuklear\nk_combo_callback(input_arg1 input_item_getter input_userdata input_selected input_count input_item_height input_size)
+ui.nuklear\nk_combo_callback(input_arg1 input_item_getter input_userdata input_selected input_count input_item_height input_size)
 ```
 
 **Implementation in header:** [nuklear.h:31114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31114) · [LMX adapter: ui.lm2:5359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5359)
@@ -3732,7 +3732,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_combo_close`](../ui.lm2#L7969):**
 
 ```lm2
-ui\nuklear\nk_combo_close(input_arg1)
+ui.nuklear\nk_combo_close(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:31035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31035) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
@@ -3780,7 +3780,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_combo_end`](../ui.lm2#L7975):**
 
 ```lm2
-ui\nuklear\nk_combo_end(input_arg1)
+ui.nuklear\nk_combo_end(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:31031](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31031) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
@@ -3813,7 +3813,7 @@ NK_API nk_bool nk_combo_item_image_label ( struct nk_context * , struct nk_image
 **Call shape [`nk_combo_item_image_label`](../ui.lm2#L6364):**
 
 ```lm2
-ui\nuklear\nk_combo_item_image_label(input_arg1 input_arg2 input_arg3 input_alignment)
+ui.nuklear\nk_combo_item_image_label(input_arg1 input_arg2 input_arg3 input_alignment)
 ```
 
 **Implementation in header:** [nuklear.h:31014](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31014) · [LMX adapter: ui.lm2:6351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6351)
@@ -3847,7 +3847,7 @@ NK_API nk_bool nk_combo_item_image_text ( struct nk_context * , struct nk_image 
 **Call shape [`nk_combo_item_image_text`](../ui.lm2#L6253):**
 
 ```lm2
-ui\nuklear\nk_combo_item_image_text(input_arg1 input_arg2 input_arg3 input_arg4 input_alignment)
+ui.nuklear\nk_combo_item_image_text(input_arg1 input_arg2 input_arg3 input_arg4 input_alignment)
 ```
 
 **Implementation in header:** [nuklear.h:31008](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31008) · [LMX adapter: ui.lm2:6238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6238)
@@ -3879,7 +3879,7 @@ NK_API nk_bool nk_combo_item_label ( struct nk_context * , const char * , nk_fla
 **Call shape [`nk_combo_item_label`](../ui.lm2#L3853):**
 
 ```lm2
-ui\nuklear\nk_combo_item_label(input_arg1 input_arg2 input_alignment)
+ui.nuklear\nk_combo_item_label(input_arg1 input_arg2 input_alignment)
 ```
 
 **Implementation in header:** [nuklear.h:31003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31003) · [LMX adapter: ui.lm2:3843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3843)
@@ -3912,7 +3912,7 @@ NK_API nk_bool nk_combo_item_symbol_label ( struct nk_context * , enum nk_symbol
 **Call shape [`nk_combo_item_symbol_label`](../ui.lm2#L4805):**
 
 ```lm2
-ui\nuklear\nk_combo_item_symbol_label(input_arg1 input_arg2 input_arg3 input_alignment)
+ui.nuklear\nk_combo_item_symbol_label(input_arg1 input_arg2 input_arg3 input_alignment)
 ```
 
 **Implementation in header:** [nuklear.h:31026](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31026) · [LMX adapter: ui.lm2:4793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4793)
@@ -3946,7 +3946,7 @@ NK_API nk_bool nk_combo_item_symbol_text ( struct nk_context * , enum nk_symbol_
 **Call shape [`nk_combo_item_symbol_text`](../ui.lm2#L4726):**
 
 ```lm2
-ui\nuklear\nk_combo_item_symbol_text(input_arg1 input_arg2 input_arg3 input_arg4 input_alignment)
+ui.nuklear\nk_combo_item_symbol_text(input_arg1 input_arg2 input_arg3 input_arg4 input_alignment)
 ```
 
 **Implementation in header:** [nuklear.h:31020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31020) · [LMX adapter: ui.lm2:4702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4702)
@@ -3979,7 +3979,7 @@ NK_API nk_bool nk_combo_item_text ( struct nk_context * , const char * , int , n
 **Call shape [`nk_combo_item_text`](../ui.lm2#L3375):**
 
 ```lm2
-ui\nuklear\nk_combo_item_text(input_arg1 input_arg2 input_arg3 input_alignment)
+ui.nuklear\nk_combo_item_text(input_arg1 input_arg2 input_arg3 input_alignment)
 ```
 
 **Implementation in header:** [nuklear.h:30998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-30998) · [LMX adapter: ui.lm2:3363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3363)
@@ -4015,7 +4015,7 @@ NK_API int nk_combo_separator ( struct nk_context * , const char * items_separat
 **Call shape [`nk_combo_separator`](../ui.lm2#L3250):**
 
 ```lm2
-ui\nuklear\nk_combo_separator(input_arg1 input_items_separated_by_separator input_separator input_selected input_count input_item_height input_size)
+ui.nuklear\nk_combo_separator(input_arg1 input_items_separated_by_separator input_separator input_selected input_count input_item_height input_size)
 ```
 
 **Implementation in header:** [nuklear.h:31065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31065) · [LMX adapter: ui.lm2:3235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3235)
@@ -4050,7 +4050,7 @@ NK_API int nk_combo_string ( struct nk_context * , const char * items_separated_
 **Call shape [`nk_combo_string`](../ui.lm2#L3269):**
 
 ```lm2
-ui\nuklear\nk_combo_string(input_arg1 input_items_separated_by_zeros input_selected input_count input_item_height input_size)
+ui.nuklear\nk_combo_string(input_arg1 input_items_separated_by_zeros input_selected input_count input_item_height input_size)
 ```
 
 **Implementation in header:** [nuklear.h:31108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31108) · [LMX adapter: ui.lm2:3255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3255)
@@ -4085,7 +4085,7 @@ NK_API nk_bool nk_combobox ( struct nk_context * , const char * const * items , 
 **Call shape [`nk_combobox`](../ui.lm2#L2924):**
 
 ```lm2
-ui\nuklear\nk_combobox(input_arg1 input_items input_count input_selected input_item_height input_size)
+ui.nuklear\nk_combobox(input_arg1 input_items input_count input_selected input_item_height input_size)
 ```
 
 **Implementation in header:** [nuklear.h:31141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31141) · [LMX adapter: ui.lm2:2908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2908)
@@ -4121,7 +4121,7 @@ NK_API nk_bool nk_combobox_callback ( struct nk_context * , void ( * item_getter
 **Call shape [`nk_combobox_callback`](../ui.lm2#L5397):**
 
 ```lm2
-ui\nuklear\nk_combobox_callback(input_arg1 input_item_getter input_arg3 input_selected input_count input_item_height input_size)
+ui.nuklear\nk_combobox_callback(input_arg1 input_item_getter input_arg3 input_selected input_count input_item_height input_size)
 ```
 
 **Implementation in header:** [nuklear.h:31166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31166) · [LMX adapter: ui.lm2:5380](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5380)
@@ -4157,7 +4157,7 @@ NK_API nk_bool nk_combobox_separator ( struct nk_context * , const char * items_
 **Call shape [`nk_combobox_separator`](../ui.lm2#L3626):**
 
 ```lm2
-ui\nuklear\nk_combobox_separator(input_arg1 input_items_separated_by_separator input_separator input_selected input_count input_item_height input_size)
+ui.nuklear\nk_combobox_separator(input_arg1 input_items_separated_by_separator input_separator input_selected input_count input_item_height input_size)
 ```
 
 **Implementation in header:** [nuklear.h:31157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31157) · [LMX adapter: ui.lm2:3609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3609)
@@ -4192,7 +4192,7 @@ NK_API nk_bool nk_combobox_string ( struct nk_context * , const char * items_sep
 **Call shape [`nk_combobox_string`](../ui.lm2#L4085):**
 
 ```lm2
-ui\nuklear\nk_combobox_string(input_arg1 input_items_separated_by_zeros input_selected input_count input_item_height input_size)
+ui.nuklear\nk_combobox_string(input_arg1 input_items_separated_by_zeros input_selected input_count input_item_height input_size)
 ```
 
 **Implementation in header:** [nuklear.h:31149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31149) · [LMX adapter: ui.lm2:4070](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4070)
@@ -4245,7 +4245,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_contextual_begin`](../ui.lm2#L5519):**
 
 ```lm2
-ui\nuklear\nk_contextual_begin(input_arg1 input_arg2 input_arg3 input_trigger_bounds)
+ui.nuklear\nk_contextual_begin(input_arg1 input_arg2 input_arg3 input_trigger_bounds)
 ```
 
 **Implementation in header:** [nuklear.h:21733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21733) · [LMX adapter: ui.lm2:5506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5506)
@@ -4273,7 +4273,7 @@ NK_API void nk_contextual_close ( struct nk_context * )
 **Call shape [`nk_contextual_close`](../ui.lm2#L7981):**
 
 ```lm2
-ui\nuklear\nk_contextual_close(input_arg1)
+ui.nuklear\nk_contextual_close(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:21904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21904) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
@@ -4321,7 +4321,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_contextual_end`](../ui.lm2#L7987):**
 
 ```lm2
-ui\nuklear\nk_contextual_end(input_arg1)
+ui.nuklear\nk_contextual_end(input_arg1)
 ```
 
 <a id="worked-capi_de30ae870a43683a"></a>
@@ -4331,7 +4331,7 @@ Count calls to `nk_contextual_end` while processing the next item.
 
 ```lm2
 if: hasItem
-    ui\nuklear\nk_contextual_end(inputStructNkContext1)
+    ui.nuklear\nk_contextual_end(inputStructNkContext1)
     calls += 1
 ```
 
@@ -4367,7 +4367,7 @@ NK_API nk_bool nk_contextual_item_image_label ( struct nk_context * , struct nk_
 **Call shape [`nk_contextual_item_image_label`](../ui.lm2#L6374):**
 
 ```lm2
-ui\nuklear\nk_contextual_item_image_label(input_arg1 input_arg2 input_arg3 input_alignment)
+ui.nuklear\nk_contextual_item_image_label(input_arg1 input_arg2 input_arg3 input_alignment)
 ```
 
 **Implementation in header:** [nuklear.h:21862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21862) · [LMX adapter: ui.lm2:6351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6351)
@@ -4401,7 +4401,7 @@ NK_API nk_bool nk_contextual_item_image_text ( struct nk_context * , struct nk_i
 **Call shape [`nk_contextual_item_image_text`](../ui.lm2#L6272):**
 
 ```lm2
-ui\nuklear\nk_contextual_item_image_text(input_arg1 input_arg2 input_arg3 input_len input_alignment)
+ui.nuklear\nk_contextual_item_image_text(input_arg1 input_arg2 input_arg3 input_len input_alignment)
 ```
 
 **Implementation in header:** [nuklear.h:21832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21832) · [LMX adapter: ui.lm2:6257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6257)
@@ -4453,7 +4453,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_contextual_item_label`](../ui.lm2#L3826):**
 
 ```lm2
-ui\nuklear\nk_contextual_item_label(input_arg1 input_arg2 input_align)
+ui.nuklear\nk_contextual_item_label(input_arg1 input_arg2 input_align)
 ```
 
 **Implementation in header:** [nuklear.h:21827](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21827) · [LMX adapter: ui.lm2:3816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3816)
@@ -4486,7 +4486,7 @@ NK_API nk_bool nk_contextual_item_symbol_label ( struct nk_context * , enum nk_s
 **Call shape [`nk_contextual_item_symbol_label`](../ui.lm2#L4814):**
 
 ```lm2
-ui\nuklear\nk_contextual_item_symbol_label(input_arg1 input_arg2 input_arg3 input_alignment)
+ui.nuklear\nk_contextual_item_symbol_label(input_arg1 input_arg2 input_arg3 input_alignment)
 ```
 
 **Implementation in header:** [nuklear.h:21898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21898) · [LMX adapter: ui.lm2:4793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4793)
@@ -4520,7 +4520,7 @@ NK_API nk_bool nk_contextual_item_symbol_text ( struct nk_context * , enum nk_sy
 **Call shape [`nk_contextual_item_symbol_text`](../ui.lm2#L4736):**
 
 ```lm2
-ui\nuklear\nk_contextual_item_symbol_text(input_arg1 input_arg2 input_arg3 input_arg4 input_alignment)
+ui.nuklear\nk_contextual_item_symbol_text(input_arg1 input_arg2 input_arg3 input_arg4 input_alignment)
 ```
 
 **Implementation in header:** [nuklear.h:21868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21868) · [LMX adapter: ui.lm2:4702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4702)
@@ -4553,7 +4553,7 @@ NK_API nk_bool nk_contextual_item_text ( struct nk_context * , const char * , in
 **Call shape [`nk_contextual_item_text`](../ui.lm2#L3350):**
 
 ```lm2
-ui\nuklear\nk_contextual_item_text(input_arg1 input_arg2 input_arg3 input_align)
+ui.nuklear\nk_contextual_item_text(input_arg1 input_arg2 input_arg3 input_align)
 ```
 
 **Implementation in header:** [nuklear.h:21797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21797) · [LMX adapter: ui.lm2:3338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3338)
@@ -4597,7 +4597,7 @@ NK_CONVERT_ELEMENT_BUFFER_FULL  | The provided buffer for storing indices is ful
 **Call shape [`nk_convert`](../ui.lm2#L6032):**
 
 ```lm2
-ui\nuklear\nk_convert(input_arg1 input_cmds input_vertices input_elements input_arg5)
+ui.nuklear\nk_convert(input_arg1 input_cmds input_vertices input_elements input_arg5)
 ```
 
 <details>
@@ -4640,7 +4640,7 @@ NK_API void nk_do_tooltip ( struct nk_context * , const char * , struct nk_rect 
 **Call shape [`nk_do_tooltip`](../ui.lm2#L4260):**
 
 ```lm2
-ui\nuklear\nk_do_tooltip(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_do_tooltip(input_arg1 input_arg2 input_arg3)
 ```
 
 **Implementation in header:** [nuklear.h:31285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31285) · [LMX adapter: ui.lm2:4251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4251)
@@ -4691,7 +4691,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_do_tooltip_delay`](../ui.lm2#L4313):**
 
 ```lm2
-ui\nuklear\nk_do_tooltip_delay(input_arg1 input_arg2 input_arg3 input_arg4)
+ui.nuklear\nk_do_tooltip_delay(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **Implementation in header:** [nuklear.h:31298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31298) · [LMX adapter: ui.lm2:4302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4302)
@@ -4743,7 +4743,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_do_tooltip_delay_clicked`](../ui.lm2#L4331):**
 
 ```lm2
-ui\nuklear\nk_do_tooltip_delay_clicked(input_arg1 input_arg2 input_arg3 input_timer input_arg5)
+ui.nuklear\nk_do_tooltip_delay_clicked(input_arg1 input_arg2 input_arg3 input_timer input_arg5)
 ```
 
 **Implementation in header:** [nuklear.h:31312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31312) · [LMX adapter: ui.lm2:4318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4318)
@@ -4776,7 +4776,7 @@ NK_API void nk_draw_image ( struct nk_command_buffer * , struct nk_rect , const 
 **Call shape [`nk_draw_image`](../ui.lm2#L2747):**
 
 ```lm2
-ui\nuklear\nk_draw_image(input_arg1 input_arg2 input_arg3 input_arg4)
+ui.nuklear\nk_draw_image(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **Implementation in header:** [nuklear.h:9688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-9688) · [LMX adapter: ui.lm2:2734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2734)
@@ -4809,7 +4809,7 @@ NK_API void nk_draw_list_add_image ( struct nk_draw_list * , struct nk_image tex
 **Call shape [`nk_draw_list_add_image`](../ui.lm2#L6644):**
 
 ```lm2
-ui\nuklear\nk_draw_list_add_image(input_arg1 input_texture input_rect input_arg4)
+ui.nuklear\nk_draw_list_add_image(input_arg1 input_texture input_rect input_arg4)
 ```
 
 **Implementation in header:** [nuklear.h:10960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-10960) · [LMX adapter: ui.lm2:6631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6631)
@@ -4843,7 +4843,7 @@ NK_API void nk_draw_list_add_text ( struct nk_draw_list * , const struct nk_user
 **Call shape [`nk_draw_list_add_text`](../ui.lm2#L6556):**
 
 ```lm2
-ui\nuklear\nk_draw_list_add_text(input_arg1 input_arg2 input_arg3 input_text input_len input_font_height input_arg7)
+ui.nuklear\nk_draw_list_add_text(input_arg1 input_arg2 input_arg3 input_text input_len input_font_height input_arg7)
 ```
 
 **Implementation in header:** [nuklear.h:10981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-10981) · [LMX adapter: ui.lm2:6538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6538)
@@ -4875,7 +4875,7 @@ NK_API void nk_draw_list_fill_circle ( struct nk_draw_list * , struct nk_vec2 ce
 **Call shape [`nk_draw_list_fill_circle`](../ui.lm2#L6760):**
 
 ```lm2
-ui\nuklear\nk_draw_list_fill_circle(input_arg1 input_center input_radius input_col input_segs)
+ui.nuklear\nk_draw_list_fill_circle(input_arg1 input_center input_radius input_col input_segs)
 ```
 
 **Implementation in header:** [nuklear.h:10890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-10890) · [LMX adapter: ui.lm2:6747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6747)
@@ -4907,7 +4907,7 @@ NK_API void nk_draw_list_fill_poly_convex ( struct nk_draw_list * , const struct
 **Call shape [`nk_draw_list_fill_poly_convex`](../ui.lm2#L6575):**
 
 ```lm2
-ui\nuklear\nk_draw_list_fill_poly_convex(input_arg1 input_points input_count input_arg4 input_arg5)
+ui.nuklear\nk_draw_list_fill_poly_convex(input_arg1 input_points input_count input_arg4 input_arg5)
 ```
 
 **Implementation in header:** [nuklear.h:10506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-10506) · [LMX adapter: ui.lm2:6561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6561)
@@ -4940,7 +4940,7 @@ NK_API void nk_draw_list_fill_rect ( struct nk_draw_list * , struct nk_rect rect
 **Call shape [`nk_draw_list_fill_rect`](../ui.lm2#L6661):**
 
 ```lm2
-ui\nuklear\nk_draw_list_fill_rect(input_arg1 input_rect input_arg3 input_rounding)
+ui.nuklear\nk_draw_list_fill_rect(input_arg1 input_rect input_arg3 input_rounding)
 ```
 
 **Implementation in header:** [nuklear.h:10805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-10805) · [LMX adapter: ui.lm2:6649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6649)
@@ -4973,7 +4973,7 @@ NK_API void nk_draw_list_fill_rect_multi_color ( struct nk_draw_list * , struct 
 **Call shape [`nk_draw_list_fill_rect_multi_color`](../ui.lm2#L6695):**
 
 ```lm2
-ui\nuklear\nk_draw_list_fill_rect_multi_color(input_arg1 input_rect input_left input_top input_right input_bottom)
+ui.nuklear\nk_draw_list_fill_rect_multi_color(input_arg1 input_rect input_left input_top input_right input_bottom)
 ```
 
 **Implementation in header:** [nuklear.h:10834](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-10834) · [LMX adapter: ui.lm2:6683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6683)
@@ -5005,7 +5005,7 @@ NK_API void nk_draw_list_fill_triangle ( struct nk_draw_list * , struct nk_vec2 
 **Call shape [`nk_draw_list_fill_triangle`](../ui.lm2#L6811):**
 
 ```lm2
-ui\nuklear\nk_draw_list_fill_triangle(input_arg1 input_a input_b input_c input_arg5)
+ui.nuklear\nk_draw_list_fill_triangle(input_arg1 input_a input_b input_c input_arg5)
 ```
 
 **Implementation in header:** [nuklear.h:10868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-10868) · [LMX adapter: ui.lm2:6800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6800)
@@ -5035,7 +5035,7 @@ NK_API void nk_draw_list_init ( struct nk_draw_list * )
 **Call shape [`nk_draw_list_init`](../ui.lm2#L8186):**
 
 ```lm2
-ui\nuklear\nk_draw_list_init(input_arg1)
+ui.nuklear\nk_draw_list_init(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:9862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-9862) · [LMX adapter: ui.lm2:8180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8180)
@@ -5068,7 +5068,7 @@ NK_API void nk_draw_list_path_arc_to ( struct nk_draw_list * , struct nk_vec2 ce
 **Call shape [`nk_draw_list_path_arc_to`](../ui.lm2#L6725):**
 
 ```lm2
-ui\nuklear\nk_draw_list_path_arc_to(input_arg1 input_center input_radius input_a_min input_a_max input_segments)
+ui.nuklear\nk_draw_list_path_arc_to(input_arg1 input_center input_radius input_a_min input_a_max input_segments)
 ```
 
 **Implementation in header:** [nuklear.h:10673](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-10673) · [LMX adapter: ui.lm2:6712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6712)
@@ -5100,7 +5100,7 @@ NK_API void nk_draw_list_path_arc_to_fast ( struct nk_draw_list * , struct nk_ve
 **Call shape [`nk_draw_list_path_arc_to_fast`](../ui.lm2#L6742):**
 
 ```lm2
-ui\nuklear\nk_draw_list_path_arc_to_fast(input_arg1 input_center input_radius input_a_min input_a_max)
+ui.nuklear\nk_draw_list_path_arc_to_fast(input_arg1 input_center input_radius input_a_min input_a_max)
 ```
 
 **Implementation in header:** [nuklear.h:10657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-10657) · [LMX adapter: ui.lm2:6730](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6730)
@@ -5130,7 +5130,7 @@ NK_API void nk_draw_list_path_clear ( struct nk_draw_list * )
 **Call shape [`nk_draw_list_path_clear`](../ui.lm2#L8193):**
 
 ```lm2
-ui\nuklear\nk_draw_list_path_clear(input_arg1)
+ui.nuklear\nk_draw_list_path_clear(input_arg1)
 ```
 
 <a id="worked-capi_5ffcdcdfae5c0a2c"></a>
@@ -5140,7 +5140,7 @@ Call `nk_draw_list_path_clear` only after a settings change.
 
 ```lm2
 if: settingsChanged
-    ui\nuklear\nk_draw_list_path_clear(inputStructNkDrawList1)
+    ui.nuklear\nk_draw_list_path_clear(inputStructNkDrawList1)
     settingsChanged := 0
 ```
 
@@ -5175,7 +5175,7 @@ NK_API void nk_draw_list_path_curve_to ( struct nk_draw_list * , struct nk_vec2 
 **Call shape [`nk_draw_list_path_curve_to`](../ui.lm2#L6884):**
 
 ```lm2
-ui\nuklear\nk_draw_list_path_curve_to(input_arg1 input_p2 input_p3 input_p4 input_num_segments)
+ui.nuklear\nk_draw_list_path_curve_to(input_arg1 input_p2 input_p3 input_p4 input_num_segments)
 ```
 
 **Implementation in header:** [nuklear.h:10741](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-10741) · [LMX adapter: ui.lm2:6873](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6873)
@@ -5204,7 +5204,7 @@ NK_API void nk_draw_list_path_fill ( struct nk_draw_list * , struct nk_color )
 **Call shape [`nk_draw_list_path_fill`](../ui.lm2#L6610):**
 
 ```lm2
-ui\nuklear\nk_draw_list_path_fill(input_arg1 input_arg2)
+ui.nuklear\nk_draw_list_path_fill(input_arg1 input_arg2)
 ```
 
 **Implementation in header:** [nuklear.h:10768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-10768) · [LMX adapter: ui.lm2:6603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6603)
@@ -5233,7 +5233,7 @@ NK_API void nk_draw_list_path_line_to ( struct nk_draw_list * , struct nk_vec2 p
 **Call shape [`nk_draw_list_path_line_to`](../ui.lm2#L6707):**
 
 ```lm2
-ui\nuklear\nk_draw_list_path_line_to(input_arg1 input_pos)
+ui.nuklear\nk_draw_list_path_line_to(input_arg1 input_pos)
 ```
 
 **Implementation in header:** [nuklear.h:10639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-10639) · [LMX adapter: ui.lm2:6700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6700)
@@ -5264,7 +5264,7 @@ NK_API void nk_draw_list_path_rect_to ( struct nk_draw_list * , struct nk_vec2 a
 **Call shape [`nk_draw_list_path_rect_to`](../ui.lm2#L6795):**
 
 ```lm2
-ui\nuklear\nk_draw_list_path_rect_to(input_arg1 input_a input_b input_rounding)
+ui.nuklear\nk_draw_list_path_rect_to(input_arg1 input_a input_b input_rounding)
 ```
 
 **Implementation in header:** [nuklear.h:10718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-10718) · [LMX adapter: ui.lm2:6785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6785)
@@ -5295,7 +5295,7 @@ NK_API void nk_draw_list_path_stroke ( struct nk_draw_list * , struct nk_color ,
 **Call shape [`nk_draw_list_path_stroke`](../ui.lm2#L6626):**
 
 ```lm2
-ui\nuklear\nk_draw_list_path_stroke(input_arg1 input_arg2 input_closed input_thickness)
+ui.nuklear\nk_draw_list_path_stroke(input_arg1 input_arg2 input_closed input_thickness)
 ```
 
 **Implementation in header:** [nuklear.h:10778](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-10778) · [LMX adapter: ui.lm2:6615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6615)
@@ -5324,7 +5324,7 @@ NK_API void nk_draw_list_push_userdata ( struct nk_draw_list * , nk_handle userd
 **Call shape [`nk_draw_list_push_userdata`](../ui.lm2#L6510):**
 
 ```lm2
-ui\nuklear\nk_draw_list_push_userdata(input_arg1 input_userdata)
+ui.nuklear\nk_draw_list_push_userdata(input_arg1 input_userdata)
 ```
 
 **Implementation in header:** [nuklear.h:10064](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-10064) · [LMX adapter: ui.lm2:6503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6503)
@@ -5358,7 +5358,7 @@ NK_API void nk_draw_list_setup ( struct nk_draw_list * , const struct nk_convert
 **Call shape [`nk_draw_list_setup`](../ui.lm2#L6533):**
 
 ```lm2
-ui\nuklear\nk_draw_list_setup(input_arg1 input_arg2 input_cmds input_vertices input_elements input_line_aa input_shape_aa)
+ui.nuklear\nk_draw_list_setup(input_arg1 input_arg2 input_cmds input_vertices input_elements input_line_aa input_shape_aa)
 ```
 
 **Implementation in header:** [nuklear.h:9875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-9875) · [LMX adapter: ui.lm2:6515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6515)
@@ -5391,7 +5391,7 @@ NK_API void nk_draw_list_stroke_circle ( struct nk_draw_list * , struct nk_vec2 
 **Call shape [`nk_draw_list_stroke_circle`](../ui.lm2#L6780):**
 
 ```lm2
-ui\nuklear\nk_draw_list_stroke_circle(input_arg1 input_center input_radius input_arg4 input_segs input_thickness)
+ui.nuklear\nk_draw_list_stroke_circle(input_arg1 input_center input_radius input_arg4 input_segs input_thickness)
 ```
 
 **Implementation in header:** [nuklear.h:10901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-10901) · [LMX adapter: ui.lm2:6765](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6765)
@@ -5426,7 +5426,7 @@ NK_API void nk_draw_list_stroke_curve ( struct nk_draw_list * , struct nk_vec2 p
 **Call shape [`nk_draw_list_stroke_curve`](../ui.lm2#L6832):**
 
 ```lm2
-ui\nuklear\nk_draw_list_stroke_curve(input_arg1 input_p0 input_cp0 input_cp1 input_p1 input_arg6 input_segments input_thickness)
+ui.nuklear\nk_draw_list_stroke_curve(input_arg1 input_p0 input_cp0 input_cp1 input_p1 input_arg6 input_segments input_thickness)
 ```
 
 **Implementation in header:** [nuklear.h:10912](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-10912) · [LMX adapter: ui.lm2:6816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6816)
@@ -5460,7 +5460,7 @@ NK_API void nk_draw_list_stroke_line ( struct nk_draw_list * , struct nk_vec2 a 
 **Call shape [`nk_draw_list_stroke_line`](../ui.lm2#L6868):**
 
 ```lm2
-ui\nuklear\nk_draw_list_stroke_line(input_arg1 input_a input_b input_arg4 input_thickness)
+ui.nuklear\nk_draw_list_stroke_line(input_arg1 input_a input_b input_arg4 input_thickness)
 ```
 
 **Implementation in header:** [nuklear.h:10790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-10790) · [LMX adapter: ui.lm2:6855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6855)
@@ -5494,7 +5494,7 @@ NK_API void nk_draw_list_stroke_poly_line ( struct nk_draw_list * , const struct
 **Call shape [`nk_draw_list_stroke_poly_line`](../ui.lm2#L6598):**
 
 ```lm2
-ui\nuklear\nk_draw_list_stroke_poly_line(input_arg1 input_pnts input_cnt input_arg4 input_arg5 input_thickness input_arg7)
+ui.nuklear\nk_draw_list_stroke_poly_line(input_arg1 input_pnts input_cnt input_arg4 input_arg5 input_thickness input_arg7)
 ```
 
 **Implementation in header:** [nuklear.h:10267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-10267) · [LMX adapter: ui.lm2:6580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6580)
@@ -5526,7 +5526,7 @@ NK_API void nk_draw_list_stroke_rect ( struct nk_draw_list * , struct nk_rect re
 **Call shape [`nk_draw_list_stroke_rect`](../ui.lm2#L6678):**
 
 ```lm2
-ui\nuklear\nk_draw_list_stroke_rect(input_arg1 input_rect input_arg3 input_rounding input_thickness)
+ui.nuklear\nk_draw_list_stroke_rect(input_arg1 input_rect input_arg3 input_rounding input_thickness)
 ```
 
 **Implementation in header:** [nuklear.h:10820](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-10820) · [LMX adapter: ui.lm2:6666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6666)
@@ -5559,7 +5559,7 @@ NK_API void nk_draw_list_stroke_triangle ( struct nk_draw_list * , struct nk_vec
 **Call shape [`nk_draw_list_stroke_triangle`](../ui.lm2#L6850):**
 
 ```lm2
-ui\nuklear\nk_draw_list_stroke_triangle(input_arg1 input_a input_b input_c input_arg5 input_thickness)
+ui.nuklear\nk_draw_list_stroke_triangle(input_arg1 input_a input_b input_c input_arg5 input_thickness)
 ```
 
 **Implementation in header:** [nuklear.h:10879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-10879) · [LMX adapter: ui.lm2:6837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6837)
@@ -5590,7 +5590,7 @@ NK_API void nk_draw_nine_slice ( struct nk_command_buffer * , struct nk_rect , c
 **Call shape [`nk_draw_nine_slice`](../ui.lm2#L2729):**
 
 ```lm2
-ui\nuklear\nk_draw_nine_slice(input_arg1 input_arg2 input_arg3 input_arg4)
+ui.nuklear\nk_draw_nine_slice(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **Implementation in header:** [nuklear.h:9711](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-9711) · [LMX adapter: ui.lm2:2718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2718)
@@ -5624,7 +5624,7 @@ NK_API void nk_draw_text ( struct nk_command_buffer * , struct nk_rect , const c
 **Call shape [`nk_draw_text`](../ui.lm2#L2648):**
 
 ```lm2
-ui\nuklear\nk_draw_text(input_arg1 input_arg2 input_text input_len input_arg5 input_arg6 input_arg7)
+ui.nuklear\nk_draw_text(input_arg1 input_arg2 input_text input_len input_arg5 input_arg6 input_arg7)
 ```
 
 **Implementation in header:** [nuklear.h:9811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-9811) · [LMX adapter: ui.lm2:2631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2631)
@@ -5657,7 +5657,7 @@ NK_API nk_flags nk_edit_buffer ( struct nk_context * , nk_flags , struct nk_text
 **Call shape [`nk_edit_buffer`](../ui.lm2#L5483):**
 
 ```lm2
-ui\nuklear\nk_edit_buffer(input_arg1 input_arg2 input_arg3 input_arg4)
+ui.nuklear\nk_edit_buffer(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **Implementation in header:** [nuklear.h:29167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-29167) · [LMX adapter: ui.lm2:5470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5470)
@@ -5686,7 +5686,7 @@ NK_API void nk_edit_focus ( struct nk_context * , nk_flags flags )
 **Call shape [`nk_edit_focus`](../ui.lm2#L5409):**
 
 ```lm2
-ui\nuklear\nk_edit_focus(input_arg1 input_flags)
+ui.nuklear\nk_edit_focus(input_arg1 input_flags)
 ```
 
 **Implementation in header:** [nuklear.h:29082](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-29082) · [LMX adapter: ui.lm2:5402](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5402)
@@ -5741,7 +5741,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_edit_string`](../ui.lm2#L5465):**
 
 ```lm2
-ui\nuklear\nk_edit_string(input_arg1 input_arg2 input_buffer input_len input_max input_arg6)
+ui.nuklear\nk_edit_string(input_arg1 input_arg2 input_buffer input_len input_max input_arg6)
 ```
 
 **Implementation in header:** [nuklear.h:29111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-29111) · [LMX adapter: ui.lm2:5449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5449)
@@ -5795,7 +5795,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_edit_string_zero_terminated`](../ui.lm2#L5444):**
 
 ```lm2
-ui\nuklear\nk_edit_string_zero_terminated(input_arg1 input_arg2 input_buffer input_max input_arg5)
+ui.nuklear\nk_edit_string_zero_terminated(input_arg1 input_arg2 input_buffer input_max input_arg5)
 ```
 
 **Implementation in header:** [nuklear.h:29230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-29230) · [LMX adapter: ui.lm2:5430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5430)
@@ -5823,7 +5823,7 @@ NK_API void nk_edit_unfocus ( struct nk_context * )
 **Call shape [`nk_edit_unfocus`](../ui.lm2#L7993):**
 
 ```lm2
-ui\nuklear\nk_edit_unfocus(input_arg1)
+ui.nuklear\nk_edit_unfocus(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:29099](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-29099) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
@@ -5868,7 +5868,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_end`](../ui.lm2#L8157):**
 
 ```lm2
-ui\nuklear\nk_end(input_ctx)
+ui.nuklear\nk_end(input_ctx)
 ```
 
 <details>
@@ -5934,7 +5934,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_fill_arc`](../ui.lm2#L2596):**
 
 ```lm2
-ui\nuklear\nk_fill_arc(input_arg1 input_cx input_cy input_radius input_a_min input_a_max input_arg7)
+ui.nuklear\nk_fill_arc(input_arg1 input_cx input_cy input_radius input_a_min input_a_max input_arg7)
 ```
 
 **Implementation in header:** [nuklear.h:9554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-9554) · [LMX adapter: ui.lm2:2583](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2583)
@@ -5984,7 +5984,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_fill_circle`](../ui.lm2#L2761):**
 
 ```lm2
-ui\nuklear\nk_fill_circle(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_fill_circle(input_arg1 input_arg2 input_arg3)
 ```
 
 **Implementation in header:** [nuklear.h:9516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-9516) · [LMX adapter: ui.lm2:2752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2752)
@@ -6035,7 +6035,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_fill_polygon`](../ui.lm2#L2499):**
 
 ```lm2
-ui\nuklear\nk_fill_polygon(input_arg1 input_points input_point_count input_arg4)
+ui.nuklear\nk_fill_polygon(input_arg1 input_points input_point_count input_arg4)
 ```
 
 **Implementation in header:** [nuklear.h:9646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-9646) · [LMX adapter: ui.lm2:2488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2488)
@@ -6088,7 +6088,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_fill_rect`](../ui.lm2#L2697):**
 
 ```lm2
-ui\nuklear\nk_fill_rect(input_arg1 input_arg2 input_rounding input_arg4)
+ui.nuklear\nk_fill_rect(input_arg1 input_arg2 input_rounding input_arg4)
 ```
 
 **Implementation in header:** [nuklear.h:9445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-9445) · [LMX adapter: ui.lm2:2685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2685)
@@ -6121,7 +6121,7 @@ NK_API void nk_fill_rect_multi_color ( struct nk_command_buffer * , struct nk_re
 **Call shape [`nk_fill_rect_multi_color`](../ui.lm2#L2778):**
 
 ```lm2
-ui\nuklear\nk_fill_rect_multi_color(input_arg1 input_arg2 input_left input_top input_right input_bottom)
+ui.nuklear\nk_fill_rect_multi_color(input_arg1 input_arg2 input_left input_top input_right input_bottom)
 ```
 
 <a id="worked-capi_4a3a9444a318050c"></a>
@@ -6131,7 +6131,7 @@ Count calls to `nk_fill_rect_multi_color` while processing the next item.
 
 ```lm2
 if: hasItem
-    ui\nuklear\nk_fill_rect_multi_color(inputStructNkCommandBuffer1 inputStructNkRect2 left top right bottom)
+    ui.nuklear\nk_fill_rect_multi_color(inputStructNkCommandBuffer1 inputStructNkRect2 left top right bottom)
     calls += 1
 ```
 
@@ -6189,7 +6189,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_fill_triangle`](../ui.lm2#L2578):**
 
 ```lm2
-ui\nuklear\nk_fill_triangle(input_arg1 input_x0 input_y0 input_x1 input_y1 input_x2 input_y2 input_arg8)
+ui.nuklear\nk_fill_triangle(input_arg1 input_x0 input_y0 input_x1 input_y1 input_x2 input_y2 input_arg8)
 ```
 
 **Implementation in header:** [nuklear.h:9598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-9598) · [LMX adapter: ui.lm2:2564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2564)
@@ -6220,7 +6220,7 @@ NK_API nk_bool nk_filter_ascii ( const struct nk_text_edit * , nk_rune unicode )
 **Call shape [`nk_filter_ascii`](../ui.lm2#L2122):**
 
 ```lm2
-ui\nuklear\nk_filter_ascii(input_arg1 input_unicode)
+ui.nuklear\nk_filter_ascii(input_arg1 input_unicode)
 ```
 
 **Implementation in header:** [nuklear.h:28420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-28420) · [LMX adapter: ui.lm2:2114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2114)
@@ -6251,7 +6251,7 @@ NK_API nk_bool nk_filter_binary ( const struct nk_text_edit * , nk_rune unicode 
 **Call shape [`nk_filter_binary`](../ui.lm2#L2129):**
 
 ```lm2
-ui\nuklear\nk_filter_binary(input_arg1 input_unicode)
+ui.nuklear\nk_filter_binary(input_arg1 input_unicode)
 ```
 
 **Implementation in header:** [nuklear.h:28461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-28461) · [LMX adapter: ui.lm2:2114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2114)
@@ -6282,7 +6282,7 @@ NK_API nk_bool nk_filter_decimal ( const struct nk_text_edit * , nk_rune unicode
 **Call shape [`nk_filter_decimal`](../ui.lm2#L2136):**
 
 ```lm2
-ui\nuklear\nk_filter_decimal(input_arg1 input_unicode)
+ui.nuklear\nk_filter_decimal(input_arg1 input_unicode)
 ```
 
 **Implementation in header:** [nuklear.h:28435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-28435) · [LMX adapter: ui.lm2:2114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2114)
@@ -6315,7 +6315,7 @@ NK_API nk_bool nk_filter_default ( const struct nk_text_edit * , nk_rune unicode
 **Call shape [`nk_filter_default`](../ui.lm2#L2144):**
 
 ```lm2
-ui\nuklear\nk_filter_default(input_arg1 input_unicode)
+ui.nuklear\nk_filter_default(input_arg1 input_unicode)
 ```
 
 **Implementation in header:** [nuklear.h:28413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-28413) · [LMX adapter: ui.lm2:2114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2114)
@@ -6346,7 +6346,7 @@ NK_API nk_bool nk_filter_float ( const struct nk_text_edit * , nk_rune unicode )
 **Call shape [`nk_filter_float`](../ui.lm2#L2151):**
 
 ```lm2
-ui\nuklear\nk_filter_float(input_arg1 input_unicode)
+ui.nuklear\nk_filter_float(input_arg1 input_unicode)
 ```
 
 **Implementation in header:** [nuklear.h:28427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-28427) · [LMX adapter: ui.lm2:2114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2114)
@@ -6377,7 +6377,7 @@ NK_API nk_bool nk_filter_hex ( const struct nk_text_edit * , nk_rune unicode )
 **Call shape [`nk_filter_hex`](../ui.lm2#L2158):**
 
 ```lm2
-ui\nuklear\nk_filter_hex(input_arg1 input_unicode)
+ui.nuklear\nk_filter_hex(input_arg1 input_unicode)
 ```
 
 **Implementation in header:** [nuklear.h:28443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-28443) · [LMX adapter: ui.lm2:2114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2114)
@@ -6408,7 +6408,7 @@ NK_API nk_bool nk_filter_oct ( const struct nk_text_edit * , nk_rune unicode )
 **Call shape [`nk_filter_oct`](../ui.lm2#L2165):**
 
 ```lm2
-ui\nuklear\nk_filter_oct(input_arg1 input_unicode)
+ui.nuklear\nk_filter_oct(input_arg1 input_unicode)
 ```
 
 **Implementation in header:** [nuklear.h:28453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-28453) · [LMX adapter: ui.lm2:2114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2114)
@@ -6439,7 +6439,7 @@ NK_API struct nk_font * nk_font_atlas_add ( struct nk_font_atlas * , const struc
 **Call shape [`nk_font_atlas_add`](../ui.lm2#L7031):**
 
 ```lm2
-ui\nuklear\nk_font_atlas_add(input_arg1 input_arg2)
+ui.nuklear\nk_font_atlas_add(input_arg1 input_arg2)
 ```
 
 **Implementation in header:** [nuklear.h:17830](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-17830) · [LMX adapter: ui.lm2:7022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7022)
@@ -6473,7 +6473,7 @@ NK_API struct nk_font * nk_font_atlas_add_compressed ( struct nk_font_atlas * , 
 **Call shape [`nk_font_atlas_add_compressed`](../ui.lm2#L6970):**
 
 ```lm2
-ui\nuklear\nk_font_atlas_add_compressed(input_arg1 input_memory input_size input_height input_arg5)
+ui.nuklear\nk_font_atlas_add_compressed(input_arg1 input_memory input_size input_height input_arg5)
 ```
 
 **Implementation in header:** [nuklear.h:17968](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-17968) · [LMX adapter: ui.lm2:6955](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6955)
@@ -6506,7 +6506,7 @@ NK_API struct nk_font * nk_font_atlas_add_compressed_base85 ( struct nk_font_atl
 **Call shape [`nk_font_atlas_add_compressed_base85`](../ui.lm2#L6902):**
 
 ```lm2
-ui\nuklear\nk_font_atlas_add_compressed_base85(input_arg1 input_data input_height input_config)
+ui.nuklear\nk_font_atlas_add_compressed_base85(input_arg1 input_data input_height input_config)
 ```
 
 **Implementation in header:** [nuklear.h:18003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18003) · [LMX adapter: ui.lm2:6889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6889)
@@ -6538,7 +6538,7 @@ NK_API struct nk_font * nk_font_atlas_add_default ( struct nk_font_atlas * , flo
 **Call shape [`nk_font_atlas_add_default`](../ui.lm2#L6935):**
 
 ```lm2
-ui\nuklear\nk_font_atlas_add_default(input_arg1 input_height input_arg3)
+ui.nuklear\nk_font_atlas_add_default(input_arg1 input_height input_arg3)
 ```
 
 **Implementation in header:** [nuklear.h:18034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18034) · [LMX adapter: ui.lm2:6924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6924)
@@ -6571,7 +6571,7 @@ NK_API struct nk_font * nk_font_atlas_add_from_file ( struct nk_font_atlas * atl
 **Call shape [`nk_font_atlas_add_from_file`](../ui.lm2#L6919):**
 
 ```lm2
-ui\nuklear\nk_font_atlas_add_from_file(input_atlas input_file_path input_height input_arg4)
+ui.nuklear\nk_font_atlas_add_from_file(input_atlas input_file_path input_height input_arg4)
 ```
 
 **Implementation in header:** [nuklear.h:17942](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-17942) · [LMX adapter: ui.lm2:6906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6906)
@@ -6605,7 +6605,7 @@ NK_API struct nk_font * nk_font_atlas_add_from_memory ( struct nk_font_atlas * a
 **Call shape [`nk_font_atlas_add_from_memory`](../ui.lm2#L6989):**
 
 ```lm2
-ui\nuklear\nk_font_atlas_add_from_memory(input_atlas input_memory input_size input_height input_config)
+ui.nuklear\nk_font_atlas_add_from_memory(input_atlas input_memory input_size input_height input_config)
 ```
 
 **Implementation in header:** [nuklear.h:17917](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-17917) · [LMX adapter: ui.lm2:6974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6974)
@@ -6638,7 +6638,7 @@ NK_API const void * nk_font_atlas_bake ( struct nk_font_atlas * , int * width , 
 **Call shape [`nk_font_atlas_bake`](../ui.lm2#L7047):**
 
 ```lm2
-ui\nuklear\nk_font_atlas_bake(input_arg1 input_width input_height input_arg4)
+ui.nuklear\nk_font_atlas_bake(input_arg1 input_width input_height input_arg4)
 ```
 
 **Implementation in header:** [nuklear.h:18047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18047) · [LMX adapter: ui.lm2:7036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7036)
@@ -6666,7 +6666,7 @@ NK_API void nk_font_atlas_begin ( struct nk_font_atlas * )
 **Call shape [`nk_font_atlas_begin`](../ui.lm2#L8203):**
 
 ```lm2
-ui\nuklear\nk_font_atlas_begin(input_arg1)
+ui.nuklear\nk_font_atlas_begin(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:17813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-17813) · [LMX adapter: ui.lm2:8198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8198)
@@ -6694,7 +6694,7 @@ NK_API void nk_font_atlas_cleanup ( struct nk_font_atlas * atlas )
 **Call shape [`nk_font_atlas_cleanup`](../ui.lm2#L8224):**
 
 ```lm2
-ui\nuklear\nk_font_atlas_cleanup(input_atlas)
+ui.nuklear\nk_font_atlas_cleanup(input_atlas)
 ```
 
 **Implementation in header:** [nuklear.h:18219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18219) · [LMX adapter: ui.lm2:8219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8219)
@@ -6722,7 +6722,7 @@ NK_API void nk_font_atlas_clear ( struct nk_font_atlas * )
 **Call shape [`nk_font_atlas_clear`](../ui.lm2#L8209):**
 
 ```lm2
-ui\nuklear\nk_font_atlas_clear(input_arg1)
+ui.nuklear\nk_font_atlas_clear(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:18241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18241) · [LMX adapter: ui.lm2:8198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8198)
@@ -6752,7 +6752,7 @@ NK_API void nk_font_atlas_end ( struct nk_font_atlas * , nk_handle tex , struct 
 **Call shape [`nk_font_atlas_end`](../ui.lm2#L6950):**
 
 ```lm2
-ui\nuklear\nk_font_atlas_end(input_arg1 input_tex input_arg3)
+ui.nuklear\nk_font_atlas_end(input_arg1 input_tex input_arg3)
 ```
 
 **Implementation in header:** [nuklear.h:18184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18184) · [LMX adapter: ui.lm2:6940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6940)
@@ -6781,7 +6781,7 @@ NK_API void nk_font_atlas_init ( struct nk_font_atlas * , const struct nk_alloca
 **Call shape [`nk_font_atlas_init`](../ui.lm2#L7002):**
 
 ```lm2
-ui\nuklear\nk_font_atlas_init(input_arg1 input_arg2)
+ui.nuklear\nk_font_atlas_init(input_arg1 input_arg2)
 ```
 
 **Implementation in header:** [nuklear.h:17791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-17791) · [LMX adapter: ui.lm2:6994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6994)
@@ -6811,7 +6811,7 @@ NK_API void nk_font_atlas_init_custom ( struct nk_font_atlas * , const struct nk
 **Call shape [`nk_font_atlas_init_custom`](../ui.lm2#L7017):**
 
 ```lm2
-ui\nuklear\nk_font_atlas_init_custom(input_arg1 input_persistent input_transient)
+ui.nuklear\nk_font_atlas_init_custom(input_arg1 input_persistent input_transient)
 ```
 
 **Implementation in header:** [nuklear.h:17801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-17801) · [LMX adapter: ui.lm2:7007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7007)
@@ -6839,7 +6839,7 @@ NK_API void nk_font_atlas_init_default ( struct nk_font_atlas * )
 **Call shape [`nk_font_atlas_init_default`](../ui.lm2#L8215):**
 
 ```lm2
-ui\nuklear\nk_font_atlas_init_default(input_arg1)
+ui.nuklear\nk_font_atlas_init_default(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:17777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-17777) · [LMX adapter: ui.lm2:8198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8198)
@@ -6867,7 +6867,7 @@ NK_API const nk_rune * nk_font_chinese_glyph_ranges ( void )
 **Call shape [`nk_font_chinese_glyph_ranges`](../ui.lm2#L7471):**
 
 ```lm2
-ui\nuklear\nk_font_chinese_glyph_ranges()
+ui.nuklear\nk_font_chinese_glyph_ranges()
 ```
 
 **Implementation in header:** [nuklear.h:16974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-16974) · [LMX adapter: ui.lm2:7466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7466)
@@ -6897,7 +6897,7 @@ NK_API struct nk_font_config nk_font_config ( float pixel_height )
 **Call shape [`nk_font_config`](../ui.lm2#L1127):**
 
 ```lm2
-ui\nuklear\nk_font_config(input_pixel_height)
+ui.nuklear\nk_font_config(input_pixel_height)
 ```
 
 **Implementation in header:** [nuklear.h:17755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-17755) · [LMX adapter: ui.lm2:1122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1122)
@@ -6925,7 +6925,7 @@ NK_API const nk_rune * nk_font_cyrillic_glyph_ranges ( void )
 **Call shape [`nk_font_cyrillic_glyph_ranges`](../ui.lm2#L7476):**
 
 ```lm2
-ui\nuklear\nk_font_cyrillic_glyph_ranges()
+ui.nuklear\nk_font_cyrillic_glyph_ranges()
 ```
 
 **Implementation in header:** [nuklear.h:16987](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-16987) · [LMX adapter: ui.lm2:7466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7466)
@@ -6955,7 +6955,7 @@ NK_API const nk_rune * nk_font_default_glyph_ranges ( void )
 **Call shape [`nk_font_default_glyph_ranges`](../ui.lm2#L7482):**
 
 ```lm2
-ui\nuklear\nk_font_default_glyph_ranges()
+ui.nuklear\nk_font_default_glyph_ranges()
 ```
 
 <a id="worked-capi_14eb968b7c6df019"></a>
@@ -6964,7 +6964,7 @@ ui\nuklear\nk_font_default_glyph_ranges()
 Save the address returned by `nk_font_default_glyph_ranges` and check it before accessing the data.
 
 ```lm2
-const: address :@ui\nuklear\nk_rune ui\nuklear\nk_font_default_glyph_ranges()
+const: address :@ui.nuklear\nk_rune ui.nuklear\nk_font_default_glyph_ranges()
 hasAddress :int (address != 0)
 ```
 
@@ -6998,7 +6998,7 @@ NK_API const struct nk_font_glyph * nk_font_find_glyph ( const struct nk_font * 
 **Call shape [`nk_font_find_glyph`](../ui.lm2#L1900):**
 
 ```lm2
-ui\nuklear\nk_font_find_glyph(input_arg1 input_unicode)
+ui.nuklear\nk_font_find_glyph(input_arg1 input_unicode)
 ```
 
 **Implementation in header:** [nuklear.h:17400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-17400) · [LMX adapter: ui.lm2:1892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1892)
@@ -7026,7 +7026,7 @@ NK_API const nk_rune * nk_font_korean_glyph_ranges ( void )
 **Call shape [`nk_font_korean_glyph_ranges`](../ui.lm2#L7487):**
 
 ```lm2
-ui\nuklear\nk_font_korean_glyph_ranges()
+ui.nuklear\nk_font_korean_glyph_ranges()
 ```
 
 **Implementation in header:** [nuklear.h:16999](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-16999) · [LMX adapter: ui.lm2:7466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7466)
@@ -7056,7 +7056,7 @@ NK_API void nk_free ( struct nk_context * )
 **Call shape [`nk_free`](../ui.lm2#L7999):**
 
 ```lm2
-ui\nuklear\nk_free(input_arg1)
+ui.nuklear\nk_free(input_arg1)
 ```
 
 <a id="worked-capi_8d121012a0f9d66e"></a>
@@ -7066,7 +7066,7 @@ Finish using the resource once, even when control reaches this code repeatedly.
 
 ```lm2
 if: releasePending
-    ui\nuklear\nk_free(inputStructNkContext1)
+    ui.nuklear\nk_free(inputStructNkContext1)
     releasePending := 0
 ```
 
@@ -7106,7 +7106,7 @@ NK_API struct nk_rect nk_get_null_rect ( void )
 **Call shape [`nk_get_null_rect`](../ui.lm2#L7495):**
 
 ```lm2
-ui\nuklear\nk_get_null_rect()
+ui.nuklear\nk_get_null_rect()
 ```
 
 **Implementation in header:** [nuklear.h:6718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-6718) · [LMX adapter: ui.lm2:7490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7490)
@@ -7160,7 +7160,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_group_begin`](../ui.lm2#L3909):**
 
 ```lm2
-ui\nuklear\nk_group_begin(input_arg1 input_title input_arg3)
+ui.nuklear\nk_group_begin(input_arg1 input_title input_arg3)
 ```
 
 <details>
@@ -7203,7 +7203,7 @@ NK_API nk_bool nk_group_begin_titled ( struct nk_context * , const char * name ,
 **Call shape [`nk_group_begin_titled`](../ui.lm2#L2860):**
 
 ```lm2
-ui\nuklear\nk_group_begin_titled(input_arg1 input_name input_title input_arg4)
+ui.nuklear\nk_group_begin_titled(input_arg1 input_name input_title input_arg4)
 ```
 
 **Implementation in header:** [nuklear.h:23496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23496) · [LMX adapter: ui.lm2:2846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2846)
@@ -7253,7 +7253,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_group_end`](../ui.lm2#L8006):**
 
 ```lm2
-ui\nuklear\nk_group_end(input_arg1)
+ui.nuklear\nk_group_end(input_arg1)
 ```
 
 <details>
@@ -7294,7 +7294,7 @@ NK_API void nk_group_get_scroll ( struct nk_context * , const char * id , nk_uin
 **Call shape [`nk_group_get_scroll`](../ui.lm2#L4151):**
 
 ```lm2
-ui\nuklear\nk_group_get_scroll(input_arg1 input_id input_x_offset input_y_offset)
+ui.nuklear\nk_group_get_scroll(input_arg1 input_id input_x_offset input_y_offset)
 ```
 
 <details>
@@ -7337,7 +7337,7 @@ NK_API nk_bool nk_group_scrolled_begin ( struct nk_context * , struct nk_scroll 
 **Call shape [`nk_group_scrolled_begin`](../ui.lm2#L6103):**
 
 ```lm2
-ui\nuklear\nk_group_scrolled_begin(input_arg1 input_off input_title input_arg4)
+ui.nuklear\nk_group_scrolled_begin(input_arg1 input_off input_title input_arg4)
 ```
 
 <details>
@@ -7375,7 +7375,7 @@ NK_API void nk_group_scrolled_end ( struct nk_context * )
 **Call shape [`nk_group_scrolled_end`](../ui.lm2#L8014):**
 
 ```lm2
-ui\nuklear\nk_group_scrolled_end(input_arg1)
+ui.nuklear\nk_group_scrolled_end(input_arg1)
 ```
 
 <details>
@@ -7419,7 +7419,7 @@ NK_API nk_bool nk_group_scrolled_offset_begin ( struct nk_context * , nk_uint * 
 **Call shape [`nk_group_scrolled_offset_begin`](../ui.lm2#L5982):**
 
 ```lm2
-ui\nuklear\nk_group_scrolled_offset_begin(input_arg1 input_x_offset input_y_offset input_title input_flags)
+ui.nuklear\nk_group_scrolled_offset_begin(input_arg1 input_x_offset input_y_offset input_title input_flags)
 ```
 
 <details>
@@ -7460,7 +7460,7 @@ NK_API void nk_group_set_scroll ( struct nk_context * , const char * id , nk_uin
 **Call shape [`nk_group_set_scroll`](../ui.lm2#L4065):**
 
 ```lm2
-ui\nuklear\nk_group_set_scroll(input_arg1 input_id input_x_offset input_y_offset)
+ui.nuklear\nk_group_set_scroll(input_arg1 input_id input_x_offset input_y_offset)
 ```
 
 <details>
@@ -7498,7 +7498,7 @@ NK_API nk_handle nk_handle_id ( int )
 **Call shape [`nk_handle_id`](../ui.lm2#L1182):**
 
 ```lm2
-ui\nuklear\nk_handle_id(input_arg1)
+ui.nuklear\nk_handle_id(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:24625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24625) · [LMX adapter: ui.lm2:1177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1177)
@@ -7528,7 +7528,7 @@ NK_API nk_handle nk_handle_ptr ( void * )
 **Call shape [`nk_handle_ptr`](../ui.lm2#L7513):**
 
 ```lm2
-ui\nuklear\nk_handle_ptr(input_arg1)
+ui.nuklear\nk_handle_ptr(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:24618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24618) · [LMX adapter: ui.lm2:7508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7508)
@@ -7560,7 +7560,7 @@ NK_API struct nk_color nk_hsv ( int h , int s , int v )
 **Call shape [`nk_hsv`](../ui.lm2#L1202):**
 
 ```lm2
-ui\nuklear\nk_hsv(input_h input_s input_v)
+ui.nuklear\nk_hsv(input_h input_s input_v)
 ```
 
 **Implementation in header:** [nuklear.h:8176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8176) · [LMX adapter: ui.lm2:1195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1195)
@@ -7590,7 +7590,7 @@ NK_API struct nk_color nk_hsv_bv ( const nk_byte * hsv )
 **Call shape [`nk_hsv_bv`](../ui.lm2#L7532):**
 
 ```lm2
-ui\nuklear\nk_hsv_bv(input_hsv)
+ui.nuklear\nk_hsv_bv(input_hsv)
 ```
 
 **Implementation in header:** [nuklear.h:8186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8186) · [LMX adapter: ui.lm2:7527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7527)
@@ -7622,7 +7622,7 @@ NK_API struct nk_color nk_hsv_f ( float h , float s , float v )
 **Call shape [`nk_hsv_f`](../ui.lm2#L1094):**
 
 ```lm2
-ui\nuklear\nk_hsv_f(input_h input_s input_v)
+ui.nuklear\nk_hsv_f(input_h input_s input_v)
 ```
 
 **Implementation in header:** [nuklear.h:8191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8191) · [LMX adapter: ui.lm2:1087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1087)
@@ -7652,7 +7652,7 @@ NK_API struct nk_color nk_hsv_fv ( const float * hsv )
 **Call shape [`nk_hsv_fv`](../ui.lm2#L972):**
 
 ```lm2
-ui\nuklear\nk_hsv_fv(input_hsv)
+ui.nuklear\nk_hsv_fv(input_hsv)
 ```
 
 **Implementation in header:** [nuklear.h:8196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8196) · [LMX adapter: ui.lm2:967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-967)
@@ -7682,7 +7682,7 @@ NK_API struct nk_color nk_hsv_iv ( const int * hsv )
 **Call shape [`nk_hsv_iv`](../ui.lm2#L1027):**
 
 ```lm2
-ui\nuklear\nk_hsv_iv(input_hsv)
+ui.nuklear\nk_hsv_iv(input_hsv)
 ```
 
 **Implementation in header:** [nuklear.h:8181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8181) · [LMX adapter: ui.lm2:1022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1022)
@@ -7715,7 +7715,7 @@ NK_API struct nk_color nk_hsva ( int h , int s , int v , int a )
 **Call shape [`nk_hsva`](../ui.lm2#L1214):**
 
 ```lm2
-ui\nuklear\nk_hsva(input_h input_s input_v input_a)
+ui.nuklear\nk_hsva(input_h input_s input_v input_a)
 ```
 
 **Implementation in header:** [nuklear.h:8201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8201) · [LMX adapter: ui.lm2:1206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1206)
@@ -7745,7 +7745,7 @@ NK_API struct nk_color nk_hsva_bv ( const nk_byte * hsva )
 **Call shape [`nk_hsva_bv`](../ui.lm2#L7541):**
 
 ```lm2
-ui\nuklear\nk_hsva_bv(input_hsva)
+ui.nuklear\nk_hsva_bv(input_hsva)
 ```
 
 **Implementation in header:** [nuklear.h:8215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8215) · [LMX adapter: ui.lm2:7536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7536)
@@ -7778,7 +7778,7 @@ NK_API struct nk_colorf nk_hsva_colorf ( float h , float s , float v , float a )
 **Call shape [`nk_hsva_colorf`](../ui.lm2#L1118):**
 
 ```lm2
-ui\nuklear\nk_hsva_colorf(input_h input_s input_v input_a)
+ui.nuklear\nk_hsva_colorf(input_h input_s input_v input_a)
 ```
 
 **Implementation in header:** [nuklear.h:8220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8220) · [LMX adapter: ui.lm2:1110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1110)
@@ -7828,7 +7828,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_hsva_colorfv`](../ui.lm2#L963):**
 
 ```lm2
-ui\nuklear\nk_hsva_colorfv(input_c)
+ui.nuklear\nk_hsva_colorfv(input_c)
 ```
 
 **Implementation in header:** [nuklear.h:8247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8247) · [LMX adapter: ui.lm2:958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-958)
@@ -7861,7 +7861,7 @@ NK_API struct nk_color nk_hsva_f ( float h , float s , float v , float a )
 **Call shape [`nk_hsva_f`](../ui.lm2#L1106):**
 
 ```lm2
-ui\nuklear\nk_hsva_f(input_h input_s input_v input_a)
+ui.nuklear\nk_hsva_f(input_h input_s input_v input_a)
 ```
 
 **Implementation in header:** [nuklear.h:8252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8252) · [LMX adapter: ui.lm2:1098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1098)
@@ -7891,7 +7891,7 @@ NK_API struct nk_color nk_hsva_fv ( const float * hsva )
 **Call shape [`nk_hsva_fv`](../ui.lm2#L981):**
 
 ```lm2
-ui\nuklear\nk_hsva_fv(input_hsva)
+ui.nuklear\nk_hsva_fv(input_hsva)
 ```
 
 **Implementation in header:** [nuklear.h:8258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8258) · [LMX adapter: ui.lm2:976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-976)
@@ -7921,7 +7921,7 @@ NK_API struct nk_color nk_hsva_iv ( const int * hsva )
 **Call shape [`nk_hsva_iv`](../ui.lm2#L1036):**
 
 ```lm2
-ui\nuklear\nk_hsva_iv(input_hsva)
+ui.nuklear\nk_hsva_iv(input_hsva)
 ```
 
 **Implementation in header:** [nuklear.h:8210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8210) · [LMX adapter: ui.lm2:1031](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1031)
@@ -7950,7 +7950,7 @@ NK_API void nk_image ( struct nk_context * , struct nk_image )
 **Call shape [`nk_image`](../ui.lm2#L6220):**
 
 ```lm2
-ui\nuklear\nk_image(input_arg1 input_arg2)
+ui.nuklear\nk_image(input_arg1 input_arg2)
 ```
 
 **Implementation in header:** [nuklear.h:24718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24718) · [LMX adapter: ui.lm2:6212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6212)
@@ -7980,7 +7980,7 @@ NK_API void nk_image_color ( struct nk_context * , struct nk_image , struct nk_c
 **Call shape [`nk_image_color`](../ui.lm2#L6456):**
 
 ```lm2
-ui\nuklear\nk_image_color(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_image_color(input_arg1 input_arg2 input_arg3)
 ```
 
 **Implementation in header:** [nuklear.h:24733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24733) · [LMX adapter: ui.lm2:6446](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6446)
@@ -8010,7 +8010,7 @@ NK_API struct nk_image nk_image_handle ( nk_handle )
 **Call shape [`nk_image_handle`](../ui.lm2#L7452):**
 
 ```lm2
-ui\nuklear\nk_image_handle(input_arg1)
+ui.nuklear\nk_image_handle(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:24672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24672) · [LMX adapter: ui.lm2:7447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7447)
@@ -8040,7 +8040,7 @@ NK_API struct nk_image nk_image_id ( int )
 **Call shape [`nk_image_id`](../ui.lm2#L1191):**
 
 ```lm2
-ui\nuklear\nk_image_id(input_arg1)
+ui.nuklear\nk_image_id(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:24699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24699) · [LMX adapter: ui.lm2:1186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1186)
@@ -8070,7 +8070,7 @@ NK_API nk_bool nk_image_is_subimage ( const struct nk_image * img )
 **Call shape [`nk_image_is_subimage`](../ui.lm2#L7809):**
 
 ```lm2
-ui\nuklear\nk_image_is_subimage(input_img)
+ui.nuklear\nk_image_is_subimage(input_img)
 ```
 
 **Implementation in header:** [nuklear.h:24712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24712) · [LMX adapter: ui.lm2:7803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7803)
@@ -8100,7 +8100,7 @@ NK_API struct nk_image nk_image_ptr ( void * )
 **Call shape [`nk_image_ptr`](../ui.lm2#L7522):**
 
 ```lm2
-ui\nuklear\nk_image_ptr(input_arg1)
+ui.nuklear\nk_image_ptr(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:24685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24685) · [LMX adapter: ui.lm2:7517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7517)
@@ -8134,7 +8134,7 @@ NK_API nk_bool nk_init ( struct nk_context * , const struct nk_allocator * , con
 **Call shape [`nk_init`](../ui.lm2#L5648):**
 
 ```lm2
-ui\nuklear\nk_init(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_init(input_arg1 input_arg2 input_arg3)
 ```
 
 <details>
@@ -8181,7 +8181,7 @@ NK_API nk_bool nk_init_custom ( struct nk_context * , struct nk_buffer * cmds , 
 **Call shape [`nk_init_custom`](../ui.lm2#L6002):**
 
 ```lm2
-ui\nuklear\nk_init_custom(input_arg1 input_cmds input_pool input_arg4)
+ui.nuklear\nk_init_custom(input_arg1 input_cmds input_pool input_arg4)
 ```
 
 <details>
@@ -8226,7 +8226,7 @@ NK_API nk_bool nk_init_default ( struct nk_context * , const struct nk_user_font
 **Call shape [`nk_init_default`](../ui.lm2#L5893):**
 
 ```lm2
-ui\nuklear\nk_init_default(input_arg1 input_arg2)
+ui.nuklear\nk_init_default(input_arg1 input_arg2)
 ```
 
 <a id="worked-capi_24bfb7f80e50d418"></a>
@@ -8236,7 +8236,7 @@ Record the answer from `nk_init_default` and count true results.
 
 ```lm2
 matches :int 0
-flag :ui\nuklear\nk_bool ui\nuklear\nk_init_default(inputStructNkContext1 inputStructNkUserFont2)
+flag :ui.nuklear\nk_bool ui.nuklear\nk_init_default(inputStructNkContext1 inputStructNkUserFont2)
 if: flag
     matches += 1
 ```
@@ -8287,7 +8287,7 @@ NK_API nk_bool nk_init_fixed ( struct nk_context * , void * memory , nk_size siz
 **Call shape [`nk_init_fixed`](../ui.lm2#L5629):**
 
 ```lm2
-ui\nuklear\nk_init_fixed(input_arg1 input_memory input_size input_arg4)
+ui.nuklear\nk_init_fixed(input_arg1 input_memory input_size input_arg4)
 ```
 
 <details>
@@ -8332,7 +8332,7 @@ NK_API nk_bool nk_input_any_mouse_click_in_rect ( const struct nk_input * , stru
 **Call shape [`nk_input_any_mouse_click_in_rect`](../ui.lm2#L2046):**
 
 ```lm2
-ui\nuklear\nk_input_any_mouse_click_in_rect(input_arg1 input_arg2)
+ui.nuklear\nk_input_any_mouse_click_in_rect(input_arg1 input_arg2)
 ```
 
 **Implementation in header:** [nuklear.h:18487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18487) · [LMX adapter: ui.lm2:2038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2038)
@@ -8362,7 +8362,7 @@ NK_API void nk_input_begin ( struct nk_context * )
 **Call shape [`nk_input_begin`](../ui.lm2#L8022):**
 
 ```lm2
-ui\nuklear\nk_input_begin(input_arg1)
+ui.nuklear\nk_input_begin(input_arg1)
 ```
 
 <details>
@@ -8405,7 +8405,7 @@ NK_API void nk_input_button ( struct nk_context * , enum nk_buttons , int x , in
 **Call shape [`nk_input_button`](../ui.lm2#L4492):**
 
 ```lm2
-ui\nuklear\nk_input_button(input_arg1 input_arg2 input_x input_y input_down)
+ui.nuklear\nk_input_button(input_arg1 input_arg2 input_x input_y input_down)
 ```
 
 <details>
@@ -8445,7 +8445,7 @@ NK_API void nk_input_char ( struct nk_context * , char )
 **Call shape [`nk_input_char`](../ui.lm2#L2790):**
 
 ```lm2
-ui\nuklear\nk_input_char(input_arg1 input_arg2)
+ui.nuklear\nk_input_char(input_arg1 input_arg2)
 ```
 
 <a id="worked-capi_97c6f2dfbb6c9b56"></a>
@@ -8455,7 +8455,7 @@ Count calls to `nk_input_char` while processing the next item.
 
 ```lm2
 if: hasItem
-    ui\nuklear\nk_input_char(inputStructNkContext1 inputChar2)
+    ui.nuklear\nk_input_char(inputStructNkContext1 inputChar2)
     calls += 1
 ```
 
@@ -8502,7 +8502,7 @@ NK_API void nk_input_end ( struct nk_context * )
 **Call shape [`nk_input_end`](../ui.lm2#L8029):**
 
 ```lm2
-ui\nuklear\nk_input_end(input_arg1)
+ui.nuklear\nk_input_end(input_arg1)
 ```
 
 <details>
@@ -8542,7 +8542,7 @@ NK_API void nk_input_glyph ( struct nk_context * , const nk_glyph )
 **Call shape [`nk_input_glyph`](../ui.lm2#L4451):**
 
 ```lm2
-ui\nuklear\nk_input_glyph(input_arg1 input_arg2)
+ui.nuklear\nk_input_glyph(input_arg1 input_arg2)
 ```
 
 <details>
@@ -8584,7 +8584,7 @@ NK_API nk_bool nk_input_has_mouse_click ( const struct nk_input * , enum nk_butt
 **Call shape [`nk_input_has_mouse_click`](../ui.lm2#L1913):**
 
 ```lm2
-ui\nuklear\nk_input_has_mouse_click(input_arg1 input_arg2)
+ui.nuklear\nk_input_has_mouse_click(input_arg1 input_arg2)
 ```
 
 <a id="worked-capi_f583d75d667aab78"></a>
@@ -8594,7 +8594,7 @@ Record the answer from `nk_input_has_mouse_click` and count true results.
 
 ```lm2
 matches :int 0
-flag :ui\nuklear\nk_bool ui\nuklear\nk_input_has_mouse_click(inputStructNkInput1 inputEnumNkButtons2)
+flag :ui.nuklear\nk_bool ui.nuklear\nk_input_has_mouse_click(inputStructNkInput1 inputEnumNkButtons2)
 if: flag
     matches += 1
 ```
@@ -8651,7 +8651,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_input_has_mouse_click_down_in_rect`](../ui.lm2#L1990):**
 
 ```lm2
-ui\nuklear\nk_input_has_mouse_click_down_in_rect(input_arg1 input_arg2 input_arg3 input_down)
+ui.nuklear\nk_input_has_mouse_click_down_in_rect(input_arg1 input_arg2 input_arg3 input_down)
 ```
 
 **Implementation in header:** [nuklear.h:18458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18458) · [LMX adapter: ui.lm2:1978](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1978)
@@ -8683,7 +8683,7 @@ NK_API nk_bool nk_input_has_mouse_click_in_button_rect ( const struct nk_input *
 **Call shape [`nk_input_has_mouse_click_in_button_rect`](../ui.lm2#L1949):**
 
 ```lm2
-ui\nuklear\nk_input_has_mouse_click_in_button_rect(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_input_has_mouse_click_in_button_rect(input_arg1 input_arg2 input_arg3)
 ```
 
 **Implementation in header:** [nuklear.h:18442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18442) · [LMX adapter: ui.lm2:1939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1939)
@@ -8715,7 +8715,7 @@ NK_API nk_bool nk_input_has_mouse_click_in_rect ( const struct nk_input * , enum
 **Call shape [`nk_input_has_mouse_click_in_rect`](../ui.lm2#L1957):**
 
 ```lm2
-ui\nuklear\nk_input_has_mouse_click_in_rect(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_input_has_mouse_click_in_rect(input_arg1 input_arg2 input_arg3)
 ```
 
 **Implementation in header:** [nuklear.h:18431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18431) · [LMX adapter: ui.lm2:1939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1939)
@@ -8746,7 +8746,7 @@ NK_API nk_bool nk_input_is_key_down ( const struct nk_input * , enum nk_keys )
 **Call shape [`nk_input_is_key_down`](../ui.lm2#L2019):**
 
 ```lm2
-ui\nuklear\nk_input_is_key_down(input_arg1 input_arg2)
+ui.nuklear\nk_input_is_key_down(input_arg1 input_arg2)
 ```
 
 **Implementation in header:** [nuklear.h:18695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18695) · [LMX adapter: ui.lm2:2011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2011)
@@ -8777,7 +8777,7 @@ NK_API nk_bool nk_input_is_key_pressed ( const struct nk_input * , enum nk_keys 
 **Call shape [`nk_input_is_key_pressed`](../ui.lm2#L2026):**
 
 ```lm2
-ui\nuklear\nk_input_is_key_pressed(input_arg1 input_arg2)
+ui.nuklear\nk_input_is_key_pressed(input_arg1 input_arg2)
 ```
 
 **Implementation in header:** [nuklear.h:18675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18675) · [LMX adapter: ui.lm2:2011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2011)
@@ -8808,7 +8808,7 @@ NK_API nk_bool nk_input_is_key_released ( const struct nk_input * , enum nk_keys
 **Call shape [`nk_input_is_key_released`](../ui.lm2#L2033):**
 
 ```lm2
-ui\nuklear\nk_input_is_key_released(input_arg1 input_arg2)
+ui.nuklear\nk_input_is_key_released(input_arg1 input_arg2)
 ```
 
 **Implementation in header:** [nuklear.h:18685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18685) · [LMX adapter: ui.lm2:2011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2011)
@@ -8841,7 +8841,7 @@ NK_API nk_bool nk_input_is_mouse_click_down_in_rect ( const struct nk_input * i 
 **Call shape [`nk_input_is_mouse_click_down_in_rect`](../ui.lm2#L2006):**
 
 ```lm2
-ui\nuklear\nk_input_is_mouse_click_down_in_rect(input_i input_id input_b input_down)
+ui.nuklear\nk_input_is_mouse_click_down_in_rect(input_i input_id input_b input_down)
 ```
 
 **Implementation in header:** [nuklear.h:18477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18477) · [LMX adapter: ui.lm2:1994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1994)
@@ -8873,7 +8873,7 @@ NK_API nk_bool nk_input_is_mouse_click_in_rect ( const struct nk_input * , enum 
 **Call shape [`nk_input_is_mouse_click_in_rect`](../ui.lm2#L1965):**
 
 ```lm2
-ui\nuklear\nk_input_is_mouse_click_in_rect(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_input_is_mouse_click_in_rect(input_arg1 input_arg2 input_arg3)
 ```
 
 **Implementation in header:** [nuklear.h:18467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18467) · [LMX adapter: ui.lm2:1939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1939)
@@ -8924,7 +8924,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_input_is_mouse_down`](../ui.lm2#L1920):**
 
 ```lm2
-ui\nuklear\nk_input_is_mouse_down(input_arg1 input_arg2)
+ui.nuklear\nk_input_is_mouse_down(input_arg1 input_arg2)
 ```
 
 **Implementation in header:** [nuklear.h:18647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18647) · [LMX adapter: ui.lm2:1905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1905)
@@ -8957,7 +8957,7 @@ NK_API nk_bool nk_input_is_mouse_hovering_delay_rect ( const struct nk_context *
 **Call shape [`nk_input_is_mouse_hovering_delay_rect`](../ui.lm2#L1774):**
 
 ```lm2
-ui\nuklear\nk_input_is_mouse_hovering_delay_rect(input_arg1 input_arg2 input_arg3 input_arg4)
+ui.nuklear\nk_input_is_mouse_hovering_delay_rect(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **Implementation in header:** [nuklear.h:18528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18528) · [LMX adapter: ui.lm2:1763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1763)
@@ -9008,7 +9008,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_input_is_mouse_hovering_rect`](../ui.lm2#L2053):**
 
 ```lm2
-ui\nuklear\nk_input_is_mouse_hovering_rect(input_arg1 input_arg2)
+ui.nuklear\nk_input_is_mouse_hovering_rect(input_arg1 input_arg2)
 ```
 
 **Implementation in header:** [nuklear.h:18495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18495) · [LMX adapter: ui.lm2:2038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2038)
@@ -9042,7 +9042,7 @@ NK_API nk_bool nk_input_is_mouse_hovering_still_delay_clicked_rect ( const struc
 **Call shape [`nk_input_is_mouse_hovering_still_delay_clicked_rect`](../ui.lm2#L1801):**
 
 ```lm2
-ui\nuklear\nk_input_is_mouse_hovering_still_delay_clicked_rect(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+ui.nuklear\nk_input_is_mouse_hovering_still_delay_clicked_rect(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 **Implementation in header:** [nuklear.h:18602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18602) · [LMX adapter: ui.lm2:1787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1787)
@@ -9095,7 +9095,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_input_is_mouse_hovering_still_delay_rect`](../ui.lm2#L1782):**
 
 ```lm2
-ui\nuklear\nk_input_is_mouse_hovering_still_delay_rect(input_arg1 input_arg2 input_arg3 input_arg4)
+ui.nuklear\nk_input_is_mouse_hovering_still_delay_rect(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **Implementation in header:** [nuklear.h:18561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18561) · [LMX adapter: ui.lm2:1763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1763)
@@ -9126,7 +9126,7 @@ NK_API nk_bool nk_input_is_mouse_hovering_still_rect ( const struct nk_input * ,
 **Call shape [`nk_input_is_mouse_hovering_still_rect`](../ui.lm2#L2060):**
 
 ```lm2
-ui\nuklear\nk_input_is_mouse_hovering_still_rect(input_arg1 input_arg2)
+ui.nuklear\nk_input_is_mouse_hovering_still_rect(input_arg1 input_arg2)
 ```
 
 **Implementation in header:** [nuklear.h:18507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18507) · [LMX adapter: ui.lm2:2038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2038)
@@ -9156,7 +9156,7 @@ NK_API nk_bool nk_input_is_mouse_moved ( const struct nk_input * )
 **Call shape [`nk_input_is_mouse_moved`](../ui.lm2#L7820):**
 
 ```lm2
-ui\nuklear\nk_input_is_mouse_moved(input_arg1)
+ui.nuklear\nk_input_is_mouse_moved(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:18669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18669) · [LMX adapter: ui.lm2:7814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7814)
@@ -9207,7 +9207,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_input_is_mouse_pressed`](../ui.lm2#L1927):**
 
 ```lm2
-ui\nuklear\nk_input_is_mouse_pressed(input_arg1 input_arg2)
+ui.nuklear\nk_input_is_mouse_pressed(input_arg1 input_arg2)
 ```
 
 **Implementation in header:** [nuklear.h:18653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18653) · [LMX adapter: ui.lm2:1905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1905)
@@ -9258,7 +9258,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_input_is_mouse_prev_hovering_rect`](../ui.lm2#L2067):**
 
 ```lm2
-ui\nuklear\nk_input_is_mouse_prev_hovering_rect(input_arg1 input_arg2)
+ui.nuklear\nk_input_is_mouse_prev_hovering_rect(input_arg1 input_arg2)
 ```
 
 **Implementation in header:** [nuklear.h:18634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18634) · [LMX adapter: ui.lm2:2038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2038)
@@ -9309,7 +9309,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_input_is_mouse_released`](../ui.lm2#L1934):**
 
 ```lm2
-ui\nuklear\nk_input_is_mouse_released(input_arg1 input_arg2)
+ui.nuklear\nk_input_is_mouse_released(input_arg1 input_arg2)
 ```
 
 **Implementation in header:** [nuklear.h:18663](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18663) · [LMX adapter: ui.lm2:1905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1905)
@@ -9341,7 +9341,7 @@ NK_API void nk_input_key ( struct nk_context * , enum nk_keys , nk_bool down )
 **Call shape [`nk_input_key`](../ui.lm2#L4583):**
 
 ```lm2
-ui\nuklear\nk_input_key(input_arg1 input_arg2 input_down)
+ui.nuklear\nk_input_key(input_arg1 input_arg2 input_down)
 ```
 
 <details>
@@ -9382,7 +9382,7 @@ NK_API void nk_input_motion ( struct nk_context * , int x , int y )
 **Call shape [`nk_input_motion`](../ui.lm2#L5298):**
 
 ```lm2
-ui\nuklear\nk_input_motion(input_arg1 input_x input_y)
+ui.nuklear\nk_input_motion(input_arg1 input_x input_y)
 ```
 
 <details>
@@ -9443,7 +9443,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_input_mouse_clicked`](../ui.lm2#L1973):**
 
 ```lm2
-ui\nuklear\nk_input_mouse_clicked(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_input_mouse_clicked(input_arg1 input_arg2 input_arg3)
 ```
 
 **Implementation in header:** [nuklear.h:18640](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18640) · [LMX adapter: ui.lm2:1939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1939)
@@ -9474,7 +9474,7 @@ NK_API void nk_input_scroll ( struct nk_context * , struct nk_vec2 val )
 **Call shape [`nk_input_scroll`](../ui.lm2#L6498):**
 
 ```lm2
-ui\nuklear\nk_input_scroll(input_arg1 input_val)
+ui.nuklear\nk_input_scroll(input_arg1 input_val)
 ```
 
 <a id="worked-capi_a5ea3929d14bdd72"></a>
@@ -9484,7 +9484,7 @@ Count calls to `nk_input_scroll` while processing the next item.
 
 ```lm2
 if: hasItem
-    ui\nuklear\nk_input_scroll(inputStructNkContext1 val)
+    ui.nuklear\nk_input_scroll(inputStructNkContext1 val)
     calls += 1
 ```
 
@@ -9530,7 +9530,7 @@ NK_API void nk_input_unicode ( struct nk_context * , nk_rune )
 **Call shape [`nk_input_unicode`](../ui.lm2#L5544):**
 
 ```lm2
-ui\nuklear\nk_input_unicode(input_arg1 input_arg2)
+ui.nuklear\nk_input_unicode(input_arg1 input_arg2)
 ```
 
 <details>
@@ -9582,7 +9582,7 @@ Parameter   | Description
 **Call shape [`nk_item_is_any_active`](../ui.lm2#L7666):**
 
 ```lm2
-ui\nuklear\nk_item_is_any_active(input_ctx)
+ui.nuklear\nk_item_is_any_active(input_ctx)
 ```
 
 **Implementation in header:** [nuklear.h:21250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21250) · [LMX adapter: ui.lm2:7655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7655)
@@ -9638,7 +9638,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_knob_float`](../ui.lm2#L5273):**
 
 ```lm2
-ui\nuklear\nk_knob_float(input_arg1 input_min input_val input_max input_step input_zero_direction input_dead_zone_degrees)
+ui.nuklear\nk_knob_float(input_arg1 input_min input_val input_max input_step input_zero_direction input_dead_zone_degrees)
 ```
 
 **Implementation in header:** [nuklear.h:26852](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-26852) · [LMX adapter: ui.lm2:5256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5256)
@@ -9694,7 +9694,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_knob_int`](../ui.lm2#L5354):**
 
 ```lm2
-ui\nuklear\nk_knob_int(input_arg1 input_min input_val input_max input_step input_zero_direction input_dead_zone_degrees)
+ui.nuklear\nk_knob_int(input_arg1 input_min input_val input_max input_step input_zero_direction input_dead_zone_degrees)
 ```
 
 **Implementation in header:** [nuklear.h:26888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-26888) · [LMX adapter: ui.lm2:5337](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5337)
@@ -9744,7 +9744,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_label`](../ui.lm2#L3839):**
 
 ```lm2
-ui\nuklear\nk_label(input_arg1 input_arg2 input_align)
+ui.nuklear\nk_label(input_arg1 input_arg2 input_align)
 ```
 
 **Implementation in header:** [nuklear.h:24333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24333) · [LMX adapter: ui.lm2:3830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3830)
@@ -9795,7 +9795,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_label_colored`](../ui.lm2#L3995):**
 
 ```lm2
-ui\nuklear\nk_label_colored(input_arg1 input_arg2 input_align input_arg4)
+ui.nuklear\nk_label_colored(input_arg1 input_arg2 input_align input_arg4)
 ```
 
 **Implementation in header:** [nuklear.h:24338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24338) · [LMX adapter: ui.lm2:3984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3984)
@@ -9825,7 +9825,7 @@ NK_API void nk_label_colored_wrap ( struct nk_context * , const char * , struct 
 **Call shape [`nk_label_colored_wrap`](../ui.lm2#L4182):**
 
 ```lm2
-ui\nuklear\nk_label_colored_wrap(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_label_colored_wrap(input_arg1 input_arg2 input_arg3)
 ```
 
 **Implementation in header:** [nuklear.h:24349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24349) · [LMX adapter: ui.lm2:4173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4173)
@@ -9874,7 +9874,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_label_wrap`](../ui.lm2#L2802):**
 
 ```lm2
-ui\nuklear\nk_label_wrap(input_arg1 input_arg2)
+ui.nuklear\nk_label_wrap(input_arg1 input_arg2)
 ```
 
 **Implementation in header:** [nuklear.h:24344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24344) · [LMX adapter: ui.lm2:2795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2795)
@@ -10041,7 +10041,7 @@ NK_API void nk_labelfv ( struct nk_context * , nk_flags , NK_PRINTF_FORMAT_STRIN
 **Call shape [`nk_labelfv`](../ui.lm2#L5425):**
 
 ```lm2
-ui\nuklear\nk_labelfv(input_arg1 input_arg2 input_arg3 input_arg4)
+ui.nuklear\nk_labelfv(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **Implementation in header:** [nuklear.h:24262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24262) · [LMX adapter: ui.lm2:5414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5414)
@@ -10073,7 +10073,7 @@ NK_API void nk_labelfv_colored ( struct nk_context * , nk_flags , struct nk_colo
 **Call shape [`nk_labelfv_colored`](../ui.lm2#L5501):**
 
 ```lm2
-ui\nuklear\nk_labelfv_colored(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+ui.nuklear\nk_labelfv_colored(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 **Implementation in header:** [nuklear.h:24244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24244) · [LMX adapter: ui.lm2:5488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5488)
@@ -10104,7 +10104,7 @@ NK_API void nk_labelfv_colored_wrap ( struct nk_context * , struct nk_color , NK
 **Call shape [`nk_labelfv_colored_wrap`](../ui.lm2#L6177):**
 
 ```lm2
-ui\nuklear\nk_labelfv_colored_wrap(input_arg1 input_arg2 input_arg3 input_arg4)
+ui.nuklear\nk_labelfv_colored_wrap(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **Implementation in header:** [nuklear.h:24253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24253) · [LMX adapter: ui.lm2:6166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6166)
@@ -10134,7 +10134,7 @@ NK_API void nk_labelfv_wrap ( struct nk_context * , NK_PRINTF_FORMAT_STRING cons
 **Call shape [`nk_labelfv_wrap`](../ui.lm2#L5599):**
 
 ```lm2
-ui\nuklear\nk_labelfv_wrap(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_labelfv_wrap(input_arg1 input_arg2 input_arg3)
 ```
 
 **Implementation in header:** [nuklear.h:24270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24270) · [LMX adapter: ui.lm2:5590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5590)
@@ -10167,7 +10167,7 @@ NK_API float nk_layout_ratio_from_pixel ( const struct nk_context * ctx , float 
 **Call shape [`nk_layout_ratio_from_pixel`](../ui.lm2#L1678):**
 
 ```lm2
-ui\nuklear\nk_layout_ratio_from_pixel(input_ctx input_pixel_width)
+ui.nuklear\nk_layout_ratio_from_pixel(input_ctx input_pixel_width)
 ```
 
 <details>
@@ -10206,7 +10206,7 @@ NK_API void nk_layout_reset_min_row_height ( struct nk_context * )
 **Call shape [`nk_layout_reset_min_row_height`](../ui.lm2#L8037):**
 
 ```lm2
-ui\nuklear\nk_layout_reset_min_row_height(input_arg1)
+ui.nuklear\nk_layout_reset_min_row_height(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:22274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22274) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
@@ -10260,7 +10260,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_layout_row`](../ui.lm2#L4638):**
 
 ```lm2
-ui\nuklear\nk_layout_row(input_arg1 input_arg2 input_height input_cols input_ratio)
+ui.nuklear\nk_layout_row(input_arg1 input_arg2 input_height input_cols input_ratio)
 ```
 
 <details>
@@ -10322,7 +10322,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_layout_row_begin`](../ui.lm2#L4618):**
 
 ```lm2
-ui\nuklear\nk_layout_row_begin(input_ctx input_fmt input_row_height input_cols)
+ui.nuklear\nk_layout_row_begin(input_ctx input_fmt input_row_height input_cols)
 ```
 
 <details>
@@ -10383,7 +10383,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_layout_row_dynamic`](../ui.lm2#L5216):**
 
 ```lm2
-ui\nuklear\nk_layout_row_dynamic(input_ctx input_height input_cols)
+ui.nuklear\nk_layout_row_dynamic(input_ctx input_height input_cols)
 ```
 
 <details>
@@ -10442,7 +10442,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_layout_row_end`](../ui.lm2#L8044):**
 
 ```lm2
-ui\nuklear\nk_layout_row_end(input_arg1)
+ui.nuklear\nk_layout_row_end(input_arg1)
 ```
 
 <details>
@@ -10502,7 +10502,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_layout_row_push`](../ui.lm2#L5128):**
 
 ```lm2
-ui\nuklear\nk_layout_row_push(input_arg1 input_value)
+ui.nuklear\nk_layout_row_push(input_arg1 input_value)
 ```
 
 <details>
@@ -10564,7 +10564,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_layout_row_static`](../ui.lm2#L5233):**
 
 ```lm2
-ui\nuklear\nk_layout_row_static(input_ctx input_height input_item_width input_cols)
+ui.nuklear\nk_layout_row_static(input_ctx input_height input_item_width input_cols)
 ```
 
 <details>
@@ -10624,7 +10624,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_layout_row_template_begin`](../ui.lm2#L5115):**
 
 ```lm2
-ui\nuklear\nk_layout_row_template_begin(input_arg1 input_row_height)
+ui.nuklear\nk_layout_row_template_begin(input_arg1 input_row_height)
 ```
 
 <details>
@@ -10682,7 +10682,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_layout_row_template_end`](../ui.lm2#L8052):**
 
 ```lm2
-ui\nuklear\nk_layout_row_template_end(input_arg1)
+ui.nuklear\nk_layout_row_template_end(input_arg1)
 ```
 
 <details>
@@ -10740,7 +10740,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_layout_row_template_push_dynamic`](../ui.lm2#L8060):**
 
 ```lm2
-ui\nuklear\nk_layout_row_template_push_dynamic(input_arg1)
+ui.nuklear\nk_layout_row_template_push_dynamic(input_arg1)
 ```
 
 <details>
@@ -10799,7 +10799,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_layout_row_template_push_static`](../ui.lm2#L5153):**
 
 ```lm2
-ui\nuklear\nk_layout_row_template_push_static(input_arg1 input_width)
+ui.nuklear\nk_layout_row_template_push_static(input_arg1 input_width)
 ```
 
 <details>
@@ -10858,7 +10858,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_layout_row_template_push_variable`](../ui.lm2#L5102):**
 
 ```lm2
-ui\nuklear\nk_layout_row_template_push_variable(input_arg1 input_min_width)
+ui.nuklear\nk_layout_row_template_push_variable(input_arg1 input_min_width)
 ```
 
 <details>
@@ -10897,7 +10897,7 @@ NK_API void nk_layout_set_min_row_height ( struct nk_context * , float height )
 **Call shape [`nk_layout_set_min_row_height`](../ui.lm2#L5089):**
 
 ```lm2
-ui\nuklear\nk_layout_set_min_row_height(input_arg1 input_height)
+ui.nuklear\nk_layout_set_min_row_height(input_arg1 input_height)
 ```
 
 <details>
@@ -10962,7 +10962,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_layout_space_begin`](../ui.lm2#L4602):**
 
 ```lm2
-ui\nuklear\nk_layout_space_begin(input_arg1 input_arg2 input_height input_widget_count)
+ui.nuklear\nk_layout_space_begin(input_arg1 input_arg2 input_height input_widget_count)
 ```
 
 <details>
@@ -11022,7 +11022,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_layout_space_bounds`](../ui.lm2#L7727):**
 
 ```lm2
-ui\nuklear\nk_layout_space_bounds(input_ctx)
+ui.nuklear\nk_layout_space_bounds(input_ctx)
 ```
 
 <details>
@@ -11080,7 +11080,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_layout_space_end`](../ui.lm2#L8067):**
 
 ```lm2
-ui\nuklear\nk_layout_space_end(input_arg1)
+ui.nuklear\nk_layout_space_end(input_arg1)
 ```
 
 <details>
@@ -11139,7 +11139,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_layout_space_push`](../ui.lm2#L6486):**
 
 ```lm2
-ui\nuklear\nk_layout_space_push(input_arg1 input_bounds)
+ui.nuklear\nk_layout_space_push(input_arg1 input_bounds)
 ```
 
 <details>
@@ -11200,7 +11200,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_layout_space_rect_to_local`](../ui.lm2#L1748):**
 
 ```lm2
-ui\nuklear\nk_layout_space_rect_to_local(input_ctx input_bounds)
+ui.nuklear\nk_layout_space_rect_to_local(input_ctx input_bounds)
 ```
 
 <details>
@@ -11261,7 +11261,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_layout_space_rect_to_screen`](../ui.lm2#L1758):**
 
 ```lm2
-ui\nuklear\nk_layout_space_rect_to_screen(input_ctx input_bounds)
+ui.nuklear\nk_layout_space_rect_to_screen(input_ctx input_bounds)
 ```
 
 <details>
@@ -11302,7 +11302,7 @@ NK_API struct nk_vec2 nk_layout_space_to_local ( const struct nk_context * ctx ,
 **Call shape [`nk_layout_space_to_local`](../ui.lm2#L1817):**
 
 ```lm2
-ui\nuklear\nk_layout_space_to_local(input_ctx input_vec)
+ui.nuklear\nk_layout_space_to_local(input_ctx input_vec)
 ```
 
 <details>
@@ -11363,7 +11363,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_layout_space_to_screen`](../ui.lm2#L1827):**
 
 ```lm2
-ui\nuklear\nk_layout_space_to_screen(input_ctx input_vec)
+ui.nuklear\nk_layout_space_to_screen(input_ctx input_vec)
 ```
 
 <details>
@@ -11403,7 +11403,7 @@ NK_API struct nk_rect nk_layout_widget_bounds ( const struct nk_context * ctx )
 **Call shape [`nk_layout_widget_bounds`](../ui.lm2#L7735):**
 
 ```lm2
-ui\nuklear\nk_layout_widget_bounds(input_ctx)
+ui.nuklear\nk_layout_widget_bounds(input_ctx)
 ```
 
 <details>
@@ -11464,7 +11464,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_link_label`](../ui.lm2#L3875):**
 
 ```lm2
-ui\nuklear\nk_link_label(input_arg1 input_title input_align)
+ui.nuklear\nk_link_label(input_arg1 input_title input_align)
 ```
 
 **Implementation in header:** [nuklear.h:24544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24544) · [LMX adapter: ui.lm2:3865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3865)
@@ -11517,7 +11517,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_link_label_colored`](../ui.lm2#L4011):**
 
 ```lm2
-ui\nuklear\nk_link_label_colored(input_arg1 input_title input_align input_arg4)
+ui.nuklear\nk_link_label_colored(input_arg1 input_title input_align input_arg4)
 ```
 
 **Implementation in header:** [nuklear.h:24603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24603) · [LMX adapter: ui.lm2:3999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3999)
@@ -11569,7 +11569,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_link_label_hover_underline`](../ui.lm2#L3883):**
 
 ```lm2
-ui\nuklear\nk_link_label_hover_underline(input_arg1 input_title input_align)
+ui.nuklear\nk_link_label_hover_underline(input_arg1 input_title input_align)
 ```
 
 **Implementation in header:** [nuklear.h:24572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24572) · [LMX adapter: ui.lm2:3865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3865)
@@ -11621,7 +11621,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_link_label_no_underline`](../ui.lm2#L3891):**
 
 ```lm2
-ui\nuklear\nk_link_label_no_underline(input_arg1 input_title input_align)
+ui.nuklear\nk_link_label_no_underline(input_arg1 input_title input_align)
 ```
 
 **Implementation in header:** [nuklear.h:24584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24584) · [LMX adapter: ui.lm2:3865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3865)
@@ -11654,7 +11654,7 @@ NK_API nk_bool nk_link_label_styled ( struct nk_context * , const struct nk_styl
 **Call shape [`nk_link_label_styled`](../ui.lm2#L5877):**
 
 ```lm2
-ui\nuklear\nk_link_label_styled(input_arg1 input_arg2 input_title input_align)
+ui.nuklear\nk_link_label_styled(input_arg1 input_arg2 input_title input_align)
 ```
 
 **Implementation in header:** [nuklear.h:24538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24538) · [LMX adapter: ui.lm2:5865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5865)
@@ -11687,7 +11687,7 @@ NK_API nk_bool nk_link_label_underline ( struct nk_context * , const char * titl
 **Call shape [`nk_link_label_underline`](../ui.lm2#L3926):**
 
 ```lm2
-ui\nuklear\nk_link_label_underline(input_arg1 input_title input_align input_arg4)
+ui.nuklear\nk_link_label_underline(input_arg1 input_title input_align input_arg4)
 ```
 
 **Implementation in header:** [nuklear.h:24560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24560) · [LMX adapter: ui.lm2:3914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3914)
@@ -11720,7 +11720,7 @@ NK_API nk_bool nk_link_text ( struct nk_context * , const char * title , int len
 **Call shape [`nk_link_text`](../ui.lm2#L3406):**
 
 ```lm2
-ui\nuklear\nk_link_text(input_arg1 input_title input_len input_align)
+ui.nuklear\nk_link_text(input_arg1 input_title input_len input_align)
 ```
 
 **Implementation in header:** [nuklear.h:24531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24531) · [LMX adapter: ui.lm2:3394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3394)
@@ -11754,7 +11754,7 @@ NK_API nk_bool nk_link_text_colored ( struct nk_context * , const char * title ,
 **Call shape [`nk_link_text_colored`](../ui.lm2#L3538):**
 
 ```lm2
-ui\nuklear\nk_link_text_colored(input_arg1 input_title input_len input_align input_arg5)
+ui.nuklear\nk_link_text_colored(input_arg1 input_title input_len input_align input_arg5)
 ```
 
 **Implementation in header:** [nuklear.h:24590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24590) · [LMX adapter: ui.lm2:3524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3524)
@@ -11787,7 +11787,7 @@ NK_API nk_bool nk_link_text_hover_underline ( struct nk_context * , const char *
 **Call shape [`nk_link_text_hover_underline`](../ui.lm2#L3415):**
 
 ```lm2
-ui\nuklear\nk_link_text_hover_underline(input_arg1 input_title input_len input_align)
+ui.nuklear\nk_link_text_hover_underline(input_arg1 input_title input_len input_align)
 ```
 
 **Implementation in header:** [nuklear.h:24566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24566) · [LMX adapter: ui.lm2:3394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3394)
@@ -11820,7 +11820,7 @@ NK_API nk_bool nk_link_text_no_underline ( struct nk_context * , const char * ti
 **Call shape [`nk_link_text_no_underline`](../ui.lm2#L3424):**
 
 ```lm2
-ui\nuklear\nk_link_text_no_underline(input_arg1 input_title input_len input_align)
+ui.nuklear\nk_link_text_no_underline(input_arg1 input_title input_len input_align)
 ```
 
 <a id="worked-capi_7c1a3190459d4c0a"></a>
@@ -11830,7 +11830,7 @@ Record the answer from `nk_link_text_no_underline` and count true results.
 
 ```lm2
 matches :int 0
-flag :ui\nuklear\nk_bool ui\nuklear\nk_link_text_no_underline(inputStructNkContext1 title len align)
+flag :ui.nuklear\nk_bool ui.nuklear\nk_link_text_no_underline(inputStructNkContext1 title len align)
 if: flag
     matches += 1
 ```
@@ -11868,7 +11868,7 @@ NK_API nk_bool nk_link_text_styled ( struct nk_context * , const struct nk_style
 **Call shape [`nk_link_text_styled`](../ui.lm2#L5860):**
 
 ```lm2
-ui\nuklear\nk_link_text_styled(input_arg1 input_arg2 input_title input_len input_align)
+ui.nuklear\nk_link_text_styled(input_arg1 input_arg2 input_title input_len input_align)
 ```
 
 **Implementation in header:** [nuklear.h:24505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24505) · [LMX adapter: ui.lm2:5846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5846)
@@ -11902,7 +11902,7 @@ NK_API nk_bool nk_link_text_underline ( struct nk_context * , const char * title
 **Call shape [`nk_link_text_underline`](../ui.lm2#L3443):**
 
 ```lm2
-ui\nuklear\nk_link_text_underline(input_arg1 input_title input_len input_align input_arg5)
+ui.nuklear\nk_link_text_underline(input_arg1 input_title input_len input_align input_arg5)
 ```
 
 **Implementation in header:** [nuklear.h:24549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24549) · [LMX adapter: ui.lm2:3429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3429)
@@ -11937,7 +11937,7 @@ NK_API nk_bool nk_list_view_begin ( struct nk_context * , struct nk_list_view * 
 **Call shape [`nk_list_view_begin`](../ui.lm2#L6082):**
 
 ```lm2
-ui\nuklear\nk_list_view_begin(input_arg1 input_out input_id input_arg4 input_row_height input_row_count)
+ui.nuklear\nk_list_view_begin(input_arg1 input_out input_id input_arg4 input_row_height input_row_count)
 ```
 
 **Implementation in header:** [nuklear.h:23631](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23631) · [LMX adapter: ui.lm2:6067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6067)
@@ -11965,7 +11965,7 @@ NK_API void nk_list_view_end ( struct nk_list_view * )
 **Call shape [`nk_list_view_end`](../ui.lm2#L8233):**
 
 ```lm2
-ui\nuklear\nk_list_view_end(input_arg1)
+ui.nuklear\nk_list_view_end(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:23689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23689) · [LMX adapter: ui.lm2:8229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8229)
@@ -11998,7 +11998,7 @@ NK_API nk_bool nk_menu_begin_image ( struct nk_context * , const char * , struct
 **Call shape [`nk_menu_begin_image`](../ui.lm2#L4229):**
 
 ```lm2
-ui\nuklear\nk_menu_begin_image(input_arg1 input_arg2 input_arg3 input_size)
+ui.nuklear\nk_menu_begin_image(input_arg1 input_arg2 input_arg3 input_size)
 ```
 
 **Implementation in header:** [nuklear.h:22093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22093) · [LMX adapter: ui.lm2:4216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4216)
@@ -12032,7 +12032,7 @@ NK_API nk_bool nk_menu_begin_image_label ( struct nk_context * , const char * , 
 **Call shape [`nk_menu_begin_image_label`](../ui.lm2#L4031):**
 
 ```lm2
-ui\nuklear\nk_menu_begin_image_label(input_arg1 input_arg2 input_align input_arg4 input_size)
+ui.nuklear\nk_menu_begin_image_label(input_arg1 input_arg2 input_align input_arg4 input_size)
 ```
 
 **Implementation in header:** [nuklear.h:22169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22169) · [LMX adapter: ui.lm2:4016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4016)
@@ -12067,7 +12067,7 @@ NK_API nk_bool nk_menu_begin_image_text ( struct nk_context * , const char * , i
 **Call shape [`nk_menu_begin_image_text`](../ui.lm2#L3560):**
 
 ```lm2
-ui\nuklear\nk_menu_begin_image_text(input_arg1 input_arg2 input_arg3 input_align input_arg5 input_size)
+ui.nuklear\nk_menu_begin_image_text(input_arg1 input_arg2 input_arg3 input_align input_arg5 input_size)
 ```
 
 **Implementation in header:** [nuklear.h:22143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22143) · [LMX adapter: ui.lm2:3543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3543)
@@ -12120,7 +12120,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_menu_begin_label`](../ui.lm2#L4048):**
 
 ```lm2
-ui\nuklear\nk_menu_begin_label(input_arg1 input_arg2 input_align input_size)
+ui.nuklear\nk_menu_begin_label(input_arg1 input_arg2 input_align input_size)
 ```
 
 **Implementation in header:** [nuklear.h:22087](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22087) · [LMX adapter: ui.lm2:4036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4036)
@@ -12153,7 +12153,7 @@ NK_API nk_bool nk_menu_begin_symbol ( struct nk_context * , const char * , enum 
 **Call shape [`nk_menu_begin_symbol`](../ui.lm2#L3051):**
 
 ```lm2
-ui\nuklear\nk_menu_begin_symbol(input_arg1 input_arg2 input_arg3 input_size)
+ui.nuklear\nk_menu_begin_symbol(input_arg1 input_arg2 input_arg3 input_size)
 ```
 
 **Implementation in header:** [nuklear.h:22118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22118) · [LMX adapter: ui.lm2:3039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3039)
@@ -12187,7 +12187,7 @@ NK_API nk_bool nk_menu_begin_symbol_label ( struct nk_context * , const char * ,
 **Call shape [`nk_menu_begin_symbol_label`](../ui.lm2#L3945):**
 
 ```lm2
-ui\nuklear\nk_menu_begin_symbol_label(input_arg1 input_arg2 input_align input_arg4 input_size)
+ui.nuklear\nk_menu_begin_symbol_label(input_arg1 input_arg2 input_align input_arg4 input_size)
 ```
 
 **Implementation in header:** [nuklear.h:22201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22201) · [LMX adapter: ui.lm2:3931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3931)
@@ -12222,7 +12222,7 @@ NK_API nk_bool nk_menu_begin_symbol_text ( struct nk_context * , const char * , 
 **Call shape [`nk_menu_begin_symbol_text`](../ui.lm2#L3464):**
 
 ```lm2
-ui\nuklear\nk_menu_begin_symbol_text(input_arg1 input_arg2 input_arg3 input_align input_arg5 input_size)
+ui.nuklear\nk_menu_begin_symbol_text(input_arg1 input_arg2 input_arg3 input_align input_arg5 input_size)
 ```
 
 **Implementation in header:** [nuklear.h:22175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22175) · [LMX adapter: ui.lm2:3448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3448)
@@ -12256,7 +12256,7 @@ NK_API nk_bool nk_menu_begin_text ( struct nk_context * , const char * title , i
 **Call shape [`nk_menu_begin_text`](../ui.lm2#L3579):**
 
 ```lm2
-ui\nuklear\nk_menu_begin_text(input_arg1 input_title input_title_len input_align input_size)
+ui.nuklear\nk_menu_begin_text(input_arg1 input_title input_title_len input_align input_size)
 ```
 
 **Implementation in header:** [nuklear.h:22063](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22063) · [LMX adapter: ui.lm2:3565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3565)
@@ -12284,7 +12284,7 @@ NK_API void nk_menu_close ( struct nk_context * )
 **Call shape [`nk_menu_close`](../ui.lm2#L8073):**
 
 ```lm2
-ui\nuklear\nk_menu_close(input_arg1)
+ui.nuklear\nk_menu_close(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:22238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22238) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
@@ -12332,7 +12332,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_menu_end`](../ui.lm2#L8079):**
 
 ```lm2
-ui\nuklear\nk_menu_end(input_arg1)
+ui.nuklear\nk_menu_end(input_arg1)
 ```
 
 <a id="worked-capi_3009e3ae6440a38c"></a>
@@ -12342,7 +12342,7 @@ Count calls to `nk_menu_end` while processing the next item.
 
 ```lm2
 if: hasItem
-    ui\nuklear\nk_menu_end(inputStructNkContext1)
+    ui.nuklear\nk_menu_end(inputStructNkContext1)
     calls += 1
 ```
 
@@ -12378,7 +12378,7 @@ NK_API nk_bool nk_menu_item_image_label ( struct nk_context * , struct nk_image 
 **Call shape [`nk_menu_item_image_label`](../ui.lm2#L6384):**
 
 ```lm2
-ui\nuklear\nk_menu_item_image_label(input_arg1 input_arg2 input_arg3 input_alignment)
+ui.nuklear\nk_menu_item_image_label(input_arg1 input_arg2 input_arg3 input_alignment)
 ```
 
 **Implementation in header:** [nuklear.h:22217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22217) · [LMX adapter: ui.lm2:6351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6351)
@@ -12412,7 +12412,7 @@ NK_API nk_bool nk_menu_item_image_text ( struct nk_context * , struct nk_image ,
 **Call shape [`nk_menu_item_image_text`](../ui.lm2#L6283):**
 
 ```lm2
-ui\nuklear\nk_menu_item_image_text(input_arg1 input_arg2 input_arg3 input_len input_alignment)
+ui.nuklear\nk_menu_item_image_text(input_arg1 input_arg2 input_arg3 input_len input_alignment)
 ```
 
 **Implementation in header:** [nuklear.h:22223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22223) · [LMX adapter: ui.lm2:6257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6257)
@@ -12464,7 +12464,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_menu_item_label`](../ui.lm2#L3861):**
 
 ```lm2
-ui\nuklear\nk_menu_item_label(input_arg1 input_arg2 input_alignment)
+ui.nuklear\nk_menu_item_label(input_arg1 input_arg2 input_alignment)
 ```
 
 **Implementation in header:** [nuklear.h:22212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22212) · [LMX adapter: ui.lm2:3843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3843)
@@ -12497,7 +12497,7 @@ NK_API nk_bool nk_menu_item_symbol_label ( struct nk_context * , enum nk_symbol_
 **Call shape [`nk_menu_item_symbol_label`](../ui.lm2#L4823):**
 
 ```lm2
-ui\nuklear\nk_menu_item_symbol_label(input_arg1 input_arg2 input_arg3 input_alignment)
+ui.nuklear\nk_menu_item_symbol_label(input_arg1 input_arg2 input_arg3 input_alignment)
 ```
 
 **Implementation in header:** [nuklear.h:22233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22233) · [LMX adapter: ui.lm2:4793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4793)
@@ -12531,7 +12531,7 @@ NK_API nk_bool nk_menu_item_symbol_text ( struct nk_context * , enum nk_symbol_t
 **Call shape [`nk_menu_item_symbol_text`](../ui.lm2#L4746):**
 
 ```lm2
-ui\nuklear\nk_menu_item_symbol_text(input_arg1 input_arg2 input_arg3 input_arg4 input_alignment)
+ui.nuklear\nk_menu_item_symbol_text(input_arg1 input_arg2 input_arg3 input_arg4 input_alignment)
 ```
 
 **Implementation in header:** [nuklear.h:22228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22228) · [LMX adapter: ui.lm2:4702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4702)
@@ -12564,7 +12564,7 @@ NK_API nk_bool nk_menu_item_text ( struct nk_context * , const char * , int , nk
 **Call shape [`nk_menu_item_text`](../ui.lm2#L3359):**
 
 ```lm2
-ui\nuklear\nk_menu_item_text(input_arg1 input_arg2 input_arg3 input_align)
+ui.nuklear\nk_menu_item_text(input_arg1 input_arg2 input_arg3 input_align)
 ```
 
 **Implementation in header:** [nuklear.h:22207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22207) · [LMX adapter: ui.lm2:3338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3338)
@@ -12612,7 +12612,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_menubar_begin`](../ui.lm2#L8085):**
 
 ```lm2
-ui\nuklear\nk_menubar_begin(input_arg1)
+ui.nuklear\nk_menubar_begin(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:21960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21960) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
@@ -12660,7 +12660,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_menubar_end`](../ui.lm2#L8091):**
 
 ```lm2
-ui\nuklear\nk_menubar_end(input_arg1)
+ui.nuklear\nk_menubar_end(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:21997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21997) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
@@ -12692,7 +12692,7 @@ NK_API nk_hash nk_murmur_hash ( const void * key , int len , nk_hash seed )
 **Call shape [`nk_murmur_hash`](../ui.lm2#L1392):**
 
 ```lm2
-ui\nuklear\nk_murmur_hash(input_key input_len input_seed)
+ui.nuklear\nk_murmur_hash(input_key input_len input_seed)
 ```
 
 **Implementation in header:** [nuklear.h:7788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-7788) · [LMX adapter: ui.lm2:1383](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1383)
@@ -12726,7 +12726,7 @@ NK_API struct nk_nine_slice nk_nine_slice_handle ( nk_handle , nk_ushort l , nk_
 **Call shape [`nk_nine_slice_handle`](../ui.lm2#L1457):**
 
 ```lm2
-ui\nuklear\nk_nine_slice_handle(input_arg1 input_l input_t input_r input_b)
+ui.nuklear\nk_nine_slice_handle(input_arg1 input_l input_t input_r input_b)
 ```
 
 **Implementation in header:** [nuklear.h:24803](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24803) · [LMX adapter: ui.lm2:1447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1447)
@@ -12760,7 +12760,7 @@ NK_API struct nk_nine_slice nk_nine_slice_id ( int , nk_ushort l , nk_ushort t ,
 **Call shape [`nk_nine_slice_id`](../ui.lm2#L1407):**
 
 ```lm2
-ui\nuklear\nk_nine_slice_id(input_arg1 input_l input_t input_r input_b)
+ui.nuklear\nk_nine_slice_id(input_arg1 input_l input_t input_r input_b)
 ```
 
 **Implementation in header:** [nuklear.h:24834](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24834) · [LMX adapter: ui.lm2:1397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1397)
@@ -12790,7 +12790,7 @@ NK_API int nk_nine_slice_is_sub9slice ( const struct nk_nine_slice * img )
 **Call shape [`nk_nine_slice_is_sub9slice`](../ui.lm2#L7830):**
 
 ```lm2
-ui\nuklear\nk_nine_slice_is_sub9slice(input_img)
+ui.nuklear\nk_nine_slice_is_sub9slice(input_img)
 ```
 
 <a id="worked-capi_d1ccab77340b6ed6"></a>
@@ -12799,7 +12799,7 @@ ui\nuklear\nk_nine_slice_is_sub9slice(input_img)
 Record the answer from `nk_nine_slice_is_sub9slice` and count true results.
 
 ```lm2
-int: matches := 0, flag := ui\nuklear\nk_nine_slice_is_sub9slice(img)
+int: matches := 0, flag := ui.nuklear\nk_nine_slice_is_sub9slice(img)
 if: flag
     matches += 1
 ```
@@ -12837,7 +12837,7 @@ NK_API struct nk_nine_slice nk_nine_slice_ptr ( void * , nk_ushort l , nk_ushort
 **Call shape [`nk_nine_slice_ptr`](../ui.lm2#L1521):**
 
 ```lm2
-ui\nuklear\nk_nine_slice_ptr(input_arg1 input_l input_t input_r input_b)
+ui.nuklear\nk_nine_slice_ptr(input_arg1 input_l input_t input_r input_b)
 ```
 
 **Implementation in header:** [nuklear.h:24818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24818) · [LMX adapter: ui.lm2:1511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1511)
@@ -12889,7 +12889,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_option_label`](../ui.lm2#L3794):**
 
 ```lm2
-ui\nuklear\nk_option_label(input_arg1 input_arg2 input_active)
+ui.nuklear\nk_option_label(input_arg1 input_arg2 input_active)
 ```
 
 **Implementation in header:** [nuklear.h:26032](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-26032) · [LMX adapter: ui.lm2:3776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3776)
@@ -12943,7 +12943,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_option_label_align`](../ui.lm2#L3811):**
 
 ```lm2
-ui\nuklear\nk_option_label_align(input_ctx input_label input_active input_widget_alignment input_text_alignment)
+ui.nuklear\nk_option_label_align(input_ctx input_label input_active input_widget_alignment input_text_alignment)
 ```
 
 **Implementation in header:** [nuklear.h:26037](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-26037) · [LMX adapter: ui.lm2:3799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3799)
@@ -12976,7 +12976,7 @@ NK_API nk_bool nk_option_text ( struct nk_context * , const char * , int , nk_bo
 **Call shape [`nk_option_text`](../ui.lm2#L3295):**
 
 ```lm2
-ui\nuklear\nk_option_text(input_arg1 input_arg2 input_arg3 input_active)
+ui.nuklear\nk_option_text(input_arg1 input_arg2 input_arg3 input_active)
 ```
 
 **Implementation in header:** [nuklear.h:25952](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-25952) · [LMX adapter: ui.lm2:3274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3274)
@@ -13011,7 +13011,7 @@ NK_API nk_bool nk_option_text_align ( struct nk_context * ctx , const char * tex
 **Call shape [`nk_option_text_align`](../ui.lm2#L3333):**
 
 ```lm2
-ui\nuklear\nk_option_text_align(input_ctx input_text input_len input_is_active input_widget_alignment input_text_alignment)
+ui.nuklear\nk_option_text_align(input_ctx input_text input_len input_is_active input_widget_alignment input_text_alignment)
 ```
 
 **Implementation in header:** [nuklear.h:25980](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-25980) · [LMX adapter: ui.lm2:3319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3319)
@@ -13043,7 +13043,7 @@ NK_API void nk_plot ( struct nk_context * , enum nk_chart_type , const float * v
 **Call shape [`nk_plot`](../ui.lm2#L4509):**
 
 ```lm2
-ui\nuklear\nk_plot(input_arg1 input_arg2 input_values input_count input_offset)
+ui.nuklear\nk_plot(input_arg1 input_arg2 input_values input_count input_offset)
 ```
 
 **Implementation in header:** [nuklear.h:30067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-30067) · [LMX adapter: ui.lm2:4497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4497)
@@ -13076,7 +13076,7 @@ NK_API void nk_plot_function ( struct nk_context * , enum nk_chart_type , void *
 **Call shape [`nk_plot_function`](../ui.lm2#L4546):**
 
 ```lm2
-ui\nuklear\nk_plot_function(input_arg1 input_arg2 input_userdata input_value_getter input_count input_offset)
+ui.nuklear\nk_plot_function(input_arg1 input_arg2 input_userdata input_value_getter input_count input_offset)
 ```
 
 **Implementation in header:** [nuklear.h:30092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-30092) · [LMX adapter: ui.lm2:4532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4532)
@@ -13130,7 +13130,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_popup_begin`](../ui.lm2#L4657):**
 
 ```lm2
-ui\nuklear\nk_popup_begin(input_arg1 input_arg2 input_arg3 input_arg4 input_bounds)
+ui.nuklear\nk_popup_begin(input_arg1 input_arg2 input_arg3 input_arg4 input_bounds)
 ```
 
 **Implementation in header:** [nuklear.h:21468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21468) · [LMX adapter: ui.lm2:4643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4643)
@@ -13178,7 +13178,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_popup_close`](../ui.lm2#L8097):**
 
 ```lm2
-ui\nuklear\nk_popup_close(input_arg1)
+ui.nuklear\nk_popup_close(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:21648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21648) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
@@ -13226,7 +13226,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_popup_end`](../ui.lm2#L8103):**
 
 ```lm2
-ui\nuklear\nk_popup_end(input_arg1)
+ui.nuklear\nk_popup_end(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:21660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21660) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
@@ -13256,7 +13256,7 @@ NK_API void nk_popup_get_scroll ( const struct nk_context * , nk_uint * offset_x
 **Call shape [`nk_popup_get_scroll`](../ui.lm2#L1720):**
 
 ```lm2
-ui\nuklear\nk_popup_get_scroll(input_arg1 input_offset_x input_offset_y)
+ui.nuklear\nk_popup_get_scroll(input_arg1 input_offset_x input_offset_y)
 ```
 
 **Implementation in header:** [nuklear.h:21692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21692) · [LMX adapter: ui.lm2:1712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1712)
@@ -13286,7 +13286,7 @@ NK_API void nk_popup_set_scroll ( struct nk_context * , nk_uint offset_x , nk_ui
 **Call shape [`nk_popup_set_scroll`](../ui.lm2#L5573):**
 
 ```lm2
-ui\nuklear\nk_popup_set_scroll(input_arg1 input_offset_x input_offset_y)
+ui.nuklear\nk_popup_set_scroll(input_arg1 input_offset_x input_offset_y)
 ```
 
 **Implementation in header:** [nuklear.h:21709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21709) · [LMX adapter: ui.lm2:5565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5565)
@@ -13319,7 +13319,7 @@ NK_API nk_size nk_prog ( struct nk_context * , nk_size cur , nk_size max , nk_bo
 **Call shape [`nk_prog`](../ui.lm2#L5560):**
 
 ```lm2
-ui\nuklear\nk_prog(input_arg1 input_cur input_max input_modifyable)
+ui.nuklear\nk_prog(input_arg1 input_cur input_max input_modifyable)
 ```
 
 **Implementation in header:** [nuklear.h:27050](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-27050) · [LMX adapter: ui.lm2:5549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5549)
@@ -13372,7 +13372,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_progress`](../ui.lm2#L5960):**
 
 ```lm2
-ui\nuklear\nk_progress(input_arg1 input_cur input_max input_modifyable)
+ui.nuklear\nk_progress(input_arg1 input_cur input_max input_modifyable)
 ```
 
 **Implementation in header:** [nuklear.h:27019](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-27019) · [LMX adapter: ui.lm2:5948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5948)
@@ -13410,7 +13410,7 @@ NK_API nk_bool nk_property_double ( struct nk_context * , const char * name , do
 **Call shape [`nk_property_double`](../ui.lm2#L2970):**
 
 ```lm2
-ui\nuklear\nk_property_double(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
+ui.nuklear\nk_property_double(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
 ```
 
 <details>
@@ -13483,7 +13483,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_property_float`](../ui.lm2#L3140):**
 
 ```lm2
-ui\nuklear\nk_property_float(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
+ui.nuklear\nk_property_float(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
 ```
 
 <details>
@@ -13556,7 +13556,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_property_int`](../ui.lm2#L3604):**
 
 ```lm2
-ui\nuklear\nk_property_int(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
+ui.nuklear\nk_property_int(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
 ```
 
 <details>
@@ -13677,7 +13677,7 @@ NK_API double nk_propertyd ( struct nk_context * , const char * name , double mi
 **Call shape [`nk_propertyd`](../ui.lm2#L2946):**
 
 ```lm2
-ui\nuklear\nk_propertyd(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
+ui.nuklear\nk_propertyd(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
 ```
 
 <details>
@@ -13747,7 +13747,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_propertyf`](../ui.lm2#L3117):**
 
 ```lm2
-ui\nuklear\nk_propertyf(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
+ui.nuklear\nk_propertyf(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
 ```
 
 <details>
@@ -13817,7 +13817,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_propertyi`](../ui.lm2#L3230):**
 
 ```lm2
-ui\nuklear\nk_propertyi(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
+ui.nuklear\nk_propertyi(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
 ```
 
 <details>
@@ -13860,7 +13860,7 @@ NK_API void nk_push_custom ( struct nk_command_buffer * , struct nk_rect , nk_co
 **Call shape [`nk_push_custom`](../ui.lm2#L2713):**
 
 ```lm2
-ui\nuklear\nk_push_custom(input_arg1 input_arg2 input_arg3 input_usr)
+ui.nuklear\nk_push_custom(input_arg1 input_arg2 input_arg3 input_usr)
 ```
 
 **Implementation in header:** [nuklear.h:9788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-9788) · [LMX adapter: ui.lm2:2702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2702)
@@ -13889,7 +13889,7 @@ NK_API void nk_push_scissor ( struct nk_command_buffer * , struct nk_rect )
 **Call shape [`nk_push_scissor`](../ui.lm2#L2626):**
 
 ```lm2
-ui\nuklear\nk_push_scissor(input_arg1 input_arg2)
+ui.nuklear\nk_push_scissor(input_arg1 input_arg2)
 ```
 
 **Implementation in header:** [nuklear.h:9362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-9362) · [LMX adapter: ui.lm2:2619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2619)
@@ -13921,7 +13921,7 @@ NK_API nk_bool nk_radio_label ( struct nk_context * , const char * , nk_bool * a
 **Call shape [`nk_radio_label`](../ui.lm2#L4108):**
 
 ```lm2
-ui\nuklear\nk_radio_label(input_arg1 input_arg2 input_active)
+ui.nuklear\nk_radio_label(input_arg1 input_arg2 input_active)
 ```
 
 **Implementation in header:** [nuklear.h:26042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-26042) · [LMX adapter: ui.lm2:4090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4090)
@@ -13955,7 +13955,7 @@ NK_API nk_bool nk_radio_label_align ( struct nk_context * ctx , const char * lab
 **Call shape [`nk_radio_label_align`](../ui.lm2#L4134):**
 
 ```lm2
-ui\nuklear\nk_radio_label_align(input_ctx input_label input_active input_widget_alignment input_text_alignment)
+ui.nuklear\nk_radio_label_align(input_ctx input_label input_active input_widget_alignment input_text_alignment)
 ```
 
 **Implementation in header:** [nuklear.h:26047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-26047) · [LMX adapter: ui.lm2:4113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4113)
@@ -13988,7 +13988,7 @@ NK_API nk_bool nk_radio_text ( struct nk_context * , const char * , int , nk_boo
 **Call shape [`nk_radio_text`](../ui.lm2#L3652):**
 
 ```lm2
-ui\nuklear\nk_radio_text(input_arg1 input_arg2 input_arg3 input_active)
+ui.nuklear\nk_radio_text(input_arg1 input_arg2 input_arg3 input_active)
 ```
 
 **Implementation in header:** [nuklear.h:26008](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-26008) · [LMX adapter: ui.lm2:3631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3631)
@@ -14023,7 +14023,7 @@ NK_API nk_bool nk_radio_text_align ( struct nk_context * ctx , const char * text
 **Call shape [`nk_radio_text_align`](../ui.lm2#L3681):**
 
 ```lm2
-ui\nuklear\nk_radio_text_align(input_ctx input_text input_len input_active input_widget_alignment input_text_alignment)
+ui.nuklear\nk_radio_text_align(input_ctx input_text input_len input_active input_widget_alignment input_text_alignment)
 ```
 
 **Implementation in header:** [nuklear.h:26020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-26020) · [LMX adapter: ui.lm2:3657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3657)
@@ -14075,7 +14075,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_rect`](../ui.lm2#L1172):**
 
 ```lm2
-ui\nuklear\nk_rect(input_x input_y input_w input_h)
+ui.nuklear\nk_rect(input_x input_y input_w input_h)
 ```
 
 **Implementation in header:** [nuklear.h:6723](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-6723) · [LMX adapter: ui.lm2:1164](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1164)
@@ -14105,7 +14105,7 @@ NK_API struct nk_vec2 nk_rect_pos ( struct nk_rect )
 **Call shape [`nk_rect_pos`](../ui.lm2#L8390):**
 
 ```lm2
-ui\nuklear\nk_rect_pos(input_arg1)
+ui.nuklear\nk_rect_pos(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:6756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-6756) · [LMX adapter: ui.lm2:8385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8385)
@@ -14135,7 +14135,7 @@ NK_API struct nk_vec2 nk_rect_size ( struct nk_rect )
 **Call shape [`nk_rect_size`](../ui.lm2#L8395):**
 
 ```lm2
-ui\nuklear\nk_rect_size(input_arg1)
+ui.nuklear\nk_rect_size(input_arg1)
 ```
 
 <a id="worked-capi_95bf46e65626fbac"></a>
@@ -14145,10 +14145,10 @@ Collect the inputs of `nk_rect_size` in one method description.
 
 ```lm2
 ReadNkRectSize:
-    inputStructNkRect1 :ui\nuklear\struct_nk_rect
-    return: ui\nuklear\struct_nk_vec2
+    inputStructNkRect1 :ui.nuklear\struct_nk_rect
+    return: ui.nuklear\struct_nk_vec2
     run:
-        return: ui\nuklear\nk_rect_size(inputStructNkRect1)
+        return: ui.nuklear\nk_rect_size(inputStructNkRect1)
 ```
 
 Calling `run` yields a `struct_nk_vec2` value that another method of the same input type can receive.
@@ -14181,7 +14181,7 @@ NK_API struct nk_rect nk_recta ( struct nk_vec2 pos , struct nk_vec2 size )
 **Call shape [`nk_recta`](../ui.lm2#L8406):**
 
 ```lm2
-ui\nuklear\nk_recta(input_pos input_size)
+ui.nuklear\nk_recta(input_pos input_size)
 ```
 
 **Implementation in header:** [nuklear.h:6741](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-6741) · [LMX adapter: ui.lm2:8400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8400)
@@ -14214,7 +14214,7 @@ NK_API struct nk_rect nk_recti ( int x , int y , int w , int h )
 **Call shape [`nk_recti`](../ui.lm2#L1259):**
 
 ```lm2
-ui\nuklear\nk_recti(input_x input_y input_w input_h)
+ui.nuklear\nk_recti(input_x input_y input_w input_h)
 ```
 
 **Implementation in header:** [nuklear.h:6731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-6731) · [LMX adapter: ui.lm2:1251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1251)
@@ -14244,7 +14244,7 @@ NK_API struct nk_rect nk_rectiv ( const int * xywh )
 **Call shape [`nk_rectiv`](../ui.lm2#L1072):**
 
 ```lm2
-ui\nuklear\nk_rectiv(input_xywh)
+ui.nuklear\nk_rectiv(input_xywh)
 ```
 
 **Implementation in header:** [nuklear.h:6751](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-6751) · [LMX adapter: ui.lm2:1067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1067)
@@ -14274,7 +14274,7 @@ NK_API struct nk_rect nk_rectv ( const float * xywh )
 **Call shape [`nk_rectv`](../ui.lm2#L1017):**
 
 ```lm2
-ui\nuklear\nk_rectv(input_xywh)
+ui.nuklear\nk_rectv(input_xywh)
 ```
 
 **Implementation in header:** [nuklear.h:6746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-6746) · [LMX adapter: ui.lm2:1012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1012)
@@ -14326,7 +14326,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_rgb`](../ui.lm2#L1225):**
 
 ```lm2
-ui\nuklear\nk_rgb(input_r input_g input_b)
+ui.nuklear\nk_rgb(input_r input_g input_b)
 ```
 
 **Implementation in header:** [nuklear.h:8106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8106) · [LMX adapter: ui.lm2:1218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1218)
@@ -14356,7 +14356,7 @@ NK_API struct nk_color nk_rgb_bv ( const nk_byte * rgb )
 **Call shape [`nk_rgb_bv`](../ui.lm2#L7550):**
 
 ```lm2
-ui\nuklear\nk_rgb_bv(input_rgb)
+ui.nuklear\nk_rgb_bv(input_rgb)
 ```
 
 **Implementation in header:** [nuklear.h:8121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8121) · [LMX adapter: ui.lm2:7545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7545)
@@ -14406,7 +14406,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_rgb_cf`](../ui.lm2#L8354):**
 
 ```lm2
-ui\nuklear\nk_rgb_cf(input_c)
+ui.nuklear\nk_rgb_cf(input_c)
 ```
 
 **Implementation in header:** [nuklear.h:8171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8171) · [LMX adapter: ui.lm2:8349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8349)
@@ -14438,7 +14438,7 @@ NK_API struct nk_color nk_rgb_f ( float r , float g , float b )
 **Call shape [`nk_rgb_f`](../ui.lm2#L1138):**
 
 ```lm2
-ui\nuklear\nk_rgb_f(input_r input_g input_b)
+ui.nuklear\nk_rgb_f(input_r input_g input_b)
 ```
 
 **Implementation in header:** [nuklear.h:8156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8156) · [LMX adapter: ui.lm2:1131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1131)
@@ -14469,7 +14469,7 @@ NK_API struct nk_color nk_rgb_factor ( struct nk_color col , float factor )
 **Call shape [`nk_rgb_factor`](../ui.lm2#L7442):**
 
 ```lm2
-ui\nuklear\nk_rgb_factor(input_col input_factor)
+ui.nuklear\nk_rgb_factor(input_col input_factor)
 ```
 
 **Implementation in header:** [nuklear.h:8024](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8024) · [LMX adapter: ui.lm2:7435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7435)
@@ -14499,7 +14499,7 @@ NK_API struct nk_color nk_rgb_fv ( const float * rgb )
 **Call shape [`nk_rgb_fv`](../ui.lm2#L990):**
 
 ```lm2
-ui\nuklear\nk_rgb_fv(input_rgb)
+ui.nuklear\nk_rgb_fv(input_rgb)
 ```
 
 **Implementation in header:** [nuklear.h:8166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8166) · [LMX adapter: ui.lm2:985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-985)
@@ -14529,7 +14529,7 @@ NK_API struct nk_color nk_rgb_hex ( const char * rgb )
 **Call shape [`nk_rgb_hex`](../ui.lm2#L919):**
 
 ```lm2
-ui\nuklear\nk_rgb_hex(input_rgb)
+ui.nuklear\nk_rgb_hex(input_rgb)
 ```
 
 **Implementation in header:** [nuklear.h:8044](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8044) · [LMX adapter: ui.lm2:914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-914)
@@ -14559,7 +14559,7 @@ NK_API struct nk_color nk_rgb_iv ( const int * rgb )
 **Call shape [`nk_rgb_iv`](../ui.lm2#L1045):**
 
 ```lm2
-ui\nuklear\nk_rgb_iv(input_rgb)
+ui.nuklear\nk_rgb_iv(input_rgb)
 ```
 
 **Implementation in header:** [nuklear.h:8116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8116) · [LMX adapter: ui.lm2:1040](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1040)
@@ -14592,7 +14592,7 @@ NK_API struct nk_color nk_rgba ( int r , int g , int b , int a )
 **Call shape [`nk_rgba`](../ui.lm2#L1237):**
 
 ```lm2
-ui\nuklear\nk_rgba(input_r input_g input_b input_a)
+ui.nuklear\nk_rgba(input_r input_g input_b input_a)
 ```
 
 **Implementation in header:** [nuklear.h:8034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8034) · [LMX adapter: ui.lm2:1229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1229)
@@ -14622,7 +14622,7 @@ NK_API struct nk_color nk_rgba_bv ( const nk_byte * rgba )
 **Call shape [`nk_rgba_bv`](../ui.lm2#L7559):**
 
 ```lm2
-ui\nuklear\nk_rgba_bv(input_rgba)
+ui.nuklear\nk_rgba_bv(input_rgba)
 ```
 
 **Implementation in header:** [nuklear.h:8101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8101) · [LMX adapter: ui.lm2:7554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7554)
@@ -14652,7 +14652,7 @@ NK_API struct nk_color nk_rgba_cf ( struct nk_colorf c )
 **Call shape [`nk_rgba_cf`](../ui.lm2#L8359):**
 
 ```lm2
-ui\nuklear\nk_rgba_cf(input_c)
+ui.nuklear\nk_rgba_cf(input_c)
 ```
 
 **Implementation in header:** [nuklear.h:8151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8151) · [LMX adapter: ui.lm2:8349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8349)
@@ -14685,7 +14685,7 @@ NK_API struct nk_color nk_rgba_f ( float r , float g , float b , float a )
 **Call shape [`nk_rgba_f`](../ui.lm2#L1150):**
 
 ```lm2
-ui\nuklear\nk_rgba_f(input_r input_g input_b input_a)
+ui.nuklear\nk_rgba_f(input_r input_g input_b input_a)
 ```
 
 **Implementation in header:** [nuklear.h:8136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8136) · [LMX adapter: ui.lm2:1142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1142)
@@ -14715,7 +14715,7 @@ NK_API struct nk_color nk_rgba_fv ( const float * rgba )
 **Call shape [`nk_rgba_fv`](../ui.lm2#L999):**
 
 ```lm2
-ui\nuklear\nk_rgba_fv(input_rgba)
+ui.nuklear\nk_rgba_fv(input_rgba)
 ```
 
 **Implementation in header:** [nuklear.h:8146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8146) · [LMX adapter: ui.lm2:994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-994)
@@ -14745,7 +14745,7 @@ NK_API struct nk_color nk_rgba_hex ( const char * rgb )
 **Call shape [`nk_rgba_hex`](../ui.lm2#L924):**
 
 ```lm2
-ui\nuklear\nk_rgba_hex(input_rgb)
+ui.nuklear\nk_rgba_hex(input_rgb)
 ```
 
 **Implementation in header:** [nuklear.h:8056](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8056) · [LMX adapter: ui.lm2:914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-914)
@@ -14775,7 +14775,7 @@ NK_API struct nk_color nk_rgba_iv ( const int * rgba )
 **Call shape [`nk_rgba_iv`](../ui.lm2#L1054):**
 
 ```lm2
-ui\nuklear\nk_rgba_iv(input_rgba)
+ui.nuklear\nk_rgba_iv(input_rgba)
 ```
 
 **Implementation in header:** [nuklear.h:8096](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8096) · [LMX adapter: ui.lm2:1049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1049)
@@ -14805,7 +14805,7 @@ NK_API struct nk_color nk_rgba_u32 ( nk_uint )
 **Call shape [`nk_rgba_u32`](../ui.lm2#L7462):**
 
 ```lm2
-ui\nuklear\nk_rgba_u32(input_arg1)
+ui.nuklear\nk_rgba_u32(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:8126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8126) · [LMX adapter: ui.lm2:7457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7457)
@@ -14857,7 +14857,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_rule_horizontal`](../ui.lm2#L6161):**
 
 ```lm2
-ui\nuklear\nk_rule_horizontal(input_ctx input_color input_rounding)
+ui.nuklear\nk_rule_horizontal(input_ctx input_color input_rounding)
 ```
 
 <details>
@@ -14899,7 +14899,7 @@ NK_API nk_bool nk_select_image_label ( struct nk_context * , struct nk_image , c
 **Call shape [`nk_select_image_label`](../ui.lm2#L6421):**
 
 ```lm2
-ui\nuklear\nk_select_image_label(input_arg1 input_arg2 input_arg3 input_align input_value)
+ui.nuklear\nk_select_image_label(input_arg1 input_arg2 input_arg3 input_align input_value)
 ```
 
 **Implementation in header:** [nuklear.h:26362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-26362) · [LMX adapter: ui.lm2:6406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6406)
@@ -14934,7 +14934,7 @@ NK_API nk_bool nk_select_image_text ( struct nk_context * , struct nk_image , co
 **Call shape [`nk_select_image_text`](../ui.lm2#L6324):**
 
 ```lm2
-ui\nuklear\nk_select_image_text(input_arg1 input_arg2 input_arg3 input_arg4 input_align input_value)
+ui.nuklear\nk_select_image_text(input_arg1 input_arg2 input_arg3 input_arg4 input_align input_value)
 ```
 
 **Implementation in header:** [nuklear.h:26367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-26367) · [LMX adapter: ui.lm2:6307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6307)
@@ -14967,7 +14967,7 @@ NK_API nk_bool nk_select_label ( struct nk_context * , const char * , nk_flags a
 **Call shape [`nk_select_label`](../ui.lm2#L3962):**
 
 ```lm2
-ui\nuklear\nk_select_label(input_arg1 input_arg2 input_align input_value)
+ui.nuklear\nk_select_label(input_arg1 input_arg2 input_align input_value)
 ```
 
 **Implementation in header:** [nuklear.h:26358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-26358) · [LMX adapter: ui.lm2:3950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3950)
@@ -15001,7 +15001,7 @@ NK_API nk_bool nk_select_symbol_label ( struct nk_context * , enum nk_symbol_typ
 **Call shape [`nk_select_symbol_label`](../ui.lm2#L4858):**
 
 ```lm2
-ui\nuklear\nk_select_symbol_label(input_arg1 input_arg2 input_arg3 input_align input_value)
+ui.nuklear\nk_select_symbol_label(input_arg1 input_arg2 input_arg3 input_align input_value)
 ```
 
 **Implementation in header:** [nuklear.h:26379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-26379) · [LMX adapter: ui.lm2:4844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4844)
@@ -15036,7 +15036,7 @@ NK_API nk_bool nk_select_symbol_text ( struct nk_context * , enum nk_symbol_type
 **Call shape [`nk_select_symbol_text`](../ui.lm2#L4767):**
 
 ```lm2
-ui\nuklear\nk_select_symbol_text(input_arg1 input_arg2 input_arg3 input_arg4 input_align input_value)
+ui.nuklear\nk_select_symbol_text(input_arg1 input_arg2 input_arg3 input_arg4 input_align input_value)
 ```
 
 **Implementation in header:** [nuklear.h:26373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-26373) · [LMX adapter: ui.lm2:4751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4751)
@@ -15070,7 +15070,7 @@ NK_API nk_bool nk_select_text ( struct nk_context * , const char * , int , nk_fl
 **Call shape [`nk_select_text`](../ui.lm2#L3483):**
 
 ```lm2
-ui\nuklear\nk_select_text(input_arg1 input_arg2 input_arg3 input_align input_value)
+ui.nuklear\nk_select_text(input_arg1 input_arg2 input_arg3 input_align input_value)
 ```
 
 **Implementation in header:** [nuklear.h:26344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-26344) · [LMX adapter: ui.lm2:3469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3469)
@@ -15104,7 +15104,7 @@ NK_API nk_bool nk_selectable_image_label ( struct nk_context * , struct nk_image
 **Call shape [`nk_selectable_image_label`](../ui.lm2#L6441):**
 
 ```lm2
-ui\nuklear\nk_selectable_image_label(input_arg1 input_arg2 input_arg3 input_align input_value)
+ui.nuklear\nk_selectable_image_label(input_arg1 input_arg2 input_arg3 input_align input_value)
 ```
 
 **Implementation in header:** [nuklear.h:26353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-26353) · [LMX adapter: ui.lm2:6426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6426)
@@ -15139,7 +15139,7 @@ NK_API nk_bool nk_selectable_image_text ( struct nk_context * , struct nk_image 
 **Call shape [`nk_selectable_image_text`](../ui.lm2#L6346):**
 
 ```lm2
-ui\nuklear\nk_selectable_image_text(input_arg1 input_arg2 input_arg3 input_arg4 input_align input_value)
+ui.nuklear\nk_selectable_image_text(input_arg1 input_arg2 input_arg3 input_arg4 input_align input_value)
 ```
 
 **Implementation in header:** [nuklear.h:26281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-26281) · [LMX adapter: ui.lm2:6329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6329)
@@ -15192,7 +15192,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_selectable_label`](../ui.lm2#L3979):**
 
 ```lm2
-ui\nuklear\nk_selectable_label(input_arg1 input_arg2 input_align input_value)
+ui.nuklear\nk_selectable_label(input_arg1 input_arg2 input_align input_value)
 ```
 
 **Implementation in header:** [nuklear.h:26349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-26349) · [LMX adapter: ui.lm2:3967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3967)
@@ -15246,7 +15246,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_selectable_symbol_label`](../ui.lm2#L4877):**
 
 ```lm2
-ui\nuklear\nk_selectable_symbol_label(input_arg1 input_arg2 input_arg3 input_align input_value)
+ui.nuklear\nk_selectable_symbol_label(input_arg1 input_arg2 input_arg3 input_align input_value)
 ```
 
 **Implementation in header:** [nuklear.h:26339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-26339) · [LMX adapter: ui.lm2:4863](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4863)
@@ -15281,7 +15281,7 @@ NK_API nk_bool nk_selectable_symbol_text ( struct nk_context * , enum nk_symbol_
 **Call shape [`nk_selectable_symbol_text`](../ui.lm2#L4788):**
 
 ```lm2
-ui\nuklear\nk_selectable_symbol_text(input_arg1 input_arg2 input_arg3 input_arg4 input_align input_value)
+ui.nuklear\nk_selectable_symbol_text(input_arg1 input_arg2 input_arg3 input_arg4 input_align input_value)
 ```
 
 **Implementation in header:** [nuklear.h:26310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-26310) · [LMX adapter: ui.lm2:4772](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4772)
@@ -15315,7 +15315,7 @@ NK_API nk_bool nk_selectable_text ( struct nk_context * , const char * , int , n
 **Call shape [`nk_selectable_text`](../ui.lm2#L3502):**
 
 ```lm2
-ui\nuklear\nk_selectable_text(input_arg1 input_arg2 input_arg3 input_align input_value)
+ui.nuklear\nk_selectable_text(input_arg1 input_arg2 input_arg3 input_align input_value)
 ```
 
 **Implementation in header:** [nuklear.h:26252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-26252) · [LMX adapter: ui.lm2:3488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3488)
@@ -15346,7 +15346,7 @@ NK_API void nk_set_user_data ( struct nk_context * , nk_handle handle )
 **Call shape [`nk_set_user_data`](../ui.lm2#L5531):**
 
 ```lm2
-ui\nuklear\nk_set_user_data(input_arg1 input_handle)
+ui.nuklear\nk_set_user_data(input_arg1 input_handle)
 ```
 
 <a id="worked-capi_a6ec798f94be84f4"></a>
@@ -15356,7 +15356,7 @@ Call `nk_set_user_data` only after a settings change.
 
 ```lm2
 if: settingsChanged
-    ui\nuklear\nk_set_user_data(inputStructNkContext1 handle)
+    ui.nuklear\nk_set_user_data(inputStructNkContext1 handle)
     settingsChanged := 0
 ```
 
@@ -15402,7 +15402,7 @@ NK_API float nk_slide_float ( struct nk_context * , float min , float val , floa
 **Call shape [`nk_slide_float`](../ui.lm2#L5186):**
 
 ```lm2
-ui\nuklear\nk_slide_float(input_arg1 input_min input_val input_max input_step)
+ui.nuklear\nk_slide_float(input_arg1 input_min input_val input_max input_step)
 ```
 
 **Implementation in header:** [nuklear.h:26623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-26623) · [LMX adapter: ui.lm2:5175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5175)
@@ -15456,7 +15456,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_slide_int`](../ui.lm2#L5314):**
 
 ```lm2
-ui\nuklear\nk_slide_int(input_arg1 input_min input_val input_max input_step)
+ui.nuklear\nk_slide_int(input_arg1 input_min input_val input_max input_step)
 ```
 
 **Implementation in header:** [nuklear.h:26628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-26628) · [LMX adapter: ui.lm2:5303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5303)
@@ -15510,7 +15510,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_slider_float`](../ui.lm2#L5251):**
 
 ```lm2
-ui\nuklear\nk_slider_float(input_arg1 input_min input_val input_max input_step)
+ui.nuklear\nk_slider_float(input_arg1 input_min input_val input_max input_step)
 ```
 
 **Implementation in header:** [nuklear.h:26589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-26589) · [LMX adapter: ui.lm2:5238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5238)
@@ -15564,7 +15564,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_slider_int`](../ui.lm2#L5332):**
 
 ```lm2
-ui\nuklear\nk_slider_int(input_arg1 input_min input_val input_max input_step)
+ui.nuklear\nk_slider_int(input_arg1 input_min input_val input_max input_step)
 ```
 
 **Implementation in header:** [nuklear.h:26635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-26635) · [LMX adapter: ui.lm2:5319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5319)
@@ -15594,7 +15594,7 @@ NK_API void nk_spacer ( struct nk_context * ctx )
 **Call shape [`nk_spacer`](../ui.lm2#L8165):**
 
 ```lm2
-ui\nuklear\nk_spacer(input_ctx)
+ui.nuklear\nk_spacer(input_ctx)
 ```
 
 <details>
@@ -15651,7 +15651,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_spacing`](../ui.lm2#L5285):**
 
 ```lm2
-ui\nuklear\nk_spacing(input_arg1 input_cols)
+ui.nuklear\nk_spacing(input_arg1 input_cols)
 ```
 
 **Implementation in header:** [nuklear.h:23896](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23896) · [LMX adapter: ui.lm2:5278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5278)
@@ -15682,7 +15682,7 @@ NK_API int nk_str_append_str_char ( struct nk_str * , const char * )
 **Call shape [`nk_str_append_str_char`](../ui.lm2#L7085):**
 
 ```lm2
-ui\nuklear\nk_str_append_str_char(input_arg1 input_arg2)
+ui.nuklear\nk_str_append_str_char(input_arg1 input_arg2)
 ```
 
 **Implementation in header:** [nuklear.h:8892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8892) · [LMX adapter: ui.lm2:7077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7077)
@@ -15713,7 +15713,7 @@ NK_API int nk_str_append_str_runes ( struct nk_str * , const nk_rune * )
 **Call shape [`nk_str_append_str_runes`](../ui.lm2#L7314):**
 
 ```lm2
-ui\nuklear\nk_str_append_str_runes(input_arg1 input_arg2)
+ui.nuklear\nk_str_append_str_runes(input_arg1 input_arg2)
 ```
 
 **Implementation in header:** [nuklear.h:8943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8943) · [LMX adapter: ui.lm2:7306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7306)
@@ -15744,7 +15744,7 @@ NK_API int nk_str_append_str_utf8 ( struct nk_str * , const char * )
 **Call shape [`nk_str_append_str_utf8`](../ui.lm2#L7092):**
 
 ```lm2
-ui\nuklear\nk_str_append_str_utf8(input_arg1 input_arg2)
+ui.nuklear\nk_str_append_str_utf8(input_arg1 input_arg2)
 ```
 
 **Implementation in header:** [nuklear.h:8909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8909) · [LMX adapter: ui.lm2:7077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7077)
@@ -15776,7 +15776,7 @@ NK_API int nk_str_append_text_char ( struct nk_str * , const char * , int )
 **Call shape [`nk_str_append_text_char`](../ui.lm2#L7107):**
 
 ```lm2
-ui\nuklear\nk_str_append_text_char(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_str_append_text_char(input_arg1 input_arg2 input_arg3)
 ```
 
 **Implementation in header:** [nuklear.h:8879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8879) · [LMX adapter: ui.lm2:7097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7097)
@@ -15808,7 +15808,7 @@ NK_API int nk_str_append_text_runes ( struct nk_str * , const nk_rune * , int )
 **Call shape [`nk_str_append_text_runes`](../ui.lm2#L7329):**
 
 ```lm2
-ui\nuklear\nk_str_append_text_runes(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_str_append_text_runes(input_arg1 input_arg2 input_arg3)
 ```
 
 **Implementation in header:** [nuklear.h:8927](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8927) · [LMX adapter: ui.lm2:7319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7319)
@@ -15840,7 +15840,7 @@ NK_API int nk_str_append_text_utf8 ( struct nk_str * , const char * , int )
 **Call shape [`nk_str_append_text_utf8`](../ui.lm2#L7115):**
 
 ```lm2
-ui\nuklear\nk_str_append_text_utf8(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_str_append_text_utf8(input_arg1 input_arg2 input_arg3)
 ```
 
 **Implementation in header:** [nuklear.h:8897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8897) · [LMX adapter: ui.lm2:7097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7097)
@@ -15871,7 +15871,7 @@ NK_API char * nk_str_at_char ( struct nk_str * , int pos )
 **Call shape [`nk_str_at_char`](../ui.lm2#L7139):**
 
 ```lm2
-ui\nuklear\nk_str_at_char(input_arg1 input_pos)
+ui.nuklear\nk_str_at_char(input_arg1 input_pos)
 ```
 
 **Implementation in header:** [nuklear.h:9158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-9158) · [LMX adapter: ui.lm2:7131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7131)
@@ -15902,7 +15902,7 @@ NK_API const char * nk_str_at_char_const ( const struct nk_str * , int pos )
 **Call shape [`nk_str_at_char_const`](../ui.lm2#L2080):**
 
 ```lm2
-ui\nuklear\nk_str_at_char_const(input_arg1 input_pos)
+ui.nuklear\nk_str_at_char_const(input_arg1 input_pos)
 ```
 
 **Implementation in header:** [nuklear.h:9201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-9201) · [LMX adapter: ui.lm2:2072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2072)
@@ -15935,7 +15935,7 @@ NK_API const char * nk_str_at_const ( const struct nk_str * , int pos , nk_rune 
 **Call shape [`nk_str_at_const`](../ui.lm2#L2109):**
 
 ```lm2
-ui\nuklear\nk_str_at_const(input_arg1 input_pos input_unicode input_len)
+ui.nuklear\nk_str_at_const(input_arg1 input_pos input_unicode input_len)
 ```
 
 **Implementation in header:** [nuklear.h:9208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-9208) · [LMX adapter: ui.lm2:2097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2097)
@@ -15968,7 +15968,7 @@ NK_API char * nk_str_at_rune ( struct nk_str * , int pos , nk_rune * unicode , i
 **Call shape [`nk_str_at_rune`](../ui.lm2#L7287):**
 
 ```lm2
-ui\nuklear\nk_str_at_rune(input_arg1 input_pos input_unicode input_len)
+ui.nuklear\nk_str_at_rune(input_arg1 input_pos input_unicode input_len)
 ```
 
 **Implementation in header:** [nuklear.h:9165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-9165) · [LMX adapter: ui.lm2:7275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7275)
@@ -15996,7 +15996,7 @@ NK_API void nk_str_clear ( struct nk_str * )
 **Call shape [`nk_str_clear`](../ui.lm2#L8253):**
 
 ```lm2
-ui\nuklear\nk_str_clear(input_arg1)
+ui.nuklear\nk_str_clear(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:9280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-9280) · [LMX adapter: ui.lm2:8248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8248)
@@ -16026,7 +16026,7 @@ NK_API void nk_str_delete_chars ( struct nk_str * , int pos , int len )
 **Call shape [`nk_str_delete_chars`](../ui.lm2#L7230):**
 
 ```lm2
-ui\nuklear\nk_str_delete_chars(input_arg1 input_pos input_len)
+ui.nuklear\nk_str_delete_chars(input_arg1 input_pos input_len)
 ```
 
 **Implementation in header:** [nuklear.h:9117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-9117) · [LMX adapter: ui.lm2:7222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7222)
@@ -16056,7 +16056,7 @@ NK_API void nk_str_delete_runes ( struct nk_str * , int pos , int len )
 **Call shape [`nk_str_delete_runes`](../ui.lm2#L7238):**
 
 ```lm2
-ui\nuklear\nk_str_delete_runes(input_arg1 input_pos input_len)
+ui.nuklear\nk_str_delete_runes(input_arg1 input_pos input_len)
 ```
 
 **Implementation in header:** [nuklear.h:9134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-9134) · [LMX adapter: ui.lm2:7222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7222)
@@ -16084,7 +16084,7 @@ NK_API void nk_str_free ( struct nk_str * )
 **Call shape [`nk_str_free`](../ui.lm2#L8259):**
 
 ```lm2
-ui\nuklear\nk_str_free(input_arg1)
+ui.nuklear\nk_str_free(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:9287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-9287) · [LMX adapter: ui.lm2:8248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8248)
@@ -16114,7 +16114,7 @@ NK_API char * nk_str_get ( struct nk_str * )
 **Call shape [`nk_str_get`](../ui.lm2#L8244):**
 
 ```lm2
-ui\nuklear\nk_str_get(input_arg1)
+ui.nuklear\nk_str_get(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:9252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-9252) · [LMX adapter: ui.lm2:8238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8238)
@@ -16144,7 +16144,7 @@ NK_API const char * nk_str_get_const ( const struct nk_str * )
 **Call shape [`nk_str_get_const`](../ui.lm2#L7841):**
 
 ```lm2
-ui\nuklear\nk_str_get_const(input_arg1)
+ui.nuklear\nk_str_get_const(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:9259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-9259) · [LMX adapter: ui.lm2:7835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7835)
@@ -16174,7 +16174,7 @@ NK_API void nk_str_init ( struct nk_str * , const struct nk_allocator * , nk_siz
 **Call shape [`nk_str_init`](../ui.lm2#L7344):**
 
 ```lm2
-ui\nuklear\nk_str_init(input_arg1 input_arg2 input_size)
+ui.nuklear\nk_str_init(input_arg1 input_arg2 input_size)
 ```
 
 **Implementation in header:** [nuklear.h:8867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8867) · [LMX adapter: ui.lm2:7334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7334)
@@ -16202,7 +16202,7 @@ NK_API void nk_str_init_default ( struct nk_str * )
 **Call shape [`nk_str_init_default`](../ui.lm2#L8265):**
 
 ```lm2
-ui\nuklear\nk_str_init_default(input_arg1)
+ui.nuklear\nk_str_init_default(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:8855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8855) · [LMX adapter: ui.lm2:8248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8248)
@@ -16232,7 +16232,7 @@ NK_API void nk_str_init_fixed ( struct nk_str * , void * memory , nk_size size )
 **Call shape [`nk_str_init_fixed`](../ui.lm2#L7301):**
 
 ```lm2
-ui\nuklear\nk_str_init_fixed(input_arg1 input_memory input_size)
+ui.nuklear\nk_str_init_fixed(input_arg1 input_memory input_size)
 ```
 
 **Implementation in header:** [nuklear.h:8873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8873) · [LMX adapter: ui.lm2:7292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7292)
@@ -16254,14 +16254,14 @@ MoreSystemsNuklearUtf8Edit:
     return: int
     run:
         memory :[32]char
-        text :ui\nuklear\struct_nk_str
-        ui\nuklear\nk_str_init_fixed(@text @memory[0] 32)
-        Standard\assert(ui\nuklear\nk_str_append_text_utf8(@text "AéB" 3) = 3)
-        Standard\assert(ui\nuklear\nk_str_len(@text) = 3 && ui\nuklear\nk_str_len_char(@text) = 4)
-        ui\nuklear\nk_str_delete_runes(@text 1 1)
-        Standard\assert(ui\nuklear\nk_str_len(@text) = 2 && ui\nuklear\nk_str_len_char(@text) = 2)
-        Standard\assert(Standard\memcmp(ui\nuklear\nk_str_get_const(@text) "AB" 2) = 0)
-        ui\nuklear\nk_str_free(@text)
+        text :ui.nuklear\struct_nk_str
+        ui.nuklear\nk_str_init_fixed(@text @memory[0] 32)
+        Standard\assert(ui.nuklear\nk_str_append_text_utf8(@text "AéB" 3) = 3)
+        Standard\assert(ui.nuklear\nk_str_len(@text) = 3 && ui.nuklear\nk_str_len_char(@text) = 4)
+        ui.nuklear\nk_str_delete_runes(@text 1 1)
+        Standard\assert(ui.nuklear\nk_str_len(@text) = 2 && ui.nuklear\nk_str_len_char(@text) = 2)
+        Standard\assert(Standard\memcmp(ui.nuklear\nk_str_get_const(@text) "AB" 2) = 0)
+        ui.nuklear\nk_str_free(@text)
         Standard\puts("Nuklear UTF-8 edit: A\u00e9B -> AB")
         return: 0
 ```
@@ -16294,7 +16294,7 @@ NK_API int nk_str_insert_at_char ( struct nk_str * , int pos , const char * , in
 **Call shape [`nk_str_insert_at_char`](../ui.lm2#L7190):**
 
 ```lm2
-ui\nuklear\nk_str_insert_at_char(input_arg1 input_pos input_arg3 input_arg4)
+ui.nuklear\nk_str_insert_at_char(input_arg1 input_pos input_arg3 input_arg4)
 ```
 
 **Implementation in header:** [nuklear.h:8958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8958) · [LMX adapter: ui.lm2:7178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7178)
@@ -16327,7 +16327,7 @@ NK_API int nk_str_insert_at_rune ( struct nk_str * , int pos , const char * , in
 **Call shape [`nk_str_insert_at_rune`](../ui.lm2#L7199):**
 
 ```lm2
-ui\nuklear\nk_str_insert_at_rune(input_arg1 input_pos input_arg3 input_arg4)
+ui.nuklear\nk_str_insert_at_rune(input_arg1 input_pos input_arg3 input_arg4)
 ```
 
 **Implementation in header:** [nuklear.h:8993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8993) · [LMX adapter: ui.lm2:7178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7178)
@@ -16359,7 +16359,7 @@ NK_API int nk_str_insert_str_char ( struct nk_str * , int pos , const char * )
 **Call shape [`nk_str_insert_str_char`](../ui.lm2#L7165):**
 
 ```lm2
-ui\nuklear\nk_str_insert_str_char(input_arg1 input_pos input_arg3)
+ui.nuklear\nk_str_insert_str_char(input_arg1 input_pos input_arg3)
 ```
 
 **Implementation in header:** [nuklear.h:9017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-9017) · [LMX adapter: ui.lm2:7155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7155)
@@ -16391,7 +16391,7 @@ NK_API int nk_str_insert_str_runes ( struct nk_str * , int pos , const nk_rune *
 **Call shape [`nk_str_insert_str_runes`](../ui.lm2#L7253):**
 
 ```lm2
-ui\nuklear\nk_str_insert_str_runes(input_arg1 input_pos input_arg3)
+ui.nuklear\nk_str_insert_str_runes(input_arg1 input_pos input_arg3)
 ```
 
 **Implementation in header:** [nuklear.h:9071](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-9071) · [LMX adapter: ui.lm2:7243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7243)
@@ -16423,7 +16423,7 @@ NK_API int nk_str_insert_str_utf8 ( struct nk_str * , int pos , const char * )
 **Call shape [`nk_str_insert_str_utf8`](../ui.lm2#L7173):**
 
 ```lm2
-ui\nuklear\nk_str_insert_str_utf8(input_arg1 input_pos input_arg3)
+ui.nuklear\nk_str_insert_str_utf8(input_arg1 input_pos input_arg3)
 ```
 
 **Implementation in header:** [nuklear.h:9037](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-9037) · [LMX adapter: ui.lm2:7155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7155)
@@ -16456,7 +16456,7 @@ NK_API int nk_str_insert_text_char ( struct nk_str * , int pos , const char * , 
 **Call shape [`nk_str_insert_text_char`](../ui.lm2#L7208):**
 
 ```lm2
-ui\nuklear\nk_str_insert_text_char(input_arg1 input_pos input_arg3 input_arg4)
+ui.nuklear\nk_str_insert_text_char(input_arg1 input_pos input_arg3 input_arg4)
 ```
 
 **Implementation in header:** [nuklear.h:9012](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-9012) · [LMX adapter: ui.lm2:7178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7178)
@@ -16489,7 +16489,7 @@ NK_API int nk_str_insert_text_runes ( struct nk_str * , int pos , const nk_rune 
 **Call shape [`nk_str_insert_text_runes`](../ui.lm2#L7270):**
 
 ```lm2
-ui\nuklear\nk_str_insert_text_runes(input_arg1 input_pos input_arg3 input_arg4)
+ui.nuklear\nk_str_insert_text_runes(input_arg1 input_pos input_arg3 input_arg4)
 ```
 
 **Implementation in header:** [nuklear.h:9055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-9055) · [LMX adapter: ui.lm2:7258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7258)
@@ -16522,7 +16522,7 @@ NK_API int nk_str_insert_text_utf8 ( struct nk_str * , int pos , const char * , 
 **Call shape [`nk_str_insert_text_utf8`](../ui.lm2#L7217):**
 
 ```lm2
-ui\nuklear\nk_str_insert_text_utf8(input_arg1 input_pos input_arg3 input_arg4)
+ui.nuklear\nk_str_insert_text_utf8(input_arg1 input_pos input_arg3 input_arg4)
 ```
 
 **Implementation in header:** [nuklear.h:9022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-9022) · [LMX adapter: ui.lm2:7178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7178)
@@ -16552,7 +16552,7 @@ NK_API int nk_str_len ( const struct nk_str * )
 **Call shape [`nk_str_len`](../ui.lm2#L7851):**
 
 ```lm2
-ui\nuklear\nk_str_len(input_arg1)
+ui.nuklear\nk_str_len(input_arg1)
 ```
 
 <a id="worked-capi_0d50edddd812c115"></a>
@@ -16561,7 +16561,7 @@ ui\nuklear\nk_str_len(input_arg1)
 Compare the result of `nk_str_len` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured := ui\nuklear\nk_str_len(inputStructNkStr1), atLeast16 := measured >= 16
+int: measured := ui.nuklear\nk_str_len(inputStructNkStr1), atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -16593,7 +16593,7 @@ NK_API int nk_str_len_char ( const struct nk_str * )
 **Call shape [`nk_str_len_char`](../ui.lm2#L7857):**
 
 ```lm2
-ui\nuklear\nk_str_len_char(input_arg1)
+ui.nuklear\nk_str_len_char(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:9273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-9273) · [LMX adapter: ui.lm2:7845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7845)
@@ -16622,7 +16622,7 @@ NK_API void nk_str_remove_chars ( struct nk_str * , int len )
 **Call shape [`nk_str_remove_chars`](../ui.lm2#L7127):**
 
 ```lm2
-ui\nuklear\nk_str_remove_chars(input_arg1 input_len)
+ui.nuklear\nk_str_remove_chars(input_arg1 input_len)
 ```
 
 **Implementation in header:** [nuklear.h:9086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-9086) · [LMX adapter: ui.lm2:7120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7120)
@@ -16651,7 +16651,7 @@ NK_API void nk_str_remove_runes ( struct nk_str * str , int len )
 **Call shape [`nk_str_remove_runes`](../ui.lm2#L7150):**
 
 ```lm2
-ui\nuklear\nk_str_remove_runes(input_str input_len)
+ui.nuklear\nk_str_remove_runes(input_str input_len)
 ```
 
 **Implementation in header:** [nuklear.h:9096](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-9096) · [LMX adapter: ui.lm2:7143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7143)
@@ -16682,7 +16682,7 @@ NK_API nk_rune nk_str_rune_at ( const struct nk_str * , int pos )
 **Call shape [`nk_str_rune_at`](../ui.lm2#L2092):**
 
 ```lm2
-ui\nuklear\nk_str_rune_at(input_arg1 input_pos)
+ui.nuklear\nk_str_rune_at(input_arg1 input_pos)
 ```
 
 **Implementation in header:** [nuklear.h:9244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-9244) · [LMX adapter: ui.lm2:2084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2084)
@@ -16713,7 +16713,7 @@ NK_API int nk_strfilter ( const char * text , const char * regexp )
 **Call shape [`nk_strfilter`](../ui.lm2#L953):**
 
 ```lm2
-ui\nuklear\nk_strfilter(input_text input_regexp)
+ui.nuklear\nk_strfilter(input_text input_regexp)
 ```
 
 **Implementation in header:** [nuklear.h:7170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-7170) · [LMX adapter: ui.lm2:947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-947)
@@ -16744,7 +16744,7 @@ NK_API int nk_stricmp ( const char * s1 , const char * s2 )
 **Call shape [`nk_stricmp`](../ui.lm2#L934):**
 
 ```lm2
-ui\nuklear\nk_stricmp(input_s1 input_s2)
+ui.nuklear\nk_stricmp(input_s1 input_s2)
 ```
 
 **Implementation in header:** [nuklear.h:7101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-7101) · [LMX adapter: ui.lm2:928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-928)
@@ -16776,7 +16776,7 @@ NK_API int nk_stricmpn ( const char * s1 , const char * s2 , int n )
 **Call shape [`nk_stricmpn`](../ui.lm2#L1272):**
 
 ```lm2
-ui\nuklear\nk_stricmpn(input_s1 input_s2 input_n)
+ui.nuklear\nk_stricmpn(input_s1 input_s2 input_n)
 ```
 
 **Implementation in header:** [nuklear.h:7123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-7123) · [LMX adapter: ui.lm2:1264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1264)
@@ -16826,7 +16826,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_strlen`](../ui.lm2#L943):**
 
 ```lm2
-ui\nuklear\nk_strlen(input_str)
+ui.nuklear\nk_strlen(input_str)
 ```
 
 **Implementation in header:** [nuklear.h:7001](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-7001) · [LMX adapter: ui.lm2:938](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-938)
@@ -16858,7 +16858,7 @@ NK_API int nk_strmatch_fuzzy_string ( char const * str , char const * pattern , 
 **Call shape [`nk_strmatch_fuzzy_string`](../ui.lm2#L1285):**
 
 ```lm2
-ui\nuklear\nk_strmatch_fuzzy_string(input_str input_pattern input_out_score)
+ui.nuklear\nk_strmatch_fuzzy_string(input_str input_pattern input_out_score)
 ```
 
 **Implementation in header:** [nuklear.h:7308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-7308) · [LMX adapter: ui.lm2:1277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1277)
@@ -16891,7 +16891,7 @@ NK_API int nk_strmatch_fuzzy_text ( const char * txt , int txt_len , const char 
 **Call shape [`nk_strmatch_fuzzy_text`](../ui.lm2#L1313):**
 
 ```lm2
-ui\nuklear\nk_strmatch_fuzzy_text(input_txt input_txt_len input_pattern input_out_score)
+ui.nuklear\nk_strmatch_fuzzy_text(input_txt input_txt_len input_pattern input_out_score)
 ```
 
 **Implementation in header:** [nuklear.h:7187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-7187) · [LMX adapter: ui.lm2:1302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1302)
@@ -16943,7 +16943,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_stroke_arc`](../ui.lm2#L2560):**
 
 ```lm2
-ui\nuklear\nk_stroke_arc(input_arg1 input_cx input_cy input_radius input_a_min input_a_max input_line_thickness input_arg8)
+ui.nuklear\nk_stroke_arc(input_arg1 input_cx input_cy input_radius input_a_min input_a_max input_line_thickness input_arg8)
 ```
 
 **Implementation in header:** [nuklear.h:9537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-9537) · [LMX adapter: ui.lm2:2546](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2546)
@@ -16993,7 +16993,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_stroke_circle`](../ui.lm2#L2681):**
 
 ```lm2
-ui\nuklear\nk_stroke_circle(input_arg1 input_arg2 input_line_thickness input_arg4)
+ui.nuklear\nk_stroke_circle(input_arg1 input_arg2 input_line_thickness input_arg4)
 ```
 
 **Implementation in header:** [nuklear.h:9494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-9494) · [LMX adapter: ui.lm2:2670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2670)
@@ -17051,7 +17051,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_stroke_curve`](../ui.lm2#L2521):**
 
 ```lm2
-ui\nuklear\nk_stroke_curve(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_line_thickness input_arg11)
+ui.nuklear\nk_stroke_curve(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_line_thickness input_arg11)
 ```
 
 **Implementation in header:** [nuklear.h:9399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-9399) · [LMX adapter: ui.lm2:2504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2504)
@@ -17107,7 +17107,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_stroke_line`](../ui.lm2#L2614):**
 
 ```lm2
-ui\nuklear\nk_stroke_line(input_b input_x0 input_y0 input_x1 input_y1 input_line_thickness input_arg7)
+ui.nuklear\nk_stroke_line(input_b input_x0 input_y0 input_x1 input_y1 input_line_thickness input_arg7)
 ```
 
 **Implementation in header:** [nuklear.h:9382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-9382) · [LMX adapter: ui.lm2:2600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2600)
@@ -17159,7 +17159,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_stroke_polygon`](../ui.lm2#L2466):**
 
 ```lm2
-ui\nuklear\nk_stroke_polygon(input_arg1 input_points input_point_count input_line_thickness input_arg5)
+ui.nuklear\nk_stroke_polygon(input_arg1 input_points input_point_count input_line_thickness input_arg5)
 ```
 
 **Implementation in header:** [nuklear.h:9625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-9625) · [LMX adapter: ui.lm2:2453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2453)
@@ -17211,7 +17211,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_stroke_polyline`](../ui.lm2#L2483):**
 
 ```lm2
-ui\nuklear\nk_stroke_polyline(input_arg1 input_points input_point_count input_line_thickness input_col)
+ui.nuklear\nk_stroke_polyline(input_arg1 input_points input_point_count input_line_thickness input_col)
 ```
 
 **Implementation in header:** [nuklear.h:9667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-9667) · [LMX adapter: ui.lm2:2470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2470)
@@ -17263,7 +17263,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_stroke_rect`](../ui.lm2#L2665):**
 
 ```lm2
-ui\nuklear\nk_stroke_rect(input_arg1 input_arg2 input_rounding input_line_thickness input_arg5)
+ui.nuklear\nk_stroke_rect(input_arg1 input_arg2 input_rounding input_line_thickness input_arg5)
 ```
 
 **Implementation in header:** [nuklear.h:9422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-9422) · [LMX adapter: ui.lm2:2653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2653)
@@ -17317,7 +17317,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_stroke_triangle`](../ui.lm2#L2541):**
 
 ```lm2
-ui\nuklear\nk_stroke_triangle(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_line_thichness input_arg9)
+ui.nuklear\nk_stroke_triangle(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_line_thichness input_arg9)
 ```
 
 **Implementation in header:** [nuklear.h:9571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-9571) · [LMX adapter: ui.lm2:2526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2526)
@@ -17348,7 +17348,7 @@ NK_API double nk_strtod ( const char * str , char * * endptr )
 **Call shape [`nk_strtod`](../ui.lm2#L1356):**
 
 ```lm2
-ui\nuklear\nk_strtod(input_str input_endptr)
+ui.nuklear\nk_strtod(input_str input_endptr)
 ```
 
 **Implementation in header:** [nuklear.h:7034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-7034) · [LMX adapter: ui.lm2:1349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1349)
@@ -17379,7 +17379,7 @@ NK_API float nk_strtof ( const char * str , char * * endptr )
 **Call shape [`nk_strtof`](../ui.lm2#L1367):**
 
 ```lm2
-ui\nuklear\nk_strtof(input_str input_endptr)
+ui.nuklear\nk_strtof(input_str input_endptr)
 ```
 
 **Implementation in header:** [nuklear.h:7092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-7092) · [LMX adapter: ui.lm2:1360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1360)
@@ -17410,7 +17410,7 @@ NK_API int nk_strtoi ( const char * str , char * * endptr )
 **Call shape [`nk_strtoi`](../ui.lm2#L1378):**
 
 ```lm2
-ui\nuklear\nk_strtoi(input_str input_endptr)
+ui.nuklear\nk_strtoi(input_str input_endptr)
 ```
 
 **Implementation in header:** [nuklear.h:7009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-7009) · [LMX adapter: ui.lm2:1371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1371)
@@ -17438,7 +17438,7 @@ NK_API void nk_style_default ( struct nk_context * )
 **Call shape [`nk_style_default`](../ui.lm2#L8109):**
 
 ```lm2
-ui\nuklear\nk_style_default(input_arg1)
+ui.nuklear\nk_style_default(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:18713](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18713) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
@@ -17467,7 +17467,7 @@ NK_API void nk_style_from_table ( struct nk_context * , const struct nk_color * 
 **Call shape [`nk_style_from_table`](../ui.lm2#L5661):**
 
 ```lm2
-ui\nuklear\nk_style_from_table(input_arg1 input_arg2)
+ui.nuklear\nk_style_from_table(input_arg1 input_arg2)
 ```
 
 **Implementation in header:** [nuklear.h:18798](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18798) · [LMX adapter: ui.lm2:5653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5653)
@@ -17497,7 +17497,7 @@ NK_API const char * nk_style_get_color_by_name ( enum nk_style_colors )
 **Call shape [`nk_style_get_color_by_name`](../ui.lm2#L1082):**
 
 ```lm2
-ui\nuklear\nk_style_get_color_by_name(input_arg1)
+ui.nuklear\nk_style_get_color_by_name(input_arg1)
 ```
 
 <a id="worked-capi_710a340570033087"></a>
@@ -17506,7 +17506,7 @@ ui\nuklear\nk_style_get_color_by_name(input_arg1)
 Save the address returned by `nk_style_get_color_by_name` and check it before accessing the data.
 
 ```lm2
-const: address :@char ui\nuklear\nk_style_get_color_by_name(inputEnumNkStyleColors1)
+const: address :@char ui.nuklear\nk_style_get_color_by_name(inputEnumNkStyleColors1)
 hasAddress :int (address != 0)
 ```
 
@@ -17537,7 +17537,7 @@ NK_API void nk_style_hide_cursor ( struct nk_context * )
 **Call shape [`nk_style_hide_cursor`](../ui.lm2#L8115):**
 
 ```lm2
-ui\nuklear\nk_style_hide_cursor(input_arg1)
+ui.nuklear\nk_style_hide_cursor(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:19566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-19566) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
@@ -17587,7 +17587,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_style_item_color`](../ui.lm2#L8344):**
 
 ```lm2
-ui\nuklear\nk_style_item_color(input_arg1)
+ui.nuklear\nk_style_item_color(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:18766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18766) · [LMX adapter: ui.lm2:8339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8339)
@@ -17615,7 +17615,7 @@ NK_API struct nk_style_item nk_style_item_hide ( void )
 **Call shape [`nk_style_item_hide`](../ui.lm2#L7503):**
 
 ```lm2
-ui\nuklear\nk_style_item_hide()
+ui.nuklear\nk_style_item_hide()
 ```
 
 **Implementation in header:** [nuklear.h:18790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18790) · [LMX adapter: ui.lm2:7498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7498)
@@ -17645,7 +17645,7 @@ NK_API struct nk_style_item nk_style_item_image ( struct nk_image img )
 **Call shape [`nk_style_item_image`](../ui.lm2#L8370):**
 
 ```lm2
-ui\nuklear\nk_style_item_image(input_img)
+ui.nuklear\nk_style_item_image(input_img)
 ```
 
 **Implementation in header:** [nuklear.h:18774](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18774) · [LMX adapter: ui.lm2:8364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8364)
@@ -17675,7 +17675,7 @@ NK_API struct nk_style_item nk_style_item_nine_slice ( struct nk_nine_slice slic
 **Call shape [`nk_style_item_nine_slice`](../ui.lm2#L8380):**
 
 ```lm2
-ui\nuklear\nk_style_item_nine_slice(input_slice)
+ui.nuklear\nk_style_item_nine_slice(input_slice)
 ```
 
 **Implementation in header:** [nuklear.h:18782](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18782) · [LMX adapter: ui.lm2:8375](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8375)
@@ -17704,7 +17704,7 @@ NK_API void nk_style_load_all_cursors ( struct nk_context * , const struct nk_cu
 **Call shape [`nk_style_load_all_cursors`](../ui.lm2#L5689):**
 
 ```lm2
-ui\nuklear\nk_style_load_all_cursors(input_arg1 input_arg2)
+ui.nuklear\nk_style_load_all_cursors(input_arg1 input_arg2)
 ```
 
 **Implementation in header:** [nuklear.h:19581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-19581) · [LMX adapter: ui.lm2:5682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5682)
@@ -17734,7 +17734,7 @@ NK_API void nk_style_load_cursor ( struct nk_context * , enum nk_style_cursor , 
 **Call shape [`nk_style_load_cursor`](../ui.lm2#L4684):**
 
 ```lm2
-ui\nuklear\nk_style_load_cursor(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_style_load_cursor(input_arg1 input_arg2 input_arg3)
 ```
 
 **Implementation in header:** [nuklear.h:19571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-19571) · [LMX adapter: ui.lm2:4675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4675)
@@ -17764,7 +17764,7 @@ NK_API nk_bool nk_style_pop_color ( struct nk_context * )
 **Call shape [`nk_style_pop_color`](../ui.lm2#L7906):**
 
 ```lm2
-ui\nuklear\nk_style_pop_color(input_arg1)
+ui.nuklear\nk_style_pop_color(input_arg1)
 ```
 
 Source: [nuklear.h:3951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3951) · [LMX adapter: ui.lm2:7894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7894) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:7894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7894)
@@ -17792,7 +17792,7 @@ NK_API nk_bool nk_style_pop_flags ( struct nk_context * )
 **Call shape [`nk_style_pop_flags`](../ui.lm2#L7912):**
 
 ```lm2
-ui\nuklear\nk_style_pop_flags(input_arg1)
+ui.nuklear\nk_style_pop_flags(input_arg1)
 ```
 
 Source: [nuklear.h:3950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3950) · [LMX adapter: ui.lm2:7894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7894) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:7894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7894)
@@ -17840,7 +17840,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_style_pop_float`](../ui.lm2#L7918):**
 
 ```lm2
-ui\nuklear\nk_style_pop_float(input_arg1)
+ui.nuklear\nk_style_pop_float(input_arg1)
 ```
 
 Source: [nuklear.h:3947](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3947) · [LMX adapter: ui.lm2:7894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7894) · [overview.c:1159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-1159) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:7894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7894)
@@ -17868,7 +17868,7 @@ NK_API nk_bool nk_style_pop_font ( struct nk_context * )
 **Call shape [`nk_style_pop_font`](../ui.lm2#L7924):**
 
 ```lm2
-ui\nuklear\nk_style_pop_font(input_arg1)
+ui.nuklear\nk_style_pop_font(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:19486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-19486) · [LMX adapter: ui.lm2:7894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7894)
@@ -17898,7 +17898,7 @@ NK_API nk_bool nk_style_pop_style_item ( struct nk_context * )
 **Call shape [`nk_style_pop_style_item`](../ui.lm2#L7930):**
 
 ```lm2
-ui\nuklear\nk_style_pop_style_item(input_arg1)
+ui.nuklear\nk_style_pop_style_item(input_arg1)
 ```
 
 Source: [nuklear.h:3949](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3949) · [LMX adapter: ui.lm2:7894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7894) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:7894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7894)
@@ -17946,7 +17946,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_style_pop_vec2`](../ui.lm2#L7936):**
 
 ```lm2
-ui\nuklear\nk_style_pop_vec2(input_arg1)
+ui.nuklear\nk_style_pop_vec2(input_arg1)
 ```
 
 <a id="worked-capi_6dac48410905e479"></a>
@@ -17956,7 +17956,7 @@ Record the answer from `nk_style_pop_vec2` and count true results.
 
 ```lm2
 matches :int 0
-flag :ui\nuklear\nk_bool ui\nuklear\nk_style_pop_vec2(inputStructNkContext1)
+flag :ui.nuklear\nk_bool ui.nuklear\nk_style_pop_vec2(inputStructNkContext1)
 if: flag
     matches += 1
 ```
@@ -17990,7 +17990,7 @@ NK_API nk_bool nk_style_push_color ( struct nk_context * , struct nk_color * , s
 **Call shape [`nk_style_push_color`](../ui.lm2#L6047):**
 
 ```lm2
-ui\nuklear\nk_style_push_color(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_style_push_color(input_arg1 input_arg2 input_arg3)
 ```
 
 Source: [nuklear.h:3944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3944) · [LMX adapter: ui.lm2:6037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6037) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:6037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6037) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-457) · [LMX adapter: ui.lm2:6037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6037)
@@ -18020,7 +18020,7 @@ NK_API nk_bool nk_style_push_flags ( struct nk_context * , nk_flags * , nk_flags
 **Call shape [`nk_style_push_flags`](../ui.lm2#L5943):**
 
 ```lm2
-ui\nuklear\nk_style_push_flags(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_style_push_flags(input_arg1 input_arg2 input_arg3)
 ```
 
 Source: [nuklear.h:3943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3943) · [LMX adapter: ui.lm2:5933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5933) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:5933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5933) · [nuklear.h:19538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-19538) · [LMX adapter: ui.lm2:5933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5933)
@@ -18070,7 +18070,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_style_push_float`](../ui.lm2#L5928):**
 
 ```lm2
-ui\nuklear\nk_style_push_float(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_style_push_float(input_arg1 input_arg2 input_arg3)
 ```
 
 Source: [nuklear.h:3940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3940) · [LMX adapter: ui.lm2:5918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5918) · [overview.c:1143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-1143) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:5918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5918) · [nuklear.h:19536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-19536) · [LMX adapter: ui.lm2:5918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5918)
@@ -18099,7 +18099,7 @@ NK_API nk_bool nk_style_push_font ( struct nk_context * , const struct nk_user_f
 **Call shape [`nk_style_push_font`](../ui.lm2#L5901):**
 
 ```lm2
-ui\nuklear\nk_style_push_font(input_arg1 input_arg2)
+ui.nuklear\nk_style_push_font(input_arg1 input_arg2)
 ```
 
 **Implementation in header:** [nuklear.h:19466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-19466) · [LMX adapter: ui.lm2:5882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5882)
@@ -18131,7 +18131,7 @@ NK_API nk_bool nk_style_push_style_item ( struct nk_context * , struct nk_style_
 **Call shape [`nk_style_push_style_item`](../ui.lm2#L6118):**
 
 ```lm2
-ui\nuklear\nk_style_push_style_item(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_style_push_style_item(input_arg1 input_arg2 input_arg3)
 ```
 
 Source: [nuklear.h:3942](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3942) · [LMX adapter: ui.lm2:6108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6108) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:6108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6108) · [nuklear.h:19535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-19535) · [LMX adapter: ui.lm2:6108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6108)
@@ -18181,7 +18181,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_style_push_vec2`](../ui.lm2#L6133):**
 
 ```lm2
-ui\nuklear\nk_style_push_vec2(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_style_push_vec2(input_arg1 input_arg2 input_arg3)
 ```
 
 Source: [nuklear.h:3941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3941) · [LMX adapter: ui.lm2:6123](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6123) · [overview.c:1142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-1142) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:6123](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6123)
@@ -18210,7 +18210,7 @@ NK_API nk_bool nk_style_set_cursor ( struct nk_context * , enum nk_style_cursor 
 **Call shape [`nk_style_set_cursor`](../ui.lm2#L4670):**
 
 ```lm2
-ui\nuklear\nk_style_set_cursor(input_arg1 input_arg2)
+ui.nuklear\nk_style_set_cursor(input_arg1 input_arg2)
 ```
 
 **Implementation in header:** [nuklear.h:19548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-19548) · [LMX adapter: ui.lm2:4662](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4662)
@@ -18239,7 +18239,7 @@ NK_API void nk_style_set_font ( struct nk_context * , const struct nk_user_font 
 **Call shape [`nk_style_set_font`](../ui.lm2#L5913):**
 
 ```lm2
-ui\nuklear\nk_style_set_font(input_arg1 input_arg2)
+ui.nuklear\nk_style_set_font(input_arg1 input_arg2)
 ```
 
 **Implementation in header:** [nuklear.h:19453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-19453) · [LMX adapter: ui.lm2:5905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5905)
@@ -18267,7 +18267,7 @@ NK_API void nk_style_show_cursor ( struct nk_context * )
 **Call shape [`nk_style_show_cursor`](../ui.lm2#L8121):**
 
 ```lm2
-ui\nuklear\nk_style_show_cursor(input_arg1)
+ui.nuklear\nk_style_show_cursor(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:19561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-19561) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
@@ -18304,7 +18304,7 @@ NK_API struct nk_nine_slice nk_sub9slice_handle ( nk_handle , nk_ushort w , nk_u
 **Call shape [`nk_sub9slice_handle`](../ui.lm2#L1492):**
 
 ```lm2
-ui\nuklear\nk_sub9slice_handle(input_arg1 input_w input_h input_sub_region input_l input_t input_r input_b)
+ui.nuklear\nk_sub9slice_handle(input_arg1 input_w input_h input_sub_region input_l input_t input_r input_b)
 ```
 
 **Implementation in header:** [nuklear.h:24788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24788) · [LMX adapter: ui.lm2:1477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1477)
@@ -18341,7 +18341,7 @@ NK_API struct nk_nine_slice nk_sub9slice_id ( int , nk_ushort w , nk_ushort h , 
 **Call shape [`nk_sub9slice_id`](../ui.lm2#L1442):**
 
 ```lm2
-ui\nuklear\nk_sub9slice_id(input_arg1 input_w input_h input_sub_region input_l input_t input_r input_b)
+ui.nuklear\nk_sub9slice_id(input_arg1 input_w input_h input_sub_region input_l input_t input_r input_b)
 ```
 
 **Implementation in header:** [nuklear.h:24773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24773) · [LMX adapter: ui.lm2:1427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1427)
@@ -18378,7 +18378,7 @@ NK_API struct nk_nine_slice nk_sub9slice_ptr ( void * , nk_ushort w , nk_ushort 
 **Call shape [`nk_sub9slice_ptr`](../ui.lm2#L1556):**
 
 ```lm2
-ui\nuklear\nk_sub9slice_ptr(input_arg1 input_w input_h input_sub_region input_l input_t input_r input_b)
+ui.nuklear\nk_sub9slice_ptr(input_arg1 input_w input_h input_sub_region input_l input_t input_r input_b)
 ```
 
 **Implementation in header:** [nuklear.h:24758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24758) · [LMX adapter: ui.lm2:1541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1541)
@@ -18411,7 +18411,7 @@ NK_API struct nk_image nk_subimage_handle ( nk_handle , nk_ushort w , nk_ushort 
 **Call shape [`nk_subimage_handle`](../ui.lm2#L1472):**
 
 ```lm2
-ui\nuklear\nk_subimage_handle(input_arg1 input_w input_h input_sub_region)
+ui.nuklear\nk_subimage_handle(input_arg1 input_w input_h input_sub_region)
 ```
 
 **Implementation in header:** [nuklear.h:24659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24659) · [LMX adapter: ui.lm2:1462](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1462)
@@ -18444,7 +18444,7 @@ NK_API struct nk_image nk_subimage_id ( int , nk_ushort w , nk_ushort h , struct
 **Call shape [`nk_subimage_id`](../ui.lm2#L1422):**
 
 ```lm2
-ui\nuklear\nk_subimage_id(input_arg1 input_w input_h input_sub_region)
+ui.nuklear\nk_subimage_id(input_arg1 input_w input_h input_sub_region)
 ```
 
 **Implementation in header:** [nuklear.h:24646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24646) · [LMX adapter: ui.lm2:1412](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1412)
@@ -18477,7 +18477,7 @@ NK_API struct nk_image nk_subimage_ptr ( void * , nk_ushort w , nk_ushort h , st
 **Call shape [`nk_subimage_ptr`](../ui.lm2#L1536):**
 
 ```lm2
-ui\nuklear\nk_subimage_ptr(input_arg1 input_w input_h input_sub_region)
+ui.nuklear\nk_subimage_ptr(input_arg1 input_w input_h input_sub_region)
 ```
 
 **Implementation in header:** [nuklear.h:24633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24633) · [LMX adapter: ui.lm2:1526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1526)
@@ -18528,7 +18528,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_text`](../ui.lm2#L3390):**
 
 ```lm2
-ui\nuklear\nk_text(input_arg1 input_arg2 input_arg3 input_arg4)
+ui.nuklear\nk_text(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **Implementation in header:** [nuklear.h:24319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24319) · [LMX adapter: ui.lm2:3379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3379)
@@ -18560,7 +18560,7 @@ NK_API void nk_text_colored ( struct nk_context * , const char * , int , nk_flag
 **Call shape [`nk_text_colored`](../ui.lm2#L3520):**
 
 ```lm2
-ui\nuklear\nk_text_colored(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+ui.nuklear\nk_text_colored(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 **Implementation in header:** [nuklear.h:24155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24155) · [LMX adapter: ui.lm2:3507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3507)
@@ -18590,7 +18590,7 @@ NK_API void nk_text_wrap ( struct nk_context * , const char * , int )
 **Call shape [`nk_text_wrap`](../ui.lm2#L3154):**
 
 ```lm2
-ui\nuklear\nk_text_wrap(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_text_wrap(input_arg1 input_arg2 input_arg3)
 ```
 
 **Implementation in header:** [nuklear.h:24326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24326) · [LMX adapter: ui.lm2:3145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3145)
@@ -18621,7 +18621,7 @@ NK_API void nk_text_wrap_colored ( struct nk_context * , const char * , int , st
 **Call shape [`nk_text_wrap_colored`](../ui.lm2#L3716):**
 
 ```lm2
-ui\nuklear\nk_text_wrap_colored(input_arg1 input_arg2 input_arg3 input_arg4)
+ui.nuklear\nk_text_wrap_colored(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **Implementation in header:** [nuklear.h:24182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24182) · [LMX adapter: ui.lm2:3705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3705)
@@ -18651,7 +18651,7 @@ NK_API nk_bool nk_textedit_cut ( struct nk_text_edit * )
 **Call shape [`nk_textedit_cut`](../ui.lm2#L8276):**
 
 ```lm2
-ui\nuklear\nk_textedit_cut(input_arg1)
+ui.nuklear\nk_textedit_cut(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:27697](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-27697) · [LMX adapter: ui.lm2:8270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8270)
@@ -18681,7 +18681,7 @@ NK_API void nk_textedit_delete ( struct nk_text_edit * , int where , int len )
 **Call shape [`nk_textedit_delete`](../ui.lm2#L7385):**
 
 ```lm2
-ui\nuklear\nk_textedit_delete(input_arg1 input_where input_len)
+ui.nuklear\nk_textedit_delete(input_arg1 input_where input_len)
 ```
 
 **Implementation in header:** [nuklear.h:27584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-27584) · [LMX adapter: ui.lm2:7377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7377)
@@ -18709,7 +18709,7 @@ NK_API void nk_textedit_delete_selection ( struct nk_text_edit * )
 **Call shape [`nk_textedit_delete_selection`](../ui.lm2#L8285):**
 
 ```lm2
-ui\nuklear\nk_textedit_delete_selection(input_arg1)
+ui.nuklear\nk_textedit_delete_selection(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:27592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-27592) · [LMX adapter: ui.lm2:8280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8280)
@@ -18737,7 +18737,7 @@ NK_API void nk_textedit_free ( struct nk_text_edit * )
 **Call shape [`nk_textedit_free`](../ui.lm2#L8291):**
 
 ```lm2
-ui\nuklear\nk_textedit_free(input_arg1)
+ui.nuklear\nk_textedit_free(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:28396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-28396) · [LMX adapter: ui.lm2:8280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8280)
@@ -18767,7 +18767,7 @@ NK_API void nk_textedit_init ( struct nk_text_edit * , const struct nk_allocator
 **Call shape [`nk_textedit_init`](../ui.lm2#L7414):**
 
 ```lm2
-ui\nuklear\nk_textedit_init(input_arg1 input_arg2 input_size)
+ui.nuklear\nk_textedit_init(input_arg1 input_arg2 input_size)
 ```
 
 **Implementation in header:** [nuklear.h:28368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-28368) · [LMX adapter: ui.lm2:7404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7404)
@@ -18797,7 +18797,7 @@ NK_API void nk_textedit_init_default ( struct nk_text_edit * )
 **Call shape [`nk_textedit_init_default`](../ui.lm2#L8298):**
 
 ```lm2
-ui\nuklear\nk_textedit_init_default(input_arg1)
+ui.nuklear\nk_textedit_init_default(input_arg1)
 ```
 
 <a id="worked-capi_7cf94e8ea44d964d"></a>
@@ -18807,7 +18807,7 @@ Call `nk_textedit_init_default` only after a settings change.
 
 ```lm2
 if: settingsChanged
-    ui\nuklear\nk_textedit_init_default(inputStructNkTextEdit1)
+    ui.nuklear\nk_textedit_init_default(inputStructNkTextEdit1)
     settingsChanged := 0
 ```
 
@@ -18840,7 +18840,7 @@ NK_API void nk_textedit_init_fixed ( struct nk_text_edit * , void * memory , nk_
 **Call shape [`nk_textedit_init_fixed`](../ui.lm2#L7399):**
 
 ```lm2
-ui\nuklear\nk_textedit_init_fixed(input_arg1 input_memory input_size)
+ui.nuklear\nk_textedit_init_fixed(input_arg1 input_memory input_size)
 ```
 
 **Implementation in header:** [nuklear.h:28358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-28358) · [LMX adapter: ui.lm2:7390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7390)
@@ -18872,7 +18872,7 @@ NK_API nk_bool nk_textedit_paste ( struct nk_text_edit * , char const * , int le
 **Call shape [`nk_textedit_paste`](../ui.lm2#L7359):**
 
 ```lm2
-ui\nuklear\nk_textedit_paste(input_arg1 input_arg2 input_len)
+ui.nuklear\nk_textedit_paste(input_arg1 input_arg2 input_len)
 ```
 
 **Implementation in header:** [nuklear.h:27710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-27710) · [LMX adapter: ui.lm2:7349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7349)
@@ -18900,7 +18900,7 @@ NK_API void nk_textedit_redo ( struct nk_text_edit * )
 **Call shape [`nk_textedit_redo`](../ui.lm2#L8304):**
 
 ```lm2
-ui\nuklear\nk_textedit_redo(input_arg1)
+ui.nuklear\nk_textedit_redo(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:28263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-28263) · [LMX adapter: ui.lm2:8280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8280)
@@ -18928,7 +18928,7 @@ NK_API void nk_textedit_select_all ( struct nk_text_edit * )
 **Call shape [`nk_textedit_select_all`](../ui.lm2#L8310):**
 
 ```lm2
-ui\nuklear\nk_textedit_select_all(input_arg1)
+ui.nuklear\nk_textedit_select_all(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:28389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-28389) · [LMX adapter: ui.lm2:8280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8280)
@@ -18958,7 +18958,7 @@ NK_API void nk_textedit_text ( struct nk_text_edit * , const char * , int total_
 **Call shape [`nk_textedit_text`](../ui.lm2#L7372):**
 
 ```lm2
-ui\nuklear\nk_textedit_text(input_arg1 input_arg2 input_total_len)
+ui.nuklear\nk_textedit_text(input_arg1 input_arg2 input_total_len)
 ```
 
 **Implementation in header:** [nuklear.h:27735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-27735) · [LMX adapter: ui.lm2:7363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7363)
@@ -18986,7 +18986,7 @@ NK_API void nk_textedit_undo ( struct nk_text_edit * )
 **Call shape [`nk_textedit_undo`](../ui.lm2#L8316):**
 
 ```lm2
-ui\nuklear\nk_textedit_undo(input_arg1)
+ui.nuklear\nk_textedit_undo(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:28196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-28196) · [LMX adapter: ui.lm2:8280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8280)
@@ -19035,7 +19035,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_tooltip`](../ui.lm2#L2809):**
 
 ```lm2
-ui\nuklear\nk_tooltip(input_arg1 input_arg2)
+ui.nuklear\nk_tooltip(input_arg1 input_arg2)
 ```
 
 **Implementation in header:** [nuklear.h:31359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31359) · [LMX adapter: ui.lm2:2795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2795)
@@ -19066,7 +19066,7 @@ NK_API nk_bool nk_tooltip_begin ( struct nk_context * , float width )
 **Call shape [`nk_tooltip_begin`](../ui.lm2#L5140):**
 
 ```lm2
-ui\nuklear\nk_tooltip_begin(input_arg1 input_width)
+ui.nuklear\nk_tooltip_begin(input_arg1 input_width)
 ```
 
 **Implementation in header:** [nuklear.h:31184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31184) · [LMX adapter: ui.lm2:5132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5132)
@@ -19099,7 +19099,7 @@ NK_API nk_bool nk_tooltip_begin_offset ( struct nk_context * , float , enum nk_t
 **Call shape [`nk_tooltip_begin_offset`](../ui.lm2#L5170):**
 
 ```lm2
-ui\nuklear\nk_tooltip_begin_offset(input_arg1 input_arg2 input_arg3 input_arg4)
+ui.nuklear\nk_tooltip_begin_offset(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **Implementation in header:** [nuklear.h:31191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31191) · [LMX adapter: ui.lm2:5158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5158)
@@ -19127,7 +19127,7 @@ NK_API void nk_tooltip_end ( struct nk_context * )
 **Call shape [`nk_tooltip_end`](../ui.lm2#L8127):**
 
 ```lm2
-ui\nuklear\nk_tooltip_end(input_arg1)
+ui.nuklear\nk_tooltip_end(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:31271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31271) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
@@ -19178,7 +19178,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_tooltip_offset`](../ui.lm2#L3082):**
 
 ```lm2
-ui\nuklear\nk_tooltip_offset(input_ctx input_text input_position input_offset)
+ui.nuklear\nk_tooltip_offset(input_ctx input_text input_position input_offset)
 ```
 
 **Implementation in header:** [nuklear.h:31321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31321) · [LMX adapter: ui.lm2:3072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3072)
@@ -19286,7 +19286,7 @@ NK_API void nk_tooltipfv ( struct nk_context * , NK_PRINTF_FORMAT_STRING const c
 **Call shape [`nk_tooltipfv`](../ui.lm2#L5607):**
 
 ```lm2
-ui\nuklear\nk_tooltipfv(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_tooltipfv(input_arg1 input_arg2 input_arg3)
 ```
 
 **Implementation in header:** [nuklear.h:31389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31389) · [LMX adapter: ui.lm2:5590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5590)
@@ -19318,7 +19318,7 @@ NK_API void nk_tooltipfv_offset ( struct nk_context * , enum nk_tooltip_pos , st
 **Call shape [`nk_tooltipfv_offset`](../ui.lm2#L4910):**
 
 ```lm2
-ui\nuklear\nk_tooltipfv_offset(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+ui.nuklear\nk_tooltipfv_offset(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 **Implementation in header:** [nuklear.h:31382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31382) · [LMX adapter: ui.lm2:4897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4897)
@@ -19356,7 +19356,7 @@ NK_API nk_bool nk_tree_element_image_push_hashed ( struct nk_context * , enum nk
 **Call shape [`nk_tree_element_image_push_hashed`](../ui.lm2#L5034):**
 
 ```lm2
-ui\nuklear\nk_tree_element_image_push_hashed(input_arg1 input_arg2 input_arg3 input_title input_initial_state input_selected input_hash input_len input_seed)
+ui.nuklear\nk_tree_element_image_push_hashed(input_arg1 input_arg2 input_arg3 input_title input_initial_state input_selected input_hash input_len input_seed)
 ```
 
 **Implementation in header:** [nuklear.h:23357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23357) · [LMX adapter: ui.lm2:5012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5012)
@@ -19404,7 +19404,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_tree_element_pop`](../ui.lm2#L8133):**
 
 ```lm2
-ui\nuklear\nk_tree_element_pop(input_arg1)
+ui.nuklear\nk_tree_element_pop(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:23364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23364) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
@@ -19441,7 +19441,7 @@ NK_API nk_bool nk_tree_element_push_hashed ( struct nk_context * , enum nk_tree_
 **Call shape [`nk_tree_element_push_hashed`](../ui.lm2#L4961):**
 
 ```lm2
-ui\nuklear\nk_tree_element_push_hashed(input_arg1 input_arg2 input_title input_initial_state input_selected input_hash input_len input_seed)
+ui.nuklear\nk_tree_element_push_hashed(input_arg1 input_arg2 input_title input_initial_state input_selected input_hash input_len input_seed)
 ```
 
 **Implementation in header:** [nuklear.h:23350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23350) · [LMX adapter: ui.lm2:4942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4942)
@@ -19480,7 +19480,7 @@ NK_API nk_bool nk_tree_image_push_hashed ( struct nk_context * , enum nk_tree_ty
 **Call shape [`nk_tree_image_push_hashed`](../ui.lm2#L5064):**
 
 ```lm2
-ui\nuklear\nk_tree_image_push_hashed(input_arg1 input_arg2 input_arg3 input_title input_initial_state input_hash input_len input_seed)
+ui.nuklear\nk_tree_image_push_hashed(input_arg1 input_arg2 input_arg3 input_title input_initial_state input_hash input_len input_seed)
 ```
 
 <details>
@@ -19538,7 +19538,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_tree_pop`](../ui.lm2#L8140):**
 
 ```lm2
-ui\nuklear\nk_tree_pop(input_arg1)
+ui.nuklear\nk_tree_pop(input_arg1)
 ```
 
 <a id="worked-capi_32608a5b40f2167e"></a>
@@ -19548,7 +19548,7 @@ Count calls to `nk_tree_pop` while processing the next item.
 
 ```lm2
 if: hasItem
-    ui\nuklear\nk_tree_pop(inputStructNkContext1)
+    ui.nuklear\nk_tree_pop(inputStructNkContext1)
     calls += 1
 ```
 
@@ -19597,7 +19597,7 @@ NK_API nk_bool nk_tree_push_hashed ( struct nk_context * , enum nk_tree_type , c
 **Call shape [`nk_tree_push_hashed`](../ui.lm2#L4937):**
 
 ```lm2
-ui\nuklear\nk_tree_push_hashed(input_arg1 input_arg2 input_title input_initial_state input_hash input_len input_seed)
+ui.nuklear\nk_tree_push_hashed(input_arg1 input_arg2 input_title input_initial_state input_hash input_len input_seed)
 ```
 
 <details>
@@ -19641,7 +19641,7 @@ NK_API nk_bool nk_tree_state_image_push ( struct nk_context * , enum nk_tree_typ
 **Call shape [`nk_tree_state_image_push`](../ui.lm2#L5007):**
 
 ```lm2
-ui\nuklear\nk_tree_state_image_push(input_arg1 input_arg2 input_arg3 input_title input_state)
+ui.nuklear\nk_tree_state_image_push(input_arg1 input_arg2 input_arg3 input_title input_state)
 ```
 
 <details>
@@ -19679,7 +19679,7 @@ NK_API void nk_tree_state_pop ( struct nk_context * )
 **Call shape [`nk_tree_state_pop`](../ui.lm2#L8147):**
 
 ```lm2
-ui\nuklear\nk_tree_state_pop(input_arg1)
+ui.nuklear\nk_tree_state_pop(input_arg1)
 ```
 
 <details>
@@ -19742,7 +19742,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_tree_state_push`](../ui.lm2#L4983):**
 
 ```lm2
-ui\nuklear\nk_tree_state_push(input_arg1 input_arg2 input_title input_state)
+ui.nuklear\nk_tree_state_push(input_arg1 input_arg2 input_title input_state)
 ```
 
 <details>
@@ -19782,7 +19782,7 @@ NK_API void nk_triangle_from_direction ( struct nk_vec2 * result , struct nk_rec
 **Call shape [`nk_triangle_from_direction`](../ui.lm2#L7430):**
 
 ```lm2
-ui\nuklear\nk_triangle_from_direction(input_result input_r input_pad_x input_pad_y input_arg5)
+ui.nuklear\nk_triangle_from_direction(input_result input_r input_pad_x input_pad_y input_arg5)
 ```
 
 **Implementation in header:** [nuklear.h:6831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-6831) · [LMX adapter: ui.lm2:7419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7419)
@@ -19816,7 +19816,7 @@ NK_API const char * nk_utf_at ( const char * buffer , int length , int index , n
 **Call shape [`nk_utf_at`](../ui.lm2#L1330):**
 
 ```lm2
-ui\nuklear\nk_utf_at(input_buffer input_length input_index input_unicode input_len)
+ui.nuklear\nk_utf_at(input_buffer input_length input_index input_unicode input_len)
 ```
 
 **Implementation in header:** [nuklear.h:8530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8530) · [LMX adapter: ui.lm2:1318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1318)
@@ -19848,7 +19848,7 @@ NK_API int nk_utf_decode ( const char * , nk_rune * , int )
 **Call shape [`nk_utf_decode`](../ui.lm2#L1344):**
 
 ```lm2
-ui\nuklear\nk_utf_decode(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_utf_decode(input_arg1 input_arg2 input_arg3)
 ```
 
 **Implementation in header:** [nuklear.h:8459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8459) · [LMX adapter: ui.lm2:1335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1335)
@@ -19880,7 +19880,7 @@ NK_API int nk_utf_encode ( nk_rune , char * , int )
 **Call shape [`nk_utf_encode`](../ui.lm2#L1506):**
 
 ```lm2
-ui\nuklear\nk_utf_encode(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_utf_encode(input_arg1 input_arg2 input_arg3)
 ```
 
 **Implementation in header:** [nuklear.h:8492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8492) · [LMX adapter: ui.lm2:1497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1497)
@@ -19911,7 +19911,7 @@ NK_API int nk_utf_len ( const char * , int byte_len )
 **Call shape [`nk_utf_len`](../ui.lm2#L1297):**
 
 ```lm2
-ui\nuklear\nk_utf_len(input_arg1 input_byte_len)
+ui.nuklear\nk_utf_len(input_arg1 input_byte_len)
 ```
 
 <a id="worked-capi_a9639d1458ff17a8"></a>
@@ -19921,7 +19921,7 @@ Compare the result of `nk_utf_len` with a threshold of 16, including the boundar
 
 ```lm2
 int:
-    measured := ui\nuklear\nk_utf_len(inputCharPtr1 byte_len)
+    measured := ui.nuklear\nk_utf_len(inputCharPtr1 byte_len)
     atLeast16 := measured >= 16
 ```
 
@@ -19954,7 +19954,7 @@ NK_API void nk_value_bool ( struct nk_context * , const char * prefix , int )
 **Call shape [`nk_value_bool`](../ui.lm2#L3167):**
 
 ```lm2
-ui\nuklear\nk_value_bool(input_arg1 input_prefix input_arg3)
+ui.nuklear\nk_value_bool(input_arg1 input_prefix input_arg3)
 ```
 
 **Implementation in header:** [nuklear.h:24278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24278) · [LMX adapter: ui.lm2:3158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3158)
@@ -19984,7 +19984,7 @@ NK_API void nk_value_color_byte ( struct nk_context * , const char * prefix , st
 **Call shape [`nk_value_color_byte`](../ui.lm2#L4195):**
 
 ```lm2
-ui\nuklear\nk_value_color_byte(input_arg1 input_prefix input_arg3)
+ui.nuklear\nk_value_color_byte(input_arg1 input_prefix input_arg3)
 ```
 
 **Implementation in header:** [nuklear.h:24299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24299) · [LMX adapter: ui.lm2:4186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4186)
@@ -20014,7 +20014,7 @@ NK_API void nk_value_color_float ( struct nk_context * , const char * prefix , s
 **Call shape [`nk_value_color_float`](../ui.lm2#L4203):**
 
 ```lm2
-ui\nuklear\nk_value_color_float(input_arg1 input_prefix input_arg3)
+ui.nuklear\nk_value_color_float(input_arg1 input_prefix input_arg3)
 ```
 
 **Implementation in header:** [nuklear.h:24304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24304) · [LMX adapter: ui.lm2:4186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4186)
@@ -20044,7 +20044,7 @@ NK_API void nk_value_color_hex ( struct nk_context * , const char * prefix , str
 **Call shape [`nk_value_color_hex`](../ui.lm2#L4211):**
 
 ```lm2
-ui\nuklear\nk_value_color_hex(input_arg1 input_prefix input_arg3)
+ui.nuklear\nk_value_color_hex(input_arg1 input_prefix input_arg3)
 ```
 
 **Implementation in header:** [nuklear.h:24311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24311) · [LMX adapter: ui.lm2:4186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4186)
@@ -20074,7 +20074,7 @@ NK_API void nk_value_float ( struct nk_context * , const char * prefix , float )
 **Call shape [`nk_value_float`](../ui.lm2#L3096):**
 
 ```lm2
-ui\nuklear\nk_value_float(input_arg1 input_prefix input_arg3)
+ui.nuklear\nk_value_float(input_arg1 input_prefix input_arg3)
 ```
 
 **Implementation in header:** [nuklear.h:24293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24293) · [LMX adapter: ui.lm2:3087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3087)
@@ -20104,7 +20104,7 @@ NK_API void nk_value_int ( struct nk_context * , const char * prefix , int )
 **Call shape [`nk_value_int`](../ui.lm2#L3175):**
 
 ```lm2
-ui\nuklear\nk_value_int(input_arg1 input_prefix input_arg3)
+ui.nuklear\nk_value_int(input_arg1 input_prefix input_arg3)
 ```
 
 **Implementation in header:** [nuklear.h:24283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24283) · [LMX adapter: ui.lm2:3158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3158)
@@ -20134,7 +20134,7 @@ NK_API void nk_value_uint ( struct nk_context * , const char * prefix , unsigned
 **Call shape [`nk_value_uint`](../ui.lm2#L4388):**
 
 ```lm2
-ui\nuklear\nk_value_uint(input_arg1 input_prefix input_arg3)
+ui.nuklear\nk_value_uint(input_arg1 input_prefix input_arg3)
 ```
 
 **Implementation in header:** [nuklear.h:24288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24288) · [LMX adapter: ui.lm2:4379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4379)
@@ -20185,7 +20185,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_vec2`](../ui.lm2#L1160):**
 
 ```lm2
-ui\nuklear\nk_vec2(input_x input_y)
+ui.nuklear\nk_vec2(input_x input_y)
 ```
 
 **Implementation in header:** [nuklear.h:6792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-6792) · [LMX adapter: ui.lm2:1154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1154)
@@ -20216,7 +20216,7 @@ NK_API struct nk_vec2 nk_vec2i ( int x , int y )
 **Call shape [`nk_vec2i`](../ui.lm2#L1247):**
 
 ```lm2
-ui\nuklear\nk_vec2i(input_x input_y)
+ui.nuklear\nk_vec2i(input_x input_y)
 ```
 
 **Implementation in header:** [nuklear.h:6799](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-6799) · [LMX adapter: ui.lm2:1241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1241)
@@ -20246,7 +20246,7 @@ NK_API struct nk_vec2 nk_vec2iv ( const int * xy )
 **Call shape [`nk_vec2iv`](../ui.lm2#L1063):**
 
 ```lm2
-ui\nuklear\nk_vec2iv(input_xy)
+ui.nuklear\nk_vec2iv(input_xy)
 ```
 
 **Implementation in header:** [nuklear.h:6812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-6812) · [LMX adapter: ui.lm2:1058](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1058)
@@ -20276,7 +20276,7 @@ NK_API struct nk_vec2 nk_vec2v ( const float * xy )
 **Call shape [`nk_vec2v`](../ui.lm2#L1008):**
 
 ```lm2
-ui\nuklear\nk_vec2v(input_xy)
+ui.nuklear\nk_vec2v(input_xy)
 ```
 
 **Implementation in header:** [nuklear.h:6807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-6807) · [LMX adapter: ui.lm2:1003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1003)
@@ -20327,7 +20327,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_widget`](../ui.lm2#L7072):**
 
 ```lm2
-ui\nuklear\nk_widget(input_arg1 input_arg2)
+ui.nuklear\nk_widget(input_arg1 input_arg2)
 ```
 
 **Implementation in header:** [nuklear.h:23846](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23846) · [LMX adapter: ui.lm2:7064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7064)
@@ -20377,7 +20377,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_widget_bounds`](../ui.lm2#L7617):**
 
 ```lm2
-ui\nuklear\nk_widget_bounds(input_arg1)
+ui.nuklear\nk_widget_bounds(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:23718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23718) · [LMX adapter: ui.lm2:7611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7611)
@@ -20425,7 +20425,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_widget_disable_begin`](../ui.lm2#L8170):**
 
 ```lm2
-ui\nuklear\nk_widget_disable_begin(input_ctx)
+ui.nuklear\nk_widget_disable_begin(input_ctx)
 ```
 
 **Implementation in header:** [nuklear.h:23927](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23927) · [LMX adapter: ui.lm2:8151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8151)
@@ -20473,7 +20473,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_widget_disable_end`](../ui.lm2#L8175):**
 
 ```lm2
-ui\nuklear\nk_widget_disable_end(input_ctx)
+ui.nuklear\nk_widget_disable_end(input_ctx)
 ```
 
 **Implementation in header:** [nuklear.h:23991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23991) · [LMX adapter: ui.lm2:8151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8151)
@@ -20505,7 +20505,7 @@ NK_API nk_bool nk_widget_has_mouse_click_down ( const struct nk_context * , enum
 **Call shape [`nk_widget_has_mouse_click_down`](../ui.lm2#L1663):**
 
 ```lm2
-ui\nuklear\nk_widget_has_mouse_click_down(input_arg1 input_arg2 input_down)
+ui.nuklear\nk_widget_has_mouse_click_down(input_arg1 input_arg2 input_down)
 ```
 
 **Implementation in header:** [nuklear.h:23823](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23823) · [LMX adapter: ui.lm2:1653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1653)
@@ -20535,7 +20535,7 @@ NK_API float nk_widget_height ( const struct nk_context * )
 **Call shape [`nk_widget_height`](../ui.lm2#L7591):**
 
 ```lm2
-ui\nuklear\nk_widget_height(input_arg1)
+ui.nuklear\nk_widget_height(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:23765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23765) · [LMX adapter: ui.lm2:7585](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7585)
@@ -20565,7 +20565,7 @@ NK_API nk_bool nk_widget_is_hovered ( const struct nk_context * )
 **Call shape [`nk_widget_is_hovered`](../ui.lm2#L7607):**
 
 ```lm2
-ui\nuklear\nk_widget_is_hovered(input_arg1)
+ui.nuklear\nk_widget_is_hovered(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:23777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23777) · [LMX adapter: ui.lm2:7601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7601)
@@ -20596,7 +20596,7 @@ NK_API nk_bool nk_widget_is_mouse_clicked ( const struct nk_context * , enum nk_
 **Call shape [`nk_widget_is_mouse_clicked`](../ui.lm2#L1648):**
 
 ```lm2
-ui\nuklear\nk_widget_is_mouse_clicked(input_arg1 input_arg2)
+ui.nuklear\nk_widget_is_mouse_clicked(input_arg1 input_arg2)
 ```
 
 **Implementation in header:** [nuklear.h:23800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23800) · [LMX adapter: ui.lm2:1640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1640)
@@ -20626,7 +20626,7 @@ NK_API struct nk_vec2 nk_widget_position ( const struct nk_context * )
 **Call shape [`nk_widget_position`](../ui.lm2#L7627):**
 
 ```lm2
-ui\nuklear\nk_widget_position(input_arg1)
+ui.nuklear\nk_widget_position(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:23729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23729) · [LMX adapter: ui.lm2:7621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7621)
@@ -20656,7 +20656,7 @@ NK_API struct nk_vec2 nk_widget_size ( const struct nk_context * )
 **Call shape [`nk_widget_size`](../ui.lm2#L7633):**
 
 ```lm2
-ui\nuklear\nk_widget_size(input_arg1)
+ui.nuklear\nk_widget_size(input_arg1)
 ```
 
 **Implementation in header:** [nuklear.h:23741](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23741) · [LMX adapter: ui.lm2:7621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7621)
@@ -20686,7 +20686,7 @@ NK_API float nk_widget_width ( const struct nk_context * )
 **Call shape [`nk_widget_width`](../ui.lm2#L7597):**
 
 ```lm2
-ui\nuklear\nk_widget_width(input_arg1)
+ui.nuklear\nk_widget_width(input_arg1)
 ```
 
 <a id="worked-capi_a690eca7f174f7ec"></a>
@@ -20696,7 +20696,7 @@ Measure how far the result of `nk_widget_width` lies from `reference`.
 
 ```lm2
 float:
-    observed := ui\nuklear\nk_widget_width(inputStructNkContext1)
+    observed := ui.nuklear\nk_widget_width(inputStructNkContext1)
     difference := observed - reference
 ```
 
@@ -20730,7 +20730,7 @@ NK_API void nk_window_close ( struct nk_context * ctx , const char * name )
 **Call shape [`nk_window_close`](../ui.lm2#L2833):**
 
 ```lm2
-ui\nuklear\nk_window_close(input_ctx input_name)
+ui.nuklear\nk_window_close(input_ctx input_name)
 ```
 
 <details>
@@ -20770,7 +20770,7 @@ NK_API void nk_window_collapse ( struct nk_context * ctx , const char * name , e
 **Call shape [`nk_window_collapse`](../ui.lm2#L2985):**
 
 ```lm2
-ui\nuklear\nk_window_collapse(input_ctx input_name input_state)
+ui.nuklear\nk_window_collapse(input_ctx input_name input_state)
 ```
 
 <details>
@@ -20811,7 +20811,7 @@ NK_API void nk_window_collapse_if ( struct nk_context * ctx , const char * name 
 **Call shape [`nk_window_collapse_if`](../ui.lm2#L3002):**
 
 ```lm2
-ui\nuklear\nk_window_collapse_if(input_ctx input_name input_state input_cond)
+ui.nuklear\nk_window_collapse_if(input_ctx input_name input_state input_cond)
 ```
 
 <details>
@@ -20853,7 +20853,7 @@ no window with the given name was found
 **Call shape [`nk_window_find`](../ui.lm2#L1635):**
 
 ```lm2
-ui\nuklear\nk_window_find(input_ctx input_name)
+ui.nuklear\nk_window_find(input_ctx input_name)
 ```
 
 <details>
@@ -20919,7 +20919,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_window_get_bounds`](../ui.lm2#L7743):**
 
 ```lm2
-ui\nuklear\nk_window_get_bounds(input_ctx)
+ui.nuklear\nk_window_get_bounds(input_ctx)
 ```
 
 <details>
@@ -20987,7 +20987,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_window_get_canvas`](../ui.lm2#L7702):**
 
 ```lm2
-ui\nuklear\nk_window_get_canvas(input_ctx)
+ui.nuklear\nk_window_get_canvas(input_ctx)
 ```
 
 <a id="worked-capi_11c04f70d2b9ff7c"></a>
@@ -20996,7 +20996,7 @@ ui\nuklear\nk_window_get_canvas(input_ctx)
 Save the address returned by `nk_window_get_canvas` and check it before accessing the data.
 
 ```lm2
-address :@ui\nuklear\struct_nk_command_buffer ui\nuklear\nk_window_get_canvas(ctx)
+address :@ui.nuklear\struct_nk_command_buffer ui.nuklear\nk_window_get_canvas(ctx)
 hasAddress :int (address != 0)
 ```
 
@@ -21070,7 +21070,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_window_get_content_region`](../ui.lm2#L7752):**
 
 ```lm2
-ui\nuklear\nk_window_get_content_region(input_ctx)
+ui.nuklear\nk_window_get_content_region(input_ctx)
 ```
 
 <details>
@@ -21120,7 +21120,7 @@ of the visible space inside the current window
 **Call shape [`nk_window_get_content_region_max`](../ui.lm2#L7765):**
 
 ```lm2
-ui\nuklear\nk_window_get_content_region_max(input_ctx)
+ui.nuklear\nk_window_get_content_region_max(input_ctx)
 ```
 
 <details>
@@ -21167,7 +21167,7 @@ space inside the currently processed window.
 **Call shape [`nk_window_get_content_region_min`](../ui.lm2#L7775):**
 
 ```lm2
-ui\nuklear\nk_window_get_content_region_min(input_ctx)
+ui.nuklear\nk_window_get_content_region_min(input_ctx)
 ```
 
 <details>
@@ -21216,7 +21216,7 @@ currently processed window
 **Call shape [`nk_window_get_content_region_size`](../ui.lm2#L7783):**
 
 ```lm2
-ui\nuklear\nk_window_get_content_region_size(input_ctx)
+ui.nuklear\nk_window_get_content_region_size(input_ctx)
 ```
 
 <details>
@@ -21264,7 +21264,7 @@ the current window height
 **Call shape [`nk_window_get_height`](../ui.lm2#L7644):**
 
 ```lm2
-ui\nuklear\nk_window_get_height(input_ctx)
+ui.nuklear\nk_window_get_height(input_ctx)
 ```
 
 <details>
@@ -21332,7 +21332,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_window_get_panel`](../ui.lm2#L7714):**
 
 ```lm2
-ui\nuklear\nk_window_get_panel(input_ctx)
+ui.nuklear\nk_window_get_panel(input_ctx)
 ```
 
 <details>
@@ -21382,7 +21382,7 @@ a `nk_vec2` struct with window upper left position
 **Call shape [`nk_window_get_position`](../ui.lm2#L7790):**
 
 ```lm2
-ui\nuklear\nk_window_get_position(input_ctx)
+ui.nuklear\nk_window_get_position(input_ctx)
 ```
 
 <details>
@@ -21428,7 +21428,7 @@ NK_API void nk_window_get_scroll ( const struct nk_context * ctx , nk_uint * off
 **Call shape [`nk_window_get_scroll`](../ui.lm2#L1732):**
 
 ```lm2
-ui\nuklear\nk_window_get_scroll(input_ctx input_offset_x input_offset_y)
+ui.nuklear\nk_window_get_scroll(input_ctx input_offset_x input_offset_y)
 ```
 
 <details>
@@ -21476,7 +21476,7 @@ a `nk_vec2` struct with window width and height
 **Call shape [`nk_window_get_size`](../ui.lm2#L7798):**
 
 ```lm2
-ui\nuklear\nk_window_get_size(input_ctx)
+ui.nuklear\nk_window_get_size(input_ctx)
 ```
 
 <a id="worked-capi_101be88a5c4fdcf0"></a>
@@ -21486,10 +21486,10 @@ Collect the inputs of `nk_window_get_size` in one method description.
 
 ```lm2
 ReadNkWindowGetSize:
-    const: ctx :@ui\nuklear\struct_nk_context
-    return: ui\nuklear\struct_nk_vec2
+    const: ctx :@ui.nuklear\struct_nk_context
+    return: ui.nuklear\struct_nk_vec2
     run:
-        return: ui\nuklear\nk_window_get_size(ctx)
+        return: ui.nuklear\nk_window_get_size(ctx)
 ```
 
 Calling `run` yields a `struct_nk_vec2` value that another method of the same input type can receive.
@@ -21539,7 +21539,7 @@ the current window width
 **Call shape [`nk_window_get_width`](../ui.lm2#L7651):**
 
 ```lm2
-ui\nuklear\nk_window_get_width(input_ctx)
+ui.nuklear\nk_window_get_width(input_ctx)
 ```
 
 <a id="worked-capi_7bec1053f7d2c881"></a>
@@ -21548,7 +21548,7 @@ ui\nuklear\nk_window_get_width(input_ctx)
 Measure how far the result of `nk_window_get_width` lies from `reference`.
 
 ```lm2
-float: observed := ui\nuklear\nk_window_get_width(ctx), difference := observed - reference
+float: observed := ui.nuklear\nk_window_get_width(ctx), difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -21597,7 +21597,7 @@ NK_API nk_bool nk_window_has_focus ( const struct nk_context * ctx )
 **Call shape [`nk_window_has_focus`](../ui.lm2#L7674):**
 
 ```lm2
-ui\nuklear\nk_window_has_focus(input_ctx)
+ui.nuklear\nk_window_has_focus(input_ctx)
 ```
 
 <details>
@@ -21644,7 +21644,7 @@ NK_API nk_bool nk_window_is_active ( const struct nk_context * ctx , const char 
 **Call shape [`nk_window_is_active`](../ui.lm2#L1588):**
 
 ```lm2
-ui\nuklear\nk_window_is_active(input_ctx input_name)
+ui.nuklear\nk_window_is_active(input_ctx input_name)
 ```
 
 <details>
@@ -21691,7 +21691,7 @@ Parameter   | Description
 **Call shape [`nk_window_is_any_hovered`](../ui.lm2#L7683):**
 
 ```lm2
-ui\nuklear\nk_window_is_any_hovered(input_ctx)
+ui.nuklear\nk_window_is_any_hovered(input_ctx)
 ```
 
 **Implementation in header:** [nuklear.h:21223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21223) · [LMX adapter: ui.lm2:7655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7655)
@@ -21746,7 +21746,7 @@ The application supplies `nk_context`, processes input and renders each frame fr
 **Call shape [`nk_window_is_closed`](../ui.lm2#L1599):**
 
 ```lm2
-ui\nuklear\nk_window_is_closed(input_ctx input_name)
+ui.nuklear\nk_window_is_closed(input_ctx input_name)
 ```
 
 <a id="worked-capi_76a3eaa3ba1ebda7"></a>
@@ -21756,7 +21756,7 @@ Record the answer from `nk_window_is_closed` and count true results.
 
 ```lm2
 matches :int 0
-flag :ui\nuklear\nk_bool ui\nuklear\nk_window_is_closed(ctx name)
+flag :ui.nuklear\nk_bool ui.nuklear\nk_window_is_closed(ctx name)
 if: flag
     matches += 1
 ```
@@ -21801,7 +21801,7 @@ found or is not minimized
 **Call shape [`nk_window_is_collapsed`](../ui.lm2#L1610):**
 
 ```lm2
-ui\nuklear\nk_window_is_collapsed(input_ctx input_name)
+ui.nuklear\nk_window_is_collapsed(input_ctx input_name)
 ```
 
 **Implementation in header:** [nuklear.h:21257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21257) · [LMX adapter: ui.lm2:1578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1578)
@@ -21841,7 +21841,7 @@ Parameter   | Description
 **Call shape [`nk_window_is_hidden`](../ui.lm2#L1621):**
 
 ```lm2
-ui\nuklear\nk_window_is_hidden(input_ctx input_name)
+ui.nuklear\nk_window_is_hidden(input_ctx input_name)
 ```
 
 **Implementation in header:** [nuklear.h:21287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21287) · [LMX adapter: ui.lm2:1578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1578)
@@ -21873,7 +21873,7 @@ NK_API nk_bool nk_window_is_hovered ( const struct nk_context * ctx )
 **Call shape [`nk_window_is_hovered`](../ui.lm2#L7690):**
 
 ```lm2
-ui\nuklear\nk_window_is_hovered(input_ctx)
+ui.nuklear\nk_window_is_hovered(input_ctx)
 ```
 
 <details>
@@ -21919,7 +21919,7 @@ NK_API void nk_window_set_bounds ( struct nk_context * ctx , const char * name ,
 **Call shape [`nk_window_set_bounds`](../ui.lm2#L4274):**
 
 ```lm2
-ui\nuklear\nk_window_set_bounds(input_ctx input_name input_bounds)
+ui.nuklear\nk_window_set_bounds(input_ctx input_name input_bounds)
 ```
 
 <details>
@@ -21958,7 +21958,7 @@ NK_API void nk_window_set_focus ( struct nk_context * ctx , const char * name )
 **Call shape [`nk_window_set_focus`](../ui.lm2#L2841):**
 
 ```lm2
-ui\nuklear\nk_window_set_focus(input_ctx input_name)
+ui.nuklear\nk_window_set_focus(input_ctx input_name)
 ```
 
 <a id="worked-capi_8ffda1c85d951b9d"></a>
@@ -21968,7 +21968,7 @@ Call `nk_window_set_focus` only after a settings change.
 
 ```lm2
 if: settingsChanged
-    ui\nuklear\nk_window_set_focus(ctx name)
+    ui.nuklear\nk_window_set_focus(ctx name)
     settingsChanged := 0
 ```
 
@@ -22011,7 +22011,7 @@ NK_API void nk_window_set_position ( struct nk_context * ctx , const char * name
 **Call shape [`nk_window_set_position`](../ui.lm2#L4360):**
 
 ```lm2
-ui\nuklear\nk_window_set_position(input_ctx input_name input_pos)
+ui.nuklear\nk_window_set_position(input_ctx input_name input_pos)
 ```
 
 <details>
@@ -22051,7 +22051,7 @@ NK_API void nk_window_set_scroll ( struct nk_context * ctx , nk_uint offset_x , 
 **Call shape [`nk_window_set_scroll`](../ui.lm2#L5585):**
 
 ```lm2
-ui\nuklear\nk_window_set_scroll(input_ctx input_offset_x input_offset_y)
+ui.nuklear\nk_window_set_scroll(input_ctx input_offset_x input_offset_y)
 ```
 
 <details>
@@ -22097,7 +22097,7 @@ NK_API void nk_window_set_size ( struct nk_context * ctx , const char * name , s
 **Call shape [`nk_window_set_size`](../ui.lm2#L4374):**
 
 ```lm2
-ui\nuklear\nk_window_set_size(input_ctx input_name input_size)
+ui.nuklear\nk_window_set_size(input_ctx input_name input_size)
 ```
 
 <details>
@@ -22137,7 +22137,7 @@ NK_API void nk_window_show ( struct nk_context * ctx , const char * name , enum 
 **Call shape [`nk_window_show`](../ui.lm2#L3017):**
 
 ```lm2
-ui\nuklear\nk_window_show(input_ctx input_name input_state)
+ui.nuklear\nk_window_show(input_ctx input_name input_state)
 ```
 
 <details>
@@ -22178,7 +22178,7 @@ NK_API void nk_window_show_if ( struct nk_context * ctx , const char * name , en
 **Call shape [`nk_window_show_if`](../ui.lm2#L3034):**
 
 ```lm2
-ui\nuklear\nk_window_show_if(input_ctx input_name input_state input_cond)
+ui.nuklear\nk_window_show_if(input_ctx input_name input_state input_cond)
 ```
 
 <details>

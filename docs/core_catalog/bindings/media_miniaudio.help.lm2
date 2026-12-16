@@ -36,8 +36,8 @@ C99Help_media_miniaudio:
     ---
     Fixture:
         entry :[]char "capi_9a2f8cee60c4d8f0"
-        adapter :[]char "audio\\ma_volume_db_to_linear"
-        call :[]char "audio\\ma_volume_db_to_linear"
+        adapter :[]char "audio.ma_volume_db_to_linear"
+        call :[]char "audio.ma_volume_db_to_linear"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "gain"
@@ -49,7 +49,7 @@ C99Help_media_miniaudio:
             gain :float
             return: float
             run:
-                return: audio\ma_volume_db_to_linear(gain)
+                return: audio.ma_volume_db_to_linear(gain)
     ---
     Tests:
         file :[]char "media_miniaudio.help.lm2"

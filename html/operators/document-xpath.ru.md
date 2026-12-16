@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `document\xpath`.
+Группа: `document.xpath`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -29,7 +29,7 @@ XPath вычисляется относительно контекста док�
 | `ctxt`, `ctx`, `node` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `str`, `comp`, `res`, `node` | Текст выражения или скомпилированная форма и место результата. Node/here/origin задают узлы контекста XPath/XPointer. |
 
-- [`document\xpath\xmlXPathCompile`](../../docs/core_catalog/bindings/document.lm2#L123155)
+- [`document.xpath\xmlXPathCompile`](../../docs/core_catalog/bindings/document.lm2#L123155)
 
   Отдельные точки входа для компиляции/оценки.
 
@@ -39,7 +39,7 @@ XPath вычисляется относительно контекста док�
   **Форма вызова [`xmlXPathCompile`](../../docs/core_catalog/bindings/document.lm2#L123155):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCompile(input_str)
+  document.xpath\libxml2\xmlXPathCompile(input_str)
   ```
 
   <details>
@@ -59,7 +59,7 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathCompiledEval`](../../docs/core_catalog/bindings/document.lm2#L122402)
+- [`document.xpath\xmlXPathCompiledEval`](../../docs/core_catalog/bindings/document.lm2#L122402)
 
   Оцените предварительно скомпилированное выражение XPath в данном context.
 
@@ -69,7 +69,7 @@ XPath вычисляется относительно контекста док�
   **Форма вызова [`xmlXPathCompiledEval`](../../docs/core_catalog/bindings/document.lm2#L122402):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCompiledEval(input_comp input_ctx)
+  document.xpath\libxml2\xmlXPathCompiledEval(input_comp input_ctx)
   ```
 
   **Реализация C:** [xpath.c:11969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-11969)
@@ -82,7 +82,7 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathCompiledEvalToBoolean`](../../docs/core_catalog/bindings/document.lm2#L122415)
+- [`document.xpath\xmlXPathCompiledEvalToBoolean`](../../docs/core_catalog/bindings/document.lm2#L122415)
 
   Применяет function XPath boolean() к результату данного скомпилированного выражения.
 
@@ -91,7 +91,7 @@ XPath вычисляется относительно контекста док�
   **Форма вызова [`xmlXPathCompiledEvalToBoolean`](../../docs/core_catalog/bindings/document.lm2#L122415):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCompiledEvalToBoolean(input_comp input_ctxt)
+  document.xpath\libxml2\xmlXPathCompiledEvalToBoolean(input_comp input_ctxt)
   ```
 
   **Реализация C:** [xpath.c:11987](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-11987)
@@ -104,7 +104,7 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathCtxtCompile`](../../docs/core_catalog/bindings/document.lm2#L122486)
+- [`document.xpath\xmlXPathCtxtCompile`](../../docs/core_catalog/bindings/document.lm2#L122486)
 
   Скомпилируйте выражение XPath
 
@@ -114,7 +114,7 @@ XPath вычисляется относительно контекста док�
   **Форма вызова [`xmlXPathCtxtCompile`](../../docs/core_catalog/bindings/document.lm2#L122486):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCtxtCompile(input_ctxt input_str)
+  document.xpath\libxml2\xmlXPathCtxtCompile(input_ctxt input_str)
   ```
 
   **Реализация C:** [xpath.c:11822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-11822)
@@ -127,7 +127,7 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathEval`](../../docs/core_catalog/bindings/document.lm2#L122219)
+- [`document.xpath\xmlXPathEval`](../../docs/core_catalog/bindings/document.lm2#L122219)
 
   Оцените путь к местоположению XPath в данном context.
 
@@ -137,7 +137,7 @@ XPath вычисляется относительно контекста док�
   **Форма вызова [`xmlXPathEval`](../../docs/core_catalog/bindings/document.lm2#L122219):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathEval(input_str input_ctx)
+  document.xpath\libxml2\xmlXPathEval(input_str input_ctx)
   ```
 
   **Реализация C:** [xpath.c:12060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-12060)
@@ -150,14 +150,14 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathEvalExpr`](../../docs/core_catalog/bindings/document.lm2#L123606)
+- [`document.xpath\xmlXPathEvalExpr`](../../docs/core_catalog/bindings/document.lm2#L123606)
 
   Разберите и оцените выражение XPath в заданном context, а затем поместите результат в stack context.
 
   **Форма вызова [`xmlXPathEvalExpr`](../../docs/core_catalog/bindings/document.lm2#L123606):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathEvalExpr(input_ctxt)
+  document.xpath\libxml2\xmlXPathEvalExpr(input_ctxt)
   ```
 
   <details>
@@ -177,7 +177,7 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathEvalExpression`](../../docs/core_catalog/bindings/document.lm2#L122232)
+- [`document.xpath\xmlXPathEvalExpression`](../../docs/core_catalog/bindings/document.lm2#L122232)
 
   Псевдоним #xmlXPathEval.
 
@@ -187,7 +187,7 @@ XPath вычисляется относительно контекста док�
   **Форма вызова [`xmlXPathEvalExpression`](../../docs/core_catalog/bindings/document.lm2#L122232):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathEvalExpression(input_str input_ctxt)
+  document.xpath\libxml2\xmlXPathEvalExpression(input_str input_ctxt)
   ```
 
   **Реализация C:** [xpath.c:12137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-12137)
@@ -200,7 +200,7 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathEvalPredicate`](../../docs/core_catalog/bindings/document.lm2#L122612)
+- [`document.xpath\xmlXPathEvalPredicate`](../../docs/core_catalog/bindings/document.lm2#L122612)
 
   Оцените результат предиката для текущего узла. PredicateExpr оценивается путем вычисления выражения Expr и преобразования результата в boolean значение. Если результатом является число, результат будет преобразован в true, если число равно положению узла context в списке узлов context (как возвращается function позиции), и будет преобразован в false в противном случае; если результат не является числом, то результат будет преобразован, как при вызове boolean function.
 
@@ -209,7 +209,7 @@ XPath вычисляется относительно контекста док�
   **Форма вызова [`xmlXPathEvalPredicate`](../../docs/core_catalog/bindings/document.lm2#L122612):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathEvalPredicate(input_ctxt input_res)
+  document.xpath\libxml2\xmlXPathEvalPredicate(input_ctxt input_res)
   ```
 
   **Реализация C:** [xpath.c:11589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-11589)
@@ -222,7 +222,7 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathEvaluatePredicateResult`](../../docs/core_catalog/bindings/document.lm2#L123074)
+- [`document.xpath\xmlXPathEvaluatePredicateResult`](../../docs/core_catalog/bindings/document.lm2#L123074)
 
   Оцените результат предиката для текущего узла. PredicateExpr оценивается путем вычисления выражения Expr и преобразования результата в boolean значение. Если результатом является число, результат будет преобразован в true, если число равно положению узла context в списке узлов context (как возвращается function позиции), и будет преобразован в false в противном случае; если результат не является числом, то результат будет преобразован, как при вызове boolean function.
 
@@ -231,7 +231,7 @@ XPath вычисляется относительно контекста док�
   **Форма вызова [`xmlXPathEvaluatePredicateResult`](../../docs/core_catalog/bindings/document.lm2#L123074):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathEvaluatePredicateResult(input_ctxt input_res)
+  document.xpath\libxml2\xmlXPathEvaluatePredicateResult(input_ctxt input_res)
   ```
 
   **Реализация C:** [xpath.c:11625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-11625)
@@ -244,14 +244,14 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathFreeParserContext`](../../docs/core_catalog/bindings/document.lm2#L123721)
+- [`document.xpath\xmlXPathFreeParserContext`](../../docs/core_catalog/bindings/document.lm2#L123721)
 
   Освободите xmlXPathParserContext
 
   **Форма вызова [`xmlXPathFreeParserContext`](../../docs/core_catalog/bindings/document.lm2#L123721):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathFreeParserContext(input_ctxt)
+  document.xpath\libxml2\xmlXPathFreeParserContext(input_ctxt)
   ```
 
   **Реализация C:** [xpath.c:4879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4879)
@@ -264,7 +264,7 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathNewParserContext`](../../docs/core_catalog/bindings/document.lm2#L122245)
+- [`document.xpath\xmlXPathNewParserContext`](../../docs/core_catalog/bindings/document.lm2#L122245)
 
   Утилиты для расширения XPath.
 
@@ -273,7 +273,7 @@ XPath вычисляется относительно контекста док�
   **Форма вызова [`xmlXPathNewParserContext`](../../docs/core_catalog/bindings/document.lm2#L122245):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNewParserContext(input_str input_ctxt)
+  document.xpath\libxml2\xmlXPathNewParserContext(input_str input_ctxt)
   ```
 
   <details>
@@ -293,7 +293,7 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathNodeEval`](../../docs/core_catalog/bindings/document.lm2#L122374)
+- [`document.xpath\xmlXPathNodeEval`](../../docs/core_catalog/bindings/document.lm2#L122374)
 
   Оцените путь к местоположению XPath в данном context. Узел 'node' установлен как узел context. Узел context не восстанавливается.
 
@@ -303,7 +303,7 @@ XPath вычисляется относительно контекста док�
   **Форма вызова [`xmlXPathNodeEval`](../../docs/core_catalog/bindings/document.lm2#L122374):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeEval(input_node input_str input_ctx)
+  document.xpath\libxml2\xmlXPathNodeEval(input_node input_str input_ctx)
   ```
 
   **Реализация C:** [xpath.c:12120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-12120)
@@ -316,7 +316,7 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathParseNCName`](../../docs/core_catalog/bindings/document.lm2#L123664)
+- [`document.xpath\xmlXPathParseNCName`](../../docs/core_catalog/bindings/document.lm2#L123664)
 
   Разберите неколонизированное имя XML.
 
@@ -325,7 +325,7 @@ XPath вычисляется относительно контекста док�
   **Форма вызова [`xmlXPathParseNCName`](../../docs/core_catalog/bindings/document.lm2#L123664):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathParseNCName(input_ctxt)
+  document.xpath\libxml2\xmlXPathParseNCName(input_ctxt)
   ```
 
   **Реализация C:** [xpath.c:8147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-8147)
@@ -338,7 +338,7 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathParseName`](../../docs/core_catalog/bindings/document.lm2#L123671)
+- [`document.xpath\xmlXPathParseName`](../../docs/core_catalog/bindings/document.lm2#L123671)
 
   проанализировать имя XML
 
@@ -347,7 +347,7 @@ XPath вычисляется относительно контекста док�
   **Форма вызова [`xmlXPathParseName`](../../docs/core_catalog/bindings/document.lm2#L123671):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathParseName(input_ctxt)
+  document.xpath\libxml2\xmlXPathParseName(input_ctxt)
   ```
 
   **Реализация C:** [xpath.c:8199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-8199)
@@ -360,7 +360,7 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathStringEvalNumber`](../../docs/core_catalog/bindings/document.lm2#L123144)
+- [`document.xpath\xmlXPathStringEvalNumber`](../../docs/core_catalog/bindings/document.lm2#L123144)
 
   Существующие function.
 
@@ -369,7 +369,7 @@ XPath вычисляется относительно контекста док�
   **Форма вызова [`xmlXPathStringEvalNumber`](../../docs/core_catalog/bindings/document.lm2#L123144):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathStringEvalNumber(input_str)
+  document.xpath\libxml2\xmlXPathStringEvalNumber(input_str)
   ```
 
   <a id="worked-capi_e6d7391c12d93fb8"></a>
@@ -379,7 +379,7 @@ XPath вычисляется относительно контекста док�
 
   ```lm2
   double:
-      observed := document\xpath\libxml2\xmlXPathStringEvalNumber(str)
+      observed := document.xpath\libxml2\xmlXPathStringEvalNumber(str)
       difference := observed - reference
   ```
 
@@ -417,7 +417,7 @@ XPath вычисляется относительно контекста док�
 | `cur`, `ctxt`, `node`, `ctx` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `val`, `ns`, `nodes`, `obj`, `nodes1`, `nodes2`, `node1`, `node2` | Набор узлов, отдельный узел или два набора для сравнения/объединения. Namespace-узлы сохраняют связь с тем элементом, которому они принадлежат. |
 
-- [`document\xpath\xmlXPathCastNodeSetToBoolean`](../../docs/core_catalog/bindings/document.lm2#L123399)
+- [`document.xpath\xmlXPathCastNodeSetToBoolean`](../../docs/core_catalog/bindings/document.lm2#L123399)
 
   Преобразует набор узлов в его boolean значение
 
@@ -426,7 +426,7 @@ XPath вычисляется относительно контекста док�
   **Форма вызова [`xmlXPathCastNodeSetToBoolean`](../../docs/core_catalog/bindings/document.lm2#L123399):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastNodeSetToBoolean(input_ns)
+  document.xpath\libxml2\xmlXPathCastNodeSetToBoolean(input_ns)
   ```
 
   **Реализация C:** [xpath.c:4643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4643)
@@ -439,7 +439,7 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathCastNodeSetToNumber`](../../docs/core_catalog/bindings/document.lm2#L123388)
+- [`document.xpath\xmlXPathCastNodeSetToNumber`](../../docs/core_catalog/bindings/document.lm2#L123388)
 
   Преобразует набор узлов в его числовое значение
 
@@ -448,7 +448,7 @@ XPath вычисляется относительно контекста док�
   **Форма вызова [`xmlXPathCastNodeSetToNumber`](../../docs/core_catalog/bindings/document.lm2#L123388):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastNodeSetToNumber(input_ns)
+  document.xpath\libxml2\xmlXPathCastNodeSetToNumber(input_ns)
   ```
 
   **Реализация C:** [xpath.c:4567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4567)
@@ -461,7 +461,7 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathCastNodeSetToString`](../../docs/core_catalog/bindings/document.lm2#L123410)
+- [`document.xpath\xmlXPathCastNodeSetToString`](../../docs/core_catalog/bindings/document.lm2#L123410)
 
   Преобразует набор узлов в его строковое значение.
 
@@ -470,7 +470,7 @@ XPath вычисляется относительно контекста док�
   **Форма вызова [`xmlXPathCastNodeSetToString`](../../docs/core_catalog/bindings/document.lm2#L123410):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastNodeSetToString(input_ns)
+  document.xpath\libxml2\xmlXPathCastNodeSetToString(input_ns)
   ```
 
   **Реализация C:** [xpath.c:4414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4414)
@@ -483,7 +483,7 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathCastNodeToNumber`](../../docs/core_catalog/bindings/document.lm2#L123247)
+- [`document.xpath\xmlXPathCastNodeToNumber`](../../docs/core_catalog/bindings/document.lm2#L123247)
 
   Преобразует узел в его числовое значение
 
@@ -492,7 +492,7 @@ XPath вычисляется относительно контекста док�
   **Форма вызова [`xmlXPathCastNodeToNumber`](../../docs/core_catalog/bindings/document.lm2#L123247):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastNodeToNumber(input_node)
+  document.xpath\libxml2\xmlXPathCastNodeToNumber(input_node)
   ```
 
   <a id="worked-capi_a106e1bdb5922f71"></a>
@@ -502,7 +502,7 @@ XPath вычисляется относительно контекста док�
 
   ```lm2
   double:
-      observed := document\xpath\libxml2\xmlXPathCastNodeToNumber(givenNode)
+      observed := document.xpath\libxml2\xmlXPathCastNodeToNumber(givenNode)
       difference := observed - reference
   ```
 
@@ -518,7 +518,7 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathCastNodeToString`](../../docs/core_catalog/bindings/document.lm2#L123258)
+- [`document.xpath\xmlXPathCastNodeToString`](../../docs/core_catalog/bindings/document.lm2#L123258)
 
   Преобразует узел в его строковое значение.
 
@@ -527,7 +527,7 @@ XPath вычисляется относительно контекста док�
   **Форма вызова [`xmlXPathCastNodeToString`](../../docs/core_catalog/bindings/document.lm2#L123258):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastNodeToString(input_node)
+  document.xpath\libxml2\xmlXPathCastNodeToString(input_node)
   ```
 
   **Реализация C:** [xpath.c:4403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4403)
@@ -540,7 +540,7 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathCmpNodes`](../../docs/core_catalog/bindings/document.lm2#L123236)
+- [`document.xpath\xmlXPathCmpNodes`](../../docs/core_catalog/bindings/document.lm2#L123236)
 
   Сравните два узла по порядку документов
 
@@ -549,7 +549,7 @@ XPath вычисляется относительно контекста док�
   **Форма вызова [`xmlXPathCmpNodes`](../../docs/core_catalog/bindings/document.lm2#L123236):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCmpNodes(input_node1 input_node2)
+  document.xpath\libxml2\xmlXPathCmpNodes(input_node1 input_node2)
   ```
 
   **Реализация C:** [xpath.c:2410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2410)
@@ -562,14 +562,14 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathFreeNodeSet`](../../docs/core_catalog/bindings/document.lm2#L123419)
+- [`document.xpath\xmlXPathFreeNodeSet`](../../docs/core_catalog/bindings/document.lm2#L123419)
 
   Освободите соединение NodeSet (а не сами узлы!).
 
   **Форма вызова [`xmlXPathFreeNodeSet`](../../docs/core_catalog/bindings/document.lm2#L123419):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathFreeNodeSet(input_obj)
+  document.xpath\libxml2\xmlXPathFreeNodeSet(input_obj)
   ```
 
   **Реализация C:** [xpath.c:3101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3101)
@@ -582,14 +582,14 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathFreeNodeSetList`](../../docs/core_catalog/bindings/document.lm2#L123523)
+- [`document.xpath\xmlXPathFreeNodeSetList`](../../docs/core_catalog/bindings/document.lm2#L123523)
 
   Освободите xmlXPathObject `obj` , но не освобождайте object в списке, вопреки #xmlXPathFreeObject.
 
   **Форма вызова [`xmlXPathFreeNodeSetList`](../../docs/core_catalog/bindings/document.lm2#L123523):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathFreeNodeSetList(input_obj)
+  document.xpath\libxml2\xmlXPathFreeNodeSetList(input_obj)
   ```
 
   **Реализация C:** [xpath.c:3288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3288)
@@ -602,7 +602,7 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathHasSameNodes`](../../docs/core_catalog/bindings/document.lm2#L123377)
+- [`document.xpath\xmlXPathHasSameNodes`](../../docs/core_catalog/bindings/document.lm2#L123377)
 
   Реализует EXSLT — устанавливает function «имеют одинаковые узлы»: boolean set:has-same-node(node-set, node-set)
 
@@ -611,7 +611,7 @@ XPath вычисляется относительно контекста док�
   **Форма вызова [`xmlXPathHasSameNodes`](../../docs/core_catalog/bindings/document.lm2#L123377):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathHasSameNodes(input_nodes1 input_nodes2)
+  document.xpath\libxml2\xmlXPathHasSameNodes(input_nodes1 input_nodes2)
   ```
 
   **Реализация C:** [xpath.c:3443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3443)
@@ -624,7 +624,7 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathIsNodeType`](../../docs/core_catalog/bindings/document.lm2#L123133)
+- [`document.xpath\xmlXPathIsNodeType`](../../docs/core_catalog/bindings/document.lm2#L123133)
 
   Имя задано как NodeType.
 
@@ -633,7 +633,7 @@ XPath вычисляется относительно контекста док�
   **Форма вызова [`xmlXPathIsNodeType`](../../docs/core_catalog/bindings/document.lm2#L123133):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathIsNodeType(input_name)
+  document.xpath\libxml2\xmlXPathIsNodeType(input_name)
   ```
 
   <details>
@@ -656,7 +656,7 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathNewNodeSet`](../../docs/core_catalog/bindings/document.lm2#L123280)
+- [`document.xpath\xmlXPathNewNodeSet`](../../docs/core_catalog/bindings/document.lm2#L123280)
 
   Создайте новый xmlXPathObject type NodeSet и инициализируйте его одним узлом `val`.
 
@@ -665,7 +665,7 @@ XPath вычисляется относительно контекста док�
   **Форма вызова [`xmlXPathNewNodeSet`](../../docs/core_catalog/bindings/document.lm2#L123280):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNewNodeSet(input_val)
+  document.xpath\libxml2\xmlXPathNewNodeSet(input_val)
   ```
 
   **Реализация C:** [xpath.c:3191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3191)
@@ -678,7 +678,7 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathNewNodeSetList`](../../docs/core_catalog/bindings/document.lm2#L123452)
+- [`document.xpath\xmlXPathNewNodeSetList`](../../docs/core_catalog/bindings/document.lm2#L123452)
 
   Создайте новый xmlXPathObject type NodeSet и инициализируйте его с помощью Nodeset `val`.
 
@@ -687,7 +687,7 @@ XPath вычисляется относительно контекста док�
   **Форма вызова [`xmlXPathNewNodeSetList`](../../docs/core_catalog/bindings/document.lm2#L123452):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNewNodeSetList(input_val)
+  document.xpath\libxml2\xmlXPathNewNodeSetList(input_val)
   ```
 
   **Реализация C:** [xpath.c:3236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3236)
@@ -700,7 +700,7 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathNextAncestor`](../../docs/core_catalog/bindings/document.lm2#L122945)
+- [`document.xpath\xmlXPathNextAncestor`](../../docs/core_catalog/bindings/document.lm2#L122945)
 
   function обхода для направления "ancestor": родительская ось содержит предков контекстного узла; предки узла context состоят из родителя узла context и родителя родительского узла и так далее; узлы упорядочены в обратном порядке документа; таким образом, родительским узлом является первый узел на оси, а родительским узлом является второй узел на оси.
 
@@ -709,7 +709,7 @@ XPath вычисляется относительно контекста док�
   **Форма вызова [`xmlXPathNextAncestor`](../../docs/core_catalog/bindings/document.lm2#L122945):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNextAncestor(input_ctxt input_cur)
+  document.xpath\libxml2\xmlXPathNextAncestor(input_ctxt input_cur)
   ```
 
   **Реализация C:** [xpath.c:6425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6425)
@@ -722,7 +722,7 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathNextAncestorOrSelf`](../../docs/core_catalog/bindings/document.lm2#L122955)
+- [`document.xpath\xmlXPathNextAncestorOrSelf`](../../docs/core_catalog/bindings/document.lm2#L122955)
 
   function обхода для направления "ancestor-or-self". Ось «предок-или-сам» содержит узел context и предков узла context в обратном порядке документа; таким образом, узел context является первым узлом на оси, а родительский узел узла context — вторым; родительский элемент здесь определяется так же, как и родительская ось.
 
@@ -731,7 +731,7 @@ XPath вычисляется относительно контекста док�
   **Форма вызова [`xmlXPathNextAncestorOrSelf`](../../docs/core_catalog/bindings/document.lm2#L122955):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNextAncestorOrSelf(input_ctxt input_cur)
+  document.xpath\libxml2\xmlXPathNextAncestorOrSelf(input_ctxt input_cur)
   ```
 
   **Реализация C:** [xpath.c:6541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6541)
@@ -744,7 +744,7 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathNextAttribute`](../../docs/core_catalog/bindings/document.lm2#L122963)
+- [`document.xpath\xmlXPathNextAttribute`](../../docs/core_catalog/bindings/document.lm2#L122963)
 
   function обхода для направления "attribute" TODO: поддержка DTD, унаследованных атрибутов по умолчанию.
 
@@ -753,7 +753,7 @@ XPath вычисляется относительно контекста док�
   **Форма вызова [`xmlXPathNextAttribute`](../../docs/core_catalog/bindings/document.lm2#L122963):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNextAttribute(input_ctxt input_cur)
+  document.xpath\libxml2\xmlXPathNextAttribute(input_ctxt input_cur)
   ```
 
   **Реализация C:** [xpath.c:6852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6852)
@@ -766,7 +766,7 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathNextChild`](../../docs/core_catalog/bindings/document.lm2#L122972)
+- [`document.xpath\xmlXPathNextChild`](../../docs/core_catalog/bindings/document.lm2#L122972)
 
   function обхода для направления "child" Дочерняя ось содержит дочерние элементы контекстного узла в порядке документа.
 
@@ -775,7 +775,7 @@ XPath вычисляется относительно контекста док�
   **Форма вызова [`xmlXPathNextChild`](../../docs/core_catalog/bindings/document.lm2#L122972):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNextChild(input_ctxt input_cur)
+  document.xpath\libxml2\xmlXPathNextChild(input_ctxt input_cur)
   ```
 
   **Реализация C:** [xpath.c:6154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6154)
@@ -788,7 +788,7 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathNextDescendant`](../../docs/core_catalog/bindings/document.lm2#L122981)
+- [`document.xpath\xmlXPathNextDescendant`](../../docs/core_catalog/bindings/document.lm2#L122981)
 
   function обхода для направления "descendant": ось потомков содержит потомков узла context в порядке документа; потомок — ребенок или ребенок ребенка и так далее.
 
@@ -797,7 +797,7 @@ XPath вычисляется относительно контекста док�
   **Форма вызова [`xmlXPathNextDescendant`](../../docs/core_catalog/bindings/document.lm2#L122981):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNextDescendant(input_ctxt input_cur)
+  document.xpath\libxml2\xmlXPathNextDescendant(input_ctxt input_cur)
   ```
 
   **Реализация C:** [xpath.c:6271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6271)
@@ -810,7 +810,7 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathNextDescendantOrSelf`](../../docs/core_catalog/bindings/document.lm2#L122991)
+- [`document.xpath\xmlXPathNextDescendantOrSelf`](../../docs/core_catalog/bindings/document.lm2#L122991)
 
   function обхода для направления "descendant-or-self": ось «потомок-или-сам» содержит узел context и потомков узла context в порядке документа; таким образом, узел context является первым узлом на оси, а первый дочерний узел узла context является вторым узлом на оси.
 
@@ -819,7 +819,7 @@ XPath вычисляется относительно контекста док�
   **Форма вызова [`xmlXPathNextDescendantOrSelf`](../../docs/core_catalog/bindings/document.lm2#L122991):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNextDescendantOrSelf(input_ctxt input_cur)
+  document.xpath\libxml2\xmlXPathNextDescendantOrSelf(input_ctxt input_cur)
   ```
 
   **Реализация C:** [xpath.c:6334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6334)
@@ -832,7 +832,7 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathNextFollowing`](../../docs/core_catalog/bindings/document.lm2#L123001)
+- [`document.xpath\xmlXPathNextFollowing`](../../docs/core_catalog/bindings/document.lm2#L123001)
 
   function обхода для направления "following" Следующая ось содержит все узлы в том же документе, что и узел context, которые находятся после узла context в порядке документа, исключая любых потомков и исключая узлы атрибутов и узлы namespace; узлы упорядочены в порядке документа
 
@@ -841,7 +841,7 @@ XPath вычисляется относительно контекста док�
   **Форма вызова [`xmlXPathNextFollowing`](../../docs/core_catalog/bindings/document.lm2#L123001):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNextFollowing(input_ctxt input_cur)
+  document.xpath\libxml2\xmlXPathNextFollowing(input_ctxt input_cur)
   ```
 
   **Реализация C:** [xpath.c:6622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6622)
@@ -854,7 +854,7 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathNextFollowingSibling`](../../docs/core_catalog/bindings/document.lm2#L123010)
+- [`document.xpath\xmlXPathNextFollowingSibling`](../../docs/core_catalog/bindings/document.lm2#L123010)
 
   function обхода для направления "following-sibling" Ось следующих одноуровневых элементов содержит следующие одноуровневые элементы контекстного узла в порядке документа.
 
@@ -863,7 +863,7 @@ XPath вычисляется относительно контекста док�
   **Форма вызова [`xmlXPathNextFollowingSibling`](../../docs/core_catalog/bindings/document.lm2#L123010):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNextFollowingSibling(input_ctxt input_cur)
+  document.xpath\libxml2\xmlXPathNextFollowingSibling(input_ctxt input_cur)
   ```
 
   **Реализация C:** [xpath.c:6558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6558)
@@ -876,7 +876,7 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathNextNamespace`](../../docs/core_catalog/bindings/document.lm2#L123020)
+- [`document.xpath\xmlXPathNextNamespace`](../../docs/core_catalog/bindings/document.lm2#L123020)
 
   function обхода для направления "namespace": ось namespace содержит узлы namespace контекстного узла; порядок узлов на этой оси определяется реализацией; ось будет пустой, если узел context не является элементом
 
@@ -885,7 +885,7 @@ XPath вычисляется относительно контекста док�
   **Форма вызова [`xmlXPathNextNamespace`](../../docs/core_catalog/bindings/document.lm2#L123020):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNextNamespace(input_ctxt input_cur)
+  document.xpath\libxml2\xmlXPathNextNamespace(input_ctxt input_cur)
   ```
 
   <details>
@@ -905,7 +905,7 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathNextParent`](../../docs/core_catalog/bindings/document.lm2#L123029)
+- [`document.xpath\xmlXPathNextParent`](../../docs/core_catalog/bindings/document.lm2#L123029)
 
   function обхода для направления "parent". Родительская ось содержит родительский узел контекстного узла, если таковой имеется.
 
@@ -914,7 +914,7 @@ XPath вычисляется относительно контекста док�
   **Форма вызова [`xmlXPathNextParent`](../../docs/core_catalog/bindings/document.lm2#L123029):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNextParent(input_ctxt input_cur)
+  document.xpath\libxml2\xmlXPathNextParent(input_ctxt input_cur)
   ```
 
   **Реализация C:** [xpath.c:6357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6357)
@@ -927,7 +927,7 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathNextPreceding`](../../docs/core_catalog/bindings/document.lm2#L123039)
+- [`document.xpath\xmlXPathNextPreceding`](../../docs/core_catalog/bindings/document.lm2#L123039)
 
   function обхода для направления "preceding": предыдущая ось содержит все узлы в том же документе, что и узел context, которые находятся перед узлом context в порядке документа, исключая любых предков и исключая узлы атрибутов и узлы namespace; узлы упорядочены в обратном порядке документа
 
@@ -936,7 +936,7 @@ XPath вычисляется относительно контекста док�
   **Форма вызова [`xmlXPathNextPreceding`](../../docs/core_catalog/bindings/document.lm2#L123039):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNextPreceding(input_ctxt input_cur)
+  document.xpath\libxml2\xmlXPathNextPreceding(input_ctxt input_cur)
   ```
 
   **Реализация C:** [xpath.c:6705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6705)
@@ -949,7 +949,7 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathNextPrecedingSibling`](../../docs/core_catalog/bindings/document.lm2#L123049)
+- [`document.xpath\xmlXPathNextPrecedingSibling`](../../docs/core_catalog/bindings/document.lm2#L123049)
 
   function обхода для направления "preceding-sibling". Ось предшествующих одноуровневых элементов содержит предшествующих одноуровневых элементов контекстного узла в обратном порядке документа; первый предыдущий брат находится первым на оси; родственный узел, предшествующий этому узлу, является вторым на оси и так далее.
 
@@ -958,7 +958,7 @@ XPath вычисляется относительно контекста док�
   **Форма вызова [`xmlXPathNextPrecedingSibling`](../../docs/core_catalog/bindings/document.lm2#L123049):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNextPrecedingSibling(input_ctxt input_cur)
+  document.xpath\libxml2\xmlXPathNextPrecedingSibling(input_ctxt input_cur)
   ```
 
   **Реализация C:** [xpath.c:6587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6587)
@@ -971,7 +971,7 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathNextSelf`](../../docs/core_catalog/bindings/document.lm2#L123057)
+- [`document.xpath\xmlXPathNextSelf`](../../docs/core_catalog/bindings/document.lm2#L123057)
 
   Некоторые процедуры навигации по осям.
 
@@ -980,7 +980,7 @@ XPath вычисляется относительно контекста док�
   **Форма вызова [`xmlXPathNextSelf`](../../docs/core_catalog/bindings/document.lm2#L123057):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNextSelf(input_ctxt input_cur)
+  document.xpath\libxml2\xmlXPathNextSelf(input_ctxt input_cur)
   ```
 
   <details>
@@ -1000,7 +1000,7 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathNodeLeading`](../../docs/core_catalog/bindings/document.lm2#L122313)
+- [`document.xpath\xmlXPathNodeLeading`](../../docs/core_catalog/bindings/document.lm2#L122313)
 
   Реализует function EXSLT - Sets Leading(): набор узлов set:leading (набор узлов, набор узлов) `nodes` сортируется по порядку документов, затем вызывается exslSetsNodeLeadingSorted.
 
@@ -1009,7 +1009,7 @@ XPath вычисляется относительно контекста док�
   **Форма вызова [`xmlXPathNodeLeading`](../../docs/core_catalog/bindings/document.lm2#L122313):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeLeading(input_nodes input_node)
+  document.xpath\libxml2\xmlXPathNodeLeading(input_nodes input_node)
   ```
 
   **Реализация C:** [xpath.c:3512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3512)
@@ -1022,7 +1022,7 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathNodeLeadingSorted`](../../docs/core_catalog/bindings/document.lm2#L122322)
+- [`document.xpath\xmlXPathNodeLeadingSorted`](../../docs/core_catalog/bindings/document.lm2#L122322)
 
   Реализует function EXSLT - Sets Leading(): набор узлов set:leading (набор узлов, набор узлов)
 
@@ -1031,7 +1031,7 @@ XPath вычисляется относительно контекста док�
   **Форма вызова [`xmlXPathNodeLeadingSorted`](../../docs/core_catalog/bindings/document.lm2#L122322):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeLeadingSorted(input_nodes input_node)
+  document.xpath\libxml2\xmlXPathNodeLeadingSorted(input_nodes input_node)
   ```
 
   **Реализация C:** [xpath.c:3471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3471)
@@ -1044,7 +1044,7 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathNodeSetAdd`](../../docs/core_catalog/bindings/document.lm2#L122271)
+- [`document.xpath\xmlXPathNodeSetAdd`](../../docs/core_catalog/bindings/document.lm2#L122271)
 
   добавить новый xmlNode в существующий NodeSet
 
@@ -1053,7 +1053,7 @@ XPath вычисляется относительно контекста док�
   **Форма вызова [`xmlXPathNodeSetAdd`](../../docs/core_catalog/bindings/document.lm2#L122271):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeSetAdd(input_cur input_val)
+  document.xpath\libxml2\xmlXPathNodeSetAdd(input_cur input_val)
   ```
 
   **Реализация C:** [xpath.c:2804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2804)
@@ -1066,7 +1066,7 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathNodeSetAddNs`](../../docs/core_catalog/bindings/document.lm2#L122357)
+- [`document.xpath\xmlXPathNodeSetAddNs`](../../docs/core_catalog/bindings/document.lm2#L122357)
 
   добавить новый узел namespace в существующий NodeSet
 
@@ -1075,7 +1075,7 @@ XPath вычисляется относительно контекста док�
   **Форма вызова [`xmlXPathNodeSetAddNs`](../../docs/core_catalog/bindings/document.lm2#L122357):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeSetAddNs(input_cur input_node input_ns)
+  document.xpath\libxml2\xmlXPathNodeSetAddNs(input_cur input_node input_ns)
   ```
 
   **Реализация C:** [xpath.c:2761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2761)
@@ -1088,7 +1088,7 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathNodeSetAddUnique`](../../docs/core_catalog/bindings/document.lm2#L122279)
+- [`document.xpath\xmlXPathNodeSetAddUnique`](../../docs/core_catalog/bindings/document.lm2#L122279)
 
   добавьте новый xmlNode к существующей оптимизированной версии NodeSet, когда мы уверены, что узел еще не находится в наборе.
 
@@ -1097,7 +1097,7 @@ XPath вычисляется относительно контекста док�
   **Форма вызова [`xmlXPathNodeSetAddUnique`](../../docs/core_catalog/bindings/document.lm2#L122279):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeSetAddUnique(input_cur input_val)
+  document.xpath\libxml2\xmlXPathNodeSetAddUnique(input_cur input_val)
   ```
 
   **Реализация C:** [xpath.c:2845](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2845)
@@ -1110,7 +1110,7 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathNodeSetContains`](../../docs/core_catalog/bindings/document.lm2#L122287)
+- [`document.xpath\xmlXPathNodeSetContains`](../../docs/core_catalog/bindings/document.lm2#L122287)
 
   Обработка NodeSet.
 
@@ -1119,7 +1119,7 @@ XPath вычисляется относительно контекста док�
   **Форма вызова [`xmlXPathNodeSetContains`](../../docs/core_catalog/bindings/document.lm2#L122287):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeSetContains(input_cur input_val)
+  document.xpath\libxml2\xmlXPathNodeSetContains(input_cur input_val)
   ```
 
   <details>
@@ -1139,7 +1139,7 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathNodeSetCreate`](../../docs/core_catalog/bindings/document.lm2#L123269)
+- [`document.xpath\xmlXPathNodeSetCreate`](../../docs/core_catalog/bindings/document.lm2#L123269)
 
   Создайте новый xmlNodeSet type double и значения `val`.
 
@@ -1148,7 +1148,7 @@ XPath вычисляется относительно контекста док�
   **Форма вызова [`xmlXPathNodeSetCreate`](../../docs/core_catalog/bindings/document.lm2#L123269):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeSetCreate(input_val)
+  document.xpath\libxml2\xmlXPathNodeSetCreate(input_val)
   ```
 
   **Реализация C:** [xpath.c:2667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2667)
@@ -1161,14 +1161,14 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathNodeSetDel`](../../docs/core_catalog/bindings/document.lm2#L122298)
+- [`document.xpath\xmlXPathNodeSetDel`](../../docs/core_catalog/bindings/document.lm2#L122298)
 
   Удаляет xmlNode из существующего NodeSet.
 
   **Форма вызова [`xmlXPathNodeSetDel`](../../docs/core_catalog/bindings/document.lm2#L122298):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeSetDel(input_cur input_val)
+  document.xpath\libxml2\xmlXPathNodeSetDel(input_cur input_val)
   ```
 
   **Реализация C:** [xpath.c:3052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3052)
@@ -1181,14 +1181,14 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathNodeSetFreeNs`](../../docs/core_catalog/bindings/document.lm2#L123469)
+- [`document.xpath\xmlXPathNodeSetFreeNs`](../../docs/core_catalog/bindings/document.lm2#L123469)
 
   Действительно внутренние function
 
   **Форма вызова [`xmlXPathNodeSetFreeNs`](../../docs/core_catalog/bindings/document.lm2#L123469):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeSetFreeNs(input_ns)
+  document.xpath\libxml2\xmlXPathNodeSetFreeNs(input_ns)
   ```
 
   <details>
@@ -1208,7 +1208,7 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathNodeSetMerge`](../../docs/core_catalog/bindings/document.lm2#L123441)
+- [`document.xpath\xmlXPathNodeSetMerge`](../../docs/core_catalog/bindings/document.lm2#L123441)
 
   Объединяет два набора узлов, все узлы из `val2` добавляются в `val1`, если `val1` равен NULL, создается новый набор и копируется из `val2`.
 
@@ -1217,7 +1217,7 @@ XPath вычисляется относительно контекста док�
   **Форма вызова [`xmlXPathNodeSetMerge`](../../docs/core_catalog/bindings/document.lm2#L123441):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeSetMerge(input_val1 input_val2)
+  document.xpath\libxml2\xmlXPathNodeSetMerge(input_val1 input_val2)
   ```
 
   <details>
@@ -1237,14 +1237,14 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathNodeSetRemove`](../../docs/core_catalog/bindings/document.lm2#L122257)
+- [`document.xpath\xmlXPathNodeSetRemove`](../../docs/core_catalog/bindings/document.lm2#L122257)
 
   Удаляет запись из существующего списка NodeSet.
 
   **Форма вызова [`xmlXPathNodeSetRemove`](../../docs/core_catalog/bindings/document.lm2#L122257):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeSetRemove(input_cur input_val)
+  document.xpath\libxml2\xmlXPathNodeSetRemove(input_cur input_val)
   ```
 
   **Реализация C:** [xpath.c:3083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3083)
@@ -1257,14 +1257,14 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathNodeSetSort`](../../docs/core_catalog/bindings/document.lm2#L123428)
+- [`document.xpath\xmlXPathNodeSetSort`](../../docs/core_catalog/bindings/document.lm2#L123428)
 
   Сортировка набора узлов в порядке документа
 
   **Форма вызова [`xmlXPathNodeSetSort`](../../docs/core_catalog/bindings/document.lm2#L123428):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeSetSort(input_set)
+  document.xpath\libxml2\xmlXPathNodeSetSort(input_set)
   ```
 
   **Реализация C:** [xpath.c:2552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2552)
@@ -1277,7 +1277,7 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathNodeTrailing`](../../docs/core_catalog/bindings/document.lm2#L122332)
+- [`document.xpath\xmlXPathNodeTrailing`](../../docs/core_catalog/bindings/document.lm2#L122332)
 
   Реализует function EXSLT - Sets Trailing(): набор узлов set:trailing (набор узлов, набор узлов) `nodes` сортируется по порядку документов, затем вызывается #xmlXPathNodeTrailingSorted.
 
@@ -1286,7 +1286,7 @@ XPath вычисляется относительно контекста док�
   **Форма вызова [`xmlXPathNodeTrailing`](../../docs/core_catalog/bindings/document.lm2#L122332):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeTrailing(input_nodes input_node)
+  document.xpath\libxml2\xmlXPathNodeTrailing(input_nodes input_node)
   ```
 
   **Реализация C:** [xpath.c:3612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3612)
@@ -1299,7 +1299,7 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathNodeTrailingSorted`](../../docs/core_catalog/bindings/document.lm2#L122341)
+- [`document.xpath\xmlXPathNodeTrailingSorted`](../../docs/core_catalog/bindings/document.lm2#L122341)
 
   Реализует function EXSLT - Sets Trailing(): набор узлов set:trailing (набор узлов, набор узлов)
 
@@ -1308,7 +1308,7 @@ XPath вычисляется относительно контекста док�
   **Форма вызова [`xmlXPathNodeTrailingSorted`](../../docs/core_catalog/bindings/document.lm2#L122341):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeTrailingSorted(input_nodes input_node)
+  document.xpath\libxml2\xmlXPathNodeTrailingSorted(input_nodes input_node)
   ```
 
   **Реализация C:** [xpath.c:3570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3570)
@@ -1321,7 +1321,7 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathPopNodeSet`](../../docs/core_catalog/bindings/document.lm2#L123689)
+- [`document.xpath\xmlXPathPopNodeSet`](../../docs/core_catalog/bindings/document.lm2#L123689)
 
   Извлекает набор узлов из stack, при необходимости обрабатывая преобразование. Проверьте ошибку с помощью xmlXPathCheckError.
 
@@ -1330,7 +1330,7 @@ XPath вычисляется относительно контекста док�
   **Форма вызова [`xmlXPathPopNodeSet`](../../docs/core_catalog/bindings/document.lm2#L123689):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathPopNodeSet(input_ctxt)
+  document.xpath\libxml2\xmlXPathPopNodeSet(input_ctxt)
   ```
 
   **Реализация C:** [xpath.c:2123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2123)
@@ -1343,14 +1343,14 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathRoot`](../../docs/core_catalog/bindings/document.lm2#L123741)
+- [`document.xpath\xmlXPathRoot`](../../docs/core_catalog/bindings/document.lm2#L123741)
 
   Инициализировать context в корне документа
 
   **Форма вызова [`xmlXPathRoot`](../../docs/core_catalog/bindings/document.lm2#L123741):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathRoot(input_ctxt)
+  document.xpath\libxml2\xmlXPathRoot(input_ctxt)
   ```
 
   **Реализация C:** [xpath.c:6887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6887)
@@ -1363,7 +1363,7 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathSetContextNode`](../../docs/core_catalog/bindings/document.lm2#L122388)
+- [`document.xpath\xmlXPathSetContextNode`](../../docs/core_catalog/bindings/document.lm2#L122388)
 
   Устанавливает 'node' в качестве узла context. Узел должен находиться в том же документе, что и узел, связанный с context.
 
@@ -1372,7 +1372,7 @@ XPath вычисляется относительно контекста док�
   **Форма вызова [`xmlXPathSetContextNode`](../../docs/core_catalog/bindings/document.lm2#L122388):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathSetContextNode(input_node input_ctx)
+  document.xpath\libxml2\xmlXPathSetContextNode(input_node input_ctx)
   ```
 
   **Реализация C:** [xpath.c:12098](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-12098)
@@ -1385,7 +1385,7 @@ XPath вычисляется относительно контекста док�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathWrapNodeSet`](../../docs/core_catalog/bindings/document.lm2#L123459)
+- [`document.xpath\xmlXPathWrapNodeSet`](../../docs/core_catalog/bindings/document.lm2#L123459)
 
   Оберните Nodeset `val` в новый xmlXPathObject.
 
@@ -1394,7 +1394,7 @@ XPath вычисляется относительно контекста док�
   **Форма вызова [`xmlXPathWrapNodeSet`](../../docs/core_catalog/bindings/document.lm2#L123459):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathWrapNodeSet(input_val)
+  document.xpath\libxml2\xmlXPathWrapNodeSet(input_val)
   ```
 
   <details>
@@ -1426,7 +1426,7 @@ XPath работает с boolean, числами, строками и набо�
 | `doc` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `val`, `obj`, `doc` | Исходный scalar или XPath-объект для создания, преобразования, копирования или освобождения значения. |
 
-- [`document\xpath\xmlXPathCastBooleanToNumber`](../../docs/core_catalog/bindings/document.lm2#L122155)
+- [`document.xpath\xmlXPathCastBooleanToNumber`](../../docs/core_catalog/bindings/document.lm2#L122155)
 
   Преобразует boolean значение в его числовое значение
 
@@ -1435,7 +1435,7 @@ XPath работает с boolean, числами, строками и набо�
   **Форма вызова [`xmlXPathCastBooleanToNumber`](../../docs/core_catalog/bindings/document.lm2#L122155):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastBooleanToNumber(input_val)
+  document.xpath\libxml2\xmlXPathCastBooleanToNumber(input_val)
   ```
 
   **Реализация C:** [xpath.c:4507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4507)
@@ -1448,7 +1448,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathCastBooleanToString`](../../docs/core_catalog/bindings/document.lm2#L122166)
+- [`document.xpath\xmlXPathCastBooleanToString`](../../docs/core_catalog/bindings/document.lm2#L122166)
 
   Преобразует boolean значение в его строковое значение.
 
@@ -1457,7 +1457,7 @@ XPath работает с boolean, числами, строками и набо�
   **Форма вызова [`xmlXPathCastBooleanToString`](../../docs/core_catalog/bindings/document.lm2#L122166):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastBooleanToString(input_val)
+  document.xpath\libxml2\xmlXPathCastBooleanToString(input_val)
   ```
 
   **Реализация C:** [xpath.c:4354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4354)
@@ -1470,7 +1470,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathCastNumberToBoolean`](../../docs/core_catalog/bindings/document.lm2#L122107)
+- [`document.xpath\xmlXPathCastNumberToBoolean`](../../docs/core_catalog/bindings/document.lm2#L122107)
 
   function преобразования к базовым type.
 
@@ -1479,7 +1479,7 @@ XPath работает с boolean, числами, строками и набо�
   **Форма вызова [`xmlXPathCastNumberToBoolean`](../../docs/core_catalog/bindings/document.lm2#L122107):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastNumberToBoolean(input_val)
+  document.xpath\libxml2\xmlXPathCastNumberToBoolean(input_val)
   ```
 
   <details>
@@ -1499,7 +1499,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathCastNumberToString`](../../docs/core_catalog/bindings/document.lm2#L122132)
+- [`document.xpath\xmlXPathCastNumberToString`](../../docs/core_catalog/bindings/document.lm2#L122132)
 
   Преобразует число в его строковое значение.
 
@@ -1508,7 +1508,7 @@ XPath работает с boolean, числами, строками и набо�
   **Форма вызова [`xmlXPathCastNumberToString`](../../docs/core_catalog/bindings/document.lm2#L122132):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastNumberToString(input_val)
+  document.xpath\libxml2\xmlXPathCastNumberToString(input_val)
   ```
 
   <a id="worked-capi_195a69b43767252b"></a>
@@ -1517,7 +1517,7 @@ XPath работает с boolean, числами, строками и набо�
   Сохраним адрес, возвращённый `xmlXPathCastNumberToString`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@document\xpath\libxml2\xmlChar document\xpath\libxml2\xmlXPathCastNumberToString(val)
+  address :@document.xpath\libxml2\xmlChar document.xpath\libxml2\xmlXPathCastNumberToString(val)
   hasAddress :int (address != 0)
   ```
 
@@ -1533,7 +1533,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathCastStringToBoolean`](../../docs/core_catalog/bindings/document.lm2#L123177)
+- [`document.xpath\xmlXPathCastStringToBoolean`](../../docs/core_catalog/bindings/document.lm2#L123177)
 
   Преобразует string в ее boolean значение
 
@@ -1542,7 +1542,7 @@ XPath работает с boolean, числами, строками и набо�
   **Форма вызова [`xmlXPathCastStringToBoolean`](../../docs/core_catalog/bindings/document.lm2#L123177):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastStringToBoolean(input_val)
+  document.xpath\libxml2\xmlXPathCastStringToBoolean(input_val)
   ```
 
   **Реализация C:** [xpath.c:4630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4630)
@@ -1555,7 +1555,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathCastStringToNumber`](../../docs/core_catalog/bindings/document.lm2#L123166)
+- [`document.xpath\xmlXPathCastStringToNumber`](../../docs/core_catalog/bindings/document.lm2#L123166)
 
   Преобразует string в ее числовое значение
 
@@ -1564,7 +1564,7 @@ XPath работает с boolean, числами, строками и набо�
   **Форма вызова [`xmlXPathCastStringToNumber`](../../docs/core_catalog/bindings/document.lm2#L123166):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastStringToNumber(input_val)
+  document.xpath\libxml2\xmlXPathCastStringToNumber(input_val)
   ```
 
   **Реализация C:** [xpath.c:4520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4520)
@@ -1577,7 +1577,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathCastToBoolean`](../../docs/core_catalog/bindings/document.lm2#L123583)
+- [`document.xpath\xmlXPathCastToBoolean`](../../docs/core_catalog/bindings/document.lm2#L123583)
 
   Преобразует object XPath в его boolean значение.
 
@@ -1586,7 +1586,7 @@ XPath работает с boolean, числами, строками и набо�
   **Форма вызова [`xmlXPathCastToBoolean`](../../docs/core_catalog/bindings/document.lm2#L123583):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastToBoolean(input_val)
+  document.xpath\libxml2\xmlXPathCastToBoolean(input_val)
   ```
 
   **Реализация C:** [xpath.c:4656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4656)
@@ -1599,7 +1599,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathCastToNumber`](../../docs/core_catalog/bindings/document.lm2#L123572)
+- [`document.xpath\xmlXPathCastToNumber`](../../docs/core_catalog/bindings/document.lm2#L123572)
 
   Преобразует object XPath в его числовое значение.
 
@@ -1608,7 +1608,7 @@ XPath работает с boolean, числами, строками и набо�
   **Форма вызова [`xmlXPathCastToNumber`](../../docs/core_catalog/bindings/document.lm2#L123572):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastToNumber(input_val)
+  document.xpath\libxml2\xmlXPathCastToNumber(input_val)
   ```
 
   **Реализация C:** [xpath.c:4586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4586)
@@ -1621,7 +1621,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathCastToString`](../../docs/core_catalog/bindings/document.lm2#L123595)
+- [`document.xpath\xmlXPathCastToString`](../../docs/core_catalog/bindings/document.lm2#L123595)
 
   Преобразует существующий object в его эквивалент string().
 
@@ -1631,7 +1631,7 @@ XPath работает с boolean, числами, строками и набо�
   **Форма вызова [`xmlXPathCastToString`](../../docs/core_catalog/bindings/document.lm2#L123595):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastToString(input_val)
+  document.xpath\libxml2\xmlXPathCastToString(input_val)
   ```
 
   **Реализация C:** [xpath.c:4431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4431)
@@ -1644,7 +1644,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathConvertBoolean`](../../docs/core_catalog/bindings/document.lm2#L123540)
+- [`document.xpath\xmlXPathConvertBoolean`](../../docs/core_catalog/bindings/document.lm2#L123540)
 
   Преобразует существующий object в его эквивалент boolean().
 
@@ -1653,7 +1653,7 @@ XPath работает с boolean, числами, строками и набо�
   **Форма вызова [`xmlXPathConvertBoolean`](../../docs/core_catalog/bindings/document.lm2#L123540):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathConvertBoolean(input_val)
+  document.xpath\libxml2\xmlXPathConvertBoolean(input_val)
   ```
 
   **Реализация C:** [xpath.c:4695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4695)
@@ -1666,7 +1666,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathConvertNumber`](../../docs/core_catalog/bindings/document.lm2#L123547)
+- [`document.xpath\xmlXPathConvertNumber`](../../docs/core_catalog/bindings/document.lm2#L123547)
 
   Преобразует существующий object в его эквивалент Number().
 
@@ -1675,7 +1675,7 @@ XPath работает с boolean, числами, строками и набо�
   **Форма вызова [`xmlXPathConvertNumber`](../../docs/core_catalog/bindings/document.lm2#L123547):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathConvertNumber(input_val)
+  document.xpath\libxml2\xmlXPathConvertNumber(input_val)
   ```
 
   **Реализация C:** [xpath.c:4598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4598)
@@ -1688,7 +1688,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathConvertString`](../../docs/core_catalog/bindings/document.lm2#L123554)
+- [`document.xpath\xmlXPathConvertString`](../../docs/core_catalog/bindings/document.lm2#L123554)
 
   Преобразует существующий object в его эквивалент string().
 
@@ -1697,7 +1697,7 @@ XPath работает с boolean, числами, строками и набо�
   **Форма вызова [`xmlXPathConvertString`](../../docs/core_catalog/bindings/document.lm2#L123554):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathConvertString(input_val)
+  document.xpath\libxml2\xmlXPathConvertString(input_val)
   ```
 
   **Реализация C:** [xpath.c:4469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4469)
@@ -1710,14 +1710,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathFreeObject`](../../docs/core_catalog/bindings/document.lm2#L123529)
+- [`document.xpath\xmlXPathFreeObject`](../../docs/core_catalog/bindings/document.lm2#L123529)
 
   Освободите object xmlXPathObject.
 
   **Форма вызова [`xmlXPathFreeObject`](../../docs/core_catalog/bindings/document.lm2#L123529):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathFreeObject(input_obj)
+  document.xpath\libxml2\xmlXPathFreeObject(input_obj)
   ```
 
   **Реализация C:** [xpath.c:4231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4231)
@@ -1730,7 +1730,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathNewBoolean`](../../docs/core_catalog/bindings/document.lm2#L122177)
+- [`document.xpath\xmlXPathNewBoolean`](../../docs/core_catalog/bindings/document.lm2#L122177)
 
   Создайте новый xmlXPathObject boolean type и значения `val`.
 
@@ -1739,7 +1739,7 @@ XPath работает с boolean, числами, строками и набо�
   **Форма вызова [`xmlXPathNewBoolean`](../../docs/core_catalog/bindings/document.lm2#L122177):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNewBoolean(input_val)
+  document.xpath\libxml2\xmlXPathNewBoolean(input_val)
   ```
 
   **Реализация C:** [xpath.c:4075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4075)
@@ -1752,7 +1752,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathNewCString`](../../docs/core_catalog/bindings/document.lm2#L122095)
+- [`document.xpath\xmlXPathNewCString`](../../docs/core_catalog/bindings/document.lm2#L122095)
 
   Создайте новый xmlXPathObject строкового type и значения `val`.
 
@@ -1761,7 +1761,7 @@ XPath работает с boolean, числами, строками и набо�
   **Форма вызова [`xmlXPathNewCString`](../../docs/core_catalog/bindings/document.lm2#L122095):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNewCString(input_val)
+  document.xpath\libxml2\xmlXPathNewCString(input_val)
   ```
 
   **Реализация C:** [xpath.c:4142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4142)
@@ -1774,7 +1774,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathNewContext`](../../docs/core_catalog/bindings/document.lm2#L123223)
+- [`document.xpath\xmlXPathNewContext`](../../docs/core_catalog/bindings/document.lm2#L123223)
 
   Обработка context.
 
@@ -1783,7 +1783,7 @@ XPath работает с boolean, числами, строками и набо�
   **Форма вызова [`xmlXPathNewContext`](../../docs/core_catalog/bindings/document.lm2#L123223):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNewContext(input_doc)
+  document.xpath\libxml2\xmlXPathNewContext(input_doc)
   ```
 
   <details>
@@ -1803,7 +1803,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathNewFloat`](../../docs/core_catalog/bindings/document.lm2#L122143)
+- [`document.xpath\xmlXPathNewFloat`](../../docs/core_catalog/bindings/document.lm2#L122143)
 
   Создайте новый xmlXPathObject type double и значения `val`.
 
@@ -1812,7 +1812,7 @@ XPath работает с boolean, числами, строками и набо�
   **Форма вызова [`xmlXPathNewFloat`](../../docs/core_catalog/bindings/document.lm2#L122143):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNewFloat(input_val)
+  document.xpath\libxml2\xmlXPathNewFloat(input_val)
   ```
 
   **Реализация C:** [xpath.c:4056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4056)
@@ -1825,7 +1825,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathNewString`](../../docs/core_catalog/bindings/document.lm2#L123188)
+- [`document.xpath\xmlXPathNewString`](../../docs/core_catalog/bindings/document.lm2#L123188)
 
   Создайте новый xmlXPathObject строкового type и значения `val`.
 
@@ -1834,7 +1834,7 @@ XPath работает с boolean, числами, строками и набо�
   **Форма вызова [`xmlXPathNewString`](../../docs/core_catalog/bindings/document.lm2#L123188):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNewString(input_val)
+  document.xpath\libxml2\xmlXPathNewString(input_val)
   ```
 
   **Реализация C:** [xpath.c:4094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4094)
@@ -1847,7 +1847,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathNewValueTree`](../../docs/core_catalog/bindings/document.lm2#L123287)
+- [`document.xpath\xmlXPathNewValueTree`](../../docs/core_catalog/bindings/document.lm2#L123287)
 
   Создайте новый xmlXPathObject type Value Tree (XSLT) и инициализируйте его корнем дерева `val`.
 
@@ -1856,7 +1856,7 @@ XPath работает с boolean, числами, строками и набо�
   **Форма вызова [`xmlXPathNewValueTree`](../../docs/core_catalog/bindings/document.lm2#L123287):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNewValueTree(input_val)
+  document.xpath\libxml2\xmlXPathNewValueTree(input_val)
   ```
 
   **Реализация C:** [xpath.c:3217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3217)
@@ -1869,7 +1869,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathObjectCopy`](../../docs/core_catalog/bindings/document.lm2#L123561)
+- [`document.xpath\xmlXPathObjectCopy`](../../docs/core_catalog/bindings/document.lm2#L123561)
 
   выделить новую копию данного object
 
@@ -1878,7 +1878,7 @@ XPath работает с boolean, числами, строками и набо�
   **Форма вызова [`xmlXPathObjectCopy`](../../docs/core_catalog/bindings/document.lm2#L123561):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathObjectCopy(input_val)
+  document.xpath\libxml2\xmlXPathObjectCopy(input_val)
   ```
 
   **Реализация C:** [xpath.c:4183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4183)
@@ -1891,7 +1891,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathWrapCString`](../../docs/core_catalog/bindings/document.lm2#L123121)
+- [`document.xpath\xmlXPathWrapCString`](../../docs/core_catalog/bindings/document.lm2#L123121)
 
   Обертывает string в object XPath.
 
@@ -1900,7 +1900,7 @@ XPath работает с boolean, числами, строками и набо�
   **Форма вызова [`xmlXPathWrapCString`](../../docs/core_catalog/bindings/document.lm2#L123121):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathWrapCString(input_val)
+  document.xpath\libxml2\xmlXPathWrapCString(input_val)
   ```
 
   **Реализация C:** [xpath.c:4153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4153)
@@ -1913,7 +1913,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathWrapExternal`](../../docs/core_catalog/bindings/document.lm2#L123109)
+- [`document.xpath\xmlXPathWrapExternal`](../../docs/core_catalog/bindings/document.lm2#L123109)
 
   Обертывает данные `val` в object XPath.
 
@@ -1922,7 +1922,7 @@ XPath работает с boolean, числами, строками и набо�
   **Форма вызова [`xmlXPathWrapExternal`](../../docs/core_catalog/bindings/document.lm2#L123109):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathWrapExternal(input_val)
+  document.xpath\libxml2\xmlXPathWrapExternal(input_val)
   ```
 
   **Реализация C:** [xpath.c:4164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4164)
@@ -1935,7 +1935,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathWrapString`](../../docs/core_catalog/bindings/document.lm2#L123200)
+- [`document.xpath\xmlXPathWrapString`](../../docs/core_catalog/bindings/document.lm2#L123200)
 
   Обертывает string `val` в object XPath.
 
@@ -1944,7 +1944,7 @@ XPath работает с boolean, числами, строками и набо�
   **Форма вызова [`xmlXPathWrapString`](../../docs/core_catalog/bindings/document.lm2#L123200):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathWrapString(input_val)
+  document.xpath\libxml2\xmlXPathWrapString(input_val)
   ```
 
   <details>
@@ -1971,14 +1971,14 @@ XPath работает с boolean, числами, строками и набо�
 | `ctxt` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `ctxt`, `nargs` | Контекст вычисления XPath и число аргументов встроенной функции. Сами значения берутся со стека этого контекста. |
 
-- [`document\xpath\xmlXPathConcatFunction`](../../docs/core_catalog/bindings/document.lm2#L122712)
+- [`document.xpath\xmlXPathConcatFunction`](../../docs/core_catalog/bindings/document.lm2#L122712)
 
   Реализуйте function concat() XPath string concat(string, string, string*) function concat возвращает объединение своих argument.
 
   **Форма вызова [`xmlXPathConcatFunction`](../../docs/core_catalog/bindings/document.lm2#L122712):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathConcatFunction(input_ctxt input_nargs)
+  document.xpath\libxml2\xmlXPathConcatFunction(input_ctxt input_nargs)
   ```
 
   **Реализация C:** [xpath.c:7388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7388)
@@ -1991,14 +1991,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathContainsFunction`](../../docs/core_catalog/bindings/document.lm2#L122720)
+- [`document.xpath\xmlXPathContainsFunction`](../../docs/core_catalog/bindings/document.lm2#L122720)
 
   Реализуйте function contains() XPath boolean contains(string, string). function contains возвращает true, если первая string argument содержит вторую string argument, и в противном случае возвращает false.
 
   **Форма вызова [`xmlXPathContainsFunction`](../../docs/core_catalog/bindings/document.lm2#L122720):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathContainsFunction(input_ctxt input_nargs)
+  document.xpath\libxml2\xmlXPathContainsFunction(input_ctxt input_nargs)
   ```
 
   **Реализация C:** [xpath.c:7434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7434)
@@ -2011,14 +2011,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathNormalizeFunction`](../../docs/core_catalog/bindings/document.lm2#L122798)
+- [`document.xpath\xmlXPathNormalizeFunction`](../../docs/core_catalog/bindings/document.lm2#L122798)
 
   Реализуйте function XPath normalize-space(): string normalize-space(string?) function normalize-space возвращает string argument с пробелами, нормализованными путем удаления начальных и конечных пробелов и замены последовательности символов пробелов одним пробелом. Пробельные символы аналогичны разрешенным в версии S в XML. Если argument опущен, по умолчанию используется узел context, преобразованный в string, другими словами, значение узла context.
 
   **Форма вызова [`xmlXPathNormalizeFunction`](../../docs/core_catalog/bindings/document.lm2#L122798):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNormalizeFunction(input_ctxt input_nargs)
+  document.xpath\libxml2\xmlXPathNormalizeFunction(input_ctxt input_nargs)
   ```
 
   **Реализация C:** [xpath.c:7697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7697)
@@ -2031,7 +2031,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathPopString`](../../docs/core_catalog/bindings/document.lm2#L123678)
+- [`document.xpath\xmlXPathPopString`](../../docs/core_catalog/bindings/document.lm2#L123678)
 
   Извлекает string из stack, при необходимости обрабатывая преобразование. Проверьте ошибку с помощью xmlXPathCheckError.
 
@@ -2040,7 +2040,7 @@ XPath работает с boolean, числами, строками и набо�
   **Форма вызова [`xmlXPathPopString`](../../docs/core_catalog/bindings/document.lm2#L123678):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathPopString(input_ctxt)
+  document.xpath\libxml2\xmlXPathPopString(input_ctxt)
   ```
 
   <a id="worked-capi_81f9709d689c93e5"></a>
@@ -2049,7 +2049,7 @@ XPath работает с boolean, числами, строками и набо�
   Сохраним адрес, возвращённый `xmlXPathPopString`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@document\xpath\libxml2\xmlChar document\xpath\libxml2\xmlXPathPopString(ctxt)
+  address :@document.xpath\libxml2\xmlChar document.xpath\libxml2\xmlXPathPopString(ctxt)
   hasAddress :int (address != 0)
   ```
 
@@ -2065,14 +2065,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathStartsWithFunction`](../../docs/core_catalog/bindings/document.lm2#L122839)
+- [`document.xpath\xmlXPathStartsWithFunction`](../../docs/core_catalog/bindings/document.lm2#L122839)
 
   Реализуйте function XPath Begins-with() Boolean Begins-With(string, String) function Begins-with возвращает true, если первая string argument начинается со второй string argument, и в противном случае возвращает false.
 
   **Форма вызова [`xmlXPathStartsWithFunction`](../../docs/core_catalog/bindings/document.lm2#L122839):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathStartsWithFunction(input_ctxt input_nargs)
+  document.xpath\libxml2\xmlXPathStartsWithFunction(input_ctxt input_nargs)
   ```
 
   **Реализация C:** [xpath.c:7467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7467)
@@ -2085,14 +2085,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathStringFunction`](../../docs/core_catalog/bindings/document.lm2#L122849)
+- [`document.xpath\xmlXPathStringFunction`](../../docs/core_catalog/bindings/document.lm2#L122849)
 
   Реализуйте function XPath string() string string(object?) function string преобразует object в string следующим образом: — Набор узлов преобразуется в string путем возврата значения узла в наборе узлов, который находится первым в порядке документа.
 
   **Форма вызова [`xmlXPathStringFunction`](../../docs/core_catalog/bindings/document.lm2#L122849):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathStringFunction(input_ctxt input_nargs)
+  document.xpath\libxml2\xmlXPathStringFunction(input_ctxt input_nargs)
   ```
 
   <details>
@@ -2116,14 +2116,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathStringLengthFunction`](../../docs/core_catalog/bindings/document.lm2#L122858)
+- [`document.xpath\xmlXPathStringLengthFunction`](../../docs/core_catalog/bindings/document.lm2#L122858)
 
   Реализуйте function XPath string-length(). string-length(string?) String-length возвращает количество символов в string (см. [3.6 Strings]). Если argument опущен, по умолчанию используется узел context, преобразованный в string, другими словами, значение узла context.
 
   **Форма вызова [`xmlXPathStringLengthFunction`](../../docs/core_catalog/bindings/document.lm2#L122858):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathStringLengthFunction(input_ctxt input_nargs)
+  document.xpath\libxml2\xmlXPathStringLengthFunction(input_ctxt input_nargs)
   ```
 
   **Реализация C:** [xpath.c:7350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7350)
@@ -2136,14 +2136,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathSubstringAfterFunction`](../../docs/core_catalog/bindings/document.lm2#L122868)
+- [`document.xpath\xmlXPathSubstringAfterFunction`](../../docs/core_catalog/bindings/document.lm2#L122868)
 
   Реализуйте function XPath substring-after() string substring-after(string, string) function substring-after возвращает подстроку первой string argument, которая следует за первым вхождением второй string argument в первую string argument, или пустую string, если первая string argument не содержит вторую string argument. Например, substring-after("1999/04/01","/") returns 04/01, и substring-after("1999/04/01","19") returns 99/04/01.
 
   **Форма вызова [`xmlXPathSubstringAfterFunction`](../../docs/core_catalog/bindings/document.lm2#L122868):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathSubstringAfterFunction(input_ctxt input_nargs)
+  document.xpath\libxml2\xmlXPathSubstringAfterFunction(input_ctxt input_nargs)
   ```
 
   **Реализация C:** [xpath.c:7652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7652)
@@ -2156,14 +2156,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathSubstringBeforeFunction`](../../docs/core_catalog/bindings/document.lm2#L122878)
+- [`document.xpath\xmlXPathSubstringBeforeFunction`](../../docs/core_catalog/bindings/document.lm2#L122878)
 
   Реализуйте function XPath substring-before() string substring-before(string, string) function substring-before возвращает подстроку первой string argument, которая предшествует первому вхождению второй string argument в первую string argument, или пустую string, если первая string argument не содержит вторую string argument. Например, substring-before("1999/04/01","/")  возвращает 1999.
 
   **Форма вызова [`xmlXPathSubstringBeforeFunction`](../../docs/core_catalog/bindings/document.lm2#L122878):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathSubstringBeforeFunction(input_ctxt input_nargs)
+  document.xpath\libxml2\xmlXPathSubstringBeforeFunction(input_ctxt input_nargs)
   ```
 
   **Реализация C:** [xpath.c:7607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7607)
@@ -2176,14 +2176,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathSubstringFunction`](../../docs/core_catalog/bindings/document.lm2#L122888)
+- [`document.xpath\xmlXPathSubstringFunction`](../../docs/core_catalog/bindings/document.lm2#L122888)
 
   Реализуйте function XPath substring() string substring(string, Number, Number?) function substring возвращает подстроку первого argument, начиная с позиции, указанной во втором argument, с длиной, указанной в третьем argument. Например, substring("12345",2,3)  возвращает "234". Если третий argument не указан, она возвращает подстроку, начиная с позиции, указанной во втором argument, и продолжая до конца string.
 
   **Форма вызова [`xmlXPathSubstringFunction`](../../docs/core_catalog/bindings/document.lm2#L122888):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathSubstringFunction(input_ctxt input_nargs)
+  document.xpath\libxml2\xmlXPathSubstringFunction(input_ctxt input_nargs)
   ```
 
   <details>
@@ -2207,14 +2207,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathTranslateFunction`](../../docs/core_catalog/bindings/document.lm2#L122905)
+- [`document.xpath\xmlXPathTranslateFunction`](../../docs/core_catalog/bindings/document.lm2#L122905)
 
   Реализуйте function Translate() XPath stringtranslate(string, string, string) function перевода возвращает первую string argument, в которой вхождения символов во второй string argument заменены символом в соответствующей позиции в третьей string argument. Например, write("bar","abc","ABC") возвращает string BAr. Если во второй string argument есть символ, а в соответствующей позиции в третьей string argument нет символа (поскольку вторая string argument длиннее третьей string argument), то вхождения этого символа в первую string argument удаляются.
 
   **Форма вызова [`xmlXPathTranslateFunction`](../../docs/core_catalog/bindings/document.lm2#L122905):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathTranslateFunction(input_ctxt input_nargs)
+  document.xpath\libxml2\xmlXPathTranslateFunction(input_ctxt input_nargs)
   ```
 
   <details>
@@ -2244,14 +2244,14 @@ XPath работает с boolean, числами, строками и набо�
 | `ctxt`, `nargs` | Контекст вычисления XPath и число аргументов встроенной функции. Сами значения берутся со стека этого контекста. |
 | `name`, `f`, `ns_uri`, `funcCtxt`, `output`, `depth` | Имя с namespace для функции/переменной, её значение или обработчик. Prefix регистрирует namespace, options настраивает контекст, output/depth задают диагностический вывод. |
 
-- [`document\xpath\xmlXPathBooleanFunction`](../../docs/core_catalog/bindings/document.lm2#L122696)
+- [`document.xpath\xmlXPathBooleanFunction`](../../docs/core_catalog/bindings/document.lm2#L122696)
 
   Реализация function boolean() XPath boolean boolean(object) boolean function преобразует свой argument в boolean значение следующим образом: - число истинно тогда и только тогда, когда оно не является ни положительным, ни отрицательным нулем, ни NaN - набор узлов истинен тогда и только тогда, когда он не пуст - string истинна тогда и только тогда, когда ее длина не равна нулю
 
   **Форма вызова [`xmlXPathBooleanFunction`](../../docs/core_catalog/bindings/document.lm2#L122696):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathBooleanFunction(input_ctxt input_nargs)
+  document.xpath\libxml2\xmlXPathBooleanFunction(input_ctxt input_nargs)
   ```
 
   **Реализация C:** [xpath.c:7863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7863)
@@ -2264,14 +2264,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathCeilingFunction`](../../docs/core_catalog/bindings/document.lm2#L122704)
+- [`document.xpath\xmlXPathCeilingFunction`](../../docs/core_catalog/bindings/document.lm2#L122704)
 
   Реализуйте function потолок() XPath. Number потолочная function возвращает наименьшее (ближайшее к отрицательной бесконечности) число, которое не меньше argument и является integer.
 
   **Форма вызова [`xmlXPathCeilingFunction`](../../docs/core_catalog/bindings/document.lm2#L122704):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCeilingFunction(input_ctxt input_nargs)
+  document.xpath\libxml2\xmlXPathCeilingFunction(input_ctxt input_nargs)
   ```
 
   **Реализация C:** [xpath.c:8079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-8079)
@@ -2284,14 +2284,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathCountFunction`](../../docs/core_catalog/bindings/document.lm2#L122727)
+- [`document.xpath\xmlXPathCountFunction`](../../docs/core_catalog/bindings/document.lm2#L122727)
 
   Реализуйте function count() XPath count(node-set)
 
   **Форма вызова [`xmlXPathCountFunction`](../../docs/core_catalog/bindings/document.lm2#L122727):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCountFunction(input_ctxt input_nargs)
+  document.xpath\libxml2\xmlXPathCountFunction(input_ctxt input_nargs)
   ```
 
   **Реализация C:** [xpath.c:6950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6950)
@@ -2304,14 +2304,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathDebugDumpObject`](../../docs/core_catalog/bindings/document.lm2#L122205)
+- [`document.xpath\xmlXPathDebugDumpObject`](../../docs/core_catalog/bindings/document.lm2#L122205)
 
   Дамп содержимого object для целей отладки.
 
   **Форма вызова [`xmlXPathDebugDumpObject`](../../docs/core_catalog/bindings/document.lm2#L122205):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathDebugDumpObject(input_output input_cur input_depth)
+  document.xpath\libxml2\xmlXPathDebugDumpObject(input_output input_cur input_depth)
   ```
 
   **Реализация C:** [xpath.c:1226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-1226)
@@ -2324,14 +2324,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathFalseFunction`](../../docs/core_catalog/bindings/document.lm2#L122734)
+- [`document.xpath\xmlXPathFalseFunction`](../../docs/core_catalog/bindings/document.lm2#L122734)
 
   Реализуйте function false() XPath boolean false()
 
   **Форма вызова [`xmlXPathFalseFunction`](../../docs/core_catalog/bindings/document.lm2#L122734):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathFalseFunction(input_ctxt input_nargs)
+  document.xpath\libxml2\xmlXPathFalseFunction(input_ctxt input_nargs)
   ```
 
   **Реализация C:** [xpath.c:7916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7916)
@@ -2344,14 +2344,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathFloorFunction`](../../docs/core_catalog/bindings/document.lm2#L122742)
+- [`document.xpath\xmlXPathFloorFunction`](../../docs/core_catalog/bindings/document.lm2#L122742)
 
   Реализуйте function Floor() XPath. number Floor(number) function Floor возвращает наибольшее (ближайшее к положительной бесконечности) число, которое не превышает argument и является integer.
 
   **Форма вызова [`xmlXPathFloorFunction`](../../docs/core_catalog/bindings/document.lm2#L122742):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathFloorFunction(input_ctxt input_nargs)
+  document.xpath\libxml2\xmlXPathFloorFunction(input_ctxt input_nargs)
   ```
 
   **Реализация C:** [xpath.c:8061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-8061)
@@ -2364,7 +2364,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathFunctionLookup`](../../docs/core_catalog/bindings/document.lm2#L122459)
+- [`document.xpath\xmlXPathFunctionLookup`](../../docs/core_catalog/bindings/document.lm2#L122459)
 
   Найдите в array Function context данную function.
 
@@ -2373,7 +2373,7 @@ XPath работает с boolean, числами, строками и набо�
   **Форма вызова [`xmlXPathFunctionLookup`](../../docs/core_catalog/bindings/document.lm2#L122459):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathFunctionLookup(input_ctxt input_name)
+  document.xpath\libxml2\xmlXPathFunctionLookup(input_ctxt input_name)
   ```
 
   **Реализация C:** [xpath.c:3743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3743)
@@ -2386,7 +2386,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathFunctionLookupNS`](../../docs/core_catalog/bindings/document.lm2#L122515)
+- [`document.xpath\xmlXPathFunctionLookupNS`](../../docs/core_catalog/bindings/document.lm2#L122515)
 
   Найдите в array Function context данную function.
 
@@ -2395,7 +2395,7 @@ XPath работает с boolean, числами, строками и набо�
   **Форма вызова [`xmlXPathFunctionLookupNS`](../../docs/core_catalog/bindings/document.lm2#L122515):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathFunctionLookupNS(input_ctxt input_name input_ns_uri)
+  document.xpath\libxml2\xmlXPathFunctionLookupNS(input_ctxt input_name input_ns_uri)
   ```
 
   **Реализация C:** [xpath.c:3757](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3757)
@@ -2408,14 +2408,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathIdFunction`](../../docs/core_catalog/bindings/document.lm2#L122752)
+- [`document.xpath\xmlXPathIdFunction`](../../docs/core_catalog/bindings/document.lm2#L122752)
 
   Реализуйте function id() XPath node-set id(object). function id выбирает элементы по их уникальному ID (см. [5.2.1 Unique IDs]). Если argument id имеет type набора узлов, то результатом является объединение результата применения id к строковому значению каждого из узлов в наборе узлов argument.
 
   **Форма вызова [`xmlXPathIdFunction`](../../docs/core_catalog/bindings/document.lm2#L122752):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathIdFunction(input_ctxt input_nargs)
+  document.xpath\libxml2\xmlXPathIdFunction(input_ctxt input_nargs)
   ```
 
   <details>
@@ -2437,14 +2437,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathLangFunction`](../../docs/core_catalog/bindings/document.lm2#L122762)
+- [`document.xpath\xmlXPathLangFunction`](../../docs/core_catalog/bindings/document.lm2#L122762)
 
   Реализуйте function lang() XPath boolean lang(string) function lang возвращает true или false в зависимости от того, совпадает ли язык узла context, указанный атрибутами xml:lang, с языком, указанным в string argument, или является его подъязыком. Язык узла context определяется значением атрибута xml:lang на узле context или, если узел context не имеет атрибута xml:lang, значением атрибута xml:lang на ближайшем предке узла context, который имеет атрибут xml:lang. Если такого атрибута нет, lang возвращает false.
 
   **Форма вызова [`xmlXPathLangFunction`](../../docs/core_catalog/bindings/document.lm2#L122762):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathLangFunction(input_ctxt input_nargs)
+  document.xpath\libxml2\xmlXPathLangFunction(input_ctxt input_nargs)
   ```
 
   <details>
@@ -2466,14 +2466,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathLastFunction`](../../docs/core_catalog/bindings/document.lm2#L122769)
+- [`document.xpath\xmlXPathLastFunction`](../../docs/core_catalog/bindings/document.lm2#L122769)
 
   Официальное ядро function XPath.
 
   **Форма вызова [`xmlXPathLastFunction`](../../docs/core_catalog/bindings/document.lm2#L122769):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathLastFunction(input_ctxt input_nargs)
+  document.xpath\libxml2\xmlXPathLastFunction(input_ctxt input_nargs)
   ```
 
   <details>
@@ -2493,14 +2493,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathLocalNameFunction`](../../docs/core_catalog/bindings/document.lm2#L122779)
+- [`document.xpath\xmlXPathLocalNameFunction`](../../docs/core_catalog/bindings/document.lm2#L122779)
 
   Реализуйте function local-name() XPath string local-name(node-set?) function local-name возвращает string, содержащую локальную часть имени узла в argument node-set, который находится первым в порядке документа. Если набор узлов пуст или первый узел не имеет имени, возвращается пустая string. Если argument опущен, по умолчанию используется узел context.
 
   **Форма вызова [`xmlXPathLocalNameFunction`](../../docs/core_catalog/bindings/document.lm2#L122779):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathLocalNameFunction(input_ctxt input_nargs)
+  document.xpath\libxml2\xmlXPathLocalNameFunction(input_ctxt input_nargs)
   ```
 
   **Реализация C:** [xpath.c:7108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7108)
@@ -2513,14 +2513,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathNamespaceURIFunction`](../../docs/core_catalog/bindings/document.lm2#L122788)
+- [`document.xpath\xmlXPathNamespaceURIFunction`](../../docs/core_catalog/bindings/document.lm2#L122788)
 
   Реализуйте function namespace-uri() XPath string namespace-uri(node-set?) function namespace-uri возвращает string, содержащую namespace URI расширенного имени узла в argument node-set, который является первым в порядке документа. Если набор узлов пуст, первый узел не имеет имени или расширенное имя не имеет namespace URI, возвращается пустая string. Если argument опущен, по умолчанию используется узел context.
 
   **Форма вызова [`xmlXPathNamespaceURIFunction`](../../docs/core_catalog/bindings/document.lm2#L122788):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNamespaceURIFunction(input_ctxt input_nargs)
+  document.xpath\libxml2\xmlXPathNamespaceURIFunction(input_ctxt input_nargs)
   ```
 
   **Реализация C:** [xpath.c:7164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7164)
@@ -2533,14 +2533,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathNotFunction`](../../docs/core_catalog/bindings/document.lm2#L122806)
+- [`document.xpath\xmlXPathNotFunction`](../../docs/core_catalog/bindings/document.lm2#L122806)
 
   Реализуйте function XPath not() boolean not(boolean) function not возвращает true, если ее argument имеет значение false, и false в противном случае.
 
   **Форма вызова [`xmlXPathNotFunction`](../../docs/core_catalog/bindings/document.lm2#L122806):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNotFunction(input_ctxt input_nargs)
+  document.xpath\libxml2\xmlXPathNotFunction(input_ctxt input_nargs)
   ```
 
   **Реализация C:** [xpath.c:7888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7888)
@@ -2553,14 +2553,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathNumberFunction`](../../docs/core_catalog/bindings/document.lm2#L122813)
+- [`document.xpath\xmlXPathNumberFunction`](../../docs/core_catalog/bindings/document.lm2#L122813)
 
   Реализуйте function номер () XPath номер (object?)
 
   **Форма вызова [`xmlXPathNumberFunction`](../../docs/core_catalog/bindings/document.lm2#L122813):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNumberFunction(input_ctxt input_nargs)
+  document.xpath\libxml2\xmlXPathNumberFunction(input_ctxt input_nargs)
   ```
 
   **Реализация C:** [xpath.c:7987](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7987)
@@ -2573,7 +2573,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathPopBoolean`](../../docs/core_catalog/bindings/document.lm2#L123642)
+- [`document.xpath\xmlXPathPopBoolean`](../../docs/core_catalog/bindings/document.lm2#L123642)
 
   Получите узел context context XPath.
 
@@ -2584,7 +2584,7 @@ XPath работает с boolean, числами, строками и набо�
   **Форма вызова [`xmlXPathPopBoolean`](../../docs/core_catalog/bindings/document.lm2#L123642):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathPopBoolean(input_ctxt)
+  document.xpath\libxml2\xmlXPathPopBoolean(input_ctxt)
   ```
 
   <details>
@@ -2605,7 +2605,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathPopExternal`](../../docs/core_catalog/bindings/document.lm2#L123653)
+- [`document.xpath\xmlXPathPopExternal`](../../docs/core_catalog/bindings/document.lm2#L123653)
 
   Извлекает внешний object из stack, при необходимости обрабатывая преобразование. Проверьте ошибку с помощью xmlXPathCheckError.
 
@@ -2614,7 +2614,7 @@ XPath работает с boolean, числами, строками и набо�
   **Форма вызова [`xmlXPathPopExternal`](../../docs/core_catalog/bindings/document.lm2#L123653):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathPopExternal(input_ctxt)
+  document.xpath\libxml2\xmlXPathPopExternal(input_ctxt)
   ```
 
   **Реализация C:** [xpath.c:2151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2151)
@@ -2627,7 +2627,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathPopNumber`](../../docs/core_catalog/bindings/document.lm2#L123617)
+- [`document.xpath\xmlXPathPopNumber`](../../docs/core_catalog/bindings/document.lm2#L123617)
 
   Извлекает число из stack, при необходимости обрабатывая преобразование. Проверьте ошибку с помощью xmlXPathCheckError.
 
@@ -2636,7 +2636,7 @@ XPath работает с boolean, числами, строками и набо�
   **Форма вызова [`xmlXPathPopNumber`](../../docs/core_catalog/bindings/document.lm2#L123617):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathPopNumber(input_ctxt)
+  document.xpath\libxml2\xmlXPathPopNumber(input_ctxt)
   ```
 
   <a id="worked-capi_52e00a71d1694920"></a>
@@ -2646,7 +2646,7 @@ XPath работает с boolean, числами, строками и набо�
 
   ```lm2
   double:
-      observed := document\xpath\libxml2\xmlXPathPopNumber(ctxt)
+      observed := document.xpath\libxml2\xmlXPathPopNumber(ctxt)
       difference := observed - reference
   ```
 
@@ -2662,14 +2662,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathPositionFunction`](../../docs/core_catalog/bindings/document.lm2#L122822)
+- [`document.xpath\xmlXPathPositionFunction`](../../docs/core_catalog/bindings/document.lm2#L122822)
 
   Реализуйте function позиции() XPath номер позиции() function позиции возвращает позицию узла context в списке узлов context. Первая позиция — 1, поэтому последняя позиция будет равна последней().
 
   **Форма вызова [`xmlXPathPositionFunction`](../../docs/core_catalog/bindings/document.lm2#L122822):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathPositionFunction(input_ctxt input_nargs)
+  document.xpath\libxml2\xmlXPathPositionFunction(input_ctxt input_nargs)
   ```
 
   **Реализация C:** [xpath.c:6932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6932)
@@ -2682,12 +2682,12 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathRegisterAllFunctions`](../../docs/core_catalog/bindings/document.lm2#L123495)
+- [`document.xpath\xmlXPathRegisterAllFunctions`](../../docs/core_catalog/bindings/document.lm2#L123495)
 
   **Форма вызова [`xmlXPathRegisterAllFunctions`](../../docs/core_catalog/bindings/document.lm2#L123495):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathRegisterAllFunctions(input_ctxt)
+  document.xpath\libxml2\xmlXPathRegisterAllFunctions(input_ctxt)
   ```
 
   **Реализация C:** [xpath.c:12149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-12149)
@@ -2700,7 +2700,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathRegisterFunc`](../../docs/core_catalog/bindings/document.lm2#L122595)
+- [`document.xpath\xmlXPathRegisterFunc`](../../docs/core_catalog/bindings/document.lm2#L122595)
 
   Зарегистрируйте новую function. Если `f` равен NULL, регистрация function отменяется.
 
@@ -2709,7 +2709,7 @@ XPath работает с boolean, числами, строками и набо�
   **Форма вызова [`xmlXPathRegisterFunc`](../../docs/core_catalog/bindings/document.lm2#L122595):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathRegisterFunc(input_ctxt input_name input_f)
+  document.xpath\libxml2\xmlXPathRegisterFunc(input_ctxt input_name input_f)
   ```
 
   **Реализация C:** [xpath.c:3674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3674)
@@ -2722,14 +2722,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathRegisterFuncLookup`](../../docs/core_catalog/bindings/document.lm2#L122641)
+- [`document.xpath\xmlXPathRegisterFuncLookup`](../../docs/core_catalog/bindings/document.lm2#L122641)
 
   function переадресации поиска.
 
   **Форма вызова [`xmlXPathRegisterFuncLookup`](../../docs/core_catalog/bindings/document.lm2#L122641):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathRegisterFuncLookup(input_ctxt input_f input_funcCtxt)
+  document.xpath\libxml2\xmlXPathRegisterFuncLookup(input_ctxt input_f input_funcCtxt)
   ```
 
   <details>
@@ -2749,7 +2749,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathRegisterFuncNS`](../../docs/core_catalog/bindings/document.lm2#L122563)
+- [`document.xpath\xmlXPathRegisterFuncNS`](../../docs/core_catalog/bindings/document.lm2#L122563)
 
   Зарегистрируйте новую function. Если `f` равен NULL, регистрация function отменяется.
 
@@ -2758,7 +2758,7 @@ XPath работает с boolean, числами, строками и набо�
   **Форма вызова [`xmlXPathRegisterFuncNS`](../../docs/core_catalog/bindings/document.lm2#L122563):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathRegisterFuncNS(input_ctxt input_name input_ns_uri input_f)
+  document.xpath\libxml2\xmlXPathRegisterFuncNS(input_ctxt input_name input_ns_uri input_f)
   ```
 
   **Реализация C:** [xpath.c:3689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3689)
@@ -2771,14 +2771,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathRegisteredFuncsCleanup`](../../docs/core_catalog/bindings/document.lm2#L123501)
+- [`document.xpath\xmlXPathRegisteredFuncsCleanup`](../../docs/core_catalog/bindings/document.lm2#L123501)
 
   Очистка данных context XPath, связанных с зарегистрированными function.
 
   **Форма вызова [`xmlXPathRegisteredFuncsCleanup`](../../docs/core_catalog/bindings/document.lm2#L123501):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathRegisteredFuncsCleanup(input_ctxt)
+  document.xpath\libxml2\xmlXPathRegisteredFuncsCleanup(input_ctxt)
   ```
 
   **Реализация C:** [xpath.c:3807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3807)
@@ -2791,14 +2791,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathRoundFunction`](../../docs/core_catalog/bindings/document.lm2#L122831)
+- [`document.xpath\xmlXPathRoundFunction`](../../docs/core_catalog/bindings/document.lm2#L122831)
 
   Реализуйте function XPath round(). round(number) function round возвращает число, ближайшее к argument и являющееся integer. Если таких чисел два, то возвращается то, которое ближе всего к положительной бесконечности.
 
   **Форма вызова [`xmlXPathRoundFunction`](../../docs/core_catalog/bindings/document.lm2#L122831):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathRoundFunction(input_ctxt input_nargs)
+  document.xpath\libxml2\xmlXPathRoundFunction(input_ctxt input_nargs)
   ```
 
   **Реализация C:** [xpath.c:8103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-8103)
@@ -2811,14 +2811,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathSumFunction`](../../docs/core_catalog/bindings/document.lm2#L122896)
+- [`document.xpath\xmlXPathSumFunction`](../../docs/core_catalog/bindings/document.lm2#L122896)
 
   Реализуйте function sum() XPath. sum(node-set) function sum возвращает сумму значений узлов в argument node-set.
 
   **Форма вызова [`xmlXPathSumFunction`](../../docs/core_catalog/bindings/document.lm2#L122896):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathSumFunction(input_ctxt input_nargs)
+  document.xpath\libxml2\xmlXPathSumFunction(input_ctxt input_nargs)
   ```
 
   **Реализация C:** [xpath.c:8029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-8029)
@@ -2831,14 +2831,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathTrueFunction`](../../docs/core_catalog/bindings/document.lm2#L122912)
+- [`document.xpath\xmlXPathTrueFunction`](../../docs/core_catalog/bindings/document.lm2#L122912)
 
   Реализуйте function true() XPath boolean true()
 
   **Форма вызова [`xmlXPathTrueFunction`](../../docs/core_catalog/bindings/document.lm2#L122912):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathTrueFunction(input_ctxt input_nargs)
+  document.xpath\libxml2\xmlXPathTrueFunction(input_ctxt input_nargs)
   ```
 
   **Реализация C:** [xpath.c:7903](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7903)
@@ -2851,7 +2851,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathValuePop`](../../docs/core_catalog/bindings/document.lm2#L123700)
+- [`document.xpath\xmlXPathValuePop`](../../docs/core_catalog/bindings/document.lm2#L123700)
 
   Извлекает верхний object XPath из stack значений.
 
@@ -2860,7 +2860,7 @@ XPath работает с boolean, числами, строками и набо�
   **Форма вызова [`xmlXPathValuePop`](../../docs/core_catalog/bindings/document.lm2#L123700):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathValuePop(input_ctxt)
+  document.xpath\libxml2\xmlXPathValuePop(input_ctxt)
   ```
 
   **Реализация C:** [xpath.c:1978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-1978)
@@ -2883,14 +2883,14 @@ XPath работает с boolean, числами, строками и набо�
 | `ctxt`, `doc` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `name`, `value`, `ns_uri`, `prefix`, `f`, `data`, `handler`, `error` | Имя с namespace для функции/переменной, её значение или обработчик. Prefix регистрирует namespace, options настраивает контекст, output/depth задают диагностический вывод. |
 
-- [`document\xpath\xmlXPathAddValues`](../../docs/core_catalog/bindings/document.lm2#L123710)
+- [`document.xpath\xmlXPathAddValues`](../../docs/core_catalog/bindings/document.lm2#L123710)
 
   Реализуйте операцию добавления к object XPath: числовые operator преобразуют свои операнды в числа, как если бы они вызывали function чисел.
 
   **Форма вызова [`xmlXPathAddValues`](../../docs/core_catalog/bindings/document.lm2#L123710):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathAddValues(input_ctxt)
+  document.xpath\libxml2\xmlXPathAddValues(input_ctxt)
   ```
 
   **Реализация C:** [xpath.c:5991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-5991)
@@ -2903,7 +2903,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathCompareValues`](../../docs/core_catalog/bindings/document.lm2#L122928)
+- [`document.xpath\xmlXPathCompareValues`](../../docs/core_catalog/bindings/document.lm2#L122928)
 
   Реализуйте операцию сравнения для object XPath: `arg1` < `arg2` (1, 1, ... `arg1` <= `arg2` (1, 0, ... `arg1` > `arg2` (0, 1, ... `arg1` >= `arg2` (0, 0, ....
 
@@ -2912,7 +2912,7 @@ XPath работает с boolean, числами, строками и набо�
   **Форма вызова [`xmlXPathCompareValues`](../../docs/core_catalog/bindings/document.lm2#L122928):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCompareValues(input_ctxt input_inf input_strict)
+  document.xpath\libxml2\xmlXPathCompareValues(input_ctxt input_inf input_strict)
   ```
 
   <details>
@@ -2932,7 +2932,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathContextSetCache`](../../docs/core_catalog/bindings/document.lm2#L122432)
+- [`document.xpath\xmlXPathContextSetCache`](../../docs/core_catalog/bindings/document.lm2#L122432)
 
   Создает/освобождает cache object в context XPath. При активации object XPath (xmlXPathObject) будут кэшироваться внутри для повторного использования.
 
@@ -2941,7 +2941,7 @@ XPath работает с boolean, числами, строками и набо�
   **Форма вызова [`xmlXPathContextSetCache`](../../docs/core_catalog/bindings/document.lm2#L122432):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathContextSetCache(input_ctxt input_active input_value input_options)
+  document.xpath\libxml2\xmlXPathContextSetCache(input_ctxt input_active input_value input_options)
   ```
 
   <details>
@@ -2966,14 +2966,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathDebugDumpCompExpr`](../../docs/core_catalog/bindings/document.lm2#L122191)
+- [`document.xpath\xmlXPathDebugDumpCompExpr`](../../docs/core_catalog/bindings/document.lm2#L122191)
 
   Создает дамп дерева скомпилированного выражения XPath.
 
   **Форма вызова [`xmlXPathDebugDumpCompExpr`](../../docs/core_catalog/bindings/document.lm2#L122191):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathDebugDumpCompExpr(input_output input_comp input_depth)
+  document.xpath\libxml2\xmlXPathDebugDumpCompExpr(input_output input_comp input_depth)
   ```
 
   **Реализация C:** [xpath.c:1474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-1474)
@@ -2986,7 +2986,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathDifference`](../../docs/core_catalog/bindings/document.lm2#L123319)
+- [`document.xpath\xmlXPathDifference`](../../docs/core_catalog/bindings/document.lm2#L123319)
 
   Реализует function EXSLT - Устанавливает разницу(): набор узлов, набор:разница (набор узлов, набор узлов)
 
@@ -2995,7 +2995,7 @@ XPath работает с boolean, числами, строками и набо�
   **Форма вызова [`xmlXPathDifference`](../../docs/core_catalog/bindings/document.lm2#L123319):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathDifference(input_nodes1 input_nodes2)
+  document.xpath\libxml2\xmlXPathDifference(input_nodes1 input_nodes2)
   ```
 
   **Реализация C:** [xpath.c:3303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3303)
@@ -3008,7 +3008,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathDistinct`](../../docs/core_catalog/bindings/document.lm2#L123300)
+- [`document.xpath\xmlXPathDistinct`](../../docs/core_catalog/bindings/document.lm2#L123300)
 
   Реализует function EXSLT - Sets Different(): набор узлов set:distinct (набор узлов) `nodes` сортируется по порядку документов, затем вызывается exslSetsDistinctSorted с отсортированным набором узлов.
 
@@ -3017,7 +3017,7 @@ XPath работает с boolean, числами, строками и набо�
   **Форма вызова [`xmlXPathDistinct`](../../docs/core_catalog/bindings/document.lm2#L123300):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathDistinct(input_nodes)
+  document.xpath\libxml2\xmlXPathDistinct(input_nodes)
   ```
 
   **Реализация C:** [xpath.c:3425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3425)
@@ -3030,7 +3030,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathDistinctSorted`](../../docs/core_catalog/bindings/document.lm2#L123307)
+- [`document.xpath\xmlXPathDistinctSorted`](../../docs/core_catalog/bindings/document.lm2#L123307)
 
   Реализует function EXSLT - Sets Different(): набор узлов set:distinct (набор узлов)
 
@@ -3039,7 +3039,7 @@ XPath работает с boolean, числами, строками и набо�
   **Форма вызова [`xmlXPathDistinctSorted`](../../docs/core_catalog/bindings/document.lm2#L123307):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathDistinctSorted(input_nodes)
+  document.xpath\libxml2\xmlXPathDistinctSorted(input_nodes)
   ```
 
   **Реализация C:** [xpath.c:3376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3376)
@@ -3052,12 +3052,12 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathDivValues`](../../docs/core_catalog/bindings/document.lm2#L123715)
+- [`document.xpath\xmlXPathDivValues`](../../docs/core_catalog/bindings/document.lm2#L123715)
 
   **Форма вызова [`xmlXPathDivValues`](../../docs/core_catalog/bindings/document.lm2#L123715):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathDivValues(input_ctxt)
+  document.xpath\libxml2\xmlXPathDivValues(input_ctxt)
   ```
 
   **Реализация C:** [xpath.c:6058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6058)
@@ -3070,7 +3070,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathEqualValues`](../../docs/core_catalog/bindings/document.lm2#L123628)
+- [`document.xpath\xmlXPathEqualValues`](../../docs/core_catalog/bindings/document.lm2#L123628)
 
   Реализуйте операцию равенства для содержимого object XPath: `arg1` == `arg2`.
 
@@ -3079,7 +3079,7 @@ XPath работает с boolean, числами, строками и набо�
   **Форма вызова [`xmlXPathEqualValues`](../../docs/core_catalog/bindings/document.lm2#L123628):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathEqualValues(input_ctxt)
+  document.xpath\libxml2\xmlXPathEqualValues(input_ctxt)
   ```
 
   **Реализация C:** [xpath.c:5702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-5702)
@@ -3092,14 +3092,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathErr`](../../docs/core_catalog/bindings/document.lm2#L122683)
+- [`document.xpath\xmlXPathErr`](../../docs/core_catalog/bindings/document.lm2#L122683)
 
   Обработка ошибки XPath
 
   **Форма вызова [`xmlXPathErr`](../../docs/core_catalog/bindings/document.lm2#L122683):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathErr(input_ctxt input_error)
+  document.xpath\libxml2\xmlXPathErr(input_ctxt input_error)
   ```
 
   **Реализация C:** [xpath.c:777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-777)
@@ -3112,14 +3112,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathFreeCompExpr`](../../docs/core_catalog/bindings/document.lm2#L123479)
+- [`document.xpath\xmlXPathFreeCompExpr`](../../docs/core_catalog/bindings/document.lm2#L123479)
 
   Освободите memory, выделенную `comp`.
 
   **Форма вызова [`xmlXPathFreeCompExpr`](../../docs/core_catalog/bindings/document.lm2#L123479):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathFreeCompExpr(input_comp)
+  document.xpath\libxml2\xmlXPathFreeCompExpr(input_comp)
   ```
 
   **Реализация C:** [xpath.c:970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-970)
@@ -3132,14 +3132,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathFreeContext`](../../docs/core_catalog/bindings/document.lm2#L123489)
+- [`document.xpath\xmlXPathFreeContext`](../../docs/core_catalog/bindings/document.lm2#L123489)
 
   Освободите xmlXPathContext
 
   **Форма вызова [`xmlXPathFreeContext`](../../docs/core_catalog/bindings/document.lm2#L123489):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathFreeContext(input_ctxt)
+  document.xpath\libxml2\xmlXPathFreeContext(input_ctxt)
   ```
 
   **Реализация C:** [xpath.c:4762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4762)
@@ -3152,12 +3152,12 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathInit`](../../docs/core_catalog/bindings/document.lm2#L123097)
+- [`document.xpath\xmlXPathInit`](../../docs/core_catalog/bindings/document.lm2#L123097)
 
   **Форма вызова [`xmlXPathInit`](../../docs/core_catalog/bindings/document.lm2#L123097):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathInit()
+  document.xpath\libxml2\xmlXPathInit()
   ```
 
   <details>
@@ -3177,7 +3177,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathIntersection`](../../docs/core_catalog/bindings/document.lm2#L123327)
+- [`document.xpath\xmlXPathIntersection`](../../docs/core_catalog/bindings/document.lm2#L123327)
 
   Реализует function EXSLT — Устанавливает пересечение(): набор узлов: набор узлов:пересечение (набор узлов, набор узлов)
 
@@ -3186,7 +3186,7 @@ XPath работает с boolean, числами, строками и набо�
   **Форма вызова [`xmlXPathIntersection`](../../docs/core_catalog/bindings/document.lm2#L123327):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathIntersection(input_nodes1 input_nodes2)
+  document.xpath\libxml2\xmlXPathIntersection(input_nodes1 input_nodes2)
   ```
 
   **Реализация C:** [xpath.c:3341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3341)
@@ -3199,7 +3199,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathIsInf`](../../docs/core_catalog/bindings/document.lm2#L122114)
+- [`document.xpath\xmlXPathIsInf`](../../docs/core_catalog/bindings/document.lm2#L122114)
 
   Проверяет, является ли double бесконечностью.
 
@@ -3208,7 +3208,7 @@ XPath работает с boolean, числами, строками и набо�
   **Форма вызова [`xmlXPathIsInf`](../../docs/core_catalog/bindings/document.lm2#L122114):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathIsInf(input_val)
+  document.xpath\libxml2\xmlXPathIsInf(input_val)
   ```
 
   <a id="worked-capi_650358de62fd89d5"></a>
@@ -3217,7 +3217,7 @@ XPath работает с boolean, числами, строками и набо�
   Сохраним ответ `xmlXPathIsInf` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches := 0, flag := document\xpath\libxml2\xmlXPathIsInf(val)
+  int: matches := 0, flag := document.xpath\libxml2\xmlXPathIsInf(val)
   if: flag
       matches += 1
   ```
@@ -3234,7 +3234,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathIsNaN`](../../docs/core_catalog/bindings/document.lm2#L122121)
+- [`document.xpath\xmlXPathIsNaN`](../../docs/core_catalog/bindings/document.lm2#L122121)
 
   Проверяет, является ли double NaN.
 
@@ -3243,7 +3243,7 @@ XPath работает с boolean, числами, строками и набо�
   **Форма вызова [`xmlXPathIsNaN`](../../docs/core_catalog/bindings/document.lm2#L122121):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathIsNaN(input_val)
+  document.xpath\libxml2\xmlXPathIsNaN(input_val)
   ```
 
   **Реализация C:** [xpath.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-250)
@@ -3256,7 +3256,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathLeading`](../../docs/core_catalog/bindings/document.lm2#L123337)
+- [`document.xpath\xmlXPathLeading`](../../docs/core_catalog/bindings/document.lm2#L123337)
 
   Реализует function EXSLT - Sets Leading(): node-set set:leading (node-set, node-set) `nodes1` и `nodes2` сортируются по порядку документов, затем вызывается exslSetsLeadingSorted.
 
@@ -3265,7 +3265,7 @@ XPath работает с boolean, числами, строками и набо�
   **Форма вызова [`xmlXPathLeading`](../../docs/core_catalog/bindings/document.lm2#L123337):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathLeading(input_nodes1 input_nodes2)
+  document.xpath\libxml2\xmlXPathLeading(input_nodes1 input_nodes2)
   ```
 
   **Реализация C:** [xpath.c:3548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3548)
@@ -3278,7 +3278,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathLeadingSorted`](../../docs/core_catalog/bindings/document.lm2#L123346)
+- [`document.xpath\xmlXPathLeadingSorted`](../../docs/core_catalog/bindings/document.lm2#L123346)
 
   Реализует function EXSLT - Sets Leading(): набор узлов set:leading (набор узлов, набор узлов)
 
@@ -3287,7 +3287,7 @@ XPath работает с boolean, числами, строками и набо�
   **Форма вызова [`xmlXPathLeadingSorted`](../../docs/core_catalog/bindings/document.lm2#L123346):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathLeadingSorted(input_nodes1 input_nodes2)
+  document.xpath\libxml2\xmlXPathLeadingSorted(input_nodes1 input_nodes2)
   ```
 
   **Реализация C:** [xpath.c:3528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3528)
@@ -3300,14 +3300,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathModValues`](../../docs/core_catalog/bindings/document.lm2#L123728)
+- [`document.xpath\xmlXPathModValues`](../../docs/core_catalog/bindings/document.lm2#L123728)
 
   Реализуйте операцию модификации для object XPath: `arg1` / `arg2` Числовые operator преобразуют свои операнды в числа, как если бы они вызывали function номера.
 
   **Форма вызова [`xmlXPathModValues`](../../docs/core_catalog/bindings/document.lm2#L123728):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathModValues(input_ctxt)
+  document.xpath\libxml2\xmlXPathModValues(input_ctxt)
   ```
 
   **Реализация C:** [xpath.c:6080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6080)
@@ -3320,14 +3320,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathMultValues`](../../docs/core_catalog/bindings/document.lm2#L123735)
+- [`document.xpath\xmlXPathMultValues`](../../docs/core_catalog/bindings/document.lm2#L123735)
 
   Реализуйте операцию умножения для object XPath: числовые operator преобразуют свои операнды в числа, как если бы они вызывали function числа.
 
   **Форма вызова [`xmlXPathMultValues`](../../docs/core_catalog/bindings/document.lm2#L123735):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathMultValues(input_ctxt)
+  document.xpath\libxml2\xmlXPathMultValues(input_ctxt)
   ```
 
   **Реализация C:** [xpath.c:6035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6035)
@@ -3340,7 +3340,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathNotEqualValues`](../../docs/core_catalog/bindings/document.lm2#L123635)
+- [`document.xpath\xmlXPathNotEqualValues`](../../docs/core_catalog/bindings/document.lm2#L123635)
 
   Реализуйте операцию равенства для содержимого object XPath: `arg1` == `arg2`.
 
@@ -3349,7 +3349,7 @@ XPath работает с boolean, числами, строками и набо�
   **Форма вызова [`xmlXPathNotEqualValues`](../../docs/core_catalog/bindings/document.lm2#L123635):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNotEqualValues(input_ctxt)
+  document.xpath\libxml2\xmlXPathNotEqualValues(input_ctxt)
   ```
 
   **Реализация C:** [xpath.c:5775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-5775)
@@ -3362,7 +3362,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathNsLookup`](../../docs/core_catalog/bindings/document.lm2#L122473)
+- [`document.xpath\xmlXPathNsLookup`](../../docs/core_catalog/bindings/document.lm2#L122473)
 
   Найдите в array объявлений namespace context заданное имя namespace, связанное с данным префиксом.
 
@@ -3371,7 +3371,7 @@ XPath работает с boolean, числами, строками и набо�
   **Форма вызова [`xmlXPathNsLookup`](../../docs/core_catalog/bindings/document.lm2#L122473):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNsLookup(input_ctxt input_prefix)
+  document.xpath\libxml2\xmlXPathNsLookup(input_ctxt input_prefix)
   ```
 
   **Реализация C:** [xpath.c:4005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4005)
@@ -3384,7 +3384,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathOrderDocElems`](../../docs/core_catalog/bindings/document.lm2#L123212)
+- [`document.xpath\xmlXPathOrderDocElems`](../../docs/core_catalog/bindings/document.lm2#L123212)
 
   function оценки.
 
@@ -3393,7 +3393,7 @@ XPath работает с boolean, числами, строками и набо�
   **Форма вызова [`xmlXPathOrderDocElems`](../../docs/core_catalog/bindings/document.lm2#L123212):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathOrderDocElems(input_doc)
+  document.xpath\libxml2\xmlXPathOrderDocElems(input_doc)
   ```
 
   <details>
@@ -3414,7 +3414,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathRegisterNs`](../../docs/core_catalog/bindings/document.lm2#L122529)
+- [`document.xpath\xmlXPathRegisterNs`](../../docs/core_catalog/bindings/document.lm2#L122529)
 
   Расширение context.
 
@@ -3423,7 +3423,7 @@ XPath работает с boolean, числами, строками и набо�
   **Форма вызова [`xmlXPathRegisterNs`](../../docs/core_catalog/bindings/document.lm2#L122529):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathRegisterNs(input_ctxt input_prefix input_ns_uri)
+  document.xpath\libxml2\xmlXPathRegisterNs(input_ctxt input_prefix input_ns_uri)
   ```
 
   <details>
@@ -3443,7 +3443,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathRegisterVariable`](../../docs/core_catalog/bindings/document.lm2#L122579)
+- [`document.xpath\xmlXPathRegisterVariable`](../../docs/core_catalog/bindings/document.lm2#L122579)
 
   Зарегистрируйте новое значение переменной. Если `value` равен NULL, регистрация переменной отменяется.
 
@@ -3452,7 +3452,7 @@ XPath работает с boolean, числами, строками и набо�
   **Форма вызова [`xmlXPathRegisterVariable`](../../docs/core_catalog/bindings/document.lm2#L122579):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathRegisterVariable(input_ctxt input_name input_value)
+  document.xpath\libxml2\xmlXPathRegisterVariable(input_ctxt input_name input_value)
   ```
 
   **Реализация C:** [xpath.c:3831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3831)
@@ -3465,14 +3465,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathRegisterVariableLookup`](../../docs/core_catalog/bindings/document.lm2#L122655)
+- [`document.xpath\xmlXPathRegisterVariableLookup`](../../docs/core_catalog/bindings/document.lm2#L122655)
 
   Переадресация поиска переменных.
 
   **Форма вызова [`xmlXPathRegisterVariableLookup`](../../docs/core_catalog/bindings/document.lm2#L122655):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathRegisterVariableLookup(input_ctxt input_f input_data)
+  document.xpath\libxml2\xmlXPathRegisterVariableLookup(input_ctxt input_f input_data)
   ```
 
   <details>
@@ -3492,7 +3492,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathRegisterVariableNS`](../../docs/core_catalog/bindings/document.lm2#L122546)
+- [`document.xpath\xmlXPathRegisterVariableNS`](../../docs/core_catalog/bindings/document.lm2#L122546)
 
   Зарегистрируйте новое значение переменной. Если `value` равен NULL, регистрация переменной отменяется.
 
@@ -3501,7 +3501,7 @@ XPath работает с boolean, числами, строками и набо�
   **Форма вызова [`xmlXPathRegisterVariableNS`](../../docs/core_catalog/bindings/document.lm2#L122546):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathRegisterVariableNS(input_ctxt input_name input_ns_uri input_value)
+  document.xpath\libxml2\xmlXPathRegisterVariableNS(input_ctxt input_name input_ns_uri input_value)
   ```
 
   **Реализация C:** [xpath.c:3847](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3847)
@@ -3514,14 +3514,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathRegisteredNsCleanup`](../../docs/core_catalog/bindings/document.lm2#L123507)
+- [`document.xpath\xmlXPathRegisteredNsCleanup`](../../docs/core_catalog/bindings/document.lm2#L123507)
 
   Очистка данных context XPath, связанных с зарегистрированными переменными.
 
   **Форма вызова [`xmlXPathRegisteredNsCleanup`](../../docs/core_catalog/bindings/document.lm2#L123507):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathRegisteredNsCleanup(input_ctxt)
+  document.xpath\libxml2\xmlXPathRegisteredNsCleanup(input_ctxt)
   ```
 
   **Реализация C:** [xpath.c:4033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4033)
@@ -3534,14 +3534,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathRegisteredVariablesCleanup`](../../docs/core_catalog/bindings/document.lm2#L123513)
+- [`document.xpath\xmlXPathRegisteredVariablesCleanup`](../../docs/core_catalog/bindings/document.lm2#L123513)
 
   Очистка данных context XPath, связанных с зарегистрированными переменными.
 
   **Форма вызова [`xmlXPathRegisteredVariablesCleanup`](../../docs/core_catalog/bindings/document.lm2#L123513):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathRegisteredVariablesCleanup(input_ctxt)
+  document.xpath\libxml2\xmlXPathRegisteredVariablesCleanup(input_ctxt)
   ```
 
   **Реализация C:** [xpath.c:3942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3942)
@@ -3554,14 +3554,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L122627)
+- [`document.xpath\xmlXPathSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L122627)
 
   Зарегистрируйте callback, которая будет вызываться при ошибках и предупреждениях. Если обработчик — NULL, обработчик ошибок будет деактивирован.
 
   **Форма вызова [`xmlXPathSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L122627):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathSetErrorHandler(input_ctxt input_handler input_context)
+  document.xpath\libxml2\xmlXPathSetErrorHandler(input_ctxt input_handler input_context)
   ```
 
   <details>
@@ -3581,14 +3581,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathSubValues`](../../docs/core_catalog/bindings/document.lm2#L123748)
+- [`document.xpath\xmlXPathSubValues`](../../docs/core_catalog/bindings/document.lm2#L123748)
 
   Реализуйте операцию вычитания для object XPath: числовые operator преобразуют свои операнды в числа, как если бы они вызывали function чисел.
 
   **Форма вызова [`xmlXPathSubValues`](../../docs/core_catalog/bindings/document.lm2#L123748):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathSubValues(input_ctxt)
+  document.xpath\libxml2\xmlXPathSubValues(input_ctxt)
   ```
 
   **Реализация C:** [xpath.c:6013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6013)
@@ -3601,7 +3601,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathTrailing`](../../docs/core_catalog/bindings/document.lm2#L123356)
+- [`document.xpath\xmlXPathTrailing`](../../docs/core_catalog/bindings/document.lm2#L123356)
 
   Реализует function EXSLT - Sets Trailing(): node-set set:trailing (node-set, node-set) `nodes1` и `nodes2` сортируются по порядку документов, затем вызывается #xmlXPathTrailingSorted.
 
@@ -3610,7 +3610,7 @@ XPath работает с boolean, числами, строками и набо�
   **Форма вызова [`xmlXPathTrailing`](../../docs/core_catalog/bindings/document.lm2#L123356):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathTrailing(input_nodes1 input_nodes2)
+  document.xpath\libxml2\xmlXPathTrailing(input_nodes1 input_nodes2)
   ```
 
   **Реализация C:** [xpath.c:3648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3648)
@@ -3623,7 +3623,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathTrailingSorted`](../../docs/core_catalog/bindings/document.lm2#L123365)
+- [`document.xpath\xmlXPathTrailingSorted`](../../docs/core_catalog/bindings/document.lm2#L123365)
 
   Реализует function EXSLT - Sets Trailing(): набор узлов set:trailing (набор узлов, набор узлов)
 
@@ -3632,7 +3632,7 @@ XPath работает с boolean, числами, строками и набо�
   **Форма вызова [`xmlXPathTrailingSorted`](../../docs/core_catalog/bindings/document.lm2#L123365):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathTrailingSorted(input_nodes1 input_nodes2)
+  document.xpath\libxml2\xmlXPathTrailingSorted(input_nodes1 input_nodes2)
   ```
 
   **Реализация C:** [xpath.c:3628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3628)
@@ -3645,14 +3645,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathValueFlipSign`](../../docs/core_catalog/bindings/document.lm2#L123755)
+- [`document.xpath\xmlXPathValueFlipSign`](../../docs/core_catalog/bindings/document.lm2#L123755)
 
   Реализуйте унарную операцию - для object XPath. Числовые operator преобразуют свои операнды в числа, как если бы они вызывали function числа.
 
   **Форма вызова [`xmlXPathValueFlipSign`](../../docs/core_catalog/bindings/document.lm2#L123755):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathValueFlipSign(input_ctxt)
+  document.xpath\libxml2\xmlXPathValueFlipSign(input_ctxt)
   ```
 
   **Реализация C:** [xpath.c:5976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-5976)
@@ -3665,7 +3665,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathValuePush`](../../docs/core_catalog/bindings/document.lm2#L123088)
+- [`document.xpath\xmlXPathValuePush`](../../docs/core_catalog/bindings/document.lm2#L123088)
 
   Помещает новый object XPath поверх stack значений. Если значение равно NULL, в context анализатора записывается ошибка memory.
 
@@ -3674,7 +3674,7 @@ XPath работает с boolean, числами, строками и набо�
   **Форма вызова [`xmlXPathValuePush`](../../docs/core_catalog/bindings/document.lm2#L123088):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathValuePush(input_ctxt input_value)
+  document.xpath\libxml2\xmlXPathValuePush(input_ctxt input_value)
   ```
 
   <details>
@@ -3694,7 +3694,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathVariableLookup`](../../docs/core_catalog/bindings/document.lm2#L122446)
+- [`document.xpath\xmlXPathVariableLookup`](../../docs/core_catalog/bindings/document.lm2#L122446)
 
   Найдите в array переменных context заданное значение переменной.
 
@@ -3703,7 +3703,7 @@ XPath работает с boolean, числами, строками и набо�
   **Форма вызова [`xmlXPathVariableLookup`](../../docs/core_catalog/bindings/document.lm2#L122446):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathVariableLookup(input_ctxt input_name)
+  document.xpath\libxml2\xmlXPathVariableLookup(input_ctxt input_name)
   ```
 
   **Реализация C:** [xpath.c:3891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3891)
@@ -3716,7 +3716,7 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPathVariableLookupNS`](../../docs/core_catalog/bindings/document.lm2#L122501)
+- [`document.xpath\xmlXPathVariableLookupNS`](../../docs/core_catalog/bindings/document.lm2#L122501)
 
   Найдите в array переменных context заданное значение переменной.
 
@@ -3725,7 +3725,7 @@ XPath работает с boolean, числами, строками и набо�
   **Форма вызова [`xmlXPathVariableLookupNS`](../../docs/core_catalog/bindings/document.lm2#L122501):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathVariableLookupNS(input_ctxt input_name input_ns_uri)
+  document.xpath\libxml2\xmlXPathVariableLookupNS(input_ctxt input_name input_ns_uri)
   ```
 
   **Реализация C:** [xpath.c:3915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3915)
@@ -3738,14 +3738,14 @@ XPath работает с boolean, числами, строками и набо�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xpath\xmlXPatherror`](../../docs/core_catalog/bindings/document.lm2#L122671)
+- [`document.xpath\xmlXPatherror`](../../docs/core_catalog/bindings/document.lm2#L122671)
 
   Отчет об ошибках.
 
   **Форма вызова [`xmlXPatherror`](../../docs/core_catalog/bindings/document.lm2#L122671):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPatherror(input_ctxt input_file input_line input_no)
+  document.xpath\libxml2\xmlXPatherror(input_ctxt input_file input_line input_no)
   ```
 
   **Реализация C:** [xpath.c:790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-790)

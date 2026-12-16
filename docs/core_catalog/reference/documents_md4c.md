@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/documents_md4c.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\markup](../bindings/document.lm2#L68056).
+Адаптеры: [document.markup](../bindings/document.lm2#L68056).
 
 Версия: `v0.6.0`.
 Записей: **9**; кандидатов вызова: **2**; scalar prototypes: **0**.
 
-Пакеты: `document\markup`.
+Пакеты: `document.markup`.
 CMake: `LMX::md4c`, `LMX::md4c_html`.
 
 | Категория | Записи |

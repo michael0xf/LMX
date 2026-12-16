@@ -14,7 +14,7 @@ TryPng:
     return: @uint8_t
     run:
         size :uint32_t 8
-        return: image\tpng\tpng_get_rgba(signature size width height)
+        return: image.tpng\tpng_get_rgba(signature size width height)
 ```
 
 The decoder returns a null pointer and clears both dimensions. Sizes from an earlier image cannot leak into the result.
@@ -58,7 +58,7 @@ uint8_t * tpng_get_rgba ( const uint8_t * rawData , uint32_t rawSize , uint32_t 
 **Call shape [`tpng_get_rgba`](../image.lm2#L79793):**
 
 ```lm2
-image\tpng\tpng_get_rgba(input_rawData input_rawSize input_w input_h)
+image.tpng\tpng_get_rgba(input_rawData input_rawSize input_w input_h)
 ```
 
 **C implementation:** [tpng.c:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftpng%2Ftpng.c&lang=en#line-262)
@@ -84,7 +84,7 @@ MoreSystemsTpngRgba:
             width := 0
             height := 0
         expected :[]uchar [255 0 0 255 0 255 0 128]
-        rgba :@uchar image\tpng\tpng_get_rgba(@(SystemsFixtures\png[0]) length(SystemsFixtures\png) @width @height)
+        rgba :@uchar image.tpng\tpng_get_rgba(@(SystemsFixtures\png[0]) length(SystemsFixtures\png) @width @height)
         Standard\assert(rgba != 0 && width = 2 && height = 1)
         Standard\assert(Standard\memcmp(rgba @expected[0] 8) = 0)
         Standard\free(rgba)

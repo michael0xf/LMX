@@ -29,14 +29,14 @@
 | `pngs`, `png_count` | Массив исходных изображений и число изображений. |
 | `imgs_out` | Выходной массив описаний размещённых изображений; подготовьте запись на каждый вход. |
 
-- [`image\cp_make_atlas`](../../docs/core_catalog/bindings/image.lm2#L2363)
+- [`image.cp_make_atlas`](../../docs/core_catalog/bindings/image.lm2#L2363)
 
   Создает изображение атласа в memory. Пиксели атласа сохраняются в возвращенном изображении. освободите пиксели, когда закончите с ними. Пользователь должен предоставить array cp_atlas_image_t для параметра `imgs`. `imgs` содержит информацию об ультрафиолетовых координатах связанного изображения в array `pngs`. Выходное изображение имеет buffer пикселей NULL на случай ошибок.
 
   **Форма вызова [`cp_make_atlas`](../../docs/core_catalog/bindings/image.lm2#L2363):**
 
   ```lm2
-  image\cute_png\cp_make_atlas(input_atlasWidth input_atlasHeight input_pngs input_png_count input_imgs_out)
+  image.cute_png\cp_make_atlas(input_atlasWidth input_atlasHeight input_pngs input_png_count input_imgs_out)
   ```
 
   <a id="worked-capi_51dcaf983d581812"></a>
@@ -47,12 +47,12 @@
   ```lm2
   ReadCpMakeAtlas:
       int: atlasWidth atlasHeight
-      const: pngs :@image\cute_png\cp_image_t
+      const: pngs :@image.cute_png\cp_image_t
       png_count :int
-      imgs_out :@image\cute_png\cp_atlas_image_t
-      return: image\cute_png\cp_image_t
+      imgs_out :@image.cute_png\cp_atlas_image_t
+      return: image.cute_png\cp_image_t
       run:
-          return: image\cute_png\cp_make_atlas(atlasWidth atlasHeight pngs png_count imgs_out)
+          return: image.cute_png\cp_make_atlas(atlasWidth atlasHeight pngs png_count imgs_out)
   ```
 
   При вызове `run` получим значение типа `cp_image_t`. Его можно передать следующему методу с таким же типом входа.
@@ -78,14 +78,14 @@
 | `x`, `y`, `x1`, `y1`, `x2`, `y2` | Координаты клетки или двух проверяемых клеток. |
 | `solid` | Признак занятой клетки при обновлении карты. |
 
-- [`image\stbcc_get_unique_id`](../../docs/core_catalog/bindings/image.lm2#L74970)
+- [`image.stbcc_get_unique_id`](../../docs/core_catalog/bindings/image.lm2#L74970)
 
   получить уникальный идентификатор подключенного компонента, в котором он находится; он не обязательно маленький, вам понадобится hash table или что-то еще, чтобы переназначить его (или просто используйте
 
   **Форма вызова [`stbcc_get_unique_id`](../../docs/core_catalog/bindings/image.lm2#L74970):**
 
   ```lm2
-  image\stb\stbcc_get_unique_id(input_g input_x input_y)
+  image.stb\stbcc_get_unique_id(input_g input_x input_y)
   ```
 
   **Реализация в заголовке:** [stb_connected_components.h:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-297) · [LMX adapter: image.lm2:74960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74960)
@@ -98,14 +98,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stbcc_grid_sizeof`](../../docs/core_catalog/bindings/image.lm2#L76045)
+- [`image.stbcc_grid_sizeof`](../../docs/core_catalog/bindings/image.lm2#L76045)
 
   ///////////////////////////////////////////////////////////////////////////////////////
 
   **Форма вызова [`stbcc_grid_sizeof`](../../docs/core_catalog/bindings/image.lm2#L76045):**
 
   ```lm2
-  image\stb\stbcc_grid_sizeof()
+  image.stb\stbcc_grid_sizeof()
   ```
 
   <a id="worked-capi_f4f68748e9e2c5b4"></a>
@@ -114,7 +114,7 @@
   Сравним результат `stbcc_grid_sizeof` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :size_t image\stb\stbcc_grid_sizeof()
+  measured :size_t image.stb\stbcc_grid_sizeof()
   atLeast16 :int (measured >= 16)
   ```
 
@@ -139,14 +139,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stbcc_init_grid`](../../docs/core_catalog/bindings/image.lm2#L75015)
+- [`image.stbcc_init_grid`](../../docs/core_catalog/bindings/image.lm2#L75015)
 
   инициализировать сетку, значение карты [] равно 0 = проходимо, не-0 является сплошным
 
   **Форма вызова [`stbcc_init_grid`](../../docs/core_catalog/bindings/image.lm2#L75015):**
 
   ```lm2
-  image\stb\stbcc_init_grid(input_g input_map input_w input_h)
+  image.stb\stbcc_init_grid(input_g input_map input_w input_h)
   ```
 
   **Реализация в заголовке:** [stb_connected_components.h:588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-588) · [LMX adapter: image.lm2:75005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75005)
@@ -159,14 +159,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stbcc_query_grid_node_connection`](../../docs/core_catalog/bindings/image.lm2#L75000)
+- [`image.stbcc_query_grid_node_connection`](../../docs/core_catalog/bindings/image.lm2#L75000)
 
   запрос, достижимы ли два квадрата сетки друг от друга
 
   **Форма вызова [`stbcc_query_grid_node_connection`](../../docs/core_catalog/bindings/image.lm2#L75000):**
 
   ```lm2
-  image\stb\stbcc_query_grid_node_connection(input_g input_x1 input_y1 input_x2 input_y2)
+  image.stb\stbcc_query_grid_node_connection(input_g input_x1 input_y1 input_x2 input_y2)
   ```
 
   **Реализация в заголовке:** [stb_connected_components.h:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-273) · [LMX adapter: image.lm2:74989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74989)
@@ -179,14 +179,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stbcc_update_batch_begin`](../../docs/core_catalog/bindings/image.lm2#L76166)
+- [`image.stbcc_update_batch_begin`](../../docs/core_catalog/bindings/image.lm2#L76166)
 
   ///////////////////////////////////////////////////////////////////////////////////////
 
   **Форма вызова [`stbcc_update_batch_begin`](../../docs/core_catalog/bindings/image.lm2#L76166):**
 
   ```lm2
-  image\stb\stbcc_update_batch_begin(input_g)
+  image.stb\stbcc_update_batch_begin(input_g)
   ```
 
   <details>
@@ -208,12 +208,12 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stbcc_update_batch_end`](../../docs/core_catalog/bindings/image.lm2#L76171)
+- [`image.stbcc_update_batch_end`](../../docs/core_catalog/bindings/image.lm2#L76171)
 
   **Форма вызова [`stbcc_update_batch_end`](../../docs/core_catalog/bindings/image.lm2#L76171):**
 
   ```lm2
-  image\stb\stbcc_update_batch_end(input_g)
+  image.stb\stbcc_update_batch_end(input_g)
   ```
 
   **Реализация в заголовке:** [stb_connected_components.h:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-576) · [LMX adapter: image.lm2:76161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76161)
@@ -226,14 +226,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stbcc_update_grid`](../../docs/core_catalog/bindings/image.lm2#L74984)
+- [`image.stbcc_update_grid`](../../docs/core_catalog/bindings/image.lm2#L74984)
 
   ///////////////////////////////////////////////////////////////////////////////////////
 
   **Форма вызова [`stbcc_update_grid`](../../docs/core_catalog/bindings/image.lm2#L74984):**
 
   ```lm2
-  image\stb\stbcc_update_grid(input_g input_x input_y input_solid)
+  image.stb\stbcc_update_grid(input_g input_x input_y input_solid)
   ```
 
   <details>
@@ -255,14 +255,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stbcc_query_grid_open`](../../docs/core_catalog/bindings/image.lm2#L74956)
+- [`image.stbcc_query_grid_open`](../../docs/core_catalog/bindings/image.lm2#L74956)
 
   запросить structure данных сетки, является ли данный квадрат открытым или нет
 
   **Форма вызова [`stbcc_query_grid_open`](../../docs/core_catalog/bindings/image.lm2#L74956):**
 
   ```lm2
-  image\stb\stbcc_query_grid_open(input_g input_x input_y)
+  image.stb\stbcc_query_grid_open(input_g input_x input_y)
   ```
 
   **Реализация в заголовке:** [stb_connected_components.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-292) · [LMX adapter: image.lm2:74947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74947)
@@ -286,14 +286,14 @@
 | `data`, `pixels`, `w`, `h`, `stride_in_bytes` | Пиксельные данные, размеры изображения и шаг строки в байтах. |
 | `weighting` | Весовые коэффициенты выбора вариантов плиток. |
 
-- [`image\stbhw_build_tileset_from_image`](../../docs/core_catalog/bindings/image.lm2#L75085)
+- [`image.stbhw_build_tileset_from_image`](../../docs/core_catalog/bindings/image.lm2#L75085)
 
   создайте набор плиток из изображения, соответствующего шаблону, созданному этой библиотекой. (вы выделяете memory для stbhw_tileset, и function заполняет ее; memory для отдельных плиток — malloc()ed). возвращает ненулевое значение в случае успеха, 0 в случае ошибки.
 
   **Форма вызова [`stbhw_build_tileset_from_image`](../../docs/core_catalog/bindings/image.lm2#L75085):**
 
   ```lm2
-  image\stb\stbhw_build_tileset_from_image(input_ts input_pixels input_stride_in_bytes input_w input_h)
+  image.stb\stbhw_build_tileset_from_image(input_ts input_pixels input_stride_in_bytes input_w input_h)
   ```
 
   **Реализация в заголовке:** [stb_herringbone_wang_tile.h:882](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-882) · [LMX adapter: image.lm2:75071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75071)
@@ -306,14 +306,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stbhw_free_tileset`](../../docs/core_catalog/bindings/image.lm2#L76181)
+- [`image.stbhw_free_tileset`](../../docs/core_catalog/bindings/image.lm2#L76181)
 
   бесплатно набор тайлов, созданный stbhw_build_tileset_from_image
 
   **Форма вызова [`stbhw_free_tileset`](../../docs/core_catalog/bindings/image.lm2#L76181):**
 
   ```lm2
-  image\stb\stbhw_free_tileset(input_ts)
+  image.stb\stbhw_free_tileset(input_ts)
   ```
 
   **Реализация в заголовке:** [stb_herringbone_wang_tile.h:950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-950) · [LMX adapter: image.lm2:76176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76176)
@@ -326,14 +326,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stbhw_generate_image`](../../docs/core_catalog/bindings/image.lm2#L75066)
+- [`image.stbhw_generate_image`](../../docs/core_catalog/bindings/image.lm2#L75066)
 
   создать карту размером w * h пикселей (3-byte каждый) возвращает ненулевое значение в случае успеха, 0 в случае ошибки не является thread-safe (использует глобальную structure данных, чтобы избежать управления memory) взвешивание должно быть NULL, поскольку взвешивание, отличное от NULL, в настоящее время не проверено
 
   **Форма вызова [`stbhw_generate_image`](../../docs/core_catalog/bindings/image.lm2#L75066):**
 
   ```lm2
-  image\stb\stbhw_generate_image(input_ts input_weighting input_pixels input_stride_in_bytes input_w input_h)
+  image.stb\stbhw_generate_image(input_ts input_weighting input_pixels input_stride_in_bytes input_w input_h)
   ```
 
   **Реализация в заголовке:** [stb_herringbone_wang_tile.h:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-702) · [LMX adapter: image.lm2:75050](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75050)
@@ -346,14 +346,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stbhw_get_last_error`](../../docs/core_catalog/bindings/image.lm2#L76008)
+- [`image.stbhw_get_last_error`](../../docs/core_catalog/bindings/image.lm2#L76008)
 
   возвращает описание последней ошибки, вызванной любой function (не thread-safe)
 
   **Форма вызова [`stbhw_get_last_error`](../../docs/core_catalog/bindings/image.lm2#L76008):**
 
   ```lm2
-  image\stb\stbhw_get_last_error()
+  image.stb\stbhw_get_last_error()
   ```
 
   **Реализация в заголовке:** [stb_herringbone_wang_tile.h:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-357) · [LMX adapter: image.lm2:76002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76002)
@@ -366,14 +366,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stbhw_get_template_size`](../../docs/core_catalog/bindings/image.lm2#L75028)
+- [`image.stbhw_get_template_size`](../../docs/core_catalog/bindings/image.lm2#L75028)
 
   вычисляет размер, необходимый для изображения шаблона
 
   **Форма вызова [`stbhw_get_template_size`](../../docs/core_catalog/bindings/image.lm2#L75028):**
 
   ```lm2
-  image\stb\stbhw_get_template_size(input_c input_w input_h)
+  image.stb\stbhw_get_template_size(input_c input_w input_h)
   ```
 
   <a id="worked-capi_0853a51ca9ccf512"></a>
@@ -383,7 +383,7 @@
 
   ```lm2
   if: hasItem
-      image\stb\stbhw_get_template_size(c w h)
+      image.stb\stbhw_get_template_size(c w h)
       calls += 1
   ```
 
@@ -399,14 +399,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stbhw_make_template`](../../docs/core_catalog/bindings/image.lm2#L75045)
+- [`image.stbhw_make_template`](../../docs/core_catalog/bindings/image.lm2#L75045)
 
   генерирует изображение шаблона, предполагая, что данные имеют длину 3*w*h byte, format RGB
 
   **Форма вызова [`stbhw_make_template`](../../docs/core_catalog/bindings/image.lm2#L75045):**
 
   ```lm2
-  image\stb\stbhw_make_template(input_c input_data input_w input_h input_stride_in_bytes)
+  image.stb\stbhw_make_template(input_c input_data input_w input_h input_stride_in_bytes)
   ```
 
   **Реализация в заголовке:** [stb_herringbone_wang_tile.h:1184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-1184) · [LMX adapter: image.lm2:75033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75033)
@@ -433,14 +433,14 @@
 | `x_stride_in_elements`, `y_stride_in_elements` | Шаги входной сетки по осям в элементах. |
 | `transform` | Выходное преобразование mesh и описание требуемого uniform. |
 
-- [`image\stbvox_get_buffer_count`](../../docs/core_catalog/bindings/image.lm2#L76210)
+- [`image.stbvox_get_buffer_count`](../../docs/core_catalog/bindings/image.lm2#L76210)
 
   Вызовите это, чтобы установить buffer, в который stbvox будет записывать созданную им сетку. Он может строить более одной сетки параллельно (отличается parameter 'mesh'), и каждая сетка может состоять из более чем одного buffer (отличается parameter 'slot').
 
   **Форма вызова [`stbvox_get_buffer_count`](../../docs/core_catalog/bindings/image.lm2#L76210):**
 
   ```lm2
-  image\stb\stbvox_get_buffer_count(input_mm)
+  image.stb\stbvox_get_buffer_count(input_mm)
   ```
 
   <details>
@@ -468,14 +468,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stbvox_get_buffer_size_per_quad`](../../docs/core_catalog/bindings/image.lm2#L75845)
+- [`image.stbvox_get_buffer_size_per_quad`](../../docs/core_catalog/bindings/image.lm2#L75845)
 
   Возвращает количество buffer, необходимых для каждой сетки, как описано выше.
 
   **Форма вызова [`stbvox_get_buffer_size_per_quad`](../../docs/core_catalog/bindings/image.lm2#L75845):**
 
   ```lm2
-  image\stb\stbvox_get_buffer_size_per_quad(input_mm input_slot)
+  image.stb\stbvox_get_buffer_size_per_quad(input_mm input_slot)
   ```
 
   <a id="worked-capi_cad5b81aac518059"></a>
@@ -485,11 +485,11 @@
 
   ```lm2
   ReadStbvoxGetBufferSizePerQuad:
-      mm :@image\stb\stbvox_mesh_maker
+      mm :@image.stb\stbvox_mesh_maker
       slot :int
-      return: image\stb\STBVXDEC_int
+      return: image.stb\STBVXDEC_int
       run:
-          return: image\stb\stbvox_get_buffer_size_per_quad(mm slot)
+          return: image.stb\stbvox_get_buffer_size_per_quad(mm slot)
   ```
 
   При вызове `run` получим значение типа `STBVXDEC_int`. Его можно передать следующему методу с таким же типом входа.
@@ -504,14 +504,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stbvox_get_fragment_shader`](../../docs/core_catalog/bindings/image.lm2#L76022)
+- [`image.stbvox_get_fragment_shader`](../../docs/core_catalog/bindings/image.lm2#L76022)
 
   Возвращает вершинный shader (в настоящее время только для GLSL).
 
   **Форма вызова [`stbvox_get_fragment_shader`](../../docs/core_catalog/bindings/image.lm2#L76022):**
 
   ```lm2
-  image\stb\stbvox_get_fragment_shader()
+  image.stb\stbvox_get_fragment_shader()
   ```
 
   **Реализация в заголовке:** [stb_voxel_render.h:1976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-1976) · [LMX adapter: image.lm2:76016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76016)
@@ -524,14 +524,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stbvox_get_input_description`](../../docs/core_catalog/bindings/image.lm2#L76248)
+- [`image.stbvox_get_input_description`](../../docs/core_catalog/bindings/image.lm2#L76248)
 
   Выбирает, в какую сетку будет выводить сетка (см. предыдущую function), если на входе не указан селектор для каждого воксела. (Сомневаюсь, что это полезно, но на всякий случай это здесь.)
 
   **Форма вызова [`stbvox_get_input_description`](../../docs/core_catalog/bindings/image.lm2#L76248):**
 
   ```lm2
-  image\stb\stbvox_get_input_description(input_mm)
+  image.stb\stbvox_get_input_description(input_mm)
   ```
 
   **Реализация в заголовке:** [stb_voxel_render.h:3577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3577) · [LMX adapter: image.lm2:76241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76241)
@@ -544,14 +544,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stbvox_get_quad_count`](../../docs/core_catalog/bindings/image.lm2#L75819)
+- [`image.stbvox_get_quad_count`](../../docs/core_catalog/bindings/image.lm2#L75819)
 
   Вызовите эту function, чтобы создать данные сетки для текущего настроенного набора входных данных. Это добавляется к текущему настроенному output buffer сетки. В случае успеха возвращает 1. Если в buffer недостаточно места, он выводит столько, сколько может, и возвращает 0; вам необходимо переключить output buffer (либо вызвав stbvox_set_buffer для установки новых buffer, либо скопировав данные и вызвав stbvox_reset_buffers), а затем снова вызвать эту function, не меняя никаких входных parameter.
 
   **Форма вызова [`stbvox_get_quad_count`](../../docs/core_catalog/bindings/image.lm2#L75819):**
 
   ```lm2
-  image\stb\stbvox_get_quad_count(input_mm input_mesh)
+  image.stb\stbvox_get_quad_count(input_mm input_mesh)
   ```
 
   <details>
@@ -573,14 +573,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stbvox_get_transform`](../../docs/core_catalog/bindings/image.lm2#L75803)
+- [`image.stbvox_get_transform`](../../docs/core_catalog/bindings/image.lm2#L75803)
 
   Возвращает границы сетки в глобальных координатах. Используйте это, например. усеченная пирамида, отбраковывающая сетку. @BUG: здесь просто используются значения из stbvox_set_input_range(), поэтому, если вы строите путем добавления нескольких значений, это будет неправильно, и вам нужно установить stbvox_set_input_range() в полный размер. Однако когда-нибудь это переключится на отслеживание фактических границ *меша*.
 
   **Форма вызова [`stbvox_get_transform`](../../docs/core_catalog/bindings/image.lm2#L75803):**
 
   ```lm2
-  image\stb\stbvox_get_transform(input_mm input_transform)
+  image.stb\stbvox_get_transform(input_mm input_transform)
   ```
 
   **Реализация в заголовке:** [stb_voxel_render.h:3599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3599) · [LMX adapter: image.lm2:75792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75792)
@@ -593,12 +593,12 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stbvox_get_uniform_info`](../../docs/core_catalog/bindings/image.lm2#L75928)
+- [`image.stbvox_get_uniform_info`](../../docs/core_catalog/bindings/image.lm2#L75928)
 
   **Форма вызова [`stbvox_get_uniform_info`](../../docs/core_catalog/bindings/image.lm2#L75928):**
 
   ```lm2
-  image\stb\stbvox_get_uniform_info(input_info input_uniform)
+  image.stb\stbvox_get_uniform_info(input_info input_uniform)
   ```
 
   **Реализация в заголовке:** [stb_voxel_render.h:2007](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-2007) · [LMX adapter: image.lm2:75921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75921)
@@ -611,14 +611,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stbvox_get_vertex_shader`](../../docs/core_catalog/bindings/image.lm2#L76036)
+- [`image.stbvox_get_vertex_shader`](../../docs/core_catalog/bindings/image.lm2#L76036)
 
   Вызовите эту function, если вы закончили работу с текущим output buffer, но хотите использовать его повторно (например, вы закончили добавление с помощью stbvox_make_mesh и скопировали данные в графический API, поэтому можете повторно использовать buffer).
 
   **Форма вызова [`stbvox_get_vertex_shader`](../../docs/core_catalog/bindings/image.lm2#L76036):**
 
   ```lm2
-  image\stb\stbvox_get_vertex_shader()
+  image.stb\stbvox_get_vertex_shader()
   ```
 
   <details>
@@ -640,14 +640,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stbvox_init_mesh_maker`](../../docs/core_catalog/bindings/image.lm2#L76228)
+- [`image.stbvox_init_mesh_maker`](../../docs/core_catalog/bindings/image.lm2#L76228)
 
   ///////////////////////////////////////////////////////////////////////////
 
   **Форма вызова [`stbvox_init_mesh_maker`](../../docs/core_catalog/bindings/image.lm2#L76228):**
 
   ```lm2
-  image\stb\stbvox_init_mesh_maker(input_mm)
+  image.stb\stbvox_init_mesh_maker(input_mm)
   ```
 
   <details>
@@ -728,14 +728,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stbvox_make_mesh`](../../docs/core_catalog/bindings/image.lm2#L76218)
+- [`image.stbvox_make_mesh`](../../docs/core_catalog/bindings/image.lm2#L76218)
 
   Это устанавливает диапазон значений в 3D-array для вокселей, которые преобразует генератор сетки. Нижние значения являются включенными, более высокие значения являются исключительными, поэтому (0,0,0) to (16,16,16)  генерирует данные сетки, связанные с вокселами, до (15,15,15) , но не выше.
 
   **Форма вызова [`stbvox_make_mesh`](../../docs/core_catalog/bindings/image.lm2#L76218):**
 
   ```lm2
-  image\stb\stbvox_make_mesh(input_mm)
+  image.stb\stbvox_make_mesh(input_mm)
   ```
 
   <details>
@@ -765,14 +765,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stbvox_reset_buffers`](../../docs/core_catalog/bindings/image.lm2#L76237)
+- [`image.stbvox_reset_buffers`](../../docs/core_catalog/bindings/image.lm2#L76237)
 
   Возвращает данные 'transform' для форм shader. Ваша задача — установить это значение в shader перед рисованием сетки. Это единственная униформа, которую необходимо менять для каждой сетки.
 
   **Форма вызова [`stbvox_reset_buffers`](../../docs/core_catalog/bindings/image.lm2#L76237):**
 
   ```lm2
-  image\stb\stbvox_reset_buffers(input_mm)
+  image.stb\stbvox_reset_buffers(input_mm)
   ```
 
   <details>
@@ -796,14 +796,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stbvox_set_buffer`](../../docs/core_catalog/bindings/image.lm2#L75916)
+- [`image.stbvox_set_buffer`](../../docs/core_catalog/bindings/image.lm2#L75916)
 
   Вызовите эту function, чтобы инициализировать контекстную structure создателя сетки, используемую для построения сеток. У вас должен быть один context для каждого thread, создающего сетки.
 
   **Форма вызова [`stbvox_set_buffer`](../../docs/core_catalog/bindings/image.lm2#L75916):**
 
   ```lm2
-  image\stb\stbvox_set_buffer(input_mm input_mesh input_slot input_buffer input_len)
+  image.stb\stbvox_set_buffer(input_mm input_mesh input_slot input_buffer input_len)
   ```
 
   **Реализация в заголовке:** [stb_voxel_render.h:3552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3552) · [LMX adapter: image.lm2:75902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75902)
@@ -816,14 +816,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stbvox_set_default_mesh`](../../docs/core_catalog/bindings/image.lm2#L75833)
+- [`image.stbvox_set_default_mesh`](../../docs/core_catalog/bindings/image.lm2#L75833)
 
   Возвращает, какая часть заданного buffer будет использована для каждого квадрата. Это позволяет вам выбирать правильные относительные размеры для каждого buffer, хотя значения фиксированы в зависимости от конфигурации, выбранной вами во время компиляции, а подробности описаны в stbvox_set_buffer.
 
   **Форма вызова [`stbvox_set_default_mesh`](../../docs/core_catalog/bindings/image.lm2#L75833):**
 
   ```lm2
-  image\stb\stbvox_set_default_mesh(input_mm input_mesh)
+  image.stb\stbvox_set_default_mesh(input_mm input_mesh)
   ```
 
   **Реализация в заголовке:** [stb_voxel_render.h:3567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3567) · [LMX adapter: image.lm2:75823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75823)
@@ -836,14 +836,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stbvox_set_input_range`](../../docs/core_catalog/bindings/image.lm2#L75897)
+- [`image.stbvox_set_input_range`](../../docs/core_catalog/bindings/image.lm2#L75897)
 
   Это устанавливает stride между последовательными элементами 3D-array в stbvox_input_description. Значения Z всегда сохраняются последовательно. (Предпочтительная система координат для stbvox — X вправо, Y вперед, Z вверх.)
 
   **Форма вызова [`stbvox_set_input_range`](../../docs/core_catalog/bindings/image.lm2#L75897):**
 
   ```lm2
-  image\stb\stbvox_set_input_range(input_mm input_x0 input_y0 input_z0 input_x1 input_y1 input_z1)
+  image.stb\stbvox_set_input_range(input_mm input_x0 input_y0 input_z0 input_x1 input_y1 input_z1)
   ```
 
   **Реализация в заголовке:** [stb_voxel_render.h:3582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3582) · [LMX adapter: image.lm2:75883](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75883)
@@ -856,14 +856,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stbvox_set_input_stride`](../../docs/core_catalog/bindings/image.lm2#L75861)
+- [`image.stbvox_set_input_stride`](../../docs/core_catalog/bindings/image.lm2#L75861)
 
   Этот вызов function возвращает pointer на часть stbvox_input_description stbvox_mesh_maker (которую в противном случае следует рассматривать как непрозрачную). Вы обнуляете эту structure, затем заполняете соответствующие pointer на данные, описывающие ваш воксельный object/мир.
 
   **Форма вызова [`stbvox_set_input_stride`](../../docs/core_catalog/bindings/image.lm2#L75861):**
 
   ```lm2
-  image\stb\stbvox_set_input_stride(input_mm input_x_stride_in_elements input_y_stride_in_elements)
+  image.stb\stbvox_set_input_stride(input_mm input_x_stride_in_elements input_y_stride_in_elements)
   ```
 
   <details>
@@ -883,14 +883,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stbvox_set_mesh_coordinates`](../../docs/core_catalog/bindings/image.lm2#L75878)
+- [`image.stbvox_set_mesh_coordinates`](../../docs/core_catalog/bindings/image.lm2#L75878)
 
   Возвращает количество квадратов в сетке, сгенерированной в данный момент, в мм. Это сумма всех последовательных запусков stbvox_make_mesh, добавляющихся в один и тот же buffer. 'mesh' различает несколько пользовательских сеток, доступных через 'selector' или stbvox_set_default_mesh.
 
   **Форма вызова [`stbvox_set_mesh_coordinates`](../../docs/core_catalog/bindings/image.lm2#L75878):**
 
   ```lm2
-  image\stb\stbvox_set_mesh_coordinates(input_mm input_x input_y input_z)
+  image.stb\stbvox_set_mesh_coordinates(input_mm input_x input_y input_z)
   ```
 
   <details>
@@ -926,12 +926,12 @@
 | `x0`, `y0`, `x1`, `y1`, `xoffset`, `yoffset`, `xscale`, `yscale`, `spacing_x`, `spacing_y`, `palette_spacing_x`, `palette_spacing_y` | Область вывода, смещения, масштаб и расстояния между плитками карты и палитры. |
 | `time_in_seconds_since_last_frame` | Время после предыдущего кадра в секундах. |
 
-- [`image\stbte_action`](../../docs/core_catalog/bindings/image.lm2#L75540)
+- [`image.stbte_action`](../../docs/core_catalog/bindings/image.lm2#L75540)
 
   **Форма вызова [`stbte_action`](../../docs/core_catalog/bindings/image.lm2#L75540):**
 
   ```lm2
-  image\stb\stbte_action(input_tm input_act)
+  image.stb\stbte_action(input_tm input_act)
   ```
 
   **Реализация в заголовке:** [stb_tilemap_editor.h:4083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4083) · [LMX adapter: image.lm2:75534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75534)
@@ -944,14 +944,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stbte_clear_map`](../../docs/core_catalog/bindings/image.lm2#L76191)
+- [`image.stbte_clear_map`](../../docs/core_catalog/bindings/image.lm2#L76191)
 
   устанавливает размеры уровня, переопределяет предыдущие значения stbte_create_map() или все, что изменил пользователь
 
   **Форма вызова [`stbte_clear_map`](../../docs/core_catalog/bindings/image.lm2#L76191):**
 
   ```lm2
-  image\stb\stbte_clear_map(input_tm)
+  image.stb\stbte_clear_map(input_tm)
   ```
 
   **Реализация в заголовке:** [stb_tilemap_editor.h:1213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1213) · [LMX adapter: image.lm2:76186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76186)
@@ -964,14 +964,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stbte_create_map`](../../docs/core_catalog/bindings/image.lm2#L73995)
+- [`image.stbte_create_map`](../../docs/core_catalog/bindings/image.lm2#L73995)
 
   /////
 
   **Форма вызова [`stbte_create_map`](../../docs/core_catalog/bindings/image.lm2#L73995):**
 
   ```lm2
-  image\stb\stbte_create_map(input_map_x input_map_y input_map_layers input_spacing_x input_spacing_y input_max_tiles)
+  image.stb\stbte_create_map(input_map_x input_map_y input_map_layers input_spacing_x input_spacing_y input_max_tiles)
   ```
 
   <details>
@@ -991,14 +991,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stbte_define_tile`](../../docs/core_catalog/bindings/image.lm2#L75773)
+- [`image.stbte_define_tile`](../../docs/core_catalog/bindings/image.lm2#L75773)
 
   создать редактируемую тайловую карту map_x : размеры карты по горизонтали (пользователь может изменить это в редакторе), <= STBTE_MAX_TILEMAP_X map_y : размеры карты по вертикали (пользователь может изменить это в редакторе) <= STBTE_MAX_TILEMAP_Y map_layers : количество слоев для использования (фиксированное), <= STBTE_MAX_LAYERS spacing_x : начальное горизонтальное расстояние между левыми краями фрагментов карты в stb_tilemap_editor пикселей spacing_y : начальное вертикальное расстояние между верхними краями фрагментов карты в пикселях stb_tilemap_editor max_tiles : максимальное количество фрагментов, которые можно определить
 
   **Форма вызова [`stbte_define_tile`](../../docs/core_catalog/bindings/image.lm2#L75773):**
 
   ```lm2
-  image\stb\stbte_define_tile(input_tm input_id input_layermask input_category)
+  image.stb\stbte_define_tile(input_tm input_id input_layermask input_category)
   ```
 
   <details>
@@ -1020,14 +1020,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stbte_draw`](../../docs/core_catalog/bindings/image.lm2#L76197)
+- [`image.stbte_draw`](../../docs/core_catalog/bindings/image.lm2#L76197)
 
   вызовите это один раз, чтобы установить размер; если вы измените размер, вызовите его снова
 
   **Форма вызова [`stbte_draw`](../../docs/core_catalog/bindings/image.lm2#L76197):**
 
   ```lm2
-  image\stb\stbte_draw(input_tm)
+  image.stb\stbte_draw(input_tm)
   ```
 
   <details>
@@ -1049,14 +1049,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stbte_get_dimensions`](../../docs/core_catalog/bindings/image.lm2#L75742)
+- [`image.stbte_get_dimensions`](../../docs/core_catalog/bindings/image.lm2#L75742)
 
   /////////////
 
   **Форма вызова [`stbte_get_dimensions`](../../docs/core_catalog/bindings/image.lm2#L75742):**
 
   ```lm2
-  image\stb\stbte_get_dimensions(input_tm input_max_x input_max_y)
+  image.stb\stbte_get_dimensions(input_tm input_max_x input_max_y)
   ```
 
   <details>
@@ -1078,14 +1078,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stbte_get_link`](../../docs/core_catalog/bindings/image.lm2#L75729)
+- [`image.stbte_get_link`](../../docs/core_catalog/bindings/image.lm2#L75729)
 
   получить array свойств, связанный с плиткой по координатам x,y. это array чисел с плавающей запятой длиной STBTE_MAX_PROPERTIES; вам нужно интерпретировать слоты в соответствии с выбранной вами семантикой
 
   **Форма вызова [`stbte_get_link`](../../docs/core_catalog/bindings/image.lm2#L75729):**
 
   ```lm2
-  image\stb\stbte_get_link(input_tm input_x input_y input_destx input_desty)
+  image.stb\stbte_get_link(input_tm input_x input_y input_destx input_desty)
   ```
 
   **Реализация в заголовке:** [stb_tilemap_editor.h:1157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1157) · [LMX adapter: image.lm2:75717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75717)
@@ -1098,14 +1098,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stbte_get_properties`](../../docs/core_catalog/bindings/image.lm2#L75594)
+- [`image.stbte_get_properties`](../../docs/core_catalog/bindings/image.lm2#L75594)
 
   возвращает array коротких фрагментов длиной 'map_layers'. каждое короткое замыкание представляет собой одно из значений tile_id из define_tile или STBTE_EMPTY.
 
   **Форма вызова [`stbte_get_properties`](../../docs/core_catalog/bindings/image.lm2#L75594):**
 
   ```lm2
-  image\stb\stbte_get_properties(input_tm input_x input_y)
+  image.stb\stbte_get_properties(input_tm input_x input_y)
   ```
 
   **Реализация в заголовке:** [stb_tilemap_editor.h:1149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1149) · [LMX adapter: image.lm2:75584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75584)
@@ -1118,14 +1118,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stbte_get_tile`](../../docs/core_catalog/bindings/image.lm2#L75607)
+- [`image.stbte_get_tile`](../../docs/core_catalog/bindings/image.lm2#L75607)
 
   получить размеры уровня, так как пользователь может их менять
 
   **Форма вызова [`stbte_get_tile`](../../docs/core_catalog/bindings/image.lm2#L75607):**
 
   ```lm2
-  image\stb\stbte_get_tile(input_tm input_x input_y)
+  image.stb\stbte_get_tile(input_tm input_x input_y)
   ```
 
   **Реализация в заголовке:** [stb_tilemap_editor.h:1141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1141) · [LMX adapter: image.lm2:75598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75598)
@@ -1138,12 +1138,12 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stbte_mouse_button`](../../docs/core_catalog/bindings/image.lm2#L75695)
+- [`image.stbte_mouse_button`](../../docs/core_catalog/bindings/image.lm2#L75695)
 
   **Форма вызова [`stbte_mouse_button`](../../docs/core_catalog/bindings/image.lm2#L75695):**
 
   ```lm2
-  image\stb\stbte_mouse_button(input_tm input_x input_y input_right input_down input_shifted input_scrollkey)
+  image.stb\stbte_mouse_button(input_tm input_x input_y input_right input_down input_shifted input_scrollkey)
   ```
 
   **Реализация в заголовке:** [stb_tilemap_editor.h:4067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4067) · [LMX adapter: image.lm2:75684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75684)
@@ -1156,14 +1156,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stbte_mouse_move`](../../docs/core_catalog/bindings/image.lm2#L75679)
+- [`image.stbte_mouse_move`](../../docs/core_catalog/bindings/image.lm2#L75679)
 
   в противном случае подключите их явно:
 
   **Форма вызова [`stbte_mouse_move`](../../docs/core_catalog/bindings/image.lm2#L75679):**
 
   ```lm2
-  image\stb\stbte_mouse_move(input_tm input_x input_y input_shifted input_scrollkey)
+  image.stb\stbte_mouse_move(input_tm input_x input_y input_shifted input_scrollkey)
   ```
 
   **Реализация в заголовке:** [stb_tilemap_editor.h:4059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4059) · [LMX adapter: image.lm2:75669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75669)
@@ -1176,14 +1176,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stbte_mouse_sdl`](../../docs/core_catalog/bindings/image.lm2#L75529)
+- [`image.stbte_mouse_sdl`](../../docs/core_catalog/bindings/image.lm2#L75529)
 
   /////////
 
   **Форма вызова [`stbte_mouse_sdl`](../../docs/core_catalog/bindings/image.lm2#L75529):**
 
   ```lm2
-  image\stb\stbte_mouse_sdl(input_tm input_sdl_event input_xscale input_yscale input_xoffset input_yoffset)
+  image.stb\stbte_mouse_sdl(input_tm input_sdl_event input_xscale input_yscale input_xoffset input_yoffset)
   ```
 
   <details>
@@ -1206,12 +1206,12 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stbte_mouse_wheel`](../../docs/core_catalog/bindings/image.lm2#L75620)
+- [`image.stbte_mouse_wheel`](../../docs/core_catalog/bindings/image.lm2#L75620)
 
   **Форма вызова [`stbte_mouse_wheel`](../../docs/core_catalog/bindings/image.lm2#L75620):**
 
   ```lm2
-  image\stb\stbte_mouse_wheel(input_tm input_x input_y input_vscroll)
+  image.stb\stbte_mouse_wheel(input_tm input_x input_y input_vscroll)
   ```
 
   **Реализация в заголовке:** [stb_tilemap_editor.h:4078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4078) · [LMX adapter: image.lm2:75612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75612)
@@ -1224,14 +1224,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stbte_set_background_tile`](../../docs/core_catalog/bindings/image.lm2#L75754)
+- [`image.stbte_set_background_tile`](../../docs/core_catalog/bindings/image.lm2#L75754)
 
   установить ссылку, идущую от x,y к destx,desty. чтобы принудительно отключить ссылку, используйте destx=desty=-1
 
   **Форма вызова [`stbte_set_background_tile`](../../docs/core_catalog/bindings/image.lm2#L75754):**
 
   ```lm2
-  image\stb\stbte_set_background_tile(input_tm input_id)
+  image.stb\stbte_set_background_tile(input_tm input_id)
   ```
 
   <details>
@@ -1253,14 +1253,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stbte_set_dimensions`](../../docs/core_catalog/bindings/image.lm2#L75580)
+- [`image.stbte_set_dimensions`](../../docs/core_catalog/bindings/image.lm2#L75580)
 
   возвращает array шорт map_layers. каждое короткое замыкание представляет собой одно из значений tile_id из define_tile или STBTE_EMPTY.
 
   **Форма вызова [`stbte_set_dimensions`](../../docs/core_catalog/bindings/image.lm2#L75580):**
 
   ```lm2
-  image\stb\stbte_set_dimensions(input_tm input_max_x input_max_y)
+  image.stb\stbte_set_dimensions(input_tm input_max_x input_max_y)
   ```
 
   **Реализация в заголовке:** [stb_tilemap_editor.h:1203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1203) · [LMX adapter: image.lm2:75571](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75571)
@@ -1273,14 +1273,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stbte_set_display`](../../docs/core_catalog/bindings/image.lm2#L74059)
+- [`image.stbte_set_display`](../../docs/core_catalog/bindings/image.lm2#L74059)
 
   вызовите это несколько раз для каждого тайла, чтобы установить определения тайла в редактируемую карту тайлов tm : карта тайлов, созданная stbte_create_map id : уникальный идентификатор для каждого тайла, 0 <= id < 32768 Layermask : bitmask, на каких слоях разрешена плитка: 1 = слой 0, 255 = Слои 0..7 (Обратите внимание, что на экране редактор нумерует слои от 1, а не от 0) слой 0 — самый дальний назад, слой 1 — прямо перед слоем 0 и т. д. Категория: к какой категории относится эта плитка сгруппированы в
 
   **Форма вызова [`stbte_set_display`](../../docs/core_catalog/bindings/image.lm2#L74059):**
 
   ```lm2
-  image\stb\stbte_set_display(input_x0 input_y0 input_x1 input_y1)
+  image.stb\stbte_set_display(input_x0 input_y0 input_x1 input_y1)
   ```
 
   **Реализация в заголовке:** [stb_tilemap_editor.h:1094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1094) · [LMX adapter: image.lm2:74048](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74048)
@@ -1293,14 +1293,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stbte_set_layername`](../../docs/core_catalog/bindings/image.lm2#L75566)
+- [`image.stbte_set_layername`](../../docs/core_catalog/bindings/image.lm2#L75566)
 
   вызовите это, чтобы установить интервал между фрагментами карты и интервал между фрагментами палитры. если вы измените масштаб отображения, вызовите его еще раз (например, вы можете реализовать масштабирование карты самостоятельно)
 
   **Форма вызова [`stbte_set_layername`](../../docs/core_catalog/bindings/image.lm2#L75566):**
 
   ```lm2
-  image\stb\stbte_set_layername(input_tm input_layer input_layername)
+  image.stb\stbte_set_layername(input_tm input_layer input_layername)
   ```
 
   **Реализация в заголовке:** [stb_tilemap_editor.h:1123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1123) · [LMX adapter: image.lm2:75556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75556)
@@ -1313,14 +1313,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stbte_set_link`](../../docs/core_catalog/bindings/image.lm2#L75665)
+- [`image.stbte_set_link`](../../docs/core_catalog/bindings/image.lm2#L75665)
 
   установите значение n-го слота плитки в координатах x,y
 
   **Форма вызова [`stbte_set_link`](../../docs/core_catalog/bindings/image.lm2#L75665):**
 
   ```lm2
-  image\stb\stbte_set_link(input_tm input_x input_y input_destx input_desty)
+  image.stb\stbte_set_link(input_tm input_x input_y input_destx input_desty)
   ```
 
   **Реализация в заголовке:** [stb_tilemap_editor.h:1190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1190) · [LMX adapter: image.lm2:75655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75655)
@@ -1333,14 +1333,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stbte_set_property`](../../docs/core_catalog/bindings/image.lm2#L75636)
+- [`image.stbte_set_property`](../../docs/core_catalog/bindings/image.lm2#L75636)
 
   плитка — это ваш tile_id из define_tile или STBTE_EMPTY
 
   **Форма вызова [`stbte_set_property`](../../docs/core_catalog/bindings/image.lm2#L75636):**
 
   ```lm2
-  image\stb\stbte_set_property(input_tm input_x input_y input_n input_val)
+  image.stb\stbte_set_property(input_tm input_x input_y input_n input_val)
   ```
 
   **Реализация в заголовке:** [stb_tilemap_editor.h:1174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1174) · [LMX adapter: image.lm2:75625](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75625)
@@ -1353,14 +1353,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stbte_set_sidewidths`](../../docs/core_catalog/bindings/image.lm2#L73980)
+- [`image.stbte_set_sidewidths`](../../docs/core_catalog/bindings/image.lm2#L73980)
 
   выбирает плитку для заполнения нижнего слоя и используется для очистки нижних плиток; должен быть таким же ID, что и
 
   **Форма вызова [`stbte_set_sidewidths`](../../docs/core_catalog/bindings/image.lm2#L73980):**
 
   ```lm2
-  image\stb\stbte_set_sidewidths(input_left input_right)
+  image.stb\stbte_set_sidewidths(input_left input_right)
   ```
 
   <a id="worked-capi_eeac7db476c9d225"></a>
@@ -1370,7 +1370,7 @@
 
   ```lm2
   if: settingsChanged
-      image\stb\stbte_set_sidewidths(left right)
+      image.stb\stbte_set_sidewidths(left right)
       settingsChanged := 0
   ```
 
@@ -1386,14 +1386,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stbte_set_spacing`](../../docs/core_catalog/bindings/image.lm2#L75651)
+- [`image.stbte_set_spacing`](../../docs/core_catalog/bindings/image.lm2#L75651)
 
   вызовите это один раз, чтобы установить ширину левой и правой стороны. не вызывайте его снова, поскольку пользователь может его изменить
 
   **Форма вызова [`stbte_set_spacing`](../../docs/core_catalog/bindings/image.lm2#L75651):**
 
   ```lm2
-  image\stb\stbte_set_spacing(input_tm input_spacing_x input_spacing_y input_palette_spacing_x input_palette_spacing_y)
+  image.stb\stbte_set_spacing(input_tm input_spacing_x input_spacing_y input_palette_spacing_x input_palette_spacing_y)
   ```
 
   **Реализация в заголовке:** [stb_tilemap_editor.h:1080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1080) · [LMX adapter: image.lm2:75641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75641)
@@ -1406,14 +1406,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stbte_set_tile`](../../docs/core_catalog/bindings/image.lm2#L75712)
+- [`image.stbte_set_tile`](../../docs/core_catalog/bindings/image.lm2#L75712)
 
   очищает карту, включая регион за пределами определенного региона, поэтому, если пользователь развернет карту, он не увидит там мусора
 
   **Форма вызова [`stbte_set_tile`](../../docs/core_catalog/bindings/image.lm2#L75712):**
 
   ```lm2
-  image\stb\stbte_set_tile(input_tm input_x input_y input_layer input_tile)
+  image.stb\stbte_set_tile(input_tm input_x input_y input_layer input_tile)
   ```
 
   **Реализация в заголовке:** [stb_tilemap_editor.h:1230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1230) · [LMX adapter: image.lm2:75700](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75700)
@@ -1426,12 +1426,12 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image\stbte_tick`](../../docs/core_catalog/bindings/image.lm2#L75551)
+- [`image.stbte_tick`](../../docs/core_catalog/bindings/image.lm2#L75551)
 
   **Форма вызова [`stbte_tick`](../../docs/core_catalog/bindings/image.lm2#L75551):**
 
   ```lm2
-  image\stb\stbte_tick(input_tm input_time_in_seconds_since_last_frame)
+  image.stb\stbte_tick(input_tm input_time_in_seconds_since_last_frame)
   ```
 
   **Реализация в заголовке:** [stb_tilemap_editor.h:4106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4106) · [LMX adapter: image.lm2:75545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75545)

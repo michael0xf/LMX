@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `document\markup`.
+Группа: `document.markup`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -34,12 +34,12 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 | `len`, `isFinal`, `s`, `buffer`, `text`, `size`, `buffer_length`, `userdata` | Порция исходного текста и её длина в байтах; isFinal завершает поток Expat. MD4C передаёт готовые порции HTML в process_output с userdata. |
 | `encoding`, `namespaceSeparator`, `handler`, `memsuite` | Callbacks событий и передаваемое им состояние, кодировка и разделитель namespace-имён Expat. Memsuite задаёт согласованные аллокаторы парсера. |
 
-- [`document\markup\XML_ExternalEntityParserCreate`](../../docs/core_catalog/bindings/document.lm2#L67225)
+- [`document.markup\XML_ExternalEntityParserCreate`](../../docs/core_catalog/bindings/document.lm2#L67225)
 
   **Форма вызова [`XML_ExternalEntityParserCreate`](../../docs/core_catalog/bindings/document.lm2#L67225):**
 
   ```lm2
-  document\markup\expat\XML_ExternalEntityParserCreate(input_parser input_context input_encoding)
+  document.markup\expat\XML_ExternalEntityParserCreate(input_parser input_context input_encoding)
   ```
 
   **Реализация C:** [xmlparse.c:1719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-1719)
@@ -52,12 +52,12 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_Parse`](../../docs/core_catalog/bindings/document.lm2#L66942)
+- [`document.markup\XML_Parse`](../../docs/core_catalog/bindings/document.lm2#L66942)
 
   **Форма вызова [`XML_Parse`](../../docs/core_catalog/bindings/document.lm2#L66942):**
 
   ```lm2
-  document\markup\expat\XML_Parse(input_parser input_s input_len input_isFinal)
+  document.markup\expat\XML_Parse(input_parser input_s input_len input_isFinal)
   ```
 
   **Реализация C:** [xmlparse.c:2346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2346)
@@ -83,17 +83,17 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   ExpatEvents:
       return: int
       run:
-          parser :document\markup\expat\XML_Parser document\markup\XML_ParserCreate(0)
+          parser :document.markup\expat\XML_Parser document.markup\XML_ParserCreate(0)
           ExpatNative\Events: events
           Standard\memset(@events, 0, sizeof(events))
           Standard\assert(parser != 0)
-          document\markup\XML_SetUserData(parser, @events)
-          document\markup\XML_SetElementHandler(parser, ExpatNative\startCallback(), ExpatNative\endCallback())
-          document\markup\XML_SetCharacterDataHandler(parser, ExpatNative\textCallback())
-          Standard\assert(document\markup\XML_Parse(parser, "<root><value>4", 14, ExpatNative\XML_FALSE()) = ExpatNative\XML_STATUS_OK())
-          Standard\assert(document\markup\XML_Parse(parser, "2</value></root>", 16, ExpatNative\XML_TRUE()) = ExpatNative\XML_STATUS_OK())
+          document.markup\XML_SetUserData(parser, @events)
+          document.markup\XML_SetElementHandler(parser, ExpatNative\startCallback(), ExpatNative\endCallback())
+          document.markup\XML_SetCharacterDataHandler(parser, ExpatNative\textCallback())
+          Standard\assert(document.markup\XML_Parse(parser, "<root><value>4", 14, ExpatNative\XML_FALSE()) = ExpatNative\XML_STATUS_OK())
+          Standard\assert(document.markup\XML_Parse(parser, "2</value></root>", 16, ExpatNative\XML_TRUE()) = ExpatNative\XML_STATUS_OK())
           Standard\assert(events\starts = 2 && events\depth = 0 && Standard\strcmp(@(events\text[0]), "42") = 0)
-          document\markup\XML_ParserFree(parser)
+          document.markup\XML_ParserFree(parser)
           Standard\puts("Expat: 2 elements, text 42")
           return: 0
   ```
@@ -102,12 +102,12 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_expat_events.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_expat_events.lm3&lang=ru&ref=main#line-1)
 
-- [`document\markup\XML_Parse64`](../../docs/core_catalog/bindings/document.lm2#L66958)
+- [`document.markup\XML_Parse64`](../../docs/core_catalog/bindings/document.lm2#L66958)
 
   **Форма вызова [`XML_Parse64`](../../docs/core_catalog/bindings/document.lm2#L66958):**
 
   ```lm2
-  document\markup\expat\XML_Parse64(input_parser input_s input_len input_isFinal)
+  document.markup\expat\XML_Parse64(input_parser input_s input_len input_isFinal)
   ```
 
   **Реализация C:** [xmlparse.c:2357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2357)
@@ -120,12 +120,12 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_ParseBuffer`](../../docs/core_catalog/bindings/document.lm2#L67121)
+- [`document.markup\XML_ParseBuffer`](../../docs/core_catalog/bindings/document.lm2#L67121)
 
   **Форма вызова [`XML_ParseBuffer`](../../docs/core_catalog/bindings/document.lm2#L67121):**
 
   ```lm2
-  document\markup\expat\XML_ParseBuffer(input_parser input_len input_isFinal)
+  document.markup\expat\XML_ParseBuffer(input_parser input_len input_isFinal)
   ```
 
   **Реализация C:** [xmlparse.c:2606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2606)
@@ -138,7 +138,7 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_ParseBuffer64`](../../docs/core_catalog/bindings/document.lm2#L67265)
+- [`document.markup\XML_ParseBuffer64`](../../docs/core_catalog/bindings/document.lm2#L67265)
 
   **Фрагмент исходного примера:**
 
@@ -163,7 +163,7 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   **Форма вызова [`XML_ParseBuffer64`](../../docs/core_catalog/bindings/document.lm2#L67265):**
 
   ```lm2
-  document\markup\expat\XML_ParseBuffer64(input_parser input_len input_isFinal)
+  document.markup\expat\XML_ParseBuffer64(input_parser input_len input_isFinal)
   ```
 
   **Реализация C:** [xmlparse.c:2619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2619)
@@ -176,7 +176,7 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_ParserCreate`](../../docs/core_catalog/bindings/document.lm2#L67351)
+- [`document.markup\XML_ParserCreate`](../../docs/core_catalog/bindings/document.lm2#L67351)
 
   **Фрагмент исходного примера:**
 
@@ -201,7 +201,7 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   **Форма вызова [`XML_ParserCreate`](../../docs/core_catalog/bindings/document.lm2#L67351):**
 
   ```lm2
-  document\markup\expat\XML_ParserCreate(input_encoding)
+  document.markup\expat\XML_ParserCreate(input_encoding)
   ```
 
   **Реализация C:** [xmlparse.c:1083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-1083)
@@ -214,12 +214,12 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_ParserCreateNS`](../../docs/core_catalog/bindings/document.lm2#L67299)
+- [`document.markup\XML_ParserCreateNS`](../../docs/core_catalog/bindings/document.lm2#L67299)
 
   **Форма вызова [`XML_ParserCreateNS`](../../docs/core_catalog/bindings/document.lm2#L67299):**
 
   ```lm2
-  document\markup\expat\XML_ParserCreateNS(input_encoding input_namespaceSeparator)
+  document.markup\expat\XML_ParserCreateNS(input_encoding input_namespaceSeparator)
   ```
 
   **Реализация C:** [xmlparse.c:1088](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-1088)
@@ -232,12 +232,12 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_ParserCreate_MM`](../../docs/core_catalog/bindings/document.lm2#L67315)
+- [`document.markup\XML_ParserCreate_MM`](../../docs/core_catalog/bindings/document.lm2#L67315)
 
   **Форма вызова [`XML_ParserCreate_MM`](../../docs/core_catalog/bindings/document.lm2#L67315):**
 
   ```lm2
-  document\markup\expat\XML_ParserCreate_MM(input_encoding input_memsuite input_namespaceSeparator)
+  document.markup\expat\XML_ParserCreate_MM(input_encoding input_memsuite input_namespaceSeparator)
   ```
 
   **Реализация C:** [xmlparse.c:1313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-1313)
@@ -250,7 +250,7 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_ParserFree`](../../docs/core_catalog/bindings/document.lm2#L66571)
+- [`document.markup\XML_ParserFree`](../../docs/core_catalog/bindings/document.lm2#L66571)
 
   **Фрагмент исходного примера:**
 
@@ -275,7 +275,7 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   **Форма вызова [`XML_ParserFree`](../../docs/core_catalog/bindings/document.lm2#L66571):**
 
   ```lm2
-  document\markup\expat\XML_ParserFree(input_parser)
+  document.markup\expat\XML_ParserFree(input_parser)
   ```
 
   **Реализация C:** [xmlparse.c:1904](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-1904)
@@ -288,12 +288,12 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_ParserReset`](../../docs/core_catalog/bindings/document.lm2#L67198)
+- [`document.markup\XML_ParserReset`](../../docs/core_catalog/bindings/document.lm2#L67198)
 
   **Форма вызова [`XML_ParserReset`](../../docs/core_catalog/bindings/document.lm2#L67198):**
 
   ```lm2
-  document\markup\expat\XML_ParserReset(input_parser input_encoding)
+  document.markup\expat\XML_ParserReset(input_parser input_encoding)
   ```
 
   **Реализация C:** [xmlparse.c:1626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-1626)
@@ -306,12 +306,12 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_ResumeParser`](../../docs/core_catalog/bindings/document.lm2#L66507)
+- [`document.markup\XML_ResumeParser`](../../docs/core_catalog/bindings/document.lm2#L66507)
 
   **Форма вызова [`XML_ResumeParser`](../../docs/core_catalog/bindings/document.lm2#L66507):**
 
   ```lm2
-  document\markup\expat\XML_ResumeParser(input_parser)
+  document.markup\expat\XML_ResumeParser(input_parser)
   ```
 
   **Реализация C:** [xmlparse.c:2881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2881)
@@ -324,12 +324,12 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_SetReparseDeferralEnabled`](../../docs/core_catalog/bindings/document.lm2#L66610)
+- [`document.markup\XML_SetReparseDeferralEnabled`](../../docs/core_catalog/bindings/document.lm2#L66610)
 
   **Форма вызова [`XML_SetReparseDeferralEnabled`](../../docs/core_catalog/bindings/document.lm2#L66610):**
 
   ```lm2
-  document\markup\expat\XML_SetReparseDeferralEnabled(input_parser input_enabled)
+  document.markup\expat\XML_SetReparseDeferralEnabled(input_parser input_enabled)
   ```
 
   **Реализация C:** [xmlparse.c:3440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3440)
@@ -342,12 +342,12 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_SetUnparsedEntityDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66915)
+- [`document.markup\XML_SetUnparsedEntityDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66915)
 
   **Форма вызова [`XML_SetUnparsedEntityDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66915):**
 
   ```lm2
-  document\markup\expat\XML_SetUnparsedEntityDeclHandler(input_parser input_handler)
+  document.markup\expat\XML_SetUnparsedEntityDeclHandler(input_parser input_handler)
   ```
 
   **Реализация C:** [xmlparse.c:2164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2164)
@@ -360,7 +360,7 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_StopParser`](../../docs/core_catalog/bindings/document.lm2#L66621)
+- [`document.markup\XML_StopParser`](../../docs/core_catalog/bindings/document.lm2#L66621)
 
   **Фрагмент исходного примера:**
 
@@ -385,7 +385,7 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   **Форма вызова [`XML_StopParser`](../../docs/core_catalog/bindings/document.lm2#L66621):**
 
   ```lm2
-  document\markup\expat\XML_StopParser(input_parser input_resumable)
+  document.markup\expat\XML_StopParser(input_parser input_resumable)
   ```
 
   **Реализация C:** [xmlparse.c:2845](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2845)
@@ -398,12 +398,12 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_UseParserAsHandlerArg`](../../docs/core_catalog/bindings/document.lm2#L66576)
+- [`document.markup\XML_UseParserAsHandlerArg`](../../docs/core_catalog/bindings/document.lm2#L66576)
 
   **Форма вызова [`XML_UseParserAsHandlerArg`](../../docs/core_catalog/bindings/document.lm2#L66576):**
 
   ```lm2
-  document\markup\expat\XML_UseParserAsHandlerArg(input_parser)
+  document.markup\expat\XML_UseParserAsHandlerArg(input_parser)
   ```
 
   **Реализация C:** [xmlparse.c:1984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-1984)
@@ -416,14 +416,14 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\ezxml_parse_fd`](../../docs/core_catalog/bindings/document.lm2#L67624)
+- [`document.markup\ezxml_parse_fd`](../../docs/core_catalog/bindings/document.lm2#L67624)
 
   Обертка для ezxml_parse_str(), принимающая file descriptor. Первые попытки сопоставить файл с memory. В противном случае файл считывается в memory. Возвращает NULL в случае сбоя.
 
   **Форма вызова [`ezxml_parse_fd`](../../docs/core_catalog/bindings/document.lm2#L67624):**
 
   ```lm2
-  document\markup\ezxml\ezxml_parse_fd(input_fd)
+  document.markup\ezxml\ezxml_parse_fd(input_fd)
   ```
 
   **Реализация C:** [ezxml.c:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-626)
@@ -436,14 +436,14 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\ezxml_parse_file`](../../docs/core_catalog/bindings/document.lm2#L67562)
+- [`document.markup\ezxml_parse_file`](../../docs/core_catalog/bindings/document.lm2#L67562)
 
   оболочка для ezxml_parse_fd(), которая принимает имя файла
 
   **Форма вызова [`ezxml_parse_file`](../../docs/core_catalog/bindings/document.lm2#L67562):**
 
   ```lm2
-  document\markup\ezxml\ezxml_parse_file(input_file)
+  document.markup\ezxml\ezxml_parse_file(input_file)
   ```
 
   <a id="worked-capi_465a455d60beba97"></a>
@@ -454,9 +454,9 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   ```lm2
   ReadEzxmlParseFile:
       const: file :@char
-      return: document\markup\ezxml\ezxml_t
+      return: document.markup\ezxml\ezxml_t
       run:
-          return: document\markup\ezxml\ezxml_parse_file(file)
+          return: document.markup\ezxml\ezxml_parse_file(file)
   ```
 
   При вызове `run` получим значение типа `ezxml_t`. Его можно передать следующему методу с таким же типом входа.
@@ -478,14 +478,14 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\ezxml_parse_fp`](../../docs/core_catalog/bindings/document.lm2#L67772)
+- [`document.markup\ezxml_parse_fp`](../../docs/core_catalog/bindings/document.lm2#L67772)
 
   Обертка для ezxml_parse_str(), принимающая файловый stream. Считывает весь stream в memory, а затем анализирует его. Для файлов XML используйте ezxml_parse_file() или ezxml_parse_fd().
 
   **Форма вызова [`ezxml_parse_fp`](../../docs/core_catalog/bindings/document.lm2#L67772):**
 
   ```lm2
-  document\markup\ezxml\ezxml_parse_fp(input_fp)
+  document.markup\ezxml\ezxml_parse_fp(input_fp)
   ```
 
   **Реализация C:** [ezxml.c:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-605)
@@ -498,14 +498,14 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\ezxml_parse_str`](../../docs/core_catalog/bindings/document.lm2#L67760)
+- [`document.markup\ezxml_parse_str`](../../docs/core_catalog/bindings/document.lm2#L67760)
 
   Учитывая string данных XML и ее длину, анализирует ее и создает structure ezxml. Для повышения эффективности изменяет данные, добавляя нулевые терминаторы и декодируя последовательности амперсандов. Если вы этого не хотите, скопируйте данные и передайте копию. Возвращает NULL в случае ошибки.
 
   **Форма вызова [`ezxml_parse_str`](../../docs/core_catalog/bindings/document.lm2#L67760):**
 
   ```lm2
-  document\markup\ezxml\ezxml_parse_str(input_s input_len)
+  document.markup\ezxml\ezxml_parse_str(input_s input_len)
   ```
 
   <details>
@@ -525,14 +525,14 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\gumbo_parse`](../../docs/core_catalog/bindings/document.lm2#L67904)
+- [`document.markup\gumbo_parse`](../../docs/core_catalog/bindings/document.lm2#L67904)
 
   Анализирует buffer текста UTF8 в дерево разбора GumboNode. buffer должен существовать по крайней мере столько же, сколько дерево синтаксического анализа, поскольку некоторые field (например, original_text) указывают непосредственно на исходный buffer.
 
   **Форма вызова [`gumbo_parse`](../../docs/core_catalog/bindings/document.lm2#L67904):**
 
   ```lm2
-  document\markup\gumbo\gumbo_parse(input_buffer)
+  document.markup\gumbo\gumbo_parse(input_buffer)
   ```
 
   <details>
@@ -565,17 +565,17 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   GumboHtml:
       return: int
       run:
-          output :@document\markup\gumbo\GumboOutput document\markup\gumbo_parse("<p id='notice'>A&amp;B</p>")
+          output :@document.markup\gumbo\GumboOutput document.markup\gumbo_parse("<p id='notice'>A&amp;B</p>")
           Standard\assert(output != 0 && output\root\v\element\tag = GumboNative\GUMBO_TAG_HTML())
           @GumboNative\Node:
               body := (cast: (@(GumboNative\Node)) output\root\v\element\children\data[1])
               paragraph := (cast: (@(GumboNative\Node)) body\v\element\children\data[0])
               text := (cast: (@(GumboNative\Node)) paragraph\v\element\children\data[0])
           Standard\assert(body\v\element\tag = GumboNative\GUMBO_TAG_BODY() && paragraph\v\element\tag = GumboNative\GUMBO_TAG_P())
-          id :@document\markup\gumbo\GumboAttribute document\markup\gumbo_get_attribute(@(paragraph\v\element\attributes), "id")
+          id :@document.markup\gumbo\GumboAttribute document.markup\gumbo_get_attribute(@(paragraph\v\element\attributes), "id")
           Standard\assert(id != 0 && Standard\strcmp(id\value, "notice") = 0)
           Standard\assert(text\type = GumboNative\GUMBO_NODE_TEXT() && Standard\strcmp(text\v\text\text, "A&B") = 0)
-          document\markup\gumbo_destroy_output(GumboNative\defaultOptions(), output)
+          document.markup\gumbo_destroy_output(GumboNative\defaultOptions(), output)
           Standard\puts("paragraph notice: A&B")
           return: 0
   ```
@@ -584,7 +584,7 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_gumbo_html.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_gumbo_html.lm3&lang=ru&ref=main#line-1)
 
-- [`document\markup\gumbo_parse_with_options`](../../docs/core_catalog/bindings/document.lm2#L67957)
+- [`document.markup\gumbo_parse_with_options`](../../docs/core_catalog/bindings/document.lm2#L67957)
 
   Расширенная версия gumbo_parse, которая принимает явную structure параметров, buffer и длину.
 
@@ -610,7 +610,7 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   **Форма вызова [`gumbo_parse_with_options`](../../docs/core_catalog/bindings/document.lm2#L67957):**
 
   ```lm2
-  document\markup\gumbo\gumbo_parse_with_options(input_options input_buffer input_buffer_length)
+  document.markup\gumbo\gumbo_parse_with_options(input_options input_buffer input_buffer_length)
   ```
 
   **Реализация C:** [parser.c:4071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fparser.c&lang=ru#line-4071)
@@ -623,14 +623,14 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\markup\md_parse`](../../docs/core_catalog/bindings/document.lm2#L68126)
+- [`document.markup\md_parse`](../../docs/core_catalog/bindings/document.lm2#L68126)
 
   Проанализируйте документ Markdown, хранящийся в string 'text' размера 'size'. Синтаксический анализатор предоставляет callback, которые необходимо вызывать во время анализа, чтобы вызывающая сторона могла отобразить документ на экране или преобразовать Markdown в другой format.
 
   **Форма вызова [`md_parse`](../../docs/core_catalog/bindings/document.lm2#L68126):**
 
   ```lm2
-  document\markup\md4c\md_parse(input_text input_size input_parser input_userdata)
+  document.markup\md4c\md_parse(input_text input_size input_parser input_userdata)
   ```
 
   <details>
@@ -654,12 +654,12 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [По теме: Как Markdown помогает писать связные документы](../read.html?doc=html/reading/markdown.ru.md&lang=ru)
 
-- [`document\markup\yxml_parse`](../../docs/core_catalog/bindings/document.lm2#L68170)
+- [`document.markup\yxml_parse`](../../docs/core_catalog/bindings/document.lm2#L68170)
 
   **Форма вызова [`yxml_parse`](../../docs/core_catalog/bindings/document.lm2#L68170):**
 
   ```lm2
-  document\markup\yxml\yxml_parse(input_arg1 input_arg2)
+  document.markup\yxml\yxml_parse(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [yxml.c:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=ru#line-335)
@@ -690,29 +690,29 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
           invalidBytes :[]char "<a></b>\0"
           const: invalid :@char @invalidBytes[0]
           stack :@char Standard\malloc(512)
-          parser :document\markup\yxml\yxml_t
-          event :document\markup\yxml\yxml_ret_t
+          parser :document.markup\yxml\yxml_t
+          event :document.markup\yxml\yxml_ret_t
           int:
               starts := 0
               ends := 0
               rejected := 0
           i :size_t 0
           Standard\assert(stack != 0)
-          document\markup\yxml_init(@parser, stack, 512)
+          document.markup\yxml_init(@parser, stack, 512)
           while: input[i] != 0
-              event := document\markup\yxml_parse(@parser, input[i])
+              event := document.markup\yxml_parse(@parser, input[i])
               Standard\assert(event >= 0)
               if: event = YxmlNative\YXML_ELEMSTART()
                   starts := starts + 1
               if: event = YxmlNative\YXML_ELEMEND()
                   ends := ends + 1
               i := i + 1
-          Standard\assert(document\markup\yxml_eof(@parser) = YxmlNative\YXML_OK())
+          Standard\assert(document.markup\yxml_eof(@parser) = YxmlNative\YXML_OK())
           Standard\assert(starts = 3 && ends = 3)
-          document\markup\yxml_init(@parser, stack, 512)
+          document.markup\yxml_init(@parser, stack, 512)
           i := 0
           while: invalid[i] != 0
-              event := document\markup\yxml_parse(@parser, invalid[i])
+              event := document.markup\yxml_parse(@parser, invalid[i])
               if: event < 0
                   rejected := 1
                   break
@@ -734,13 +734,13 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
 ```lm2
 ReadHeading:
-    const: markdown :@document\markup\md4c\MD_CHAR
-    const: parser :@document\markup\md4c\MD_PARSER
+    const: markdown :@document.markup\md4c\MD_CHAR
+    const: parser :@document.markup\md4c\MD_PARSER
     events :@
     return: int
     run:
-        length :document\markup\md4c\MD_SIZE 3
-        return: document\markup\md4c\md_parse(markdown length parser events)
+        length :document.markup\md4c\MD_SIZE 3
+        return: document.markup\md4c\md_parse(markdown length parser events)
 ```
 
 Код 0 означает успешное завершение. Пять событий открывают документ и заголовок, передают текст H и закрывают обе структуры.
@@ -761,12 +761,12 @@ ReadHeading:
 | `xml`, `parser` | Парсер или разобранный документ выбранной библиотеки. Options задаёт конфигурацию Gumbo; её же используют при освобождении output. |
 | `name`, `off` | Имя/значение элемента или атрибута ezXML, индекс одноимённого ребёнка и место вставки; off задаёт позицию текста при вставке. |
 
-- [`document\markup\XML_GetFeatureList`](../../docs/core_catalog/bindings/document.lm2#L67332)
+- [`document.markup\XML_GetFeatureList`](../../docs/core_catalog/bindings/document.lm2#L67332)
 
   **Форма вызова [`XML_GetFeatureList`](../../docs/core_catalog/bindings/document.lm2#L67332):**
 
   ```lm2
-  document\markup\expat\XML_GetFeatureList()
+  document.markup\expat\XML_GetFeatureList()
   ```
 
   **Реализация C:** [xmlparse.c:3272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3272)
@@ -779,12 +779,12 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_SetAttlistDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66597)
+- [`document.markup\XML_SetAttlistDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66597)
 
   **Форма вызова [`XML_SetAttlistDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66597):**
 
   ```lm2
-  document\markup\expat\XML_SetAttlistDeclHandler(input_parser input_attdecl)
+  document.markup\expat\XML_SetAttlistDeclHandler(input_parser input_attdecl)
   ```
 
   **Реализация C:** [xmlparse.c:2247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2247)
@@ -797,14 +797,14 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\ezxml_add_child`](../../docs/core_catalog/bindings/document.lm2#L67704)
+- [`document.markup\ezxml_add_child`](../../docs/core_catalog/bindings/document.lm2#L67704)
 
   Добавляет дочерний тег. off — это offset дочернего тега относительно начала символьного содержимого родительского тега. Возвращает дочерний тег.
 
   **Форма вызова [`ezxml_add_child`](../../docs/core_catalog/bindings/document.lm2#L67704):**
 
   ```lm2
-  document\markup\ezxml\ezxml_add_child(input_xml input_name input_off)
+  document.markup\ezxml\ezxml_add_child(input_xml input_name input_off)
   ```
 
   **Реализация C:** [ezxml.c:892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-892)
@@ -837,26 +837,26 @@ ReadHeading:
               titleText := "A & B\0"
               expectedBytes := "<note id=\"7\"><title>A &amp; B</title></note>\0"
           const: expected :@char @expectedBytes[0]
-          root :document\markup\ezxml\ezxml_t document\markup\ezxml_new(@rootName[0])
+          root :document.markup\ezxml\ezxml_t document.markup\ezxml_new(@rootName[0])
           Standard\assert(root != 0)
-          Standard\assert(document\markup\ezxml_set_attr(root, @idKey[0], @idValue[0]) = root)
-          title :document\markup\ezxml\ezxml_t document\markup\ezxml_add_child(root, @titleName[0], 0)
+          Standard\assert(document.markup\ezxml_set_attr(root, @idKey[0], @idValue[0]) = root)
+          title :document.markup\ezxml\ezxml_t document.markup\ezxml_add_child(root, @titleName[0], 0)
           Standard\assert(title != 0)
-          Standard\assert(document\markup\ezxml_set_txt(title, @titleText[0]) = title)
-          encoded :@char document\markup\ezxml_toxml(root)
+          Standard\assert(document.markup\ezxml_set_txt(title, @titleText[0]) = title)
+          encoded :@char document.markup\ezxml_toxml(root)
           Standard\assert(encoded != 0 && Standard\strcmp(encoded, expected) = 0)
-          restored :document\markup\ezxml\ezxml_t document\markup\ezxml_parse_str(encoded, Standard\strlen(encoded))
+          restored :document.markup\ezxml\ezxml_t document.markup\ezxml_parse_str(encoded, Standard\strlen(encoded))
           Standard\assert(restored != 0)
-          const: error :@char document\markup\ezxml_error(restored)
+          const: error :@char document.markup\ezxml_error(restored)
           Standard\assert(error[0] = 0)
-          Standard\assert(Standard\strcmp(document\markup\ezxml_attr(restored, @idKey[0]), "7") = 0)
-          again :@char document\markup\ezxml_toxml(restored)
+          Standard\assert(Standard\strcmp(document.markup\ezxml_attr(restored, @idKey[0]), "7") = 0)
+          again :@char document.markup\ezxml_toxml(restored)
           Standard\assert(again != 0 && Standard\strcmp(again, expected) = 0)
           Standard\puts(again)
           Standard\free(again)
-          document\markup\ezxml_free(restored)
+          document.markup\ezxml_free(restored)
           Standard\free(encoded)
-          document\markup\ezxml_free(root)
+          document.markup\ezxml_free(root)
           return: 0
   ```
 
@@ -864,14 +864,14 @@ ReadHeading:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_ezxml_roundtrip.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_ezxml_roundtrip.lm3&lang=ru&ref=main#line-1)
 
-- [`document\markup\ezxml_child`](../../docs/core_catalog/bindings/document.lm2#L67649)
+- [`document.markup\ezxml_child`](../../docs/core_catalog/bindings/document.lm2#L67649)
 
   возвращает первый дочерний тег (на один уровень глубже) с заданным именем или NULL, если не найден
 
   **Форма вызова [`ezxml_child`](../../docs/core_catalog/bindings/document.lm2#L67649):**
 
   ```lm2
-  document\markup\ezxml\ezxml_child(input_xml input_name)
+  document.markup\ezxml\ezxml_child(input_xml input_name)
   ```
 
   <a id="worked-capi_992928b90745f64e"></a>
@@ -881,11 +881,11 @@ ReadHeading:
 
   ```lm2
   ReadEzxmlChild:
-      xml :document\markup\ezxml\ezxml_t
+      xml :document.markup\ezxml\ezxml_t
       const: name :@char
-      return: document\markup\ezxml\ezxml_t
+      return: document.markup\ezxml\ezxml_t
       run:
-          return: document\markup\ezxml\ezxml_child(xml name)
+          return: document.markup\ezxml\ezxml_child(xml name)
   ```
 
   При вызове `run` получим значение типа `ezxml_t`. Его можно передать следующему методу с таким же типом входа.
@@ -913,12 +913,12 @@ ReadHeading:
 | `handler`, `start`, `end`, `userData`, `encodingHandlerData`, `arg`, `encoding` | Callbacks событий и передаваемое им состояние, кодировка и разделитель namespace-имён Expat. Memsuite задаёт согласованные аллокаторы парсера. |
 | `property`, `value`, `activationThresholdBytes`, `maximumAmplificationFactor`, `hash_salt`, `entropy`, `parsing`, `do_nst` | Свойство парсера и его значение, предел усиления данных, hash salt и настройки DTD/пространств имён. ThresholdBytes измеряется в байтах входа. |
 
-- [`document\markup\XML_DefaultCurrent`](../../docs/core_catalog/bindings/document.lm2#L66566)
+- [`document.markup\XML_DefaultCurrent`](../../docs/core_catalog/bindings/document.lm2#L66566)
 
   **Форма вызова [`XML_DefaultCurrent`](../../docs/core_catalog/bindings/document.lm2#L66566):**
 
   ```lm2
-  document\markup\expat\XML_DefaultCurrent(input_parser)
+  document.markup\expat\XML_DefaultCurrent(input_parser)
   ```
 
   **Реализация C:** [xmlparse.c:3119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3119)
@@ -931,12 +931,12 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_SetAllocTrackerActivationThreshold`](../../docs/core_catalog/bindings/document.lm2#L67278)
+- [`document.markup\XML_SetAllocTrackerActivationThreshold`](../../docs/core_catalog/bindings/document.lm2#L67278)
 
   **Форма вызова [`XML_SetAllocTrackerActivationThreshold`](../../docs/core_catalog/bindings/document.lm2#L67278):**
 
   ```lm2
-  document\markup\expat\XML_SetAllocTrackerActivationThreshold(input_parser input_activationThresholdBytes)
+  document.markup\expat\XML_SetAllocTrackerActivationThreshold(input_parser input_activationThresholdBytes)
   ```
 
   **Реализация C:** [xmlparse.c:3417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3417)
@@ -949,12 +949,12 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_SetAllocTrackerMaximumAmplification`](../../docs/core_catalog/bindings/document.lm2#L67080)
+- [`document.markup\XML_SetAllocTrackerMaximumAmplification`](../../docs/core_catalog/bindings/document.lm2#L67080)
 
   **Форма вызова [`XML_SetAllocTrackerMaximumAmplification`](../../docs/core_catalog/bindings/document.lm2#L67080):**
 
   ```lm2
-  document\markup\expat\XML_SetAllocTrackerMaximumAmplification(input_parser input_maximumAmplificationFactor)
+  document.markup\expat\XML_SetAllocTrackerMaximumAmplification(input_parser input_maximumAmplificationFactor)
   ```
 
   **Реализация C:** [xmlparse.c:3393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3393)
@@ -967,12 +967,12 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_SetBase`](../../docs/core_catalog/bindings/document.lm2#L67186)
+- [`document.markup\XML_SetBase`](../../docs/core_catalog/bindings/document.lm2#L67186)
 
   **Форма вызова [`XML_SetBase`](../../docs/core_catalog/bindings/document.lm2#L67186):**
 
   ```lm2
-  document\markup\expat\XML_SetBase(input_parser input_base)
+  document.markup\expat\XML_SetBase(input_parser input_base)
   ```
 
   **Реализация C:** [xmlparse.c:2026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2026)
@@ -985,12 +985,12 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_SetBillionLaughsAttackProtectionActivationThreshold`](../../docs/core_catalog/bindings/document.lm2#L67285)
+- [`document.markup\XML_SetBillionLaughsAttackProtectionActivationThreshold`](../../docs/core_catalog/bindings/document.lm2#L67285)
 
   **Форма вызова [`XML_SetBillionLaughsAttackProtectionActivationThreshold`](../../docs/core_catalog/bindings/document.lm2#L67285):**
 
   ```lm2
-  document\markup\expat\XML_SetBillionLaughsAttackProtectionActivationThreshold(input_parser input_activationThresholdBytes)
+  document.markup\expat\XML_SetBillionLaughsAttackProtectionActivationThreshold(input_parser input_activationThresholdBytes)
   ```
 
   **Реализация C:** [xmlparse.c:3365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3365)
@@ -1003,12 +1003,12 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_SetBillionLaughsAttackProtectionMaximumAmplification`](../../docs/core_catalog/bindings/document.lm2#L67086)
+- [`document.markup\XML_SetBillionLaughsAttackProtectionMaximumAmplification`](../../docs/core_catalog/bindings/document.lm2#L67086)
 
   **Форма вызова [`XML_SetBillionLaughsAttackProtectionMaximumAmplification`](../../docs/core_catalog/bindings/document.lm2#L67086):**
 
   ```lm2
-  document\markup\expat\XML_SetBillionLaughsAttackProtectionMaximumAmplification(input_parser input_maximumAmplificationFactor)
+  document.markup\expat\XML_SetBillionLaughsAttackProtectionMaximumAmplification(input_parser input_maximumAmplificationFactor)
   ```
 
   **Реализация C:** [xmlparse.c:3341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3341)
@@ -1021,12 +1021,12 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_SetCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L66818)
+- [`document.markup\XML_SetCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L66818)
 
   **Форма вызова [`XML_SetCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L66818):**
 
   ```lm2
-  document\markup\expat\XML_SetCdataSectionHandler(input_parser input_start input_end)
+  document.markup\expat\XML_SetCdataSectionHandler(input_parser input_start input_end)
   ```
 
   **Реализация C:** [xmlparse.c:2102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2102)
@@ -1039,12 +1039,12 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_SetCharacterDataHandler`](../../docs/core_catalog/bindings/document.lm2#L66644)
+- [`document.markup\XML_SetCharacterDataHandler`](../../docs/core_catalog/bindings/document.lm2#L66644)
 
   **Форма вызова [`XML_SetCharacterDataHandler`](../../docs/core_catalog/bindings/document.lm2#L66644):**
 
   ```lm2
-  document\markup\expat\XML_SetCharacterDataHandler(input_parser input_handler)
+  document.markup\expat\XML_SetCharacterDataHandler(input_parser input_handler)
   ```
 
   **Реализация C:** [xmlparse.c:2082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2082)
@@ -1057,12 +1057,12 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_SetCommentHandler`](../../docs/core_catalog/bindings/document.lm2#L66655)
+- [`document.markup\XML_SetCommentHandler`](../../docs/core_catalog/bindings/document.lm2#L66655)
 
   **Форма вызова [`XML_SetCommentHandler`](../../docs/core_catalog/bindings/document.lm2#L66655):**
 
   ```lm2
-  document\markup\expat\XML_SetCommentHandler(input_parser input_handler)
+  document.markup\expat\XML_SetCommentHandler(input_parser input_handler)
   ```
 
   **Реализация C:** [xmlparse.c:2096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2096)
@@ -1075,12 +1075,12 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_SetDefaultHandler`](../../docs/core_catalog/bindings/document.lm2#L66666)
+- [`document.markup\XML_SetDefaultHandler`](../../docs/core_catalog/bindings/document.lm2#L66666)
 
   **Форма вызова [`XML_SetDefaultHandler`](../../docs/core_catalog/bindings/document.lm2#L66666):**
 
   ```lm2
-  document\markup\expat\XML_SetDefaultHandler(input_parser input_handler)
+  document.markup\expat\XML_SetDefaultHandler(input_parser input_handler)
   ```
 
   **Реализация C:** [xmlparse.c:2126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2126)
@@ -1093,12 +1093,12 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_SetDefaultHandlerExpand`](../../docs/core_catalog/bindings/document.lm2#L66672)
+- [`document.markup\XML_SetDefaultHandlerExpand`](../../docs/core_catalog/bindings/document.lm2#L66672)
 
   **Форма вызова [`XML_SetDefaultHandlerExpand`](../../docs/core_catalog/bindings/document.lm2#L66672):**
 
   ```lm2
-  document\markup\expat\XML_SetDefaultHandlerExpand(input_parser input_handler)
+  document.markup\expat\XML_SetDefaultHandlerExpand(input_parser input_handler)
   ```
 
   **Реализация C:** [xmlparse.c:2134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2134)
@@ -1111,12 +1111,12 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_SetDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66842)
+- [`document.markup\XML_SetDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66842)
 
   **Форма вызова [`XML_SetDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66842):**
 
   ```lm2
-  document\markup\expat\XML_SetDoctypeDeclHandler(input_parser input_start input_end)
+  document.markup\expat\XML_SetDoctypeDeclHandler(input_parser input_start input_end)
   ```
 
   **Реализация C:** [xmlparse.c:2142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2142)
@@ -1129,7 +1129,7 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_SetElementDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66683)
+- [`document.markup\XML_SetElementDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66683)
 
   **Фрагмент исходного примера:**
 
@@ -1154,7 +1154,7 @@ ReadHeading:
   **Форма вызова [`XML_SetElementDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66683):**
 
   ```lm2
-  document\markup\expat\XML_SetElementDeclHandler(input_parser input_eldecl)
+  document.markup\expat\XML_SetElementDeclHandler(input_parser input_eldecl)
   ```
 
   **Реализация C:** [xmlparse.c:2241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2241)
@@ -1167,7 +1167,7 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_SetElementHandler`](../../docs/core_catalog/bindings/document.lm2#L66866)
+- [`document.markup\XML_SetElementHandler`](../../docs/core_catalog/bindings/document.lm2#L66866)
 
   **Фрагмент исходного примера:**
 
@@ -1192,7 +1192,7 @@ ReadHeading:
   **Форма вызова [`XML_SetElementHandler`](../../docs/core_catalog/bindings/document.lm2#L66866):**
 
   ```lm2
-  document\markup\expat\XML_SetElementHandler(input_parser input_start input_end)
+  document.markup\expat\XML_SetElementHandler(input_parser input_start input_end)
   ```
 
   **Реализация C:** [xmlparse.c:2061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2061)
@@ -1205,12 +1205,12 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_SetEncoding`](../../docs/core_catalog/bindings/document.lm2#L67210)
+- [`document.markup\XML_SetEncoding`](../../docs/core_catalog/bindings/document.lm2#L67210)
 
   **Форма вызова [`XML_SetEncoding`](../../docs/core_catalog/bindings/document.lm2#L67210):**
 
   ```lm2
-  document\markup\expat\XML_SetEncoding(input_parser input_encoding)
+  document.markup\expat\XML_SetEncoding(input_parser input_encoding)
   ```
 
   **Реализация C:** [xmlparse.c:1693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-1693)
@@ -1223,12 +1223,12 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_SetEndCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L66694)
+- [`document.markup\XML_SetEndCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L66694)
 
   **Форма вызова [`XML_SetEndCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L66694):**
 
   ```lm2
-  document\markup\expat\XML_SetEndCdataSectionHandler(input_parser input_end)
+  document.markup\expat\XML_SetEndCdataSectionHandler(input_parser input_end)
   ```
 
   **Реализация C:** [xmlparse.c:2119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2119)
@@ -1241,12 +1241,12 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_SetEndDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66705)
+- [`document.markup\XML_SetEndDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66705)
 
   **Форма вызова [`XML_SetEndDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66705):**
 
   ```lm2
-  document\markup\expat\XML_SetEndDoctypeDeclHandler(input_parser input_end)
+  document.markup\expat\XML_SetEndDoctypeDeclHandler(input_parser input_end)
   ```
 
   **Реализация C:** [xmlparse.c:2158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2158)
@@ -1259,12 +1259,12 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_SetEndElementHandler`](../../docs/core_catalog/bindings/document.lm2#L66716)
+- [`document.markup\XML_SetEndElementHandler`](../../docs/core_catalog/bindings/document.lm2#L66716)
 
   **Форма вызова [`XML_SetEndElementHandler`](../../docs/core_catalog/bindings/document.lm2#L66716):**
 
   ```lm2
-  document\markup\expat\XML_SetEndElementHandler(input_parser input_handler)
+  document.markup\expat\XML_SetEndElementHandler(input_parser input_handler)
   ```
 
   **Реализация C:** [xmlparse.c:2076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2076)
@@ -1277,12 +1277,12 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_SetEndNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66727)
+- [`document.markup\XML_SetEndNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66727)
 
   **Форма вызова [`XML_SetEndNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66727):**
 
   ```lm2
-  document\markup\expat\XML_SetEndNamespaceDeclHandler(input_parser input_end)
+  document.markup\expat\XML_SetEndNamespaceDeclHandler(input_parser input_end)
   ```
 
   **Реализация C:** [xmlparse.c:2194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2194)
@@ -1295,12 +1295,12 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_SetEntityDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66738)
+- [`document.markup\XML_SetEntityDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66738)
 
   **Форма вызова [`XML_SetEntityDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66738):**
 
   ```lm2
-  document\markup\expat\XML_SetEntityDeclHandler(input_parser input_handler)
+  document.markup\expat\XML_SetEntityDeclHandler(input_parser input_handler)
   ```
 
   **Реализация C:** [xmlparse.c:2253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2253)
@@ -1313,12 +1313,12 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_SetExternalEntityRefHandler`](../../docs/core_catalog/bindings/document.lm2#L66749)
+- [`document.markup\XML_SetExternalEntityRefHandler`](../../docs/core_catalog/bindings/document.lm2#L66749)
 
   **Форма вызова [`XML_SetExternalEntityRefHandler`](../../docs/core_catalog/bindings/document.lm2#L66749):**
 
   ```lm2
-  document\markup\expat\XML_SetExternalEntityRefHandler(input_parser input_handler)
+  document.markup\expat\XML_SetExternalEntityRefHandler(input_parser input_handler)
   ```
 
   **Реализация C:** [xmlparse.c:2208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2208)
@@ -1331,12 +1331,12 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_SetExternalEntityRefHandlerArg`](../../docs/core_catalog/bindings/document.lm2#L67132)
+- [`document.markup\XML_SetExternalEntityRefHandlerArg`](../../docs/core_catalog/bindings/document.lm2#L67132)
 
   **Форма вызова [`XML_SetExternalEntityRefHandlerArg`](../../docs/core_catalog/bindings/document.lm2#L67132):**
 
   ```lm2
-  document\markup\expat\XML_SetExternalEntityRefHandlerArg(input_parser input_arg)
+  document.markup\expat\XML_SetExternalEntityRefHandlerArg(input_parser input_arg)
   ```
 
   **Реализация C:** [xmlparse.c:2215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2215)
@@ -1349,7 +1349,7 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_SetHashSalt`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_e3adcb4782dc1a7e)
+- [`document.markup\XML_SetHashSalt`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_e3adcb4782dc1a7e)
 
   устарел с Expat 2.8.0.
 
@@ -1365,12 +1365,12 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_SetHashSalt16Bytes`](../../docs/core_catalog/bindings/document.lm2#L66970)
+- [`document.markup\XML_SetHashSalt16Bytes`](../../docs/core_catalog/bindings/document.lm2#L66970)
 
   **Форма вызова [`XML_SetHashSalt16Bytes`](../../docs/core_catalog/bindings/document.lm2#L66970):**
 
   ```lm2
-  document\markup\expat\XML_SetHashSalt16Bytes(input_parser input_entropy)
+  document.markup\expat\XML_SetHashSalt16Bytes(input_parser input_entropy)
   ```
 
   <a id="worked-capi_b6cc821d0286eb16"></a>
@@ -1380,11 +1380,11 @@ ReadHeading:
 
   ```lm2
   ReadXMLSetHashSalt16Bytes:
-      parser :document\markup\expat\XML_Parser
+      parser :document.markup\expat\XML_Parser
       const: entropy :@[]uint8_t
-      return: document\markup\expat\XML_Bool
+      return: document.markup\expat\XML_Bool
       run:
-          return: document\markup\expat\XML_SetHashSalt16Bytes(parser entropy)
+          return: document.markup\expat\XML_SetHashSalt16Bytes(parser entropy)
   ```
 
   При вызове `run` получим значение типа `XML_Bool`. Его можно передать следующему методу с таким же типом входа.
@@ -1399,12 +1399,12 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_SetNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66890)
+- [`document.markup\XML_SetNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66890)
 
   **Форма вызова [`XML_SetNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66890):**
 
   ```lm2
-  document\markup\expat\XML_SetNamespaceDeclHandler(input_parser input_start input_end)
+  document.markup\expat\XML_SetNamespaceDeclHandler(input_parser input_start input_end)
   ```
 
   **Реализация C:** [xmlparse.c:2177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2177)
@@ -1417,12 +1417,12 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_SetNotStandaloneHandler`](../../docs/core_catalog/bindings/document.lm2#L66761)
+- [`document.markup\XML_SetNotStandaloneHandler`](../../docs/core_catalog/bindings/document.lm2#L66761)
 
   **Форма вызова [`XML_SetNotStandaloneHandler`](../../docs/core_catalog/bindings/document.lm2#L66761):**
 
   ```lm2
-  document\markup\expat\XML_SetNotStandaloneHandler(input_parser input_handler)
+  document.markup\expat\XML_SetNotStandaloneHandler(input_parser input_handler)
   ```
 
   **Реализация C:** [xmlparse.c:2201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2201)
@@ -1435,12 +1435,12 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_SetNotationDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66772)
+- [`document.markup\XML_SetNotationDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66772)
 
   **Форма вызова [`XML_SetNotationDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66772):**
 
   ```lm2
-  document\markup\expat\XML_SetNotationDeclHandler(input_parser input_handler)
+  document.markup\expat\XML_SetNotationDeclHandler(input_parser input_handler)
   ```
 
   **Реализация C:** [xmlparse.c:2171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2171)
@@ -1453,12 +1453,12 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_SetParamEntityParsing`](../../docs/core_catalog/bindings/document.lm2#L66983)
+- [`document.markup\XML_SetParamEntityParsing`](../../docs/core_catalog/bindings/document.lm2#L66983)
 
   **Форма вызова [`XML_SetParamEntityParsing`](../../docs/core_catalog/bindings/document.lm2#L66983):**
 
   ```lm2
-  document\markup\expat\XML_SetParamEntityParsing(input_parser input_parsing)
+  document.markup\expat\XML_SetParamEntityParsing(input_parser input_parsing)
   ```
 
   **Реализация C:** [xmlparse.c:2265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2265)
@@ -1471,12 +1471,12 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_SetProcessingInstructionHandler`](../../docs/core_catalog/bindings/document.lm2#L66783)
+- [`document.markup\XML_SetProcessingInstructionHandler`](../../docs/core_catalog/bindings/document.lm2#L66783)
 
   **Форма вызова [`XML_SetProcessingInstructionHandler`](../../docs/core_catalog/bindings/document.lm2#L66783):**
 
   ```lm2
-  document\markup\expat\XML_SetProcessingInstructionHandler(input_parser input_handler)
+  document.markup\expat\XML_SetProcessingInstructionHandler(input_parser input_handler)
   ```
 
   **Реализация C:** [xmlparse.c:2089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2089)
@@ -1489,12 +1489,12 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_SetPropertyBool`](../../docs/core_catalog/bindings/document.lm2#L66997)
+- [`document.markup\XML_SetPropertyBool`](../../docs/core_catalog/bindings/document.lm2#L66997)
 
   **Форма вызова [`XML_SetPropertyBool`](../../docs/core_catalog/bindings/document.lm2#L66997):**
 
   ```lm2
-  document\markup\expat\XML_SetPropertyBool(input_parser input_property input_value)
+  document.markup\expat\XML_SetPropertyBool(input_parser input_property input_value)
   ```
 
   **Реализация C:** [xmlparse.c:3447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3447)
@@ -1507,12 +1507,12 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_SetPropertyDouble`](../../docs/core_catalog/bindings/document.lm2#L67011)
+- [`document.markup\XML_SetPropertyDouble`](../../docs/core_catalog/bindings/document.lm2#L67011)
 
   **Форма вызова [`XML_SetPropertyDouble`](../../docs/core_catalog/bindings/document.lm2#L67011):**
 
   ```lm2
-  document\markup\expat\XML_SetPropertyDouble(input_parser input_property input_value)
+  document.markup\expat\XML_SetPropertyDouble(input_parser input_property input_value)
   ```
 
   **Реализация C:** [xmlparse.c:3470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3470)
@@ -1525,12 +1525,12 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_SetPropertyUInt64`](../../docs/core_catalog/bindings/document.lm2#L67067)
+- [`document.markup\XML_SetPropertyUInt64`](../../docs/core_catalog/bindings/document.lm2#L67067)
 
   **Форма вызова [`XML_SetPropertyUInt64`](../../docs/core_catalog/bindings/document.lm2#L67067):**
 
   ```lm2
-  document\markup\expat\XML_SetPropertyUInt64(input_parser input_property input_value)
+  document.markup\expat\XML_SetPropertyUInt64(input_parser input_property input_value)
   ```
 
   **Реализация C:** [xmlparse.c:3499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3499)
@@ -1543,12 +1543,12 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_SetReturnNSTriplet`](../../docs/core_catalog/bindings/document.lm2#L67097)
+- [`document.markup\XML_SetReturnNSTriplet`](../../docs/core_catalog/bindings/document.lm2#L67097)
 
   **Форма вызова [`XML_SetReturnNSTriplet`](../../docs/core_catalog/bindings/document.lm2#L67097):**
 
   ```lm2
-  document\markup\expat\XML_SetReturnNSTriplet(input_parser input_do_nst)
+  document.markup\expat\XML_SetReturnNSTriplet(input_parser input_do_nst)
   ```
 
   **Реализация C:** [xmlparse.c:2006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2006)
@@ -1561,12 +1561,12 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_SetSkippedEntityHandler`](../../docs/core_catalog/bindings/document.lm2#L66794)
+- [`document.markup\XML_SetSkippedEntityHandler`](../../docs/core_catalog/bindings/document.lm2#L66794)
 
   **Форма вызова [`XML_SetSkippedEntityHandler`](../../docs/core_catalog/bindings/document.lm2#L66794):**
 
   ```lm2
-  document\markup\expat\XML_SetSkippedEntityHandler(input_parser input_handler)
+  document.markup\expat\XML_SetSkippedEntityHandler(input_parser input_handler)
   ```
 
   **Реализация C:** [xmlparse.c:2225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2225)
@@ -1579,12 +1579,12 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_SetStartCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L66805)
+- [`document.markup\XML_SetStartCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L66805)
 
   **Форма вызова [`XML_SetStartCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L66805):**
 
   ```lm2
-  document\markup\expat\XML_SetStartCdataSectionHandler(input_parser input_start)
+  document.markup\expat\XML_SetStartCdataSectionHandler(input_parser input_start)
   ```
 
   **Реализация C:** [xmlparse.c:2112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2112)
@@ -1597,12 +1597,12 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_SetStartDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66829)
+- [`document.markup\XML_SetStartDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66829)
 
   **Форма вызова [`XML_SetStartDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66829):**
 
   ```lm2
-  document\markup\expat\XML_SetStartDoctypeDeclHandler(input_parser input_start)
+  document.markup\expat\XML_SetStartDoctypeDeclHandler(input_parser input_start)
   ```
 
   **Реализация C:** [xmlparse.c:2151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2151)
@@ -1615,12 +1615,12 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_SetStartElementHandler`](../../docs/core_catalog/bindings/document.lm2#L66853)
+- [`document.markup\XML_SetStartElementHandler`](../../docs/core_catalog/bindings/document.lm2#L66853)
 
   **Форма вызова [`XML_SetStartElementHandler`](../../docs/core_catalog/bindings/document.lm2#L66853):**
 
   ```lm2
-  document\markup\expat\XML_SetStartElementHandler(input_parser input_handler)
+  document.markup\expat\XML_SetStartElementHandler(input_parser input_handler)
   ```
 
   **Реализация C:** [xmlparse.c:2070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2070)
@@ -1633,12 +1633,12 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_SetStartNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66877)
+- [`document.markup\XML_SetStartNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66877)
 
   **Форма вызова [`XML_SetStartNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66877):**
 
   ```lm2
-  document\markup\expat\XML_SetStartNamespaceDeclHandler(input_parser input_start)
+  document.markup\expat\XML_SetStartNamespaceDeclHandler(input_parser input_start)
   ```
 
   **Реализация C:** [xmlparse.c:2187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2187)
@@ -1651,12 +1651,12 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_SetUnknownEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L66904)
+- [`document.markup\XML_SetUnknownEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L66904)
 
   **Форма вызова [`XML_SetUnknownEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L66904):**
 
   ```lm2
-  document\markup\expat\XML_SetUnknownEncodingHandler(input_parser input_handler input_encodingHandlerData)
+  document.markup\expat\XML_SetUnknownEncodingHandler(input_parser input_handler input_encodingHandlerData)
   ```
 
   **Реализация C:** [xmlparse.c:2232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2232)
@@ -1669,7 +1669,7 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_SetUserData`](../../docs/core_catalog/bindings/document.lm2#L67152)
+- [`document.markup\XML_SetUserData`](../../docs/core_catalog/bindings/document.lm2#L67152)
 
   **Фрагмент исходного примера:**
 
@@ -1694,7 +1694,7 @@ ReadHeading:
   **Форма вызова [`XML_SetUserData`](../../docs/core_catalog/bindings/document.lm2#L67152):**
 
   ```lm2
-  document\markup\expat\XML_SetUserData(input_parser input_userData)
+  document.markup\expat\XML_SetUserData(input_parser input_userData)
   ```
 
   **Реализация C:** [xmlparse.c:2016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2016)
@@ -1707,12 +1707,12 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_SetXmlDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66927)
+- [`document.markup\XML_SetXmlDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66927)
 
   **Форма вызова [`XML_SetXmlDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66927):**
 
   ```lm2
-  document\markup\expat\XML_SetXmlDeclHandler(input_parser input_xmldecl)
+  document.markup\expat\XML_SetXmlDeclHandler(input_parser input_xmldecl)
   ```
 
   **Реализация C:** [xmlparse.c:2259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2259)
@@ -1725,12 +1725,12 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_UseForeignDTD`](../../docs/core_catalog/bindings/document.lm2#L66633)
+- [`document.markup\XML_UseForeignDTD`](../../docs/core_catalog/bindings/document.lm2#L66633)
 
   **Форма вызова [`XML_UseForeignDTD`](../../docs/core_catalog/bindings/document.lm2#L66633):**
 
   ```lm2
-  document\markup\expat\XML_UseForeignDTD(input_parser input_useDTD)
+  document.markup\expat\XML_UseForeignDTD(input_parser input_useDTD)
   ```
 
   **Реализация C:** [xmlparse.c:1990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-1990)
@@ -1750,7 +1750,7 @@ ReadHeading:
 | `parser` | Парсер или разобранный документ выбранной библиотеки. Options задаёт конфигурацию Gumbo; её же используют при освобождении output. |
 | `code`, `status` | Код ошибки для текстового описания либо место для текущего XML_ParsingStatus. |
 
-- [`document\markup\XML_ErrorString`](../../docs/core_catalog/bindings/document.lm2#L66586)
+- [`document.markup\XML_ErrorString`](../../docs/core_catalog/bindings/document.lm2#L66586)
 
   **Фрагмент исходного примера:**
 
@@ -1775,7 +1775,7 @@ ReadHeading:
   **Форма вызова [`XML_ErrorString`](../../docs/core_catalog/bindings/document.lm2#L66586):**
 
   ```lm2
-  document\markup\expat\XML_ErrorString(input_code)
+  document.markup\expat\XML_ErrorString(input_code)
   ```
 
   **Реализация C:** [xmlparse.c:3134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3134)
@@ -1788,12 +1788,12 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_ExpatVersion`](../../docs/core_catalog/bindings/document.lm2#L67340)
+- [`document.markup\XML_ExpatVersion`](../../docs/core_catalog/bindings/document.lm2#L67340)
 
   **Форма вызова [`XML_ExpatVersion`](../../docs/core_catalog/bindings/document.lm2#L67340):**
 
   ```lm2
-  document\markup\expat\XML_ExpatVersion()
+  document.markup\expat\XML_ExpatVersion()
   ```
 
   **Реализация C:** [xmlparse.c:3242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3242)
@@ -1806,12 +1806,12 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_ExpatVersionInfo`](../../docs/core_catalog/bindings/document.lm2#L67324)
+- [`document.markup\XML_ExpatVersionInfo`](../../docs/core_catalog/bindings/document.lm2#L67324)
 
   **Форма вызова [`XML_ExpatVersionInfo`](../../docs/core_catalog/bindings/document.lm2#L67324):**
 
   ```lm2
-  document\markup\expat\XML_ExpatVersionInfo()
+  document.markup\expat\XML_ExpatVersionInfo()
   ```
 
   **Реализация C:** [xmlparse.c:3261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3261)
@@ -1824,7 +1824,7 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_GetCurrentByteCount`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_3c8b73831a16ce0a)
+- [`document.markup\XML_GetCurrentByteCount`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_3c8b73831a16ce0a)
 
   устарел с Expat 2.9.0.
 
@@ -1840,12 +1840,12 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_GetCurrentByteCount64`](../../docs/core_catalog/bindings/document.lm2#L66548)
+- [`document.markup\XML_GetCurrentByteCount64`](../../docs/core_catalog/bindings/document.lm2#L66548)
 
   **Форма вызова [`XML_GetCurrentByteCount64`](../../docs/core_catalog/bindings/document.lm2#L66548):**
 
   ```lm2
-  document\markup\expat\XML_GetCurrentByteCount64(input_parser)
+  document.markup\expat\XML_GetCurrentByteCount64(input_parser)
   ```
 
   <a id="worked-capi_fa19884b4c447a37"></a>
@@ -1854,7 +1854,7 @@ ReadHeading:
   Сравним результат `XML_GetCurrentByteCount64` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :uint64_t document\markup\expat\XML_GetCurrentByteCount64(parser)
+  measured :uint64_t document.markup\expat\XML_GetCurrentByteCount64(parser)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -1870,7 +1870,7 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_GetCurrentByteIndex`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_2e5126f02e2cb4ea)
+- [`document.markup\XML_GetCurrentByteIndex`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_2e5126f02e2cb4ea)
 
   устарел с Expat 2.9.0.
 
@@ -1886,12 +1886,12 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_GetCurrentByteIndex64`](../../docs/core_catalog/bindings/document.lm2#L66530)
+- [`document.markup\XML_GetCurrentByteIndex64`](../../docs/core_catalog/bindings/document.lm2#L66530)
 
   **Форма вызова [`XML_GetCurrentByteIndex64`](../../docs/core_catalog/bindings/document.lm2#L66530):**
 
   ```lm2
-  document\markup\expat\XML_GetCurrentByteIndex64(input_parser)
+  document.markup\expat\XML_GetCurrentByteIndex64(input_parser)
   ```
 
   **Реализация C:** [xmlparse.c:2938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2938)
@@ -1904,7 +1904,7 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_GetCurrentColumnNumber`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_8f61b7318e3fdeca)
+- [`document.markup\XML_GetCurrentColumnNumber`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_8f61b7318e3fdeca)
 
   устарел с Expat 2.9.0.
 
@@ -1920,12 +1920,12 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_GetCurrentColumnNumber64`](../../docs/core_catalog/bindings/document.lm2#L66553)
+- [`document.markup\XML_GetCurrentColumnNumber64`](../../docs/core_catalog/bindings/document.lm2#L66553)
 
   **Форма вызова [`XML_GetCurrentColumnNumber64`](../../docs/core_catalog/bindings/document.lm2#L66553):**
 
   ```lm2
-  document\markup\expat\XML_GetCurrentColumnNumber64(input_parser)
+  document.markup\expat\XML_GetCurrentColumnNumber64(input_parser)
   ```
 
   **Реализация C:** [xmlparse.c:3055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3055)
@@ -1938,7 +1938,7 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_GetCurrentLineNumber`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_1ad544854b5b006b)
+- [`document.markup\XML_GetCurrentLineNumber`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_1ad544854b5b006b)
 
   устарел с Expat 2.9.0.
 
@@ -1954,7 +1954,7 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_GetCurrentLineNumber64`](../../docs/core_catalog/bindings/document.lm2#L66558)
+- [`document.markup\XML_GetCurrentLineNumber64`](../../docs/core_catalog/bindings/document.lm2#L66558)
 
   **Фрагмент исходного примера:**
 
@@ -1979,7 +1979,7 @@ ReadHeading:
   **Форма вызова [`XML_GetCurrentLineNumber64`](../../docs/core_catalog/bindings/document.lm2#L66558):**
 
   ```lm2
-  document\markup\expat\XML_GetCurrentLineNumber64(input_parser)
+  document.markup\expat\XML_GetCurrentLineNumber64(input_parser)
   ```
 
   **Реализация C:** [xmlparse.c:3032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3032)
@@ -1992,7 +1992,7 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_GetErrorCode`](../../docs/core_catalog/bindings/document.lm2#L66498)
+- [`document.markup\XML_GetErrorCode`](../../docs/core_catalog/bindings/document.lm2#L66498)
 
   **Фрагмент исходного примера:**
 
@@ -2017,7 +2017,7 @@ ReadHeading:
   **Форма вызова [`XML_GetErrorCode`](../../docs/core_catalog/bindings/document.lm2#L66498):**
 
   ```lm2
-  document\markup\expat\XML_GetErrorCode(input_parser)
+  document.markup\expat\XML_GetErrorCode(input_parser)
   ```
 
   **Реализация C:** [xmlparse.c:2931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2931)
@@ -2030,12 +2030,12 @@ ReadHeading:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_GetParsingStatus`](../../docs/core_catalog/bindings/document.lm2#L67174)
+- [`document.markup\XML_GetParsingStatus`](../../docs/core_catalog/bindings/document.lm2#L67174)
 
   **Форма вызова [`XML_GetParsingStatus`](../../docs/core_catalog/bindings/document.lm2#L67174):**
 
   ```lm2
-  document\markup\expat\XML_GetParsingStatus(input_parser input_status)
+  document.markup\expat\XML_GetParsingStatus(input_parser input_status)
   ```
 
   **Реализация C:** [xmlparse.c:2923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2923)
@@ -2055,10 +2055,10 @@ ReadHeading:
 
 ```lm2
 XmlLine:
-    parser :document\markup\expat\XML_Parser
+    parser :document.markup\expat\XML_Parser
     return: uint64_t
     run:
-        return: document\markup\expat\XML_GetCurrentLineNumber64(parser)
+        return: document.markup\expat\XML_GetCurrentLineNumber64(parser)
 ```
 
 Нумерация начинается с единицы. После закрывающего тега текущей остаётся строка 3.
@@ -2077,7 +2077,7 @@ XmlLine:
 | `size`, `len` | Порция исходного текста и её длина в байтах; isFinal завершает поток Expat. MD4C передаёт готовые порции HTML в process_output с userdata. |
 | `property`, `value`, `ptr`, `offset`, `model` | Память/модель содержимого, выделенная парсером, либо запрашиваемое свойство. Offset получает смещение текущего участка входного контекста. |
 
-- [`document\markup\XML_FreeContentModel`](../../docs/core_catalog/bindings/document.lm2#L67163)
+- [`document.markup\XML_FreeContentModel`](../../docs/core_catalog/bindings/document.lm2#L67163)
 
   **Фрагмент исходного примера:**
 
@@ -2102,7 +2102,7 @@ XmlLine:
   **Форма вызова [`XML_FreeContentModel`](../../docs/core_catalog/bindings/document.lm2#L67163):**
 
   ```lm2
-  document\markup\expat\XML_FreeContentModel(input_parser input_model)
+  document.markup\expat\XML_FreeContentModel(input_parser input_model)
   ```
 
   **Реализация C:** [xmlparse.c:3078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3078)
@@ -2115,12 +2115,12 @@ XmlLine:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_GetBase`](../../docs/core_catalog/bindings/document.lm2#L66539)
+- [`document.markup\XML_GetBase`](../../docs/core_catalog/bindings/document.lm2#L66539)
 
   **Форма вызова [`XML_GetBase`](../../docs/core_catalog/bindings/document.lm2#L66539):**
 
   ```lm2
-  document\markup\expat\XML_GetBase(input_parser)
+  document.markup\expat\XML_GetBase(input_parser)
   ```
 
   **Реализация C:** [xmlparse.c:2040](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2040)
@@ -2133,7 +2133,7 @@ XmlLine:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_GetBuffer`](../../docs/core_catalog/bindings/document.lm2#L67108)
+- [`document.markup\XML_GetBuffer`](../../docs/core_catalog/bindings/document.lm2#L67108)
 
   **Фрагмент исходного примера:**
 
@@ -2158,7 +2158,7 @@ XmlLine:
   **Форма вызова [`XML_GetBuffer`](../../docs/core_catalog/bindings/document.lm2#L67108):**
 
   ```lm2
-  document\markup\expat\XML_GetBuffer(input_parser input_len)
+  document.markup\expat\XML_GetBuffer(input_parser input_len)
   ```
 
   **Реализация C:** [xmlparse.c:2725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2725)
@@ -2171,12 +2171,12 @@ XmlLine:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_GetBuffer64`](../../docs/core_catalog/bindings/document.lm2#L67251)
+- [`document.markup\XML_GetBuffer64`](../../docs/core_catalog/bindings/document.lm2#L67251)
 
   **Форма вызова [`XML_GetBuffer64`](../../docs/core_catalog/bindings/document.lm2#L67251):**
 
   ```lm2
-  document\markup\expat\XML_GetBuffer64(input_parser input_len)
+  document.markup\expat\XML_GetBuffer64(input_parser input_len)
   ```
 
   **Реализация C:** [xmlparse.c:2738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2738)
@@ -2189,12 +2189,12 @@ XmlLine:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_GetIdAttributeIndex`](../../docs/core_catalog/bindings/document.lm2#L66516)
+- [`document.markup\XML_GetIdAttributeIndex`](../../docs/core_catalog/bindings/document.lm2#L66516)
 
   **Форма вызова [`XML_GetIdAttributeIndex`](../../docs/core_catalog/bindings/document.lm2#L66516):**
 
   ```lm2
-  document\markup\expat\XML_GetIdAttributeIndex(input_parser)
+  document.markup\expat\XML_GetIdAttributeIndex(input_parser)
   ```
 
   **Реализация C:** [xmlparse.c:2054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2054)
@@ -2207,7 +2207,7 @@ XmlLine:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_GetInputContext`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_bac70aff323f748c)
+- [`document.markup\XML_GetInputContext`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_bac70aff323f748c)
 
   устарел с Expat 2.9.0.
 
@@ -2223,12 +2223,12 @@ XmlLine:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_GetInputContext64`](../../docs/core_catalog/bindings/document.lm2#L67239)
+- [`document.markup\XML_GetInputContext64`](../../docs/core_catalog/bindings/document.lm2#L67239)
 
   **Форма вызова [`XML_GetInputContext64`](../../docs/core_catalog/bindings/document.lm2#L67239):**
 
   ```lm2
-  document\markup\expat\XML_GetInputContext64(input_parser input_offset input_size)
+  document.markup\expat\XML_GetInputContext64(input_parser input_offset input_size)
   ```
 
   **Реализация C:** [xmlparse.c:2979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2979)
@@ -2241,12 +2241,12 @@ XmlLine:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_GetPropertyBool`](../../docs/core_catalog/bindings/document.lm2#L67025)
+- [`document.markup\XML_GetPropertyBool`](../../docs/core_catalog/bindings/document.lm2#L67025)
 
   **Форма вызова [`XML_GetPropertyBool`](../../docs/core_catalog/bindings/document.lm2#L67025):**
 
   ```lm2
-  document\markup\expat\XML_GetPropertyBool(input_parser input_property input_value)
+  document.markup\expat\XML_GetPropertyBool(input_parser input_property input_value)
   ```
 
   **Реализация C:** [xmlparse.c:3529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3529)
@@ -2259,12 +2259,12 @@ XmlLine:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_GetPropertyDouble`](../../docs/core_catalog/bindings/document.lm2#L67039)
+- [`document.markup\XML_GetPropertyDouble`](../../docs/core_catalog/bindings/document.lm2#L67039)
 
   **Форма вызова [`XML_GetPropertyDouble`](../../docs/core_catalog/bindings/document.lm2#L67039):**
 
   ```lm2
-  document\markup\expat\XML_GetPropertyDouble(input_parser input_property input_value)
+  document.markup\expat\XML_GetPropertyDouble(input_parser input_property input_value)
   ```
 
   **Реализация C:** [xmlparse.c:3556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3556)
@@ -2277,12 +2277,12 @@ XmlLine:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_GetPropertyUInt64`](../../docs/core_catalog/bindings/document.lm2#L67053)
+- [`document.markup\XML_GetPropertyUInt64`](../../docs/core_catalog/bindings/document.lm2#L67053)
 
   **Форма вызова [`XML_GetPropertyUInt64`](../../docs/core_catalog/bindings/document.lm2#L67053):**
 
   ```lm2
-  document\markup\expat\XML_GetPropertyUInt64(input_parser input_property input_value)
+  document.markup\expat\XML_GetPropertyUInt64(input_parser input_property input_value)
   ```
 
   **Реализация C:** [xmlparse.c:3585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3585)
@@ -2295,12 +2295,12 @@ XmlLine:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_GetSpecifiedAttributeCount`](../../docs/core_catalog/bindings/document.lm2#L66521)
+- [`document.markup\XML_GetSpecifiedAttributeCount`](../../docs/core_catalog/bindings/document.lm2#L66521)
 
   **Форма вызова [`XML_GetSpecifiedAttributeCount`](../../docs/core_catalog/bindings/document.lm2#L66521):**
 
   ```lm2
-  document\markup\expat\XML_GetSpecifiedAttributeCount(input_parser)
+  document.markup\expat\XML_GetSpecifiedAttributeCount(input_parser)
   ```
 
   <a id="worked-capi_7ecae66ef4559ba7"></a>
@@ -2310,7 +2310,7 @@ XmlLine:
 
   ```lm2
   int:
-      measured := document\markup\expat\XML_GetSpecifiedAttributeCount(parser)
+      measured := document.markup\expat\XML_GetSpecifiedAttributeCount(parser)
       atLeast16 := measured >= 16
   ```
 
@@ -2326,12 +2326,12 @@ XmlLine:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_MemFree`](../../docs/core_catalog/bindings/document.lm2#L67142)
+- [`document.markup\XML_MemFree`](../../docs/core_catalog/bindings/document.lm2#L67142)
 
   **Форма вызова [`XML_MemFree`](../../docs/core_catalog/bindings/document.lm2#L67142):**
 
   ```lm2
-  document\markup\expat\XML_MemFree(input_parser input_ptr)
+  document.markup\expat\XML_MemFree(input_parser input_ptr)
   ```
 
   **Реализация C:** [xmlparse.c:3108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3108)
@@ -2344,7 +2344,7 @@ XmlLine:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_MemMalloc`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_d7a9b4b51bc49ae8)
+- [`document.markup\XML_MemMalloc`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_d7a9b4b51bc49ae8)
 
   **Форма вызова `XML_MemMalloc`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -2358,7 +2358,7 @@ XmlLine:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\XML_MemRealloc`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_7bd378b9cde779d8)
+- [`document.markup\XML_MemRealloc`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_7bd378b9cde779d8)
 
   **Форма вызова `XML_MemRealloc`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -2380,14 +2380,14 @@ XmlLine:
 | `s`, `input`, `input_size`, `userdata`, `process_output` | Порция исходного текста и её длина в байтах; isFinal завершает поток Expat. MD4C передаёт готовые порции HTML в process_output с userdata. |
 | `name`, `attr`, `value`, `txt`, `idx`, `off`, `dest`, `target` | Имя/значение элемента или атрибута ezXML, индекс одноимённого ребёнка и место вставки; off задаёт позицию текста при вставке. |
 
-- [`document\markup\ezxml_attr`](../../docs/core_catalog/bindings/document.lm2#L67637)
+- [`document.markup\ezxml_attr`](../../docs/core_catalog/bindings/document.lm2#L67637)
 
   возвращает значение запрошенного атрибута тега или NULL, если не найдено
 
   **Форма вызова [`ezxml_attr`](../../docs/core_catalog/bindings/document.lm2#L67637):**
 
   ```lm2
-  document\markup\ezxml\ezxml_attr(input_xml input_attr)
+  document.markup\ezxml\ezxml_attr(input_xml input_attr)
   ```
 
   <details>
@@ -2407,14 +2407,14 @@ XmlLine:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\ezxml_cut`](../../docs/core_catalog/bindings/document.lm2#L67583)
+- [`document.markup\ezxml_cut`](../../docs/core_catalog/bindings/document.lm2#L67583)
 
   удаляет тег вместе с его подтегами, не освобождая его memory
 
   **Форма вызова [`ezxml_cut`](../../docs/core_catalog/bindings/document.lm2#L67583):**
 
   ```lm2
-  document\markup\ezxml\ezxml_cut(input_xml)
+  document.markup\ezxml\ezxml_cut(input_xml)
   ```
 
   <a id="worked-capi_23e3cb58bf89e52b"></a>
@@ -2424,10 +2424,10 @@ XmlLine:
 
   ```lm2
   ReadEzxmlCut:
-      xml :document\markup\ezxml\ezxml_t
-      return: document\markup\ezxml\ezxml_t
+      xml :document.markup\ezxml\ezxml_t
+      return: document.markup\ezxml\ezxml_t
       run:
-          return: document\markup\ezxml\ezxml_cut(xml)
+          return: document.markup\ezxml\ezxml_cut(xml)
   ```
 
   При вызове `run` получим значение типа `ezxml_t`. Его можно передать следующему методу с таким же типом входа.
@@ -2442,14 +2442,14 @@ XmlLine:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\ezxml_error`](../../docs/core_catalog/bindings/document.lm2#L67593)
+- [`document.markup\ezxml_error`](../../docs/core_catalog/bindings/document.lm2#L67593)
 
   возвращает сообщение об ошибке parser или пустую string, если ее нет
 
   **Форма вызова [`ezxml_error`](../../docs/core_catalog/bindings/document.lm2#L67593):**
 
   ```lm2
-  document\markup\ezxml\ezxml_error(input_xml)
+  document.markup\ezxml\ezxml_error(input_xml)
   ```
 
   <details>
@@ -2469,14 +2469,14 @@ XmlLine:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\ezxml_free`](../../docs/core_catalog/bindings/document.lm2#L67612)
+- [`document.markup\ezxml_free`](../../docs/core_catalog/bindings/document.lm2#L67612)
 
   освобождает memory, выделенную для structure ezxml
 
   **Форма вызова [`ezxml_free`](../../docs/core_catalog/bindings/document.lm2#L67612):**
 
   ```lm2
-  document\markup\ezxml\ezxml_free(input_xml)
+  document.markup\ezxml\ezxml_free(input_xml)
   ```
 
   <details>
@@ -2496,7 +2496,7 @@ XmlLine:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\ezxml_get`](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_e15635c914c8e95e)
+- [`document.markup\ezxml_get`](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_e15635c914c8e95e)
 
   Обходит структуру ezxml для получения определенного вложенного тега. Принимает список имен и index тегов переменной длины. Список argument должен завершаться либо index -1, либо именем пустого строкового тега. Пример: title = ezxml_get(library, "shelf", 0, "book", 2, "title", -1); . Возвращает название третьей книги на первой полке библиотеки. Возвращает NULL, если не найдено.
 
@@ -2512,14 +2512,14 @@ XmlLine:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\ezxml_idx`](../../docs/core_catalog/bindings/document.lm2#L67732)
+- [`document.markup\ezxml_idx`](../../docs/core_catalog/bindings/document.lm2#L67732)
 
   Возвращает N-й тег с тем же именем в том же разделе на той же глубине или NULL, если он не найден. index 0 возвращает указанный тег.
 
   **Форма вызова [`ezxml_idx`](../../docs/core_catalog/bindings/document.lm2#L67732):**
 
   ```lm2
-  document\markup\ezxml\ezxml_idx(input_xml input_idx)
+  document.markup\ezxml\ezxml_idx(input_xml input_idx)
   ```
 
   <details>
@@ -2539,14 +2539,14 @@ XmlLine:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\ezxml_insert`](../../docs/core_catalog/bindings/document.lm2#L67718)
+- [`document.markup\ezxml_insert`](../../docs/core_catalog/bindings/document.lm2#L67718)
 
   вставляет существующий тег в structure ezxml
 
   **Форма вызова [`ezxml_insert`](../../docs/core_catalog/bindings/document.lm2#L67718):**
 
   ```lm2
-  document\markup\ezxml\ezxml_insert(input_xml input_dest input_off)
+  document.markup\ezxml\ezxml_insert(input_xml input_dest input_off)
   ```
 
   **Реализация C:** [ezxml.c:849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-849)
@@ -2559,14 +2559,14 @@ XmlLine:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\ezxml_new`](../../docs/core_catalog/bindings/document.lm2#L67572)
+- [`document.markup\ezxml_new`](../../docs/core_catalog/bindings/document.lm2#L67572)
 
   возвращает новую пустую structure ezxml с заданным именем корневого тега
 
   **Форма вызова [`ezxml_new`](../../docs/core_catalog/bindings/document.lm2#L67572):**
 
   ```lm2
-  document\markup\ezxml\ezxml_new(input_name)
+  document.markup\ezxml\ezxml_new(input_name)
   ```
 
   **Реализация C:** [ezxml.c:834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-834)
@@ -2579,14 +2579,14 @@ XmlLine:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\ezxml_pi`](../../docs/core_catalog/bindings/document.lm2#L67661)
+- [`document.markup\ezxml_pi`](../../docs/core_catalog/bindings/document.lm2#L67661)
 
   возвращает завершенный array инструкций обработки NULL для заданной цели
 
   **Форма вызова [`ezxml_pi`](../../docs/core_catalog/bindings/document.lm2#L67661):**
 
   ```lm2
-  document\markup\ezxml\ezxml_pi(input_xml input_target)
+  document.markup\ezxml\ezxml_pi(input_xml input_target)
   ```
 
   <details>
@@ -2606,14 +2606,14 @@ XmlLine:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\ezxml_set_attr`](../../docs/core_catalog/bindings/document.lm2#L67688)
+- [`document.markup\ezxml_set_attr`](../../docs/core_catalog/bindings/document.lm2#L67688)
 
   Устанавливает данный атрибут тега или добавляет новый атрибут, если он не найден. Значение NULL удалит указанный атрибут. Возвращает указанный тег.
 
   **Форма вызова [`ezxml_set_attr`](../../docs/core_catalog/bindings/document.lm2#L67688):**
 
   ```lm2
-  document\markup\ezxml\ezxml_set_attr(input_xml input_name input_value)
+  document.markup\ezxml\ezxml_set_attr(input_xml input_name input_value)
   ```
 
   **Реализация C:** [ezxml.c:918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-918)
@@ -2626,14 +2626,14 @@ XmlLine:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\ezxml_set_flag`](../../docs/core_catalog/bindings/document.lm2#L67745)
+- [`document.markup\ezxml_set_flag`](../../docs/core_catalog/bindings/document.lm2#L67745)
 
   устанавливает flag для данного тега и возвращает тег
 
   **Форма вызова [`ezxml_set_flag`](../../docs/core_catalog/bindings/document.lm2#L67745):**
 
   ```lm2
-  document\markup\ezxml\ezxml_set_flag(input_xml input_flag)
+  document.markup\ezxml\ezxml_set_flag(input_xml input_flag)
   ```
 
   **Реализация C:** [ezxml.c:959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-959)
@@ -2646,14 +2646,14 @@ XmlLine:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\ezxml_set_txt`](../../docs/core_catalog/bindings/document.lm2#L67673)
+- [`document.markup\ezxml_set_txt`](../../docs/core_catalog/bindings/document.lm2#L67673)
 
   устанавливает символьное содержимое для данного тега и возвращает тег
 
   **Форма вызова [`ezxml_set_txt`](../../docs/core_catalog/bindings/document.lm2#L67673):**
 
   ```lm2
-  document\markup\ezxml\ezxml_set_txt(input_xml input_txt)
+  document.markup\ezxml\ezxml_set_txt(input_xml input_txt)
   ```
 
   **Реализация C:** [ezxml.c:907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-907)
@@ -2666,14 +2666,14 @@ XmlLine:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\ezxml_toxml`](../../docs/core_catalog/bindings/document.lm2#L67603)
+- [`document.markup\ezxml_toxml`](../../docs/core_catalog/bindings/document.lm2#L67603)
 
   Преобразует structure ezxml обратно в xml. Возвращает string данных XML, которую необходимо освободить.
 
   **Форма вызова [`ezxml_toxml`](../../docs/core_catalog/bindings/document.lm2#L67603):**
 
   ```lm2
-  document\markup\ezxml\ezxml_toxml(input_xml)
+  document.markup\ezxml\ezxml_toxml(input_xml)
   ```
 
   **Реализация C:** [ezxml.c:745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-745)
@@ -2686,7 +2686,7 @@ XmlLine:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\md_html`](../../docs/core_catalog/bindings/document.lm2#L68106)
+- [`document.markup\md_html`](../../docs/core_catalog/bindings/document.lm2#L68106)
 
   Преобразуйте Markdown в HTML.
 
@@ -2713,7 +2713,7 @@ XmlLine:
   **Форма вызова [`md_html`](../../docs/core_catalog/bindings/document.lm2#L68106):**
 
   ```lm2
-  document\markup\md4c\md_html(input_input input_input_size input_process_output input_userdata input_parser_flags input_renderer_flags)
+  document.markup\md4c\md_html(input_input input_input_size input_process_output input_userdata input_parser_flags input_renderer_flags)
   ```
 
   <details>
@@ -2758,7 +2758,7 @@ XmlLine:
           markdown :[]char "Hello **world** & friends.\n\0"
           Md4cNative\OutputBuffer: output
           Standard\memset(@output, 0, sizeof(output))
-          Standard\assert(document\markup\md_html(@markdown[0], (cast: (document\markup\md4c\MD_SIZE) Standard\strlen(@markdown[0])), Md4cNative\outputCallback(), @output, 0, 0) = 0)
+          Standard\assert(document.markup\md_html(@markdown[0], (cast: (document.markup\md4c\MD_SIZE) Standard\strlen(@markdown[0])), Md4cNative\outputCallback(), @output, 0, 0) = 0)
           Standard\assert(Standard\strcmp(@(output\text[0]), "<p>Hello <strong>world</strong> &amp; friends.</p>\n") = 0)
           Standard\puts("<p>Hello <strong>world</strong> &amp; friends.</p>")
           return: 0
@@ -2768,14 +2768,14 @@ XmlLine:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_md4c_html.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_md4c_html.lm3&lang=ru&ref=main#line-1)
 
-- [`document\markup\yxml_eof`](../../docs/core_catalog/bindings/document.lm2#L68199)
+- [`document.markup\yxml_eof`](../../docs/core_catalog/bindings/document.lm2#L68199)
 
   Может вызываться после того, как в yxml_parse() был передан последний символ. Возвращает YXML_OK, если документ XML действителен, и YXML_EEOF в противном случае. Использование этой function на самом деле не обязательно, но ее можно использовать для обнаружения документов, которые заканчиваются неправильно. В частности, возвращается ошибка, когда документ XML не содержит (полный) корневой элемент или когда документ заканчивается в комментарии или инструкции обработки.
 
   **Форма вызова [`yxml_eof`](../../docs/core_catalog/bindings/document.lm2#L68199):**
 
   ```lm2
-  document\markup\yxml\yxml_eof(input_arg1)
+  document.markup\yxml\yxml_eof(input_arg1)
   ```
 
   **Реализация C:** [yxml.c:1053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=ru#line-1053)
@@ -2788,12 +2788,12 @@ XmlLine:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\yxml_init`](../../docs/core_catalog/bindings/document.lm2#L68184)
+- [`document.markup\yxml_init`](../../docs/core_catalog/bindings/document.lm2#L68184)
 
   **Форма вызова [`yxml_init`](../../docs/core_catalog/bindings/document.lm2#L68184):**
 
   ```lm2
-  document\markup\yxml\yxml_init(input_arg1 input_arg2 input_arg3)
+  document.markup\yxml\yxml_init(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [yxml.c:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=ru#line-324)
@@ -2806,14 +2806,14 @@ XmlLine:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\markup\yxml_symlen`](../../docs/core_catalog/bindings/document.lm2#L68157)
+- [`document.markup\yxml_symlen`](../../docs/core_catalog/bindings/document.lm2#L68157)
 
   Возвращает длину имени элемента (x->elem), имени атрибута (x->attr) или имени PI (x->pi). Эту function следует использовать только непосредственно после того, как token YXML_ELEMSTART, YXML_ATTRSTART  или YXML_PISTART (соответственно) были возвращены function yxml_parse(), вызов ее в любое другое время может не дать правильных результатов. Эту function также не следует использовать для string, отличных от x->elem, x->attr или x->pi.
 
   **Форма вызова [`yxml_symlen`](../../docs/core_catalog/bindings/document.lm2#L68157):**
 
   ```lm2
-  document\markup\yxml\yxml_symlen(input_x input_s)
+  document.markup\yxml\yxml_symlen(input_x input_s)
   ```
 
   **Реализация в заголовке:** [yxml.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=ru#line-156) · [LMX adapter: document.lm2:68147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68147)
@@ -2833,11 +2833,11 @@ XmlLine:
 
 ```lm2
 OptionalIdentifier:
-    root :document\markup\ezxml\ezxml_t
+    root :document.markup\ezxml\ezxml_t
     const: attribute :@char
     return: const: @char
     run:
-        return: document\markup\ezxml\ezxml_attr(root attribute)
+        return: document.markup\ezxml\ezxml_attr(root attribute)
 ```
 
 Получим пустой указатель. По этому признаку можно отличить отсутствие атрибута от записанной пустой строки.
@@ -2855,11 +2855,11 @@ OptionalIdentifier:
 
 ```lm2
 RootNameLength:
-    parser :@document\markup\yxml\yxml_t
+    parser :@document.markup\yxml\yxml_t
     const: elementName :@char
     return: size_t
     run:
-        return: document\markup\yxml\yxml_symlen(parser elementName)
+        return: document.markup\yxml\yxml_symlen(parser elementName)
 ```
 
 Имя `root` занимает 4 байта. Измерить его нужно до того, как разборщик перейдёт к следующему событию.
@@ -2880,7 +2880,7 @@ Gumbo различает исходное написание тега и нор�
 | `options`, `output` | Парсер или разобранный документ выбранной библиотеки. Options задаёт конфигурацию Gumbo; её же используют при освобождении output. |
 | `tagname`, `str1`, `str2`, `tag`, `name`, `attrs`, `text`, `length` | Имя тега/атрибута или строковый диапазон Gumbo. Вектор содержит элементы разобранного дерева; element выбирает искомое вхождение. |
 
-- [`document\markup\gumbo_destroy_output`](../../docs/core_catalog/bindings/document.lm2#L67970)
+- [`document.markup\gumbo_destroy_output`](../../docs/core_catalog/bindings/document.lm2#L67970)
 
   Освободите memory, используемую для дерева разбора и ошибок синтаксического анализа.
 
@@ -2902,7 +2902,7 @@ Gumbo различает исходное написание тега и нор�
   **Форма вызова [`gumbo_destroy_output`](../../docs/core_catalog/bindings/document.lm2#L67970):**
 
   ```lm2
-  document\markup\gumbo\gumbo_destroy_output(input_options input_output)
+  document.markup\gumbo\gumbo_destroy_output(input_options input_output)
   ```
 
   **Реализация C:** [parser.c:4177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fparser.c&lang=ru#line-4177)
@@ -2915,14 +2915,14 @@ Gumbo различает исходное написание тега и нор�
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\markup\gumbo_get_attribute`](../../docs/core_catalog/bindings/document.lm2#L67984)
+- [`document.markup\gumbo_get_attribute`](../../docs/core_catalog/bindings/document.lm2#L67984)
 
   Учитывая вектор GumboAttributes, найдите тот, который имеет указанное имя, и верните его или NULL, если такого атрибута не существует. При этом используется совпадение без учета регистра, поскольку HTML не учитывает регистр.
 
   **Форма вызова [`gumbo_get_attribute`](../../docs/core_catalog/bindings/document.lm2#L67984):**
 
   ```lm2
-  document\markup\gumbo\gumbo_get_attribute(input_attrs input_name)
+  document.markup\gumbo\gumbo_get_attribute(input_attrs input_name)
   ```
 
   **Реализация C:** [attribute.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fattribute.c&lang=ru#line-28)
@@ -2935,14 +2935,14 @@ Gumbo различает исходное написание тега и нор�
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\markup\gumbo_normalize_svg_tagname`](../../docs/core_catalog/bindings/document.lm2#L68030)
+- [`document.markup\gumbo_normalize_svg_tagname`](../../docs/core_catalog/bindings/document.lm2#L68030)
 
   Исправляет регистр элементов SVG, которые не все написаны строчными буквами. http://www.whatwg.org/specs/web-apps/current-work/multipage/tree-construction.html#parsing-main-inforeign Это не делается во время анализа, поскольку нет места для хранения измененного имени тега. tag_name — это перечисление (которое будет TAG_UNKNOWN для большинства тегов SVG без специальной обработки), а original_tag_name — pointer на исходный buffer. Вместо этого мы предоставляем эту вспомогательную function, которую клиенты могут использовать для переименования тегов SVG по мере необходимости.
 
   **Форма вызова [`gumbo_normalize_svg_tagname`](../../docs/core_catalog/bindings/document.lm2#L68030):**
 
   ```lm2
-  document\markup\gumbo\gumbo_normalize_svg_tagname(input_tagname)
+  document.markup\gumbo\gumbo_normalize_svg_tagname(input_tagname)
   ```
 
   <details>
@@ -2964,14 +2964,14 @@ Gumbo различает исходное написание тега и нор�
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\markup\gumbo_normalized_tagname`](../../docs/core_catalog/bindings/document.lm2#L67892)
+- [`document.markup\gumbo_normalized_tagname`](../../docs/core_catalog/bindings/document.lm2#L67892)
 
   Возвращает нормализованное имя тега (обычно в нижнем регистре, за исключением внешнего контента) для перечисления GumboTag. return value — это статические данные, принадлежащие библиотеке.
 
   **Форма вызова [`gumbo_normalized_tagname`](../../docs/core_catalog/bindings/document.lm2#L67892):**
 
   ```lm2
-  document\markup\gumbo\gumbo_normalized_tagname(input_tag)
+  document.markup\gumbo\gumbo_normalized_tagname(input_tag)
   ```
 
   **Реализация C:** [tag.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Ftag.c&lang=ru#line-35)
@@ -2984,14 +2984,14 @@ Gumbo различает исходное написание тега и нор�
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\markup\gumbo_string_equals`](../../docs/core_catalog/bindings/document.lm2#L68009)
+- [`document.markup\gumbo_string_equals`](../../docs/core_catalog/bindings/document.lm2#L68009)
 
   Сравнивает два GumboStringPieces и возвращает true, если они равны, или false в противном случае.
 
   **Форма вызова [`gumbo_string_equals`](../../docs/core_catalog/bindings/document.lm2#L68009):**
 
   ```lm2
-  document\markup\gumbo\gumbo_string_equals(input_str1 input_str2)
+  document.markup\gumbo\gumbo_string_equals(input_str1 input_str2)
   ```
 
   **Реализация C:** [string_piece.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fstring_piece.c&lang=ru#line-30)
@@ -3004,14 +3004,14 @@ Gumbo различает исходное написание тега и нор�
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\markup\gumbo_string_equals_ignore_case`](../../docs/core_catalog/bindings/document.lm2#L68016)
+- [`document.markup\gumbo_string_equals_ignore_case`](../../docs/core_catalog/bindings/document.lm2#L68016)
 
   Сравнивает два GumboStringPieces, игнорируя регистр, и возвращает true, если они равны, или false в противном случае.
 
   **Форма вызова [`gumbo_string_equals_ignore_case`](../../docs/core_catalog/bindings/document.lm2#L68016):**
 
   ```lm2
-  document\markup\gumbo\gumbo_string_equals_ignore_case(input_str1 input_str2)
+  document.markup\gumbo\gumbo_string_equals_ignore_case(input_str1 input_str2)
   ```
 
   **Реализация C:** [string_piece.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fstring_piece.c&lang=ru#line-36)
@@ -3024,14 +3024,14 @@ Gumbo различает исходное написание тега и нор�
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\markup\gumbo_tag_enum`](../../docs/core_catalog/bindings/document.lm2#L67915)
+- [`document.markup\gumbo_tag_enum`](../../docs/core_catalog/bindings/document.lm2#L67915)
 
   Преобразует string имени тега (которая может быть в верхнем или смешанном регистре) в перечисление тегов. Версия `tag` предполагает, что `tagname` будет завершаться NULL.
 
   **Форма вызова [`gumbo_tag_enum`](../../docs/core_catalog/bindings/document.lm2#L67915):**
 
   ```lm2
-  document\markup\gumbo\gumbo_tag_enum(input_tagname)
+  document.markup\gumbo\gumbo_tag_enum(input_tagname)
   ```
 
   <a id="worked-capi_1e16ec3fea535930"></a>
@@ -3042,9 +3042,9 @@ Gumbo различает исходное написание тега и нор�
   ```lm2
   ReadGumboTagEnum:
       const: tagname :@char
-      return: document\markup\gumbo\GumboTag
+      return: document.markup\gumbo\GumboTag
       run:
-          return: document\markup\gumbo\gumbo_tag_enum(tagname)
+          return: document.markup\gumbo\gumbo_tag_enum(tagname)
   ```
 
   При вызове `run` получим значение типа `GumboTag`. Его можно передать следующему методу с таким же типом входа.
@@ -3059,14 +3059,14 @@ Gumbo различает исходное написание тега и нор�
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\markup\gumbo_tag_from_original_text`](../../docs/core_catalog/bindings/document.lm2#L67997)
+- [`document.markup\gumbo_tag_from_original_text`](../../docs/core_catalog/bindings/document.lm2#L67997)
 
   Извлекает имя тега из field original_text элемента или token, удаляя символы </> и атрибуты и соответствующим образом корректируя переданный GumboStringPiece. Имя тега указано в исходном регистре и использует общий buffer с исходным текстом, чтобы упростить управление memory. Поведение не определено, если передается фрагмент string, который не представляет тег HTML (<tagname> или </tagname>). Если фрагмент string полностью пуст (pointer данных NULL), то эта function успешно завершится как недействующая.
 
   **Форма вызова [`gumbo_tag_from_original_text`](../../docs/core_catalog/bindings/document.lm2#L67997):**
 
   ```lm2
-  document\markup\gumbo\gumbo_tag_from_original_text(input_text)
+  document.markup\gumbo\gumbo_tag_from_original_text(input_text)
   ```
 
   **Реализация C:** [tag.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Ftag.c&lang=ru#line-40)
@@ -3079,12 +3079,12 @@ Gumbo различает исходное написание тега и нор�
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\markup\gumbo_tagn_enum`](../../docs/core_catalog/bindings/document.lm2#L67927)
+- [`document.markup\gumbo_tagn_enum`](../../docs/core_catalog/bindings/document.lm2#L67927)
 
   **Форма вызова [`gumbo_tagn_enum`](../../docs/core_catalog/bindings/document.lm2#L67927):**
 
   ```lm2
-  document\markup\gumbo\gumbo_tagn_enum(input_tagname input_length)
+  document.markup\gumbo\gumbo_tagn_enum(input_tagname input_length)
   ```
 
   **Реализация C:** [tag.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Ftag.c&lang=ru#line-80)
@@ -3097,14 +3097,14 @@ Gumbo различает исходное написание тега и нор�
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\markup\gumbo_vector_index_of`](../../docs/core_catalog/bindings/document.lm2#L67941)
+- [`document.markup\gumbo_vector_index_of`](../../docs/core_catalog/bindings/document.lm2#L67941)
 
   Возвращает первый index, по которому элемент появляется в этом векторе (проверка на равенство pointer), или -1, если он никогда не появляется.
 
   **Форма вызова [`gumbo_vector_index_of`](../../docs/core_catalog/bindings/document.lm2#L67941):**
 
   ```lm2
-  document\markup\gumbo\gumbo_vector_index_of(input_vector input_element)
+  document.markup\gumbo\gumbo_vector_index_of(input_vector input_element)
   ```
 
   **Реализация C:** [vector.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fvector.c&lang=ru#line-85)
@@ -3124,11 +3124,11 @@ Gumbo различает исходное написание тега и нор�
 
 ```lm2
 SameText:
-    const: first :@document\markup\gumbo\GumboStringPiece
-    const: second :@document\markup\gumbo\GumboStringPiece
+    const: first :@document.markup\gumbo\GumboStringPiece
+    const: second :@document.markup\gumbo\GumboStringPiece
     return: native_bool
     run:
-        return: document\markup\gumbo\gumbo_string_equals(first second)
+        return: document.markup\gumbo\gumbo_string_equals(first second)
 ```
 
 Сравнение возвращает истину, поскольку совпадают длина и содержимое фрагментов.

@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/base_libtommath.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [number\bigint](../bindings/number.lm2#L1736).
+Адаптеры: [number.bigint](../bindings/number.lm2#L1736).
 
 Версия: `1.3.0`.
 Записей: **197**; кандидатов вызова: **166**; scalar prototypes: **1**.
 
-Пакеты: `number\bigint`.
+Пакеты: `number.bigint`.
 CMake: `LMX::tommath`.
 
 | Категория | Записи |

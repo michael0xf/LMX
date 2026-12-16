@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `net\discovery`.
+Группа: `net.discovery`.
 
 Обнаружение сервисов использует DNS-записи в локальном обмене. Приложение формирует запрос или объявление, отправляет его через сокет и разбирает найденные записи; имя сервиса, адрес и порт задают разные части результата.
 
@@ -37,12 +37,12 @@
 | `answer`, `authority`, `authority_count`, `additional`, `additional_count`, `query`, `count` | Answer — основная запись ответа; authority/additional — дополнительные массивы с числом элементов. Multiquery получает массив query и число вопросов count. |
 | `callback`, `user_data`, `string_table` | Callback получает разобранные записи и user_data. String_table хранит позиции уже записанных DNS-имён для сжатия ссылками. |
 
-- [`net\discovery\mdns_answer_add_question_unicast`](../../docs/core_catalog/bindings/net.lm2#L4976)
+- [`net.discovery\mdns_answer_add_question_unicast`](../../docs/core_catalog/bindings/net.lm2#L4976)
 
   **Форма вызова [`mdns_answer_add_question_unicast`](../../docs/core_catalog/bindings/net.lm2#L4976):**
 
   ```lm2
-  net\discovery\mdns\mdns_answer_add_question_unicast(input_buffer input_capacity input_data input_record_type input_name input_name_length input_string_table)
+  net.discovery\mdns\mdns_answer_add_question_unicast(input_buffer input_capacity input_data input_record_type input_name input_name_length input_string_table)
   ```
 
   **Реализация в заголовке:** [mdns.h:1195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1195) · [LMX adapter: net.lm2:4957](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4957)
@@ -55,12 +55,12 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\discovery\mdns_answer_add_record`](../../docs/core_catalog/bindings/net.lm2#L4941)
+- [`net.discovery\mdns_answer_add_record`](../../docs/core_catalog/bindings/net.lm2#L4941)
 
   **Форма вызова [`mdns_answer_add_record`](../../docs/core_catalog/bindings/net.lm2#L4941):**
 
   ```lm2
-  net\discovery\mdns\mdns_answer_add_record(input_buffer input_capacity input_data input_record input_string_table)
+  net.discovery\mdns\mdns_answer_add_record(input_buffer input_capacity input_data input_record input_string_table)
   ```
 
   **Реализация в заголовке:** [mdns.h:1229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1229) · [LMX adapter: net.lm2:4926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4926)
@@ -73,12 +73,12 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\discovery\mdns_answer_add_record_header`](../../docs/core_catalog/bindings/net.lm2#L4952)
+- [`net.discovery\mdns_answer_add_record_header`](../../docs/core_catalog/bindings/net.lm2#L4952)
 
   **Форма вызова [`mdns_answer_add_record_header`](../../docs/core_catalog/bindings/net.lm2#L4952):**
 
   ```lm2
-  net\discovery\mdns\mdns_answer_add_record_header(input_buffer input_capacity input_data input_record input_string_table)
+  net.discovery\mdns\mdns_answer_add_record_header(input_buffer input_capacity input_data input_record input_string_table)
   ```
 
   **Реализация в заголовке:** [mdns.h:1212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1212) · [LMX adapter: net.lm2:4926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4926)
@@ -91,12 +91,12 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\discovery\mdns_answer_add_txt_record`](../../docs/core_catalog/bindings/net.lm2#L5002)
+- [`net.discovery\mdns_answer_add_txt_record`](../../docs/core_catalog/bindings/net.lm2#L5002)
 
   **Форма вызова [`mdns_answer_add_txt_record`](../../docs/core_catalog/bindings/net.lm2#L5002):**
 
   ```lm2
-  net\discovery\mdns\mdns_answer_add_txt_record(input_buffer input_capacity input_data input_records input_record_count input_rclass input_ttl input_string_table)
+  net.discovery\mdns\mdns_answer_add_txt_record(input_buffer input_capacity input_data input_records input_record_count input_rclass input_ttl input_string_table)
   ```
 
   **Реализация в заголовке:** [mdns.h:1299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1299) · [LMX adapter: net.lm2:4981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4981)
@@ -109,12 +109,12 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\discovery\mdns_answer_multicast_rclass_ttl`](../../docs/core_catalog/bindings/net.lm2#L4746)
+- [`net.discovery\mdns_answer_multicast_rclass_ttl`](../../docs/core_catalog/bindings/net.lm2#L4746)
 
   **Форма вызова [`mdns_answer_multicast_rclass_ttl`](../../docs/core_catalog/bindings/net.lm2#L4746):**
 
   ```lm2
-  net\discovery\mdns\mdns_answer_multicast_rclass_ttl(input_sock input_buffer input_capacity input_answer input_authority input_authority_count input_additional input_additional_count input_rclass input_ttl)
+  net.discovery\mdns\mdns_answer_multicast_rclass_ttl(input_sock input_buffer input_capacity input_answer input_authority input_authority_count input_additional input_additional_count input_rclass input_ttl)
   ```
 
   **Реализация в заголовке:** [mdns.h:1427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1427) · [LMX adapter: net.lm2:4722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4722)
@@ -127,14 +127,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\discovery\mdns_multiquery_send`](../../docs/core_catalog/bindings/net.lm2#L4831)
+- [`net.discovery\mdns_multiquery_send`](../../docs/core_catalog/bindings/net.lm2#L4831)
 
   Отправьте многоадресный запрос mDNS на указанный socket для заданных имен служб. Предоставленный buffer будет использоваться для построения packet запроса и должен быть выровнен по bit 32. Для запроса ID можно установить ненулевое значение для фильтрации ответов, однако в RFC указано, что для запроса ID должно быть установлено значение 0 для многоадресных запросов.
 
   **Форма вызова [`mdns_multiquery_send`](../../docs/core_catalog/bindings/net.lm2#L4831):**
 
   ```lm2
-  net\discovery\mdns\mdns_multiquery_send(input_sock input_query input_count input_buffer input_capacity input_query_id)
+  net.discovery\mdns\mdns_multiquery_send(input_sock input_query input_count input_buffer input_capacity input_query_id)
   ```
 
   <details>
@@ -158,14 +158,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\discovery\mdns_query_answer_multicast`](../../docs/core_catalog/bindings/net.lm2#L4806)
+- [`net.discovery\mdns_query_answer_multicast`](../../docs/core_catalog/bindings/net.lm2#L4806)
 
   Отправьте переменный многоадресный ответ на запрос mDNS на любой вопрос с переменным количеством record. Используйте верхний bit field class запроса (MDNS_UNICAST_RESPONSE) в полученном запросе, чтобы определить, должен ли ответ быть отправлен одноадресно (bit установлен) или многоадресно (bit не установлен). buffer должен быть выровнен по bit 32. Возвращает 0 в случае успеха или <0 в случае ошибки.
 
   **Форма вызова [`mdns_query_answer_multicast`](../../docs/core_catalog/bindings/net.lm2#L4806):**
 
   ```lm2
-  net\discovery\mdns\mdns_query_answer_multicast(input_sock input_buffer input_capacity input_answer input_authority input_authority_count input_additional input_additional_count)
+  net.discovery\mdns\mdns_query_answer_multicast(input_sock input_buffer input_capacity input_answer input_authority input_authority_count input_additional input_additional_count)
   ```
 
   **Реализация в заголовке:** [mdns.h:1476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1476) · [LMX adapter: net.lm2:4751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4751)
@@ -178,14 +178,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\discovery\mdns_query_answer_unicast`](../../docs/core_catalog/bindings/net.lm2#L4627)
+- [`net.discovery\mdns_query_answer_unicast`](../../docs/core_catalog/bindings/net.lm2#L4627)
 
   Отправьте переменный одноадресный ответ на запрос mDNS на любой вопрос с переменным количеством record на указанный адрес. Используйте верхний bit field class запроса (MDNS_UNICAST_RESPONSE) в полученном запросе, чтобы определить, должен ли ответ быть отправлен одноадресно (bit установлен) или многоадресно (bit не установлен). buffer должен быть выровнен по bit 32. type и имя record должны соответствовать данным из полученного запроса. Возвращает 0 в случае успеха или <0 в случае ошибки.
 
   **Форма вызова [`mdns_query_answer_unicast`](../../docs/core_catalog/bindings/net.lm2#L4627):**
 
   ```lm2
-  net\discovery\mdns\mdns_query_answer_unicast(input_sock input_address input_address_size input_buffer input_capacity input_query_id input_record_type input_name input_name_length input_answer input_authority input_authority_count input_additional input_additional_count)
+  net.discovery\mdns\mdns_query_answer_unicast(input_sock input_address input_address_size input_buffer input_capacity input_query_id input_record_type input_name input_name_length input_answer input_authority input_authority_count input_additional input_additional_count)
   ```
 
   **Реализация в заголовке:** [mdns.h:1363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1363) · [LMX adapter: net.lm2:4591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4591)
@@ -198,14 +198,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\discovery\mdns_query_recv`](../../docs/core_catalog/bindings/net.lm2#L4717)
+- [`net.discovery\mdns_query_recv`](../../docs/core_catalog/bindings/net.lm2#L4717)
 
   Получайте одноадресные ответы на запрос mDNS, отправленный с помощью mdns_[multi]query_send, при необходимости отфильтровывая любые ответы, не соответствующие данному запросу ID. Установите для запроса ID значение 0, чтобы проанализировать все ответы, даже если он не соответствует запросу ID, установленному в конкретном запросе. Любые данные будут переданы в данный callback для анализа. buffer должен быть выровнен по bit 32. Анализ прекращается, когда callback возвращает ненулевое значение. Возвращает количество проанализированных ответов.
 
   **Форма вызова [`mdns_query_recv`](../../docs/core_catalog/bindings/net.lm2#L4717):**
 
   ```lm2
-  net\discovery\mdns\mdns_query_recv(input_sock input_buffer input_capacity input_callback input_user_data input_query_id)
+  net.discovery\mdns\mdns_query_recv(input_sock input_buffer input_capacity input_callback input_user_data input_query_id)
   ```
 
   **Реализация в заголовке:** [mdns.h:1128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1128) · [LMX adapter: net.lm2:4696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4696)
@@ -218,14 +218,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\discovery\mdns_query_send`](../../docs/core_catalog/bindings/net.lm2#L4654)
+- [`net.discovery\mdns_query_send`](../../docs/core_catalog/bindings/net.lm2#L4654)
 
   Отправьте многоадресный запрос mDNS на указанный socket для данного имени службы. Предоставленный buffer будет использоваться для построения packet запроса и должен быть выровнен по bit 32. Для запроса ID можно установить ненулевое значение для фильтрации ответов, однако в RFC указано, что для запроса ID должно быть установлено значение 0 для многоадресных запросов. Запрос запросит одноадресный ответ, если socket привязан к временному порту, или многоадресный ответ, если socket mDNS привязан к порту 5353. Возвращает использованный запрос ID или <0 в случае ошибки.
 
   **Форма вызова [`mdns_query_send`](../../docs/core_catalog/bindings/net.lm2#L4654):**
 
   ```lm2
-  net\discovery\mdns\mdns_query_send(input_sock input_type input_name input_length input_buffer input_capacity input_query_id)
+  net.discovery\mdns\mdns_query_send(input_sock input_type input_name input_length input_buffer input_capacity input_query_id)
   ```
 
   **Реализация в заголовке:** [mdns.h:1064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1064) · [LMX adapter: net.lm2:4632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4632)
@@ -238,14 +238,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\discovery\mdns_record_parse_a`](../../docs/core_catalog/bindings/net.lm2#L4533)
+- [`net.discovery\mdns_record_parse_a`](../../docs/core_catalog/bindings/net.lm2#L4533)
 
   Анализ record A, возвращает адрес IPv4 в record.
 
   **Форма вызова [`mdns_record_parse_a`](../../docs/core_catalog/bindings/net.lm2#L4533):**
 
   ```lm2
-  net\discovery\mdns\mdns_record_parse_a(input_buffer input_size input_offset input_length input_addr)
+  net.discovery\mdns\mdns_record_parse_a(input_buffer input_size input_offset input_length input_addr)
   ```
 
   <a id="worked-capi_a74f2a5478d19ca2"></a>
@@ -254,7 +254,7 @@
   Сохраним адрес, возвращённый `mdns_record_parse_a`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@net\discovery\mdns\struct_sockaddr_in net\discovery\mdns\mdns_record_parse_a(buffer size offset length addr)
+  address :@net.discovery\mdns\struct_sockaddr_in net.discovery\mdns\mdns_record_parse_a(buffer size offset length addr)
   hasAddress :int (address != 0)
   ```
 
@@ -270,14 +270,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\discovery\mdns_record_parse_aaaa`](../../docs/core_catalog/bindings/net.lm2#L4552)
+- [`net.discovery\mdns_record_parse_aaaa`](../../docs/core_catalog/bindings/net.lm2#L4552)
 
   Анализ record AAAA, возвращает IPv6-адрес в record.
 
   **Форма вызова [`mdns_record_parse_aaaa`](../../docs/core_catalog/bindings/net.lm2#L4552):**
 
   ```lm2
-  net\discovery\mdns\mdns_record_parse_aaaa(input_buffer input_size input_offset input_length input_addr)
+  net.discovery\mdns\mdns_record_parse_aaaa(input_buffer input_size input_offset input_length input_addr)
   ```
 
   **Реализация в заголовке:** [mdns.h:1549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1549) · [LMX adapter: net.lm2:4538](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4538)
@@ -290,14 +290,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\discovery\mdns_record_parse_ptr`](../../docs/core_catalog/bindings/net.lm2#L4492)
+- [`net.discovery\mdns_record_parse_ptr`](../../docs/core_catalog/bindings/net.lm2#L4492)
 
   function анализа record
 
   **Форма вызова [`mdns_record_parse_ptr`](../../docs/core_catalog/bindings/net.lm2#L4492):**
 
   ```lm2
-  net\discovery\mdns\mdns_record_parse_ptr(input_buffer input_size input_offset input_length input_strbuffer input_capacity)
+  net.discovery\mdns\mdns_record_parse_ptr(input_buffer input_size input_offset input_length input_strbuffer input_capacity)
   ```
 
   <details>
@@ -317,14 +317,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\discovery\mdns_record_parse_srv`](../../docs/core_catalog/bindings/net.lm2#L4472)
+- [`net.discovery\mdns_record_parse_srv`](../../docs/core_catalog/bindings/net.lm2#L4472)
 
   Анализирует record SRV, возвращает приоритет, вес, порт и имя в record.
 
   **Форма вызова [`mdns_record_parse_srv`](../../docs/core_catalog/bindings/net.lm2#L4472):**
 
   ```lm2
-  net\discovery\mdns\mdns_record_parse_srv(input_buffer input_size input_offset input_length input_strbuffer input_capacity)
+  net.discovery\mdns\mdns_record_parse_srv(input_buffer input_size input_offset input_length input_strbuffer input_capacity)
   ```
 
   **Реализация в заголовке:** [mdns.h:1514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1514) · [LMX adapter: net.lm2:4456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4456)
@@ -337,14 +337,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\discovery\mdns_record_parse_txt`](../../docs/core_catalog/bindings/net.lm2#L4514)
+- [`net.discovery\mdns_record_parse_txt`](../../docs/core_catalog/bindings/net.lm2#L4514)
 
   Анализирует record TXT, возвращает количество проанализированных record ключ=значение и сохраняет пары ключ-значение в предоставленном buffer.
 
   **Форма вызова [`mdns_record_parse_txt`](../../docs/core_catalog/bindings/net.lm2#L4514):**
 
   ```lm2
-  net\discovery\mdns\mdns_record_parse_txt(input_buffer input_size input_offset input_length input_records input_capacity)
+  net.discovery\mdns\mdns_record_parse_txt(input_buffer input_size input_offset input_length input_records input_capacity)
   ```
 
   **Реализация в заголовке:** [mdns.h:1562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1562) · [LMX adapter: net.lm2:4497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4497)
@@ -357,12 +357,12 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\discovery\mdns_record_update_rclass_ttl`](../../docs/core_catalog/bindings/net.lm2#L5064)
+- [`net.discovery\mdns_record_update_rclass_ttl`](../../docs/core_catalog/bindings/net.lm2#L5064)
 
   **Форма вызова [`mdns_record_update_rclass_ttl`](../../docs/core_catalog/bindings/net.lm2#L5064):**
 
   ```lm2
-  net\discovery\mdns\mdns_record_update_rclass_ttl(input_record input_rclass input_ttl)
+  net.discovery\mdns\mdns_record_update_rclass_ttl(input_record input_rclass input_ttl)
   ```
 
   **Реализация в заголовке:** [mdns.h:1287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1287) · [LMX adapter: net.lm2:5056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5056)
@@ -375,12 +375,12 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\discovery\mdns_records_parse`](../../docs/core_catalog/bindings/net.lm2#L4899)
+- [`net.discovery\mdns_records_parse`](../../docs/core_catalog/bindings/net.lm2#L4899)
 
   **Форма вызова [`mdns_records_parse`](../../docs/core_catalog/bindings/net.lm2#L4899):**
 
   ```lm2
-  net\discovery\mdns\mdns_records_parse(input_sock input_from input_addrlen input_buffer input_size input_offset input_type input_query_id input_records input_callback input_user_data)
+  net.discovery\mdns\mdns_records_parse(input_sock input_from input_addrlen input_buffer input_size input_offset input_type input_query_id input_records input_callback input_user_data)
   ```
 
   **Реализация в заголовке:** [mdns.h:776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-776) · [LMX adapter: net.lm2:4870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4870)
@@ -399,12 +399,12 @@
 
 `records` — массив записей ответа, `record_count` — число его элементов; результат сообщает число DNS records, которые формирует этот набор.
 
-- [`net\discovery\mdns_answer_get_record_count`](../../docs/core_catalog/bindings/net.lm2#L5051)
+- [`net.discovery\mdns_answer_get_record_count`](../../docs/core_catalog/bindings/net.lm2#L5051)
 
   **Форма вызова [`mdns_answer_get_record_count`](../../docs/core_catalog/bindings/net.lm2#L5051):**
 
   ```lm2
-  net\discovery\mdns\mdns_answer_get_record_count(input_records input_record_count)
+  net.discovery\mdns\mdns_answer_get_record_count(input_records input_record_count)
   ```
 
   <a id="worked-capi_bc5da6d05ca907af"></a>
@@ -413,7 +413,7 @@
   Сравним результат `mdns_answer_get_record_count` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :uint16_t net\discovery\mdns\mdns_answer_get_record_count(records record_count)
+  measured :uint16_t net.discovery\mdns\mdns_answer_get_record_count(records record_count)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -447,14 +447,14 @@
 | `string_table`, `ref_offset`, `first_length`, `total_length` | String_table хранит позиции DNS-имён; ref_offset задаёт ссылку в пакете. First_length и total_length описывают первую метку и оставшееся имя в байтах. |
 | `val` | Htons/htonl записывает val в сетевом порядке в data; ntohs/ntohl читает число из data. |
 
-- [`net\discovery\mdns_announce_multicast`](../../docs/core_catalog/bindings/net.lm2#L4774)
+- [`net.discovery\mdns_announce_multicast`](../../docs/core_catalog/bindings/net.lm2#L4774)
 
   Отправьте переменное многоадресное объявление mDNS (в качестве незапрошенного ответа) с переменным количеством record. buffer должен быть выровнен по bit 32. Возвращает 0 в случае успеха или <0 в случае ошибки. Используйте это при запуске службы, чтобы объявить о своем instance в локальной сети.
 
   **Форма вызова [`mdns_announce_multicast`](../../docs/core_catalog/bindings/net.lm2#L4774):**
 
   ```lm2
-  net\discovery\mdns\mdns_announce_multicast(input_sock input_buffer input_capacity input_answer input_authority input_authority_count input_additional input_additional_count)
+  net.discovery\mdns\mdns_announce_multicast(input_sock input_buffer input_capacity input_answer input_authority input_authority_count input_additional input_additional_count)
   ```
 
   **Реализация в заголовке:** [mdns.h:1485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1485) · [LMX adapter: net.lm2:4751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4751)
@@ -467,14 +467,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\discovery\mdns_discovery_recv`](../../docs/core_catalog/bindings/net.lm2#L4677)
+- [`net.discovery\mdns_discovery_recv`](../../docs/core_catalog/bindings/net.lm2#L4677)
 
   Получайте одноадресные ответы на DNS-SD , отправленные с помощью mdns_discovery_send. Любые данные будут переданы в данный callback для анализа. buffer должен быть выровнен по bit 32. Анализ прекращается, когда callback возвращает ненулевое значение. Возвращает количество проанализированных ответов.
 
   **Форма вызова [`mdns_discovery_recv`](../../docs/core_catalog/bindings/net.lm2#L4677):**
 
   ```lm2
-  net\discovery\mdns\mdns_discovery_recv(input_sock input_buffer input_capacity input_callback input_user_data)
+  net.discovery\mdns\mdns_discovery_recv(input_sock input_buffer input_capacity input_callback input_user_data)
   ```
 
   **Реализация в заголовке:** [mdns.h:879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-879) · [LMX adapter: net.lm2:4659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4659)
@@ -487,14 +487,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\discovery\mdns_discovery_send`](../../docs/core_catalog/bindings/net.lm2#L4351)
+- [`net.discovery\mdns_discovery_send`](../../docs/core_catalog/bindings/net.lm2#L4351)
 
   Отправьте многоадресный запрос DNS-SD reqeuest на данный socket, чтобы обнаружить доступные службы. Возвращает 0 в случае успеха или <0 в случае ошибки.
 
   **Форма вызова [`mdns_discovery_send`](../../docs/core_catalog/bindings/net.lm2#L4351):**
 
   ```lm2
-  net\discovery\mdns\mdns_discovery_send(input_sock)
+  net.discovery\mdns\mdns_discovery_send(input_sock)
   ```
 
   <a id="worked-capi_1a17c528ee5ca7a0"></a>
@@ -504,7 +504,7 @@
 
   ```lm2
   int:
-      observed := net\discovery\mdns\mdns_discovery_send(sock)
+      observed := net.discovery\mdns\mdns_discovery_send(sock)
       matches := observed = expected
   ```
 
@@ -520,14 +520,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\discovery\mdns_goodbye_multicast`](../../docs/core_catalog/bindings/net.lm2#L4789)
+- [`net.discovery\mdns_goodbye_multicast`](../../docs/core_catalog/bindings/net.lm2#L4789)
 
   Отправьте переменное многоадресное объявление mDNS. Используйте это на стороне службы для удаления ресурса из локальной сети. record должны быть идентичны соответствующему объявлению.
 
   **Форма вызова [`mdns_goodbye_multicast`](../../docs/core_catalog/bindings/net.lm2#L4789):**
 
   ```lm2
-  net\discovery\mdns\mdns_goodbye_multicast(input_sock input_buffer input_capacity input_answer input_authority input_authority_count input_additional input_additional_count)
+  net.discovery\mdns\mdns_goodbye_multicast(input_sock input_buffer input_capacity input_answer input_authority input_authority_count input_additional input_additional_count)
   ```
 
   **Реализация в заголовке:** [mdns.h:1494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1494) · [LMX adapter: net.lm2:4751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4751)
@@ -540,12 +540,12 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\discovery\mdns_htonl`](../../docs/core_catalog/bindings/net.lm2#L5039)
+- [`net.discovery\mdns_htonl`](../../docs/core_catalog/bindings/net.lm2#L5039)
 
   **Форма вызова [`mdns_htonl`](../../docs/core_catalog/bindings/net.lm2#L5039):**
 
   ```lm2
-  net\discovery\mdns\mdns_htonl(input_data input_val)
+  net.discovery\mdns\mdns_htonl(input_data input_val)
   ```
 
   **Реализация в заголовке:** [mdns.h:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-380) · [LMX adapter: net.lm2:5032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5032)
@@ -558,12 +558,12 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\discovery\mdns_htons`](../../docs/core_catalog/bindings/net.lm2#L5027)
+- [`net.discovery\mdns_htons`](../../docs/core_catalog/bindings/net.lm2#L5027)
 
   **Форма вызова [`mdns_htons`](../../docs/core_catalog/bindings/net.lm2#L5027):**
 
   ```lm2
-  net\discovery\mdns\mdns_htons(input_data input_val)
+  net.discovery\mdns\mdns_htons(input_data input_val)
   ```
 
   **Реализация в заголовке:** [mdns.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-373) · [LMX adapter: net.lm2:5020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5020)
@@ -576,12 +576,12 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\discovery\mdns_multicast_send`](../../docs/core_catalog/bindings/net.lm2#L4567)
+- [`net.discovery\mdns_multicast_send`](../../docs/core_catalog/bindings/net.lm2#L4567)
 
   **Форма вызова [`mdns_multicast_send`](../../docs/core_catalog/bindings/net.lm2#L4567):**
 
   ```lm2
-  net\discovery\mdns\mdns_multicast_send(input_sock input_buffer input_size)
+  net.discovery\mdns\mdns_multicast_send(input_sock input_buffer input_size)
   ```
 
   **Реализация в заголовке:** [mdns.h:819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-819) · [LMX adapter: net.lm2:4557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4557)
@@ -594,12 +594,12 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\discovery\mdns_ntohl`](../../docs/core_catalog/bindings/net.lm2#L4339)
+- [`net.discovery\mdns_ntohl`](../../docs/core_catalog/bindings/net.lm2#L4339)
 
   **Форма вызова [`mdns_ntohl`](../../docs/core_catalog/bindings/net.lm2#L4339):**
 
   ```lm2
-  net\discovery\mdns\mdns_ntohl(input_data)
+  net.discovery\mdns\mdns_ntohl(input_data)
   ```
 
   **Реализация в заголовке:** [mdns.h:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-366) · [LMX adapter: net.lm2:4334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4334)
@@ -612,14 +612,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\discovery\mdns_ntohs`](../../docs/core_catalog/bindings/net.lm2#L4330)
+- [`net.discovery\mdns_ntohs`](../../docs/core_catalog/bindings/net.lm2#L4330)
 
   Реализации
 
   **Форма вызова [`mdns_ntohs`](../../docs/core_catalog/bindings/net.lm2#L4330):**
 
   ```lm2
-  net\discovery\mdns\mdns_ntohs(input_data)
+  net.discovery\mdns\mdns_ntohs(input_data)
   ```
 
   **Реализация в заголовке:** [mdns.h:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-359) · [LMX adapter: net.lm2:4324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4324)
@@ -632,14 +632,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\discovery\mdns_socket_listen`](../../docs/core_catalog/bindings/net.lm2#L4691)
+- [`net.discovery\mdns_socket_listen`](../../docs/core_catalog/bindings/net.lm2#L4691)
 
   Прослушивайте входящие запросы многоадресной рассылки DNS-SD  и mDNS. socket должен был быть открыт на порту MDNS_PORT с помощью одной из function открытия или настройки socket mdns. buffer должен быть выровнен по bit 32. Анализ прекращается, когда callback возвращает ненулевое значение. Возвращает количество проанализированных запросов.
 
   **Форма вызова [`mdns_socket_listen`](../../docs/core_catalog/bindings/net.lm2#L4691):**
 
   ```lm2
-  net\discovery\mdns\mdns_socket_listen(input_sock input_buffer input_capacity input_callback input_user_data)
+  net.discovery\mdns\mdns_socket_listen(input_sock input_buffer input_capacity input_callback input_user_data)
   ```
 
   **Реализация в заголовке:** [mdns.h:983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-983) · [LMX adapter: net.lm2:4659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4659)
@@ -652,14 +652,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\discovery\mdns_socket_open_ipv4`](../../docs/core_catalog/bindings/net.lm2#L5111)
+- [`net.discovery\mdns_socket_open_ipv4`](../../docs/core_catalog/bindings/net.lm2#L5111)
 
   mDNS/DNS-SD публичный API
 
   **Форма вызова [`mdns_socket_open_ipv4`](../../docs/core_catalog/bindings/net.lm2#L5111):**
 
   ```lm2
-  net\discovery\mdns\mdns_socket_open_ipv4(input_saddr)
+  net.discovery\mdns\mdns_socket_open_ipv4(input_saddr)
   ```
 
   <details>
@@ -679,14 +679,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\discovery\mdns_socket_open_ipv6`](../../docs/core_catalog/bindings/net.lm2#L5126)
+- [`net.discovery\mdns_socket_open_ipv6`](../../docs/core_catalog/bindings/net.lm2#L5126)
 
   Откройте и настройте socket IPv6 для mDNS/DNS-SD. . Чтобы привязать socket к определенному интерфейсу, передайте соответствующий адрес socket в saddr, в противном случае передайте null pointer для in6addr_any. Для отправки одноразовых запросов и запросов на обнаружение передайте null pointer или установите 0 в качестве порта, чтобы назначить случайный эфемерный порт уровня пользователя. Чтобы запустить службу обнаружения, прослушивающую входящие открытия и запросы, вы должны установить MDNS_PORT в качестве порта.
 
   **Форма вызова [`mdns_socket_open_ipv6`](../../docs/core_catalog/bindings/net.lm2#L5126):**
 
   ```lm2
-  net\discovery\mdns\mdns_socket_open_ipv6(input_saddr)
+  net.discovery\mdns\mdns_socket_open_ipv6(input_saddr)
   ```
 
   **Реализация в заголовке:** [mdns.h:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-451) · [LMX adapter: net.lm2:5116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5116)
@@ -699,14 +699,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\discovery\mdns_string_equal`](../../docs/core_catalog/bindings/net.lm2#L4416)
+- [`net.discovery\mdns_string_equal`](../../docs/core_catalog/bindings/net.lm2#L4416)
 
   Сравните, равны ли две string. Если string равны, возвращается >0, а переменные offset обновляются до конца соответствующих string. Если string не равны, возвращается 0, а переменные offset не обновляются.
 
   **Форма вызова [`mdns_string_equal`](../../docs/core_catalog/bindings/net.lm2#L4416):**
 
   ```lm2
-  net\discovery\mdns\mdns_string_equal(input_buffer_lhs input_size_lhs input_ofs_lhs input_buffer_rhs input_size_rhs input_ofs_rhs)
+  net.discovery\mdns\mdns_string_equal(input_buffer_lhs input_size_lhs input_ofs_lhs input_buffer_rhs input_size_rhs input_ofs_rhs)
   ```
 
   **Реализация в заголовке:** [mdns.h:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-583) · [LMX adapter: net.lm2:4398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4398)
@@ -719,14 +719,14 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\discovery\mdns_string_extract`](../../docs/core_catalog/bindings/net.lm2#L4437)
+- [`net.discovery\mdns_string_extract`](../../docs/core_catalog/bindings/net.lm2#L4437)
 
   Внутренние function
 
   **Форма вызова [`mdns_string_extract`](../../docs/core_catalog/bindings/net.lm2#L4437):**
 
   ```lm2
-  net\discovery\mdns\mdns_string_extract(input_buffer input_size input_offset input_str input_capacity)
+  net.discovery\mdns\mdns_string_extract(input_buffer input_size input_offset input_str input_capacity)
   ```
 
   **Реализация в заголовке:** [mdns.h:624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-624) · [LMX adapter: net.lm2:4421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4421)
@@ -739,12 +739,12 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\discovery\mdns_string_find`](../../docs/core_catalog/bindings/net.lm2#L4377)
+- [`net.discovery\mdns_string_find`](../../docs/core_catalog/bindings/net.lm2#L4377)
 
   **Форма вызова [`mdns_string_find`](../../docs/core_catalog/bindings/net.lm2#L4377):**
 
   ```lm2
-  net\discovery\mdns\mdns_string_find(input_str input_length input_c input_offset)
+  net.discovery\mdns\mdns_string_find(input_str input_length input_c input_offset)
   ```
 
   **Реализация в заголовке:** [mdns.h:720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-720) · [LMX adapter: net.lm2:4365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4365)
@@ -757,12 +757,12 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\discovery\mdns_string_make`](../../docs/core_catalog/bindings/net.lm2#L4921)
+- [`net.discovery\mdns_string_make`](../../docs/core_catalog/bindings/net.lm2#L4921)
 
   **Форма вызова [`mdns_string_make`](../../docs/core_catalog/bindings/net.lm2#L4921):**
 
   ```lm2
-  net\discovery\mdns\mdns_string_make(input_buffer input_capacity input_data input_name input_length input_string_table)
+  net.discovery\mdns\mdns_string_make(input_buffer input_capacity input_data input_name input_length input_string_table)
   ```
 
   **Реализация в заголовке:** [mdns.h:738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-738) · [LMX adapter: net.lm2:4904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4904)
@@ -791,9 +791,9 @@
           decoded :[64]char
           Standard\memset(@wire[0] 0 64)
           offset :size_t 0
-          end :@ net\discovery\mdns\mdns_string_make(@wire[0] 64 @wire[0] "printer.local." 14 0)
+          end :@ net.discovery\mdns\mdns_string_make(@wire[0] 64 @wire[0] "printer.local." 14 0)
           Standard\assert(end = @wire[15] && wire[0] = 7 && wire[8] = 5 && wire[14] = 0)
-          name :net\discovery\mdns\mdns_string_t net\discovery\mdns\mdns_string_extract(@wire[0] 15 @offset @decoded[0] 64)
+          name :net.discovery\mdns\mdns_string_t net.discovery\mdns\mdns_string_extract(@wire[0] 15 @offset @decoded[0] 64)
           Standard\assert(name\length = 14 && Standard\memcmp(name\str "printer.local." 14) = 0)
           Standard\assert(offset = 15)
           Standard\puts("mDNS name: printer.local.; wire bytes = 15")
@@ -804,12 +804,12 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mdns_name.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mdns_name.lm3&lang=ru&ref=main#line-1)
 
-- [`net\discovery\mdns_string_make_ref`](../../docs/core_catalog/bindings/net.lm2#L5015)
+- [`net.discovery\mdns_string_make_ref`](../../docs/core_catalog/bindings/net.lm2#L5015)
 
   **Форма вызова [`mdns_string_make_ref`](../../docs/core_catalog/bindings/net.lm2#L5015):**
 
   ```lm2
-  net\discovery\mdns\mdns_string_make_ref(input_data input_capacity input_ref_offset)
+  net.discovery\mdns\mdns_string_make_ref(input_data input_capacity input_ref_offset)
   ```
 
   **Реализация в заголовке:** [mdns.h:731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-731) · [LMX adapter: net.lm2:5007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5007)
@@ -822,12 +822,12 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\discovery\mdns_string_skip`](../../docs/core_catalog/bindings/net.lm2#L4393)
+- [`net.discovery\mdns_string_skip`](../../docs/core_catalog/bindings/net.lm2#L4393)
 
   **Форма вызова [`mdns_string_skip`](../../docs/core_catalog/bindings/net.lm2#L4393):**
 
   ```lm2
-  net\discovery\mdns\mdns_string_skip(input_buffer input_size input_offset)
+  net.discovery\mdns\mdns_string_skip(input_buffer input_size input_offset)
   ```
 
   **Реализация в заголовке:** [mdns.h:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-563) · [LMX adapter: net.lm2:4382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4382)
@@ -840,12 +840,12 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\discovery\mdns_string_table_add`](../../docs/core_catalog/bindings/net.lm2#L5099)
+- [`net.discovery\mdns_string_table_add`](../../docs/core_catalog/bindings/net.lm2#L5099)
 
   **Форма вызова [`mdns_string_table_add`](../../docs/core_catalog/bindings/net.lm2#L5099):**
 
   ```lm2
-  net\discovery\mdns\mdns_string_table_add(input_string_table input_offset)
+  net.discovery\mdns\mdns_string_table_add(input_string_table input_offset)
   ```
 
   **Реализация в заголовке:** [mdns.h:706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-706) · [LMX adapter: net.lm2:5091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5091)
@@ -858,12 +858,12 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\discovery\mdns_string_table_find`](../../docs/core_catalog/bindings/net.lm2#L5086)
+- [`net.discovery\mdns_string_table_find`](../../docs/core_catalog/bindings/net.lm2#L5086)
 
   **Форма вызова [`mdns_string_table_find`](../../docs/core_catalog/bindings/net.lm2#L5086):**
 
   ```lm2
-  net\discovery\mdns\mdns_string_table_find(input_string_table input_buffer input_capacity input_str input_first_length input_total_length)
+  net.discovery\mdns\mdns_string_table_find(input_string_table input_buffer input_capacity input_str input_first_length input_total_length)
   ```
 
   **Реализация в заголовке:** [mdns.h:662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-662) · [LMX adapter: net.lm2:5069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5069)
@@ -876,12 +876,12 @@
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\discovery\mdns_unicast_send`](../../docs/core_catalog/bindings/net.lm2#L4586)
+- [`net.discovery\mdns_unicast_send`](../../docs/core_catalog/bindings/net.lm2#L4586)
 
   **Форма вызова [`mdns_unicast_send`](../../docs/core_catalog/bindings/net.lm2#L4586):**
 
   ```lm2
-  net\discovery\mdns\mdns_unicast_send(input_sock input_address input_address_size input_buffer input_size)
+  net.discovery\mdns\mdns_unicast_send(input_sock input_address input_address_size input_buffer input_size)
   ```
 
   **Реализация в заголовке:** [mdns.h:810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-810) · [LMX adapter: net.lm2:4572](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4572)
@@ -904,7 +904,7 @@ DnsNumber:
     const: bytes :@
     return: uint16_t
     run:
-        return: net\discovery\mdns\mdns_ntohs(bytes)
+        return: net.discovery\mdns\mdns_ntohs(bytes)
 ```
 
 Получаем число `0x1234`, или 4660. Это значение уже можно использовать в вычислениях.
@@ -924,12 +924,12 @@ DnsNumber:
 | `rawdata`, `size`, `offset` | Исходный DNS-пакет, его размер и байтовое смещение следующей метки имени. |
 | `val` | Байт длины/типа метки: is_string_ref проверяет признак сжатой ссылки. |
 
-- [`net\discovery\mdns_get_next_substring`](../../docs/core_catalog/bindings/net.lm2#L4451)
+- [`net.discovery\mdns_get_next_substring`](../../docs/core_catalog/bindings/net.lm2#L4451)
 
   **Форма вызова [`mdns_get_next_substring`](../../docs/core_catalog/bindings/net.lm2#L4451):**
 
   ```lm2
-  net\discovery\mdns\mdns_get_next_substring(input_rawdata input_size input_offset)
+  net.discovery\mdns\mdns_get_next_substring(input_rawdata input_size input_offset)
   ```
 
   **Реализация в заголовке:** [mdns.h:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-529) · [LMX adapter: net.lm2:4442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4442)
@@ -942,12 +942,12 @@ DnsNumber:
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\discovery\mdns_is_string_ref`](../../docs/core_catalog/bindings/net.lm2#L5136)
+- [`net.discovery\mdns_is_string_ref`](../../docs/core_catalog/bindings/net.lm2#L5136)
 
   **Форма вызова [`mdns_is_string_ref`](../../docs/core_catalog/bindings/net.lm2#L5136):**
 
   ```lm2
-  net\discovery\mdns\mdns_is_string_ref(input_val)
+  net.discovery\mdns\mdns_is_string_ref(input_val)
   ```
 
   <a id="worked-capi_86bb8d8fb1a9f919"></a>
@@ -956,7 +956,7 @@ DnsNumber:
   Сохраним ответ `mdns_is_string_ref` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches := 0, flag := net\discovery\mdns\mdns_is_string_ref(val)
+  int: matches := 0, flag := net.discovery\mdns\mdns_is_string_ref(val)
   if: flag
       matches += 1
   ```
@@ -979,14 +979,14 @@ DnsNumber:
 
 `sock` — mDNS socket, который требуется закрыть.
 
-- [`net\discovery\mdns_socket_close`](../../docs/core_catalog/bindings/net.lm2#L4360)
+- [`net.discovery\mdns_socket_close`](../../docs/core_catalog/bindings/net.lm2#L4360)
 
   Закройте socket, открытый с помощью mdns_socket_open_ipv4 и mdns_socket_open_ipv6.
 
   **Форма вызова [`mdns_socket_close`](../../docs/core_catalog/bindings/net.lm2#L4360):**
 
   ```lm2
-  net\discovery\mdns\mdns_socket_close(input_sock)
+  net.discovery\mdns\mdns_socket_close(input_sock)
   ```
 
   <a id="worked-capi_3fddaf01b5767298"></a>
@@ -996,7 +996,7 @@ DnsNumber:
 
   ```lm2
   if: releasePending
-      net\discovery\mdns\mdns_socket_close(sock)
+      net.discovery\mdns\mdns_socket_close(sock)
       releasePending := 0
   ```
 
@@ -1018,14 +1018,14 @@ DnsNumber:
 
 `sock` — открытый socket; `saddr` задаёт локальный IPv4/IPv6 address для настройки mDNS multicast.
 
-- [`net\discovery\mdns_socket_setup_ipv4`](../../docs/core_catalog/bindings/net.lm2#L4848)
+- [`net.discovery\mdns_socket_setup_ipv4`](../../docs/core_catalog/bindings/net.lm2#L4848)
 
   Настройте уже открытый socket IPv4 для mDNS/DNS-SD. . Чтобы привязать socket к определенному интерфейсу, передайте соответствующий адрес socket в saddr, в противном случае передайте null pointer для INADDR_ANY. Для отправки одноразовых запросов и запросов на обнаружение передайте null pointer или установите 0 в качестве порта, чтобы назначить случайный эфемерный порт уровня пользователя. Чтобы запустить службу обнаружения, прослушивающую входящие открытия и запросы, вы должны установить MDNS_PORT в качестве порта.
 
   **Форма вызова [`mdns_socket_setup_ipv4`](../../docs/core_catalog/bindings/net.lm2#L4848):**
 
   ```lm2
-  net\discovery\mdns\mdns_socket_setup_ipv4(input_sock input_saddr)
+  net.discovery\mdns\mdns_socket_setup_ipv4(input_sock input_saddr)
   ```
 
   <a id="worked-capi_f95f9e332768de1b"></a>
@@ -1035,7 +1035,7 @@ DnsNumber:
 
   ```lm2
   int:
-      observed := net\discovery\mdns\mdns_socket_setup_ipv4(sock saddr)
+      observed := net.discovery\mdns\mdns_socket_setup_ipv4(sock saddr)
       matches := observed = expected
   ```
 
@@ -1051,14 +1051,14 @@ DnsNumber:
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`net\discovery\mdns_socket_setup_ipv6`](../../docs/core_catalog/bindings/net.lm2#L4865)
+- [`net.discovery\mdns_socket_setup_ipv6`](../../docs/core_catalog/bindings/net.lm2#L4865)
 
   Настройте уже открытый socket IPv6 для mDNS/DNS-SD. . Чтобы привязать socket к определенному интерфейсу, передайте соответствующий адрес socket в saddr, в противном случае передайте null pointer для in6addr_any. Для отправки одноразовых запросов и запросов на обнаружение передайте null pointer или установите 0 в качестве порта, чтобы назначить случайный эфемерный порт уровня пользователя. Чтобы запустить службу обнаружения, прослушивающую входящие открытия и запросы, вы должны установить MDNS_PORT в качестве порта.
 
   **Форма вызова [`mdns_socket_setup_ipv6`](../../docs/core_catalog/bindings/net.lm2#L4865):**
 
   ```lm2
-  net\discovery\mdns\mdns_socket_setup_ipv6(input_sock input_saddr)
+  net.discovery\mdns\mdns_socket_setup_ipv6(input_sock input_saddr)
   ```
 
   **Реализация в заголовке:** [mdns.h:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-463) · [LMX adapter: net.lm2:4853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4853)

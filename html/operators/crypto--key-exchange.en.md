@@ -31,14 +31,14 @@ Peer keys and a nonce define the message context; open verifies and decrypts the
 
 Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses a zero prefix according to ZEROBYTES/BOXZEROBYTES; easy and detached take a message without that prefix.
 
-- [`crypto\crypto_box_curve25519xchacha20poly1305_beforenm`](../../docs/core_catalog/bindings/crypto.lm2#L3715)
+- [`crypto.crypto_box_curve25519xchacha20poly1305_beforenm`](../../docs/core_catalog/bindings/crypto.lm2#L3715)
 
   -- Precomputation interface --
 
   **Call shape [`crypto_box_curve25519xchacha20poly1305_beforenm`](../../docs/core_catalog/bindings/crypto.lm2#L3715):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_beforenm(input_k input_pk input_sk)
+  crypto.libsodium\crypto_box_curve25519xchacha20poly1305_beforenm(input_k input_pk input_sk)
   ```
 
   **C implementation:** [box_curve25519xchacha20poly1305.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=en#line-41)
@@ -51,12 +51,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_box_curve25519xchacha20poly1305_beforenmbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6662)
+- [`crypto.crypto_box_curve25519xchacha20poly1305_beforenmbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6662)
 
   **Call shape [`crypto_box_curve25519xchacha20poly1305_beforenmbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6662):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_beforenmbytes()
+  crypto.libsodium\crypto_box_curve25519xchacha20poly1305_beforenmbytes()
   ```
 
   **C implementation:** [box_curve25519xchacha20poly1305.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=en#line-186)
@@ -69,12 +69,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_box_curve25519xchacha20poly1305_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4752)
+- [`crypto.crypto_box_curve25519xchacha20poly1305_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4752)
 
   **Call shape [`crypto_box_curve25519xchacha20poly1305_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4752):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_detached(input_c input_mac input_m input_mlen input_n input_pk input_sk)
+  crypto.libsodium\crypto_box_curve25519xchacha20poly1305_detached(input_c input_mac input_m input_mlen input_n input_pk input_sk)
   ```
 
   **C implementation:** [box_curve25519xchacha20poly1305.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=en#line-66)
@@ -87,12 +87,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_box_curve25519xchacha20poly1305_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4811)
+- [`crypto.crypto_box_curve25519xchacha20poly1305_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4811)
 
   **Call shape [`crypto_box_curve25519xchacha20poly1305_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4811):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_detached_afternm(input_c input_mac input_m input_mlen input_n input_k)
+  crypto.libsodium\crypto_box_curve25519xchacha20poly1305_detached_afternm(input_c input_mac input_m input_mlen input_n input_k)
   ```
 
   **C implementation:** [box_curve25519xchacha20poly1305.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=en#line-58)
@@ -105,12 +105,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_box_curve25519xchacha20poly1305_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4190)
+- [`crypto.crypto_box_curve25519xchacha20poly1305_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4190)
 
   **Call shape [`crypto_box_curve25519xchacha20poly1305_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4190):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_easy(input_c input_m input_mlen input_n input_pk input_sk)
+  crypto.libsodium\crypto_box_curve25519xchacha20poly1305_easy(input_c input_m input_mlen input_n input_pk input_sk)
   ```
 
   **C implementation:** [box_curve25519xchacha20poly1305.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=en#line-101)
@@ -123,12 +123,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_box_curve25519xchacha20poly1305_easy_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4307)
+- [`crypto.crypto_box_curve25519xchacha20poly1305_easy_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4307)
 
   **Call shape [`crypto_box_curve25519xchacha20poly1305_easy_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4307):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_easy_afternm(input_c input_m input_mlen input_n input_k)
+  crypto.libsodium\crypto_box_curve25519xchacha20poly1305_easy_afternm(input_c input_m input_mlen input_n input_k)
   ```
 
   **C implementation:** [box_curve25519xchacha20poly1305.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=en#line-87)
@@ -141,12 +141,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_box_curve25519xchacha20poly1305_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L8287)
+- [`crypto.crypto_box_curve25519xchacha20poly1305_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L8287)
 
   **Call shape [`crypto_box_curve25519xchacha20poly1305_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L8287):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_keypair(input_pk input_sk)
+  crypto.libsodium\crypto_box_curve25519xchacha20poly1305_keypair(input_pk input_sk)
   ```
 
   **C implementation:** [box_curve25519xchacha20poly1305.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=en#line-32)
@@ -159,12 +159,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_box_curve25519xchacha20poly1305_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6667)
+- [`crypto.crypto_box_curve25519xchacha20poly1305_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6667)
 
   **Call shape [`crypto_box_curve25519xchacha20poly1305_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6667):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_macbytes()
+  crypto.libsodium\crypto_box_curve25519xchacha20poly1305_macbytes()
   ```
 
   **C implementation:** [box_curve25519xchacha20poly1305.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=en#line-198)
@@ -177,12 +177,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_box_curve25519xchacha20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6672)
+- [`crypto.crypto_box_curve25519xchacha20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6672)
 
   **Call shape [`crypto_box_curve25519xchacha20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6672):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_messagebytes_max()
+  crypto.libsodium\crypto_box_curve25519xchacha20poly1305_messagebytes_max()
   ```
 
   **C implementation:** [box_curve25519xchacha20poly1305.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=en#line-204)
@@ -195,12 +195,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_box_curve25519xchacha20poly1305_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6677)
+- [`crypto.crypto_box_curve25519xchacha20poly1305_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6677)
 
   **Call shape [`crypto_box_curve25519xchacha20poly1305_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6677):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_noncebytes()
+  crypto.libsodium\crypto_box_curve25519xchacha20poly1305_noncebytes()
   ```
 
   **C implementation:** [box_curve25519xchacha20poly1305.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=en#line-192)
@@ -213,12 +213,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_box_curve25519xchacha20poly1305_open_detached`](../../docs/core_catalog/bindings/crypto.lm2#L3988)
+- [`crypto.crypto_box_curve25519xchacha20poly1305_open_detached`](../../docs/core_catalog/bindings/crypto.lm2#L3988)
 
   **Call shape [`crypto_box_curve25519xchacha20poly1305_open_detached`](../../docs/core_catalog/bindings/crypto.lm2#L3988):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_open_detached(input_m input_c input_mac input_clen input_n input_pk input_sk)
+  crypto.libsodium\crypto_box_curve25519xchacha20poly1305_open_detached(input_m input_c input_mac input_clen input_n input_pk input_sk)
   ```
 
   **C implementation:** [box_curve25519xchacha20poly1305.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=en#line-123)
@@ -231,12 +231,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_box_curve25519xchacha20poly1305_open_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L3930)
+- [`crypto.crypto_box_curve25519xchacha20poly1305_open_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L3930)
 
   **Call shape [`crypto_box_curve25519xchacha20poly1305_open_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L3930):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_open_detached_afternm(input_m input_c input_mac input_clen input_n input_k)
+  crypto.libsodium\crypto_box_curve25519xchacha20poly1305_open_detached_afternm(input_m input_c input_mac input_clen input_n input_k)
   ```
 
   **C implementation:** [box_curve25519xchacha20poly1305.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=en#line-114)
@@ -249,12 +249,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_box_curve25519xchacha20poly1305_open_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4237)
+- [`crypto.crypto_box_curve25519xchacha20poly1305_open_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4237)
 
   **Call shape [`crypto_box_curve25519xchacha20poly1305_open_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4237):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_open_easy(input_m input_c input_clen input_n input_pk input_sk)
+  crypto.libsodium\crypto_box_curve25519xchacha20poly1305_open_easy(input_m input_c input_clen input_n input_pk input_sk)
   ```
 
   **C implementation:** [box_curve25519xchacha20poly1305.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=en#line-155)
@@ -267,12 +267,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_box_curve25519xchacha20poly1305_open_easy_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4476)
+- [`crypto.crypto_box_curve25519xchacha20poly1305_open_easy_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4476)
 
   **Call shape [`crypto_box_curve25519xchacha20poly1305_open_easy_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4476):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_open_easy_afternm(input_m input_c input_clen input_n input_k)
+  crypto.libsodium\crypto_box_curve25519xchacha20poly1305_open_easy_afternm(input_m input_c input_clen input_n input_k)
   ```
 
   **C implementation:** [box_curve25519xchacha20poly1305.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=en#line-142)
@@ -285,12 +285,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_box_curve25519xchacha20poly1305_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6682)
+- [`crypto.crypto_box_curve25519xchacha20poly1305_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6682)
 
   **Call shape [`crypto_box_curve25519xchacha20poly1305_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6682):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_publickeybytes()
+  crypto.libsodium\crypto_box_curve25519xchacha20poly1305_publickeybytes()
   ```
 
   **C implementation:** [box_curve25519xchacha20poly1305.c:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=en#line-174)
@@ -303,12 +303,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_box_curve25519xchacha20poly1305_seal`](../../docs/core_catalog/bindings/crypto.lm2#L4059)
+- [`crypto.crypto_box_curve25519xchacha20poly1305_seal`](../../docs/core_catalog/bindings/crypto.lm2#L4059)
 
   **Call shape [`crypto_box_curve25519xchacha20poly1305_seal`](../../docs/core_catalog/bindings/crypto.lm2#L4059):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_seal(input_c input_m input_mlen input_pk)
+  crypto.libsodium\crypto_box_curve25519xchacha20poly1305_seal(input_c input_m input_mlen input_pk)
   ```
 
   **C implementation:** [box_seal_curve25519xchacha20poly1305.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_seal_curve25519xchacha20poly1305.c&lang=en#line-30)
@@ -321,12 +321,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_box_curve25519xchacha20poly1305_seal_open`](../../docs/core_catalog/bindings/crypto.lm2#L4570)
+- [`crypto.crypto_box_curve25519xchacha20poly1305_seal_open`](../../docs/core_catalog/bindings/crypto.lm2#L4570)
 
   **Call shape [`crypto_box_curve25519xchacha20poly1305_seal_open`](../../docs/core_catalog/bindings/crypto.lm2#L4570):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_seal_open(input_m input_c input_clen input_pk input_sk)
+  crypto.libsodium\crypto_box_curve25519xchacha20poly1305_seal_open(input_m input_c input_clen input_pk input_sk)
   ```
 
   **C implementation:** [box_seal_curve25519xchacha20poly1305.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_seal_curve25519xchacha20poly1305.c&lang=en#line-56)
@@ -339,12 +339,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_box_curve25519xchacha20poly1305_sealbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6687)
+- [`crypto.crypto_box_curve25519xchacha20poly1305_sealbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6687)
 
   **Call shape [`crypto_box_curve25519xchacha20poly1305_sealbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6687):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_sealbytes()
+  crypto.libsodium\crypto_box_curve25519xchacha20poly1305_sealbytes()
   ```
 
   **C implementation:** [box_seal_curve25519xchacha20poly1305.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_seal_curve25519xchacha20poly1305.c&lang=en#line-78)
@@ -357,12 +357,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_box_curve25519xchacha20poly1305_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6692)
+- [`crypto.crypto_box_curve25519xchacha20poly1305_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6692)
 
   **Call shape [`crypto_box_curve25519xchacha20poly1305_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6692):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_secretkeybytes()
+  crypto.libsodium\crypto_box_curve25519xchacha20poly1305_secretkeybytes()
   ```
 
   **C implementation:** [box_curve25519xchacha20poly1305.c:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=en#line-180)
@@ -375,12 +375,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_box_curve25519xchacha20poly1305_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4688)
+- [`crypto.crypto_box_curve25519xchacha20poly1305_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4688)
 
   **Call shape [`crypto_box_curve25519xchacha20poly1305_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4688):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_seed_keypair(input_pk input_sk input_seed)
+  crypto.libsodium\crypto_box_curve25519xchacha20poly1305_seed_keypair(input_pk input_sk input_seed)
   ```
 
   **C implementation:** [box_curve25519xchacha20poly1305.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=en#line-18)
@@ -393,12 +393,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_box_curve25519xchacha20poly1305_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6697)
+- [`crypto.crypto_box_curve25519xchacha20poly1305_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6697)
 
   **Call shape [`crypto_box_curve25519xchacha20poly1305_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6697):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xchacha20poly1305_seedbytes()
+  crypto.libsodium\crypto_box_curve25519xchacha20poly1305_seedbytes()
   ```
 
   **C implementation:** [box_curve25519xchacha20poly1305.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=en#line-168)
@@ -411,12 +411,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_box_curve25519xsalsa20poly1305`](../../docs/core_catalog/bindings/crypto.lm2#L4204)
+- [`crypto.crypto_box_curve25519xsalsa20poly1305`](../../docs/core_catalog/bindings/crypto.lm2#L4204)
 
   **Call shape [`crypto_box_curve25519xsalsa20poly1305`](../../docs/core_catalog/bindings/crypto.lm2#L4204):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xsalsa20poly1305(input_c input_m input_mlen input_n input_pk input_sk)
+  crypto.libsodium\crypto_box_curve25519xsalsa20poly1305(input_c input_m input_mlen input_n input_pk input_sk)
   ```
 
   **C implementation:** [box_curve25519xsalsa20poly1305.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=en#line-72)
@@ -429,12 +429,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4319)
+- [`crypto.crypto_box_curve25519xsalsa20poly1305_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4319)
 
   **Call shape [`crypto_box_curve25519xsalsa20poly1305_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4319):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_afternm(input_c input_m input_mlen input_n input_k)
+  crypto.libsodium\crypto_box_curve25519xsalsa20poly1305_afternm(input_c input_m input_mlen input_n input_k)
   ```
 
   **C implementation:** [box_curve25519xsalsa20poly1305.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=en#line-52)
@@ -447,12 +447,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_beforenm`](../../docs/core_catalog/bindings/crypto.lm2#L3725)
+- [`crypto.crypto_box_curve25519xsalsa20poly1305_beforenm`](../../docs/core_catalog/bindings/crypto.lm2#L3725)
 
   **Call shape [`crypto_box_curve25519xsalsa20poly1305_beforenm`](../../docs/core_catalog/bindings/crypto.lm2#L3725):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_beforenm(input_k input_pk input_sk)
+  crypto.libsodium\crypto_box_curve25519xsalsa20poly1305_beforenm(input_k input_pk input_sk)
   ```
 
   **C implementation:** [box_curve25519xsalsa20poly1305.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=en#line-35)
@@ -465,12 +465,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_beforenmbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6702)
+- [`crypto.crypto_box_curve25519xsalsa20poly1305_beforenmbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6702)
 
   **Call shape [`crypto_box_curve25519xsalsa20poly1305_beforenmbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6702):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_beforenmbytes()
+  crypto.libsodium\crypto_box_curve25519xsalsa20poly1305_beforenmbytes()
   ```
 
   **C implementation:** [box_curve25519xsalsa20poly1305.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=en#line-126)
@@ -483,14 +483,14 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_boxzerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L6708)
+- [`crypto.crypto_box_curve25519xsalsa20poly1305_boxzerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L6708)
 
   -- NaCl compatibility interface ; Requires padding --
 
   **Call shape [`crypto_box_curve25519xsalsa20poly1305_boxzerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L6708):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_boxzerobytes()
+  crypto.libsodium\crypto_box_curve25519xsalsa20poly1305_boxzerobytes()
   ```
 
   <a id="worked-capi_d6adce4a84795977"></a>
@@ -499,7 +499,7 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
   Compare the result of `crypto_box_curve25519xsalsa20poly1305_boxzerobytes` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :size_t crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_boxzerobytes()
+  measured :size_t crypto.libsodium\crypto_box_curve25519xsalsa20poly1305_boxzerobytes()
   atLeast16 :int (measured >= 16)
   ```
 
@@ -515,12 +515,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L8295)
+- [`crypto.crypto_box_curve25519xsalsa20poly1305_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L8295)
 
   **Call shape [`crypto_box_curve25519xsalsa20poly1305_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L8295):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_keypair(input_pk input_sk)
+  crypto.libsodium\crypto_box_curve25519xsalsa20poly1305_keypair(input_pk input_sk)
   ```
 
   **C implementation:** [box_curve25519xsalsa20poly1305.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=en#line-26)
@@ -533,12 +533,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6713)
+- [`crypto.crypto_box_curve25519xsalsa20poly1305_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6713)
 
   **Call shape [`crypto_box_curve25519xsalsa20poly1305_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6713):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_macbytes()
+  crypto.libsodium\crypto_box_curve25519xsalsa20poly1305_macbytes()
   ```
 
   **C implementation:** [box_curve25519xsalsa20poly1305.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=en#line-150)
@@ -551,12 +551,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6718)
+- [`crypto.crypto_box_curve25519xsalsa20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6718)
 
   **Call shape [`crypto_box_curve25519xsalsa20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6718):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_messagebytes_max()
+  crypto.libsodium\crypto_box_curve25519xsalsa20poly1305_messagebytes_max()
   ```
 
   **C implementation:** [box_curve25519xsalsa20poly1305.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=en#line-156)
@@ -569,12 +569,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6723)
+- [`crypto.crypto_box_curve25519xsalsa20poly1305_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6723)
 
   **Call shape [`crypto_box_curve25519xsalsa20poly1305_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6723):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_noncebytes()
+  crypto.libsodium\crypto_box_curve25519xsalsa20poly1305_noncebytes()
   ```
 
   **C implementation:** [box_curve25519xsalsa20poly1305.c:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=en#line-132)
@@ -587,12 +587,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_open`](../../docs/core_catalog/bindings/crypto.lm2#L4251)
+- [`crypto.crypto_box_curve25519xsalsa20poly1305_open`](../../docs/core_catalog/bindings/crypto.lm2#L4251)
 
   **Call shape [`crypto_box_curve25519xsalsa20poly1305_open`](../../docs/core_catalog/bindings/crypto.lm2#L4251):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_open(input_m input_c input_clen input_n input_pk input_sk)
+  crypto.libsodium\crypto_box_curve25519xsalsa20poly1305_open(input_m input_c input_clen input_n input_pk input_sk)
   ```
 
   **C implementation:** [box_curve25519xsalsa20poly1305.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=en#line-91)
@@ -605,12 +605,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_open_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4488)
+- [`crypto.crypto_box_curve25519xsalsa20poly1305_open_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4488)
 
   **Call shape [`crypto_box_curve25519xsalsa20poly1305_open_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4488):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_open_afternm(input_m input_c input_clen input_n input_k)
+  crypto.libsodium\crypto_box_curve25519xsalsa20poly1305_open_afternm(input_m input_c input_clen input_n input_k)
   ```
 
   **C implementation:** [box_curve25519xsalsa20poly1305.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=en#line-62)
@@ -623,12 +623,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6728)
+- [`crypto.crypto_box_curve25519xsalsa20poly1305_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6728)
 
   **Call shape [`crypto_box_curve25519xsalsa20poly1305_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6728):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_publickeybytes()
+  crypto.libsodium\crypto_box_curve25519xsalsa20poly1305_publickeybytes()
   ```
 
   **C implementation:** [box_curve25519xsalsa20poly1305.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=en#line-114)
@@ -641,12 +641,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6733)
+- [`crypto.crypto_box_curve25519xsalsa20poly1305_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6733)
 
   **Call shape [`crypto_box_curve25519xsalsa20poly1305_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6733):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_secretkeybytes()
+  crypto.libsodium\crypto_box_curve25519xsalsa20poly1305_secretkeybytes()
   ```
 
   **C implementation:** [box_curve25519xsalsa20poly1305.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=en#line-120)
@@ -659,12 +659,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4698)
+- [`crypto.crypto_box_curve25519xsalsa20poly1305_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4698)
 
   **Call shape [`crypto_box_curve25519xsalsa20poly1305_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4698):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_seed_keypair(input_pk input_sk input_seed)
+  crypto.libsodium\crypto_box_curve25519xsalsa20poly1305_seed_keypair(input_pk input_sk input_seed)
   ```
 
   **C implementation:** [box_curve25519xsalsa20poly1305.c:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=en#line-12)
@@ -677,12 +677,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6738)
+- [`crypto.crypto_box_curve25519xsalsa20poly1305_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6738)
 
   **Call shape [`crypto_box_curve25519xsalsa20poly1305_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6738):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_seedbytes()
+  crypto.libsodium\crypto_box_curve25519xsalsa20poly1305_seedbytes()
   ```
 
   **C implementation:** [box_curve25519xsalsa20poly1305.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=en#line-108)
@@ -695,12 +695,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_zerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L6743)
+- [`crypto.crypto_box_curve25519xsalsa20poly1305_zerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L6743)
 
   **Call shape [`crypto_box_curve25519xsalsa20poly1305_zerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L6743):**
 
   ```lm2
-  crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_zerobytes()
+  crypto.libsodium\crypto_box_curve25519xsalsa20poly1305_zerobytes()
   ```
 
   **C implementation:** [box_curve25519xsalsa20poly1305.c:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=en#line-138)
@@ -723,12 +723,12 @@ Client and server forms derive separate receive and transmit keys.
 | `client_pk`, `client_sk`, `server_pk`, `server_sk` | Client/server session-key generation takes the local pair and the other side’s public key. |
 | `rx`, `tx` | Output receive and transmit keys: client rx matches server tx, and client tx matches server rx. Family size functions return their sizes. |
 
-- [`crypto\crypto_kx_client_session_keys`](../../docs/core_catalog/bindings/crypto.lm2#L6189)
+- [`crypto.crypto_kx_client_session_keys`](../../docs/core_catalog/bindings/crypto.lm2#L6189)
 
   **Call shape [`crypto_kx_client_session_keys`](../../docs/core_catalog/bindings/crypto.lm2#L6189):**
 
   ```lm2
-  crypto\libsodium\crypto_kx_client_session_keys(input_rx input_tx input_client_pk input_client_sk input_server_pk)
+  crypto.libsodium\crypto_kx_client_session_keys(input_rx input_tx input_client_pk input_client_sk input_server_pk)
   ```
 
   **C implementation:** [crypto_kx.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kx%2Fcrypto_kx.c&lang=en#line-34)
@@ -741,12 +741,12 @@ Client and server forms derive separate receive and transmit keys.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_kx_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6156)
+- [`crypto.crypto_kx_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6156)
 
   **Call shape [`crypto_kx_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6156):**
 
   ```lm2
-  crypto\libsodium\crypto_kx_keypair(input_pk input_sk)
+  crypto.libsodium\crypto_kx_keypair(input_pk input_sk)
   ```
 
   **C implementation:** [crypto_kx.c:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kx%2Fcrypto_kx.c&lang=en#line-23)
@@ -759,12 +759,12 @@ Client and server forms derive separate receive and transmit keys.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_kx_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6338)
+- [`crypto.crypto_kx_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6338)
 
   **Call shape [`crypto_kx_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6338):**
 
   ```lm2
-  crypto\libsodium\crypto_kx_primitive()
+  crypto.libsodium\crypto_kx_primitive()
   ```
 
   **C implementation:** [crypto_kx.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kx%2Fcrypto_kx.c&lang=en#line-140)
@@ -777,12 +777,12 @@ Client and server forms derive separate receive and transmit keys.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_kx_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7280)
+- [`crypto.crypto_kx_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7280)
 
   **Call shape [`crypto_kx_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7280):**
 
   ```lm2
-  crypto\libsodium\crypto_kx_publickeybytes()
+  crypto.libsodium\crypto_kx_publickeybytes()
   ```
 
   **C implementation:** [crypto_kx.c:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kx%2Fcrypto_kx.c&lang=en#line-116)
@@ -795,12 +795,12 @@ Client and server forms derive separate receive and transmit keys.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_kx_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7285)
+- [`crypto.crypto_kx_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7285)
 
   **Call shape [`crypto_kx_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7285):**
 
   ```lm2
-  crypto\libsodium\crypto_kx_secretkeybytes()
+  crypto.libsodium\crypto_kx_secretkeybytes()
   ```
 
   **C implementation:** [crypto_kx.c:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kx%2Fcrypto_kx.c&lang=en#line-122)
@@ -813,12 +813,12 @@ Client and server forms derive separate receive and transmit keys.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_kx_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6170)
+- [`crypto.crypto_kx_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6170)
 
   **Call shape [`crypto_kx_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6170):**
 
   ```lm2
-  crypto\libsodium\crypto_kx_seed_keypair(input_pk input_sk input_seed)
+  crypto.libsodium\crypto_kx_seed_keypair(input_pk input_sk input_seed)
   ```
 
   **C implementation:** [crypto_kx.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kx%2Fcrypto_kx.c&lang=en#line-13)
@@ -831,12 +831,12 @@ Client and server forms derive separate receive and transmit keys.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_kx_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7290)
+- [`crypto.crypto_kx_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7290)
 
   **Call shape [`crypto_kx_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7290):**
 
   ```lm2
-  crypto\libsodium\crypto_kx_seedbytes()
+  crypto.libsodium\crypto_kx_seedbytes()
   ```
 
   <a id="worked-capi_2e9791bb3578b8af"></a>
@@ -845,7 +845,7 @@ Client and server forms derive separate receive and transmit keys.
   How much space does a hexadecimal display of `crypto_kx_seedbytes()` bytes take?
 
   ```lm2
-  size_t: bytes := crypto\libsodium\crypto_kx_seedbytes(), hexDigits := bytes * 2
+  size_t: bytes := crypto.libsodium\crypto_kx_seedbytes(), hexDigits := bytes * 2
   ```
 
   One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -860,12 +860,12 @@ Client and server forms derive separate receive and transmit keys.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_kx_server_session_keys`](../../docs/core_catalog/bindings/crypto.lm2#L6207)
+- [`crypto.crypto_kx_server_session_keys`](../../docs/core_catalog/bindings/crypto.lm2#L6207)
 
   **Call shape [`crypto_kx_server_session_keys`](../../docs/core_catalog/bindings/crypto.lm2#L6207):**
 
   ```lm2
-  crypto\libsodium\crypto_kx_server_session_keys(input_rx input_tx input_server_pk input_server_sk input_client_pk)
+  crypto.libsodium\crypto_kx_server_session_keys(input_rx input_tx input_server_pk input_server_sk input_client_pk)
   ```
 
   **C implementation:** [crypto_kx.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kx%2Fcrypto_kx.c&lang=en#line-75)
@@ -878,12 +878,12 @@ Client and server forms derive separate receive and transmit keys.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_kx_sessionkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7295)
+- [`crypto.crypto_kx_sessionkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7295)
 
   **Call shape [`crypto_kx_sessionkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7295):**
 
   ```lm2
-  crypto\libsodium\crypto_kx_sessionkeybytes()
+  crypto.libsodium\crypto_kx_sessionkeybytes()
   ```
 
   **C implementation:** [crypto_kx.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kx%2Fcrypto_kx.c&lang=en#line-134)
@@ -911,14 +911,14 @@ The computation uses a local private key and a peer public key; choose group par
 | `alg`, `key`, `peer_key`, `peer_key_length`, `output_length` | For PSA, `alg` selects the algorithm, `peer_key` holds the peer public key of `peer_key_length` bytes, and `output_length` receives the secret size. For ECDH, `key` is the Mbed TLS key pair to import. |
 | `verbose` | A nonzero value enables self-test result output. |
 
-- [`crypto\crypto_scalarmult`](../../docs/core_catalog/bindings/crypto.lm2#L3738)
+- [`crypto.crypto_scalarmult`](../../docs/core_catalog/bindings/crypto.lm2#L3738)
 
   NOTE: Do not use the result of this function directly for key exchange.
 
   **Call shape [`crypto_scalarmult`](../../docs/core_catalog/bindings/crypto.lm2#L3738):**
 
   ```lm2
-  crypto\libsodium\crypto_scalarmult(input_q input_n input_p)
+  crypto.libsodium\crypto_scalarmult(input_q input_n input_p)
   ```
 
   <details>
@@ -941,12 +941,12 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_scalarmult_base`](../../docs/core_catalog/bindings/crypto.lm2#L3598)
+- [`crypto.crypto_scalarmult_base`](../../docs/core_catalog/bindings/crypto.lm2#L3598)
 
   **Call shape [`crypto_scalarmult_base`](../../docs/core_catalog/bindings/crypto.lm2#L3598):**
 
   ```lm2
-  crypto\libsodium\crypto_scalarmult_base(input_q input_n)
+  crypto.libsodium\crypto_scalarmult_base(input_q input_n)
   ```
 
   **C implementation:** [crypto_scalarmult.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fcrypto_scalarmult.c&lang=en#line-11)
@@ -959,12 +959,12 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_scalarmult_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7640)
+- [`crypto.crypto_scalarmult_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7640)
 
   **Call shape [`crypto_scalarmult_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7640):**
 
   ```lm2
-  crypto\libsodium\crypto_scalarmult_bytes()
+  crypto.libsodium\crypto_scalarmult_bytes()
   ```
 
   **C implementation:** [crypto_scalarmult.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fcrypto_scalarmult.c&lang=en#line-24)
@@ -977,14 +977,14 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_scalarmult_curve25519`](../../docs/core_catalog/bindings/crypto.lm2#L3746)
+- [`crypto.crypto_scalarmult_curve25519`](../../docs/core_catalog/bindings/crypto.lm2#L3746)
 
   NOTE: Do not use the result of this function directly for key exchange.
 
   **Call shape [`crypto_scalarmult_curve25519`](../../docs/core_catalog/bindings/crypto.lm2#L3746):**
 
   ```lm2
-  crypto\libsodium\crypto_scalarmult_curve25519(input_q input_n input_p)
+  crypto.libsodium\crypto_scalarmult_curve25519(input_q input_n input_p)
   ```
 
   <details>
@@ -1007,12 +1007,12 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_scalarmult_curve25519_base`](../../docs/core_catalog/bindings/crypto.lm2#L3604)
+- [`crypto.crypto_scalarmult_curve25519_base`](../../docs/core_catalog/bindings/crypto.lm2#L3604)
 
   **Call shape [`crypto_scalarmult_curve25519_base`](../../docs/core_catalog/bindings/crypto.lm2#L3604):**
 
   ```lm2
-  crypto\libsodium\crypto_scalarmult_curve25519_base(input_q input_n)
+  crypto.libsodium\crypto_scalarmult_curve25519_base(input_q input_n)
   ```
 
   **C implementation:** [scalarmult_curve25519.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fcurve25519%2Fscalarmult_curve25519.c&lang=en#line-31)
@@ -1025,12 +1025,12 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_scalarmult_curve25519_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7645)
+- [`crypto.crypto_scalarmult_curve25519_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7645)
 
   **Call shape [`crypto_scalarmult_curve25519_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7645):**
 
   ```lm2
-  crypto\libsodium\crypto_scalarmult_curve25519_bytes()
+  crypto.libsodium\crypto_scalarmult_curve25519_bytes()
   ```
 
   **C implementation:** [scalarmult_curve25519.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fcurve25519%2Fscalarmult_curve25519.c&lang=en#line-38)
@@ -1043,12 +1043,12 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_scalarmult_curve25519_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7650)
+- [`crypto.crypto_scalarmult_curve25519_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7650)
 
   **Call shape [`crypto_scalarmult_curve25519_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7650):**
 
   ```lm2
-  crypto\libsodium\crypto_scalarmult_curve25519_scalarbytes()
+  crypto.libsodium\crypto_scalarmult_curve25519_scalarbytes()
   ```
 
   **C implementation:** [scalarmult_curve25519.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fcurve25519%2Fscalarmult_curve25519.c&lang=en#line-44)
@@ -1061,12 +1061,12 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_scalarmult_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6373)
+- [`crypto.crypto_scalarmult_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6373)
 
   **Call shape [`crypto_scalarmult_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6373):**
 
   ```lm2
-  crypto\libsodium\crypto_scalarmult_primitive()
+  crypto.libsodium\crypto_scalarmult_primitive()
   ```
 
   **C implementation:** [crypto_scalarmult.c:5](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fcrypto_scalarmult.c&lang=en#line-5)
@@ -1079,14 +1079,14 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_scalarmult_ristretto255`](../../docs/core_catalog/bindings/crypto.lm2#L3769)
+- [`crypto.crypto_scalarmult_ristretto255`](../../docs/core_catalog/bindings/crypto.lm2#L3769)
 
   NOTE: Do not use the result of this function directly for key exchange.
 
   **Call shape [`crypto_scalarmult_ristretto255`](../../docs/core_catalog/bindings/crypto.lm2#L3769):**
 
   ```lm2
-  crypto\libsodium\crypto_scalarmult_ristretto255(input_q input_n input_p)
+  crypto.libsodium\crypto_scalarmult_ristretto255(input_q input_n input_p)
   ```
 
   <details>
@@ -1109,12 +1109,12 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_scalarmult_ristretto255_base`](../../docs/core_catalog/bindings/crypto.lm2#L3622)
+- [`crypto.crypto_scalarmult_ristretto255_base`](../../docs/core_catalog/bindings/crypto.lm2#L3622)
 
   **Call shape [`crypto_scalarmult_ristretto255_base`](../../docs/core_catalog/bindings/crypto.lm2#L3622):**
 
   ```lm2
-  crypto\libsodium\crypto_scalarmult_ristretto255_base(input_q input_n)
+  crypto.libsodium\crypto_scalarmult_ristretto255_base(input_q input_n)
   ```
 
   **C implementation:** [scalarmult_ristretto255_ref10.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fristretto255%2Fref10%2Fscalarmult_ristretto255_ref10.c&lang=en#line-34)
@@ -1127,12 +1127,12 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_scalarmult_ristretto255_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7665)
+- [`crypto.crypto_scalarmult_ristretto255_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7665)
 
   **Call shape [`crypto_scalarmult_ristretto255_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7665):**
 
   ```lm2
-  crypto\libsodium\crypto_scalarmult_ristretto255_bytes()
+  crypto.libsodium\crypto_scalarmult_ristretto255_bytes()
   ```
 
   **C implementation:** [scalarmult_ristretto255_ref10.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fristretto255%2Fref10%2Fscalarmult_ristretto255_ref10.c&lang=en#line-54)
@@ -1145,12 +1145,12 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_scalarmult_ristretto255_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7670)
+- [`crypto.crypto_scalarmult_ristretto255_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7670)
 
   **Call shape [`crypto_scalarmult_ristretto255_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7670):**
 
   ```lm2
-  crypto\libsodium\crypto_scalarmult_ristretto255_scalarbytes()
+  crypto.libsodium\crypto_scalarmult_ristretto255_scalarbytes()
   ```
 
   **C implementation:** [scalarmult_ristretto255_ref10.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fristretto255%2Fref10%2Fscalarmult_ristretto255_ref10.c&lang=en#line-60)
@@ -1163,12 +1163,12 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_scalarmult_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7675)
+- [`crypto.crypto_scalarmult_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7675)
 
   **Call shape [`crypto_scalarmult_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7675):**
 
   ```lm2
-  crypto\libsodium\crypto_scalarmult_scalarbytes()
+  crypto.libsodium\crypto_scalarmult_scalarbytes()
   ```
 
   **C implementation:** [crypto_scalarmult.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fcrypto_scalarmult.c&lang=en#line-30)
@@ -1181,12 +1181,12 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_x25519`](../../docs/core_catalog/bindings/crypto.lm2#L26281)
+- [`crypto.crypto_x25519`](../../docs/core_catalog/bindings/crypto.lm2#L26281)
 
   **Call shape [`crypto_x25519`](../../docs/core_catalog/bindings/crypto.lm2#L26281):**
 
   ```lm2
-  crypto\monocypher\crypto_x25519(input_raw_shared_secret input_your_secret_key input_their_public_key)
+  crypto.monocypher\crypto_x25519(input_raw_shared_secret input_your_secret_key input_their_public_key)
   ```
 
   **C implementation:** [monocypher.c:1578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=en#line-1578)
@@ -1218,22 +1218,22 @@ The computation uses a local private key and a peer public key; choose group par
               bob[i] := 64 - i
               zero[i] := 0
               i += 1
-          crypto\crypto_x25519_public_key(@alicePublic[0] @alice[0])
-          crypto\crypto_x25519_public_key(@bobPublic[0] @bob[0])
-          crypto\crypto_x25519(@left[0] @alice[0] @bobPublic[0])
-          crypto\crypto_x25519(@right[0] @bob[0] @alicePublic[0])
-          ok :int (crypto\crypto_verify32(@left[0] @right[0]) = 0 && crypto\crypto_verify32(@left[0] @zero[0]) != 0)
-          crypto\crypto_blake2b(@leftKey[0] 32 @left[0] 32)
-          crypto\crypto_blake2b(@rightKey[0] 32 @right[0] 32)
-          if: crypto\crypto_verify32(@leftKey[0] @rightKey[0]) != 0
+          crypto.crypto_x25519_public_key(@alicePublic[0] @alice[0])
+          crypto.crypto_x25519_public_key(@bobPublic[0] @bob[0])
+          crypto.crypto_x25519(@left[0] @alice[0] @bobPublic[0])
+          crypto.crypto_x25519(@right[0] @bob[0] @alicePublic[0])
+          ok :int (crypto.crypto_verify32(@left[0] @right[0]) = 0 && crypto.crypto_verify32(@left[0] @zero[0]) != 0)
+          crypto.crypto_blake2b(@leftKey[0] 32 @left[0] 32)
+          crypto.crypto_blake2b(@rightKey[0] 32 @right[0] 32)
+          if: crypto.crypto_verify32(@leftKey[0] @rightKey[0]) != 0
               ok := 0
-          crypto\crypto_wipe(@alice[0] 32)
-          crypto\crypto_wipe(@bob[0] 32)
-          crypto\crypto_wipe(@left[0] 32)
-          crypto\crypto_wipe(@right[0] 32)
-          crypto\crypto_wipe(@leftKey[0] 32)
-          crypto\crypto_wipe(@rightKey[0] 32)
-          if: ok = 0 || crypto\crypto_verify32(@alice[0] @zero[0]) != 0
+          crypto.crypto_wipe(@alice[0] 32)
+          crypto.crypto_wipe(@bob[0] 32)
+          crypto.crypto_wipe(@left[0] 32)
+          crypto.crypto_wipe(@right[0] 32)
+          crypto.crypto_wipe(@leftKey[0] 32)
+          crypto.crypto_wipe(@rightKey[0] 32)
+          if: ok = 0 || crypto.crypto_verify32(@alice[0] @zero[0]) != 0
               return: 1
           Standard\puts("monocypher-shared-secret: ok")
           return: 0
@@ -1243,12 +1243,12 @@ The computation uses a local private key and a peer public key; choose group par
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-shared-secret.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-shared-secret.lm3&lang=en&ref=main#line-1)
 
-- [`crypto\crypto_x25519_dirty_fast`](../../docs/core_catalog/bindings/crypto.lm2#L26216)
+- [`crypto.crypto_x25519_dirty_fast`](../../docs/core_catalog/bindings/crypto.lm2#L26216)
 
   **Call shape [`crypto_x25519_dirty_fast`](../../docs/core_catalog/bindings/crypto.lm2#L26216):**
 
   ```lm2
-  crypto\monocypher\crypto_x25519_dirty_fast(input_pk input_sk)
+  crypto.monocypher\crypto_x25519_dirty_fast(input_pk input_sk)
   ```
 
   **C implementation:** [monocypher.c:2558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=en#line-2558)
@@ -1261,14 +1261,14 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_x25519_dirty_small`](../../docs/core_catalog/bindings/crypto.lm2#L26223)
+- [`crypto.crypto_x25519_dirty_small`](../../docs/core_catalog/bindings/crypto.lm2#L26223)
 
   "Dirty" versions of x25519_public_key(). Use with crypto_elligator_rev(). Leaks 3 bits of the private key.
 
   **Call shape [`crypto_x25519_dirty_small`](../../docs/core_catalog/bindings/crypto.lm2#L26223):**
 
   ```lm2
-  crypto\monocypher\crypto_x25519_dirty_small(input_pk input_sk)
+  crypto.monocypher\crypto_x25519_dirty_small(input_pk input_sk)
   ```
 
   **C implementation:** [monocypher.c:2477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=en#line-2477)
@@ -1281,14 +1281,14 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_x25519_inverse`](../../docs/core_catalog/bindings/crypto.lm2#L26270)
+- [`crypto.crypto_x25519_inverse`](../../docs/core_catalog/bindings/crypto.lm2#L26270)
 
   scalar "division" Used for OPRF. Be aware that exponential blinding is less secure than Diffie-Hellman key exchange.
 
   **Call shape [`crypto_x25519_inverse`](../../docs/core_catalog/bindings/crypto.lm2#L26270):**
 
   ```lm2
-  crypto\monocypher\crypto_x25519_inverse(input_blind_salt input_private_key input_curve_point)
+  crypto.monocypher\crypto_x25519_inverse(input_blind_salt input_private_key input_curve_point)
   ```
 
   **C implementation:** [monocypher.c:2822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=en#line-2822)
@@ -1301,14 +1301,14 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_x25519_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L26245)
+- [`crypto.crypto_x25519_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L26245)
 
   Key exchange (X-25519) ----------------------
 
   **Call shape [`crypto_x25519_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L26245):**
 
   ```lm2
-  crypto\monocypher\crypto_x25519_public_key(input_public_key input_secret_key)
+  crypto.monocypher\crypto_x25519_public_key(input_public_key input_secret_key)
   ```
 
   <details>
@@ -1329,7 +1329,7 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_dhm_calc_secret`](../../docs/core_catalog/bindings/crypto.lm2#L15354)
+- [`crypto.mbedtls_dhm_calc_secret`](../../docs/core_catalog/bindings/crypto.lm2#L15354)
 
   This function derives and exports the shared secret (G^Y)^X mod `P.`
 
@@ -1339,7 +1339,7 @@ The computation uses a local private key and a peer public key; choose group par
   **Call shape [`mbedtls_dhm_calc_secret`](../../docs/core_catalog/bindings/crypto.lm2#L15354):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_dhm_calc_secret(input_ctx input_output input_output_size input_olen input_f_rng input_p_rng)
+  crypto.mbedtls\mbedtls_dhm_calc_secret(input_ctx input_output input_output_size input_olen input_f_rng input_p_rng)
   ```
 
   <details>
@@ -1366,14 +1366,14 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_dhm_free`](../../docs/core_catalog/bindings/crypto.lm2#L21950)
+- [`crypto.mbedtls_dhm_free`](../../docs/core_catalog/bindings/crypto.lm2#L21950)
 
   This function frees and clears the components of a DHM context.
 
   **Call shape [`mbedtls_dhm_free`](../../docs/core_catalog/bindings/crypto.lm2#L21950):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_dhm_free(input_ctx)
+  crypto.mbedtls\mbedtls_dhm_free(input_ctx)
   ```
 
   <details>
@@ -1393,7 +1393,7 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_dhm_get_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L21241)
+- [`crypto.mbedtls_dhm_get_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L21241)
 
   This function returns the size of the prime modulus in bits.
 
@@ -1403,7 +1403,7 @@ The computation uses a local private key and a peer public key; choose group par
   **Call shape [`mbedtls_dhm_get_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L21241):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_dhm_get_bitlen(input_ctx)
+  crypto.mbedtls\mbedtls_dhm_get_bitlen(input_ctx)
   ```
 
   **C implementation:** [dhm.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdhm.c&lang=en#line-104)
@@ -1416,7 +1416,7 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_dhm_get_len`](../../docs/core_catalog/bindings/crypto.lm2#L21248)
+- [`crypto.mbedtls_dhm_get_len`](../../docs/core_catalog/bindings/crypto.lm2#L21248)
 
   This function returns the size of the prime modulus in bytes.
 
@@ -1426,7 +1426,7 @@ The computation uses a local private key and a peer public key; choose group par
   **Call shape [`mbedtls_dhm_get_len`](../../docs/core_catalog/bindings/crypto.lm2#L21248):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_dhm_get_len(input_ctx)
+  crypto.mbedtls\mbedtls_dhm_get_len(input_ctx)
   ```
 
   <a id="worked-capi_2638bc299427e9e9"></a>
@@ -1435,7 +1435,7 @@ The computation uses a local private key and a peer public key; choose group par
   Compare the result of `mbedtls_dhm_get_len` with a reference value `expected` of the same type.
 
   ```lm2
-  observed :size_t crypto\mbedtls\mbedtls_dhm_get_len(ctx)
+  observed :size_t crypto.mbedtls\mbedtls_dhm_get_len(ctx)
   matches :int (observed = expected)
   ```
 
@@ -1451,7 +1451,7 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_dhm_get_value`](../../docs/core_catalog/bindings/crypto.lm2#L12265)
+- [`crypto.mbedtls_dhm_get_value`](../../docs/core_catalog/bindings/crypto.lm2#L12265)
 
   This function copies a parameter of a DHM key.
 
@@ -1462,7 +1462,7 @@ The computation uses a local private key and a peer public key; choose group par
   **Call shape [`mbedtls_dhm_get_value`](../../docs/core_catalog/bindings/crypto.lm2#L12265):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_dhm_get_value(input_ctx input_param input_dest)
+  crypto.mbedtls\mbedtls_dhm_get_value(input_ctx input_param input_dest)
   ```
 
   **C implementation:** [dhm.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdhm.c&lang=en#line-114)
@@ -1475,14 +1475,14 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_dhm_init`](../../docs/core_catalog/bindings/crypto.lm2#L21956)
+- [`crypto.mbedtls_dhm_init`](../../docs/core_catalog/bindings/crypto.lm2#L21956)
 
   This function initializes the DHM context.
 
   **Call shape [`mbedtls_dhm_init`](../../docs/core_catalog/bindings/crypto.lm2#L21956):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_dhm_init(input_ctx)
+  crypto.mbedtls\mbedtls_dhm_init(input_ctx)
   ```
 
   **C implementation:** [dhm.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdhm.c&lang=en#line-99)
@@ -1495,7 +1495,7 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_dhm_make_params`](../../docs/core_catalog/bindings/crypto.lm2#L15269)
+- [`crypto.mbedtls_dhm_make_params`](../../docs/core_catalog/bindings/crypto.lm2#L15269)
 
   This function generates a DHM key pair and exports its public part together with the DHM parameters in the format used in a TLS ServerKeyExchange handshake message.
 
@@ -1505,7 +1505,7 @@ The computation uses a local private key and a peer public key; choose group par
   **Call shape [`mbedtls_dhm_make_params`](../../docs/core_catalog/bindings/crypto.lm2#L15269):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_dhm_make_params(input_ctx input_x_size input_output input_olen input_f_rng input_p_rng)
+  crypto.mbedtls\mbedtls_dhm_make_params(input_ctx input_x_size input_output input_olen input_f_rng input_p_rng)
   ```
 
   <details>
@@ -1533,7 +1533,7 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_dhm_make_public`](../../docs/core_catalog/bindings/crypto.lm2#L15294)
+- [`crypto.mbedtls_dhm_make_public`](../../docs/core_catalog/bindings/crypto.lm2#L15294)
 
   This function creates a DHM key pair and exports the raw public key in big-endian format.
 
@@ -1543,7 +1543,7 @@ The computation uses a local private key and a peer public key; choose group par
   **Call shape [`mbedtls_dhm_make_public`](../../docs/core_catalog/bindings/crypto.lm2#L15294):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_dhm_make_public(input_ctx input_x_size input_output input_olen input_f_rng input_p_rng)
+  crypto.mbedtls\mbedtls_dhm_make_public(input_ctx input_x_size input_output input_olen input_f_rng input_p_rng)
   ```
 
   <details>
@@ -1566,7 +1566,7 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_dhm_parse_dhm`](../../docs/core_catalog/bindings/crypto.lm2#L15241)
+- [`crypto.mbedtls_dhm_parse_dhm`](../../docs/core_catalog/bindings/crypto.lm2#L15241)
 
   This function parses DHM parameters in PEM or DER format.
 
@@ -1577,7 +1577,7 @@ The computation uses a local private key and a peer public key; choose group par
   **Call shape [`mbedtls_dhm_parse_dhm`](../../docs/core_catalog/bindings/crypto.lm2#L15241):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_dhm_parse_dhm(input_dhm input_dhmin input_dhminlen)
+  crypto.mbedtls\mbedtls_dhm_parse_dhm(input_dhm input_dhmin input_dhminlen)
   ```
 
   <details>
@@ -1597,7 +1597,7 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_dhm_parse_dhmfile`](../../docs/core_catalog/bindings/crypto.lm2#L15208)
+- [`crypto.mbedtls_dhm_parse_dhmfile`](../../docs/core_catalog/bindings/crypto.lm2#L15208)
 
   This function loads and parses DHM parameters from a file.
 
@@ -1608,7 +1608,7 @@ The computation uses a local private key and a peer public key; choose group par
   **Call shape [`mbedtls_dhm_parse_dhmfile`](../../docs/core_catalog/bindings/crypto.lm2#L15208):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_dhm_parse_dhmfile(input_dhm input_path)
+  crypto.mbedtls\mbedtls_dhm_parse_dhmfile(input_dhm input_path)
   ```
 
   <details>
@@ -1628,7 +1628,7 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_dhm_read_params`](../../docs/core_catalog/bindings/crypto.lm2#L15329)
+- [`crypto.mbedtls_dhm_read_params`](../../docs/core_catalog/bindings/crypto.lm2#L15329)
 
   This function parses the DHM parameters in a TLS ServerKeyExchange handshake message (DHM modulus, generator, and public key).
 
@@ -1638,7 +1638,7 @@ The computation uses a local private key and a peer public key; choose group par
   **Call shape [`mbedtls_dhm_read_params`](../../docs/core_catalog/bindings/crypto.lm2#L15329):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_dhm_read_params(input_ctx input_p input_end)
+  crypto.mbedtls\mbedtls_dhm_read_params(input_ctx input_p input_end)
   ```
 
   <details>
@@ -1662,7 +1662,7 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_dhm_read_public`](../../docs/core_catalog/bindings/crypto.lm2#L15226)
+- [`crypto.mbedtls_dhm_read_public`](../../docs/core_catalog/bindings/crypto.lm2#L15226)
 
   This function imports the raw public value of the peer.
 
@@ -1672,7 +1672,7 @@ The computation uses a local private key and a peer public key; choose group par
   **Call shape [`mbedtls_dhm_read_public`](../../docs/core_catalog/bindings/crypto.lm2#L15226):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_dhm_read_public(input_ctx input_input input_ilen)
+  crypto.mbedtls\mbedtls_dhm_read_public(input_ctx input_input input_ilen)
   ```
 
   <details>
@@ -1695,7 +1695,7 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_dhm_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10106)
+- [`crypto.mbedtls_dhm_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10106)
 
   The DMH checkup routine.
 
@@ -1705,7 +1705,7 @@ The computation uses a local private key and a peer public key; choose group par
   **Call shape [`mbedtls_dhm_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10106):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_dhm_self_test(input_verbose)
+  crypto.mbedtls\mbedtls_dhm_self_test(input_verbose)
   ```
 
   <details>
@@ -1725,7 +1725,7 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_dhm_set_group`](../../docs/core_catalog/bindings/crypto.lm2#L15309)
+- [`crypto.mbedtls_dhm_set_group`](../../docs/core_catalog/bindings/crypto.lm2#L15309)
 
   This function sets the prime modulus and generator.
 
@@ -1735,7 +1735,7 @@ The computation uses a local private key and a peer public key; choose group par
   **Call shape [`mbedtls_dhm_set_group`](../../docs/core_catalog/bindings/crypto.lm2#L15309):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_dhm_set_group(input_ctx input_P input_G)
+  crypto.mbedtls\mbedtls_dhm_set_group(input_ctx input_P input_G)
   ```
 
   <details>
@@ -1758,7 +1758,7 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecdh_calc_secret`](../../docs/core_catalog/bindings/crypto.lm2#L15448)
+- [`crypto.mbedtls_ecdh_calc_secret`](../../docs/core_catalog/bindings/crypto.lm2#L15448)
 
   This function derives and exports the shared secret.
 
@@ -1790,7 +1790,7 @@ The computation uses a local private key and a peer public key; choose group par
   **Call shape [`mbedtls_ecdh_calc_secret`](../../docs/core_catalog/bindings/crypto.lm2#L15448):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdh_calc_secret(input_ctx input_olen input_buf input_blen input_f_rng input_p_rng)
+  crypto.mbedtls\mbedtls_ecdh_calc_secret(input_ctx input_olen input_buf input_blen input_f_rng input_p_rng)
   ```
 
   <details>
@@ -1817,7 +1817,7 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_ecdh_can_do`](../../docs/core_catalog/bindings/crypto.lm2#L10273)
+- [`crypto.mbedtls_ecdh_can_do`](../../docs/core_catalog/bindings/crypto.lm2#L10273)
 
   Check whether a given group can be used for ECDH.
 
@@ -1826,7 +1826,7 @@ The computation uses a local private key and a peer public key; choose group par
   **Call shape [`mbedtls_ecdh_can_do`](../../docs/core_catalog/bindings/crypto.lm2#L10273):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdh_can_do(input_gid)
+  crypto.mbedtls\mbedtls_ecdh_can_do(input_gid)
   ```
 
   **C implementation:** [ecdh.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdh.c&lang=en#line-39)
@@ -1839,7 +1839,7 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_ecdh_compute_shared`](../../docs/core_catalog/bindings/crypto.lm2#L16055)
+- [`crypto.mbedtls_ecdh_compute_shared`](../../docs/core_catalog/bindings/crypto.lm2#L16055)
 
   This function computes the shared secret.
 
@@ -1849,7 +1849,7 @@ The computation uses a local private key and a peer public key; choose group par
   **Call shape [`mbedtls_ecdh_compute_shared`](../../docs/core_catalog/bindings/crypto.lm2#L16055):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdh_compute_shared(input_grp input_z input_Q input_d input_f_rng input_p_rng)
+  crypto.mbedtls\mbedtls_ecdh_compute_shared(input_grp input_z input_Q input_d input_f_rng input_p_rng)
   ```
 
   <details>
@@ -1882,14 +1882,14 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_ecdh_enable_restart`](../../docs/core_catalog/bindings/crypto.lm2#L21977)
+- [`crypto.mbedtls_ecdh_enable_restart`](../../docs/core_catalog/bindings/crypto.lm2#L21977)
 
   This function enables restartable EC computations for this context. (Default: disabled.)
 
   **Call shape [`mbedtls_ecdh_enable_restart`](../../docs/core_catalog/bindings/crypto.lm2#L21977):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdh_enable_restart(input_ctx)
+  crypto.mbedtls\mbedtls_ecdh_enable_restart(input_ctx)
   ```
 
   <details>
@@ -1915,7 +1915,7 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_ecdh_free`](../../docs/core_catalog/bindings/crypto.lm2#L21984)
+- [`crypto.mbedtls_ecdh_free`](../../docs/core_catalog/bindings/crypto.lm2#L21984)
 
   This function frees a context.
 
@@ -1942,7 +1942,7 @@ The computation uses a local private key and a peer public key; choose group par
   **Call shape [`mbedtls_ecdh_free`](../../docs/core_catalog/bindings/crypto.lm2#L21984):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdh_free(input_ctx)
+  crypto.mbedtls\mbedtls_ecdh_free(input_ctx)
   ```
 
   <details>
@@ -1962,7 +1962,7 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_ecdh_gen_public`](../../docs/core_catalog/bindings/crypto.lm2#L16076)
+- [`crypto.mbedtls_ecdh_gen_public`](../../docs/core_catalog/bindings/crypto.lm2#L16076)
 
   This function generates an ECDH keypair on an elliptic curve.
 
@@ -1972,7 +1972,7 @@ The computation uses a local private key and a peer public key; choose group par
   **Call shape [`mbedtls_ecdh_gen_public`](../../docs/core_catalog/bindings/crypto.lm2#L16076):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdh_gen_public(input_grp input_d input_Q input_f_rng input_p_rng)
+  crypto.mbedtls\mbedtls_ecdh_gen_public(input_grp input_d input_Q input_f_rng input_p_rng)
   ```
 
   <details>
@@ -2000,7 +2000,7 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_ecdh_get_grp_id`](../../docs/core_catalog/bindings/crypto.lm2#L21968)
+- [`crypto.mbedtls_ecdh_get_grp_id`](../../docs/core_catalog/bindings/crypto.lm2#L21968)
 
   Return the ECP group for provided context.
 
@@ -2009,7 +2009,7 @@ The computation uses a local private key and a peer public key; choose group par
   **Call shape [`mbedtls_ecdh_get_grp_id`](../../docs/core_catalog/bindings/crypto.lm2#L21968):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdh_get_grp_id(input_ctx)
+  crypto.mbedtls\mbedtls_ecdh_get_grp_id(input_ctx)
   ```
 
   <details>
@@ -2031,7 +2031,7 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_ecdh_get_params`](../../docs/core_catalog/bindings/crypto.lm2#L15422)
+- [`crypto.mbedtls_ecdh_get_params`](../../docs/core_catalog/bindings/crypto.lm2#L15422)
 
   This function sets up an ECDH context from an EC key.
 
@@ -2041,7 +2041,7 @@ The computation uses a local private key and a peer public key; choose group par
   **Call shape [`mbedtls_ecdh_get_params`](../../docs/core_catalog/bindings/crypto.lm2#L15422):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdh_get_params(input_ctx input_key input_side)
+  crypto.mbedtls\mbedtls_ecdh_get_params(input_ctx input_key input_side)
   ```
 
   <details>
@@ -2067,7 +2067,7 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_ecdh_init`](../../docs/core_catalog/bindings/crypto.lm2#L21990)
+- [`crypto.mbedtls_ecdh_init`](../../docs/core_catalog/bindings/crypto.lm2#L21990)
 
   This function initializes an ECDH context.
 
@@ -2094,7 +2094,7 @@ The computation uses a local private key and a peer public key; choose group par
   **Call shape [`mbedtls_ecdh_init`](../../docs/core_catalog/bindings/crypto.lm2#L21990):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdh_init(input_ctx)
+  crypto.mbedtls\mbedtls_ecdh_init(input_ctx)
   ```
 
   <details>
@@ -2114,7 +2114,7 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_ecdh_make_params`](../../docs/core_catalog/bindings/crypto.lm2#L15463)
+- [`crypto.mbedtls_ecdh_make_params`](../../docs/core_catalog/bindings/crypto.lm2#L15463)
 
   This function generates an EC key pair and exports its in the format used in a TLS ServerKeyExchange handshake message.
 
@@ -2146,7 +2146,7 @@ The computation uses a local private key and a peer public key; choose group par
   **Call shape [`mbedtls_ecdh_make_params`](../../docs/core_catalog/bindings/crypto.lm2#L15463):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdh_make_params(input_ctx input_olen input_buf input_blen input_f_rng input_p_rng)
+  crypto.mbedtls\mbedtls_ecdh_make_params(input_ctx input_olen input_buf input_blen input_f_rng input_p_rng)
   ```
 
   <details>
@@ -2171,7 +2171,7 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_ecdh_make_public`](../../docs/core_catalog/bindings/crypto.lm2#L15477)
+- [`crypto.mbedtls_ecdh_make_public`](../../docs/core_catalog/bindings/crypto.lm2#L15477)
 
   This function generates a public key and exports it as a TLS ClientKeyExchange payload.
 
@@ -2203,7 +2203,7 @@ The computation uses a local private key and a peer public key; choose group par
   **Call shape [`mbedtls_ecdh_make_public`](../../docs/core_catalog/bindings/crypto.lm2#L15477):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdh_make_public(input_ctx input_olen input_buf input_blen input_f_rng input_p_rng)
+  crypto.mbedtls\mbedtls_ecdh_make_public(input_ctx input_olen input_buf input_blen input_f_rng input_p_rng)
   ```
 
   <details>
@@ -2228,7 +2228,7 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_ecdh_read_params`](../../docs/core_catalog/bindings/crypto.lm2#L15373)
+- [`crypto.mbedtls_ecdh_read_params`](../../docs/core_catalog/bindings/crypto.lm2#L15373)
 
   This function parses the ECDHE parameters in a TLS ServerKeyExchange handshake message.
 
@@ -2258,7 +2258,7 @@ The computation uses a local private key and a peer public key; choose group par
   **Call shape [`mbedtls_ecdh_read_params`](../../docs/core_catalog/bindings/crypto.lm2#L15373):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdh_read_params(input_ctx input_buf input_end)
+  crypto.mbedtls\mbedtls_ecdh_read_params(input_ctx input_buf input_end)
   ```
 
   <details>
@@ -2288,7 +2288,7 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_ecdh_read_public`](../../docs/core_catalog/bindings/crypto.lm2#L15391)
+- [`crypto.mbedtls_ecdh_read_public`](../../docs/core_catalog/bindings/crypto.lm2#L15391)
 
   This function parses and processes the ECDHE payload of a TLS ClientKeyExchange message.
 
@@ -2318,7 +2318,7 @@ The computation uses a local private key and a peer public key; choose group par
   **Call shape [`mbedtls_ecdh_read_public`](../../docs/core_catalog/bindings/crypto.lm2#L15391):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdh_read_public(input_ctx input_buf input_blen)
+  crypto.mbedtls\mbedtls_ecdh_read_public(input_ctx input_buf input_blen)
   ```
 
   <details>
@@ -2344,7 +2344,7 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_ecdh_setup`](../../docs/core_catalog/bindings/crypto.lm2#L15405)
+- [`crypto.mbedtls_ecdh_setup`](../../docs/core_catalog/bindings/crypto.lm2#L15405)
 
   This function sets up the ECDH context with the information given.
 
@@ -2373,7 +2373,7 @@ The computation uses a local private key and a peer public key; choose group par
   **Call shape [`mbedtls_ecdh_setup`](../../docs/core_catalog/bindings/crypto.lm2#L15405):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdh_setup(input_ctx input_grp_id)
+  crypto.mbedtls\mbedtls_ecdh_setup(input_ctx input_grp_id)
   ```
 
   <details>
@@ -2400,7 +2400,7 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\psa_raw_key_agreement`](../../docs/core_catalog/bindings/crypto.lm2#L11768)
+- [`crypto.psa_raw_key_agreement`](../../docs/core_catalog/bindings/crypto.lm2#L11768)
 
   Perform a key agreement and return the raw shared secret.
 
@@ -2424,7 +2424,7 @@ The computation uses a local private key and a peer public key; choose group par
   **Call shape [`psa_raw_key_agreement`](../../docs/core_catalog/bindings/crypto.lm2#L11768):**
 
   ```lm2
-  crypto\mbedtls\psa_raw_key_agreement(input_alg input_private_key input_peer_key input_peer_key_length input_output input_output_size input_output_length)
+  crypto.mbedtls\psa_raw_key_agreement(input_alg input_private_key input_peer_key input_peer_key_length input_output input_output_size input_output_length)
   ```
 
   <details>

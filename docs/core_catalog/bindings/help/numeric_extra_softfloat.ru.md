@@ -9,11 +9,11 @@
 
 ```lm2
 SignedZeros:
-    positive :number\float\softfloat\float32_t
-    negative :number\float\softfloat\float32_t
+    positive :number.float\softfloat\float32_t
+    negative :number.float\softfloat\float32_t
     return: native_bool
     run:
-        return: number\float\softfloat\f32_eq(positive negative)
+        return: number.float\softfloat\f32_eq(positive negative)
 ```
 
 Результат истинен. Знаковый бит различается, но оба значения равны нулю.
@@ -64,7 +64,7 @@ void extF80M_add ( const extFloat80_t * , const extFloat80_t * , extFloat80_t * 
 **Форма вызова [`extF80M_add`](../number.lm2#L14515):**
 
 ```lm2
-number\float\softfloat\extF80M_add(input_arg1 input_arg2 input_arg3)
+number.float\softfloat\extF80M_add(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C — варианты исходников:** [extF80M_add.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_add.c&lang=ru#line-45) · [extF80M_add.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_add.c&lang=ru#line-86)
@@ -94,7 +94,7 @@ void extF80M_div ( const extFloat80_t * , const extFloat80_t * , extFloat80_t * 
 **Форма вызова [`extF80M_div`](../number.lm2#L14522):**
 
 ```lm2
-number\float\softfloat\extF80M_div(input_arg1 input_arg2 input_arg3)
+number.float\softfloat\extF80M_div(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C — варианты исходников:** [extF80M_div.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_div.c&lang=ru#line-47) · [extF80M_div.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_div.c&lang=ru#line-58)
@@ -125,7 +125,7 @@ bool extF80M_eq ( const extFloat80_t * , const extFloat80_t * )
 **Форма вызова [`extF80M_eq`](../number.lm2#L14876):**
 
 ```lm2
-number\float\softfloat\extF80M_eq(input_arg1 input_arg2)
+number.float\softfloat\extF80M_eq(input_arg1 input_arg2)
 ```
 
 **Реализация C — варианты исходников:** [extF80M_eq.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_eq.c&lang=ru#line-46) · [extF80M_eq.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_eq.c&lang=ru#line-55)
@@ -156,7 +156,7 @@ bool extF80M_eq_signaling ( const extFloat80_t * , const extFloat80_t * )
 **Форма вызова [`extF80M_eq_signaling`](../number.lm2#L14882):**
 
 ```lm2
-number\float\softfloat\extF80M_eq_signaling(input_arg1 input_arg2)
+number.float\softfloat\extF80M_eq_signaling(input_arg1 input_arg2)
 ```
 
 **Реализация C — варианты исходников:** [extF80M_eq_signaling.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_eq_signaling.c&lang=ru#line-45) · [extF80M_eq_signaling.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_eq_signaling.c&lang=ru#line-54)
@@ -186,7 +186,7 @@ bool extF80M_isSignalingNaN ( const extFloat80_t * )
 **Форма вызова [`extF80M_isSignalingNaN`](../number.lm2#L14942):**
 
 ```lm2
-number\float\softfloat\extF80M_isSignalingNaN(input_arg1)
+number.float\softfloat\extF80M_isSignalingNaN(input_arg1)
 ```
 
 **Реализация C:** [extF80M_isSignalingNaN.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2F8086-SSE%2FextF80M_isSignalingNaN.c&lang=ru#line-44)
@@ -217,7 +217,7 @@ bool extF80M_le ( const extFloat80_t * , const extFloat80_t * )
 **Форма вызова [`extF80M_le`](../number.lm2#L14888):**
 
 ```lm2
-number\float\softfloat\extF80M_le(input_arg1 input_arg2)
+number.float\softfloat\extF80M_le(input_arg1 input_arg2)
 ```
 
 **Реализация C — варианты исходников:** [extF80M_le.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_le.c&lang=ru#line-45) · [extF80M_le.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_le.c&lang=ru#line-54)
@@ -248,7 +248,7 @@ bool extF80M_le_quiet ( const extFloat80_t * , const extFloat80_t * )
 **Форма вызова [`extF80M_le_quiet`](../number.lm2#L14894):**
 
 ```lm2
-number\float\softfloat\extF80M_le_quiet(input_arg1 input_arg2)
+number.float\softfloat\extF80M_le_quiet(input_arg1 input_arg2)
 ```
 
 **Реализация C — варианты исходников:** [extF80M_le_quiet.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_le_quiet.c&lang=ru#line-46) · [extF80M_le_quiet.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_le_quiet.c&lang=ru#line-55)
@@ -279,7 +279,7 @@ bool extF80M_lt ( const extFloat80_t * , const extFloat80_t * )
 **Форма вызова [`extF80M_lt`](../number.lm2#L14900):**
 
 ```lm2
-number\float\softfloat\extF80M_lt(input_arg1 input_arg2)
+number.float\softfloat\extF80M_lt(input_arg1 input_arg2)
 ```
 
 **Реализация C — варианты исходников:** [extF80M_lt.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_lt.c&lang=ru#line-45) · [extF80M_lt.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_lt.c&lang=ru#line-54)
@@ -310,7 +310,7 @@ bool extF80M_lt_quiet ( const extFloat80_t * , const extFloat80_t * )
 **Форма вызова [`extF80M_lt_quiet`](../number.lm2#L14906):**
 
 ```lm2
-number\float\softfloat\extF80M_lt_quiet(input_arg1 input_arg2)
+number.float\softfloat\extF80M_lt_quiet(input_arg1 input_arg2)
 ```
 
 **Реализация C — варианты исходников:** [extF80M_lt_quiet.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_lt_quiet.c&lang=ru#line-46) · [extF80M_lt_quiet.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_lt_quiet.c&lang=ru#line-55)
@@ -340,7 +340,7 @@ void extF80M_mul ( const extFloat80_t * , const extFloat80_t * , extFloat80_t * 
 **Форма вызова [`extF80M_mul`](../number.lm2#L14529):**
 
 ```lm2
-number\float\softfloat\extF80M_mul(input_arg1 input_arg2 input_arg3)
+number.float\softfloat\extF80M_mul(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C — варианты исходников:** [extF80M_mul.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_mul.c&lang=ru#line-47) · [extF80M_mul.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_mul.c&lang=ru#line-58)
@@ -370,7 +370,7 @@ void extF80M_rem ( const extFloat80_t * , const extFloat80_t * , extFloat80_t * 
 **Форма вызова [`extF80M_rem`](../number.lm2#L14536):**
 
 ```lm2
-number\float\softfloat\extF80M_rem(input_arg1 input_arg2 input_arg3)
+number.float\softfloat\extF80M_rem(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C — варианты исходников:** [extF80M_rem.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_rem.c&lang=ru#line-47) · [extF80M_rem.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_rem.c&lang=ru#line-58)
@@ -401,7 +401,7 @@ void extF80M_roundToInt ( const extFloat80_t * , uint_fast8_t , bool , extFloat8
 **Форма вызова [`extF80M_roundToInt`](../number.lm2#L14633):**
 
 ```lm2
-number\float\softfloat\extF80M_roundToInt(input_arg1 input_arg2 input_arg3 input_arg4)
+number.float\softfloat\extF80M_roundToInt(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **Реализация C — варианты исходников:** [extF80M_roundToInt.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_roundToInt.c&lang=ru#line-47) · [extF80M_roundToInt.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_roundToInt.c&lang=ru#line-62)
@@ -430,7 +430,7 @@ void extF80M_sqrt ( const extFloat80_t * , extFloat80_t * )
 **Форма вызова [`extF80M_sqrt`](../number.lm2#L14554):**
 
 ```lm2
-number\float\softfloat\extF80M_sqrt(input_arg1 input_arg2)
+number.float\softfloat\extF80M_sqrt(input_arg1 input_arg2)
 ```
 
 **Реализация C — варианты исходников:** [extF80M_sqrt.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_sqrt.c&lang=ru#line-46) · [extF80M_sqrt.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_sqrt.c&lang=ru#line-55)
@@ -460,7 +460,7 @@ void extF80M_sub ( const extFloat80_t * , const extFloat80_t * , extFloat80_t * 
 **Форма вызова [`extF80M_sub`](../number.lm2#L14543):**
 
 ```lm2
-number\float\softfloat\extF80M_sub(input_arg1 input_arg2 input_arg3)
+number.float\softfloat\extF80M_sub(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C — варианты исходников:** [extF80M_sub.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_sub.c&lang=ru#line-45) · [extF80M_sub.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_sub.c&lang=ru#line-86)
@@ -489,7 +489,7 @@ void extF80M_to_f128M ( const extFloat80_t * , float128_t * )
 **Форма вызова [`extF80M_to_f128M`](../number.lm2#L14565):**
 
 ```lm2
-number\float\softfloat\extF80M_to_f128M(input_arg1 input_arg2)
+number.float\softfloat\extF80M_to_f128M(input_arg1 input_arg2)
 ```
 
 **Реализация C — варианты исходников:** [extF80M_to_f128M.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_f128M.c&lang=ru#line-46) · [extF80M_to_f128M.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_f128M.c&lang=ru#line-55)
@@ -519,7 +519,7 @@ float16_t extF80M_to_f16 ( const extFloat80_t * )
 **Форма вызова [`extF80M_to_f16`](../number.lm2#L14915):**
 
 ```lm2
-number\float\softfloat\extF80M_to_f16(input_arg1)
+number.float\softfloat\extF80M_to_f16(input_arg1)
 ```
 
 **Реализация C — варианты исходников:** [extF80M_to_f16.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_f16.c&lang=ru#line-46) · [extF80M_to_f16.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_f16.c&lang=ru#line-55)
@@ -549,7 +549,7 @@ float32_t extF80M_to_f32 ( const extFloat80_t * )
 **Форма вызова [`extF80M_to_f32`](../number.lm2#L14924):**
 
 ```lm2
-number\float\softfloat\extF80M_to_f32(input_arg1)
+number.float\softfloat\extF80M_to_f32(input_arg1)
 ```
 
 **Реализация C — варианты исходников:** [extF80M_to_f32.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_f32.c&lang=ru#line-46) · [extF80M_to_f32.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_f32.c&lang=ru#line-55)
@@ -579,7 +579,7 @@ float64_t extF80M_to_f64 ( const extFloat80_t * )
 **Форма вызова [`extF80M_to_f64`](../number.lm2#L14933):**
 
 ```lm2
-number\float\softfloat\extF80M_to_f64(input_arg1)
+number.float\softfloat\extF80M_to_f64(input_arg1)
 ```
 
 **Реализация C — варианты исходников:** [extF80M_to_f64.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_f64.c&lang=ru#line-46) · [extF80M_to_f64.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_f64.c&lang=ru#line-55)
@@ -611,7 +611,7 @@ int_fast32_t extF80M_to_i32 ( const extFloat80_t * , uint_fast8_t , bool )
 **Форма вызова [`extF80M_to_i32`](../number.lm2#L14579):**
 
 ```lm2
-number\float\softfloat\extF80M_to_i32(input_arg1 input_arg2 input_arg3)
+number.float\softfloat\extF80M_to_i32(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C — варианты исходников:** [extF80M_to_i32.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_i32.c&lang=ru#line-47) · [extF80M_to_i32.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_i32.c&lang=ru#line-58)
@@ -642,7 +642,7 @@ int_fast32_t extF80M_to_i32_r_minMag ( const extFloat80_t * , bool )
 **Форма вызова [`extF80M_to_i32_r_minMag`](../number.lm2#L14470):**
 
 ```lm2
-number\float\softfloat\extF80M_to_i32_r_minMag(input_arg1 input_arg2)
+number.float\softfloat\extF80M_to_i32_r_minMag(input_arg1 input_arg2)
 ```
 
 **Реализация C — варианты исходников:** [extF80M_to_i32_r_minMag.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_i32_r_minMag.c&lang=ru#line-46) · [extF80M_to_i32_r_minMag.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_i32_r_minMag.c&lang=ru#line-55)
@@ -674,7 +674,7 @@ int_fast64_t extF80M_to_i64 ( const extFloat80_t * , uint_fast8_t , bool )
 **Форма вызова [`extF80M_to_i64`](../number.lm2#L14592):**
 
 ```lm2
-number\float\softfloat\extF80M_to_i64(input_arg1 input_arg2 input_arg3)
+number.float\softfloat\extF80M_to_i64(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C — варианты исходников:** [extF80M_to_i64.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_i64.c&lang=ru#line-47) · [extF80M_to_i64.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_i64.c&lang=ru#line-58)
@@ -705,7 +705,7 @@ int_fast64_t extF80M_to_i64_r_minMag ( const extFloat80_t * , bool )
 **Форма вызова [`extF80M_to_i64_r_minMag`](../number.lm2#L14481):**
 
 ```lm2
-number\float\softfloat\extF80M_to_i64_r_minMag(input_arg1 input_arg2)
+number.float\softfloat\extF80M_to_i64_r_minMag(input_arg1 input_arg2)
 ```
 
 **Реализация C — варианты исходников:** [extF80M_to_i64_r_minMag.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_i64_r_minMag.c&lang=ru#line-46) · [extF80M_to_i64_r_minMag.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_i64_r_minMag.c&lang=ru#line-55)
@@ -737,7 +737,7 @@ uint_fast32_t extF80M_to_ui32 ( const extFloat80_t * , uint_fast8_t , bool )
 **Форма вызова [`extF80M_to_ui32`](../number.lm2#L14605):**
 
 ```lm2
-number\float\softfloat\extF80M_to_ui32(input_arg1 input_arg2 input_arg3)
+number.float\softfloat\extF80M_to_ui32(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C — варианты исходников:** [extF80M_to_ui32.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_ui32.c&lang=ru#line-47) · [extF80M_to_ui32.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_ui32.c&lang=ru#line-58)
@@ -768,7 +768,7 @@ uint_fast32_t extF80M_to_ui32_r_minMag ( const extFloat80_t * , bool )
 **Форма вызова [`extF80M_to_ui32_r_minMag`](../number.lm2#L14492):**
 
 ```lm2
-number\float\softfloat\extF80M_to_ui32_r_minMag(input_arg1 input_arg2)
+number.float\softfloat\extF80M_to_ui32_r_minMag(input_arg1 input_arg2)
 ```
 
 **Реализация C — варианты исходников:** [extF80M_to_ui32_r_minMag.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_ui32_r_minMag.c&lang=ru#line-46) · [extF80M_to_ui32_r_minMag.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_ui32_r_minMag.c&lang=ru#line-55)
@@ -800,7 +800,7 @@ uint_fast64_t extF80M_to_ui64 ( const extFloat80_t * , uint_fast8_t , bool )
 **Форма вызова [`extF80M_to_ui64`](../number.lm2#L14618):**
 
 ```lm2
-number\float\softfloat\extF80M_to_ui64(input_arg1 input_arg2 input_arg3)
+number.float\softfloat\extF80M_to_ui64(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C — варианты исходников:** [extF80M_to_ui64.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_ui64.c&lang=ru#line-47) · [extF80M_to_ui64.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_ui64.c&lang=ru#line-58)
@@ -831,7 +831,7 @@ uint_fast64_t extF80M_to_ui64_r_minMag ( const extFloat80_t * , bool )
 **Форма вызова [`extF80M_to_ui64_r_minMag`](../number.lm2#L14503):**
 
 ```lm2
-number\float\softfloat\extF80M_to_ui64_r_minMag(input_arg1 input_arg2)
+number.float\softfloat\extF80M_to_ui64_r_minMag(input_arg1 input_arg2)
 ```
 
 **Реализация C — варианты исходников:** [extF80M_to_ui64_r_minMag.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_ui64_r_minMag.c&lang=ru#line-46) · [extF80M_to_ui64_r_minMag.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_ui64_r_minMag.c&lang=ru#line-55)
@@ -862,7 +862,7 @@ extFloat80_t extF80_add ( extFloat80_t , extFloat80_t )
 **Форма вызова [`extF80_add`](../number.lm2#L13032):**
 
 ```lm2
-number\float\softfloat\extF80_add(input_arg1 input_arg2)
+number.float\softfloat\extF80_add(input_arg1 input_arg2)
 ```
 
 <a id="worked-capi_2c57de8a60a96b38"></a>
@@ -872,11 +872,11 @@ number\float\softfloat\extF80_add(input_arg1 input_arg2)
 
 ```lm2
 ReadExtF80Add:
-    inputExtFloat80T1 :number\float\softfloat\extFloat80_t
-    inputExtFloat80T2 :number\float\softfloat\extFloat80_t
-    return: number\float\softfloat\extFloat80_t
+    inputExtFloat80T1 :number.float\softfloat\extFloat80_t
+    inputExtFloat80T2 :number.float\softfloat\extFloat80_t
+    return: number.float\softfloat\extFloat80_t
     run:
-        return: number\float\softfloat\extF80_add(inputExtFloat80T1 inputExtFloat80T2)
+        return: number.float\softfloat\extF80_add(inputExtFloat80T1 inputExtFloat80T2)
 ```
 
 При вызове `run` получим значение типа `extFloat80_t`. Его можно передать следующему методу с таким же типом входа.
@@ -909,7 +909,7 @@ extFloat80_t extF80_div ( extFloat80_t , extFloat80_t )
 **Форма вызова [`extF80_div`](../number.lm2#L13038):**
 
 ```lm2
-number\float\softfloat\extF80_div(input_arg1 input_arg2)
+number.float\softfloat\extF80_div(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [extF80_div.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_div.c&lang=ru#line-44)
@@ -940,7 +940,7 @@ bool extF80_eq ( extFloat80_t , extFloat80_t )
 **Форма вызова [`extF80_eq`](../number.lm2#L13066):**
 
 ```lm2
-number\float\softfloat\extF80_eq(input_arg1 input_arg2)
+number.float\softfloat\extF80_eq(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [extF80_eq.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_eq.c&lang=ru#line-44)
@@ -971,7 +971,7 @@ bool extF80_eq_signaling ( extFloat80_t , extFloat80_t )
 **Форма вызова [`extF80_eq_signaling`](../number.lm2#L13072):**
 
 ```lm2
-number\float\softfloat\extF80_eq_signaling(input_arg1 input_arg2)
+number.float\softfloat\extF80_eq_signaling(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [extF80_eq_signaling.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_eq_signaling.c&lang=ru#line-43)
@@ -1001,7 +1001,7 @@ bool extF80_isSignalingNaN ( extFloat80_t )
 **Форма вызова [`extF80_isSignalingNaN`](../number.lm2#L13141):**
 
 ```lm2
-number\float\softfloat\extF80_isSignalingNaN(input_arg1)
+number.float\softfloat\extF80_isSignalingNaN(input_arg1)
 ```
 
 <a id="worked-capi_e7f3d13c0dab62a7"></a>
@@ -1011,7 +1011,7 @@ number\float\softfloat\extF80_isSignalingNaN(input_arg1)
 
 ```lm2
 matches :int 0
-flag :native_bool number\float\softfloat\extF80_isSignalingNaN(inputExtFloat80T1)
+flag :native_bool number.float\softfloat\extF80_isSignalingNaN(inputExtFloat80T1)
 if: flag
     matches += 1
 ```
@@ -1046,7 +1046,7 @@ bool extF80_le ( extFloat80_t , extFloat80_t )
 **Форма вызова [`extF80_le`](../number.lm2#L13078):**
 
 ```lm2
-number\float\softfloat\extF80_le(input_arg1 input_arg2)
+number.float\softfloat\extF80_le(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [extF80_le.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_le.c&lang=ru#line-44)
@@ -1077,7 +1077,7 @@ bool extF80_le_quiet ( extFloat80_t , extFloat80_t )
 **Форма вызова [`extF80_le_quiet`](../number.lm2#L13084):**
 
 ```lm2
-number\float\softfloat\extF80_le_quiet(input_arg1 input_arg2)
+number.float\softfloat\extF80_le_quiet(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [extF80_le_quiet.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_le_quiet.c&lang=ru#line-44)
@@ -1108,7 +1108,7 @@ bool extF80_lt ( extFloat80_t , extFloat80_t )
 **Форма вызова [`extF80_lt`](../number.lm2#L13090):**
 
 ```lm2
-number\float\softfloat\extF80_lt(input_arg1 input_arg2)
+number.float\softfloat\extF80_lt(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [extF80_lt.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_lt.c&lang=ru#line-44)
@@ -1139,7 +1139,7 @@ bool extF80_lt_quiet ( extFloat80_t , extFloat80_t )
 **Форма вызова [`extF80_lt_quiet`](../number.lm2#L13096):**
 
 ```lm2
-number\float\softfloat\extF80_lt_quiet(input_arg1 input_arg2)
+number.float\softfloat\extF80_lt_quiet(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [extF80_lt_quiet.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_lt_quiet.c&lang=ru#line-44)
@@ -1170,7 +1170,7 @@ extFloat80_t extF80_mul ( extFloat80_t , extFloat80_t )
 **Форма вызова [`extF80_mul`](../number.lm2#L13044):**
 
 ```lm2
-number\float\softfloat\extF80_mul(input_arg1 input_arg2)
+number.float\softfloat\extF80_mul(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [extF80_mul.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_mul.c&lang=ru#line-44)
@@ -1201,7 +1201,7 @@ extFloat80_t extF80_rem ( extFloat80_t , extFloat80_t )
 **Форма вызова [`extF80_rem`](../number.lm2#L13050):**
 
 ```lm2
-number\float\softfloat\extF80_rem(input_arg1 input_arg2)
+number.float\softfloat\extF80_rem(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [extF80_rem.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_rem.c&lang=ru#line-44)
@@ -1233,7 +1233,7 @@ extFloat80_t extF80_roundToInt ( extFloat80_t , uint_fast8_t , bool )
 **Форма вызова [`extF80_roundToInt`](../number.lm2#L13852):**
 
 ```lm2
-number\float\softfloat\extF80_roundToInt(input_arg1 input_arg2 input_arg3)
+number.float\softfloat\extF80_roundToInt(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [extF80_roundToInt.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_roundToInt.c&lang=ru#line-45)
@@ -1263,7 +1263,7 @@ extFloat80_t extF80_sqrt ( extFloat80_t )
 **Форма вызова [`extF80_sqrt`](../number.lm2#L13022):**
 
 ```lm2
-number\float\softfloat\extF80_sqrt(input_arg1)
+number.float\softfloat\extF80_sqrt(input_arg1)
 ```
 
 **Реализация C:** [extF80_sqrt.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_sqrt.c&lang=ru#line-44)
@@ -1294,7 +1294,7 @@ extFloat80_t extF80_sub ( extFloat80_t , extFloat80_t )
 **Форма вызова [`extF80_sub`](../number.lm2#L13056):**
 
 ```lm2
-number\float\softfloat\extF80_sub(input_arg1 input_arg2)
+number.float\softfloat\extF80_sub(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [extF80_sub.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_sub.c&lang=ru#line-43)
@@ -1324,7 +1324,7 @@ float128_t extF80_to_f128 ( extFloat80_t )
 **Форма вызова [`extF80_to_f128`](../number.lm2#L13105):**
 
 ```lm2
-number\float\softfloat\extF80_to_f128(input_arg1)
+number.float\softfloat\extF80_to_f128(input_arg1)
 ```
 
 **Реализация C:** [extF80_to_f128.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_to_f128.c&lang=ru#line-44)
@@ -1354,7 +1354,7 @@ float16_t extF80_to_f16 ( extFloat80_t )
 **Форма вызова [`extF80_to_f16`](../number.lm2#L13114):**
 
 ```lm2
-number\float\softfloat\extF80_to_f16(input_arg1)
+number.float\softfloat\extF80_to_f16(input_arg1)
 ```
 
 <a id="worked-capi_ee6225fb6690d562"></a>
@@ -1364,10 +1364,10 @@ number\float\softfloat\extF80_to_f16(input_arg1)
 
 ```lm2
 ReadExtF80ToF16:
-    inputExtFloat80T1 :number\float\softfloat\extFloat80_t
-    return: number\float\softfloat\float16_t
+    inputExtFloat80T1 :number.float\softfloat\extFloat80_t
+    return: number.float\softfloat\float16_t
     run:
-        return: number\float\softfloat\extF80_to_f16(inputExtFloat80T1)
+        return: number.float\softfloat\extF80_to_f16(inputExtFloat80T1)
 ```
 
 При вызове `run` получим значение типа `float16_t`. Его можно передать следующему методу с таким же типом входа.
@@ -1399,7 +1399,7 @@ float32_t extF80_to_f32 ( extFloat80_t )
 **Форма вызова [`extF80_to_f32`](../number.lm2#L13123):**
 
 ```lm2
-number\float\softfloat\extF80_to_f32(input_arg1)
+number.float\softfloat\extF80_to_f32(input_arg1)
 ```
 
 **Реализация C:** [extF80_to_f32.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_to_f32.c&lang=ru#line-44)
@@ -1429,7 +1429,7 @@ float64_t extF80_to_f64 ( extFloat80_t )
 **Форма вызова [`extF80_to_f64`](../number.lm2#L13132):**
 
 ```lm2
-number\float\softfloat\extF80_to_f64(input_arg1)
+number.float\softfloat\extF80_to_f64(input_arg1)
 ```
 
 **Реализация C:** [extF80_to_f64.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_to_f64.c&lang=ru#line-44)
@@ -1461,7 +1461,7 @@ int_fast32_t extF80_to_i32 ( extFloat80_t , uint_fast8_t , bool )
 **Форма вызова [`extF80_to_i32`](../number.lm2#L13865):**
 
 ```lm2
-number\float\softfloat\extF80_to_i32(input_arg1 input_arg2 input_arg3)
+number.float\softfloat\extF80_to_i32(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [extF80_to_i32.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_to_i32.c&lang=ru#line-45)
@@ -1492,7 +1492,7 @@ int_fast32_t extF80_to_i32_r_minMag ( extFloat80_t , bool )
 **Форма вызова [`extF80_to_i32_r_minMag`](../number.lm2#L13805):**
 
 ```lm2
-number\float\softfloat\extF80_to_i32_r_minMag(input_arg1 input_arg2)
+number.float\softfloat\extF80_to_i32_r_minMag(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [extF80_to_i32_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_to_i32_r_minMag.c&lang=ru#line-44)
@@ -1524,7 +1524,7 @@ int_fast64_t extF80_to_i64 ( extFloat80_t , uint_fast8_t , bool )
 **Форма вызова [`extF80_to_i64`](../number.lm2#L13878):**
 
 ```lm2
-number\float\softfloat\extF80_to_i64(input_arg1 input_arg2 input_arg3)
+number.float\softfloat\extF80_to_i64(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [extF80_to_i64.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_to_i64.c&lang=ru#line-45)
@@ -1555,7 +1555,7 @@ int_fast64_t extF80_to_i64_r_minMag ( extFloat80_t , bool )
 **Форма вызова [`extF80_to_i64_r_minMag`](../number.lm2#L13816):**
 
 ```lm2
-number\float\softfloat\extF80_to_i64_r_minMag(input_arg1 input_arg2)
+number.float\softfloat\extF80_to_i64_r_minMag(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [extF80_to_i64_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_to_i64_r_minMag.c&lang=ru#line-44)
@@ -1587,7 +1587,7 @@ uint_fast32_t extF80_to_ui32 ( extFloat80_t , uint_fast8_t , bool )
 **Форма вызова [`extF80_to_ui32`](../number.lm2#L13891):**
 
 ```lm2
-number\float\softfloat\extF80_to_ui32(input_arg1 input_arg2 input_arg3)
+number.float\softfloat\extF80_to_ui32(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [extF80_to_ui32.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_to_ui32.c&lang=ru#line-45)
@@ -1618,7 +1618,7 @@ uint_fast32_t extF80_to_ui32_r_minMag ( extFloat80_t , bool )
 **Форма вызова [`extF80_to_ui32_r_minMag`](../number.lm2#L13827):**
 
 ```lm2
-number\float\softfloat\extF80_to_ui32_r_minMag(input_arg1 input_arg2)
+number.float\softfloat\extF80_to_ui32_r_minMag(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [extF80_to_ui32_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_to_ui32_r_minMag.c&lang=ru#line-44)
@@ -1650,7 +1650,7 @@ uint_fast64_t extF80_to_ui64 ( extFloat80_t , uint_fast8_t , bool )
 **Форма вызова [`extF80_to_ui64`](../number.lm2#L13904):**
 
 ```lm2
-number\float\softfloat\extF80_to_ui64(input_arg1 input_arg2 input_arg3)
+number.float\softfloat\extF80_to_ui64(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [extF80_to_ui64.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_to_ui64.c&lang=ru#line-45)
@@ -1681,7 +1681,7 @@ uint_fast64_t extF80_to_ui64_r_minMag ( extFloat80_t , bool )
 **Форма вызова [`extF80_to_ui64_r_minMag`](../number.lm2#L13838):**
 
 ```lm2
-number\float\softfloat\extF80_to_ui64_r_minMag(input_arg1 input_arg2)
+number.float\softfloat\extF80_to_ui64_r_minMag(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [extF80_to_ui64_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_to_ui64_r_minMag.c&lang=ru#line-44)
@@ -1711,7 +1711,7 @@ void f128M_add ( const float128_t * , const float128_t * , float128_t * )
 **Форма вызова [`f128M_add`](../number.lm2#L14703):**
 
 ```lm2
-number\float\softfloat\f128M_add(input_arg1 input_arg2 input_arg3)
+number.float\softfloat\f128M_add(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C — варианты исходников:** [f128M_add.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_add.c&lang=ru#line-46) · [f128M_add.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_add.c&lang=ru#line-84)
@@ -1741,7 +1741,7 @@ void f128M_div ( const float128_t * , const float128_t * , float128_t * )
 **Форма вызова [`f128M_div`](../number.lm2#L14710):**
 
 ```lm2
-number\float\softfloat\f128M_div(input_arg1 input_arg2 input_arg3)
+number.float\softfloat\f128M_div(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C — варианты исходников:** [f128M_div.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_div.c&lang=ru#line-47) · [f128M_div.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_div.c&lang=ru#line-57)
@@ -1772,7 +1772,7 @@ bool f128M_eq ( const float128_t * , const float128_t * )
 **Форма вызова [`f128M_eq`](../number.lm2#L14953):**
 
 ```lm2
-number\float\softfloat\f128M_eq(input_arg1 input_arg2)
+number.float\softfloat\f128M_eq(input_arg1 input_arg2)
 ```
 
 **Реализация C — варианты исходников:** [f128M_eq.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_eq.c&lang=ru#line-46) · [f128M_eq.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_eq.c&lang=ru#line-55)
@@ -1803,7 +1803,7 @@ bool f128M_eq_signaling ( const float128_t * , const float128_t * )
 **Форма вызова [`f128M_eq_signaling`](../number.lm2#L14959):**
 
 ```lm2
-number\float\softfloat\f128M_eq_signaling(input_arg1 input_arg2)
+number.float\softfloat\f128M_eq_signaling(input_arg1 input_arg2)
 ```
 
 **Реализация C — варианты исходников:** [f128M_eq_signaling.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_eq_signaling.c&lang=ru#line-46) · [f128M_eq_signaling.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_eq_signaling.c&lang=ru#line-55)
@@ -1833,7 +1833,7 @@ bool f128M_isSignalingNaN ( const float128_t * )
 **Форма вызова [`f128M_isSignalingNaN`](../number.lm2#L15019):**
 
 ```lm2
-number\float\softfloat\f128M_isSignalingNaN(input_arg1)
+number.float\softfloat\f128M_isSignalingNaN(input_arg1)
 ```
 
 **Реализация C:** [f128M_isSignalingNaN.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2F8086-SSE%2Ff128M_isSignalingNaN.c&lang=ru#line-45)
@@ -1864,7 +1864,7 @@ bool f128M_le ( const float128_t * , const float128_t * )
 **Форма вызова [`f128M_le`](../number.lm2#L14965):**
 
 ```lm2
-number\float\softfloat\f128M_le(input_arg1 input_arg2)
+number.float\softfloat\f128M_le(input_arg1 input_arg2)
 ```
 
 **Реализация C — варианты исходников:** [f128M_le.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_le.c&lang=ru#line-45) · [f128M_le.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_le.c&lang=ru#line-54)
@@ -1895,7 +1895,7 @@ bool f128M_le_quiet ( const float128_t * , const float128_t * )
 **Форма вызова [`f128M_le_quiet`](../number.lm2#L14971):**
 
 ```lm2
-number\float\softfloat\f128M_le_quiet(input_arg1 input_arg2)
+number.float\softfloat\f128M_le_quiet(input_arg1 input_arg2)
 ```
 
 **Реализация C — варианты исходников:** [f128M_le_quiet.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_le_quiet.c&lang=ru#line-46) · [f128M_le_quiet.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_le_quiet.c&lang=ru#line-55)
@@ -1926,7 +1926,7 @@ bool f128M_lt ( const float128_t * , const float128_t * )
 **Форма вызова [`f128M_lt`](../number.lm2#L14977):**
 
 ```lm2
-number\float\softfloat\f128M_lt(input_arg1 input_arg2)
+number.float\softfloat\f128M_lt(input_arg1 input_arg2)
 ```
 
 **Реализация C — варианты исходников:** [f128M_lt.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_lt.c&lang=ru#line-45) · [f128M_lt.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_lt.c&lang=ru#line-54)
@@ -1957,7 +1957,7 @@ bool f128M_lt_quiet ( const float128_t * , const float128_t * )
 **Форма вызова [`f128M_lt_quiet`](../number.lm2#L14983):**
 
 ```lm2
-number\float\softfloat\f128M_lt_quiet(input_arg1 input_arg2)
+number.float\softfloat\f128M_lt_quiet(input_arg1 input_arg2)
 ```
 
 **Реализация C — варианты исходников:** [f128M_lt_quiet.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_lt_quiet.c&lang=ru#line-46) · [f128M_lt_quiet.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_lt_quiet.c&lang=ru#line-55)
@@ -1987,7 +1987,7 @@ void f128M_mul ( const float128_t * , const float128_t * , float128_t * )
 **Форма вызова [`f128M_mul`](../number.lm2#L14717):**
 
 ```lm2
-number\float\softfloat\f128M_mul(input_arg1 input_arg2 input_arg3)
+number.float\softfloat\f128M_mul(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C — варианты исходников:** [f128M_mul.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_mul.c&lang=ru#line-47) · [f128M_mul.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_mul.c&lang=ru#line-57)
@@ -2018,7 +2018,7 @@ void f128M_mulAdd ( const float128_t * , const float128_t * , const float128_t *
 **Форма вызова [`f128M_mulAdd`](../number.lm2#L14691):**
 
 ```lm2
-number\float\softfloat\f128M_mulAdd(input_arg1 input_arg2 input_arg3 input_arg4)
+number.float\softfloat\f128M_mulAdd(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **Реализация C — варианты исходников:** [f128M_mulAdd.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_mulAdd.c&lang=ru#line-45) · [f128M_mulAdd.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_mulAdd.c&lang=ru#line-73)
@@ -2048,7 +2048,7 @@ void f128M_rem ( const float128_t * , const float128_t * , float128_t * )
 **Форма вызова [`f128M_rem`](../number.lm2#L14724):**
 
 ```lm2
-number\float\softfloat\f128M_rem(input_arg1 input_arg2 input_arg3)
+number.float\softfloat\f128M_rem(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C — варианты исходников:** [f128M_rem.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_rem.c&lang=ru#line-47) · [f128M_rem.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_rem.c&lang=ru#line-57)
@@ -2079,7 +2079,7 @@ void f128M_roundToInt ( const float128_t * , uint_fast8_t , bool , float128_t * 
 **Форма вызова [`f128M_roundToInt`](../number.lm2#L14821):**
 
 ```lm2
-number\float\softfloat\f128M_roundToInt(input_arg1 input_arg2 input_arg3 input_arg4)
+number.float\softfloat\f128M_roundToInt(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **Реализация C — варианты исходников:** [f128M_roundToInt.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_roundToInt.c&lang=ru#line-47) · [f128M_roundToInt.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_roundToInt.c&lang=ru#line-62)
@@ -2108,7 +2108,7 @@ void f128M_sqrt ( const float128_t * , float128_t * )
 **Форма вызова [`f128M_sqrt`](../number.lm2#L14753):**
 
 ```lm2
-number\float\softfloat\f128M_sqrt(input_arg1 input_arg2)
+number.float\softfloat\f128M_sqrt(input_arg1 input_arg2)
 ```
 
 **Реализация C — варианты исходников:** [f128M_sqrt.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_sqrt.c&lang=ru#line-46) · [f128M_sqrt.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_sqrt.c&lang=ru#line-55)
@@ -2138,7 +2138,7 @@ void f128M_sub ( const float128_t * , const float128_t * , float128_t * )
 **Форма вызова [`f128M_sub`](../number.lm2#L14731):**
 
 ```lm2
-number\float\softfloat\f128M_sub(input_arg1 input_arg2 input_arg3)
+number.float\softfloat\f128M_sub(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C — варианты исходников:** [f128M_sub.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_sub.c&lang=ru#line-46) · [f128M_sub.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_sub.c&lang=ru#line-84)
@@ -2167,7 +2167,7 @@ void f128M_to_extF80M ( const float128_t * , extFloat80_t * )
 **Форма вызова [`f128M_to_extF80M`](../number.lm2#L14742):**
 
 ```lm2
-number\float\softfloat\f128M_to_extF80M(input_arg1 input_arg2)
+number.float\softfloat\f128M_to_extF80M(input_arg1 input_arg2)
 ```
 
 **Реализация C — варианты исходников:** [f128M_to_extF80M.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_extF80M.c&lang=ru#line-46) · [f128M_to_extF80M.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_extF80M.c&lang=ru#line-55)
@@ -2197,7 +2197,7 @@ float16_t f128M_to_f16 ( const float128_t * )
 **Форма вызова [`f128M_to_f16`](../number.lm2#L14992):**
 
 ```lm2
-number\float\softfloat\f128M_to_f16(input_arg1)
+number.float\softfloat\f128M_to_f16(input_arg1)
 ```
 
 **Реализация C — варианты исходников:** [f128M_to_f16.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_f16.c&lang=ru#line-46) · [f128M_to_f16.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_f16.c&lang=ru#line-55)
@@ -2227,7 +2227,7 @@ float32_t f128M_to_f32 ( const float128_t * )
 **Форма вызова [`f128M_to_f32`](../number.lm2#L15001):**
 
 ```lm2
-number\float\softfloat\f128M_to_f32(input_arg1)
+number.float\softfloat\f128M_to_f32(input_arg1)
 ```
 
 **Реализация C — варианты исходников:** [f128M_to_f32.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_f32.c&lang=ru#line-46) · [f128M_to_f32.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_f32.c&lang=ru#line-55)
@@ -2257,7 +2257,7 @@ float64_t f128M_to_f64 ( const float128_t * )
 **Форма вызова [`f128M_to_f64`](../number.lm2#L15010):**
 
 ```lm2
-number\float\softfloat\f128M_to_f64(input_arg1)
+number.float\softfloat\f128M_to_f64(input_arg1)
 ```
 
 **Реализация C — варианты исходников:** [f128M_to_f64.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_f64.c&lang=ru#line-46) · [f128M_to_f64.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_f64.c&lang=ru#line-55)
@@ -2289,7 +2289,7 @@ int_fast32_t f128M_to_i32 ( const float128_t * , uint_fast8_t , bool )
 **Форма вызова [`f128M_to_i32`](../number.lm2#L14767):**
 
 ```lm2
-number\float\softfloat\f128M_to_i32(input_arg1 input_arg2 input_arg3)
+number.float\softfloat\f128M_to_i32(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C — варианты исходников:** [f128M_to_i32.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_i32.c&lang=ru#line-47) · [f128M_to_i32.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_i32.c&lang=ru#line-57)
@@ -2320,7 +2320,7 @@ int_fast32_t f128M_to_i32_r_minMag ( const float128_t * , bool )
 **Форма вызова [`f128M_to_i32_r_minMag`](../number.lm2#L14645):**
 
 ```lm2
-number\float\softfloat\f128M_to_i32_r_minMag(input_arg1 input_arg2)
+number.float\softfloat\f128M_to_i32_r_minMag(input_arg1 input_arg2)
 ```
 
 **Реализация C — варианты исходников:** [f128M_to_i32_r_minMag.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_i32_r_minMag.c&lang=ru#line-46) · [f128M_to_i32_r_minMag.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_i32_r_minMag.c&lang=ru#line-55)
@@ -2352,7 +2352,7 @@ int_fast64_t f128M_to_i64 ( const float128_t * , uint_fast8_t , bool )
 **Форма вызова [`f128M_to_i64`](../number.lm2#L14780):**
 
 ```lm2
-number\float\softfloat\f128M_to_i64(input_arg1 input_arg2 input_arg3)
+number.float\softfloat\f128M_to_i64(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C — варианты исходников:** [f128M_to_i64.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_i64.c&lang=ru#line-47) · [f128M_to_i64.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_i64.c&lang=ru#line-57)
@@ -2383,7 +2383,7 @@ int_fast64_t f128M_to_i64_r_minMag ( const float128_t * , bool )
 **Форма вызова [`f128M_to_i64_r_minMag`](../number.lm2#L14656):**
 
 ```lm2
-number\float\softfloat\f128M_to_i64_r_minMag(input_arg1 input_arg2)
+number.float\softfloat\f128M_to_i64_r_minMag(input_arg1 input_arg2)
 ```
 
 **Реализация C — варианты исходников:** [f128M_to_i64_r_minMag.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_i64_r_minMag.c&lang=ru#line-46) · [f128M_to_i64_r_minMag.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_i64_r_minMag.c&lang=ru#line-55)
@@ -2415,7 +2415,7 @@ uint_fast32_t f128M_to_ui32 ( const float128_t * , uint_fast8_t , bool )
 **Форма вызова [`f128M_to_ui32`](../number.lm2#L14793):**
 
 ```lm2
-number\float\softfloat\f128M_to_ui32(input_arg1 input_arg2 input_arg3)
+number.float\softfloat\f128M_to_ui32(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C — варианты исходников:** [f128M_to_ui32.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_ui32.c&lang=ru#line-47) · [f128M_to_ui32.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_ui32.c&lang=ru#line-57)
@@ -2446,7 +2446,7 @@ uint_fast32_t f128M_to_ui32_r_minMag ( const float128_t * , bool )
 **Форма вызова [`f128M_to_ui32_r_minMag`](../number.lm2#L14667):**
 
 ```lm2
-number\float\softfloat\f128M_to_ui32_r_minMag(input_arg1 input_arg2)
+number.float\softfloat\f128M_to_ui32_r_minMag(input_arg1 input_arg2)
 ```
 
 **Реализация C — варианты исходников:** [f128M_to_ui32_r_minMag.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_ui32_r_minMag.c&lang=ru#line-46) · [f128M_to_ui32_r_minMag.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_ui32_r_minMag.c&lang=ru#line-55)
@@ -2478,7 +2478,7 @@ uint_fast64_t f128M_to_ui64 ( const float128_t * , uint_fast8_t , bool )
 **Форма вызова [`f128M_to_ui64`](../number.lm2#L14806):**
 
 ```lm2
-number\float\softfloat\f128M_to_ui64(input_arg1 input_arg2 input_arg3)
+number.float\softfloat\f128M_to_ui64(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C — варианты исходников:** [f128M_to_ui64.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_ui64.c&lang=ru#line-47) · [f128M_to_ui64.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_ui64.c&lang=ru#line-57)
@@ -2509,7 +2509,7 @@ uint_fast64_t f128M_to_ui64_r_minMag ( const float128_t * , bool )
 **Форма вызова [`f128M_to_ui64_r_minMag`](../number.lm2#L14678):**
 
 ```lm2
-number\float\softfloat\f128M_to_ui64_r_minMag(input_arg1 input_arg2)
+number.float\softfloat\f128M_to_ui64_r_minMag(input_arg1 input_arg2)
 ```
 
 **Реализация C — варианты исходников:** [f128M_to_ui64_r_minMag.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_ui64_r_minMag.c&lang=ru#line-46) · [f128M_to_ui64_r_minMag.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_ui64_r_minMag.c&lang=ru#line-55)
@@ -2540,7 +2540,7 @@ float128_t f128_add ( float128_t , float128_t )
 **Форма вызова [`f128_add`](../number.lm2#L13161):**
 
 ```lm2
-number\float\softfloat\f128_add(input_arg1 input_arg2)
+number.float\softfloat\f128_add(input_arg1 input_arg2)
 ```
 
 <a id="worked-capi_e70e656bfc1fd2cc"></a>
@@ -2550,11 +2550,11 @@ number\float\softfloat\f128_add(input_arg1 input_arg2)
 
 ```lm2
 ReadF128Add:
-    inputFloat128T1 :number\float\softfloat\float128_t
-    inputFloat128T2 :number\float\softfloat\float128_t
-    return: number\float\softfloat\float128_t
+    inputFloat128T1 :number.float\softfloat\float128_t
+    inputFloat128T2 :number.float\softfloat\float128_t
+    return: number.float\softfloat\float128_t
     run:
-        return: number\float\softfloat\f128_add(inputFloat128T1 inputFloat128T2)
+        return: number.float\softfloat\f128_add(inputFloat128T1 inputFloat128T2)
 ```
 
 При вызове `run` получим значение типа `float128_t`. Его можно передать следующему методу с таким же типом входа.
@@ -2587,7 +2587,7 @@ float128_t f128_div ( float128_t , float128_t )
 **Форма вызова [`f128_div`](../number.lm2#L13167):**
 
 ```lm2
-number\float\softfloat\f128_div(input_arg1 input_arg2)
+number.float\softfloat\f128_div(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f128_div.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_div.c&lang=ru#line-44)
@@ -2618,7 +2618,7 @@ bool f128_eq ( float128_t , float128_t )
 **Форма вызова [`f128_eq`](../number.lm2#L13206):**
 
 ```lm2
-number\float\softfloat\f128_eq(input_arg1 input_arg2)
+number.float\softfloat\f128_eq(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f128_eq.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_eq.c&lang=ru#line-44)
@@ -2649,7 +2649,7 @@ bool f128_eq_signaling ( float128_t , float128_t )
 **Форма вызова [`f128_eq_signaling`](../number.lm2#L13212):**
 
 ```lm2
-number\float\softfloat\f128_eq_signaling(input_arg1 input_arg2)
+number.float\softfloat\f128_eq_signaling(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f128_eq_signaling.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_eq_signaling.c&lang=ru#line-43)
@@ -2679,7 +2679,7 @@ bool f128_isSignalingNaN ( float128_t )
 **Форма вызова [`f128_isSignalingNaN`](../number.lm2#L13281):**
 
 ```lm2
-number\float\softfloat\f128_isSignalingNaN(input_arg1)
+number.float\softfloat\f128_isSignalingNaN(input_arg1)
 ```
 
 <a id="worked-capi_28cd63699e3b2710"></a>
@@ -2689,7 +2689,7 @@ number\float\softfloat\f128_isSignalingNaN(input_arg1)
 
 ```lm2
 matches :int 0
-flag :native_bool number\float\softfloat\f128_isSignalingNaN(inputFloat128T1)
+flag :native_bool number.float\softfloat\f128_isSignalingNaN(inputFloat128T1)
 if: flag
     matches += 1
 ```
@@ -2724,7 +2724,7 @@ bool f128_le ( float128_t , float128_t )
 **Форма вызова [`f128_le`](../number.lm2#L13218):**
 
 ```lm2
-number\float\softfloat\f128_le(input_arg1 input_arg2)
+number.float\softfloat\f128_le(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f128_le.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_le.c&lang=ru#line-43)
@@ -2755,7 +2755,7 @@ bool f128_le_quiet ( float128_t , float128_t )
 **Форма вызова [`f128_le_quiet`](../number.lm2#L13224):**
 
 ```lm2
-number\float\softfloat\f128_le_quiet(input_arg1 input_arg2)
+number.float\softfloat\f128_le_quiet(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f128_le_quiet.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_le_quiet.c&lang=ru#line-44)
@@ -2786,7 +2786,7 @@ bool f128_lt ( float128_t , float128_t )
 **Форма вызова [`f128_lt`](../number.lm2#L13230):**
 
 ```lm2
-number\float\softfloat\f128_lt(input_arg1 input_arg2)
+number.float\softfloat\f128_lt(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f128_lt.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_lt.c&lang=ru#line-43)
@@ -2817,7 +2817,7 @@ bool f128_lt_quiet ( float128_t , float128_t )
 **Форма вызова [`f128_lt_quiet`](../number.lm2#L13236):**
 
 ```lm2
-number\float\softfloat\f128_lt_quiet(input_arg1 input_arg2)
+number.float\softfloat\f128_lt_quiet(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f128_lt_quiet.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_lt_quiet.c&lang=ru#line-44)
@@ -2848,7 +2848,7 @@ float128_t f128_mul ( float128_t , float128_t )
 **Форма вызова [`f128_mul`](../number.lm2#L13173):**
 
 ```lm2
-number\float\softfloat\f128_mul(input_arg1 input_arg2)
+number.float\softfloat\f128_mul(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f128_mul.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_mul.c&lang=ru#line-44)
@@ -2880,7 +2880,7 @@ float128_t f128_mulAdd ( float128_t , float128_t , float128_t )
 **Форма вызова [`f128_mulAdd`](../number.lm2#L13196):**
 
 ```lm2
-number\float\softfloat\f128_mulAdd(input_arg1 input_arg2 input_arg3)
+number.float\softfloat\f128_mulAdd(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [f128_mulAdd.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_mulAdd.c&lang=ru#line-42)
@@ -2911,7 +2911,7 @@ float128_t f128_rem ( float128_t , float128_t )
 **Форма вызова [`f128_rem`](../number.lm2#L13179):**
 
 ```lm2
-number\float\softfloat\f128_rem(input_arg1 input_arg2)
+number.float\softfloat\f128_rem(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f128_rem.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_rem.c&lang=ru#line-44)
@@ -2943,7 +2943,7 @@ float128_t f128_roundToInt ( float128_t , uint_fast8_t , bool )
 **Форма вызова [`f128_roundToInt`](../number.lm2#L13963):**
 
 ```lm2
-number\float\softfloat\f128_roundToInt(input_arg1 input_arg2 input_arg3)
+number.float\softfloat\f128_roundToInt(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [f128_roundToInt.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_roundToInt.c&lang=ru#line-45)
@@ -2973,7 +2973,7 @@ float128_t f128_sqrt ( float128_t )
 **Форма вызова [`f128_sqrt`](../number.lm2#L13151):**
 
 ```lm2
-number\float\softfloat\f128_sqrt(input_arg1)
+number.float\softfloat\f128_sqrt(input_arg1)
 ```
 
 **Реализация C:** [f128_sqrt.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_sqrt.c&lang=ru#line-44)
@@ -3004,7 +3004,7 @@ float128_t f128_sub ( float128_t , float128_t )
 **Форма вызова [`f128_sub`](../number.lm2#L13185):**
 
 ```lm2
-number\float\softfloat\f128_sub(input_arg1 input_arg2)
+number.float\softfloat\f128_sub(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f128_sub.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_sub.c&lang=ru#line-43)
@@ -3034,7 +3034,7 @@ extFloat80_t f128_to_extF80 ( float128_t )
 **Форма вызова [`f128_to_extF80`](../number.lm2#L13245):**
 
 ```lm2
-number\float\softfloat\f128_to_extF80(input_arg1)
+number.float\softfloat\f128_to_extF80(input_arg1)
 ```
 
 **Реализация C:** [f128_to_extF80.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_to_extF80.c&lang=ru#line-44)
@@ -3064,7 +3064,7 @@ float16_t f128_to_f16 ( float128_t )
 **Форма вызова [`f128_to_f16`](../number.lm2#L13254):**
 
 ```lm2
-number\float\softfloat\f128_to_f16(input_arg1)
+number.float\softfloat\f128_to_f16(input_arg1)
 ```
 
 <a id="worked-capi_1cba2a4a0bb6c817"></a>
@@ -3074,10 +3074,10 @@ number\float\softfloat\f128_to_f16(input_arg1)
 
 ```lm2
 ReadF128ToF16:
-    inputFloat128T1 :number\float\softfloat\float128_t
-    return: number\float\softfloat\float16_t
+    inputFloat128T1 :number.float\softfloat\float128_t
+    return: number.float\softfloat\float16_t
     run:
-        return: number\float\softfloat\f128_to_f16(inputFloat128T1)
+        return: number.float\softfloat\f128_to_f16(inputFloat128T1)
 ```
 
 При вызове `run` получим значение типа `float16_t`. Его можно передать следующему методу с таким же типом входа.
@@ -3109,7 +3109,7 @@ float32_t f128_to_f32 ( float128_t )
 **Форма вызова [`f128_to_f32`](../number.lm2#L13263):**
 
 ```lm2
-number\float\softfloat\f128_to_f32(input_arg1)
+number.float\softfloat\f128_to_f32(input_arg1)
 ```
 
 **Реализация C:** [f128_to_f32.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_to_f32.c&lang=ru#line-44)
@@ -3139,7 +3139,7 @@ float64_t f128_to_f64 ( float128_t )
 **Форма вызова [`f128_to_f64`](../number.lm2#L13272):**
 
 ```lm2
-number\float\softfloat\f128_to_f64(input_arg1)
+number.float\softfloat\f128_to_f64(input_arg1)
 ```
 
 **Реализация C:** [f128_to_f64.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_to_f64.c&lang=ru#line-44)
@@ -3171,7 +3171,7 @@ int_fast32_t f128_to_i32 ( float128_t , uint_fast8_t , bool )
 **Форма вызова [`f128_to_i32`](../number.lm2#L13976):**
 
 ```lm2
-number\float\softfloat\f128_to_i32(input_arg1 input_arg2 input_arg3)
+number.float\softfloat\f128_to_i32(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [f128_to_i32.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_to_i32.c&lang=ru#line-44)
@@ -3202,7 +3202,7 @@ int_fast32_t f128_to_i32_r_minMag ( float128_t , bool )
 **Форма вызова [`f128_to_i32_r_minMag`](../number.lm2#L13916):**
 
 ```lm2
-number\float\softfloat\f128_to_i32_r_minMag(input_arg1 input_arg2)
+number.float\softfloat\f128_to_i32_r_minMag(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f128_to_i32_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_to_i32_r_minMag.c&lang=ru#line-44)
@@ -3234,7 +3234,7 @@ int_fast64_t f128_to_i64 ( float128_t , uint_fast8_t , bool )
 **Форма вызова [`f128_to_i64`](../number.lm2#L13989):**
 
 ```lm2
-number\float\softfloat\f128_to_i64(input_arg1 input_arg2 input_arg3)
+number.float\softfloat\f128_to_i64(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [f128_to_i64.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_to_i64.c&lang=ru#line-44)
@@ -3265,7 +3265,7 @@ int_fast64_t f128_to_i64_r_minMag ( float128_t , bool )
 **Форма вызова [`f128_to_i64_r_minMag`](../number.lm2#L13927):**
 
 ```lm2
-number\float\softfloat\f128_to_i64_r_minMag(input_arg1 input_arg2)
+number.float\softfloat\f128_to_i64_r_minMag(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f128_to_i64_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_to_i64_r_minMag.c&lang=ru#line-44)
@@ -3297,7 +3297,7 @@ uint_fast32_t f128_to_ui32 ( float128_t , uint_fast8_t , bool )
 **Форма вызова [`f128_to_ui32`](../number.lm2#L14002):**
 
 ```lm2
-number\float\softfloat\f128_to_ui32(input_arg1 input_arg2 input_arg3)
+number.float\softfloat\f128_to_ui32(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [f128_to_ui32.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_to_ui32.c&lang=ru#line-45)
@@ -3328,7 +3328,7 @@ uint_fast32_t f128_to_ui32_r_minMag ( float128_t , bool )
 **Форма вызова [`f128_to_ui32_r_minMag`](../number.lm2#L13938):**
 
 ```lm2
-number\float\softfloat\f128_to_ui32_r_minMag(input_arg1 input_arg2)
+number.float\softfloat\f128_to_ui32_r_minMag(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f128_to_ui32_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_to_ui32_r_minMag.c&lang=ru#line-44)
@@ -3360,7 +3360,7 @@ uint_fast64_t f128_to_ui64 ( float128_t , uint_fast8_t , bool )
 **Форма вызова [`f128_to_ui64`](../number.lm2#L14015):**
 
 ```lm2
-number\float\softfloat\f128_to_ui64(input_arg1 input_arg2 input_arg3)
+number.float\softfloat\f128_to_ui64(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [f128_to_ui64.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_to_ui64.c&lang=ru#line-45)
@@ -3391,7 +3391,7 @@ uint_fast64_t f128_to_ui64_r_minMag ( float128_t , bool )
 **Форма вызова [`f128_to_ui64_r_minMag`](../number.lm2#L13949):**
 
 ```lm2
-number\float\softfloat\f128_to_ui64_r_minMag(input_arg1 input_arg2)
+number.float\softfloat\f128_to_ui64_r_minMag(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f128_to_ui64_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_to_ui64_r_minMag.c&lang=ru#line-44)
@@ -3422,7 +3422,7 @@ float16_t f16_add ( float16_t , float16_t )
 **Форма вызова [`f16_add`](../number.lm2#L13301):**
 
 ```lm2
-number\float\softfloat\f16_add(input_arg1 input_arg2)
+number.float\softfloat\f16_add(input_arg1 input_arg2)
 ```
 
 <a id="worked-capi_5480714c999883ca"></a>
@@ -3432,11 +3432,11 @@ number\float\softfloat\f16_add(input_arg1 input_arg2)
 
 ```lm2
 ReadF16Add:
-    inputFloat16T1 :number\float\softfloat\float16_t
-    inputFloat16T2 :number\float\softfloat\float16_t
-    return: number\float\softfloat\float16_t
+    inputFloat16T1 :number.float\softfloat\float16_t
+    inputFloat16T2 :number.float\softfloat\float16_t
+    return: number.float\softfloat\float16_t
     run:
-        return: number\float\softfloat\f16_add(inputFloat16T1 inputFloat16T2)
+        return: number.float\softfloat\f16_add(inputFloat16T1 inputFloat16T2)
 ```
 
 При вызове `run` получим значение типа `float16_t`. Его можно передать следующему методу с таким же типом входа.
@@ -3469,7 +3469,7 @@ float16_t f16_div ( float16_t , float16_t )
 **Форма вызова [`f16_div`](../number.lm2#L13307):**
 
 ```lm2
-number\float\softfloat\f16_div(input_arg1 input_arg2)
+number.float\softfloat\f16_div(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f16_div.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_div.c&lang=ru#line-47)
@@ -3500,7 +3500,7 @@ bool f16_eq ( float16_t , float16_t )
 **Форма вызова [`f16_eq`](../number.lm2#L13346):**
 
 ```lm2
-number\float\softfloat\f16_eq(input_arg1 input_arg2)
+number.float\softfloat\f16_eq(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f16_eq.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_eq.c&lang=ru#line-44)
@@ -3531,7 +3531,7 @@ bool f16_eq_signaling ( float16_t , float16_t )
 **Форма вызова [`f16_eq_signaling`](../number.lm2#L13352):**
 
 ```lm2
-number\float\softfloat\f16_eq_signaling(input_arg1 input_arg2)
+number.float\softfloat\f16_eq_signaling(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f16_eq_signaling.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_eq_signaling.c&lang=ru#line-43)
@@ -3561,7 +3561,7 @@ bool f16_isSignalingNaN ( float16_t )
 **Форма вызова [`f16_isSignalingNaN`](../number.lm2#L13421):**
 
 ```lm2
-number\float\softfloat\f16_isSignalingNaN(input_arg1)
+number.float\softfloat\f16_isSignalingNaN(input_arg1)
 ```
 
 <a id="worked-capi_eeb4e8e65c25d83e"></a>
@@ -3571,7 +3571,7 @@ number\float\softfloat\f16_isSignalingNaN(input_arg1)
 
 ```lm2
 matches :int 0
-flag :native_bool number\float\softfloat\f16_isSignalingNaN(inputFloat16T1)
+flag :native_bool number.float\softfloat\f16_isSignalingNaN(inputFloat16T1)
 if: flag
     matches += 1
 ```
@@ -3606,7 +3606,7 @@ bool f16_le ( float16_t , float16_t )
 **Форма вызова [`f16_le`](../number.lm2#L13358):**
 
 ```lm2
-number\float\softfloat\f16_le(input_arg1 input_arg2)
+number.float\softfloat\f16_le(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f16_le.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_le.c&lang=ru#line-43)
@@ -3637,7 +3637,7 @@ bool f16_le_quiet ( float16_t , float16_t )
 **Форма вызова [`f16_le_quiet`](../number.lm2#L13364):**
 
 ```lm2
-number\float\softfloat\f16_le_quiet(input_arg1 input_arg2)
+number.float\softfloat\f16_le_quiet(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f16_le_quiet.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_le_quiet.c&lang=ru#line-44)
@@ -3668,7 +3668,7 @@ bool f16_lt ( float16_t , float16_t )
 **Форма вызова [`f16_lt`](../number.lm2#L13370):**
 
 ```lm2
-number\float\softfloat\f16_lt(input_arg1 input_arg2)
+number.float\softfloat\f16_lt(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f16_lt.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_lt.c&lang=ru#line-43)
@@ -3699,7 +3699,7 @@ bool f16_lt_quiet ( float16_t , float16_t )
 **Форма вызова [`f16_lt_quiet`](../number.lm2#L13376):**
 
 ```lm2
-number\float\softfloat\f16_lt_quiet(input_arg1 input_arg2)
+number.float\softfloat\f16_lt_quiet(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f16_lt_quiet.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_lt_quiet.c&lang=ru#line-44)
@@ -3730,7 +3730,7 @@ float16_t f16_mul ( float16_t , float16_t )
 **Форма вызова [`f16_mul`](../number.lm2#L13313):**
 
 ```lm2
-number\float\softfloat\f16_mul(input_arg1 input_arg2)
+number.float\softfloat\f16_mul(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f16_mul.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_mul.c&lang=ru#line-44)
@@ -3762,7 +3762,7 @@ float16_t f16_mulAdd ( float16_t , float16_t , float16_t )
 **Форма вызова [`f16_mulAdd`](../number.lm2#L13336):**
 
 ```lm2
-number\float\softfloat\f16_mulAdd(input_arg1 input_arg2 input_arg3)
+number.float\softfloat\f16_mulAdd(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [f16_mulAdd.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_mulAdd.c&lang=ru#line-42)
@@ -3793,7 +3793,7 @@ float16_t f16_rem ( float16_t , float16_t )
 **Форма вызова [`f16_rem`](../number.lm2#L13319):**
 
 ```lm2
-number\float\softfloat\f16_rem(input_arg1 input_arg2)
+number.float\softfloat\f16_rem(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f16_rem.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_rem.c&lang=ru#line-44)
@@ -3825,7 +3825,7 @@ float16_t f16_roundToInt ( float16_t , uint_fast8_t , bool )
 **Форма вызова [`f16_roundToInt`](../number.lm2#L14096):**
 
 ```lm2
-number\float\softfloat\f16_roundToInt(input_arg1 input_arg2 input_arg3)
+number.float\softfloat\f16_roundToInt(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [f16_roundToInt.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_roundToInt.c&lang=ru#line-44)
@@ -3855,7 +3855,7 @@ float16_t f16_sqrt ( float16_t )
 **Форма вызова [`f16_sqrt`](../number.lm2#L13291):**
 
 ```lm2
-number\float\softfloat\f16_sqrt(input_arg1)
+number.float\softfloat\f16_sqrt(input_arg1)
 ```
 
 <a id="worked-capi_6c9d879d129b7849"></a>
@@ -3865,10 +3865,10 @@ number\float\softfloat\f16_sqrt(input_arg1)
 
 ```lm2
 ReadF16Sqrt:
-    inputFloat16T1 :number\float\softfloat\float16_t
-    return: number\float\softfloat\float16_t
+    inputFloat16T1 :number.float\softfloat\float16_t
+    return: number.float\softfloat\float16_t
     run:
-        return: number\float\softfloat\f16_sqrt(inputFloat16T1)
+        return: number.float\softfloat\f16_sqrt(inputFloat16T1)
 ```
 
 При вызове `run` получим значение типа `float16_t`. Его можно передать следующему методу с таким же типом входа.
@@ -3901,7 +3901,7 @@ float16_t f16_sub ( float16_t , float16_t )
 **Форма вызова [`f16_sub`](../number.lm2#L13325):**
 
 ```lm2
-number\float\softfloat\f16_sub(input_arg1 input_arg2)
+number.float\softfloat\f16_sub(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f16_sub.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_sub.c&lang=ru#line-43)
@@ -3931,7 +3931,7 @@ extFloat80_t f16_to_extF80 ( float16_t )
 **Форма вызова [`f16_to_extF80`](../number.lm2#L13385):**
 
 ```lm2
-number\float\softfloat\f16_to_extF80(input_arg1)
+number.float\softfloat\f16_to_extF80(input_arg1)
 ```
 
 **Реализация C:** [f16_to_extF80.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_extF80.c&lang=ru#line-44)
@@ -3960,7 +3960,7 @@ void f16_to_extF80M ( float16_t , extFloat80_t * )
 **Форма вызова [`f16_to_extF80M`](../number.lm2#L14071):**
 
 ```lm2
-number\float\softfloat\f16_to_extF80M(input_arg1 input_arg2)
+number.float\softfloat\f16_to_extF80M(input_arg1 input_arg2)
 ```
 
 **Реализация C — варианты исходников:** [f16_to_extF80M.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_extF80M.c&lang=ru#line-46) · [f16_to_extF80M.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_extF80M.c&lang=ru#line-55)
@@ -3990,7 +3990,7 @@ float128_t f16_to_f128 ( float16_t )
 **Форма вызова [`f16_to_f128`](../number.lm2#L13394):**
 
 ```lm2
-number\float\softfloat\f16_to_f128(input_arg1)
+number.float\softfloat\f16_to_f128(input_arg1)
 ```
 
 **Реализация C:** [f16_to_f128.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_f128.c&lang=ru#line-44)
@@ -4019,7 +4019,7 @@ void f16_to_f128M ( float16_t , float128_t * )
 **Форма вызова [`f16_to_f128M`](../number.lm2#L14082):**
 
 ```lm2
-number\float\softfloat\f16_to_f128M(input_arg1 input_arg2)
+number.float\softfloat\f16_to_f128M(input_arg1 input_arg2)
 ```
 
 **Реализация C — варианты исходников:** [f16_to_f128M.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_f128M.c&lang=ru#line-46) · [f16_to_f128M.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_f128M.c&lang=ru#line-55)
@@ -4049,7 +4049,7 @@ float32_t f16_to_f32 ( float16_t )
 **Форма вызова [`f16_to_f32`](../number.lm2#L13403):**
 
 ```lm2
-number\float\softfloat\f16_to_f32(input_arg1)
+number.float\softfloat\f16_to_f32(input_arg1)
 ```
 
 **Реализация C:** [f16_to_f32.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_f32.c&lang=ru#line-44)
@@ -4079,7 +4079,7 @@ float64_t f16_to_f64 ( float16_t )
 **Форма вызова [`f16_to_f64`](../number.lm2#L13412):**
 
 ```lm2
-number\float\softfloat\f16_to_f64(input_arg1)
+number.float\softfloat\f16_to_f64(input_arg1)
 ```
 
 **Реализация C:** [f16_to_f64.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_f64.c&lang=ru#line-44)
@@ -4111,7 +4111,7 @@ int_fast32_t f16_to_i32 ( float16_t , uint_fast8_t , bool )
 **Форма вызова [`f16_to_i32`](../number.lm2#L14109):**
 
 ```lm2
-number\float\softfloat\f16_to_i32(input_arg1 input_arg2 input_arg3)
+number.float\softfloat\f16_to_i32(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [f16_to_i32.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_i32.c&lang=ru#line-44)
@@ -4142,7 +4142,7 @@ int_fast32_t f16_to_i32_r_minMag ( float16_t , bool )
 **Форма вызова [`f16_to_i32_r_minMag`](../number.lm2#L14027):**
 
 ```lm2
-number\float\softfloat\f16_to_i32_r_minMag(input_arg1 input_arg2)
+number.float\softfloat\f16_to_i32_r_minMag(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f16_to_i32_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_i32_r_minMag.c&lang=ru#line-44)
@@ -4174,7 +4174,7 @@ int_fast64_t f16_to_i64 ( float16_t , uint_fast8_t , bool )
 **Форма вызова [`f16_to_i64`](../number.lm2#L14122):**
 
 ```lm2
-number\float\softfloat\f16_to_i64(input_arg1 input_arg2 input_arg3)
+number.float\softfloat\f16_to_i64(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [f16_to_i64.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_i64.c&lang=ru#line-44)
@@ -4205,7 +4205,7 @@ int_fast64_t f16_to_i64_r_minMag ( float16_t , bool )
 **Форма вызова [`f16_to_i64_r_minMag`](../number.lm2#L14038):**
 
 ```lm2
-number\float\softfloat\f16_to_i64_r_minMag(input_arg1 input_arg2)
+number.float\softfloat\f16_to_i64_r_minMag(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f16_to_i64_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_i64_r_minMag.c&lang=ru#line-44)
@@ -4237,7 +4237,7 @@ uint_fast32_t f16_to_ui32 ( float16_t , uint_fast8_t , bool )
 **Форма вызова [`f16_to_ui32`](../number.lm2#L14135):**
 
 ```lm2
-number\float\softfloat\f16_to_ui32(input_arg1 input_arg2 input_arg3)
+number.float\softfloat\f16_to_ui32(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [f16_to_ui32.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_ui32.c&lang=ru#line-44)
@@ -4268,7 +4268,7 @@ uint_fast32_t f16_to_ui32_r_minMag ( float16_t , bool )
 **Форма вызова [`f16_to_ui32_r_minMag`](../number.lm2#L14049):**
 
 ```lm2
-number\float\softfloat\f16_to_ui32_r_minMag(input_arg1 input_arg2)
+number.float\softfloat\f16_to_ui32_r_minMag(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f16_to_ui32_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_ui32_r_minMag.c&lang=ru#line-44)
@@ -4300,7 +4300,7 @@ uint_fast64_t f16_to_ui64 ( float16_t , uint_fast8_t , bool )
 **Форма вызова [`f16_to_ui64`](../number.lm2#L14148):**
 
 ```lm2
-number\float\softfloat\f16_to_ui64(input_arg1 input_arg2 input_arg3)
+number.float\softfloat\f16_to_ui64(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [f16_to_ui64.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_ui64.c&lang=ru#line-44)
@@ -4331,7 +4331,7 @@ uint_fast64_t f16_to_ui64_r_minMag ( float16_t , bool )
 **Форма вызова [`f16_to_ui64_r_minMag`](../number.lm2#L14060):**
 
 ```lm2
-number\float\softfloat\f16_to_ui64_r_minMag(input_arg1 input_arg2)
+number.float\softfloat\f16_to_ui64_r_minMag(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f16_to_ui64_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_ui64_r_minMag.c&lang=ru#line-44)
@@ -4362,7 +4362,7 @@ float32_t f32_add ( float32_t , float32_t )
 **Форма вызова [`f32_add`](../number.lm2#L13441):**
 
 ```lm2
-number\float\softfloat\f32_add(input_arg1 input_arg2)
+number.float\softfloat\f32_add(input_arg1 input_arg2)
 ```
 
 <a id="worked-capi_1c243ee297004c7e"></a>
@@ -4372,11 +4372,11 @@ number\float\softfloat\f32_add(input_arg1 input_arg2)
 
 ```lm2
 ReadF32Add:
-    inputFloat32T1 :number\float\softfloat\float32_t
-    inputFloat32T2 :number\float\softfloat\float32_t
-    return: number\float\softfloat\float32_t
+    inputFloat32T1 :number.float\softfloat\float32_t
+    inputFloat32T2 :number.float\softfloat\float32_t
+    return: number.float\softfloat\float32_t
     run:
-        return: number\float\softfloat\f32_add(inputFloat32T1 inputFloat32T2)
+        return: number.float\softfloat\f32_add(inputFloat32T1 inputFloat32T2)
 ```
 
 При вызове `run` получим значение типа `float32_t`. Его можно передать следующему методу с таким же типом входа.
@@ -4409,7 +4409,7 @@ float32_t f32_div ( float32_t , float32_t )
 **Форма вызова [`f32_div`](../number.lm2#L13447):**
 
 ```lm2
-number\float\softfloat\f32_div(input_arg1 input_arg2)
+number.float\softfloat\f32_div(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f32_div.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_div.c&lang=ru#line-44)
@@ -4440,7 +4440,7 @@ bool f32_eq ( float32_t , float32_t )
 **Форма вызова [`f32_eq`](../number.lm2#L13486):**
 
 ```lm2
-number\float\softfloat\f32_eq(input_arg1 input_arg2)
+number.float\softfloat\f32_eq(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f32_eq.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_eq.c&lang=ru#line-44)
@@ -4471,7 +4471,7 @@ bool f32_eq_signaling ( float32_t , float32_t )
 **Форма вызова [`f32_eq_signaling`](../number.lm2#L13492):**
 
 ```lm2
-number\float\softfloat\f32_eq_signaling(input_arg1 input_arg2)
+number.float\softfloat\f32_eq_signaling(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f32_eq_signaling.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_eq_signaling.c&lang=ru#line-43)
@@ -4501,7 +4501,7 @@ bool f32_isSignalingNaN ( float32_t )
 **Форма вызова [`f32_isSignalingNaN`](../number.lm2#L13561):**
 
 ```lm2
-number\float\softfloat\f32_isSignalingNaN(input_arg1)
+number.float\softfloat\f32_isSignalingNaN(input_arg1)
 ```
 
 <a id="worked-capi_85f75ff6579b686d"></a>
@@ -4511,7 +4511,7 @@ number\float\softfloat\f32_isSignalingNaN(input_arg1)
 
 ```lm2
 matches :int 0
-flag :native_bool number\float\softfloat\f32_isSignalingNaN(inputFloat32T1)
+flag :native_bool number.float\softfloat\f32_isSignalingNaN(inputFloat32T1)
 if: flag
     matches += 1
 ```
@@ -4546,7 +4546,7 @@ bool f32_le ( float32_t , float32_t )
 **Форма вызова [`f32_le`](../number.lm2#L13498):**
 
 ```lm2
-number\float\softfloat\f32_le(input_arg1 input_arg2)
+number.float\softfloat\f32_le(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f32_le.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_le.c&lang=ru#line-43)
@@ -4577,7 +4577,7 @@ bool f32_le_quiet ( float32_t , float32_t )
 **Форма вызова [`f32_le_quiet`](../number.lm2#L13504):**
 
 ```lm2
-number\float\softfloat\f32_le_quiet(input_arg1 input_arg2)
+number.float\softfloat\f32_le_quiet(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f32_le_quiet.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_le_quiet.c&lang=ru#line-44)
@@ -4608,7 +4608,7 @@ bool f32_lt ( float32_t , float32_t )
 **Форма вызова [`f32_lt`](../number.lm2#L13510):**
 
 ```lm2
-number\float\softfloat\f32_lt(input_arg1 input_arg2)
+number.float\softfloat\f32_lt(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f32_lt.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_lt.c&lang=ru#line-43)
@@ -4639,7 +4639,7 @@ bool f32_lt_quiet ( float32_t , float32_t )
 **Форма вызова [`f32_lt_quiet`](../number.lm2#L13516):**
 
 ```lm2
-number\float\softfloat\f32_lt_quiet(input_arg1 input_arg2)
+number.float\softfloat\f32_lt_quiet(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f32_lt_quiet.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_lt_quiet.c&lang=ru#line-44)
@@ -4670,7 +4670,7 @@ float32_t f32_mul ( float32_t , float32_t )
 **Форма вызова [`f32_mul`](../number.lm2#L13453):**
 
 ```lm2
-number\float\softfloat\f32_mul(input_arg1 input_arg2)
+number.float\softfloat\f32_mul(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f32_mul.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_mul.c&lang=ru#line-44)
@@ -4702,7 +4702,7 @@ float32_t f32_mulAdd ( float32_t , float32_t , float32_t )
 **Форма вызова [`f32_mulAdd`](../number.lm2#L13476):**
 
 ```lm2
-number\float\softfloat\f32_mulAdd(input_arg1 input_arg2 input_arg3)
+number.float\softfloat\f32_mulAdd(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [f32_mulAdd.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_mulAdd.c&lang=ru#line-42)
@@ -4733,7 +4733,7 @@ float32_t f32_rem ( float32_t , float32_t )
 **Форма вызова [`f32_rem`](../number.lm2#L13459):**
 
 ```lm2
-number\float\softfloat\f32_rem(input_arg1 input_arg2)
+number.float\softfloat\f32_rem(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f32_rem.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_rem.c&lang=ru#line-44)
@@ -4765,7 +4765,7 @@ float32_t f32_roundToInt ( float32_t , uint_fast8_t , bool )
 **Форма вызова [`f32_roundToInt`](../number.lm2#L14229):**
 
 ```lm2
-number\float\softfloat\f32_roundToInt(input_arg1 input_arg2 input_arg3)
+number.float\softfloat\f32_roundToInt(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [f32_roundToInt.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_roundToInt.c&lang=ru#line-44)
@@ -4795,7 +4795,7 @@ float32_t f32_sqrt ( float32_t )
 **Форма вызова [`f32_sqrt`](../number.lm2#L13431):**
 
 ```lm2
-number\float\softfloat\f32_sqrt(input_arg1)
+number.float\softfloat\f32_sqrt(input_arg1)
 ```
 
 **Реализация C:** [f32_sqrt.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_sqrt.c&lang=ru#line-44)
@@ -4826,7 +4826,7 @@ float32_t f32_sub ( float32_t , float32_t )
 **Форма вызова [`f32_sub`](../number.lm2#L13465):**
 
 ```lm2
-number\float\softfloat\f32_sub(input_arg1 input_arg2)
+number.float\softfloat\f32_sub(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f32_sub.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_sub.c&lang=ru#line-43)
@@ -4856,7 +4856,7 @@ extFloat80_t f32_to_extF80 ( float32_t )
 **Форма вызова [`f32_to_extF80`](../number.lm2#L13525):**
 
 ```lm2
-number\float\softfloat\f32_to_extF80(input_arg1)
+number.float\softfloat\f32_to_extF80(input_arg1)
 ```
 
 **Реализация C:** [f32_to_extF80.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_extF80.c&lang=ru#line-44)
@@ -4885,7 +4885,7 @@ void f32_to_extF80M ( float32_t , extFloat80_t * )
 **Форма вызова [`f32_to_extF80M`](../number.lm2#L14204):**
 
 ```lm2
-number\float\softfloat\f32_to_extF80M(input_arg1 input_arg2)
+number.float\softfloat\f32_to_extF80M(input_arg1 input_arg2)
 ```
 
 **Реализация C — варианты исходников:** [f32_to_extF80M.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_extF80M.c&lang=ru#line-46) · [f32_to_extF80M.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_extF80M.c&lang=ru#line-55)
@@ -4915,7 +4915,7 @@ float128_t f32_to_f128 ( float32_t )
 **Форма вызова [`f32_to_f128`](../number.lm2#L13534):**
 
 ```lm2
-number\float\softfloat\f32_to_f128(input_arg1)
+number.float\softfloat\f32_to_f128(input_arg1)
 ```
 
 **Реализация C:** [f32_to_f128.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_f128.c&lang=ru#line-44)
@@ -4944,7 +4944,7 @@ void f32_to_f128M ( float32_t , float128_t * )
 **Форма вызова [`f32_to_f128M`](../number.lm2#L14215):**
 
 ```lm2
-number\float\softfloat\f32_to_f128M(input_arg1 input_arg2)
+number.float\softfloat\f32_to_f128M(input_arg1 input_arg2)
 ```
 
 **Реализация C — варианты исходников:** [f32_to_f128M.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_f128M.c&lang=ru#line-46) · [f32_to_f128M.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_f128M.c&lang=ru#line-55)
@@ -4974,7 +4974,7 @@ float16_t f32_to_f16 ( float32_t )
 **Форма вызова [`f32_to_f16`](../number.lm2#L13543):**
 
 ```lm2
-number\float\softfloat\f32_to_f16(input_arg1)
+number.float\softfloat\f32_to_f16(input_arg1)
 ```
 
 <a id="worked-capi_28aad585384401b0"></a>
@@ -4984,10 +4984,10 @@ number\float\softfloat\f32_to_f16(input_arg1)
 
 ```lm2
 ReadF32ToF16:
-    inputFloat32T1 :number\float\softfloat\float32_t
-    return: number\float\softfloat\float16_t
+    inputFloat32T1 :number.float\softfloat\float32_t
+    return: number.float\softfloat\float16_t
     run:
-        return: number\float\softfloat\f32_to_f16(inputFloat32T1)
+        return: number.float\softfloat\f32_to_f16(inputFloat32T1)
 ```
 
 При вызове `run` получим значение типа `float16_t`. Его можно передать следующему методу с таким же типом входа.
@@ -5019,7 +5019,7 @@ float64_t f32_to_f64 ( float32_t )
 **Форма вызова [`f32_to_f64`](../number.lm2#L13552):**
 
 ```lm2
-number\float\softfloat\f32_to_f64(input_arg1)
+number.float\softfloat\f32_to_f64(input_arg1)
 ```
 
 **Реализация C:** [f32_to_f64.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_f64.c&lang=ru#line-44)
@@ -5051,7 +5051,7 @@ int_fast32_t f32_to_i32 ( float32_t , uint_fast8_t , bool )
 **Форма вызова [`f32_to_i32`](../number.lm2#L14242):**
 
 ```lm2
-number\float\softfloat\f32_to_i32(input_arg1 input_arg2 input_arg3)
+number.float\softfloat\f32_to_i32(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [f32_to_i32.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_i32.c&lang=ru#line-44)
@@ -5082,7 +5082,7 @@ int_fast32_t f32_to_i32_r_minMag ( float32_t , bool )
 **Форма вызова [`f32_to_i32_r_minMag`](../number.lm2#L14160):**
 
 ```lm2
-number\float\softfloat\f32_to_i32_r_minMag(input_arg1 input_arg2)
+number.float\softfloat\f32_to_i32_r_minMag(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f32_to_i32_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_i32_r_minMag.c&lang=ru#line-44)
@@ -5114,7 +5114,7 @@ int_fast64_t f32_to_i64 ( float32_t , uint_fast8_t , bool )
 **Форма вызова [`f32_to_i64`](../number.lm2#L14255):**
 
 ```lm2
-number\float\softfloat\f32_to_i64(input_arg1 input_arg2 input_arg3)
+number.float\softfloat\f32_to_i64(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [f32_to_i64.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_i64.c&lang=ru#line-44)
@@ -5145,7 +5145,7 @@ int_fast64_t f32_to_i64_r_minMag ( float32_t , bool )
 **Форма вызова [`f32_to_i64_r_minMag`](../number.lm2#L14171):**
 
 ```lm2
-number\float\softfloat\f32_to_i64_r_minMag(input_arg1 input_arg2)
+number.float\softfloat\f32_to_i64_r_minMag(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f32_to_i64_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_i64_r_minMag.c&lang=ru#line-44)
@@ -5177,7 +5177,7 @@ uint_fast32_t f32_to_ui32 ( float32_t , uint_fast8_t , bool )
 **Форма вызова [`f32_to_ui32`](../number.lm2#L14268):**
 
 ```lm2
-number\float\softfloat\f32_to_ui32(input_arg1 input_arg2 input_arg3)
+number.float\softfloat\f32_to_ui32(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [f32_to_ui32.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_ui32.c&lang=ru#line-44)
@@ -5208,7 +5208,7 @@ uint_fast32_t f32_to_ui32_r_minMag ( float32_t , bool )
 **Форма вызова [`f32_to_ui32_r_minMag`](../number.lm2#L14182):**
 
 ```lm2
-number\float\softfloat\f32_to_ui32_r_minMag(input_arg1 input_arg2)
+number.float\softfloat\f32_to_ui32_r_minMag(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f32_to_ui32_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_ui32_r_minMag.c&lang=ru#line-44)
@@ -5240,7 +5240,7 @@ uint_fast64_t f32_to_ui64 ( float32_t , uint_fast8_t , bool )
 **Форма вызова [`f32_to_ui64`](../number.lm2#L14281):**
 
 ```lm2
-number\float\softfloat\f32_to_ui64(input_arg1 input_arg2 input_arg3)
+number.float\softfloat\f32_to_ui64(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [f32_to_ui64.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_ui64.c&lang=ru#line-44)
@@ -5271,7 +5271,7 @@ uint_fast64_t f32_to_ui64_r_minMag ( float32_t , bool )
 **Форма вызова [`f32_to_ui64_r_minMag`](../number.lm2#L14193):**
 
 ```lm2
-number\float\softfloat\f32_to_ui64_r_minMag(input_arg1 input_arg2)
+number.float\softfloat\f32_to_ui64_r_minMag(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f32_to_ui64_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_ui64_r_minMag.c&lang=ru#line-44)
@@ -5302,7 +5302,7 @@ float64_t f64_add ( float64_t , float64_t )
 **Форма вызова [`f64_add`](../number.lm2#L13581):**
 
 ```lm2
-number\float\softfloat\f64_add(input_arg1 input_arg2)
+number.float\softfloat\f64_add(input_arg1 input_arg2)
 ```
 
 <a id="worked-capi_6be15be8fda95332"></a>
@@ -5312,11 +5312,11 @@ number\float\softfloat\f64_add(input_arg1 input_arg2)
 
 ```lm2
 ReadF64Add:
-    inputFloat64T1 :number\float\softfloat\float64_t
-    inputFloat64T2 :number\float\softfloat\float64_t
-    return: number\float\softfloat\float64_t
+    inputFloat64T1 :number.float\softfloat\float64_t
+    inputFloat64T2 :number.float\softfloat\float64_t
+    return: number.float\softfloat\float64_t
     run:
-        return: number\float\softfloat\f64_add(inputFloat64T1 inputFloat64T2)
+        return: number.float\softfloat\f64_add(inputFloat64T1 inputFloat64T2)
 ```
 
 При вызове `run` получим значение типа `float64_t`. Его можно передать следующему методу с таким же типом входа.
@@ -5344,14 +5344,14 @@ IeeeAdditionFlags:
             old_flags := SoftFloatNative\exceptionFlags()
         SoftFloatNative\setRoundingMode(SoftFloatNative\roundToNearestEven())
         SoftFloatNative\setExceptionFlags(0)
-        number\float\softfloat\float64_t: a b
+        number.float\softfloat\float64_t: a b
         a\v := 0x3ff8000000000000
         b\v := 0x4002000000000000
-        sum :number\float\softfloat\float64_t number\float\f64_add(a b)
+        sum :number.float\softfloat\float64_t number.float\f64_add(a b)
         Standard\assert(sum\v = 0x400e000000000000 && SoftFloatNative\exceptionFlags() = 0)
         a\v := 0x3ff0000000000000
         b\v := 0x3ca0000000000000
-        sum := number\float\f64_add(a b)
+        sum := number.float\f64_add(a b)
         Standard\assert(sum\v = a\v && SoftFloatNative\exceptionFlags() = SoftFloatNative\inexactFlag())
         SoftFloatNative\setRoundingMode(old_mode)
         SoftFloatNative\setExceptionFlags(old_flags)
@@ -5385,7 +5385,7 @@ float64_t f64_div ( float64_t , float64_t )
 **Форма вызова [`f64_div`](../number.lm2#L13587):**
 
 ```lm2
-number\float\softfloat\f64_div(input_arg1 input_arg2)
+number.float\softfloat\f64_div(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f64_div.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_div.c&lang=ru#line-44)
@@ -5416,7 +5416,7 @@ bool f64_eq ( float64_t , float64_t )
 **Форма вызова [`f64_eq`](../number.lm2#L13626):**
 
 ```lm2
-number\float\softfloat\f64_eq(input_arg1 input_arg2)
+number.float\softfloat\f64_eq(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f64_eq.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_eq.c&lang=ru#line-44)
@@ -5447,7 +5447,7 @@ bool f64_eq_signaling ( float64_t , float64_t )
 **Форма вызова [`f64_eq_signaling`](../number.lm2#L13632):**
 
 ```lm2
-number\float\softfloat\f64_eq_signaling(input_arg1 input_arg2)
+number.float\softfloat\f64_eq_signaling(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f64_eq_signaling.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_eq_signaling.c&lang=ru#line-43)
@@ -5477,7 +5477,7 @@ bool f64_isSignalingNaN ( float64_t )
 **Форма вызова [`f64_isSignalingNaN`](../number.lm2#L13701):**
 
 ```lm2
-number\float\softfloat\f64_isSignalingNaN(input_arg1)
+number.float\softfloat\f64_isSignalingNaN(input_arg1)
 ```
 
 <a id="worked-capi_4e35b65da2f7a2ec"></a>
@@ -5487,7 +5487,7 @@ number\float\softfloat\f64_isSignalingNaN(input_arg1)
 
 ```lm2
 matches :int 0
-flag :native_bool number\float\softfloat\f64_isSignalingNaN(inputFloat64T1)
+flag :native_bool number.float\softfloat\f64_isSignalingNaN(inputFloat64T1)
 if: flag
     matches += 1
 ```
@@ -5522,7 +5522,7 @@ bool f64_le ( float64_t , float64_t )
 **Форма вызова [`f64_le`](../number.lm2#L13638):**
 
 ```lm2
-number\float\softfloat\f64_le(input_arg1 input_arg2)
+number.float\softfloat\f64_le(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f64_le.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_le.c&lang=ru#line-43)
@@ -5553,7 +5553,7 @@ bool f64_le_quiet ( float64_t , float64_t )
 **Форма вызова [`f64_le_quiet`](../number.lm2#L13644):**
 
 ```lm2
-number\float\softfloat\f64_le_quiet(input_arg1 input_arg2)
+number.float\softfloat\f64_le_quiet(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f64_le_quiet.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_le_quiet.c&lang=ru#line-44)
@@ -5584,7 +5584,7 @@ bool f64_lt ( float64_t , float64_t )
 **Форма вызова [`f64_lt`](../number.lm2#L13650):**
 
 ```lm2
-number\float\softfloat\f64_lt(input_arg1 input_arg2)
+number.float\softfloat\f64_lt(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f64_lt.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_lt.c&lang=ru#line-43)
@@ -5615,7 +5615,7 @@ bool f64_lt_quiet ( float64_t , float64_t )
 **Форма вызова [`f64_lt_quiet`](../number.lm2#L13656):**
 
 ```lm2
-number\float\softfloat\f64_lt_quiet(input_arg1 input_arg2)
+number.float\softfloat\f64_lt_quiet(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f64_lt_quiet.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_lt_quiet.c&lang=ru#line-44)
@@ -5646,7 +5646,7 @@ float64_t f64_mul ( float64_t , float64_t )
 **Форма вызова [`f64_mul`](../number.lm2#L13593):**
 
 ```lm2
-number\float\softfloat\f64_mul(input_arg1 input_arg2)
+number.float\softfloat\f64_mul(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f64_mul.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_mul.c&lang=ru#line-44)
@@ -5678,7 +5678,7 @@ float64_t f64_mulAdd ( float64_t , float64_t , float64_t )
 **Форма вызова [`f64_mulAdd`](../number.lm2#L13616):**
 
 ```lm2
-number\float\softfloat\f64_mulAdd(input_arg1 input_arg2 input_arg3)
+number.float\softfloat\f64_mulAdd(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [f64_mulAdd.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_mulAdd.c&lang=ru#line-42)
@@ -5709,7 +5709,7 @@ float64_t f64_rem ( float64_t , float64_t )
 **Форма вызова [`f64_rem`](../number.lm2#L13599):**
 
 ```lm2
-number\float\softfloat\f64_rem(input_arg1 input_arg2)
+number.float\softfloat\f64_rem(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f64_rem.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_rem.c&lang=ru#line-44)
@@ -5741,7 +5741,7 @@ float64_t f64_roundToInt ( float64_t , uint_fast8_t , bool )
 **Форма вызова [`f64_roundToInt`](../number.lm2#L14362):**
 
 ```lm2
-number\float\softfloat\f64_roundToInt(input_arg1 input_arg2 input_arg3)
+number.float\softfloat\f64_roundToInt(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [f64_roundToInt.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_roundToInt.c&lang=ru#line-44)
@@ -5771,7 +5771,7 @@ float64_t f64_sqrt ( float64_t )
 **Форма вызова [`f64_sqrt`](../number.lm2#L13571):**
 
 ```lm2
-number\float\softfloat\f64_sqrt(input_arg1)
+number.float\softfloat\f64_sqrt(input_arg1)
 ```
 
 **Реализация C:** [f64_sqrt.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_sqrt.c&lang=ru#line-44)
@@ -5802,7 +5802,7 @@ float64_t f64_sub ( float64_t , float64_t )
 **Форма вызова [`f64_sub`](../number.lm2#L13605):**
 
 ```lm2
-number\float\softfloat\f64_sub(input_arg1 input_arg2)
+number.float\softfloat\f64_sub(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f64_sub.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_sub.c&lang=ru#line-43)
@@ -5832,7 +5832,7 @@ extFloat80_t f64_to_extF80 ( float64_t )
 **Форма вызова [`f64_to_extF80`](../number.lm2#L13665):**
 
 ```lm2
-number\float\softfloat\f64_to_extF80(input_arg1)
+number.float\softfloat\f64_to_extF80(input_arg1)
 ```
 
 **Реализация C:** [f64_to_extF80.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_extF80.c&lang=ru#line-44)
@@ -5861,7 +5861,7 @@ void f64_to_extF80M ( float64_t , extFloat80_t * )
 **Форма вызова [`f64_to_extF80M`](../number.lm2#L14337):**
 
 ```lm2
-number\float\softfloat\f64_to_extF80M(input_arg1 input_arg2)
+number.float\softfloat\f64_to_extF80M(input_arg1 input_arg2)
 ```
 
 **Реализация C — варианты исходников:** [f64_to_extF80M.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_extF80M.c&lang=ru#line-46) · [f64_to_extF80M.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_extF80M.c&lang=ru#line-55)
@@ -5891,7 +5891,7 @@ float128_t f64_to_f128 ( float64_t )
 **Форма вызова [`f64_to_f128`](../number.lm2#L13674):**
 
 ```lm2
-number\float\softfloat\f64_to_f128(input_arg1)
+number.float\softfloat\f64_to_f128(input_arg1)
 ```
 
 **Реализация C:** [f64_to_f128.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_f128.c&lang=ru#line-44)
@@ -5920,7 +5920,7 @@ void f64_to_f128M ( float64_t , float128_t * )
 **Форма вызова [`f64_to_f128M`](../number.lm2#L14348):**
 
 ```lm2
-number\float\softfloat\f64_to_f128M(input_arg1 input_arg2)
+number.float\softfloat\f64_to_f128M(input_arg1 input_arg2)
 ```
 
 **Реализация C — варианты исходников:** [f64_to_f128M.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_f128M.c&lang=ru#line-46) · [f64_to_f128M.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_f128M.c&lang=ru#line-55)
@@ -5950,7 +5950,7 @@ float16_t f64_to_f16 ( float64_t )
 **Форма вызова [`f64_to_f16`](../number.lm2#L13683):**
 
 ```lm2
-number\float\softfloat\f64_to_f16(input_arg1)
+number.float\softfloat\f64_to_f16(input_arg1)
 ```
 
 <a id="worked-capi_daba76c8b437021a"></a>
@@ -5960,10 +5960,10 @@ number\float\softfloat\f64_to_f16(input_arg1)
 
 ```lm2
 ReadF64ToF16:
-    inputFloat64T1 :number\float\softfloat\float64_t
-    return: number\float\softfloat\float16_t
+    inputFloat64T1 :number.float\softfloat\float64_t
+    return: number.float\softfloat\float16_t
     run:
-        return: number\float\softfloat\f64_to_f16(inputFloat64T1)
+        return: number.float\softfloat\f64_to_f16(inputFloat64T1)
 ```
 
 При вызове `run` получим значение типа `float16_t`. Его можно передать следующему методу с таким же типом входа.
@@ -5995,7 +5995,7 @@ float32_t f64_to_f32 ( float64_t )
 **Форма вызова [`f64_to_f32`](../number.lm2#L13692):**
 
 ```lm2
-number\float\softfloat\f64_to_f32(input_arg1)
+number.float\softfloat\f64_to_f32(input_arg1)
 ```
 
 **Реализация C:** [f64_to_f32.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_f32.c&lang=ru#line-44)
@@ -6027,7 +6027,7 @@ int_fast32_t f64_to_i32 ( float64_t , uint_fast8_t , bool )
 **Форма вызова [`f64_to_i32`](../number.lm2#L14375):**
 
 ```lm2
-number\float\softfloat\f64_to_i32(input_arg1 input_arg2 input_arg3)
+number.float\softfloat\f64_to_i32(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [f64_to_i32.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_i32.c&lang=ru#line-44)
@@ -6058,7 +6058,7 @@ int_fast32_t f64_to_i32_r_minMag ( float64_t , bool )
 **Форма вызова [`f64_to_i32_r_minMag`](../number.lm2#L14293):**
 
 ```lm2
-number\float\softfloat\f64_to_i32_r_minMag(input_arg1 input_arg2)
+number.float\softfloat\f64_to_i32_r_minMag(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f64_to_i32_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_i32_r_minMag.c&lang=ru#line-44)
@@ -6090,7 +6090,7 @@ int_fast64_t f64_to_i64 ( float64_t , uint_fast8_t , bool )
 **Форма вызова [`f64_to_i64`](../number.lm2#L14388):**
 
 ```lm2
-number\float\softfloat\f64_to_i64(input_arg1 input_arg2 input_arg3)
+number.float\softfloat\f64_to_i64(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [f64_to_i64.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_i64.c&lang=ru#line-44)
@@ -6121,7 +6121,7 @@ int_fast64_t f64_to_i64_r_minMag ( float64_t , bool )
 **Форма вызова [`f64_to_i64_r_minMag`](../number.lm2#L14304):**
 
 ```lm2
-number\float\softfloat\f64_to_i64_r_minMag(input_arg1 input_arg2)
+number.float\softfloat\f64_to_i64_r_minMag(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f64_to_i64_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_i64_r_minMag.c&lang=ru#line-44)
@@ -6153,7 +6153,7 @@ uint_fast32_t f64_to_ui32 ( float64_t , uint_fast8_t , bool )
 **Форма вызова [`f64_to_ui32`](../number.lm2#L14401):**
 
 ```lm2
-number\float\softfloat\f64_to_ui32(input_arg1 input_arg2 input_arg3)
+number.float\softfloat\f64_to_ui32(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [f64_to_ui32.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_ui32.c&lang=ru#line-44)
@@ -6184,7 +6184,7 @@ uint_fast32_t f64_to_ui32_r_minMag ( float64_t , bool )
 **Форма вызова [`f64_to_ui32_r_minMag`](../number.lm2#L14315):**
 
 ```lm2
-number\float\softfloat\f64_to_ui32_r_minMag(input_arg1 input_arg2)
+number.float\softfloat\f64_to_ui32_r_minMag(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f64_to_ui32_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_ui32_r_minMag.c&lang=ru#line-44)
@@ -6216,7 +6216,7 @@ uint_fast64_t f64_to_ui64 ( float64_t , uint_fast8_t , bool )
 **Форма вызова [`f64_to_ui64`](../number.lm2#L14414):**
 
 ```lm2
-number\float\softfloat\f64_to_ui64(input_arg1 input_arg2 input_arg3)
+number.float\softfloat\f64_to_ui64(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [f64_to_ui64.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_ui64.c&lang=ru#line-44)
@@ -6247,7 +6247,7 @@ uint_fast64_t f64_to_ui64_r_minMag ( float64_t , bool )
 **Форма вызова [`f64_to_ui64_r_minMag`](../number.lm2#L14326):**
 
 ```lm2
-number\float\softfloat\f64_to_ui64_r_minMag(input_arg1 input_arg2)
+number.float\softfloat\f64_to_ui64_r_minMag(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [f64_to_ui64_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_ui64_r_minMag.c&lang=ru#line-44)
@@ -6277,7 +6277,7 @@ extFloat80_t i32_to_extF80 ( int32_t )
 **Форма вызова [`i32_to_extF80`](../number.lm2#L13711):**
 
 ```lm2
-number\float\softfloat\i32_to_extF80(input_arg1)
+number.float\softfloat\i32_to_extF80(input_arg1)
 ```
 
 **Реализация C:** [i32_to_extF80.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi32_to_extF80.c&lang=ru#line-43)
@@ -6306,7 +6306,7 @@ void i32_to_extF80M ( int32_t , extFloat80_t * )
 **Форма вызова [`i32_to_extF80M`](../number.lm2#L14425):**
 
 ```lm2
-number\float\softfloat\i32_to_extF80M(input_arg1 input_arg2)
+number.float\softfloat\i32_to_extF80M(input_arg1 input_arg2)
 ```
 
 **Реализация C — варианты исходников:** [i32_to_extF80M.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi32_to_extF80M.c&lang=ru#line-44) · [i32_to_extF80M.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi32_to_extF80M.c&lang=ru#line-53)
@@ -6336,7 +6336,7 @@ float128_t i32_to_f128 ( int32_t )
 **Форма вызова [`i32_to_f128`](../number.lm2#L13720):**
 
 ```lm2
-number\float\softfloat\i32_to_f128(input_arg1)
+number.float\softfloat\i32_to_f128(input_arg1)
 ```
 
 **Реализация C:** [i32_to_f128.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi32_to_f128.c&lang=ru#line-42)
@@ -6365,7 +6365,7 @@ void i32_to_f128M ( int32_t , float128_t * )
 **Форма вызова [`i32_to_f128M`](../number.lm2#L14436):**
 
 ```lm2
-number\float\softfloat\i32_to_f128M(input_arg1 input_arg2)
+number.float\softfloat\i32_to_f128M(input_arg1 input_arg2)
 ```
 
 **Реализация C — варианты исходников:** [i32_to_f128M.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi32_to_f128M.c&lang=ru#line-44) · [i32_to_f128M.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi32_to_f128M.c&lang=ru#line-53)
@@ -6395,7 +6395,7 @@ float16_t i32_to_f16 ( int32_t )
 **Форма вызова [`i32_to_f16`](../number.lm2#L13729):**
 
 ```lm2
-number\float\softfloat\i32_to_f16(input_arg1)
+number.float\softfloat\i32_to_f16(input_arg1)
 ```
 
 <a id="worked-capi_22bda176c9691dbc"></a>
@@ -6406,9 +6406,9 @@ number\float\softfloat\i32_to_f16(input_arg1)
 ```lm2
 ReadI32ToF16:
     inputInt32T1 :int32_t
-    return: number\float\softfloat\float16_t
+    return: number.float\softfloat\float16_t
     run:
-        return: number\float\softfloat\i32_to_f16(inputInt32T1)
+        return: number.float\softfloat\i32_to_f16(inputInt32T1)
 ```
 
 При вызове `run` получим значение типа `float16_t`. Его можно передать следующему методу с таким же типом входа.
@@ -6440,7 +6440,7 @@ float32_t i32_to_f32 ( int32_t )
 **Форма вызова [`i32_to_f32`](../number.lm2#L13738):**
 
 ```lm2
-number\float\softfloat\i32_to_f32(input_arg1)
+number.float\softfloat\i32_to_f32(input_arg1)
 ```
 
 **Реализация C:** [i32_to_f32.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi32_to_f32.c&lang=ru#line-43)
@@ -6470,7 +6470,7 @@ float64_t i32_to_f64 ( int32_t )
 **Форма вызова [`i32_to_f64`](../number.lm2#L13747):**
 
 ```lm2
-number\float\softfloat\i32_to_f64(input_arg1)
+number.float\softfloat\i32_to_f64(input_arg1)
 ```
 
 **Реализация C:** [i32_to_f64.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi32_to_f64.c&lang=ru#line-43)
@@ -6500,7 +6500,7 @@ extFloat80_t i64_to_extF80 ( int64_t )
 **Форма вызова [`i64_to_extF80`](../number.lm2#L13757):**
 
 ```lm2
-number\float\softfloat\i64_to_extF80(input_arg1)
+number.float\softfloat\i64_to_extF80(input_arg1)
 ```
 
 **Реализация C:** [i64_to_extF80.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi64_to_extF80.c&lang=ru#line-43)
@@ -6529,7 +6529,7 @@ void i64_to_extF80M ( int64_t , extFloat80_t * )
 **Форма вызова [`i64_to_extF80M`](../number.lm2#L14447):**
 
 ```lm2
-number\float\softfloat\i64_to_extF80M(input_arg1 input_arg2)
+number.float\softfloat\i64_to_extF80M(input_arg1 input_arg2)
 ```
 
 **Реализация C — варианты исходников:** [i64_to_extF80M.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi64_to_extF80M.c&lang=ru#line-44) · [i64_to_extF80M.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi64_to_extF80M.c&lang=ru#line-53)
@@ -6559,7 +6559,7 @@ float128_t i64_to_f128 ( int64_t )
 **Форма вызова [`i64_to_f128`](../number.lm2#L13766):**
 
 ```lm2
-number\float\softfloat\i64_to_f128(input_arg1)
+number.float\softfloat\i64_to_f128(input_arg1)
 ```
 
 **Реализация C:** [i64_to_f128.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi64_to_f128.c&lang=ru#line-42)
@@ -6588,7 +6588,7 @@ void i64_to_f128M ( int64_t , float128_t * )
 **Форма вызова [`i64_to_f128M`](../number.lm2#L14458):**
 
 ```lm2
-number\float\softfloat\i64_to_f128M(input_arg1 input_arg2)
+number.float\softfloat\i64_to_f128M(input_arg1 input_arg2)
 ```
 
 **Реализация C — варианты исходников:** [i64_to_f128M.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi64_to_f128M.c&lang=ru#line-44) · [i64_to_f128M.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi64_to_f128M.c&lang=ru#line-53)
@@ -6618,7 +6618,7 @@ float16_t i64_to_f16 ( int64_t )
 **Форма вызова [`i64_to_f16`](../number.lm2#L13775):**
 
 ```lm2
-number\float\softfloat\i64_to_f16(input_arg1)
+number.float\softfloat\i64_to_f16(input_arg1)
 ```
 
 **Реализация C:** [i64_to_f16.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi64_to_f16.c&lang=ru#line-43)
@@ -6648,7 +6648,7 @@ float32_t i64_to_f32 ( int64_t )
 **Форма вызова [`i64_to_f32`](../number.lm2#L13784):**
 
 ```lm2
-number\float\softfloat\i64_to_f32(input_arg1)
+number.float\softfloat\i64_to_f32(input_arg1)
 ```
 
 **Реализация C:** [i64_to_f32.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi64_to_f32.c&lang=ru#line-43)
@@ -6678,7 +6678,7 @@ float64_t i64_to_f64 ( int64_t )
 **Форма вызова [`i64_to_f64`](../number.lm2#L13793):**
 
 ```lm2
-number\float\softfloat\i64_to_f64(input_arg1)
+number.float\softfloat\i64_to_f64(input_arg1)
 ```
 
 **Реализация C:** [i64_to_f64.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi64_to_f64.c&lang=ru#line-43)
@@ -6708,7 +6708,7 @@ void softfloat_raiseFlags ( uint_fast8_t )
 **Форма вызова [`softfloat_raiseFlags`](../number.lm2#L15123):**
 
 ```lm2
-number\float\softfloat\softfloat_raiseFlags(input_arg1)
+number.float\softfloat\softfloat_raiseFlags(input_arg1)
 ```
 
 <a id="worked-capi_6c03e5dc42ae5b4e"></a>
@@ -6718,7 +6718,7 @@ number\float\softfloat\softfloat_raiseFlags(input_arg1)
 
 ```lm2
 if: hasItem
-    number\float\softfloat\softfloat_raiseFlags(inputUintFast8T1)
+    number.float\softfloat\softfloat_raiseFlags(inputUintFast8T1)
     calls += 1
 ```
 
@@ -6751,7 +6751,7 @@ extFloat80_t ui32_to_extF80 ( uint32_t )
 **Форма вызова [`ui32_to_extF80`](../number.lm2#L15029):**
 
 ```lm2
-number\float\softfloat\ui32_to_extF80(input_arg1)
+number.float\softfloat\ui32_to_extF80(input_arg1)
 ```
 
 **Реализация C:** [ui32_to_extF80.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui32_to_extF80.c&lang=ru#line-42)
@@ -6780,7 +6780,7 @@ void ui32_to_extF80M ( uint32_t , extFloat80_t * )
 **Форма вызова [`ui32_to_extF80M`](../number.lm2#L14832):**
 
 ```lm2
-number\float\softfloat\ui32_to_extF80M(input_arg1 input_arg2)
+number.float\softfloat\ui32_to_extF80M(input_arg1 input_arg2)
 ```
 
 **Реализация C — варианты исходников:** [ui32_to_extF80M.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui32_to_extF80M.c&lang=ru#line-44) · [ui32_to_extF80M.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui32_to_extF80M.c&lang=ru#line-53)
@@ -6810,7 +6810,7 @@ float128_t ui32_to_f128 ( uint32_t )
 **Форма вызова [`ui32_to_f128`](../number.lm2#L15038):**
 
 ```lm2
-number\float\softfloat\ui32_to_f128(input_arg1)
+number.float\softfloat\ui32_to_f128(input_arg1)
 ```
 
 **Реализация C:** [ui32_to_f128.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui32_to_f128.c&lang=ru#line-42)
@@ -6839,7 +6839,7 @@ void ui32_to_f128M ( uint32_t , float128_t * )
 **Форма вызова [`ui32_to_f128M`](../number.lm2#L14843):**
 
 ```lm2
-number\float\softfloat\ui32_to_f128M(input_arg1 input_arg2)
+number.float\softfloat\ui32_to_f128M(input_arg1 input_arg2)
 ```
 
 **Реализация C — варианты исходников:** [ui32_to_f128M.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui32_to_f128M.c&lang=ru#line-44) · [ui32_to_f128M.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui32_to_f128M.c&lang=ru#line-53)
@@ -6869,7 +6869,7 @@ float16_t ui32_to_f16 ( uint32_t )
 **Форма вызова [`ui32_to_f16`](../number.lm2#L15047):**
 
 ```lm2
-number\float\softfloat\ui32_to_f16(input_arg1)
+number.float\softfloat\ui32_to_f16(input_arg1)
 ```
 
 **Реализация C:** [ui32_to_f16.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui32_to_f16.c&lang=ru#line-42)
@@ -6899,7 +6899,7 @@ float32_t ui32_to_f32 ( uint32_t )
 **Форма вызова [`ui32_to_f32`](../number.lm2#L15056):**
 
 ```lm2
-number\float\softfloat\ui32_to_f32(input_arg1)
+number.float\softfloat\ui32_to_f32(input_arg1)
 ```
 
 **Реализация C:** [ui32_to_f32.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui32_to_f32.c&lang=ru#line-42)
@@ -6929,7 +6929,7 @@ float64_t ui32_to_f64 ( uint32_t )
 **Форма вызова [`ui32_to_f64`](../number.lm2#L15065):**
 
 ```lm2
-number\float\softfloat\ui32_to_f64(input_arg1)
+number.float\softfloat\ui32_to_f64(input_arg1)
 ```
 
 **Реализация C:** [ui32_to_f64.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui32_to_f64.c&lang=ru#line-42)
@@ -6959,7 +6959,7 @@ extFloat80_t ui64_to_extF80 ( uint64_t )
 **Форма вызова [`ui64_to_extF80`](../number.lm2#L15075):**
 
 ```lm2
-number\float\softfloat\ui64_to_extF80(input_arg1)
+number.float\softfloat\ui64_to_extF80(input_arg1)
 ```
 
 **Реализация C:** [ui64_to_extF80.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui64_to_extF80.c&lang=ru#line-42)
@@ -6988,7 +6988,7 @@ void ui64_to_extF80M ( uint64_t , extFloat80_t * )
 **Форма вызова [`ui64_to_extF80M`](../number.lm2#L14854):**
 
 ```lm2
-number\float\softfloat\ui64_to_extF80M(input_arg1 input_arg2)
+number.float\softfloat\ui64_to_extF80M(input_arg1 input_arg2)
 ```
 
 **Реализация C — варианты исходников:** [ui64_to_extF80M.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui64_to_extF80M.c&lang=ru#line-44) · [ui64_to_extF80M.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui64_to_extF80M.c&lang=ru#line-53)
@@ -7018,7 +7018,7 @@ float128_t ui64_to_f128 ( uint64_t )
 **Форма вызова [`ui64_to_f128`](../number.lm2#L15084):**
 
 ```lm2
-number\float\softfloat\ui64_to_f128(input_arg1)
+number.float\softfloat\ui64_to_f128(input_arg1)
 ```
 
 **Реализация C:** [ui64_to_f128.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui64_to_f128.c&lang=ru#line-42)
@@ -7047,7 +7047,7 @@ void ui64_to_f128M ( uint64_t , float128_t * )
 **Форма вызова [`ui64_to_f128M`](../number.lm2#L14865):**
 
 ```lm2
-number\float\softfloat\ui64_to_f128M(input_arg1 input_arg2)
+number.float\softfloat\ui64_to_f128M(input_arg1 input_arg2)
 ```
 
 **Реализация C — варианты исходников:** [ui64_to_f128M.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui64_to_f128M.c&lang=ru#line-44) · [ui64_to_f128M.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui64_to_f128M.c&lang=ru#line-53)
@@ -7077,7 +7077,7 @@ float16_t ui64_to_f16 ( uint64_t )
 **Форма вызова [`ui64_to_f16`](../number.lm2#L15093):**
 
 ```lm2
-number\float\softfloat\ui64_to_f16(input_arg1)
+number.float\softfloat\ui64_to_f16(input_arg1)
 ```
 
 **Реализация C:** [ui64_to_f16.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui64_to_f16.c&lang=ru#line-42)
@@ -7107,7 +7107,7 @@ float32_t ui64_to_f32 ( uint64_t )
 **Форма вызова [`ui64_to_f32`](../number.lm2#L15102):**
 
 ```lm2
-number\float\softfloat\ui64_to_f32(input_arg1)
+number.float\softfloat\ui64_to_f32(input_arg1)
 ```
 
 **Реализация C:** [ui64_to_f32.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui64_to_f32.c&lang=ru#line-42)
@@ -7137,7 +7137,7 @@ float64_t ui64_to_f64 ( uint64_t )
 **Форма вызова [`ui64_to_f64`](../number.lm2#L15111):**
 
 ```lm2
-number\float\softfloat\ui64_to_f64(input_arg1)
+number.float\softfloat\ui64_to_f64(input_arg1)
 ```
 
 **Реализация C:** [ui64_to_f64.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui64_to_f64.c&lang=ru#line-42)

@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `document\dom`.
+Группа: `document.dom`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -25,12 +25,12 @@
 | `index`, `caption`, `t_head`, `t_foot`, `rows`, `row_out`, `new_row`, `t_bodies` | Позиция вставляемой/удаляемой строки или ячейки и получаемый узел/коллекция. Caption, t_head и t_foot задают соответствующие секции таблицы. |
 | `align`, `v_align`, `ch`, `ch_off`, `width`, `bg_color`, `border`, `cell_padding` | Выравнивание, размеры, объединение и оформление ячеек/столбцов. В get/set-парах эти параметры возвращают или задают одноимённое свойство DOM. |
 
-- [`document\dom\dom_html_table_caption_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L32019)
+- [`document.dom\dom_html_table_caption_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L32019)
 
   **Форма вызова [`dom_html_table_caption_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L32019):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_caption_element_get_align(input_element input_align)
+  document.dom\libdom\dom_html_table_caption_element_get_align(input_element input_align)
   ```
 
   **Реализация через макрос:** [html_tablecaption_element.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecaption_element.c&lang=ru#line-186) · [тело макроса: html_tablecaption_element.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecaption_element.c&lang=ru#line-150)
@@ -43,12 +43,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_caption_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L32007)
+- [`document.dom\dom_html_table_caption_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L32007)
 
   **Форма вызова [`dom_html_table_caption_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L32007):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_caption_element_set_align(input_element input_align)
+  document.dom\libdom\dom_html_table_caption_element_set_align(input_element input_align)
   ```
 
   **Реализация через макрос:** [html_tablecaption_element.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecaption_element.c&lang=ru#line-186) · [тело макроса: html_tablecaption_element.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecaption_element.c&lang=ru#line-167)
@@ -61,7 +61,7 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_element_create_caption`](../../docs/core_catalog/bindings/document.lm2#L32706)
+- [`document.dom\dom_html_table_element_create_caption`](../../docs/core_catalog/bindings/document.lm2#L32706)
 
   Получить или создать заголовок таблицы
 
@@ -70,7 +70,7 @@
   **Форма вызова [`dom_html_table_element_create_caption`](../../docs/core_catalog/bindings/document.lm2#L32706):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_create_caption(input_element input_caption)
+  document.dom\libdom\dom_html_table_element_create_caption(input_element input_caption)
   ```
 
   **Реализация C:** [html_table_element.c:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-452)
@@ -83,7 +83,7 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_element_create_t_foot`](../../docs/core_catalog/bindings/document.lm2#L32719)
+- [`document.dom\dom_html_table_element_create_t_foot`](../../docs/core_catalog/bindings/document.lm2#L32719)
 
   Получите или создайте ножку стола
 
@@ -92,7 +92,7 @@
   **Форма вызова [`dom_html_table_element_create_t_foot`](../../docs/core_catalog/bindings/document.lm2#L32719):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_create_t_foot(input_element input_t_foot)
+  document.dom\libdom\dom_html_table_element_create_t_foot(input_element input_t_foot)
   ```
 
   **Реализация C:** [html_table_element.c:525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-525)
@@ -105,7 +105,7 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_element_create_t_head`](../../docs/core_catalog/bindings/document.lm2#L32732)
+- [`document.dom\dom_html_table_element_create_t_head`](../../docs/core_catalog/bindings/document.lm2#L32732)
 
   Получить или создать заголовок таблицы
 
@@ -114,7 +114,7 @@
   **Форма вызова [`dom_html_table_element_create_t_head`](../../docs/core_catalog/bindings/document.lm2#L32732):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_create_t_head(input_element input_t_head)
+  document.dom\libdom\dom_html_table_element_create_t_head(input_element input_t_head)
   ```
 
   **Реализация C:** [html_table_element.c:601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-601)
@@ -127,7 +127,7 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_element_delete_caption`](../../docs/core_catalog/bindings/document.lm2#L35793)
+- [`document.dom\dom_html_table_element_delete_caption`](../../docs/core_catalog/bindings/document.lm2#L35793)
 
   Удалить заголовок таблицы, если он существует.
 
@@ -136,7 +136,7 @@
   **Форма вызова [`dom_html_table_element_delete_caption`](../../docs/core_catalog/bindings/document.lm2#L35793):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_delete_caption(input_element)
+  document.dom\libdom\dom_html_table_element_delete_caption(input_element)
   ```
 
   **Реализация C:** [html_table_element.c:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-497)
@@ -149,7 +149,7 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_element_delete_row`](../../docs/core_catalog/bindings/document.lm2#L32511)
+- [`document.dom\dom_html_table_element_delete_row`](../../docs/core_catalog/bindings/document.lm2#L32511)
 
   Удалить заголовок таблицы, если он существует.
 
@@ -158,7 +158,7 @@
   **Форма вызова [`dom_html_table_element_delete_row`](../../docs/core_catalog/bindings/document.lm2#L32511):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_delete_row(input_element input_index)
+  document.dom\libdom\dom_html_table_element_delete_row(input_element input_index)
   ```
 
   **Реализация C:** [html_table_element.c:909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-909)
@@ -171,7 +171,7 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_element_delete_t_foot`](../../docs/core_catalog/bindings/document.lm2#L35800)
+- [`document.dom\dom_html_table_element_delete_t_foot`](../../docs/core_catalog/bindings/document.lm2#L35800)
 
   Удалить таблицу Foot, если она существует.
 
@@ -180,7 +180,7 @@
   **Форма вызова [`dom_html_table_element_delete_t_foot`](../../docs/core_catalog/bindings/document.lm2#L35800):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_delete_t_foot(input_element)
+  document.dom\libdom\dom_html_table_element_delete_t_foot(input_element)
   ```
 
   **Реализация C:** [html_table_element.c:573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-573)
@@ -193,7 +193,7 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_element_delete_t_head`](../../docs/core_catalog/bindings/document.lm2#L35807)
+- [`document.dom\dom_html_table_element_delete_t_head`](../../docs/core_catalog/bindings/document.lm2#L35807)
 
   Удалить заголовок таблицы, если он существует.
 
@@ -202,7 +202,7 @@
   **Форма вызова [`dom_html_table_element_delete_t_head`](../../docs/core_catalog/bindings/document.lm2#L35807):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_delete_t_head(input_element)
+  document.dom\libdom\dom_html_table_element_delete_t_head(input_element)
   ```
 
   **Реализация C:** [html_table_element.c:650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-650)
@@ -215,12 +215,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L32782)
+- [`document.dom\dom_html_table_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L32782)
 
   **Форма вызова [`dom_html_table_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L32782):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_get_align(input_table input_align)
+  document.dom\libdom\dom_html_table_element_get_align(input_table input_align)
   ```
 
   **Реализация через макрос:** [html_table_element.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-190) · [тело макроса: html_table_element.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-154)
@@ -233,12 +233,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_element_get_bg_color`](../../docs/core_catalog/bindings/document.lm2#L32793)
+- [`document.dom\dom_html_table_element_get_bg_color`](../../docs/core_catalog/bindings/document.lm2#L32793)
 
   **Форма вызова [`dom_html_table_element_get_bg_color`](../../docs/core_catalog/bindings/document.lm2#L32793):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_get_bg_color(input_table input_bg_color)
+  document.dom\libdom\dom_html_table_element_get_bg_color(input_table input_bg_color)
   ```
 
   **Реализация через макрос:** [html_table_element.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-191) · [тело макроса: html_table_element.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-154)
@@ -251,12 +251,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_element_get_border`](../../docs/core_catalog/bindings/document.lm2#L32804)
+- [`document.dom\dom_html_table_element_get_border`](../../docs/core_catalog/bindings/document.lm2#L32804)
 
   **Форма вызова [`dom_html_table_element_get_border`](../../docs/core_catalog/bindings/document.lm2#L32804):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_get_border(input_table input_border)
+  document.dom\libdom\dom_html_table_element_get_border(input_table input_border)
   ```
 
   **Реализация через макрос:** [html_table_element.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-192) · [тело макроса: html_table_element.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-154)
@@ -269,14 +269,14 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_element_get_caption`](../../docs/core_catalog/bindings/document.lm2#L32745)
+- [`document.dom\dom_html_table_element_get_caption`](../../docs/core_catalog/bindings/document.lm2#L32745)
 
   Получить заголовок Атрибут
 
   **Форма вызова [`dom_html_table_element_get_caption`](../../docs/core_catalog/bindings/document.lm2#L32745):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_get_caption(input_element input_caption)
+  document.dom\libdom\dom_html_table_element_get_caption(input_element input_caption)
   ```
 
   **Реализация C:** [html_table_element.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-205)
@@ -289,12 +289,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_element_get_cell_padding`](../../docs/core_catalog/bindings/document.lm2#L32815)
+- [`document.dom\dom_html_table_element_get_cell_padding`](../../docs/core_catalog/bindings/document.lm2#L32815)
 
   **Форма вызова [`dom_html_table_element_get_cell_padding`](../../docs/core_catalog/bindings/document.lm2#L32815):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_get_cell_padding(input_table input_cell_padding)
+  document.dom\libdom\dom_html_table_element_get_cell_padding(input_table input_cell_padding)
   ```
 
   **Реализация через макрос:** [html_table_element.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-193) · [тело макроса: html_table_element.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-154)
@@ -307,12 +307,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_element_get_cell_spacing`](../../docs/core_catalog/bindings/document.lm2#L32826)
+- [`document.dom\dom_html_table_element_get_cell_spacing`](../../docs/core_catalog/bindings/document.lm2#L32826)
 
   **Форма вызова [`dom_html_table_element_get_cell_spacing`](../../docs/core_catalog/bindings/document.lm2#L32826):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_get_cell_spacing(input_table input_cell_spacing)
+  document.dom\libdom\dom_html_table_element_get_cell_spacing(input_table input_cell_spacing)
   ```
 
   **Реализация через макрос:** [html_table_element.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-194) · [тело макроса: html_table_element.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-154)
@@ -325,12 +325,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_element_get_frame`](../../docs/core_catalog/bindings/document.lm2#L32837)
+- [`document.dom\dom_html_table_element_get_frame`](../../docs/core_catalog/bindings/document.lm2#L32837)
 
   **Форма вызова [`dom_html_table_element_get_frame`](../../docs/core_catalog/bindings/document.lm2#L32837):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_get_frame(input_table input_frame)
+  document.dom\libdom\dom_html_table_element_get_frame(input_table input_frame)
   ```
 
   **Реализация через макрос:** [html_table_element.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-195) · [тело макроса: html_table_element.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-154)
@@ -343,7 +343,7 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_element_get_rows`](../../docs/core_catalog/bindings/document.lm2#L32679)
+- [`document.dom\dom_html_table_element_get_rows`](../../docs/core_catalog/bindings/document.lm2#L32679)
 
   Получить коллекцию строк
 
@@ -352,7 +352,7 @@
   **Форма вызова [`dom_html_table_element_get_rows`](../../docs/core_catalog/bindings/document.lm2#L32679):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_get_rows(input_element input_rows)
+  document.dom\libdom\dom_html_table_element_get_rows(input_element input_rows)
   ```
 
   <a id="worked-capi_35a323ac58e0482d"></a>
@@ -361,7 +361,7 @@
   Вызовем `dom_html_table_element_get_rows` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  observed :document\dom\libdom\dom_exception document\dom\libdom\dom_html_table_element_get_rows(element rows)
+  observed :document.dom\libdom\dom_exception document.dom\libdom\dom_html_table_element_get_rows(element rows)
   matched :int (observed = expectedStatus)
   ```
 
@@ -377,12 +377,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_element_get_rules`](../../docs/core_catalog/bindings/document.lm2#L32848)
+- [`document.dom\dom_html_table_element_get_rules`](../../docs/core_catalog/bindings/document.lm2#L32848)
 
   **Форма вызова [`dom_html_table_element_get_rules`](../../docs/core_catalog/bindings/document.lm2#L32848):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_get_rules(input_table input_rules)
+  document.dom\libdom\dom_html_table_element_get_rules(input_table input_rules)
   ```
 
   **Реализация через макрос:** [html_table_element.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-196) · [тело макроса: html_table_element.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-154)
@@ -395,12 +395,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_element_get_summary`](../../docs/core_catalog/bindings/document.lm2#L32859)
+- [`document.dom\dom_html_table_element_get_summary`](../../docs/core_catalog/bindings/document.lm2#L32859)
 
   **Форма вызова [`dom_html_table_element_get_summary`](../../docs/core_catalog/bindings/document.lm2#L32859):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_get_summary(input_table input_summary)
+  document.dom\libdom\dom_html_table_element_get_summary(input_table input_summary)
   ```
 
   **Реализация через макрос:** [html_table_element.c:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-197) · [тело макроса: html_table_element.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-154)
@@ -413,7 +413,7 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_element_get_t_bodies`](../../docs/core_catalog/bindings/document.lm2#L32692)
+- [`document.dom\dom_html_table_element_get_t_bodies`](../../docs/core_catalog/bindings/document.lm2#L32692)
 
   Получите коллекцию tBodies.
 
@@ -422,7 +422,7 @@
   **Форма вызова [`dom_html_table_element_get_t_bodies`](../../docs/core_catalog/bindings/document.lm2#L32692):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_get_t_bodies(input_element input_t_bodies)
+  document.dom\libdom\dom_html_table_element_get_t_bodies(input_element input_t_bodies)
   ```
 
   **Реализация C:** [html_table_element.c:436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-436)
@@ -435,14 +435,14 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_element_get_t_foot`](../../docs/core_catalog/bindings/document.lm2#L32758)
+- [`document.dom\dom_html_table_element_get_t_foot`](../../docs/core_catalog/bindings/document.lm2#L32758)
 
   Получите атрибут t_foot.
 
   **Форма вызова [`dom_html_table_element_get_t_foot`](../../docs/core_catalog/bindings/document.lm2#L32758):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_get_t_foot(input_element input_t_foot)
+  document.dom\libdom\dom_html_table_element_get_t_foot(input_element input_t_foot)
   ```
 
   **Реализация C:** [html_table_element.c:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-322)
@@ -455,14 +455,14 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_element_get_t_head`](../../docs/core_catalog/bindings/document.lm2#L32770)
+- [`document.dom\dom_html_table_element_get_t_head`](../../docs/core_catalog/bindings/document.lm2#L32770)
 
   Получите атрибут t_head.
 
   **Форма вызова [`dom_html_table_element_get_t_head`](../../docs/core_catalog/bindings/document.lm2#L32770):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_get_t_head(input_element input_t_head)
+  document.dom\libdom\dom_html_table_element_get_t_head(input_element input_t_head)
   ```
 
   **Реализация C:** [html_table_element.c:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-264)
@@ -475,12 +475,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L32870)
+- [`document.dom\dom_html_table_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L32870)
 
   **Форма вызова [`dom_html_table_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L32870):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_get_width(input_table input_width)
+  document.dom\libdom\dom_html_table_element_get_width(input_table input_width)
   ```
 
   **Реализация через макрос:** [html_table_element.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-198) · [тело макроса: html_table_element.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-154)
@@ -493,7 +493,7 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_element_insert_row`](../../docs/core_catalog/bindings/document.lm2#L32527)
+- [`document.dom\dom_html_table_element_insert_row`](../../docs/core_catalog/bindings/document.lm2#L32527)
 
   Вставьте новую строку в таблицу
 
@@ -502,7 +502,7 @@
   **Форма вызова [`dom_html_table_element_insert_row`](../../docs/core_catalog/bindings/document.lm2#L32527):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_insert_row(input_element input_index input_row_out)
+  document.dom\libdom\dom_html_table_element_insert_row(input_element input_index input_row_out)
   ```
 
   **Реализация C:** [html_table_element.c:737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-737)
@@ -515,12 +515,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L32577)
+- [`document.dom\dom_html_table_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L32577)
 
   **Форма вызова [`dom_html_table_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L32577):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_set_align(input_table input_align)
+  document.dom\libdom\dom_html_table_element_set_align(input_table input_align)
   ```
 
   **Реализация через макрос:** [html_table_element.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-190) · [тело макроса: html_table_element.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-171)
@@ -533,12 +533,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_element_set_bg_color`](../../docs/core_catalog/bindings/document.lm2#L32588)
+- [`document.dom\dom_html_table_element_set_bg_color`](../../docs/core_catalog/bindings/document.lm2#L32588)
 
   **Форма вызова [`dom_html_table_element_set_bg_color`](../../docs/core_catalog/bindings/document.lm2#L32588):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_set_bg_color(input_table input_bg_color)
+  document.dom\libdom\dom_html_table_element_set_bg_color(input_table input_bg_color)
   ```
 
   **Реализация через макрос:** [html_table_element.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-191) · [тело макроса: html_table_element.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-171)
@@ -551,12 +551,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_element_set_border`](../../docs/core_catalog/bindings/document.lm2#L32599)
+- [`document.dom\dom_html_table_element_set_border`](../../docs/core_catalog/bindings/document.lm2#L32599)
 
   **Форма вызова [`dom_html_table_element_set_border`](../../docs/core_catalog/bindings/document.lm2#L32599):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_set_border(input_table input_border)
+  document.dom\libdom\dom_html_table_element_set_border(input_table input_border)
   ```
 
   **Реализация через макрос:** [html_table_element.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-192) · [тело макроса: html_table_element.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-171)
@@ -569,14 +569,14 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_element_set_caption`](../../docs/core_catalog/bindings/document.lm2#L32540)
+- [`document.dom\dom_html_table_element_set_caption`](../../docs/core_catalog/bindings/document.lm2#L32540)
 
   Установите атрибут заголовка
 
   **Форма вызова [`dom_html_table_element_set_caption`](../../docs/core_catalog/bindings/document.lm2#L32540):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_set_caption(input_element input_caption)
+  document.dom\libdom\dom_html_table_element_set_caption(input_element input_caption)
   ```
 
   **Реализация C:** [html_table_element.c:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-233)
@@ -589,12 +589,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_element_set_cell_padding`](../../docs/core_catalog/bindings/document.lm2#L32610)
+- [`document.dom\dom_html_table_element_set_cell_padding`](../../docs/core_catalog/bindings/document.lm2#L32610)
 
   **Форма вызова [`dom_html_table_element_set_cell_padding`](../../docs/core_catalog/bindings/document.lm2#L32610):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_set_cell_padding(input_table input_cell_padding)
+  document.dom\libdom\dom_html_table_element_set_cell_padding(input_table input_cell_padding)
   ```
 
   **Реализация через макрос:** [html_table_element.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-193) · [тело макроса: html_table_element.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-171)
@@ -607,12 +607,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_element_set_cell_spacing`](../../docs/core_catalog/bindings/document.lm2#L32621)
+- [`document.dom\dom_html_table_element_set_cell_spacing`](../../docs/core_catalog/bindings/document.lm2#L32621)
 
   **Форма вызова [`dom_html_table_element_set_cell_spacing`](../../docs/core_catalog/bindings/document.lm2#L32621):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_set_cell_spacing(input_table input_cell_spacing)
+  document.dom\libdom\dom_html_table_element_set_cell_spacing(input_table input_cell_spacing)
   ```
 
   **Реализация через макрос:** [html_table_element.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-194) · [тело макроса: html_table_element.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-171)
@@ -625,12 +625,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_element_set_frame`](../../docs/core_catalog/bindings/document.lm2#L32632)
+- [`document.dom\dom_html_table_element_set_frame`](../../docs/core_catalog/bindings/document.lm2#L32632)
 
   **Форма вызова [`dom_html_table_element_set_frame`](../../docs/core_catalog/bindings/document.lm2#L32632):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_set_frame(input_table input_frame)
+  document.dom\libdom\dom_html_table_element_set_frame(input_table input_frame)
   ```
 
   **Реализация через макрос:** [html_table_element.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-195) · [тело макроса: html_table_element.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-171)
@@ -643,12 +643,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_element_set_rules`](../../docs/core_catalog/bindings/document.lm2#L32643)
+- [`document.dom\dom_html_table_element_set_rules`](../../docs/core_catalog/bindings/document.lm2#L32643)
 
   **Форма вызова [`dom_html_table_element_set_rules`](../../docs/core_catalog/bindings/document.lm2#L32643):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_set_rules(input_table input_rules)
+  document.dom\libdom\dom_html_table_element_set_rules(input_table input_rules)
   ```
 
   **Реализация через макрос:** [html_table_element.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-196) · [тело макроса: html_table_element.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-171)
@@ -661,12 +661,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_element_set_summary`](../../docs/core_catalog/bindings/document.lm2#L32654)
+- [`document.dom\dom_html_table_element_set_summary`](../../docs/core_catalog/bindings/document.lm2#L32654)
 
   **Форма вызова [`dom_html_table_element_set_summary`](../../docs/core_catalog/bindings/document.lm2#L32654):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_set_summary(input_table input_summary)
+  document.dom\libdom\dom_html_table_element_set_summary(input_table input_summary)
   ```
 
   **Реализация через макрос:** [html_table_element.c:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-197) · [тело макроса: html_table_element.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-171)
@@ -679,14 +679,14 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_element_set_t_foot`](../../docs/core_catalog/bindings/document.lm2#L32553)
+- [`document.dom\dom_html_table_element_set_t_foot`](../../docs/core_catalog/bindings/document.lm2#L32553)
 
   Установите атрибут t_foot.
 
   **Форма вызова [`dom_html_table_element_set_t_foot`](../../docs/core_catalog/bindings/document.lm2#L32553):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_set_t_foot(input_element input_t_foot)
+  document.dom\libdom\dom_html_table_element_set_t_foot(input_element input_t_foot)
   ```
 
   **Реализация C:** [html_table_element.c:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-349)
@@ -699,14 +699,14 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_element_set_t_head`](../../docs/core_catalog/bindings/document.lm2#L32565)
+- [`document.dom\dom_html_table_element_set_t_head`](../../docs/core_catalog/bindings/document.lm2#L32565)
 
   Установите атрибут t_head.
 
   **Форма вызова [`dom_html_table_element_set_t_head`](../../docs/core_catalog/bindings/document.lm2#L32565):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_set_t_head(input_element input_t_head)
+  document.dom\libdom\dom_html_table_element_set_t_head(input_element input_t_head)
   ```
 
   **Реализация C:** [html_table_element.c:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-291)
@@ -719,12 +719,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L32665)
+- [`document.dom\dom_html_table_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L32665)
 
   **Форма вызова [`dom_html_table_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L32665):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_element_set_width(input_table input_width)
+  document.dom\libdom\dom_html_table_element_set_width(input_table input_width)
   ```
 
   **Реализация через макрос:** [html_table_element.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-198) · [тело макроса: html_table_element.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=ru#line-171)
@@ -737,7 +737,7 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_section_element_delete_row`](../../docs/core_catalog/bindings/document.lm2#L33067)
+- [`document.dom\dom_html_table_section_element_delete_row`](../../docs/core_catalog/bindings/document.lm2#L33067)
 
   Удалить строку по заданному index
 
@@ -746,7 +746,7 @@
   **Форма вызова [`dom_html_table_section_element_delete_row`](../../docs/core_catalog/bindings/document.lm2#L33067):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_section_element_delete_row(input_element input_index)
+  document.dom\libdom\dom_html_table_section_element_delete_row(input_element input_index)
   ```
 
   **Реализация C:** [html_tablesection_element.c:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=ru#line-297)
@@ -759,12 +759,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_section_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L33154)
+- [`document.dom\dom_html_table_section_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L33154)
 
   **Форма вызова [`dom_html_table_section_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L33154):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_section_element_get_align(input_table_section input_align)
+  document.dom\libdom\dom_html_table_section_element_get_align(input_table_section input_align)
   ```
 
   **Реализация через макрос:** [html_tablesection_element.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=ru#line-190) · [тело макроса: html_tablesection_element.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=ru#line-154)
@@ -777,12 +777,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_section_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L33176)
+- [`document.dom\dom_html_table_section_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L33176)
 
   **Форма вызова [`dom_html_table_section_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L33176):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_section_element_get_ch(input_table_section input_ch)
+  document.dom\libdom\dom_html_table_section_element_get_ch(input_table_section input_ch)
   ```
 
   **Реализация через макрос:** [html_tablesection_element.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=ru#line-191) · [тело макроса: html_tablesection_element.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=ru#line-154)
@@ -795,12 +795,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_section_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L33165)
+- [`document.dom\dom_html_table_section_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L33165)
 
   **Форма вызова [`dom_html_table_section_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L33165):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_section_element_get_ch_off(input_table_section input_ch_off)
+  document.dom\libdom\dom_html_table_section_element_get_ch_off(input_table_section input_ch_off)
   ```
 
   **Реализация через макрос:** [html_tablesection_element.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=ru#line-192) · [тело макроса: html_tablesection_element.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=ru#line-154)
@@ -813,7 +813,7 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_section_element_get_rows`](../../docs/core_catalog/bindings/document.lm2#L33142)
+- [`document.dom\dom_html_table_section_element_get_rows`](../../docs/core_catalog/bindings/document.lm2#L33142)
 
   Получить коллекцию строк
 
@@ -822,7 +822,7 @@
   **Форма вызова [`dom_html_table_section_element_get_rows`](../../docs/core_catalog/bindings/document.lm2#L33142):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_section_element_get_rows(input_table_section input_rows)
+  document.dom\libdom\dom_html_table_section_element_get_rows(input_table_section input_rows)
   ```
 
   **Реализация C:** [html_tablesection_element.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=ru#line-214)
@@ -835,12 +835,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_section_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L33187)
+- [`document.dom\dom_html_table_section_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L33187)
 
   **Форма вызова [`dom_html_table_section_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L33187):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_section_element_get_v_align(input_table_section input_v_align)
+  document.dom\libdom\dom_html_table_section_element_get_v_align(input_table_section input_v_align)
   ```
 
   **Реализация через макрос:** [html_tablesection_element.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=ru#line-193) · [тело макроса: html_tablesection_element.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=ru#line-154)
@@ -853,7 +853,7 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_section_element_insert_row`](../../docs/core_catalog/bindings/document.lm2#L33083)
+- [`document.dom\dom_html_table_section_element_insert_row`](../../docs/core_catalog/bindings/document.lm2#L33083)
 
   Вставить строку перед данным index
 
@@ -862,7 +862,7 @@
   **Форма вызова [`dom_html_table_section_element_insert_row`](../../docs/core_catalog/bindings/document.lm2#L33083):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_section_element_insert_row(input_element input_index input_new_row)
+  document.dom\libdom\dom_html_table_section_element_insert_row(input_element input_index input_new_row)
   ```
 
   **Реализация C:** [html_tablesection_element.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=ru#line-230)
@@ -875,12 +875,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_section_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L33095)
+- [`document.dom\dom_html_table_section_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L33095)
 
   **Форма вызова [`dom_html_table_section_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L33095):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_section_element_set_align(input_table_section input_align)
+  document.dom\libdom\dom_html_table_section_element_set_align(input_table_section input_align)
   ```
 
   **Реализация через макрос:** [html_tablesection_element.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=ru#line-190) · [тело макроса: html_tablesection_element.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=ru#line-171)
@@ -893,12 +893,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_section_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L33117)
+- [`document.dom\dom_html_table_section_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L33117)
 
   **Форма вызова [`dom_html_table_section_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L33117):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_section_element_set_ch(input_table_section input_ch)
+  document.dom\libdom\dom_html_table_section_element_set_ch(input_table_section input_ch)
   ```
 
   **Реализация через макрос:** [html_tablesection_element.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=ru#line-191) · [тело макроса: html_tablesection_element.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=ru#line-171)
@@ -911,12 +911,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_section_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L33106)
+- [`document.dom\dom_html_table_section_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L33106)
 
   **Форма вызова [`dom_html_table_section_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L33106):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_section_element_set_ch_off(input_table_section input_ch_off)
+  document.dom\libdom\dom_html_table_section_element_set_ch_off(input_table_section input_ch_off)
   ```
 
   **Реализация через макрос:** [html_tablesection_element.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=ru#line-192) · [тело макроса: html_tablesection_element.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=ru#line-171)
@@ -929,12 +929,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_section_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L33128)
+- [`document.dom\dom_html_table_section_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L33128)
 
   **Форма вызова [`dom_html_table_section_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L33128):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_section_element_set_v_align(input_table_section input_v_align)
+  document.dom\libdom\dom_html_table_section_element_set_v_align(input_table_section input_v_align)
   ```
 
   **Реализация через макрос:** [html_tablesection_element.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=ru#line-193) · [тело макроса: html_tablesection_element.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=ru#line-171)
@@ -955,7 +955,7 @@
 | `index`, `cells`, `cell` | Позиция вставляемой/удаляемой строки или ячейки и получаемый узел/коллекция. Caption, t_head и t_foot задают соответствующие секции таблицы. |
 | `align`, `v_align`, `ch`, `ch_off`, `bg_color` | Выравнивание, размеры, объединение и оформление ячеек/столбцов. В get/set-парах эти параметры возвращают или задают одноимённое свойство DOM. |
 
-- [`document\dom\dom_html_table_row_element_delete_cell`](../../docs/core_catalog/bindings/document.lm2#L32884)
+- [`document.dom\dom_html_table_row_element_delete_cell`](../../docs/core_catalog/bindings/document.lm2#L32884)
 
   Удалить ячейку по заданному index
 
@@ -964,7 +964,7 @@
   **Форма вызова [`dom_html_table_row_element_delete_cell`](../../docs/core_catalog/bindings/document.lm2#L32884):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_row_element_delete_cell(input_element input_index)
+  document.dom\libdom\dom_html_table_row_element_delete_cell(input_element input_index)
   ```
 
   **Реализация C:** [html_tablerow_element.c:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=ru#line-433)
@@ -977,12 +977,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_row_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L33009)
+- [`document.dom\dom_html_table_row_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L33009)
 
   **Форма вызова [`dom_html_table_row_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L33009):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_row_element_get_align(input_table input_align)
+  document.dom\libdom\dom_html_table_row_element_get_align(input_table input_align)
   ```
 
   **Реализация через макрос:** [html_tablerow_element.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=ru#line-190) · [тело макроса: html_tablerow_element.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=ru#line-153)
@@ -995,12 +995,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_row_element_get_bg_color`](../../docs/core_catalog/bindings/document.lm2#L33020)
+- [`document.dom\dom_html_table_row_element_get_bg_color`](../../docs/core_catalog/bindings/document.lm2#L33020)
 
   **Форма вызова [`dom_html_table_row_element_get_bg_color`](../../docs/core_catalog/bindings/document.lm2#L33020):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_row_element_get_bg_color(input_table input_bg_color)
+  document.dom\libdom\dom_html_table_row_element_get_bg_color(input_table input_bg_color)
   ```
 
   **Реализация через макрос:** [html_tablerow_element.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=ru#line-191) · [тело макроса: html_tablerow_element.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=ru#line-153)
@@ -1013,7 +1013,7 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_row_element_get_cells`](../../docs/core_catalog/bindings/document.lm2#L32997)
+- [`document.dom\dom_html_table_row_element_get_cells`](../../docs/core_catalog/bindings/document.lm2#L32997)
 
   Получить коллекцию Cells
 
@@ -1022,7 +1022,7 @@
   **Форма вызова [`dom_html_table_row_element_get_cells`](../../docs/core_catalog/bindings/document.lm2#L32997):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_row_element_get_cells(input_element input_cells)
+  document.dom\libdom\dom_html_table_row_element_get_cells(input_element input_cells)
   ```
 
   <a id="worked-capi_163e0611e5cfed46"></a>
@@ -1031,7 +1031,7 @@
   Вызовем `dom_html_table_row_element_get_cells` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  observed :document\dom\libdom\dom_exception document\dom\libdom\dom_html_table_row_element_get_cells(element cells)
+  observed :document.dom\libdom\dom_exception document.dom\libdom\dom_html_table_row_element_get_cells(element cells)
   matched :int (observed = expectedStatus)
   ```
 
@@ -1047,12 +1047,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_row_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L33042)
+- [`document.dom\dom_html_table_row_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L33042)
 
   **Форма вызова [`dom_html_table_row_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L33042):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_row_element_get_ch(input_table input_ch)
+  document.dom\libdom\dom_html_table_row_element_get_ch(input_table input_ch)
   ```
 
   **Реализация через макрос:** [html_tablerow_element.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=ru#line-192) · [тело макроса: html_tablerow_element.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=ru#line-153)
@@ -1065,12 +1065,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_row_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L33031)
+- [`document.dom\dom_html_table_row_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L33031)
 
   **Форма вызова [`dom_html_table_row_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L33031):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_row_element_get_ch_off(input_table input_ch_off)
+  document.dom\libdom\dom_html_table_row_element_get_ch_off(input_table input_ch_off)
   ```
 
   **Реализация через макрос:** [html_tablerow_element.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=ru#line-193) · [тело макроса: html_tablerow_element.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=ru#line-153)
@@ -1083,7 +1083,7 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_row_element_get_row_index`](../../docs/core_catalog/bindings/document.lm2#L32970)
+- [`document.dom\dom_html_table_row_element_get_row_index`](../../docs/core_catalog/bindings/document.lm2#L32970)
 
   Получить index строки в логическом порядке
 
@@ -1092,7 +1092,7 @@
   **Форма вызова [`dom_html_table_row_element_get_row_index`](../../docs/core_catalog/bindings/document.lm2#L32970):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_row_element_get_row_index(input_table input_index)
+  document.dom\libdom\dom_html_table_row_element_get_row_index(input_table input_index)
   ```
 
   **Реализация C:** [html_tablerow_element.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=ru#line-203)
@@ -1105,7 +1105,7 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_row_element_get_section_row_index`](../../docs/core_catalog/bindings/document.lm2#L32983)
+- [`document.dom\dom_html_table_row_element_get_section_row_index`](../../docs/core_catalog/bindings/document.lm2#L32983)
 
   Получить index строки в ее разделе
 
@@ -1114,7 +1114,7 @@
   **Форма вызова [`dom_html_table_row_element_get_section_row_index`](../../docs/core_catalog/bindings/document.lm2#L32983):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_row_element_get_section_row_index(input_table_row input_section_row_index)
+  document.dom\libdom\dom_html_table_row_element_get_section_row_index(input_table_row input_section_row_index)
   ```
 
   **Реализация C:** [html_tablerow_element.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=ru#line-300)
@@ -1127,12 +1127,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_row_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L33053)
+- [`document.dom\dom_html_table_row_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L33053)
 
   **Форма вызова [`dom_html_table_row_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L33053):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_row_element_get_v_align(input_table input_v_align)
+  document.dom\libdom\dom_html_table_row_element_get_v_align(input_table input_v_align)
   ```
 
   **Реализация через макрос:** [html_tablerow_element.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=ru#line-194) · [тело макроса: html_tablerow_element.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=ru#line-153)
@@ -1145,7 +1145,7 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_row_element_insert_cell`](../../docs/core_catalog/bindings/document.lm2#L32900)
+- [`document.dom\dom_html_table_row_element_insert_cell`](../../docs/core_catalog/bindings/document.lm2#L32900)
 
   Вставить ячейку перед данным index
 
@@ -1154,7 +1154,7 @@
   **Форма вызова [`dom_html_table_row_element_insert_cell`](../../docs/core_catalog/bindings/document.lm2#L32900):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_row_element_insert_cell(input_element input_index input_cell)
+  document.dom\libdom\dom_html_table_row_element_insert_cell(input_element input_index input_cell)
   ```
 
   **Реализация C:** [html_tablerow_element.c:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=ru#line-366)
@@ -1167,12 +1167,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_row_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L32912)
+- [`document.dom\dom_html_table_row_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L32912)
 
   **Форма вызова [`dom_html_table_row_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L32912):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_row_element_set_align(input_table input_align)
+  document.dom\libdom\dom_html_table_row_element_set_align(input_table input_align)
   ```
 
   **Реализация через макрос:** [html_tablerow_element.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=ru#line-190) · [тело макроса: html_tablerow_element.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=ru#line-170)
@@ -1185,12 +1185,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_row_element_set_bg_color`](../../docs/core_catalog/bindings/document.lm2#L32923)
+- [`document.dom\dom_html_table_row_element_set_bg_color`](../../docs/core_catalog/bindings/document.lm2#L32923)
 
   **Форма вызова [`dom_html_table_row_element_set_bg_color`](../../docs/core_catalog/bindings/document.lm2#L32923):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_row_element_set_bg_color(input_table input_bg_color)
+  document.dom\libdom\dom_html_table_row_element_set_bg_color(input_table input_bg_color)
   ```
 
   **Реализация через макрос:** [html_tablerow_element.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=ru#line-191) · [тело макроса: html_tablerow_element.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=ru#line-170)
@@ -1203,12 +1203,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_row_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L32945)
+- [`document.dom\dom_html_table_row_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L32945)
 
   **Форма вызова [`dom_html_table_row_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L32945):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_row_element_set_ch(input_table input_ch)
+  document.dom\libdom\dom_html_table_row_element_set_ch(input_table input_ch)
   ```
 
   **Реализация через макрос:** [html_tablerow_element.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=ru#line-192) · [тело макроса: html_tablerow_element.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=ru#line-170)
@@ -1221,12 +1221,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_row_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32934)
+- [`document.dom\dom_html_table_row_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32934)
 
   **Форма вызова [`dom_html_table_row_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32934):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_row_element_set_ch_off(input_table input_ch_off)
+  document.dom\libdom\dom_html_table_row_element_set_ch_off(input_table input_ch_off)
   ```
 
   **Реализация через макрос:** [html_tablerow_element.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=ru#line-193) · [тело макроса: html_tablerow_element.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=ru#line-170)
@@ -1239,12 +1239,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_row_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L32956)
+- [`document.dom\dom_html_table_row_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L32956)
 
   **Форма вызова [`dom_html_table_row_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L32956):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_row_element_set_v_align(input_table input_v_align)
+  document.dom\libdom\dom_html_table_row_element_set_v_align(input_table input_v_align)
   ```
 
   **Реализация через макрос:** [html_tablerow_element.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=ru#line-194) · [тело макроса: html_tablerow_element.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=ru#line-170)
@@ -1264,12 +1264,12 @@
 | `table_cell`, `ele` | Документ, узел или специализированный элемент DOM, чьё содержимое/свойство обрабатывается. Объект определяет доступный набор операций. |
 | `align`, `v_align`, `ch`, `ch_off`, `width`, `height`, `col_span`, `row_span` | Выравнивание, размеры, объединение и оформление ячеек/столбцов. В get/set-парах эти параметры возвращают или задают одноимённое свойство DOM. |
 
-- [`document\dom\dom_html_table_cell_element_get_abbr`](../../docs/core_catalog/bindings/document.lm2#L32249)
+- [`document.dom\dom_html_table_cell_element_get_abbr`](../../docs/core_catalog/bindings/document.lm2#L32249)
 
   **Форма вызова [`dom_html_table_cell_element_get_abbr`](../../docs/core_catalog/bindings/document.lm2#L32249):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_get_abbr(input_table_cell input_abbr)
+  document.dom\libdom\dom_html_table_cell_element_get_abbr(input_table_cell input_abbr)
   ```
 
   **Реализация через макрос:** [html_tablecell_element.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-188) · [тело макроса: html_tablecell_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-151)
@@ -1282,12 +1282,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_cell_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L32260)
+- [`document.dom\dom_html_table_cell_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L32260)
 
   **Форма вызова [`dom_html_table_cell_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L32260):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_get_align(input_table_cell input_align)
+  document.dom\libdom\dom_html_table_cell_element_get_align(input_table_cell input_align)
   ```
 
   **Реализация через макрос:** [html_tablecell_element.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-189) · [тело макроса: html_tablecell_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-151)
@@ -1300,12 +1300,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_cell_element_get_axis`](../../docs/core_catalog/bindings/document.lm2#L32271)
+- [`document.dom\dom_html_table_cell_element_get_axis`](../../docs/core_catalog/bindings/document.lm2#L32271)
 
   **Форма вызова [`dom_html_table_cell_element_get_axis`](../../docs/core_catalog/bindings/document.lm2#L32271):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_get_axis(input_table_cell input_axis)
+  document.dom\libdom\dom_html_table_cell_element_get_axis(input_table_cell input_axis)
   ```
 
   **Реализация через макрос:** [html_tablecell_element.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-190) · [тело макроса: html_tablecell_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-151)
@@ -1318,12 +1318,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_cell_element_get_bg_color`](../../docs/core_catalog/bindings/document.lm2#L32282)
+- [`document.dom\dom_html_table_cell_element_get_bg_color`](../../docs/core_catalog/bindings/document.lm2#L32282)
 
   **Форма вызова [`dom_html_table_cell_element_get_bg_color`](../../docs/core_catalog/bindings/document.lm2#L32282):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_get_bg_color(input_table_cell input_bg_color)
+  document.dom\libdom\dom_html_table_cell_element_get_bg_color(input_table_cell input_bg_color)
   ```
 
   **Реализация через макрос:** [html_tablecell_element.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-191) · [тело макроса: html_tablecell_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-151)
@@ -1336,7 +1336,7 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_cell_element_get_cell_index`](../../docs/core_catalog/bindings/document.lm2#L32074)
+- [`document.dom\dom_html_table_cell_element_get_cell_index`](../../docs/core_catalog/bindings/document.lm2#L32074)
 
   Получите свойство cell_index.
 
@@ -1345,7 +1345,7 @@
   **Форма вызова [`dom_html_table_cell_element_get_cell_index`](../../docs/core_catalog/bindings/document.lm2#L32074):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_get_cell_index(input_table_cell input_cell_index)
+  document.dom\libdom\dom_html_table_cell_element_get_cell_index(input_table_cell input_cell_index)
   ```
 
   **Реализация C:** [html_tablecell_element.c:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-207)
@@ -1358,12 +1358,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_cell_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L32304)
+- [`document.dom\dom_html_table_cell_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L32304)
 
   **Форма вызова [`dom_html_table_cell_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L32304):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_get_ch(input_table_cell input_ch)
+  document.dom\libdom\dom_html_table_cell_element_get_ch(input_table_cell input_ch)
   ```
 
   **Реализация через макрос:** [html_tablecell_element.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-192) · [тело макроса: html_tablecell_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-151)
@@ -1376,12 +1376,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_cell_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32293)
+- [`document.dom\dom_html_table_cell_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32293)
 
   **Форма вызова [`dom_html_table_cell_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32293):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_get_ch_off(input_table_cell input_ch_off)
+  document.dom\libdom\dom_html_table_cell_element_get_ch_off(input_table_cell input_ch_off)
   ```
 
   **Реализация через макрос:** [html_tablecell_element.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-193) · [тело макроса: html_tablecell_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-151)
@@ -1394,7 +1394,7 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_cell_element_get_col_span`](../../docs/core_catalog/bindings/document.lm2#L32210)
+- [`document.dom\dom_html_table_cell_element_get_col_span`](../../docs/core_catalog/bindings/document.lm2#L32210)
 
   Получите свойство col_span.
 
@@ -1403,7 +1403,7 @@
   **Форма вызова [`dom_html_table_cell_element_get_col_span`](../../docs/core_catalog/bindings/document.lm2#L32210):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_get_col_span(input_table_cell input_col_span)
+  document.dom\libdom\dom_html_table_cell_element_get_col_span(input_table_cell input_col_span)
   ```
 
   **Реализация C:** [html_tablecell_element.c:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-266)
@@ -1416,12 +1416,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_cell_element_get_headers`](../../docs/core_catalog/bindings/document.lm2#L32315)
+- [`document.dom\dom_html_table_cell_element_get_headers`](../../docs/core_catalog/bindings/document.lm2#L32315)
 
   **Форма вызова [`dom_html_table_cell_element_get_headers`](../../docs/core_catalog/bindings/document.lm2#L32315):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_get_headers(input_table_cell input_headers)
+  document.dom\libdom\dom_html_table_cell_element_get_headers(input_table_cell input_headers)
   ```
 
   **Реализация через макрос:** [html_tablecell_element.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-194) · [тело макроса: html_tablecell_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-151)
@@ -1434,12 +1434,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_cell_element_get_height`](../../docs/core_catalog/bindings/document.lm2#L32326)
+- [`document.dom\dom_html_table_cell_element_get_height`](../../docs/core_catalog/bindings/document.lm2#L32326)
 
   **Форма вызова [`dom_html_table_cell_element_get_height`](../../docs/core_catalog/bindings/document.lm2#L32326):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_get_height(input_table_cell input_height)
+  document.dom\libdom\dom_html_table_cell_element_get_height(input_table_cell input_height)
   ```
 
   **Реализация через макрос:** [html_tablecell_element.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-195) · [тело макроса: html_tablecell_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-151)
@@ -1452,7 +1452,7 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_cell_element_get_no_wrap`](../../docs/core_catalog/bindings/document.lm2#L32237)
+- [`document.dom\dom_html_table_cell_element_get_no_wrap`](../../docs/core_catalog/bindings/document.lm2#L32237)
 
   Получите свойство no_wrap.
 
@@ -1461,7 +1461,7 @@
   **Форма вызова [`dom_html_table_cell_element_get_no_wrap`](../../docs/core_catalog/bindings/document.lm2#L32237):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_get_no_wrap(input_ele input_no_wrap)
+  document.dom\libdom\dom_html_table_cell_element_get_no_wrap(input_ele input_no_wrap)
   ```
 
   **Реализация C:** [html_tablecell_element.c:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-322)
@@ -1474,7 +1474,7 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_cell_element_get_row_span`](../../docs/core_catalog/bindings/document.lm2#L32223)
+- [`document.dom\dom_html_table_cell_element_get_row_span`](../../docs/core_catalog/bindings/document.lm2#L32223)
 
   Получите свойство row_span.
 
@@ -1483,7 +1483,7 @@
   **Форма вызова [`dom_html_table_cell_element_get_row_span`](../../docs/core_catalog/bindings/document.lm2#L32223):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_get_row_span(input_table_cell input_row_span)
+  document.dom\libdom\dom_html_table_cell_element_get_row_span(input_table_cell input_row_span)
   ```
 
   **Реализация C:** [html_tablecell_element.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-294)
@@ -1496,12 +1496,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_cell_element_get_scope`](../../docs/core_catalog/bindings/document.lm2#L32337)
+- [`document.dom\dom_html_table_cell_element_get_scope`](../../docs/core_catalog/bindings/document.lm2#L32337)
 
   **Форма вызова [`dom_html_table_cell_element_get_scope`](../../docs/core_catalog/bindings/document.lm2#L32337):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_get_scope(input_table_cell input_scope)
+  document.dom\libdom\dom_html_table_cell_element_get_scope(input_table_cell input_scope)
   ```
 
   **Реализация через макрос:** [html_tablecell_element.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-196) · [тело макроса: html_tablecell_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-151)
@@ -1514,12 +1514,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_cell_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L32348)
+- [`document.dom\dom_html_table_cell_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L32348)
 
   **Форма вызова [`dom_html_table_cell_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L32348):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_get_v_align(input_table_cell input_v_align)
+  document.dom\libdom\dom_html_table_cell_element_get_v_align(input_table_cell input_v_align)
   ```
 
   **Реализация через макрос:** [html_tablecell_element.c:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-197) · [тело макроса: html_tablecell_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-151)
@@ -1532,12 +1532,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_cell_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L32359)
+- [`document.dom\dom_html_table_cell_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L32359)
 
   **Форма вызова [`dom_html_table_cell_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L32359):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_get_width(input_table_cell input_width)
+  document.dom\libdom\dom_html_table_cell_element_get_width(input_table_cell input_width)
   ```
 
   <a id="worked-capi_86a09224c66186af"></a>
@@ -1546,7 +1546,7 @@
   Вызовем `dom_html_table_cell_element_get_width` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  observed :document\dom\libdom\dom_exception document\dom\libdom\dom_html_table_cell_element_get_width(table_cell width)
+  observed :document.dom\libdom\dom_exception document.dom\libdom\dom_html_table_cell_element_get_width(table_cell width)
   matched :int (observed = expectedStatus)
   ```
 
@@ -1562,12 +1562,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_cell_element_set_abbr`](../../docs/core_catalog/bindings/document.lm2#L32086)
+- [`document.dom\dom_html_table_cell_element_set_abbr`](../../docs/core_catalog/bindings/document.lm2#L32086)
 
   **Форма вызова [`dom_html_table_cell_element_set_abbr`](../../docs/core_catalog/bindings/document.lm2#L32086):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_set_abbr(input_table_cell input_abbr)
+  document.dom\libdom\dom_html_table_cell_element_set_abbr(input_table_cell input_abbr)
   ```
 
   **Реализация через макрос:** [html_tablecell_element.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-188) · [тело макроса: html_tablecell_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-168)
@@ -1580,12 +1580,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_cell_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L32097)
+- [`document.dom\dom_html_table_cell_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L32097)
 
   **Форма вызова [`dom_html_table_cell_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L32097):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_set_align(input_table_cell input_align)
+  document.dom\libdom\dom_html_table_cell_element_set_align(input_table_cell input_align)
   ```
 
   **Реализация через макрос:** [html_tablecell_element.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-189) · [тело макроса: html_tablecell_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-168)
@@ -1598,12 +1598,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_cell_element_set_axis`](../../docs/core_catalog/bindings/document.lm2#L32108)
+- [`document.dom\dom_html_table_cell_element_set_axis`](../../docs/core_catalog/bindings/document.lm2#L32108)
 
   **Форма вызова [`dom_html_table_cell_element_set_axis`](../../docs/core_catalog/bindings/document.lm2#L32108):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_set_axis(input_table_cell input_axis)
+  document.dom\libdom\dom_html_table_cell_element_set_axis(input_table_cell input_axis)
   ```
 
   **Реализация через макрос:** [html_tablecell_element.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-190) · [тело макроса: html_tablecell_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-168)
@@ -1616,12 +1616,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_cell_element_set_bg_color`](../../docs/core_catalog/bindings/document.lm2#L32119)
+- [`document.dom\dom_html_table_cell_element_set_bg_color`](../../docs/core_catalog/bindings/document.lm2#L32119)
 
   **Форма вызова [`dom_html_table_cell_element_set_bg_color`](../../docs/core_catalog/bindings/document.lm2#L32119):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_set_bg_color(input_table_cell input_bg_color)
+  document.dom\libdom\dom_html_table_cell_element_set_bg_color(input_table_cell input_bg_color)
   ```
 
   **Реализация через макрос:** [html_tablecell_element.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-191) · [тело макроса: html_tablecell_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-168)
@@ -1634,12 +1634,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_cell_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L32141)
+- [`document.dom\dom_html_table_cell_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L32141)
 
   **Форма вызова [`dom_html_table_cell_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L32141):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_set_ch(input_table_cell input_ch)
+  document.dom\libdom\dom_html_table_cell_element_set_ch(input_table_cell input_ch)
   ```
 
   **Реализация через макрос:** [html_tablecell_element.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-192) · [тело макроса: html_tablecell_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-168)
@@ -1652,12 +1652,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_cell_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32130)
+- [`document.dom\dom_html_table_cell_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32130)
 
   **Форма вызова [`dom_html_table_cell_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32130):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_set_ch_off(input_table_cell input_ch_off)
+  document.dom\libdom\dom_html_table_cell_element_set_ch_off(input_table_cell input_ch_off)
   ```
 
   **Реализация через макрос:** [html_tablecell_element.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-193) · [тело макроса: html_tablecell_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-168)
@@ -1670,7 +1670,7 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_cell_element_set_col_span`](../../docs/core_catalog/bindings/document.lm2#L32033)
+- [`document.dom\dom_html_table_cell_element_set_col_span`](../../docs/core_catalog/bindings/document.lm2#L32033)
 
   Установите свойство col_span.
 
@@ -1679,7 +1679,7 @@
   **Форма вызова [`dom_html_table_cell_element_set_col_span`](../../docs/core_catalog/bindings/document.lm2#L32033):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_set_col_span(input_table_cell input_col_span)
+  document.dom\libdom\dom_html_table_cell_element_set_col_span(input_table_cell input_col_span)
   ```
 
   **Реализация C:** [html_tablecell_element.c:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-280)
@@ -1692,12 +1692,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_cell_element_set_headers`](../../docs/core_catalog/bindings/document.lm2#L32152)
+- [`document.dom\dom_html_table_cell_element_set_headers`](../../docs/core_catalog/bindings/document.lm2#L32152)
 
   **Форма вызова [`dom_html_table_cell_element_set_headers`](../../docs/core_catalog/bindings/document.lm2#L32152):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_set_headers(input_table_cell input_headers)
+  document.dom\libdom\dom_html_table_cell_element_set_headers(input_table_cell input_headers)
   ```
 
   **Реализация через макрос:** [html_tablecell_element.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-194) · [тело макроса: html_tablecell_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-168)
@@ -1710,12 +1710,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_cell_element_set_height`](../../docs/core_catalog/bindings/document.lm2#L32163)
+- [`document.dom\dom_html_table_cell_element_set_height`](../../docs/core_catalog/bindings/document.lm2#L32163)
 
   **Форма вызова [`dom_html_table_cell_element_set_height`](../../docs/core_catalog/bindings/document.lm2#L32163):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_set_height(input_table_cell input_height)
+  document.dom\libdom\dom_html_table_cell_element_set_height(input_table_cell input_height)
   ```
 
   **Реализация через макрос:** [html_tablecell_element.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-195) · [тело макроса: html_tablecell_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-168)
@@ -1728,7 +1728,7 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_cell_element_set_no_wrap`](../../docs/core_catalog/bindings/document.lm2#L32060)
+- [`document.dom\dom_html_table_cell_element_set_no_wrap`](../../docs/core_catalog/bindings/document.lm2#L32060)
 
   Установите свойство no_wrap.
 
@@ -1737,7 +1737,7 @@
   **Форма вызова [`dom_html_table_cell_element_set_no_wrap`](../../docs/core_catalog/bindings/document.lm2#L32060):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_set_no_wrap(input_ele input_no_wrap)
+  document.dom\libdom\dom_html_table_cell_element_set_no_wrap(input_ele input_no_wrap)
   ```
 
   **Реализация C:** [html_tablecell_element.c:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-336)
@@ -1750,7 +1750,7 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_cell_element_set_row_span`](../../docs/core_catalog/bindings/document.lm2#L32046)
+- [`document.dom\dom_html_table_cell_element_set_row_span`](../../docs/core_catalog/bindings/document.lm2#L32046)
 
   Установите свойство row_span.
 
@@ -1759,7 +1759,7 @@
   **Форма вызова [`dom_html_table_cell_element_set_row_span`](../../docs/core_catalog/bindings/document.lm2#L32046):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_set_row_span(input_table_cell input_row_span)
+  document.dom\libdom\dom_html_table_cell_element_set_row_span(input_table_cell input_row_span)
   ```
 
   **Реализация C:** [html_tablecell_element.c:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-308)
@@ -1772,12 +1772,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_cell_element_set_scope`](../../docs/core_catalog/bindings/document.lm2#L32174)
+- [`document.dom\dom_html_table_cell_element_set_scope`](../../docs/core_catalog/bindings/document.lm2#L32174)
 
   **Форма вызова [`dom_html_table_cell_element_set_scope`](../../docs/core_catalog/bindings/document.lm2#L32174):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_set_scope(input_table_cell input_scope)
+  document.dom\libdom\dom_html_table_cell_element_set_scope(input_table_cell input_scope)
   ```
 
   **Реализация через макрос:** [html_tablecell_element.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-196) · [тело макроса: html_tablecell_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-168)
@@ -1790,12 +1790,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_cell_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L32185)
+- [`document.dom\dom_html_table_cell_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L32185)
 
   **Форма вызова [`dom_html_table_cell_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L32185):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_set_v_align(input_table_cell input_v_align)
+  document.dom\libdom\dom_html_table_cell_element_set_v_align(input_table_cell input_v_align)
   ```
 
   **Реализация через макрос:** [html_tablecell_element.c:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-197) · [тело макроса: html_tablecell_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-168)
@@ -1808,12 +1808,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_cell_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L32196)
+- [`document.dom\dom_html_table_cell_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L32196)
 
   **Форма вызова [`dom_html_table_cell_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L32196):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_cell_element_set_width(input_table_cell input_width)
+  document.dom\libdom\dom_html_table_cell_element_set_width(input_table_cell input_width)
   ```
 
   **Реализация через макрос:** [html_tablecell_element.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-198) · [тело макроса: html_tablecell_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=ru#line-168)
@@ -1833,12 +1833,12 @@
 | `table_col` | Документ, узел или специализированный элемент DOM, чьё содержимое/свойство обрабатывается. Объект определяет доступный набор операций. |
 | `align`, `v_align`, `ch`, `ch_off`, `width`, `span` | Выравнивание, размеры, объединение и оформление ячеек/столбцов. В get/set-парах эти параметры возвращают или задают одноимённое свойство DOM. |
 
-- [`document\dom\dom_html_table_col_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L32440)
+- [`document.dom\dom_html_table_col_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L32440)
 
   **Форма вызова [`dom_html_table_col_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L32440):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_col_element_get_align(input_table_col input_align)
+  document.dom\libdom\dom_html_table_col_element_get_align(input_table_col input_align)
   ```
 
   **Реализация через макрос:** [html_tablecol_element.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=ru#line-210) · [тело макроса: html_tablecol_element.c:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=ru#line-174)
@@ -1851,12 +1851,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_col_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L32462)
+- [`document.dom\dom_html_table_col_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L32462)
 
   **Форма вызова [`dom_html_table_col_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L32462):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_col_element_get_ch(input_table_col input_ch)
+  document.dom\libdom\dom_html_table_col_element_get_ch(input_table_col input_ch)
   ```
 
   **Реализация через макрос:** [html_tablecol_element.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=ru#line-211) · [тело макроса: html_tablecol_element.c:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=ru#line-174)
@@ -1869,12 +1869,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_col_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32451)
+- [`document.dom\dom_html_table_col_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32451)
 
   **Форма вызова [`dom_html_table_col_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32451):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_col_element_get_ch_off(input_table_col input_ch_off)
+  document.dom\libdom\dom_html_table_col_element_get_ch_off(input_table_col input_ch_off)
   ```
 
   **Реализация через макрос:** [html_tablecol_element.c:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=ru#line-212) · [тело макроса: html_tablecol_element.c:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=ru#line-174)
@@ -1887,14 +1887,14 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_col_element_get_span`](../../docs/core_catalog/bindings/document.lm2#L32428)
+- [`document.dom\dom_html_table_col_element_get_span`](../../docs/core_catalog/bindings/document.lm2#L32428)
 
   Получить свойство ширины
 
   **Форма вызова [`dom_html_table_col_element_get_span`](../../docs/core_catalog/bindings/document.lm2#L32428):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_col_element_get_span(input_table_col input_span)
+  document.dom\libdom\dom_html_table_col_element_get_span(input_table_col input_span)
   ```
 
   **Реализация C:** [html_tablecol_element.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=ru#line-92)
@@ -1907,12 +1907,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_col_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L32473)
+- [`document.dom\dom_html_table_col_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L32473)
 
   **Форма вызова [`dom_html_table_col_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L32473):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_col_element_get_v_align(input_table_col input_v_align)
+  document.dom\libdom\dom_html_table_col_element_get_v_align(input_table_col input_v_align)
   ```
 
   **Реализация через макрос:** [html_tablecol_element.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=ru#line-213) · [тело макроса: html_tablecol_element.c:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=ru#line-174)
@@ -1925,12 +1925,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_col_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L32484)
+- [`document.dom\dom_html_table_col_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L32484)
 
   **Форма вызова [`dom_html_table_col_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L32484):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_col_element_get_width(input_table_col input_width)
+  document.dom\libdom\dom_html_table_col_element_get_width(input_table_col input_width)
   ```
 
   <a id="worked-capi_08845ddee151fd97"></a>
@@ -1939,7 +1939,7 @@
   Вызовем `dom_html_table_col_element_get_width` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  observed :document\dom\libdom\dom_exception document\dom\libdom\dom_html_table_col_element_get_width(table_col width)
+  observed :document.dom\libdom\dom_exception document.dom\libdom\dom_html_table_col_element_get_width(table_col width)
   matched :int (observed = expectedStatus)
   ```
 
@@ -1955,12 +1955,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_col_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L32371)
+- [`document.dom\dom_html_table_col_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L32371)
 
   **Форма вызова [`dom_html_table_col_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L32371):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_col_element_set_align(input_table_col input_align)
+  document.dom\libdom\dom_html_table_col_element_set_align(input_table_col input_align)
   ```
 
   **Реализация через макрос:** [html_tablecol_element.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=ru#line-210) · [тело макроса: html_tablecol_element.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=ru#line-191)
@@ -1973,12 +1973,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_col_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L32393)
+- [`document.dom\dom_html_table_col_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L32393)
 
   **Форма вызова [`dom_html_table_col_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L32393):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_col_element_set_ch(input_table_col input_ch)
+  document.dom\libdom\dom_html_table_col_element_set_ch(input_table_col input_ch)
   ```
 
   **Реализация через макрос:** [html_tablecol_element.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=ru#line-211) · [тело макроса: html_tablecol_element.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=ru#line-191)
@@ -1991,12 +1991,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_col_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32382)
+- [`document.dom\dom_html_table_col_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32382)
 
   **Форма вызова [`dom_html_table_col_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32382):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_col_element_set_ch_off(input_table_col input_ch_off)
+  document.dom\libdom\dom_html_table_col_element_set_ch_off(input_table_col input_ch_off)
   ```
 
   **Реализация через макрос:** [html_tablecol_element.c:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=ru#line-212) · [тело макроса: html_tablecol_element.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=ru#line-191)
@@ -2009,14 +2009,14 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_col_element_set_span`](../../docs/core_catalog/bindings/document.lm2#L32497)
+- [`document.dom\dom_html_table_col_element_set_span`](../../docs/core_catalog/bindings/document.lm2#L32497)
 
   Установите свойство ширины
 
   **Форма вызова [`dom_html_table_col_element_set_span`](../../docs/core_catalog/bindings/document.lm2#L32497):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_col_element_set_span(input_table_col input_span)
+  document.dom\libdom\dom_html_table_col_element_set_span(input_table_col input_span)
   ```
 
   **Реализация C:** [html_tablecol_element.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=ru#line-104)
@@ -2029,12 +2029,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_col_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L32404)
+- [`document.dom\dom_html_table_col_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L32404)
 
   **Форма вызова [`dom_html_table_col_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L32404):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_col_element_set_v_align(input_table_col input_v_align)
+  document.dom\libdom\dom_html_table_col_element_set_v_align(input_table_col input_v_align)
   ```
 
   **Реализация через макрос:** [html_tablecol_element.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=ru#line-213) · [тело макроса: html_tablecol_element.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=ru#line-191)
@@ -2047,12 +2047,12 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\dom\dom_html_table_col_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L32415)
+- [`document.dom\dom_html_table_col_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L32415)
 
   **Форма вызова [`dom_html_table_col_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L32415):**
 
   ```lm2
-  document\dom\libdom\dom_html_table_col_element_set_width(input_table_col input_width)
+  document.dom\libdom\dom_html_table_col_element_set_width(input_table_col input_width)
   ```
 
   **Реализация через макрос:** [html_tablecol_element.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=ru#line-214) · [тело макроса: html_tablecol_element.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=ru#line-191)

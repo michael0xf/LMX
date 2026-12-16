@@ -6,7 +6,7 @@ Windows — the SDL 3 library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `ui\window`.
+Group: `ui.window`.
 
 Create a window with dimensions and properties, then service events and update its state in response to the user. Position, visibility and display mode are separate settings; destroying the window ends the resource lifetime.
 
@@ -37,7 +37,7 @@ Creation and initialization prepare working state; reset returns it to the start
 | `props` | The property set for CreateWindowWithProperties. |
 | `window` | The window for which an OpenGL context is created. |
 
-- [`ui\window\CreatePopupWindow`](../../docs/core_catalog/bindings/ui.lm2#L14533)
+- [`ui.window\CreatePopupWindow`](../../docs/core_catalog/bindings/ui.lm2#L14533)
 
   Create a child popup window of the specified parent window.
 
@@ -47,7 +47,7 @@ Creation and initialization prepare working state; reset returns it to the start
   **Call shape [`SDL_CreatePopupWindow`](../../docs/core_catalog/bindings/ui.lm2#L14533):**
 
   ```lm2
-  ui\window\sdl\CreatePopupWindow(input_parent input_offset_x input_offset_y input_w input_h input_flags)
+  ui.window\sdl\CreatePopupWindow(input_parent input_offset_x input_offset_y input_w input_h input_flags)
   ```
 
   <details>
@@ -124,7 +124,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\CreateWindow`](../../docs/core_catalog/bindings/ui.lm2#L14318)
+- [`ui.window\CreateWindow`](../../docs/core_catalog/bindings/ui.lm2#L14318)
 
   Create a window with the specified dimensions and flags.
 
@@ -134,7 +134,7 @@ Creation and initialization prepare working state; reset returns it to the start
   **Call shape [`SDL_CreateWindow`](../../docs/core_catalog/bindings/ui.lm2#L14318):**
 
   ```lm2
-  ui\window\sdl\CreateWindow(input_title input_w input_h input_flags)
+  ui.window\sdl\CreateWindow(input_title input_w input_h input_flags)
   ```
 
   <details>
@@ -229,7 +229,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\CreateWindowWithProperties`](../../docs/core_catalog/bindings/ui.lm2#L14117)
+- [`ui.window\CreateWindowWithProperties`](../../docs/core_catalog/bindings/ui.lm2#L14117)
 
   Create a window with the specified properties.
 
@@ -239,7 +239,7 @@ Creation and initialization prepare working state; reset returns it to the start
   **Call shape [`SDL_CreateWindowWithProperties`](../../docs/core_catalog/bindings/ui.lm2#L14117):**
 
   ```lm2
-  ui\window\sdl\CreateWindowWithProperties(input_props)
+  ui.window\sdl\CreateWindowWithProperties(input_props)
   ```
 
   <a id="worked-capi_de01ce8c18a99101"></a>
@@ -248,7 +248,7 @@ Creation and initialization prepare working state; reset returns it to the start
   Save the address returned by `CreateWindowWithProperties` and check it before accessing the data.
 
   ```lm2
-  address :@ui\window\sdl\SDL_Window ui\window\sdl\CreateWindowWithProperties(props)
+  address :@ui.window\sdl\SDL_Window ui.window\sdl\CreateWindowWithProperties(props)
   hasAddress :int (address != 0)
   ```
 
@@ -409,7 +409,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\GL_CreateContext`](../../docs/core_catalog/bindings/ui.lm2#L15040)
+- [`ui.window\GL_CreateContext`](../../docs/core_catalog/bindings/ui.lm2#L15040)
 
   Create an OpenGL context for an OpenGL window, and make it current.
 
@@ -419,7 +419,7 @@ Creation and initialization prepare working state; reset returns it to the start
   **Call shape [`SDL_GL_CreateContext`](../../docs/core_catalog/bindings/ui.lm2#L15040):**
 
   ```lm2
-  ui\window\sdl\GL_CreateContext(input_window)
+  ui.window\sdl\GL_CreateContext(input_window)
   ```
 
   <details>
@@ -467,14 +467,14 @@ Completion operations close an exchange or release resources owned by an object.
 | `window`, `context` | The window, its surface or the OpenGL context released by the corresponding Destroy function. |
 | `displayID`, `w`, `h`, `refresh_rate`, `include_high_density_modes`, `closest` | The nearest-fullscreen-mode query takes a display, dimensions and refresh rate in hertz. The flag includes high-density modes; closest receives the found mode. |
 
-- [`ui\window\DestroyWindow`](../../docs/core_catalog/bindings/ui.lm2#L15279)
+- [`ui.window\DestroyWindow`](../../docs/core_catalog/bindings/ui.lm2#L15279)
 
   Destroy a window.
 
   **Call shape [`SDL_DestroyWindow`](../../docs/core_catalog/bindings/ui.lm2#L15279):**
 
   ```lm2
-  ui\window\sdl\DestroyWindow(input_window)
+  ui.window\sdl\DestroyWindow(input_window)
   ```
 
   <details>
@@ -507,7 +507,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\DestroyWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L15153)
+- [`ui.window\DestroyWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L15153)
 
   Destroy the surface associated with the window.
 
@@ -517,7 +517,7 @@ Completion operations close an exchange or release resources owned by an object.
   **Call shape [`SDL_DestroyWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L15153):**
 
   ```lm2
-  ui\window\sdl\DestroyWindowSurface(input_window)
+  ui.window\sdl\DestroyWindowSurface(input_window)
   ```
 
   <details>
@@ -542,7 +542,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`ui\window\GL_DestroyContext`](../../docs/core_catalog/bindings/ui.lm2#L14105)
+- [`ui.window\GL_DestroyContext`](../../docs/core_catalog/bindings/ui.lm2#L14105)
 
   Delete an OpenGL context.
 
@@ -552,7 +552,7 @@ Completion operations close an exchange or release resources owned by an object.
   **Call shape [`SDL_GL_DestroyContext`](../../docs/core_catalog/bindings/ui.lm2#L14105):**
 
   ```lm2
-  ui\window\sdl\GL_DestroyContext(input_context)
+  ui.window\sdl\GL_DestroyContext(input_context)
   ```
 
   <a id="worked-capi_841dc1780a6cd5c1"></a>
@@ -562,7 +562,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   ```lm2
   matches :int 0
-  flag :native_bool ui\window\sdl\GL_DestroyContext(context)
+  flag :native_bool ui.window\sdl\GL_DestroyContext(context)
   if: flag
       matches += 1
   ```
@@ -590,7 +590,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`ui\window\GetClosestFullscreenDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L14218)
+- [`ui.window\GetClosestFullscreenDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L14218)
 
   Get the closest match to the requested display mode.
 
@@ -600,7 +600,7 @@ Completion operations close an exchange or release resources owned by an object.
   **Call shape [`SDL_GetClosestFullscreenDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L14218):**
 
   ```lm2
-  ui\window\sdl\GetClosestFullscreenDisplayMode(input_displayID input_w input_h input_refresh_rate input_include_high_density_modes input_closest)
+  ui.window\sdl\GetClosestFullscreenDisplayMode(input_displayID input_w input_h input_refresh_rate input_include_high_density_modes input_closest)
   ```
 
   <details>
@@ -638,7 +638,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 Window selects the window for a keyboard/mouse-grab or parent query. GetGrabbedWindow takes no arguments and returns the grabbed window.
 
-- [`ui\window\GetGrabbedWindow`](../../docs/core_catalog/bindings/ui.lm2#L14967)
+- [`ui.window\GetGrabbedWindow`](../../docs/core_catalog/bindings/ui.lm2#L14967)
 
   Get the window that currently has an input grab enabled.
 
@@ -647,7 +647,7 @@ Window selects the window for a keyboard/mouse-grab or parent query. GetGrabbedW
   **Call shape [`SDL_GetGrabbedWindow`](../../docs/core_catalog/bindings/ui.lm2#L14967):**
 
   ```lm2
-  ui\window\sdl\GetGrabbedWindow()
+  ui.window\sdl\GetGrabbedWindow()
   ```
 
   <details>
@@ -672,7 +672,7 @@ Window selects the window for a keyboard/mouse-grab or parent query. GetGrabbedW
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\GetWindowKeyboardGrab`](../../docs/core_catalog/bindings/ui.lm2#L15167)
+- [`ui.window\GetWindowKeyboardGrab`](../../docs/core_catalog/bindings/ui.lm2#L15167)
 
   Get a window's keyboard grab mode.
 
@@ -681,7 +681,7 @@ Window selects the window for a keyboard/mouse-grab or parent query. GetGrabbedW
   **Call shape [`SDL_GetWindowKeyboardGrab`](../../docs/core_catalog/bindings/ui.lm2#L15167):**
 
   ```lm2
-  ui\window\sdl\GetWindowKeyboardGrab(input_window)
+  ui.window\sdl\GetWindowKeyboardGrab(input_window)
   ```
 
   <details>
@@ -705,7 +705,7 @@ Window selects the window for a keyboard/mouse-grab or parent query. GetGrabbedW
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\GetWindowMouseGrab`](../../docs/core_catalog/bindings/ui.lm2#L15174)
+- [`ui.window\GetWindowMouseGrab`](../../docs/core_catalog/bindings/ui.lm2#L15174)
 
   Get a window's mouse grab mode.
 
@@ -714,7 +714,7 @@ Window selects the window for a keyboard/mouse-grab or parent query. GetGrabbedW
   **Call shape [`SDL_GetWindowMouseGrab`](../../docs/core_catalog/bindings/ui.lm2#L15174):**
 
   ```lm2
-  ui\window\sdl\GetWindowMouseGrab(input_window)
+  ui.window\sdl\GetWindowMouseGrab(input_window)
   ```
 
   <a id="worked-capi_337f2c18ea84971a"></a>
@@ -724,7 +724,7 @@ Window selects the window for a keyboard/mouse-grab or parent query. GetGrabbedW
 
   ```lm2
   matches :int 0
-  flag :native_bool ui\window\sdl\GetWindowMouseGrab(window)
+  flag :native_bool ui.window\sdl\GetWindowMouseGrab(window)
   if: flag
       matches += 1
   ```
@@ -755,7 +755,7 @@ Window selects the window for a keyboard/mouse-grab or parent query. GetGrabbedW
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\GetWindowParent`](../../docs/core_catalog/bindings/ui.lm2#L14993)
+- [`ui.window\GetWindowParent`](../../docs/core_catalog/bindings/ui.lm2#L14993)
 
   Get parent of a window.
 
@@ -765,7 +765,7 @@ Window selects the window for a keyboard/mouse-grab or parent query. GetGrabbedW
   **Call shape [`SDL_GetWindowParent`](../../docs/core_catalog/bindings/ui.lm2#L14993):**
 
   ```lm2
-  ui\window\sdl\GetWindowParent(input_window)
+  ui.window\sdl\GetWindowParent(input_window)
   ```
 
   <details>
@@ -798,7 +798,7 @@ The following methods operate on the selected family’s state and data.
 | `window` | The window to show, hide, minimize, maximize or raise. |
 | `x`, `y` | The input system-menu position in window-client coordinates. |
 
-- [`ui\window\HideWindow`](../../docs/core_catalog/bindings/ui.lm2#L15181)
+- [`ui.window\HideWindow`](../../docs/core_catalog/bindings/ui.lm2#L15181)
 
   Hide a window.
 
@@ -808,7 +808,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`SDL_HideWindow`](../../docs/core_catalog/bindings/ui.lm2#L15181):**
 
   ```lm2
-  ui\window\sdl\HideWindow(input_window)
+  ui.window\sdl\HideWindow(input_window)
   ```
 
   <a id="worked-capi_42b9e9b998bc06d6"></a>
@@ -818,7 +818,7 @@ The following methods operate on the selected family’s state and data.
 
   ```lm2
   matches :int 0
-  flag :native_bool ui\window\sdl\HideWindow(window)
+  flag :native_bool ui.window\sdl\HideWindow(window)
   if: flag
       matches += 1
   ```
@@ -847,7 +847,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\MaximizeWindow`](../../docs/core_catalog/bindings/ui.lm2#L15188)
+- [`ui.window\MaximizeWindow`](../../docs/core_catalog/bindings/ui.lm2#L15188)
 
   Request that the window be made as large as possible.
 
@@ -857,7 +857,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`SDL_MaximizeWindow`](../../docs/core_catalog/bindings/ui.lm2#L15188):**
 
   ```lm2
-  ui\window\sdl\MaximizeWindow(input_window)
+  ui.window\sdl\MaximizeWindow(input_window)
   ```
 
   <details>
@@ -900,7 +900,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\MinimizeWindow`](../../docs/core_catalog/bindings/ui.lm2#L15195)
+- [`ui.window\MinimizeWindow`](../../docs/core_catalog/bindings/ui.lm2#L15195)
 
   Request that the window be minimized to an iconic representation.
 
@@ -910,7 +910,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`SDL_MinimizeWindow`](../../docs/core_catalog/bindings/ui.lm2#L15195):**
 
   ```lm2
-  ui\window\sdl\MinimizeWindow(input_window)
+  ui.window\sdl\MinimizeWindow(input_window)
   ```
 
   <details>
@@ -948,7 +948,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\RaiseWindow`](../../docs/core_catalog/bindings/ui.lm2#L15202)
+- [`ui.window\RaiseWindow`](../../docs/core_catalog/bindings/ui.lm2#L15202)
 
   Request that a window be raised above other windows and gain the input focus.
 
@@ -958,7 +958,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`SDL_RaiseWindow`](../../docs/core_catalog/bindings/ui.lm2#L15202):**
 
   ```lm2
-  ui\window\sdl\RaiseWindow(input_window)
+  ui.window\sdl\RaiseWindow(input_window)
   ```
 
   <details>
@@ -986,7 +986,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\RestoreWindow`](../../docs/core_catalog/bindings/ui.lm2#L15209)
+- [`ui.window\RestoreWindow`](../../docs/core_catalog/bindings/ui.lm2#L15209)
 
   Request that the size and position of a minimized or maximized window be restored.
 
@@ -996,7 +996,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`SDL_RestoreWindow`](../../docs/core_catalog/bindings/ui.lm2#L15209):**
 
   ```lm2
-  ui\window\sdl\RestoreWindow(input_window)
+  ui.window\sdl\RestoreWindow(input_window)
   ```
 
   <details>
@@ -1034,7 +1034,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\ShowWindow`](../../docs/core_catalog/bindings/ui.lm2#L15216)
+- [`ui.window\ShowWindow`](../../docs/core_catalog/bindings/ui.lm2#L15216)
 
   Show a window.
 
@@ -1044,7 +1044,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`SDL_ShowWindow`](../../docs/core_catalog/bindings/ui.lm2#L15216):**
 
   ```lm2
-  ui\window\sdl\ShowWindow(input_window)
+  ui.window\sdl\ShowWindow(input_window)
   ```
 
   <details>
@@ -1069,7 +1069,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\ShowWindowSystemMenu`](../../docs/core_catalog/bindings/ui.lm2#L14513)
+- [`ui.window\ShowWindowSystemMenu`](../../docs/core_catalog/bindings/ui.lm2#L14513)
 
   Display the system-level window menu.
 
@@ -1079,7 +1079,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`SDL_ShowWindowSystemMenu`](../../docs/core_catalog/bindings/ui.lm2#L14513):**
 
   ```lm2
-  ui\window\sdl\ShowWindowSystemMenu(input_window input_x input_y)
+  ui.window\sdl\ShowWindowSystemMenu(input_window input_x input_y)
   ```
 
   <details>
@@ -1119,7 +1119,7 @@ Settings control subsequent work; a callback connects an event to an application
 | `focusable`, `grabbed`, `modal` | Enables focusability, input grabbing or window modality. |
 | `parent` | The new parent window. |
 
-- [`ui\window\SetWindowFocusable`](../../docs/core_catalog/bindings/ui.lm2#L14573)
+- [`ui.window\SetWindowFocusable`](../../docs/core_catalog/bindings/ui.lm2#L14573)
 
   Set whether the window may have input focus.
 
@@ -1129,7 +1129,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`SDL_SetWindowFocusable`](../../docs/core_catalog/bindings/ui.lm2#L14573):**
 
   ```lm2
-  ui\window\sdl\SetWindowFocusable(input_window input_focusable)
+  ui.window\sdl\SetWindowFocusable(input_window input_focusable)
   ```
 
   <details>
@@ -1151,7 +1151,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\SetWindowKeyboardGrab`](../../docs/core_catalog/bindings/ui.lm2#L14599)
+- [`ui.window\SetWindowKeyboardGrab`](../../docs/core_catalog/bindings/ui.lm2#L14599)
 
   Set a window's keyboard grab mode.
 
@@ -1161,7 +1161,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`SDL_SetWindowKeyboardGrab`](../../docs/core_catalog/bindings/ui.lm2#L14599):**
 
   ```lm2
-  ui\window\sdl\SetWindowKeyboardGrab(input_window input_grabbed)
+  ui.window\sdl\SetWindowKeyboardGrab(input_window input_grabbed)
   ```
 
   <details>
@@ -1202,7 +1202,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\SetWindowModal`](../../docs/core_catalog/bindings/ui.lm2#L14620)
+- [`ui.window\SetWindowModal`](../../docs/core_catalog/bindings/ui.lm2#L14620)
 
   Toggle the state of the window as modal.
 
@@ -1212,7 +1212,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`SDL_SetWindowModal`](../../docs/core_catalog/bindings/ui.lm2#L14620):**
 
   ```lm2
-  ui\window\sdl\SetWindowModal(input_window input_modal)
+  ui.window\sdl\SetWindowModal(input_window input_modal)
   ```
 
   <a id="worked-capi_0d2e4dc0d4be9370"></a>
@@ -1222,7 +1222,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   ```lm2
   matches :int 0
-  flag :native_bool ui\window\sdl\SetWindowModal(window modal)
+  flag :native_bool ui.window\sdl\SetWindowModal(window modal)
   if: flag
       matches += 1
   ```
@@ -1254,7 +1254,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\SetWindowMouseGrab`](../../docs/core_catalog/bindings/ui.lm2#L14607)
+- [`ui.window\SetWindowMouseGrab`](../../docs/core_catalog/bindings/ui.lm2#L14607)
 
   Set a window's mouse grab mode.
 
@@ -1264,7 +1264,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`SDL_SetWindowMouseGrab`](../../docs/core_catalog/bindings/ui.lm2#L14607):**
 
   ```lm2
-  ui\window\sdl\SetWindowMouseGrab(input_window input_grabbed)
+  ui.window\sdl\SetWindowMouseGrab(input_window input_grabbed)
   ```
 
   <details>
@@ -1292,7 +1292,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\SetWindowParent`](../../docs/core_catalog/bindings/ui.lm2#L15005)
+- [`ui.window\SetWindowParent`](../../docs/core_catalog/bindings/ui.lm2#L15005)
 
   Set the window as a child of a parent window.
 
@@ -1302,7 +1302,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`SDL_SetWindowParent`](../../docs/core_catalog/bindings/ui.lm2#L15005):**
 
   ```lm2
-  ui\window\sdl\SetWindowParent(input_window input_parent)
+  ui.window\sdl\SetWindowParent(input_window input_parent)
   ```
 
   <details>
@@ -1362,7 +1362,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `top`, `left`, `bottom`, `right` | The output window-border sizes on four sides. |
 | `min_aspect`, `max_aspect` | The output minimum/maximum width-to-height ratios. |
 
-- [`ui\window\EGL_GetCurrentDisplay`](../../docs/core_catalog/bindings/ui.lm2#L14885)
+- [`ui.window\EGL_GetCurrentDisplay`](../../docs/core_catalog/bindings/ui.lm2#L14885)
 
   Get the currently active EGL display.
 
@@ -1372,7 +1372,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_EGL_GetCurrentDisplay`](../../docs/core_catalog/bindings/ui.lm2#L14885):**
 
   ```lm2
-  ui\window\sdl\EGL_GetCurrentDisplay()
+  ui.window\sdl\EGL_GetCurrentDisplay()
   ```
 
   <details>
@@ -1394,7 +1394,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\GetCurrentDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L14086)
+- [`ui.window\GetCurrentDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L14086)
 
   Get information about the current display mode.
 
@@ -1404,7 +1404,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_GetCurrentDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L14086):**
 
   ```lm2
-  ui\window\sdl\GetCurrentDisplayMode(input_displayID)
+  ui.window\sdl\GetCurrentDisplayMode(input_displayID)
   ```
 
   <details>
@@ -1434,7 +1434,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\GetCurrentDisplayOrientation`](../../docs/core_catalog/bindings/ui.lm2#L14034)
+- [`ui.window\GetCurrentDisplayOrientation`](../../docs/core_catalog/bindings/ui.lm2#L14034)
 
   Get the orientation of a display.
 
@@ -1444,7 +1444,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_GetCurrentDisplayOrientation`](../../docs/core_catalog/bindings/ui.lm2#L14034):**
 
   ```lm2
-  ui\window\sdl\GetCurrentDisplayOrientation(input_displayID)
+  ui.window\sdl\GetCurrentDisplayOrientation(input_displayID)
   ```
 
   <details>
@@ -1468,7 +1468,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\GetDesktopDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L14093)
+- [`ui.window\GetDesktopDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L14093)
 
   Get information about the desktop's display mode.
 
@@ -1478,7 +1478,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_GetDesktopDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L14093):**
 
   ```lm2
-  ui\window\sdl\GetDesktopDisplayMode(input_displayID)
+  ui.window\sdl\GetDesktopDisplayMode(input_displayID)
   ```
 
   <details>
@@ -1508,7 +1508,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\GetDisplayBounds`](../../docs/core_catalog/bindings/ui.lm2#L14232)
+- [`ui.window\GetDisplayBounds`](../../docs/core_catalog/bindings/ui.lm2#L14232)
 
   Get the desktop area represented by a display.
 
@@ -1518,7 +1518,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_GetDisplayBounds`](../../docs/core_catalog/bindings/ui.lm2#L14232):**
 
   ```lm2
-  ui\window\sdl\GetDisplayBounds(input_displayID input_rect)
+  ui.window\sdl\GetDisplayBounds(input_displayID input_rect)
   ```
 
   <a id="worked-capi_1b8672daaaf9e86b"></a>
@@ -1528,7 +1528,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   ```lm2
   matches :int 0
-  flag :native_bool ui\window\sdl\GetDisplayBounds(displayID rect)
+  flag :native_bool ui.window\sdl\GetDisplayBounds(displayID rect)
   if: flag
       matches += 1
   ```
@@ -1560,7 +1560,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\GetDisplayContentScale`](../../docs/core_catalog/bindings/ui.lm2#L14075)
+- [`ui.window\GetDisplayContentScale`](../../docs/core_catalog/bindings/ui.lm2#L14075)
 
   Get the content scale of a display.
 
@@ -1570,7 +1570,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_GetDisplayContentScale`](../../docs/core_catalog/bindings/ui.lm2#L14075):**
 
   ```lm2
-  ui\window\sdl\GetDisplayContentScale(input_displayID)
+  ui.window\sdl\GetDisplayContentScale(input_displayID)
   ```
 
   <details>
@@ -1606,7 +1606,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\GetDisplayForPoint`](../../docs/core_catalog/bindings/ui.lm2#L15292)
+- [`ui.window\GetDisplayForPoint`](../../docs/core_catalog/bindings/ui.lm2#L15292)
 
   Get the display containing a point.
 
@@ -1616,7 +1616,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_GetDisplayForPoint`](../../docs/core_catalog/bindings/ui.lm2#L15292):**
 
   ```lm2
-  ui\window\sdl\GetDisplayForPoint(input_point)
+  ui.window\sdl\GetDisplayForPoint(input_point)
   ```
 
   <details>
@@ -1641,7 +1641,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\GetDisplayForRect`](../../docs/core_catalog/bindings/ui.lm2#L15305)
+- [`ui.window\GetDisplayForRect`](../../docs/core_catalog/bindings/ui.lm2#L15305)
 
   Get the display primarily containing a rect.
 
@@ -1652,7 +1652,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_GetDisplayForRect`](../../docs/core_catalog/bindings/ui.lm2#L15305):**
 
   ```lm2
-  ui\window\sdl\GetDisplayForRect(input_rect)
+  ui.window\sdl\GetDisplayForRect(input_rect)
   ```
 
   <details>
@@ -1677,7 +1677,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\GetDisplayForWindow`](../../docs/core_catalog/bindings/ui.lm2#L15017)
+- [`ui.window\GetDisplayForWindow`](../../docs/core_catalog/bindings/ui.lm2#L15017)
 
   Get the display associated with a window.
 
@@ -1688,7 +1688,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_GetDisplayForWindow`](../../docs/core_catalog/bindings/ui.lm2#L15017):**
 
   ```lm2
-  ui\window\sdl\GetDisplayForWindow(input_window)
+  ui.window\sdl\GetDisplayForWindow(input_window)
   ```
 
   <details>
@@ -1713,7 +1713,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\GetDisplayName`](../../docs/core_catalog/bindings/ui.lm2#L14064)
+- [`ui.window\GetDisplayName`](../../docs/core_catalog/bindings/ui.lm2#L14064)
 
   Get the name of a display in UTF-8 encoding.
 
@@ -1723,7 +1723,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_GetDisplayName`](../../docs/core_catalog/bindings/ui.lm2#L14064):**
 
   ```lm2
-  ui\window\sdl\GetDisplayName(input_displayID)
+  ui.window\sdl\GetDisplayName(input_displayID)
   ```
 
   <details>
@@ -1747,7 +1747,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\GetDisplayProperties`](../../docs/core_catalog/bindings/ui.lm2#L14053)
+- [`ui.window\GetDisplayProperties`](../../docs/core_catalog/bindings/ui.lm2#L14053)
 
   Get the properties associated with a display.
 
@@ -1757,7 +1757,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_GetDisplayProperties`](../../docs/core_catalog/bindings/ui.lm2#L14053):**
 
   ```lm2
-  ui\window\sdl\GetDisplayProperties(input_displayID)
+  ui.window\sdl\GetDisplayProperties(input_displayID)
   ```
 
   <details>
@@ -1804,7 +1804,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\GetDisplayUsableBounds`](../../docs/core_catalog/bindings/ui.lm2#L14240)
+- [`ui.window\GetDisplayUsableBounds`](../../docs/core_catalog/bindings/ui.lm2#L14240)
 
   Get the usable desktop area represented by a display, in screen coordinates.
 
@@ -1814,7 +1814,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_GetDisplayUsableBounds`](../../docs/core_catalog/bindings/ui.lm2#L14240):**
 
   ```lm2
-  ui\window\sdl\GetDisplayUsableBounds(input_displayID input_rect)
+  ui.window\sdl\GetDisplayUsableBounds(input_displayID input_rect)
   ```
 
   <details>
@@ -1847,7 +1847,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\GetDisplays`](../../docs/core_catalog/bindings/ui.lm2#L15318)
+- [`ui.window\GetDisplays`](../../docs/core_catalog/bindings/ui.lm2#L15318)
 
   Get a list of currently connected displays.
 
@@ -1858,7 +1858,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_GetDisplays`](../../docs/core_catalog/bindings/ui.lm2#L15318):**
 
   ```lm2
-  ui\window\sdl\GetDisplays(input_count)
+  ui.window\sdl\GetDisplays(input_count)
   ```
 
   <details>
@@ -1880,7 +1880,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\GetFullscreenDisplayModes`](../../docs/core_catalog/bindings/ui.lm2#L14255)
+- [`ui.window\GetFullscreenDisplayModes`](../../docs/core_catalog/bindings/ui.lm2#L14255)
 
   Get a list of fullscreen display modes available on a display.
 
@@ -1892,7 +1892,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_GetFullscreenDisplayModes`](../../docs/core_catalog/bindings/ui.lm2#L14255):**
 
   ```lm2
-  ui\window\sdl\GetFullscreenDisplayModes(input_displayID input_count)
+  ui.window\sdl\GetFullscreenDisplayModes(input_displayID input_count)
   ```
 
   <details>
@@ -1925,7 +1925,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\GetNaturalDisplayOrientation`](../../docs/core_catalog/bindings/ui.lm2#L14042)
+- [`ui.window\GetNaturalDisplayOrientation`](../../docs/core_catalog/bindings/ui.lm2#L14042)
 
   Get the orientation of a display when it is unrotated.
 
@@ -1935,7 +1935,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_GetNaturalDisplayOrientation`](../../docs/core_catalog/bindings/ui.lm2#L14042):**
 
   ```lm2
-  ui\window\sdl\GetNaturalDisplayOrientation(input_displayID)
+  ui.window\sdl\GetNaturalDisplayOrientation(input_displayID)
   ```
 
   <details>
@@ -1959,7 +1959,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\GetPrimaryDisplay`](../../docs/core_catalog/bindings/ui.lm2#L14865)
+- [`ui.window\GetPrimaryDisplay`](../../docs/core_catalog/bindings/ui.lm2#L14865)
 
   Return the primary display.
 
@@ -1969,7 +1969,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_GetPrimaryDisplay`](../../docs/core_catalog/bindings/ui.lm2#L14865):**
 
   ```lm2
-  ui\window\sdl\GetPrimaryDisplay()
+  ui.window\sdl\GetPrimaryDisplay()
   ```
 
   <details>
@@ -1993,7 +1993,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\GetWindowAspectRatio`](../../docs/core_catalog/bindings/ui.lm2#L14750)
+- [`ui.window\GetWindowAspectRatio`](../../docs/core_catalog/bindings/ui.lm2#L14750)
 
   Get the aspect ratio of a window's client area.
 
@@ -2003,7 +2003,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_GetWindowAspectRatio`](../../docs/core_catalog/bindings/ui.lm2#L14750):**
 
   ```lm2
-  ui\window\sdl\GetWindowAspectRatio(input_window input_min_aspect input_max_aspect)
+  ui.window\sdl\GetWindowAspectRatio(input_window input_min_aspect input_max_aspect)
   ```
 
   <details>
@@ -2027,7 +2027,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\GetWindowBordersSize`](../../docs/core_catalog/bindings/ui.lm2#L14838)
+- [`ui.window\GetWindowBordersSize`](../../docs/core_catalog/bindings/ui.lm2#L14838)
 
   Get the size of a window's borders (decorations) around the client area.
 
@@ -2037,7 +2037,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_GetWindowBordersSize`](../../docs/core_catalog/bindings/ui.lm2#L14838):**
 
   ```lm2
-  ui\window\sdl\GetWindowBordersSize(input_window input_top input_left input_bottom input_right)
+  ui.window\sdl\GetWindowBordersSize(input_window input_top input_left input_bottom input_right)
   ```
 
   <details>
@@ -2074,7 +2074,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\GetWindowDisplayScale`](../../docs/core_catalog/bindings/ui.lm2#L15119)
+- [`ui.window\GetWindowDisplayScale`](../../docs/core_catalog/bindings/ui.lm2#L15119)
 
   Get the content display scale relative to a window's pixel size.
 
@@ -2084,7 +2084,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_GetWindowDisplayScale`](../../docs/core_catalog/bindings/ui.lm2#L15119):**
 
   ```lm2
-  ui\window\sdl\GetWindowDisplayScale(input_window)
+  ui.window\sdl\GetWindowDisplayScale(input_window)
   ```
 
   <details>
@@ -2117,7 +2117,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\GetWindowFullscreenMode`](../../docs/core_catalog/bindings/ui.lm2#L15259)
+- [`ui.window\GetWindowFullscreenMode`](../../docs/core_catalog/bindings/ui.lm2#L15259)
 
   Query the display mode to use when a window is visible at fullscreen.
 
@@ -2127,7 +2127,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_GetWindowFullscreenMode`](../../docs/core_catalog/bindings/ui.lm2#L15259):**
 
   ```lm2
-  ui\window\sdl\GetWindowFullscreenMode(input_window)
+  ui.window\sdl\GetWindowFullscreenMode(input_window)
   ```
 
   <details>
@@ -2152,7 +2152,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\GetWindowMaximumSize`](../../docs/core_catalog/bindings/ui.lm2#L14780)
+- [`ui.window\GetWindowMaximumSize`](../../docs/core_catalog/bindings/ui.lm2#L14780)
 
   Get the maximum size of a window's client area.
 
@@ -2162,7 +2162,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_GetWindowMaximumSize`](../../docs/core_catalog/bindings/ui.lm2#L14780):**
 
   ```lm2
-  ui\window\sdl\GetWindowMaximumSize(input_window input_w input_h)
+  ui.window\sdl\GetWindowMaximumSize(input_window input_w input_h)
   ```
 
   <details>
@@ -2187,7 +2187,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\GetWindowMinimumSize`](../../docs/core_catalog/bindings/ui.lm2#L14789)
+- [`ui.window\GetWindowMinimumSize`](../../docs/core_catalog/bindings/ui.lm2#L14789)
 
   Get the minimum size of a window's client area.
 
@@ -2197,7 +2197,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_GetWindowMinimumSize`](../../docs/core_catalog/bindings/ui.lm2#L14789):**
 
   ```lm2
-  ui\window\sdl\GetWindowMinimumSize(input_window input_w input_h)
+  ui.window\sdl\GetWindowMinimumSize(input_window input_w input_h)
   ```
 
   <details>
@@ -2222,7 +2222,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\GetWindowPixelDensity`](../../docs/core_catalog/bindings/ui.lm2#L15134)
+- [`ui.window\GetWindowPixelDensity`](../../docs/core_catalog/bindings/ui.lm2#L15134)
 
   Get the pixel density of a window.
 
@@ -2232,7 +2232,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_GetWindowPixelDensity`](../../docs/core_catalog/bindings/ui.lm2#L15134):**
 
   ```lm2
-  ui\window\sdl\GetWindowPixelDensity(input_window)
+  ui.window\sdl\GetWindowPixelDensity(input_window)
   ```
 
   <details>
@@ -2260,7 +2260,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`ui\window\GetWindowPixelFormat`](../../docs/core_catalog/bindings/ui.lm2#L15052)
+- [`ui.window\GetWindowPixelFormat`](../../docs/core_catalog/bindings/ui.lm2#L15052)
 
   Get the pixel format associated with the window.
 
@@ -2271,7 +2271,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_GetWindowPixelFormat`](../../docs/core_catalog/bindings/ui.lm2#L15052):**
 
   ```lm2
-  ui\window\sdl\GetWindowPixelFormat(input_window)
+  ui.window\sdl\GetWindowPixelFormat(input_window)
   ```
 
   <details>
@@ -2293,7 +2293,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`ui\window\GetWindowPosition`](../../docs/core_catalog/bindings/ui.lm2#L14821)
+- [`ui.window\GetWindowPosition`](../../docs/core_catalog/bindings/ui.lm2#L14821)
 
   Get the position of a window.
 
@@ -2303,7 +2303,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_GetWindowPosition`](../../docs/core_catalog/bindings/ui.lm2#L14821):**
 
   ```lm2
-  ui\window\sdl\GetWindowPosition(input_window input_x input_y)
+  ui.window\sdl\GetWindowPosition(input_window input_x input_y)
   ```
 
   <details>
@@ -2333,7 +2333,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\GetWindowSize`](../../docs/core_catalog/bindings/ui.lm2#L14798)
+- [`ui.window\GetWindowSize`](../../docs/core_catalog/bindings/ui.lm2#L14798)
 
   Get the size of a window's client area.
 
@@ -2343,7 +2343,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_GetWindowSize`](../../docs/core_catalog/bindings/ui.lm2#L14798):**
 
   ```lm2
-  ui\window\sdl\GetWindowSize(input_window input_w input_h)
+  ui.window\sdl\GetWindowSize(input_window input_w input_h)
   ```
 
   <details>
@@ -2374,7 +2374,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\GetWindowSizeInPixels`](../../docs/core_catalog/bindings/ui.lm2#L14807)
+- [`ui.window\GetWindowSizeInPixels`](../../docs/core_catalog/bindings/ui.lm2#L14807)
 
   Get the size of a window's client area, in pixels.
 
@@ -2384,7 +2384,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_GetWindowSizeInPixels`](../../docs/core_catalog/bindings/ui.lm2#L14807):**
 
   ```lm2
-  ui\window\sdl\GetWindowSizeInPixels(input_window input_w input_h)
+  ui.window\sdl\GetWindowSizeInPixels(input_window input_w input_h)
   ```
 
   <details>
@@ -2420,7 +2420,7 @@ Settings control subsequent work; a callback connects an event to an application
 | `min_aspect`, `max_aspect` | Width-to-height ratio limits; 0 removes the corresponding limit. |
 | `bordered`, `fullscreen`, `mode`, `resizable` | Flags for borders, resizing and fullscreen. Mode selects the display’s fullscreen mode; NULL uses the desktop mode. |
 
-- [`ui\window\SetWindowAspectRatio`](../../docs/core_catalog/bindings/ui.lm2#L14433)
+- [`ui.window\SetWindowAspectRatio`](../../docs/core_catalog/bindings/ui.lm2#L14433)
 
   Request that the aspect ratio of a window's client area be set.
 
@@ -2430,7 +2430,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`SDL_SetWindowAspectRatio`](../../docs/core_catalog/bindings/ui.lm2#L14433):**
 
   ```lm2
-  ui\window\sdl\SetWindowAspectRatio(input_window input_min_aspect input_max_aspect)
+  ui.window\sdl\SetWindowAspectRatio(input_window input_min_aspect input_max_aspect)
   ```
 
   <details>
@@ -2476,7 +2476,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\SetWindowBordered`](../../docs/core_catalog/bindings/ui.lm2#L14547)
+- [`ui.window\SetWindowBordered`](../../docs/core_catalog/bindings/ui.lm2#L14547)
 
   Set the border state of a window.
 
@@ -2486,7 +2486,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`SDL_SetWindowBordered`](../../docs/core_catalog/bindings/ui.lm2#L14547):**
 
   ```lm2
-  ui\window\sdl\SetWindowBordered(input_window input_bordered)
+  ui.window\sdl\SetWindowBordered(input_window input_bordered)
   ```
 
   <details>
@@ -2516,7 +2516,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\SetWindowFullscreen`](../../docs/core_catalog/bindings/ui.lm2#L14586)
+- [`ui.window\SetWindowFullscreen`](../../docs/core_catalog/bindings/ui.lm2#L14586)
 
   Request that the window's fullscreen state be changed.
 
@@ -2526,7 +2526,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`SDL_SetWindowFullscreen`](../../docs/core_catalog/bindings/ui.lm2#L14586):**
 
   ```lm2
-  ui\window\sdl\SetWindowFullscreen(input_window input_fullscreen)
+  ui.window\sdl\SetWindowFullscreen(input_window input_fullscreen)
   ```
 
   <details>
@@ -2566,7 +2566,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\SetWindowFullscreenMode`](../../docs/core_catalog/bindings/ui.lm2#L14703)
+- [`ui.window\SetWindowFullscreenMode`](../../docs/core_catalog/bindings/ui.lm2#L14703)
 
   Set the display mode to use when a window is visible and fullscreen.
 
@@ -2576,7 +2576,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`SDL_SetWindowFullscreenMode`](../../docs/core_catalog/bindings/ui.lm2#L14703):**
 
   ```lm2
-  ui\window\sdl\SetWindowFullscreenMode(input_window input_mode)
+  ui.window\sdl\SetWindowFullscreenMode(input_window input_mode)
   ```
 
   <details>
@@ -2616,7 +2616,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\SetWindowMaximumSize`](../../docs/core_catalog/bindings/ui.lm2#L14462)
+- [`ui.window\SetWindowMaximumSize`](../../docs/core_catalog/bindings/ui.lm2#L14462)
 
   Set the maximum size of a window's client area.
 
@@ -2626,7 +2626,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`SDL_SetWindowMaximumSize`](../../docs/core_catalog/bindings/ui.lm2#L14462):**
 
   ```lm2
-  ui\window\sdl\SetWindowMaximumSize(input_window input_max_w input_max_h)
+  ui.window\sdl\SetWindowMaximumSize(input_window input_max_w input_max_h)
   ```
 
   <details>
@@ -2651,7 +2651,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\SetWindowMinimumSize`](../../docs/core_catalog/bindings/ui.lm2#L14476)
+- [`ui.window\SetWindowMinimumSize`](../../docs/core_catalog/bindings/ui.lm2#L14476)
 
   Set the minimum size of a window's client area.
 
@@ -2661,7 +2661,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`SDL_SetWindowMinimumSize`](../../docs/core_catalog/bindings/ui.lm2#L14476):**
 
   ```lm2
-  ui\window\sdl\SetWindowMinimumSize(input_window input_min_w input_min_h)
+  ui.window\sdl\SetWindowMinimumSize(input_window input_min_w input_min_h)
   ```
 
   <details>
@@ -2686,7 +2686,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\SetWindowPosition`](../../docs/core_catalog/bindings/ui.lm2#L14504)
+- [`ui.window\SetWindowPosition`](../../docs/core_catalog/bindings/ui.lm2#L14504)
 
   Request that the window's position be set.
 
@@ -2696,7 +2696,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`SDL_SetWindowPosition`](../../docs/core_catalog/bindings/ui.lm2#L14504):**
 
   ```lm2
-  ui\window\sdl\SetWindowPosition(input_window input_x input_y)
+  ui.window\sdl\SetWindowPosition(input_window input_x input_y)
   ```
 
   <details>
@@ -2742,7 +2742,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\SetWindowResizable`](../../docs/core_catalog/bindings/ui.lm2#L14646)
+- [`ui.window\SetWindowResizable`](../../docs/core_catalog/bindings/ui.lm2#L14646)
 
   Set the user-resizable state of a window.
 
@@ -2752,7 +2752,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`SDL_SetWindowResizable`](../../docs/core_catalog/bindings/ui.lm2#L14646):**
 
   ```lm2
-  ui\window\sdl\SetWindowResizable(input_window input_resizable)
+  ui.window\sdl\SetWindowResizable(input_window input_resizable)
   ```
 
   <details>
@@ -2782,7 +2782,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\SetWindowSize`](../../docs/core_catalog/bindings/ui.lm2#L14490)
+- [`ui.window\SetWindowSize`](../../docs/core_catalog/bindings/ui.lm2#L14490)
 
   Request that the size of a window's client area be set.
 
@@ -2792,7 +2792,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`SDL_SetWindowSize`](../../docs/core_catalog/bindings/ui.lm2#L14490):**
 
   ```lm2
-  ui\window\sdl\SetWindowSize(input_window input_w input_h)
+  ui.window\sdl\SetWindowSize(input_window input_w input_h)
   ```
 
   <a id="worked-capi_c9520de41834a2f3"></a>
@@ -2802,7 +2802,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   ```lm2
   matches :int 0
-  flag :native_bool ui\window\sdl\SetWindowSize(window w h)
+  flag :native_bool ui.window\sdl\SetWindowSize(window w h)
   if: flag
       matches += 1
   ```
@@ -2864,7 +2864,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `window` | The window whose flags, title, opacity, progress or surface is queried. GetSystemTheme takes no arguments. |
 | `vsync` | The output surface vertical-sync interval. |
 
-- [`ui\window\EGL_GetWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L15028)
+- [`ui.window\EGL_GetWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L15028)
 
   Get the EGL surface associated with the window.
 
@@ -2874,7 +2874,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_EGL_GetWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L15028):**
 
   ```lm2
-  ui\window\sdl\EGL_GetWindowSurface(input_window)
+  ui.window\sdl\EGL_GetWindowSurface(input_window)
   ```
 
   <details>
@@ -2896,7 +2896,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`ui\window\GetSystemTheme`](../../docs/core_catalog/bindings/ui.lm2#L14905)
+- [`ui.window\GetSystemTheme`](../../docs/core_catalog/bindings/ui.lm2#L14905)
 
   Get the current system theme.
 
@@ -2905,7 +2905,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_GetSystemTheme`](../../docs/core_catalog/bindings/ui.lm2#L14905):**
 
   ```lm2
-  ui\window\sdl\GetSystemTheme()
+  ui.window\sdl\GetSystemTheme()
   ```
 
   <details>
@@ -2927,7 +2927,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\GetWindowFlags`](../../docs/core_catalog/bindings/ui.lm2#L15086)
+- [`ui.window\GetWindowFlags`](../../docs/core_catalog/bindings/ui.lm2#L15086)
 
   Get the window flags.
 
@@ -2936,7 +2936,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_GetWindowFlags`](../../docs/core_catalog/bindings/ui.lm2#L15086):**
 
   ```lm2
-  ui\window\sdl\GetWindowFlags(input_window)
+  ui.window\sdl\GetWindowFlags(input_window)
   ```
 
   <details>
@@ -2967,7 +2967,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\GetWindowOpacity`](../../docs/core_catalog/bindings/ui.lm2#L15127)
+- [`ui.window\GetWindowOpacity`](../../docs/core_catalog/bindings/ui.lm2#L15127)
 
   Get the opacity of a window.
 
@@ -2977,7 +2977,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_GetWindowOpacity`](../../docs/core_catalog/bindings/ui.lm2#L15127):**
 
   ```lm2
-  ui\window\sdl\GetWindowOpacity(input_window)
+  ui.window\sdl\GetWindowOpacity(input_window)
   ```
 
   <details>
@@ -3004,7 +3004,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\GetWindowProgressState`](../../docs/core_catalog/bindings/ui.lm2#L15064)
+- [`ui.window\GetWindowProgressState`](../../docs/core_catalog/bindings/ui.lm2#L15064)
 
   Get the state of the progress bar for the given window’s taskbar icon.
 
@@ -3014,7 +3014,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_GetWindowProgressState`](../../docs/core_catalog/bindings/ui.lm2#L15064):**
 
   ```lm2
-  ui\window\sdl\GetWindowProgressState(input_window)
+  ui.window\sdl\GetWindowProgressState(input_window)
   ```
 
   <details>
@@ -3036,7 +3036,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\GetWindowProgressValue`](../../docs/core_catalog/bindings/ui.lm2#L15142)
+- [`ui.window\GetWindowProgressValue`](../../docs/core_catalog/bindings/ui.lm2#L15142)
 
   Get the value of the progress bar for the given window’s taskbar icon.
 
@@ -3046,7 +3046,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_GetWindowProgressValue`](../../docs/core_catalog/bindings/ui.lm2#L15142):**
 
   ```lm2
-  ui\window\sdl\GetWindowProgressValue(input_window)
+  ui.window\sdl\GetWindowProgressValue(input_window)
   ```
 
   <details>
@@ -3068,7 +3068,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\GetWindowProperties`](../../docs/core_catalog/bindings/ui.lm2#L15075)
+- [`ui.window\GetWindowProperties`](../../docs/core_catalog/bindings/ui.lm2#L15075)
 
   Get the properties associated with a window.
 
@@ -3078,7 +3078,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_GetWindowProperties`](../../docs/core_catalog/bindings/ui.lm2#L15075):**
 
   ```lm2
-  ui\window\sdl\GetWindowProperties(input_window)
+  ui.window\sdl\GetWindowProperties(input_window)
   ```
 
   <details>
@@ -3216,7 +3216,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\GetWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L15248)
+- [`ui.window\GetWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L15248)
 
   Get the SDL surface associated with the window.
 
@@ -3226,7 +3226,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_GetWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L15248):**
 
   ```lm2
-  ui\window\sdl\GetWindowSurface(input_window)
+  ui.window\sdl\GetWindowSurface(input_window)
   ```
 
   <details>
@@ -3264,7 +3264,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`ui\window\GetWindowSurfaceVSync`](../../docs/core_catalog/bindings/ui.lm2#L14765)
+- [`ui.window\GetWindowSurfaceVSync`](../../docs/core_catalog/bindings/ui.lm2#L14765)
 
   Get VSync for the window surface.
 
@@ -3274,7 +3274,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_GetWindowSurfaceVSync`](../../docs/core_catalog/bindings/ui.lm2#L14765):**
 
   ```lm2
-  ui\window\sdl\GetWindowSurfaceVSync(input_window input_vsync)
+  ui.window\sdl\GetWindowSurfaceVSync(input_window input_vsync)
   ```
 
   <a id="worked-capi_8ebc3e4c6c462dd1"></a>
@@ -3284,7 +3284,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   ```lm2
   matches :int 0
-  flag :native_bool ui\window\sdl\GetWindowSurfaceVSync(window vsync)
+  flag :native_bool ui.window\sdl\GetWindowSurfaceVSync(window vsync)
   if: flag
       matches += 1
   ```
@@ -3312,7 +3312,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`ui\window\GetWindowTitle`](../../docs/core_catalog/bindings/ui.lm2#L15108)
+- [`ui.window\GetWindowTitle`](../../docs/core_catalog/bindings/ui.lm2#L15108)
 
   Get the title of a window.
 
@@ -3322,7 +3322,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_GetWindowTitle`](../../docs/core_catalog/bindings/ui.lm2#L15108):**
 
   ```lm2
-  ui\window\sdl\GetWindowTitle(input_window)
+  ui.window\sdl\GetWindowTitle(input_window)
   ```
 
   <details>
@@ -3357,7 +3357,7 @@ Settings control subsequent work; a callback connects an event to an application
 | `state`, `value` | SDL_ProgressState selects the system task-progress state; value supplies progress from 0 to 1. |
 | `vsync` | The surface vertical-sync interval: 0 disables waiting; 1 updates each refresh cycle. |
 
-- [`ui\window\SetWindowIcon`](../../docs/core_catalog/bindings/ui.lm2#L14674)
+- [`ui.window\SetWindowIcon`](../../docs/core_catalog/bindings/ui.lm2#L14674)
 
   Set the icon for a window.
 
@@ -3367,7 +3367,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`SDL_SetWindowIcon`](../../docs/core_catalog/bindings/ui.lm2#L14674):**
 
   ```lm2
-  ui\window\sdl\SetWindowIcon(input_window input_icon)
+  ui.window\sdl\SetWindowIcon(input_window input_icon)
   ```
 
   <details>
@@ -3402,7 +3402,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\SetWindowOpacity`](../../docs/core_catalog/bindings/ui.lm2#L14404)
+- [`ui.window\SetWindowOpacity`](../../docs/core_catalog/bindings/ui.lm2#L14404)
 
   Set the opacity for a window.
 
@@ -3412,7 +3412,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`SDL_SetWindowOpacity`](../../docs/core_catalog/bindings/ui.lm2#L14404):**
 
   ```lm2
-  ui\window\sdl\SetWindowOpacity(input_window input_opacity)
+  ui.window\sdl\SetWindowOpacity(input_window input_opacity)
   ```
 
   <details>
@@ -3441,7 +3441,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\SetWindowProgressState`](../../docs/core_catalog/bindings/ui.lm2#L14376)
+- [`ui.window\SetWindowProgressState`](../../docs/core_catalog/bindings/ui.lm2#L14376)
 
   Sets the state of the progress bar for the given window’s taskbar icon.
 
@@ -3451,7 +3451,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`SDL_SetWindowProgressState`](../../docs/core_catalog/bindings/ui.lm2#L14376):**
 
   ```lm2
-  ui\window\sdl\SetWindowProgressState(input_window input_state)
+  ui.window\sdl\SetWindowProgressState(input_window input_state)
   ```
 
   <details>
@@ -3473,7 +3473,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\SetWindowProgressValue`](../../docs/core_catalog/bindings/ui.lm2#L14418)
+- [`ui.window\SetWindowProgressValue`](../../docs/core_catalog/bindings/ui.lm2#L14418)
 
   Sets the value of the progress bar for the given window’s taskbar icon.
 
@@ -3483,7 +3483,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`SDL_SetWindowProgressValue`](../../docs/core_catalog/bindings/ui.lm2#L14418):**
 
   ```lm2
-  ui\window\sdl\SetWindowProgressValue(input_window input_value)
+  ui.window\sdl\SetWindowProgressValue(input_window input_value)
   ```
 
   <details>
@@ -3505,7 +3505,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\SetWindowShape`](../../docs/core_catalog/bindings/ui.lm2#L14687)
+- [`ui.window\SetWindowShape`](../../docs/core_catalog/bindings/ui.lm2#L14687)
 
   Set the shape of a transparent window.
 
@@ -3515,7 +3515,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`SDL_SetWindowShape`](../../docs/core_catalog/bindings/ui.lm2#L14687):**
 
   ```lm2
-  ui\window\sdl\SetWindowShape(input_window input_shape)
+  ui.window\sdl\SetWindowShape(input_window input_shape)
   ```
 
   <details>
@@ -3550,7 +3550,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\SetWindowSurfaceVSync`](../../docs/core_catalog/bindings/ui.lm2#L14447)
+- [`ui.window\SetWindowSurfaceVSync`](../../docs/core_catalog/bindings/ui.lm2#L14447)
 
   Toggle VSync for the window surface.
 
@@ -3560,7 +3560,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`SDL_SetWindowSurfaceVSync`](../../docs/core_catalog/bindings/ui.lm2#L14447):**
 
   ```lm2
-  ui\window\sdl\SetWindowSurfaceVSync(input_window input_vsync)
+  ui.window\sdl\SetWindowSurfaceVSync(input_window input_vsync)
   ```
 
   <details>
@@ -3594,7 +3594,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`ui\window\SetWindowTitle`](../../docs/core_catalog/bindings/ui.lm2#L14390)
+- [`ui.window\SetWindowTitle`](../../docs/core_catalog/bindings/ui.lm2#L14390)
 
   Set the title of a window.
 
@@ -3604,7 +3604,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`SDL_SetWindowTitle`](../../docs/core_catalog/bindings/ui.lm2#L14390):**
 
   ```lm2
-  ui\window\sdl\SetWindowTitle(input_window input_title)
+  ui.window\sdl\SetWindowTitle(input_window input_title)
   ```
 
   <a id="worked-capi_c88436d0a89c7f8c"></a>
@@ -3614,7 +3614,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   ```lm2
   matches :int 0
-  flag :native_bool ui\window\sdl\SetWindowTitle(window title)
+  flag :native_bool ui.window\sdl\SetWindowTitle(window title)
   if: flag
       matches += 1
   ```
@@ -3653,7 +3653,7 @@ The following methods operate on the selected family’s state and data.
 | `window` | The window whose software surface is updated or checked. |
 | `rects`, `numrects` | The input array of numrects changed surface rectangles. |
 
-- [`ui\window\UpdateWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L15230)
+- [`ui.window\UpdateWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L15230)
 
   Copy the window surface to the screen.
 
@@ -3663,7 +3663,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`SDL_UpdateWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L15230):**
 
   ```lm2
-  ui\window\sdl\UpdateWindowSurface(input_window)
+  ui.window\sdl\UpdateWindowSurface(input_window)
   ```
 
   <details>
@@ -3693,7 +3693,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`ui\window\UpdateWindowSurfaceRects`](../../docs/core_catalog/bindings/ui.lm2#L14735)
+- [`ui.window\UpdateWindowSurfaceRects`](../../docs/core_catalog/bindings/ui.lm2#L14735)
 
   Copy areas of the window surface to the screen.
 
@@ -3703,7 +3703,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`SDL_UpdateWindowSurfaceRects`](../../docs/core_catalog/bindings/ui.lm2#L14735):**
 
   ```lm2
-  ui\window\sdl\UpdateWindowSurfaceRects(input_window input_rects input_numrects)
+  ui.window\sdl\UpdateWindowSurfaceRects(input_window input_rects input_numrects)
   ```
 
   <details>
@@ -3738,7 +3738,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`ui\window\WindowHasSurface`](../../docs/core_catalog/bindings/ui.lm2#L15237)
+- [`ui.window\WindowHasSurface`](../../docs/core_catalog/bindings/ui.lm2#L15237)
 
   Return whether the window has a surface associated with it.
 
@@ -3748,7 +3748,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`SDL_WindowHasSurface`](../../docs/core_catalog/bindings/ui.lm2#L15237):**
 
   ```lm2
-  ui\window\sdl\WindowHasSurface(input_window)
+  ui.window\sdl\WindowHasSurface(input_window)
   ```
 
   <a id="worked-capi_4b42b46f466d7ec0"></a>
@@ -3758,7 +3758,7 @@ The following methods operate on the selected family’s state and data.
 
   ```lm2
   matches :int 0
-  flag :native_bool ui\window\sdl\WindowHasSurface(window)
+  flag :native_bool ui.window\sdl\WindowHasSurface(window)
   if: flag
       matches += 1
   ```
@@ -3805,7 +3805,7 @@ Settings control subsequent work; a callback connects an event to an application
 
 EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled take no arguments and control the system screen saver.
 
-- [`ui\window\DisableScreenSaver`](../../docs/core_catalog/bindings/ui.lm2#L14935)
+- [`ui.window\DisableScreenSaver`](../../docs/core_catalog/bindings/ui.lm2#L14935)
 
   Prevent the screen from being blanked by a screen saver.
 
@@ -3815,7 +3815,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled take no arguments and co
   **Call shape [`SDL_DisableScreenSaver`](../../docs/core_catalog/bindings/ui.lm2#L14935):**
 
   ```lm2
-  ui\window\sdl\DisableScreenSaver()
+  ui.window\sdl\DisableScreenSaver()
   ```
 
   <details>
@@ -3846,14 +3846,14 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled take no arguments and co
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\EGL_SetAttributeCallbacks`](../../docs/core_catalog/bindings/ui.lm2#L14273)
+- [`ui.window\EGL_SetAttributeCallbacks`](../../docs/core_catalog/bindings/ui.lm2#L14273)
 
   Sets the callbacks for defining custom EGLAttrib arrays for EGL initialization.
 
   **Call shape [`SDL_EGL_SetAttributeCallbacks`](../../docs/core_catalog/bindings/ui.lm2#L14273):**
 
   ```lm2
-  ui\window\sdl\EGL_SetAttributeCallbacks(input_platformAttribCallback input_surfaceAttribCallback input_contextAttribCallback input_userdata)
+  ui.window\sdl\EGL_SetAttributeCallbacks(input_platformAttribCallback input_surfaceAttribCallback input_contextAttribCallback input_userdata)
   ```
 
   <details>
@@ -3879,7 +3879,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled take no arguments and co
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\EnableScreenSaver`](../../docs/core_catalog/bindings/ui.lm2#L14942)
+- [`ui.window\EnableScreenSaver`](../../docs/core_catalog/bindings/ui.lm2#L14942)
 
   Allow the screen to be blanked by a screen saver.
 
@@ -3889,7 +3889,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled take no arguments and co
   **Call shape [`SDL_EnableScreenSaver`](../../docs/core_catalog/bindings/ui.lm2#L14942):**
 
   ```lm2
-  ui\window\sdl\EnableScreenSaver()
+  ui.window\sdl\EnableScreenSaver()
   ```
 
   <details>
@@ -3914,7 +3914,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled take no arguments and co
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\GL_SetAttribute`](../../docs/core_catalog/bindings/ui.lm2#L14287)
+- [`ui.window\GL_SetAttribute`](../../docs/core_catalog/bindings/ui.lm2#L14287)
 
   Set an OpenGL window attribute before window creation.
 
@@ -3924,7 +3924,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled take no arguments and co
   **Call shape [`SDL_GL_SetAttribute`](../../docs/core_catalog/bindings/ui.lm2#L14287):**
 
   ```lm2
-  ui\window\sdl\GL_SetAttribute(input_attr input_value)
+  ui.window\sdl\GL_SetAttribute(input_attr input_value)
   ```
 
   <details>
@@ -3955,7 +3955,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled take no arguments and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`ui\window\GL_SetSwapInterval`](../../docs/core_catalog/bindings/ui.lm2#L14196)
+- [`ui.window\GL_SetSwapInterval`](../../docs/core_catalog/bindings/ui.lm2#L14196)
 
   Set the swap interval for the current OpenGL context.
 
@@ -3965,7 +3965,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled take no arguments and co
   **Call shape [`SDL_GL_SetSwapInterval`](../../docs/core_catalog/bindings/ui.lm2#L14196):**
 
   ```lm2
-  ui\window\sdl\GL_SetSwapInterval(input_interval)
+  ui.window\sdl\GL_SetSwapInterval(input_interval)
   ```
 
   <a id="worked-capi_0b81c4a5c435e9ca"></a>
@@ -3975,7 +3975,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled take no arguments and co
 
   ```lm2
   interval :int 1
-  accepted :native_bool ui\window\sdl\GL_SetSwapInterval(interval)
+  accepted :native_bool ui.window\sdl\GL_SetSwapInterval(interval)
   ```
 
   If the driver rejects the request, `accepted` is false.
@@ -4016,7 +4016,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled take no arguments and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`ui\window\ScreenSaverEnabled`](../../docs/core_catalog/bindings/ui.lm2#L14949)
+- [`ui.window\ScreenSaverEnabled`](../../docs/core_catalog/bindings/ui.lm2#L14949)
 
   Check whether the screensaver is currently enabled.
 
@@ -4025,7 +4025,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled take no arguments and co
   **Call shape [`SDL_ScreenSaverEnabled`](../../docs/core_catalog/bindings/ui.lm2#L14949):**
 
   ```lm2
-  ui\window\sdl\ScreenSaverEnabled()
+  ui.window\sdl\ScreenSaverEnabled()
   ```
 
   <details>
@@ -4054,7 +4054,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled take no arguments and co
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\SetWindowAlwaysOnTop`](../../docs/core_catalog/bindings/ui.lm2#L14633)
+- [`ui.window\SetWindowAlwaysOnTop`](../../docs/core_catalog/bindings/ui.lm2#L14633)
 
   Set the window to always be above the others.
 
@@ -4064,7 +4064,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled take no arguments and co
   **Call shape [`SDL_SetWindowAlwaysOnTop`](../../docs/core_catalog/bindings/ui.lm2#L14633):**
 
   ```lm2
-  ui\window\sdl\SetWindowAlwaysOnTop(input_window input_on_top)
+  ui.window\sdl\SetWindowAlwaysOnTop(input_window input_on_top)
   ```
 
   <details>
@@ -4091,7 +4091,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled take no arguments and co
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\SetWindowFillDocument`](../../docs/core_catalog/bindings/ui.lm2#L14560)
+- [`ui.window\SetWindowFillDocument`](../../docs/core_catalog/bindings/ui.lm2#L14560)
 
   Set the window to fill the current document space (Emscripten only).
 
@@ -4101,7 +4101,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled take no arguments and co
   **Call shape [`SDL_SetWindowFillDocument`](../../docs/core_catalog/bindings/ui.lm2#L14560):**
 
   ```lm2
-  ui\window\sdl\SetWindowFillDocument(input_window input_fill)
+  ui.window\sdl\SetWindowFillDocument(input_window input_fill)
   ```
 
   <details>
@@ -4140,7 +4140,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled take no arguments and co
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\SetWindowHitTest`](../../docs/core_catalog/bindings/ui.lm2#L14362)
+- [`ui.window\SetWindowHitTest`](../../docs/core_catalog/bindings/ui.lm2#L14362)
 
   Provide a callback that decides if a window region has special properties.
 
@@ -4150,7 +4150,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled take no arguments and co
   **Call shape [`SDL_SetWindowHitTest`](../../docs/core_catalog/bindings/ui.lm2#L14362):**
 
   ```lm2
-  ui\window\sdl\SetWindowHitTest(input_window input_callback input_callback_data)
+  ui.window\sdl\SetWindowHitTest(input_window input_callback input_callback_data)
   ```
 
   <details>
@@ -4201,7 +4201,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled take no arguments and co
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\SetWindowMouseRect`](../../docs/core_catalog/bindings/ui.lm2#L14718)
+- [`ui.window\SetWindowMouseRect`](../../docs/core_catalog/bindings/ui.lm2#L14718)
 
   Confines the cursor to the specified area of a window.
 
@@ -4211,7 +4211,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled take no arguments and co
   **Call shape [`SDL_SetWindowMouseRect`](../../docs/core_catalog/bindings/ui.lm2#L14718):**
 
   ```lm2
-  ui\window\sdl\SetWindowMouseRect(input_window input_rect)
+  ui.window\sdl\SetWindowMouseRect(input_window input_rect)
   ```
 
   <details>
@@ -4251,7 +4251,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `index`, `id`, `window` | Index selects a video driver; id is an SDL_WindowID used to find a window. Window selects the target for other queries. |
 | `size`, `rect`, `count` | ICCProfile writes the returned profile’s byte length through size. SafeArea fills rect; GetWindows writes the window count through count. |
 
-- [`ui\window\EGL_GetCurrentConfig`](../../docs/core_catalog/bindings/ui.lm2#L14875)
+- [`ui.window\EGL_GetCurrentConfig`](../../docs/core_catalog/bindings/ui.lm2#L14875)
 
   Get the currently active EGL config.
 
@@ -4261,7 +4261,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_EGL_GetCurrentConfig`](../../docs/core_catalog/bindings/ui.lm2#L14875):**
 
   ```lm2
-  ui\window\sdl\EGL_GetCurrentConfig()
+  ui.window\sdl\EGL_GetCurrentConfig()
   ```
 
   <details>
@@ -4283,7 +4283,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\EGL_GetProcAddress`](../../docs/core_catalog/bindings/ui.lm2#L14164)
+- [`ui.window\EGL_GetProcAddress`](../../docs/core_catalog/bindings/ui.lm2#L14164)
 
   Get an EGL library function by name.
 
@@ -4293,7 +4293,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_EGL_GetProcAddress`](../../docs/core_catalog/bindings/ui.lm2#L14164):**
 
   ```lm2
-  ui\window\sdl\EGL_GetProcAddress(input_proc)
+  ui.window\sdl\EGL_GetProcAddress(input_proc)
   ```
 
   <details>
@@ -4321,7 +4321,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\GL_GetAttribute`](../../docs/core_catalog/bindings/ui.lm2#L14301)
+- [`ui.window\GL_GetAttribute`](../../docs/core_catalog/bindings/ui.lm2#L14301)
 
   Get the actual value for an attribute from the current context.
 
@@ -4331,7 +4331,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_GL_GetAttribute`](../../docs/core_catalog/bindings/ui.lm2#L14301):**
 
   ```lm2
-  ui\window\sdl\GL_GetAttribute(input_attr input_value)
+  ui.window\sdl\GL_GetAttribute(input_attr input_value)
   ```
 
   <details>
@@ -4356,7 +4356,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`ui\window\GL_GetCurrentContext`](../../docs/core_catalog/bindings/ui.lm2#L14895)
+- [`ui.window\GL_GetCurrentContext`](../../docs/core_catalog/bindings/ui.lm2#L14895)
 
   Get the currently active OpenGL context.
 
@@ -4366,7 +4366,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_GL_GetCurrentContext`](../../docs/core_catalog/bindings/ui.lm2#L14895):**
 
   ```lm2
-  ui\window\sdl\GL_GetCurrentContext()
+  ui.window\sdl\GL_GetCurrentContext()
   ```
 
   <details>
@@ -4390,7 +4390,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`ui\window\GL_GetCurrentWindow`](../../docs/core_catalog/bindings/ui.lm2#L14960)
+- [`ui.window\GL_GetCurrentWindow`](../../docs/core_catalog/bindings/ui.lm2#L14960)
 
   Get the currently active OpenGL window.
 
@@ -4400,7 +4400,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_GL_GetCurrentWindow`](../../docs/core_catalog/bindings/ui.lm2#L14960):**
 
   ```lm2
-  ui\window\sdl\GL_GetCurrentWindow()
+  ui.window\sdl\GL_GetCurrentWindow()
   ```
 
   <details>
@@ -4422,7 +4422,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`ui\window\GL_GetProcAddress`](../../docs/core_catalog/bindings/ui.lm2#L14172)
+- [`ui.window\GL_GetProcAddress`](../../docs/core_catalog/bindings/ui.lm2#L14172)
 
   Get an OpenGL function by name.
 
@@ -4432,7 +4432,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_GL_GetProcAddress`](../../docs/core_catalog/bindings/ui.lm2#L14172):**
 
   ```lm2
-  ui\window\sdl\GL_GetProcAddress(input_proc)
+  ui.window\sdl\GL_GetProcAddress(input_proc)
   ```
 
   <details>
@@ -4496,7 +4496,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`ui\window\GL_GetSwapInterval`](../../docs/core_catalog/bindings/ui.lm2#L15343)
+- [`ui.window\GL_GetSwapInterval`](../../docs/core_catalog/bindings/ui.lm2#L15343)
 
   Get the swap interval for the current OpenGL context.
 
@@ -4506,7 +4506,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_GL_GetSwapInterval`](../../docs/core_catalog/bindings/ui.lm2#L15343):**
 
   ```lm2
-  ui\window\sdl\GL_GetSwapInterval(input_interval)
+  ui.window\sdl\GL_GetSwapInterval(input_interval)
   ```
 
   <a id="worked-capi_5b1d698fc2d70a54"></a>
@@ -4516,7 +4516,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   ```lm2
   matches :int 0
-  flag :native_bool ui\window\sdl\GL_GetSwapInterval(interval)
+  flag :native_bool ui.window\sdl\GL_GetSwapInterval(interval)
   if: flag
       matches += 1
   ```
@@ -4547,7 +4547,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`ui\window\GetCurrentVideoDriver`](../../docs/core_catalog/bindings/ui.lm2#L14915)
+- [`ui.window\GetCurrentVideoDriver`](../../docs/core_catalog/bindings/ui.lm2#L14915)
 
   Get the name of the currently initialized video driver.
 
@@ -4557,7 +4557,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_GetCurrentVideoDriver`](../../docs/core_catalog/bindings/ui.lm2#L14915):**
 
   ```lm2
-  ui\window\sdl\GetCurrentVideoDriver()
+  ui.window\sdl\GetCurrentVideoDriver()
   ```
 
   <details>
@@ -4586,7 +4586,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\GetNumVideoDrivers`](../../docs/core_catalog/bindings/ui.lm2#L14925)
+- [`ui.window\GetNumVideoDrivers`](../../docs/core_catalog/bindings/ui.lm2#L14925)
 
   Get the number of video drivers compiled into SDL.
 
@@ -4595,7 +4595,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_GetNumVideoDrivers`](../../docs/core_catalog/bindings/ui.lm2#L14925):**
 
   ```lm2
-  ui\window\sdl\GetNumVideoDrivers()
+  ui.window\sdl\GetNumVideoDrivers()
   ```
 
   <details>
@@ -4619,7 +4619,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\GetVideoDriver`](../../docs/core_catalog/bindings/ui.lm2#L14184)
+- [`ui.window\GetVideoDriver`](../../docs/core_catalog/bindings/ui.lm2#L14184)
 
   Get the name of a built in video driver.
 
@@ -4629,7 +4629,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_GetVideoDriver`](../../docs/core_catalog/bindings/ui.lm2#L14184):**
 
   ```lm2
-  ui\window\sdl\GetVideoDriver(input_index)
+  ui.window\sdl\GetVideoDriver(input_index)
   ```
 
   <details>
@@ -4660,7 +4660,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\GetWindowFromID`](../../docs/core_catalog/bindings/ui.lm2#L14129)
+- [`ui.window\GetWindowFromID`](../../docs/core_catalog/bindings/ui.lm2#L14129)
 
   Get a window from a stored ID.
 
@@ -4670,7 +4670,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_GetWindowFromID`](../../docs/core_catalog/bindings/ui.lm2#L14129):**
 
   ```lm2
-  ui\window\sdl\GetWindowFromID(input_id)
+  ui.window\sdl\GetWindowFromID(input_id)
   ```
 
   <details>
@@ -4697,7 +4697,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\GetWindowICCProfile`](../../docs/core_catalog/bindings/ui.lm2#L14853)
+- [`ui.window\GetWindowICCProfile`](../../docs/core_catalog/bindings/ui.lm2#L14853)
 
   Get the raw ICC profile data for the screen the window is currently on.
 
@@ -4708,7 +4708,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_GetWindowICCProfile`](../../docs/core_catalog/bindings/ui.lm2#L14853):**
 
   ```lm2
-  ui\window\sdl\GetWindowICCProfile(input_window input_size)
+  ui.window\sdl\GetWindowICCProfile(input_window input_size)
   ```
 
   <details>
@@ -4730,7 +4730,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\GetWindowID`](../../docs/core_catalog/bindings/ui.lm2#L15097)
+- [`ui.window\GetWindowID`](../../docs/core_catalog/bindings/ui.lm2#L15097)
 
   Get the numeric ID of a window.
 
@@ -4740,7 +4740,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_GetWindowID`](../../docs/core_catalog/bindings/ui.lm2#L15097):**
 
   ```lm2
-  ui\window\sdl\GetWindowID(input_window)
+  ui.window\sdl\GetWindowID(input_window)
   ```
 
   <details>
@@ -4767,7 +4767,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\GetWindowMouseRect`](../../docs/core_catalog/bindings/ui.lm2#L15270)
+- [`ui.window\GetWindowMouseRect`](../../docs/core_catalog/bindings/ui.lm2#L15270)
 
   Get the mouse confinement rectangle of a window.
 
@@ -4777,7 +4777,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_GetWindowMouseRect`](../../docs/core_catalog/bindings/ui.lm2#L15270):**
 
   ```lm2
-  ui\window\sdl\GetWindowMouseRect(input_window)
+  ui.window\sdl\GetWindowMouseRect(input_window)
   ```
 
   <details>
@@ -4803,7 +4803,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\GetWindowSafeArea`](../../docs/core_catalog/bindings/ui.lm2#L14660)
+- [`ui.window\GetWindowSafeArea`](../../docs/core_catalog/bindings/ui.lm2#L14660)
 
   Get the safe area for this window.
 
@@ -4813,7 +4813,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_GetWindowSafeArea`](../../docs/core_catalog/bindings/ui.lm2#L14660):**
 
   ```lm2
-  ui\window\sdl\GetWindowSafeArea(input_window input_rect)
+  ui.window\sdl\GetWindowSafeArea(input_window input_rect)
   ```
 
   <details>
@@ -4842,7 +4842,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\GetWindows`](../../docs/core_catalog/bindings/ui.lm2#L15330)
+- [`ui.window\GetWindows`](../../docs/core_catalog/bindings/ui.lm2#L15330)
 
   Get a list of valid windows.
 
@@ -4854,7 +4854,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`SDL_GetWindows`](../../docs/core_catalog/bindings/ui.lm2#L15330):**
 
   ```lm2
-  ui\window\sdl\GetWindows(input_count)
+  ui.window\sdl\GetWindows(input_count)
   ```
 
   <details>
@@ -4886,7 +4886,7 @@ The following methods operate on the selected family’s state and data.
 | `operation` | SDL_FlashOperation selects how to draw attention to the window. |
 | `extension`, `path` | Extension is the OpenGL extension name to test; path is the library to load, with NULL selecting the system default. |
 
-- [`ui\window\FlashWindow`](../../docs/core_catalog/bindings/ui.lm2#L14332)
+- [`ui.window\FlashWindow`](../../docs/core_catalog/bindings/ui.lm2#L14332)
 
   Request a window to demand attention from the user.
 
@@ -4896,7 +4896,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`SDL_FlashWindow`](../../docs/core_catalog/bindings/ui.lm2#L14332):**
 
   ```lm2
-  ui\window\sdl\FlashWindow(input_window input_operation)
+  ui.window\sdl\FlashWindow(input_window input_operation)
   ```
 
   <details>
@@ -4918,7 +4918,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\window\GL_ExtensionSupported`](../../docs/core_catalog/bindings/ui.lm2#L14141)
+- [`ui.window\GL_ExtensionSupported`](../../docs/core_catalog/bindings/ui.lm2#L14141)
 
   Check if an OpenGL extension is supported for the current context.
 
@@ -4927,7 +4927,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`SDL_GL_ExtensionSupported`](../../docs/core_catalog/bindings/ui.lm2#L14141):**
 
   ```lm2
-  ui\window\sdl\GL_ExtensionSupported(input_extension)
+  ui.window\sdl\GL_ExtensionSupported(input_extension)
   ```
 
   <details>
@@ -4960,7 +4960,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`ui\window\GL_LoadLibrary`](../../docs/core_catalog/bindings/ui.lm2#L14152)
+- [`ui.window\GL_LoadLibrary`](../../docs/core_catalog/bindings/ui.lm2#L14152)
 
   Dynamically load an OpenGL library.
 
@@ -4970,7 +4970,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`SDL_GL_LoadLibrary`](../../docs/core_catalog/bindings/ui.lm2#L14152):**
 
   ```lm2
-  ui\window\sdl\GL_LoadLibrary(input_path)
+  ui.window\sdl\GL_LoadLibrary(input_path)
   ```
 
   <a id="worked-capi_bee34dcccf7ecdf6"></a>
@@ -4980,7 +4980,7 @@ The following methods operate on the selected family’s state and data.
 
   ```lm2
   matches :int 0
-  flag :native_bool ui\window\sdl\GL_LoadLibrary(path)
+  flag :native_bool ui.window\sdl\GL_LoadLibrary(path)
   if: flag
       matches += 1
   ```
@@ -5016,7 +5016,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`ui\window\GL_MakeCurrent`](../../docs/core_catalog/bindings/ui.lm2#L14346)
+- [`ui.window\GL_MakeCurrent`](../../docs/core_catalog/bindings/ui.lm2#L14346)
 
   Set up an OpenGL context for rendering into an OpenGL window.
 
@@ -5026,7 +5026,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`SDL_GL_MakeCurrent`](../../docs/core_catalog/bindings/ui.lm2#L14346):**
 
   ```lm2
-  ui\window\sdl\GL_MakeCurrent(input_window input_context)
+  ui.window\sdl\GL_MakeCurrent(input_window input_context)
   ```
 
   <details>
@@ -5052,7 +5052,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`ui\window\GL_SwapWindow`](../../docs/core_catalog/bindings/ui.lm2#L15160)
+- [`ui.window\GL_SwapWindow`](../../docs/core_catalog/bindings/ui.lm2#L15160)
 
   Update a window with OpenGL rendering.
 
@@ -5062,7 +5062,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`SDL_GL_SwapWindow`](../../docs/core_catalog/bindings/ui.lm2#L15160):**
 
   ```lm2
-  ui\window\sdl\GL_SwapWindow(input_window)
+  ui.window\sdl\GL_SwapWindow(input_window)
   ```
 
   <details>
@@ -5091,7 +5091,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`ui\window\SyncWindow`](../../docs/core_catalog/bindings/ui.lm2#L15223)
+- [`ui.window\SyncWindow`](../../docs/core_catalog/bindings/ui.lm2#L15223)
 
   Block until any pending window state is finalized.
 
@@ -5101,7 +5101,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`SDL_SyncWindow`](../../docs/core_catalog/bindings/ui.lm2#L15223):**
 
   ```lm2
-  ui\window\sdl\SyncWindow(input_window)
+  ui.window\sdl\SyncWindow(input_window)
   ```
 
   <details>
@@ -5146,14 +5146,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
 No arguments. Resets attributes for newly created OpenGL contexts to their defaults.
 
-- [`ui\window\GL_ResetAttributes`](../../docs/core_catalog/bindings/ui.lm2#L14975)
+- [`ui.window\GL_ResetAttributes`](../../docs/core_catalog/bindings/ui.lm2#L14975)
 
   Reset all previously set OpenGL context attributes to their default values.
 
   **Call shape [`SDL_GL_ResetAttributes`](../../docs/core_catalog/bindings/ui.lm2#L14975):**
 
   ```lm2
-  ui\window\sdl\GL_ResetAttributes()
+  ui.window\sdl\GL_ResetAttributes()
   ```
 
   <a id="worked-capi_c571ba5a39a02311"></a>
@@ -5163,7 +5163,7 @@ No arguments. Resets attributes for newly created OpenGL contexts to their defau
 
   ```lm2
   if: settingsChanged
-      ui\window\sdl\GL_ResetAttributes()
+      ui.window\sdl\GL_ResetAttributes()
       settingsChanged := 0
   ```
 
@@ -5197,14 +5197,14 @@ Completion operations close an exchange or release resources owned by an object.
 
 No arguments. Releases the OpenGL library loaded by SDL_GL_LoadLibrary.
 
-- [`ui\window\GL_UnloadLibrary`](../../docs/core_catalog/bindings/ui.lm2#L14981)
+- [`ui.window\GL_UnloadLibrary`](../../docs/core_catalog/bindings/ui.lm2#L14981)
 
   Unload the OpenGL library previously loaded by SDL_GL_LoadLibrary().
 
   **Call shape [`SDL_GL_UnloadLibrary`](../../docs/core_catalog/bindings/ui.lm2#L14981):**
 
   ```lm2
-  ui\window\sdl\GL_UnloadLibrary()
+  ui.window\sdl\GL_UnloadLibrary()
   ```
 
   <a id="worked-capi_55c7e2612ae9e3ce"></a>
@@ -5214,7 +5214,7 @@ No arguments. Releases the OpenGL library loaded by SDL_GL_LoadLibrary.
 
   ```lm2
   if: releasePending
-      ui\window\sdl\GL_UnloadLibrary()
+      ui.window\sdl\GL_UnloadLibrary()
       releasePending := 0
   ```
 

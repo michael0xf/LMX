@@ -9,11 +9,11 @@
 
 ```lm2
 PaletteColour:
-    return: document\sheet\libxls\DWORD
+    return: document.sheet\libxls\DWORD
     run:
-        const: index :document\sheet\libxls\WORD 8
-        fallback :document\sheet\libxls\WORD 0
-        return: document\sheet\libxls\xls_getColor(index fallback)
+        const: index :document.sheet\libxls\WORD 8
+        fallback :document.sheet\libxls\WORD 0
+        return: document.sheet\libxls\xls_getColor(index fallback)
 ```
 
 В стандартной палитре индекс 8 даёт чёрный, то есть нулевые значения красной, зелёной и синей составляющих.
@@ -60,7 +60,7 @@ char * codepage_decode ( const char * s , size_t len , xlsWorkBook * pWB )
 **Форма вызова [`codepage_decode`](../document.lm2#L102896):**
 
 ```lm2
-document\sheet\libxls\codepage_decode(input_s input_len input_pWB)
+document.sheet\libxls\codepage_decode(input_s input_len input_pWB)
 ```
 
 **Реализация C:** [xlstool.c:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-327)
@@ -95,7 +95,7 @@ char * get_string ( const char * s , size_t len , BYTE is2 , xlsWorkBook * pWB )
 **Форма вызова [`get_string`](../document.lm2#L102879):**
 
 ```lm2
-document\sheet\libxls\get_string(input_s input_len input_is2 input_pWB)
+document.sheet\libxls\get_string(input_s input_len input_is2 input_pWB)
 ```
 
 **Реализация C:** [xlstool.c:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-392)
@@ -128,7 +128,7 @@ char * transcode_utf16_to_utf8 ( const char * s , size_t len )
 **Форма вызова [`transcode_utf16_to_utf8`](../document.lm2#L102861):**
 
 ```lm2
-document\sheet\libxls\transcode_utf16_to_utf8(input_s input_len)
+document.sheet\libxls\transcode_utf16_to_utf8(input_s input_len)
 ```
 
 **Реализация C:** [xlstool.c:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-353)
@@ -162,7 +162,7 @@ char * unicode_decode ( const char * s , size_t len , xlsWorkBook * pWB )
 **Форма вызова [`unicode_decode`](../document.lm2#L102905):**
 
 ```lm2
-document\sheet\libxls\unicode_decode(input_s input_len input_pWB)
+document.sheet\libxls\unicode_decode(input_s input_len input_pWB)
 ```
 
 **Реализация C:** [xlstool.c:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-361)
@@ -192,7 +192,7 @@ void verbose ( char * str )
 **Форма вызова [`verbose`](../document.lm2#L103012):**
 
 ```lm2
-document\sheet\libxls\verbose(input_str)
+document.sheet\libxls\verbose(input_str)
 ```
 
 **Реализация C:** [xlstool.c:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-141)
@@ -222,7 +222,7 @@ int xls ( int debug )
 **Форма вызова [`xls`](../document.lm2#L102822):**
 
 ```lm2
-document\sheet\libxls\xls(input_debug)
+document.sheet\libxls\xls(input_debug)
 ```
 
 **Реализация C:** [xls.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=ru#line-121)
@@ -254,7 +254,7 @@ xlsCell * xls_cell ( xlsWorkSheet * pWS , WORD cellRow , WORD cellCol )
 **Форма вызова [`xls_cell`](../document.lm2#L102975):**
 
 ```lm2
-document\sheet\libxls\xls_cell(input_pWS input_cellRow input_cellCol)
+document.sheet\libxls\xls_cell(input_pWS input_cellRow input_cellCol)
 ```
 
 **Реализация C:** [xls.c:1616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=ru#line-1616)
@@ -282,7 +282,7 @@ void xls_close_WB ( xlsWorkBook * pWB )
 **Форма вызова [`xls_close_WB`](../document.lm2#L103099):**
 
 ```lm2
-document\sheet\libxls\xls_close_WB(input_pWB)
+document.sheet\libxls\xls_close_WB(input_pWB)
 ```
 
 **Реализация C:** [xls.c:1629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=ru#line-1629)
@@ -310,7 +310,7 @@ void xls_close_WS ( xlsWorkSheet * pWS )
 **Форма вызова [`xls_close_WS`](../document.lm2#L103124):**
 
 ```lm2
-document\sheet\libxls\xls_close_WS(input_pWS)
+document.sheet\libxls\xls_close_WS(input_pWS)
 ```
 
 **Реализация C:** [xls.c:1708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=ru#line-1708)
@@ -338,7 +338,7 @@ void xls_close_summaryInfo ( xlsSummaryInfo * pSI )
 **Форма вызова [`xls_close_summaryInfo`](../document.lm2#L103067):**
 
 ```lm2
-document\sheet\libxls\xls_close_summaryInfo(input_pSI)
+document.sheet\libxls\xls_close_summaryInfo(input_pSI)
 ```
 
 **Реализация C:** [xls.c:1775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=ru#line-1775)
@@ -368,7 +368,7 @@ char * xls_getCSS ( xlsWorkBook * pWB )
 **Форма вызова [`xls_getCSS`](../document.lm2#L103078):**
 
 ```lm2
-document\sheet\libxls\xls_getCSS(input_pWB)
+document.sheet\libxls\xls_getCSS(input_pWB)
 ```
 
 **Реализация C:** [xlstool.c:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-737)
@@ -399,7 +399,7 @@ DWORD xls_getColor ( const WORD color , WORD def )
 **Форма вызова [`xls_getColor`](../document.lm2#L102834):**
 
 ```lm2
-document\sheet\libxls\xls_getColor(input_color input_def)
+document.sheet\libxls\xls_getColor(input_color input_def)
 ```
 
 **Реализация C:** [xlstool.c:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-465)
@@ -429,7 +429,7 @@ const char * xls_getError ( xls_error_t code )
 **Форма вызова [`xls_getError`](../document.lm2#L103143):**
 
 ```lm2
-document\sheet\libxls\xls_getError(input_code)
+document.sheet\libxls\xls_getError(input_code)
 ```
 
 **Реализация C:** [xls.c:1738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=ru#line-1738)
@@ -457,7 +457,7 @@ const char * xls_getVersion ( void )
 **Форма вызова [`xls_getVersion`](../document.lm2#L102984):**
 
 ```lm2
-document\sheet\libxls\xls_getVersion()
+document.sheet\libxls\xls_getVersion()
 ```
 
 <a id="worked-capi_30011475b41714eb"></a>
@@ -466,7 +466,7 @@ document\sheet\libxls\xls_getVersion()
 Сохраним адрес, возвращённый `xls_getVersion`, и проверим его перед обращением к данным.
 
 ```lm2
-const: address :@char document\sheet\libxls\xls_getVersion()
+const: address :@char document.sheet\libxls\xls_getVersion()
 hasAddress :int (address != 0)
 ```
 
@@ -500,7 +500,7 @@ xlsWorkSheet * xls_getWorkSheet ( xlsWorkBook * pWB , int num )
 **Форма вызова [`xls_getWorkSheet`](../document.lm2#L102934):**
 
 ```lm2
-document\sheet\libxls\xls_getWorkSheet(input_pWB input_num)
+document.sheet\libxls\xls_getWorkSheet(input_pWB input_num)
 ```
 
 **Реализация C:** [xls.c:1445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=ru#line-1445)
@@ -532,7 +532,7 @@ char * xls_getfcell ( xlsWorkBook * pWB , struct st_cell_data * cell , BYTE * la
 **Форма вызова [`xls_getfcell`](../document.lm2#L102949):**
 
 ```lm2
-document\sheet\libxls\xls_getfcell(input_pWB input_cell input_label)
+document.sheet\libxls\xls_getfcell(input_pWB input_cell input_label)
 ```
 
 **Реализация C:** [xlstool.c:650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-650)
@@ -565,7 +565,7 @@ xlsWorkBook * xls_open ( const char * file , const char * charset )
 **Форма вызова [`xls_open`](../document.lm2#L102812):**
 
 ```lm2
-document\sheet\libxls\xls_open(input_file input_charset)
+document.sheet\libxls\xls_open(input_file input_charset)
 ```
 
 **Реализация C:** [xls.c:1574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=ru#line-1574)
@@ -598,7 +598,7 @@ xlsWorkBook * xls_open_buffer ( const unsigned char * data , size_t data_len , c
 **Форма вызова [`xls_open_buffer`](../document.lm2#L102921):**
 
 ```lm2
-document\sheet\libxls\xls_open_buffer(input_data input_data_len input_charset input_outError)
+document.sheet\libxls\xls_open_buffer(input_data input_data_len input_charset input_outError)
 ```
 
 **Реализация C:** [xls.c:1592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=ru#line-1592)
@@ -621,18 +621,18 @@ include: "fixtures/more_data_xls_cells.lm3"
 XlsCells:
     return: int
     run:
-        error :document\sheet\libxls\xls_error_t XlsNative\LIBXLS_OK()
-        book :@document\sheet\libxls\xlsWorkBook document\sheet\xls_open_buffer(@(XlsCellsFixture\bytes[0]), 35840, "UTF-8", @error)
+        error :document.sheet\libxls\xls_error_t XlsNative\LIBXLS_OK()
+        book :@document.sheet\libxls\xlsWorkBook document.sheet\xls_open_buffer(@(XlsCellsFixture\bytes[0]), 35840, "UTF-8", @error)
         Standard\assert(book != 0 && error = XlsNative\LIBXLS_OK() && book\sheets\count > 0)
-        worksheet :@document\sheet\libxls\xlsWorkSheet document\sheet\xls_getWorkSheet(book, 0)
-        Standard\assert(worksheet != 0 && document\sheet\xls_parseWorkSheet(worksheet) = XlsNative\LIBXLS_OK())
-        @document\sheet\libxls\xlsCell:
-            first := document\sheet\xls_cell(worksheet, 0, 0)
-            eighth := document\sheet\xls_cell(worksheet, 0, 7)
+        worksheet :@document.sheet\libxls\xlsWorkSheet document.sheet\xls_getWorkSheet(book, 0)
+        Standard\assert(worksheet != 0 && document.sheet\xls_parseWorkSheet(worksheet) = XlsNative\LIBXLS_OK())
+        @document.sheet\libxls\xlsCell:
+            first := document.sheet\xls_cell(worksheet, 0, 0)
+            eighth := document.sheet\xls_cell(worksheet, 0, 7)
         Standard\assert(first != 0 && first\str != 0 && Standard\strcmp(first\str, "a") = 0)
         Standard\assert(eighth != 0 && eighth\str != 0 && Standard\strcmp(eighth\str, "h") = 0)
-        document\sheet\xls_close_WS(worksheet)
-        document\sheet\xls_close_WB(book)
+        document.sheet\xls_close_WS(worksheet)
+        document.sheet\xls_close_WB(book)
         Standard\puts("XLS cells: A1=a, H1=h")
         return: 0
 ```
@@ -666,7 +666,7 @@ xlsWorkBook * xls_open_file ( const char * file , const char * charset , xls_err
 **Форма вызова [`xls_open_file`](../document.lm2#L102848):**
 
 ```lm2
-document\sheet\libxls\xls_open_file(input_file input_charset input_outError)
+document.sheet\libxls\xls_open_file(input_file input_charset input_outError)
 ```
 
 **Реализация C:** [xls.c:1579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=ru#line-1579)
@@ -696,7 +696,7 @@ xls_error_t xls_parseWorkBook ( xlsWorkBook * pWB )
 **Форма вызова [`xls_parseWorkBook`](../document.lm2#L103115):**
 
 ```lm2
-document\sheet\libxls\xls_parseWorkBook(input_pWB)
+document.sheet\libxls\xls_parseWorkBook(input_pWB)
 ```
 
 **Реализация C:** [xls.c:863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=ru#line-863)
@@ -726,7 +726,7 @@ xls_error_t xls_parseWorkSheet ( xlsWorkSheet * pWS )
 **Форма вызова [`xls_parseWorkSheet`](../document.lm2#L103133):**
 
 ```lm2
-document\sheet\libxls\xls_parseWorkSheet(input_pWS)
+document.sheet\libxls\xls_parseWorkSheet(input_pWS)
 ```
 
 **Реализация C:** [xls.c:1268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=ru#line-1268)
@@ -759,7 +759,7 @@ xlsRow * xls_row ( xlsWorkSheet * pWS , WORD cellRow )
 **Форма вызова [`xls_row`](../document.lm2#L102962):**
 
 ```lm2
-document\sheet\libxls\xls_row(input_pWS input_cellRow)
+document.sheet\libxls\xls_row(input_pWS input_cellRow)
 ```
 
 **Реализация C:** [xls.c:1605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=ru#line-1605)
@@ -787,7 +787,7 @@ void xls_set_formula_hander ( xls_formula_handler handler )
 **Форма вызова [`xls_set_formula_hander`](../document.lm2#L103152):**
 
 ```lm2
-document\sheet\libxls\xls_set_formula_hander(input_handler)
+document.sheet\libxls\xls_set_formula_hander(input_handler)
 ```
 
 **Реализация C:** [xls.c:1912](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=ru#line-1912)
@@ -815,7 +815,7 @@ void xls_showBOF ( BOF * bof )
 **Форма вызова [`xls_showBOF`](../document.lm2#L102993):**
 
 ```lm2
-document\sheet\libxls\xls_showBOF(input_bof)
+document.sheet\libxls\xls_showBOF(input_bof)
 ```
 
 **Реализация C:** [xlstool.c:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-513)
@@ -843,7 +843,7 @@ void xls_showBookInfo ( xlsWorkBook * pWB )
 **Форма вызова [`xls_showBookInfo`](../document.lm2#L103105):**
 
 ```lm2
-document\sheet\libxls\xls_showBookInfo(input_pWB)
+document.sheet\libxls\xls_showBookInfo(input_pWB)
 ```
 
 **Реализация C:** [xlstool.c:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-482)
@@ -871,7 +871,7 @@ void xls_showCell ( struct st_cell_data * cell )
 **Форма вызова [`xls_showCell`](../document.lm2#L103021):**
 
 ```lm2
-document\sheet\libxls\xls_showCell(input_cell)
+document.sheet\libxls\xls_showCell(input_cell)
 ```
 
 **Реализация C:** [xlstool.c:581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-581)
@@ -899,7 +899,7 @@ void xls_showColinfo ( struct st_colinfo_data * col )
 **Форма вызова [`xls_showColinfo`](../document.lm2#L103030):**
 
 ```lm2
-document\sheet\libxls\xls_showColinfo(input_col)
+document.sheet\libxls\xls_showColinfo(input_col)
 ```
 
 **Реализация C:** [xlstool.c:563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-563)
@@ -927,7 +927,7 @@ void xls_showFont ( struct st_font_data * font )
 **Форма вызова [`xls_showFont`](../document.lm2#L103039):**
 
 ```lm2
-document\sheet\libxls\xls_showFont(input_font)
+document.sheet\libxls\xls_showFont(input_font)
 ```
 
 **Реализация C:** [xlstool.c:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-599)
@@ -955,7 +955,7 @@ void xls_showFormat ( struct st_format_data * format )
 **Форма вызова [`xls_showFormat`](../document.lm2#L103048):**
 
 ```lm2
-document\sheet\libxls\xls_showFormat(input_format)
+document.sheet\libxls\xls_showFormat(input_format)
 ```
 
 **Реализация C:** [xlstool.c:627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-627)
@@ -983,7 +983,7 @@ void xls_showROW ( struct st_row_data * row )
 **Форма вызова [`xls_showROW`](../document.lm2#L103057):**
 
 ```lm2
-document\sheet\libxls\xls_showROW(input_row)
+document.sheet\libxls\xls_showROW(input_row)
 ```
 
 **Реализация C:** [xlstool.c:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-551)
@@ -1011,7 +1011,7 @@ void xls_showXF ( XF8 * xf )
 **Форма вызова [`xls_showXF`](../document.lm2#L103002):**
 
 ```lm2
-document\sheet\libxls\xls_showXF(input_xf)
+document.sheet\libxls\xls_showXF(input_xf)
 ```
 
 **Реализация C:** [xlstool.c:633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-633)
@@ -1043,7 +1043,7 @@ xlsSummaryInfo * xls_summaryInfo ( xlsWorkBook * pWB )
 **Форма вызова [`xls_summaryInfo`](../document.lm2#L103090):**
 
 ```lm2
-document\sheet\libxls\xls_summaryInfo(input_pWB)
+document.sheet\libxls\xls_summaryInfo(input_pWB)
 ```
 
 **Реализация C:** [xls.c:1762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=ru#line-1762)

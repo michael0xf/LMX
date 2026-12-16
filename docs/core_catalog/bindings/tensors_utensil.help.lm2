@@ -37,8 +37,8 @@ C99Help_tensors_utensil:
     ---
     Fixture:
         entry :[]char "capi_39f1c95ba963d9cb"
-        adapter :[]char "tensor\\ut_mse"
-        call :[]char "tensor\\ut_mse"
+        adapter :[]char "tensor.ut_mse"
+        call :[]char "tensor.ut_mse"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "pred"
@@ -52,10 +52,10 @@ C99Help_tensors_utensil:
     ---
     Examples:
         usage:
-            @tensor\utensil\ut_tensor: pred target grad_in
+            @tensor.utensil\ut_tensor: pred target grad_in
             return: float
             run:
-                return: tensor\ut_mse(pred target grad_in)
+                return: tensor.ut_mse(pred target grad_in)
     ---
     Tests:
         file :[]char "tensors_utensil.help.lm2"
@@ -65,10 +65,10 @@ C99Help_tensors_utensil:
         result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         oracle :[]char "Compare prediction [1,3] with target [1,1]; the mean of squared differences is 2."
         behavior:
-            @tensor\utensil\ut_tensor: pred target grad_in
+            @tensor.utensil\ut_tensor: pred target grad_in
             return: int
             check:
-                @tensor\utensil\ut_tensor:
+                @tensor.utensil\ut_tensor:
                     input00_00 := pred
                     input00_01 := target
                     input00_02 := grad_in

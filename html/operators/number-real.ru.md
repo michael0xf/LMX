@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `number\real`.
+Группа: `number.real`.
 
 Числа с управляемой точностью требуют подготовленного хранилища и параметров вычисления. Выберите точность и округление, создайте операнды, выполните операции и освободите их через соответствующее семейство методов.
 
@@ -37,14 +37,14 @@
 | `a`, `T` | Число, в которое записывается выбранная константа. |
 | `prec`, `flags` | Точность libbf в битах и режим округления/ограничения экспоненты. |
 
-- [`number\real\const_log2`](../../docs/core_catalog/bindings/number.lm2#L16360)
+- [`number.real\const_log2`](../../docs/core_catalog/bindings/number.lm2#L16360)
 
   трансцендентные function
 
   **Форма вызова [`bf_const_log2`](../../docs/core_catalog/bindings/number.lm2#L16360):**
 
   ```lm2
-  number\real\libbf\const_log2(input_T input_prec input_flags)
+  number.real\libbf\const_log2(input_T input_prec input_flags)
   ```
 
   **Реализация C:** [libbf.c:4184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-4184)
@@ -57,12 +57,12 @@
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\real\const_pi`](../../docs/core_catalog/bindings/number.lm2#L16367)
+- [`number.real\const_pi`](../../docs/core_catalog/bindings/number.lm2#L16367)
 
   **Форма вызова [`bf_const_pi`](../../docs/core_catalog/bindings/number.lm2#L16367):**
 
   ```lm2
-  number\real\libbf\const_pi(input_T input_prec input_flags)
+  number.real\libbf\const_pi(input_T input_prec input_flags)
   ```
 
   **Реализация C:** [libbf.c:4198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-4198)
@@ -75,14 +75,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\mpf_const_0`](../../docs/core_catalog/bindings/number.lm2#L18031)
+- [`number.real\mpf_const_0`](../../docs/core_catalog/bindings/number.lm2#L18031)
 
   константы
 
   **Форма вызова [`mpf_const_0`](../../docs/core_catalog/bindings/number.lm2#L18031):**
 
   ```lm2
-  number\real\libtomfloat\mpf_const_0(input_a)
+  number.real\libtomfloat\mpf_const_0(input_a)
   ```
 
   <a id="worked-capi_f730f5dac6fc7c4d"></a>
@@ -91,7 +91,7 @@
   Сверим ответ `mpf_const_0` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := number\real\libtomfloat\mpf_const_0(a), matches := observed = expected
+  int: observed := number.real\libtomfloat\mpf_const_0(a), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -113,14 +113,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\mpf_const_1pi`](../../docs/core_catalog/bindings/number.lm2#L18037)
+- [`number.real\mpf_const_1pi`](../../docs/core_catalog/bindings/number.lm2#L18037)
 
   1/Пи
 
   **Форма вызова [`mpf_const_1pi`](../../docs/core_catalog/bindings/number.lm2#L18037):**
 
   ```lm2
-  number\real\libtomfloat\mpf_const_1pi(input_a)
+  number.real\libtomfloat\mpf_const_1pi(input_a)
   ```
 
   <details>
@@ -148,14 +148,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\mpf_const_1r2`](../../docs/core_catalog/bindings/number.lm2#L18043)
+- [`number.real\mpf_const_1r2`](../../docs/core_catalog/bindings/number.lm2#L18043)
 
   1/кв.(2)
 
   **Форма вызова [`mpf_const_1r2`](../../docs/core_catalog/bindings/number.lm2#L18043):**
 
   ```lm2
-  number\real\libtomfloat\mpf_const_1r2(input_a)
+  number.real\libtomfloat\mpf_const_1r2(input_a)
   ```
 
   <details>
@@ -183,14 +183,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\mpf_const_2pi`](../../docs/core_catalog/bindings/number.lm2#L18049)
+- [`number.real\mpf_const_2pi`](../../docs/core_catalog/bindings/number.lm2#L18049)
 
   2/Пи
 
   **Форма вызова [`mpf_const_2pi`](../../docs/core_catalog/bindings/number.lm2#L18049):**
 
   ```lm2
-  number\real\libtomfloat\mpf_const_2pi(input_a)
+  number.real\libtomfloat\mpf_const_2pi(input_a)
   ```
 
   <details>
@@ -218,14 +218,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\mpf_const_2rpi`](../../docs/core_catalog/bindings/number.lm2#L18055)
+- [`number.real\mpf_const_2rpi`](../../docs/core_catalog/bindings/number.lm2#L18055)
 
   2/кв.(Пи)
 
   **Форма вызова [`mpf_const_2rpi`](../../docs/core_catalog/bindings/number.lm2#L18055):**
 
   ```lm2
-  number\real\libtomfloat\mpf_const_2rpi(input_a)
+  number.real\libtomfloat\mpf_const_2rpi(input_a)
   ```
 
   <details>
@@ -253,14 +253,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\mpf_const_d`](../../docs/core_catalog/bindings/number.lm2#L17966)
+- [`number.real\mpf_const_d`](../../docs/core_catalog/bindings/number.lm2#L17966)
 
   действительный д
 
   **Форма вызова [`mpf_const_d`](../../docs/core_catalog/bindings/number.lm2#L17966):**
 
   ```lm2
-  number\real\libtomfloat\mpf_const_d(input_a input_d)
+  number.real\libtomfloat\mpf_const_d(input_a input_d)
   ```
 
   <details>
@@ -288,14 +288,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\mpf_const_e`](../../docs/core_catalog/bindings/number.lm2#L18061)
+- [`number.real\mpf_const_e`](../../docs/core_catalog/bindings/number.lm2#L18061)
 
   математические константы в том виде, в котором они представлены в math.h
 
   **Форма вызова [`mpf_const_e`](../../docs/core_catalog/bindings/number.lm2#L18061):**
 
   ```lm2
-  number\real\libtomfloat\mpf_const_e(input_a)
+  number.real\libtomfloat\mpf_const_e(input_a)
   ```
 
   <details>
@@ -323,14 +323,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\mpf_const_l10e`](../../docs/core_catalog/bindings/number.lm2#L18067)
+- [`number.real\mpf_const_l10e`](../../docs/core_catalog/bindings/number.lm2#L18067)
 
   log_10 е
 
   **Форма вызова [`mpf_const_l10e`](../../docs/core_catalog/bindings/number.lm2#L18067):**
 
   ```lm2
-  number\real\libtomfloat\mpf_const_l10e(input_a)
+  number.real\libtomfloat\mpf_const_l10e(input_a)
   ```
 
   <details>
@@ -358,14 +358,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\mpf_const_l2e`](../../docs/core_catalog/bindings/number.lm2#L18073)
+- [`number.real\mpf_const_l2e`](../../docs/core_catalog/bindings/number.lm2#L18073)
 
   log_2 е
 
   **Форма вызова [`mpf_const_l2e`](../../docs/core_catalog/bindings/number.lm2#L18073):**
 
   ```lm2
-  number\real\libtomfloat\mpf_const_l2e(input_a)
+  number.real\libtomfloat\mpf_const_l2e(input_a)
   ```
 
   <details>
@@ -393,14 +393,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\mpf_const_le2`](../../docs/core_catalog/bindings/number.lm2#L18079)
+- [`number.real\mpf_const_le2`](../../docs/core_catalog/bindings/number.lm2#L18079)
 
   log_e 2
 
   **Форма вызова [`mpf_const_le2`](../../docs/core_catalog/bindings/number.lm2#L18079):**
 
   ```lm2
-  number\real\libtomfloat\mpf_const_le2(input_a)
+  number.real\libtomfloat\mpf_const_le2(input_a)
   ```
 
   <details>
@@ -428,14 +428,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\mpf_const_ln_d`](../../docs/core_catalog/bindings/number.lm2#L17947)
+- [`number.real\mpf_const_ln_d`](../../docs/core_catalog/bindings/number.lm2#L17947)
 
   а = ln(б)
 
   **Форма вызова [`mpf_const_ln_d`](../../docs/core_catalog/bindings/number.lm2#L17947):**
 
   ```lm2
-  number\real\libtomfloat\mpf_const_ln_d(input_a input_b)
+  number.real\libtomfloat\mpf_const_ln_d(input_a input_b)
   ```
 
   <details>
@@ -463,14 +463,14 @@
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\real\mpf_const_pi`](../../docs/core_catalog/bindings/number.lm2#L18085)
+- [`number.real\mpf_const_pi`](../../docs/core_catalog/bindings/number.lm2#L18085)
 
   Пи
 
   **Форма вызова [`mpf_const_pi`](../../docs/core_catalog/bindings/number.lm2#L18085):**
 
   ```lm2
-  number\real\libtomfloat\mpf_const_pi(input_a)
+  number.real\libtomfloat\mpf_const_pi(input_a)
   ```
 
   <details>
@@ -490,14 +490,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\mpf_const_pi2`](../../docs/core_catalog/bindings/number.lm2#L18091)
+- [`number.real\mpf_const_pi2`](../../docs/core_catalog/bindings/number.lm2#L18091)
 
   Пи/2
 
   **Форма вызова [`mpf_const_pi2`](../../docs/core_catalog/bindings/number.lm2#L18091):**
 
   ```lm2
-  number\real\libtomfloat\mpf_const_pi2(input_a)
+  number.real\libtomfloat\mpf_const_pi2(input_a)
   ```
 
   <details>
@@ -525,14 +525,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\mpf_const_pi4`](../../docs/core_catalog/bindings/number.lm2#L18097)
+- [`number.real\mpf_const_pi4`](../../docs/core_catalog/bindings/number.lm2#L18097)
 
   Пи/4
 
   **Форма вызова [`mpf_const_pi4`](../../docs/core_catalog/bindings/number.lm2#L18097):**
 
   ```lm2
-  number\real\libtomfloat\mpf_const_pi4(input_a)
+  number.real\libtomfloat\mpf_const_pi4(input_a)
   ```
 
   <details>
@@ -560,14 +560,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\mpf_const_r2`](../../docs/core_catalog/bindings/number.lm2#L18103)
+- [`number.real\mpf_const_r2`](../../docs/core_catalog/bindings/number.lm2#L18103)
 
   кврт(2)
 
   **Форма вызова [`mpf_const_r2`](../../docs/core_catalog/bindings/number.lm2#L18103):**
 
   ```lm2
-  number\real\libtomfloat\mpf_const_r2(input_a)
+  number.real\libtomfloat\mpf_const_r2(input_a)
   ```
 
   <details>
@@ -595,14 +595,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\mpf_const_sqrt_d`](../../docs/core_catalog/bindings/number.lm2#L17954)
+- [`number.real\mpf_const_sqrt_d`](../../docs/core_catalog/bindings/number.lm2#L17954)
 
   а = sqrt(б);
 
   **Форма вызова [`mpf_const_sqrt_d`](../../docs/core_catalog/bindings/number.lm2#L17954):**
 
   ```lm2
-  number\real\libtomfloat\mpf_const_sqrt_d(input_a input_b)
+  number.real\libtomfloat\mpf_const_sqrt_d(input_a input_b)
   ```
 
   <details>
@@ -647,14 +647,14 @@
 | `val`, `d`, `is_neg`, `c` | Обычное число или байт для записи; `is_neg` задаёт знак нуля или бесконечности. В `unicode_to_utf8` аргумент `c` — код Unicode. |
 | `p`, `max_len`, `pp` | Начало UTF-8, доступное число байт и выходной адрес следующего символа в `unicode_from_utf8`. |
 
-- [`number\real\atof`](../../docs/core_catalog/bindings/number.lm2#L16278)
+- [`number.real\atof`](../../docs/core_catalog/bindings/number.lm2#L16278)
 
   вернуть показатель степени отдельно
 
   **Форма вызова [`bf_atof`](../../docs/core_catalog/bindings/number.lm2#L16278):**
 
   ```lm2
-  number\real\libbf\atof(input_a input_str input_pnext input_radix input_prec input_flags)
+  number.real\libbf\atof(input_a input_str input_pnext input_radix input_prec input_flags)
   ```
 
   **Реализация C:** [libbf.c:3164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-3164)
@@ -667,14 +667,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\atof2`](../../docs/core_catalog/bindings/number.lm2#L16767)
+- [`number.real\atof2`](../../docs/core_catalog/bindings/number.lm2#L16767)
 
   эта версия принимает prec = BF_PREC_INF и возвращает показатель системы счисления
 
   **Форма вызова [`bf_atof2`](../../docs/core_catalog/bindings/number.lm2#L16767):**
 
   ```lm2
-  number\real\libbf\atof2(input_r input_pexponent input_str input_pnext input_radix input_prec input_flags)
+  number.real\libbf\atof2(input_r input_pexponent input_str input_pnext input_radix input_prec input_flags)
   ```
 
   <details>
@@ -696,14 +696,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\ftoa`](../../docs/core_catalog/bindings/number.lm2#L17256)
+- [`number.real\ftoa`](../../docs/core_catalog/bindings/number.lm2#L17256)
 
   верните "Infinity" вместо "Inf" и добавьте "+" для положительных показателей
 
   **Форма вызова [`bf_ftoa`](../../docs/core_catalog/bindings/number.lm2#L17256):**
 
   ```lm2
-  number\real\libbf\ftoa(input_plen input_a input_radix input_prec input_flags)
+  number.real\libbf\ftoa(input_plen input_a input_radix input_prec input_flags)
   ```
 
   **Реализация C:** [libbf.c:3991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-3991)
@@ -716,12 +716,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\get_exp_bits`](../../docs/core_catalog/bindings/number.lm2#L15889)
+- [`number.real\get_exp_bits`](../../docs/core_catalog/bindings/number.lm2#L15889)
 
   **Форма вызова [`bf_get_exp_bits`](../../docs/core_catalog/bindings/number.lm2#L15889):**
 
   ```lm2
-  number\real\libbf\get_exp_bits(input_flags)
+  number.real\libbf\get_exp_bits(input_flags)
   ```
 
   **Реализация в заголовке:** [libbf.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-152) · [LMX adapter: number.lm2:15884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15884)
@@ -734,14 +734,14 @@
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\real\get_exp_min`](../../docs/core_catalog/bindings/number.lm2#L17484)
+- [`number.real\get_exp_min`](../../docs/core_catalog/bindings/number.lm2#L17484)
 
   Возвращает e, например a=m*2^e с m нечетным integer. верните 0, если a равно нулю, бесконечно или Nan.
 
   **Форма вызова [`bf_get_exp_min`](../../docs/core_catalog/bindings/number.lm2#L17484):**
 
   ```lm2
-  number\real\libbf\get_exp_min(input_a)
+  number.real\libbf\get_exp_min(input_a)
   ```
 
   **Реализация C:** [libbf.c:1639](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-1639)
@@ -754,12 +754,12 @@
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\real\get_fft_size`](../../docs/core_catalog/bindings/number.lm2#L17206)
+- [`number.real\get_fft_size`](../../docs/core_catalog/bindings/number.lm2#L17206)
 
   **Форма вызова [`bf_get_fft_size`](../../docs/core_catalog/bindings/number.lm2#L17206):**
 
   ```lm2
-  number\real\libbf\get_fft_size(input_pdpl input_pnb_mods input_len)
+  number.real\libbf\get_fft_size(input_pdpl input_pnb_mods input_len)
   ```
 
   <a id="worked-capi_191ddf7f12270312"></a>
@@ -769,7 +769,7 @@
 
   ```lm2
   int:
-      measured := number\real\libbf\get_fft_size(pdpl pnb_mods len)
+      measured := number.real\libbf\get_fft_size(pdpl pnb_mods len)
       atLeast16 := measured >= 16
   ```
 
@@ -785,12 +785,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\get_float64`](../../docs/core_catalog/bindings/number.lm2#L17132)
+- [`number.real\get_float64`](../../docs/core_catalog/bindings/number.lm2#L17132)
 
   **Форма вызова [`bf_get_float64`](../../docs/core_catalog/bindings/number.lm2#L17132):**
 
   ```lm2
-  number\real\libbf\get_float64(input_a input_pres input_rnd_mode)
+  number.real\libbf\get_float64(input_a input_pres input_rnd_mode)
   ```
 
   **Реализация C:** [libbf.c:2452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2452)
@@ -803,14 +803,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\get_int32`](../../docs/core_catalog/bindings/number.lm2#L17179)
+- [`number.real\get_int32`](../../docs/core_catalog/bindings/number.lm2#L17179)
 
   по модулю 2^n вместо насыщения. NaN и возврат бесконечности 0
 
   **Форма вызова [`bf_get_int32`](../../docs/core_catalog/bindings/number.lm2#L17179):**
 
   ```lm2
-  number\real\libbf\get_int32(input_pres input_a input_flags)
+  number.real\libbf\get_int32(input_pres input_a input_flags)
   ```
 
   <details>
@@ -830,14 +830,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\get_int64`](../../docs/core_catalog/bindings/number.lm2#L17164)
+- [`number.real\get_int64`](../../docs/core_catalog/bindings/number.lm2#L17164)
 
   Режим округления всегда BF_RNDZ. Верните BF_ST_OVERFLOW, если произошло переполнение, и 0 в противном случае.
 
   **Форма вызова [`bf_get_int64`](../../docs/core_catalog/bindings/number.lm2#L17164):**
 
   ```lm2
-  number\real\libbf\get_int64(input_pres input_a input_flags)
+  number.real\libbf\get_int64(input_pres input_a input_flags)
   ```
 
   **Реализация C:** [libbf.c:2596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2596)
@@ -850,14 +850,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\get_uint64`](../../docs/core_catalog/bindings/number.lm2#L17307)
+- [`number.real\get_uint64`](../../docs/core_catalog/bindings/number.lm2#L17307)
 
   Режим округления всегда BF_RNDZ. Верните BF_ST_INVALID_OP, если произошло переполнение, и 0 в противном случае.
 
   **Форма вызова [`bf_get_uint64`](../../docs/core_catalog/bindings/number.lm2#L17307):**
 
   ```lm2
-  number\real\libbf\get_uint64(input_pres input_a)
+  number.real\libbf\get_uint64(input_pres input_a)
   ```
 
   **Реализация C:** [libbf.c:2657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2657)
@@ -870,14 +870,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\print_str`](../../docs/core_catalog/bindings/number.lm2#L15977)
+- [`number.real\print_str`](../../docs/core_catalog/bindings/number.lm2#L15977)
 
   для отладки
 
   **Форма вызова [`bf_print_str`](../../docs/core_catalog/bindings/number.lm2#L15977):**
 
   ```lm2
-  number\real\libbf\print_str(input_str input_a)
+  number.real\libbf\print_str(input_str input_a)
   ```
 
   **Реализация C:** [libbf.c:730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-730)
@@ -890,14 +890,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\set`](../../docs/core_catalog/bindings/number.lm2#L16444)
+- [`number.real\set`](../../docs/core_catalog/bindings/number.lm2#L16444)
 
   вернуть 0 или BF_ST_MEM_ERROR
 
   **Форма вызова [`bf_set`](../../docs/core_catalog/bindings/number.lm2#L16444):**
 
   ```lm2
-  number\real\libbf\set(input_r input_a)
+  number.real\libbf\set(input_r input_a)
   ```
 
   **Реализация C:** [libbf.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-303)
@@ -910,12 +910,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\set_exp_bits`](../../docs/core_catalog/bindings/number.lm2#L15930)
+- [`number.real\set_exp_bits`](../../docs/core_catalog/bindings/number.lm2#L15930)
 
   **Форма вызова [`bf_set_exp_bits`](../../docs/core_catalog/bindings/number.lm2#L15930):**
 
   ```lm2
-  number\real\libbf\set_exp_bits(input_n)
+  number.real\libbf\set_exp_bits(input_n)
   ```
 
   **Реализация в заголовке:** [libbf.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-162) · [LMX adapter: number.lm2:15925](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15925)
@@ -928,12 +928,12 @@
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\real\set_float64`](../../docs/core_catalog/bindings/number.lm2#L16290)
+- [`number.real\set_float64`](../../docs/core_catalog/bindings/number.lm2#L16290)
 
   **Форма вызова [`bf_set_float64`](../../docs/core_catalog/bindings/number.lm2#L16290):**
 
   ```lm2
-  number\real\libbf\set_float64(input_a input_d)
+  number.real\libbf\set_float64(input_a input_d)
   ```
 
   **Реализация C:** [libbf.c:2501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2501)
@@ -946,12 +946,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\set_inf`](../../docs/core_catalog/bindings/number.lm2#L16301)
+- [`number.real\set_inf`](../../docs/core_catalog/bindings/number.lm2#L16301)
 
   **Форма вызова [`bf_set_inf`](../../docs/core_catalog/bindings/number.lm2#L16301):**
 
   ```lm2
-  number\real\libbf\set_inf(input_r input_is_neg)
+  number.real\libbf\set_inf(input_r input_is_neg)
   ```
 
   **Реализация C:** [libbf.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-295)
@@ -964,12 +964,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\set_nan`](../../docs/core_catalog/bindings/number.lm2#L17416)
+- [`number.real\set_nan`](../../docs/core_catalog/bindings/number.lm2#L17416)
 
   **Форма вызова [`bf_set_nan`](../../docs/core_catalog/bindings/number.lm2#L17416):**
 
   ```lm2
-  number\real\libbf\set_nan(input_r)
+  number.real\libbf\set_nan(input_r)
   ```
 
   **Реализация C:** [libbf.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-281)
@@ -982,14 +982,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\set_si`](../../docs/core_catalog/bindings/number.lm2#L16332)
+- [`number.real\set_si`](../../docs/core_catalog/bindings/number.lm2#L16332)
 
   вернуть 0 или BF_ST_MEM_ERROR
 
   **Форма вызова [`bf_set_si`](../../docs/core_catalog/bindings/number.lm2#L16332):**
 
   ```lm2
-  number\real\libbf\set_si(input_r input_a)
+  number.real\libbf\set_si(input_r input_a)
   ```
 
   **Реализация C:** [libbf.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-268)
@@ -1002,14 +1002,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\set_ui`](../../docs/core_catalog/bindings/number.lm2#L16797)
+- [`number.real\set_ui`](../../docs/core_catalog/bindings/number.lm2#L16797)
 
   вернуть 0 или BF_ST_MEM_ERROR
 
   **Форма вызова [`bf_set_ui`](../../docs/core_catalog/bindings/number.lm2#L16797):**
 
   ```lm2
-  number\real\libbf\set_ui(input_r input_a)
+  number.real\libbf\set_ui(input_r input_a)
   ```
 
   **Реализация C:** [libbf.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-227)
@@ -1022,12 +1022,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\set_zero`](../../docs/core_catalog/bindings/number.lm2#L16307)
+- [`number.real\set_zero`](../../docs/core_catalog/bindings/number.lm2#L16307)
 
   **Форма вызова [`bf_set_zero`](../../docs/core_catalog/bindings/number.lm2#L16307):**
 
   ```lm2
-  number\real\libbf\set_zero(input_r input_is_neg)
+  number.real\libbf\set_zero(input_r input_is_neg)
   ```
 
   **Реализация C:** [libbf.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-288)
@@ -1040,12 +1040,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\dbuf_error`](../../docs/core_catalog/bindings/number.lm2#L17369)
+- [`number.real\dbuf_error`](../../docs/core_catalog/bindings/number.lm2#L17369)
 
   **Форма вызова [`dbuf_error`](../../docs/core_catalog/bindings/number.lm2#L17369):**
 
   ```lm2
-  number\real\libbf\dbuf_error(input_s)
+  number.real\libbf\dbuf_error(input_s)
   ```
 
   **Реализация в заголовке:** [cutils.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-168) · [LMX adapter: number.lm2:17364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17364)
@@ -1058,12 +1058,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\dbuf_free`](../../docs/core_catalog/bindings/number.lm2#L17377)
+- [`number.real\dbuf_free`](../../docs/core_catalog/bindings/number.lm2#L17377)
 
   **Форма вызова [`dbuf_free`](../../docs/core_catalog/bindings/number.lm2#L17377):**
 
   ```lm2
-  number\real\libbf\dbuf_free(input_s)
+  number.real\libbf\dbuf_free(input_s)
   ```
 
   **Реализация C:** [cutils.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=ru#line-240)
@@ -1076,12 +1076,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\dbuf_init`](../../docs/core_catalog/bindings/number.lm2#L17382)
+- [`number.real\dbuf_init`](../../docs/core_catalog/bindings/number.lm2#L17382)
 
   **Форма вызова [`dbuf_init`](../../docs/core_catalog/bindings/number.lm2#L17382):**
 
   ```lm2
-  number\real\libbf\dbuf_init(input_s)
+  number.real\libbf\dbuf_init(input_s)
   ```
 
   **Реализация C:** [cutils.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=ru#line-155)
@@ -1094,12 +1094,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\dbuf_init2`](../../docs/core_catalog/bindings/number.lm2#L16057)
+- [`number.real\dbuf_init2`](../../docs/core_catalog/bindings/number.lm2#L16057)
 
   **Форма вызова [`dbuf_init2`](../../docs/core_catalog/bindings/number.lm2#L16057):**
 
   ```lm2
-  number\real\libbf\dbuf_init2(input_s input_opaque input_realloc_func)
+  number.real\libbf\dbuf_init2(input_s input_opaque input_realloc_func)
   ```
 
   **Реализация C:** [cutils.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=ru#line-143)
@@ -1112,7 +1112,7 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\dbuf_printf`](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_cc04122f1d3d5c9e)
+- [`number.real\dbuf_printf`](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_cc04122f1d3d5c9e)
 
   **Форма вызова `dbuf_printf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.; Результат: несбалансированное объявление C
 
@@ -1126,12 +1126,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\dbuf_put`](../../docs/core_catalog/bindings/number.lm2#L16044)
+- [`number.real\dbuf_put`](../../docs/core_catalog/bindings/number.lm2#L16044)
 
   **Форма вызова [`dbuf_put`](../../docs/core_catalog/bindings/number.lm2#L16044):**
 
   ```lm2
-  number\real\libbf\dbuf_put(input_s input_data input_len)
+  number.real\libbf\dbuf_put(input_s input_data input_len)
   ```
 
   **Реализация C:** [cutils.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=ru#line-194)
@@ -1144,12 +1144,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\dbuf_put_u16`](../../docs/core_catalog/bindings/number.lm2#L16098)
+- [`number.real\dbuf_put_u16`](../../docs/core_catalog/bindings/number.lm2#L16098)
 
   **Форма вызова [`dbuf_put_u16`](../../docs/core_catalog/bindings/number.lm2#L16098):**
 
   ```lm2
-  number\real\libbf\dbuf_put_u16(input_s input_val)
+  number.real\libbf\dbuf_put_u16(input_s input_val)
   ```
 
   **Реализация в заголовке:** [cutils.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-161) · [LMX adapter: number.lm2:16091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16091)
@@ -1162,12 +1162,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\dbuf_put_u32`](../../docs/core_catalog/bindings/number.lm2#L16110)
+- [`number.real\dbuf_put_u32`](../../docs/core_catalog/bindings/number.lm2#L16110)
 
   **Форма вызова [`dbuf_put_u32`](../../docs/core_catalog/bindings/number.lm2#L16110):**
 
   ```lm2
-  number\real\libbf\dbuf_put_u32(input_s input_val)
+  number.real\libbf\dbuf_put_u32(input_s input_val)
   ```
 
   **Реализация в заголовке:** [cutils.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-157) · [LMX adapter: number.lm2:16103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16103)
@@ -1180,12 +1180,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\dbuf_putc`](../../docs/core_catalog/bindings/number.lm2#L16122)
+- [`number.real\dbuf_putc`](../../docs/core_catalog/bindings/number.lm2#L16122)
 
   **Форма вызова [`dbuf_putc`](../../docs/core_catalog/bindings/number.lm2#L16122):**
 
   ```lm2
-  number\real\libbf\dbuf_putc(input_s input_c)
+  number.real\libbf\dbuf_putc(input_s input_c)
   ```
 
   **Реализация C:** [cutils.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=ru#line-205)
@@ -1198,12 +1198,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\dbuf_putstr`](../../docs/core_catalog/bindings/number.lm2#L16030)
+- [`number.real\dbuf_putstr`](../../docs/core_catalog/bindings/number.lm2#L16030)
 
   **Форма вызова [`dbuf_putstr`](../../docs/core_catalog/bindings/number.lm2#L16030):**
 
   ```lm2
-  number\real\libbf\dbuf_putstr(input_s input_str)
+  number.real\libbf\dbuf_putstr(input_s input_str)
   ```
 
   **Реализация C:** [cutils.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=ru#line-210)
@@ -1216,14 +1216,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\dbuf_realloc`](../../docs/core_catalog/bindings/number.lm2#L16070)
+- [`number.real\dbuf_realloc`](../../docs/core_catalog/bindings/number.lm2#L16070)
 
   вернуть < 0, если ошибка
 
   **Форма вызова [`dbuf_realloc`](../../docs/core_catalog/bindings/number.lm2#L16070):**
 
   ```lm2
-  number\real\libbf\dbuf_realloc(input_s input_new_size)
+  number.real\libbf\dbuf_realloc(input_s input_new_size)
   ```
 
   **Реализация C:** [cutils.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=ru#line-161)
@@ -1236,12 +1236,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\dbuf_write`](../../docs/core_catalog/bindings/number.lm2#L16086)
+- [`number.real\dbuf_write`](../../docs/core_catalog/bindings/number.lm2#L16086)
 
   **Форма вызова [`dbuf_write`](../../docs/core_catalog/bindings/number.lm2#L16086):**
 
   ```lm2
-  number\real\libbf\dbuf_write(input_s input_offset input_data input_len)
+  number.real\libbf\dbuf_write(input_s input_offset input_data input_len)
   ```
 
   **Реализация C:** [cutils.c:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=ru#line-182)
@@ -1254,12 +1254,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\get_u16`](../../docs/core_catalog/bindings/number.lm2#L15899)
+- [`number.real\get_u16`](../../docs/core_catalog/bindings/number.lm2#L15899)
 
   **Форма вызова [`get_u16`](../../docs/core_catalog/bindings/number.lm2#L15899):**
 
   ```lm2
-  number\real\libbf\get_u16(input_tab)
+  number.real\libbf\get_u16(input_tab)
   ```
 
   **Реализация в заголовке:** [cutils.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-129) · [LMX adapter: number.lm2:15894](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15894)
@@ -1272,12 +1272,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\get_u32`](../../docs/core_catalog/bindings/number.lm2#L15904)
+- [`number.real\get_u32`](../../docs/core_catalog/bindings/number.lm2#L15904)
 
   **Форма вызова [`get_u32`](../../docs/core_catalog/bindings/number.lm2#L15904):**
 
   ```lm2
-  number\real\libbf\get_u32(input_tab)
+  number.real\libbf\get_u32(input_tab)
   ```
 
   **Реализация в заголовке:** [cutils.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-119) · [LMX adapter: number.lm2:15894](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15894)
@@ -1290,14 +1290,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\mp_print_str`](../../docs/core_catalog/bindings/number.lm2#L16003)
+- [`number.real\mp_print_str`](../../docs/core_catalog/bindings/number.lm2#L16003)
 
   следующие function экспортируются только для тестирования.
 
   **Форма вызова [`mp_print_str`](../../docs/core_catalog/bindings/number.lm2#L16003):**
 
   ```lm2
-  number\real\libbf\mp_print_str(input_str input_tab input_n)
+  number.real\libbf\mp_print_str(input_str input_tab input_n)
   ```
 
   **Реализация C:** [libbf.c:703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-703)
@@ -1310,7 +1310,7 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\mpf_from_string`](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_5abf8394302bb334)
+- [`number.real\mpf_from_string`](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_5abf8394302bb334)
 
   **Форма вызова `mpf_from_string`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
@@ -1322,7 +1322,7 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\mpf_to_string`](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_7ddf466f5c2f9226)
+- [`number.real\mpf_to_string`](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_7ddf466f5c2f9226)
 
   ASCII <=> mp_float конверсии
 
@@ -1336,14 +1336,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\pstrcat`](../../docs/core_catalog/bindings/number.lm2#L17106)
+- [`number.real\pstrcat`](../../docs/core_catalog/bindings/number.lm2#L17106)
 
   strcat и обрезать.
 
   **Форма вызова [`pstrcat`](../../docs/core_catalog/bindings/number.lm2#L17106):**
 
   ```lm2
-  number\real\libbf\pstrcat(input_buf input_buf_size input_s)
+  number.real\libbf\pstrcat(input_buf input_buf_size input_s)
   ```
 
   **Реализация C:** [cutils.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=ru#line-48)
@@ -1356,12 +1356,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\pstrcpy`](../../docs/core_catalog/bindings/number.lm2#L17118)
+- [`number.real\pstrcpy`](../../docs/core_catalog/bindings/number.lm2#L17118)
 
   **Форма вызова [`pstrcpy`](../../docs/core_catalog/bindings/number.lm2#L17118):**
 
   ```lm2
-  number\real\libbf\pstrcpy(input_buf input_buf_size input_str)
+  number.real\libbf\pstrcpy(input_buf input_buf_size input_str)
   ```
 
   **Реализация C:** [cutils.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=ru#line-30)
@@ -1374,12 +1374,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\put_u16`](../../docs/core_catalog/bindings/number.lm2#L17331)
+- [`number.real\put_u16`](../../docs/core_catalog/bindings/number.lm2#L17331)
 
   **Форма вызова [`put_u16`](../../docs/core_catalog/bindings/number.lm2#L17331):**
 
   ```lm2
-  number\real\libbf\put_u16(input_tab input_val)
+  number.real\libbf\put_u16(input_tab input_val)
   ```
 
   **Реализация в заголовке:** [cutils.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-134) · [LMX adapter: number.lm2:17325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17325)
@@ -1392,12 +1392,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\put_u32`](../../docs/core_catalog/bindings/number.lm2#L17342)
+- [`number.real\put_u32`](../../docs/core_catalog/bindings/number.lm2#L17342)
 
   **Форма вызова [`put_u32`](../../docs/core_catalog/bindings/number.lm2#L17342):**
 
   ```lm2
-  number\real\libbf\put_u32(input_tab input_val)
+  number.real\libbf\put_u32(input_tab input_val)
   ```
 
   **Реализация в заголовке:** [cutils.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-124) · [LMX adapter: number.lm2:17336](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17336)
@@ -1410,12 +1410,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\strstart`](../../docs/core_catalog/bindings/number.lm2#L15965)
+- [`number.real\strstart`](../../docs/core_catalog/bindings/number.lm2#L15965)
 
   **Форма вызова [`strstart`](../../docs/core_catalog/bindings/number.lm2#L15965):**
 
   ```lm2
-  number\real\libbf\strstart(input_str input_val input_ptr)
+  number.real\libbf\strstart(input_str input_val input_ptr)
   ```
 
   **Реализация C:** [cutils.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=ru#line-57)
@@ -1428,14 +1428,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\unicode_from_utf8`](../../docs/core_catalog/bindings/number.lm2#L16018)
+- [`number.real\unicode_from_utf8`](../../docs/core_catalog/bindings/number.lm2#L16018)
 
   верните -1 в случае ошибки. *pp в этом случае не обновляется. max_len должен быть >= 1.
 
   **Форма вызова [`unicode_from_utf8`](../../docs/core_catalog/bindings/number.lm2#L16018):**
 
   ```lm2
-  number\real\libbf\unicode_from_utf8(input_p input_max_len input_pp)
+  number.real\libbf\unicode_from_utf8(input_p input_max_len input_pp)
   ```
 
   **Реализация C:** [cutils.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=ru#line-104)
@@ -1448,14 +1448,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\unicode_to_utf8`](../../docs/core_catalog/bindings/number.lm2#L17320)
+- [`number.real\unicode_to_utf8`](../../docs/core_catalog/bindings/number.lm2#L17320)
 
   Примечание. Закодировано не более bit 21. Выводится не более UTF8_CHAR_LEN_MAX byte.
 
   **Форма вызова [`unicode_to_utf8`](../../docs/core_catalog/bindings/number.lm2#L17320):**
 
   ```lm2
-  number\real\libbf\unicode_to_utf8(input_buf input_c)
+  number.real\libbf\unicode_to_utf8(input_buf input_c)
   ```
 
   **Реализация C:** [cutils.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=ru#line-75)
@@ -1479,12 +1479,12 @@
 | `prec`, `flags` | Точность десятичных вычислений — в десятичных цифрах; у `bfdec_to_f` результат двоичный и точность задаётся в битах. Для вывода `flags` выбирает формат, а `prec` — число значащих или дробных цифр. |
 | `is_neg` | Знак задаваемого нуля или бесконечности. |
 
-- [`number\real\bfdec_atof`](../../docs/core_catalog/bindings/number.lm2#L16816)
+- [`number.real\bfdec_atof`](../../docs/core_catalog/bindings/number.lm2#L16816)
 
   **Форма вызова [`bfdec_atof`](../../docs/core_catalog/bindings/number.lm2#L16816):**
 
   ```lm2
-  number\real\libbf\bfdec_atof(input_r input_str input_pnext input_prec input_flags)
+  number.real\libbf\bfdec_atof(input_r input_str input_pnext input_prec input_flags)
   ```
 
   **Реализация C:** [libbf.c:7208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-7208)
@@ -1497,14 +1497,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\bfdec_from_f`](../../docs/core_catalog/bindings/number.lm2#L16936)
+- [`number.real\bfdec_from_f`](../../docs/core_catalog/bindings/number.lm2#L16936)
 
   преобразовать двоичное число float в десятичное float.
 
   **Форма вызова [`bfdec_from_f`](../../docs/core_catalog/bindings/number.lm2#L16936):**
 
   ```lm2
-  number\real\libbf\bfdec_from_f(input_r input_a input_prec input_flags)
+  number.real\libbf\bfdec_from_f(input_r input_a input_prec input_flags)
   ```
 
   **Реализация C:** [libbf.c:7243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-7243)
@@ -1517,12 +1517,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\bfdec_ftoa`](../../docs/core_catalog/bindings/number.lm2#L17273)
+- [`number.real\bfdec_ftoa`](../../docs/core_catalog/bindings/number.lm2#L17273)
 
   **Форма вызова [`bfdec_ftoa`](../../docs/core_catalog/bindings/number.lm2#L17273):**
 
   ```lm2
-  number\real\libbf\bfdec_ftoa(input_plen input_a input_prec input_flags)
+  number.real\libbf\bfdec_ftoa(input_plen input_a input_prec input_flags)
   ```
 
   **Реализация C:** [libbf.c:7203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-7203)
@@ -1535,14 +1535,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\bfdec_get_int32`](../../docs/core_catalog/bindings/number.lm2#L17193)
+- [`number.real\bfdec_get_int32`](../../docs/core_catalog/bindings/number.lm2#L17193)
 
   Режим округления всегда BF_RNDZ. Верните BF_ST_OVERFLOW, если произошло переполнение, и 0 в противном случае. Ошибка memory невозможна.
 
   **Форма вызова [`bfdec_get_int32`](../../docs/core_catalog/bindings/number.lm2#L17193):**
 
   ```lm2
-  number\real\libbf\bfdec_get_int32(input_pres input_a)
+  number.real\libbf\bfdec_get_int32(input_pres input_a)
   ```
 
   <a id="worked-capi_bbefd6dc01cb1250"></a>
@@ -1551,7 +1551,7 @@
   Сверим ответ `bfdec_get_int32` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := number\real\libbf\bfdec_get_int32(pres a), matches := observed = expected
+  int: observed := number.real\libbf\bfdec_get_int32(pres a), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -1566,14 +1566,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\bfdec_print_str`](../../docs/core_catalog/bindings/number.lm2#L15989)
+- [`number.real\bfdec_print_str`](../../docs/core_catalog/bindings/number.lm2#L15989)
 
   для отладки
 
   **Форма вызова [`bfdec_print_str`](../../docs/core_catalog/bindings/number.lm2#L15989):**
 
   ```lm2
-  number\real\libbf\bfdec_print_str(input_str input_a)
+  number.real\libbf\bfdec_print_str(input_str input_a)
   ```
 
   **Реализация C:** [libbf.c:6252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-6252)
@@ -1586,12 +1586,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\bfdec_set`](../../docs/core_catalog/bindings/number.lm2#L16948)
+- [`number.real\bfdec_set`](../../docs/core_catalog/bindings/number.lm2#L16948)
 
   **Форма вызова [`bfdec_set`](../../docs/core_catalog/bindings/number.lm2#L16948):**
 
   ```lm2
-  number\real\libbf\bfdec_set(input_r input_a)
+  number.real\libbf\bfdec_set(input_r input_a)
   ```
 
   **Реализация в заголовке:** [libbf.h:467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-467) · [LMX adapter: number.lm2:16941](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16941)
@@ -1604,12 +1604,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\bfdec_set_inf`](../../docs/core_catalog/bindings/number.lm2#L16827)
+- [`number.real\bfdec_set_inf`](../../docs/core_catalog/bindings/number.lm2#L16827)
 
   **Форма вызова [`bfdec_set_inf`](../../docs/core_catalog/bindings/number.lm2#L16827):**
 
   ```lm2
-  number\real\libbf\bfdec_set_inf(input_r input_is_neg)
+  number.real\libbf\bfdec_set_inf(input_r input_is_neg)
   ```
 
   **Реализация в заголовке:** [libbf.h:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-463) · [LMX adapter: number.lm2:16821](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16821)
@@ -1622,12 +1622,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\bfdec_set_nan`](../../docs/core_catalog/bindings/number.lm2#L17445)
+- [`number.real\bfdec_set_nan`](../../docs/core_catalog/bindings/number.lm2#L17445)
 
   **Форма вызова [`bfdec_set_nan`](../../docs/core_catalog/bindings/number.lm2#L17445):**
 
   ```lm2
-  number\real\libbf\bfdec_set_nan(input_r)
+  number.real\libbf\bfdec_set_nan(input_r)
   ```
 
   **Реализация в заголовке:** [libbf.h:455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-455) · [LMX adapter: number.lm2:17431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17431)
@@ -1640,12 +1640,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\bfdec_set_si`](../../docs/core_catalog/bindings/number.lm2#L16857)
+- [`number.real\bfdec_set_si`](../../docs/core_catalog/bindings/number.lm2#L16857)
 
   **Форма вызова [`bfdec_set_si`](../../docs/core_catalog/bindings/number.lm2#L16857):**
 
   ```lm2
-  number\real\libbf\bfdec_set_si(input_r input_a)
+  number.real\libbf\bfdec_set_si(input_r input_a)
   ```
 
   **Реализация C:** [libbf.c:6570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-6570)
@@ -1658,12 +1658,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\bfdec_set_ui`](../../docs/core_catalog/bindings/number.lm2#L17091)
+- [`number.real\bfdec_set_ui`](../../docs/core_catalog/bindings/number.lm2#L17091)
 
   **Форма вызова [`bfdec_set_ui`](../../docs/core_catalog/bindings/number.lm2#L17091):**
 
   ```lm2
-  number\real\libbf\bfdec_set_ui(input_r input_a)
+  number.real\libbf\bfdec_set_ui(input_r input_a)
   ```
 
   **Реализация C:** [libbf.c:6538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-6538)
@@ -1676,12 +1676,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\bfdec_set_zero`](../../docs/core_catalog/bindings/number.lm2#L16833)
+- [`number.real\bfdec_set_zero`](../../docs/core_catalog/bindings/number.lm2#L16833)
 
   **Форма вызова [`bfdec_set_zero`](../../docs/core_catalog/bindings/number.lm2#L16833):**
 
   ```lm2
-  number\real\libbf\bfdec_set_zero(input_r input_is_neg)
+  number.real\libbf\bfdec_set_zero(input_r input_is_neg)
   ```
 
   **Реализация в заголовке:** [libbf.h:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-459) · [LMX adapter: number.lm2:16821](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16821)
@@ -1694,14 +1694,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\bfdec_to_f`](../../docs/core_catalog/bindings/number.lm2#L16743)
+- [`number.real\bfdec_to_f`](../../docs/core_catalog/bindings/number.lm2#L16743)
 
   преобразовать десятичное число float в двоичное float.
 
   **Форма вызова [`bfdec_to_f`](../../docs/core_catalog/bindings/number.lm2#L16743):**
 
   ```lm2
-  number\real\libbf\bfdec_to_f(input_r input_a input_prec input_flags)
+  number.real\libbf\bfdec_to_f(input_r input_a input_prec input_flags)
   ```
 
   **Реализация C:** [libbf.c:7217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-7217)
@@ -1722,14 +1722,14 @@
 | `a`, `b` | Числа для сравнения или проверки свойства. |
 | `val`, `min_val`, `max_val`, `res` | Малое значение, границы интервала и отдельное место результата в соответствующих формах. |
 
-- [`number\real\cmp`](../../docs/core_catalog/bindings/number.lm2#L17496)
+- [`number.real\cmp`](../../docs/core_catalog/bindings/number.lm2#L17496)
 
   Стандартное сравнение с плавающей запятой: возвращает 2, если один из операндов имеет значение NaN (неупорядоченный) или -1, 0, 1 , в зависимости от порядка, предполагающего -0 == +0.
 
   **Форма вызова [`bf_cmp`](../../docs/core_catalog/bindings/number.lm2#L17496):**
 
   ```lm2
-  number\real\libbf\cmp(input_a input_b)
+  number.real\libbf\cmp(input_a input_b)
   ```
 
   **Реализация C:** [libbf.c:806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-806)
@@ -1742,12 +1742,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\cmp_eq`](../../docs/core_catalog/bindings/number.lm2#L17502)
+- [`number.real\cmp_eq`](../../docs/core_catalog/bindings/number.lm2#L17502)
 
   **Форма вызова [`bf_cmp_eq`](../../docs/core_catalog/bindings/number.lm2#L17502):**
 
   ```lm2
-  number\real\libbf\cmp_eq(input_a input_b)
+  number.real\libbf\cmp_eq(input_a input_b)
   ```
 
   **Реализация в заголовке:** [libbf.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-267) · [LMX adapter: number.lm2:17488](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17488)
@@ -1760,14 +1760,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\cmp_full`](../../docs/core_catalog/bindings/number.lm2#L17509)
+- [`number.real\cmp_full`](../../docs/core_catalog/bindings/number.lm2#L17509)
 
   Полный порядок: -0 < 0, NaN == NaN и NaN больше всех остальных чисел.
 
   **Форма вызова [`bf_cmp_full`](../../docs/core_catalog/bindings/number.lm2#L17509):**
 
   ```lm2
-  number\real\libbf\cmp_full(input_a input_b)
+  number.real\libbf\cmp_full(input_a input_b)
   ```
 
   **Реализация C:** [libbf.c:782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-782)
@@ -1780,12 +1780,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\cmp_le`](../../docs/core_catalog/bindings/number.lm2#L17515)
+- [`number.real\cmp_le`](../../docs/core_catalog/bindings/number.lm2#L17515)
 
   **Форма вызова [`bf_cmp_le`](../../docs/core_catalog/bindings/number.lm2#L17515):**
 
   ```lm2
-  number\real\libbf\cmp_le(input_a input_b)
+  number.real\libbf\cmp_le(input_a input_b)
   ```
 
   **Реализация в заголовке:** [libbf.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-272) · [LMX adapter: number.lm2:17488](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17488)
@@ -1798,12 +1798,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\cmp_lt`](../../docs/core_catalog/bindings/number.lm2#L17521)
+- [`number.real\cmp_lt`](../../docs/core_catalog/bindings/number.lm2#L17521)
 
   **Форма вызова [`bf_cmp_lt`](../../docs/core_catalog/bindings/number.lm2#L17521):**
 
   ```lm2
-  number\real\libbf\cmp_lt(input_a input_b)
+  number.real\libbf\cmp_lt(input_a input_b)
   ```
 
   **Реализация в заголовке:** [libbf.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-277) · [LMX adapter: number.lm2:17488](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17488)
@@ -1816,14 +1816,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\cmpu`](../../docs/core_catalog/bindings/number.lm2#L17528)
+- [`number.real\cmpu`](../../docs/core_catalog/bindings/number.lm2#L17528)
 
   сравните абсолютное значение 'a' и 'b'. Верните < 0, если a < b, 0, если a = b, и > 0 в противном случае.
 
   **Форма вызова [`bf_cmpu`](../../docs/core_catalog/bindings/number.lm2#L17528):**
 
   ```lm2
-  number\real\libbf\cmpu(input_a input_b)
+  number.real\libbf\cmpu(input_a input_b)
   ```
 
   **Реализация C:** [libbf.c:756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-756)
@@ -1836,12 +1836,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\is_finite`](../../docs/core_catalog/bindings/number.lm2#L17464)
+- [`number.real\is_finite`](../../docs/core_catalog/bindings/number.lm2#L17464)
 
   **Форма вызова [`bf_is_finite`](../../docs/core_catalog/bindings/number.lm2#L17464):**
 
   ```lm2
-  number\real\libbf\is_finite(input_a)
+  number.real\libbf\is_finite(input_a)
   ```
 
   **Реализация в заголовке:** [libbf.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-234) · [LMX adapter: number.lm2:17459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17459)
@@ -1854,12 +1854,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\is_nan`](../../docs/core_catalog/bindings/number.lm2#L17469)
+- [`number.real\is_nan`](../../docs/core_catalog/bindings/number.lm2#L17469)
 
   **Форма вызова [`bf_is_nan`](../../docs/core_catalog/bindings/number.lm2#L17469):**
 
   ```lm2
-  number\real\libbf\is_nan(input_a)
+  number.real\libbf\is_nan(input_a)
   ```
 
   <a id="worked-capi_b7b6b7def5381422"></a>
@@ -1868,7 +1868,7 @@
   Сверим ответ `is_nan` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := number\real\libbf\is_nan(a), matches := observed = expected
+  int: observed := number.real\libbf\is_nan(a), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -1883,12 +1883,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\is_zero`](../../docs/core_catalog/bindings/number.lm2#L17474)
+- [`number.real\is_zero`](../../docs/core_catalog/bindings/number.lm2#L17474)
 
   **Форма вызова [`bf_is_zero`](../../docs/core_catalog/bindings/number.lm2#L17474):**
 
   ```lm2
-  number\real\libbf\is_zero(input_a)
+  number.real\libbf\is_zero(input_a)
   ```
 
   **Реализация в заголовке:** [libbf.h:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-244) · [LMX adapter: number.lm2:17459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17459)
@@ -1901,14 +1901,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\isqrt`](../../docs/core_catalog/bindings/number.lm2#L15952)
+- [`number.real\isqrt`](../../docs/core_catalog/bindings/number.lm2#L15952)
 
   возвратный этаж(кв.(а))
 
   **Форма вызова [`bf_isqrt`](../../docs/core_catalog/bindings/number.lm2#L15952):**
 
   ```lm2
-  number\real\libbf\isqrt(input_a)
+  number.real\libbf\isqrt(input_a)
   ```
 
   **Реализация C:** [libbf.c:1950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-1950)
@@ -1921,12 +1921,12 @@
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\real\max`](../../docs/core_catalog/bindings/number.lm2#L17599)
+- [`number.real\max`](../../docs/core_catalog/bindings/number.lm2#L17599)
 
   **Форма вызова [`bf_max`](../../docs/core_catalog/bindings/number.lm2#L17599):**
 
   ```lm2
-  number\real\libbf\max(input_a input_b)
+  number.real\libbf\max(input_a input_b)
   ```
 
   **Реализация в заголовке:** [libbf.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-178) · [LMX adapter: number.lm2:17593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17593)
@@ -1939,12 +1939,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\min`](../../docs/core_catalog/bindings/number.lm2#L17605)
+- [`number.real\min`](../../docs/core_catalog/bindings/number.lm2#L17605)
 
   **Форма вызова [`bf_min`](../../docs/core_catalog/bindings/number.lm2#L17605):**
 
   ```lm2
-  number\real\libbf\min(input_a input_b)
+  number.real\libbf\min(input_a input_b)
   ```
 
   **Реализация в заголовке:** [libbf.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-186) · [LMX adapter: number.lm2:17593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17593)
@@ -1957,12 +1957,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\bfdec_cmp`](../../docs/core_catalog/bindings/number.lm2#L17558)
+- [`number.real\bfdec_cmp`](../../docs/core_catalog/bindings/number.lm2#L17558)
 
   **Форма вызова [`bfdec_cmp`](../../docs/core_catalog/bindings/number.lm2#L17558):**
 
   ```lm2
-  number\real\libbf\bfdec_cmp(input_a input_b)
+  number.real\libbf\bfdec_cmp(input_a input_b)
   ```
 
   **Реализация в заголовке:** [libbf.h:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-483) · [LMX adapter: number.lm2:17552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17552)
@@ -1975,12 +1975,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\bfdec_cmp_eq`](../../docs/core_catalog/bindings/number.lm2#L17564)
+- [`number.real\bfdec_cmp_eq`](../../docs/core_catalog/bindings/number.lm2#L17564)
 
   **Форма вызова [`bfdec_cmp_eq`](../../docs/core_catalog/bindings/number.lm2#L17564):**
 
   ```lm2
-  number\real\libbf\bfdec_cmp_eq(input_a input_b)
+  number.real\libbf\bfdec_cmp_eq(input_a input_b)
   ```
 
   **Реализация в заголовке:** [libbf.h:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-487) · [LMX adapter: number.lm2:17552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17552)
@@ -1993,12 +1993,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\bfdec_cmp_full`](../../docs/core_catalog/bindings/number.lm2#L17570)
+- [`number.real\bfdec_cmp_full`](../../docs/core_catalog/bindings/number.lm2#L17570)
 
   **Форма вызова [`bfdec_cmp_full`](../../docs/core_catalog/bindings/number.lm2#L17570):**
 
   ```lm2
-  number\real\libbf\bfdec_cmp_full(input_a input_b)
+  number.real\libbf\bfdec_cmp_full(input_a input_b)
   ```
 
   **Реализация в заголовке:** [libbf.h:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-479) · [LMX adapter: number.lm2:17552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17552)
@@ -2011,12 +2011,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\bfdec_cmp_le`](../../docs/core_catalog/bindings/number.lm2#L17576)
+- [`number.real\bfdec_cmp_le`](../../docs/core_catalog/bindings/number.lm2#L17576)
 
   **Форма вызова [`bfdec_cmp_le`](../../docs/core_catalog/bindings/number.lm2#L17576):**
 
   ```lm2
-  number\real\libbf\bfdec_cmp_le(input_a input_b)
+  number.real\libbf\bfdec_cmp_le(input_a input_b)
   ```
 
   **Реализация в заголовке:** [libbf.h:491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-491) · [LMX adapter: number.lm2:17552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17552)
@@ -2029,12 +2029,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\bfdec_cmp_lt`](../../docs/core_catalog/bindings/number.lm2#L17582)
+- [`number.real\bfdec_cmp_lt`](../../docs/core_catalog/bindings/number.lm2#L17582)
 
   **Форма вызова [`bfdec_cmp_lt`](../../docs/core_catalog/bindings/number.lm2#L17582):**
 
   ```lm2
-  number\real\libbf\bfdec_cmp_lt(input_a input_b)
+  number.real\libbf\bfdec_cmp_lt(input_a input_b)
   ```
 
   **Реализация в заголовке:** [libbf.h:495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-495) · [LMX adapter: number.lm2:17552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17552)
@@ -2047,12 +2047,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\bfdec_cmpu`](../../docs/core_catalog/bindings/number.lm2#L17588)
+- [`number.real\bfdec_cmpu`](../../docs/core_catalog/bindings/number.lm2#L17588)
 
   **Форма вызова [`bfdec_cmpu`](../../docs/core_catalog/bindings/number.lm2#L17588):**
 
   ```lm2
-  number\real\libbf\bfdec_cmpu(input_a input_b)
+  number.real\libbf\bfdec_cmpu(input_a input_b)
   ```
 
   **Реализация в заголовке:** [libbf.h:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-475) · [LMX adapter: number.lm2:17552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17552)
@@ -2065,12 +2065,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\bfdec_is_finite`](../../docs/core_catalog/bindings/number.lm2#L17538)
+- [`number.real\bfdec_is_finite`](../../docs/core_catalog/bindings/number.lm2#L17538)
 
   **Форма вызова [`bfdec_is_finite`](../../docs/core_catalog/bindings/number.lm2#L17538):**
 
   ```lm2
-  number\real\libbf\bfdec_is_finite(input_a)
+  number.real\libbf\bfdec_is_finite(input_a)
   ```
 
   **Реализация в заголовке:** [libbf.h:432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-432) · [LMX adapter: number.lm2:17533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17533)
@@ -2083,12 +2083,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\bfdec_is_nan`](../../docs/core_catalog/bindings/number.lm2#L17543)
+- [`number.real\bfdec_is_nan`](../../docs/core_catalog/bindings/number.lm2#L17543)
 
   **Форма вызова [`bfdec_is_nan`](../../docs/core_catalog/bindings/number.lm2#L17543):**
 
   ```lm2
-  number\real\libbf\bfdec_is_nan(input_a)
+  number.real\libbf\bfdec_is_nan(input_a)
   ```
 
   **Реализация в заголовке:** [libbf.h:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-437) · [LMX adapter: number.lm2:17533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17533)
@@ -2101,12 +2101,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\bfdec_is_zero`](../../docs/core_catalog/bindings/number.lm2#L17548)
+- [`number.real\bfdec_is_zero`](../../docs/core_catalog/bindings/number.lm2#L17548)
 
   **Форма вызова [`bfdec_is_zero`](../../docs/core_catalog/bindings/number.lm2#L17548):**
 
   ```lm2
-  number\real\libbf\bfdec_is_zero(input_a)
+  number.real\libbf\bfdec_is_zero(input_a)
   ```
 
   **Реализация в заголовке:** [libbf.h:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-442) · [LMX adapter: number.lm2:17533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17533)
@@ -2119,12 +2119,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\clamp_int`](../../docs/core_catalog/bindings/number.lm2#L15941)
+- [`number.real\clamp_int`](../../docs/core_catalog/bindings/number.lm2#L15941)
 
   **Форма вызова [`clamp_int`](../../docs/core_catalog/bindings/number.lm2#L15941):**
 
   ```lm2
-  number\real\libbf\clamp_int(input_val input_min_val input_max_val)
+  number.real\libbf\clamp_int(input_val input_min_val input_max_val)
   ```
 
   **Реализация в заголовке:** [cutils.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-77) · [LMX adapter: number.lm2:15934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15934)
@@ -2137,12 +2137,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\max_int`](../../docs/core_catalog/bindings/number.lm2#L15915)
+- [`number.real\max_int`](../../docs/core_catalog/bindings/number.lm2#L15915)
 
   **Форма вызова [`max_int`](../../docs/core_catalog/bindings/number.lm2#L15915):**
 
   ```lm2
-  number\real\libbf\max_int(input_a input_b)
+  number.real\libbf\max_int(input_a input_b)
   ```
 
   **Реализация в заголовке:** [cutils.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-61) · [LMX adapter: number.lm2:15909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15909)
@@ -2155,12 +2155,12 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\min_int`](../../docs/core_catalog/bindings/number.lm2#L15921)
+- [`number.real\min_int`](../../docs/core_catalog/bindings/number.lm2#L15921)
 
   **Форма вызова [`min_int`](../../docs/core_catalog/bindings/number.lm2#L15921):**
 
   ```lm2
-  number\real\libbf\min_int(input_a input_b)
+  number.real\libbf\min_int(input_a input_b)
   ```
 
   **Реализация в заголовке:** [cutils.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-69) · [LMX adapter: number.lm2:15909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15909)
@@ -2173,14 +2173,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\mpf_cmp`](../../docs/core_catalog/bindings/number.lm2#L18163)
+- [`number.real\mpf_cmp`](../../docs/core_catalog/bindings/number.lm2#L18163)
 
   сравнивает
 
   **Форма вызова [`mpf_cmp`](../../docs/core_catalog/bindings/number.lm2#L18163):**
 
   ```lm2
-  number\real\libtomfloat\mpf_cmp(input_a input_b)
+  number.real\libtomfloat\mpf_cmp(input_a input_b)
   ```
 
   <details>
@@ -2208,14 +2208,14 @@
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\mpf_cmp_d`](../../docs/core_catalog/bindings/number.lm2#L17981)
+- [`number.real\mpf_cmp_d`](../../docs/core_catalog/bindings/number.lm2#L17981)
 
   LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
   **Форма вызова [`mpf_cmp_d`](../../docs/core_catalog/bindings/number.lm2#L17981):**
 
   ```lm2
-  number\real\libtomfloat\mpf_cmp_d(input_a input_b input_res)
+  number.real\libtomfloat\mpf_cmp_d(input_a input_b input_res)
   ```
 
   <details>
@@ -2248,11 +2248,11 @@
 
 ```lm2
 AscendingPair:
-    const: first :@number\real\libbf\bf_t
-    const: second :@number\real\libbf\bf_t
+    const: first :@number.real\libbf\bf_t
+    const: second :@number.real\libbf\bf_t
     return: int
     run:
-        order :int number\real\libbf\cmp(first second)
+        order :int number.real\libbf\cmp(first second)
         return: order < 0
 ```
 
@@ -2271,11 +2271,11 @@ AscendingPair:
 
 ```lm2
 ComparePrecise:
-    first :@number\real\libtomfloat\mp_float
-    second :@number\real\libtomfloat\mp_float
+    first :@number.real\libtomfloat\mp_float
+    second :@number.real\libtomfloat\mp_float
     return: int
     run:
-        return: number\real\libtomfloat\mpf_cmp(first second)
+        return: number.real\libtomfloat\mpf_cmp(first second)
 ```
 
 Отрицательный результат −1 ставит первое число перед вторым при сортировке по возрастанию.
@@ -2302,12 +2302,12 @@ ComparePrecise:
 | `op1`, `op2`, `op1_size`, `op2_size`, `n`, `carry` | Для целых по машинным разрядам: входные массивы и длины в `limb_t`; `mp_add` читает по `n` разрядов и входной перенос `carry`. |
 | `res`, `result`, `tab`, `tabr`, `taba` | `res`/`result` получают сумму/произведение; `mp_add_ui` изменяет `tab`. `mp_recip` читает `n` разрядов `taba` и пишет `n+1` разрядов в `tabr`. |
 
-- [`number\real\add`](../../docs/core_catalog/bindings/number.lm2#L16629)
+- [`number.real\add`](../../docs/core_catalog/bindings/number.lm2#L16629)
 
   **Форма вызова [`bf_add`](../../docs/core_catalog/bindings/number.lm2#L16629):**
 
   ```lm2
-  number\real\libbf\add(input_r input_a input_b input_prec input_flags)
+  number.real\libbf\add(input_r input_a input_b input_prec input_flags)
   ```
 
   **Реализация C:** [libbf.c:2225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2225)
@@ -2332,23 +2332,23 @@ ComparePrecise:
   RetainTinyIncrement:
       return: int
       run:
-          context :number\real\libbf\bf_context_t
-          number\real\libbf\bf_t: one epsilon sum difference
-          number\real\context_init(@context LibBfNative\reallocator() 0)
-          number\real\init(@context @one)
-          number\real\init(@context @epsilon)
-          number\real\init(@context @sum)
-          number\real\init(@context @difference)
-          Standard\assert(number\real\set_ui(@one 1) = 0 && number\real\set_ui(@epsilon 1) = 0)
-          Standard\assert(number\real\mul_2exp(@epsilon, -100, 256, LibBfNative\roundToNearest()) = 0)
-          Standard\assert(number\real\add(@sum @one @epsilon 256 LibBfNative\roundToNearest()) = 0)
-          Standard\assert(number\real\sub(@difference @sum @one 256 LibBfNative\roundToNearest()) = 0)
-          Standard\assert(! number\real\is_zero(@difference) && number\real\cmp_eq(@difference @epsilon))
-          number\real\delete(@difference)
-          number\real\delete(@sum)
-          number\real\delete(@epsilon)
-          number\real\delete(@one)
-          number\real\context_end(@context)
+          context :number.real\libbf\bf_context_t
+          number.real\libbf\bf_t: one epsilon sum difference
+          number.real\context_init(@context LibBfNative\reallocator() 0)
+          number.real\init(@context @one)
+          number.real\init(@context @epsilon)
+          number.real\init(@context @sum)
+          number.real\init(@context @difference)
+          Standard\assert(number.real\set_ui(@one 1) = 0 && number.real\set_ui(@epsilon 1) = 0)
+          Standard\assert(number.real\mul_2exp(@epsilon, -100, 256, LibBfNative\roundToNearest()) = 0)
+          Standard\assert(number.real\add(@sum @one @epsilon 256 LibBfNative\roundToNearest()) = 0)
+          Standard\assert(number.real\sub(@difference @sum @one 256 LibBfNative\roundToNearest()) = 0)
+          Standard\assert(! number.real\is_zero(@difference) && number.real\cmp_eq(@difference @epsilon))
+          number.real\delete(@difference)
+          number.real\delete(@sum)
+          number.real\delete(@epsilon)
+          number.real\delete(@one)
+          number.real\context_end(@context)
           Standard\puts("256-bit real: (1 + 2^-100) - 1 = 2^-100")
           return: 0
   ```
@@ -2357,12 +2357,12 @@ ComparePrecise:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_retain_tiny_increment.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_retain_tiny_increment.lm3&lang=ru&ref=main#line-1)
 
-- [`number\real\add_si`](../../docs/core_catalog/bindings/number.lm2#L16472)
+- [`number.real\add_si`](../../docs/core_catalog/bindings/number.lm2#L16472)
 
   **Форма вызова [`bf_add_si`](../../docs/core_catalog/bindings/number.lm2#L16472):**
 
   ```lm2
-  number\real\libbf\add_si(input_r input_a input_b1 input_prec input_flags)
+  number.real\libbf\add_si(input_r input_a input_b1 input_prec input_flags)
   ```
 
   **Реализация C:** [libbf.c:2267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2267)
@@ -2375,12 +2375,12 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\div`](../../docs/core_catalog/bindings/number.lm2#L16638)
+- [`number.real\div`](../../docs/core_catalog/bindings/number.lm2#L16638)
 
   **Форма вызова [`bf_div`](../../docs/core_catalog/bindings/number.lm2#L16638):**
 
   ```lm2
-  number\real\libbf\div(input_r input_a input_b input_prec input_flags)
+  number.real\libbf\div(input_r input_a input_b input_prec input_flags)
   ```
 
   **Реализация C:** [libbf.c:2237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2237)
@@ -2393,14 +2393,14 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\divrem`](../../docs/core_catalog/bindings/number.lm2#L16431)
+- [`number.real\divrem`](../../docs/core_catalog/bindings/number.lm2#L16431)
 
   деление и остаток.
 
   **Форма вызова [`bf_divrem`](../../docs/core_catalog/bindings/number.lm2#L16431):**
 
   ```lm2
-  number\real\libbf\divrem(input_q input_r input_a input_b input_prec input_flags input_rnd_mode)
+  number.real\libbf\divrem(input_q input_r input_a input_b input_prec input_flags input_rnd_mode)
   ```
 
   <details>
@@ -2422,12 +2422,12 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\mul`](../../docs/core_catalog/bindings/number.lm2#L16647)
+- [`number.real\mul`](../../docs/core_catalog/bindings/number.lm2#L16647)
 
   **Форма вызова [`bf_mul`](../../docs/core_catalog/bindings/number.lm2#L16647):**
 
   ```lm2
-  number\real\libbf\mul(input_r input_a input_b input_prec input_flags)
+  number.real\libbf\mul(input_r input_a input_b input_prec input_flags)
   ```
 
   **Реализация C:** [libbf.c:1541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-1541)
@@ -2440,14 +2440,14 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\mul_2exp`](../../docs/core_catalog/bindings/number.lm2#L16784)
+- [`number.real\mul_2exp`](../../docs/core_catalog/bindings/number.lm2#L16784)
 
   умножьте 'r' на 2^e
 
   **Форма вызова [`bf_mul_2exp`](../../docs/core_catalog/bindings/number.lm2#L16784):**
 
   ```lm2
-  number\real\libbf\mul_2exp(input_r input_e input_prec input_flags)
+  number.real\libbf\mul_2exp(input_r input_e input_prec input_flags)
   ```
 
   **Реализация C:** [libbf.c:1625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-1625)
@@ -2460,14 +2460,14 @@ ComparePrecise:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\real\mul_log2_radix`](../../docs/core_catalog/bindings/number.lm2#L17359)
+- [`number.real\mul_log2_radix`](../../docs/core_catalog/bindings/number.lm2#L17359)
 
   вычислить пол(a*b) или потолок(a*b) с b = log2(основание) или b=1/log2(основание). Для is_inv = 0, строгая точность не гарантируется, если основание системы счисления не является степенью двойки.
 
   **Форма вызова [`bf_mul_log2_radix`](../../docs/core_catalog/bindings/number.lm2#L17359):**
 
   ```lm2
-  number\real\libbf\mul_log2_radix(input_a1 input_radix input_is_inv input_is_ceil1)
+  number.real\libbf\mul_log2_radix(input_a1 input_radix input_is_inv input_is_ceil1)
   ```
 
   **Реализация C:** [libbf.c:3334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-3334)
@@ -2480,14 +2480,14 @@ ComparePrecise:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\real\mul_pow_radix`](../../docs/core_catalog/bindings/number.lm2#L16582)
+- [`number.real\mul_pow_radix`](../../docs/core_catalog/bindings/number.lm2#L16582)
 
   вычислить и округлить T * radix^expn.
 
   **Форма вызова [`bf_mul_pow_radix`](../../docs/core_catalog/bindings/number.lm2#L16582):**
 
   ```lm2
-  number\real\libbf\mul_pow_radix(input_r input_T input_radix input_expn input_prec input_flags)
+  number.real\libbf\mul_pow_radix(input_r input_T input_radix input_expn input_prec input_flags)
   ```
 
   **Реализация C:** [libbf.c:2775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2775)
@@ -2500,12 +2500,12 @@ ComparePrecise:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\real\mul_si`](../../docs/core_catalog/bindings/number.lm2#L16481)
+- [`number.real\mul_si`](../../docs/core_catalog/bindings/number.lm2#L16481)
 
   **Форма вызова [`bf_mul_si`](../../docs/core_catalog/bindings/number.lm2#L16481):**
 
   ```lm2
-  number\real\libbf\mul_si(input_r input_a input_b1 input_prec input_flags)
+  number.real\libbf\mul_si(input_r input_a input_b1 input_prec input_flags)
   ```
 
   **Реализация C:** [libbf.c:2255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2255)
@@ -2518,12 +2518,12 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\mul_ui`](../../docs/core_catalog/bindings/number.lm2#L16726)
+- [`number.real\mul_ui`](../../docs/core_catalog/bindings/number.lm2#L16726)
 
   **Форма вызова [`bf_mul_ui`](../../docs/core_catalog/bindings/number.lm2#L16726):**
 
   ```lm2
-  number\real\libbf\mul_ui(input_r input_a input_b1 input_prec input_flags)
+  number.real\libbf\mul_ui(input_r input_a input_b1 input_prec input_flags)
   ```
 
   **Реализация C:** [libbf.c:2243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2243)
@@ -2536,12 +2536,12 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\neg`](../../docs/core_catalog/bindings/number.lm2#L17411)
+- [`number.real\neg`](../../docs/core_catalog/bindings/number.lm2#L17411)
 
   **Форма вызова [`bf_neg`](../../docs/core_catalog/bindings/number.lm2#L17411):**
 
   ```lm2
-  number\real\libbf\neg(input_r)
+  number.real\libbf\neg(input_r)
   ```
 
   **Реализация в заголовке:** [libbf.h:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-229) · [LMX adapter: number.lm2:17402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17402)
@@ -2554,12 +2554,12 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\rem`](../../docs/core_catalog/bindings/number.lm2#L16708)
+- [`number.real\rem`](../../docs/core_catalog/bindings/number.lm2#L16708)
 
   **Форма вызова [`bf_rem`](../../docs/core_catalog/bindings/number.lm2#L16708):**
 
   ```lm2
-  number\real\libbf\rem(input_r input_a input_b input_prec input_flags input_rnd_mode)
+  number.real\libbf\rem(input_r input_a input_b input_prec input_flags input_rnd_mode)
   ```
 
   **Реализация C:** [libbf.c:1845](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-1845)
@@ -2572,12 +2572,12 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\remquo`](../../docs/core_catalog/bindings/number.lm2#L17294)
+- [`number.real\remquo`](../../docs/core_catalog/bindings/number.lm2#L17294)
 
   **Форма вызова [`bf_remquo`](../../docs/core_catalog/bindings/number.lm2#L17294):**
 
   ```lm2
-  number\real\libbf\remquo(input_pq input_r input_a input_b input_prec input_flags input_rnd_mode)
+  number.real\libbf\remquo(input_pq input_r input_a input_b input_prec input_flags input_rnd_mode)
   ```
 
   **Реализация C:** [libbf.c:1866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-1866)
@@ -2590,12 +2590,12 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\sub`](../../docs/core_catalog/bindings/number.lm2#L16656)
+- [`number.real\sub`](../../docs/core_catalog/bindings/number.lm2#L16656)
 
   **Форма вызова [`bf_sub`](../../docs/core_catalog/bindings/number.lm2#L16656):**
 
   ```lm2
-  number\real\libbf\sub(input_r input_a input_b input_prec input_flags)
+  number.real\libbf\sub(input_r input_a input_b input_prec input_flags)
   ```
 
   **Реализация C:** [libbf.c:2231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2231)
@@ -2608,12 +2608,12 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\mp_add`](../../docs/core_catalog/bindings/number.lm2#L17236)
+- [`number.real\mp_add`](../../docs/core_catalog/bindings/number.lm2#L17236)
 
   **Форма вызова [`mp_add`](../../docs/core_catalog/bindings/number.lm2#L17236):**
 
   ```lm2
-  number\real\libbf\mp_add(input_res input_op1 input_op2 input_n input_carry)
+  number.real\libbf\mp_add(input_res input_op1 input_op2 input_n input_carry)
   ```
 
   **Реализация C:** [libbf.c:1042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-1042)
@@ -2626,12 +2626,12 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\mp_add_ui`](../../docs/core_catalog/bindings/number.lm2#L17220)
+- [`number.real\mp_add_ui`](../../docs/core_catalog/bindings/number.lm2#L17220)
 
   **Форма вызова [`mp_add_ui`](../../docs/core_catalog/bindings/number.lm2#L17220):**
 
   ```lm2
-  number\real\libbf\mp_add_ui(input_tab input_b input_n)
+  number.real\libbf\mp_add_ui(input_tab input_b input_n)
   ```
 
   **Реализация C:** [libbf.c:1060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-1060)
@@ -2644,14 +2644,14 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\mp_mul`](../../docs/core_catalog/bindings/number.lm2#L16226)
+- [`number.real\mp_mul`](../../docs/core_catalog/bindings/number.lm2#L16226)
 
   XXX: измените API, чтобы можно было распределить результат.
 
   **Форма вызова [`mp_mul`](../../docs/core_catalog/bindings/number.lm2#L16226):**
 
   ```lm2
-  number\real\libbf\mp_mul(input_s input_result input_op1 input_op1_size input_op2 input_op2_size)
+  number.real\libbf\mp_mul(input_s input_result input_op1 input_op1_size input_op2 input_op2_size)
   ```
 
   **Реализация C:** [libbf.c:1194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-1194)
@@ -2664,14 +2664,14 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\mp_recip`](../../docs/core_catalog/bindings/number.lm2#L16203)
+- [`number.real\mp_recip`](../../docs/core_catalog/bindings/number.lm2#L16203)
 
   вычислите r=B^(2*n)/a, например a*r < B^(2*n) < a*r + 2 с n >= 1. 'a' has n конечностей с a[n-1] >= B/2 и 'r' имеет n+1 ветвей с r[n] = 1.
 
   **Форма вызова [`mp_recip`](../../docs/core_catalog/bindings/number.lm2#L16203):**
 
   ```lm2
-  number\real\libbf\mp_recip(input_s input_tabr input_taba input_n)
+  number.real\libbf\mp_recip(input_s input_tabr input_taba input_n)
   ```
 
   <details>
@@ -2691,14 +2691,14 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\mpf_abs`](../../docs/core_catalog/bindings/number.lm2#L18135)
+- [`number.real\mpf_abs`](../../docs/core_catalog/bindings/number.lm2#L18135)
 
   operator знаков
 
   **Форма вызова [`mpf_abs`](../../docs/core_catalog/bindings/number.lm2#L18135):**
 
   ```lm2
-  number\real\libtomfloat\mpf_abs(input_a input_b)
+  number.real\libtomfloat\mpf_abs(input_a input_b)
   ```
 
   <a id="worked-capi_87cafad4034d4a0a"></a>
@@ -2707,7 +2707,7 @@ ComparePrecise:
   Сверим ответ `mpf_abs` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := number\real\libtomfloat\mpf_abs(a b), matches := observed = expected
+  int: observed := number.real\libtomfloat\mpf_abs(a b), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -2737,14 +2737,14 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\mpf_add`](../../docs/core_catalog/bindings/number.lm2#L18276)
+- [`number.real\mpf_add`](../../docs/core_catalog/bindings/number.lm2#L18276)
 
   в = а + б
 
   **Форма вызова [`mpf_add`](../../docs/core_catalog/bindings/number.lm2#L18276):**
 
   ```lm2
-  number\real\libtomfloat\mpf_add(input_a input_b input_c)
+  number.real\libtomfloat\mpf_add(input_a input_b input_c)
   ```
 
   <details>
@@ -2784,19 +2784,19 @@ ComparePrecise:
   ExtendedPrecisionIncrement:
       return: int
       run:
-          number\real\libtomfloat\mp_float: one epsilon sum difference
-          Standard\assert(number\real\mpf_init(@one 256) = LibTomFloatNative\okay() && number\real\mpf_init(@epsilon 256) = LibTomFloatNative\okay())
-          Standard\assert(number\real\mpf_init(@sum 256) = LibTomFloatNative\okay() && number\real\mpf_init(@difference 256) = LibTomFloatNative\okay())
-          Standard\assert(number\real\mpf_const_d(@one 1) = LibTomFloatNative\okay() && number\real\mpf_const_d(@epsilon 1) = LibTomFloatNative\okay())
+          number.real\libtomfloat\mp_float: one epsilon sum difference
+          Standard\assert(number.real\mpf_init(@one 256) = LibTomFloatNative\okay() && number.real\mpf_init(@epsilon 256) = LibTomFloatNative\okay())
+          Standard\assert(number.real\mpf_init(@sum 256) = LibTomFloatNative\okay() && number.real\mpf_init(@difference 256) = LibTomFloatNative\okay())
+          Standard\assert(number.real\mpf_const_d(@one 1) = LibTomFloatNative\okay() && number.real\mpf_const_d(@epsilon 1) = LibTomFloatNative\okay())
           epsilon\exp := epsilon\exp - 100
-          Standard\assert(number\real\mpf_add(@one @epsilon @sum) = LibTomFloatNative\okay())
-          Standard\assert(number\real\mpf_sub(@sum @one @difference) = LibTomFloatNative\okay())
-          Standard\assert(number\real\mpf_cmp(@difference @epsilon) = LibTomFloatNative\equal())
+          Standard\assert(number.real\mpf_add(@one @epsilon @sum) = LibTomFloatNative\okay())
+          Standard\assert(number.real\mpf_sub(@sum @one @difference) = LibTomFloatNative\okay())
+          Standard\assert(number.real\mpf_cmp(@difference @epsilon) = LibTomFloatNative\equal())
           Standard\assert(LibTomFloatNative\isZero(@difference) = LibTomFloatNative\no())
-          number\real\mpf_clear(@difference)
-          number\real\mpf_clear(@sum)
-          number\real\mpf_clear(@epsilon)
-          number\real\mpf_clear(@one)
+          number.real\mpf_clear(@difference)
+          number.real\mpf_clear(@sum)
+          number.real\mpf_clear(@epsilon)
+          number.real\mpf_clear(@one)
           Standard\puts("LibTomFloat: 2^-100 survives addition to and subtraction from 1")
           return: 0
   ```
@@ -2805,14 +2805,14 @@ ComparePrecise:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_extended_precision_increment.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_extended_precision_increment.lm3&lang=ru&ref=main#line-1)
 
-- [`number\real\mpf_add_d`](../../docs/core_catalog/bindings/number.lm2#L17996)
+- [`number.real\mpf_add_d`](../../docs/core_catalog/bindings/number.lm2#L17996)
 
   в = а + б
 
   **Форма вызова [`mpf_add_d`](../../docs/core_catalog/bindings/number.lm2#L17996):**
 
   ```lm2
-  number\real\libtomfloat\mpf_add_d(input_a input_b input_c)
+  number.real\libtomfloat\mpf_add_d(input_a input_b input_c)
   ```
 
   <details>
@@ -2840,14 +2840,14 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\mpf_div`](../../docs/core_catalog/bindings/number.lm2#L18284)
+- [`number.real\mpf_div`](../../docs/core_catalog/bindings/number.lm2#L18284)
 
   с = а/б
 
   **Форма вызова [`mpf_div`](../../docs/core_catalog/bindings/number.lm2#L18284):**
 
   ```lm2
-  number\real\libtomfloat\mpf_div(input_a input_b input_c)
+  number.real\libtomfloat\mpf_div(input_a input_b input_c)
   ```
 
   <details>
@@ -2875,14 +2875,14 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\mpf_div_2`](../../docs/core_catalog/bindings/number.lm2#L18177)
+- [`number.real\mpf_div_2`](../../docs/core_catalog/bindings/number.lm2#L18177)
 
   б = а/2
 
   **Форма вызова [`mpf_div_2`](../../docs/core_catalog/bindings/number.lm2#L18177):**
 
   ```lm2
-  number\real\libtomfloat\mpf_div_2(input_a input_b)
+  number.real\libtomfloat\mpf_div_2(input_a input_b)
   ```
 
   <details>
@@ -2910,14 +2910,14 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\mpf_div_d`](../../docs/core_catalog/bindings/number.lm2#L18004)
+- [`number.real\mpf_div_d`](../../docs/core_catalog/bindings/number.lm2#L18004)
 
   с = а/б
 
   **Форма вызова [`mpf_div_d`](../../docs/core_catalog/bindings/number.lm2#L18004):**
 
   ```lm2
-  number\real\libtomfloat\mpf_div_d(input_a input_b input_c)
+  number.real\libtomfloat\mpf_div_d(input_a input_b input_c)
   ```
 
   <details>
@@ -2945,14 +2945,14 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\mpf_inv`](../../docs/core_catalog/bindings/number.lm2#L18198)
+- [`number.real\mpf_inv`](../../docs/core_catalog/bindings/number.lm2#L18198)
 
   б = 1/а
 
   **Форма вызова [`mpf_inv`](../../docs/core_catalog/bindings/number.lm2#L18198):**
 
   ```lm2
-  number\real\libtomfloat\mpf_inv(input_a input_b)
+  number.real\libtomfloat\mpf_inv(input_a input_b)
   ```
 
   <details>
@@ -2972,14 +2972,14 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\mpf_mul`](../../docs/core_catalog/bindings/number.lm2#L18292)
+- [`number.real\mpf_mul`](../../docs/core_catalog/bindings/number.lm2#L18292)
 
   в = а * б
 
   **Форма вызова [`mpf_mul`](../../docs/core_catalog/bindings/number.lm2#L18292):**
 
   ```lm2
-  number\real\libtomfloat\mpf_mul(input_a input_b input_c)
+  number.real\libtomfloat\mpf_mul(input_a input_b input_c)
   ```
 
   <details>
@@ -3007,14 +3007,14 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\mpf_mul_2`](../../docs/core_catalog/bindings/number.lm2#L18219)
+- [`number.real\mpf_mul_2`](../../docs/core_catalog/bindings/number.lm2#L18219)
 
   базовая математика
 
   **Форма вызова [`mpf_mul_2`](../../docs/core_catalog/bindings/number.lm2#L18219):**
 
   ```lm2
-  number\real\libtomfloat\mpf_mul_2(input_a input_b)
+  number.real\libtomfloat\mpf_mul_2(input_a input_b)
   ```
 
   <details>
@@ -3042,14 +3042,14 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\mpf_mul_d`](../../docs/core_catalog/bindings/number.lm2#L18012)
+- [`number.real\mpf_mul_d`](../../docs/core_catalog/bindings/number.lm2#L18012)
 
   в = а * б
 
   **Форма вызова [`mpf_mul_d`](../../docs/core_catalog/bindings/number.lm2#L18012):**
 
   ```lm2
-  number\real\libtomfloat\mpf_mul_d(input_a input_b input_c)
+  number.real\libtomfloat\mpf_mul_d(input_a input_b input_c)
   ```
 
   <details>
@@ -3077,14 +3077,14 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\mpf_neg`](../../docs/core_catalog/bindings/number.lm2#L18226)
+- [`number.real\mpf_neg`](../../docs/core_catalog/bindings/number.lm2#L18226)
 
   отрицание
 
   **Форма вызова [`mpf_neg`](../../docs/core_catalog/bindings/number.lm2#L18226):**
 
   ```lm2
-  number\real\libtomfloat\mpf_neg(input_a input_b)
+  number.real\libtomfloat\mpf_neg(input_a input_b)
   ```
 
   <details>
@@ -3112,14 +3112,14 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\mpf_sqr`](../../docs/core_catalog/bindings/number.lm2#L18240)
+- [`number.real\mpf_sqr`](../../docs/core_catalog/bindings/number.lm2#L18240)
 
   б = а^2
 
   **Форма вызова [`mpf_sqr`](../../docs/core_catalog/bindings/number.lm2#L18240):**
 
   ```lm2
-  number\real\libtomfloat\mpf_sqr(input_a input_b)
+  number.real\libtomfloat\mpf_sqr(input_a input_b)
   ```
 
   <details>
@@ -3147,14 +3147,14 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\mpf_sub`](../../docs/core_catalog/bindings/number.lm2#L18308)
+- [`number.real\mpf_sub`](../../docs/core_catalog/bindings/number.lm2#L18308)
 
   в = а - б
 
   **Форма вызова [`mpf_sub`](../../docs/core_catalog/bindings/number.lm2#L18308):**
 
   ```lm2
-  number\real\libtomfloat\mpf_sub(input_a input_b input_c)
+  number.real\libtomfloat\mpf_sub(input_a input_b input_c)
   ```
 
   <details>
@@ -3182,14 +3182,14 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\mpf_sub_d`](../../docs/core_catalog/bindings/number.lm2#L18020)
+- [`number.real\mpf_sub_d`](../../docs/core_catalog/bindings/number.lm2#L18020)
 
   в = а - б
 
   **Форма вызова [`mpf_sub_d`](../../docs/core_catalog/bindings/number.lm2#L18020):**
 
   ```lm2
-  number\real\libtomfloat\mpf_sub_d(input_a input_b input_c)
+  number.real\libtomfloat\mpf_sub_d(input_a input_b input_c)
   ```
 
   <details>
@@ -3227,12 +3227,12 @@ ComparePrecise:
 | `prec` | Точность результата в десятичных цифрах. |
 | `flags`, `rnd_mode` | Режим округления и ограничения представления результата. |
 
-- [`number\real\bfdec_add`](../../docs/core_catalog/bindings/number.lm2#L17033)
+- [`number.real\bfdec_add`](../../docs/core_catalog/bindings/number.lm2#L17033)
 
   **Форма вызова [`bfdec_add`](../../docs/core_catalog/bindings/number.lm2#L17033):**
 
   ```lm2
-  number\real\libbf\bfdec_add(input_r input_a input_b input_prec input_flags)
+  number.real\libbf\bfdec_add(input_r input_a input_b input_prec input_flags)
   ```
 
   **Реализация C:** [libbf.c:6709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-6709)
@@ -3245,12 +3245,12 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\bfdec_add_si`](../../docs/core_catalog/bindings/number.lm2#L16976)
+- [`number.real\bfdec_add_si`](../../docs/core_catalog/bindings/number.lm2#L16976)
 
   **Форма вызова [`bfdec_add_si`](../../docs/core_catalog/bindings/number.lm2#L16976):**
 
   ```lm2
-  number\real\libbf\bfdec_add_si(input_r input_a input_b1 input_prec input_flags)
+  number.real\libbf\bfdec_add_si(input_r input_a input_b1 input_prec input_flags)
   ```
 
   **Реализация C:** [libbf.c:6795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-6795)
@@ -3263,12 +3263,12 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\bfdec_div`](../../docs/core_catalog/bindings/number.lm2#L17042)
+- [`number.real\bfdec_div`](../../docs/core_catalog/bindings/number.lm2#L17042)
 
   **Форма вызова [`bfdec_div`](../../docs/core_catalog/bindings/number.lm2#L17042):**
 
   ```lm2
-  number\real\libbf\bfdec_div(input_r input_a input_b input_prec input_flags)
+  number.real\libbf\bfdec_div(input_r input_a input_b input_prec input_flags)
   ```
 
   **Реализация C:** [libbf.c:6901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-6901)
@@ -3281,14 +3281,14 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\bfdec_divrem`](../../docs/core_catalog/bindings/number.lm2#L16919)
+- [`number.real\bfdec_divrem`](../../docs/core_catalog/bindings/number.lm2#L16919)
 
   деление и остаток.
 
   **Форма вызова [`bfdec_divrem`](../../docs/core_catalog/bindings/number.lm2#L16919):**
 
   ```lm2
-  number\real\libbf\bfdec_divrem(input_q input_r input_a input_b input_prec input_flags input_rnd_mode)
+  number.real\libbf\bfdec_divrem(input_q input_r input_a input_b input_prec input_flags input_rnd_mode)
   ```
 
   <details>
@@ -3310,12 +3310,12 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\bfdec_mul`](../../docs/core_catalog/bindings/number.lm2#L17051)
+- [`number.real\bfdec_mul`](../../docs/core_catalog/bindings/number.lm2#L17051)
 
   **Форма вызова [`bfdec_mul`](../../docs/core_catalog/bindings/number.lm2#L17051):**
 
   ```lm2
-  number\real\libbf\bfdec_mul(input_r input_a input_b input_prec input_flags)
+  number.real\libbf\bfdec_mul(input_r input_a input_b input_prec input_flags)
   ```
 
   **Реализация C:** [libbf.c:6723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-6723)
@@ -3328,12 +3328,12 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\bfdec_mul_si`](../../docs/core_catalog/bindings/number.lm2#L16985)
+- [`number.real\bfdec_mul_si`](../../docs/core_catalog/bindings/number.lm2#L16985)
 
   **Форма вызова [`bfdec_mul_si`](../../docs/core_catalog/bindings/number.lm2#L16985):**
 
   ```lm2
-  number\real\libbf\bfdec_mul_si(input_r input_a input_b1 input_prec input_flags)
+  number.real\libbf\bfdec_mul_si(input_r input_a input_b1 input_prec input_flags)
   ```
 
   **Реализация C:** [libbf.c:6783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-6783)
@@ -3346,12 +3346,12 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\bfdec_neg`](../../docs/core_catalog/bindings/number.lm2#L17440)
+- [`number.real\bfdec_neg`](../../docs/core_catalog/bindings/number.lm2#L17440)
 
   **Форма вызова [`bfdec_neg`](../../docs/core_catalog/bindings/number.lm2#L17440):**
 
   ```lm2
-  number\real\libbf\bfdec_neg(input_r)
+  number.real\libbf\bfdec_neg(input_r)
   ```
 
   <a id="worked-capi_ec0d3338f87c168e"></a>
@@ -3361,7 +3361,7 @@ ComparePrecise:
 
   ```lm2
   if: hasItem
-      number\real\libbf\bfdec_neg(r)
+      number.real\libbf\bfdec_neg(r)
       calls += 1
   ```
 
@@ -3377,12 +3377,12 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\bfdec_rem`](../../docs/core_catalog/bindings/number.lm2#L17079)
+- [`number.real\bfdec_rem`](../../docs/core_catalog/bindings/number.lm2#L17079)
 
   **Форма вызова [`bfdec_rem`](../../docs/core_catalog/bindings/number.lm2#L17079):**
 
   ```lm2
-  number\real\libbf\bfdec_rem(input_r input_a input_b input_prec input_flags input_rnd_mode)
+  number.real\libbf\bfdec_rem(input_r input_a input_b input_prec input_flags input_rnd_mode)
   ```
 
   **Реализация C:** [libbf.c:7036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-7036)
@@ -3395,12 +3395,12 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\bfdec_sub`](../../docs/core_catalog/bindings/number.lm2#L17060)
+- [`number.real\bfdec_sub`](../../docs/core_catalog/bindings/number.lm2#L17060)
 
   **Форма вызова [`bfdec_sub`](../../docs/core_catalog/bindings/number.lm2#L17060):**
 
   ```lm2
-  number\real\libbf\bfdec_sub(input_r input_a input_b input_prec input_flags)
+  number.real\libbf\bfdec_sub(input_r input_a input_b input_prec input_flags)
   ```
 
   **Реализация C:** [libbf.c:6716](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-6716)
@@ -3421,14 +3421,14 @@ ComparePrecise:
 | `a`, `b` | Входные целочисленные значения. `clz32`/`clz64` и `ctz32`/`ctz64` принимают машинное слово `a`. |
 | `r` | Результат побитовой операции над `a` и `b`. |
 
-- [`number\real\logic_or`](../../docs/core_catalog/bindings/number.lm2#L16604)
+- [`number.real\logic_or`](../../docs/core_catalog/bindings/number.lm2#L16604)
 
   'a' и 'b' должны быть integer. Верните 0 или BF_ST_MEM_ERROR.
 
   **Форма вызова [`bf_logic_or`](../../docs/core_catalog/bindings/number.lm2#L16604):**
 
   ```lm2
-  number\real\libbf\logic_or(input_r input_a input_b)
+  number.real\libbf\logic_or(input_r input_a input_b)
   ```
 
   **Реализация C:** [libbf.c:2428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2428)
@@ -3441,14 +3441,14 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\logic_and`](../../docs/core_catalog/bindings/number.lm2#L16596)
+- [`number.real\logic_and`](../../docs/core_catalog/bindings/number.lm2#L16596)
 
   'a' и 'b' должны быть integer. Верните 0 или BF_ST_MEM_ERROR.
 
   **Форма вызова [`bf_logic_and`](../../docs/core_catalog/bindings/number.lm2#L16596):**
 
   ```lm2
-  number\real\libbf\logic_and(input_r input_a input_b)
+  number.real\libbf\logic_and(input_r input_a input_b)
   ```
 
   **Реализация C:** [libbf.c:2440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2440)
@@ -3461,14 +3461,14 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\logic_xor`](../../docs/core_catalog/bindings/number.lm2#L16612)
+- [`number.real\logic_xor`](../../docs/core_catalog/bindings/number.lm2#L16612)
 
   'a' и 'b' должны быть integer. Верните 0 или BF_ST_MEM_ERROR.
 
   **Форма вызова [`bf_logic_xor`](../../docs/core_catalog/bindings/number.lm2#L16612):**
 
   ```lm2
-  number\real\libbf\logic_xor(input_r input_a input_b)
+  number.real\libbf\logic_xor(input_r input_a input_b)
   ```
 
   **Реализация C:** [libbf.c:2434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2434)
@@ -3481,14 +3481,14 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\clz32`](../../docs/core_catalog/bindings/number.lm2#L17616)
+- [`number.real\clz32`](../../docs/core_catalog/bindings/number.lm2#L17616)
 
   предупреждение: не определено, если a = 0
 
   **Форма вызова [`clz32`](../../docs/core_catalog/bindings/number.lm2#L17616):**
 
   ```lm2
-  number\real\libbf\clz32(input_a)
+  number.real\libbf\clz32(input_a)
   ```
 
   <a id="worked-capi_a78e57fb2a55e230"></a>
@@ -3498,7 +3498,7 @@ ComparePrecise:
 
   ```lm2
   value :uint 37
-  digits :int (32 - number\real\libbf\clz32(value))
+  digits :int (32 - number.real\libbf\clz32(value))
   ```
 
   Запись 100101 занимает шесть разрядов.
@@ -3513,14 +3513,14 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\clz64`](../../docs/core_catalog/bindings/number.lm2#L17633)
+- [`number.real\clz64`](../../docs/core_catalog/bindings/number.lm2#L17633)
 
   предупреждение: не определено, если a = 0
 
   **Форма вызова [`clz64`](../../docs/core_catalog/bindings/number.lm2#L17633):**
 
   ```lm2
-  number\real\libbf\clz64(input_a)
+  number.real\libbf\clz64(input_a)
   ```
 
   **Реализация в заголовке:** [cutils.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-94) · [LMX adapter: number.lm2:17627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17627)
@@ -3533,14 +3533,14 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\ctz32`](../../docs/core_catalog/bindings/number.lm2#L17622)
+- [`number.real\ctz32`](../../docs/core_catalog/bindings/number.lm2#L17622)
 
   предупреждение: не определено, если a = 0
 
   **Форма вызова [`ctz32`](../../docs/core_catalog/bindings/number.lm2#L17622):**
 
   ```lm2
-  number\real\libbf\ctz32(input_a)
+  number.real\libbf\ctz32(input_a)
   ```
 
   **Реализация в заголовке:** [cutils.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-100) · [LMX adapter: number.lm2:17610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17610)
@@ -3553,14 +3553,14 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\ctz64`](../../docs/core_catalog/bindings/number.lm2#L17639)
+- [`number.real\ctz64`](../../docs/core_catalog/bindings/number.lm2#L17639)
 
   предупреждение: не определено, если a = 0
 
   **Форма вызова [`ctz64`](../../docs/core_catalog/bindings/number.lm2#L17639):**
 
   ```lm2
-  number\real\libbf\ctz64(input_a)
+  number.real\libbf\ctz64(input_a)
   ```
 
   **Реализация в заголовке:** [cutils.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-106) · [LMX adapter: number.lm2:17627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17627)
@@ -3583,14 +3583,14 @@ ComparePrecise:
 | `flags`, `rnd_mode` | Режим округления и границы представления результата. |
 | `k` | В `bf_can_round` задаёт известную границу ошибки приближения: `\|точное − a\| ≤ 2^(EXP(a)−k)`. |
 
-- [`number\real\can_round`](../../docs/core_catalog/bindings/number.lm2#L17149)
+- [`number.real\can_round`](../../docs/core_catalog/bindings/number.lm2#L17149)
 
   XXX: проверьте случай, когда показатель степени будет увеличиваться за счет округления.
 
   **Форма вызова [`bf_can_round`](../../docs/core_catalog/bindings/number.lm2#L17149):**
 
   ```lm2
-  number\real\libbf\can_round(input_a input_prec input_rnd_mode input_k)
+  number.real\libbf\can_round(input_a input_prec input_rnd_mode input_k)
   ```
 
   **Реализация C:** [libbf.c:649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-649)
@@ -3603,14 +3603,14 @@ ComparePrecise:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\real\normalize_and_round`](../../docs/core_catalog/bindings/number.lm2#L16381)
+- [`number.real\normalize_and_round`](../../docs/core_catalog/bindings/number.lm2#L16381)
 
   'r' должно быть конечным числом.
 
   **Форма вызова [`bf_normalize_and_round`](../../docs/core_catalog/bindings/number.lm2#L16381):**
 
   ```lm2
-  number\real\libbf\normalize_and_round(input_r input_prec1 input_flags)
+  number.real\libbf\normalize_and_round(input_r input_prec1 input_flags)
   ```
 
   **Реализация C:** [libbf.c:610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-610)
@@ -3623,14 +3623,14 @@ ComparePrecise:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\real\rint`](../../docs/core_catalog/bindings/number.lm2#L16319)
+- [`number.real\rint`](../../docs/core_catalog/bindings/number.lm2#L16319)
 
   округление до integer с бесконечной точностью
 
   **Форма вызова [`bf_rint`](../../docs/core_catalog/bindings/number.lm2#L16319):**
 
   ```lm2
-  number\real\libbf\rint(input_r input_rnd_mode)
+  number.real\libbf\rint(input_r input_rnd_mode)
   ```
 
   <details>
@@ -3650,14 +3650,14 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\round`](../../docs/core_catalog/bindings/number.lm2#L16395)
+- [`number.real\round`](../../docs/core_catalog/bindings/number.lm2#L16395)
 
   Невозможно выполнить ошибку с BF_ST_MEM_ERROR.
 
   **Форма вызова [`bf_round`](../../docs/core_catalog/bindings/number.lm2#L16395):**
 
   ```lm2
-  number\real\libbf\round(input_r input_prec input_flags)
+  number.real\libbf\round(input_r input_prec input_flags)
   ```
 
   **Реализация C:** [libbf.c:685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-685)
@@ -3670,14 +3670,14 @@ ComparePrecise:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\real\bfdec_normalize_and_round`](../../docs/core_catalog/bindings/number.lm2#L16884)
+- [`number.real\bfdec_normalize_and_round`](../../docs/core_catalog/bindings/number.lm2#L16884)
 
   'r' должно быть конечным числом. Невозможно выполнить ошибку с BF_ST_MEM_ERROR.
 
   **Форма вызова [`bfdec_normalize_and_round`](../../docs/core_catalog/bindings/number.lm2#L16884):**
 
   ```lm2
-  number\real\libbf\bfdec_normalize_and_round(input_r input_prec1 input_flags)
+  number.real\libbf\bfdec_normalize_and_round(input_r input_prec1 input_flags)
   ```
 
   **Реализация C:** [libbf.c:6509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-6509)
@@ -3690,14 +3690,14 @@ ComparePrecise:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\real\bfdec_rint`](../../docs/core_catalog/bindings/number.lm2#L16845)
+- [`number.real\bfdec_rint`](../../docs/core_catalog/bindings/number.lm2#L16845)
 
   преобразовать в integer (бесконечная точность)
 
   **Форма вызова [`bfdec_rint`](../../docs/core_catalog/bindings/number.lm2#L16845):**
 
   ```lm2
-  number\real\libbf\bfdec_rint(input_r input_rnd_mode)
+  number.real\libbf\bfdec_rint(input_r input_rnd_mode)
   ```
 
   **Реализация C:** [libbf.c:7049](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-7049)
@@ -3710,14 +3710,14 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\bfdec_round`](../../docs/core_catalog/bindings/number.lm2#L16898)
+- [`number.real\bfdec_round`](../../docs/core_catalog/bindings/number.lm2#L16898)
 
   Невозможно выполнить ошибку с BF_ST_MEM_ERROR.
 
   **Форма вызова [`bfdec_round`](../../docs/core_catalog/bindings/number.lm2#L16898):**
 
   ```lm2
-  number\real\libbf\bfdec_round(input_r input_prec input_flags)
+  number.real\libbf\bfdec_round(input_r input_prec input_flags)
   ```
 
   **Реализация C:** [libbf.c:6501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-6501)
@@ -3730,14 +3730,14 @@ ComparePrecise:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\real\mpf_normalize`](../../docs/core_catalog/bindings/number.lm2#L18115)
+- [`number.real\mpf_normalize`](../../docs/core_catalog/bindings/number.lm2#L18115)
 
   сопровождающие/разное
 
   **Форма вызова [`mpf_normalize`](../../docs/core_catalog/bindings/number.lm2#L18115):**
 
   ```lm2
-  number\real\libtomfloat\mpf_normalize(input_a)
+  number.real\libtomfloat\mpf_normalize(input_a)
   ```
 
   <a id="worked-capi_84d532432567cdf5"></a>
@@ -3746,7 +3746,7 @@ ComparePrecise:
   Сверим ответ `mpf_normalize` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := number\real\libtomfloat\mpf_normalize(a), matches := observed = expected
+  int: observed := number.real\libtomfloat\mpf_normalize(a), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -3776,14 +3776,14 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\mpf_normalize_to`](../../docs/core_catalog/bindings/number.lm2#L17935)
+- [`number.real\mpf_normalize_to`](../../docs/core_catalog/bindings/number.lm2#L17935)
 
   LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
   **Форма вызова [`mpf_normalize_to`](../../docs/core_catalog/bindings/number.lm2#L17935):**
 
   ```lm2
-  number\real\libtomfloat\mpf_normalize_to(input_a input_radix)
+  number.real\libtomfloat\mpf_normalize_to(input_a input_radix)
   ```
 
   <details>
@@ -3818,12 +3818,12 @@ ComparePrecise:
 | `r`, `b` | Результат: `r` в libbf, `b` в LibTomFloat. |
 | `prec`, `flags` | Точность libbf в битах, режим округления и ограничения представления. |
 
-- [`number\real\acos`](../../docs/core_catalog/bindings/number.lm2#L16497)
+- [`number.real\acos`](../../docs/core_catalog/bindings/number.lm2#L16497)
 
   **Форма вызова [`bf_acos`](../../docs/core_catalog/bindings/number.lm2#L16497):**
 
   ```lm2
-  number\real\libbf\acos(input_r input_a input_prec input_flags)
+  number.real\libbf\acos(input_r input_a input_prec input_flags)
   ```
 
   **Реализация C:** [libbf.c:5298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-5298)
@@ -3836,12 +3836,12 @@ ComparePrecise:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\real\asin`](../../docs/core_catalog/bindings/number.lm2#L16505)
+- [`number.real\asin`](../../docs/core_catalog/bindings/number.lm2#L16505)
 
   **Форма вызова [`bf_asin`](../../docs/core_catalog/bindings/number.lm2#L16505):**
 
   ```lm2
-  number\real\libbf\asin(input_r input_a input_prec input_flags)
+  number.real\libbf\asin(input_r input_a input_prec input_flags)
   ```
 
   **Реализация C:** [libbf.c:5257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-5257)
@@ -3854,12 +3854,12 @@ ComparePrecise:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\real\atan`](../../docs/core_catalog/bindings/number.lm2#L16513)
+- [`number.real\atan`](../../docs/core_catalog/bindings/number.lm2#L16513)
 
   **Форма вызова [`bf_atan`](../../docs/core_catalog/bindings/number.lm2#L16513):**
 
   ```lm2
-  number\real\libbf\atan(input_r input_a input_prec input_flags)
+  number.real\libbf\atan(input_r input_a input_prec input_flags)
   ```
 
   **Реализация C:** [libbf.c:5136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-5136)
@@ -3872,12 +3872,12 @@ ComparePrecise:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\real\atan2`](../../docs/core_catalog/bindings/number.lm2#L16689)
+- [`number.real\atan2`](../../docs/core_catalog/bindings/number.lm2#L16689)
 
   **Форма вызова [`bf_atan2`](../../docs/core_catalog/bindings/number.lm2#L16689):**
 
   ```lm2
-  number\real\libbf\atan2(input_r input_y input_x input_prec input_flags)
+  number.real\libbf\atan2(input_r input_y input_x input_prec input_flags)
   ```
 
   **Реализация C:** [libbf.c:5220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-5220)
@@ -3890,12 +3890,12 @@ ComparePrecise:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\real\cos`](../../docs/core_catalog/bindings/number.lm2#L16521)
+- [`number.real\cos`](../../docs/core_catalog/bindings/number.lm2#L16521)
 
   **Форма вызова [`bf_cos`](../../docs/core_catalog/bindings/number.lm2#L16521):**
 
   ```lm2
-  number\real\libbf\cos(input_r input_a input_prec input_flags)
+  number.real\libbf\cos(input_r input_a input_prec input_flags)
   ```
 
   **Реализация C:** [libbf.c:4940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-4940)
@@ -3908,12 +3908,12 @@ ComparePrecise:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\real\sin`](../../docs/core_catalog/bindings/number.lm2#L16545)
+- [`number.real\sin`](../../docs/core_catalog/bindings/number.lm2#L16545)
 
   **Форма вызова [`bf_sin`](../../docs/core_catalog/bindings/number.lm2#L16545):**
 
   ```lm2
-  number\real\libbf\sin(input_r input_a input_prec input_flags)
+  number.real\libbf\sin(input_r input_a input_prec input_flags)
   ```
 
   **Реализация C:** [libbf.c:4974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-4974)
@@ -3926,12 +3926,12 @@ ComparePrecise:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\real\tan`](../../docs/core_catalog/bindings/number.lm2#L16561)
+- [`number.real\tan`](../../docs/core_catalog/bindings/number.lm2#L16561)
 
   **Форма вызова [`bf_tan`](../../docs/core_catalog/bindings/number.lm2#L16561):**
 
   ```lm2
-  number\real\libbf\tan(input_r input_a input_prec input_flags)
+  number.real\libbf\tan(input_r input_a input_prec input_flags)
   ```
 
   **Реализация C:** [libbf.c:5018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-5018)
@@ -3944,14 +3944,14 @@ ComparePrecise:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\real\mpf_acos`](../../docs/core_catalog/bindings/number.lm2#L18142)
+- [`number.real\mpf_acos`](../../docs/core_catalog/bindings/number.lm2#L18142)
 
   б = акос(а)
 
   **Форма вызова [`mpf_acos`](../../docs/core_catalog/bindings/number.lm2#L18142):**
 
   ```lm2
-  number\real\libtomfloat\mpf_acos(input_a input_b)
+  number.real\libtomfloat\mpf_acos(input_a input_b)
   ```
 
   <details>
@@ -3979,14 +3979,14 @@ ComparePrecise:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\real\mpf_asin`](../../docs/core_catalog/bindings/number.lm2#L18149)
+- [`number.real\mpf_asin`](../../docs/core_catalog/bindings/number.lm2#L18149)
 
   б = асин(а)
 
   **Форма вызова [`mpf_asin`](../../docs/core_catalog/bindings/number.lm2#L18149):**
 
   ```lm2
-  number\real\libtomfloat\mpf_asin(input_a input_b)
+  number.real\libtomfloat\mpf_asin(input_a input_b)
   ```
 
   <details>
@@ -4014,14 +4014,14 @@ ComparePrecise:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\real\mpf_atan`](../../docs/core_catalog/bindings/number.lm2#L18156)
+- [`number.real\mpf_atan`](../../docs/core_catalog/bindings/number.lm2#L18156)
 
   б = атан(а)
 
   **Форма вызова [`mpf_atan`](../../docs/core_catalog/bindings/number.lm2#L18156):**
 
   ```lm2
-  number\real\libtomfloat\mpf_atan(input_a input_b)
+  number.real\libtomfloat\mpf_atan(input_a input_b)
   ```
 
   <details>
@@ -4041,14 +4041,14 @@ ComparePrecise:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\real\mpf_cos`](../../docs/core_catalog/bindings/number.lm2#L18170)
+- [`number.real\mpf_cos`](../../docs/core_catalog/bindings/number.lm2#L18170)
 
   Триг
 
   **Форма вызова [`mpf_cos`](../../docs/core_catalog/bindings/number.lm2#L18170):**
 
   ```lm2
-  number\real\libtomfloat\mpf_cos(input_a input_b)
+  number.real\libtomfloat\mpf_cos(input_a input_b)
   ```
 
   <a id="worked-capi_d5aa6643b3cc0f87"></a>
@@ -4057,7 +4057,7 @@ ComparePrecise:
   Сверим ответ `mpf_cos` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := number\real\libtomfloat\mpf_cos(a b), matches := observed = expected
+  int: observed := number.real\libtomfloat\mpf_cos(a b), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -4079,14 +4079,14 @@ ComparePrecise:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\real\mpf_sin`](../../docs/core_catalog/bindings/number.lm2#L18233)
+- [`number.real\mpf_sin`](../../docs/core_catalog/bindings/number.lm2#L18233)
 
   б = грех(а)
 
   **Форма вызова [`mpf_sin`](../../docs/core_catalog/bindings/number.lm2#L18233):**
 
   ```lm2
-  number\real\libtomfloat\mpf_sin(input_a input_b)
+  number.real\libtomfloat\mpf_sin(input_a input_b)
   ```
 
   <details>
@@ -4106,14 +4106,14 @@ ComparePrecise:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\real\mpf_tan`](../../docs/core_catalog/bindings/number.lm2#L18254)
+- [`number.real\mpf_tan`](../../docs/core_catalog/bindings/number.lm2#L18254)
 
   б = загар(а)
 
   **Форма вызова [`mpf_tan`](../../docs/core_catalog/bindings/number.lm2#L18254):**
 
   ```lm2
-  number\real\libtomfloat\mpf_tan(input_a input_b)
+  number.real\libtomfloat\mpf_tan(input_a input_b)
   ```
 
   <details>
@@ -4143,12 +4143,12 @@ ComparePrecise:
 | `prec`, `flags` | Точность результата: биты для `bf_*`, десятичные цифры для `bfdec_*`; `flags` задаёт округление и границы представления. |
 | `tabs`, `taba`, `n` | В `mp_sqrtrem` массив `taba` содержит 2n машинных разрядов входа; `tabs` получает n разрядов корня, а младшие разряды `taba` — остаток. |
 
-- [`number\real\exp`](../../docs/core_catalog/bindings/number.lm2#L16529)
+- [`number.real\exp`](../../docs/core_catalog/bindings/number.lm2#L16529)
 
   **Форма вызова [`bf_exp`](../../docs/core_catalog/bindings/number.lm2#L16529):**
 
   ```lm2
-  number\real\libbf\exp(input_r input_a input_prec input_flags)
+  number.real\libbf\exp(input_r input_a input_prec input_flags)
   ```
 
   **Реализация C:** [libbf.c:4397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-4397)
@@ -4161,12 +4161,12 @@ ComparePrecise:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\real\log`](../../docs/core_catalog/bindings/number.lm2#L16537)
+- [`number.real\log`](../../docs/core_catalog/bindings/number.lm2#L16537)
 
   **Форма вызова [`bf_log`](../../docs/core_catalog/bindings/number.lm2#L16537):**
 
   ```lm2
-  number\real\libbf\log(input_r input_a input_prec input_flags)
+  number.real\libbf\log(input_r input_a input_prec input_flags)
   ```
 
   **Реализация C:** [libbf.c:4527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-4527)
@@ -4179,14 +4179,14 @@ ComparePrecise:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\real\pow`](../../docs/core_catalog/bindings/number.lm2#L16673)
+- [`number.real\pow`](../../docs/core_catalog/bindings/number.lm2#L16673)
 
   prec = BF_PREC_INF принимается для целых чисел x и y и y >= 0
 
   **Форма вызова [`bf_pow`](../../docs/core_catalog/bindings/number.lm2#L16673):**
 
   ```lm2
-  number\real\libbf\pow(input_r input_x input_y input_prec input_flags)
+  number.real\libbf\pow(input_r input_x input_y input_prec input_flags)
   ```
 
   **Реализация C:** [libbf.c:4653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-4653)
@@ -4199,12 +4199,12 @@ ComparePrecise:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\real\sqrt`](../../docs/core_catalog/bindings/number.lm2#L16553)
+- [`number.real\sqrt`](../../docs/core_catalog/bindings/number.lm2#L16553)
 
   **Форма вызова [`bf_sqrt`](../../docs/core_catalog/bindings/number.lm2#L16553):**
 
   ```lm2
-  number\real\libbf\sqrt(input_r input_a input_prec input_flags)
+  number.real\libbf\sqrt(input_r input_a input_prec input_flags)
   ```
 
   **Реализация C:** [libbf.c:2145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2145)
@@ -4217,14 +4217,14 @@ ComparePrecise:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\real\sqrtrem`](../../docs/core_catalog/bindings/number.lm2#L16410)
+- [`number.real\sqrtrem`](../../docs/core_catalog/bindings/number.lm2#L16410)
 
   Целый квадратный корень с остатком. 'a' должно быть integer. r = Floor(sqrt(a)) и rem = a - r^2. BF_ST_INEXACT  устанавливается, если результат неточный. 'rem' может быть NULL, если остаток не нужен.
 
   **Форма вызова [`bf_sqrtrem`](../../docs/core_catalog/bindings/number.lm2#L16410):**
 
   ```lm2
-  number\real\libbf\sqrtrem(input_r input_rem1 input_a)
+  number.real\libbf\sqrtrem(input_r input_rem1 input_a)
   ```
 
   **Реализация C:** [libbf.c:2092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2092)
@@ -4237,14 +4237,14 @@ ComparePrecise:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\real\bfdec_pow_ui`](../../docs/core_catalog/bindings/number.lm2#L17000)
+- [`number.real\bfdec_pow_ui`](../../docs/core_catalog/bindings/number.lm2#L17000)
 
   степень до integer с бесконечной точностью
 
   **Форма вызова [`bfdec_pow_ui`](../../docs/core_catalog/bindings/number.lm2#L17000):**
 
   ```lm2
-  number\real\libbf\bfdec_pow_ui(input_r input_a input_b)
+  number.real\libbf\bfdec_pow_ui(input_r input_a input_b)
   ```
 
   **Реализация C:** [libbf.c:7186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-7186)
@@ -4257,12 +4257,12 @@ ComparePrecise:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\real\bfdec_sqrt`](../../docs/core_catalog/bindings/number.lm2#L17016)
+- [`number.real\bfdec_sqrt`](../../docs/core_catalog/bindings/number.lm2#L17016)
 
   **Форма вызова [`bfdec_sqrt`](../../docs/core_catalog/bindings/number.lm2#L17016):**
 
   ```lm2
-  number\real\libbf\bfdec_sqrt(input_r input_a input_prec input_flags)
+  number.real\libbf\bfdec_sqrt(input_r input_a input_prec input_flags)
   ```
 
   **Реализация C:** [libbf.c:7054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-7054)
@@ -4275,14 +4275,14 @@ ComparePrecise:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\real\mp_sqrtrem`](../../docs/core_catalog/bindings/number.lm2#L16243)
+- [`number.real\mp_sqrtrem`](../../docs/core_catalog/bindings/number.lm2#L16243)
 
   Алгоритм из статьи "Karatsuba Square Root" Пола Циммермана, вдохновленный его реализацией GMP.
 
   **Форма вызова [`mp_sqrtrem`](../../docs/core_catalog/bindings/number.lm2#L16243):**
 
   ```lm2
-  number\real\libbf\mp_sqrtrem(input_s input_tabs input_taba input_n)
+  number.real\libbf\mp_sqrtrem(input_s input_tabs input_taba input_n)
   ```
 
   **Реализация C:** [libbf.c:2069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2069)
@@ -4295,14 +4295,14 @@ ComparePrecise:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\real\mpf_exp`](../../docs/core_catalog/bindings/number.lm2#L18184)
+- [`number.real\mpf_exp`](../../docs/core_catalog/bindings/number.lm2#L18184)
 
   Алгебра
 
   **Форма вызова [`mpf_exp`](../../docs/core_catalog/bindings/number.lm2#L18184):**
 
   ```lm2
-  number\real\libtomfloat\mpf_exp(input_a input_b)
+  number.real\libtomfloat\mpf_exp(input_a input_b)
   ```
 
   <details>
@@ -4322,14 +4322,14 @@ ComparePrecise:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\real\mpf_invsqrt`](../../docs/core_catalog/bindings/number.lm2#L18205)
+- [`number.real\mpf_invsqrt`](../../docs/core_catalog/bindings/number.lm2#L18205)
 
   б = 1/кв.(а)
 
   **Форма вызова [`mpf_invsqrt`](../../docs/core_catalog/bindings/number.lm2#L18205):**
 
   ```lm2
-  number\real\libtomfloat\mpf_invsqrt(input_a input_b)
+  number.real\libtomfloat\mpf_invsqrt(input_a input_b)
   ```
 
   <details>
@@ -4349,14 +4349,14 @@ ComparePrecise:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\real\mpf_ln`](../../docs/core_catalog/bindings/number.lm2#L18212)
+- [`number.real\mpf_ln`](../../docs/core_catalog/bindings/number.lm2#L18212)
 
   б = ln а
 
   **Форма вызова [`mpf_ln`](../../docs/core_catalog/bindings/number.lm2#L18212):**
 
   ```lm2
-  number\real\libtomfloat\mpf_ln(input_a input_b)
+  number.real\libtomfloat\mpf_ln(input_a input_b)
   ```
 
   <a id="worked-capi_69c7250e3bd01b34"></a>
@@ -4365,7 +4365,7 @@ ComparePrecise:
   Сверим ответ `mpf_ln` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := number\real\libtomfloat\mpf_ln(a b), matches := observed = expected
+  int: observed := number.real\libtomfloat\mpf_ln(a b), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -4389,14 +4389,14 @@ ComparePrecise:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\real\mpf_pow`](../../docs/core_catalog/bindings/number.lm2#L18300)
+- [`number.real\mpf_pow`](../../docs/core_catalog/bindings/number.lm2#L18300)
 
   с = а^б
 
   **Форма вызова [`mpf_pow`](../../docs/core_catalog/bindings/number.lm2#L18300):**
 
   ```lm2
-  number\real\libtomfloat\mpf_pow(input_a input_b input_c)
+  number.real\libtomfloat\mpf_pow(input_a input_b input_c)
   ```
 
   <details>
@@ -4416,14 +4416,14 @@ ComparePrecise:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\real\mpf_sqrt`](../../docs/core_catalog/bindings/number.lm2#L18247)
+- [`number.real\mpf_sqrt`](../../docs/core_catalog/bindings/number.lm2#L18247)
 
   б = кврт(а)
 
   **Форма вызова [`mpf_sqrt`](../../docs/core_catalog/bindings/number.lm2#L18247):**
 
   ```lm2
-  number\real\libtomfloat\mpf_sqrt(input_a input_b)
+  number.real\libtomfloat\mpf_sqrt(input_a input_b)
   ```
 
   <details>
@@ -4453,14 +4453,14 @@ ComparePrecise:
 | `radix`, `len`, `size`, `ptr` | В LibTomFloat `radix` — число битов мантиссы; `len`/`size` и `ptr` относятся к управлению памятью. |
 | `realloc_func`, `realloc_opaque` | Функция перераспределения памяти контекста и её пользовательские данные. |
 
-- [`number\real\clear_cache`](../../docs/core_catalog/bindings/number.lm2#L17392)
+- [`number.real\clear_cache`](../../docs/core_catalog/bindings/number.lm2#L17392)
 
   свободная memory, выделенная для данных cache bf
 
   **Форма вызова [`bf_clear_cache`](../../docs/core_catalog/bindings/number.lm2#L17392):**
 
   ```lm2
-  number\real\libbf\clear_cache(input_s)
+  number.real\libbf\clear_cache(input_s)
   ```
 
   **Реализация C:** [libbf.c:4203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-4203)
@@ -4473,12 +4473,12 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\context_end`](../../docs/core_catalog/bindings/number.lm2#L17397)
+- [`number.real\context_end`](../../docs/core_catalog/bindings/number.lm2#L17397)
 
   **Форма вызова [`bf_context_end`](../../docs/core_catalog/bindings/number.lm2#L17397):**
 
   ```lm2
-  number\real\libbf\context_end(input_s)
+  number.real\libbf\context_end(input_s)
   ```
 
   **Реализация C:** [libbf.c:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-197)
@@ -4491,12 +4491,12 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\context_init`](../../docs/core_catalog/bindings/number.lm2#L16161)
+- [`number.real\context_init`](../../docs/core_catalog/bindings/number.lm2#L16161)
 
   **Форма вызова [`bf_context_init`](../../docs/core_catalog/bindings/number.lm2#L16161):**
 
   ```lm2
-  number\real\libbf\context_init(input_s input_realloc_func input_realloc_opaque)
+  number.real\libbf\context_init(input_s input_realloc_func input_realloc_opaque)
   ```
 
   **Реализация C:** [libbf.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-189)
@@ -4509,12 +4509,12 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\delete`](../../docs/core_catalog/bindings/number.lm2#L17406)
+- [`number.real\delete`](../../docs/core_catalog/bindings/number.lm2#L17406)
 
   **Форма вызова [`bf_delete`](../../docs/core_catalog/bindings/number.lm2#L17406):**
 
   ```lm2
-  number\real\libbf\delete(input_r)
+  number.real\libbf\delete(input_r)
   ```
 
   **Реализация в заголовке:** [libbf.h:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-220) · [LMX adapter: number.lm2:17402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17402)
@@ -4527,12 +4527,12 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\free`](../../docs/core_catalog/bindings/number.lm2#L16133)
+- [`number.real\free`](../../docs/core_catalog/bindings/number.lm2#L16133)
 
   **Форма вызова [`bf_free`](../../docs/core_catalog/bindings/number.lm2#L16133):**
 
   ```lm2
-  number\real\libbf\free(input_s input_ptr)
+  number.real\libbf\free(input_s input_ptr)
   ```
 
   **Реализация в заголовке:** [libbf.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-211) · [LMX adapter: number.lm2:16127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16127)
@@ -4545,12 +4545,12 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\init`](../../docs/core_catalog/bindings/number.lm2#L16172)
+- [`number.real\init`](../../docs/core_catalog/bindings/number.lm2#L16172)
 
   **Форма вызова [`bf_init`](../../docs/core_catalog/bindings/number.lm2#L16172):**
 
   ```lm2
-  number\real\libbf\init(input_s input_r)
+  number.real\libbf\init(input_s input_r)
   ```
 
   **Реализация C:** [libbf.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-202)
@@ -4563,14 +4563,14 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\malloc`](../../docs/core_catalog/bindings/number.lm2#L16256)
+- [`number.real\malloc`](../../docs/core_catalog/bindings/number.lm2#L16256)
 
   'size' должно быть != 0
 
   **Форма вызова [`bf_malloc`](../../docs/core_catalog/bindings/number.lm2#L16256):**
 
   ```lm2
-  number\real\libbf\malloc(input_s input_size)
+  number.real\libbf\malloc(input_s input_size)
   ```
 
   **Реализация в заголовке:** [libbf.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-206) · [LMX adapter: number.lm2:16248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16248)
@@ -4583,12 +4583,12 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\memcpy`](../../docs/core_catalog/bindings/number.lm2#L16454)
+- [`number.real\memcpy`](../../docs/core_catalog/bindings/number.lm2#L16454)
 
   **Форма вызова [`bf_memcpy`](../../docs/core_catalog/bindings/number.lm2#L16454):**
 
   ```lm2
-  number\real\libbf\memcpy(input_r input_a)
+  number.real\libbf\memcpy(input_r input_a)
   ```
 
   **Реализация в заголовке:** [libbf.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-249) · [LMX adapter: number.lm2:16448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16448)
@@ -4601,14 +4601,14 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\move`](../../docs/core_catalog/bindings/number.lm2#L17426)
+- [`number.real\move`](../../docs/core_catalog/bindings/number.lm2#L17426)
 
   эквивалент bf_set(r, a); bf_delete(а)
 
   **Форма вызова [`bf_move`](../../docs/core_catalog/bindings/number.lm2#L17426):**
 
   ```lm2
-  number\real\libbf\move(input_r input_a)
+  number.real\libbf\move(input_r input_a)
   ```
 
   **Реализация C:** [libbf.c:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-318)
@@ -4621,12 +4621,12 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\realloc`](../../docs/core_catalog/bindings/number.lm2#L16147)
+- [`number.real\realloc`](../../docs/core_catalog/bindings/number.lm2#L16147)
 
   **Форма вызова [`bf_realloc`](../../docs/core_catalog/bindings/number.lm2#L16147):**
 
   ```lm2
-  number\real\libbf\realloc(input_s input_ptr input_size)
+  number.real\libbf\realloc(input_s input_ptr input_size)
   ```
 
   **Реализация в заголовке:** [libbf.h:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-200) · [LMX adapter: number.lm2:16138](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16138)
@@ -4639,14 +4639,14 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\resize`](../../docs/core_catalog/bindings/number.lm2#L16345)
+- [`number.real\resize`](../../docs/core_catalog/bindings/number.lm2#L16345)
 
   верните 0, если OK, -1 если ошибка распределения
 
   **Форма вызова [`bf_resize`](../../docs/core_catalog/bindings/number.lm2#L16345):**
 
   ```lm2
-  number\real\libbf\resize(input_r input_len)
+  number.real\libbf\resize(input_r input_len)
   ```
 
   <a id="worked-capi_0817dbcfc406c738"></a>
@@ -4655,7 +4655,7 @@ ComparePrecise:
   Сверим ответ `resize` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := number\real\libbf\resize(r len), matches := observed = expected
+  int: observed := number.real\libbf\resize(r len), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -4670,12 +4670,12 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\bfdec_delete`](../../docs/core_catalog/bindings/number.lm2#L17435)
+- [`number.real\bfdec_delete`](../../docs/core_catalog/bindings/number.lm2#L17435)
 
   **Форма вызова [`bfdec_delete`](../../docs/core_catalog/bindings/number.lm2#L17435):**
 
   ```lm2
-  number\real\libbf\bfdec_delete(input_r)
+  number.real\libbf\bfdec_delete(input_r)
   ```
 
   **Реализация в заголовке:** [libbf.h:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-422) · [LMX adapter: number.lm2:17431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17431)
@@ -4688,14 +4688,14 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\bfdec_init`](../../docs/core_catalog/bindings/number.lm2#L16184)
+- [`number.real\bfdec_init`](../../docs/core_catalog/bindings/number.lm2#L16184)
 
   десятичная с плавающей запятой
 
   **Форма вызова [`bfdec_init`](../../docs/core_catalog/bindings/number.lm2#L16184):**
 
   ```lm2
-  number\real\libbf\bfdec_init(input_s input_r)
+  number.real\libbf\bfdec_init(input_s input_r)
   ```
 
   **Реализация в заголовке:** [libbf.h:418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-418) · [LMX adapter: number.lm2:16177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16177)
@@ -4708,12 +4708,12 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\bfdec_memcpy`](../../docs/core_catalog/bindings/number.lm2#L16958)
+- [`number.real\bfdec_memcpy`](../../docs/core_catalog/bindings/number.lm2#L16958)
 
   **Форма вызова [`bfdec_memcpy`](../../docs/core_catalog/bindings/number.lm2#L16958):**
 
   ```lm2
-  number\real\libbf\bfdec_memcpy(input_r input_a)
+  number.real\libbf\bfdec_memcpy(input_r input_a)
   ```
 
   **Реализация в заголовке:** [libbf.h:447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-447) · [LMX adapter: number.lm2:16952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16952)
@@ -4726,12 +4726,12 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\bfdec_move`](../../docs/core_catalog/bindings/number.lm2#L17454)
+- [`number.real\bfdec_move`](../../docs/core_catalog/bindings/number.lm2#L17454)
 
   **Форма вызова [`bfdec_move`](../../docs/core_catalog/bindings/number.lm2#L17454):**
 
   ```lm2
-  number\real\libbf\bfdec_move(input_r input_a)
+  number.real\libbf\bfdec_move(input_r input_a)
   ```
 
   **Реализация в заголовке:** [libbf.h:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-471) · [LMX adapter: number.lm2:17449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17449)
@@ -4744,12 +4744,12 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\bfdec_resize`](../../docs/core_catalog/bindings/number.lm2#L16869)
+- [`number.real\bfdec_resize`](../../docs/core_catalog/bindings/number.lm2#L16869)
 
   **Форма вызова [`bfdec_resize`](../../docs/core_catalog/bindings/number.lm2#L16869):**
 
   ```lm2
-  number\real\libbf\bfdec_resize(input_r input_len)
+  number.real\libbf\bfdec_resize(input_r input_len)
   ```
 
   **Реализация в заголовке:** [libbf.h:531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-531) · [LMX adapter: number.lm2:16862](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16862)
@@ -4762,14 +4762,14 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\mpf_clear`](../../docs/core_catalog/bindings/number.lm2#L18124)
+- [`number.real\mpf_clear`](../../docs/core_catalog/bindings/number.lm2#L18124)
 
   LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
   **Форма вызова [`mpf_clear`](../../docs/core_catalog/bindings/number.lm2#L18124):**
 
   ```lm2
-  number\real\libtomfloat\mpf_clear(input_a)
+  number.real\libtomfloat\mpf_clear(input_a)
   ```
 
   <details>
@@ -4795,7 +4795,7 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\mpf_clear_multi`](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_2f1b4a09677d8ef8)
+- [`number.real\mpf_clear_multi`](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_2f1b4a09677d8ef8)
 
   **Форма вызова `mpf_clear_multi`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -4809,14 +4809,14 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\mpf_copy`](../../docs/core_catalog/bindings/number.lm2#L18319)
+- [`number.real\mpf_copy`](../../docs/core_catalog/bindings/number.lm2#L18319)
 
   LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
   **Форма вызова [`mpf_copy`](../../docs/core_catalog/bindings/number.lm2#L18319):**
 
   ```lm2
-  number\real\libtomfloat\mpf_copy(input_src input_dest)
+  number.real\libtomfloat\mpf_copy(input_src input_dest)
   ```
 
   <details>
@@ -4842,14 +4842,14 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\mpf_exch`](../../docs/core_catalog/bindings/number.lm2#L18264)
+- [`number.real\mpf_exch`](../../docs/core_catalog/bindings/number.lm2#L18264)
 
   LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
   **Форма вызова [`mpf_exch`](../../docs/core_catalog/bindings/number.lm2#L18264):**
 
   ```lm2
-  number\real\libtomfloat\mpf_exch(input_a input_b)
+  number.real\libtomfloat\mpf_exch(input_a input_b)
   ```
 
   <details>
@@ -4875,14 +4875,14 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\mpf_init`](../../docs/core_catalog/bindings/number.lm2#L17928)
+- [`number.real\mpf_init`](../../docs/core_catalog/bindings/number.lm2#L17928)
 
   инициализаторы
 
   **Форма вызова [`mpf_init`](../../docs/core_catalog/bindings/number.lm2#L17928):**
 
   ```lm2
-  number\real\libtomfloat\mpf_init(input_a input_radix)
+  number.real\libtomfloat\mpf_init(input_a input_radix)
   ```
 
   <details>
@@ -4910,14 +4910,14 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\mpf_init_copy`](../../docs/core_catalog/bindings/number.lm2#L18191)
+- [`number.real\mpf_init_copy`](../../docs/core_catalog/bindings/number.lm2#L18191)
 
   LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
   **Форма вызова [`mpf_init_copy`](../../docs/core_catalog/bindings/number.lm2#L18191):**
 
   ```lm2
-  number\real\libtomfloat\mpf_init_copy(input_a input_b)
+  number.real\libtomfloat\mpf_init_copy(input_a input_b)
   ```
 
   <details>
@@ -4943,7 +4943,7 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\mpf_init_multi`](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_b27014a0c9682c7b)
+- [`number.real\mpf_init_multi`](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_b27014a0c9682c7b)
 
   **Форма вызова `mpf_init_multi`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -4957,14 +4957,14 @@ ComparePrecise:
 
   [По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
-- [`number\real\mpf_iterations`](../../docs/core_catalog/bindings/number.lm2#L18109)
+- [`number.real\mpf_iterations`](../../docs/core_catalog/bindings/number.lm2#L18109)
 
   LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
   **Форма вызова [`mpf_iterations`](../../docs/core_catalog/bindings/number.lm2#L18109):**
 
   ```lm2
-  number\real\libtomfloat\mpf_iterations(input_a)
+  number.real\libtomfloat\mpf_iterations(input_a)
   ```
 
   <details>

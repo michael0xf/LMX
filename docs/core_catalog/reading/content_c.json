@@ -1067,7 +1067,7 @@
             "ru": "player — уже открытый PL_MPEG decoder с доступным заголовком video; его создание и проверка результата остаются в окружающем коде. Этот фрагмент вычисляет период постоянного frame rate.",
             "en": "player is an already opened PL_MPEG decoder with an available video header; creation and result checks belong to the surrounding code. This fragment computes the period of a constant frame rate."
           },
-          "code": "fps :double video\\pl_mpeg\\plm_get_framerate(player)\nif: fps > 0\n    framePeriod :double 1.0 / fps",
+          "code": "fps :double video.pl_mpeg\\plm_get_framerate(player)\nif: fps > 0\n    framePeriod :double 1.0 / fps",
           "explanation": {
             "ru": "При fps = 25 получаем framePeriod = 0.04 секунды. Проверка защищает деление от нуля; она не измеряет скорость decoder и не заменяет PTS у video с переменным темпом.",
             "en": "At fps = 25, framePeriod is 0.04 seconds. The check prevents division by zero; it does not measure decoder speed or replace PTS for variable frame rate video."
@@ -1098,7 +1098,7 @@
             "ru": "В полном примере frame имеет размер 2 × 2: luma = [16 235 16 235], cb = [128], cr = [128]. Все три planes — отдельные области samples — уже подключены, rgb содержит место для 12 bytes. Ниже только вызов conversion.",
             "en": "In the full example, frame is 2 × 2: luma = [16 235 16 235], cb = [128], cr = [128]. The three planes, separate sample regions, are already connected, and rgb has space for 12 bytes. Only the conversion call is shown below."
           },
-          "code": "stride :int 2 * 3\nvideo\\pl_mpeg\\plm_frame_to_rgb(@frame @rgb[0] stride)",
+          "code": "stride :int 2 * 3\nvideo.pl_mpeg\\plm_frame_to_rgb(@frame @rgb[0] stride)",
           "explanation": {
             "ru": "Два pixels по три bytes дают stride = 6. У соседней строки другой адрес, но такой же порядок R, G, B. Исходный пример проверяет все компоненты: чёрный равен 0, почти белый — 254 из-за целочисленной conversion.",
             "en": "Two pixels at three bytes each give stride = 6. The next row starts at another address with the same R, G, B order. The source example checks every component: black is 0 and near-white is 254 because of the integer conversion."
@@ -1130,10 +1130,10 @@
             "en": "Recognize WebM by DocType"
           },
           "lead": {
-            "ru": "Самодостаточный header из каталожного примера содержит EBML ID и DocType webm. Здесь видно, почему четырёх начальных bytes недостаточно. Фрагмент предполагает подключённый video.lm2.",
-            "en": "The self-contained header from the catalog example includes the EBML ID and DocType webm. It shows why the first four bytes alone are insufficient. The fragment assumes video.lm2 is included."
+            "ru": "Небольшой самодостаточный header из примера каталога содержит EBML ID и DocType webm. Он показывает, почему первых четырёх bytes недостаточно. В окружающем коде пакет подключён через `import: video.*`.",
+            "en": "The self-contained header from the catalog example includes the EBML ID and DocType webm. It shows why the first four bytes alone are insufficient. The surrounding code imports the package with `import: video.*`."
           },
-          "code": "header :[]uchar [0x1a 0x45 0xdf 0xa3 0x87 0x42 0x82 0x84 119 101 98 109]\nfull :int video\\nestegg\\nestegg_sniff_webm(@header[0] 12)\nprefix :int video\\nestegg\\nestegg_sniff_webm(@header[0] 4)",
+          "code": "header :[]uchar [0x1a 0x45 0xdf 0xa3 0x87 0x42 0x82 0x84 119 101 98 109]\nfull :int video.nestegg\\nestegg_sniff_webm(@header[0] 12)\nprefix :int video.nestegg\\nestegg_sniff_webm(@header[0] 4)",
           "explanation": {
             "ru": "Исходный тест ожидает full = 1 и prefix = 0. Это ответ распознавателя заголовка: он ничего не утверждает о числе tracks, длительности, codec или возможности восстановить frame из остального файла.",
             "en": "The source test expects full = 1 and prefix = 0. This is a header recognizer result: it says nothing about track count, duration, codec or whether the rest of the file yields a decoded frame."

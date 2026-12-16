@@ -36,8 +36,8 @@ C99Help_base_zlib:
     ---
     Fixture:
         entry :[]char "capi_c96172ff21b7735e"
-        adapter :[]char "archive\\zlib\\compressBound"
-        call :[]char "archive\\zlib\\compressBound"
+        adapter :[]char "archive.zlib\\compressBound"
+        call :[]char "archive.zlib\\compressBound"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "sourceLen"
@@ -46,10 +46,10 @@ C99Help_base_zlib:
     ---
     Examples:
         usage:
-            sourceLen :archive\zlib\uLong
-            return: archive\zlib\uLong
+            sourceLen :archive.zlib\uLong
+            return: archive.zlib\uLong
             run:
-                return: archive\zlib\compressBound(sourceLen)
+                return: archive.zlib\compressBound(sourceLen)
     ---
     Tests:
         file :[]char "base_zlib.help.lm2"
@@ -59,10 +59,10 @@ C99Help_base_zlib:
         result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         oracle :[]char "Compute the conservative output capacity for 100 source bytes."
         behavior:
-            sourceLen :archive\zlib\uLong
+            sourceLen :archive.zlib\uLong
             return: int
             check:
-                archive\zlib\uLong:
+                archive.zlib\uLong:
                     input00_00 := sourceLen
                     actual00 := C99Help_base_zlib\Examples\usage\run(input00_00)
                 if: actual00 != (113)

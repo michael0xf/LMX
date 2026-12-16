@@ -9,10 +9,10 @@
 
 ```lm2
 MonoSource:
-    const: recording :@audio\cute_sound\cs_audio_source_t
+    const: recording :@audio.cute_sound\cs_audio_source_t
     return: int
     run:
-        channels :int audio\cute_sound\cs_get_channel_count(recording)
+        channels :int audio.cute_sound\cs_get_channel_count(recording)
         return: channels = 1
 ```
 
@@ -58,10 +58,10 @@ const char * cs_error_as_string ( cs_error_t error )
 **Форма вызова [`cs_error_as_string`](../audio.lm2#L903):**
 
 ```lm2
-audio\cute_sound\cs_error_as_string(input_error)
+audio.cute_sound\cs_error_as_string(input_error)
 ```
 
-**Реализация в заголовке:** [cute_sound.h:833](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-833) · [Адаптер LMX: audio.lm2:898](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-898)
+**Реализация в заголовке:** [cute_sound.h:833](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-833) · [LMX adapter: audio.lm2:898](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-898)
 
 Источник: [cute_sound.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-196) · [LMX adapter: audio.lm2:898](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-898)
 
@@ -86,7 +86,7 @@ void cs_free_audio_source ( cs_audio_source_t * audio )
 **Форма вызова [`cs_free_audio_source`](../audio.lm2#L1327):**
 
 ```lm2
-audio\cute_sound\cs_free_audio_source(input_audio)
+audio.cute_sound\cs_free_audio_source(input_audio)
 ```
 
 <a id="worked-capi_03bdf989d069450c"></a>
@@ -96,13 +96,13 @@ audio\cute_sound\cs_free_audio_source(input_audio)
 
 ```lm2
 if: ownsSource
-    audio\cute_sound\cs_free_audio_source(soundSource)
+    audio.cute_sound\cs_free_audio_source(soundSource)
     ownsSource := 0
 ```
 
 После первого вызова сцена больше не владеет источником. Если звук ещё воспроизводится, библиотека откладывает освобождение памяти.
 
-**Реализация в заголовке:** [cute_sound.h:1712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-1712) · [Адаптер LMX: audio.lm2:1323](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1323)
+**Реализация в заголовке:** [cute_sound.h:1712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-1712) · [LMX adapter: audio.lm2:1323](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1323)
 
 Источник: [cute_sound.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-241) · [LMX adapter: audio.lm2:1323](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1323)
 
@@ -129,10 +129,10 @@ int cs_get_channel_count ( const cs_audio_source_t * audio )
 **Форма вызова [`cs_get_channel_count`](../audio.lm2#L1306):**
 
 ```lm2
-audio\cute_sound\cs_get_channel_count(input_audio)
+audio.cute_sound\cs_get_channel_count(input_audio)
 ```
 
-**Реализация в заголовке:** [cute_sound.h:1748](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-1748) · [Адаптер LMX: audio.lm2:1300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1300)
+**Реализация в заголовке:** [cute_sound.h:1748](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-1748) · [LMX adapter: audio.lm2:1300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1300)
 
 Источник: [cute_sound.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-272) · [LMX adapter: audio.lm2:1300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1300)
 
@@ -233,10 +233,10 @@ int cs_get_sample_count ( const cs_audio_source_t * audio )
 **Форма вызова [`cs_get_sample_count`](../audio.lm2#L1312):**
 
 ```lm2
-audio\cute_sound\cs_get_sample_count(input_audio)
+audio.cute_sound\cs_get_sample_count(input_audio)
 ```
 
-**Реализация в заголовке:** [cute_sound.h:1743](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-1743) · [Адаптер LMX: audio.lm2:1300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1300)
+**Реализация в заголовке:** [cute_sound.h:1743](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-1743) · [LMX adapter: audio.lm2:1300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1300)
 
 Источник: [cute_sound.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-271) · [LMX adapter: audio.lm2:1300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1300)
 
@@ -263,10 +263,10 @@ int cs_get_sample_rate ( const cs_audio_source_t * audio )
 **Форма вызова [`cs_get_sample_rate`](../audio.lm2#L1318):**
 
 ```lm2
-audio\cute_sound\cs_get_sample_rate(input_audio)
+audio.cute_sound\cs_get_sample_rate(input_audio)
 ```
 
-**Реализация в заголовке:** [cute_sound.h:1738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-1738) · [Адаптер LMX: audio.lm2:1300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1300)
+**Реализация в заголовке:** [cute_sound.h:1738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-1738) · [LMX adapter: audio.lm2:1300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1300)
 
 Источник: [cute_sound.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-270) · [LMX adapter: audio.lm2:1300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1300)
 
@@ -296,7 +296,7 @@ cs_error_t cs_init ( unsigned play_frequency_in_Hz , void * user_allocator_conte
 **Форма вызова [`cs_init`](../audio.lm2#L1253):**
 
 ```lm2
-audio\cute_sound\cs_init(input_play_frequency_in_Hz input_user_allocator_context)
+audio.cute_sound\cs_init(input_play_frequency_in_Hz input_user_allocator_context)
 ```
 
 <a id="worked-capi_4f9d26ab9acf7975"></a>
@@ -308,14 +308,14 @@ audio\cute_sound\cs_init(input_play_frequency_in_Hz input_user_allocator_context
 ReadCsInit:
     play_frequency_in_Hz :uint
     user_allocator_context :@
-    return: audio\cute_sound\cs_error_t
+    return: audio.cute_sound\cs_error_t
     run:
-        return: audio\cute_sound\cs_init(play_frequency_in_Hz user_allocator_context)
+        return: audio.cute_sound\cs_init(play_frequency_in_Hz user_allocator_context)
 ```
 
 При вызове `run` получим значение типа `cs_error_t`. Его можно передать следующему методу с таким же типом входа.
 
-**Реализация в заголовке:** [cute_sound.h:996](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-996) · [Адаптер LMX: audio.lm2:1245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1245)
+**Реализация в заголовке:** [cute_sound.h:996](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-996) · [LMX adapter: audio.lm2:1245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1245)
 
 Источник: [cute_sound.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-201) · [LMX adapter: audio.lm2:1245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1245) · [cute_sound.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-204) · [LMX adapter: audio.lm2:1245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1245)
 
@@ -345,7 +345,7 @@ cs_audio_source_t * cs_load_ogg ( const char * path , cs_error_t * err )
 **Форма вызова [`cs_load_ogg`](../audio.lm2#L1042):**
 
 ```lm2
-audio\cute_sound\cs_load_ogg(input_path input_err)
+audio.cute_sound\cs_load_ogg(input_path input_err)
 ```
 
 <a id="worked-capi_4ad2585d388c7fbc"></a>
@@ -354,13 +354,13 @@ audio\cute_sound\cs_load_ogg(input_path input_err)
 Сохраним адрес, возвращённый `cs_load_ogg`, и проверим его перед обращением к данным.
 
 ```lm2
-address :@audio\cute_sound\cs_audio_source_t audio\cute_sound\cs_load_ogg(path err)
+address :@audio.cute_sound\cs_audio_source_t audio.cute_sound\cs_load_ogg(path err)
 hasAddress :int (address != 0)
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
-**Реализация в заголовке:** [cute_sound.h:1872](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-1872) · [Адаптер LMX: audio.lm2:1034](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1034)
+**Реализация в заголовке:** [cute_sound.h:1872](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-1872) · [LMX adapter: audio.lm2:1034](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1034)
 
 Источник: [cute_sound.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-243) · [LMX adapter: audio.lm2:1034](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1034) · [cute_sound.h:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-247) · [LMX adapter: audio.lm2:1034](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1034)
 
@@ -390,10 +390,10 @@ cs_audio_source_t * cs_load_ogg_rw ( SDL_RWops * rw , cs_error_t * err )
 **Форма вызова [`cs_load_ogg_rw`](../audio.lm2#L1193):**
 
 ```lm2
-audio\cute_sound\cs_load_ogg_rw(input_rw input_err)
+audio.cute_sound\cs_load_ogg_rw(input_rw input_err)
 ```
 
-**Реализация в заголовке:** [cute_sound.h:1884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-1884) · [Адаптер LMX: audio.lm2:1185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1185)
+**Реализация в заголовке:** [cute_sound.h:1884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-1884) · [LMX adapter: audio.lm2:1185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1185)
 
 Источник: [cute_sound.h:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-260) · [LMX adapter: audio.lm2:1185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1185) · [cute_sound.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-261) · [LMX adapter: audio.lm2:1185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1185)
 
@@ -423,7 +423,7 @@ cs_audio_source_t * cs_load_wav ( const char * path , cs_error_t * err )
 **Форма вызова [`cs_load_wav`](../audio.lm2#L1049):**
 
 ```lm2
-audio\cute_sound\cs_load_wav(input_path input_err)
+audio.cute_sound\cs_load_wav(input_path input_err)
 ```
 
 <details>
@@ -441,7 +441,7 @@ audio\cute_sound\cs_load_wav(input_path input_err)
 
 </details>
 
-**Реализация в заголовке:** [cute_sound.h:1573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-1573) · [Адаптер LMX: audio.lm2:1034](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1034)
+**Реализация в заголовке:** [cute_sound.h:1573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-1573) · [LMX adapter: audio.lm2:1034](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1034)
 
 Источник: [cute_sound.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-226) · [LMX adapter: audio.lm2:1034](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1034) · [cute_sound.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-239) · [LMX adapter: audio.lm2:1034](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1034)
 
@@ -471,10 +471,10 @@ cs_audio_source_t * cs_load_wav_rw ( SDL_RWops * context , cs_error_t * err )
 **Форма вызова [`cs_load_wav_rw`](../audio.lm2#L1181):**
 
 ```lm2
-audio\cute_sound\cs_load_wav_rw(input_context input_err)
+audio.cute_sound\cs_load_wav_rw(input_context input_err)
 ```
 
-**Реализация в заголовке:** [cute_sound.h:1783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-1783) · [Адаптер LMX: audio.lm2:1173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1173)
+**Реализация в заголовке:** [cute_sound.h:1783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-1783) · [LMX adapter: audio.lm2:1173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1173)
 
 Источник: [cute_sound.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-255) · [LMX adapter: audio.lm2:1173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1173) · [cute_sound.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-256) · [LMX adapter: audio.lm2:1173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1173)
 
@@ -500,10 +500,10 @@ void cs_music_crossfade ( cs_audio_source_t * audio , float cross_fade_time )
 **Форма вызова [`cs_music_crossfade`](../audio.lm2#L1218):**
 
 ```lm2
-audio\cute_sound\cs_music_crossfade(input_audio input_cross_fade_time)
+audio.cute_sound\cs_music_crossfade(input_audio input_cross_fade_time)
 ```
 
-**Реализация в заголовке:** [cute_sound.h:2170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2170) · [Адаптер LMX: audio.lm2:1211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1211)
+**Реализация в заголовке:** [cute_sound.h:2170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2170) · [LMX adapter: audio.lm2:1211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1211)
 
 Источник: [cute_sound.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-285) · [LMX adapter: audio.lm2:1211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1211)
 
@@ -575,10 +575,10 @@ void cs_music_play ( cs_audio_source_t * audio , float fade_in_time )
 **Форма вызова [`cs_music_play`](../audio.lm2#L1228):**
 
 ```lm2
-audio\cute_sound\cs_music_play(input_audio input_fade_in_time)
+audio.cute_sound\cs_music_play(input_audio input_fade_in_time)
 ```
 
-**Реализация в заголовке:** [cute_sound.h:1965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-1965) · [Адаптер LMX: audio.lm2:1222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1222)
+**Реализация в заголовке:** [cute_sound.h:1965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-1965) · [LMX adapter: audio.lm2:1222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1222)
 
 Источник: [cute_sound.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-277) · [LMX adapter: audio.lm2:1222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1222)
 
@@ -625,10 +625,10 @@ void cs_music_set_loop ( bool true_to_loop )
 **Форма вызова [`cs_music_set_loop`](../audio.lm2#L1270):**
 
 ```lm2
-audio\cute_sound\cs_music_set_loop(input_true_to_loop)
+audio.cute_sound\cs_music_set_loop(input_true_to_loop)
 ```
 
-**Реализация в заголовке:** [cute_sound.h:2068](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2068) · [Адаптер LMX: audio.lm2:1266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1266)
+**Реализация в заголовке:** [cute_sound.h:2068](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2068) · [LMX adapter: audio.lm2:1266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1266)
 
 Источник: [cute_sound.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-283) · [LMX adapter: audio.lm2:1266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1266)
 
@@ -653,10 +653,10 @@ void cs_music_set_pitch ( float pitch )
 **Форма вызова [`cs_music_set_pitch`](../audio.lm2#L1011):**
 
 ```lm2
-audio\cute_sound\cs_music_set_pitch(input_pitch)
+audio.cute_sound\cs_music_set_pitch(input_pitch)
 ```
 
-**Реализация в заголовке:** [cute_sound.h:2061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2061) · [Адаптер LMX: audio.lm2:1007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1007)
+**Реализация в заголовке:** [cute_sound.h:2061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2061) · [LMX adapter: audio.lm2:1007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1007)
 
 Источник: [cute_sound.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-282) · [LMX adapter: audio.lm2:1007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1007)
 
@@ -683,10 +683,10 @@ cs_error_t cs_music_set_time ( double time_in_seconds )
 **Форма вызова [`cs_music_set_time`](../audio.lm2#L977):**
 
 ```lm2
-audio\cute_sound\cs_music_set_time(input_time_in_seconds)
+audio.cute_sound\cs_music_set_time(input_time_in_seconds)
 ```
 
-**Реализация в заголовке:** [cute_sound.h:2247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2247) · [Адаптер LMX: audio.lm2:972](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-972)
+**Реализация в заголовке:** [cute_sound.h:2247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2247) · [LMX adapter: audio.lm2:972](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-972)
 
 Источник: [cute_sound.h:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-287) · [LMX adapter: audio.lm2:972](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-972)
 
@@ -711,10 +711,10 @@ void cs_music_set_volume ( float volume_0_to_1 )
 **Форма вызова [`cs_music_set_volume`](../audio.lm2#L1019):**
 
 ```lm2
-audio\cute_sound\cs_music_set_volume(input_volume_0_to_1)
+audio.cute_sound\cs_music_set_volume(input_volume_0_to_1)
 ```
 
-**Реализация в заголовке:** [cute_sound.h:2053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2053) · [Адаптер LMX: audio.lm2:1015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1015)
+**Реализация в заголовке:** [cute_sound.h:2053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2053) · [LMX adapter: audio.lm2:1015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1015)
 
 Источник: [cute_sound.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-281) · [LMX adapter: audio.lm2:1015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1015)
 
@@ -739,10 +739,10 @@ void cs_music_stop ( float fade_out_time )
 **Форма вызова [`cs_music_stop`](../audio.lm2#L995):**
 
 ```lm2
-audio\cute_sound\cs_music_stop(input_fade_out_time)
+audio.cute_sound\cs_music_stop(input_fade_out_time)
 ```
 
-**Реализация в заголовке:** [cute_sound.h:1985](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-1985) · [Адаптер LMX: audio.lm2:991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-991)
+**Реализация в заголовке:** [cute_sound.h:1985](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-1985) · [LMX adapter: audio.lm2:991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-991)
 
 Источник: [cute_sound.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-278) · [LMX adapter: audio.lm2:991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-991)
 
@@ -769,10 +769,10 @@ void cs_music_switch_to ( cs_audio_source_t * audio , float fade_out_time , floa
 **Форма вызова [`cs_music_switch_to`](../audio.lm2#L1240):**
 
 ```lm2
-audio\cute_sound\cs_music_switch_to(input_audio input_fade_out_time input_fade_in_time)
+audio.cute_sound\cs_music_switch_to(input_audio input_fade_out_time input_fade_in_time)
 ```
 
-**Реализация в заголовке:** [cute_sound.h:2093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2093) · [Адаптер LMX: audio.lm2:1233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1233)
+**Реализация в заголовке:** [cute_sound.h:2093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2093) · [LMX adapter: audio.lm2:1233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1233)
 
 Источник: [cute_sound.h:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-284) · [LMX adapter: audio.lm2:1233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1233)
 
@@ -800,10 +800,10 @@ void cs_on_music_finished_callback ( void ( * on_finish ) ( void * ) , void * ud
 **Форма вызова [`cs_on_music_finished_callback`](../audio.lm2#L1084):**
 
 ```lm2
-audio\cute_sound\cs_on_music_finished_callback(input_on_finish input_udata)
+audio.cute_sound\cs_on_music_finished_callback(input_on_finish input_udata)
 ```
 
-**Реализация в заголовке:** [cute_sound.h:2289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2289) · [Адаптер LMX: audio.lm2:1076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1076)
+**Реализация в заголовке:** [cute_sound.h:2289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2289) · [LMX adapter: audio.lm2:1076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1076)
 
 Источник: [cute_sound.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-316) · [LMX adapter: audio.lm2:1076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1076) · [cute_sound.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-321) · [LMX adapter: audio.lm2:1076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1076)
 
@@ -831,10 +831,10 @@ void cs_on_sound_finished_callback ( void ( * on_finish ) ( cs_playing_sound_t ,
 **Форма вызова [`cs_on_sound_finished_callback`](../audio.lm2#L1098):**
 
 ```lm2
-audio\cute_sound\cs_on_sound_finished_callback(input_on_finish input_udata)
+audio.cute_sound\cs_on_sound_finished_callback(input_on_finish input_udata)
 ```
 
-**Реализация в заголовке:** [cute_sound.h:2283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2283) · [Адаптер LMX: audio.lm2:1089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1089)
+**Реализация в заголовке:** [cute_sound.h:2283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2283) · [LMX adapter: audio.lm2:1089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1089)
 
 Источник: [cute_sound.h:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-309) · [LMX adapter: audio.lm2:1089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1089) · [cute_sound.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-314) · [LMX adapter: audio.lm2:1089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1089)
 
@@ -862,10 +862,10 @@ cs_playing_sound_t cs_play_sound ( cs_audio_source_t * audio , cs_sound_params_t
 **Форма вызова [`cs_play_sound`](../audio.lm2#L1206):**
 
 ```lm2
-audio\cute_sound\cs_play_sound(input_audio input_params)
+audio.cute_sound\cs_play_sound(input_audio input_params)
 ```
 
-**Реализация в заголовке:** [cute_sound.h:2276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2276) · [Адаптер LMX: audio.lm2:1198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1198)
+**Реализация в заголовке:** [cute_sound.h:2276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2276) · [LMX adapter: audio.lm2:1198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1198)
 
 Источник: [cute_sound.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-307) · [LMX adapter: audio.lm2:1198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1198)
 
@@ -896,10 +896,10 @@ cs_audio_source_t * cs_read_mem_ogg ( const void * memory , size_t size , cs_err
 **Форма вызова [`cs_read_mem_ogg`](../audio.lm2#L1064):**
 
 ```lm2
-audio\cute_sound\cs_read_mem_ogg(input_memory input_size input_err)
+audio.cute_sound\cs_read_mem_ogg(input_memory input_size input_err)
 ```
 
-**Реализация в заголовке:** [cute_sound.h:1799](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-1799) · [Адаптер LMX: audio.lm2:1054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1054)
+**Реализация в заголовке:** [cute_sound.h:1799](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-1799) · [LMX adapter: audio.lm2:1054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1054)
 
 Источник: [cute_sound.h:1795](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-1795) · [LMX adapter: audio.lm2:1054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1054) · [cute_sound.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-248) · [LMX adapter: audio.lm2:1054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1054)
 
@@ -928,10 +928,10 @@ cs_audio_source_t * cs_read_mem_wav ( const void * memory , size_t size , cs_err
 **Форма вызова [`cs_read_mem_wav`](../audio.lm2#L1071):**
 
 ```lm2
-audio\cute_sound\cs_read_mem_wav(input_memory input_size input_err)
+audio.cute_sound\cs_read_mem_wav(input_memory input_size input_err)
 ```
 
-**Реализация в заголовке:** [cute_sound.h:1592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-1592) · [Адаптер LMX: audio.lm2:1054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1054)
+**Реализация в заголовке:** [cute_sound.h:1592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-1592) · [LMX adapter: audio.lm2:1054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1054)
 
 Источник: [cute_sound.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-240) · [LMX adapter: audio.lm2:1054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1054)
 
@@ -951,13 +951,13 @@ include: "fixtures/more_systems_media.lm3"
 MoreSystemsCuteSoundWav:
     return: int
     run:
-        error :audio\cute_sound\cs_error_t
-        source :@audio\cute_sound\cs_audio_source_t audio\cute_sound\cs_read_mem_wav(@(SystemsFixtures\wav[0]) length(SystemsFixtures\wav) @error)
+        error :audio.cute_sound\cs_error_t
+        source :@audio.cute_sound\cs_audio_source_t audio.cute_sound\cs_read_mem_wav(@(SystemsFixtures\wav[0]) length(SystemsFixtures\wav) @error)
         Standard\assert(source != 0 && error = CuteSoundNative\CUTE_SOUND_ERROR_NONE())
-        Standard\assert(audio\cute_sound\cs_get_sample_rate(source) = 8000 && audio\cute_sound\cs_get_channel_count(source) = 1)
-        Standard\assert(audio\cute_sound\cs_get_sample_count(source) = 4)
-        audio\cute_sound\cs_free_audio_source(source)
-        Standard\assert(audio\cute_sound\cs_read_mem_wav(@(SystemsFixtures\wav[0]) 8 @error) = 0)
+        Standard\assert(audio.cute_sound\cs_get_sample_rate(source) = 8000 && audio.cute_sound\cs_get_channel_count(source) = 1)
+        Standard\assert(audio.cute_sound\cs_get_sample_count(source) = 4)
+        audio.cute_sound\cs_free_audio_source(source)
+        Standard\assert(audio.cute_sound\cs_read_mem_wav(@(SystemsFixtures\wav[0]) 8 @error) = 0)
         Standard\assert(error = CuteSoundNative\CUTE_SOUND_ERROR_THE_FILE_IS_NOT_A_WAV_FILE())
         Standard\puts("cute_sound source: 8000 Hz, mono, 4 samples")
         return: 0
@@ -986,10 +986,10 @@ void cs_set_context_ptr ( void * ctx )
 **Форма вызова [`cs_set_context_ptr`](../audio.lm2#L1287):**
 
 ```lm2
-audio\cute_sound\cs_set_context_ptr(input_ctx)
+audio.cute_sound\cs_set_context_ptr(input_ctx)
 ```
 
-**Реализация в заголовке:** [cute_sound.h:1511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-1511) · [Адаптер LMX: audio.lm2:1283](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1283)
+**Реализация в заголовке:** [cute_sound.h:1511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-1511) · [LMX adapter: audio.lm2:1283](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1283)
 
 Источник: [cute_sound.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-219) · [LMX adapter: audio.lm2:1283](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1283)
 
@@ -1014,10 +1014,10 @@ void cs_set_global_context ( void * context )
 **Форма вызова [`cs_set_global_context`](../audio.lm2#L1279):**
 
 ```lm2
-audio\cute_sound\cs_set_global_context(input_context)
+audio.cute_sound\cs_set_global_context(input_context)
 ```
 
-**Реализация в заголовке:** [cute_sound.h:2423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2423) · [Адаптер LMX: audio.lm2:1275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1275)
+**Реализация в заголовке:** [cute_sound.h:2423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2423) · [LMX adapter: audio.lm2:1275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1275)
 
 Источник: [cute_sound.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-345) · [LMX adapter: audio.lm2:1275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1275)
 
@@ -1042,7 +1042,7 @@ void cs_set_global_pan ( float pan_0_to_1 )
 **Форма вызова [`cs_set_global_pan`](../audio.lm2#L1003):**
 
 ```lm2
-audio\cute_sound\cs_set_global_pan(input_pan_0_to_1)
+audio.cute_sound\cs_set_global_pan(input_pan_0_to_1)
 ```
 
 <a id="worked-capi_b76b4c8473298edc"></a>
@@ -1052,12 +1052,12 @@ audio\cute_sound\cs_set_global_pan(input_pan_0_to_1)
 
 ```lm2
 float: left := 0.0, right := 1.0
-audio\cute_sound\cs_set_global_pan((left + right) / 2.0)
+audio.cute_sound\cs_set_global_pan((left + right) / 2.0)
 ```
 
 Положение 0,5 находится посередине между левым и правым краем.
 
-**Реализация в заголовке:** [cute_sound.h:1160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-1160) · [Адаптер LMX: audio.lm2:999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-999)
+**Реализация в заголовке:** [cute_sound.h:1160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-1160) · [LMX adapter: audio.lm2:999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-999)
 
 Источник: [cute_sound.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-212) · [LMX adapter: audio.lm2:999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-999)
 
@@ -1082,10 +1082,10 @@ void cs_set_global_pause ( bool true_for_paused )
 **Форма вызова [`cs_set_global_pause`](../audio.lm2#L1262):**
 
 ```lm2
-audio\cute_sound\cs_set_global_pause(input_true_for_paused)
+audio.cute_sound\cs_set_global_pause(input_true_for_paused)
 ```
 
-**Реализация в заголовке:** [cute_sound.h:1167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-1167) · [Адаптер LMX: audio.lm2:1258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1258)
+**Реализация в заголовке:** [cute_sound.h:1167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-1167) · [LMX adapter: audio.lm2:1258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1258)
 
 Источник: [cute_sound.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-213) · [LMX adapter: audio.lm2:1258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1258)
 
@@ -1110,10 +1110,10 @@ void cs_set_global_user_allocator_context ( void * user_allocator_context )
 **Форма вызова [`cs_set_global_user_allocator_context`](../audio.lm2#L1295):**
 
 ```lm2
-audio\cute_sound\cs_set_global_user_allocator_context(input_user_allocator_context)
+audio.cute_sound\cs_set_global_user_allocator_context(input_user_allocator_context)
 ```
 
-**Реализация в заголовке:** [cute_sound.h:2433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2433) · [Адаптер LMX: audio.lm2:1291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1291)
+**Реализация в заголовке:** [cute_sound.h:2433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2433) · [LMX adapter: audio.lm2:1291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1291)
 
 Источник: [cute_sound.h:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-348) · [LMX adapter: audio.lm2:1291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1291)
 
@@ -1138,10 +1138,10 @@ void cs_set_global_volume ( float volume_0_to_1 )
 **Форма вызова [`cs_set_global_volume`](../audio.lm2#L1024):**
 
 ```lm2
-audio\cute_sound\cs_set_global_volume(input_volume_0_to_1)
+audio.cute_sound\cs_set_global_volume(input_volume_0_to_1)
 ```
 
-**Реализация в заголовке:** [cute_sound.h:1154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-1154) · [Адаптер LMX: audio.lm2:1015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1015)
+**Реализация в заголовке:** [cute_sound.h:1154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-1154) · [LMX adapter: audio.lm2:1015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1015)
 
 Источник: [cute_sound.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-211) · [LMX adapter: audio.lm2:1015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1015)
 
@@ -1166,10 +1166,10 @@ void cs_set_playing_sounds_volume ( float volume_0_to_1 )
 **Форма вызова [`cs_set_playing_sounds_volume`](../audio.lm2#L1029):**
 
 ```lm2
-audio\cute_sound\cs_set_playing_sounds_volume(input_volume_0_to_1)
+audio.cute_sound\cs_set_playing_sounds_volume(input_volume_0_to_1)
 ```
 
-**Реализация в заголовке:** [cute_sound.h:2400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2400) · [Адаптер LMX: audio.lm2:1015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1015)
+**Реализация в заголовке:** [cute_sound.h:2400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2400) · [LMX adapter: audio.lm2:1015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1015)
 
 Источник: [cute_sound.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-338) · [LMX adapter: audio.lm2:1015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1015)
 
@@ -1218,10 +1218,10 @@ bool cs_sound_get_is_looped ( cs_playing_sound_t sound )
 **Форма вызова [`cs_sound_get_is_looped`](../audio.lm2#L946):**
 
 ```lm2
-audio\cute_sound\cs_sound_get_is_looped(input_sound)
+audio.cute_sound\cs_sound_get_is_looped(input_sound)
 ```
 
-**Реализация в заголовке:** [cute_sound.h:2309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2309) · [Адаптер LMX: audio.lm2:940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-940)
+**Реализация в заголовке:** [cute_sound.h:2309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2309) · [LMX adapter: audio.lm2:940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-940)
 
 Источник: [cute_sound.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-325) · [LMX adapter: audio.lm2:940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-940)
 
@@ -1248,10 +1248,10 @@ bool cs_sound_get_is_paused ( cs_playing_sound_t sound )
 **Форма вызова [`cs_sound_get_is_paused`](../audio.lm2#L952):**
 
 ```lm2
-audio\cute_sound\cs_sound_get_is_paused(input_sound)
+audio.cute_sound\cs_sound_get_is_paused(input_sound)
 ```
 
-**Реализация в заголовке:** [cute_sound.h:2302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2302) · [Адаптер LMX: audio.lm2:940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-940)
+**Реализация в заголовке:** [cute_sound.h:2302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2302) · [LMX adapter: audio.lm2:940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-940)
 
 Источник: [cute_sound.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-324) · [LMX adapter: audio.lm2:940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-940)
 
@@ -1278,7 +1278,7 @@ float cs_sound_get_pan ( cs_playing_sound_t sound )
 **Форма вызова [`cs_sound_get_pan`](../audio.lm2#L924):**
 
 ```lm2
-audio\cute_sound\cs_sound_get_pan(input_sound)
+audio.cute_sound\cs_sound_get_pan(input_sound)
 ```
 
 <a id="worked-capi_2f4fc24a5d806b69"></a>
@@ -1288,13 +1288,13 @@ audio\cute_sound\cs_sound_get_pan(input_sound)
 
 ```lm2
 float:
-    observed := audio\cute_sound\cs_sound_get_pan(sound)
+    observed := audio.cute_sound\cs_sound_get_pan(sound)
     difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
 
-**Реализация в заголовке:** [cute_sound.h:2330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2330) · [Адаптер LMX: audio.lm2:918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-918)
+**Реализация в заголовке:** [cute_sound.h:2330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2330) · [LMX adapter: audio.lm2:918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-918)
 
 Источник: [cute_sound.h:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-328) · [LMX adapter: audio.lm2:918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-918)
 
@@ -1321,7 +1321,7 @@ float cs_sound_get_pitch ( cs_playing_sound_t sound )
 **Форма вызова [`cs_sound_get_pitch`](../audio.lm2#L930):**
 
 ```lm2
-audio\cute_sound\cs_sound_get_pitch(input_sound)
+audio.cute_sound\cs_sound_get_pitch(input_sound)
 ```
 
 <a id="worked-capi_36985fb4bc066506"></a>
@@ -1331,13 +1331,13 @@ audio\cute_sound\cs_sound_get_pitch(input_sound)
 
 ```lm2
 float:
-    observed := audio\cute_sound\cs_sound_get_pitch(sound)
+    observed := audio.cute_sound\cs_sound_get_pitch(sound)
     difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
 
-**Реализация в заголовке:** [cute_sound.h:2323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2323) · [Адаптер LMX: audio.lm2:918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-918)
+**Реализация в заголовке:** [cute_sound.h:2323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2323) · [LMX adapter: audio.lm2:918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-918)
 
 Источник: [cute_sound.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-327) · [LMX adapter: audio.lm2:918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-918)
 
@@ -1364,10 +1364,10 @@ double cs_sound_get_time ( cs_playing_sound_t sound )
 **Форма вызова [`cs_sound_get_time`](../audio.lm2#L914):**
 
 ```lm2
-audio\cute_sound\cs_sound_get_time(input_sound)
+audio.cute_sound\cs_sound_get_time(input_sound)
 ```
 
-**Реализация в заголовке:** [cute_sound.h:2337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2337) · [Адаптер LMX: audio.lm2:908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-908)
+**Реализация в заголовке:** [cute_sound.h:2337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2337) · [LMX adapter: audio.lm2:908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-908)
 
 Источник: [cute_sound.h:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-329) · [LMX adapter: audio.lm2:908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-908)
 
@@ -1394,10 +1394,10 @@ float cs_sound_get_volume ( cs_playing_sound_t sound )
 **Форма вызова [`cs_sound_get_volume`](../audio.lm2#L936):**
 
 ```lm2
-audio\cute_sound\cs_sound_get_volume(input_sound)
+audio.cute_sound\cs_sound_get_volume(input_sound)
 ```
 
-**Реализация в заголовке:** [cute_sound.h:2316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2316) · [Адаптер LMX: audio.lm2:918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-918)
+**Реализация в заголовке:** [cute_sound.h:2316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2316) · [LMX adapter: audio.lm2:918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-918)
 
 Источник: [cute_sound.h:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-326) · [LMX adapter: audio.lm2:918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-918)
 
@@ -1424,10 +1424,10 @@ bool cs_sound_is_active ( cs_playing_sound_t sound )
 **Форма вызова [`cs_sound_is_active`](../audio.lm2#L958):**
 
 ```lm2
-audio\cute_sound\cs_sound_is_active(input_sound)
+audio.cute_sound\cs_sound_is_active(input_sound)
 ```
 
-**Реализация в заголовке:** [cute_sound.h:2295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2295) · [Адаптер LMX: audio.lm2:940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-940)
+**Реализация в заголовке:** [cute_sound.h:2295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2295) · [LMX adapter: audio.lm2:940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-940)
 
 Источник: [cute_sound.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-323) · [LMX adapter: audio.lm2:940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-940)
 
@@ -1477,10 +1477,10 @@ void cs_sound_set_is_looped ( cs_playing_sound_t sound , bool true_for_looped )
 **Форма вызова [`cs_sound_set_is_looped`](../audio.lm2#L1157):**
 
 ```lm2
-audio\cute_sound\cs_sound_set_is_looped(input_sound input_true_for_looped)
+audio.cute_sound\cs_sound_set_is_looped(input_sound input_true_for_looped)
 ```
 
-**Реализация в заголовке:** [cute_sound.h:2351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2351) · [Адаптер LMX: audio.lm2:1150](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1150)
+**Реализация в заголовке:** [cute_sound.h:2351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2351) · [LMX adapter: audio.lm2:1150](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1150)
 
 Источник: [cute_sound.h:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-331) · [LMX adapter: audio.lm2:1150](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1150)
 
@@ -1506,10 +1506,10 @@ void cs_sound_set_is_paused ( cs_playing_sound_t sound , bool true_for_paused )
 **Форма вызова [`cs_sound_set_is_paused`](../audio.lm2#L1168):**
 
 ```lm2
-audio\cute_sound\cs_sound_set_is_paused(input_sound input_true_for_paused)
+audio.cute_sound\cs_sound_set_is_paused(input_sound input_true_for_paused)
 ```
 
-**Реализация в заголовке:** [cute_sound.h:2344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2344) · [Адаптер LMX: audio.lm2:1161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1161)
+**Реализация в заголовке:** [cute_sound.h:2344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2344) · [LMX adapter: audio.lm2:1161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1161)
 
 Источник: [cute_sound.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-330) · [LMX adapter: audio.lm2:1161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1161)
 
@@ -1535,10 +1535,10 @@ void cs_sound_set_pan ( cs_playing_sound_t sound , float pan_0_to_1 )
 **Форма вызова [`cs_sound_set_pan`](../audio.lm2#L1123):**
 
 ```lm2
-audio\cute_sound\cs_sound_set_pan(input_sound input_pan_0_to_1)
+audio.cute_sound\cs_sound_set_pan(input_sound input_pan_0_to_1)
 ```
 
-**Реализация в заголовке:** [cute_sound.h:2373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2373) · [Адаптер LMX: audio.lm2:1116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1116)
+**Реализация в заголовке:** [cute_sound.h:2373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2373) · [LMX adapter: audio.lm2:1116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1116)
 
 Источник: [cute_sound.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-333) · [LMX adapter: audio.lm2:1116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1116)
 
@@ -1564,10 +1564,10 @@ void cs_sound_set_pitch ( cs_playing_sound_t sound , float pitch )
 **Форма вызова [`cs_sound_set_pitch`](../audio.lm2#L1134):**
 
 ```lm2
-audio\cute_sound\cs_sound_set_pitch(input_sound input_pitch)
+audio.cute_sound\cs_sound_set_pitch(input_sound input_pitch)
 ```
 
-**Реализация в заголовке:** [cute_sound.h:2366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2366) · [Адаптер LMX: audio.lm2:1127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1127)
+**Реализация в заголовке:** [cute_sound.h:2366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2366) · [LMX adapter: audio.lm2:1127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1127)
 
 Источник: [cute_sound.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-334) · [LMX adapter: audio.lm2:1127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1127)
 
@@ -1595,10 +1595,10 @@ cs_error_t cs_sound_set_time ( cs_playing_sound_t sound , double time_in_seconds
 **Форма вызова [`cs_sound_set_time`](../audio.lm2#L1111):**
 
 ```lm2
-audio\cute_sound\cs_sound_set_time(input_sound input_time_in_seconds)
+audio.cute_sound\cs_sound_set_time(input_sound input_time_in_seconds)
 ```
 
-**Реализация в заголовке:** [cute_sound.h:2383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2383) · [Адаптер LMX: audio.lm2:1103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1103)
+**Реализация в заголовке:** [cute_sound.h:2383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2383) · [LMX adapter: audio.lm2:1103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1103)
 
 Источник: [cute_sound.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-335) · [LMX adapter: audio.lm2:1103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1103)
 
@@ -1624,10 +1624,10 @@ void cs_sound_set_volume ( cs_playing_sound_t sound , float volume_0_to_1 )
 **Форма вызова [`cs_sound_set_volume`](../audio.lm2#L1145):**
 
 ```lm2
-audio\cute_sound\cs_sound_set_volume(input_sound input_volume_0_to_1)
+audio.cute_sound\cs_sound_set_volume(input_sound input_volume_0_to_1)
 ```
 
-**Реализация в заголовке:** [cute_sound.h:2358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2358) · [Адаптер LMX: audio.lm2:1138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1138)
+**Реализация в заголовке:** [cute_sound.h:2358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2358) · [LMX adapter: audio.lm2:1138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1138)
 
 Источник: [cute_sound.h:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-332) · [LMX adapter: audio.lm2:1138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1138)
 
@@ -1652,10 +1652,10 @@ void cs_sound_stop ( cs_playing_sound_t sound )
 **Форма вызова [`cs_sound_stop`](../audio.lm2#L967):**
 
 ```lm2
-audio\cute_sound\cs_sound_stop(input_sound)
+audio.cute_sound\cs_sound_stop(input_sound)
 ```
 
-**Реализация в заголовке:** [cute_sound.h:2393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2393) · [Адаптер LMX: audio.lm2:962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-962)
+**Реализация в заголовке:** [cute_sound.h:2393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2393) · [LMX adapter: audio.lm2:962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-962)
 
 Источник: [cute_sound.h:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-336) · [LMX adapter: audio.lm2:962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-962)
 
@@ -1704,10 +1704,10 @@ void cs_update ( float dt )
 **Форма вызова [`cs_update`](../audio.lm2#L987):**
 
 ```lm2
-audio\cute_sound\cs_update(input_dt)
+audio.cute_sound\cs_update(input_dt)
 ```
 
-**Реализация в заголовке:** [cute_sound.h:1070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-1070) · [Адаптер LMX: audio.lm2:982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-982)
+**Реализация в заголовке:** [cute_sound.h:1070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-1070) · [LMX adapter: audio.lm2:982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-982)
 
 Источник: [cute_sound.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-207) · [LMX adapter: audio.lm2:982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-982) · [cute_sound.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-210) · [LMX adapter: audio.lm2:982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-982)
 

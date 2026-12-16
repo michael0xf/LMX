@@ -6,7 +6,7 @@ Forms and input controls — the LibDOM library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `document\dom`.
+Group: `document.dom`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -25,12 +25,12 @@ Form controls store values, selection state and availability. Input, select, tex
 | `action`, `method`, `enctype`, `accept_charset`, `target` | The associated form, its target/method/encoding or a field’s string value. Default_value and value represent the initial and current values. |
 | `col`, `len` | A list item and insertion position, index or returned collection. Html_for links a label to a form-control ID. |
 
-- [`document\dom\dom_html_form_element_get_accept_charset`](../../docs/core_catalog/bindings/document.lm2#L28524)
+- [`document.dom\dom_html_form_element_get_accept_charset`](../../docs/core_catalog/bindings/document.lm2#L28524)
 
   **Call shape [`dom_html_form_element_get_accept_charset`](../../docs/core_catalog/bindings/document.lm2#L28524):**
 
   ```lm2
-  document\dom\libdom\dom_html_form_element_get_accept_charset(input_ele input_accept_charset)
+  document.dom\libdom\dom_html_form_element_get_accept_charset(input_ele input_accept_charset)
   ```
 
   **Macro-generated implementation:** [html_form_element.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=en#line-246) · [macro body: html_form_element.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=en#line-211)
@@ -43,12 +43,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_form_element_get_action`](../../docs/core_catalog/bindings/document.lm2#L28535)
+- [`document.dom\dom_html_form_element_get_action`](../../docs/core_catalog/bindings/document.lm2#L28535)
 
   **Call shape [`dom_html_form_element_get_action`](../../docs/core_catalog/bindings/document.lm2#L28535):**
 
   ```lm2
-  document\dom\libdom\dom_html_form_element_get_action(input_ele input_action)
+  document.dom\libdom\dom_html_form_element_get_action(input_ele input_action)
   ```
 
   **Macro-generated implementation:** [html_form_element.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=en#line-247) · [macro body: html_form_element.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=en#line-211)
@@ -61,7 +61,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_form_element_get_elements`](../../docs/core_catalog/bindings/document.lm2#L28582)
+- [`document.dom\dom_html_form_element_get_elements`](../../docs/core_catalog/bindings/document.lm2#L28582)
 
   Get the form controls under this form element
 
@@ -70,7 +70,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_form_element_get_elements`](../../docs/core_catalog/bindings/document.lm2#L28582):**
 
   ```lm2
-  document\dom\libdom\dom_html_form_element_get_elements(input_ele input_col)
+  document.dom\libdom\dom_html_form_element_get_elements(input_ele input_col)
   ```
 
   **C implementation:** [html_form_element.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=en#line-169)
@@ -83,12 +83,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_form_element_get_enctype`](../../docs/core_catalog/bindings/document.lm2#L28546)
+- [`document.dom\dom_html_form_element_get_enctype`](../../docs/core_catalog/bindings/document.lm2#L28546)
 
   **Call shape [`dom_html_form_element_get_enctype`](../../docs/core_catalog/bindings/document.lm2#L28546):**
 
   ```lm2
-  document\dom\libdom\dom_html_form_element_get_enctype(input_ele input_enctype)
+  document.dom\libdom\dom_html_form_element_get_enctype(input_ele input_enctype)
   ```
 
   **Macro-generated implementation:** [html_form_element.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=en#line-248) · [macro body: html_form_element.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=en#line-211)
@@ -101,7 +101,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_form_element_get_length`](../../docs/core_catalog/bindings/document.lm2#L28596)
+- [`document.dom\dom_html_form_element_get_length`](../../docs/core_catalog/bindings/document.lm2#L28596)
 
   Get the number of form controls under this form element
 
@@ -110,7 +110,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_form_element_get_length`](../../docs/core_catalog/bindings/document.lm2#L28596):**
 
   ```lm2
-  document\dom\libdom\dom_html_form_element_get_length(input_ele input_len)
+  document.dom\libdom\dom_html_form_element_get_length(input_ele input_len)
   ```
 
   <a id="worked-capi_28592d1167b2e5cd"></a>
@@ -119,7 +119,7 @@ Form controls store values, selection state and availability. Input, select, tex
   Call `dom_html_form_element_get_length` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :document\dom\libdom\dom_exception document\dom\libdom\dom_html_form_element_get_length(ele len)
+  observed :document.dom\libdom\dom_exception document.dom\libdom\dom_html_form_element_get_length(ele len)
   matched :int (observed = expectedStatus)
   ```
 
@@ -135,12 +135,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_form_element_get_method`](../../docs/core_catalog/bindings/document.lm2#L28557)
+- [`document.dom\dom_html_form_element_get_method`](../../docs/core_catalog/bindings/document.lm2#L28557)
 
   **Call shape [`dom_html_form_element_get_method`](../../docs/core_catalog/bindings/document.lm2#L28557):**
 
   ```lm2
-  document\dom\libdom\dom_html_form_element_get_method(input_ele input_method)
+  document.dom\libdom\dom_html_form_element_get_method(input_ele input_method)
   ```
 
   **Macro-generated implementation:** [html_form_element.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=en#line-249) · [macro body: html_form_element.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=en#line-211)
@@ -153,12 +153,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_form_element_get_target`](../../docs/core_catalog/bindings/document.lm2#L28568)
+- [`document.dom\dom_html_form_element_get_target`](../../docs/core_catalog/bindings/document.lm2#L28568)
 
   **Call shape [`dom_html_form_element_get_target`](../../docs/core_catalog/bindings/document.lm2#L28568):**
 
   ```lm2
-  document\dom\libdom\dom_html_form_element_get_target(input_ele input_target)
+  document.dom\libdom\dom_html_form_element_get_target(input_ele input_target)
   ```
 
   **Macro-generated implementation:** [html_form_element.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=en#line-250) · [macro body: html_form_element.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=en#line-211)
@@ -171,7 +171,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_form_element_reset`](../../docs/core_catalog/bindings/document.lm2#L35725)
+- [`document.dom\dom_html_form_element_reset`](../../docs/core_catalog/bindings/document.lm2#L35725)
 
   Reset this form
 
@@ -180,7 +180,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_form_element_reset`](../../docs/core_catalog/bindings/document.lm2#L35725):**
 
   ```lm2
-  document\dom\libdom\dom_html_form_element_reset(input_ele)
+  document.dom\libdom\dom_html_form_element_reset(input_ele)
   ```
 
   **C implementation:** [html_form_element.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=en#line-281)
@@ -193,12 +193,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_form_element_set_accept_charset`](../../docs/core_catalog/bindings/document.lm2#L28468)
+- [`document.dom\dom_html_form_element_set_accept_charset`](../../docs/core_catalog/bindings/document.lm2#L28468)
 
   **Call shape [`dom_html_form_element_set_accept_charset`](../../docs/core_catalog/bindings/document.lm2#L28468):**
 
   ```lm2
-  document\dom\libdom\dom_html_form_element_set_accept_charset(input_ele input_accept_charset)
+  document.dom\libdom\dom_html_form_element_set_accept_charset(input_ele input_accept_charset)
   ```
 
   **Macro-generated implementation:** [html_form_element.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=en#line-246) · [macro body: html_form_element.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=en#line-211)
@@ -211,12 +211,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_form_element_set_action`](../../docs/core_catalog/bindings/document.lm2#L28479)
+- [`document.dom\dom_html_form_element_set_action`](../../docs/core_catalog/bindings/document.lm2#L28479)
 
   **Call shape [`dom_html_form_element_set_action`](../../docs/core_catalog/bindings/document.lm2#L28479):**
 
   ```lm2
-  document\dom\libdom\dom_html_form_element_set_action(input_ele input_action)
+  document.dom\libdom\dom_html_form_element_set_action(input_ele input_action)
   ```
 
   **Macro-generated implementation:** [html_form_element.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=en#line-247) · [macro body: html_form_element.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=en#line-211)
@@ -229,12 +229,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_form_element_set_enctype`](../../docs/core_catalog/bindings/document.lm2#L28490)
+- [`document.dom\dom_html_form_element_set_enctype`](../../docs/core_catalog/bindings/document.lm2#L28490)
 
   **Call shape [`dom_html_form_element_set_enctype`](../../docs/core_catalog/bindings/document.lm2#L28490):**
 
   ```lm2
-  document\dom\libdom\dom_html_form_element_set_enctype(input_ele input_enctype)
+  document.dom\libdom\dom_html_form_element_set_enctype(input_ele input_enctype)
   ```
 
   **Macro-generated implementation:** [html_form_element.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=en#line-248) · [macro body: html_form_element.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=en#line-211)
@@ -247,12 +247,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_form_element_set_method`](../../docs/core_catalog/bindings/document.lm2#L28501)
+- [`document.dom\dom_html_form_element_set_method`](../../docs/core_catalog/bindings/document.lm2#L28501)
 
   **Call shape [`dom_html_form_element_set_method`](../../docs/core_catalog/bindings/document.lm2#L28501):**
 
   ```lm2
-  document\dom\libdom\dom_html_form_element_set_method(input_ele input_method)
+  document.dom\libdom\dom_html_form_element_set_method(input_ele input_method)
   ```
 
   **Macro-generated implementation:** [html_form_element.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=en#line-249) · [macro body: html_form_element.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=en#line-211)
@@ -265,12 +265,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_form_element_set_target`](../../docs/core_catalog/bindings/document.lm2#L28512)
+- [`document.dom\dom_html_form_element_set_target`](../../docs/core_catalog/bindings/document.lm2#L28512)
 
   **Call shape [`dom_html_form_element_set_target`](../../docs/core_catalog/bindings/document.lm2#L28512):**
 
   ```lm2
-  document\dom\libdom\dom_html_form_element_set_target(input_ele input_target)
+  document.dom\libdom\dom_html_form_element_set_target(input_ele input_target)
   ```
 
   **Macro-generated implementation:** [html_form_element.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=en#line-250) · [macro body: html_form_element.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=en#line-211)
@@ -283,7 +283,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_form_element_submit`](../../docs/core_catalog/bindings/document.lm2#L35732)
+- [`document.dom\dom_html_form_element_submit`](../../docs/core_catalog/bindings/document.lm2#L35732)
 
   Submit this form
 
@@ -292,7 +292,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_form_element_submit`](../../docs/core_catalog/bindings/document.lm2#L35732):**
 
   ```lm2
-  document\dom\libdom\dom_html_form_element_submit(input_ele)
+  document.dom\libdom\dom_html_form_element_submit(input_ele)
   ```
 
   **C implementation:** [html_form_element.c:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=en#line-259)
@@ -314,12 +314,12 @@ Form controls store values, selection state and availability. Input, select, tex
 | `name`, `value`, `form`, `type`, `default_value` | The associated form, its target/method/encoding or a field’s string value. Default_value and value represent the initial and current values. |
 | `disabled`, `tab_index`, `access_key`, `checked`, `default_checked`, `read_only`, `max_length`, `size` | Availability/selection state and input limits. Checked/selected is current state, default_* is initial state, and rows/cols controls text-field dimensions. |
 
-- [`document\dom\dom_html_button_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L27986)
+- [`document.dom\dom_html_button_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L27986)
 
   **Call shape [`dom_html_button_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L27986):**
 
   ```lm2
-  document\dom\libdom\dom_html_button_element_get_access_key(input_button input_access_key)
+  document.dom\libdom\dom_html_button_element_get_access_key(input_button input_access_key)
   ```
 
   **Macro-generated implementation:** [html_button_element.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=en#line-224) · [macro body: html_button_element.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=en#line-187)
@@ -332,7 +332,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_button_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L27962)
+- [`document.dom\dom_html_button_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L27962)
 
   Get the disabled property
 
@@ -341,7 +341,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_button_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L27962):**
 
   ```lm2
-  document\dom\libdom\dom_html_button_element_get_disabled(input_button input_disabled)
+  document.dom\libdom\dom_html_button_element_get_disabled(input_button input_disabled)
   ```
 
   **C implementation:** [html_button_element.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=en#line-99)
@@ -354,12 +354,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_button_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L27974)
+- [`document.dom\dom_html_button_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L27974)
 
   **Call shape [`dom_html_button_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L27974):**
 
   ```lm2
-  document\dom\libdom\dom_html_button_element_get_form(input_button input_form)
+  document.dom\libdom\dom_html_button_element_get_form(input_button input_form)
   ```
 
   **C implementation:** [html_button_element.c:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=en#line-243)
@@ -372,12 +372,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_button_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L27997)
+- [`document.dom\dom_html_button_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L27997)
 
   **Call shape [`dom_html_button_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L27997):**
 
   ```lm2
-  document\dom\libdom\dom_html_button_element_get_name(input_button input_name)
+  document.dom\libdom\dom_html_button_element_get_name(input_button input_name)
   ```
 
   **Macro-generated implementation:** [html_button_element.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=en#line-225) · [macro body: html_button_element.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=en#line-187)
@@ -390,12 +390,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_button_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L27948)
+- [`document.dom\dom_html_button_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L27948)
 
   **Call shape [`dom_html_button_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L27948):**
 
   ```lm2
-  document\dom\libdom\dom_html_button_element_get_tab_index(input_button input_tab_index)
+  document.dom\libdom\dom_html_button_element_get_tab_index(input_button input_tab_index)
   ```
 
   **C implementation:** [html_button_element.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=en#line-229)
@@ -408,12 +408,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_button_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L28008)
+- [`document.dom\dom_html_button_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L28008)
 
   **Call shape [`dom_html_button_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L28008):**
 
   ```lm2
-  document\dom\libdom\dom_html_button_element_get_type(input_button input_type)
+  document.dom\libdom\dom_html_button_element_get_type(input_button input_type)
   ```
 
   **Macro-generated implementation:** [html_button_element.c:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=en#line-226) · [macro body: html_button_element.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=en#line-187)
@@ -426,12 +426,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_button_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L28019)
+- [`document.dom\dom_html_button_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L28019)
 
   **Call shape [`dom_html_button_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L28019):**
 
   ```lm2
-  document\dom\libdom\dom_html_button_element_get_value(input_button input_value)
+  document.dom\libdom\dom_html_button_element_get_value(input_button input_value)
   ```
 
   **Macro-generated implementation:** [html_button_element.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=en#line-227) · [macro body: html_button_element.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=en#line-187)
@@ -444,12 +444,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_button_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L27914)
+- [`document.dom\dom_html_button_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L27914)
 
   **Call shape [`dom_html_button_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L27914):**
 
   ```lm2
-  document\dom\libdom\dom_html_button_element_set_access_key(input_button input_access_key)
+  document.dom\libdom\dom_html_button_element_set_access_key(input_button input_access_key)
   ```
 
   **Macro-generated implementation:** [html_button_element.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=en#line-224) · [macro body: html_button_element.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=en#line-204)
@@ -462,7 +462,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_button_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L27902)
+- [`document.dom\dom_html_button_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L27902)
 
   Set the disabled property
 
@@ -471,7 +471,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_button_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L27902):**
 
   ```lm2
-  document\dom\libdom\dom_html_button_element_set_disabled(input_button input_disabled)
+  document.dom\libdom\dom_html_button_element_set_disabled(input_button input_disabled)
   ```
 
   **C implementation:** [html_button_element.c:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=en#line-113)
@@ -484,12 +484,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_button_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L27925)
+- [`document.dom\dom_html_button_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L27925)
 
   **Call shape [`dom_html_button_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L27925):**
 
   ```lm2
-  document\dom\libdom\dom_html_button_element_set_name(input_button input_name)
+  document.dom\libdom\dom_html_button_element_set_name(input_button input_name)
   ```
 
   **Macro-generated implementation:** [html_button_element.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=en#line-225) · [macro body: html_button_element.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=en#line-204)
@@ -502,12 +502,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_button_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L28031)
+- [`document.dom\dom_html_button_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L28031)
 
   **Call shape [`dom_html_button_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L28031):**
 
   ```lm2
-  document\dom\libdom\dom_html_button_element_set_tab_index(input_button input_tab_index)
+  document.dom\libdom\dom_html_button_element_set_tab_index(input_button input_tab_index)
   ```
 
   **C implementation:** [html_button_element.c:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=en#line-236)
@@ -520,12 +520,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_button_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L27936)
+- [`document.dom\dom_html_button_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L27936)
 
   **Call shape [`dom_html_button_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L27936):**
 
   ```lm2
-  document\dom\libdom\dom_html_button_element_set_value(input_button input_value)
+  document.dom\libdom\dom_html_button_element_set_value(input_button input_value)
   ```
 
   **Macro-generated implementation:** [html_button_element.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=en#line-227) · [macro body: html_button_element.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=en#line-204)
@@ -538,7 +538,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_input_element_blur`](../../docs/core_catalog/bindings/document.lm2#L35744)
+- [`document.dom\dom_html_input_element_blur`](../../docs/core_catalog/bindings/document.lm2#L35744)
 
   Blur this control
 
@@ -547,7 +547,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_input_element_blur`](../../docs/core_catalog/bindings/document.lm2#L35744):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_blur(input_ele)
+  document.dom\libdom\dom_html_input_element_blur(input_ele)
   ```
 
   **C implementation:** [html_input_element.c:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-469)
@@ -560,7 +560,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_input_element_click`](../../docs/core_catalog/bindings/document.lm2#L35751)
+- [`document.dom\dom_html_input_element_click`](../../docs/core_catalog/bindings/document.lm2#L35751)
 
   Click this control
 
@@ -569,7 +569,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_input_element_click`](../../docs/core_catalog/bindings/document.lm2#L35751):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_click(input_ele)
+  document.dom\libdom\dom_html_input_element_click(input_ele)
   ```
 
   **C implementation:** [html_input_element.c:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-529)
@@ -582,7 +582,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_input_element_focus`](../../docs/core_catalog/bindings/document.lm2#L35758)
+- [`document.dom\dom_html_input_element_focus`](../../docs/core_catalog/bindings/document.lm2#L35758)
 
   Focus this control
 
@@ -591,7 +591,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_input_element_focus`](../../docs/core_catalog/bindings/document.lm2#L35758):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_focus(input_ele)
+  document.dom\libdom\dom_html_input_element_focus(input_ele)
   ```
 
   **C implementation:** [html_input_element.c:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-489)
@@ -604,12 +604,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_input_element_get_accept`](../../docs/core_catalog/bindings/document.lm2#L29752)
+- [`document.dom\dom_html_input_element_get_accept`](../../docs/core_catalog/bindings/document.lm2#L29752)
 
   **Call shape [`dom_html_input_element_get_accept`](../../docs/core_catalog/bindings/document.lm2#L29752):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_get_accept(input_input input_accept)
+  document.dom\libdom\dom_html_input_element_get_accept(input_input input_accept)
   ```
 
   **Macro-generated implementation:** [html_input_element.c:393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-393) · [macro body: html_input_element.c:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-356)
@@ -622,12 +622,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_input_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L29763)
+- [`document.dom\dom_html_input_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L29763)
 
   **Call shape [`dom_html_input_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L29763):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_get_access_key(input_input input_access_key)
+  document.dom\libdom\dom_html_input_element_get_access_key(input_input input_access_key)
   ```
 
   **Macro-generated implementation:** [html_input_element.c:394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-394) · [macro body: html_input_element.c:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-356)
@@ -640,12 +640,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_input_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L29774)
+- [`document.dom\dom_html_input_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L29774)
 
   **Call shape [`dom_html_input_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L29774):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_get_align(input_input input_align)
+  document.dom\libdom\dom_html_input_element_get_align(input_input input_align)
   ```
 
   **Macro-generated implementation:** [html_input_element.c:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-395) · [macro body: html_input_element.c:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-356)
@@ -658,12 +658,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_input_element_get_alt`](../../docs/core_catalog/bindings/document.lm2#L29785)
+- [`document.dom\dom_html_input_element_get_alt`](../../docs/core_catalog/bindings/document.lm2#L29785)
 
   **Call shape [`dom_html_input_element_get_alt`](../../docs/core_catalog/bindings/document.lm2#L29785):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_get_alt(input_input input_alt)
+  document.dom\libdom\dom_html_input_element_get_alt(input_input input_alt)
   ```
 
   **Macro-generated implementation:** [html_input_element.c:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-396) · [macro body: html_input_element.c:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-356)
@@ -676,7 +676,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_input_element_get_checked`](../../docs/core_catalog/bindings/document.lm2#L29689)
+- [`document.dom\dom_html_input_element_get_checked`](../../docs/core_catalog/bindings/document.lm2#L29689)
 
   Get the checked property
 
@@ -685,7 +685,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_input_element_get_checked`](../../docs/core_catalog/bindings/document.lm2#L29689):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_get_checked(input_input input_checked)
+  document.dom\libdom\dom_html_input_element_get_checked(input_input input_checked)
   ```
 
   **C implementation:** [html_input_element.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-166)
@@ -698,7 +698,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_input_element_get_default_checked`](../../docs/core_catalog/bindings/document.lm2#L29702)
+- [`document.dom\dom_html_input_element_get_default_checked`](../../docs/core_catalog/bindings/document.lm2#L29702)
 
   Get the defaultChecked property
 
@@ -707,7 +707,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_input_element_get_default_checked`](../../docs/core_catalog/bindings/document.lm2#L29702):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_get_default_checked(input_input input_default_checked)
+  document.dom\libdom\dom_html_input_element_get_default_checked(input_input input_default_checked)
   ```
 
   **C implementation:** [html_input_element.c:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-239)
@@ -720,7 +720,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_input_element_get_default_value`](../../docs/core_catalog/bindings/document.lm2#L29798)
+- [`document.dom\dom_html_input_element_get_default_value`](../../docs/core_catalog/bindings/document.lm2#L29798)
 
   Get the defaultValue property
 
@@ -729,7 +729,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_input_element_get_default_value`](../../docs/core_catalog/bindings/document.lm2#L29798):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_get_default_value(input_input input_default_value)
+  document.dom\libdom\dom_html_input_element_get_default_value(input_input input_default_value)
   ```
 
   **C implementation:** [html_input_element.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-199)
@@ -742,7 +742,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_input_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L29715)
+- [`document.dom\dom_html_input_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L29715)
 
   Get the disabled property
 
@@ -751,7 +751,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_input_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L29715):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_get_disabled(input_input input_disabled)
+  document.dom\libdom\dom_html_input_element_get_disabled(input_input input_disabled)
   ```
 
   **C implementation:** [html_input_element.c:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-110)
@@ -764,12 +764,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_input_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L29740)
+- [`document.dom\dom_html_input_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L29740)
 
   **Call shape [`dom_html_input_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L29740):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_get_form(input_input input_form)
+  document.dom\libdom\dom_html_input_element_get_form(input_input input_form)
   ```
 
   **C implementation:** [html_input_element.c:444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-444)
@@ -782,12 +782,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_input_element_get_max_length`](../../docs/core_catalog/bindings/document.lm2#L29664)
+- [`document.dom\dom_html_input_element_get_max_length`](../../docs/core_catalog/bindings/document.lm2#L29664)
 
   **Call shape [`dom_html_input_element_get_max_length`](../../docs/core_catalog/bindings/document.lm2#L29664):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_get_max_length(input_input input_max_length)
+  document.dom\libdom\dom_html_input_element_get_max_length(input_input input_max_length)
   ```
 
   **C implementation:** [html_input_element.c:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-430)
@@ -800,12 +800,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_input_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L29809)
+- [`document.dom\dom_html_input_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L29809)
 
   **Call shape [`dom_html_input_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L29809):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_get_name(input_input input_name)
+  document.dom\libdom\dom_html_input_element_get_name(input_input input_name)
   ```
 
   **Macro-generated implementation:** [html_input_element.c:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-397) · [macro body: html_input_element.c:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-356)
@@ -818,7 +818,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_input_element_get_read_only`](../../docs/core_catalog/bindings/document.lm2#L29728)
+- [`document.dom\dom_html_input_element_get_read_only`](../../docs/core_catalog/bindings/document.lm2#L29728)
 
   Get the readOnly property
 
@@ -827,7 +827,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_input_element_get_read_only`](../../docs/core_catalog/bindings/document.lm2#L29728):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_get_read_only(input_input input_read_only)
+  document.dom\libdom\dom_html_input_element_get_read_only(input_input input_read_only)
   ```
 
   **C implementation:** [html_input_element.c:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-138)
@@ -840,12 +840,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_input_element_get_size`](../../docs/core_catalog/bindings/document.lm2#L29652)
+- [`document.dom\dom_html_input_element_get_size`](../../docs/core_catalog/bindings/document.lm2#L29652)
 
   **Call shape [`dom_html_input_element_get_size`](../../docs/core_catalog/bindings/document.lm2#L29652):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_get_size(input_input input_size)
+  document.dom\libdom\dom_html_input_element_get_size(input_input input_size)
   ```
 
   **C implementation:** [html_input_element.c:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-403)
@@ -858,12 +858,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_input_element_get_src`](../../docs/core_catalog/bindings/document.lm2#L29820)
+- [`document.dom\dom_html_input_element_get_src`](../../docs/core_catalog/bindings/document.lm2#L29820)
 
   **Call shape [`dom_html_input_element_get_src`](../../docs/core_catalog/bindings/document.lm2#L29820):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_get_src(input_input input_src)
+  document.dom\libdom\dom_html_input_element_get_src(input_input input_src)
   ```
 
   **Macro-generated implementation:** [html_input_element.c:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-398) · [macro body: html_input_element.c:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-356)
@@ -876,12 +876,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_input_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L29675)
+- [`document.dom\dom_html_input_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L29675)
 
   **Call shape [`dom_html_input_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L29675):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_get_tab_index(input_input input_tab_index)
+  document.dom\libdom\dom_html_input_element_get_tab_index(input_input input_tab_index)
   ```
 
   **C implementation:** [html_input_element.c:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-416)
@@ -894,12 +894,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_input_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L29831)
+- [`document.dom\dom_html_input_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L29831)
 
   **Call shape [`dom_html_input_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L29831):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_get_type(input_input input_type)
+  document.dom\libdom\dom_html_input_element_get_type(input_input input_type)
   ```
 
   **Macro-generated implementation:** [html_input_element.c:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-399) · [macro body: html_input_element.c:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-356)
@@ -912,12 +912,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_input_element_get_use_map`](../../docs/core_catalog/bindings/document.lm2#L29842)
+- [`document.dom\dom_html_input_element_get_use_map`](../../docs/core_catalog/bindings/document.lm2#L29842)
 
   **Call shape [`dom_html_input_element_get_use_map`](../../docs/core_catalog/bindings/document.lm2#L29842):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_get_use_map(input_input input_use_map)
+  document.dom\libdom\dom_html_input_element_get_use_map(input_input input_use_map)
   ```
 
   **Macro-generated implementation:** [html_input_element.c:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-400) · [macro body: html_input_element.c:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-356)
@@ -930,12 +930,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_input_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L29853)
+- [`document.dom\dom_html_input_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L29853)
 
   **Call shape [`dom_html_input_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L29853):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_get_value(input_input input_value)
+  document.dom\libdom\dom_html_input_element_get_value(input_input input_value)
   ```
 
   **Macro-generated implementation:** [html_input_element.c:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-401) · [macro body: html_input_element.c:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-356)
@@ -948,7 +948,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_input_element_select`](../../docs/core_catalog/bindings/document.lm2#L35765)
+- [`document.dom\dom_html_input_element_select`](../../docs/core_catalog/bindings/document.lm2#L35765)
 
   Select this control
 
@@ -957,7 +957,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_input_element_select`](../../docs/core_catalog/bindings/document.lm2#L35765):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_select(input_ele)
+  document.dom\libdom\dom_html_input_element_select(input_ele)
   ```
 
   **C implementation:** [html_input_element.c:509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-509)
@@ -970,12 +970,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_input_element_set_accept`](../../docs/core_catalog/bindings/document.lm2#L29550)
+- [`document.dom\dom_html_input_element_set_accept`](../../docs/core_catalog/bindings/document.lm2#L29550)
 
   **Call shape [`dom_html_input_element_set_accept`](../../docs/core_catalog/bindings/document.lm2#L29550):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_set_accept(input_input input_accept)
+  document.dom\libdom\dom_html_input_element_set_accept(input_input input_accept)
   ```
 
   **Macro-generated implementation:** [html_input_element.c:393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-393) · [macro body: html_input_element.c:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-373)
@@ -988,12 +988,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_input_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L29561)
+- [`document.dom\dom_html_input_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L29561)
 
   **Call shape [`dom_html_input_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L29561):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_set_access_key(input_input input_access_key)
+  document.dom\libdom\dom_html_input_element_set_access_key(input_input input_access_key)
   ```
 
   **Macro-generated implementation:** [html_input_element.c:394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-394) · [macro body: html_input_element.c:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-373)
@@ -1006,12 +1006,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_input_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L29572)
+- [`document.dom\dom_html_input_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L29572)
 
   **Call shape [`dom_html_input_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L29572):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_set_align(input_input input_align)
+  document.dom\libdom\dom_html_input_element_set_align(input_input input_align)
   ```
 
   **Macro-generated implementation:** [html_input_element.c:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-395) · [macro body: html_input_element.c:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-373)
@@ -1024,12 +1024,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_input_element_set_alt`](../../docs/core_catalog/bindings/document.lm2#L29583)
+- [`document.dom\dom_html_input_element_set_alt`](../../docs/core_catalog/bindings/document.lm2#L29583)
 
   **Call shape [`dom_html_input_element_set_alt`](../../docs/core_catalog/bindings/document.lm2#L29583):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_set_alt(input_input input_alt)
+  document.dom\libdom\dom_html_input_element_set_alt(input_input input_alt)
   ```
 
   **Macro-generated implementation:** [html_input_element.c:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-396) · [macro body: html_input_element.c:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-373)
@@ -1042,7 +1042,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_input_element_set_checked`](../../docs/core_catalog/bindings/document.lm2#L29499)
+- [`document.dom\dom_html_input_element_set_checked`](../../docs/core_catalog/bindings/document.lm2#L29499)
 
   Set the checked property
 
@@ -1051,7 +1051,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_input_element_set_checked`](../../docs/core_catalog/bindings/document.lm2#L29499):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_set_checked(input_input input_checked)
+  document.dom\libdom\dom_html_input_element_set_checked(input_input input_checked)
   ```
 
   **C implementation:** [html_input_element.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-185)
@@ -1064,7 +1064,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_input_element_set_default_checked`](../../docs/core_catalog/bindings/document.lm2#L29512)
+- [`document.dom\dom_html_input_element_set_default_checked`](../../docs/core_catalog/bindings/document.lm2#L29512)
 
   Set the defaultChecked property
 
@@ -1073,7 +1073,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_input_element_set_default_checked`](../../docs/core_catalog/bindings/document.lm2#L29512):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_set_default_checked(input_input input_default_checked)
+  document.dom\libdom\dom_html_input_element_set_default_checked(input_input input_default_checked)
   ```
 
   **C implementation:** [html_input_element.c:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-254)
@@ -1086,7 +1086,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_input_element_set_default_value`](../../docs/core_catalog/bindings/document.lm2#L29596)
+- [`document.dom\dom_html_input_element_set_default_value`](../../docs/core_catalog/bindings/document.lm2#L29596)
 
   Set the defaultValue property
 
@@ -1095,7 +1095,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_input_element_set_default_value`](../../docs/core_catalog/bindings/document.lm2#L29596):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_set_default_value(input_input input_default_value)
+  document.dom\libdom\dom_html_input_element_set_default_value(input_input input_default_value)
   ```
 
   **C implementation:** [html_input_element.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-217)
@@ -1108,7 +1108,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_input_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L29525)
+- [`document.dom\dom_html_input_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L29525)
 
   Set the disabled property
 
@@ -1117,7 +1117,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_input_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L29525):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_set_disabled(input_input input_disabled)
+  document.dom\libdom\dom_html_input_element_set_disabled(input_input input_disabled)
   ```
 
   **C implementation:** [html_input_element.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-124)
@@ -1130,12 +1130,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_input_element_set_max_length`](../../docs/core_catalog/bindings/document.lm2#L29865)
+- [`document.dom\dom_html_input_element_set_max_length`](../../docs/core_catalog/bindings/document.lm2#L29865)
 
   **Call shape [`dom_html_input_element_set_max_length`](../../docs/core_catalog/bindings/document.lm2#L29865):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_set_max_length(input_input input_max_length)
+  document.dom\libdom\dom_html_input_element_set_max_length(input_input input_max_length)
   ```
 
   **C implementation:** [html_input_element.c:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-437)
@@ -1148,12 +1148,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_input_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L29607)
+- [`document.dom\dom_html_input_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L29607)
 
   **Call shape [`dom_html_input_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L29607):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_set_name(input_input input_name)
+  document.dom\libdom\dom_html_input_element_set_name(input_input input_name)
   ```
 
   **Macro-generated implementation:** [html_input_element.c:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-397) · [macro body: html_input_element.c:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-373)
@@ -1166,7 +1166,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_input_element_set_read_only`](../../docs/core_catalog/bindings/document.lm2#L29538)
+- [`document.dom\dom_html_input_element_set_read_only`](../../docs/core_catalog/bindings/document.lm2#L29538)
 
   Set the readOnly property
 
@@ -1175,7 +1175,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_input_element_set_read_only`](../../docs/core_catalog/bindings/document.lm2#L29538):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_set_read_only(input_input input_read_only)
+  document.dom\libdom\dom_html_input_element_set_read_only(input_input input_read_only)
   ```
 
   **C implementation:** [html_input_element.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-152)
@@ -1188,12 +1188,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_input_element_set_size`](../../docs/core_catalog/bindings/document.lm2#L29485)
+- [`document.dom\dom_html_input_element_set_size`](../../docs/core_catalog/bindings/document.lm2#L29485)
 
   **Call shape [`dom_html_input_element_set_size`](../../docs/core_catalog/bindings/document.lm2#L29485):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_set_size(input_input input_size)
+  document.dom\libdom\dom_html_input_element_set_size(input_input input_size)
   ```
 
   <a id="worked-capi_d638dec61d6b0114"></a>
@@ -1202,7 +1202,7 @@ Form controls store values, selection state and availability. Input, select, tex
   Call `dom_html_input_element_set_size` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :document\dom\libdom\dom_exception document\dom\libdom\dom_html_input_element_set_size(input size)
+  observed :document.dom\libdom\dom_exception document.dom\libdom\dom_html_input_element_set_size(input size)
   matched :int (observed = expectedStatus)
   ```
 
@@ -1218,12 +1218,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_input_element_set_src`](../../docs/core_catalog/bindings/document.lm2#L29618)
+- [`document.dom\dom_html_input_element_set_src`](../../docs/core_catalog/bindings/document.lm2#L29618)
 
   **Call shape [`dom_html_input_element_set_src`](../../docs/core_catalog/bindings/document.lm2#L29618):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_set_src(input_input input_src)
+  document.dom\libdom\dom_html_input_element_set_src(input_input input_src)
   ```
 
   **Macro-generated implementation:** [html_input_element.c:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-398) · [macro body: html_input_element.c:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-373)
@@ -1236,12 +1236,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_input_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L29876)
+- [`document.dom\dom_html_input_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L29876)
 
   **Call shape [`dom_html_input_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L29876):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_set_tab_index(input_input input_tab_index)
+  document.dom\libdom\dom_html_input_element_set_tab_index(input_input input_tab_index)
   ```
 
   **C implementation:** [html_input_element.c:423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-423)
@@ -1254,12 +1254,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_input_element_set_use_map`](../../docs/core_catalog/bindings/document.lm2#L29629)
+- [`document.dom\dom_html_input_element_set_use_map`](../../docs/core_catalog/bindings/document.lm2#L29629)
 
   **Call shape [`dom_html_input_element_set_use_map`](../../docs/core_catalog/bindings/document.lm2#L29629):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_set_use_map(input_input input_use_map)
+  document.dom\libdom\dom_html_input_element_set_use_map(input_input input_use_map)
   ```
 
   **Macro-generated implementation:** [html_input_element.c:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-400) · [macro body: html_input_element.c:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-373)
@@ -1272,12 +1272,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_input_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L29640)
+- [`document.dom\dom_html_input_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L29640)
 
   **Call shape [`dom_html_input_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L29640):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_set_value(input_input input_value)
+  document.dom\libdom\dom_html_input_element_set_value(input_input input_value)
   ```
 
   **Macro-generated implementation:** [html_input_element.c:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-401) · [macro body: html_input_element.c:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-373)
@@ -1300,14 +1300,14 @@ Form controls store values, selection state and availability. Input, select, tex
 | `disabled`, `selected`, `default_selected`, `multiple`, `size`, `tab_index` | Availability/selection state and input limits. Checked/selected is current state, default_* is initial state, and rows/cols controls text-field dimensions. |
 | `option`, `col`, `index`, `len`, `node`, `select`, `before`, `opt_group` | A list item and insertion position, index or returned collection. Html_for links a label to a form-control ID. |
 
-- [`document\dom\dom__html_select_element_add`](../../docs/core_catalog/bindings/document.lm2#L31893)
+- [`document.dom\dom__html_select_element_add`](../../docs/core_catalog/bindings/document.lm2#L31893)
 
   Functions
 
   **Call shape [`dom__html_select_element_add`](../../docs/core_catalog/bindings/document.lm2#L31893):**
 
   ```lm2
-  document\dom\libdom\dom__html_select_element_add(input_select input_ele input_before)
+  document.dom\libdom\dom__html_select_element_add(input_select input_ele input_before)
   ```
 
   **C implementation:** [html_select_element.c:637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-637)
@@ -1320,7 +1320,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom__html_select_element_get_options`](../../docs/core_catalog/bindings/document.lm2#L31878)
+- [`document.dom\dom__html_select_element_get_options`](../../docs/core_catalog/bindings/document.lm2#L31878)
 
   The collection of OPTION elements of this element
 
@@ -1329,7 +1329,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom__html_select_element_get_options`](../../docs/core_catalog/bindings/document.lm2#L31878):**
 
   ```lm2
-  document\dom\libdom\dom__html_select_element_get_options(input_ele input_col)
+  document.dom\libdom\dom__html_select_element_get_options(input_ele input_col)
   ```
 
   **C implementation:** [html_select_element.c:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-483)
@@ -1342,7 +1342,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_opt_group_element_get_form`](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_ddccbd493f1616c9)
+- [`document.dom\dom_html_opt_group_element_get_form`](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_ddccbd493f1616c9)
 
   **Call form `dom_html_opt_group_element_get_form`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
@@ -1354,7 +1354,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_option_element_get_default_selected`](../../docs/core_catalog/bindings/document.lm2#L31120)
+- [`document.dom\dom_html_option_element_get_default_selected`](../../docs/core_catalog/bindings/document.lm2#L31120)
 
   Get the defaultSelected property
 
@@ -1363,7 +1363,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_option_element_get_default_selected`](../../docs/core_catalog/bindings/document.lm2#L31120):**
 
   ```lm2
-  document\dom\libdom\dom_html_option_element_get_default_selected(input_option input_default_selected)
+  document.dom\libdom\dom_html_option_element_get_default_selected(input_option input_default_selected)
   ```
 
   **C implementation:** [html_option_element.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_option_element.c&lang=en#line-130)
@@ -1376,7 +1376,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_option_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L31133)
+- [`document.dom\dom_html_option_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L31133)
 
   Get the disabled property
 
@@ -1385,7 +1385,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_option_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L31133):**
 
   ```lm2
-  document\dom\libdom\dom_html_option_element_get_disabled(input_option input_disabled)
+  document.dom\libdom\dom_html_option_element_get_disabled(input_option input_disabled)
   ```
 
   **C implementation:** [html_option_element.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_option_element.c&lang=en#line-281)
@@ -1398,14 +1398,14 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_option_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L31159)
+- [`document.dom\dom_html_option_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L31159)
 
   Public APIs
 
   **Call shape [`dom_html_option_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L31159):**
 
   ```lm2
-  document\dom\libdom\dom_html_option_element_get_form(input_option input_form)
+  document.dom\libdom\dom_html_option_element_get_form(input_option input_form)
   ```
 
   **C implementation:** [html_option_element.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_option_element.c&lang=en#line-95)
@@ -1418,7 +1418,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_option_element_get_index`](../../docs/core_catalog/bindings/document.lm2#L31106)
+- [`document.dom\dom_html_option_element_get_index`](../../docs/core_catalog/bindings/document.lm2#L31106)
 
   Obtain the index of this option in its parent
 
@@ -1427,7 +1427,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_option_element_get_index`](../../docs/core_catalog/bindings/document.lm2#L31106):**
 
   ```lm2
-  document\dom\libdom\dom_html_option_element_get_index(input_option input_index)
+  document.dom\libdom\dom_html_option_element_get_index(input_option input_index)
   ```
 
   **C implementation:** [html_option_element.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_option_element.c&lang=en#line-255)
@@ -1440,7 +1440,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_option_element_get_label`](../../docs/core_catalog/bindings/document.lm2#L31173)
+- [`document.dom\dom_html_option_element_get_label`](../../docs/core_catalog/bindings/document.lm2#L31173)
 
   Get the label property
 
@@ -1449,7 +1449,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_option_element_get_label`](../../docs/core_catalog/bindings/document.lm2#L31173):**
 
   ```lm2
-  document\dom\libdom\dom_html_option_element_get_label(input_option input_label)
+  document.dom\libdom\dom_html_option_element_get_label(input_option input_label)
   ```
 
   **C implementation:** [html_option_element.c:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_option_element.c&lang=en#line-309)
@@ -1462,7 +1462,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_option_element_get_selected`](../../docs/core_catalog/bindings/document.lm2#L31146)
+- [`document.dom\dom_html_option_element_get_selected`](../../docs/core_catalog/bindings/document.lm2#L31146)
 
   Get the selected property
 
@@ -1471,7 +1471,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_option_element_get_selected`](../../docs/core_catalog/bindings/document.lm2#L31146):**
 
   ```lm2
-  document\dom\libdom\dom_html_option_element_get_selected(input_option input_selected)
+  document.dom\libdom\dom_html_option_element_get_selected(input_option input_selected)
   ```
 
   **C implementation:** [html_option_element.c:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_option_element.c&lang=en#line-345)
@@ -1484,7 +1484,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_option_element_get_text`](../../docs/core_catalog/bindings/document.lm2#L31186)
+- [`document.dom\dom_html_option_element_get_text`](../../docs/core_catalog/bindings/document.lm2#L31186)
 
   Get the text contained in the option
 
@@ -1493,7 +1493,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_option_element_get_text`](../../docs/core_catalog/bindings/document.lm2#L31186):**
 
   ```lm2
-  document\dom\libdom\dom_html_option_element_get_text(input_option input_text)
+  document.dom\libdom\dom_html_option_element_get_text(input_option input_text)
   ```
 
   **C implementation:** [html_option_element.c:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_option_element.c&lang=en#line-241)
@@ -1506,7 +1506,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_option_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L31199)
+- [`document.dom\dom_html_option_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L31199)
 
   Get the value property
 
@@ -1515,7 +1515,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_option_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L31199):**
 
   ```lm2
-  document\dom\libdom\dom_html_option_element_get_value(input_option input_value)
+  document.dom\libdom\dom_html_option_element_get_value(input_option input_value)
   ```
 
   **C implementation:** [html_option_element.c:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_option_element.c&lang=en#line-373)
@@ -1528,7 +1528,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_option_element_set_default_selected`](../../docs/core_catalog/bindings/document.lm2#L31039)
+- [`document.dom\dom_html_option_element_set_default_selected`](../../docs/core_catalog/bindings/document.lm2#L31039)
 
   Set the defaultSelected property
 
@@ -1537,7 +1537,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_option_element_set_default_selected`](../../docs/core_catalog/bindings/document.lm2#L31039):**
 
   ```lm2
-  document\dom\libdom\dom_html_option_element_set_default_selected(input_option input_default_selected)
+  document.dom\libdom\dom_html_option_element_set_default_selected(input_option input_default_selected)
   ```
 
   **C implementation:** [html_option_element.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_option_element.c&lang=en#line-145)
@@ -1550,7 +1550,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_option_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L31052)
+- [`document.dom\dom_html_option_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L31052)
 
   Set the disabled property
 
@@ -1559,7 +1559,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_option_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L31052):**
 
   ```lm2
-  document\dom\libdom\dom_html_option_element_set_disabled(input_option input_disabled)
+  document.dom\libdom\dom_html_option_element_set_disabled(input_option input_disabled)
   ```
 
   **C implementation:** [html_option_element.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_option_element.c&lang=en#line-295)
@@ -1572,7 +1572,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_option_element_set_label`](../../docs/core_catalog/bindings/document.lm2#L31079)
+- [`document.dom\dom_html_option_element_set_label`](../../docs/core_catalog/bindings/document.lm2#L31079)
 
   Set the label property
 
@@ -1581,7 +1581,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_option_element_set_label`](../../docs/core_catalog/bindings/document.lm2#L31079):**
 
   ```lm2
-  document\dom\libdom\dom_html_option_element_set_label(input_option input_label)
+  document.dom\libdom\dom_html_option_element_set_label(input_option input_label)
   ```
 
   **C implementation:** [html_option_element.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_option_element.c&lang=en#line-327)
@@ -1594,7 +1594,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_option_element_set_selected`](../../docs/core_catalog/bindings/document.lm2#L31065)
+- [`document.dom\dom_html_option_element_set_selected`](../../docs/core_catalog/bindings/document.lm2#L31065)
 
   Set the selected property
 
@@ -1603,7 +1603,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_option_element_set_selected`](../../docs/core_catalog/bindings/document.lm2#L31065):**
 
   ```lm2
-  document\dom\libdom\dom_html_option_element_set_selected(input_option input_selected)
+  document.dom\libdom\dom_html_option_element_set_selected(input_option input_selected)
   ```
 
   **C implementation:** [html_option_element.c:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_option_element.c&lang=en#line-359)
@@ -1616,7 +1616,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_option_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L31092)
+- [`document.dom\dom_html_option_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L31092)
 
   Set the value property
 
@@ -1625,7 +1625,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_option_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L31092):**
 
   ```lm2
-  document\dom\libdom\dom_html_option_element_set_value(input_option input_value)
+  document.dom\libdom\dom_html_option_element_set_value(input_option input_value)
   ```
 
   **C implementation:** [html_option_element.c:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_option_element.c&lang=en#line-402)
@@ -1638,7 +1638,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_options_collection_get_length`](../../docs/core_catalog/bindings/document.lm2#L31229)
+- [`document.dom\dom_html_options_collection_get_length`](../../docs/core_catalog/bindings/document.lm2#L31229)
 
   Get the length of this dom_html_options_collection
 
@@ -1647,7 +1647,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_options_collection_get_length`](../../docs/core_catalog/bindings/document.lm2#L31229):**
 
   ```lm2
-  document\dom\libdom\dom_html_options_collection_get_length(input_col input_len)
+  document.dom\libdom\dom_html_options_collection_get_length(input_col input_len)
   ```
 
   **C implementation:** [html_options_collection.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_options_collection.c&lang=en#line-97)
@@ -1660,7 +1660,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_options_collection_item`](../../docs/core_catalog/bindings/document.lm2#L31259)
+- [`document.dom\dom_html_options_collection_item`](../../docs/core_catalog/bindings/document.lm2#L31259)
 
   Get the node with certain index
 
@@ -1669,7 +1669,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_options_collection_item`](../../docs/core_catalog/bindings/document.lm2#L31259):**
 
   ```lm2
-  document\dom\libdom\dom_html_options_collection_item(input_col input_index input_node)
+  document.dom\libdom\dom_html_options_collection_item(input_col input_index input_node)
   ```
 
   **C implementation:** [html_options_collection.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_options_collection.c&lang=en#line-128)
@@ -1682,7 +1682,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_options_collection_named_item`](../../docs/core_catalog/bindings/document.lm2#L31215)
+- [`document.dom\dom_html_options_collection_named_item`](../../docs/core_catalog/bindings/document.lm2#L31215)
 
   Get the node in the collection according name
 
@@ -1691,7 +1691,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_options_collection_named_item`](../../docs/core_catalog/bindings/document.lm2#L31215):**
 
   ```lm2
-  document\dom\libdom\dom_html_options_collection_named_item(input_col input_name input_node)
+  document.dom\libdom\dom_html_options_collection_named_item(input_col input_name input_node)
   ```
 
   **C implementation:** [html_options_collection.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_options_collection.c&lang=en#line-142)
@@ -1704,14 +1704,14 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_options_collection_ref`](../../docs/core_catalog/bindings/document.lm2#L35775)
+- [`document.dom\dom_html_options_collection_ref`](../../docs/core_catalog/bindings/document.lm2#L35775)
 
   Claim a reference on this collection
 
   **Call shape [`dom_html_options_collection_ref`](../../docs/core_catalog/bindings/document.lm2#L35775):**
 
   ```lm2
-  document\dom\libdom\dom_html_options_collection_ref(input_col)
+  document.dom\libdom\dom_html_options_collection_ref(input_col)
   ```
 
   <details>
@@ -1731,7 +1731,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_options_collection_set_length`](../../docs/core_catalog/bindings/document.lm2#L31243)
+- [`document.dom\dom_html_options_collection_set_length`](../../docs/core_catalog/bindings/document.lm2#L31243)
 
   Set the length of this dom_html_options_collection
 
@@ -1740,7 +1740,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_options_collection_set_length`](../../docs/core_catalog/bindings/document.lm2#L31243):**
 
   ```lm2
-  document\dom\libdom\dom_html_options_collection_set_length(input_col input_len)
+  document.dom\libdom\dom_html_options_collection_set_length(input_col input_len)
   ```
 
   **C implementation:** [html_options_collection.c:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_options_collection.c&lang=en#line-110)
@@ -1753,14 +1753,14 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_options_collection_unref`](../../docs/core_catalog/bindings/document.lm2#L35781)
+- [`document.dom\dom_html_options_collection_unref`](../../docs/core_catalog/bindings/document.lm2#L35781)
 
   Relese a reference on this collection
 
   **Call shape [`dom_html_options_collection_unref`](../../docs/core_catalog/bindings/document.lm2#L35781):**
 
   ```lm2
-  document\dom\libdom\dom_html_options_collection_unref(input_col)
+  document.dom\libdom\dom_html_options_collection_unref(input_col)
   ```
 
   <details>
@@ -1780,7 +1780,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_select_element_blur`](../../docs/core_catalog/bindings/document.lm2#L35975)
+- [`document.dom\dom_html_select_element_blur`](../../docs/core_catalog/bindings/document.lm2#L35975)
 
   Blur this control
 
@@ -1789,7 +1789,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_select_element_blur`](../../docs/core_catalog/bindings/document.lm2#L35975):**
 
   ```lm2
-  document\dom\libdom\dom_html_select_element_blur(input_ele)
+  document.dom\libdom\dom_html_select_element_blur(input_ele)
   ```
 
   **C implementation:** [html_select_element.c:693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-693)
@@ -1802,7 +1802,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_select_element_focus`](../../docs/core_catalog/bindings/document.lm2#L35982)
+- [`document.dom\dom_html_select_element_focus`](../../docs/core_catalog/bindings/document.lm2#L35982)
 
   Focus this control
 
@@ -1811,7 +1811,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_select_element_focus`](../../docs/core_catalog/bindings/document.lm2#L35982):**
 
   ```lm2
-  document\dom\libdom\dom_html_select_element_focus(input_ele)
+  document.dom\libdom\dom_html_select_element_focus(input_ele)
   ```
 
   **C implementation:** [html_select_element.c:713](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-713)
@@ -1824,7 +1824,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_select_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L31797)
+- [`document.dom\dom_html_select_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L31797)
 
   Whether this element is disabled
 
@@ -1833,7 +1833,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_select_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L31797):**
 
   ```lm2
-  document\dom\libdom\dom_html_select_element_get_disabled(input_ele input_disabled)
+  document.dom\libdom\dom_html_select_element_get_disabled(input_ele input_disabled)
   ```
 
   **C implementation:** [html_select_element.c:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-497)
@@ -1846,7 +1846,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_select_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L31824)
+- [`document.dom\dom_html_select_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L31824)
 
   Get the form associated with a select
 
@@ -1855,7 +1855,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_select_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L31824):**
 
   ```lm2
-  document\dom\libdom\dom_html_select_element_get_form(input_ele input_form)
+  document.dom\libdom\dom_html_select_element_get_form(input_ele input_form)
   ```
 
   **C implementation:** [html_select_element.c:465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-465)
@@ -1868,7 +1868,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_select_element_get_length`](../../docs/core_catalog/bindings/document.lm2#L31907)
+- [`document.dom\dom_html_select_element_get_length`](../../docs/core_catalog/bindings/document.lm2#L31907)
 
   Get the number of options in this select element
 
@@ -1877,7 +1877,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_select_element_get_length`](../../docs/core_catalog/bindings/document.lm2#L31907):**
 
   ```lm2
-  document\dom\libdom\dom_html_select_element_get_length(input_ele input_len)
+  document.dom\libdom\dom_html_select_element_get_length(input_ele input_len)
   ```
 
   **C implementation:** [html_select_element.c:423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-423)
@@ -1890,7 +1890,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_select_element_get_multiple`](../../docs/core_catalog/bindings/document.lm2#L31810)
+- [`document.dom\dom_html_select_element_get_multiple`](../../docs/core_catalog/bindings/document.lm2#L31810)
 
   Whether this element can be multiple selected
 
@@ -1899,7 +1899,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_select_element_get_multiple`](../../docs/core_catalog/bindings/document.lm2#L31810):**
 
   ```lm2
-  document\dom\libdom\dom_html_select_element_get_multiple(input_ele input_multiple)
+  document.dom\libdom\dom_html_select_element_get_multiple(input_ele input_multiple)
   ```
 
   **C implementation:** [html_select_element.c:525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-525)
@@ -1912,7 +1912,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_select_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L31838)
+- [`document.dom\dom_html_select_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L31838)
 
   Get the name property
 
@@ -1921,7 +1921,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_select_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L31838):**
 
   ```lm2
-  document\dom\libdom\dom_html_select_element_get_name(input_ele input_name)
+  document.dom\libdom\dom_html_select_element_get_name(input_ele input_name)
   ```
 
   **C implementation:** [html_select_element.c:553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-553)
@@ -1934,7 +1934,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_select_element_get_selected_index`](../../docs/core_catalog/bindings/document.lm2#L31757)
+- [`document.dom\dom_html_select_element_get_selected_index`](../../docs/core_catalog/bindings/document.lm2#L31757)
 
   Get the ordinal index of the selected option
 
@@ -1943,7 +1943,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_select_element_get_selected_index`](../../docs/core_catalog/bindings/document.lm2#L31757):**
 
   ```lm2
-  document\dom\libdom\dom_html_select_element_get_selected_index(input_ele input_index)
+  document.dom\libdom\dom_html_select_element_get_selected_index(input_ele input_index)
   ```
 
   **C implementation:** [html_select_element.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-206)
@@ -1956,7 +1956,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_select_element_get_size`](../../docs/core_catalog/bindings/document.lm2#L31770)
+- [`document.dom\dom_html_select_element_get_size`](../../docs/core_catalog/bindings/document.lm2#L31770)
 
   Get the size property
 
@@ -1965,7 +1965,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_select_element_get_size`](../../docs/core_catalog/bindings/document.lm2#L31770):**
 
   ```lm2
-  document\dom\libdom\dom_html_select_element_get_size(input_ele input_size)
+  document.dom\libdom\dom_html_select_element_get_size(input_ele input_size)
   ```
 
   **C implementation:** [html_select_element.c:586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-586)
@@ -1978,7 +1978,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_select_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L31783)
+- [`document.dom\dom_html_select_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L31783)
 
   Get the tabindex property
 
@@ -1987,7 +1987,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_select_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L31783):**
 
   ```lm2
-  document\dom\libdom\dom_html_select_element_get_tab_index(input_ele input_tab_index)
+  document.dom\libdom\dom_html_select_element_get_tab_index(input_ele input_tab_index)
   ```
 
   **C implementation:** [html_select_element.c:614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-614)
@@ -2000,7 +2000,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_select_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L31851)
+- [`document.dom\dom_html_select_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L31851)
 
   Get the type of selection control
 
@@ -2009,7 +2009,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_select_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L31851):**
 
   ```lm2
-  document\dom\libdom\dom_html_select_element_get_type(input_ele input_type)
+  document.dom\libdom\dom_html_select_element_get_type(input_ele input_type)
   ```
 
   **C implementation:** [html_select_element.c:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-180)
@@ -2022,7 +2022,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_select_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L31864)
+- [`document.dom\dom_html_select_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L31864)
 
   Get the value of this form control
 
@@ -2031,7 +2031,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_select_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L31864):**
 
   ```lm2
-  document\dom\libdom\dom_html_select_element_get_value(input_ele input_value)
+  document.dom\libdom\dom_html_select_element_get_value(input_ele input_value)
   ```
 
   **C implementation:** [html_select_element.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-303)
@@ -2044,12 +2044,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_select_element_remove`](../../docs/core_catalog/bindings/document.lm2#L31655)
+- [`document.dom\dom_html_select_element_remove`](../../docs/core_catalog/bindings/document.lm2#L31655)
 
   **Call shape [`dom_html_select_element_remove`](../../docs/core_catalog/bindings/document.lm2#L31655):**
 
   ```lm2
-  document\dom\libdom\dom_html_select_element_remove(input_ele input_index)
+  document.dom\libdom\dom_html_select_element_remove(input_ele input_index)
   ```
 
   **C implementation:** [html_select_element.c:650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-650)
@@ -2062,7 +2062,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_select_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L31703)
+- [`document.dom\dom_html_select_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L31703)
 
   Set the disabled status of this element
 
@@ -2071,7 +2071,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_select_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L31703):**
 
   ```lm2
-  document\dom\libdom\dom_html_select_element_set_disabled(input_ele input_disabled)
+  document.dom\libdom\dom_html_select_element_set_disabled(input_ele input_disabled)
   ```
 
   **C implementation:** [html_select_element.c:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-511)
@@ -2084,7 +2084,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_select_element_set_length`](../../docs/core_catalog/bindings/document.lm2#L31921)
+- [`document.dom\dom_html_select_element_set_length`](../../docs/core_catalog/bindings/document.lm2#L31921)
 
   Set the number of options in this select element
 
@@ -2095,7 +2095,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_select_element_set_length`](../../docs/core_catalog/bindings/document.lm2#L31921):**
 
   ```lm2
-  document\dom\libdom\dom_html_select_element_set_length(input_ele input_len)
+  document.dom\libdom\dom_html_select_element_set_length(input_ele input_len)
   ```
 
   **C implementation:** [html_select_element.c:449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-449)
@@ -2108,7 +2108,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_select_element_set_multiple`](../../docs/core_catalog/bindings/document.lm2#L31716)
+- [`document.dom\dom_html_select_element_set_multiple`](../../docs/core_catalog/bindings/document.lm2#L31716)
 
   Set whether this element can be multiple selected
 
@@ -2117,7 +2117,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_select_element_set_multiple`](../../docs/core_catalog/bindings/document.lm2#L31716):**
 
   ```lm2
-  document\dom\libdom\dom_html_select_element_set_multiple(input_ele input_multiple)
+  document.dom\libdom\dom_html_select_element_set_multiple(input_ele input_multiple)
   ```
 
   **C implementation:** [html_select_element.c:539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-539)
@@ -2130,7 +2130,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_select_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L31730)
+- [`document.dom\dom_html_select_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L31730)
 
   Set the name property
 
@@ -2139,7 +2139,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_select_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L31730):**
 
   ```lm2
-  document\dom\libdom\dom_html_select_element_set_name(input_ele input_name)
+  document.dom\libdom\dom_html_select_element_set_name(input_ele input_name)
   ```
 
   **C implementation:** [html_select_element.c:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-569)
@@ -2152,7 +2152,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_select_element_set_selected_index`](../../docs/core_catalog/bindings/document.lm2#L31663)
+- [`document.dom\dom_html_select_element_set_selected_index`](../../docs/core_catalog/bindings/document.lm2#L31663)
 
   Set the ordinal index of the selected option
 
@@ -2161,7 +2161,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_select_element_set_selected_index`](../../docs/core_catalog/bindings/document.lm2#L31663):**
 
   ```lm2
-  document\dom\libdom\dom_html_select_element_set_selected_index(input_ele input_index)
+  document.dom\libdom\dom_html_select_element_set_selected_index(input_ele input_index)
   ```
 
   **C implementation:** [html_select_element.c:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-264)
@@ -2174,7 +2174,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_select_element_set_size`](../../docs/core_catalog/bindings/document.lm2#L31676)
+- [`document.dom\dom_html_select_element_set_size`](../../docs/core_catalog/bindings/document.lm2#L31676)
 
   Set the size property
 
@@ -2183,7 +2183,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_select_element_set_size`](../../docs/core_catalog/bindings/document.lm2#L31676):**
 
   ```lm2
-  document\dom\libdom\dom_html_select_element_set_size(input_ele input_size)
+  document.dom\libdom\dom_html_select_element_set_size(input_ele input_size)
   ```
 
   <a id="worked-capi_3d4d14ddae1d214d"></a>
@@ -2192,7 +2192,7 @@ Form controls store values, selection state and availability. Input, select, tex
   Call `dom_html_select_element_set_size` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :document\dom\libdom\dom_exception document\dom\libdom\dom_html_select_element_set_size(ele size)
+  observed :document.dom\libdom\dom_exception document.dom\libdom\dom_html_select_element_set_size(ele size)
   matched :int (observed = expectedStatus)
   ```
 
@@ -2208,7 +2208,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_select_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L31689)
+- [`document.dom\dom_html_select_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L31689)
 
   Set the tabindex property
 
@@ -2217,7 +2217,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_select_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L31689):**
 
   ```lm2
-  document\dom\libdom\dom_html_select_element_set_tab_index(input_ele input_tab_index)
+  document.dom\libdom\dom_html_select_element_set_tab_index(input_ele input_tab_index)
   ```
 
   **C implementation:** [html_select_element.c:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-628)
@@ -2230,7 +2230,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_select_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L31743)
+- [`document.dom\dom_html_select_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L31743)
 
   Set the value of this form control
 
@@ -2239,7 +2239,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_select_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L31743):**
 
   ```lm2
-  document\dom\libdom\dom_html_select_element_set_value(input_ele input_value)
+  document.dom\libdom\dom_html_select_element_set_value(input_ele input_value)
   ```
 
   **C implementation:** [html_select_element.c:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-363)
@@ -2261,7 +2261,7 @@ Form controls store values, selection state and availability. Input, select, tex
 | `name`, `value`, `default_value`, `form`, `type` | The associated form, its target/method/encoding or a field’s string value. Default_value and value represent the initial and current values. |
 | `disabled`, `read_only`, `rows`, `cols`, `tab_index`, `access_key` | Availability/selection state and input limits. Checked/selected is current state, default_* is initial state, and rows/cols controls text-field dimensions. |
 
-- [`document\dom\dom_html_text_area_element_blur`](../../docs/core_catalog/bindings/document.lm2#L35819)
+- [`document.dom\dom_html_text_area_element_blur`](../../docs/core_catalog/bindings/document.lm2#L35819)
 
   Blur this control
 
@@ -2270,7 +2270,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_text_area_element_blur`](../../docs/core_catalog/bindings/document.lm2#L35819):**
 
   ```lm2
-  document\dom\libdom\dom_html_text_area_element_blur(input_ele)
+  document.dom\libdom\dom_html_text_area_element_blur(input_ele)
   ```
 
   **C implementation:** [html_text_area_element.c:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-470)
@@ -2283,7 +2283,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_text_area_element_focus`](../../docs/core_catalog/bindings/document.lm2#L35826)
+- [`document.dom\dom_html_text_area_element_focus`](../../docs/core_catalog/bindings/document.lm2#L35826)
 
   Focus this control
 
@@ -2292,7 +2292,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_text_area_element_focus`](../../docs/core_catalog/bindings/document.lm2#L35826):**
 
   ```lm2
-  document\dom\libdom\dom_html_text_area_element_focus(input_ele)
+  document.dom\libdom\dom_html_text_area_element_focus(input_ele)
   ```
 
   **C implementation:** [html_text_area_element.c:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-490)
@@ -2305,12 +2305,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_text_area_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L33348)
+- [`document.dom\dom_html_text_area_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L33348)
 
   **Call shape [`dom_html_text_area_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L33348):**
 
   ```lm2
-  document\dom\libdom\dom_html_text_area_element_get_access_key(input_text_area input_access_key)
+  document.dom\libdom\dom_html_text_area_element_get_access_key(input_text_area input_access_key)
   ```
 
   **Macro-generated implementation:** [html_text_area_element.c:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-388) · [macro body: html_text_area_element.c:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-351)
@@ -2323,12 +2323,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_text_area_element_get_cols`](../../docs/core_catalog/bindings/document.lm2#L33275)
+- [`document.dom\dom_html_text_area_element_get_cols`](../../docs/core_catalog/bindings/document.lm2#L33275)
 
   **Call shape [`dom_html_text_area_element_get_cols`](../../docs/core_catalog/bindings/document.lm2#L33275):**
 
   ```lm2
-  document\dom\libdom\dom_html_text_area_element_get_cols(input_text_area input_cols)
+  document.dom\libdom\dom_html_text_area_element_get_cols(input_text_area input_cols)
   ```
 
   **C implementation:** [html_text_area_element.c:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-417)
@@ -2341,7 +2341,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_text_area_element_get_default_value`](../../docs/core_catalog/bindings/document.lm2#L33361)
+- [`document.dom\dom_html_text_area_element_get_default_value`](../../docs/core_catalog/bindings/document.lm2#L33361)
 
   Get the defaultValue property
 
@@ -2350,7 +2350,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_text_area_element_get_default_value`](../../docs/core_catalog/bindings/document.lm2#L33361):**
 
   ```lm2
-  document\dom\libdom\dom_html_text_area_element_get_default_value(input_text_area input_default_value)
+  document.dom\libdom\dom_html_text_area_element_get_default_value(input_text_area input_default_value)
   ```
 
   **C implementation:** [html_text_area_element.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-171)
@@ -2363,7 +2363,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_text_area_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L33311)
+- [`document.dom\dom_html_text_area_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L33311)
 
   Get the disabled property
 
@@ -2372,7 +2372,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_text_area_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L33311):**
 
   ```lm2
-  document\dom\libdom\dom_html_text_area_element_get_disabled(input_text_area input_disabled)
+  document.dom\libdom\dom_html_text_area_element_get_disabled(input_text_area input_disabled)
   ```
 
   **C implementation:** [html_text_area_element.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-115)
@@ -2385,12 +2385,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_text_area_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L33336)
+- [`document.dom\dom_html_text_area_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L33336)
 
   **Call shape [`dom_html_text_area_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L33336):**
 
   ```lm2
-  document\dom\libdom\dom_html_text_area_element_get_form(input_text_area input_form)
+  document.dom\libdom\dom_html_text_area_element_get_form(input_text_area input_form)
   ```
 
   **C implementation:** [html_text_area_element.c:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-445)
@@ -2403,12 +2403,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_text_area_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L33372)
+- [`document.dom\dom_html_text_area_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L33372)
 
   **Call shape [`dom_html_text_area_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L33372):**
 
   ```lm2
-  document\dom\libdom\dom_html_text_area_element_get_name(input_text_area input_name)
+  document.dom\libdom\dom_html_text_area_element_get_name(input_text_area input_name)
   ```
 
   **Macro-generated implementation:** [html_text_area_element.c:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-389) · [macro body: html_text_area_element.c:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-351)
@@ -2421,7 +2421,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_text_area_element_get_read_only`](../../docs/core_catalog/bindings/document.lm2#L33324)
+- [`document.dom\dom_html_text_area_element_get_read_only`](../../docs/core_catalog/bindings/document.lm2#L33324)
 
   Get the readOnly property
 
@@ -2430,7 +2430,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_text_area_element_get_read_only`](../../docs/core_catalog/bindings/document.lm2#L33324):**
 
   ```lm2
-  document\dom\libdom\dom_html_text_area_element_get_read_only(input_text_area input_read_only)
+  document.dom\libdom\dom_html_text_area_element_get_read_only(input_text_area input_read_only)
   ```
 
   **C implementation:** [html_text_area_element.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-143)
@@ -2443,12 +2443,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_text_area_element_get_rows`](../../docs/core_catalog/bindings/document.lm2#L33286)
+- [`document.dom\dom_html_text_area_element_get_rows`](../../docs/core_catalog/bindings/document.lm2#L33286)
 
   **Call shape [`dom_html_text_area_element_get_rows`](../../docs/core_catalog/bindings/document.lm2#L33286):**
 
   ```lm2
-  document\dom\libdom\dom_html_text_area_element_get_rows(input_text_area input_rows)
+  document.dom\libdom\dom_html_text_area_element_get_rows(input_text_area input_rows)
   ```
 
   <a id="worked-capi_f87ca8e1ec325103"></a>
@@ -2457,7 +2457,7 @@ Form controls store values, selection state and availability. Input, select, tex
   Call `dom_html_text_area_element_get_rows` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :document\dom\libdom\dom_exception document\dom\libdom\dom_html_text_area_element_get_rows(text_area rows)
+  observed :document.dom\libdom\dom_exception document.dom\libdom\dom_html_text_area_element_get_rows(text_area rows)
   matched :int (observed = expectedStatus)
   ```
 
@@ -2473,12 +2473,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_text_area_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L33297)
+- [`document.dom\dom_html_text_area_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L33297)
 
   **Call shape [`dom_html_text_area_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L33297):**
 
   ```lm2
-  document\dom\libdom\dom_html_text_area_element_get_tab_index(input_text_area input_tab_index)
+  document.dom\libdom\dom_html_text_area_element_get_tab_index(input_text_area input_tab_index)
   ```
 
   **C implementation:** [html_text_area_element.c:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-403)
@@ -2491,12 +2491,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_text_area_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L33383)
+- [`document.dom\dom_html_text_area_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L33383)
 
   **Call shape [`dom_html_text_area_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L33383):**
 
   ```lm2
-  document\dom\libdom\dom_html_text_area_element_get_type(input_text_area input_type)
+  document.dom\libdom\dom_html_text_area_element_get_type(input_text_area input_type)
   ```
 
   **C implementation:** [html_text_area_element.c:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-391)
@@ -2509,7 +2509,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_text_area_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L33396)
+- [`document.dom\dom_html_text_area_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L33396)
 
   Get the value property
 
@@ -2518,7 +2518,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_text_area_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L33396):**
 
   ```lm2
-  document\dom\libdom\dom_html_text_area_element_get_value(input_text_area input_value)
+  document.dom\libdom\dom_html_text_area_element_get_value(input_text_area input_value)
   ```
 
   **C implementation:** [html_text_area_element.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-221)
@@ -2531,7 +2531,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_text_area_element_select`](../../docs/core_catalog/bindings/document.lm2#L35833)
+- [`document.dom\dom_html_text_area_element_select`](../../docs/core_catalog/bindings/document.lm2#L35833)
 
   Select this control
 
@@ -2540,7 +2540,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_text_area_element_select`](../../docs/core_catalog/bindings/document.lm2#L35833):**
 
   ```lm2
-  document\dom\libdom\dom_html_text_area_element_select(input_ele)
+  document.dom\libdom\dom_html_text_area_element_select(input_ele)
   ```
 
   **C implementation:** [html_text_area_element.c:510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-510)
@@ -2553,12 +2553,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_text_area_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L33226)
+- [`document.dom\dom_html_text_area_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L33226)
 
   **Call shape [`dom_html_text_area_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L33226):**
 
   ```lm2
-  document\dom\libdom\dom_html_text_area_element_set_access_key(input_text_area input_access_key)
+  document.dom\libdom\dom_html_text_area_element_set_access_key(input_text_area input_access_key)
   ```
 
   **Macro-generated implementation:** [html_text_area_element.c:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-388) · [macro body: html_text_area_element.c:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-368)
@@ -2571,12 +2571,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_text_area_element_set_cols`](../../docs/core_catalog/bindings/document.lm2#L33408)
+- [`document.dom\dom_html_text_area_element_set_cols`](../../docs/core_catalog/bindings/document.lm2#L33408)
 
   **Call shape [`dom_html_text_area_element_set_cols`](../../docs/core_catalog/bindings/document.lm2#L33408):**
 
   ```lm2
-  document\dom\libdom\dom_html_text_area_element_set_cols(input_text_area input_cols)
+  document.dom\libdom\dom_html_text_area_element_set_cols(input_text_area input_cols)
   ```
 
   **C implementation:** [html_text_area_element.c:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-424)
@@ -2589,7 +2589,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_text_area_element_set_default_value`](../../docs/core_catalog/bindings/document.lm2#L33239)
+- [`document.dom\dom_html_text_area_element_set_default_value`](../../docs/core_catalog/bindings/document.lm2#L33239)
 
   Set the defaultValue property
 
@@ -2598,7 +2598,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_text_area_element_set_default_value`](../../docs/core_catalog/bindings/document.lm2#L33239):**
 
   ```lm2
-  document\dom\libdom\dom_html_text_area_element_set_default_value(input_text_area input_default_value)
+  document.dom\libdom\dom_html_text_area_element_set_default_value(input_text_area input_default_value)
   ```
 
   **C implementation:** [html_text_area_element.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-199)
@@ -2611,7 +2611,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_text_area_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L33201)
+- [`document.dom\dom_html_text_area_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L33201)
 
   Set the disabled property
 
@@ -2620,7 +2620,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_text_area_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L33201):**
 
   ```lm2
-  document\dom\libdom\dom_html_text_area_element_set_disabled(input_text_area input_disabled)
+  document.dom\libdom\dom_html_text_area_element_set_disabled(input_text_area input_disabled)
   ```
 
   **C implementation:** [html_text_area_element.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-129)
@@ -2633,12 +2633,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_text_area_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L33250)
+- [`document.dom\dom_html_text_area_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L33250)
 
   **Call shape [`dom_html_text_area_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L33250):**
 
   ```lm2
-  document\dom\libdom\dom_html_text_area_element_set_name(input_text_area input_name)
+  document.dom\libdom\dom_html_text_area_element_set_name(input_text_area input_name)
   ```
 
   **Macro-generated implementation:** [html_text_area_element.c:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-389) · [macro body: html_text_area_element.c:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-368)
@@ -2651,7 +2651,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_text_area_element_set_read_only`](../../docs/core_catalog/bindings/document.lm2#L33214)
+- [`document.dom\dom_html_text_area_element_set_read_only`](../../docs/core_catalog/bindings/document.lm2#L33214)
 
   Set the readOnly property
 
@@ -2660,7 +2660,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_text_area_element_set_read_only`](../../docs/core_catalog/bindings/document.lm2#L33214):**
 
   ```lm2
-  document\dom\libdom\dom_html_text_area_element_set_read_only(input_text_area input_read_only)
+  document.dom\libdom\dom_html_text_area_element_set_read_only(input_text_area input_read_only)
   ```
 
   **C implementation:** [html_text_area_element.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-157)
@@ -2673,12 +2673,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_text_area_element_set_rows`](../../docs/core_catalog/bindings/document.lm2#L33419)
+- [`document.dom\dom_html_text_area_element_set_rows`](../../docs/core_catalog/bindings/document.lm2#L33419)
 
   **Call shape [`dom_html_text_area_element_set_rows`](../../docs/core_catalog/bindings/document.lm2#L33419):**
 
   ```lm2
-  document\dom\libdom\dom_html_text_area_element_set_rows(input_text_area input_rows)
+  document.dom\libdom\dom_html_text_area_element_set_rows(input_text_area input_rows)
   ```
 
   **C implementation:** [html_text_area_element.c:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-438)
@@ -2691,12 +2691,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_text_area_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L33430)
+- [`document.dom\dom_html_text_area_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L33430)
 
   **Call shape [`dom_html_text_area_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L33430):**
 
   ```lm2
-  document\dom\libdom\dom_html_text_area_element_set_tab_index(input_text_area input_tab_index)
+  document.dom\libdom\dom_html_text_area_element_set_tab_index(input_text_area input_tab_index)
   ```
 
   **C implementation:** [html_text_area_element.c:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-410)
@@ -2709,7 +2709,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_text_area_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L33263)
+- [`document.dom\dom_html_text_area_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L33263)
 
   Set the value property
 
@@ -2718,7 +2718,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_text_area_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L33263):**
 
   ```lm2
-  document\dom\libdom\dom_html_text_area_element_set_value(input_text_area input_value)
+  document.dom\libdom\dom_html_text_area_element_set_value(input_text_area input_value)
   ```
 
   **C implementation:** [html_text_area_element.c:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-254)
@@ -2741,12 +2741,12 @@ Form controls store values, selection state and availability. Input, select, tex
 | `access_key` | Availability/selection state and input limits. Checked/selected is current state, default_* is initial state, and rows/cols controls text-field dimensions. |
 | `html_for`, `col` | A list item and insertion position, index or returned collection. Html_for links a label to a form-control ID. |
 
-- [`document\dom\dom_document_get_input_encoding`](../../docs/core_catalog/bindings/document.lm2#L34253)
+- [`document.dom\dom_document_get_input_encoding`](../../docs/core_catalog/bindings/document.lm2#L34253)
 
   **Call shape [`dom_document_get_input_encoding`](../../docs/core_catalog/bindings/document.lm2#L34253):**
 
   ```lm2
-  document\dom\libdom\dom_document_get_input_encoding(input_doc input_result)
+  document.dom\libdom\dom_document_get_input_encoding(input_doc input_result)
   ```
 
   **Implementation in header:** [document.h:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-323) · [LMX adapter: document.lm2:34245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34245)
@@ -2759,12 +2759,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_document_get_forms`](../../docs/core_catalog/bindings/document.lm2#L28338)
+- [`document.dom\dom_html_document_get_forms`](../../docs/core_catalog/bindings/document.lm2#L28338)
 
   **Call shape [`dom_html_document_get_forms`](../../docs/core_catalog/bindings/document.lm2#L28338):**
 
   ```lm2
-  document\dom\libdom\dom_html_document_get_forms(input_doc input_col)
+  document.dom\libdom\dom_html_document_get_forms(input_doc input_col)
   ```
 
   **Implementation in header:** [html_document.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=en#line-160) · [LMX adapter: document.lm2:28319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28319)
@@ -2777,7 +2777,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_field_set_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L28388)
+- [`document.dom\dom_html_field_set_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L28388)
 
   Get the dom_html_form_element object
 
@@ -2786,7 +2786,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_field_set_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L28388):**
 
   ```lm2
-  document\dom\libdom\dom_html_field_set_element_get_form(input_ele input_form)
+  document.dom\libdom\dom_html_field_set_element_get_form(input_ele input_form)
   ```
 
   **C implementation:** [html_fieldset_element.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_fieldset_element.c&lang=en#line-155)
@@ -2799,7 +2799,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_isindex_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L29914)
+- [`document.dom\dom_html_isindex_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L29914)
 
   Get the form element which contains this element
 
@@ -2808,7 +2808,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_isindex_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L29914):**
 
   ```lm2
-  document\dom\libdom\dom_html_isindex_element_get_form(input_ele input_form)
+  document.dom\libdom\dom_html_isindex_element_get_form(input_ele input_form)
   ```
 
   **C implementation:** [html_isindex_element.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_isindex_element.c&lang=en#line-195)
@@ -2821,12 +2821,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_label_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L29963)
+- [`document.dom\dom_html_label_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L29963)
 
   **Call shape [`dom_html_label_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L29963):**
 
   ```lm2
-  document\dom\libdom\dom_html_label_element_get_access_key(input_ele input_access_key)
+  document.dom\libdom\dom_html_label_element_get_access_key(input_ele input_access_key)
   ```
 
   **Macro-generated implementation:** [html_label_element.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_label_element.c&lang=en#line-217) · [macro body: html_label_element.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_label_element.c&lang=en#line-181)
@@ -2839,7 +2839,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_label_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L29951)
+- [`document.dom\dom_html_label_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L29951)
 
   Get the dom_html_form_element object
 
@@ -2848,7 +2848,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_label_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L29951):**
 
   ```lm2
-  document\dom\libdom\dom_html_label_element_get_form(input_ele input_form)
+  document.dom\libdom\dom_html_label_element_get_form(input_ele input_form)
   ```
 
   <a id="worked-capi_b42e50bc2d8e7d76"></a>
@@ -2857,7 +2857,7 @@ Form controls store values, selection state and availability. Input, select, tex
   Call `dom_html_label_element_get_form` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :document\dom\libdom\dom_exception document\dom\libdom\dom_html_label_element_get_form(ele form)
+  observed :document.dom\libdom\dom_exception document.dom\libdom\dom_html_label_element_get_form(ele form)
   matched :int (observed = expectedStatus)
   ```
 
@@ -2873,12 +2873,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_label_element_get_html_for`](../../docs/core_catalog/bindings/document.lm2#L29974)
+- [`document.dom\dom_html_label_element_get_html_for`](../../docs/core_catalog/bindings/document.lm2#L29974)
 
   **Call shape [`dom_html_label_element_get_html_for`](../../docs/core_catalog/bindings/document.lm2#L29974):**
 
   ```lm2
-  document\dom\libdom\dom_html_label_element_get_html_for(input_ele input_html_for)
+  document.dom\libdom\dom_html_label_element_get_html_for(input_ele input_html_for)
   ```
 
   **Macro-generated implementation:** [html_label_element.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_label_element.c&lang=en#line-218) · [macro body: html_label_element.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_label_element.c&lang=en#line-181)
@@ -2891,12 +2891,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_label_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L29926)
+- [`document.dom\dom_html_label_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L29926)
 
   **Call shape [`dom_html_label_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L29926):**
 
   ```lm2
-  document\dom\libdom\dom_html_label_element_set_access_key(input_ele input_access_key)
+  document.dom\libdom\dom_html_label_element_set_access_key(input_ele input_access_key)
   ```
 
   **Macro-generated implementation:** [html_label_element.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_label_element.c&lang=en#line-217) · [macro body: html_label_element.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_label_element.c&lang=en#line-198)
@@ -2909,12 +2909,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_label_element_set_html_for`](../../docs/core_catalog/bindings/document.lm2#L29937)
+- [`document.dom\dom_html_label_element_set_html_for`](../../docs/core_catalog/bindings/document.lm2#L29937)
 
   **Call shape [`dom_html_label_element_set_html_for`](../../docs/core_catalog/bindings/document.lm2#L29937):**
 
   ```lm2
-  document\dom\libdom\dom_html_label_element_set_html_for(input_ele input_html_for)
+  document.dom\libdom\dom_html_label_element_set_html_for(input_ele input_html_for)
   ```
 
   **Macro-generated implementation:** [html_label_element.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_label_element.c&lang=en#line-218) · [macro body: html_label_element.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_label_element.c&lang=en#line-198)
@@ -2927,7 +2927,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_legend_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L30011)
+- [`document.dom\dom_html_legend_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L30011)
 
   Get the dom_html_form_element object
 
@@ -2936,7 +2936,7 @@ Form controls store values, selection state and availability. Input, select, tex
   **Call shape [`dom_html_legend_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L30011):**
 
   ```lm2
-  document\dom\libdom\dom_html_legend_element_get_form(input_ele input_form)
+  document.dom\libdom\dom_html_legend_element_get_form(input_ele input_form)
   ```
 
   **C implementation:** [html_legend_element.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_legend_element.c&lang=en#line-96)
@@ -2949,12 +2949,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_object_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L30719)
+- [`document.dom\dom_html_object_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L30719)
 
   **Call shape [`dom_html_object_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L30719):**
 
   ```lm2
-  document\dom\libdom\dom_html_object_element_get_form(input_ele input_form)
+  document.dom\libdom\dom_html_object_element_get_form(input_ele input_form)
   ```
 
   **C implementation:** [html_object_element.c:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-260)

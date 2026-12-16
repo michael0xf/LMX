@@ -3,11 +3,11 @@
 
 C99Signatures_control_extra_pid:
     Facades:
-        PIDController_Init :: control\pid\case\ref_PIDController\pid_to_void
-        PIDController_Update :: control\pid\case\mixed_ref_PIDController_float_float\pid_setpoint_measurement_to_float
+        PIDController_Init :: control.pid\case\ref_PIDController\pid_to_void
+        PIDController_Update :: control.pid\case\mixed_ref_PIDController_float_float\pid_setpoint_measurement_to_float
     Native:
-        PIDController_Init :: control\pid\case\ref_PIDController\pid_to_void
-        PIDController_Update :: control\pid\case\mixed_ref_PIDController_float_float\pid_setpoint_measurement_to_float
+        PIDController_Init :: control.pid\case\ref_PIDController\pid_to_void
+        PIDController_Update :: control.pid\case\mixed_ref_PIDController_float_float\pid_setpoint_measurement_to_float
 
 C99SignatureIndex_control_extra_pid:
     format :[]char "lmx.named-c-contracts.v1"

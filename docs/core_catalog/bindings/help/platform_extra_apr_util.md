@@ -12,7 +12,7 @@ Base64Capacity:
     return: int
     run:
         sourceBytes :int 3
-        return: document\binary\apr_util\base64_encode_len(sourceBytes)
+        return: document.binary\apr_util\base64_encode_len(sourceBytes)
 ```
 
 Three bytes encode to four characters. With the terminator the result needs 5 bytes.
@@ -70,7 +70,7 @@ APU_DECLARE ( int ) apr_base64_decode ( char * plain_dst , const char * coded_sr
 **Call shape [`apr_base64_decode`](../document.lm2#L585):**
 
 ```lm2
-document\binary\apr_util\base64_decode(input_plain_dst input_coded_src)
+document.binary\apr_util\base64_decode(input_plain_dst input_coded_src)
 ```
 
 **C implementation:** [apr_base64.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fencoding%2Fapr_base64.c&lang=en#line-145)
@@ -103,7 +103,7 @@ APU_DECLARE ( int ) apr_base64_decode_binary ( unsigned char * plain_dst , const
 **Call shape [`apr_base64_decode_binary`](../document.lm2#L631):**
 
 ```lm2
-document\binary\apr_util\base64_decode_binary(input_plain_dst input_coded_src)
+document.binary\apr_util\base64_decode_binary(input_plain_dst input_coded_src)
 ```
 
 **C implementation:** [apr_base64.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fencoding%2Fapr_base64.c&lang=en#line-165)
@@ -135,7 +135,7 @@ APU_DECLARE ( int ) apr_base64_decode_len ( const char * coded_src )
 **Call shape [`apr_base64_decode_len`](../document.lm2#L559):**
 
 ```lm2
-document\binary\apr_util\base64_decode_len(input_coded_src)
+document.binary\apr_util\base64_decode_len(input_coded_src)
 ```
 
 **C implementation:** [apr_base64.c:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fencoding%2Fapr_base64.c&lang=en#line-132)
@@ -169,7 +169,7 @@ APU_DECLARE ( int ) apr_base64_encode ( char * coded_dst , const char * plain_sr
 **Call shape [`apr_base64_encode`](../document.lm2#L601):**
 
 ```lm2
-document\binary\apr_util\base64_encode(input_coded_dst input_plain_src input_len_plain_src)
+document.binary\apr_util\base64_encode(input_coded_dst input_plain_src input_len_plain_src)
 ```
 
 **C implementation:** [apr_base64.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fencoding%2Fapr_base64.c&lang=en#line-216)
@@ -203,7 +203,7 @@ APU_DECLARE ( int ) apr_base64_encode_binary ( char * coded_dst , const unsigned
 **Call shape [`apr_base64_encode_binary`](../document.lm2#L617):**
 
 ```lm2
-document\binary\apr_util\base64_encode_binary(input_coded_dst input_plain_src input_len_plain_src)
+document.binary\apr_util\base64_encode_binary(input_coded_dst input_plain_src input_len_plain_src)
 ```
 
 **C implementation:** [apr_base64.c:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fencoding%2Fapr_base64.c&lang=en#line-257)
@@ -236,7 +236,7 @@ trailing \0
 **Call shape [`apr_base64_encode_len`](../document.lm2#L571):**
 
 ```lm2
-document\binary\apr_util\base64_encode_len(input_len)
+document.binary\apr_util\base64_encode_len(input_len)
 ```
 
 **C implementation:** [apr_base64.c:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fencoding%2Fapr_base64.c&lang=en#line-209)
@@ -273,7 +273,7 @@ APU_DECLARE ( apr_status_t ) apr_bcrypt_encode ( const char * pw , unsigned int 
 **Call shape [`apr_bcrypt_encode`](../hash.lm2#L143):**
 
 ```lm2
-hash\apr_util\bcrypt_encode(input_pw input_count input_salt input_salt_len input_out input_out_len)
+hash.apr_util\bcrypt_encode(input_pw input_count input_salt input_salt_len input_out input_out_len)
 ```
 
 **C implementation:** [apr_passwd.c:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_passwd.c&lang=en#line-302)
@@ -305,7 +305,7 @@ APU_DECLARE ( apr_status_t ) apr_brigade_cleanup ( void * data )
 **Call shape [`apr_brigade_cleanup`](../seq.lm2#L1919):**
 
 ```lm2
-seq\apr_util\brigade_cleanup(input_data)
+seq.apr_util\brigade_cleanup(input_data)
 ```
 
 **C implementation:** [apr_brigade.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=en#line-37)
@@ -338,7 +338,7 @@ APU_DECLARE ( apr_bucket_brigade * ) apr_brigade_create ( apr_pool_t * p , apr_b
 **Call shape [`apr_brigade_create`](../seq.lm2#L1727):**
 
 ```lm2
-seq\apr_util\brigade_create(input_p input_list)
+seq.apr_util\brigade_create(input_p input_list)
 ```
 
 **C implementation:** [apr_brigade.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=en#line-56)
@@ -370,7 +370,7 @@ APU_DECLARE ( apr_status_t ) apr_brigade_destroy ( apr_bucket_brigade * b )
 **Call shape [`apr_brigade_destroy`](../seq.lm2#L2020):**
 
 ```lm2
-seq\apr_util\brigade_destroy(input_b)
+seq.apr_util\brigade_destroy(input_b)
 ```
 
 **C implementation:** [apr_brigade.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=en#line-50)
@@ -404,7 +404,7 @@ APU_DECLARE ( apr_status_t ) apr_brigade_flatten ( apr_bucket_brigade * bb , cha
 **Call shape [`apr_brigade_flatten`](../seq.lm2#L1397):**
 
 ```lm2
-seq\apr_util\brigade_flatten(input_bb input_c input_len)
+seq.apr_util\brigade_flatten(input_bb input_c input_len)
 ```
 
 **C implementation:** [apr_brigade.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=en#line-223)
@@ -440,7 +440,7 @@ APU_DECLARE ( apr_bucket * ) apr_brigade_insert_file ( apr_bucket_brigade * bb ,
 **Call shape [`apr_brigade_insert_file`](../seq.lm2#L1381):**
 
 ```lm2
-seq\apr_util\brigade_insert_file(input_bb input_f input_start input_len input_p)
+seq.apr_util\brigade_insert_file(input_bb input_f input_start input_len input_p)
 ```
 
 **C implementation:** [apr_brigade.c:717](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=en#line-717)
@@ -474,7 +474,7 @@ APU_DECLARE ( apr_status_t ) apr_brigade_length ( apr_bucket_brigade * bb , int 
 **Call shape [`apr_brigade_length`](../seq.lm2#L1310):**
 
 ```lm2
-seq\apr_util\brigade_length(input_bb input_read_all input_length)
+seq.apr_util\brigade_length(input_bb input_read_all input_length)
 ```
 
 <a id="worked-capi_94d289b68256a79d"></a>
@@ -483,7 +483,7 @@ seq\apr_util\brigade_length(input_bb input_read_all input_length)
 Call `brigade_length` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :seq\apr_util\apr_status_t seq\apr_util\brigade_length(bb read_all length)
+observed :seq.apr_util\apr_status_t seq.apr_util\brigade_length(bb read_all length)
 matched :int (observed = expectedStatus)
 ```
 
@@ -521,7 +521,7 @@ brigade were shorter than `point`, or an error code.
 **Call shape [`apr_brigade_partition`](../seq.lm2#L1294):**
 
 ```lm2
-seq\apr_util\brigade_partition(input_b input_point input_after_point)
+seq.apr_util\brigade_partition(input_b input_point input_after_point)
 ```
 
 **C implementation:** [apr_brigade.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=en#line-104)
@@ -556,7 +556,7 @@ APU_DECLARE ( apr_status_t ) apr_brigade_pflatten ( apr_bucket_brigade * bb , ch
 **Call shape [`apr_brigade_pflatten`](../seq.lm2#L1414):**
 
 ```lm2
-seq\apr_util\brigade_pflatten(input_bb input_c input_len input_pool)
+seq.apr_util\brigade_pflatten(input_bb input_c input_len input_pool)
 ```
 
 **C implementation:** [apr_brigade.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=en#line-270)
@@ -625,7 +625,7 @@ APU_DECLARE ( apr_status_t ) apr_brigade_putc ( apr_bucket_brigade * b , apr_bri
 **Call shape [`apr_brigade_putc`](../seq.lm2#L1179):**
 
 ```lm2
-seq\apr_util\brigade_putc(input_b input_flush input_ctx input_c)
+seq.apr_util\brigade_putc(input_b input_flush input_ctx input_c)
 ```
 
 **C implementation:** [apr_brigade.c:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=en#line-432)
@@ -660,7 +660,7 @@ APU_DECLARE ( apr_status_t ) apr_brigade_puts ( apr_bucket_brigade * bb , apr_br
 **Call shape [`apr_brigade_puts`](../seq.lm2#L1197):**
 
 ```lm2
-seq\apr_util\brigade_puts(input_bb input_flush input_ctx input_str)
+seq.apr_util\brigade_puts(input_bb input_flush input_ctx input_str)
 ```
 
 **C implementation:** [apr_brigade.c:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=en#line-619)
@@ -726,7 +726,7 @@ APU_DECLARE ( apr_bucket_brigade * ) apr_brigade_split ( apr_bucket_brigade * b 
 **Call shape [`apr_brigade_split`](../seq.lm2#L1325):**
 
 ```lm2
-seq\apr_util\brigade_split(input_b input_e)
+seq.apr_util\brigade_split(input_b input_e)
 ```
 
 <details>
@@ -768,7 +768,7 @@ APU_DECLARE ( apr_bucket_brigade * ) apr_brigade_split_ex ( apr_bucket_brigade *
 **Call shape [`apr_brigade_split_ex`](../seq.lm2#L1361):**
 
 ```lm2
-seq\apr_util\brigade_split_ex(input_b input_e input_a)
+seq.apr_util\brigade_split_ex(input_b input_e input_a)
 ```
 
 <details>
@@ -811,7 +811,7 @@ APU_DECLARE ( apr_status_t ) apr_brigade_split_line ( apr_bucket_brigade * bbOut
 **Call shape [`apr_brigade_split_line`](../seq.lm2#L1342):**
 
 ```lm2
-seq\apr_util\brigade_split_line(input_bbOut input_bbIn input_block input_maxbytes)
+seq.apr_util\brigade_split_line(input_bbOut input_bbIn input_block input_maxbytes)
 ```
 
 **C implementation:** [apr_brigade.c:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=en#line-306)
@@ -845,7 +845,7 @@ APU_DECLARE ( apr_status_t ) apr_brigade_to_iovec ( apr_bucket_brigade * b , str
 **Call shape [`apr_brigade_to_iovec`](../seq.lm2#L1431):**
 
 ```lm2
-seq\apr_util\brigade_to_iovec(input_b input_vec input_nvec)
+seq.apr_util\brigade_to_iovec(input_b input_vec input_nvec)
 ```
 
 **C implementation:** [apr_brigade.c:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=en#line-364)
@@ -881,7 +881,7 @@ APU_DECLARE ( apr_status_t ) apr_brigade_vprintf ( apr_bucket_brigade * b , apr_
 **Call shape [`apr_brigade_vprintf`](../seq.lm2#L1237):**
 
 ```lm2
-seq\apr_util\brigade_vprintf(input_b input_flush input_ctx input_fmt input_va)
+seq.apr_util\brigade_vprintf(input_b input_flush input_ctx input_fmt input_va)
 ```
 
 **C implementation:** [apr_brigade.c:687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=en#line-687)
@@ -916,7 +916,7 @@ APU_DECLARE ( apr_status_t ) apr_brigade_vputstrs ( apr_bucket_brigade * b , apr
 **Call shape [`apr_brigade_vputstrs`](../seq.lm2#L1275):**
 
 ```lm2
-seq\apr_util\brigade_vputstrs(input_b input_flush input_ctx input_va)
+seq.apr_util\brigade_vputstrs(input_b input_flush input_ctx input_va)
 ```
 
 **C implementation:** [apr_brigade.c:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=en#line-399)
@@ -952,7 +952,7 @@ APU_DECLARE ( apr_status_t ) apr_brigade_write ( apr_bucket_brigade * b , apr_br
 **Call shape [`apr_brigade_write`](../seq.lm2#L1217):**
 
 ```lm2
-seq\apr_util\brigade_write(input_b input_flush input_ctx input_str input_nbyte)
+seq.apr_util\brigade_write(input_b input_flush input_ctx input_str input_nbyte)
 ```
 
 <details>
@@ -1007,7 +1007,7 @@ APU_DECLARE ( apr_status_t ) apr_brigade_writev ( apr_bucket_brigade * b , apr_b
 **Call shape [`apr_brigade_writev`](../seq.lm2#L1257):**
 
 ```lm2
-seq\apr_util\brigade_writev(input_b input_flush input_ctx input_vec input_nvec)
+seq.apr_util\brigade_writev(input_b input_flush input_ctx input_vec input_nvec)
 ```
 
 **C implementation:** [apr_brigade.c:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=en#line-498)
@@ -1040,7 +1040,7 @@ APU_DECLARE_NONSTD ( void * ) apr_bucket_alloc ( apr_size_t size , apr_bucket_al
 **Call shape [`apr_bucket_alloc`](../seq.lm2#L1029):**
 
 ```lm2
-seq\apr_util\bucket_alloc(input_size input_list)
+seq.apr_util\bucket_alloc(input_size input_list)
 ```
 
 **C implementation:** [apr_buckets_alloc.c:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_alloc.c&lang=en#line-156)
@@ -1073,7 +1073,7 @@ APU_DECLARE_NONSTD ( apr_size_t ) apr_bucket_alloc_aligned_floor ( apr_bucket_al
 **Call shape [`apr_bucket_alloc_aligned_floor`](../seq.lm2#L1108):**
 
 ```lm2
-seq\apr_util\bucket_alloc_aligned_floor(input_list input_size)
+seq.apr_util\bucket_alloc_aligned_floor(input_list input_size)
 ```
 
 **C implementation:** [apr_buckets_alloc.c:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_alloc.c&lang=en#line-125)
@@ -1105,7 +1105,7 @@ APU_DECLARE_NONSTD ( apr_bucket_alloc_t * ) apr_bucket_alloc_create ( apr_pool_t
 **Call shape [`apr_bucket_alloc_create`](../seq.lm2#L2035):**
 
 ```lm2
-seq\apr_util\bucket_alloc_create(input_p)
+seq.apr_util\bucket_alloc_create(input_p)
 ```
 
 <details>
@@ -1144,7 +1144,7 @@ APU_DECLARE_NONSTD ( apr_bucket_alloc_t * ) apr_bucket_alloc_create_ex ( apr_all
 **Call shape [`apr_bucket_alloc_create_ex`](../seq.lm2#L1957):**
 
 ```lm2
-seq\apr_util\bucket_alloc_create_ex(input_allocator)
+seq.apr_util\bucket_alloc_create_ex(input_allocator)
 ```
 
 <details>
@@ -1181,7 +1181,7 @@ APU_DECLARE_NONSTD ( void ) apr_bucket_alloc_destroy ( apr_bucket_alloc_t * list
 **Call shape [`apr_bucket_alloc_destroy`](../seq.lm2#L2008):**
 
 ```lm2
-seq\apr_util\bucket_alloc_destroy(input_list)
+seq.apr_util\bucket_alloc_destroy(input_list)
 ```
 
 **C implementation:** [apr_buckets_alloc.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_alloc.c&lang=en#line-112)
@@ -1214,7 +1214,7 @@ APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_copy_notimpl ( apr_bucket * e , a
 **Call shape [`apr_bucket_copy_notimpl`](../seq.lm2#L1656):**
 
 ```lm2
-seq\apr_util\bucket_copy_notimpl(input_e input_c)
+seq.apr_util\bucket_copy_notimpl(input_e input_c)
 ```
 
 **C implementation:** [apr_buckets.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets.c&lang=en#line-37)
@@ -1244,7 +1244,7 @@ APU_DECLARE_NONSTD ( void ) apr_bucket_destroy_noop ( void * data )
 **Call shape [`apr_bucket_destroy_noop`](../seq.lm2#L1944):**
 
 ```lm2
-seq\apr_util\bucket_destroy_noop(input_data)
+seq.apr_util\bucket_destroy_noop(input_data)
 ```
 
 **C implementation:** [apr_buckets.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets.c&lang=en#line-43)
@@ -1276,7 +1276,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_eos_create ( apr_bucket_alloc_t * list )
 **Call shape [`apr_bucket_eos_create`](../seq.lm2#L1991):**
 
 ```lm2
-seq\apr_util\bucket_eos_create(input_list)
+seq.apr_util\bucket_eos_create(input_list)
 ```
 
 **C implementation:** [apr_buckets_eos.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_eos.c&lang=en#line-37)
@@ -1308,7 +1308,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_eos_make ( apr_bucket * b )
 **Call shape [`apr_bucket_eos_make`](../seq.lm2#L1970):**
 
 ```lm2
-seq\apr_util\bucket_eos_make(input_b)
+seq.apr_util\bucket_eos_make(input_b)
 ```
 
 <a id="worked-capi_e6f00a40ef700cb3"></a>
@@ -1317,7 +1317,7 @@ seq\apr_util\bucket_eos_make(input_b)
 Save the address returned by `bucket_eos_make` and check it before accessing the data.
 
 ```lm2
-address :@seq\apr_util\apr_bucket seq\apr_util\bucket_eos_make(b)
+address :@seq.apr_util\apr_bucket seq.apr_util\bucket_eos_make(b)
 hasAddress :int (address != 0)
 ```
 
@@ -1356,7 +1356,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_file_create ( apr_file_t * fd , apr_off_
 **Call shape [`apr_bucket_file_create`](../seq.lm2#L1680):**
 
 ```lm2
-seq\apr_util\bucket_file_create(input_fd input_offset input_len input_p input_list)
+seq.apr_util\bucket_file_create(input_fd input_offset input_len input_p input_list)
 ```
 
 **C implementation:** [apr_buckets_file.c:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_file.c&lang=en#line-174)
@@ -1389,7 +1389,7 @@ APU_DECLARE ( apr_status_t ) apr_bucket_file_enable_mmap ( apr_bucket * b , int 
 **Call shape [`apr_bucket_file_enable_mmap`](../seq.lm2#L1507):**
 
 ```lm2
-seq\apr_util\bucket_file_enable_mmap(input_b input_enabled)
+seq.apr_util\bucket_file_enable_mmap(input_b input_enabled)
 ```
 
 **C implementation:** [apr_buckets_file.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_file.c&lang=en#line-187)
@@ -1425,7 +1425,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_file_make ( apr_bucket * b , apr_file_t 
 **Call shape [`apr_bucket_file_make`](../seq.lm2#L1562):**
 
 ```lm2
-seq\apr_util\bucket_file_make(input_b input_fd input_offset input_len input_p)
+seq.apr_util\bucket_file_make(input_b input_fd input_offset input_len input_p)
 ```
 
 **C implementation:** [apr_buckets_file.c:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_file.c&lang=en#line-154)
@@ -1458,7 +1458,7 @@ APU_DECLARE ( apr_status_t ) apr_bucket_file_set_buf_size ( apr_bucket * b , apr
 **Call shape [`apr_bucket_file_set_buf_size`](../seq.lm2#L1148):**
 
 ```lm2
-seq\apr_util\bucket_file_set_buf_size(input_b input_size)
+seq.apr_util\bucket_file_set_buf_size(input_b input_size)
 ```
 
 **C implementation:** [apr_buckets_file.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_file.c&lang=en#line-199)
@@ -1490,7 +1490,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_flush_create ( apr_bucket_alloc_t * list
 **Call shape [`apr_bucket_flush_create`](../seq.lm2#L1999):**
 
 ```lm2
-seq\apr_util\bucket_flush_create(input_list)
+seq.apr_util\bucket_flush_create(input_list)
 ```
 
 **C implementation:** [apr_buckets_flush.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_flush.c&lang=en#line-37)
@@ -1522,7 +1522,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_flush_make ( apr_bucket * b )
 **Call shape [`apr_bucket_flush_make`](../seq.lm2#L1978):**
 
 ```lm2
-seq\apr_util\bucket_flush_make(input_b)
+seq.apr_util\bucket_flush_make(input_b)
 ```
 
 **C implementation:** [apr_buckets_flush.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_flush.c&lang=en#line-27)
@@ -1552,7 +1552,7 @@ APU_DECLARE_NONSTD ( void ) apr_bucket_free ( void * block )
 **Call shape [`apr_bucket_free`](../seq.lm2#L1906):**
 
 ```lm2
-seq\apr_util\bucket_free(input_block)
+seq.apr_util\bucket_free(input_block)
 ```
 
 **C implementation:** [apr_buckets_alloc.c:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_alloc.c&lang=en#line-221)
@@ -1587,7 +1587,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_heap_create ( const char * buf , apr_siz
 **Call shape [`apr_bucket_heap_create`](../seq.lm2#L1050):**
 
 ```lm2
-seq\apr_util\bucket_heap_create(input_buf input_nbyte input_free_func input_list)
+seq.apr_util\bucket_heap_create(input_buf input_nbyte input_free_func input_list)
 ```
 
 **C implementation:** [apr_buckets_heap.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_heap.c&lang=en#line-76)
@@ -1622,7 +1622,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_heap_make ( apr_bucket * b , const char 
 **Call shape [`apr_bucket_heap_make`](../seq.lm2#L1475):**
 
 ```lm2
-seq\apr_util\bucket_heap_make(input_b input_buf input_nbyte input_free_func)
+seq.apr_util\bucket_heap_make(input_b input_buf input_nbyte input_free_func)
 ```
 
 **C implementation:** [apr_buckets_heap.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_heap.c&lang=en#line-43)
@@ -1656,7 +1656,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_immortal_create ( const char * buf , apr
 **Call shape [`apr_bucket_immortal_create`](../seq.lm2#L1066):**
 
 ```lm2
-seq\apr_util\bucket_immortal_create(input_buf input_nbyte input_list)
+seq.apr_util\bucket_immortal_create(input_buf input_nbyte input_list)
 ```
 
 **C implementation:** [apr_buckets_simple.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_simple.c&lang=en#line-68)
@@ -1690,7 +1690,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_immortal_make ( apr_bucket * b , const c
 **Call shape [`apr_bucket_immortal_make`](../seq.lm2#L1447):**
 
 ```lm2
-seq\apr_util\bucket_immortal_make(input_b input_buf input_nbyte)
+seq.apr_util\bucket_immortal_make(input_b input_buf input_nbyte)
 ```
 
 **C implementation:** [apr_buckets_simple.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_simple.c&lang=en#line-56)
@@ -1725,7 +1725,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_mmap_create ( apr_mmap_t * mm , apr_off_
 **Call shape [`apr_bucket_mmap_create`](../seq.lm2#L1712):**
 
 ```lm2
-seq\apr_util\bucket_mmap_create(input_mm input_start input_length input_list)
+seq.apr_util\bucket_mmap_create(input_mm input_start input_length input_list)
 ```
 
 **C implementation:** [apr_buckets_mmap.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_mmap.c&lang=en#line-90)
@@ -1760,7 +1760,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_mmap_make ( apr_bucket * b , apr_mmap_t 
 **Call shape [`apr_bucket_mmap_make`](../seq.lm2#L1580):**
 
 ```lm2
-seq\apr_util\bucket_mmap_make(input_b input_mm input_start input_length)
+seq.apr_util\bucket_mmap_make(input_b input_mm input_start input_length)
 ```
 
 **C implementation:** [apr_buckets_mmap.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_mmap.c&lang=en#line-71)
@@ -1793,7 +1793,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_pipe_create ( apr_file_t * thispipe , ap
 **Call shape [`apr_bucket_pipe_create`](../seq.lm2#L1694):**
 
 ```lm2
-seq\apr_util\bucket_pipe_create(input_thispipe input_list)
+seq.apr_util\bucket_pipe_create(input_thispipe input_list)
 ```
 
 **C implementation:** [apr_buckets_pipe.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_pipe.c&lang=en#line-101)
@@ -1826,7 +1826,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_pipe_make ( apr_bucket * b , apr_file_t 
 **Call shape [`apr_bucket_pipe_make`](../seq.lm2#L1541):**
 
 ```lm2
-seq\apr_util\bucket_pipe_make(input_b input_thispipe)
+seq.apr_util\bucket_pipe_make(input_b input_thispipe)
 ```
 
 **C implementation:** [apr_buckets_pipe.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_pipe.c&lang=en#line-78)
@@ -1861,7 +1861,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_pool_create ( const char * buf , apr_siz
 **Call shape [`apr_bucket_pool_create`](../seq.lm2#L1093):**
 
 ```lm2
-seq\apr_util\bucket_pool_create(input_buf input_length input_pool input_list)
+seq.apr_util\bucket_pool_create(input_buf input_length input_pool input_list)
 ```
 
 **C implementation:** [apr_buckets_pool.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_pool.c&lang=en#line-122)
@@ -1896,7 +1896,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_pool_make ( apr_bucket * b , const char 
 **Call shape [`apr_bucket_pool_make`](../seq.lm2#L1493):**
 
 ```lm2
-seq\apr_util\bucket_pool_make(input_b input_buf input_length input_pool)
+seq.apr_util\bucket_pool_make(input_b input_buf input_length input_pool)
 ```
 
 **C implementation:** [apr_buckets_pool.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_pool.c&lang=en#line-93)
@@ -1929,7 +1929,7 @@ APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_setaside_noop ( apr_bucket * data
 **Call shape [`apr_bucket_setaside_noop`](../seq.lm2#L1596):**
 
 ```lm2
-seq\apr_util\bucket_setaside_noop(input_data input_pool)
+seq.apr_util\bucket_setaside_noop(input_data input_pool)
 ```
 
 **C implementation:** [apr_buckets.c:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets.c&lang=en#line-19)
@@ -1962,7 +1962,7 @@ APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_setaside_notimpl ( apr_bucket * d
 **Call shape [`apr_bucket_setaside_notimpl`](../seq.lm2#L1604):**
 
 ```lm2
-seq\apr_util\bucket_setaside_notimpl(input_data input_pool)
+seq.apr_util\bucket_setaside_notimpl(input_data input_pool)
 ```
 
 **C implementation:** [apr_buckets.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets.c&lang=en#line-25)
@@ -1996,7 +1996,7 @@ or APR_SUCCESS
 **Call shape [`apr_bucket_shared_copy`](../seq.lm2#L1633):**
 
 ```lm2
-seq\apr_util\bucket_shared_copy(input_a input_b)
+seq.apr_util\bucket_shared_copy(input_a input_b)
 ```
 
 **C implementation:** [apr_buckets_refcount.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_refcount.c&lang=en#line-33)
@@ -2030,7 +2030,7 @@ be destroyed by the caller.
 **Call shape [`apr_bucket_shared_destroy`](../seq.lm2#L1932):**
 
 ```lm2
-seq\apr_util\bucket_shared_destroy(input_data)
+seq.apr_util\bucket_shared_destroy(input_data)
 ```
 
 **C implementation:** [apr_buckets_refcount.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_refcount.c&lang=en#line-44)
@@ -2065,7 +2065,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_shared_make ( apr_bucket * b , void * da
 **Call shape [`apr_bucket_shared_make`](../seq.lm2#L1527):**
 
 ```lm2
-seq\apr_util\bucket_shared_make(input_b input_data input_start input_length)
+seq.apr_util\bucket_shared_make(input_b input_data input_start input_length)
 ```
 
 **C implementation:** [apr_buckets_refcount.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_refcount.c&lang=en#line-51)
@@ -2100,7 +2100,7 @@ or APR_SUCCESS
 **Call shape [`apr_bucket_shared_split`](../seq.lm2#L1124):**
 
 ```lm2
-seq\apr_util\bucket_shared_split(input_b input_point)
+seq.apr_util\bucket_shared_split(input_b input_point)
 ```
 
 **C implementation:** [apr_buckets_refcount.c:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_refcount.c&lang=en#line-19)
@@ -2134,7 +2134,7 @@ or APR_SUCCESS
 **Call shape [`apr_bucket_simple_copy`](../seq.lm2#L1643):**
 
 ```lm2
-seq\apr_util\bucket_simple_copy(input_a input_b)
+seq.apr_util\bucket_simple_copy(input_a input_b)
 ```
 
 **C implementation:** [apr_buckets_simple.c:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_simple.c&lang=en#line-19)
@@ -2169,7 +2169,7 @@ or APR_SUCCESS
 **Call shape [`apr_bucket_simple_split`](../seq.lm2#L1134):**
 
 ```lm2
-seq\apr_util\bucket_simple_split(input_b input_point)
+seq.apr_util\bucket_simple_split(input_b input_point)
 ```
 
 **C implementation:** [apr_buckets_simple.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_simple.c&lang=en#line-28)
@@ -2202,7 +2202,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_socket_create ( apr_socket_t * thissock 
 **Call shape [`apr_bucket_socket_create`](../seq.lm2#L1851):**
 
 ```lm2
-seq\apr_util\bucket_socket_create(input_thissock input_list)
+seq.apr_util\bucket_socket_create(input_thissock input_list)
 ```
 
 **C implementation:** [apr_buckets_socket.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_socket.c&lang=en#line-96)
@@ -2235,7 +2235,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_socket_make ( apr_bucket * b , apr_socke
 **Call shape [`apr_bucket_socket_make`](../seq.lm2#L1618):**
 
 ```lm2
-seq\apr_util\bucket_socket_make(input_b input_thissock)
+seq.apr_util\bucket_socket_make(input_b input_thissock)
 ```
 
 **C implementation:** [apr_buckets_socket.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_socket.c&lang=en#line-78)
@@ -2268,7 +2268,7 @@ APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_split_notimpl ( apr_bucket * data
 **Call shape [`apr_bucket_split_notimpl`](../seq.lm2#L1161):**
 
 ```lm2
-seq\apr_util\bucket_split_notimpl(input_data input_point)
+seq.apr_util\bucket_split_notimpl(input_data input_point)
 ```
 
 **C implementation:** [apr_buckets.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets.c&lang=en#line-31)
@@ -2302,7 +2302,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_transient_create ( const char * buf , ap
 **Call shape [`apr_bucket_transient_create`](../seq.lm2#L1075):**
 
 ```lm2
-seq\apr_util\bucket_transient_create(input_buf input_nbyte input_list)
+seq.apr_util\bucket_transient_create(input_buf input_nbyte input_list)
 ```
 
 **C implementation:** [apr_buckets_simple.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_simple.c&lang=en#line-109)
@@ -2336,7 +2336,7 @@ APU_DECLARE ( apr_bucket * ) apr_bucket_transient_make ( apr_bucket * b , const 
 **Call shape [`apr_bucket_transient_make`](../seq.lm2#L1456):**
 
 ```lm2
-seq\apr_util\bucket_transient_make(input_b input_buf input_nbyte)
+seq.apr_util\bucket_transient_make(input_b input_buf input_nbyte)
 ```
 
 **C implementation:** [apr_buckets_simple.c:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_simple.c&lang=en#line-98)
@@ -2368,7 +2368,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_block_cleanup ( apr_crypto_block_t * ctx
 **Call shape [`apr_crypto_block_cleanup`](../crypto.lm2#L433):**
 
 ```lm2
-crypto\apr_util\crypto_block_cleanup(input_ctx)
+crypto.apr_util\crypto_block_cleanup(input_ctx)
 ```
 
 <details>
@@ -2412,7 +2412,7 @@ not implemented.
 **Call shape [`apr_crypto_block_decrypt`](../crypto.lm2#L381):**
 
 ```lm2
-crypto\apr_util\crypto_block_decrypt(input_out input_outlen input_in input_inlen input_ctx)
+crypto.apr_util\crypto_block_decrypt(input_out input_outlen input_in input_inlen input_ctx)
 ```
 
 <details>
@@ -2462,7 +2462,7 @@ APR_ENOTIMPL if not implemented.
 **Call shape [`apr_crypto_block_decrypt_finish`](../crypto.lm2#L410):**
 
 ```lm2
-crypto\apr_util\crypto_block_decrypt_finish(input_out input_outlen input_ctx)
+crypto.apr_util\crypto_block_decrypt_finish(input_out input_outlen input_ctx)
 ```
 
 <details>
@@ -2512,7 +2512,7 @@ APR_ENOTIMPL if not implemented.
 **Call shape [`apr_crypto_block_decrypt_init`](../crypto.lm2#L214):**
 
 ```lm2
-crypto\apr_util\crypto_block_decrypt_init(input_ctx input_blockSize input_iv input_key input_p)
+crypto.apr_util\crypto_block_decrypt_init(input_ctx input_blockSize input_iv input_key input_p)
 ```
 
 <details>
@@ -2557,7 +2557,7 @@ not implemented.
 **Call shape [`apr_crypto_block_encrypt`](../crypto.lm2#L392):**
 
 ```lm2
-crypto\apr_util\crypto_block_encrypt(input_out input_outlen input_in input_inlen input_ctx)
+crypto.apr_util\crypto_block_encrypt(input_out input_outlen input_in input_inlen input_ctx)
 ```
 
 <details>
@@ -2607,7 +2607,7 @@ APR_ENOTIMPL if not implemented.
 **Call shape [`apr_crypto_block_encrypt_finish`](../crypto.lm2#L421):**
 
 ```lm2
-crypto\apr_util\crypto_block_encrypt_finish(input_out input_outlen input_ctx)
+crypto.apr_util\crypto_block_encrypt_finish(input_out input_outlen input_ctx)
 ```
 
 <details>
@@ -2657,7 +2657,7 @@ APR_ENOTIMPL if not implemented.
 **Call shape [`apr_crypto_block_encrypt_init`](../crypto.lm2#L193):**
 
 ```lm2
-crypto\apr_util\crypto_block_encrypt_init(input_ctx input_iv input_key input_blockSize input_p)
+crypto.apr_util\crypto_block_encrypt_init(input_ctx input_iv input_key input_blockSize input_p)
 ```
 
 <details>
@@ -2697,7 +2697,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_cleanup ( apr_crypto_t * f )
 **Call shape [`apr_crypto_cleanup`](../crypto.lm2#L445):**
 
 ```lm2
-crypto\apr_util\crypto_cleanup(input_f)
+crypto.apr_util\crypto_cleanup(input_f)
 ```
 
 <a id="worked-capi_d6bb21ee3e862880"></a>
@@ -2706,7 +2706,7 @@ crypto\apr_util\crypto_cleanup(input_f)
 Call `crypto_cleanup` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :crypto\apr_util\apr_status_t crypto\apr_util\crypto_cleanup(f)
+observed :crypto.apr_util\apr_status_t crypto.apr_util\crypto_cleanup(f)
 matched :int (observed = expectedStatus)
 ```
 
@@ -2750,7 +2750,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_clear ( apr_pool_t * pool , void * buffe
 **Call shape [`apr_crypto_clear`](../crypto.lm2#L170):**
 
 ```lm2
-crypto\apr_util\crypto_clear(input_pool input_buffer input_size)
+crypto.apr_util\crypto_clear(input_pool input_buffer input_size)
 ```
 
 **C implementation:** [apr_crypto.c:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=en#line-131)
@@ -2782,7 +2782,7 @@ APU_DECLARE ( const char * ) apr_crypto_driver_name ( const apr_crypto_driver_t 
 **Call shape [`apr_crypto_driver_name`](../crypto.lm2#L480):**
 
 ```lm2
-crypto\apr_util\crypto_driver_name(input_driver)
+crypto.apr_util\crypto_driver_name(input_driver)
 ```
 
 **C implementation:** [apr_crypto.c:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=en#line-353)
@@ -2816,7 +2816,7 @@ APU_DECLARE ( int ) apr_crypto_equals ( const void * buf1 , const void * buf2 , 
 **Call shape [`apr_crypto_equals`](../crypto.lm2#L142):**
 
 ```lm2
-crypto\apr_util\crypto_equals(input_buf1 input_buf2 input_size)
+crypto.apr_util\crypto_equals(input_buf1 input_buf2 input_size)
 ```
 
 **C implementation:** [apr_crypto.c:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=en#line-219)
@@ -2849,7 +2849,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_error ( const apu_err_t * * result , con
 **Call shape [`apr_crypto_error`](../crypto.lm2#L361):**
 
 ```lm2
-crypto\apr_util\crypto_error(input_result input_f)
+crypto.apr_util\crypto_error(input_result input_f)
 ```
 
 **C implementation:** [apr_crypto.c:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=en#line-366)
@@ -2882,7 +2882,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_get_block_key_modes ( apr_hash_t * * mod
 **Call shape [`apr_crypto_get_block_key_modes`](../crypto.lm2#L313):**
 
 ```lm2
-crypto\apr_util\crypto_get_block_key_modes(input_modes input_f)
+crypto.apr_util\crypto_get_block_key_modes(input_modes input_f)
 ```
 
 **C implementation:** [apr_crypto.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=en#line-421)
@@ -2915,7 +2915,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_get_block_key_types ( apr_hash_t * * typ
 **Call shape [`apr_crypto_get_block_key_types`](../crypto.lm2#L327):**
 
 ```lm2
-crypto\apr_util\crypto_get_block_key_types(input_types input_f)
+crypto.apr_util\crypto_get_block_key_types(input_types input_f)
 ```
 
 **C implementation:** [apr_crypto.c:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=en#line-406)
@@ -2954,7 +2954,7 @@ APR_ESYMNOTFOUND if the driver file doesn't contain a driver
 **Call shape [`apr_crypto_get_driver`](../crypto.lm2#L347):**
 
 ```lm2
-crypto\apr_util\crypto_get_driver(input_driver input_name input_params input_result input_pool)
+crypto.apr_util\crypto_get_driver(input_driver input_name input_params input_result input_pool)
 ```
 
 <details>
@@ -2997,7 +2997,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_init ( apr_pool_t * pool )
 **Call shape [`apr_crypto_init`](../crypto.lm2#L457):**
 
 ```lm2
-crypto\apr_util\crypto_init(input_pool)
+crypto.apr_util\crypto_init(input_pool)
 ```
 
 <a id="worked-capi_9fc638f157ca79a3"></a>
@@ -3006,7 +3006,7 @@ crypto\apr_util\crypto_init(input_pool)
 Call `crypto_init` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :crypto\apr_util\apr_status_t crypto\apr_util\crypto_init(pool)
+observed :crypto.apr_util\apr_status_t crypto.apr_util\crypto_init(pool)
 matched :int (observed = expectedStatus)
 ```
 
@@ -3048,7 +3048,7 @@ APR_ENOTIMPL if not implemented.
 **Call shape [`apr_crypto_key`](../crypto.lm2#L276):**
 
 ```lm2
-crypto\apr_util\crypto_key(input_key input_rec input_f input_p)
+crypto.apr_util\crypto_key(input_key input_rec input_f input_p)
 ```
 
 <details>
@@ -3093,7 +3093,7 @@ initialised.
 **Call shape [`apr_crypto_make`](../crypto.lm2#L298):**
 
 ```lm2
-crypto\apr_util\crypto_make(input_f input_driver input_params input_pool)
+crypto.apr_util\crypto_make(input_f input_driver input_params input_pool)
 ```
 
 **C implementation:** [apr_crypto.c:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=en#line-387)
@@ -3126,7 +3126,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_memzero ( void * buffer , apr_size_t siz
 **Call shape [`apr_crypto_memzero`](../crypto.lm2#L155):**
 
 ```lm2
-crypto\apr_util\crypto_memzero(input_buffer input_size)
+crypto.apr_util\crypto_memzero(input_buffer input_size)
 ```
 
 **C implementation:** [apr_crypto.c:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=en#line-155)
@@ -3173,7 +3173,7 @@ APR_ENOTIMPL if not implemented.
 **Call shape [`apr_crypto_passphrase`](../crypto.lm2#L254):**
 
 ```lm2
-crypto\apr_util\crypto_passphrase(input_key input_ivSize input_pass input_passLen input_salt input_saltLen input_type input_mode input_doPad input_iterations input_f input_p)
+crypto.apr_util\crypto_passphrase(input_key input_ivSize input_pass input_passLen input_salt input_saltLen input_type input_mode input_doPad input_iterations input_f input_p)
 ```
 
 <details>
@@ -3214,7 +3214,7 @@ APU_DECLARE ( apr_status_t ) apr_crypto_shutdown ( const apr_crypto_driver_t * d
 **Call shape [`apr_crypto_shutdown`](../crypto.lm2#L469):**
 
 ```lm2
-crypto\apr_util\crypto_shutdown(input_driver)
+crypto.apr_util\crypto_shutdown(input_driver)
 ```
 
 <details>
@@ -3254,7 +3254,7 @@ APU_DECLARE ( int ) apr_date_checkmask ( const char * data , const char * mask )
 **Call shape [`apr_date_checkmask`](../os.lm2#L13868):**
 
 ```lm2
-os\time\apr_util\date_checkmask(input_data input_mask)
+os.time\apr_util\date_checkmask(input_data input_mask)
 ```
 
 **C implementation:** [apr_date.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_date.c&lang=en#line-55)
@@ -3287,7 +3287,7 @@ APU_DECLARE ( apr_time_t ) apr_date_parse_http ( const char * date )
 **Call shape [`apr_date_parse_http`](../os.lm2#L13880):**
 
 ```lm2
-os\time\apr_util\date_parse_http(input_date)
+os.time\apr_util\date_parse_http(input_date)
 ```
 
 <details>
@@ -3329,7 +3329,7 @@ APU_DECLARE ( apr_time_t ) apr_date_parse_rfc ( const char * date )
 **Call shape [`apr_date_parse_rfc`](../os.lm2#L13889):**
 
 ```lm2
-os\time\apr_util\date_parse_rfc(input_date)
+os.time\apr_util\date_parse_rfc(input_date)
 ```
 
 <details>
@@ -3382,7 +3382,7 @@ APU_DECLARE ( int ) apr_dbd_check_conn ( const apr_dbd_driver_t * driver , apr_p
 **Call shape [`apr_dbd_check_conn`](../db.lm2#L21242):**
 
 ```lm2
-db\sql\apr_util\dbd_check_conn(input_driver input_pool input_handle)
+db.sql\apr_util\dbd_check_conn(input_driver input_pool input_handle)
 ```
 
 **C implementation:** [apr_dbd.c:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-293)
@@ -3415,7 +3415,7 @@ APU_DECLARE ( apr_status_t ) apr_dbd_close ( const apr_dbd_driver_t * driver , a
 **Call shape [`apr_dbd_close`](../db.lm2#L21072):**
 
 ```lm2
-db\sql\apr_util\dbd_close(input_driver input_handle)
+db.sql\apr_util\dbd_close(input_driver input_handle)
 ```
 
 **C implementation:** [apr_dbd.c:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-276)
@@ -3451,7 +3451,7 @@ APU_DECLARE ( apr_status_t ) apr_dbd_datum_get ( const apr_dbd_driver_t * driver
 **Call shape [`apr_dbd_datum_get`](../db.lm2#L21058):**
 
 ```lm2
-db\sql\apr_util\dbd_datum_get(input_driver input_row input_col input_type input_data)
+db.sql\apr_util\dbd_datum_get(input_driver input_row input_col input_type input_data)
 ```
 
 **C implementation:** [apr_dbd.c:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-568)
@@ -3486,7 +3486,7 @@ APU_DECLARE ( const char * ) apr_dbd_error ( const apr_dbd_driver_t * driver , a
 **Call shape [`apr_dbd_error`](../db.lm2#L21102):**
 
 ```lm2
-db\sql\apr_util\dbd_error(input_driver input_handle input_errnum)
+db.sql\apr_util\dbd_error(input_driver input_handle input_errnum)
 ```
 
 **C implementation:** [apr_dbd.c:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-354)
@@ -3521,7 +3521,7 @@ APU_DECLARE ( const char * ) apr_dbd_escape ( const apr_dbd_driver_t * driver , 
 **Call shape [`apr_dbd_escape`](../db.lm2#L21168):**
 
 ```lm2
-db\sql\apr_util\dbd_escape(input_driver input_pool input_string input_handle)
+db.sql\apr_util\dbd_escape(input_driver input_pool input_string input_handle)
 ```
 
 **C implementation:** [apr_dbd.c:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-360)
@@ -3558,7 +3558,7 @@ APR_ESYMNOTFOUND if the driver file doesn't contain a driver
 **Call shape [`apr_dbd_get_driver`](../db.lm2#L20984):**
 
 ```lm2
-db\sql\apr_util\dbd_get_driver(input_pool input_name input_driver)
+db.sql\apr_util\dbd_get_driver(input_pool input_name input_driver)
 ```
 
 **C implementation:** [apr_dbd.c:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-155)
@@ -3592,7 +3592,7 @@ APU_DECLARE ( const char * ) apr_dbd_get_entry ( const apr_dbd_driver_t * driver
 **Call shape [`apr_dbd_get_entry`](../db.lm2#L21038):**
 
 ```lm2
-db\sql\apr_util\dbd_get_entry(input_driver input_row input_col)
+db.sql\apr_util\dbd_get_entry(input_driver input_row input_col)
 ```
 
 **C implementation:** [apr_dbd.c:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-342)
@@ -3626,7 +3626,7 @@ APU_DECLARE ( const char * ) apr_dbd_get_name ( const apr_dbd_driver_t * driver 
 **Call shape [`apr_dbd_get_name`](../db.lm2#L21022):**
 
 ```lm2
-db\sql\apr_util\dbd_get_name(input_driver input_res input_col)
+db.sql\apr_util\dbd_get_name(input_driver input_res input_col)
 ```
 
 **C implementation:** [apr_dbd.c:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-348)
@@ -3662,7 +3662,7 @@ APU_DECLARE ( int ) apr_dbd_get_row ( const apr_dbd_driver_t * driver , apr_pool
 **Call shape [`apr_dbd_get_row`](../db.lm2#L21226):**
 
 ```lm2
-db\sql\apr_util\dbd_get_row(input_driver input_pool input_res input_row input_rownum)
+db.sql\apr_util\dbd_get_row(input_driver input_pool input_res input_row input_rownum)
 ```
 
 **C implementation:** [apr_dbd.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-334)
@@ -3694,7 +3694,7 @@ APU_DECLARE ( apr_status_t ) apr_dbd_init ( apr_pool_t * pool )
 **Call shape [`apr_dbd_init`](../db.lm2#L21445):**
 
 ```lm2
-db\sql\apr_util\dbd_init(input_pool)
+db.sql\apr_util\dbd_init(input_pool)
 ```
 
 **C implementation:** [apr_dbd.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-90)
@@ -3726,7 +3726,7 @@ APU_DECLARE ( const char * ) apr_dbd_name ( const apr_dbd_driver_t * driver )
 **Call shape [`apr_dbd_name`](../db.lm2#L21457):**
 
 ```lm2
-db\sql\apr_util\dbd_name(input_driver)
+db.sql\apr_util\dbd_name(input_driver)
 ```
 
 **C implementation:** [apr_dbd.c:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-282)
@@ -3759,7 +3759,7 @@ APU_DECLARE ( void * ) apr_dbd_native_handle ( const apr_dbd_driver_t * driver ,
 **Call shape [`apr_dbd_native_handle`](../db.lm2#L21085):**
 
 ```lm2
-db\sql\apr_util\dbd_native_handle(input_driver input_handle)
+db.sql\apr_util\dbd_native_handle(input_driver input_handle)
 ```
 
 **C implementation:** [apr_dbd.c:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-287)
@@ -3792,7 +3792,7 @@ APU_DECLARE ( int ) apr_dbd_num_cols ( const apr_dbd_driver_t * driver , apr_dbd
 **Call shape [`apr_dbd_num_cols`](../db.lm2#L20998):**
 
 ```lm2
-db\sql\apr_util\dbd_num_cols(input_driver input_res)
+db.sql\apr_util\dbd_num_cols(input_driver input_res)
 ```
 
 **C implementation:** [apr_dbd.c:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-322)
@@ -3825,7 +3825,7 @@ APU_DECLARE ( int ) apr_dbd_num_tuples ( const apr_dbd_driver_t * driver , apr_d
 **Call shape [`apr_dbd_num_tuples`](../db.lm2#L21006):**
 
 ```lm2
-db\sql\apr_util\dbd_num_tuples(input_driver input_res)
+db.sql\apr_util\dbd_num_tuples(input_driver input_res)
 ```
 
 **C implementation:** [apr_dbd.c:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-328)
@@ -3861,7 +3861,7 @@ APR_EGENERAL if driver exists but connection failed
 **Call shape [`apr_dbd_open`](../db.lm2#L21206):**
 
 ```lm2
-db\sql\apr_util\dbd_open(input_driver input_pool input_params input_handle)
+db.sql\apr_util\dbd_open(input_driver input_pool input_params input_handle)
 ```
 
 <details>
@@ -3905,7 +3905,7 @@ APR_EGENERAL if driver exists but connection failed
 **Call shape [`apr_dbd_open_ex`](../db.lm2#L21188):**
 
 ```lm2
-db\sql\apr_util\dbd_open_ex(input_driver input_pool input_params input_handle input_error)
+db.sql\apr_util\dbd_open_ex(input_driver input_pool input_params input_handle input_error)
 ```
 
 <details>
@@ -3971,7 +3971,7 @@ APU_DECLARE ( int ) apr_dbd_pbquery ( const apr_dbd_driver_t * driver , apr_pool
 **Call shape [`apr_dbd_pbquery`](../db.lm2#L21328):**
 
 ```lm2
-db\sql\apr_util\dbd_pbquery(input_driver input_pool input_handle input_nrows input_statement input_args)
+db.sql\apr_util\dbd_pbquery(input_driver input_pool input_handle input_nrows input_statement input_args)
 ```
 
 **C implementation:** [apr_dbd.c:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-523)
@@ -4009,7 +4009,7 @@ APU_DECLARE ( int ) apr_dbd_pbselect ( const apr_dbd_driver_t * driver , apr_poo
 **Call shape [`apr_dbd_pbselect`](../db.lm2#L21370):**
 
 ```lm2
-db\sql\apr_util\dbd_pbselect(input_driver input_pool input_handle input_res input_statement input_random input_args)
+db.sql\apr_util\dbd_pbselect(input_driver input_pool input_handle input_res input_statement input_random input_args)
 ```
 
 **C implementation:** [apr_dbd.c:532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-532)
@@ -4047,7 +4047,7 @@ APU_DECLARE ( int ) apr_dbd_pquery ( const apr_dbd_driver_t * driver , apr_pool_
 **Call shape [`apr_dbd_pquery`](../db.lm2#L21306):**
 
 ```lm2
-db\sql\apr_util\dbd_pquery(input_driver input_pool input_handle input_nrows input_statement input_nargs input_args)
+db.sql\apr_util\dbd_pquery(input_driver input_pool input_handle input_nrows input_statement input_nargs input_args)
 ```
 
 **C implementation:** [apr_dbd.c:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-478)
@@ -4084,7 +4084,7 @@ APU_DECLARE ( int ) apr_dbd_prepare ( const apr_dbd_driver_t * driver , apr_pool
 **Call shape [`apr_dbd_prepare`](../db.lm2#L21282):**
 
 ```lm2
-db\sql\apr_util\dbd_prepare(input_driver input_pool input_handle input_query input_label input_statement)
+db.sql\apr_util\dbd_prepare(input_driver input_pool input_handle input_query input_label input_statement)
 ```
 
 <details>
@@ -4148,7 +4148,7 @@ APU_DECLARE ( int ) apr_dbd_pselect ( const apr_dbd_driver_t * driver , apr_pool
 **Call shape [`apr_dbd_pselect`](../db.lm2#L21418):**
 
 ```lm2
-db\sql\apr_util\dbd_pselect(input_driver input_pool input_handle input_res input_statement input_random input_nargs input_args)
+db.sql\apr_util\dbd_pselect(input_driver input_pool input_handle input_res input_statement input_random input_nargs input_args)
 ```
 
 **C implementation:** [apr_dbd.c:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-487)
@@ -4353,7 +4353,7 @@ APU_DECLARE ( int ) apr_dbd_query ( const apr_dbd_driver_t * driver , apr_dbd_t 
 **Call shape [`apr_dbd_query`](../db.lm2#L21120):**
 
 ```lm2
-db\sql\apr_util\dbd_query(input_driver input_handle input_nrows input_statement)
+db.sql\apr_util\dbd_query(input_driver input_handle input_nrows input_statement)
 ```
 
 **C implementation:** [apr_dbd.c:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-307)
@@ -4390,7 +4390,7 @@ APU_DECLARE ( int ) apr_dbd_select ( const apr_dbd_driver_t * driver , apr_pool_
 **Call shape [`apr_dbd_select`](../db.lm2#L21393):**
 
 ```lm2
-db\sql\apr_util\dbd_select(input_driver input_pool input_handle input_res input_statement input_random)
+db.sql\apr_util\dbd_select(input_driver input_pool input_handle input_res input_statement input_random)
 ```
 
 **C implementation:** [apr_dbd.c:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-314)
@@ -4425,7 +4425,7 @@ APU_DECLARE ( int ) apr_dbd_set_dbname ( const apr_dbd_driver_t * driver , apr_p
 **Call shape [`apr_dbd_set_dbname`](../db.lm2#L21260):**
 
 ```lm2
-db\sql\apr_util\dbd_set_dbname(input_driver input_pool input_handle input_name)
+db.sql\apr_util\dbd_set_dbname(input_driver input_pool input_handle input_name)
 ```
 
 **C implementation:** [apr_dbd.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-300)
@@ -4459,7 +4459,7 @@ APU_DECLARE ( int ) apr_dbd_transaction_end ( const apr_dbd_driver_t * driver , 
 **Call shape [`apr_dbd_transaction_end`](../db.lm2#L21434):**
 
 ```lm2
-db\sql\apr_util\dbd_transaction_end(input_driver input_pool input_trans)
+db.sql\apr_util\dbd_transaction_end(input_driver input_pool input_trans)
 ```
 
 **C implementation:** [apr_dbd.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-255)
@@ -4492,7 +4492,7 @@ APU_DECLARE ( int ) apr_dbd_transaction_mode_get ( const apr_dbd_driver_t * driv
 **Call shape [`apr_dbd_transaction_mode_get`](../db.lm2#L21134):**
 
 ```lm2
-db\sql\apr_util\dbd_transaction_mode_get(input_driver input_trans)
+db.sql\apr_util\dbd_transaction_mode_get(input_driver input_trans)
 ```
 
 <a id="worked-capi_0de1514c4ba9fff3"></a>
@@ -4502,7 +4502,7 @@ Compare the result of `dbd_transaction_mode_get` with a reference value `expecte
 
 ```lm2
 int:
-    observed := db\sql\apr_util\dbd_transaction_mode_get(driver trans)
+    observed := db.sql\apr_util\dbd_transaction_mode_get(driver trans)
     matches := observed = expected
 ```
 
@@ -4539,7 +4539,7 @@ APU_DECLARE ( int ) apr_dbd_transaction_mode_set ( const apr_dbd_driver_t * driv
 **Call shape [`apr_dbd_transaction_mode_set`](../db.lm2#L21150):**
 
 ```lm2
-db\sql\apr_util\dbd_transaction_mode_set(input_driver input_trans input_mode)
+db.sql\apr_util\dbd_transaction_mode_set(input_driver input_trans input_mode)
 ```
 
 **C implementation:** [apr_dbd.c:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-269)
@@ -4574,7 +4574,7 @@ APU_DECLARE ( int ) apr_dbd_transaction_start ( const apr_dbd_driver_t * driver 
 **Call shape [`apr_dbd_transaction_start`](../db.lm2#L21346):**
 
 ```lm2
-db\sql\apr_util\dbd_transaction_start(input_driver input_pool input_handle input_trans)
+db.sql\apr_util\dbd_transaction_start(input_driver input_pool input_handle input_trans)
 ```
 
 <details>
@@ -4616,7 +4616,7 @@ APU_DECLARE ( void ) apr_dbm_close ( apr_dbm_t * dbm )
 **Call shape [`apr_dbm_close`](../db.lm2#L809):**
 
 ```lm2
-db\apr_util\dbm_close(input_dbm)
+db.apr_util\dbm_close(input_dbm)
 ```
 
 **C implementation:** [apr_dbm.c:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=en#line-215)
@@ -4649,7 +4649,7 @@ APU_DECLARE ( apr_status_t ) apr_dbm_delete ( apr_dbm_t * dbm , apr_datum_t key 
 **Call shape [`apr_dbm_delete`](../db.lm2#L234):**
 
 ```lm2
-db\apr_util\dbm_delete(input_dbm input_key)
+db.apr_util\dbm_delete(input_dbm input_key)
 ```
 
 <a id="worked-capi_24b7bb54c796a78b"></a>
@@ -4658,7 +4658,7 @@ db\apr_util\dbm_delete(input_dbm input_key)
 Call `dbm_delete` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :db\apr_util\apr_status_t db\apr_util\dbm_delete(dbm key)
+observed :db.apr_util\apr_status_t db.apr_util\dbm_delete(dbm key)
 matched :int (observed = expectedStatus)
 ```
 
@@ -4694,7 +4694,7 @@ APU_DECLARE ( int ) apr_dbm_exists ( apr_dbm_t * dbm , apr_datum_t key )
 **Call shape [`apr_dbm_exists`](../db.lm2#L246):**
 
 ```lm2
-db\apr_util\dbm_exists(input_dbm input_key)
+db.apr_util\dbm_exists(input_dbm input_key)
 ```
 
 **C implementation:** [apr_dbm.c:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=en#line-237)
@@ -4728,7 +4728,7 @@ APU_DECLARE ( apr_status_t ) apr_dbm_fetch ( apr_dbm_t * dbm , apr_datum_t key ,
 **Call shape [`apr_dbm_fetch`](../db.lm2#L275):**
 
 ```lm2
-db\apr_util\dbm_fetch(input_dbm input_key input_pvalue)
+db.apr_util\dbm_fetch(input_dbm input_key input_pvalue)
 ```
 
 **C implementation:** [apr_dbm.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=en#line-220)
@@ -4761,7 +4761,7 @@ APU_DECLARE ( apr_status_t ) apr_dbm_firstkey ( apr_dbm_t * dbm , apr_datum_t * 
 **Call shape [`apr_dbm_firstkey`](../db.lm2#L288):**
 
 ```lm2
-db\apr_util\dbm_firstkey(input_dbm input_pkey)
+db.apr_util\dbm_firstkey(input_dbm input_pkey)
 ```
 
 **C implementation:** [apr_dbm.c:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=en#line-242)
@@ -4792,7 +4792,7 @@ APU_DECLARE ( void ) apr_dbm_freedatum ( apr_dbm_t * dbm , apr_datum_t data )
 **Call shape [`apr_dbm_freedatum`](../db.lm2#L222):**
 
 ```lm2
-db\apr_util\dbm_freedatum(input_dbm input_data)
+db.apr_util\dbm_freedatum(input_dbm input_data)
 ```
 
 **C implementation:** [apr_dbm.c:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=en#line-252)
@@ -4825,7 +4825,7 @@ APU_DECLARE ( void ) apr_dbm_get_usednames ( apr_pool_t * pool , const char * pa
 **Call shape [`apr_dbm_get_usednames`](../db.lm2#L631):**
 
 ```lm2
-db\apr_util\dbm_get_usednames(input_pool input_pathname input_used1 input_used2)
+db.apr_util\dbm_get_usednames(input_pool input_pathname input_used1 input_used2)
 ```
 
 **C implementation:** [apr_dbm.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=en#line-288)
@@ -4861,7 +4861,7 @@ APU_DECLARE ( apr_status_t ) apr_dbm_get_usednames_ex ( apr_pool_t * pool , cons
 **Call shape [`apr_dbm_get_usednames_ex`](../db.lm2#L613):**
 
 ```lm2
-db\apr_util\dbm_get_usednames_ex(input_pool input_type input_pathname input_used1 input_used2)
+db.apr_util\dbm_get_usednames_ex(input_pool input_type input_pathname input_used1 input_used2)
 ```
 
 **C implementation:** [apr_dbm.c:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=en#line-272)
@@ -4896,7 +4896,7 @@ APU_DECLARE ( char * ) apr_dbm_geterror ( apr_dbm_t * dbm , int * errcode , char
 **Call shape [`apr_dbm_geterror`](../db.lm2#L313):**
 
 ```lm2
-db\apr_util\dbm_geterror(input_dbm input_errcode input_errbuf input_errbufsize)
+db.apr_util\dbm_geterror(input_dbm input_errcode input_errbuf input_errbufsize)
 ```
 
 **C implementation:** [apr_dbm.c:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=en#line-257)
@@ -4929,7 +4929,7 @@ APU_DECLARE ( apr_status_t ) apr_dbm_nextkey ( apr_dbm_t * dbm , apr_datum_t * p
 **Call shape [`apr_dbm_nextkey`](../db.lm2#L295):**
 
 ```lm2
-db\apr_util\dbm_nextkey(input_dbm input_pkey)
+db.apr_util\dbm_nextkey(input_dbm input_pkey)
 ```
 
 **C implementation:** [apr_dbm.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=en#line-247)
@@ -4965,7 +4965,7 @@ APU_DECLARE ( apr_status_t ) apr_dbm_open ( apr_dbm_t * * dbm , const char * nam
 **Call shape [`apr_dbm_open`](../db.lm2#L750):**
 
 ```lm2
-db\apr_util\dbm_open(input_dbm input_name input_mode input_perm input_cntxt)
+db.apr_util\dbm_open(input_dbm input_name input_mode input_perm input_cntxt)
 ```
 
 **C implementation:** [apr_dbm.c:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=en#line-208)
@@ -5002,7 +5002,7 @@ APU_DECLARE ( apr_status_t ) apr_dbm_open_ex ( apr_dbm_t * * dbm , const char * 
 **Call shape [`apr_dbm_open_ex`](../db.lm2#L776):**
 
 ```lm2
-db\apr_util\dbm_open_ex(input_dbm input_type input_name input_mode input_perm input_cntxt)
+db.apr_util\dbm_open_ex(input_dbm input_type input_name input_mode input_perm input_cntxt)
 ```
 
 **C implementation:** [apr_dbm.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=en#line-193)
@@ -5036,7 +5036,7 @@ APU_DECLARE ( apr_status_t ) apr_dbm_store ( apr_dbm_t * dbm , apr_datum_t key ,
 **Call shape [`apr_dbm_store`](../db.lm2#L260):**
 
 ```lm2
-db\apr_util\dbm_store(input_dbm input_key input_value)
+db.apr_util\dbm_store(input_dbm input_key input_value)
 ```
 
 **C implementation:** [apr_dbm.c:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fapr_dbm.c&lang=en#line-226)
@@ -5065,7 +5065,7 @@ APU_DECLARE_NONSTD ( void ) apr_dynamic_fn_register ( const char * szName , apr_
 **Call shape [`apr_dynamic_fn_register`](../os.lm2#L1895):**
 
 ```lm2
-os\apr_util\dynamic_fn_register(input_szName input_pfn)
+os.apr_util\dynamic_fn_register(input_szName input_pfn)
 ```
 
 **C implementation:** [apr_hooks.c:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=en#line-384)
@@ -5097,7 +5097,7 @@ APU_DECLARE ( apr_opt_fn_t * ) apr_dynamic_fn_retrieve ( const char * szName )
 **Call shape [`apr_dynamic_fn_retrieve`](../os.lm2#L1830):**
 
 ```lm2
-os\apr_util\dynamic_fn_retrieve(input_szName)
+os.apr_util\dynamic_fn_retrieve(input_szName)
 ```
 
 **C implementation:** [apr_hooks.c:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=en#line-373)
@@ -5129,7 +5129,7 @@ APU_DECLARE ( void ) apr_hook_debug_show ( const char * szName , const char * co
 **Call shape [`apr_hook_debug_show`](../os.lm2#L1884):**
 
 ```lm2
-os\apr_util\hook_debug_show(input_szName input_aszPre input_aszSucc)
+os.apr_util\hook_debug_show(input_szName input_aszPre input_aszSucc)
 ```
 
 **C implementation:** [apr_hooks.c:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=en#line-286)
@@ -5157,7 +5157,7 @@ APU_DECLARE ( void ) apr_hook_deregister_all ( void )
 **Call shape [`apr_hook_deregister_all`](../os.lm2#L1951):**
 
 ```lm2
-os\apr_util\hook_deregister_all()
+os.apr_util\hook_deregister_all()
 ```
 
 **C implementation:** [apr_hooks.c:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=en#line-266)
@@ -5185,7 +5185,7 @@ APU_DECLARE ( void ) apr_hook_sort_all ( void )
 **Call shape [`apr_hook_sort_all`](../os.lm2#L1957):**
 
 ```lm2
-os\apr_util\hook_sort_all()
+os.apr_util\hook_sort_all()
 ```
 
 **C implementation:** [apr_hooks.c:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=en#line-244)
@@ -5216,7 +5216,7 @@ APU_DECLARE ( void ) apr_hook_sort_register ( const char * szHookName , apr_arra
 **Call shape [`apr_hook_sort_register`](../os.lm2#L1907):**
 
 ```lm2
-os\apr_util\hook_sort_register(input_szHookName input_aHooks)
+os.apr_util\hook_sort_register(input_szHookName input_aHooks)
 ```
 
 **C implementation:** [apr_hooks.c:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=en#line-229)
@@ -5248,7 +5248,7 @@ APU_DECLARE ( int ) apr_ldap_is_ldap_url ( const char * url )
 **Call shape [`apr_ldap_is_ldap_url`](../os.lm2#L1840):**
 
 ```lm2
-os\apr_util\ldap_is_ldap_url(input_url)
+os.apr_util\ldap_is_ldap_url(input_url)
 ```
 
 <a id="worked-capi_efbec99ade192405"></a>
@@ -5257,7 +5257,7 @@ os\apr_util\ldap_is_ldap_url(input_url)
 Record the answer from `ldap_is_ldap_url` and count true results.
 
 ```lm2
-int: matches := 0, flag := os\apr_util\ldap_is_ldap_url(url)
+int: matches := 0, flag := os.apr_util\ldap_is_ldap_url(url)
 if: flag
     matches += 1
 ```
@@ -5293,7 +5293,7 @@ APU_DECLARE ( int ) apr_ldap_is_ldapi_url ( const char * url )
 **Call shape [`apr_ldap_is_ldapi_url`](../os.lm2#L1846):**
 
 ```lm2
-os\apr_util\ldap_is_ldapi_url(input_url)
+os.apr_util\ldap_is_ldapi_url(input_url)
 ```
 
 **C implementation:** [apr_ldap_url.c:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fldap%2Fapr_ldap_url.c&lang=en#line-157)
@@ -5325,7 +5325,7 @@ APU_DECLARE ( int ) apr_ldap_is_ldaps_url ( const char * url )
 **Call shape [`apr_ldap_is_ldaps_url`](../os.lm2#L1852):**
 
 ```lm2
-os\apr_util\ldap_is_ldaps_url(input_url)
+os.apr_util\ldap_is_ldaps_url(input_url)
 ```
 
 **C implementation:** [apr_ldap_url.c:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fldap%2Fapr_ldap_url.c&lang=en#line-137)
@@ -5442,7 +5442,7 @@ APU_DECLARE ( int ) apr_ldap_url_parse ( apr_pool_t * pool , const char * url_in
 **Call shape [`apr_ldap_url_parse`](../os.lm2#L1924):**
 
 ```lm2
-os\apr_util\ldap_url_parse(input_pool input_url_in input_ludpp input_result_err)
+os.apr_util\ldap_url_parse(input_pool input_url_in input_ludpp input_result_err)
 ```
 
 **C implementation:** [apr_ldap_url.c:582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fldap%2Fapr_ldap_url.c&lang=en#line-582)
@@ -5477,7 +5477,7 @@ APU_DECLARE ( int ) apr_ldap_url_parse_ext ( apr_pool_t * pool , const char * ur
 **Call shape [`apr_ldap_url_parse_ext`](../os.lm2#L1933):**
 
 ```lm2
-os\apr_util\ldap_url_parse_ext(input_pool input_url_in input_ludpp input_result_err)
+os.apr_util\ldap_url_parse_ext(input_pool input_url_in input_ludpp input_result_err)
 ```
 
 **C implementation:** [apr_ldap_url.c:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fldap%2Fapr_ldap_url.c&lang=en#line-259)
@@ -5511,7 +5511,7 @@ APU_DECLARE ( apr_status_t ) apr_md4 ( unsigned char digest [ APR_MD4_DIGESTSIZE
 **Call shape [`apr_md4`](../hash.lm2#L293):**
 
 ```lm2
-hash\apr_util\md4(input_digest input_input input_inputLen)
+hash.apr_util\md4(input_digest input_input input_inputLen)
 ```
 
 **C implementation:** [apr_md4.c:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_md4.c&lang=en#line-280)
@@ -5544,7 +5544,7 @@ APU_DECLARE ( apr_status_t ) apr_md4_final ( unsigned char digest [ APR_MD4_DIGE
 **Call shape [`apr_md4_final`](../hash.lm2#L306):**
 
 ```lm2
-hash\apr_util\md4_final(input_digest input_context)
+hash.apr_util\md4_final(input_digest input_context)
 ```
 
 **C implementation:** [apr_md4.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_md4.c&lang=en#line-246)
@@ -5576,7 +5576,7 @@ APU_DECLARE ( apr_status_t ) apr_md4_init ( apr_md4_ctx_t * context )
 **Call shape [`apr_md4_init`](../hash.lm2#L410):**
 
 ```lm2
-hash\apr_util\md4_init(input_context)
+hash.apr_util\md4_init(input_context)
 ```
 
 <a id="worked-capi_c98dc22cfc652bad"></a>
@@ -5585,7 +5585,7 @@ hash\apr_util\md4_init(input_context)
 Call `md4_init` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :hash\apr_util\apr_status_t hash\apr_util\md4_init(context)
+observed :hash.apr_util\apr_status_t hash.apr_util\md4_init(context)
 matched :int (observed = expectedStatus)
 ```
 
@@ -5621,7 +5621,7 @@ APU_DECLARE ( apr_status_t ) apr_md4_set_xlate ( apr_md4_ctx_t * context , apr_x
 **Call shape [`apr_md4_set_xlate`](../hash.lm2#L220):**
 
 ```lm2
-hash\apr_util\md4_set_xlate(input_context input_xlate)
+hash.apr_util\md4_set_xlate(input_context input_xlate)
 ```
 
 **C implementation:** [apr_md4.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_md4.c&lang=en#line-136)
@@ -5655,7 +5655,7 @@ APU_DECLARE ( apr_status_t ) apr_md4_update ( apr_md4_ctx_t * context , const un
 **Call shape [`apr_md4_update`](../hash.lm2#L206):**
 
 ```lm2
-hash\apr_util\md4_update(input_context input_input input_inputLen)
+hash.apr_util\md4_update(input_context input_input input_inputLen)
 ```
 
 **C implementation:** [apr_md4.c:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_md4.c&lang=en#line-160)
@@ -5689,7 +5689,7 @@ APU_DECLARE ( apr_status_t ) apr_md5 ( unsigned char digest [ APR_MD5_DIGESTSIZE
 **Call shape [`apr_md5`](../hash.lm2#L321):**
 
 ```lm2
-hash\apr_util\md5(input_digest input_input input_inputLen)
+hash.apr_util\md5(input_digest input_input input_inputLen)
 ```
 
 **C implementation:** [apr_md5.c:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_md5.c&lang=en#line-321)
@@ -5724,7 +5724,7 @@ APU_DECLARE ( apr_status_t ) apr_md5_encode ( const char * password , const char
 **Call shape [`apr_md5_encode`](../hash.lm2#L107):**
 
 ```lm2
-hash\apr_util\md5_encode(input_password input_salt input_result input_nbytes)
+hash.apr_util\md5_encode(input_password input_salt input_result input_nbytes)
 ```
 
 **C implementation:** [apr_md5.c:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_md5.c&lang=en#line-504)
@@ -5757,7 +5757,7 @@ APU_DECLARE ( apr_status_t ) apr_md5_final ( unsigned char digest [ APR_MD5_DIGE
 **Call shape [`apr_md5_final`](../hash.lm2#L334):**
 
 ```lm2
-hash\apr_util\md5_final(input_digest input_context)
+hash.apr_util\md5_final(input_digest input_context)
 ```
 
 **C implementation:** [apr_md5.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_md5.c&lang=en#line-288)
@@ -5789,7 +5789,7 @@ APU_DECLARE ( apr_status_t ) apr_md5_init ( apr_md5_ctx_t * context )
 **Call shape [`apr_md5_init`](../hash.lm2#L421):**
 
 ```lm2
-hash\apr_util\md5_init(input_context)
+hash.apr_util\md5_init(input_context)
 ```
 
 **C implementation:** [apr_md5.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_md5.c&lang=en#line-145)
@@ -5822,7 +5822,7 @@ APU_DECLARE ( apr_status_t ) apr_md5_set_xlate ( apr_md5_ctx_t * context , apr_x
 **Call shape [`apr_md5_set_xlate`](../hash.lm2#L250):**
 
 ```lm2
-hash\apr_util\md5_set_xlate(input_context input_xlate)
+hash.apr_util\md5_set_xlate(input_context input_xlate)
 ```
 
 **C implementation:** [apr_md5.c:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_md5.c&lang=en#line-163)
@@ -5856,7 +5856,7 @@ APU_DECLARE ( apr_status_t ) apr_md5_update ( apr_md5_ctx_t * context , const vo
 **Call shape [`apr_md5_update`](../hash.lm2#L236):**
 
 ```lm2
-hash\apr_util\md5_update(input_context input_input input_inputLen)
+hash.apr_util\md5_update(input_context input_input input_inputLen)
 ```
 
 **C implementation:** [apr_md5.c:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_md5.c&lang=en#line-278)
@@ -5894,7 +5894,7 @@ already exists on the server.
 **Call shape [`apr_memcache_add`](../db.lm2#L460):**
 
 ```lm2
-db\apr_util\memcache_add(input_mc input_key input_baton input_data_size input_timeout input_flags)
+db.apr_util\memcache_add(input_mc input_key input_baton input_data_size input_timeout input_flags)
 ```
 
 **C implementation:** [apr_memcache.c:706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-706)
@@ -5926,7 +5926,7 @@ APU_DECLARE ( void ) apr_memcache_add_multget_key ( apr_pool_t * data_pool , con
 **Call shape [`apr_memcache_add_multget_key`](../db.lm2#L645):**
 
 ```lm2
-db\apr_util\memcache_add_multget_key(input_data_pool input_key input_values)
+db.apr_util\memcache_add_multget_key(input_data_pool input_key input_values)
 ```
 
 **C implementation:** [apr_memcache.c:1147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-1147)
@@ -5959,7 +5959,7 @@ APU_DECLARE ( apr_status_t ) apr_memcache_add_server ( apr_memcache_t * mc , apr
 **Call shape [`apr_memcache_add_server`](../db.lm2#L515):**
 
 ```lm2
-db\apr_util\memcache_add_server(input_mc input_server)
+db.apr_util\memcache_add_server(input_mc input_server)
 ```
 
 <details>
@@ -6002,7 +6002,7 @@ APU_DECLARE ( apr_status_t ) apr_memcache_create ( apr_pool_t * p , apr_uint16_t
 **Call shape [`apr_memcache_create`](../db.lm2#L570):**
 
 ```lm2
-db\apr_util\memcache_create(input_p input_max_servers input_flags input_mc)
+db.apr_util\memcache_create(input_p input_max_servers input_flags input_mc)
 ```
 
 **C implementation:** [apr_memcache.c:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-448)
@@ -6037,7 +6037,7 @@ APU_DECLARE ( apr_status_t ) apr_memcache_decr ( apr_memcache_t * mc , const cha
 **Call shape [`apr_memcache_decr`](../db.lm2#L374):**
 
 ```lm2
-db\apr_util\memcache_decr(input_mc input_key input_n input_new_value)
+db.apr_util\memcache_decr(input_mc input_key input_n input_new_value)
 ```
 
 **C implementation:** [apr_memcache.c:1043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-1043)
@@ -6071,7 +6071,7 @@ APU_DECLARE ( apr_status_t ) apr_memcache_delete ( apr_memcache_t * mc , const c
 **Call shape [`apr_memcache_delete`](../db.lm2#L421):**
 
 ```lm2
-db\apr_util\memcache_delete(input_mc input_key input_timeout)
+db.apr_util\memcache_delete(input_mc input_key input_timeout)
 ```
 
 **C implementation:** [apr_memcache.c:889](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-889)
@@ -6104,7 +6104,7 @@ APU_DECLARE ( apr_status_t ) apr_memcache_disable_server ( apr_memcache_t * mc ,
 **Call shape [`apr_memcache_disable_server`](../db.lm2#L496):**
 
 ```lm2
-db\apr_util\memcache_disable_server(input_mc input_ms)
+db.apr_util\memcache_disable_server(input_mc input_ms)
 ```
 
 **C implementation:** [apr_memcache.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-283)
@@ -6137,7 +6137,7 @@ APU_DECLARE ( apr_status_t ) apr_memcache_enable_server ( apr_memcache_t * mc , 
 **Call shape [`apr_memcache_enable_server`](../db.lm2#L503):**
 
 ```lm2
-db\apr_util\memcache_enable_server(input_mc input_ms)
+db.apr_util\memcache_enable_server(input_mc input_ms)
 ```
 
 **C implementation:** [apr_memcache.c:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-271)
@@ -6171,7 +6171,7 @@ APU_DECLARE ( apr_memcache_server_t * ) apr_memcache_find_server ( apr_memcache_
 **Call shape [`apr_memcache_find_server`](../db.lm2#L406):**
 
 ```lm2
-db\apr_util\memcache_find_server(input_mc input_host input_port)
+db.apr_util\memcache_find_server(input_mc input_host input_port)
 ```
 
 **C implementation:** [apr_memcache.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-210)
@@ -6204,7 +6204,7 @@ APU_DECLARE ( apr_memcache_server_t * ) apr_memcache_find_server_hash ( apr_memc
 **Call shape [`apr_memcache_find_server_hash`](../db.lm2#L357):**
 
 ```lm2
-db\apr_util\memcache_find_server_hash(input_mc input_hash)
+db.apr_util\memcache_find_server_hash(input_mc input_hash)
 ```
 
 <a id="worked-capi_2b6d3fc64f9f5bce"></a>
@@ -6213,7 +6213,7 @@ db\apr_util\memcache_find_server_hash(input_mc input_hash)
 Save the address returned by `memcache_find_server_hash` and check it before accessing the data.
 
 ```lm2
-address :@db\apr_util\apr_memcache_server_t db\apr_util\memcache_find_server_hash(mc hash)
+address :@db.apr_util\apr_memcache_server_t db.apr_util\memcache_find_server_hash(mc hash)
 hasAddress :int (address != 0)
 ```
 
@@ -6257,7 +6257,7 @@ APU_DECLARE ( apr_memcache_server_t * ) apr_memcache_find_server_hash_default ( 
 **Call shape [`apr_memcache_find_server_hash_default`](../db.lm2#L210):**
 
 ```lm2
-db\apr_util\memcache_find_server_hash_default(input_baton input_mc input_hash)
+db.apr_util\memcache_find_server_hash_default(input_baton input_mc input_hash)
 ```
 
 **C implementation:** [apr_memcache.c:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-160)
@@ -6294,7 +6294,7 @@ APU_DECLARE ( apr_status_t ) apr_memcache_getp ( apr_memcache_t * mc , apr_pool_
 **Call shape [`apr_memcache_getp`](../db.lm2#L536):**
 
 ```lm2
-db\apr_util\memcache_getp(input_mc input_p input_key input_baton input_len input_flags)
+db.apr_util\memcache_getp(input_mc input_p input_key input_baton input_len input_flags)
 ```
 
 **C implementation:** [apr_memcache.c:757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-757)
@@ -6328,7 +6328,7 @@ APU_DECLARE ( apr_uint32_t ) apr_memcache_hash ( apr_memcache_t * mc , const cha
 **Call shape [`apr_memcache_hash`](../db.lm2#L438):**
 
 ```lm2
-db\apr_util\memcache_hash(input_mc input_data input_data_len)
+db.apr_util\memcache_hash(input_mc input_data input_data_len)
 ```
 
 <a id="worked-capi_8c3eacb21d55add6"></a>
@@ -6338,12 +6338,12 @@ Collect the inputs of `memcache_hash` in one method description.
 
 ```lm2
 ReadMemcacheHash:
-    mc :@db\apr_util\apr_memcache_t
+    mc :@db.apr_util\apr_memcache_t
     const: data :@char
-    const: data_len :db\apr_util\apr_size_t
-    return: db\apr_util\apr_uint32_t
+    const: data_len :db.apr_util\apr_size_t
+    return: db.apr_util\apr_uint32_t
     run:
-        return: db\apr_util\memcache_hash(mc data data_len)
+        return: db.apr_util\memcache_hash(mc data data_len)
 ```
 
 Calling `run` yields a `apr_uint32_t` value that another method of the same input type can receive.
@@ -6379,7 +6379,7 @@ APU_DECLARE ( apr_uint32_t ) apr_memcache_hash_crc32 ( void * baton , const char
 **Call shape [`apr_memcache_hash_crc32`](../db.lm2#L185):**
 
 ```lm2
-db\apr_util\memcache_hash_crc32(input_baton input_data input_data_len)
+db.apr_util\memcache_hash_crc32(input_baton input_data input_data_len)
 ```
 
 **C implementation:** [apr_memcache.c:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-542)
@@ -6413,7 +6413,7 @@ APU_DECLARE ( apr_uint32_t ) apr_memcache_hash_default ( void * baton , const ch
 **Call shape [`apr_memcache_hash_default`](../db.lm2#L194):**
 
 ```lm2
-db\apr_util\memcache_hash_default(input_baton input_data input_data_len)
+db.apr_util\memcache_hash_default(input_baton input_data input_data_len)
 ```
 
 **C implementation:** [apr_memcache.c:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-556)
@@ -6448,7 +6448,7 @@ APU_DECLARE ( apr_status_t ) apr_memcache_incr ( apr_memcache_t * mc , const cha
 **Call shape [`apr_memcache_incr`](../db.lm2#L390):**
 
 ```lm2
-db\apr_util\memcache_incr(input_mc input_key input_n input_nv)
+db.apr_util\memcache_incr(input_mc input_key input_n input_nv)
 ```
 
 **C implementation:** [apr_memcache.c:1028](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-1028)
@@ -6483,7 +6483,7 @@ APU_DECLARE ( apr_status_t ) apr_memcache_multgetp ( apr_memcache_t * mc , apr_p
 **Call shape [`apr_memcache_multgetp`](../db.lm2#L553):**
 
 ```lm2
-db\apr_util\memcache_multgetp(input_mc input_temp_pool input_data_pool input_values)
+db.apr_util\memcache_multgetp(input_mc input_temp_pool input_data_pool input_values)
 ```
 
 **C implementation:** [apr_memcache.c:1206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-1206)
@@ -6521,7 +6521,7 @@ did not exist on the server.
 **Call shape [`apr_memcache_replace`](../db.lm2#L472):**
 
 ```lm2
-db\apr_util\memcache_replace(input_mc input_key input_baton input_data_size input_timeout input_flags)
+db.apr_util\memcache_replace(input_mc input_key input_baton input_data_size input_timeout input_flags)
 ```
 
 **C implementation:** [apr_memcache.c:721](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-721)
@@ -6560,7 +6560,7 @@ APU_DECLARE ( apr_status_t ) apr_memcache_server_create ( apr_pool_t * p , const
 **Call shape [`apr_memcache_server_create`](../db.lm2#L592):**
 
 ```lm2
-db\apr_util\memcache_server_create(input_p input_host input_port input_min input_smax input_max input_ttl input_ns)
+db.apr_util\memcache_server_create(input_p input_host input_port input_min input_smax input_max input_ttl input_ns)
 ```
 
 <details>
@@ -6604,7 +6604,7 @@ APU_DECLARE ( apr_status_t ) apr_memcache_set ( apr_memcache_t * mc , const char
 **Call shape [`apr_memcache_set`](../db.lm2#L483):**
 
 ```lm2
-db\apr_util\memcache_set(input_mc input_key input_baton input_data_size input_timeout input_flags)
+db.apr_util\memcache_set(input_mc input_key input_baton input_data_size input_timeout input_flags)
 ```
 
 **C implementation:** [apr_memcache.c:691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-691)
@@ -6638,7 +6638,7 @@ APU_DECLARE ( apr_status_t ) apr_memcache_stats ( apr_memcache_server_t * ms , a
 **Call shape [`apr_memcache_stats`](../db.lm2#L328):**
 
 ```lm2
-db\apr_util\memcache_stats(input_ms input_p input_stats)
+db.apr_util\memcache_stats(input_ms input_p input_stats)
 ```
 
 **C implementation:** [apr_memcache.c:1687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-1687)
@@ -6672,7 +6672,7 @@ APU_DECLARE ( apr_status_t ) apr_memcache_version ( apr_memcache_server_t * ms ,
 **Call shape [`apr_memcache_version`](../db.lm2#L343):**
 
 ```lm2
-db\apr_util\memcache_version(input_ms input_p input_baton)
+db.apr_util\memcache_version(input_ms input_p input_baton)
 ```
 
 **C implementation:** [apr_memcache.c:1059](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-1059)
@@ -6706,7 +6706,7 @@ APU_DECLARE ( void ) apr_optional_hook_add ( const char * szName , void ( * pfn 
 **Call shape [`apr_optional_hook_add`](../os.lm2#L1871):**
 
 ```lm2
-os\apr_util\optional_hook_add(input_szName input_pfn input_aszPre input_aszSucc input_nOrder)
+os.apr_util\optional_hook_add(input_szName input_pfn input_aszPre input_aszSucc input_nOrder)
 ```
 
 <details>
@@ -6743,7 +6743,7 @@ APU_DECLARE ( apr_array_header_t * ) apr_optional_hook_get ( const char * szName
 **Call shape [`apr_optional_hook_get`](../os.lm2#L1820):**
 
 ```lm2
-os\apr_util\optional_hook_get(input_szName)
+os.apr_util\optional_hook_get(input_szName)
 ```
 
 **C implementation:** [apr_hooks.c:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=en#line-324)
@@ -6776,7 +6776,7 @@ APU_DECLARE ( apr_status_t ) apr_password_validate ( const char * passwd , const
 **Call shape [`apr_password_validate`](../hash.lm2#L91):**
 
 ```lm2
-hash\apr_util\password_validate(input_passwd input_hash)
+hash.apr_util\password_validate(input_passwd input_hash)
 ```
 
 **C implementation:** [apr_passwd.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_passwd.c&lang=en#line-192)
@@ -6810,7 +6810,7 @@ APU_DECLARE ( apr_status_t ) apr_queue_create ( apr_queue_t * * queue , unsigned
 **Call shape [`apr_queue_create`](../seq.lm2#L1866):**
 
 ```lm2
-seq\apr_util\queue_create(input_queue input_queue_capacity input_a)
+seq.apr_util\queue_create(input_queue input_queue_capacity input_a)
 ```
 
 **C implementation:** [apr_queue.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_queue.c&lang=en#line-101)
@@ -6842,7 +6842,7 @@ APU_DECLARE ( apr_status_t ) apr_queue_interrupt_all ( apr_queue_t * queue )
 **Call shape [`apr_queue_interrupt_all`](../seq.lm2#L2046):**
 
 ```lm2
-seq\apr_util\queue_interrupt_all(input_queue)
+seq.apr_util\queue_interrupt_all(input_queue)
 ```
 
 **C implementation:** [apr_queue.c:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_queue.c&lang=en#line-362)
@@ -6877,7 +6877,7 @@ APR_SUCCESS on a successful pop
 **Call shape [`apr_queue_pop`](../seq.lm2#L1766):**
 
 ```lm2
-seq\apr_util\queue_pop(input_queue input_data)
+seq.apr_util\queue_pop(input_queue input_data)
 ```
 
 **C implementation:** [apr_queue.c:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_queue.c&lang=en#line-261)
@@ -6912,7 +6912,7 @@ APR_SUCCESS on a successful push
 **Call shape [`apr_queue_push`](../seq.lm2#L1742):**
 
 ```lm2
-seq\apr_util\queue_push(input_queue input_data)
+seq.apr_util\queue_push(input_queue input_data)
 ```
 
 **C implementation:** [apr_queue.c:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_queue.c&lang=en#line-148)
@@ -6944,7 +6944,7 @@ APU_DECLARE ( unsigned int ) apr_queue_size ( apr_queue_t * queue )
 **Call shape [`apr_queue_size`](../seq.lm2#L2063):**
 
 ```lm2
-seq\apr_util\queue_size(input_queue)
+seq.apr_util\queue_size(input_queue)
 ```
 
 <a id="worked-capi_abec617f584ee888"></a>
@@ -6953,7 +6953,7 @@ seq\apr_util\queue_size(input_queue)
 Compare the result of `queue_size` with a threshold of 16, including the boundary.
 
 ```lm2
-measured :uint seq\apr_util\queue_size(queue)
+measured :uint seq.apr_util\queue_size(queue)
 atLeast16 :int (measured >= 16)
 ```
 
@@ -6996,7 +6996,7 @@ APU_DECLARE ( apr_status_t ) apr_queue_term ( apr_queue_t * queue )
 **Call shape [`apr_queue_term`](../seq.lm2#L2052):**
 
 ```lm2
-seq\apr_util\queue_term(input_queue)
+seq.apr_util\queue_term(input_queue)
 ```
 
 **C implementation:** [apr_queue.c:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_queue.c&lang=en#line-379)
@@ -7032,7 +7032,7 @@ APR_SUCCESS on a successful pop
 **Call shape [`apr_queue_trypop`](../seq.lm2#L1775):**
 
 ```lm2
-seq\apr_util\queue_trypop(input_queue input_data)
+seq.apr_util\queue_trypop(input_queue input_data)
 ```
 
 **C implementation:** [apr_queue.c:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_queue.c&lang=en#line-325)
@@ -7068,7 +7068,7 @@ APR_SUCCESS on a successful push
 **Call shape [`apr_queue_trypush`](../seq.lm2#L1751):**
 
 ```lm2
-seq\apr_util\queue_trypush(input_queue input_data)
+seq.apr_util\queue_trypush(input_queue input_data)
 ```
 
 **C implementation:** [apr_queue.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_queue.c&lang=en#line-211)
@@ -7101,7 +7101,7 @@ APU_DECLARE ( apr_status_t ) apr_redis_add_server ( apr_redis_t * rc , apr_redis
 **Call shape [`apr_redis_add_server`](../db.lm2#L16636):**
 
 ```lm2
-db\redis\apr_util\redis_add_server(input_rc input_server)
+db.redis\apr_util\redis_add_server(input_rc input_server)
 ```
 
 <details>
@@ -7144,7 +7144,7 @@ APU_DECLARE ( apr_status_t ) apr_redis_create ( apr_pool_t * p , apr_uint16_t ma
 **Call shape [`apr_redis_create`](../db.lm2#L16378):**
 
 ```lm2
-db\redis\apr_util\redis_create(input_p input_max_servers input_flags input_rc)
+db.redis\apr_util\redis_create(input_p input_max_servers input_flags input_rc)
 ```
 
 **C implementation:** [apr_redis.c:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-483)
@@ -7179,7 +7179,7 @@ APU_DECLARE ( apr_status_t ) apr_redis_decr ( apr_redis_t * rc , const char * ke
 **Call shape [`apr_redis_decr`](../db.lm2#L16470):**
 
 ```lm2
-db\redis\apr_util\redis_decr(input_rc input_key input_inc input_new_value)
+db.redis\apr_util\redis_decr(input_rc input_key input_inc input_new_value)
 ```
 
 **C implementation:** [apr_redis.c:1403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-1403)
@@ -7213,7 +7213,7 @@ APU_DECLARE ( apr_status_t ) apr_redis_delete ( apr_redis_t * rc , const char * 
 **Call shape [`apr_redis_delete`](../db.lm2#L16510):**
 
 ```lm2
-db\redis\apr_util\redis_delete(input_rc input_key input_timeout)
+db.redis\apr_util\redis_delete(input_rc input_key input_timeout)
 ```
 
 **C implementation:** [apr_redis.c:1030](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-1030)
@@ -7246,7 +7246,7 @@ APU_DECLARE ( apr_status_t ) apr_redis_disable_server ( apr_redis_t * rc , apr_r
 **Call shape [`apr_redis_disable_server`](../db.lm2#L16617):**
 
 ```lm2
-db\redis\apr_util\redis_disable_server(input_rc input_rs)
+db.redis\apr_util\redis_disable_server(input_rc input_rs)
 ```
 
 **C implementation:** [apr_redis.c:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-297)
@@ -7279,7 +7279,7 @@ APU_DECLARE ( apr_status_t ) apr_redis_enable_server ( apr_redis_t * rc , apr_re
 **Call shape [`apr_redis_enable_server`](../db.lm2#L16624):**
 
 ```lm2
-db\redis\apr_util\redis_enable_server(input_rc input_rs)
+db.redis\apr_util\redis_enable_server(input_rc input_rs)
 ```
 
 **C implementation:** [apr_redis.c:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-285)
@@ -7313,7 +7313,7 @@ APU_DECLARE ( apr_redis_server_t * ) apr_redis_find_server ( apr_redis_t * rc , 
 **Call shape [`apr_redis_find_server`](../db.lm2#L16495):**
 
 ```lm2
-db\redis\apr_util\redis_find_server(input_rc input_host input_port)
+db.redis\apr_util\redis_find_server(input_rc input_host input_port)
 ```
 
 **C implementation:** [apr_redis.c:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-219)
@@ -7346,7 +7346,7 @@ APU_DECLARE ( apr_redis_server_t * ) apr_redis_find_server_hash ( apr_redis_t * 
 **Call shape [`apr_redis_find_server_hash`](../db.lm2#L16453):**
 
 ```lm2
-db\redis\apr_util\redis_find_server_hash(input_rc input_hash)
+db.redis\apr_util\redis_find_server_hash(input_rc input_hash)
 ```
 
 <a id="worked-capi_0ea96f1bf90f2e84"></a>
@@ -7355,7 +7355,7 @@ db\redis\apr_util\redis_find_server_hash(input_rc input_hash)
 Save the address returned by `redis_find_server_hash` and check it before accessing the data.
 
 ```lm2
-address :@db\redis\apr_util\apr_redis_server_t db\redis\apr_util\redis_find_server_hash(rc hash)
+address :@db.redis\apr_util\apr_redis_server_t db.redis\apr_util\redis_find_server_hash(rc hash)
 hasAddress :int (address != 0)
 ```
 
@@ -7399,7 +7399,7 @@ APU_DECLARE ( apr_redis_server_t * ) apr_redis_find_server_hash_default ( void *
 **Call shape [`apr_redis_find_server_hash_default`](../db.lm2#L16361):**
 
 ```lm2
-db\redis\apr_util\redis_find_server_hash_default(input_baton input_rc input_hash)
+db.redis\apr_util\redis_find_server_hash_default(input_baton input_rc input_hash)
 ```
 
 **C implementation:** [apr_redis.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-169)
@@ -7436,7 +7436,7 @@ APU_DECLARE ( apr_status_t ) apr_redis_getp ( apr_redis_t * rc , apr_pool_t * p 
 **Call shape [`apr_redis_getp`](../db.lm2#L16588):**
 
 ```lm2
-db\redis\apr_util\redis_getp(input_rc input_p input_key input_baton input_len input_flags)
+db.redis\apr_util\redis_getp(input_rc input_p input_key input_baton input_len input_flags)
 ```
 
 **C implementation:** [apr_redis.c:938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-938)
@@ -7470,7 +7470,7 @@ APU_DECLARE ( apr_uint32_t ) apr_redis_hash ( apr_redis_t * rc , const char * da
 **Call shape [`apr_redis_hash`](../db.lm2#L16527):**
 
 ```lm2
-db\redis\apr_util\redis_hash(input_rc input_data input_data_len)
+db.redis\apr_util\redis_hash(input_rc input_data input_data_len)
 ```
 
 **C implementation:** [apr_redis.c:603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-603)
@@ -7504,7 +7504,7 @@ APU_DECLARE ( apr_uint32_t ) apr_redis_hash_crc32 ( void * baton , const char * 
 **Call shape [`apr_redis_hash_crc32`](../db.lm2#L16336):**
 
 ```lm2
-db\redis\apr_util\redis_hash_crc32(input_baton input_data input_data_len)
+db.redis\apr_util\redis_hash_crc32(input_baton input_data input_data_len)
 ```
 
 **C implementation:** [apr_redis.c:579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-579)
@@ -7538,7 +7538,7 @@ APU_DECLARE ( apr_uint32_t ) apr_redis_hash_default ( void * baton , const char 
 **Call shape [`apr_redis_hash_default`](../db.lm2#L16345):**
 
 ```lm2
-db\redis\apr_util\redis_hash_default(input_baton input_data input_data_len)
+db.redis\apr_util\redis_hash_default(input_baton input_data input_data_len)
 ```
 
 **C implementation:** [apr_redis.c:593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-593)
@@ -7573,7 +7573,7 @@ APU_DECLARE ( apr_status_t ) apr_redis_incr ( apr_redis_t * rc , const char * ke
 **Call shape [`apr_redis_incr`](../db.lm2#L16479):**
 
 ```lm2
-db\redis\apr_util\redis_incr(input_rc input_key input_inc input_new_value)
+db.redis\apr_util\redis_incr(input_rc input_key input_inc input_new_value)
 ```
 
 **C implementation:** [apr_redis.c:1397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-1397)
@@ -7607,7 +7607,7 @@ APU_DECLARE ( apr_status_t ) apr_redis_info ( apr_redis_server_t * rs , apr_pool
 **Call shape [`apr_redis_info`](../db.lm2#L16431):**
 
 ```lm2
-db\redis\apr_util\redis_info(input_rs input_p input_baton)
+db.redis\apr_util\redis_info(input_rs input_p input_baton)
 ```
 
 **C implementation:** [apr_redis.c:1159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-1159)
@@ -7642,7 +7642,7 @@ APU_DECLARE ( apr_status_t ) apr_redis_multgetp ( apr_redis_t * rc , apr_pool_t 
 **Call shape [`apr_redis_multgetp`](../db.lm2#L16604):**
 
 ```lm2
-db\redis\apr_util\redis_multgetp(input_rc input_temp_pool input_data_pool input_values)
+db.redis\apr_util\redis_multgetp(input_rc input_temp_pool input_data_pool input_values)
 ```
 
 **C implementation:** [apr_redis.c:1409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-1409)
@@ -7674,7 +7674,7 @@ APU_DECLARE ( apr_status_t ) apr_redis_ping ( apr_redis_server_t * rs )
 **Call shape [`apr_redis_ping`](../db.lm2#L16647):**
 
 ```lm2
-db\redis\apr_util\redis_ping(input_rs)
+db.redis\apr_util\redis_ping(input_rs)
 ```
 
 **C implementation:** [apr_redis.c:1112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-1112)
@@ -7714,7 +7714,7 @@ APU_DECLARE ( apr_status_t ) apr_redis_server_create ( apr_pool_t * p , const ch
 **Call shape [`apr_redis_server_create`](../db.lm2#L16401):**
 
 ```lm2
-db\redis\apr_util\redis_server_create(input_p input_host input_port input_min input_smax input_max input_ttl input_rwto input_ns)
+db.redis\apr_util\redis_server_create(input_p input_host input_port input_min input_smax input_max input_ttl input_rwto input_ns)
 ```
 
 <details>
@@ -7757,7 +7757,7 @@ APU_DECLARE ( apr_status_t ) apr_redis_set ( apr_redis_t * rc , const char * key
 **Call shape [`apr_redis_set`](../db.lm2#L16546):**
 
 ```lm2
-db\redis\apr_util\redis_set(input_rc input_key input_baton input_data_size input_flags)
+db.redis\apr_util\redis_set(input_rc input_key input_baton input_data_size input_flags)
 ```
 
 **C implementation:** [apr_redis.c:639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-639)
@@ -7794,7 +7794,7 @@ APU_DECLARE ( apr_status_t ) apr_redis_setex ( apr_redis_t * rc , const char * k
 **Call shape [`apr_redis_setex`](../db.lm2#L16567):**
 
 ```lm2
-db\redis\apr_util\redis_setex(input_rc input_key input_baton input_data_size input_timeout input_flags)
+db.redis\apr_util\redis_setex(input_rc input_key input_baton input_data_size input_timeout input_flags)
 ```
 
 **C implementation:** [apr_redis.c:740](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-740)
@@ -7828,7 +7828,7 @@ APU_DECLARE ( apr_status_t ) apr_redis_stats ( apr_redis_server_t * rs , apr_poo
 **Call shape [`apr_redis_stats`](../db.lm2#L16416):**
 
 ```lm2
-db\redis\apr_util\redis_stats(input_rs input_p input_stats)
+db.redis\apr_util\redis_stats(input_rs input_p input_stats)
 ```
 
 **C implementation:** [apr_redis.c:1520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-1520)
@@ -7862,7 +7862,7 @@ APU_DECLARE ( apr_status_t ) apr_redis_version ( apr_redis_server_t * rs , apr_p
 **Call shape [`apr_redis_version`](../db.lm2#L16439):**
 
 ```lm2
-db\redis\apr_util\redis_version(input_rs input_p input_baton)
+db.redis\apr_util\redis_version(input_rs input_p input_baton)
 ```
 
 **C implementation:** [apr_redis.c:1221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-1221)
@@ -7895,7 +7895,7 @@ APU_DECLARE ( apr_status_t ) apr_reslist_acquire ( apr_reslist_t * reslist , voi
 **Call shape [`apr_reslist_acquire`](../seq.lm2#L1837):**
 
 ```lm2
-seq\apr_util\reslist_acquire(input_reslist input_resource)
+seq.apr_util\reslist_acquire(input_reslist input_resource)
 ```
 
 **C implementation:** [apr_reslist.c:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_reslist.c&lang=en#line-330)
@@ -7927,7 +7927,7 @@ APU_DECLARE ( apr_uint32_t ) apr_reslist_acquired_count ( apr_reslist_t * reslis
 **Call shape [`apr_reslist_acquired_count`](../seq.lm2#L2094):**
 
 ```lm2
-seq\apr_util\reslist_acquired_count(input_reslist)
+seq.apr_util\reslist_acquired_count(input_reslist)
 ```
 
 **C implementation:** [apr_reslist.c:439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_reslist.c&lang=en#line-439)
@@ -7958,7 +7958,7 @@ APU_DECLARE ( void ) apr_reslist_cleanup_order_set ( apr_reslist_t * reslist , a
 **Call shape [`apr_reslist_cleanup_order_set`](../seq.lm2#L1802):**
 
 ```lm2
-seq\apr_util\reslist_cleanup_order_set(input_reslist input_mode)
+seq.apr_util\reslist_cleanup_order_set(input_reslist input_mode)
 ```
 
 **C implementation:** [apr_reslist.c:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_reslist.c&lang=en#line-470)
@@ -7998,7 +7998,7 @@ APU_DECLARE ( apr_status_t ) apr_reslist_create ( apr_reslist_t * * reslist , in
 **Call shape [`apr_reslist_create`](../seq.lm2#L1896):**
 
 ```lm2
-seq\apr_util\reslist_create(input_reslist input_min input_smax input_hmax input_ttl input_con input_de input_params input_pool)
+seq.apr_util\reslist_create(input_reslist input_min input_smax input_hmax input_ttl input_con input_de input_params input_pool)
 ```
 
 **C implementation:** [apr_reslist.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_reslist.c&lang=en#line-255)
@@ -8030,7 +8030,7 @@ APU_DECLARE ( apr_status_t ) apr_reslist_destroy ( apr_reslist_t * reslist )
 **Call shape [`apr_reslist_destroy`](../seq.lm2#L2077):**
 
 ```lm2
-seq\apr_util\reslist_destroy(input_reslist)
+seq.apr_util\reslist_destroy(input_reslist)
 ```
 
 **C implementation:** [apr_reslist.c:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_reslist.c&lang=en#line-325)
@@ -8063,7 +8063,7 @@ APU_DECLARE ( apr_status_t ) apr_reslist_invalidate ( apr_reslist_t * reslist , 
 **Call shape [`apr_reslist_invalidate`](../seq.lm2#L1816):**
 
 ```lm2
-seq\apr_util\reslist_invalidate(input_reslist input_resource)
+seq.apr_util\reslist_invalidate(input_reslist input_resource)
 ```
 
 **C implementation:** [apr_reslist.c:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_reslist.c&lang=en#line-454)
@@ -8095,7 +8095,7 @@ APU_DECLARE ( apr_status_t ) apr_reslist_maintain ( apr_reslist_t * reslist )
 **Call shape [`apr_reslist_maintain`](../seq.lm2#L2084):**
 
 ```lm2
-seq\apr_util\reslist_maintain(input_reslist)
+seq.apr_util\reslist_maintain(input_reslist)
 ```
 
 **C implementation:** [apr_reslist.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_reslist.c&lang=en#line-178)
@@ -8128,7 +8128,7 @@ APU_DECLARE ( apr_status_t ) apr_reslist_release ( apr_reslist_t * reslist , voi
 **Call shape [`apr_reslist_release`](../seq.lm2#L1823):**
 
 ```lm2
-seq\apr_util\reslist_release(input_reslist input_resource)
+seq.apr_util\reslist_release(input_reslist input_resource)
 ```
 
 **C implementation:** [apr_reslist.c:414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_reslist.c&lang=en#line-414)
@@ -8159,7 +8159,7 @@ APU_DECLARE ( void ) apr_reslist_timeout_set ( apr_reslist_t * reslist , apr_int
 **Call shape [`apr_reslist_timeout_set`](../seq.lm2#L1787):**
 
 ```lm2
-seq\apr_util\reslist_timeout_set(input_reslist input_timeout)
+seq.apr_util\reslist_timeout_set(input_reslist input_timeout)
 ```
 
 **C implementation:** [apr_reslist.c:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_reslist.c&lang=en#line-433)
@@ -8192,7 +8192,7 @@ APU_DECLARE ( void * ) apr_rmm_addr_get ( apr_rmm_t * rmm , apr_rmm_off_t entity
 **Call shape [`apr_rmm_addr_get`](../os.lm2#L4392):**
 
 ```lm2
-os\memory\apr_util\rmm_addr_get(input_rmm input_entity)
+os.memory\apr_util\rmm_addr_get(input_rmm input_entity)
 ```
 
 <a id="worked-capi_1c80865e12352976"></a>
@@ -8201,7 +8201,7 @@ os\memory\apr_util\rmm_addr_get(input_rmm input_entity)
 Save the address returned by `rmm_addr_get` and check it before accessing the data.
 
 ```lm2
-address :@ os\memory\apr_util\rmm_addr_get(rmm entity)
+address :@ os.memory\apr_util\rmm_addr_get(rmm entity)
 hasAddress :int (address != 0)
 ```
 
@@ -8239,7 +8239,7 @@ APU_DECLARE ( apr_status_t ) apr_rmm_attach ( apr_rmm_t * * rmm , apr_anylock_t 
 **Call shape [`apr_rmm_attach`](../os.lm2#L4477):**
 
 ```lm2
-os\memory\apr_util\rmm_attach(input_rmm input_lock input_membuf input_cont)
+os.memory\apr_util\rmm_attach(input_rmm input_lock input_membuf input_cont)
 ```
 
 **C implementation:** [apr_rmm.c:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_rmm.c&lang=en#line-281)
@@ -8272,7 +8272,7 @@ APU_DECLARE ( apr_rmm_off_t ) apr_rmm_calloc ( apr_rmm_t * rmm , apr_size_t reqs
 **Call shape [`apr_rmm_calloc`](../os.lm2#L4405):**
 
 ```lm2
-os\memory\apr_util\rmm_calloc(input_rmm input_reqsize)
+os.memory\apr_util\rmm_calloc(input_rmm input_reqsize)
 ```
 
 **C implementation:** [apr_rmm.c:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_rmm.c&lang=en#line-330)
@@ -8304,7 +8304,7 @@ APU_DECLARE ( apr_status_t ) apr_rmm_destroy ( apr_rmm_t * rmm )
 **Call shape [`apr_rmm_destroy`](../os.lm2#L4488):**
 
 ```lm2
-os\memory\apr_util\rmm_destroy(input_rmm)
+os.memory\apr_util\rmm_destroy(input_rmm)
 ```
 
 <a id="worked-capi_4eee75ff7cdc2c0b"></a>
@@ -8313,7 +8313,7 @@ os\memory\apr_util\rmm_destroy(input_rmm)
 Call `rmm_destroy` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :os\memory\apr_util\apr_status_t os\memory\apr_util\rmm_destroy(rmm)
+observed :os.memory\apr_util\apr_status_t os.memory\apr_util\rmm_destroy(rmm)
 matched :int (observed = expectedStatus)
 ```
 
@@ -8348,7 +8348,7 @@ APU_DECLARE ( apr_status_t ) apr_rmm_detach ( apr_rmm_t * rmm )
 **Call shape [`apr_rmm_detach`](../os.lm2#L4494):**
 
 ```lm2
-os\memory\apr_util\rmm_detach(input_rmm)
+os.memory\apr_util\rmm_detach(input_rmm)
 ```
 
 **C implementation:** [apr_rmm.c:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_rmm.c&lang=en#line-301)
@@ -8381,7 +8381,7 @@ APU_DECLARE ( apr_status_t ) apr_rmm_free ( apr_rmm_t * rmm , apr_rmm_off_t enti
 **Call shape [`apr_rmm_free`](../os.lm2#L4379):**
 
 ```lm2
-os\memory\apr_util\rmm_free(input_rmm input_entity)
+os.memory\apr_util\rmm_free(input_rmm input_entity)
 ```
 
 **C implementation:** [apr_rmm.c:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_rmm.c&lang=en#line-386)
@@ -8417,7 +8417,7 @@ APU_DECLARE ( apr_status_t ) apr_rmm_init ( apr_rmm_t * * rmm , apr_anylock_t * 
 **Call shape [`apr_rmm_init`](../os.lm2#L4460):**
 
 ```lm2
-os\memory\apr_util\rmm_init(input_rmm input_lock input_membuf input_memsize input_cont)
+os.memory\apr_util\rmm_init(input_rmm input_lock input_membuf input_memsize input_cont)
 ```
 
 **C implementation:** [apr_rmm.c:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_rmm.c&lang=en#line-213)
@@ -8450,7 +8450,7 @@ APU_DECLARE ( apr_rmm_off_t ) apr_rmm_malloc ( apr_rmm_t * rmm , apr_size_t reqs
 **Call shape [`apr_rmm_malloc`](../os.lm2#L4412):**
 
 ```lm2
-os\memory\apr_util\rmm_malloc(input_rmm input_reqsize)
+os.memory\apr_util\rmm_malloc(input_rmm input_reqsize)
 ```
 
 **C implementation:** [apr_rmm.c:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_rmm.c&lang=en#line-307)
@@ -8483,7 +8483,7 @@ APU_DECLARE ( apr_rmm_off_t ) apr_rmm_offset_get ( apr_rmm_t * rmm , void * enti
 **Call shape [`apr_rmm_offset_get`](../os.lm2#L4425):**
 
 ```lm2
-os\memory\apr_util\rmm_offset_get(input_rmm input_entity)
+os.memory\apr_util\rmm_offset_get(input_rmm input_entity)
 ```
 
 **C implementation:** [apr_rmm.c:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_rmm.c&lang=en#line-441)
@@ -8515,7 +8515,7 @@ APU_DECLARE ( apr_size_t ) apr_rmm_overhead_get ( int n )
 **Call shape [`apr_rmm_overhead_get`](../os.lm2#L4366):**
 
 ```lm2
-os\memory\apr_util\rmm_overhead_get(input_n)
+os.memory\apr_util\rmm_overhead_get(input_n)
 ```
 
 **C implementation:** [apr_rmm.c:451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_rmm.c&lang=en#line-451)
@@ -8549,7 +8549,7 @@ APU_DECLARE ( apr_rmm_off_t ) apr_rmm_realloc ( apr_rmm_t * rmm , void * entity 
 **Call shape [`apr_rmm_realloc`](../os.lm2#L4440):**
 
 ```lm2
-os\memory\apr_util\rmm_realloc(input_rmm input_entity input_reqsize)
+os.memory\apr_util\rmm_realloc(input_rmm input_entity input_reqsize)
 ```
 
 **C implementation:** [apr_rmm.c:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_rmm.c&lang=en#line-354)
@@ -8581,7 +8581,7 @@ APU_DECLARE ( apr_status_t ) apr_sdbm_close ( apr_sdbm_t * db )
 **Call shape [`apr_sdbm_close`](../db.lm2#L820):**
 
 ```lm2
-db\apr_util\sdbm_close(input_db)
+db.apr_util\sdbm_close(input_db)
 ```
 
 **C implementation:** [sdbm.c:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fsdbm%2Fsdbm.c&lang=en#line-181)
@@ -8614,7 +8614,7 @@ APU_DECLARE ( apr_status_t ) apr_sdbm_delete ( apr_sdbm_t * db , const apr_sdbm_
 **Call shape [`apr_sdbm_delete`](../db.lm2#L675):**
 
 ```lm2
-db\apr_util\sdbm_delete(input_db input_key)
+db.apr_util\sdbm_delete(input_db input_key)
 ```
 
 **C implementation:** [sdbm.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fsdbm%2Fsdbm.c&lang=en#line-218)
@@ -8648,7 +8648,7 @@ APU_DECLARE ( apr_status_t ) apr_sdbm_fetch ( apr_sdbm_t * db , apr_sdbm_datum_t
 **Call shape [`apr_sdbm_fetch`](../db.lm2#L728):**
 
 ```lm2
-db\apr_util\sdbm_fetch(input_db input_value input_key)
+db.apr_util\sdbm_fetch(input_db input_value input_key)
 ```
 
 **C implementation:** [sdbm.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fsdbm%2Fsdbm.c&lang=en#line-186)
@@ -8681,7 +8681,7 @@ APU_DECLARE ( apr_status_t ) apr_sdbm_firstkey ( apr_sdbm_t * db , apr_sdbm_datu
 **Call shape [`apr_sdbm_firstkey`](../db.lm2#L706):**
 
 ```lm2
-db\apr_util\sdbm_firstkey(input_db input_key)
+db.apr_util\sdbm_firstkey(input_db input_key)
 ```
 
 **C implementation:** [sdbm.c:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fsdbm%2Fsdbm.c&lang=en#line-405)
@@ -8714,7 +8714,7 @@ APU_DECLARE ( apr_status_t ) apr_sdbm_lock ( apr_sdbm_t * db , int type )
 **Call shape [`apr_sdbm_lock`](../db.lm2#L691):**
 
 ```lm2
-db\apr_util\sdbm_lock(input_db input_type)
+db.apr_util\sdbm_lock(input_db input_type)
 ```
 
 **C implementation:** [sdbm_lock.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fsdbm%2Fsdbm_lock.c&lang=en#line-25)
@@ -8747,7 +8747,7 @@ APU_DECLARE ( apr_status_t ) apr_sdbm_nextkey ( apr_sdbm_t * db , apr_sdbm_datum
 **Call shape [`apr_sdbm_nextkey`](../db.lm2#L713):**
 
 ```lm2
-db\apr_util\sdbm_nextkey(input_db input_key)
+db.apr_util\sdbm_nextkey(input_db input_key)
 ```
 
 **C implementation:** [sdbm.c:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fsdbm%2Fsdbm.c&lang=en#line-427)
@@ -8783,7 +8783,7 @@ APU_DECLARE ( apr_status_t ) apr_sdbm_open ( apr_sdbm_t * * db , const char * na
 **Call shape [`apr_sdbm_open`](../db.lm2#L799):**
 
 ```lm2
-db\apr_util\sdbm_open(input_db input_name input_mode input_perms input_p)
+db.apr_util\sdbm_open(input_db input_name input_mode input_perms input_p)
 ```
 
 **C implementation:** [sdbm.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fsdbm%2Fsdbm.c&lang=en#line-171)
@@ -8815,7 +8815,7 @@ APU_DECLARE ( int ) apr_sdbm_rdonly ( apr_sdbm_t * db )
 **Call shape [`apr_sdbm_rdonly`](../db.lm2#L836):**
 
 ```lm2
-db\apr_util\sdbm_rdonly(input_db)
+db.apr_util\sdbm_rdonly(input_db)
 ```
 
 **C implementation:** [sdbm.c:577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fsdbm%2Fsdbm.c&lang=en#line-577)
@@ -8850,7 +8850,7 @@ APU_DECLARE ( apr_status_t ) apr_sdbm_store ( apr_sdbm_t * db , apr_sdbm_datum_t
 **Call shape [`apr_sdbm_store`](../db.lm2#L662):**
 
 ```lm2
-db\apr_util\sdbm_store(input_db input_key input_value input_opt)
+db.apr_util\sdbm_store(input_db input_key input_value input_opt)
 ```
 
 **C implementation:** [sdbm.c:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fsdbm%2Fsdbm.c&lang=en#line-244)
@@ -8882,7 +8882,7 @@ APU_DECLARE ( apr_status_t ) apr_sdbm_unlock ( apr_sdbm_t * db )
 **Call shape [`apr_sdbm_unlock`](../db.lm2#L826):**
 
 ```lm2
-db\apr_util\sdbm_unlock(input_db)
+db.apr_util\sdbm_unlock(input_db)
 ```
 
 **C implementation:** [sdbm_lock.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbm%2Fsdbm%2Fsdbm_lock.c&lang=en#line-71)
@@ -8914,7 +8914,7 @@ APU_DECLARE ( void ) apr_sha1_base64 ( const char * clear , int len , char * out
 **Call shape [`apr_sha1_base64`](../hash.lm2#L122):**
 
 ```lm2
-hash\apr_util\sha1_base64(input_clear input_len input_out)
+hash.apr_util\sha1_base64(input_clear input_len input_out)
 ```
 
 <details>
@@ -8958,7 +8958,7 @@ APU_DECLARE ( void ) apr_sha1_final ( unsigned char digest [ APR_SHA1_DIGESTSIZE
 **Call shape [`apr_sha1_final`](../hash.lm2#L346):**
 
 ```lm2
-hash\apr_util\sha1_final(input_digest input_context)
+hash.apr_util\sha1_final(input_digest input_context)
 ```
 
 **C implementation:** [apr_sha1.c:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_sha1.c&lang=en#line-313)
@@ -8988,7 +8988,7 @@ APU_DECLARE ( void ) apr_sha1_init ( apr_sha1_ctx_t * context )
 **Call shape [`apr_sha1_init`](../hash.lm2#L431):**
 
 ```lm2
-hash\apr_util\sha1_init(input_context)
+hash.apr_util\sha1_init(input_context)
 ```
 
 **C implementation:** [apr_sha1.c:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_sha1.c&lang=en#line-206)
@@ -9020,7 +9020,7 @@ APU_DECLARE ( void ) apr_sha1_update ( apr_sha1_ctx_t * context , const char * i
 **Call shape [`apr_sha1_update`](../hash.lm2#L264):**
 
 ```lm2
-hash\apr_util\sha1_update(input_context input_input input_inputLen)
+hash.apr_util\sha1_update(input_context input_input input_inputLen)
 ```
 
 **C implementation:** [apr_sha1.c:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_sha1.c&lang=en#line-259)
@@ -9052,7 +9052,7 @@ APU_DECLARE ( void ) apr_sha1_update_binary ( apr_sha1_ctx_t * context , const u
 **Call shape [`apr_sha1_update_binary`](../hash.lm2#L278):**
 
 ```lm2
-hash\apr_util\sha1_update_binary(input_context input_input input_inputLen)
+hash.apr_util\sha1_update_binary(input_context input_input input_inputLen)
 ```
 
 **C implementation:** [apr_sha1.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_sha1.c&lang=en#line-220)
@@ -9088,7 +9088,7 @@ APU_DECLARE ( apr_uint64_t ) apr_siphash ( const void * src , apr_size_t len , c
 **Call shape [`apr_siphash`](../hash.lm2#L190):**
 
 ```lm2
-hash\apr_util\siphash(input_src input_len input_key input_c input_d)
+hash.apr_util\siphash(input_src input_len input_key input_c input_d)
 ```
 
 **C implementation:** [apr_siphash.c:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_siphash.c&lang=en#line-98)
@@ -9122,7 +9122,7 @@ APU_DECLARE ( apr_uint64_t ) apr_siphash24 ( const void * src , apr_size_t len ,
 **Call shape [`apr_siphash24`](../hash.lm2#L160):**
 
 ```lm2
-hash\apr_util\siphash24(input_src input_len input_key)
+hash.apr_util\siphash24(input_src input_len input_key)
 ```
 
 **C implementation:** [apr_siphash.c:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_siphash.c&lang=en#line-131)
@@ -9155,7 +9155,7 @@ APU_DECLARE ( void ) apr_siphash24_auth ( unsigned char out [ APR_SIPHASH_DSIZE 
 **Call shape [`apr_siphash24_auth`](../hash.lm2#L365):**
 
 ```lm2
-hash\apr_util\siphash24_auth(input_out input_src input_len input_key)
+hash.apr_util\siphash24_auth(input_out input_src input_len input_key)
 ```
 
 **C implementation:** [apr_siphash.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_siphash.c&lang=en#line-152)
@@ -9189,7 +9189,7 @@ APU_DECLARE ( apr_uint64_t ) apr_siphash48 ( const void * src , apr_size_t len ,
 **Call shape [`apr_siphash48`](../hash.lm2#L170):**
 
 ```lm2
-hash\apr_util\siphash48(input_src input_len input_key)
+hash.apr_util\siphash48(input_src input_len input_key)
 ```
 
 **C implementation:** [apr_siphash.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_siphash.c&lang=en#line-161)
@@ -9222,7 +9222,7 @@ APU_DECLARE ( void ) apr_siphash48_auth ( unsigned char out [ APR_SIPHASH_DSIZE 
 **Call shape [`apr_siphash48_auth`](../hash.lm2#L377):**
 
 ```lm2
-hash\apr_util\siphash48_auth(input_out input_src input_len input_key)
+hash.apr_util\siphash48_auth(input_out input_src input_len input_key)
 ```
 
 **C implementation:** [apr_siphash.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_siphash.c&lang=en#line-188)
@@ -9257,7 +9257,7 @@ APU_DECLARE ( void ) apr_siphash_auth ( unsigned char out [ APR_SIPHASH_DSIZE ] 
 **Call shape [`apr_siphash_auth`](../hash.lm2#L399):**
 
 ```lm2
-hash\apr_util\siphash_auth(input_out input_src input_len input_key input_c input_d)
+hash.apr_util\siphash_auth(input_out input_src input_len input_key input_c input_d)
 ```
 
 **C implementation:** [apr_siphash.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_siphash.c&lang=en#line-121)
@@ -9292,7 +9292,7 @@ NULL if not found
 **Call shape [`apr_strmatch`](../text.lm2#L8857):**
 
 ```lm2
-text\search\apr_util\strmatch(input_pattern input_s input_slen)
+text.search\apr_util\strmatch(input_pattern input_s input_slen)
 ```
 
 <a id="worked-capi_43bcca599d1a80e1"></a>
@@ -9301,7 +9301,7 @@ text\search\apr_util\strmatch(input_pattern input_s input_slen)
 Save the address returned by `strmatch` and check it before accessing the data.
 
 ```lm2
-const: address :@char text\search\apr_util\strmatch(pattern s slen)
+const: address :@char text.search\apr_util\strmatch(pattern s slen)
 hasAddress :int (address != 0)
 ```
 
@@ -9336,7 +9336,7 @@ APU_DECLARE ( const apr_strmatch_pattern * ) apr_strmatch_precompile ( apr_pool_
 **Call shape [`apr_strmatch_precompile`](../text.lm2#L8841):**
 
 ```lm2
-text\search\apr_util\strmatch_precompile(input_p input_s input_case_sensitive)
+text.search\apr_util\strmatch_precompile(input_p input_s input_case_sensitive)
 ```
 
 <a id="worked-capi_3e7359a2f60634b1"></a>
@@ -9345,7 +9345,7 @@ text\search\apr_util\strmatch_precompile(input_p input_s input_case_sensitive)
 Save the address returned by `strmatch_precompile` and check it before accessing the data.
 
 ```lm2
-const: address :@text\search\apr_util\apr_strmatch_pattern text\search\apr_util\strmatch_precompile(p s case_sensitive)
+const: address :@text.search\apr_util\apr_strmatch_pattern text.search\apr_util\strmatch_precompile(p s case_sensitive)
 hasAddress :int (address != 0)
 ```
 
@@ -9380,7 +9380,7 @@ APU_DECLARE ( void ) apr_text_append ( apr_pool_t * p , apr_text_header * hdr , 
 **Call shape [`apr_text_append`](../document.lm2#L104804):**
 
 ```lm2
-document\xml\apr_util\text_append(input_p input_hdr input_text)
+document.xml\apr_util\text_append(input_p input_hdr input_text)
 ```
 
 **C implementation:** [apr_xml.c:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=en#line-572)
@@ -9412,7 +9412,7 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_busy_count ( apr_thread_pool_t * me )
 **Call shape [`apr_thread_pool_busy_count`](../os.lm2#L10442):**
 
 ```lm2
-os\thread\apr_util\thread_pool_busy_count(input_me)
+os.thread\apr_util\thread_pool_busy_count(input_me)
 ```
 
 <a id="worked-capi_204596c318ad5316"></a>
@@ -9422,10 +9422,10 @@ Collect the inputs of `thread_pool_busy_count` in one method description.
 
 ```lm2
 ReadThreadPoolBusyCount:
-    me :@os\thread\apr_util\apr_thread_pool_t
-    return: os\thread\apr_util\apr_size_t
+    me :@os.thread\apr_util\apr_thread_pool_t
+    return: os.thread\apr_util\apr_size_t
     run:
-        return: os\thread\apr_util\thread_pool_busy_count(me)
+        return: os.thread\apr_util\thread_pool_busy_count(me)
 ```
 
 Calling `run` yields a `apr_size_t` value that another method of the same input type can receive.
@@ -9463,7 +9463,7 @@ the error code.
 **Call shape [`apr_thread_pool_create`](../os.lm2#L10421):**
 
 ```lm2
-os\thread\apr_util\thread_pool_create(input_me input_init_threads input_max_threads input_pool)
+os.thread\apr_util\thread_pool_create(input_me input_init_threads input_max_threads input_pool)
 ```
 
 **C implementation:** [apr_thread_pool.c:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=en#line-413)
@@ -9495,7 +9495,7 @@ APU_DECLARE ( apr_status_t ) apr_thread_pool_destroy ( apr_thread_pool_t * me )
 **Call shape [`apr_thread_pool_destroy`](../os.lm2#L10522):**
 
 ```lm2
-os\thread\apr_util\thread_pool_destroy(input_me)
+os.thread\apr_util\thread_pool_destroy(input_me)
 ```
 
 **C implementation:** [apr_thread_pool.c:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=en#line-453)
@@ -9527,7 +9527,7 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_idle_count ( apr_thread_pool_t * me )
 **Call shape [`apr_thread_pool_idle_count`](../os.lm2#L10449):**
 
 ```lm2
-os\thread\apr_util\thread_pool_idle_count(input_me)
+os.thread\apr_util\thread_pool_idle_count(input_me)
 ```
 
 **C implementation:** [apr_thread_pool.c:826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=en#line-826)
@@ -9559,7 +9559,7 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_idle_max_get ( apr_thread_pool_t * me
 **Call shape [`apr_thread_pool_idle_max_get`](../os.lm2#L10456):**
 
 ```lm2
-os\thread\apr_util\thread_pool_idle_max_get(input_me)
+os.thread\apr_util\thread_pool_idle_max_get(input_me)
 ```
 
 **C implementation:** [apr_thread_pool.c:856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=en#line-856)
@@ -9592,7 +9592,7 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_idle_max_set ( apr_thread_pool_t * me
 **Call shape [`apr_thread_pool_idle_max_set`](../os.lm2#L10301):**
 
 ```lm2
-os\thread\apr_util\thread_pool_idle_max_set(input_me input_cnt)
+os.thread\apr_util\thread_pool_idle_max_set(input_me input_cnt)
 ```
 
 **C implementation:** [apr_thread_pool.c:930](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=en#line-930)
@@ -9622,7 +9622,7 @@ APU_DECLARE ( apr_interval_time_t ) apr_thread_pool_idle_wait_get ( apr_thread_p
 **Call shape [`apr_thread_pool_idle_wait_get`](../os.lm2#L10431):**
 
 ```lm2
-os\thread\apr_util\thread_pool_idle_wait_get(input_me)
+os.thread\apr_util\thread_pool_idle_wait_get(input_me)
 ```
 
 **C implementation:** [apr_thread_pool.c:862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=en#line-862)
@@ -9653,7 +9653,7 @@ APU_DECLARE ( apr_interval_time_t ) apr_thread_pool_idle_wait_set ( apr_thread_p
 **Call shape [`apr_thread_pool_idle_wait_set`](../os.lm2#L10286):**
 
 ```lm2
-os\thread\apr_util\thread_pool_idle_wait_set(input_me input_timeout)
+os.thread\apr_util\thread_pool_idle_wait_set(input_me input_timeout)
 ```
 
 **C implementation:** [apr_thread_pool.c:938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=en#line-938)
@@ -9689,7 +9689,7 @@ APU_DECLARE ( apr_status_t ) apr_thread_pool_push ( apr_thread_pool_t * me , apr
 **Call shape [`apr_thread_pool_push`](../os.lm2#L10342):**
 
 ```lm2
-os\thread\apr_util\thread_pool_push(input_me input_func input_param input_priority input_owner)
+os.thread\apr_util\thread_pool_push(input_me input_func input_param input_priority input_owner)
 ```
 
 **C implementation:** [apr_thread_pool.c:671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=en#line-671)
@@ -9725,7 +9725,7 @@ APU_DECLARE ( apr_status_t ) apr_thread_pool_schedule ( apr_thread_pool_t * me ,
 **Call shape [`apr_thread_pool_schedule`](../os.lm2#L10373):**
 
 ```lm2
-os\thread\apr_util\thread_pool_schedule(input_me input_func input_param input_time input_owner)
+os.thread\apr_util\thread_pool_schedule(input_me input_func input_param input_time input_owner)
 ```
 
 **C implementation:** [apr_thread_pool.c:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=en#line-680)
@@ -9757,7 +9757,7 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_scheduled_tasks_count ( apr_thread_po
 **Call shape [`apr_thread_pool_scheduled_tasks_count`](../os.lm2#L10463):**
 
 ```lm2
-os\thread\apr_util\thread_pool_scheduled_tasks_count(input_me)
+os.thread\apr_util\thread_pool_scheduled_tasks_count(input_me)
 ```
 
 **C implementation:** [apr_thread_pool.c:811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=en#line-811)
@@ -9790,7 +9790,7 @@ APU_DECLARE ( apr_status_t ) apr_thread_pool_task_owner_get ( apr_thread_t * thd
 **Call shape [`apr_thread_pool_task_owner_get`](../os.lm2#L10402):**
 
 ```lm2
-os\thread\apr_util\thread_pool_task_owner_get(input_thd input_owner)
+os.thread\apr_util\thread_pool_task_owner_get(input_thd input_owner)
 ```
 
 **C implementation:** [apr_thread_pool.c:995](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=en#line-995)
@@ -9823,7 +9823,7 @@ APU_DECLARE ( apr_status_t ) apr_thread_pool_tasks_cancel ( apr_thread_pool_t * 
 **Call shape [`apr_thread_pool_tasks_cancel`](../os.lm2#L10388):**
 
 ```lm2
-os\thread\apr_util\thread_pool_tasks_cancel(input_me input_owner)
+os.thread\apr_util\thread_pool_tasks_cancel(input_me input_owner)
 ```
 
 <details>
@@ -9863,7 +9863,7 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_tasks_count ( apr_thread_pool_t * me 
 **Call shape [`apr_thread_pool_tasks_count`](../os.lm2#L10470):**
 
 ```lm2
-os\thread\apr_util\thread_pool_tasks_count(input_me)
+os.thread\apr_util\thread_pool_tasks_count(input_me)
 ```
 
 **C implementation:** [apr_thread_pool.c:805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=en#line-805)
@@ -9893,7 +9893,7 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_tasks_high_count ( apr_thread_pool_t 
 **Call shape [`apr_thread_pool_tasks_high_count`](../os.lm2#L10475):**
 
 ```lm2
-os\thread\apr_util\thread_pool_tasks_high_count(input_me)
+os.thread\apr_util\thread_pool_tasks_high_count(input_me)
 ```
 
 **C implementation:** [apr_thread_pool.c:838](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=en#line-838)
@@ -9923,7 +9923,7 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_tasks_run_count ( apr_thread_pool_t *
 **Call shape [`apr_thread_pool_tasks_run_count`](../os.lm2#L10480):**
 
 ```lm2
-os\thread\apr_util\thread_pool_tasks_run_count(input_me)
+os.thread\apr_util\thread_pool_tasks_run_count(input_me)
 ```
 
 **C implementation:** [apr_thread_pool.c:832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=en#line-832)
@@ -9955,7 +9955,7 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_thread_max_get ( apr_thread_pool_t * 
 **Call shape [`apr_thread_pool_thread_max_get`](../os.lm2#L10487):**
 
 ```lm2
-os\thread\apr_util\thread_pool_thread_max_get(input_me)
+os.thread\apr_util\thread_pool_thread_max_get(input_me)
 ```
 
 **C implementation:** [apr_thread_pool.c:949](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=en#line-949)
@@ -9988,7 +9988,7 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_thread_max_set ( apr_thread_pool_t * 
 **Call shape [`apr_thread_pool_thread_max_set`](../os.lm2#L10309):**
 
 ```lm2
-os\thread\apr_util\thread_pool_thread_max_set(input_me input_cnt)
+os.thread\apr_util\thread_pool_thread_max_set(input_me input_cnt)
 ```
 
 **C implementation:** [apr_thread_pool.c:958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=en#line-958)
@@ -10020,7 +10020,7 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_threads_count ( apr_thread_pool_t * m
 **Call shape [`apr_thread_pool_threads_count`](../os.lm2#L10494):**
 
 ```lm2
-os\thread\apr_util\thread_pool_threads_count(input_me)
+os.thread\apr_util\thread_pool_threads_count(input_me)
 ```
 
 **C implementation:** [apr_thread_pool.c:816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=en#line-816)
@@ -10050,7 +10050,7 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_threads_high_count ( apr_thread_pool_
 **Call shape [`apr_thread_pool_threads_high_count`](../os.lm2#L10499):**
 
 ```lm2
-os\thread\apr_util\thread_pool_threads_high_count(input_me)
+os.thread\apr_util\thread_pool_threads_high_count(input_me)
 ```
 
 **C implementation:** [apr_thread_pool.c:844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=en#line-844)
@@ -10080,7 +10080,7 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_threads_idle_timeout_count ( apr_thre
 **Call shape [`apr_thread_pool_threads_idle_timeout_count`](../os.lm2#L10504):**
 
 ```lm2
-os\thread\apr_util\thread_pool_threads_idle_timeout_count(input_me)
+os.thread\apr_util\thread_pool_threads_idle_timeout_count(input_me)
 ```
 
 **C implementation:** [apr_thread_pool.c:850](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=en#line-850)
@@ -10112,7 +10112,7 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_threshold_get ( apr_thread_pool_t * m
 **Call shape [`apr_thread_pool_threshold_get`](../os.lm2#L10511):**
 
 ```lm2
-os\thread\apr_util\thread_pool_threshold_get(input_me)
+os.thread\apr_util\thread_pool_threshold_get(input_me)
 ```
 
 **C implementation:** [apr_thread_pool.c:980](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=en#line-980)
@@ -10145,7 +10145,7 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_threshold_set ( apr_thread_pool_t * m
 **Call shape [`apr_thread_pool_threshold_set`](../os.lm2#L10322):**
 
 ```lm2
-os\thread\apr_util\thread_pool_threshold_set(input_me input_val)
+os.thread\apr_util\thread_pool_threshold_set(input_me input_val)
 ```
 
 **C implementation:** [apr_thread_pool.c:985](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=en#line-985)
@@ -10181,7 +10181,7 @@ APU_DECLARE ( apr_status_t ) apr_thread_pool_top ( apr_thread_pool_t * me , apr_
 **Call shape [`apr_thread_pool_top`](../os.lm2#L10353):**
 
 ```lm2
-os\thread\apr_util\thread_pool_top(input_me input_func input_param input_priority input_owner)
+os.thread\apr_util\thread_pool_top(input_me input_func input_param input_priority input_owner)
 ```
 
 **C implementation:** [apr_thread_pool.c:689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=en#line-689)
@@ -10215,7 +10215,7 @@ APU_DECLARE ( apr_status_t ) apr_uri_parse ( apr_pool_t * p , const char * uri ,
 **Call shape [`apr_uri_parse`](../net.lm2#L1056):**
 
 ```lm2
-net\apr_util\uri_parse(input_p input_uri input_uptr)
+net.apr_util\uri_parse(input_p input_uri input_uptr)
 ```
 
 **C implementation:** [apr_uri.c:722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Furi%2Fapr_uri.c&lang=en#line-722)
@@ -10238,17 +10238,17 @@ include: "../bindings/extensions/platform_extra_apr_util.lm2"
 MoreSystemsApuUriComponents:
     return: int
     run:
-        Standard\assert(os\apr\initialize() = AprUtilNative\APR_SUCCESS())
-        pool :@os\memory\apr\apr_pool_t 0
-        Standard\assert(os\memory\apr\pool_create_ex(@pool 0 0 0) = AprUtilNative\APR_SUCCESS())
-        parts :net\apr_util\apr_uri_t
-        Standard\assert(net\apr_util\uri_parse(pool "https://user@example.test:8443/a?x=1" @parts) = AprUtilNative\APR_SUCCESS())
+        Standard\assert(os.apr\initialize() = AprUtilNative\APR_SUCCESS())
+        pool :@os.memory\apr\apr_pool_t 0
+        Standard\assert(os.memory\apr\pool_create_ex(@pool 0 0 0) = AprUtilNative\APR_SUCCESS())
+        parts :net.apr_util\apr_uri_t
+        Standard\assert(net.apr_util\uri_parse(pool "https://user@example.test:8443/a?x=1" @parts) = AprUtilNative\APR_SUCCESS())
         Standard\assert(Standard\strcmp(parts\hostname "example.test") = 0 && parts\port = 8443)
         Standard\assert(Standard\strcmp(parts\path "/a") = 0 && Standard\strcmp(parts\query "x=1") = 0)
-        publicUrl :@char net\apr_util\uri_unparse(pool @parts AprUtilNative\APR_URI_UNP_OMITUSERINFO() | AprUtilNative\APR_URI_UNP_OMITQUERY())
+        publicUrl :@char net.apr_util\uri_unparse(pool @parts AprUtilNative\APR_URI_UNP_OMITUSERINFO() | AprUtilNative\APR_URI_UNP_OMITQUERY())
         Standard\assert(publicUrl != 0 && Standard\strcmp(publicUrl "https://example.test:8443/a") = 0)
-        os\memory\apr\pool_destroy(pool)
-        os\apr\terminate()
+        os.memory\apr\pool_destroy(pool)
+        os.apr\terminate()
         Standard\puts("public URL = https://example.test:8443/a")
         return: 0
 ```
@@ -10282,7 +10282,7 @@ APU_DECLARE ( apr_status_t ) apr_uri_parse_hostinfo ( apr_pool_t * p , const cha
 **Call shape [`apr_uri_parse_hostinfo`](../net.lm2#L1040):**
 
 ```lm2
-net\apr_util\uri_parse_hostinfo(input_p input_hostinfo input_uptr)
+net.apr_util\uri_parse_hostinfo(input_p input_hostinfo input_uptr)
 ```
 
 **C implementation:** [apr_uri.c:916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Furi%2Fapr_uri.c&lang=en#line-916)
@@ -10314,7 +10314,7 @@ APU_DECLARE ( apr_port_t ) apr_uri_port_of_scheme ( const char * scheme_str )
 **Call shape [`apr_uri_port_of_scheme`](../net.lm2#L1024):**
 
 ```lm2
-net\apr_util\uri_port_of_scheme(input_scheme_str)
+net.apr_util\uri_port_of_scheme(input_scheme_str)
 ```
 
 <a id="worked-capi_83d297b6a90ebddd"></a>
@@ -10325,9 +10325,9 @@ Collect the inputs of `uri_port_of_scheme` in one method description.
 ```lm2
 ReadUriPortOfScheme:
     const: scheme_str :@char
-    return: net\apr_util\apr_port_t
+    return: net.apr_util\apr_port_t
     run:
-        return: net\apr_util\uri_port_of_scheme(scheme_str)
+        return: net.apr_util\uri_port_of_scheme(scheme_str)
 ```
 
 Calling `run` yields a `apr_port_t` value that another method of the same input type can receive.
@@ -10363,7 +10363,7 @@ APU_DECLARE ( char * ) apr_uri_unparse ( apr_pool_t * p , const apr_uri_t * uptr
 **Call shape [`apr_uri_unparse`](../net.lm2#L1076):**
 
 ```lm2
-net\apr_util\uri_unparse(input_p input_uptr input_flags)
+net.apr_util\uri_unparse(input_p input_uptr input_flags)
 ```
 
 **C implementation:** [apr_uri.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Furi%2Fapr_uri.c&lang=en#line-90)
@@ -10394,7 +10394,7 @@ APU_DECLARE ( void ) apr_uuid_format ( char * buffer , const apr_uuid_t * uuid )
 **Call shape [`apr_uuid_format`](../random.lm2#L251):**
 
 ```lm2
-random\apr_util\uuid_format(input_buffer input_uuid)
+random.apr_util\uuid_format(input_buffer input_uuid)
 ```
 
 **C implementation:** [uuid.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fuuid.c&lang=en#line-25)
@@ -10424,7 +10424,7 @@ APU_DECLARE ( void ) apr_uuid_get ( apr_uuid_t * uuid )
 **Call shape [`apr_uuid_get`](../random.lm2#L261):**
 
 ```lm2
-random\apr_util\uuid_get(input_uuid)
+random.apr_util\uuid_get(input_uuid)
 ```
 
 **C implementation:** [getuuid.c:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fgetuuid.c&lang=en#line-175)
@@ -10457,7 +10457,7 @@ APU_DECLARE ( apr_status_t ) apr_uuid_parse ( apr_uuid_t * uuid , const char * u
 **Call shape [`apr_uuid_parse`](../random.lm2#L238):**
 
 ```lm2
-random\apr_util\uuid_parse(input_uuid input_uuid_str)
+random.apr_util\uuid_parse(input_uuid input_uuid_str)
 ```
 
 **C implementation:** [uuid.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fuuid.c&lang=en#line-94)
@@ -10489,7 +10489,7 @@ APU_DECLARE ( apr_status_t ) apr_xlate_close ( apr_xlate_t * convset )
 **Call shape [`apr_xlate_close`](../text.lm2#L9526):**
 
 ```lm2
-text\unicode\apr_util\xlate_close(input_convset)
+text.unicode\apr_util\xlate_close(input_convset)
 ```
 
 <details>
@@ -10533,7 +10533,7 @@ APU_DECLARE ( apr_status_t ) apr_xlate_conv_buffer ( apr_xlate_t * convset , con
 **Call shape [`apr_xlate_conv_buffer`](../text.lm2#L9473):**
 
 ```lm2
-text\unicode\apr_util\xlate_conv_buffer(input_convset input_inbuf input_inbytes_left input_outbuf input_outbytes_left)
+text.unicode\apr_util\xlate_conv_buffer(input_convset input_inbuf input_inbytes_left input_outbuf input_outbytes_left)
 ```
 
 <details>
@@ -10582,7 +10582,7 @@ APU_DECLARE ( apr_int32_t ) apr_xlate_conv_byte ( apr_xlate_t * convset , unsign
 **Call shape [`apr_xlate_conv_byte`](../text.lm2#L9499):**
 
 ```lm2
-text\unicode\apr_util\xlate_conv_byte(input_convset input_inchar)
+text.unicode\apr_util\xlate_conv_byte(input_convset input_inchar)
 ```
 
 <details>
@@ -10624,7 +10624,7 @@ APU_DECLARE ( apr_status_t ) apr_xlate_conv_char ( apr_xlate_t * convset , char 
 **Call shape [`apr_xlate_conv_char`](../text.lm2#L9452):**
 
 ```lm2
-text\unicode\apr_util\xlate_conv_char(input_convset input_inchar input_outchar)
+text.unicode\apr_util\xlate_conv_char(input_convset input_inchar input_outchar)
 ```
 
 Source: [apr_xlate.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=en#line-125) · [LMX adapter: text.lm2:9442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9442) · [apr_xlate.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=en#line-134) · [LMX adapter: text.lm2:9442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9442)
@@ -10657,7 +10657,7 @@ APU_DECLARE ( apr_status_t ) apr_xlate_open ( apr_xlate_t * * convset , const ch
 **Call shape [`apr_xlate_open`](../text.lm2#L9515):**
 
 ```lm2
-text\unicode\apr_util\xlate_open(input_convset input_topage input_frompage input_pool)
+text.unicode\apr_util\xlate_open(input_convset input_topage input_frompage input_pool)
 ```
 
 <details>
@@ -10711,7 +10711,7 @@ APU_DECLARE ( apr_status_t ) apr_xlate_sb_get ( apr_xlate_t * convset , int * on
 **Call shape [`apr_xlate_sb_get`](../text.lm2#L9486):**
 
 ```lm2
-text\unicode\apr_util\xlate_sb_get(input_convset input_onoff)
+text.unicode\apr_util\xlate_sb_get(input_convset input_onoff)
 ```
 
 <details>
@@ -10752,7 +10752,7 @@ APU_DECLARE ( const char * ) apr_xml_empty_elem ( apr_pool_t * p , const apr_xml
 **Call shape [`apr_xml_empty_elem`](../document.lm2#L104846):**
 
 ```lm2
-document\xml\apr_util\xml_empty_elem(input_p input_elem)
+document.xml\apr_util\xml_empty_elem(input_p input_elem)
 ```
 
 **C implementation:** [apr_xml.c:976](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=en#line-976)
@@ -10785,7 +10785,7 @@ APU_DECLARE ( int ) apr_xml_insert_uri ( apr_array_header_t * uri_array , const 
 **Call shape [`apr_xml_insert_uri`](../document.lm2#L104774):**
 
 ```lm2
-document\xml\apr_util\xml_insert_uri(input_uri_array input_uri)
+document.xml\apr_util\xml_insert_uri(input_uri_array input_uri)
 ```
 
 **C implementation:** [apr_xml.c:991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=en#line-991)
@@ -10821,7 +10821,7 @@ APU_DECLARE ( apr_status_t ) apr_xml_parse_file ( apr_pool_t * p , apr_xml_parse
 **Call shape [`apr_xml_parse_file`](../document.lm2#L104891):**
 
 ```lm2
-document\xml\apr_util\xml_parse_file(input_p input_parser input_ppdoc input_xmlfd input_buffer_length)
+document.xml\apr_util\xml_parse_file(input_p input_parser input_ppdoc input_xmlfd input_buffer_length)
 ```
 
 **C implementation:** [apr_xml.c:534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=en#line-534)
@@ -10855,7 +10855,7 @@ APU_DECLARE ( apr_status_t ) apr_xml_parser_convert_doc ( apr_pool_t * p , apr_x
 **Call shape [`apr_xml_parser_convert_doc`](../document.lm2#L104820):**
 
 ```lm2
-document\xml\apr_util\xml_parser_convert_doc(input_p input_pdoc input_convset)
+document.xml\apr_util\xml_parser_convert_doc(input_p input_pdoc input_convset)
 ```
 
 **C implementation:** [apr_xml.c:1067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=en#line-1067)
@@ -10887,7 +10887,7 @@ APU_DECLARE ( apr_xml_parser * ) apr_xml_parser_create ( apr_pool_t * pool )
 **Call shape [`apr_xml_parser_create`](../document.lm2#L104950):**
 
 ```lm2
-document\xml\apr_util\xml_parser_create(input_pool)
+document.xml\apr_util\xml_parser_create(input_pool)
 ```
 
 **C implementation:** [apr_xml.c:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=en#line-403)
@@ -10920,7 +10920,7 @@ APU_DECLARE ( apr_status_t ) apr_xml_parser_done ( apr_xml_parser * parser , apr
 **Call shape [`apr_xml_parser_done`](../document.lm2#L104938):**
 
 ```lm2
-document\xml\apr_util\xml_parser_done(input_parser input_pdoc)
+document.xml\apr_util\xml_parser_done(input_parser input_pdoc)
 ```
 
 **C implementation:** [apr_xml.c:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=en#line-471)
@@ -10954,7 +10954,7 @@ APU_DECLARE ( apr_status_t ) apr_xml_parser_feed ( apr_xml_parser * parser , con
 **Call shape [`apr_xml_parser_feed`](../document.lm2#L104907):**
 
 ```lm2
-document\xml\apr_util\xml_parser_feed(input_parser input_data input_len)
+document.xml\apr_util\xml_parser_feed(input_parser input_data input_len)
 ```
 
 **C implementation:** [apr_xml.c:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=en#line-464)
@@ -10988,7 +10988,7 @@ APU_DECLARE ( char * ) apr_xml_parser_geterror ( apr_xml_parser * parser , char 
 **Call shape [`apr_xml_parser_geterror`](../document.lm2#L104923):**
 
 ```lm2
-document\xml\apr_util\xml_parser_geterror(input_parser input_errbuf input_errbufsize)
+document.xml\apr_util\xml_parser_geterror(input_parser input_errbuf input_errbufsize)
 ```
 
 **C implementation:** [apr_xml.c:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=en#line-487)
@@ -11019,7 +11019,7 @@ APU_DECLARE ( void ) apr_xml_quote_elem ( apr_pool_t * p , apr_xml_elem * elem )
 **Call shape [`apr_xml_quote_elem`](../document.lm2#L104832):**
 
 ```lm2
-document\xml\apr_util\xml_quote_elem(input_p input_elem)
+document.xml\apr_util\xml_quote_elem(input_p input_elem)
 ```
 
 **C implementation:** [apr_xml.c:925](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=en#line-925)
@@ -11053,7 +11053,7 @@ APU_DECLARE ( const char * ) apr_xml_quote_string ( apr_pool_t * p , const char 
 **Call shape [`apr_xml_quote_string`](../document.lm2#L104790):**
 
 ```lm2
-document\xml\apr_util\xml_quote_string(input_p input_s input_quotes)
+document.xml\apr_util\xml_quote_string(input_p input_s input_quotes)
 ```
 
 <details>
@@ -11097,7 +11097,7 @@ APU_DECLARE ( void ) apr_xml_to_text ( apr_pool_t * p , const apr_xml_elem * ele
 **Call shape [`apr_xml_to_text`](../document.lm2#L104870):**
 
 ```lm2
-document\xml\apr_util\xml_to_text(input_p input_elem input_style input_namespaces input_ns_map input_pbuf input_psize)
+document.xml\apr_util\xml_to_text(input_p input_elem input_style input_namespaces input_ns_map input_pbuf input_psize)
 ```
 
 **C implementation:** [apr_xml.c:959](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=en#line-959)
@@ -11127,7 +11127,7 @@ APU_DECLARE ( void ) apu_version ( apr_version_t * pvsn )
 **Call shape [`apu_version`](../os.lm2#L1967):**
 
 ```lm2
-os\apr_util\apu_version(input_pvsn)
+os.apr_util\apu_version(input_pvsn)
 ```
 
 **C implementation:** [apu_version.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapu_version.c&lang=en#line-22)
@@ -11157,7 +11157,7 @@ APU_DECLARE ( const char * ) apu_version_string ( void )
 **Call shape [`apu_version_string`](../os.lm2#L1943):**
 
 ```lm2
-os\apr_util\apu_version_string()
+os.apr_util\apu_version_string()
 ```
 
 **C implementation:** [apu_version.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapu_version.c&lang=en#line-34)
@@ -11191,7 +11191,7 @@ apr_ldap_get_option(pool, ldap, option, outvalue, result_err);
 **Call shape [`ldap_get_option`](../typed/os.lm2#L67):**
 
 ```lm2
-os\apr_util\ldap_get_option(input_pool input_ldap input_option input_outvalue input_result_err)
+os.apr_util\ldap_get_option(input_pool input_ldap input_option input_outvalue input_result_err)
 ```
 
 <a id="worked-capi_4aaa1548f62a4f22"></a>
@@ -11201,9 +11201,9 @@ Read the protocol version of an active OpenLDAP session. Option code 0x0011 deno
 
 ```lm2
 version :int 0
-detail :@os\apr_util\apr_ldap_err_t
+detail :@os.apr_util\apr_ldap_err_t
 int:
-    status := os\apr_util\ldap_get_option(pool ldap 0x0011, @version, @detail)
+    status := os.apr_util\ldap_get_option(pool ldap 0x0011, @version, @detail)
     usesV3 := status = 0 && version = 3
 ```
 
@@ -11235,7 +11235,7 @@ apr_ldap_info(pool, result_err);
 **Call shape [`ldap_info`](../typed/os.lm2#L102):**
 
 ```lm2
-os\apr_util\ldap_info(input_pool input_result_err)
+os.apr_util\ldap_info(input_pool input_result_err)
 ```
 
 <a id="worked-capi_4b413b6d75915493"></a>
@@ -11244,8 +11244,8 @@ os\apr_util\ldap_info(input_pool input_result_err)
 Find the LDAP toolkit used by this build. Supply an active APR memory pool and storage for the returned pointer.
 
 ```lm2
-info :@os\apr_util\apr_ldap_err_t
-int: status := os\apr_util\ldap_info(pool, @info), ready := status = 0 && info != 0
+info :@os.apr_util\apr_ldap_err_t
+int: status := os.apr_util\ldap_info(pool, @info), ready := status = 0 && info != 0
 ```
 
 On success the reason field names the toolkit. Read it before clearing the pool.
@@ -11280,7 +11280,7 @@ apr_ldap_init(pool, ldap, hostname, portno, secure, result_err);
 **Call shape [`ldap_init`](../typed/os.lm2#L55):**
 
 ```lm2
-os\apr_util\ldap_init(input_pool input_ldap input_hostname input_portno input_secure input_result_err)
+os.apr_util\ldap_init(input_pool input_ldap input_hostname input_portno input_secure input_result_err)
 ```
 
 <a id="worked-capi_48c47bb17372a2ab"></a>
@@ -11289,9 +11289,9 @@ os\apr_util\ldap_init(input_pool input_ldap input_hostname input_portno input_se
 Prepare a connection to the server named by the C string host. For LDAP over TLS select port 636 and mode APR_LDAP_SSL, code 1.
 
 ```lm2
-connection :@os\apr_util\LDAP
-detail :@os\apr_util\apr_ldap_err_t
-status :int os\apr_util\ldap_init(pool, @connection, host 636 1, @detail)
+connection :@os.apr_util\LDAP
+detail :@os.apr_util\apr_ldap_err_t
+status :int os.apr_util\ldap_init(pool, @connection, host 636 1, @detail)
 ```
 
 Status 0 means the handle is ready. Authentication with the directory is a separate step.
@@ -11321,7 +11321,7 @@ apr_ldap_rebind_init(pool);
 **Call shape [`ldap_rebind_init`](../typed/os.lm2#L75):**
 
 ```lm2
-os\apr_util\ldap_rebind_init(input_pool)
+os.apr_util\ldap_rebind_init(input_pool)
 ```
 
 <a id="worked-capi_4d00e96a31030c5e"></a>
@@ -11330,7 +11330,7 @@ os\apr_util\ldap_rebind_init(input_pool)
 A directory may refer a client to a different server. Prepare the reauthentication table before starting worker threads.
 
 ```lm2
-os\apr_util\apr_status_t: status := os\apr_util\ldap_rebind_init(servicePool)
+os.apr_util\apr_status_t: status := os.apr_util\ldap_rebind_init(servicePool)
 ready :int (status = 0)
 ```
 
@@ -11365,7 +11365,7 @@ apr_ldap_set_option(pool, ldap, option, invalue, result_err);
 **Call shape [`ldap_set_option`](../typed/os.lm2#L114):**
 
 ```lm2
-os\apr_util\ldap_set_option(input_pool input_ldap input_option input_invalue input_result_err)
+os.apr_util\ldap_set_option(input_pool input_ldap input_option input_invalue input_result_err)
 ```
 
 <a id="worked-capi_2d6016c025484b8a"></a>
@@ -11375,8 +11375,8 @@ Select protocol version 3 for an existing OpenLDAP session. Pass the address of 
 
 ```lm2
 version :int 3
-detail :@os\apr_util\apr_ldap_err_t
-status :int os\apr_util\ldap_set_option(pool ldap 0x0011, @version, @detail)
+detail :@os.apr_util\apr_ldap_err_t
+status :int os.apr_util\ldap_set_option(pool ldap 0x0011, @version, @detail)
 ```
 
 Status 0 means the session accepted the selected version. On failure check the reason reported through detail.
@@ -11404,7 +11404,7 @@ apr_ldap_ssl_deinit();
 **Call shape [`ldap_ssl_deinit`](../typed/os.lm2#L82):**
 
 ```lm2
-os\apr_util\ldap_ssl_deinit()
+os.apr_util\ldap_ssl_deinit()
 ```
 
 <a id="worked-capi_91fcfa5753909a00"></a>
@@ -11413,7 +11413,7 @@ os\apr_util\ldap_ssl_deinit()
 Close all LDAP connections before restarting the service, then finish using its TLS subsystem.
 
 ```lm2
-int: status := os\apr_util\ldap_ssl_deinit(), finished := status = 0
+int: status := os.apr_util\ldap_ssl_deinit(), finished := status = 0
 ```
 
 On success finished is 1. Platforms that need no separate cleanup also return status 0.
@@ -11446,7 +11446,7 @@ apr_ldap_ssl_init(pool, cert_auth_file, cert_file_type, result_err);
 **Call shape [`ldap_ssl_init`](../typed/os.lm2#L93):**
 
 ```lm2
-os\apr_util\ldap_ssl_init(input_pool input_cert_auth_file input_cert_file_type input_result_err)
+os.apr_util\ldap_ssl_init(input_pool input_cert_auth_file input_cert_file_type input_result_err)
 ```
 
 <a id="worked-capi_7a3cacdf1c29c9b0"></a>
@@ -11455,8 +11455,8 @@ os\apr_util\ldap_ssl_init(input_pool input_cert_auth_file input_cert_file_type i
 Initialize LDAP support for TLS without supplying a certificate file at this stage. File type 0 leaves the format unspecified.
 
 ```lm2
-detail :@os\apr_util\apr_ldap_err_t
-int: status := os\apr_util\ldap_ssl_init(pool 0 0, @detail), initialized := status = 0
+detail :@os.apr_util\apr_ldap_err_t
+int: status := os.apr_util\ldap_ssl_init(pool 0 0, @detail), initialized := status = 0
 ```
 
 Status 0 confirms initialization. Server certificate verification also requires trusted certificate authorities.

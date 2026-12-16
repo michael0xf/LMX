@@ -6,7 +6,7 @@ Bulk updates — the MongoDB C Driver library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `db\document`.
+Group: `db.document`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -26,12 +26,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 | `opts` | Execution options and read/write-acknowledgment settings. Supply the operation’s options document or prepared read/write-concern object. |
 | `document`, `ns` | The collection and BSON action: inserted document, selection filter, update or replacement. sort, hint and collation refine selection and comparison. |
 
-- [`db\document\mongoc_bulk_operation_insert`](../../docs/core_catalog/bindings/db.lm2#L3208)
+- [`db.document\mongoc_bulk_operation_insert`](../../docs/core_catalog/bindings/db.lm2#L3208)
 
   **Call shape [`mongoc_bulk_operation_insert`](../../docs/core_catalog/bindings/db.lm2#L3208):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_insert(input_bulk input_document)
+  db.document\mongo_c_driver\mongoc_bulk_operation_insert(input_bulk input_document)
   ```
 
   **C implementation:** [mongoc-bulk-operation.c:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=en#line-316)
@@ -44,14 +44,14 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulk_operation_insert_with_opts`](../../docs/core_catalog/bindings/db.lm2#L3351)
+- [`db.document\mongoc_bulk_operation_insert_with_opts`](../../docs/core_catalog/bindings/db.lm2#L3351)
 
   OUT
 
   **Call shape [`mongoc_bulk_operation_insert_with_opts`](../../docs/core_catalog/bindings/db.lm2#L3351):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_insert_with_opts(input_bulk input_document input_opts input_error)
+  db.document\mongo_c_driver\mongoc_bulk_operation_insert_with_opts(input_bulk input_document input_opts input_error)
   ```
 
   **C implementation:** [mongoc-bulk-operation.c:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=en#line-331)
@@ -64,12 +64,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwrite_append_insertone`](../../docs/core_catalog/bindings/db.lm2#L3633)
+- [`db.document\mongoc_bulkwrite_append_insertone`](../../docs/core_catalog/bindings/db.lm2#L3633)
 
   **Call shape [`mongoc_bulkwrite_append_insertone`](../../docs/core_catalog/bindings/db.lm2#L3633):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_append_insertone(input_self input_ns input_document input_opts input_error)
+  db.document\mongo_c_driver\mongoc_bulkwrite_append_insertone(input_self input_ns input_document input_opts input_error)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-247)
@@ -82,12 +82,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwrite_insertoneopts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10703)
+- [`db.document\mongoc_bulkwrite_insertoneopts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10703)
 
   **Call shape [`mongoc_bulkwrite_insertoneopts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10703):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_insertoneopts_destroy(input_self)
+  db.document\mongo_c_driver\mongoc_bulkwrite_insertoneopts_destroy(input_self)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-231)
@@ -100,12 +100,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwrite_insertoneopts_new`](../../docs/core_catalog/bindings/db.lm2#L8189)
+- [`db.document\mongoc_bulkwrite_insertoneopts_new`](../../docs/core_catalog/bindings/db.lm2#L8189)
 
   **Call shape [`mongoc_bulkwrite_insertoneopts_new`](../../docs/core_catalog/bindings/db.lm2#L8189):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_insertoneopts_new()
+  db.document\mongo_c_driver\mongoc_bulkwrite_insertoneopts_new()
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-225)
@@ -118,12 +118,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwriteresult_insertedcount`](../../docs/core_catalog/bindings/db.lm2#L9425)
+- [`db.document\mongoc_bulkwriteresult_insertedcount`](../../docs/core_catalog/bindings/db.lm2#L9425)
 
   **Call shape [`mongoc_bulkwriteresult_insertedcount`](../../docs/core_catalog/bindings/db.lm2#L9425):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwriteresult_insertedcount(input_self)
+  db.document\mongo_c_driver\mongoc_bulkwriteresult_insertedcount(input_self)
   ```
 
   <a id="worked-capi_5c72df15ab284453"></a>
@@ -132,7 +132,7 @@ Populate a batch with insert, update or delete models before executing it. Batch
   Compare the result of `mongoc_bulkwriteresult_insertedcount` with a reference value `expected` of the same type.
 
   ```lm2
-  observed :int64_t db\document\mongo_c_driver\mongoc_bulkwriteresult_insertedcount(self)
+  observed :int64_t db.document\mongo_c_driver\mongoc_bulkwriteresult_insertedcount(self)
   matches :int (observed = expected)
   ```
 
@@ -148,12 +148,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwriteresult_insertresults`](../../docs/core_catalog/bindings/db.lm2#L9454)
+- [`db.document\mongoc_bulkwriteresult_insertresults`](../../docs/core_catalog/bindings/db.lm2#L9454)
 
   **Call shape [`mongoc_bulkwriteresult_insertresults`](../../docs/core_catalog/bindings/db.lm2#L9454):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwriteresult_insertresults(input_self)
+  db.document\mongo_c_driver\mongoc_bulkwriteresult_insertresults(input_self)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-920)
@@ -176,12 +176,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 | `document`, `selector`, `update`, `sort`, `ns`, `filter`, `collation`, `hint` | The collection and BSON action: inserted document, selection filter, update or replacement. sort, hint and collation refine selection and comparison. |
 | `upsert`, `_remove`, `_new`, `bypass`, `max_time_ms` | Batch/action behavior: ordering, upsert, removal, the returned document, validation bypass and result detail. |
 
-- [`db\document\mongoc_bulk_operation_replace_one`](../../docs/core_catalog/bindings/db.lm2#L3309)
+- [`db.document\mongoc_bulk_operation_replace_one`](../../docs/core_catalog/bindings/db.lm2#L3309)
 
   **Call shape [`mongoc_bulk_operation_replace_one`](../../docs/core_catalog/bindings/db.lm2#L3309):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_replace_one(input_bulk input_selector input_document input_upsert)
+  db.document\mongo_c_driver\mongoc_bulk_operation_replace_one(input_bulk input_selector input_document input_upsert)
   ```
 
   **C implementation:** [mongoc-bulk-operation.c:673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=en#line-673)
@@ -194,14 +194,14 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulk_operation_replace_one_with_opts`](../../docs/core_catalog/bindings/db.lm2#L3262)
+- [`db.document\mongoc_bulk_operation_replace_one_with_opts`](../../docs/core_catalog/bindings/db.lm2#L3262)
 
   OUT
 
   **Call shape [`mongoc_bulk_operation_replace_one_with_opts`](../../docs/core_catalog/bindings/db.lm2#L3262):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_replace_one_with_opts(input_bulk input_selector input_document input_opts input_error)
+  db.document\mongo_c_driver\mongoc_bulk_operation_replace_one_with_opts(input_bulk input_selector input_document input_opts input_error)
   ```
 
   **C implementation:** [mongoc-bulk-operation.c:627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=en#line-627)
@@ -214,12 +214,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulk_operation_update`](../../docs/core_catalog/bindings/db.lm2#L3320)
+- [`db.document\mongoc_bulk_operation_update`](../../docs/core_catalog/bindings/db.lm2#L3320)
 
   **Call shape [`mongoc_bulk_operation_update`](../../docs/core_catalog/bindings/db.lm2#L3320):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_update(input_bulk input_selector input_document input_upsert)
+  db.document\mongo_c_driver\mongoc_bulk_operation_update(input_bulk input_selector input_document input_upsert)
   ```
 
   **C implementation:** [mongoc-bulk-operation.c:570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=en#line-570)
@@ -232,14 +232,14 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulk_operation_update_many_with_opts`](../../docs/core_catalog/bindings/db.lm2#L3277)
+- [`db.document\mongoc_bulk_operation_update_many_with_opts`](../../docs/core_catalog/bindings/db.lm2#L3277)
 
   OUT
 
   **Call shape [`mongoc_bulk_operation_update_many_with_opts`](../../docs/core_catalog/bindings/db.lm2#L3277):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_update_many_with_opts(input_bulk input_selector input_document input_opts input_error)
+  db.document\mongo_c_driver\mongoc_bulk_operation_update_many_with_opts(input_bulk input_selector input_document input_opts input_error)
   ```
 
   **C implementation:** [mongoc-bulk-operation.c:537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=en#line-537)
@@ -252,12 +252,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulk_operation_update_one`](../../docs/core_catalog/bindings/db.lm2#L3331)
+- [`db.document\mongoc_bulk_operation_update_one`](../../docs/core_catalog/bindings/db.lm2#L3331)
 
   **Call shape [`mongoc_bulk_operation_update_one`](../../docs/core_catalog/bindings/db.lm2#L3331):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_update_one(input_bulk input_selector input_document input_upsert)
+  db.document\mongo_c_driver\mongoc_bulk_operation_update_one(input_bulk input_selector input_document input_upsert)
   ```
 
   **C implementation:** [mongoc-bulk-operation.c:598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=en#line-598)
@@ -270,14 +270,14 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulk_operation_update_one_with_opts`](../../docs/core_catalog/bindings/db.lm2#L3292)
+- [`db.document\mongoc_bulk_operation_update_one_with_opts`](../../docs/core_catalog/bindings/db.lm2#L3292)
 
   OUT
 
   **Call shape [`mongoc_bulk_operation_update_one_with_opts`](../../docs/core_catalog/bindings/db.lm2#L3292):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_update_one_with_opts(input_bulk input_selector input_document input_opts input_error)
+  db.document\mongo_c_driver\mongoc_bulk_operation_update_one_with_opts(input_bulk input_selector input_document input_opts input_error)
   ```
 
   **C implementation:** [mongoc-bulk-operation.c:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=en#line-504)
@@ -290,12 +290,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwrite_append_replaceone`](../../docs/core_catalog/bindings/db.lm2#L3571)
+- [`db.document\mongoc_bulkwrite_append_replaceone`](../../docs/core_catalog/bindings/db.lm2#L3571)
 
   **Call shape [`mongoc_bulkwrite_append_replaceone`](../../docs/core_catalog/bindings/db.lm2#L3571):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_append_replaceone(input_self input_ns input_filter input_replacement input_opts input_error)
+  db.document\mongo_c_driver\mongoc_bulkwrite_append_replaceone(input_self input_ns input_filter input_replacement input_opts input_error)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-544)
@@ -308,12 +308,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwrite_append_updatemany`](../../docs/core_catalog/bindings/db.lm2#L3613)
+- [`db.document\mongoc_bulkwrite_append_updatemany`](../../docs/core_catalog/bindings/db.lm2#L3613)
 
   **Call shape [`mongoc_bulkwrite_append_updatemany`](../../docs/core_catalog/bindings/db.lm2#L3613):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_append_updatemany(input_self input_ns input_filter input_update input_opts input_error)
+  db.document\mongo_c_driver\mongoc_bulkwrite_append_updatemany(input_self input_ns input_filter input_update input_opts input_error)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-651)
@@ -326,12 +326,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwrite_append_updateone`](../../docs/core_catalog/bindings/db.lm2#L3655)
+- [`db.document\mongoc_bulkwrite_append_updateone`](../../docs/core_catalog/bindings/db.lm2#L3655)
 
   **Call shape [`mongoc_bulkwrite_append_updateone`](../../docs/core_catalog/bindings/db.lm2#L3655):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_append_updateone(input_self input_ns input_filter input_update input_opts input_error)
+  db.document\mongo_c_driver\mongoc_bulkwrite_append_updateone(input_self input_ns input_filter input_update input_opts input_error)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-404)
@@ -344,12 +344,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwrite_replaceoneopts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10712)
+- [`db.document\mongoc_bulkwrite_replaceoneopts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10712)
 
   **Call shape [`mongoc_bulkwrite_replaceoneopts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10712):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_replaceoneopts_destroy(input_self)
+  db.document\mongo_c_driver\mongoc_bulkwrite_replaceoneopts_destroy(input_self)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-506)
@@ -362,12 +362,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwrite_replaceoneopts_new`](../../docs/core_catalog/bindings/db.lm2#L8197)
+- [`db.document\mongoc_bulkwrite_replaceoneopts_new`](../../docs/core_catalog/bindings/db.lm2#L8197)
 
   **Call shape [`mongoc_bulkwrite_replaceoneopts_new`](../../docs/core_catalog/bindings/db.lm2#L8197):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_replaceoneopts_new()
+  db.document\mongo_c_driver\mongoc_bulkwrite_replaceoneopts_new()
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-474)
@@ -380,12 +380,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwrite_replaceoneopts_set_collation`](../../docs/core_catalog/bindings/db.lm2#L3506)
+- [`db.document\mongoc_bulkwrite_replaceoneopts_set_collation`](../../docs/core_catalog/bindings/db.lm2#L3506)
 
   **Call shape [`mongoc_bulkwrite_replaceoneopts_set_collation`](../../docs/core_catalog/bindings/db.lm2#L3506):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_replaceoneopts_set_collation(input_self input_collation)
+  db.document\mongo_c_driver\mongoc_bulkwrite_replaceoneopts_set_collation(input_self input_collation)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-479)
@@ -398,12 +398,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwrite_replaceoneopts_set_hint`](../../docs/core_catalog/bindings/db.lm2#L3529)
+- [`db.document\mongoc_bulkwrite_replaceoneopts_set_hint`](../../docs/core_catalog/bindings/db.lm2#L3529)
 
   **Call shape [`mongoc_bulkwrite_replaceoneopts_set_hint`](../../docs/core_catalog/bindings/db.lm2#L3529):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_replaceoneopts_set_hint(input_self input_hint)
+  db.document\mongo_c_driver\mongoc_bulkwrite_replaceoneopts_set_hint(input_self input_hint)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-486)
@@ -416,12 +416,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwrite_replaceoneopts_set_sort`](../../docs/core_catalog/bindings/db.lm2#L3517)
+- [`db.document\mongoc_bulkwrite_replaceoneopts_set_sort`](../../docs/core_catalog/bindings/db.lm2#L3517)
 
   **Call shape [`mongoc_bulkwrite_replaceoneopts_set_sort`](../../docs/core_catalog/bindings/db.lm2#L3517):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_replaceoneopts_set_sort(input_self input_sort)
+  db.document\mongo_c_driver\mongoc_bulkwrite_replaceoneopts_set_sort(input_self input_sort)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-499)
@@ -434,12 +434,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwrite_replaceoneopts_set_upsert`](../../docs/core_catalog/bindings/db.lm2#L3494)
+- [`db.document\mongoc_bulkwrite_replaceoneopts_set_upsert`](../../docs/core_catalog/bindings/db.lm2#L3494)
 
   **Call shape [`mongoc_bulkwrite_replaceoneopts_set_upsert`](../../docs/core_catalog/bindings/db.lm2#L3494):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_replaceoneopts_set_upsert(input_self input_upsert)
+  db.document\mongo_c_driver\mongoc_bulkwrite_replaceoneopts_set_upsert(input_self input_upsert)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-493)
@@ -452,12 +452,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwrite_updatemanyopts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10730)
+- [`db.document\mongoc_bulkwrite_updatemanyopts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10730)
 
   **Call shape [`mongoc_bulkwrite_updatemanyopts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10730):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_updatemanyopts_destroy(input_self)
+  db.document\mongo_c_driver\mongoc_bulkwrite_updatemanyopts_destroy(input_self)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:639](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-639)
@@ -470,12 +470,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwrite_updatemanyopts_new`](../../docs/core_catalog/bindings/db.lm2#L8213)
+- [`db.document\mongoc_bulkwrite_updatemanyopts_new`](../../docs/core_catalog/bindings/db.lm2#L8213)
 
   **Call shape [`mongoc_bulkwrite_updatemanyopts_new`](../../docs/core_catalog/bindings/db.lm2#L8213):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_updatemanyopts_new()
+  db.document\mongo_c_driver\mongoc_bulkwrite_updatemanyopts_new()
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-607)
@@ -488,12 +488,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwrite_updatemanyopts_set_arrayfilters`](../../docs/core_catalog/bindings/db.lm2#L3739)
+- [`db.document\mongoc_bulkwrite_updatemanyopts_set_arrayfilters`](../../docs/core_catalog/bindings/db.lm2#L3739)
 
   **Call shape [`mongoc_bulkwrite_updatemanyopts_set_arrayfilters`](../../docs/core_catalog/bindings/db.lm2#L3739):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_updatemanyopts_set_arrayfilters(input_self input_arrayfilters)
+  db.document\mongo_c_driver\mongoc_bulkwrite_updatemanyopts_set_arrayfilters(input_self input_arrayfilters)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-612)
@@ -506,12 +506,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwrite_updatemanyopts_set_collation`](../../docs/core_catalog/bindings/db.lm2#L3750)
+- [`db.document\mongoc_bulkwrite_updatemanyopts_set_collation`](../../docs/core_catalog/bindings/db.lm2#L3750)
 
   **Call shape [`mongoc_bulkwrite_updatemanyopts_set_collation`](../../docs/core_catalog/bindings/db.lm2#L3750):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_updatemanyopts_set_collation(input_self input_collation)
+  db.document\mongo_c_driver\mongoc_bulkwrite_updatemanyopts_set_collation(input_self input_collation)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-619)
@@ -524,12 +524,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwrite_updatemanyopts_set_hint`](../../docs/core_catalog/bindings/db.lm2#L3762)
+- [`db.document\mongoc_bulkwrite_updatemanyopts_set_hint`](../../docs/core_catalog/bindings/db.lm2#L3762)
 
   **Call shape [`mongoc_bulkwrite_updatemanyopts_set_hint`](../../docs/core_catalog/bindings/db.lm2#L3762):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_updatemanyopts_set_hint(input_self input_hint)
+  db.document\mongo_c_driver\mongoc_bulkwrite_updatemanyopts_set_hint(input_self input_hint)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-626)
@@ -542,12 +542,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwrite_updatemanyopts_set_upsert`](../../docs/core_catalog/bindings/db.lm2#L3727)
+- [`db.document\mongoc_bulkwrite_updatemanyopts_set_upsert`](../../docs/core_catalog/bindings/db.lm2#L3727)
 
   **Call shape [`mongoc_bulkwrite_updatemanyopts_set_upsert`](../../docs/core_catalog/bindings/db.lm2#L3727):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_updatemanyopts_set_upsert(input_self input_upsert)
+  db.document\mongo_c_driver\mongoc_bulkwrite_updatemanyopts_set_upsert(input_self input_upsert)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-633)
@@ -560,12 +560,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwrite_updateoneopts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10739)
+- [`db.document\mongoc_bulkwrite_updateoneopts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10739)
 
   **Call shape [`mongoc_bulkwrite_updateoneopts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10739):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_updateoneopts_destroy(input_self)
+  db.document\mongo_c_driver\mongoc_bulkwrite_updateoneopts_destroy(input_self)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-391)
@@ -578,12 +578,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwrite_updateoneopts_new`](../../docs/core_catalog/bindings/db.lm2#L8221)
+- [`db.document\mongoc_bulkwrite_updateoneopts_new`](../../docs/core_catalog/bindings/db.lm2#L8221)
 
   **Call shape [`mongoc_bulkwrite_updateoneopts_new`](../../docs/core_catalog/bindings/db.lm2#L8221):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_updateoneopts_new()
+  db.document\mongo_c_driver\mongoc_bulkwrite_updateoneopts_new()
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-352)
@@ -596,12 +596,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwrite_updateoneopts_set_arrayfilters`](../../docs/core_catalog/bindings/db.lm2#L3785)
+- [`db.document\mongoc_bulkwrite_updateoneopts_set_arrayfilters`](../../docs/core_catalog/bindings/db.lm2#L3785)
 
   **Call shape [`mongoc_bulkwrite_updateoneopts_set_arrayfilters`](../../docs/core_catalog/bindings/db.lm2#L3785):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_updateoneopts_set_arrayfilters(input_self input_arrayfilters)
+  db.document\mongo_c_driver\mongoc_bulkwrite_updateoneopts_set_arrayfilters(input_self input_arrayfilters)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-357)
@@ -614,12 +614,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwrite_updateoneopts_set_collation`](../../docs/core_catalog/bindings/db.lm2#L3796)
+- [`db.document\mongoc_bulkwrite_updateoneopts_set_collation`](../../docs/core_catalog/bindings/db.lm2#L3796)
 
   **Call shape [`mongoc_bulkwrite_updateoneopts_set_collation`](../../docs/core_catalog/bindings/db.lm2#L3796):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_updateoneopts_set_collation(input_self input_collation)
+  db.document\mongo_c_driver\mongoc_bulkwrite_updateoneopts_set_collation(input_self input_collation)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-364)
@@ -632,12 +632,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwrite_updateoneopts_set_hint`](../../docs/core_catalog/bindings/db.lm2#L3819)
+- [`db.document\mongoc_bulkwrite_updateoneopts_set_hint`](../../docs/core_catalog/bindings/db.lm2#L3819)
 
   **Call shape [`mongoc_bulkwrite_updateoneopts_set_hint`](../../docs/core_catalog/bindings/db.lm2#L3819):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_updateoneopts_set_hint(input_self input_hint)
+  db.document\mongo_c_driver\mongoc_bulkwrite_updateoneopts_set_hint(input_self input_hint)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-371)
@@ -650,12 +650,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwrite_updateoneopts_set_sort`](../../docs/core_catalog/bindings/db.lm2#L3807)
+- [`db.document\mongoc_bulkwrite_updateoneopts_set_sort`](../../docs/core_catalog/bindings/db.lm2#L3807)
 
   **Call shape [`mongoc_bulkwrite_updateoneopts_set_sort`](../../docs/core_catalog/bindings/db.lm2#L3807):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_updateoneopts_set_sort(input_self input_sort)
+  db.document\mongo_c_driver\mongoc_bulkwrite_updateoneopts_set_sort(input_self input_sort)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-384)
@@ -668,12 +668,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwrite_updateoneopts_set_upsert`](../../docs/core_catalog/bindings/db.lm2#L3773)
+- [`db.document\mongoc_bulkwrite_updateoneopts_set_upsert`](../../docs/core_catalog/bindings/db.lm2#L3773)
 
   **Call shape [`mongoc_bulkwrite_updateoneopts_set_upsert`](../../docs/core_catalog/bindings/db.lm2#L3773):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_updateoneopts_set_upsert(input_self input_upsert)
+  db.document\mongo_c_driver\mongoc_bulkwrite_updateoneopts_set_upsert(input_self input_upsert)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-378)
@@ -686,12 +686,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwriteresult_updateresults`](../../docs/core_catalog/bindings/db.lm2#L9459)
+- [`db.document\mongoc_bulkwriteresult_updateresults`](../../docs/core_catalog/bindings/db.lm2#L9459)
 
   **Call shape [`mongoc_bulkwriteresult_updateresults`](../../docs/core_catalog/bindings/db.lm2#L9459):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwriteresult_updateresults(input_self)
+  db.document\mongo_c_driver\mongoc_bulkwriteresult_updateresults(input_self)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:930](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-930)
@@ -704,7 +704,7 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_collection_find_and_modify`](../../docs/core_catalog/bindings/db.lm2#L5742)
+- [`db.document\mongoc_collection_find_and_modify`](../../docs/core_catalog/bindings/db.lm2#L5742)
 
   --------------------------------------------------------------------------
 
@@ -719,7 +719,7 @@ Populate a batch with insert, update or delete models before executing it. Batch
   **Call shape [`mongoc_collection_find_and_modify`](../../docs/core_catalog/bindings/db.lm2#L5742):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_find_and_modify(input_collection input_query input_sort input_update input_fields input__remove input_upsert input__new input_reply input_error)
+  db.document\mongo_c_driver\mongoc_collection_find_and_modify(input_collection input_query input_sort input_update input_fields input__remove input_upsert input__new input_reply input_error)
   ```
 
   <details>
@@ -756,7 +756,7 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_collection_find_and_modify_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5812)
+- [`db.document\mongoc_collection_find_and_modify_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5812)
 
   --------------------------------------------------------------------------
 
@@ -771,7 +771,7 @@ Populate a batch with insert, update or delete models before executing it. Batch
   **Call shape [`mongoc_collection_find_and_modify_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5812):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_find_and_modify_with_opts(input_collection input_query input_opts input_reply input_error)
+  db.document\mongo_c_driver\mongoc_collection_find_and_modify_with_opts(input_collection input_query input_opts input_reply input_error)
   ```
 
   <details>
@@ -799,12 +799,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_find_and_modify_opts_append`](../../docs/core_catalog/bindings/db.lm2#L6495)
+- [`db.document\mongoc_find_and_modify_opts_append`](../../docs/core_catalog/bindings/db.lm2#L6495)
 
   **Call shape [`mongoc_find_and_modify_opts_append`](../../docs/core_catalog/bindings/db.lm2#L6495):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_find_and_modify_opts_append(input_opts input_extra)
+  db.document\mongo_c_driver\mongoc_find_and_modify_opts_append(input_opts input_extra)
   ```
 
   **C implementation:** [mongoc-find-and-modify.c:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-find-and-modify.c&lang=en#line-180)
@@ -817,14 +817,14 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_find_and_modify_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L11087)
+- [`db.document\mongoc_find_and_modify_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L11087)
 
   mongoc_find_and_modify_opts_destroy:
 
   **Call shape [`mongoc_find_and_modify_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L11087):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_find_and_modify_opts_destroy(input_opts)
+  db.document\mongo_c_driver\mongoc_find_and_modify_opts_destroy(input_opts)
   ```
 
   **C implementation:** [mongoc-find-and-modify.c:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-find-and-modify.c&lang=en#line-207)
@@ -837,12 +837,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_find_and_modify_opts_get_bypass_document_validation`](../../docs/core_catalog/bindings/db.lm2#L9764)
+- [`db.document\mongoc_find_and_modify_opts_get_bypass_document_validation`](../../docs/core_catalog/bindings/db.lm2#L9764)
 
   **Call shape [`mongoc_find_and_modify_opts_get_bypass_document_validation`](../../docs/core_catalog/bindings/db.lm2#L9764):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_find_and_modify_opts_get_bypass_document_validation(input_opts)
+  db.document\mongo_c_driver\mongoc_find_and_modify_opts_get_bypass_document_validation(input_opts)
   ```
 
   <a id="worked-capi_41f4748c2c9bcd1e"></a>
@@ -852,7 +852,7 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   ```lm2
   matches :int 0
-  flag :native_bool db\document\mongo_c_driver\mongoc_find_and_modify_opts_get_bypass_document_validation(opts)
+  flag :native_bool db.document\mongo_c_driver\mongoc_find_and_modify_opts_get_bypass_document_validation(opts)
   if: flag
       matches += 1
   ```
@@ -869,12 +869,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_find_and_modify_opts_get_extra`](../../docs/core_catalog/bindings/db.lm2#L1873)
+- [`db.document\mongoc_find_and_modify_opts_get_extra`](../../docs/core_catalog/bindings/db.lm2#L1873)
 
   **Call shape [`mongoc_find_and_modify_opts_get_extra`](../../docs/core_catalog/bindings/db.lm2#L1873):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_find_and_modify_opts_get_extra(input_opts input_extra)
+  db.document\mongo_c_driver\mongoc_find_and_modify_opts_get_extra(input_opts input_extra)
   ```
 
   **C implementation:** [mongoc-find-and-modify.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-find-and-modify.c&lang=en#line-192)
@@ -887,12 +887,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_find_and_modify_opts_get_fields`](../../docs/core_catalog/bindings/db.lm2#L1885)
+- [`db.document\mongoc_find_and_modify_opts_get_fields`](../../docs/core_catalog/bindings/db.lm2#L1885)
 
   **Call shape [`mongoc_find_and_modify_opts_get_fields`](../../docs/core_catalog/bindings/db.lm2#L1885):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_find_and_modify_opts_get_fields(input_opts input_fields)
+  db.document\mongo_c_driver\mongoc_find_and_modify_opts_get_fields(input_opts input_fields)
   ```
 
   **C implementation:** [mongoc-find-and-modify.c:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-find-and-modify.c&lang=en#line-116)
@@ -905,12 +905,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_find_and_modify_opts_get_flags`](../../docs/core_catalog/bindings/db.lm2#L9754)
+- [`db.document\mongoc_find_and_modify_opts_get_flags`](../../docs/core_catalog/bindings/db.lm2#L9754)
 
   **Call shape [`mongoc_find_and_modify_opts_get_flags`](../../docs/core_catalog/bindings/db.lm2#L9754):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_find_and_modify_opts_get_flags(input_opts)
+  db.document\mongo_c_driver\mongoc_find_and_modify_opts_get_flags(input_opts)
   ```
 
   **C implementation:** [mongoc-find-and-modify.c:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-find-and-modify.c&lang=en#line-138)
@@ -923,12 +923,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_find_and_modify_opts_get_max_time_ms`](../../docs/core_catalog/bindings/db.lm2#L9774)
+- [`db.document\mongoc_find_and_modify_opts_get_max_time_ms`](../../docs/core_catalog/bindings/db.lm2#L9774)
 
   **Call shape [`mongoc_find_and_modify_opts_get_max_time_ms`](../../docs/core_catalog/bindings/db.lm2#L9774):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_find_and_modify_opts_get_max_time_ms(input_opts)
+  db.document\mongo_c_driver\mongoc_find_and_modify_opts_get_max_time_ms(input_opts)
   ```
 
   **C implementation:** [mongoc-find-and-modify.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-find-and-modify.c&lang=en#line-172)
@@ -941,12 +941,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_find_and_modify_opts_get_sort`](../../docs/core_catalog/bindings/db.lm2#L1897)
+- [`db.document\mongoc_find_and_modify_opts_get_sort`](../../docs/core_catalog/bindings/db.lm2#L1897)
 
   **Call shape [`mongoc_find_and_modify_opts_get_sort`](../../docs/core_catalog/bindings/db.lm2#L1897):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_find_and_modify_opts_get_sort(input_opts input_sort)
+  db.document\mongo_c_driver\mongoc_find_and_modify_opts_get_sort(input_opts input_sort)
   ```
 
   **C implementation:** [mongoc-find-and-modify.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-find-and-modify.c&lang=en#line-62)
@@ -959,12 +959,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_find_and_modify_opts_get_update`](../../docs/core_catalog/bindings/db.lm2#L1909)
+- [`db.document\mongoc_find_and_modify_opts_get_update`](../../docs/core_catalog/bindings/db.lm2#L1909)
 
   **Call shape [`mongoc_find_and_modify_opts_get_update`](../../docs/core_catalog/bindings/db.lm2#L1909):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_find_and_modify_opts_get_update(input_opts input_update)
+  db.document\mongo_c_driver\mongoc_find_and_modify_opts_get_update(input_opts input_update)
   ```
 
   **C implementation:** [mongoc-find-and-modify.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-find-and-modify.c&lang=en#line-89)
@@ -977,7 +977,7 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_find_and_modify_opts_new`](../../docs/core_catalog/bindings/db.lm2#L8315)
+- [`db.document\mongoc_find_and_modify_opts_new`](../../docs/core_catalog/bindings/db.lm2#L8315)
 
   mongoc_find_and_modify_new:
 
@@ -987,7 +987,7 @@ Populate a batch with insert, update or delete models before executing it. Batch
   **Call shape [`mongoc_find_and_modify_opts_new`](../../docs/core_catalog/bindings/db.lm2#L8315):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_find_and_modify_opts_new()
+  db.document\mongo_c_driver\mongoc_find_and_modify_opts_new()
   ```
 
   <details>
@@ -1007,12 +1007,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_find_and_modify_opts_set_bypass_document_validation`](../../docs/core_catalog/bindings/db.lm2#L6482)
+- [`db.document\mongoc_find_and_modify_opts_set_bypass_document_validation`](../../docs/core_catalog/bindings/db.lm2#L6482)
 
   **Call shape [`mongoc_find_and_modify_opts_set_bypass_document_validation`](../../docs/core_catalog/bindings/db.lm2#L6482):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_find_and_modify_opts_set_bypass_document_validation(input_opts input_bypass)
+  db.document\mongo_c_driver\mongoc_find_and_modify_opts_set_bypass_document_validation(input_opts input_bypass)
   ```
 
   **C implementation:** [mongoc-find-and-modify.c:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-find-and-modify.c&lang=en#line-146)
@@ -1025,12 +1025,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_find_and_modify_opts_set_fields`](../../docs/core_catalog/bindings/db.lm2#L6507)
+- [`db.document\mongoc_find_and_modify_opts_set_fields`](../../docs/core_catalog/bindings/db.lm2#L6507)
 
   **Call shape [`mongoc_find_and_modify_opts_set_fields`](../../docs/core_catalog/bindings/db.lm2#L6507):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_find_and_modify_opts_set_fields(input_opts input_fields)
+  db.document\mongo_c_driver\mongoc_find_and_modify_opts_set_fields(input_opts input_fields)
   ```
 
   **C implementation:** [mongoc-find-and-modify.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-find-and-modify.c&lang=en#line-102)
@@ -1043,12 +1043,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_find_and_modify_opts_set_flags`](../../docs/core_catalog/bindings/db.lm2#L6470)
+- [`db.document\mongoc_find_and_modify_opts_set_flags`](../../docs/core_catalog/bindings/db.lm2#L6470)
 
   **Call shape [`mongoc_find_and_modify_opts_set_flags`](../../docs/core_catalog/bindings/db.lm2#L6470):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_find_and_modify_opts_set_flags(input_opts input_flags)
+  db.document\mongo_c_driver\mongoc_find_and_modify_opts_set_flags(input_opts input_flags)
   ```
 
   **C implementation:** [mongoc-find-and-modify.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-find-and-modify.c&lang=en#line-129)
@@ -1061,12 +1061,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_find_and_modify_opts_set_max_time_ms`](../../docs/core_catalog/bindings/db.lm2#L6544)
+- [`db.document\mongoc_find_and_modify_opts_set_max_time_ms`](../../docs/core_catalog/bindings/db.lm2#L6544)
 
   **Call shape [`mongoc_find_and_modify_opts_set_max_time_ms`](../../docs/core_catalog/bindings/db.lm2#L6544):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_find_and_modify_opts_set_max_time_ms(input_opts input_max_time_ms)
+  db.document\mongo_c_driver\mongoc_find_and_modify_opts_set_max_time_ms(input_opts input_max_time_ms)
   ```
 
   **C implementation:** [mongoc-find-and-modify.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-find-and-modify.c&lang=en#line-163)
@@ -1079,12 +1079,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_find_and_modify_opts_set_sort`](../../docs/core_catalog/bindings/db.lm2#L6519)
+- [`db.document\mongoc_find_and_modify_opts_set_sort`](../../docs/core_catalog/bindings/db.lm2#L6519)
 
   **Call shape [`mongoc_find_and_modify_opts_set_sort`](../../docs/core_catalog/bindings/db.lm2#L6519):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_find_and_modify_opts_set_sort(input_opts input_sort)
+  db.document\mongo_c_driver\mongoc_find_and_modify_opts_set_sort(input_opts input_sort)
   ```
 
   **C implementation:** [mongoc-find-and-modify.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-find-and-modify.c&lang=en#line-48)
@@ -1097,12 +1097,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_find_and_modify_opts_set_update`](../../docs/core_catalog/bindings/db.lm2#L6531)
+- [`db.document\mongoc_find_and_modify_opts_set_update`](../../docs/core_catalog/bindings/db.lm2#L6531)
 
   **Call shape [`mongoc_find_and_modify_opts_set_update`](../../docs/core_catalog/bindings/db.lm2#L6531):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_find_and_modify_opts_set_update(input_opts input_update)
+  db.document\mongo_c_driver\mongoc_find_and_modify_opts_set_update(input_opts input_update)
   ```
 
   **C implementation:** [mongoc-find-and-modify.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-find-and-modify.c&lang=en#line-75)
@@ -1124,12 +1124,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 | `opts` | Execution options and read/write-acknowledgment settings. Supply the operation’s options document or prepared read/write-concern object. |
 | `selector`, `ns`, `filter`, `collation`, `hint` | The collection and BSON action: inserted document, selection filter, update or replacement. sort, hint and collation refine selection and comparison. |
 
-- [`db\document\mongoc_bulk_operation_remove`](../../docs/core_catalog/bindings/db.lm2#L3232)
+- [`db.document\mongoc_bulk_operation_remove`](../../docs/core_catalog/bindings/db.lm2#L3232)
 
   **Call shape [`mongoc_bulk_operation_remove`](../../docs/core_catalog/bindings/db.lm2#L3232):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_remove(input_bulk input_selector)
+  db.document\mongo_c_driver\mongoc_bulk_operation_remove(input_bulk input_selector)
   ```
 
   **C implementation:** [mongoc-bulk-operation.c:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=en#line-273)
@@ -1142,14 +1142,14 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulk_operation_remove_many_with_opts`](../../docs/core_catalog/bindings/db.lm2#L3370)
+- [`db.document\mongoc_bulk_operation_remove_many_with_opts`](../../docs/core_catalog/bindings/db.lm2#L3370)
 
   OUT
 
   **Call shape [`mongoc_bulk_operation_remove_many_with_opts`](../../docs/core_catalog/bindings/db.lm2#L3370):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_remove_many_with_opts(input_bulk input_selector input_opts input_error)
+  db.document\mongo_c_driver\mongoc_bulk_operation_remove_many_with_opts(input_bulk input_selector input_opts input_error)
   ```
 
   **C implementation:** [mongoc-bulk-operation.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=en#line-248)
@@ -1162,12 +1162,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulk_operation_remove_one`](../../docs/core_catalog/bindings/db.lm2#L3240)
+- [`db.document\mongoc_bulk_operation_remove_one`](../../docs/core_catalog/bindings/db.lm2#L3240)
 
   **Call shape [`mongoc_bulk_operation_remove_one`](../../docs/core_catalog/bindings/db.lm2#L3240):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_remove_one(input_bulk input_selector)
+  db.document\mongo_c_driver\mongoc_bulk_operation_remove_one(input_bulk input_selector)
   ```
 
   **C implementation:** [mongoc-bulk-operation.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=en#line-295)
@@ -1180,14 +1180,14 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulk_operation_remove_one_with_opts`](../../docs/core_catalog/bindings/db.lm2#L3383)
+- [`db.document\mongoc_bulk_operation_remove_one_with_opts`](../../docs/core_catalog/bindings/db.lm2#L3383)
 
   OUT
 
   **Call shape [`mongoc_bulk_operation_remove_one_with_opts`](../../docs/core_catalog/bindings/db.lm2#L3383):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_remove_one_with_opts(input_bulk input_selector input_opts input_error)
+  db.document\mongo_c_driver\mongoc_bulk_operation_remove_one_with_opts(input_bulk input_selector input_opts input_error)
   ```
 
   **C implementation:** [mongoc-bulk-operation.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=en#line-223)
@@ -1200,12 +1200,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwrite_append_deletemany`](../../docs/core_catalog/bindings/db.lm2#L3549)
+- [`db.document\mongoc_bulkwrite_append_deletemany`](../../docs/core_catalog/bindings/db.lm2#L3549)
 
   **Call shape [`mongoc_bulkwrite_append_deletemany`](../../docs/core_catalog/bindings/db.lm2#L3549):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_append_deletemany(input_self input_ns input_filter input_opts input_error)
+  db.document\mongo_c_driver\mongoc_bulkwrite_append_deletemany(input_self input_ns input_filter input_opts input_error)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-821)
@@ -1218,12 +1218,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwrite_append_deleteone`](../../docs/core_catalog/bindings/db.lm2#L3591)
+- [`db.document\mongoc_bulkwrite_append_deleteone`](../../docs/core_catalog/bindings/db.lm2#L3591)
 
   **Call shape [`mongoc_bulkwrite_append_deleteone`](../../docs/core_catalog/bindings/db.lm2#L3591):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_append_deleteone(input_self input_ns input_filter input_opts input_error)
+  db.document\mongo_c_driver\mongoc_bulkwrite_append_deleteone(input_self input_ns input_filter input_opts input_error)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-747)
@@ -1236,12 +1236,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwrite_deletemanyopts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10685)
+- [`db.document\mongoc_bulkwrite_deletemanyopts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10685)
 
   **Call shape [`mongoc_bulkwrite_deletemanyopts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10685):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_deletemanyopts_destroy(input_self)
+  db.document\mongo_c_driver\mongoc_bulkwrite_deletemanyopts_destroy(input_self)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-810)
@@ -1254,12 +1254,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwrite_deletemanyopts_new`](../../docs/core_catalog/bindings/db.lm2#L8173)
+- [`db.document\mongoc_bulkwrite_deletemanyopts_new`](../../docs/core_catalog/bindings/db.lm2#L8173)
 
   **Call shape [`mongoc_bulkwrite_deletemanyopts_new`](../../docs/core_catalog/bindings/db.lm2#L8173):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_deletemanyopts_new()
+  db.document\mongo_c_driver\mongoc_bulkwrite_deletemanyopts_new()
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:793](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-793)
@@ -1272,12 +1272,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwrite_deletemanyopts_set_collation`](../../docs/core_catalog/bindings/db.lm2#L3447)
+- [`db.document\mongoc_bulkwrite_deletemanyopts_set_collation`](../../docs/core_catalog/bindings/db.lm2#L3447)
 
   **Call shape [`mongoc_bulkwrite_deletemanyopts_set_collation`](../../docs/core_catalog/bindings/db.lm2#L3447):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_deletemanyopts_set_collation(input_self input_collation)
+  db.document\mongo_c_driver\mongoc_bulkwrite_deletemanyopts_set_collation(input_self input_collation)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:798](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-798)
@@ -1290,12 +1290,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwrite_deletemanyopts_set_hint`](../../docs/core_catalog/bindings/db.lm2#L3459)
+- [`db.document\mongoc_bulkwrite_deletemanyopts_set_hint`](../../docs/core_catalog/bindings/db.lm2#L3459)
 
   **Call shape [`mongoc_bulkwrite_deletemanyopts_set_hint`](../../docs/core_catalog/bindings/db.lm2#L3459):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_deletemanyopts_set_hint(input_self input_hint)
+  db.document\mongo_c_driver\mongoc_bulkwrite_deletemanyopts_set_hint(input_self input_hint)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-804)
@@ -1308,12 +1308,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwrite_deleteoneopts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10694)
+- [`db.document\mongoc_bulkwrite_deleteoneopts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10694)
 
   **Call shape [`mongoc_bulkwrite_deleteoneopts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10694):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_deleteoneopts_destroy(input_self)
+  db.document\mongo_c_driver\mongoc_bulkwrite_deleteoneopts_destroy(input_self)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-736)
@@ -1326,12 +1326,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwrite_deleteoneopts_new`](../../docs/core_catalog/bindings/db.lm2#L8181)
+- [`db.document\mongoc_bulkwrite_deleteoneopts_new`](../../docs/core_catalog/bindings/db.lm2#L8181)
 
   **Call shape [`mongoc_bulkwrite_deleteoneopts_new`](../../docs/core_catalog/bindings/db.lm2#L8181):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_deleteoneopts_new()
+  db.document\mongo_c_driver\mongoc_bulkwrite_deleteoneopts_new()
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-717)
@@ -1344,12 +1344,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwrite_deleteoneopts_set_collation`](../../docs/core_catalog/bindings/db.lm2#L3471)
+- [`db.document\mongoc_bulkwrite_deleteoneopts_set_collation`](../../docs/core_catalog/bindings/db.lm2#L3471)
 
   **Call shape [`mongoc_bulkwrite_deleteoneopts_set_collation`](../../docs/core_catalog/bindings/db.lm2#L3471):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_deleteoneopts_set_collation(input_self input_collation)
+  db.document\mongo_c_driver\mongoc_bulkwrite_deleteoneopts_set_collation(input_self input_collation)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-722)
@@ -1362,12 +1362,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwrite_deleteoneopts_set_hint`](../../docs/core_catalog/bindings/db.lm2#L3483)
+- [`db.document\mongoc_bulkwrite_deleteoneopts_set_hint`](../../docs/core_catalog/bindings/db.lm2#L3483)
 
   **Call shape [`mongoc_bulkwrite_deleteoneopts_set_hint`](../../docs/core_catalog/bindings/db.lm2#L3483):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_deleteoneopts_set_hint(input_self input_hint)
+  db.document\mongo_c_driver\mongoc_bulkwrite_deleteoneopts_set_hint(input_self input_hint)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-729)
@@ -1380,12 +1380,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwriteresult_deletedcount`](../../docs/core_catalog/bindings/db.lm2#L9420)
+- [`db.document\mongoc_bulkwriteresult_deletedcount`](../../docs/core_catalog/bindings/db.lm2#L9420)
 
   **Call shape [`mongoc_bulkwriteresult_deletedcount`](../../docs/core_catalog/bindings/db.lm2#L9420):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwriteresult_deletedcount(input_self)
+  db.document\mongo_c_driver\mongoc_bulkwriteresult_deletedcount(input_self)
   ```
 
   <a id="worked-capi_5490c4ede216fd07"></a>
@@ -1394,7 +1394,7 @@ Populate a batch with insert, update or delete models before executing it. Batch
   Compare the result of `mongoc_bulkwriteresult_deletedcount` with a reference value `expected` of the same type.
 
   ```lm2
-  observed :int64_t db\document\mongo_c_driver\mongoc_bulkwriteresult_deletedcount(self)
+  observed :int64_t db.document\mongo_c_driver\mongoc_bulkwriteresult_deletedcount(self)
   matches :int (observed = expected)
   ```
 
@@ -1410,12 +1410,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwriteresult_deleteresults`](../../docs/core_catalog/bindings/db.lm2#L9449)
+- [`db.document\mongoc_bulkwriteresult_deleteresults`](../../docs/core_catalog/bindings/db.lm2#L9449)
 
   **Call shape [`mongoc_bulkwriteresult_deleteresults`](../../docs/core_catalog/bindings/db.lm2#L9449):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwriteresult_deleteresults(input_self)
+  db.document\mongo_c_driver\mongoc_bulkwriteresult_deleteresults(input_self)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-940)
@@ -1437,12 +1437,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 | `opts` | Execution options and read/write-acknowledgment settings. Supply the operation’s options document or prepared read/write-concern object. |
 | `verboseresults` | Batch/action behavior: ordering, upsert, removal, the returned document, validation bypass and result detail. |
 
-- [`db\document\mongoc_bulk_operation_execute`](../../docs/core_catalog/bindings/db.lm2#L3195)
+- [`db.document\mongoc_bulk_operation_execute`](../../docs/core_catalog/bindings/db.lm2#L3195)
 
   **Call shape [`mongoc_bulk_operation_execute`](../../docs/core_catalog/bindings/db.lm2#L3195):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_execute(input_bulk input_reply input_error)
+  db.document\mongo_c_driver\mongoc_bulk_operation_execute(input_bulk input_reply input_error)
   ```
 
   **C implementation:** [mongoc-bulk-operation.c:695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=en#line-695)
@@ -1455,12 +1455,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwrite_execute`](../../docs/core_catalog/bindings/db.lm2#L3692)
+- [`db.document\mongoc_bulkwrite_execute`](../../docs/core_catalog/bindings/db.lm2#L3692)
 
   **Call shape [`mongoc_bulkwrite_execute`](../../docs/core_catalog/bindings/db.lm2#L3692):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_execute(input_self input_opts)
+  db.document\mongo_c_driver\mongoc_bulkwrite_execute(input_self input_opts)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:1530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-1530)
@@ -1473,12 +1473,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwriteexception_destroy`](../../docs/core_catalog/bindings/db.lm2#L10749)
+- [`db.document\mongoc_bulkwriteexception_destroy`](../../docs/core_catalog/bindings/db.lm2#L10749)
 
   **Call shape [`mongoc_bulkwriteexception_destroy`](../../docs/core_catalog/bindings/db.lm2#L10749):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwriteexception_destroy(input_self)
+  db.document\mongo_c_driver\mongoc_bulkwriteexception_destroy(input_self)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:1089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-1089)
@@ -1491,12 +1491,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwriteopts_set_verboseresults`](../../docs/core_catalog/bindings/db.lm2#L3850)
+- [`db.document\mongoc_bulkwriteopts_set_verboseresults`](../../docs/core_catalog/bindings/db.lm2#L3850)
 
   **Call shape [`mongoc_bulkwriteopts_set_verboseresults`](../../docs/core_catalog/bindings/db.lm2#L3850):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwriteopts_set_verboseresults(input_self input_verboseresults)
+  db.document\mongo_c_driver\mongoc_bulkwriteopts_set_verboseresults(input_self input_verboseresults)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-105)
@@ -1509,12 +1509,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwriteresult_destroy`](../../docs/core_catalog/bindings/db.lm2#L10767)
+- [`db.document\mongoc_bulkwriteresult_destroy`](../../docs/core_catalog/bindings/db.lm2#L10767)
 
   **Call shape [`mongoc_bulkwriteresult_destroy`](../../docs/core_catalog/bindings/db.lm2#L10767):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwriteresult_destroy(input_self)
+  db.document\mongo_c_driver\mongoc_bulkwriteresult_destroy(input_self)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-957)
@@ -1527,12 +1527,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwriteresult_matchedcount`](../../docs/core_catalog/bindings/db.lm2#L9430)
+- [`db.document\mongoc_bulkwriteresult_matchedcount`](../../docs/core_catalog/bindings/db.lm2#L9430)
 
   **Call shape [`mongoc_bulkwriteresult_matchedcount`](../../docs/core_catalog/bindings/db.lm2#L9430):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwriteresult_matchedcount(input_self)
+  db.document\mongo_c_driver\mongoc_bulkwriteresult_matchedcount(input_self)
   ```
 
   <a id="worked-capi_96872cdb91f2a04a"></a>
@@ -1541,7 +1541,7 @@ Populate a batch with insert, update or delete models before executing it. Batch
   Compare the result of `mongoc_bulkwriteresult_matchedcount` with a reference value `expected` of the same type.
 
   ```lm2
-  observed :int64_t db\document\mongo_c_driver\mongoc_bulkwriteresult_matchedcount(self)
+  observed :int64_t db.document\mongo_c_driver\mongoc_bulkwriteresult_matchedcount(self)
   matches :int (observed = expected)
   ```
 
@@ -1557,12 +1557,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwriteresult_modifiedcount`](../../docs/core_catalog/bindings/db.lm2#L9435)
+- [`db.document\mongoc_bulkwriteresult_modifiedcount`](../../docs/core_catalog/bindings/db.lm2#L9435)
 
   **Call shape [`mongoc_bulkwriteresult_modifiedcount`](../../docs/core_catalog/bindings/db.lm2#L9435):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwriteresult_modifiedcount(input_self)
+  db.document\mongo_c_driver\mongoc_bulkwriteresult_modifiedcount(input_self)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-906)
@@ -1575,12 +1575,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwriteresult_serverid`](../../docs/core_catalog/bindings/db.lm2#L9468)
+- [`db.document\mongoc_bulkwriteresult_serverid`](../../docs/core_catalog/bindings/db.lm2#L9468)
 
   **Call shape [`mongoc_bulkwriteresult_serverid`](../../docs/core_catalog/bindings/db.lm2#L9468):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwriteresult_serverid(input_self)
+  db.document\mongo_c_driver\mongoc_bulkwriteresult_serverid(input_self)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-950)
@@ -1593,12 +1593,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwriteresult_upsertedcount`](../../docs/core_catalog/bindings/db.lm2#L9440)
+- [`db.document\mongoc_bulkwriteresult_upsertedcount`](../../docs/core_catalog/bindings/db.lm2#L9440)
 
   **Call shape [`mongoc_bulkwriteresult_upsertedcount`](../../docs/core_catalog/bindings/db.lm2#L9440):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwriteresult_upsertedcount(input_self)
+  db.document\mongo_c_driver\mongoc_bulkwriteresult_upsertedcount(input_self)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-892)
@@ -1621,12 +1621,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 | `ordered`, `bypass`, `bypassdocumentvalidation` | Batch/action behavior: ordering, upsert, removal, the returned document, validation bypass and result detail. |
 | `comment`, `let`, `server_id`, `serverid`, `writeconcern`, `session`, `client_session`, `extra` | Additional command settings: comment, let variables, target server, session and write acknowledgment. |
 
-- [`db\document\mongoc_bulk_operation_destroy`](../../docs/core_catalog/bindings/db.lm2#L10676)
+- [`db.document\mongoc_bulk_operation_destroy`](../../docs/core_catalog/bindings/db.lm2#L10676)
 
   **Call shape [`mongoc_bulk_operation_destroy`](../../docs/core_catalog/bindings/db.lm2#L10676):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_destroy(input_bulk)
+  db.document\mongo_c_driver\mongoc_bulk_operation_destroy(input_bulk)
   ```
 
   **C implementation:** [mongoc-bulk-operation.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=en#line-94)
@@ -1639,12 +1639,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulk_operation_get_bypass_document_validation`](../../docs/core_catalog/bindings/db.lm2#L9347)
+- [`db.document\mongoc_bulk_operation_get_bypass_document_validation`](../../docs/core_catalog/bindings/db.lm2#L9347)
 
   **Call shape [`mongoc_bulk_operation_get_bypass_document_validation`](../../docs/core_catalog/bindings/db.lm2#L9347):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_get_bypass_document_validation(input_bulk)
+  db.document\mongo_c_driver\mongoc_bulk_operation_get_bypass_document_validation(input_bulk)
   ```
 
   <a id="worked-capi_208a7ed69c2a4c5f"></a>
@@ -1654,7 +1654,7 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   ```lm2
   matches :int 0
-  flag :native_bool db\document\mongo_c_driver\mongoc_bulk_operation_get_bypass_document_validation(bulk)
+  flag :native_bool db.document\mongo_c_driver\mongoc_bulk_operation_get_bypass_document_validation(bulk)
   if: flag
       matches += 1
   ```
@@ -1671,12 +1671,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulk_operation_get_collection`](../../docs/core_catalog/bindings/db.lm2#L9331)
+- [`db.document\mongoc_bulk_operation_get_collection`](../../docs/core_catalog/bindings/db.lm2#L9331)
 
   **Call shape [`mongoc_bulk_operation_get_collection`](../../docs/core_catalog/bindings/db.lm2#L9331):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_get_collection(input_bulk)
+  db.document\mongo_c_driver\mongoc_bulk_operation_get_collection(input_bulk)
   ```
 
   **C implementation:** [mongoc-bulk-operation.c:973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=en#line-973)
@@ -1689,12 +1689,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulk_operation_get_comment`](../../docs/core_catalog/bindings/db.lm2#L9367)
+- [`db.document\mongoc_bulk_operation_get_comment`](../../docs/core_catalog/bindings/db.lm2#L9367)
 
   **Call shape [`mongoc_bulk_operation_get_comment`](../../docs/core_catalog/bindings/db.lm2#L9367):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_get_comment(input_bulk)
+  db.document\mongo_c_driver\mongoc_bulk_operation_get_comment(input_bulk)
   ```
 
   **C implementation:** [mongoc-bulk-operation.c:989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=en#line-989)
@@ -1707,12 +1707,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulk_operation_get_database`](../../docs/core_catalog/bindings/db.lm2#L9337)
+- [`db.document\mongoc_bulk_operation_get_database`](../../docs/core_catalog/bindings/db.lm2#L9337)
 
   **Call shape [`mongoc_bulk_operation_get_database`](../../docs/core_catalog/bindings/db.lm2#L9337):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_get_database(input_bulk)
+  db.document\mongo_c_driver\mongoc_bulk_operation_get_database(input_bulk)
   ```
 
   **C implementation:** [mongoc-bulk-operation.c:981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=en#line-981)
@@ -1725,12 +1725,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulk_operation_get_let`](../../docs/core_catalog/bindings/db.lm2#L9357)
+- [`db.document\mongoc_bulk_operation_get_let`](../../docs/core_catalog/bindings/db.lm2#L9357)
 
   **Call shape [`mongoc_bulk_operation_get_let`](../../docs/core_catalog/bindings/db.lm2#L9357):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_get_let(input_bulk)
+  db.document\mongo_c_driver\mongoc_bulk_operation_get_let(input_bulk)
   ```
 
   **C implementation:** [mongoc-bulk-operation.c:997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=en#line-997)
@@ -1743,12 +1743,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulk_operation_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L9387)
+- [`db.document\mongoc_bulk_operation_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L9387)
 
   **Call shape [`mongoc_bulk_operation_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L9387):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_get_server_id(input_bulk)
+  db.document\mongo_c_driver\mongoc_bulk_operation_get_server_id(input_bulk)
   ```
 
   **C implementation:** [mongoc-bulk-operation.c:904](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=en#line-904)
@@ -1761,12 +1761,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulk_operation_get_write_concern`](../../docs/core_catalog/bindings/db.lm2#L9377)
+- [`db.document\mongoc_bulk_operation_get_write_concern`](../../docs/core_catalog/bindings/db.lm2#L9377)
 
   **Call shape [`mongoc_bulk_operation_get_write_concern`](../../docs/core_catalog/bindings/db.lm2#L9377):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_get_write_concern(input_bulk)
+  db.document\mongo_c_driver\mongoc_bulk_operation_get_write_concern(input_bulk)
   ```
 
   **C implementation:** [mongoc-bulk-operation.c:834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=en#line-834)
@@ -1779,14 +1779,14 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulk_operation_new`](../../docs/core_catalog/bindings/db.lm2#L8076)
+- [`db.document\mongoc_bulk_operation_new`](../../docs/core_catalog/bindings/db.lm2#L8076)
 
   This is the implementation of both write commands and bulk write commands. They are all implemented as one contiguous set since we'd like to cut down on code duplication here.
 
   **Call shape [`mongoc_bulk_operation_new`](../../docs/core_catalog/bindings/db.lm2#L8076):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_new(input_ordered)
+  db.document\mongo_c_driver\mongoc_bulk_operation_new(input_ordered)
   ```
 
   <details>
@@ -1816,12 +1816,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulk_operation_set_bypass_document_validation`](../../docs/core_catalog/bindings/db.lm2#L3166)
+- [`db.document\mongoc_bulk_operation_set_bypass_document_validation`](../../docs/core_catalog/bindings/db.lm2#L3166)
 
   **Call shape [`mongoc_bulk_operation_set_bypass_document_validation`](../../docs/core_catalog/bindings/db.lm2#L3166):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_set_bypass_document_validation(input_bulk input_bypass)
+  db.document\mongo_c_driver\mongoc_bulk_operation_set_bypass_document_validation(input_bulk input_bypass)
   ```
 
   **C implementation:** [mongoc-bulk-operation.c:922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=en#line-922)
@@ -1834,12 +1834,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulk_operation_set_client`](../../docs/core_catalog/bindings/db.lm2#L3178)
+- [`db.document\mongoc_bulk_operation_set_client`](../../docs/core_catalog/bindings/db.lm2#L3178)
 
   **Call shape [`mongoc_bulk_operation_set_client`](../../docs/core_catalog/bindings/db.lm2#L3178):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_set_client(input_bulk input_client)
+  db.document\mongo_c_driver\mongoc_bulk_operation_set_client(input_bulk input_client)
   ```
 
   **C implementation:** [mongoc-bulk-operation.c:869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=en#line-869)
@@ -1852,12 +1852,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulk_operation_set_client_session`](../../docs/core_catalog/bindings/db.lm2#L3423)
+- [`db.document\mongoc_bulk_operation_set_client_session`](../../docs/core_catalog/bindings/db.lm2#L3423)
 
   **Call shape [`mongoc_bulk_operation_set_client_session`](../../docs/core_catalog/bindings/db.lm2#L3423):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_set_client_session(input_bulk input_client_session)
+  db.document\mongo_c_driver\mongoc_bulk_operation_set_client_session(input_bulk input_client_session)
   ```
 
   **C implementation:** [mongoc-bulk-operation.c:890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=en#line-890)
@@ -1870,12 +1870,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\document\mongoc_bulk_operation_set_collection`](../../docs/core_catalog/bindings/db.lm2#L3143)
+- [`db.document\mongoc_bulk_operation_set_collection`](../../docs/core_catalog/bindings/db.lm2#L3143)
 
   **Call shape [`mongoc_bulk_operation_set_collection`](../../docs/core_catalog/bindings/db.lm2#L3143):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_set_collection(input_bulk input_collection)
+  db.document\mongo_c_driver\mongoc_bulk_operation_set_collection(input_bulk input_collection)
   ```
 
   **C implementation:** [mongoc-bulk-operation.c:856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=en#line-856)
@@ -1888,12 +1888,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulk_operation_set_comment`](../../docs/core_catalog/bindings/db.lm2#L3396)
+- [`db.document\mongoc_bulk_operation_set_comment`](../../docs/core_catalog/bindings/db.lm2#L3396)
 
   **Call shape [`mongoc_bulk_operation_set_comment`](../../docs/core_catalog/bindings/db.lm2#L3396):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_set_comment(input_bulk input_comment)
+  db.document\mongo_c_driver\mongoc_bulk_operation_set_comment(input_bulk input_comment)
   ```
 
   **C implementation:** [mongoc-bulk-operation.c:931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=en#line-931)
@@ -1906,12 +1906,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulk_operation_set_database`](../../docs/core_catalog/bindings/db.lm2#L3154)
+- [`db.document\mongoc_bulk_operation_set_database`](../../docs/core_catalog/bindings/db.lm2#L3154)
 
   **Call shape [`mongoc_bulk_operation_set_database`](../../docs/core_catalog/bindings/db.lm2#L3154):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_set_database(input_bulk input_database)
+  db.document\mongo_c_driver\mongoc_bulk_operation_set_database(input_bulk input_database)
   ```
 
   **C implementation:** [mongoc-bulk-operation.c:843](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=en#line-843)
@@ -1924,12 +1924,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulk_operation_set_let`](../../docs/core_catalog/bindings/db.lm2#L3220)
+- [`db.document\mongoc_bulk_operation_set_let`](../../docs/core_catalog/bindings/db.lm2#L3220)
 
   **Call shape [`mongoc_bulk_operation_set_let`](../../docs/core_catalog/bindings/db.lm2#L3220):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_set_let(input_bulk input_let)
+  db.document\mongo_c_driver\mongoc_bulk_operation_set_let(input_bulk input_let)
   ```
 
   **C implementation:** [mongoc-bulk-operation.c:949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=en#line-949)
@@ -1942,12 +1942,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulk_operation_set_server_id`](../../docs/core_catalog/bindings/db.lm2#L3435)
+- [`db.document\mongoc_bulk_operation_set_server_id`](../../docs/core_catalog/bindings/db.lm2#L3435)
 
   **Call shape [`mongoc_bulk_operation_set_server_id`](../../docs/core_catalog/bindings/db.lm2#L3435):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_set_server_id(input_bulk input_server_id)
+  db.document\mongo_c_driver\mongoc_bulk_operation_set_server_id(input_bulk input_server_id)
   ```
 
   **C implementation:** [mongoc-bulk-operation.c:913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=en#line-913)
@@ -1960,12 +1960,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulk_operation_set_write_concern`](../../docs/core_catalog/bindings/db.lm2#L3409)
+- [`db.document\mongoc_bulk_operation_set_write_concern`](../../docs/core_catalog/bindings/db.lm2#L3409)
 
   **Call shape [`mongoc_bulk_operation_set_write_concern`](../../docs/core_catalog/bindings/db.lm2#L3409):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulk_operation_set_write_concern(input_bulk input_write_concern)
+  db.document\mongo_c_driver\mongoc_bulk_operation_set_write_concern(input_bulk input_write_concern)
   ```
 
   **C implementation:** [mongoc-bulk-operation.c:818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=en#line-818)
@@ -1978,12 +1978,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwrite_check_acknowledged`](../../docs/core_catalog/bindings/db.lm2#L3668)
+- [`db.document\mongoc_bulkwrite_check_acknowledged`](../../docs/core_catalog/bindings/db.lm2#L3668)
 
   **Call shape [`mongoc_bulkwrite_check_acknowledged`](../../docs/core_catalog/bindings/db.lm2#L3668):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_check_acknowledged(input_self input_error)
+  db.document\mongo_c_driver\mongoc_bulkwrite_check_acknowledged(input_self input_error)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:2000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-2000)
@@ -1996,12 +1996,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwrite_destroy`](../../docs/core_catalog/bindings/db.lm2#L10721)
+- [`db.document\mongoc_bulkwrite_destroy`](../../docs/core_catalog/bindings/db.lm2#L10721)
 
   **Call shape [`mongoc_bulkwrite_destroy`](../../docs/core_catalog/bindings/db.lm2#L10721):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_destroy(input_self)
+  db.document\mongo_c_driver\mongoc_bulkwrite_destroy(input_self)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-205)
@@ -2014,12 +2014,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwrite_new`](../../docs/core_catalog/bindings/db.lm2#L8205)
+- [`db.document\mongoc_bulkwrite_new`](../../docs/core_catalog/bindings/db.lm2#L8205)
 
   **Call shape [`mongoc_bulkwrite_new`](../../docs/core_catalog/bindings/db.lm2#L8205):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_new()
+  db.document\mongo_c_driver\mongoc_bulkwrite_new()
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-195)
@@ -2032,12 +2032,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwrite_serverid`](../../docs/core_catalog/bindings/db.lm2#L3680)
+- [`db.document\mongoc_bulkwrite_serverid`](../../docs/core_catalog/bindings/db.lm2#L3680)
 
   **Call shape [`mongoc_bulkwrite_serverid`](../../docs/core_catalog/bindings/db.lm2#L3680):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_serverid(input_self input_error)
+  db.document\mongo_c_driver\mongoc_bulkwrite_serverid(input_self input_error)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:2021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-2021)
@@ -2050,12 +2050,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwrite_set_client`](../../docs/core_catalog/bindings/db.lm2#L3716)
+- [`db.document\mongoc_bulkwrite_set_client`](../../docs/core_catalog/bindings/db.lm2#L3716)
 
   **Call shape [`mongoc_bulkwrite_set_client`](../../docs/core_catalog/bindings/db.lm2#L3716):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_set_client(input_self input_client)
+  db.document\mongo_c_driver\mongoc_bulkwrite_set_client(input_self input_client)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:1497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-1497)
@@ -2068,12 +2068,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwrite_set_session`](../../docs/core_catalog/bindings/db.lm2#L3704)
+- [`db.document\mongoc_bulkwrite_set_session`](../../docs/core_catalog/bindings/db.lm2#L3704)
 
   **Call shape [`mongoc_bulkwrite_set_session`](../../docs/core_catalog/bindings/db.lm2#L3704):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwrite_set_session(input_self input_session)
+  db.document\mongo_c_driver\mongoc_bulkwrite_set_session(input_self input_session)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:1517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-1517)
@@ -2086,12 +2086,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwriteopts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10758)
+- [`db.document\mongoc_bulkwriteopts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10758)
 
   **Call shape [`mongoc_bulkwriteopts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10758):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwriteopts_destroy(input_self)
+  db.document\mongo_c_driver\mongoc_bulkwriteopts_destroy(input_self)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-131)
@@ -2104,12 +2104,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwriteopts_new`](../../docs/core_catalog/bindings/db.lm2#L8229)
+- [`db.document\mongoc_bulkwriteopts_new`](../../docs/core_catalog/bindings/db.lm2#L8229)
 
   **Call shape [`mongoc_bulkwriteopts_new`](../../docs/core_catalog/bindings/db.lm2#L8229):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwriteopts_new()
+  db.document\mongo_c_driver\mongoc_bulkwriteopts_new()
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-73)
@@ -2122,12 +2122,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwriteopts_set_bypassdocumentvalidation`](../../docs/core_catalog/bindings/db.lm2#L3830)
+- [`db.document\mongoc_bulkwriteopts_set_bypassdocumentvalidation`](../../docs/core_catalog/bindings/db.lm2#L3830)
 
   **Call shape [`mongoc_bulkwriteopts_set_bypassdocumentvalidation`](../../docs/core_catalog/bindings/db.lm2#L3830):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwriteopts_set_bypassdocumentvalidation(input_self input_bypassdocumentvalidation)
+  db.document\mongo_c_driver\mongoc_bulkwriteopts_set_bypassdocumentvalidation(input_self input_bypassdocumentvalidation)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-84)
@@ -2140,12 +2140,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwriteopts_set_comment`](../../docs/core_catalog/bindings/db.lm2#L3885)
+- [`db.document\mongoc_bulkwriteopts_set_comment`](../../docs/core_catalog/bindings/db.lm2#L3885)
 
   **Call shape [`mongoc_bulkwriteopts_set_comment`](../../docs/core_catalog/bindings/db.lm2#L3885):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwriteopts_set_comment(input_self input_comment)
+  db.document\mongo_c_driver\mongoc_bulkwriteopts_set_comment(input_self input_comment)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-111)
@@ -2158,12 +2158,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwriteopts_set_extra`](../../docs/core_catalog/bindings/db.lm2#L3862)
+- [`db.document\mongoc_bulkwriteopts_set_extra`](../../docs/core_catalog/bindings/db.lm2#L3862)
 
   **Call shape [`mongoc_bulkwriteopts_set_extra`](../../docs/core_catalog/bindings/db.lm2#L3862):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwriteopts_set_extra(input_self input_extra)
+  db.document\mongo_c_driver\mongoc_bulkwriteopts_set_extra(input_self input_extra)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-118)
@@ -2176,12 +2176,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwriteopts_set_let`](../../docs/core_catalog/bindings/db.lm2#L3873)
+- [`db.document\mongoc_bulkwriteopts_set_let`](../../docs/core_catalog/bindings/db.lm2#L3873)
 
   **Call shape [`mongoc_bulkwriteopts_set_let`](../../docs/core_catalog/bindings/db.lm2#L3873):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwriteopts_set_let(input_self input_let)
+  db.document\mongo_c_driver\mongoc_bulkwriteopts_set_let(input_self input_let)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-90)
@@ -2194,12 +2194,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwriteopts_set_ordered`](../../docs/core_catalog/bindings/db.lm2#L3840)
+- [`db.document\mongoc_bulkwriteopts_set_ordered`](../../docs/core_catalog/bindings/db.lm2#L3840)
 
   **Call shape [`mongoc_bulkwriteopts_set_ordered`](../../docs/core_catalog/bindings/db.lm2#L3840):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwriteopts_set_ordered(input_self input_ordered)
+  db.document\mongo_c_driver\mongoc_bulkwriteopts_set_ordered(input_self input_ordered)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-78)
@@ -2212,12 +2212,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwriteopts_set_serverid`](../../docs/core_catalog/bindings/db.lm2#L3908)
+- [`db.document\mongoc_bulkwriteopts_set_serverid`](../../docs/core_catalog/bindings/db.lm2#L3908)
 
   **Call shape [`mongoc_bulkwriteopts_set_serverid`](../../docs/core_catalog/bindings/db.lm2#L3908):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwriteopts_set_serverid(input_self input_serverid)
+  db.document\mongo_c_driver\mongoc_bulkwriteopts_set_serverid(input_self input_serverid)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-125)
@@ -2230,12 +2230,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_bulkwriteopts_set_writeconcern`](../../docs/core_catalog/bindings/db.lm2#L3897)
+- [`db.document\mongoc_bulkwriteopts_set_writeconcern`](../../docs/core_catalog/bindings/db.lm2#L3897)
 
   **Call shape [`mongoc_bulkwriteopts_set_writeconcern`](../../docs/core_catalog/bindings/db.lm2#L3897):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_bulkwriteopts_set_writeconcern(input_self input_writeconcern)
+  db.document\mongo_c_driver\mongoc_bulkwriteopts_set_writeconcern(input_self input_writeconcern)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-97)
@@ -2248,14 +2248,14 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_bulkwrite_new`](../../docs/core_catalog/bindings/db.lm2#L10987)
+- [`db.document\mongoc_client_bulkwrite_new`](../../docs/core_catalog/bindings/db.lm2#L10987)
 
   `mongoc_client_bulkwrite_new` creates a new bulk write operation.
 
   **Call shape [`mongoc_client_bulkwrite_new`](../../docs/core_catalog/bindings/db.lm2#L10987):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_bulkwrite_new(input_self)
+  db.document\mongo_c_driver\mongoc_client_bulkwrite_new(input_self)
   ```
 
   **C implementation:** [mongoc-bulkwrite.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulkwrite.c&lang=en#line-185)
@@ -2268,12 +2268,12 @@ Populate a batch with insert, update or delete models before executing it. Batch
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_collection_create_bulk_operation_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5539)
+- [`db.document\mongoc_collection_create_bulk_operation_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5539)
 
   **Call shape [`mongoc_collection_create_bulk_operation_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5539):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_create_bulk_operation_with_opts(input_collection input_opts)
+  db.document\mongo_c_driver\mongoc_collection_create_bulk_operation_with_opts(input_collection input_opts)
   ```
 
   **C implementation:** [mongoc-collection.c:2185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-2185)

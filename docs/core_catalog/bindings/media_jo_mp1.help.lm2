@@ -34,8 +34,8 @@ C99Help_media_jo_mp1:
     ---
     Fixture:
         entry :[]char "capi_dd7db9a5c2d6654c"
-        adapter :[]char "audio\\jo_read_mp1"
-        call :[]char "audio\\jo_read_mp1"
+        adapter :[]char "audio.jo_read_mp1"
+        call :[]char "audio.jo_read_mp1"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "input"
@@ -68,7 +68,7 @@ C99Help_media_jo_mp1:
             @int: outputSize hz channels
             return: native_bool
             run:
-                return: audio\jo_read_mp1(input inputSize output outputSize hz channels)
+                return: audio.jo_read_mp1(input inputSize output outputSize hz channels)
     ---
     Tests:
         file :[]char "media_jo_mp1.help.lm2"

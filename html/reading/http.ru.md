@@ -1,24 +1,6 @@
 <details>
-<summary>Связанные материалы (193)</summary>
+<summary>Связанные материалы (175)</summary>
 
-- [LMX adapter: net.lm2:18072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18072)
-- [LMX adapter: net.lm2:18083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18083)
-- [LMX adapter: net.lm2:18094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18094)
-- [LMX adapter: net.lm2:18105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18105)
-- [LMX adapter: net.lm2:18115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18115)
-- [LMX adapter: net.lm2:18129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18129)
-- [LMX adapter: net.lm2:18143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18143)
-- [LMX adapter: net.lm2:18159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18159)
-- [LMX adapter: net.lm2:18258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18258)
-- [LMX adapter: net.lm2:18274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18274)
-- [LMX adapter: net.lm2:18293](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18293)
-- [LMX adapter: net.lm2:18312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18312)
-- [LMX adapter: net.lm2:18324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18324)
-- [LMX adapter: net.lm2:18335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18335)
-- [LMX adapter: net.lm2:18346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18346)
-- [LMX adapter: net.lm2:18356](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18356)
-- [LMX adapter: net.lm2:18368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18368)
-- [LMX adapter: net.lm2:18403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18403)
 - [Исходник C: llhttp.h:42 (llhttp: llhttp\_\_internal\_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-42)
 - [Исходник C: llhttp.h:43 (llhttp: llhttp\_\_internal\_execute)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-43)
 - [Исходник C: llhttp.h:625 (llhttp: llhttp\_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-625)
@@ -285,12 +267,10 @@ Transport success означает, что обмен завершился по 
 libcurl global initialization уже выполнена; создаётся отдельный easy handle для одного настроенного transfer.
 
 ```lmx
-net\curl\curl_easy_init()
+net.curl\curl_easy_init()
 ```
 
 Ненулевой handle получает URL, callbacks и прочие options перед perform. Сам init ещё ничего не загружает.
-
-Пример и операции: [net\\curl\\curl\_easy\_init](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3004).
 
 <a id="reading-figure-4"></a>
 
@@ -305,12 +285,10 @@ net\curl\curl_easy_init()
 transfer — easy handle с URL, timeout и write callback. Callback context и output storage остаются живыми на время perform и последующего cleanup.
 
 ```lmx
-net\curl\curl_easy_perform(transfer)
+net.curl\curl_easy_perform(transfer)
 ```
 
 Этот interface блокирует caller до результата. CURLcode описывает transfer status; HTTP status и ожидаемое содержимое response проверяются отдельно.
-
-Пример и операции: [net\\curl\\curl\_easy\_perform](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3079).
 
 <a id="reading-figure-5"></a>
 
@@ -329,12 +307,10 @@ Timeout означает предел ожидания, а не доказате
 perform завершился и status сохранён. Callback context ещё жив: cleanup тоже может вызвать callbacks.
 
 ```lmx
-net\curl\curl_easy_cleanup(transfer)
+net.curl\curl_easy_cleanup(transfer)
 ```
 
 Cleanup освобождает handle. Полученные application data имеют свой ownership: их сохраняют или освобождают согласно write callback contract.
-
-Пример и операции: [net\\curl\\curl\_easy\_cleanup](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3104).
 
 <a id="reading-figure-6"></a>
 
@@ -986,26 +962,8 @@ Write callback задаёт, где хранятся data и кто отвеча
 3. libcurl — curl\_easy\_perform — перевод [Функция возвращает CURLcode, обозначающий успех или ошибку…](https://curl.se/libcurl/c/curl_easy_perform.html#description).
 
 <details>
-<summary>Связанные материалы (193)</summary>
+<summary>Связанные материалы (175)</summary>
 
-- [LMX adapter: net.lm2:18072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18072)
-- [LMX adapter: net.lm2:18083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18083)
-- [LMX adapter: net.lm2:18094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18094)
-- [LMX adapter: net.lm2:18105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18105)
-- [LMX adapter: net.lm2:18115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18115)
-- [LMX adapter: net.lm2:18129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18129)
-- [LMX adapter: net.lm2:18143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18143)
-- [LMX adapter: net.lm2:18159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18159)
-- [LMX adapter: net.lm2:18258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18258)
-- [LMX adapter: net.lm2:18274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18274)
-- [LMX adapter: net.lm2:18293](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18293)
-- [LMX adapter: net.lm2:18312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18312)
-- [LMX adapter: net.lm2:18324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18324)
-- [LMX adapter: net.lm2:18335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18335)
-- [LMX adapter: net.lm2:18346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18346)
-- [LMX adapter: net.lm2:18356](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18356)
-- [LMX adapter: net.lm2:18368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18368)
-- [LMX adapter: net.lm2:18403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18403)
 - [Исходник C: llhttp.h:42 (llhttp: llhttp\_\_internal\_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-42)
 - [Исходник C: llhttp.h:43 (llhttp: llhttp\_\_internal\_execute)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-43)
 - [Исходник C: llhttp.h:625 (llhttp: llhttp\_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-625)

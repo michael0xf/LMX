@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/xlsxio_xlsxio.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\sheet](../bindings/document.lm2#L103337).
+Адаптеры: [document.sheet](../bindings/document.lm2#L103337).
 
 Версия: `0.2.37`.
 Записей: **40**; кандидатов вызова: **35**; scalar prototypes: **0**.
 
-Пакеты: `document\sheet`.
+Пакеты: `document.sheet`.
 CMake: `LMX::xlsxio_read`, `LMX::xlsxio_write`.
 
 | Категория | Записи |

@@ -24,12 +24,12 @@
 
 **Аргументы:** `pan_0_to_1` — Панорама музыки: 0 — левый канал, 1 — правый, 0.5 — центр.
 
-- [`audio\cs_set_global_pan`](../../docs/core_catalog/bindings/audio.lm2#L1003)
+- [`audio.cs_set_global_pan`](../../docs/core_catalog/bindings/audio.lm2#L1003)
 
   **Форма вызова [`cs_set_global_pan`](../../docs/core_catalog/bindings/audio.lm2#L1003):**
 
   ```lm2
-  audio\cute_sound\cs_set_global_pan(input_pan_0_to_1)
+  audio.cute_sound\cs_set_global_pan(input_pan_0_to_1)
   ```
 
   <a id="worked-capi_b76b4c8473298edc"></a>
@@ -39,7 +39,7 @@
 
   ```lm2
   float: left := 0.0, right := 1.0
-  audio\cute_sound\cs_set_global_pan((left + right) / 2.0)
+  audio.cute_sound\cs_set_global_pan((left + right) / 2.0)
   ```
 
   Положение 0,5 находится посередине между левым и правым краем.
@@ -64,12 +64,12 @@
 | `innerAngleInRadians`, `outerAngleInRadians`, `outerGain`, `pInnerAngleInRadians`, `pOuterAngleInRadians`, `pOuterGain` | Внутренний/внешний углы конуса в радианах и внешнее усиление; варианты с `p` получают эти значения. |
 | `pan`, `pan_0_to_1`, `panMode` | Панорама miniaudio: от −1 до 1; cute_sound `pan_0_to_1`: от 0 до 1. `panMode` выбирает способ распределения. |
 
-- [`audio\cs_sound_get_pan`](../../docs/core_catalog/bindings/audio.lm2#L924)
+- [`audio.cs_sound_get_pan`](../../docs/core_catalog/bindings/audio.lm2#L924)
 
   **Форма вызова [`cs_sound_get_pan`](../../docs/core_catalog/bindings/audio.lm2#L924):**
 
   ```lm2
-  audio\cute_sound\cs_sound_get_pan(input_sound)
+  audio.cute_sound\cs_sound_get_pan(input_sound)
   ```
 
   <a id="worked-capi_2f4fc24a5d806b69"></a>
@@ -79,7 +79,7 @@
 
   ```lm2
   float:
-      observed := audio\cute_sound\cs_sound_get_pan(sound)
+      observed := audio.cute_sound\cs_sound_get_pan(sound)
       difference := observed - reference
   ```
 
@@ -95,12 +95,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\cs_sound_set_pan`](../../docs/core_catalog/bindings/audio.lm2#L1123)
+- [`audio.cs_sound_set_pan`](../../docs/core_catalog/bindings/audio.lm2#L1123)
 
   **Форма вызова [`cs_sound_set_pan`](../../docs/core_catalog/bindings/audio.lm2#L1123):**
 
   ```lm2
-  audio\cute_sound\cs_sound_set_pan(input_sound input_pan_0_to_1)
+  audio.cute_sound\cs_sound_set_pan(input_sound input_pan_0_to_1)
   ```
 
   **Реализация в заголовке:** [cute_sound.h:2373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-2373) · [LMX adapter: audio.lm2:1116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1116)
@@ -113,12 +113,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_sound_get_attenuation_model`](../../docs/core_catalog/bindings/audio.lm2#L50411)
+- [`audio.ma_sound_get_attenuation_model`](../../docs/core_catalog/bindings/audio.lm2#L50411)
 
   **Форма вызова [`ma_sound_get_attenuation_model`](../../docs/core_catalog/bindings/audio.lm2#L50411):**
 
   ```lm2
-  audio\miniaudio\ma_sound_get_attenuation_model(input_pSound)
+  audio.miniaudio\ma_sound_get_attenuation_model(input_pSound)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:79321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79321) · [LMX adapter: audio.lm2:50405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50405)
@@ -131,12 +131,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_sound_get_cone`](../../docs/core_catalog/bindings/audio.lm2#L43474)
+- [`audio.ma_sound_get_cone`](../../docs/core_catalog/bindings/audio.lm2#L43474)
 
   **Форма вызова [`ma_sound_get_cone`](../../docs/core_catalog/bindings/audio.lm2#L43474):**
 
   ```lm2
-  audio\miniaudio\ma_sound_get_cone(input_pSound input_pInnerAngleInRadians input_pOuterAngleInRadians input_pOuterGain)
+  audio.miniaudio\ma_sound_get_cone(input_pSound input_pInnerAngleInRadians input_pOuterAngleInRadians input_pOuterGain)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:79447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79447) · [LMX adapter: audio.lm2:43465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-43465)
@@ -149,12 +149,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_sound_get_direction`](../../docs/core_catalog/bindings/audio.lm2#L50501)
+- [`audio.ma_sound_get_direction`](../../docs/core_catalog/bindings/audio.lm2#L50501)
 
   **Форма вызова [`ma_sound_get_direction`](../../docs/core_catalog/bindings/audio.lm2#L50501):**
 
   ```lm2
-  audio\miniaudio\ma_sound_get_direction(input_pSound)
+  audio.miniaudio\ma_sound_get_direction(input_pSound)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:79285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79285) · [LMX adapter: audio.lm2:50495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50495)
@@ -167,12 +167,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_sound_get_directional_attenuation_factor`](../../docs/core_catalog/bindings/audio.lm2#L50347)
+- [`audio.ma_sound_get_directional_attenuation_factor`](../../docs/core_catalog/bindings/audio.lm2#L50347)
 
   **Форма вызова [`ma_sound_get_directional_attenuation_factor`](../../docs/core_catalog/bindings/audio.lm2#L50347):**
 
   ```lm2
-  audio\miniaudio\ma_sound_get_directional_attenuation_factor(input_pSound)
+  audio.miniaudio\ma_sound_get_directional_attenuation_factor(input_pSound)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:79495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79495) · [LMX adapter: audio.lm2:50335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50335)
@@ -185,12 +185,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_sound_get_doppler_factor`](../../docs/core_catalog/bindings/audio.lm2#L50353)
+- [`audio.ma_sound_get_doppler_factor`](../../docs/core_catalog/bindings/audio.lm2#L50353)
 
   **Форма вызова [`ma_sound_get_doppler_factor`](../../docs/core_catalog/bindings/audio.lm2#L50353):**
 
   ```lm2
-  audio\miniaudio\ma_sound_get_doppler_factor(input_pSound)
+  audio.miniaudio\ma_sound_get_doppler_factor(input_pSound)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:79477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79477) · [LMX adapter: audio.lm2:50335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50335)
@@ -203,12 +203,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_sound_get_pan`](../../docs/core_catalog/bindings/audio.lm2#L50383)
+- [`audio.ma_sound_get_pan`](../../docs/core_catalog/bindings/audio.lm2#L50383)
 
   **Форма вызова [`ma_sound_get_pan`](../../docs/core_catalog/bindings/audio.lm2#L50383):**
 
   ```lm2
-  audio\miniaudio\ma_sound_get_pan(input_pSound)
+  audio.miniaudio\ma_sound_get_pan(input_pSound)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:79137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79137) · [LMX adapter: audio.lm2:50335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50335)
@@ -221,12 +221,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_sound_get_pan_mode`](../../docs/core_catalog/bindings/audio.lm2#L50449)
+- [`audio.ma_sound_get_pan_mode`](../../docs/core_catalog/bindings/audio.lm2#L50449)
 
   **Форма вызова [`ma_sound_get_pan_mode`](../../docs/core_catalog/bindings/audio.lm2#L50449):**
 
   ```lm2
-  audio\miniaudio\ma_sound_get_pan_mode(input_pSound)
+  audio.miniaudio\ma_sound_get_pan_mode(input_pSound)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:79155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79155) · [LMX adapter: audio.lm2:50443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50443)
@@ -239,12 +239,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_sound_get_position`](../../docs/core_catalog/bindings/audio.lm2#L50513)
+- [`audio.ma_sound_get_position`](../../docs/core_catalog/bindings/audio.lm2#L50513)
 
   **Форма вызова [`ma_sound_get_position`](../../docs/core_catalog/bindings/audio.lm2#L50513):**
 
   ```lm2
-  audio\miniaudio\ma_sound_get_position(input_pSound)
+  audio.miniaudio\ma_sound_get_position(input_pSound)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:79267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79267) · [LMX adapter: audio.lm2:50495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50495)
@@ -257,12 +257,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_sound_get_positioning`](../../docs/core_catalog/bindings/audio.lm2#L50459)
+- [`audio.ma_sound_get_positioning`](../../docs/core_catalog/bindings/audio.lm2#L50459)
 
   **Форма вызова [`ma_sound_get_positioning`](../../docs/core_catalog/bindings/audio.lm2#L50459):**
 
   ```lm2
-  audio\miniaudio\ma_sound_get_positioning(input_pSound)
+  audio.miniaudio\ma_sound_get_positioning(input_pSound)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:79339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79339) · [LMX adapter: audio.lm2:50453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50453)
@@ -275,12 +275,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_sound_get_velocity`](../../docs/core_catalog/bindings/audio.lm2#L50519)
+- [`audio.ma_sound_get_velocity`](../../docs/core_catalog/bindings/audio.lm2#L50519)
 
   **Форма вызова [`ma_sound_get_velocity`](../../docs/core_catalog/bindings/audio.lm2#L50519):**
 
   ```lm2
-  audio\miniaudio\ma_sound_get_velocity(input_pSound)
+  audio.miniaudio\ma_sound_get_velocity(input_pSound)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:79303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79303) · [LMX adapter: audio.lm2:50495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50495)
@@ -293,12 +293,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_sound_group_get_attenuation_model`](../../docs/core_catalog/bindings/audio.lm2#L50614)
+- [`audio.ma_sound_group_get_attenuation_model`](../../docs/core_catalog/bindings/audio.lm2#L50614)
 
   **Форма вызова [`ma_sound_group_get_attenuation_model`](../../docs/core_catalog/bindings/audio.lm2#L50614):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_get_attenuation_model(input_pGroup)
+  audio.miniaudio\ma_sound_group_get_attenuation_model(input_pGroup)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:80028](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-80028) · [LMX adapter: audio.lm2:50608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50608)
@@ -311,12 +311,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_sound_group_get_cone`](../../docs/core_catalog/bindings/audio.lm2#L43435)
+- [`audio.ma_sound_group_get_cone`](../../docs/core_catalog/bindings/audio.lm2#L43435)
 
   **Форма вызова [`ma_sound_group_get_cone`](../../docs/core_catalog/bindings/audio.lm2#L43435):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_get_cone(input_pGroup input_pInnerAngleInRadians input_pOuterAngleInRadians input_pOuterGain)
+  audio.miniaudio\ma_sound_group_get_cone(input_pGroup input_pInnerAngleInRadians input_pOuterAngleInRadians input_pOuterGain)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:80098](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-80098) · [LMX adapter: audio.lm2:43426](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-43426)
@@ -329,12 +329,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_sound_group_get_direction`](../../docs/core_catalog/bindings/audio.lm2#L50686)
+- [`audio.ma_sound_group_get_direction`](../../docs/core_catalog/bindings/audio.lm2#L50686)
 
   **Форма вызова [`ma_sound_group_get_direction`](../../docs/core_catalog/bindings/audio.lm2#L50686):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_get_direction(input_pGroup)
+  audio.miniaudio\ma_sound_group_get_direction(input_pGroup)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:80008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-80008) · [LMX adapter: audio.lm2:50680](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50680)
@@ -347,12 +347,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_sound_group_get_directional_attenuation_factor`](../../docs/core_catalog/bindings/audio.lm2#L50550)
+- [`audio.ma_sound_group_get_directional_attenuation_factor`](../../docs/core_catalog/bindings/audio.lm2#L50550)
 
   **Форма вызова [`ma_sound_group_get_directional_attenuation_factor`](../../docs/core_catalog/bindings/audio.lm2#L50550):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_get_directional_attenuation_factor(input_pGroup)
+  audio.miniaudio\ma_sound_group_get_directional_attenuation_factor(input_pGroup)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:80118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-80118) · [LMX adapter: audio.lm2:50544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50544)
@@ -365,12 +365,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_sound_group_get_doppler_factor`](../../docs/core_catalog/bindings/audio.lm2#L50556)
+- [`audio.ma_sound_group_get_doppler_factor`](../../docs/core_catalog/bindings/audio.lm2#L50556)
 
   **Форма вызова [`ma_sound_group_get_doppler_factor`](../../docs/core_catalog/bindings/audio.lm2#L50556):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_get_doppler_factor(input_pGroup)
+  audio.miniaudio\ma_sound_group_get_doppler_factor(input_pGroup)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:80108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-80108) · [LMX adapter: audio.lm2:50544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50544)
@@ -383,12 +383,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_sound_group_get_pan`](../../docs/core_catalog/bindings/audio.lm2#L50586)
+- [`audio.ma_sound_group_get_pan`](../../docs/core_catalog/bindings/audio.lm2#L50586)
 
   **Форма вызова [`ma_sound_group_get_pan`](../../docs/core_catalog/bindings/audio.lm2#L50586):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_get_pan(input_pGroup)
+  audio.miniaudio\ma_sound_group_get_pan(input_pGroup)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:79938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79938) · [LMX adapter: audio.lm2:50544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50544)
@@ -401,12 +401,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_sound_group_get_pan_mode`](../../docs/core_catalog/bindings/audio.lm2#L50640)
+- [`audio.ma_sound_group_get_pan_mode`](../../docs/core_catalog/bindings/audio.lm2#L50640)
 
   **Форма вызова [`ma_sound_group_get_pan_mode`](../../docs/core_catalog/bindings/audio.lm2#L50640):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_get_pan_mode(input_pGroup)
+  audio.miniaudio\ma_sound_group_get_pan_mode(input_pGroup)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:79948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79948) · [LMX adapter: audio.lm2:50634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50634)
@@ -419,12 +419,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_sound_group_get_position`](../../docs/core_catalog/bindings/audio.lm2#L50698)
+- [`audio.ma_sound_group_get_position`](../../docs/core_catalog/bindings/audio.lm2#L50698)
 
   **Форма вызова [`ma_sound_group_get_position`](../../docs/core_catalog/bindings/audio.lm2#L50698):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_get_position(input_pGroup)
+  audio.miniaudio\ma_sound_group_get_position(input_pGroup)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:79998](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79998) · [LMX adapter: audio.lm2:50680](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50680)
@@ -437,12 +437,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_sound_group_get_positioning`](../../docs/core_catalog/bindings/audio.lm2#L50650)
+- [`audio.ma_sound_group_get_positioning`](../../docs/core_catalog/bindings/audio.lm2#L50650)
 
   **Форма вызова [`ma_sound_group_get_positioning`](../../docs/core_catalog/bindings/audio.lm2#L50650):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_get_positioning(input_pGroup)
+  audio.miniaudio\ma_sound_group_get_positioning(input_pGroup)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:80038](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-80038) · [LMX adapter: audio.lm2:50644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50644)
@@ -455,12 +455,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_sound_group_get_velocity`](../../docs/core_catalog/bindings/audio.lm2#L50704)
+- [`audio.ma_sound_group_get_velocity`](../../docs/core_catalog/bindings/audio.lm2#L50704)
 
   **Форма вызова [`ma_sound_group_get_velocity`](../../docs/core_catalog/bindings/audio.lm2#L50704):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_get_velocity(input_pGroup)
+  audio.miniaudio\ma_sound_group_get_velocity(input_pGroup)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:80018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-80018) · [LMX adapter: audio.lm2:50680](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50680)
@@ -473,12 +473,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_sound_group_is_spatialization_enabled`](../../docs/core_catalog/bindings/audio.lm2#L50630)
+- [`audio.ma_sound_group_is_spatialization_enabled`](../../docs/core_catalog/bindings/audio.lm2#L50630)
 
   **Форма вызова [`ma_sound_group_is_spatialization_enabled`](../../docs/core_catalog/bindings/audio.lm2#L50630):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_is_spatialization_enabled(input_pGroup)
+  audio.miniaudio\ma_sound_group_is_spatialization_enabled(input_pGroup)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:79968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79968) · [LMX adapter: audio.lm2:50618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50618)
@@ -491,12 +491,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_sound_group_set_attenuation_model`](../../docs/core_catalog/bindings/audio.lm2#L48487)
+- [`audio.ma_sound_group_set_attenuation_model`](../../docs/core_catalog/bindings/audio.lm2#L48487)
 
   **Форма вызова [`ma_sound_group_set_attenuation_model`](../../docs/core_catalog/bindings/audio.lm2#L48487):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_set_attenuation_model(input_pGroup input_attenuationModel)
+  audio.miniaudio\ma_sound_group_set_attenuation_model(input_pGroup input_attenuationModel)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:80023](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-80023) · [LMX adapter: audio.lm2:48480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48480)
@@ -509,12 +509,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_sound_group_set_cone`](../../docs/core_catalog/bindings/audio.lm2#L48413)
+- [`audio.ma_sound_group_set_cone`](../../docs/core_catalog/bindings/audio.lm2#L48413)
 
   **Форма вызова [`ma_sound_group_set_cone`](../../docs/core_catalog/bindings/audio.lm2#L48413):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_set_cone(input_pGroup input_innerAngleInRadians input_outerAngleInRadians input_outerGain)
+  audio.miniaudio\ma_sound_group_set_cone(input_pGroup input_innerAngleInRadians input_outerAngleInRadians input_outerGain)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:80093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-80093) · [LMX adapter: audio.lm2:48404](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48404)
@@ -527,12 +527,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_sound_group_set_direction`](../../docs/core_catalog/bindings/audio.lm2#L48426)
+- [`audio.ma_sound_group_set_direction`](../../docs/core_catalog/bindings/audio.lm2#L48426)
 
   **Форма вызова [`ma_sound_group_set_direction`](../../docs/core_catalog/bindings/audio.lm2#L48426):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_set_direction(input_pGroup input_x input_y input_z)
+  audio.miniaudio\ma_sound_group_set_direction(input_pGroup input_x input_y input_z)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:80003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-80003) · [LMX adapter: audio.lm2:48417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48417)
@@ -545,12 +545,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_sound_group_set_directional_attenuation_factor`](../../docs/core_catalog/bindings/audio.lm2#L48299)
+- [`audio.ma_sound_group_set_directional_attenuation_factor`](../../docs/core_catalog/bindings/audio.lm2#L48299)
 
   **Форма вызова [`ma_sound_group_set_directional_attenuation_factor`](../../docs/core_catalog/bindings/audio.lm2#L48299):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_set_directional_attenuation_factor(input_pGroup input_directionalAttenuationFactor)
+  audio.miniaudio\ma_sound_group_set_directional_attenuation_factor(input_pGroup input_directionalAttenuationFactor)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:80113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-80113) · [LMX adapter: audio.lm2:48292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48292)
@@ -563,12 +563,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_sound_group_set_doppler_factor`](../../docs/core_catalog/bindings/audio.lm2#L48310)
+- [`audio.ma_sound_group_set_doppler_factor`](../../docs/core_catalog/bindings/audio.lm2#L48310)
 
   **Форма вызова [`ma_sound_group_set_doppler_factor`](../../docs/core_catalog/bindings/audio.lm2#L48310):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_set_doppler_factor(input_pGroup input_dopplerFactor)
+  audio.miniaudio\ma_sound_group_set_doppler_factor(input_pGroup input_dopplerFactor)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:80103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-80103) · [LMX adapter: audio.lm2:48303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48303)
@@ -581,12 +581,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_sound_group_set_pan`](../../docs/core_catalog/bindings/audio.lm2#L48365)
+- [`audio.ma_sound_group_set_pan`](../../docs/core_catalog/bindings/audio.lm2#L48365)
 
   **Форма вызова [`ma_sound_group_set_pan`](../../docs/core_catalog/bindings/audio.lm2#L48365):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_set_pan(input_pGroup input_pan)
+  audio.miniaudio\ma_sound_group_set_pan(input_pGroup input_pan)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:79933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79933) · [LMX adapter: audio.lm2:48358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48358)
@@ -599,12 +599,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_sound_group_set_pan_mode`](../../docs/core_catalog/bindings/audio.lm2#L48511)
+- [`audio.ma_sound_group_set_pan_mode`](../../docs/core_catalog/bindings/audio.lm2#L48511)
 
   **Форма вызова [`ma_sound_group_set_pan_mode`](../../docs/core_catalog/bindings/audio.lm2#L48511):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_set_pan_mode(input_pGroup input_panMode)
+  audio.miniaudio\ma_sound_group_set_pan_mode(input_pGroup input_panMode)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:79943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79943) · [LMX adapter: audio.lm2:48504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48504)
@@ -617,12 +617,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_sound_group_set_position`](../../docs/core_catalog/bindings/audio.lm2#L48435)
+- [`audio.ma_sound_group_set_position`](../../docs/core_catalog/bindings/audio.lm2#L48435)
 
   **Форма вызова [`ma_sound_group_set_position`](../../docs/core_catalog/bindings/audio.lm2#L48435):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_set_position(input_pGroup input_x input_y input_z)
+  audio.miniaudio\ma_sound_group_set_position(input_pGroup input_x input_y input_z)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:79993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79993) · [LMX adapter: audio.lm2:48417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48417)
@@ -635,12 +635,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_sound_group_set_positioning`](../../docs/core_catalog/bindings/audio.lm2#L48524)
+- [`audio.ma_sound_group_set_positioning`](../../docs/core_catalog/bindings/audio.lm2#L48524)
 
   **Форма вызова [`ma_sound_group_set_positioning`](../../docs/core_catalog/bindings/audio.lm2#L48524):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_set_positioning(input_pGroup input_positioning)
+  audio.miniaudio\ma_sound_group_set_positioning(input_pGroup input_positioning)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:80033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-80033) · [LMX adapter: audio.lm2:48516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48516)
@@ -653,12 +653,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_sound_group_set_spatialization_enabled`](../../docs/core_catalog/bindings/audio.lm2#L48499)
+- [`audio.ma_sound_group_set_spatialization_enabled`](../../docs/core_catalog/bindings/audio.lm2#L48499)
 
   **Форма вызова [`ma_sound_group_set_spatialization_enabled`](../../docs/core_catalog/bindings/audio.lm2#L48499):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_set_spatialization_enabled(input_pGroup input_enabled)
+  audio.miniaudio\ma_sound_group_set_spatialization_enabled(input_pGroup input_enabled)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:79963](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79963) · [LMX adapter: audio.lm2:48492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48492)
@@ -671,12 +671,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_sound_group_set_velocity`](../../docs/core_catalog/bindings/audio.lm2#L48444)
+- [`audio.ma_sound_group_set_velocity`](../../docs/core_catalog/bindings/audio.lm2#L48444)
 
   **Форма вызова [`ma_sound_group_set_velocity`](../../docs/core_catalog/bindings/audio.lm2#L48444):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_set_velocity(input_pGroup input_x input_y input_z)
+  audio.miniaudio\ma_sound_group_set_velocity(input_pGroup input_x input_y input_z)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:80013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-80013) · [LMX adapter: audio.lm2:48417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48417)
@@ -689,12 +689,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_sound_is_spatialization_enabled`](../../docs/core_catalog/bindings/audio.lm2#L50439)
+- [`audio.ma_sound_is_spatialization_enabled`](../../docs/core_catalog/bindings/audio.lm2#L50439)
 
   **Форма вызова [`ma_sound_is_spatialization_enabled`](../../docs/core_catalog/bindings/audio.lm2#L50439):**
 
   ```lm2
-  audio\miniaudio\ma_sound_is_spatialization_enabled(input_pSound)
+  audio.miniaudio\ma_sound_is_spatialization_enabled(input_pSound)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:79195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79195) · [LMX adapter: audio.lm2:50415](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50415)
@@ -707,12 +707,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_sound_set_attenuation_model`](../../docs/core_catalog/bindings/audio.lm2#L48589)
+- [`audio.ma_sound_set_attenuation_model`](../../docs/core_catalog/bindings/audio.lm2#L48589)
 
   **Форма вызова [`ma_sound_set_attenuation_model`](../../docs/core_catalog/bindings/audio.lm2#L48589):**
 
   ```lm2
-  audio\miniaudio\ma_sound_set_attenuation_model(input_pSound input_attenuationModel)
+  audio.miniaudio\ma_sound_set_attenuation_model(input_pSound input_attenuationModel)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:79312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79312) · [LMX adapter: audio.lm2:48582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48582)
@@ -725,12 +725,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_sound_set_cone`](../../docs/core_catalog/bindings/audio.lm2#L48190)
+- [`audio.ma_sound_set_cone`](../../docs/core_catalog/bindings/audio.lm2#L48190)
 
   **Форма вызова [`ma_sound_set_cone`](../../docs/core_catalog/bindings/audio.lm2#L48190):**
 
   ```lm2
-  audio\miniaudio\ma_sound_set_cone(input_pSound input_innerAngleInRadians input_outerAngleInRadians input_outerGain)
+  audio.miniaudio\ma_sound_set_cone(input_pSound input_innerAngleInRadians input_outerAngleInRadians input_outerGain)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:79438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79438) · [LMX adapter: audio.lm2:48181](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48181)
@@ -743,12 +743,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_sound_set_direction`](../../docs/core_catalog/bindings/audio.lm2#L48203)
+- [`audio.ma_sound_set_direction`](../../docs/core_catalog/bindings/audio.lm2#L48203)
 
   **Форма вызова [`ma_sound_set_direction`](../../docs/core_catalog/bindings/audio.lm2#L48203):**
 
   ```lm2
-  audio\miniaudio\ma_sound_set_direction(input_pSound input_x input_y input_z)
+  audio.miniaudio\ma_sound_set_direction(input_pSound input_x input_y input_z)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:79276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79276) · [LMX adapter: audio.lm2:48194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48194)
@@ -761,12 +761,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_sound_set_directional_attenuation_factor`](../../docs/core_catalog/bindings/audio.lm2#L48063)
+- [`audio.ma_sound_set_directional_attenuation_factor`](../../docs/core_catalog/bindings/audio.lm2#L48063)
 
   **Форма вызова [`ma_sound_set_directional_attenuation_factor`](../../docs/core_catalog/bindings/audio.lm2#L48063):**
 
   ```lm2
-  audio\miniaudio\ma_sound_set_directional_attenuation_factor(input_pSound input_directionalAttenuationFactor)
+  audio.miniaudio\ma_sound_set_directional_attenuation_factor(input_pSound input_directionalAttenuationFactor)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:79486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79486) · [LMX adapter: audio.lm2:48056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48056)
@@ -779,12 +779,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_sound_set_doppler_factor`](../../docs/core_catalog/bindings/audio.lm2#L48074)
+- [`audio.ma_sound_set_doppler_factor`](../../docs/core_catalog/bindings/audio.lm2#L48074)
 
   **Форма вызова [`ma_sound_set_doppler_factor`](../../docs/core_catalog/bindings/audio.lm2#L48074):**
 
   ```lm2
-  audio\miniaudio\ma_sound_set_doppler_factor(input_pSound input_dopplerFactor)
+  audio.miniaudio\ma_sound_set_doppler_factor(input_pSound input_dopplerFactor)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:79468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79468) · [LMX adapter: audio.lm2:48067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48067)
@@ -797,12 +797,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_sound_set_pan`](../../docs/core_catalog/bindings/audio.lm2#L48129)
+- [`audio.ma_sound_set_pan`](../../docs/core_catalog/bindings/audio.lm2#L48129)
 
   **Форма вызова [`ma_sound_set_pan`](../../docs/core_catalog/bindings/audio.lm2#L48129):**
 
   ```lm2
-  audio\miniaudio\ma_sound_set_pan(input_pSound input_pan)
+  audio.miniaudio\ma_sound_set_pan(input_pSound input_pan)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:79128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79128) · [LMX adapter: audio.lm2:48122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48122)
@@ -815,12 +815,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_sound_set_pan_mode`](../../docs/core_catalog/bindings/audio.lm2#L48624)
+- [`audio.ma_sound_set_pan_mode`](../../docs/core_catalog/bindings/audio.lm2#L48624)
 
   **Форма вызова [`ma_sound_set_pan_mode`](../../docs/core_catalog/bindings/audio.lm2#L48624):**
 
   ```lm2
-  audio\miniaudio\ma_sound_set_pan_mode(input_pSound input_panMode)
+  audio.miniaudio\ma_sound_set_pan_mode(input_pSound input_panMode)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:79146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79146) · [LMX adapter: audio.lm2:48617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48617)
@@ -833,12 +833,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_sound_set_position`](../../docs/core_catalog/bindings/audio.lm2#L48212)
+- [`audio.ma_sound_set_position`](../../docs/core_catalog/bindings/audio.lm2#L48212)
 
   **Форма вызова [`ma_sound_set_position`](../../docs/core_catalog/bindings/audio.lm2#L48212):**
 
   ```lm2
-  audio\miniaudio\ma_sound_set_position(input_pSound input_x input_y input_z)
+  audio.miniaudio\ma_sound_set_position(input_pSound input_x input_y input_z)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:79258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79258) · [LMX adapter: audio.lm2:48194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48194)
@@ -851,12 +851,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_sound_set_positioning`](../../docs/core_catalog/bindings/audio.lm2#L48637)
+- [`audio.ma_sound_set_positioning`](../../docs/core_catalog/bindings/audio.lm2#L48637)
 
   **Форма вызова [`ma_sound_set_positioning`](../../docs/core_catalog/bindings/audio.lm2#L48637):**
 
   ```lm2
-  audio\miniaudio\ma_sound_set_positioning(input_pSound input_positioning)
+  audio.miniaudio\ma_sound_set_positioning(input_pSound input_positioning)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:79330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79330) · [LMX adapter: audio.lm2:48629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48629)
@@ -869,12 +869,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_sound_set_spatialization_enabled`](../../docs/core_catalog/bindings/audio.lm2#L48601)
+- [`audio.ma_sound_set_spatialization_enabled`](../../docs/core_catalog/bindings/audio.lm2#L48601)
 
   **Форма вызова [`ma_sound_set_spatialization_enabled`](../../docs/core_catalog/bindings/audio.lm2#L48601):**
 
   ```lm2
-  audio\miniaudio\ma_sound_set_spatialization_enabled(input_pSound input_enabled)
+  audio.miniaudio\ma_sound_set_spatialization_enabled(input_pSound input_enabled)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:79186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79186) · [LMX adapter: audio.lm2:48594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48594)
@@ -887,12 +887,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_sound_set_velocity`](../../docs/core_catalog/bindings/audio.lm2#L48221)
+- [`audio.ma_sound_set_velocity`](../../docs/core_catalog/bindings/audio.lm2#L48221)
 
   **Форма вызова [`ma_sound_set_velocity`](../../docs/core_catalog/bindings/audio.lm2#L48221):**
 
   ```lm2
-  audio\miniaudio\ma_sound_set_velocity(input_pSound input_x input_y input_z)
+  audio.miniaudio\ma_sound_set_velocity(input_pSound input_x input_y input_z)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:79294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79294) · [LMX adapter: audio.lm2:48194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48194)
@@ -915,14 +915,14 @@
 | `pFramesIn`, `pFramesOut`, `frameCount`, `channels` | PCM-буферы, число кадров и каналов. |
 | `pChannelMap`, `channelPosition`, `channel`, `pChannelIndex` | Карта каналов, искомая позиция/индекс и место для найденного индекса. |
 
-- [`audio\ma_channel_map_contains_channel_position`](../../docs/core_catalog/bindings/audio.lm2#L40806)
+- [`audio.ma_channel_map_contains_channel_position`](../../docs/core_catalog/bindings/audio.lm2#L40806)
 
   Помощник для определения того, присутствует ли канал в данной карте каналов.
 
   **Форма вызова [`ma_channel_map_contains_channel_position`](../../docs/core_catalog/bindings/audio.lm2#L40806):**
 
   ```lm2
-  audio\miniaudio\ma_channel_map_contains_channel_position(input_channels input_pChannelMap input_channelPosition)
+  audio.miniaudio\ma_channel_map_contains_channel_position(input_channels input_pChannelMap input_channelPosition)
   ```
 
   <details>
@@ -942,14 +942,14 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_channel_map_find_channel_position`](../../docs/core_catalog/bindings/audio.lm2#L40825)
+- [`audio.ma_channel_map_find_channel_position`](../../docs/core_catalog/bindings/audio.lm2#L40825)
 
   Найдите положение канала на данной карте каналов. Возвращает MA_TRUE, если канал найден; MA_FALSE иначе. index канала выводится в `pChannelIndex`.
 
   **Форма вызова [`ma_channel_map_find_channel_position`](../../docs/core_catalog/bindings/audio.lm2#L40825):**
 
   ```lm2
-  audio\miniaudio\ma_channel_map_find_channel_position(input_channels input_pChannelMap input_channelPosition input_pChannelIndex)
+  audio.miniaudio\ma_channel_map_find_channel_position(input_channels input_pChannelMap input_channelPosition input_pChannelIndex)
   ```
 
   <details>
@@ -969,14 +969,14 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_channel_position_to_string`](../../docs/core_catalog/bindings/audio.lm2#L39631)
+- [`audio.ma_channel_position_to_string`](../../docs/core_catalog/bindings/audio.lm2#L39631)
 
   Получает удобочитаемую версию позиции канала.
 
   **Форма вызова [`ma_channel_position_to_string`](../../docs/core_catalog/bindings/audio.lm2#L39631):**
 
   ```lm2
-  audio\miniaudio\ma_channel_position_to_string(input_channel)
+  audio.miniaudio\ma_channel_position_to_string(input_channel)
   ```
 
   <a id="worked-capi_4f1541dc58a1e028"></a>
@@ -988,8 +988,8 @@
   ChannelName:
       return: const: @char
       run:
-          channel :audio\miniaudio\ma_channel 2
-          return: audio\miniaudio\ma_channel_position_to_string(channel)
+          channel :audio.miniaudio\ma_channel 2
+          return: audio.miniaudio\ma_channel_position_to_string(channel)
   ```
 
   Получим строку CHANNEL_FRONT_LEFT. Это обозначение положения динамика.
@@ -1004,12 +1004,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_panner_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40089)
+- [`audio.ma_panner_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40089)
 
   **Форма вызова [`ma_panner_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40089):**
 
   ```lm2
-  audio\miniaudio\ma_panner_config_init(input_format input_channels)
+  audio.miniaudio\ma_panner_config_init(input_format input_channels)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:51277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-51277) · [LMX adapter: audio.lm2:40082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-40082)
@@ -1022,12 +1022,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_panner_get_mode`](../../docs/core_catalog/bindings/audio.lm2#L50208)
+- [`audio.ma_panner_get_mode`](../../docs/core_catalog/bindings/audio.lm2#L50208)
 
   **Форма вызова [`ma_panner_get_mode`](../../docs/core_catalog/bindings/audio.lm2#L50208):**
 
   ```lm2
-  audio\miniaudio\ma_panner_get_mode(input_pPanner)
+  audio.miniaudio\ma_panner_get_mode(input_pPanner)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:51455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-51455) · [LMX adapter: audio.lm2:50202](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50202)
@@ -1040,12 +1040,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_panner_get_pan`](../../docs/core_catalog/bindings/audio.lm2#L50198)
+- [`audio.ma_panner_get_pan`](../../docs/core_catalog/bindings/audio.lm2#L50198)
 
   **Форма вызова [`ma_panner_get_pan`](../../docs/core_catalog/bindings/audio.lm2#L50198):**
 
   ```lm2
-  audio\miniaudio\ma_panner_get_pan(input_pPanner)
+  audio.miniaudio\ma_panner_get_pan(input_pPanner)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:51473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-51473) · [LMX adapter: audio.lm2:50192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50192)
@@ -1058,12 +1058,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_panner_init`](../../docs/core_catalog/bindings/audio.lm2#L43181)
+- [`audio.ma_panner_init`](../../docs/core_catalog/bindings/audio.lm2#L43181)
 
   **Форма вызова [`ma_panner_init`](../../docs/core_catalog/bindings/audio.lm2#L43181):**
 
   ```lm2
-  audio\miniaudio\ma_panner_init(input_pConfig input_pPanner)
+  audio.miniaudio\ma_panner_init(input_pConfig input_pPanner)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:51291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-51291) · [LMX adapter: audio.lm2:43172](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-43172)
@@ -1076,12 +1076,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_panner_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46870)
+- [`audio.ma_panner_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46870)
 
   **Форма вызова [`ma_panner_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46870):**
 
   ```lm2
-  audio\miniaudio\ma_panner_process_pcm_frames(input_pPanner input_pFramesOut input_pFramesIn input_frameCount)
+  audio.miniaudio\ma_panner_process_pcm_frames(input_pPanner input_pFramesOut input_pFramesIn input_frameCount)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:51420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-51420) · [LMX adapter: audio.lm2:46856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-46856)
@@ -1094,12 +1094,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_panner_set_mode`](../../docs/core_catalog/bindings/audio.lm2#L46851)
+- [`audio.ma_panner_set_mode`](../../docs/core_catalog/bindings/audio.lm2#L46851)
 
   **Форма вызова [`ma_panner_set_mode`](../../docs/core_catalog/bindings/audio.lm2#L46851):**
 
   ```lm2
-  audio\miniaudio\ma_panner_set_mode(input_pPanner input_mode)
+  audio.miniaudio\ma_panner_set_mode(input_pPanner input_mode)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:51446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-51446) · [LMX adapter: audio.lm2:46844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-46844)
@@ -1112,12 +1112,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_panner_set_pan`](../../docs/core_catalog/bindings/audio.lm2#L46839)
+- [`audio.ma_panner_set_pan`](../../docs/core_catalog/bindings/audio.lm2#L46839)
 
   **Форма вызова [`ma_panner_set_pan`](../../docs/core_catalog/bindings/audio.lm2#L46839):**
 
   ```lm2
-  audio\miniaudio\ma_panner_set_pan(input_pPanner input_pan)
+  audio.miniaudio\ma_panner_set_pan(input_pPanner input_pan)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:51464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-51464) · [LMX adapter: audio.lm2:46832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-46832)
@@ -1139,12 +1139,12 @@
 | `x`, `y`, `z`, `absolutePosX`, `absolutePosY`, `absolutePosZ` | Компоненты положения, направления или скорости в пространственной системе приложения. |
 | `innerAngleInRadians`, `outerAngleInRadians`, `outerGain`, `pInnerAngleInRadians`, `pOuterAngleInRadians`, `pOuterGain` | Внутренний/внешний углы конуса в радианах и внешнее усиление; варианты с `p` получают эти значения. |
 
-- [`audio\ma_engine_find_closest_listener`](../../docs/core_catalog/bindings/audio.lm2#L42061)
+- [`audio.ma_engine_find_closest_listener`](../../docs/core_catalog/bindings/audio.lm2#L42061)
 
   **Форма вызова [`ma_engine_find_closest_listener`](../../docs/core_catalog/bindings/audio.lm2#L42061):**
 
   ```lm2
-  audio\miniaudio\ma_engine_find_closest_listener(input_pEngine input_absolutePosX input_absolutePosY input_absolutePosZ)
+  audio.miniaudio\ma_engine_find_closest_listener(input_pEngine input_absolutePosX input_absolutePosY input_absolutePosZ)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:78364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78364) · [LMX adapter: audio.lm2:42051](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-42051)
@@ -1157,12 +1157,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_engine_get_listener_count`](../../docs/core_catalog/bindings/audio.lm2#L49957)
+- [`audio.ma_engine_get_listener_count`](../../docs/core_catalog/bindings/audio.lm2#L49957)
 
   **Форма вызова [`ma_engine_get_listener_count`](../../docs/core_catalog/bindings/audio.lm2#L49957):**
 
   ```lm2
-  audio\miniaudio\ma_engine_get_listener_count(input_pEngine)
+  audio.miniaudio\ma_engine_get_listener_count(input_pEngine)
   ```
 
   <a id="worked-capi_d741bd2febb61f89"></a>
@@ -1172,10 +1172,10 @@
 
   ```lm2
   StereoView:
-      const: engine :@audio\miniaudio\ma_engine
+      const: engine :@audio.miniaudio\ma_engine
       return: int
       run:
-          listeners :audio\miniaudio\ma_uint32 audio\miniaudio\ma_engine_get_listener_count(engine)
+          listeners :audio.miniaudio\ma_uint32 audio.miniaudio\ma_engine_get_listener_count(engine)
           return: listeners >= 2
   ```
 
@@ -1191,12 +1191,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_engine_listener_get_cone`](../../docs/core_catalog/bindings/audio.lm2#L42123)
+- [`audio.ma_engine_listener_get_cone`](../../docs/core_catalog/bindings/audio.lm2#L42123)
 
   **Форма вызова [`ma_engine_listener_get_cone`](../../docs/core_catalog/bindings/audio.lm2#L42123):**
 
   ```lm2
-  audio\miniaudio\ma_engine_listener_get_cone(input_pEngine input_listenerIndex input_pInnerAngleInRadians input_pOuterAngleInRadians input_pOuterGain)
+  audio.miniaudio\ma_engine_listener_get_cone(input_pEngine input_listenerIndex input_pInnerAngleInRadians input_pOuterAngleInRadians input_pOuterGain)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:78452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78452) · [LMX adapter: audio.lm2:42112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-42112)
@@ -1209,12 +1209,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_engine_listener_get_direction`](../../docs/core_catalog/bindings/audio.lm2#L42086)
+- [`audio.ma_engine_listener_get_direction`](../../docs/core_catalog/bindings/audio.lm2#L42086)
 
   **Форма вызова [`ma_engine_listener_get_direction`](../../docs/core_catalog/bindings/audio.lm2#L42086):**
 
   ```lm2
-  audio\miniaudio\ma_engine_listener_get_direction(input_pEngine input_listenerIndex)
+  audio.miniaudio\ma_engine_listener_get_direction(input_pEngine input_listenerIndex)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:78416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78416) · [LMX adapter: audio.lm2:42078](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-42078)
@@ -1227,12 +1227,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_engine_listener_get_position`](../../docs/core_catalog/bindings/audio.lm2#L42093)
+- [`audio.ma_engine_listener_get_position`](../../docs/core_catalog/bindings/audio.lm2#L42093)
 
   **Форма вызова [`ma_engine_listener_get_position`](../../docs/core_catalog/bindings/audio.lm2#L42093):**
 
   ```lm2
-  audio\miniaudio\ma_engine_listener_get_position(input_pEngine input_listenerIndex)
+  audio.miniaudio\ma_engine_listener_get_position(input_pEngine input_listenerIndex)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:78398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78398) · [LMX adapter: audio.lm2:42078](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-42078)
@@ -1245,12 +1245,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_engine_listener_get_velocity`](../../docs/core_catalog/bindings/audio.lm2#L42100)
+- [`audio.ma_engine_listener_get_velocity`](../../docs/core_catalog/bindings/audio.lm2#L42100)
 
   **Форма вызова [`ma_engine_listener_get_velocity`](../../docs/core_catalog/bindings/audio.lm2#L42100):**
 
   ```lm2
-  audio\miniaudio\ma_engine_listener_get_velocity(input_pEngine input_listenerIndex)
+  audio.miniaudio\ma_engine_listener_get_velocity(input_pEngine input_listenerIndex)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:78434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78434) · [LMX adapter: audio.lm2:42078](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-42078)
@@ -1263,12 +1263,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_engine_listener_get_world_up`](../../docs/core_catalog/bindings/audio.lm2#L42107)
+- [`audio.ma_engine_listener_get_world_up`](../../docs/core_catalog/bindings/audio.lm2#L42107)
 
   **Форма вызова [`ma_engine_listener_get_world_up`](../../docs/core_catalog/bindings/audio.lm2#L42107):**
 
   ```lm2
-  audio\miniaudio\ma_engine_listener_get_world_up(input_pEngine input_listenerIndex)
+  audio.miniaudio\ma_engine_listener_get_world_up(input_pEngine input_listenerIndex)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:78482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78482) · [LMX adapter: audio.lm2:42078](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-42078)
@@ -1281,12 +1281,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_engine_listener_is_enabled`](../../docs/core_catalog/bindings/audio.lm2#L42074)
+- [`audio.ma_engine_listener_is_enabled`](../../docs/core_catalog/bindings/audio.lm2#L42074)
 
   **Форма вызова [`ma_engine_listener_is_enabled`](../../docs/core_catalog/bindings/audio.lm2#L42074):**
 
   ```lm2
-  audio\miniaudio\ma_engine_listener_is_enabled(input_pEngine input_listenerIndex)
+  audio.miniaudio\ma_engine_listener_is_enabled(input_pEngine input_listenerIndex)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:78500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78500) · [LMX adapter: audio.lm2:42066](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-42066)
@@ -1299,12 +1299,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_engine_listener_set_cone`](../../docs/core_catalog/bindings/audio.lm2#L45114)
+- [`audio.ma_engine_listener_set_cone`](../../docs/core_catalog/bindings/audio.lm2#L45114)
 
   **Форма вызова [`ma_engine_listener_set_cone`](../../docs/core_catalog/bindings/audio.lm2#L45114):**
 
   ```lm2
-  audio\miniaudio\ma_engine_listener_set_cone(input_pEngine input_listenerIndex input_innerAngleInRadians input_outerAngleInRadians input_outerGain)
+  audio.miniaudio\ma_engine_listener_set_cone(input_pEngine input_listenerIndex input_innerAngleInRadians input_outerAngleInRadians input_outerGain)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:78443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78443) · [LMX adapter: audio.lm2:45103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45103)
@@ -1317,12 +1317,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_engine_listener_set_direction`](../../docs/core_catalog/bindings/audio.lm2#L45129)
+- [`audio.ma_engine_listener_set_direction`](../../docs/core_catalog/bindings/audio.lm2#L45129)
 
   **Форма вызова [`ma_engine_listener_set_direction`](../../docs/core_catalog/bindings/audio.lm2#L45129):**
 
   ```lm2
-  audio\miniaudio\ma_engine_listener_set_direction(input_pEngine input_listenerIndex input_x input_y input_z)
+  audio.miniaudio\ma_engine_listener_set_direction(input_pEngine input_listenerIndex input_x input_y input_z)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:78407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78407) · [LMX adapter: audio.lm2:45118](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45118)
@@ -1335,12 +1335,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_engine_listener_set_enabled`](../../docs/core_catalog/bindings/audio.lm2#L45173)
+- [`audio.ma_engine_listener_set_enabled`](../../docs/core_catalog/bindings/audio.lm2#L45173)
 
   **Форма вызова [`ma_engine_listener_set_enabled`](../../docs/core_catalog/bindings/audio.lm2#L45173):**
 
   ```lm2
-  audio\miniaudio\ma_engine_listener_set_enabled(input_pEngine input_listenerIndex input_isEnabled)
+  audio.miniaudio\ma_engine_listener_set_enabled(input_pEngine input_listenerIndex input_isEnabled)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:78491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78491) · [LMX adapter: audio.lm2:45164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45164)
@@ -1353,12 +1353,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_engine_listener_set_position`](../../docs/core_catalog/bindings/audio.lm2#L45139)
+- [`audio.ma_engine_listener_set_position`](../../docs/core_catalog/bindings/audio.lm2#L45139)
 
   **Форма вызова [`ma_engine_listener_set_position`](../../docs/core_catalog/bindings/audio.lm2#L45139):**
 
   ```lm2
-  audio\miniaudio\ma_engine_listener_set_position(input_pEngine input_listenerIndex input_x input_y input_z)
+  audio.miniaudio\ma_engine_listener_set_position(input_pEngine input_listenerIndex input_x input_y input_z)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:78389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78389) · [LMX adapter: audio.lm2:45118](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45118)
@@ -1371,12 +1371,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_engine_listener_set_velocity`](../../docs/core_catalog/bindings/audio.lm2#L45149)
+- [`audio.ma_engine_listener_set_velocity`](../../docs/core_catalog/bindings/audio.lm2#L45149)
 
   **Форма вызова [`ma_engine_listener_set_velocity`](../../docs/core_catalog/bindings/audio.lm2#L45149):**
 
   ```lm2
-  audio\miniaudio\ma_engine_listener_set_velocity(input_pEngine input_listenerIndex input_x input_y input_z)
+  audio.miniaudio\ma_engine_listener_set_velocity(input_pEngine input_listenerIndex input_x input_y input_z)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:78425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78425) · [LMX adapter: audio.lm2:45118](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45118)
@@ -1389,12 +1389,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_engine_listener_set_world_up`](../../docs/core_catalog/bindings/audio.lm2#L45159)
+- [`audio.ma_engine_listener_set_world_up`](../../docs/core_catalog/bindings/audio.lm2#L45159)
 
   **Форма вызова [`ma_engine_listener_set_world_up`](../../docs/core_catalog/bindings/audio.lm2#L45159):**
 
   ```lm2
-  audio\miniaudio\ma_engine_listener_set_world_up(input_pEngine input_listenerIndex input_x input_y input_z)
+  audio.miniaudio\ma_engine_listener_set_world_up(input_pEngine input_listenerIndex input_x input_y input_z)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:78473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-78473) · [LMX adapter: audio.lm2:45118](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-45118)
@@ -1418,12 +1418,12 @@
 | `channelsOut` | Вход/выход пространственной обработки, число PCM-кадров и каналов на каждой стороне. |
 | `pConfig`, `pAllocationCallbacks`, `pHeap`, `pHeapSizeInBytes` | `pConfig` задаёт настройки. `pAllocationCallbacks` управляет выделением памяти; в вариантах с готовым heap размер сначала получают через `pHeapSizeInBytes`. |
 
-- [`audio\ma_sound_get_direction_to_listener`](../../docs/core_catalog/bindings/audio.lm2#L50507)
+- [`audio.ma_sound_get_direction_to_listener`](../../docs/core_catalog/bindings/audio.lm2#L50507)
 
   **Форма вызова [`ma_sound_get_direction_to_listener`](../../docs/core_catalog/bindings/audio.lm2#L50507):**
 
   ```lm2
-  audio\miniaudio\ma_sound_get_direction_to_listener(input_pSound)
+  audio.miniaudio\ma_sound_get_direction_to_listener(input_pSound)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:79239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79239) · [LMX adapter: audio.lm2:50495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50495)
@@ -1436,12 +1436,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_sound_get_listener_index`](../../docs/core_catalog/bindings/audio.lm2#L50469)
+- [`audio.ma_sound_get_listener_index`](../../docs/core_catalog/bindings/audio.lm2#L50469)
 
   **Форма вызова [`ma_sound_get_listener_index`](../../docs/core_catalog/bindings/audio.lm2#L50469):**
 
   ```lm2
-  audio\miniaudio\ma_sound_get_listener_index(input_pSound)
+  audio.miniaudio\ma_sound_get_listener_index(input_pSound)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:79222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79222) · [LMX adapter: audio.lm2:50463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50463)
@@ -1454,12 +1454,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_sound_get_pinned_listener_index`](../../docs/core_catalog/bindings/audio.lm2#L50475)
+- [`audio.ma_sound_get_pinned_listener_index`](../../docs/core_catalog/bindings/audio.lm2#L50475)
 
   **Форма вызова [`ma_sound_get_pinned_listener_index`](../../docs/core_catalog/bindings/audio.lm2#L50475):**
 
   ```lm2
-  audio\miniaudio\ma_sound_get_pinned_listener_index(input_pSound)
+  audio.miniaudio\ma_sound_get_pinned_listener_index(input_pSound)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:79213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79213) · [LMX adapter: audio.lm2:50463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50463)
@@ -1472,12 +1472,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_sound_group_get_direction_to_listener`](../../docs/core_catalog/bindings/audio.lm2#L50692)
+- [`audio.ma_sound_group_get_direction_to_listener`](../../docs/core_catalog/bindings/audio.lm2#L50692)
 
   **Форма вызова [`ma_sound_group_get_direction_to_listener`](../../docs/core_catalog/bindings/audio.lm2#L50692):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_get_direction_to_listener(input_pGroup)
+  audio.miniaudio\ma_sound_group_get_direction_to_listener(input_pGroup)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:79988](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79988) · [LMX adapter: audio.lm2:50680](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50680)
@@ -1490,12 +1490,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_sound_group_get_listener_index`](../../docs/core_catalog/bindings/audio.lm2#L50660)
+- [`audio.ma_sound_group_get_listener_index`](../../docs/core_catalog/bindings/audio.lm2#L50660)
 
   **Форма вызова [`ma_sound_group_get_listener_index`](../../docs/core_catalog/bindings/audio.lm2#L50660):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_get_listener_index(input_pGroup)
+  audio.miniaudio\ma_sound_group_get_listener_index(input_pGroup)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:79983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79983) · [LMX adapter: audio.lm2:50654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50654)
@@ -1508,12 +1508,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_sound_group_get_pinned_listener_index`](../../docs/core_catalog/bindings/audio.lm2#L50666)
+- [`audio.ma_sound_group_get_pinned_listener_index`](../../docs/core_catalog/bindings/audio.lm2#L50666)
 
   **Форма вызова [`ma_sound_group_get_pinned_listener_index`](../../docs/core_catalog/bindings/audio.lm2#L50666):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_get_pinned_listener_index(input_pGroup)
+  audio.miniaudio\ma_sound_group_get_pinned_listener_index(input_pGroup)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:79978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79978) · [LMX adapter: audio.lm2:50654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50654)
@@ -1526,12 +1526,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_sound_group_set_pinned_listener_index`](../../docs/core_catalog/bindings/audio.lm2#L48536)
+- [`audio.ma_sound_group_set_pinned_listener_index`](../../docs/core_catalog/bindings/audio.lm2#L48536)
 
   **Форма вызова [`ma_sound_group_set_pinned_listener_index`](../../docs/core_catalog/bindings/audio.lm2#L48536):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_set_pinned_listener_index(input_pGroup input_listenerIndex)
+  audio.miniaudio\ma_sound_group_set_pinned_listener_index(input_pGroup input_listenerIndex)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:79973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79973) · [LMX adapter: audio.lm2:48529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48529)
@@ -1544,12 +1544,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_sound_set_pinned_listener_index`](../../docs/core_catalog/bindings/audio.lm2#L48664)
+- [`audio.ma_sound_set_pinned_listener_index`](../../docs/core_catalog/bindings/audio.lm2#L48664)
 
   **Форма вызова [`ma_sound_set_pinned_listener_index`](../../docs/core_catalog/bindings/audio.lm2#L48664):**
 
   ```lm2
-  audio\miniaudio\ma_sound_set_pinned_listener_index(input_pSound input_listenerIndex)
+  audio.miniaudio\ma_sound_set_pinned_listener_index(input_pSound input_listenerIndex)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:79204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-79204) · [LMX adapter: audio.lm2:48657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48657)
@@ -1562,12 +1562,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_listener_config_init`](../../docs/core_catalog/bindings/audio.lm2#L39737)
+- [`audio.ma_spatializer_listener_config_init`](../../docs/core_catalog/bindings/audio.lm2#L39737)
 
   **Форма вызова [`ma_spatializer_listener_config_init`](../../docs/core_catalog/bindings/audio.lm2#L39737):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_listener_config_init(input_channelsOut)
+  audio.miniaudio\ma_spatializer_listener_config_init(input_channelsOut)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:51945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-51945) · [LMX adapter: audio.lm2:39732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39732)
@@ -1580,12 +1580,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_listener_get_channel_map`](../../docs/core_catalog/bindings/audio.lm2#L51809)
+- [`audio.ma_spatializer_listener_get_channel_map`](../../docs/core_catalog/bindings/audio.lm2#L51809)
 
   **Форма вызова [`ma_spatializer_listener_get_channel_map`](../../docs/core_catalog/bindings/audio.lm2#L51809):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_listener_get_channel_map(input_pListener)
+  audio.miniaudio\ma_spatializer_listener_get_channel_map(input_pListener)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:52100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52100) · [LMX adapter: audio.lm2:51803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51803)
@@ -1598,12 +1598,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_listener_get_cone`](../../docs/core_catalog/bindings/audio.lm2#L43629)
+- [`audio.ma_spatializer_listener_get_cone`](../../docs/core_catalog/bindings/audio.lm2#L43629)
 
   **Форма вызова [`ma_spatializer_listener_get_cone`](../../docs/core_catalog/bindings/audio.lm2#L43629):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_listener_get_cone(input_pListener input_pInnerAngleInRadians input_pOuterAngleInRadians input_pOuterGain)
+  audio.miniaudio\ma_spatializer_listener_get_cone(input_pListener input_pInnerAngleInRadians input_pOuterAngleInRadians input_pOuterGain)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:52120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52120) · [LMX adapter: audio.lm2:43620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-43620)
@@ -1616,12 +1616,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_listener_get_direction`](../../docs/core_catalog/bindings/audio.lm2#L50850)
+- [`audio.ma_spatializer_listener_get_direction`](../../docs/core_catalog/bindings/audio.lm2#L50850)
 
   **Форма вызова [`ma_spatializer_listener_get_direction`](../../docs/core_catalog/bindings/audio.lm2#L50850):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_listener_get_direction(input_pListener)
+  audio.miniaudio\ma_spatializer_listener_get_direction(input_pListener)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:52166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52166) · [LMX adapter: audio.lm2:50844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50844)
@@ -1634,12 +1634,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_listener_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L43615)
+- [`audio.ma_spatializer_listener_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L43615)
 
   **Форма вызова [`ma_spatializer_listener_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L43615):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_listener_get_heap_size(input_pConfig input_pHeapSizeInBytes)
+  audio.miniaudio\ma_spatializer_listener_get_heap_size(input_pConfig input_pHeapSizeInBytes)
   ```
 
   <a id="worked-capi_9ab380350d17bf52"></a>
@@ -1649,11 +1649,11 @@
 
   ```lm2
   ListenerLayout:
-      const: listener :@audio\miniaudio\ma_spatializer_listener_config
+      const: listener :@audio.miniaudio\ma_spatializer_listener_config
       return: int
       run:
           bytes :size_t 0
-          status :audio\miniaudio\ma_result audio\miniaudio\ma_spatializer_listener_get_heap_size(listener, @bytes)
+          status :audio.miniaudio\ma_result audio.miniaudio\ma_spatializer_listener_get_heap_size(listener, @bytes)
           if: status != 0
               return: 0
           return: bytes <= 128
@@ -1671,12 +1671,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_listener_get_position`](../../docs/core_catalog/bindings/audio.lm2#L50856)
+- [`audio.ma_spatializer_listener_get_position`](../../docs/core_catalog/bindings/audio.lm2#L50856)
 
   **Форма вызова [`ma_spatializer_listener_get_position`](../../docs/core_catalog/bindings/audio.lm2#L50856):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_listener_get_position(input_pListener)
+  audio.miniaudio\ma_spatializer_listener_get_position(input_pListener)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:52148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52148) · [LMX adapter: audio.lm2:50844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50844)
@@ -1689,12 +1689,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_listener_get_speed_of_sound`](../../docs/core_catalog/bindings/audio.lm2#L50830)
+- [`audio.ma_spatializer_listener_get_speed_of_sound`](../../docs/core_catalog/bindings/audio.lm2#L50830)
 
   **Форма вызова [`ma_spatializer_listener_get_speed_of_sound`](../../docs/core_catalog/bindings/audio.lm2#L50830):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_listener_get_speed_of_sound(input_pListener)
+  audio.miniaudio\ma_spatializer_listener_get_speed_of_sound(input_pListener)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:52202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52202) · [LMX adapter: audio.lm2:50824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50824)
@@ -1707,12 +1707,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_listener_get_velocity`](../../docs/core_catalog/bindings/audio.lm2#L50862)
+- [`audio.ma_spatializer_listener_get_velocity`](../../docs/core_catalog/bindings/audio.lm2#L50862)
 
   **Форма вызова [`ma_spatializer_listener_get_velocity`](../../docs/core_catalog/bindings/audio.lm2#L50862):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_listener_get_velocity(input_pListener)
+  audio.miniaudio\ma_spatializer_listener_get_velocity(input_pListener)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:52184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52184) · [LMX adapter: audio.lm2:50844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50844)
@@ -1725,12 +1725,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_listener_get_world_up`](../../docs/core_catalog/bindings/audio.lm2#L50868)
+- [`audio.ma_spatializer_listener_get_world_up`](../../docs/core_catalog/bindings/audio.lm2#L50868)
 
   **Форма вызова [`ma_spatializer_listener_get_world_up`](../../docs/core_catalog/bindings/audio.lm2#L50868):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_listener_get_world_up(input_pListener)
+  audio.miniaudio\ma_spatializer_listener_get_world_up(input_pListener)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:52220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52220) · [LMX adapter: audio.lm2:50844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50844)
@@ -1743,12 +1743,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_listener_init`](../../docs/core_catalog/bindings/audio.lm2#L43601)
+- [`audio.ma_spatializer_listener_init`](../../docs/core_catalog/bindings/audio.lm2#L43601)
 
   **Форма вызова [`ma_spatializer_listener_init`](../../docs/core_catalog/bindings/audio.lm2#L43601):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_listener_init(input_pConfig input_pAllocationCallbacks input_pListener)
+  audio.miniaudio\ma_spatializer_listener_init(input_pConfig input_pAllocationCallbacks input_pListener)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:52059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52059) · [LMX adapter: audio.lm2:43589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-43589)
@@ -1761,12 +1761,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_listener_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L43584)
+- [`audio.ma_spatializer_listener_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L43584)
 
   **Форма вызова [`ma_spatializer_listener_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L43584):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_listener_init_preallocated(input_pConfig input_pHeap input_pListener)
+  audio.miniaudio\ma_spatializer_listener_init_preallocated(input_pConfig input_pHeap input_pListener)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:52014](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52014) · [LMX adapter: audio.lm2:43572](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-43572)
@@ -1779,12 +1779,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_listener_is_enabled`](../../docs/core_catalog/bindings/audio.lm2#L50840)
+- [`audio.ma_spatializer_listener_is_enabled`](../../docs/core_catalog/bindings/audio.lm2#L50840)
 
   **Форма вызова [`ma_spatializer_listener_is_enabled`](../../docs/core_catalog/bindings/audio.lm2#L50840):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_listener_is_enabled(input_pListener)
+  audio.miniaudio\ma_spatializer_listener_is_enabled(input_pListener)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:52238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52238) · [LMX adapter: audio.lm2:50834](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50834)
@@ -1797,12 +1797,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_listener_set_cone`](../../docs/core_catalog/bindings/audio.lm2#L48931)
+- [`audio.ma_spatializer_listener_set_cone`](../../docs/core_catalog/bindings/audio.lm2#L48931)
 
   **Форма вызова [`ma_spatializer_listener_set_cone`](../../docs/core_catalog/bindings/audio.lm2#L48931):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_listener_set_cone(input_pListener input_innerAngleInRadians input_outerAngleInRadians input_outerGain)
+  audio.miniaudio\ma_spatializer_listener_set_cone(input_pListener input_innerAngleInRadians input_outerAngleInRadians input_outerGain)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:52109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52109) · [LMX adapter: audio.lm2:48922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48922)
@@ -1815,12 +1815,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_listener_set_direction`](../../docs/core_catalog/bindings/audio.lm2#L48944)
+- [`audio.ma_spatializer_listener_set_direction`](../../docs/core_catalog/bindings/audio.lm2#L48944)
 
   **Форма вызова [`ma_spatializer_listener_set_direction`](../../docs/core_catalog/bindings/audio.lm2#L48944):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_listener_set_direction(input_pListener input_x input_y input_z)
+  audio.miniaudio\ma_spatializer_listener_set_direction(input_pListener input_x input_y input_z)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:52157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52157) · [LMX adapter: audio.lm2:48935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48935)
@@ -1833,12 +1833,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_listener_set_enabled`](../../docs/core_catalog/bindings/audio.lm2#L48983)
+- [`audio.ma_spatializer_listener_set_enabled`](../../docs/core_catalog/bindings/audio.lm2#L48983)
 
   **Форма вызова [`ma_spatializer_listener_set_enabled`](../../docs/core_catalog/bindings/audio.lm2#L48983):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_listener_set_enabled(input_pListener input_isEnabled)
+  audio.miniaudio\ma_spatializer_listener_set_enabled(input_pListener input_isEnabled)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:52229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52229) · [LMX adapter: audio.lm2:48976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48976)
@@ -1851,12 +1851,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_listener_set_position`](../../docs/core_catalog/bindings/audio.lm2#L48953)
+- [`audio.ma_spatializer_listener_set_position`](../../docs/core_catalog/bindings/audio.lm2#L48953)
 
   **Форма вызова [`ma_spatializer_listener_set_position`](../../docs/core_catalog/bindings/audio.lm2#L48953):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_listener_set_position(input_pListener input_x input_y input_z)
+  audio.miniaudio\ma_spatializer_listener_set_position(input_pListener input_x input_y input_z)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:52139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52139) · [LMX adapter: audio.lm2:48935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48935)
@@ -1869,12 +1869,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_listener_set_speed_of_sound`](../../docs/core_catalog/bindings/audio.lm2#L48917)
+- [`audio.ma_spatializer_listener_set_speed_of_sound`](../../docs/core_catalog/bindings/audio.lm2#L48917)
 
   **Форма вызова [`ma_spatializer_listener_set_speed_of_sound`](../../docs/core_catalog/bindings/audio.lm2#L48917):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_listener_set_speed_of_sound(input_pListener input_speedOfSound)
+  audio.miniaudio\ma_spatializer_listener_set_speed_of_sound(input_pListener input_speedOfSound)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:52193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52193) · [LMX adapter: audio.lm2:48909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48909)
@@ -1887,12 +1887,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_listener_set_velocity`](../../docs/core_catalog/bindings/audio.lm2#L48962)
+- [`audio.ma_spatializer_listener_set_velocity`](../../docs/core_catalog/bindings/audio.lm2#L48962)
 
   **Форма вызова [`ma_spatializer_listener_set_velocity`](../../docs/core_catalog/bindings/audio.lm2#L48962):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_listener_set_velocity(input_pListener input_x input_y input_z)
+  audio.miniaudio\ma_spatializer_listener_set_velocity(input_pListener input_x input_y input_z)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:52175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52175) · [LMX adapter: audio.lm2:48935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48935)
@@ -1905,12 +1905,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_listener_set_world_up`](../../docs/core_catalog/bindings/audio.lm2#L48971)
+- [`audio.ma_spatializer_listener_set_world_up`](../../docs/core_catalog/bindings/audio.lm2#L48971)
 
   **Форма вызова [`ma_spatializer_listener_set_world_up`](../../docs/core_catalog/bindings/audio.lm2#L48971):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_listener_set_world_up(input_pListener input_x input_y input_z)
+  audio.miniaudio\ma_spatializer_listener_set_world_up(input_pListener input_x input_y input_z)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:52211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52211) · [LMX adapter: audio.lm2:48935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48935)
@@ -1923,12 +1923,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_listener_uninit`](../../docs/core_catalog/bindings/audio.lm2#L48996)
+- [`audio.ma_spatializer_listener_uninit`](../../docs/core_catalog/bindings/audio.lm2#L48996)
 
   **Форма вызова [`ma_spatializer_listener_uninit`](../../docs/core_catalog/bindings/audio.lm2#L48996):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_listener_uninit(input_pListener input_pAllocationCallbacks)
+  audio.miniaudio\ma_spatializer_listener_uninit(input_pListener input_pAllocationCallbacks)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:52089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52089) · [LMX adapter: audio.lm2:48988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48988)
@@ -1953,12 +1953,12 @@
 | `pRelativePos`, `pRelativeDir`, `pVolume` | `pRelativePos`/`pRelativeDir` получают положение и направление относительно слушателя; `pVolume` — текущее общее усиление. |
 | `pConfig`, `pAllocationCallbacks`, `pHeap`, `pHeapSizeInBytes` | `pConfig` задаёт настройки. `pAllocationCallbacks` управляет выделением памяти; в вариантах с готовым heap размер сначала получают через `pHeapSizeInBytes`. |
 
-- [`audio\ma_spatializer_config_init`](../../docs/core_catalog/bindings/audio.lm2#L39728)
+- [`audio.ma_spatializer_config_init`](../../docs/core_catalog/bindings/audio.lm2#L39728)
 
   **Форма вызова [`ma_spatializer_config_init`](../../docs/core_catalog/bindings/audio.lm2#L39728):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_config_init(input_channelsIn input_channelsOut)
+  audio.miniaudio\ma_spatializer_config_init(input_channelsIn input_channelsOut)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:52250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52250) · [LMX adapter: audio.lm2:39722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39722)
@@ -1971,12 +1971,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_get_attenuation_model`](../../docs/core_catalog/bindings/audio.lm2#L50771)
+- [`audio.ma_spatializer_get_attenuation_model`](../../docs/core_catalog/bindings/audio.lm2#L50771)
 
   **Форма вызова [`ma_spatializer_get_attenuation_model`](../../docs/core_catalog/bindings/audio.lm2#L50771):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_get_attenuation_model(input_pSpatializer)
+  audio.miniaudio\ma_spatializer_get_attenuation_model(input_pSpatializer)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:52885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52885) · [LMX adapter: audio.lm2:50765](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50765)
@@ -1989,12 +1989,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_get_cone`](../../docs/core_catalog/bindings/audio.lm2#L43672)
+- [`audio.ma_spatializer_get_cone`](../../docs/core_catalog/bindings/audio.lm2#L43672)
 
   **Форма вызова [`ma_spatializer_get_cone`](../../docs/core_catalog/bindings/audio.lm2#L43672):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_get_cone(input_pSpatializer input_pInnerAngleInRadians input_pOuterAngleInRadians input_pOuterGain)
+  audio.miniaudio\ma_spatializer_get_cone(input_pSpatializer input_pInnerAngleInRadians input_pOuterAngleInRadians input_pOuterGain)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:53013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-53013) · [LMX adapter: audio.lm2:43663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-43663)
@@ -2007,12 +2007,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_get_direction`](../../docs/core_catalog/bindings/audio.lm2#L50807)
+- [`audio.ma_spatializer_get_direction`](../../docs/core_catalog/bindings/audio.lm2#L50807)
 
   **Форма вызова [`ma_spatializer_get_direction`](../../docs/core_catalog/bindings/audio.lm2#L50807):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_get_direction(input_pSpatializer)
+  audio.miniaudio\ma_spatializer_get_direction(input_pSpatializer)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:53095](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-53095) · [LMX adapter: audio.lm2:50801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50801)
@@ -2025,12 +2025,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_get_directional_attenuation_factor`](../../docs/core_catalog/bindings/audio.lm2#L50725)
+- [`audio.ma_spatializer_get_directional_attenuation_factor`](../../docs/core_catalog/bindings/audio.lm2#L50725)
 
   **Форма вызова [`ma_spatializer_get_directional_attenuation_factor`](../../docs/core_catalog/bindings/audio.lm2#L50725):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_get_directional_attenuation_factor(input_pSpatializer)
+  audio.miniaudio\ma_spatializer_get_directional_attenuation_factor(input_pSpatializer)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:53059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-53059) · [LMX adapter: audio.lm2:50719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50719)
@@ -2043,12 +2043,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_get_doppler_factor`](../../docs/core_catalog/bindings/audio.lm2#L50731)
+- [`audio.ma_spatializer_get_doppler_factor`](../../docs/core_catalog/bindings/audio.lm2#L50731)
 
   **Форма вызова [`ma_spatializer_get_doppler_factor`](../../docs/core_catalog/bindings/audio.lm2#L50731):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_get_doppler_factor(input_pSpatializer)
+  audio.miniaudio\ma_spatializer_get_doppler_factor(input_pSpatializer)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:53041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-53041) · [LMX adapter: audio.lm2:50719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50719)
@@ -2061,12 +2061,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L43567)
+- [`audio.ma_spatializer_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L43567)
 
   **Форма вызова [`ma_spatializer_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L43567):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_get_heap_size(input_pConfig input_pHeapSizeInBytes)
+  audio.miniaudio\ma_spatializer_get_heap_size(input_pConfig input_pHeapSizeInBytes)
   ```
 
   <a id="worked-capi_b9d51b47c6d6f568"></a>
@@ -2076,11 +2076,11 @@
 
   ```lm2
   PlaceSound:
-      const: monoToStereo :@audio\miniaudio\ma_spatializer_config
+      const: monoToStereo :@audio.miniaudio\ma_spatializer_config
       return: int
       run:
           bytes :size_t 0
-          status :audio\miniaudio\ma_result audio\miniaudio\ma_spatializer_get_heap_size(monoToStereo, @bytes)
+          status :audio.miniaudio\ma_result audio.miniaudio\ma_spatializer_get_heap_size(monoToStereo, @bytes)
           if: status != 0
               return: 0
           return: bytes <= 256
@@ -2098,12 +2098,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_get_input_channels`](../../docs/core_catalog/bindings/audio.lm2#L50791)
+- [`audio.ma_spatializer_get_input_channels`](../../docs/core_catalog/bindings/audio.lm2#L50791)
 
   **Форма вызова [`ma_spatializer_get_input_channels`](../../docs/core_catalog/bindings/audio.lm2#L50791):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_get_input_channels(input_pSpatializer)
+  audio.miniaudio\ma_spatializer_get_input_channels(input_pSpatializer)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:52858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52858) · [LMX adapter: audio.lm2:50785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50785)
@@ -2116,12 +2116,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_get_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L43658)
+- [`audio.ma_spatializer_get_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L43658)
 
   **Форма вызова [`ma_spatializer_get_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L43658):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_get_master_volume(input_pSpatializer input_pVolume)
+  audio.miniaudio\ma_spatializer_get_master_volume(input_pSpatializer input_pVolume)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:52849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52849) · [LMX adapter: audio.lm2:43650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-43650)
@@ -2134,12 +2134,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_get_max_distance`](../../docs/core_catalog/bindings/audio.lm2#L50737)
+- [`audio.ma_spatializer_get_max_distance`](../../docs/core_catalog/bindings/audio.lm2#L50737)
 
   **Форма вызова [`ma_spatializer_get_max_distance`](../../docs/core_catalog/bindings/audio.lm2#L50737):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_get_max_distance(input_pSpatializer)
+  audio.miniaudio\ma_spatializer_get_max_distance(input_pSpatializer)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:52993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52993) · [LMX adapter: audio.lm2:50719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50719)
@@ -2152,12 +2152,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_get_max_gain`](../../docs/core_catalog/bindings/audio.lm2#L50743)
+- [`audio.ma_spatializer_get_max_gain`](../../docs/core_catalog/bindings/audio.lm2#L50743)
 
   **Форма вызова [`ma_spatializer_get_max_gain`](../../docs/core_catalog/bindings/audio.lm2#L50743):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_get_max_gain(input_pSpatializer)
+  audio.miniaudio\ma_spatializer_get_max_gain(input_pSpatializer)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:52957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52957) · [LMX adapter: audio.lm2:50719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50719)
@@ -2170,12 +2170,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_get_min_distance`](../../docs/core_catalog/bindings/audio.lm2#L50749)
+- [`audio.ma_spatializer_get_min_distance`](../../docs/core_catalog/bindings/audio.lm2#L50749)
 
   **Форма вызова [`ma_spatializer_get_min_distance`](../../docs/core_catalog/bindings/audio.lm2#L50749):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_get_min_distance(input_pSpatializer)
+  audio.miniaudio\ma_spatializer_get_min_distance(input_pSpatializer)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:52975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52975) · [LMX adapter: audio.lm2:50719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50719)
@@ -2188,12 +2188,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_get_min_gain`](../../docs/core_catalog/bindings/audio.lm2#L50755)
+- [`audio.ma_spatializer_get_min_gain`](../../docs/core_catalog/bindings/audio.lm2#L50755)
 
   **Форма вызова [`ma_spatializer_get_min_gain`](../../docs/core_catalog/bindings/audio.lm2#L50755):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_get_min_gain(input_pSpatializer)
+  audio.miniaudio\ma_spatializer_get_min_gain(input_pSpatializer)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:52939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52939) · [LMX adapter: audio.lm2:50719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50719)
@@ -2206,12 +2206,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_get_output_channels`](../../docs/core_catalog/bindings/audio.lm2#L50797)
+- [`audio.ma_spatializer_get_output_channels`](../../docs/core_catalog/bindings/audio.lm2#L50797)
 
   **Форма вызова [`ma_spatializer_get_output_channels`](../../docs/core_catalog/bindings/audio.lm2#L50797):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_get_output_channels(input_pSpatializer)
+  audio.miniaudio\ma_spatializer_get_output_channels(input_pSpatializer)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:52867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52867) · [LMX adapter: audio.lm2:50785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50785)
@@ -2224,12 +2224,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_get_position`](../../docs/core_catalog/bindings/audio.lm2#L50813)
+- [`audio.ma_spatializer_get_position`](../../docs/core_catalog/bindings/audio.lm2#L50813)
 
   **Форма вызова [`ma_spatializer_get_position`](../../docs/core_catalog/bindings/audio.lm2#L50813):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_get_position(input_pSpatializer)
+  audio.miniaudio\ma_spatializer_get_position(input_pSpatializer)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:53077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-53077) · [LMX adapter: audio.lm2:50801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50801)
@@ -2242,12 +2242,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_get_positioning`](../../docs/core_catalog/bindings/audio.lm2#L50781)
+- [`audio.ma_spatializer_get_positioning`](../../docs/core_catalog/bindings/audio.lm2#L50781)
 
   **Форма вызова [`ma_spatializer_get_positioning`](../../docs/core_catalog/bindings/audio.lm2#L50781):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_get_positioning(input_pSpatializer)
+  audio.miniaudio\ma_spatializer_get_positioning(input_pSpatializer)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:52903](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52903) · [LMX adapter: audio.lm2:50775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50775)
@@ -2260,12 +2260,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_get_relative_position_and_direction`](../../docs/core_catalog/bindings/audio.lm2#L43645)
+- [`audio.ma_spatializer_get_relative_position_and_direction`](../../docs/core_catalog/bindings/audio.lm2#L43645)
 
   **Форма вызова [`ma_spatializer_get_relative_position_and_direction`](../../docs/core_catalog/bindings/audio.lm2#L43645):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_get_relative_position_and_direction(input_pSpatializer input_pListener input_pRelativePos input_pRelativeDir)
+  audio.miniaudio\ma_spatializer_get_relative_position_and_direction(input_pSpatializer input_pListener input_pRelativePos input_pRelativeDir)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:53122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-53122) · [LMX adapter: audio.lm2:43634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-43634)
@@ -2278,12 +2278,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_get_rolloff`](../../docs/core_catalog/bindings/audio.lm2#L50761)
+- [`audio.ma_spatializer_get_rolloff`](../../docs/core_catalog/bindings/audio.lm2#L50761)
 
   **Форма вызова [`ma_spatializer_get_rolloff`](../../docs/core_catalog/bindings/audio.lm2#L50761):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_get_rolloff(input_pSpatializer)
+  audio.miniaudio\ma_spatializer_get_rolloff(input_pSpatializer)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:52921](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52921) · [LMX adapter: audio.lm2:50719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50719)
@@ -2296,12 +2296,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_get_velocity`](../../docs/core_catalog/bindings/audio.lm2#L50819)
+- [`audio.ma_spatializer_get_velocity`](../../docs/core_catalog/bindings/audio.lm2#L50819)
 
   **Форма вызова [`ma_spatializer_get_velocity`](../../docs/core_catalog/bindings/audio.lm2#L50819):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_get_velocity(input_pSpatializer)
+  audio.miniaudio\ma_spatializer_get_velocity(input_pSpatializer)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:53113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-53113) · [LMX adapter: audio.lm2:50801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-50801)
@@ -2314,12 +2314,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_init`](../../docs/core_catalog/bindings/audio.lm2#L43553)
+- [`audio.ma_spatializer_init`](../../docs/core_catalog/bindings/audio.lm2#L43553)
 
   **Форма вызова [`ma_spatializer_init`](../../docs/core_catalog/bindings/audio.lm2#L43553):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_init(input_pConfig input_pAllocationCallbacks input_pSpatializer)
+  audio.miniaudio\ma_spatializer_init(input_pConfig input_pAllocationCallbacks input_pSpatializer)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:52446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52446) · [LMX adapter: audio.lm2:43541](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-43541)
@@ -2332,12 +2332,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L43536)
+- [`audio.ma_spatializer_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L43536)
 
   **Форма вызова [`ma_spatializer_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L43536):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_init_preallocated(input_pConfig input_pHeap input_pSpatializer)
+  audio.miniaudio\ma_spatializer_init_preallocated(input_pConfig input_pHeap input_pSpatializer)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:52374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52374) · [LMX adapter: audio.lm2:43524](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-43524)
@@ -2350,12 +2350,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L49056)
+- [`audio.ma_spatializer_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L49056)
 
   **Форма вызова [`ma_spatializer_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L49056):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_process_pcm_frames(input_pSpatializer input_pListener input_pFramesOut input_pFramesIn input_frameCount)
+  audio.miniaudio\ma_spatializer_process_pcm_frames(input_pSpatializer input_pListener input_pFramesOut input_pFramesIn input_frameCount)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:52534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52534) · [LMX adapter: audio.lm2:49039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49039)
@@ -2368,12 +2368,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_set_attenuation_model`](../../docs/core_catalog/bindings/audio.lm2#L49008)
+- [`audio.ma_spatializer_set_attenuation_model`](../../docs/core_catalog/bindings/audio.lm2#L49008)
 
   **Форма вызова [`ma_spatializer_set_attenuation_model`](../../docs/core_catalog/bindings/audio.lm2#L49008):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_set_attenuation_model(input_pSpatializer input_attenuationModel)
+  audio.miniaudio\ma_spatializer_set_attenuation_model(input_pSpatializer input_attenuationModel)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:52876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52876) · [LMX adapter: audio.lm2:49001](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49001)
@@ -2386,12 +2386,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_set_cone`](../../docs/core_catalog/bindings/audio.lm2#L48873)
+- [`audio.ma_spatializer_set_cone`](../../docs/core_catalog/bindings/audio.lm2#L48873)
 
   **Форма вызова [`ma_spatializer_set_cone`](../../docs/core_catalog/bindings/audio.lm2#L48873):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_set_cone(input_pSpatializer input_innerAngleInRadians input_outerAngleInRadians input_outerGain)
+  audio.miniaudio\ma_spatializer_set_cone(input_pSpatializer input_innerAngleInRadians input_outerAngleInRadians input_outerGain)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:53002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-53002) · [LMX adapter: audio.lm2:48864](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48864)
@@ -2404,12 +2404,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_set_direction`](../../docs/core_catalog/bindings/audio.lm2#L48886)
+- [`audio.ma_spatializer_set_direction`](../../docs/core_catalog/bindings/audio.lm2#L48886)
 
   **Форма вызова [`ma_spatializer_set_direction`](../../docs/core_catalog/bindings/audio.lm2#L48886):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_set_direction(input_pSpatializer input_x input_y input_z)
+  audio.miniaudio\ma_spatializer_set_direction(input_pSpatializer input_x input_y input_z)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:53086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-53086) · [LMX adapter: audio.lm2:48877](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48877)
@@ -2422,12 +2422,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_set_directional_attenuation_factor`](../../docs/core_catalog/bindings/audio.lm2#L48780)
+- [`audio.ma_spatializer_set_directional_attenuation_factor`](../../docs/core_catalog/bindings/audio.lm2#L48780)
 
   **Форма вызова [`ma_spatializer_set_directional_attenuation_factor`](../../docs/core_catalog/bindings/audio.lm2#L48780):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_set_directional_attenuation_factor(input_pSpatializer input_directionalAttenuationFactor)
+  audio.miniaudio\ma_spatializer_set_directional_attenuation_factor(input_pSpatializer input_directionalAttenuationFactor)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:53050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-53050) · [LMX adapter: audio.lm2:48773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48773)
@@ -2440,12 +2440,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_set_doppler_factor`](../../docs/core_catalog/bindings/audio.lm2#L48791)
+- [`audio.ma_spatializer_set_doppler_factor`](../../docs/core_catalog/bindings/audio.lm2#L48791)
 
   **Форма вызова [`ma_spatializer_set_doppler_factor`](../../docs/core_catalog/bindings/audio.lm2#L48791):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_set_doppler_factor(input_pSpatializer input_dopplerFactor)
+  audio.miniaudio\ma_spatializer_set_doppler_factor(input_pSpatializer input_dopplerFactor)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:53032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-53032) · [LMX adapter: audio.lm2:48784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48784)
@@ -2458,12 +2458,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_set_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L48859)
+- [`audio.ma_spatializer_set_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L48859)
 
   **Форма вызова [`ma_spatializer_set_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L48859):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_set_master_volume(input_pSpatializer input_volume)
+  audio.miniaudio\ma_spatializer_set_master_volume(input_pSpatializer input_volume)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:52840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52840) · [LMX adapter: audio.lm2:48850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48850)
@@ -2476,12 +2476,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_set_max_distance`](../../docs/core_catalog/bindings/audio.lm2#L48802)
+- [`audio.ma_spatializer_set_max_distance`](../../docs/core_catalog/bindings/audio.lm2#L48802)
 
   **Форма вызова [`ma_spatializer_set_max_distance`](../../docs/core_catalog/bindings/audio.lm2#L48802):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_set_max_distance(input_pSpatializer input_maxDistance)
+  audio.miniaudio\ma_spatializer_set_max_distance(input_pSpatializer input_maxDistance)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:52984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52984) · [LMX adapter: audio.lm2:48795](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48795)
@@ -2494,12 +2494,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_set_max_gain`](../../docs/core_catalog/bindings/audio.lm2#L48813)
+- [`audio.ma_spatializer_set_max_gain`](../../docs/core_catalog/bindings/audio.lm2#L48813)
 
   **Форма вызова [`ma_spatializer_set_max_gain`](../../docs/core_catalog/bindings/audio.lm2#L48813):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_set_max_gain(input_pSpatializer input_maxGain)
+  audio.miniaudio\ma_spatializer_set_max_gain(input_pSpatializer input_maxGain)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:52948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52948) · [LMX adapter: audio.lm2:48806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48806)
@@ -2512,12 +2512,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_set_min_distance`](../../docs/core_catalog/bindings/audio.lm2#L48824)
+- [`audio.ma_spatializer_set_min_distance`](../../docs/core_catalog/bindings/audio.lm2#L48824)
 
   **Форма вызова [`ma_spatializer_set_min_distance`](../../docs/core_catalog/bindings/audio.lm2#L48824):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_set_min_distance(input_pSpatializer input_minDistance)
+  audio.miniaudio\ma_spatializer_set_min_distance(input_pSpatializer input_minDistance)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:52966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52966) · [LMX adapter: audio.lm2:48817](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48817)
@@ -2530,12 +2530,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_set_min_gain`](../../docs/core_catalog/bindings/audio.lm2#L48835)
+- [`audio.ma_spatializer_set_min_gain`](../../docs/core_catalog/bindings/audio.lm2#L48835)
 
   **Форма вызова [`ma_spatializer_set_min_gain`](../../docs/core_catalog/bindings/audio.lm2#L48835):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_set_min_gain(input_pSpatializer input_minGain)
+  audio.miniaudio\ma_spatializer_set_min_gain(input_pSpatializer input_minGain)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:52930](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52930) · [LMX adapter: audio.lm2:48828](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48828)
@@ -2548,12 +2548,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_set_position`](../../docs/core_catalog/bindings/audio.lm2#L48895)
+- [`audio.ma_spatializer_set_position`](../../docs/core_catalog/bindings/audio.lm2#L48895)
 
   **Форма вызова [`ma_spatializer_set_position`](../../docs/core_catalog/bindings/audio.lm2#L48895):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_set_position(input_pSpatializer input_x input_y input_z)
+  audio.miniaudio\ma_spatializer_set_position(input_pSpatializer input_x input_y input_z)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:53068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-53068) · [LMX adapter: audio.lm2:48877](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48877)
@@ -2566,12 +2566,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_set_positioning`](../../docs/core_catalog/bindings/audio.lm2#L49021)
+- [`audio.ma_spatializer_set_positioning`](../../docs/core_catalog/bindings/audio.lm2#L49021)
 
   **Форма вызова [`ma_spatializer_set_positioning`](../../docs/core_catalog/bindings/audio.lm2#L49021):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_set_positioning(input_pSpatializer input_positioning)
+  audio.miniaudio\ma_spatializer_set_positioning(input_pSpatializer input_positioning)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:52894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52894) · [LMX adapter: audio.lm2:49013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49013)
@@ -2584,12 +2584,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_set_rolloff`](../../docs/core_catalog/bindings/audio.lm2#L48846)
+- [`audio.ma_spatializer_set_rolloff`](../../docs/core_catalog/bindings/audio.lm2#L48846)
 
   **Форма вызова [`ma_spatializer_set_rolloff`](../../docs/core_catalog/bindings/audio.lm2#L48846):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_set_rolloff(input_pSpatializer input_rolloff)
+  audio.miniaudio\ma_spatializer_set_rolloff(input_pSpatializer input_rolloff)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:52912](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52912) · [LMX adapter: audio.lm2:48839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48839)
@@ -2602,12 +2602,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_set_velocity`](../../docs/core_catalog/bindings/audio.lm2#L48904)
+- [`audio.ma_spatializer_set_velocity`](../../docs/core_catalog/bindings/audio.lm2#L48904)
 
   **Форма вызова [`ma_spatializer_set_velocity`](../../docs/core_catalog/bindings/audio.lm2#L48904):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_set_velocity(input_pSpatializer input_x input_y input_z)
+  audio.miniaudio\ma_spatializer_set_velocity(input_pSpatializer input_x input_y input_z)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:53104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-53104) · [LMX adapter: audio.lm2:48877](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-48877)
@@ -2620,12 +2620,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_spatializer_uninit`](../../docs/core_catalog/bindings/audio.lm2#L49034)
+- [`audio.ma_spatializer_uninit`](../../docs/core_catalog/bindings/audio.lm2#L49034)
 
   **Форма вызова [`ma_spatializer_uninit`](../../docs/core_catalog/bindings/audio.lm2#L49034):**
 
   ```lm2
-  audio\miniaudio\ma_spatializer_uninit(input_pSpatializer input_pAllocationCallbacks)
+  audio.miniaudio\ma_spatializer_uninit(input_pSpatializer input_pAllocationCallbacks)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:52477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-52477) · [LMX adapter: audio.lm2:49026](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49026)

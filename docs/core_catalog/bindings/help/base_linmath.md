@@ -9,10 +9,10 @@ A destination is 3 units to the right and 4 units up. Store those coordinates in
 
 ```lm2
 RoundTrip:
-    const: displacement :math\linear\linmath\vec2
+    const: displacement :math.linear\linmath\vec2
     return: float
     run:
-        distance :float math\linear\linmath\vec2_len(displacement)
+        distance :float math.linear\linmath\vec2_len(displacement)
         return: distance * 2.0
 ```
 
@@ -60,7 +60,7 @@ static inline void mat4x4_add ( mat4x4 M , mat4x4 const a , mat4x4 const b )
 **Call shape [`mat4x4_add`](../math.lm2#L33277):**
 
 ```lm2
-math\linear\linmath\mat4x4_add(input_M input_a input_b)
+math.linear\linmath\mat4x4_add(input_M input_a input_b)
 ```
 
 **Implementation in header:** [linmath.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-140) · [LMX adapter: math.lm2:33270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33270)
@@ -92,7 +92,7 @@ static inline void mat4x4_arcball ( mat4x4 R , mat4x4 const M , vec2 const _a , 
 **Call shape [`mat4x4_arcball`](../math.lm2#L33320):**
 
 ```lm2
-math\linear\linmath\mat4x4_arcball(input_R input_M input__a input__b input_s)
+math.linear\linmath\mat4x4_arcball(input_R input_M input__a input__b input_s)
 ```
 
 **Implementation in header:** [linmath.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-576) · [LMX adapter: math.lm2:33309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33309)
@@ -122,7 +122,7 @@ static inline void mat4x4_col ( vec4 r , mat4x4 const M , int i )
 **Call shape [`mat4x4_col`](../math.lm2#L33581):**
 
 ```lm2
-math\linear\linmath\mat4x4_col(input_r input_M input_i)
+math.linear\linmath\mat4x4_col(input_r input_M input_i)
 ```
 
 **Implementation in header:** [linmath.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-125) · [LMX adapter: math.lm2:33573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33573)
@@ -151,7 +151,7 @@ static inline void mat4x4_dup ( mat4x4 M , mat4x4 const N )
 **Call shape [`mat4x4_dup`](../math.lm2#L33169):**
 
 ```lm2
-math\linear\linmath\mat4x4_dup(input_M input_N)
+math.linear\linmath\mat4x4_dup(input_M input_N)
 ```
 
 **Implementation in header:** [linmath.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-113) · [LMX adapter: math.lm2:33163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33163)
@@ -180,7 +180,7 @@ static inline void mat4x4_from_quat ( mat4x4 M , quat const q )
 **Call shape [`mat4x4_from_quat`](../math.lm2#L33331):**
 
 ```lm2
-math\linear\linmath\mat4x4_from_quat(input_M input_q)
+math.linear\linmath\mat4x4_from_quat(input_M input_q)
 ```
 
 **Implementation in header:** [linmath.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-502) · [LMX adapter: math.lm2:33325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33325)
@@ -210,7 +210,7 @@ static inline void mat4x4_from_vec3_mul_outer ( mat4x4 M , vec3 const a , vec3 c
 **Call shape [`mat4x4_from_vec3_mul_outer`](../math.lm2#L33343):**
 
 ```lm2
-math\linear\linmath\mat4x4_from_vec3_mul_outer(input_M input_a input_b)
+math.linear\linmath\mat4x4_from_vec3_mul_outer(input_M input_a input_b)
 ```
 
 **Implementation in header:** [linmath.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-202) · [LMX adapter: math.lm2:33336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33336)
@@ -244,7 +244,7 @@ static inline void mat4x4_frustum ( mat4x4 M , float l , float r , float b , flo
 **Call shape [`mat4x4_frustum`](../math.lm2#L33147):**
 
 ```lm2
-math\linear\linmath\mat4x4_frustum(input_M input_l input_r input_b input_t input_n input_f)
+math.linear\linmath\mat4x4_frustum(input_M input_l input_r input_b input_t input_n input_f)
 ```
 
 **Implementation in header:** [linmath.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-342) · [LMX adapter: math.lm2:33136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33136)
@@ -272,7 +272,7 @@ static inline void mat4x4_identity ( mat4x4 M )
 **Call shape [`mat4x4_identity`](../math.lm2#L33091):**
 
 ```lm2
-math\linear\linmath\mat4x4_identity(input_M)
+math.linear\linmath\mat4x4_identity(input_M)
 ```
 
 **Implementation in header:** [linmath.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-106) · [LMX adapter: math.lm2:33087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33087)
@@ -301,7 +301,7 @@ static inline void mat4x4_invert ( mat4x4 T , mat4x4 const M )
 **Call shape [`mat4x4_invert`](../math.lm2#L33195):**
 
 ```lm2
-math\linear\linmath\mat4x4_invert(input_T input_M)
+math.linear\linmath\mat4x4_invert(input_T input_M)
 ```
 
 **Implementation in header:** [linmath.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-278) · [LMX adapter: math.lm2:33189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33189)
@@ -322,22 +322,22 @@ include: "../bindings/math.lm2"
 LinmathTransformRoundtrip:
     return: int
     run:
-        math\linear\linmath\mat4x4: transform inverse
-        math\linear\linmath\vec4:
+        math.linear\linmath\mat4x4: transform inverse
+        math.linear\linmath\vec4:
             local := [1.0, 2.0, 3.0, 1.0]
             world := [0.0, 0.0, 0.0, 0.0]
             restored := [0.0, 0.0, 0.0, 0.0]
-        math\linear\mat4x4_translate(transform, 10.0, -2.0, 5.0)
-        math\linear\mat4x4_mul_vec4(world transform local)
-        math\linear\mat4x4_invert(inverse transform)
-        math\linear\mat4x4_mul_vec4(restored inverse world)
+        math.linear\mat4x4_translate(transform, 10.0, -2.0, 5.0)
+        math.linear\mat4x4_mul_vec4(world transform local)
+        math.linear\mat4x4_invert(inverse transform)
+        math.linear\mat4x4_mul_vec4(restored inverse world)
         Standard\assert(world[0] = 11.0)
         Standard\assert(world[1] = 0.0)
         Standard\assert(world[2] = 8.0)
         Standard\assert(world[3] = 1.0)
         i :int 0
         while: i < 4
-            Standard\assert(math\fabs(restored[i] - local[i]) < 1e-6)
+            Standard\assert(math.fabs(restored[i] - local[i]) < 1e-6)
             i := i + 1
         Standard\puts("world = (11, 0, 8); local point restored")
         return: 0
@@ -369,7 +369,7 @@ static inline void mat4x4_look_at ( mat4x4 m , vec3 const eye , vec3 const cente
 **Call shape [`mat4x4_look_at`](../math.lm2#L33356):**
 
 ```lm2
-math\linear\linmath\mat4x4_look_at(input_m input_eye input_center input_up)
+math.linear\linmath\mat4x4_look_at(input_m input_eye input_center input_up)
 ```
 
 **Implementation in header:** [linmath.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-400) · [LMX adapter: math.lm2:33348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33348)
@@ -399,7 +399,7 @@ static inline void mat4x4_mul ( mat4x4 M , mat4x4 const a , mat4x4 const b )
 **Call shape [`mat4x4_mul`](../math.lm2#L33284):**
 
 ```lm2
-math\linear\linmath\mat4x4_mul(input_M input_a input_b)
+math.linear\linmath\mat4x4_mul(input_M input_a input_b)
 ```
 
 **Implementation in header:** [linmath.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-165) · [LMX adapter: math.lm2:33270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33270)
@@ -429,7 +429,7 @@ static inline void mat4x4_mul_vec4 ( vec4 r , mat4x4 const M , vec4 const v )
 **Call shape [`mat4x4_mul_vec4`](../math.lm2#L33601):**
 
 ```lm2
-math\linear\linmath\mat4x4_mul_vec4(input_r input_M input_v)
+math.linear\linmath\mat4x4_mul_vec4(input_r input_M input_v)
 ```
 
 **Implementation in header:** [linmath.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-176) · [LMX adapter: math.lm2:33593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33593)
@@ -463,7 +463,7 @@ static inline void mat4x4_ortho ( mat4x4 M , float l , float r , float b , float
 **Call shape [`mat4x4_ortho`](../math.lm2#L33158):**
 
 ```lm2
-math\linear\linmath\mat4x4_ortho(input_M input_l input_r input_b input_t input_n input_f)
+math.linear\linmath\mat4x4_ortho(input_M input_l input_r input_b input_t input_n input_f)
 ```
 
 **Implementation in header:** [linmath.h:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-358) · [LMX adapter: math.lm2:33136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33136)
@@ -492,7 +492,7 @@ static inline void mat4x4_orthonormalize ( mat4x4 R , mat4x4 const M )
 **Call shape [`mat4x4_orthonormalize`](../math.lm2#L33185):**
 
 ```lm2
-math\linear\linmath\mat4x4_orthonormalize(input_R input_M)
+math.linear\linmath\mat4x4_orthonormalize(input_R input_M)
 ```
 
 **Implementation in header:** [linmath.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-319) · [LMX adapter: math.lm2:33179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33179)
@@ -524,7 +524,7 @@ static inline void mat4x4_perspective ( mat4x4 m , float y_fov , float aspect , 
 **Call shape [`mat4x4_perspective`](../math.lm2#L33131):**
 
 ```lm2
-math\linear\linmath\mat4x4_perspective(input_m input_y_fov input_aspect input_n input_f)
+math.linear\linmath\mat4x4_perspective(input_m input_y_fov input_aspect input_n input_f)
 ```
 
 **Implementation in header:** [linmath.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-374) · [LMX adapter: math.lm2:33121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33121)
@@ -557,7 +557,7 @@ static inline void mat4x4_rotate ( mat4x4 R , mat4x4 const M , float x , float y
 **Call shape [`mat4x4_rotate`](../math.lm2#L33265):**
 
 ```lm2
-math\linear\linmath\mat4x4_rotate(input_R input_M input_x input_y input_z input_angle)
+math.linear\linmath\mat4x4_rotate(input_R input_M input_x input_y input_z input_angle)
 ```
 
 **Implementation in header:** [linmath.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-208) · [LMX adapter: math.lm2:33254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33254)
@@ -587,7 +587,7 @@ static inline void mat4x4_rotate_X ( mat4x4 Q , mat4x4 const M , float angle )
 **Call shape [`mat4x4_rotate_X`](../math.lm2#L33220):**
 
 ```lm2
-math\linear\linmath\mat4x4_rotate_X(input_Q input_M input_angle)
+math.linear\linmath\mat4x4_rotate_X(input_Q input_M input_angle)
 ```
 
 **Implementation in header:** [linmath.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-242) · [LMX adapter: math.lm2:33212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33212)
@@ -617,7 +617,7 @@ static inline void mat4x4_rotate_Y ( mat4x4 Q , mat4x4 const M , float angle )
 **Call shape [`mat4x4_rotate_Y`](../math.lm2#L33227):**
 
 ```lm2
-math\linear\linmath\mat4x4_rotate_Y(input_Q input_M input_angle)
+math.linear\linmath\mat4x4_rotate_Y(input_Q input_M input_angle)
 ```
 
 **Implementation in header:** [linmath.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-254) · [LMX adapter: math.lm2:33212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33212)
@@ -647,7 +647,7 @@ static inline void mat4x4_rotate_Z ( mat4x4 Q , mat4x4 const M , float angle )
 **Call shape [`mat4x4_rotate_Z`](../math.lm2#L33234):**
 
 ```lm2
-math\linear\linmath\mat4x4_rotate_Z(input_Q input_M input_angle)
+math.linear\linmath\mat4x4_rotate_Z(input_Q input_M input_angle)
 ```
 
 **Implementation in header:** [linmath.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-266) · [LMX adapter: math.lm2:33212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33212)
@@ -677,7 +677,7 @@ static inline void mat4x4_row ( vec4 r , mat4x4 const M , int i )
 **Call shape [`mat4x4_row`](../math.lm2#L33588):**
 
 ```lm2
-math\linear\linmath\mat4x4_row(input_r input_M input_i)
+math.linear\linmath\mat4x4_row(input_r input_M input_i)
 ```
 
 **Implementation in header:** [linmath.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-119) · [LMX adapter: math.lm2:33573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33573)
@@ -707,7 +707,7 @@ static inline void mat4x4_scale ( mat4x4 M , mat4x4 const a , float k )
 **Call shape [`mat4x4_scale`](../math.lm2#L33208):**
 
 ```lm2
-math\linear\linmath\mat4x4_scale(input_M input_a input_k)
+math.linear\linmath\mat4x4_scale(input_M input_a input_k)
 ```
 
 **Implementation in header:** [linmath.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-152) · [LMX adapter: math.lm2:33200](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33200)
@@ -739,7 +739,7 @@ static inline void mat4x4_scale_aniso ( mat4x4 M , mat4x4 const a , float x , fl
 **Call shape [`mat4x4_scale_aniso`](../math.lm2#L33249):**
 
 ```lm2
-math\linear\linmath\mat4x4_scale_aniso(input_M input_a input_x input_y input_z)
+math.linear\linmath\mat4x4_scale_aniso(input_M input_a input_x input_y input_z)
 ```
 
 **Implementation in header:** [linmath.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-158) · [LMX adapter: math.lm2:33239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33239)
@@ -769,7 +769,7 @@ static inline void mat4x4_sub ( mat4x4 M , mat4x4 const a , mat4x4 const b )
 **Call shape [`mat4x4_sub`](../math.lm2#L33291):**
 
 ```lm2
-math\linear\linmath\mat4x4_sub(input_M input_a input_b)
+math.linear\linmath\mat4x4_sub(input_M input_a input_b)
 ```
 
 **Implementation in header:** [linmath.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-146) · [LMX adapter: math.lm2:33270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33270)
@@ -800,7 +800,7 @@ static inline void mat4x4_translate ( mat4x4 T , float x , float y , float z )
 **Call shape [`mat4x4_translate`](../math.lm2#L33116):**
 
 ```lm2
-math\linear\linmath\mat4x4_translate(input_T input_x input_y input_z)
+math.linear\linmath\mat4x4_translate(input_T input_x input_y input_z)
 ```
 
 **Implementation in header:** [linmath.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-185) · [LMX adapter: math.lm2:33108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33108)
@@ -831,7 +831,7 @@ static inline void mat4x4_translate_in_place ( mat4x4 M , float x , float y , fl
 **Call shape [`mat4x4_translate_in_place`](../math.lm2#L33104):**
 
 ```lm2
-math\linear\linmath\mat4x4_translate_in_place(input_M input_x input_y input_z)
+math.linear\linmath\mat4x4_translate_in_place(input_M input_x input_y input_z)
 ```
 
 **Implementation in header:** [linmath.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-192) · [LMX adapter: math.lm2:33096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33096)
@@ -860,7 +860,7 @@ static inline void mat4x4_transpose ( mat4x4 M , mat4x4 const N )
 **Call shape [`mat4x4_transpose`](../math.lm2#L33175):**
 
 ```lm2
-math\linear\linmath\mat4x4_transpose(input_M input_N)
+math.linear\linmath\mat4x4_transpose(input_M input_N)
 ```
 
 **Implementation in header:** [linmath.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-131) · [LMX adapter: math.lm2:33163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33163)
@@ -890,7 +890,7 @@ static inline void mat4x4o_mul_quat ( mat4x4 R , mat4x4 const M , quat const q )
 **Call shape [`mat4x4o_mul_quat`](../math.lm2#L33304):**
 
 ```lm2
-math\linear\linmath\mat4x4o_mul_quat(input_R input_M input_q)
+math.linear\linmath\mat4x4o_mul_quat(input_R input_M input_q)
 ```
 
 **Implementation in header:** [linmath.h:532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-532) · [LMX adapter: math.lm2:33296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33296)
@@ -919,7 +919,7 @@ static inline void quat_conj ( quat r , quat const q )
 **Call shape [`quat_conj`](../math.lm2#L33391):**
 
 ```lm2
-math\linear\linmath\quat_conj(input_r input_q)
+math.linear\linmath\quat_conj(input_r input_q)
 ```
 
 **Implementation in header:** [linmath.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-467) · [LMX adapter: math.lm2:33385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33385)
@@ -948,7 +948,7 @@ static inline void quat_from_mat4x4 ( quat q , mat4x4 const M )
 **Call shape [`quat_from_mat4x4`](../math.lm2#L33380):**
 
 ```lm2
-math\linear\linmath\quat_from_mat4x4(input_q input_M)
+math.linear\linmath\quat_from_mat4x4(input_q input_M)
 ```
 
 **Implementation in header:** [linmath.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-546) · [LMX adapter: math.lm2:33374](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33374)
@@ -976,7 +976,7 @@ static inline void quat_identity ( quat q )
 **Call shape [`quat_identity`](../math.lm2#L33695):**
 
 ```lm2
-math\linear\linmath\quat_identity(input_q)
+math.linear\linmath\quat_identity(input_q)
 ```
 
 **Implementation in header:** [linmath.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-449) · [LMX adapter: math.lm2:33691](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33691)
@@ -1006,7 +1006,7 @@ static inline void quat_mul ( quat r , quat const p , quat const q )
 **Call shape [`quat_mul`](../math.lm2#L33403):**
 
 ```lm2
-math\linear\linmath\quat_mul(input_r input_p input_q)
+math.linear\linmath\quat_mul(input_r input_p input_q)
 ```
 
 **Implementation in header:** [linmath.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-454) · [LMX adapter: math.lm2:33396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33396)
@@ -1036,7 +1036,7 @@ static inline void quat_mul_vec3 ( vec3 r , quat const q , vec3 const v )
 **Call shape [`quat_mul_vec3`](../math.lm2#L33483):**
 
 ```lm2
-math\linear\linmath\quat_mul_vec3(input_r input_q input_v)
+math.linear\linmath\quat_mul_vec3(input_r input_q input_v)
 ```
 
 **Implementation in header:** [linmath.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-482) · [LMX adapter: math.lm2:33475](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33475)
@@ -1066,7 +1066,7 @@ static inline void quat_rotate ( quat r , float angle , vec3 const axis )
 **Call shape [`quat_rotate`](../math.lm2#L33369):**
 
 ```lm2
-math\linear\linmath\quat_rotate(input_r input_angle input_axis)
+math.linear\linmath\quat_rotate(input_r input_angle input_axis)
 ```
 
 **Implementation in header:** [linmath.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-474) · [LMX adapter: math.lm2:33361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33361)
@@ -1087,16 +1087,16 @@ include: "../bindings/math.lm2"
 LinmathQuaternionTurn:
     return: int
     run:
-        math\linear\linmath\vec3:
+        math.linear\linmath\vec3:
             axis := [0.0, 0.0, 1.0]
             direction := [1.0, 0.0, 0.0]
             turned := [0.0, 0.0, 0.0]
-        rotation :math\linear\linmath\quat [0.0, 0.0, 0.0, 1.0]
-        math\linear\linmath\quat_rotate(rotation 1.5707963267948966 axis)
-        math\linear\quat_mul_vec3(turned rotation direction)
-        Standard\assert(math\fabs(turned[0]) < 1e-6)
-        Standard\assert(math\fabs(turned[1] - 1.0) < 1e-6)
-        Standard\assert(math\fabs(turned[2]) < 1e-6)
+        rotation :math.linear\linmath\quat [0.0, 0.0, 0.0, 1.0]
+        math.linear\linmath\quat_rotate(rotation 1.5707963267948966 axis)
+        math.linear\quat_mul_vec3(turned rotation direction)
+        Standard\assert(math.fabs(turned[0]) < 1e-6)
+        Standard\assert(math.fabs(turned[1] - 1.0) < 1e-6)
+        Standard\assert(math.fabs(turned[2]) < 1e-6)
         Standard\puts("turned direction = (0, 1, 0)")
         return: 0
 ```
@@ -1126,7 +1126,7 @@ static inline void vec2_add ( vec2 r , vec2 const a , vec2 const b )
 **Call shape [`vec2_add`](../math.lm2#L33449):**
 
 ```lm2
-math\linear\linmath\vec2_add(input_r input_a input_b)
+math.linear\linmath\vec2_add(input_r input_a input_b)
 ```
 
 **Implementation in header:** [linmath.h:70 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-70) · [LMX adapter: math.lm2:33442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33442) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33442)
@@ -1155,7 +1155,7 @@ static inline void vec2_dup ( vec2 r , vec2 const src )
 **Call shape [`vec2_dup`](../math.lm2#L33414):**
 
 ```lm2
-math\linear\linmath\vec2_dup(input_r input_src)
+math.linear\linmath\vec2_dup(input_r input_src)
 ```
 
 **Implementation in header:** [linmath.h:70 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-70) · [LMX adapter: math.lm2:33408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33408) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33408)
@@ -1185,7 +1185,7 @@ static inline float vec2_len ( vec2 const v )
 **Call shape [`vec2_len`](../math.lm2#L33715):**
 
 ```lm2
-math\linear\linmath\vec2_len(input_v)
+math.linear\linmath\vec2_len(input_v)
 ```
 
 **Implementation in header:** [linmath.h:70 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-70) · [LMX adapter: math.lm2:33710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33710) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33710)
@@ -1215,7 +1215,7 @@ static inline void vec2_max ( vec2 r , vec2 const a , vec2 const b )
 **Call shape [`vec2_max`](../math.lm2#L33456):**
 
 ```lm2
-math\linear\linmath\vec2_max(input_r input_a input_b)
+math.linear\linmath\vec2_max(input_r input_a input_b)
 ```
 
 **Implementation in header:** [linmath.h:70 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-70) · [LMX adapter: math.lm2:33442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33442) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33442)
@@ -1245,7 +1245,7 @@ static inline void vec2_min ( vec2 r , vec2 const a , vec2 const b )
 **Call shape [`vec2_min`](../math.lm2#L33463):**
 
 ```lm2
-math\linear\linmath\vec2_min(input_r input_a input_b)
+math.linear\linmath\vec2_min(input_r input_a input_b)
 ```
 
 **Implementation in header:** [linmath.h:70 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-70) · [LMX adapter: math.lm2:33442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33442) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33442)
@@ -1276,7 +1276,7 @@ static inline float vec2_mul_inner ( vec2 const a , vec2 const b )
 **Call shape [`vec2_mul_inner`](../math.lm2#L33706):**
 
 ```lm2
-math\linear\linmath\vec2_mul_inner(input_a input_b)
+math.linear\linmath\vec2_mul_inner(input_a input_b)
 ```
 
 <a id="worked-capi_bef171615258660d"></a>
@@ -1285,7 +1285,7 @@ math\linear\linmath\vec2_mul_inner(input_a input_b)
 The motion step is (−3, 2) and the east unit vector is (1, 0). Find the eastward component.
 
 ```lm2
-along :float math\linear\linmath\vec2_mul_inner(step east)
+along :float math.linear\linmath\vec2_mul_inner(step east)
 westward :int (along < 0.0)
 ```
 
@@ -1317,7 +1317,7 @@ static inline void vec2_norm ( vec2 r , vec2 const v )
 **Call shape [`vec2_norm`](../math.lm2#L33424):**
 
 ```lm2
-math\linear\linmath\vec2_norm(input_r input_v)
+math.linear\linmath\vec2_norm(input_r input_v)
 ```
 
 **Implementation in header:** [linmath.h:70 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-70) · [LMX adapter: math.lm2:33418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33418) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33418)
@@ -1347,7 +1347,7 @@ static inline void vec2_scale ( vec2 r , vec2 const v , float const s )
 **Call shape [`vec2_scale`](../math.lm2#L33437):**
 
 ```lm2
-math\linear\linmath\vec2_scale(input_r input_v input_s)
+math.linear\linmath\vec2_scale(input_r input_v input_s)
 ```
 
 **Implementation in header:** [linmath.h:70 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-70) · [LMX adapter: math.lm2:33429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33429) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33429)
@@ -1377,7 +1377,7 @@ static inline void vec2_sub ( vec2 r , vec2 const a , vec2 const b )
 **Call shape [`vec2_sub`](../math.lm2#L33470):**
 
 ```lm2
-math\linear\linmath\vec2_sub(input_r input_a input_b)
+math.linear\linmath\vec2_sub(input_r input_a input_b)
 ```
 
 **Implementation in header:** [linmath.h:70 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-70) · [LMX adapter: math.lm2:33442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33442) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33442)
@@ -1407,7 +1407,7 @@ static inline void vec3_add ( vec3 r , vec3 const a , vec3 const b )
 **Call shape [`vec3_add`](../math.lm2#L33529):**
 
 ```lm2
-math\linear\linmath\vec3_add(input_r input_a input_b)
+math.linear\linmath\vec3_add(input_r input_a input_b)
 ```
 
 **Implementation in header:** [linmath.h:71 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-71) · [LMX adapter: math.lm2:33522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33522) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33522)
@@ -1436,7 +1436,7 @@ static inline void vec3_dup ( vec3 r , vec3 const src )
 **Call shape [`vec3_dup`](../math.lm2#L33494):**
 
 ```lm2
-math\linear\linmath\vec3_dup(input_r input_src)
+math.linear\linmath\vec3_dup(input_r input_src)
 ```
 
 **Implementation in header:** [linmath.h:71 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-71) · [LMX adapter: math.lm2:33488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33488) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33488)
@@ -1466,7 +1466,7 @@ static inline float vec3_len ( vec3 const v )
 **Call shape [`vec3_len`](../math.lm2#L33735):**
 
 ```lm2
-math\linear\linmath\vec3_len(input_v)
+math.linear\linmath\vec3_len(input_v)
 ```
 
 <a id="worked-capi_42d5cad74d4b3777"></a>
@@ -1475,7 +1475,7 @@ math\linear\linmath\vec3_len(input_v)
 In two seconds an object moves 2, 3 and 6 metres along the three axes. The vector shift stores those components.
 
 ```lm2
-float: metres := math\linear\linmath\vec3_len(shift), speed := metres / 2.0
+float: metres := math.linear\linmath\vec3_len(shift), speed := metres / 2.0
 ```
 
 The displacement is seven metres. Straight-line motion gives an average speed of 3.5 m/s.
@@ -1507,7 +1507,7 @@ static inline void vec3_max ( vec3 r , vec3 const a , vec3 const b )
 **Call shape [`vec3_max`](../math.lm2#L33536):**
 
 ```lm2
-math\linear\linmath\vec3_max(input_r input_a input_b)
+math.linear\linmath\vec3_max(input_r input_a input_b)
 ```
 
 **Implementation in header:** [linmath.h:71 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-71) · [LMX adapter: math.lm2:33522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33522) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33522)
@@ -1537,7 +1537,7 @@ static inline void vec3_min ( vec3 r , vec3 const a , vec3 const b )
 **Call shape [`vec3_min`](../math.lm2#L33543):**
 
 ```lm2
-math\linear\linmath\vec3_min(input_r input_a input_b)
+math.linear\linmath\vec3_min(input_r input_a input_b)
 ```
 
 **Implementation in header:** [linmath.h:71 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-71) · [LMX adapter: math.lm2:33522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33522) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33522)
@@ -1567,7 +1567,7 @@ static inline void vec3_mul_cross ( vec3 r , vec3 const a , vec3 const b )
 **Call shape [`vec3_mul_cross`](../math.lm2#L33550):**
 
 ```lm2
-math\linear\linmath\vec3_mul_cross(input_r input_a input_b)
+math.linear\linmath\vec3_mul_cross(input_r input_a input_b)
 ```
 
 **Implementation in header:** [linmath.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-74) · [LMX adapter: math.lm2:33522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33522)
@@ -1588,7 +1588,7 @@ include: "../bindings/math.lm2"
 LinmathTriangleNormal:
     return: int
     run:
-        math\linear\linmath\vec3:
+        math.linear\linmath\vec3:
             a := [0.0, 0.0, 0.0]
             b := [3.0, 0.0, 0.0]
             c := [0.0, 4.0, 0.0]
@@ -1596,12 +1596,12 @@ LinmathTriangleNormal:
             ac := [0.0, 0.0, 0.0]
             cross := [0.0, 0.0, 0.0]
             normal := [0.0, 0.0, 0.0]
-        math\linear\linmath\vec3_sub(ab b a)
-        math\linear\linmath\vec3_sub(ac c a)
-        math\linear\vec3_mul_cross(cross ab ac)
-        area :float (0.5 * math\linear\vec3_len(cross))
+        math.linear\linmath\vec3_sub(ab b a)
+        math.linear\linmath\vec3_sub(ac c a)
+        math.linear\vec3_mul_cross(cross ab ac)
+        area :float (0.5 * math.linear\vec3_len(cross))
         Standard\assert(area > 0.0)
-        math\linear\linmath\vec3_norm(normal cross)
+        math.linear\linmath\vec3_norm(normal cross)
         Standard\assert(area = 6.0)
         Standard\assert(normal[0] = 0.0)
         Standard\assert(normal[1] = 0.0)
@@ -1636,7 +1636,7 @@ static inline float vec3_mul_inner ( vec3 const a , vec3 const b )
 **Call shape [`vec3_mul_inner`](../math.lm2#L33726):**
 
 ```lm2
-math\linear\linmath\vec3_mul_inner(input_a input_b)
+math.linear\linmath\vec3_mul_inner(input_a input_b)
 ```
 
 **Implementation in header:** [linmath.h:71 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-71) · [LMX adapter: math.lm2:33720](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33720) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33720](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33720)
@@ -1665,7 +1665,7 @@ static inline void vec3_norm ( vec3 r , vec3 const v )
 **Call shape [`vec3_norm`](../math.lm2#L33504):**
 
 ```lm2
-math\linear\linmath\vec3_norm(input_r input_v)
+math.linear\linmath\vec3_norm(input_r input_v)
 ```
 
 **Implementation in header:** [linmath.h:71 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-71) · [LMX adapter: math.lm2:33498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33498) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33498)
@@ -1686,21 +1686,21 @@ include: "../bindings/math.lm2"
 LinmathUnitDirection:
     return: int
     run:
-        math\linear\linmath\vec3:
+        math.linear\linmath\vec3:
             start := [1.0, 2.0, 3.0]
             target := [4.0, 6.0, 3.0]
             difference := [0.0, 0.0, 0.0]
             direction := [0.0, 0.0, 0.0]
             step := [0.0, 0.0, 0.0]
-        math\linear\linmath\vec3_sub(difference target start)
-        distance :float math\linear\vec3_len(difference)
+        math.linear\linmath\vec3_sub(difference target start)
+        distance :float math.linear\vec3_len(difference)
         Standard\assert(distance > 0.0)
-        math\linear\linmath\vec3_norm(direction difference)
-        math\linear\linmath\vec3_scale(step direction 2.0)
-        Standard\assert(math\fabs(distance - 5.0) < 1e-6)
-        Standard\assert(math\fabs(math\linear\vec3_len(direction) - 1.0) < 1e-6)
-        Standard\assert(math\fabs(step[0] - 1.2) < 1e-6)
-        Standard\assert(math\fabs(step[1] - 1.6) < 1e-6)
+        math.linear\linmath\vec3_norm(direction difference)
+        math.linear\linmath\vec3_scale(step direction 2.0)
+        Standard\assert(math.fabs(distance - 5.0) < 1e-6)
+        Standard\assert(math.fabs(math.linear\vec3_len(direction) - 1.0) < 1e-6)
+        Standard\assert(math.fabs(step[0] - 1.2) < 1e-6)
+        Standard\assert(math.fabs(step[1] - 1.6) < 1e-6)
         Standard\puts("distance = 5; step = (1.2, 1.6, 0)")
         return: 0
 ```
@@ -1730,7 +1730,7 @@ static inline void vec3_reflect ( vec3 r , vec3 const v , vec3 const n )
 **Call shape [`vec3_reflect`](../math.lm2#L33568):**
 
 ```lm2
-math\linear\linmath\vec3_reflect(input_r input_v input_n)
+math.linear\linmath\vec3_reflect(input_r input_v input_n)
 ```
 
 **Implementation in header:** [linmath.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-81) · [LMX adapter: math.lm2:33561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33561)
@@ -1751,15 +1751,15 @@ include: "../bindings/math.lm2"
 LinmathReflection:
     return: int
     run:
-        math\linear\linmath\vec3:
+        math.linear\linmath\vec3:
             incoming := [3.0, -4.0, 0.0]
             normal := [0.0, 1.0, 0.0]
             reflected := [0.0, 0.0, 0.0]
-        math\linear\linmath\vec3_reflect(reflected incoming normal)
+        math.linear\linmath\vec3_reflect(reflected incoming normal)
         Standard\assert(reflected[0] = 3.0)
         Standard\assert(reflected[1] = 4.0)
         Standard\assert(reflected[2] = 0.0)
-        Standard\assert(math\linear\vec3_len(reflected) = math\linear\vec3_len(incoming))
+        Standard\assert(math.linear\vec3_len(reflected) = math.linear\vec3_len(incoming))
         Standard\puts("reflected velocity = (3, 4, 0); speed = 5")
         return: 0
 ```
@@ -1789,7 +1789,7 @@ static inline void vec3_scale ( vec3 r , vec3 const v , float const s )
 **Call shape [`vec3_scale`](../math.lm2#L33517):**
 
 ```lm2
-math\linear\linmath\vec3_scale(input_r input_v input_s)
+math.linear\linmath\vec3_scale(input_r input_v input_s)
 ```
 
 **Implementation in header:** [linmath.h:71 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-71) · [LMX adapter: math.lm2:33509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33509) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33509)
@@ -1819,7 +1819,7 @@ static inline void vec3_sub ( vec3 r , vec3 const a , vec3 const b )
 **Call shape [`vec3_sub`](../math.lm2#L33557):**
 
 ```lm2
-math\linear\linmath\vec3_sub(input_r input_a input_b)
+math.linear\linmath\vec3_sub(input_r input_a input_b)
 ```
 
 **Implementation in header:** [linmath.h:71 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-71) · [LMX adapter: math.lm2:33522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33522) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33522)
@@ -1849,7 +1849,7 @@ static inline void vec4_add ( vec4 r , vec4 const a , vec4 const b )
 **Call shape [`vec4_add`](../math.lm2#L33647):**
 
 ```lm2
-math\linear\linmath\vec4_add(input_r input_a input_b)
+math.linear\linmath\vec4_add(input_r input_a input_b)
 ```
 
 **Implementation in header:** [linmath.h:72 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-72) · [LMX adapter: math.lm2:33640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33640) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33640)
@@ -1878,7 +1878,7 @@ static inline void vec4_dup ( vec4 r , vec4 const src )
 **Call shape [`vec4_dup`](../math.lm2#L33612):**
 
 ```lm2
-math\linear\linmath\vec4_dup(input_r input_src)
+math.linear\linmath\vec4_dup(input_r input_src)
 ```
 
 **Implementation in header:** [linmath.h:72 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-72) · [LMX adapter: math.lm2:33606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33606) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33606)
@@ -1908,7 +1908,7 @@ static inline float vec4_len ( vec4 const v )
 **Call shape [`vec4_len`](../math.lm2#L33755):**
 
 ```lm2
-math\linear\linmath\vec4_len(input_v)
+math.linear\linmath\vec4_len(input_v)
 ```
 
 <a id="worked-capi_fb32102f2f826c46"></a>
@@ -1917,7 +1917,7 @@ math\linear\linmath\vec4_len(input_v)
 Measure how far the result of `vec4_len` lies from `reference`.
 
 ```lm2
-float: observed := math\linear\linmath\vec4_len(v), difference := observed - reference
+float: observed := math.linear\linmath\vec4_len(v), difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -1949,7 +1949,7 @@ static inline void vec4_max ( vec4 r , vec4 const a , vec4 const b )
 **Call shape [`vec4_max`](../math.lm2#L33654):**
 
 ```lm2
-math\linear\linmath\vec4_max(input_r input_a input_b)
+math.linear\linmath\vec4_max(input_r input_a input_b)
 ```
 
 **Implementation in header:** [linmath.h:72 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-72) · [LMX adapter: math.lm2:33640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33640) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33640)
@@ -1979,7 +1979,7 @@ static inline void vec4_min ( vec4 r , vec4 const a , vec4 const b )
 **Call shape [`vec4_min`](../math.lm2#L33661):**
 
 ```lm2
-math\linear\linmath\vec4_min(input_r input_a input_b)
+math.linear\linmath\vec4_min(input_r input_a input_b)
 ```
 
 **Implementation in header:** [linmath.h:72 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-72) · [LMX adapter: math.lm2:33640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33640) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33640)
@@ -2009,7 +2009,7 @@ static inline void vec4_mul_cross ( vec4 r , vec4 const a , vec4 const b )
 **Call shape [`vec4_mul_cross`](../math.lm2#L33668):**
 
 ```lm2
-math\linear\linmath\vec4_mul_cross(input_r input_a input_b)
+math.linear\linmath\vec4_mul_cross(input_r input_a input_b)
 ```
 
 **Implementation in header:** [linmath.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-89) · [LMX adapter: math.lm2:33640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33640)
@@ -2040,7 +2040,7 @@ static inline float vec4_mul_inner ( vec4 const a , vec4 const b )
 **Call shape [`vec4_mul_inner`](../math.lm2#L33746):**
 
 ```lm2
-math\linear\linmath\vec4_mul_inner(input_a input_b)
+math.linear\linmath\vec4_mul_inner(input_a input_b)
 ```
 
 **Implementation in header:** [linmath.h:72 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-72) · [LMX adapter: math.lm2:33740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33740) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33740)
@@ -2069,7 +2069,7 @@ static inline void vec4_norm ( vec4 r , vec4 const v )
 **Call shape [`vec4_norm`](../math.lm2#L33622):**
 
 ```lm2
-math\linear\linmath\vec4_norm(input_r input_v)
+math.linear\linmath\vec4_norm(input_r input_v)
 ```
 
 **Implementation in header:** [linmath.h:72 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-72) · [LMX adapter: math.lm2:33616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33616) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33616)
@@ -2099,7 +2099,7 @@ static inline void vec4_reflect ( vec4 r , vec4 const v , vec4 const n )
 **Call shape [`vec4_reflect`](../math.lm2#L33686):**
 
 ```lm2
-math\linear\linmath\vec4_reflect(input_r input_v input_n)
+math.linear\linmath\vec4_reflect(input_r input_v input_n)
 ```
 
 **Implementation in header:** [linmath.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-97) · [LMX adapter: math.lm2:33679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33679)
@@ -2129,7 +2129,7 @@ static inline void vec4_scale ( vec4 r , vec4 const v , float const s )
 **Call shape [`vec4_scale`](../math.lm2#L33635):**
 
 ```lm2
-math\linear\linmath\vec4_scale(input_r input_v input_s)
+math.linear\linmath\vec4_scale(input_r input_v input_s)
 ```
 
 **Implementation in header:** [linmath.h:72 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-72) · [LMX adapter: math.lm2:33627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33627) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33627)
@@ -2159,7 +2159,7 @@ static inline void vec4_sub ( vec4 r , vec4 const a , vec4 const b )
 **Call shape [`vec4_sub`](../math.lm2#L33675):**
 
 ```lm2
-math\linear\linmath\vec4_sub(input_r input_a input_b)
+math.linear\linmath\vec4_sub(input_r input_a input_b)
 ```
 
 **Implementation in header:** [linmath.h:72 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-72) · [LMX adapter: math.lm2:33640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33640) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33640)

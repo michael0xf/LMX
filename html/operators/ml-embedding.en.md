@@ -6,7 +6,7 @@ Embeddings — the LMX Static Embeddings module.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `ml\embedding`.
+Group: `ml.embedding`.
 
 Rows are selected from a prepared vector table by ID and averaged. The `normalize` option enables L2 normalization of the result. Inputs are already available IDs and a `float` table with equally sized rows.
 
@@ -27,12 +27,12 @@ Rows are selected from a prepared vector table by ID and averaged. The `normaliz
 | `output`, `output_count` | Buffer of at least `dimensions` float elements; capacity is an element count. |
 | `status` | Result code to obtain its textual description. |
 
-- [`ml\embedding\lmx_embedding_status_string`](../../docs/core_catalog/bindings/ml.lm2#L221)
+- [`ml.embedding\lmx_embedding_status_string`](../../docs/core_catalog/bindings/ml.lm2#L221)
 
   **Call shape [`lmx_embedding_status_string`](../../docs/core_catalog/bindings/ml.lm2#L221):**
 
   ```lm2
-  ml\embedding\static_embeddings\lmx_embedding_status_string(input_status)
+  ml.embedding\static_embeddings\lmx_embedding_status_string(input_status)
   ```
 
   <a id="worked-capi_2d81a5a9e0f0d3cc"></a>
@@ -41,7 +41,7 @@ Rows are selected from a prepared vector table by ID and averaged. The `normaliz
   Save the address returned by `lmx_embedding_status_string` and check it before accessing the data.
 
   ```lm2
-  const: address :@char ml\embedding\static_embeddings\lmx_embedding_status_string(status)
+  const: address :@char ml.embedding\static_embeddings\lmx_embedding_status_string(status)
   hasAddress :int (address != 0)
   ```
 
@@ -57,14 +57,14 @@ Rows are selected from a prepared vector table by ID and averaged. The `normaliz
 
   [Explore: How vector representations help find similar words and objects](../read.html?doc=html/reading/embeddings.en.md&lang=en)
 
-- [`ml\embedding\lmx_static_embeddings_encode_ids`](../../docs/core_catalog/bindings/ml.lm2#L244)
+- [`ml.embedding\lmx_static_embeddings_encode_ids`](../../docs/core_catalog/bindings/ml.lm2#L244)
 
   Arithmetic mean of the rows selected by ids, optionally L2-normalized.
 
   **Call shape [`lmx_static_embeddings_encode_ids`](../../docs/core_catalog/bindings/ml.lm2#L244):**
 
   ```lm2
-  ml\embedding\static_embeddings\lmx_static_embeddings_encode_ids(input_table input_ids input_token_count input_normalize input_output input_output_count)
+  ml.embedding\static_embeddings\lmx_static_embeddings_encode_ids(input_table input_ids input_token_count input_normalize input_output input_output_count)
   ```
 
   <details>
@@ -117,10 +117,10 @@ Rows are selected from a prepared vector table by ID and averaged. The `normaliz
           table\vocabulary_size := 2
           table\dimensions := 2
           out :[2]float
-          Standard\assert(ml\embedding\lmx_static_embeddings_encode_ids(@table @ids[0] 2 1 @out[0] 2) = StaticEmbeddingsNative\okay())
-          Standard\assert(math\fabsf(out[0] - 0.7071067811865475) < 1e-6)
-          Standard\assert(math\fabsf(out[1] - out[0]) < 1e-6)
-          Standard\assert(math\fabsf(out[0] * out[0] + out[1] * out[1] - 1) < 1e-6)
+          Standard\assert(ml.embedding\lmx_static_embeddings_encode_ids(@table @ids[0] 2 1 @out[0] 2) = StaticEmbeddingsNative\okay())
+          Standard\assert(math.fabsf(out[0] - 0.7071067811865475) < 1e-6)
+          Standard\assert(math.fabsf(out[1] - out[0]) < 1e-6)
+          Standard\assert(math.fabsf(out[0] * out[0] + out[1] * out[1] - 1) < 1e-6)
           Standard\puts("normalized mean = [1/sqrt(2), 1/sqrt(2)]")
           return: 0
   ```
@@ -136,15 +136,15 @@ Store vectors (1, 0) and (0, 1) in two table rows. Supply row indices 0 and 1, r
 
 ```lm2
 MeanVector:
-    const: table :@ml\embedding\static_embeddings\lmx_embedding_table
+    const: table :@ml.embedding\static_embeddings\lmx_embedding_table
     const: ids :@uint32_t
     output :@float
-    return: ml\embedding\static_embeddings\lmx_embedding_status
+    return: ml.embedding\static_embeddings\lmx_embedding_status
     run:
         count :size_t 2
         normalize :int 0
         capacity :size_t 2
-        return: ml\embedding\static_embeddings\lmx_static_embeddings_encode_ids(table ids count normalize output capacity)
+        return: ml.embedding\static_embeddings\lmx_static_embeddings_encode_ids(table ids count normalize output capacity)
 ```
 
 Status 0 means success. The output contains the component-wise mean, (0.5, 0.5).

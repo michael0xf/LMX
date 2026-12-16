@@ -32,14 +32,14 @@ Rotation representation, quaternion composition and interpolation.
 | `m`, `M` | Rotation matrix; `m` is input to the cglm conversion; in linmath, `M` is output for `mat4x4_from_quat` or input for `quat_from_mat4x4`. |
 | `dest`, `R` | Destination; `glms_*` returns the corresponding structure by value. |
 
-- [`math\linear\euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L21640)
+- [`math.linear\euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L21640)
 
   creates NEW quaternion using rotation angles and does rotations in x y z order (roll pitch yaw)
 
   **Call shape [`glm_euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L21640):**
 
   ```lm2
-  math\linear\cglm\euler_xyz_quat(input_angles input_dest)
+  math.linear\cglm\euler_xyz_quat(input_angles input_dest)
   ```
 
   **Implementation in header:** [euler.h:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Feuler.h&lang=en#line-488) · [LMX adapter: math.lm2:21633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-21633)
@@ -52,14 +52,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\euler_xyz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L21647)
+- [`math.linear\euler_xyz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L21647)
 
   creates NEW quaternion using rotation angles and does rotations in x y z order in left hand (roll pitch yaw)
 
   **Call shape [`glm_euler_xyz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L21647):**
 
   ```lm2
-  math\linear\cglm\euler_xyz_quat_lh(input_angles input_dest)
+  math.linear\cglm\euler_xyz_quat_lh(input_angles input_dest)
   ```
 
   **Implementation in header:** [euler_to_quat_lh.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fhanded%2Feuler_to_quat_lh.h&lang=en#line-38) · [LMX adapter: math.lm2:21633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-21633)
@@ -72,14 +72,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\euler_xyz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L21654)
+- [`math.linear\euler_xyz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L21654)
 
   creates NEW quaternion using rotation angles and does rotations in x y z order in right hand (roll pitch yaw)
 
   **Call shape [`glm_euler_xyz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L21654):**
 
   ```lm2
-  math\linear\cglm\euler_xyz_quat_rh(input_angles input_dest)
+  math.linear\cglm\euler_xyz_quat_rh(input_angles input_dest)
   ```
 
   **Implementation in header:** [euler_to_quat_rh.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fhanded%2Feuler_to_quat_rh.h&lang=en#line-37) · [LMX adapter: math.lm2:21633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-21633)
@@ -92,14 +92,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L21661)
+- [`math.linear\euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L21661)
 
   creates NEW quaternion using rotation angles and does rotations in x z y order (roll yaw pitch)
 
   **Call shape [`glm_euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L21661):**
 
   ```lm2
-  math\linear\cglm\euler_xzy_quat(input_angles input_dest)
+  math.linear\cglm\euler_xzy_quat(input_angles input_dest)
   ```
 
   **Implementation in header:** [euler.h:505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Feuler.h&lang=en#line-505) · [LMX adapter: math.lm2:21633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-21633)
@@ -112,14 +112,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\euler_xzy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L21668)
+- [`math.linear\euler_xzy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L21668)
 
   creates NEW quaternion using rotation angles and does rotations in x z y order in left hand (roll yaw pitch)
 
   **Call shape [`glm_euler_xzy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L21668):**
 
   ```lm2
-  math\linear\cglm\euler_xzy_quat_lh(input_angles input_dest)
+  math.linear\cglm\euler_xzy_quat_lh(input_angles input_dest)
   ```
 
   **Implementation in header:** [euler_to_quat_lh.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fhanded%2Feuler_to_quat_lh.h&lang=en#line-61) · [LMX adapter: math.lm2:21633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-21633)
@@ -132,14 +132,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\euler_xzy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L21675)
+- [`math.linear\euler_xzy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L21675)
 
   creates NEW quaternion using rotation angles and does rotations in x z y order in right hand (roll yaw pitch)
 
   **Call shape [`glm_euler_xzy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L21675):**
 
   ```lm2
-  math\linear\cglm\euler_xzy_quat_rh(input_angles input_dest)
+  math.linear\cglm\euler_xzy_quat_rh(input_angles input_dest)
   ```
 
   **Implementation in header:** [euler_to_quat_rh.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fhanded%2Feuler_to_quat_rh.h&lang=en#line-61) · [LMX adapter: math.lm2:21633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-21633)
@@ -152,14 +152,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L21682)
+- [`math.linear\euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L21682)
 
   creates NEW quaternion using rotation angles and does rotations in y x z order (pitch roll yaw)
 
   **Call shape [`glm_euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L21682):**
 
   ```lm2
-  math\linear\cglm\euler_yxz_quat(input_angles input_dest)
+  math.linear\cglm\euler_yxz_quat(input_angles input_dest)
   ```
 
   **Implementation in header:** [euler.h:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Feuler.h&lang=en#line-522) · [LMX adapter: math.lm2:21633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-21633)
@@ -172,14 +172,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\euler_yxz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L21689)
+- [`math.linear\euler_yxz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L21689)
 
   creates NEW quaternion using rotation angles and does rotations in y x z order in left hand (pitch roll yaw)
 
   **Call shape [`glm_euler_yxz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L21689):**
 
   ```lm2
-  math\linear\cglm\euler_yxz_quat_lh(input_angles input_dest)
+  math.linear\cglm\euler_yxz_quat_lh(input_angles input_dest)
   ```
 
   **Implementation in header:** [euler_to_quat_lh.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fhanded%2Feuler_to_quat_lh.h&lang=en#line-84) · [LMX adapter: math.lm2:21633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-21633)
@@ -192,14 +192,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\euler_yxz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L21696)
+- [`math.linear\euler_yxz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L21696)
 
   creates NEW quaternion using rotation angles and does rotations in y x z order in right hand (pitch roll yaw)
 
   **Call shape [`glm_euler_yxz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L21696):**
 
   ```lm2
-  math\linear\cglm\euler_yxz_quat_rh(input_angles input_dest)
+  math.linear\cglm\euler_yxz_quat_rh(input_angles input_dest)
   ```
 
   **Implementation in header:** [euler_to_quat_rh.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fhanded%2Feuler_to_quat_rh.h&lang=en#line-85) · [LMX adapter: math.lm2:21633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-21633)
@@ -212,14 +212,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L21703)
+- [`math.linear\euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L21703)
 
   creates NEW quaternion using rotation angles and does rotations in y z x order (pitch yaw roll)
 
   **Call shape [`glm_euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L21703):**
 
   ```lm2
-  math\linear\cglm\euler_yzx_quat(input_angles input_dest)
+  math.linear\cglm\euler_yzx_quat(input_angles input_dest)
   ```
 
   **Implementation in header:** [euler.h:539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Feuler.h&lang=en#line-539) · [LMX adapter: math.lm2:21633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-21633)
@@ -232,14 +232,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\euler_yzx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L21710)
+- [`math.linear\euler_yzx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L21710)
 
   creates NEW quaternion using rotation angles and does rotations in y z x order in left hand (pitch yaw roll)
 
   **Call shape [`glm_euler_yzx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L21710):**
 
   ```lm2
-  math\linear\cglm\euler_yzx_quat_lh(input_angles input_dest)
+  math.linear\cglm\euler_yzx_quat_lh(input_angles input_dest)
   ```
 
   **Implementation in header:** [euler_to_quat_lh.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fhanded%2Feuler_to_quat_lh.h&lang=en#line-107) · [LMX adapter: math.lm2:21633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-21633)
@@ -252,14 +252,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\euler_yzx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L21717)
+- [`math.linear\euler_yzx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L21717)
 
   creates NEW quaternion using rotation angles and does rotations in y z x order in right hand (pitch yaw roll)
 
   **Call shape [`glm_euler_yzx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L21717):**
 
   ```lm2
-  math\linear\cglm\euler_yzx_quat_rh(input_angles input_dest)
+  math.linear\cglm\euler_yzx_quat_rh(input_angles input_dest)
   ```
 
   **Implementation in header:** [euler_to_quat_rh.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fhanded%2Feuler_to_quat_rh.h&lang=en#line-108) · [LMX adapter: math.lm2:21633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-21633)
@@ -272,14 +272,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L21724)
+- [`math.linear\euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L21724)
 
   creates NEW quaternion using rotation angles and does rotations in z x y order (yaw roll pitch)
 
   **Call shape [`glm_euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L21724):**
 
   ```lm2
-  math\linear\cglm\euler_zxy_quat(input_angles input_dest)
+  math.linear\cglm\euler_zxy_quat(input_angles input_dest)
   ```
 
   **Implementation in header:** [euler.h:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Feuler.h&lang=en#line-556) · [LMX adapter: math.lm2:21633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-21633)
@@ -292,14 +292,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\euler_zxy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L21731)
+- [`math.linear\euler_zxy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L21731)
 
   creates NEW quaternion using rotation angles and does rotations in z x y order in left hand (yaw roll pitch)
 
   **Call shape [`glm_euler_zxy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L21731):**
 
   ```lm2
-  math\linear\cglm\euler_zxy_quat_lh(input_angles input_dest)
+  math.linear\cglm\euler_zxy_quat_lh(input_angles input_dest)
   ```
 
   **Implementation in header:** [euler_to_quat_lh.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fhanded%2Feuler_to_quat_lh.h&lang=en#line-130) · [LMX adapter: math.lm2:21633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-21633)
@@ -312,14 +312,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\euler_zxy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L21738)
+- [`math.linear\euler_zxy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L21738)
 
   creates NEW quaternion using rotation angles and does rotations in z x y order in right hand (yaw roll pitch)
 
   **Call shape [`glm_euler_zxy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L21738):**
 
   ```lm2
-  math\linear\cglm\euler_zxy_quat_rh(input_angles input_dest)
+  math.linear\cglm\euler_zxy_quat_rh(input_angles input_dest)
   ```
 
   **Implementation in header:** [euler_to_quat_rh.h:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fhanded%2Feuler_to_quat_rh.h&lang=en#line-132) · [LMX adapter: math.lm2:21633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-21633)
@@ -332,14 +332,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L21745)
+- [`math.linear\euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L21745)
 
   creates NEW quaternion using rotation angles and does rotations in z y x order (yaw pitch roll)
 
   **Call shape [`glm_euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L21745):**
 
   ```lm2
-  math\linear\cglm\euler_zyx_quat(input_angles input_dest)
+  math.linear\cglm\euler_zyx_quat(input_angles input_dest)
   ```
 
   **Implementation in header:** [euler.h:573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Feuler.h&lang=en#line-573) · [LMX adapter: math.lm2:21633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-21633)
@@ -352,14 +352,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\euler_zyx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L21752)
+- [`math.linear\euler_zyx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L21752)
 
   creates NEW quaternion using rotation angles and does rotations in z y x order in left hand (yaw pitch roll)
 
   **Call shape [`glm_euler_zyx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L21752):**
 
   ```lm2
-  math\linear\cglm\euler_zyx_quat_lh(input_angles input_dest)
+  math.linear\cglm\euler_zyx_quat_lh(input_angles input_dest)
   ```
 
   **Implementation in header:** [euler_to_quat_lh.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fhanded%2Feuler_to_quat_lh.h&lang=en#line-153) · [LMX adapter: math.lm2:21633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-21633)
@@ -372,14 +372,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\euler_zyx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L21759)
+- [`math.linear\euler_zyx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L21759)
 
   creates NEW quaternion using rotation angles and does rotations in z y x order in right hand (yaw pitch roll)
 
   **Call shape [`glm_euler_zyx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L21759):**
 
   ```lm2
-  math\linear\cglm\euler_zyx_quat_rh(input_angles input_dest)
+  math.linear\cglm\euler_zyx_quat_rh(input_angles input_dest)
   ```
 
   **Implementation in header:** [euler_to_quat_rh.h:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fhanded%2Feuler_to_quat_rh.h&lang=en#line-155) · [LMX adapter: math.lm2:21633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-21633)
@@ -392,14 +392,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L16112)
+- [`math.linear\mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L16112)
 
   convert mat3 to quaternion
 
   **Call shape [`glm_mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L16112):**
 
   ```lm2
-  math\linear\cglm\mat3_quat(input_m input_dest)
+  math.linear\cglm\mat3_quat(input_m input_dest)
   ```
 
   **Implementation in header:** [mat3.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3.h&lang=en#line-267) · [LMX adapter: math.lm2:16099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16099)
@@ -412,14 +412,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L18090)
+- [`math.linear\mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L18090)
 
   convert mat4's rotation part to quaternion
 
   **Call shape [`glm_mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L18090):**
 
   ```lm2
-  math\linear\cglm\mat4_quat(input_m input_dest)
+  math.linear\cglm\mat4_quat(input_m input_dest)
   ```
 
   **Implementation in header:** [mat4.h:450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4.h&lang=en#line-450) · [LMX adapter: math.lm2:18077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18077)
@@ -432,14 +432,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L23466)
+- [`math.linear\quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L23466)
 
   convert quaternion to mat3
 
   **Call shape [`glm_quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L23466):**
 
   ```lm2
-  math\linear\cglm\quat_mat3(input_q input_dest)
+  math.linear\cglm\quat_mat3(input_q input_dest)
   ```
 
   **Implementation in header:** [quat.h:578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-578) · [LMX adapter: math.lm2:23447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23447)
@@ -452,14 +452,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L23473)
+- [`math.linear\quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L23473)
 
   convert quaternion to mat3 (transposed)
 
   **Call shape [`glm_quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L23473):**
 
   ```lm2
-  math\linear\cglm\quat_mat3t(input_q input_dest)
+  math.linear\cglm\quat_mat3t(input_q input_dest)
   ```
 
   **Implementation in header:** [quat.h:617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-617) · [LMX adapter: math.lm2:23447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23447)
@@ -472,14 +472,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L23497)
+- [`math.linear\quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L23497)
 
   convert quaternion to mat4
 
   **Call shape [`glm_quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L23497):**
 
   ```lm2
-  math\linear\cglm\quat_mat4(input_q input_dest)
+  math.linear\cglm\quat_mat4(input_q input_dest)
   ```
 
   **Implementation in header:** [quat.h:484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-484) · [LMX adapter: math.lm2:23478](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23478)
@@ -492,14 +492,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L23504)
+- [`math.linear\quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L23504)
 
   convert quaternion to mat4 (transposed)
 
   **Call shape [`glm_quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L23504):**
 
   ```lm2
-  math\linear\cglm\quat_mat4t(input_q input_dest)
+  math.linear\cglm\quat_mat4t(input_q input_dest)
   ```
 
   **Implementation in header:** [quat.h:531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-531) · [LMX adapter: math.lm2:23478](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23478)
@@ -512,12 +512,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L21765)
+- [`math.linear\glmc_euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L21765)
 
   **Call shape [`glmc_euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L21765):**
 
   ```lm2
-  math\linear\cglm\glmc_euler_xyz_quat(input_angles input_dest)
+  math.linear\cglm\glmc_euler_xyz_quat(input_angles input_dest)
   ```
 
   **C implementation:** [euler.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Feuler.c&lang=en#line-67)
@@ -530,12 +530,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L21771)
+- [`math.linear\glmc_euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L21771)
 
   **Call shape [`glmc_euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L21771):**
 
   ```lm2
-  math\linear\cglm\glmc_euler_xzy_quat(input_angles input_dest)
+  math.linear\cglm\glmc_euler_xzy_quat(input_angles input_dest)
   ```
 
   **C implementation:** [euler.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Feuler.c&lang=en#line-73)
@@ -548,12 +548,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L21777)
+- [`math.linear\glmc_euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L21777)
 
   **Call shape [`glmc_euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L21777):**
 
   ```lm2
-  math\linear\cglm\glmc_euler_yxz_quat(input_angles input_dest)
+  math.linear\cglm\glmc_euler_yxz_quat(input_angles input_dest)
   ```
 
   **C implementation:** [euler.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Feuler.c&lang=en#line-79)
@@ -566,12 +566,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L21783)
+- [`math.linear\glmc_euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L21783)
 
   **Call shape [`glmc_euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L21783):**
 
   ```lm2
-  math\linear\cglm\glmc_euler_yzx_quat(input_angles input_dest)
+  math.linear\cglm\glmc_euler_yzx_quat(input_angles input_dest)
   ```
 
   **C implementation:** [euler.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Feuler.c&lang=en#line-85)
@@ -584,12 +584,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L21789)
+- [`math.linear\glmc_euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L21789)
 
   **Call shape [`glmc_euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L21789):**
 
   ```lm2
-  math\linear\cglm\glmc_euler_zxy_quat(input_angles input_dest)
+  math.linear\cglm\glmc_euler_zxy_quat(input_angles input_dest)
   ```
 
   **C implementation:** [euler.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Feuler.c&lang=en#line-91)
@@ -602,12 +602,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L21795)
+- [`math.linear\glmc_euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L21795)
 
   **Call shape [`glmc_euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L21795):**
 
   ```lm2
-  math\linear\cglm\glmc_euler_zyx_quat(input_angles input_dest)
+  math.linear\cglm\glmc_euler_zyx_quat(input_angles input_dest)
   ```
 
   **C implementation:** [euler.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Feuler.c&lang=en#line-97)
@@ -620,12 +620,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L16105)
+- [`math.linear\glmc_mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L16105)
 
   **Call shape [`glmc_mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L16105):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_quat(input_m input_dest)
+  math.linear\cglm\glmc_mat3_quat(input_m input_dest)
   ```
 
   **C implementation:** [mat3.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=en#line-67)
@@ -638,12 +638,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L18083)
+- [`math.linear\glmc_mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L18083)
 
   **Call shape [`glmc_mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L18083):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_quat(input_m input_dest)
+  math.linear\cglm\glmc_mat4_quat(input_m input_dest)
   ```
 
   **C implementation:** [mat4.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=en#line-97)
@@ -656,12 +656,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L23453)
+- [`math.linear\glmc_quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L23453)
 
   **Call shape [`glmc_quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L23453):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_mat3(input_q input_dest)
+  math.linear\cglm\glmc_quat_mat3(input_q input_dest)
   ```
 
   **C implementation:** [quat.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-157)
@@ -674,12 +674,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L23459)
+- [`math.linear\glmc_quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L23459)
 
   **Call shape [`glmc_quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L23459):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_mat3t(input_q input_dest)
+  math.linear\cglm\glmc_quat_mat3t(input_q input_dest)
   ```
 
   **C implementation:** [quat.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-163)
@@ -692,12 +692,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L23484)
+- [`math.linear\glmc_quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L23484)
 
   **Call shape [`glmc_quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L23484):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_mat4(input_q input_dest)
+  math.linear\cglm\glmc_quat_mat4(input_q input_dest)
   ```
 
   **C implementation:** [quat.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-145)
@@ -710,12 +710,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L23490)
+- [`math.linear\glmc_quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L23490)
 
   **Call shape [`glmc_quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L23490):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_mat4t(input_q input_dest)
+  math.linear\cglm\glmc_quat_mat4t(input_q input_dest)
   ```
 
   **C implementation:** [quat.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-151)
@@ -728,7 +728,7 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L26568)
+- [`math.linear\glms_euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L26568)
 
   creates NEW quaternion using rotation angles and does rotations in x y z order (roll pitch yaw)
 
@@ -737,7 +737,7 @@ Rotation representation, quaternion composition and interpolation.
   **Call shape [`glms_euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L26568):**
 
   ```lm2
-  math\linear\cglm\glms_euler_xyz_quat(input_angles)
+  math.linear\cglm\glms_euler_xyz_quat(input_angles)
   ```
 
   <a id="worked-capi_ca6d7ea73e0264c2"></a>
@@ -747,10 +747,10 @@ Rotation representation, quaternion composition and interpolation.
 
   ```lm2
   ReadGlmsEulerXyzQuat:
-      angles :math\linear\cglm\vec3s
-      return: math\linear\cglm\versors
+      angles :math.linear\cglm\vec3s
+      return: math.linear\cglm\versors
       run:
-          return: math\linear\cglm\glms_euler_xyz_quat(angles)
+          return: math.linear\cglm\glms_euler_xyz_quat(angles)
   ```
 
   Calling `run` yields a `versors` value that another method of the same input type can receive.
@@ -765,14 +765,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_euler_xyz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L26574)
+- [`math.linear\glms_euler_xyz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L26574)
 
   creates NEW quaternion using rotation angles and does rotations in x y z order in left hand (roll pitch yaw)
 
   **Call shape [`glms_euler_xyz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L26574):**
 
   ```lm2
-  math\linear\cglm\glms_euler_xyz_quat_lh(input_angles)
+  math.linear\cglm\glms_euler_xyz_quat_lh(input_angles)
   ```
 
   **Implementation in header:** [euler_to_quat_lh.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fhanded%2Feuler_to_quat_lh.h&lang=en#line-33) · [LMX adapter: math.lm2:26561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-26561)
@@ -785,14 +785,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_euler_xyz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L26580)
+- [`math.linear\glms_euler_xyz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L26580)
 
   creates NEW quaternion using rotation angles and does rotations in x y z order in right hand (roll pitch yaw)
 
   **Call shape [`glms_euler_xyz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L26580):**
 
   ```lm2
-  math\linear\cglm\glms_euler_xyz_quat_rh(input_angles)
+  math.linear\cglm\glms_euler_xyz_quat_rh(input_angles)
   ```
 
   **Implementation in header:** [euler_to_quat_rh.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fhanded%2Feuler_to_quat_rh.h&lang=en#line-33) · [LMX adapter: math.lm2:26561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-26561)
@@ -805,7 +805,7 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L26587)
+- [`math.linear\glms_euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L26587)
 
   creates NEW quaternion using rotation angles and does rotations in x z y order (roll yaw pitch)
 
@@ -814,7 +814,7 @@ Rotation representation, quaternion composition and interpolation.
   **Call shape [`glms_euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L26587):**
 
   ```lm2
-  math\linear\cglm\glms_euler_xzy_quat(input_angles)
+  math.linear\cglm\glms_euler_xzy_quat(input_angles)
   ```
 
   **Implementation in header:** [euler.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Feuler.h&lang=en#line-182) · [LMX adapter: math.lm2:26561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-26561)
@@ -827,14 +827,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_euler_xzy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L26593)
+- [`math.linear\glms_euler_xzy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L26593)
 
   creates NEW quaternion using rotation angles and does rotations in x z y order in left hand (roll yaw pitch)
 
   **Call shape [`glms_euler_xzy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L26593):**
 
   ```lm2
-  math\linear\cglm\glms_euler_xzy_quat_lh(input_angles)
+  math.linear\cglm\glms_euler_xzy_quat_lh(input_angles)
   ```
 
   **Implementation in header:** [euler_to_quat_lh.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fhanded%2Feuler_to_quat_lh.h&lang=en#line-48) · [LMX adapter: math.lm2:26561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-26561)
@@ -847,14 +847,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_euler_xzy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L26599)
+- [`math.linear\glms_euler_xzy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L26599)
 
   creates NEW quaternion using rotation angles and does rotations in x z y order in right hand (roll yaw pitch)
 
   **Call shape [`glms_euler_xzy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L26599):**
 
   ```lm2
-  math\linear\cglm\glms_euler_xzy_quat_rh(input_angles)
+  math.linear\cglm\glms_euler_xzy_quat_rh(input_angles)
   ```
 
   **Implementation in header:** [euler_to_quat_rh.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fhanded%2Feuler_to_quat_rh.h&lang=en#line-48) · [LMX adapter: math.lm2:26561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-26561)
@@ -867,7 +867,7 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L26606)
+- [`math.linear\glms_euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L26606)
 
   creates NEW quaternion using rotation angles and does rotations in y x z order (pitch roll yaw)
 
@@ -876,7 +876,7 @@ Rotation representation, quaternion composition and interpolation.
   **Call shape [`glms_euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L26606):**
 
   ```lm2
-  math\linear\cglm\glms_euler_yxz_quat(input_angles)
+  math.linear\cglm\glms_euler_yxz_quat(input_angles)
   ```
 
   **Implementation in header:** [euler.h:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Feuler.h&lang=en#line-197) · [LMX adapter: math.lm2:26561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-26561)
@@ -889,14 +889,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_euler_yxz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L26612)
+- [`math.linear\glms_euler_yxz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L26612)
 
   creates NEW quaternion using rotation angles and does rotations in y x z order in left hand (pitch roll yaw)
 
   **Call shape [`glms_euler_yxz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L26612):**
 
   ```lm2
-  math\linear\cglm\glms_euler_yxz_quat_lh(input_angles)
+  math.linear\cglm\glms_euler_yxz_quat_lh(input_angles)
   ```
 
   **Implementation in header:** [euler_to_quat_lh.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fhanded%2Feuler_to_quat_lh.h&lang=en#line-63) · [LMX adapter: math.lm2:26561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-26561)
@@ -909,14 +909,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_euler_yxz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L26618)
+- [`math.linear\glms_euler_yxz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L26618)
 
   creates NEW quaternion using rotation angles and does rotations in y x z order in right hand (pitch roll yaw)
 
   **Call shape [`glms_euler_yxz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L26618):**
 
   ```lm2
-  math\linear\cglm\glms_euler_yxz_quat_rh(input_angles)
+  math.linear\cglm\glms_euler_yxz_quat_rh(input_angles)
   ```
 
   **Implementation in header:** [euler_to_quat_rh.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fhanded%2Feuler_to_quat_rh.h&lang=en#line-63) · [LMX adapter: math.lm2:26561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-26561)
@@ -929,7 +929,7 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L26625)
+- [`math.linear\glms_euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L26625)
 
   creates NEW quaternion using rotation angles and does rotations in y z x order (pitch yaw roll)
 
@@ -938,7 +938,7 @@ Rotation representation, quaternion composition and interpolation.
   **Call shape [`glms_euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L26625):**
 
   ```lm2
-  math\linear\cglm\glms_euler_yzx_quat(input_angles)
+  math.linear\cglm\glms_euler_yzx_quat(input_angles)
   ```
 
   **Implementation in header:** [euler.h:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Feuler.h&lang=en#line-212) · [LMX adapter: math.lm2:26561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-26561)
@@ -951,14 +951,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_euler_yzx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L26631)
+- [`math.linear\glms_euler_yzx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L26631)
 
   creates NEW quaternion using rotation angles and does rotations in y z x order in left hand (pitch yaw roll)
 
   **Call shape [`glms_euler_yzx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L26631):**
 
   ```lm2
-  math\linear\cglm\glms_euler_yzx_quat_lh(input_angles)
+  math.linear\cglm\glms_euler_yzx_quat_lh(input_angles)
   ```
 
   **Implementation in header:** [euler_to_quat_lh.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fhanded%2Feuler_to_quat_lh.h&lang=en#line-78) · [LMX adapter: math.lm2:26561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-26561)
@@ -971,14 +971,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_euler_yzx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L26637)
+- [`math.linear\glms_euler_yzx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L26637)
 
   creates NEW quaternion using rotation angles and does rotations in y z x order in right hand (pitch yaw roll)
 
   **Call shape [`glms_euler_yzx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L26637):**
 
   ```lm2
-  math\linear\cglm\glms_euler_yzx_quat_rh(input_angles)
+  math.linear\cglm\glms_euler_yzx_quat_rh(input_angles)
   ```
 
   **Implementation in header:** [euler_to_quat_rh.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fhanded%2Feuler_to_quat_rh.h&lang=en#line-78) · [LMX adapter: math.lm2:26561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-26561)
@@ -991,7 +991,7 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L26644)
+- [`math.linear\glms_euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L26644)
 
   creates NEW quaternion using rotation angles and does rotations in z x y order (yaw roll pitch)
 
@@ -1000,7 +1000,7 @@ Rotation representation, quaternion composition and interpolation.
   **Call shape [`glms_euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L26644):**
 
   ```lm2
-  math\linear\cglm\glms_euler_zxy_quat(input_angles)
+  math.linear\cglm\glms_euler_zxy_quat(input_angles)
   ```
 
   **Implementation in header:** [euler.h:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Feuler.h&lang=en#line-227) · [LMX adapter: math.lm2:26561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-26561)
@@ -1013,14 +1013,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_euler_zxy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L26650)
+- [`math.linear\glms_euler_zxy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L26650)
 
   creates NEW quaternion using rotation angles and does rotations in z x y order in left hand (yaw roll pitch)
 
   **Call shape [`glms_euler_zxy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L26650):**
 
   ```lm2
-  math\linear\cglm\glms_euler_zxy_quat_lh(input_angles)
+  math.linear\cglm\glms_euler_zxy_quat_lh(input_angles)
   ```
 
   **Implementation in header:** [euler_to_quat_lh.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fhanded%2Feuler_to_quat_lh.h&lang=en#line-93) · [LMX adapter: math.lm2:26561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-26561)
@@ -1033,14 +1033,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_euler_zxy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L26656)
+- [`math.linear\glms_euler_zxy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L26656)
 
   creates NEW quaternion using rotation angles and does rotations in z x y order in right hand (yaw roll pitch)
 
   **Call shape [`glms_euler_zxy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L26656):**
 
   ```lm2
-  math\linear\cglm\glms_euler_zxy_quat_rh(input_angles)
+  math.linear\cglm\glms_euler_zxy_quat_rh(input_angles)
   ```
 
   **Implementation in header:** [euler_to_quat_rh.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fhanded%2Feuler_to_quat_rh.h&lang=en#line-93) · [LMX adapter: math.lm2:26561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-26561)
@@ -1053,7 +1053,7 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L26663)
+- [`math.linear\glms_euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L26663)
 
   creates NEW quaternion using rotation angles and does rotations in z y x order (yaw pitch roll)
 
@@ -1062,7 +1062,7 @@ Rotation representation, quaternion composition and interpolation.
   **Call shape [`glms_euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L26663):**
 
   ```lm2
-  math\linear\cglm\glms_euler_zyx_quat(input_angles)
+  math.linear\cglm\glms_euler_zyx_quat(input_angles)
   ```
 
   **Implementation in header:** [euler.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Feuler.h&lang=en#line-242) · [LMX adapter: math.lm2:26561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-26561)
@@ -1075,14 +1075,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_euler_zyx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L26669)
+- [`math.linear\glms_euler_zyx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L26669)
 
   creates NEW quaternion using rotation angles and does rotations in z y x order in left hand (yaw pitch roll)
 
   **Call shape [`glms_euler_zyx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L26669):**
 
   ```lm2
-  math\linear\cglm\glms_euler_zyx_quat_lh(input_angles)
+  math.linear\cglm\glms_euler_zyx_quat_lh(input_angles)
   ```
 
   **Implementation in header:** [euler_to_quat_lh.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fhanded%2Feuler_to_quat_lh.h&lang=en#line-108) · [LMX adapter: math.lm2:26561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-26561)
@@ -1095,14 +1095,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_euler_zyx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L26675)
+- [`math.linear\glms_euler_zyx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L26675)
 
   creates NEW quaternion using rotation angles and does rotations in z y x order in right hand (yaw pitch roll)
 
   **Call shape [`glms_euler_zyx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L26675):**
 
   ```lm2
-  math\linear\cglm\glms_euler_zyx_quat_rh(input_angles)
+  math.linear\cglm\glms_euler_zyx_quat_rh(input_angles)
   ```
 
   **Implementation in header:** [euler_to_quat_rh.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fhanded%2Feuler_to_quat_rh.h&lang=en#line-108) · [LMX adapter: math.lm2:26561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-26561)
@@ -1115,12 +1115,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L12033)
+- [`math.linear\glms_mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L12033)
 
   **Call shape [`glms_mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L12033):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_quat(input_m)
+  math.linear\cglm\glms_mat3_quat(input_m)
   ```
 
   **Implementation in header:** [mat3.h:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3.h&lang=en#line-191) · [LMX adapter: math.lm2:12028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12028)
@@ -1133,12 +1133,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L12603)
+- [`math.linear\glms_mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L12603)
 
   **Call shape [`glms_mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L12603):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_quat(input_m)
+  math.linear\cglm\glms_mat4_quat(input_m)
   ```
 
   **Implementation in header:** [mat4.h:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=en#line-300) · [LMX adapter: math.lm2:12598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12598)
@@ -1151,12 +1151,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L28705)
+- [`math.linear\glms_quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L28705)
 
   **Call shape [`glms_quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L28705):**
 
   ```lm2
-  math\linear\cglm\glms_quat_mat3(input_q)
+  math.linear\cglm\glms_quat_mat3(input_q)
   ```
 
   **Implementation in header:** [quat.h:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-372) · [LMX adapter: math.lm2:28700](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28700)
@@ -1169,12 +1169,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L28711)
+- [`math.linear\glms_quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L28711)
 
   **Call shape [`glms_quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L28711):**
 
   ```lm2
-  math\linear\cglm\glms_quat_mat3t(input_q)
+  math.linear\cglm\glms_quat_mat3t(input_q)
   ```
 
   **Implementation in header:** [quat.h:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-386) · [LMX adapter: math.lm2:28700](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28700)
@@ -1187,12 +1187,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L28720)
+- [`math.linear\glms_quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L28720)
 
   **Call shape [`glms_quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L28720):**
 
   ```lm2
-  math\linear\cglm\glms_quat_mat4(input_q)
+  math.linear\cglm\glms_quat_mat4(input_q)
   ```
 
   **Implementation in header:** [quat.h:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-344) · [LMX adapter: math.lm2:28715](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28715)
@@ -1205,12 +1205,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L28726)
+- [`math.linear\glms_quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L28726)
 
   **Call shape [`glms_quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L28726):**
 
   ```lm2
-  math\linear\cglm\glms_quat_mat4t(input_q)
+  math.linear\cglm\glms_quat_mat4t(input_q)
   ```
 
   **Implementation in header:** [quat.h:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-358) · [LMX adapter: math.lm2:28715](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28715)
@@ -1223,12 +1223,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\mat4x4_from_quat`](../../docs/core_catalog/bindings/math.lm2#L33331)
+- [`math.linear\mat4x4_from_quat`](../../docs/core_catalog/bindings/math.lm2#L33331)
 
   **Call shape [`mat4x4_from_quat`](../../docs/core_catalog/bindings/math.lm2#L33331):**
 
   ```lm2
-  math\linear\linmath\mat4x4_from_quat(input_M input_q)
+  math.linear\linmath\mat4x4_from_quat(input_M input_q)
   ```
 
   **Implementation in header:** [linmath.h:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-502) · [LMX adapter: math.lm2:33325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33325)
@@ -1241,12 +1241,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\mat4x4o_mul_quat`](../../docs/core_catalog/bindings/math.lm2#L33304)
+- [`math.linear\mat4x4o_mul_quat`](../../docs/core_catalog/bindings/math.lm2#L33304)
 
   **Call shape [`mat4x4o_mul_quat`](../../docs/core_catalog/bindings/math.lm2#L33304):**
 
   ```lm2
-  math\linear\linmath\mat4x4o_mul_quat(input_R input_M input_q)
+  math.linear\linmath\mat4x4o_mul_quat(input_R input_M input_q)
   ```
 
   **Implementation in header:** [linmath.h:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-532) · [LMX adapter: math.lm2:33296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33296)
@@ -1259,14 +1259,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\qf16_to_matrix`](../../docs/core_catalog/bindings/math.lm2#L32585)
+- [`math.linear\qf16_to_matrix`](../../docs/core_catalog/bindings/math.lm2#L32585)
 
   Unit quaternion to rotation matrix
 
   **Call shape [`qf16_to_matrix`](../../docs/core_catalog/bindings/math.lm2#L32585):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_to_matrix(input_dest input_q)
+  math.linear\libfixmatrix\qf16_to_matrix(input_dest input_q)
   ```
 
   **C implementation:** [fixquat.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=en#line-124)
@@ -1279,12 +1279,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\quat_from_mat4x4`](../../docs/core_catalog/bindings/math.lm2#L33380)
+- [`math.linear\quat_from_mat4x4`](../../docs/core_catalog/bindings/math.lm2#L33380)
 
   **Call shape [`quat_from_mat4x4`](../../docs/core_catalog/bindings/math.lm2#L33380):**
 
   ```lm2
-  math\linear\linmath\quat_from_mat4x4(input_q input_M)
+  math.linear\linmath\quat_from_mat4x4(input_q input_M)
   ```
 
   **Implementation in header:** [linmath.h:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-546) · [LMX adapter: math.lm2:33374](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33374)
@@ -1307,14 +1307,14 @@ Rotation representation, quaternion composition and interpolation.
 | `angle`, `axis`, `x`, `y`, `z` | The axis is a vector or three components; the rotation angle is in radians. |
 | `s`, `power`, `weight` | Scale, exponent or averaging weight; in `qf16_*` these values are also Q16.16. |
 
-- [`math\linear\quat`](../../docs/core_catalog/bindings/math.lm2#L23398)
+- [`math.linear\quat`](../../docs/core_catalog/bindings/math.lm2#L23398)
 
   creates NEW quaternion with individual axis components
 
   **Call shape [`glm_quat`](../../docs/core_catalog/bindings/math.lm2#L23398):**
 
   ```lm2
-  math\linear\cglm\quat(input_q input_angle input_x input_y input_z)
+  math.linear\cglm\quat(input_q input_angle input_x input_y input_z)
   ```
 
   **Implementation in header:** [quat.h:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-179) · [LMX adapter: math.lm2:23379](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23379)
@@ -1327,14 +1327,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\quat_add`](../../docs/core_catalog/bindings/math.lm2#L28464)
+- [`math.linear\quat_add`](../../docs/core_catalog/bindings/math.lm2#L28464)
 
   add (componentwise) two quaternions and store result in dest
 
   **Call shape [`glm_quat_add`](../../docs/core_catalog/bindings/math.lm2#L28464):**
 
   ```lm2
-  math\linear\cglm\quat_add(input_p input_q input_dest)
+  math.linear\cglm\quat_add(input_p input_q input_dest)
   ```
 
   **Implementation in header:** [quat.h:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-349) · [LMX adapter: math.lm2:28436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28436)
@@ -1347,14 +1347,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L28531)
+- [`math.linear\quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L28531)
 
   conjugate of quaternion
 
   **Call shape [`glm_quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L28531):**
 
   ```lm2
-  math\linear\cglm\quat_conjugate(input_q input_dest)
+  math.linear\cglm\quat_conjugate(input_q input_dest)
   ```
 
   **Implementation in header:** [quat.h:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-321) · [LMX adapter: math.lm2:28501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28501)
@@ -1367,14 +1367,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\quat_dot`](../../docs/core_catalog/bindings/math.lm2#L28497)
+- [`math.linear\quat_dot`](../../docs/core_catalog/bindings/math.lm2#L28497)
 
   dot product of two quaternion
 
   **Call shape [`glm_quat_dot`](../../docs/core_catalog/bindings/math.lm2#L28497):**
 
   ```lm2
-  math\linear\cglm\quat_dot(input_p input_q)
+  math.linear\cglm\quat_dot(input_p input_q)
   ```
 
   **Implementation in header:** [quat.h:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-309) · [LMX adapter: math.lm2:28484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28484)
@@ -1387,14 +1387,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\quat_imag`](../../docs/core_catalog/bindings/math.lm2#L23559)
+- [`math.linear\quat_imag`](../../docs/core_catalog/bindings/math.lm2#L23559)
 
   returns imaginary part of quaternion
 
   **Call shape [`glm_quat_imag`](../../docs/core_catalog/bindings/math.lm2#L23559):**
 
   ```lm2
-  math\linear\cglm\quat_imag(input_q input_dest)
+  math.linear\cglm\quat_imag(input_q input_dest)
   ```
 
   **Implementation in header:** [quat.h:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-385) · [LMX adapter: math.lm2:23527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23527)
@@ -1407,14 +1407,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L28588)
+- [`math.linear\quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L28588)
 
   returns length of imaginary part of quaternion
 
   **Call shape [`glm_quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L28588):**
 
   ```lm2
-  math\linear\cglm\quat_imaglen(input_q)
+  math.linear\cglm\quat_imaglen(input_q)
   ```
 
   <a id="worked-capi_d746cf5d218f0b88"></a>
@@ -1423,7 +1423,7 @@ Rotation representation, quaternion composition and interpolation.
   Measure how far the result of `quat_imaglen` lies from `reference`.
 
   ```lm2
-  float: observed := math\linear\cglm\quat_imaglen(q), difference := observed - reference
+  float: observed := math.linear\cglm\quat_imaglen(q), difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -1438,14 +1438,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L23566)
+- [`math.linear\quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L23566)
 
   returns normalized imaginary part of quaternion
 
   **Call shape [`glm_quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L23566):**
 
   ```lm2
-  math\linear\cglm\quat_imagn(input_q input_dest)
+  math.linear\cglm\quat_imagn(input_q input_dest)
   ```
 
   **Implementation in header:** [quat.h:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-398) · [LMX adapter: math.lm2:23527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23527)
@@ -1458,14 +1458,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\quat_inv`](../../docs/core_catalog/bindings/math.lm2#L28545)
+- [`math.linear\quat_inv`](../../docs/core_catalog/bindings/math.lm2#L28545)
 
   inverse of non-zero quaternion
 
   **Call shape [`glm_quat_inv`](../../docs/core_catalog/bindings/math.lm2#L28545):**
 
   ```lm2
-  math\linear\cglm\quat_inv(input_q input_dest)
+  math.linear\cglm\quat_inv(input_q input_dest)
   ```
 
   **Implementation in header:** [quat.h:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-334) · [LMX adapter: math.lm2:28501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28501)
@@ -1478,14 +1478,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\quat_mul`](../../docs/core_catalog/bindings/math.lm2#L28472)
+- [`math.linear\quat_mul`](../../docs/core_catalog/bindings/math.lm2#L28472)
 
   multiplies two quaternion and stores result in dest this is also called Hamilton Product
 
   **Call shape [`glm_quat_mul`](../../docs/core_catalog/bindings/math.lm2#L28472):**
 
   ```lm2
-  math\linear\cglm\quat_mul(input_p input_q input_dest)
+  math.linear\cglm\quat_mul(input_p input_q input_dest)
   ```
 
   <details>
@@ -1507,14 +1507,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\quat_norm`](../../docs/core_catalog/bindings/math.lm2#L28594)
+- [`math.linear\quat_norm`](../../docs/core_catalog/bindings/math.lm2#L28594)
 
   returns norm (magnitude) of quaternion
 
   **Call shape [`glm_quat_norm`](../../docs/core_catalog/bindings/math.lm2#L28594):**
 
   ```lm2
-  math\linear\cglm\quat_norm(input_q)
+  math.linear\cglm\quat_norm(input_q)
   ```
 
   **Implementation in header:** [quat.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-234) · [LMX adapter: math.lm2:28556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28556)
@@ -1527,14 +1527,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L28625)
+- [`math.linear\quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L28625)
 
   Macros: GLM_QUAT_IDENTITY_INIT GLM_QUAT_IDENTITY
 
   **Call shape [`glm_quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L28625):**
 
   ```lm2
-  math\linear\cglm\quat_normalize(input_q)
+  math.linear\cglm\quat_normalize(input_q)
   ```
 
   <details>
@@ -1594,14 +1594,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\quat_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L28552)
+- [`math.linear\quat_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L28552)
 
   normalize quaternion and store result in dest
 
   **Call shape [`glm_quat_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L28552):**
 
   ```lm2
-  math\linear\cglm\quat_normalize_to(input_q input_dest)
+  math.linear\cglm\quat_normalize_to(input_q input_dest)
   ```
 
   **Implementation in header:** [quat.h:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-246) · [LMX adapter: math.lm2:28501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28501)
@@ -1614,14 +1614,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\quat_real`](../../docs/core_catalog/bindings/math.lm2#L28600)
+- [`math.linear\quat_real`](../../docs/core_catalog/bindings/math.lm2#L28600)
 
   returns real part of quaternion
 
   **Call shape [`glm_quat_real`](../../docs/core_catalog/bindings/math.lm2#L28600):**
 
   ```lm2
-  math\linear\cglm\quat_real(input_q)
+  math.linear\cglm\quat_real(input_q)
   ```
 
   **Implementation in header:** [quat.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-373) · [LMX adapter: math.lm2:28556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28556)
@@ -1634,14 +1634,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\quat_sub`](../../docs/core_catalog/bindings/math.lm2#L28480)
+- [`math.linear\quat_sub`](../../docs/core_catalog/bindings/math.lm2#L28480)
 
   subtract (componentwise) two quaternions and store result in dest
 
   **Call shape [`glm_quat_sub`](../../docs/core_catalog/bindings/math.lm2#L28480):**
 
   ```lm2
-  math\linear\cglm\quat_sub(input_p input_q input_dest)
+  math.linear\cglm\quat_sub(input_p input_q input_dest)
   ```
 
   **Implementation in header:** [quat.h:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-362) · [LMX adapter: math.lm2:28436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28436)
@@ -1654,14 +1654,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\quatv`](../../docs/core_catalog/bindings/math.lm2#L23442)
+- [`math.linear\quatv`](../../docs/core_catalog/bindings/math.lm2#L23442)
 
   creates NEW quaternion with axis vector
 
   **Call shape [`glm_quatv`](../../docs/core_catalog/bindings/math.lm2#L23442):**
 
   ```lm2
-  math\linear\cglm\quatv(input_q input_angle input_axis)
+  math.linear\cglm\quatv(input_q input_angle input_axis)
   ```
 
   **Implementation in header:** [quat.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-152) · [LMX adapter: math.lm2:23426](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23426)
@@ -1674,12 +1674,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\versor_print`](../../docs/core_catalog/bindings/math.lm2#L23374)
+- [`math.linear\versor_print`](../../docs/core_catalog/bindings/math.lm2#L23374)
 
   **Call shape [`glm_versor_print`](../../docs/core_catalog/bindings/math.lm2#L23374):**
 
   ```lm2
-  math\linear\cglm\versor_print(input_vec input_ostream)
+  math.linear\cglm\versor_print(input_vec input_ostream)
   ```
 
   **Implementation in header:** [io.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fio.h&lang=en#line-367) · [LMX adapter: math.lm2:23362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23362)
@@ -1692,12 +1692,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_quat`](../../docs/core_catalog/bindings/math.lm2#L23388)
+- [`math.linear\glmc_quat`](../../docs/core_catalog/bindings/math.lm2#L23388)
 
   **Call shape [`glmc_quat`](../../docs/core_catalog/bindings/math.lm2#L23388):**
 
   ```lm2
-  math\linear\cglm\glmc_quat(input_q input_angle input_x input_y input_z)
+  math.linear\cglm\glmc_quat(input_q input_angle input_x input_y input_z)
   ```
 
   **C implementation:** [quat.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-31)
@@ -1710,12 +1710,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_quat_add`](../../docs/core_catalog/bindings/math.lm2#L28442)
+- [`math.linear\glmc_quat_add`](../../docs/core_catalog/bindings/math.lm2#L28442)
 
   **Call shape [`glmc_quat_add`](../../docs/core_catalog/bindings/math.lm2#L28442):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_add(input_p input_q input_dest)
+  math.linear\cglm\glmc_quat_add(input_p input_q input_dest)
   ```
 
   **C implementation:** [quat.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-91)
@@ -1728,12 +1728,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L28506)
+- [`math.linear\glmc_quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L28506)
 
   **Call shape [`glmc_quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L28506):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_conjugate(input_q input_dest)
+  math.linear\cglm\glmc_quat_conjugate(input_q input_dest)
   ```
 
   **C implementation:** [quat.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-79)
@@ -1746,12 +1746,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_quat_dot`](../../docs/core_catalog/bindings/math.lm2#L28490)
+- [`math.linear\glmc_quat_dot`](../../docs/core_catalog/bindings/math.lm2#L28490)
 
   **Call shape [`glmc_quat_dot`](../../docs/core_catalog/bindings/math.lm2#L28490):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_dot(input_p input_q)
+  math.linear\cglm\glmc_quat_dot(input_p input_q)
   ```
 
   **C implementation:** [quat.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-73)
@@ -1764,12 +1764,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_quat_imag`](../../docs/core_catalog/bindings/math.lm2#L23539)
+- [`math.linear\glmc_quat_imag`](../../docs/core_catalog/bindings/math.lm2#L23539)
 
   **Call shape [`glmc_quat_imag`](../../docs/core_catalog/bindings/math.lm2#L23539):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_imag(input_q input_dest)
+  math.linear\cglm\glmc_quat_imag(input_q input_dest)
   ```
 
   **C implementation:** [quat.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-109)
@@ -1782,12 +1782,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L28566)
+- [`math.linear\glmc_quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L28566)
 
   **Call shape [`glmc_quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L28566):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_imaglen(input_q)
+  math.linear\cglm\glmc_quat_imaglen(input_q)
   ```
 
   **C implementation:** [quat.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-121)
@@ -1800,12 +1800,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L23545)
+- [`math.linear\glmc_quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L23545)
 
   **Call shape [`glmc_quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L23545):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_imagn(input_q input_dest)
+  math.linear\cglm\glmc_quat_imagn(input_q input_dest)
   ```
 
   **C implementation:** [quat.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-115)
@@ -1818,12 +1818,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_quat_inv`](../../docs/core_catalog/bindings/math.lm2#L28518)
+- [`math.linear\glmc_quat_inv`](../../docs/core_catalog/bindings/math.lm2#L28518)
 
   **Call shape [`glmc_quat_inv`](../../docs/core_catalog/bindings/math.lm2#L28518):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_inv(input_q input_dest)
+  math.linear\cglm\glmc_quat_inv(input_q input_dest)
   ```
 
   **C implementation:** [quat.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-85)
@@ -1836,12 +1836,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_quat_mul`](../../docs/core_catalog/bindings/math.lm2#L28449)
+- [`math.linear\glmc_quat_mul`](../../docs/core_catalog/bindings/math.lm2#L28449)
 
   **Call shape [`glmc_quat_mul`](../../docs/core_catalog/bindings/math.lm2#L28449):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_mul(input_p input_q input_dest)
+  math.linear\cglm\glmc_quat_mul(input_p input_q input_dest)
   ```
 
   **C implementation:** [quat.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-139)
@@ -1854,12 +1854,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_quat_norm`](../../docs/core_catalog/bindings/math.lm2#L28571)
+- [`math.linear\glmc_quat_norm`](../../docs/core_catalog/bindings/math.lm2#L28571)
 
   **Call shape [`glmc_quat_norm`](../../docs/core_catalog/bindings/math.lm2#L28571):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_norm(input_q)
+  math.linear\cglm\glmc_quat_norm(input_q)
   ```
 
   **C implementation:** [quat.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-55)
@@ -1872,12 +1872,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L28613)
+- [`math.linear\glmc_quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L28613)
 
   **Call shape [`glmc_quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L28613):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_normalize(input_q)
+  math.linear\cglm\glmc_quat_normalize(input_q)
   ```
 
   **C implementation:** [quat.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-67)
@@ -1890,12 +1890,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_quat_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L28524)
+- [`math.linear\glmc_quat_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L28524)
 
   **Call shape [`glmc_quat_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L28524):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_normalize_to(input_q input_dest)
+  math.linear\cglm\glmc_quat_normalize_to(input_q input_dest)
   ```
 
   **C implementation:** [quat.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-61)
@@ -1908,12 +1908,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_quat_real`](../../docs/core_catalog/bindings/math.lm2#L28576)
+- [`math.linear\glmc_quat_real`](../../docs/core_catalog/bindings/math.lm2#L28576)
 
   **Call shape [`glmc_quat_real`](../../docs/core_catalog/bindings/math.lm2#L28576):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_real(input_q)
+  math.linear\cglm\glmc_quat_real(input_q)
   ```
 
   **C implementation:** [quat.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-103)
@@ -1926,12 +1926,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_quat_sub`](../../docs/core_catalog/bindings/math.lm2#L28456)
+- [`math.linear\glmc_quat_sub`](../../docs/core_catalog/bindings/math.lm2#L28456)
 
   **Call shape [`glmc_quat_sub`](../../docs/core_catalog/bindings/math.lm2#L28456):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_sub(input_p input_q input_dest)
+  math.linear\cglm\glmc_quat_sub(input_p input_q input_dest)
   ```
 
   **C implementation:** [quat.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-97)
@@ -1944,12 +1944,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_quatv`](../../docs/core_catalog/bindings/math.lm2#L23434)
+- [`math.linear\glmc_quatv`](../../docs/core_catalog/bindings/math.lm2#L23434)
 
   **Call shape [`glmc_quatv`](../../docs/core_catalog/bindings/math.lm2#L23434):**
 
   ```lm2
-  math\linear\cglm\glmc_quatv(input_q input_angle input_axis)
+  math.linear\cglm\glmc_quatv(input_q input_angle input_axis)
   ```
 
   **C implementation:** [quat.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-37)
@@ -1962,12 +1962,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_versor_print`](../../docs/core_catalog/bindings/math.lm2#L23368)
+- [`math.linear\glmc_versor_print`](../../docs/core_catalog/bindings/math.lm2#L23368)
 
   **Call shape [`glmc_versor_print`](../../docs/core_catalog/bindings/math.lm2#L23368):**
 
   ```lm2
-  math\linear\cglm\glmc_versor_print(input_vec input_ostream)
+  math.linear\cglm\glmc_versor_print(input_vec input_ostream)
   ```
 
   **C implementation:** [io.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fio.c&lang=en#line-43)
@@ -1980,7 +1980,7 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_quat`](../../docs/core_catalog/bindings/math.lm2#L8856)
+- [`math.linear\glms_quat`](../../docs/core_catalog/bindings/math.lm2#L8856)
 
   creates NEW quaternion with individual axis components
 
@@ -1989,7 +1989,7 @@ Rotation representation, quaternion composition and interpolation.
   **Call shape [`glms_quat`](../../docs/core_catalog/bindings/math.lm2#L8856):**
 
   ```lm2
-  math\linear\cglm\glms_quat(input_angle input_x input_y input_z)
+  math.linear\cglm\glms_quat(input_angle input_x input_y input_z)
   ```
 
   **Implementation in header:** [quat.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-150) · [LMX adapter: math.lm2:8846](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-8846)
@@ -2002,7 +2002,7 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_quat_`](../../docs/core_catalog/bindings/math.lm2#L9813)
+- [`math.linear\glms_quat_`](../../docs/core_catalog/bindings/math.lm2#L9813)
 
   makes given quat to identity
 
@@ -2011,7 +2011,7 @@ Rotation representation, quaternion composition and interpolation.
   **Call shape [`glms_quat_`](../../docs/core_catalog/bindings/math.lm2#L9813):**
 
   ```lm2
-  math\linear\cglm\glms_quat_(input_arg1)
+  math.linear\cglm\glms_quat_(input_arg1)
   ```
 
   <details>
@@ -2061,12 +2061,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_quat_add`](../../docs/core_catalog/bindings/math.lm2#L28636)
+- [`math.linear\glms_quat_add`](../../docs/core_catalog/bindings/math.lm2#L28636)
 
   **Call shape [`glms_quat_add`](../../docs/core_catalog/bindings/math.lm2#L28636):**
 
   ```lm2
-  math\linear\cglm\glms_quat_add(input_p input_q)
+  math.linear\cglm\glms_quat_add(input_p input_q)
   ```
 
   **Implementation in header:** [quat.h:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-246) · [LMX adapter: math.lm2:28630](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28630)
@@ -2079,12 +2079,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L28667)
+- [`math.linear\glms_quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L28667)
 
   **Call shape [`glms_quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L28667):**
 
   ```lm2
-  math\linear\cglm\glms_quat_conjugate(input_q)
+  math.linear\cglm\glms_quat_conjugate(input_q)
   ```
 
   **Implementation in header:** [quat.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-217) · [LMX adapter: math.lm2:28662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28662)
@@ -2097,12 +2097,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_quat_dot`](../../docs/core_catalog/bindings/math.lm2#L28658)
+- [`math.linear\glms_quat_dot`](../../docs/core_catalog/bindings/math.lm2#L28658)
 
   **Call shape [`glms_quat_dot`](../../docs/core_catalog/bindings/math.lm2#L28658):**
 
   ```lm2
-  math\linear\cglm\glms_quat_dot(input_p input_q)
+  math.linear\cglm\glms_quat_dot(input_p input_q)
   ```
 
   **Implementation in header:** [quat.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-205) · [LMX adapter: math.lm2:28652](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28652)
@@ -2115,12 +2115,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L28691)
+- [`math.linear\glms_quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L28691)
 
   **Call shape [`glms_quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L28691):**
 
   ```lm2
-  math\linear\cglm\glms_quat_imaglen(input_q)
+  math.linear\cglm\glms_quat_imaglen(input_q)
   ```
 
   **Implementation in header:** [quat.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-287) · [LMX adapter: math.lm2:28681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28681)
@@ -2133,12 +2133,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L28740)
+- [`math.linear\glms_quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L28740)
 
   **Call shape [`glms_quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L28740):**
 
   ```lm2
-  math\linear\cglm\glms_quat_imagn(input_q)
+  math.linear\cglm\glms_quat_imagn(input_q)
   ```
 
   **Implementation in header:** [quat.h:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-274) · [LMX adapter: math.lm2:28730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28730)
@@ -2151,12 +2151,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_quat_inv`](../../docs/core_catalog/bindings/math.lm2#L28672)
+- [`math.linear\glms_quat_inv`](../../docs/core_catalog/bindings/math.lm2#L28672)
 
   **Call shape [`glms_quat_inv`](../../docs/core_catalog/bindings/math.lm2#L28672):**
 
   ```lm2
-  math\linear\cglm\glms_quat_inv(input_q)
+  math.linear\cglm\glms_quat_inv(input_q)
   ```
 
   **Implementation in header:** [quat.h:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-231) · [LMX adapter: math.lm2:28662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28662)
@@ -2169,12 +2169,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_quat_mul`](../../docs/core_catalog/bindings/math.lm2#L28642)
+- [`math.linear\glms_quat_mul`](../../docs/core_catalog/bindings/math.lm2#L28642)
 
   **Call shape [`glms_quat_mul`](../../docs/core_catalog/bindings/math.lm2#L28642):**
 
   ```lm2
-  math\linear\cglm\glms_quat_mul(input_p input_q)
+  math.linear\cglm\glms_quat_mul(input_p input_q)
   ```
 
   **Implementation in header:** [quat.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-330) · [LMX adapter: math.lm2:28630](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28630)
@@ -2187,12 +2187,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_quat_norm`](../../docs/core_catalog/bindings/math.lm2#L28696)
+- [`math.linear\glms_quat_norm`](../../docs/core_catalog/bindings/math.lm2#L28696)
 
   **Call shape [`glms_quat_norm`](../../docs/core_catalog/bindings/math.lm2#L28696):**
 
   ```lm2
-  math\linear\cglm\glms_quat_norm(input_q)
+  math.linear\cglm\glms_quat_norm(input_q)
   ```
 
   **Implementation in header:** [quat.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-178) · [LMX adapter: math.lm2:28681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28681)
@@ -2205,12 +2205,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L28677)
+- [`math.linear\glms_quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L28677)
 
   **Call shape [`glms_quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L28677):**
 
   ```lm2
-  math\linear\cglm\glms_quat_normalize(input_q)
+  math.linear\cglm\glms_quat_normalize(input_q)
   ```
 
   **Implementation in header:** [quat.h:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-190) · [LMX adapter: math.lm2:28662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28662)
@@ -2223,12 +2223,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_quat_sub`](../../docs/core_catalog/bindings/math.lm2#L28648)
+- [`math.linear\glms_quat_sub`](../../docs/core_catalog/bindings/math.lm2#L28648)
 
   **Call shape [`glms_quat_sub`](../../docs/core_catalog/bindings/math.lm2#L28648):**
 
   ```lm2
-  math\linear\cglm\glms_quat_sub(input_p input_q)
+  math.linear\cglm\glms_quat_sub(input_p input_q)
   ```
 
   **Implementation in header:** [quat.h:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-261) · [LMX adapter: math.lm2:28630](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28630)
@@ -2241,7 +2241,7 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_quatv`](../../docs/core_catalog/bindings/math.lm2#L14033)
+- [`math.linear\glms_quatv`](../../docs/core_catalog/bindings/math.lm2#L14033)
 
   creates NEW quaternion with axis vector
 
@@ -2250,7 +2250,7 @@ Rotation representation, quaternion composition and interpolation.
   **Call shape [`glms_quatv`](../../docs/core_catalog/bindings/math.lm2#L14033):**
 
   ```lm2
-  math\linear\cglm\glms_quatv(input_angle input_axis)
+  math.linear\cglm\glms_quatv(input_angle input_axis)
   ```
 
   **Implementation in header:** [quat.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-133) · [LMX adapter: math.lm2:14024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-14024)
@@ -2263,12 +2263,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_versor_print`](../../docs/core_catalog/bindings/math.lm2#L23698)
+- [`math.linear\glms_versor_print`](../../docs/core_catalog/bindings/math.lm2#L23698)
 
   **Call shape [`glms_versor_print`](../../docs/core_catalog/bindings/math.lm2#L23698):**
 
   ```lm2
-  math\linear\cglm\glms_versor_print(input_vec input_ostream)
+  math.linear\cglm\glms_versor_print(input_vec input_ostream)
   ```
 
   **Implementation in header:** [io.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fio.h&lang=en#line-91) · [LMX adapter: math.lm2:23692](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23692)
@@ -2281,14 +2281,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\qf16_add`](../../docs/core_catalog/bindings/math.lm2#L32669)
+- [`math.linear\qf16_add`](../../docs/core_catalog/bindings/math.lm2#L32669)
 
   Add two quaternions, dest = q + r
 
   **Call shape [`qf16_add`](../../docs/core_catalog/bindings/math.lm2#L32669):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_add(input_dest input_q input_r)
+  math.linear\libfixmatrix\qf16_add(input_dest input_q input_r)
   ```
 
   **C implementation:** [fixquat.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=en#line-25)
@@ -2301,14 +2301,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\qf16_avg`](../../docs/core_catalog/bindings/math.lm2#L32695)
+- [`math.linear\qf16_avg`](../../docs/core_catalog/bindings/math.lm2#L32695)
 
   Weighted average of two quaternions Think of it as q = w * q1 + (1 - w) * q2, but the internal algorithm considers attitudes.
 
   **Call shape [`qf16_avg`](../../docs/core_catalog/bindings/math.lm2#L32695):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_avg(input_dest input_q1 input_q2 input_weight)
+  math.linear\libfixmatrix\qf16_avg(input_dest input_q1 input_q2 input_weight)
   ```
 
   <details>
@@ -2329,14 +2329,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\qf16_conj`](../../docs/core_catalog/bindings/math.lm2#L32612)
+- [`math.linear\qf16_conj`](../../docs/core_catalog/bindings/math.lm2#L32612)
 
   Conjugate of quaternion
 
   **Call shape [`qf16_conj`](../../docs/core_catalog/bindings/math.lm2#L32612):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_conj(input_dest input_q)
+  math.linear\libfixmatrix\qf16_conj(input_dest input_q)
   ```
 
   **C implementation:** [fixquat.c:5](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=en#line-5)
@@ -2349,14 +2349,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\qf16_div_s`](../../docs/core_catalog/bindings/math.lm2#L32646)
+- [`math.linear\qf16_div_s`](../../docs/core_catalog/bindings/math.lm2#L32646)
 
   Divide quaternion by scalar
 
   **Call shape [`qf16_div_s`](../../docs/core_catalog/bindings/math.lm2#L32646):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_div_s(input_dest input_q input_s)
+  math.linear\libfixmatrix\qf16_div_s(input_dest input_q input_s)
   ```
 
   **C implementation:** [fixquat.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=en#line-43)
@@ -2369,14 +2369,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\qf16_dot`](../../docs/core_catalog/bindings/math.lm2#L32894)
+- [`math.linear\qf16_dot`](../../docs/core_catalog/bindings/math.lm2#L32894)
 
   Dot product of two quaternions
 
   **Call shape [`qf16_dot`](../../docs/core_catalog/bindings/math.lm2#L32894):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_dot(input_q input_r)
+  math.linear\libfixmatrix\qf16_dot(input_q input_r)
   ```
 
   **C implementation:** [fixquat.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=en#line-51)
@@ -2389,12 +2389,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\qf16_from_v3d`](../../docs/core_catalog/bindings/math.lm2#L32722)
+- [`math.linear\qf16_from_v3d`](../../docs/core_catalog/bindings/math.lm2#L32722)
 
   **Call shape [`qf16_from_v3d`](../../docs/core_catalog/bindings/math.lm2#L32722):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_from_v3d(input_q input_v input_a)
+  math.linear\libfixmatrix\qf16_from_v3d(input_q input_v input_a)
   ```
 
   **Implementation in header:** [fixquat.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=en#line-58) · [LMX adapter: math.lm2:32714](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-32714)
@@ -2407,14 +2407,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\qf16_mul`](../../docs/core_catalog/bindings/math.lm2#L32679)
+- [`math.linear\qf16_mul`](../../docs/core_catalog/bindings/math.lm2#L32679)
 
   Multiply two quaternions, dest = q * r.
 
   **Call shape [`qf16_mul`](../../docs/core_catalog/bindings/math.lm2#L32679):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_mul(input_dest input_q input_r)
+  math.linear\libfixmatrix\qf16_mul(input_dest input_q input_r)
   ```
 
   <details>
@@ -2434,14 +2434,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\qf16_mul_s`](../../docs/core_catalog/bindings/math.lm2#L32654)
+- [`math.linear\qf16_mul_s`](../../docs/core_catalog/bindings/math.lm2#L32654)
 
   Multiply quaternion by scalar
 
   **Call shape [`qf16_mul_s`](../../docs/core_catalog/bindings/math.lm2#L32654):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_mul_s(input_dest input_q input_s)
+  math.linear\libfixmatrix\qf16_mul_s(input_dest input_q input_s)
   ```
 
   **C implementation:** [fixquat.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=en#line-34)
@@ -2454,14 +2454,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\qf16_norm`](../../docs/core_catalog/bindings/math.lm2#L32881)
+- [`math.linear\qf16_norm`](../../docs/core_catalog/bindings/math.lm2#L32881)
 
   Quaternion norm
 
   **Call shape [`qf16_norm`](../../docs/core_catalog/bindings/math.lm2#L32881):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_norm(input_q)
+  math.linear\libfixmatrix\qf16_norm(input_q)
   ```
 
   **C implementation:** [fixquat.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=en#line-57)
@@ -2474,14 +2474,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\qf16_normalize`](../../docs/core_catalog/bindings/math.lm2#L32619)
+- [`math.linear\qf16_normalize`](../../docs/core_catalog/bindings/math.lm2#L32619)
 
   Normalize quaternion
 
   **Call shape [`qf16_normalize`](../../docs/core_catalog/bindings/math.lm2#L32619):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_normalize(input_dest input_q)
+  math.linear\libfixmatrix\qf16_normalize(input_dest input_q)
   ```
 
   **C implementation:** [fixquat.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=en#line-63)
@@ -2494,14 +2494,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\qf16_pow`](../../docs/core_catalog/bindings/math.lm2#L32633)
+- [`math.linear\qf16_pow`](../../docs/core_catalog/bindings/math.lm2#L32633)
 
   Quaternion power (exponentation)
 
   **Call shape [`qf16_pow`](../../docs/core_catalog/bindings/math.lm2#L32633):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_pow(input_dest input_q input_power)
+  math.linear\libfixmatrix\qf16_pow(input_dest input_q input_power)
   ```
 
   <details>
@@ -2521,12 +2521,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`math\linear\qf16_to_v3d`](../../docs/core_catalog/bindings/math.lm2#L32797)
+- [`math.linear\qf16_to_v3d`](../../docs/core_catalog/bindings/math.lm2#L32797)
 
   **Call shape [`qf16_to_v3d`](../../docs/core_catalog/bindings/math.lm2#L32797):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_to_v3d(input_v input_q)
+  math.linear\libfixmatrix\qf16_to_v3d(input_v input_q)
   ```
 
   **Implementation in header:** [fixquat.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=en#line-66) · [LMX adapter: math.lm2:32791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-32791)
@@ -2539,12 +2539,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\quat_conj`](../../docs/core_catalog/bindings/math.lm2#L33391)
+- [`math.linear\quat_conj`](../../docs/core_catalog/bindings/math.lm2#L33391)
 
   **Call shape [`quat_conj`](../../docs/core_catalog/bindings/math.lm2#L33391):**
 
   ```lm2
-  math\linear\linmath\quat_conj(input_r input_q)
+  math.linear\linmath\quat_conj(input_r input_q)
   ```
 
   **Implementation in header:** [linmath.h:467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-467) · [LMX adapter: math.lm2:33385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33385)
@@ -2557,12 +2557,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\linmath\quat_mul`](../../docs/core_catalog/bindings/math.lm2#L33403)
+- [`math.linear\linmath\quat_mul`](../../docs/core_catalog/bindings/math.lm2#L33403)
 
   **Call shape [`quat_mul`](../../docs/core_catalog/bindings/math.lm2#L33403):**
 
   ```lm2
-  math\linear\linmath\quat_mul(input_r input_p input_q)
+  math.linear\linmath\quat_mul(input_r input_p input_q)
   ```
 
   **Implementation in header:** [linmath.h:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-454) · [LMX adapter: math.lm2:33396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33396)
@@ -2575,12 +2575,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\quat_mul_vec3`](../../docs/core_catalog/bindings/math.lm2#L33483)
+- [`math.linear\quat_mul_vec3`](../../docs/core_catalog/bindings/math.lm2#L33483)
 
   **Call shape [`quat_mul_vec3`](../../docs/core_catalog/bindings/math.lm2#L33483):**
 
   ```lm2
-  math\linear\linmath\quat_mul_vec3(input_r input_q input_v)
+  math.linear\linmath\quat_mul_vec3(input_r input_q input_v)
   ```
 
   **Implementation in header:** [linmath.h:482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-482) · [LMX adapter: math.lm2:33475](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33475)
@@ -2604,14 +2604,14 @@ Rotation representation, quaternion composition and interpolation.
 | `angle` | Rotation angle in radians. |
 | `dest`, `r` | Resulting vector, quaternion or matrix of the appropriate type. |
 
-- [`math\linear\quat_angle`](../../docs/core_catalog/bindings/math.lm2#L28582)
+- [`math.linear\quat_angle`](../../docs/core_catalog/bindings/math.lm2#L28582)
 
   returns angle of quaternion
 
   **Call shape [`glm_quat_angle`](../../docs/core_catalog/bindings/math.lm2#L28582):**
 
   ```lm2
-  math\linear\cglm\quat_angle(input_q)
+  math.linear\cglm\quat_angle(input_q)
   ```
 
   <a id="worked-capi_10e69ae1930261cc"></a>
@@ -2620,7 +2620,7 @@ Rotation representation, quaternion composition and interpolation.
   The quaternion q turns a camera by a quarter turn. Express the angle in degrees.
 
   ```lm2
-  float: radians := math\linear\cglm\quat_angle(q), degrees := radians * 57.29578
+  float: radians := math.linear\cglm\quat_angle(q), degrees := radians * 57.29578
   ```
 
   About 1.57 radians converts to 90°.
@@ -2635,14 +2635,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\quat_axis`](../../docs/core_catalog/bindings/math.lm2#L23552)
+- [`math.linear\quat_axis`](../../docs/core_catalog/bindings/math.lm2#L23552)
 
   axis of quaternion
 
   **Call shape [`glm_quat_axis`](../../docs/core_catalog/bindings/math.lm2#L23552):**
 
   ```lm2
-  math\linear\cglm\quat_axis(input_q input_dest)
+  math.linear\cglm\quat_axis(input_q input_dest)
   ```
 
   **Implementation in header:** [quat.h:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-437) · [LMX adapter: math.lm2:23527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23527)
@@ -2655,14 +2655,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\quat_for`](../../docs/core_catalog/bindings/math.lm2#L21628)
+- [`math.linear\quat_for`](../../docs/core_catalog/bindings/math.lm2#L21628)
 
   creates look rotation quaternion
 
   **Call shape [`glm_quat_for`](../../docs/core_catalog/bindings/math.lm2#L21628):**
 
   ```lm2
-  math\linear\cglm\quat_for(input_dir input_up input_dest)
+  math.linear\cglm\quat_for(input_dir input_up input_dest)
   ```
 
   **Implementation in header:** [quat.h:819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-819) · [LMX adapter: math.lm2:21613](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-21613)
@@ -2675,14 +2675,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\quat_forp`](../../docs/core_catalog/bindings/math.lm2#L21556)
+- [`math.linear\quat_forp`](../../docs/core_catalog/bindings/math.lm2#L21556)
 
   creates look rotation quaternion using source and destination positions p suffix stands for position
 
   **Call shape [`glm_quat_forp`](../../docs/core_catalog/bindings/math.lm2#L21556):**
 
   ```lm2
-  math\linear\cglm\quat_forp(input_from input_to input_up input_dest)
+  math.linear\cglm\quat_forp(input_from input_to input_up input_dest)
   ```
 
   **Implementation in header:** [quat.h:844](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-844) · [LMX adapter: math.lm2:21539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-21539)
@@ -2695,14 +2695,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L21609)
+- [`math.linear\quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L21609)
 
   compute quaternion rotating vector A to vector B
 
   **Call shape [`glm_quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L21609):**
 
   ```lm2
-  math\linear\cglm\quat_from_vecs(input_a input_b input_dest)
+  math.linear\cglm\quat_from_vecs(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [quat.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-205) · [LMX adapter: math.lm2:21594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-21594)
@@ -2715,14 +2715,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\quat_look`](../../docs/core_catalog/bindings/math.lm2#L21816)
+- [`math.linear\quat_look`](../../docs/core_catalog/bindings/math.lm2#L21816)
 
   creates view matrix using quaternion as camera orientation
 
   **Call shape [`glm_quat_look`](../../docs/core_catalog/bindings/math.lm2#L21816):**
 
   ```lm2
-  math\linear\cglm\quat_look(input_eye input_ori input_dest)
+  math.linear\cglm\quat_look(input_eye input_ori input_dest)
   ```
 
   **Implementation in header:** [quat.h:801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-801) · [LMX adapter: math.lm2:21800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-21800)
@@ -2735,14 +2735,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L18111)
+- [`math.linear\quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L18111)
 
   rotate existing transform matrix using quaternion
 
   **Call shape [`glm_quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L18111):**
 
   ```lm2
-  math\linear\cglm\quat_rotate(input_m input_q input_dest)
+  math.linear\cglm\quat_rotate(input_m input_q input_dest)
   ```
 
   **Implementation in header:** [quat.h:887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-887) · [LMX adapter: math.lm2:18095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18095)
@@ -2755,14 +2755,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L18132)
+- [`math.linear\quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L18132)
 
   rotate existing transform matrix using quaternion at pivot point
 
   **Call shape [`glm_quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L18132):**
 
   ```lm2
-  math\linear\cglm\quat_rotate_at(input_m input_q input_pivot)
+  math.linear\cglm\quat_rotate_at(input_m input_q input_pivot)
   ```
 
   **Implementation in header:** [quat.h:902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-902) · [LMX adapter: math.lm2:18116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18116)
@@ -2775,14 +2775,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L18140)
+- [`math.linear\quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L18140)
 
   rotate NEW transform matrix using quaternion at pivot point
 
   **Call shape [`glm_quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L18140):**
 
   ```lm2
-  math\linear\cglm\quat_rotate_atm(input_m input_q input_pivot)
+  math.linear\cglm\quat_rotate_atm(input_m input_q input_pivot)
   ```
 
   <details>
@@ -2805,14 +2805,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L23590)
+- [`math.linear\quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L23590)
 
   rotate vector using using quaternion
 
   **Call shape [`glm_quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L23590):**
 
   ```lm2
-  math\linear\cglm\quat_rotatev(input_q input_v input_dest)
+  math.linear\cglm\quat_rotatev(input_q input_v input_dest)
   ```
 
   **Implementation in header:** [quat.h:859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-859) · [LMX adapter: math.lm2:23582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23582)
@@ -2825,12 +2825,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_quat_angle`](../../docs/core_catalog/bindings/math.lm2#L28561)
+- [`math.linear\glmc_quat_angle`](../../docs/core_catalog/bindings/math.lm2#L28561)
 
   **Call shape [`glmc_quat_angle`](../../docs/core_catalog/bindings/math.lm2#L28561):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_angle(input_q)
+  math.linear\cglm\glmc_quat_angle(input_q)
   ```
 
   **C implementation:** [quat.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-127)
@@ -2843,12 +2843,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_quat_axis`](../../docs/core_catalog/bindings/math.lm2#L23533)
+- [`math.linear\glmc_quat_axis`](../../docs/core_catalog/bindings/math.lm2#L23533)
 
   **Call shape [`glmc_quat_axis`](../../docs/core_catalog/bindings/math.lm2#L23533):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_axis(input_q input_dest)
+  math.linear\cglm\glmc_quat_axis(input_q input_dest)
   ```
 
   **C implementation:** [quat.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-133)
@@ -2861,12 +2861,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_quat_for`](../../docs/core_catalog/bindings/math.lm2#L21620)
+- [`math.linear\glmc_quat_for`](../../docs/core_catalog/bindings/math.lm2#L21620)
 
   **Call shape [`glmc_quat_for`](../../docs/core_catalog/bindings/math.lm2#L21620):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_for(input_dir input_up input_dest)
+  math.linear\cglm\glmc_quat_for(input_dir input_up input_dest)
   ```
 
   **C implementation:** [quat.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-205)
@@ -2879,12 +2879,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_quat_forp`](../../docs/core_catalog/bindings/math.lm2#L21547)
+- [`math.linear\glmc_quat_forp`](../../docs/core_catalog/bindings/math.lm2#L21547)
 
   **Call shape [`glmc_quat_forp`](../../docs/core_catalog/bindings/math.lm2#L21547):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_forp(input_from input_to input_up input_dest)
+  math.linear\cglm\glmc_quat_forp(input_from input_to input_up input_dest)
   ```
 
   **C implementation:** [quat.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-211)
@@ -2897,12 +2897,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L21601)
+- [`math.linear\glmc_quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L21601)
 
   **Call shape [`glmc_quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L21601):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_from_vecs(input_a input_b input_dest)
+  math.linear\cglm\glmc_quat_from_vecs(input_a input_b input_dest)
   ```
 
   **C implementation:** [quat.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-49)
@@ -2915,12 +2915,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_quat_look`](../../docs/core_catalog/bindings/math.lm2#L21808)
+- [`math.linear\glmc_quat_look`](../../docs/core_catalog/bindings/math.lm2#L21808)
 
   **Call shape [`glmc_quat_look`](../../docs/core_catalog/bindings/math.lm2#L21808):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_look(input_eye input_ori input_dest)
+  math.linear\cglm\glmc_quat_look(input_eye input_ori input_dest)
   ```
 
   **C implementation:** [quat.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-199)
@@ -2933,12 +2933,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L18103)
+- [`math.linear\glmc_quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L18103)
 
   **Call shape [`glmc_quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L18103):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_rotate(input_m input_q input_dest)
+  math.linear\cglm\glmc_quat_rotate(input_m input_q input_dest)
   ```
 
   **C implementation:** [quat.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-223)
@@ -2951,12 +2951,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L18152)
+- [`math.linear\glmc_quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L18152)
 
   **Call shape [`glmc_quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L18152):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_rotate_at(input_model input_q input_pivot)
+  math.linear\cglm\glmc_quat_rotate_at(input_model input_q input_pivot)
   ```
 
   **C implementation:** [quat.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-229)
@@ -2969,12 +2969,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L18124)
+- [`math.linear\glmc_quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L18124)
 
   **Call shape [`glmc_quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L18124):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_rotate_atm(input_m input_q input_pivot)
+  math.linear\cglm\glmc_quat_rotate_atm(input_m input_q input_pivot)
   ```
 
   **C implementation:** [quat.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-235)
@@ -2987,12 +2987,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L23578)
+- [`math.linear\glmc_quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L23578)
 
   **Call shape [`glmc_quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L23578):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_rotatev(input_from input_to input_dest)
+  math.linear\cglm\glmc_quat_rotatev(input_from input_to input_dest)
   ```
 
   **C implementation:** [quat.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-217)
@@ -3005,12 +3005,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_quat_angle`](../../docs/core_catalog/bindings/math.lm2#L28686)
+- [`math.linear\glms_quat_angle`](../../docs/core_catalog/bindings/math.lm2#L28686)
 
   **Call shape [`glms_quat_angle`](../../docs/core_catalog/bindings/math.lm2#L28686):**
 
   ```lm2
-  math\linear\cglm\glms_quat_angle(input_q)
+  math.linear\cglm\glms_quat_angle(input_q)
   ```
 
   **Implementation in header:** [quat.h:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-298) · [LMX adapter: math.lm2:28681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28681)
@@ -3023,12 +3023,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_quat_axis`](../../docs/core_catalog/bindings/math.lm2#L28735)
+- [`math.linear\glms_quat_axis`](../../docs/core_catalog/bindings/math.lm2#L28735)
 
   **Call shape [`glms_quat_axis`](../../docs/core_catalog/bindings/math.lm2#L28735):**
 
   ```lm2
-  math\linear\cglm\glms_quat_axis(input_q)
+  math.linear\cglm\glms_quat_axis(input_q)
   ```
 
   **Implementation in header:** [quat.h:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-310) · [LMX adapter: math.lm2:28730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28730)
@@ -3041,12 +3041,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_quat_for`](../../docs/core_catalog/bindings/math.lm2#L26687)
+- [`math.linear\glms_quat_for`](../../docs/core_catalog/bindings/math.lm2#L26687)
 
   **Call shape [`glms_quat_for`](../../docs/core_catalog/bindings/math.lm2#L26687):**
 
   ```lm2
-  math\linear\cglm\glms_quat_for(input_dir input_up)
+  math.linear\cglm\glms_quat_for(input_dir input_up)
   ```
 
   **Implementation in header:** [quat.h:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-502) · [LMX adapter: math.lm2:26679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-26679)
@@ -3059,12 +3059,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_quat_forp`](../../docs/core_catalog/bindings/math.lm2#L26868)
+- [`math.linear\glms_quat_forp`](../../docs/core_catalog/bindings/math.lm2#L26868)
 
   **Call shape [`glms_quat_forp`](../../docs/core_catalog/bindings/math.lm2#L26868):**
 
   ```lm2
-  math\linear\cglm\glms_quat_forp(input_from input_to input_up)
+  math.linear\cglm\glms_quat_forp(input_from input_to input_up)
   ```
 
   **Implementation in header:** [quat.h:519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-519) · [LMX adapter: math.lm2:26858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-26858)
@@ -3077,12 +3077,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L26511)
+- [`math.linear\glms_quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L26511)
 
   **Call shape [`glms_quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L26511):**
 
   ```lm2
-  math\linear\cglm\glms_quat_from_vecs(input_a input_b)
+  math.linear\cglm\glms_quat_from_vecs(input_a input_b)
   ```
 
   **Implementation in header:** [quat.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-165) · [LMX adapter: math.lm2:26503](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-26503)
@@ -3095,12 +3095,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_quat_look`](../../docs/core_catalog/bindings/math.lm2#L22464)
+- [`math.linear\glms_quat_look`](../../docs/core_catalog/bindings/math.lm2#L22464)
 
   **Call shape [`glms_quat_look`](../../docs/core_catalog/bindings/math.lm2#L22464):**
 
   ```lm2
-  math\linear\cglm\glms_quat_look(input_eye input_ori)
+  math.linear\cglm\glms_quat_look(input_eye input_ori)
   ```
 
   **Implementation in header:** [quat.h:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-487) · [LMX adapter: math.lm2:22456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-22456)
@@ -3113,12 +3113,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L19048)
+- [`math.linear\glms_quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L19048)
 
   **Call shape [`glms_quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L19048):**
 
   ```lm2
-  math\linear\cglm\glms_quat_rotate(input_m input_q)
+  math.linear\cglm\glms_quat_rotate(input_m input_q)
   ```
 
   **Implementation in header:** [quat.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-549) · [LMX adapter: math.lm2:19039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19039)
@@ -3131,12 +3131,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L19064)
+- [`math.linear\glms_quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L19064)
 
   **Call shape [`glms_quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L19064):**
 
   ```lm2
-  math\linear\cglm\glms_quat_rotate_at(input_m input_q input_pivot)
+  math.linear\cglm\glms_quat_rotate_at(input_m input_q input_pivot)
   ```
 
   **Implementation in header:** [quat.h:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-563) · [LMX adapter: math.lm2:19053](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19053)
@@ -3149,12 +3149,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L23723)
+- [`math.linear\glms_quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L23723)
 
   **Call shape [`glms_quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L23723):**
 
   ```lm2
-  math\linear\cglm\glms_quat_rotate_atm(input_q input_pivot)
+  math.linear\cglm\glms_quat_rotate_atm(input_q input_pivot)
   ```
 
   **Implementation in header:** [quat.h:581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-581) · [LMX adapter: math.lm2:23716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23716)
@@ -3167,12 +3167,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L23734)
+- [`math.linear\glms_quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L23734)
 
   **Call shape [`glms_quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L23734):**
 
   ```lm2
-  math\linear\cglm\glms_quat_rotatev(input_q input_v)
+  math.linear\cglm\glms_quat_rotatev(input_q input_v)
   ```
 
   **Implementation in header:** [quat.h:534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-534) · [LMX adapter: math.lm2:23727](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23727)
@@ -3185,14 +3185,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\qf16_from_axis_angle`](../../docs/core_catalog/bindings/math.lm2#L32710)
+- [`math.linear\qf16_from_axis_angle`](../../docs/core_catalog/bindings/math.lm2#L32710)
 
   Unit quaternion from axis and angle. Axis should have unit length and angle in radians.
 
   **Call shape [`qf16_from_axis_angle`](../../docs/core_catalog/bindings/math.lm2#L32710):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_from_axis_angle(input_dest input_axis input_angle)
+  math.linear\libfixmatrix\qf16_from_axis_angle(input_dest input_axis input_angle)
   ```
 
   **C implementation:** [fixquat.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=en#line-112)
@@ -3205,14 +3205,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\qf16_rotate`](../../docs/core_catalog/bindings/math.lm2#L32811)
+- [`math.linear\qf16_rotate`](../../docs/core_catalog/bindings/math.lm2#L32811)
 
   Rotate vector using quaternion
 
   **Call shape [`qf16_rotate`](../../docs/core_catalog/bindings/math.lm2#L32811):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_rotate(input_dest input_q input_v)
+  math.linear\libfixmatrix\qf16_rotate(input_dest input_q input_v)
   ```
 
   **C implementation:** [fixquat.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=en#line-142)
@@ -3225,12 +3225,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\linmath\quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L33369)
+- [`math.linear\linmath\quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L33369)
 
   **Call shape [`quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L33369):**
 
   ```lm2
-  math\linear\linmath\quat_rotate(input_r input_angle input_axis)
+  math.linear\linmath\quat_rotate(input_r input_angle input_axis)
   ```
 
   **Implementation in header:** [linmath.h:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-474) · [LMX adapter: math.lm2:33361](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33361)
@@ -3255,16 +3255,16 @@ Rotation representation, quaternion composition and interpolation.
   LinmathQuaternionTurn:
       return: int
       run:
-          math\linear\linmath\vec3:
+          math.linear\linmath\vec3:
               axis := [0.0, 0.0, 1.0]
               direction := [1.0, 0.0, 0.0]
               turned := [0.0, 0.0, 0.0]
-          rotation :math\linear\linmath\quat [0.0, 0.0, 0.0, 1.0]
-          math\linear\linmath\quat_rotate(rotation 1.5707963267948966 axis)
-          math\linear\quat_mul_vec3(turned rotation direction)
-          Standard\assert(math\fabs(turned[0]) < 1e-6)
-          Standard\assert(math\fabs(turned[1] - 1.0) < 1e-6)
-          Standard\assert(math\fabs(turned[2]) < 1e-6)
+          rotation :math.linear\linmath\quat [0.0, 0.0, 0.0, 1.0]
+          math.linear\linmath\quat_rotate(rotation 1.5707963267948966 axis)
+          math.linear\quat_mul_vec3(turned rotation direction)
+          Standard\assert(math.fabs(turned[0]) < 1e-6)
+          Standard\assert(math.fabs(turned[1] - 1.0) < 1e-6)
+          Standard\assert(math.fabs(turned[2]) < 1e-6)
           Standard\puts("turned direction = (0, 1, 0)")
           return: 0
   ```
@@ -3282,14 +3282,14 @@ Rotation representation, quaternion composition and interpolation.
 | `q`, `src`, `dest` | Source quaternion and copy destination; `identity` writes the identity quaternion. |
 | `count` | Number of quaternions in the array for `identity_array`. |
 
-- [`math\linear\quat_copy`](../../docs/core_catalog/bindings/math.lm2#L28538)
+- [`math.linear\quat_copy`](../../docs/core_catalog/bindings/math.lm2#L28538)
 
   copy quaternion to another one
 
   **Call shape [`glm_quat_copy`](../../docs/core_catalog/bindings/math.lm2#L28538):**
 
   ```lm2
-  math\linear\cglm\quat_copy(input_q input_dest)
+  math.linear\cglm\quat_copy(input_q input_dest)
   ```
 
   **Implementation in header:** [quat.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-192) · [LMX adapter: math.lm2:28501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28501)
@@ -3302,14 +3302,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\quat_identity`](../../docs/core_catalog/bindings/math.lm2#L28619)
+- [`math.linear\quat_identity`](../../docs/core_catalog/bindings/math.lm2#L28619)
 
   makes given quat to identity
 
   **Call shape [`glm_quat_identity`](../../docs/core_catalog/bindings/math.lm2#L28619):**
 
   ```lm2
-  math\linear\cglm\quat_identity(input_q)
+  math.linear\cglm\quat_identity(input_q)
   ```
 
   <a id="worked-capi_17358ef8cfa21d14"></a>
@@ -3319,7 +3319,7 @@ Rotation representation, quaternion composition and interpolation.
 
   ```lm2
   if: hasItem
-      math\linear\cglm\quat_identity(q)
+      math.linear\cglm\quat_identity(q)
       calls += 1
   ```
 
@@ -3335,14 +3335,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L23522)
+- [`math.linear\quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L23522)
 
   make given quaternion array's each element identity quaternion
 
   **Call shape [`glm_quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L23522):**
 
   ```lm2
-  math\linear\cglm\quat_identity_array(input_q input_count)
+  math.linear\cglm\quat_identity_array(input_q input_count)
   ```
 
   **Implementation in header:** [quat.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-116) · [LMX adapter: math.lm2:23509](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23509)
@@ -3355,14 +3355,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\quat_init`](../../docs/core_catalog/bindings/math.lm2#L23421)
+- [`math.linear\quat_init`](../../docs/core_catalog/bindings/math.lm2#L23421)
 
   inits quaternion with raw values
 
   **Call shape [`glm_quat_init`](../../docs/core_catalog/bindings/math.lm2#L23421):**
 
   ```lm2
-  math\linear\cglm\quat_init(input_q input_x input_y input_z input_w)
+  math.linear\cglm\quat_init(input_q input_x input_y input_z input_w)
   ```
 
   **Implementation in header:** [quat.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-136) · [LMX adapter: math.lm2:23402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23402)
@@ -3375,14 +3375,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\quat_make`](../../docs/core_catalog/bindings/math.lm2#L13034)
+- [`math.linear\quat_make`](../../docs/core_catalog/bindings/math.lm2#L13034)
 
   Create quaternion from pointer
 
   **Call shape [`glm_quat_make`](../../docs/core_catalog/bindings/math.lm2#L13034):**
 
   ```lm2
-  math\linear\cglm\quat_make(input_src input_dest)
+  math.linear\cglm\quat_make(input_src input_dest)
   ```
 
   **Implementation in header:** [quat.h:944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-944) · [LMX adapter: math.lm2:13021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-13021)
@@ -3395,12 +3395,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_quat_copy`](../../docs/core_catalog/bindings/math.lm2#L28512)
+- [`math.linear\glmc_quat_copy`](../../docs/core_catalog/bindings/math.lm2#L28512)
 
   **Call shape [`glmc_quat_copy`](../../docs/core_catalog/bindings/math.lm2#L28512):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_copy(input_q input_dest)
+  math.linear\cglm\glmc_quat_copy(input_q input_dest)
   ```
 
   **C implementation:** [quat.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-43)
@@ -3413,12 +3413,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_quat_identity`](../../docs/core_catalog/bindings/math.lm2#L28608)
+- [`math.linear\glmc_quat_identity`](../../docs/core_catalog/bindings/math.lm2#L28608)
 
   **Call shape [`glmc_quat_identity`](../../docs/core_catalog/bindings/math.lm2#L28608):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_identity(input_q)
+  math.linear\cglm\glmc_quat_identity(input_q)
   ```
 
   **C implementation:** [quat.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-13)
@@ -3431,12 +3431,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L23515)
+- [`math.linear\glmc_quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L23515)
 
   **Call shape [`glmc_quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L23515):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_identity_array(input_q input_count)
+  math.linear\cglm\glmc_quat_identity_array(input_q input_count)
   ```
 
   **C implementation:** [quat.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-19)
@@ -3449,12 +3449,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_quat_init`](../../docs/core_catalog/bindings/math.lm2#L23411)
+- [`math.linear\glmc_quat_init`](../../docs/core_catalog/bindings/math.lm2#L23411)
 
   **Call shape [`glmc_quat_init`](../../docs/core_catalog/bindings/math.lm2#L23411):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_init(input_q input_x input_y input_z input_w)
+  math.linear\cglm\glmc_quat_init(input_q input_x input_y input_z input_w)
   ```
 
   **C implementation:** [quat.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-25)
@@ -3467,12 +3467,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_quat_make`](../../docs/core_catalog/bindings/math.lm2#L13027)
+- [`math.linear\glmc_quat_make`](../../docs/core_catalog/bindings/math.lm2#L13027)
 
   **Call shape [`glmc_quat_make`](../../docs/core_catalog/bindings/math.lm2#L13027):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_make(input_src input_dest)
+  math.linear\cglm\glmc_quat_make(input_src input_dest)
   ```
 
   **C implementation:** [quat.c:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-241)
@@ -3485,12 +3485,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_quat_identity`](../../docs/core_catalog/bindings/math.lm2#L23955)
+- [`math.linear\glms_quat_identity`](../../docs/core_catalog/bindings/math.lm2#L23955)
 
   **Call shape [`glms_quat_identity`](../../docs/core_catalog/bindings/math.lm2#L23955):**
 
   ```lm2
-  math\linear\cglm\glms_quat_identity()
+  math.linear\cglm\glms_quat_identity()
   ```
 
   **Implementation in header:** [quat.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-82) · [LMX adapter: math.lm2:23950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23950)
@@ -3503,12 +3503,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L23711)
+- [`math.linear\glms_quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L23711)
 
   **Call shape [`glms_quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L23711):**
 
   ```lm2
-  math\linear\cglm\glms_quat_identity_array(input_q input_count)
+  math.linear\cglm\glms_quat_identity_array(input_q input_count)
   ```
 
   **Implementation in header:** [quat.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-98) · [LMX adapter: math.lm2:23703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23703)
@@ -3521,12 +3521,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_quat_init`](../../docs/core_catalog/bindings/math.lm2#L9789)
+- [`math.linear\glms_quat_init`](../../docs/core_catalog/bindings/math.lm2#L9789)
 
   **Call shape [`glms_quat_init`](../../docs/core_catalog/bindings/math.lm2#L9789):**
 
   ```lm2
-  math\linear\cglm\glms_quat_init(input_x input_y input_z input_w)
+  math.linear\cglm\glms_quat_init(input_x input_y input_z input_w)
   ```
 
   **Implementation in header:** [quat.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-118) · [LMX adapter: math.lm2:9777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9777)
@@ -3539,12 +3539,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_quat_make`](../../docs/core_catalog/bindings/math.lm2#L8788)
+- [`math.linear\glms_quat_make`](../../docs/core_catalog/bindings/math.lm2#L8788)
 
   **Call shape [`glms_quat_make`](../../docs/core_catalog/bindings/math.lm2#L8788):**
 
   ```lm2
-  math\linear\cglm\glms_quat_make(input_src)
+  math.linear\cglm\glms_quat_make(input_src)
   ```
 
   **Implementation in header:** [quat.h:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-595) · [LMX adapter: math.lm2:8782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-8782)
@@ -3557,12 +3557,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\linmath\quat_identity`](../../docs/core_catalog/bindings/math.lm2#L33695)
+- [`math.linear\linmath\quat_identity`](../../docs/core_catalog/bindings/math.lm2#L33695)
 
   **Call shape [`quat_identity`](../../docs/core_catalog/bindings/math.lm2#L33695):**
 
   ```lm2
-  math\linear\linmath\quat_identity(input_q)
+  math.linear\linmath\quat_identity(input_q)
   ```
 
   **Implementation in header:** [linmath.h:449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-449) · [LMX adapter: math.lm2:33691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33691)
@@ -3584,14 +3584,14 @@ Rotation representation, quaternion composition and interpolation.
 | `t` | Interpolation parameter: 0 selects the first quaternion, 1 the second. |
 | `dest` | Interpolation destination; `glms_*` returns it by value. |
 
-- [`math\linear\quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L23621)
+- [`math.linear\quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L23621)
 
   interpolates between two quaternions using linear interpolation (LERP)
 
   **Call shape [`glm_quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L23621):**
 
   ```lm2
-  math\linear\cglm\quat_lerp(input_from input_to input_t input_dest)
+  math.linear\cglm\quat_lerp(input_from input_to input_t input_dest)
   ```
 
   **Implementation in header:** [quat.h:659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-659) · [LMX adapter: math.lm2:23595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23595)
@@ -3604,14 +3604,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L23630)
+- [`math.linear\quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L23630)
 
   interpolates between two quaternions using linear interpolation (LERP)
 
   **Call shape [`glm_quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L23630):**
 
   ```lm2
-  math\linear\cglm\quat_lerpc(input_from input_to input_t input_dest)
+  math.linear\cglm\quat_lerpc(input_from input_to input_t input_dest)
   ```
 
   **Implementation in header:** [quat.h:674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-674) · [LMX adapter: math.lm2:23595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23595)
@@ -3624,14 +3624,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L23640)
+- [`math.linear\quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L23640)
 
   interpolates between two quaternions taking the shortest rotation path using normalized linear interpolation (NLERP)
 
   **Call shape [`glm_quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L23640):**
 
   ```lm2
-  math\linear\cglm\quat_nlerp(input_from input_to input_t input_dest)
+  math.linear\cglm\quat_nlerp(input_from input_to input_t input_dest)
   ```
 
   **Implementation in header:** [quat.h:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-690) · [LMX adapter: math.lm2:23595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23595)
@@ -3644,14 +3644,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L23649)
+- [`math.linear\quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L23649)
 
   interpolates between two quaternions using spherical linear interpolation (SLERP)
 
   **Call shape [`glm_quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L23649):**
 
   ```lm2
-  math\linear\cglm\quat_slerp(input_from input_to input_t input_dest)
+  math.linear\cglm\quat_slerp(input_from input_to input_t input_dest)
   ```
 
   **Implementation in header:** [quat.h:712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-712) · [LMX adapter: math.lm2:23595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23595)
@@ -3664,14 +3664,14 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L23658)
+- [`math.linear\quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L23658)
 
   interpolates between two quaternions using spherical linear interpolation (SLERP) and always takes the long path
 
   **Call shape [`glm_quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L23658):**
 
   ```lm2
-  math\linear\cglm\quat_slerp_longest(input_from input_to input_t input_dest)
+  math.linear\cglm\quat_slerp_longest(input_from input_to input_t input_dest)
   ```
 
   **Implementation in header:** [quat.h:757](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-757) · [LMX adapter: math.lm2:23595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23595)
@@ -3684,12 +3684,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L23604)
+- [`math.linear\glmc_quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L23604)
 
   **Call shape [`glmc_quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L23604):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_lerp(input_from input_to input_t input_dest)
+  math.linear\cglm\glmc_quat_lerp(input_from input_to input_t input_dest)
   ```
 
   **C implementation:** [quat.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-169)
@@ -3702,12 +3702,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L23612)
+- [`math.linear\glmc_quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L23612)
 
   **Call shape [`glmc_quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L23612):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_lerpc(input_from input_to input_t input_dest)
+  math.linear\cglm\glmc_quat_lerpc(input_from input_to input_t input_dest)
   ```
 
   **C implementation:** [quat.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-175)
@@ -3720,12 +3720,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L23671)
+- [`math.linear\glmc_quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L23671)
 
   **Call shape [`glmc_quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L23671):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_nlerp(input_q input_r input_t input_dest)
+  math.linear\cglm\glmc_quat_nlerp(input_q input_r input_t input_dest)
   ```
 
   **C implementation:** [quat.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-181)
@@ -3738,12 +3738,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L23679)
+- [`math.linear\glmc_quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L23679)
 
   **Call shape [`glmc_quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L23679):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_slerp(input_q input_r input_t input_dest)
+  math.linear\cglm\glmc_quat_slerp(input_q input_r input_t input_dest)
   ```
 
   **C implementation:** [quat.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-187)
@@ -3756,12 +3756,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L23687)
+- [`math.linear\glmc_quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L23687)
 
   **Call shape [`glmc_quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L23687):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_slerp_longest(input_q input_r input_t input_dest)
+  math.linear\cglm\glmc_quat_slerp_longest(input_q input_r input_t input_dest)
   ```
 
   **C implementation:** [quat.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-193)
@@ -3774,12 +3774,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L23747)
+- [`math.linear\glms_quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L23747)
 
   **Call shape [`glms_quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L23747):**
 
   ```lm2
-  math\linear\cglm\glms_quat_lerp(input_from input_to input_t)
+  math.linear\cglm\glms_quat_lerp(input_from input_to input_t)
   ```
 
   <a id="worked-capi_71b3229d8e8a0452"></a>
@@ -3789,12 +3789,12 @@ Rotation representation, quaternion composition and interpolation.
 
   ```lm2
   ReadGlmsQuatLerp:
-      from :math\linear\cglm\versors
-      to :math\linear\cglm\versors
+      from :math.linear\cglm\versors
+      to :math.linear\cglm\versors
       t :float
-      return: math\linear\cglm\versors
+      return: math.linear\cglm\versors
       run:
-          return: math\linear\cglm\glms_quat_lerp(from to t)
+          return: math.linear\cglm\glms_quat_lerp(from to t)
   ```
 
   Calling `run` yields a `versors` value that another method of the same input type can receive.
@@ -3809,12 +3809,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L23755)
+- [`math.linear\glms_quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L23755)
 
   **Call shape [`glms_quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L23755):**
 
   ```lm2
-  math\linear\cglm\glms_quat_lerpc(input_from input_to input_t)
+  math.linear\cglm\glms_quat_lerpc(input_from input_to input_t)
   ```
 
   **Implementation in header:** [quat.h:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-420) · [LMX adapter: math.lm2:23739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23739)
@@ -3827,12 +3827,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L23765)
+- [`math.linear\glms_quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L23765)
 
   **Call shape [`glms_quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L23765):**
 
   ```lm2
-  math\linear\cglm\glms_quat_nlerp(input_from input_to input_t)
+  math.linear\cglm\glms_quat_nlerp(input_from input_to input_t)
   ```
 
   **Implementation in header:** [quat.h:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-438) · [LMX adapter: math.lm2:23739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23739)
@@ -3845,12 +3845,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L23773)
+- [`math.linear\glms_quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L23773)
 
   **Call shape [`glms_quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L23773):**
 
   ```lm2
-  math\linear\cglm\glms_quat_slerp(input_from input_to input_t)
+  math.linear\cglm\glms_quat_slerp(input_from input_to input_t)
   ```
 
   **Implementation in header:** [quat.h:455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-455) · [LMX adapter: math.lm2:23739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23739)
@@ -3863,12 +3863,12 @@ Rotation representation, quaternion composition and interpolation.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L23781)
+- [`math.linear\glms_quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L23781)
 
   **Call shape [`glms_quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L23781):**
 
   ```lm2
-  math\linear\cglm\glms_quat_slerp_longest(input_from input_to input_t)
+  math.linear\cglm\glms_quat_slerp_longest(input_from input_to input_t)
   ```
 
   **Implementation in header:** [quat.h:472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-472) · [LMX adapter: math.lm2:23739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23739)

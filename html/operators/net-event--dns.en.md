@@ -6,7 +6,7 @@ Name resolution — the Libevent library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `net\event`.
+Group: `net.event`.
 
 Associate an asynchronous resolver with an event base, configure DNS servers and submit a query. Results arrive through a callback; cancellation and resolver release end the corresponding resources.
 
@@ -28,7 +28,7 @@ Settings control subsequent work; a callback connects an event to an application
 | `hosts_fname`, `filename`, `flags`, `domain`, `ndots`, `option`, `val` | Hosts_fname/filename selects hosts/resolv.conf. Domain extends the search list; ndots sets the dot threshold for search. Option/val supplies a setting; flags selects configuration sections to read. |
 | `fn`, `port`, `ai`, `err` | Fn sets the logging, random-byte, or query-ID callback according to the setter. Port/ai is the DNS server port or addrinfo to release; err is converted to a message. |
 
-- [`net\event\bufferevent_socket_get_dns_error`](../../docs/core_catalog/bindings/net.lm2#L14771)
+- [`net.event\bufferevent_socket_get_dns_error`](../../docs/core_catalog/bindings/net.lm2#L14771)
 
   Return the error code for the last failed DNS lookup attempt made by bufferevent_socket_connect_hostname().
 
@@ -37,7 +37,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`bufferevent_socket_get_dns_error`](../../docs/core_catalog/bindings/net.lm2#L14771):**
 
   ```lm2
-  net\event\libevent\bufferevent_socket_get_dns_error(input_bev)
+  net.event\libevent\bufferevent_socket_get_dns_error(input_bev)
   ```
 
   <details>
@@ -57,14 +57,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_base_clear_host_addresses`](../../docs/core_catalog/bindings/net.lm2#L15127)
+- [`net.event\evdns_base_clear_host_addresses`](../../docs/core_catalog/bindings/net.lm2#L15127)
 
   Remove all hosts entries that have been loaded into the event_base via evdns_base_load_hosts or via event_base_resolv_conf_parse.
 
   **Call shape [`evdns_base_clear_host_addresses`](../../docs/core_catalog/bindings/net.lm2#L15127):**
 
   ```lm2
-  net\event\libevent\evdns_base_clear_host_addresses(input_base)
+  net.event\libevent\evdns_base_clear_host_addresses(input_base)
   ```
 
   **C implementation:** [evdns.c:4173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-4173)
@@ -77,7 +77,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_base_clear_nameservers_and_suspend`](../../docs/core_catalog/bindings/net.lm2#L15103)
+- [`net.event\evdns_base_clear_nameservers_and_suspend`](../../docs/core_catalog/bindings/net.lm2#L15103)
 
   Remove all configured nameservers, and suspend all pending resolves.
 
@@ -86,7 +86,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`evdns_base_clear_nameservers_and_suspend`](../../docs/core_catalog/bindings/net.lm2#L15103):**
 
   ```lm2
-  net\event\libevent\evdns_base_clear_nameservers_and_suspend(input_base)
+  net.event\libevent\evdns_base_clear_nameservers_and_suspend(input_base)
   ```
 
   <details>
@@ -110,7 +110,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_base_config_windows_nameservers`](../../docs/core_catalog/bindings/net.lm2#L15092)
+- [`net.event\evdns_base_config_windows_nameservers`](../../docs/core_catalog/bindings/net.lm2#L15092)
 
   Obtain nameserver information using the Windows API.
 
@@ -119,7 +119,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`evdns_base_config_windows_nameservers`](../../docs/core_catalog/bindings/net.lm2#L15092):**
 
   ```lm2
-  net\event\libevent\evdns_base_config_windows_nameservers(input_arg1)
+  net.event\libevent\evdns_base_config_windows_nameservers(input_arg1)
   ```
 
   <details>
@@ -143,7 +143,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_base_count_nameservers`](../../docs/core_catalog/bindings/net.lm2#L15110)
+- [`net.event\evdns_base_count_nameservers`](../../docs/core_catalog/bindings/net.lm2#L15110)
 
   Get the number of configured nameservers.
 
@@ -152,7 +152,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`evdns_base_count_nameservers`](../../docs/core_catalog/bindings/net.lm2#L15110):**
 
   ```lm2
-  net\event\libevent\evdns_base_count_nameservers(input_base)
+  net.event\libevent\evdns_base_count_nameservers(input_base)
   ```
 
   <a id="worked-capi_34eb19bbe7fc2b7f"></a>
@@ -162,7 +162,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   ```lm2
   int:
-      measured := net\event\libevent\evdns_base_count_nameservers(base)
+      measured := net.event\libevent\evdns_base_count_nameservers(base)
       atLeast16 := measured >= 16
   ```
 
@@ -192,14 +192,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_base_free`](../../docs/core_catalog/bindings/net.lm2#L12300)
+- [`net.event\evdns_base_free`](../../docs/core_catalog/bindings/net.lm2#L12300)
 
   Shut down the asynchronous DNS resolver and terminate all active requests.
 
   **Call shape [`evdns_base_free`](../../docs/core_catalog/bindings/net.lm2#L12300):**
 
   ```lm2
-  net\event\libevent\evdns_base_free(input_base input_fail_requests)
+  net.event\libevent\evdns_base_free(input_base input_fail_requests)
   ```
 
   <details>
@@ -223,7 +223,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_base_get_nameserver_addr`](../../docs/core_catalog/bindings/net.lm2#L12336)
+- [`net.event\evdns_base_get_nameserver_addr`](../../docs/core_catalog/bindings/net.lm2#L12336)
 
   Retrieve the address of the 'idx'th configured nameserver.
 
@@ -234,7 +234,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`evdns_base_get_nameserver_addr`](../../docs/core_catalog/bindings/net.lm2#L12336):**
 
   ```lm2
-  net\event\libevent\evdns_base_get_nameserver_addr(input_base input_idx input_sa input_len)
+  net.event\libevent\evdns_base_get_nameserver_addr(input_base input_idx input_sa input_len)
   ```
 
   **C implementation:** [evdns.c:2691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2691)
@@ -247,14 +247,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_base_load_hosts`](../../docs/core_catalog/bindings/net.lm2#L12195)
+- [`net.event\evdns_base_load_hosts`](../../docs/core_catalog/bindings/net.lm2#L12195)
 
   Load an /etc/hosts-style file from 'hosts_fname' into 'base'.
 
   **Call shape [`evdns_base_load_hosts`](../../docs/core_catalog/bindings/net.lm2#L12195):**
 
   ```lm2
-  net\event\libevent\evdns_base_load_hosts(input_base input_hosts_fname)
+  net.event\libevent\evdns_base_load_hosts(input_base input_hosts_fname)
   ```
 
   <details>
@@ -282,7 +282,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_base_nameserver_add`](../../docs/core_catalog/bindings/net.lm2#L12419)
+- [`net.event\evdns_base_nameserver_add`](../../docs/core_catalog/bindings/net.lm2#L12419)
 
   Add a nameserver.
 
@@ -291,7 +291,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`evdns_base_nameserver_add`](../../docs/core_catalog/bindings/net.lm2#L12419):**
 
   ```lm2
-  net\event\libevent\evdns_base_nameserver_add(input_base input_address)
+  net.event\libevent\evdns_base_nameserver_add(input_base input_address)
   ```
 
   <details>
@@ -316,7 +316,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_base_nameserver_ip_add`](../../docs/core_catalog/bindings/net.lm2#L12208)
+- [`net.event\evdns_base_nameserver_ip_add`](../../docs/core_catalog/bindings/net.lm2#L12208)
 
   Add a nameserver by string address.
 
@@ -325,7 +325,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`evdns_base_nameserver_ip_add`](../../docs/core_catalog/bindings/net.lm2#L12208):**
 
   ```lm2
-  net\event\libevent\evdns_base_nameserver_ip_add(input_base input_ip_as_string)
+  net.event\libevent\evdns_base_nameserver_ip_add(input_base input_ip_as_string)
   ```
 
   <details>
@@ -357,14 +357,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_base_nameserver_sockaddr_add`](../../docs/core_catalog/bindings/net.lm2#L12393)
+- [`net.event\evdns_base_nameserver_sockaddr_add`](../../docs/core_catalog/bindings/net.lm2#L12393)
 
   Add a nameserver by sockaddr.
 
   **Call shape [`evdns_base_nameserver_sockaddr_add`](../../docs/core_catalog/bindings/net.lm2#L12393):**
 
   ```lm2
-  net\event\libevent\evdns_base_nameserver_sockaddr_add(input_base input_sa input_len input_flags)
+  net.event\libevent\evdns_base_nameserver_sockaddr_add(input_base input_sa input_len input_flags)
   ```
 
   **C implementation:** [evdns.c:2679](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2679)
@@ -377,7 +377,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_base_new`](../../docs/core_catalog/bindings/net.lm2#L12770)
+- [`net.event\evdns_base_new`](../../docs/core_catalog/bindings/net.lm2#L12770)
 
   Initialize the asynchronous DNS library.
 
@@ -386,7 +386,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`evdns_base_new`](../../docs/core_catalog/bindings/net.lm2#L12770):**
 
   ```lm2
-  net\event\libevent\evdns_base_new(input_event_base input_initialize_nameservers)
+  net.event\libevent\evdns_base_new(input_event_base input_initialize_nameservers)
   ```
 
   <details>
@@ -410,7 +410,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_base_resolv_conf_parse`](../../docs/core_catalog/bindings/net.lm2#L12317)
+- [`net.event\evdns_base_resolv_conf_parse`](../../docs/core_catalog/bindings/net.lm2#L12317)
 
   Parse a resolv.conf file.
 
@@ -420,7 +420,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`evdns_base_resolv_conf_parse`](../../docs/core_catalog/bindings/net.lm2#L12317):**
 
   ```lm2
-  net\event\libevent\evdns_base_resolv_conf_parse(input_base input_flags input_filename)
+  net.event\libevent\evdns_base_resolv_conf_parse(input_base input_flags input_filename)
   ```
 
   <details>
@@ -453,7 +453,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_base_resume`](../../docs/core_catalog/bindings/net.lm2#L15117)
+- [`net.event\evdns_base_resume`](../../docs/core_catalog/bindings/net.lm2#L15117)
 
   Resume normal operation and continue any suspended resolve requests.
 
@@ -462,7 +462,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`evdns_base_resume`](../../docs/core_catalog/bindings/net.lm2#L15117):**
 
   ```lm2
-  net\event\libevent\evdns_base_resume(input_base)
+  net.event\libevent\evdns_base_resume(input_base)
   ```
 
   <details>
@@ -487,14 +487,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_base_search_add`](../../docs/core_catalog/bindings/net.lm2#L12183)
+- [`net.event\evdns_base_search_add`](../../docs/core_catalog/bindings/net.lm2#L12183)
 
   Add a domain to the list of search domains
 
   **Call shape [`evdns_base_search_add`](../../docs/core_catalog/bindings/net.lm2#L12183):**
 
   ```lm2
-  net\event\libevent\evdns_base_search_add(input_base input_domain)
+  net.event\libevent\evdns_base_search_add(input_base input_domain)
   ```
 
   <details>
@@ -514,14 +514,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_base_search_clear`](../../docs/core_catalog/bindings/net.lm2#L15133)
+- [`net.event\evdns_base_search_clear`](../../docs/core_catalog/bindings/net.lm2#L15133)
 
   Clear the list of search domains.
 
   **Call shape [`evdns_base_search_clear`](../../docs/core_catalog/bindings/net.lm2#L15133):**
 
   ```lm2
-  net\event\libevent\evdns_base_search_clear(input_base)
+  net.event\libevent\evdns_base_search_clear(input_base)
   ```
 
   <details>
@@ -541,14 +541,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_base_search_ndots_set`](../../docs/core_catalog/bindings/net.lm2#L12287)
+- [`net.event\evdns_base_search_ndots_set`](../../docs/core_catalog/bindings/net.lm2#L12287)
 
   Set the 'ndots' parameter for searches.
 
   **Call shape [`evdns_base_search_ndots_set`](../../docs/core_catalog/bindings/net.lm2#L12287):**
 
   ```lm2
-  net\event\libevent\evdns_base_search_ndots_set(input_base input_ndots)
+  net.event\libevent\evdns_base_search_ndots_set(input_base input_ndots)
   ```
 
   <details>
@@ -571,7 +571,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_base_set_option`](../../docs/core_catalog/bindings/net.lm2#L12223)
+- [`net.event\evdns_base_set_option`](../../docs/core_catalog/bindings/net.lm2#L12223)
 
   Set the value of a configuration option.
 
@@ -580,7 +580,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`evdns_base_set_option`](../../docs/core_catalog/bindings/net.lm2#L12223):**
 
   ```lm2
-  net\event\libevent\evdns_base_set_option(input_base input_option input_val)
+  net.event\libevent\evdns_base_set_option(input_base input_option input_val)
   ```
 
   <details>
@@ -609,7 +609,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_clear_nameservers_and_suspend`](../../docs/core_catalog/bindings/net.lm2#L14212)
+- [`net.event\evdns_clear_nameservers_and_suspend`](../../docs/core_catalog/bindings/net.lm2#L14212)
 
   Remove all configured nameservers, and suspend all pending resolves.
 
@@ -618,7 +618,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`evdns_clear_nameservers_and_suspend`](../../docs/core_catalog/bindings/net.lm2#L14212):**
 
   ```lm2
-  net\event\libevent\evdns_clear_nameservers_and_suspend()
+  net.event\libevent\evdns_clear_nameservers_and_suspend()
   ```
 
   <details>
@@ -644,14 +644,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_close_server_port`](../../docs/core_catalog/bindings/net.lm2#L15154)
+- [`net.event\evdns_close_server_port`](../../docs/core_catalog/bindings/net.lm2#L15154)
 
   Close down a DNS server port, and free associated structures.
 
   **Call shape [`evdns_close_server_port`](../../docs/core_catalog/bindings/net.lm2#L15154):**
 
   ```lm2
-  net\event\libevent\evdns_close_server_port(input_port)
+  net.event\libevent\evdns_close_server_port(input_port)
   ```
 
   <details>
@@ -671,12 +671,12 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_config_windows_nameservers`](../../docs/core_catalog/bindings/net.lm2#L14217)
+- [`net.event\evdns_config_windows_nameservers`](../../docs/core_catalog/bindings/net.lm2#L14217)
 
   **Call shape [`evdns_config_windows_nameservers`](../../docs/core_catalog/bindings/net.lm2#L14217):**
 
   ```lm2
-  net\event\libevent\evdns_config_windows_nameservers()
+  net.event\libevent\evdns_config_windows_nameservers()
   ```
 
   **C implementation:** [evdns.c:3954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3954)
@@ -689,7 +689,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_count_nameservers`](../../docs/core_catalog/bindings/net.lm2#L14224)
+- [`net.event\evdns_count_nameservers`](../../docs/core_catalog/bindings/net.lm2#L14224)
 
   Get the number of configured nameservers.
 
@@ -698,7 +698,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`evdns_count_nameservers`](../../docs/core_catalog/bindings/net.lm2#L14224):**
 
   ```lm2
-  net\event\libevent\evdns_count_nameservers()
+  net.event\libevent\evdns_count_nameservers()
   ```
 
   <details>
@@ -727,7 +727,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_err_to_string`](../../docs/core_catalog/bindings/net.lm2#L10192)
+- [`net.event\evdns_err_to_string`](../../docs/core_catalog/bindings/net.lm2#L10192)
 
   Convert a DNS error code to a string.
 
@@ -736,7 +736,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`evdns_err_to_string`](../../docs/core_catalog/bindings/net.lm2#L10192):**
 
   ```lm2
-  net\event\libevent\evdns_err_to_string(input_err)
+  net.event\libevent\evdns_err_to_string(input_err)
   ```
 
   **C implementation:** [evdns.c:4067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-4067)
@@ -749,14 +749,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_get_global_base`](../../docs/core_catalog/bindings/net.lm2#L14295)
+- [`net.event\evdns_get_global_base`](../../docs/core_catalog/bindings/net.lm2#L14295)
 
   Return the global evdns_base created by event_init() and used by the other deprecated functions.
 
   **Call shape [`evdns_get_global_base`](../../docs/core_catalog/bindings/net.lm2#L14295):**
 
   ```lm2
-  net\event\libevent\evdns_get_global_base()
+  net.event\libevent\evdns_get_global_base()
   ```
 
   <details>
@@ -777,7 +777,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_init`](../../docs/core_catalog/bindings/net.lm2#L14231)
+- [`net.event\evdns_init`](../../docs/core_catalog/bindings/net.lm2#L14231)
 
   Initialize the asynchronous DNS library.
 
@@ -786,7 +786,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`evdns_init`](../../docs/core_catalog/bindings/net.lm2#L14231):**
 
   ```lm2
-  net\event\libevent\evdns_init()
+  net.event\libevent\evdns_init()
   ```
 
   <details>
@@ -816,7 +816,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_nameserver_add`](../../docs/core_catalog/bindings/net.lm2#L15678)
+- [`net.event\evdns_nameserver_add`](../../docs/core_catalog/bindings/net.lm2#L15678)
 
   Add a nameserver.
 
@@ -825,7 +825,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`evdns_nameserver_add`](../../docs/core_catalog/bindings/net.lm2#L15678):**
 
   ```lm2
-  net\event\libevent\evdns_nameserver_add(input_address)
+  net.event\libevent\evdns_nameserver_add(input_address)
   ```
 
   <details>
@@ -852,7 +852,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_nameserver_ip_add`](../../docs/core_catalog/bindings/net.lm2#L9964)
+- [`net.event\evdns_nameserver_ip_add`](../../docs/core_catalog/bindings/net.lm2#L9964)
 
   Add a nameserver.
 
@@ -861,7 +861,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`evdns_nameserver_ip_add`](../../docs/core_catalog/bindings/net.lm2#L9964):**
 
   ```lm2
-  net\event\libevent\evdns_nameserver_ip_add(input_ip_as_string)
+  net.event\libevent\evdns_nameserver_ip_add(input_ip_as_string)
   ```
 
   <details>
@@ -888,7 +888,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_resolv_conf_parse`](../../docs/core_catalog/bindings/net.lm2#L10534)
+- [`net.event\evdns_resolv_conf_parse`](../../docs/core_catalog/bindings/net.lm2#L10534)
 
   Parse a resolv.conf file.
 
@@ -898,7 +898,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`evdns_resolv_conf_parse`](../../docs/core_catalog/bindings/net.lm2#L10534):**
 
   ```lm2
-  net\event\libevent\evdns_resolv_conf_parse(input_flags input_filename)
+  net.event\libevent\evdns_resolv_conf_parse(input_flags input_filename)
   ```
 
   <details>
@@ -933,7 +933,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_resume`](../../docs/core_catalog/bindings/net.lm2#L14238)
+- [`net.event\evdns_resume`](../../docs/core_catalog/bindings/net.lm2#L14238)
 
   Resume normal operation and continue any suspended resolve requests.
 
@@ -942,7 +942,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`evdns_resume`](../../docs/core_catalog/bindings/net.lm2#L14238):**
 
   ```lm2
-  net\event\libevent\evdns_resume()
+  net.event\libevent\evdns_resume()
   ```
 
   <details>
@@ -969,14 +969,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_search_add`](../../docs/core_catalog/bindings/net.lm2#L9942)
+- [`net.event\evdns_search_add`](../../docs/core_catalog/bindings/net.lm2#L9942)
 
   Add a domain to the list of search domains
 
   **Call shape [`evdns_search_add`](../../docs/core_catalog/bindings/net.lm2#L9942):**
 
   ```lm2
-  net\event\libevent\evdns_search_add(input_domain)
+  net.event\libevent\evdns_search_add(input_domain)
   ```
 
   <details>
@@ -998,14 +998,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_search_clear`](../../docs/core_catalog/bindings/net.lm2#L14366)
+- [`net.event\evdns_search_clear`](../../docs/core_catalog/bindings/net.lm2#L14366)
 
   Clear the list of search domains.
 
   **Call shape [`evdns_search_clear`](../../docs/core_catalog/bindings/net.lm2#L14366):**
 
   ```lm2
-  net\event\libevent\evdns_search_clear()
+  net.event\libevent\evdns_search_clear()
   ```
 
   <details>
@@ -1027,14 +1027,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_search_ndots_set`](../../docs/core_catalog/bindings/net.lm2#L10022)
+- [`net.event\evdns_search_ndots_set`](../../docs/core_catalog/bindings/net.lm2#L10022)
 
   Set the 'ndots' parameter for searches.
 
   **Call shape [`evdns_search_ndots_set`](../../docs/core_catalog/bindings/net.lm2#L10022):**
 
   ```lm2
-  net\event\libevent\evdns_search_ndots_set(input_ndots)
+  net.event\libevent\evdns_search_ndots_set(input_ndots)
   ```
 
   <details>
@@ -1059,14 +1059,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_set_log_fn`](../../docs/core_catalog/bindings/net.lm2#L10045)
+- [`net.event\evdns_set_log_fn`](../../docs/core_catalog/bindings/net.lm2#L10045)
 
   Set the callback function to handle DNS log messages. If this callback is not set, evdns log messages are handled with the regular Libevent logging system.
 
   **Call shape [`evdns_set_log_fn`](../../docs/core_catalog/bindings/net.lm2#L10045):**
 
   ```lm2
-  net\event\libevent\evdns_set_log_fn(input_fn)
+  net.event\libevent\evdns_set_log_fn(input_fn)
   ```
 
   **C implementation:** [evdns.c:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-439)
@@ -1079,7 +1079,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_set_option`](../../docs/core_catalog/bindings/net.lm2#L10232)
+- [`net.event\evdns_set_option`](../../docs/core_catalog/bindings/net.lm2#L10232)
 
   Set the value of a configuration option.
 
@@ -1088,7 +1088,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`evdns_set_option`](../../docs/core_catalog/bindings/net.lm2#L10232):**
 
   ```lm2
-  net\event\libevent\evdns_set_option(input_option input_val input_flags)
+  net.event\libevent\evdns_set_option(input_option input_val input_flags)
   ```
 
   <details>
@@ -1114,14 +1114,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_set_random_bytes_fn`](../../docs/core_catalog/bindings/net.lm2#L10057)
+- [`net.event\evdns_set_random_bytes_fn`](../../docs/core_catalog/bindings/net.lm2#L10057)
 
   Set a callback used to generate random bytes. By default, we use the same function as passed to evdns_set_transaction_id_fn to generate bytes two at a time. If a function is provided here, it's also used to generate transaction IDs.
 
   **Call shape [`evdns_set_random_bytes_fn`](../../docs/core_catalog/bindings/net.lm2#L10057):**
 
   ```lm2
-  net\event\libevent\evdns_set_random_bytes_fn(input_fn)
+  net.event\libevent\evdns_set_random_bytes_fn(input_fn)
   ```
 
   <details>
@@ -1142,14 +1142,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_set_transaction_id_fn`](../../docs/core_catalog/bindings/net.lm2#L10069)
+- [`net.event\evdns_set_transaction_id_fn`](../../docs/core_catalog/bindings/net.lm2#L10069)
 
   Set a callback that will be invoked to generate transaction IDs. By default, we pick transaction IDs based on the current clock time, which is bad for security.
 
   **Call shape [`evdns_set_transaction_id_fn`](../../docs/core_catalog/bindings/net.lm2#L10069):**
 
   ```lm2
-  net\event\libevent\evdns_set_transaction_id_fn(input_fn)
+  net.event\libevent\evdns_set_transaction_id_fn(input_fn)
   ```
 
   **C implementation:** [evdns.c:1322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1322)
@@ -1162,14 +1162,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_shutdown`](../../docs/core_catalog/bindings/net.lm2#L10217)
+- [`net.event\evdns_shutdown`](../../docs/core_catalog/bindings/net.lm2#L10217)
 
   Shut down the asynchronous DNS resolver and terminate all active requests.
 
   **Call shape [`evdns_shutdown`](../../docs/core_catalog/bindings/net.lm2#L10217):**
 
   ```lm2
-  net\event\libevent\evdns_shutdown(input_fail_requests)
+  net.event\libevent\evdns_shutdown(input_fail_requests)
   ```
 
   <details>
@@ -1197,14 +1197,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evutil_freeaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L15655)
+- [`net.event\evutil_freeaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L15655)
 
   Release storage allocated by evutil_getaddrinfo or evdns_getaddrinfo.
 
   **Call shape [`evutil_freeaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L15655):**
 
   ```lm2
-  net\event\libevent\evutil_freeaddrinfo(input_ai)
+  net.event\libevent\evutil_freeaddrinfo(input_ai)
   ```
 
   **C implementation:** [evutil.c:1577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-1577)
@@ -1228,14 +1228,14 @@ Parsing reads fields of a particular record type; server operations construct a 
 | `section`, `type`, `dns_class`, `datalen`, `is_name`, `data` | Add_reply selects the record section, type, and class; data contains datalen bytes or a DNS name when is_name is set. |
 | `sa`, `addr_len`, `err` | Get_requesting_addr writes the sender address into sa with addr_len-byte capacity. Respond sends the response with DNS result code err. |
 
-- [`net\event\evdns_add_server_port`](../../docs/core_catalog/bindings/net.lm2#L10501)
+- [`net.event\evdns_add_server_port`](../../docs/core_catalog/bindings/net.lm2#L10501)
 
   As evdns_server_new_with_base.
 
   **Call shape [`evdns_add_server_port`](../../docs/core_catalog/bindings/net.lm2#L10501):**
 
   ```lm2
-  net\event\libevent\evdns_add_server_port(input_socket input_flags input_callback input_user_data)
+  net.event\libevent\evdns_add_server_port(input_socket input_flags input_callback input_user_data)
   ```
 
   <details>
@@ -1257,7 +1257,7 @@ Parsing reads fields of a particular record type; server operations construct a 
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_add_server_port_with_base`](../../docs/core_catalog/bindings/net.lm2#L12648)
+- [`net.event\evdns_add_server_port_with_base`](../../docs/core_catalog/bindings/net.lm2#L12648)
 
   Create a new DNS server port.
 
@@ -1267,7 +1267,7 @@ Parsing reads fields of a particular record type; server operations construct a 
   **Call shape [`evdns_add_server_port_with_base`](../../docs/core_catalog/bindings/net.lm2#L12648):**
 
   ```lm2
-  net\event\libevent\evdns_add_server_port_with_base(input_base input_socket input_flags input_callback input_user_data)
+  net.event\libevent\evdns_add_server_port_with_base(input_base input_socket input_flags input_callback input_user_data)
   ```
 
   <details>
@@ -1287,14 +1287,14 @@ Parsing reads fields of a particular record type; server operations construct a 
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_server_request_add_a_reply`](../../docs/core_catalog/bindings/net.lm2#L12454)
+- [`net.event\evdns_server_request_add_a_reply`](../../docs/core_catalog/bindings/net.lm2#L12454)
 
   exported function
 
   **Call shape [`evdns_server_request_add_a_reply`](../../docs/core_catalog/bindings/net.lm2#L12454):**
 
   ```lm2
-  net\event\libevent\evdns_server_request_add_a_reply(input_req input_name input_n input_addrs input_ttl)
+  net.event\libevent\evdns_server_request_add_a_reply(input_req input_name input_n input_addrs input_ttl)
   ```
 
   **C implementation:** [evdns.c:1851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1851)
@@ -1307,14 +1307,14 @@ Parsing reads fields of a particular record type; server operations construct a 
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_server_request_add_aaaa_reply`](../../docs/core_catalog/bindings/net.lm2#L12464)
+- [`net.event\evdns_server_request_add_aaaa_reply`](../../docs/core_catalog/bindings/net.lm2#L12464)
 
   exported function
 
   **Call shape [`evdns_server_request_add_aaaa_reply`](../../docs/core_catalog/bindings/net.lm2#L12464):**
 
   ```lm2
-  net\event\libevent\evdns_server_request_add_aaaa_reply(input_req input_name input_n input_addrs input_ttl)
+  net.event\libevent\evdns_server_request_add_aaaa_reply(input_req input_name input_n input_addrs input_ttl)
   ```
 
   **C implementation:** [evdns.c:1860](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1860)
@@ -1327,14 +1327,14 @@ Parsing reads fields of a particular record type; server operations construct a 
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_server_request_add_cname_reply`](../../docs/core_catalog/bindings/net.lm2#L12435)
+- [`net.event\evdns_server_request_add_cname_reply`](../../docs/core_catalog/bindings/net.lm2#L12435)
 
   exported function
 
   **Call shape [`evdns_server_request_add_cname_reply`](../../docs/core_catalog/bindings/net.lm2#L12435):**
 
   ```lm2
-  net\event\libevent\evdns_server_request_add_cname_reply(input_req input_name input_cname input_ttl)
+  net.event\libevent\evdns_server_request_add_cname_reply(input_req input_name input_cname input_ttl)
   ```
 
   **C implementation:** [evdns.c:1893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1893)
@@ -1347,14 +1347,14 @@ Parsing reads fields of a particular record type; server operations construct a 
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_server_request_add_ptr_reply`](../../docs/core_catalog/bindings/net.lm2#L12529)
+- [`net.event\evdns_server_request_add_ptr_reply`](../../docs/core_catalog/bindings/net.lm2#L12529)
 
   exported function
 
   **Call shape [`evdns_server_request_add_ptr_reply`](../../docs/core_catalog/bindings/net.lm2#L12529):**
 
   ```lm2
-  net\event\libevent\evdns_server_request_add_ptr_reply(input_req input_in input_inaddr_name input_hostname input_ttl)
+  net.event\libevent\evdns_server_request_add_ptr_reply(input_req input_in input_inaddr_name input_hostname input_ttl)
   ```
 
   **C implementation:** [evdns.c:1869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1869)
@@ -1367,14 +1367,14 @@ Parsing reads fields of a particular record type; server operations construct a 
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_server_request_add_reply`](../../docs/core_catalog/bindings/net.lm2#L12511)
+- [`net.event\evdns_server_request_add_reply`](../../docs/core_catalog/bindings/net.lm2#L12511)
 
   Functions to add an answer to an in-progress DNS reply.
 
   **Call shape [`evdns_server_request_add_reply`](../../docs/core_catalog/bindings/net.lm2#L12511):**
 
   ```lm2
-  net\event\libevent\evdns_server_request_add_reply(input_req input_section input_name input_type input_dns_class input_ttl input_datalen input_is_name input_data)
+  net.event\libevent\evdns_server_request_add_reply(input_req input_section input_name input_type input_dns_class input_ttl input_datalen input_is_name input_data)
   ```
 
   <details>
@@ -1394,14 +1394,14 @@ Parsing reads fields of a particular record type; server operations construct a 
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_server_request_drop`](../../docs/core_catalog/bindings/net.lm2#L15165)
+- [`net.event\evdns_server_request_drop`](../../docs/core_catalog/bindings/net.lm2#L15165)
 
   Free a DNS request without sending back a reply.
 
   **Call shape [`evdns_server_request_drop`](../../docs/core_catalog/bindings/net.lm2#L15165):**
 
   ```lm2
-  net\event\libevent\evdns_server_request_drop(input_req)
+  net.event\libevent\evdns_server_request_drop(input_req)
   ```
 
   <a id="worked-capi_ac091d22e584d78b"></a>
@@ -1411,7 +1411,7 @@ Parsing reads fields of a particular record type; server operations construct a 
 
   ```lm2
   int:
-      observed := net\event\libevent\evdns_server_request_drop(req)
+      observed := net.event\libevent\evdns_server_request_drop(req)
       matches := observed = expected
   ```
 
@@ -1434,14 +1434,14 @@ Parsing reads fields of a particular record type; server operations construct a 
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_server_request_get_requesting_addr`](../../docs/core_catalog/bindings/net.lm2#L12544)
+- [`net.event\evdns_server_request_get_requesting_addr`](../../docs/core_catalog/bindings/net.lm2#L12544)
 
   Get the address that made a DNS request.
 
   **Call shape [`evdns_server_request_get_requesting_addr`](../../docs/core_catalog/bindings/net.lm2#L12544):**
 
   ```lm2
-  net\event\libevent\evdns_server_request_get_requesting_addr(input_req input_sa input_addr_len)
+  net.event\libevent\evdns_server_request_get_requesting_addr(input_req input_sa input_addr_len)
   ```
 
   <details>
@@ -1461,14 +1461,14 @@ Parsing reads fields of a particular record type; server operations construct a 
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_server_request_respond`](../../docs/core_catalog/bindings/net.lm2#L12477)
+- [`net.event\evdns_server_request_respond`](../../docs/core_catalog/bindings/net.lm2#L12477)
 
   Send back a response to a DNS request, and free the request structure.
 
   **Call shape [`evdns_server_request_respond`](../../docs/core_catalog/bindings/net.lm2#L12477):**
 
   ```lm2
-  net\event\libevent\evdns_server_request_respond(input_req input_err)
+  net.event\libevent\evdns_server_request_respond(input_req input_err)
   ```
 
   <details>
@@ -1488,14 +1488,14 @@ Parsing reads fields of a particular record type; server operations construct a 
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_server_request_set_flags`](../../docs/core_catalog/bindings/net.lm2#L12488)
+- [`net.event\evdns_server_request_set_flags`](../../docs/core_catalog/bindings/net.lm2#L12488)
 
   Sets some flags in a reply we're building. Allows setting of the AA or RD flags
 
   **Call shape [`evdns_server_request_set_flags`](../../docs/core_catalog/bindings/net.lm2#L12488):**
 
   ```lm2
-  net\event\libevent\evdns_server_request_set_flags(input_req input_flags)
+  net.event\libevent\evdns_server_request_set_flags(input_req input_flags)
   ```
 
   <details>
@@ -1524,7 +1524,7 @@ A query retains the record type and callback; cancellation ends its pending resu
 | `base`, `dns_base`, `name`, `in`, `nodename`, `servname`, `hints_in`, `flags` | Base/dns_base selects the resolver. Name/nodename and servname supplies the name/service; in is the reverse-lookup address. Hints_in constrains address family/type; flags controls resolution. |
 | `callback`, `ptr`, `cb`, `arg`, `res`, `req` | Asynchronous callback/cb receives the result with ptr/arg. Evutil_getaddrinfo returns the list through res. Req is the request handle to cancel. |
 
-- [`net\event\evdns_base_resolve_ipv4`](../../docs/core_catalog/bindings/net.lm2#L12264)
+- [`net.event\evdns_base_resolve_ipv4`](../../docs/core_catalog/bindings/net.lm2#L12264)
 
   Lookup an A record for a given name.
 
@@ -1533,7 +1533,7 @@ A query retains the record type and callback; cancellation ends its pending resu
   **Call shape [`evdns_base_resolve_ipv4`](../../docs/core_catalog/bindings/net.lm2#L12264):**
 
   ```lm2
-  net\event\libevent\evdns_base_resolve_ipv4(input_base input_name input_flags input_callback input_ptr)
+  net.event\libevent\evdns_base_resolve_ipv4(input_base input_name input_flags input_callback input_ptr)
   ```
 
   <details>
@@ -1555,7 +1555,7 @@ A query retains the record type and callback; cancellation ends its pending resu
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_base_resolve_ipv6`](../../docs/core_catalog/bindings/net.lm2#L12275)
+- [`net.event\evdns_base_resolve_ipv6`](../../docs/core_catalog/bindings/net.lm2#L12275)
 
   Lookup an AAAA record for a given name.
 
@@ -1564,7 +1564,7 @@ A query retains the record type and callback; cancellation ends its pending resu
   **Call shape [`evdns_base_resolve_ipv6`](../../docs/core_catalog/bindings/net.lm2#L12275):**
 
   ```lm2
-  net\event\libevent\evdns_base_resolve_ipv6(input_base input_name input_flags input_callback input_ptr)
+  net.event\libevent\evdns_base_resolve_ipv6(input_base input_name input_flags input_callback input_ptr)
   ```
 
   <details>
@@ -1586,7 +1586,7 @@ A query retains the record type and callback; cancellation ends its pending resu
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_base_resolve_reverse`](../../docs/core_catalog/bindings/net.lm2#L12376)
+- [`net.event\evdns_base_resolve_reverse`](../../docs/core_catalog/bindings/net.lm2#L12376)
 
   Lookup a PTR record for a given IP address.
 
@@ -1595,7 +1595,7 @@ A query retains the record type and callback; cancellation ends its pending resu
   **Call shape [`evdns_base_resolve_reverse`](../../docs/core_catalog/bindings/net.lm2#L12376):**
 
   ```lm2
-  net\event\libevent\evdns_base_resolve_reverse(input_base input_in input_flags input_callback input_ptr)
+  net.event\libevent\evdns_base_resolve_reverse(input_base input_in input_flags input_callback input_ptr)
   ```
 
   <details>
@@ -1615,7 +1615,7 @@ A query retains the record type and callback; cancellation ends its pending resu
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_base_resolve_reverse_ipv6`](../../docs/core_catalog/bindings/net.lm2#L12356)
+- [`net.event\evdns_base_resolve_reverse_ipv6`](../../docs/core_catalog/bindings/net.lm2#L12356)
 
   Lookup a PTR record for a given IPv6 address.
 
@@ -1624,7 +1624,7 @@ A query retains the record type and callback; cancellation ends its pending resu
   **Call shape [`evdns_base_resolve_reverse_ipv6`](../../docs/core_catalog/bindings/net.lm2#L12356):**
 
   ```lm2
-  net\event\libevent\evdns_base_resolve_reverse_ipv6(input_base input_in input_flags input_callback input_ptr)
+  net.event\libevent\evdns_base_resolve_reverse_ipv6(input_base input_in input_flags input_callback input_ptr)
   ```
 
   <details>
@@ -1644,14 +1644,14 @@ A query retains the record type and callback; cancellation ends its pending resu
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_cancel_request`](../../docs/core_catalog/bindings/net.lm2#L12405)
+- [`net.event\evdns_cancel_request`](../../docs/core_catalog/bindings/net.lm2#L12405)
 
   Cancels a pending DNS resolution request.
 
   **Call shape [`evdns_cancel_request`](../../docs/core_catalog/bindings/net.lm2#L12405):**
 
   ```lm2
-  net\event\libevent\evdns_cancel_request(input_base input_req)
+  net.event\libevent\evdns_cancel_request(input_base input_req)
   ```
 
   <details>
@@ -1673,14 +1673,14 @@ A query retains the record type and callback; cancellation ends its pending resu
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L12244)
+- [`net.event\evdns_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L12244)
 
   Make a non-blocking getaddrinfo request using the dns_base in 'dns_base'.
 
   **Call shape [`evdns_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L12244):**
 
   ```lm2
-  net\event\libevent\evdns_getaddrinfo(input_dns_base input_nodename input_servname input_hints_in input_cb input_arg)
+  net.event\libevent\evdns_getaddrinfo(input_dns_base input_nodename input_servname input_hints_in input_cb input_arg)
   ```
 
   <details>
@@ -1713,14 +1713,14 @@ A query retains the record type and callback; cancellation ends its pending resu
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_getaddrinfo_cancel`](../../docs/core_catalog/bindings/net.lm2#L15144)
+- [`net.event\evdns_getaddrinfo_cancel`](../../docs/core_catalog/bindings/net.lm2#L15144)
 
   Cancel an in-progress evdns_getaddrinfo. This MUST NOT be called after the getaddrinfo's callback has been invoked. The resolves will be canceled, and the callback will be invoked with the error EVUTIL_EAI_CANCEL.
 
   **Call shape [`evdns_getaddrinfo_cancel`](../../docs/core_catalog/bindings/net.lm2#L15144):**
 
   ```lm2
-  net\event\libevent\evdns_getaddrinfo_cancel(input_req)
+  net.event\libevent\evdns_getaddrinfo_cancel(input_req)
   ```
 
   <a id="worked-capi_3b87e7b31e4110b3"></a>
@@ -1730,7 +1730,7 @@ A query retains the record type and callback; cancellation ends its pending resu
 
   ```lm2
   if: hasItem
-      net\event\libevent\evdns_getaddrinfo_cancel(req)
+      net.event\libevent\evdns_getaddrinfo_cancel(req)
       calls += 1
   ```
 
@@ -1746,7 +1746,7 @@ A query retains the record type and callback; cancellation ends its pending resu
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_resolve_ipv4`](../../docs/core_catalog/bindings/net.lm2#L10327)
+- [`net.event\evdns_resolve_ipv4`](../../docs/core_catalog/bindings/net.lm2#L10327)
 
   Lookup an A record for a given name.
 
@@ -1755,7 +1755,7 @@ A query retains the record type and callback; cancellation ends its pending resu
   **Call shape [`evdns_resolve_ipv4`](../../docs/core_catalog/bindings/net.lm2#L10327):**
 
   ```lm2
-  net\event\libevent\evdns_resolve_ipv4(input_name input_flags input_callback input_ptr)
+  net.event\libevent\evdns_resolve_ipv4(input_name input_flags input_callback input_ptr)
   ```
 
   <details>
@@ -1779,7 +1779,7 @@ A query retains the record type and callback; cancellation ends its pending resu
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_resolve_ipv6`](../../docs/core_catalog/bindings/net.lm2#L10337)
+- [`net.event\evdns_resolve_ipv6`](../../docs/core_catalog/bindings/net.lm2#L10337)
 
   Lookup an AAAA record for a given name.
 
@@ -1788,7 +1788,7 @@ A query retains the record type and callback; cancellation ends its pending resu
   **Call shape [`evdns_resolve_ipv6`](../../docs/core_catalog/bindings/net.lm2#L10337):**
 
   ```lm2
-  net\event\libevent\evdns_resolve_ipv6(input_name input_flags input_callback input_ptr)
+  net.event\libevent\evdns_resolve_ipv6(input_name input_flags input_callback input_ptr)
   ```
 
   <details>
@@ -1808,7 +1808,7 @@ A query retains the record type and callback; cancellation ends its pending resu
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_resolve_reverse`](../../docs/core_catalog/bindings/net.lm2#L10835)
+- [`net.event\evdns_resolve_reverse`](../../docs/core_catalog/bindings/net.lm2#L10835)
 
   Lookup a PTR record for a given IP address.
 
@@ -1817,7 +1817,7 @@ A query retains the record type and callback; cancellation ends its pending resu
   **Call shape [`evdns_resolve_reverse`](../../docs/core_catalog/bindings/net.lm2#L10835):**
 
   ```lm2
-  net\event\libevent\evdns_resolve_reverse(input_in input_flags input_callback input_ptr)
+  net.event\libevent\evdns_resolve_reverse(input_in input_flags input_callback input_ptr)
   ```
 
   <details>
@@ -1841,7 +1841,7 @@ A query retains the record type and callback; cancellation ends its pending resu
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evdns_resolve_reverse_ipv6`](../../docs/core_catalog/bindings/net.lm2#L10817)
+- [`net.event\evdns_resolve_reverse_ipv6`](../../docs/core_catalog/bindings/net.lm2#L10817)
 
   Lookup a PTR record for a given IPv6 address.
 
@@ -1850,7 +1850,7 @@ A query retains the record type and callback; cancellation ends its pending resu
   **Call shape [`evdns_resolve_reverse_ipv6`](../../docs/core_catalog/bindings/net.lm2#L10817):**
 
   ```lm2
-  net\event\libevent\evdns_resolve_reverse_ipv6(input_in input_flags input_callback input_ptr)
+  net.event\libevent\evdns_resolve_reverse_ipv6(input_in input_flags input_callback input_ptr)
   ```
 
   <details>
@@ -1874,14 +1874,14 @@ A query retains the record type and callback; cancellation ends its pending resu
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\event\evutil_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L10250)
+- [`net.event\evutil_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L10250)
 
   This function clones getaddrinfo for systems that don't have it. For full details, see RFC 3493, section 6.1.
 
   **Call shape [`evutil_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L10250):**
 
   ```lm2
-  net\event\libevent\evutil_getaddrinfo(input_nodename input_servname input_hints_in input_res)
+  net.event\libevent\evutil_getaddrinfo(input_nodename input_servname input_hints_in input_res)
   ```
 
   <details>

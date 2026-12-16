@@ -14,7 +14,7 @@ MissingVariable:
     variableId :@int
     return: int
     run:
-        return: document\netcdf\netcdf\nc_inq_varid(dataset name variableId)
+        return: document.netcdf\netcdf\nc_inq_varid(dataset name variableId)
 ```
 
 Code `NC_ENOTVAR` (−49) indicates an absent name. Read the identifier only on success.
@@ -77,7 +77,7 @@ OPTEXPORT int NCJaddstring ( NCjson * json , int sort , const char * s )
 **Call shape [`NCJaddstring`](../document.lm2#L65569):**
 
 ```lm2
-document\json\netcdf\NCJaddstring(input_json input_sort input_s)
+document.json\netcdf\NCJaddstring(input_json input_sort input_s)
 ```
 
 **C implementation:** [ncjson.c:957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-957)
@@ -110,7 +110,7 @@ OPTEXPORT int NCJappend ( NCjson * object , NCjson * value )
 **Call shape [`NCJappend`](../document.lm2#L65751):**
 
 ```lm2
-document\json\netcdf\NCJappend(input_object input_value)
+document.json\netcdf\NCJappend(input_object input_value)
 ```
 
 **C implementation:** [ncjson.c:1054](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-1054)
@@ -143,7 +143,7 @@ OPTEXPORT int NCJappendint ( NCjson * object , long long n )
 **Call shape [`NCJappendint`](../document.lm2#L65596):**
 
 ```lm2
-document\json\netcdf\NCJappendint(input_object input_n)
+document.json\netcdf\NCJappendint(input_object input_n)
 ```
 
 <details>
@@ -184,7 +184,7 @@ OPTEXPORT int NCJappendstring ( NCjson * object , int sort , const char * s )
 **Call shape [`NCJappendstring`](../document.lm2#L65583):**
 
 ```lm2
-document\json\netcdf\NCJappendstring(input_object input_sort input_s)
+document.json\netcdf\NCJappendstring(input_object input_sort input_s)
 ```
 
 **C implementation:** [ncjson.c:1071](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-1071)
@@ -217,7 +217,7 @@ OPTEXPORT int NCJclone ( const NCjson * json , NCjson * * clonep )
 **Call shape [`NCJclone`](../document.lm2#L65655):**
 
 ```lm2
-document\json\netcdf\NCJclone(input_json input_clonep)
+document.json\netcdf\NCJclone(input_json input_clonep)
 ```
 
 **C implementation:** [ncjson.c:882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-882)
@@ -251,7 +251,7 @@ OPTEXPORT int NCJcvt ( const NCjson * value , int outsort , struct NCJconst * ou
 **Call shape [`NCJcvt`](../document.lm2#L65641):**
 
 ```lm2
-document\json\netcdf\NCJcvt(input_value input_outsort input_output)
+document.json\netcdf\NCJcvt(input_value input_outsort input_output)
 ```
 
 <details>
@@ -292,7 +292,7 @@ OPTEXPORT int NCJdictget ( const NCjson * dict , const char * key , const NCjson
 **Call shape [`NCJdictget`](../document.lm2#L65624):**
 
 ```lm2
-document\json\netcdf\NCJdictget(input_dict input_key input_valuep)
+document.json\netcdf\NCJdictget(input_dict input_key input_valuep)
 ```
 
 **C implementation:** [ncjson.c:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-626)
@@ -325,7 +325,7 @@ OPTEXPORT NCjson * NCJdictlookup ( const NCjson * dict , const char * key )
 **Call shape [`NCJdictlookup`](../document.lm2#L65609):**
 
 ```lm2
-document\json\netcdf\NCJdictlookup(input_dict input_key)
+document.json\netcdf\NCJdictlookup(input_dict input_key)
 ```
 
 **C implementation:** [ncjson.c:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-649)
@@ -355,7 +355,7 @@ extern void NCJdictsort ( NCjson * jdict )
 **Call shape [`NCJdictsort`](../document.lm2#L65730):**
 
 ```lm2
-document\json\netcdf\NCJdictsort(input_jdict)
+document.json\netcdf\NCJdictsort(input_jdict)
 ```
 
 **C implementation:** [ncjson.c:1318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-1318)
@@ -387,7 +387,7 @@ OPTEXPORT void NCJdump ( const NCjson * json , unsigned flags , FILE * )
 **Call shape [`NCJdump`](../document.lm2#L65686):**
 
 ```lm2
-document\json\netcdf\NCJdump(input_json input_flags input_arg3)
+document.json\netcdf\NCJdump(input_json input_flags input_arg3)
 ```
 
 **C implementation:** [ncjson.c:1301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-1301)
@@ -421,7 +421,7 @@ OPTEXPORT int NCJinsert ( NCjson * object , const char * key , NCjson * jvalue )
 **Call shape [`NCJinsert`](../document.lm2#L65540):**
 
 ```lm2
-document\json\netcdf\NCJinsert(input_object input_key input_jvalue)
+document.json\netcdf\NCJinsert(input_object input_key input_jvalue)
 ```
 
 <details>
@@ -463,7 +463,7 @@ OPTEXPORT int NCJinsertint ( NCjson * object , const char * key , long long n )
 **Call shape [`NCJinsertint`](../document.lm2#L65525):**
 
 ```lm2
-document\json\netcdf\NCJinsertint(input_object input_key input_n)
+document.json\netcdf\NCJinsertint(input_object input_key input_n)
 ```
 
 <details>
@@ -504,7 +504,7 @@ OPTEXPORT int NCJinsertstring ( NCjson * object , const char * key , const char 
 **Call shape [`NCJinsertstring`](../document.lm2#L65510):**
 
 ```lm2
-document\json\netcdf\NCJinsertstring(input_object input_key input_value)
+document.json\netcdf\NCJinsertstring(input_object input_key input_value)
 ```
 
 <details>
@@ -544,7 +544,7 @@ OPTEXPORT int NCJnew ( int sort , NCjson * * objectp )
 **Call shape [`NCJnew`](../document.lm2#L65479):**
 
 ```lm2
-document\json\netcdf\NCJnew(input_sort input_objectp)
+document.json\netcdf\NCJnew(input_sort input_objectp)
 ```
 
 <details>
@@ -585,7 +585,7 @@ OPTEXPORT int NCJnewstring ( int sort , const char * value , NCjson * * jsonp )
 **Call shape [`NCJnewstring`](../document.lm2#L65466):**
 
 ```lm2
-document\json\netcdf\NCJnewstring(input_sort input_value input_jsonp)
+document.json\netcdf\NCJnewstring(input_sort input_value input_jsonp)
 ```
 
 **C implementation:** [ncjson.c:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-599)
@@ -620,7 +620,7 @@ OPTEXPORT int NCJnewstringn ( int sort , size_t len , const char * value , NCjso
 **Call shape [`NCJnewstringn`](../document.lm2#L65496):**
 
 ```lm2
-document\json\netcdf\NCJnewstringn(input_sort input_len input_value input_jsonp)
+document.json\netcdf\NCJnewstringn(input_sort input_len input_value input_jsonp)
 ```
 
 **C implementation:** [ncjson.c:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-605)
@@ -654,7 +654,7 @@ OPTEXPORT int NCJoverwrite ( NCjson * object , const char * key , NCjson * value
 **Call shape [`NCJoverwrite`](../document.lm2#L65554):**
 
 ```lm2
-document\json\netcdf\NCJoverwrite(input_object input_key input_value)
+document.json\netcdf\NCJoverwrite(input_object input_key input_value)
 ```
 
 <details>
@@ -696,7 +696,7 @@ OPTEXPORT int NCJparse ( const char * text , unsigned flags , NCjson * * jsonp )
 **Call shape [`NCJparse`](../document.lm2#L65451):**
 
 ```lm2
-document\json\netcdf\NCJparse(input_text input_flags input_jsonp)
+document.json\netcdf\NCJparse(input_text input_flags input_jsonp)
 ```
 
 **C implementation:** [ncjson.c:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-143)
@@ -731,7 +731,7 @@ OPTEXPORT int NCJparsen ( size_t len , const char * text , unsigned flags , NCjs
 **Call shape [`NCJparsen`](../document.lm2#L65720):**
 
 ```lm2
-document\json\netcdf\NCJparsen(input_len input_text input_flags input_jsonp)
+document.json\netcdf\NCJparsen(input_len input_text input_flags input_jsonp)
 ```
 
 **C implementation:** [ncjson.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-150)
@@ -761,7 +761,7 @@ OPTEXPORT void NCJreclaim ( NCjson * json )
 **Call shape [`NCJreclaim`](../document.lm2#L65740):**
 
 ```lm2
-document\json\netcdf\NCJreclaim(input_json)
+document.json\netcdf\NCJreclaim(input_json)
 ```
 
 <a id="worked-capi_09723d711859db97"></a>
@@ -771,7 +771,7 @@ Count calls to `NCJreclaim` while processing the next item.
 
 ```lm2
 if: hasItem
-    document\json\netcdf\NCJreclaim(json)
+    document.json\netcdf\NCJreclaim(json)
     calls += 1
 ```
 
@@ -807,7 +807,7 @@ OPTEXPORT const char * NCJtotext ( const NCjson * json , unsigned flags )
 **Call shape [`NCJtotext`](../document.lm2#L65670):**
 
 ```lm2
-document\json\netcdf\NCJtotext(input_json input_flags)
+document.json\netcdf\NCJtotext(input_json input_flags)
 ```
 
 **C implementation:** [ncjson.c:1287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-1287)
@@ -841,7 +841,7 @@ OPTEXPORT int NCJunparse ( const NCjson * json , unsigned flags , char * * textp
 **Call shape [`NCJunparse`](../document.lm2#L65703):**
 
 ```lm2
-document\json\netcdf\NCJunparse(input_json input_flags input_textp)
+document.json\netcdf\NCJunparse(input_json input_flags input_textp)
 ```
 
 **C implementation:** [ncjson.c:1143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-1143)
@@ -874,7 +874,7 @@ EXTERNL int NC_NOOP_inq_filter_avail ( int ncid , unsigned id )
 **Call shape [`NC_NOOP_inq_filter_avail`](../document.lm2#L77160):**
 
 ```lm2
-document\netcdf\netcdf\NC_NOOP_inq_filter_avail(input_ncid input_id)
+document.netcdf\netcdf\NC_NOOP_inq_filter_avail(input_ncid input_id)
 ```
 
 **C implementation:** [dnotnc4.c:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-157)
@@ -909,7 +909,7 @@ EXTERNL int NC_NOOP_inq_var_filter_ids ( int ncid , int varid , size_t * nfilter
 **Call shape [`NC_NOOP_inq_var_filter_ids`](../document.lm2#L75502):**
 
 ```lm2
-document\netcdf\netcdf\NC_NOOP_inq_var_filter_ids(input_ncid input_varid input_nfilters input_filterids)
+document.netcdf\netcdf\NC_NOOP_inq_var_filter_ids(input_ncid input_varid input_nfilters input_filterids)
 ```
 
 **C implementation:** [dnotnc4.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-122)
@@ -945,7 +945,7 @@ EXTERNL int NC_NOOP_inq_var_filter_info ( int ncid , int varid , unsigned int id
 **Call shape [`NC_NOOP_inq_var_filter_info`](../document.lm2#L75671):**
 
 ```lm2
-document\netcdf\netcdf\NC_NOOP_inq_var_filter_info(input_ncid input_varid input_id input_nparams input_params)
+document.netcdf\netcdf\NC_NOOP_inq_var_filter_info(input_ncid input_varid input_id input_nparams input_params)
 ```
 
 **C implementation:** [dnotnc4.c:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-141)
@@ -984,7 +984,7 @@ EXTERNL int NC_NOTNC3_get_varm ( int ncid , int varid , const size_t * start , c
 **Call shape [`NC_NOTNC3_get_varm`](../document.lm2#L73090):**
 
 ```lm2
-document\netcdf\netcdf\NC_NOTNC3_get_varm(input_ncid input_varid input_start input_edges input_stride input_imapp input_value0 input_memtype)
+document.netcdf\netcdf\NC_NOTNC3_get_varm(input_ncid input_varid input_start input_edges input_stride input_imapp input_value0 input_memtype)
 ```
 
 <details>
@@ -1030,7 +1030,7 @@ EXTERNL int NC_NOTNC3_put_varm ( int ncid , int varid , const size_t * start , c
 **Call shape [`NC_NOTNC3_put_varm`](../document.lm2#L72884):**
 
 ```lm2
-document\netcdf\netcdf\NC_NOTNC3_put_varm(input_ncid input_varid input_start input_edges input_stride input_imapp input_value0 input_memtype)
+document.netcdf\netcdf\NC_NOTNC3_put_varm(input_ncid input_varid input_start input_edges input_stride input_imapp input_value0 input_memtype)
 ```
 
 <a id="worked-capi_e4bdd0f8ad60c9ba"></a>
@@ -1040,7 +1040,7 @@ Compare the result of `NC_NOTNC3_put_varm` with a reference value `expected` of 
 
 ```lm2
 int:
-    observed := document\netcdf\netcdf\NC_NOTNC3_put_varm(ncid varid start edges stride imapp value0 memtype)
+    observed := document.netcdf\netcdf\NC_NOTNC3_put_varm(ncid varid start edges stride imapp value0 memtype)
     matches := observed = expected
 ```
 
@@ -1078,7 +1078,7 @@ EXTERNL int NC_NOTNC4_def_compound ( int , size_t , const char * , nc_type * )
 **Call shape [`NC_NOTNC4_def_compound`](../document.lm2#L77064):**
 
 ```lm2
-document\netcdf\netcdf\NC_NOTNC4_def_compound(input_arg1 input_arg2 input_arg3 input_arg4)
+document.netcdf\netcdf\NC_NOTNC4_def_compound(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [dnotnc4.c:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-207)
@@ -1113,7 +1113,7 @@ EXTERNL int NC_NOTNC4_def_enum ( int , nc_type , const char * , nc_type * )
 **Call shape [`NC_NOTNC4_def_enum`](../document.lm2#L75874):**
 
 ```lm2
-document\netcdf\netcdf\NC_NOTNC4_def_enum(input_arg1 input_arg2 input_arg3 input_arg4)
+document.netcdf\netcdf\NC_NOTNC4_def_enum(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [dnotnc4.c:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-343)
@@ -1147,7 +1147,7 @@ EXTERNL int NC_NOTNC4_def_grp ( int , const char * , int * )
 **Call shape [`NC_NOTNC4_def_grp`](../document.lm2#L70789):**
 
 ```lm2
-document\netcdf\netcdf\NC_NOTNC4_def_grp(input_arg1 input_arg2 input_arg3)
+document.netcdf\netcdf\NC_NOTNC4_def_grp(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [dnotnc4.c:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-175)
@@ -1182,7 +1182,7 @@ EXTERNL int NC_NOTNC4_def_opaque ( int , size_t , const char * , nc_type * )
 **Call shape [`NC_NOTNC4_def_opaque`](../document.lm2#L77075):**
 
 ```lm2
-document\netcdf\netcdf\NC_NOTNC4_def_opaque(input_arg1 input_arg2 input_arg3 input_arg4)
+document.netcdf\netcdf\NC_NOTNC4_def_opaque(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [dnotnc4.c:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-307)
@@ -1217,7 +1217,7 @@ EXTERNL int NC_NOTNC4_def_var_chunking ( int , int , int , const size_t * )
 **Call shape [`NC_NOTNC4_def_var_chunking`](../document.lm2#L74716):**
 
 ```lm2
-document\netcdf\netcdf\NC_NOTNC4_def_var_chunking(input_arg1 input_arg2 input_arg3 input_arg4)
+document.netcdf\netcdf\NC_NOTNC4_def_var_chunking(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [dnotnc4.c:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-527)
@@ -1253,7 +1253,7 @@ EXTERNL int NC_NOTNC4_def_var_deflate ( int , int , int , int , int )
 **Call shape [`NC_NOTNC4_def_var_deflate`](../document.lm2#L69716):**
 
 ```lm2
-document\netcdf\netcdf\NC_NOTNC4_def_var_deflate(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+document.netcdf\netcdf\NC_NOTNC4_def_var_deflate(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 **C implementation:** [dnotnc4.c:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-493)
@@ -1287,7 +1287,7 @@ EXTERNL int NC_NOTNC4_def_var_endian ( int , int , int )
 **Call shape [`NC_NOTNC4_def_var_endian`](../document.lm2#L69669):**
 
 ```lm2
-document\netcdf\netcdf\NC_NOTNC4_def_var_endian(input_arg1 input_arg2 input_arg3)
+document.netcdf\netcdf\NC_NOTNC4_def_var_endian(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [dnotnc4.c:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-544)
@@ -1323,7 +1323,7 @@ EXTERNL int NC_NOTNC4_def_var_filter ( int , int , unsigned int , size_t , const
 **Call shape [`NC_NOTNC4_def_var_filter`](../document.lm2#L75715):**
 
 ```lm2
-document\netcdf\netcdf\NC_NOTNC4_def_var_filter(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+document.netcdf\netcdf\NC_NOTNC4_def_var_filter(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 <details>
@@ -1364,7 +1364,7 @@ EXTERNL int NC_NOTNC4_def_var_fletcher32 ( int , int , int )
 **Call shape [`NC_NOTNC4_def_var_fletcher32`](../document.lm2#L69678):**
 
 ```lm2
-document\netcdf\netcdf\NC_NOTNC4_def_var_fletcher32(input_arg1 input_arg2 input_arg3)
+document.netcdf\netcdf\NC_NOTNC4_def_var_fletcher32(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [dnotnc4.c:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-510)
@@ -1399,7 +1399,7 @@ EXTERNL int NC_NOTNC4_def_var_quantize ( int , int , int , int )
 **Call shape [`NC_NOTNC4_def_var_quantize`](../document.lm2#L69701):**
 
 ```lm2
-document\netcdf\netcdf\NC_NOTNC4_def_var_quantize(input_arg1 input_arg2 input_arg3 input_arg4)
+document.netcdf\netcdf\NC_NOTNC4_def_var_quantize(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [dnotnc4.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-34)
@@ -1434,7 +1434,7 @@ EXTERNL int NC_NOTNC4_def_vlen ( int , const char * , nc_type base_typeid , nc_t
 **Call shape [`NC_NOTNC4_def_vlen`](../document.lm2#L70752):**
 
 ```lm2
-document\netcdf\netcdf\NC_NOTNC4_def_vlen(input_arg1 input_arg2 input_base_typeid input_arg4)
+document.netcdf\netcdf\NC_NOTNC4_def_vlen(input_arg1 input_arg2 input_base_typeid input_arg4)
 ```
 
 **C implementation:** [dnotnc4.c:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-325)
@@ -1470,7 +1470,7 @@ EXTERNL int NC_NOTNC4_get_var_chunk_cache ( int , int , size_t * , size_t * , fl
 **Call shape [`NC_NOTNC4_get_var_chunk_cache`](../document.lm2#L75462):**
 
 ```lm2
-document\netcdf\netcdf\NC_NOTNC4_get_var_chunk_cache(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+document.netcdf\netcdf\NC_NOTNC4_get_var_chunk_cache(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 **C implementation:** [dnotnc4.c:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-474)
@@ -1506,7 +1506,7 @@ EXTERNL int NC_NOTNC4_get_vlen_element ( int , int , const void * , size_t * , v
 **Call shape [`NC_NOTNC4_get_vlen_element`](../document.lm2#L74682):**
 
 ```lm2
-document\netcdf\netcdf\NC_NOTNC4_get_vlen_element(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+document.netcdf\netcdf\NC_NOTNC4_get_vlen_element(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 <a id="worked-capi_e0c5f9110dca339a"></a>
@@ -1516,7 +1516,7 @@ Test a request for a variable-length element through a dispatch table without ne
 
 ```lm2
 int:
-    status := document\netcdf\netcdf\NC_NOTNC4_get_vlen_element(fileId typeId element lengthAddress buffer)
+    status := document.netcdf\netcdf\NC_NOTNC4_get_vlen_element(fileId typeId element lengthAddress buffer)
     unsupported := status = -111
 ```
 
@@ -1558,7 +1558,7 @@ EXTERNL int NC_NOTNC4_inq_compound_field ( int , nc_type , int , char * , size_t
 **Call shape [`NC_NOTNC4_inq_compound_field`](../document.lm2#L76143):**
 
 ```lm2
-document\netcdf\netcdf\NC_NOTNC4_inq_compound_field(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8)
+document.netcdf\netcdf\NC_NOTNC4_inq_compound_field(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8)
 ```
 
 **C implementation:** [dnotnc4.c:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-269)
@@ -1593,7 +1593,7 @@ EXTERNL int NC_NOTNC4_inq_compound_fieldindex ( int , nc_type , const char * , i
 **Call shape [`NC_NOTNC4_inq_compound_fieldindex`](../document.lm2#L75838):**
 
 ```lm2
-document\netcdf\netcdf\NC_NOTNC4_inq_compound_fieldindex(input_arg1 input_arg2 input_arg3 input_arg4)
+document.netcdf\netcdf\NC_NOTNC4_inq_compound_fieldindex(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [dnotnc4.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-288)
@@ -1628,7 +1628,7 @@ EXTERNL int NC_NOTNC4_inq_dimids ( int , int * , int * , int )
 **Call shape [`NC_NOTNC4_inq_dimids`](../document.lm2#L76885):**
 
 ```lm2
-document\netcdf\netcdf\NC_NOTNC4_inq_dimids(input_arg1 input_arg2 input_arg3 input_arg4)
+document.netcdf\netcdf\NC_NOTNC4_inq_dimids(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [dnotnc4.c:687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-687)
@@ -1663,7 +1663,7 @@ EXTERNL int NC_NOTNC4_inq_enum_ident ( int , nc_type , long long , char * )
 **Call shape [`NC_NOTNC4_inq_enum_ident`](../document.lm2#L76262):**
 
 ```lm2
-document\netcdf\netcdf\NC_NOTNC4_inq_enum_ident(input_arg1 input_arg2 input_arg3 input_arg4)
+document.netcdf\netcdf\NC_NOTNC4_inq_enum_ident(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [dnotnc4.c:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-362)
@@ -1699,7 +1699,7 @@ EXTERNL int NC_NOTNC4_inq_enum_member ( int , nc_type , int , char * , void * )
 **Call shape [`NC_NOTNC4_inq_enum_member`](../document.lm2#L76096):**
 
 ```lm2
-document\netcdf\netcdf\NC_NOTNC4_inq_enum_member(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+document.netcdf\netcdf\NC_NOTNC4_inq_enum_member(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 **C implementation:** [dnotnc4.c:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-380)
@@ -1733,7 +1733,7 @@ EXTERNL int NC_NOTNC4_inq_grp_full_ncid ( int , const char * , int * )
 **Call shape [`NC_NOTNC4_inq_grp_full_ncid`](../document.lm2#L70798):**
 
 ```lm2
-document\netcdf\netcdf\NC_NOTNC4_inq_grp_full_ncid(input_arg1 input_arg2 input_arg3)
+document.netcdf\netcdf\NC_NOTNC4_inq_grp_full_ncid(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [dnotnc4.c:654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-654)
@@ -1766,7 +1766,7 @@ EXTERNL int NC_NOTNC4_inq_grp_parent ( int , int * )
 **Call shape [`NC_NOTNC4_inq_grp_parent`](../document.lm2#L76648):**
 
 ```lm2
-document\netcdf\netcdf\NC_NOTNC4_inq_grp_parent(input_arg1 input_arg2)
+document.netcdf\netcdf\NC_NOTNC4_inq_grp_parent(input_arg1 input_arg2)
 ```
 
 **C implementation:** [dnotnc4.c:638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-638)
@@ -1799,7 +1799,7 @@ EXTERNL int NC_NOTNC4_inq_grpname ( int , char * )
 **Call shape [`NC_NOTNC4_inq_grpname`](../document.lm2#L76607):**
 
 ```lm2
-document\netcdf\netcdf\NC_NOTNC4_inq_grpname(input_arg1 input_arg2)
+document.netcdf\netcdf\NC_NOTNC4_inq_grpname(input_arg1 input_arg2)
 ```
 
 **C implementation:** [dnotnc4.c:607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-607)
@@ -1833,7 +1833,7 @@ EXTERNL int NC_NOTNC4_inq_grpname_full ( int , size_t * , char * )
 **Call shape [`NC_NOTNC4_inq_grpname_full`](../document.lm2#L77016):**
 
 ```lm2
-document\netcdf\netcdf\NC_NOTNC4_inq_grpname_full(input_arg1 input_arg2 input_arg3)
+document.netcdf\netcdf\NC_NOTNC4_inq_grpname_full(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [dnotnc4.c:623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-623)
@@ -1867,7 +1867,7 @@ EXTERNL int NC_NOTNC4_inq_grps ( int , int * , int * )
 **Call shape [`NC_NOTNC4_inq_grps`](../document.lm2#L76772):**
 
 ```lm2
-document\netcdf\netcdf\NC_NOTNC4_inq_grps(input_arg1 input_arg2 input_arg3)
+document.netcdf\netcdf\NC_NOTNC4_inq_grps(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [dnotnc4.c:592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-592)
@@ -1901,7 +1901,7 @@ EXTERNL int NC_NOTNC4_inq_ncid ( int , const char * , int * )
 **Call shape [`NC_NOTNC4_inq_ncid`](../document.lm2#L70807):**
 
 ```lm2
-document\netcdf\netcdf\NC_NOTNC4_inq_ncid(input_arg1 input_arg2 input_arg3)
+document.netcdf\netcdf\NC_NOTNC4_inq_ncid(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [dnotnc4.c:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-576)
@@ -1935,7 +1935,7 @@ EXTERNL int NC_NOTNC4_inq_typeid ( int , const char * , nc_type * )
 **Call shape [`NC_NOTNC4_inq_typeid`](../document.lm2#L70920):**
 
 ```lm2
-document\netcdf\netcdf\NC_NOTNC4_inq_typeid(input_arg1 input_arg2 input_arg3)
+document.netcdf\netcdf\NC_NOTNC4_inq_typeid(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [dnotnc4.c:740](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-740)
@@ -1969,7 +1969,7 @@ EXTERNL int NC_NOTNC4_inq_typeids ( int , int * , int * )
 **Call shape [`NC_NOTNC4_inq_typeids`](../document.lm2#L76781):**
 
 ```lm2
-document\netcdf\netcdf\NC_NOTNC4_inq_typeids(input_arg1 input_arg2 input_arg3)
+document.netcdf\netcdf\NC_NOTNC4_inq_typeids(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [dnotnc4.c:703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-703)
@@ -2007,7 +2007,7 @@ EXTERNL int NC_NOTNC4_inq_user_type ( int , nc_type , char * , size_t * , nc_typ
 **Call shape [`NC_NOTNC4_inq_user_type`](../document.lm2#L76458):**
 
 ```lm2
-document\netcdf\netcdf\NC_NOTNC4_inq_user_type(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
+document.netcdf\netcdf\NC_NOTNC4_inq_user_type(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
 ```
 
 **C implementation:** [dnotnc4.c:723](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-723)
@@ -2042,7 +2042,7 @@ EXTERNL int NC_NOTNC4_inq_var_filter_ids ( int ncid , int varid , size_t * nfilt
 **Call shape [`NC_NOTNC4_inq_var_filter_ids`](../document.lm2#L75512):**
 
 ```lm2
-document\netcdf\netcdf\NC_NOTNC4_inq_var_filter_ids(input_ncid input_varid input_nfilters input_filterids)
+document.netcdf\netcdf\NC_NOTNC4_inq_var_filter_ids(input_ncid input_varid input_nfilters input_filterids)
 ```
 
 **C implementation:** [dnotnc4.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-87)
@@ -2078,7 +2078,7 @@ EXTERNL int NC_NOTNC4_inq_var_filter_info ( int ncid , int varid , unsigned int 
 **Call shape [`NC_NOTNC4_inq_var_filter_info`](../document.lm2#L75682):**
 
 ```lm2
-document\netcdf\netcdf\NC_NOTNC4_inq_var_filter_info(input_ncid input_varid input_id input_nparams input_params)
+document.netcdf\netcdf\NC_NOTNC4_inq_var_filter_info(input_ncid input_varid input_id input_nparams input_params)
 ```
 
 **C implementation:** [dnotnc4.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-105)
@@ -2113,7 +2113,7 @@ EXTERNL int NC_NOTNC4_inq_var_quantize ( int , int , int * , int * )
 **Call shape [`NC_NOTNC4_inq_var_quantize`](../document.lm2#L75199):**
 
 ```lm2
-document\netcdf\netcdf\NC_NOTNC4_inq_var_quantize(input_arg1 input_arg2 input_arg3 input_arg4)
+document.netcdf\netcdf\NC_NOTNC4_inq_var_quantize(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [dnotnc4.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-51)
@@ -2147,7 +2147,7 @@ EXTERNL int NC_NOTNC4_inq_varids ( int , int * , int * )
 **Call shape [`NC_NOTNC4_inq_varids`](../document.lm2#L76790):**
 
 ```lm2
-document\netcdf\netcdf\NC_NOTNC4_inq_varids(input_arg1 input_arg2 input_arg3)
+document.netcdf\netcdf\NC_NOTNC4_inq_varids(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [dnotnc4.c:670](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-670)
@@ -2183,7 +2183,7 @@ EXTERNL int NC_NOTNC4_insert_array_compound ( int , nc_type , const char * , siz
 **Call shape [`NC_NOTNC4_insert_array_compound`](../document.lm2#L75967):**
 
 ```lm2
-document\netcdf\netcdf\NC_NOTNC4_insert_array_compound(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
+document.netcdf\netcdf\NC_NOTNC4_insert_array_compound(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
 ```
 
 **C implementation:** [dnotnc4.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-246)
@@ -2219,7 +2219,7 @@ EXTERNL int NC_NOTNC4_insert_compound ( int , nc_type , const char * , size_t , 
 **Call shape [`NC_NOTNC4_insert_compound`](../document.lm2#L75916):**
 
 ```lm2
-document\netcdf\netcdf\NC_NOTNC4_insert_compound(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+document.netcdf\netcdf\NC_NOTNC4_insert_compound(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 **C implementation:** [dnotnc4.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-225)
@@ -2254,7 +2254,7 @@ EXTERNL int NC_NOTNC4_insert_enum ( int , nc_type , const char * , const void * 
 **Call shape [`NC_NOTNC4_insert_enum`](../document.lm2#L75799):**
 
 ```lm2
-document\netcdf\netcdf\NC_NOTNC4_insert_enum(input_arg1 input_arg2 input_arg3 input_arg4)
+document.netcdf\netcdf\NC_NOTNC4_insert_enum(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [dnotnc4.c:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-398)
@@ -2290,7 +2290,7 @@ EXTERNL int NC_NOTNC4_put_vlen_element ( int , int , void * , size_t , const voi
 **Call shape [`NC_NOTNC4_put_vlen_element`](../document.lm2#L74876):**
 
 ```lm2
-document\netcdf\netcdf\NC_NOTNC4_put_vlen_element(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+document.netcdf\netcdf\NC_NOTNC4_put_vlen_element(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 **C implementation:** [dnotnc4.c:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-417)
@@ -2323,7 +2323,7 @@ EXTERNL int NC_NOTNC4_rename_grp ( int , const char * )
 **Call shape [`NC_NOTNC4_rename_grp`](../document.lm2#L70592):**
 
 ```lm2
-document\netcdf\netcdf\NC_NOTNC4_rename_grp(input_arg1 input_arg2)
+document.netcdf\netcdf\NC_NOTNC4_rename_grp(input_arg1 input_arg2)
 ```
 
 **C implementation:** [dnotnc4.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-190)
@@ -2359,7 +2359,7 @@ EXTERNL int NC_NOTNC4_set_var_chunk_cache ( int , int , size_t , size_t , float 
 **Call shape [`NC_NOTNC4_set_var_chunk_cache`](../document.lm2#L75630):**
 
 ```lm2
-document\netcdf\netcdf\NC_NOTNC4_set_var_chunk_cache(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+document.netcdf\netcdf\NC_NOTNC4_set_var_chunk_cache(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 **C implementation:** [dnotnc4.c:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-455)
@@ -2393,7 +2393,7 @@ EXTERNL int NC_NOTNC4_var_par_access ( int , int , int )
 **Call shape [`NC_NOTNC4_var_par_access`](../document.lm2#L69687):**
 
 ```lm2
-document\netcdf\netcdf\NC_NOTNC4_var_par_access(input_arg1 input_arg2 input_arg3)
+document.netcdf\netcdf\NC_NOTNC4_var_par_access(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [dnotnc4.c:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-560)
@@ -2429,7 +2429,7 @@ EXTERNL int NC_RO__enddef ( int ncid , size_t h_minfree , size_t v_align , size_
 **Call shape [`NC_RO__enddef`](../document.lm2#L77134):**
 
 ```lm2
-document\netcdf\netcdf\NC_RO__enddef(input_ncid input_h_minfree input_v_align input_v_minfree input_r_align)
+document.netcdf\netcdf\NC_RO__enddef(input_ncid input_h_minfree input_v_align input_v_minfree input_r_align)
 ```
 
 **C implementation:** [dreadonly.c:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=en#line-217)
@@ -2468,7 +2468,7 @@ EXTERNL int NC_RO_create ( const char * path , int cmode , size_t initialsz , in
 **Call shape [`NC_RO_create`](../document.lm2#L70379):**
 
 ```lm2
-document\netcdf\netcdf\NC_RO_create(input_path input_cmode input_initialsz input_basepe input_chunksizehintp input_parameters input_arg7 input_arg8)
+document.netcdf\netcdf\NC_RO_create(input_path input_cmode input_initialsz input_basepe input_chunksizehintp input_parameters input_arg7 input_arg8)
 ```
 
 <details>
@@ -2510,7 +2510,7 @@ EXTERNL int NC_RO_def_dim ( int ncid , const char * name , size_t len , int * id
 **Call shape [`NC_RO_def_dim`](../document.lm2#L70954):**
 
 ```lm2
-document\netcdf\netcdf\NC_RO_def_dim(input_ncid input_name input_len input_idp)
+document.netcdf\netcdf\NC_RO_def_dim(input_ncid input_name input_len input_idp)
 ```
 
 **C implementation:** [dreadonly.c:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=en#line-79)
@@ -2547,7 +2547,7 @@ EXTERNL int NC_RO_def_var ( int ncid , const char * name , nc_type xtype , int n
 **Call shape [`NC_RO_def_var`](../document.lm2#L70712):**
 
 ```lm2
-document\netcdf\netcdf\NC_RO_def_var(input_ncid input_name input_xtype input_ndims input_dimidsp input_varidp)
+document.netcdf\netcdf\NC_RO_def_var(input_ncid input_name input_xtype input_ndims input_dimidsp input_varidp)
 ```
 
 **C implementation:** [dreadonly.c:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=en#line-114)
@@ -2582,7 +2582,7 @@ EXTERNL int NC_RO_def_var_fill ( int , int , int , const void * )
 **Call shape [`NC_RO_def_var_fill`](../document.lm2#L74761):**
 
 ```lm2
-document\netcdf\netcdf\NC_RO_def_var_fill(input_arg1 input_arg2 input_arg3 input_arg4)
+document.netcdf\netcdf\NC_RO_def_var_fill(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [dreadonly.c:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=en#line-133)
@@ -2616,7 +2616,7 @@ EXTERNL int NC_RO_del_att ( int ncid , int varid , const char * )
 **Call shape [`NC_RO_del_att`](../document.lm2#L71019):**
 
 ```lm2
-document\netcdf\netcdf\NC_RO_del_att(input_ncid input_varid input_arg3)
+document.netcdf\netcdf\NC_RO_del_att(input_ncid input_varid input_arg3)
 ```
 
 **C implementation:** [dreadonly.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=en#line-41)
@@ -2654,7 +2654,7 @@ EXTERNL int NC_RO_put_att ( int ncid , int varid , const char * name , nc_type d
 **Call shape [`NC_RO_put_att`](../document.lm2#L71478):**
 
 ```lm2
-document\netcdf\netcdf\NC_RO_put_att(input_ncid input_varid input_name input_datatype input_len input_value input_arg7)
+document.netcdf\netcdf\NC_RO_put_att(input_ncid input_varid input_name input_datatype input_len input_value input_arg7)
 ```
 
 **C implementation:** [dreadonly.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=en#line-61)
@@ -2689,7 +2689,7 @@ EXTERNL int NC_RO_put_vara ( int ncid , int varid , const size_t * start , const
 **Call shape [`NC_RO_put_vara`](../document.lm2#L73962):**
 
 ```lm2
-document\netcdf\netcdf\NC_RO_put_vara(input_ncid input_varid input_start input_count input_value input_arg6)
+document.netcdf\netcdf\NC_RO_put_vara(input_ncid input_varid input_start input_count input_value input_arg6)
 ```
 
 **C implementation:** [dreadonly.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=en#line-168)
@@ -2721,7 +2721,7 @@ EXTERNL int NC_RO_redef ( int ncid )
 **Call shape [`NC_RO_redef`](../document.lm2#L69740):**
 
 ```lm2
-document\netcdf\netcdf\NC_RO_redef(input_ncid)
+document.netcdf\netcdf\NC_RO_redef(input_ncid)
 ```
 
 **C implementation:** [dreadonly.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=en#line-199)
@@ -2756,7 +2756,7 @@ EXTERNL int NC_RO_rename_att ( int ncid , int varid , const char * name , const 
 **Call shape [`NC_RO_rename_att`](../document.lm2#L71102):**
 
 ```lm2
-document\netcdf\netcdf\NC_RO_rename_att(input_ncid input_varid input_name input_newname)
+document.netcdf\netcdf\NC_RO_rename_att(input_ncid input_varid input_name input_newname)
 ```
 
 **C implementation:** [dreadonly.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=en#line-25)
@@ -2790,7 +2790,7 @@ EXTERNL int NC_RO_rename_dim ( int ncid , int dimid , const char * name )
 **Call shape [`NC_RO_rename_dim`](../document.lm2#L70984):**
 
 ```lm2
-document\netcdf\netcdf\NC_RO_rename_dim(input_ncid input_dimid input_name)
+document.netcdf\netcdf\NC_RO_rename_dim(input_ncid input_dimid input_name)
 ```
 
 **C implementation:** [dreadonly.c:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=en#line-95)
@@ -2824,7 +2824,7 @@ EXTERNL int NC_RO_rename_var ( int ncid , int varid , const char * name )
 **Call shape [`NC_RO_rename_var`](../document.lm2#L71033):**
 
 ```lm2
-document\netcdf\netcdf\NC_RO_rename_var(input_ncid input_varid input_name)
+document.netcdf\netcdf\NC_RO_rename_var(input_ncid input_varid input_name)
 ```
 
 **C implementation:** [dreadonly.c:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=en#line-149)
@@ -2858,7 +2858,7 @@ EXTERNL int NC_RO_set_fill ( int ncid , int fillmode , int * old_modep )
 **Call shape [`NC_RO_set_fill`](../document.lm2#L75058):**
 
 ```lm2
-document\netcdf\netcdf\NC_RO_set_fill(input_ncid input_fillmode input_old_modep)
+document.netcdf\netcdf\NC_RO_set_fill(input_ncid input_fillmode input_old_modep)
 ```
 
 **C implementation:** [dreadonly.c:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=en#line-185)
@@ -2890,7 +2890,7 @@ EXTERNL int NC_RO_sync ( int ncid )
 **Call shape [`NC_RO_sync`](../document.lm2#L69747):**
 
 ```lm2
-document\netcdf\netcdf\NC_RO_sync(input_ncid)
+document.netcdf\netcdf\NC_RO_sync(input_ncid)
 ```
 
 <a id="worked-capi_887618405f44f786"></a>
@@ -2899,7 +2899,7 @@ document\netcdf\netcdf\NC_RO_sync(input_ncid)
 Compare the result of `NC_RO_sync` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := document\netcdf\netcdf\NC_RO_sync(ncid), matches := observed = expected
+int: observed := document.netcdf\netcdf\NC_RO_sync(ncid), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2965,7 +2965,7 @@ bufrsize = 1024;
 **Call shape [`nc__create`](../document.lm2#L70482):**
 
 ```lm2
-document\netcdf\netcdf\nc__create(input_path input_cmode input_initialsz input_chunksizehintp input_ncidp)
+document.netcdf\netcdf\nc__create(input_path input_cmode input_initialsz input_chunksizehintp input_ncidp)
 ```
 
 <details>
@@ -3012,7 +3012,7 @@ EXTERNL int nc__create_mp ( const char * path , int cmode , size_t initialsz , i
 **Call shape [`nc__create_mp`](../document.lm2#L70403):**
 
 ```lm2
-document\netcdf\netcdf\nc__create_mp(input_path input_cmode input_initialsz input_basepe input_chunksizehintp input_ncidp)
+document.netcdf\netcdf\nc__create_mp(input_path input_cmode input_initialsz input_basepe input_chunksizehintp input_ncidp)
 ```
 
 <details>
@@ -3073,7 +3073,7 @@ EXTERNL int nc__enddef ( int ncid , size_t h_minfree , size_t v_align , size_t v
 **Call shape [`nc__enddef`](../document.lm2#L77146):**
 
 ```lm2
-document\netcdf\netcdf\nc__enddef(input_ncid input_h_minfree input_v_align input_v_minfree input_r_align)
+document.netcdf\netcdf\nc__enddef(input_ncid input_h_minfree input_v_align input_v_minfree input_r_align)
 ```
 
 **C implementation:** [dfile.c:1148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1148)
@@ -3113,7 +3113,7 @@ files only.)
 **Call shape [`nc__open`](../document.lm2#L70353):**
 
 ```lm2
-document\netcdf\netcdf\nc__open(input_path input_mode input_chunksizehintp input_ncidp)
+document.netcdf\netcdf\nc__open(input_path input_mode input_chunksizehintp input_ncidp)
 ```
 
 **C implementation:** [dfile.c:751](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-751)
@@ -3149,7 +3149,7 @@ EXTERNL int nc__open_mp ( const char * path , int mode , int basepe , size_t * c
 **Call shape [`nc__open_mp`](../document.lm2#L70202):**
 
 ```lm2
-document\netcdf\netcdf\nc__open_mp(input_path input_mode input_basepe input_chunksizehintp input_ncidp)
+document.netcdf\netcdf\nc__open_mp(input_path input_mode input_basepe input_chunksizehintp input_ncidp)
 ```
 
 <details>
@@ -3214,7 +3214,7 @@ dataset named foo.nc:
 **Call shape [`nc_abort`](../document.lm2#L69754):**
 
 ```lm2
-document\netcdf\netcdf\nc_abort(input_ncid)
+document.netcdf\netcdf\nc_abort(input_ncid)
 ```
 
 **C implementation:** [dfile.c:1277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1277)
@@ -3300,7 +3300,7 @@ netCDF dataset named foo.nc and release its netCDF ID:
 **Call shape [`nc_close`](../document.lm2#L69762):**
 
 ```lm2
-document\netcdf\netcdf\nc_close(input_ncid)
+document.netcdf\netcdf\nc_close(input_ncid)
 ```
 
 **C implementation:** [dfile.c:1330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1330)
@@ -3365,7 +3365,7 @@ and release its netCDF ID:
 **Call shape [`nc_close_memio`](../document.lm2#L76593):**
 
 ```lm2
-document\netcdf\netcdf\nc_close_memio(input_ncid input_info)
+document.netcdf\netcdf\nc_close_memio(input_ncid input_info)
 ```
 
 **C implementation:** [dfile.c:1389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1389)
@@ -3401,7 +3401,7 @@ EXTERNL int nc_copy_att ( int ncid_in , int varid_in , const char * name , int n
 **Call shape [`nc_copy_att`](../document.lm2#L71145):**
 
 ```lm2
-document\netcdf\netcdf\nc_copy_att(input_ncid_in input_varid_in input_name input_ncid_out input_varid_out)
+document.netcdf\netcdf\nc_copy_att(input_ncid_in input_varid_in input_name input_ncid_out input_varid_out)
 ```
 
 <details>
@@ -3451,7 +3451,7 @@ EXTERNL int nc_copy_data ( int ncid , nc_type xtypeid , const void * memory , si
 **Call shape [`nc_copy_data`](../document.lm2#L76015):**
 
 ```lm2
-document\netcdf\netcdf\nc_copy_data(input_ncid input_xtypeid input_memory input_count input_copy)
+document.netcdf\netcdf\nc_copy_data(input_ncid input_xtypeid input_memory input_count input_copy)
 ```
 
 <details>
@@ -3497,7 +3497,7 @@ EXTERNL int nc_copy_data_all ( int ncid , nc_type xtypeid , const void * memory 
 **Call shape [`nc_copy_data_all`](../document.lm2#L76034):**
 
 ```lm2
-document\netcdf\netcdf\nc_copy_data_all(input_ncid input_xtypeid input_memory input_count input_copyp)
+document.netcdf\netcdf\nc_copy_data_all(input_ncid input_xtypeid input_memory input_count input_copyp)
 ```
 
 **C implementation:** [dinstance.c:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdinstance.c&lang=en#line-229)
@@ -3531,7 +3531,7 @@ EXTERNL int nc_copy_var ( int ncid_in , int varid , int ncid_out )
 **Call shape [`nc_copy_var`](../document.lm2#L69849):**
 
 ```lm2
-document\netcdf\netcdf\nc_copy_var(input_ncid_in input_varid input_ncid_out)
+document.netcdf\netcdf\nc_copy_var(input_ncid_in input_varid input_ncid_out)
 ```
 
 <details>
@@ -3615,7 +3615,7 @@ in-memory file.
 **Call shape [`nc_create`](../document.lm2#L70276):**
 
 ```lm2
-document\netcdf\netcdf\nc_create(input_path input_cmode input_ncidp)
+document.netcdf\netcdf\nc_create(input_path input_cmode input_ncidp)
 ```
 
 <details>
@@ -3711,7 +3711,7 @@ named foo.nc. The initial size is set to 4096.
 **Call shape [`nc_create_mem`](../document.lm2#L70447):**
 
 ```lm2
-document\netcdf\netcdf\nc_create_mem(input_path input_mode input_initialsize input_ncidp)
+document.netcdf\netcdf\nc_create_mem(input_path input_mode input_initialsize input_ncidp)
 ```
 
 **C implementation:** [dfile.c:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-546)
@@ -3788,7 +3788,7 @@ HDF5 file. (netCDF-4 files only).
 **Call shape [`nc_create_par`](../document.lm2#L70111):**
 
 ```lm2
-document\netcdf\netcdf\nc_create_par(input_path input_cmode input_comm input_info input_ncidp)
+document.netcdf\netcdf\nc_create_par(input_path input_cmode input_comm input_info input_ncidp)
 ```
 
 <details>
@@ -3861,7 +3861,7 @@ HDF5 file. (netCDF-4 files only).
 **Call shape [`nc_create_par_fortran`](../document.lm2#L70162):**
 
 ```lm2
-document\netcdf\netcdf\nc_create_par_fortran(input_path input_cmode input_comm input_info input_ncidp)
+document.netcdf\netcdf\nc_create_par_fortran(input_path input_cmode input_comm input_info input_ncidp)
 ```
 
 <details>
@@ -3936,7 +3936,7 @@ if (nc_close(ncid)) ERR;
 **Call shape [`nc_def_compound`](../document.lm2#L77097):**
 
 ```lm2
-document\netcdf\netcdf\nc_def_compound(input_ncid input_size input_name input_typeidp)
+document.netcdf\netcdf\nc_def_compound(input_ncid input_size input_name input_typeidp)
 ```
 
 <details>
@@ -4005,7 +4005,7 @@ EXTERNL int nc_def_dim ( int ncid , const char * name , size_t len , int * idp )
 **Call shape [`nc_def_dim`](../document.lm2#L70969):**
 
 ```lm2
-document\netcdf\netcdf\nc_def_dim(input_ncid input_name input_len input_idp)
+document.netcdf\netcdf\nc_def_dim(input_ncid input_name input_len input_idp)
 ```
 
 <details>
@@ -4068,7 +4068,7 @@ EXTERNL int nc_def_enum ( int ncid , nc_type base_typeid , const char * name , n
 **Call shape [`nc_def_enum`](../document.lm2#L75895):**
 
 ```lm2
-document\netcdf\netcdf\nc_def_enum(input_ncid input_base_typeid input_name input_typeidp)
+document.netcdf\netcdf\nc_def_enum(input_ncid input_base_typeid input_name input_typeidp)
 ```
 
 **C implementation:** [denum.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdenum.c&lang=en#line-43)
@@ -4125,7 +4125,7 @@ EXTERNL int nc_def_grp ( int parent_ncid , const char * name , int * new_ncid )
 **Call shape [`nc_def_grp`](../document.lm2#L70904):**
 
 ```lm2
-document\netcdf\netcdf\nc_def_grp(input_parent_ncid input_name input_new_ncid)
+document.netcdf\netcdf\nc_def_grp(input_parent_ncid input_name input_new_ncid)
 ```
 
 <details>
@@ -4179,7 +4179,7 @@ EXTERNL int nc_def_opaque ( int ncid , size_t size , const char * name , nc_type
 **Call shape [`nc_def_opaque`](../document.lm2#L77117):**
 
 ```lm2
-document\netcdf\netcdf\nc_def_opaque(input_ncid input_size input_name input_xtypep)
+document.netcdf\netcdf\nc_def_opaque(input_ncid input_size input_name input_xtypep)
 ```
 
 **C implementation:** [dopaque.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdopaque.c&lang=en#line-33)
@@ -4214,7 +4214,7 @@ EXTERNL int nc_def_user_format ( int mode_flag , NC_Dispatch * dispatch_table , 
 **Call shape [`nc_def_user_format`](../document.lm2#L76575):**
 
 ```lm2
-document\netcdf\netcdf\nc_def_user_format(input_mode_flag input_dispatch_table input_magic_number)
+document.netcdf\netcdf\nc_def_user_format(input_mode_flag input_dispatch_table input_magic_number)
 ```
 
 <details>
@@ -4310,7 +4310,7 @@ EXTERNL int nc_def_var ( int ncid , const char * name , nc_type xtype , int ndim
 **Call shape [`nc_def_var`](../document.lm2#L70734):**
 
 ```lm2
-document\netcdf\netcdf\nc_def_var(input_ncid input_name input_xtype input_ndims input_dimidsp input_varidp)
+document.netcdf\netcdf\nc_def_var(input_ncid input_name input_xtype input_ndims input_dimidsp input_varidp)
 ```
 
 <details>
@@ -4365,7 +4365,7 @@ EXTERNL int nc_def_var_blosc ( int ncid , int varid , unsigned subcompressor , u
 **Call shape [`nc_def_var_blosc`](../document.lm2#L75751):**
 
 ```lm2
-document\netcdf\netcdf\nc_def_var_blosc(input_ncid input_varid input_subcompressor input_level input_blocksize input_addshuffle)
+document.netcdf\netcdf\nc_def_var_blosc(input_ncid input_varid input_subcompressor input_level input_blocksize input_addshuffle)
 ```
 
 <details>
@@ -4406,7 +4406,7 @@ EXTERNL int nc_def_var_bzip2 ( int ncid , int varid , int level )
 **Call shape [`nc_def_var_bzip2`](../document.lm2#L69910):**
 
 ```lm2
-document\netcdf\netcdf\nc_def_var_bzip2(input_ncid input_varid input_level)
+document.netcdf\netcdf\nc_def_var_bzip2(input_ncid input_varid input_level)
 ```
 
 <details>
@@ -4507,7 +4507,7 @@ scalar var.
 **Call shape [`nc_def_var_chunking`](../document.lm2#L74745):**
 
 ```lm2
-document\netcdf\netcdf\nc_def_var_chunking(input_ncid input_varid input_storage input_chunksizesp)
+document.netcdf\netcdf\nc_def_var_chunking(input_ncid input_varid input_storage input_chunksizesp)
 ```
 
 <details>
@@ -4641,7 +4641,7 @@ variable storage is NC_CHUNK.
 **Call shape [`nc_def_var_deflate`](../document.lm2#L70005):**
 
 ```lm2
-document\netcdf\netcdf\nc_def_var_deflate(input_ncid input_varid input_shuffle input_deflate input_deflate_level)
+document.netcdf\netcdf\nc_def_var_deflate(input_ncid input_varid input_shuffle input_deflate input_deflate_level)
 ```
 
 <details>
@@ -4785,7 +4785,7 @@ they were created with ::NC_CLASSIC_MODEL flag by nc_create().
 **Call shape [`nc_def_var_endian`](../document.lm2#L69880):**
 
 ```lm2
-document\netcdf\netcdf\nc_def_var_endian(input_ncid input_varid input_endian)
+document.netcdf\netcdf\nc_def_var_endian(input_ncid input_varid input_endian)
 ```
 
 <details>
@@ -4887,7 +4887,7 @@ leak.
 **Call shape [`nc_def_var_fill`](../document.lm2#L74783):**
 
 ```lm2
-document\netcdf\netcdf\nc_def_var_fill(input_ncid input_varid input_no_fill input_fill_value)
+document.netcdf\netcdf\nc_def_var_fill(input_ncid input_varid input_no_fill input_fill_value)
 ```
 
 <details>
@@ -4954,7 +4954,7 @@ EXTERNL int nc_def_var_filter ( int ncid , int varid , unsigned int id , size_t 
 **Call shape [`nc_def_var_filter`](../document.lm2#L75733):**
 
 ```lm2
-document\netcdf\netcdf\nc_def_var_filter(input_ncid input_varid input_id input_nparams input_parms)
+document.netcdf\netcdf\nc_def_var_filter(input_ncid input_varid input_id input_nparams input_parms)
 ```
 
 <details>
@@ -5005,7 +5005,7 @@ netcdf-4 file.
 **Call shape [`nc_def_var_fletcher32`](../document.lm2#L69896):**
 
 ```lm2
-document\netcdf\netcdf\nc_def_var_fletcher32(input_ncid input_varid input_fletcher32)
+document.netcdf\netcdf\nc_def_var_fletcher32(input_ncid input_varid input_fletcher32)
 ```
 
 <details>
@@ -5072,7 +5072,7 @@ netcdf-4 file.
 **Call shape [`nc_def_var_quantize`](../document.lm2#L69981):**
 
 ```lm2
-document\netcdf\netcdf\nc_def_var_quantize(input_ncid input_varid input_quantize_mode input_nsd)
+document.netcdf\netcdf\nc_def_var_quantize(input_ncid input_varid input_quantize_mode input_nsd)
 ```
 
 <details>
@@ -5185,7 +5185,7 @@ to this var.
 **Call shape [`nc_def_var_szip`](../document.lm2#L69942):**
 
 ```lm2
-document\netcdf\netcdf\nc_def_var_szip(input_ncid input_varid input_options_mask input_pixels_per_block)
+document.netcdf\netcdf\nc_def_var_szip(input_ncid input_varid input_options_mask input_pixels_per_block)
 ```
 
 <details>
@@ -5251,7 +5251,7 @@ EXTERNL int nc_def_var_zstandard ( int ncid , int varid , int level )
 **Call shape [`nc_def_var_zstandard`](../document.lm2#L69922):**
 
 ```lm2
-document\netcdf\netcdf\nc_def_var_zstandard(input_ncid input_varid input_level)
+document.netcdf\netcdf\nc_def_var_zstandard(input_ncid input_varid input_level)
 ```
 
 <details>
@@ -5304,7 +5304,7 @@ EXTERNL int nc_def_vlen ( int ncid , const char * name , nc_type base_typeid , n
 **Call shape [`nc_def_vlen`](../document.lm2#L70773):**
 
 ```lm2
-document\netcdf\netcdf\nc_def_vlen(input_ncid input_name input_base_typeid input_xtypep)
+document.netcdf\netcdf\nc_def_vlen(input_ncid input_name input_base_typeid input_xtypep)
 ```
 
 **C implementation:** [dvlen.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvlen.c&lang=en#line-92)
@@ -5369,7 +5369,7 @@ EXTERNL int nc_del_att ( int ncid , int varid , const char * name )
 **Call shape [`nc_del_att`](../document.lm2#L71046):**
 
 ```lm2
-document\netcdf\netcdf\nc_del_att(input_ncid input_varid input_name)
+document.netcdf\netcdf\nc_del_att(input_ncid input_varid input_name)
 ```
 
 <details>
@@ -5411,7 +5411,7 @@ EXTERNL int nc_delete ( const char * path )
 **Call shape [`nc_delete`](../document.lm2#L69655):**
 
 ```lm2
-document\netcdf\netcdf\nc_delete(input_path)
+document.netcdf\netcdf\nc_delete(input_path)
 ```
 
 **C implementation:** [nc3internal.c:1687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibsrc%2Fnc3internal.c&lang=en#line-1687)
@@ -5446,7 +5446,7 @@ EXTERNL int nc_delete_mp ( const char * path , int basepe )
 **Call shape [`nc_delete_mp`](../document.lm2#L70059):**
 
 ```lm2
-document\netcdf\netcdf\nc_delete_mp(input_path input_basepe)
+document.netcdf\netcdf\nc_delete_mp(input_path input_basepe)
 ```
 
 **C implementation:** [nc3internal.c:1661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibsrc%2Fnc3internal.c&lang=en#line-1661)
@@ -5500,7 +5500,7 @@ netCDF dataset named foo.nc and put it into data mode:
 **Call shape [`nc_enddef`](../document.lm2#L69771):**
 
 ```lm2
-document\netcdf\netcdf\nc_enddef(input_ncid)
+document.netcdf\netcdf\nc_enddef(input_ncid)
 ```
 
 **C implementation:** [dfile.c:1057](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1057)
@@ -5557,7 +5557,7 @@ EXTERNL int nc_finalize ( void )
 **Call shape [`nc_finalize`](../document.lm2#L77531):**
 
 ```lm2
-document\netcdf\netcdf\nc_finalize()
+document.netcdf\netcdf\nc_finalize()
 ```
 
 <details>
@@ -5610,7 +5610,7 @@ EXTERNL int nc_free_string ( size_t nelems , char * * data )
 **Call shape [`nc_free_string`](../document.lm2#L77472):**
 
 ```lm2
-document\netcdf\netcdf\nc_free_string(input_nelems input_data)
+document.netcdf\netcdf\nc_free_string(input_nelems input_data)
 ```
 
 <a id="worked-capi_955e3e5d165f1f62"></a>
@@ -5619,7 +5619,7 @@ document\netcdf\netcdf\nc_free_string(input_nelems input_data)
 Check whether `nc_free_string` succeeded.
 
 ```lm2
-int: status := document\netcdf\netcdf\nc_free_string(nelems data), succeeded := status = 0
+int: status := document.netcdf\netcdf\nc_free_string(nelems data), succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -5668,7 +5668,7 @@ EXTERNL int nc_free_vlen ( nc_vlen_t * vl )
 **Call shape [`nc_free_vlen`](../document.lm2#L77683):**
 
 ```lm2
-document\netcdf\netcdf\nc_free_vlen(input_vl)
+document.netcdf\netcdf\nc_free_vlen(input_vl)
 ```
 
 <a id="worked-capi_74a7071b00924fa1"></a>
@@ -5677,7 +5677,7 @@ document\netcdf\netcdf\nc_free_vlen(input_vl)
 Check whether `nc_free_vlen` succeeded.
 
 ```lm2
-int: status := document\netcdf\netcdf\nc_free_vlen(vl), succeeded := status = 0
+int: status := document.netcdf\netcdf\nc_free_vlen(vl), succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -5712,7 +5712,7 @@ EXTERNL int nc_free_vlens ( size_t nelems , nc_vlen_t vlens [ ] )
 **Call shape [`nc_free_vlens`](../document.lm2#L77455):**
 
 ```lm2
-document\netcdf\netcdf\nc_free_vlens(input_nelems input_vlens)
+document.netcdf\netcdf\nc_free_vlens(input_nelems input_vlens)
 ```
 
 <details>
@@ -5756,7 +5756,7 @@ EXTERNL int nc_get_alignment ( int * thresholdp , int * alignmentp )
 **Call shape [`nc_get_alignment`](../document.lm2#L77671):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_alignment(input_thresholdp input_alignmentp)
+document.netcdf\netcdf\nc_get_alignment(input_thresholdp input_alignmentp)
 ```
 
 <details>
@@ -5835,7 +5835,7 @@ EXTERNL int nc_get_att ( int ncid , int varid , const char * name , void * ip )
 **Call shape [`nc_get_att`](../document.lm2#L71510):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_att(input_ncid input_varid input_name input_ip)
+document.netcdf\netcdf\nc_get_att(input_ncid input_varid input_name input_ip)
 ```
 
 <a id="worked-capi_ec90447970c63479"></a>
@@ -5845,7 +5845,7 @@ Check whether `nc_get_att` succeeded.
 
 ```lm2
 int:
-    status := document\netcdf\netcdf\nc_get_att(ncid varid name ip)
+    status := document.netcdf\netcdf\nc_get_att(ncid varid name ip)
     succeeded := status = 0
 ```
 
@@ -5902,7 +5902,7 @@ EXTERNL int nc_get_att_double ( int ncid , int varid , const char * name , doubl
 **Call shape [`nc_get_att_double`](../document.lm2#L71555):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_att_double(input_ncid input_varid input_name input_ip)
+document.netcdf\netcdf\nc_get_att_double(input_ncid input_varid input_name input_ip)
 ```
 
 **C implementation:** [dattget.c:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=en#line-453)
@@ -5943,7 +5943,7 @@ EXTERNL int nc_get_att_float ( int ncid , int varid , const char * name , float 
 **Call shape [`nc_get_att_float`](../document.lm2#L71573):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_att_float(input_ncid input_varid input_name input_ip)
+document.netcdf\netcdf\nc_get_att_float(input_ncid input_varid input_name input_ip)
 ```
 
 **C implementation:** [dattget.c:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=en#line-420)
@@ -5984,7 +5984,7 @@ EXTERNL int nc_get_att_int ( int ncid , int varid , const char * name , int * ip
 **Call shape [`nc_get_att_int`](../document.lm2#L71611):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_att_int(input_ncid input_varid input_name input_ip)
+document.netcdf\netcdf\nc_get_att_int(input_ncid input_varid input_name input_ip)
 ```
 
 **C implementation:** [dattget.c:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=en#line-354)
@@ -6025,7 +6025,7 @@ EXTERNL int nc_get_att_long ( int ncid , int varid , const char * name , long * 
 **Call shape [`nc_get_att_long`](../document.lm2#L71629):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_att_long(input_ncid input_varid input_name input_ip)
+document.netcdf\netcdf\nc_get_att_long(input_ncid input_varid input_name input_ip)
 ```
 
 **C implementation:** [dattget.c:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=en#line-387)
@@ -6066,7 +6066,7 @@ EXTERNL int nc_get_att_longlong ( int ncid , int varid , const char * name , lon
 **Call shape [`nc_get_att_longlong`](../document.lm2#L71647):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_att_longlong(input_ncid input_varid input_name input_ip)
+document.netcdf\netcdf\nc_get_att_longlong(input_ncid input_varid input_name input_ip)
 ```
 
 **C implementation:** [dattget.c:585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=en#line-585)
@@ -6107,7 +6107,7 @@ EXTERNL int nc_get_att_schar ( int ncid , int varid , const char * name , signed
 **Call shape [`nc_get_att_schar`](../document.lm2#L71750):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_att_schar(input_ncid input_varid input_name input_ip)
+document.netcdf\netcdf\nc_get_att_schar(input_ncid input_varid input_name input_ip)
 ```
 
 **C implementation:** [dattget.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=en#line-255)
@@ -6148,7 +6148,7 @@ EXTERNL int nc_get_att_short ( int ncid , int varid , const char * name , short 
 **Call shape [`nc_get_att_short`](../document.lm2#L71768):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_att_short(input_ncid input_varid input_name input_ip)
+document.netcdf\netcdf\nc_get_att_short(input_ncid input_varid input_name input_ip)
 ```
 
 **C implementation:** [dattget.c:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=en#line-321)
@@ -6238,7 +6238,7 @@ int main(int argc, char ** argv) {
 **Call shape [`nc_get_att_string`](../document.lm2#L71732):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_att_string(input_ncid input_varid input_name input_ip)
+document.netcdf\netcdf\nc_get_att_string(input_ncid input_varid input_name input_ip)
 ```
 
 **C implementation:** [dattget.c:711](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=en#line-711)
@@ -6307,7 +6307,7 @@ EXTERNL int nc_get_att_text ( int ncid , int varid , const char * name , char * 
 **Call shape [`nc_get_att_text`](../document.lm2#L71537):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_att_text(input_ncid input_varid input_name input_ip)
+document.netcdf\netcdf\nc_get_att_text(input_ncid input_varid input_name input_ip)
 ```
 
 <details>
@@ -6372,7 +6372,7 @@ EXTERNL int nc_get_att_ubyte ( int ncid , int varid , const char * name , unsign
 **Call shape [`nc_get_att_ubyte`](../document.lm2#L71807):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_att_ubyte(input_ncid input_varid input_name input_ip)
+document.netcdf\netcdf\nc_get_att_ubyte(input_ncid input_varid input_name input_ip)
 ```
 
 **C implementation:** [dattget.c:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=en#line-486)
@@ -6413,7 +6413,7 @@ EXTERNL int nc_get_att_uchar ( int ncid , int varid , const char * name , unsign
 **Call shape [`nc_get_att_uchar`](../document.lm2#L71818):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_att_uchar(input_ncid input_varid input_name input_ip)
+document.netcdf\netcdf\nc_get_att_uchar(input_ncid input_varid input_name input_ip)
 ```
 
 **C implementation:** [dattget.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=en#line-288)
@@ -6454,7 +6454,7 @@ EXTERNL int nc_get_att_uint ( int ncid , int varid , const char * name , unsigne
 **Call shape [`nc_get_att_uint`](../document.lm2#L71836):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_att_uint(input_ncid input_varid input_name input_ip)
+document.netcdf\netcdf\nc_get_att_uint(input_ncid input_varid input_name input_ip)
 ```
 
 **C implementation:** [dattget.c:552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=en#line-552)
@@ -6495,7 +6495,7 @@ EXTERNL int nc_get_att_ulonglong ( int ncid , int varid , const char * name , un
 **Call shape [`nc_get_att_ulonglong`](../document.lm2#L71855):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_att_ulonglong(input_ncid input_varid input_name input_ip)
+document.netcdf\netcdf\nc_get_att_ulonglong(input_ncid input_varid input_name input_ip)
 ```
 
 **C implementation:** [dattget.c:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=en#line-618)
@@ -6536,7 +6536,7 @@ EXTERNL int nc_get_att_ushort ( int ncid , int varid , const char * name , unsig
 **Call shape [`nc_get_att_ushort`](../document.lm2#L71873):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_att_ushort(input_ncid input_varid input_name input_ip)
+document.netcdf\netcdf\nc_get_att_ushort(input_ncid input_varid input_name input_ip)
 ```
 
 **C implementation:** [dattget.c:519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=en#line-519)
@@ -6570,7 +6570,7 @@ EXTERNL int nc_get_chunk_cache ( size_t * sizep , size_t * nelemsp , float * pre
 **Call shape [`nc_get_chunk_cache`](../document.lm2#L77377):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_chunk_cache(input_sizep input_nelemsp input_preemptionp)
+document.netcdf\netcdf\nc_get_chunk_cache(input_sizep input_nelemsp input_preemptionp)
 ```
 
 <details>
@@ -6612,7 +6612,7 @@ EXTERNL int nc_get_meta_block_size ( size_t * sizep )
 **Call shape [`nc_get_meta_block_size`](../document.lm2#L77707):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_meta_block_size(input_sizep)
+document.netcdf\netcdf\nc_get_meta_block_size(input_sizep)
 ```
 
 <details>
@@ -6657,7 +6657,7 @@ EXTERNL int nc_get_var ( int ncid , int varid , void * ip )
 **Call shape [`nc_get_var`](../document.lm2#L74828):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_var(input_ncid input_varid input_ip)
+document.netcdf\netcdf\nc_get_var(input_ncid input_varid input_ip)
 ```
 
 <a id="worked-capi_80ad593fed319566"></a>
@@ -6666,7 +6666,7 @@ document\netcdf\netcdf\nc_get_var(input_ncid input_varid input_ip)
 Check whether `nc_get_var` succeeded.
 
 ```lm2
-int: status := document\netcdf\netcdf\nc_get_var(ncid varid ip), succeeded := status = 0
+int: status := document.netcdf\netcdf\nc_get_var(ncid varid ip), succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -6703,7 +6703,7 @@ EXTERNL int nc_get_var1 ( int ncid , int varid , const size_t * indexp , void * 
 **Call shape [`nc_get_var1`](../document.lm2#L74354):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_var1(input_ncid input_varid input_indexp input_ip)
+document.netcdf\netcdf\nc_get_var1(input_ncid input_varid input_indexp input_ip)
 ```
 
 <a id="worked-capi_a471243a43cccbbb"></a>
@@ -6713,7 +6713,7 @@ Check whether `nc_get_var1` succeeded.
 
 ```lm2
 int:
-    status := document\netcdf\netcdf\nc_get_var1(ncid varid indexp ip)
+    status := document.netcdf\netcdf\nc_get_var1(ncid varid indexp ip)
     succeeded := status = 0
 ```
 
@@ -6749,7 +6749,7 @@ EXTERNL int nc_get_var1_double ( int ncid , int varid , const size_t * indexp , 
 **Call shape [`nc_get_var1_double`](../document.lm2#L74388):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_var1_double(input_ncid input_varid input_indexp input_ip)
+document.netcdf\netcdf\nc_get_var1_double(input_ncid input_varid input_indexp input_ip)
 ```
 
 **C implementation:** [dvarget.c:944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-944)
@@ -6782,7 +6782,7 @@ EXTERNL int nc_get_var1_float ( int ncid , int varid , const size_t * indexp , f
 **Call shape [`nc_get_var1_float`](../document.lm2#L74405):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_var1_float(input_ncid input_varid input_indexp input_ip)
+document.netcdf\netcdf\nc_get_var1_float(input_ncid input_varid input_indexp input_ip)
 ```
 
 **C implementation:** [dvarget.c:937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-937)
@@ -6815,7 +6815,7 @@ EXTERNL int nc_get_var1_int ( int ncid , int varid , const size_t * indexp , int
 **Call shape [`nc_get_var1_int`](../document.lm2#L74422):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_var1_int(input_ncid input_varid input_indexp input_ip)
+document.netcdf\netcdf\nc_get_var1_int(input_ncid input_varid input_indexp input_ip)
 ```
 
 **C implementation:** [dvarget.c:924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-924)
@@ -6848,7 +6848,7 @@ EXTERNL int nc_get_var1_long ( int ncid , int varid , const size_t * indexp , lo
 **Call shape [`nc_get_var1_long`](../document.lm2#L74439):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_var1_long(input_ncid input_varid input_indexp input_ip)
+document.netcdf\netcdf\nc_get_var1_long(input_ncid input_varid input_indexp input_ip)
 ```
 
 **C implementation:** [dvarget.c:930](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-930)
@@ -6881,7 +6881,7 @@ EXTERNL int nc_get_var1_longlong ( int ncid , int varid , const size_t * indexp 
 **Call shape [`nc_get_var1_longlong`](../document.lm2#L74456):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_var1_longlong(input_ncid input_varid input_indexp input_ip)
+document.netcdf\netcdf\nc_get_var1_longlong(input_ncid input_varid input_indexp input_ip)
 ```
 
 **C implementation:** [dvarget.c:972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-972)
@@ -6914,7 +6914,7 @@ EXTERNL int nc_get_var1_schar ( int ncid , int varid , const size_t * indexp , s
 **Call shape [`nc_get_var1_schar`](../document.lm2#L74490):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_var1_schar(input_ncid input_varid input_indexp input_ip)
+document.netcdf\netcdf\nc_get_var1_schar(input_ncid input_varid input_indexp input_ip)
 ```
 
 **C implementation:** [dvarget.c:906](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-906)
@@ -6947,7 +6947,7 @@ EXTERNL int nc_get_var1_short ( int ncid , int varid , const size_t * indexp , s
 **Call shape [`nc_get_var1_short`](../document.lm2#L74507):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_var1_short(input_ncid input_varid input_indexp input_ip)
+document.netcdf\netcdf\nc_get_var1_short(input_ncid input_varid input_indexp input_ip)
 ```
 
 **C implementation:** [dvarget.c:918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-918)
@@ -6980,7 +6980,7 @@ EXTERNL int nc_get_var1_string ( int ncid , int varid , const size_t * indexp , 
 **Call shape [`nc_get_var1_string`](../document.lm2#L74473):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_var1_string(input_ncid input_varid input_indexp input_ip)
+document.netcdf\netcdf\nc_get_var1_string(input_ncid input_varid input_indexp input_ip)
 ```
 
 **C implementation:** [dvarget.c:986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-986)
@@ -7013,7 +7013,7 @@ EXTERNL int nc_get_var1_text ( int ncid , int varid , const size_t * indexp , ch
 **Call shape [`nc_get_var1_text`](../document.lm2#L74371):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_var1_text(input_ncid input_varid input_indexp input_ip)
+document.netcdf\netcdf\nc_get_var1_text(input_ncid input_varid input_indexp input_ip)
 ```
 
 **C implementation:** [dvarget.c:900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-900)
@@ -7046,7 +7046,7 @@ EXTERNL int nc_get_var1_ubyte ( int ncid , int varid , const size_t * indexp , u
 **Call shape [`nc_get_var1_ubyte`](../document.lm2#L74524):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_var1_ubyte(input_ncid input_varid input_indexp input_ip)
+document.netcdf\netcdf\nc_get_var1_ubyte(input_ncid input_varid input_indexp input_ip)
 ```
 
 **C implementation:** [dvarget.c:951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-951)
@@ -7079,7 +7079,7 @@ EXTERNL int nc_get_var1_uchar ( int ncid , int varid , const size_t * indexp , u
 **Call shape [`nc_get_var1_uchar`](../document.lm2#L74534):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_var1_uchar(input_ncid input_varid input_indexp input_ip)
+document.netcdf\netcdf\nc_get_var1_uchar(input_ncid input_varid input_indexp input_ip)
 ```
 
 **C implementation:** [dvarget.c:912](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-912)
@@ -7112,7 +7112,7 @@ EXTERNL int nc_get_var1_uint ( int ncid , int varid , const size_t * indexp , un
 **Call shape [`nc_get_var1_uint`](../document.lm2#L74551):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_var1_uint(input_ncid input_varid input_indexp input_ip)
+document.netcdf\netcdf\nc_get_var1_uint(input_ncid input_varid input_indexp input_ip)
 ```
 
 **C implementation:** [dvarget.c:965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-965)
@@ -7145,7 +7145,7 @@ EXTERNL int nc_get_var1_ulonglong ( int ncid , int varid , const size_t * indexp
 **Call shape [`nc_get_var1_ulonglong`](../document.lm2#L74568):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_var1_ulonglong(input_ncid input_varid input_indexp input_ip)
+document.netcdf\netcdf\nc_get_var1_ulonglong(input_ncid input_varid input_indexp input_ip)
 ```
 
 **C implementation:** [dvarget.c:979](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-979)
@@ -7178,7 +7178,7 @@ EXTERNL int nc_get_var1_ushort ( int ncid , int varid , const size_t * indexp , 
 **Call shape [`nc_get_var1_ushort`](../document.lm2#L74585):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_var1_ushort(input_ncid input_varid input_indexp input_ip)
+document.netcdf\netcdf\nc_get_var1_ushort(input_ncid input_varid input_indexp input_ip)
 ```
 
 **C implementation:** [dvarget.c:958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-958)
@@ -7219,7 +7219,7 @@ netcdf-4 file.
 **Call shape [`nc_get_var_chunk_cache`](../document.lm2#L75485):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_var_chunk_cache(input_ncid input_varid input_sizep input_nelemsp input_preemptionp)
+document.netcdf\netcdf\nc_get_var_chunk_cache(input_ncid input_varid input_sizep input_nelemsp input_preemptionp)
 ```
 
 <details>
@@ -7261,7 +7261,7 @@ EXTERNL int nc_get_var_double ( int ncid , int varid , double * ip )
 **Call shape [`nc_get_var_double`](../document.lm2#L75029):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_var_double(input_ncid input_varid input_ip)
+document.netcdf\netcdf\nc_get_var_double(input_ncid input_varid input_ip)
 ```
 
 **C implementation:** [dvarget.c:1086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-1086)
@@ -7293,7 +7293,7 @@ EXTERNL int nc_get_var_float ( int ncid , int varid , float * ip )
 **Call shape [`nc_get_var_float`](../document.lm2#L75043):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_var_float(input_ncid input_varid input_ip)
+document.netcdf\netcdf\nc_get_var_float(input_ncid input_varid input_ip)
 ```
 
 **C implementation:** [dvarget.c:1080](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-1080)
@@ -7325,7 +7325,7 @@ EXTERNL int nc_get_var_int ( int ncid , int varid , int * ip )
 **Call shape [`nc_get_var_int`](../document.lm2#L75134):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_var_int(input_ncid input_varid input_ip)
+document.netcdf\netcdf\nc_get_var_int(input_ncid input_varid input_ip)
 ```
 
 **C implementation:** [dvarget.c:1068](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-1068)
@@ -7357,7 +7357,7 @@ EXTERNL int nc_get_var_long ( int ncid , int varid , long * ip )
 **Call shape [`nc_get_var_long`](../document.lm2#L75343):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_var_long(input_ncid input_varid input_ip)
+document.netcdf\netcdf\nc_get_var_long(input_ncid input_varid input_ip)
 ```
 
 **C implementation:** [dvarget.c:1074](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-1074)
@@ -7389,7 +7389,7 @@ EXTERNL int nc_get_var_longlong ( int ncid , int varid , long long * ip )
 **Call shape [`nc_get_var_longlong`](../document.lm2#L75357):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_var_longlong(input_ncid input_varid input_ip)
+document.netcdf\netcdf\nc_get_var_longlong(input_ncid input_varid input_ip)
 ```
 
 **C implementation:** [dvarget.c:1110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-1110)
@@ -7421,7 +7421,7 @@ EXTERNL int nc_get_var_schar ( int ncid , int varid , signed char * ip )
 **Call shape [`nc_get_var_schar`](../document.lm2#L75401):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_var_schar(input_ncid input_varid input_ip)
+document.netcdf\netcdf\nc_get_var_schar(input_ncid input_varid input_ip)
 ```
 
 **C implementation:** [dvarget.c:1050](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-1050)
@@ -7453,7 +7453,7 @@ EXTERNL int nc_get_var_short ( int ncid , int varid , short * ip )
 **Call shape [`nc_get_var_short`](../document.lm2#L75415):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_var_short(input_ncid input_varid input_ip)
+document.netcdf\netcdf\nc_get_var_short(input_ncid input_varid input_ip)
 ```
 
 **C implementation:** [dvarget.c:1062](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-1062)
@@ -7485,7 +7485,7 @@ EXTERNL int nc_get_var_string ( int ncid , int varid , char * * ip )
 **Call shape [`nc_get_var_string`](../document.lm2#L75387):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_var_string(input_ncid input_varid input_ip)
+document.netcdf\netcdf\nc_get_var_string(input_ncid input_varid input_ip)
 ```
 
 **C implementation:** [dvarget.c:1122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-1122)
@@ -7517,7 +7517,7 @@ EXTERNL int nc_get_var_text ( int ncid , int varid , char * ip )
 **Call shape [`nc_get_var_text`](../document.lm2#L74928):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_var_text(input_ncid input_varid input_ip)
+document.netcdf\netcdf\nc_get_var_text(input_ncid input_varid input_ip)
 ```
 
 **C implementation:** [dvarget.c:1044](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-1044)
@@ -7549,7 +7549,7 @@ EXTERNL int nc_get_var_ubyte ( int ncid , int varid , unsigned char * ip )
 **Call shape [`nc_get_var_ubyte`](../document.lm2#L75539):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_var_ubyte(input_ncid input_varid input_ip)
+document.netcdf\netcdf\nc_get_var_ubyte(input_ncid input_varid input_ip)
 ```
 
 **C implementation:** [dvarget.c:1092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-1092)
@@ -7581,7 +7581,7 @@ EXTERNL int nc_get_var_uchar ( int ncid , int varid , unsigned char * ip )
 **Call shape [`nc_get_var_uchar`](../document.lm2#L75547):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_var_uchar(input_ncid input_varid input_ip)
+document.netcdf\netcdf\nc_get_var_uchar(input_ncid input_varid input_ip)
 ```
 
 **C implementation:** [dvarget.c:1056](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-1056)
@@ -7613,7 +7613,7 @@ EXTERNL int nc_get_var_uint ( int ncid , int varid , unsigned int * ip )
 **Call shape [`nc_get_var_uint`](../document.lm2#L75561):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_var_uint(input_ncid input_varid input_ip)
+document.netcdf\netcdf\nc_get_var_uint(input_ncid input_varid input_ip)
 ```
 
 **C implementation:** [dvarget.c:1104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-1104)
@@ -7645,7 +7645,7 @@ EXTERNL int nc_get_var_ulonglong ( int ncid , int varid , unsigned long long * i
 **Call shape [`nc_get_var_ulonglong`](../document.lm2#L75598):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_var_ulonglong(input_ncid input_varid input_ip)
+document.netcdf\netcdf\nc_get_var_ulonglong(input_ncid input_varid input_ip)
 ```
 
 **C implementation:** [dvarget.c:1116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-1116)
@@ -7677,7 +7677,7 @@ EXTERNL int nc_get_var_ushort ( int ncid , int varid , unsigned short * ip )
 **Call shape [`nc_get_var_ushort`](../document.lm2#L75612):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_var_ushort(input_ncid input_varid input_ip)
+document.netcdf\netcdf\nc_get_var_ushort(input_ncid input_varid input_ip)
 ```
 
 **C implementation:** [dvarget.c:1098](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-1098)
@@ -7713,7 +7713,7 @@ EXTERNL int nc_get_vara ( int ncid , int varid , const size_t * startp , const s
 **Call shape [`nc_get_vara`](../document.lm2#L73982):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_vara(input_ncid input_varid input_startp input_countp input_ip)
+document.netcdf\netcdf\nc_get_vara(input_ncid input_varid input_startp input_countp input_ip)
 ```
 
 <a id="worked-capi_3331d2877bd62314"></a>
@@ -7723,7 +7723,7 @@ Check whether `nc_get_vara` succeeded.
 
 ```lm2
 int:
-    status := document\netcdf\netcdf\nc_get_vara(ncid varid startp countp ip)
+    status := document.netcdf\netcdf\nc_get_vara(ncid varid startp countp ip)
     succeeded := status = 0
 ```
 
@@ -7760,7 +7760,7 @@ EXTERNL int nc_get_vara_double ( int ncid , int varid , const size_t * startp , 
 **Call shape [`nc_get_vara_double`](../document.lm2#L74020):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_vara_double(input_ncid input_varid input_startp input_countp input_ip)
+document.netcdf\netcdf\nc_get_vara_double(input_ncid input_varid input_startp input_countp input_ip)
 ```
 
 **C implementation:** [dvarget.c:808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-808)
@@ -7794,7 +7794,7 @@ EXTERNL int nc_get_vara_float ( int ncid , int varid , const size_t * startp , c
 **Call shape [`nc_get_vara_float`](../document.lm2#L74039):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_vara_float(input_ncid input_varid input_startp input_countp input_ip)
+document.netcdf\netcdf\nc_get_vara_float(input_ncid input_varid input_startp input_countp input_ip)
 ```
 
 **C implementation:** [dvarget.c:801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-801)
@@ -7828,7 +7828,7 @@ EXTERNL int nc_get_vara_int ( int ncid , int varid , const size_t * startp , con
 **Call shape [`nc_get_vara_int`](../document.lm2#L74058):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_vara_int(input_ncid input_varid input_startp input_countp input_ip)
+document.netcdf\netcdf\nc_get_vara_int(input_ncid input_varid input_startp input_countp input_ip)
 ```
 
 **C implementation:** [dvarget.c:787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-787)
@@ -7862,7 +7862,7 @@ EXTERNL int nc_get_vara_long ( int ncid , int varid , const size_t * startp , co
 **Call shape [`nc_get_vara_long`](../document.lm2#L74077):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_vara_long(input_ncid input_varid input_startp input_countp input_ip)
+document.netcdf\netcdf\nc_get_vara_long(input_ncid input_varid input_startp input_countp input_ip)
 ```
 
 **C implementation:** [dvarget.c:794](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-794)
@@ -7896,7 +7896,7 @@ EXTERNL int nc_get_vara_longlong ( int ncid , int varid , const size_t * startp 
 **Call shape [`nc_get_vara_longlong`](../document.lm2#L74096):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_vara_longlong(input_ncid input_varid input_startp input_countp input_ip)
+document.netcdf\netcdf\nc_get_vara_longlong(input_ncid input_varid input_startp input_countp input_ip)
 ```
 
 **C implementation:** [dvarget.c:836](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-836)
@@ -7930,7 +7930,7 @@ EXTERNL int nc_get_vara_schar ( int ncid , int varid , const size_t * startp , c
 **Call shape [`nc_get_vara_schar`](../document.lm2#L74134):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_vara_schar(input_ncid input_varid input_startp input_countp input_ip)
+document.netcdf\netcdf\nc_get_vara_schar(input_ncid input_varid input_startp input_countp input_ip)
 ```
 
 **C implementation:** [dvarget.c:766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-766)
@@ -7964,7 +7964,7 @@ EXTERNL int nc_get_vara_short ( int ncid , int varid , const size_t * startp , c
 **Call shape [`nc_get_vara_short`](../document.lm2#L74153):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_vara_short(input_ncid input_varid input_startp input_countp input_ip)
+document.netcdf\netcdf\nc_get_vara_short(input_ncid input_varid input_startp input_countp input_ip)
 ```
 
 **C implementation:** [dvarget.c:780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-780)
@@ -7998,7 +7998,7 @@ EXTERNL int nc_get_vara_string ( int ncid , int varid , const size_t * startp , 
 **Call shape [`nc_get_vara_string`](../document.lm2#L74115):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_vara_string(input_ncid input_varid input_startp input_countp input_ip)
+document.netcdf\netcdf\nc_get_vara_string(input_ncid input_varid input_startp input_countp input_ip)
 ```
 
 **C implementation:** [dvarget.c:850](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-850)
@@ -8032,7 +8032,7 @@ EXTERNL int nc_get_vara_text ( int ncid , int varid , const size_t * startp , co
 **Call shape [`nc_get_vara_text`](../document.lm2#L74001):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_vara_text(input_ncid input_varid input_startp input_countp input_ip)
+document.netcdf\netcdf\nc_get_vara_text(input_ncid input_varid input_startp input_countp input_ip)
 ```
 
 **C implementation:** [dvarget.c:759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-759)
@@ -8066,7 +8066,7 @@ EXTERNL int nc_get_vara_ubyte ( int ncid , int varid , const size_t * startp , c
 **Call shape [`nc_get_vara_ubyte`](../document.lm2#L74172):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_vara_ubyte(input_ncid input_varid input_startp input_countp input_ip)
+document.netcdf\netcdf\nc_get_vara_ubyte(input_ncid input_varid input_startp input_countp input_ip)
 ```
 
 **C implementation:** [dvarget.c:815](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-815)
@@ -8100,7 +8100,7 @@ EXTERNL int nc_get_vara_uchar ( int ncid , int varid , const size_t * startp , c
 **Call shape [`nc_get_vara_uchar`](../document.lm2#L74184):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_vara_uchar(input_ncid input_varid input_startp input_countp input_ip)
+document.netcdf\netcdf\nc_get_vara_uchar(input_ncid input_varid input_startp input_countp input_ip)
 ```
 
 **C implementation:** [dvarget.c:773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-773)
@@ -8134,7 +8134,7 @@ EXTERNL int nc_get_vara_uint ( int ncid , int varid , const size_t * startp , co
 **Call shape [`nc_get_vara_uint`](../document.lm2#L74203):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_vara_uint(input_ncid input_varid input_startp input_countp input_ip)
+document.netcdf\netcdf\nc_get_vara_uint(input_ncid input_varid input_startp input_countp input_ip)
 ```
 
 **C implementation:** [dvarget.c:829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-829)
@@ -8168,7 +8168,7 @@ EXTERNL int nc_get_vara_ulonglong ( int ncid , int varid , const size_t * startp
 **Call shape [`nc_get_vara_ulonglong`](../document.lm2#L74222):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_vara_ulonglong(input_ncid input_varid input_startp input_countp input_ip)
+document.netcdf\netcdf\nc_get_vara_ulonglong(input_ncid input_varid input_startp input_countp input_ip)
 ```
 
 **C implementation:** [dvarget.c:843](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-843)
@@ -8202,7 +8202,7 @@ EXTERNL int nc_get_vara_ushort ( int ncid , int varid , const size_t * startp , 
 **Call shape [`nc_get_vara_ushort`](../document.lm2#L74241):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_vara_ushort(input_ncid input_varid input_startp input_countp input_ip)
+document.netcdf\netcdf\nc_get_vara_ushort(input_ncid input_varid input_startp input_countp input_ip)
 ```
 
 **C implementation:** [dvarget.c:822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-822)
@@ -8240,7 +8240,7 @@ EXTERNL int nc_get_varm ( int ncid , int varid , const size_t * startp , const s
 **Call shape [`nc_get_varm`](../document.lm2#L72465):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_varm(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
+document.netcdf\netcdf\nc_get_varm(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
 ```
 
 <a id="worked-capi_4458c297146ec4d4"></a>
@@ -8250,7 +8250,7 @@ Check whether `nc_get_varm` succeeded.
 
 ```lm2
 int:
-    status := document\netcdf\netcdf\nc_get_varm(ncid varid startp countp stridep imapp ip)
+    status := document.netcdf\netcdf\nc_get_varm(ncid varid startp countp stridep imapp ip)
     succeeded := status = 0
 ```
 
@@ -8289,7 +8289,7 @@ EXTERNL int nc_get_varm_double ( int ncid , int varid , const size_t * startp , 
 **Call shape [`nc_get_varm_double`](../document.lm2#L72489):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_varm_double(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
+document.netcdf\netcdf\nc_get_varm_double(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
 ```
 
 **C implementation:** [dvarget.c:1432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-1432)
@@ -8325,7 +8325,7 @@ EXTERNL int nc_get_varm_float ( int ncid , int varid , const size_t * startp , c
 **Call shape [`nc_get_varm_float`](../document.lm2#L72932):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_varm_float(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
+document.netcdf\netcdf\nc_get_varm_float(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
 ```
 
 **C implementation:** [dvarget.c:1423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-1423)
@@ -8361,7 +8361,7 @@ EXTERNL int nc_get_varm_int ( int ncid , int varid , const size_t * startp , con
 **Call shape [`nc_get_varm_int`](../document.lm2#L73003):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_varm_int(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
+document.netcdf\netcdf\nc_get_varm_int(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
 ```
 
 **C implementation:** [dvarget.c:1405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-1405)
@@ -8397,7 +8397,7 @@ EXTERNL int nc_get_varm_long ( int ncid , int varid , const size_t * startp , co
 **Call shape [`nc_get_varm_long`](../document.lm2#L72633):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_varm_long(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
+document.netcdf\netcdf\nc_get_varm_long(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
 ```
 
 **C implementation:** [dvarget.c:1414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-1414)
@@ -8433,7 +8433,7 @@ EXTERNL int nc_get_varm_longlong ( int ncid , int varid , const size_t * startp 
 **Call shape [`nc_get_varm_longlong`](../document.lm2#L73114):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_varm_longlong(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
+document.netcdf\netcdf\nc_get_varm_longlong(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
 ```
 
 **C implementation:** [dvarget.c:1471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-1471)
@@ -8469,7 +8469,7 @@ EXTERNL int nc_get_varm_schar ( int ncid , int varid , const size_t * startp , c
 **Call shape [`nc_get_varm_schar`](../document.lm2#L72908):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_varm_schar(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
+document.netcdf\netcdf\nc_get_varm_schar(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
 ```
 
 **C implementation:** [dvarget.c:1378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-1378)
@@ -8505,7 +8505,7 @@ EXTERNL int nc_get_varm_short ( int ncid , int varid , const size_t * startp , c
 **Call shape [`nc_get_varm_short`](../document.lm2#L73475):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_varm_short(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
+document.netcdf\netcdf\nc_get_varm_short(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
 ```
 
 **C implementation:** [dvarget.c:1397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-1397)
@@ -8541,7 +8541,7 @@ EXTERNL int nc_get_varm_string ( int ncid , int varid , const size_t * startp , 
 **Call shape [`nc_get_varm_string`](../document.lm2#L72838):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_varm_string(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
+document.netcdf\netcdf\nc_get_varm_string(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
 ```
 
 **C implementation:** [dvarget.c:1499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-1499)
@@ -8577,7 +8577,7 @@ EXTERNL int nc_get_varm_text ( int ncid , int varid , const size_t * startp , co
 **Call shape [`nc_get_varm_text`](../document.lm2#L72513):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_varm_text(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
+document.netcdf\netcdf\nc_get_varm_text(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
 ```
 
 **C implementation:** [dvarget.c:1490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-1490)
@@ -8613,7 +8613,7 @@ EXTERNL int nc_get_varm_ubyte ( int ncid , int varid , const size_t * startp , c
 **Call shape [`nc_get_varm_ubyte`](../document.lm2#L72751):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_varm_ubyte(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
+document.netcdf\netcdf\nc_get_varm_ubyte(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
 ```
 
 **C implementation:** [dvarget.c:1441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-1441)
@@ -8649,7 +8649,7 @@ EXTERNL int nc_get_varm_uchar ( int ncid , int varid , const size_t * startp , c
 **Call shape [`nc_get_varm_uchar`](../document.lm2#L72767):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_varm_uchar(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
+document.netcdf\netcdf\nc_get_varm_uchar(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
 ```
 
 **C implementation:** [dvarget.c:1388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-1388)
@@ -8685,7 +8685,7 @@ EXTERNL int nc_get_varm_uint ( int ncid , int varid , const size_t * startp , co
 **Call shape [`nc_get_varm_uint`](../document.lm2#L72585):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_varm_uint(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
+document.netcdf\netcdf\nc_get_varm_uint(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
 ```
 
 **C implementation:** [dvarget.c:1461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-1461)
@@ -8721,7 +8721,7 @@ EXTERNL int nc_get_varm_ulonglong ( int ncid , int varid , const size_t * startp
 **Call shape [`nc_get_varm_ulonglong`](../document.lm2#L72561):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_varm_ulonglong(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
+document.netcdf\netcdf\nc_get_varm_ulonglong(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
 ```
 
 **C implementation:** [dvarget.c:1480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-1480)
@@ -8757,7 +8757,7 @@ EXTERNL int nc_get_varm_ushort ( int ncid , int varid , const size_t * startp , 
 **Call shape [`nc_get_varm_ushort`](../document.lm2#L72704):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_varm_ushort(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
+document.netcdf\netcdf\nc_get_varm_ushort(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
 ```
 
 **C implementation:** [dvarget.c:1451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-1451)
@@ -8794,7 +8794,7 @@ EXTERNL int nc_get_vars ( int ncid , int varid , const size_t * startp , const s
 **Call shape [`nc_get_vars`](../document.lm2#L73498):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_vars(input_ncid input_varid input_startp input_countp input_stridep input_ip)
+document.netcdf\netcdf\nc_get_vars(input_ncid input_varid input_startp input_countp input_stridep input_ip)
 ```
 
 <a id="worked-capi_e8141bdc3075ef89"></a>
@@ -8804,7 +8804,7 @@ Check whether `nc_get_vars` succeeded.
 
 ```lm2
 int:
-    status := document\netcdf\netcdf\nc_get_vars(ncid varid startp countp stridep ip)
+    status := document.netcdf\netcdf\nc_get_vars(ncid varid startp countp stridep ip)
     succeeded := status = 0
 ```
 
@@ -8842,7 +8842,7 @@ EXTERNL int nc_get_vars_double ( int ncid , int varid , const size_t * startp , 
 **Call shape [`nc_get_vars_double`](../document.lm2#L73542):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_vars_double(input_ncid input_varid input_startp input_countp input_stridep input_ip)
+document.netcdf\netcdf\nc_get_vars_double(input_ncid input_varid input_startp input_countp input_stridep input_ip)
 ```
 
 **C implementation:** [dvarget.c:1245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-1245)
@@ -8877,7 +8877,7 @@ EXTERNL int nc_get_vars_float ( int ncid , int varid , const size_t * startp , c
 **Call shape [`nc_get_vars_float`](../document.lm2#L73564):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_vars_float(input_ncid input_varid input_startp input_countp input_stridep input_ip)
+document.netcdf\netcdf\nc_get_vars_float(input_ncid input_varid input_startp input_countp input_stridep input_ip)
 ```
 
 **C implementation:** [dvarget.c:1236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-1236)
@@ -8912,7 +8912,7 @@ EXTERNL int nc_get_vars_int ( int ncid , int varid , const size_t * startp , con
 **Call shape [`nc_get_vars_int`](../document.lm2#L73586):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_vars_int(input_ncid input_varid input_startp input_countp input_stridep input_ip)
+document.netcdf\netcdf\nc_get_vars_int(input_ncid input_varid input_startp input_countp input_stridep input_ip)
 ```
 
 **C implementation:** [dvarget.c:1218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-1218)
@@ -8947,7 +8947,7 @@ EXTERNL int nc_get_vars_long ( int ncid , int varid , const size_t * startp , co
 **Call shape [`nc_get_vars_long`](../document.lm2#L73608):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_vars_long(input_ncid input_varid input_startp input_countp input_stridep input_ip)
+document.netcdf\netcdf\nc_get_vars_long(input_ncid input_varid input_startp input_countp input_stridep input_ip)
 ```
 
 **C implementation:** [dvarget.c:1227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-1227)
@@ -8982,7 +8982,7 @@ EXTERNL int nc_get_vars_longlong ( int ncid , int varid , const size_t * startp 
 **Call shape [`nc_get_vars_longlong`](../document.lm2#L73630):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_vars_longlong(input_ncid input_varid input_startp input_countp input_stridep input_ip)
+document.netcdf\netcdf\nc_get_vars_longlong(input_ncid input_varid input_startp input_countp input_stridep input_ip)
 ```
 
 **C implementation:** [dvarget.c:1281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-1281)
@@ -9017,7 +9017,7 @@ EXTERNL int nc_get_vars_schar ( int ncid , int varid , const size_t * startp , c
 **Call shape [`nc_get_vars_schar`](../document.lm2#L73674):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_vars_schar(input_ncid input_varid input_startp input_countp input_stridep input_ip)
+document.netcdf\netcdf\nc_get_vars_schar(input_ncid input_varid input_startp input_countp input_stridep input_ip)
 ```
 
 **C implementation:** [dvarget.c:1191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-1191)
@@ -9052,7 +9052,7 @@ EXTERNL int nc_get_vars_short ( int ncid , int varid , const size_t * startp , c
 **Call shape [`nc_get_vars_short`](../document.lm2#L73696):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_vars_short(input_ncid input_varid input_startp input_countp input_stridep input_ip)
+document.netcdf\netcdf\nc_get_vars_short(input_ncid input_varid input_startp input_countp input_stridep input_ip)
 ```
 
 **C implementation:** [dvarget.c:1209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-1209)
@@ -9087,7 +9087,7 @@ EXTERNL int nc_get_vars_string ( int ncid , int varid , const size_t * startp , 
 **Call shape [`nc_get_vars_string`](../document.lm2#L73652):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_vars_string(input_ncid input_varid input_startp input_countp input_stridep input_ip)
+document.netcdf\netcdf\nc_get_vars_string(input_ncid input_varid input_startp input_countp input_stridep input_ip)
 ```
 
 **C implementation:** [dvarget.c:1299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-1299)
@@ -9122,7 +9122,7 @@ EXTERNL int nc_get_vars_text ( int ncid , int varid , const size_t * startp , co
 **Call shape [`nc_get_vars_text`](../document.lm2#L73520):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_vars_text(input_ncid input_varid input_startp input_countp input_stridep input_ip)
+document.netcdf\netcdf\nc_get_vars_text(input_ncid input_varid input_startp input_countp input_stridep input_ip)
 ```
 
 **C implementation:** [dvarget.c:1182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-1182)
@@ -9157,7 +9157,7 @@ EXTERNL int nc_get_vars_ubyte ( int ncid , int varid , const size_t * startp , c
 **Call shape [`nc_get_vars_ubyte`](../document.lm2#L73718):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_vars_ubyte(input_ncid input_varid input_startp input_countp input_stridep input_ip)
+document.netcdf\netcdf\nc_get_vars_ubyte(input_ncid input_varid input_startp input_countp input_stridep input_ip)
 ```
 
 **C implementation:** [dvarget.c:1254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-1254)
@@ -9192,7 +9192,7 @@ EXTERNL int nc_get_vars_uchar ( int ncid , int varid , const size_t * startp , c
 **Call shape [`nc_get_vars_uchar`](../document.lm2#L73732):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_vars_uchar(input_ncid input_varid input_startp input_countp input_stridep input_ip)
+document.netcdf\netcdf\nc_get_vars_uchar(input_ncid input_varid input_startp input_countp input_stridep input_ip)
 ```
 
 **C implementation:** [dvarget.c:1200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-1200)
@@ -9227,7 +9227,7 @@ EXTERNL int nc_get_vars_uint ( int ncid , int varid , const size_t * startp , co
 **Call shape [`nc_get_vars_uint`](../document.lm2#L73754):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_vars_uint(input_ncid input_varid input_startp input_countp input_stridep input_ip)
+document.netcdf\netcdf\nc_get_vars_uint(input_ncid input_varid input_startp input_countp input_stridep input_ip)
 ```
 
 **C implementation:** [dvarget.c:1272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-1272)
@@ -9262,7 +9262,7 @@ EXTERNL int nc_get_vars_ulonglong ( int ncid , int varid , const size_t * startp
 **Call shape [`nc_get_vars_ulonglong`](../document.lm2#L73776):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_vars_ulonglong(input_ncid input_varid input_startp input_countp input_stridep input_ip)
+document.netcdf\netcdf\nc_get_vars_ulonglong(input_ncid input_varid input_startp input_countp input_stridep input_ip)
 ```
 
 **C implementation:** [dvarget.c:1290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-1290)
@@ -9297,7 +9297,7 @@ EXTERNL int nc_get_vars_ushort ( int ncid , int varid , const size_t * startp , 
 **Call shape [`nc_get_vars_ushort`](../document.lm2#L73798):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_vars_ushort(input_ncid input_varid input_startp input_countp input_stridep input_ip)
+document.netcdf\netcdf\nc_get_vars_ushort(input_ncid input_varid input_startp input_countp input_stridep input_ip)
 ```
 
 **C implementation:** [dvarget.c:1263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-1263)
@@ -9335,7 +9335,7 @@ EXTERNL int nc_get_vlen_element ( int ncid , int typeid1 , const void * vlen_ele
 **Call shape [`nc_get_vlen_element`](../document.lm2#L74700):**
 
 ```lm2
-document\netcdf\netcdf\nc_get_vlen_element(input_ncid input_typeid1 input_vlen_element input_len input_data)
+document.netcdf\netcdf\nc_get_vlen_element(input_ncid input_typeid1 input_vlen_element input_len input_data)
 ```
 
 **C implementation:** [dvlen.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvlen.c&lang=en#line-178)
@@ -9365,7 +9365,7 @@ EXTERNL int nc_initialize ( void )
 **Call shape [`nc_initialize`](../document.lm2#L77537):**
 
 ```lm2
-document\netcdf\netcdf\nc_initialize()
+document.netcdf\netcdf\nc_initialize()
 ```
 
 **C implementation:** [nc_initialize.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Fliblib%2Fnc_initialize.c&lang=en#line-102)
@@ -9420,7 +9420,7 @@ named foo.nc:
 **Call shape [`nc_inq`](../document.lm2#L76925):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq(input_ncid input_ndimsp input_nvarsp input_nattsp input_unlimdimidp)
+document.netcdf\netcdf\nc_inq(input_ncid input_ndimsp input_nvarsp input_nattsp input_unlimdimidp)
 ```
 
 **C implementation:** [dfile.c:1665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1665)
@@ -9488,7 +9488,7 @@ EXTERNL int nc_inq_att ( int ncid , int varid , const char * name , nc_type * xt
 **Call shape [`nc_inq_att`](../document.lm2#L71713):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_att(input_ncid input_varid input_name input_xtypep input_lenp)
+document.netcdf\netcdf\nc_inq_att(input_ncid input_varid input_name input_xtypep input_lenp)
 ```
 
 <details>
@@ -9575,7 +9575,7 @@ EXTERNL int nc_inq_attid ( int ncid , int varid , const char * name , int * idp 
 **Call shape [`nc_inq_attid`](../document.lm2#L71594):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_attid(input_ncid input_varid input_name input_idp)
+document.netcdf\netcdf\nc_inq_attid(input_ncid input_varid input_name input_idp)
 ```
 
 <details>
@@ -9654,7 +9654,7 @@ check_attrs(int ncid, int obj)
 **Call shape [`nc_inq_attlen`](../document.lm2#L71789):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_attlen(input_ncid input_varid input_name input_lenp)
+document.netcdf\netcdf\nc_inq_attlen(input_ncid input_varid input_name input_lenp)
 ```
 
 <a id="worked-capi_063563c6093871fa"></a>
@@ -9664,7 +9664,7 @@ Check whether `nc_inq_attlen` succeeded.
 
 ```lm2
 int:
-    status := document\netcdf\netcdf\nc_inq_attlen(ncid varid name lenp)
+    status := document.netcdf\netcdf\nc_inq_attlen(ncid varid name lenp)
     succeeded := status = 0
 ```
 
@@ -9766,7 +9766,7 @@ tst_att_ordering(int cmode)
 **Call shape [`nc_inq_attname`](../document.lm2#L74804):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_attname(input_ncid input_varid input_attnum input_name)
+document.netcdf\netcdf\nc_inq_attname(input_ncid input_varid input_attnum input_name)
 ```
 
 <details>
@@ -9836,7 +9836,7 @@ EXTERNL int nc_inq_atttype ( int ncid , int varid , const char * name , nc_type 
 **Call shape [`nc_inq_atttype`](../document.lm2#L71668):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_atttype(input_ncid input_varid input_name input_xtypep)
+document.netcdf\netcdf\nc_inq_atttype(input_ncid input_varid input_name input_xtypep)
 ```
 
 <details>
@@ -9879,7 +9879,7 @@ EXTERNL int nc_inq_base_pe ( int ncid , int * pe )
 **Call shape [`nc_inq_base_pe`](../document.lm2#L76742):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_base_pe(input_ncid input_pe)
+document.netcdf\netcdf\nc_inq_base_pe(input_ncid input_pe)
 ```
 
 <details>
@@ -9928,7 +9928,7 @@ EXTERNL int nc_inq_compound ( int ncid , nc_type xtype , char * name , size_t * 
 **Call shape [`nc_inq_compound`](../document.lm2#L76526):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_compound(input_ncid input_xtype input_name input_sizep input_nfieldsp)
+document.netcdf\netcdf\nc_inq_compound(input_ncid input_xtype input_name input_sizep input_nfieldsp)
 ```
 
 **C implementation:** [dcompound.c:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-175)
@@ -9971,7 +9971,7 @@ EXTERNL int nc_inq_compound_field ( int ncid , nc_type xtype , int fieldid , cha
 **Call shape [`nc_inq_compound_field`](../document.lm2#L76168):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_compound_field(input_ncid input_xtype input_fieldid input_name input_offsetp input_field_typeidp input_ndimsp input_dim_sizesp)
+document.netcdf\netcdf\nc_inq_compound_field(input_ncid input_xtype input_fieldid input_name input_offsetp input_field_typeidp input_ndimsp input_dim_sizesp)
 ```
 
 **C implementation:** [dcompound.c:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-287)
@@ -10010,7 +10010,7 @@ EXTERNL int nc_inq_compound_fielddim_sizes ( int ncid , nc_type xtype , int fiel
 **Call shape [`nc_inq_compound_fielddim_sizes`](../document.lm2#L76188):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_compound_fielddim_sizes(input_ncid input_xtype input_fieldid input_dim_sizes)
+document.netcdf\netcdf\nc_inq_compound_fielddim_sizes(input_ncid input_xtype input_fieldid input_dim_sizes)
 ```
 
 **C implementation:** [dcompound.c:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-443)
@@ -10049,7 +10049,7 @@ EXTERNL int nc_inq_compound_fieldindex ( int ncid , nc_type xtype , const char *
 **Call shape [`nc_inq_compound_fieldindex`](../document.lm2#L75856):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_compound_fieldindex(input_ncid input_xtype input_name input_fieldidp)
+document.netcdf\netcdf\nc_inq_compound_fieldindex(input_ncid input_xtype input_name input_fieldidp)
 ```
 
 **C implementation:** [dcompound.c:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-475)
@@ -10088,7 +10088,7 @@ EXTERNL int nc_inq_compound_fieldname ( int ncid , nc_type xtype , int fieldid ,
 **Call shape [`nc_inq_compound_fieldname`](../document.lm2#L76076):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_compound_fieldname(input_ncid input_xtype input_fieldid input_name)
+document.netcdf\netcdf\nc_inq_compound_fieldname(input_ncid input_xtype input_fieldid input_name)
 ```
 
 **C implementation:** [dcompound.c:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-321)
@@ -10127,7 +10127,7 @@ EXTERNL int nc_inq_compound_fieldndims ( int ncid , nc_type xtype , int fieldid 
 **Call shape [`nc_inq_compound_fieldndims`](../document.lm2#L76206):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_compound_fieldndims(input_ncid input_xtype input_fieldid input_ndimsp)
+document.netcdf\netcdf\nc_inq_compound_fieldndims(input_ncid input_xtype input_fieldid input_ndimsp)
 ```
 
 **C implementation:** [dcompound.c:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-413)
@@ -10166,7 +10166,7 @@ EXTERNL int nc_inq_compound_fieldoffset ( int ncid , nc_type xtype , int fieldid
 **Call shape [`nc_inq_compound_fieldoffset`](../document.lm2#L76244):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_compound_fieldoffset(input_ncid input_xtype input_fieldid input_offsetp)
+document.netcdf\netcdf\nc_inq_compound_fieldoffset(input_ncid input_xtype input_fieldid input_offsetp)
 ```
 
 **C implementation:** [dcompound.c:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-353)
@@ -10205,7 +10205,7 @@ EXTERNL int nc_inq_compound_fieldtype ( int ncid , nc_type xtype , int fieldid ,
 **Call shape [`nc_inq_compound_fieldtype`](../document.lm2#L76225):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_compound_fieldtype(input_ncid input_xtype input_fieldid input_field_typeidp)
+document.netcdf\netcdf\nc_inq_compound_fieldtype(input_ncid input_xtype input_fieldid input_field_typeidp)
 ```
 
 **C implementation:** [dcompound.c:383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-383)
@@ -10243,7 +10243,7 @@ EXTERNL int nc_inq_compound_name ( int ncid , nc_type xtype , char * name )
 **Call shape [`nc_inq_compound_name`](../document.lm2#L76345):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_compound_name(input_ncid input_xtype input_name)
+document.netcdf\netcdf\nc_inq_compound_name(input_ncid input_xtype input_name)
 ```
 
 **C implementation:** [dcompound.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-203)
@@ -10281,7 +10281,7 @@ EXTERNL int nc_inq_compound_nfields ( int ncid , nc_type xtype , size_t * nfield
 **Call shape [`nc_inq_compound_nfields`](../document.lm2#L76543):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_compound_nfields(input_ncid input_xtype input_nfieldsp)
+document.netcdf\netcdf\nc_inq_compound_nfields(input_ncid input_xtype input_nfieldsp)
 ```
 
 **C implementation:** [dcompound.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-249)
@@ -10319,7 +10319,7 @@ EXTERNL int nc_inq_compound_size ( int ncid , nc_type xtype , size_t * sizep )
 **Call shape [`nc_inq_compound_size`](../document.lm2#L76559):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_compound_size(input_ncid input_xtype input_sizep)
+document.netcdf\netcdf\nc_inq_compound_size(input_ncid input_xtype input_sizep)
 ```
 
 <a id="worked-capi_0ca9c5eb5fd63b37"></a>
@@ -10329,7 +10329,7 @@ Check whether `nc_inq_compound_size` succeeded.
 
 ```lm2
 int:
-    status := document\netcdf\netcdf\nc_inq_compound_size(ncid xtype sizep)
+    status := document.netcdf\netcdf\nc_inq_compound_size(ncid xtype sizep)
     succeeded := status = 0
 ```
 
@@ -10392,7 +10392,7 @@ EXTERNL int nc_inq_dim ( int ncid , int dimid , char * name , size_t * lenp )
 **Call shape [`nc_inq_dim`](../document.lm2#L75015):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_dim(input_ncid input_dimid input_name input_lenp)
+document.netcdf\netcdf\nc_inq_dim(input_ncid input_dimid input_name input_lenp)
 ```
 
 <details>
@@ -10442,7 +10442,7 @@ EXTERNL int nc_inq_dimid ( int ncid , const char * name , int * idp )
 **Call shape [`nc_inq_dimid`](../document.lm2#L70871):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_dimid(input_ncid input_name input_idp)
+document.netcdf\netcdf\nc_inq_dimid(input_ncid input_name input_idp)
 ```
 
 <details>
@@ -10488,7 +10488,7 @@ EXTERNL int nc_inq_dimids ( int ncid , int * ndims , int * dimids , int include_
 **Call shape [`nc_inq_dimids`](../document.lm2#L76901):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_dimids(input_ncid input_ndims input_dimids input_include_parents)
+document.netcdf\netcdf\nc_inq_dimids(input_ncid input_ndims input_dimids input_include_parents)
 ```
 
 **C implementation:** [dgroup.c:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-226)
@@ -10547,7 +10547,7 @@ EXTERNL int nc_inq_dimlen ( int ncid , int dimid , size_t * lenp )
 **Call shape [`nc_inq_dimlen`](../document.lm2#L75431):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_dimlen(input_ncid input_dimid input_lenp)
+document.netcdf\netcdf\nc_inq_dimlen(input_ncid input_dimid input_lenp)
 ```
 
 <a id="worked-capi_23dfbdd1c1a18237"></a>
@@ -10557,7 +10557,7 @@ Check whether `nc_inq_dimlen` succeeded.
 
 ```lm2
 int:
-    status := document\netcdf\netcdf\nc_inq_dimlen(ncid dimid lenp)
+    status := document.netcdf\netcdf\nc_inq_dimlen(ncid dimid lenp)
     succeeded := status = 0
 ```
 
@@ -10633,7 +10633,7 @@ EXTERNL int nc_inq_dimname ( int ncid , int dimid , char * name )
 **Call shape [`nc_inq_dimname`](../document.lm2#L74915):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_dimname(input_ncid input_dimid input_name)
+document.netcdf\netcdf\nc_inq_dimname(input_ncid input_dimid input_name)
 ```
 
 <details>
@@ -10685,7 +10685,7 @@ EXTERNL int nc_inq_enum ( int ncid , nc_type xtype , char * name , nc_type * bas
 **Call shape [`nc_inq_enum`](../document.lm2#L76368):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_enum(input_ncid input_xtype input_name input_base_nc_typep input_base_sizep input_num_membersp)
+document.netcdf\netcdf\nc_inq_enum(input_ncid input_xtype input_name input_base_nc_typep input_base_sizep input_num_membersp)
 ```
 
 **C implementation:** [denum.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdenum.c&lang=en#line-107)
@@ -10724,7 +10724,7 @@ EXTERNL int nc_inq_enum_ident ( int ncid , nc_type xtype , long long value , cha
 **Call shape [`nc_inq_enum_ident`](../document.lm2#L76280):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_enum_ident(input_ncid input_xtype input_value input_identifier)
+document.netcdf\netcdf\nc_inq_enum_ident(input_ncid input_xtype input_value input_identifier)
 ```
 
 **C implementation:** [denum.c:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdenum.c&lang=en#line-164)
@@ -10764,7 +10764,7 @@ EXTERNL int nc_inq_enum_member ( int ncid , nc_type xtype , int idx , char * nam
 **Call shape [`nc_inq_enum_member`](../document.lm2#L76116):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_enum_member(input_ncid input_xtype input_idx input_name input_value)
+document.netcdf\netcdf\nc_inq_enum_member(input_ncid input_xtype input_idx input_name input_value)
 ```
 
 **C implementation:** [denum.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdenum.c&lang=en#line-140)
@@ -10799,7 +10799,7 @@ NC_ENOFILTER if filter is not available.
 **Call shape [`nc_inq_filter_avail`](../document.lm2#L77169):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_filter_avail(input_ncid input_id)
+document.netcdf\netcdf\nc_inq_filter_avail(input_ncid input_id)
 ```
 
 <details>
@@ -10842,7 +10842,7 @@ EXTERNL int nc_inq_format ( int ncid , int * formatp )
 **Call shape [`nc_inq_format`](../document.lm2#L76675):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_format(input_ncid input_formatp)
+document.netcdf\netcdf\nc_inq_format(input_ncid input_formatp)
 ```
 
 **C implementation:** [dfile.c:1577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1577)
@@ -10878,7 +10878,7 @@ EXTERNL int nc_inq_format_extended ( int ncid , int * formatp , int * modep )
 **Call shape [`nc_inq_format_extended`](../document.lm2#L76805):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_format_extended(input_ncid input_formatp input_modep)
+document.netcdf\netcdf\nc_inq_format_extended(input_ncid input_formatp input_modep)
 ```
 
 **C implementation:** [dfile.c:1612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1612)
@@ -10916,7 +10916,7 @@ EXTERNL int nc_inq_grp_full_ncid ( int ncid , const char * full_name , int * grp
 **Call shape [`nc_inq_grp_full_ncid`](../document.lm2#L70823):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_grp_full_ncid(input_ncid input_full_name input_grp_ncid)
+document.netcdf\netcdf\nc_inq_grp_full_ncid(input_ncid input_full_name input_grp_ncid)
 ```
 
 **C implementation:** [dgroup.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-188)
@@ -10953,7 +10953,7 @@ EXTERNL int nc_inq_grp_ncid ( int ncid , const char * grp_name , int * grp_ncid 
 **Call shape [`nc_inq_grp_ncid`](../document.lm2#L70839):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_grp_ncid(input_ncid input_grp_name input_grp_ncid)
+document.netcdf\netcdf\nc_inq_grp_ncid(input_ncid input_grp_name input_grp_ncid)
 ```
 
 <details>
@@ -10995,7 +10995,7 @@ EXTERNL int nc_inq_grp_parent ( int ncid , int * parent_ncid )
 **Call shape [`nc_inq_grp_parent`](../document.lm2#L76729):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_grp_parent(input_ncid input_parent_ncid)
+document.netcdf\netcdf\nc_inq_grp_parent(input_ncid input_parent_ncid)
 ```
 
 **C implementation:** [dgroup.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-147)
@@ -11029,7 +11029,7 @@ EXTERNL int nc_inq_grpname ( int ncid , char * name )
 **Call shape [`nc_inq_grpname`](../document.lm2#L76620):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_grpname(input_ncid input_name)
+document.netcdf\netcdf\nc_inq_grpname(input_ncid input_name)
 ```
 
 **C implementation:** [dgroup.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-93)
@@ -11065,7 +11065,7 @@ EXTERNL int nc_inq_grpname_full ( int ncid , size_t * lenp , char * full_name )
 **Call shape [`nc_inq_grpname_full`](../document.lm2#L77031):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_grpname_full(input_ncid input_lenp input_full_name)
+document.netcdf\netcdf\nc_inq_grpname_full(input_ncid input_lenp input_full_name)
 ```
 
 **C implementation:** [dgroup.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-113)
@@ -11100,7 +11100,7 @@ EXTERNL int nc_inq_grpname_len ( int ncid , size_t * lenp )
 **Call shape [`nc_inq_grpname_len`](../document.lm2#L77000):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_grpname_len(input_ncid input_lenp)
+document.netcdf\netcdf\nc_inq_grpname_len(input_ncid input_lenp)
 ```
 
 **C implementation:** [dgroup.c:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-131)
@@ -11135,7 +11135,7 @@ EXTERNL int nc_inq_grps ( int ncid , int * numgrps , int * ncids )
 **Call shape [`nc_inq_grps`](../document.lm2#L76833):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_grps(input_ncid input_numgrps input_ncids)
+document.netcdf\netcdf\nc_inq_grps(input_ncid input_numgrps input_ncids)
 ```
 
 **C implementation:** [dgroup.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-76)
@@ -11166,7 +11166,7 @@ library.
 **Call shape [`nc_inq_libvers`](../document.lm2#L77520):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_libvers()
+document.netcdf\netcdf\nc_inq_libvers()
 ```
 
 <a id="worked-capi_9a20060c44cb1494"></a>
@@ -11175,7 +11175,7 @@ document\netcdf\netcdf\nc_inq_libvers()
 Save the address returned by `nc_inq_libvers` and check it before accessing the data.
 
 ```lm2
-const: address :@char document\netcdf\netcdf\nc_inq_libvers()
+const: address :@char document.netcdf\netcdf\nc_inq_libvers()
 hasAddress :int (address != 0)
 ```
 
@@ -11231,7 +11231,7 @@ check_4D_example(char *file_name, int expected_format)
 **Call shape [`nc_inq_natts`](../document.lm2#L76689):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_natts(input_ncid input_nattsp)
+document.netcdf\netcdf\nc_inq_natts(input_ncid input_nattsp)
 ```
 
 <details>
@@ -11275,7 +11275,7 @@ EXTERNL int nc_inq_ncid ( int ncid , const char * name , int * grp_ncid )
 **Call shape [`nc_inq_ncid`](../document.lm2#L70855):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_ncid(input_ncid input_name input_grp_ncid)
+document.netcdf\netcdf\nc_inq_ncid(input_ncid input_name input_grp_ncid)
 ```
 
 **C implementation:** [dgroup.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-58)
@@ -11309,7 +11309,7 @@ EXTERNL int nc_inq_ndims ( int ncid , int * ndimsp )
 **Call shape [`nc_inq_ndims`](../document.lm2#L76703):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_ndims(input_ncid input_ndimsp)
+document.netcdf\netcdf\nc_inq_ndims(input_ncid input_ndimsp)
 ```
 
 <details>
@@ -11355,7 +11355,7 @@ EXTERNL int nc_inq_nvars ( int ncid , int * nvarsp )
 **Call shape [`nc_inq_nvars`](../document.lm2#L76716):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_nvars(input_ncid input_nvarsp)
+document.netcdf\netcdf\nc_inq_nvars(input_ncid input_nvarsp)
 ```
 
 **C implementation:** [dfile.c:1684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1684)
@@ -11394,7 +11394,7 @@ EXTERNL int nc_inq_opaque ( int ncid , nc_type xtype , char * name , size_t * si
 **Call shape [`nc_inq_opaque`](../document.lm2#L76412):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_opaque(input_ncid input_xtype input_name input_sizep)
+document.netcdf\netcdf\nc_inq_opaque(input_ncid input_xtype input_name input_sizep)
 ```
 
 **C implementation:** [dopaque.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdopaque.c&lang=en#line-61)
@@ -11430,7 +11430,7 @@ EXTERNL int nc_inq_path ( int ncid , size_t * pathlen , char * path )
 **Call shape [`nc_inq_path`](../document.lm2#L77046):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_path(input_ncid input_pathlen input_path)
+document.netcdf\netcdf\nc_inq_path(input_ncid input_pathlen input_path)
 ```
 
 **C implementation:** [dfile.c:928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-928)
@@ -11505,7 +11505,7 @@ possible inquiry functions on an enum type.
 **Call shape [`nc_inq_type`](../document.lm2#L76394):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_type(input_ncid input_xtype input_name input_size)
+document.netcdf\netcdf\nc_inq_type(input_ncid input_xtype input_name input_size)
 ```
 
 **C implementation:** [dfile.c:1758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1758)
@@ -11547,7 +11547,7 @@ will occur if either of the types have not been committed to the file
 **Call shape [`nc_inq_type_equal`](../document.lm2#L76057):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_type_equal(input_ncid1 input_typeid1 input_ncid2 input_typeid2 input_equal)
+document.netcdf\netcdf\nc_inq_type_equal(input_ncid1 input_typeid1 input_ncid2 input_typeid2 input_equal)
 ```
 
 **C implementation:** [dtype.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdtype.c&lang=en#line-69)
@@ -11585,7 +11585,7 @@ EXTERNL int nc_inq_typeid ( int ncid , const char * name , nc_type * typeidp )
 **Call shape [`nc_inq_typeid`](../document.lm2#L70936):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_typeid(input_ncid input_name input_typeidp)
+document.netcdf\netcdf\nc_inq_typeid(input_ncid input_name input_typeidp)
 ```
 
 **C implementation:** [dtype.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdtype.c&lang=en#line-102)
@@ -11620,7 +11620,7 @@ EXTERNL int nc_inq_typeids ( int ncid , int * ntypes , int * typeids )
 **Call shape [`nc_inq_typeids`](../document.lm2#L76819):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_typeids(input_ncid input_ntypes input_typeids)
+document.netcdf\netcdf\nc_inq_typeids(input_ncid input_ntypes input_typeids)
 ```
 
 **C implementation:** [dgroup.c:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-245)
@@ -11654,7 +11654,7 @@ EXTERNL int nc_inq_unlimdim ( int ncid , int * unlimdimidp )
 **Call shape [`nc_inq_unlimdim`](../document.lm2#L76757):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_unlimdim(input_ncid input_unlimdimidp)
+document.netcdf\netcdf\nc_inq_unlimdim(input_ncid input_unlimdimidp)
 ```
 
 <details>
@@ -11730,7 +11730,7 @@ nc_open).
 **Call shape [`nc_inq_unlimdims`](../document.lm2#L76854):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_unlimdims(input_ncid input_nunlimdimsp input_unlimdimidsp)
+document.netcdf\netcdf\nc_inq_unlimdims(input_ncid input_nunlimdimsp input_unlimdimidsp)
 ```
 
 <details>
@@ -11788,7 +11788,7 @@ EXTERNL int nc_inq_user_format ( int mode_flag , NC_Dispatch * * dispatch_table 
 **Call shape [`nc_inq_user_format`](../document.lm2#L76975):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_user_format(input_mode_flag input_dispatch_table input_magic_number)
+document.netcdf\netcdf\nc_inq_user_format(input_mode_flag input_dispatch_table input_magic_number)
 ```
 
 **C implementation:** [dfile.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-216)
@@ -11830,7 +11830,7 @@ EXTERNL int nc_inq_user_type ( int ncid , nc_type xtype , char * name , size_t *
 **Call shape [`nc_inq_user_type`](../document.lm2#L76506):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_user_type(input_ncid input_xtype input_name input_size input_base_nc_typep input_nfieldsp input_classp)
+document.netcdf\netcdf\nc_inq_user_type(input_ncid input_xtype input_name input_size input_base_nc_typep input_nfieldsp input_classp)
 ```
 
 **C implementation:** [dtype.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdtype.c&lang=en#line-146)
@@ -11893,7 +11893,7 @@ EXTERNL int nc_inq_var ( int ncid , int varid , char * name , nc_type * xtypep ,
 **Call shape [`nc_inq_var`](../document.lm2#L74981):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_var(input_ncid input_varid input_name input_xtypep input_ndimsp input_dimidsp input_nattsp)
+document.netcdf\netcdf\nc_inq_var(input_ncid input_varid input_name input_xtypep input_ndimsp input_dimidsp input_nattsp)
 ```
 
 <details>
@@ -11939,7 +11939,7 @@ EXTERNL int nc_inq_var_blosc ( int ncid , int varid , int * hasfilterp , unsigne
 **Call shape [`nc_inq_var_blosc`](../document.lm2#L75329):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_var_blosc(input_ncid input_varid input_hasfilterp input_subcompressorp input_levelp input_blocksizep input_addshufflep)
+document.netcdf\netcdf\nc_inq_var_blosc(input_ncid input_varid input_hasfilterp input_subcompressorp input_levelp input_blocksizep input_addshufflep)
 ```
 
 <details>
@@ -11981,7 +11981,7 @@ EXTERNL int nc_inq_var_bzip2 ( int ncid , int varid , int * hasfilterp , int * l
 **Call shape [`nc_inq_var_bzip2`](../document.lm2#L75215):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_var_bzip2(input_ncid input_varid input_hasfilterp input_levelp)
+document.netcdf\netcdf\nc_inq_var_bzip2(input_ncid input_varid input_hasfilterp input_levelp)
 ```
 
 <details>
@@ -12062,7 +12062,7 @@ EXTERNL int nc_inq_var_chunking ( int ncid , int varid , int * storagep , size_t
 **Call shape [`nc_inq_var_chunking`](../document.lm2#L75307):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_var_chunking(input_ncid input_varid input_storagep input_chunksizesp)
+document.netcdf\netcdf\nc_inq_var_chunking(input_ncid input_varid input_storagep input_chunksizesp)
 ```
 
 <details>
@@ -12107,7 +12107,7 @@ EXTERNL int nc_inq_var_deflate ( int ncid , int varid , int * shufflep , int * d
 **Call shape [`nc_inq_var_deflate`](../document.lm2#L75286):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_var_deflate(input_ncid input_varid input_shufflep input_deflatep input_deflate_levelp)
+document.netcdf\netcdf\nc_inq_var_deflate(input_ncid input_varid input_shufflep input_deflatep input_deflate_levelp)
 ```
 
 **C implementation:** [dvarinq.c:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=en#line-295)
@@ -12144,7 +12144,7 @@ EXTERNL int nc_inq_var_endian ( int ncid , int varid , int * endianp )
 **Call shape [`nc_inq_var_endian`](../document.lm2#L75104):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_var_endian(input_ncid input_varid input_endianp)
+document.netcdf\netcdf\nc_inq_var_endian(input_ncid input_varid input_endianp)
 ```
 
 **C implementation:** [dvarinq.c:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=en#line-583)
@@ -12181,7 +12181,7 @@ EXTERNL int nc_inq_var_fill ( int ncid , int varid , int * no_fill , void * fill
 **Call shape [`nc_inq_var_fill`](../document.lm2#L75183):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_var_fill(input_ncid input_varid input_no_fill input_fill_valuep)
+document.netcdf\netcdf\nc_inq_var_fill(input_ncid input_varid input_no_fill input_fill_valuep)
 ```
 
 **C implementation:** [dvarinq.c:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=en#line-502)
@@ -12220,7 +12220,7 @@ EXTERNL int nc_inq_var_filter ( int ncid , int varid , unsigned int * idp , size
 **Call shape [`nc_inq_var_filter`](../document.lm2#L75584):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_var_filter(input_ncid input_varid input_idp input_nparams input_params)
+document.netcdf\netcdf\nc_inq_var_filter(input_ncid input_varid input_idp input_nparams input_params)
 ```
 
 <details>
@@ -12267,7 +12267,7 @@ EXTERNL int nc_inq_var_filter_ids ( int ncid , int varid , size_t * nfilters , u
 **Call shape [`nc_inq_var_filter_ids`](../document.lm2#L75525):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_var_filter_ids(input_ncid input_varid input_nfilters input_filterids)
+document.netcdf\netcdf\nc_inq_var_filter_ids(input_ncid input_varid input_nfilters input_filterids)
 ```
 
 <details>
@@ -12315,7 +12315,7 @@ EXTERNL int nc_inq_var_filter_info ( int ncid , int varid , unsigned int id , si
 **Call shape [`nc_inq_var_filter_info`](../document.lm2#L75696):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_var_filter_info(input_ncid input_varid input_id input_nparams input_params)
+document.netcdf\netcdf\nc_inq_var_filter_info(input_ncid input_varid input_id input_nparams input_params)
 ```
 
 <details>
@@ -12361,7 +12361,7 @@ EXTERNL int nc_inq_var_fletcher32 ( int ncid , int varid , int * fletcher32p )
 **Call shape [`nc_inq_var_fletcher32`](../document.lm2#L75121):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_var_fletcher32(input_ncid input_varid input_fletcher32p)
+document.netcdf\netcdf\nc_inq_var_fletcher32(input_ncid input_varid input_fletcher32p)
 ```
 
 **C implementation:** [dvarinq.c:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=en#line-378)
@@ -12396,7 +12396,7 @@ EXTERNL int nc_inq_var_quantize ( int ncid , int varid , int * quantize_modep , 
 **Call shape [`nc_inq_var_quantize`](../document.lm2#L75264):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_var_quantize(input_ncid input_varid input_quantize_modep input_nsdp)
+document.netcdf\netcdf\nc_inq_var_quantize(input_ncid input_varid input_quantize_modep input_nsdp)
 ```
 
 <details>
@@ -12441,7 +12441,7 @@ EXTERNL int nc_inq_var_szip ( int ncid , int varid , int * options_maskp , int *
 **Call shape [`nc_inq_var_szip`](../document.lm2#L75248):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_var_szip(input_ncid input_varid input_options_maskp input_pixels_per_blockp)
+document.netcdf\netcdf\nc_inq_var_szip(input_ncid input_varid input_options_maskp input_pixels_per_blockp)
 ```
 
 **C implementation:** [dvarinq.c:733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=en#line-733)
@@ -12476,7 +12476,7 @@ EXTERNL int nc_inq_var_zstandard ( int ncid , int varid , int * hasfilterp , int
 **Call shape [`nc_inq_var_zstandard`](../document.lm2#L75227):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_var_zstandard(input_ncid input_varid input_hasfilterp input_levelp)
+document.netcdf\netcdf\nc_inq_var_zstandard(input_ncid input_varid input_hasfilterp input_levelp)
 ```
 
 <details>
@@ -12519,7 +12519,7 @@ EXTERNL int nc_inq_vardimid ( int ncid , int varid , int * dimidsp )
 **Call shape [`nc_inq_vardimid`](../document.lm2#L75086):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_vardimid(input_ncid input_varid input_dimidsp)
+document.netcdf\netcdf\nc_inq_vardimid(input_ncid input_varid input_dimidsp)
 ```
 
 **C implementation:** [dvarinq.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=en#line-225)
@@ -12569,7 +12569,7 @@ EXTERNL int nc_inq_varid ( int ncid , const char * name , int * varidp )
 **Call shape [`nc_inq_varid`](../document.lm2#L70887):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_varid(input_ncid input_name input_varidp)
+document.netcdf\netcdf\nc_inq_varid(input_ncid input_name input_varidp)
 ```
 
 <details>
@@ -12612,7 +12612,7 @@ EXTERNL int nc_inq_varids ( int ncid , int * nvars , int * varids )
 **Call shape [`nc_inq_varids`](../document.lm2#L76868):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_varids(input_ncid input_nvars input_varids)
+document.netcdf\netcdf\nc_inq_varids(input_ncid input_nvars input_varids)
 ```
 
 **C implementation:** [dgroup.c:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-207)
@@ -12646,7 +12646,7 @@ EXTERNL int nc_inq_varname ( int ncid , int varid , char * name )
 **Call shape [`nc_inq_varname`](../document.lm2#L74943):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_varname(input_ncid input_varid input_name)
+document.netcdf\netcdf\nc_inq_varname(input_ncid input_varid input_name)
 ```
 
 **C implementation:** [dvarinq.c:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=en#line-156)
@@ -12682,7 +12682,7 @@ EXTERNL int nc_inq_varnatts ( int ncid , int varid , int * nattsp )
 **Call shape [`nc_inq_varnatts`](../document.lm2#L75149):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_varnatts(input_ncid input_varid input_nattsp)
+document.netcdf\netcdf\nc_inq_varnatts(input_ncid input_varid input_nattsp)
 ```
 
 **C implementation:** [dvarinq.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=en#line-249)
@@ -12718,7 +12718,7 @@ EXTERNL int nc_inq_varndims ( int ncid , int varid , int * ndimsp )
 **Call shape [`nc_inq_varndims`](../document.lm2#L75164):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_varndims(input_ncid input_varid input_ndimsp)
+document.netcdf\netcdf\nc_inq_varndims(input_ncid input_varid input_ndimsp)
 ```
 
 **C implementation:** [dvarinq.c:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=en#line-202)
@@ -12754,7 +12754,7 @@ EXTERNL int nc_inq_vartype ( int ncid , int varid , nc_type * xtypep )
 **Call shape [`nc_inq_vartype`](../document.lm2#L75373):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_vartype(input_ncid input_varid input_xtypep)
+document.netcdf\netcdf\nc_inq_vartype(input_ncid input_varid input_xtypep)
 ```
 
 **C implementation:** [dvarinq.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=en#line-178)
@@ -12794,7 +12794,7 @@ EXTERNL int nc_inq_vlen ( int ncid , nc_type xtype , char * name , size_t * datu
 **Call shape [`nc_inq_vlen`](../document.lm2#L76434):**
 
 ```lm2
-document\netcdf\netcdf\nc_inq_vlen(input_ncid input_xtype input_name input_datum_sizep input_base_nc_typep)
+document.netcdf\netcdf\nc_inq_vlen(input_ncid input_xtype input_name input_datum_sizep input_base_nc_typep)
 ```
 
 **C implementation:** [dvlen.c:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvlen.c&lang=en#line-120)
@@ -12842,7 +12842,7 @@ EXTERNL int nc_insert_array_compound ( int ncid , nc_type xtype , const char * n
 **Call shape [`nc_insert_array_compound`](../document.lm2#L75994):**
 
 ```lm2
-document\netcdf\netcdf\nc_insert_array_compound(input_ncid input_xtype input_name input_offset input_field_typeid input_ndims input_dim_sizes)
+document.netcdf\netcdf\nc_insert_array_compound(input_ncid input_xtype input_name input_offset input_field_typeid input_ndims input_dim_sizes)
 ```
 
 **C implementation:** [dcompound.c:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-141)
@@ -12887,7 +12887,7 @@ EXTERNL int nc_insert_compound ( int ncid , nc_type xtype , const char * name , 
 **Call shape [`nc_insert_compound`](../document.lm2#L75938):**
 
 ```lm2
-document\netcdf\netcdf\nc_insert_compound(input_ncid input_xtype input_name input_offset input_field_typeid)
+document.netcdf\netcdf\nc_insert_compound(input_ncid input_xtype input_name input_offset input_field_typeid)
 ```
 
 **C implementation:** [dcompound.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-99)
@@ -12931,7 +12931,7 @@ EXTERNL int nc_insert_enum ( int ncid , nc_type xtype , const char * name , cons
 **Call shape [`nc_insert_enum`](../document.lm2#L75820):**
 
 ```lm2
-document\netcdf\netcdf\nc_insert_enum(input_ncid input_xtype input_name input_value)
+document.netcdf\netcdf\nc_insert_enum(input_ncid input_xtype input_name input_value)
 ```
 
 <a id="worked-capi_a4d3e31cc08e79af"></a>
@@ -12941,7 +12941,7 @@ Check whether `nc_insert_enum` succeeded.
 
 ```lm2
 int:
-    status := document\netcdf\netcdf\nc_insert_enum(ncid xtype name givenValue)
+    status := document.netcdf\netcdf\nc_insert_enum(ncid xtype name givenValue)
     succeeded := status = 0
 ```
 
@@ -13000,7 +13000,7 @@ if (status != NC_NOERR) handle_error(status);
 **Call shape [`nc_open`](../document.lm2#L70324):**
 
 ```lm2
-document\netcdf\netcdf\nc_open(input_path input_mode input_ncidp)
+document.netcdf\netcdf\nc_open(input_path input_mode input_ncidp)
 ```
 
 <details>
@@ -13087,7 +13087,7 @@ example in that it assumes the contents of foo.nc have been read into memory.
 **Call shape [`nc_open_mem`](../document.lm2#L70427):**
 
 ```lm2
-document\netcdf\netcdf\nc_open_mem(input_path input_mode input_size input_memory input_ncidp)
+document.netcdf\netcdf\nc_open_mem(input_path input_mode input_size input_memory input_ncidp)
 ```
 
 **C implementation:** [dfile.c:806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-806)
@@ -13152,7 +13152,7 @@ example in that it uses a parameter block.
 **Call shape [`nc_open_memio`](../document.lm2#L70224):**
 
 ```lm2
-document\netcdf\netcdf\nc_open_memio(input_path input_mode input_info input_ncidp)
+document.netcdf\netcdf\nc_open_memio(input_path input_mode input_info input_ncidp)
 ```
 
 **C implementation:** [dfile.c:871](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-871)
@@ -13214,7 +13214,7 @@ Here is an example using nc_open_par() from examples/C/parallel_vara.c.
 **Call shape [`nc_open_par`](../document.lm2#L70137):**
 
 ```lm2
-document\netcdf\netcdf\nc_open_par(input_path input_mode input_comm input_info input_ncidp)
+document.netcdf\netcdf\nc_open_par(input_path input_mode input_comm input_info input_ncidp)
 ```
 
 <details>
@@ -13287,7 +13287,7 @@ files only.)
 **Call shape [`nc_open_par_fortran`](../document.lm2#L70183):**
 
 ```lm2
-document\netcdf\netcdf\nc_open_par_fortran(input_path input_mode input_comm input_info input_ncidp)
+document.netcdf\netcdf\nc_open_par_fortran(input_path input_mode input_comm input_info input_ncidp)
 ```
 
 **C implementation:** [dparallel.c:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdparallel.c&lang=en#line-261)
@@ -13319,7 +13319,7 @@ EXTERNL int nc_plugin_path_get ( NCPluginList * dirs )
 **Call shape [`nc_plugin_path_get`](../document.lm2#L77591):**
 
 ```lm2
-document\netcdf\netcdf\nc_plugin_path_get(input_dirs)
+document.netcdf\netcdf\nc_plugin_path_get(input_dirs)
 ```
 
 **C implementation:** [dplugins.c:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdplugins.c&lang=en#line-209)
@@ -13351,7 +13351,7 @@ EXTERNL int nc_plugin_path_ndirs ( size_t * ndirsp )
 **Call shape [`nc_plugin_path_ndirs`](../document.lm2#L77695):**
 
 ```lm2
-document\netcdf\netcdf\nc_plugin_path_ndirs(input_ndirsp)
+document.netcdf\netcdf\nc_plugin_path_ndirs(input_ndirsp)
 ```
 
 **C implementation:** [dplugins.c:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdplugins.c&lang=en#line-162)
@@ -13383,7 +13383,7 @@ EXTERNL int nc_plugin_path_set ( NCPluginList * dirs )
 **Call shape [`nc_plugin_path_set`](../document.lm2#L77598):**
 
 ```lm2
-document\netcdf\netcdf\nc_plugin_path_set(input_dirs)
+document.netcdf\netcdf\nc_plugin_path_set(input_dirs)
 ```
 
 <details>
@@ -13466,7 +13466,7 @@ EXTERNL int nc_put_att ( int ncid , int varid , const char * name , nc_type xtyp
 **Call shape [`nc_put_att`](../document.lm2#L71454):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_att(input_ncid input_varid input_name input_xtype input_len input_op)
+document.netcdf\netcdf\nc_put_att(input_ncid input_varid input_name input_xtype input_len input_op)
 ```
 
 <details>
@@ -13518,7 +13518,7 @@ EXTERNL int nc_put_att_double ( int ncid , int varid , const char * name , nc_ty
 **Call shape [`nc_put_att_double`](../document.lm2#L71197):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_att_double(input_ncid input_varid input_name input_xtype input_len input_op)
+document.netcdf\netcdf\nc_put_att_double(input_ncid input_varid input_name input_xtype input_len input_op)
 ```
 
 **C implementation:** [dattput.c:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=en#line-460)
@@ -13558,7 +13558,7 @@ EXTERNL int nc_put_att_float ( int ncid , int varid , const char * name , nc_typ
 **Call shape [`nc_put_att_float`](../document.lm2#L71219):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_att_float(input_ncid input_varid input_name input_xtype input_len input_op)
+document.netcdf\netcdf\nc_put_att_float(input_ncid input_varid input_name input_xtype input_len input_op)
 ```
 
 **C implementation:** [dattput.c:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=en#line-426)
@@ -13598,7 +13598,7 @@ EXTERNL int nc_put_att_int ( int ncid , int varid , const char * name , nc_type 
 **Call shape [`nc_put_att_int`](../document.lm2#L71241):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_att_int(input_ncid input_varid input_name input_xtype input_len input_op)
+document.netcdf\netcdf\nc_put_att_int(input_ncid input_varid input_name input_xtype input_len input_op)
 ```
 
 **C implementation:** [dattput.c:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=en#line-358)
@@ -13638,7 +13638,7 @@ EXTERNL int nc_put_att_long ( int ncid , int varid , const char * name , nc_type
 **Call shape [`nc_put_att_long`](../document.lm2#L71263):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_att_long(input_ncid input_varid input_name input_xtype input_len input_op)
+document.netcdf\netcdf\nc_put_att_long(input_ncid input_varid input_name input_xtype input_len input_op)
 ```
 
 **C implementation:** [dattput.c:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=en#line-392)
@@ -13678,7 +13678,7 @@ EXTERNL int nc_put_att_longlong ( int ncid , int varid , const char * name , nc_
 **Call shape [`nc_put_att_longlong`](../document.lm2#L71285):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_att_longlong(input_ncid input_varid input_name input_xtype input_len input_op)
+document.netcdf\netcdf\nc_put_att_longlong(input_ncid input_varid input_name input_xtype input_len input_op)
 ```
 
 **C implementation:** [dattput.c:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=en#line-596)
@@ -13718,7 +13718,7 @@ EXTERNL int nc_put_att_schar ( int ncid , int varid , const char * name , nc_typ
 **Call shape [`nc_put_att_schar`](../document.lm2#L71307):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_att_schar(input_ncid input_varid input_name input_xtype input_len input_op)
+document.netcdf\netcdf\nc_put_att_schar(input_ncid input_varid input_name input_xtype input_len input_op)
 ```
 
 **C implementation:** [dattput.c:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=en#line-256)
@@ -13758,7 +13758,7 @@ EXTERNL int nc_put_att_short ( int ncid , int varid , const char * name , nc_typ
 **Call shape [`nc_put_att_short`](../document.lm2#L71329):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_att_short(input_ncid input_varid input_name input_xtype input_len input_op)
+document.netcdf\netcdf\nc_put_att_short(input_ncid input_varid input_name input_xtype input_len input_op)
 ```
 
 **C implementation:** [dattput.c:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=en#line-324)
@@ -13797,7 +13797,7 @@ EXTERNL int nc_put_att_string ( int ncid , int varid , const char * name , size_
 **Call shape [`nc_put_att_string`](../document.lm2#L71914):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_att_string(input_ncid input_varid input_name input_len input_op)
+document.netcdf\netcdf\nc_put_att_string(input_ncid input_varid input_name input_len input_op)
 ```
 
 **C implementation:** [dattput.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=en#line-75)
@@ -13868,7 +13868,7 @@ EXTERNL int nc_put_att_text ( int ncid , int varid , const char * name , size_t 
 **Call shape [`nc_put_att_text`](../document.lm2#L71894):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_att_text(input_ncid input_varid input_name input_len input_op)
+document.netcdf\netcdf\nc_put_att_text(input_ncid input_varid input_name input_len input_op)
 ```
 
 <a id="worked-capi_090a6d7088166c4a"></a>
@@ -13878,7 +13878,7 @@ Check whether `nc_put_att_text` succeeded.
 
 ```lm2
 int:
-    status := document\netcdf\netcdf\nc_put_att_text(ncid varid name len op)
+    status := document.netcdf\netcdf\nc_put_att_text(ncid varid name len op)
     succeeded := status = 0
 ```
 
@@ -13935,7 +13935,7 @@ EXTERNL int nc_put_att_ubyte ( int ncid , int varid , const char * name , nc_typ
 **Call shape [`nc_put_att_ubyte`](../document.lm2#L71352):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_att_ubyte(input_ncid input_varid input_name input_xtype input_len input_op)
+document.netcdf\netcdf\nc_put_att_ubyte(input_ncid input_varid input_name input_xtype input_len input_op)
 ```
 
 **C implementation:** [dattput.c:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=en#line-494)
@@ -13975,7 +13975,7 @@ EXTERNL int nc_put_att_uchar ( int ncid , int varid , const char * name , nc_typ
 **Call shape [`nc_put_att_uchar`](../document.lm2#L71365):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_att_uchar(input_ncid input_varid input_name input_xtype input_len input_op)
+document.netcdf\netcdf\nc_put_att_uchar(input_ncid input_varid input_name input_xtype input_len input_op)
 ```
 
 **C implementation:** [dattput.c:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=en#line-290)
@@ -14015,7 +14015,7 @@ EXTERNL int nc_put_att_uint ( int ncid , int varid , const char * name , nc_type
 **Call shape [`nc_put_att_uint`](../document.lm2#L71387):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_att_uint(input_ncid input_varid input_name input_xtype input_len input_op)
+document.netcdf\netcdf\nc_put_att_uint(input_ncid input_varid input_name input_xtype input_len input_op)
 ```
 
 **C implementation:** [dattput.c:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=en#line-562)
@@ -14055,7 +14055,7 @@ EXTERNL int nc_put_att_ulonglong ( int ncid , int varid , const char * name , nc
 **Call shape [`nc_put_att_ulonglong`](../document.lm2#L71409):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_att_ulonglong(input_ncid input_varid input_name input_xtype input_len input_op)
+document.netcdf\netcdf\nc_put_att_ulonglong(input_ncid input_varid input_name input_xtype input_len input_op)
 ```
 
 **C implementation:** [dattput.c:631](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=en#line-631)
@@ -14095,7 +14095,7 @@ EXTERNL int nc_put_att_ushort ( int ncid , int varid , const char * name , nc_ty
 **Call shape [`nc_put_att_ushort`](../document.lm2#L71431):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_att_ushort(input_ncid input_varid input_name input_xtype input_len input_op)
+document.netcdf\netcdf\nc_put_att_ushort(input_ncid input_varid input_name input_xtype input_len input_op)
 ```
 
 **C implementation:** [dattput.c:528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=en#line-528)
@@ -14129,7 +14129,7 @@ EXTERNL int nc_put_var ( int ncid , int varid , const void * op )
 **Call shape [`nc_put_var`](../document.lm2#L74663):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_var(input_ncid input_varid input_op)
+document.netcdf\netcdf\nc_put_var(input_ncid input_varid input_op)
 ```
 
 <a id="worked-capi_fbb74916c051a8c7"></a>
@@ -14138,7 +14138,7 @@ document\netcdf\netcdf\nc_put_var(input_ncid input_varid input_op)
 Check whether `nc_put_var` succeeded.
 
 ```lm2
-int: status := document\netcdf\netcdf\nc_put_var(ncid varid op), succeeded := status = 0
+int: status := document.netcdf\netcdf\nc_put_var(ncid varid op), succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -14175,7 +14175,7 @@ EXTERNL int nc_put_var1 ( int ncid , int varid , const size_t * indexp , const v
 **Call shape [`nc_put_var1`](../document.lm2#L74336):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_var1(input_ncid input_varid input_indexp input_op)
+document.netcdf\netcdf\nc_put_var1(input_ncid input_varid input_indexp input_op)
 ```
 
 <a id="worked-capi_0e65af8e3e8bb5d8"></a>
@@ -14185,7 +14185,7 @@ Check whether `nc_put_var1` succeeded.
 
 ```lm2
 int:
-    status := document\netcdf\netcdf\nc_put_var1(ncid varid indexp op)
+    status := document.netcdf\netcdf\nc_put_var1(ncid varid indexp op)
     succeeded := status = 0
 ```
 
@@ -14221,7 +14221,7 @@ EXTERNL int nc_put_var1_double ( int ncid , int varid , const size_t * indexp , 
 **Call shape [`nc_put_var1_double`](../document.lm2#L72194):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_var1_double(input_ncid input_varid input_indexp input_op)
+document.netcdf\netcdf\nc_put_var1_double(input_ncid input_varid input_indexp input_op)
 ```
 
 **C implementation:** [dvarput.c:831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-831)
@@ -14254,7 +14254,7 @@ EXTERNL int nc_put_var1_float ( int ncid , int varid , const size_t * indexp , c
 **Call shape [`nc_put_var1_float`](../document.lm2#L72210):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_var1_float(input_ncid input_varid input_indexp input_op)
+document.netcdf\netcdf\nc_put_var1_float(input_ncid input_varid input_indexp input_op)
 ```
 
 **C implementation:** [dvarput.c:825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-825)
@@ -14287,7 +14287,7 @@ EXTERNL int nc_put_var1_int ( int ncid , int varid , const size_t * indexp , con
 **Call shape [`nc_put_var1_int`](../document.lm2#L72226):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_var1_int(input_ncid input_varid input_indexp input_op)
+document.netcdf\netcdf\nc_put_var1_int(input_ncid input_varid input_indexp input_op)
 ```
 
 **C implementation:** [dvarput.c:813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-813)
@@ -14320,7 +14320,7 @@ EXTERNL int nc_put_var1_long ( int ncid , int varid , const size_t * indexp , co
 **Call shape [`nc_put_var1_long`](../document.lm2#L72242):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_var1_long(input_ncid input_varid input_indexp input_op)
+document.netcdf\netcdf\nc_put_var1_long(input_ncid input_varid input_indexp input_op)
 ```
 
 **C implementation:** [dvarput.c:819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-819)
@@ -14353,7 +14353,7 @@ EXTERNL int nc_put_var1_longlong ( int ncid , int varid , const size_t * indexp 
 **Call shape [`nc_put_var1_longlong`](../document.lm2#L72258):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_var1_longlong(input_ncid input_varid input_indexp input_op)
+document.netcdf\netcdf\nc_put_var1_longlong(input_ncid input_varid input_indexp input_op)
 ```
 
 **C implementation:** [dvarput.c:855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-855)
@@ -14386,7 +14386,7 @@ EXTERNL int nc_put_var1_schar ( int ncid , int varid , const size_t * indexp , c
 **Call shape [`nc_put_var1_schar`](../document.lm2#L72274):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_var1_schar(input_ncid input_varid input_indexp input_op)
+document.netcdf\netcdf\nc_put_var1_schar(input_ncid input_varid input_indexp input_op)
 ```
 
 **C implementation:** [dvarput.c:795](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-795)
@@ -14419,7 +14419,7 @@ EXTERNL int nc_put_var1_short ( int ncid , int varid , const size_t * indexp , c
 **Call shape [`nc_put_var1_short`](../document.lm2#L72290):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_var1_short(input_ncid input_varid input_indexp input_op)
+document.netcdf\netcdf\nc_put_var1_short(input_ncid input_varid input_indexp input_op)
 ```
 
 **C implementation:** [dvarput.c:807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-807)
@@ -14452,7 +14452,7 @@ EXTERNL int nc_put_var1_string ( int ncid , int varid , const size_t * indexp , 
 **Call shape [`nc_put_var1_string`](../document.lm2#L72178):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_var1_string(input_ncid input_varid input_indexp input_op)
+document.netcdf\netcdf\nc_put_var1_string(input_ncid input_varid input_indexp input_op)
 ```
 
 **C implementation:** [dvarput.c:867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-867)
@@ -14487,7 +14487,7 @@ EXTERNL int nc_put_var1_text ( int ncid , int varid , const size_t * indexp , co
 **Call shape [`nc_put_var1_text`](../document.lm2#L72162):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_var1_text(input_ncid input_varid input_indexp input_op)
+document.netcdf\netcdf\nc_put_var1_text(input_ncid input_varid input_indexp input_op)
 ```
 
 **C implementation:** [dvarput.c:789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-789)
@@ -14520,7 +14520,7 @@ EXTERNL int nc_put_var1_ubyte ( int ncid , int varid , const size_t * indexp , c
 **Call shape [`nc_put_var1_ubyte`](../document.lm2#L74258):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_var1_ubyte(input_ncid input_varid input_indexp input_op)
+document.netcdf\netcdf\nc_put_var1_ubyte(input_ncid input_varid input_indexp input_op)
 ```
 
 **C implementation:** [dvarput.c:837](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-837)
@@ -14553,7 +14553,7 @@ EXTERNL int nc_put_var1_uchar ( int ncid , int varid , const size_t * indexp , c
 **Call shape [`nc_put_var1_uchar`](../document.lm2#L74268):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_var1_uchar(input_ncid input_varid input_indexp input_op)
+document.netcdf\netcdf\nc_put_var1_uchar(input_ncid input_varid input_indexp input_op)
 ```
 
 **C implementation:** [dvarput.c:801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-801)
@@ -14586,7 +14586,7 @@ EXTERNL int nc_put_var1_uint ( int ncid , int varid , const size_t * indexp , co
 **Call shape [`nc_put_var1_uint`](../document.lm2#L74285):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_var1_uint(input_ncid input_varid input_indexp input_op)
+document.netcdf\netcdf\nc_put_var1_uint(input_ncid input_varid input_indexp input_op)
 ```
 
 **C implementation:** [dvarput.c:849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-849)
@@ -14619,7 +14619,7 @@ EXTERNL int nc_put_var1_ulonglong ( int ncid , int varid , const size_t * indexp
 **Call shape [`nc_put_var1_ulonglong`](../document.lm2#L74302):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_var1_ulonglong(input_ncid input_varid input_indexp input_op)
+document.netcdf\netcdf\nc_put_var1_ulonglong(input_ncid input_varid input_indexp input_op)
 ```
 
 **C implementation:** [dvarput.c:861](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-861)
@@ -14652,7 +14652,7 @@ EXTERNL int nc_put_var1_ushort ( int ncid , int varid , const size_t * indexp , 
 **Call shape [`nc_put_var1_ushort`](../document.lm2#L74319):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_var1_ushort(input_ncid input_varid input_indexp input_op)
+document.netcdf\netcdf\nc_put_var1_ushort(input_ncid input_varid input_indexp input_op)
 ```
 
 **C implementation:** [dvarput.c:843](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-843)
@@ -14684,7 +14684,7 @@ EXTERNL int nc_put_var_double ( int ncid , int varid , const double * op )
 **Call shape [`nc_put_var_double`](../document.lm2#L71927):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_var_double(input_ncid input_varid input_op)
+document.netcdf\netcdf\nc_put_var_double(input_ncid input_varid input_op)
 ```
 
 **C implementation:** [dvarput.c:970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-970)
@@ -14716,7 +14716,7 @@ EXTERNL int nc_put_var_float ( int ncid , int varid , const float * op )
 **Call shape [`nc_put_var_float`](../document.lm2#L71940):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_var_float(input_ncid input_varid input_op)
+document.netcdf\netcdf\nc_put_var_float(input_ncid input_varid input_op)
 ```
 
 **C implementation:** [dvarput.c:964](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-964)
@@ -14748,7 +14748,7 @@ EXTERNL int nc_put_var_int ( int ncid , int varid , const int * op )
 **Call shape [`nc_put_var_int`](../document.lm2#L71953):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_var_int(input_ncid input_varid input_op)
+document.netcdf\netcdf\nc_put_var_int(input_ncid input_varid input_op)
 ```
 
 **C implementation:** [dvarput.c:952](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-952)
@@ -14774,17 +14774,17 @@ NetcdfValues:
         [3]int:
             input := [5, 10, 15]
             output
-        Standard\assert(document\netcdf\nc_create("readings.nc", NetcdfNative\NC_CLOBBER(), @file) = NetcdfNative\NC_NOERR())
-        Standard\assert(document\netcdf\nc_def_dim(file, "sample", 3, @dimension) = NetcdfNative\NC_NOERR())
-        Standard\assert(document\netcdf\nc_def_var(file, "readings", NetcdfNative\NC_INT(), 1, @dimension, @variable) = NetcdfNative\NC_NOERR())
-        Standard\assert(document\netcdf\nc_enddef(file) = NetcdfNative\NC_NOERR())
-        Standard\assert(document\netcdf\nc_put_var_int(file, variable, @input[0]) = NetcdfNative\NC_NOERR())
-        Standard\assert(document\netcdf\nc_close(file) = NetcdfNative\NC_NOERR())
-        Standard\assert(document\netcdf\nc_open("readings.nc", NetcdfNative\NC_NOWRITE(), @file) = NetcdfNative\NC_NOERR())
-        Standard\assert(document\netcdf\nc_inq_varid(file, "readings", @variable) = NetcdfNative\NC_NOERR())
-        Standard\assert(document\netcdf\nc_get_var_int(file, variable, @output[0]) = NetcdfNative\NC_NOERR())
+        Standard\assert(document.netcdf\nc_create("readings.nc", NetcdfNative\NC_CLOBBER(), @file) = NetcdfNative\NC_NOERR())
+        Standard\assert(document.netcdf\nc_def_dim(file, "sample", 3, @dimension) = NetcdfNative\NC_NOERR())
+        Standard\assert(document.netcdf\nc_def_var(file, "readings", NetcdfNative\NC_INT(), 1, @dimension, @variable) = NetcdfNative\NC_NOERR())
+        Standard\assert(document.netcdf\nc_enddef(file) = NetcdfNative\NC_NOERR())
+        Standard\assert(document.netcdf\nc_put_var_int(file, variable, @input[0]) = NetcdfNative\NC_NOERR())
+        Standard\assert(document.netcdf\nc_close(file) = NetcdfNative\NC_NOERR())
+        Standard\assert(document.netcdf\nc_open("readings.nc", NetcdfNative\NC_NOWRITE(), @file) = NetcdfNative\NC_NOERR())
+        Standard\assert(document.netcdf\nc_inq_varid(file, "readings", @variable) = NetcdfNative\NC_NOERR())
+        Standard\assert(document.netcdf\nc_get_var_int(file, variable, @output[0]) = NetcdfNative\NC_NOERR())
         Standard\assert(Standard\memcmp(@input[0], @output[0], 3 * sizeof(input[0])) = 0)
-        Standard\assert(document\netcdf\nc_close(file) = NetcdfNative\NC_NOERR() && Standard\remove("readings.nc") = 0)
+        Standard\assert(document.netcdf\nc_close(file) = NetcdfNative\NC_NOERR() && Standard\remove("readings.nc") = 0)
         Standard\puts("netCDF readings: 5, 10, 15")
         return: 0
 ```
@@ -14816,7 +14816,7 @@ EXTERNL int nc_put_var_long ( int ncid , int varid , const long * op )
 **Call shape [`nc_put_var_long`](../document.lm2#L71966):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_var_long(input_ncid input_varid input_op)
+document.netcdf\netcdf\nc_put_var_long(input_ncid input_varid input_op)
 ```
 
 **C implementation:** [dvarput.c:958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-958)
@@ -14848,7 +14848,7 @@ EXTERNL int nc_put_var_longlong ( int ncid , int varid , const long long * op )
 **Call shape [`nc_put_var_longlong`](../document.lm2#L72119):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_var_longlong(input_ncid input_varid input_op)
+document.netcdf\netcdf\nc_put_var_longlong(input_ncid input_varid input_op)
 ```
 
 **C implementation:** [dvarput.c:994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-994)
@@ -14880,7 +14880,7 @@ EXTERNL int nc_put_var_schar ( int ncid , int varid , const signed char * op )
 **Call shape [`nc_put_var_schar`](../document.lm2#L72132):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_var_schar(input_ncid input_varid input_op)
+document.netcdf\netcdf\nc_put_var_schar(input_ncid input_varid input_op)
 ```
 
 **C implementation:** [dvarput.c:934](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-934)
@@ -14912,7 +14912,7 @@ EXTERNL int nc_put_var_short ( int ncid , int varid , const short * op )
 **Call shape [`nc_put_var_short`](../document.lm2#L72145):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_var_short(input_ncid input_varid input_op)
+document.netcdf\netcdf\nc_put_var_short(input_ncid input_varid input_op)
 ```
 
 **C implementation:** [dvarput.c:946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-946)
@@ -14944,7 +14944,7 @@ EXTERNL int nc_put_var_string ( int ncid , int varid , const char * * op )
 **Call shape [`nc_put_var_string`](../document.lm2#L71491):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_var_string(input_ncid input_varid input_op)
+document.netcdf\netcdf\nc_put_var_string(input_ncid input_varid input_op)
 ```
 
 **C implementation:** [dvarput.c:1006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1006)
@@ -14978,7 +14978,7 @@ EXTERNL int nc_put_var_text ( int ncid , int varid , const char * op )
 **Call shape [`nc_put_var_text`](../document.lm2#L71086):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_var_text(input_ncid input_varid input_op)
+document.netcdf\netcdf\nc_put_var_text(input_ncid input_varid input_op)
 ```
 
 **C implementation:** [dvarput.c:928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-928)
@@ -15010,7 +15010,7 @@ EXTERNL int nc_put_var_ubyte ( int ncid , int varid , const unsigned char * op )
 **Call shape [`nc_put_var_ubyte`](../document.lm2#L74599):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_var_ubyte(input_ncid input_varid input_op)
+document.netcdf\netcdf\nc_put_var_ubyte(input_ncid input_varid input_op)
 ```
 
 **C implementation:** [dvarput.c:976](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-976)
@@ -15042,7 +15042,7 @@ EXTERNL int nc_put_var_uchar ( int ncid , int varid , const unsigned char * op )
 **Call shape [`nc_put_var_uchar`](../document.lm2#L74607):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_var_uchar(input_ncid input_varid input_op)
+document.netcdf\netcdf\nc_put_var_uchar(input_ncid input_varid input_op)
 ```
 
 **C implementation:** [dvarput.c:940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-940)
@@ -15074,7 +15074,7 @@ EXTERNL int nc_put_var_uint ( int ncid , int varid , const unsigned int * op )
 **Call shape [`nc_put_var_uint`](../document.lm2#L74621):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_var_uint(input_ncid input_varid input_op)
+document.netcdf\netcdf\nc_put_var_uint(input_ncid input_varid input_op)
 ```
 
 **C implementation:** [dvarput.c:988](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-988)
@@ -15106,7 +15106,7 @@ EXTERNL int nc_put_var_ulonglong ( int ncid , int varid , const unsigned long lo
 **Call shape [`nc_put_var_ulonglong`](../document.lm2#L74635):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_var_ulonglong(input_ncid input_varid input_op)
+document.netcdf\netcdf\nc_put_var_ulonglong(input_ncid input_varid input_op)
 ```
 
 **C implementation:** [dvarput.c:1000](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1000)
@@ -15138,7 +15138,7 @@ EXTERNL int nc_put_var_ushort ( int ncid , int varid , const unsigned short * op
 **Call shape [`nc_put_var_ushort`](../document.lm2#L74649):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_var_ushort(input_ncid input_varid input_op)
+document.netcdf\netcdf\nc_put_var_ushort(input_ncid input_varid input_op)
 ```
 
 **C implementation:** [dvarput.c:982](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-982)
@@ -15174,7 +15174,7 @@ EXTERNL int nc_put_vara ( int ncid , int varid , const size_t * startp , const s
 **Call shape [`nc_put_vara`](../document.lm2#L73941):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_vara(input_ncid input_varid input_startp input_countp input_op)
+document.netcdf\netcdf\nc_put_vara(input_ncid input_varid input_startp input_countp input_op)
 ```
 
 <a id="worked-capi_c839cd27849faf59"></a>
@@ -15184,7 +15184,7 @@ Check whether `nc_put_vara` succeeded.
 
 ```lm2
 int:
-    status := document\netcdf\netcdf\nc_put_vara(ncid varid startp countp op)
+    status := document.netcdf\netcdf\nc_put_vara(ncid varid startp countp op)
     succeeded := status = 0
 ```
 
@@ -15221,7 +15221,7 @@ EXTERNL int nc_put_vara_double ( int ncid , int varid , const size_t * startp , 
 **Call shape [`nc_put_vara_double`](../document.lm2#L72345):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_vara_double(input_ncid input_varid input_startp input_countp input_op)
+document.netcdf\netcdf\nc_put_vara_double(input_ncid input_varid input_startp input_countp input_op)
 ```
 
 **C implementation:** [dvarput.c:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-702)
@@ -15255,7 +15255,7 @@ EXTERNL int nc_put_vara_float ( int ncid , int varid , const size_t * startp , c
 **Call shape [`nc_put_vara_float`](../document.lm2#L72363):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_vara_float(input_ncid input_varid input_startp input_countp input_op)
+document.netcdf\netcdf\nc_put_vara_float(input_ncid input_varid input_startp input_countp input_op)
 ```
 
 **C implementation:** [dvarput.c:694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-694)
@@ -15289,7 +15289,7 @@ EXTERNL int nc_put_vara_int ( int ncid , int varid , const size_t * startp , con
 **Call shape [`nc_put_vara_int`](../document.lm2#L72381):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_vara_int(input_ncid input_varid input_startp input_countp input_op)
+document.netcdf\netcdf\nc_put_vara_int(input_ncid input_varid input_startp input_countp input_op)
 ```
 
 **C implementation:** [dvarput.c:678](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-678)
@@ -15323,7 +15323,7 @@ EXTERNL int nc_put_vara_long ( int ncid , int varid , const size_t * startp , co
 **Call shape [`nc_put_vara_long`](../document.lm2#L72399):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_vara_long(input_ncid input_varid input_startp input_countp input_op)
+document.netcdf\netcdf\nc_put_vara_long(input_ncid input_varid input_startp input_countp input_op)
 ```
 
 **C implementation:** [dvarput.c:686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-686)
@@ -15357,7 +15357,7 @@ EXTERNL int nc_put_vara_longlong ( int ncid , int varid , const size_t * startp 
 **Call shape [`nc_put_vara_longlong`](../document.lm2#L72417):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_vara_longlong(input_ncid input_varid input_startp input_countp input_op)
+document.netcdf\netcdf\nc_put_vara_longlong(input_ncid input_varid input_startp input_countp input_op)
 ```
 
 **C implementation:** [dvarput.c:734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-734)
@@ -15391,7 +15391,7 @@ EXTERNL int nc_put_vara_schar ( int ncid , int varid , const size_t * startp , c
 **Call shape [`nc_put_vara_schar`](../document.lm2#L73816):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_vara_schar(input_ncid input_varid input_startp input_countp input_op)
+document.netcdf\netcdf\nc_put_vara_schar(input_ncid input_varid input_startp input_countp input_op)
 ```
 
 **C implementation:** [dvarput.c:654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-654)
@@ -15425,7 +15425,7 @@ EXTERNL int nc_put_vara_short ( int ncid , int varid , const size_t * startp , c
 **Call shape [`nc_put_vara_short`](../document.lm2#L73834):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_vara_short(input_ncid input_varid input_startp input_countp input_op)
+document.netcdf\netcdf\nc_put_vara_short(input_ncid input_varid input_startp input_countp input_op)
 ```
 
 **C implementation:** [dvarput.c:670](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-670)
@@ -15459,7 +15459,7 @@ EXTERNL int nc_put_vara_string ( int ncid , int varid , const size_t * startp , 
 **Call shape [`nc_put_vara_string`](../document.lm2#L72327):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_vara_string(input_ncid input_varid input_startp input_countp input_op)
+document.netcdf\netcdf\nc_put_vara_string(input_ncid input_varid input_startp input_countp input_op)
 ```
 
 **C implementation:** [dvarput.c:750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-750)
@@ -15495,7 +15495,7 @@ EXTERNL int nc_put_vara_text ( int ncid , int varid , const size_t * startp , co
 **Call shape [`nc_put_vara_text`](../document.lm2#L72309):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_vara_text(input_ncid input_varid input_startp input_countp input_op)
+document.netcdf\netcdf\nc_put_vara_text(input_ncid input_varid input_startp input_countp input_op)
 ```
 
 **C implementation:** [dvarput.c:646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-646)
@@ -15529,7 +15529,7 @@ EXTERNL int nc_put_vara_ubyte ( int ncid , int varid , const size_t * startp , c
 **Call shape [`nc_put_vara_ubyte`](../document.lm2#L73853):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_vara_ubyte(input_ncid input_varid input_startp input_countp input_op)
+document.netcdf\netcdf\nc_put_vara_ubyte(input_ncid input_varid input_startp input_countp input_op)
 ```
 
 **C implementation:** [dvarput.c:710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-710)
@@ -15563,7 +15563,7 @@ EXTERNL int nc_put_vara_uchar ( int ncid , int varid , const size_t * startp , c
 **Call shape [`nc_put_vara_uchar`](../document.lm2#L73865):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_vara_uchar(input_ncid input_varid input_startp input_countp input_op)
+document.netcdf\netcdf\nc_put_vara_uchar(input_ncid input_varid input_startp input_countp input_op)
 ```
 
 **C implementation:** [dvarput.c:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-662)
@@ -15597,7 +15597,7 @@ EXTERNL int nc_put_vara_uint ( int ncid , int varid , const size_t * startp , co
 **Call shape [`nc_put_vara_uint`](../document.lm2#L73884):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_vara_uint(input_ncid input_varid input_startp input_countp input_op)
+document.netcdf\netcdf\nc_put_vara_uint(input_ncid input_varid input_startp input_countp input_op)
 ```
 
 **C implementation:** [dvarput.c:726](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-726)
@@ -15631,7 +15631,7 @@ EXTERNL int nc_put_vara_ulonglong ( int ncid , int varid , const size_t * startp
 **Call shape [`nc_put_vara_ulonglong`](../document.lm2#L73903):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_vara_ulonglong(input_ncid input_varid input_startp input_countp input_op)
+document.netcdf\netcdf\nc_put_vara_ulonglong(input_ncid input_varid input_startp input_countp input_op)
 ```
 
 **C implementation:** [dvarput.c:742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-742)
@@ -15665,7 +15665,7 @@ EXTERNL int nc_put_vara_ushort ( int ncid , int varid , const size_t * startp , 
 **Call shape [`nc_put_vara_ushort`](../document.lm2#L73922):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_vara_ushort(input_ncid input_varid input_startp input_countp input_op)
+document.netcdf\netcdf\nc_put_vara_ushort(input_ncid input_varid input_startp input_countp input_op)
 ```
 
 **C implementation:** [dvarput.c:718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-718)
@@ -15703,7 +15703,7 @@ EXTERNL int nc_put_varm ( int ncid , int varid , const size_t * startp , const s
 **Call shape [`nc_put_varm`](../document.lm2#L72537):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_varm(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
+document.netcdf\netcdf\nc_put_varm(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
 ```
 
 **C implementation:** [dvarput.c:1243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1243)
@@ -15739,7 +15739,7 @@ EXTERNL int nc_put_varm_double ( int ncid , int varid , const size_t * startp , 
 **Call shape [`nc_put_varm_double`](../document.lm2#L72790):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_varm_double(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
+document.netcdf\netcdf\nc_put_varm_double(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
 ```
 
 **C implementation:** [dvarput.c:1320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1320)
@@ -15775,7 +15775,7 @@ EXTERNL int nc_put_varm_float ( int ncid , int varid , const size_t * startp , c
 **Call shape [`nc_put_varm_float`](../document.lm2#L72656):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_varm_float(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
+document.netcdf\netcdf\nc_put_varm_float(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
 ```
 
 **C implementation:** [dvarput.c:1310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1310)
@@ -15811,7 +15811,7 @@ EXTERNL int nc_put_varm_int ( int ncid , int varid , const size_t * startp , con
 **Call shape [`nc_put_varm_int`](../document.lm2#L72727):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_varm_int(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
+document.netcdf\netcdf\nc_put_varm_int(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
 ```
 
 **C implementation:** [dvarput.c:1290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1290)
@@ -15847,7 +15847,7 @@ EXTERNL int nc_put_varm_long ( int ncid , int varid , const size_t * startp , co
 **Call shape [`nc_put_varm_long`](../document.lm2#L72955):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_varm_long(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
+document.netcdf\netcdf\nc_put_varm_long(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
 ```
 
 **C implementation:** [dvarput.c:1300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1300)
@@ -15883,7 +15883,7 @@ EXTERNL int nc_put_varm_longlong ( int ncid , int varid , const size_t * startp 
 **Call shape [`nc_put_varm_longlong`](../document.lm2#L72861):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_varm_longlong(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
+document.netcdf\netcdf\nc_put_varm_longlong(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
 ```
 
 **C implementation:** [dvarput.c:1360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1360)
@@ -15919,7 +15919,7 @@ EXTERNL int nc_put_varm_schar ( int ncid , int varid , const size_t * startp , c
 **Call shape [`nc_put_varm_schar`](../document.lm2#L73026):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_varm_schar(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
+document.netcdf\netcdf\nc_put_varm_schar(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
 ```
 
 **C implementation:** [dvarput.c:1260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1260)
@@ -15955,7 +15955,7 @@ EXTERNL int nc_put_varm_short ( int ncid , int varid , const size_t * startp , c
 **Call shape [`nc_put_varm_short`](../document.lm2#L73451):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_varm_short(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
+document.netcdf\netcdf\nc_put_varm_short(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
 ```
 
 **C implementation:** [dvarput.c:1280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1280)
@@ -15991,7 +15991,7 @@ EXTERNL int nc_put_varm_string ( int ncid , int varid , const size_t * startp , 
 **Call shape [`nc_put_varm_string`](../document.lm2#L72440):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_varm_string(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
+document.netcdf\netcdf\nc_put_varm_string(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
 ```
 
 **C implementation:** [dvarput.c:1380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1380)
@@ -16029,7 +16029,7 @@ EXTERNL int nc_put_varm_text ( int ncid , int varid , const size_t * startp , co
 **Call shape [`nc_put_varm_text`](../document.lm2#L72979):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_varm_text(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
+document.netcdf\netcdf\nc_put_varm_text(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
 ```
 
 **C implementation:** [dvarput.c:1251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1251)
@@ -16065,7 +16065,7 @@ EXTERNL int nc_put_varm_ubyte ( int ncid , int varid , const size_t * startp , c
 **Call shape [`nc_put_varm_ubyte`](../document.lm2#L73050):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_varm_ubyte(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
+document.netcdf\netcdf\nc_put_varm_ubyte(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
 ```
 
 **C implementation:** [dvarput.c:1330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1330)
@@ -16101,7 +16101,7 @@ EXTERNL int nc_put_varm_uchar ( int ncid , int varid , const size_t * startp , c
 **Call shape [`nc_put_varm_uchar`](../document.lm2#L73066):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_varm_uchar(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
+document.netcdf\netcdf\nc_put_varm_uchar(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
 ```
 
 **C implementation:** [dvarput.c:1270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1270)
@@ -16137,7 +16137,7 @@ EXTERNL int nc_put_varm_uint ( int ncid , int varid , const size_t * startp , co
 **Call shape [`nc_put_varm_uint`](../document.lm2#L72609):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_varm_uint(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
+document.netcdf\netcdf\nc_put_varm_uint(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
 ```
 
 **C implementation:** [dvarput.c:1350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1350)
@@ -16173,7 +16173,7 @@ EXTERNL int nc_put_varm_ulonglong ( int ncid , int varid , const size_t * startp
 **Call shape [`nc_put_varm_ulonglong`](../document.lm2#L72814):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_varm_ulonglong(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
+document.netcdf\netcdf\nc_put_varm_ulonglong(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
 ```
 
 **C implementation:** [dvarput.c:1370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1370)
@@ -16209,7 +16209,7 @@ EXTERNL int nc_put_varm_ushort ( int ncid , int varid , const size_t * startp , 
 **Call shape [`nc_put_varm_ushort`](../document.lm2#L72680):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_varm_ushort(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
+document.netcdf\netcdf\nc_put_varm_ushort(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
 ```
 
 **C implementation:** [dvarput.c:1340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1340)
@@ -16246,7 +16246,7 @@ EXTERNL int nc_put_vars ( int ncid , int varid , const size_t * startp , const s
 **Call shape [`nc_put_vars`](../document.lm2#L73428):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_vars(input_ncid input_varid input_startp input_countp input_stridep input_op)
+document.netcdf\netcdf\nc_put_vars(input_ncid input_varid input_startp input_countp input_stridep input_op)
 ```
 
 <a id="worked-capi_cbe044c35f1a5049"></a>
@@ -16256,7 +16256,7 @@ Check whether `nc_put_vars` succeeded.
 
 ```lm2
 int:
-    status := document\netcdf\netcdf\nc_put_vars(ncid varid startp countp stridep op)
+    status := document.netcdf\netcdf\nc_put_vars(ncid varid startp countp stridep op)
     succeeded := status = 0
 ```
 
@@ -16294,7 +16294,7 @@ EXTERNL int nc_put_vars_double ( int ncid , int varid , const size_t * startp , 
 **Call shape [`nc_put_vars_double`](../document.lm2#L73178):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_vars_double(input_ncid input_varid input_startp input_countp input_stridep input_op)
+document.netcdf\netcdf\nc_put_vars_double(input_ncid input_varid input_startp input_countp input_stridep input_op)
 ```
 
 **C implementation:** [dvarput.c:1124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1124)
@@ -16329,7 +16329,7 @@ EXTERNL int nc_put_vars_float ( int ncid , int varid , const size_t * startp , c
 **Call shape [`nc_put_vars_float`](../document.lm2#L73199):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_vars_float(input_ncid input_varid input_startp input_countp input_stridep input_op)
+document.netcdf\netcdf\nc_put_vars_float(input_ncid input_varid input_startp input_countp input_stridep input_op)
 ```
 
 **C implementation:** [dvarput.c:1114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1114)
@@ -16364,7 +16364,7 @@ EXTERNL int nc_put_vars_int ( int ncid , int varid , const size_t * startp , con
 **Call shape [`nc_put_vars_int`](../document.lm2#L73220):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_vars_int(input_ncid input_varid input_startp input_countp input_stridep input_op)
+document.netcdf\netcdf\nc_put_vars_int(input_ncid input_varid input_startp input_countp input_stridep input_op)
 ```
 
 **C implementation:** [dvarput.c:1094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1094)
@@ -16399,7 +16399,7 @@ EXTERNL int nc_put_vars_long ( int ncid , int varid , const size_t * startp , co
 **Call shape [`nc_put_vars_long`](../document.lm2#L73241):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_vars_long(input_ncid input_varid input_startp input_countp input_stridep input_op)
+document.netcdf\netcdf\nc_put_vars_long(input_ncid input_varid input_startp input_countp input_stridep input_op)
 ```
 
 **C implementation:** [dvarput.c:1104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1104)
@@ -16434,7 +16434,7 @@ EXTERNL int nc_put_vars_longlong ( int ncid , int varid , const size_t * startp 
 **Call shape [`nc_put_vars_longlong`](../document.lm2#L73262):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_vars_longlong(input_ncid input_varid input_startp input_countp input_stridep input_op)
+document.netcdf\netcdf\nc_put_vars_longlong(input_ncid input_varid input_startp input_countp input_stridep input_op)
 ```
 
 **C implementation:** [dvarput.c:1164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1164)
@@ -16469,7 +16469,7 @@ EXTERNL int nc_put_vars_schar ( int ncid , int varid , const size_t * startp , c
 **Call shape [`nc_put_vars_schar`](../document.lm2#L73283):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_vars_schar(input_ncid input_varid input_startp input_countp input_stridep input_op)
+document.netcdf\netcdf\nc_put_vars_schar(input_ncid input_varid input_startp input_countp input_stridep input_op)
 ```
 
 **C implementation:** [dvarput.c:1065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1065)
@@ -16504,7 +16504,7 @@ EXTERNL int nc_put_vars_short ( int ncid , int varid , const size_t * startp , c
 **Call shape [`nc_put_vars_short`](../document.lm2#L73304):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_vars_short(input_ncid input_varid input_startp input_countp input_stridep input_op)
+document.netcdf\netcdf\nc_put_vars_short(input_ncid input_varid input_startp input_countp input_stridep input_op)
 ```
 
 **C implementation:** [dvarput.c:1084](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1084)
@@ -16539,7 +16539,7 @@ EXTERNL int nc_put_vars_string ( int ncid , int varid , const size_t * startp , 
 **Call shape [`nc_put_vars_string`](../document.lm2#L73157):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_vars_string(input_ncid input_varid input_startp input_countp input_stridep input_op)
+document.netcdf\netcdf\nc_put_vars_string(input_ncid input_varid input_startp input_countp input_stridep input_op)
 ```
 
 **C implementation:** [dvarput.c:1184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1184)
@@ -16576,7 +16576,7 @@ EXTERNL int nc_put_vars_text ( int ncid , int varid , const size_t * startp , co
 **Call shape [`nc_put_vars_text`](../document.lm2#L73136):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_vars_text(input_ncid input_varid input_startp input_countp input_stridep input_op)
+document.netcdf\netcdf\nc_put_vars_text(input_ncid input_varid input_startp input_countp input_stridep input_op)
 ```
 
 **C implementation:** [dvarput.c:1056](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1056)
@@ -16611,7 +16611,7 @@ EXTERNL int nc_put_vars_ubyte ( int ncid , int varid , const size_t * startp , c
 **Call shape [`nc_put_vars_ubyte`](../document.lm2#L73326):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_vars_ubyte(input_ncid input_varid input_startp input_countp input_stridep input_op)
+document.netcdf\netcdf\nc_put_vars_ubyte(input_ncid input_varid input_startp input_countp input_stridep input_op)
 ```
 
 **C implementation:** [dvarput.c:1134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1134)
@@ -16646,7 +16646,7 @@ EXTERNL int nc_put_vars_uchar ( int ncid , int varid , const size_t * startp , c
 **Call shape [`nc_put_vars_uchar`](../document.lm2#L73340):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_vars_uchar(input_ncid input_varid input_startp input_countp input_stridep input_op)
+document.netcdf\netcdf\nc_put_vars_uchar(input_ncid input_varid input_startp input_countp input_stridep input_op)
 ```
 
 **C implementation:** [dvarput.c:1074](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1074)
@@ -16681,7 +16681,7 @@ EXTERNL int nc_put_vars_uint ( int ncid , int varid , const size_t * startp , co
 **Call shape [`nc_put_vars_uint`](../document.lm2#L73362):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_vars_uint(input_ncid input_varid input_startp input_countp input_stridep input_op)
+document.netcdf\netcdf\nc_put_vars_uint(input_ncid input_varid input_startp input_countp input_stridep input_op)
 ```
 
 **C implementation:** [dvarput.c:1154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1154)
@@ -16716,7 +16716,7 @@ EXTERNL int nc_put_vars_ulonglong ( int ncid , int varid , const size_t * startp
 **Call shape [`nc_put_vars_ulonglong`](../document.lm2#L73384):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_vars_ulonglong(input_ncid input_varid input_startp input_countp input_stridep input_op)
+document.netcdf\netcdf\nc_put_vars_ulonglong(input_ncid input_varid input_startp input_countp input_stridep input_op)
 ```
 
 **C implementation:** [dvarput.c:1174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1174)
@@ -16751,7 +16751,7 @@ EXTERNL int nc_put_vars_ushort ( int ncid , int varid , const size_t * startp , 
 **Call shape [`nc_put_vars_ushort`](../document.lm2#L73406):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_vars_ushort(input_ncid input_varid input_startp input_countp input_stridep input_op)
+document.netcdf\netcdf\nc_put_vars_ushort(input_ncid input_varid input_startp input_countp input_stridep input_op)
 ```
 
 **C implementation:** [dvarput.c:1144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=en#line-1144)
@@ -16792,7 +16792,7 @@ EXTERNL int nc_put_vlen_element ( int ncid , int typeid1 , void * vlen_element ,
 **Call shape [`nc_put_vlen_element`](../document.lm2#L74896):**
 
 ```lm2
-document\netcdf\netcdf\nc_put_vlen_element(input_ncid input_typeid1 input_vlen_element input_len input_data)
+document.netcdf\netcdf\nc_put_vlen_element(input_ncid input_typeid1 input_vlen_element input_len input_data)
 ```
 
 <a id="worked-capi_d846a8435725ec33"></a>
@@ -16802,7 +16802,7 @@ Check whether `nc_put_vlen_element` succeeded.
 
 ```lm2
 int:
-    status := document\netcdf\netcdf\nc_put_vlen_element(ncid typeid1 vlen_element len data)
+    status := document.netcdf\netcdf\nc_put_vlen_element(ncid typeid1 vlen_element len data)
     succeeded := status = 0
 ```
 
@@ -16838,7 +16838,7 @@ NULL if no entry of the form key=value exists
 **Call shape [`nc_rc_get`](../document.lm2#L69633):**
 
 ```lm2
-document\netcdf\netcdf\nc_rc_get(input_key)
+document.netcdf\netcdf\nc_rc_get(input_key)
 ```
 
 <a id="worked-capi_d543c83e660c4612"></a>
@@ -16847,7 +16847,7 @@ document\netcdf\netcdf\nc_rc_get(input_key)
 Save the address returned by `nc_rc_get` and check it before accessing the data.
 
 ```lm2
-address :@char document\netcdf\netcdf\nc_rc_get(key)
+address :@char document.netcdf\netcdf\nc_rc_get(key)
 hasAddress :int (address != 0)
 ```
 
@@ -16895,7 +16895,7 @@ NC_EINVAL if fail
 **Call shape [`nc_rc_set`](../document.lm2#L69645):**
 
 ```lm2
-document\netcdf\netcdf\nc_rc_set(input_key input_value)
+document.netcdf\netcdf\nc_rc_set(input_key input_value)
 ```
 
 <details>
@@ -16938,7 +16938,7 @@ EXTERNL int nc_reclaim_data ( int ncid , nc_type xtypeid , void * memory , size_
 **Call shape [`nc_reclaim_data`](../document.lm2#L76300):**
 
 ```lm2
-document\netcdf\netcdf\nc_reclaim_data(input_ncid input_xtypeid input_memory input_nelems)
+document.netcdf\netcdf\nc_reclaim_data(input_ncid input_xtypeid input_memory input_nelems)
 ```
 
 <details>
@@ -16986,7 +16986,7 @@ EXTERNL int nc_reclaim_data_all ( int ncid , nc_type xtypeid , void * memory , s
 **Call shape [`nc_reclaim_data_all`](../document.lm2#L76309):**
 
 ```lm2
-document\netcdf\netcdf\nc_reclaim_data_all(input_ncid input_xtypeid input_memory input_nelems)
+document.netcdf\netcdf\nc_reclaim_data_all(input_ncid input_xtypeid input_memory input_nelems)
 ```
 
 **C implementation:** [dinstance.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdinstance.c&lang=en#line-146)
@@ -17045,7 +17045,7 @@ named foo.nc and put it into define mode:
 **Call shape [`nc_redef`](../document.lm2#L69780):**
 
 ```lm2
-document\netcdf\netcdf\nc_redef(input_ncid)
+document.netcdf\netcdf\nc_redef(input_ncid)
 ```
 
 **C implementation:** [dfile.c:993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-993)
@@ -17110,7 +17110,7 @@ EXTERNL int nc_rename_att ( int ncid , int varid , const char * name , const cha
 **Call shape [`nc_rename_att`](../document.lm2#L71118):**
 
 ```lm2
-document\netcdf\netcdf\nc_rename_att(input_ncid input_varid input_name input_newname)
+document.netcdf\netcdf\nc_rename_att(input_ncid input_varid input_name input_newname)
 ```
 
 <details>
@@ -17183,7 +17183,7 @@ than old.
 **Call shape [`nc_rename_dim`](../document.lm2#L70997):**
 
 ```lm2
-document\netcdf\netcdf\nc_rename_dim(input_ncid input_dimid input_name)
+document.netcdf\netcdf\nc_rename_dim(input_ncid input_dimid input_name)
 ```
 
 <details>
@@ -17244,7 +17244,7 @@ EXTERNL int nc_rename_grp ( int grpid , const char * name )
 **Call shape [`nc_rename_grp`](../document.lm2#L70606):**
 
 ```lm2
-document\netcdf\netcdf\nc_rename_grp(input_grpid input_name)
+document.netcdf\netcdf\nc_rename_grp(input_grpid input_name)
 ```
 
 **C implementation:** [dgroup.c:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-317)
@@ -17306,7 +17306,7 @@ EXTERNL int nc_rename_var ( int ncid , int varid , const char * name )
 **Call shape [`nc_rename_var`](../document.lm2#L71057):**
 
 ```lm2
-document\netcdf\netcdf\nc_rename_var(input_ncid input_varid input_name)
+document.netcdf\netcdf\nc_rename_var(input_ncid input_varid input_name)
 ```
 
 <a id="worked-capi_8ed84bddddd0cca2"></a>
@@ -17316,7 +17316,7 @@ Check whether `nc_rename_var` succeeded.
 
 ```lm2
 int:
-    status := document\netcdf\netcdf\nc_rename_var(ncid varid name)
+    status := document.netcdf\netcdf\nc_rename_var(ncid varid name)
     succeeded := status = 0
 ```
 
@@ -17375,7 +17375,7 @@ EXTERNL int nc_set_alignment ( int threshold , int alignment )
 **Call shape [`nc_set_alignment`](../document.lm2#L70028):**
 
 ```lm2
-document\netcdf\netcdf\nc_set_alignment(input_threshold input_alignment)
+document.netcdf\netcdf\nc_set_alignment(input_threshold input_alignment)
 ```
 
 <details>
@@ -17451,7 +17451,7 @@ EXTERNL int nc_set_base_pe ( int ncid , int pe )
 **Call shape [`nc_set_base_pe`](../document.lm2#L69861):**
 
 ```lm2
-document\netcdf\netcdf\nc_set_base_pe(input_ncid input_pe)
+document.netcdf\netcdf\nc_set_base_pe(input_ncid input_pe)
 ```
 
 <details>
@@ -17495,7 +17495,7 @@ EXTERNL int nc_set_chunk_cache ( size_t size , size_t nelems , float preemption 
 **Call shape [`nc_set_chunk_cache`](../document.lm2#L77497):**
 
 ```lm2
-document\netcdf\netcdf\nc_set_chunk_cache(input_size input_nelems input_preemption)
+document.netcdf\netcdf\nc_set_chunk_cache(input_size input_nelems input_preemption)
 ```
 
 <details>
@@ -17552,7 +17552,7 @@ EXTERNL int nc_set_default_format ( int format , int * old_formatp )
 **Call shape [`nc_set_default_format`](../document.lm2#L76661):**
 
 ```lm2
-document\netcdf\netcdf\nc_set_default_format(input_format input_old_formatp)
+document.netcdf\netcdf\nc_set_default_format(input_format input_old_formatp)
 ```
 
 **C implementation — source variants:** [nc.c:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fnc.c&lang=en#line-120) · [nc3internal.c:1124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibsrc%2Fnc3internal.c&lang=en#line-1124)
@@ -17618,7 +17618,7 @@ writes of a netCDF dataset named foo.nc:
 **Call shape [`nc_set_fill`](../document.lm2#L75071):**
 
 ```lm2
-document\netcdf\netcdf\nc_set_fill(input_ncid input_fillmode input_old_modep)
+document.netcdf\netcdf\nc_set_fill(input_ncid input_fillmode input_old_modep)
 ```
 
 **C implementation:** [dfile.c:1504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1504)
@@ -17650,7 +17650,7 @@ EXTERNL int nc_set_log_level ( int new_level )
 **Call shape [`nc_set_log_level`](../document.lm2#L70016):**
 
 ```lm2
-document\netcdf\netcdf\nc_set_log_level(input_new_level)
+document.netcdf\netcdf\nc_set_log_level(input_new_level)
 ```
 
 <details>
@@ -17694,7 +17694,7 @@ EXTERNL int nc_set_meta_block_size ( size_t size )
 **Call shape [`nc_set_meta_block_size`](../document.lm2#L77751):**
 
 ```lm2
-document\netcdf\netcdf\nc_set_meta_block_size(input_size)
+document.netcdf\netcdf\nc_set_meta_block_size(input_size)
 ```
 
 <a id="worked-capi_9d464f50b7e6f1ea"></a>
@@ -17704,7 +17704,7 @@ Check whether `nc_set_meta_block_size` succeeded.
 
 ```lm2
 int:
-    status := document\netcdf\netcdf\nc_set_meta_block_size(size)
+    status := document.netcdf\netcdf\nc_set_meta_block_size(size)
     succeeded := status = 0
 ```
 
@@ -17807,7 +17807,7 @@ netcdf-4 file.
 **Call shape [`nc_set_var_chunk_cache`](../document.lm2#L75652):**
 
 ```lm2
-document\netcdf\netcdf\nc_set_var_chunk_cache(input_ncid input_varid input_size input_nelems input_preemption)
+document.netcdf\netcdf\nc_set_var_chunk_cache(input_ncid input_varid input_size input_nelems input_preemption)
 ```
 
 <details>
@@ -17862,7 +17862,7 @@ EXTERNL int nc_show_metadata ( int ncid )
 **Call shape [`nc_show_metadata`](../document.lm2#L69787):**
 
 ```lm2
-document\netcdf\netcdf\nc_show_metadata(input_ncid)
+document.netcdf\netcdf\nc_show_metadata(input_ncid)
 ```
 
 **C implementation:** [dgroup.c:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-333)
@@ -17911,7 +17911,7 @@ error status returned from any netCDF function call and then exit:
 **Call shape [`nc_strerror`](../document.lm2#L69729):**
 
 ```lm2
-document\netcdf\netcdf\nc_strerror(input_ncerr)
+document.netcdf\netcdf\nc_strerror(input_ncerr)
 ```
 
 <details>
@@ -17953,7 +17953,7 @@ EXTERNL int nc_sync ( int ncid )
 **Call shape [`nc_sync`](../document.lm2#L69793):**
 
 ```lm2
-document\netcdf\netcdf\nc_sync(input_ncid)
+document.netcdf\netcdf\nc_sync(input_ncid)
 ```
 
 **C implementation:** [dfile.c:1225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1225)
@@ -18030,7 +18030,7 @@ filtered variable to independent access.
 **Call shape [`nc_var_par_access`](../document.lm2#L69958):**
 
 ```lm2
-document\netcdf\netcdf\nc_var_par_access(input_ncid input_varid input_par_access)
+document.netcdf\netcdf\nc_var_par_access(input_ncid input_varid input_par_access)
 ```
 
 <details>
@@ -18070,7 +18070,7 @@ EXTERNL int ncabort ( int ncid )
 **Call shape [`ncabort`](../document.lm2#L69799):**
 
 ```lm2
-document\netcdf\netcdf\ncabort(input_ncid)
+document.netcdf\netcdf\ncabort(input_ncid)
 ```
 
 <a id="worked-capi_b335966267a3c2e3"></a>
@@ -18079,7 +18079,7 @@ document\netcdf\netcdf\ncabort(input_ncid)
 Check whether `ncabort` succeeded.
 
 ```lm2
-int: status := document\netcdf\netcdf\ncabort(ncid), succeeded := status = 0
+int: status := document.netcdf\netcdf\ncabort(ncid), succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -18115,7 +18115,7 @@ EXTERNL int ncattcopy ( int ncid_in , int varid_in , const char * name , int nci
 **Call shape [`ncattcopy`](../document.lm2#L71155):**
 
 ```lm2
-document\netcdf\netcdf\ncattcopy(input_ncid_in input_varid_in input_name input_ncid_out input_varid_out)
+document.netcdf\netcdf\ncattcopy(input_ncid_in input_varid_in input_name input_ncid_out input_varid_out)
 ```
 
 **C implementation:** [dv2i.c:1511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-1511)
@@ -18147,7 +18147,7 @@ EXTERNL int ncattdel ( int ncid , int varid , const char * name )
 **Call shape [`ncattdel`](../document.lm2#L71065):**
 
 ```lm2
-document\netcdf\netcdf\ncattdel(input_ncid input_varid input_name)
+document.netcdf\netcdf\ncattdel(input_ncid input_varid input_name)
 ```
 
 **C implementation:** [dv2i.c:1604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-1604)
@@ -18180,7 +18180,7 @@ EXTERNL int ncattget ( int ncid , int varid , const char * name , void * ip )
 **Call shape [`ncattget`](../document.lm2#L71519):**
 
 ```lm2
-document\netcdf\netcdf\ncattget(input_ncid input_varid input_name input_ip)
+document.netcdf\netcdf\ncattget(input_ncid input_varid input_name input_ip)
 ```
 
 **C implementation:** [dv2i.c:1479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-1479)
@@ -18215,7 +18215,7 @@ artifact of a by-gone era of C programming, isn't it?)
 **Call shape [`ncattinq`](../document.lm2#L71687):**
 
 ```lm2
-document\netcdf\netcdf\ncattinq(input_ncid input_varid input_name input_xtypep input_lenp)
+document.netcdf\netcdf\ncattinq(input_ncid input_varid input_name input_xtypep input_lenp)
 ```
 
 **C implementation:** [dv2i.c:1440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-1440)
@@ -18248,7 +18248,7 @@ EXTERNL int ncattname ( int ncid , int varid , int attnum , char * name )
 **Call shape [`ncattname`](../document.lm2#L74813):**
 
 ```lm2
-document\netcdf\netcdf\ncattname(input_ncid input_varid input_attnum input_name)
+document.netcdf\netcdf\ncattname(input_ncid input_varid input_attnum input_name)
 ```
 
 **C implementation:** [dv2i.c:1543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-1543)
@@ -18283,7 +18283,7 @@ EXTERNL int ncattput ( int ncid , int varid , const char * name , nc_type xtype 
 **Call shape [`ncattput`](../document.lm2#L71175):**
 
 ```lm2
-document\netcdf\netcdf\ncattput(input_ncid input_varid input_name input_xtype input_len input_op)
+document.netcdf\netcdf\ncattput(input_ncid input_varid input_name input_xtype input_len input_op)
 ```
 
 **C implementation:** [dv2i.c:1405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-1405)
@@ -18316,7 +18316,7 @@ EXTERNL int ncattrename ( int ncid , int varid , const char * name , const char 
 **Call shape [`ncattrename`](../document.lm2#L71127):**
 
 ```lm2
-document\netcdf\netcdf\ncattrename(input_ncid input_varid input_name input_newname)
+document.netcdf\netcdf\ncattrename(input_ncid input_varid input_name input_newname)
 ```
 
 **C implementation:** [dv2i.c:1574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-1574)
@@ -18346,7 +18346,7 @@ EXTERNL int ncaux_abort_compound ( void * tag )
 **Call shape [`ncaux_abort_compound`](../document.lm2#L77578):**
 
 ```lm2
-document\netcdf\netcdf\ncaux_abort_compound(input_tag)
+document.netcdf\netcdf\ncaux_abort_compound(input_tag)
 ```
 
 **C implementation:** [daux.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-104)
@@ -18380,7 +18380,7 @@ EXTERNL int ncaux_add_field ( void * tag , const char * name , nc_type field_typ
 **Call shape [`ncaux_add_field`](../document.lm2#L77330):**
 
 ```lm2
-document\netcdf\netcdf\ncaux_add_field(input_tag input_name input_field_type input_ndims input_dimsizes)
+document.netcdf\netcdf\ncaux_add_field(input_tag input_name input_field_type input_ndims input_dimsizes)
 ```
 
 **C implementation:** [daux.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-126)
@@ -18415,7 +18415,7 @@ EXTERNL int ncaux_begin_compound ( int ncid , const char * name , int alignmode 
 **Call shape [`ncaux_begin_compound`](../document.lm2#L70656):**
 
 ```lm2
-document\netcdf\netcdf\ncaux_begin_compound(input_ncid input_name input_alignmode input_tag)
+document.netcdf\netcdf\ncaux_begin_compound(input_ncid input_name input_alignmode input_tag)
 ```
 
 **C implementation:** [daux.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-72)
@@ -18446,7 +18446,7 @@ EXTERNL int ncaux_class_alignment ( int ncclass , size_t * alignp )
 **Call shape [`ncaux_class_alignment`](../document.lm2#L76987):**
 
 ```lm2
-document\netcdf\netcdf\ncaux_class_alignment(input_ncclass input_alignp)
+document.netcdf\netcdf\ncaux_class_alignment(input_ncclass input_alignp)
 ```
 
 **C implementation:** [daux.c:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-209)
@@ -18536,7 +18536,7 @@ EXTERNL int ncaux_dump_data ( int ncid , nc_type xtypeid , void * memory , size_
 **Call shape [`ncaux_dump_data`](../document.lm2#L76328):**
 
 ```lm2
-document\netcdf\netcdf\ncaux_dump_data(input_ncid input_xtypeid input_memory input_count input_buf)
+document.netcdf\netcdf\ncaux_dump_data(input_ncid input_xtypeid input_memory input_count input_buf)
 ```
 
 **C implementation:** [daux.c:960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-960)
@@ -18567,7 +18567,7 @@ EXTERNL int ncaux_end_compound ( void * tag , nc_type * xtypeid )
 **Call shape [`ncaux_end_compound`](../document.lm2#L77342):**
 
 ```lm2
-document\netcdf\netcdf\ncaux_end_compound(input_tag input_xtypeid)
+document.netcdf\netcdf\ncaux_end_compound(input_tag input_xtypeid)
 ```
 
 **C implementation:** [daux.c:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-166)
@@ -18598,7 +18598,7 @@ EXTERNL void ncaux_h5filterspec_fix8 ( unsigned char * mem , int decode )
 **Call shape [`ncaux_h5filterspec_fix8`](../document.lm2#L77417):**
 
 ```lm2
-document\netcdf\netcdf\ncaux_h5filterspec_fix8(input_mem input_decode)
+document.netcdf\netcdf\ncaux_h5filterspec_fix8(input_mem input_decode)
 ```
 
 <details>
@@ -18635,7 +18635,7 @@ EXTERNL void ncaux_h5filterspec_free ( struct NC_H5_Filterspec * f )
 **Call shape [`ncaux_h5filterspec_free`](../document.lm2#L77739):**
 
 ```lm2
-document\netcdf\netcdf\ncaux_h5filterspec_free(input_f)
+document.netcdf\netcdf\ncaux_h5filterspec_free(input_f)
 ```
 
 **C implementation:** [daux.c:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-643)
@@ -18671,7 +18671,7 @@ NC_EINVAL otherwise
 **Call shape [`ncaux_h5filterspec_parse`](../document.lm2#L70564):**
 
 ```lm2
-document\netcdf\netcdf\ncaux_h5filterspec_parse(input_txt input_idp input_nparamsp input_paramsp)
+document.netcdf\netcdf\ncaux_h5filterspec_parse(input_txt input_idp input_nparamsp input_paramsp)
 ```
 
 **C implementation:** [daux.c:435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-435)
@@ -18706,7 +18706,7 @@ NC_EINVAL otherwise
 **Call shape [`ncaux_h5filterspec_parse_parameter`](../document.lm2#L70543):**
 
 ```lm2
-document\netcdf\netcdf\ncaux_h5filterspec_parse_parameter(input_txt input_nuiparamsp input_uiparams)
+document.netcdf\netcdf\ncaux_h5filterspec_parse_parameter(input_txt input_nuiparamsp input_uiparams)
 ```
 
 **C implementation:** [daux.c:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-518)
@@ -18739,7 +18739,7 @@ EXTERNL int ncaux_h5filterspec_parselist ( const char * txt0 , int * formatp , s
 **Call shape [`ncaux_h5filterspec_parselist`](../document.lm2#L70498):**
 
 ```lm2
-document\netcdf\netcdf\ncaux_h5filterspec_parselist(input_txt0 input_formatp input_nspecsp input_vectorp)
+document.netcdf\netcdf\ncaux_h5filterspec_parselist(input_txt0 input_formatp input_nspecsp input_vectorp)
 ```
 
 **C implementation:** [daux.c:564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-564)
@@ -18775,7 +18775,7 @@ EXTERNL int ncaux_inq_any_type ( int ncid , nc_type typeid , char * name , size_
 **Call shape [`ncaux_inq_any_type`](../document.lm2#L76479):**
 
 ```lm2
-document\netcdf\netcdf\ncaux_inq_any_type(input_ncid input_typeid input_name input_size input_basetypep input_nfieldsp input_classp)
+document.netcdf\netcdf\ncaux_inq_any_type(input_ncid input_typeid input_name input_size input_basetypep input_nfieldsp input_classp)
 ```
 
 **C implementation:** [daux.c:927](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-927)
@@ -18808,7 +18808,7 @@ EXTERNL int ncaux_parse_provenance ( const char * ncprop , char * * * pairsp )
 **Call shape [`ncaux_parse_provenance`](../document.lm2#L70512):**
 
 ```lm2
-document\netcdf\netcdf\ncaux_parse_provenance(input_ncprop input_pairsp)
+document.netcdf\netcdf\ncaux_parse_provenance(input_ncprop input_pairsp)
 ```
 
 <a id="worked-capi_efdddc69cc41b8fd"></a>
@@ -18818,7 +18818,7 @@ Compare the result of `ncaux_parse_provenance` with a reference value `expected`
 
 ```lm2
 int:
-    observed := document\netcdf\netcdf\ncaux_parse_provenance(ncprop pairsp)
+    observed := document.netcdf\netcdf\ncaux_parse_provenance(ncprop pairsp)
     matches := observed = expected
 ```
 
@@ -18865,7 +18865,7 @@ Author: Dennis Heimbigner
 **Call shape [`ncaux_plugin_path_append`](../document.lm2#L77392):**
 
 ```lm2
-document\netcdf\netcdf\ncaux_plugin_path_append(input_dirs input_dir)
+document.netcdf\netcdf\ncaux_plugin_path_append(input_dirs input_dir)
 ```
 
 **C implementation:** [daux.c:1141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-1141)
@@ -18900,7 +18900,7 @@ Author: Dennis Heimbigner
 **Call shape [`ncaux_plugin_path_clear`](../document.lm2#L77720):**
 
 ```lm2
-document\netcdf\netcdf\ncaux_plugin_path_clear(input_dirs)
+document.netcdf\netcdf\ncaux_plugin_path_clear(input_dirs)
 ```
 
 **C implementation:** [daux.c:1097](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-1097)
@@ -18936,7 +18936,7 @@ Author: Dennis Heimbigner
 **Call shape [`ncaux_plugin_path_parse`](../document.lm2#L70045):**
 
 ```lm2
-document\netcdf\netcdf\ncaux_plugin_path_parse(input_pathlist input_sep input_dirs)
+document.netcdf\netcdf\ncaux_plugin_path_parse(input_pathlist input_sep input_dirs)
 ```
 
 **C implementation:** [daux.c:1045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-1045)
@@ -18978,7 +18978,7 @@ Author: Dennis Heimbigner
 **Call shape [`ncaux_plugin_path_parsen`](../document.lm2#L77438):**
 
 ```lm2
-document\netcdf\netcdf\ncaux_plugin_path_parsen(input_pathlen input_pathlist input_sep input_dirs)
+document.netcdf\netcdf\ncaux_plugin_path_parsen(input_pathlen input_pathlist input_sep input_dirs)
 ```
 
 <details>
@@ -19032,7 +19032,7 @@ Author: Dennis Heimbigner
 **Call shape [`ncaux_plugin_path_prepend`](../document.lm2#L77402):**
 
 ```lm2
-document\netcdf\netcdf\ncaux_plugin_path_prepend(input_dirs input_dir)
+document.netcdf\netcdf\ncaux_plugin_path_prepend(input_dirs input_dir)
 ```
 
 **C implementation:** [daux.c:1171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-1171)
@@ -19067,7 +19067,7 @@ Author: Dennis Heimbigner
 **Call shape [`ncaux_plugin_path_reclaim`](../document.lm2#L77729):**
 
 ```lm2
-document\netcdf\netcdf\ncaux_plugin_path_reclaim(input_dirs)
+document.netcdf\netcdf\ncaux_plugin_path_reclaim(input_dirs)
 ```
 
 **C implementation:** [daux.c:1120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-1120)
@@ -19100,7 +19100,7 @@ EXTERNL int ncaux_plugin_path_stringget ( int pathlen , char * path )
 **Call shape [`ncaux_plugin_path_stringget`](../document.lm2#L76634):**
 
 ```lm2
-document\netcdf\netcdf\ncaux_plugin_path_stringget(input_pathlen input_path)
+document.netcdf\netcdf\ncaux_plugin_path_stringget(input_pathlen input_path)
 ```
 
 **C implementation:** [daux.c:1234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-1234)
@@ -19132,7 +19132,7 @@ length of the string encoded plugin path or -1 if failed.
 **Call shape [`ncaux_plugin_path_stringlen`](../document.lm2#L77544):**
 
 ```lm2
-document\netcdf\netcdf\ncaux_plugin_path_stringlen()
+document.netcdf\netcdf\ncaux_plugin_path_stringlen()
 ```
 
 <a id="worked-capi_0a93cb48c4b246cc"></a>
@@ -19142,7 +19142,7 @@ Compare the result of `ncaux_plugin_path_stringlen` with a reference value `expe
 
 ```lm2
 int:
-    observed := document\netcdf\netcdf\ncaux_plugin_path_stringlen()
+    observed := document.netcdf\netcdf\ncaux_plugin_path_stringlen()
     matches := observed = expected
 ```
 
@@ -19178,7 +19178,7 @@ EXTERNL int ncaux_plugin_path_stringset ( int pathlen , const char * path )
 **Call shape [`ncaux_plugin_path_stringset`](../document.lm2#L70639):**
 
 ```lm2
-document\netcdf\netcdf\ncaux_plugin_path_stringset(input_pathlen input_path)
+document.netcdf\netcdf\ncaux_plugin_path_stringset(input_pathlen input_path)
 ```
 
 **C implementation:** [daux.c:1266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-1266)
@@ -19220,7 +19220,7 @@ Author: Dennis Heimbigner
 **Call shape [`ncaux_plugin_path_tostring`](../document.lm2#L77362):**
 
 ```lm2
-document\netcdf\netcdf\ncaux_plugin_path_tostring(input_dirs input_sep input_catp)
+document.netcdf\netcdf\ncaux_plugin_path_tostring(input_dirs input_sep input_catp)
 ```
 
 <details>
@@ -19265,7 +19265,7 @@ EXTERNL int ncaux_readfile ( const char * filename , size_t * sizep , void * * c
 **Call shape [`ncaux_readfile`](../document.lm2#L70527):**
 
 ```lm2
-document\netcdf\netcdf\ncaux_readfile(input_filename input_sizep input_content)
+document.netcdf\netcdf\ncaux_readfile(input_filename input_sizep input_content)
 ```
 
 **C implementation:** [daux.c:866](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-866)
@@ -19300,7 +19300,7 @@ EXTERNL int ncaux_reclaim_data ( int ncid , int xtype , void * memory , size_t c
 **Call shape [`ncaux_reclaim_data`](../document.lm2#L74847):**
 
 ```lm2
-document\netcdf\netcdf\ncaux_reclaim_data(input_ncid input_xtype input_memory input_count)
+document.netcdf\netcdf\ncaux_reclaim_data(input_ncid input_xtype input_memory input_count)
 ```
 
 <details>
@@ -19363,7 +19363,7 @@ EXTERNL int ncaux_reclaim_data_all ( int ncid , int xtype , void * memory , size
 **Call shape [`ncaux_reclaim_data_all`](../document.lm2#L74857):**
 
 ```lm2
-document\netcdf\netcdf\ncaux_reclaim_data_all(input_ncid input_xtype input_memory input_count)
+document.netcdf\netcdf\ncaux_reclaim_data_all(input_ncid input_xtype input_memory input_count)
 ```
 
 **C implementation:** [daux.c:918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-918)
@@ -19397,7 +19397,7 @@ EXTERNL int ncaux_type_alignment ( int xtype , int ncid , size_t * alignp )
 **Call shape [`ncaux_type_alignment`](../document.lm2#L75444):**
 
 ```lm2
-document\netcdf\netcdf\ncaux_type_alignment(input_xtype input_ncid input_alignp)
+document.netcdf\netcdf\ncaux_type_alignment(input_xtype input_ncid input_alignp)
 ```
 
 **C implementation:** [daux.c:938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-938)
@@ -19429,7 +19429,7 @@ EXTERNL int ncaux_writefile ( const char * filename , size_t size , void * conte
 **Call shape [`ncaux_writefile`](../document.lm2#L70578):**
 
 ```lm2
-document\netcdf\netcdf\ncaux_writefile(input_filename input_size input_content)
+document.netcdf\netcdf\ncaux_writefile(input_filename input_size input_content)
 ```
 
 **C implementation:** [daux.c:880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-880)
@@ -19459,7 +19459,7 @@ EXTERNL int ncclose ( int ncid )
 **Call shape [`ncclose`](../document.lm2#L69805):**
 
 ```lm2
-document\netcdf\netcdf\ncclose(input_ncid)
+document.netcdf\netcdf\ncclose(input_ncid)
 ```
 
 **C implementation:** [dv2i.c:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-606)
@@ -19490,7 +19490,7 @@ EXTERNL int nccreate ( const char * path , int cmode )
 **Call shape [`nccreate`](../document.lm2#L70071):**
 
 ```lm2
-document\netcdf\netcdf\nccreate(input_path input_cmode)
+document.netcdf\netcdf\nccreate(input_path input_cmode)
 ```
 
 **C implementation:** [dv2i.c:511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-511)
@@ -19522,7 +19522,7 @@ EXTERNL int ncdimdef ( int ncid , const char * name , long len )
 **Call shape [`ncdimdef`](../document.lm2#L70671):**
 
 ```lm2
-document\netcdf\netcdf\ncdimdef(input_ncid input_name input_len)
+document.netcdf\netcdf\ncdimdef(input_ncid input_name input_len)
 ```
 
 **C implementation:** [dv2i.c:726](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-726)
@@ -19553,7 +19553,7 @@ EXTERNL int ncdimid ( int ncid , const char * name )
 **Call shape [`ncdimid`](../document.lm2#L70618):**
 
 ```lm2
-document\netcdf\netcdf\ncdimid(input_ncid input_name)
+document.netcdf\netcdf\ncdimid(input_ncid input_name)
 ```
 
 **C implementation:** [dv2i.c:761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-761)
@@ -19586,7 +19586,7 @@ EXTERNL int ncdiminq ( int ncid , int dimid , char * name , long * lenp )
 **Call shape [`ncdiminq`](../document.lm2#L74959):**
 
 ```lm2
-document\netcdf\netcdf\ncdiminq(input_ncid input_dimid input_name input_lenp)
+document.netcdf\netcdf\ncdiminq(input_ncid input_dimid input_name input_lenp)
 ```
 
 **C implementation:** [dv2i.c:788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-788)
@@ -19618,7 +19618,7 @@ EXTERNL int ncdimrename ( int ncid , int dimid , const char * name )
 **Call shape [`ncdimrename`](../document.lm2#L71005):**
 
 ```lm2
-document\netcdf\netcdf\ncdimrename(input_ncid input_dimid input_name)
+document.netcdf\netcdf\ncdimrename(input_ncid input_dimid input_name)
 ```
 
 **C implementation:** [dv2i.c:825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-825)
@@ -19648,7 +19648,7 @@ EXTERNL int ncendef ( int ncid )
 **Call shape [`ncendef`](../document.lm2#L69811):**
 
 ```lm2
-document\netcdf\netcdf\ncendef(input_ncid)
+document.netcdf\netcdf\ncendef(input_ncid)
 ```
 
 **C implementation:** [dv2i.c:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-583)
@@ -19682,7 +19682,7 @@ EXTERNL int ncinquire ( int ncid , int * ndimsp , int * nvarsp , int * nattsp , 
 **Call shape [`ncinquire`](../document.lm2#L76941):**
 
 ```lm2
-document\netcdf\netcdf\ncinquire(input_ncid input_ndimsp input_nvarsp input_nattsp input_unlimdimp)
+document.netcdf\netcdf\ncinquire(input_ncid input_ndimsp input_nvarsp input_nattsp input_unlimdimp)
 ```
 
 **C implementation:** [dv2i.c:635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-635)
@@ -19713,7 +19713,7 @@ EXTERNL int ncopen ( const char * path , int mode )
 **Call shape [`ncopen`](../document.lm2#L70083):**
 
 ```lm2
-document\netcdf\netcdf\ncopen(input_path input_mode)
+document.netcdf\netcdf\ncopen(input_path input_mode)
 ```
 
 **C implementation:** [dv2i.c:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-536)
@@ -19747,7 +19747,7 @@ OPTEXPORT int ncproplistadd ( NCproplist * plist , const char * key , uintptr_t 
 **Call shape [`ncproplistadd`](../seq.lm2#L4861):**
 
 ```lm2
-seq\netcdf\ncproplistadd(input_plist input_key input_value)
+seq.netcdf\ncproplistadd(input_plist input_key input_value)
 ```
 
 <details>
@@ -19789,7 +19789,7 @@ OPTEXPORT int ncproplistaddbytes ( NCproplist * plist , const char * key , void 
 **Call shape [`ncproplistaddbytes`](../seq.lm2#L4824):**
 
 ```lm2
-seq\netcdf\ncproplistaddbytes(input_plist input_key input_value input_size)
+seq.netcdf\ncproplistaddbytes(input_plist input_key input_value input_size)
 ```
 
 <details>
@@ -19831,7 +19831,7 @@ OPTEXPORT int ncproplistaddstring ( NCproplist * plist , const char * key , cons
 **Call shape [`ncproplistaddstring`](../seq.lm2#L4806):**
 
 ```lm2
-seq\netcdf\ncproplistaddstring(input_plist input_key input_str)
+seq.netcdf\ncproplistaddstring(input_plist input_key input_str)
 ```
 
 <details>
@@ -19877,7 +19877,7 @@ OPTEXPORT int ncproplistaddx ( NCproplist * plist , const char * key , void * va
 **Call shape [`ncproplistaddx`](../seq.lm2#L4845):**
 
 ```lm2
-seq\netcdf\ncproplistaddx(input_plist input_key input_value input_size input_userdata input_typefcn)
+seq.netcdf\ncproplistaddx(input_plist input_key input_value input_size input_userdata input_typefcn)
 ```
 
 <details>
@@ -19919,7 +19919,7 @@ OPTEXPORT int ncproplistclone ( const NCproplist * src , NCproplist * clone )
 **Call shape [`ncproplistclone`](../seq.lm2#L4892):**
 
 ```lm2
-seq\netcdf\ncproplistclone(input_src input_clone)
+seq.netcdf\ncproplistclone(input_src input_clone)
 ```
 
 <details>
@@ -19958,7 +19958,7 @@ OPTEXPORT int ncproplistfree ( NCproplist * )
 **Call shape [`ncproplistfree`](../seq.lm2#L4935):**
 
 ```lm2
-seq\netcdf\ncproplistfree(input_arg1)
+seq.netcdf\ncproplistfree(input_arg1)
 ```
 
 **C implementation:** [ncproplist.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=en#line-123)
@@ -19995,7 +19995,7 @@ NC_NOERR if key found, NC_ENOOBJECT if key not found; NC_EXXX otherwise
 **Call shape [`ncproplistget`](../seq.lm2#L4879):**
 
 ```lm2
-seq\netcdf\ncproplistget(input_arg1 input_key input_datap input_sizep)
+seq.netcdf\ncproplistget(input_arg1 input_key input_datap input_sizep)
 ```
 
 <details>
@@ -20038,7 +20038,7 @@ OPTEXPORT int ncproplistith ( const NCproplist * , size_t i , char * const * key
 **Call shape [`ncproplistith`](../seq.lm2#L4912):**
 
 ```lm2
-seq\netcdf\ncproplistith(input_arg1 input_i input_keyp input_valuep input_sizep)
+seq.netcdf\ncproplistith(input_arg1 input_i input_keyp input_valuep input_sizep)
 ```
 
 <details>
@@ -20075,7 +20075,7 @@ OPTEXPORT NCproplist * ncproplistnew ( void )
 **Call shape [`ncproplistnew`](../seq.lm2#L4923):**
 
 ```lm2
-seq\netcdf\ncproplistnew()
+seq.netcdf\ncproplistnew()
 ```
 
 <details>
@@ -20114,7 +20114,7 @@ EXTERNL int ncrecget ( int ncid , long recnum , void * * datap )
 **Call shape [`ncrecget`](../document.lm2#L75766):**
 
 ```lm2
-document\netcdf\netcdf\ncrecget(input_ncid input_recnum input_datap)
+document.netcdf\netcdf\ncrecget(input_ncid input_recnum input_datap)
 ```
 
 <a id="worked-capi_8c40be87d49f1d65"></a>
@@ -20123,7 +20123,7 @@ document\netcdf\netcdf\ncrecget(input_ncid input_recnum input_datap)
 Check whether `ncrecget` succeeded.
 
 ```lm2
-int: status := document\netcdf\netcdf\ncrecget(ncid recnum datap), succeeded := status = 0
+int: status := document.netcdf\netcdf\ncrecget(ncid recnum datap), succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -20158,7 +20158,7 @@ EXTERNL int ncrecinq ( int ncid , int * nrecvarsp , int * recvaridsp , long * re
 **Call shape [`ncrecinq`](../document.lm2#L76957):**
 
 ```lm2
-document\netcdf\netcdf\ncrecinq(input_ncid input_nrecvarsp input_recvaridsp input_recsizesp)
+document.netcdf\netcdf\ncrecinq(input_ncid input_nrecvarsp input_recvaridsp input_recsizesp)
 ```
 
 **C implementation:** [dv2i.c:1666](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-1666)
@@ -20190,7 +20190,7 @@ EXTERNL int ncrecput ( int ncid , long recnum , void * const * datap )
 **Call shape [`ncrecput`](../document.lm2#L75781):**
 
 ```lm2
-document\netcdf\netcdf\ncrecput(input_ncid input_recnum input_datap)
+document.netcdf\netcdf\ncrecput(input_ncid input_recnum input_datap)
 ```
 
 <a id="worked-capi_ff7c2f6b919d93f9"></a>
@@ -20199,7 +20199,7 @@ document\netcdf\netcdf\ncrecput(input_ncid input_recnum input_datap)
 Check whether `ncrecput` succeeded.
 
 ```lm2
-int: status := document\netcdf\netcdf\ncrecput(ncid recnum datap), succeeded := status = 0
+int: status := document.netcdf\netcdf\ncrecput(ncid recnum datap), succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -20231,7 +20231,7 @@ EXTERNL int ncredef ( int ncid )
 **Call shape [`ncredef`](../document.lm2#L69817):**
 
 ```lm2
-document\netcdf\netcdf\ncredef(input_ncid)
+document.netcdf\netcdf\ncredef(input_ncid)
 ```
 
 **C implementation:** [dv2i.c:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-560)
@@ -20262,7 +20262,7 @@ EXTERNL int ncsetfill ( int ncid , int fillmode )
 **Call shape [`ncsetfill`](../document.lm2#L69834):**
 
 ```lm2
-document\netcdf\netcdf\ncsetfill(input_ncid input_fillmode)
+document.netcdf\netcdf\ncsetfill(input_ncid input_fillmode)
 ```
 
 **C implementation:** [dv2i.c:1636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-1636)
@@ -20292,7 +20292,7 @@ EXTERNL int ncsync ( int ncid )
 **Call shape [`ncsync`](../document.lm2#L69823):**
 
 ```lm2
-document\netcdf\netcdf\ncsync(input_ncid)
+document.netcdf\netcdf\ncsync(input_ncid)
 ```
 
 **C implementation:** [dv2i.c:677](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-677)
@@ -20324,7 +20324,7 @@ EXTERNL int nctypelen ( nc_type datatype )
 **Call shape [`nctypelen`](../document.lm2#L77509):**
 
 ```lm2
-document\netcdf\netcdf\nctypelen(input_datatype)
+document.netcdf\netcdf\nctypelen(input_datatype)
 ```
 
 <a id="worked-capi_4df8717902fc9622"></a>
@@ -20334,7 +20334,7 @@ Compare the result of `nctypelen` with a reference value `expected` of the same 
 
 ```lm2
 int:
-    observed := document\netcdf\netcdf\nctypelen(datatype)
+    observed := document.netcdf\netcdf\nctypelen(datatype)
     matches := observed = expected
 ```
 
@@ -20379,7 +20379,7 @@ EXTERNL int ncvardef ( int ncid , const char * name , nc_type xtype , int ndims 
 **Call shape [`ncvardef`](../document.lm2#L70690):**
 
 ```lm2
-document\netcdf\netcdf\ncvardef(input_ncid input_name input_xtype input_ndims input_dimidsp)
+document.netcdf\netcdf\ncvardef(input_ncid input_name input_xtype input_ndims input_dimidsp)
 ```
 
 **C implementation:** [dv2i.c:856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-856)
@@ -20413,7 +20413,7 @@ EXTERNL int ncvarget ( int ncid , int varid , const long * startp , const long *
 **Call shape [`ncvarget`](../document.lm2#L72074):**
 
 ```lm2
-document\netcdf\netcdf\ncvarget(input_ncid input_varid input_startp input_countp input_ip)
+document.netcdf\netcdf\ncvarget(input_ncid input_varid input_startp input_countp input_ip)
 ```
 
 **C implementation:** [dv2i.c:1082](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-1082)
@@ -20446,7 +20446,7 @@ EXTERNL int ncvarget1 ( int ncid , int varid , const long * indexp , void * ip )
 **Call shape [`ncvarget1`](../document.lm2#L72106):**
 
 ```lm2
-document\netcdf\netcdf\ncvarget1(input_ncid input_varid input_indexp input_ip)
+document.netcdf\netcdf\ncvarget1(input_ncid input_varid input_indexp input_ip)
 ```
 
 **C implementation:** [dv2i.c:1002](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-1002)
@@ -20482,7 +20482,7 @@ EXTERNL int ncvargetg ( int ncid , int varid , const long * startp , const long 
 **Call shape [`ncvargetg`](../document.lm2#L72004):**
 
 ```lm2
-document\netcdf\netcdf\ncvargetg(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
+document.netcdf\netcdf\ncvargetg(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
 ```
 
 **C implementation:** [dv2i.c:1304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-1304)
@@ -20517,7 +20517,7 @@ EXTERNL int ncvargets ( int ncid , int varid , const long * startp , const long 
 **Call shape [`ncvargets`](../document.lm2#L72040):**
 
 ```lm2
-document\netcdf\netcdf\ncvargets(input_ncid input_varid input_startp input_countp input_stridep input_ip)
+document.netcdf\netcdf\ncvargets(input_ncid input_varid input_startp input_countp input_stridep input_ip)
 ```
 
 **C implementation:** [dv2i.c:1178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-1178)
@@ -20548,7 +20548,7 @@ EXTERNL int ncvarid ( int ncid , const char * name )
 **Call shape [`ncvarid`](../document.lm2#L70625):**
 
 ```lm2
-document\netcdf\netcdf\ncvarid(input_ncid input_name)
+document.netcdf\netcdf\ncvarid(input_ncid input_name)
 ```
 
 **C implementation:** [dv2i.c:887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-887)
@@ -20584,7 +20584,7 @@ EXTERNL int ncvarinq ( int ncid , int varid , char * name , nc_type * xtypep , i
 **Call shape [`ncvarinq`](../document.lm2#L74993):**
 
 ```lm2
-document\netcdf\netcdf\ncvarinq(input_ncid input_varid input_name input_xtypep input_ndimsp input_dimidsp input_nattsp)
+document.netcdf\netcdf\ncvarinq(input_ncid input_varid input_name input_xtypep input_ndimsp input_dimidsp input_nattsp)
 ```
 
 **C implementation:** [dv2i.c:920](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-920)
@@ -20618,7 +20618,7 @@ EXTERNL int ncvarput ( int ncid , int varid , const long * startp , const long *
 **Call shape [`ncvarput`](../document.lm2#L72057):**
 
 ```lm2
-document\netcdf\netcdf\ncvarput(input_ncid input_varid input_startp input_countp input_op)
+document.netcdf\netcdf\ncvarput(input_ncid input_varid input_startp input_countp input_op)
 ```
 
 **C implementation:** [dv2i.c:1040](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-1040)
@@ -20651,7 +20651,7 @@ EXTERNL int ncvarput1 ( int ncid , int varid , const long * indexp , const void 
 **Call shape [`ncvarput1`](../document.lm2#L72090):**
 
 ```lm2
-document\netcdf\netcdf\ncvarput1(input_ncid input_varid input_indexp input_op)
+document.netcdf\netcdf\ncvarput1(input_ncid input_varid input_indexp input_op)
 ```
 
 **C implementation:** [dv2i.c:965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-965)
@@ -20687,7 +20687,7 @@ EXTERNL int ncvarputg ( int ncid , int varid , const long * startp , const long 
 **Call shape [`ncvarputg`](../document.lm2#L71985):**
 
 ```lm2
-document\netcdf\netcdf\ncvarputg(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
+document.netcdf\netcdf\ncvarputg(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
 ```
 
 **C implementation:** [dv2i.c:1231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-1231)
@@ -20722,7 +20722,7 @@ EXTERNL int ncvarputs ( int ncid , int varid , const long * startp , const long 
 **Call shape [`ncvarputs`](../document.lm2#L72022):**
 
 ```lm2
-document\netcdf\netcdf\ncvarputs(input_ncid input_varid input_startp input_countp input_stridep input_op)
+document.netcdf\netcdf\ncvarputs(input_ncid input_varid input_startp input_countp input_stridep input_op)
 ```
 
 **C implementation:** [dv2i.c:1125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-1125)
@@ -20754,7 +20754,7 @@ EXTERNL int ncvarrename ( int ncid , int varid , const char * name )
 **Call shape [`ncvarrename`](../document.lm2#L71073):**
 
 ```lm2
-document\netcdf\netcdf\ncvarrename(input_ncid input_varid input_name)
+document.netcdf\netcdf\ncvarrename(input_ncid input_varid input_name)
 ```
 
 **C implementation:** [dv2i.c:1373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-1373)
@@ -20780,7 +20780,7 @@ static void util_initialize ( void )
 **Call shape [`util_initialize`](../document.lm2#L77568):**
 
 ```lm2
-document\netcdf\netcdf\util_initialize()
+document.netcdf\netcdf\util_initialize()
 ```
 
 **Implementation in header:** [netcdf_vutils.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-419) · [LMX adapter: document.lm2:77564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77564)
@@ -20808,7 +20808,7 @@ static void vlistexpand ( VList * l )
 **Call shape [`vlistexpand`](../document.lm2#L77616):**
 
 ```lm2
-document\netcdf\netcdf\vlistexpand(input_l)
+document.netcdf\netcdf\vlistexpand(input_l)
 ```
 
 **Implementation in header:** [netcdf_vutils.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-95) · [LMX adapter: document.lm2:77612](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77612)
@@ -20838,7 +20838,7 @@ static void * vlistfirst ( VList * l )
 **Call shape [`vlistfirst`](../document.lm2#L77608):**
 
 ```lm2
-document\netcdf\netcdf\vlistfirst(input_l)
+document.netcdf\netcdf\vlistfirst(input_l)
 ```
 
 **Implementation in header:** [netcdf_vutils.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-132) · [LMX adapter: document.lm2:77603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77603)
@@ -20866,7 +20866,7 @@ static void vlistfree ( VList * l )
 **Call shape [`vlistfree`](../document.lm2#L77621):**
 
 ```lm2
-document\netcdf\netcdf\vlistfree(input_l)
+document.netcdf\netcdf\vlistfree(input_l)
 ```
 
 **Implementation in header:** [netcdf_vutils.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-87) · [LMX adapter: document.lm2:77612](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77612)
@@ -20894,7 +20894,7 @@ static void vlistfreeall ( VList * l )
 **Call shape [`vlistfreeall`](../document.lm2#L77626):**
 
 ```lm2
-document\netcdf\netcdf\vlistfreeall(input_l)
+document.netcdf\netcdf\vlistfreeall(input_l)
 ```
 
 **Implementation in header:** [netcdf_vutils.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-174) · [LMX adapter: document.lm2:77612](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77612)
@@ -20925,7 +20925,7 @@ static void * vlistget ( VList * l , size_t index )
 **Call shape [`vlistget`](../document.lm2#L77192):**
 
 ```lm2
-document\netcdf\netcdf\vlistget(input_l input_index)
+document.netcdf\netcdf\vlistget(input_l input_index)
 ```
 
 **Implementation in header:** [netcdf_vutils.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-115) · [LMX adapter: document.lm2:77185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77185)
@@ -20955,7 +20955,7 @@ static void vlistinsert ( VList * l , size_t pos , void * elem )
 **Call shape [`vlistinsert`](../document.lm2#L77216):**
 
 ```lm2
-document\netcdf\netcdf\vlistinsert(input_l input_pos input_elem)
+document.netcdf\netcdf\vlistinsert(input_l input_pos input_elem)
 ```
 
 **Implementation in header:** [netcdf_vutils.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-145) · [LMX adapter: document.lm2:77208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77208)
@@ -20985,7 +20985,7 @@ static VList * vlistnew ( void )
 **Call shape [`vlistnew`](../document.lm2#L77553):**
 
 ```lm2
-document\netcdf\netcdf\vlistnew()
+document.netcdf\netcdf\vlistnew()
 ```
 
 **Implementation in header:** [netcdf_vutils.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-77) · [LMX adapter: document.lm2:77547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77547)
@@ -21014,7 +21014,7 @@ static void vlistpush ( VList * l , void * elem )
 **Call shape [`vlistpush`](../document.lm2#L77180):**
 
 ```lm2
-document\netcdf\netcdf\vlistpush(input_l input_elem)
+document.netcdf\netcdf\vlistpush(input_l input_elem)
 ```
 
 **Implementation in header:** [netcdf_vutils.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-123) · [LMX adapter: document.lm2:77174](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77174)
@@ -21045,7 +21045,7 @@ static void * vlistremove ( VList * l , size_t pos )
 **Call shape [`vlistremove`](../document.lm2#L77203):**
 
 ```lm2
-document\netcdf\netcdf\vlistremove(input_l input_pos)
+document.netcdf\netcdf\vlistremove(input_l input_pos)
 ```
 
 **Implementation in header:** [netcdf_vutils.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-159) · [LMX adapter: document.lm2:77196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77196)
@@ -21074,7 +21074,7 @@ static void vsappend ( VString * vs , const char elem )
 **Call shape [`vsappend`](../document.lm2#L77227):**
 
 ```lm2
-document\netcdf\netcdf\vsappend(input_vs input_elem)
+document.netcdf\netcdf\vsappend(input_vs input_elem)
 ```
 
 **Implementation in header:** [netcdf_vutils.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-242) · [LMX adapter: document.lm2:77221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77221)
@@ -21104,7 +21104,7 @@ static void vsappendn ( VString * vs , const char * elem , size_t n )
 **Call shape [`vsappendn`](../document.lm2#L77240):**
 
 ```lm2
-document\netcdf\netcdf\vsappendn(input_vs input_elem input_n)
+document.netcdf\netcdf\vsappendn(input_vs input_elem input_n)
 ```
 
 **Implementation in header:** [netcdf_vutils.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-222) · [LMX adapter: document.lm2:77232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77232)
@@ -21134,7 +21134,7 @@ static VString * vsclone ( VString * vs )
 **Call shape [`vsclone`](../document.lm2#L77636):**
 
 ```lm2
-document\netcdf\netcdf\vsclone(input_vs)
+document.netcdf\netcdf\vsclone(input_vs)
 ```
 
 **Implementation in header:** [netcdf_vutils.h:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-384) · [LMX adapter: document.lm2:77631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77631)
@@ -21162,7 +21162,7 @@ static void vsexpand ( VString * vs )
 **Call shape [`vsexpand`](../document.lm2#L77653):**
 
 ```lm2
-document\netcdf\netcdf\vsexpand(input_vs)
+document.netcdf\netcdf\vsexpand(input_vs)
 ```
 
 **Implementation in header:** [netcdf_vutils.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-201) · [LMX adapter: document.lm2:77649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77649)
@@ -21192,7 +21192,7 @@ static char * vsextract ( VString * vs )
 **Call shape [`vsextract`](../document.lm2#L77645):**
 
 ```lm2
-document\netcdf\netcdf\vsextract(input_vs)
+document.netcdf\netcdf\vsextract(input_vs)
 ```
 
 **Implementation in header:** [netcdf_vutils.h:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-402) · [LMX adapter: document.lm2:77640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77640)
@@ -21220,7 +21220,7 @@ static void vsfree ( VString * vs )
 **Call shape [`vsfree`](../document.lm2#L77658):**
 
 ```lm2
-document\netcdf\netcdf\vsfree(input_vs)
+document.netcdf\netcdf\vsfree(input_vs)
 ```
 
 **Implementation in header:** [netcdf_vutils.h:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-193) · [LMX adapter: document.lm2:77649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77649)
@@ -21251,7 +21251,7 @@ static char * vsgetp ( VString * vs , size_t index )
 **Call shape [`vsgetp`](../document.lm2#L77265):**
 
 ```lm2
-document\netcdf\netcdf\vsgetp(input_vs input_index)
+document.netcdf\netcdf\vsgetp(input_vs input_index)
 ```
 
 **Implementation in header:** [netcdf_vutils.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-372) · [LMX adapter: document.lm2:77258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77258)
@@ -21282,7 +21282,7 @@ static void vsinsertn ( VString * vs , size_t pos , const void * s , size_t slen
 **Call shape [`vsinsertn`](../document.lm2#L77300):**
 
 ```lm2
-document\netcdf\netcdf\vsinsertn(input_vs input_pos input_s input_slen)
+document.netcdf\netcdf\vsinsertn(input_vs input_pos input_s input_slen)
 ```
 
 **Implementation in header:** [netcdf_vutils.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-259) · [LMX adapter: document.lm2:77290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77290)
@@ -21310,7 +21310,7 @@ static VString * vsnew ( void )
 **Call shape [`vsnew`](../document.lm2#L77561):**
 
 ```lm2
-document\netcdf\netcdf\vsnew()
+document.netcdf\netcdf\vsnew()
 ```
 
 **Implementation in header:** [netcdf_vutils.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-183) · [LMX adapter: document.lm2:77556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77556)
@@ -21340,7 +21340,7 @@ static void vsremoven ( VString * vs , size_t pos , size_t elide )
 **Call shape [`vsremoven`](../document.lm2#L77312):**
 
 ```lm2
-document\netcdf\netcdf\vsremoven(input_vs input_pos input_elide)
+document.netcdf\netcdf\vsremoven(input_vs input_pos input_elide)
 ```
 
 **Implementation in header:** [netcdf_vutils.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-310) · [LMX adapter: document.lm2:77305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77305)
@@ -21369,7 +21369,7 @@ static void vssetalloc ( VString * vs , size_t newalloc )
 **Call shape [`vssetalloc`](../document.lm2#L77275):**
 
 ```lm2
-document\netcdf\netcdf\vssetalloc(input_vs input_newalloc)
+document.netcdf\netcdf\vssetalloc(input_vs input_newalloc)
 ```
 
 **Implementation in header:** [netcdf_vutils.h:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-339) · [LMX adapter: document.lm2:77269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77269)
@@ -21399,7 +21399,7 @@ static void vssetcontents ( VString * vs , char * contents , size_t length )
 **Call shape [`vssetcontents`](../document.lm2#L77253):**
 
 ```lm2
-document\netcdf\netcdf\vssetcontents(input_vs input_contents input_length)
+document.netcdf\netcdf\vssetcontents(input_vs input_contents input_length)
 ```
 
 **Implementation in header:** [netcdf_vutils.h:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-360) · [LMX adapter: document.lm2:77245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77245)
@@ -21428,7 +21428,7 @@ static void vssetlength ( VString * vs , size_t newlen )
 **Call shape [`vssetlength`](../document.lm2#L77285):**
 
 ```lm2
-document\netcdf\netcdf\vssetlength(input_vs input_newlen)
+document.netcdf\netcdf\vssetlength(input_vs input_newlen)
 ```
 
 <a id="worked-capi_b8767810bf7c623a"></a>
@@ -21438,7 +21438,7 @@ Call `vssetlength` only after a settings change.
 
 ```lm2
 if: settingsChanged
-    document\netcdf\netcdf\vssetlength(vs newlen)
+    document.netcdf\netcdf\vssetlength(vs newlen)
     settingsChanged := 0
 ```
 

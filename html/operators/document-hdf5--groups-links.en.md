@@ -6,7 +6,7 @@ Groups, links and objects — the HDF5 library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `document\hdf5`.
+Group: `document.hdf5`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -27,7 +27,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 | `op_data` | An iteration/conversion callback and its user state. The callback receives current-object information according to its contract. |
 | `ginfo`, `idx`, `idx_type`, `order`, `n`, `buf`, `size`, `bufsize` | Index kind, iteration order and position n select an object. An info structure or capacity-bounded buffer receives metadata/name; fields selects requested information. |
 
-- [`document\hdf5\H5Gclose`](../../docs/core_catalog/bindings/document.lm2#L41954)
+- [`document.hdf5\H5Gclose`](../../docs/core_catalog/bindings/document.lm2#L41954)
 
   ------------------------------------------------------------------------- group_id cannot be used again until another H5Gcreate() or H5Gopen() is called on it.
 
@@ -38,7 +38,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Gclose`](../../docs/core_catalog/bindings/document.lm2#L41954):**
 
   ```lm2
-  document\hdf5\hdf5\H5Gclose(input_group_id)
+  document.hdf5\hdf5\H5Gclose(input_group_id)
   ```
 
   <details>
@@ -70,7 +70,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Gclose_async`](../../docs/core_catalog/bindings/document.lm2#L44586)
+- [`document.hdf5\H5Gclose_async`](../../docs/core_catalog/bindings/document.lm2#L44586)
 
   ------------------------------------------------------------------------- Function: H5Gclose_async
 
@@ -81,7 +81,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Gclose_async`](../../docs/core_catalog/bindings/document.lm2#L44586):**
 
   ```lm2
-  document\hdf5\hdf5\H5Gclose_async(input_app_file input_app_func input_app_line input_group_id input_es_id)
+  document.hdf5\hdf5\H5Gclose_async(input_app_file input_app_func input_app_line input_group_id input_es_id)
   ```
 
   <details>
@@ -101,7 +101,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Gcreate1`](../../docs/core_catalog/bindings/document.lm2#L50109)
+- [`document.hdf5\H5Gcreate1`](../../docs/core_catalog/bindings/document.lm2#L50109)
 
   ------------------------------------------------------------------------- H5Gcreate1() creates a new group with the specified name at the specified location, `loc_id.` `loc_id` may be a file, group, dataset, named datatype or attribute. If an attribute, dataset, or named datatype is specified for `loc_id` then the group will be created at the location where the attribute, dataset, or named datatype is attached. The name, name, must not already be taken by some other object and all parent groups must already exist.
 
@@ -118,7 +118,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Gcreate1`](../../docs/core_catalog/bindings/document.lm2#L50109):**
 
   ```lm2
-  document\hdf5\hdf5\H5Gcreate1(input_loc_id input_name input_size_hint)
+  document.hdf5\hdf5\H5Gcreate1(input_loc_id input_name input_size_hint)
   ```
 
   <details>
@@ -179,7 +179,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Gcreate2`](../../docs/core_catalog/bindings/document.lm2#L49153)
+- [`document.hdf5\H5Gcreate2`](../../docs/core_catalog/bindings/document.lm2#L49153)
 
   ------------------------------------------------------------------------- H5Gcreate2() creates a new group in a file. After a group has been created, links to datasets and to other groups can be added.
 
@@ -196,7 +196,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Gcreate2`](../../docs/core_catalog/bindings/document.lm2#L49153):**
 
   ```lm2
-  document\hdf5\hdf5\H5Gcreate2(input_loc_id input_name input_lcpl_id input_gcpl_id input_gapl_id)
+  document.hdf5\hdf5\H5Gcreate2(input_loc_id input_name input_lcpl_id input_gcpl_id input_gapl_id)
   ```
 
   <details>
@@ -255,7 +255,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Gcreate_anon`](../../docs/core_catalog/bindings/document.lm2#L42088)
+- [`document.hdf5\H5Gcreate_anon`](../../docs/core_catalog/bindings/document.lm2#L42088)
 
   ------------------------------------------------------------------------- H5Gcreate1() does not provide for the use of custom property lists; H5Gcreate1() always uses default properties.
 
@@ -270,7 +270,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Gcreate_anon`](../../docs/core_catalog/bindings/document.lm2#L42088):**
 
   ```lm2
-  document\hdf5\hdf5\H5Gcreate_anon(input_loc_id input_gcpl_id input_gapl_id)
+  document.hdf5\hdf5\H5Gcreate_anon(input_loc_id input_gcpl_id input_gapl_id)
   ```
 
   <details>
@@ -322,7 +322,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Gcreate_async`](../../docs/core_catalog/bindings/document.lm2#L44335)
+- [`document.hdf5\H5Gcreate_async`](../../docs/core_catalog/bindings/document.lm2#L44335)
 
   ------------------------------------------------------------------------- Function: H5Gcreate_async
 
@@ -334,7 +334,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Gcreate_async`](../../docs/core_catalog/bindings/document.lm2#L44335):**
 
   ```lm2
-  document\hdf5\hdf5\H5Gcreate_async(input_app_file input_app_func input_app_line input_loc_id input_name input_lcpl_id input_gcpl_id input_gapl_id input_es_id)
+  document.hdf5\hdf5\H5Gcreate_async(input_app_file input_app_func input_app_line input_loc_id input_name input_lcpl_id input_gcpl_id input_gapl_id input_es_id)
   ```
 
   <details>
@@ -354,7 +354,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Gflush`](../../docs/core_catalog/bindings/document.lm2#L41962)
+- [`document.hdf5\H5Gflush`](../../docs/core_catalog/bindings/document.lm2#L41962)
 
   ------------------------------------------------------------------------- Function: H5Gflush
 
@@ -365,7 +365,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Gflush`](../../docs/core_catalog/bindings/document.lm2#L41962):**
 
   ```lm2
-  document\hdf5\hdf5\H5Gflush(input_group_id)
+  document.hdf5\hdf5\H5Gflush(input_group_id)
   ```
 
   <details>
@@ -385,7 +385,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Gget_comment`](../../docs/core_catalog/bindings/document.lm2#L50287)
+- [`document.hdf5\H5Gget_comment`](../../docs/core_catalog/bindings/document.lm2#L50287)
 
   ------------------------------------------------------------------------- bufsize. Otherwise returns a negative value.
 
@@ -395,7 +395,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Gget_comment`](../../docs/core_catalog/bindings/document.lm2#L50287):**
 
   ```lm2
-  document\hdf5\hdf5\H5Gget_comment(input_loc_id input_name input_bufsize input_buf)
+  document.hdf5\hdf5\H5Gget_comment(input_loc_id input_name input_bufsize input_buf)
   ```
 
   <details>
@@ -436,7 +436,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Gget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L41942)
+- [`document.hdf5\H5Gget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L41942)
 
   ------------------------------------------------------------------------- Function: H5Gget_create_plist
 
@@ -451,7 +451,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Gget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L41942):**
 
   ```lm2
-  document\hdf5\hdf5\H5Gget_create_plist(input_group_id)
+  document.hdf5\hdf5\H5Gget_create_plist(input_group_id)
   ```
 
   <details>
@@ -471,7 +471,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Gget_info`](../../docs/core_catalog/bindings/document.lm2#L52519)
+- [`document.hdf5\H5Gget_info`](../../docs/core_catalog/bindings/document.lm2#L52519)
 
   ------------------------------------------------------------------------- H5Gget_info() retrieves information about the group at location specified by `loc_id.` The information is returned in the `ginfo.`
 
@@ -480,7 +480,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Gget_info`](../../docs/core_catalog/bindings/document.lm2#L52519):**
 
   ```lm2
-  document\hdf5\hdf5\H5Gget_info(input_loc_id input_ginfo)
+  document.hdf5\hdf5\H5Gget_info(input_loc_id input_ginfo)
   ```
 
   <details>
@@ -507,12 +507,12 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Gget_info_async`](../../docs/core_catalog/bindings/document.lm2#L44878)
+- [`document.hdf5\H5Gget_info_async`](../../docs/core_catalog/bindings/document.lm2#L44878)
 
   **Call shape [`H5Gget_info_async`](../../docs/core_catalog/bindings/document.lm2#L44878):**
 
   ```lm2
-  document\hdf5\hdf5\H5Gget_info_async(input_app_file input_app_func input_app_line input_loc_id input_ginfo input_es_id)
+  document.hdf5\hdf5\H5Gget_info_async(input_app_file input_app_func input_app_line input_loc_id input_ginfo input_es_id)
   ```
 
   **C implementation:** [H5G.c:608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5G.c&lang=en#line-608)
@@ -525,7 +525,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Gget_info_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47561)
+- [`document.hdf5\H5Gget_info_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47561)
 
   ------------------------------------------------------------------------- The size of the object name if successful, or 0 if no name is associated with the group identifier, or negative value, if failure occurred
 
@@ -534,7 +534,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Gget_info_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47561):**
 
   ```lm2
-  document\hdf5\hdf5\H5Gget_info_by_idx(input_loc_id input_group_name input_idx_type input_order input_n input_ginfo input_lapl_id)
+  document.hdf5\hdf5\H5Gget_info_by_idx(input_loc_id input_group_name input_idx_type input_order input_n input_ginfo input_lapl_id)
   ```
 
   <details>
@@ -573,12 +573,12 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Gget_info_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L43731)
+- [`document.hdf5\H5Gget_info_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L43731)
 
   **Call shape [`H5Gget_info_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L43731):**
 
   ```lm2
-  document\hdf5\hdf5\H5Gget_info_by_idx_async(input_app_file input_app_func input_app_line input_loc_id input_group_name input_idx_type input_order input_n input_ginfo input_lapl_id input_es_id)
+  document.hdf5\hdf5\H5Gget_info_by_idx_async(input_app_file input_app_func input_app_line input_loc_id input_group_name input_idx_type input_order input_n input_ginfo input_lapl_id input_es_id)
   ```
 
   **C implementation:** [H5G.c:823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5G.c&lang=en#line-823)
@@ -591,7 +591,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Gget_info_by_name`](../../docs/core_catalog/bindings/document.lm2#L49651)
+- [`document.hdf5\H5Gget_info_by_name`](../../docs/core_catalog/bindings/document.lm2#L49651)
 
   ------------------------------------------------------------------------- H5Gget_info_by_name() retrieves information about the group `name` at location specified by `loc_id.` The information is returned in the `ginfo` struct.
 
@@ -600,7 +600,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Gget_info_by_name`](../../docs/core_catalog/bindings/document.lm2#L49651):**
 
   ```lm2
-  document\hdf5\hdf5\H5Gget_info_by_name(input_loc_id input_name input_ginfo input_lapl_id)
+  document.hdf5\hdf5\H5Gget_info_by_name(input_loc_id input_name input_ginfo input_lapl_id)
   ```
 
   <details>
@@ -630,12 +630,12 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Gget_info_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L44361)
+- [`document.hdf5\H5Gget_info_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L44361)
 
   **Call shape [`H5Gget_info_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L44361):**
 
   ```lm2
-  document\hdf5\hdf5\H5Gget_info_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_name input_ginfo input_lapl_id input_es_id)
+  document.hdf5\hdf5\H5Gget_info_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_name input_ginfo input_lapl_id input_es_id)
   ```
 
   **C implementation:** [H5G.c:714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5G.c&lang=en#line-714)
@@ -648,7 +648,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Gget_linkval`](../../docs/core_catalog/bindings/document.lm2#L50305)
+- [`document.hdf5\H5Gget_linkval`](../../docs/core_catalog/bindings/document.lm2#L50305)
 
   ------------------------------------------------------------------------- H5Gget_linkval() returns up to size characters of the name of the object that the symbolic link name points to.
 
@@ -657,7 +657,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Gget_linkval`](../../docs/core_catalog/bindings/document.lm2#L50305):**
 
   ```lm2
-  document\hdf5\hdf5\H5Gget_linkval(input_loc_id input_name input_size input_buf)
+  document.hdf5\hdf5\H5Gget_linkval(input_loc_id input_name input_size input_buf)
   ```
 
   <details>
@@ -697,7 +697,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Gget_num_objs`](../../docs/core_catalog/bindings/document.lm2#L53471)
+- [`document.hdf5\H5Gget_num_objs`](../../docs/core_catalog/bindings/document.lm2#L53471)
 
   ------------------------------------------------------------------------- H5Gget_num_objs() returns number of objects in a group. Group is specified by its identifier `loc_id.` If a file identifier is passed in, then the number of objects in the root group is returned.
 
@@ -706,7 +706,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Gget_num_objs`](../../docs/core_catalog/bindings/document.lm2#L53471):**
 
   ```lm2
-  document\hdf5\hdf5\H5Gget_num_objs(input_loc_id input_num_objs)
+  document.hdf5\hdf5\H5Gget_num_objs(input_loc_id input_num_objs)
   ```
 
   <a id="worked-capi_f147a8cc077a493b"></a>
@@ -715,7 +715,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   Check the HDF5 status after `H5Gget_num_objs`.
 
   ```lm2
-  status :document\hdf5\hdf5\herr_t document\hdf5\hdf5\H5Gget_num_objs(loc_id num_objs)
+  status :document.hdf5\hdf5\herr_t document.hdf5\hdf5\H5Gget_num_objs(loc_id num_objs)
   failed :int (status < 0)
   ```
 
@@ -742,7 +742,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Gget_objinfo`](../../docs/core_catalog/bindings/document.lm2#L49597)
+- [`document.hdf5\H5Gget_objinfo`](../../docs/core_catalog/bindings/document.lm2#L49597)
 
   ------------------------------------------------------------------------- H5Gget_objinfo() returns information about the specified object through the `statbuf` argument.
 
@@ -758,7 +758,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Gget_objinfo`](../../docs/core_catalog/bindings/document.lm2#L49597):**
 
   ```lm2
-  document\hdf5\hdf5\H5Gget_objinfo(input_loc_id input_name input_follow_link input_statbuf)
+  document.hdf5\hdf5\H5Gget_objinfo(input_loc_id input_name input_follow_link input_statbuf)
   ```
 
   <details>
@@ -813,7 +813,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Gget_objname_by_idx`](../../docs/core_catalog/bindings/document.lm2#L51470)
+- [`document.hdf5\H5Gget_objname_by_idx`](../../docs/core_catalog/bindings/document.lm2#L51470)
 
   ------------------------------------------------------------------------- H5Gget_objname_by_idx() returns the name of the object specified by the index `idx` in the group `loc_id.`
 
@@ -824,7 +824,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Gget_objname_by_idx`](../../docs/core_catalog/bindings/document.lm2#L51470):**
 
   ```lm2
-  document\hdf5\hdf5\H5Gget_objname_by_idx(input_loc_id input_idx input_name input_size)
+  document.hdf5\hdf5\H5Gget_objname_by_idx(input_loc_id input_idx input_name input_size)
   ```
 
   <details>
@@ -870,7 +870,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Gget_objtype_by_idx`](../../docs/core_catalog/bindings/document.lm2#L51246)
+- [`document.hdf5\H5Gget_objtype_by_idx`](../../docs/core_catalog/bindings/document.lm2#L51246)
 
   ------------------------------------------------------------------------- H5Gget_objtype_by_idx() returns the type of the object specified by the index `idx` in the group `loc_id.`
 
@@ -885,7 +885,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Gget_objtype_by_idx`](../../docs/core_catalog/bindings/document.lm2#L51246):**
 
   ```lm2
-  document\hdf5\hdf5\H5Gget_objtype_by_idx(input_loc_id input_idx)
+  document.hdf5\hdf5\H5Gget_objtype_by_idx(input_loc_id input_idx)
   ```
 
   <details>
@@ -932,7 +932,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Giterate`](../../docs/core_catalog/bindings/document.lm2#L50033)
+- [`document.hdf5\H5Giterate`](../../docs/core_catalog/bindings/document.lm2#L50033)
 
   ------------------------------------------------------------------------- H5Giterate() iterates over the members of name in the file or group specified with `loc_id.` For each object in the group, the \p op_data and some additional information, specified below, are passed to the operator function.
 
@@ -951,7 +951,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Giterate`](../../docs/core_catalog/bindings/document.lm2#L50033):**
 
   ```lm2
-  document\hdf5\hdf5\H5Giterate(input_loc_id input_name input_idx input_op input_op_data)
+  document.hdf5\hdf5\H5Giterate(input_loc_id input_name input_idx input_op input_op_data)
   ```
 
   <details>
@@ -1027,7 +1027,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Glink`](../../docs/core_catalog/bindings/document.lm2#L45880)
+- [`document.hdf5\H5Glink`](../../docs/core_catalog/bindings/document.lm2#L45880)
 
   ------------------------------------------------------------------------- H5Glink() creates a new name for an object that has some current name, possibly one of many names it currently has.
 
@@ -1036,7 +1036,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Glink`](../../docs/core_catalog/bindings/document.lm2#L45880):**
 
   ```lm2
-  document\hdf5\hdf5\H5Glink(input_cur_loc_id input_type input_cur_name input_new_name)
+  document.hdf5\hdf5\H5Glink(input_cur_loc_id input_type input_cur_name input_new_name)
   ```
 
   <details>
@@ -1080,7 +1080,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Glink2`](../../docs/core_catalog/bindings/document.lm2#L47204)
+- [`document.hdf5\H5Glink2`](../../docs/core_catalog/bindings/document.lm2#L47204)
 
   ------------------------------------------------------------------------- H5Glink2() creates a new name for an object that has some current name, possibly one of many names it currently has.
 
@@ -1089,7 +1089,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Glink2`](../../docs/core_catalog/bindings/document.lm2#L47204):**
 
   ```lm2
-  document\hdf5\hdf5\H5Glink2(input_cur_loc_id input_cur_name input_type input_new_loc_id input_new_name)
+  document.hdf5\hdf5\H5Glink2(input_cur_loc_id input_cur_name input_type input_new_loc_id input_new_name)
   ```
 
   <details>
@@ -1133,7 +1133,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Gmove`](../../docs/core_catalog/bindings/document.lm2#L48005)
+- [`document.hdf5\H5Gmove`](../../docs/core_catalog/bindings/document.lm2#L48005)
 
   ------------------------------------------------------------------------- H5Gmove() renames an object within an HDF5 file. The original name, src_name, is unlinked from the group graph and the new name, \p dst_name, is inserted as an atomic operation. Both names are interpreted relative to `loc_id`, which is either a file or a group identifier.
 
@@ -1142,7 +1142,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Gmove`](../../docs/core_catalog/bindings/document.lm2#L48005):**
 
   ```lm2
-  document\hdf5\hdf5\H5Gmove(input_src_loc_id input_src_name input_dst_name)
+  document.hdf5\hdf5\H5Gmove(input_src_loc_id input_src_name input_dst_name)
   ```
 
   <details>
@@ -1177,7 +1177,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Gmove2`](../../docs/core_catalog/bindings/document.lm2#L49004)
+- [`document.hdf5\H5Gmove2`](../../docs/core_catalog/bindings/document.lm2#L49004)
 
   ------------------------------------------------------------------------- H5Gmove2() renames an object within an HDF5 file. The original name, src_name, is unlinked from the group graph and the new name, \p dst_name, is inserted as an atomic operation.
 
@@ -1186,7 +1186,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Gmove2`](../../docs/core_catalog/bindings/document.lm2#L49004):**
 
   ```lm2
-  document\hdf5\hdf5\H5Gmove2(input_src_loc_id input_src_name input_dst_loc_id input_dst_name)
+  document.hdf5\hdf5\H5Gmove2(input_src_loc_id input_src_name input_dst_loc_id input_dst_name)
   ```
 
   <details>
@@ -1225,7 +1225,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Gopen1`](../../docs/core_catalog/bindings/document.lm2#L46975)
+- [`document.hdf5\H5Gopen1`](../../docs/core_catalog/bindings/document.lm2#L46975)
 
   ------------------------------------------------------------------------- H5Gopen1() opens an existing group, `name`, at the location specified by `loc_id.`
 
@@ -1240,7 +1240,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Gopen1`](../../docs/core_catalog/bindings/document.lm2#L46975):**
 
   ```lm2
-  document\hdf5\hdf5\H5Gopen1(input_loc_id input_name)
+  document.hdf5\hdf5\H5Gopen1(input_loc_id input_name)
   ```
 
   <details>
@@ -1277,7 +1277,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Gopen2`](../../docs/core_catalog/bindings/document.lm2#L48846)
+- [`document.hdf5\H5Gopen2`](../../docs/core_catalog/bindings/document.lm2#L48846)
 
   ------------------------------------------------------------------------- H5Gopen2() opens an existing group, `name`, at the location specified by `loc_id.`
 
@@ -1292,7 +1292,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Gopen2`](../../docs/core_catalog/bindings/document.lm2#L48846):**
 
   ```lm2
-  document\hdf5\hdf5\H5Gopen2(input_loc_id input_name input_gapl_id)
+  document.hdf5\hdf5\H5Gopen2(input_loc_id input_name input_gapl_id)
   ```
 
   <details>
@@ -1331,7 +1331,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Gopen_async`](../../docs/core_catalog/bindings/document.lm2#L44180)
+- [`document.hdf5\H5Gopen_async`](../../docs/core_catalog/bindings/document.lm2#L44180)
 
   ------------------------------------------------------------------------- Function: H5Gopen_async
 
@@ -1343,7 +1343,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Gopen_async`](../../docs/core_catalog/bindings/document.lm2#L44180):**
 
   ```lm2
-  document\hdf5\hdf5\H5Gopen_async(input_app_file input_app_func input_app_line input_loc_id input_name input_gapl_id input_es_id)
+  document.hdf5\hdf5\H5Gopen_async(input_app_file input_app_func input_app_line input_loc_id input_name input_gapl_id input_es_id)
   ```
 
   <details>
@@ -1363,7 +1363,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Grefresh`](../../docs/core_catalog/bindings/document.lm2#L41970)
+- [`document.hdf5\H5Grefresh`](../../docs/core_catalog/bindings/document.lm2#L41970)
 
   ------------------------------------------------------------------------- Function: H5Grefresh
 
@@ -1374,7 +1374,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Grefresh`](../../docs/core_catalog/bindings/document.lm2#L41970):**
 
   ```lm2
-  document\hdf5\hdf5\H5Grefresh(input_group_id)
+  document.hdf5\hdf5\H5Grefresh(input_group_id)
   ```
 
   <details>
@@ -1394,7 +1394,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Gset_comment`](../../docs/core_catalog/bindings/document.lm2#L47955)
+- [`document.hdf5\H5Gset_comment`](../../docs/core_catalog/bindings/document.lm2#L47955)
 
   ------------------------------------------------------------------------- H5Gset_comment() sets the comment for the object specified by \p loc_id and name to comment. Any previously existing comment is overwritten.
 
@@ -1407,7 +1407,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Gset_comment`](../../docs/core_catalog/bindings/document.lm2#L47955):**
 
   ```lm2
-  document\hdf5\hdf5\H5Gset_comment(input_loc_id input_name input_comment)
+  document.hdf5\hdf5\H5Gset_comment(input_loc_id input_name input_comment)
   ```
 
   <details>
@@ -1457,7 +1457,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Gunlink`](../../docs/core_catalog/bindings/document.lm2#L47034)
+- [`document.hdf5\H5Gunlink`](../../docs/core_catalog/bindings/document.lm2#L47034)
 
   ------------------------------------------------------------------------- H5Gunlink() removes the object specified by `name` from the group graph and decrements the link count for the object to which `name` points. This action eliminates any association between name and the object to which name pointed.
 
@@ -1466,7 +1466,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Gunlink`](../../docs/core_catalog/bindings/document.lm2#L47034):**
 
   ```lm2
-  document\hdf5\hdf5\H5Gunlink(input_loc_id input_name)
+  document.hdf5\hdf5\H5Gunlink(input_loc_id input_name)
   ```
 
   <details>
@@ -1516,7 +1516,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5garbage_collect`](../../docs/core_catalog/bindings/document.lm2#L58249)
+- [`document.hdf5\H5garbage_collect`](../../docs/core_catalog/bindings/document.lm2#L58249)
 
   ------------------------------------------------------------------------- Function: H5garbage_collect
 
@@ -1529,7 +1529,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5garbage_collect`](../../docs/core_catalog/bindings/document.lm2#L58249):**
 
   ```lm2
-  document\hdf5\hdf5\H5garbage_collect()
+  document.hdf5\hdf5\H5garbage_collect()
   ```
 
   <details>
@@ -1555,7 +1555,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5get_free_list_sizes`](../../docs/core_catalog/bindings/document.lm2#L58524)
+- [`document.hdf5\H5get_free_list_sizes`](../../docs/core_catalog/bindings/document.lm2#L58524)
 
   H5get_free_list_sizes() obtains the current size of the different kinds of free lists that the library uses to manage memory. The free list sizes can be set with H5set_free_list_limits() and garbage collected with H5garbage_collect(). These lists are global for the entire library.
 
@@ -1564,7 +1564,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5get_free_list_sizes`](../../docs/core_catalog/bindings/document.lm2#L58524):**
 
   ```lm2
-  document\hdf5\hdf5\H5get_free_list_sizes(input_reg_size input_arr_size input_blk_size input_fac_size)
+  document.hdf5\hdf5\H5get_free_list_sizes(input_reg_size input_arr_size input_blk_size input_fac_size)
   ```
 
   <details>
@@ -1584,7 +1584,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5get_libversion`](../../docs/core_catalog/bindings/document.lm2#L58563)
+- [`document.hdf5\H5get_libversion`](../../docs/core_catalog/bindings/document.lm2#L58563)
 
   H5get_libversion() retrieves the major, minor, and release numbers of the version of the HDF5 library which is linked to the application.
 
@@ -1593,7 +1593,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5get_libversion`](../../docs/core_catalog/bindings/document.lm2#L58563):**
 
   ```lm2
-  document\hdf5\hdf5\H5get_libversion(input_majnum input_minnum input_relnum)
+  document.hdf5\hdf5\H5get_libversion(input_majnum input_minnum input_relnum)
   ```
 
   <details>
@@ -1623,7 +1623,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 | `op_data`, `udata` | An iteration/conversion callback and its user state. The callback receives current-object information according to its contract. |
 | `idx_type`, `order`, `n`, `idx`, `linfo`, `buf`, `size`, `fields` | Index kind, iteration order and position n select an object. An info structure or capacity-bounded buffer receives metadata/name; fields selects requested information. |
 
-- [`document\hdf5\H5LDget_dset_dims`](../../docs/core_catalog/bindings/document.lm2#L53406)
+- [`document.hdf5\H5LDget_dset_dims`](../../docs/core_catalog/bindings/document.lm2#L53406)
 
   ------------------------------------------------------------------------- H5LDget_dset_dims() retrieves the current dimension sizes for the dataset `did` through the parameter `cur_dims.` It will return failure if `cur_dims` is NULL.
 
@@ -1637,7 +1637,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LDget_dset_dims`](../../docs/core_catalog/bindings/document.lm2#L53406):**
 
   ```lm2
-  document\hdf5\hdf5\H5LDget_dset_dims(input_did input_cur_dims)
+  document.hdf5\hdf5\H5LDget_dset_dims(input_did input_cur_dims)
   ```
 
   <details>
@@ -1671,7 +1671,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5LDget_dset_elmts`](../../docs/core_catalog/bindings/document.lm2#L53226)
+- [`document.hdf5\H5LDget_dset_elmts`](../../docs/core_catalog/bindings/document.lm2#L53226)
 
   ------------------------------------------------------------------------- H5LDget_dset_dims() retrieves selected data of the dataset did and stores the data in the parameter `buf.` The difference between the parameters `prev_dims` and cur_dims indicates the dimension sizes of the data to be selected from the dataset. Note that `cur_dims` must have at least one dimension whose size is greater than the corresponding dimension in `prev_dims.` Users can determine the size of buf by multiplying the datatype size of the dataset by the number of selected elements.
 
@@ -1685,7 +1685,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LDget_dset_elmts`](../../docs/core_catalog/bindings/document.lm2#L53226):**
 
   ```lm2
-  document\hdf5\hdf5\H5LDget_dset_elmts(input_did input_prev_dims input_cur_dims input_fields input_buf)
+  document.hdf5\hdf5\H5LDget_dset_elmts(input_did input_prev_dims input_cur_dims input_fields input_buf)
   ```
 
   <details>
@@ -1755,7 +1755,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5LDget_dset_type_size`](../../docs/core_catalog/bindings/document.lm2#L46856)
+- [`document.hdf5\H5LDget_dset_type_size`](../../docs/core_catalog/bindings/document.lm2#L46856)
 
   ------------------------------------------------------------------------- H5LDget_dset_type_size() allows the user to find out the datatype size for the dataset associated with `did.` If the parameter `fields` is NULL, this routine just returns the size of the dataset's datatype.
 
@@ -1770,7 +1770,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LDget_dset_type_size`](../../docs/core_catalog/bindings/document.lm2#L46856):**
 
   ```lm2
-  document\hdf5\hdf5\H5LDget_dset_type_size(input_did input_fields)
+  document.hdf5\hdf5\H5LDget_dset_type_size(input_did input_fields)
   ```
 
   <a id="worked-capi_9ba184745102a31f"></a>
@@ -1780,11 +1780,11 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   ```lm2
   ReadH5LDgetDsetTypeSize:
-      did :document\hdf5\hdf5\hid_t
+      did :document.hdf5\hdf5\hid_t
       const: fields :@char
-      return: document\hdf5\hdf5\H5HL_DLL_size_t
+      return: document.hdf5\hdf5\H5HL_DLL_size_t
       run:
-          return: document\hdf5\hdf5\H5LDget_dset_type_size(did fields)
+          return: document.hdf5\hdf5\H5LDget_dset_type_size(did fields)
   ```
 
   Calling `run` yields a `H5HL_DLL_size_t` value that another method of the same input type can receive.
@@ -1822,7 +1822,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Lcopy`](../../docs/core_catalog/bindings/document.lm2#L49096)
+- [`document.hdf5\H5Lcopy`](../../docs/core_catalog/bindings/document.lm2#L49096)
 
   H5Lcopy() copies the link specified by `src_name` from the location specified by `src_loc_id` to the location specified by dst_loc_id. The new copy of the link is created with the name dst_name.
 
@@ -1835,7 +1835,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Lcopy`](../../docs/core_catalog/bindings/document.lm2#L49096):**
 
   ```lm2
-  document\hdf5\hdf5\H5Lcopy(input_src_loc input_src_name input_dst_loc input_dst_name input_lcpl_id input_lapl_id)
+  document.hdf5\hdf5\H5Lcopy(input_src_loc input_src_name input_dst_loc input_dst_name input_lcpl_id input_lapl_id)
   ```
 
   <details>
@@ -1897,7 +1897,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Lcreate_external`](../../docs/core_catalog/bindings/document.lm2#L43472)
+- [`document.hdf5\H5Lcreate_external`](../../docs/core_catalog/bindings/document.lm2#L43472)
 
   H5Lcreate_external() creates a new external link. An external link is a soft link to an object in a different HDF5 file from the location of the link, i.e., to an external object.
 
@@ -1910,7 +1910,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Lcreate_external`](../../docs/core_catalog/bindings/document.lm2#L43472):**
 
   ```lm2
-  document\hdf5\hdf5\H5Lcreate_external(input_file_name input_obj_name input_link_loc_id input_link_name input_lcpl_id input_lapl_id)
+  document.hdf5\hdf5\H5Lcreate_external(input_file_name input_obj_name input_link_loc_id input_link_name input_lcpl_id input_lapl_id)
   ```
 
   <details>
@@ -2054,7 +2054,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Lcreate_hard`](../../docs/core_catalog/bindings/document.lm2#L49050)
+- [`document.hdf5\H5Lcreate_hard`](../../docs/core_catalog/bindings/document.lm2#L49050)
 
   H5Lcreate_hard() creates a new hard link to a pre-existing object in an HDF5 file.
 
@@ -2067,7 +2067,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Lcreate_hard`](../../docs/core_catalog/bindings/document.lm2#L49050):**
 
   ```lm2
-  document\hdf5\hdf5\H5Lcreate_hard(input_cur_loc input_cur_name input_dst_loc input_dst_name input_lcpl_id input_lapl_id)
+  document.hdf5\hdf5\H5Lcreate_hard(input_cur_loc input_cur_name input_dst_loc input_dst_name input_lcpl_id input_lapl_id)
   ```
 
   <details>
@@ -2126,7 +2126,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Lcreate_hard_async`](../../docs/core_catalog/bindings/document.lm2#L44098)
+- [`document.hdf5\H5Lcreate_hard_async`](../../docs/core_catalog/bindings/document.lm2#L44098)
 
   ------------------------------------------------------------------------- Function: H5Lcreate_hard_async
 
@@ -2137,7 +2137,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Lcreate_hard_async`](../../docs/core_catalog/bindings/document.lm2#L44098):**
 
   ```lm2
-  document\hdf5\hdf5\H5Lcreate_hard_async(input_app_file input_app_func input_app_line input_cur_loc_id input_cur_name input_new_loc_id input_new_name input_lcpl_id input_lapl_id input_es_id)
+  document.hdf5\hdf5\H5Lcreate_hard_async(input_app_file input_app_func input_app_line input_cur_loc_id input_cur_name input_new_loc_id input_new_name input_lcpl_id input_lapl_id input_es_id)
   ```
 
   <details>
@@ -2162,7 +2162,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Lcreate_soft`](../../docs/core_catalog/bindings/document.lm2#L45209)
+- [`document.hdf5\H5Lcreate_soft`](../../docs/core_catalog/bindings/document.lm2#L45209)
 
   H5Lcreate_soft() creates a new soft link to an object in an HDF5 file.
 
@@ -2175,7 +2175,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Lcreate_soft`](../../docs/core_catalog/bindings/document.lm2#L45209):**
 
   ```lm2
-  document\hdf5\hdf5\H5Lcreate_soft(input_link_target input_link_loc_id input_link_name input_lcpl_id input_lapl_id)
+  document.hdf5\hdf5\H5Lcreate_soft(input_link_target input_link_loc_id input_link_name input_lcpl_id input_lapl_id)
   ```
 
   <details>
@@ -2250,7 +2250,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Lcreate_soft_async`](../../docs/core_catalog/bindings/document.lm2#L43527)
+- [`document.hdf5\H5Lcreate_soft_async`](../../docs/core_catalog/bindings/document.lm2#L43527)
 
   ------------------------------------------------------------------------- Function: H5Lcreate_soft_async
 
@@ -2261,7 +2261,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Lcreate_soft_async`](../../docs/core_catalog/bindings/document.lm2#L43527):**
 
   ```lm2
-  document\hdf5\hdf5\H5Lcreate_soft_async(input_app_file input_app_func input_app_line input_link_target input_link_loc_id input_link_name input_lcpl_id input_lapl_id input_es_id)
+  document.hdf5\hdf5\H5Lcreate_soft_async(input_app_file input_app_func input_app_line input_link_target input_link_loc_id input_link_name input_lcpl_id input_lapl_id input_es_id)
   ```
 
   <details>
@@ -2281,7 +2281,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Lcreate_ud`](../../docs/core_catalog/bindings/document.lm2#L47229)
+- [`document.hdf5\H5Lcreate_ud`](../../docs/core_catalog/bindings/document.lm2#L47229)
 
   H5Lcreate_ud() creates a link of user-defined type `link_type` named `link_name` at the location specified in `link_loc_id` with user-specified data `udata.`
 
@@ -2294,7 +2294,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Lcreate_ud`](../../docs/core_catalog/bindings/document.lm2#L47229):**
 
   ```lm2
-  document\hdf5\hdf5\H5Lcreate_ud(input_link_loc_id input_link_name input_link_type input_udata input_udata_size input_lcpl_id input_lapl_id)
+  document.hdf5\hdf5\H5Lcreate_ud(input_link_loc_id input_link_name input_link_type input_udata input_udata_size input_lcpl_id input_lapl_id)
   ```
 
   <details>
@@ -2354,7 +2354,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Ldelete`](../../docs/core_catalog/bindings/document.lm2#L48881)
+- [`document.hdf5\H5Ldelete`](../../docs/core_catalog/bindings/document.lm2#L48881)
 
   H5Ldelete() removes the link specified by `name` from the location loc_id.
 
@@ -2367,7 +2367,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Ldelete`](../../docs/core_catalog/bindings/document.lm2#L48881):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ldelete(input_loc_id input_name input_lapl_id)
+  document.hdf5\hdf5\H5Ldelete(input_loc_id input_name input_lapl_id)
   ```
 
   <details>
@@ -2416,7 +2416,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Ldelete_async`](../../docs/core_catalog/bindings/document.lm2#L44206)
+- [`document.hdf5\H5Ldelete_async`](../../docs/core_catalog/bindings/document.lm2#L44206)
 
   ------------------------------------------------------------------------- Function: H5Ldelete_async
 
@@ -2427,7 +2427,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Ldelete_async`](../../docs/core_catalog/bindings/document.lm2#L44206):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ldelete_async(input_app_file input_app_func input_app_line input_loc_id input_name input_lapl_id input_es_id)
+  document.hdf5\hdf5\H5Ldelete_async(input_app_file input_app_func input_app_line input_loc_id input_name input_lapl_id input_es_id)
   ```
 
   <details>
@@ -2447,7 +2447,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Ldelete_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47463)
+- [`document.hdf5\H5Ldelete_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47463)
 
   H5Ldelete_by_idx() removes the \Emph{n}-th link in a group according to the specified order, `order`, in the specified index, index.
 
@@ -2460,7 +2460,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Ldelete_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47463):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ldelete_by_idx(input_loc_id input_group_name input_idx_type input_order input_n input_lapl_id)
+  document.hdf5\hdf5\H5Ldelete_by_idx(input_loc_id input_group_name input_idx_type input_order input_n input_lapl_id)
   ```
 
   <details>
@@ -2497,7 +2497,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Ldelete_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L43667)
+- [`document.hdf5\H5Ldelete_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L43667)
 
   ------------------------------------------------------------------------- Function: H5Ldelete_by_idx_async
 
@@ -2508,7 +2508,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Ldelete_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L43667):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ldelete_by_idx_async(input_app_file input_app_func input_app_line input_loc_id input_group_name input_idx_type input_order input_n input_lapl_id input_es_id)
+  document.hdf5\hdf5\H5Ldelete_by_idx_async(input_app_file input_app_func input_app_line input_loc_id input_group_name input_idx_type input_order input_n input_lapl_id input_es_id)
   ```
 
   <details>
@@ -2528,7 +2528,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Lexists`](../../docs/core_catalog/bindings/document.lm2#L48899)
+- [`document.hdf5\H5Lexists`](../../docs/core_catalog/bindings/document.lm2#L48899)
 
   H5Lexists() allows an application to determine whether the link \p name exists in the location specified by `loc_id.` The link may be of any type; only the presence of a link with that name is checked.
 
@@ -2541,7 +2541,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Lexists`](../../docs/core_catalog/bindings/document.lm2#L48899):**
 
   ```lm2
-  document\hdf5\hdf5\H5Lexists(input_loc_id input_name input_lapl_id)
+  document.hdf5\hdf5\H5Lexists(input_loc_id input_name input_lapl_id)
   ```
 
   <details>
@@ -2634,7 +2634,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Lexists_async`](../../docs/core_catalog/bindings/document.lm2#L44413)
+- [`document.hdf5\H5Lexists_async`](../../docs/core_catalog/bindings/document.lm2#L44413)
 
   -------------------------------------------------------------------------- Function: H5Lexists_async
 
@@ -2645,7 +2645,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Lexists_async`](../../docs/core_catalog/bindings/document.lm2#L44413):**
 
   ```lm2
-  document\hdf5\hdf5\H5Lexists_async(input_app_file input_app_func input_app_line input_loc_id input_name input_exists input_lapl_id input_es_id)
+  document.hdf5\hdf5\H5Lexists_async(input_app_file input_app_func input_app_line input_loc_id input_name input_exists input_lapl_id input_es_id)
   ```
 
   <details>
@@ -2665,7 +2665,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Lget_info1`](../../docs/core_catalog/bindings/document.lm2#L49670)
+- [`document.hdf5\H5Lget_info1`](../../docs/core_catalog/bindings/document.lm2#L49670)
 
   H5Lget_info1() returns information about the specified link through the `linfo` argument.
 
@@ -2674,7 +2674,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Lget_info1`](../../docs/core_catalog/bindings/document.lm2#L49670):**
 
   ```lm2
-  document\hdf5\hdf5\H5Lget_info1(input_loc_id input_name input_linfo input_lapl_id)
+  document.hdf5\hdf5\H5Lget_info1(input_loc_id input_name input_linfo input_lapl_id)
   ```
 
   <details>
@@ -2753,7 +2753,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Lget_info2`](../../docs/core_catalog/bindings/document.lm2#L49689)
+- [`document.hdf5\H5Lget_info2`](../../docs/core_catalog/bindings/document.lm2#L49689)
 
   H5Lget_info2() returns information about the specified link through the `linfo` argument.
 
@@ -2762,7 +2762,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Lget_info2`](../../docs/core_catalog/bindings/document.lm2#L49689):**
 
   ```lm2
-  document\hdf5\hdf5\H5Lget_info2(input_loc_id input_name input_linfo input_lapl_id)
+  document.hdf5\hdf5\H5Lget_info2(input_loc_id input_name input_linfo input_lapl_id)
   ```
 
   <details>
@@ -2832,7 +2832,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Lget_info_by_idx1`](../../docs/core_catalog/bindings/document.lm2#L47586)
+- [`document.hdf5\H5Lget_info_by_idx1`](../../docs/core_catalog/bindings/document.lm2#L47586)
 
   H5Lget_info_by_idx1() returns the metadata for a link in a group according to a specified field or index and a specified order.
 
@@ -2841,7 +2841,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Lget_info_by_idx1`](../../docs/core_catalog/bindings/document.lm2#L47586):**
 
   ```lm2
-  document\hdf5\hdf5\H5Lget_info_by_idx1(input_loc_id input_group_name input_idx_type input_order input_n input_linfo input_lapl_id)
+  document.hdf5\hdf5\H5Lget_info_by_idx1(input_loc_id input_group_name input_idx_type input_order input_n input_linfo input_lapl_id)
   ```
 
   <details>
@@ -2897,7 +2897,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Lget_info_by_idx2`](../../docs/core_catalog/bindings/document.lm2#L47612)
+- [`document.hdf5\H5Lget_info_by_idx2`](../../docs/core_catalog/bindings/document.lm2#L47612)
 
   H5Lget_info_by_idx2() returns the metadata for a link in a group according to a specified field or index and a specified order. The link for which information is to be returned is specified by \p idx_type, `order`, and `n` as follows:
 
@@ -2906,7 +2906,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Lget_info_by_idx2`](../../docs/core_catalog/bindings/document.lm2#L47612):**
 
   ```lm2
-  document\hdf5\hdf5\H5Lget_info_by_idx2(input_loc_id input_group_name input_idx_type input_order input_n input_linfo input_lapl_id)
+  document.hdf5\hdf5\H5Lget_info_by_idx2(input_loc_id input_group_name input_idx_type input_order input_n input_linfo input_lapl_id)
   ```
 
   <details>
@@ -2953,7 +2953,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Lget_name_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47773)
+- [`document.hdf5\H5Lget_name_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47773)
 
   H5Lget_name_by_idx() retrieves the name of the \Emph{n}-th link in a group, according to the specified order, `order`, within a specified field or index, `idx_type.`
 
@@ -2963,7 +2963,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Lget_name_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47773):**
 
   ```lm2
-  document\hdf5\hdf5\H5Lget_name_by_idx(input_loc_id input_group_name input_idx_type input_order input_n input_name input_size input_lapl_id)
+  document.hdf5\hdf5\H5Lget_name_by_idx(input_loc_id input_group_name input_idx_type input_order input_n input_name input_size input_lapl_id)
   ```
 
   <details>
@@ -3004,7 +3004,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Lget_val`](../../docs/core_catalog/bindings/document.lm2#L49820)
+- [`document.hdf5\H5Lget_val`](../../docs/core_catalog/bindings/document.lm2#L49820)
 
   H5Lget_val() returns the value of link `name.` For symbolic links, this is the path to which the link points, including the null terminator. For external and user-defined links, it is the link buffer.
 
@@ -3013,7 +3013,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Lget_val`](../../docs/core_catalog/bindings/document.lm2#L49820):**
 
   ```lm2
-  document\hdf5\hdf5\H5Lget_val(input_loc_id input_name input_buf input_size input_lapl_id)
+  document.hdf5\hdf5\H5Lget_val(input_loc_id input_name input_buf input_size input_lapl_id)
   ```
 
   <details>
@@ -3065,7 +3065,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Lget_val_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47746)
+- [`document.hdf5\H5Lget_val_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47746)
 
   H5Lget_val_by_idx() retrieves the value of the \Emph{n}-th link in a group, according to the specified order, `order`, within an index, `index.`
 
@@ -3074,7 +3074,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Lget_val_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47746):**
 
   ```lm2
-  document\hdf5\hdf5\H5Lget_val_by_idx(input_loc_id input_group_name input_idx_type input_order input_n input_buf input_size input_lapl_id)
+  document.hdf5\hdf5\H5Lget_val_by_idx(input_loc_id input_group_name input_idx_type input_order input_n input_buf input_size input_lapl_id)
   ```
 
   <details>
@@ -3126,7 +3126,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Lis_registered`](../../docs/core_catalog/bindings/document.lm2#L41202)
+- [`document.hdf5\H5Lis_registered`](../../docs/core_catalog/bindings/document.lm2#L41202)
 
   H5Lis_registered() tests whether a user-defined link class is currently registered, either by the HDF5 library or by the user through the use of H5Lregister().
 
@@ -3141,7 +3141,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Lis_registered`](../../docs/core_catalog/bindings/document.lm2#L41202):**
 
   ```lm2
-  document\hdf5\hdf5\H5Lis_registered(input_id)
+  document.hdf5\hdf5\H5Lis_registered(input_id)
   ```
 
   <details>
@@ -3170,7 +3170,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Literate1`](../../docs/core_catalog/bindings/document.lm2#L46733)
+- [`document.hdf5\H5Literate1`](../../docs/core_catalog/bindings/document.lm2#L46733)
 
   \op_data H5Literate1() iterates through the links in a file or group, `group_id`, in the order of the specified index, `idx_type`, using a user-defined callback routine op. H5Literate1() does not recursively follow links into subgroups of the specified group.
 
@@ -3193,7 +3193,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Literate1`](../../docs/core_catalog/bindings/document.lm2#L46733):**
 
   ```lm2
-  document\hdf5\hdf5\H5Literate1(input_grp_id input_idx_type input_order input_idx input_op input_op_data)
+  document.hdf5\hdf5\H5Literate1(input_grp_id input_idx_type input_order input_idx input_op input_op_data)
   ```
 
   <details>
@@ -3266,7 +3266,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Literate2`](../../docs/core_catalog/bindings/document.lm2#L46762)
+- [`document.hdf5\H5Literate2`](../../docs/core_catalog/bindings/document.lm2#L46762)
 
   \op_data H5Literate2() iterates through the links in a file or group, `group_id`, in the order of the specified index, `idx_type`, using a user-defined callback routine op. H5Literate2() does not recursively follow links into subgroups of the specified group.
 
@@ -3289,7 +3289,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Literate2`](../../docs/core_catalog/bindings/document.lm2#L46762):**
 
   ```lm2
-  document\hdf5\hdf5\H5Literate2(input_grp_id input_idx_type input_order input_idx input_op input_op_data)
+  document.hdf5\hdf5\H5Literate2(input_grp_id input_idx_type input_order input_idx input_op input_op_data)
   ```
 
   <details>
@@ -3356,7 +3356,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Literate_async`](../../docs/core_catalog/bindings/document.lm2#L43634)
+- [`document.hdf5\H5Literate_async`](../../docs/core_catalog/bindings/document.lm2#L43634)
 
   ------------------------------------------------------------------------- Function: H5Literate_async
 
@@ -3373,7 +3373,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Literate_async`](../../docs/core_catalog/bindings/document.lm2#L43634):**
 
   ```lm2
-  document\hdf5\hdf5\H5Literate_async(input_app_file input_app_func input_app_line input_group_id input_idx_type input_order input_idx_p input_op input_op_data input_es_id)
+  document.hdf5\hdf5\H5Literate_async(input_app_file input_app_func input_app_line input_group_id input_idx_type input_order input_idx_p input_op input_op_data input_es_id)
   ```
 
   <details>
@@ -3393,7 +3393,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Literate_by_name1`](../../docs/core_catalog/bindings/document.lm2#L47897)
+- [`document.hdf5\H5Literate_by_name1`](../../docs/core_catalog/bindings/document.lm2#L47897)
 
   \op_data \lapl_id
 
@@ -3416,7 +3416,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Literate_by_name1`](../../docs/core_catalog/bindings/document.lm2#L47897):**
 
   ```lm2
-  document\hdf5\hdf5\H5Literate_by_name1(input_loc_id input_group_name input_idx_type input_order input_idx input_op input_op_data input_lapl_id)
+  document.hdf5\hdf5\H5Literate_by_name1(input_loc_id input_group_name input_idx_type input_order input_idx input_op input_op_data input_lapl_id)
   ```
 
   <details>
@@ -3492,7 +3492,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Literate_by_name2`](../../docs/core_catalog/bindings/document.lm2#L47834)
+- [`document.hdf5\H5Literate_by_name2`](../../docs/core_catalog/bindings/document.lm2#L47834)
 
   \op_data \lapl_id H5Literate_by_name2() iterates through the links in a group specified by `loc_id` and `group_name`, in the order of the specified index, `idx_type`, using a user-defined callback routine op. H5Literate_by_name2() does not recursively follow links into subgroups of the specified group.
 
@@ -3515,7 +3515,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Literate_by_name2`](../../docs/core_catalog/bindings/document.lm2#L47834):**
 
   ```lm2
-  document\hdf5\hdf5\H5Literate_by_name2(input_loc_id input_group_name input_idx_type input_order input_idx input_op input_op_data input_lapl_id)
+  document.hdf5\hdf5\H5Literate_by_name2(input_loc_id input_group_name input_idx_type input_order input_idx input_op input_op_data input_lapl_id)
   ```
 
   <details>
@@ -3577,7 +3577,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Lmove`](../../docs/core_catalog/bindings/document.lm2#L49112)
+- [`document.hdf5\H5Lmove`](../../docs/core_catalog/bindings/document.lm2#L49112)
 
   H5Lmove() moves a link within an HDF5 file. The original link, src_name, is removed from `src_loc` and the new link, dst_name, is inserted at dst_loc. This change is accomplished as an atomic operation.
 
@@ -3590,7 +3590,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Lmove`](../../docs/core_catalog/bindings/document.lm2#L49112):**
 
   ```lm2
-  document\hdf5\hdf5\H5Lmove(input_src_loc input_src_name input_dst_loc input_dst_name input_lcpl_id input_lapl_id)
+  document.hdf5\hdf5\H5Lmove(input_src_loc input_src_name input_dst_loc input_dst_name input_lcpl_id input_lapl_id)
   ```
 
   <details>
@@ -3655,7 +3655,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Lregister`](../../docs/core_catalog/bindings/document.lm2#L58426)
+- [`document.hdf5\H5Lregister`](../../docs/core_catalog/bindings/document.lm2#L58426)
 
   H5Lregister() registers a class of user-defined links, or changes the behavior of an existing class.
 
@@ -3674,7 +3674,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Lregister`](../../docs/core_catalog/bindings/document.lm2#L58426):**
 
   ```lm2
-  document\hdf5\hdf5\H5Lregister(input_cls)
+  document.hdf5\hdf5\H5Lregister(input_cls)
   ```
 
   <details>
@@ -3840,7 +3840,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Lunpack_elink_val`](../../docs/core_catalog/bindings/document.lm2#L45458)
+- [`document.hdf5\H5Lunpack_elink_val`](../../docs/core_catalog/bindings/document.lm2#L45458)
 
   H5Lunpack_elink_val() decodes the external link information returned by H5Lget_val() in the `ext_linkval` buffer.
 
@@ -3853,7 +3853,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Lunpack_elink_val`](../../docs/core_catalog/bindings/document.lm2#L45458):**
 
   ```lm2
-  document\hdf5\hdf5\H5Lunpack_elink_val(input_ext_linkval input_link_size input_flags input_filename input_obj_path)
+  document.hdf5\hdf5\H5Lunpack_elink_val(input_ext_linkval input_link_size input_flags input_filename input_obj_path)
   ```
 
   <details>
@@ -3911,7 +3911,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Lunregister`](../../docs/core_catalog/bindings/document.lm2#L41189)
+- [`document.hdf5\H5Lunregister`](../../docs/core_catalog/bindings/document.lm2#L41189)
 
   H5Lunregister() unregisters a class of user-defined links, preventing them from being traversed, queried, moved, etc.
 
@@ -3924,7 +3924,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Lunregister`](../../docs/core_catalog/bindings/document.lm2#L41189):**
 
   ```lm2
-  document\hdf5\hdf5\H5Lunregister(input_id)
+  document.hdf5\hdf5\H5Lunregister(input_id)
   ```
 
   <details>
@@ -3954,7 +3954,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Lvisit1`](../../docs/core_catalog/bindings/document.lm2#L46566)
+- [`document.hdf5\H5Lvisit1`](../../docs/core_catalog/bindings/document.lm2#L46566)
 
   \op_data
 
@@ -3977,7 +3977,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Lvisit1`](../../docs/core_catalog/bindings/document.lm2#L46566):**
 
   ```lm2
-  document\hdf5\hdf5\H5Lvisit1(input_grp_id input_idx_type input_order input_op input_op_data)
+  document.hdf5\hdf5\H5Lvisit1(input_grp_id input_idx_type input_order input_op input_op_data)
   ```
 
   <details>
@@ -4080,7 +4080,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Lvisit2`](../../docs/core_catalog/bindings/document.lm2#L46593)
+- [`document.hdf5\H5Lvisit2`](../../docs/core_catalog/bindings/document.lm2#L46593)
 
   \op_data H5Lvisit2() is a recursive iteration function to visit all links in and below a group in an HDF5 file, thus providing a mechanism for an application to perform a common set of operations across all of those links or a dynamically selected subset. For non-recursive iteration across the members of a group, see H5Literate2().
 
@@ -4103,7 +4103,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Lvisit2`](../../docs/core_catalog/bindings/document.lm2#L46593):**
 
   ```lm2
-  document\hdf5\hdf5\H5Lvisit2(input_grp_id input_idx_type input_order input_op input_op_data)
+  document.hdf5\hdf5\H5Lvisit2(input_grp_id input_idx_type input_order input_op input_op_data)
   ```
 
   <details>
@@ -4194,7 +4194,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Lvisit_by_name1`](../../docs/core_catalog/bindings/document.lm2#L47288)
+- [`document.hdf5\H5Lvisit_by_name1`](../../docs/core_catalog/bindings/document.lm2#L47288)
 
   \op_data \lapl_id
 
@@ -4217,7 +4217,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Lvisit_by_name1`](../../docs/core_catalog/bindings/document.lm2#L47288):**
 
   ```lm2
-  document\hdf5\hdf5\H5Lvisit_by_name1(input_loc_id input_group_name input_idx_type input_order input_op input_op_data input_lapl_id)
+  document.hdf5\hdf5\H5Lvisit_by_name1(input_loc_id input_group_name input_idx_type input_order input_op input_op_data input_lapl_id)
   ```
 
   <details>
@@ -4323,7 +4323,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Lvisit_by_name2`](../../docs/core_catalog/bindings/document.lm2#L47315)
+- [`document.hdf5\H5Lvisit_by_name2`](../../docs/core_catalog/bindings/document.lm2#L47315)
 
   \op_data \lapl_id
 
@@ -4342,7 +4342,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Lvisit_by_name2`](../../docs/core_catalog/bindings/document.lm2#L47315):**
 
   ```lm2
-  document\hdf5\hdf5\H5Lvisit_by_name2(input_loc_id input_group_name input_idx_type input_order input_op input_op_data input_lapl_id)
+  document.hdf5\hdf5\H5Lvisit_by_name2(input_loc_id input_group_name input_idx_type input_order input_op input_op_data input_lapl_id)
   ```
 
   <details>
@@ -4450,7 +4450,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 | `op_data` | An iteration/conversion callback and its user state. The callback receives current-object information according to its contract. |
 | `fields`, `oinfo`, `idx_type`, `order`, `n`, `bufsize` | Index kind, iteration order and position n select an object. An info structure or capacity-bounded buffer receives metadata/name; fields selects requested information. |
 
-- [`document\hdf5\H5Oare_mdc_flushes_disabled`](../../docs/core_catalog/bindings/document.lm2#L53782)
+- [`document.hdf5\H5Oare_mdc_flushes_disabled`](../../docs/core_catalog/bindings/document.lm2#L53782)
 
   ------------------------------------------------------------------------- H5Oare_mdc_flushes_disabled() determines if an HDF5 object (dataset, group, committed datatype) has had flushes of metadata entries disabled.
 
@@ -4466,7 +4466,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Oare_mdc_flushes_disabled`](../../docs/core_catalog/bindings/document.lm2#L53782):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oare_mdc_flushes_disabled(input_object_id input_are_disabled)
+  document.hdf5\hdf5\H5Oare_mdc_flushes_disabled(input_object_id input_are_disabled)
   ```
 
   <details>
@@ -4508,7 +4508,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Oclose`](../../docs/core_catalog/bindings/document.lm2#L42254)
+- [`document.hdf5\H5Oclose`](../../docs/core_catalog/bindings/document.lm2#L42254)
 
   ------------------------------------------------------------------------- Function: H5Oclose
 
@@ -4519,7 +4519,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Oclose`](../../docs/core_catalog/bindings/document.lm2#L42254):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oclose(input_object_id)
+  document.hdf5\hdf5\H5Oclose(input_object_id)
   ```
 
   <details>
@@ -4544,7 +4544,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Oclose_async`](../../docs/core_catalog/bindings/document.lm2#L44647)
+- [`document.hdf5\H5Oclose_async`](../../docs/core_catalog/bindings/document.lm2#L44647)
 
   ------------------------------------------------------------------------- Function: H5Oclose_async
 
@@ -4555,7 +4555,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Oclose_async`](../../docs/core_catalog/bindings/document.lm2#L44647):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oclose_async(input_app_file input_app_func input_app_line input_object_id input_es_id)
+  document.hdf5\hdf5\H5Oclose_async(input_app_file input_app_func input_app_line input_object_id input_es_id)
   ```
 
   <details>
@@ -4575,7 +4575,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Ocopy`](../../docs/core_catalog/bindings/document.lm2#L49072)
+- [`document.hdf5\H5Ocopy`](../../docs/core_catalog/bindings/document.lm2#L49072)
 
   ------------------------------------------------------------------------- H5Ocopy() copies the group, dataset or committed datatype specified by `src_name` from the file or group specified by src_loc_id to the destination location `dst_loc_id.`
 
@@ -4588,7 +4588,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Ocopy`](../../docs/core_catalog/bindings/document.lm2#L49072):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ocopy(input_src_loc_id input_src_name input_dst_loc_id input_dst_name input_ocpypl_id input_lcpl_id)
+  document.hdf5\hdf5\H5Ocopy(input_src_loc_id input_src_name input_dst_loc_id input_dst_name input_ocpypl_id input_lcpl_id)
   ```
 
   <details>
@@ -4747,7 +4747,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Ocopy_async`](../../docs/core_catalog/bindings/document.lm2#L44127)
+- [`document.hdf5\H5Ocopy_async`](../../docs/core_catalog/bindings/document.lm2#L44127)
 
   ------------------------------------------------------------------------- Function: H5Ocopy_async
 
@@ -4758,7 +4758,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Ocopy_async`](../../docs/core_catalog/bindings/document.lm2#L44127):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ocopy_async(input_app_file input_app_func input_app_line input_src_loc_id input_src_name input_dst_loc_id input_dst_name input_ocpypl_id input_lcpl_id input_es_id)
+  document.hdf5\hdf5\H5Ocopy_async(input_app_file input_app_func input_app_line input_src_loc_id input_src_name input_dst_loc_id input_dst_name input_ocpypl_id input_lcpl_id input_es_id)
   ```
 
   <details>
@@ -4778,7 +4778,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Odecr_refcount`](../../docs/core_catalog/bindings/document.lm2#L42263)
+- [`document.hdf5\H5Odecr_refcount`](../../docs/core_catalog/bindings/document.lm2#L42263)
 
   ------------------------------------------------------------------------- Function: H5Odecr_refcount
 
@@ -4790,7 +4790,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Odecr_refcount`](../../docs/core_catalog/bindings/document.lm2#L42263):**
 
   ```lm2
-  document\hdf5\hdf5\H5Odecr_refcount(input_object_id)
+  document.hdf5\hdf5\H5Odecr_refcount(input_object_id)
   ```
 
   <a id="worked-capi_cac2dd5d7b073388"></a>
@@ -4799,7 +4799,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   Check the HDF5 status after `H5Odecr_refcount`.
 
   ```lm2
-  status :document\hdf5\hdf5\herr_t document\hdf5\hdf5\H5Odecr_refcount(object_id)
+  status :document.hdf5\hdf5\herr_t document.hdf5\hdf5\H5Odecr_refcount(object_id)
   failed :int (status < 0)
   ```
 
@@ -4829,7 +4829,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Odisable_mdc_flushes`](../../docs/core_catalog/bindings/document.lm2#L42274)
+- [`document.hdf5\H5Odisable_mdc_flushes`](../../docs/core_catalog/bindings/document.lm2#L42274)
 
   ------------------------------------------------------------------------- H5Odisable_mdc_flushes(), H5Oenable_mdc_flushes() and associated flush functions can be used to control the flushing of entries from a file's metadata cache.
 
@@ -4843,7 +4843,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Odisable_mdc_flushes`](../../docs/core_catalog/bindings/document.lm2#L42274):**
 
   ```lm2
-  document\hdf5\hdf5\H5Odisable_mdc_flushes(input_object_id)
+  document.hdf5\hdf5\H5Odisable_mdc_flushes(input_object_id)
   ```
 
   <details>
@@ -4891,7 +4891,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Oenable_mdc_flushes`](../../docs/core_catalog/bindings/document.lm2#L42285)
+- [`document.hdf5\H5Oenable_mdc_flushes`](../../docs/core_catalog/bindings/document.lm2#L42285)
 
   ------------------------------------------------------------------------- H5Oenable_mdc_flushes(), H5Odisable_mdc_flushes() and associated flush functions can be used to control the flushing of entries from a file's metadata cache.
 
@@ -4905,7 +4905,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Oenable_mdc_flushes`](../../docs/core_catalog/bindings/document.lm2#L42285):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oenable_mdc_flushes(input_object_id)
+  document.hdf5\hdf5\H5Oenable_mdc_flushes(input_object_id)
   ```
 
   <details>
@@ -4951,7 +4951,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Oexists_by_name`](../../docs/core_catalog/bindings/document.lm2#L48915)
+- [`document.hdf5\H5Oexists_by_name`](../../docs/core_catalog/bindings/document.lm2#L48915)
 
   ------------------------------------------------------------------------- H5Oexists_by_name() allows an application to determine whether the link `name` in the group or file specified with `loc_id` resolves to an HDF5 object to open or if the link dangles. The link may be of any type, but hard links will always resolve to objects and do not need to be verified.
 
@@ -4969,7 +4969,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Oexists_by_name`](../../docs/core_catalog/bindings/document.lm2#L48915):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oexists_by_name(input_loc_id input_name input_lapl_id)
+  document.hdf5\hdf5\H5Oexists_by_name(input_loc_id input_name input_lapl_id)
   ```
 
   <details>
@@ -5059,7 +5059,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Oflush`](../../docs/core_catalog/bindings/document.lm2#L42231)
+- [`document.hdf5\H5Oflush`](../../docs/core_catalog/bindings/document.lm2#L42231)
 
   ------------------------------------------------------------------------- Function: H5Oflush
 
@@ -5070,7 +5070,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Oflush`](../../docs/core_catalog/bindings/document.lm2#L42231):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oflush(input_obj_id)
+  document.hdf5\hdf5\H5Oflush(input_obj_id)
   ```
 
   <details>
@@ -5090,7 +5090,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Oflush_async`](../../docs/core_catalog/bindings/document.lm2#L44627)
+- [`document.hdf5\H5Oflush_async`](../../docs/core_catalog/bindings/document.lm2#L44627)
 
   ------------------------------------------------------------------------- Function: H5Oflush_async
 
@@ -5101,7 +5101,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Oflush_async`](../../docs/core_catalog/bindings/document.lm2#L44627):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oflush_async(input_app_file input_app_func input_app_line input_obj_id input_es_id)
+  document.hdf5\hdf5\H5Oflush_async(input_app_file input_app_func input_app_line input_obj_id input_es_id)
   ```
 
   <details>
@@ -5121,7 +5121,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Oget_comment`](../../docs/core_catalog/bindings/document.lm2#L53011)
+- [`document.hdf5\H5Oget_comment`](../../docs/core_catalog/bindings/document.lm2#L53011)
 
   ------------------------------------------------------------------------- H5Oget_comment() retrieves the comment for the specified object in the buffer `comment.`
 
@@ -5133,7 +5133,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Oget_comment`](../../docs/core_catalog/bindings/document.lm2#L53011):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oget_comment(input_obj_id input_comment input_bufsize)
+  document.hdf5\hdf5\H5Oget_comment(input_obj_id input_comment input_bufsize)
   ```
 
   <details>
@@ -5170,7 +5170,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Oget_comment_by_name`](../../docs/core_catalog/bindings/document.lm2#L49881)
+- [`document.hdf5\H5Oget_comment_by_name`](../../docs/core_catalog/bindings/document.lm2#L49881)
 
   ------------------------------------------------------------------------- H5Oget_comment_by_name() retrieves the comment for an object in the buffer `comment.`
 
@@ -5182,7 +5182,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Oget_comment_by_name`](../../docs/core_catalog/bindings/document.lm2#L49881):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oget_comment_by_name(input_loc_id input_name input_comment input_bufsize input_lapl_id)
+  document.hdf5\hdf5\H5Oget_comment_by_name(input_loc_id input_name input_comment input_bufsize input_lapl_id)
   ```
 
   <details>
@@ -5229,7 +5229,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Oget_info1`](../../docs/core_catalog/bindings/document.lm2#L52575)
+- [`document.hdf5\H5Oget_info1`](../../docs/core_catalog/bindings/document.lm2#L52575)
 
   ------------------------------------------------------------------------- H5Oget_info1() specifies an object by its identifier, `loc_id` , and retrieves the metadata describing that object in `oinfo.`
 
@@ -5238,7 +5238,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Oget_info1`](../../docs/core_catalog/bindings/document.lm2#L52575):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oget_info1(input_loc_id input_oinfo)
+  document.hdf5\hdf5\H5Oget_info1(input_loc_id input_oinfo)
   ```
 
   <details>
@@ -5285,7 +5285,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Oget_info2`](../../docs/core_catalog/bindings/document.lm2#L52594)
+- [`document.hdf5\H5Oget_info2`](../../docs/core_catalog/bindings/document.lm2#L52594)
 
   ------------------------------------------------------------------------- H5Oget_info2() specifies an object by its identifier, `loc_id` , and retrieves the metadata describing that object in `oinfo` , an H5O_info1_t `struct.` This `struct` type is described in H5Oget_info1().
 
@@ -5294,7 +5294,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Oget_info2`](../../docs/core_catalog/bindings/document.lm2#L52594):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oget_info2(input_loc_id input_oinfo input_fields)
+  document.hdf5\hdf5\H5Oget_info2(input_loc_id input_oinfo input_fields)
   ```
 
   <details>
@@ -5335,7 +5335,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Oget_info3`](../../docs/core_catalog/bindings/document.lm2#L52612)
+- [`document.hdf5\H5Oget_info3`](../../docs/core_catalog/bindings/document.lm2#L52612)
 
   ------------------------------------------------------------------------- H5Oget_info3() specifies an object by its identifier, `loc_id` , and retrieves the metadata describing that object in `oinfo.`
 
@@ -5344,7 +5344,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Oget_info3`](../../docs/core_catalog/bindings/document.lm2#L52612):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oget_info3(input_loc_id input_oinfo input_fields)
+  document.hdf5\hdf5\H5Oget_info3(input_loc_id input_oinfo input_fields)
   ```
 
   <details>
@@ -5387,7 +5387,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Oget_info_by_idx1`](../../docs/core_catalog/bindings/document.lm2#L47637)
+- [`document.hdf5\H5Oget_info_by_idx1`](../../docs/core_catalog/bindings/document.lm2#L47637)
 
   -------------------------------------------------------------------------
 
@@ -5396,7 +5396,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Oget_info_by_idx1`](../../docs/core_catalog/bindings/document.lm2#L47637):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oget_info_by_idx1(input_loc_id input_group_name input_idx_type input_order input_n input_oinfo input_lapl_id)
+  document.hdf5\hdf5\H5Oget_info_by_idx1(input_loc_id input_group_name input_idx_type input_order input_n input_oinfo input_lapl_id)
   ```
 
   <details>
@@ -5438,7 +5438,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Oget_info_by_idx2`](../../docs/core_catalog/bindings/document.lm2#L47664)
+- [`document.hdf5\H5Oget_info_by_idx2`](../../docs/core_catalog/bindings/document.lm2#L47664)
 
   -------------------------------------------------------------------------
 
@@ -5447,7 +5447,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Oget_info_by_idx2`](../../docs/core_catalog/bindings/document.lm2#L47664):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oget_info_by_idx2(input_loc_id input_group_name input_idx_type input_order input_n input_oinfo input_fields input_lapl_id)
+  document.hdf5\hdf5\H5Oget_info_by_idx2(input_loc_id input_group_name input_idx_type input_order input_n input_oinfo input_fields input_lapl_id)
   ```
 
   <details>
@@ -5492,7 +5492,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Oget_info_by_idx3`](../../docs/core_catalog/bindings/document.lm2#L47691)
+- [`document.hdf5\H5Oget_info_by_idx3`](../../docs/core_catalog/bindings/document.lm2#L47691)
 
   -------------------------------------------------------------------------
 
@@ -5501,7 +5501,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Oget_info_by_idx3`](../../docs/core_catalog/bindings/document.lm2#L47691):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oget_info_by_idx3(input_loc_id input_group_name input_idx_type input_order input_n input_oinfo input_fields input_lapl_id)
+  document.hdf5\hdf5\H5Oget_info_by_idx3(input_loc_id input_group_name input_idx_type input_order input_n input_oinfo input_fields input_lapl_id)
   ```
 
   <details>
@@ -5543,7 +5543,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Oget_info_by_name1`](../../docs/core_catalog/bindings/document.lm2#L49710)
+- [`document.hdf5\H5Oget_info_by_name1`](../../docs/core_catalog/bindings/document.lm2#L49710)
 
   ------------------------------------------------------------------------- H5Oget_info_by_name1() specifies an object's location and name, `loc_id` and `name`, respectively, and retrieves the metadata describing that object in `oinfo`, an H5O_info1_t `struct.`
 
@@ -5552,7 +5552,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Oget_info_by_name1`](../../docs/core_catalog/bindings/document.lm2#L49710):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oget_info_by_name1(input_loc_id input_name input_oinfo input_lapl_id)
+  document.hdf5\hdf5\H5Oget_info_by_name1(input_loc_id input_name input_oinfo input_lapl_id)
   ```
 
   <details>
@@ -5588,7 +5588,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Oget_info_by_name2`](../../docs/core_catalog/bindings/document.lm2#L49733)
+- [`document.hdf5\H5Oget_info_by_name2`](../../docs/core_catalog/bindings/document.lm2#L49733)
 
   ------------------------------------------------------------------------- H5Oget_info_by_name2() specifies an object's location and name, `loc_id` and name, respectively, and retrieves the metadata describing that object in `oinfo`, an H5O_info1_t `struct.`
 
@@ -5597,7 +5597,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Oget_info_by_name2`](../../docs/core_catalog/bindings/document.lm2#L49733):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oget_info_by_name2(input_loc_id input_name input_oinfo input_fields input_lapl_id)
+  document.hdf5\hdf5\H5Oget_info_by_name2(input_loc_id input_name input_oinfo input_fields input_lapl_id)
   ```
 
   <details>
@@ -5632,7 +5632,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Oget_info_by_name3`](../../docs/core_catalog/bindings/document.lm2#L49756)
+- [`document.hdf5\H5Oget_info_by_name3`](../../docs/core_catalog/bindings/document.lm2#L49756)
 
   ------------------------------------------------------------------------- H5Oget_info_by_name3() specifies an object's location and name, loc_id and `name`, respectively, and retrieves the metadata describing that object in `oinfo`, an H5O_info2_t struct.
 
@@ -5641,7 +5641,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Oget_info_by_name3`](../../docs/core_catalog/bindings/document.lm2#L49756):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oget_info_by_name3(input_loc_id input_name input_oinfo input_fields input_lapl_id)
+  document.hdf5\hdf5\H5Oget_info_by_name3(input_loc_id input_name input_oinfo input_fields input_lapl_id)
   ```
 
   <details>
@@ -5674,12 +5674,12 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Oget_info_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L44389)
+- [`document.hdf5\H5Oget_info_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L44389)
 
   **Call shape [`H5Oget_info_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L44389):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oget_info_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_name input_oinfo input_fields input_lapl_id input_es_id)
+  document.hdf5\hdf5\H5Oget_info_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_name input_oinfo input_fields input_lapl_id input_es_id)
   ```
 
   **C implementation:** [H5O.c:1175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-1175)
@@ -5692,7 +5692,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Oget_native_info`](../../docs/core_catalog/bindings/document.lm2#L52647)
+- [`document.hdf5\H5Oget_native_info`](../../docs/core_catalog/bindings/document.lm2#L52647)
 
   ------------------------------------------------------------------------- H5Oget_native_info() retrieves the native file format information for an object specified by `loc_id.`
 
@@ -5701,7 +5701,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Oget_native_info`](../../docs/core_catalog/bindings/document.lm2#L52647):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oget_native_info(input_loc_id input_oinfo input_fields)
+  document.hdf5\hdf5\H5Oget_native_info(input_loc_id input_oinfo input_fields)
   ```
 
   <details>
@@ -5731,7 +5731,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Oget_native_info_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47718)
+- [`document.hdf5\H5Oget_native_info_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47718)
 
   -------------------------------------------------------------------------
 
@@ -5740,7 +5740,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Oget_native_info_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47718):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oget_native_info_by_idx(input_loc_id input_group_name input_idx_type input_order input_n input_oinfo input_fields input_lapl_id)
+  document.hdf5\hdf5\H5Oget_native_info_by_idx(input_loc_id input_group_name input_idx_type input_order input_n input_oinfo input_fields input_lapl_id)
   ```
 
   <details>
@@ -5773,7 +5773,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Oget_native_info_by_name`](../../docs/core_catalog/bindings/document.lm2#L49778)
+- [`document.hdf5\H5Oget_native_info_by_name`](../../docs/core_catalog/bindings/document.lm2#L49778)
 
   ------------------------------------------------------------------------- H5Oget_native_info_by_name() retrieves the native file format information for an object specified by `loc_id` and the name \p name.
 
@@ -5782,7 +5782,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Oget_native_info_by_name`](../../docs/core_catalog/bindings/document.lm2#L49778):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oget_native_info_by_name(input_loc_id input_name input_oinfo input_fields input_lapl_id)
+  document.hdf5\hdf5\H5Oget_native_info_by_name(input_loc_id input_name input_oinfo input_fields input_lapl_id)
   ```
 
   <details>
@@ -5811,7 +5811,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Oincr_refcount`](../../docs/core_catalog/bindings/document.lm2#L42294)
+- [`document.hdf5\H5Oincr_refcount`](../../docs/core_catalog/bindings/document.lm2#L42294)
 
   ------------------------------------------------------------------------- Function: H5Oincr_refcount
 
@@ -5823,7 +5823,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Oincr_refcount`](../../docs/core_catalog/bindings/document.lm2#L42294):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oincr_refcount(input_object_id)
+  document.hdf5\hdf5\H5Oincr_refcount(input_object_id)
   ```
 
   <details>
@@ -5850,7 +5850,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Olink`](../../docs/core_catalog/bindings/document.lm2#L50553)
+- [`document.hdf5\H5Olink`](../../docs/core_catalog/bindings/document.lm2#L50553)
 
   ------------------------------------------------------------------------- H5Olink() creates a new hard link to an object in an HDF5 file. new_loc_id and \p `new_link_name` specify the location and name of the new link, while `object_id` identifies the object that the link points to.
 
@@ -5881,7 +5881,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Olink`](../../docs/core_catalog/bindings/document.lm2#L50553):**
 
   ```lm2
-  document\hdf5\hdf5\H5Olink(input_obj_id input_new_loc_id input_new_name input_lcpl_id input_lapl_id)
+  document.hdf5\hdf5\H5Olink(input_obj_id input_new_loc_id input_new_name input_lcpl_id input_lapl_id)
   ```
 
   <details>
@@ -5942,7 +5942,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Oopen`](../../docs/core_catalog/bindings/document.lm2#L48864)
+- [`document.hdf5\H5Oopen`](../../docs/core_catalog/bindings/document.lm2#L48864)
 
   ------------------------------------------------------------------------- H5Oopen() opens a group, dataset, or committed (named) datatype specified by a location, `loc_id`, and a path name, `name`, in an HDF5 file.
 
@@ -5957,7 +5957,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Oopen`](../../docs/core_catalog/bindings/document.lm2#L48864):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oopen(input_loc_id input_name input_lapl_id)
+  document.hdf5\hdf5\H5Oopen(input_loc_id input_name input_lapl_id)
   ```
 
   <details>
@@ -6015,7 +6015,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Oopen_async`](../../docs/core_catalog/bindings/document.lm2#L44232)
+- [`document.hdf5\H5Oopen_async`](../../docs/core_catalog/bindings/document.lm2#L44232)
 
   ------------------------------------------------------------------------- Function: H5Oopen_async
 
@@ -6027,7 +6027,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Oopen_async`](../../docs/core_catalog/bindings/document.lm2#L44232):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oopen_async(input_app_file input_app_func input_app_line input_loc_id input_name input_lapl_id input_es_id)
+  document.hdf5\hdf5\H5Oopen_async(input_app_file input_app_func input_app_line input_loc_id input_name input_lapl_id input_es_id)
   ```
 
   <details>
@@ -6047,7 +6047,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Oopen_by_addr`](../../docs/core_catalog/bindings/document.lm2#L50434)
+- [`document.hdf5\H5Oopen_by_addr`](../../docs/core_catalog/bindings/document.lm2#L50434)
 
   ------------------------------------------------------------------------- H5Oopen_by_addr() opens a group, dataset, or committed (named) datatype using its address within an HDF5 file, `addr.` The resulting opened object is identical to an object opened with H5Oopen() and should be closed with H5Oclose() or an object-type-specific closing function (such as H5Gclose()) when no longer needed.
 
@@ -6061,7 +6061,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Oopen_by_addr`](../../docs/core_catalog/bindings/document.lm2#L50434):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oopen_by_addr(input_loc_id input_addr)
+  document.hdf5\hdf5\H5Oopen_by_addr(input_loc_id input_addr)
   ```
 
   <details>
@@ -6138,7 +6138,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Oopen_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47439)
+- [`document.hdf5\H5Oopen_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47439)
 
   -------------------------------------------------------------------------
 
@@ -6152,7 +6152,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Oopen_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47439):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oopen_by_idx(input_loc_id input_group_name input_idx_type input_order input_n input_lapl_id)
+  document.hdf5\hdf5\H5Oopen_by_idx(input_loc_id input_group_name input_idx_type input_order input_n input_lapl_id)
   ```
 
   <details>
@@ -6220,7 +6220,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Oopen_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L43699)
+- [`document.hdf5\H5Oopen_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L43699)
 
   ------------------------------------------------------------------------- Function: H5Oopen_by_idx_async
 
@@ -6232,7 +6232,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Oopen_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L43699):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oopen_by_idx_async(input_app_file input_app_func input_app_line input_loc_id input_group_name input_idx_type input_order input_n input_lapl_id input_es_id)
+  document.hdf5\hdf5\H5Oopen_by_idx_async(input_app_file input_app_func input_app_line input_loc_id input_group_name input_idx_type input_order input_n input_lapl_id input_es_id)
   ```
 
   <details>
@@ -6252,7 +6252,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Oopen_by_token`](../../docs/core_catalog/bindings/document.lm2#L45987)
+- [`document.hdf5\H5Oopen_by_token`](../../docs/core_catalog/bindings/document.lm2#L45987)
 
   ------------------------------------------------------------------------- H5Oopen_by_token() opens an object specified by the object identifier, `loc_id` and object token, `token.`
 
@@ -6266,7 +6266,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Oopen_by_token`](../../docs/core_catalog/bindings/document.lm2#L45987):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oopen_by_token(input_loc_id input_token)
+  document.hdf5\hdf5\H5Oopen_by_token(input_loc_id input_token)
   ```
 
   <details>
@@ -6291,7 +6291,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Orefresh`](../../docs/core_catalog/bindings/document.lm2#L42307)
+- [`document.hdf5\H5Orefresh`](../../docs/core_catalog/bindings/document.lm2#L42307)
 
   ------------------------------------------------------------------------- Function: H5Orefresh
 
@@ -6302,7 +6302,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Orefresh`](../../docs/core_catalog/bindings/document.lm2#L42307):**
 
   ```lm2
-  document\hdf5\hdf5\H5Orefresh(input_oid)
+  document.hdf5\hdf5\H5Orefresh(input_oid)
   ```
 
   <details>
@@ -6322,7 +6322,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Orefresh_async`](../../docs/core_catalog/bindings/document.lm2#L44668)
+- [`document.hdf5\H5Orefresh_async`](../../docs/core_catalog/bindings/document.lm2#L44668)
 
   ------------------------------------------------------------------------- Function: H5Orefresh_async
 
@@ -6333,7 +6333,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Orefresh_async`](../../docs/core_catalog/bindings/document.lm2#L44668):**
 
   ```lm2
-  document\hdf5\hdf5\H5Orefresh_async(input_app_file input_app_func input_app_line input_oid input_es_id)
+  document.hdf5\hdf5\H5Orefresh_async(input_app_file input_app_func input_app_line input_oid input_es_id)
   ```
 
   <details>
@@ -6353,7 +6353,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Oset_comment`](../../docs/core_catalog/bindings/document.lm2#L47064)
+- [`document.hdf5\H5Oset_comment`](../../docs/core_catalog/bindings/document.lm2#L47064)
 
   ------------------------------------------------------------------------- H5Oset_comment() sets the comment for the specified object to the contents of `comment.` Any previously existing comment is overwritten.
 
@@ -6366,7 +6366,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Oset_comment`](../../docs/core_catalog/bindings/document.lm2#L47064):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oset_comment(input_obj_id input_comment)
+  document.hdf5\hdf5\H5Oset_comment(input_obj_id input_comment)
   ```
 
   <details>
@@ -6412,7 +6412,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Oset_comment_by_name`](../../docs/core_catalog/bindings/document.lm2#L48337)
+- [`document.hdf5\H5Oset_comment_by_name`](../../docs/core_catalog/bindings/document.lm2#L48337)
 
   ------------------------------------------------------------------------- H5Oset_comment_by_name() sets the comment for the specified object to the contents of `comment.` Any previously existing comment is overwritten.
 
@@ -6425,7 +6425,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Oset_comment_by_name`](../../docs/core_catalog/bindings/document.lm2#L48337):**
 
   ```lm2
-  document\hdf5\hdf5\H5Oset_comment_by_name(input_loc_id input_name input_comment input_lapl_id)
+  document.hdf5\hdf5\H5Oset_comment_by_name(input_loc_id input_name input_comment input_lapl_id)
   ```
 
   <details>
@@ -6482,7 +6482,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Otoken_cmp`](../../docs/core_catalog/bindings/document.lm2#L53168)
+- [`document.hdf5\H5Otoken_cmp`](../../docs/core_catalog/bindings/document.lm2#L53168)
 
   ------------------------------------------------------------------------- H5Otoken_cmp() compares two VOL connector object tokens, `token1` and `token2` for the file or group identifier specified by `loc_id.` Both object tokens must be from the same VOL connector class.
 
@@ -6499,7 +6499,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Otoken_cmp`](../../docs/core_catalog/bindings/document.lm2#L53168):**
 
   ```lm2
-  document\hdf5\hdf5\H5Otoken_cmp(input_loc_id input_token1 input_token2 input_cmp_value)
+  document.hdf5\hdf5\H5Otoken_cmp(input_loc_id input_token1 input_token2 input_cmp_value)
   ```
 
   <details>
@@ -6555,7 +6555,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Otoken_from_str`](../../docs/core_catalog/bindings/document.lm2#L49798)
+- [`document.hdf5\H5Otoken_from_str`](../../docs/core_catalog/bindings/document.lm2#L49798)
 
   ------------------------------------------------------------------------- H5Otoken_from_str() deserializes a string, `token_str`, into a connector object token, `token`, for the object specified by the location identifier, `loc_id.`
 
@@ -6569,7 +6569,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Otoken_from_str`](../../docs/core_catalog/bindings/document.lm2#L49798):**
 
   ```lm2
-  document\hdf5\hdf5\H5Otoken_from_str(input_loc_id input_token_str input_token)
+  document.hdf5\hdf5\H5Otoken_from_str(input_loc_id input_token_str input_token)
   ```
 
   <details>
@@ -6594,7 +6594,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Otoken_to_str`](../../docs/core_catalog/bindings/document.lm2#L53188)
+- [`document.hdf5\H5Otoken_to_str`](../../docs/core_catalog/bindings/document.lm2#L53188)
 
   ------------------------------------------------------------------------- H5Otoken_to_str() serializes a connector's object token specified by token and the location identifier for the object, `loc_id`, into a string, `token_str.`
 
@@ -6608,7 +6608,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Otoken_to_str`](../../docs/core_catalog/bindings/document.lm2#L53188):**
 
   ```lm2
-  document\hdf5\hdf5\H5Otoken_to_str(input_loc_id input_token input_token_str)
+  document.hdf5\hdf5\H5Otoken_to_str(input_loc_id input_token input_token_str)
   ```
 
   <details>
@@ -6633,7 +6633,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Ovisit1`](../../docs/core_catalog/bindings/document.lm2#L46620)
+- [`document.hdf5\H5Ovisit1`](../../docs/core_catalog/bindings/document.lm2#L46620)
 
   -------------------------------------------------------------------------
 
@@ -6658,7 +6658,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Ovisit1`](../../docs/core_catalog/bindings/document.lm2#L46620):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ovisit1(input_obj_id input_idx_type input_order input_op input_op_data)
+  document.hdf5\hdf5\H5Ovisit1(input_obj_id input_idx_type input_order input_op input_op_data)
   ```
 
   <details>
@@ -6754,7 +6754,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Ovisit2`](../../docs/core_catalog/bindings/document.lm2#L46649)
+- [`document.hdf5\H5Ovisit2`](../../docs/core_catalog/bindings/document.lm2#L46649)
 
   -------------------------------------------------------------------------
 
@@ -6779,7 +6779,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Ovisit2`](../../docs/core_catalog/bindings/document.lm2#L46649):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ovisit2(input_obj_id input_idx_type input_order input_op input_op_data input_fields)
+  document.hdf5\hdf5\H5Ovisit2(input_obj_id input_idx_type input_order input_op input_op_data input_fields)
   ```
 
   <details>
@@ -6879,7 +6879,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Ovisit3`](../../docs/core_catalog/bindings/document.lm2#L46678)
+- [`document.hdf5\H5Ovisit3`](../../docs/core_catalog/bindings/document.lm2#L46678)
 
   -------------------------------------------------------------------------
 
@@ -6904,7 +6904,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Ovisit3`](../../docs/core_catalog/bindings/document.lm2#L46678):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ovisit3(input_obj_id input_idx_type input_order input_op input_op_data input_fields)
+  document.hdf5\hdf5\H5Ovisit3(input_obj_id input_idx_type input_order input_op input_op_data input_fields)
   ```
 
   <details>
@@ -7010,7 +7010,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Ovisit_by_name1`](../../docs/core_catalog/bindings/document.lm2#L47347)
+- [`document.hdf5\H5Ovisit_by_name1`](../../docs/core_catalog/bindings/document.lm2#L47347)
 
   ------------------------------------------------------------------------- loc_id, that will serve as root of the iteration \idx_type
 
@@ -7035,7 +7035,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Ovisit_by_name1`](../../docs/core_catalog/bindings/document.lm2#L47347):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ovisit_by_name1(input_loc_id input_obj_name input_idx_type input_order input_op input_op_data input_lapl_id)
+  document.hdf5\hdf5\H5Ovisit_by_name1(input_loc_id input_obj_name input_idx_type input_order input_op input_op_data input_lapl_id)
   ```
 
   <details>
@@ -7153,7 +7153,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Ovisit_by_name2`](../../docs/core_catalog/bindings/document.lm2#L47381)
+- [`document.hdf5\H5Ovisit_by_name2`](../../docs/core_catalog/bindings/document.lm2#L47381)
 
   ------------------------------------------------------------------------- loc_id, that will serve as root of the iteration \idx_type
 
@@ -7178,7 +7178,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Ovisit_by_name2`](../../docs/core_catalog/bindings/document.lm2#L47381):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ovisit_by_name2(input_loc_id input_obj_name input_idx_type input_order input_op input_op_data input_fields input_lapl_id)
+  document.hdf5\hdf5\H5Ovisit_by_name2(input_loc_id input_obj_name input_idx_type input_order input_op input_op_data input_fields input_lapl_id)
   ```
 
   <details>
@@ -7298,7 +7298,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Ovisit_by_name3`](../../docs/core_catalog/bindings/document.lm2#L47415)
+- [`document.hdf5\H5Ovisit_by_name3`](../../docs/core_catalog/bindings/document.lm2#L47415)
 
   ------------------------------------------------------------------------- loc_id, that will serve as root of the iteration \idx_type
 
@@ -7323,7 +7323,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Ovisit_by_name3`](../../docs/core_catalog/bindings/document.lm2#L47415):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ovisit_by_name3(input_loc_id input_obj_name input_idx_type input_order input_op input_op_data input_fields input_lapl_id)
+  document.hdf5\hdf5\H5Ovisit_by_name3(input_loc_id input_obj_name input_idx_type input_order input_op input_op_data input_fields input_lapl_id)
   ```
 
   <details>
@@ -7437,7 +7437,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5open`](../../docs/core_catalog/bindings/document.lm2#L58257)
+- [`document.hdf5\H5open`](../../docs/core_catalog/bindings/document.lm2#L58257)
 
   ------------------------------------------------------------------------- Function: H5open
 
@@ -7448,7 +7448,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5open`](../../docs/core_catalog/bindings/document.lm2#L58257):**
 
   ```lm2
-  document\hdf5\hdf5\H5open()
+  document.hdf5\hdf5\H5open()
   ```
 
   <details>
@@ -7482,7 +7482,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 | `size` | Index kind, iteration order and position n select an object. An info structure or capacity-bounded buffer receives metadata/name; fields selects requested information. |
 | `data`, `buffer`, `attr_data`, `type_size`, `type_class` | Attribute/dataset data or a datatype’s textual description. A get/read buffer receives values; set/make takes source values. Type_size/type_class reports element information. |
 
-- [`document\hdf5\H5LTfind_attribute`](../../docs/core_catalog/bindings/document.lm2#L47001)
+- [`document.hdf5\H5LTfind_attribute`](../../docs/core_catalog/bindings/document.lm2#L47001)
 
   ------------------------------------------------------------------------- H5LTfind_attribute() determines whether an attribute named name exists attached to the object specified by `loc_id.`
 
@@ -7497,7 +7497,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LTfind_attribute`](../../docs/core_catalog/bindings/document.lm2#L47001):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTfind_attribute(input_loc_id input_name)
+  document.hdf5\hdf5\H5LTfind_attribute(input_loc_id input_name)
   ```
 
   <a id="worked-capi_49844accc28ae356"></a>
@@ -7506,7 +7506,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   Check the HDF5 status after `H5LTfind_attribute`.
 
   ```lm2
-  status :document\hdf5\hdf5\H5HL_DLL_herr_t document\hdf5\hdf5\H5LTfind_attribute(loc_id name)
+  status :document.hdf5\hdf5\H5HL_DLL_herr_t document.hdf5\hdf5\H5LTfind_attribute(loc_id name)
   failed :int (status < 0)
   ```
 
@@ -7542,7 +7542,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5LTget_attribute`](../../docs/core_catalog/bindings/document.lm2#L48435)
+- [`document.hdf5\H5LTget_attribute`](../../docs/core_catalog/bindings/document.lm2#L48435)
 
   ------------------------------------------------------------------------- H5LTget_attribute() reads an attribute named attr_name with the memory type `mem_type_id.`
 
@@ -7557,7 +7557,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LTget_attribute`](../../docs/core_catalog/bindings/document.lm2#L48435):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTget_attribute(input_loc_id input_obj_name input_attr_name input_mem_type_id input_data)
+  document.hdf5\hdf5\H5LTget_attribute(input_loc_id input_obj_name input_attr_name input_mem_type_id input_data)
   ```
 
   <details>
@@ -7580,7 +7580,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5LTget_attribute_char`](../../docs/core_catalog/bindings/document.lm2#L48500)
+- [`document.hdf5\H5LTget_attribute_char`](../../docs/core_catalog/bindings/document.lm2#L48500)
 
   ------------------------------------------------------------------------- H5LTget_attribute_char() reads an attribute named attr_name that is attached to the object specified by the name `obj_name.` The datatype of the attribute is #H5T_NATIVE_CHAR.
 
@@ -7595,7 +7595,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LTget_attribute_char`](../../docs/core_catalog/bindings/document.lm2#L48500):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTget_attribute_char(input_loc_id input_obj_name input_attr_name input_data)
+  document.hdf5\hdf5\H5LTget_attribute_char(input_loc_id input_obj_name input_attr_name input_data)
   ```
 
   <details>
@@ -7618,7 +7618,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5LTget_attribute_double`](../../docs/core_catalog/bindings/document.lm2#L48533)
+- [`document.hdf5\H5LTget_attribute_double`](../../docs/core_catalog/bindings/document.lm2#L48533)
 
   ------------------------------------------------------------------------- H5LTget_attribute_double() reads an attribute named attr_name that is attached to the object specified by the name `obj_name.` The HDF5 datatype of the attribute is #H5T_NATIVE_DOUBLE.
 
@@ -7633,7 +7633,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LTget_attribute_double`](../../docs/core_catalog/bindings/document.lm2#L48533):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTget_attribute_double(input_loc_id input_obj_name input_attr_name input_data)
+  document.hdf5\hdf5\H5LTget_attribute_double(input_loc_id input_obj_name input_attr_name input_data)
   ```
 
   <details>
@@ -7656,7 +7656,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5LTget_attribute_float`](../../docs/core_catalog/bindings/document.lm2#L48553)
+- [`document.hdf5\H5LTget_attribute_float`](../../docs/core_catalog/bindings/document.lm2#L48553)
 
   ------------------------------------------------------------------------- H5LTget_attribute_float() reads an attribute named attr_name that is attached to the object specified by the name `obj_name.` The HDF5 datatype of the attribute is #H5T_NATIVE_FLOAT.
 
@@ -7671,7 +7671,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LTget_attribute_float`](../../docs/core_catalog/bindings/document.lm2#L48553):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTget_attribute_float(input_loc_id input_obj_name input_attr_name input_data)
+  document.hdf5\hdf5\H5LTget_attribute_float(input_loc_id input_obj_name input_attr_name input_data)
   ```
 
   <details>
@@ -7694,7 +7694,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5LTget_attribute_info`](../../docs/core_catalog/bindings/document.lm2#L48577)
+- [`document.hdf5\H5LTget_attribute_info`](../../docs/core_catalog/bindings/document.lm2#L48577)
 
   ------------------------------------------------------------------------- H5LTget_attribute_info() gets information about an attribute named `attr_name` attached to the object specified by the name `obj_name.`
 
@@ -7707,7 +7707,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LTget_attribute_info`](../../docs/core_catalog/bindings/document.lm2#L48577):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTget_attribute_info(input_loc_id input_obj_name input_attr_name input_dims input_type_class input_type_size)
+  document.hdf5\hdf5\H5LTget_attribute_info(input_loc_id input_obj_name input_attr_name input_dims input_type_class input_type_size)
   ```
 
   <details>
@@ -7733,7 +7733,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5LTget_attribute_int`](../../docs/core_catalog/bindings/document.lm2#L48597)
+- [`document.hdf5\H5LTget_attribute_int`](../../docs/core_catalog/bindings/document.lm2#L48597)
 
   ------------------------------------------------------------------------- H5LTget_attribute_int() reads an attribute named attr_name that is attached to the object specified by the name `obj_name.` The HDF5 datatype of the attribute is #H5T_NATIVE_INT.
 
@@ -7748,7 +7748,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LTget_attribute_int`](../../docs/core_catalog/bindings/document.lm2#L48597):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTget_attribute_int(input_loc_id input_obj_name input_attr_name input_data)
+  document.hdf5\hdf5\H5LTget_attribute_int(input_loc_id input_obj_name input_attr_name input_data)
   ```
 
   <details>
@@ -7771,7 +7771,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5LTget_attribute_long`](../../docs/core_catalog/bindings/document.lm2#L48636)
+- [`document.hdf5\H5LTget_attribute_long`](../../docs/core_catalog/bindings/document.lm2#L48636)
 
   ------------------------------------------------------------------------- H5LTget_attribute_long() reads an attribute named attr_name that is attached to the object specified by the name `obj_name.` The HDF5 datatype of the attribute is #H5T_NATIVE_LONG.
 
@@ -7786,7 +7786,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LTget_attribute_long`](../../docs/core_catalog/bindings/document.lm2#L48636):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTget_attribute_long(input_loc_id input_obj_name input_attr_name input_data)
+  document.hdf5\hdf5\H5LTget_attribute_long(input_loc_id input_obj_name input_attr_name input_data)
   ```
 
   <details>
@@ -7809,7 +7809,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5LTget_attribute_long_long`](../../docs/core_catalog/bindings/document.lm2#L48655)
+- [`document.hdf5\H5LTget_attribute_long_long`](../../docs/core_catalog/bindings/document.lm2#L48655)
 
   ------------------------------------------------------------------------- H5LTget_attribute_long_long() reads the attribute specified by `loc_id` and `obj_name.`
 
@@ -7824,7 +7824,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LTget_attribute_long_long`](../../docs/core_catalog/bindings/document.lm2#L48655):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTget_attribute_long_long(input_loc_id input_obj_name input_attr_name input_data)
+  document.hdf5\hdf5\H5LTget_attribute_long_long(input_loc_id input_obj_name input_attr_name input_data)
   ```
 
   <details>
@@ -7847,7 +7847,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5LTget_attribute_ndims`](../../docs/core_catalog/bindings/document.lm2#L48616)
+- [`document.hdf5\H5LTget_attribute_ndims`](../../docs/core_catalog/bindings/document.lm2#L48616)
 
   ------------------------------------------------------------------------- H5LTget_attribute_ndims() gets the dimensionality of an attribute named `attr_name` that is attached to the object specified by the name `obj_name.`
 
@@ -7860,7 +7860,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LTget_attribute_ndims`](../../docs/core_catalog/bindings/document.lm2#L48616):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTget_attribute_ndims(input_loc_id input_obj_name input_attr_name input_rank)
+  document.hdf5\hdf5\H5LTget_attribute_ndims(input_loc_id input_obj_name input_attr_name input_rank)
   ```
 
   <details>
@@ -7883,7 +7883,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5LTget_attribute_short`](../../docs/core_catalog/bindings/document.lm2#L48675)
+- [`document.hdf5\H5LTget_attribute_short`](../../docs/core_catalog/bindings/document.lm2#L48675)
 
   ------------------------------------------------------------------------- H5LTget_attribute_short() reads an attribute named attr_name that is attached to the object specified by the name `obj_name.` The HDF5 datatype of the attribute is #H5T_NATIVE_SHORT
 
@@ -7898,7 +7898,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LTget_attribute_short`](../../docs/core_catalog/bindings/document.lm2#L48675):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTget_attribute_short(input_loc_id input_obj_name input_attr_name input_data)
+  document.hdf5\hdf5\H5LTget_attribute_short(input_loc_id input_obj_name input_attr_name input_data)
   ```
 
   <details>
@@ -7921,7 +7921,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5LTget_attribute_string`](../../docs/core_catalog/bindings/document.lm2#L48513)
+- [`document.hdf5\H5LTget_attribute_string`](../../docs/core_catalog/bindings/document.lm2#L48513)
 
   ------------------------------------------------------------------------- H5LTget_attribute_string() reads an attribute named attr_name that is attached to the object specified by the name `obj_name.` The datatype is a string.
 
@@ -7936,7 +7936,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LTget_attribute_string`](../../docs/core_catalog/bindings/document.lm2#L48513):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTget_attribute_string(input_loc_id input_obj_name input_attr_name input_data)
+  document.hdf5\hdf5\H5LTget_attribute_string(input_loc_id input_obj_name input_attr_name input_data)
   ```
 
   <details>
@@ -7965,7 +7965,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5LTget_attribute_uchar`](../../docs/core_catalog/bindings/document.lm2#L48695)
+- [`document.hdf5\H5LTget_attribute_uchar`](../../docs/core_catalog/bindings/document.lm2#L48695)
 
   ------------------------------------------------------------------------- H5LTget_attribute_uchar() reads an attribute named attr_name that is attached to the object specified by the name `obj_name.` The HDF5 datatype of the attribute is #H5T_NATIVE_UCHAR
 
@@ -7980,7 +7980,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LTget_attribute_uchar`](../../docs/core_catalog/bindings/document.lm2#L48695):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTget_attribute_uchar(input_loc_id input_obj_name input_attr_name input_data)
+  document.hdf5\hdf5\H5LTget_attribute_uchar(input_loc_id input_obj_name input_attr_name input_data)
   ```
 
   <details>
@@ -8003,7 +8003,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5LTget_attribute_uint`](../../docs/core_catalog/bindings/document.lm2#L48715)
+- [`document.hdf5\H5LTget_attribute_uint`](../../docs/core_catalog/bindings/document.lm2#L48715)
 
   ------------------------------------------------------------------------- H5LTget_attribute_uint() reads an attribute named attr_name that is attached to the object specified by the name `obj_name.` The HDF5 datatype of the attribute is #H5T_NATIVE_INT.
 
@@ -8018,7 +8018,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LTget_attribute_uint`](../../docs/core_catalog/bindings/document.lm2#L48715):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTget_attribute_uint(input_loc_id input_obj_name input_attr_name input_data)
+  document.hdf5\hdf5\H5LTget_attribute_uint(input_loc_id input_obj_name input_attr_name input_data)
   ```
 
   <details>
@@ -8041,7 +8041,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5LTget_attribute_ullong`](../../docs/core_catalog/bindings/document.lm2#L48755)
+- [`document.hdf5\H5LTget_attribute_ullong`](../../docs/core_catalog/bindings/document.lm2#L48755)
 
   ------------------------------------------------------------------------- H5LTget_attribute_ullong() reads an attribute named attr_name that is attached to the object specified by the name `obj_name.` The HDF5 datatype of the attribute is #H5T_NATIVE_ULLONG.
 
@@ -8056,7 +8056,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LTget_attribute_ullong`](../../docs/core_catalog/bindings/document.lm2#L48755):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTget_attribute_ullong(input_loc_id input_obj_name input_attr_name input_data)
+  document.hdf5\hdf5\H5LTget_attribute_ullong(input_loc_id input_obj_name input_attr_name input_data)
   ```
 
   <details>
@@ -8079,7 +8079,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5LTget_attribute_ulong`](../../docs/core_catalog/bindings/document.lm2#L48735)
+- [`document.hdf5\H5LTget_attribute_ulong`](../../docs/core_catalog/bindings/document.lm2#L48735)
 
   ------------------------------------------------------------------------- H5LTget_attribute_ulong() reads an attribute named attr_name that is attached to the object specified by the name `obj_name.` The HDF5 datatype of the attribute is #H5T_NATIVE_ULONG.
 
@@ -8094,7 +8094,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LTget_attribute_ulong`](../../docs/core_catalog/bindings/document.lm2#L48735):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTget_attribute_ulong(input_loc_id input_obj_name input_attr_name input_data)
+  document.hdf5\hdf5\H5LTget_attribute_ulong(input_loc_id input_obj_name input_attr_name input_data)
   ```
 
   <details>
@@ -8117,7 +8117,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5LTget_attribute_ushort`](../../docs/core_catalog/bindings/document.lm2#L48775)
+- [`document.hdf5\H5LTget_attribute_ushort`](../../docs/core_catalog/bindings/document.lm2#L48775)
 
   ------------------------------------------------------------------------- H5LTget_attribute_ushort() reads an attribute named attr_name that is attached to the object specified by the name `obj_name.` The HDF5 datatype of the attribute is #H5T_NATIVE_USHORT.
 
@@ -8132,7 +8132,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LTget_attribute_ushort`](../../docs/core_catalog/bindings/document.lm2#L48775):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTget_attribute_ushort(input_loc_id input_obj_name input_attr_name input_data)
+  document.hdf5\hdf5\H5LTget_attribute_ushort(input_loc_id input_obj_name input_attr_name input_data)
   ```
 
   <details>
@@ -8155,7 +8155,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5LTset_attribute_char`](../../docs/core_catalog/bindings/document.lm2#L48067)
+- [`document.hdf5\H5LTset_attribute_char`](../../docs/core_catalog/bindings/document.lm2#L48067)
 
   ------------------------------------------------------------------------- H5LTset_attribute_char() creates and writes a numerical attribute named `attr_name` and attaches it to the object specified by the name `obj_name.` The attribute has a dimensionality of 1. The HDF5 datatype of the attribute is #H5T_NATIVE_CHAR.
 
@@ -8170,7 +8170,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LTset_attribute_char`](../../docs/core_catalog/bindings/document.lm2#L48067):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTset_attribute_char(input_loc_id input_obj_name input_attr_name input_buffer input_size)
+  document.hdf5\hdf5\H5LTset_attribute_char(input_loc_id input_obj_name input_attr_name input_buffer input_size)
   ```
 
   <details>
@@ -8193,7 +8193,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5LTset_attribute_double`](../../docs/core_catalog/bindings/document.lm2#L48090)
+- [`document.hdf5\H5LTset_attribute_double`](../../docs/core_catalog/bindings/document.lm2#L48090)
 
   ------------------------------------------------------------------------- H5LTset_attribute_double() creates and writes a numerical attribute named `attr_name` and attaches it to the object specified by the name `obj_name.` The attribute has a dimensionality of 1. The HDF5 datatype of the attribute is #H5T_NATIVE_DOUBLE.
 
@@ -8208,7 +8208,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LTset_attribute_double`](../../docs/core_catalog/bindings/document.lm2#L48090):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTset_attribute_double(input_loc_id input_obj_name input_attr_name input_buffer input_size)
+  document.hdf5\hdf5\H5LTset_attribute_double(input_loc_id input_obj_name input_attr_name input_buffer input_size)
   ```
 
   <details>
@@ -8231,7 +8231,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5LTset_attribute_float`](../../docs/core_catalog/bindings/document.lm2#L48114)
+- [`document.hdf5\H5LTset_attribute_float`](../../docs/core_catalog/bindings/document.lm2#L48114)
 
   ------------------------------------------------------------------------- H5LTset_attribute_float() creates and writes a numerical floating point attribute named `attr_name` and attaches it to the object specified by the name `obj_name.` The attribute has a dimensionality of 1. The HDF5 datatype of the attribute is #H5T_NATIVE_FLOAT.
 
@@ -8246,7 +8246,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LTset_attribute_float`](../../docs/core_catalog/bindings/document.lm2#L48114):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTset_attribute_float(input_loc_id input_obj_name input_attr_name input_buffer input_size)
+  document.hdf5\hdf5\H5LTset_attribute_float(input_loc_id input_obj_name input_attr_name input_buffer input_size)
   ```
 
   <details>
@@ -8269,7 +8269,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5LTset_attribute_int`](../../docs/core_catalog/bindings/document.lm2#L48137)
+- [`document.hdf5\H5LTset_attribute_int`](../../docs/core_catalog/bindings/document.lm2#L48137)
 
   ------------------------------------------------------------------------- H5LTset_attribute_int() creates and writes a numerical integer attribute named `attr_name` and attaches it to the object specified by the name `obj_name.` The attribute has a dimensionality of 1. The HDF5 datatype of the attribute is #H5T_NATIVE_INT.
 
@@ -8284,7 +8284,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LTset_attribute_int`](../../docs/core_catalog/bindings/document.lm2#L48137):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTset_attribute_int(input_loc_id input_obj_name input_attr_name input_buffer input_size)
+  document.hdf5\hdf5\H5LTset_attribute_int(input_loc_id input_obj_name input_attr_name input_buffer input_size)
   ```
 
   <details>
@@ -8307,7 +8307,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5LTset_attribute_long`](../../docs/core_catalog/bindings/document.lm2#L48160)
+- [`document.hdf5\H5LTset_attribute_long`](../../docs/core_catalog/bindings/document.lm2#L48160)
 
   ------------------------------------------------------------------------- H5LTset_attribute_long() creates and writes a numerical attribute named `attr_name` and attaches it to the object specified by the name `obj_name.` The attribute has a dimensionality of 1. The HDF5 datatype of the attribute is #H5T_NATIVE_LONG.
 
@@ -8322,7 +8322,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LTset_attribute_long`](../../docs/core_catalog/bindings/document.lm2#L48160):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTset_attribute_long(input_loc_id input_obj_name input_attr_name input_buffer input_size)
+  document.hdf5\hdf5\H5LTset_attribute_long(input_loc_id input_obj_name input_attr_name input_buffer input_size)
   ```
 
   <details>
@@ -8345,7 +8345,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5LTset_attribute_long_long`](../../docs/core_catalog/bindings/document.lm2#L48182)
+- [`document.hdf5\H5LTset_attribute_long_long`](../../docs/core_catalog/bindings/document.lm2#L48182)
 
   ------------------------------------------------------------------------- H5LTset_attribute_long_long() creates and writes a numerical attribute named `attr_name` and attaches it to the object specified by the name `obj_name.`
 
@@ -8360,7 +8360,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LTset_attribute_long_long`](../../docs/core_catalog/bindings/document.lm2#L48182):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTset_attribute_long_long(input_loc_id input_obj_name input_attr_name input_buffer input_size)
+  document.hdf5\hdf5\H5LTset_attribute_long_long(input_loc_id input_obj_name input_attr_name input_buffer input_size)
   ```
 
   <details>
@@ -8386,7 +8386,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5LTset_attribute_short`](../../docs/core_catalog/bindings/document.lm2#L48205)
+- [`document.hdf5\H5LTset_attribute_short`](../../docs/core_catalog/bindings/document.lm2#L48205)
 
   ------------------------------------------------------------------------- H5LTset_attribute_short() creates and writes a numerical attribute named `attr_name` and attaches it to the object specified by the name `obj_name.` The attribute has a dimensionality of 1. The HDF5 datatype of the attribute is #H5T_NATIVE_SHORT.
 
@@ -8401,7 +8401,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LTset_attribute_short`](../../docs/core_catalog/bindings/document.lm2#L48205):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTset_attribute_short(input_loc_id input_obj_name input_attr_name input_buffer input_size)
+  document.hdf5\hdf5\H5LTset_attribute_short(input_loc_id input_obj_name input_attr_name input_buffer input_size)
   ```
 
   <details>
@@ -8424,7 +8424,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5LTset_attribute_string`](../../docs/core_catalog/bindings/document.lm2#L48024)
+- [`document.hdf5\H5LTset_attribute_string`](../../docs/core_catalog/bindings/document.lm2#L48024)
 
   ------------------------------------------------------------------------- H5LTset_attribute_string() creates and writes a string attribute named `attr_name` and attaches it to the object specified by the name `obj_name.` If the attribute already exists, it is overwritten.
 
@@ -8439,7 +8439,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LTset_attribute_string`](../../docs/core_catalog/bindings/document.lm2#L48024):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTset_attribute_string(input_loc_id input_obj_name input_attr_name input_attr_data)
+  document.hdf5\hdf5\H5LTset_attribute_string(input_loc_id input_obj_name input_attr_name input_attr_data)
   ```
 
   <details>
@@ -8463,7 +8463,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5LTset_attribute_uchar`](../../docs/core_catalog/bindings/document.lm2#L48228)
+- [`document.hdf5\H5LTset_attribute_uchar`](../../docs/core_catalog/bindings/document.lm2#L48228)
 
   ------------------------------------------------------------------------- H5LTset_attribute_uchar() creates and writes a numerical attribute named `attr_name` and attaches it to the object specified by the name `obj_name.` The attribute has a dimensionality of 1. The HDF5 datatype of the attribute is #H5T_NATIVE_UCHAR.
 
@@ -8478,7 +8478,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LTset_attribute_uchar`](../../docs/core_catalog/bindings/document.lm2#L48228):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTset_attribute_uchar(input_loc_id input_obj_name input_attr_name input_buffer input_size)
+  document.hdf5\hdf5\H5LTset_attribute_uchar(input_loc_id input_obj_name input_attr_name input_buffer input_size)
   ```
 
   <details>
@@ -8501,7 +8501,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5LTset_attribute_uint`](../../docs/core_catalog/bindings/document.lm2#L48251)
+- [`document.hdf5\H5LTset_attribute_uint`](../../docs/core_catalog/bindings/document.lm2#L48251)
 
   ------------------------------------------------------------------------- H5LTset_attribute_uint() creates and writes a numerical integer attribute named `attr_name` and attaches it to the object specified by the name `obj_name.` The attribute has a dimensionality of 1. The HDF5 datatype of the attribute is #H5T_NATIVE_UINT.
 
@@ -8516,7 +8516,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LTset_attribute_uint`](../../docs/core_catalog/bindings/document.lm2#L48251):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTset_attribute_uint(input_loc_id input_obj_name input_attr_name input_buffer input_size)
+  document.hdf5\hdf5\H5LTset_attribute_uint(input_loc_id input_obj_name input_attr_name input_buffer input_size)
   ```
 
   <details>
@@ -8539,7 +8539,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5LTset_attribute_ullong`](../../docs/core_catalog/bindings/document.lm2#L48295)
+- [`document.hdf5\H5LTset_attribute_ullong`](../../docs/core_catalog/bindings/document.lm2#L48295)
 
   ------------------------------------------------------------------------- H5LTset_attribute_ullong() creates and writes a numerical attribute named `attr_name` and attaches it to the object specified by the name `obj_name.`
 
@@ -8554,7 +8554,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LTset_attribute_ullong`](../../docs/core_catalog/bindings/document.lm2#L48295):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTset_attribute_ullong(input_loc_id input_obj_name input_attr_name input_buffer input_size)
+  document.hdf5\hdf5\H5LTset_attribute_ullong(input_loc_id input_obj_name input_attr_name input_buffer input_size)
   ```
 
   <details>
@@ -8580,7 +8580,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5LTset_attribute_ulong`](../../docs/core_catalog/bindings/document.lm2#L48274)
+- [`document.hdf5\H5LTset_attribute_ulong`](../../docs/core_catalog/bindings/document.lm2#L48274)
 
   ------------------------------------------------------------------------- H5LTset_attribute_ulong() creates and writes a numerical attribute named `attr_name` and attaches it to the object specified by the name `obj_name.` The attribute has a dimensionality of 1. The HDF5 datatype of the attribute is #H5T_NATIVE_ULONG.
 
@@ -8595,7 +8595,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LTset_attribute_ulong`](../../docs/core_catalog/bindings/document.lm2#L48274):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTset_attribute_ulong(input_loc_id input_obj_name input_attr_name input_buffer input_size)
+  document.hdf5\hdf5\H5LTset_attribute_ulong(input_loc_id input_obj_name input_attr_name input_buffer input_size)
   ```
 
   <details>
@@ -8618,7 +8618,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5LTset_attribute_ushort`](../../docs/core_catalog/bindings/document.lm2#L48318)
+- [`document.hdf5\H5LTset_attribute_ushort`](../../docs/core_catalog/bindings/document.lm2#L48318)
 
   ------------------------------------------------------------------------- H5LTset_attribute_ushort() creates and writes a numerical attribute named `attr_name` and attaches it to the object specified by the name `obj_name.` The attribute has a dimensionality of 1. The HDF5 datatype of the attribute is #H5T_NATIVE_USHORT.
 
@@ -8633,7 +8633,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LTset_attribute_ushort`](../../docs/core_catalog/bindings/document.lm2#L48318):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTset_attribute_ushort(input_loc_id input_obj_name input_attr_name input_buffer input_size)
+  document.hdf5\hdf5\H5LTset_attribute_ushort(input_loc_id input_obj_name input_attr_name input_buffer input_size)
   ```
 
   <details>
@@ -8667,7 +8667,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 | `size` | Index kind, iteration order and position n select an object. An info structure or capacity-bounded buffer receives metadata/name; fields selects requested information. |
 | `ref_ptr`, `oapl_id`, `rapl_id`, `ref`, `ref_type`, `src_ref_ptr`, `dst_ref_ptr`, `ref1_ptr` | An HDF5 reference to an object, attribute or region. Ref_type sets the reference kind; src/dst is used for copying, two refs for comparison, and access lists for opening the target. |
 
-- [`document\hdf5\H5Rcopy`](../../docs/core_catalog/bindings/document.lm2#L57924)
+- [`document.hdf5\H5Rcopy`](../../docs/core_catalog/bindings/document.lm2#L57924)
 
   -------------------------------------------------------------------------- H5Rcopy() creates a copy of an existing reference. src_ref_ptr points to the reference to copy, and `dst_ref_ptr` is the pointer to the destination reference.
 
@@ -8680,7 +8680,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Rcopy`](../../docs/core_catalog/bindings/document.lm2#L57924):**
 
   ```lm2
-  document\hdf5\hdf5\H5Rcopy(input_src_ref_ptr input_dst_ref_ptr)
+  document.hdf5\hdf5\H5Rcopy(input_src_ref_ptr input_dst_ref_ptr)
   ```
 
   <details>
@@ -8709,7 +8709,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Rcreate`](../../docs/core_catalog/bindings/document.lm2#L56887)
+- [`document.hdf5\H5Rcreate`](../../docs/core_catalog/bindings/document.lm2#L56887)
 
   -------------------------------------------------------------------------- H5Rcreate() creates the reference, `ref`, of the type specified in ref_type, pointing to the object `name` located at `loc_id.`
 
@@ -8722,7 +8722,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Rcreate`](../../docs/core_catalog/bindings/document.lm2#L56887):**
 
   ```lm2
-  document\hdf5\hdf5\H5Rcreate(input_ref input_loc_id input_name input_ref_type input_space_id)
+  document.hdf5\hdf5\H5Rcreate(input_ref input_loc_id input_name input_ref_type input_space_id)
   ```
 
   <details>
@@ -8764,7 +8764,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Rcreate_attr`](../../docs/core_catalog/bindings/document.lm2#L48458)
+- [`document.hdf5\H5Rcreate_attr`](../../docs/core_catalog/bindings/document.lm2#L48458)
 
   -------------------------------------------------------------------------- H5Rcreate_attr() creates the reference, `ref_ptr`, pointing to the attribute named `attr_name` and attached to the object named `name` located at `loc_id.`
 
@@ -8777,7 +8777,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Rcreate_attr`](../../docs/core_catalog/bindings/document.lm2#L48458):**
 
   ```lm2
-  document\hdf5\hdf5\H5Rcreate_attr(input_loc_id input_name input_attr_name input_oapl_id input_ref_ptr)
+  document.hdf5\hdf5\H5Rcreate_attr(input_loc_id input_name input_attr_name input_oapl_id input_ref_ptr)
   ```
 
   <details>
@@ -8819,7 +8819,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Rcreate_object`](../../docs/core_catalog/bindings/document.lm2#L49399)
+- [`document.hdf5\H5Rcreate_object`](../../docs/core_catalog/bindings/document.lm2#L49399)
 
   -------------------------------------------------------------------------- H5Rcreate_object() creates a reference pointing to the object named `name` located at `loc_id.` The parameters \p loc_id and `name` are used to locate the object.
 
@@ -8832,7 +8832,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Rcreate_object`](../../docs/core_catalog/bindings/document.lm2#L49399):**
 
   ```lm2
-  document\hdf5\hdf5\H5Rcreate_object(input_loc_id input_name input_oapl_id input_ref_ptr)
+  document.hdf5\hdf5\H5Rcreate_object(input_loc_id input_name input_oapl_id input_ref_ptr)
   ```
 
   <details>
@@ -8870,7 +8870,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Rcreate_region`](../../docs/core_catalog/bindings/document.lm2#L49312)
+- [`document.hdf5\H5Rcreate_region`](../../docs/core_catalog/bindings/document.lm2#L49312)
 
   -------------------------------------------------------------------------- H5Rcreate_region() creates the reference, `ref_ptr`, pointing to the region represented by `space_id` within the object named name located at `loc_id.`
 
@@ -8883,7 +8883,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Rcreate_region`](../../docs/core_catalog/bindings/document.lm2#L49312):**
 
   ```lm2
-  document\hdf5\hdf5\H5Rcreate_region(input_loc_id input_name input_space_id input_oapl_id input_ref_ptr)
+  document.hdf5\hdf5\H5Rcreate_region(input_loc_id input_name input_space_id input_oapl_id input_ref_ptr)
   ```
 
   <details>
@@ -8926,7 +8926,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Rdereference1`](../../docs/core_catalog/bindings/document.lm2#L46058)
+- [`document.hdf5\H5Rdereference1`](../../docs/core_catalog/bindings/document.lm2#L46058)
 
   -------------------------------------------------------------------------- Given a reference, `ref`, to an object or a region in an object, H5Rdereference1() opens that object and returns an identifier.
 
@@ -8941,7 +8941,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Rdereference1`](../../docs/core_catalog/bindings/document.lm2#L46058):**
 
   ```lm2
-  document\hdf5\hdf5\H5Rdereference1(input_obj_id input_ref_type input_ref)
+  document.hdf5\hdf5\H5Rdereference1(input_obj_id input_ref_type input_ref)
   ```
 
   <details>
@@ -8989,7 +8989,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Rdereference2`](../../docs/core_catalog/bindings/document.lm2#L50490)
+- [`document.hdf5\H5Rdereference2`](../../docs/core_catalog/bindings/document.lm2#L50490)
 
   -------------------------------------------------------------------------- Given a reference, `ref`, to an object or a region in an object, H5Rdereference2() opens that object and returns an identifier.
 
@@ -9004,7 +9004,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Rdereference2`](../../docs/core_catalog/bindings/document.lm2#L50490):**
 
   ```lm2
-  document\hdf5\hdf5\H5Rdereference2(input_obj_id input_oapl_id input_ref_type input_ref)
+  document.hdf5\hdf5\H5Rdereference2(input_obj_id input_oapl_id input_ref_type input_ref)
   ```
 
   <details>
@@ -9054,7 +9054,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Rdestroy`](../../docs/core_catalog/bindings/document.lm2#L58382)
+- [`document.hdf5\H5Rdestroy`](../../docs/core_catalog/bindings/document.lm2#L58382)
 
   -------------------------------------------------------------------------- Given a reference, `ref_ptr`, to an object, region or attribute attached to an object, H5Rdestroy() releases allocated resources from a previous create call.
 
@@ -9067,7 +9067,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Rdestroy`](../../docs/core_catalog/bindings/document.lm2#L58382):**
 
   ```lm2
-  document\hdf5\hdf5\H5Rdestroy(input_ref_ptr)
+  document.hdf5\hdf5\H5Rdestroy(input_ref_ptr)
   ```
 
   <details>
@@ -9096,7 +9096,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Requal`](../../docs/core_catalog/bindings/document.lm2#L58442)
+- [`document.hdf5\H5Requal`](../../docs/core_catalog/bindings/document.lm2#L58442)
 
   -------------------------------------------------------------------------- H5Requal() determines whether two references point to the same object, region or attribute.
 
@@ -9111,7 +9111,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Requal`](../../docs/core_catalog/bindings/document.lm2#L58442):**
 
   ```lm2
-  document\hdf5\hdf5\H5Requal(input_ref1_ptr input_ref2_ptr)
+  document.hdf5\hdf5\H5Requal(input_ref1_ptr input_ref2_ptr)
   ```
 
   <details>
@@ -9139,7 +9139,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Rget_attr_name`](../../docs/core_catalog/bindings/document.lm2#L57941)
+- [`document.hdf5\H5Rget_attr_name`](../../docs/core_catalog/bindings/document.lm2#L57941)
 
   -------------------------------------------------------------------------- H5Rget_attr_name() retrieves the attribute name for the attribute reference pointed to by `ref_ptr.`
 
@@ -9148,7 +9148,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Rget_attr_name`](../../docs/core_catalog/bindings/document.lm2#L57941):**
 
   ```lm2
-  document\hdf5\hdf5\H5Rget_attr_name(input_ref_ptr input_name input_size)
+  document.hdf5\hdf5\H5Rget_attr_name(input_ref_ptr input_name input_size)
   ```
 
   <details>
@@ -9170,7 +9170,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Rget_file_name`](../../docs/core_catalog/bindings/document.lm2#L57952)
+- [`document.hdf5\H5Rget_file_name`](../../docs/core_catalog/bindings/document.lm2#L57952)
 
   -------------------------------------------------------------------------- H5Rget_file_name() retrieves the file name for the object, region or attribute reference pointed to by `ref_ptr.`
 
@@ -9179,7 +9179,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Rget_file_name`](../../docs/core_catalog/bindings/document.lm2#L57952):**
 
   ```lm2
-  document\hdf5\hdf5\H5Rget_file_name(input_ref_ptr input_name input_size)
+  document.hdf5\hdf5\H5Rget_file_name(input_ref_ptr input_name input_size)
   ```
 
   <details>
@@ -9201,7 +9201,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Rget_name`](../../docs/core_catalog/bindings/document.lm2#L46102)
+- [`document.hdf5\H5Rget_name`](../../docs/core_catalog/bindings/document.lm2#L46102)
 
   -------------------------------------------------------------------------- H5Rget_name() retrieves a name for the object identified by `ref.`\n loc_id is used to identify the file containing the reference. It can be the file identifier for the file containing the reference or an identifier for any object in that file.
 
@@ -9212,7 +9212,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Rget_name`](../../docs/core_catalog/bindings/document.lm2#L46102):**
 
   ```lm2
-  document\hdf5\hdf5\H5Rget_name(input_loc_id input_ref_type input_ref input_name input_size)
+  document.hdf5\hdf5\H5Rget_name(input_loc_id input_ref_type input_ref input_name input_size)
   ```
 
   <details>
@@ -9252,7 +9252,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Rget_obj_name`](../../docs/core_catalog/bindings/document.lm2#L56658)
+- [`document.hdf5\H5Rget_obj_name`](../../docs/core_catalog/bindings/document.lm2#L56658)
 
   -------------------------------------------------------------------------- H5Rget_obj_name() retrieves the object name for the object, region or attribute reference pointed to by `ref_ptr.`
 
@@ -9263,7 +9263,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Rget_obj_name`](../../docs/core_catalog/bindings/document.lm2#L56658):**
 
   ```lm2
-  document\hdf5\hdf5\H5Rget_obj_name(input_ref_ptr input_rapl_id input_name input_size)
+  document.hdf5\hdf5\H5Rget_obj_name(input_ref_ptr input_rapl_id input_name input_size)
   ```
 
   <details>
@@ -9299,7 +9299,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Rget_obj_type1`](../../docs/core_catalog/bindings/document.lm2#L46041)
+- [`document.hdf5\H5Rget_obj_type1`](../../docs/core_catalog/bindings/document.lm2#L46041)
 
   -------------------------------------------------------------------------- Given an object reference, `ref`, H5Rget_obj_type1() returns the type of the referenced object.
 
@@ -9314,7 +9314,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Rget_obj_type1`](../../docs/core_catalog/bindings/document.lm2#L46041):**
 
   ```lm2
-  document\hdf5\hdf5\H5Rget_obj_type1(input_id input_ref_type input_ref)
+  document.hdf5\hdf5\H5Rget_obj_type1(input_id input_ref_type input_ref)
   ```
 
   <details>
@@ -9381,7 +9381,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Rget_obj_type2`](../../docs/core_catalog/bindings/document.lm2#L46077)
+- [`document.hdf5\H5Rget_obj_type2`](../../docs/core_catalog/bindings/document.lm2#L46077)
 
   -------------------------------------------------------------------------- Given an object reference, `ref`, H5Rget_obj_type2() returns the type of the referenced object in `obj_type.`
 
@@ -9390,7 +9390,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Rget_obj_type2`](../../docs/core_catalog/bindings/document.lm2#L46077):**
 
   ```lm2
-  document\hdf5\hdf5\H5Rget_obj_type2(input_id input_ref_type input_ref input_obj_type)
+  document.hdf5\hdf5\H5Rget_obj_type2(input_id input_ref_type input_ref input_obj_type)
   ```
 
   <details>
@@ -9445,7 +9445,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Rget_obj_type3`](../../docs/core_catalog/bindings/document.lm2#L56637)
+- [`document.hdf5\H5Rget_obj_type3`](../../docs/core_catalog/bindings/document.lm2#L56637)
 
   -------------------------------------------------------------------------- Given a reference, `ref_ptr`, H5Rget_obj_type3() retrieves the type of the referenced object in `obj_type.`
 
@@ -9454,7 +9454,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Rget_obj_type3`](../../docs/core_catalog/bindings/document.lm2#L56637):**
 
   ```lm2
-  document\hdf5\hdf5\H5Rget_obj_type3(input_ref_ptr input_rapl_id input_obj_type)
+  document.hdf5\hdf5\H5Rget_obj_type3(input_ref_ptr input_rapl_id input_obj_type)
   ```
 
   <details>
@@ -9484,7 +9484,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Rget_region`](../../docs/core_catalog/bindings/document.lm2#L46023)
+- [`document.hdf5\H5Rget_region`](../../docs/core_catalog/bindings/document.lm2#L46023)
 
   -------------------------------------------------------------------------- H5Rget_region() creates a copy of the dataspace of the dataset pointed to by a region reference, `ref`, and defines a selection matching the selection pointed to by ref within the dataspace copy.
 
@@ -9499,7 +9499,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Rget_region`](../../docs/core_catalog/bindings/document.lm2#L46023):**
 
   ```lm2
-  document\hdf5\hdf5\H5Rget_region(input_dataset input_ref_type input_ref)
+  document.hdf5\hdf5\H5Rget_region(input_dataset input_ref_type input_ref)
   ```
 
   <details>
@@ -9536,7 +9536,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Rget_type`](../../docs/core_catalog/bindings/document.lm2#L58455)
+- [`document.hdf5\H5Rget_type`](../../docs/core_catalog/bindings/document.lm2#L58455)
 
   -------------------------------------------------------------------------- Given a reference, `ref_ptr`, H5Rget_type() returns the type of the reference.
 
@@ -9549,7 +9549,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Rget_type`](../../docs/core_catalog/bindings/document.lm2#L58455):**
 
   ```lm2
-  document\hdf5\hdf5\H5Rget_type(input_ref_ptr)
+  document.hdf5\hdf5\H5Rget_type(input_ref_ptr)
   ```
 
   <details>
@@ -9585,7 +9585,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Ropen_attr`](../../docs/core_catalog/bindings/document.lm2#L56591)
+- [`document.hdf5\H5Ropen_attr`](../../docs/core_catalog/bindings/document.lm2#L56591)
 
   -------------------------------------------------------------------------- Given a reference, `ref_ptr`, to an attribute attached to an object, H5Ropen_attr() opens the attribute attached to that object and returns an identifier.
 
@@ -9598,7 +9598,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Ropen_attr`](../../docs/core_catalog/bindings/document.lm2#L56591):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ropen_attr(input_ref_ptr input_rapl_id input_aapl_id)
+  document.hdf5\hdf5\H5Ropen_attr(input_ref_ptr input_rapl_id input_aapl_id)
   ```
 
   <details>
@@ -9635,7 +9635,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Ropen_attr_async`](../../docs/core_catalog/bindings/document.lm2#L45019)
+- [`document.hdf5\H5Ropen_attr_async`](../../docs/core_catalog/bindings/document.lm2#L45019)
 
   -------------------------------------------------------------------------- Function: H5Ropen_attr_async
 
@@ -9646,7 +9646,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Ropen_attr_async`](../../docs/core_catalog/bindings/document.lm2#L45019):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ropen_attr_async(input_app_file input_app_func input_app_line input_ref_ptr input_rapl_id input_aapl_id input_es_id)
+  document.hdf5\hdf5\H5Ropen_attr_async(input_app_file input_app_func input_app_line input_ref_ptr input_rapl_id input_aapl_id input_es_id)
   ```
 
   <details>
@@ -9666,7 +9666,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Ropen_object`](../../docs/core_catalog/bindings/document.lm2#L56608)
+- [`document.hdf5\H5Ropen_object`](../../docs/core_catalog/bindings/document.lm2#L56608)
 
   -------------------------------------------------------------------------- Given a reference, `ref_ptr`, to an object, a region in an object, or an attribute attached to an object, H5Ropen_object() opens that object and returns an identifier.
 
@@ -9679,7 +9679,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Ropen_object`](../../docs/core_catalog/bindings/document.lm2#L56608):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ropen_object(input_ref_ptr input_rapl_id input_oapl_id)
+  document.hdf5\hdf5\H5Ropen_object(input_ref_ptr input_rapl_id input_oapl_id)
   ```
 
   <details>
@@ -9718,7 +9718,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Ropen_object_async`](../../docs/core_catalog/bindings/document.lm2#L45043)
+- [`document.hdf5\H5Ropen_object_async`](../../docs/core_catalog/bindings/document.lm2#L45043)
 
   ------------------------------------------------------------------------- Function: H5Ropen_object_async
 
@@ -9729,7 +9729,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Ropen_object_async`](../../docs/core_catalog/bindings/document.lm2#L45043):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ropen_object_async(input_app_file input_app_func input_app_line input_ref_ptr input_rapl_id input_oapl_id input_es_id)
+  document.hdf5\hdf5\H5Ropen_object_async(input_app_file input_app_func input_app_line input_ref_ptr input_rapl_id input_oapl_id input_es_id)
   ```
 
   <details>
@@ -9749,7 +9749,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Ropen_region`](../../docs/core_catalog/bindings/document.lm2#L56620)
+- [`document.hdf5\H5Ropen_region`](../../docs/core_catalog/bindings/document.lm2#L56620)
 
   -------------------------------------------------------------------------- H5Ropen_region() creates a copy of the dataspace of the dataset pointed to by a region reference, `ref_ptr`, and defines a selection matching the selection pointed to by `ref_ptr` within the dataspace copy.
 
@@ -9762,7 +9762,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Ropen_region`](../../docs/core_catalog/bindings/document.lm2#L56620):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ropen_region(input_ref_ptr input_rapl_id input_oapl_id)
+  document.hdf5\hdf5\H5Ropen_region(input_ref_ptr input_rapl_id input_oapl_id)
   ```
 
   <details>
@@ -9802,7 +9802,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Ropen_region_async`](../../docs/core_catalog/bindings/document.lm2#L45060)
+- [`document.hdf5\H5Ropen_region_async`](../../docs/core_catalog/bindings/document.lm2#L45060)
 
   ------------------------------------------------------------------------- Function: H5Ropen_region_async
 
@@ -9813,7 +9813,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5Ropen_region_async`](../../docs/core_catalog/bindings/document.lm2#L45060):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ropen_region_async(input_app_file input_app_func input_app_line input_ref_ptr input_rapl_id input_oapl_id input_es_id)
+  document.hdf5\hdf5\H5Ropen_region_async(input_app_file input_app_func input_app_line input_ref_ptr input_rapl_id input_oapl_id input_es_id)
   ```
 
   <details>
@@ -9833,7 +9833,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5resize_memory`](../../docs/core_catalog/bindings/document.lm2#L57875)
+- [`document.hdf5\H5resize_memory`](../../docs/core_catalog/bindings/document.lm2#L57875)
 
   H5resize_memory() takes a pointer to an existing buffer and resizes the buffer to match the value in `size.` If necessary, the buffer is reallocated. If `size` is 0, the buffer is released.
 
@@ -9850,7 +9850,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5resize_memory`](../../docs/core_catalog/bindings/document.lm2#L57875):**
 
   ```lm2
-  document\hdf5\hdf5\H5resize_memory(input_mem input_size)
+  document.hdf5\hdf5\H5resize_memory(input_mem input_size)
   ```
 
   <a id="worked-capi_c6bb82898f4ec092"></a>
@@ -9859,7 +9859,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   Save the address returned by `H5resize_memory` and check it before accessing the data.
 
   ```lm2
-  address :@ document\hdf5\hdf5\H5resize_memory(mem size)
+  address :@ document.hdf5\hdf5\H5resize_memory(mem size)
   hasAddress :int (address != 0)
   ```
 
@@ -9970,7 +9970,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 | `buf` | Index kind, iteration order and position n select an object. An info structure or capacity-bounded buffer receives metadata/name; fields selects requested information. |
 | `buffer`, `buf`, `lang_type`, `type_size`, `type_class`, `str`, `len`, `text` | Attribute/dataset data or a datatype’s textual description. A get/read buffer receives values; set/make takes source values. Type_size/type_class reports element information. |
 
-- [`document\hdf5\H5LTdtype_to_text`](../../docs/core_catalog/bindings/document.lm2#L52881)
+- [`document.hdf5\H5LTdtype_to_text`](../../docs/core_catalog/bindings/document.lm2#L52881)
 
   ------------------------------------------------------------------------- Given an HDF5 datatype identifier, this function creates a description of this datatype in `lang_type` language format. A preliminary H5LTdtype_to_text() call can be made to determine the size of the buffer needed with a NULL passed in for `str.` This value is returned as `len.` That value can then be assigned to len for a second H5Ttype_to_text() call, which will retrieve the actual text description for the datatype.
 
@@ -9985,7 +9985,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LTdtype_to_text`](../../docs/core_catalog/bindings/document.lm2#L52881):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTdtype_to_text(input_dtype input_str input_lang_type input_len)
+  document.hdf5\hdf5\H5LTdtype_to_text(input_dtype input_str input_lang_type input_len)
   ```
 
   <details>
@@ -10020,7 +10020,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5LTfind_dataset`](../../docs/core_catalog/bindings/document.lm2#L47010)
+- [`document.hdf5\H5LTfind_dataset`](../../docs/core_catalog/bindings/document.lm2#L47010)
 
   ------------------------------------------------------------------------- H5LTfind_dataset() determines whether a dataset named name exists in the group specified by `loc_id.`
 
@@ -10029,7 +10029,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LTfind_dataset`](../../docs/core_catalog/bindings/document.lm2#L47010):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTfind_dataset(input_loc_id input_name)
+  document.hdf5\hdf5\H5LTfind_dataset(input_loc_id input_name)
   ```
 
   <details>
@@ -10055,7 +10055,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5LTget_dataset_info`](../../docs/core_catalog/bindings/document.lm2#L49971)
+- [`document.hdf5\H5LTget_dataset_info`](../../docs/core_catalog/bindings/document.lm2#L49971)
 
   ------------------------------------------------------------------------- H5LTget_dataset_info() retrieves information about a dataset named `dset_name` attached to the object `loc_id.`
 
@@ -10067,7 +10067,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LTget_dataset_info`](../../docs/core_catalog/bindings/document.lm2#L49971):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTget_dataset_info(input_loc_id input_dset_name input_dims input_type_class input_type_size)
+  document.hdf5\hdf5\H5LTget_dataset_info(input_loc_id input_dset_name input_dims input_type_class input_type_size)
   ```
 
   <details>
@@ -10090,7 +10090,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5LTget_dataset_ndims`](../../docs/core_catalog/bindings/document.lm2#L50007)
+- [`document.hdf5\H5LTget_dataset_ndims`](../../docs/core_catalog/bindings/document.lm2#L50007)
 
   ------------------------------------------------------------------------- H5LTget_dataset_ndims() gets the dimensionality of a dataset named `dset_name` exists attached to the object `loc_id.`
 
@@ -10103,7 +10103,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LTget_dataset_ndims`](../../docs/core_catalog/bindings/document.lm2#L50007):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTget_dataset_ndims(input_loc_id input_dset_name input_rank)
+  document.hdf5\hdf5\H5LTget_dataset_ndims(input_loc_id input_dset_name input_rank)
   ```
 
   <details>
@@ -10126,7 +10126,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5LTmake_dataset`](../../docs/core_catalog/bindings/document.lm2#L49555)
+- [`document.hdf5\H5LTmake_dataset`](../../docs/core_catalog/bindings/document.lm2#L49555)
 
   ------------------------------------------------------------------------- H5LTmake_dataset() creates and writes a dataset named dset_name attached to the object specified by the identifier `loc_id.`
 
@@ -10141,7 +10141,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LTmake_dataset`](../../docs/core_catalog/bindings/document.lm2#L49555):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTmake_dataset(input_loc_id input_dset_name input_rank input_dims input_type_id input_buffer)
+  document.hdf5\hdf5\H5LTmake_dataset(input_loc_id input_dset_name input_rank input_dims input_type_id input_buffer)
   ```
 
   <details>
@@ -10172,7 +10172,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5LTmake_dataset_char`](../../docs/core_catalog/bindings/document.lm2#L49421)
+- [`document.hdf5\H5LTmake_dataset_char`](../../docs/core_catalog/bindings/document.lm2#L49421)
 
   ------------------------------------------------------------------------- H5LTmake_dataset_char() creates and writes a dataset named `dset_name` attached to the object specified by the identifier `loc_id.`
 
@@ -10187,7 +10187,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LTmake_dataset_char`](../../docs/core_catalog/bindings/document.lm2#L49421):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTmake_dataset_char(input_loc_id input_dset_name input_rank input_dims input_buffer)
+  document.hdf5\hdf5\H5LTmake_dataset_char(input_loc_id input_dset_name input_rank input_dims input_buffer)
   ```
 
   <details>
@@ -10212,7 +10212,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5LTmake_dataset_double`](../../docs/core_catalog/bindings/document.lm2#L49443)
+- [`document.hdf5\H5LTmake_dataset_double`](../../docs/core_catalog/bindings/document.lm2#L49443)
 
   ------------------------------------------------------------------------- H5LTmake_dataset_double() creates and writes a dataset named `dset_name` attached to the object specified by the identifier `loc_id.`
 
@@ -10227,7 +10227,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LTmake_dataset_double`](../../docs/core_catalog/bindings/document.lm2#L49443):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTmake_dataset_double(input_loc_id input_dset_name input_rank input_dims input_buffer)
+  document.hdf5\hdf5\H5LTmake_dataset_double(input_loc_id input_dset_name input_rank input_dims input_buffer)
   ```
 
   <details>
@@ -10256,7 +10256,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5LTmake_dataset_float`](../../docs/core_catalog/bindings/document.lm2#L49465)
+- [`document.hdf5\H5LTmake_dataset_float`](../../docs/core_catalog/bindings/document.lm2#L49465)
 
   ------------------------------------------------------------------------- H5LTmake_dataset_float() creates and writes a dataset named `dset_name` attached to the object specified by the identifier `loc_id.`
 
@@ -10271,7 +10271,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LTmake_dataset_float`](../../docs/core_catalog/bindings/document.lm2#L49465):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTmake_dataset_float(input_loc_id input_dset_name input_rank input_dims input_buffer)
+  document.hdf5\hdf5\H5LTmake_dataset_float(input_loc_id input_dset_name input_rank input_dims input_buffer)
   ```
 
   <details>
@@ -10300,7 +10300,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5LTmake_dataset_int`](../../docs/core_catalog/bindings/document.lm2#L49487)
+- [`document.hdf5\H5LTmake_dataset_int`](../../docs/core_catalog/bindings/document.lm2#L49487)
 
   ------------------------------------------------------------------------- H5LTmake_dataset_int() creates and writes a dataset named `dset_name` attached to the object specified by the identifier `loc_id.`
 
@@ -10315,7 +10315,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LTmake_dataset_int`](../../docs/core_catalog/bindings/document.lm2#L49487):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTmake_dataset_int(input_loc_id input_dset_name input_rank input_dims input_buffer)
+  document.hdf5\hdf5\H5LTmake_dataset_int(input_loc_id input_dset_name input_rank input_dims input_buffer)
   ```
 
   <details>
@@ -10344,7 +10344,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5LTmake_dataset_long`](../../docs/core_catalog/bindings/document.lm2#L49509)
+- [`document.hdf5\H5LTmake_dataset_long`](../../docs/core_catalog/bindings/document.lm2#L49509)
 
   ------------------------------------------------------------------------- H5LTmake_dataset_long() creates and writes a dataset named `dset_name` attached to the object specified by the identifier `loc_id.`
 
@@ -10359,7 +10359,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LTmake_dataset_long`](../../docs/core_catalog/bindings/document.lm2#L49509):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTmake_dataset_long(input_loc_id input_dset_name input_rank input_dims input_buffer)
+  document.hdf5\hdf5\H5LTmake_dataset_long(input_loc_id input_dset_name input_rank input_dims input_buffer)
   ```
 
   <details>
@@ -10385,7 +10385,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5LTmake_dataset_short`](../../docs/core_catalog/bindings/document.lm2#L49531)
+- [`document.hdf5\H5LTmake_dataset_short`](../../docs/core_catalog/bindings/document.lm2#L49531)
 
   ------------------------------------------------------------------------- H5LTmake_dataset_short() creates and writes a dataset named `dset_name` attached to the object specified by the identifier `loc_id.`
 
@@ -10400,7 +10400,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LTmake_dataset_short`](../../docs/core_catalog/bindings/document.lm2#L49531):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTmake_dataset_short(input_loc_id input_dset_name input_rank input_dims input_buffer)
+  document.hdf5\hdf5\H5LTmake_dataset_short(input_loc_id input_dset_name input_rank input_dims input_buffer)
   ```
 
   <details>
@@ -10426,7 +10426,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5LTmake_dataset_string`](../../docs/core_catalog/bindings/document.lm2#L47937)
+- [`document.hdf5\H5LTmake_dataset_string`](../../docs/core_catalog/bindings/document.lm2#L47937)
 
   ------------------------------------------------------------------------- H5LTmake_dataset_string() creates and writes a dataset named `dset_name` attached to the object specified by the identifier `loc_id.`
 
@@ -10441,7 +10441,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LTmake_dataset_string`](../../docs/core_catalog/bindings/document.lm2#L47937):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTmake_dataset_string(input_loc_id input_dset_name input_buf)
+  document.hdf5\hdf5\H5LTmake_dataset_string(input_loc_id input_dset_name input_buf)
   ```
 
   <details>
@@ -10466,7 +10466,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5LTopen_file_image`](../../docs/core_catalog/bindings/document.lm2#L57895)
+- [`document.hdf5\H5LTopen_file_image`](../../docs/core_catalog/bindings/document.lm2#L57895)
 
   ------------------------------------------------------------------------- H5LTopen_file_image() opens the HDF5 file image that is located in system memory at the address indicated by buf_ptr of size `buf_size.` H5LTopen_file_image() opens a file image with the Core driver, #H5FD_CORE.
 
@@ -10480,7 +10480,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LTopen_file_image`](../../docs/core_catalog/bindings/document.lm2#L57895):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTopen_file_image(input_buf_ptr input_buf_size input_flags)
+  document.hdf5\hdf5\H5LTopen_file_image(input_buf_ptr input_buf_size input_flags)
   ```
 
   <details>
@@ -10554,7 +10554,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5LTpath_valid`](../../docs/core_catalog/bindings/document.lm2#L49577)
+- [`document.hdf5\H5LTpath_valid`](../../docs/core_catalog/bindings/document.lm2#L49577)
 
   ------------------------------------------------------------------------- H5LTpath_valid() checks the validity of `path` relative to the identifier of an object, `loc_id.` Optionally, check_object_valid can be set to determine whether the final component of `path` resolves to an HDF5 object; if not, the final component is a dangling link.
 
@@ -10572,7 +10572,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LTpath_valid`](../../docs/core_catalog/bindings/document.lm2#L49577):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTpath_valid(input_loc_id input_path input_check_object_valid)
+  document.hdf5\hdf5\H5LTpath_valid(input_loc_id input_path input_check_object_valid)
   ```
 
   <a id="worked-capi_bc10a94b9eb508c7"></a>
@@ -10582,12 +10582,12 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   ```lm2
   ReadH5LTpathValid:
-      loc_id :document\hdf5\hdf5\hid_t
+      loc_id :document.hdf5\hdf5\hid_t
       const: path :@char
       check_object_valid :native_bool
-      return: document\hdf5\hdf5\H5HL_DLL_htri_t
+      return: document.hdf5\hdf5\H5HL_DLL_htri_t
       run:
-          return: document\hdf5\hdf5\H5LTpath_valid(loc_id path check_object_valid)
+          return: document.hdf5\hdf5\H5LTpath_valid(loc_id path check_object_valid)
   ```
 
   Calling `run` yields a `H5HL_DLL_htri_t` value that another method of the same input type can receive.
@@ -10662,7 +10662,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5LTread_dataset`](../../docs/core_catalog/bindings/document.lm2#L49377)
+- [`document.hdf5\H5LTread_dataset`](../../docs/core_catalog/bindings/document.lm2#L49377)
 
   ------------------------------------------------------------------------- H5LTread_dataset() reads a dataset named `dset_name` attached to the object specified by the identifier `loc_id.`
 
@@ -10675,7 +10675,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LTread_dataset`](../../docs/core_catalog/bindings/document.lm2#L49377):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTread_dataset(input_loc_id input_dset_name input_type_id input_buffer)
+  document.hdf5\hdf5\H5LTread_dataset(input_loc_id input_dset_name input_type_id input_buffer)
   ```
 
   <details>
@@ -10703,7 +10703,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5LTread_dataset_char`](../../docs/core_catalog/bindings/document.lm2#L49857)
+- [`document.hdf5\H5LTread_dataset_char`](../../docs/core_catalog/bindings/document.lm2#L49857)
 
   ------------------------------------------------------------------------- H5LTread_dataset_char() reads a dataset named `dset_name` attached to the object specified by the identifier `loc_id.` The HDF5 datatype is #H5T_NATIVE_CHAR.
 
@@ -10716,7 +10716,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LTread_dataset_char`](../../docs/core_catalog/bindings/document.lm2#L49857):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTread_dataset_char(input_loc_id input_dset_name input_buffer)
+  document.hdf5\hdf5\H5LTread_dataset_char(input_loc_id input_dset_name input_buffer)
   ```
 
   <details>
@@ -10739,7 +10739,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5LTread_dataset_double`](../../docs/core_catalog/bindings/document.lm2#L49900)
+- [`document.hdf5\H5LTread_dataset_double`](../../docs/core_catalog/bindings/document.lm2#L49900)
 
   ------------------------------------------------------------------------- H5LTread_dataset_double() reads a dataset named `dset_name` attached to the object specified by the identifier `loc_id.` The HDF5 datatype is #H5T_NATIVE_DOUBLE.
 
@@ -10752,7 +10752,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LTread_dataset_double`](../../docs/core_catalog/bindings/document.lm2#L49900):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTread_dataset_double(input_loc_id input_dset_name input_buffer)
+  document.hdf5\hdf5\H5LTread_dataset_double(input_loc_id input_dset_name input_buffer)
   ```
 
   <details>
@@ -10778,7 +10778,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5LTread_dataset_float`](../../docs/core_catalog/bindings/document.lm2#L49919)
+- [`document.hdf5\H5LTread_dataset_float`](../../docs/core_catalog/bindings/document.lm2#L49919)
 
   ------------------------------------------------------------------------- H5LTread_dataset_float() reads a dataset named `dset_name` attached to the object specified by the identifier `loc_id.` The HDF5 datatype is #H5T_NATIVE_FLOAT.
 
@@ -10791,7 +10791,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LTread_dataset_float`](../../docs/core_catalog/bindings/document.lm2#L49919):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTread_dataset_float(input_loc_id input_dset_name input_buffer)
+  document.hdf5\hdf5\H5LTread_dataset_float(input_loc_id input_dset_name input_buffer)
   ```
 
   <details>
@@ -10817,7 +10817,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5LTread_dataset_int`](../../docs/core_catalog/bindings/document.lm2#L49990)
+- [`document.hdf5\H5LTread_dataset_int`](../../docs/core_catalog/bindings/document.lm2#L49990)
 
   ------------------------------------------------------------------------- H5LTread_dataset_int() reads a dataset named `dset_name` attached to the object specified by the identifier `loc_id.` The HDF5 datatype is #H5T_NATIVE_INT.
 
@@ -10830,7 +10830,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LTread_dataset_int`](../../docs/core_catalog/bindings/document.lm2#L49990):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTread_dataset_int(input_loc_id input_dset_name input_buffer)
+  document.hdf5\hdf5\H5LTread_dataset_int(input_loc_id input_dset_name input_buffer)
   ```
 
   <details>
@@ -10856,7 +10856,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5LTread_dataset_long`](../../docs/core_catalog/bindings/document.lm2#L50052)
+- [`document.hdf5\H5LTread_dataset_long`](../../docs/core_catalog/bindings/document.lm2#L50052)
 
   ------------------------------------------------------------------------- H5LTread_dataset_long() reads a dataset named `dset_name` attached to the object specified by the identifier `loc_id.` The HDF5 datatype is #H5T_NATIVE_LONG.
 
@@ -10869,7 +10869,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LTread_dataset_long`](../../docs/core_catalog/bindings/document.lm2#L50052):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTread_dataset_long(input_loc_id input_dset_name input_buffer)
+  document.hdf5\hdf5\H5LTread_dataset_long(input_loc_id input_dset_name input_buffer)
   ```
 
   <details>
@@ -10892,7 +10892,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5LTread_dataset_short`](../../docs/core_catalog/bindings/document.lm2#L50071)
+- [`document.hdf5\H5LTread_dataset_short`](../../docs/core_catalog/bindings/document.lm2#L50071)
 
   ------------------------------------------------------------------------- H5LTread_dataset_short() reads a dataset named `dset_name` attached to the object specified by the identifier `loc_id.` The HDF5 datatype is #H5T_NATIVE_SHORT.
 
@@ -10905,7 +10905,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LTread_dataset_short`](../../docs/core_catalog/bindings/document.lm2#L50071):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTread_dataset_short(input_loc_id input_dset_name input_buffer)
+  document.hdf5\hdf5\H5LTread_dataset_short(input_loc_id input_dset_name input_buffer)
   ```
 
   <details>
@@ -10928,7 +10928,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5LTread_dataset_string`](../../docs/core_catalog/bindings/document.lm2#L49839)
+- [`document.hdf5\H5LTread_dataset_string`](../../docs/core_catalog/bindings/document.lm2#L49839)
 
   ------------------------------------------------------------------------- H5LTread_dataset_string() reads a dataset named `dset_name` attached to the object specified by the identifier `loc_id.` The HDF5 datatype is #H5T_C_S1.
 
@@ -10941,7 +10941,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LTread_dataset_string`](../../docs/core_catalog/bindings/document.lm2#L49839):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTread_dataset_string(input_loc_id input_dset_name input_buf)
+  document.hdf5\hdf5\H5LTread_dataset_string(input_loc_id input_dset_name input_buf)
   ```
 
   <details>
@@ -10964,7 +10964,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5LTtext_to_dtype`](../../docs/core_catalog/bindings/document.lm2#L43449)
+- [`document.hdf5\H5LTtext_to_dtype`](../../docs/core_catalog/bindings/document.lm2#L43449)
 
   ------------------------------------------------------------------------- Given a text description of a datatype, this function creates an HDF5 datatype and returns the datatype identifier. The text description of the datatype has to comply with the lang_type definition of HDF5 datatypes. Currently, only the DDL(#H5LT_DDL) is supported. The complete DDL definition of HDF5 datatypes can be found in the `SPEC` chapter of the HDF5 User's Guide</a>.
 
@@ -10980,7 +10980,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   **Call shape [`H5LTtext_to_dtype`](../../docs/core_catalog/bindings/document.lm2#L43449):**
 
   ```lm2
-  document\hdf5\hdf5\H5LTtext_to_dtype(input_text input_lang_type)
+  document.hdf5\hdf5\H5LTtext_to_dtype(input_text input_lang_type)
   ```
 
   <details>

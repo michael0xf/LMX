@@ -10,11 +10,11 @@ Compute CRC-32 before archiving the nine ASCII bytes `123456789`. Start a new se
 ```lm2
 ZipChecksum:
     const: bytes :@uchar
-    return: archive\miniz\mz_ulong
+    return: archive.miniz\mz_ulong
     run:
-        initial :archive\miniz\mz_ulong 0
+        initial :archive.miniz\mz_ulong 0
         count :size_t 9
-        return: archive\miniz\mz_crc32(initial bytes count)
+        return: archive.miniz\mz_crc32(initial bytes count)
 ```
 
 The checksum is 3421780262. Including a trailing terminator would change the input length.
@@ -60,7 +60,7 @@ static mz_ulong adler32 ( mz_ulong adler , const unsigned char * ptr , size_t bu
 **Call shape [`adler32`](../archive.lm2#L8701):**
 
 ```lm2
-archive\miniz\adler32(input_adler input_ptr input_buf_len)
+archive.miniz\adler32(input_adler input_ptr input_buf_len)
 ```
 
 **Implementation in header:** [miniz.h:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-583) · [LMX adapter: archive.lm2:8691](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8691)
@@ -93,7 +93,7 @@ static int compress ( unsigned char * pDest , mz_ulong * pDest_len , const unsig
 **Call shape [`compress`](../archive.lm2#L9757):**
 
 ```lm2
-archive\miniz\compress(input_pDest input_pDest_len input_pSource input_source_len)
+archive.miniz\compress(input_pDest input_pDest_len input_pSource input_source_len)
 ```
 
 **Implementation in header:** [miniz.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-526) · [LMX adapter: archive.lm2:9746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9746)
@@ -127,7 +127,7 @@ static int compress2 ( unsigned char * pDest , mz_ulong * pDest_len , const unsi
 **Call shape [`compress2`](../archive.lm2#L9802):**
 
 ```lm2
-archive\miniz\compress2(input_pDest input_pDest_len input_pSource input_source_len input_level)
+archive.miniz\compress2(input_pDest input_pDest_len input_pSource input_source_len input_level)
 ```
 
 **Implementation in header:** [miniz.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-530) · [LMX adapter: archive.lm2:9788](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9788)
@@ -157,7 +157,7 @@ static mz_ulong compressBound ( mz_ulong source_len )
 **Call shape [`compressBound`](../archive.lm2#L9909):**
 
 ```lm2
-archive\miniz\compressBound(input_source_len)
+archive.miniz\compressBound(input_source_len)
 ```
 
 **Implementation in header:** [miniz.h:534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-534) · [LMX adapter: archive.lm2:9904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9904)
@@ -189,7 +189,7 @@ static mz_ulong crc32 ( mz_ulong crc , const unsigned char * ptr , size_t buf_le
 **Call shape [`crc32`](../archive.lm2#L8724):**
 
 ```lm2
-archive\miniz\crc32(input_crc input_ptr input_buf_len)
+archive.miniz\crc32(input_crc input_ptr input_buf_len)
 ```
 
 **Implementation in header:** [miniz.h:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-578) · [LMX adapter: archive.lm2:8714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8714)
@@ -220,7 +220,7 @@ static int deflate ( mz_streamp pStream , int flush )
 **Call shape [`deflate`](../archive.lm2#L8555):**
 
 ```lm2
-archive\miniz\deflate(input_pStream input_flush)
+archive.miniz\deflate(input_pStream input_flush)
 ```
 
 **Implementation in header:** [miniz.h:514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-514) · [LMX adapter: archive.lm2:8546](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8546)
@@ -251,7 +251,7 @@ static mz_ulong deflateBound ( mz_streamp pStream , mz_ulong source_len )
 **Call shape [`deflateBound`](../archive.lm2#L8678):**
 
 ```lm2
-archive\miniz\deflateBound(input_pStream input_source_len)
+archive.miniz\deflateBound(input_pStream input_source_len)
 ```
 
 **Implementation in header:** [miniz.h:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-522) · [LMX adapter: archive.lm2:8671](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8671)
@@ -281,7 +281,7 @@ static int deflateEnd ( mz_streamp pStream )
 **Call shape [`deflateEnd`](../archive.lm2#L9846):**
 
 ```lm2
-archive\miniz\deflateEnd(input_pStream)
+archive.miniz\deflateEnd(input_pStream)
 ```
 
 **Implementation in header:** [miniz.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-518) · [LMX adapter: archive.lm2:9841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9841)
@@ -314,7 +314,7 @@ static int deflateInit ( mz_streamp pStream , int level )
 **Call shape [`deflateInit`](../archive.lm2#L8605):**
 
 ```lm2
-archive\miniz\deflateInit(input_pStream input_level)
+archive.miniz\deflateInit(input_pStream input_level)
 ```
 
 **Implementation in header:** [miniz.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-502) · [LMX adapter: archive.lm2:8595](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8595)
@@ -349,7 +349,7 @@ static int deflateInit2 ( mz_streamp pStream , int level , int method , int wind
 **Call shape [`deflateInit2`](../archive.lm2#L8652):**
 
 ```lm2
-archive\miniz\deflateInit2(input_pStream input_level input_method input_window_bits input_mem_level input_strategy)
+archive.miniz\deflateInit2(input_pStream input_level input_method input_window_bits input_mem_level input_strategy)
 ```
 
 **Implementation in header:** [miniz.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-506) · [LMX adapter: archive.lm2:8638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8638)
@@ -379,7 +379,7 @@ static int deflateReset ( mz_streamp pStream )
 **Call shape [`deflateReset`](../archive.lm2#L9851):**
 
 ```lm2
-archive\miniz\deflateReset(input_pStream)
+archive.miniz\deflateReset(input_pStream)
 ```
 
 **Implementation in header:** [miniz.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-510) · [LMX adapter: archive.lm2:9841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9841)
@@ -410,7 +410,7 @@ static int inflate ( mz_streamp pStream , int flush )
 **Call shape [`inflate`](../archive.lm2#L8567):**
 
 ```lm2
-archive\miniz\inflate(input_pStream input_flush)
+archive.miniz\inflate(input_pStream input_flush)
 ```
 
 **Implementation in header:** [miniz.h:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-557) · [LMX adapter: archive.lm2:8546](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8546)
@@ -440,7 +440,7 @@ static int inflateEnd ( mz_streamp pStream )
 **Call shape [`inflateEnd`](../archive.lm2#L9856):**
 
 ```lm2
-archive\miniz\inflateEnd(input_pStream)
+archive.miniz\inflateEnd(input_pStream)
 ```
 
 **Implementation in header:** [miniz.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-562) · [LMX adapter: archive.lm2:9841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9841)
@@ -472,7 +472,7 @@ static int inflateInit ( mz_streamp pStream )
 **Call shape [`inflateInit`](../archive.lm2#L9862):**
 
 ```lm2
-archive\miniz\inflateInit(input_pStream)
+archive.miniz\inflateInit(input_pStream)
 ```
 
 **Implementation in header:** [miniz.h:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-542) · [LMX adapter: archive.lm2:9841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9841)
@@ -503,7 +503,7 @@ static int inflateInit2 ( mz_streamp pStream , int window_bits )
 **Call shape [`inflateInit2`](../archive.lm2#L8625):**
 
 ```lm2
-archive\miniz\inflateInit2(input_pStream input_window_bits)
+archive.miniz\inflateInit2(input_pStream input_window_bits)
 ```
 
 **Implementation in header:** [miniz.h:547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-547) · [LMX adapter: archive.lm2:8618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8618)
@@ -533,7 +533,7 @@ static int inflateReset ( mz_streamp pStream )
 **Call shape [`inflateReset`](../archive.lm2#L9867):**
 
 ```lm2
-archive\miniz\inflateReset(input_pStream)
+archive.miniz\inflateReset(input_pStream)
 ```
 
 **Implementation in header:** [miniz.h:552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-552) · [LMX adapter: archive.lm2:9841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9841)
@@ -565,7 +565,7 @@ extern MINIZ_EXPORT void * miniz_def_alloc_func ( void * opaque , size_t items ,
 **Call shape [`miniz_def_alloc_func`](../archive.lm2#L8791):**
 
 ```lm2
-archive\miniz\miniz_def_alloc_func(input_opaque input_items input_size)
+archive.miniz\miniz_def_alloc_func(input_opaque input_items input_size)
 ```
 
 **C implementation:** [miniz.c:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-166)
@@ -594,7 +594,7 @@ extern MINIZ_EXPORT void miniz_def_free_func ( void * opaque , void * address )
 **Call shape [`miniz_def_free_func`](../archive.lm2#L9964):**
 
 ```lm2
-archive\miniz\miniz_def_free_func(input_opaque input_address)
+archive.miniz\miniz_def_free_func(input_opaque input_address)
 ```
 
 **C implementation:** [miniz.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-171)
@@ -627,7 +627,7 @@ extern MINIZ_EXPORT void * miniz_def_realloc_func ( void * opaque , void * addre
 **Call shape [`miniz_def_realloc_func`](../archive.lm2#L8747):**
 
 ```lm2
-archive\miniz\miniz_def_realloc_func(input_opaque input_address input_items input_size)
+archive.miniz\miniz_def_realloc_func(input_opaque input_address input_items input_size)
 ```
 
 **C implementation:** [miniz.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-176)
@@ -661,7 +661,7 @@ MINIZ_EXPORT mz_ulong mz_adler32 ( mz_ulong adler , const unsigned char * ptr , 
 **Call shape [`mz_adler32`](../archive.lm2#L8710):**
 
 ```lm2
-archive\miniz\mz_adler32(input_adler input_ptr input_buf_len)
+archive.miniz\mz_adler32(input_adler input_ptr input_buf_len)
 ```
 
 <details>
@@ -703,7 +703,7 @@ MINIZ_EXPORT int mz_compress ( unsigned char * pDest , mz_ulong * pDest_len , co
 **Call shape [`mz_compress`](../archive.lm2#L9766):**
 
 ```lm2
-archive\miniz\mz_compress(input_pDest input_pDest_len input_pSource input_source_len)
+archive.miniz\mz_compress(input_pDest input_pDest_len input_pSource input_source_len)
 ```
 
 **C implementation:** [miniz.c:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-348)
@@ -737,7 +737,7 @@ MINIZ_EXPORT int mz_compress2 ( unsigned char * pDest , mz_ulong * pDest_len , c
 **Call shape [`mz_compress2`](../archive.lm2#L9812):**
 
 ```lm2
-archive\miniz\mz_compress2(input_pDest input_pDest_len input_pSource input_source_len input_level)
+archive.miniz\mz_compress2(input_pDest input_pDest_len input_pSource input_source_len input_level)
 ```
 
 **C implementation:** [miniz.c:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-318)
@@ -769,7 +769,7 @@ MINIZ_EXPORT mz_ulong mz_compressBound ( mz_ulong source_len )
 **Call shape [`mz_compressBound`](../archive.lm2#L9916):**
 
 ```lm2
-archive\miniz\mz_compressBound(input_source_len)
+archive.miniz\mz_compressBound(input_source_len)
 ```
 
 **C implementation:** [miniz.c:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-353)
@@ -803,7 +803,7 @@ MINIZ_EXPORT mz_ulong mz_crc32 ( mz_ulong crc , const unsigned char * ptr , size
 **Call shape [`mz_crc32`](../archive.lm2#L8733):**
 
 ```lm2
-archive\miniz\mz_crc32(input_crc input_ptr input_buf_len)
+archive.miniz\mz_crc32(input_crc input_ptr input_buf_len)
 ```
 
 **C implementation — source variants:** [miniz.c:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-70) · [miniz.c:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-95)
@@ -836,7 +836,7 @@ MINIZ_EXPORT int mz_deflate ( mz_streamp pStream , int flush )
 **Call shape [`mz_deflate`](../archive.lm2#L8577):**
 
 ```lm2
-archive\miniz\mz_deflate(input_pStream input_flush)
+archive.miniz\mz_deflate(input_pStream input_flush)
 ```
 
 **C implementation:** [miniz.c:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-241)
@@ -869,7 +869,7 @@ MINIZ_EXPORT mz_ulong mz_deflateBound ( mz_streamp pStream , mz_ulong source_len
 **Call shape [`mz_deflateBound`](../archive.lm2#L8686):**
 
 ```lm2
-archive\miniz\mz_deflateBound(input_pStream input_source_len)
+archive.miniz\mz_deflateBound(input_pStream input_source_len)
 ```
 
 **C implementation:** [miniz.c:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-311)
@@ -901,7 +901,7 @@ MINIZ_EXPORT int mz_deflateEnd ( mz_streamp pStream )
 **Call shape [`mz_deflateEnd`](../archive.lm2#L9873):**
 
 ```lm2
-archive\miniz\mz_deflateEnd(input_pStream)
+archive.miniz\mz_deflateEnd(input_pStream)
 ```
 
 <a id="worked-capi_fd55cfad963f3f8e"></a>
@@ -910,7 +910,7 @@ archive\miniz\mz_deflateEnd(input_pStream)
 Compare the result of `mz_deflateEnd` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := archive\miniz\mz_deflateEnd(pStream), matches := observed = expected
+int: observed := archive.miniz\mz_deflateEnd(pStream), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -945,7 +945,7 @@ MINIZ_EXPORT int mz_deflateInit ( mz_streamp pStream , int level )
 **Call shape [`mz_deflateInit`](../archive.lm2#L8614):**
 
 ```lm2
-archive\miniz\mz_deflateInit(input_pStream input_level)
+archive.miniz\mz_deflateInit(input_pStream input_level)
 ```
 
 **C implementation:** [miniz.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-191)
@@ -982,7 +982,7 @@ MINIZ_EXPORT int mz_deflateInit2 ( mz_streamp pStream , int level , int method ,
 **Call shape [`mz_deflateInit2`](../archive.lm2#L8666):**
 
 ```lm2
-archive\miniz\mz_deflateInit2(input_pStream input_level input_method input_window_bits input_mem_level input_strategy)
+archive.miniz\mz_deflateInit2(input_pStream input_level input_method input_window_bits input_mem_level input_strategy)
 ```
 
 **C implementation:** [miniz.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-196)
@@ -1014,7 +1014,7 @@ MINIZ_EXPORT int mz_deflateReset ( mz_streamp pStream )
 **Call shape [`mz_deflateReset`](../archive.lm2#L9880):**
 
 ```lm2
-archive\miniz\mz_deflateReset(input_pStream)
+archive.miniz\mz_deflateReset(input_pStream)
 ```
 
 **C implementation:** [miniz.c:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-232)
@@ -1046,7 +1046,7 @@ MINIZ_EXPORT const char * mz_error ( int err )
 **Call shape [`mz_error`](../archive.lm2#L8289):**
 
 ```lm2
-archive\miniz\mz_error(input_err)
+archive.miniz\mz_error(input_err)
 ```
 
 **C implementation:** [miniz.c:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-599)
@@ -1076,7 +1076,7 @@ MINIZ_EXPORT void mz_free ( void * p )
 **Call shape [`mz_free`](../archive.lm2#L9975):**
 
 ```lm2
-archive\miniz\mz_free(input_p)
+archive.miniz\mz_free(input_p)
 ```
 
 **C implementation:** [miniz.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-161)
@@ -1109,7 +1109,7 @@ MINIZ_EXPORT int mz_inflate ( mz_streamp pStream , int flush )
 **Call shape [`mz_inflate`](../archive.lm2#L8591):**
 
 ```lm2
-archive\miniz\mz_inflate(input_pStream input_flush)
+archive.miniz\mz_inflate(input_pStream input_flush)
 ```
 
 **C implementation:** [miniz.c:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-438)
@@ -1141,7 +1141,7 @@ MINIZ_EXPORT int mz_inflateEnd ( mz_streamp pStream )
 **Call shape [`mz_inflateEnd`](../archive.lm2#L9886):**
 
 ```lm2
-archive\miniz\mz_inflateEnd(input_pStream)
+archive.miniz\mz_inflateEnd(input_pStream)
 ```
 
 <a id="worked-capi_9709811cc931661c"></a>
@@ -1150,7 +1150,7 @@ archive\miniz\mz_inflateEnd(input_pStream)
 Compare the result of `mz_inflateEnd` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := archive\miniz\mz_inflateEnd(pStream), matches := observed = expected
+int: observed := archive.miniz\mz_inflateEnd(pStream), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1184,7 +1184,7 @@ MINIZ_EXPORT int mz_inflateInit ( mz_streamp pStream )
 **Call shape [`mz_inflateInit`](../archive.lm2#L9892):**
 
 ```lm2
-archive\miniz\mz_inflateInit(input_pStream)
+archive.miniz\mz_inflateInit(input_pStream)
 ```
 
 **C implementation:** [miniz.c:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-407)
@@ -1217,7 +1217,7 @@ MINIZ_EXPORT int mz_inflateInit2 ( mz_streamp pStream , int window_bits )
 **Call shape [`mz_inflateInit2`](../archive.lm2#L8633):**
 
 ```lm2
-archive\miniz\mz_inflateInit2(input_pStream input_window_bits)
+archive.miniz\mz_inflateInit2(input_pStream input_window_bits)
 ```
 
 **C implementation:** [miniz.c:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-371)
@@ -1249,7 +1249,7 @@ MINIZ_EXPORT int mz_inflateReset ( mz_streamp pStream )
 **Call shape [`mz_inflateReset`](../archive.lm2#L9899):**
 
 ```lm2
-archive\miniz\mz_inflateReset(input_pStream)
+archive.miniz\mz_inflateReset(input_pStream)
 ```
 
 **C implementation:** [miniz.c:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-412)
@@ -1284,7 +1284,7 @@ MINIZ_EXPORT int mz_uncompress ( unsigned char * pDest , mz_ulong * pDest_len , 
 **Call shape [`mz_uncompress`](../archive.lm2#L9775):**
 
 ```lm2
-archive\miniz\mz_uncompress(input_pDest input_pDest_len input_pSource input_source_len)
+archive.miniz\mz_uncompress(input_pDest input_pDest_len input_pSource input_source_len)
 ```
 
 **C implementation:** [miniz.c:592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-592)
@@ -1317,7 +1317,7 @@ MINIZ_EXPORT int mz_uncompress2 ( unsigned char * pDest , mz_ulong * pDest_len ,
 **Call shape [`mz_uncompress2`](../archive.lm2#L9828):**
 
 ```lm2
-archive\miniz\mz_uncompress2(input_pDest input_pDest_len input_pSource input_pSource_len)
+archive.miniz\mz_uncompress2(input_pDest input_pDest_len input_pSource input_pSource_len)
 ```
 
 **C implementation:** [miniz.c:561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-561)
@@ -1347,7 +1347,7 @@ MINIZ_EXPORT const char * mz_version ( void )
 **Call shape [`mz_version`](../archive.lm2#L9936):**
 
 ```lm2
-archive\miniz\mz_version()
+archive.miniz\mz_version()
 ```
 
 **C implementation:** [miniz.c:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-182)
@@ -1385,7 +1385,7 @@ MINIZ_EXPORT mz_bool mz_zip_add_mem_to_archive_file_in_place ( const char * pZip
 **Call shape [`mz_zip_add_mem_to_archive_file_in_place`](../archive.lm2#L8353):**
 
 ```lm2
-archive\miniz\mz_zip_add_mem_to_archive_file_in_place(input_pZip_filename input_pArchive_name input_pBuf input_buf_size input_pComment input_comment_size input_level_and_flags)
+archive.miniz\mz_zip_add_mem_to_archive_file_in_place(input_pZip_filename input_pArchive_name input_pBuf input_buf_size input_pComment input_comment_size input_level_and_flags)
 ```
 
 **C implementation:** [miniz_zip.c:4525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4525)
@@ -1422,7 +1422,7 @@ MINIZ_EXPORT mz_bool mz_zip_add_mem_to_archive_file_in_place_v2 ( const char * p
 **Call shape [`mz_zip_add_mem_to_archive_file_in_place_v2`](../archive.lm2#L8378):**
 
 ```lm2
-archive\miniz\mz_zip_add_mem_to_archive_file_in_place_v2(input_pZip_filename input_pArchive_name input_pBuf input_buf_size input_pComment input_comment_size input_level_and_flags input_pErr)
+archive.miniz\mz_zip_add_mem_to_archive_file_in_place_v2(input_pZip_filename input_pArchive_name input_pBuf input_buf_size input_pComment input_comment_size input_level_and_flags input_pErr)
 ```
 
 **C implementation:** [miniz_zip.c:4530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4530)
@@ -1452,7 +1452,7 @@ MINIZ_EXPORT mz_zip_error mz_zip_clear_last_error ( mz_zip_archive * pZip )
 **Call shape [`mz_zip_clear_last_error`](../archive.lm2#L10046):**
 
 ```lm2
-archive\miniz\mz_zip_clear_last_error(input_pZip)
+archive.miniz\mz_zip_clear_last_error(input_pZip)
 ```
 
 **C implementation:** [miniz_zip.c:4704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4704)
@@ -1484,7 +1484,7 @@ MINIZ_EXPORT mz_bool mz_zip_end ( mz_zip_archive * pZip )
 **Call shape [`mz_zip_end`](../archive.lm2#L9986):**
 
 ```lm2
-archive\miniz\mz_zip_end(input_pZip)
+archive.miniz\mz_zip_end(input_pZip)
 ```
 
 **C implementation:** [miniz_zip.c:4876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4876)
@@ -1519,7 +1519,7 @@ MINIZ_EXPORT void * mz_zip_extract_archive_file_to_heap ( const char * pZip_file
 **Call shape [`mz_zip_extract_archive_file_to_heap`](../archive.lm2#L8396):**
 
 ```lm2
-archive\miniz\mz_zip_extract_archive_file_to_heap(input_pZip_filename input_pArchive_name input_pSize input_flags)
+archive.miniz\mz_zip_extract_archive_file_to_heap(input_pZip_filename input_pArchive_name input_pSize input_flags)
 ```
 
 **C implementation:** [miniz_zip.c:4662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4662)
@@ -1554,7 +1554,7 @@ MINIZ_EXPORT void * mz_zip_extract_archive_file_to_heap_v2 ( const char * pZip_f
 **Call shape [`mz_zip_extract_archive_file_to_heap_v2`](../archive.lm2#L8328):**
 
 ```lm2
-archive\miniz\mz_zip_extract_archive_file_to_heap_v2(input_pZip_filename input_pArchive_name input_pComment input_pSize input_flags input_pErr)
+archive.miniz\mz_zip_extract_archive_file_to_heap_v2(input_pZip_filename input_pArchive_name input_pComment input_pSize input_flags input_pErr)
 ```
 
 **C implementation:** [miniz_zip.c:4623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4623)
@@ -1584,7 +1584,7 @@ MINIZ_EXPORT mz_uint64 mz_zip_get_archive_file_start_offset ( mz_zip_archive * p
 **Call shape [`mz_zip_get_archive_file_start_offset`](../archive.lm2#L10032):**
 
 ```lm2
-archive\miniz\mz_zip_get_archive_file_start_offset(input_pZip)
+archive.miniz\mz_zip_get_archive_file_start_offset(input_pZip)
 ```
 
 **C implementation:** [miniz_zip.c:4828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4828)
@@ -1614,7 +1614,7 @@ MINIZ_EXPORT mz_uint64 mz_zip_get_archive_size ( mz_zip_archive * pZip )
 **Call shape [`mz_zip_get_archive_size`](../archive.lm2#L10037):**
 
 ```lm2
-archive\miniz\mz_zip_get_archive_size(input_pZip)
+archive.miniz\mz_zip_get_archive_size(input_pZip)
 ```
 
 **C implementation:** [miniz_zip.c:4821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4821)
@@ -1646,7 +1646,7 @@ MINIZ_EXPORT size_t mz_zip_get_central_dir_size ( mz_zip_archive * pZip )
 **Call shape [`mz_zip_get_central_dir_size`](../archive.lm2#L10094):**
 
 ```lm2
-archive\miniz\mz_zip_get_central_dir_size(input_pZip)
+archive.miniz\mz_zip_get_central_dir_size(input_pZip)
 ```
 
 <a id="worked-capi_677316e56f9910b4"></a>
@@ -1655,7 +1655,7 @@ archive\miniz\mz_zip_get_central_dir_size(input_pZip)
 Compare the result of `mz_zip_get_central_dir_size` with a threshold of 16, including the boundary.
 
 ```lm2
-measured :size_t archive\miniz\mz_zip_get_central_dir_size(pZip)
+measured :size_t archive.miniz\mz_zip_get_central_dir_size(pZip)
 atLeast16 :int (measured >= 16)
 ```
 
@@ -1688,7 +1688,7 @@ MINIZ_EXPORT MZ_FILE * mz_zip_get_cfile ( mz_zip_archive * pZip )
 **Call shape [`mz_zip_get_cfile`](../archive.lm2#L10084):**
 
 ```lm2
-archive\miniz\mz_zip_get_cfile(input_pZip)
+archive.miniz\mz_zip_get_cfile(input_pZip)
 ```
 
 **C implementation:** [miniz_zip.c:4835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4835)
@@ -1718,7 +1718,7 @@ MINIZ_EXPORT const char * mz_zip_get_error_string ( mz_zip_error mz_err )
 **Call shape [`mz_zip_get_error_string`](../archive.lm2#L9926):**
 
 ```lm2
-archive\miniz\mz_zip_get_error_string(input_mz_err)
+archive.miniz\mz_zip_get_error_string(input_mz_err)
 ```
 
 **C implementation:** [miniz_zip.c:4722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4722)
@@ -1748,7 +1748,7 @@ MINIZ_EXPORT mz_zip_error mz_zip_get_last_error ( mz_zip_archive * pZip )
 **Call shape [`mz_zip_get_last_error`](../archive.lm2#L10051):**
 
 ```lm2
-archive\miniz\mz_zip_get_last_error(input_pZip)
+archive.miniz\mz_zip_get_last_error(input_pZip)
 ```
 
 **C implementation:** [miniz_zip.c:4709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4709)
@@ -1780,7 +1780,7 @@ MINIZ_EXPORT mz_zip_mode mz_zip_get_mode ( mz_zip_archive * pZip )
 **Call shape [`mz_zip_get_mode`](../archive.lm2#L10066):**
 
 ```lm2
-archive\miniz\mz_zip_get_mode(input_pZip)
+archive.miniz\mz_zip_get_mode(input_pZip)
 ```
 
 **C implementation:** [miniz_zip.c:4673](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4673)
@@ -1810,7 +1810,7 @@ MINIZ_EXPORT mz_zip_type mz_zip_get_type ( mz_zip_archive * pZip )
 **Call shape [`mz_zip_get_type`](../archive.lm2#L10075):**
 
 ```lm2
-archive\miniz\mz_zip_get_type(input_pZip)
+archive.miniz\mz_zip_get_type(input_pZip)
 ```
 
 **C implementation:** [miniz_zip.c:4678](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4678)
@@ -1842,7 +1842,7 @@ MINIZ_EXPORT mz_bool mz_zip_is_zip64 ( mz_zip_archive * pZip )
 **Call shape [`mz_zip_is_zip64`](../archive.lm2#L9993):**
 
 ```lm2
-archive\miniz\mz_zip_is_zip64(input_pZip)
+archive.miniz\mz_zip_is_zip64(input_pZip)
 ```
 
 <details>
@@ -1879,7 +1879,7 @@ MINIZ_EXPORT mz_zip_error mz_zip_peek_last_error ( mz_zip_archive * pZip )
 **Call shape [`mz_zip_peek_last_error`](../archive.lm2#L10056):**
 
 ```lm2
-archive\miniz\mz_zip_peek_last_error(input_pZip)
+archive.miniz\mz_zip_peek_last_error(input_pZip)
 ```
 
 **C implementation:** [miniz_zip.c:4696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4696)
@@ -1914,7 +1914,7 @@ MINIZ_EXPORT size_t mz_zip_read_archive_data ( mz_zip_archive * pZip , mz_uint64
 **Call shape [`mz_zip_read_archive_data`](../archive.lm2#L9350):**
 
 ```lm2
-archive\miniz\mz_zip_read_archive_data(input_pZip input_file_ofs input_pBuf input_n)
+archive.miniz\mz_zip_read_archive_data(input_pZip input_file_ofs input_pBuf input_n)
 ```
 
 **C implementation:** [miniz_zip.c:4842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4842)
@@ -1946,7 +1946,7 @@ MINIZ_EXPORT mz_bool mz_zip_reader_end ( mz_zip_archive * pZip )
 **Call shape [`mz_zip_reader_end`](../archive.lm2#L10000):**
 
 ```lm2
-archive\miniz\mz_zip_reader_end(input_pZip)
+archive.miniz\mz_zip_reader_end(input_pZip)
 ```
 
 **C implementation:** [miniz_zip.c:1012](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1012)
@@ -1978,7 +1978,7 @@ MINIZ_EXPORT mz_zip_reader_extract_iter_state * mz_zip_reader_extract_file_iter_
 **Call shape [`mz_zip_reader_extract_file_iter_new`](../archive.lm2#L9055):**
 
 ```lm2
-archive\miniz\mz_zip_reader_extract_file_iter_new(input_pZip input_pFilename input_flags)
+archive.miniz\mz_zip_reader_extract_file_iter_new(input_pZip input_pFilename input_flags)
 ```
 
 **C implementation:** [miniz_zip.c:2099](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2099)
@@ -2012,7 +2012,7 @@ MINIZ_EXPORT mz_bool mz_zip_reader_extract_file_to_callback ( mz_zip_archive * p
 **Call shape [`mz_zip_reader_extract_file_to_callback`](../archive.lm2#L9027):**
 
 ```lm2
-archive\miniz\mz_zip_reader_extract_file_to_callback(input_pZip input_pFilename input_pCallback input_pOpaque input_flags)
+archive.miniz\mz_zip_reader_extract_file_to_callback(input_pZip input_pFilename input_pCallback input_pOpaque input_flags)
 ```
 
 **C implementation:** [miniz_zip.c:1962](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1962)
@@ -2045,7 +2045,7 @@ MINIZ_EXPORT mz_bool mz_zip_reader_extract_file_to_cfile ( mz_zip_archive * pZip
 **Call shape [`mz_zip_reader_extract_file_to_cfile`](../archive.lm2#L9137):**
 
 ```lm2
-archive\miniz\mz_zip_reader_extract_file_to_cfile(input_pZip input_pArchive_filename input_pFile input_flags)
+archive.miniz\mz_zip_reader_extract_file_to_cfile(input_pZip input_pArchive_filename input_pFile input_flags)
 ```
 
 **C implementation:** [miniz_zip.c:2333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2333)
@@ -2078,7 +2078,7 @@ MINIZ_EXPORT mz_bool mz_zip_reader_extract_file_to_file ( mz_zip_archive * pZip 
 **Call shape [`mz_zip_reader_extract_file_to_file`](../archive.lm2#L8844):**
 
 ```lm2
-archive\miniz\mz_zip_reader_extract_file_to_file(input_pZip input_pArchive_filename input_pDst_filename input_flags)
+archive.miniz\mz_zip_reader_extract_file_to_file(input_pZip input_pArchive_filename input_pDst_filename input_flags)
 ```
 
 **C implementation:** [miniz_zip.c:2311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2311)
@@ -2111,7 +2111,7 @@ MINIZ_EXPORT void * mz_zip_reader_extract_file_to_heap ( mz_zip_archive * pZip ,
 **Call shape [`mz_zip_reader_extract_file_to_heap`](../archive.lm2#L9233):**
 
 ```lm2
-archive\miniz\mz_zip_reader_extract_file_to_heap(input_pZip input_pFilename input_pSize input_flags)
+archive.miniz\mz_zip_reader_extract_file_to_heap(input_pZip input_pFilename input_pSize input_flags)
 ```
 
 **C implementation:** [miniz_zip.c:1750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1750)
@@ -2145,7 +2145,7 @@ MINIZ_EXPORT mz_bool mz_zip_reader_extract_file_to_mem ( mz_zip_archive * pZip ,
 **Call shape [`mz_zip_reader_extract_file_to_mem`](../archive.lm2#L9192):**
 
 ```lm2
-archive\miniz\mz_zip_reader_extract_file_to_mem(input_pZip input_pFilename input_pBuf input_buf_size input_flags)
+archive.miniz\mz_zip_reader_extract_file_to_mem(input_pZip input_pFilename input_pBuf input_buf_size input_flags)
 ```
 
 **C implementation:** [miniz_zip.c:1709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1709)
@@ -2181,7 +2181,7 @@ MINIZ_EXPORT mz_bool mz_zip_reader_extract_file_to_mem_no_alloc ( mz_zip_archive
 **Call shape [`mz_zip_reader_extract_file_to_mem_no_alloc`](../archive.lm2#L9216):**
 
 ```lm2
-archive\miniz\mz_zip_reader_extract_file_to_mem_no_alloc(input_pZip input_pFilename input_pBuf input_buf_size input_flags input_pUser_read_buf input_user_read_buf_size)
+archive.miniz\mz_zip_reader_extract_file_to_mem_no_alloc(input_pZip input_pFilename input_pBuf input_buf_size input_flags input_pUser_read_buf input_user_read_buf_size)
 ```
 
 **C implementation:** [miniz_zip.c:1696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1696)
@@ -2211,7 +2211,7 @@ MINIZ_EXPORT mz_bool mz_zip_reader_extract_iter_free ( mz_zip_reader_extract_ite
 **Call shape [`mz_zip_reader_extract_iter_free`](../archive.lm2#L10114):**
 
 ```lm2
-archive\miniz\mz_zip_reader_extract_iter_free(input_pState)
+archive.miniz\mz_zip_reader_extract_iter_free(input_pState)
 ```
 
 **C implementation:** [miniz_zip.c:2228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2228)
@@ -2245,7 +2245,7 @@ MINIZ_EXPORT mz_zip_reader_extract_iter_state * mz_zip_reader_extract_iter_new (
 **Call shape [`mz_zip_reader_extract_iter_new`](../archive.lm2#L9419):**
 
 ```lm2
-archive\miniz\mz_zip_reader_extract_iter_new(input_pZip input_file_index input_flags)
+archive.miniz\mz_zip_reader_extract_iter_new(input_pZip input_file_index input_flags)
 ```
 
 **C implementation:** [miniz_zip.c:1971](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1971)
@@ -2277,7 +2277,7 @@ MINIZ_EXPORT size_t mz_zip_reader_extract_iter_read ( mz_zip_reader_extract_iter
 **Call shape [`mz_zip_reader_extract_iter_read`](../archive.lm2#L9654):**
 
 ```lm2
-archive\miniz\mz_zip_reader_extract_iter_read(input_pState input_pvBuf input_buf_size)
+archive.miniz\mz_zip_reader_extract_iter_read(input_pState input_pvBuf input_buf_size)
 ```
 
 **C implementation:** [miniz_zip.c:2111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2111)
@@ -2313,7 +2313,7 @@ MINIZ_EXPORT mz_bool mz_zip_reader_extract_to_callback ( mz_zip_archive * pZip ,
 **Call shape [`mz_zip_reader_extract_to_callback`](../archive.lm2#L9389):**
 
 ```lm2
-archive\miniz\mz_zip_reader_extract_to_callback(input_pZip input_file_index input_pCallback input_pOpaque input_flags)
+archive.miniz\mz_zip_reader_extract_to_callback(input_pZip input_file_index input_pCallback input_pOpaque input_flags)
 ```
 
 **C implementation:** [miniz_zip.c:1762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1762)
@@ -2348,7 +2348,7 @@ MINIZ_EXPORT mz_bool mz_zip_reader_extract_to_cfile ( mz_zip_archive * pZip , mz
 **Call shape [`mz_zip_reader_extract_to_cfile`](../archive.lm2#L9437):**
 
 ```lm2
-archive\miniz\mz_zip_reader_extract_to_cfile(input_pZip input_file_index input_File input_flags)
+archive.miniz\mz_zip_reader_extract_to_cfile(input_pZip input_file_index input_File input_flags)
 ```
 
 **C implementation:** [miniz_zip.c:2320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2320)
@@ -2383,7 +2383,7 @@ MINIZ_EXPORT mz_bool mz_zip_reader_extract_to_file ( mz_zip_archive * pZip , mz_
 **Call shape [`mz_zip_reader_extract_to_file`](../archive.lm2#L9368):**
 
 ```lm2
-archive\miniz\mz_zip_reader_extract_to_file(input_pZip input_file_index input_pDst_filename input_flags)
+archive.miniz\mz_zip_reader_extract_to_file(input_pZip input_file_index input_pDst_filename input_flags)
 ```
 
 **C implementation:** [miniz_zip.c:2277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2277)
@@ -2418,7 +2418,7 @@ MINIZ_EXPORT void * mz_zip_reader_extract_to_heap ( mz_zip_archive * pZip , mz_u
 **Call shape [`mz_zip_reader_extract_to_heap`](../archive.lm2#L9534):**
 
 ```lm2
-archive\miniz\mz_zip_reader_extract_to_heap(input_pZip input_file_index input_pSize input_flags)
+archive.miniz\mz_zip_reader_extract_to_heap(input_pZip input_file_index input_pSize input_flags)
 ```
 
 **C implementation:** [miniz_zip.c:1714](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1714)
@@ -2454,7 +2454,7 @@ MINIZ_EXPORT mz_bool mz_zip_reader_extract_to_mem ( mz_zip_archive * pZip , mz_u
 **Call shape [`mz_zip_reader_extract_to_mem`](../archive.lm2#L9457):**
 
 ```lm2
-archive\miniz\mz_zip_reader_extract_to_mem(input_pZip input_file_index input_pBuf input_buf_size input_flags)
+archive.miniz\mz_zip_reader_extract_to_mem(input_pZip input_file_index input_pBuf input_buf_size input_flags)
 ```
 
 **C implementation:** [miniz_zip.c:1704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1704)
@@ -2492,7 +2492,7 @@ MINIZ_EXPORT mz_bool mz_zip_reader_extract_to_mem_no_alloc ( mz_zip_archive * pZ
 **Call shape [`mz_zip_reader_extract_to_mem_no_alloc`](../archive.lm2#L9482):**
 
 ```lm2
-archive\miniz\mz_zip_reader_extract_to_mem_no_alloc(input_pZip input_file_index input_pBuf input_buf_size input_flags input_pUser_read_buf input_user_read_buf_size)
+archive.miniz\mz_zip_reader_extract_to_mem_no_alloc(input_pZip input_file_index input_pBuf input_buf_size input_flags input_pUser_read_buf input_user_read_buf_size)
 ```
 
 **C implementation:** [miniz_zip.c:1691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1691)
@@ -2526,7 +2526,7 @@ MINIZ_EXPORT mz_bool mz_zip_reader_file_stat ( mz_zip_archive * pZip , mz_uint f
 **Call shape [`mz_zip_reader_file_stat`](../archive.lm2#L9516):**
 
 ```lm2
-archive\miniz\mz_zip_reader_file_stat(input_pZip input_file_index input_pStat)
+archive.miniz\mz_zip_reader_file_stat(input_pZip input_file_index input_pStat)
 ```
 
 **C implementation:** [miniz_zip.c:4871](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4871)
@@ -2561,7 +2561,7 @@ MINIZ_EXPORT mz_uint mz_zip_reader_get_filename ( mz_zip_archive * pZip , mz_uin
 **Call shape [`mz_zip_reader_get_filename`](../archive.lm2#L9500):**
 
 ```lm2
-archive\miniz\mz_zip_reader_get_filename(input_pZip input_file_index input_pFilename input_filename_buf_size)
+archive.miniz\mz_zip_reader_get_filename(input_pZip input_file_index input_pFilename input_filename_buf_size)
 ```
 
 **C implementation:** [miniz_zip.c:4850](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4850)
@@ -2593,7 +2593,7 @@ MINIZ_EXPORT mz_uint mz_zip_reader_get_num_files ( mz_zip_archive * pZip )
 **Call shape [`mz_zip_reader_get_num_files`](../archive.lm2#L10023):**
 
 ```lm2
-archive\miniz\mz_zip_reader_get_num_files(input_pZip)
+archive.miniz\mz_zip_reader_get_num_files(input_pZip)
 ```
 
 **C implementation:** [miniz_zip.c:4816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4816)
@@ -2627,7 +2627,7 @@ MINIZ_EXPORT mz_bool mz_zip_reader_init ( mz_zip_archive * pZip , mz_uint64 size
 **Call shape [`mz_zip_reader_init`](../archive.lm2#L9333):**
 
 ```lm2
-archive\miniz\mz_zip_reader_init(input_pZip input_size input_flags)
+archive.miniz\mz_zip_reader_init(input_pZip input_size input_flags)
 ```
 
 **C implementation:** [miniz_zip.c:1016](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1016)
@@ -2662,7 +2662,7 @@ MINIZ_EXPORT mz_bool mz_zip_reader_init_cfile ( mz_zip_archive * pZip , MZ_FILE 
 **Call shape [`mz_zip_reader_init_cfile`](../archive.lm2#L9580):**
 
 ```lm2
-archive\miniz\mz_zip_reader_init_cfile(input_pZip input_pFile input_archive_size input_flags)
+archive.miniz\mz_zip_reader_init_cfile(input_pZip input_pFile input_archive_size input_flags)
 ```
 
 **C implementation:** [miniz_zip.c:1151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1151)
@@ -2696,7 +2696,7 @@ MINIZ_EXPORT mz_bool mz_zip_reader_init_file ( mz_zip_archive * pZip , const cha
 **Call shape [`mz_zip_reader_init_file`](../archive.lm2#L9072):**
 
 ```lm2
-archive\miniz\mz_zip_reader_init_file(input_pZip input_pFilename input_flags)
+archive.miniz\mz_zip_reader_init_file(input_pZip input_pFilename input_flags)
 ```
 
 **C implementation:** [miniz_zip.c:1092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1092)
@@ -2730,7 +2730,7 @@ MINIZ_EXPORT mz_bool mz_zip_reader_init_file_v2 ( mz_zip_archive * pZip , const 
 **Call shape [`mz_zip_reader_init_file_v2`](../archive.lm2#L9120):**
 
 ```lm2
-archive\miniz\mz_zip_reader_init_file_v2(input_pZip input_pFilename input_flags input_file_start_ofs input_archive_size)
+archive.miniz\mz_zip_reader_init_file_v2(input_pZip input_pFilename input_flags input_file_start_ofs input_archive_size)
 ```
 
 **C implementation:** [miniz_zip.c:1097](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1097)
@@ -2763,7 +2763,7 @@ MINIZ_EXPORT mz_bool mz_zip_reader_init_mem ( mz_zip_archive * pZip , const void
 **Call shape [`mz_zip_reader_init_mem`](../archive.lm2#L9250):**
 
 ```lm2
-archive\miniz\mz_zip_reader_init_mem(input_pZip input_pMem input_size input_flags)
+archive.miniz\mz_zip_reader_init_mem(input_pZip input_pMem input_size input_flags)
 ```
 
 **C implementation:** [miniz_zip.c:1044](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1044)
@@ -2796,7 +2796,7 @@ MINIZ_EXPORT mz_bool mz_zip_reader_is_file_a_directory ( mz_zip_archive * pZip ,
 **Call shape [`mz_zip_reader_is_file_a_directory`](../archive.lm2#L9263):**
 
 ```lm2
-archive\miniz\mz_zip_reader_is_file_a_directory(input_pZip input_file_index)
+archive.miniz\mz_zip_reader_is_file_a_directory(input_pZip input_file_index)
 ```
 
 **C implementation:** [miniz_zip.c:1250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1250)
@@ -2829,7 +2829,7 @@ MINIZ_EXPORT mz_bool mz_zip_reader_is_file_encrypted ( mz_zip_archive * pZip , m
 **Call shape [`mz_zip_reader_is_file_encrypted`](../archive.lm2#L9270):**
 
 ```lm2
-archive\miniz\mz_zip_reader_is_file_encrypted(input_pZip input_file_index)
+archive.miniz\mz_zip_reader_is_file_encrypted(input_pZip input_file_index)
 ```
 
 **C implementation:** [miniz_zip.c:1200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1200)
@@ -2862,7 +2862,7 @@ MINIZ_EXPORT mz_bool mz_zip_reader_is_file_supported ( mz_zip_archive * pZip , m
 **Call shape [`mz_zip_reader_is_file_supported`](../archive.lm2#L9278):**
 
 ```lm2
-archive\miniz\mz_zip_reader_is_file_supported(input_pZip input_file_index)
+archive.miniz\mz_zip_reader_is_file_supported(input_pZip input_file_index)
 ```
 
 **C implementation:** [miniz_zip.c:1214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1214)
@@ -2897,7 +2897,7 @@ MINIZ_EXPORT int mz_zip_reader_locate_file ( mz_zip_archive * pZip , const char 
 **Call shape [`mz_zip_reader_locate_file`](../archive.lm2#L8859):**
 
 ```lm2
-archive\miniz\mz_zip_reader_locate_file(input_pZip input_pName input_pComment input_flags)
+archive.miniz\mz_zip_reader_locate_file(input_pZip input_pName input_pComment input_flags)
 ```
 
 **C implementation:** [miniz_zip.c:1470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1470)
@@ -2931,7 +2931,7 @@ MINIZ_EXPORT mz_bool mz_zip_reader_locate_file_v2 ( mz_zip_archive * pZip , cons
 **Call shape [`mz_zip_reader_locate_file_v2`](../archive.lm2#L8876):**
 
 ```lm2
-archive\miniz\mz_zip_reader_locate_file_v2(input_pZip input_pName input_pComment input_flags input_file_index)
+archive.miniz\mz_zip_reader_locate_file_v2(input_pZip input_pName input_pComment input_flags input_file_index)
 ```
 
 **C implementation:** [miniz_zip.c:1479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1479)
@@ -2964,7 +2964,7 @@ MINIZ_EXPORT mz_zip_error mz_zip_set_last_error ( mz_zip_archive * pZip , mz_zip
 **Call shape [`mz_zip_set_last_error`](../archive.lm2#L9547):**
 
 ```lm2
-archive\miniz\mz_zip_set_last_error(input_pZip input_err_num)
+archive.miniz\mz_zip_set_last_error(input_pZip input_err_num)
 ```
 
 **C implementation:** [miniz_zip.c:4683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4683)
@@ -2997,7 +2997,7 @@ MINIZ_EXPORT mz_bool mz_zip_validate_archive ( mz_zip_archive * pZip , mz_uint f
 **Call shape [`mz_zip_validate_archive`](../archive.lm2#L9291):**
 
 ```lm2
-archive\miniz\mz_zip_validate_archive(input_pZip input_flags)
+archive.miniz\mz_zip_validate_archive(input_pZip input_flags)
 ```
 
 **C implementation:** [miniz_zip.c:2566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2566)
@@ -3031,7 +3031,7 @@ MINIZ_EXPORT mz_bool mz_zip_validate_file ( mz_zip_archive * pZip , mz_uint file
 **Call shape [`mz_zip_validate_file`](../archive.lm2#L9405):**
 
 ```lm2
-archive\miniz\mz_zip_validate_file(input_pZip input_file_index input_flags)
+archive.miniz\mz_zip_validate_file(input_pZip input_file_index input_flags)
 ```
 
 **C implementation:** [miniz_zip.c:2351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2351)
@@ -3063,7 +3063,7 @@ MINIZ_EXPORT mz_bool mz_zip_validate_file_archive ( const char * pFilename , mz_
 **Call shape [`mz_zip_validate_file_archive`](../archive.lm2#L8411):**
 
 ```lm2
-archive\miniz\mz_zip_validate_file_archive(input_pFilename input_flags input_pErr)
+archive.miniz\mz_zip_validate_file_archive(input_pFilename input_flags input_pErr)
 ```
 
 **C implementation:** [miniz_zip.c:2658](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2658)
@@ -3098,7 +3098,7 @@ MINIZ_EXPORT mz_bool mz_zip_validate_mem_archive ( const void * pMem , size_t si
 **Call shape [`mz_zip_validate_mem_archive`](../archive.lm2#L8487):**
 
 ```lm2
-archive\miniz\mz_zip_validate_mem_archive(input_pMem input_size input_flags input_pErr)
+archive.miniz\mz_zip_validate_mem_archive(input_pMem input_size input_flags input_pErr)
 ```
 
 **C implementation:** [miniz_zip.c:2616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2616)
@@ -3141,7 +3141,7 @@ MINIZ_EXPORT mz_bool mz_zip_writer_add_cfile ( mz_zip_archive * pZip , const cha
 **Call shape [`mz_zip_writer_add_cfile`](../archive.lm2#L9173):**
 
 ```lm2
-archive\miniz\mz_zip_writer_add_cfile(input_pZip input_pArchive_name input_pSrc_file input_max_size input_pFile_time input_pComment input_comment_size input_level_and_flags input_user_extra_data_local input_user_extra_data_local_len input_user_extra_data_central input_user_extra_data_central_len)
+archive.miniz\mz_zip_writer_add_cfile(input_pZip input_pArchive_name input_pSrc_file input_max_size input_pFile_time input_pComment input_comment_size input_level_and_flags input_user_extra_data_local input_user_extra_data_local_len input_user_extra_data_central input_user_extra_data_central_len)
 ```
 
 **C implementation:** [miniz_zip.c:3925](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-3925)
@@ -3178,7 +3178,7 @@ MINIZ_EXPORT mz_bool mz_zip_writer_add_file ( mz_zip_archive * pZip , const char
 **Call shape [`mz_zip_writer_add_file`](../archive.lm2#L8828):**
 
 ```lm2
-archive\miniz\mz_zip_writer_add_file(input_pZip input_pArchive_name input_pSrc_filename input_pComment input_comment_size input_level_and_flags)
+archive.miniz\mz_zip_writer_add_file(input_pZip input_pArchive_name input_pSrc_filename input_pComment input_comment_size input_level_and_flags)
 ```
 
 **C implementation:** [miniz_zip.c:3932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-3932)
@@ -3212,7 +3212,7 @@ MINIZ_EXPORT mz_bool mz_zip_writer_add_from_zip_reader ( mz_zip_archive * pZip ,
 **Call shape [`mz_zip_writer_add_from_zip_reader`](../archive.lm2#L9596):**
 
 ```lm2
-archive\miniz\mz_zip_writer_add_from_zip_reader(input_pZip input_pSource_zip input_src_file_index)
+archive.miniz\mz_zip_writer_add_from_zip_reader(input_pZip input_pSource_zip input_src_file_index)
 ```
 
 <details>
@@ -3255,7 +3255,7 @@ MINIZ_EXPORT mz_bool mz_zip_writer_add_mem ( mz_zip_archive * pZip , const char 
 **Call shape [`mz_zip_writer_add_mem`](../archive.lm2#L8968):**
 
 ```lm2
-archive\miniz\mz_zip_writer_add_mem(input_pZip input_pArchive_name input_pBuf input_buf_size input_level_and_flags)
+archive.miniz\mz_zip_writer_add_mem(input_pZip input_pArchive_name input_pBuf input_buf_size input_level_and_flags)
 ```
 
 <details>
@@ -3287,34 +3287,34 @@ MinizMemoryZip:
             payload := "mode=offline"
             entryName := "config.txt\0"
             missingName := "missing.txt\0"
-        archive\miniz\mz_zip_archive: writer reader
+        archive.miniz\mz_zip_archive: writer reader
         Standard\memset(@writer 0 sizeof(writer))
         Standard\memset(@reader 0 sizeof(reader))
         zipData :@ 0
         zipSize :size_t 0
-        if: archive\mz_zip_writer_init_heap(@writer 0 0) = 0
+        if: archive.mz_zip_writer_init_heap(@writer 0 0) = 0
             return: 1
-        ok :int archive\mz_zip_writer_add_mem(@writer @entryName[0] @payload[0] 12 9)
+        ok :int archive.mz_zip_writer_add_mem(@writer @entryName[0] @payload[0] 12 9)
         if: ok != 0
-            ok := archive\mz_zip_writer_finalize_heap_archive(@writer @zipData @zipSize)
-        closed :int archive\mz_zip_writer_end(@writer)
+            ok := archive.mz_zip_writer_finalize_heap_archive(@writer @zipData @zipSize)
+        closed :int archive.mz_zip_writer_end(@writer)
         if: ok = 0 || closed = 0
-            archive\mz_free(zipData)
+            archive.mz_free(zipData)
             return: 1
-        if: archive\mz_zip_reader_init_mem(@reader zipData zipSize 0) = 0
-            archive\mz_free(zipData)
+        if: archive.mz_zip_reader_init_mem(@reader zipData zipSize 0) = 0
+            archive.mz_free(zipData)
             return: 1
-        index :int archive\mz_zip_reader_locate_file(@reader @entryName[0] 0 0)
+        index :int archive.mz_zip_reader_locate_file(@reader @entryName[0] 0 0)
         restored :[12]char
         ok := index >= 0
         if: ok != 0
-            ok := archive\mz_zip_reader_extract_to_mem(@reader index @restored[0] 12 0)
+            ok := archive.mz_zip_reader_extract_to_mem(@reader index @restored[0] 12 0)
         if: ok != 0
             ok := Standard\memcmp(@restored[0] @payload[0] 12) = 0
-        if: archive\mz_zip_reader_locate_file(@reader @missingName[0] 0 0) >= 0
+        if: archive.mz_zip_reader_locate_file(@reader @missingName[0] 0 0) >= 0
             ok := 0
-        closed := archive\mz_zip_reader_end(@reader)
-        archive\mz_free(zipData)
+        closed := archive.mz_zip_reader_end(@reader)
+        archive.mz_free(zipData)
         if: ok = 0 || closed = 0
             return: 1
         Standard\puts("miniz-memory-zip: ok")
@@ -3356,7 +3356,7 @@ MINIZ_EXPORT mz_bool mz_zip_writer_add_mem_ex ( mz_zip_archive * pZip , const ch
 **Call shape [`mz_zip_writer_add_mem_ex`](../archive.lm2#L8906):**
 
 ```lm2
-archive\miniz\mz_zip_writer_add_mem_ex(input_pZip input_pArchive_name input_pBuf input_buf_size input_pComment input_comment_size input_level_and_flags input_uncomp_size input_uncomp_crc32)
+archive.miniz\mz_zip_writer_add_mem_ex(input_pZip input_pArchive_name input_pBuf input_buf_size input_pComment input_comment_size input_level_and_flags input_uncomp_size input_uncomp_crc32)
 ```
 
 **C implementation:** [miniz_zip.c:3260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-3260)
@@ -3399,7 +3399,7 @@ MINIZ_EXPORT mz_bool mz_zip_writer_add_mem_ex_v2 ( mz_zip_archive * pZip , const
 **Call shape [`mz_zip_writer_add_mem_ex_v2`](../archive.lm2#L8946):**
 
 ```lm2
-archive\miniz\mz_zip_writer_add_mem_ex_v2(input_pZip input_pArchive_name input_pBuf input_buf_size input_pComment input_comment_size input_level_and_flags input_uncomp_size input_uncomp_crc32 input_last_modified input_user_extra_data_local input_user_extra_data_local_len input_user_extra_data_central input_user_extra_data_central_len)
+archive.miniz\mz_zip_writer_add_mem_ex_v2(input_pZip input_pArchive_name input_pBuf input_buf_size input_pComment input_comment_size input_level_and_flags input_uncomp_size input_uncomp_crc32 input_last_modified input_user_extra_data_local input_user_extra_data_local_len input_user_extra_data_central input_user_extra_data_central_len)
 ```
 
 **C implementation:** [miniz_zip.c:3266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-3266)
@@ -3443,7 +3443,7 @@ MINIZ_EXPORT mz_bool mz_zip_writer_add_read_buf_callback ( mz_zip_archive * pZip
 **Call shape [`mz_zip_writer_add_read_buf_callback`](../archive.lm2#L9007):**
 
 ```lm2
-archive\miniz\mz_zip_writer_add_read_buf_callback(input_pZip input_pArchive_name input_read_callback input_callback_opaque input_max_size input_pFile_time input_pComment input_comment_size input_level_and_flags input_user_extra_data_local input_user_extra_data_local_len input_user_extra_data_central input_user_extra_data_central_len)
+archive.miniz\mz_zip_writer_add_read_buf_callback(input_pZip input_pArchive_name input_read_callback input_callback_opaque input_max_size input_pFile_time input_pComment input_comment_size input_level_and_flags input_user_extra_data_local input_user_extra_data_local_len input_user_extra_data_central input_user_extra_data_central_len)
 ```
 
 **C implementation:** [miniz_zip.c:3552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-3552)
@@ -3475,7 +3475,7 @@ MINIZ_EXPORT mz_bool mz_zip_writer_end ( mz_zip_archive * pZip )
 **Call shape [`mz_zip_writer_end`](../archive.lm2#L10007):**
 
 ```lm2
-archive\miniz\mz_zip_writer_end(input_pZip)
+archive.miniz\mz_zip_writer_end(input_pZip)
 ```
 
 **C implementation:** [miniz_zip.c:4519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4519)
@@ -3507,7 +3507,7 @@ MINIZ_EXPORT mz_bool mz_zip_writer_finalize_archive ( mz_zip_archive * pZip )
 **Call shape [`mz_zip_writer_finalize_archive`](../archive.lm2#L10013):**
 
 ```lm2
-archive\miniz\mz_zip_writer_finalize_archive(input_pZip)
+archive.miniz\mz_zip_writer_finalize_archive(input_pZip)
 ```
 
 **C implementation:** [miniz_zip.c:4406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4406)
@@ -3541,7 +3541,7 @@ MINIZ_EXPORT mz_bool mz_zip_writer_finalize_heap_archive ( mz_zip_archive * pZip
 **Call shape [`mz_zip_writer_finalize_heap_archive`](../archive.lm2#L9611):**
 
 ```lm2
-archive\miniz\mz_zip_writer_finalize_heap_archive(input_pZip input_ppBuf input_pSize)
+archive.miniz\mz_zip_writer_finalize_heap_archive(input_pZip input_ppBuf input_pSize)
 ```
 
 **C implementation:** [miniz_zip.c:4494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4494)
@@ -3574,7 +3574,7 @@ MINIZ_EXPORT mz_bool mz_zip_writer_init ( mz_zip_archive * pZip , mz_uint64 exis
 **Call shape [`mz_zip_writer_init`](../archive.lm2#L9304):**
 
 ```lm2
-archive\miniz\mz_zip_writer_init(input_pZip input_existing_size)
+archive.miniz\mz_zip_writer_init(input_pZip input_existing_size)
 ```
 
 **C implementation:** [miniz_zip.c:2859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2859)
@@ -3606,7 +3606,7 @@ MINIZ_EXPORT mz_bool mz_zip_writer_init_cfile ( mz_zip_archive * pZip , MZ_FILE 
 **Call shape [`mz_zip_writer_init_cfile`](../archive.lm2#L9561):**
 
 ```lm2
-archive\miniz\mz_zip_writer_init_cfile(input_pZip input_pFile input_flags)
+archive.miniz\mz_zip_writer_init_cfile(input_pZip input_pFile input_flags)
 ```
 
 **C implementation:** [miniz_zip.c:2966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2966)
@@ -3638,7 +3638,7 @@ MINIZ_EXPORT mz_bool mz_zip_writer_init_file ( mz_zip_archive * pZip , const cha
 **Call shape [`mz_zip_writer_init_file`](../archive.lm2#L9086):**
 
 ```lm2
-archive\miniz\mz_zip_writer_init_file(input_pZip input_pFilename input_size_to_reserve_at_beginning)
+archive.miniz\mz_zip_writer_init_file(input_pZip input_pFilename input_size_to_reserve_at_beginning)
 ```
 
 **C implementation:** [miniz_zip.c:2914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2914)
@@ -3671,7 +3671,7 @@ MINIZ_EXPORT mz_bool mz_zip_writer_init_file_v2 ( mz_zip_archive * pZip , const 
 **Call shape [`mz_zip_writer_init_file_v2`](../archive.lm2#L9102):**
 
 ```lm2
-archive\miniz\mz_zip_writer_init_file_v2(input_pZip input_pFilename input_size_to_reserve_at_beginning input_flags)
+archive.miniz\mz_zip_writer_init_file_v2(input_pZip input_pFilename input_size_to_reserve_at_beginning input_flags)
 ```
 
 **C implementation:** [miniz_zip.c:2919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2919)
@@ -3704,7 +3704,7 @@ MINIZ_EXPORT mz_bool mz_zip_writer_init_from_reader ( mz_zip_archive * pZip , co
 **Call shape [`mz_zip_writer_init_from_reader`](../archive.lm2#L8804):**
 
 ```lm2
-archive\miniz\mz_zip_writer_init_from_reader(input_pZip input_pFilename)
+archive.miniz\mz_zip_writer_init_from_reader(input_pZip input_pFilename)
 ```
 
 **C implementation:** [miniz_zip.c:3075](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-3075)
@@ -3736,7 +3736,7 @@ MINIZ_EXPORT mz_bool mz_zip_writer_init_from_reader_v2 ( mz_zip_archive * pZip ,
 **Call shape [`mz_zip_writer_init_from_reader_v2`](../archive.lm2#L9041):**
 
 ```lm2
-archive\miniz\mz_zip_writer_init_from_reader_v2(input_pZip input_pFilename input_flags)
+archive.miniz\mz_zip_writer_init_from_reader_v2(input_pZip input_pFilename input_flags)
 ```
 
 **C implementation:** [miniz_zip.c:2987](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2987)
@@ -3768,7 +3768,7 @@ MINIZ_EXPORT mz_bool mz_zip_writer_init_heap ( mz_zip_archive * pZip , size_t si
 **Call shape [`mz_zip_writer_init_heap`](../archive.lm2#L9624):**
 
 ```lm2
-archive\miniz\mz_zip_writer_init_heap(input_pZip input_size_to_reserve_at_beginning input_initial_allocation_size)
+archive.miniz\mz_zip_writer_init_heap(input_pZip input_size_to_reserve_at_beginning input_initial_allocation_size)
 ```
 
 **C implementation:** [miniz_zip.c:2892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2892)
@@ -3801,7 +3801,7 @@ MINIZ_EXPORT mz_bool mz_zip_writer_init_heap_v2 ( mz_zip_archive * pZip , size_t
 **Call shape [`mz_zip_writer_init_heap_v2`](../archive.lm2#L9639):**
 
 ```lm2
-archive\miniz\mz_zip_writer_init_heap_v2(input_pZip input_size_to_reserve_at_beginning input_initial_allocation_size input_flags)
+archive.miniz\mz_zip_writer_init_heap_v2(input_pZip input_size_to_reserve_at_beginning input_initial_allocation_size input_flags)
 ```
 
 **C implementation:** [miniz_zip.c:2864](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2864)
@@ -3833,7 +3833,7 @@ MINIZ_EXPORT mz_bool mz_zip_writer_init_v2 ( mz_zip_archive * pZip , mz_uint64 e
 **Call shape [`mz_zip_writer_init_v2`](../archive.lm2#L9318):**
 
 ```lm2
-archive\miniz\mz_zip_writer_init_v2(input_pZip input_existing_size input_flags)
+archive.miniz\mz_zip_writer_init_v2(input_pZip input_existing_size input_flags)
 ```
 
 **C implementation:** [miniz_zip.c:2810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2810)
@@ -3863,7 +3863,7 @@ MINIZ_EXPORT void mz_zip_zero_struct ( mz_zip_archive * pZip )
 **Call shape [`mz_zip_zero_struct`](../archive.lm2#L10103):**
 
 ```lm2
-archive\miniz\mz_zip_zero_struct(input_pZip)
+archive.miniz\mz_zip_zero_struct(input_pZip)
 ```
 
 **C implementation:** [miniz_zip.c:959](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-959)
@@ -3900,7 +3900,7 @@ MINIZ_EXPORT tdefl_status tdefl_compress ( tdefl_compressor * d , const void * p
 **Call shape [`tdefl_compress`](../archive.lm2#L9678):**
 
 ```lm2
-archive\miniz\tdefl_compress(input_d input_pIn_buf input_pIn_buf_size input_pOut_buf input_pOut_buf_size input_flush)
+archive.miniz\tdefl_compress(input_d input_pIn_buf input_pIn_buf_size input_pOut_buf input_pOut_buf_size input_flush)
 ```
 
 **C implementation:** [miniz_tdef.c:1266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.c&lang=en#line-1266)
@@ -3935,7 +3935,7 @@ MINIZ_EXPORT tdefl_status tdefl_compress_buffer ( tdefl_compressor * d , const v
 **Call shape [`tdefl_compress_buffer`](../archive.lm2#L9697):**
 
 ```lm2
-archive\miniz\tdefl_compress_buffer(input_d input_pIn_buf input_in_buf_size input_flush)
+archive.miniz\tdefl_compress_buffer(input_d input_pIn_buf input_in_buf_size input_flush)
 ```
 
 **C implementation:** [miniz_tdef.c:1334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.c&lang=en#line-1334)
@@ -3970,7 +3970,7 @@ MINIZ_EXPORT void * tdefl_compress_mem_to_heap ( const void * pSrc_buf , size_t 
 **Call shape [`tdefl_compress_mem_to_heap`](../archive.lm2#L8507):**
 
 ```lm2
-archive\miniz\tdefl_compress_mem_to_heap(input_pSrc_buf input_src_buf_len input_pOut_len input_flags)
+archive.miniz\tdefl_compress_mem_to_heap(input_pSrc_buf input_src_buf_len input_pOut_len input_flags)
 ```
 
 **C implementation:** [miniz_tdef.c:1433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.c&lang=en#line-1433)
@@ -3999,11 +3999,11 @@ MinizRawDeflate:
                 input[i] := 0x55
             i += 1
         packedSize :size_t 0
-        packed :@ archive\tdefl_compress_mem_to_heap(@input[0] 256 @packedSize 128)
+        packed :@ archive.tdefl_compress_mem_to_heap(@input[0] 256 @packedSize 128)
         if: packed = 0
             return: 1
-        decoded :size_t archive\tinfl_decompress_mem_to_mem(@restored[0] 256 packed packedSize 0)
-        archive\mz_free(packed)
+        decoded :size_t archive.tinfl_decompress_mem_to_mem(@restored[0] 256 packed packedSize 0)
+        archive.mz_free(packed)
         if: decoded != 256 || Standard\memcmp(@input[0] @restored[0] 256) != 0
             return: 1
         Standard\puts("miniz-raw-deflate: ok")
@@ -4041,7 +4041,7 @@ MINIZ_EXPORT size_t tdefl_compress_mem_to_mem ( void * pOut_buf , size_t out_buf
 **Call shape [`tdefl_compress_mem_to_mem`](../archive.lm2#L8767):**
 
 ```lm2
-archive\miniz\tdefl_compress_mem_to_mem(input_pOut_buf input_out_buf_len input_pSrc_buf input_src_buf_len input_flags)
+archive.miniz\tdefl_compress_mem_to_mem(input_pOut_buf input_out_buf_len input_pSrc_buf input_src_buf_len input_flags)
 ```
 
 **C implementation:** [miniz_tdef.c:1448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.c&lang=en#line-1448)
@@ -4077,7 +4077,7 @@ MINIZ_EXPORT mz_bool tdefl_compress_mem_to_output ( const void * pBuf , size_t b
 **Call shape [`tdefl_compress_mem_to_output`](../archive.lm2#L8541):**
 
 ```lm2
-archive\miniz\tdefl_compress_mem_to_output(input_pBuf input_buf_len input_pPut_buf_func input_pPut_buf_user input_flags)
+archive.miniz\tdefl_compress_mem_to_output(input_pBuf input_buf_len input_pPut_buf_func input_pPut_buf_user input_flags)
 ```
 
 **C implementation:** [miniz_tdef.c:1386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.c&lang=en#line-1386)
@@ -4107,7 +4107,7 @@ MINIZ_EXPORT tdefl_compressor * tdefl_compressor_alloc ( void )
 **Call shape [`tdefl_compressor_alloc`](../archive.lm2#L9945):**
 
 ```lm2
-archive\miniz\tdefl_compressor_alloc()
+archive.miniz\tdefl_compressor_alloc()
 ```
 
 **C implementation:** [miniz_tdef.c:1583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.c&lang=en#line-1583)
@@ -4135,7 +4135,7 @@ MINIZ_EXPORT void tdefl_compressor_free ( tdefl_compressor * pComp )
 **Call shape [`tdefl_compressor_free`](../archive.lm2#L10144):**
 
 ```lm2
-archive\miniz\tdefl_compressor_free(input_pComp)
+archive.miniz\tdefl_compressor_free(input_pComp)
 ```
 
 **C implementation:** [miniz_tdef.c:1588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.c&lang=en#line-1588)
@@ -4169,7 +4169,7 @@ MINIZ_EXPORT mz_uint tdefl_create_comp_flags_from_zip_params ( int level , int w
 **Call shape [`tdefl_create_comp_flags_from_zip_params`](../archive.lm2#L8308):**
 
 ```lm2
-archive\miniz\tdefl_create_comp_flags_from_zip_params(input_level input_window_bits input_strategy)
+archive.miniz\tdefl_create_comp_flags_from_zip_params(input_level input_window_bits input_strategy)
 ```
 
 <details>
@@ -4206,7 +4206,7 @@ MINIZ_EXPORT mz_uint32 tdefl_get_adler32 ( tdefl_compressor * d )
 **Call shape [`tdefl_get_adler32`](../archive.lm2#L10125):**
 
 ```lm2
-archive\miniz\tdefl_get_adler32(input_d)
+archive.miniz\tdefl_get_adler32(input_d)
 ```
 
 <a id="worked-capi_f35053ed03415d0f"></a>
@@ -4216,10 +4216,10 @@ Collect the inputs of `tdefl_get_adler32` in one method description.
 
 ```lm2
 ReadTdeflGetAdler32:
-    d :@archive\miniz\tdefl_compressor
-    return: archive\miniz\mz_uint32
+    d :@archive.miniz\tdefl_compressor
+    return: archive.miniz\mz_uint32
     run:
-        return: archive\miniz\tdefl_get_adler32(d)
+        return: archive.miniz\tdefl_get_adler32(d)
 ```
 
 Calling `run` yields a `mz_uint32` value that another method of the same input type can receive.
@@ -4251,7 +4251,7 @@ MINIZ_EXPORT tdefl_status tdefl_get_prev_return_status ( tdefl_compressor * d )
 **Call shape [`tdefl_get_prev_return_status`](../archive.lm2#L10135):**
 
 ```lm2
-archive\miniz\tdefl_get_prev_return_status(input_d)
+archive.miniz\tdefl_get_prev_return_status(input_d)
 ```
 
 **C implementation:** [miniz_tdef.c:1376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.c&lang=en#line-1376)
@@ -4284,7 +4284,7 @@ MINIZ_EXPORT tdefl_status tdefl_init ( tdefl_compressor * d , tdefl_put_buf_func
 **Call shape [`tdefl_init`](../archive.lm2#L9715):**
 
 ```lm2
-archive\miniz\tdefl_init(input_d input_pPut_buf_func input_pPut_buf_user input_flags)
+archive.miniz\tdefl_init(input_d input_pPut_buf_func input_pPut_buf_user input_flags)
 ```
 
 **C implementation:** [miniz_tdef.c:1340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.c&lang=en#line-1340)
@@ -4318,7 +4318,7 @@ MINIZ_EXPORT void * tdefl_write_image_to_png_file_in_memory ( const void * pImag
 **Call shape [`tdefl_write_image_to_png_file_in_memory`](../archive.lm2#L8427):**
 
 ```lm2
-archive\miniz\tdefl_write_image_to_png_file_in_memory(input_pImage input_w input_h input_num_chans input_pLen_out)
+archive.miniz\tdefl_write_image_to_png_file_in_memory(input_pImage input_w input_h input_num_chans input_pLen_out)
 ```
 
 **C implementation:** [miniz_tdef.c:1573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.c&lang=en#line-1573)
@@ -4356,7 +4356,7 @@ MINIZ_EXPORT void * tdefl_write_image_to_png_file_in_memory_ex ( const void * pI
 **Call shape [`tdefl_write_image_to_png_file_in_memory_ex`](../archive.lm2#L8449):**
 
 ```lm2
-archive\miniz\tdefl_write_image_to_png_file_in_memory_ex(input_pImage input_w input_h input_num_chans input_pLen_out input_level input_flip)
+archive.miniz\tdefl_write_image_to_png_file_in_memory_ex(input_pImage input_w input_h input_num_chans input_pLen_out input_level input_flip)
 ```
 
 <details>
@@ -4403,7 +4403,7 @@ MINIZ_EXPORT tinfl_status tinfl_decompress ( tinfl_decompressor * r , const mz_u
 **Call shape [`tinfl_decompress`](../archive.lm2#L9741):**
 
 ```lm2
-archive\miniz\tinfl_decompress(input_r input_pIn_buf_next input_pIn_buf_size input_pOut_buf_start input_pOut_buf_next input_pOut_buf_size input_decomp_flags)
+archive.miniz\tinfl_decompress(input_r input_pIn_buf_next input_pIn_buf_size input_pOut_buf_start input_pOut_buf_next input_pOut_buf_size input_decomp_flags)
 ```
 
 **C implementation:** [miniz_tinfl.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.c&lang=en#line-187)
@@ -4437,7 +4437,7 @@ MINIZ_EXPORT int tinfl_decompress_mem_to_callback ( const void * pIn_buf , size_
 **Call shape [`tinfl_decompress_mem_to_callback`](../archive.lm2#L8469):**
 
 ```lm2
-archive\miniz\tinfl_decompress_mem_to_callback(input_pIn_buf input_pIn_buf_size input_pPut_buf_func input_pPut_buf_user input_flags)
+archive.miniz\tinfl_decompress_mem_to_callback(input_pIn_buf input_pIn_buf_size input_pPut_buf_func input_pPut_buf_user input_flags)
 ```
 
 **C implementation:** [miniz_tinfl.c:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.c&lang=en#line-729)
@@ -4472,7 +4472,7 @@ MINIZ_EXPORT void * tinfl_decompress_mem_to_heap ( const void * pSrc_buf , size_
 **Call shape [`tinfl_decompress_mem_to_heap`](../archive.lm2#L8519):**
 
 ```lm2
-archive\miniz\tinfl_decompress_mem_to_heap(input_pSrc_buf input_src_buf_len input_pOut_len input_flags)
+archive.miniz\tinfl_decompress_mem_to_heap(input_pSrc_buf input_src_buf_len input_pOut_len input_flags)
 ```
 
 <details>
@@ -4515,7 +4515,7 @@ MINIZ_EXPORT size_t tinfl_decompress_mem_to_mem ( void * pOut_buf , size_t out_b
 **Call shape [`tinfl_decompress_mem_to_mem`](../archive.lm2#L8778):**
 
 ```lm2
-archive\miniz\tinfl_decompress_mem_to_mem(input_pOut_buf input_out_buf_len input_pSrc_buf input_src_buf_len input_flags)
+archive.miniz\tinfl_decompress_mem_to_mem(input_pOut_buf input_out_buf_len input_pSrc_buf input_src_buf_len input_flags)
 ```
 
 **C implementation:** [miniz_tinfl.c:720](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.c&lang=en#line-720)
@@ -4545,7 +4545,7 @@ MINIZ_EXPORT tinfl_decompressor * tinfl_decompressor_alloc ( void )
 **Call shape [`tinfl_decompressor_alloc`](../archive.lm2#L9954):**
 
 ```lm2
-archive\miniz\tinfl_decompressor_alloc()
+archive.miniz\tinfl_decompressor_alloc()
 ```
 
 **C implementation:** [miniz_tinfl.c:760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.c&lang=en#line-760)
@@ -4573,7 +4573,7 @@ MINIZ_EXPORT void tinfl_decompressor_free ( tinfl_decompressor * pDecomp )
 **Call shape [`tinfl_decompressor_free`](../archive.lm2#L10154):**
 
 ```lm2
-archive\miniz\tinfl_decompressor_free(input_pDecomp)
+archive.miniz\tinfl_decompressor_free(input_pDecomp)
 ```
 
 **C implementation:** [miniz_tinfl.c:768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.c&lang=en#line-768)
@@ -4606,7 +4606,7 @@ static int uncompress ( unsigned char * pDest , mz_ulong * pDest_len , const uns
 **Call shape [`uncompress`](../archive.lm2#L9783):**
 
 ```lm2
-archive\miniz\uncompress(input_pDest input_pDest_len input_pSource input_source_len)
+archive.miniz\uncompress(input_pDest input_pDest_len input_pSource input_source_len)
 ```
 
 **Implementation in header:** [miniz.h:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-567) · [LMX adapter: archive.lm2:9746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9746)
@@ -4639,7 +4639,7 @@ static int uncompress2 ( unsigned char * pDest , mz_ulong * pDest_len , const un
 **Call shape [`uncompress2`](../archive.lm2#L9836):**
 
 ```lm2
-archive\miniz\uncompress2(input_pDest input_pDest_len input_pSource input_pSource_len)
+archive.miniz\uncompress2(input_pDest input_pDest_len input_pSource input_pSource_len)
 ```
 
 **Implementation in header:** [miniz.h:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-572) · [LMX adapter: archive.lm2:9817](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9817)
@@ -4669,7 +4669,7 @@ static const char * zError ( int err )
 **Call shape [`zError`](../archive.lm2#L8294):**
 
 ```lm2
-archive\miniz\zError(input_err)
+archive.miniz\zError(input_err)
 ```
 
 **Implementation in header:** [miniz.h:591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-591) · [LMX adapter: archive.lm2:8283](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8283)

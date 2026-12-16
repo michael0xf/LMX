@@ -34,8 +34,8 @@ C99Help_numeric_extra_libbf:
     ---
     Fixture:
         entry :[]char "capi_da0b7b16007e4fd2"
-        adapter :[]char "number\\real\\cmp"
-        call :[]char "number\\real\\cmp"
+        adapter :[]char "number.real\\cmp"
+        call :[]char "number.real\\cmp"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "a"
@@ -46,10 +46,10 @@ C99Help_numeric_extra_libbf:
     ---
     Examples:
         usage:
-            const: @number\real\libbf\bf_t: a b
+            const: @number.real\libbf\bf_t: a b
             return: int
             run:
-                return: number\real\cmp(a b)
+                return: number.real\cmp(a b)
     ---
     Tests:
         file :[]char "numeric_extra_libbf.help.lm2"
@@ -59,10 +59,10 @@ C99Help_numeric_extra_libbf:
         result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         oracle :[]char "Compare finite LibBF values 2 and 3."
         behavior:
-            const: @number\real\libbf\bf_t: a b
+            const: @number.real\libbf\bf_t: a b
             return: int
             check:
-                const: @number\real\libbf\bf_t:
+                const: @number.real\libbf\bf_t:
                     input00_00 := a
                     input00_01 := b
                 actual00 :int C99Help_numeric_extra_libbf\Examples\usage\run(input00_00 input00_01)

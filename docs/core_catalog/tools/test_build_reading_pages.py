@@ -149,6 +149,27 @@ class ReadingEntryTests(unittest.TestCase):
                 validation.reader_targets(text.replace(leaf + "&lang=" + language,
                                                        leaf + "&lang=" + ("ru" if language == "en" else "en")), index)
 
+    def test_reading_hides_adapter_sources_but_preserves_articles_and_provenance(self):
+        taxonomy, topic, context = small_tree()
+        for language in ("en", "ru"):
+            adapter = ("../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2"
+                       "&lang=" + language + "#line-7")
+            article = "https://wiki.libsdl.org/SDL3/SDL_GetGPUDeviceDriver"
+            context["sources"][language] += [
+                {"url": adapter, "labels": ["LMX adapter: crypto.monocypher"]},
+                {"url": article, "labels": ["GPU adapter selection"]}]
+            document = reading_links.topic_document("memory", language)
+            markdown = build.render_topic(taxonomy["leaves"][0], topic, context,
+                                          taxonomy, language)[document].decode()
+            self.assertNotIn(adapter, markdown)
+            self.assertEqual(markdown.count("](" + article + ")"), 2)
+            self.assertEqual(validation.validate_source_footer(markdown, context, language), 3)
+            self.assertEqual(len(context["sources"][language]), 4)
+            leaked = markdown.replace(routes.BOTTOM_ANCHOR,
+                                      "[Declaration](" + adapter + ")\n\n" + routes.BOTTOM_ANCHOR)
+            with self.assertRaisesRegex(ValueError, "Adapter source link escaped"):
+                validation.validate_source_footer(leaked, context, language)
+
     def test_existing_html_relative_reader_bookmarks_keep_their_actual_targets(self):
         text = "[Types](read.html?doc=operators%2Ftypes.en.md&lang=en)"
         self.assertEqual(validation.reader_targets(text, "html/introduction.en.md"), [

@@ -70,19 +70,19 @@ Absolute error измеряет само отклонение результат
 
 ### Gamma между integers
 
-Используются double и существующий Cephes adapter.
+Аргументы и результаты функции gamma — значения double.
 
 ```lmx
 double:
-    orders := math\gamma(6.0)
-    half := math\gamma(0.5)
+    orders := math.gamma(6.0)
+    half := math.gamma(0.5)
 Standard\assert(orders = 120.0)
-Standard\assert(math\fabs(half - math\sqrt(3.14159265358979323846)) < 1e-12)
+Standard\assert(math.fabs(half - math.sqrt(3.14159265358979323846)) < 1e-12)
 ```
 
 Γ(6) = 120 и Γ(1/2) = √π показывают две области одной функции.
 
-Пример и операции: [cephes-gamma-factorial.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-gamma-factorial.lm3&lang=ru#line-7) · [math\\gamma](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-336) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36711) · [math\\sqrt](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36753).
+Полный пример: [cephes-gamma-factorial.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-gamma-factorial.lm3&lang=ru#line-7).
 
 <a id="reading-figure-4"></a>
 
@@ -109,15 +109,15 @@ Model имеет mean 100 и standard deviation 15.
 
 ```lmx
 double:
-    z := math\ndtri(0.95)
+    z := math.ndtri(0.95)
     cutoff := 100.0 + 15.0 * z
-Standard\assert(math\fabs(cutoff - 124.67280440427209) < 1e-10)
-Standard\assert(math\fabs(math\ndtr(z) - 0.95) < 1e-12)
+Standard\assert(math.fabs(cutoff - 124.67280440427209) < 1e-10)
+Standard\assert(math.fabs(math.ndtr(z) - 0.95) < 1e-12)
 ```
 
 Threshold ≈ 124.673 проверяется обратным вызовом normal CDF.
 
-Пример и операции: [cephes-normal-quantile.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-normal-quantile.lm3&lang=ru#line-7) · [math\\ndtri](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-528) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36711) · [math\\ndtr](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36).
+Полный пример: [cephes-normal-quantile.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-normal-quantile.lm3&lang=ru#line-7).
 
 <a id="reading-figure-5"></a>
 
@@ -137,15 +137,15 @@ J₀ описывает одну из часто встречающихся radi
 
 ```lmx
 node :double 2.4048255576957728
-Standard\assert(math\j0(0.0) = 1.0)
-Standard\assert(math\fabs(math\j0(node)) < 1e-12)
-Standard\assert(math\j0(2.0) > 0.0)
-Standard\assert(math\j0(3.0) < 0.0)
+Standard\assert(math.j0(0.0) = 1.0)
+Standard\assert(math.fabs(math.j0(node)) < 1e-12)
+Standard\assert(math.j0(2.0) > 0.0)
+Standard\assert(math.j0(3.0) < 0.0)
 ```
 
 Около 2.4048255577 значение меняет знак; tolerance проверяет выбранный node.
 
-Пример и операции: [cephes-bessel-radial-node.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-bessel-radial-node.lm3&lang=ru#line-7) · [math\\j0](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-361) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36711).
+Полный пример: [cephes-bessel-radial-node.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-bessel-radial-node.lm3&lang=ru#line-7).
 
 <a id="reading-figure-6"></a>
 

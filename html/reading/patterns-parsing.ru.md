@@ -1,20 +1,6 @@
 <details>
-<summary>Связанные материалы (52)</summary>
+<summary>Связанные материалы (38)</summary>
 
-- [LMX adapter: document.lm2:63285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63285)
-- [LMX adapter: document.lm2:63496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63496)
-- [LMX adapter: document.lm2:63526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63526)
-- [LMX adapter: document.lm2:63538](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63538)
-- [LMX adapter: document.lm2:64237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64237)
-- [LMX adapter: document.lm2:64251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64251)
-- [LMX adapter: document.lm2:64266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64266)
-- [LMX adapter: document.lm2:64294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64294)
-- [LMX adapter: document.lm2:64309](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64309)
-- [LMX adapter: document.lm2:64351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64351)
-- [LMX adapter: document.lm2:65376](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65376)
-- [LMX adapter: text.lm2:9333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9333)
-- [LMX adapter: text.lm2:9344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9344)
-- [LMX adapter: text.lm2:9358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9358)
 - [Исходник C: cJSON.h:154 (cjson: cJSON\_Parse)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-154)
 - [Исходник C: cJSON.h:155 (cjson: cJSON\_ParseWithLength)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-155)
 - [Исходник C: cJSON.h:158 (cjson: cJSON\_ParseWithOpts)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-158)
@@ -140,12 +126,10 @@ Search ищет подходящий участок; validation принимае
 digits — C string [0-9]+. Этот pattern принадлежит поддерживаемому tiny-regex-c подмножеству.
 
 ```lmx
-text\tiny_regex_c\re_compile(digits)
+text.tiny_regex_c\re_compile(digits)
 ```
 
 Результат использует static storage library: его не освобождают. Следующий re_compile или re_match перезаписывает этот compiled pattern; re_matchp должен использовать его раньше.
-
-Пример и операции: [text\\tiny\_regex\_c\\re\_compile](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9339).
 
 <a id="reading-figure-4"></a>
 
@@ -160,12 +144,10 @@ text\tiny_regex_c\re_compile(digits)
 compiled получен из [0-9]+; после этого re_compile и re_match ещё не вызывались. text — C string moon42; length указывает на writable int.
 
 ```lmx
-text\tiny_regex_c\re_matchp(compiled text length)
+text.tiny_regex_c\re_matchp(compiled text length)
 ```
 
 Совпадение начинается с offset 4 и имеет length 2. Успешный search не утверждает, что вся строка состоит из цифр.
-
-Пример и операции: [text\\tiny\_regex\_c\\re\_matchp](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9368).
 
 <a id="reading-figure-5"></a>
 
@@ -184,12 +166,10 @@ Regex engine — реализация сопоставления patterns. PCRE2
 whole — C string ^[0-9]+$; text по-прежнему moon42; length — writable int pointer.
 
 ```lmx
-text\tiny_regex_c\re_match(whole text length)
+text.tiny_regex_c\re_match(whole text length)
 ```
 
 Здесь результат — отсутствие совпадения: anchors ^ и $ требуют начала и конца строки. Для text = 42 этот вопрос имел бы другой ответ.
-
-Пример и операции: [text\\tiny\_regex\_c\\re\_match](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9353).
 
 <a id="reading-figure-6"></a>
 
@@ -781,22 +761,8 @@ text\tiny_regex_c\re_match(whole text length)
 3. PCRE2 pattern syntax — Atomic grouping — перевод [Atomic groups не являются capture groups…](https://www.pcre.org/current/doc/html/pcre2pattern.html#:~:text=Atomic%20groups%20are%20not%20capture%20groups.).
 
 <details>
-<summary>Связанные материалы (52)</summary>
+<summary>Связанные материалы (38)</summary>
 
-- [LMX adapter: document.lm2:63285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63285)
-- [LMX adapter: document.lm2:63496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63496)
-- [LMX adapter: document.lm2:63526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63526)
-- [LMX adapter: document.lm2:63538](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63538)
-- [LMX adapter: document.lm2:64237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64237)
-- [LMX adapter: document.lm2:64251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64251)
-- [LMX adapter: document.lm2:64266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64266)
-- [LMX adapter: document.lm2:64294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64294)
-- [LMX adapter: document.lm2:64309](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64309)
-- [LMX adapter: document.lm2:64351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64351)
-- [LMX adapter: document.lm2:65376](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65376)
-- [LMX adapter: text.lm2:9333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9333)
-- [LMX adapter: text.lm2:9344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9344)
-- [LMX adapter: text.lm2:9358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9358)
 - [Исходник C: cJSON.h:154 (cjson: cJSON\_Parse)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-154)
 - [Исходник C: cJSON.h:155 (cjson: cJSON\_ParseWithLength)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-155)
 - [Исходник C: cJSON.h:158 (cjson: cJSON\_ParseWithOpts)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-158)

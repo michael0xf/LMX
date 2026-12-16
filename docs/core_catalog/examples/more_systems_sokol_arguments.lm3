@@ -14,12 +14,12 @@ MoreSystemsSokolArguments:
         Standard\memset(@config 0 sizeof(config))
         config\argc := 3
         config\argv := @args[0]
-        image\gpu\sokol\sargs_setup(@config)
-        Standard\assert(image\gpu\sokol\sargs_isvalid())
-        Standard\assert(Standard\strcmp(image\gpu\sokol\sargs_value("width") "640") = 0)
-        Standard\assert(image\gpu\sokol\sargs_boolean("vsync"))
-        Standard\assert(Standard\strcmp(image\gpu\sokol\sargs_value_def("title" "Preview") "Preview") = 0)
-        Standard\assert(image\gpu\sokol\sargs_exists("title") = 0)
-        image\gpu\sokol\sargs_shutdown()
+        image.gpu\sokol\sargs_setup(@config)
+        Standard\assert(image.gpu\sokol\sargs_isvalid())
+        Standard\assert(Standard\strcmp(image.gpu\sokol\sargs_value("width") "640") = 0)
+        Standard\assert(image.gpu\sokol\sargs_boolean("vsync"))
+        Standard\assert(Standard\strcmp(image.gpu\sokol\sargs_value_def("title" "Preview") "Preview") = 0)
+        Standard\assert(image.gpu\sokol\sargs_exists("title") = 0)
+        image.gpu\sokol\sargs_shutdown()
         Standard\puts("Sokol args: width=640; vsync=true; title=Preview")
         return: 0

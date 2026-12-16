@@ -6,7 +6,7 @@ Document databases — the libbson, MongoDB C Driver and utf8proc libraries.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `db\document`.
+Group: `db.document`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -46,14 +46,14 @@ An authentication callback receives request parameters and supplies credentials.
 | `params`, `req`, `cred`, `opts`, `token`, `access_token`, `token_resource`, `metadata_path` | Credential-request settings, a token and its lifetime. Audience/resource identifies the service for which the token is requested. |
 | `callback`, `fn`, `opt_port`, `opt_extra_headers`, `userdata`, `user_data`, `opt_host`, `opt_imds_host` | A credential-acquisition callback, its user data and token-service request settings. |
 
-- [`db\document\gcp_access_token_destroy`](../../docs/core_catalog/bindings/db.lm2#L10579)
+- [`db.document\gcp_access_token_destroy`](../../docs/core_catalog/bindings/db.lm2#L10579)
 
   Destroy and zero-fill GCP service account token
 
   **Call shape [`gcp_access_token_destroy`](../../docs/core_catalog/bindings/db.lm2#L10579):**
 
   ```lm2
-  db\document\mongo_c_driver\gcp_access_token_destroy(input_token)
+  db.document\mongo_c_driver\gcp_access_token_destroy(input_token)
   ```
 
   **C implementation:** [service-gcp.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fservice-gcp.c&lang=en#line-107)
@@ -66,7 +66,7 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\gcp_access_token_from_gcp_server`](../../docs/core_catalog/bindings/db.lm2#L2252)
+- [`db.document\gcp_access_token_from_gcp_server`](../../docs/core_catalog/bindings/db.lm2#L2252)
 
   Attempt to obtain a new GCP service account token from a GCP metadata server.
 
@@ -76,7 +76,7 @@ An authentication callback receives request parameters and supplies credentials.
   **Call shape [`gcp_access_token_from_gcp_server`](../../docs/core_catalog/bindings/db.lm2#L2252):**
 
   ```lm2
-  db\document\mongo_c_driver\gcp_access_token_from_gcp_server(input_out input_opt_host input_opt_port input_opt_extra_headers input_error)
+  db.document\mongo_c_driver\gcp_access_token_from_gcp_server(input_out input_opt_host input_opt_port input_opt_extra_headers input_error)
   ```
 
   <details>
@@ -96,7 +96,7 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\gcp_access_token_try_parse_from_json`](../../docs/core_catalog/bindings/db.lm2#L2270)
+- [`db.document\gcp_access_token_try_parse_from_json`](../../docs/core_catalog/bindings/db.lm2#L2270)
 
   Try to parse a GCP access token from the metadata server JSON response
 
@@ -106,7 +106,7 @@ An authentication callback receives request parameters and supplies credentials.
   **Call shape [`gcp_access_token_try_parse_from_json`](../../docs/core_catalog/bindings/db.lm2#L2270):**
 
   ```lm2
-  db\document\mongo_c_driver\gcp_access_token_try_parse_from_json(input_out input_json input_len input_error)
+  db.document\mongo_c_driver\gcp_access_token_try_parse_from_json(input_out input_json input_len input_error)
   ```
 
   <details>
@@ -127,14 +127,14 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\gcp_request_destroy`](../../docs/core_catalog/bindings/db.lm2#L10569)
+- [`db.document\gcp_request_destroy`](../../docs/core_catalog/bindings/db.lm2#L10569)
 
   Destroy an GCP request created with gcp_request_init()
 
   **Call shape [`gcp_request_destroy`](../../docs/core_catalog/bindings/db.lm2#L10569):**
 
   ```lm2
-  db\document\mongo_c_driver\gcp_request_destroy(input_req)
+  db.document\mongo_c_driver\gcp_request_destroy(input_req)
   ```
 
   **C implementation:** [service-gcp.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fservice-gcp.c&lang=en#line-92)
@@ -147,7 +147,7 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\gcp_request_init`](../../docs/core_catalog/bindings/db.lm2#L2232)
+- [`db.document\gcp_request_init`](../../docs/core_catalog/bindings/db.lm2#L2232)
 
   Initialize a new GCP HTTP request
 
@@ -157,7 +157,7 @@ An authentication callback receives request parameters and supplies credentials.
   **Call shape [`gcp_request_init`](../../docs/core_catalog/bindings/db.lm2#L2232):**
 
   ```lm2
-  db\document\mongo_c_driver\gcp_request_init(input_req input_metadata_path input_opt_audience input_opt_host input_opt_port input_opt_extra_headers)
+  db.document\mongo_c_driver\gcp_request_init(input_req input_metadata_path input_opt_audience input_opt_host input_opt_port input_opt_extra_headers)
   ```
 
   <details>
@@ -177,14 +177,14 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_azure_access_token_destroy`](../../docs/core_catalog/bindings/db.lm2#L10611)
+- [`db.document\mcd_azure_access_token_destroy`](../../docs/core_catalog/bindings/db.lm2#L10611)
 
   Destroy and zero-fill an access token object
 
   **Call shape [`mcd_azure_access_token_destroy`](../../docs/core_catalog/bindings/db.lm2#L10611):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_azure_access_token_destroy(input_token)
+  db.document\mongo_c_driver\mcd_azure_access_token_destroy(input_token)
   ```
 
   **C implementation:** [mcd-azure.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-azure.c&lang=en#line-179)
@@ -197,7 +197,7 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_azure_access_token_from_imds`](../../docs/core_catalog/bindings/db.lm2#L1466)
+- [`db.document\mcd_azure_access_token_from_imds`](../../docs/core_catalog/bindings/db.lm2#L1466)
 
   Attempt to obtain a new OAuth2 access token from an Azure IMDS HTTP server.
 
@@ -207,7 +207,7 @@ An authentication callback receives request parameters and supplies credentials.
   **Call shape [`mcd_azure_access_token_from_imds`](../../docs/core_catalog/bindings/db.lm2#L1466):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_azure_access_token_from_imds(input_out input_token_resource input_opt_imds_host input_opt_port input_opt_extra_headers input_opt_timer input_opt_client_id input_error)
+  db.document\mongo_c_driver\mcd_azure_access_token_from_imds(input_out input_token_resource input_opt_imds_host input_opt_port input_opt_extra_headers input_opt_timer input_opt_client_id input_error)
   ```
 
   <details>
@@ -227,7 +227,7 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_azure_access_token_try_init_from_json_str`](../../docs/core_catalog/bindings/db.lm2#L2306)
+- [`db.document\mcd_azure_access_token_try_init_from_json_str`](../../docs/core_catalog/bindings/db.lm2#L2306)
 
   Try to parse an Azure access token from an IMDS metadata JSON response
 
@@ -237,7 +237,7 @@ An authentication callback receives request parameters and supplies credentials.
   **Call shape [`mcd_azure_access_token_try_init_from_json_str`](../../docs/core_catalog/bindings/db.lm2#L2306):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_azure_access_token_try_init_from_json_str(input_out input_json input_len input_error)
+  db.document\mongo_c_driver\mcd_azure_access_token_try_init_from_json_str(input_out input_json input_len input_error)
   ```
 
   <details>
@@ -259,14 +259,14 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_azure_imds_request_destroy`](../../docs/core_catalog/bindings/db.lm2#L10622)
+- [`db.document\mcd_azure_imds_request_destroy`](../../docs/core_catalog/bindings/db.lm2#L10622)
 
   Destroy an IMDS request created with mcd_azure_imds_request_init()
 
   **Call shape [`mcd_azure_imds_request_destroy`](../../docs/core_catalog/bindings/db.lm2#L10622):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_azure_imds_request_destroy(input_req)
+  db.document\mongo_c_driver\mcd_azure_imds_request_destroy(input_req)
   ```
 
   **C implementation:** [mcd-azure.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-azure.c&lang=en#line-92)
@@ -279,7 +279,7 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_azure_imds_request_init`](../../docs/core_catalog/bindings/db.lm2#L2327)
+- [`db.document\mcd_azure_imds_request_init`](../../docs/core_catalog/bindings/db.lm2#L2327)
 
   Initialize a new IMDS HTTP request
 
@@ -289,7 +289,7 @@ An authentication callback receives request parameters and supplies credentials.
   **Call shape [`mcd_azure_imds_request_init`](../../docs/core_catalog/bindings/db.lm2#L2327):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_azure_imds_request_init(input_req input_token_resource input_opt_imds_host input_opt_port input_opt_extra_headers input_opt_client_id)
+  db.document\mongo_c_driver\mcd_azure_imds_request_init(input_req input_token_resource input_opt_imds_host input_opt_port input_opt_extra_headers input_opt_client_id)
   ```
 
   <details>
@@ -309,12 +309,12 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_auto_encryption_opts_set_kms_credential_provider_callback`](../../docs/core_catalog/bindings/db.lm2#L3018)
+- [`db.document\mongoc_auto_encryption_opts_set_kms_credential_provider_callback`](../../docs/core_catalog/bindings/db.lm2#L3018)
 
   **Call shape [`mongoc_auto_encryption_opts_set_kms_credential_provider_callback`](../../docs/core_catalog/bindings/db.lm2#L3018):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_kms_credential_provider_callback(input_opts input_fn input_userdata)
+  db.document\mongo_c_driver\mongoc_auto_encryption_opts_set_kms_credential_provider_callback(input_opts input_fn input_userdata)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-232)
@@ -327,12 +327,12 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_encryption_opts_set_kms_credential_provider_callback`](../../docs/core_catalog/bindings/db.lm2#L4285)
+- [`db.document\mongoc_client_encryption_opts_set_kms_credential_provider_callback`](../../docs/core_catalog/bindings/db.lm2#L4285)
 
   **Call shape [`mongoc_client_encryption_opts_set_kms_credential_provider_callback`](../../docs/core_catalog/bindings/db.lm2#L4285):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_encryption_opts_set_kms_credential_provider_callback(input_opts input_fn input_userdata)
+  db.document\mongo_c_driver\mongoc_client_encryption_opts_set_kms_credential_provider_callback(input_opts input_fn input_userdata)
   ```
 
   **C implementation:** [mongoc-client-side-encryption.c:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-side-encryption.c&lang=en#line-323)
@@ -345,12 +345,12 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_pool_set_oidc_callback`](../../docs/core_catalog/bindings/db.lm2#L4634)
+- [`db.document\mongoc_client_pool_set_oidc_callback`](../../docs/core_catalog/bindings/db.lm2#L4634)
 
   **Call shape [`mongoc_client_pool_set_oidc_callback`](../../docs/core_catalog/bindings/db.lm2#L4634):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_pool_set_oidc_callback(input_pool input_callback)
+  db.document\mongo_c_driver\mongoc_client_pool_set_oidc_callback(input_pool input_callback)
   ```
 
   **C implementation:** [mongoc-client-pool.c:695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-pool.c&lang=en#line-695)
@@ -363,12 +363,12 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_set_oidc_callback`](../../docs/core_catalog/bindings/db.lm2#L5173)
+- [`db.document\mongoc_client_set_oidc_callback`](../../docs/core_catalog/bindings/db.lm2#L5173)
 
   **Call shape [`mongoc_client_set_oidc_callback`](../../docs/core_catalog/bindings/db.lm2#L5173):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_set_oidc_callback(input_client input_callback)
+  db.document\mongo_c_driver\mongoc_client_set_oidc_callback(input_client input_callback)
   ```
 
   **C implementation:** [mongoc-client.c:2800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-2800)
@@ -381,12 +381,12 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_oidc_callback_destroy`](../../docs/core_catalog/bindings/db.lm2#L11252)
+- [`db.document\mongoc_oidc_callback_destroy`](../../docs/core_catalog/bindings/db.lm2#L11252)
 
   **Call shape [`mongoc_oidc_callback_destroy`](../../docs/core_catalog/bindings/db.lm2#L11252):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_oidc_callback_destroy(input_callback)
+  db.document\mongo_c_driver\mongoc_oidc_callback_destroy(input_callback)
   ```
 
   **C implementation:** [mongoc-oidc-callback.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=en#line-68)
@@ -399,12 +399,12 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_oidc_callback_get_fn`](../../docs/core_catalog/bindings/db.lm2#L9826)
+- [`db.document\mongoc_oidc_callback_get_fn`](../../docs/core_catalog/bindings/db.lm2#L9826)
 
   **Call shape [`mongoc_oidc_callback_get_fn`](../../docs/core_catalog/bindings/db.lm2#L9826):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_oidc_callback_get_fn(input_callback)
+  db.document\mongo_c_driver\mongoc_oidc_callback_get_fn(input_callback)
   ```
 
   **C implementation:** [mongoc-oidc-callback.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=en#line-76)
@@ -417,12 +417,12 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_oidc_callback_get_user_data`](../../docs/core_catalog/bindings/db.lm2#L9836)
+- [`db.document\mongoc_oidc_callback_get_user_data`](../../docs/core_catalog/bindings/db.lm2#L9836)
 
   **Call shape [`mongoc_oidc_callback_get_user_data`](../../docs/core_catalog/bindings/db.lm2#L9836):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_oidc_callback_get_user_data(input_callback)
+  db.document\mongo_c_driver\mongoc_oidc_callback_get_user_data(input_callback)
   ```
 
   **C implementation:** [mongoc-oidc-callback.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=en#line-83)
@@ -435,12 +435,12 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_oidc_callback_new`](../../docs/core_catalog/bindings/db.lm2#L8004)
+- [`db.document\mongoc_oidc_callback_new`](../../docs/core_catalog/bindings/db.lm2#L8004)
 
   **Call shape [`mongoc_oidc_callback_new`](../../docs/core_catalog/bindings/db.lm2#L8004):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_oidc_callback_new(input_fn)
+  db.document\mongo_c_driver\mongoc_oidc_callback_new(input_fn)
   ```
 
   **C implementation:** [mongoc-oidc-callback.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=en#line-44)
@@ -453,12 +453,12 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_oidc_callback_new_with_user_data`](../../docs/core_catalog/bindings/db.lm2#L1503)
+- [`db.document\mongoc_oidc_callback_new_with_user_data`](../../docs/core_catalog/bindings/db.lm2#L1503)
 
   **Call shape [`mongoc_oidc_callback_new_with_user_data`](../../docs/core_catalog/bindings/db.lm2#L1503):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_oidc_callback_new_with_user_data(input_fn input_user_data)
+  db.document\mongo_c_driver\mongoc_oidc_callback_new_with_user_data(input_fn input_user_data)
   ```
 
   **C implementation:** [mongoc-oidc-callback.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=en#line-56)
@@ -471,12 +471,12 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_oidc_callback_params_cancel_with_timeout`](../../docs/core_catalog/bindings/db.lm2#L11242)
+- [`db.document\mongoc_oidc_callback_params_cancel_with_timeout`](../../docs/core_catalog/bindings/db.lm2#L11242)
 
   **Call shape [`mongoc_oidc_callback_params_cancel_with_timeout`](../../docs/core_catalog/bindings/db.lm2#L11242):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_oidc_callback_params_cancel_with_timeout(input_params)
+  db.document\mongo_c_driver\mongoc_oidc_callback_params_cancel_with_timeout(input_params)
   ```
 
   **C implementation:** [mongoc-oidc-callback.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=en#line-181)
@@ -489,12 +489,12 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_oidc_callback_params_get_timeout`](../../docs/core_catalog/bindings/db.lm2#L9795)
+- [`db.document\mongoc_oidc_callback_params_get_timeout`](../../docs/core_catalog/bindings/db.lm2#L9795)
 
   **Call shape [`mongoc_oidc_callback_params_get_timeout`](../../docs/core_catalog/bindings/db.lm2#L9795):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_oidc_callback_params_get_timeout(input_params)
+  db.document\mongo_c_driver\mongoc_oidc_callback_params_get_timeout(input_params)
   ```
 
   **C implementation:** [mongoc-oidc-callback.c:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=en#line-144)
@@ -507,12 +507,12 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_oidc_callback_params_get_user_data`](../../docs/core_catalog/bindings/db.lm2#L9815)
+- [`db.document\mongoc_oidc_callback_params_get_user_data`](../../docs/core_catalog/bindings/db.lm2#L9815)
 
   **Call shape [`mongoc_oidc_callback_params_get_user_data`](../../docs/core_catalog/bindings/db.lm2#L9815):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_oidc_callback_params_get_user_data(input_params)
+  db.document\mongo_c_driver\mongoc_oidc_callback_params_get_user_data(input_params)
   ```
 
   **C implementation:** [mongoc-oidc-callback.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=en#line-130)
@@ -525,12 +525,12 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_oidc_callback_params_get_username`](../../docs/core_catalog/bindings/db.lm2#L9785)
+- [`db.document\mongoc_oidc_callback_params_get_username`](../../docs/core_catalog/bindings/db.lm2#L9785)
 
   **Call shape [`mongoc_oidc_callback_params_get_username`](../../docs/core_catalog/bindings/db.lm2#L9785):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_oidc_callback_params_get_username(input_params)
+  db.document\mongo_c_driver\mongoc_oidc_callback_params_get_username(input_params)
   ```
 
   **C implementation:** [mongoc-oidc-callback.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=en#line-166)
@@ -543,12 +543,12 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_oidc_callback_params_get_version`](../../docs/core_catalog/bindings/db.lm2#L9805)
+- [`db.document\mongoc_oidc_callback_params_get_version`](../../docs/core_catalog/bindings/db.lm2#L9805)
 
   **Call shape [`mongoc_oidc_callback_params_get_version`](../../docs/core_catalog/bindings/db.lm2#L9805):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_oidc_callback_params_get_version(input_params)
+  db.document\mongo_c_driver\mongoc_oidc_callback_params_get_version(input_params)
   ```
 
   <a id="worked-capi_7f4e2ae11c2700bf"></a>
@@ -557,7 +557,7 @@ An authentication callback receives request parameters and supplies credentials.
   Compare the version number with a previously recorded `expectedVersion`.
 
   ```lm2
-  versionCode :int32_t db\document\mongo_c_driver\mongoc_oidc_callback_params_get_version(params)
+  versionCode :int32_t db.document\mongo_c_driver\mongoc_oidc_callback_params_get_version(params)
   sameVersion :int (versionCode = expectedVersion)
   ```
 
@@ -573,12 +573,12 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_oidc_callback_set_user_data`](../../docs/core_catalog/bindings/db.lm2#L6962)
+- [`db.document\mongoc_oidc_callback_set_user_data`](../../docs/core_catalog/bindings/db.lm2#L6962)
 
   **Call shape [`mongoc_oidc_callback_set_user_data`](../../docs/core_catalog/bindings/db.lm2#L6962):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_oidc_callback_set_user_data(input_callback input_user_data)
+  db.document\mongo_c_driver\mongoc_oidc_callback_set_user_data(input_callback input_user_data)
   ```
 
   **C implementation:** [mongoc-oidc-callback.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=en#line-90)
@@ -591,12 +591,12 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_oidc_credential_destroy`](../../docs/core_catalog/bindings/db.lm2#L11262)
+- [`db.document\mongoc_oidc_credential_destroy`](../../docs/core_catalog/bindings/db.lm2#L11262)
 
   **Call shape [`mongoc_oidc_credential_destroy`](../../docs/core_catalog/bindings/db.lm2#L11262):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_oidc_credential_destroy(input_cred)
+  db.document\mongo_c_driver\mongoc_oidc_credential_destroy(input_cred)
   ```
 
   **C implementation:** [mongoc-oidc-callback.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=en#line-238)
@@ -609,12 +609,12 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_oidc_credential_get_access_token`](../../docs/core_catalog/bindings/db.lm2#L9847)
+- [`db.document\mongoc_oidc_credential_get_access_token`](../../docs/core_catalog/bindings/db.lm2#L9847)
 
   **Call shape [`mongoc_oidc_credential_get_access_token`](../../docs/core_catalog/bindings/db.lm2#L9847):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_oidc_credential_get_access_token(input_cred)
+  db.document\mongo_c_driver\mongoc_oidc_credential_get_access_token(input_cred)
   ```
 
   **C implementation:** [mongoc-oidc-callback.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=en#line-247)
@@ -627,12 +627,12 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_oidc_credential_get_expires_in`](../../docs/core_catalog/bindings/db.lm2#L9857)
+- [`db.document\mongoc_oidc_credential_get_expires_in`](../../docs/core_catalog/bindings/db.lm2#L9857)
 
   **Call shape [`mongoc_oidc_credential_get_expires_in`](../../docs/core_catalog/bindings/db.lm2#L9857):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_oidc_credential_get_expires_in(input_cred)
+  db.document\mongo_c_driver\mongoc_oidc_credential_get_expires_in(input_cred)
   ```
 
   **C implementation:** [mongoc-oidc-callback.c:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=en#line-254)
@@ -645,12 +645,12 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_oidc_credential_new`](../../docs/core_catalog/bindings/db.lm2#L1154)
+- [`db.document\mongoc_oidc_credential_new`](../../docs/core_catalog/bindings/db.lm2#L1154)
 
   **Call shape [`mongoc_oidc_credential_new`](../../docs/core_catalog/bindings/db.lm2#L1154):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_oidc_credential_new(input_access_token)
+  db.document\mongo_c_driver\mongoc_oidc_credential_new(input_access_token)
   ```
 
   **C implementation:** [mongoc-oidc-callback.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=en#line-203)
@@ -663,12 +663,12 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_oidc_credential_new_with_expires_in`](../../docs/core_catalog/bindings/db.lm2#L1327)
+- [`db.document\mongoc_oidc_credential_new_with_expires_in`](../../docs/core_catalog/bindings/db.lm2#L1327)
 
   **Call shape [`mongoc_oidc_credential_new_with_expires_in`](../../docs/core_catalog/bindings/db.lm2#L1327):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_oidc_credential_new_with_expires_in(input_access_token input_expires_in)
+  db.document\mongo_c_driver\mongoc_oidc_credential_new_with_expires_in(input_access_token input_expires_in)
   ```
 
   **C implementation:** [mongoc-oidc-callback.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-oidc-callback.c&lang=en#line-218)
@@ -681,12 +681,12 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_uri_get_credentials`](../../docs/core_catalog/bindings/db.lm2#L10338)
+- [`db.document\mongoc_uri_get_credentials`](../../docs/core_catalog/bindings/db.lm2#L10338)
 
   **Call shape [`mongoc_uri_get_credentials`](../../docs/core_catalog/bindings/db.lm2#L10338):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_credentials(input_uri)
+  db.document\mongo_c_driver\mongoc_uri_get_credentials(input_uri)
   ```
 
   **C implementation:** [mongoc-uri.c:2148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-2148)
@@ -712,7 +712,7 @@ Obtain a database object from a client by name. Use it for commands, collection 
 | `command`, `pipeline` | A BSON command, pipeline, selection condition or new data. For multiple documents, n_documents specifies the array length. |
 | `opts`, `read_prefs` | Execution options and read/write-acknowledgment settings. Supply the operation’s options document or prepared read/write-concern object. |
 
-- [`db\document\mongoc_client_find_databases`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e31ef7b9bb0807ff)
+- [`db.document\mongoc_client_find_databases`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e31ef7b9bb0807ff)
 
   **Call form `mongoc_client_find_databases`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -726,12 +726,12 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_find_databases_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5126)
+- [`db.document\mongoc_client_find_databases_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5126)
 
   **Call shape [`mongoc_client_find_databases_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5126):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_find_databases_with_opts(input_client input_opts)
+  db.document\mongo_c_driver\mongoc_client_find_databases_with_opts(input_client input_opts)
   ```
 
   **C implementation:** [mongoc-client.c:2329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-2329)
@@ -744,7 +744,7 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_get_database`](../../docs/core_catalog/bindings/db.lm2#L4851)
+- [`db.document\mongoc_client_get_database`](../../docs/core_catalog/bindings/db.lm2#L4851)
 
   --------------------------------------------------------------------------
 
@@ -778,7 +778,7 @@ Obtain a database object from a client by name. Use it for commands, collection 
   **Call shape [`mongoc_client_get_database`](../../docs/core_catalog/bindings/db.lm2#L4851):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_get_database(input_client input_name)
+  db.document\mongo_c_driver\mongoc_client_get_database(input_client input_name)
   ```
 
   <details>
@@ -806,7 +806,7 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_get_database_names`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_cc35e4c18bdadda5)
+- [`db.document\mongoc_client_get_database_names`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_cc35e4c18bdadda5)
 
   **Call form `mongoc_client_get_database_names`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -820,12 +820,12 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_get_database_names_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5143)
+- [`db.document\mongoc_client_get_database_names_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5143)
 
   **Call shape [`mongoc_client_get_database_names_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5143):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_get_database_names_with_opts(input_client input_opts input_error)
+  db.document\mongo_c_driver\mongoc_client_get_database_names_with_opts(input_client input_opts input_error)
   ```
 
   **C implementation:** [mongoc-client.c:2280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-2280)
@@ -838,7 +838,7 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_client_get_default_database`](../../docs/core_catalog/bindings/db.lm2#L10959)
+- [`db.document\mongoc_client_get_default_database`](../../docs/core_catalog/bindings/db.lm2#L10959)
 
   --------------------------------------------------------------------------
 
@@ -852,7 +852,7 @@ Obtain a database object from a client by name. Use it for commands, collection 
   **Call shape [`mongoc_client_get_default_database`](../../docs/core_catalog/bindings/db.lm2#L10959):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_get_default_database(input_client)
+  db.document\mongo_c_driver\mongoc_client_get_default_database(input_client)
   ```
 
   <details>
@@ -878,7 +878,7 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_database_add_user`](../../docs/core_catalog/bindings/db.lm2#L6147)
+- [`db.document\mongoc_database_add_user`](../../docs/core_catalog/bindings/db.lm2#L6147)
 
   mongoc_database_add_user:
 
@@ -888,7 +888,7 @@ Obtain a database object from a client by name. Use it for commands, collection 
   **Call shape [`mongoc_database_add_user`](../../docs/core_catalog/bindings/db.lm2#L6147):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_add_user(input_database input_username input_password input_roles input_custom_data input_error)
+  db.document\mongo_c_driver\mongoc_database_add_user(input_database input_username input_password input_roles input_custom_data input_error)
   ```
 
   **C implementation:** [mongoc-database.c:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=en#line-409)
@@ -901,12 +901,12 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_database_command_simple`](../../docs/core_catalog/bindings/db.lm2#L6412)
+- [`db.document\mongoc_database_command_simple`](../../docs/core_catalog/bindings/db.lm2#L6412)
 
   **Call shape [`mongoc_database_command_simple`](../../docs/core_catalog/bindings/db.lm2#L6412):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_command_simple(input_database input_command input_read_prefs input_reply input_error)
+  db.document\mongo_c_driver\mongoc_database_command_simple(input_database input_command input_read_prefs input_reply input_error)
   ```
 
   **C implementation:** [mongoc-database.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=en#line-181)
@@ -919,7 +919,7 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_database_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6338)
+- [`db.document\mongoc_database_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6338)
 
   **Upstream usage excerpt:**
 
@@ -944,7 +944,7 @@ Obtain a database object from a client by name. Use it for commands, collection 
   **Call shape [`mongoc_database_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6338):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_command_with_opts(input_database input_command input_read_prefs input_opts input_reply input_error)
+  db.document\mongo_c_driver\mongoc_database_command_with_opts(input_database input_command input_read_prefs input_opts input_reply input_error)
   ```
 
   **C implementation:** [mongoc-database.c:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=en#line-278)
@@ -957,7 +957,7 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_database_copy`](../../docs/core_catalog/bindings/db.lm2#L11054)
+- [`db.document\mongoc_database_copy`](../../docs/core_catalog/bindings/db.lm2#L11054)
 
   --------------------------------------------------------------------------
 
@@ -971,7 +971,7 @@ Obtain a database object from a client by name. Use it for commands, collection 
   **Call shape [`mongoc_database_copy`](../../docs/core_catalog/bindings/db.lm2#L11054):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_copy(input_database)
+  db.document\mongo_c_driver\mongoc_database_copy(input_database)
   ```
 
   <details>
@@ -994,7 +994,7 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_database_destroy`](../../docs/core_catalog/bindings/db.lm2#L11076)
+- [`db.document\mongoc_database_destroy`](../../docs/core_catalog/bindings/db.lm2#L11076)
 
   --------------------------------------------------------------------------
 
@@ -1026,7 +1026,7 @@ Obtain a database object from a client by name. Use it for commands, collection 
   **Call shape [`mongoc_database_destroy`](../../docs/core_catalog/bindings/db.lm2#L11076):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_destroy(input_database)
+  db.document\mongo_c_driver\mongoc_database_destroy(input_database)
   ```
 
   <details>
@@ -1048,7 +1048,7 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_database_drop`](../../docs/core_catalog/bindings/db.lm2#L6216)
+- [`db.document\mongoc_database_drop`](../../docs/core_catalog/bindings/db.lm2#L6216)
 
   --------------------------------------------------------------------------
 
@@ -1059,7 +1059,7 @@ Obtain a database object from a client by name. Use it for commands, collection 
   **Call shape [`mongoc_database_drop`](../../docs/core_catalog/bindings/db.lm2#L6216):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_drop(input_database input_error)
+  db.document\mongo_c_driver\mongoc_database_drop(input_database input_error)
   ```
 
   <a id="worked-capi_f0dd057c68bc239f"></a>
@@ -1069,7 +1069,7 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   ```lm2
   matches :int 0
-  flag :native_bool db\document\mongo_c_driver\mongoc_database_drop(database givenError)
+  flag :native_bool db.document\mongo_c_driver\mongoc_database_drop(database givenError)
   if: flag
       matches += 1
   ```
@@ -1102,12 +1102,12 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_database_drop_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6255)
+- [`db.document\mongoc_database_drop_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6255)
 
   **Call shape [`mongoc_database_drop_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6255):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_drop_with_opts(input_database input_opts input_error)
+  db.document\mongo_c_driver\mongoc_database_drop_with_opts(input_database input_opts input_error)
   ```
 
   **C implementation:** [mongoc-database.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=en#line-327)
@@ -1120,12 +1120,12 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_database_get_name`](../../docs/core_catalog/bindings/db.lm2#L11064)
+- [`db.document\mongoc_database_get_name`](../../docs/core_catalog/bindings/db.lm2#L11064)
 
   **Call shape [`mongoc_database_get_name`](../../docs/core_catalog/bindings/db.lm2#L11064):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_get_name(input_database)
+  db.document\mongo_c_driver\mongoc_database_get_name(input_database)
   ```
 
   **C implementation:** [mongoc-database.c:1229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=en#line-1229)
@@ -1138,12 +1138,12 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_database_read_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6354)
+- [`db.document\mongoc_database_read_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6354)
 
   **Call shape [`mongoc_database_read_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6354):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_read_command_with_opts(input_database input_command input_read_prefs input_opts input_reply input_error)
+  db.document\mongo_c_driver\mongoc_database_read_command_with_opts(input_database input_command input_read_prefs input_opts input_reply input_error)
   ```
 
   **C implementation:** [mongoc-database.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=en#line-213)
@@ -1156,12 +1156,12 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_database_read_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6369)
+- [`db.document\mongoc_database_read_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6369)
 
   **Call shape [`mongoc_database_read_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6369):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_read_write_command_with_opts(input_database input_command input_read_prefs input_opts input_reply input_error)
+  db.document\mongo_c_driver\mongoc_database_read_write_command_with_opts(input_database input_command input_read_prefs input_opts input_reply input_error)
   ```
 
   **C implementation:** [mongoc-database.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=en#line-255)
@@ -1174,12 +1174,12 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_database_remove_all_users`](../../docs/core_catalog/bindings/db.lm2#L6224)
+- [`db.document\mongoc_database_remove_all_users`](../../docs/core_catalog/bindings/db.lm2#L6224)
 
   **Call shape [`mongoc_database_remove_all_users`](../../docs/core_catalog/bindings/db.lm2#L6224):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_remove_all_users(input_database input_error)
+  db.document\mongo_c_driver\mongoc_database_remove_all_users(input_database input_error)
   ```
 
   **C implementation:** [mongoc-database.c:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=en#line-376)
@@ -1192,12 +1192,12 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_database_remove_user`](../../docs/core_catalog/bindings/db.lm2#L6181)
+- [`db.document\mongoc_database_remove_user`](../../docs/core_catalog/bindings/db.lm2#L6181)
 
   **Call shape [`mongoc_database_remove_user`](../../docs/core_catalog/bindings/db.lm2#L6181):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_remove_user(input_database input_username input_error)
+  db.document\mongo_c_driver\mongoc_database_remove_user(input_database input_username input_error)
   ```
 
   **C implementation:** [mongoc-database.c:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=en#line-356)
@@ -1210,12 +1210,12 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_database_watch`](../../docs/core_catalog/bindings/db.lm2#L1860)
+- [`db.document\mongoc_database_watch`](../../docs/core_catalog/bindings/db.lm2#L1860)
 
   **Call shape [`mongoc_database_watch`](../../docs/core_catalog/bindings/db.lm2#L1860):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_watch(input_db input_pipeline input_opts)
+  db.document\mongo_c_driver\mongoc_database_watch(input_db input_pipeline input_opts)
   ```
 
   **C implementation:** [mongoc-database.c:1238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=en#line-1238)
@@ -1228,12 +1228,12 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_database_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6293)
+- [`db.document\mongoc_database_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6293)
 
   **Call shape [`mongoc_database_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6293):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_write_command_with_opts(input_database input_command input_opts input_reply input_error)
+  db.document\mongo_c_driver\mongoc_database_write_command_with_opts(input_database input_command input_opts input_reply input_error)
   ```
 
   **C implementation:** [mongoc-database.c:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=en#line-236)
@@ -1246,12 +1246,12 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_uri_get_database`](../../docs/core_catalog/bindings/db.lm2#L10270)
+- [`db.document\mongoc_uri_get_database`](../../docs/core_catalog/bindings/db.lm2#L10270)
 
   **Call shape [`mongoc_uri_get_database`](../../docs/core_catalog/bindings/db.lm2#L10270):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_database(input_uri)
+  db.document\mongo_c_driver\mongoc_uri_get_database(input_uri)
   ```
 
   **C implementation:** [mongoc-uri.c:2506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-2506)
@@ -1264,12 +1264,12 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_uri_set_database`](../../docs/core_catalog/bindings/db.lm2#L7563)
+- [`db.document\mongoc_uri_set_database`](../../docs/core_catalog/bindings/db.lm2#L7563)
 
   **Call shape [`mongoc_uri_set_database`](../../docs/core_catalog/bindings/db.lm2#L7563):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_set_database(input_uri input_database)
+  db.document\mongo_c_driver\mongoc_uri_set_database(input_uri input_database)
   ```
 
   **C implementation:** [mongoc-uri.c:2513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-2513)
@@ -1291,7 +1291,7 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 | --- | --- |
 | `_t`, `bson`, `ctx`, `varargs`, `opt`, `val`, `va`, `ap` | BCON takes a document, construction context and a sequence of markers and values. Each marker determines how to read the next argument; ctx retains nesting. |
 
-- [`db\document\bcon_append`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_7ecf1043a04a5c44)
+- [`db.document\bcon_append`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_7ecf1043a04a5c44)
 
   **Call form `bcon_append`:** variadic arguments require a finite typed specialization
 
@@ -1305,7 +1305,7 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\bcon_append_ctx`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e9b28f4e23744b63)
+- [`db.document\bcon_append_ctx`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e9b28f4e23744b63)
 
   **Call form `bcon_append_ctx`:** variadic arguments require a finite typed specialization
 
@@ -1319,12 +1319,12 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\bcon_append_ctx_init`](../../docs/core_catalog/bindings/db.lm2#L8386)
+- [`db.document\bcon_append_ctx_init`](../../docs/core_catalog/bindings/db.lm2#L8386)
 
   **Call shape [`bcon_append_ctx_init`](../../docs/core_catalog/bindings/db.lm2#L8386):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_append_ctx_init(input_ctx)
+  db.document\mongo_c_driver\bcon_append_ctx_init(input_ctx)
   ```
 
   **C implementation:** [bson-bcon.c:970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.c&lang=en#line-970)
@@ -1337,14 +1337,14 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\bcon_append_ctx_va`](../../docs/core_catalog/bindings/db.lm2#L1521)
+- [`db.document\bcon_append_ctx_va`](../../docs/core_catalog/bindings/db.lm2#L1521)
 
   Append_ctx_va consumes the va_list until NULL is found, appending into bson as tokens are found. It can receive or return an in-progress bson object via the ctx param. It can also operate on the middle of a va_list, and so can be wrapped inside of another varargs function.
 
   **Call shape [`bcon_append_ctx_va`](../../docs/core_catalog/bindings/db.lm2#L1521):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_append_ctx_va(input_bson input_ctx input_va)
+  db.document\mongo_c_driver\bcon_append_ctx_va(input_bson input_ctx input_va)
   ```
 
   <details>
@@ -1375,12 +1375,12 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\bcon_ensure_bool`](../../docs/core_catalog/bindings/db.lm2#L8065)
+- [`db.document\bcon_ensure_bool`](../../docs/core_catalog/bindings/db.lm2#L8065)
 
   **Call shape [`bcon_ensure_bool`](../../docs/core_catalog/bindings/db.lm2#L8065):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_bool(input__t)
+  db.document\mongo_c_driver\bcon_ensure_bool(input__t)
   ```
 
   **Implementation in header:** [bson-bcon.h:67 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-67) · [LMX adapter: db.lm2:8059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-8059) · [macro body: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-38) · [LMX adapter: db.lm2:8059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-8059)
@@ -1393,12 +1393,12 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\bcon_ensure_bool_ptr`](../../docs/core_catalog/bindings/db.lm2#L11554)
+- [`db.document\bcon_ensure_bool_ptr`](../../docs/core_catalog/bindings/db.lm2#L11554)
 
   **Call shape [`bcon_ensure_bool_ptr`](../../docs/core_catalog/bindings/db.lm2#L11554):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_bool_ptr(input__t)
+  db.document\mongo_c_driver\bcon_ensure_bool_ptr(input__t)
   ```
 
   **Implementation in header:** [bson-bcon.h:68 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-68) · [LMX adapter: db.lm2:11548](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-11548) · [macro body: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-38) · [LMX adapter: db.lm2:11548](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-11548)
@@ -1411,12 +1411,12 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\bcon_ensure_bson_iter_ptr`](../../docs/core_catalog/bindings/db.lm2#L8406)
+- [`db.document\bcon_ensure_bson_iter_ptr`](../../docs/core_catalog/bindings/db.lm2#L8406)
 
   **Call shape [`bcon_ensure_bson_iter_ptr`](../../docs/core_catalog/bindings/db.lm2#L8406):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_bson_iter_ptr(input__t)
+  db.document\mongo_c_driver\bcon_ensure_bson_iter_ptr(input__t)
   ```
 
   **Implementation in header:** [bson-bcon.h:70 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-70) · [LMX adapter: db.lm2:8400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-8400) · [macro body: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-38) · [LMX adapter: db.lm2:8400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-8400)
@@ -1429,12 +1429,12 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`db\document\bcon_ensure_bson_ptr`](../../docs/core_catalog/bindings/db.lm2#L8428)
+- [`db.document\bcon_ensure_bson_ptr`](../../docs/core_catalog/bindings/db.lm2#L8428)
 
   **Call shape [`bcon_ensure_bson_ptr`](../../docs/core_catalog/bindings/db.lm2#L8428):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_bson_ptr(input__t)
+  db.document\mongo_c_driver\bcon_ensure_bson_ptr(input__t)
   ```
 
   **Implementation in header:** [bson-bcon.h:53 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-53) · [LMX adapter: db.lm2:8422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-8422) · [macro body: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-38) · [LMX adapter: db.lm2:8422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-8422)
@@ -1447,12 +1447,12 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`db\document\bcon_ensure_bson_type`](../../docs/core_catalog/bindings/db.lm2#L1134)
+- [`db.document\bcon_ensure_bson_type`](../../docs/core_catalog/bindings/db.lm2#L1134)
 
   **Call shape [`bcon_ensure_bson_type`](../../docs/core_catalog/bindings/db.lm2#L1134):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_bson_type(input__t)
+  db.document\mongo_c_driver\bcon_ensure_bson_type(input__t)
   ```
 
   **Implementation in header:** [bson-bcon.h:69 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-69) · [LMX adapter: db.lm2:1128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-1128) · [macro body: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-38) · [LMX adapter: db.lm2:1128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-1128)
@@ -1465,12 +1465,12 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`db\document\bcon_ensure_const_bson_iter_ptr`](../../docs/core_catalog/bindings/db.lm2#L8450)
+- [`db.document\bcon_ensure_const_bson_iter_ptr`](../../docs/core_catalog/bindings/db.lm2#L8450)
 
   **Call shape [`bcon_ensure_const_bson_iter_ptr`](../../docs/core_catalog/bindings/db.lm2#L8450):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_const_bson_iter_ptr(input__t)
+  db.document\mongo_c_driver\bcon_ensure_const_bson_iter_ptr(input__t)
   ```
 
   **Implementation in header:** [bson-bcon.h:71 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-71) · [LMX adapter: db.lm2:8444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-8444) · [macro body: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-38) · [LMX adapter: db.lm2:8444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-8444)
@@ -1483,12 +1483,12 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`db\document\bcon_ensure_const_bson_ptr`](../../docs/core_catalog/bindings/db.lm2#L8471)
+- [`db.document\bcon_ensure_const_bson_ptr`](../../docs/core_catalog/bindings/db.lm2#L8471)
 
   **Call shape [`bcon_ensure_const_bson_ptr`](../../docs/core_catalog/bindings/db.lm2#L8471):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_const_bson_ptr(input__t)
+  db.document\mongo_c_driver\bcon_ensure_const_bson_ptr(input__t)
   ```
 
   **Implementation in header:** [bson-bcon.h:52 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-52) · [LMX adapter: db.lm2:8465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-8465) · [macro body: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-38) · [LMX adapter: db.lm2:8465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-8465)
@@ -1501,12 +1501,12 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`db\document\bcon_ensure_const_char_ptr`](../../docs/core_catalog/bindings/db.lm2#L1145)
+- [`db.document\bcon_ensure_const_char_ptr`](../../docs/core_catalog/bindings/db.lm2#L1145)
 
   **Call shape [`bcon_ensure_const_char_ptr`](../../docs/core_catalog/bindings/db.lm2#L1145):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_const_char_ptr(input__t)
+  db.document\mongo_c_driver\bcon_ensure_const_char_ptr(input__t)
   ```
 
   **Implementation in header:** [bson-bcon.h:48 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-48) · [LMX adapter: db.lm2:1139](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-1139) · [macro body: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-38) · [LMX adapter: db.lm2:1139](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-1139)
@@ -1519,12 +1519,12 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\bcon_ensure_const_char_ptr_ptr`](../../docs/core_catalog/bindings/db.lm2#L1227)
+- [`db.document\bcon_ensure_const_char_ptr_ptr`](../../docs/core_catalog/bindings/db.lm2#L1227)
 
   **Call shape [`bcon_ensure_const_char_ptr_ptr`](../../docs/core_catalog/bindings/db.lm2#L1227):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_const_char_ptr_ptr(input__t)
+  db.document\mongo_c_driver\bcon_ensure_const_char_ptr_ptr(input__t)
   ```
 
   **Implementation in header:** [bson-bcon.h:49 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-49) · [LMX adapter: db.lm2:1221](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-1221) · [macro body: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-38) · [LMX adapter: db.lm2:1221](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-1221)
@@ -1537,12 +1537,12 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\bcon_ensure_const_decimal128_ptr`](../../docs/core_catalog/bindings/db.lm2#L8439)
+- [`db.document\bcon_ensure_const_decimal128_ptr`](../../docs/core_catalog/bindings/db.lm2#L8439)
 
   **Call shape [`bcon_ensure_const_decimal128_ptr`](../../docs/core_catalog/bindings/db.lm2#L8439):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_const_decimal128_ptr(input__t)
+  db.document\mongo_c_driver\bcon_ensure_const_decimal128_ptr(input__t)
   ```
 
   **Implementation in header:** [bson-bcon.h:66 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-66) · [LMX adapter: db.lm2:8433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-8433) · [macro body: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-38) · [LMX adapter: db.lm2:8433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-8433)
@@ -1555,12 +1555,12 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\bcon_ensure_const_oid_ptr`](../../docs/core_catalog/bindings/db.lm2#L8460)
+- [`db.document\bcon_ensure_const_oid_ptr`](../../docs/core_catalog/bindings/db.lm2#L8460)
 
   **Call shape [`bcon_ensure_const_oid_ptr`](../../docs/core_catalog/bindings/db.lm2#L8460):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_const_oid_ptr(input__t)
+  db.document\mongo_c_driver\bcon_ensure_const_oid_ptr(input__t)
   ```
 
   **Implementation in header:** [bson-bcon.h:60 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-60) · [LMX adapter: db.lm2:8455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-8455) · [macro body: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-38) · [LMX adapter: db.lm2:8455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-8455)
@@ -1573,12 +1573,12 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\bcon_ensure_const_oid_ptr_ptr`](../../docs/core_catalog/bindings/db.lm2#L11564)
+- [`db.document\bcon_ensure_const_oid_ptr_ptr`](../../docs/core_catalog/bindings/db.lm2#L11564)
 
   **Call shape [`bcon_ensure_const_oid_ptr_ptr`](../../docs/core_catalog/bindings/db.lm2#L11564):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_const_oid_ptr_ptr(input__t)
+  db.document\mongo_c_driver\bcon_ensure_const_oid_ptr_ptr(input__t)
   ```
 
   **Implementation in header:** [bson-bcon.h:61 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-61) · [LMX adapter: db.lm2:11559](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-11559) · [macro body: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-38) · [LMX adapter: db.lm2:11559](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-11559)
@@ -1591,12 +1591,12 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\bcon_ensure_const_uint8_ptr`](../../docs/core_catalog/bindings/db.lm2#L1238)
+- [`db.document\bcon_ensure_const_uint8_ptr`](../../docs/core_catalog/bindings/db.lm2#L1238)
 
   **Call shape [`bcon_ensure_const_uint8_ptr`](../../docs/core_catalog/bindings/db.lm2#L1238):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_const_uint8_ptr(input__t)
+  db.document\mongo_c_driver\bcon_ensure_const_uint8_ptr(input__t)
   ```
 
   **Implementation in header:** [bson-bcon.h:56 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-56) · [LMX adapter: db.lm2:1232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-1232) · [macro body: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-38) · [LMX adapter: db.lm2:1232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-1232)
@@ -1609,12 +1609,12 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\bcon_ensure_const_uint8_ptr_ptr`](../../docs/core_catalog/bindings/db.lm2#L1249)
+- [`db.document\bcon_ensure_const_uint8_ptr_ptr`](../../docs/core_catalog/bindings/db.lm2#L1249)
 
   **Call shape [`bcon_ensure_const_uint8_ptr_ptr`](../../docs/core_catalog/bindings/db.lm2#L1249):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_const_uint8_ptr_ptr(input__t)
+  db.document\mongo_c_driver\bcon_ensure_const_uint8_ptr_ptr(input__t)
   ```
 
   **Implementation in header:** [bson-bcon.h:57 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-57) · [LMX adapter: db.lm2:1243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-1243) · [macro body: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-38) · [LMX adapter: db.lm2:1243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-1243)
@@ -1627,12 +1627,12 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\bcon_ensure_double`](../../docs/core_catalog/bindings/db.lm2#L1260)
+- [`db.document\bcon_ensure_double`](../../docs/core_catalog/bindings/db.lm2#L1260)
 
   **Call shape [`bcon_ensure_double`](../../docs/core_catalog/bindings/db.lm2#L1260):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_double(input__t)
+  db.document\mongo_c_driver\bcon_ensure_double(input__t)
   ```
 
   <a id="worked-capi_5111e71aaf0ced66"></a>
@@ -1642,7 +1642,7 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   ```lm2
   double:
-      observed := db\document\mongo_c_driver\bcon_ensure_double(_t)
+      observed := db.document\mongo_c_driver\bcon_ensure_double(_t)
       difference := observed - reference
   ```
 
@@ -1658,12 +1658,12 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\bcon_ensure_double_ptr`](../../docs/core_catalog/bindings/db.lm2#L10558)
+- [`db.document\bcon_ensure_double_ptr`](../../docs/core_catalog/bindings/db.lm2#L10558)
 
   **Call shape [`bcon_ensure_double_ptr`](../../docs/core_catalog/bindings/db.lm2#L10558):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_double_ptr(input__t)
+  db.document\mongo_c_driver\bcon_ensure_double_ptr(input__t)
   ```
 
   **Implementation in header:** [bson-bcon.h:51 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-51) · [LMX adapter: db.lm2:10552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-10552) · [macro body: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-38) · [LMX adapter: db.lm2:10552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-10552)
@@ -1676,12 +1676,12 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\bcon_ensure_int32`](../../docs/core_catalog/bindings/db.lm2#L1304)
+- [`db.document\bcon_ensure_int32`](../../docs/core_catalog/bindings/db.lm2#L1304)
 
   **Call shape [`bcon_ensure_int32`](../../docs/core_catalog/bindings/db.lm2#L1304):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_int32(input__t)
+  db.document\mongo_c_driver\bcon_ensure_int32(input__t)
   ```
 
   **Implementation in header:** [bson-bcon.h:62 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-62) · [LMX adapter: db.lm2:1298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-1298) · [macro body: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-38) · [LMX adapter: db.lm2:1298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-1298)
@@ -1694,12 +1694,12 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\bcon_ensure_int32_ptr`](../../docs/core_catalog/bindings/db.lm2#L10590)
+- [`db.document\bcon_ensure_int32_ptr`](../../docs/core_catalog/bindings/db.lm2#L10590)
 
   **Call shape [`bcon_ensure_int32_ptr`](../../docs/core_catalog/bindings/db.lm2#L10590):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_int32_ptr(input__t)
+  db.document\mongo_c_driver\bcon_ensure_int32_ptr(input__t)
   ```
 
   **Implementation in header:** [bson-bcon.h:63 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-63) · [LMX adapter: db.lm2:10584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-10584) · [macro body: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-38) · [LMX adapter: db.lm2:10584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-10584)
@@ -1712,12 +1712,12 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\bcon_ensure_int64`](../../docs/core_catalog/bindings/db.lm2#L1315)
+- [`db.document\bcon_ensure_int64`](../../docs/core_catalog/bindings/db.lm2#L1315)
 
   **Call shape [`bcon_ensure_int64`](../../docs/core_catalog/bindings/db.lm2#L1315):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_int64(input__t)
+  db.document\mongo_c_driver\bcon_ensure_int64(input__t)
   ```
 
   **Implementation in header:** [bson-bcon.h:64 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-64) · [LMX adapter: db.lm2:1309](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-1309) · [macro body: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-38) · [LMX adapter: db.lm2:1309](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-1309)
@@ -1730,12 +1730,12 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\bcon_ensure_int64_ptr`](../../docs/core_catalog/bindings/db.lm2#L10601)
+- [`db.document\bcon_ensure_int64_ptr`](../../docs/core_catalog/bindings/db.lm2#L10601)
 
   **Call shape [`bcon_ensure_int64_ptr`](../../docs/core_catalog/bindings/db.lm2#L10601):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_int64_ptr(input__t)
+  db.document\mongo_c_driver\bcon_ensure_int64_ptr(input__t)
   ```
 
   **Implementation in header:** [bson-bcon.h:65 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-65) · [LMX adapter: db.lm2:10595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-10595) · [macro body: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-38) · [LMX adapter: db.lm2:10595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-10595)
@@ -1748,12 +1748,12 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\bcon_ensure_subtype`](../../docs/core_catalog/bindings/db.lm2#L1123)
+- [`db.document\bcon_ensure_subtype`](../../docs/core_catalog/bindings/db.lm2#L1123)
 
   **Call shape [`bcon_ensure_subtype`](../../docs/core_catalog/bindings/db.lm2#L1123):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_subtype(input__t)
+  db.document\mongo_c_driver\bcon_ensure_subtype(input__t)
   ```
 
   **Implementation in header:** [bson-bcon.h:54 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-54) · [LMX adapter: db.lm2:1117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-1117) · [macro body: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-38) · [LMX adapter: db.lm2:1117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-1117)
@@ -1766,12 +1766,12 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\bcon_ensure_subtype_ptr`](../../docs/core_catalog/bindings/db.lm2#L8417)
+- [`db.document\bcon_ensure_subtype_ptr`](../../docs/core_catalog/bindings/db.lm2#L8417)
 
   **Call shape [`bcon_ensure_subtype_ptr`](../../docs/core_catalog/bindings/db.lm2#L8417):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_subtype_ptr(input__t)
+  db.document\mongo_c_driver\bcon_ensure_subtype_ptr(input__t)
   ```
 
   **Implementation in header:** [bson-bcon.h:55 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-55) · [LMX adapter: db.lm2:8411](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-8411) · [macro body: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-38) · [LMX adapter: db.lm2:8411](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-8411)
@@ -1784,12 +1784,12 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\bcon_ensure_uint32`](../../docs/core_catalog/bindings/db.lm2#L11586)
+- [`db.document\bcon_ensure_uint32`](../../docs/core_catalog/bindings/db.lm2#L11586)
 
   **Call shape [`bcon_ensure_uint32`](../../docs/core_catalog/bindings/db.lm2#L11586):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_uint32(input__t)
+  db.document\mongo_c_driver\bcon_ensure_uint32(input__t)
   ```
 
   **Implementation in header:** [bson-bcon.h:58 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-58) · [LMX adapter: db.lm2:11580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-11580) · [macro body: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-38) · [LMX adapter: db.lm2:11580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-11580)
@@ -1802,12 +1802,12 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\bcon_ensure_uint32_ptr`](../../docs/core_catalog/bindings/db.lm2#L11575)
+- [`db.document\bcon_ensure_uint32_ptr`](../../docs/core_catalog/bindings/db.lm2#L11575)
 
   **Call shape [`bcon_ensure_uint32_ptr`](../../docs/core_catalog/bindings/db.lm2#L11575):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_ensure_uint32_ptr(input__t)
+  db.document\mongo_c_driver\bcon_ensure_uint32_ptr(input__t)
   ```
 
   **Implementation in header:** [bson-bcon.h:59 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-59) · [LMX adapter: db.lm2:11569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-11569) · [macro body: bson-bcon.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.h&lang=en#line-38) · [LMX adapter: db.lm2:11569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-11569)
@@ -1820,7 +1820,7 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\bcon_extract`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_6f3c47706d0bf320)
+- [`db.document\bcon_extract`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_6f3c47706d0bf320)
 
   **Call form `bcon_extract`:** variadic arguments require a finite typed specialization
 
@@ -1834,7 +1834,7 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\bcon_extract_ctx`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_ac7180dff8ede5ab)
+- [`db.document\bcon_extract_ctx`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_ac7180dff8ede5ab)
 
   **Call form `bcon_extract_ctx`:** variadic arguments require a finite typed specialization
 
@@ -1848,12 +1848,12 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\bcon_extract_ctx_init`](../../docs/core_catalog/bindings/db.lm2#L8395)
+- [`db.document\bcon_extract_ctx_init`](../../docs/core_catalog/bindings/db.lm2#L8395)
 
   **Call shape [`bcon_extract_ctx_init`](../../docs/core_catalog/bindings/db.lm2#L8395):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_extract_ctx_init(input_ctx)
+  db.document\mongo_c_driver\bcon_extract_ctx_init(input_ctx)
   ```
 
   **C implementation:** [bson-bcon.c:903](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.c&lang=en#line-903)
@@ -1866,14 +1866,14 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\bcon_extract_ctx_va`](../../docs/core_catalog/bindings/db.lm2#L1539)
+- [`db.document\bcon_extract_ctx_va`](../../docs/core_catalog/bindings/db.lm2#L1539)
 
   extract_ctx_va consumes the va_list until NULL is found, extracting values as tokens are found. It can receive or return an in-progress bson object via the ctx param. It can also operate on the middle of a va_list, and so can be wrapped inside of another varargs function.
 
   **Call shape [`bcon_extract_ctx_va`](../../docs/core_catalog/bindings/db.lm2#L1539):**
 
   ```lm2
-  db\document\mongo_c_driver\bcon_extract_ctx_va(input_bson input_ctx input_ap)
+  db.document\mongo_c_driver\bcon_extract_ctx_va(input_bson input_ctx input_ap)
   ```
 
   <details>
@@ -1907,7 +1907,7 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\bcon_extract_va`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_44605e1b2053e5b7)
+- [`db.document\bcon_extract_va`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_44605e1b2053e5b7)
 
   **Call form `bcon_extract_va`:** variadic arguments require a finite typed specialization
 
@@ -1919,7 +1919,7 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\bcon_new`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5705ab69213b10d3)
+- [`db.document\bcon_new`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5705ab69213b10d3)
 
   **Call form `bcon_new`:** variadic arguments require a finite typed specialization
 
@@ -1933,12 +1933,12 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_optional_set_value`](../../docs/core_catalog/bindings/db.lm2#L6973)
+- [`db.document\mongoc_optional_set_value`](../../docs/core_catalog/bindings/db.lm2#L6973)
 
   **Call shape [`mongoc_optional_set_value`](../../docs/core_catalog/bindings/db.lm2#L6973):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_optional_set_value(input_opt input_val)
+  db.document\mongo_c_driver\mongoc_optional_set_value(input_opt input_val)
   ```
 
   **C implementation:** [mongoc-optional.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-optional.c&lang=en#line-41)
@@ -1951,12 +1951,12 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_optional_value`](../../docs/core_catalog/bindings/db.lm2#L9874)
+- [`db.document\mongoc_optional_value`](../../docs/core_catalog/bindings/db.lm2#L9874)
 
   **Call shape [`mongoc_optional_value`](../../docs/core_catalog/bindings/db.lm2#L9874):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_optional_value(input_opt)
+  db.document\mongo_c_driver\mongoc_optional_value(input_opt)
   ```
 
   **C implementation:** [mongoc-optional.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-optional.c&lang=en#line-34)
@@ -1981,14 +1981,14 @@ A cursor yields result documents one at a time. A change stream yields change ev
 | `cursor_id`, `server_id`, `cursor_ids`, `number_of_cursor_ids`, `batch_size`, `limit`, `max_await_time_ms` | Cursor/server identifiers and read limits: batch size, total limit and wait time in milliseconds. cursor_ids is accompanied by its element count. |
 | `arg1`, `arg2`, `bson`, `reply`, `opts` | In mongoc_change_stream_next, arg1 is the change stream and arg2 receives the next BSON document reference. mongoc_cursor_next names these roles cursor and bson; the reading object retains document ownership. |
 
-- [`db\document\mcd_rpc_op_get_more_get_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L8729)
+- [`db.document\mcd_rpc_op_get_more_get_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L8729)
 
   Get the OP_GET_MORE cursorID field.
 
   **Call shape [`mcd_rpc_op_get_more_get_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L8729):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_get_more_get_cursor_id(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_op_get_more_get_cursor_id(input_rpc)
   ```
 
   <details>
@@ -2008,14 +2008,14 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_get_more_set_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L2712)
+- [`db.document\mcd_rpc_op_get_more_set_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L2712)
 
   Set the OP_GET_MORE cursorID field.
 
   **Call shape [`mcd_rpc_op_get_more_set_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L2712):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_get_more_set_cursor_id(input_rpc input_cursor_id)
+  db.document\mongo_c_driver\mcd_rpc_op_get_more_set_cursor_id(input_rpc input_cursor_id)
   ```
 
   <details>
@@ -2035,14 +2035,14 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_kill_cursors_get_cursor_ids`](../../docs/core_catalog/bindings/db.lm2#L8551)
+- [`db.document\mcd_rpc_op_kill_cursors_get_cursor_ids`](../../docs/core_catalog/bindings/db.lm2#L8551)
 
   Get the OP_KILL_CURSORS cursorIDs field.
 
   **Call shape [`mcd_rpc_op_kill_cursors_get_cursor_ids`](../../docs/core_catalog/bindings/db.lm2#L8551):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_kill_cursors_get_cursor_ids(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_op_kill_cursors_get_cursor_ids(input_rpc)
   ```
 
   <details>
@@ -2064,14 +2064,14 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_kill_cursors_get_number_of_cursor_ids`](../../docs/core_catalog/bindings/db.lm2#L8677)
+- [`db.document\mcd_rpc_op_kill_cursors_get_number_of_cursor_ids`](../../docs/core_catalog/bindings/db.lm2#L8677)
 
   Get the OP_KILL_CURSORS numberOfCursorIDs field.
 
   **Call shape [`mcd_rpc_op_kill_cursors_get_number_of_cursor_ids`](../../docs/core_catalog/bindings/db.lm2#L8677):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_kill_cursors_get_number_of_cursor_ids(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_op_kill_cursors_get_number_of_cursor_ids(input_rpc)
   ```
 
   <a id="worked-capi_bdcaaefc777d41ad"></a>
@@ -2080,7 +2080,7 @@ A cursor yields result documents one at a time. A change stream yields change ev
   Compare the result of `mcd_rpc_op_kill_cursors_get_number_of_cursor_ids` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :int32_t db\document\mongo_c_driver\mcd_rpc_op_kill_cursors_get_number_of_cursor_ids(rpc)
+  measured :int32_t db.document\mongo_c_driver\mcd_rpc_op_kill_cursors_get_number_of_cursor_ids(rpc)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -2103,14 +2103,14 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_kill_cursors_set_cursor_ids`](../../docs/core_catalog/bindings/db.lm2#L2403)
+- [`db.document\mcd_rpc_op_kill_cursors_set_cursor_ids`](../../docs/core_catalog/bindings/db.lm2#L2403)
 
   Set the OP_KILL_CURSORS cursorIDs field.
 
   **Call shape [`mcd_rpc_op_kill_cursors_set_cursor_ids`](../../docs/core_catalog/bindings/db.lm2#L2403):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_kill_cursors_set_cursor_ids(input_rpc input_cursor_ids input_number_of_cursor_ids)
+  db.document\mongo_c_driver\mcd_rpc_op_kill_cursors_set_cursor_ids(input_rpc input_cursor_ids input_number_of_cursor_ids)
   ```
 
   <details>
@@ -2130,14 +2130,14 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_reply_get_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L8735)
+- [`db.document\mcd_rpc_op_reply_get_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L8735)
 
   Get the OP_REPLY cursorID field.
 
   **Call shape [`mcd_rpc_op_reply_get_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L8735):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_reply_get_cursor_id(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_op_reply_get_cursor_id(input_rpc)
   ```
 
   <details>
@@ -2157,14 +2157,14 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mcd_rpc_op_reply_set_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L2719)
+- [`db.document\mcd_rpc_op_reply_set_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L2719)
 
   Set the OP_REPLY cursorID field.
 
   **Call shape [`mcd_rpc_op_reply_set_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L2719):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_reply_set_cursor_id(input_rpc input_cursor_id)
+  db.document\mongo_c_driver\mcd_rpc_op_reply_set_cursor_id(input_rpc input_cursor_id)
   ```
 
   <details>
@@ -2184,12 +2184,12 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_change_stream_destroy`](../../docs/core_catalog/bindings/db.lm2#L10787)
+- [`db.document\mongoc_change_stream_destroy`](../../docs/core_catalog/bindings/db.lm2#L10787)
 
   **Call shape [`mongoc_change_stream_destroy`](../../docs/core_catalog/bindings/db.lm2#L10787):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_change_stream_destroy(input_arg1)
+  db.document\mongo_c_driver\mongoc_change_stream_destroy(input_arg1)
   ```
 
   **C implementation:** [mongoc-change-stream.c:614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-change-stream.c&lang=en#line-614)
@@ -2202,12 +2202,12 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_change_stream_get_resume_token`](../../docs/core_catalog/bindings/db.lm2#L10778)
+- [`db.document\mongoc_change_stream_get_resume_token`](../../docs/core_catalog/bindings/db.lm2#L10778)
 
   **Call shape [`mongoc_change_stream_get_resume_token`](../../docs/core_catalog/bindings/db.lm2#L10778):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_change_stream_get_resume_token(input_arg1)
+  db.document\mongo_c_driver\mongoc_change_stream_get_resume_token(input_arg1)
   ```
 
   **C implementation:** [mongoc-change-stream.c:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-change-stream.c&lang=en#line-463)
@@ -2220,12 +2220,12 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_change_stream_next`](../../docs/core_catalog/bindings/db.lm2#L3922)
+- [`db.document\mongoc_change_stream_next`](../../docs/core_catalog/bindings/db.lm2#L3922)
 
   **Call shape [`mongoc_change_stream_next`](../../docs/core_catalog/bindings/db.lm2#L3922):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_change_stream_next(input_arg1 input_arg2)
+  db.document\mongo_c_driver\mongoc_change_stream_next(input_arg1 input_arg2)
   ```
 
   **C implementation:** [mongoc-change-stream.c:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-change-stream.c&lang=en#line-474)
@@ -2238,12 +2238,12 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_cursor_clone`](../../docs/core_catalog/bindings/db.lm2#L9684)
+- [`db.document\mongoc_cursor_clone`](../../docs/core_catalog/bindings/db.lm2#L9684)
 
   **Call shape [`mongoc_cursor_clone`](../../docs/core_catalog/bindings/db.lm2#L9684):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_cursor_clone(input_cursor)
+  db.document\mongo_c_driver\mongoc_cursor_clone(input_cursor)
   ```
 
   **C implementation:** [mongoc-cursor.c:1210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=en#line-1210)
@@ -2256,12 +2256,12 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_cursor_current`](../../docs/core_catalog/bindings/db.lm2#L9674)
+- [`db.document\mongoc_cursor_current`](../../docs/core_catalog/bindings/db.lm2#L9674)
 
   **Call shape [`mongoc_cursor_current`](../../docs/core_catalog/bindings/db.lm2#L9674):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_cursor_current(input_cursor)
+  db.document\mongo_c_driver\mongoc_cursor_current(input_cursor)
   ```
 
   **C implementation:** [mongoc-cursor.c:1258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=en#line-1258)
@@ -2274,7 +2274,7 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_cursor_destroy`](../../docs/core_catalog/bindings/db.lm2#L11040)
+- [`db.document\mongoc_cursor_destroy`](../../docs/core_catalog/bindings/db.lm2#L11040)
 
   **Upstream usage excerpt:**
 
@@ -2299,7 +2299,7 @@ A cursor yields result documents one at a time. A change stream yields change ev
   **Call shape [`mongoc_cursor_destroy`](../../docs/core_catalog/bindings/db.lm2#L11040):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_cursor_destroy(input_cursor)
+  db.document\mongo_c_driver\mongoc_cursor_destroy(input_cursor)
   ```
 
   **C implementation:** [mongoc-cursor.c:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=en#line-585)
@@ -2312,12 +2312,12 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_cursor_get_batch_size`](../../docs/core_catalog/bindings/db.lm2#L9694)
+- [`db.document\mongoc_cursor_get_batch_size`](../../docs/core_catalog/bindings/db.lm2#L9694)
 
   **Call shape [`mongoc_cursor_get_batch_size`](../../docs/core_catalog/bindings/db.lm2#L9694):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_cursor_get_batch_size(input_cursor)
+  db.document\mongo_c_driver\mongoc_cursor_get_batch_size(input_cursor)
   ```
 
   **C implementation:** [mongoc-cursor.c:1297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=en#line-1297)
@@ -2330,7 +2330,7 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_cursor_get_hint`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c61fab15c8dff43d)
+- [`db.document\mongoc_cursor_get_hint`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c61fab15c8dff43d)
 
   **Call form `mongoc_cursor_get_hint`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -2342,12 +2342,12 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_cursor_get_host`](../../docs/core_catalog/bindings/db.lm2#L6063)
+- [`db.document\mongoc_cursor_get_host`](../../docs/core_catalog/bindings/db.lm2#L6063)
 
   **Call shape [`mongoc_cursor_get_host`](../../docs/core_catalog/bindings/db.lm2#L6063):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_cursor_get_host(input_cursor input_host)
+  db.document\mongo_c_driver\mongoc_cursor_get_host(input_cursor input_host)
   ```
 
   **C implementation:** [mongoc-cursor.c:1183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=en#line-1183)
@@ -2360,12 +2360,12 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_cursor_get_id`](../../docs/core_catalog/bindings/db.lm2#L9658)
+- [`db.document\mongoc_cursor_get_id`](../../docs/core_catalog/bindings/db.lm2#L9658)
 
   **Call shape [`mongoc_cursor_get_id`](../../docs/core_catalog/bindings/db.lm2#L9658):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_cursor_get_id(input_cursor)
+  db.document\mongo_c_driver\mongoc_cursor_get_id(input_cursor)
   ```
 
   **C implementation:** [mongoc-cursor.c:1373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=en#line-1373)
@@ -2378,12 +2378,12 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_cursor_get_limit`](../../docs/core_catalog/bindings/db.lm2#L9664)
+- [`db.document\mongoc_cursor_get_limit`](../../docs/core_catalog/bindings/db.lm2#L9664)
 
   **Call shape [`mongoc_cursor_get_limit`](../../docs/core_catalog/bindings/db.lm2#L9664):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_cursor_get_limit(input_cursor)
+  db.document\mongo_c_driver\mongoc_cursor_get_limit(input_cursor)
   ```
 
   **C implementation:** [mongoc-cursor.c:1324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=en#line-1324)
@@ -2396,12 +2396,12 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_cursor_get_max_await_time_ms`](../../docs/core_catalog/bindings/db.lm2#L9700)
+- [`db.document\mongoc_cursor_get_max_await_time_ms`](../../docs/core_catalog/bindings/db.lm2#L9700)
 
   **Call shape [`mongoc_cursor_get_max_await_time_ms`](../../docs/core_catalog/bindings/db.lm2#L9700):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_cursor_get_max_await_time_ms(input_cursor)
+  db.document\mongo_c_driver\mongoc_cursor_get_max_await_time_ms(input_cursor)
   ```
 
   **C implementation:** [mongoc-cursor.c:1393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=en#line-1393)
@@ -2414,12 +2414,12 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_cursor_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L9706)
+- [`db.document\mongoc_cursor_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L9706)
 
   **Call shape [`mongoc_cursor_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L9706):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_cursor_get_server_id(input_cursor)
+  db.document\mongo_c_driver\mongoc_cursor_get_server_id(input_cursor)
   ```
 
   **C implementation:** [mongoc-cursor.c:1364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=en#line-1364)
@@ -2432,12 +2432,12 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_cursor_more`](../../docs/core_catalog/bindings/db.lm2#L11031)
+- [`db.document\mongoc_cursor_more`](../../docs/core_catalog/bindings/db.lm2#L11031)
 
   **Call shape [`mongoc_cursor_more`](../../docs/core_catalog/bindings/db.lm2#L11031):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_cursor_more(input_cursor)
+  db.document\mongo_c_driver\mongoc_cursor_more(input_cursor)
   ```
 
   **C implementation:** [mongoc-cursor.c:1168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=en#line-1168)
@@ -2450,12 +2450,12 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_cursor_new_from_command_reply_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7868)
+- [`db.document\mongoc_cursor_new_from_command_reply_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7868)
 
   **Call shape [`mongoc_cursor_new_from_command_reply_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7868):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_cursor_new_from_command_reply_with_opts(input_client input_reply input_opts)
+  db.document\mongo_c_driver\mongoc_cursor_new_from_command_reply_with_opts(input_client input_reply input_opts)
   ```
 
   **C implementation:** [mongoc-cursor.c:1408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=en#line-1408)
@@ -2468,7 +2468,7 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_cursor_next`](../../docs/core_catalog/bindings/db.lm2#L6077)
+- [`db.document\mongoc_cursor_next`](../../docs/core_catalog/bindings/db.lm2#L6077)
 
   **Upstream usage excerpt:**
 
@@ -2493,7 +2493,7 @@ A cursor yields result documents one at a time. A change stream yields change ev
   **Call shape [`mongoc_cursor_next`](../../docs/core_catalog/bindings/db.lm2#L6077):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_cursor_next(input_cursor input_bson)
+  db.document\mongo_c_driver\mongoc_cursor_next(input_cursor input_bson)
   ```
 
   **C implementation:** [mongoc-cursor.c:1080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=en#line-1080)
@@ -2506,12 +2506,12 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_cursor_set_batch_size`](../../docs/core_catalog/bindings/db.lm2#L6089)
+- [`db.document\mongoc_cursor_set_batch_size`](../../docs/core_catalog/bindings/db.lm2#L6089)
 
   **Call shape [`mongoc_cursor_set_batch_size`](../../docs/core_catalog/bindings/db.lm2#L6089):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_cursor_set_batch_size(input_cursor input_batch_size)
+  db.document\mongo_c_driver\mongoc_cursor_set_batch_size(input_cursor input_batch_size)
   ```
 
   **C implementation:** [mongoc-cursor.c:1267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=en#line-1267)
@@ -2524,7 +2524,7 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_cursor_set_hint`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_2b3a0ea05905e46c)
+- [`db.document\mongoc_cursor_set_hint`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_2b3a0ea05905e46c)
 
   **Call form `mongoc_cursor_set_hint`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -2536,12 +2536,12 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_cursor_set_limit`](../../docs/core_catalog/bindings/db.lm2#L6020)
+- [`db.document\mongoc_cursor_set_limit`](../../docs/core_catalog/bindings/db.lm2#L6020)
 
   **Call shape [`mongoc_cursor_set_limit`](../../docs/core_catalog/bindings/db.lm2#L6020):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_cursor_set_limit(input_cursor input_limit)
+  db.document\mongo_c_driver\mongoc_cursor_set_limit(input_cursor input_limit)
   ```
 
   **C implementation:** [mongoc-cursor.c:1306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=en#line-1306)
@@ -2554,12 +2554,12 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_cursor_set_max_await_time_ms`](../../docs/core_catalog/bindings/db.lm2#L6101)
+- [`db.document\mongoc_cursor_set_max_await_time_ms`](../../docs/core_catalog/bindings/db.lm2#L6101)
 
   **Call shape [`mongoc_cursor_set_max_await_time_ms`](../../docs/core_catalog/bindings/db.lm2#L6101):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_cursor_set_max_await_time_ms(input_cursor input_max_await_time_ms)
+  db.document\mongo_c_driver\mongoc_cursor_set_max_await_time_ms(input_cursor input_max_await_time_ms)
   ```
 
   **C implementation:** [mongoc-cursor.c:1382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=en#line-1382)
@@ -2572,12 +2572,12 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_cursor_set_server_id`](../../docs/core_catalog/bindings/db.lm2#L6113)
+- [`db.document\mongoc_cursor_set_server_id`](../../docs/core_catalog/bindings/db.lm2#L6113)
 
   **Call shape [`mongoc_cursor_set_server_id`](../../docs/core_catalog/bindings/db.lm2#L6113):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_cursor_set_server_id(input_cursor input_server_id)
+  db.document\mongo_c_driver\mongoc_cursor_set_server_id(input_cursor input_server_id)
   ```
 
   **C implementation:** [mongoc-cursor.c:1343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=en#line-1343)
@@ -2602,7 +2602,7 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 | `opts`, `file_id`, `filename`, `filter`, `opt`, `source`, `iov`, `iovcnt` | A file identifier/name, GridFS filter or transfer source/destination. iov is an array of buffers, and iovcnt is its length. |
 | `timeout_msec`, `min_bytes`, `delta`, `whence` | Wait limit in milliseconds and minimum read size. delta and whence specify a file-position change. |
 
-- [`db\document\mongoc_client_get_gridfs`](../../docs/core_catalog/bindings/db.lm2#L4903)
+- [`db.document\mongoc_client_get_gridfs`](../../docs/core_catalog/bindings/db.lm2#L4903)
 
   --------------------------------------------------------------------------
 
@@ -2617,7 +2617,7 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
   **Call shape [`mongoc_client_get_gridfs`](../../docs/core_catalog/bindings/db.lm2#L4903):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_get_gridfs(input_client input_db input_prefix input_error)
+  db.document\mongo_c_driver\mongoc_client_get_gridfs(input_client input_db input_prefix input_error)
   ```
 
   <details>
@@ -2645,12 +2645,12 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_gridfs_bucket_abort_upload`](../../docs/core_catalog/bindings/db.lm2#L11437)
+- [`db.document\mongoc_gridfs_bucket_abort_upload`](../../docs/core_catalog/bindings/db.lm2#L11437)
 
   **Call shape [`mongoc_gridfs_bucket_abort_upload`](../../docs/core_catalog/bindings/db.lm2#L11437):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_bucket_abort_upload(input_stream)
+  db.document\mongo_c_driver\mongoc_gridfs_bucket_abort_upload(input_stream)
   ```
 
   **C implementation:** [mongoc-gridfs-bucket.c:537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-bucket.c&lang=en#line-537)
@@ -2663,12 +2663,12 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_gridfs_bucket_delete_by_id`](../../docs/core_catalog/bindings/db.lm2#L6663)
+- [`db.document\mongoc_gridfs_bucket_delete_by_id`](../../docs/core_catalog/bindings/db.lm2#L6663)
 
   **Call shape [`mongoc_gridfs_bucket_delete_by_id`](../../docs/core_catalog/bindings/db.lm2#L6663):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_bucket_delete_by_id(input_bucket input_file_id input_error)
+  db.document\mongo_c_driver\mongoc_gridfs_bucket_delete_by_id(input_bucket input_file_id input_error)
   ```
 
   **C implementation:** [mongoc-gridfs-bucket.c:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-bucket.c&lang=en#line-445)
@@ -2681,12 +2681,12 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_gridfs_bucket_destroy`](../../docs/core_catalog/bindings/db.lm2#L11096)
+- [`db.document\mongoc_gridfs_bucket_destroy`](../../docs/core_catalog/bindings/db.lm2#L11096)
 
   **Call shape [`mongoc_gridfs_bucket_destroy`](../../docs/core_catalog/bindings/db.lm2#L11096):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_bucket_destroy(input_bucket)
+  db.document\mongo_c_driver\mongoc_gridfs_bucket_destroy(input_bucket)
   ```
 
   **C implementation:** [mongoc-gridfs-bucket.c:526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-bucket.c&lang=en#line-526)
@@ -2699,12 +2699,12 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_gridfs_bucket_download_to_stream`](../../docs/core_catalog/bindings/db.lm2#L6696)
+- [`db.document\mongoc_gridfs_bucket_download_to_stream`](../../docs/core_catalog/bindings/db.lm2#L6696)
 
   **Call shape [`mongoc_gridfs_bucket_download_to_stream`](../../docs/core_catalog/bindings/db.lm2#L6696):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_bucket_download_to_stream(input_bucket input_file_id input_destination input_error)
+  db.document\mongo_c_driver\mongoc_gridfs_bucket_download_to_stream(input_bucket input_file_id input_destination input_error)
   ```
 
   **C implementation:** [mongoc-gridfs-bucket.c:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-bucket.c&lang=en#line-409)
@@ -2717,12 +2717,12 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_gridfs_bucket_find`](../../docs/core_catalog/bindings/db.lm2#L6603)
+- [`db.document\mongoc_gridfs_bucket_find`](../../docs/core_catalog/bindings/db.lm2#L6603)
 
   **Call shape [`mongoc_gridfs_bucket_find`](../../docs/core_catalog/bindings/db.lm2#L6603):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_bucket_find(input_bucket input_filter input_opts)
+  db.document\mongo_c_driver\mongoc_gridfs_bucket_find(input_bucket input_filter input_opts)
   ```
 
   **C implementation:** [mongoc-gridfs-bucket.c:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-bucket.c&lang=en#line-487)
@@ -2735,12 +2735,12 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_gridfs_bucket_new`](../../docs/core_catalog/bindings/db.lm2#L6389)
+- [`db.document\mongoc_gridfs_bucket_new`](../../docs/core_catalog/bindings/db.lm2#L6389)
 
   **Call shape [`mongoc_gridfs_bucket_new`](../../docs/core_catalog/bindings/db.lm2#L6389):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_bucket_new(input_db input_opts input_read_prefs input_error)
+  db.document\mongo_c_driver\mongoc_gridfs_bucket_new(input_db input_opts input_read_prefs input_error)
   ```
 
   **C implementation:** [mongoc-gridfs-bucket.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-bucket.c&lang=en#line-84)
@@ -2753,12 +2753,12 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_gridfs_bucket_open_download_stream`](../../docs/core_catalog/bindings/db.lm2#L6678)
+- [`db.document\mongoc_gridfs_bucket_open_download_stream`](../../docs/core_catalog/bindings/db.lm2#L6678)
 
   **Call shape [`mongoc_gridfs_bucket_open_download_stream`](../../docs/core_catalog/bindings/db.lm2#L6678):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_bucket_open_download_stream(input_bucket input_file_id input_error)
+  db.document\mongo_c_driver\mongoc_gridfs_bucket_open_download_stream(input_bucket input_file_id input_error)
   ```
 
   **C implementation:** [mongoc-gridfs-bucket.c:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-bucket.c&lang=en#line-334)
@@ -2771,12 +2771,12 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_gridfs_bucket_open_upload_stream`](../../docs/core_catalog/bindings/db.lm2#L6565)
+- [`db.document\mongoc_gridfs_bucket_open_upload_stream`](../../docs/core_catalog/bindings/db.lm2#L6565)
 
   **Call shape [`mongoc_gridfs_bucket_open_upload_stream`](../../docs/core_catalog/bindings/db.lm2#L6565):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_bucket_open_upload_stream(input_bucket input_filename input_opts input_file_id input_error)
+  db.document\mongo_c_driver\mongoc_gridfs_bucket_open_upload_stream(input_bucket input_filename input_opts input_file_id input_error)
   ```
 
   **C implementation:** [mongoc-gridfs-bucket.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-bucket.c&lang=en#line-210)
@@ -2789,12 +2789,12 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_gridfs_bucket_open_upload_stream_with_id`](../../docs/core_catalog/bindings/db.lm2#L6624)
+- [`db.document\mongoc_gridfs_bucket_open_upload_stream_with_id`](../../docs/core_catalog/bindings/db.lm2#L6624)
 
   **Call shape [`mongoc_gridfs_bucket_open_upload_stream_with_id`](../../docs/core_catalog/bindings/db.lm2#L6624):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_bucket_open_upload_stream_with_id(input_bucket input_file_id input_filename input_opts input_error)
+  db.document\mongo_c_driver\mongoc_gridfs_bucket_open_upload_stream_with_id(input_bucket input_file_id input_filename input_opts input_error)
   ```
 
   **C implementation:** [mongoc-gridfs-bucket.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-bucket.c&lang=en#line-163)
@@ -2807,12 +2807,12 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_gridfs_bucket_upload_from_stream`](../../docs/core_catalog/bindings/db.lm2#L6588)
+- [`db.document\mongoc_gridfs_bucket_upload_from_stream`](../../docs/core_catalog/bindings/db.lm2#L6588)
 
   **Call shape [`mongoc_gridfs_bucket_upload_from_stream`](../../docs/core_catalog/bindings/db.lm2#L6588):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_bucket_upload_from_stream(input_bucket input_filename input_source input_opts input_file_id input_error)
+  db.document\mongo_c_driver\mongoc_gridfs_bucket_upload_from_stream(input_bucket input_filename input_source input_opts input_file_id input_error)
   ```
 
   **C implementation:** [mongoc-gridfs-bucket.c:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-bucket.c&lang=en#line-299)
@@ -2825,12 +2825,12 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_gridfs_bucket_upload_from_stream_with_id`](../../docs/core_catalog/bindings/db.lm2#L6647)
+- [`db.document\mongoc_gridfs_bucket_upload_from_stream_with_id`](../../docs/core_catalog/bindings/db.lm2#L6647)
 
   **Call shape [`mongoc_gridfs_bucket_upload_from_stream_with_id`](../../docs/core_catalog/bindings/db.lm2#L6647):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_bucket_upload_from_stream_with_id(input_bucket input_file_id input_filename input_source input_opts input_error)
+  db.document\mongo_c_driver\mongoc_gridfs_bucket_upload_from_stream_with_id(input_bucket input_file_id input_filename input_source input_opts input_error)
   ```
 
   **C implementation:** [mongoc-gridfs-bucket.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-bucket.c&lang=en#line-242)
@@ -2843,14 +2843,14 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_gridfs_create_file`](../../docs/core_catalog/bindings/db.lm2#L6934)
+- [`db.document\mongoc_gridfs_create_file`](../../docs/core_catalog/bindings/db.lm2#L6934)
 
   create an empty gridfs file
 
   **Call shape [`mongoc_gridfs_create_file`](../../docs/core_catalog/bindings/db.lm2#L6934):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_create_file(input_gridfs input_opt)
+  db.document\mongo_c_driver\mongoc_gridfs_create_file(input_gridfs input_opt)
   ```
 
   **C implementation:** [mongoc-gridfs.c:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs.c&lang=en#line-297)
@@ -2863,14 +2863,14 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_gridfs_create_file_from_stream`](../../docs/core_catalog/bindings/db.lm2#L6950)
+- [`db.document\mongoc_gridfs_create_file_from_stream`](../../docs/core_catalog/bindings/db.lm2#L6950)
 
   create a gridfs file from a stream
 
   **Call shape [`mongoc_gridfs_create_file_from_stream`](../../docs/core_catalog/bindings/db.lm2#L6950):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_create_file_from_stream(input_gridfs input_stream input_opt)
+  db.document\mongo_c_driver\mongoc_gridfs_create_file_from_stream(input_gridfs input_stream input_opt)
   ```
 
   <details>
@@ -2890,12 +2890,12 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_gridfs_destroy`](../../docs/core_catalog/bindings/db.lm2#L11222)
+- [`db.document\mongoc_gridfs_destroy`](../../docs/core_catalog/bindings/db.lm2#L11222)
 
   **Call shape [`mongoc_gridfs_destroy`](../../docs/core_catalog/bindings/db.lm2#L11222):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_destroy(input_gridfs)
+  db.document\mongo_c_driver\mongoc_gridfs_destroy(input_gridfs)
   ```
 
   **C implementation:** [mongoc-gridfs.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs.c&lang=en#line-162)
@@ -2908,12 +2908,12 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_gridfs_drop`](../../docs/core_catalog/bindings/db.lm2#L6885)
+- [`db.document\mongoc_gridfs_drop`](../../docs/core_catalog/bindings/db.lm2#L6885)
 
   **Call shape [`mongoc_gridfs_drop`](../../docs/core_catalog/bindings/db.lm2#L6885):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_drop(input_gridfs input_error)
+  db.document\mongo_c_driver\mongoc_gridfs_drop(input_gridfs input_error)
   ```
 
   **C implementation:** [mongoc-gridfs.c:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs.c&lang=en#line-141)
@@ -2926,12 +2926,12 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_gridfs_file_destroy`](../../docs/core_catalog/bindings/db.lm2#L11198)
+- [`db.document\mongoc_gridfs_file_destroy`](../../docs/core_catalog/bindings/db.lm2#L11198)
 
   **Call shape [`mongoc_gridfs_file_destroy`](../../docs/core_catalog/bindings/db.lm2#L11198):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_destroy(input_file)
+  db.document\mongo_c_driver\mongoc_gridfs_file_destroy(input_file)
   ```
 
   **C implementation:** [mongoc-gridfs-file.c:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-371)
@@ -2944,12 +2944,12 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_gridfs_file_get_aliases`](../../docs/core_catalog/bindings/db.lm2#L11176)
+- [`db.document\mongoc_gridfs_file_get_aliases`](../../docs/core_catalog/bindings/db.lm2#L11176)
 
   **Call shape [`mongoc_gridfs_file_get_aliases`](../../docs/core_catalog/bindings/db.lm2#L11176):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_get_aliases(input_file)
+  db.document\mongo_c_driver\mongoc_gridfs_file_get_aliases(input_file)
   ```
 
   **Macro-generated implementation:** [mongoc-gridfs-file.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-105) · [macro body: mongoc-gridfs-file.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-82)
@@ -2962,12 +2962,12 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_gridfs_file_get_chunk_size`](../../docs/core_catalog/bindings/db.lm2#L11143)
+- [`db.document\mongoc_gridfs_file_get_chunk_size`](../../docs/core_catalog/bindings/db.lm2#L11143)
 
   **Call shape [`mongoc_gridfs_file_get_chunk_size`](../../docs/core_catalog/bindings/db.lm2#L11143):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_get_chunk_size(input_file)
+  db.document\mongo_c_driver\mongoc_gridfs_file_get_chunk_size(input_file)
   ```
 
   **C implementation:** [mongoc-gridfs-file.c:1104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-1104)
@@ -2980,12 +2980,12 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_gridfs_file_get_content_type`](../../docs/core_catalog/bindings/db.lm2#L11124)
+- [`db.document\mongoc_gridfs_file_get_content_type`](../../docs/core_catalog/bindings/db.lm2#L11124)
 
   **Call shape [`mongoc_gridfs_file_get_content_type`](../../docs/core_catalog/bindings/db.lm2#L11124):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_get_content_type(input_file)
+  db.document\mongo_c_driver\mongoc_gridfs_file_get_content_type(input_file)
   ```
 
   **Macro-generated implementation:** [mongoc-gridfs-file.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-104) · [macro body: mongoc-gridfs-file.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-68)
@@ -2998,12 +2998,12 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_gridfs_file_get_filename`](../../docs/core_catalog/bindings/db.lm2#L11129)
+- [`db.document\mongoc_gridfs_file_get_filename`](../../docs/core_catalog/bindings/db.lm2#L11129)
 
   **Call shape [`mongoc_gridfs_file_get_filename`](../../docs/core_catalog/bindings/db.lm2#L11129):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_get_filename(input_file)
+  db.document\mongo_c_driver\mongoc_gridfs_file_get_filename(input_file)
   ```
 
   **Macro-generated implementation:** [mongoc-gridfs-file.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-103) · [macro body: mongoc-gridfs-file.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-68)
@@ -3016,7 +3016,7 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_gridfs_file_get_id`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e9c30f564c89aaac)
+- [`db.document\mongoc_gridfs_file_get_id`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e9c30f564c89aaac)
 
   **Call form `mongoc_gridfs_file_get_id`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -3030,12 +3030,12 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_gridfs_file_get_length`](../../docs/core_catalog/bindings/db.lm2#L11152)
+- [`db.document\mongoc_gridfs_file_get_length`](../../docs/core_catalog/bindings/db.lm2#L11152)
 
   **Call shape [`mongoc_gridfs_file_get_length`](../../docs/core_catalog/bindings/db.lm2#L11152):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_get_length(input_file)
+  db.document\mongo_c_driver\mongoc_gridfs_file_get_length(input_file)
   ```
 
   **C implementation:** [mongoc-gridfs-file.c:1096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-1096)
@@ -3048,12 +3048,12 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_gridfs_file_get_md5`](../../docs/core_catalog/bindings/db.lm2#L11134)
+- [`db.document\mongoc_gridfs_file_get_md5`](../../docs/core_catalog/bindings/db.lm2#L11134)
 
   **Call shape [`mongoc_gridfs_file_get_md5`](../../docs/core_catalog/bindings/db.lm2#L11134):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_get_md5(input_file)
+  db.document\mongo_c_driver\mongoc_gridfs_file_get_md5(input_file)
   ```
 
   **Macro-generated implementation:** [mongoc-gridfs-file.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-102) · [macro body: mongoc-gridfs-file.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-68)
@@ -3066,12 +3066,12 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_gridfs_file_get_metadata`](../../docs/core_catalog/bindings/db.lm2#L11181)
+- [`db.document\mongoc_gridfs_file_get_metadata`](../../docs/core_catalog/bindings/db.lm2#L11181)
 
   **Call shape [`mongoc_gridfs_file_get_metadata`](../../docs/core_catalog/bindings/db.lm2#L11181):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_get_metadata(input_file)
+  db.document\mongo_c_driver\mongoc_gridfs_file_get_metadata(input_file)
   ```
 
   **Macro-generated implementation:** [mongoc-gridfs-file.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-106) · [macro body: mongoc-gridfs-file.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-82)
@@ -3084,12 +3084,12 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_gridfs_file_get_upload_date`](../../docs/core_catalog/bindings/db.lm2#L11157)
+- [`db.document\mongoc_gridfs_file_get_upload_date`](../../docs/core_catalog/bindings/db.lm2#L11157)
 
   **Call shape [`mongoc_gridfs_file_get_upload_date`](../../docs/core_catalog/bindings/db.lm2#L11157):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_get_upload_date(input_file)
+  db.document\mongo_c_driver\mongoc_gridfs_file_get_upload_date(input_file)
   ```
 
   **C implementation:** [mongoc-gridfs-file.c:1112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-1112)
@@ -3102,12 +3102,12 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_gridfs_file_list_destroy`](../../docs/core_catalog/bindings/db.lm2#L11114)
+- [`db.document\mongoc_gridfs_file_list_destroy`](../../docs/core_catalog/bindings/db.lm2#L11114)
 
   **Call shape [`mongoc_gridfs_file_list_destroy`](../../docs/core_catalog/bindings/db.lm2#L11114):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_list_destroy(input_list)
+  db.document\mongo_c_driver\mongoc_gridfs_file_list_destroy(input_list)
   ```
 
   **C implementation:** [mongoc-gridfs-file-list.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file-list.c&lang=en#line-120)
@@ -3120,12 +3120,12 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_gridfs_file_list_next`](../../docs/core_catalog/bindings/db.lm2#L11106)
+- [`db.document\mongoc_gridfs_file_list_next`](../../docs/core_catalog/bindings/db.lm2#L11106)
 
   **Call shape [`mongoc_gridfs_file_list_next`](../../docs/core_catalog/bindings/db.lm2#L11106):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_list_next(input_list)
+  db.document\mongo_c_driver\mongoc_gridfs_file_list_next(input_list)
   ```
 
   **C implementation:** [mongoc-gridfs-file-list.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file-list.c&lang=en#line-93)
@@ -3138,14 +3138,14 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_gridfs_file_readv`](../../docs/core_catalog/bindings/db.lm2#L6842)
+- [`db.document\mongoc_gridfs_file_readv`](../../docs/core_catalog/bindings/db.lm2#L6842)
 
   readv against a gridfs file timeout_msec is unused
 
   **Call shape [`mongoc_gridfs_file_readv`](../../docs/core_catalog/bindings/db.lm2#L6842):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_readv(input_file input_iov input_iovcnt input_min_bytes input_timeout_msec)
+  db.document\mongo_c_driver\mongoc_gridfs_file_readv(input_file input_iov input_iovcnt input_min_bytes input_timeout_msec)
   ```
 
   **C implementation:** [mongoc-gridfs-file.c:432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-432)
@@ -3158,12 +3158,12 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_gridfs_file_remove`](../../docs/core_catalog/bindings/db.lm2#L6771)
+- [`db.document\mongoc_gridfs_file_remove`](../../docs/core_catalog/bindings/db.lm2#L6771)
 
   **Call shape [`mongoc_gridfs_file_remove`](../../docs/core_catalog/bindings/db.lm2#L6771):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_remove(input_file input_error)
+  db.document\mongo_c_driver\mongoc_gridfs_file_remove(input_file input_error)
   ```
 
   **C implementation:** [mongoc-gridfs-file.c:1120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-1120)
@@ -3176,14 +3176,14 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_gridfs_file_save`](../../docs/core_catalog/bindings/db.lm2#L11167)
+- [`db.document\mongoc_gridfs_file_save`](../../docs/core_catalog/bindings/db.lm2#L11167)
 
   save a gridfs file
 
   **Call shape [`mongoc_gridfs_file_save`](../../docs/core_catalog/bindings/db.lm2#L11167):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_save(input_file)
+  db.document\mongo_c_driver\mongoc_gridfs_file_save(input_file)
   ```
 
   <a id="worked-capi_bd2c6530f2e16e42"></a>
@@ -3193,7 +3193,7 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   ```lm2
   matches :int 0
-  flag :native_bool db\document\mongo_c_driver\mongoc_gridfs_file_save(file)
+  flag :native_bool db.document\mongo_c_driver\mongoc_gridfs_file_save(file)
   if: flag
       matches += 1
   ```
@@ -3210,7 +3210,7 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_gridfs_file_seek`](../../docs/core_catalog/bindings/db.lm2#L6751)
+- [`db.document\mongoc_gridfs_file_seek`](../../docs/core_catalog/bindings/db.lm2#L6751)
 
   mongoc_gridfs_file_seek:
 
@@ -3220,7 +3220,7 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
   **Call shape [`mongoc_gridfs_file_seek`](../../docs/core_catalog/bindings/db.lm2#L6751):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_seek(input_file input_delta input_whence)
+  db.document\mongo_c_driver\mongoc_gridfs_file_seek(input_file input_delta input_whence)
   ```
 
   <details>
@@ -3247,12 +3247,12 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_gridfs_file_set_aliases`](../../docs/core_catalog/bindings/db.lm2#L6783)
+- [`db.document\mongoc_gridfs_file_set_aliases`](../../docs/core_catalog/bindings/db.lm2#L6783)
 
   **Call shape [`mongoc_gridfs_file_set_aliases`](../../docs/core_catalog/bindings/db.lm2#L6783):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_set_aliases(input_file input_bson)
+  db.document\mongo_c_driver\mongoc_gridfs_file_set_aliases(input_file input_bson)
   ```
 
   **Macro-generated implementation:** [mongoc-gridfs-file.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-105) · [macro body: mongoc-gridfs-file.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-82)
@@ -3265,12 +3265,12 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_gridfs_file_set_content_type`](../../docs/core_catalog/bindings/db.lm2#L6720)
+- [`db.document\mongoc_gridfs_file_set_content_type`](../../docs/core_catalog/bindings/db.lm2#L6720)
 
   **Call shape [`mongoc_gridfs_file_set_content_type`](../../docs/core_catalog/bindings/db.lm2#L6720):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_set_content_type(input_file input_str)
+  db.document\mongo_c_driver\mongoc_gridfs_file_set_content_type(input_file input_str)
   ```
 
   **Macro-generated implementation:** [mongoc-gridfs-file.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-104) · [macro body: mongoc-gridfs-file.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-68)
@@ -3283,12 +3283,12 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_gridfs_file_set_filename`](../../docs/core_catalog/bindings/db.lm2#L6726)
+- [`db.document\mongoc_gridfs_file_set_filename`](../../docs/core_catalog/bindings/db.lm2#L6726)
 
   **Call shape [`mongoc_gridfs_file_set_filename`](../../docs/core_catalog/bindings/db.lm2#L6726):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_set_filename(input_file input_str)
+  db.document\mongo_c_driver\mongoc_gridfs_file_set_filename(input_file input_str)
   ```
 
   **Macro-generated implementation:** [mongoc-gridfs-file.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-103) · [macro body: mongoc-gridfs-file.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-68)
@@ -3301,14 +3301,14 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_gridfs_file_set_id`](../../docs/core_catalog/bindings/db.lm2#L6807)
+- [`db.document\mongoc_gridfs_file_set_id`](../../docs/core_catalog/bindings/db.lm2#L6807)
 
   mongoc_gridfs_file_set_id:
 
   **Call shape [`mongoc_gridfs_file_set_id`](../../docs/core_catalog/bindings/db.lm2#L6807):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_set_id(input_file input_id input_error)
+  db.document\mongo_c_driver\mongoc_gridfs_file_set_id(input_file input_id input_error)
   ```
 
   <details>
@@ -3329,12 +3329,12 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_gridfs_file_set_md5`](../../docs/core_catalog/bindings/db.lm2#L6732)
+- [`db.document\mongoc_gridfs_file_set_md5`](../../docs/core_catalog/bindings/db.lm2#L6732)
 
   **Call shape [`mongoc_gridfs_file_set_md5`](../../docs/core_catalog/bindings/db.lm2#L6732):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_set_md5(input_file input_str)
+  db.document\mongo_c_driver\mongoc_gridfs_file_set_md5(input_file input_str)
   ```
 
   **Macro-generated implementation:** [mongoc-gridfs-file.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-102) · [macro body: mongoc-gridfs-file.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-68)
@@ -3347,12 +3347,12 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_gridfs_file_set_metadata`](../../docs/core_catalog/bindings/db.lm2#L6790)
+- [`db.document\mongoc_gridfs_file_set_metadata`](../../docs/core_catalog/bindings/db.lm2#L6790)
 
   **Call shape [`mongoc_gridfs_file_set_metadata`](../../docs/core_catalog/bindings/db.lm2#L6790):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_set_metadata(input_file input_bson)
+  db.document\mongo_c_driver\mongoc_gridfs_file_set_metadata(input_file input_bson)
   ```
 
   **Macro-generated implementation:** [mongoc-gridfs-file.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-106) · [macro body: mongoc-gridfs-file.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-82)
@@ -3365,12 +3365,12 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_gridfs_file_tell`](../../docs/core_catalog/bindings/db.lm2#L11190)
+- [`db.document\mongoc_gridfs_file_tell`](../../docs/core_catalog/bindings/db.lm2#L11190)
 
   **Call shape [`mongoc_gridfs_file_tell`](../../docs/core_catalog/bindings/db.lm2#L11190):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_tell(input_file)
+  db.document\mongo_c_driver\mongoc_gridfs_file_tell(input_file)
   ```
 
   **C implementation:** [mongoc-gridfs-file.c:1064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-1064)
@@ -3383,14 +3383,14 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_gridfs_file_writev`](../../docs/core_catalog/bindings/db.lm2#L6824)
+- [`db.document\mongoc_gridfs_file_writev`](../../docs/core_catalog/bindings/db.lm2#L6824)
 
   writev against a gridfs file timeout_msec is unused
 
   **Call shape [`mongoc_gridfs_file_writev`](../../docs/core_catalog/bindings/db.lm2#L6824):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_file_writev(input_file input_iov input_iovcnt input_timeout_msec)
+  db.document\mongo_c_driver\mongoc_gridfs_file_writev(input_file input_iov input_iovcnt input_timeout_msec)
   ```
 
   **C implementation:** [mongoc-gridfs-file.c:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-500)
@@ -3403,14 +3403,14 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_gridfs_find_one_by_filename`](../../docs/core_catalog/bindings/db.lm2#L6872)
+- [`db.document\mongoc_gridfs_find_one_by_filename`](../../docs/core_catalog/bindings/db.lm2#L6872)
 
   find a single gridfs file by filename
 
   **Call shape [`mongoc_gridfs_find_one_by_filename`](../../docs/core_catalog/bindings/db.lm2#L6872):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_find_one_by_filename(input_gridfs input_filename input_error)
+  db.document\mongo_c_driver\mongoc_gridfs_find_one_by_filename(input_gridfs input_filename input_error)
   ```
 
   **C implementation:** [mongoc-gridfs.c:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs.c&lang=en#line-222)
@@ -3423,14 +3423,14 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_gridfs_find_one_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6920)
+- [`db.document\mongoc_gridfs_find_one_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6920)
 
   find a single gridfs file
 
   **Call shape [`mongoc_gridfs_find_one_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6920):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_find_one_with_opts(input_gridfs input_filter input_opts input_error)
+  db.document\mongo_c_driver\mongoc_gridfs_find_one_with_opts(input_gridfs input_filter input_opts input_error)
   ```
 
   **C implementation:** [mongoc-gridfs.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs.c&lang=en#line-189)
@@ -3443,14 +3443,14 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_gridfs_find_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6901)
+- [`db.document\mongoc_gridfs_find_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6901)
 
   find all matching gridfs files
 
   **Call shape [`mongoc_gridfs_find_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6901):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_find_with_opts(input_gridfs input_filter input_opts)
+  db.document\mongo_c_driver\mongoc_gridfs_find_with_opts(input_gridfs input_filter input_opts)
   ```
 
   **C implementation:** [mongoc-gridfs.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs.c&lang=en#line-181)
@@ -3463,12 +3463,12 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_gridfs_get_chunks`](../../docs/core_catalog/bindings/db.lm2#L11208)
+- [`db.document\mongoc_gridfs_get_chunks`](../../docs/core_catalog/bindings/db.lm2#L11208)
 
   **Call shape [`mongoc_gridfs_get_chunks`](../../docs/core_catalog/bindings/db.lm2#L11208):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_get_chunks(input_gridfs)
+  db.document\mongo_c_driver\mongoc_gridfs_get_chunks(input_gridfs)
   ```
 
   **C implementation:** [mongoc-gridfs.c:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs.c&lang=en#line-320)
@@ -3481,14 +3481,14 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_gridfs_get_files`](../../docs/core_catalog/bindings/db.lm2#L11214)
+- [`db.document\mongoc_gridfs_get_files`](../../docs/core_catalog/bindings/db.lm2#L11214)
 
   accessor functions for collections
 
   **Call shape [`mongoc_gridfs_get_files`](../../docs/core_catalog/bindings/db.lm2#L11214):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_get_files(input_gridfs)
+  db.document\mongo_c_driver\mongoc_gridfs_get_files(input_gridfs)
   ```
 
   **C implementation:** [mongoc-gridfs.c:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs.c&lang=en#line-312)
@@ -3501,12 +3501,12 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_gridfs_remove_by_filename`](../../docs/core_catalog/bindings/db.lm2#L6857)
+- [`db.document\mongoc_gridfs_remove_by_filename`](../../docs/core_catalog/bindings/db.lm2#L6857)
 
   **Call shape [`mongoc_gridfs_remove_by_filename`](../../docs/core_catalog/bindings/db.lm2#L6857):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_gridfs_remove_by_filename(input_gridfs input_filename input_error)
+  db.document\mongo_c_driver\mongoc_gridfs_remove_by_filename(input_gridfs input_filename input_error)
   ```
 
   **C implementation:** [mongoc-gridfs.c:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs.c&lang=en#line-329)
@@ -3519,7 +3519,7 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_stream_gridfs_new`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_64f41dce47923f0a)
+- [`db.document\mongoc_stream_gridfs_new`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_64f41dce47923f0a)
 
   **Call form `mongoc_stream_gridfs_new`:** the extracted source declaration is unresolved
 
@@ -3543,14 +3543,14 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 | `str`, `strlen`, `buffer`, `bufsize`, `length`, `dst`, `dstptr` | Input text with its length and storage for converted text/code points. utf8proc UTF-8 lengths count bytes; UTF-32 buffer lengths count code points. |
 | `codepoint`, `options`, `c`, `codepoint1`, `codepoint2`, `custom_func`, `custom_data`, `state` | Code points, conversion flags and boundary-detection state. custom_func receives a code point and custom_data for a custom mapping. |
 
-- [`db\document\utf8proc_NFC`](../../docs/core_catalog/bindings/db.lm2#L10518)
+- [`db.document\utf8proc_NFC`](../../docs/core_catalog/bindings/db.lm2#L10518)
 
   NFC normalization (`UTF8PROC_COMPOSE`).
 
   **Call shape [`utf8proc_NFC`](../../docs/core_catalog/bindings/db.lm2#L10518):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_NFC(input_str)
+  db.document\mongo_c_driver\utf8proc_NFC(input_str)
   ```
 
   **C implementation:** [utf8proc.c:812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-812)
@@ -3563,14 +3563,14 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\utf8proc_NFD`](../../docs/core_catalog/bindings/db.lm2#L10525)
+- [`db.document\utf8proc_NFD`](../../docs/core_catalog/bindings/db.lm2#L10525)
 
   NFD normalization (`UTF8PROC_DECOMPOSE`).
 
   **Call shape [`utf8proc_NFD`](../../docs/core_catalog/bindings/db.lm2#L10525):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_NFD(input_str)
+  db.document\mongo_c_driver\utf8proc_NFD(input_str)
   ```
 
   **C implementation:** [utf8proc.c:805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-805)
@@ -3583,14 +3583,14 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\utf8proc_NFKC`](../../docs/core_catalog/bindings/db.lm2#L10532)
+- [`db.document\utf8proc_NFKC`](../../docs/core_catalog/bindings/db.lm2#L10532)
 
   NFKC normalization (`UTF8PROC_COMPOSE` and `UTF8PROC_COMPAT`).
 
   **Call shape [`utf8proc_NFKC`](../../docs/core_catalog/bindings/db.lm2#L10532):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_NFKC(input_str)
+  db.document\mongo_c_driver\utf8proc_NFKC(input_str)
   ```
 
   **C implementation:** [utf8proc.c:826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-826)
@@ -3603,14 +3603,14 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\utf8proc_NFKC_Casefold`](../../docs/core_catalog/bindings/db.lm2#L10540)
+- [`db.document\utf8proc_NFKC_Casefold`](../../docs/core_catalog/bindings/db.lm2#L10540)
 
   NFKC_Casefold normalization (`UTF8PROC_COMPOSE` and `UTF8PROC_COMPAT` and `UTF8PROC_CASEFOLD` and `UTF8PROC_IGNORE`).
 
   **Call shape [`utf8proc_NFKC_Casefold`](../../docs/core_catalog/bindings/db.lm2#L10540):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_NFKC_Casefold(input_str)
+  db.document\mongo_c_driver\utf8proc_NFKC_Casefold(input_str)
   ```
 
   **C implementation:** [utf8proc.c:833](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-833)
@@ -3623,14 +3623,14 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\utf8proc_NFKD`](../../docs/core_catalog/bindings/db.lm2#L10547)
+- [`db.document\utf8proc_NFKD`](../../docs/core_catalog/bindings/db.lm2#L10547)
 
   NFKD normalization (`UTF8PROC_DECOMPOSE` and `UTF8PROC_COMPAT`).
 
   **Call shape [`utf8proc_NFKD`](../../docs/core_catalog/bindings/db.lm2#L10547):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_NFKD(input_str)
+  db.document\mongo_c_driver\utf8proc_NFKD(input_str)
   ```
 
   **C implementation:** [utf8proc.c:819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-819)
@@ -3643,14 +3643,14 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\utf8proc_category`](../../docs/core_catalog/bindings/db.lm2#L11681)
+- [`db.document\utf8proc_category`](../../docs/core_catalog/bindings/db.lm2#L11681)
 
   Return the Unicode category for the codepoint (one of the utf8proc_category_t constants.)
 
   **Call shape [`utf8proc_category`](../../docs/core_catalog/bindings/db.lm2#L11681):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_category(input_codepoint)
+  db.document\mongo_c_driver\utf8proc_category(input_codepoint)
   ```
 
   **C implementation:** [utf8proc.c:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-439)
@@ -3663,14 +3663,14 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\utf8proc_category_string`](../../docs/core_catalog/bindings/db.lm2#L11691)
+- [`db.document\utf8proc_category_string`](../../docs/core_catalog/bindings/db.lm2#L11691)
 
   Return the two-letter (nul-terminated) Unicode category string for the codepoint (e.g. `"Lu"` or `"Co"`).
 
   **Call shape [`utf8proc_category_string`](../../docs/core_catalog/bindings/db.lm2#L11691):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_category_string(input_codepoint)
+  db.document\mongo_c_driver\utf8proc_category_string(input_codepoint)
   ```
 
   **C implementation:** [utf8proc.c:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-443)
@@ -3683,14 +3683,14 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\utf8proc_charwidth`](../../docs/core_catalog/bindings/db.lm2#L11653)
+- [`db.document\utf8proc_charwidth`](../../docs/core_catalog/bindings/db.lm2#L11653)
 
   Given a codepoint, return a character width analogous to `wcwidth(codepoint)`, except that a width of 0 is returned for non-printable codepoints instead of -1 as in `wcwidth`.
 
   **Call shape [`utf8proc_charwidth`](../../docs/core_catalog/bindings/db.lm2#L11653):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_charwidth(input_codepoint)
+  db.document\mongo_c_driver\utf8proc_charwidth(input_codepoint)
   ```
 
   <details>
@@ -3715,14 +3715,14 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\utf8proc_charwidth_ambiguous`](../../docs/core_catalog/bindings/db.lm2#L11663)
+- [`db.document\utf8proc_charwidth_ambiguous`](../../docs/core_catalog/bindings/db.lm2#L11663)
 
   Given a codepoint, return whether it has East Asian width class A (Ambiguous)
 
   **Call shape [`utf8proc_charwidth_ambiguous`](../../docs/core_catalog/bindings/db.lm2#L11663):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_charwidth_ambiguous(input_codepoint)
+  db.document\mongo_c_driver\utf8proc_charwidth_ambiguous(input_codepoint)
   ```
 
   <a id="worked-capi_5ba8a95f36fa0c7f"></a>
@@ -3732,10 +3732,10 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   ```lm2
   ReadUtf8procCharwidthAmbiguous:
-      codepoint :db\document\mongo_c_driver\utf8proc_int32_t
-      return: db\document\mongo_c_driver\UTF8PROC_DLLEXPORT_utf8proc_bool
+      codepoint :db.document\mongo_c_driver\utf8proc_int32_t
+      return: db.document\mongo_c_driver\UTF8PROC_DLLEXPORT_utf8proc_bool
       run:
-          return: db\document\mongo_c_driver\utf8proc_charwidth_ambiguous(codepoint)
+          return: db.document\mongo_c_driver\utf8proc_charwidth_ambiguous(codepoint)
   ```
 
   Calling `run` yields a `UTF8PROC_DLLEXPORT_utf8proc_bool` value that another method of the same input type can receive.
@@ -3758,7 +3758,7 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\utf8proc_codepoint_valid`](../../docs/core_catalog/bindings/db.lm2#L11671)
+- [`db.document\utf8proc_codepoint_valid`](../../docs/core_catalog/bindings/db.lm2#L11671)
 
   Check if a codepoint is valid (regardless of whether it has been assigned a value by the current Unicode standard).
 
@@ -3767,7 +3767,7 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
   **Call shape [`utf8proc_codepoint_valid`](../../docs/core_catalog/bindings/db.lm2#L11671):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_codepoint_valid(input_codepoint)
+  db.document\mongo_c_driver\utf8proc_codepoint_valid(input_codepoint)
   ```
 
   **C implementation:** [utf8proc.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-173)
@@ -3780,14 +3780,14 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\utf8proc_decompose`](../../docs/core_catalog/bindings/db.lm2#L2166)
+- [`db.document\utf8proc_decompose`](../../docs/core_catalog/bindings/db.lm2#L2166)
 
   The same as utf8proc_decompose_char(), but acts on a whole UTF-8 string and orders the decomposed sequences correctly.
 
   **Call shape [`utf8proc_decompose`](../../docs/core_catalog/bindings/db.lm2#L2166):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_decompose(input_str input_strlen input_buffer input_bufsize input_options)
+  db.document\mongo_c_driver\utf8proc_decompose(input_str input_strlen input_buffer input_bufsize input_options)
   ```
 
   <details>
@@ -3818,7 +3818,7 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\utf8proc_decompose_char`](../../docs/core_catalog/bindings/db.lm2#L7952)
+- [`db.document\utf8proc_decompose_char`](../../docs/core_catalog/bindings/db.lm2#L7952)
 
   Decompose a codepoint into an array of codepoints.
 
@@ -3828,7 +3828,7 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
   **Call shape [`utf8proc_decompose_char`](../../docs/core_catalog/bindings/db.lm2#L7952):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_decompose_char(input_codepoint input_dst input_bufsize input_options input_last_boundclass)
+  db.document\mongo_c_driver\utf8proc_decompose_char(input_codepoint input_dst input_bufsize input_options input_last_boundclass)
   ```
 
   <details>
@@ -3850,14 +3850,14 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\utf8proc_decompose_custom`](../../docs/core_catalog/bindings/db.lm2#L2194)
+- [`db.document\utf8proc_decompose_custom`](../../docs/core_catalog/bindings/db.lm2#L2194)
 
   The same as utf8proc_decompose(), but also takes a `custom_func` mapping function that is called on each codepoint in `str` before any other transformations (along with a `custom_data` pointer that is passed through to `custom_func`). The `custom_func` argument is ignored if it is `NULL`. See also utf8proc_map_custom().
 
   **Call shape [`utf8proc_decompose_custom`](../../docs/core_catalog/bindings/db.lm2#L2194):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_decompose_custom(input_str input_strlen input_buffer input_bufsize input_options input_custom_func input_custom_data)
+  db.document\mongo_c_driver\utf8proc_decompose_custom(input_str input_strlen input_buffer input_bufsize input_options input_custom_func input_custom_data)
   ```
 
   **C implementation:** [utf8proc.c:547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-547)
@@ -3870,14 +3870,14 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\utf8proc_encode_char`](../../docs/core_catalog/bindings/db.lm2#L7966)
+- [`db.document\utf8proc_encode_char`](../../docs/core_catalog/bindings/db.lm2#L7966)
 
   Encodes the codepoint as an UTF-8 string in the byte array pointed to by `dst`. This array must be at least 4 bytes long.
 
   **Call shape [`utf8proc_encode_char`](../../docs/core_catalog/bindings/db.lm2#L7966):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_encode_char(input_codepoint input_dst)
+  db.document\mongo_c_driver\utf8proc_encode_char(input_codepoint input_dst)
   ```
 
   <details>
@@ -3900,14 +3900,14 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\utf8proc_errmsg`](../../docs/core_catalog/bindings/db.lm2#L11714)
+- [`db.document\utf8proc_errmsg`](../../docs/core_catalog/bindings/db.lm2#L11714)
 
   Returns an informative error string for the given utf8proc error code (e.g. the error codes returned by utf8proc_map()).
 
   **Call shape [`utf8proc_errmsg`](../../docs/core_catalog/bindings/db.lm2#L11714):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_errmsg(input_errcode)
+  db.document\mongo_c_driver\utf8proc_errmsg(input_errcode)
   ```
 
   **C implementation:** [utf8proc.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-107)
@@ -3920,7 +3920,7 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\utf8proc_get_property`](../../docs/core_catalog/bindings/db.lm2#L11702)
+- [`db.document\utf8proc_get_property`](../../docs/core_catalog/bindings/db.lm2#L11702)
 
   Look up the properties for a given codepoint.
 
@@ -3930,7 +3930,7 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
   **Call shape [`utf8proc_get_property`](../../docs/core_catalog/bindings/db.lm2#L11702):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_get_property(input_codepoint)
+  db.document\mongo_c_driver\utf8proc_get_property(input_codepoint)
   ```
 
   <details>
@@ -3951,14 +3951,14 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\utf8proc_grapheme_break`](../../docs/core_catalog/bindings/db.lm2#L11642)
+- [`db.document\utf8proc_grapheme_break`](../../docs/core_catalog/bindings/db.lm2#L11642)
 
   Same as utf8proc_grapheme_break_stateful(), except without support for the Unicode 9 additions to the algorithm. Supported for legacy reasons.
 
   **Call shape [`utf8proc_grapheme_break`](../../docs/core_catalog/bindings/db.lm2#L11642):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_grapheme_break(input_codepoint1 input_codepoint2)
+  db.document\mongo_c_driver\utf8proc_grapheme_break(input_codepoint1 input_codepoint2)
   ```
 
   **C implementation:** [utf8proc.c:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-358)
@@ -3971,14 +3971,14 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\utf8proc_grapheme_break_stateful`](../../docs/core_catalog/bindings/db.lm2#L7984)
+- [`db.document\utf8proc_grapheme_break_stateful`](../../docs/core_catalog/bindings/db.lm2#L7984)
 
   Given a pair of consecutive codepoints, return whether a grapheme break is permitted between them (as defined by the extended grapheme clusters in UAX#29).
 
   **Call shape [`utf8proc_grapheme_break_stateful`](../../docs/core_catalog/bindings/db.lm2#L7984):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_grapheme_break_stateful(input_codepoint1 input_codepoint2 input_state)
+  db.document\mongo_c_driver\utf8proc_grapheme_break_stateful(input_codepoint1 input_codepoint2 input_state)
   ```
 
   <details>
@@ -4000,14 +4000,14 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\utf8proc_islower`](../../docs/core_catalog/bindings/db.lm2#L11597)
+- [`db.document\utf8proc_islower`](../../docs/core_catalog/bindings/db.lm2#L11597)
 
   Given a codepoint `c`, return `1` if the codepoint corresponds to a lower-case character and `0` otherwise.
 
   **Call shape [`utf8proc_islower`](../../docs/core_catalog/bindings/db.lm2#L11597):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_islower(input_c)
+  db.document\mongo_c_driver\utf8proc_islower(input_c)
   ```
 
   **C implementation:** [utf8proc.c:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-417)
@@ -4020,14 +4020,14 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\utf8proc_isupper`](../../docs/core_catalog/bindings/db.lm2#L11603)
+- [`db.document\utf8proc_isupper`](../../docs/core_catalog/bindings/db.lm2#L11603)
 
   Given a codepoint `c`, return `1` if the codepoint corresponds to an upper-case character and `0` otherwise.
 
   **Call shape [`utf8proc_isupper`](../../docs/core_catalog/bindings/db.lm2#L11603):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_isupper(input_c)
+  db.document\mongo_c_driver\utf8proc_isupper(input_c)
   ```
 
   **C implementation:** [utf8proc.c:423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-423)
@@ -4040,14 +4040,14 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\utf8proc_iterate`](../../docs/core_catalog/bindings/db.lm2#L2211)
+- [`db.document\utf8proc_iterate`](../../docs/core_catalog/bindings/db.lm2#L2211)
 
   Reads a single codepoint from the UTF-8 sequence being pointed to by `str`. The maximum number of bytes read is `strlen`, unless `strlen` is negative (in which case up to 4 bytes are read).
 
   **Call shape [`utf8proc_iterate`](../../docs/core_catalog/bindings/db.lm2#L2211):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_iterate(input_str input_strlen input_codepoint_ref)
+  db.document\mongo_c_driver\utf8proc_iterate(input_str input_strlen input_codepoint_ref)
   ```
 
   <details>
@@ -4070,14 +4070,14 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\utf8proc_map`](../../docs/core_catalog/bindings/db.lm2#L2144)
+- [`db.document\utf8proc_map`](../../docs/core_catalog/bindings/db.lm2#L2144)
 
   Maps the given UTF-8 string pointed to by `str` to a new UTF-8 string, allocated dynamically by `malloc` and returned via `dstptr`.
 
   **Call shape [`utf8proc_map`](../../docs/core_catalog/bindings/db.lm2#L2144):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_map(input_str input_strlen input_dstptr input_options)
+  db.document\mongo_c_driver\utf8proc_map(input_str input_strlen input_dstptr input_options)
   ```
 
   <details>
@@ -4114,14 +4114,14 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\utf8proc_map_custom`](../../docs/core_catalog/bindings/db.lm2#L2124)
+- [`db.document\utf8proc_map_custom`](../../docs/core_catalog/bindings/db.lm2#L2124)
 
   Like utf8proc_map(), but also takes a `custom_func` mapping function that is called on each codepoint in `str` before any other transformations (along with a `custom_data` pointer that is passed through to `custom_func`). The `custom_func` argument is ignored if it is `NULL`.
 
   **Call shape [`utf8proc_map_custom`](../../docs/core_catalog/bindings/db.lm2#L2124):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_map_custom(input_str input_strlen input_dstptr input_options input_custom_func input_custom_data)
+  db.document\mongo_c_driver\utf8proc_map_custom(input_str input_strlen input_dstptr input_options input_custom_func input_custom_data)
   ```
 
   **C implementation:** [utf8proc.c:775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-775)
@@ -4134,7 +4134,7 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\utf8proc_normalize_utf32`](../../docs/core_catalog/bindings/db.lm2#L7904)
+- [`db.document\utf8proc_normalize_utf32`](../../docs/core_catalog/bindings/db.lm2#L7904)
 
   Normalizes the sequence of `length` codepoints pointed to by `buffer` in-place (i.e., the result is also stored in `buffer`).
 
@@ -4144,7 +4144,7 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
   **Call shape [`utf8proc_normalize_utf32`](../../docs/core_catalog/bindings/db.lm2#L7904):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_normalize_utf32(input_buffer input_length input_options)
+  db.document\mongo_c_driver\utf8proc_normalize_utf32(input_buffer input_length input_options)
   ```
 
   <details>
@@ -4165,7 +4165,7 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\utf8proc_reencode`](../../docs/core_catalog/bindings/db.lm2#L7920)
+- [`db.document\utf8proc_reencode`](../../docs/core_catalog/bindings/db.lm2#L7920)
 
   Reencodes the sequence of `length` codepoints pointed to by `buffer` UTF-8 data in-place (i.e., the result is also stored in `buffer`). Can optionally normalize the UTF-32 sequence prior to UTF-8 conversion.
 
@@ -4176,7 +4176,7 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
   **Call shape [`utf8proc_reencode`](../../docs/core_catalog/bindings/db.lm2#L7920):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_reencode(input_buffer input_length input_options)
+  db.document\mongo_c_driver\utf8proc_reencode(input_buffer input_length input_options)
   ```
 
   <details>
@@ -4199,14 +4199,14 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\utf8proc_tolower`](../../docs/core_catalog/bindings/db.lm2#L11614)
+- [`db.document\utf8proc_tolower`](../../docs/core_catalog/bindings/db.lm2#L11614)
 
   Given a codepoint `c`, return the codepoint of the corresponding lower-case character, if any; otherwise (if there is no lower-case variant, or if `c` is not a valid codepoint) return `c`.
 
   **Call shape [`utf8proc_tolower`](../../docs/core_catalog/bindings/db.lm2#L11614):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_tolower(input_c)
+  db.document\mongo_c_driver\utf8proc_tolower(input_c)
   ```
 
   **C implementation:** [utf8proc.c:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-399)
@@ -4219,14 +4219,14 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\utf8proc_totitle`](../../docs/core_catalog/bindings/db.lm2#L11621)
+- [`db.document\utf8proc_totitle`](../../docs/core_catalog/bindings/db.lm2#L11621)
 
   Given a codepoint `c`, return the codepoint of the corresponding title-case character, if any; otherwise (if there is no title-case variant, or if `c` is not a valid codepoint) return `c`.
 
   **Call shape [`utf8proc_totitle`](../../docs/core_catalog/bindings/db.lm2#L11621):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_totitle(input_c)
+  db.document\mongo_c_driver\utf8proc_totitle(input_c)
   ```
 
   **C implementation:** [utf8proc.c:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-411)
@@ -4239,14 +4239,14 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\utf8proc_toupper`](../../docs/core_catalog/bindings/db.lm2#L11628)
+- [`db.document\utf8proc_toupper`](../../docs/core_catalog/bindings/db.lm2#L11628)
 
   Given a codepoint `c`, return the codepoint of the corresponding upper-case character, if any; otherwise (if there is no upper-case variant, or if `c` is not a valid codepoint) return `c`.
 
   **Call shape [`utf8proc_toupper`](../../docs/core_catalog/bindings/db.lm2#L11628):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_toupper(input_c)
+  db.document\mongo_c_driver\utf8proc_toupper(input_c)
   ```
 
   **C implementation:** [utf8proc.c:405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-405)
@@ -4259,14 +4259,14 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\utf8proc_unicode_version`](../../docs/core_catalog/bindings/db.lm2#L8115)
+- [`db.document\utf8proc_unicode_version`](../../docs/core_catalog/bindings/db.lm2#L8115)
 
   Returns the utf8proc supported Unicode version as a string MAJOR.MINOR.PATCH.
 
   **Call shape [`utf8proc_unicode_version`](../../docs/core_catalog/bindings/db.lm2#L8115):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_unicode_version()
+  db.document\mongo_c_driver\utf8proc_unicode_version()
   ```
 
   **C implementation:** [utf8proc.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-103)
@@ -4279,14 +4279,14 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\utf8proc_version`](../../docs/core_catalog/bindings/db.lm2#L8122)
+- [`db.document\utf8proc_version`](../../docs/core_catalog/bindings/db.lm2#L8122)
 
   Returns the utf8proc API version as a string MAJOR.MINOR.PATCH (http://semver.org format), possibly with a "-dev" suffix for development versions.
 
   **Call shape [`utf8proc_version`](../../docs/core_catalog/bindings/db.lm2#L8122):**
 
   ```lm2
-  db\document\mongo_c_driver\utf8proc_version()
+  db.document\mongo_c_driver\utf8proc_version()
   ```
 
   <details>
@@ -4317,14 +4317,14 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
 | --- | --- |
 | `opt`, `buf`, `num`, `source`, `copy`, `required_major`, `required_minor`, `required_micro` | An optional object and copied value, random-data buffer or version triple to check. usec specifies a microsecond interval. |
 
-- [`db\document\mongoc_check_version`](../../docs/core_catalog/bindings/db.lm2#L1293)
+- [`db.document\mongoc_check_version`](../../docs/core_catalog/bindings/db.lm2#L1293)
 
   mongoc_check_version:
 
   **Call shape [`mongoc_check_version`](../../docs/core_catalog/bindings/db.lm2#L1293):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_check_version(input_required_major input_required_minor input_required_micro)
+  db.document\mongo_c_driver\mongoc_check_version(input_required_major input_required_minor input_required_micro)
   ```
 
   <details>
@@ -4345,7 +4345,7 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_cleanup`](../../docs/core_catalog/bindings/db.lm2#L8366)
+- [`db.document\mongoc_cleanup`](../../docs/core_catalog/bindings/db.lm2#L8366)
 
   **Upstream usage excerpt:**
 
@@ -4366,7 +4366,7 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
   **Call shape [`mongoc_cleanup`](../../docs/core_catalog/bindings/db.lm2#L8366):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_cleanup()
+  db.document\mongo_c_driver\mongoc_cleanup()
   ```
 
   **C implementation:** [mongoc-init.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-init.c&lang=en#line-205)
@@ -4379,7 +4379,7 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_get_major_version`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_708b6ea3ca496f2e)
+- [`db.document\mongoc_get_major_version`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_708b6ea3ca496f2e)
 
   mongoc_get_major_version:
 
@@ -4402,14 +4402,14 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_get_micro_version`](../../docs/core_catalog/bindings/db.lm2#L8095)
+- [`db.document\mongoc_get_micro_version`](../../docs/core_catalog/bindings/db.lm2#L8095)
 
   mongoc_get_micro_version:
 
   **Call shape [`mongoc_get_micro_version`](../../docs/core_catalog/bindings/db.lm2#L8095):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_get_micro_version()
+  db.document\mongo_c_driver\mongoc_get_micro_version()
   ```
 
   <details>
@@ -4429,14 +4429,14 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_get_minor_version`](../../docs/core_catalog/bindings/db.lm2#L8101)
+- [`db.document\mongoc_get_minor_version`](../../docs/core_catalog/bindings/db.lm2#L8101)
 
   mongoc_get_minor_version:
 
   **Call shape [`mongoc_get_minor_version`](../../docs/core_catalog/bindings/db.lm2#L8101):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_get_minor_version()
+  db.document\mongo_c_driver\mongoc_get_minor_version()
   ```
 
   <details>
@@ -4456,14 +4456,14 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_get_version`](../../docs/core_catalog/bindings/db.lm2#L8086)
+- [`db.document\mongoc_get_version`](../../docs/core_catalog/bindings/db.lm2#L8086)
 
   mongoc_get_version:
 
   **Call shape [`mongoc_get_version`](../../docs/core_catalog/bindings/db.lm2#L8086):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_get_version()
+  db.document\mongo_c_driver\mongoc_get_version()
   ```
 
   <a id="worked-capi_3413b52c6eb58a36"></a>
@@ -4472,7 +4472,7 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
   Save the address returned by `mongoc_get_version` and check it before accessing the data.
 
   ```lm2
-  const: address :@char db\document\mongo_c_driver\mongoc_get_version()
+  const: address :@char db.document\mongo_c_driver\mongoc_get_version()
   hasAddress :int (address != 0)
   ```
 
@@ -4495,7 +4495,7 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_init`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5efa5b1f4dc30017)
+- [`db.document\mongoc_init`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5efa5b1f4dc30017)
 
   **Call form `mongoc_init`:** the extracted source declaration is unresolved
 
@@ -4529,12 +4529,12 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_optional_copy`](../../docs/core_catalog/bindings/db.lm2#L1920)
+- [`db.document\mongoc_optional_copy`](../../docs/core_catalog/bindings/db.lm2#L1920)
 
   **Call shape [`mongoc_optional_copy`](../../docs/core_catalog/bindings/db.lm2#L1920):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_optional_copy(input_source input_copy)
+  db.document\mongo_c_driver\mongoc_optional_copy(input_source input_copy)
   ```
 
   **C implementation:** [mongoc-optional.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-optional.c&lang=en#line-49)
@@ -4547,12 +4547,12 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_optional_init`](../../docs/core_catalog/bindings/db.lm2#L11271)
+- [`db.document\mongoc_optional_init`](../../docs/core_catalog/bindings/db.lm2#L11271)
 
   **Call shape [`mongoc_optional_init`](../../docs/core_catalog/bindings/db.lm2#L11271):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_optional_init(input_opt)
+  db.document\mongo_c_driver\mongoc_optional_init(input_opt)
   ```
 
   **C implementation:** [mongoc-optional.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-optional.c&lang=en#line-20)
@@ -4565,12 +4565,12 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_optional_is_set`](../../docs/core_catalog/bindings/db.lm2#L9868)
+- [`db.document\mongoc_optional_is_set`](../../docs/core_catalog/bindings/db.lm2#L9868)
 
   **Call shape [`mongoc_optional_is_set`](../../docs/core_catalog/bindings/db.lm2#L9868):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_optional_is_set(input_opt)
+  db.document\mongo_c_driver\mongoc_optional_is_set(input_opt)
   ```
 
   **C implementation:** [mongoc-optional.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-optional.c&lang=en#line-27)
@@ -4583,12 +4583,12 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_rand_add`](../../docs/core_catalog/bindings/db.lm2#L1414)
+- [`db.document\mongoc_rand_add`](../../docs/core_catalog/bindings/db.lm2#L1414)
 
   **Call shape [`mongoc_rand_add`](../../docs/core_catalog/bindings/db.lm2#L1414):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_rand_add(input_buf input_num input_entropy)
+  db.document\mongo_c_driver\mongoc_rand_add(input_buf input_num input_entropy)
   ```
 
   **C implementation — source variants:** [mongoc-rand-cng.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-rand-cng.c&lang=en#line-67) · [mongoc-rand-common-crypto.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-rand-common-crypto.c&lang=en#line-43) · [mongoc-rand-openssl.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-rand-openssl.c&lang=en#line-54)
@@ -4601,7 +4601,7 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_rand_seed`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_cc410caa12d965e2)
+- [`db.document\mongoc_rand_seed`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_cc410caa12d965e2)
 
   **Call form `mongoc_rand_seed`:** the extracted source declaration is unresolved
 
@@ -4615,12 +4615,12 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
 
   [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
-- [`db\document\mongoc_usleep_default_impl`](../../docs/core_catalog/bindings/db.lm2#L1441)
+- [`db.document\mongoc_usleep_default_impl`](../../docs/core_catalog/bindings/db.lm2#L1441)
 
   **Call shape [`mongoc_usleep_default_impl`](../../docs/core_catalog/bindings/db.lm2#L1441):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_usleep_default_impl(input_usec input_user_data)
+  db.document\mongo_c_driver\mongoc_usleep_default_impl(input_usec input_user_data)
   ```
 
   **C implementation:** [mongoc-util.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-util.c&lang=en#line-120)

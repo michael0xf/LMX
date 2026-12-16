@@ -12,19 +12,19 @@ Result хранит один из двух исходов: успешное зн
 
 | Метод | Форма | Действие |
 | --- | --- | --- |
-| `result\bind` (Result) | `bind(input, next)` | Продолжить вычисление с успешным значением Result; сохранить имеющийся отказ. |
-| `result\err` | `err(reason)` | Создать Result с типизированной причиной отказа. |
-| `result\ok` | `ok(value)` | Создать успешный Result с типизированным значением. |
+| `result.bind` (Result) | `bind(input, next)` | Продолжить вычисление с успешным значением Result; сохранить имеющийся отказ. |
+| `result.err` | `err(reason)` | Создать Result с типизированной причиной отказа. |
+| `result.ok` | `ok(value)` | Создать успешный Result с типизированным значением. |
 
 ### Обработка значений и полей
 
 | Метод | Форма | Действие |
 | --- | --- | --- |
-| `result\attempt` | `attempt(operation, args)` | Представить успешный вызов как ok, а объявленный отказ — как err с исходными данными отказа. По умолчанию: `args` — `()`. |
-| `result\foldResult` | `foldResult(input, onError, onSuccess)` | Выполнить ветвь успеха или отказа с соответствующим значением. |
-| `result\mapErr` | `mapErr(input, transform)` | Преобразовать причину отказа в новый Result. |
-| `result\mapResult` | `mapResult(input, transform)` | Преобразовать успешное значение в новый Result. |
-| `result\orElseResult` | `orElseResult(input, fallback)` | Обработать отказ методом, возвращающим Result. |
+| `result.attempt` | `attempt(operation, args)` | Представить успешный вызов как ok, а объявленный отказ — как err с исходными данными отказа. По умолчанию: `args` — `()`. |
+| `result.foldResult` | `foldResult(input, onError, onSuccess)` | Выполнить ветвь успеха или отказа с соответствующим значением. |
+| `result.mapErr` | `mapErr(input, transform)` | Преобразовать причину отказа в новый Result. |
+| `result.mapResult` | `mapResult(input, transform)` | Преобразовать успешное значение в новый Result. |
+| `result.orElseResult` | `orElseResult(input, fallback)` | Обработать отказ методом, возвращающим Result. |
 
 [Полные контракты методов](../../docs/core_catalog/core/inventory.lmx)
 

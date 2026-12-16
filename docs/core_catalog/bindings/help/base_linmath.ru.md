@@ -9,10 +9,10 @@
 
 ```lm2
 RoundTrip:
-    const: displacement :math\linear\linmath\vec2
+    const: displacement :math.linear\linmath\vec2
     return: float
     run:
-        distance :float math\linear\linmath\vec2_len(displacement)
+        distance :float math.linear\linmath\vec2_len(displacement)
         return: distance * 2.0
 ```
 
@@ -60,10 +60,10 @@ static inline void mat4x4_add ( mat4x4 M , mat4x4 const a , mat4x4 const b )
 **Форма вызова [`mat4x4_add`](../math.lm2#L33277):**
 
 ```lm2
-math\linear\linmath\mat4x4_add(input_M input_a input_b)
+math.linear\linmath\mat4x4_add(input_M input_a input_b)
 ```
 
-**Реализация в заголовке:** [linmath.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-140) · [Адаптер LMX: math.lm2:33270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33270)
+**Реализация в заголовке:** [linmath.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-140) · [LMX adapter: math.lm2:33270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33270)
 
 Источник: [linmath.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-140) · [LMX adapter: math.lm2:33270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33270)
 
@@ -92,10 +92,10 @@ static inline void mat4x4_arcball ( mat4x4 R , mat4x4 const M , vec2 const _a , 
 **Форма вызова [`mat4x4_arcball`](../math.lm2#L33320):**
 
 ```lm2
-math\linear\linmath\mat4x4_arcball(input_R input_M input__a input__b input_s)
+math.linear\linmath\mat4x4_arcball(input_R input_M input__a input__b input_s)
 ```
 
-**Реализация в заголовке:** [linmath.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-576) · [Адаптер LMX: math.lm2:33309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33309)
+**Реализация в заголовке:** [linmath.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-576) · [LMX adapter: math.lm2:33309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33309)
 
 Источник: [linmath.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-576) · [LMX adapter: math.lm2:33309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33309)
 
@@ -122,10 +122,10 @@ static inline void mat4x4_col ( vec4 r , mat4x4 const M , int i )
 **Форма вызова [`mat4x4_col`](../math.lm2#L33581):**
 
 ```lm2
-math\linear\linmath\mat4x4_col(input_r input_M input_i)
+math.linear\linmath\mat4x4_col(input_r input_M input_i)
 ```
 
-**Реализация в заголовке:** [linmath.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-125) · [Адаптер LMX: math.lm2:33573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33573)
+**Реализация в заголовке:** [linmath.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-125) · [LMX adapter: math.lm2:33573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33573)
 
 Источник: [linmath.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-125) · [LMX adapter: math.lm2:33573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33573)
 
@@ -151,10 +151,10 @@ static inline void mat4x4_dup ( mat4x4 M , mat4x4 const N )
 **Форма вызова [`mat4x4_dup`](../math.lm2#L33169):**
 
 ```lm2
-math\linear\linmath\mat4x4_dup(input_M input_N)
+math.linear\linmath\mat4x4_dup(input_M input_N)
 ```
 
-**Реализация в заголовке:** [linmath.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-113) · [Адаптер LMX: math.lm2:33163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33163)
+**Реализация в заголовке:** [linmath.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-113) · [LMX adapter: math.lm2:33163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33163)
 
 Источник: [linmath.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-113) · [LMX adapter: math.lm2:33163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33163)
 
@@ -180,10 +180,10 @@ static inline void mat4x4_from_quat ( mat4x4 M , quat const q )
 **Форма вызова [`mat4x4_from_quat`](../math.lm2#L33331):**
 
 ```lm2
-math\linear\linmath\mat4x4_from_quat(input_M input_q)
+math.linear\linmath\mat4x4_from_quat(input_M input_q)
 ```
 
-**Реализация в заголовке:** [linmath.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-502) · [Адаптер LMX: math.lm2:33325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33325)
+**Реализация в заголовке:** [linmath.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-502) · [LMX adapter: math.lm2:33325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33325)
 
 Источник: [linmath.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-502) · [LMX adapter: math.lm2:33325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33325)
 
@@ -210,10 +210,10 @@ static inline void mat4x4_from_vec3_mul_outer ( mat4x4 M , vec3 const a , vec3 c
 **Форма вызова [`mat4x4_from_vec3_mul_outer`](../math.lm2#L33343):**
 
 ```lm2
-math\linear\linmath\mat4x4_from_vec3_mul_outer(input_M input_a input_b)
+math.linear\linmath\mat4x4_from_vec3_mul_outer(input_M input_a input_b)
 ```
 
-**Реализация в заголовке:** [linmath.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-202) · [Адаптер LMX: math.lm2:33336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33336)
+**Реализация в заголовке:** [linmath.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-202) · [LMX adapter: math.lm2:33336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33336)
 
 Источник: [linmath.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-202) · [LMX adapter: math.lm2:33336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33336)
 
@@ -244,10 +244,10 @@ static inline void mat4x4_frustum ( mat4x4 M , float l , float r , float b , flo
 **Форма вызова [`mat4x4_frustum`](../math.lm2#L33147):**
 
 ```lm2
-math\linear\linmath\mat4x4_frustum(input_M input_l input_r input_b input_t input_n input_f)
+math.linear\linmath\mat4x4_frustum(input_M input_l input_r input_b input_t input_n input_f)
 ```
 
-**Реализация в заголовке:** [linmath.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-342) · [Адаптер LMX: math.lm2:33136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33136)
+**Реализация в заголовке:** [linmath.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-342) · [LMX adapter: math.lm2:33136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33136)
 
 Источник: [linmath.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-342) · [LMX adapter: math.lm2:33136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33136)
 
@@ -272,10 +272,10 @@ static inline void mat4x4_identity ( mat4x4 M )
 **Форма вызова [`mat4x4_identity`](../math.lm2#L33091):**
 
 ```lm2
-math\linear\linmath\mat4x4_identity(input_M)
+math.linear\linmath\mat4x4_identity(input_M)
 ```
 
-**Реализация в заголовке:** [linmath.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-106) · [Адаптер LMX: math.lm2:33087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33087)
+**Реализация в заголовке:** [linmath.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-106) · [LMX adapter: math.lm2:33087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33087)
 
 Источник: [linmath.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-106) · [LMX adapter: math.lm2:33087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33087)
 
@@ -301,10 +301,10 @@ static inline void mat4x4_invert ( mat4x4 T , mat4x4 const M )
 **Форма вызова [`mat4x4_invert`](../math.lm2#L33195):**
 
 ```lm2
-math\linear\linmath\mat4x4_invert(input_T input_M)
+math.linear\linmath\mat4x4_invert(input_T input_M)
 ```
 
-**Реализация в заголовке:** [linmath.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-278) · [Адаптер LMX: math.lm2:33189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33189)
+**Реализация в заголовке:** [linmath.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-278) · [LMX adapter: math.lm2:33189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33189)
 
 Источник: [linmath.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-278) · [LMX adapter: math.lm2:33189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33189)
 
@@ -322,22 +322,22 @@ include: "../bindings/math.lm2"
 LinmathTransformRoundtrip:
     return: int
     run:
-        math\linear\linmath\mat4x4: transform inverse
-        math\linear\linmath\vec4:
+        math.linear\linmath\mat4x4: transform inverse
+        math.linear\linmath\vec4:
             local := [1.0, 2.0, 3.0, 1.0]
             world := [0.0, 0.0, 0.0, 0.0]
             restored := [0.0, 0.0, 0.0, 0.0]
-        math\linear\mat4x4_translate(transform, 10.0, -2.0, 5.0)
-        math\linear\mat4x4_mul_vec4(world transform local)
-        math\linear\mat4x4_invert(inverse transform)
-        math\linear\mat4x4_mul_vec4(restored inverse world)
+        math.linear\mat4x4_translate(transform, 10.0, -2.0, 5.0)
+        math.linear\mat4x4_mul_vec4(world transform local)
+        math.linear\mat4x4_invert(inverse transform)
+        math.linear\mat4x4_mul_vec4(restored inverse world)
         Standard\assert(world[0] = 11.0)
         Standard\assert(world[1] = 0.0)
         Standard\assert(world[2] = 8.0)
         Standard\assert(world[3] = 1.0)
         i :int 0
         while: i < 4
-            Standard\assert(math\fabs(restored[i] - local[i]) < 1e-6)
+            Standard\assert(math.fabs(restored[i] - local[i]) < 1e-6)
             i := i + 1
         Standard\puts("world = (11, 0, 8); local point restored")
         return: 0
@@ -369,10 +369,10 @@ static inline void mat4x4_look_at ( mat4x4 m , vec3 const eye , vec3 const cente
 **Форма вызова [`mat4x4_look_at`](../math.lm2#L33356):**
 
 ```lm2
-math\linear\linmath\mat4x4_look_at(input_m input_eye input_center input_up)
+math.linear\linmath\mat4x4_look_at(input_m input_eye input_center input_up)
 ```
 
-**Реализация в заголовке:** [linmath.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-400) · [Адаптер LMX: math.lm2:33348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33348)
+**Реализация в заголовке:** [linmath.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-400) · [LMX adapter: math.lm2:33348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33348)
 
 Источник: [linmath.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-400) · [LMX adapter: math.lm2:33348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33348)
 
@@ -399,10 +399,10 @@ static inline void mat4x4_mul ( mat4x4 M , mat4x4 const a , mat4x4 const b )
 **Форма вызова [`mat4x4_mul`](../math.lm2#L33284):**
 
 ```lm2
-math\linear\linmath\mat4x4_mul(input_M input_a input_b)
+math.linear\linmath\mat4x4_mul(input_M input_a input_b)
 ```
 
-**Реализация в заголовке:** [linmath.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-165) · [Адаптер LMX: math.lm2:33270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33270)
+**Реализация в заголовке:** [linmath.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-165) · [LMX adapter: math.lm2:33270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33270)
 
 Источник: [linmath.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-165) · [LMX adapter: math.lm2:33270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33270)
 
@@ -429,10 +429,10 @@ static inline void mat4x4_mul_vec4 ( vec4 r , mat4x4 const M , vec4 const v )
 **Форма вызова [`mat4x4_mul_vec4`](../math.lm2#L33601):**
 
 ```lm2
-math\linear\linmath\mat4x4_mul_vec4(input_r input_M input_v)
+math.linear\linmath\mat4x4_mul_vec4(input_r input_M input_v)
 ```
 
-**Реализация в заголовке:** [linmath.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-176) · [Адаптер LMX: math.lm2:33593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33593)
+**Реализация в заголовке:** [linmath.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-176) · [LMX adapter: math.lm2:33593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33593)
 
 Источник: [linmath.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-176) · [LMX adapter: math.lm2:33593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33593)
 
@@ -463,10 +463,10 @@ static inline void mat4x4_ortho ( mat4x4 M , float l , float r , float b , float
 **Форма вызова [`mat4x4_ortho`](../math.lm2#L33158):**
 
 ```lm2
-math\linear\linmath\mat4x4_ortho(input_M input_l input_r input_b input_t input_n input_f)
+math.linear\linmath\mat4x4_ortho(input_M input_l input_r input_b input_t input_n input_f)
 ```
 
-**Реализация в заголовке:** [linmath.h:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-358) · [Адаптер LMX: math.lm2:33136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33136)
+**Реализация в заголовке:** [linmath.h:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-358) · [LMX adapter: math.lm2:33136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33136)
 
 Источник: [linmath.h:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-358) · [LMX adapter: math.lm2:33136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33136)
 
@@ -492,10 +492,10 @@ static inline void mat4x4_orthonormalize ( mat4x4 R , mat4x4 const M )
 **Форма вызова [`mat4x4_orthonormalize`](../math.lm2#L33185):**
 
 ```lm2
-math\linear\linmath\mat4x4_orthonormalize(input_R input_M)
+math.linear\linmath\mat4x4_orthonormalize(input_R input_M)
 ```
 
-**Реализация в заголовке:** [linmath.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-319) · [Адаптер LMX: math.lm2:33179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33179)
+**Реализация в заголовке:** [linmath.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-319) · [LMX adapter: math.lm2:33179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33179)
 
 Источник: [linmath.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-319) · [LMX adapter: math.lm2:33179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33179)
 
@@ -524,10 +524,10 @@ static inline void mat4x4_perspective ( mat4x4 m , float y_fov , float aspect , 
 **Форма вызова [`mat4x4_perspective`](../math.lm2#L33131):**
 
 ```lm2
-math\linear\linmath\mat4x4_perspective(input_m input_y_fov input_aspect input_n input_f)
+math.linear\linmath\mat4x4_perspective(input_m input_y_fov input_aspect input_n input_f)
 ```
 
-**Реализация в заголовке:** [linmath.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-374) · [Адаптер LMX: math.lm2:33121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33121)
+**Реализация в заголовке:** [linmath.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-374) · [LMX adapter: math.lm2:33121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33121)
 
 Источник: [linmath.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-374) · [LMX adapter: math.lm2:33121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33121)
 
@@ -557,10 +557,10 @@ static inline void mat4x4_rotate ( mat4x4 R , mat4x4 const M , float x , float y
 **Форма вызова [`mat4x4_rotate`](../math.lm2#L33265):**
 
 ```lm2
-math\linear\linmath\mat4x4_rotate(input_R input_M input_x input_y input_z input_angle)
+math.linear\linmath\mat4x4_rotate(input_R input_M input_x input_y input_z input_angle)
 ```
 
-**Реализация в заголовке:** [linmath.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-208) · [Адаптер LMX: math.lm2:33254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33254)
+**Реализация в заголовке:** [linmath.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-208) · [LMX adapter: math.lm2:33254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33254)
 
 Источник: [linmath.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-208) · [LMX adapter: math.lm2:33254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33254)
 
@@ -587,10 +587,10 @@ static inline void mat4x4_rotate_X ( mat4x4 Q , mat4x4 const M , float angle )
 **Форма вызова [`mat4x4_rotate_X`](../math.lm2#L33220):**
 
 ```lm2
-math\linear\linmath\mat4x4_rotate_X(input_Q input_M input_angle)
+math.linear\linmath\mat4x4_rotate_X(input_Q input_M input_angle)
 ```
 
-**Реализация в заголовке:** [linmath.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-242) · [Адаптер LMX: math.lm2:33212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33212)
+**Реализация в заголовке:** [linmath.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-242) · [LMX adapter: math.lm2:33212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33212)
 
 Источник: [linmath.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-242) · [LMX adapter: math.lm2:33212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33212)
 
@@ -617,10 +617,10 @@ static inline void mat4x4_rotate_Y ( mat4x4 Q , mat4x4 const M , float angle )
 **Форма вызова [`mat4x4_rotate_Y`](../math.lm2#L33227):**
 
 ```lm2
-math\linear\linmath\mat4x4_rotate_Y(input_Q input_M input_angle)
+math.linear\linmath\mat4x4_rotate_Y(input_Q input_M input_angle)
 ```
 
-**Реализация в заголовке:** [linmath.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-254) · [Адаптер LMX: math.lm2:33212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33212)
+**Реализация в заголовке:** [linmath.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-254) · [LMX adapter: math.lm2:33212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33212)
 
 Источник: [linmath.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-254) · [LMX adapter: math.lm2:33212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33212)
 
@@ -647,10 +647,10 @@ static inline void mat4x4_rotate_Z ( mat4x4 Q , mat4x4 const M , float angle )
 **Форма вызова [`mat4x4_rotate_Z`](../math.lm2#L33234):**
 
 ```lm2
-math\linear\linmath\mat4x4_rotate_Z(input_Q input_M input_angle)
+math.linear\linmath\mat4x4_rotate_Z(input_Q input_M input_angle)
 ```
 
-**Реализация в заголовке:** [linmath.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-266) · [Адаптер LMX: math.lm2:33212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33212)
+**Реализация в заголовке:** [linmath.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-266) · [LMX adapter: math.lm2:33212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33212)
 
 Источник: [linmath.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-266) · [LMX adapter: math.lm2:33212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33212)
 
@@ -677,10 +677,10 @@ static inline void mat4x4_row ( vec4 r , mat4x4 const M , int i )
 **Форма вызова [`mat4x4_row`](../math.lm2#L33588):**
 
 ```lm2
-math\linear\linmath\mat4x4_row(input_r input_M input_i)
+math.linear\linmath\mat4x4_row(input_r input_M input_i)
 ```
 
-**Реализация в заголовке:** [linmath.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-119) · [Адаптер LMX: math.lm2:33573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33573)
+**Реализация в заголовке:** [linmath.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-119) · [LMX adapter: math.lm2:33573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33573)
 
 Источник: [linmath.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-119) · [LMX adapter: math.lm2:33573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33573)
 
@@ -707,10 +707,10 @@ static inline void mat4x4_scale ( mat4x4 M , mat4x4 const a , float k )
 **Форма вызова [`mat4x4_scale`](../math.lm2#L33208):**
 
 ```lm2
-math\linear\linmath\mat4x4_scale(input_M input_a input_k)
+math.linear\linmath\mat4x4_scale(input_M input_a input_k)
 ```
 
-**Реализация в заголовке:** [linmath.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-152) · [Адаптер LMX: math.lm2:33200](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33200)
+**Реализация в заголовке:** [linmath.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-152) · [LMX adapter: math.lm2:33200](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33200)
 
 Источник: [linmath.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-152) · [LMX adapter: math.lm2:33200](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33200)
 
@@ -739,10 +739,10 @@ static inline void mat4x4_scale_aniso ( mat4x4 M , mat4x4 const a , float x , fl
 **Форма вызова [`mat4x4_scale_aniso`](../math.lm2#L33249):**
 
 ```lm2
-math\linear\linmath\mat4x4_scale_aniso(input_M input_a input_x input_y input_z)
+math.linear\linmath\mat4x4_scale_aniso(input_M input_a input_x input_y input_z)
 ```
 
-**Реализация в заголовке:** [linmath.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-158) · [Адаптер LMX: math.lm2:33239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33239)
+**Реализация в заголовке:** [linmath.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-158) · [LMX adapter: math.lm2:33239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33239)
 
 Источник: [linmath.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-158) · [LMX adapter: math.lm2:33239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33239)
 
@@ -769,10 +769,10 @@ static inline void mat4x4_sub ( mat4x4 M , mat4x4 const a , mat4x4 const b )
 **Форма вызова [`mat4x4_sub`](../math.lm2#L33291):**
 
 ```lm2
-math\linear\linmath\mat4x4_sub(input_M input_a input_b)
+math.linear\linmath\mat4x4_sub(input_M input_a input_b)
 ```
 
-**Реализация в заголовке:** [linmath.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-146) · [Адаптер LMX: math.lm2:33270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33270)
+**Реализация в заголовке:** [linmath.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-146) · [LMX adapter: math.lm2:33270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33270)
 
 Источник: [linmath.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-146) · [LMX adapter: math.lm2:33270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33270)
 
@@ -800,10 +800,10 @@ static inline void mat4x4_translate ( mat4x4 T , float x , float y , float z )
 **Форма вызова [`mat4x4_translate`](../math.lm2#L33116):**
 
 ```lm2
-math\linear\linmath\mat4x4_translate(input_T input_x input_y input_z)
+math.linear\linmath\mat4x4_translate(input_T input_x input_y input_z)
 ```
 
-**Реализация в заголовке:** [linmath.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-185) · [Адаптер LMX: math.lm2:33108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33108)
+**Реализация в заголовке:** [linmath.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-185) · [LMX adapter: math.lm2:33108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33108)
 
 Источник: [linmath.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-185) · [LMX adapter: math.lm2:33108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33108)
 
@@ -831,10 +831,10 @@ static inline void mat4x4_translate_in_place ( mat4x4 M , float x , float y , fl
 **Форма вызова [`mat4x4_translate_in_place`](../math.lm2#L33104):**
 
 ```lm2
-math\linear\linmath\mat4x4_translate_in_place(input_M input_x input_y input_z)
+math.linear\linmath\mat4x4_translate_in_place(input_M input_x input_y input_z)
 ```
 
-**Реализация в заголовке:** [linmath.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-192) · [Адаптер LMX: math.lm2:33096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33096)
+**Реализация в заголовке:** [linmath.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-192) · [LMX adapter: math.lm2:33096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33096)
 
 Источник: [linmath.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-192) · [LMX adapter: math.lm2:33096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33096)
 
@@ -860,10 +860,10 @@ static inline void mat4x4_transpose ( mat4x4 M , mat4x4 const N )
 **Форма вызова [`mat4x4_transpose`](../math.lm2#L33175):**
 
 ```lm2
-math\linear\linmath\mat4x4_transpose(input_M input_N)
+math.linear\linmath\mat4x4_transpose(input_M input_N)
 ```
 
-**Реализация в заголовке:** [linmath.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-131) · [Адаптер LMX: math.lm2:33163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33163)
+**Реализация в заголовке:** [linmath.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-131) · [LMX adapter: math.lm2:33163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33163)
 
 Источник: [linmath.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-131) · [LMX adapter: math.lm2:33163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33163)
 
@@ -890,10 +890,10 @@ static inline void mat4x4o_mul_quat ( mat4x4 R , mat4x4 const M , quat const q )
 **Форма вызова [`mat4x4o_mul_quat`](../math.lm2#L33304):**
 
 ```lm2
-math\linear\linmath\mat4x4o_mul_quat(input_R input_M input_q)
+math.linear\linmath\mat4x4o_mul_quat(input_R input_M input_q)
 ```
 
-**Реализация в заголовке:** [linmath.h:532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-532) · [Адаптер LMX: math.lm2:33296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33296)
+**Реализация в заголовке:** [linmath.h:532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-532) · [LMX adapter: math.lm2:33296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33296)
 
 Источник: [linmath.h:532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-532) · [LMX adapter: math.lm2:33296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33296)
 
@@ -919,10 +919,10 @@ static inline void quat_conj ( quat r , quat const q )
 **Форма вызова [`quat_conj`](../math.lm2#L33391):**
 
 ```lm2
-math\linear\linmath\quat_conj(input_r input_q)
+math.linear\linmath\quat_conj(input_r input_q)
 ```
 
-**Реализация в заголовке:** [linmath.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-467) · [Адаптер LMX: math.lm2:33385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33385)
+**Реализация в заголовке:** [linmath.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-467) · [LMX adapter: math.lm2:33385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33385)
 
 Источник: [linmath.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-467) · [LMX adapter: math.lm2:33385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33385)
 
@@ -948,10 +948,10 @@ static inline void quat_from_mat4x4 ( quat q , mat4x4 const M )
 **Форма вызова [`quat_from_mat4x4`](../math.lm2#L33380):**
 
 ```lm2
-math\linear\linmath\quat_from_mat4x4(input_q input_M)
+math.linear\linmath\quat_from_mat4x4(input_q input_M)
 ```
 
-**Реализация в заголовке:** [linmath.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-546) · [Адаптер LMX: math.lm2:33374](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33374)
+**Реализация в заголовке:** [linmath.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-546) · [LMX adapter: math.lm2:33374](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33374)
 
 Источник: [linmath.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-546) · [LMX adapter: math.lm2:33374](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33374)
 
@@ -976,10 +976,10 @@ static inline void quat_identity ( quat q )
 **Форма вызова [`quat_identity`](../math.lm2#L33695):**
 
 ```lm2
-math\linear\linmath\quat_identity(input_q)
+math.linear\linmath\quat_identity(input_q)
 ```
 
-**Реализация в заголовке:** [linmath.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-449) · [Адаптер LMX: math.lm2:33691](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33691)
+**Реализация в заголовке:** [linmath.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-449) · [LMX adapter: math.lm2:33691](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33691)
 
 Источник: [linmath.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-449) · [LMX adapter: math.lm2:33691](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33691)
 
@@ -1006,10 +1006,10 @@ static inline void quat_mul ( quat r , quat const p , quat const q )
 **Форма вызова [`quat_mul`](../math.lm2#L33403):**
 
 ```lm2
-math\linear\linmath\quat_mul(input_r input_p input_q)
+math.linear\linmath\quat_mul(input_r input_p input_q)
 ```
 
-**Реализация в заголовке:** [linmath.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-454) · [Адаптер LMX: math.lm2:33396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33396)
+**Реализация в заголовке:** [linmath.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-454) · [LMX adapter: math.lm2:33396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33396)
 
 Источник: [linmath.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-454) · [LMX adapter: math.lm2:33396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33396)
 
@@ -1036,10 +1036,10 @@ static inline void quat_mul_vec3 ( vec3 r , quat const q , vec3 const v )
 **Форма вызова [`quat_mul_vec3`](../math.lm2#L33483):**
 
 ```lm2
-math\linear\linmath\quat_mul_vec3(input_r input_q input_v)
+math.linear\linmath\quat_mul_vec3(input_r input_q input_v)
 ```
 
-**Реализация в заголовке:** [linmath.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-482) · [Адаптер LMX: math.lm2:33475](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33475)
+**Реализация в заголовке:** [linmath.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-482) · [LMX adapter: math.lm2:33475](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33475)
 
 Источник: [linmath.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-482) · [LMX adapter: math.lm2:33475](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33475)
 
@@ -1066,10 +1066,10 @@ static inline void quat_rotate ( quat r , float angle , vec3 const axis )
 **Форма вызова [`quat_rotate`](../math.lm2#L33369):**
 
 ```lm2
-math\linear\linmath\quat_rotate(input_r input_angle input_axis)
+math.linear\linmath\quat_rotate(input_r input_angle input_axis)
 ```
 
-**Реализация в заголовке:** [linmath.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-474) · [Адаптер LMX: math.lm2:33361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33361)
+**Реализация в заголовке:** [linmath.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-474) · [LMX adapter: math.lm2:33361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33361)
 
 Источник: [linmath.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-474) · [LMX adapter: math.lm2:33361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33361)
 
@@ -1087,16 +1087,16 @@ include: "../bindings/math.lm2"
 LinmathQuaternionTurn:
     return: int
     run:
-        math\linear\linmath\vec3:
+        math.linear\linmath\vec3:
             axis := [0.0, 0.0, 1.0]
             direction := [1.0, 0.0, 0.0]
             turned := [0.0, 0.0, 0.0]
-        rotation :math\linear\linmath\quat [0.0, 0.0, 0.0, 1.0]
-        math\linear\linmath\quat_rotate(rotation 1.5707963267948966 axis)
-        math\linear\quat_mul_vec3(turned rotation direction)
-        Standard\assert(math\fabs(turned[0]) < 1e-6)
-        Standard\assert(math\fabs(turned[1] - 1.0) < 1e-6)
-        Standard\assert(math\fabs(turned[2]) < 1e-6)
+        rotation :math.linear\linmath\quat [0.0, 0.0, 0.0, 1.0]
+        math.linear\linmath\quat_rotate(rotation 1.5707963267948966 axis)
+        math.linear\quat_mul_vec3(turned rotation direction)
+        Standard\assert(math.fabs(turned[0]) < 1e-6)
+        Standard\assert(math.fabs(turned[1] - 1.0) < 1e-6)
+        Standard\assert(math.fabs(turned[2]) < 1e-6)
         Standard\puts("turned direction = (0, 1, 0)")
         return: 0
 ```
@@ -1126,10 +1126,10 @@ static inline void vec2_add ( vec2 r , vec2 const a , vec2 const b )
 **Форма вызова [`vec2_add`](../math.lm2#L33449):**
 
 ```lm2
-math\linear\linmath\vec2_add(input_r input_a input_b)
+math.linear\linmath\vec2_add(input_r input_a input_b)
 ```
 
-**Реализация в заголовке:** [linmath.h:70 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-70) · [Адаптер LMX: math.lm2:33442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33442) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [Адаптер LMX: math.lm2:33442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33442)
+**Реализация в заголовке:** [linmath.h:70 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-70) · [LMX adapter: math.lm2:33442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33442) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [LMX adapter: math.lm2:33442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33442)
 
 Источник: [linmath.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-70) · [LMX adapter: math.lm2:33442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33442)
 
@@ -1155,10 +1155,10 @@ static inline void vec2_dup ( vec2 r , vec2 const src )
 **Форма вызова [`vec2_dup`](../math.lm2#L33414):**
 
 ```lm2
-math\linear\linmath\vec2_dup(input_r input_src)
+math.linear\linmath\vec2_dup(input_r input_src)
 ```
 
-**Реализация в заголовке:** [linmath.h:70 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-70) · [Адаптер LMX: math.lm2:33408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33408) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [Адаптер LMX: math.lm2:33408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33408)
+**Реализация в заголовке:** [linmath.h:70 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-70) · [LMX adapter: math.lm2:33408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33408) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [LMX adapter: math.lm2:33408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33408)
 
 Источник: [linmath.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-70) · [LMX adapter: math.lm2:33408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33408)
 
@@ -1185,10 +1185,10 @@ static inline float vec2_len ( vec2 const v )
 **Форма вызова [`vec2_len`](../math.lm2#L33715):**
 
 ```lm2
-math\linear\linmath\vec2_len(input_v)
+math.linear\linmath\vec2_len(input_v)
 ```
 
-**Реализация в заголовке:** [linmath.h:70 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-70) · [Адаптер LMX: math.lm2:33710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33710) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [Адаптер LMX: math.lm2:33710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33710)
+**Реализация в заголовке:** [linmath.h:70 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-70) · [LMX adapter: math.lm2:33710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33710) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [LMX adapter: math.lm2:33710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33710)
 
 Источник: [linmath.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-70) · [LMX adapter: math.lm2:33710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33710)
 
@@ -1215,10 +1215,10 @@ static inline void vec2_max ( vec2 r , vec2 const a , vec2 const b )
 **Форма вызова [`vec2_max`](../math.lm2#L33456):**
 
 ```lm2
-math\linear\linmath\vec2_max(input_r input_a input_b)
+math.linear\linmath\vec2_max(input_r input_a input_b)
 ```
 
-**Реализация в заголовке:** [linmath.h:70 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-70) · [Адаптер LMX: math.lm2:33442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33442) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [Адаптер LMX: math.lm2:33442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33442)
+**Реализация в заголовке:** [linmath.h:70 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-70) · [LMX adapter: math.lm2:33442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33442) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [LMX adapter: math.lm2:33442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33442)
 
 Источник: [linmath.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-70) · [LMX adapter: math.lm2:33442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33442)
 
@@ -1245,10 +1245,10 @@ static inline void vec2_min ( vec2 r , vec2 const a , vec2 const b )
 **Форма вызова [`vec2_min`](../math.lm2#L33463):**
 
 ```lm2
-math\linear\linmath\vec2_min(input_r input_a input_b)
+math.linear\linmath\vec2_min(input_r input_a input_b)
 ```
 
-**Реализация в заголовке:** [linmath.h:70 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-70) · [Адаптер LMX: math.lm2:33442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33442) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [Адаптер LMX: math.lm2:33442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33442)
+**Реализация в заголовке:** [linmath.h:70 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-70) · [LMX adapter: math.lm2:33442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33442) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [LMX adapter: math.lm2:33442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33442)
 
 Источник: [linmath.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-70) · [LMX adapter: math.lm2:33442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33442)
 
@@ -1276,7 +1276,7 @@ static inline float vec2_mul_inner ( vec2 const a , vec2 const b )
 **Форма вызова [`vec2_mul_inner`](../math.lm2#L33706):**
 
 ```lm2
-math\linear\linmath\vec2_mul_inner(input_a input_b)
+math.linear\linmath\vec2_mul_inner(input_a input_b)
 ```
 
 <a id="worked-capi_bef171615258660d"></a>
@@ -1285,13 +1285,13 @@ math\linear\linmath\vec2_mul_inner(input_a input_b)
 Вектор движения step равен (−3, 2), единичное направление east равно (1, 0). Найдём составляющую движения на восток.
 
 ```lm2
-along :float math\linear\linmath\vec2_mul_inner(step east)
+along :float math.linear\linmath\vec2_mul_inner(step east)
 westward :int (along < 0.0)
 ```
 
 Проекция равна −3. Объект переместился на три единицы к западу.
 
-**Реализация в заголовке:** [linmath.h:70 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-70) · [Адаптер LMX: math.lm2:33700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33700) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [Адаптер LMX: math.lm2:33700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33700)
+**Реализация в заголовке:** [linmath.h:70 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-70) · [LMX adapter: math.lm2:33700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33700) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [LMX adapter: math.lm2:33700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33700)
 
 Источник: [linmath.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-70) · [LMX adapter: math.lm2:33700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33700)
 
@@ -1317,10 +1317,10 @@ static inline void vec2_norm ( vec2 r , vec2 const v )
 **Форма вызова [`vec2_norm`](../math.lm2#L33424):**
 
 ```lm2
-math\linear\linmath\vec2_norm(input_r input_v)
+math.linear\linmath\vec2_norm(input_r input_v)
 ```
 
-**Реализация в заголовке:** [linmath.h:70 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-70) · [Адаптер LMX: math.lm2:33418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33418) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [Адаптер LMX: math.lm2:33418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33418)
+**Реализация в заголовке:** [linmath.h:70 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-70) · [LMX adapter: math.lm2:33418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33418) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [LMX adapter: math.lm2:33418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33418)
 
 Источник: [linmath.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-70) · [LMX adapter: math.lm2:33418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33418)
 
@@ -1347,10 +1347,10 @@ static inline void vec2_scale ( vec2 r , vec2 const v , float const s )
 **Форма вызова [`vec2_scale`](../math.lm2#L33437):**
 
 ```lm2
-math\linear\linmath\vec2_scale(input_r input_v input_s)
+math.linear\linmath\vec2_scale(input_r input_v input_s)
 ```
 
-**Реализация в заголовке:** [linmath.h:70 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-70) · [Адаптер LMX: math.lm2:33429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33429) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [Адаптер LMX: math.lm2:33429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33429)
+**Реализация в заголовке:** [linmath.h:70 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-70) · [LMX adapter: math.lm2:33429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33429) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [LMX adapter: math.lm2:33429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33429)
 
 Источник: [linmath.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-70) · [LMX adapter: math.lm2:33429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33429)
 
@@ -1377,10 +1377,10 @@ static inline void vec2_sub ( vec2 r , vec2 const a , vec2 const b )
 **Форма вызова [`vec2_sub`](../math.lm2#L33470):**
 
 ```lm2
-math\linear\linmath\vec2_sub(input_r input_a input_b)
+math.linear\linmath\vec2_sub(input_r input_a input_b)
 ```
 
-**Реализация в заголовке:** [linmath.h:70 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-70) · [Адаптер LMX: math.lm2:33442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33442) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [Адаптер LMX: math.lm2:33442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33442)
+**Реализация в заголовке:** [linmath.h:70 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-70) · [LMX adapter: math.lm2:33442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33442) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [LMX adapter: math.lm2:33442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33442)
 
 Источник: [linmath.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-70) · [LMX adapter: math.lm2:33442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33442)
 
@@ -1407,10 +1407,10 @@ static inline void vec3_add ( vec3 r , vec3 const a , vec3 const b )
 **Форма вызова [`vec3_add`](../math.lm2#L33529):**
 
 ```lm2
-math\linear\linmath\vec3_add(input_r input_a input_b)
+math.linear\linmath\vec3_add(input_r input_a input_b)
 ```
 
-**Реализация в заголовке:** [linmath.h:71 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-71) · [Адаптер LMX: math.lm2:33522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33522) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [Адаптер LMX: math.lm2:33522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33522)
+**Реализация в заголовке:** [linmath.h:71 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-71) · [LMX adapter: math.lm2:33522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33522) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [LMX adapter: math.lm2:33522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33522)
 
 Источник: [linmath.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-71) · [LMX adapter: math.lm2:33522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33522)
 
@@ -1436,10 +1436,10 @@ static inline void vec3_dup ( vec3 r , vec3 const src )
 **Форма вызова [`vec3_dup`](../math.lm2#L33494):**
 
 ```lm2
-math\linear\linmath\vec3_dup(input_r input_src)
+math.linear\linmath\vec3_dup(input_r input_src)
 ```
 
-**Реализация в заголовке:** [linmath.h:71 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-71) · [Адаптер LMX: math.lm2:33488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33488) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [Адаптер LMX: math.lm2:33488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33488)
+**Реализация в заголовке:** [linmath.h:71 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-71) · [LMX adapter: math.lm2:33488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33488) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [LMX adapter: math.lm2:33488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33488)
 
 Источник: [linmath.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-71) · [LMX adapter: math.lm2:33488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33488)
 
@@ -1466,7 +1466,7 @@ static inline float vec3_len ( vec3 const v )
 **Форма вызова [`vec3_len`](../math.lm2#L33735):**
 
 ```lm2
-math\linear\linmath\vec3_len(input_v)
+math.linear\linmath\vec3_len(input_v)
 ```
 
 <a id="worked-capi_42d5cad74d4b3777"></a>
@@ -1475,12 +1475,12 @@ math\linear\linmath\vec3_len(input_v)
 За две секунды объект сместился по трём осям на 2, 3 и 6 метров. Вектор shift хранит эти три числа.
 
 ```lm2
-float: metres := math\linear\linmath\vec3_len(shift), speed := metres / 2.0
+float: metres := math.linear\linmath\vec3_len(shift), speed := metres / 2.0
 ```
 
 Длина перемещения равна 7 м. При прямолинейном движении средняя скорость равна 3,5 м/с.
 
-**Реализация в заголовке:** [linmath.h:71 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-71) · [Адаптер LMX: math.lm2:33730](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33730) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [Адаптер LMX: math.lm2:33730](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33730)
+**Реализация в заголовке:** [linmath.h:71 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-71) · [LMX adapter: math.lm2:33730](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33730) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [LMX adapter: math.lm2:33730](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33730)
 
 Источник: [linmath.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-71) · [LMX adapter: math.lm2:33730](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33730)
 
@@ -1507,10 +1507,10 @@ static inline void vec3_max ( vec3 r , vec3 const a , vec3 const b )
 **Форма вызова [`vec3_max`](../math.lm2#L33536):**
 
 ```lm2
-math\linear\linmath\vec3_max(input_r input_a input_b)
+math.linear\linmath\vec3_max(input_r input_a input_b)
 ```
 
-**Реализация в заголовке:** [linmath.h:71 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-71) · [Адаптер LMX: math.lm2:33522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33522) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [Адаптер LMX: math.lm2:33522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33522)
+**Реализация в заголовке:** [linmath.h:71 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-71) · [LMX adapter: math.lm2:33522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33522) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [LMX adapter: math.lm2:33522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33522)
 
 Источник: [linmath.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-71) · [LMX adapter: math.lm2:33522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33522)
 
@@ -1537,10 +1537,10 @@ static inline void vec3_min ( vec3 r , vec3 const a , vec3 const b )
 **Форма вызова [`vec3_min`](../math.lm2#L33543):**
 
 ```lm2
-math\linear\linmath\vec3_min(input_r input_a input_b)
+math.linear\linmath\vec3_min(input_r input_a input_b)
 ```
 
-**Реализация в заголовке:** [linmath.h:71 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-71) · [Адаптер LMX: math.lm2:33522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33522) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [Адаптер LMX: math.lm2:33522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33522)
+**Реализация в заголовке:** [linmath.h:71 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-71) · [LMX adapter: math.lm2:33522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33522) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [LMX adapter: math.lm2:33522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33522)
 
 Источник: [linmath.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-71) · [LMX adapter: math.lm2:33522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33522)
 
@@ -1567,10 +1567,10 @@ static inline void vec3_mul_cross ( vec3 r , vec3 const a , vec3 const b )
 **Форма вызова [`vec3_mul_cross`](../math.lm2#L33550):**
 
 ```lm2
-math\linear\linmath\vec3_mul_cross(input_r input_a input_b)
+math.linear\linmath\vec3_mul_cross(input_r input_a input_b)
 ```
 
-**Реализация в заголовке:** [linmath.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-74) · [Адаптер LMX: math.lm2:33522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33522)
+**Реализация в заголовке:** [linmath.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-74) · [LMX adapter: math.lm2:33522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33522)
 
 Источник: [linmath.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-74) · [LMX adapter: math.lm2:33522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33522)
 
@@ -1588,7 +1588,7 @@ include: "../bindings/math.lm2"
 LinmathTriangleNormal:
     return: int
     run:
-        math\linear\linmath\vec3:
+        math.linear\linmath\vec3:
             a := [0.0, 0.0, 0.0]
             b := [3.0, 0.0, 0.0]
             c := [0.0, 4.0, 0.0]
@@ -1596,12 +1596,12 @@ LinmathTriangleNormal:
             ac := [0.0, 0.0, 0.0]
             cross := [0.0, 0.0, 0.0]
             normal := [0.0, 0.0, 0.0]
-        math\linear\linmath\vec3_sub(ab b a)
-        math\linear\linmath\vec3_sub(ac c a)
-        math\linear\vec3_mul_cross(cross ab ac)
-        area :float (0.5 * math\linear\vec3_len(cross))
+        math.linear\linmath\vec3_sub(ab b a)
+        math.linear\linmath\vec3_sub(ac c a)
+        math.linear\vec3_mul_cross(cross ab ac)
+        area :float (0.5 * math.linear\vec3_len(cross))
         Standard\assert(area > 0.0)
-        math\linear\linmath\vec3_norm(normal cross)
+        math.linear\linmath\vec3_norm(normal cross)
         Standard\assert(area = 6.0)
         Standard\assert(normal[0] = 0.0)
         Standard\assert(normal[1] = 0.0)
@@ -1636,10 +1636,10 @@ static inline float vec3_mul_inner ( vec3 const a , vec3 const b )
 **Форма вызова [`vec3_mul_inner`](../math.lm2#L33726):**
 
 ```lm2
-math\linear\linmath\vec3_mul_inner(input_a input_b)
+math.linear\linmath\vec3_mul_inner(input_a input_b)
 ```
 
-**Реализация в заголовке:** [linmath.h:71 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-71) · [Адаптер LMX: math.lm2:33720](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33720) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [Адаптер LMX: math.lm2:33720](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33720)
+**Реализация в заголовке:** [linmath.h:71 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-71) · [LMX adapter: math.lm2:33720](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33720) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [LMX adapter: math.lm2:33720](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33720)
 
 Источник: [linmath.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-71) · [LMX adapter: math.lm2:33720](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33720)
 
@@ -1665,10 +1665,10 @@ static inline void vec3_norm ( vec3 r , vec3 const v )
 **Форма вызова [`vec3_norm`](../math.lm2#L33504):**
 
 ```lm2
-math\linear\linmath\vec3_norm(input_r input_v)
+math.linear\linmath\vec3_norm(input_r input_v)
 ```
 
-**Реализация в заголовке:** [linmath.h:71 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-71) · [Адаптер LMX: math.lm2:33498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33498) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [Адаптер LMX: math.lm2:33498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33498)
+**Реализация в заголовке:** [linmath.h:71 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-71) · [LMX adapter: math.lm2:33498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33498) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [LMX adapter: math.lm2:33498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33498)
 
 Источник: [linmath.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-71) · [LMX adapter: math.lm2:33498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33498)
 
@@ -1686,21 +1686,21 @@ include: "../bindings/math.lm2"
 LinmathUnitDirection:
     return: int
     run:
-        math\linear\linmath\vec3:
+        math.linear\linmath\vec3:
             start := [1.0, 2.0, 3.0]
             target := [4.0, 6.0, 3.0]
             difference := [0.0, 0.0, 0.0]
             direction := [0.0, 0.0, 0.0]
             step := [0.0, 0.0, 0.0]
-        math\linear\linmath\vec3_sub(difference target start)
-        distance :float math\linear\vec3_len(difference)
+        math.linear\linmath\vec3_sub(difference target start)
+        distance :float math.linear\vec3_len(difference)
         Standard\assert(distance > 0.0)
-        math\linear\linmath\vec3_norm(direction difference)
-        math\linear\linmath\vec3_scale(step direction 2.0)
-        Standard\assert(math\fabs(distance - 5.0) < 1e-6)
-        Standard\assert(math\fabs(math\linear\vec3_len(direction) - 1.0) < 1e-6)
-        Standard\assert(math\fabs(step[0] - 1.2) < 1e-6)
-        Standard\assert(math\fabs(step[1] - 1.6) < 1e-6)
+        math.linear\linmath\vec3_norm(direction difference)
+        math.linear\linmath\vec3_scale(step direction 2.0)
+        Standard\assert(math.fabs(distance - 5.0) < 1e-6)
+        Standard\assert(math.fabs(math.linear\vec3_len(direction) - 1.0) < 1e-6)
+        Standard\assert(math.fabs(step[0] - 1.2) < 1e-6)
+        Standard\assert(math.fabs(step[1] - 1.6) < 1e-6)
         Standard\puts("distance = 5; step = (1.2, 1.6, 0)")
         return: 0
 ```
@@ -1730,10 +1730,10 @@ static inline void vec3_reflect ( vec3 r , vec3 const v , vec3 const n )
 **Форма вызова [`vec3_reflect`](../math.lm2#L33568):**
 
 ```lm2
-math\linear\linmath\vec3_reflect(input_r input_v input_n)
+math.linear\linmath\vec3_reflect(input_r input_v input_n)
 ```
 
-**Реализация в заголовке:** [linmath.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-81) · [Адаптер LMX: math.lm2:33561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33561)
+**Реализация в заголовке:** [linmath.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-81) · [LMX adapter: math.lm2:33561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33561)
 
 Источник: [linmath.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-81) · [LMX adapter: math.lm2:33561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33561)
 
@@ -1751,15 +1751,15 @@ include: "../bindings/math.lm2"
 LinmathReflection:
     return: int
     run:
-        math\linear\linmath\vec3:
+        math.linear\linmath\vec3:
             incoming := [3.0, -4.0, 0.0]
             normal := [0.0, 1.0, 0.0]
             reflected := [0.0, 0.0, 0.0]
-        math\linear\linmath\vec3_reflect(reflected incoming normal)
+        math.linear\linmath\vec3_reflect(reflected incoming normal)
         Standard\assert(reflected[0] = 3.0)
         Standard\assert(reflected[1] = 4.0)
         Standard\assert(reflected[2] = 0.0)
-        Standard\assert(math\linear\vec3_len(reflected) = math\linear\vec3_len(incoming))
+        Standard\assert(math.linear\vec3_len(reflected) = math.linear\vec3_len(incoming))
         Standard\puts("reflected velocity = (3, 4, 0); speed = 5")
         return: 0
 ```
@@ -1789,10 +1789,10 @@ static inline void vec3_scale ( vec3 r , vec3 const v , float const s )
 **Форма вызова [`vec3_scale`](../math.lm2#L33517):**
 
 ```lm2
-math\linear\linmath\vec3_scale(input_r input_v input_s)
+math.linear\linmath\vec3_scale(input_r input_v input_s)
 ```
 
-**Реализация в заголовке:** [linmath.h:71 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-71) · [Адаптер LMX: math.lm2:33509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33509) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [Адаптер LMX: math.lm2:33509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33509)
+**Реализация в заголовке:** [linmath.h:71 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-71) · [LMX adapter: math.lm2:33509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33509) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [LMX adapter: math.lm2:33509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33509)
 
 Источник: [linmath.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-71) · [LMX adapter: math.lm2:33509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33509)
 
@@ -1819,10 +1819,10 @@ static inline void vec3_sub ( vec3 r , vec3 const a , vec3 const b )
 **Форма вызова [`vec3_sub`](../math.lm2#L33557):**
 
 ```lm2
-math\linear\linmath\vec3_sub(input_r input_a input_b)
+math.linear\linmath\vec3_sub(input_r input_a input_b)
 ```
 
-**Реализация в заголовке:** [linmath.h:71 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-71) · [Адаптер LMX: math.lm2:33522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33522) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [Адаптер LMX: math.lm2:33522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33522)
+**Реализация в заголовке:** [linmath.h:71 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-71) · [LMX adapter: math.lm2:33522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33522) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [LMX adapter: math.lm2:33522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33522)
 
 Источник: [linmath.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-71) · [LMX adapter: math.lm2:33522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33522)
 
@@ -1849,10 +1849,10 @@ static inline void vec4_add ( vec4 r , vec4 const a , vec4 const b )
 **Форма вызова [`vec4_add`](../math.lm2#L33647):**
 
 ```lm2
-math\linear\linmath\vec4_add(input_r input_a input_b)
+math.linear\linmath\vec4_add(input_r input_a input_b)
 ```
 
-**Реализация в заголовке:** [linmath.h:72 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-72) · [Адаптер LMX: math.lm2:33640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33640) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [Адаптер LMX: math.lm2:33640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33640)
+**Реализация в заголовке:** [linmath.h:72 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-72) · [LMX adapter: math.lm2:33640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33640) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [LMX adapter: math.lm2:33640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33640)
 
 Источник: [linmath.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-72) · [LMX adapter: math.lm2:33640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33640)
 
@@ -1878,10 +1878,10 @@ static inline void vec4_dup ( vec4 r , vec4 const src )
 **Форма вызова [`vec4_dup`](../math.lm2#L33612):**
 
 ```lm2
-math\linear\linmath\vec4_dup(input_r input_src)
+math.linear\linmath\vec4_dup(input_r input_src)
 ```
 
-**Реализация в заголовке:** [linmath.h:72 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-72) · [Адаптер LMX: math.lm2:33606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33606) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [Адаптер LMX: math.lm2:33606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33606)
+**Реализация в заголовке:** [linmath.h:72 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-72) · [LMX adapter: math.lm2:33606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33606) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [LMX adapter: math.lm2:33606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33606)
 
 Источник: [linmath.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-72) · [LMX adapter: math.lm2:33606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33606)
 
@@ -1908,7 +1908,7 @@ static inline float vec4_len ( vec4 const v )
 **Форма вызова [`vec4_len`](../math.lm2#L33755):**
 
 ```lm2
-math\linear\linmath\vec4_len(input_v)
+math.linear\linmath\vec4_len(input_v)
 ```
 
 <a id="worked-capi_fb32102f2f826c46"></a>
@@ -1917,12 +1917,12 @@ math\linear\linmath\vec4_len(input_v)
 Измерим отклонение результата `vec4_len` от опорного значения `reference`.
 
 ```lm2
-float: observed := math\linear\linmath\vec4_len(v), difference := observed - reference
+float: observed := math.linear\linmath\vec4_len(v), difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
 
-**Реализация в заголовке:** [linmath.h:72 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-72) · [Адаптер LMX: math.lm2:33750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33750) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [Адаптер LMX: math.lm2:33750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33750)
+**Реализация в заголовке:** [linmath.h:72 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-72) · [LMX adapter: math.lm2:33750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33750) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [LMX adapter: math.lm2:33750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33750)
 
 Источник: [linmath.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-72) · [LMX adapter: math.lm2:33750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33750)
 
@@ -1949,10 +1949,10 @@ static inline void vec4_max ( vec4 r , vec4 const a , vec4 const b )
 **Форма вызова [`vec4_max`](../math.lm2#L33654):**
 
 ```lm2
-math\linear\linmath\vec4_max(input_r input_a input_b)
+math.linear\linmath\vec4_max(input_r input_a input_b)
 ```
 
-**Реализация в заголовке:** [linmath.h:72 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-72) · [Адаптер LMX: math.lm2:33640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33640) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [Адаптер LMX: math.lm2:33640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33640)
+**Реализация в заголовке:** [linmath.h:72 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-72) · [LMX adapter: math.lm2:33640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33640) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [LMX adapter: math.lm2:33640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33640)
 
 Источник: [linmath.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-72) · [LMX adapter: math.lm2:33640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33640)
 
@@ -1979,10 +1979,10 @@ static inline void vec4_min ( vec4 r , vec4 const a , vec4 const b )
 **Форма вызова [`vec4_min`](../math.lm2#L33661):**
 
 ```lm2
-math\linear\linmath\vec4_min(input_r input_a input_b)
+math.linear\linmath\vec4_min(input_r input_a input_b)
 ```
 
-**Реализация в заголовке:** [linmath.h:72 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-72) · [Адаптер LMX: math.lm2:33640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33640) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [Адаптер LMX: math.lm2:33640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33640)
+**Реализация в заголовке:** [linmath.h:72 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-72) · [LMX adapter: math.lm2:33640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33640) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [LMX adapter: math.lm2:33640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33640)
 
 Источник: [linmath.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-72) · [LMX adapter: math.lm2:33640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33640)
 
@@ -2009,10 +2009,10 @@ static inline void vec4_mul_cross ( vec4 r , vec4 const a , vec4 const b )
 **Форма вызова [`vec4_mul_cross`](../math.lm2#L33668):**
 
 ```lm2
-math\linear\linmath\vec4_mul_cross(input_r input_a input_b)
+math.linear\linmath\vec4_mul_cross(input_r input_a input_b)
 ```
 
-**Реализация в заголовке:** [linmath.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-89) · [Адаптер LMX: math.lm2:33640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33640)
+**Реализация в заголовке:** [linmath.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-89) · [LMX adapter: math.lm2:33640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33640)
 
 Источник: [linmath.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-89) · [LMX adapter: math.lm2:33640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33640)
 
@@ -2040,10 +2040,10 @@ static inline float vec4_mul_inner ( vec4 const a , vec4 const b )
 **Форма вызова [`vec4_mul_inner`](../math.lm2#L33746):**
 
 ```lm2
-math\linear\linmath\vec4_mul_inner(input_a input_b)
+math.linear\linmath\vec4_mul_inner(input_a input_b)
 ```
 
-**Реализация в заголовке:** [linmath.h:72 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-72) · [Адаптер LMX: math.lm2:33740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33740) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [Адаптер LMX: math.lm2:33740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33740)
+**Реализация в заголовке:** [linmath.h:72 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-72) · [LMX adapter: math.lm2:33740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33740) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [LMX adapter: math.lm2:33740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33740)
 
 Источник: [linmath.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-72) · [LMX adapter: math.lm2:33740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33740)
 
@@ -2069,10 +2069,10 @@ static inline void vec4_norm ( vec4 r , vec4 const v )
 **Форма вызова [`vec4_norm`](../math.lm2#L33622):**
 
 ```lm2
-math\linear\linmath\vec4_norm(input_r input_v)
+math.linear\linmath\vec4_norm(input_r input_v)
 ```
 
-**Реализация в заголовке:** [linmath.h:72 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-72) · [Адаптер LMX: math.lm2:33616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33616) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [Адаптер LMX: math.lm2:33616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33616)
+**Реализация в заголовке:** [linmath.h:72 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-72) · [LMX adapter: math.lm2:33616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33616) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [LMX adapter: math.lm2:33616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33616)
 
 Источник: [linmath.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-72) · [LMX adapter: math.lm2:33616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33616)
 
@@ -2099,10 +2099,10 @@ static inline void vec4_reflect ( vec4 r , vec4 const v , vec4 const n )
 **Форма вызова [`vec4_reflect`](../math.lm2#L33686):**
 
 ```lm2
-math\linear\linmath\vec4_reflect(input_r input_v input_n)
+math.linear\linmath\vec4_reflect(input_r input_v input_n)
 ```
 
-**Реализация в заголовке:** [linmath.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-97) · [Адаптер LMX: math.lm2:33679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33679)
+**Реализация в заголовке:** [linmath.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-97) · [LMX adapter: math.lm2:33679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33679)
 
 Источник: [linmath.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-97) · [LMX adapter: math.lm2:33679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33679)
 
@@ -2129,10 +2129,10 @@ static inline void vec4_scale ( vec4 r , vec4 const v , float const s )
 **Форма вызова [`vec4_scale`](../math.lm2#L33635):**
 
 ```lm2
-math\linear\linmath\vec4_scale(input_r input_v input_s)
+math.linear\linmath\vec4_scale(input_r input_v input_s)
 ```
 
-**Реализация в заголовке:** [linmath.h:72 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-72) · [Адаптер LMX: math.lm2:33627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33627) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [Адаптер LMX: math.lm2:33627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33627)
+**Реализация в заголовке:** [linmath.h:72 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-72) · [LMX adapter: math.lm2:33627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33627) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [LMX adapter: math.lm2:33627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33627)
 
 Источник: [linmath.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-72) · [LMX adapter: math.lm2:33627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33627)
 
@@ -2159,10 +2159,10 @@ static inline void vec4_sub ( vec4 r , vec4 const a , vec4 const b )
 **Форма вызова [`vec4_sub`](../math.lm2#L33675):**
 
 ```lm2
-math\linear\linmath\vec4_sub(input_r input_a input_b)
+math.linear\linmath\vec4_sub(input_r input_a input_b)
 ```
 
-**Реализация в заголовке:** [linmath.h:72 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-72) · [Адаптер LMX: math.lm2:33640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33640) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [Адаптер LMX: math.lm2:33640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33640)
+**Реализация в заголовке:** [linmath.h:72 (макрос)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-72) · [LMX adapter: math.lm2:33640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33640) · [тело макроса: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [LMX adapter: math.lm2:33640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33640)
 
 Источник: [linmath.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-72) · [LMX adapter: math.lm2:33640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33640)
 

@@ -1,24 +1,6 @@
 <details>
-<summary>Related materials (193)</summary>
+<summary>Related materials (175)</summary>
 
-- [LMX adapter: net.lm2:18072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18072)
-- [LMX adapter: net.lm2:18083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18083)
-- [LMX adapter: net.lm2:18094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18094)
-- [LMX adapter: net.lm2:18105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18105)
-- [LMX adapter: net.lm2:18115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18115)
-- [LMX adapter: net.lm2:18129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18129)
-- [LMX adapter: net.lm2:18143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18143)
-- [LMX adapter: net.lm2:18159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18159)
-- [LMX adapter: net.lm2:18258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18258)
-- [LMX adapter: net.lm2:18274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18274)
-- [LMX adapter: net.lm2:18293](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18293)
-- [LMX adapter: net.lm2:18312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18312)
-- [LMX adapter: net.lm2:18324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18324)
-- [LMX adapter: net.lm2:18335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18335)
-- [LMX adapter: net.lm2:18346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18346)
-- [LMX adapter: net.lm2:18356](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18356)
-- [LMX adapter: net.lm2:18368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18368)
-- [LMX adapter: net.lm2:18403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18403)
 - [C source: llhttp.h:42 (llhttp: llhttp\_\_internal\_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-42)
 - [C source: llhttp.h:43 (llhttp: llhttp\_\_internal\_execute)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-43)
 - [C source: llhttp.h:625 (llhttp: llhttp\_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-625)
@@ -289,12 +271,10 @@ Transport success means an exchange completed according to the library’s rules
 libcurl global initialization has already completed; create an easy handle for a configured transfer.
 
 ```lmx
-net\curl\curl_easy_init()
+net.curl\curl_easy_init()
 ```
 
 A non-null handle receives its URL, callbacks and other options before perform. Initialization alone downloads nothing.
-
-Example and operations: [net\\curl\\curl\_easy\_init](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3004).
 
 <a id="reading-figure-4"></a>
 
@@ -309,12 +289,10 @@ Creating a handle does not itself send a request.
 transfer is an easy handle configured with URL, timeout and a write callback. Callback context and output storage remain live through perform and subsequent cleanup.
 
 ```lmx
-net\curl\curl_easy_perform(transfer)
+net.curl\curl_easy_perform(transfer)
 ```
 
 This interface blocks the caller until it returns. CURLcode describes transfer status; inspect the HTTP status and expected response contents separately.
-
-Example and operations: [net\\curl\\curl\_easy\_perform](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3079).
 
 <a id="reading-figure-5"></a>
 
@@ -333,12 +311,10 @@ A timeout limits waiting; it does not prove the server did nothing. Idempotency 
 perform returned and its status was retained. Callback context is still live because cleanup can also invoke callbacks.
 
 ```lmx
-net\curl\curl_easy_cleanup(transfer)
+net.curl\curl_easy_cleanup(transfer)
 ```
 
 Cleanup releases the handle. Received application data have their own ownership; keep or release them according to the write callback contract.
-
-Example and operations: [net\\curl\\curl\_easy\_cleanup](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3104).
 
 <a id="reading-figure-6"></a>
 
@@ -990,26 +966,8 @@ Sources, translations and rights
 3. libcurl — curl\_easy\_perform — [This function returns a CURLcode indicating success or…](https://curl.se/libcurl/c/curl_easy_perform.html#description).
 
 <details>
-<summary>Related materials (193)</summary>
+<summary>Related materials (175)</summary>
 
-- [LMX adapter: net.lm2:18072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18072)
-- [LMX adapter: net.lm2:18083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18083)
-- [LMX adapter: net.lm2:18094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18094)
-- [LMX adapter: net.lm2:18105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18105)
-- [LMX adapter: net.lm2:18115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18115)
-- [LMX adapter: net.lm2:18129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18129)
-- [LMX adapter: net.lm2:18143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18143)
-- [LMX adapter: net.lm2:18159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18159)
-- [LMX adapter: net.lm2:18258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18258)
-- [LMX adapter: net.lm2:18274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18274)
-- [LMX adapter: net.lm2:18293](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18293)
-- [LMX adapter: net.lm2:18312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18312)
-- [LMX adapter: net.lm2:18324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18324)
-- [LMX adapter: net.lm2:18335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18335)
-- [LMX adapter: net.lm2:18346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18346)
-- [LMX adapter: net.lm2:18356](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18356)
-- [LMX adapter: net.lm2:18368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18368)
-- [LMX adapter: net.lm2:18403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18403)
 - [C source: llhttp.h:42 (llhttp: llhttp\_\_internal\_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-42)
 - [C source: llhttp.h:43 (llhttp: llhttp\_\_internal\_execute)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-43)
 - [C source: llhttp.h:625 (llhttp: llhttp\_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-625)

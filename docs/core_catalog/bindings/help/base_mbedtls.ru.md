@@ -11,7 +11,7 @@
 MbedMajorVersion:
     return: uint
     run:
-        version :uint crypto\mbedtls\mbedtls_version_get_number()
+        version :uint crypto.mbedtls\mbedtls_version_get_number()
         return: version >> 24
 ```
 
@@ -97,7 +97,7 @@ int mbedtls_aes_cmac_prf_128 ( const unsigned char * key , size_t key_len , cons
 **Форма вызова [`mbedtls_aes_cmac_prf_128`](../crypto.lm2#L10622):**
 
 ```lm2
-crypto\mbedtls\mbedtls_aes_cmac_prf_128(input_key input_key_len input_input input_in_len input_output)
+crypto.mbedtls\mbedtls_aes_cmac_prf_128(input_key input_key_len input_input input_in_len input_output)
 ```
 
 <details>
@@ -142,7 +142,7 @@ MBEDTLS_CHECK_RETURN_TYPICAL int mbedtls_aes_crypt_cbc ( mbedtls_aes_context * c
 **Форма вызова [`mbedtls_aes_crypt_cbc`](../crypto.lm2#L13636):**
 
 ```lm2
-crypto\mbedtls\mbedtls_aes_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
+crypto.mbedtls\mbedtls_aes_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
 ```
 
 <details>
@@ -196,7 +196,7 @@ MBEDTLS_CHECK_RETURN_TYPICAL int mbedtls_aes_crypt_cfb128 ( mbedtls_aes_context 
 **Форма вызова [`mbedtls_aes_crypt_cfb128`](../crypto.lm2#L13610):**
 
 ```lm2
-crypto\mbedtls\mbedtls_aes_crypt_cfb128(input_ctx input_mode input_length input_iv_off input_iv input_input input_output)
+crypto.mbedtls\mbedtls_aes_crypt_cfb128(input_ctx input_mode input_length input_iv_off input_iv input_input input_output)
 ```
 
 <details>
@@ -247,7 +247,7 @@ MBEDTLS_CHECK_RETURN_TYPICAL int mbedtls_aes_crypt_cfb8 ( mbedtls_aes_context * 
 **Форма вызова [`mbedtls_aes_crypt_cfb8`](../crypto.lm2#L13651):**
 
 ```lm2
-crypto\mbedtls\mbedtls_aes_crypt_cfb8(input_ctx input_mode input_length input_iv input_input input_output)
+crypto.mbedtls\mbedtls_aes_crypt_cfb8(input_ctx input_mode input_length input_iv input_input input_output)
 ```
 
 <details>
@@ -299,7 +299,7 @@ MBEDTLS_CHECK_RETURN_TYPICAL int mbedtls_aes_crypt_ctr ( mbedtls_aes_context * c
 **Форма вызова [`mbedtls_aes_crypt_ctr`](../crypto.lm2#L13679):**
 
 ```lm2
-crypto\mbedtls\mbedtls_aes_crypt_ctr(input_ctx input_length input_nc_off input_nonce_counter input_stream_block input_input input_output)
+crypto.mbedtls\mbedtls_aes_crypt_ctr(input_ctx input_length input_nc_off input_nonce_counter input_stream_block input_input input_output)
 ```
 
 <details>
@@ -365,7 +365,7 @@ MBEDTLS_CHECK_RETURN_TYPICAL int mbedtls_aes_crypt_ecb ( mbedtls_aes_context * c
 **Форма вызова [`mbedtls_aes_crypt_ecb`](../crypto.lm2#L13583):**
 
 ```lm2
-crypto\mbedtls\mbedtls_aes_crypt_ecb(input_ctx input_mode input_input input_output)
+crypto.mbedtls\mbedtls_aes_crypt_ecb(input_ctx input_mode input_input input_output)
 ```
 
 <details>
@@ -413,7 +413,7 @@ MBEDTLS_CHECK_RETURN_TYPICAL int mbedtls_aes_crypt_ofb ( mbedtls_aes_context * c
 **Форма вызова [`mbedtls_aes_crypt_ofb`](../crypto.lm2#L13704):**
 
 ```lm2
-crypto\mbedtls\mbedtls_aes_crypt_ofb(input_ctx input_length input_iv_off input_iv input_input input_output)
+crypto.mbedtls\mbedtls_aes_crypt_ofb(input_ctx input_length input_iv_off input_iv input_input input_output)
 ```
 
 <details>
@@ -470,7 +470,7 @@ MBEDTLS_CHECK_RETURN_TYPICAL int mbedtls_aes_crypt_xts ( mbedtls_aes_xts_context
 **Форма вызова [`mbedtls_aes_crypt_xts`](../crypto.lm2#L13762):**
 
 ```lm2
-crypto\mbedtls\mbedtls_aes_crypt_xts(input_ctx input_mode input_length input_data_unit input_input input_output)
+crypto.mbedtls\mbedtls_aes_crypt_xts(input_ctx input_mode input_length input_data_unit input_input input_output)
 ```
 
 <details>
@@ -514,7 +514,7 @@ void mbedtls_aes_free ( mbedtls_aes_context * ctx )
 **Форма вызова [`mbedtls_aes_free`](../crypto.lm2#L21712):**
 
 ```lm2
-crypto\mbedtls\mbedtls_aes_free(input_ctx)
+crypto.mbedtls\mbedtls_aes_free(input_ctx)
 ```
 
 **Реализация C:** [aes.c:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=ru#line-497)
@@ -544,7 +544,7 @@ void mbedtls_aes_init ( mbedtls_aes_context * ctx )
 **Форма вызова [`mbedtls_aes_init`](../crypto.lm2#L21718):**
 
 ```lm2
-crypto\mbedtls\mbedtls_aes_init(input_ctx)
+crypto.mbedtls\mbedtls_aes_init(input_ctx)
 ```
 
 <details>
@@ -584,7 +584,7 @@ MBEDTLS_CHECK_RETURN_CRITICAL int mbedtls_aes_self_test ( int verbose )
 **Форма вызова [`mbedtls_aes_self_test`](../crypto.lm2#L10243):**
 
 ```lm2
-crypto\mbedtls\mbedtls_aes_self_test(input_verbose)
+crypto.mbedtls\mbedtls_aes_self_test(input_verbose)
 ```
 
 <a id="worked-capi_6355911b98313bfc"></a>
@@ -595,7 +595,7 @@ crypto\mbedtls\mbedtls_aes_self_test(input_verbose)
 ```lm2
 int:
     verbose := 0
-    status := crypto\mbedtls\mbedtls_aes_self_test(verbose)
+    status := crypto.mbedtls\mbedtls_aes_self_test(verbose)
     passed := status = 0
 ```
 
@@ -640,7 +640,7 @@ MBEDTLS_CHECK_RETURN_TYPICAL int mbedtls_aes_setkey_dec ( mbedtls_aes_context * 
 **Форма вызова [`mbedtls_aes_setkey_dec`](../crypto.lm2#L13552):**
 
 ```lm2
-crypto\mbedtls\mbedtls_aes_setkey_dec(input_ctx input_key input_keybits)
+crypto.mbedtls\mbedtls_aes_setkey_dec(input_ctx input_key input_keybits)
 ```
 
 <details>
@@ -682,7 +682,7 @@ MBEDTLS_CHECK_RETURN_TYPICAL int mbedtls_aes_setkey_enc ( mbedtls_aes_context * 
 **Форма вызова [`mbedtls_aes_setkey_enc`](../crypto.lm2#L13562):**
 
 ```lm2
-crypto\mbedtls\mbedtls_aes_setkey_enc(input_ctx input_key input_keybits)
+crypto.mbedtls\mbedtls_aes_setkey_enc(input_ctx input_key input_keybits)
 ```
 
 <details>
@@ -719,7 +719,7 @@ void mbedtls_aes_xts_free ( mbedtls_aes_xts_context * ctx )
 **Форма вызова [`mbedtls_aes_xts_free`](../crypto.lm2#L21729):**
 
 ```lm2
-crypto\mbedtls\mbedtls_aes_xts_free(input_ctx)
+crypto.mbedtls\mbedtls_aes_xts_free(input_ctx)
 ```
 
 **Реализация C:** [aes.c:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=ru#line-513)
@@ -749,7 +749,7 @@ void mbedtls_aes_xts_init ( mbedtls_aes_xts_context * ctx )
 **Форма вызова [`mbedtls_aes_xts_init`](../crypto.lm2#L21735):**
 
 ```lm2
-crypto\mbedtls\mbedtls_aes_xts_init(input_ctx)
+crypto.mbedtls\mbedtls_aes_xts_init(input_ctx)
 ```
 
 <details>
@@ -791,7 +791,7 @@ MBEDTLS_CHECK_RETURN_TYPICAL int mbedtls_aes_xts_setkey_dec ( mbedtls_aes_xts_co
 **Форма вызова [`mbedtls_aes_xts_setkey_dec`](../crypto.lm2#L13722):**
 
 ```lm2
-crypto\mbedtls\mbedtls_aes_xts_setkey_dec(input_ctx input_key input_keybits)
+crypto.mbedtls\mbedtls_aes_xts_setkey_dec(input_ctx input_key input_keybits)
 ```
 
 **Реализация C:** [aes.c:806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=ru#line-806)
@@ -826,7 +826,7 @@ MBEDTLS_CHECK_RETURN_TYPICAL int mbedtls_aes_xts_setkey_enc ( mbedtls_aes_xts_co
 **Форма вызова [`mbedtls_aes_xts_setkey_enc`](../crypto.lm2#L13733):**
 
 ```lm2
-crypto\mbedtls\mbedtls_aes_xts_setkey_enc(input_ctx input_key input_keybits)
+crypto.mbedtls\mbedtls_aes_xts_setkey_enc(input_ctx input_key input_keybits)
 ```
 
 **Реализация C:** [aes.c:782](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=ru#line-782)
@@ -864,7 +864,7 @@ int mbedtls_aria_crypt_cbc ( mbedtls_aria_context * ctx , int mode , size_t leng
 **Форма вызова [`mbedtls_aria_crypt_cbc`](../crypto.lm2#L13862):**
 
 ```lm2
-crypto\mbedtls\mbedtls_aria_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
+crypto.mbedtls\mbedtls_aria_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
 ```
 
 <details>
@@ -919,7 +919,7 @@ int mbedtls_aria_crypt_cfb128 ( mbedtls_aria_context * ctx , int mode , size_t l
 **Форма вызова [`mbedtls_aria_crypt_cfb128`](../crypto.lm2#L13835):**
 
 ```lm2
-crypto\mbedtls\mbedtls_aria_crypt_cfb128(input_ctx input_mode input_length input_iv_off input_iv input_input input_output)
+crypto.mbedtls\mbedtls_aria_crypt_cfb128(input_ctx input_mode input_length input_iv_off input_iv input_input input_output)
 ```
 
 <details>
@@ -972,7 +972,7 @@ int mbedtls_aria_crypt_ctr ( mbedtls_aria_context * ctx , size_t length , size_t
 **Форма вызова [`mbedtls_aria_crypt_ctr`](../crypto.lm2#L13891):**
 
 ```lm2
-crypto\mbedtls\mbedtls_aria_crypt_ctr(input_ctx input_length input_nc_off input_nonce_counter input_stream_block input_input input_output)
+crypto.mbedtls\mbedtls_aria_crypt_ctr(input_ctx input_length input_nc_off input_nonce_counter input_stream_block input_input input_output)
 ```
 
 <details>
@@ -1038,7 +1038,7 @@ int mbedtls_aria_crypt_ecb ( mbedtls_aria_context * ctx , const unsigned char in
 **Форма вызова [`mbedtls_aria_crypt_ecb`](../crypto.lm2#L13806):**
 
 ```lm2
-crypto\mbedtls\mbedtls_aria_crypt_ecb(input_ctx input_input input_output)
+crypto.mbedtls\mbedtls_aria_crypt_ecb(input_ctx input_input input_output)
 ```
 
 <details>
@@ -1079,7 +1079,7 @@ void mbedtls_aria_free ( mbedtls_aria_context * ctx )
 **Форма вызова [`mbedtls_aria_free`](../crypto.lm2#L21746):**
 
 ```lm2
-crypto\mbedtls\mbedtls_aria_free(input_ctx)
+crypto.mbedtls\mbedtls_aria_free(input_ctx)
 ```
 
 <details>
@@ -1116,7 +1116,7 @@ void mbedtls_aria_init ( mbedtls_aria_context * ctx )
 **Форма вызова [`mbedtls_aria_init`](../crypto.lm2#L21752):**
 
 ```lm2
-crypto\mbedtls\mbedtls_aria_init(input_ctx)
+crypto.mbedtls\mbedtls_aria_init(input_ctx)
 ```
 
 <details>
@@ -1157,7 +1157,7 @@ int mbedtls_aria_self_test ( int verbose )
 **Форма вызова [`mbedtls_aria_self_test`](../crypto.lm2#L10050):**
 
 ```lm2
-crypto\mbedtls\mbedtls_aria_self_test(input_verbose)
+crypto.mbedtls\mbedtls_aria_self_test(input_verbose)
 ```
 
 <details>
@@ -1199,7 +1199,7 @@ int mbedtls_aria_setkey_dec ( mbedtls_aria_context * ctx , const unsigned char *
 **Форма вызова [`mbedtls_aria_setkey_dec`](../crypto.lm2#L13779):**
 
 ```lm2
-crypto\mbedtls\mbedtls_aria_setkey_dec(input_ctx input_key input_keybits)
+crypto.mbedtls\mbedtls_aria_setkey_dec(input_ctx input_key input_keybits)
 ```
 
 <details>
@@ -1241,7 +1241,7 @@ int mbedtls_aria_setkey_enc ( mbedtls_aria_context * ctx , const unsigned char *
 **Форма вызова [`mbedtls_aria_setkey_enc`](../crypto.lm2#L13789):**
 
 ```lm2
-crypto\mbedtls\mbedtls_aria_setkey_enc(input_ctx input_key input_keybits)
+crypto.mbedtls\mbedtls_aria_setkey_enc(input_ctx input_key input_keybits)
 ```
 
 <details>
@@ -1282,7 +1282,7 @@ const mbedtls_asn1_named_data * mbedtls_asn1_find_named_data ( const mbedtls_asn
 **Форма вызова [`mbedtls_asn1_find_named_data`](../crypto.lm2#L12226):**
 
 ```lm2
-crypto\mbedtls\mbedtls_asn1_find_named_data(input_list input_oid input_len)
+crypto.mbedtls\mbedtls_asn1_find_named_data(input_list input_oid input_len)
 ```
 
 **Реализация C:** [asn1parse.c:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=ru#line-453)
@@ -1314,7 +1314,7 @@ void MBEDTLS_DEPRECATED mbedtls_asn1_free_named_data ( mbedtls_asn1_named_data *
 **Форма вызова [`mbedtls_asn1_free_named_data`](../crypto.lm2#L21764):**
 
 ```lm2
-crypto\mbedtls\mbedtls_asn1_free_named_data(input_entry)
+crypto.mbedtls\mbedtls_asn1_free_named_data(input_entry)
 ```
 
 <details>
@@ -1352,7 +1352,7 @@ void mbedtls_asn1_free_named_data_list ( mbedtls_asn1_named_data * * head )
 **Форма вызова [`mbedtls_asn1_free_named_data_list`](../crypto.lm2#L22727):**
 
 ```lm2
-crypto\mbedtls\mbedtls_asn1_free_named_data_list(input_head)
+crypto.mbedtls\mbedtls_asn1_free_named_data_list(input_head)
 ```
 
 **Реализация C:** [asn1parse.c:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=ru#line-433)
@@ -1382,7 +1382,7 @@ void mbedtls_asn1_free_named_data_list_shallow ( mbedtls_asn1_named_data * name 
 **Форма вызова [`mbedtls_asn1_free_named_data_list_shallow`](../crypto.lm2#L21774):**
 
 ```lm2
-crypto\mbedtls\mbedtls_asn1_free_named_data_list_shallow(input_name)
+crypto.mbedtls\mbedtls_asn1_free_named_data_list_shallow(input_name)
 ```
 
 **Реализация C:** [asn1parse.c:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=ru#line-445)
@@ -1417,7 +1417,7 @@ int mbedtls_asn1_get_alg ( unsigned char * * p , const unsigned char * end , mbe
 **Форма вызова [`mbedtls_asn1_get_alg`](../crypto.lm2#L20318):**
 
 ```lm2
-crypto\mbedtls\mbedtls_asn1_get_alg(input_p input_end input_alg input_params)
+crypto.mbedtls\mbedtls_asn1_get_alg(input_p input_end input_alg input_params)
 ```
 
 **Реализация C:** [asn1parse.c:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=ru#line-351)
@@ -1451,7 +1451,7 @@ int mbedtls_asn1_get_alg_null ( unsigned char * * p , const unsigned char * end 
 **Форма вызова [`mbedtls_asn1_get_alg_null`](../crypto.lm2#L20298):**
 
 ```lm2
-crypto\mbedtls\mbedtls_asn1_get_alg_null(input_p input_end input_alg)
+crypto.mbedtls\mbedtls_asn1_get_alg_null(input_p input_end input_alg)
 ```
 
 **Реализация C:** [asn1parse.c:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=ru#line-399)
@@ -1487,7 +1487,7 @@ An ASN.1 , error code, если входные данные не начинаю�
 **Форма вызова [`mbedtls_asn1_get_bitstring`](../crypto.lm2#L20280):**
 
 ```lm2
-crypto\mbedtls\mbedtls_asn1_get_bitstring(input_p input_end input_bs)
+crypto.mbedtls\mbedtls_asn1_get_bitstring(input_p input_end input_bs)
 ```
 
 **Реализация C:** [asn1parse.c:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=ru#line-182)
@@ -1523,7 +1523,7 @@ error code ASN.1 , если ввод не начинается с действи
 **Форма вызова [`mbedtls_asn1_get_bitstring_null`](../crypto.lm2#L20400):**
 
 ```lm2
-crypto\mbedtls\mbedtls_asn1_get_bitstring_null(input_p input_end input_len)
+crypto.mbedtls\mbedtls_asn1_get_bitstring_null(input_p input_end input_len)
 ```
 
 <details>
@@ -1565,7 +1565,7 @@ error code ASN.1 , если ввод не начинается с действи
 **Форма вызова [`mbedtls_asn1_get_bool`](../crypto.lm2#L20240):**
 
 ```lm2
-crypto\mbedtls\mbedtls_asn1_get_bool(input_p input_end input_val)
+crypto.mbedtls\mbedtls_asn1_get_bool(input_p input_end input_val)
 ```
 
 **Реализация C:** [asn1parse.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=ru#line-80)
@@ -1601,7 +1601,7 @@ error code ASN.1 , если ввод не начинается с допусти
 **Форма вызова [`mbedtls_asn1_get_enum`](../crypto.lm2#L20251):**
 
 ```lm2
-crypto\mbedtls\mbedtls_asn1_get_enum(input_p input_end input_val)
+crypto.mbedtls\mbedtls_asn1_get_enum(input_p input_end input_val)
 ```
 
 **Реализация C:** [asn1parse.c:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=ru#line-155)
@@ -1637,7 +1637,7 @@ error code ASN.1 , если ввод не начинается с допусти
 **Форма вызова [`mbedtls_asn1_get_int`](../crypto.lm2#L20262):**
 
 ```lm2
-crypto\mbedtls\mbedtls_asn1_get_int(input_p input_end input_val)
+crypto.mbedtls\mbedtls_asn1_get_int(input_p input_end input_val)
 ```
 
 **Реализация C:** [asn1parse.c:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=ru#line-148)
@@ -1673,7 +1673,7 @@ int mbedtls_asn1_get_len ( unsigned char * * p , const unsigned char * end , siz
 **Форма вызова [`mbedtls_asn1_get_len`](../crypto.lm2#L20412):**
 
 ```lm2
-crypto\mbedtls\mbedtls_asn1_get_len(input_p input_end input_len)
+crypto.mbedtls\mbedtls_asn1_get_len(input_p input_end input_len)
 ```
 
 <a id="worked-capi_e01732b891deb179"></a>
@@ -1682,7 +1682,7 @@ crypto\mbedtls\mbedtls_asn1_get_len(input_p input_end input_len)
 Проверим, успешно ли завершился вызов `mbedtls_asn1_get_len`.
 
 ```lm2
-int: status := crypto\mbedtls\mbedtls_asn1_get_len(p end len), succeeded := status = 0
+int: status := crypto.mbedtls\mbedtls_asn1_get_len(p end len), succeeded := status = 0
 ```
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -1727,7 +1727,7 @@ error code ASN.1 , если ввод не начинается с допусти
 **Форма вызова [`mbedtls_asn1_get_mpi`](../crypto.lm2#L20365):**
 
 ```lm2
-crypto\mbedtls\mbedtls_asn1_get_mpi(input_p input_end input_X)
+crypto.mbedtls\mbedtls_asn1_get_mpi(input_p input_end input_X)
 ```
 
 **Реализация C:** [asn1parse.c:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=ru#line-163)
@@ -1766,7 +1766,7 @@ error code ASN.1 , если ввод не начинается с действи
 **Форма вызова [`mbedtls_asn1_get_sequence_of`](../crypto.lm2#L20346):**
 
 ```lm2
-crypto\mbedtls\mbedtls_asn1_get_sequence_of(input_p input_end input_cur input_tag)
+crypto.mbedtls\mbedtls_asn1_get_sequence_of(input_p input_end input_cur input_tag)
 ```
 
 <details>
@@ -1820,7 +1820,7 @@ int mbedtls_asn1_get_tag ( unsigned char * * p , const unsigned char * end , siz
 **Форма вызова [`mbedtls_asn1_get_tag`](../crypto.lm2#L20435):**
 
 ```lm2
-crypto\mbedtls\mbedtls_asn1_get_tag(input_p input_end input_len input_tag)
+crypto.mbedtls\mbedtls_asn1_get_tag(input_p input_end input_len input_tag)
 ```
 
 **Реализация C:** [asn1parse.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=ru#line-61)
@@ -1850,7 +1850,7 @@ void mbedtls_asn1_sequence_free ( mbedtls_asn1_sequence * seq )
 **Форма вызова [`mbedtls_asn1_sequence_free`](../crypto.lm2#L21785):**
 
 ```lm2
-crypto\mbedtls\mbedtls_asn1_sequence_free(input_seq)
+crypto.mbedtls\mbedtls_asn1_sequence_free(input_seq)
 ```
 
 <details>
@@ -1900,7 +1900,7 @@ mbedtls_asn1_named_data * mbedtls_asn1_store_named_data ( mbedtls_asn1_named_dat
 **Форма вызова [`mbedtls_asn1_store_named_data`](../crypto.lm2#L19980):**
 
 ```lm2
-crypto\mbedtls\mbedtls_asn1_store_named_data(input_list input_oid input_oid_len input_val input_val_len)
+crypto.mbedtls\mbedtls_asn1_store_named_data(input_list input_oid input_oid_len input_val input_val_len)
 ```
 
 <details>
@@ -1953,7 +1953,7 @@ A, перенаправленного из callback.
 **Форма вызова [`mbedtls_asn1_traverse_sequence_of`](../crypto.lm2#L20505):**
 
 ```lm2
-crypto\mbedtls\mbedtls_asn1_traverse_sequence_of(input_p input_end input_tag_must_mask input_tag_must_val input_tag_may_mask input_tag_may_val input_cb input_ctx)
+crypto.mbedtls\mbedtls_asn1_traverse_sequence_of(input_p input_end input_tag_must_mask input_tag_must_val input_tag_may_mask input_tag_may_val input_cb input_ctx)
 ```
 
 <details>
@@ -2025,7 +2025,7 @@ int mbedtls_asn1_write_algorithm_identifier ( unsigned char * * p , const unsign
 **Форма вызова [`mbedtls_asn1_write_algorithm_identifier`](../crypto.lm2#L20071):**
 
 ```lm2
-crypto\mbedtls\mbedtls_asn1_write_algorithm_identifier(input_p input_start input_oid input_oid_len input_par_len)
+crypto.mbedtls\mbedtls_asn1_write_algorithm_identifier(input_p input_start input_oid input_oid_len input_par_len)
 ```
 
 <details>
@@ -2070,7 +2070,7 @@ int mbedtls_asn1_write_algorithm_identifier_ext ( unsigned char * * p , const un
 **Форма вызова [`mbedtls_asn1_write_algorithm_identifier_ext`](../crypto.lm2#L20093):**
 
 ```lm2
-crypto\mbedtls\mbedtls_asn1_write_algorithm_identifier_ext(input_p input_start input_oid input_oid_len input_par_len input_has_par)
+crypto.mbedtls\mbedtls_asn1_write_algorithm_identifier_ext(input_p input_start input_oid input_oid_len input_par_len input_has_par)
 ```
 
 <details>
@@ -2113,7 +2113,7 @@ int mbedtls_asn1_write_bitstring ( unsigned char * * p , const unsigned char * s
 **Форма вызова [`mbedtls_asn1_write_bitstring`](../crypto.lm2#L20110):**
 
 ```lm2
-crypto\mbedtls\mbedtls_asn1_write_bitstring(input_p input_start input_buf input_bits)
+crypto.mbedtls\mbedtls_asn1_write_bitstring(input_p input_start input_buf input_bits)
 ```
 
 <details>
@@ -2155,7 +2155,7 @@ int mbedtls_asn1_write_bool ( unsigned char * * p , const unsigned char * start 
 **Форма вызова [`mbedtls_asn1_write_bool`](../crypto.lm2#L20162):**
 
 ```lm2
-crypto\mbedtls\mbedtls_asn1_write_bool(input_p input_start input_boolean)
+crypto.mbedtls\mbedtls_asn1_write_bool(input_p input_start input_boolean)
 ```
 
 <details>
@@ -2197,7 +2197,7 @@ int mbedtls_asn1_write_enum ( unsigned char * * p , const unsigned char * start 
 **Форма вызова [`mbedtls_asn1_write_enum`](../crypto.lm2#L20177):**
 
 ```lm2
-crypto\mbedtls\mbedtls_asn1_write_enum(input_p input_start input_val)
+crypto.mbedtls\mbedtls_asn1_write_enum(input_p input_start input_val)
 ```
 
 <details>
@@ -2240,7 +2240,7 @@ int mbedtls_asn1_write_ia5_string ( unsigned char * * p , const unsigned char * 
 **Форма вызова [`mbedtls_asn1_write_ia5_string`](../crypto.lm2#L20030):**
 
 ```lm2
-crypto\mbedtls\mbedtls_asn1_write_ia5_string(input_p input_start input_text input_text_len)
+crypto.mbedtls\mbedtls_asn1_write_ia5_string(input_p input_start input_text input_text_len)
 ```
 
 <details>
@@ -2282,7 +2282,7 @@ int mbedtls_asn1_write_int ( unsigned char * * p , const unsigned char * start ,
 **Форма вызова [`mbedtls_asn1_write_int`](../crypto.lm2#L20186):**
 
 ```lm2
-crypto\mbedtls\mbedtls_asn1_write_int(input_p input_start input_val)
+crypto.mbedtls\mbedtls_asn1_write_int(input_p input_start input_val)
 ```
 
 <details>
@@ -2324,7 +2324,7 @@ int mbedtls_asn1_write_len ( unsigned char * * p , const unsigned char * start ,
 **Форма вызова [`mbedtls_asn1_write_len`](../crypto.lm2#L20451):**
 
 ```lm2
-crypto\mbedtls\mbedtls_asn1_write_len(input_p input_start input_len)
+crypto.mbedtls\mbedtls_asn1_write_len(input_p input_start input_len)
 ```
 
 <a id="worked-capi_b433f1b00a1f97c1"></a>
@@ -2334,7 +2334,7 @@ crypto\mbedtls\mbedtls_asn1_write_len(input_p input_start input_len)
 
 ```lm2
 int:
-    observed := crypto\mbedtls\mbedtls_asn1_write_len(p start len)
+    observed := crypto.mbedtls\mbedtls_asn1_write_len(p start len)
     matches := observed = expected
 ```
 
@@ -2379,7 +2379,7 @@ int mbedtls_asn1_write_mpi ( unsigned char * * p , const unsigned char * start ,
 **Форма вызова [`mbedtls_asn1_write_mpi`](../crypto.lm2#L20223):**
 
 ```lm2
-crypto\mbedtls\mbedtls_asn1_write_mpi(input_p input_start input_X)
+crypto.mbedtls\mbedtls_asn1_write_mpi(input_p input_start input_X)
 ```
 
 <details>
@@ -2422,7 +2422,7 @@ int mbedtls_asn1_write_named_bitstring ( unsigned char * * p , const unsigned ch
 **Форма вызова [`mbedtls_asn1_write_named_bitstring`](../crypto.lm2#L20120):**
 
 ```lm2
-crypto\mbedtls\mbedtls_asn1_write_named_bitstring(input_p input_start input_buf input_bits)
+crypto.mbedtls\mbedtls_asn1_write_named_bitstring(input_p input_start input_buf input_bits)
 ```
 
 <details>
@@ -2465,7 +2465,7 @@ int mbedtls_asn1_write_null ( unsigned char * * p , const unsigned char * start 
 **Форма вызова [`mbedtls_asn1_write_null`](../crypto.lm2#L19994):**
 
 ```lm2
-crypto\mbedtls\mbedtls_asn1_write_null(input_p input_start)
+crypto.mbedtls\mbedtls_asn1_write_null(input_p input_start)
 ```
 
 <details>
@@ -2508,7 +2508,7 @@ int mbedtls_asn1_write_octet_string ( unsigned char * * p , const unsigned char 
 **Форма вызова [`mbedtls_asn1_write_octet_string`](../crypto.lm2#L20136):**
 
 ```lm2
-crypto\mbedtls\mbedtls_asn1_write_octet_string(input_p input_start input_buf input_size)
+crypto.mbedtls\mbedtls_asn1_write_octet_string(input_p input_start input_buf input_size)
 ```
 
 <details>
@@ -2551,7 +2551,7 @@ int mbedtls_asn1_write_oid ( unsigned char * * p , const unsigned char * start ,
 **Форма вызова [`mbedtls_asn1_write_oid`](../crypto.lm2#L20012):**
 
 ```lm2
-crypto\mbedtls\mbedtls_asn1_write_oid(input_p input_start input_oid input_oid_len)
+crypto.mbedtls\mbedtls_asn1_write_oid(input_p input_start input_oid input_oid_len)
 ```
 
 <details>
@@ -2594,7 +2594,7 @@ int mbedtls_asn1_write_printable_string ( unsigned char * * p , const unsigned c
 **Форма вызова [`mbedtls_asn1_write_printable_string`](../crypto.lm2#L20041):**
 
 ```lm2
-crypto\mbedtls\mbedtls_asn1_write_printable_string(input_p input_start input_text input_text_len)
+crypto.mbedtls\mbedtls_asn1_write_printable_string(input_p input_start input_text input_text_len)
 ```
 
 <details>
@@ -2637,7 +2637,7 @@ int mbedtls_asn1_write_raw_buffer ( unsigned char * * p , const unsigned char * 
 **Форма вызова [`mbedtls_asn1_write_raw_buffer`](../crypto.lm2#L20146):**
 
 ```lm2
-crypto\mbedtls\mbedtls_asn1_write_raw_buffer(input_p input_start input_buf input_size)
+crypto.mbedtls\mbedtls_asn1_write_raw_buffer(input_p input_start input_buf input_size)
 ```
 
 <details>
@@ -2679,7 +2679,7 @@ int mbedtls_asn1_write_tag ( unsigned char * * p , const unsigned char * start ,
 **Форма вызова [`mbedtls_asn1_write_tag`](../crypto.lm2#L20467):**
 
 ```lm2
-crypto\mbedtls\mbedtls_asn1_write_tag(input_p input_start input_tag)
+crypto.mbedtls\mbedtls_asn1_write_tag(input_p input_start input_tag)
 ```
 
 <details>
@@ -2723,7 +2723,7 @@ int mbedtls_asn1_write_tagged_string ( unsigned char * * p , const unsigned char
 **Форма вызова [`mbedtls_asn1_write_tagged_string`](../crypto.lm2#L20207):**
 
 ```lm2
-crypto\mbedtls\mbedtls_asn1_write_tagged_string(input_p input_start input_tag input_text input_text_len)
+crypto.mbedtls\mbedtls_asn1_write_tagged_string(input_p input_start input_tag input_text input_text_len)
 ```
 
 <details>
@@ -2766,7 +2766,7 @@ int mbedtls_asn1_write_utf8_string ( unsigned char * * p , const unsigned char *
 **Форма вызова [`mbedtls_asn1_write_utf8_string`](../crypto.lm2#L20052):**
 
 ```lm2
-crypto\mbedtls\mbedtls_asn1_write_utf8_string(input_p input_start input_text input_text_len)
+crypto.mbedtls\mbedtls_asn1_write_utf8_string(input_p input_start input_text input_text_len)
 ```
 
 <details>
@@ -2809,7 +2809,7 @@ int mbedtls_base64_decode ( unsigned char * dst , size_t dlen , size_t * olen , 
 **Форма вызова [`mbedtls_base64_decode`](../crypto.lm2#L20621):**
 
 ```lm2
-crypto\mbedtls\mbedtls_base64_decode(input_dst input_dlen input_olen input_src input_slen)
+crypto.mbedtls\mbedtls_base64_decode(input_dst input_dlen input_olen input_src input_slen)
 ```
 
 <details>
@@ -2854,7 +2854,7 @@ int mbedtls_base64_encode ( unsigned char * dst , size_t dlen , size_t * olen , 
 **Форма вызова [`mbedtls_base64_encode`](../crypto.lm2#L20634):**
 
 ```lm2
-crypto\mbedtls\mbedtls_base64_encode(input_dst input_dlen input_olen input_src input_slen)
+crypto.mbedtls\mbedtls_base64_encode(input_dst input_dlen input_olen input_src input_slen)
 ```
 
 <details>
@@ -2889,14 +2889,14 @@ MoreSystemsMbedtlsBase64:
         size_t:
             required := 0
             written := 0
-        Standard\assert(crypto\mbedtls\mbedtls_base64_encode(0 0 @required @binary[0] 3) = MbedtlsNative\MBEDTLS_ERR_BASE64_BUFFER_TOO_SMALL())
+        Standard\assert(crypto.mbedtls\mbedtls_base64_encode(0 0 @required @binary[0] 3) = MbedtlsNative\MBEDTLS_ERR_BASE64_BUFFER_TOO_SMALL())
         Standard\assert(required = 5)
-        Standard\assert(crypto\mbedtls\mbedtls_base64_encode(@encoded[0] 5 @written @binary[0] 3) = 0)
+        Standard\assert(crypto.mbedtls\mbedtls_base64_encode(@encoded[0] 5 @written @binary[0] 3) = 0)
         Standard\assert(written = 4 && Standard\memcmp(@encoded[0] "AP9B" 5) = 0)
-        Standard\assert(crypto\mbedtls\mbedtls_base64_decode(@restored[0] 3 @written @encoded[0] 4) = 0)
+        Standard\assert(crypto.mbedtls\mbedtls_base64_decode(@restored[0] 3 @written @encoded[0] 4) = 0)
         Standard\assert(written = 3 && Standard\memcmp(@restored[0] @binary[0] 3) = 0)
         invalid :[]uchar [65 36 57 66]
-        Standard\assert(crypto\mbedtls\mbedtls_base64_decode(@restored[0] 3 @written @invalid[0] 4) = MbedtlsNative\MBEDTLS_ERR_BASE64_INVALID_CHARACTER())
+        Standard\assert(crypto.mbedtls\mbedtls_base64_decode(@restored[0] 3 @written @invalid[0] 4) = MbedtlsNative\MBEDTLS_ERR_BASE64_INVALID_CHARACTER())
         Standard\puts("Base64: 00 FF 41 -> AP9B -> 00 FF 41")
         return: 0
 ```
@@ -2928,7 +2928,7 @@ int mbedtls_base64_self_test ( int verbose )
 **Форма вызова [`mbedtls_base64_self_test`](../crypto.lm2#L10057):**
 
 ```lm2
-crypto\mbedtls\mbedtls_base64_self_test(input_verbose)
+crypto.mbedtls\mbedtls_base64_self_test(input_verbose)
 ```
 
 **Реализация C:** [base64.c:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbase64.c&lang=ru#line-277)
@@ -2961,7 +2961,7 @@ extern void * mbedtls_calloc ( size_t n , size_t size )
 **Форма вызова [`mbedtls_calloc`](../crypto.lm2#L22772):**
 
 ```lm2
-crypto\mbedtls\mbedtls_calloc(input_n input_size)
+crypto.mbedtls\mbedtls_calloc(input_n input_size)
 ```
 
 **Реализация C:** [platform.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-47)
@@ -2999,7 +2999,7 @@ int mbedtls_camellia_crypt_cbc ( mbedtls_camellia_context * ctx , int mode , siz
 **Форма вызова [`mbedtls_camellia_crypt_cbc`](../crypto.lm2#L14071):**
 
 ```lm2
-crypto\mbedtls\mbedtls_camellia_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
+crypto.mbedtls\mbedtls_camellia_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
 ```
 
 <details>
@@ -3048,7 +3048,7 @@ int mbedtls_camellia_crypt_cfb128 ( mbedtls_camellia_context * ctx , int mode , 
 **Форма вызова [`mbedtls_camellia_crypt_cfb128`](../crypto.lm2#L14046):**
 
 ```lm2
-crypto\mbedtls\mbedtls_camellia_crypt_cfb128(input_ctx input_mode input_length input_iv_off input_iv input_input input_output)
+crypto.mbedtls\mbedtls_camellia_crypt_cfb128(input_ctx input_mode input_length input_iv_off input_iv input_input input_output)
 ```
 
 <details>
@@ -3099,7 +3099,7 @@ int mbedtls_camellia_crypt_ctr ( mbedtls_camellia_context * ctx , size_t length 
 **Форма вызова [`mbedtls_camellia_crypt_ctr`](../crypto.lm2#L14097):**
 
 ```lm2
-crypto\mbedtls\mbedtls_camellia_crypt_ctr(input_ctx input_length input_nc_off input_nonce_counter input_stream_block input_input input_output)
+crypto.mbedtls\mbedtls_camellia_crypt_ctr(input_ctx input_length input_nc_off input_nonce_counter input_stream_block input_input input_output)
 ```
 
 <details>
@@ -3166,7 +3166,7 @@ int mbedtls_camellia_crypt_ecb ( mbedtls_camellia_context * ctx , int mode , con
 **Форма вызова [`mbedtls_camellia_crypt_ecb`](../crypto.lm2#L14018):**
 
 ```lm2
-crypto\mbedtls\mbedtls_camellia_crypt_ecb(input_ctx input_mode input_input input_output)
+crypto.mbedtls\mbedtls_camellia_crypt_ecb(input_ctx input_mode input_input input_output)
 ```
 
 <details>
@@ -3203,7 +3203,7 @@ void mbedtls_camellia_free ( mbedtls_camellia_context * ctx )
 **Форма вызова [`mbedtls_camellia_free`](../crypto.lm2#L21796):**
 
 ```lm2
-crypto\mbedtls\mbedtls_camellia_free(input_ctx)
+crypto.mbedtls\mbedtls_camellia_free(input_ctx)
 ```
 
 <details>
@@ -3240,7 +3240,7 @@ void mbedtls_camellia_init ( mbedtls_camellia_context * ctx )
 **Форма вызова [`mbedtls_camellia_init`](../crypto.lm2#L21802):**
 
 ```lm2
-crypto\mbedtls\mbedtls_camellia_init(input_ctx)
+crypto.mbedtls\mbedtls_camellia_init(input_ctx)
 ```
 
 **Реализация C:** [camellia.c:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcamellia.c&lang=ru#line-274)
@@ -3272,7 +3272,7 @@ int mbedtls_camellia_self_test ( int verbose )
 **Форма вызова [`mbedtls_camellia_self_test`](../crypto.lm2#L10064):**
 
 ```lm2
-crypto\mbedtls\mbedtls_camellia_self_test(input_verbose)
+crypto.mbedtls\mbedtls_camellia_self_test(input_verbose)
 ```
 
 <a id="worked-capi_e27e9e53b0f35970"></a>
@@ -3283,7 +3283,7 @@ crypto\mbedtls\mbedtls_camellia_self_test(input_verbose)
 ```lm2
 int:
     verbose := 0
-    status := crypto\mbedtls\mbedtls_camellia_self_test(verbose)
+    status := crypto.mbedtls\mbedtls_camellia_self_test(verbose)
     passed := status = 0
 ```
 
@@ -3321,7 +3321,7 @@ int mbedtls_camellia_setkey_dec ( mbedtls_camellia_context * ctx , const unsigne
 **Форма вызова [`mbedtls_camellia_setkey_dec`](../crypto.lm2#L13991):**
 
 ```lm2
-crypto\mbedtls\mbedtls_camellia_setkey_dec(input_ctx input_key input_keybits)
+crypto.mbedtls\mbedtls_camellia_setkey_dec(input_ctx input_key input_keybits)
 ```
 
 <details>
@@ -3365,7 +3365,7 @@ int mbedtls_camellia_setkey_enc ( mbedtls_camellia_context * ctx , const unsigne
 **Форма вызова [`mbedtls_camellia_setkey_enc`](../crypto.lm2#L14000):**
 
 ```lm2
-crypto\mbedtls\mbedtls_camellia_setkey_enc(input_ctx input_key input_keybits)
+crypto.mbedtls\mbedtls_camellia_setkey_enc(input_ctx input_key input_keybits)
 ```
 
 <details>
@@ -3417,7 +3417,7 @@ error code, зависящий от шифрования, при сбое выч
 **Форма вызова [`mbedtls_ccm_auth_decrypt`](../crypto.lm2#L14239):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ccm_auth_decrypt(input_ctx input_length input_iv input_iv_len input_ad input_ad_len input_input input_output input_tag input_tag_len)
+crypto.mbedtls\mbedtls_ccm_auth_decrypt(input_ctx input_length input_iv input_iv_len input_ad input_ad_len input_input input_output input_tag input_tag_len)
 ```
 
 **Реализация C:** [ccm.c:633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fccm.c&lang=ru#line-633)
@@ -3459,7 +3459,7 @@ CCM или error code, зависящий от шифрования, в случ
 **Форма вызова [`mbedtls_ccm_encrypt_and_tag`](../crypto.lm2#L14299):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ccm_encrypt_and_tag(input_ctx input_length input_iv input_iv_len input_ad input_ad_len input_input input_output input_tag input_tag_len)
+crypto.mbedtls\mbedtls_ccm_encrypt_and_tag(input_ctx input_length input_iv input_iv_len input_ad input_ad_len input_input input_output input_tag input_tag_len)
 ```
 
 <details>
@@ -3504,7 +3504,7 @@ int mbedtls_ccm_finish ( mbedtls_ccm_context * ctx , unsigned char * tag , size_
 **Форма вызова [`mbedtls_ccm_finish`](../crypto.lm2#L14201):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ccm_finish(input_ctx input_tag input_tag_len)
+crypto.mbedtls\mbedtls_ccm_finish(input_ctx input_tag input_tag_len)
 ```
 
 <details>
@@ -3545,7 +3545,7 @@ void mbedtls_ccm_free ( mbedtls_ccm_context * ctx )
 **Форма вызова [`mbedtls_ccm_free`](../crypto.lm2#L21813):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ccm_free(input_ctx)
+crypto.mbedtls\mbedtls_ccm_free(input_ctx)
 ```
 
 <details>
@@ -3582,7 +3582,7 @@ void mbedtls_ccm_init ( mbedtls_ccm_context * ctx )
 **Форма вызова [`mbedtls_ccm_init`](../crypto.lm2#L21820):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ccm_init(input_ctx)
+crypto.mbedtls\mbedtls_ccm_init(input_ctx)
 ```
 
 <details>
@@ -3622,7 +3622,7 @@ int mbedtls_ccm_self_test ( int verbose )
 **Форма вызова [`mbedtls_ccm_self_test`](../crypto.lm2#L10071):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ccm_self_test(input_verbose)
+crypto.mbedtls\mbedtls_ccm_self_test(input_verbose)
 ```
 
 <a id="worked-capi_9f830c39cb741946"></a>
@@ -3633,7 +3633,7 @@ crypto\mbedtls\mbedtls_ccm_self_test(input_verbose)
 ```lm2
 int:
     verbose := 0
-    status := crypto\mbedtls\mbedtls_ccm_self_test(verbose)
+    status := crypto.mbedtls\mbedtls_ccm_self_test(verbose)
     passed := status = 0
 ```
 
@@ -3672,7 +3672,7 @@ int mbedtls_ccm_set_lengths ( mbedtls_ccm_context * ctx , size_t total_ad_len , 
 **Форма вызова [`mbedtls_ccm_set_lengths`](../crypto.lm2#L14341):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ccm_set_lengths(input_ctx input_total_ad_len input_plaintext_len input_tag_len)
+crypto.mbedtls\mbedtls_ccm_set_lengths(input_ctx input_total_ad_len input_plaintext_len input_tag_len)
 ```
 
 <details>
@@ -3719,7 +3719,7 @@ CCM или error code, зависящий от шифрования, в случ
 **Форма вызова [`mbedtls_ccm_setkey`](../crypto.lm2#L14182):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ccm_setkey(input_ctx input_cipher input_key input_keybits)
+crypto.mbedtls\mbedtls_ccm_setkey(input_ctx input_cipher input_key input_keybits)
 ```
 
 **Реализация C:** [ccm.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fccm.c&lang=ru#line-52)
@@ -3762,7 +3762,7 @@ error code, зависящий от шифрования, при сбое выч
 **Форма вызова [`mbedtls_ccm_star_auth_decrypt`](../crypto.lm2#L14263):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ccm_star_auth_decrypt(input_ctx input_length input_iv input_iv_len input_ad input_ad_len input_input input_output input_tag input_tag_len)
+crypto.mbedtls\mbedtls_ccm_star_auth_decrypt(input_ctx input_length input_iv input_iv_len input_ad input_ad_len input_input input_output input_tag input_tag_len)
 ```
 
 <details>
@@ -3813,7 +3813,7 @@ CCM или error code, зависящий от шифрования, в случ
 **Форма вызова [`mbedtls_ccm_star_encrypt_and_tag`](../crypto.lm2#L14322):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ccm_star_encrypt_and_tag(input_ctx input_length input_iv input_iv_len input_ad input_ad_len input_input input_output input_tag input_tag_len)
+crypto.mbedtls\mbedtls_ccm_star_encrypt_and_tag(input_ctx input_length input_iv input_iv_len input_ad input_ad_len input_input input_output input_tag input_tag_len)
 ```
 
 <details>
@@ -3864,7 +3864,7 @@ int mbedtls_ccm_starts ( mbedtls_ccm_context * ctx , int mode , const unsigned c
 **Форма вызова [`mbedtls_ccm_starts`](../crypto.lm2#L14164):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ccm_starts(input_ctx input_mode input_iv input_iv_len)
+crypto.mbedtls\mbedtls_ccm_starts(input_ctx input_mode input_iv input_iv_len)
 ```
 
 <details>
@@ -3913,7 +3913,7 @@ int mbedtls_ccm_update ( mbedtls_ccm_context * ctx , const unsigned char * input
 **Форма вызова [`mbedtls_ccm_update`](../crypto.lm2#L14143):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ccm_update(input_ctx input_input input_input_len input_output input_output_size input_output_len)
+crypto.mbedtls\mbedtls_ccm_update(input_ctx input_input input_input_len input_output input_output_size input_output_len)
 ```
 
 <details>
@@ -3972,7 +3972,7 @@ int mbedtls_ccm_update_ad ( mbedtls_ccm_context * ctx , const unsigned char * ad
 **Форма вызова [`mbedtls_ccm_update_ad`](../crypto.lm2#L14116):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ccm_update_ad(input_ctx input_ad input_ad_len)
+crypto.mbedtls\mbedtls_ccm_update_ad(input_ctx input_ad input_ad_len)
 ```
 
 <details>
@@ -4024,7 +4024,7 @@ int mbedtls_chacha20_crypt ( const unsigned char key [ 32 ] , const unsigned cha
 **Форма вызова [`mbedtls_chacha20_crypt`](../crypto.lm2#L10581):**
 
 ```lm2
-crypto\mbedtls\mbedtls_chacha20_crypt(input_key input_nonce input_counter input_size input_input input_output)
+crypto.mbedtls\mbedtls_chacha20_crypt(input_key input_nonce input_counter input_size input_input input_output)
 ```
 
 <details>
@@ -4065,7 +4065,7 @@ void mbedtls_chacha20_free ( mbedtls_chacha20_context * ctx )
 **Форма вызова [`mbedtls_chacha20_free`](../crypto.lm2#L21831):**
 
 ```lm2
-crypto\mbedtls\mbedtls_chacha20_free(input_ctx)
+crypto.mbedtls\mbedtls_chacha20_free(input_ctx)
 ```
 
 <details>
@@ -4102,7 +4102,7 @@ void mbedtls_chacha20_init ( mbedtls_chacha20_context * ctx )
 **Форма вызова [`mbedtls_chacha20_init`](../crypto.lm2#L21837):**
 
 ```lm2
-crypto\mbedtls\mbedtls_chacha20_init(input_ctx)
+crypto.mbedtls\mbedtls_chacha20_init(input_ctx)
 ```
 
 <details>
@@ -4144,7 +4144,7 @@ int mbedtls_chacha20_self_test ( int verbose )
 **Форма вызова [`mbedtls_chacha20_self_test`](../crypto.lm2#L10078):**
 
 ```lm2
-crypto\mbedtls\mbedtls_chacha20_self_test(input_verbose)
+crypto.mbedtls\mbedtls_chacha20_self_test(input_verbose)
 ```
 
 **Реализация C:** [chacha20.c:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchacha20.c&lang=ru#line-526)
@@ -4178,7 +4178,7 @@ int mbedtls_chacha20_setkey ( mbedtls_chacha20_context * ctx , const unsigned ch
 **Форма вызова [`mbedtls_chacha20_setkey`](../crypto.lm2#L14373):**
 
 ```lm2
-crypto\mbedtls\mbedtls_chacha20_setkey(input_ctx input_key)
+crypto.mbedtls\mbedtls_chacha20_setkey(input_ctx input_key)
 ```
 
 <details>
@@ -4222,7 +4222,7 @@ int mbedtls_chacha20_starts ( mbedtls_chacha20_context * ctx , const unsigned ch
 **Форма вызова [`mbedtls_chacha20_starts`](../crypto.lm2#L14358):**
 
 ```lm2
-crypto\mbedtls\mbedtls_chacha20_starts(input_ctx input_nonce input_counter)
+crypto.mbedtls\mbedtls_chacha20_starts(input_ctx input_nonce input_counter)
 ```
 
 <details>
@@ -4269,7 +4269,7 @@ int mbedtls_chacha20_update ( mbedtls_chacha20_context * ctx , size_t size , con
 **Форма вызова [`mbedtls_chacha20_update`](../crypto.lm2#L14394):**
 
 ```lm2
-crypto\mbedtls\mbedtls_chacha20_update(input_ctx input_size input_input input_output)
+crypto.mbedtls\mbedtls_chacha20_update(input_ctx input_size input_input input_output)
 ```
 
 <details>
@@ -4325,7 +4325,7 @@ int mbedtls_chachapoly_auth_decrypt ( mbedtls_chachapoly_context * ctx , size_t 
 **Форма вызова [`mbedtls_chachapoly_auth_decrypt`](../crypto.lm2#L14479):**
 
 ```lm2
-crypto\mbedtls\mbedtls_chachapoly_auth_decrypt(input_ctx input_length input_nonce input_aad input_aad_len input_tag input_input input_output)
+crypto.mbedtls\mbedtls_chachapoly_auth_decrypt(input_ctx input_length input_nonce input_aad input_aad_len input_tag input_input input_output)
 ```
 
 <details>
@@ -4375,7 +4375,7 @@ int mbedtls_chachapoly_encrypt_and_tag ( mbedtls_chachapoly_context * ctx , size
 **Форма вызова [`mbedtls_chachapoly_encrypt_and_tag`](../crypto.lm2#L14511):**
 
 ```lm2
-crypto\mbedtls\mbedtls_chachapoly_encrypt_and_tag(input_ctx input_length input_nonce input_aad input_aad_len input_input input_output input_tag)
+crypto.mbedtls\mbedtls_chachapoly_encrypt_and_tag(input_ctx input_length input_nonce input_aad input_aad_len input_input input_output input_tag)
 ```
 
 <details>
@@ -4421,7 +4421,7 @@ int mbedtls_chachapoly_finish ( mbedtls_chachapoly_context * ctx , unsigned char
 **Форма вызова [`mbedtls_chachapoly_finish`](../crypto.lm2#L14548):**
 
 ```lm2
-crypto\mbedtls\mbedtls_chachapoly_finish(input_ctx input_mac)
+crypto.mbedtls\mbedtls_chachapoly_finish(input_ctx input_mac)
 ```
 
 <details>
@@ -4458,7 +4458,7 @@ void mbedtls_chachapoly_free ( mbedtls_chachapoly_context * ctx )
 **Форма вызова [`mbedtls_chachapoly_free`](../crypto.lm2#L21848):**
 
 ```lm2
-crypto\mbedtls\mbedtls_chachapoly_free(input_ctx)
+crypto.mbedtls\mbedtls_chachapoly_free(input_ctx)
 ```
 
 **Реализация C:** [chachapoly.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchachapoly.c&lang=ru#line-82)
@@ -4488,7 +4488,7 @@ void mbedtls_chachapoly_init ( mbedtls_chachapoly_context * ctx )
 **Форма вызова [`mbedtls_chachapoly_init`](../crypto.lm2#L21854):**
 
 ```lm2
-crypto\mbedtls\mbedtls_chachapoly_init(input_ctx)
+crypto.mbedtls\mbedtls_chachapoly_init(input_ctx)
 ```
 
 <details>
@@ -4546,7 +4546,7 @@ int mbedtls_chachapoly_self_test ( int verbose )
 **Форма вызова [`mbedtls_chachapoly_self_test`](../crypto.lm2#L10085):**
 
 ```lm2
-crypto\mbedtls\mbedtls_chachapoly_self_test(input_verbose)
+crypto.mbedtls\mbedtls_chachapoly_self_test(input_verbose)
 ```
 
 **Реализация C:** [chachapoly.c:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchachapoly.c&lang=ru#line-436)
@@ -4580,7 +4580,7 @@ int mbedtls_chachapoly_setkey ( mbedtls_chachapoly_context * ctx , const unsigne
 **Форма вызова [`mbedtls_chachapoly_setkey`](../crypto.lm2#L14428):**
 
 ```lm2
-crypto\mbedtls\mbedtls_chachapoly_setkey(input_ctx input_key)
+crypto.mbedtls\mbedtls_chachapoly_setkey(input_ctx input_key)
 ```
 
 **Реализация C:** [chachapoly.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchachapoly.c&lang=ru#line-96)
@@ -4615,7 +4615,7 @@ int mbedtls_chachapoly_starts ( mbedtls_chachapoly_context * ctx , const unsigne
 **Форма вызова [`mbedtls_chachapoly_starts`](../crypto.lm2#L14413):**
 
 ```lm2
-crypto\mbedtls\mbedtls_chachapoly_starts(input_ctx input_nonce input_mode)
+crypto.mbedtls\mbedtls_chachapoly_starts(input_ctx input_nonce input_mode)
 ```
 
 <details>
@@ -4665,7 +4665,7 @@ int mbedtls_chachapoly_update ( mbedtls_chachapoly_context * ctx , size_t len , 
 **Форма вызова [`mbedtls_chachapoly_update`](../crypto.lm2#L14533):**
 
 ```lm2
-crypto\mbedtls\mbedtls_chachapoly_update(input_ctx input_len input_input input_output)
+crypto.mbedtls\mbedtls_chachapoly_update(input_ctx input_len input_input input_output)
 ```
 
 <details>
@@ -4712,7 +4712,7 @@ int mbedtls_chachapoly_update_aad ( mbedtls_chachapoly_context * ctx , const uns
 **Форма вызова [`mbedtls_chachapoly_update_aad`](../crypto.lm2#L14447):**
 
 ```lm2
-crypto\mbedtls\mbedtls_chachapoly_update_aad(input_ctx input_aad input_aad_len)
+crypto.mbedtls\mbedtls_chachapoly_update_aad(input_ctx input_aad input_aad_len)
 ```
 
 <details>
@@ -4774,7 +4774,7 @@ error code, зависящий от шифрования, в случае сбо
 **Форма вызова [`mbedtls_cipher_auth_decrypt_ext`](../crypto.lm2#L14697):**
 
 ```lm2
-crypto\mbedtls\mbedtls_cipher_auth_decrypt_ext(input_ctx input_iv input_iv_len input_ad input_ad_len input_input input_ilen input_output input_output_len input_olen input_tag_len)
+crypto.mbedtls\mbedtls_cipher_auth_decrypt_ext(input_ctx input_iv input_iv_len input_ad input_ad_len input_input input_ilen input_output input_output_len input_olen input_tag_len)
 ```
 
 <details>
@@ -4832,7 +4832,7 @@ error code, зависящий от шифрования, в случае сбо
 **Форма вызова [`mbedtls_cipher_auth_encrypt_ext`](../crypto.lm2#L14725):**
 
 ```lm2
-crypto\mbedtls\mbedtls_cipher_auth_encrypt_ext(input_ctx input_iv input_iv_len input_ad input_ad_len input_input input_ilen input_output input_output_len input_olen input_tag_len)
+crypto.mbedtls\mbedtls_cipher_auth_encrypt_ext(input_ctx input_iv input_iv_len input_ad input_ad_len input_input input_ilen input_output input_output_len input_olen input_tag_len)
 ```
 
 <details>
@@ -4879,7 +4879,7 @@ int mbedtls_cipher_check_tag ( mbedtls_cipher_context_t * ctx , const unsigned c
 **Форма вызова [`mbedtls_cipher_check_tag`](../crypto.lm2#L14654):**
 
 ```lm2
-crypto\mbedtls\mbedtls_cipher_check_tag(input_ctx input_tag input_tag_len)
+crypto.mbedtls\mbedtls_cipher_check_tag(input_ctx input_tag input_tag_len)
 ```
 
 **Реализация C:** [cipher.c:1254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-1254)
@@ -4917,7 +4917,7 @@ int mbedtls_cipher_cmac ( const mbedtls_cipher_info_t * cipher_info , const unsi
 **Форма вызова [`mbedtls_cipher_cmac`](../crypto.lm2#L12248):**
 
 ```lm2
-crypto\mbedtls\mbedtls_cipher_cmac(input_cipher_info input_key input_keylen input_input input_ilen input_output)
+crypto.mbedtls\mbedtls_cipher_cmac(input_cipher_info input_key input_keylen input_input input_ilen input_output)
 ```
 
 <details>
@@ -4962,7 +4962,7 @@ int mbedtls_cipher_cmac_finish ( mbedtls_cipher_context_t * ctx , unsigned char 
 **Форма вызова [`mbedtls_cipher_cmac_finish`](../crypto.lm2#L14850):**
 
 ```lm2
-crypto\mbedtls\mbedtls_cipher_cmac_finish(input_ctx input_output)
+crypto.mbedtls\mbedtls_cipher_cmac_finish(input_ctx input_output)
 ```
 
 <details>
@@ -5002,7 +5002,7 @@ int mbedtls_cipher_cmac_reset ( mbedtls_cipher_context_t * ctx )
 **Форма вызова [`mbedtls_cipher_cmac_reset`](../crypto.lm2#L21866):**
 
 ```lm2
-crypto\mbedtls\mbedtls_cipher_cmac_reset(input_ctx)
+crypto.mbedtls\mbedtls_cipher_cmac_reset(input_ctx)
 ```
 
 <details>
@@ -5045,7 +5045,7 @@ error code, зависящий от шифрования, в случае сбо
 **Форма вызова [`mbedtls_cipher_cmac_starts`](../crypto.lm2#L14637):**
 
 ```lm2
-crypto\mbedtls\mbedtls_cipher_cmac_starts(input_ctx input_key input_keybits)
+crypto.mbedtls\mbedtls_cipher_cmac_starts(input_ctx input_key input_keybits)
 ```
 
 <details>
@@ -5091,7 +5091,7 @@ int mbedtls_cipher_cmac_update ( mbedtls_cipher_context_t * ctx , const unsigned
 **Форма вызова [`mbedtls_cipher_cmac_update`](../crypto.lm2#L14601):**
 
 ```lm2
-crypto\mbedtls\mbedtls_cipher_cmac_update(input_ctx input_input input_ilen)
+crypto.mbedtls\mbedtls_cipher_cmac_update(input_ctx input_input input_ilen)
 ```
 
 <details>
@@ -5143,7 +5143,7 @@ error code, зависящий от шифрования, в случае сбо
 **Форма вызова [`mbedtls_cipher_crypt`](../crypto.lm2#L14757):**
 
 ```lm2
-crypto\mbedtls\mbedtls_cipher_crypt(input_ctx input_iv input_iv_len input_input input_ilen input_output input_olen)
+crypto.mbedtls\mbedtls_cipher_crypt(input_ctx input_iv input_iv_len input_input input_ilen input_output input_olen)
 ```
 
 <details>
@@ -5212,7 +5212,7 @@ print_buf("out", out, olen);
 **Форма вызова [`mbedtls_cipher_finish`](../crypto.lm2#L14873):**
 
 ```lm2
-crypto\mbedtls\mbedtls_cipher_finish(input_ctx input_output input_olen)
+crypto.mbedtls\mbedtls_cipher_finish(input_ctx input_output input_olen)
 ```
 
 <details>
@@ -5259,7 +5259,7 @@ error code, зависящий от шифрования, в случае сбо
 **Форма вызова [`mbedtls_cipher_finish_padded`](../crypto.lm2#L14897):**
 
 ```lm2
-crypto\mbedtls\mbedtls_cipher_finish_padded(input_ctx input_output input_olen input_invalid_padding)
+crypto.mbedtls\mbedtls_cipher_finish_padded(input_ctx input_output input_olen input_invalid_padding)
 ```
 
 <details>
@@ -5322,7 +5322,7 @@ exit:
 **Форма вызова [`mbedtls_cipher_free`](../crypto.lm2#L21884):**
 
 ```lm2
-crypto\mbedtls\mbedtls_cipher_free(input_ctx)
+crypto.mbedtls\mbedtls_cipher_free(input_ctx)
 ```
 
 **Реализация C:** [cipher.c:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-207)
@@ -5356,10 +5356,10 @@ static inline unsigned int mbedtls_cipher_get_block_size ( const mbedtls_cipher_
 **Форма вызова [`mbedtls_cipher_get_block_size`](../crypto.lm2#L21150):**
 
 ```lm2
-crypto\mbedtls\mbedtls_cipher_get_block_size(input_ctx)
+crypto.mbedtls\mbedtls_cipher_get_block_size(input_ctx)
 ```
 
-**Реализация в заголовке:** [cipher.h:685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-685) · [Адаптер LMX: crypto.lm2:21142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21142)
+**Реализация в заголовке:** [cipher.h:685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-685) · [LMX adapter: crypto.lm2:21142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21142)
 
 Источник: [cipher.h:675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-675) · [LMX adapter: crypto.lm2:21142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21142) · [cipher.h:685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-685) · [LMX adapter: crypto.lm2:21142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21142)
 
@@ -5409,10 +5409,10 @@ static inline mbedtls_cipher_mode_t mbedtls_cipher_get_cipher_mode ( const mbedt
 **Форма вызова [`mbedtls_cipher_get_cipher_mode`](../crypto.lm2#L21115):**
 
 ```lm2
-crypto\mbedtls\mbedtls_cipher_get_cipher_mode(input_ctx)
+crypto.mbedtls\mbedtls_cipher_get_cipher_mode(input_ctx)
 ```
 
-**Реализация в заголовке:** [cipher.h:704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-704) · [Адаптер LMX: crypto.lm2:21108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21108)
+**Реализация в заголовке:** [cipher.h:704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-704) · [LMX adapter: crypto.lm2:21108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21108)
 
 Источник: [cipher.h:695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-695) · [LMX adapter: crypto.lm2:21108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21108) · [cipher.h:704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-704) · [LMX adapter: crypto.lm2:21108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21108) · [cipher_aead_demo.c:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fmbedtls%2Fprograms%2Fcipher%2Fcipher_aead_demo.c&lang=ru#line-163)
 
@@ -5443,7 +5443,7 @@ static inline int mbedtls_cipher_get_iv_size ( const mbedtls_cipher_context_t * 
 **Форма вызова [`mbedtls_cipher_get_iv_size`](../crypto.lm2#L21097):**
 
 ```lm2
-crypto\mbedtls\mbedtls_cipher_get_iv_size(input_ctx)
+crypto.mbedtls\mbedtls_cipher_get_iv_size(input_ctx)
 ```
 
 <a id="worked-capi_3aa2417f793de706"></a>
@@ -5453,13 +5453,13 @@ crypto\mbedtls\mbedtls_cipher_get_iv_size(input_ctx)
 
 ```lm2
 int:
-    observed := crypto\mbedtls\mbedtls_cipher_get_iv_size(ctx)
+    observed := crypto.mbedtls\mbedtls_cipher_get_iv_size(ctx)
     matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
-**Реализация в заголовке:** [cipher.h:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-724) · [Адаптер LMX: crypto.lm2:21089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21089)
+**Реализация в заголовке:** [cipher.h:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-724) · [LMX adapter: crypto.lm2:21089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21089)
 
 Источник: [cipher.h:714](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-714) · [LMX adapter: crypto.lm2:21089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21089) · [cipher.h:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-724) · [LMX adapter: crypto.lm2:21089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21089)
 
@@ -5509,10 +5509,10 @@ exit:
 **Форма вызова [`mbedtls_cipher_get_key_bitlen`](../crypto.lm2#L21104):**
 
 ```lm2
-crypto\mbedtls\mbedtls_cipher_get_key_bitlen(input_ctx)
+crypto.mbedtls\mbedtls_cipher_get_key_bitlen(input_ctx)
 ```
 
-**Реализация в заголовке:** [cipher.h:785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-785) · [Адаптер LMX: crypto.lm2:21089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21089)
+**Реализация в заголовке:** [cipher.h:785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-785) · [LMX adapter: crypto.lm2:21089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21089)
 
 Источник: [cipher.h:776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-776) · [LMX adapter: crypto.lm2:21089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21089) · [cipher.h:785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-785) · [LMX adapter: crypto.lm2:21089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21089) · [cipher_aead_demo.c:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fmbedtls%2Fprograms%2Fcipher%2Fcipher_aead_demo.c&lang=ru#line-144)
 
@@ -5542,10 +5542,10 @@ NULL, если `ctx` не был инициализирован.
 **Форма вызова [`mbedtls_cipher_get_name`](../crypto.lm2#L21085):**
 
 ```lm2
-crypto\mbedtls\mbedtls_cipher_get_name(input_ctx)
+crypto.mbedtls\mbedtls_cipher_get_name(input_ctx)
 ```
 
-**Реализация в заголовке:** [cipher.h:766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-766) · [Адаптер LMX: crypto.lm2:21078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21078)
+**Реализация в заголовке:** [cipher.h:766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-766) · [LMX adapter: crypto.lm2:21078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21078)
 
 Источник: [cipher.h:757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-757) · [LMX adapter: crypto.lm2:21078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21078) · [cipher.h:766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-766) · [LMX adapter: crypto.lm2:21078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21078)
 
@@ -5575,10 +5575,10 @@ static inline mbedtls_operation_t mbedtls_cipher_get_operation ( const mbedtls_c
 **Форма вызова [`mbedtls_cipher_get_operation`](../crypto.lm2#L21138):**
 
 ```lm2
-crypto\mbedtls\mbedtls_cipher_get_operation(input_ctx)
+crypto.mbedtls\mbedtls_cipher_get_operation(input_ctx)
 ```
 
-**Реализация в заголовке:** [cipher.h:804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-804) · [Адаптер LMX: crypto.lm2:21130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21130)
+**Реализация в заголовке:** [cipher.h:804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-804) · [LMX adapter: crypto.lm2:21130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21130)
 
 Источник: [cipher.h:796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-796) · [LMX adapter: crypto.lm2:21130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21130) · [cipher.h:804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-804) · [LMX adapter: crypto.lm2:21130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21130)
 
@@ -5628,10 +5628,10 @@ static void aead_info(const mbedtls_cipher_context_t *ctx, size_t tag_len)
 **Форма вызова [`mbedtls_cipher_get_type`](../crypto.lm2#L21126):**
 
 ```lm2
-crypto\mbedtls\mbedtls_cipher_get_type(input_ctx)
+crypto.mbedtls\mbedtls_cipher_get_type(input_ctx)
 ```
 
-**Реализация в заголовке:** [cipher.h:747](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-747) · [Адаптер LMX: crypto.lm2:21119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21119)
+**Реализация в заголовке:** [cipher.h:747](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-747) · [LMX adapter: crypto.lm2:21119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21119)
 
 Источник: [cipher.h:739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-739) · [LMX adapter: crypto.lm2:21119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21119) · [cipher.h:747](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-747) · [LMX adapter: crypto.lm2:21119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21119) · [cipher_aead_demo.c:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fmbedtls%2Fprograms%2Fcipher%2Fcipher_aead_demo.c&lang=ru#line-159)
 
@@ -5661,7 +5661,7 @@ const mbedtls_cipher_info_t * mbedtls_cipher_info_from_string ( const char * cip
 **Форма вызова [`mbedtls_cipher_info_from_string`](../crypto.lm2#L9916):**
 
 ```lm2
-crypto\mbedtls\mbedtls_cipher_info_from_string(input_cipher_name)
+crypto.mbedtls\mbedtls_cipher_info_from_string(input_cipher_name)
 ```
 
 <details>
@@ -5721,7 +5721,7 @@ exit:
 **Форма вызова [`mbedtls_cipher_info_from_type`](../crypto.lm2#L9965):**
 
 ```lm2
-crypto\mbedtls\mbedtls_cipher_info_from_type(input_cipher_type)
+crypto.mbedtls\mbedtls_cipher_info_from_type(input_cipher_type)
 ```
 
 **Реализация C:** [cipher.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-86)
@@ -5756,7 +5756,7 @@ const mbedtls_cipher_info_t * mbedtls_cipher_info_from_values ( const mbedtls_ci
 **Форма вызова [`mbedtls_cipher_info_from_values`](../crypto.lm2#L10558):**
 
 ```lm2
-crypto\mbedtls\mbedtls_cipher_info_from_values(input_cipher_id input_key_bitlen input_mode)
+crypto.mbedtls\mbedtls_cipher_info_from_values(input_cipher_id input_key_bitlen input_mode)
 ```
 
 **Реализация C:** [cipher.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-118)
@@ -5790,10 +5790,10 @@ static inline size_t mbedtls_cipher_info_get_block_size ( const mbedtls_cipher_i
 **Форма вызова [`mbedtls_cipher_info_get_block_size`](../crypto.lm2#L21214):**
 
 ```lm2
-crypto\mbedtls\mbedtls_cipher_info_get_block_size(input_info)
+crypto.mbedtls\mbedtls_cipher_info_get_block_size(input_info)
 ```
 
-**Реализация в заголовке:** [cipher.h:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-545) · [Адаптер LMX: crypto.lm2:21207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21207)
+**Реализация в заголовке:** [cipher.h:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-545) · [LMX adapter: crypto.lm2:21207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21207)
 
 Источник: [cipher.h:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-535) · [LMX adapter: crypto.lm2:21207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21207) · [cipher.h:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-545) · [LMX adapter: crypto.lm2:21207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21207)
 
@@ -5824,10 +5824,10 @@ static inline size_t mbedtls_cipher_info_get_iv_size ( const mbedtls_cipher_info
 **Форма вызова [`mbedtls_cipher_info_get_iv_size`](../crypto.lm2#L21221):**
 
 ```lm2
-crypto\mbedtls\mbedtls_cipher_info_get_iv_size(input_info)
+crypto.mbedtls\mbedtls_cipher_info_get_iv_size(input_info)
 ```
 
-**Реализация в заголовке:** [cipher.h:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-525) · [Адаптер LMX: crypto.lm2:21207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21207)
+**Реализация в заголовке:** [cipher.h:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-525) · [LMX adapter: crypto.lm2:21207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21207)
 
 Источник: [cipher.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-515) · [LMX adapter: crypto.lm2:21207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21207) · [cipher.h:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-525) · [LMX adapter: crypto.lm2:21207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21207)
 
@@ -5859,10 +5859,10 @@ static inline size_t mbedtls_cipher_info_get_key_bitlen ( const mbedtls_cipher_i
 **Форма вызова [`mbedtls_cipher_info_get_key_bitlen`](../crypto.lm2#L21229):**
 
 ```lm2
-crypto\mbedtls\mbedtls_cipher_info_get_key_bitlen(input_info)
+crypto.mbedtls\mbedtls_cipher_info_get_key_bitlen(input_info)
 ```
 
-**Реализация в заголовке:** [cipher.h:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-484) · [Адаптер LMX: crypto.lm2:21207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21207)
+**Реализация в заголовке:** [cipher.h:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-484) · [LMX adapter: crypto.lm2:21207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21207)
 
 Источник: [cipher.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-473) · [LMX adapter: crypto.lm2:21207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21207) · [cipher.h:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-484) · [LMX adapter: crypto.lm2:21207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21207)
 
@@ -5892,10 +5892,10 @@ static inline mbedtls_cipher_mode_t mbedtls_cipher_info_get_mode ( const mbedtls
 **Форма вызова [`mbedtls_cipher_info_get_mode`](../crypto.lm2#L21192):**
 
 ```lm2
-crypto\mbedtls\mbedtls_cipher_info_get_mode(input_info)
+crypto.mbedtls\mbedtls_cipher_info_get_mode(input_info)
 ```
 
-**Реализация в заголовке:** [cipher.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-463) · [Адаптер LMX: crypto.lm2:21185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21185)
+**Реализация в заголовке:** [cipher.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-463) · [LMX adapter: crypto.lm2:21185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21185)
 
 Источник: [cipher.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-454) · [LMX adapter: crypto.lm2:21185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21185) · [cipher.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-463) · [LMX adapter: crypto.lm2:21185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21185)
 
@@ -5945,10 +5945,10 @@ static void aead_info(const mbedtls_cipher_context_t *ctx, size_t tag_len)
 **Форма вызова [`mbedtls_cipher_info_get_name`](../crypto.lm2#L21163):**
 
 ```lm2
-crypto\mbedtls\mbedtls_cipher_info_get_name(input_info)
+crypto.mbedtls\mbedtls_cipher_info_get_name(input_info)
 ```
 
-**Реализация в заголовке:** [cipher.h:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-505) · [Адаптер LMX: crypto.lm2:21155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21155)
+**Реализация в заголовке:** [cipher.h:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-505) · [LMX adapter: crypto.lm2:21155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21155)
 
 Источник: [cipher.h:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-494) · [LMX adapter: crypto.lm2:21155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21155) · [cipher.h:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-505) · [LMX adapter: crypto.lm2:21155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21155) · [cipher_aead_demo.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fmbedtls%2Fprograms%2Fcipher%2Fcipher_aead_demo.c&lang=ru#line-161)
 
@@ -5978,10 +5978,10 @@ static inline mbedtls_cipher_type_t mbedtls_cipher_info_get_type ( const mbedtls
 **Форма вызова [`mbedtls_cipher_info_get_type`](../crypto.lm2#L21203):**
 
 ```lm2
-crypto\mbedtls\mbedtls_cipher_info_get_type(input_info)
+crypto.mbedtls\mbedtls_cipher_info_get_type(input_info)
 ```
 
-**Реализация в заголовке:** [cipher.h:444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-444) · [Адаптер LMX: crypto.lm2:21196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21196)
+**Реализация в заголовке:** [cipher.h:444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-444) · [LMX adapter: crypto.lm2:21196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21196)
 
 Источник: [cipher.h:435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-435) · [LMX adapter: crypto.lm2:21196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21196) · [cipher.h:444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-444) · [LMX adapter: crypto.lm2:21196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21196)
 
@@ -6011,7 +6011,7 @@ static inline int mbedtls_cipher_info_has_variable_iv_size ( const mbedtls_ciphe
 **Форма вызова [`mbedtls_cipher_info_has_variable_iv_size`](../crypto.lm2#L21174):**
 
 ```lm2
-crypto\mbedtls\mbedtls_cipher_info_has_variable_iv_size(input_info)
+crypto.mbedtls\mbedtls_cipher_info_has_variable_iv_size(input_info)
 ```
 
 <a id="worked-capi_e628d2c2d29ecf36"></a>
@@ -6021,13 +6021,13 @@ crypto\mbedtls\mbedtls_cipher_info_has_variable_iv_size(input_info)
 
 ```lm2
 int:
-    observed := crypto\mbedtls\mbedtls_cipher_info_has_variable_iv_size(info)
+    observed := crypto.mbedtls\mbedtls_cipher_info_has_variable_iv_size(info)
     matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
-**Реализация в заголовке:** [cipher.h:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-583) · [Адаптер LMX: crypto.lm2:21167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21167)
+**Реализация в заголовке:** [cipher.h:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-583) · [LMX adapter: crypto.lm2:21167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21167)
 
 Источник: [cipher.h:574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-574) · [LMX adapter: crypto.lm2:21167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21167) · [cipher.h:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-583) · [LMX adapter: crypto.lm2:21167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21167)
 
@@ -6057,10 +6057,10 @@ static inline int mbedtls_cipher_info_has_variable_key_bitlen ( const mbedtls_ci
 **Форма вызова [`mbedtls_cipher_info_has_variable_key_bitlen`](../crypto.lm2#L21181):**
 
 ```lm2
-crypto\mbedtls\mbedtls_cipher_info_has_variable_key_bitlen(input_info)
+crypto.mbedtls\mbedtls_cipher_info_has_variable_key_bitlen(input_info)
 ```
 
-**Реализация в заголовке:** [cipher.h:564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-564) · [Адаптер LMX: crypto.lm2:21167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21167)
+**Реализация в заголовке:** [cipher.h:564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-564) · [LMX adapter: crypto.lm2:21167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21167)
 
 Источник: [cipher.h:555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-555) · [LMX adapter: crypto.lm2:21167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21167) · [cipher.h:564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-564) · [LMX adapter: crypto.lm2:21167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21167)
 
@@ -6107,7 +6107,7 @@ CHK(aead_encrypt(&ctx, tag_len,
 **Форма вызова [`mbedtls_cipher_init`](../crypto.lm2#L21890):**
 
 ```lm2
-crypto\mbedtls\mbedtls_cipher_init(input_ctx)
+crypto.mbedtls\mbedtls_cipher_init(input_ctx)
 ```
 
 **Реализация C:** [cipher.c:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-202)
@@ -6137,7 +6137,7 @@ const int * mbedtls_cipher_list ( void )
 **Форма вызова [`mbedtls_cipher_list`](../crypto.lm2#L20742):**
 
 ```lm2
-crypto\mbedtls\mbedtls_cipher_list()
+crypto.mbedtls\mbedtls_cipher_list()
 ```
 
 <details>
@@ -6197,7 +6197,7 @@ int mbedtls_cipher_reset ( mbedtls_cipher_context_t * ctx )
 **Форма вызова [`mbedtls_cipher_reset`](../crypto.lm2#L21873):**
 
 ```lm2
-crypto\mbedtls\mbedtls_cipher_reset(input_ctx)
+crypto.mbedtls\mbedtls_cipher_reset(input_ctx)
 ```
 
 <details>
@@ -6271,7 +6271,7 @@ int mbedtls_cipher_set_iv ( mbedtls_cipher_context_t * ctx , const unsigned char
 **Форма вызова [`mbedtls_cipher_set_iv`](../crypto.lm2#L14619):**
 
 ```lm2
-crypto\mbedtls\mbedtls_cipher_set_iv(input_ctx input_iv input_iv_len)
+crypto.mbedtls\mbedtls_cipher_set_iv(input_ctx input_iv input_iv_len)
 ```
 
 <details>
@@ -6317,7 +6317,7 @@ int mbedtls_cipher_set_padding_mode ( mbedtls_cipher_context_t * ctx , mbedtls_c
 **Форма вызова [`mbedtls_cipher_set_padding_mode`](../crypto.lm2#L14801):**
 
 ```lm2
-crypto\mbedtls\mbedtls_cipher_set_padding_mode(input_ctx input_mode)
+crypto.mbedtls\mbedtls_cipher_set_padding_mode(input_ctx input_mode)
 ```
 
 **Реализация C:** [cipher.c:1148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-1148)
@@ -6374,7 +6374,7 @@ exit:
 **Форма вызова [`mbedtls_cipher_setkey`](../crypto.lm2#L14569):**
 
 ```lm2
-crypto\mbedtls\mbedtls_cipher_setkey(input_ctx input_key input_key_bitlen input_operation)
+crypto.mbedtls\mbedtls_cipher_setkey(input_ctx input_key input_key_bitlen input_operation)
 ```
 
 **Реализация C:** [cipher.c:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-303)
@@ -6429,7 +6429,7 @@ exit:
 **Форма вызова [`mbedtls_cipher_setup`](../crypto.lm2#L14817):**
 
 ```lm2
-crypto\mbedtls\mbedtls_cipher_setup(input_ctx input_cipher_info)
+crypto.mbedtls\mbedtls_cipher_setup(input_ctx input_cipher_info)
 ```
 
 <details>
@@ -6475,7 +6475,7 @@ int MBEDTLS_DEPRECATED mbedtls_cipher_setup_psa ( mbedtls_cipher_context_t * ctx
 **Форма вызова [`mbedtls_cipher_setup_psa`](../crypto.lm2#L14836):**
 
 ```lm2
-crypto\mbedtls\mbedtls_cipher_setup_psa(input_ctx input_cipher_info input_taglen)
+crypto.mbedtls\mbedtls_cipher_setup_psa(input_ctx input_cipher_info input_taglen)
 ```
 
 <details>
@@ -6544,7 +6544,7 @@ p += tag_len;
 **Форма вызова [`mbedtls_cipher_update`](../crypto.lm2#L14785):**
 
 ```lm2
-crypto\mbedtls\mbedtls_cipher_update(input_ctx input_input input_ilen input_output input_olen)
+crypto.mbedtls\mbedtls_cipher_update(input_ctx input_input input_ilen input_output input_olen)
 ```
 
 <details>
@@ -6606,7 +6606,7 @@ CHK(mbedtls_cipher_write_tag(ctx, p, tag_len));
 **Форма вызова [`mbedtls_cipher_update_ad`](../crypto.lm2#L14586):**
 
 ```lm2
-crypto\mbedtls\mbedtls_cipher_update_ad(input_ctx input_ad input_ad_len)
+crypto.mbedtls\mbedtls_cipher_update_ad(input_ctx input_ad input_ad_len)
 ```
 
 **Реализация C:** [cipher.c:532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-532)
@@ -6661,7 +6661,7 @@ exit:
 **Форма вызова [`mbedtls_cipher_write_tag`](../crypto.lm2#L14916):**
 
 ```lm2
-crypto\mbedtls\mbedtls_cipher_write_tag(input_ctx input_tag input_tag_len)
+crypto.mbedtls\mbedtls_cipher_write_tag(input_ctx input_tag input_tag_len)
 ```
 
 **Реализация C:** [cipher.c:1208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-1208)
@@ -6694,7 +6694,7 @@ int mbedtls_cmac_self_test ( int verbose )
 **Форма вызова [`mbedtls_cmac_self_test`](../crypto.lm2#L10092):**
 
 ```lm2
-crypto\mbedtls\mbedtls_cmac_self_test(input_verbose)
+crypto.mbedtls\mbedtls_cmac_self_test(input_verbose)
 ```
 
 <a id="worked-capi_cf99d7e45cabf378"></a>
@@ -6705,7 +6705,7 @@ crypto\mbedtls\mbedtls_cmac_self_test(input_verbose)
 ```lm2
 int:
     verbose := 0
-    status := crypto\mbedtls\mbedtls_cmac_self_test(verbose)
+    status := crypto.mbedtls\mbedtls_cmac_self_test(verbose)
     passed := status = 0
 ```
 
@@ -6750,7 +6750,7 @@ int mbedtls_ct_memcmp ( const void * a , const void * b , size_t n )
 **Форма вызова [`mbedtls_ct_memcmp`](../crypto.lm2#L10757):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ct_memcmp(input_a input_b input_n)
+crypto.mbedtls\mbedtls_ct_memcmp(input_a input_b input_n)
 ```
 
 <details>
@@ -6807,7 +6807,7 @@ cleanup:
 **Форма вызова [`mbedtls_ctr_drbg_free`](../crypto.lm2#L21900):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ctr_drbg_free(input_ctx)
+crypto.mbedtls\mbedtls_ctr_drbg_free(input_ctx)
 ```
 
 <a id="worked-capi_455beb97ea308731"></a>
@@ -6817,7 +6817,7 @@ crypto\mbedtls\mbedtls_ctr_drbg_free(input_ctx)
 
 ```lm2
 if: releasePending
-    crypto\mbedtls\mbedtls_ctr_drbg_free(ctx)
+    crypto.mbedtls\mbedtls_ctr_drbg_free(ctx)
     releasePending := 0
 ```
 
@@ -6870,7 +6870,7 @@ if ((f = fopen(argv[1], "wb+")) == NULL) {
 **Форма вызова [`mbedtls_ctr_drbg_init`](../crypto.lm2#L21907):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ctr_drbg_init(input_ctx)
+crypto.mbedtls\mbedtls_ctr_drbg_init(input_ctx)
 ```
 
 <a id="worked-capi_b8598684b6849903"></a>
@@ -6880,7 +6880,7 @@ crypto\mbedtls\mbedtls_ctr_drbg_init(input_ctx)
 
 ```lm2
 if: settingsChanged
-    crypto\mbedtls\mbedtls_ctr_drbg_init(ctx)
+    crypto.mbedtls\mbedtls_ctr_drbg_init(ctx)
     settingsChanged := 0
 ```
 
@@ -6948,7 +6948,7 @@ int mbedtls_ctr_drbg_random ( void * p_rng , unsigned char * output , size_t out
 **Форма вызова [`mbedtls_ctr_drbg_random`](../crypto.lm2#L11854):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ctr_drbg_random(input_p_rng input_output input_output_len)
+crypto.mbedtls\mbedtls_ctr_drbg_random(input_p_rng input_output input_output_len)
 ```
 
 **Реализация C:** [ctr_drbg.c:696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=ru#line-696)
@@ -6986,7 +6986,7 @@ int mbedtls_ctr_drbg_random_with_add ( void * p_rng , unsigned char * output , s
 **Форма вызова [`mbedtls_ctr_drbg_random_with_add`](../crypto.lm2#L11897):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ctr_drbg_random_with_add(input_p_rng input_output input_output_len input_additional input_add_len)
+crypto.mbedtls\mbedtls_ctr_drbg_random_with_add(input_p_rng input_output input_output_len input_additional input_add_len)
 ```
 
 <details>
@@ -7041,7 +7041,7 @@ int mbedtls_ctr_drbg_reseed ( mbedtls_ctr_drbg_context * ctx , const unsigned ch
 **Форма вызова [`mbedtls_ctr_drbg_reseed`](../crypto.lm2#L14974):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ctr_drbg_reseed(input_ctx input_additional input_len)
+crypto.mbedtls\mbedtls_ctr_drbg_reseed(input_ctx input_additional input_len)
 ```
 
 <details>
@@ -7105,7 +7105,7 @@ if (ret != 0) {
 **Форма вызова [`mbedtls_ctr_drbg_seed`](../crypto.lm2#L15023):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ctr_drbg_seed(input_ctx input_f_entropy input_p_entropy input_custom input_len)
+crypto.mbedtls\mbedtls_ctr_drbg_seed(input_ctx input_f_entropy input_p_entropy input_custom input_len)
 ```
 
 <details>
@@ -7159,7 +7159,7 @@ int mbedtls_ctr_drbg_self_test ( int verbose )
 **Форма вызова [`mbedtls_ctr_drbg_self_test`](../crypto.lm2#L10099):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ctr_drbg_self_test(input_verbose)
+crypto.mbedtls\mbedtls_ctr_drbg_self_test(input_verbose)
 ```
 
 <details>
@@ -7197,7 +7197,7 @@ void mbedtls_ctr_drbg_set_entropy_len ( mbedtls_ctr_drbg_context * ctx , size_t 
 **Форма вызова [`mbedtls_ctr_drbg_set_entropy_len`](../crypto.lm2#L15053):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ctr_drbg_set_entropy_len(input_ctx input_len)
+crypto.mbedtls\mbedtls_ctr_drbg_set_entropy_len(input_ctx input_len)
 ```
 
 <details>
@@ -7247,7 +7247,7 @@ int mbedtls_ctr_drbg_set_nonce_len ( mbedtls_ctr_drbg_context * ctx , size_t len
 **Форма вызова [`mbedtls_ctr_drbg_set_nonce_len`](../crypto.lm2#L15041):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ctr_drbg_set_nonce_len(input_ctx input_len)
+crypto.mbedtls\mbedtls_ctr_drbg_set_nonce_len(input_ctx input_len)
 ```
 
 <a id="worked-capi_949a89670e975fe7"></a>
@@ -7257,7 +7257,7 @@ crypto\mbedtls\mbedtls_ctr_drbg_set_nonce_len(input_ctx input_len)
 
 ```lm2
 int:
-    status := crypto\mbedtls\mbedtls_ctr_drbg_set_nonce_len(ctx len)
+    status := crypto.mbedtls\mbedtls_ctr_drbg_set_nonce_len(ctx len)
     succeeded := status = 0
 ```
 
@@ -7318,7 +7318,7 @@ void mbedtls_ctr_drbg_set_prediction_resistance ( mbedtls_ctr_drbg_context * ctx
 **Форма вызова [`mbedtls_ctr_drbg_set_prediction_resistance`](../crypto.lm2#L14997):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ctr_drbg_set_prediction_resistance(input_ctx input_resistance)
+crypto.mbedtls\mbedtls_ctr_drbg_set_prediction_resistance(input_ctx input_resistance)
 ```
 
 <details>
@@ -7357,7 +7357,7 @@ void mbedtls_ctr_drbg_set_reseed_interval ( mbedtls_ctr_drbg_context * ctx , int
 **Форма вызова [`mbedtls_ctr_drbg_set_reseed_interval`](../crypto.lm2#L14986):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ctr_drbg_set_reseed_interval(input_ctx input_interval)
+crypto.mbedtls\mbedtls_ctr_drbg_set_reseed_interval(input_ctx input_interval)
 ```
 
 <details>
@@ -7401,7 +7401,7 @@ int mbedtls_ctr_drbg_update ( mbedtls_ctr_drbg_context * ctx , const unsigned ch
 **Форма вызова [`mbedtls_ctr_drbg_update`](../crypto.lm2#L14958):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ctr_drbg_update(input_ctx input_additional input_add_len)
+crypto.mbedtls\mbedtls_ctr_drbg_update(input_ctx input_additional input_add_len)
 ```
 
 <details>
@@ -7480,7 +7480,7 @@ int mbedtls_ctr_drbg_update_seed_file ( mbedtls_ctr_drbg_context * ctx , const c
 **Форма вызова [`mbedtls_ctr_drbg_update_seed_file`](../crypto.lm2#L14932):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ctr_drbg_update_seed_file(input_ctx input_path)
+crypto.mbedtls\mbedtls_ctr_drbg_update_seed_file(input_ctx input_path)
 ```
 
 **Реализация C:** [ctr_drbg.c:753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=ru#line-753)
@@ -7535,7 +7535,7 @@ int mbedtls_ctr_drbg_write_seed_file ( mbedtls_ctr_drbg_context * ctx , const ch
 **Форма вызова [`mbedtls_ctr_drbg_write_seed_file`](../crypto.lm2#L14941):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ctr_drbg_write_seed_file(input_ctx input_path)
+crypto.mbedtls\mbedtls_ctr_drbg_write_seed_file(input_ctx input_path)
 ```
 
 **Реализация C:** [ctr_drbg.c:720](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=ru#line-720)
@@ -7565,7 +7565,7 @@ void mbedtls_debug_set_threshold ( int threshold )
 **Форма вызова [`mbedtls_debug_set_threshold`](../crypto.lm2#L10039):**
 
 ```lm2
-crypto\mbedtls\mbedtls_debug_set_threshold(input_threshold)
+crypto.mbedtls\mbedtls_debug_set_threshold(input_threshold)
 ```
 
 **Реализация C:** [debug.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdebug.c&lang=ru#line-36)
@@ -7602,7 +7602,7 @@ MBEDTLS_CHECK_RETURN_TYPICAL int mbedtls_des3_crypt_cbc ( mbedtls_des3_context *
 **Форма вызова [`mbedtls_des3_crypt_cbc`](../crypto.lm2#L15135):**
 
 ```lm2
-crypto\mbedtls\mbedtls_des3_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
+crypto.mbedtls\mbedtls_des3_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
 ```
 
 <details>
@@ -7646,7 +7646,7 @@ MBEDTLS_CHECK_RETURN_TYPICAL int mbedtls_des3_crypt_ecb ( mbedtls_des3_context *
 **Форма вызова [`mbedtls_des3_crypt_ecb`](../crypto.lm2#L15069):**
 
 ```lm2
-crypto\mbedtls\mbedtls_des3_crypt_ecb(input_ctx input_input input_output)
+crypto.mbedtls\mbedtls_des3_crypt_ecb(input_ctx input_input input_output)
 ```
 
 <details>
@@ -7683,7 +7683,7 @@ void mbedtls_des3_free ( mbedtls_des3_context * ctx )
 **Форма вызова [`mbedtls_des3_free`](../crypto.lm2#L21917):**
 
 ```lm2
-crypto\mbedtls\mbedtls_des3_free(input_ctx)
+crypto.mbedtls\mbedtls_des3_free(input_ctx)
 ```
 
 <details>
@@ -7720,7 +7720,7 @@ void mbedtls_des3_init ( mbedtls_des3_context * ctx )
 **Форма вызова [`mbedtls_des3_init`](../crypto.lm2#L21923):**
 
 ```lm2
-crypto\mbedtls\mbedtls_des3_init(input_ctx)
+crypto.mbedtls\mbedtls_des3_init(input_ctx)
 ```
 
 <details>
@@ -7760,7 +7760,7 @@ MBEDTLS_CHECK_RETURN_TYPICAL int mbedtls_des3_set2key_dec ( mbedtls_des3_context
 **Форма вызова [`mbedtls_des3_set2key_dec`](../crypto.lm2#L15083):**
 
 ```lm2
-crypto\mbedtls\mbedtls_des3_set2key_dec(input_ctx input_key)
+crypto.mbedtls\mbedtls_des3_set2key_dec(input_ctx input_key)
 ```
 
 <details>
@@ -7800,7 +7800,7 @@ MBEDTLS_CHECK_RETURN_TYPICAL int mbedtls_des3_set2key_enc ( mbedtls_des3_context
 **Форма вызова [`mbedtls_des3_set2key_enc`](../crypto.lm2#L15091):**
 
 ```lm2
-crypto\mbedtls\mbedtls_des3_set2key_enc(input_ctx input_key)
+crypto.mbedtls\mbedtls_des3_set2key_enc(input_ctx input_key)
 ```
 
 <details>
@@ -7840,7 +7840,7 @@ MBEDTLS_CHECK_RETURN_TYPICAL int mbedtls_des3_set3key_dec ( mbedtls_des3_context
 **Форма вызова [`mbedtls_des3_set3key_dec`](../crypto.lm2#L15105):**
 
 ```lm2
-crypto\mbedtls\mbedtls_des3_set3key_dec(input_ctx input_key)
+crypto.mbedtls\mbedtls_des3_set3key_dec(input_ctx input_key)
 ```
 
 <details>
@@ -7880,7 +7880,7 @@ MBEDTLS_CHECK_RETURN_TYPICAL int mbedtls_des3_set3key_enc ( mbedtls_des3_context
 **Форма вызова [`mbedtls_des3_set3key_enc`](../crypto.lm2#L15113):**
 
 ```lm2
-crypto\mbedtls\mbedtls_des3_set3key_enc(input_ctx input_key)
+crypto.mbedtls\mbedtls_des3_set3key_enc(input_ctx input_key)
 ```
 
 <details>
@@ -7924,7 +7924,7 @@ MBEDTLS_CHECK_RETURN_TYPICAL int mbedtls_des_crypt_cbc ( mbedtls_des_context * c
 **Форма вызова [`mbedtls_des_crypt_cbc`](../crypto.lm2#L15194):**
 
 ```lm2
-crypto\mbedtls\mbedtls_des_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
+crypto.mbedtls\mbedtls_des_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
 ```
 
 <details>
@@ -7968,7 +7968,7 @@ MBEDTLS_CHECK_RETURN_TYPICAL int mbedtls_des_crypt_ecb ( mbedtls_des_context * c
 **Форма вызова [`mbedtls_des_crypt_ecb`](../crypto.lm2#L15151):**
 
 ```lm2
-crypto\mbedtls\mbedtls_des_crypt_ecb(input_ctx input_input input_output)
+crypto.mbedtls\mbedtls_des_crypt_ecb(input_ctx input_input input_output)
 ```
 
 <details>
@@ -8005,7 +8005,7 @@ void mbedtls_des_free ( mbedtls_des_context * ctx )
 **Форма вызова [`mbedtls_des_free`](../crypto.lm2#L21933):**
 
 ```lm2
-crypto\mbedtls\mbedtls_des_free(input_ctx)
+crypto.mbedtls\mbedtls_des_free(input_ctx)
 ```
 
 <details>
@@ -8042,7 +8042,7 @@ void mbedtls_des_init ( mbedtls_des_context * ctx )
 **Форма вызова [`mbedtls_des_init`](../crypto.lm2#L21939):**
 
 ```lm2
-crypto\mbedtls\mbedtls_des_init(input_ctx)
+crypto.mbedtls\mbedtls_des_init(input_ctx)
 ```
 
 <details>
@@ -8081,7 +8081,7 @@ MBEDTLS_CHECK_RETURN_TYPICAL int mbedtls_des_key_check_key_parity ( const unsign
 **Форма вызова [`mbedtls_des_key_check_key_parity`](../crypto.lm2#L10002):**
 
 ```lm2
-crypto\mbedtls\mbedtls_des_key_check_key_parity(input_key)
+crypto.mbedtls\mbedtls_des_key_check_key_parity(input_key)
 ```
 
 <details>
@@ -8124,7 +8124,7 @@ MBEDTLS_CHECK_RETURN_TYPICAL int mbedtls_des_key_check_weak ( const unsigned cha
 **Форма вызова [`mbedtls_des_key_check_weak`](../crypto.lm2#L10009):**
 
 ```lm2
-crypto\mbedtls\mbedtls_des_key_check_weak(input_key)
+crypto.mbedtls\mbedtls_des_key_check_weak(input_key)
 ```
 
 <details>
@@ -8161,7 +8161,7 @@ void mbedtls_des_key_set_parity ( unsigned char key [ MBEDTLS_DES_KEY_SIZE ] )
 **Форма вызова [`mbedtls_des_key_set_parity`](../crypto.lm2#L22831):**
 
 ```lm2
-crypto\mbedtls\mbedtls_des_key_set_parity(input_key)
+crypto.mbedtls\mbedtls_des_key_set_parity(input_key)
 ```
 
 <details>
@@ -8202,7 +8202,7 @@ MBEDTLS_CHECK_RETURN_CRITICAL int mbedtls_des_self_test ( int verbose )
 **Форма вызова [`mbedtls_des_self_test`](../crypto.lm2#L10250):**
 
 ```lm2
-crypto\mbedtls\mbedtls_des_self_test(input_verbose)
+crypto.mbedtls\mbedtls_des_self_test(input_verbose)
 ```
 
 <a id="worked-capi_7e7511bfd0c09f6e"></a>
@@ -8213,7 +8213,7 @@ crypto\mbedtls\mbedtls_des_self_test(input_verbose)
 ```lm2
 int:
     verbose := 0
-    status := crypto\mbedtls\mbedtls_des_self_test(verbose)
+    status := crypto.mbedtls\mbedtls_des_self_test(verbose)
     passed := status = 0
 ```
 
@@ -8247,7 +8247,7 @@ void mbedtls_des_setkey ( uint32_t SK [ 32 ] , const unsigned char key [ MBEDTLS
 **Форма вызова [`mbedtls_des_setkey`](../crypto.lm2#L20718):**
 
 ```lm2
-crypto\mbedtls\mbedtls_des_setkey(input_SK input_key)
+crypto.mbedtls\mbedtls_des_setkey(input_SK input_key)
 ```
 
 <details>
@@ -8287,7 +8287,7 @@ MBEDTLS_CHECK_RETURN_TYPICAL int mbedtls_des_setkey_dec ( mbedtls_des_context * 
 **Форма вызова [`mbedtls_des_setkey_dec`](../crypto.lm2#L15165):**
 
 ```lm2
-crypto\mbedtls\mbedtls_des_setkey_dec(input_ctx input_key)
+crypto.mbedtls\mbedtls_des_setkey_dec(input_ctx input_key)
 ```
 
 <details>
@@ -8327,7 +8327,7 @@ MBEDTLS_CHECK_RETURN_TYPICAL int mbedtls_des_setkey_enc ( mbedtls_des_context * 
 **Форма вызова [`mbedtls_des_setkey_enc`](../crypto.lm2#L15173):**
 
 ```lm2
-crypto\mbedtls\mbedtls_des_setkey_enc(input_ctx input_key)
+crypto.mbedtls\mbedtls_des_setkey_enc(input_ctx input_key)
 ```
 
 <details>
@@ -8372,7 +8372,7 @@ error code `MBEDTLS_ERR_DHM_XXX` при сбое.
 **Форма вызова [`mbedtls_dhm_calc_secret`](../crypto.lm2#L15354):**
 
 ```lm2
-crypto\mbedtls\mbedtls_dhm_calc_secret(input_ctx input_output input_output_size input_olen input_f_rng input_p_rng)
+crypto.mbedtls\mbedtls_dhm_calc_secret(input_ctx input_output input_output_size input_olen input_f_rng input_p_rng)
 ```
 
 <details>
@@ -8413,7 +8413,7 @@ void mbedtls_dhm_free ( mbedtls_dhm_context * ctx )
 **Форма вызова [`mbedtls_dhm_free`](../crypto.lm2#L21950):**
 
 ```lm2
-crypto\mbedtls\mbedtls_dhm_free(input_ctx)
+crypto.mbedtls\mbedtls_dhm_free(input_ctx)
 ```
 
 <details>
@@ -8452,7 +8452,7 @@ size_t mbedtls_dhm_get_bitlen ( const mbedtls_dhm_context * ctx )
 **Форма вызова [`mbedtls_dhm_get_bitlen`](../crypto.lm2#L21241):**
 
 ```lm2
-crypto\mbedtls\mbedtls_dhm_get_bitlen(input_ctx)
+crypto.mbedtls\mbedtls_dhm_get_bitlen(input_ctx)
 ```
 
 **Реализация C:** [dhm.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdhm.c&lang=ru#line-104)
@@ -8484,7 +8484,7 @@ size_t mbedtls_dhm_get_len ( const mbedtls_dhm_context * ctx )
 **Форма вызова [`mbedtls_dhm_get_len`](../crypto.lm2#L21248):**
 
 ```lm2
-crypto\mbedtls\mbedtls_dhm_get_len(input_ctx)
+crypto.mbedtls\mbedtls_dhm_get_len(input_ctx)
 ```
 
 <a id="worked-capi_2638bc299427e9e9"></a>
@@ -8493,7 +8493,7 @@ crypto\mbedtls\mbedtls_dhm_get_len(input_ctx)
 Сверим ответ `mbedtls_dhm_get_len` с контрольным значением `expected` того же типа.
 
 ```lm2
-observed :size_t crypto\mbedtls\mbedtls_dhm_get_len(ctx)
+observed :size_t crypto.mbedtls\mbedtls_dhm_get_len(ctx)
 matches :int (observed = expected)
 ```
 
@@ -8532,7 +8532,7 @@ error code `MBEDTLS_ERR_MPI_XXX` в случае сбоя копирования
 **Форма вызова [`mbedtls_dhm_get_value`](../crypto.lm2#L12265):**
 
 ```lm2
-crypto\mbedtls\mbedtls_dhm_get_value(input_ctx input_param input_dest)
+crypto.mbedtls\mbedtls_dhm_get_value(input_ctx input_param input_dest)
 ```
 
 **Реализация C:** [dhm.c:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdhm.c&lang=ru#line-114)
@@ -8562,7 +8562,7 @@ void mbedtls_dhm_init ( mbedtls_dhm_context * ctx )
 **Форма вызова [`mbedtls_dhm_init`](../crypto.lm2#L21956):**
 
 ```lm2
-crypto\mbedtls\mbedtls_dhm_init(input_ctx)
+crypto.mbedtls\mbedtls_dhm_init(input_ctx)
 ```
 
 **Реализация C:** [dhm.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdhm.c&lang=ru#line-99)
@@ -8600,7 +8600,7 @@ error code `MBEDTLS_ERR_DHM_XXX` при сбое.
 **Форма вызова [`mbedtls_dhm_make_params`](../crypto.lm2#L15269):**
 
 ```lm2
-crypto\mbedtls\mbedtls_dhm_make_params(input_ctx input_x_size input_output input_olen input_f_rng input_p_rng)
+crypto.mbedtls\mbedtls_dhm_make_params(input_ctx input_x_size input_output input_olen input_f_rng input_p_rng)
 ```
 
 <details>
@@ -8649,7 +8649,7 @@ error code `MBEDTLS_ERR_DHM_XXX` при сбое.
 **Форма вызова [`mbedtls_dhm_make_public`](../crypto.lm2#L15294):**
 
 ```lm2
-crypto\mbedtls\mbedtls_dhm_make_public(input_ctx input_x_size input_output input_olen input_f_rng input_p_rng)
+crypto.mbedtls\mbedtls_dhm_make_public(input_ctx input_x_size input_output input_olen input_f_rng input_p_rng)
 ```
 
 <details>
@@ -8692,7 +8692,7 @@ error code `MBEDTLS_ERR_DHM_XXX` или `MBEDTLS_ERR_PEM_XXX` при сбое.
 **Форма вызова [`mbedtls_dhm_parse_dhm`](../crypto.lm2#L15241):**
 
 ```lm2
-crypto\mbedtls\mbedtls_dhm_parse_dhm(input_dhm input_dhmin input_dhminlen)
+crypto.mbedtls\mbedtls_dhm_parse_dhm(input_dhm input_dhmin input_dhminlen)
 ```
 
 <details>
@@ -8733,7 +8733,7 @@ error code `MBEDTLS_ERR_DHM_XXX` или `MBEDTLS_ERR_PEM_XXX` при сбое.
 **Форма вызова [`mbedtls_dhm_parse_dhmfile`](../crypto.lm2#L15208):**
 
 ```lm2
-crypto\mbedtls\mbedtls_dhm_parse_dhmfile(input_dhm input_path)
+crypto.mbedtls\mbedtls_dhm_parse_dhmfile(input_dhm input_path)
 ```
 
 <details>
@@ -8775,7 +8775,7 @@ error code `MBEDTLS_ERR_DHM_XXX` при сбое.
 **Форма вызова [`mbedtls_dhm_read_params`](../crypto.lm2#L15329):**
 
 ```lm2
-crypto\mbedtls\mbedtls_dhm_read_params(input_ctx input_p input_end)
+crypto.mbedtls\mbedtls_dhm_read_params(input_ctx input_p input_end)
 ```
 
 <details>
@@ -8819,7 +8819,7 @@ error code `MBEDTLS_ERR_DHM_XXX` при сбое.
 **Форма вызова [`mbedtls_dhm_read_public`](../crypto.lm2#L15226):**
 
 ```lm2
-crypto\mbedtls\mbedtls_dhm_read_public(input_ctx input_input input_ilen)
+crypto.mbedtls\mbedtls_dhm_read_public(input_ctx input_input input_ilen)
 ```
 
 <details>
@@ -8861,7 +8861,7 @@ int mbedtls_dhm_self_test ( int verbose )
 **Форма вызова [`mbedtls_dhm_self_test`](../crypto.lm2#L10106):**
 
 ```lm2
-crypto\mbedtls\mbedtls_dhm_self_test(input_verbose)
+crypto.mbedtls\mbedtls_dhm_self_test(input_verbose)
 ```
 
 <details>
@@ -8903,7 +8903,7 @@ error code `MBEDTLS_ERR_DHM_XXX` при сбое.
 **Форма вызова [`mbedtls_dhm_set_group`](../crypto.lm2#L15309):**
 
 ```lm2
-crypto\mbedtls\mbedtls_dhm_set_group(input_ctx input_P input_G)
+crypto.mbedtls\mbedtls_dhm_set_group(input_ctx input_P input_G)
 ```
 
 <details>
@@ -8946,7 +8946,7 @@ mbedtls_ecp_group_id mbedtls_ecc_group_from_psa ( psa_ecc_family_t family , size
 **Форма вызова [`mbedtls_ecc_group_from_psa`](../crypto.lm2#L11784):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecc_group_from_psa(input_family input_bits)
+crypto.mbedtls\mbedtls_ecc_group_from_psa(input_family input_bits)
 ```
 
 **Реализация C:** [psa_util.c:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_util.c&lang=ru#line-262)
@@ -8980,7 +8980,7 @@ psa_ecc_family_t mbedtls_ecc_group_to_psa ( mbedtls_ecp_group_id grpid , size_t 
 **Форма вызова [`mbedtls_ecc_group_to_psa`](../crypto.lm2#L10891):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecc_group_to_psa(input_grpid input_bits)
+crypto.mbedtls\mbedtls_ecc_group_to_psa(input_grpid input_bits)
 ```
 
 **Реализация C:** [psa_util.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_util.c&lang=ru#line-189)
@@ -9039,7 +9039,7 @@ if (ret != 0) {
 **Форма вызова [`mbedtls_ecdh_calc_secret`](../crypto.lm2#L15448):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecdh_calc_secret(input_ctx input_olen input_buf input_blen input_f_rng input_p_rng)
+crypto.mbedtls\mbedtls_ecdh_calc_secret(input_ctx input_olen input_buf input_blen input_f_rng input_p_rng)
 ```
 
 <details>
@@ -9083,7 +9083,7 @@ int mbedtls_ecdh_can_do ( mbedtls_ecp_group_id gid )
 **Форма вызова [`mbedtls_ecdh_can_do`](../crypto.lm2#L10273):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecdh_can_do(input_gid)
+crypto.mbedtls\mbedtls_ecdh_can_do(input_gid)
 ```
 
 **Реализация C:** [ecdh.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdh.c&lang=ru#line-39)
@@ -9121,7 +9121,7 @@ int mbedtls_ecdh_compute_shared ( mbedtls_ecp_group * grp , mbedtls_mpi * z , co
 **Форма вызова [`mbedtls_ecdh_compute_shared`](../crypto.lm2#L16055):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecdh_compute_shared(input_grp input_z input_Q input_d input_f_rng input_p_rng)
+crypto.mbedtls\mbedtls_ecdh_compute_shared(input_grp input_z input_Q input_d input_f_rng input_p_rng)
 ```
 
 <details>
@@ -9167,7 +9167,7 @@ void mbedtls_ecdh_enable_restart ( mbedtls_ecdh_context * ctx )
 **Форма вызова [`mbedtls_ecdh_enable_restart`](../crypto.lm2#L21977):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecdh_enable_restart(input_ctx)
+crypto.mbedtls\mbedtls_ecdh_enable_restart(input_ctx)
 ```
 
 <details>
@@ -9228,7 +9228,7 @@ exit:
 **Форма вызова [`mbedtls_ecdh_free`](../crypto.lm2#L21984):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecdh_free(input_ctx)
+crypto.mbedtls\mbedtls_ecdh_free(input_ctx)
 ```
 
 <details>
@@ -9272,7 +9272,7 @@ int mbedtls_ecdh_gen_public ( mbedtls_ecp_group * grp , mbedtls_mpi * d , mbedtl
 **Форма вызова [`mbedtls_ecdh_gen_public`](../crypto.lm2#L16076):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecdh_gen_public(input_grp input_d input_Q input_f_rng input_p_rng)
+crypto.mbedtls\mbedtls_ecdh_gen_public(input_grp input_d input_Q input_f_rng input_p_rng)
 ```
 
 <details>
@@ -9317,7 +9317,7 @@ mbedtls_ecp_group_id mbedtls_ecdh_get_grp_id ( mbedtls_ecdh_context * ctx )
 **Форма вызова [`mbedtls_ecdh_get_grp_id`](../crypto.lm2#L21968):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecdh_get_grp_id(input_ctx)
+crypto.mbedtls\mbedtls_ecdh_get_grp_id(input_ctx)
 ```
 
 <details>
@@ -9359,7 +9359,7 @@ int mbedtls_ecdh_get_params ( mbedtls_ecdh_context * ctx , const mbedtls_ecp_key
 **Форма вызова [`mbedtls_ecdh_get_params`](../crypto.lm2#L15422):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecdh_get_params(input_ctx input_key input_side)
+crypto.mbedtls\mbedtls_ecdh_get_params(input_ctx input_key input_side)
 ```
 
 <details>
@@ -9420,7 +9420,7 @@ mbedtls_printf("  . Seed the random number generator...");
 **Форма вызова [`mbedtls_ecdh_init`](../crypto.lm2#L21990):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecdh_init(input_ctx)
+crypto.mbedtls\mbedtls_ecdh_init(input_ctx)
 ```
 
 <details>
@@ -9486,7 +9486,7 @@ if (ret != 0) {
 **Форма вызова [`mbedtls_ecdh_make_params`](../crypto.lm2#L15463):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecdh_make_params(input_ctx input_olen input_buf input_blen input_f_rng input_p_rng)
+crypto.mbedtls\mbedtls_ecdh_make_params(input_ctx input_olen input_buf input_blen input_f_rng input_p_rng)
 ```
 
 <details>
@@ -9556,7 +9556,7 @@ if (ret != 0) {
 **Форма вызова [`mbedtls_ecdh_make_public`](../crypto.lm2#L15477):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecdh_make_public(input_ctx input_olen input_buf input_blen input_f_rng input_p_rng)
+crypto.mbedtls\mbedtls_ecdh_make_public(input_ctx input_olen input_buf input_blen input_f_rng input_p_rng)
 ```
 
 <details>
@@ -9622,7 +9622,7 @@ if (ret != 0) {
 **Форма вызова [`mbedtls_ecdh_read_params`](../crypto.lm2#L15373):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecdh_read_params(input_ctx input_buf input_end)
+crypto.mbedtls\mbedtls_ecdh_read_params(input_ctx input_buf input_end)
 ```
 
 <details>
@@ -9689,7 +9689,7 @@ if (ret != 0) {
 **Форма вызова [`mbedtls_ecdh_read_public`](../crypto.lm2#L15391):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecdh_read_public(input_ctx input_buf input_blen)
+crypto.mbedtls\mbedtls_ecdh_read_public(input_ctx input_buf input_blen)
 ```
 
 <details>
@@ -9753,7 +9753,7 @@ ret = mbedtls_ecdh_make_params(&ctx_cli, &cli_olen, cli_to_srv,
 **Форма вызова [`mbedtls_ecdh_setup`](../crypto.lm2#L15405):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecdh_setup(input_ctx input_grp_id)
+crypto.mbedtls\mbedtls_ecdh_setup(input_ctx input_grp_id)
 ```
 
 <details>
@@ -9796,7 +9796,7 @@ int mbedtls_ecdsa_can_do ( mbedtls_ecp_group_id gid )
 **Форма вызова [`mbedtls_ecdsa_can_do`](../crypto.lm2#L10280):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecdsa_can_do(input_gid)
+crypto.mbedtls\mbedtls_ecdsa_can_do(input_gid)
 ```
 
 <a id="worked-capi_0b17f78b1f5992b4"></a>
@@ -9805,7 +9805,7 @@ crypto\mbedtls\mbedtls_ecdsa_can_do(input_gid)
 Сверим ответ `mbedtls_ecdsa_can_do` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed := crypto\mbedtls\mbedtls_ecdsa_can_do(gid), matches := observed = expected
+int: observed := crypto.mbedtls\mbedtls_ecdsa_can_do(gid), matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -9846,7 +9846,7 @@ int mbedtls_ecdsa_der_to_raw ( size_t bits , const unsigned char * der , size_t 
 **Форма вызова [`mbedtls_ecdsa_der_to_raw`](../crypto.lm2#L20679):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecdsa_der_to_raw(input_bits input_der input_der_len input_raw input_raw_size input_raw_len)
+crypto.mbedtls\mbedtls_ecdsa_der_to_raw(input_bits input_der input_der_len input_raw input_raw_size input_raw_len)
 ```
 
 <details>
@@ -9903,7 +9903,7 @@ exit:
 **Форма вызова [`mbedtls_ecdsa_free`](../crypto.lm2#L22001):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecdsa_free(input_ctx)
+crypto.mbedtls\mbedtls_ecdsa_free(input_ctx)
 ```
 
 <details>
@@ -9944,7 +9944,7 @@ int mbedtls_ecdsa_from_keypair ( mbedtls_ecdsa_context * ctx , const mbedtls_ecp
 **Форма вызова [`mbedtls_ecdsa_from_keypair`](../crypto.lm2#L15636):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecdsa_from_keypair(input_ctx input_key)
+crypto.mbedtls\mbedtls_ecdsa_from_keypair(input_ctx input_key)
 ```
 
 <details>
@@ -10009,7 +10009,7 @@ const mbedtls_ecp_curve_info *curve_info =
 **Форма вызова [`mbedtls_ecdsa_genkey`](../crypto.lm2#L15549):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecdsa_genkey(input_ctx input_gid input_f_rng input_p_rng)
+crypto.mbedtls\mbedtls_ecdsa_genkey(input_ctx input_gid input_f_rng input_p_rng)
 ```
 
 <details>
@@ -10069,7 +10069,7 @@ if (argc != 1) {
 **Форма вызова [`mbedtls_ecdsa_init`](../crypto.lm2#L22007):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecdsa_init(input_ctx)
+crypto.mbedtls\mbedtls_ecdsa_init(input_ctx)
 ```
 
 <details>
@@ -10115,7 +10115,7 @@ int mbedtls_ecdsa_raw_to_der ( size_t bits , const unsigned char * raw , size_t 
 **Форма вызова [`mbedtls_ecdsa_raw_to_der`](../crypto.lm2#L20706):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecdsa_raw_to_der(input_bits input_raw input_raw_len input_der input_der_size input_der_len)
+crypto.mbedtls\mbedtls_ecdsa_raw_to_der(input_bits input_raw input_raw_len input_der input_der_size input_der_len)
 ```
 
 <details>
@@ -10180,7 +10180,7 @@ mbedtls_printf(" ok\n");
 **Форма вызова [`mbedtls_ecdsa_read_signature`](../crypto.lm2#L15531):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecdsa_read_signature(input_ctx input_hash input_hlen input_sig input_slen)
+crypto.mbedtls\mbedtls_ecdsa_read_signature(input_ctx input_hash input_hlen input_sig input_slen)
 ```
 
 <details>
@@ -10232,7 +10232,7 @@ int mbedtls_ecdsa_read_signature_restartable ( mbedtls_ecdsa_context * ctx , con
 **Форма вызова [`mbedtls_ecdsa_read_signature_restartable`](../crypto.lm2#L15506):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecdsa_read_signature_restartable(input_ctx input_hash input_hlen input_sig input_slen input_rs_ctx)
+crypto.mbedtls\mbedtls_ecdsa_read_signature_restartable(input_ctx input_hash input_hlen input_sig input_slen input_rs_ctx)
 ```
 
 <details>
@@ -10273,7 +10273,7 @@ void mbedtls_ecdsa_restart_free ( mbedtls_ecdsa_restart_ctx * ctx )
 **Форма вызова [`mbedtls_ecdsa_restart_free`](../crypto.lm2#L22018):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecdsa_restart_free(input_ctx)
+crypto.mbedtls\mbedtls_ecdsa_restart_free(input_ctx)
 ```
 
 <details>
@@ -10310,7 +10310,7 @@ void mbedtls_ecdsa_restart_init ( mbedtls_ecdsa_restart_ctx * ctx )
 **Форма вызова [`mbedtls_ecdsa_restart_init`](../crypto.lm2#L22024):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecdsa_restart_init(input_ctx)
+crypto.mbedtls\mbedtls_ecdsa_restart_init(input_ctx)
 ```
 
 <details>
@@ -10357,7 +10357,7 @@ error code `MBEDTLS_ERR_ECP_XXX` или `MBEDTLS_MPI_XXX` при сбое.
 **Форма вызова [`mbedtls_ecdsa_sign`](../crypto.lm2#L16148):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecdsa_sign(input_grp input_r input_s input_d input_buf input_blen input_f_rng input_p_rng)
+crypto.mbedtls\mbedtls_ecdsa_sign(input_grp input_r input_s input_d input_buf input_blen input_f_rng input_p_rng)
 ```
 
 <details>
@@ -10412,7 +10412,7 @@ error code `MBEDTLS_ERR_ECP_XXX` или `MBEDTLS_MPI_XXX` при сбое.
 **Форма вызова [`mbedtls_ecdsa_sign_det_ext`](../crypto.lm2#L16120):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecdsa_sign_det_ext(input_grp input_r input_s input_d input_buf input_blen input_md_alg input_f_rng_blind input_p_rng_blind)
+crypto.mbedtls\mbedtls_ecdsa_sign_det_ext(input_grp input_r input_s input_d input_buf input_blen input_md_alg input_f_rng_blind input_p_rng_blind)
 ```
 
 <details>
@@ -10469,7 +10469,7 @@ int mbedtls_ecdsa_sign_det_restartable ( mbedtls_ecp_group * grp , mbedtls_mpi *
 **Форма вызова [`mbedtls_ecdsa_sign_det_restartable`](../crypto.lm2#L16220):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecdsa_sign_det_restartable(input_grp input_r input_s input_d input_buf input_blen input_md_alg input_f_rng_blind input_p_rng_blind input_rs_ctx)
+crypto.mbedtls\mbedtls_ecdsa_sign_det_restartable(input_grp input_r input_s input_d input_buf input_blen input_md_alg input_f_rng_blind input_p_rng_blind input_rs_ctx)
 ```
 
 <details>
@@ -10529,7 +10529,7 @@ int mbedtls_ecdsa_sign_restartable ( mbedtls_ecp_group * grp , mbedtls_mpi * r ,
 **Форма вызова [`mbedtls_ecdsa_sign_restartable`](../crypto.lm2#L16185):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecdsa_sign_restartable(input_grp input_r input_s input_d input_buf input_blen input_f_rng input_p_rng input_f_rng_blind input_p_rng_blind input_rs_ctx)
+crypto.mbedtls\mbedtls_ecdsa_sign_restartable(input_grp input_r input_s input_d input_buf input_blen input_f_rng input_p_rng input_f_rng_blind input_p_rng_blind input_rs_ctx)
 ```
 
 <details>
@@ -10585,7 +10585,7 @@ error code `MBEDTLS_ERR_ECP_XXX` или `MBEDTLS_MPI_XXX` при сбое.
 **Форма вызова [`mbedtls_ecdsa_verify`](../crypto.lm2#L15820):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecdsa_verify(input_grp input_buf input_blen input_Q input_r input_s)
+crypto.mbedtls\mbedtls_ecdsa_verify(input_grp input_buf input_blen input_Q input_r input_s)
 ```
 
 <details>
@@ -10638,7 +10638,7 @@ error code `MBEDTLS_ERR_ECP_XXX` или `MBEDTLS_MPI_XXX` при сбое.
 **Форма вызова [`mbedtls_ecdsa_verify_restartable`](../crypto.lm2#L15847):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecdsa_verify_restartable(input_grp input_buf input_blen input_Q input_r input_s input_rs_ctx)
+crypto.mbedtls\mbedtls_ecdsa_verify_restartable(input_grp input_buf input_blen input_Q input_r input_s input_rs_ctx)
 ```
 
 <details>
@@ -10713,7 +10713,7 @@ mbedtls_printf(" ok (signature length = %u)\n", (unsigned int) sig_len);
 **Форма вызова [`mbedtls_ecdsa_write_signature`](../crypto.lm2#L15583):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecdsa_write_signature(input_ctx input_md_alg input_hash input_hlen input_sig input_sig_size input_slen input_f_rng input_p_rng)
+crypto.mbedtls\mbedtls_ecdsa_write_signature(input_ctx input_md_alg input_hash input_hlen input_sig input_sig_size input_slen input_f_rng input_p_rng)
 ```
 
 <details>
@@ -10774,7 +10774,7 @@ int mbedtls_ecdsa_write_signature_restartable ( mbedtls_ecdsa_context * ctx , mb
 **Форма вызова [`mbedtls_ecdsa_write_signature_restartable`](../crypto.lm2#L15620):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecdsa_write_signature_restartable(input_ctx input_md_alg input_hash input_hlen input_sig input_sig_size input_slen input_f_rng input_p_rng input_rs_ctx)
+crypto.mbedtls\mbedtls_ecdsa_write_signature_restartable(input_ctx input_md_alg input_hash input_hlen input_sig input_sig_size input_slen input_f_rng input_p_rng input_rs_ctx)
 ```
 
 <details>
@@ -10819,7 +10819,7 @@ int mbedtls_ecjpake_check ( const mbedtls_ecjpake_context * ctx )
 **Форма вызова [`mbedtls_ecjpake_check`](../crypto.lm2#L21260):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecjpake_check(input_ctx)
+crypto.mbedtls\mbedtls_ecjpake_check(input_ctx)
 ```
 
 <details>
@@ -10864,7 +10864,7 @@ int mbedtls_ecjpake_derive_secret ( mbedtls_ecjpake_context * ctx , unsigned cha
 **Форма вызова [`mbedtls_ecjpake_derive_secret`](../crypto.lm2#L15731):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecjpake_derive_secret(input_ctx input_buf input_len input_olen input_f_rng input_p_rng)
+crypto.mbedtls\mbedtls_ecjpake_derive_secret(input_ctx input_buf input_len input_olen input_f_rng input_p_rng)
 ```
 
 **Реализация C:** [ecjpake.c:759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-759)
@@ -10894,7 +10894,7 @@ void mbedtls_ecjpake_free ( mbedtls_ecjpake_context * ctx )
 **Форма вызова [`mbedtls_ecjpake_free`](../crypto.lm2#L22035):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecjpake_free(input_ctx)
+crypto.mbedtls\mbedtls_ecjpake_free(input_ctx)
 ```
 
 <details>
@@ -10933,7 +10933,7 @@ void mbedtls_ecjpake_init ( mbedtls_ecjpake_context * ctx )
 **Форма вызова [`mbedtls_ecjpake_init`](../crypto.lm2#L22041):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecjpake_init(input_ctx)
+crypto.mbedtls\mbedtls_ecjpake_init(input_ctx)
 ```
 
 <details>
@@ -10975,7 +10975,7 @@ int mbedtls_ecjpake_read_round_one ( mbedtls_ecjpake_context * ctx , const unsig
 **Форма вызова [`mbedtls_ecjpake_read_round_one`](../crypto.lm2#L15654):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecjpake_read_round_one(input_ctx input_buf input_len)
+crypto.mbedtls\mbedtls_ecjpake_read_round_one(input_ctx input_buf input_len)
 ```
 
 <details>
@@ -11017,7 +11017,7 @@ int mbedtls_ecjpake_read_round_two ( mbedtls_ecjpake_context * ctx , const unsig
 **Форма вызова [`mbedtls_ecjpake_read_round_two`](../crypto.lm2#L15665):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecjpake_read_round_two(input_ctx input_buf input_len)
+crypto.mbedtls\mbedtls_ecjpake_read_round_two(input_ctx input_buf input_len)
 ```
 
 <details>
@@ -11056,7 +11056,7 @@ int mbedtls_ecjpake_self_test ( int verbose )
 **Форма вызова [`mbedtls_ecjpake_self_test`](../crypto.lm2#L10113):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecjpake_self_test(input_verbose)
+crypto.mbedtls\mbedtls_ecjpake_self_test(input_verbose)
 ```
 
 **Реализация C — варианты исходников:** [ecjpake.c:831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-831) · [ecjpake.c:1053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-1053)
@@ -11090,7 +11090,7 @@ int mbedtls_ecjpake_set_point_format ( mbedtls_ecjpake_context * ctx , int point
 **Форма вызова [`mbedtls_ecjpake_set_point_format`](../crypto.lm2#L15680):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecjpake_set_point_format(input_ctx input_point_format)
+crypto.mbedtls\mbedtls_ecjpake_set_point_format(input_ctx input_point_format)
 ```
 
 **Реализация C:** [ecjpake.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-126)
@@ -11128,7 +11128,7 @@ int mbedtls_ecjpake_setup ( mbedtls_ecjpake_context * ctx , mbedtls_ecjpake_role
 **Форма вызова [`mbedtls_ecjpake_setup`](../crypto.lm2#L15705):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecjpake_setup(input_ctx input_role input_hash input_curve input_secret input_len)
+crypto.mbedtls\mbedtls_ecjpake_setup(input_ctx input_role input_hash input_curve input_secret input_len)
 ```
 
 <details>
@@ -11175,7 +11175,7 @@ int mbedtls_ecjpake_write_round_one ( mbedtls_ecjpake_context * ctx , unsigned c
 **Форма вызова [`mbedtls_ecjpake_write_round_one`](../crypto.lm2#L15747):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecjpake_write_round_one(input_ctx input_buf input_len input_olen input_f_rng input_p_rng)
+crypto.mbedtls\mbedtls_ecjpake_write_round_one(input_ctx input_buf input_len input_olen input_f_rng input_p_rng)
 ```
 
 **Реализация C:** [ecjpake.c:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-529)
@@ -11213,7 +11213,7 @@ int mbedtls_ecjpake_write_round_two ( mbedtls_ecjpake_context * ctx , unsigned c
 **Форма вызова [`mbedtls_ecjpake_write_round_two`](../crypto.lm2#L15763):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecjpake_write_round_two(input_ctx input_buf input_len input_olen input_f_rng input_p_rng)
+crypto.mbedtls\mbedtls_ecjpake_write_round_two(input_ctx input_buf input_len input_olen input_f_rng input_p_rng)
 ```
 
 **Реализация C:** [ecjpake.c:652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-652)
@@ -11251,7 +11251,7 @@ int mbedtls_ecjpake_write_shared_key ( mbedtls_ecjpake_context * ctx , unsigned 
 **Форма вызова [`mbedtls_ecjpake_write_shared_key`](../crypto.lm2#L15779):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecjpake_write_shared_key(input_ctx input_buf input_len input_olen input_f_rng input_p_rng)
+crypto.mbedtls\mbedtls_ecjpake_write_shared_key(input_ctx input_buf input_len input_olen input_f_rng input_p_rng)
 ```
 
 **Реализация C:** [ecjpake.c:793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-793)
@@ -11286,7 +11286,7 @@ int mbedtls_ecp_check_budget ( const mbedtls_ecp_group * grp , mbedtls_ecp_resta
 **Форма вызова [`mbedtls_ecp_check_budget`](../crypto.lm2#L12406):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecp_check_budget(input_grp input_rs_ctx input_ops)
+crypto.mbedtls\mbedtls_ecp_check_budget(input_grp input_rs_ctx input_ops)
 ```
 
 <details>
@@ -11328,7 +11328,7 @@ int mbedtls_ecp_check_privkey ( const mbedtls_ecp_group * grp , const mbedtls_mp
 **Форма вызова [`mbedtls_ecp_check_privkey`](../crypto.lm2#L12349):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecp_check_privkey(input_grp input_d)
+crypto.mbedtls\mbedtls_ecp_check_privkey(input_grp input_d)
 ```
 
 <details>
@@ -11374,7 +11374,7 @@ error code `MBEDTLS_ERR_ECP_XXX` или `MBEDTLS_ERR_MPI_XXX` при сбое р
 **Форма вызова [`mbedtls_ecp_check_pub_priv`](../crypto.lm2#L12491):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecp_check_pub_priv(input_pub input_prv input_f_rng input_p_rng)
+crypto.mbedtls\mbedtls_ecp_check_pub_priv(input_pub input_prv input_f_rng input_p_rng)
 ```
 
 **Реализация C:** [ecp.c:3357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-3357)
@@ -11409,7 +11409,7 @@ int mbedtls_ecp_check_pubkey ( const mbedtls_ecp_group * grp , const mbedtls_ecp
 **Форма вызова [`mbedtls_ecp_check_pubkey`](../crypto.lm2#L12281):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecp_check_pubkey(input_grp input_pt)
+crypto.mbedtls\mbedtls_ecp_check_pubkey(input_grp input_pt)
 ```
 
 <details>
@@ -11455,7 +11455,7 @@ int mbedtls_ecp_copy ( mbedtls_ecp_point * P , const mbedtls_ecp_point * Q )
 **Форма вызова [`mbedtls_ecp_copy`](../crypto.lm2#L16295):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecp_copy(input_P input_Q)
+crypto.mbedtls\mbedtls_ecp_copy(input_P input_Q)
 ```
 
 <details>
@@ -11515,7 +11515,7 @@ dump_pubkey("  + Public key: ", &ctx_sign);
 **Форма вызова [`mbedtls_ecp_curve_info_from_grp_id`](../crypto.lm2#L10291):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecp_curve_info_from_grp_id(input_grp_id)
+crypto.mbedtls\mbedtls_ecp_curve_info_from_grp_id(input_grp_id)
 ```
 
 <details>
@@ -11555,7 +11555,7 @@ NULL при сбое.
 **Форма вызова [`mbedtls_ecp_curve_info_from_name`](../crypto.lm2#L9952):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecp_curve_info_from_name(input_name)
+crypto.mbedtls\mbedtls_ecp_curve_info_from_name(input_name)
 ```
 
 <details>
@@ -11595,7 +11595,7 @@ NULL при сбое.
 **Форма вызова [`mbedtls_ecp_curve_info_from_tls_id`](../crypto.lm2#L22810):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecp_curve_info_from_tls_id(input_tls_id)
+crypto.mbedtls\mbedtls_ecp_curve_info_from_tls_id(input_tls_id)
 ```
 
 <details>
@@ -11632,7 +11632,7 @@ const mbedtls_ecp_curve_info * mbedtls_ecp_curve_list ( void )
 **Форма вызова [`mbedtls_ecp_curve_list`](../crypto.lm2#L20883):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecp_curve_list()
+crypto.mbedtls\mbedtls_ecp_curve_list()
 ```
 
 <details>
@@ -11699,7 +11699,7 @@ if ((ret = mbedtls_ecp_set_public_key(grp_id, &ctx_verify, &Q)) != 0) {
 **Форма вызова [`mbedtls_ecp_export`](../crypto.lm2#L12513):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecp_export(input_key input_grp input_d input_Q)
+crypto.mbedtls\mbedtls_ecp_export(input_key input_grp input_d input_Q)
 ```
 
 <details>
@@ -11746,7 +11746,7 @@ error code `MBEDTLS_ERR_ECP_XXX` или `MBEDTLS_MPI_XXX` при сбое.
 **Форма вызова [`mbedtls_ecp_gen_key`](../crypto.lm2#L10875):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecp_gen_key(input_grp_id input_key input_f_rng input_p_rng)
+crypto.mbedtls\mbedtls_ecp_gen_key(input_grp_id input_key input_f_rng input_p_rng)
 ```
 
 **Реализация C:** [ecp.c:3160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-3160)
@@ -11783,7 +11783,7 @@ error code `MBEDTLS_ERR_ECP_XXX` или `MBEDTLS_MPI_XXX` при сбое.
 **Форма вызова [`mbedtls_ecp_gen_keypair`](../crypto.lm2#L16089):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecp_gen_keypair(input_grp input_d input_Q input_f_rng input_p_rng)
+crypto.mbedtls\mbedtls_ecp_gen_keypair(input_grp input_d input_Q input_f_rng input_p_rng)
 ```
 
 <details>
@@ -11828,7 +11828,7 @@ error code `MBEDTLS_ERR_ECP_XXX` или `MBEDTLS_MPI_XXX` при сбое.
 **Форма вызова [`mbedtls_ecp_gen_keypair_base`](../crypto.lm2#L15921):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecp_gen_keypair_base(input_grp input_G input_d input_Q input_f_rng input_p_rng)
+crypto.mbedtls\mbedtls_ecp_gen_keypair_base(input_grp input_G input_d input_Q input_f_rng input_p_rng)
 ```
 
 <details>
@@ -11871,7 +11871,7 @@ error code `MBEDTLS_ERR_ECP_XXX` или `MBEDTLS_MPI_XXX` при сбое.
 **Форма вызова [`mbedtls_ecp_gen_privkey`](../crypto.lm2#L12425):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecp_gen_privkey(input_grp input_d input_f_rng input_p_rng)
+crypto.mbedtls\mbedtls_ecp_gen_privkey(input_grp input_d input_f_rng input_p_rng)
 ```
 
 <details>
@@ -11910,7 +11910,7 @@ mbedtls_ecp_curve_type mbedtls_ecp_get_type ( const mbedtls_ecp_group * grp )
 **Форма вызова [`mbedtls_ecp_get_type`](../crypto.lm2#L21283):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecp_get_type(input_grp)
+crypto.mbedtls\mbedtls_ecp_get_type(input_grp)
 ```
 
 **Реализация C:** [ecp.c:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-488)
@@ -11943,7 +11943,7 @@ static inline int mbedtls_ecp_group_a_is_minus_3 ( const mbedtls_ecp_group * grp
 **Форма вызова [`mbedtls_ecp_group_a_is_minus_3`](../crypto.lm2#L21273):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecp_group_a_is_minus_3(input_grp)
+crypto.mbedtls\mbedtls_ecp_group_a_is_minus_3(input_grp)
 ```
 
 <details>
@@ -11954,7 +11954,7 @@ crypto\mbedtls\mbedtls_ecp_group_a_is_minus_3(input_grp)
 
 </details>
 
-**Реализация в заголовке:** [ecp.h:1011](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fecp.h&lang=ru#line-1011) · [Адаптер LMX: crypto.lm2:21265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21265)
+**Реализация в заголовке:** [ecp.h:1011](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fecp.h&lang=ru#line-1011) · [LMX adapter: crypto.lm2:21265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21265)
 
 Источник: [ecp.h:996](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fecp.h&lang=ru#line-996) · [LMX adapter: crypto.lm2:21265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21265) · [ecp.h:1011](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fecp.h&lang=ru#line-1011) · [LMX adapter: crypto.lm2:21265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21265)
 
@@ -11986,7 +11986,7 @@ int mbedtls_ecp_group_copy ( mbedtls_ecp_group * dst , const mbedtls_ecp_group *
 **Форма вызова [`mbedtls_ecp_group_copy`](../crypto.lm2#L15896):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecp_group_copy(input_dst input_src)
+crypto.mbedtls\mbedtls_ecp_group_copy(input_dst input_src)
 ```
 
 <details>
@@ -12023,7 +12023,7 @@ void mbedtls_ecp_group_free ( mbedtls_ecp_group * grp )
 **Форма вызова [`mbedtls_ecp_group_free`](../crypto.lm2#L22052):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecp_group_free(input_grp)
+crypto.mbedtls\mbedtls_ecp_group_free(input_grp)
 ```
 
 <details>
@@ -12062,7 +12062,7 @@ void mbedtls_ecp_group_init ( mbedtls_ecp_group * grp )
 **Форма вызова [`mbedtls_ecp_group_init`](../crypto.lm2#L22058):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecp_group_init(input_grp)
+crypto.mbedtls\mbedtls_ecp_group_init(input_grp)
 ```
 
 <details>
@@ -12106,7 +12106,7 @@ int mbedtls_ecp_group_load ( mbedtls_ecp_group * grp , mbedtls_ecp_group_id id )
 **Форма вызова [`mbedtls_ecp_group_load`](../crypto.lm2#L15881):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecp_group_load(input_grp input_id)
+crypto.mbedtls\mbedtls_ecp_group_load(input_grp input_id)
 ```
 
 <details>
@@ -12145,7 +12145,7 @@ const mbedtls_ecp_group_id * mbedtls_ecp_grp_id_list ( void )
 **Форма вызова [`mbedtls_ecp_grp_id_list`](../crypto.lm2#L20894):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecp_grp_id_list()
+crypto.mbedtls\mbedtls_ecp_grp_id_list()
 ```
 
 <details>
@@ -12188,7 +12188,7 @@ int mbedtls_ecp_is_zero ( mbedtls_ecp_point * pt )
 **Форма вызова [`mbedtls_ecp_is_zero`](../crypto.lm2#L22087):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecp_is_zero(input_pt)
+crypto.mbedtls\mbedtls_ecp_is_zero(input_pt)
 ```
 
 <a id="worked-capi_f9de9a19508f4f61"></a>
@@ -12197,7 +12197,7 @@ crypto\mbedtls\mbedtls_ecp_is_zero(input_pt)
 Сверим ответ `mbedtls_ecp_is_zero` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed := crypto\mbedtls\mbedtls_ecp_is_zero(pt), matches := observed = expected
+int: observed := crypto.mbedtls\mbedtls_ecp_is_zero(pt), matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -12241,7 +12241,7 @@ error code `MBEDTLS_ERR_ECP_XXX` или `MBEDTLS_ERR_MPI_XXX` при сбое р
 **Форма вызова [`mbedtls_ecp_keypair_calc_public`](../crypto.lm2#L16239):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecp_keypair_calc_public(input_key input_f_rng input_p_rng)
+crypto.mbedtls\mbedtls_ecp_keypair_calc_public(input_key input_f_rng input_p_rng)
 ```
 
 **Реализация C:** [ecp.c:3395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-3395)
@@ -12271,7 +12271,7 @@ void mbedtls_ecp_keypair_free ( mbedtls_ecp_keypair * key )
 **Форма вызова [`mbedtls_ecp_keypair_free`](../crypto.lm2#L22069):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecp_keypair_free(input_key)
+crypto.mbedtls\mbedtls_ecp_keypair_free(input_key)
 ```
 
 <details>
@@ -12333,7 +12333,7 @@ dump_pubkey("  + Public key: ", &ctx_sign);
 **Форма вызова [`mbedtls_ecp_keypair_get_group_id`](../crypto.lm2#L21296):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecp_keypair_get_group_id(input_key)
+crypto.mbedtls\mbedtls_ecp_keypair_get_group_id(input_key)
 ```
 
 **Реализация C:** [ecp.c:3404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-3404)
@@ -12363,7 +12363,7 @@ void mbedtls_ecp_keypair_init ( mbedtls_ecp_keypair * key )
 **Форма вызова [`mbedtls_ecp_keypair_init`](../crypto.lm2#L22075):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecp_keypair_init(input_key)
+crypto.mbedtls\mbedtls_ecp_keypair_init(input_key)
 ```
 
 <details>
@@ -12410,7 +12410,7 @@ int mbedtls_ecp_mul ( mbedtls_ecp_group * grp , mbedtls_ecp_point * R , const mb
 **Форма вызова [`mbedtls_ecp_mul`](../crypto.lm2#L16002):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecp_mul(input_grp input_R input_m input_P input_f_rng input_p_rng)
+crypto.mbedtls\mbedtls_ecp_mul(input_grp input_R input_m input_P input_f_rng input_p_rng)
 ```
 
 <details>
@@ -12463,7 +12463,7 @@ int mbedtls_ecp_mul_restartable ( mbedtls_ecp_group * grp , mbedtls_ecp_point * 
 **Форма вызова [`mbedtls_ecp_mul_restartable`](../crypto.lm2#L15950):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecp_mul_restartable(input_grp input_R input_m input_P input_f_rng input_p_rng input_rs_ctx)
+crypto.mbedtls\mbedtls_ecp_mul_restartable(input_grp input_R input_m input_P input_f_rng input_p_rng input_rs_ctx)
 ```
 
 <details>
@@ -12513,7 +12513,7 @@ int mbedtls_ecp_muladd ( mbedtls_ecp_group * grp , mbedtls_ecp_point * R , const
 **Форма вызова [`mbedtls_ecp_muladd`](../crypto.lm2#L15976):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecp_muladd(input_grp input_R input_m input_P input_n input_Q)
+crypto.mbedtls\mbedtls_ecp_muladd(input_grp input_R input_m input_P input_n input_Q)
 ```
 
 <details>
@@ -12570,7 +12570,7 @@ int mbedtls_ecp_muladd_restartable ( mbedtls_ecp_group * grp , mbedtls_ecp_point
 **Форма вызова [`mbedtls_ecp_muladd_restartable`](../crypto.lm2#L16032):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecp_muladd_restartable(input_grp input_R input_m input_P input_n input_Q input_rs_ctx)
+crypto.mbedtls\mbedtls_ecp_muladd_restartable(input_grp input_R input_m input_P input_n input_Q input_rs_ctx)
 ```
 
 <details>
@@ -12618,7 +12618,7 @@ int mbedtls_ecp_point_cmp ( const mbedtls_ecp_point * P , const mbedtls_ecp_poin
 **Форма вызова [`mbedtls_ecp_point_cmp`](../crypto.lm2#L21309):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecp_point_cmp(input_P input_Q)
+crypto.mbedtls\mbedtls_ecp_point_cmp(input_P input_Q)
 ```
 
 <details>
@@ -12677,7 +12677,7 @@ exit:
 **Форма вызова [`mbedtls_ecp_point_free`](../crypto.lm2#L22104):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecp_point_free(input_pt)
+crypto.mbedtls\mbedtls_ecp_point_free(input_pt)
 ```
 
 <details>
@@ -12734,7 +12734,7 @@ void mbedtls_ecp_point_init ( mbedtls_ecp_point * pt )
 **Форма вызова [`mbedtls_ecp_point_init`](../crypto.lm2#L22110):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecp_point_init(input_pt)
+crypto.mbedtls\mbedtls_ecp_point_init(input_pt)
 ```
 
 <details>
@@ -12779,7 +12779,7 @@ int mbedtls_ecp_point_read_binary ( const mbedtls_ecp_group * grp , mbedtls_ecp_
 **Форма вызова [`mbedtls_ecp_point_read_binary`](../crypto.lm2#L12390):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecp_point_read_binary(input_grp input_P input_buf input_ilen)
+crypto.mbedtls\mbedtls_ecp_point_read_binary(input_grp input_P input_buf input_ilen)
 ```
 
 <details>
@@ -12826,7 +12826,7 @@ error code `MBEDTLS_ERR_MPI_XXX` при сбое.
 **Форма вызова [`mbedtls_ecp_point_read_string`](../crypto.lm2#L16280):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecp_point_read_string(input_P input_radix input_x input_y)
+crypto.mbedtls\mbedtls_ecp_point_read_string(input_P input_radix input_x input_y)
 ```
 
 <details>
@@ -12873,7 +12873,7 @@ int mbedtls_ecp_point_write_binary ( const mbedtls_ecp_group * grp , const mbedt
 **Форма вызова [`mbedtls_ecp_point_write_binary`](../crypto.lm2#L12308):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecp_point_write_binary(input_grp input_P input_format input_olen input_buf input_buflen)
+crypto.mbedtls\mbedtls_ecp_point_write_binary(input_grp input_P input_format input_olen input_buf input_buflen)
 ```
 
 <details>
@@ -12919,7 +12919,7 @@ int mbedtls_ecp_read_key ( mbedtls_ecp_group_id grp_id , mbedtls_ecp_keypair * k
 **Форма вызова [`mbedtls_ecp_read_key`](../crypto.lm2#L10834):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecp_read_key(input_grp_id input_key input_buf input_buflen)
+crypto.mbedtls\mbedtls_ecp_read_key(input_grp_id input_key input_buf input_buflen)
 ```
 
 <details>
@@ -12961,7 +12961,7 @@ void mbedtls_ecp_restart_free ( mbedtls_ecp_restart_ctx * ctx )
 **Форма вызова [`mbedtls_ecp_restart_free`](../crypto.lm2#L22121):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecp_restart_free(input_ctx)
+crypto.mbedtls\mbedtls_ecp_restart_free(input_ctx)
 ```
 
 <details>
@@ -13000,7 +13000,7 @@ void mbedtls_ecp_restart_init ( mbedtls_ecp_restart_ctx * ctx )
 **Форма вызова [`mbedtls_ecp_restart_init`](../crypto.lm2#L22127):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecp_restart_init(input_ctx)
+crypto.mbedtls\mbedtls_ecp_restart_init(input_ctx)
 ```
 
 <details>
@@ -13037,7 +13037,7 @@ int mbedtls_ecp_restart_is_enabled ( void )
 **Форма вызова [`mbedtls_ecp_restart_is_enabled`](../crypto.lm2#L20760):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecp_restart_is_enabled()
+crypto.mbedtls\mbedtls_ecp_restart_is_enabled()
 ```
 
 <details>
@@ -13077,7 +13077,7 @@ int mbedtls_ecp_self_test ( int verbose )
 **Форма вызова [`mbedtls_ecp_self_test`](../crypto.lm2#L10120):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecp_self_test(input_verbose)
+crypto.mbedtls\mbedtls_ecp_self_test(input_verbose)
 ```
 
 <details>
@@ -13114,7 +13114,7 @@ void mbedtls_ecp_set_max_ops ( unsigned max_ops )
 **Форма вызова [`mbedtls_ecp_set_max_ops`](../crypto.lm2#L22798):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecp_set_max_ops(input_max_ops)
+crypto.mbedtls\mbedtls_ecp_set_max_ops(input_max_ops)
 ```
 
 <details>
@@ -13202,7 +13202,7 @@ if ((ret = mbedtls_ecp_set_public_key(grp_id, &ctx_verify, &Q)) != 0) {
 **Форма вызова [`mbedtls_ecp_set_public_key`](../crypto.lm2#L10856):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecp_set_public_key(input_grp_id input_key input_Q)
+crypto.mbedtls\mbedtls_ecp_set_public_key(input_grp_id input_key input_Q)
 ```
 
 <details>
@@ -13246,7 +13246,7 @@ int mbedtls_ecp_set_zero ( mbedtls_ecp_point * pt )
 **Форма вызова [`mbedtls_ecp_set_zero`](../crypto.lm2#L22095):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecp_set_zero(input_pt)
+crypto.mbedtls\mbedtls_ecp_set_zero(input_pt)
 ```
 
 <details>
@@ -13290,7 +13290,7 @@ int mbedtls_ecp_tls_read_group ( mbedtls_ecp_group * grp , const unsigned char *
 **Форма вызова [`mbedtls_ecp_tls_read_group`](../crypto.lm2#L15797):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecp_tls_read_group(input_grp input_buf input_len)
+crypto.mbedtls\mbedtls_ecp_tls_read_group(input_grp input_buf input_len)
 ```
 
 <details>
@@ -13336,7 +13336,7 @@ int mbedtls_ecp_tls_read_group_id ( mbedtls_ecp_group_id * grp , const unsigned 
 **Форма вызова [`mbedtls_ecp_tls_read_group_id`](../crypto.lm2#L15866):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecp_tls_read_group_id(input_grp input_buf input_len)
+crypto.mbedtls\mbedtls_ecp_tls_read_group_id(input_grp input_buf input_len)
 ```
 
 <details>
@@ -13382,7 +13382,7 @@ error code `MBEDTLS_ERR_MPI_XXX` при сбое инициализации.
 **Форма вызова [`mbedtls_ecp_tls_read_point`](../crypto.lm2#L12369):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecp_tls_read_point(input_grp input_pt input_buf input_len)
+crypto.mbedtls\mbedtls_ecp_tls_read_point(input_grp input_pt input_buf input_len)
 ```
 
 <details>
@@ -13430,7 +13430,7 @@ int mbedtls_ecp_tls_write_group ( const mbedtls_ecp_group * grp , size_t * olen 
 **Форма вызова [`mbedtls_ecp_tls_write_group`](../crypto.lm2#L12445):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecp_tls_write_group(input_grp input_olen input_buf input_blen)
+crypto.mbedtls\mbedtls_ecp_tls_write_group(input_grp input_olen input_buf input_blen)
 ```
 
 <details>
@@ -13477,7 +13477,7 @@ int mbedtls_ecp_tls_write_point ( const mbedtls_ecp_group * grp , const mbedtls_
 **Форма вызова [`mbedtls_ecp_tls_write_point`](../crypto.lm2#L12333):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecp_tls_write_point(input_grp input_pt input_format input_olen input_buf input_blen)
+crypto.mbedtls\mbedtls_ecp_tls_write_point(input_grp input_pt input_format input_olen input_buf input_blen)
 ```
 
 <details>
@@ -13522,7 +13522,7 @@ int MBEDTLS_DEPRECATED mbedtls_ecp_write_key ( mbedtls_ecp_keypair * key , unsig
 **Форма вызова [`mbedtls_ecp_write_key`](../crypto.lm2#L16263):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecp_write_key(input_key input_buf input_buflen)
+crypto.mbedtls\mbedtls_ecp_write_key(input_key input_buf input_buflen)
 ```
 
 <details>
@@ -13573,7 +13573,7 @@ int mbedtls_ecp_write_key_ext ( const mbedtls_ecp_keypair * key , size_t * olen 
 **Форма вызова [`mbedtls_ecp_write_key_ext`](../crypto.lm2#L12534):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecp_write_key_ext(input_key input_olen input_buf input_buflen)
+crypto.mbedtls\mbedtls_ecp_write_key_ext(input_key input_olen input_buf input_buflen)
 ```
 
 **Реализация C:** [ecp.c:3309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-3309)
@@ -13632,7 +13632,7 @@ static void dump_pubkey(const char *title, mbedtls_ecdsa_context *key)
 **Форма вызова [`mbedtls_ecp_write_public_key`](../crypto.lm2#L12469):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ecp_write_public_key(input_key input_format input_olen input_buf input_buflen)
+crypto.mbedtls\mbedtls_ecp_write_public_key(input_key input_format input_olen input_buf input_buflen)
 ```
 
 <details>
@@ -13677,7 +13677,7 @@ int mbedtls_entropy_add_source ( mbedtls_entropy_context * ctx , mbedtls_entropy
 **Форма вызова [`mbedtls_entropy_add_source`](../random.lm2#L690):**
 
 ```lm2
-random\mbedtls\mbedtls_entropy_add_source(input_ctx input_f_source input_p_source input_threshold input_strong)
+random.mbedtls\mbedtls_entropy_add_source(input_ctx input_f_source input_p_source input_threshold input_strong)
 ```
 
 **Реализация C:** [entropy.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fentropy.c&lang=ru#line-86)
@@ -13724,7 +13724,7 @@ cleanup:
 **Форма вызова [`mbedtls_entropy_free`](../random.lm2#L718):**
 
 ```lm2
-random\mbedtls\mbedtls_entropy_free(input_ctx)
+random.mbedtls\mbedtls_entropy_free(input_ctx)
 ```
 
 **Реализация C:** [entropy.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fentropy.c&lang=ru#line-62)
@@ -13758,7 +13758,7 @@ int mbedtls_entropy_func ( void * data , unsigned char * output , size_t len )
 **Форма вызова [`mbedtls_entropy_func`](../random.lm2#L629):**
 
 ```lm2
-random\mbedtls\mbedtls_entropy_func(input_data input_output input_len)
+random.mbedtls\mbedtls_entropy_func(input_data input_output input_len)
 ```
 
 **Реализация C:** [entropy.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fentropy.c&lang=ru#line-270)
@@ -13790,7 +13790,7 @@ int mbedtls_entropy_gather ( mbedtls_entropy_context * ctx )
 **Форма вызова [`mbedtls_entropy_gather`](../random.lm2#L702):**
 
 ```lm2
-random\mbedtls\mbedtls_entropy_gather(input_ctx)
+random.mbedtls\mbedtls_entropy_gather(input_ctx)
 ```
 
 <details>
@@ -13847,7 +13847,7 @@ if (ret != 0) {
 **Форма вызова [`mbedtls_entropy_init`](../random.lm2#L724):**
 
 ```lm2
-random\mbedtls\mbedtls_entropy_init(input_ctx)
+random.mbedtls\mbedtls_entropy_init(input_ctx)
 ```
 
 **Реализация C:** [entropy.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fentropy.c&lang=ru#line-27)
@@ -13879,7 +13879,7 @@ int mbedtls_entropy_self_test ( int verbose )
 **Форма вызова [`mbedtls_entropy_self_test`](../random.lm2#L605):**
 
 ```lm2
-random\mbedtls\mbedtls_entropy_self_test(input_verbose)
+random.mbedtls\mbedtls_entropy_self_test(input_verbose)
 ```
 
 <details>
@@ -13920,7 +13920,7 @@ int mbedtls_entropy_source_self_test ( int verbose )
 **Форма вызова [`mbedtls_entropy_source_self_test`](../random.lm2#L612):**
 
 ```lm2
-random\mbedtls\mbedtls_entropy_source_self_test(input_verbose)
+random.mbedtls\mbedtls_entropy_source_self_test(input_verbose)
 ```
 
 <details>
@@ -13968,7 +13968,7 @@ int mbedtls_entropy_update_manual ( mbedtls_entropy_context * ctx , const unsign
 **Форма вызова [`mbedtls_entropy_update_manual`](../random.lm2#L668):**
 
 ```lm2
-random\mbedtls\mbedtls_entropy_update_manual(input_ctx input_data input_len)
+random.mbedtls\mbedtls_entropy_update_manual(input_ctx input_data input_len)
 ```
 
 **Реализация C:** [entropy.c:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fentropy.c&lang=ru#line-173)
@@ -14000,7 +14000,7 @@ int mbedtls_entropy_update_nv_seed ( mbedtls_entropy_context * ctx )
 **Форма вызова [`mbedtls_entropy_update_nv_seed`](../random.lm2#L709):**
 
 ```lm2
-random\mbedtls\mbedtls_entropy_update_nv_seed(input_ctx)
+random.mbedtls\mbedtls_entropy_update_nv_seed(input_ctx)
 ```
 
 **Реализация C:** [entropy.c:383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fentropy.c&lang=ru#line-383)
@@ -14033,7 +14033,7 @@ int mbedtls_entropy_update_seed_file ( mbedtls_entropy_context * ctx , const cha
 **Форма вызова [`mbedtls_entropy_update_seed_file`](../random.lm2#L644):**
 
 ```lm2
-random\mbedtls\mbedtls_entropy_update_seed_file(input_ctx input_path)
+random.mbedtls\mbedtls_entropy_update_seed_file(input_ctx input_path)
 ```
 
 **Реализация C:** [entropy.c:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fentropy.c&lang=ru#line-442)
@@ -14066,7 +14066,7 @@ int mbedtls_entropy_write_seed_file ( mbedtls_entropy_context * ctx , const char
 **Форма вызова [`mbedtls_entropy_write_seed_file`](../random.lm2#L652):**
 
 ```lm2
-random\mbedtls\mbedtls_entropy_write_seed_file(input_ctx input_path)
+random.mbedtls\mbedtls_entropy_write_seed_file(input_ctx input_path)
 ```
 
 **Реализация C:** [entropy.c:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fentropy.c&lang=ru#line-406)
@@ -14101,7 +14101,7 @@ static inline int mbedtls_error_add ( int high , int low , const char * file , i
 **Форма вызова [`mbedtls_error_add`](../crypto.lm2#L10773):**
 
 ```lm2
-crypto\mbedtls\mbedtls_error_add(input_high input_low input_file input_line)
+crypto.mbedtls\mbedtls_error_add(input_high input_low input_file input_line)
 ```
 
 <details>
@@ -14115,7 +14115,7 @@ crypto\mbedtls\mbedtls_error_add(input_high input_low input_file input_line)
 
 </details>
 
-**Реализация в заголовке:** [error.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Ferror.h&lang=ru#line-142) · [Адаптер LMX: crypto.lm2:10762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10762)
+**Реализация в заголовке:** [error.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Ferror.h&lang=ru#line-142) · [LMX adapter: crypto.lm2:10762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10762)
 
 Источник: [error.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Ferror.h&lang=ru#line-124) · [LMX adapter: crypto.lm2:10762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10762) · [error.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Ferror.h&lang=ru#line-142) · [LMX adapter: crypto.lm2:10762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10762)
 
@@ -14140,7 +14140,7 @@ extern void mbedtls_free ( void * ptr )
 **Форма вызова [`mbedtls_free`](../crypto.lm2#L21056):**
 
 ```lm2
-crypto\mbedtls\mbedtls_free(input_ptr)
+crypto.mbedtls\mbedtls_free(input_ptr)
 ```
 
 **Реализация C:** [platform.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-52)
@@ -14183,7 +14183,7 @@ int mbedtls_gcm_auth_decrypt ( mbedtls_gcm_context * ctx , size_t length , const
 **Форма вызова [`mbedtls_gcm_auth_decrypt`](../crypto.lm2#L16487):**
 
 ```lm2
-crypto\mbedtls\mbedtls_gcm_auth_decrypt(input_ctx input_length input_iv input_iv_len input_add input_add_len input_tag input_tag_len input_input input_output)
+crypto.mbedtls\mbedtls_gcm_auth_decrypt(input_ctx input_length input_iv input_iv_len input_add input_add_len input_tag input_tag_len input_input input_output)
 ```
 
 <details>
@@ -14233,7 +14233,7 @@ int mbedtls_gcm_crypt_and_tag ( mbedtls_gcm_context * ctx , int mode , size_t le
 **Форма вызова [`mbedtls_gcm_crypt_and_tag`](../crypto.lm2#L16402):**
 
 ```lm2
-crypto\mbedtls\mbedtls_gcm_crypt_and_tag(input_ctx input_mode input_length input_iv input_iv_len input_add input_add_len input_input input_output input_tag_len input_tag)
+crypto.mbedtls\mbedtls_gcm_crypt_and_tag(input_ctx input_mode input_length input_iv input_iv_len input_add input_add_len input_input input_output input_tag_len input_tag)
 ```
 
 <details>
@@ -14281,7 +14281,7 @@ int mbedtls_gcm_finish ( mbedtls_gcm_context * ctx , unsigned char * output , si
 **Форма вызова [`mbedtls_gcm_finish`](../crypto.lm2#L16450):**
 
 ```lm2
-crypto\mbedtls\mbedtls_gcm_finish(input_ctx input_output input_output_size input_output_length input_tag input_tag_len)
+crypto.mbedtls\mbedtls_gcm_finish(input_ctx input_output input_output_size input_output_length input_tag input_tag_len)
 ```
 
 <details>
@@ -14318,7 +14318,7 @@ void mbedtls_gcm_free ( mbedtls_gcm_context * ctx )
 **Форма вызова [`mbedtls_gcm_free`](../crypto.lm2#L22138):**
 
 ```lm2
-crypto\mbedtls\mbedtls_gcm_free(input_ctx)
+crypto.mbedtls\mbedtls_gcm_free(input_ctx)
 ```
 
 **Реализация C:** [gcm.c:770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fgcm.c&lang=ru#line-770)
@@ -14348,7 +14348,7 @@ void mbedtls_gcm_init ( mbedtls_gcm_context * ctx )
 **Форма вызова [`mbedtls_gcm_init`](../crypto.lm2#L22145):**
 
 ```lm2
-crypto\mbedtls\mbedtls_gcm_init(input_ctx)
+crypto.mbedtls\mbedtls_gcm_init(input_ctx)
 ```
 
 <details>
@@ -14390,7 +14390,7 @@ int mbedtls_gcm_self_test ( int verbose )
 **Форма вызова [`mbedtls_gcm_self_test`](../crypto.lm2#L10127):**
 
 ```lm2
-crypto\mbedtls\mbedtls_gcm_self_test(input_verbose)
+crypto.mbedtls\mbedtls_gcm_self_test(input_verbose)
 ```
 
 **Реализация C:** [gcm.c:1017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fgcm.c&lang=ru#line-1017)
@@ -14426,7 +14426,7 @@ error code, зависящий от шифрования, в случае сбо
 **Форма вызова [`mbedtls_gcm_setkey`](../crypto.lm2#L16421):**
 
 ```lm2
-crypto\mbedtls\mbedtls_gcm_setkey(input_ctx input_cipher input_key input_keybits)
+crypto.mbedtls\mbedtls_gcm_setkey(input_ctx input_cipher input_key input_keybits)
 ```
 
 **Реализация C:** [gcm.c:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fgcm.c&lang=ru#line-162)
@@ -14461,7 +14461,7 @@ int mbedtls_gcm_starts ( mbedtls_gcm_context * ctx , int mode , const unsigned c
 **Форма вызова [`mbedtls_gcm_starts`](../crypto.lm2#L16359):**
 
 ```lm2
-crypto\mbedtls\mbedtls_gcm_starts(input_ctx input_mode input_iv input_iv_len)
+crypto.mbedtls\mbedtls_gcm_starts(input_ctx input_mode input_iv input_iv_len)
 ```
 
 **Реализация C:** [gcm.c:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fgcm.c&lang=ru#line-377)
@@ -14500,7 +14500,7 @@ int mbedtls_gcm_update ( mbedtls_gcm_context * ctx , const unsigned char * input
 **Форма вызова [`mbedtls_gcm_update`](../crypto.lm2#L16340):**
 
 ```lm2
-crypto\mbedtls\mbedtls_gcm_update(input_ctx input_input input_input_length input_output input_output_size input_output_length)
+crypto.mbedtls\mbedtls_gcm_update(input_ctx input_input input_input_length input_output input_output_size input_output_length)
 ```
 
 <details>
@@ -14552,7 +14552,7 @@ int mbedtls_gcm_update_ad ( mbedtls_gcm_context * ctx , const unsigned char * ad
 **Форма вызова [`mbedtls_gcm_update_ad`](../crypto.lm2#L16313):**
 
 ```lm2
-crypto\mbedtls\mbedtls_gcm_update_ad(input_ctx input_add input_add_len)
+crypto.mbedtls\mbedtls_gcm_update_ad(input_ctx input_add input_add_len)
 ```
 
 <details>
@@ -14601,7 +14601,7 @@ const char * mbedtls_high_level_strerr ( int error_code )
 **Форма вызова [`mbedtls_high_level_strerr`](../crypto.lm2#L10021):**
 
 ```lm2
-crypto\mbedtls\mbedtls_high_level_strerr(input_error_code)
+crypto.mbedtls\mbedtls_high_level_strerr(input_error_code)
 ```
 
 <details>
@@ -14650,7 +14650,7 @@ int mbedtls_hkdf ( const mbedtls_md_info_t * md , const unsigned char * salt , s
 **Форма вызова [`mbedtls_hkdf`](../crypto.lm2#L12624):**
 
 ```lm2
-crypto\mbedtls\mbedtls_hkdf(input_md input_salt input_salt_len input_ikm input_ikm_len input_info input_info_len input_okm input_okm_len)
+crypto.mbedtls\mbedtls_hkdf(input_md input_salt input_salt_len input_ikm input_ikm_len input_info input_info_len input_okm input_okm_len)
 ```
 
 **Реализация C:** [hkdf.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhkdf.c&lang=ru#line-16)
@@ -14690,7 +14690,7 @@ int mbedtls_hkdf_expand ( const mbedtls_md_info_t * md , const unsigned char * p
 **Форма вызова [`mbedtls_hkdf_expand`](../crypto.lm2#L12699):**
 
 ```lm2
-crypto\mbedtls\mbedtls_hkdf_expand(input_md input_prk input_prk_len input_info input_info_len input_okm input_okm_len)
+crypto.mbedtls\mbedtls_hkdf_expand(input_md input_prk input_prk_len input_info input_info_len input_okm input_okm_len)
 ```
 
 <details>
@@ -14739,7 +14739,7 @@ int mbedtls_hkdf_extract ( const mbedtls_md_info_t * md , const unsigned char * 
 **Форма вызова [`mbedtls_hkdf_extract`](../crypto.lm2#L12670):**
 
 ```lm2
-crypto\mbedtls\mbedtls_hkdf_extract(input_md input_salt input_salt_len input_ikm input_ikm_len input_prk)
+crypto.mbedtls\mbedtls_hkdf_extract(input_md input_salt input_salt_len input_ikm input_ikm_len input_prk)
 ```
 
 <details>
@@ -14779,7 +14779,7 @@ void mbedtls_hmac_drbg_free ( mbedtls_hmac_drbg_context * ctx )
 **Форма вызова [`mbedtls_hmac_drbg_free`](../crypto.lm2#L22155):**
 
 ```lm2
-crypto\mbedtls\mbedtls_hmac_drbg_free(input_ctx)
+crypto.mbedtls\mbedtls_hmac_drbg_free(input_ctx)
 ```
 
 **Реализация C:** [hmac_drbg.c:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-408)
@@ -14809,7 +14809,7 @@ void mbedtls_hmac_drbg_init ( mbedtls_hmac_drbg_context * ctx )
 **Форма вызова [`mbedtls_hmac_drbg_init`](../crypto.lm2#L22161):**
 
 ```lm2
-crypto\mbedtls\mbedtls_hmac_drbg_init(input_ctx)
+crypto.mbedtls\mbedtls_hmac_drbg_init(input_ctx)
 ```
 
 <details>
@@ -14857,7 +14857,7 @@ int mbedtls_hmac_drbg_random ( void * p_rng , unsigned char * output , size_t ou
 **Форма вызова [`mbedtls_hmac_drbg_random`](../crypto.lm2#L11839):**
 
 ```lm2
-crypto\mbedtls\mbedtls_hmac_drbg_random(input_p_rng input_output input_out_len)
+crypto.mbedtls\mbedtls_hmac_drbg_random(input_p_rng input_output input_out_len)
 ```
 
 <details>
@@ -14903,7 +14903,7 @@ int mbedtls_hmac_drbg_random_with_add ( void * p_rng , unsigned char * output , 
 **Форма вызова [`mbedtls_hmac_drbg_random_with_add`](../crypto.lm2#L11910):**
 
 ```lm2
-crypto\mbedtls\mbedtls_hmac_drbg_random_with_add(input_p_rng input_output input_output_len input_additional input_add_len)
+crypto.mbedtls\mbedtls_hmac_drbg_random_with_add(input_p_rng input_output input_output_len input_additional input_add_len)
 ```
 
 <details>
@@ -14953,7 +14953,7 @@ int mbedtls_hmac_drbg_reseed ( mbedtls_hmac_drbg_context * ctx , const unsigned 
 **Форма вызова [`mbedtls_hmac_drbg_reseed`](../crypto.lm2#L16548):**
 
 ```lm2
-crypto\mbedtls\mbedtls_hmac_drbg_reseed(input_ctx input_additional input_len)
+crypto.mbedtls\mbedtls_hmac_drbg_reseed(input_ctx input_additional input_len)
 ```
 
 <details>
@@ -15002,7 +15002,7 @@ int mbedtls_hmac_drbg_seed ( mbedtls_hmac_drbg_context * ctx , const mbedtls_md_
 **Форма вызова [`mbedtls_hmac_drbg_seed`](../crypto.lm2#L16618):**
 
 ```lm2
-crypto\mbedtls\mbedtls_hmac_drbg_seed(input_ctx input_md_info input_f_entropy input_p_entropy input_custom input_len)
+crypto.mbedtls\mbedtls_hmac_drbg_seed(input_ctx input_md_info input_f_entropy input_p_entropy input_custom input_len)
 ```
 
 <details>
@@ -15048,7 +15048,7 @@ int mbedtls_hmac_drbg_seed_buf ( mbedtls_hmac_drbg_context * ctx , const mbedtls
 **Форма вызова [`mbedtls_hmac_drbg_seed_buf`](../crypto.lm2#L16590):**
 
 ```lm2
-crypto\mbedtls\mbedtls_hmac_drbg_seed_buf(input_ctx input_md_info input_data input_data_len)
+crypto.mbedtls\mbedtls_hmac_drbg_seed_buf(input_ctx input_md_info input_data input_data_len)
 ```
 
 **Реализация C:** [hmac_drbg.c:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-97)
@@ -15081,7 +15081,7 @@ int mbedtls_hmac_drbg_self_test ( int verbose )
 **Форма вызова [`mbedtls_hmac_drbg_self_test`](../crypto.lm2#L10134):**
 
 ```lm2
-crypto\mbedtls\mbedtls_hmac_drbg_self_test(input_verbose)
+crypto.mbedtls\mbedtls_hmac_drbg_self_test(input_verbose)
 ```
 
 <a id="worked-capi_3d7c399fec9194fc"></a>
@@ -15092,7 +15092,7 @@ crypto\mbedtls\mbedtls_hmac_drbg_self_test(input_verbose)
 ```lm2
 int:
     verbose := 0
-    status := crypto\mbedtls\mbedtls_hmac_drbg_self_test(verbose)
+    status := crypto.mbedtls\mbedtls_hmac_drbg_self_test(verbose)
     passed := status = 0
 ```
 
@@ -15126,7 +15126,7 @@ void mbedtls_hmac_drbg_set_entropy_len ( mbedtls_hmac_drbg_context * ctx , size_
 **Форма вызова [`mbedtls_hmac_drbg_set_entropy_len`](../crypto.lm2#L16630):**
 
 ```lm2
-crypto\mbedtls\mbedtls_hmac_drbg_set_entropy_len(input_ctx input_len)
+crypto.mbedtls\mbedtls_hmac_drbg_set_entropy_len(input_ctx input_len)
 ```
 
 <details>
@@ -15166,7 +15166,7 @@ void mbedtls_hmac_drbg_set_prediction_resistance ( mbedtls_hmac_drbg_context * c
 **Форма вызова [`mbedtls_hmac_drbg_set_prediction_resistance`](../crypto.lm2#L16571):**
 
 ```lm2
-crypto\mbedtls\mbedtls_hmac_drbg_set_prediction_resistance(input_ctx input_resistance)
+crypto.mbedtls\mbedtls_hmac_drbg_set_prediction_resistance(input_ctx input_resistance)
 ```
 
 <details>
@@ -15207,7 +15207,7 @@ void mbedtls_hmac_drbg_set_reseed_interval ( mbedtls_hmac_drbg_context * ctx , i
 **Форма вызова [`mbedtls_hmac_drbg_set_reseed_interval`](../crypto.lm2#L16560):**
 
 ```lm2
-crypto\mbedtls\mbedtls_hmac_drbg_set_reseed_interval(input_ctx input_interval)
+crypto.mbedtls\mbedtls_hmac_drbg_set_reseed_interval(input_ctx input_interval)
 ```
 
 <details>
@@ -15252,7 +15252,7 @@ int mbedtls_hmac_drbg_update ( mbedtls_hmac_drbg_context * ctx , const unsigned 
 **Форма вызова [`mbedtls_hmac_drbg_update`](../crypto.lm2#L16529):**
 
 ```lm2
-crypto\mbedtls\mbedtls_hmac_drbg_update(input_ctx input_additional input_add_len)
+crypto.mbedtls\mbedtls_hmac_drbg_update(input_ctx input_additional input_add_len)
 ```
 
 <details>
@@ -15297,7 +15297,7 @@ int mbedtls_hmac_drbg_update_seed_file ( mbedtls_hmac_drbg_context * ctx , const
 **Форма вызова [`mbedtls_hmac_drbg_update_seed_file`](../crypto.lm2#L16503):**
 
 ```lm2
-crypto\mbedtls\mbedtls_hmac_drbg_update_seed_file(input_ctx input_path)
+crypto.mbedtls\mbedtls_hmac_drbg_update_seed_file(input_ctx input_path)
 ```
 
 **Реализация C:** [hmac_drbg.c:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-457)
@@ -15332,7 +15332,7 @@ int mbedtls_hmac_drbg_write_seed_file ( mbedtls_hmac_drbg_context * ctx , const 
 **Форма вызова [`mbedtls_hmac_drbg_write_seed_file`](../crypto.lm2#L16512):**
 
 ```lm2
-crypto\mbedtls\mbedtls_hmac_drbg_write_seed_file(input_ctx input_path)
+crypto.mbedtls\mbedtls_hmac_drbg_write_seed_file(input_ctx input_path)
 ```
 
 **Реализация C:** [hmac_drbg.c:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-426)
@@ -15366,7 +15366,7 @@ MBEDTLS_CHECK_RETURN_TYPICAL int mbedtls_internal_aes_decrypt ( mbedtls_aes_cont
 **Форма вызова [`mbedtls_internal_aes_decrypt`](../crypto.lm2#L13525):**
 
 ```lm2
-crypto\mbedtls\mbedtls_internal_aes_decrypt(input_ctx input_input input_output)
+crypto.mbedtls\mbedtls_internal_aes_decrypt(input_ctx input_input input_output)
 ```
 
 <details>
@@ -15407,7 +15407,7 @@ MBEDTLS_CHECK_RETURN_TYPICAL int mbedtls_internal_aes_encrypt ( mbedtls_aes_cont
 **Форма вызова [`mbedtls_internal_aes_encrypt`](../crypto.lm2#L13535):**
 
 ```lm2
-crypto\mbedtls\mbedtls_internal_aes_encrypt(input_ctx input_input input_output)
+crypto.mbedtls\mbedtls_internal_aes_encrypt(input_ctx input_input input_output)
 ```
 
 <details>
@@ -15447,7 +15447,7 @@ int mbedtls_internal_md5_process ( mbedtls_md5_context * ctx , const unsigned ch
 **Форма вызова [`mbedtls_internal_md5_process`](../crypto.lm2#L16727):**
 
 ```lm2
-crypto\mbedtls\mbedtls_internal_md5_process(input_ctx input_data)
+crypto.mbedtls\mbedtls_internal_md5_process(input_ctx input_data)
 ```
 
 <details>
@@ -15487,7 +15487,7 @@ int mbedtls_internal_ripemd160_process ( mbedtls_ripemd160_context * ctx , const
 **Форма вызова [`mbedtls_internal_ripemd160_process`](../crypto.lm2#L17915):**
 
 ```lm2
-crypto\mbedtls\mbedtls_internal_ripemd160_process(input_ctx input_data)
+crypto.mbedtls\mbedtls_internal_ripemd160_process(input_ctx input_data)
 ```
 
 <details>
@@ -15528,7 +15528,7 @@ int mbedtls_internal_sha1_process ( mbedtls_sha1_context * ctx , const unsigned 
 **Форма вызова [`mbedtls_internal_sha1_process`](../crypto.lm2#L18444):**
 
 ```lm2
-crypto\mbedtls\mbedtls_internal_sha1_process(input_ctx input_data)
+crypto.mbedtls\mbedtls_internal_sha1_process(input_ctx input_data)
 ```
 
 <details>
@@ -15569,7 +15569,7 @@ int mbedtls_internal_sha256_process ( mbedtls_sha256_context * ctx , const unsig
 **Форма вызова [`mbedtls_internal_sha256_process`](../crypto.lm2#L18504):**
 
 ```lm2
-crypto\mbedtls\mbedtls_internal_sha256_process(input_ctx input_data)
+crypto.mbedtls\mbedtls_internal_sha256_process(input_ctx input_data)
 ```
 
 **Реализация C:** [sha256.c:632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha256.c&lang=ru#line-632)
@@ -15603,7 +15603,7 @@ int mbedtls_internal_sha512_process ( mbedtls_sha512_context * ctx , const unsig
 **Форма вызова [`mbedtls_internal_sha512_process`](../crypto.lm2#L18639):**
 
 ```lm2
-crypto\mbedtls\mbedtls_internal_sha512_process(input_ctx input_data)
+crypto.mbedtls\mbedtls_internal_sha512_process(input_ctx input_data)
 ```
 
 **Реализация C:** [sha512.c:748](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha512.c&lang=ru#line-748)
@@ -15636,10 +15636,10 @@ static inline int mbedtls_key_owner_id_equal ( mbedtls_key_owner_id_t id1 , mbed
 **Форма вызова [`mbedtls_key_owner_id_equal`](../crypto.lm2#L10304):**
 
 ```lm2
-crypto\mbedtls\mbedtls_key_owner_id_equal(input_id1 input_id2)
+crypto.mbedtls\mbedtls_key_owner_id_equal(input_id1 input_id2)
 ```
 
-**Реализация в заголовке:** [crypto_platform.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_platform.h&lang=ru#line-57) · [Адаптер LMX: crypto.lm2:10296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10296)
+**Реализация в заголовке:** [crypto_platform.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_platform.h&lang=ru#line-57) · [LMX adapter: crypto.lm2:10296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10296)
 
 Источник: [crypto_platform.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_platform.h&lang=ru#line-50) · [LMX adapter: crypto.lm2:10296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10296) · [crypto_platform.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_platform.h&lang=ru#line-57) · [LMX adapter: crypto.lm2:10296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10296)
 
@@ -15670,7 +15670,7 @@ int mbedtls_lms_calculate_public_key ( mbedtls_lms_public_t * ctx , const mbedtl
 **Форма вызова [`mbedtls_lms_calculate_public_key`](../crypto.lm2#L16713):**
 
 ```lm2
-crypto\mbedtls\mbedtls_lms_calculate_public_key(input_ctx input_priv_ctx)
+crypto.mbedtls\mbedtls_lms_calculate_public_key(input_ctx input_priv_ctx)
 ```
 
 <details>
@@ -15713,7 +15713,7 @@ int mbedtls_lms_export_public_key ( const mbedtls_lms_public_t * ctx , unsigned 
 **Форма вызова [`mbedtls_lms_export_public_key`](../crypto.lm2#L12574):**
 
 ```lm2
-crypto\mbedtls\mbedtls_lms_export_public_key(input_ctx input_key input_key_size input_key_len)
+crypto.mbedtls\mbedtls_lms_export_public_key(input_ctx input_key input_key_size input_key_len)
 ```
 
 <details>
@@ -15761,7 +15761,7 @@ int mbedtls_lms_generate_private_key ( mbedtls_lms_private_t * ctx , mbedtls_lms
 **Форма вызова [`mbedtls_lms_generate_private_key`](../crypto.lm2#L16654):**
 
 ```lm2
-crypto\mbedtls\mbedtls_lms_generate_private_key(input_ctx input_type input_otstype input_f_rng input_p_rng input_seed input_seed_size)
+crypto.mbedtls\mbedtls_lms_generate_private_key(input_ctx input_type input_otstype input_f_rng input_p_rng input_seed input_seed_size)
 ```
 
 <details>
@@ -15805,7 +15805,7 @@ int mbedtls_lms_import_public_key ( mbedtls_lms_public_t * ctx , const unsigned 
 **Форма вызова [`mbedtls_lms_import_public_key`](../crypto.lm2#L16698):**
 
 ```lm2
-crypto\mbedtls\mbedtls_lms_import_public_key(input_ctx input_key input_key_size)
+crypto.mbedtls\mbedtls_lms_import_public_key(input_ctx input_key input_key_size)
 ```
 
 <details>
@@ -15844,7 +15844,7 @@ void mbedtls_lms_private_free ( mbedtls_lms_private_t * ctx )
 **Форма вызова [`mbedtls_lms_private_free`](../crypto.lm2#L22171):**
 
 ```lm2
-crypto\mbedtls\mbedtls_lms_private_free(input_ctx)
+crypto.mbedtls\mbedtls_lms_private_free(input_ctx)
 ```
 
 **Реализация C:** [lms.c:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Flms.c&lang=ru#line-542)
@@ -15874,7 +15874,7 @@ void mbedtls_lms_private_init ( mbedtls_lms_private_t * ctx )
 **Форма вызова [`mbedtls_lms_private_init`](../crypto.lm2#L22177):**
 
 ```lm2
-crypto\mbedtls\mbedtls_lms_private_init(input_ctx)
+crypto.mbedtls\mbedtls_lms_private_init(input_ctx)
 ```
 
 **Реализация C:** [lms.c:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Flms.c&lang=ru#line-537)
@@ -15904,7 +15904,7 @@ void mbedtls_lms_public_free ( mbedtls_lms_public_t * ctx )
 **Форма вызова [`mbedtls_lms_public_free`](../crypto.lm2#L22187):**
 
 ```lm2
-crypto\mbedtls\mbedtls_lms_public_free(input_ctx)
+crypto.mbedtls\mbedtls_lms_public_free(input_ctx)
 ```
 
 **Реализация C:** [lms.c:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Flms.c&lang=ru#line-233)
@@ -15934,7 +15934,7 @@ void mbedtls_lms_public_init ( mbedtls_lms_public_t * ctx )
 **Форма вызова [`mbedtls_lms_public_init`](../crypto.lm2#L22193):**
 
 ```lm2
-crypto\mbedtls\mbedtls_lms_public_init(input_ctx)
+crypto.mbedtls\mbedtls_lms_public_init(input_ctx)
 ```
 
 **Реализация C:** [lms.c:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Flms.c&lang=ru#line-228)
@@ -15974,7 +15974,7 @@ int mbedtls_lms_sign ( mbedtls_lms_private_t * ctx , mbedtls_f_rng_t * f_rng , v
 **Форма вызова [`mbedtls_lms_sign`](../crypto.lm2#L16681):**
 
 ```lm2
-crypto\mbedtls\mbedtls_lms_sign(input_ctx input_f_rng input_p_rng input_msg input_msg_size input_sig input_sig_size input_sig_len)
+crypto.mbedtls\mbedtls_lms_sign(input_ctx input_f_rng input_p_rng input_msg input_msg_size input_sig input_sig_size input_sig_len)
 ```
 
 <details>
@@ -16022,7 +16022,7 @@ int mbedtls_lms_verify ( const mbedtls_lms_public_t * ctx , const unsigned char 
 **Форма вызова [`mbedtls_lms_verify`](../crypto.lm2#L12555):**
 
 ```lm2
-crypto\mbedtls\mbedtls_lms_verify(input_ctx input_msg input_msg_size input_sig input_sig_size)
+crypto.mbedtls\mbedtls_lms_verify(input_ctx input_msg input_msg_size input_sig input_sig_size)
 ```
 
 <details>
@@ -16061,7 +16061,7 @@ const char * mbedtls_low_level_strerr ( int error_code )
 **Форма вызова [`mbedtls_low_level_strerr`](../crypto.lm2#L10028):**
 
 ```lm2
-crypto\mbedtls\mbedtls_low_level_strerr(input_error_code)
+crypto.mbedtls\mbedtls_low_level_strerr(input_error_code)
 ```
 
 <a id="worked-capi_55436e5495f22bfd"></a>
@@ -16070,7 +16070,7 @@ crypto\mbedtls\mbedtls_low_level_strerr(input_error_code)
 Сохраним адрес, возвращённый `mbedtls_low_level_strerr`, и проверим его перед обращением к данным.
 
 ```lm2
-const: address :@char crypto\mbedtls\mbedtls_low_level_strerr(error_code)
+const: address :@char crypto.mbedtls\mbedtls_low_level_strerr(error_code)
 hasAddress :int (address != 0)
 ```
 
@@ -16116,7 +16116,7 @@ MBEDTLS_CHECK_RETURN_TYPICAL int mbedtls_md ( const mbedtls_md_info_t * md_info 
 **Форма вызова [`mbedtls_md`](../crypto.lm2#L12718):**
 
 ```lm2
-crypto\mbedtls\mbedtls_md(input_md_info input_input input_ilen input_output)
+crypto.mbedtls\mbedtls_md(input_md_info input_input input_ilen input_output)
 ```
 
 <details>
@@ -16157,7 +16157,7 @@ int mbedtls_md5 ( const unsigned char * input , size_t ilen , unsigned char outp
 **Форма вызова [`mbedtls_md5`](../crypto.lm2#L10677):**
 
 ```lm2
-crypto\mbedtls\mbedtls_md5(input_input input_ilen input_output)
+crypto.mbedtls\mbedtls_md5(input_input input_ilen input_output)
 ```
 
 <details>
@@ -16197,7 +16197,7 @@ void mbedtls_md5_clone ( mbedtls_md5_context * dst , const mbedtls_md5_context *
 **Форма вызова [`mbedtls_md5_clone`](../crypto.lm2#L16755):**
 
 ```lm2
-crypto\mbedtls\mbedtls_md5_clone(input_dst input_src)
+crypto.mbedtls\mbedtls_md5_clone(input_dst input_src)
 ```
 
 <details>
@@ -16237,7 +16237,7 @@ int mbedtls_md5_finish ( mbedtls_md5_context * ctx , unsigned char output [ 16 ]
 **Форма вызова [`mbedtls_md5_finish`](../crypto.lm2#L16769):**
 
 ```lm2
-crypto\mbedtls\mbedtls_md5_finish(input_ctx input_output)
+crypto.mbedtls\mbedtls_md5_finish(input_ctx input_output)
 ```
 
 <details>
@@ -16274,7 +16274,7 @@ void mbedtls_md5_free ( mbedtls_md5_context * ctx )
 **Форма вызова [`mbedtls_md5_free`](../crypto.lm2#L22214):**
 
 ```lm2
-crypto\mbedtls\mbedtls_md5_free(input_ctx)
+crypto.mbedtls\mbedtls_md5_free(input_ctx)
 ```
 
 <details>
@@ -16311,7 +16311,7 @@ void mbedtls_md5_init ( mbedtls_md5_context * ctx )
 **Форма вызова [`mbedtls_md5_init`](../crypto.lm2#L22220):**
 
 ```lm2
-crypto\mbedtls\mbedtls_md5_init(input_ctx)
+crypto.mbedtls\mbedtls_md5_init(input_ctx)
 ```
 
 <details>
@@ -16354,7 +16354,7 @@ int mbedtls_md5_self_test ( int verbose )
 **Форма вызова [`mbedtls_md5_self_test`](../crypto.lm2#L10141):**
 
 ```lm2
-crypto\mbedtls\mbedtls_md5_self_test(input_verbose)
+crypto.mbedtls\mbedtls_md5_self_test(input_verbose)
 ```
 
 <a id="worked-capi_dc4c752f7b206c5b"></a>
@@ -16365,7 +16365,7 @@ crypto\mbedtls\mbedtls_md5_self_test(input_verbose)
 ```lm2
 int:
     verbose := 0
-    status := crypto\mbedtls\mbedtls_md5_self_test(verbose)
+    status := crypto.mbedtls\mbedtls_md5_self_test(verbose)
     passed := status = 0
 ```
 
@@ -16407,7 +16407,7 @@ int mbedtls_md5_starts ( mbedtls_md5_context * ctx )
 **Форма вызова [`mbedtls_md5_starts`](../crypto.lm2#L22205):**
 
 ```lm2
-crypto\mbedtls\mbedtls_md5_starts(input_ctx)
+crypto.mbedtls\mbedtls_md5_starts(input_ctx)
 ```
 
 <details>
@@ -16448,7 +16448,7 @@ int mbedtls_md5_update ( mbedtls_md5_context * ctx , const unsigned char * input
 **Форма вызова [`mbedtls_md5_update`](../crypto.lm2#L16743):**
 
 ```lm2
-crypto\mbedtls\mbedtls_md5_update(input_ctx input_input input_ilen)
+crypto.mbedtls\mbedtls_md5_update(input_ctx input_input input_ilen)
 ```
 
 <details>
@@ -16490,7 +16490,7 @@ MBEDTLS_CHECK_RETURN_TYPICAL int mbedtls_md_clone ( mbedtls_md_context_t * dst ,
 **Форма вызова [`mbedtls_md_clone`](../crypto.lm2#L16851):**
 
 ```lm2
-crypto\mbedtls\mbedtls_md_clone(input_dst input_src)
+crypto.mbedtls\mbedtls_md_clone(input_dst input_src)
 ```
 
 <details>
@@ -16537,7 +16537,7 @@ MBEDTLS_CHECK_RETURN_TYPICAL int mbedtls_md_file ( const mbedtls_md_info_t * md_
 **Форма вызова [`mbedtls_md_file`](../crypto.lm2#L12591):**
 
 ```lm2
-crypto\mbedtls\mbedtls_md_file(input_md_info input_path input_output)
+crypto.mbedtls\mbedtls_md_file(input_md_info input_path input_output)
 ```
 
 <details>
@@ -16578,7 +16578,7 @@ MBEDTLS_CHECK_RETURN_TYPICAL int mbedtls_md_finish ( mbedtls_md_context_t * ctx 
 **Форма вызова [`mbedtls_md_finish`](../crypto.lm2#L16883):**
 
 ```lm2
-crypto\mbedtls\mbedtls_md_finish(input_ctx input_output)
+crypto.mbedtls\mbedtls_md_finish(input_ctx input_output)
 ```
 
 <details>
@@ -16636,7 +16636,7 @@ int main(void)
 **Форма вызова [`mbedtls_md_free`](../crypto.lm2#L22250):**
 
 ```lm2
-crypto\mbedtls\mbedtls_md_free(input_ctx)
+crypto.mbedtls\mbedtls_md_free(input_ctx)
 ```
 
 <details>
@@ -16677,7 +16677,7 @@ const char * mbedtls_md_get_name ( const mbedtls_md_info_t * md_info )
 **Форма вызова [`mbedtls_md_get_name`](../crypto.lm2#L21334):**
 
 ```lm2
-crypto\mbedtls\mbedtls_md_get_name(input_md_info)
+crypto.mbedtls\mbedtls_md_get_name(input_md_info)
 ```
 
 **Реализация C:** [md.c:893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=ru#line-893)
@@ -16729,7 +16729,7 @@ print_buf("msg2", out, mbedtls_md_get_size(info));
 **Форма вызова [`mbedtls_md_get_size`](../crypto.lm2#L21356):**
 
 ```lm2
-crypto\mbedtls\mbedtls_md_get_size(input_md_info)
+crypto.mbedtls\mbedtls_md_get_size(input_md_info)
 ```
 
 **Реализация C:** [md.c:746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=ru#line-746)
@@ -16761,7 +16761,7 @@ static inline unsigned char mbedtls_md_get_size_from_type ( mbedtls_md_type_t md
 **Форма вызова [`mbedtls_md_get_size_from_type`](../crypto.lm2#L10339):**
 
 ```lm2
-crypto\mbedtls\mbedtls_md_get_size_from_type(input_md_type)
+crypto.mbedtls\mbedtls_md_get_size_from_type(input_md_type)
 ```
 
 <a id="worked-capi_3526697e9aa236d2"></a>
@@ -16770,13 +16770,13 @@ crypto\mbedtls\mbedtls_md_get_size_from_type(input_md_type)
 Сверим ответ `mbedtls_md_get_size_from_type` с контрольным значением `expected` того же типа.
 
 ```lm2
-observed :uchar crypto\mbedtls\mbedtls_md_get_size_from_type(md_type)
+observed :uchar crypto.mbedtls\mbedtls_md_get_size_from_type(md_type)
 matches :int (observed = expected)
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
-**Реализация в заголовке:** [md.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fmd.h&lang=ru#line-246) · [Адаптер LMX: crypto.lm2:10332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10332)
+**Реализация в заголовке:** [md.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fmd.h&lang=ru#line-246) · [LMX adapter: crypto.lm2:10332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10332)
 
 Источник: [md.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fmd.h&lang=ru#line-237) · [LMX adapter: crypto.lm2:10332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10332) · [md.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fmd.h&lang=ru#line-246) · [LMX adapter: crypto.lm2:10332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10332)
 
@@ -16805,7 +16805,7 @@ mbedtls_md_type_t mbedtls_md_get_type ( const mbedtls_md_info_t * md_info )
 **Форма вызова [`mbedtls_md_get_type`](../crypto.lm2#L21345):**
 
 ```lm2
-crypto\mbedtls\mbedtls_md_get_type(input_md_info)
+crypto.mbedtls\mbedtls_md_get_type(input_md_info)
 ```
 
 **Реализация C:** [md.c:755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=ru#line-755)
@@ -16843,7 +16843,7 @@ MBEDTLS_CHECK_RETURN_TYPICAL int mbedtls_md_hmac ( const mbedtls_md_info_t * md_
 **Форма вызова [`mbedtls_md_hmac`](../crypto.lm2#L12646):**
 
 ```lm2
-crypto\mbedtls\mbedtls_md_hmac(input_md_info input_key input_keylen input_input input_ilen input_output)
+crypto.mbedtls\mbedtls_md_hmac(input_md_info input_key input_keylen input_input input_ilen input_output)
 ```
 
 <details>
@@ -16906,7 +16906,7 @@ CHK(mbedtls_md_hmac_finish(&ctx, out));
 **Форма вызова [`mbedtls_md_hmac_finish`](../crypto.lm2#L16891):**
 
 ```lm2
-crypto\mbedtls\mbedtls_md_hmac_finish(input_ctx input_output)
+crypto.mbedtls\mbedtls_md_hmac_finish(input_ctx input_output)
 ```
 
 <details>
@@ -16966,7 +16966,7 @@ exit:
 **Форма вызова [`mbedtls_md_hmac_reset`](../crypto.lm2#L22232):**
 
 ```lm2
-crypto\mbedtls\mbedtls_md_hmac_reset(input_ctx)
+crypto.mbedtls\mbedtls_md_hmac_reset(input_ctx)
 ```
 
 <details>
@@ -17029,7 +17029,7 @@ print_buf("msg1", out, mbedtls_md_get_size(info));
 **Форма вызова [`mbedtls_md_hmac_starts`](../crypto.lm2#L16809):**
 
 ```lm2
-crypto\mbedtls\mbedtls_md_hmac_starts(input_ctx input_key input_keylen)
+crypto.mbedtls\mbedtls_md_hmac_starts(input_ctx input_key input_keylen)
 ```
 
 <details>
@@ -17091,7 +17091,7 @@ CHK(mbedtls_md_hmac_update(&ctx, msg2_part1, sizeof(msg2_part1)));
 **Форма вызова [`mbedtls_md_hmac_update`](../crypto.lm2#L16785):**
 
 ```lm2
-crypto\mbedtls\mbedtls_md_hmac_update(input_ctx input_input input_ilen)
+crypto.mbedtls\mbedtls_md_hmac_update(input_ctx input_input input_ilen)
 ```
 
 <details>
@@ -17133,7 +17133,7 @@ const mbedtls_md_info_t * mbedtls_md_info_from_ctx ( const mbedtls_md_context_t 
 **Форма вызова [`mbedtls_md_info_from_ctx`](../crypto.lm2#L21322):**
 
 ```lm2
-crypto\mbedtls\mbedtls_md_info_from_ctx(input_ctx)
+crypto.mbedtls\mbedtls_md_info_from_ctx(input_ctx)
 ```
 
 **Реализация C:** [md.c:908](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=ru#line-908)
@@ -17166,7 +17166,7 @@ NULL , если соответствующая информация о дайд�
 **Форма вызова [`mbedtls_md_info_from_string`](../crypto.lm2#L9941):**
 
 ```lm2
-crypto\mbedtls\mbedtls_md_info_from_string(input_md_name)
+crypto.mbedtls\mbedtls_md_info_from_string(input_md_name)
 ```
 
 **Реализация C:** [md.c:878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=ru#line-878)
@@ -17219,7 +17219,7 @@ CHK(mbedtls_md_hmac_finish(&ctx, out));
 **Форма вызова [`mbedtls_md_info_from_type`](../crypto.lm2#L10328):**
 
 ```lm2
-crypto\mbedtls\mbedtls_md_info_from_type(input_md_type)
+crypto.mbedtls\mbedtls_md_info_from_type(input_md_type)
 ```
 
 **Реализация C:** [md.c:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=ru#line-139)
@@ -17269,7 +17269,7 @@ CHK(mbedtls_md_hmac_starts(&ctx, key_bytes, sizeof(key_bytes)));
 **Форма вызова [`mbedtls_md_init`](../crypto.lm2#L22257):**
 
 ```lm2
-crypto\mbedtls\mbedtls_md_init(input_ctx)
+crypto.mbedtls\mbedtls_md_init(input_ctx)
 ```
 
 <details>
@@ -17307,7 +17307,7 @@ const int * mbedtls_md_list ( void )
 **Форма вызова [`mbedtls_md_list`](../crypto.lm2#L20750):**
 
 ```lm2
-crypto\mbedtls\mbedtls_md_list()
+crypto.mbedtls\mbedtls_md_list()
 ```
 
 <details>
@@ -17346,7 +17346,7 @@ static inline psa_algorithm_t mbedtls_md_psa_alg_from_type ( mbedtls_md_type_t m
 **Форма вызова [`mbedtls_md_psa_alg_from_type`](../crypto.lm2#L10316):**
 
 ```lm2
-crypto\mbedtls\mbedtls_md_psa_alg_from_type(input_md_type)
+crypto.mbedtls\mbedtls_md_psa_alg_from_type(input_md_type)
 ```
 
 <details>
@@ -17358,7 +17358,7 @@ crypto\mbedtls\mbedtls_md_psa_alg_from_type(input_md_type)
 
 </details>
 
-**Реализация в заголовке:** [psa_util.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpsa_util.h&lang=ru#line-121) · [Адаптер LMX: crypto.lm2:10309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10309)
+**Реализация в заголовке:** [psa_util.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpsa_util.h&lang=ru#line-121) · [LMX adapter: crypto.lm2:10309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10309)
 
 Источник: [psa_util.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpsa_util.h&lang=ru#line-106) · [LMX adapter: crypto.lm2:10309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10309) · [psa_util.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpsa_util.h&lang=ru#line-121) · [LMX adapter: crypto.lm2:10309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10309)
 
@@ -17411,7 +17411,7 @@ print_buf("msg1", out, mbedtls_md_get_size(info));
 **Форма вызова [`mbedtls_md_setup`](../crypto.lm2#L16869):**
 
 ```lm2
-crypto\mbedtls\mbedtls_md_setup(input_ctx input_md_info input_hmac)
+crypto.mbedtls\mbedtls_md_setup(input_ctx input_md_info input_hmac)
 ```
 
 <details>
@@ -17451,7 +17451,7 @@ MBEDTLS_CHECK_RETURN_TYPICAL int mbedtls_md_starts ( mbedtls_md_context_t * ctx 
 **Форма вызова [`mbedtls_md_starts`](../crypto.lm2#L22239):**
 
 ```lm2
-crypto\mbedtls\mbedtls_md_starts(input_ctx)
+crypto.mbedtls\mbedtls_md_starts(input_ctx)
 ```
 
 <details>
@@ -17490,7 +17490,7 @@ static inline mbedtls_md_type_t mbedtls_md_type_from_psa_alg ( psa_algorithm_t p
 **Форма вызова [`mbedtls_md_type_from_psa_alg`](../crypto.lm2#L20997):**
 
 ```lm2
-crypto\mbedtls\mbedtls_md_type_from_psa_alg(input_psa_alg)
+crypto.mbedtls\mbedtls_md_type_from_psa_alg(input_psa_alg)
 ```
 
 <details>
@@ -17500,7 +17500,7 @@ crypto\mbedtls\mbedtls_md_type_from_psa_alg(input_psa_alg)
 
 </details>
 
-**Реализация в заголовке:** [psa_util.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpsa_util.h&lang=ru#line-138) · [Адаптер LMX: crypto.lm2:20990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20990)
+**Реализация в заголовке:** [psa_util.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpsa_util.h&lang=ru#line-138) · [LMX adapter: crypto.lm2:20990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20990)
 
 Источник: [psa_util.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpsa_util.h&lang=ru#line-126) · [LMX adapter: crypto.lm2:20990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20990) · [psa_util.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpsa_util.h&lang=ru#line-138) · [LMX adapter: crypto.lm2:20990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20990)
 
@@ -17532,7 +17532,7 @@ MBEDTLS_CHECK_RETURN_TYPICAL int mbedtls_md_update ( mbedtls_md_context_t * ctx 
 **Форма вызова [`mbedtls_md_update`](../crypto.lm2#L16794):**
 
 ```lm2
-crypto\mbedtls\mbedtls_md_update(input_ctx input_input input_ilen)
+crypto.mbedtls\mbedtls_md_update(input_ctx input_input input_ilen)
 ```
 
 <details>
@@ -17571,7 +17571,7 @@ void mbedtls_memory_buffer_alloc_count_get ( size_t * alloc_count , size_t * fre
 **Форма вызова [`mbedtls_memory_buffer_alloc_count_get`](../crypto.lm2#L22738):**
 
 ```lm2
-crypto\mbedtls\mbedtls_memory_buffer_alloc_count_get(input_alloc_count input_free_count)
+crypto.mbedtls\mbedtls_memory_buffer_alloc_count_get(input_alloc_count input_free_count)
 ```
 
 **Реализация C:** [memory_buffer_alloc.c:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmemory_buffer_alloc.c&lang=ru#line-515)
@@ -17602,7 +17602,7 @@ void mbedtls_memory_buffer_alloc_cur_get ( size_t * cur_used , size_t * cur_bloc
 **Форма вызова [`mbedtls_memory_buffer_alloc_cur_get`](../crypto.lm2#L22749):**
 
 ```lm2
-crypto\mbedtls\mbedtls_memory_buffer_alloc_cur_get(input_cur_used input_cur_blocks)
+crypto.mbedtls\mbedtls_memory_buffer_alloc_cur_get(input_cur_used input_cur_blocks)
 ```
 
 **Реализация C:** [memory_buffer_alloc.c:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmemory_buffer_alloc.c&lang=ru#line-533)
@@ -17630,7 +17630,7 @@ void mbedtls_memory_buffer_alloc_free ( void )
 **Форма вызова [`mbedtls_memory_buffer_alloc_free`](../crypto.lm2#L20948):**
 
 ```lm2
-crypto\mbedtls\mbedtls_memory_buffer_alloc_free()
+crypto.mbedtls\mbedtls_memory_buffer_alloc_free()
 ```
 
 **Реализация C:** [memory_buffer_alloc.c:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmemory_buffer_alloc.c&lang=ru#line-602)
@@ -17661,7 +17661,7 @@ void mbedtls_memory_buffer_alloc_init ( unsigned char * buf , size_t len )
 **Форма вызова [`mbedtls_memory_buffer_alloc_init`](../crypto.lm2#L20568):**
 
 ```lm2
-crypto\mbedtls\mbedtls_memory_buffer_alloc_init(input_buf input_len)
+crypto.mbedtls\mbedtls_memory_buffer_alloc_init(input_buf input_len)
 ```
 
 <details>
@@ -17699,7 +17699,7 @@ void mbedtls_memory_buffer_alloc_max_get ( size_t * max_used , size_t * max_bloc
 **Форма вызова [`mbedtls_memory_buffer_alloc_max_get`](../crypto.lm2#L22760):**
 
 ```lm2
-crypto\mbedtls\mbedtls_memory_buffer_alloc_max_get(input_max_used input_max_blocks)
+crypto.mbedtls\mbedtls_memory_buffer_alloc_max_get(input_max_used input_max_blocks)
 ```
 
 **Реализация C:** [memory_buffer_alloc.c:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmemory_buffer_alloc.c&lang=ru#line-521)
@@ -17727,7 +17727,7 @@ void mbedtls_memory_buffer_alloc_max_reset ( void )
 **Форма вызова [`mbedtls_memory_buffer_alloc_max_reset`](../crypto.lm2#L20954):**
 
 ```lm2
-crypto\mbedtls\mbedtls_memory_buffer_alloc_max_reset()
+crypto.mbedtls\mbedtls_memory_buffer_alloc_max_reset()
 ```
 
 **Реализация C:** [memory_buffer_alloc.c:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmemory_buffer_alloc.c&lang=ru#line-527)
@@ -17759,7 +17759,7 @@ int mbedtls_memory_buffer_alloc_self_test ( int verbose )
 **Форма вызова [`mbedtls_memory_buffer_alloc_self_test`](../crypto.lm2#L10148):**
 
 ```lm2
-crypto\mbedtls\mbedtls_memory_buffer_alloc_self_test(input_verbose)
+crypto.mbedtls\mbedtls_memory_buffer_alloc_self_test(input_verbose)
 ```
 
 <a id="worked-capi_d2a1a37b5c874c7e"></a>
@@ -17770,7 +17770,7 @@ crypto\mbedtls\mbedtls_memory_buffer_alloc_self_test(input_verbose)
 ```lm2
 int:
     verbose := 0
-    status := crypto\mbedtls\mbedtls_memory_buffer_alloc_self_test(verbose)
+    status := crypto.mbedtls\mbedtls_memory_buffer_alloc_self_test(verbose)
     passed := status = 0
 ```
 
@@ -17801,7 +17801,7 @@ void mbedtls_memory_buffer_alloc_status ( void )
 **Форма вызова [`mbedtls_memory_buffer_alloc_status`](../crypto.lm2#L20962):**
 
 ```lm2
-crypto\mbedtls\mbedtls_memory_buffer_alloc_status()
+crypto.mbedtls\mbedtls_memory_buffer_alloc_status()
 ```
 
 **Реализация C:** [memory_buffer_alloc.c:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmemory_buffer_alloc.c&lang=ru#line-496)
@@ -17831,7 +17831,7 @@ int mbedtls_memory_buffer_alloc_verify ( void )
 **Форма вызова [`mbedtls_memory_buffer_alloc_verify`](../crypto.lm2#L20768):**
 
 ```lm2
-crypto\mbedtls\mbedtls_memory_buffer_alloc_verify()
+crypto.mbedtls\mbedtls_memory_buffer_alloc_verify()
 ```
 
 <details>
@@ -17869,7 +17869,7 @@ void mbedtls_memory_buffer_set_verify ( int verify )
 **Форма вызова [`mbedtls_memory_buffer_set_verify`](../crypto.lm2#L10261):**
 
 ```lm2
-crypto\mbedtls\mbedtls_memory_buffer_set_verify(input_verify)
+crypto.mbedtls\mbedtls_memory_buffer_set_verify(input_verify)
 ```
 
 **Реализация C:** [memory_buffer_alloc.c:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmemory_buffer_alloc.c&lang=ru#line-485)
@@ -17905,7 +17905,7 @@ int mbedtls_mpi_add_abs ( mbedtls_mpi * X , const mbedtls_mpi * A , const mbedtl
 **Форма вызова [`mbedtls_mpi_add_abs`](../crypto.lm2#L17098):**
 
 ```lm2
-crypto\mbedtls\mbedtls_mpi_add_abs(input_X input_A input_B)
+crypto.mbedtls\mbedtls_mpi_add_abs(input_X input_A input_B)
 ```
 
 <details>
@@ -17948,7 +17948,7 @@ int mbedtls_mpi_add_int ( mbedtls_mpi * X , const mbedtls_mpi * A , mbedtls_mpi_
 **Форма вызова [`mbedtls_mpi_add_int`](../crypto.lm2#L17023):**
 
 ```lm2
-crypto\mbedtls\mbedtls_mpi_add_int(input_X input_A input_b)
+crypto.mbedtls\mbedtls_mpi_add_int(input_X input_A input_b)
 ```
 
 <details>
@@ -17991,7 +17991,7 @@ int mbedtls_mpi_add_mpi ( mbedtls_mpi * X , const mbedtls_mpi * A , const mbedtl
 **Форма вызова [`mbedtls_mpi_add_mpi`](../crypto.lm2#L17108):**
 
 ```lm2
-crypto\mbedtls\mbedtls_mpi_add_mpi(input_X input_A input_B)
+crypto.mbedtls\mbedtls_mpi_add_mpi(input_X input_A input_B)
 ```
 
 <details>
@@ -18030,7 +18030,7 @@ size_t mbedtls_mpi_bitlen ( const mbedtls_mpi * X )
 **Форма вызова [`mbedtls_mpi_bitlen`](../crypto.lm2#L21388):**
 
 ```lm2
-crypto\mbedtls\mbedtls_mpi_bitlen(input_X)
+crypto.mbedtls\mbedtls_mpi_bitlen(input_X)
 ```
 
 <a id="worked-capi_5feb1e07ff2962e4"></a>
@@ -18039,7 +18039,7 @@ crypto\mbedtls\mbedtls_mpi_bitlen(input_X)
 Сверим ответ `mbedtls_mpi_bitlen` с контрольным значением `expected` того же типа.
 
 ```lm2
-observed :size_t crypto\mbedtls\mbedtls_mpi_bitlen(X)
+observed :size_t crypto.mbedtls\mbedtls_mpi_bitlen(X)
 matches :int (observed = expected)
 ```
 
@@ -18086,7 +18086,7 @@ int mbedtls_mpi_cmp_abs ( const mbedtls_mpi * X , const mbedtls_mpi * Y )
 **Форма вызова [`mbedtls_mpi_cmp_abs`](../crypto.lm2#L21369):**
 
 ```lm2
-crypto\mbedtls\mbedtls_mpi_cmp_abs(input_X input_Y)
+crypto.mbedtls\mbedtls_mpi_cmp_abs(input_X input_Y)
 ```
 
 <details>
@@ -18127,7 +18127,7 @@ int mbedtls_mpi_cmp_int ( const mbedtls_mpi * X , mbedtls_mpi_sint z )
 **Форма вызова [`mbedtls_mpi_cmp_int`](../crypto.lm2#L12777):**
 
 ```lm2
-crypto\mbedtls\mbedtls_mpi_cmp_int(input_X input_z)
+crypto.mbedtls\mbedtls_mpi_cmp_int(input_X input_z)
 ```
 
 <details>
@@ -18168,7 +18168,7 @@ int mbedtls_mpi_cmp_mpi ( const mbedtls_mpi * X , const mbedtls_mpi * Y )
 **Форма вызова [`mbedtls_mpi_cmp_mpi`](../crypto.lm2#L21377):**
 
 ```lm2
-crypto\mbedtls\mbedtls_mpi_cmp_mpi(input_X input_Y)
+crypto.mbedtls\mbedtls_mpi_cmp_mpi(input_X input_Y)
 ```
 
 <details>
@@ -18210,7 +18210,7 @@ int mbedtls_mpi_copy ( mbedtls_mpi * X , const mbedtls_mpi * Y )
 **Форма вызова [`mbedtls_mpi_copy`](../crypto.lm2#L17006):**
 
 ```lm2
-crypto\mbedtls\mbedtls_mpi_copy(input_X input_Y)
+crypto.mbedtls\mbedtls_mpi_copy(input_X input_Y)
 ```
 
 <details>
@@ -18261,7 +18261,7 @@ int mbedtls_mpi_div_int ( mbedtls_mpi * Q , mbedtls_mpi * R , const mbedtls_mpi 
 **Форма вызова [`mbedtls_mpi_div_int`](../crypto.lm2#L17220):**
 
 ```lm2
-crypto\mbedtls\mbedtls_mpi_div_int(input_Q input_R input_A input_b)
+crypto.mbedtls\mbedtls_mpi_div_int(input_Q input_R input_A input_b)
 ```
 
 <details>
@@ -18306,7 +18306,7 @@ int mbedtls_mpi_div_mpi ( mbedtls_mpi * Q , mbedtls_mpi * R , const mbedtls_mpi 
 **Форма вызова [`mbedtls_mpi_div_mpi`](../crypto.lm2#L17239):**
 
 ```lm2
-crypto\mbedtls\mbedtls_mpi_div_mpi(input_Q input_R input_A input_B)
+crypto.mbedtls\mbedtls_mpi_div_mpi(input_Q input_R input_A input_B)
 ```
 
 <details>
@@ -18352,7 +18352,7 @@ int mbedtls_mpi_exp_mod ( mbedtls_mpi * X , const mbedtls_mpi * A , const mbedtl
 **Форма вызова [`mbedtls_mpi_exp_mod`](../crypto.lm2#L17182):**
 
 ```lm2
-crypto\mbedtls\mbedtls_mpi_exp_mod(input_X input_A input_E input_N input_prec_RR)
+crypto.mbedtls\mbedtls_mpi_exp_mod(input_X input_A input_E input_N input_prec_RR)
 ```
 
 **Реализация C:** [bignum.c:1737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1737)
@@ -18389,7 +18389,7 @@ int mbedtls_mpi_fill_random ( mbedtls_mpi * X , size_t size , mbedtls_f_rng_t * 
 **Форма вызова [`mbedtls_mpi_fill_random`](../crypto.lm2#L17346):**
 
 ```lm2
-crypto\mbedtls\mbedtls_mpi_fill_random(input_X input_size input_f_rng input_p_rng)
+crypto.mbedtls\mbedtls_mpi_fill_random(input_X input_size input_f_rng input_p_rng)
 ```
 
 <details>
@@ -18428,7 +18428,7 @@ void mbedtls_mpi_free ( mbedtls_mpi * X )
 **Форма вызова [`mbedtls_mpi_free`](../crypto.lm2#L22278):**
 
 ```lm2
-crypto\mbedtls\mbedtls_mpi_free(input_X)
+crypto.mbedtls\mbedtls_mpi_free(input_X)
 ```
 
 <a id="worked-capi_45da6e3acb2b9ed0"></a>
@@ -18438,7 +18438,7 @@ crypto\mbedtls\mbedtls_mpi_free(input_X)
 
 ```lm2
 if: releasePending
-    crypto\mbedtls\mbedtls_mpi_free(X)
+    crypto.mbedtls\mbedtls_mpi_free(X)
     releasePending := 0
 ```
 
@@ -18484,7 +18484,7 @@ int mbedtls_mpi_gcd ( mbedtls_mpi * G , const mbedtls_mpi * A , const mbedtls_mp
 **Форма вызова [`mbedtls_mpi_gcd`](../crypto.lm2#L17067):**
 
 ```lm2
-crypto\mbedtls\mbedtls_mpi_gcd(input_G input_A input_B)
+crypto.mbedtls\mbedtls_mpi_gcd(input_G input_A input_B)
 ```
 
 <details>
@@ -18529,7 +18529,7 @@ int mbedtls_mpi_gen_prime ( mbedtls_mpi * X , size_t nbits , int flags , mbedtls
 **Форма вызова [`mbedtls_mpi_gen_prime`](../crypto.lm2#L17327):**
 
 ```lm2
-crypto\mbedtls\mbedtls_mpi_gen_prime(input_X input_nbits input_flags input_f_rng input_p_rng)
+crypto.mbedtls\mbedtls_mpi_gen_prime(input_X input_nbits input_flags input_f_rng input_p_rng)
 ```
 
 <details>
@@ -18570,7 +18570,7 @@ int mbedtls_mpi_get_bit ( const mbedtls_mpi * X , size_t pos )
 **Форма вызова [`mbedtls_mpi_get_bit`](../crypto.lm2#L12839):**
 
 ```lm2
-crypto\mbedtls\mbedtls_mpi_get_bit(input_X input_pos)
+crypto.mbedtls\mbedtls_mpi_get_bit(input_X input_pos)
 ```
 
 <details>
@@ -18612,7 +18612,7 @@ int mbedtls_mpi_grow ( mbedtls_mpi * X , size_t nblimbs )
 **Форма вызова [`mbedtls_mpi_grow`](../crypto.lm2#L17295):**
 
 ```lm2
-crypto\mbedtls\mbedtls_mpi_grow(input_X input_nblimbs)
+crypto.mbedtls\mbedtls_mpi_grow(input_X input_nblimbs)
 ```
 
 <details>
@@ -18651,7 +18651,7 @@ void mbedtls_mpi_init ( mbedtls_mpi * X )
 **Форма вызова [`mbedtls_mpi_init`](../crypto.lm2#L22284):**
 
 ```lm2
-crypto\mbedtls\mbedtls_mpi_init(input_X)
+crypto.mbedtls\mbedtls_mpi_init(input_X)
 ```
 
 <a id="worked-capi_c25b4836965862f6"></a>
@@ -18661,7 +18661,7 @@ crypto\mbedtls\mbedtls_mpi_init(input_X)
 
 ```lm2
 if: settingsChanged
-    crypto\mbedtls\mbedtls_mpi_init(X)
+    crypto.mbedtls\mbedtls_mpi_init(X)
     settingsChanged := 0
 ```
 
@@ -18710,7 +18710,7 @@ int mbedtls_mpi_inv_mod ( mbedtls_mpi * X , const mbedtls_mpi * A , const mbedtl
 **Форма вызова [`mbedtls_mpi_inv_mod`](../crypto.lm2#L17157):**
 
 ```lm2
-crypto\mbedtls\mbedtls_mpi_inv_mod(input_X input_A input_N)
+crypto.mbedtls\mbedtls_mpi_inv_mod(input_X input_A input_N)
 ```
 
 <details>
@@ -18757,7 +18757,7 @@ int mbedtls_mpi_is_prime_ext ( const mbedtls_mpi * X , int rounds , mbedtls_f_rn
 **Форма вызова [`mbedtls_mpi_is_prime_ext`](../crypto.lm2#L12763):**
 
 ```lm2
-crypto\mbedtls\mbedtls_mpi_is_prime_ext(input_X input_rounds input_f_rng input_p_rng)
+crypto.mbedtls\mbedtls_mpi_is_prime_ext(input_X input_rounds input_f_rng input_p_rng)
 ```
 
 <details>
@@ -18798,7 +18798,7 @@ size_t mbedtls_mpi_lsb ( const mbedtls_mpi * X )
 **Форма вызова [`mbedtls_mpi_lsb`](../crypto.lm2#L21395):**
 
 ```lm2
-crypto\mbedtls\mbedtls_mpi_lsb(input_X)
+crypto.mbedtls\mbedtls_mpi_lsb(input_X)
 ```
 
 <details>
@@ -18842,7 +18842,7 @@ int mbedtls_mpi_lset ( mbedtls_mpi * X , mbedtls_mpi_sint z )
 **Форма вызова [`mbedtls_mpi_lset`](../crypto.lm2#L16966):**
 
 ```lm2
-crypto\mbedtls\mbedtls_mpi_lset(input_X input_z)
+crypto.mbedtls\mbedtls_mpi_lset(input_X input_z)
 ```
 
 <a id="worked-capi_e9ebac3da49ab2a5"></a>
@@ -18851,7 +18851,7 @@ crypto\mbedtls\mbedtls_mpi_lset(input_X input_z)
 Проверим, успешно ли завершился вызов `mbedtls_mpi_lset`.
 
 ```lm2
-int: status := crypto\mbedtls\mbedtls_mpi_lset(X z), succeeded := status = 0
+int: status := crypto.mbedtls\mbedtls_mpi_lset(X z), succeeded := status = 0
 ```
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -18895,7 +18895,7 @@ MBEDTLS_ERR_MPI_BAD_INPUT_DATA, если выделенная длина дву�
 **Форма вызова [`mbedtls_mpi_lt_mpi_ct`](../crypto.lm2#L12795):**
 
 ```lm2
-crypto\mbedtls\mbedtls_mpi_lt_mpi_ct(input_X input_Y input_ret)
+crypto.mbedtls\mbedtls_mpi_lt_mpi_ct(input_X input_Y input_ret)
 ```
 
 <details>
@@ -18943,7 +18943,7 @@ int mbedtls_mpi_mod_int ( mbedtls_mpi_uint * r , const mbedtls_mpi * A , mbedtls
 **Форма вызова [`mbedtls_mpi_mod_int`](../crypto.lm2#L17381):**
 
 ```lm2
-crypto\mbedtls\mbedtls_mpi_mod_int(input_r input_A input_b)
+crypto.mbedtls\mbedtls_mpi_mod_int(input_r input_A input_b)
 ```
 
 <details>
@@ -18988,7 +18988,7 @@ int mbedtls_mpi_mod_mpi ( mbedtls_mpi * R , const mbedtls_mpi * A , const mbedtl
 **Форма вызова [`mbedtls_mpi_mod_mpi`](../crypto.lm2#L17083):**
 
 ```lm2
-crypto\mbedtls\mbedtls_mpi_mod_mpi(input_R input_A input_B)
+crypto.mbedtls\mbedtls_mpi_mod_mpi(input_R input_A input_B)
 ```
 
 <details>
@@ -19031,7 +19031,7 @@ int mbedtls_mpi_mul_int ( mbedtls_mpi * X , const mbedtls_mpi * A , mbedtls_mpi_
 **Форма вызова [`mbedtls_mpi_mul_int`](../crypto.lm2#L17050):**
 
 ```lm2
-crypto\mbedtls\mbedtls_mpi_mul_int(input_X input_A input_b)
+crypto.mbedtls\mbedtls_mpi_mul_int(input_X input_A input_b)
 ```
 
 <details>
@@ -19074,7 +19074,7 @@ int mbedtls_mpi_mul_mpi ( mbedtls_mpi * X , const mbedtls_mpi * A , const mbedtl
 **Форма вызова [`mbedtls_mpi_mul_mpi`](../crypto.lm2#L17118):**
 
 ```lm2
-crypto\mbedtls\mbedtls_mpi_mul_mpi(input_X input_A input_B)
+crypto.mbedtls\mbedtls_mpi_mul_mpi(input_X input_A input_B)
 ```
 
 <details>
@@ -19121,7 +19121,7 @@ int mbedtls_mpi_random ( mbedtls_mpi * X , mbedtls_mpi_sint min , const mbedtls_
 **Форма вызова [`mbedtls_mpi_random`](../crypto.lm2#L16991):**
 
 ```lm2
-crypto\mbedtls\mbedtls_mpi_random(input_X input_min input_N input_f_rng input_p_rng)
+crypto.mbedtls\mbedtls_mpi_random(input_X input_min input_N input_f_rng input_p_rng)
 ```
 
 <details>
@@ -19172,7 +19172,7 @@ int mbedtls_mpi_read_binary ( mbedtls_mpi * X , const unsigned char * buf , size
 **Форма вызова [`mbedtls_mpi_read_binary`](../crypto.lm2#L16908):**
 
 ```lm2
-crypto\mbedtls\mbedtls_mpi_read_binary(input_X input_buf input_buflen)
+crypto.mbedtls\mbedtls_mpi_read_binary(input_X input_buf input_buflen)
 ```
 
 <details>
@@ -19219,7 +19219,7 @@ int mbedtls_mpi_read_binary_le ( mbedtls_mpi * X , const unsigned char * buf , s
 **Форма вызова [`mbedtls_mpi_read_binary_le`](../crypto.lm2#L16918):**
 
 ```lm2
-crypto\mbedtls\mbedtls_mpi_read_binary_le(input_X input_buf input_buflen)
+crypto.mbedtls\mbedtls_mpi_read_binary_le(input_X input_buf input_buflen)
 ```
 
 <details>
@@ -19266,7 +19266,7 @@ int mbedtls_mpi_read_file ( mbedtls_mpi * X , int radix , FILE * fin )
 **Форма вызова [`mbedtls_mpi_read_file`](../crypto.lm2#L16951):**
 
 ```lm2
-crypto\mbedtls\mbedtls_mpi_read_file(input_X input_radix input_fin)
+crypto.mbedtls\mbedtls_mpi_read_file(input_X input_radix input_fin)
 ```
 
 <details>
@@ -19314,7 +19314,7 @@ int mbedtls_mpi_read_string ( mbedtls_mpi * X , int radix , const char * s )
 **Форма вызова [`mbedtls_mpi_read_string`](../crypto.lm2#L16934):**
 
 ```lm2
-crypto\mbedtls\mbedtls_mpi_read_string(input_X input_radix input_s)
+crypto.mbedtls\mbedtls_mpi_read_string(input_X input_radix input_s)
 ```
 
 <details>
@@ -19357,7 +19357,7 @@ int mbedtls_mpi_safe_cond_assign ( mbedtls_mpi * X , const mbedtls_mpi * Y , uns
 **Форма вызова [`mbedtls_mpi_safe_cond_assign`](../crypto.lm2#L17200):**
 
 ```lm2
-crypto\mbedtls\mbedtls_mpi_safe_cond_assign(input_X input_Y input_assign)
+crypto.mbedtls\mbedtls_mpi_safe_cond_assign(input_X input_Y input_assign)
 ```
 
 <details>
@@ -19400,7 +19400,7 @@ int mbedtls_mpi_safe_cond_swap ( mbedtls_mpi * X , mbedtls_mpi * Y , unsigned ch
 **Форма вызова [`mbedtls_mpi_safe_cond_swap`](../crypto.lm2#L17256):**
 
 ```lm2
-crypto\mbedtls\mbedtls_mpi_safe_cond_swap(input_X input_Y input_swap)
+crypto.mbedtls\mbedtls_mpi_safe_cond_swap(input_X input_Y input_swap)
 ```
 
 <details>
@@ -19444,7 +19444,7 @@ int mbedtls_mpi_self_test ( int verbose )
 **Форма вызова [`mbedtls_mpi_self_test`](../crypto.lm2#L10155):**
 
 ```lm2
-crypto\mbedtls\mbedtls_mpi_self_test(input_verbose)
+crypto.mbedtls\mbedtls_mpi_self_test(input_verbose)
 ```
 
 **Реализация C:** [bignum.c:2412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-2412)
@@ -19480,7 +19480,7 @@ int mbedtls_mpi_set_bit ( mbedtls_mpi * X , size_t pos , unsigned char val )
 **Форма вызова [`mbedtls_mpi_set_bit`](../crypto.lm2#L17363):**
 
 ```lm2
-crypto\mbedtls\mbedtls_mpi_set_bit(input_X input_pos input_val)
+crypto.mbedtls\mbedtls_mpi_set_bit(input_X input_pos input_val)
 ```
 
 <details>
@@ -19524,7 +19524,7 @@ int mbedtls_mpi_shift_l ( mbedtls_mpi * X , size_t count )
 **Форма вызова [`mbedtls_mpi_shift_l`](../crypto.lm2#L17272):**
 
 ```lm2
-crypto\mbedtls\mbedtls_mpi_shift_l(input_X input_count)
+crypto.mbedtls\mbedtls_mpi_shift_l(input_X input_count)
 ```
 
 <details>
@@ -19566,7 +19566,7 @@ int mbedtls_mpi_shift_r ( mbedtls_mpi * X , size_t count )
 **Форма вызова [`mbedtls_mpi_shift_r`](../crypto.lm2#L17281):**
 
 ```lm2
-crypto\mbedtls\mbedtls_mpi_shift_r(input_X input_count)
+crypto.mbedtls\mbedtls_mpi_shift_r(input_X input_count)
 ```
 
 <details>
@@ -19608,7 +19608,7 @@ int mbedtls_mpi_shrink ( mbedtls_mpi * X , size_t nblimbs )
 **Форма вызова [`mbedtls_mpi_shrink`](../crypto.lm2#L17304):**
 
 ```lm2
-crypto\mbedtls\mbedtls_mpi_shrink(input_X input_nblimbs)
+crypto.mbedtls\mbedtls_mpi_shrink(input_X input_nblimbs)
 ```
 
 <details>
@@ -19649,7 +19649,7 @@ size_t mbedtls_mpi_size ( const mbedtls_mpi * X )
 **Форма вызова [`mbedtls_mpi_size`](../crypto.lm2#L21402):**
 
 ```lm2
-crypto\mbedtls\mbedtls_mpi_size(input_X)
+crypto.mbedtls\mbedtls_mpi_size(input_X)
 ```
 
 <a id="worked-capi_565d48b2b8aca765"></a>
@@ -19658,7 +19658,7 @@ crypto\mbedtls\mbedtls_mpi_size(input_X)
 Сверим ответ `mbedtls_mpi_size` с контрольным значением `expected` того же типа.
 
 ```lm2
-observed :size_t crypto\mbedtls\mbedtls_mpi_size(X)
+observed :size_t crypto.mbedtls\mbedtls_mpi_size(X)
 matches :int (observed = expected)
 ```
 
@@ -19706,7 +19706,7 @@ int mbedtls_mpi_sub_abs ( mbedtls_mpi * X , const mbedtls_mpi * A , const mbedtl
 **Форма вызова [`mbedtls_mpi_sub_abs`](../crypto.lm2#L17128):**
 
 ```lm2
-crypto\mbedtls\mbedtls_mpi_sub_abs(input_X input_A input_B)
+crypto.mbedtls\mbedtls_mpi_sub_abs(input_X input_A input_B)
 ```
 
 <details>
@@ -19749,7 +19749,7 @@ int mbedtls_mpi_sub_int ( mbedtls_mpi * X , const mbedtls_mpi * A , mbedtls_mpi_
 **Форма вызова [`mbedtls_mpi_sub_int`](../crypto.lm2#L17033):**
 
 ```lm2
-crypto\mbedtls\mbedtls_mpi_sub_int(input_X input_A input_b)
+crypto.mbedtls\mbedtls_mpi_sub_int(input_X input_A input_b)
 ```
 
 <details>
@@ -19792,7 +19792,7 @@ int mbedtls_mpi_sub_mpi ( mbedtls_mpi * X , const mbedtls_mpi * A , const mbedtl
 **Форма вызова [`mbedtls_mpi_sub_mpi`](../crypto.lm2#L17138):**
 
 ```lm2
-crypto\mbedtls\mbedtls_mpi_sub_mpi(input_X input_A input_B)
+crypto.mbedtls\mbedtls_mpi_sub_mpi(input_X input_A input_B)
 ```
 
 <details>
@@ -19830,7 +19830,7 @@ void mbedtls_mpi_swap ( mbedtls_mpi * X , mbedtls_mpi * Y )
 **Форма вызова [`mbedtls_mpi_swap`](../crypto.lm2#L22268):**
 
 ```lm2
-crypto\mbedtls\mbedtls_mpi_swap(input_X input_Y)
+crypto.mbedtls\mbedtls_mpi_swap(input_X input_Y)
 ```
 
 <details>
@@ -19872,7 +19872,7 @@ int mbedtls_mpi_write_binary ( const mbedtls_mpi * X , unsigned char * buf , siz
 **Форма вызова [`mbedtls_mpi_write_binary`](../crypto.lm2#L12813):**
 
 ```lm2
-crypto\mbedtls\mbedtls_mpi_write_binary(input_X input_buf input_buflen)
+crypto.mbedtls\mbedtls_mpi_write_binary(input_X input_buf input_buflen)
 ```
 
 <details>
@@ -19916,7 +19916,7 @@ int mbedtls_mpi_write_binary_le ( const mbedtls_mpi * X , unsigned char * buf , 
 **Форма вызова [`mbedtls_mpi_write_binary_le`](../crypto.lm2#L12824):**
 
 ```lm2
-crypto\mbedtls\mbedtls_mpi_write_binary_le(input_X input_buf input_buflen)
+crypto.mbedtls\mbedtls_mpi_write_binary_le(input_X input_buf input_buflen)
 ```
 
 <details>
@@ -19961,7 +19961,7 @@ int mbedtls_mpi_write_file ( const char * p , const mbedtls_mpi * X , int radix 
 **Форма вызова [`mbedtls_mpi_write_file`](../crypto.lm2#L10540):**
 
 ```lm2
-crypto\mbedtls\mbedtls_mpi_write_file(input_p input_X input_radix input_fout)
+crypto.mbedtls\mbedtls_mpi_write_file(input_p input_X input_radix input_fout)
 ```
 
 <details>
@@ -20007,7 +20007,7 @@ int mbedtls_mpi_write_string ( const mbedtls_mpi * X , int radix , char * buf , 
 **Форма вызова [`mbedtls_mpi_write_string`](../crypto.lm2#L12741):**
 
 ```lm2
-crypto\mbedtls\mbedtls_mpi_write_string(input_X input_radix input_buf input_buflen input_olen)
+crypto.mbedtls\mbedtls_mpi_write_string(input_X input_radix input_buf input_buflen input_olen)
 ```
 
 <details>
@@ -20046,7 +20046,7 @@ mbedtls_ms_time_t mbedtls_ms_time ( void )
 **Форма вызова [`mbedtls_ms_time`](../crypto.lm2#L20778):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ms_time()
+crypto.mbedtls\mbedtls_ms_time()
 ```
 
 <details>
@@ -20093,7 +20093,7 @@ MBEDTLS_ERR_NET_ACCEPT_FAILED, или MBEDTLS_ERR_NET_BUFFER_TOO_SMALL, если
 **Форма вызова [`mbedtls_net_accept`](../net.lm2#L26332):**
 
 ```lm2
-net\mbedtls\mbedtls_net_accept(input_bind_ctx input_client_ctx input_client_ip input_buf_size input_cip_len)
+net.mbedtls\mbedtls_net_accept(input_bind_ctx input_client_ctx input_client_ip input_buf_size input_cip_len)
 ```
 
 **Реализация C:** [net_sockets.c:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-315)
@@ -20132,7 +20132,7 @@ MBEDTLS_ERR_NET_LISTEN_FAILED
 **Форма вызова [`mbedtls_net_bind`](../net.lm2#L26294):**
 
 ```lm2
-net\mbedtls\mbedtls_net_bind(input_ctx input_bind_ip input_port input_proto)
+net.mbedtls\mbedtls_net_bind(input_ctx input_bind_ip input_port input_proto)
 ```
 
 <details>
@@ -20172,7 +20172,7 @@ void mbedtls_net_close ( mbedtls_net_context * ctx )
 **Форма вызова [`mbedtls_net_close`](../net.lm2#L26380):**
 
 ```lm2
-net\mbedtls\mbedtls_net_close(input_ctx)
+net.mbedtls\mbedtls_net_close(input_ctx)
 ```
 
 <details>
@@ -20219,7 +20219,7 @@ MBEDTLS_ERR_NET_CONNECT_FAILED
 **Форма вызова [`mbedtls_net_connect`](../net.lm2#L26311):**
 
 ```lm2
-net\mbedtls\mbedtls_net_connect(input_ctx input_host input_port input_proto)
+net.mbedtls\mbedtls_net_connect(input_ctx input_host input_port input_proto)
 ```
 
 <details>
@@ -20258,7 +20258,7 @@ void mbedtls_net_free ( mbedtls_net_context * ctx )
 **Форма вызова [`mbedtls_net_free`](../net.lm2#L26386):**
 
 ```lm2
-net\mbedtls\mbedtls_net_free(input_ctx)
+net.mbedtls\mbedtls_net_free(input_ctx)
 ```
 
 <a id="worked-capi_6007b5bdcced1ee3"></a>
@@ -20268,7 +20268,7 @@ net\mbedtls\mbedtls_net_free(input_ctx)
 
 ```lm2
 if: releasePending
-    net\mbedtls\mbedtls_net_free(ctx)
+    net.mbedtls\mbedtls_net_free(ctx)
     releasePending := 0
 ```
 
@@ -20310,7 +20310,7 @@ void mbedtls_net_init ( mbedtls_net_context * ctx )
 **Форма вызова [`mbedtls_net_init`](../net.lm2#L26392):**
 
 ```lm2
-net\mbedtls\mbedtls_net_init(input_ctx)
+net.mbedtls\mbedtls_net_init(input_ctx)
 ```
 
 <a id="worked-capi_8cd877f4e5b94e37"></a>
@@ -20320,7 +20320,7 @@ net\mbedtls\mbedtls_net_init(input_ctx)
 
 ```lm2
 if: settingsChanged
-    net\mbedtls\mbedtls_net_init(ctx)
+    net.mbedtls\mbedtls_net_init(ctx)
     settingsChanged := 0
 ```
 
@@ -20365,7 +20365,7 @@ on, успеха или timeout, или отрицательного кода в
 **Форма вызова [`mbedtls_net_poll`](../net.lm2#L26352):**
 
 ```lm2
-net\mbedtls\mbedtls_net_poll(input_ctx input_rw input_timeout)
+net.mbedtls\mbedtls_net_poll(input_ctx input_rw input_timeout)
 ```
 
 <a id="worked-capi_413f233c225db932"></a>
@@ -20375,7 +20375,7 @@ net\mbedtls\mbedtls_net_poll(input_ctx input_rw input_timeout)
 
 ```lm2
 int:
-    observed := net\mbedtls\mbedtls_net_poll(ctx rw timeout)
+    observed := net.mbedtls\mbedtls_net_poll(ctx rw timeout)
     matches := observed = expected
 ```
 
@@ -20421,7 +20421,7 @@ int mbedtls_net_recv ( void * ctx , unsigned char * buf , size_t len )
 **Форма вызова [`mbedtls_net_recv`](../net.lm2#L26255):**
 
 ```lm2
-net\mbedtls\mbedtls_net_recv(input_ctx input_buf input_len)
+net.mbedtls\mbedtls_net_recv(input_ctx input_buf input_len)
 ```
 
 <details>
@@ -20466,7 +20466,7 @@ MBEDTLS_ERR_SSL_WANT_READ, если прерывается сигналом.
 **Форма вызова [`mbedtls_net_recv_timeout`](../net.lm2#L26276):**
 
 ```lm2
-net\mbedtls\mbedtls_net_recv_timeout(input_ctx input_buf input_len input_timeout)
+net.mbedtls\mbedtls_net_recv_timeout(input_ctx input_buf input_len input_timeout)
 ```
 
 <details>
@@ -20511,7 +20511,7 @@ int mbedtls_net_send ( void * ctx , const unsigned char * buf , size_t len )
 **Форма вызова [`mbedtls_net_send`](../net.lm2#L26238):**
 
 ```lm2
-net\mbedtls\mbedtls_net_send(input_ctx input_buf input_len)
+net.mbedtls\mbedtls_net_send(input_ctx input_buf input_len)
 ```
 
 <details>
@@ -20550,7 +20550,7 @@ int mbedtls_net_set_block ( mbedtls_net_context * ctx )
 **Форма вызова [`mbedtls_net_set_block`](../net.lm2#L26364):**
 
 ```lm2
-net\mbedtls\mbedtls_net_set_block(input_ctx)
+net.mbedtls\mbedtls_net_set_block(input_ctx)
 ```
 
 <a id="worked-capi_8d04b65ac68cfe7e"></a>
@@ -20559,7 +20559,7 @@ net\mbedtls\mbedtls_net_set_block(input_ctx)
 Проверим, успешно ли завершился вызов `mbedtls_net_set_block`.
 
 ```lm2
-int: status := net\mbedtls\mbedtls_net_set_block(ctx), succeeded := status = 0
+int: status := net.mbedtls\mbedtls_net_set_block(ctx), succeeded := status = 0
 ```
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -20600,7 +20600,7 @@ int mbedtls_net_set_nonblock ( mbedtls_net_context * ctx )
 **Форма вызова [`mbedtls_net_set_nonblock`](../net.lm2#L26371):**
 
 ```lm2
-net\mbedtls\mbedtls_net_set_nonblock(input_ctx)
+net.mbedtls\mbedtls_net_set_nonblock(input_ctx)
 ```
 
 **Реализация C:** [net_sockets.c:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-436)
@@ -20630,7 +20630,7 @@ void mbedtls_net_usleep ( unsigned long usec )
 **Форма вызова [`mbedtls_net_usleep`](../net.lm2#L26402):**
 
 ```lm2
-net\mbedtls\mbedtls_net_usleep(input_usec)
+net.mbedtls\mbedtls_net_usleep(input_usec)
 ```
 
 <details>
@@ -20667,7 +20667,7 @@ void mbedtls_nist_kw_free ( mbedtls_nist_kw_context * ctx )
 **Форма вызова [`mbedtls_nist_kw_free`](../crypto.lm2#L22294):**
 
 ```lm2
-crypto\mbedtls\mbedtls_nist_kw_free(input_ctx)
+crypto.mbedtls\mbedtls_nist_kw_free(input_ctx)
 ```
 
 <details>
@@ -20704,7 +20704,7 @@ void mbedtls_nist_kw_init ( mbedtls_nist_kw_context * ctx )
 **Форма вызова [`mbedtls_nist_kw_init`](../crypto.lm2#L22301):**
 
 ```lm2
-crypto\mbedtls\mbedtls_nist_kw_init(input_ctx)
+crypto.mbedtls\mbedtls_nist_kw_init(input_ctx)
 ```
 
 <details>
@@ -20744,7 +20744,7 @@ int mbedtls_nist_kw_self_test ( int verbose )
 **Форма вызова [`mbedtls_nist_kw_self_test`](../crypto.lm2#L10162):**
 
 ```lm2
-crypto\mbedtls\mbedtls_nist_kw_self_test(input_verbose)
+crypto.mbedtls\mbedtls_nist_kw_self_test(input_verbose)
 ```
 
 <a id="worked-capi_e823aa7929f9da55"></a>
@@ -20755,7 +20755,7 @@ crypto\mbedtls\mbedtls_nist_kw_self_test(input_verbose)
 ```lm2
 int:
     verbose := 0
-    status := crypto\mbedtls\mbedtls_nist_kw_self_test(verbose)
+    status := crypto.mbedtls\mbedtls_nist_kw_self_test(verbose)
     passed := status = 0
 ```
 
@@ -20797,7 +20797,7 @@ int mbedtls_nist_kw_setkey ( mbedtls_nist_kw_context * ctx , mbedtls_cipher_id_t
 **Форма вызова [`mbedtls_nist_kw_setkey`](../crypto.lm2#L17403):**
 
 ```lm2
-crypto\mbedtls\mbedtls_nist_kw_setkey(input_ctx input_cipher input_key input_keybits input_is_wrap)
+crypto.mbedtls\mbedtls_nist_kw_setkey(input_ctx input_cipher input_key input_keybits input_is_wrap)
 ```
 
 **Реализация C:** [nist_kw.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnist_kw.c&lang=ru#line-51)
@@ -20838,7 +20838,7 @@ int mbedtls_nist_kw_unwrap ( mbedtls_nist_kw_context * ctx , mbedtls_nist_kw_mod
 **Форма вызова [`mbedtls_nist_kw_unwrap`](../crypto.lm2#L17433):**
 
 ```lm2
-crypto\mbedtls\mbedtls_nist_kw_unwrap(input_ctx input_mode input_input input_in_len input_output input_out_len input_out_size)
+crypto.mbedtls\mbedtls_nist_kw_unwrap(input_ctx input_mode input_input input_in_len input_output input_out_len input_out_size)
 ```
 
 <details>
@@ -20886,7 +20886,7 @@ int mbedtls_nist_kw_wrap ( mbedtls_nist_kw_context * ctx , mbedtls_nist_kw_mode_
 **Форма вызова [`mbedtls_nist_kw_wrap`](../crypto.lm2#L17451):**
 
 ```lm2
-crypto\mbedtls\mbedtls_nist_kw_wrap(input_ctx input_mode input_input input_in_len input_output input_out_len input_out_size)
+crypto.mbedtls\mbedtls_nist_kw_wrap(input_ctx input_mode input_input input_in_len input_output input_out_len input_out_size)
 ```
 
 <details>
@@ -20930,7 +20930,7 @@ int mbedtls_oid_from_numeric_string ( mbedtls_asn1_buf * oid , const char * oid_
 **Форма вызова [`mbedtls_oid_from_numeric_string`](../crypto.lm2#L13910):**
 
 ```lm2
-crypto\mbedtls\mbedtls_oid_from_numeric_string(input_oid input_oid_str input_size)
+crypto.mbedtls\mbedtls_oid_from_numeric_string(input_oid input_oid_str input_size)
 ```
 
 <details>
@@ -20970,7 +20970,7 @@ int mbedtls_oid_get_attr_short_name ( const mbedtls_asn1_buf * oid , const char 
 **Форма вызова [`mbedtls_oid_get_attr_short_name`](../crypto.lm2#L12029):**
 
 ```lm2
-crypto\mbedtls\mbedtls_oid_get_attr_short_name(input_oid input_short_name)
+crypto.mbedtls\mbedtls_oid_get_attr_short_name(input_oid input_short_name)
 ```
 
 **Реализация через макрос:** [oid.c:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-259) · [тело макроса: oid.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-82)
@@ -21003,7 +21003,7 @@ int mbedtls_oid_get_certificate_policies ( const mbedtls_asn1_buf * oid , const 
 **Форма вызова [`mbedtls_oid_get_certificate_policies`](../crypto.lm2#L12000):**
 
 ```lm2
-crypto\mbedtls\mbedtls_oid_get_certificate_policies(input_oid input_desc)
+crypto.mbedtls\mbedtls_oid_get_certificate_policies(input_oid input_desc)
 ```
 
 **Реализация через макрос:** [oid.c:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-363) · [тело макроса: oid.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-82)
@@ -21036,7 +21036,7 @@ int mbedtls_oid_get_cipher_alg ( const mbedtls_asn1_buf * oid , mbedtls_cipher_t
 **Форма вызова [`mbedtls_oid_get_cipher_alg`](../crypto.lm2#L12114):**
 
 ```lm2
-crypto\mbedtls\mbedtls_oid_get_cipher_alg(input_oid input_cipher_alg)
+crypto.mbedtls\mbedtls_oid_get_cipher_alg(input_oid input_cipher_alg)
 ```
 
 <a id="worked-capi_13cf316e51bfea61"></a>
@@ -21046,7 +21046,7 @@ crypto\mbedtls\mbedtls_oid_get_cipher_alg(input_oid input_cipher_alg)
 
 ```lm2
 int:
-    status := crypto\mbedtls\mbedtls_oid_get_cipher_alg(oid cipher_alg)
+    status := crypto.mbedtls\mbedtls_oid_get_cipher_alg(oid cipher_alg)
     succeeded := status = 0
 ```
 
@@ -21082,7 +21082,7 @@ int mbedtls_oid_get_ec_grp ( const mbedtls_asn1_buf * oid , mbedtls_ecp_group_id
 **Форма вызова [`mbedtls_oid_get_ec_grp`](../crypto.lm2#L12128):**
 
 ```lm2
-crypto\mbedtls\mbedtls_oid_get_ec_grp(input_oid input_grp_id)
+crypto.mbedtls\mbedtls_oid_get_ec_grp(input_oid input_grp_id)
 ```
 
 **Реализация через макрос:** [oid.c:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-618) · [тело макроса: oid.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-82)
@@ -21115,7 +21115,7 @@ int mbedtls_oid_get_ec_grp_algid ( const mbedtls_asn1_buf * oid , mbedtls_ecp_gr
 **Форма вызова [`mbedtls_oid_get_ec_grp_algid`](../crypto.lm2#L12137):**
 
 ```lm2
-crypto\mbedtls\mbedtls_oid_get_ec_grp_algid(input_oid input_grp_id)
+crypto.mbedtls\mbedtls_oid_get_ec_grp_algid(input_oid input_grp_id)
 ```
 
 **Реализация через макрос:** [oid.c:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-655) · [тело макроса: oid.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-82)
@@ -21148,7 +21148,7 @@ int mbedtls_oid_get_extended_key_usage ( const mbedtls_asn1_buf * oid , const ch
 **Форма вызова [`mbedtls_oid_get_extended_key_usage`](../crypto.lm2#L12008):**
 
 ```lm2
-crypto\mbedtls\mbedtls_oid_get_extended_key_usage(input_oid input_desc)
+crypto.mbedtls\mbedtls_oid_get_extended_key_usage(input_oid input_desc)
 ```
 
 **Реализация через макрос:** [oid.c:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-350) · [тело макроса: oid.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-82)
@@ -21181,7 +21181,7 @@ int mbedtls_oid_get_md_alg ( const mbedtls_asn1_buf * oid , mbedtls_md_type_t * 
 **Форма вызова [`mbedtls_oid_get_md_alg`](../crypto.lm2#L12151):**
 
 ```lm2
-crypto\mbedtls\mbedtls_oid_get_md_alg(input_oid input_md_alg)
+crypto.mbedtls\mbedtls_oid_get_md_alg(input_oid input_md_alg)
 ```
 
 **Реализация через макрос:** [oid.c:795](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-795) · [тело макроса: oid.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-82)
@@ -21214,7 +21214,7 @@ int mbedtls_oid_get_md_hmac ( const mbedtls_asn1_buf * oid , mbedtls_md_type_t *
 **Форма вызова [`mbedtls_oid_get_md_hmac`](../crypto.lm2#L12164):**
 
 ```lm2
-crypto\mbedtls\mbedtls_oid_get_md_hmac(input_oid input_md_hmac)
+crypto.mbedtls\mbedtls_oid_get_md_hmac(input_oid input_md_hmac)
 ```
 
 **Реализация через макрос:** [oid.c:879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-879) · [тело макроса: oid.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-82)
@@ -21248,7 +21248,7 @@ int mbedtls_oid_get_numeric_string ( char * buf , size_t size , const mbedtls_as
 **Форма вызова [`mbedtls_oid_get_numeric_string`](../crypto.lm2#L11986):**
 
 ```lm2
-crypto\mbedtls\mbedtls_oid_get_numeric_string(input_buf input_size input_oid)
+crypto.mbedtls\mbedtls_oid_get_numeric_string(input_buf input_size input_oid)
 ```
 
 <a id="worked-capi_24e946bc69923319"></a>
@@ -21258,7 +21258,7 @@ crypto\mbedtls\mbedtls_oid_get_numeric_string(input_buf input_size input_oid)
 
 ```lm2
 int:
-    observed := crypto\mbedtls\mbedtls_oid_get_numeric_string(buf size oid)
+    observed := crypto.mbedtls\mbedtls_oid_get_numeric_string(buf size oid)
     matches := observed = expected
 ```
 
@@ -21302,7 +21302,7 @@ int mbedtls_oid_get_oid_by_ec_grp ( mbedtls_ecp_group_id grp_id , const char * *
 **Форма вызова [`mbedtls_oid_get_oid_by_ec_grp`](../crypto.lm2#L10804):**
 
 ```lm2
-crypto\mbedtls\mbedtls_oid_get_oid_by_ec_grp(input_grp_id input_oid input_olen)
+crypto.mbedtls\mbedtls_oid_get_oid_by_ec_grp(input_grp_id input_oid input_olen)
 ```
 
 **Реализация через макрос:** [oid.c:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-619) · [тело макроса: oid.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-111)
@@ -21336,7 +21336,7 @@ int mbedtls_oid_get_oid_by_ec_grp_algid ( mbedtls_ecp_group_id grp_id , const ch
 **Форма вызова [`mbedtls_oid_get_oid_by_ec_grp_algid`](../crypto.lm2#L10813):**
 
 ```lm2
-crypto\mbedtls\mbedtls_oid_get_oid_by_ec_grp_algid(input_grp_id input_oid input_olen)
+crypto.mbedtls\mbedtls_oid_get_oid_by_ec_grp_algid(input_grp_id input_oid input_olen)
 ```
 
 **Реализация через макрос:** [oid.c:660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-660) · [тело макроса: oid.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-111)
@@ -21370,7 +21370,7 @@ int mbedtls_oid_get_oid_by_md ( mbedtls_md_type_t md_alg , const char * * oid , 
 **Форма вызова [`mbedtls_oid_get_oid_by_md`](../crypto.lm2#L10907):**
 
 ```lm2
-crypto\mbedtls\mbedtls_oid_get_oid_by_md(input_md_alg input_oid input_olen)
+crypto.mbedtls\mbedtls_oid_get_oid_by_md(input_md_alg input_oid input_olen)
 ```
 
 **Реализация через макрос:** [oid.c:796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-796) · [тело макроса: oid.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-111)
@@ -21404,7 +21404,7 @@ int mbedtls_oid_get_oid_by_pk_alg ( mbedtls_pk_type_t pk_alg , const char * * oi
 **Форма вызова [`mbedtls_oid_get_oid_by_pk_alg`](../crypto.lm2#L10949):**
 
 ```lm2
-crypto\mbedtls\mbedtls_oid_get_oid_by_pk_alg(input_pk_alg input_oid input_olen)
+crypto.mbedtls\mbedtls_oid_get_oid_by_pk_alg(input_pk_alg input_oid input_olen)
 ```
 
 **Реализация через макрос:** [oid.c:528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-528) · [тело макроса: oid.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-111)
@@ -21439,7 +21439,7 @@ int mbedtls_oid_get_oid_by_sig_alg ( mbedtls_pk_type_t pk_alg , mbedtls_md_type_
 **Форма вызова [`mbedtls_oid_get_oid_by_sig_alg`](../crypto.lm2#L10995):**
 
 ```lm2
-crypto\mbedtls\mbedtls_oid_get_oid_by_sig_alg(input_pk_alg input_md_alg input_oid input_olen)
+crypto.mbedtls\mbedtls_oid_get_oid_by_sig_alg(input_pk_alg input_md_alg input_oid input_olen)
 ```
 
 **Реализация через макрос:** [oid.c:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-490) · [тело макроса: oid.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-130)
@@ -21472,7 +21472,7 @@ int mbedtls_oid_get_pk_alg ( const mbedtls_asn1_buf * oid , mbedtls_pk_type_t * 
 **Форма вызова [`mbedtls_oid_get_pk_alg`](../crypto.lm2#L12210):**
 
 ```lm2
-crypto\mbedtls\mbedtls_oid_get_pk_alg(input_oid input_pk_alg)
+crypto.mbedtls\mbedtls_oid_get_pk_alg(input_oid input_pk_alg)
 ```
 
 **Реализация через макрос:** [oid.c:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-527) · [тело макроса: oid.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-82)
@@ -21506,7 +21506,7 @@ int mbedtls_oid_get_pkcs12_pbe_alg ( const mbedtls_asn1_buf * oid , mbedtls_md_t
 **Форма вызова [`mbedtls_oid_get_pkcs12_pbe_alg`](../crypto.lm2#L12180):**
 
 ```lm2
-crypto\mbedtls\mbedtls_oid_get_pkcs12_pbe_alg(input_oid input_md_alg input_cipher_alg)
+crypto.mbedtls\mbedtls_oid_get_pkcs12_pbe_alg(input_oid input_md_alg input_cipher_alg)
 ```
 
 **Реализация через макрос:** [oid.c:912](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-912) · [тело макроса: oid.c:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-95)
@@ -21540,7 +21540,7 @@ int mbedtls_oid_get_sig_alg ( const mbedtls_asn1_buf * oid , mbedtls_md_type_t *
 **Форма вызова [`mbedtls_oid_get_sig_alg`](../crypto.lm2#L12196):**
 
 ```lm2
-crypto\mbedtls\mbedtls_oid_get_sig_alg(input_oid input_md_alg input_pk_alg)
+crypto.mbedtls\mbedtls_oid_get_sig_alg(input_oid input_md_alg input_pk_alg)
 ```
 
 **Реализация через макрос:** [oid.c:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-483) · [тело макроса: oid.c:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-95)
@@ -21573,7 +21573,7 @@ int mbedtls_oid_get_sig_alg_desc ( const mbedtls_asn1_buf * oid , const char * *
 **Форма вызова [`mbedtls_oid_get_sig_alg_desc`](../crypto.lm2#L12016):**
 
 ```lm2
-crypto\mbedtls\mbedtls_oid_get_sig_alg_desc(input_oid input_desc)
+crypto.mbedtls\mbedtls_oid_get_sig_alg_desc(input_oid input_desc)
 ```
 
 **Реализация через макрос:** [oid.c:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-476) · [тело макроса: oid.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-68)
@@ -21606,7 +21606,7 @@ int mbedtls_oid_get_x509_ext_type ( const mbedtls_asn1_buf * oid , int * ext_typ
 **Форма вызова [`mbedtls_oid_get_x509_ext_type`](../crypto.lm2#L12100):**
 
 ```lm2
-crypto\mbedtls\mbedtls_oid_get_x509_ext_type(input_oid input_ext_type)
+crypto.mbedtls\mbedtls_oid_get_x509_ext_type(input_oid input_ext_type)
 ```
 
 **Реализация через макрос:** [oid.c:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-328) · [тело макроса: oid.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-82)
@@ -21636,7 +21636,7 @@ void mbedtls_pem_free ( mbedtls_pem_context * ctx )
 **Форма вызова [`mbedtls_pem_free`](../crypto.lm2#L22311):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pem_free(input_ctx)
+crypto.mbedtls\mbedtls_pem_free(input_ctx)
 ```
 
 **Реализация C:** [pem.c:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpem.c&lang=ru#line-485)
@@ -21669,7 +21669,7 @@ static inline const unsigned char * mbedtls_pem_get_buffer ( mbedtls_pem_context
 **Форма вызова [`mbedtls_pem_get_buffer`](../crypto.lm2#L17490):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pem_get_buffer(input_ctx input_buflen)
+crypto.mbedtls\mbedtls_pem_get_buffer(input_ctx input_buflen)
 ```
 
 <details>
@@ -21679,7 +21679,7 @@ crypto\mbedtls\mbedtls_pem_get_buffer(input_ctx input_buflen)
 
 </details>
 
-**Реализация в заголовке:** [pem.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpem.h&lang=ru#line-109) · [Адаптер LMX: crypto.lm2:17480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-17480)
+**Реализация в заголовке:** [pem.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpem.h&lang=ru#line-109) · [LMX adapter: crypto.lm2:17480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-17480)
 
 Источник: [pem.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpem.h&lang=ru#line-97) · [LMX adapter: crypto.lm2:17480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-17480) · [pem.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpem.h&lang=ru#line-109) · [LMX adapter: crypto.lm2:17480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-17480)
 
@@ -21706,7 +21706,7 @@ void mbedtls_pem_init ( mbedtls_pem_context * ctx )
 **Форма вызова [`mbedtls_pem_init`](../crypto.lm2#L22317):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pem_init(input_ctx)
+crypto.mbedtls\mbedtls_pem_init(input_ctx)
 ```
 
 **Реализация C:** [pem.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpem.c&lang=ru#line-38)
@@ -21744,7 +21744,7 @@ int mbedtls_pem_read_buffer ( mbedtls_pem_context * ctx , const char * header , 
 **Форма вызова [`mbedtls_pem_read_buffer`](../crypto.lm2#L17475):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pem_read_buffer(input_ctx input_header input_footer input_data input_pwd input_pwdlen input_use_len)
+crypto.mbedtls\mbedtls_pem_read_buffer(input_ctx input_header input_footer input_data input_pwd input_pwdlen input_use_len)
 ```
 
 <details>
@@ -21794,7 +21794,7 @@ int mbedtls_pem_write_buffer ( const char * header , const char * footer , const
 **Форма вызова [`mbedtls_pem_write_buffer`](../crypto.lm2#L10521):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pem_write_buffer(input_header input_footer input_der_data input_der_len input_buf input_buf_len input_olen)
+crypto.mbedtls\mbedtls_pem_write_buffer(input_header input_footer input_der_data input_der_len input_buf input_buf_len input_olen)
 ```
 
 <details>
@@ -21837,7 +21837,7 @@ int mbedtls_pk_can_do ( const mbedtls_pk_context * ctx , mbedtls_pk_type_t type 
 **Форма вызова [`mbedtls_pk_can_do`](../crypto.lm2#L12855):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pk_can_do(input_ctx input_type)
+crypto.mbedtls\mbedtls_pk_can_do(input_ctx input_type)
 ```
 
 <details>
@@ -21879,7 +21879,7 @@ int mbedtls_pk_can_do_ext ( const mbedtls_pk_context * ctx , psa_algorithm_t alg
 **Форма вызова [`mbedtls_pk_can_do_ext`](../crypto.lm2#L12876):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pk_can_do_ext(input_ctx input_alg input_usage)
+crypto.mbedtls\mbedtls_pk_can_do_ext(input_ctx input_alg input_usage)
 ```
 
 <details>
@@ -21926,7 +21926,7 @@ int mbedtls_pk_check_pair ( const mbedtls_pk_context * pub , const mbedtls_pk_co
 **Форма вызова [`mbedtls_pk_check_pair`](../crypto.lm2#L12922):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pk_check_pair(input_pub input_prv input_f_rng input_p_rng)
+crypto.mbedtls\mbedtls_pk_check_pair(input_pub input_prv input_f_rng input_p_rng)
 ```
 
 **Реализация C:** [pk.c:1513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-1513)
@@ -21960,7 +21960,7 @@ int mbedtls_pk_copy_from_psa ( mbedtls_svc_key_id_t key_id , mbedtls_pk_context 
 **Форма вызова [`mbedtls_pk_copy_from_psa`](../crypto.lm2#L11530):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pk_copy_from_psa(input_key_id input_pk)
+crypto.mbedtls\mbedtls_pk_copy_from_psa(input_key_id input_pk)
 ```
 
 <details>
@@ -22011,7 +22011,7 @@ MBEDTLS_ERR_PK_BAD_INPUT_DATA в случае, если предоставлен
 **Форма вызова [`mbedtls_pk_copy_public_from_psa`](../crypto.lm2#L11538):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pk_copy_public_from_psa(input_key_id input_pk)
+crypto.mbedtls\mbedtls_pk_copy_public_from_psa(input_key_id input_pk)
 ```
 
 <details>
@@ -22061,7 +22061,7 @@ int mbedtls_pk_debug ( const mbedtls_pk_context * ctx , mbedtls_pk_debug_item * 
 **Форма вызова [`mbedtls_pk_debug`](../crypto.lm2#L12958):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pk_debug(input_ctx input_items)
+crypto.mbedtls\mbedtls_pk_debug(input_ctx input_items)
 ```
 
 **Реализация C:** [pk.c:1564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-1564)
@@ -22100,7 +22100,7 @@ int mbedtls_pk_decrypt ( mbedtls_pk_context * ctx , const unsigned char * input 
 **Форма вызова [`mbedtls_pk_decrypt`](../crypto.lm2#L17613):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pk_decrypt(input_ctx input_input input_ilen input_output input_olen input_osize input_f_rng input_p_rng)
+crypto.mbedtls\mbedtls_pk_decrypt(input_ctx input_input input_ilen input_output input_olen input_osize input_f_rng input_p_rng)
 ```
 
 <details>
@@ -22141,7 +22141,7 @@ static inline mbedtls_ecp_keypair * mbedtls_pk_ec ( const mbedtls_pk_context pk 
 **Форма вызова [`mbedtls_pk_ec`](../crypto.lm2#L9978):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pk_ec(input_pk)
+crypto.mbedtls\mbedtls_pk_ec(input_pk)
 ```
 
 <details>
@@ -22154,7 +22154,7 @@ crypto\mbedtls\mbedtls_pk_ec(input_pk)
 
 </details>
 
-**Реализация в заголовке:** [pk.h:1067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-1067) · [Адаптер LMX: crypto.lm2:9970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-9970)
+**Реализация в заголовке:** [pk.h:1067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-1067) · [LMX adapter: crypto.lm2:9970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-9970)
 
 Источник: [pk.h:1056](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-1056) · [LMX adapter: crypto.lm2:9970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-9970) · [pk.h:1067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-1067) · [LMX adapter: crypto.lm2:9970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-9970)
 
@@ -22190,7 +22190,7 @@ int mbedtls_pk_encrypt ( mbedtls_pk_context * ctx , const unsigned char * input 
 **Форма вызова [`mbedtls_pk_encrypt`](../crypto.lm2#L17627):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pk_encrypt(input_ctx input_input input_ilen input_output input_olen input_osize input_f_rng input_p_rng)
+crypto.mbedtls\mbedtls_pk_encrypt(input_ctx input_input input_ilen input_output input_olen input_osize input_f_rng input_p_rng)
 ```
 
 <details>
@@ -22229,7 +22229,7 @@ void mbedtls_pk_free ( mbedtls_pk_context * ctx )
 **Форма вызова [`mbedtls_pk_free`](../crypto.lm2#L22328):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pk_free(input_ctx)
+crypto.mbedtls\mbedtls_pk_free(input_ctx)
 ```
 
 <details>
@@ -22270,7 +22270,7 @@ size_t mbedtls_pk_get_bitlen ( const mbedtls_pk_context * ctx )
 **Форма вызова [`mbedtls_pk_get_bitlen`](../crypto.lm2#L21436):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pk_get_bitlen(input_ctx)
+crypto.mbedtls\mbedtls_pk_get_bitlen(input_ctx)
 ```
 
 <details>
@@ -22309,7 +22309,7 @@ static inline size_t mbedtls_pk_get_len ( const mbedtls_pk_context * ctx )
 **Форма вызова [`mbedtls_pk_get_len`](../crypto.lm2#L21443):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pk_get_len(input_ctx)
+crypto.mbedtls\mbedtls_pk_get_len(input_ctx)
 ```
 
 <a id="worked-capi_0c98c202987af0aa"></a>
@@ -22318,13 +22318,13 @@ crypto\mbedtls\mbedtls_pk_get_len(input_ctx)
 Сверим ответ `mbedtls_pk_get_len` с контрольным значением `expected` того же типа.
 
 ```lm2
-observed :size_t crypto\mbedtls\mbedtls_pk_get_len(ctx)
+observed :size_t crypto.mbedtls\mbedtls_pk_get_len(ctx)
 matches :int (observed = expected)
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
-**Реализация в заголовке:** [pk.h:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-442) · [Адаптер LMX: crypto.lm2:21429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21429)
+**Реализация в заголовке:** [pk.h:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-442) · [LMX adapter: crypto.lm2:21429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21429)
 
 Источник: [pk.h:435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-435) · [LMX adapter: crypto.lm2:21429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21429) · [pk.h:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-442) · [LMX adapter: crypto.lm2:21429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21429)
 
@@ -22353,7 +22353,7 @@ const char * mbedtls_pk_get_name ( const mbedtls_pk_context * ctx )
 **Форма вызова [`mbedtls_pk_get_name`](../crypto.lm2#L21414):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pk_get_name(input_ctx)
+crypto.mbedtls\mbedtls_pk_get_name(input_ctx)
 ```
 
 <details>
@@ -22395,7 +22395,7 @@ int mbedtls_pk_get_psa_attributes ( const mbedtls_pk_context * pk , psa_key_usag
 **Форма вызова [`mbedtls_pk_get_psa_attributes`](../crypto.lm2#L12903):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pk_get_psa_attributes(input_pk input_usage input_attributes)
+crypto.mbedtls\mbedtls_pk_get_psa_attributes(input_pk input_usage input_attributes)
 ```
 
 <details>
@@ -22480,7 +22480,7 @@ mbedtls_pk_type_t mbedtls_pk_get_type ( const mbedtls_pk_context * ctx )
 **Форма вызова [`mbedtls_pk_get_type`](../crypto.lm2#L21425):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pk_get_type(input_ctx)
+crypto.mbedtls\mbedtls_pk_get_type(input_ctx)
 ```
 
 <details>
@@ -22522,7 +22522,7 @@ int mbedtls_pk_import_into_psa ( const mbedtls_pk_context * pk , const psa_key_a
 **Форма вызова [`mbedtls_pk_import_into_psa`](../crypto.lm2#L12944):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pk_import_into_psa(input_pk input_attributes input_key_id)
+crypto.mbedtls\mbedtls_pk_import_into_psa(input_pk input_attributes input_key_id)
 ```
 
 <details>
@@ -22574,7 +22574,7 @@ const mbedtls_pk_info_t * mbedtls_pk_info_from_type ( mbedtls_pk_type_t pk_type 
 **Форма вызова [`mbedtls_pk_info_from_type`](../crypto.lm2#L10351):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pk_info_from_type(input_pk_type)
+crypto.mbedtls\mbedtls_pk_info_from_type(input_pk_type)
 ```
 
 <details>
@@ -22611,7 +22611,7 @@ void mbedtls_pk_init ( mbedtls_pk_context * ctx )
 **Форма вызова [`mbedtls_pk_init`](../crypto.lm2#L22334):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pk_init(input_ctx)
+crypto.mbedtls\mbedtls_pk_init(input_ctx)
 ```
 
 <details>
@@ -22656,7 +22656,7 @@ int mbedtls_pk_parse_key ( mbedtls_pk_context * ctx , const unsigned char * key 
 **Форма вызова [`mbedtls_pk_parse_key`](../crypto.lm2#L17587):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pk_parse_key(input_ctx input_key input_keylen input_pwd input_pwdlen input_f_rng input_p_rng)
+crypto.mbedtls\mbedtls_pk_parse_key(input_ctx input_key input_keylen input_pwd input_pwdlen input_f_rng input_p_rng)
 ```
 
 <details>
@@ -22703,7 +22703,7 @@ int mbedtls_pk_parse_keyfile ( mbedtls_pk_context * ctx , const char * path , co
 **Форма вызова [`mbedtls_pk_parse_keyfile`](../crypto.lm2#L17525):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pk_parse_keyfile(input_ctx input_path input_password input_f_rng input_p_rng)
+crypto.mbedtls\mbedtls_pk_parse_keyfile(input_ctx input_path input_password input_f_rng input_p_rng)
 ```
 
 <details>
@@ -22748,7 +22748,7 @@ int mbedtls_pk_parse_public_key ( mbedtls_pk_context * ctx , const unsigned char
 **Форма вызова [`mbedtls_pk_parse_public_key`](../crypto.lm2#L17559):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pk_parse_public_key(input_ctx input_key input_keylen)
+crypto.mbedtls\mbedtls_pk_parse_public_key(input_ctx input_key input_keylen)
 ```
 
 <details>
@@ -22796,7 +22796,7 @@ int mbedtls_pk_parse_public_keyfile ( mbedtls_pk_context * ctx , const char * pa
 **Форма вызова [`mbedtls_pk_parse_public_keyfile`](../crypto.lm2#L17504):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pk_parse_public_keyfile(input_ctx input_path)
+crypto.mbedtls\mbedtls_pk_parse_public_keyfile(input_ctx input_path)
 ```
 
 <details>
@@ -22839,7 +22839,7 @@ int mbedtls_pk_parse_subpubkey ( unsigned char * * p , const unsigned char * end
 **Форма вызова [`mbedtls_pk_parse_subpubkey`](../crypto.lm2#L20381):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pk_parse_subpubkey(input_p input_end input_pk)
+crypto.mbedtls\mbedtls_pk_parse_subpubkey(input_p input_end input_pk)
 ```
 
 <details>
@@ -22878,7 +22878,7 @@ void mbedtls_pk_restart_free ( mbedtls_pk_restart_ctx * ctx )
 **Форма вызова [`mbedtls_pk_restart_free`](../crypto.lm2#L22345):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pk_restart_free(input_ctx)
+crypto.mbedtls\mbedtls_pk_restart_free(input_ctx)
 ```
 
 **Реализация C:** [pk.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-118)
@@ -22908,7 +22908,7 @@ void mbedtls_pk_restart_init ( mbedtls_pk_restart_ctx * ctx )
 **Форма вызова [`mbedtls_pk_restart_init`](../crypto.lm2#L22351):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pk_restart_init(input_ctx)
+crypto.mbedtls\mbedtls_pk_restart_init(input_ctx)
 ```
 
 **Реализация C:** [pk.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-109)
@@ -22940,7 +22940,7 @@ static inline mbedtls_rsa_context * mbedtls_pk_rsa ( const mbedtls_pk_context pk
 **Форма вызова [`mbedtls_pk_rsa`](../crypto.lm2#L9990):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pk_rsa(input_pk)
+crypto.mbedtls\mbedtls_pk_rsa(input_pk)
 ```
 
 <details>
@@ -22952,7 +22952,7 @@ crypto\mbedtls\mbedtls_pk_rsa(input_pk)
 
 </details>
 
-**Реализация в заголовке:** [pk.h:1044](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-1044) · [Адаптер LMX: crypto.lm2:9982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-9982)
+**Реализация в заголовке:** [pk.h:1044](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-1044) · [LMX adapter: crypto.lm2:9982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-9982)
 
 Источник: [pk.h:1034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-1034) · [LMX adapter: crypto.lm2:9982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-9982) · [pk.h:1044](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-1044) · [LMX adapter: crypto.lm2:9982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-9982)
 
@@ -22982,7 +22982,7 @@ int mbedtls_pk_setup ( mbedtls_pk_context * ctx , const mbedtls_pk_info_t * info
 **Форма вызова [`mbedtls_pk_setup`](../crypto.lm2#L17775):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pk_setup(input_ctx input_info)
+crypto.mbedtls\mbedtls_pk_setup(input_ctx input_info)
 ```
 
 <details>
@@ -23029,7 +23029,7 @@ int mbedtls_pk_setup_opaque ( mbedtls_pk_context * ctx , const mbedtls_svc_key_i
 **Форма вызова [`mbedtls_pk_setup_opaque`](../crypto.lm2#L17541):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pk_setup_opaque(input_ctx input_key)
+crypto.mbedtls\mbedtls_pk_setup_opaque(input_ctx input_key)
 ```
 
 <details>
@@ -23088,7 +23088,7 @@ int mbedtls_pk_setup_rsa_alt ( mbedtls_pk_context * ctx , void * key , mbedtls_p
 **Форма вызова [`mbedtls_pk_setup_rsa_alt`](../crypto.lm2#L17760):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pk_setup_rsa_alt(input_ctx input_key input_decrypt_func input_sign_func input_key_len_func)
+crypto.mbedtls\mbedtls_pk_setup_rsa_alt(input_ctx input_key input_decrypt_func input_sign_func input_key_len_func)
 ```
 
 <details>
@@ -23135,7 +23135,7 @@ int mbedtls_pk_sign ( mbedtls_pk_context * ctx , mbedtls_md_type_t md_alg , cons
 **Форма вызова [`mbedtls_pk_sign`](../crypto.lm2#L17740):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pk_sign(input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_size input_sig_len input_f_rng input_p_rng)
+crypto.mbedtls\mbedtls_pk_sign(input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_size input_sig_len input_f_rng input_p_rng)
 ```
 
 <details>
@@ -23186,7 +23186,7 @@ int mbedtls_pk_sign_ext ( mbedtls_pk_type_t pk_type , mbedtls_pk_context * ctx ,
 **Форма вызова [`mbedtls_pk_sign_ext`](../crypto.lm2#L11027):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pk_sign_ext(input_pk_type input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_size input_sig_len input_f_rng input_p_rng)
+crypto.mbedtls\mbedtls_pk_sign_ext(input_pk_type input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_size input_sig_len input_f_rng input_p_rng)
 ```
 
 <details>
@@ -23238,7 +23238,7 @@ int mbedtls_pk_sign_restartable ( mbedtls_pk_context * ctx , mbedtls_md_type_t m
 **Форма вызова [`mbedtls_pk_sign_restartable`](../crypto.lm2#L17710):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pk_sign_restartable(input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_size input_sig_len input_f_rng input_p_rng input_rs_ctx)
+crypto.mbedtls\mbedtls_pk_sign_restartable(input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_size input_sig_len input_f_rng input_p_rng input_rs_ctx)
 ```
 
 <details>
@@ -23285,7 +23285,7 @@ int mbedtls_pk_verify ( mbedtls_pk_context * ctx , mbedtls_md_type_t md_alg , co
 **Форма вызова [`mbedtls_pk_verify`](../crypto.lm2#L17677):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pk_verify(input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_len)
+crypto.mbedtls\mbedtls_pk_verify(input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_len)
 ```
 
 <details>
@@ -23339,7 +23339,7 @@ int mbedtls_pk_verify_ext ( mbedtls_pk_type_t type , const void * options , mbed
 **Форма вызова [`mbedtls_pk_verify_ext`](../crypto.lm2#L10977):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pk_verify_ext(input_type input_options input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_len)
+crypto.mbedtls\mbedtls_pk_verify_ext(input_type input_options input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_len)
 ```
 
 <details>
@@ -23392,7 +23392,7 @@ int mbedtls_pk_verify_restartable ( mbedtls_pk_context * ctx , mbedtls_md_type_t
 **Форма вызова [`mbedtls_pk_verify_restartable`](../crypto.lm2#L17652):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pk_verify_restartable(input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_len input_rs_ctx)
+crypto.mbedtls\mbedtls_pk_verify_restartable(input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_len input_rs_ctx)
 ```
 
 <details>
@@ -23437,7 +23437,7 @@ int mbedtls_pk_write_key_der ( const mbedtls_pk_context * ctx , unsigned char * 
 **Форма вызова [`mbedtls_pk_write_key_der`](../crypto.lm2#L12975):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pk_write_key_der(input_ctx input_buf input_size)
+crypto.mbedtls\mbedtls_pk_write_key_der(input_ctx input_buf input_size)
 ```
 
 <details>
@@ -23480,7 +23480,7 @@ int mbedtls_pk_write_key_pem ( const mbedtls_pk_context * ctx , unsigned char * 
 **Форма вызова [`mbedtls_pk_write_key_pem`](../crypto.lm2#L12984):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pk_write_key_pem(input_ctx input_buf input_size)
+crypto.mbedtls\mbedtls_pk_write_key_pem(input_ctx input_buf input_size)
 ```
 
 **Реализация C:** [pkwrite.c:581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkwrite.c&lang=ru#line-581)
@@ -23514,7 +23514,7 @@ int mbedtls_pk_write_pubkey ( unsigned char * * p , unsigned char * start , cons
 **Форма вызова [`mbedtls_pk_write_pubkey`](../crypto.lm2#L20521):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pk_write_pubkey(input_p input_start input_key)
+crypto.mbedtls\mbedtls_pk_write_pubkey(input_p input_start input_key)
 ```
 
 <details>
@@ -23560,7 +23560,7 @@ int mbedtls_pk_write_pubkey_der ( const mbedtls_pk_context * ctx , unsigned char
 **Форма вызова [`mbedtls_pk_write_pubkey_der`](../crypto.lm2#L12994):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pk_write_pubkey_der(input_ctx input_buf input_size)
+crypto.mbedtls\mbedtls_pk_write_pubkey_der(input_ctx input_buf input_size)
 ```
 
 <details>
@@ -23603,7 +23603,7 @@ int mbedtls_pk_write_pubkey_pem ( const mbedtls_pk_context * ctx , unsigned char
 **Форма вызова [`mbedtls_pk_write_pubkey_pem`](../crypto.lm2#L13003):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pk_write_pubkey_pem(input_ctx input_buf input_size)
+crypto.mbedtls\mbedtls_pk_write_pubkey_pem(input_ctx input_buf input_size)
 ```
 
 **Реализация C:** [pkwrite.c:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkwrite.c&lang=ru#line-554)
@@ -23643,7 +23643,7 @@ int mbedtls_pkcs12_derivation ( unsigned char * data , size_t datalen , const un
 **Форма вызова [`mbedtls_pkcs12_derivation`](../crypto.lm2#L20599):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pkcs12_derivation(input_data input_datalen input_pwd input_pwdlen input_salt input_saltlen input_mbedtls_md input_id input_iterations)
+crypto.mbedtls\mbedtls_pkcs12_derivation(input_data input_datalen input_pwd input_pwdlen input_salt input_saltlen input_mbedtls_md input_id input_iterations)
 ```
 
 <details>
@@ -23692,7 +23692,7 @@ int MBEDTLS_DEPRECATED mbedtls_pkcs12_pbe ( mbedtls_asn1_buf * pbe_params , int 
 **Форма вызова [`mbedtls_pkcs12_pbe`](../crypto.lm2#L13975):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pkcs12_pbe(input_pbe_params input_mode input_cipher_type input_md_type input_pwd input_pwdlen input_data input_len input_output)
+crypto.mbedtls\mbedtls_pkcs12_pbe(input_pbe_params input_mode input_cipher_type input_md_type input_pwd input_pwdlen input_data input_len input_output)
 ```
 
 <details>
@@ -23752,7 +23752,7 @@ int mbedtls_pkcs12_pbe_ext ( mbedtls_asn1_buf * pbe_params , int mode , mbedtls_
 **Форма вызова [`mbedtls_pkcs12_pbe_ext`](../crypto.lm2#L13945):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pkcs12_pbe_ext(input_pbe_params input_mode input_cipher_type input_md_type input_pwd input_pwdlen input_data input_len input_output input_output_size input_output_len)
+crypto.mbedtls\mbedtls_pkcs12_pbe_ext(input_pbe_params input_mode input_cipher_type input_md_type input_pwd input_pwdlen input_data input_len input_output input_output_size input_output_len)
 ```
 
 <details>
@@ -23802,7 +23802,7 @@ int MBEDTLS_DEPRECATED mbedtls_pkcs5_pbes2 ( const mbedtls_asn1_buf * pbe_params
 **Форма вызова [`mbedtls_pkcs5_pbes2`](../crypto.lm2#L12055):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pkcs5_pbes2(input_pbe_params input_mode input_pwd input_pwdlen input_data input_datalen input_output)
+crypto.mbedtls\mbedtls_pkcs5_pbes2(input_pbe_params input_mode input_pwd input_pwdlen input_data input_datalen input_output)
 ```
 
 <details>
@@ -23859,7 +23859,7 @@ int mbedtls_pkcs5_pbes2_ext ( const mbedtls_asn1_buf * pbe_params , int mode , c
 **Форма вызова [`mbedtls_pkcs5_pbes2_ext`](../crypto.lm2#L12086):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pkcs5_pbes2_ext(input_pbe_params input_mode input_pwd input_pwdlen input_data input_datalen input_output input_output_size input_output_len)
+crypto.mbedtls\mbedtls_pkcs5_pbes2_ext(input_pbe_params input_mode input_pwd input_pwdlen input_data input_datalen input_output input_output_size input_output_len)
 ```
 
 <details>
@@ -23909,7 +23909,7 @@ int MBEDTLS_DEPRECATED mbedtls_pkcs5_pbkdf2_hmac ( mbedtls_md_context_t * ctx , 
 **Форма вызова [`mbedtls_pkcs5_pbkdf2_hmac`](../crypto.lm2#L16835):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pkcs5_pbkdf2_hmac(input_ctx input_password input_plen input_salt input_slen input_iteration_count input_key_length input_output)
+crypto.mbedtls\mbedtls_pkcs5_pbkdf2_hmac(input_ctx input_password input_plen input_salt input_slen input_iteration_count input_key_length input_output)
 ```
 
 <details>
@@ -23955,7 +23955,7 @@ int mbedtls_pkcs5_pbkdf2_hmac_ext ( mbedtls_md_type_t md_type , const unsigned c
 **Форма вызова [`mbedtls_pkcs5_pbkdf2_hmac_ext`](../crypto.lm2#L10933):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pkcs5_pbkdf2_hmac_ext(input_md_type input_password input_plen input_salt input_slen input_iteration_count input_key_length input_output)
+crypto.mbedtls\mbedtls_pkcs5_pbkdf2_hmac_ext(input_md_type input_password input_plen input_salt input_slen input_iteration_count input_key_length input_output)
 ```
 
 **Реализация C:** [pkcs5.c:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkcs5.c&lang=ru#line-369)
@@ -23987,7 +23987,7 @@ int mbedtls_pkcs5_self_test ( int verbose )
 **Форма вызова [`mbedtls_pkcs5_self_test`](../crypto.lm2#L10169):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pkcs5_self_test(input_verbose)
+crypto.mbedtls\mbedtls_pkcs5_self_test(input_verbose)
 ```
 
 <a id="worked-capi_b472d17fc095f685"></a>
@@ -23998,7 +23998,7 @@ crypto\mbedtls\mbedtls_pkcs5_self_test(input_verbose)
 ```lm2
 int:
     verbose := 0
-    status := crypto\mbedtls\mbedtls_pkcs5_self_test(verbose)
+    status := crypto.mbedtls\mbedtls_pkcs5_self_test(verbose)
     passed := status = 0
 ```
 
@@ -24031,7 +24031,7 @@ void mbedtls_pkcs7_free ( mbedtls_pkcs7 * pkcs7 )
 **Форма вызова [`mbedtls_pkcs7_free`](../crypto.lm2#L22362):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pkcs7_free(input_pkcs7)
+crypto.mbedtls\mbedtls_pkcs7_free(input_pkcs7)
 ```
 
 <details>
@@ -24068,7 +24068,7 @@ void mbedtls_pkcs7_init ( mbedtls_pkcs7 * pkcs7 )
 **Форма вызова [`mbedtls_pkcs7_init`](../crypto.lm2#L22368):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pkcs7_init(input_pkcs7)
+crypto.mbedtls\mbedtls_pkcs7_init(input_pkcs7)
 ```
 
 <details>
@@ -24110,7 +24110,7 @@ int mbedtls_pkcs7_parse_der ( mbedtls_pkcs7 * pkcs7 , const unsigned char * buf 
 **Форма вызова [`mbedtls_pkcs7_parse_der`](../crypto.lm2#L17792):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pkcs7_parse_der(input_pkcs7 input_buf input_buflen)
+crypto.mbedtls\mbedtls_pkcs7_parse_der(input_pkcs7 input_buf input_buflen)
 ```
 
 <details>
@@ -24155,7 +24155,7 @@ int mbedtls_pkcs7_signed_data_verify ( mbedtls_pkcs7 * pkcs7 , const mbedtls_x50
 **Форма вызова [`mbedtls_pkcs7_signed_data_verify`](../crypto.lm2#L17810):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pkcs7_signed_data_verify(input_pkcs7 input_cert input_data input_datalen)
+crypto.mbedtls\mbedtls_pkcs7_signed_data_verify(input_pkcs7 input_cert input_data input_datalen)
 ```
 
 <details>
@@ -24203,7 +24203,7 @@ int mbedtls_pkcs7_signed_hash_verify ( mbedtls_pkcs7 * pkcs7 , const mbedtls_x50
 **Форма вызова [`mbedtls_pkcs7_signed_hash_verify`](../crypto.lm2#L17827):**
 
 ```lm2
-crypto\mbedtls\mbedtls_pkcs7_signed_hash_verify(input_pkcs7 input_cert input_hash input_hashlen)
+crypto.mbedtls\mbedtls_pkcs7_signed_hash_verify(input_pkcs7 input_cert input_hash input_hashlen)
 ```
 
 <details>
@@ -24251,7 +24251,7 @@ int mbedtls_platform_entropy_poll ( void * data , unsigned char * output , size_
 **Форма вызова [`mbedtls_platform_entropy_poll`](../crypto.lm2#L11928):**
 
 ```lm2
-crypto\mbedtls\mbedtls_platform_entropy_poll(input_data input_output input_len input_olen)
+crypto.mbedtls\mbedtls_platform_entropy_poll(input_data input_output input_len input_olen)
 ```
 
 **Реализация C — варианты исходников:** [entropy_poll.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fentropy_poll.c&lang=ru#line-45) · [entropy_poll.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fentropy_poll.c&lang=ru#line-152)
@@ -24284,7 +24284,7 @@ struct tm * mbedtls_platform_gmtime_r ( const mbedtls_time_t * tt , struct tm * 
 **Форма вызова [`mbedtls_platform_gmtime_r`](../crypto.lm2#L13093):**
 
 ```lm2
-crypto\mbedtls\mbedtls_platform_gmtime_r(input_tt input_tm_buf)
+crypto.mbedtls\mbedtls_platform_gmtime_r(input_tt input_tm_buf)
 ```
 
 <details>
@@ -24329,7 +24329,7 @@ int mbedtls_platform_set_calloc_free ( void * ( * calloc_func ) ( size_t , size_
 **Форма вызова [`mbedtls_platform_set_calloc_free`](../crypto.lm2#L11041):**
 
 ```lm2
-crypto\mbedtls\mbedtls_platform_set_calloc_free(input_calloc_func input_free_func)
+crypto.mbedtls\mbedtls_platform_set_calloc_free(input_calloc_func input_free_func)
 ```
 
 <a id="worked-capi_249e120be9073bff"></a>
@@ -24339,7 +24339,7 @@ crypto\mbedtls\mbedtls_platform_set_calloc_free(input_calloc_func input_free_fun
 
 ```lm2
 int:
-    observed := crypto\mbedtls\mbedtls_platform_set_calloc_free(calloc_func free_func)
+    observed := crypto.mbedtls\mbedtls_platform_set_calloc_free(calloc_func free_func)
     matches := observed = expected
 ```
 
@@ -24374,7 +24374,7 @@ int mbedtls_platform_set_exit ( void ( * exit_func ) ( int status ) )
 **Форма вызова [`mbedtls_platform_set_exit`](../crypto.lm2#L10364):**
 
 ```lm2
-crypto\mbedtls\mbedtls_platform_set_exit(input_exit_func)
+crypto.mbedtls\mbedtls_platform_set_exit(input_exit_func)
 ```
 
 <a id="worked-capi_0e5afdb261fc146b"></a>
@@ -24384,7 +24384,7 @@ crypto\mbedtls\mbedtls_platform_set_exit(input_exit_func)
 
 ```lm2
 int:
-    status := crypto\mbedtls\mbedtls_platform_set_exit(exit_func)
+    status := crypto.mbedtls\mbedtls_platform_set_exit(exit_func)
     succeeded := status = 0
 ```
 
@@ -24421,7 +24421,7 @@ int mbedtls_platform_set_fprintf ( int ( * fprintf_func ) ( FILE * stream , cons
 **Форма вызова [`mbedtls_platform_set_fprintf`](../crypto.lm2#L10377):**
 
 ```lm2
-crypto\mbedtls\mbedtls_platform_set_fprintf(input_fprintf_func)
+crypto.mbedtls\mbedtls_platform_set_fprintf(input_fprintf_func)
 ```
 
 **Реализация C:** [platform.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-210)
@@ -24454,7 +24454,7 @@ int mbedtls_platform_set_nv_seed ( int ( * nv_seed_read_func ) ( unsigned char *
 **Форма вызова [`mbedtls_platform_set_nv_seed`](../crypto.lm2#L11057):**
 
 ```lm2
-crypto\mbedtls\mbedtls_platform_set_nv_seed(input_nv_seed_read_func input_nv_seed_write_func)
+crypto.mbedtls\mbedtls_platform_set_nv_seed(input_nv_seed_read_func input_nv_seed_write_func)
 ```
 
 **Реализация C:** [platform.c:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-371)
@@ -24488,7 +24488,7 @@ int mbedtls_platform_set_printf ( int ( * printf_func ) ( const char * , ... ) )
 **Форма вызова [`mbedtls_platform_set_printf`](../crypto.lm2#L10390):**
 
 ```lm2
-crypto\mbedtls\mbedtls_platform_set_printf(input_printf_func)
+crypto.mbedtls\mbedtls_platform_set_printf(input_printf_func)
 ```
 
 **Реализация C:** [platform.c:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-185)
@@ -24520,7 +24520,7 @@ int mbedtls_platform_set_setbuf ( void ( * setbuf_func ) ( FILE * stream , char 
 **Форма вызова [`mbedtls_platform_set_setbuf`](../crypto.lm2#L10402):**
 
 ```lm2
-crypto\mbedtls\mbedtls_platform_set_setbuf(input_setbuf_func)
+crypto.mbedtls\mbedtls_platform_set_setbuf(input_setbuf_func)
 ```
 
 **Реализация C:** [platform.c:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-232)
@@ -24554,7 +24554,7 @@ int mbedtls_platform_set_snprintf ( int ( * snprintf_func ) ( char * s , size_t 
 **Форма вызова [`mbedtls_platform_set_snprintf`](../crypto.lm2#L10415):**
 
 ```lm2
-crypto\mbedtls\mbedtls_platform_set_snprintf(input_snprintf_func)
+crypto.mbedtls\mbedtls_platform_set_snprintf(input_snprintf_func)
 ```
 
 **Реализация C:** [platform.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-104)
@@ -24586,7 +24586,7 @@ int mbedtls_platform_set_time ( mbedtls_time_t ( * time_func ) ( mbedtls_time_t 
 **Форма вызова [`mbedtls_platform_set_time`](../crypto.lm2#L10427):**
 
 ```lm2
-crypto\mbedtls\mbedtls_platform_set_time(input_time_func)
+crypto.mbedtls\mbedtls_platform_set_time(input_time_func)
 ```
 
 **Реализация C:** [platform.c:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-279)
@@ -24618,7 +24618,7 @@ int mbedtls_platform_set_vsnprintf ( int ( * vsnprintf_func ) ( char * s , size_
 **Форма вызова [`mbedtls_platform_set_vsnprintf`](../crypto.lm2#L10440):**
 
 ```lm2
-crypto\mbedtls\mbedtls_platform_set_vsnprintf(input_vsnprintf_func)
+crypto.mbedtls\mbedtls_platform_set_vsnprintf(input_vsnprintf_func)
 ```
 
 **Реализация C:** [platform.c:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-160)
@@ -24650,7 +24650,7 @@ int mbedtls_platform_setup ( mbedtls_platform_context * ctx )
 **Форма вызова [`mbedtls_platform_setup`](../crypto.lm2#L22380):**
 
 ```lm2
-crypto\mbedtls\mbedtls_platform_setup(input_ctx)
+crypto.mbedtls\mbedtls_platform_setup(input_ctx)
 ```
 
 <details>
@@ -24696,7 +24696,7 @@ int mbedtls_platform_std_nv_seed_read ( unsigned char * buf , size_t buf_len )
 **Форма вызова [`mbedtls_platform_std_nv_seed_read`](../crypto.lm2#L20548):**
 
 ```lm2
-crypto\mbedtls\mbedtls_platform_std_nv_seed_read(input_buf input_buf_len)
+crypto.mbedtls\mbedtls_platform_std_nv_seed_read(input_buf input_buf_len)
 ```
 
 <details>
@@ -24734,7 +24734,7 @@ int mbedtls_platform_std_nv_seed_write ( unsigned char * buf , size_t buf_len )
 **Форма вызова [`mbedtls_platform_std_nv_seed_write`](../crypto.lm2#L20554):**
 
 ```lm2
-crypto\mbedtls\mbedtls_platform_std_nv_seed_write(input_buf input_buf_len)
+crypto.mbedtls\mbedtls_platform_std_nv_seed_write(input_buf input_buf_len)
 ```
 
 **Реализация C:** [platform.c:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-315)
@@ -24764,7 +24764,7 @@ void mbedtls_platform_teardown ( mbedtls_platform_context * ctx )
 **Форма вызова [`mbedtls_platform_teardown`](../crypto.lm2#L22389):**
 
 ```lm2
-crypto\mbedtls\mbedtls_platform_teardown(input_ctx)
+crypto.mbedtls\mbedtls_platform_teardown(input_ctx)
 ```
 
 <details>
@@ -24845,7 +24845,7 @@ int mbedtls_platform_win32_vsnprintf ( char * s , size_t n , const char * fmt , 
 **Форма вызова [`mbedtls_platform_win32_vsnprintf`](../crypto.lm2#L11970):**
 
 ```lm2
-crypto\mbedtls\mbedtls_platform_win32_vsnprintf(input_s input_n input_fmt input_arg)
+crypto.mbedtls\mbedtls_platform_win32_vsnprintf(input_s input_n input_fmt input_arg)
 ```
 
 **Реализация C:** [platform.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-115)
@@ -24896,7 +24896,7 @@ int main(void)
 **Форма вызова [`mbedtls_platform_zeroize`](../crypto.lm2#L11940):**
 
 ```lm2
-crypto\mbedtls\mbedtls_platform_zeroize(input_buf input_len)
+crypto.mbedtls\mbedtls_platform_zeroize(input_buf input_len)
 ```
 
 <details>
@@ -24939,7 +24939,7 @@ int mbedtls_poly1305_finish ( mbedtls_poly1305_context * ctx , unsigned char mac
 **Форма вызова [`mbedtls_poly1305_finish`](../crypto.lm2#L17875):**
 
 ```lm2
-crypto\mbedtls\mbedtls_poly1305_finish(input_ctx input_mac)
+crypto.mbedtls\mbedtls_poly1305_finish(input_ctx input_mac)
 ```
 
 **Реализация C:** [poly1305.c:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpoly1305.c&lang=ru#line-326)
@@ -24969,7 +24969,7 @@ void mbedtls_poly1305_free ( mbedtls_poly1305_context * ctx )
 **Форма вызова [`mbedtls_poly1305_free`](../crypto.lm2#L22400):**
 
 ```lm2
-crypto\mbedtls\mbedtls_poly1305_free(input_ctx)
+crypto.mbedtls\mbedtls_poly1305_free(input_ctx)
 ```
 
 **Реализация C:** [poly1305.c:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpoly1305.c&lang=ru#line-233)
@@ -24999,7 +24999,7 @@ void mbedtls_poly1305_init ( mbedtls_poly1305_context * ctx )
 **Форма вызова [`mbedtls_poly1305_init`](../crypto.lm2#L22406):**
 
 ```lm2
-crypto\mbedtls\mbedtls_poly1305_init(input_ctx)
+crypto.mbedtls\mbedtls_poly1305_init(input_ctx)
 ```
 
 <details>
@@ -25044,7 +25044,7 @@ int mbedtls_poly1305_mac ( const unsigned char key [ 32 ] , const unsigned char 
 **Форма вызова [`mbedtls_poly1305_mac`](../crypto.lm2#L10600):**
 
 ```lm2
-crypto\mbedtls\mbedtls_poly1305_mac(input_key input_input input_ilen input_mac)
+crypto.mbedtls\mbedtls_poly1305_mac(input_key input_input input_ilen input_mac)
 ```
 
 <details>
@@ -25084,7 +25084,7 @@ int mbedtls_poly1305_self_test ( int verbose )
 **Форма вызова [`mbedtls_poly1305_self_test`](../crypto.lm2#L10176):**
 
 ```lm2
-crypto\mbedtls\mbedtls_poly1305_self_test(input_verbose)
+crypto.mbedtls\mbedtls_poly1305_self_test(input_verbose)
 ```
 
 <a id="worked-capi_0595337b25e050f6"></a>
@@ -25095,7 +25095,7 @@ crypto\mbedtls\mbedtls_poly1305_self_test(input_verbose)
 ```lm2
 int:
     verbose := 0
-    status := crypto\mbedtls\mbedtls_poly1305_self_test(verbose)
+    status := crypto.mbedtls\mbedtls_poly1305_self_test(verbose)
     passed := status = 0
 ```
 
@@ -25132,7 +25132,7 @@ int mbedtls_poly1305_starts ( mbedtls_poly1305_context * ctx , const unsigned ch
 **Форма вызова [`mbedtls_poly1305_starts`](../crypto.lm2#L17842):**
 
 ```lm2
-crypto\mbedtls\mbedtls_poly1305_starts(input_ctx input_key)
+crypto.mbedtls\mbedtls_poly1305_starts(input_ctx input_key)
 ```
 
 <details>
@@ -25174,7 +25174,7 @@ int mbedtls_poly1305_update ( mbedtls_poly1305_context * ctx , const unsigned ch
 **Форма вызова [`mbedtls_poly1305_update`](../crypto.lm2#L17859):**
 
 ```lm2
-crypto\mbedtls\mbedtls_poly1305_update(input_ctx input_input input_ilen)
+crypto.mbedtls\mbedtls_poly1305_update(input_ctx input_input input_ilen)
 ```
 
 <details>
@@ -25229,7 +25229,7 @@ exit:
 **Форма вызова [`mbedtls_psa_crypto_free`](../crypto.lm2#L20968):**
 
 ```lm2
-crypto\mbedtls\mbedtls_psa_crypto_free()
+crypto.mbedtls\mbedtls_psa_crypto_free()
 ```
 
 <details>
@@ -25278,7 +25278,7 @@ psa_status_t mbedtls_psa_external_get_random ( mbedtls_psa_external_random_conte
 **Форма вызова [`mbedtls_psa_external_get_random`](../crypto.lm2#L17901):**
 
 ```lm2
-crypto\mbedtls\mbedtls_psa_external_get_random(input_context input_output input_output_size input_output_length)
+crypto.mbedtls\mbedtls_psa_external_get_random(input_context input_output input_output_size input_output_length)
 ```
 
 <details>
@@ -25321,7 +25321,7 @@ int mbedtls_psa_get_random ( void * p_rng , unsigned char * output , size_t outp
 **Форма вызова [`mbedtls_psa_get_random`](../crypto.lm2#L11873):**
 
 ```lm2
-crypto\mbedtls\mbedtls_psa_get_random(input_p_rng input_output input_output_size)
+crypto.mbedtls\mbedtls_psa_get_random(input_p_rng input_output input_output_size)
 ```
 
 <a id="worked-capi_dc98c576d164b73a"></a>
@@ -25331,7 +25331,7 @@ crypto\mbedtls\mbedtls_psa_get_random(input_p_rng input_output input_output_size
 
 ```lm2
 int:
-    status := crypto\mbedtls\mbedtls_psa_get_random(p_rng output output_size)
+    status := crypto.mbedtls\mbedtls_psa_get_random(p_rng output output_size)
     succeeded := status = 0
 ```
 
@@ -25382,7 +25382,7 @@ void mbedtls_psa_get_stats ( mbedtls_psa_stats_t * stats )
 **Форма вызова [`mbedtls_psa_get_stats`](../crypto.lm2#L22417):**
 
 ```lm2
-crypto\mbedtls\mbedtls_psa_get_stats(input_stats)
+crypto.mbedtls\mbedtls_psa_get_stats(input_stats)
 ```
 
 <details>
@@ -25426,7 +25426,7 @@ psa_status_t mbedtls_psa_inject_entropy ( const uint8_t * seed , size_t seed_siz
 **Форма вызова [`mbedtls_psa_inject_entropy`](../crypto.lm2#L10742):**
 
 ```lm2
-crypto\mbedtls\mbedtls_psa_inject_entropy(input_seed input_seed_size)
+crypto.mbedtls\mbedtls_psa_inject_entropy(input_seed input_seed_size)
 ```
 
 <details>
@@ -25497,7 +25497,7 @@ psa_status_t mbedtls_psa_platform_get_builtin_key ( mbedtls_svc_key_id_t key_id 
 **Форма вызова [`mbedtls_psa_platform_get_builtin_key`](../crypto.lm2#L11607):**
 
 ```lm2
-crypto\mbedtls\mbedtls_psa_platform_get_builtin_key(input_key_id input_lifetime input_slot_number)
+crypto.mbedtls\mbedtls_psa_platform_get_builtin_key(input_key_id input_lifetime input_slot_number)
 ```
 
 <details>
@@ -25554,7 +25554,7 @@ psa_status_t mbedtls_psa_register_se_key ( const psa_key_attributes_t * attribut
 **Форма вызова [`mbedtls_psa_register_se_key`](../crypto.lm2#L21607):**
 
 ```lm2
-crypto\mbedtls\mbedtls_psa_register_se_key(input_attributes)
+crypto.mbedtls\mbedtls_psa_register_se_key(input_attributes)
 ```
 
 <details>
@@ -25599,7 +25599,7 @@ int mbedtls_ripemd160 ( const unsigned char * input , size_t ilen , unsigned cha
 **Форма вызова [`mbedtls_ripemd160`](../crypto.lm2#L10693):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ripemd160(input_input input_ilen input_output)
+crypto.mbedtls\mbedtls_ripemd160(input_input input_ilen input_output)
 ```
 
 <details>
@@ -25637,7 +25637,7 @@ void mbedtls_ripemd160_clone ( mbedtls_ripemd160_context * dst , const mbedtls_r
 **Форма вызова [`mbedtls_ripemd160_clone`](../crypto.lm2#L17943):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ripemd160_clone(input_dst input_src)
+crypto.mbedtls\mbedtls_ripemd160_clone(input_dst input_src)
 ```
 
 **Реализация C:** [ripemd160.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fripemd160.c&lang=ru#line-42)
@@ -25670,7 +25670,7 @@ int mbedtls_ripemd160_finish ( mbedtls_ripemd160_context * ctx , unsigned char o
 **Форма вызова [`mbedtls_ripemd160_finish`](../crypto.lm2#L17957):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ripemd160_finish(input_ctx input_output)
+crypto.mbedtls\mbedtls_ripemd160_finish(input_ctx input_output)
 ```
 
 **Реализация C:** [ripemd160.c:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fripemd160.c&lang=ru#line-327)
@@ -25700,7 +25700,7 @@ void mbedtls_ripemd160_free ( mbedtls_ripemd160_context * ctx )
 **Форма вызова [`mbedtls_ripemd160_free`](../crypto.lm2#L22438):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ripemd160_free(input_ctx)
+crypto.mbedtls\mbedtls_ripemd160_free(input_ctx)
 ```
 
 **Реализация C:** [ripemd160.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fripemd160.c&lang=ru#line-33)
@@ -25730,7 +25730,7 @@ void mbedtls_ripemd160_init ( mbedtls_ripemd160_context * ctx )
 **Форма вызова [`mbedtls_ripemd160_init`](../crypto.lm2#L22444):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ripemd160_init(input_ctx)
+crypto.mbedtls\mbedtls_ripemd160_init(input_ctx)
 ```
 
 <details>
@@ -25771,7 +25771,7 @@ int mbedtls_ripemd160_self_test ( int verbose )
 **Форма вызова [`mbedtls_ripemd160_self_test`](../crypto.lm2#L10183):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ripemd160_self_test(input_verbose)
+crypto.mbedtls\mbedtls_ripemd160_self_test(input_verbose)
 ```
 
 **Реализация C:** [ripemd160.c:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fripemd160.c&lang=ru#line-446)
@@ -25803,7 +25803,7 @@ int mbedtls_ripemd160_starts ( mbedtls_ripemd160_context * ctx )
 **Форма вызова [`mbedtls_ripemd160_starts`](../crypto.lm2#L22429):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ripemd160_starts(input_ctx)
+crypto.mbedtls\mbedtls_ripemd160_starts(input_ctx)
 ```
 
 **Реализация C:** [ripemd160.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fripemd160.c&lang=ru#line-51)
@@ -25837,7 +25837,7 @@ int mbedtls_ripemd160_update ( mbedtls_ripemd160_context * ctx , const unsigned 
 **Форма вызова [`mbedtls_ripemd160_update`](../crypto.lm2#L17931):**
 
 ```lm2
-crypto\mbedtls\mbedtls_ripemd160_update(input_ctx input_input input_ilen)
+crypto.mbedtls\mbedtls_ripemd160_update(input_ctx input_input input_ilen)
 ```
 
 **Реализация C:** [ripemd160.c:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fripemd160.c&lang=ru#line-266)
@@ -25870,7 +25870,7 @@ error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 **Форма вызова [`mbedtls_rsa_check_privkey`](../crypto.lm2#L21455):**
 
 ```lm2
-crypto\mbedtls\mbedtls_rsa_check_privkey(input_ctx)
+crypto.mbedtls\mbedtls_rsa_check_privkey(input_ctx)
 ```
 
 <details>
@@ -25919,7 +25919,7 @@ error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 **Форма вызова [`mbedtls_rsa_check_pub_priv`](../crypto.lm2#L21506):**
 
 ```lm2
-crypto\mbedtls\mbedtls_rsa_check_pub_priv(input_pub input_prv)
+crypto.mbedtls\mbedtls_rsa_check_pub_priv(input_pub input_prv)
 ```
 
 <details>
@@ -25961,7 +25961,7 @@ error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 **Форма вызова [`mbedtls_rsa_check_pubkey`](../crypto.lm2#L21462):**
 
 ```lm2
-crypto\mbedtls\mbedtls_rsa_check_pubkey(input_ctx)
+crypto.mbedtls\mbedtls_rsa_check_pubkey(input_ctx)
 ```
 
 <details>
@@ -26003,7 +26003,7 @@ int mbedtls_rsa_complete ( mbedtls_rsa_context * ctx )
 **Форма вызова [`mbedtls_rsa_complete`](../crypto.lm2#L22456):**
 
 ```lm2
-crypto\mbedtls\mbedtls_rsa_complete(input_ctx)
+crypto.mbedtls\mbedtls_rsa_complete(input_ctx)
 ```
 
 <details>
@@ -26055,7 +26055,7 @@ int mbedtls_rsa_copy ( mbedtls_rsa_context * dst , const mbedtls_rsa_context * s
 **Форма вызова [`mbedtls_rsa_copy`](../crypto.lm2#L18141):**
 
 ```lm2
-crypto\mbedtls\mbedtls_rsa_copy(input_dst input_src)
+crypto.mbedtls\mbedtls_rsa_copy(input_dst input_src)
 ```
 
 <details>
@@ -26101,7 +26101,7 @@ int mbedtls_rsa_export ( const mbedtls_rsa_context * ctx , mbedtls_mpi * N , mbe
 **Форма вызова [`mbedtls_rsa_export`](../crypto.lm2#L13026):**
 
 ```lm2
-crypto\mbedtls\mbedtls_rsa_export(input_ctx input_N input_P input_Q input_D input_E)
+crypto.mbedtls\mbedtls_rsa_export(input_ctx input_N input_P input_Q input_D input_E)
 ```
 
 <details>
@@ -26152,7 +26152,7 @@ int mbedtls_rsa_export_crt ( const mbedtls_rsa_context * ctx , mbedtls_mpi * DP 
 **Форма вызова [`mbedtls_rsa_export_crt`](../crypto.lm2#L13042):**
 
 ```lm2
-crypto\mbedtls\mbedtls_rsa_export_crt(input_ctx input_DP input_DQ input_QP)
+crypto.mbedtls\mbedtls_rsa_export_crt(input_ctx input_DP input_DQ input_QP)
 ```
 
 <details>
@@ -26205,7 +26205,7 @@ int mbedtls_rsa_export_raw ( const mbedtls_rsa_context * ctx , unsigned char * N
 **Форма вызова [`mbedtls_rsa_export_raw`](../crypto.lm2#L13079):**
 
 ```lm2
-crypto\mbedtls\mbedtls_rsa_export_raw(input_ctx input_N input_N_len input_P input_P_len input_Q input_Q_len input_D input_D_len input_E input_E_len)
+crypto.mbedtls\mbedtls_rsa_export_raw(input_ctx input_N input_N_len input_P input_P_len input_Q input_Q_len input_D input_D_len input_E input_E_len)
 ```
 
 <details>
@@ -26251,7 +26251,7 @@ void mbedtls_rsa_free ( mbedtls_rsa_context * ctx )
 **Форма вызова [`mbedtls_rsa_free`](../crypto.lm2#L22466):**
 
 ```lm2
-crypto\mbedtls\mbedtls_rsa_free(input_ctx)
+crypto.mbedtls\mbedtls_rsa_free(input_ctx)
 ```
 
 <details>
@@ -26295,7 +26295,7 @@ error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 **Форма вызова [`mbedtls_rsa_gen_key`](../crypto.lm2#L18429):**
 
 ```lm2
-crypto\mbedtls\mbedtls_rsa_gen_key(input_ctx input_f_rng input_p_rng input_nbits input_exponent)
+crypto.mbedtls\mbedtls_rsa_gen_key(input_ctx input_f_rng input_p_rng input_nbits input_exponent)
 ```
 
 <details>
@@ -26334,7 +26334,7 @@ size_t mbedtls_rsa_get_bitlen ( const mbedtls_rsa_context * ctx )
 **Форма вызова [`mbedtls_rsa_get_bitlen`](../crypto.lm2#L21487):**
 
 ```lm2
-crypto\mbedtls\mbedtls_rsa_get_bitlen(input_ctx)
+crypto.mbedtls\mbedtls_rsa_get_bitlen(input_ctx)
 ```
 
 <details>
@@ -26373,7 +26373,7 @@ size_t mbedtls_rsa_get_len ( const mbedtls_rsa_context * ctx )
 **Форма вызова [`mbedtls_rsa_get_len`](../crypto.lm2#L21494):**
 
 ```lm2
-crypto\mbedtls\mbedtls_rsa_get_len(input_ctx)
+crypto.mbedtls\mbedtls_rsa_get_len(input_ctx)
 ```
 
 <a id="worked-capi_9276a00f80261aff"></a>
@@ -26382,7 +26382,7 @@ crypto\mbedtls\mbedtls_rsa_get_len(input_ctx)
 Сверим ответ `mbedtls_rsa_get_len` с контрольным значением `expected` того же типа.
 
 ```lm2
-observed :size_t crypto\mbedtls\mbedtls_rsa_get_len(ctx)
+observed :size_t crypto.mbedtls\mbedtls_rsa_get_len(ctx)
 matches :int (observed = expected)
 ```
 
@@ -26424,7 +26424,7 @@ int mbedtls_rsa_get_md_alg ( const mbedtls_rsa_context * ctx )
 **Форма вызова [`mbedtls_rsa_get_md_alg`](../crypto.lm2#L21469):**
 
 ```lm2
-crypto\mbedtls\mbedtls_rsa_get_md_alg(input_ctx)
+crypto.mbedtls\mbedtls_rsa_get_md_alg(input_ctx)
 ```
 
 <details>
@@ -26463,7 +26463,7 @@ int mbedtls_rsa_get_padding_mode ( const mbedtls_rsa_context * ctx )
 **Форма вызова [`mbedtls_rsa_get_padding_mode`](../crypto.lm2#L21476):**
 
 ```lm2
-crypto\mbedtls\mbedtls_rsa_get_padding_mode(input_ctx)
+crypto.mbedtls\mbedtls_rsa_get_padding_mode(input_ctx)
 ```
 
 <details>
@@ -26508,7 +26508,7 @@ int mbedtls_rsa_import ( mbedtls_rsa_context * ctx , const mbedtls_mpi * N , con
 **Форма вызова [`mbedtls_rsa_import`](../crypto.lm2#L18127):**
 
 ```lm2
-crypto\mbedtls\mbedtls_rsa_import(input_ctx input_N input_P input_Q input_D input_E)
+crypto.mbedtls\mbedtls_rsa_import(input_ctx input_N input_P input_Q input_D input_E)
 ```
 
 <details>
@@ -26564,7 +26564,7 @@ int mbedtls_rsa_import_raw ( mbedtls_rsa_context * ctx , unsigned char const * N
 **Форма вызова [`mbedtls_rsa_import_raw`](../crypto.lm2#L18007):**
 
 ```lm2
-crypto\mbedtls\mbedtls_rsa_import_raw(input_ctx input_N input_N_len input_P input_P_len input_Q input_Q_len input_D input_D_len input_E input_E_len)
+crypto.mbedtls\mbedtls_rsa_import_raw(input_ctx input_N input_N_len input_P input_P_len input_Q input_Q_len input_D input_D_len input_E input_E_len)
 ```
 
 <details>
@@ -26607,7 +26607,7 @@ void mbedtls_rsa_init ( mbedtls_rsa_context * ctx )
 **Форма вызова [`mbedtls_rsa_init`](../crypto.lm2#L22472):**
 
 ```lm2
-crypto\mbedtls\mbedtls_rsa_init(input_ctx)
+crypto.mbedtls\mbedtls_rsa_init(input_ctx)
 ```
 
 <details>
@@ -26656,7 +26656,7 @@ error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 **Форма вызова [`mbedtls_rsa_pkcs1_decrypt`](../crypto.lm2#L18353):**
 
 ```lm2
-crypto\mbedtls\mbedtls_rsa_pkcs1_decrypt(input_ctx input_f_rng input_p_rng input_olen input_input input_output input_output_max_len)
+crypto.mbedtls\mbedtls_rsa_pkcs1_decrypt(input_ctx input_f_rng input_p_rng input_olen input_input input_output input_output_max_len)
 ```
 
 <details>
@@ -26708,7 +26708,7 @@ error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 **Форма вызова [`mbedtls_rsa_pkcs1_encrypt`](../crypto.lm2#L18393):**
 
 ```lm2
-crypto\mbedtls\mbedtls_rsa_pkcs1_encrypt(input_ctx input_f_rng input_p_rng input_ilen input_input input_output)
+crypto.mbedtls\mbedtls_rsa_pkcs1_encrypt(input_ctx input_f_rng input_p_rng input_ilen input_input input_output)
 ```
 
 <details>
@@ -26756,7 +26756,7 @@ error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 **Форма вызова [`mbedtls_rsa_pkcs1_sign`](../crypto.lm2#L18253):**
 
 ```lm2
-crypto\mbedtls\mbedtls_rsa_pkcs1_sign(input_ctx input_f_rng input_p_rng input_md_alg input_hashlen input_hash input_sig)
+crypto.mbedtls\mbedtls_rsa_pkcs1_sign(input_ctx input_f_rng input_p_rng input_md_alg input_hashlen input_hash input_sig)
 ```
 
 <details>
@@ -26806,7 +26806,7 @@ error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 **Форма вызова [`mbedtls_rsa_pkcs1_verify`](../crypto.lm2#L18079):**
 
 ```lm2
-crypto\mbedtls\mbedtls_rsa_pkcs1_verify(input_ctx input_md_alg input_hashlen input_hash input_sig)
+crypto.mbedtls\mbedtls_rsa_pkcs1_verify(input_ctx input_md_alg input_hashlen input_hash input_sig)
 ```
 
 <details>
@@ -26856,7 +26856,7 @@ error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 **Форма вызова [`mbedtls_rsa_private`](../crypto.lm2#L18223):**
 
 ```lm2
-crypto\mbedtls\mbedtls_rsa_private(input_ctx input_f_rng input_p_rng input_input input_output)
+crypto.mbedtls\mbedtls_rsa_private(input_ctx input_f_rng input_p_rng input_input input_output)
 ```
 
 <details>
@@ -26903,7 +26903,7 @@ error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 **Форма вызова [`mbedtls_rsa_public`](../crypto.lm2#L17975):**
 
 ```lm2
-crypto\mbedtls\mbedtls_rsa_public(input_ctx input_input input_output)
+crypto.mbedtls\mbedtls_rsa_public(input_ctx input_input input_output)
 ```
 
 <details>
@@ -26955,7 +26955,7 @@ error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 **Форма вызова [`mbedtls_rsa_rsaes_oaep_decrypt`](../crypto.lm2#L18172):**
 
 ```lm2
-crypto\mbedtls\mbedtls_rsa_rsaes_oaep_decrypt(input_ctx input_f_rng input_p_rng input_label input_label_len input_olen input_input input_output input_output_max_len)
+crypto.mbedtls\mbedtls_rsa_rsaes_oaep_decrypt(input_ctx input_f_rng input_p_rng input_label input_label_len input_olen input_input input_output input_output_max_len)
 ```
 
 <details>
@@ -27005,7 +27005,7 @@ error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 **Форма вызова [`mbedtls_rsa_rsaes_oaep_encrypt`](../crypto.lm2#L18201):**
 
 ```lm2
-crypto\mbedtls\mbedtls_rsa_rsaes_oaep_encrypt(input_ctx input_f_rng input_p_rng input_label input_label_len input_ilen input_input input_output)
+crypto.mbedtls\mbedtls_rsa_rsaes_oaep_encrypt(input_ctx input_f_rng input_p_rng input_label input_label_len input_ilen input_input input_output)
 ```
 
 <details>
@@ -27051,7 +27051,7 @@ error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 **Форма вызова [`mbedtls_rsa_rsaes_pkcs1_v15_decrypt`](../crypto.lm2#L18369):**
 
 ```lm2
-crypto\mbedtls\mbedtls_rsa_rsaes_pkcs1_v15_decrypt(input_ctx input_f_rng input_p_rng input_olen input_input input_output input_output_max_len)
+crypto.mbedtls\mbedtls_rsa_rsaes_pkcs1_v15_decrypt(input_ctx input_f_rng input_p_rng input_olen input_input input_output input_output_max_len)
 ```
 
 <details>
@@ -27101,7 +27101,7 @@ error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 **Форма вызова [`mbedtls_rsa_rsaes_pkcs1_v15_encrypt`](../crypto.lm2#L18408):**
 
 ```lm2
-crypto\mbedtls\mbedtls_rsa_rsaes_pkcs1_v15_encrypt(input_ctx input_f_rng input_p_rng input_ilen input_input input_output)
+crypto.mbedtls\mbedtls_rsa_rsaes_pkcs1_v15_encrypt(input_ctx input_f_rng input_p_rng input_ilen input_input input_output)
 ```
 
 **Реализация C:** [rsa.c:1888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-1888)
@@ -27140,7 +27140,7 @@ error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 **Форма вызова [`mbedtls_rsa_rsassa_pkcs1_v15_sign`](../crypto.lm2#L18273):**
 
 ```lm2
-crypto\mbedtls\mbedtls_rsa_rsassa_pkcs1_v15_sign(input_ctx input_f_rng input_p_rng input_md_alg input_hashlen input_hash input_sig)
+crypto.mbedtls\mbedtls_rsa_rsassa_pkcs1_v15_sign(input_ctx input_f_rng input_p_rng input_md_alg input_hashlen input_hash input_sig)
 ```
 
 **Реализация C:** [rsa.c:2482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-2482)
@@ -27177,7 +27177,7 @@ error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 **Форма вызова [`mbedtls_rsa_rsassa_pkcs1_v15_verify`](../crypto.lm2#L18094):**
 
 ```lm2
-crypto\mbedtls\mbedtls_rsa_rsassa_pkcs1_v15_verify(input_ctx input_md_alg input_hashlen input_hash input_sig)
+crypto.mbedtls\mbedtls_rsa_rsassa_pkcs1_v15_verify(input_ctx input_md_alg input_hashlen input_hash input_sig)
 ```
 
 <details>
@@ -27223,7 +27223,7 @@ error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 **Форма вызова [`mbedtls_rsa_rsassa_pss_sign`](../crypto.lm2#L18292):**
 
 ```lm2
-crypto\mbedtls\mbedtls_rsa_rsassa_pss_sign(input_ctx input_f_rng input_p_rng input_md_alg input_hashlen input_hash input_sig)
+crypto.mbedtls\mbedtls_rsa_rsassa_pss_sign(input_ctx input_f_rng input_p_rng input_md_alg input_hashlen input_hash input_sig)
 ```
 
 <details>
@@ -27273,7 +27273,7 @@ error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 **Форма вызова [`mbedtls_rsa_rsassa_pss_sign_ext`](../crypto.lm2#L18326):**
 
 ```lm2
-crypto\mbedtls\mbedtls_rsa_rsassa_pss_sign_ext(input_ctx input_f_rng input_p_rng input_md_alg input_hashlen input_hash input_saltlen input_sig)
+crypto.mbedtls\mbedtls_rsa_rsassa_pss_sign_ext(input_ctx input_f_rng input_p_rng input_md_alg input_hashlen input_hash input_saltlen input_sig)
 ```
 
 <details>
@@ -27321,7 +27321,7 @@ error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 **Форма вызова [`mbedtls_rsa_rsassa_pss_verify`](../crypto.lm2#L18109):**
 
 ```lm2
-crypto\mbedtls\mbedtls_rsa_rsassa_pss_verify(input_ctx input_md_alg input_hashlen input_hash input_sig)
+crypto.mbedtls\mbedtls_rsa_rsassa_pss_verify(input_ctx input_md_alg input_hashlen input_hash input_sig)
 ```
 
 <details>
@@ -27369,7 +27369,7 @@ error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 **Форма вызова [`mbedtls_rsa_rsassa_pss_verify_ext`](../crypto.lm2#L18056):**
 
 ```lm2
-crypto\mbedtls\mbedtls_rsa_rsassa_pss_verify_ext(input_ctx input_md_alg input_hashlen input_hash input_mgf1_hash_id input_expected_salt_len input_sig)
+crypto.mbedtls\mbedtls_rsa_rsassa_pss_verify_ext(input_ctx input_md_alg input_hashlen input_hash input_mgf1_hash_id input_expected_salt_len input_sig)
 ```
 
 <details>
@@ -27413,7 +27413,7 @@ int mbedtls_rsa_self_test ( int verbose )
 **Форма вызова [`mbedtls_rsa_self_test`](../crypto.lm2#L10190):**
 
 ```lm2
-crypto\mbedtls\mbedtls_rsa_self_test(input_verbose)
+crypto.mbedtls\mbedtls_rsa_self_test(input_verbose)
 ```
 
 <details>
@@ -27455,7 +27455,7 @@ int mbedtls_rsa_set_padding ( mbedtls_rsa_context * ctx , int padding , mbedtls_
 **Форма вызова [`mbedtls_rsa_set_padding`](../crypto.lm2#L18025):**
 
 ```lm2
-crypto\mbedtls\mbedtls_rsa_set_padding(input_ctx input_padding input_hash_id)
+crypto.mbedtls\mbedtls_rsa_set_padding(input_ctx input_padding input_hash_id)
 ```
 
 <details>
@@ -27507,7 +27507,7 @@ static void mbedtls_set_key_owner_id ( psa_key_attributes_t * attributes , mbedt
 **Форма вызова [`mbedtls_set_key_owner_id`](../crypto.lm2#L19173):**
 
 ```lm2
-crypto\mbedtls\mbedtls_set_key_owner_id(input_attributes input_owner)
+crypto.mbedtls\mbedtls_set_key_owner_id(input_attributes input_owner)
 ```
 
 <details>
@@ -27519,7 +27519,7 @@ crypto\mbedtls\mbedtls_set_key_owner_id(input_attributes input_owner)
 
 </details>
 
-**Реализация в заголовке:** [crypto_struct.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-357) · [Адаптер LMX: crypto.lm2:19166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19166)
+**Реализация в заголовке:** [crypto_struct.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-357) · [LMX adapter: crypto.lm2:19166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19166)
 
 Источник: [crypto.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-152) · [LMX adapter: crypto.lm2:19166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19166) · [crypto.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-166) · [LMX adapter: crypto.lm2:19166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19166)
 
@@ -27551,7 +27551,7 @@ int mbedtls_sha1 ( const unsigned char * input , size_t ilen , unsigned char out
 **Форма вызова [`mbedtls_sha1`](../crypto.lm2#L10703):**
 
 ```lm2
-crypto\mbedtls\mbedtls_sha1(input_input input_ilen input_output)
+crypto.mbedtls\mbedtls_sha1(input_input input_ilen input_output)
 ```
 
 <details>
@@ -27595,7 +27595,7 @@ void mbedtls_sha1_clone ( mbedtls_sha1_context * dst , const mbedtls_sha1_contex
 **Форма вызова [`mbedtls_sha1_clone`](../crypto.lm2#L18473):**
 
 ```lm2
-crypto\mbedtls\mbedtls_sha1_clone(input_dst input_src)
+crypto.mbedtls\mbedtls_sha1_clone(input_dst input_src)
 ```
 
 <details>
@@ -27636,7 +27636,7 @@ int mbedtls_sha1_finish ( mbedtls_sha1_context * ctx , unsigned char output [ 20
 **Форма вызова [`mbedtls_sha1_finish`](../crypto.lm2#L18488):**
 
 ```lm2
-crypto\mbedtls\mbedtls_sha1_finish(input_ctx input_output)
+crypto.mbedtls\mbedtls_sha1_finish(input_ctx input_output)
 ```
 
 <details>
@@ -27675,7 +27675,7 @@ void mbedtls_sha1_free ( mbedtls_sha1_context * ctx )
 **Форма вызова [`mbedtls_sha1_free`](../crypto.lm2#L22494):**
 
 ```lm2
-crypto\mbedtls\mbedtls_sha1_free(input_ctx)
+crypto.mbedtls\mbedtls_sha1_free(input_ctx)
 ```
 
 <details>
@@ -27712,7 +27712,7 @@ void mbedtls_sha1_init ( mbedtls_sha1_context * ctx )
 **Форма вызова [`mbedtls_sha1_init`](../crypto.lm2#L22500):**
 
 ```lm2
-crypto\mbedtls\mbedtls_sha1_init(input_ctx)
+crypto.mbedtls\mbedtls_sha1_init(input_ctx)
 ```
 
 <details>
@@ -27756,7 +27756,7 @@ int mbedtls_sha1_self_test ( int verbose )
 **Форма вызова [`mbedtls_sha1_self_test`](../crypto.lm2#L10197):**
 
 ```lm2
-crypto\mbedtls\mbedtls_sha1_self_test(input_verbose)
+crypto.mbedtls\mbedtls_sha1_self_test(input_verbose)
 ```
 
 <a id="worked-capi_bbefdb203fce0d67"></a>
@@ -27767,7 +27767,7 @@ crypto\mbedtls\mbedtls_sha1_self_test(input_verbose)
 ```lm2
 int:
     verbose := 0
-    status := crypto\mbedtls\mbedtls_sha1_self_test(verbose)
+    status := crypto.mbedtls\mbedtls_sha1_self_test(verbose)
     passed := status = 0
 ```
 
@@ -27812,7 +27812,7 @@ int mbedtls_sha1_starts ( mbedtls_sha1_context * ctx )
 **Форма вызова [`mbedtls_sha1_starts`](../crypto.lm2#L22484):**
 
 ```lm2
-crypto\mbedtls\mbedtls_sha1_starts(input_ctx)
+crypto.mbedtls\mbedtls_sha1_starts(input_ctx)
 ```
 
 <details>
@@ -27856,7 +27856,7 @@ int mbedtls_sha1_update ( mbedtls_sha1_context * ctx , const unsigned char * inp
 **Форма вызова [`mbedtls_sha1_update`](../crypto.lm2#L18461):**
 
 ```lm2
-crypto\mbedtls\mbedtls_sha1_update(input_ctx input_input input_ilen)
+crypto.mbedtls\mbedtls_sha1_update(input_ctx input_input input_ilen)
 ```
 
 <details>
@@ -27898,7 +27898,7 @@ int mbedtls_sha224_self_test ( int verbose )
 **Форма вызова [`mbedtls_sha224_self_test`](../crypto.lm2#L10204):**
 
 ```lm2
-crypto\mbedtls\mbedtls_sha224_self_test(input_verbose)
+crypto.mbedtls\mbedtls_sha224_self_test(input_verbose)
 ```
 
 **Реализация C:** [sha256.c:975](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha256.c&lang=ru#line-975)
@@ -27954,7 +27954,7 @@ dump_buf("  + Hash: ", hash, sizeof(hash));
 **Форма вызова [`mbedtls_sha256`](../crypto.lm2#L10642):**
 
 ```lm2
-crypto\mbedtls\mbedtls_sha256(input_input input_ilen input_output input_is224)
+crypto.mbedtls\mbedtls_sha256(input_input input_ilen input_output input_is224)
 ```
 
 <details>
@@ -27996,7 +27996,7 @@ void mbedtls_sha256_clone ( mbedtls_sha256_context * dst , const mbedtls_sha256_
 **Форма вызова [`mbedtls_sha256_clone`](../crypto.lm2#L18548):**
 
 ```lm2
-crypto\mbedtls\mbedtls_sha256_clone(input_dst input_src)
+crypto.mbedtls\mbedtls_sha256_clone(input_dst input_src)
 ```
 
 **Реализация C:** [sha256.c:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha256.c&lang=ru#line-242)
@@ -28030,7 +28030,7 @@ int mbedtls_sha256_finish ( mbedtls_sha256_context * ctx , unsigned char * outpu
 **Форма вызова [`mbedtls_sha256_finish`](../crypto.lm2#L18564):**
 
 ```lm2
-crypto\mbedtls\mbedtls_sha256_finish(input_ctx input_output)
+crypto.mbedtls\mbedtls_sha256_finish(input_ctx input_output)
 ```
 
 <details>
@@ -28067,7 +28067,7 @@ void mbedtls_sha256_free ( mbedtls_sha256_context * ctx )
 **Форма вызова [`mbedtls_sha256_free`](../crypto.lm2#L22511):**
 
 ```lm2
-crypto\mbedtls\mbedtls_sha256_free(input_ctx)
+crypto.mbedtls\mbedtls_sha256_free(input_ctx)
 ```
 
 **Реализация C:** [sha256.c:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha256.c&lang=ru#line-233)
@@ -28097,7 +28097,7 @@ void mbedtls_sha256_init ( mbedtls_sha256_context * ctx )
 **Форма вызова [`mbedtls_sha256_init`](../crypto.lm2#L22517):**
 
 ```lm2
-crypto\mbedtls\mbedtls_sha256_init(input_ctx)
+crypto.mbedtls\mbedtls_sha256_init(input_ctx)
 ```
 
 **Реализация C:** [sha256.c:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha256.c&lang=ru#line-228)
@@ -28130,7 +28130,7 @@ int mbedtls_sha256_self_test ( int verbose )
 **Форма вызова [`mbedtls_sha256_self_test`](../crypto.lm2#L10211):**
 
 ```lm2
-crypto\mbedtls\mbedtls_sha256_self_test(input_verbose)
+crypto.mbedtls\mbedtls_sha256_self_test(input_verbose)
 ```
 
 **Реализация C:** [sha256.c:968](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha256.c&lang=ru#line-968)
@@ -28164,7 +28164,7 @@ int mbedtls_sha256_starts ( mbedtls_sha256_context * ctx , int is224 )
 **Форма вызова [`mbedtls_sha256_starts`](../crypto.lm2#L18536):**
 
 ```lm2
-crypto\mbedtls\mbedtls_sha256_starts(input_ctx input_is224)
+crypto.mbedtls\mbedtls_sha256_starts(input_ctx input_is224)
 ```
 
 <details>
@@ -28208,7 +28208,7 @@ int mbedtls_sha256_update ( mbedtls_sha256_context * ctx , const unsigned char *
 **Форма вызова [`mbedtls_sha256_update`](../crypto.lm2#L18522):**
 
 ```lm2
-crypto\mbedtls\mbedtls_sha256_update(input_ctx input_input input_ilen)
+crypto.mbedtls\mbedtls_sha256_update(input_ctx input_input input_ilen)
 ```
 
 <details>
@@ -28252,7 +28252,7 @@ int mbedtls_sha3 ( mbedtls_sha3_id id , const uint8_t * input , size_t ilen , ui
 **Форма вызова [`mbedtls_sha3`](../crypto.lm2#L11078):**
 
 ```lm2
-crypto\mbedtls\mbedtls_sha3(input_id input_input input_ilen input_output input_olen)
+crypto.mbedtls\mbedtls_sha3(input_id input_input input_ilen input_output input_olen)
 ```
 
 <details>
@@ -28296,7 +28296,7 @@ int mbedtls_sha384_self_test ( int verbose )
 **Форма вызова [`mbedtls_sha384_self_test`](../crypto.lm2#L10218):**
 
 ```lm2
-crypto\mbedtls\mbedtls_sha384_self_test(input_verbose)
+crypto.mbedtls\mbedtls_sha384_self_test(input_verbose)
 ```
 
 **Реализация C:** [sha512.c:1105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha512.c&lang=ru#line-1105)
@@ -28327,7 +28327,7 @@ void mbedtls_sha3_clone ( mbedtls_sha3_context * dst , const mbedtls_sha3_contex
 **Форма вызова [`mbedtls_sha3_clone`](../crypto.lm2#L18606):**
 
 ```lm2
-crypto\mbedtls\mbedtls_sha3_clone(input_dst input_src)
+crypto.mbedtls\mbedtls_sha3_clone(input_dst input_src)
 ```
 
 **Реализация C:** [sha3.c:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha3.c&lang=ru#line-261)
@@ -28362,7 +28362,7 @@ int mbedtls_sha3_finish ( mbedtls_sha3_context * ctx , uint8_t * output , size_t
 **Форма вызова [`mbedtls_sha3_finish`](../crypto.lm2#L18623):**
 
 ```lm2
-crypto\mbedtls\mbedtls_sha3_finish(input_ctx input_output input_olen)
+crypto.mbedtls\mbedtls_sha3_finish(input_ctx input_output input_olen)
 ```
 
 **Реализация C:** [sha3.c:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha3.c&lang=ru#line-342)
@@ -28392,7 +28392,7 @@ void mbedtls_sha3_free ( mbedtls_sha3_context * ctx )
 **Форма вызова [`mbedtls_sha3_free`](../crypto.lm2#L22528):**
 
 ```lm2
-crypto\mbedtls\mbedtls_sha3_free(input_ctx)
+crypto.mbedtls\mbedtls_sha3_free(input_ctx)
 ```
 
 **Реализация C:** [sha3.c:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha3.c&lang=ru#line-252)
@@ -28422,7 +28422,7 @@ void mbedtls_sha3_init ( mbedtls_sha3_context * ctx )
 **Форма вызова [`mbedtls_sha3_init`](../crypto.lm2#L22534):**
 
 ```lm2
-crypto\mbedtls\mbedtls_sha3_init(input_ctx)
+crypto.mbedtls\mbedtls_sha3_init(input_ctx)
 ```
 
 **Реализация C:** [sha3.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha3.c&lang=ru#line-247)
@@ -28454,7 +28454,7 @@ int mbedtls_sha3_self_test ( int verbose )
 **Форма вызова [`mbedtls_sha3_self_test`](../crypto.lm2#L10225):**
 
 ```lm2
-crypto\mbedtls\mbedtls_sha3_self_test(input_verbose)
+crypto.mbedtls\mbedtls_sha3_self_test(input_verbose)
 ```
 
 **Реализация C:** [sha3.c:665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha3.c&lang=ru#line-665)
@@ -28488,7 +28488,7 @@ int mbedtls_sha3_starts ( mbedtls_sha3_context * ctx , mbedtls_sha3_id id )
 **Форма вызова [`mbedtls_sha3_starts`](../crypto.lm2#L18594):**
 
 ```lm2
-crypto\mbedtls\mbedtls_sha3_starts(input_ctx input_id)
+crypto.mbedtls\mbedtls_sha3_starts(input_ctx input_id)
 ```
 
 <details>
@@ -28530,7 +28530,7 @@ int mbedtls_sha3_update ( mbedtls_sha3_context * ctx , const uint8_t * input , s
 **Форма вызова [`mbedtls_sha3_update`](../crypto.lm2#L18580):**
 
 ```lm2
-crypto\mbedtls\mbedtls_sha3_update(input_ctx input_input input_ilen)
+crypto.mbedtls\mbedtls_sha3_update(input_ctx input_input input_ilen)
 ```
 
 <details>
@@ -28573,7 +28573,7 @@ int mbedtls_sha512 ( const unsigned char * input , size_t ilen , unsigned char *
 **Форма вызова [`mbedtls_sha512`](../crypto.lm2#L10661):**
 
 ```lm2
-crypto\mbedtls\mbedtls_sha512(input_input input_ilen input_output input_is384)
+crypto.mbedtls\mbedtls_sha512(input_input input_ilen input_output input_is384)
 ```
 
 <details>
@@ -28622,7 +28622,7 @@ void mbedtls_sha512_clone ( mbedtls_sha512_context * dst , const mbedtls_sha512_
 **Форма вызова [`mbedtls_sha512_clone`](../crypto.lm2#L18683):**
 
 ```lm2
-crypto\mbedtls\mbedtls_sha512_clone(input_dst input_src)
+crypto.mbedtls\mbedtls_sha512_clone(input_dst input_src)
 ```
 
 **Реализация C:** [sha512.c:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha512.c&lang=ru#line-238)
@@ -28656,7 +28656,7 @@ int mbedtls_sha512_finish ( mbedtls_sha512_context * ctx , unsigned char * outpu
 **Форма вызова [`mbedtls_sha512_finish`](../crypto.lm2#L18699):**
 
 ```lm2
-crypto\mbedtls\mbedtls_sha512_finish(input_ctx input_output)
+crypto.mbedtls\mbedtls_sha512_finish(input_ctx input_output)
 ```
 
 <details>
@@ -28693,7 +28693,7 @@ void mbedtls_sha512_free ( mbedtls_sha512_context * ctx )
 **Форма вызова [`mbedtls_sha512_free`](../crypto.lm2#L22545):**
 
 ```lm2
-crypto\mbedtls\mbedtls_sha512_free(input_ctx)
+crypto.mbedtls\mbedtls_sha512_free(input_ctx)
 ```
 
 **Реализация C:** [sha512.c:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha512.c&lang=ru#line-229)
@@ -28723,7 +28723,7 @@ void mbedtls_sha512_init ( mbedtls_sha512_context * ctx )
 **Форма вызова [`mbedtls_sha512_init`](../crypto.lm2#L22551):**
 
 ```lm2
-crypto\mbedtls\mbedtls_sha512_init(input_ctx)
+crypto.mbedtls\mbedtls_sha512_init(input_ctx)
 ```
 
 **Реализация C:** [sha512.c:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha512.c&lang=ru#line-224)
@@ -28756,7 +28756,7 @@ int mbedtls_sha512_self_test ( int verbose )
 **Форма вызова [`mbedtls_sha512_self_test`](../crypto.lm2#L10232):**
 
 ```lm2
-crypto\mbedtls\mbedtls_sha512_self_test(input_verbose)
+crypto.mbedtls\mbedtls_sha512_self_test(input_verbose)
 ```
 
 **Реализация C:** [sha512.c:1098](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha512.c&lang=ru#line-1098)
@@ -28790,7 +28790,7 @@ int mbedtls_sha512_starts ( mbedtls_sha512_context * ctx , int is384 )
 **Форма вызова [`mbedtls_sha512_starts`](../crypto.lm2#L18671):**
 
 ```lm2
-crypto\mbedtls\mbedtls_sha512_starts(input_ctx input_is384)
+crypto.mbedtls\mbedtls_sha512_starts(input_ctx input_is384)
 ```
 
 <details>
@@ -28834,7 +28834,7 @@ int mbedtls_sha512_update ( mbedtls_sha512_context * ctx , const unsigned char *
 **Форма вызова [`mbedtls_sha512_update`](../crypto.lm2#L18657):**
 
 ```lm2
-crypto\mbedtls\mbedtls_sha512_update(input_ctx input_input input_ilen)
+crypto.mbedtls\mbedtls_sha512_update(input_ctx input_input input_ilen)
 ```
 
 <details>
@@ -28871,7 +28871,7 @@ void mbedtls_ssl_cache_free ( mbedtls_ssl_cache_context * cache )
 **Форма вызова [`mbedtls_ssl_cache_free`](../net.lm2#L33808):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_cache_free(input_cache)
+net.tls\mbedtls\mbedtls_ssl_cache_free(input_cache)
 ```
 
 <a id="worked-capi_795ffe3e44f5d086"></a>
@@ -28881,7 +28881,7 @@ net\tls\mbedtls\mbedtls_ssl_cache_free(input_cache)
 
 ```lm2
 if: releasePending
-    net\tls\mbedtls\mbedtls_ssl_cache_free(cache)
+    net.tls\mbedtls\mbedtls_ssl_cache_free(cache)
     releasePending := 0
 ```
 
@@ -28920,7 +28920,7 @@ int mbedtls_ssl_cache_get ( void * data , unsigned char const * session_id , siz
 **Форма вызова [`mbedtls_ssl_cache_get`](../net.lm2#L31931):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_cache_get(input_data input_session_id input_session_id_len input_session)
+net.tls\mbedtls\mbedtls_ssl_cache_get(input_data input_session_id input_session_id_len input_session)
 ```
 
 **Реализация C:** [ssl_cache.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cache.c&lang=ru#line-74)
@@ -28952,7 +28952,7 @@ static inline int mbedtls_ssl_cache_get_timeout ( mbedtls_ssl_cache_context * ca
 **Форма вызова [`mbedtls_ssl_cache_get_timeout`](../net.lm2#L33799):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_cache_get_timeout(input_cache)
+net.tls\mbedtls\mbedtls_ssl_cache_get_timeout(input_cache)
 ```
 
 <details>
@@ -28962,7 +28962,7 @@ timeout 0 указывает на отсутствие timeout.
 
 </details>
 
-**Реализация в заголовке:** [ssl_cache.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=ru#line-161) · [Адаптер LMX: net.lm2:33792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33792)
+**Реализация в заголовке:** [ssl_cache.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=ru#line-161) · [LMX adapter: net.lm2:33792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33792)
 
 Источник: [ssl_cache.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=ru#line-152) · [LMX adapter: net.lm2:33792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33792) · [ssl_cache.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=ru#line-161) · [LMX adapter: net.lm2:33792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33792)
 
@@ -28989,7 +28989,7 @@ void mbedtls_ssl_cache_init ( mbedtls_ssl_cache_context * cache )
 **Форма вызова [`mbedtls_ssl_cache_init`](../net.lm2#L33814):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_cache_init(input_cache)
+net.tls\mbedtls\mbedtls_ssl_cache_init(input_cache)
 ```
 
 <details>
@@ -29031,7 +29031,7 @@ int mbedtls_ssl_cache_remove ( void * data , unsigned char const * session_id , 
 **Форма вызова [`mbedtls_ssl_cache_remove`](../net.lm2#L31893):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_cache_remove(input_data input_session_id input_session_id_len)
+net.tls\mbedtls\mbedtls_ssl_cache_remove(input_data input_session_id input_session_id_len)
 ```
 
 <a id="worked-capi_162ac2f2b9b4b41d"></a>
@@ -29041,7 +29041,7 @@ net\tls\mbedtls\mbedtls_ssl_cache_remove(input_data input_session_id input_sessi
 
 ```lm2
 int:
-    status := net\tls\mbedtls\mbedtls_ssl_cache_remove(data session_id session_id_len)
+    status := net.tls\mbedtls\mbedtls_ssl_cache_remove(data session_id session_id_len)
     succeeded := status = 0
 ```
 
@@ -29080,7 +29080,7 @@ int mbedtls_ssl_cache_set ( void * data , unsigned char const * session_id , siz
 **Форма вызова [`mbedtls_ssl_cache_set`](../net.lm2#L31911):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_cache_set(input_data input_session_id input_session_id_len input_session)
+net.tls\mbedtls\mbedtls_ssl_cache_set(input_data input_session_id input_session_id_len input_session)
 ```
 
 **Реализация C:** [ssl_cache.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cache.c&lang=ru#line-246)
@@ -29111,7 +29111,7 @@ void mbedtls_ssl_cache_set_max_entries ( mbedtls_ssl_cache_context * cache , int
 **Форма вызова [`mbedtls_ssl_cache_set_max_entries`](../net.lm2#L32000):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_cache_set_max_entries(input_cache input_max)
+net.tls\mbedtls\mbedtls_ssl_cache_set_max_entries(input_cache input_max)
 ```
 
 **Реализация C:** [ssl_cache.c:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cache.c&lang=ru#line-381)
@@ -29142,7 +29142,7 @@ void mbedtls_ssl_cache_set_timeout ( mbedtls_ssl_cache_context * cache , int tim
 **Форма вызова [`mbedtls_ssl_cache_set_timeout`](../net.lm2#L32011):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_cache_set_timeout(input_cache input_timeout)
+net.tls\mbedtls\mbedtls_ssl_cache_set_timeout(input_cache input_timeout)
 ```
 
 <details>
@@ -29181,7 +29181,7 @@ int mbedtls_ssl_check_pending ( const mbedtls_ssl_context * ssl )
 **Форма вызова [`mbedtls_ssl_check_pending`](../net.lm2#L33663):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_check_pending(input_ssl)
+net.tls\mbedtls\mbedtls_ssl_check_pending(input_ssl)
 ```
 
 <a id="worked-capi_8fa7b1f1b08677fa"></a>
@@ -29191,7 +29191,7 @@ net\tls\mbedtls\mbedtls_ssl_check_pending(input_ssl)
 
 ```lm2
 int:
-    observed := net\tls\mbedtls\mbedtls_ssl_check_pending(ssl)
+    observed := net.tls\mbedtls\mbedtls_ssl_check_pending(ssl)
     matches := observed = expected
 ```
 
@@ -29251,7 +29251,7 @@ MBEDTLS_ERR_SSL_UNEXPECTED_RECORD, если проверка завершила�
 **Форма вызова [`mbedtls_ssl_check_record`](../net.lm2#L32878):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_check_record(input_ssl input_buf input_buflen)
+net.tls\mbedtls\mbedtls_ssl_check_record(input_ssl input_buf input_buflen)
 ```
 
 <details>
@@ -29294,7 +29294,7 @@ const mbedtls_ssl_ciphersuite_t * mbedtls_ssl_ciphersuite_from_id ( int ciphersu
 **Форма вызова [`mbedtls_ssl_ciphersuite_from_id`](../net.lm2#L31840):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_ciphersuite_from_id(input_ciphersuite_id)
+net.tls\mbedtls\mbedtls_ssl_ciphersuite_from_id(input_ciphersuite_id)
 ```
 
 **Реализация C:** [ssl_ciphersuites.c:1862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ciphersuites.c&lang=ru#line-1862)
@@ -29324,7 +29324,7 @@ const mbedtls_ssl_ciphersuite_t * mbedtls_ssl_ciphersuite_from_string ( const ch
 **Форма вызова [`mbedtls_ssl_ciphersuite_from_string`](../net.lm2#L31818):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_ciphersuite_from_string(input_ciphersuite_name)
+net.tls\mbedtls\mbedtls_ssl_ciphersuite_from_string(input_ciphersuite_name)
 ```
 
 **Реализация C:** [ssl_ciphersuites.c:1842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ciphersuites.c&lang=ru#line-1842)
@@ -29354,7 +29354,7 @@ size_t mbedtls_ssl_ciphersuite_get_cipher_key_bitlen ( const mbedtls_ssl_ciphers
 **Форма вызова [`mbedtls_ssl_ciphersuite_get_cipher_key_bitlen`](../net.lm2#L33602):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen(input_info)
+net.tls\mbedtls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen(input_info)
 ```
 
 <a id="worked-capi_c2247abdfd7ddbcf"></a>
@@ -29363,7 +29363,7 @@ net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen(input_info)
 Сверим ответ `mbedtls_ssl_ciphersuite_get_cipher_key_bitlen` с контрольным значением `expected` того же типа.
 
 ```lm2
-observed :size_t net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen(info)
+observed :size_t net.tls\mbedtls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen(info)
 matches :int (observed = expected)
 ```
 
@@ -29396,10 +29396,10 @@ static inline int mbedtls_ssl_ciphersuite_get_id ( const mbedtls_ssl_ciphersuite
 **Форма вызова [`mbedtls_ssl_ciphersuite_get_id`](../net.lm2#L33592):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_id(input_info)
+net.tls\mbedtls\mbedtls_ssl_ciphersuite_get_id(input_info)
 ```
 
-**Реализация в заголовке:** [ssl_ciphersuites.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ciphersuites.h&lang=ru#line-471) · [Адаптер LMX: net.lm2:33586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33586)
+**Реализация в заголовке:** [ssl_ciphersuites.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ciphersuites.h&lang=ru#line-471) · [LMX adapter: net.lm2:33586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33586)
 
 Источник: [ssl_ciphersuites.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ciphersuites.h&lang=ru#line-471) · [LMX adapter: net.lm2:33586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33586)
 
@@ -29426,10 +29426,10 @@ static inline const char * mbedtls_ssl_ciphersuite_get_name ( const mbedtls_ssl_
 **Форма вызова [`mbedtls_ssl_ciphersuite_get_name`](../net.lm2#L33582):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_name(input_info)
+net.tls\mbedtls\mbedtls_ssl_ciphersuite_get_name(input_info)
 ```
 
-**Реализация в заголовке:** [ssl_ciphersuites.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ciphersuites.h&lang=ru#line-466) · [Адаптер LMX: net.lm2:33576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33576)
+**Реализация в заголовке:** [ssl_ciphersuites.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ciphersuites.h&lang=ru#line-466) · [LMX adapter: net.lm2:33576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33576)
 
 Источник: [ssl_ciphersuites.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ciphersuites.h&lang=ru#line-466) · [LMX adapter: net.lm2:33576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33576)
 
@@ -29458,7 +29458,7 @@ int mbedtls_ssl_close_notify ( mbedtls_ssl_context * ssl )
 **Форма вызова [`mbedtls_ssl_close_notify`](../net.lm2#L33877):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_close_notify(input_ssl)
+net.tls\mbedtls\mbedtls_ssl_close_notify(input_ssl)
 ```
 
 <details>
@@ -29498,7 +29498,7 @@ int mbedtls_ssl_conf_alpn_protocols ( mbedtls_ssl_config * conf , const char * *
 **Форма вызова [`mbedtls_ssl_conf_alpn_protocols`](../net.lm2#L32072):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_alpn_protocols(input_conf input_protos)
+net.tls\mbedtls\mbedtls_ssl_conf_alpn_protocols(input_conf input_protos)
 ```
 
 **Реализация C:** [ssl_tls.c:2895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2895)
@@ -29533,7 +29533,7 @@ void mbedtls_ssl_conf_async_private_cb ( mbedtls_ssl_config * conf , mbedtls_ssl
 **Форма вызова [`mbedtls_ssl_conf_async_private_cb`](../net.lm2#L32653):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_async_private_cb(input_conf input_f_async_sign input_f_async_decrypt input_f_async_resume input_f_async_cancel input_config_data)
+net.tls\mbedtls\mbedtls_ssl_conf_async_private_cb(input_conf input_f_async_sign input_f_async_decrypt input_f_async_resume input_f_async_cancel input_config_data)
 ```
 
 <details>
@@ -29571,7 +29571,7 @@ void mbedtls_ssl_conf_authmode ( mbedtls_ssl_config * conf , int authmode )
 **Форма вызова [`mbedtls_ssl_conf_authmode`](../net.lm2#L32225):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_authmode(input_conf input_authmode)
+net.tls\mbedtls\mbedtls_ssl_conf_authmode(input_conf input_authmode)
 ```
 
 <details>
@@ -29611,7 +29611,7 @@ void mbedtls_ssl_conf_ca_cb ( mbedtls_ssl_config * conf , mbedtls_x509_crt_ca_cb
 **Форма вызова [`mbedtls_ssl_conf_ca_cb`](../net.lm2#L32512):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_ca_cb(input_conf input_f_ca_cb input_p_ca_cb)
+net.tls\mbedtls\mbedtls_ssl_conf_ca_cb(input_conf input_f_ca_cb input_p_ca_cb)
 ```
 
 <details>
@@ -29668,7 +29668,7 @@ void mbedtls_ssl_conf_ca_chain ( mbedtls_ssl_config * conf , mbedtls_x509_crt * 
 **Форма вызова [`mbedtls_ssl_conf_ca_chain`](../net.lm2#L32715):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_ca_chain(input_conf input_ca_chain input_ca_crl)
+net.tls\mbedtls\mbedtls_ssl_conf_ca_chain(input_conf input_ca_chain input_ca_crl)
 ```
 
 <details>
@@ -29706,7 +29706,7 @@ static inline void mbedtls_ssl_conf_cert_cb ( mbedtls_ssl_config * conf , mbedtl
 **Форма вызова [`mbedtls_ssl_conf_cert_cb`](../net.lm2#L32455):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_cert_cb(input_conf input_f_cert_cb)
+net.tls\mbedtls\mbedtls_ssl_conf_cert_cb(input_conf input_f_cert_cb)
 ```
 
 <details>
@@ -29716,7 +29716,7 @@ net\tls\mbedtls\mbedtls_ssl_conf_cert_cb(input_conf input_f_cert_cb)
 
 </details>
 
-**Реализация в заголовке:** [ssl.h:2680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2680) · [Адаптер LMX: net.lm2:32447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-32447)
+**Реализация в заголовке:** [ssl.h:2680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2680) · [LMX adapter: net.lm2:32447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-32447)
 
 Источник: [ssl.h:2670](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2670) · [LMX adapter: net.lm2:32447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-32447) · [ssl.h:2680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2680) · [LMX adapter: net.lm2:32447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-32447)
 
@@ -29744,7 +29744,7 @@ void mbedtls_ssl_conf_cert_profile ( mbedtls_ssl_config * conf , const mbedtls_x
 **Форма вызова [`mbedtls_ssl_conf_cert_profile`](../net.lm2#L32597):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_cert_profile(input_conf input_profile)
+net.tls\mbedtls\mbedtls_ssl_conf_cert_profile(input_conf input_profile)
 ```
 
 <details>
@@ -29782,7 +29782,7 @@ void mbedtls_ssl_conf_cert_req_ca_list ( mbedtls_ssl_config * conf , char cert_r
 **Форма вызова [`mbedtls_ssl_conf_cert_req_ca_list`](../net.lm2#L32023):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_cert_req_ca_list(input_conf input_cert_req_ca_list)
+net.tls\mbedtls\mbedtls_ssl_conf_cert_req_ca_list(input_conf input_cert_req_ca_list)
 ```
 
 **Реализация C:** [ssl_tls.c:3011](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3011)
@@ -29817,7 +29817,7 @@ int mbedtls_ssl_conf_cid ( mbedtls_ssl_config * conf , size_t len , int ignore_o
 **Форма вызова [`mbedtls_ssl_conf_cid`](../net.lm2#L32736):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_cid(input_conf input_len input_ignore_other_cids)
+net.tls\mbedtls\mbedtls_ssl_conf_cid(input_conf input_len input_ignore_other_cids)
 ```
 
 <details>
@@ -29859,7 +29859,7 @@ void mbedtls_ssl_conf_ciphersuites ( mbedtls_ssl_config * conf , const int * cip
 **Форма вызова [`mbedtls_ssl_conf_ciphersuites`](../net.lm2#L32105):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_ciphersuites(input_conf input_ciphersuites)
+net.tls\mbedtls\mbedtls_ssl_conf_ciphersuites(input_conf input_ciphersuites)
 ```
 
 <details>
@@ -29913,7 +29913,7 @@ void MBEDTLS_DEPRECATED mbedtls_ssl_conf_curves ( mbedtls_ssl_config * conf , co
 **Форма вызова [`mbedtls_ssl_conf_curves`](../net.lm2#L32554):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_curves(input_conf input_curves)
+net.tls\mbedtls\mbedtls_ssl_conf_curves(input_conf input_curves)
 ```
 
 <details>
@@ -29974,7 +29974,7 @@ void mbedtls_ssl_conf_dbg ( mbedtls_ssl_config * conf , void ( * f_dbg ) ( void 
 **Форма вызова [`mbedtls_ssl_conf_dbg`](../net.lm2#L32398):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_dbg(input_conf input_f_dbg input_p_dbg)
+net.tls\mbedtls\mbedtls_ssl_conf_dbg(input_conf input_f_dbg input_p_dbg)
 ```
 
 <details>
@@ -30018,7 +30018,7 @@ int mbedtls_ssl_conf_dh_param_bin ( mbedtls_ssl_config * conf , const unsigned c
 **Форма вызова [`mbedtls_ssl_conf_dh_param_bin`](../net.lm2#L32150):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_dh_param_bin(input_conf input_dhm_P input_P_len input_dhm_G input_G_len)
+net.tls\mbedtls\mbedtls_ssl_conf_dh_param_bin(input_conf input_dhm_P input_P_len input_dhm_G input_G_len)
 ```
 
 **Реализация C:** [ssl_tls.c:2682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2682)
@@ -30051,7 +30051,7 @@ int mbedtls_ssl_conf_dh_param_ctx ( mbedtls_ssl_config * conf , mbedtls_dhm_cont
 **Форма вызова [`mbedtls_ssl_conf_dh_param_ctx`](../net.lm2#L32611):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_dh_param_ctx(input_conf input_dhm_ctx)
+net.tls\mbedtls\mbedtls_ssl_conf_dh_param_ctx(input_conf input_dhm_ctx)
 ```
 
 **Реализация C:** [ssl_tls.c:2701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2701)
@@ -30082,7 +30082,7 @@ void mbedtls_ssl_conf_dhm_min_bitlen ( mbedtls_ssl_config * conf , unsigned int 
 **Форма вызова [`mbedtls_ssl_conf_dhm_min_bitlen`](../net.lm2#L32766):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_dhm_min_bitlen(input_conf input_bitlen)
+net.tls\mbedtls\mbedtls_ssl_conf_dhm_min_bitlen(input_conf input_bitlen)
 ```
 
 <details>
@@ -30120,7 +30120,7 @@ static inline void mbedtls_ssl_conf_dn_hints ( mbedtls_ssl_config * conf , const
 **Форма вызова [`mbedtls_ssl_conf_dn_hints`](../net.lm2#L32585):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_dn_hints(input_conf input_crt)
+net.tls\mbedtls\mbedtls_ssl_conf_dn_hints(input_conf input_crt)
 ```
 
 <details>
@@ -30130,7 +30130,7 @@ net\tls\mbedtls\mbedtls_ssl_conf_dn_hints(input_conf input_crt)
 
 </details>
 
-**Реализация в заголовке:** [ssl.h:3633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-3633) · [Адаптер LMX: net.lm2:32577](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-32577)
+**Реализация в заголовке:** [ssl.h:3633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-3633) · [LMX adapter: net.lm2:32577](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-32577)
 
 Источник: [ssl.h:3621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-3621) · [LMX adapter: net.lm2:32577](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-32577) · [ssl.h:3633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-3633) · [LMX adapter: net.lm2:32577](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-32577)
 
@@ -30158,7 +30158,7 @@ void mbedtls_ssl_conf_dtls_anti_replay ( mbedtls_ssl_config * conf , char mode )
 **Форма вызова [`mbedtls_ssl_conf_dtls_anti_replay`](../net.lm2#L32056):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_dtls_anti_replay(input_conf input_mode)
+net.tls\mbedtls\mbedtls_ssl_conf_dtls_anti_replay(input_conf input_mode)
 ```
 
 <details>
@@ -30197,7 +30197,7 @@ void mbedtls_ssl_conf_dtls_badmac_limit ( mbedtls_ssl_config * conf , unsigned l
 **Форма вызова [`mbedtls_ssl_conf_dtls_badmac_limit`](../net.lm2#L32778):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_dtls_badmac_limit(input_conf input_limit)
+net.tls\mbedtls\mbedtls_ssl_conf_dtls_badmac_limit(input_conf input_limit)
 ```
 
 <details>
@@ -30241,7 +30241,7 @@ void mbedtls_ssl_conf_dtls_cookies ( mbedtls_ssl_config * conf , mbedtls_ssl_coo
 **Форма вызова [`mbedtls_ssl_conf_dtls_cookies`](../net.lm2#L32669):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_dtls_cookies(input_conf input_f_cookie_write input_f_cookie_check input_p_cookie)
+net.tls\mbedtls\mbedtls_ssl_conf_dtls_cookies(input_conf input_f_cookie_write input_f_cookie_check input_p_cookie)
 ```
 
 <details>
@@ -30291,7 +30291,7 @@ int mbedtls_ssl_conf_dtls_srtp_protection_profiles ( mbedtls_ssl_config * conf ,
 **Форма вызова [`mbedtls_ssl_conf_dtls_srtp_protection_profiles`](../net.lm2#L32572):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_dtls_srtp_protection_profiles(input_conf input_profiles)
+net.tls\mbedtls\mbedtls_ssl_conf_dtls_srtp_protection_profiles(input_conf input_profiles)
 ```
 
 **Реализация C:** [ssl_tls.c:2952](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2952)
@@ -30322,7 +30322,7 @@ void mbedtls_ssl_conf_early_data ( mbedtls_ssl_config * conf , int early_data_en
 **Форма вызова [`mbedtls_ssl_conf_early_data`](../net.lm2#L32245):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_early_data(input_conf input_early_data_enabled)
+net.tls\mbedtls\mbedtls_ssl_conf_early_data(input_conf input_early_data_enabled)
 ```
 
 **Реализация C:** [ssl_tls.c:1814](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1814)
@@ -30353,7 +30353,7 @@ void mbedtls_ssl_conf_encrypt_then_mac ( mbedtls_ssl_config * conf , char etm )
 **Форма вызова [`mbedtls_ssl_conf_encrypt_then_mac`](../net.lm2#L32045):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_encrypt_then_mac(input_conf input_etm)
+net.tls\mbedtls\mbedtls_ssl_conf_encrypt_then_mac(input_conf input_etm)
 ```
 
 <details>
@@ -30391,7 +30391,7 @@ void mbedtls_ssl_conf_endpoint ( mbedtls_ssl_config * conf , int endpoint )
 **Форма вызова [`mbedtls_ssl_conf_endpoint`](../net.lm2#L32256):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_endpoint(input_conf input_endpoint)
+net.tls\mbedtls\mbedtls_ssl_conf_endpoint(input_conf input_endpoint)
 ```
 
 <details>
@@ -30429,7 +30429,7 @@ void mbedtls_ssl_conf_extended_master_secret ( mbedtls_ssl_config * conf , char 
 **Форма вызова [`mbedtls_ssl_conf_extended_master_secret`](../net.lm2#L32034):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_extended_master_secret(input_conf input_ems)
+net.tls\mbedtls\mbedtls_ssl_conf_extended_master_secret(input_conf input_ems)
 ```
 
 <details>
@@ -30468,7 +30468,7 @@ void * mbedtls_ssl_conf_get_async_config_data ( const mbedtls_ssl_config * conf 
 **Форма вызова [`mbedtls_ssl_conf_get_async_config_data`](../net.lm2#L33625):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_get_async_config_data(input_conf)
+net.tls\mbedtls\mbedtls_ssl_conf_get_async_config_data(input_conf)
 ```
 
 **Реализация C:** [ssl_tls.c:3136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3136)
@@ -30500,10 +30500,10 @@ static inline int mbedtls_ssl_conf_get_endpoint ( const mbedtls_ssl_config * con
 **Форма вызова [`mbedtls_ssl_conf_get_endpoint`](../net.lm2#L33614):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_get_endpoint(input_conf)
+net.tls\mbedtls\mbedtls_ssl_conf_get_endpoint(input_conf)
 ```
 
-**Реализация в заголовке:** [ssl.h:2124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2124) · [Адаптер LMX: net.lm2:33607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33607)
+**Реализация в заголовке:** [ssl.h:2124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2124) · [LMX adapter: net.lm2:33607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33607)
 
 Источник: [ssl.h:2116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2116) · [LMX adapter: net.lm2:33607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33607) · [ssl.h:2124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2124) · [LMX adapter: net.lm2:33607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33607)
 
@@ -30532,7 +30532,7 @@ static inline uintptr_t mbedtls_ssl_conf_get_user_data_n ( mbedtls_ssl_config * 
 **Форма вызова [`mbedtls_ssl_conf_get_user_data_n`](../net.lm2#L33837):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_get_user_data_n(input_conf)
+net.tls\mbedtls\mbedtls_ssl_conf_get_user_data_n(input_conf)
 ```
 
 <details>
@@ -30542,7 +30542,7 @@ net\tls\mbedtls\mbedtls_ssl_conf_get_user_data_n(input_conf)
 
 </details>
 
-**Реализация в заголовке:** [ssl.h:2906](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2906) · [Адаптер LMX: net.lm2:33830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33830)
+**Реализация в заголовке:** [ssl.h:2906](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2906) · [LMX adapter: net.lm2:33830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33830)
 
 Источник: [ssl.h:2896](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2896) · [LMX adapter: net.lm2:33830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33830) · [ssl.h:2906](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2906) · [LMX adapter: net.lm2:33830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33830)
 
@@ -30571,7 +30571,7 @@ static inline void * mbedtls_ssl_conf_get_user_data_p ( mbedtls_ssl_config * con
 **Форма вызова [`mbedtls_ssl_conf_get_user_data_p`](../net.lm2#L33826):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_get_user_data_p(input_conf)
+net.tls\mbedtls\mbedtls_ssl_conf_get_user_data_p(input_conf)
 ```
 
 <details>
@@ -30581,7 +30581,7 @@ net\tls\mbedtls\mbedtls_ssl_conf_get_user_data_p(input_conf)
 
 </details>
 
-**Реализация в заголовке:** [ssl.h:2890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2890) · [Адаптер LMX: net.lm2:33819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33819)
+**Реализация в заголовке:** [ssl.h:2890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2890) · [LMX adapter: net.lm2:33819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33819)
 
 Источник: [ssl.h:2880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2880) · [LMX adapter: net.lm2:33819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33819) · [ssl.h:2890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2890) · [LMX adapter: net.lm2:33819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33819)
 
@@ -30609,7 +30609,7 @@ void mbedtls_ssl_conf_groups ( mbedtls_ssl_config * conf , const uint16_t * grou
 **Форма вызова [`mbedtls_ssl_conf_groups`](../net.lm2#L32183):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_groups(input_conf input_groups)
+net.tls\mbedtls\mbedtls_ssl_conf_groups(input_conf input_groups)
 ```
 
 <details>
@@ -30666,7 +30666,7 @@ void mbedtls_ssl_conf_handshake_timeout ( mbedtls_ssl_config * conf , uint32_t m
 **Форма вызова [`mbedtls_ssl_conf_handshake_timeout`](../net.lm2#L32826):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_handshake_timeout(input_conf input_min input_max)
+net.tls\mbedtls\mbedtls_ssl_conf_handshake_timeout(input_conf input_min input_max)
 ```
 
 <details>
@@ -30712,7 +30712,7 @@ void mbedtls_ssl_conf_legacy_renegotiation ( mbedtls_ssl_config * conf , int all
 **Форма вызова [`mbedtls_ssl_conf_legacy_renegotiation`](../net.lm2#L32210):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_legacy_renegotiation(input_conf input_allow_legacy)
+net.tls\mbedtls\mbedtls_ssl_conf_legacy_renegotiation(input_conf input_allow_legacy)
 ```
 
 <details>
@@ -30757,7 +30757,7 @@ void mbedtls_ssl_conf_max_early_data_size ( mbedtls_ssl_config * conf , uint32_t
 **Форма вызова [`mbedtls_ssl_conf_max_early_data_size`](../net.lm2#L32802):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_max_early_data_size(input_conf input_max_early_data_size)
+net.tls\mbedtls\mbedtls_ssl_conf_max_early_data_size(input_conf input_max_early_data_size)
 ```
 
 <details>
@@ -30804,7 +30804,7 @@ int mbedtls_ssl_conf_max_frag_len ( mbedtls_ssl_config * conf , unsigned char mf
 **Форма вызова [`mbedtls_ssl_conf_max_frag_len`](../net.lm2#L32754):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_max_frag_len(input_conf input_mfl_code)
+net.tls\mbedtls\mbedtls_ssl_conf_max_frag_len(input_conf input_mfl_code)
 ```
 
 <a id="worked-capi_045f75a2976a6e08"></a>
@@ -30814,7 +30814,7 @@ net\tls\mbedtls\mbedtls_ssl_conf_max_frag_len(input_conf input_mfl_code)
 
 ```lm2
 int:
-    status := net\tls\mbedtls\mbedtls_ssl_conf_max_frag_len(conf mfl_code)
+    status := net.tls\mbedtls\mbedtls_ssl_conf_max_frag_len(conf mfl_code)
     succeeded := status = 0
 ```
 
@@ -30868,7 +30868,7 @@ static inline void mbedtls_ssl_conf_max_tls_version ( mbedtls_ssl_config * conf 
 **Форма вызова [`mbedtls_ssl_conf_max_tls_version`](../net.lm2#L32468):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_max_tls_version(input_conf input_tls_version)
+net.tls\mbedtls\mbedtls_ssl_conf_max_tls_version(input_conf input_tls_version)
 ```
 
 <details>
@@ -30878,7 +30878,7 @@ net\tls\mbedtls\mbedtls_ssl_conf_max_tls_version(input_conf input_tls_version)
 
 </details>
 
-**Реализация в заголовке:** [ssl.h:4460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-4460) · [Адаптер LMX: net.lm2:32460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-32460)
+**Реализация в заголовке:** [ssl.h:4460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-4460) · [LMX adapter: net.lm2:32460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-32460)
 
 Источник: [ssl.h:4448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-4448) · [LMX adapter: net.lm2:32460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-32460) · [ssl.h:4460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-4460) · [LMX adapter: net.lm2:32460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-32460)
 
@@ -30909,7 +30909,7 @@ void MBEDTLS_DEPRECATED mbedtls_ssl_conf_max_version ( mbedtls_ssl_config * conf
 **Форма вызова [`mbedtls_ssl_conf_max_version`](../net.lm2#L32359):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_max_version(input_conf input_major input_minor)
+net.tls\mbedtls\mbedtls_ssl_conf_max_version(input_conf input_major input_minor)
 ```
 
 <details>
@@ -30953,7 +30953,7 @@ static inline void mbedtls_ssl_conf_min_tls_version ( mbedtls_ssl_config * conf 
 **Форма вызова [`mbedtls_ssl_conf_min_tls_version`](../net.lm2#L32476):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_min_tls_version(input_conf input_tls_version)
+net.tls\mbedtls\mbedtls_ssl_conf_min_tls_version(input_conf input_tls_version)
 ```
 
 <details>
@@ -30963,7 +30963,7 @@ net\tls\mbedtls\mbedtls_ssl_conf_min_tls_version(input_conf input_tls_version)
 
 </details>
 
-**Реализация в заголовке:** [ssl.h:4517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-4517) · [Адаптер LMX: net.lm2:32460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-32460)
+**Реализация в заголовке:** [ssl.h:4517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-4517) · [LMX adapter: net.lm2:32460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-32460)
 
 Источник: [ssl.h:4505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-4505) · [LMX adapter: net.lm2:32460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-32460) · [ssl.h:4517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-4517) · [LMX adapter: net.lm2:32460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-32460)
 
@@ -30994,7 +30994,7 @@ void MBEDTLS_DEPRECATED mbedtls_ssl_conf_min_version ( mbedtls_ssl_config * conf
 **Форма вызова [`mbedtls_ssl_conf_min_version`](../net.lm2#L32368):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_min_version(input_conf input_major input_minor)
+net.tls\mbedtls\mbedtls_ssl_conf_min_version(input_conf input_major input_minor)
 ```
 
 <details>
@@ -31048,7 +31048,7 @@ void mbedtls_ssl_conf_new_session_tickets ( mbedtls_ssl_config * conf , uint16_t
 **Форма вызова [`mbedtls_ssl_conf_new_session_tickets`](../net.lm2#L32790):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_new_session_tickets(input_conf input_num_tickets)
+net.tls\mbedtls\mbedtls_ssl_conf_new_session_tickets(input_conf input_num_tickets)
 ```
 
 <details>
@@ -31093,7 +31093,7 @@ int mbedtls_ssl_conf_own_cert ( mbedtls_ssl_config * conf , mbedtls_x509_crt * o
 **Форма вызова [`mbedtls_ssl_conf_own_cert`](../net.lm2#L32701):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_own_cert(input_conf input_own_cert input_pk_key)
+net.tls\mbedtls\mbedtls_ssl_conf_own_cert(input_conf input_own_cert input_pk_key)
 ```
 
 <details>
@@ -31138,7 +31138,7 @@ void mbedtls_ssl_conf_preference_order ( mbedtls_ssl_config * conf , int order )
 **Форма вызова [`mbedtls_ssl_conf_preference_order`](../net.lm2#L32281):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_preference_order(input_conf input_order)
+net.tls\mbedtls\mbedtls_ssl_conf_preference_order(input_conf input_order)
 ```
 
 **Реализация C:** [ssl_tls12_server.c:4306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls12_server.c&lang=ru#line-4306)
@@ -31176,7 +31176,7 @@ int mbedtls_ssl_conf_psk ( mbedtls_ssl_config * conf , const unsigned char * psk
 **Форма вызова [`mbedtls_ssl_conf_psk`](../net.lm2#L32170):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_psk(input_conf input_psk input_psk_len input_psk_identity input_psk_identity_len)
+net.tls\mbedtls\mbedtls_ssl_conf_psk(input_conf input_psk input_psk_len input_psk_identity input_psk_identity_len)
 ```
 
 <details>
@@ -31222,7 +31222,7 @@ void mbedtls_ssl_conf_psk_cb ( mbedtls_ssl_config * conf , int ( * f_psk ) ( voi
 **Форма вызова [`mbedtls_ssl_conf_psk_cb`](../net.lm2#L32413):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_psk_cb(input_conf input_f_psk input_p_psk)
+net.tls\mbedtls\mbedtls_ssl_conf_psk_cb(input_conf input_f_psk input_p_psk)
 ```
 
 <details>
@@ -31281,7 +31281,7 @@ int mbedtls_ssl_conf_psk_opaque ( mbedtls_ssl_config * conf , mbedtls_svc_key_id
 **Форма вызова [`mbedtls_ssl_conf_psk_opaque`](../net.lm2#L32498):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_psk_opaque(input_conf input_psk input_psk_identity input_psk_identity_len)
+net.tls\mbedtls\mbedtls_ssl_conf_psk_opaque(input_conf input_psk input_psk_identity input_psk_identity_len)
 ```
 
 <a id="worked-capi_86cda8e0f50add2e"></a>
@@ -31291,7 +31291,7 @@ net\tls\mbedtls\mbedtls_ssl_conf_psk_opaque(input_conf input_psk input_psk_ident
 
 ```lm2
 int:
-    status := net\tls\mbedtls\mbedtls_ssl_conf_psk_opaque(conf psk psk_identity psk_identity_len)
+    status := net.tls\mbedtls\mbedtls_ssl_conf_psk_opaque(conf psk psk_identity psk_identity_len)
     succeeded := status = 0
 ```
 
@@ -31339,7 +31339,7 @@ void mbedtls_ssl_conf_read_timeout ( mbedtls_ssl_config * conf , uint32_t timeou
 **Форма вызова [`mbedtls_ssl_conf_read_timeout`](../net.lm2#L32813):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_read_timeout(input_conf input_timeout)
+net.tls\mbedtls\mbedtls_ssl_conf_read_timeout(input_conf input_timeout)
 ```
 
 <details>
@@ -31381,7 +31381,7 @@ void mbedtls_ssl_conf_renegotiation ( mbedtls_ssl_config * conf , int renegotiat
 **Форма вызова [`mbedtls_ssl_conf_renegotiation`](../net.lm2#L32294):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_renegotiation(input_conf input_renegotiation)
+net.tls\mbedtls\mbedtls_ssl_conf_renegotiation(input_conf input_renegotiation)
 ```
 
 <details>
@@ -31421,7 +31421,7 @@ void mbedtls_ssl_conf_renegotiation_enforced ( mbedtls_ssl_config * conf , int m
 **Форма вызова [`mbedtls_ssl_conf_renegotiation_enforced`](../net.lm2#L32268):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_renegotiation_enforced(input_conf input_max_records)
+net.tls\mbedtls\mbedtls_ssl_conf_renegotiation_enforced(input_conf input_max_records)
 ```
 
 <details>
@@ -31470,7 +31470,7 @@ void mbedtls_ssl_conf_renegotiation_period ( mbedtls_ssl_config * conf , const u
 **Форма вызова [`mbedtls_ssl_conf_renegotiation_period`](../net.lm2#L32129):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_renegotiation_period(input_conf input_period)
+net.tls\mbedtls\mbedtls_ssl_conf_renegotiation_period(input_conf input_period)
 ```
 
 <details>
@@ -31515,7 +31515,7 @@ void mbedtls_ssl_conf_rng ( mbedtls_ssl_config * conf , mbedtls_f_rng_t * f_rng 
 **Форма вызова [`mbedtls_ssl_conf_rng`](../net.lm2#L32625):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_rng(input_conf input_f_rng input_p_rng)
+net.tls\mbedtls\mbedtls_ssl_conf_rng(input_conf input_f_rng input_p_rng)
 ```
 
 <details>
@@ -31555,7 +31555,7 @@ void mbedtls_ssl_conf_session_cache ( mbedtls_ssl_config * conf , void * p_cache
 **Форма вызова [`mbedtls_ssl_conf_session_cache`](../net.lm2#L32541):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_session_cache(input_conf input_p_cache input_f_get_cache input_f_set_cache)
+net.tls\mbedtls\mbedtls_ssl_conf_session_cache(input_conf input_p_cache input_f_get_cache input_f_set_cache)
 ```
 
 <details>
@@ -31600,7 +31600,7 @@ void mbedtls_ssl_conf_session_tickets ( mbedtls_ssl_config * conf , int use_tick
 **Форма вызова [`mbedtls_ssl_conf_session_tickets`](../net.lm2#L32344):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_session_tickets(input_conf input_use_tickets)
+net.tls\mbedtls\mbedtls_ssl_conf_session_tickets(input_conf input_use_tickets)
 ```
 
 <details>
@@ -31640,7 +31640,7 @@ void mbedtls_ssl_conf_session_tickets_cb ( mbedtls_ssl_config * conf , mbedtls_s
 **Форма вызова [`mbedtls_ssl_conf_session_tickets_cb`](../net.lm2#L32685):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_session_tickets_cb(input_conf input_f_ticket_write input_f_ticket_parse input_p_ticket)
+net.tls\mbedtls\mbedtls_ssl_conf_session_tickets_cb(input_conf input_f_ticket_write input_f_ticket_parse input_p_ticket)
 ```
 
 <details>
@@ -31680,7 +31680,7 @@ static inline void mbedtls_ssl_conf_set_user_data_n ( mbedtls_ssl_config * conf 
 **Форма вызова [`mbedtls_ssl_conf_set_user_data_n`](../net.lm2#L32838):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_set_user_data_n(input_conf input_n)
+net.tls\mbedtls\mbedtls_ssl_conf_set_user_data_n(input_conf input_n)
 ```
 
 <details>
@@ -31690,7 +31690,7 @@ net\tls\mbedtls\mbedtls_ssl_conf_set_user_data_n(input_conf input_n)
 
 </details>
 
-**Реализация в заголовке:** [ssl.h:2873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2873) · [Адаптер LMX: net.lm2:32831](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-32831)
+**Реализация в заголовке:** [ssl.h:2873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2873) · [LMX adapter: net.lm2:32831](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-32831)
 
 Источник: [ssl.h:2866](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2866) · [LMX adapter: net.lm2:32831](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-32831) · [ssl.h:2873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2873) · [LMX adapter: net.lm2:32831](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-32831)
 
@@ -31718,7 +31718,7 @@ static inline void mbedtls_ssl_conf_set_user_data_p ( mbedtls_ssl_config * conf 
 **Форма вызова [`mbedtls_ssl_conf_set_user_data_p`](../net.lm2#L32524):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_set_user_data_p(input_conf input_p)
+net.tls\mbedtls\mbedtls_ssl_conf_set_user_data_p(input_conf input_p)
 ```
 
 <details>
@@ -31730,7 +31730,7 @@ net\tls\mbedtls\mbedtls_ssl_conf_set_user_data_p(input_conf input_p)
 
 </details>
 
-**Реализация в заголовке:** [ssl.h:2859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2859) · [Адаптер LMX: net.lm2:32517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-32517)
+**Реализация в заголовке:** [ssl.h:2859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2859) · [LMX adapter: net.lm2:32517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-32517)
 
 Источник: [ssl.h:2849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2849) · [LMX adapter: net.lm2:32517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-32517) · [ssl.h:2859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2859) · [LMX adapter: net.lm2:32517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-32517)
 
@@ -31758,7 +31758,7 @@ void mbedtls_ssl_conf_sig_algs ( mbedtls_ssl_config * conf , const uint16_t * si
 **Форма вызова [`mbedtls_ssl_conf_sig_algs`](../net.lm2#L32197):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_sig_algs(input_conf input_sig_algs)
+net.tls\mbedtls\mbedtls_ssl_conf_sig_algs(input_conf input_sig_algs)
 ```
 
 <details>
@@ -31800,7 +31800,7 @@ void MBEDTLS_DEPRECATED mbedtls_ssl_conf_sig_hashes ( mbedtls_ssl_config * conf 
 **Форма вызова [`mbedtls_ssl_conf_sig_hashes`](../net.lm2#L32117):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_sig_hashes(input_conf input_hashes)
+net.tls\mbedtls\mbedtls_ssl_conf_sig_hashes(input_conf input_hashes)
 ```
 
 <details>
@@ -31851,7 +31851,7 @@ void mbedtls_ssl_conf_sni ( mbedtls_ssl_config * conf , int ( * f_sni ) ( void *
 **Форма вызова [`mbedtls_ssl_conf_sni`](../net.lm2#L32427):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_sni(input_conf input_f_sni input_p_sni)
+net.tls\mbedtls\mbedtls_ssl_conf_sni(input_conf input_f_sni input_p_sni)
 ```
 
 <details>
@@ -31891,7 +31891,7 @@ void mbedtls_ssl_conf_srtp_mki_value_supported ( mbedtls_ssl_config * conf , int
 **Форма вызова [`mbedtls_ssl_conf_srtp_mki_value_supported`](../net.lm2#L32320):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_srtp_mki_value_supported(input_conf input_support_mki_value)
+net.tls\mbedtls\mbedtls_ssl_conf_srtp_mki_value_supported(input_conf input_support_mki_value)
 ```
 
 **Реализация C:** [ssl_tls.c:2929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2929)
@@ -31922,7 +31922,7 @@ void mbedtls_ssl_conf_tls13_enable_signal_new_session_tickets ( mbedtls_ssl_conf
 **Форма вызова [`mbedtls_ssl_conf_tls13_enable_signal_new_session_tickets`](../net.lm2#L32306):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_tls13_enable_signal_new_session_tickets(input_conf input_signal_new_session_tickets)
+net.tls\mbedtls\mbedtls_ssl_conf_tls13_enable_signal_new_session_tickets(input_conf input_signal_new_session_tickets)
 ```
 
 <details>
@@ -31966,7 +31966,7 @@ void mbedtls_ssl_conf_tls13_key_exchange_modes ( mbedtls_ssl_config * conf , con
 **Форма вызова [`mbedtls_ssl_conf_tls13_key_exchange_modes`](../net.lm2#L32092):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_tls13_key_exchange_modes(input_conf input_kex_modes)
+net.tls\mbedtls\mbedtls_ssl_conf_tls13_key_exchange_modes(input_conf input_kex_modes)
 ```
 
 <details>
@@ -32010,7 +32010,7 @@ void mbedtls_ssl_conf_transport ( mbedtls_ssl_config * conf , int transport )
 **Форма вызова [`mbedtls_ssl_conf_transport`](../net.lm2#L32332):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_transport(input_conf input_transport)
+net.tls\mbedtls\mbedtls_ssl_conf_transport(input_conf input_transport)
 ```
 
 <details>
@@ -32051,7 +32051,7 @@ void mbedtls_ssl_conf_verify ( mbedtls_ssl_config * conf , int ( * f_vrfy ) ( vo
 **Форма вызова [`mbedtls_ssl_conf_verify`](../net.lm2#L32442):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_conf_verify(input_conf input_f_vrfy input_p_vrfy)
+net.tls\mbedtls\mbedtls_ssl_conf_verify(input_conf input_f_vrfy input_p_vrfy)
 ```
 
 <details>
@@ -32095,7 +32095,7 @@ int mbedtls_ssl_config_defaults ( mbedtls_ssl_config * conf , int endpoint , int
 **Форма вызова [`mbedtls_ssl_config_defaults`](../net.lm2#L32384):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_config_defaults(input_conf input_endpoint input_transport input_preset)
+net.tls\mbedtls\mbedtls_ssl_config_defaults(input_conf input_endpoint input_transport input_preset)
 ```
 
 <details>
@@ -32134,7 +32134,7 @@ void mbedtls_ssl_config_free ( mbedtls_ssl_config * conf )
 **Форма вызова [`mbedtls_ssl_config_free`](../net.lm2#L33846):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_config_free(input_conf)
+net.tls\mbedtls\mbedtls_ssl_config_free(input_conf)
 ```
 
 <details>
@@ -32171,7 +32171,7 @@ void mbedtls_ssl_config_init ( mbedtls_ssl_config * conf )
 **Форма вызова [`mbedtls_ssl_config_init`](../net.lm2#L33853):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_config_init(input_conf)
+net.tls\mbedtls\mbedtls_ssl_config_init(input_conf)
 ```
 
 <details>
@@ -32212,7 +32212,7 @@ static inline const mbedtls_ssl_config * mbedtls_ssl_context_get_config ( const 
 **Форма вызова [`mbedtls_ssl_context_get_config`](../net.lm2#L33726):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_context_get_config(input_ssl)
+net.tls\mbedtls\mbedtls_ssl_context_get_config(input_ssl)
 ```
 
 <details>
@@ -32222,7 +32222,7 @@ net\tls\mbedtls\mbedtls_ssl_context_get_config(input_ssl)
 
 </details>
 
-**Реализация в заголовке:** [ssl.h:2298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2298) · [Адаптер LMX: net.lm2:33719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33719)
+**Реализация в заголовке:** [ssl.h:2298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2298) · [LMX adapter: net.lm2:33719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33719)
 
 Источник: [ssl.h:2288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2288) · [LMX adapter: net.lm2:33719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33719) · [ssl.h:2298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2298) · [LMX adapter: net.lm2:33719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33719)
 
@@ -32256,7 +32256,7 @@ int mbedtls_ssl_context_load ( mbedtls_ssl_context * ssl , const unsigned char *
 **Форма вызова [`mbedtls_ssl_context_load`](../net.lm2#L32898):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_context_load(input_ssl input_buf input_len)
+net.tls\mbedtls\mbedtls_ssl_context_load(input_ssl input_buf input_len)
 ```
 
 <details>
@@ -32327,7 +32327,7 @@ int mbedtls_ssl_context_save ( mbedtls_ssl_context * ssl , unsigned char * buf ,
 **Форма вызова [`mbedtls_ssl_context_save`](../net.lm2#L33348):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_context_save(input_ssl input_buf input_buf_len input_olen)
+net.tls\mbedtls\mbedtls_ssl_context_save(input_ssl input_buf input_buf_len input_olen)
 ```
 
 <details>
@@ -32399,7 +32399,7 @@ void mbedtls_ssl_cookie_free ( mbedtls_ssl_cookie_ctx * ctx )
 **Форма вызова [`mbedtls_ssl_cookie_free`](../net.lm2#L33994):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_cookie_free(input_ctx)
+net.tls\mbedtls\mbedtls_ssl_cookie_free(input_ctx)
 ```
 
 **Реализация C:** [ssl_cookie.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cookie.c&lang=ru#line-85)
@@ -32429,7 +32429,7 @@ void mbedtls_ssl_cookie_init ( mbedtls_ssl_cookie_ctx * ctx )
 **Форма вызова [`mbedtls_ssl_cookie_init`](../net.lm2#L34001):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_cookie_init(input_ctx)
+net.tls\mbedtls\mbedtls_ssl_cookie_init(input_ctx)
 ```
 
 <details>
@@ -32467,7 +32467,7 @@ void mbedtls_ssl_cookie_set_timeout ( mbedtls_ssl_cookie_ctx * ctx , unsigned lo
 **Форма вызова [`mbedtls_ssl_cookie_set_timeout`](../net.lm2#L33478):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_cookie_set_timeout(input_ctx input_delay)
+net.tls\mbedtls\mbedtls_ssl_cookie_set_timeout(input_ctx input_delay)
 ```
 
 **Реализация C:** [ssl_cookie.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cookie.c&lang=ru#line-80)
@@ -32501,7 +32501,7 @@ int mbedtls_ssl_cookie_setup ( mbedtls_ssl_cookie_ctx * ctx , mbedtls_f_rng_t * 
 **Форма вызова [`mbedtls_ssl_cookie_setup`](../net.lm2#L33465):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_cookie_setup(input_ctx input_f_rng input_p_rng)
+net.tls\mbedtls\mbedtls_ssl_cookie_setup(input_ctx input_f_rng input_p_rng)
 ```
 
 **Реализация C:** [ssl_cookie.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cookie.c&lang=ru#line-104)
@@ -32537,7 +32537,7 @@ int mbedtls_ssl_dtls_srtp_set_mki_value ( mbedtls_ssl_context * ssl , unsigned c
 **Форма вызова [`mbedtls_ssl_dtls_srtp_set_mki_value`](../net.lm2#L33364):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_dtls_srtp_set_mki_value(input_ssl input_mki_value input_mki_len)
+net.tls\mbedtls\mbedtls_ssl_dtls_srtp_set_mki_value(input_ssl input_mki_value input_mki_len)
 ```
 
 <details>
@@ -32587,7 +32587,7 @@ MBEDTLS_ERR_SSL_BAD_INPUT_DATA, если рукопожатие еще не за
 **Форма вызова [`mbedtls_ssl_export_keying_material`](../net.lm2#L33392):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_export_keying_material(input_ssl input_out input_key_len input_label input_label_len input_context input_context_len input_use_context)
+net.tls\mbedtls\mbedtls_ssl_export_keying_material(input_ssl input_out input_key_len input_label input_label_len input_context input_context_len input_use_context)
 ```
 
 <details>
@@ -32625,7 +32625,7 @@ void mbedtls_ssl_free ( mbedtls_ssl_context * ssl )
 **Форма вызова [`mbedtls_ssl_free`](../net.lm2#L33977):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_free(input_ssl)
+net.tls\mbedtls\mbedtls_ssl_free(input_ssl)
 ```
 
 <a id="worked-capi_144d5377e6f3d506"></a>
@@ -32635,7 +32635,7 @@ net\tls\mbedtls\mbedtls_ssl_free(input_ssl)
 
 ```lm2
 if: releasePending
-    net\tls\mbedtls\mbedtls_ssl_free(ssl)
+    net.tls\mbedtls\mbedtls_ssl_free(ssl)
     releasePending := 0
 ```
 
@@ -32677,7 +32677,7 @@ const char * mbedtls_ssl_get_alpn_protocol ( const mbedtls_ssl_context * ssl )
 **Форма вызова [`mbedtls_ssl_get_alpn_protocol`](../net.lm2#L33638):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_get_alpn_protocol(input_ssl)
+net.tls\mbedtls\mbedtls_ssl_get_alpn_protocol(input_ssl)
 ```
 
 **Реализация C:** [ssl_tls.c:2922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2922)
@@ -32709,7 +32709,7 @@ void * mbedtls_ssl_get_async_operation_data ( const mbedtls_ssl_context * ssl )
 **Форма вызова [`mbedtls_ssl_get_async_operation_data`](../net.lm2#L33715):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_get_async_operation_data(input_ssl)
+net.tls\mbedtls\mbedtls_ssl_get_async_operation_data(input_ssl)
 ```
 
 <details>
@@ -32750,7 +32750,7 @@ size_t mbedtls_ssl_get_bytes_avail ( const mbedtls_ssl_context * ssl )
 **Форма вызова [`mbedtls_ssl_get_bytes_avail`](../net.lm2#L33751):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_get_bytes_avail(input_ssl)
+net.tls\mbedtls\mbedtls_ssl_get_bytes_avail(input_ssl)
 ```
 
 <details>
@@ -32791,7 +32791,7 @@ const char * mbedtls_ssl_get_ciphersuite ( const mbedtls_ssl_context * ssl )
 **Форма вызова [`mbedtls_ssl_get_ciphersuite`](../net.lm2#L33645):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_get_ciphersuite(input_ssl)
+net.tls\mbedtls\mbedtls_ssl_get_ciphersuite(input_ssl)
 ```
 
 **Реализация C:** [ssl_tls.c:3184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3184)
@@ -32823,7 +32823,7 @@ int mbedtls_ssl_get_ciphersuite_id ( const char * ciphersuite_name )
 **Форма вызова [`mbedtls_ssl_get_ciphersuite_id`](../net.lm2#L31809):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_get_ciphersuite_id(input_ciphersuite_name)
+net.tls\mbedtls\mbedtls_ssl_get_ciphersuite_id(input_ciphersuite_name)
 ```
 
 **Реализация C:** [ssl_ciphersuites.c:1890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ciphersuites.c&lang=ru#line-1890)
@@ -32855,7 +32855,7 @@ int mbedtls_ssl_get_ciphersuite_id_from_ssl ( const mbedtls_ssl_context * ssl )
 **Форма вызова [`mbedtls_ssl_get_ciphersuite_id_from_ssl`](../net.lm2#L33670):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_get_ciphersuite_id_from_ssl(input_ssl)
+net.tls\mbedtls\mbedtls_ssl_get_ciphersuite_id_from_ssl(input_ssl)
 ```
 
 **Реализация C:** [ssl_tls.c:3175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3175)
@@ -32887,7 +32887,7 @@ const char * mbedtls_ssl_get_ciphersuite_name ( const int ciphersuite_id )
 **Форма вызова [`mbedtls_ssl_get_ciphersuite_name`](../net.lm2#L31830):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_get_ciphersuite_name(input_ciphersuite_id)
+net.tls\mbedtls\mbedtls_ssl_get_ciphersuite_name(input_ciphersuite_id)
 ```
 
 **Реализация C:** [ssl_ciphersuites.c:1877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ciphersuites.c&lang=ru#line-1877)
@@ -32918,7 +32918,7 @@ void mbedtls_ssl_get_dtls_srtp_negotiation_result ( const mbedtls_ssl_context * 
 **Форма вызова [`mbedtls_ssl_get_dtls_srtp_negotiation_result`](../net.lm2#L31946):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_get_dtls_srtp_negotiation_result(input_ssl input_dtls_srtp_info)
+net.tls\mbedtls\mbedtls_ssl_get_dtls_srtp_negotiation_result(input_ssl input_dtls_srtp_info)
 ```
 
 <details>
@@ -32965,7 +32965,7 @@ int mbedtls_ssl_get_early_data_status ( mbedtls_ssl_context * ssl )
 **Форма вызова [`mbedtls_ssl_get_early_data_status`](../net.lm2#L33891):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_get_early_data_status(input_ssl)
+net.tls\mbedtls\mbedtls_ssl_get_early_data_status(input_ssl)
 ```
 
 **Реализация C:** [ssl_tls13_client.c:2347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls13_client.c&lang=ru#line-2347)
@@ -32997,10 +32997,10 @@ static inline const char * mbedtls_ssl_get_hostname ( mbedtls_ssl_context * ssl 
 **Форма вызова [`mbedtls_ssl_get_hostname`](../net.lm2#L33866):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_get_hostname(input_ssl)
+net.tls\mbedtls\mbedtls_ssl_get_hostname(input_ssl)
 ```
 
-**Реализация в заголовке:** [ssl.h:4142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-4142) · [Адаптер LMX: net.lm2:33858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33858)
+**Реализация в заголовке:** [ssl.h:4142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-4142) · [LMX adapter: net.lm2:33858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33858)
 
 Источник: [ssl.h:4132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-4132) · [LMX adapter: net.lm2:33858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33858) · [ssl.h:4142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-4142) · [LMX adapter: net.lm2:33858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33858)
 
@@ -33034,7 +33034,7 @@ const unsigned char * mbedtls_ssl_get_hs_sni ( mbedtls_ssl_context * ssl , size_
 **Форма вызова [`mbedtls_ssl_get_hs_sni`](../net.lm2#L33272):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_get_hs_sni(input_ssl input_name_len)
+net.tls\mbedtls\mbedtls_ssl_get_hs_sni(input_ssl input_name_len)
 ```
 
 **Реализация C:** [ssl_tls.c:1926](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1926)
@@ -33066,7 +33066,7 @@ int mbedtls_ssl_get_max_in_record_payload ( const mbedtls_ssl_context * ssl )
 **Форма вызова [`mbedtls_ssl_get_max_in_record_payload`](../net.lm2#L33677):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_get_max_in_record_payload(input_ssl)
+net.tls\mbedtls\mbedtls_ssl_get_max_in_record_payload(input_ssl)
 ```
 
 <details>
@@ -33109,7 +33109,7 @@ int mbedtls_ssl_get_max_out_record_payload ( const mbedtls_ssl_context * ssl )
 **Форма вызова [`mbedtls_ssl_get_max_out_record_payload`](../net.lm2#L33684):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_get_max_out_record_payload(input_ssl)
+net.tls\mbedtls\mbedtls_ssl_get_max_out_record_payload(input_ssl)
 ```
 
 <details>
@@ -33158,7 +33158,7 @@ int mbedtls_ssl_get_own_cid ( mbedtls_ssl_context * ssl , int * enabled , unsign
 **Форма вызова [`mbedtls_ssl_get_own_cid`](../net.lm2#L33209):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_get_own_cid(input_ssl input_enabled input_own_cid input_own_cid_len)
+net.tls\mbedtls\mbedtls_ssl_get_own_cid(input_ssl input_enabled input_own_cid input_own_cid_len)
 ```
 
 <details>
@@ -33203,7 +33203,7 @@ const mbedtls_x509_crt * mbedtls_ssl_get_peer_cert ( const mbedtls_ssl_context *
 **Форма вызова [`mbedtls_ssl_get_peer_cert`](../net.lm2#L33740):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_get_peer_cert(input_ssl)
+net.tls\mbedtls\mbedtls_ssl_get_peer_cert(input_ssl)
 ```
 
 <details>
@@ -33249,7 +33249,7 @@ int mbedtls_ssl_get_peer_cid ( mbedtls_ssl_context * ssl , int * enabled , unsig
 **Форма вызова [`mbedtls_ssl_get_peer_cid`](../net.lm2#L33186):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_get_peer_cid(input_ssl input_enabled input_peer_cid input_peer_cid_len)
+net.tls\mbedtls\mbedtls_ssl_get_peer_cid(input_ssl input_enabled input_peer_cid input_peer_cid_len)
 ```
 
 <details>
@@ -33292,7 +33292,7 @@ int mbedtls_ssl_get_record_expansion ( const mbedtls_ssl_context * ssl )
 **Форма вызова [`mbedtls_ssl_get_record_expansion`](../net.lm2#L33691):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_get_record_expansion(input_ssl)
+net.tls\mbedtls\mbedtls_ssl_get_record_expansion(input_ssl)
 ```
 
 **Реализация C:** [ssl_msg.c:5646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=ru#line-5646)
@@ -33326,7 +33326,7 @@ int mbedtls_ssl_get_session ( const mbedtls_ssl_context * ssl , mbedtls_ssl_sess
 **Форма вызова [`mbedtls_ssl_get_session`](../net.lm2#L31964):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_get_session(input_ssl input_session)
+net.tls\mbedtls\mbedtls_ssl_get_session(input_ssl input_session)
 ```
 
 <details>
@@ -33369,10 +33369,10 @@ static inline const char * mbedtls_ssl_get_srtp_profile_as_string ( mbedtls_ssl_
 **Форма вызова [`mbedtls_ssl_get_srtp_profile_as_string`](../net.lm2#L31850):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_get_srtp_profile_as_string(input_profile)
+net.tls\mbedtls\mbedtls_ssl_get_srtp_profile_as_string(input_profile)
 ```
 
-**Реализация в заголовке:** [ssl.h:4330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-4330) · [Адаптер LMX: net.lm2:31845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31845)
+**Реализация в заголовке:** [ssl.h:4330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-4330) · [LMX adapter: net.lm2:31845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31845)
 
 Источник: [ssl.h:4330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-4330) · [LMX adapter: net.lm2:31845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31845)
 
@@ -33401,7 +33401,7 @@ static inline uintptr_t mbedtls_ssl_get_user_data_n ( mbedtls_ssl_context * ssl 
 **Форма вызова [`mbedtls_ssl_get_user_data_n`](../net.lm2#L33968):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_get_user_data_n(input_ssl)
+net.tls\mbedtls\mbedtls_ssl_get_user_data_n(input_ssl)
 ```
 
 <details>
@@ -33411,7 +33411,7 @@ net\tls\mbedtls\mbedtls_ssl_get_user_data_n(input_ssl)
 
 </details>
 
-**Реализация в заголовке:** [ssl.h:2969](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2969) · [Адаптер LMX: net.lm2:33961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33961)
+**Реализация в заголовке:** [ssl.h:2969](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2969) · [LMX adapter: net.lm2:33961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33961)
 
 Источник: [ssl.h:2959](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2959) · [LMX adapter: net.lm2:33961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33961) · [ssl.h:2969](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2969) · [LMX adapter: net.lm2:33961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33961)
 
@@ -33440,7 +33440,7 @@ static inline void * mbedtls_ssl_get_user_data_p ( mbedtls_ssl_context * ssl )
 **Форма вызова [`mbedtls_ssl_get_user_data_p`](../net.lm2#L33957):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_get_user_data_p(input_ssl)
+net.tls\mbedtls\mbedtls_ssl_get_user_data_p(input_ssl)
 ```
 
 <details>
@@ -33450,7 +33450,7 @@ net\tls\mbedtls\mbedtls_ssl_get_user_data_p(input_ssl)
 
 </details>
 
-**Реализация в заголовке:** [ssl.h:2953](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2953) · [Адаптер LMX: net.lm2:33950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33950)
+**Реализация в заголовке:** [ssl.h:2953](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2953) · [LMX adapter: net.lm2:33950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33950)
 
 Источник: [ssl.h:2943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2943) · [LMX adapter: net.lm2:33950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33950) · [ssl.h:2953](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2953) · [LMX adapter: net.lm2:33950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33950)
 
@@ -33481,7 +33481,7 @@ uint32_t mbedtls_ssl_get_verify_result ( const mbedtls_ssl_context * ssl )
 **Форма вызова [`mbedtls_ssl_get_verify_result`](../net.lm2#L33764):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_get_verify_result(input_ssl)
+net.tls\mbedtls\mbedtls_ssl_get_verify_result(input_ssl)
 ```
 
 <details>
@@ -33520,7 +33520,7 @@ const char * mbedtls_ssl_get_version ( const mbedtls_ssl_context * ssl )
 **Форма вызова [`mbedtls_ssl_get_version`](../net.lm2#L33652):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_get_version(input_ssl)
+net.tls\mbedtls\mbedtls_ssl_get_version(input_ssl)
 ```
 
 <a id="worked-capi_02859286543d80c9"></a>
@@ -33529,7 +33529,7 @@ net\tls\mbedtls\mbedtls_ssl_get_version(input_ssl)
 Сохраним адрес, возвращённый `mbedtls_ssl_get_version`, и проверим его перед обращением к данным.
 
 ```lm2
-const: address :@char net\tls\mbedtls\mbedtls_ssl_get_version(ssl)
+const: address :@char net.tls\mbedtls\mbedtls_ssl_get_version(ssl)
 hasAddress :int (address != 0)
 ```
 
@@ -33564,7 +33564,7 @@ static inline mbedtls_ssl_protocol_version mbedtls_ssl_get_version_number ( cons
 **Форма вызова [`mbedtls_ssl_get_version_number`](../net.lm2#L33702):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_get_version_number(input_ssl)
+net.tls\mbedtls\mbedtls_ssl_get_version_number(input_ssl)
 ```
 
 <details>
@@ -33574,7 +33574,7 @@ net\tls\mbedtls\mbedtls_ssl_get_version_number(input_ssl)
 
 </details>
 
-**Реализация в заголовке:** [ssl.h:4913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-4913) · [Адаптер LMX: net.lm2:33695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33695)
+**Реализация в заголовке:** [ssl.h:4913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-4913) · [LMX adapter: net.lm2:33695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33695)
 
 Источник: [ssl.h:4902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-4902) · [LMX adapter: net.lm2:33695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33695) · [ssl.h:4913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-4913) · [LMX adapter: net.lm2:33695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33695)
 
@@ -33611,7 +33611,7 @@ NewSessionTicket. Дополнительную информацию об это�
 **Форма вызова [`mbedtls_ssl_handshake`](../net.lm2#L33913):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_handshake(input_ssl)
+net.tls\mbedtls\mbedtls_ssl_handshake(input_ssl)
 ```
 
 <details>
@@ -33676,7 +33676,7 @@ int mbedtls_ssl_handshake_step ( mbedtls_ssl_context * ssl )
 **Форма вызова [`mbedtls_ssl_handshake_step`](../net.lm2#L33920):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_handshake_step(input_ssl)
+net.tls\mbedtls\mbedtls_ssl_handshake_step(input_ssl)
 ```
 
 <details>
@@ -33722,7 +33722,7 @@ void mbedtls_ssl_init ( mbedtls_ssl_context * ssl )
 **Форма вызова [`mbedtls_ssl_init`](../net.lm2#L33983):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_init(input_ssl)
+net.tls\mbedtls\mbedtls_ssl_init(input_ssl)
 ```
 
 <a id="worked-capi_3b844e25a57e75b7"></a>
@@ -33732,7 +33732,7 @@ net\tls\mbedtls\mbedtls_ssl_init(input_ssl)
 
 ```lm2
 if: settingsChanged
-    net\tls\mbedtls\mbedtls_ssl_init(ssl)
+    net.tls\mbedtls\mbedtls_ssl_init(ssl)
     settingsChanged := 0
 ```
 
@@ -33774,7 +33774,7 @@ static inline int mbedtls_ssl_is_handshake_over ( mbedtls_ssl_context * ssl )
 **Форма вызова [`mbedtls_ssl_is_handshake_over`](../net.lm2#L33929):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_is_handshake_over(input_ssl)
+net.tls\mbedtls\mbedtls_ssl_is_handshake_over(input_ssl)
 ```
 
 <a id="worked-capi_5287956b5db49442"></a>
@@ -33783,14 +33783,14 @@ net\tls\mbedtls\mbedtls_ssl_is_handshake_over(input_ssl)
 Сохраним ответ `mbedtls_ssl_is_handshake_over` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches := 0, flag := net\tls\mbedtls\mbedtls_ssl_is_handshake_over(ssl)
+int: matches := 0, flag := net.tls\mbedtls\mbedtls_ssl_is_handshake_over(ssl)
 if: flag
     matches += 1
 ```
 
 После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
-**Реализация в заголовке:** [ssl.h:5146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-5146) · [Адаптер LMX: net.lm2:33870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33870)
+**Реализация в заголовке:** [ssl.h:5146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-5146) · [LMX adapter: net.lm2:33870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33870)
 
 Источник: [ssl.h:5135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-5135) · [LMX adapter: net.lm2:33870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33870) · [ssl.h:5146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-5146) · [LMX adapter: net.lm2:33870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33870)
 
@@ -33815,7 +33815,7 @@ const int * mbedtls_ssl_list_ciphersuites ( void )
 **Форма вызова [`mbedtls_ssl_list_ciphersuites`](../net.lm2#L33571):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_list_ciphersuites()
+net.tls\mbedtls\mbedtls_ssl_list_ciphersuites()
 ```
 
 **Реализация C — варианты исходников:** [ssl_ciphersuites.c:1796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ciphersuites.c&lang=ru#line-1796) · [ssl_ciphersuites.c:1814](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ciphersuites.c&lang=ru#line-1814)
@@ -33858,7 +33858,7 @@ int mbedtls_ssl_read ( mbedtls_ssl_context * ssl , unsigned char * buf , size_t 
 **Форма вызова [`mbedtls_ssl_read`](../net.lm2#L33310):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_read(input_ssl input_buf input_len)
+net.tls\mbedtls\mbedtls_ssl_read(input_ssl input_buf input_len)
 ```
 
 <details>
@@ -33922,7 +33922,7 @@ mbedtls_ssl_handshake_step(), mbedtls_ssl_read()  или mbedtls_ssl_write() д�
 **Форма вызова [`mbedtls_ssl_read_early_data`](../net.lm2#L33323):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_read_early_data(input_ssl input_buf input_len)
+net.tls\mbedtls\mbedtls_ssl_read_early_data(input_ssl input_buf input_len)
 ```
 
 <details>
@@ -33977,7 +33977,7 @@ int mbedtls_ssl_renegotiate ( mbedtls_ssl_context * ssl )
 **Форма вызова [`mbedtls_ssl_renegotiate`](../net.lm2#L33938):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_renegotiate(input_ssl)
+net.tls\mbedtls\mbedtls_ssl_renegotiate(input_ssl)
 ```
 
 <details>
@@ -34023,7 +34023,7 @@ int mbedtls_ssl_send_alert_message ( mbedtls_ssl_context * ssl , unsigned char l
 **Форма вызова [`mbedtls_ssl_send_alert_message`](../net.lm2#L33408):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_send_alert_message(input_ssl input_level input_message)
+net.tls\mbedtls\mbedtls_ssl_send_alert_message(input_ssl input_level input_message)
 ```
 
 <details>
@@ -34060,7 +34060,7 @@ void mbedtls_ssl_session_free ( mbedtls_ssl_session * session )
 **Форма вызова [`mbedtls_ssl_session_free`](../net.lm2#L34011):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_session_free(input_session)
+net.tls\mbedtls\mbedtls_ssl_session_free(input_session)
 ```
 
 <details>
@@ -34099,10 +34099,10 @@ static inline int mbedtls_ssl_session_get_ciphersuite_id ( const mbedtls_ssl_ses
 **Форма вызова [`mbedtls_ssl_session_get_ciphersuite_id`](../net.lm2#L33776):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_session_get_ciphersuite_id(input_session)
+net.tls\mbedtls\mbedtls_ssl_session_get_ciphersuite_id(input_session)
 ```
 
-**Реализация в заголовке:** [ssl.h:2822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2822) · [Адаптер LMX: net.lm2:33769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33769)
+**Реализация в заголовке:** [ssl.h:2822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2822) · [LMX adapter: net.lm2:33769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33769)
 
 Источник: [ssl.h:2815](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2815) · [LMX adapter: net.lm2:33769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33769) · [ssl.h:2822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2822) · [LMX adapter: net.lm2:33769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33769)
 
@@ -34131,7 +34131,7 @@ static inline size_t mbedtls_ssl_session_get_id_len ( const mbedtls_ssl_session 
 **Форма вызова [`mbedtls_ssl_session_get_id_len`](../net.lm2#L33787):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_session_get_id_len(input_session)
+net.tls\mbedtls\mbedtls_ssl_session_get_id_len(input_session)
 ```
 
 <a id="worked-capi_ef1f92a96f78ef03"></a>
@@ -34140,13 +34140,13 @@ net\tls\mbedtls\mbedtls_ssl_session_get_id_len(input_session)
 Сверим ответ `mbedtls_ssl_session_get_id_len` с контрольным значением `expected` того же типа.
 
 ```lm2
-observed :size_t net\tls\mbedtls\mbedtls_ssl_session_get_id_len(session)
+observed :size_t net.tls\mbedtls\mbedtls_ssl_session_get_id_len(session)
 matches :int (observed = expected)
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
-**Реализация в заголовке:** [ssl.h:2810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2810) · [Адаптер LMX: net.lm2:33780](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33780)
+**Реализация в заголовке:** [ssl.h:2810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2810) · [LMX adapter: net.lm2:33780](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33780)
 
 Источник: [ssl.h:2803](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2803) · [LMX adapter: net.lm2:33780](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33780) · [ssl.h:2810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2810) · [LMX adapter: net.lm2:33780](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33780)
 
@@ -34176,7 +34176,7 @@ static inline int mbedtls_ssl_session_get_ticket_creation_time ( mbedtls_ssl_ses
 **Форма вызова [`mbedtls_ssl_session_get_ticket_creation_time`](../net.lm2#L33515):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_session_get_ticket_creation_time(input_session input_ticket_creation_time)
+net.tls\mbedtls\mbedtls_ssl_session_get_ticket_creation_time(input_session input_ticket_creation_time)
 ```
 
 <details>
@@ -34186,7 +34186,7 @@ net\tls\mbedtls\mbedtls_ssl_session_get_ticket_creation_time(input_session input
 
 </details>
 
-**Реализация в заголовке:** [ssl.h:2775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2775) · [Адаптер LMX: net.lm2:33506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33506)
+**Реализация в заголовке:** [ssl.h:2775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2775) · [LMX adapter: net.lm2:33506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33506)
 
 Источник: [ssl.h:2762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2762) · [LMX adapter: net.lm2:33506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33506) · [ssl.h:2775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2775) · [LMX adapter: net.lm2:33506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33506)
 
@@ -34213,7 +34213,7 @@ void mbedtls_ssl_session_init ( mbedtls_ssl_session * session )
 **Форма вызова [`mbedtls_ssl_session_init`](../net.lm2#L34017):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_session_init(input_session)
+net.tls\mbedtls\mbedtls_ssl_session_init(input_session)
 ```
 
 **Реализация C:** [ssl_tls.c:1054](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1054)
@@ -34251,7 +34251,7 @@ int mbedtls_ssl_session_load ( mbedtls_ssl_session * session , const unsigned ch
 **Форма вызова [`mbedtls_ssl_session_load`](../net.lm2#L33501):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_session_load(input_session input_buf input_len)
+net.tls\mbedtls\mbedtls_ssl_session_load(input_session input_buf input_len)
 ```
 
 <details>
@@ -34304,7 +34304,7 @@ int mbedtls_ssl_session_reset ( mbedtls_ssl_context * ssl )
 **Форма вызова [`mbedtls_ssl_session_reset`](../net.lm2#L33946):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_session_reset(input_ssl)
+net.tls\mbedtls\mbedtls_ssl_session_reset(input_ssl)
 ```
 
 <a id="worked-capi_947631777c9cecc2"></a>
@@ -34313,7 +34313,7 @@ net\tls\mbedtls\mbedtls_ssl_session_reset(input_ssl)
 Проверим, успешно ли завершился вызов `mbedtls_ssl_session_reset`.
 
 ```lm2
-int: status := net\tls\mbedtls\mbedtls_ssl_session_reset(ssl), succeeded := status = 0
+int: status := net.tls\mbedtls\mbedtls_ssl_session_reset(ssl), succeeded := status = 0
 ```
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -34359,7 +34359,7 @@ int mbedtls_ssl_session_save ( const mbedtls_ssl_session * session , unsigned ch
 **Форма вызова [`mbedtls_ssl_session_save`](../net.lm2#L31988):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_session_save(input_session input_buf input_buf_len input_olen)
+net.tls\mbedtls\mbedtls_ssl_session_save(input_session input_buf input_buf_len input_olen)
 ```
 
 <details>
@@ -34410,7 +34410,7 @@ void mbedtls_ssl_set_async_operation_data ( mbedtls_ssl_context * ssl , void * c
 **Форма вызова [`mbedtls_ssl_set_async_operation_data`](../net.lm2#L33071):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_set_async_operation_data(input_ssl input_ctx)
+net.tls\mbedtls\mbedtls_ssl_set_async_operation_data(input_ssl input_ctx)
 ```
 
 <details>
@@ -34451,7 +34451,7 @@ void mbedtls_ssl_set_bio ( mbedtls_ssl_context * ssl , void * p_bio , mbedtls_ss
 **Форма вызова [`mbedtls_ssl_set_bio`](../net.lm2#L33100):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_set_bio(input_ssl input_p_bio input_f_send input_f_recv input_f_recv_timeout)
+net.tls\mbedtls\mbedtls_ssl_set_bio(input_ssl input_p_bio input_f_send input_f_recv input_f_recv_timeout)
 ```
 
 <details>
@@ -34510,7 +34510,7 @@ int mbedtls_ssl_set_cid ( mbedtls_ssl_context * ssl , int enable , unsigned char
 **Форма вызова [`mbedtls_ssl_set_cid`](../net.lm2#L33014):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_set_cid(input_ssl input_enable input_own_cid input_own_cid_len)
+net.tls\mbedtls\mbedtls_ssl_set_cid(input_ssl input_enable input_own_cid input_own_cid_len)
 ```
 
 <details>
@@ -34572,7 +34572,7 @@ int mbedtls_ssl_set_client_transport_id ( mbedtls_ssl_context * ssl , const unsi
 **Форма вызова [`mbedtls_ssl_set_client_transport_id`](../net.lm2#L32948):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_set_client_transport_id(input_ssl input_info input_ilen)
+net.tls\mbedtls\mbedtls_ssl_set_client_transport_id(input_ssl input_info input_ilen)
 ```
 
 <details>
@@ -34613,7 +34613,7 @@ void mbedtls_ssl_set_datagram_packing ( mbedtls_ssl_context * ssl , unsigned all
 **Форма вызова [`mbedtls_ssl_set_datagram_packing`](../net.lm2#L33422):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_set_datagram_packing(input_ssl input_allow_packing)
+net.tls\mbedtls\mbedtls_ssl_set_datagram_packing(input_ssl input_allow_packing)
 ```
 
 <details>
@@ -34656,7 +34656,7 @@ void mbedtls_ssl_set_export_keys_cb ( mbedtls_ssl_context * ssl , mbedtls_ssl_ex
 **Форма вызова [`mbedtls_ssl_set_export_keys_cb`](../net.lm2#L33223):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_set_export_keys_cb(input_ssl input_f_export_keys input_p_export_keys)
+net.tls\mbedtls\mbedtls_ssl_set_export_keys_cb(input_ssl input_f_export_keys input_p_export_keys)
 ```
 
 <details>
@@ -34701,7 +34701,7 @@ int mbedtls_ssl_set_hostname ( mbedtls_ssl_context * ssl , const char * hostname
 **Форма вызова [`mbedtls_ssl_set_hostname`](../net.lm2#L32856):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_set_hostname(input_ssl input_hostname)
+net.tls\mbedtls\mbedtls_ssl_set_hostname(input_ssl input_hostname)
 ```
 
 <details>
@@ -34743,7 +34743,7 @@ void mbedtls_ssl_set_hs_authmode ( mbedtls_ssl_context * ssl , int authmode )
 **Форма вызова [`mbedtls_ssl_set_hs_authmode`](../net.lm2#L32990):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_set_hs_authmode(input_ssl input_authmode)
+net.tls\mbedtls\mbedtls_ssl_set_hs_authmode(input_ssl input_authmode)
 ```
 
 <details>
@@ -34782,7 +34782,7 @@ void mbedtls_ssl_set_hs_ca_chain ( mbedtls_ssl_context * ssl , mbedtls_x509_crt 
 **Форма вызова [`mbedtls_ssl_set_hs_ca_chain`](../net.lm2#L33253):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_set_hs_ca_chain(input_ssl input_ca_chain input_ca_crl)
+net.tls\mbedtls\mbedtls_ssl_set_hs_ca_chain(input_ssl input_ca_chain input_ca_crl)
 ```
 
 <details>
@@ -34820,7 +34820,7 @@ void mbedtls_ssl_set_hs_dn_hints ( mbedtls_ssl_context * ssl , const mbedtls_x50
 **Форма вызова [`mbedtls_ssl_set_hs_dn_hints`](../net.lm2#L33163):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_set_hs_dn_hints(input_ssl input_crt)
+net.tls\mbedtls\mbedtls_ssl_set_hs_dn_hints(input_ssl input_crt)
 ```
 
 <details>
@@ -34861,7 +34861,7 @@ int mbedtls_ssl_set_hs_ecjpake_password ( mbedtls_ssl_context * ssl , const unsi
 **Форма вызова [`mbedtls_ssl_set_hs_ecjpake_password`](../net.lm2#L32978):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_set_hs_ecjpake_password(input_ssl input_pw input_pw_len)
+net.tls\mbedtls\mbedtls_ssl_set_hs_ecjpake_password(input_ssl input_pw input_pw_len)
 ```
 
 <details>
@@ -34906,7 +34906,7 @@ int mbedtls_ssl_set_hs_ecjpake_password_opaque ( mbedtls_ssl_context * ssl , mbe
 **Форма вызова [`mbedtls_ssl_set_hs_ecjpake_password_opaque`](../net.lm2#L33058):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_set_hs_ecjpake_password_opaque(input_ssl input_pwd)
+net.tls\mbedtls\mbedtls_ssl_set_hs_ecjpake_password_opaque(input_ssl input_pwd)
 ```
 
 <a id="worked-capi_696d0506754a164e"></a>
@@ -34916,7 +34916,7 @@ net\tls\mbedtls\mbedtls_ssl_set_hs_ecjpake_password_opaque(input_ssl input_pwd)
 
 ```lm2
 int:
-    status := net\tls\mbedtls\mbedtls_ssl_set_hs_ecjpake_password_opaque(ssl pwd)
+    status := net.tls\mbedtls\mbedtls_ssl_set_hs_ecjpake_password_opaque(ssl pwd)
     succeeded := status = 0
 ```
 
@@ -34964,7 +34964,7 @@ int mbedtls_ssl_set_hs_own_cert ( mbedtls_ssl_context * ssl , mbedtls_x509_crt *
 **Форма вызова [`mbedtls_ssl_set_hs_own_cert`](../net.lm2#L33239):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_set_hs_own_cert(input_ssl input_own_cert input_pk_key)
+net.tls\mbedtls\mbedtls_ssl_set_hs_own_cert(input_ssl input_own_cert input_pk_key)
 ```
 
 <details>
@@ -35008,7 +35008,7 @@ error code `MBEDTLS_ERR_SSL_XXX` при сбое.
 **Форма вызова [`mbedtls_ssl_set_hs_psk`](../net.lm2#L32963):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_set_hs_psk(input_ssl input_psk input_psk_len)
+net.tls\mbedtls\mbedtls_ssl_set_hs_psk(input_ssl input_psk input_psk_len)
 ```
 
 <details>
@@ -35051,7 +35051,7 @@ error code `MBEDTLS_ERR_SSL_XXX` при сбое.
 **Форма вызова [`mbedtls_ssl_set_hs_psk_opaque`](../net.lm2#L33045):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_set_hs_psk_opaque(input_ssl input_psk)
+net.tls\mbedtls\mbedtls_ssl_set_hs_psk_opaque(input_ssl input_psk)
 ```
 
 <a id="worked-capi_fd684eab918b6822"></a>
@@ -35061,7 +35061,7 @@ net\tls\mbedtls\mbedtls_ssl_set_hs_psk_opaque(input_ssl input_psk)
 
 ```lm2
 int:
-    status := net\tls\mbedtls\mbedtls_ssl_set_hs_psk_opaque(ssl psk)
+    status := net.tls\mbedtls\mbedtls_ssl_set_hs_psk_opaque(ssl psk)
     succeeded := status = 0
 ```
 
@@ -35104,7 +35104,7 @@ void mbedtls_ssl_set_mtu ( mbedtls_ssl_context * ssl , uint16_t mtu )
 **Форма вызова [`mbedtls_ssl_set_mtu`](../net.lm2#L33437):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_set_mtu(input_ssl input_mtu)
+net.tls\mbedtls\mbedtls_ssl_set_mtu(input_ssl input_mtu)
 ```
 
 <details>
@@ -35156,7 +35156,7 @@ int mbedtls_ssl_set_session ( mbedtls_ssl_context * ssl , const mbedtls_ssl_sess
 **Форма вызова [`mbedtls_ssl_set_session`](../net.lm2#L33150):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_set_session(input_ssl input_session)
+net.tls\mbedtls\mbedtls_ssl_set_session(input_ssl input_session)
 ```
 
 <a id="worked-capi_b5c6e7cc0487f26a"></a>
@@ -35166,7 +35166,7 @@ net\tls\mbedtls\mbedtls_ssl_set_session(input_ssl input_session)
 
 ```lm2
 int:
-    status := net\tls\mbedtls\mbedtls_ssl_set_session(ssl session)
+    status := net.tls\mbedtls\mbedtls_ssl_set_session(ssl session)
     succeeded := status = 0
 ```
 
@@ -35220,7 +35220,7 @@ void mbedtls_ssl_set_timer_cb ( mbedtls_ssl_context * ssl , void * p_timer , mbe
 **Форма вызова [`mbedtls_ssl_set_timer_cb`](../net.lm2#L33116):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_set_timer_cb(input_ssl input_p_timer input_f_set_timer input_f_get_timer)
+net.tls\mbedtls\mbedtls_ssl_set_timer_cb(input_ssl input_p_timer input_f_set_timer input_f_get_timer)
 ```
 
 <details>
@@ -35265,7 +35265,7 @@ static inline void mbedtls_ssl_set_user_data_n ( mbedtls_ssl_context * ssl , uin
 **Форма вызова [`mbedtls_ssl_set_user_data_n`](../net.lm2#L33449):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_set_user_data_n(input_ssl input_n)
+net.tls\mbedtls\mbedtls_ssl_set_user_data_n(input_ssl input_n)
 ```
 
 <details>
@@ -35275,7 +35275,7 @@ net\tls\mbedtls\mbedtls_ssl_set_user_data_n(input_ssl input_n)
 
 </details>
 
-**Реализация в заголовке:** [ssl.h:2936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2936) · [Адаптер LMX: net.lm2:33442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33442)
+**Реализация в заголовке:** [ssl.h:2936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2936) · [LMX adapter: net.lm2:33442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33442)
 
 Источник: [ssl.h:2929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2929) · [LMX adapter: net.lm2:33442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33442) · [ssl.h:2936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2936) · [LMX adapter: net.lm2:33442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33442)
 
@@ -35303,7 +35303,7 @@ static inline void mbedtls_ssl_set_user_data_p ( mbedtls_ssl_context * ssl , voi
 **Форма вызова [`mbedtls_ssl_set_user_data_p`](../net.lm2#L33082):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_set_user_data_p(input_ssl input_p)
+net.tls\mbedtls\mbedtls_ssl_set_user_data_p(input_ssl input_p)
 ```
 
 <details>
@@ -35315,7 +35315,7 @@ net\tls\mbedtls\mbedtls_ssl_set_user_data_p(input_ssl input_p)
 
 </details>
 
-**Реализация в заголовке:** [ssl.h:2922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2922) · [Адаптер LMX: net.lm2:33075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33075)
+**Реализация в заголовке:** [ssl.h:2922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2922) · [LMX adapter: net.lm2:33075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33075)
 
 Источник: [ssl.h:2912](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2912) · [LMX adapter: net.lm2:33075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33075) · [ssl.h:2922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2922) · [LMX adapter: net.lm2:33075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33075)
 
@@ -35344,7 +35344,7 @@ void mbedtls_ssl_set_verify ( mbedtls_ssl_context * ssl , int ( * f_vrfy ) ( voi
 **Форма вызова [`mbedtls_ssl_set_verify`](../net.lm2#L33029):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_set_verify(input_ssl input_f_vrfy input_p_vrfy)
+net.tls\mbedtls\mbedtls_ssl_set_verify(input_ssl input_f_vrfy input_p_vrfy)
 ```
 
 <details>
@@ -35387,7 +35387,7 @@ int mbedtls_ssl_setup ( mbedtls_ssl_context * ssl , const mbedtls_ssl_config * c
 **Форма вызова [`mbedtls_ssl_setup`](../net.lm2#L33130):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_setup(input_ssl input_conf)
+net.tls\mbedtls\mbedtls_ssl_setup(input_ssl input_conf)
 ```
 
 <details>
@@ -35437,7 +35437,7 @@ void mbedtls_ssl_ticket_free ( mbedtls_ssl_ticket_context * ctx )
 **Форма вызова [`mbedtls_ssl_ticket_free`](../net.lm2#L34027):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_ticket_free(input_ctx)
+net.tls\mbedtls\mbedtls_ssl_ticket_free(input_ctx)
 ```
 
 <details>
@@ -35474,7 +35474,7 @@ void mbedtls_ssl_ticket_init ( mbedtls_ssl_ticket_context * ctx )
 **Форма вызова [`mbedtls_ssl_ticket_init`](../net.lm2#L34033):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_ticket_init(input_ctx)
+net.tls\mbedtls\mbedtls_ssl_ticket_init(input_ctx)
 ```
 
 <details>
@@ -35518,7 +35518,7 @@ int mbedtls_ssl_ticket_rotate ( mbedtls_ssl_ticket_context * ctx , const unsigne
 **Форма вызова [`mbedtls_ssl_ticket_rotate`](../net.lm2#L33540):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_ticket_rotate(input_ctx input_name input_nlength input_k input_klength input_lifetime)
+net.tls\mbedtls\mbedtls_ssl_ticket_rotate(input_ctx input_name input_nlength input_k input_klength input_lifetime)
 ```
 
 <details>
@@ -35571,7 +35571,7 @@ int mbedtls_ssl_ticket_setup ( mbedtls_ssl_ticket_context * ctx , mbedtls_f_rng_
 **Форма вызова [`mbedtls_ssl_ticket_setup`](../net.lm2#L33562):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_ticket_setup(input_ctx input_f_rng input_p_rng input_cipher input_lifetime)
+net.tls\mbedtls\mbedtls_ssl_ticket_setup(input_ctx input_f_rng input_p_rng input_cipher input_lifetime)
 ```
 
 <details>
@@ -35621,7 +35621,7 @@ int mbedtls_ssl_tls_prf ( const mbedtls_tls_prf_types prf , const unsigned char 
 **Форма вызова [`mbedtls_ssl_tls_prf`](../net.lm2#L31876):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_tls_prf(input_prf input_secret input_slen input_label input_random input_rlen input_dstbuf input_dlen)
+net.tls\mbedtls\mbedtls_ssl_tls_prf(input_prf input_secret input_slen input_label input_random input_rlen input_dstbuf input_dlen)
 ```
 
 **Реализация C:** [ssl_tls.c:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-469)
@@ -35662,7 +35662,7 @@ NewSessionTicket. Дополнительную информацию об это�
 **Форма вызова [`mbedtls_ssl_write`](../net.lm2#L32920):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_write(input_ssl input_buf input_len)
+net.tls\mbedtls\mbedtls_ssl_write(input_ssl input_buf input_len)
 ```
 
 <details>
@@ -35729,7 +35729,7 @@ int mbedtls_ssl_write_early_data ( mbedtls_ssl_context * ssl , const unsigned ch
 **Форма вызова [`mbedtls_ssl_write_early_data`](../net.lm2#L32932):**
 
 ```lm2
-net\tls\mbedtls\mbedtls_ssl_write_early_data(input_ssl input_buf input_len)
+net.tls\mbedtls\mbedtls_ssl_write_early_data(input_ssl input_buf input_len)
 ```
 
 <details>
@@ -35795,7 +35795,7 @@ void mbedtls_strerror ( int errnum , char * buffer , size_t buflen )
 **Форма вызова [`mbedtls_strerror`](../crypto.lm2#L10788):**
 
 ```lm2
-crypto\mbedtls\mbedtls_strerror(input_errnum input_buffer input_buflen)
+crypto.mbedtls\mbedtls_strerror(input_errnum input_buffer input_buflen)
 ```
 
 <details>
@@ -35835,10 +35835,10 @@ static inline int mbedtls_svc_key_id_equal ( mbedtls_svc_key_id_t id1 , mbedtls_
 **Форма вызова [`mbedtls_svc_key_id_equal`](../crypto.lm2#L10453):**
 
 ```lm2
-crypto\mbedtls\mbedtls_svc_key_id_equal(input_id1 input_id2)
+crypto.mbedtls\mbedtls_svc_key_id_equal(input_id1 input_id2)
 ```
 
-**Реализация в заголовке — варианты исходников:** [crypto_values.h:2461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=ru#line-2461) · [Адаптер LMX: crypto.lm2:10445](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10445) · [crypto_values.h:2503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=ru#line-2503) · [Адаптер LMX: crypto.lm2:10445](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10445)
+**Реализация в заголовке — варианты исходников:** [crypto_values.h:2461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=ru#line-2461) · [LMX adapter: crypto.lm2:10445](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10445) · [crypto_values.h:2503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=ru#line-2503) · [LMX adapter: crypto.lm2:10445](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10445)
 
 Источник: [crypto_values.h:2454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=ru#line-2454) · [LMX adapter: crypto.lm2:10445](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10445) · [crypto_values.h:2461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=ru#line-2461) · [LMX adapter: crypto.lm2:10445](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10445)
 
@@ -35867,10 +35867,10 @@ static inline int mbedtls_svc_key_id_is_null ( mbedtls_svc_key_id_t key )
 **Форма вызова [`mbedtls_svc_key_id_is_null`](../crypto.lm2#L10464):**
 
 ```lm2
-crypto\mbedtls\mbedtls_svc_key_id_is_null(input_key)
+crypto.mbedtls\mbedtls_svc_key_id_is_null(input_key)
 ```
 
-**Реализация в заголовке — варианты исходников:** [crypto_values.h:2473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=ru#line-2473) · [Адаптер LMX: crypto.lm2:10457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10457) · [crypto_values.h:2516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=ru#line-2516) · [Адаптер LMX: crypto.lm2:10457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10457)
+**Реализация в заголовке — варианты исходников:** [crypto_values.h:2473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=ru#line-2473) · [LMX adapter: crypto.lm2:10457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10457) · [crypto_values.h:2516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=ru#line-2516) · [LMX adapter: crypto.lm2:10457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10457)
 
 Источник: [crypto_values.h:2467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=ru#line-2467) · [LMX adapter: crypto.lm2:10457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10457) · [crypto_values.h:2473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=ru#line-2473) · [LMX adapter: crypto.lm2:10457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10457)
 
@@ -35900,10 +35900,10 @@ static inline mbedtls_svc_key_id_t mbedtls_svc_key_id_make ( unsigned int unused
 **Форма вызова [`mbedtls_svc_key_id_make`](../crypto.lm2#L20731):**
 
 ```lm2
-crypto\mbedtls\mbedtls_svc_key_id_make(input_unused input_key_id)
+crypto.mbedtls\mbedtls_svc_key_id_make(input_unused input_key_id)
 ```
 
-**Реализация в заголовке — варианты исходников:** [crypto_values.h:2446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=ru#line-2446) · [Адаптер LMX: crypto.lm2:20723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20723) · [crypto_values.h:2489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=ru#line-2489) · [Адаптер LMX: crypto.lm2:20723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20723)
+**Реализация в заголовке — варианты исходников:** [crypto_values.h:2446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=ru#line-2446) · [LMX adapter: crypto.lm2:20723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20723) · [crypto_values.h:2489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=ru#line-2489) · [LMX adapter: crypto.lm2:20723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20723)
 
 Источник: [crypto_values.h:2441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=ru#line-2441) · [LMX adapter: crypto.lm2:20723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20723) · [crypto_values.h:2446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=ru#line-2446) · [LMX adapter: crypto.lm2:20723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20723)
 
@@ -35928,7 +35928,7 @@ void mbedtls_threading_free_alt ( void )
 **Форма вызова [`mbedtls_threading_free_alt`](../crypto.lm2#L20974):**
 
 ```lm2
-crypto\mbedtls\mbedtls_threading_free_alt()
+crypto.mbedtls\mbedtls_threading_free_alt()
 ```
 
 <details>
@@ -35968,7 +35968,7 @@ void mbedtls_threading_set_alt ( void ( * mutex_init ) ( mbedtls_threading_mutex
 **Форма вызова [`mbedtls_threading_set_alt`](../crypto.lm2#L11680):**
 
 ```lm2
-crypto\mbedtls\mbedtls_threading_set_alt(input_mutex_init input_mutex_free input_mutex_lock input_mutex_unlock)
+crypto.mbedtls\mbedtls_threading_set_alt(input_mutex_init input_mutex_free input_mutex_lock input_mutex_unlock)
 ```
 
 <details>
@@ -36016,7 +36016,7 @@ int mbedtls_timing_get_delay ( void * data )
 **Форма вызова [`mbedtls_timing_get_delay`](../crypto.lm2#L21048):**
 
 ```lm2
-crypto\mbedtls\mbedtls_timing_get_delay(input_data)
+crypto.mbedtls\mbedtls_timing_get_delay(input_data)
 ```
 
 <details>
@@ -36055,7 +36055,7 @@ uint32_t mbedtls_timing_get_final_delay ( const mbedtls_timing_delay_context * d
 **Форма вызова [`mbedtls_timing_get_final_delay`](../crypto.lm2#L21519):**
 
 ```lm2
-crypto\mbedtls\mbedtls_timing_get_final_delay(input_data)
+crypto.mbedtls\mbedtls_timing_get_final_delay(input_data)
 ```
 
 <details>
@@ -36095,7 +36095,7 @@ unsigned long mbedtls_timing_get_timer ( struct mbedtls_timing_hr_time * val , i
 **Форма вызова [`mbedtls_timing_get_timer`](../crypto.lm2#L20535):**
 
 ```lm2
-crypto\mbedtls\mbedtls_timing_get_timer(input_val input_reset)
+crypto.mbedtls\mbedtls_timing_get_timer(input_val input_reset)
 ```
 
 <details>
@@ -36140,7 +36140,7 @@ void mbedtls_timing_set_delay ( void * data , uint32_t int_ms , uint32_t fin_ms 
 **Форма вызова [`mbedtls_timing_set_delay`](../crypto.lm2#L11953):**
 
 ```lm2
-crypto\mbedtls\mbedtls_timing_set_delay(input_data input_int_ms input_fin_ms)
+crypto.mbedtls\mbedtls_timing_set_delay(input_data input_int_ms input_fin_ms)
 ```
 
 <details>
@@ -36181,7 +36181,7 @@ int mbedtls_version_check_feature ( const char * feature )
 **Форма вызова [`mbedtls_version_check_feature`](../crypto.lm2#L9929):**
 
 ```lm2
-crypto\mbedtls\mbedtls_version_check_feature(input_feature)
+crypto.mbedtls\mbedtls_version_check_feature(input_feature)
 ```
 
 <a id="worked-capi_13985606d745bab4"></a>
@@ -36191,7 +36191,7 @@ crypto\mbedtls\mbedtls_version_check_feature(input_feature)
 
 ```lm2
 int:
-    status := crypto\mbedtls\mbedtls_version_check_feature(feature)
+    status := crypto.mbedtls\mbedtls_version_check_feature(feature)
     present := status = 0
     checkUnavailable := status = -2
 ```
@@ -36232,7 +36232,7 @@ unsigned int mbedtls_version_get_number ( void )
 **Пример LMX:**
 
 ```lm2
-crypto\mbedtls\mbedtls_version_get_number()
+crypto.mbedtls\mbedtls_version_get_number()
 ```
 
 Ожидаемый результат — `50726656`.
@@ -36240,7 +36240,7 @@ crypto\mbedtls\mbedtls_version_get_number()
 **Форма вызова [`mbedtls_version_get_number`](../crypto.lm2#L20928):**
 
 ```lm2
-crypto\mbedtls\mbedtls_version_get_number()
+crypto.mbedtls\mbedtls_version_get_number()
 ```
 
 **Реализация C:** [version.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fversion.c&lang=ru#line-15)
@@ -36270,7 +36270,7 @@ void mbedtls_version_get_string ( char * string )
 **Форма вызова [`mbedtls_version_get_string`](../crypto.lm2#L21066):**
 
 ```lm2
-crypto\mbedtls\mbedtls_version_get_string(input_string)
+crypto.mbedtls\mbedtls_version_get_string(input_string)
 ```
 
 **Реализация C:** [version.c:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fversion.c&lang=ru#line-20)
@@ -36300,7 +36300,7 @@ void mbedtls_version_get_string_full ( char * string )
 **Форма вызова [`mbedtls_version_get_string_full`](../crypto.lm2#L21073):**
 
 ```lm2
-crypto\mbedtls\mbedtls_version_get_string_full(input_string)
+crypto.mbedtls\mbedtls_version_get_string_full(input_string)
 ```
 
 **Реализация C:** [version.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fversion.c&lang=ru#line-26)
@@ -36330,7 +36330,7 @@ void mbedtls_x509_crl_free ( mbedtls_x509_crl * crl )
 **Форма вызова [`mbedtls_x509_crl_free`](../crypto.lm2#L1509):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509_crl_free(input_crl)
+crypto.certificate\mbedtls\mbedtls_x509_crl_free(input_crl)
 ```
 
 **Реализация C:** [x509_crl.c:672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crl.c&lang=ru#line-672)
@@ -36365,7 +36365,7 @@ int mbedtls_x509_crl_info ( char * buf , size_t size , const char * prefix , con
 **Форма вызова [`mbedtls_x509_crl_info`](../crypto.lm2#L571):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509_crl_info(input_buf input_size input_prefix input_crl)
+crypto.certificate\mbedtls\mbedtls_x509_crl_info(input_buf input_size input_prefix input_crl)
 ```
 
 <details>
@@ -36402,7 +36402,7 @@ void mbedtls_x509_crl_init ( mbedtls_x509_crl * crl )
 **Форма вызова [`mbedtls_x509_crl_init`](../crypto.lm2#L1515):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509_crl_init(input_crl)
+crypto.certificate\mbedtls\mbedtls_x509_crl_init(input_crl)
 ```
 
 <details>
@@ -36443,7 +36443,7 @@ int mbedtls_x509_crl_parse ( mbedtls_x509_crl * chain , const unsigned char * bu
 **Форма вызова [`mbedtls_x509_crl_parse`](../crypto.lm2#L766):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509_crl_parse(input_chain input_buf input_buflen)
+crypto.certificate\mbedtls\mbedtls_x509_crl_parse(input_chain input_buf input_buflen)
 ```
 
 <details>
@@ -36488,7 +36488,7 @@ int mbedtls_x509_crl_parse_der ( mbedtls_x509_crl * chain , const unsigned char 
 **Форма вызова [`mbedtls_x509_crl_parse_der`](../crypto.lm2#L775):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509_crl_parse_der(input_chain input_buf input_buflen)
+crypto.certificate\mbedtls\mbedtls_x509_crl_parse_der(input_chain input_buf input_buflen)
 ```
 
 <details>
@@ -36530,7 +36530,7 @@ int mbedtls_x509_crl_parse_file ( mbedtls_x509_crl * chain , const char * path )
 **Форма вызова [`mbedtls_x509_crl_parse_file`](../crypto.lm2#L750):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509_crl_parse_file(input_chain input_path)
+crypto.certificate\mbedtls\mbedtls_x509_crl_parse_file(input_chain input_path)
 ```
 
 <a id="worked-capi_f0c7221f1541f815"></a>
@@ -36540,7 +36540,7 @@ crypto\certificate\mbedtls\mbedtls_x509_crl_parse_file(input_chain input_path)
 
 ```lm2
 int:
-    status := crypto\certificate\mbedtls\mbedtls_x509_crl_parse_file(chain path)
+    status := crypto.certificate\mbedtls\mbedtls_x509_crl_parse_file(chain path)
     succeeded := status = 0
 ```
 
@@ -36588,7 +36588,7 @@ int mbedtls_x509_crt_check_extended_key_usage ( const mbedtls_x509_crt * crt , c
 **Форма вызова [`mbedtls_x509_crt_check_extended_key_usage`](../crypto.lm2#L691):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509_crt_check_extended_key_usage(input_crt input_usage_oid input_usage_len)
+crypto.certificate\mbedtls\mbedtls_x509_crt_check_extended_key_usage(input_crt input_usage_oid input_usage_len)
 ```
 
 <details>
@@ -36628,7 +36628,7 @@ int mbedtls_x509_crt_check_key_usage ( const mbedtls_x509_crt * crt , unsigned i
 **Форма вызова [`mbedtls_x509_crt_check_key_usage`](../crypto.lm2#L736):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509_crt_check_key_usage(input_crt input_usage)
+crypto.certificate\mbedtls\mbedtls_x509_crt_check_key_usage(input_crt input_usage)
 ```
 
 <details>
@@ -36667,7 +36667,7 @@ void mbedtls_x509_crt_free ( mbedtls_x509_crt * crt )
 **Форма вызова [`mbedtls_x509_crt_free`](../crypto.lm2#L1525):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509_crt_free(input_crt)
+crypto.certificate\mbedtls\mbedtls_x509_crt_free(input_crt)
 ```
 
 **Реализация C:** [x509_crt.c:3237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=ru#line-3237)
@@ -36700,7 +36700,7 @@ MBEDTLS_ERR_X509_INVALID_EXTENSIONS, если сертификат не соде
 **Форма вызова [`mbedtls_x509_crt_get_ca_istrue`](../crypto.lm2#L1464):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509_crt_get_ca_istrue(input_crt)
+crypto.certificate\mbedtls\mbedtls_x509_crt_get_ca_istrue(input_crt)
 ```
 
 **Реализация C:** [x509_crt.c:3303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=ru#line-3303)
@@ -36733,10 +36733,10 @@ static inline int mbedtls_x509_crt_has_ext_type ( const mbedtls_x509_crt * ctx ,
 **Форма вызова [`mbedtls_x509_crt_has_ext_type`](../crypto.lm2#L706):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509_crt_has_ext_type(input_ctx input_ext_type)
+crypto.certificate\mbedtls\mbedtls_x509_crt_has_ext_type(input_ctx input_ext_type)
 ```
 
-**Реализация в заголовке:** [x509_crt.h:913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fx509_crt.h&lang=ru#line-913) · [Адаптер LMX: crypto.lm2:696](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-696)
+**Реализация в заголовке:** [x509_crt.h:913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fx509_crt.h&lang=ru#line-913) · [LMX adapter: crypto.lm2:696](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-696)
 
 Источник: [x509_crt.h:902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fx509_crt.h&lang=ru#line-902) · [LMX adapter: crypto.lm2:696](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-696) · [x509_crt.h:913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fx509_crt.h&lang=ru#line-913) · [LMX adapter: crypto.lm2:696](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-696)
 
@@ -36768,7 +36768,7 @@ int mbedtls_x509_crt_info ( char * buf , size_t size , const char * prefix , con
 **Форма вызова [`mbedtls_x509_crt_info`](../crypto.lm2#L589):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509_crt_info(input_buf input_size input_prefix input_crt)
+crypto.certificate\mbedtls\mbedtls_x509_crt_info(input_buf input_size input_prefix input_crt)
 ```
 
 <details>
@@ -36805,7 +36805,7 @@ void mbedtls_x509_crt_init ( mbedtls_x509_crt * crt )
 **Форма вызова [`mbedtls_x509_crt_init`](../crypto.lm2#L1531):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509_crt_init(input_crt)
+crypto.certificate\mbedtls\mbedtls_x509_crt_init(input_crt)
 ```
 
 <details>
@@ -36845,7 +36845,7 @@ int mbedtls_x509_crt_is_revoked ( const mbedtls_x509_crt * crt , const mbedtls_x
 **Форма вызова [`mbedtls_x509_crt_is_revoked`](../crypto.lm2#L720):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509_crt_is_revoked(input_crt input_crl)
+crypto.certificate\mbedtls\mbedtls_x509_crt_is_revoked(input_crt input_crl)
 ```
 
 <a id="worked-capi_5eb58b4ce8e2f6d4"></a>
@@ -36854,7 +36854,7 @@ crypto\certificate\mbedtls\mbedtls_x509_crt_is_revoked(input_crt input_crl)
 Сохраним ответ `mbedtls_x509_crt_is_revoked` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches := 0, flag := crypto\certificate\mbedtls\mbedtls_x509_crt_is_revoked(crt crl)
+int: matches := 0, flag := crypto.certificate\mbedtls\mbedtls_x509_crt_is_revoked(crt crl)
 if: flag
     matches += 1
 ```
@@ -36901,7 +36901,7 @@ int mbedtls_x509_crt_parse ( mbedtls_x509_crt * chain , const unsigned char * bu
 **Форма вызова [`mbedtls_x509_crt_parse`](../crypto.lm2#L822):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509_crt_parse(input_chain input_buf input_buflen)
+crypto.certificate\mbedtls\mbedtls_x509_crt_parse(input_chain input_buf input_buflen)
 ```
 
 <details>
@@ -36950,7 +36950,7 @@ size_t mbedtls_x509_crt_parse_cn_inet_pton ( const char * cn , void * dst )
 **Форма вызова [`mbedtls_x509_crt_parse_cn_inet_pton`](../crypto.lm2#L539):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509_crt_parse_cn_inet_pton(input_cn input_dst)
+crypto.certificate\mbedtls\mbedtls_x509_crt_parse_cn_inet_pton(input_cn input_dst)
 ```
 
 <details>
@@ -36992,7 +36992,7 @@ int mbedtls_x509_crt_parse_der ( mbedtls_x509_crt * chain , const unsigned char 
 **Форма вызова [`mbedtls_x509_crt_parse_der`](../crypto.lm2#L833):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509_crt_parse_der(input_chain input_buf input_buflen)
+crypto.certificate\mbedtls\mbedtls_x509_crt_parse_der(input_chain input_buf input_buflen)
 ```
 
 <details>
@@ -37038,7 +37038,7 @@ int mbedtls_x509_crt_parse_der_nocopy ( mbedtls_x509_crt * chain , const unsigne
 **Форма вызова [`mbedtls_x509_crt_parse_der_nocopy`](../crypto.lm2#L847):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509_crt_parse_der_nocopy(input_chain input_buf input_buflen)
+crypto.certificate\mbedtls\mbedtls_x509_crt_parse_der_nocopy(input_chain input_buf input_buflen)
 ```
 
 <details>
@@ -37085,7 +37085,7 @@ int mbedtls_x509_crt_parse_der_with_ext_cb ( mbedtls_x509_crt * chain , const un
 **Форма вызова [`mbedtls_x509_crt_parse_der_with_ext_cb`](../crypto.lm2#L874):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509_crt_parse_der_with_ext_cb(input_chain input_buf input_buflen input_make_copy input_cb input_p_ctx)
+crypto.certificate\mbedtls\mbedtls_x509_crt_parse_der_with_ext_cb(input_chain input_buf input_buflen input_make_copy input_cb input_p_ctx)
 ```
 
 <details>
@@ -37130,7 +37130,7 @@ int mbedtls_x509_crt_parse_file ( mbedtls_x509_crt * chain , const char * path )
 **Форма вызова [`mbedtls_x509_crt_parse_file`](../crypto.lm2#L792):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509_crt_parse_file(input_chain input_path)
+crypto.certificate\mbedtls\mbedtls_x509_crt_parse_file(input_chain input_path)
 ```
 
 <details>
@@ -37172,7 +37172,7 @@ int mbedtls_x509_crt_parse_path ( mbedtls_x509_crt * chain , const char * path )
 **Форма вызова [`mbedtls_x509_crt_parse_path`](../crypto.lm2#L803):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509_crt_parse_path(input_chain input_path)
+crypto.certificate\mbedtls\mbedtls_x509_crt_parse_path(input_chain input_path)
 ```
 
 **Реализация C:** [x509_crt.c:1530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=ru#line-1530)
@@ -37202,7 +37202,7 @@ void mbedtls_x509_crt_restart_free ( mbedtls_x509_crt_restart_ctx * ctx )
 **Форма вызова [`mbedtls_x509_crt_restart_free`](../crypto.lm2#L1542):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509_crt_restart_free(input_ctx)
+crypto.certificate\mbedtls\mbedtls_x509_crt_restart_free(input_ctx)
 ```
 
 **Реализация C:** [x509_crt.c:3292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=ru#line-3292)
@@ -37232,7 +37232,7 @@ void mbedtls_x509_crt_restart_init ( mbedtls_x509_crt_restart_ctx * ctx )
 **Форма вызова [`mbedtls_x509_crt_restart_init`](../crypto.lm2#L1549):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509_crt_restart_init(input_ctx)
+crypto.certificate\mbedtls\mbedtls_x509_crt_restart_init(input_ctx)
 ```
 
 **Реализация C:** [x509_crt.c:3274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=ru#line-3274)
@@ -37271,7 +37271,7 @@ int mbedtls_x509_crt_verify ( mbedtls_x509_crt * crt , mbedtls_x509_crt * trust_
 **Форма вызова [`mbedtls_x509_crt_verify`](../crypto.lm2#L995):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509_crt_verify(input_crt input_trust_ca input_ca_crl input_cn input_flags input_f_vrfy input_p_vrfy)
+crypto.certificate\mbedtls\mbedtls_x509_crt_verify(input_crt input_trust_ca input_ca_crl input_cn input_flags input_f_vrfy input_p_vrfy)
 ```
 
 <details>
@@ -37330,7 +37330,7 @@ int mbedtls_x509_crt_verify_info ( char * buf , size_t size , const char * prefi
 **Форма вызова [`mbedtls_x509_crt_verify_info`](../crypto.lm2#L625):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509_crt_verify_info(input_buf input_size input_prefix input_flags)
+crypto.certificate\mbedtls\mbedtls_x509_crt_verify_info(input_buf input_size input_prefix input_flags)
 ```
 
 **Реализация C:** [x509_crt.c:1907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=ru#line-1907)
@@ -37371,7 +37371,7 @@ int mbedtls_x509_crt_verify_restartable ( mbedtls_x509_crt * crt , mbedtls_x509_
 **Форма вызова [`mbedtls_x509_crt_verify_restartable`](../crypto.lm2#L964):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509_crt_verify_restartable(input_crt input_trust_ca input_ca_crl input_profile input_cn input_flags input_f_vrfy input_p_vrfy input_rs_ctx)
+crypto.certificate\mbedtls\mbedtls_x509_crt_verify_restartable(input_crt input_trust_ca input_ca_crl input_profile input_cn input_flags input_f_vrfy input_p_vrfy input_rs_ctx)
 ```
 
 <details>
@@ -37417,7 +37417,7 @@ int mbedtls_x509_crt_verify_with_ca_cb ( mbedtls_x509_crt * crt , mbedtls_x509_c
 **Форма вызова [`mbedtls_x509_crt_verify_with_ca_cb`](../crypto.lm2#L904):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509_crt_verify_with_ca_cb(input_crt input_f_ca_cb input_p_ca_cb input_profile input_cn input_flags input_f_vrfy input_p_vrfy)
+crypto.certificate\mbedtls\mbedtls_x509_crt_verify_with_ca_cb(input_crt input_f_ca_cb input_p_ca_cb input_profile input_cn input_flags input_f_vrfy input_p_vrfy)
 ```
 
 <details>
@@ -37464,7 +37464,7 @@ int mbedtls_x509_crt_verify_with_profile ( mbedtls_x509_crt * crt , mbedtls_x509
 **Форма вызова [`mbedtls_x509_crt_verify_with_profile`](../crypto.lm2#L933):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509_crt_verify_with_profile(input_crt input_trust_ca input_ca_crl input_profile input_cn input_flags input_f_vrfy input_p_vrfy)
+crypto.certificate\mbedtls\mbedtls_x509_crt_verify_with_profile(input_crt input_trust_ca input_ca_crl input_profile input_cn input_flags input_f_vrfy input_p_vrfy)
 ```
 
 <details>
@@ -37507,7 +37507,7 @@ void mbedtls_x509_csr_free ( mbedtls_x509_csr * csr )
 **Форма вызова [`mbedtls_x509_csr_free`](../crypto.lm2#L1559):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509_csr_free(input_csr)
+crypto.certificate\mbedtls\mbedtls_x509_csr_free(input_csr)
 ```
 
 <a id="worked-capi_51658d764a5b20e8"></a>
@@ -37517,7 +37517,7 @@ crypto\certificate\mbedtls\mbedtls_x509_csr_free(input_csr)
 
 ```lm2
 if: releasePending
-    crypto\certificate\mbedtls\mbedtls_x509_csr_free(csr)
+    crypto.certificate\mbedtls\mbedtls_x509_csr_free(csr)
     releasePending := 0
 ```
 
@@ -37555,7 +37555,7 @@ int mbedtls_x509_csr_info ( char * buf , size_t size , const char * prefix , con
 **Форма вызова [`mbedtls_x509_csr_info`](../crypto.lm2#L607):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509_csr_info(input_buf input_size input_prefix input_csr)
+crypto.certificate\mbedtls\mbedtls_x509_csr_info(input_buf input_size input_prefix input_csr)
 ```
 
 <a id="worked-capi_9f6b08930795f386"></a>
@@ -37565,7 +37565,7 @@ crypto\certificate\mbedtls\mbedtls_x509_csr_info(input_buf input_size input_pref
 
 ```lm2
 int:
-    observed := crypto\certificate\mbedtls\mbedtls_x509_csr_info(buf size prefix csr)
+    observed := crypto.certificate\mbedtls\mbedtls_x509_csr_info(buf size prefix csr)
     matches := observed = expected
 ```
 
@@ -37605,7 +37605,7 @@ void mbedtls_x509_csr_init ( mbedtls_x509_csr * csr )
 **Форма вызова [`mbedtls_x509_csr_init`](../crypto.lm2#L1565):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509_csr_init(input_csr)
+crypto.certificate\mbedtls\mbedtls_x509_csr_init(input_csr)
 ```
 
 <a id="worked-capi_29b7bbdb871e3583"></a>
@@ -37615,7 +37615,7 @@ crypto\certificate\mbedtls\mbedtls_x509_csr_init(input_csr)
 
 ```lm2
 if: settingsChanged
-    crypto\certificate\mbedtls\mbedtls_x509_csr_init(csr)
+    crypto.certificate\mbedtls\mbedtls_x509_csr_init(csr)
     settingsChanged := 0
 ```
 
@@ -37652,7 +37652,7 @@ int mbedtls_x509_csr_parse ( mbedtls_x509_csr * csr , const unsigned char * buf 
 **Форма вызова [`mbedtls_x509_csr_parse`](../crypto.lm2#L1025):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509_csr_parse(input_csr input_buf input_buflen)
+crypto.certificate\mbedtls\mbedtls_x509_csr_parse(input_csr input_buf input_buflen)
 ```
 
 <details>
@@ -37697,7 +37697,7 @@ int mbedtls_x509_csr_parse_der ( mbedtls_x509_csr * csr , const unsigned char * 
 **Форма вызова [`mbedtls_x509_csr_parse_der`](../crypto.lm2#L1034):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509_csr_parse_der(input_csr input_buf input_buflen)
+crypto.certificate\mbedtls\mbedtls_x509_csr_parse_der(input_csr input_buf input_buflen)
 ```
 
 <details>
@@ -37744,7 +37744,7 @@ int mbedtls_x509_csr_parse_der_with_ext_cb ( mbedtls_x509_csr * csr , const unsi
 **Форма вызова [`mbedtls_x509_csr_parse_der_with_ext_cb`](../crypto.lm2#L1054):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509_csr_parse_der_with_ext_cb(input_csr input_buf input_buflen input_cb input_p_ctx)
+crypto.certificate\mbedtls\mbedtls_x509_csr_parse_der_with_ext_cb(input_csr input_buf input_buflen input_cb input_p_ctx)
 ```
 
 <details>
@@ -37788,7 +37788,7 @@ int mbedtls_x509_csr_parse_file ( mbedtls_x509_csr * csr , const char * path )
 **Форма вызова [`mbedtls_x509_csr_parse_file`](../crypto.lm2#L1009):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509_csr_parse_file(input_csr input_path)
+crypto.certificate\mbedtls\mbedtls_x509_csr_parse_file(input_csr input_path)
 ```
 
 <details>
@@ -37829,7 +37829,7 @@ static inline mbedtls_x509_name * mbedtls_x509_dn_get_next ( mbedtls_x509_name *
 **Форма вызова [`mbedtls_x509_dn_get_next`](../crypto.lm2#L1577):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509_dn_get_next(input_dn)
+crypto.certificate\mbedtls\mbedtls_x509_dn_get_next(input_dn)
 ```
 
 <details>
@@ -37839,7 +37839,7 @@ crypto\certificate\mbedtls\mbedtls_x509_dn_get_next(input_dn)
 
 </details>
 
-**Реализация в заголовке:** [x509.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fx509.h&lang=ru#line-354) · [Адаптер LMX: crypto.lm2:1570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-1570)
+**Реализация в заголовке:** [x509.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fx509.h&lang=ru#line-354) · [LMX adapter: crypto.lm2:1570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-1570)
 
 Источник: [x509.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fx509.h&lang=ru#line-343) · [LMX adapter: crypto.lm2:1570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-1570) · [x509.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fx509.h&lang=ru#line-354) · [LMX adapter: crypto.lm2:1570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-1570)
 
@@ -37870,7 +37870,7 @@ int mbedtls_x509_dn_gets ( char * buf , size_t size , const mbedtls_x509_name * 
 **Форма вызова [`mbedtls_x509_dn_gets`](../crypto.lm2#L657):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509_dn_gets(input_buf input_size input_dn)
+crypto.certificate\mbedtls\mbedtls_x509_dn_gets(input_buf input_size input_dn)
 ```
 
 <details>
@@ -37907,7 +37907,7 @@ void mbedtls_x509_free_subject_alt_name ( mbedtls_x509_subject_alternative_name 
 **Форма вызова [`mbedtls_x509_free_subject_alt_name`](../crypto.lm2#L1588):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509_free_subject_alt_name(input_san)
+crypto.certificate\mbedtls\mbedtls_x509_free_subject_alt_name(input_san)
 ```
 
 **Реализация C:** [x509.c:1503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509.c&lang=ru#line-1503)
@@ -37942,7 +37942,7 @@ int mbedtls_x509_parse_subject_alt_name ( const mbedtls_x509_buf * san_buf , mbe
 **Форма вызова [`mbedtls_x509_parse_subject_alt_name`](../crypto.lm2#L675):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509_parse_subject_alt_name(input_san_buf input_san)
+crypto.certificate\mbedtls\mbedtls_x509_parse_subject_alt_name(input_san_buf input_san)
 ```
 
 <a id="worked-capi_f6819595785594db"></a>
@@ -37952,7 +37952,7 @@ crypto\certificate\mbedtls\mbedtls_x509_parse_subject_alt_name(input_san_buf inp
 
 ```lm2
 int:
-    status := crypto\certificate\mbedtls\mbedtls_x509_parse_subject_alt_name(san_buf san)
+    status := crypto.certificate\mbedtls\mbedtls_x509_parse_subject_alt_name(san_buf san)
     succeeded := status = 0
 ```
 
@@ -38003,7 +38003,7 @@ int mbedtls_x509_serial_gets ( char * buf , size_t size , const mbedtls_x509_buf
 **Форма вызова [`mbedtls_x509_serial_gets`](../crypto.lm2#L641):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509_serial_gets(input_buf input_size input_serial)
+crypto.certificate\mbedtls\mbedtls_x509_serial_gets(input_buf input_size input_serial)
 ```
 
 <details>
@@ -38043,7 +38043,7 @@ int mbedtls_x509_string_to_names ( mbedtls_asn1_named_data * * head , const char
 **Форма вызова [`mbedtls_x509_string_to_names`](../crypto.lm2#L1451):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509_string_to_names(input_head input_name)
+crypto.certificate\mbedtls\mbedtls_x509_string_to_names(input_head input_name)
 ```
 
 <details>
@@ -38084,7 +38084,7 @@ int mbedtls_x509_time_cmp ( const mbedtls_x509_time * t1 , const mbedtls_x509_ti
 **Форма вызова [`mbedtls_x509_time_cmp`](../crypto.lm2#L1488):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509_time_cmp(input_t1 input_t2)
+crypto.certificate\mbedtls\mbedtls_x509_time_cmp(input_t1 input_t2)
 ```
 
 **Реализация C:** [x509.c:1036](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509.c&lang=ru#line-1036)
@@ -38117,7 +38117,7 @@ int mbedtls_x509_time_gmtime ( mbedtls_time_t tt , mbedtls_x509_time * now )
 **Форма вызова [`mbedtls_x509_time_gmtime`](../crypto.lm2#L553):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509_time_gmtime(input_tt input_now)
+crypto.certificate\mbedtls\mbedtls_x509_time_gmtime(input_tt input_now)
 ```
 
 **Реализация C:** [x509.c:1053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509.c&lang=ru#line-1053)
@@ -38149,7 +38149,7 @@ int mbedtls_x509_time_is_future ( const mbedtls_x509_time * from )
 **Форма вызова [`mbedtls_x509_time_is_future`](../crypto.lm2#L1476):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509_time_is_future(input_from)
+crypto.certificate\mbedtls\mbedtls_x509_time_is_future(input_from)
 ```
 
 <details>
@@ -38189,7 +38189,7 @@ int mbedtls_x509_time_is_past ( const mbedtls_x509_time * to )
 **Форма вызова [`mbedtls_x509_time_is_past`](../crypto.lm2#L1499):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509_time_is_past(input_to)
+crypto.certificate\mbedtls\mbedtls_x509_time_is_past(input_to)
 ```
 
 <a id="worked-capi_101ccdbd31d66311"></a>
@@ -38198,7 +38198,7 @@ crypto\certificate\mbedtls\mbedtls_x509_time_is_past(input_to)
 Сохраним ответ `mbedtls_x509_time_is_past` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches := 0, flag := crypto\certificate\mbedtls\mbedtls_x509_time_is_past(to)
+int: matches := 0, flag := crypto.certificate\mbedtls\mbedtls_x509_time_is_past(to)
 if: flag
     matches += 1
 ```
@@ -38246,7 +38246,7 @@ int mbedtls_x509write_crt_der ( mbedtls_x509write_cert * ctx , unsigned char * b
 **Форма вызова [`mbedtls_x509write_crt_der`](../crypto.lm2#L1262):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509write_crt_der(input_ctx input_buf input_size input_f_rng input_p_rng)
+crypto.certificate\mbedtls\mbedtls_x509write_crt_der(input_ctx input_buf input_size input_f_rng input_p_rng)
 ```
 
 <details>
@@ -38287,7 +38287,7 @@ void mbedtls_x509write_crt_free ( mbedtls_x509write_cert * ctx )
 **Форма вызова [`mbedtls_x509write_crt_free`](../crypto.lm2#L1618):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509write_crt_free(input_ctx)
+crypto.certificate\mbedtls\mbedtls_x509write_crt_free(input_ctx)
 ```
 
 **Реализация C:** [x509write_crt.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-47)
@@ -38317,7 +38317,7 @@ void mbedtls_x509write_crt_init ( mbedtls_x509write_cert * ctx )
 **Форма вызова [`mbedtls_x509write_crt_init`](../crypto.lm2#L1624):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509write_crt_init(input_ctx)
+crypto.certificate\mbedtls\mbedtls_x509write_crt_init(input_ctx)
 ```
 
 <details>
@@ -38363,7 +38363,7 @@ int mbedtls_x509write_crt_pem ( mbedtls_x509write_cert * ctx , unsigned char * b
 **Форма вызова [`mbedtls_x509write_crt_pem`](../crypto.lm2#L1273):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509write_crt_pem(input_ctx input_buf input_size input_f_rng input_p_rng)
+crypto.certificate\mbedtls\mbedtls_x509write_crt_pem(input_ctx input_buf input_size input_f_rng input_p_rng)
 ```
 
 <details>
@@ -38402,7 +38402,7 @@ int mbedtls_x509write_crt_set_authority_key_identifier ( mbedtls_x509write_cert 
 **Форма вызова [`mbedtls_x509write_crt_set_authority_key_identifier`](../crypto.lm2#L1601):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509write_crt_set_authority_key_identifier(input_ctx)
+crypto.certificate\mbedtls\mbedtls_x509write_crt_set_authority_key_identifier(input_ctx)
 ```
 
 **Реализация C:** [x509write_crt.c:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-279)
@@ -38436,7 +38436,7 @@ int mbedtls_x509write_crt_set_basic_constraints ( mbedtls_x509write_cert * ctx ,
 **Форма вызова [`mbedtls_x509write_crt_set_basic_constraints`](../crypto.lm2#L1150):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509write_crt_set_basic_constraints(input_ctx input_is_ca input_max_pathlen)
+crypto.certificate\mbedtls\mbedtls_x509write_crt_set_basic_constraints(input_ctx input_is_ca input_max_pathlen)
 ```
 
 **Реализация C:** [x509write_crt.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-167)
@@ -38469,7 +38469,7 @@ int mbedtls_x509write_crt_set_ext_key_usage ( mbedtls_x509write_cert * ctx , con
 **Форма вызова [`mbedtls_x509write_crt_set_ext_key_usage`](../crypto.lm2#L1177):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509write_crt_set_ext_key_usage(input_ctx input_exts)
+crypto.certificate\mbedtls\mbedtls_x509write_crt_set_ext_key_usage(input_ctx input_exts)
 ```
 
 **Реализация C:** [x509write_crt.c:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-328)
@@ -38506,7 +38506,7 @@ int mbedtls_x509write_crt_set_extension ( mbedtls_x509write_cert * ctx , const c
 **Форма вызова [`mbedtls_x509write_crt_set_extension`](../crypto.lm2#L1121):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509write_crt_set_extension(input_ctx input_oid input_oid_len input_critical input_val input_val_len)
+crypto.certificate\mbedtls\mbedtls_x509write_crt_set_extension(input_ctx input_oid input_oid_len input_critical input_val input_val_len)
 ```
 
 **Реализация C:** [x509write_crt.c:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-158)
@@ -38537,7 +38537,7 @@ void mbedtls_x509write_crt_set_issuer_key ( mbedtls_x509write_cert * ctx , mbedt
 **Форма вызова [`mbedtls_x509write_crt_set_issuer_key`](../crypto.lm2#L1217):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509write_crt_set_issuer_key(input_ctx input_key)
+crypto.certificate\mbedtls\mbedtls_x509write_crt_set_issuer_key(input_ctx input_key)
 ```
 
 **Реализация C:** [x509write_crt.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-78)
@@ -38570,7 +38570,7 @@ int mbedtls_x509write_crt_set_issuer_name ( mbedtls_x509write_cert * ctx , const
 **Форма вызова [`mbedtls_x509write_crt_set_issuer_name`](../crypto.lm2#L1069):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509write_crt_set_issuer_name(input_ctx input_issuer_name)
+crypto.certificate\mbedtls\mbedtls_x509write_crt_set_issuer_name(input_ctx input_issuer_name)
 ```
 
 **Реализация C:** [x509write_crt.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-91)
@@ -38603,7 +38603,7 @@ int mbedtls_x509write_crt_set_key_usage ( mbedtls_x509write_cert * ctx , unsigne
 **Форма вызова [`mbedtls_x509write_crt_set_key_usage`](../crypto.lm2#L1301):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509write_crt_set_key_usage(input_ctx input_key_usage)
+crypto.certificate\mbedtls\mbedtls_x509write_crt_set_key_usage(input_ctx input_key_usage)
 ```
 
 **Реализация C:** [x509write_crt.c:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-287)
@@ -38634,7 +38634,7 @@ void mbedtls_x509write_crt_set_md_alg ( mbedtls_x509write_cert * ctx , mbedtls_m
 **Форма вызова [`mbedtls_x509write_crt_set_md_alg`](../crypto.lm2#L1162):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509write_crt_set_md_alg(input_ctx input_md_alg)
+crypto.certificate\mbedtls\mbedtls_x509write_crt_set_md_alg(input_ctx input_md_alg)
 ```
 
 **Реализация C:** [x509write_crt.c:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-66)
@@ -38667,7 +38667,7 @@ int mbedtls_x509write_crt_set_ns_cert_type ( mbedtls_x509write_cert * ctx , unsi
 **Форма вызова [`mbedtls_x509write_crt_set_ns_cert_type`](../crypto.lm2#L1287):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509write_crt_set_ns_cert_type(input_ctx input_ns_cert_type)
+crypto.certificate\mbedtls\mbedtls_x509write_crt_set_ns_cert_type(input_ctx input_ns_cert_type)
 ```
 
 **Реализация C:** [x509write_crt.c:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-369)
@@ -38700,7 +38700,7 @@ int MBEDTLS_DEPRECATED mbedtls_x509write_crt_set_serial ( mbedtls_x509write_cert
 **Форма вызова [`mbedtls_x509write_crt_set_serial`](../crypto.lm2#L1191):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509write_crt_set_serial(input_ctx input_serial)
+crypto.certificate\mbedtls\mbedtls_x509write_crt_set_serial(input_ctx input_serial)
 ```
 
 <details>
@@ -38743,7 +38743,7 @@ int mbedtls_x509write_crt_set_serial_raw ( mbedtls_x509write_cert * ctx , unsign
 **Форма вызова [`mbedtls_x509write_crt_set_serial_raw`](../crypto.lm2#L1241):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509write_crt_set_serial_raw(input_ctx input_serial input_serial_len)
+crypto.certificate\mbedtls\mbedtls_x509write_crt_set_serial_raw(input_ctx input_serial input_serial_len)
 ```
 
 **Реализация C:** [x509write_crt.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-122)
@@ -38776,7 +38776,7 @@ int mbedtls_x509write_crt_set_subject_alternative_name ( mbedtls_x509write_cert 
 **Форма вызова [`mbedtls_x509write_crt_set_subject_alternative_name`](../crypto.lm2#L1205):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_alternative_name(input_ctx input_san_list)
+crypto.certificate\mbedtls\mbedtls_x509write_crt_set_subject_alternative_name(input_ctx input_san_list)
 ```
 
 <details>
@@ -38816,7 +38816,7 @@ void mbedtls_x509write_crt_set_subject_key ( mbedtls_x509write_cert * ctx , mbed
 **Форма вызова [`mbedtls_x509write_crt_set_subject_key`](../crypto.lm2#L1224):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_key(input_ctx input_key)
+crypto.certificate\mbedtls\mbedtls_x509write_crt_set_subject_key(input_ctx input_key)
 ```
 
 **Реализация C:** [x509write_crt.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-72)
@@ -38848,7 +38848,7 @@ int mbedtls_x509write_crt_set_subject_key_identifier ( mbedtls_x509write_cert * 
 **Форма вызова [`mbedtls_x509write_crt_set_subject_key_identifier`](../crypto.lm2#L1609):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_key_identifier(input_ctx)
+crypto.certificate\mbedtls\mbedtls_x509write_crt_set_subject_key_identifier(input_ctx)
 ```
 
 <a id="worked-capi_ddab7ee83b58725f"></a>
@@ -38858,7 +38858,7 @@ crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_key_identifier(inpu
 
 ```lm2
 int:
-    status := crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_key_identifier(ctx)
+    status := crypto.certificate\mbedtls\mbedtls_x509write_crt_set_subject_key_identifier(ctx)
     succeeded := status = 0
 ```
 
@@ -38894,7 +38894,7 @@ int mbedtls_x509write_crt_set_subject_name ( mbedtls_x509write_cert * ctx , cons
 **Форма вызова [`mbedtls_x509write_crt_set_subject_name`](../crypto.lm2#L1083):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_name(input_ctx input_subject_name)
+crypto.certificate\mbedtls\mbedtls_x509write_crt_set_subject_name(input_ctx input_subject_name)
 ```
 
 **Реализация C:** [x509write_crt.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-84)
@@ -38928,7 +38928,7 @@ int mbedtls_x509write_crt_set_validity ( mbedtls_x509write_cert * ctx , const ch
 **Форма вызова [`mbedtls_x509write_crt_set_validity`](../crypto.lm2#L1099):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509write_crt_set_validity(input_ctx input_not_before input_not_after)
+crypto.certificate\mbedtls\mbedtls_x509write_crt_set_validity(input_ctx input_not_before input_not_after)
 ```
 
 **Реализация C:** [x509write_crt.c:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-135)
@@ -38959,7 +38959,7 @@ void mbedtls_x509write_crt_set_version ( mbedtls_x509write_cert * ctx , int vers
 **Форма вызова [`mbedtls_x509write_crt_set_version`](../crypto.lm2#L1134):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509write_crt_set_version(input_ctx input_version)
+crypto.certificate\mbedtls\mbedtls_x509write_crt_set_version(input_ctx input_version)
 ```
 
 <a id="worked-capi_b62a65e226a8b98a"></a>
@@ -38969,7 +38969,7 @@ crypto\certificate\mbedtls\mbedtls_x509write_crt_set_version(input_ctx input_ver
 
 ```lm2
 if: settingsChanged
-    crypto\certificate\mbedtls\mbedtls_x509write_crt_set_version(ctx version)
+    crypto.certificate\mbedtls\mbedtls_x509write_crt_set_version(ctx version)
     settingsChanged := 0
 ```
 
@@ -39008,7 +39008,7 @@ int mbedtls_x509write_csr_der ( mbedtls_x509write_csr * ctx , unsigned char * bu
 **Форма вызова [`mbedtls_x509write_csr_der`](../crypto.lm2#L1397):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509write_csr_der(input_ctx input_buf input_size input_f_rng input_p_rng)
+crypto.certificate\mbedtls\mbedtls_x509write_csr_der(input_ctx input_buf input_size input_f_rng input_p_rng)
 ```
 
 <details>
@@ -39049,7 +39049,7 @@ void mbedtls_x509write_csr_free ( mbedtls_x509write_csr * ctx )
 **Форма вызова [`mbedtls_x509write_csr_free`](../crypto.lm2#L1634):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509write_csr_free(input_ctx)
+crypto.certificate\mbedtls\mbedtls_x509write_csr_free(input_ctx)
 ```
 
 **Реализация C:** [x509write_csr.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_csr.c&lang=ru#line-44)
@@ -39079,7 +39079,7 @@ void mbedtls_x509write_csr_init ( mbedtls_x509write_csr * ctx )
 **Форма вызова [`mbedtls_x509write_csr_init`](../crypto.lm2#L1640):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509write_csr_init(input_ctx)
+crypto.certificate\mbedtls\mbedtls_x509write_csr_init(input_ctx)
 ```
 
 <details>
@@ -39124,7 +39124,7 @@ int mbedtls_x509write_csr_pem ( mbedtls_x509write_csr * ctx , unsigned char * bu
 **Форма вызова [`mbedtls_x509write_csr_pem`](../crypto.lm2#L1408):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509write_csr_pem(input_ctx input_buf input_size input_f_rng input_p_rng)
+crypto.certificate\mbedtls\mbedtls_x509write_csr_pem(input_ctx input_buf input_size input_f_rng input_p_rng)
 ```
 
 <details>
@@ -39168,7 +39168,7 @@ int mbedtls_x509write_csr_set_extension ( mbedtls_x509write_csr * ctx , const ch
 **Форма вызова [`mbedtls_x509write_csr_set_extension`](../crypto.lm2#L1338):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509write_csr_set_extension(input_ctx input_oid input_oid_len input_critical input_val input_val_len)
+crypto.certificate\mbedtls\mbedtls_x509write_csr_set_extension(input_ctx input_oid input_oid_len input_critical input_val input_val_len)
 ```
 
 **Реализация C:** [x509write_csr.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_csr.c&lang=ru#line-73)
@@ -39199,7 +39199,7 @@ void mbedtls_x509write_csr_set_key ( mbedtls_x509write_csr * ctx , mbedtls_pk_co
 **Форма вызова [`mbedtls_x509write_csr_set_key`](../crypto.lm2#L1376):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509write_csr_set_key(input_ctx input_key)
+crypto.certificate\mbedtls\mbedtls_x509write_csr_set_key(input_ctx input_key)
 ```
 
 **Реализация C:** [x509write_csr.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_csr.c&lang=ru#line-61)
@@ -39232,7 +39232,7 @@ int mbedtls_x509write_csr_set_key_usage ( mbedtls_x509write_csr * ctx , unsigned
 **Форма вызова [`mbedtls_x509write_csr_set_key_usage`](../crypto.lm2#L1422):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509write_csr_set_key_usage(input_ctx input_key_usage)
+crypto.certificate\mbedtls\mbedtls_x509write_csr_set_key_usage(input_ctx input_key_usage)
 ```
 
 <details>
@@ -39272,7 +39272,7 @@ void mbedtls_x509write_csr_set_md_alg ( mbedtls_x509write_csr * ctx , mbedtls_md
 **Форма вызова [`mbedtls_x509write_csr_set_md_alg`](../crypto.lm2#L1350):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509write_csr_set_md_alg(input_ctx input_md_alg)
+crypto.certificate\mbedtls\mbedtls_x509write_csr_set_md_alg(input_ctx input_md_alg)
 ```
 
 **Реализация C:** [x509write_csr.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_csr.c&lang=ru#line-56)
@@ -39305,7 +39305,7 @@ int mbedtls_x509write_csr_set_ns_cert_type ( mbedtls_x509write_csr * ctx , unsig
 **Форма вызова [`mbedtls_x509write_csr_set_ns_cert_type`](../crypto.lm2#L1435):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509write_csr_set_ns_cert_type(input_ctx input_ns_cert_type)
+crypto.certificate\mbedtls\mbedtls_x509write_csr_set_ns_cert_type(input_ctx input_ns_cert_type)
 ```
 
 **Реализация C:** [x509write_csr.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_csr.c&lang=ru#line-111)
@@ -39338,7 +39338,7 @@ int mbedtls_x509write_csr_set_subject_alternative_name ( mbedtls_x509write_csr *
 **Форма вызова [`mbedtls_x509write_csr_set_subject_alternative_name`](../crypto.lm2#L1364):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509write_csr_set_subject_alternative_name(input_ctx input_san_list)
+crypto.certificate\mbedtls\mbedtls_x509write_csr_set_subject_alternative_name(input_ctx input_san_list)
 ```
 
 <details>
@@ -39378,7 +39378,7 @@ int mbedtls_x509write_csr_set_subject_name ( mbedtls_x509write_csr * ctx , const
 **Форма вызова [`mbedtls_x509write_csr_set_subject_name`](../crypto.lm2#L1316):**
 
 ```lm2
-crypto\certificate\mbedtls\mbedtls_x509write_csr_set_subject_name(input_ctx input_subject_name)
+crypto.certificate\mbedtls\mbedtls_x509write_csr_set_subject_name(input_ctx input_subject_name)
 ```
 
 **Реализация C:** [x509write_csr.c:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_csr.c&lang=ru#line-66)
@@ -39435,7 +39435,7 @@ static psa_status_t aead_demo(const char *info)
 **Форма вызова [`psa_aead_abort`](../crypto.lm2#L22566):**
 
 ```lm2
-crypto\mbedtls\psa_aead_abort(input_operation)
+crypto.mbedtls\psa_aead_abort(input_operation)
 ```
 
 <details>
@@ -39503,7 +39503,7 @@ psa_status_t psa_aead_decrypt ( mbedtls_svc_key_id_t key , psa_algorithm_t alg ,
 **Форма вызова [`psa_aead_decrypt`](../crypto.lm2#L11189):**
 
 ```lm2
-crypto\mbedtls\psa_aead_decrypt(input_key input_alg input_nonce input_nonce_length input_additional_data input_additional_data_length input_ciphertext input_ciphertext_length input_plaintext input_plaintext_size input_plaintext_length)
+crypto.mbedtls\psa_aead_decrypt(input_key input_alg input_nonce input_nonce_length input_additional_data input_additional_data_length input_ciphertext input_ciphertext_length input_plaintext input_plaintext_size input_plaintext_length)
 ```
 
 <details>
@@ -39561,7 +39561,7 @@ psa_status_t psa_aead_decrypt_setup ( psa_aead_operation_t * operation , mbedtls
 **Форма вызова [`psa_aead_decrypt_setup`](../crypto.lm2#L18801):**
 
 ```lm2
-crypto\mbedtls\psa_aead_decrypt_setup(input_operation input_key input_alg)
+crypto.mbedtls\psa_aead_decrypt_setup(input_operation input_key input_alg)
 ```
 
 <details>
@@ -39642,7 +39642,7 @@ psa_status_t psa_aead_encrypt ( mbedtls_svc_key_id_t key , psa_algorithm_t alg ,
 **Форма вызова [`psa_aead_encrypt`](../crypto.lm2#L11232):**
 
 ```lm2
-crypto\mbedtls\psa_aead_encrypt(input_key input_alg input_nonce input_nonce_length input_additional_data input_additional_data_length input_plaintext input_plaintext_length input_ciphertext input_ciphertext_size input_ciphertext_length)
+crypto.mbedtls\psa_aead_encrypt(input_key input_alg input_nonce input_nonce_length input_additional_data input_additional_data_length input_plaintext input_plaintext_length input_ciphertext input_ciphertext_size input_ciphertext_length)
 ```
 
 <details>
@@ -39720,7 +39720,7 @@ p += olen;
 **Форма вызова [`psa_aead_encrypt_setup`](../crypto.lm2#L18819):**
 
 ```lm2
-crypto\mbedtls\psa_aead_encrypt_setup(input_operation input_key input_alg)
+crypto.mbedtls\psa_aead_encrypt_setup(input_operation input_key input_alg)
 ```
 
 <details>
@@ -39816,7 +39816,7 @@ print_buf("out", out, olen);
 **Форма вызова [`psa_aead_finish`](../crypto.lm2#L18913):**
 
 ```lm2
-crypto\mbedtls\psa_aead_finish(input_operation input_ciphertext input_ciphertext_size input_ciphertext_length input_tag input_tag_size input_tag_length)
+crypto.mbedtls\psa_aead_finish(input_operation input_ciphertext input_ciphertext_size input_ciphertext_length input_tag input_tag_size input_tag_length)
 ```
 
 <details>
@@ -39888,7 +39888,7 @@ psa_status_t psa_aead_generate_nonce ( psa_aead_operation_t * operation , uint8_
 **Форма вызова [`psa_aead_generate_nonce`](../crypto.lm2#L18842):**
 
 ```lm2
-crypto\mbedtls\psa_aead_generate_nonce(input_operation input_nonce input_nonce_size input_nonce_length)
+crypto.mbedtls\psa_aead_generate_nonce(input_operation input_nonce input_nonce_size input_nonce_length)
 ```
 
 <details>
@@ -39931,10 +39931,10 @@ static psa_aead_operation_t psa_aead_operation_init ( void )
 **Форма вызова [`psa_aead_operation_init`](../crypto.lm2#L20787):**
 
 ```lm2
-crypto\mbedtls\psa_aead_operation_init()
+crypto.mbedtls\psa_aead_operation_init()
 ```
 
-**Реализация в заголовке:** [crypto_struct.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-192) · [Адаптер LMX: crypto.lm2:20781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20781)
+**Реализация в заголовке:** [crypto_struct.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-192) · [LMX adapter: crypto.lm2:20781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20781)
 
 Источник: [crypto.h:2250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-2250) · [LMX adapter: crypto.lm2:20781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20781) · [crypto.h:2252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-2252) · [LMX adapter: crypto.lm2:20781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20781)
 
@@ -39972,7 +39972,7 @@ psa_status_t psa_aead_set_lengths ( psa_aead_operation_t * operation , size_t ad
 **Форма вызова [`psa_aead_set_lengths`](../crypto.lm2#L18933):**
 
 ```lm2
-crypto\mbedtls\psa_aead_set_lengths(input_operation input_ad_length input_plaintext_length)
+crypto.mbedtls\psa_aead_set_lengths(input_operation input_ad_length input_plaintext_length)
 ```
 
 <a id="worked-capi_1f24662b2c8e3974"></a>
@@ -39981,7 +39981,7 @@ crypto\mbedtls\psa_aead_set_lengths(input_operation input_ad_length input_plaint
 Вызовем `psa_aead_set_lengths` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-observed :crypto\mbedtls\psa_status_t crypto\mbedtls\psa_aead_set_lengths(operation ad_length plaintext_length)
+observed :crypto.mbedtls\psa_status_t crypto.mbedtls\psa_aead_set_lengths(operation ad_length plaintext_length)
 matched :int (observed = expectedStatus)
 ```
 
@@ -40064,7 +40064,7 @@ PSA_CHECK(psa_aead_finish(&op, p, end - p, &olen,
 **Форма вызова [`psa_aead_set_nonce`](../crypto.lm2#L18742):**
 
 ```lm2
-crypto\mbedtls\psa_aead_set_nonce(input_operation input_nonce input_nonce_length)
+crypto.mbedtls\psa_aead_set_nonce(input_operation input_nonce input_nonce_length)
 ```
 
 <details>
@@ -40147,7 +40147,7 @@ memcpy(p, tag, olen_tag);
 **Форма вызова [`psa_aead_update`](../crypto.lm2#L18776):**
 
 ```lm2
-crypto\mbedtls\psa_aead_update(input_operation input_input input_input_length input_output input_output_size input_output_length)
+crypto.mbedtls\psa_aead_update(input_operation input_input input_input_length input_output input_output_size input_output_length)
 ```
 
 <details>
@@ -40233,7 +40233,7 @@ p += olen;
 **Форма вызова [`psa_aead_update_ad`](../crypto.lm2#L18722):**
 
 ```lm2
-crypto\mbedtls\psa_aead_update_ad(input_operation input_input input_input_length)
+crypto.mbedtls\psa_aead_update_ad(input_operation input_input input_input_length)
 ```
 
 <details>
@@ -40301,7 +40301,7 @@ psa_status_t psa_aead_verify ( psa_aead_operation_t * operation , uint8_t * plai
 **Форма вызова [`psa_aead_verify`](../crypto.lm2#L18877):**
 
 ```lm2
-crypto\mbedtls\psa_aead_verify(input_operation input_plaintext input_plaintext_size input_plaintext_length input_tag input_tag_length)
+crypto.mbedtls\psa_aead_verify(input_operation input_plaintext input_plaintext_size input_plaintext_length input_tag input_tag_length)
 ```
 
 <details>
@@ -40385,7 +40385,7 @@ psa_status_t psa_asymmetric_decrypt ( mbedtls_svc_key_id_t key , psa_algorithm_t
 **Форма вызова [`psa_asymmetric_decrypt`](../crypto.lm2#L11118):**
 
 ```lm2
-crypto\mbedtls\psa_asymmetric_decrypt(input_key input_alg input_input input_input_length input_salt input_salt_length input_output input_output_size input_output_length)
+crypto.mbedtls\psa_asymmetric_decrypt(input_key input_alg input_input input_input_length input_salt input_salt_length input_output input_output_size input_output_length)
 ```
 
 <details>
@@ -40449,7 +40449,7 @@ psa_status_t psa_asymmetric_encrypt ( mbedtls_svc_key_id_t key , psa_algorithm_t
 **Форма вызова [`psa_asymmetric_encrypt`](../crypto.lm2#L11145):**
 
 ```lm2
-crypto\mbedtls\psa_asymmetric_encrypt(input_key input_alg input_input input_input_length input_salt input_salt_length input_output input_output_size input_output_length)
+crypto.mbedtls\psa_asymmetric_encrypt(input_key input_alg input_input input_input_length input_salt input_salt_length input_output input_output_size input_output_length)
 ```
 
 **Реализация C:** [psa_crypto.c:3456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-3456)
@@ -40482,7 +40482,7 @@ int psa_can_do_cipher ( psa_key_type_t key_type , psa_algorithm_t cipher_alg )
 **Форма вызова [`psa_can_do_cipher`](../crypto.lm2#L11822):**
 
 ```lm2
-crypto\mbedtls\psa_can_do_cipher(input_key_type input_cipher_alg)
+crypto.mbedtls\psa_can_do_cipher(input_key_type input_cipher_alg)
 ```
 
 <details>
@@ -40523,7 +40523,7 @@ int psa_can_do_hash ( psa_algorithm_t hash_alg )
 **Форма вызова [`psa_can_do_hash`](../crypto.lm2#L20986):**
 
 ```lm2
-crypto\mbedtls\psa_can_do_hash(input_hash_alg)
+crypto.mbedtls\psa_can_do_hash(input_hash_alg)
 ```
 
 <details>
@@ -40571,7 +40571,7 @@ psa_status_t psa_cipher_abort ( psa_cipher_operation_t * operation )
 **Форма вызова [`psa_cipher_abort`](../crypto.lm2#L22581):**
 
 ```lm2
-crypto\mbedtls\psa_cipher_abort(input_operation)
+crypto.mbedtls\psa_cipher_abort(input_operation)
 ```
 
 <details>
@@ -40632,7 +40632,7 @@ psa_status_t psa_cipher_decrypt ( mbedtls_svc_key_id_t key , psa_algorithm_t alg
 **Форма вызова [`psa_cipher_decrypt`](../crypto.lm2#L11422):**
 
 ```lm2
-crypto\mbedtls\psa_cipher_decrypt(input_key input_alg input_input input_input_length input_output input_output_size input_output_length)
+crypto.mbedtls\psa_cipher_decrypt(input_key input_alg input_input input_input_length input_output input_output_size input_output_length)
 ```
 
 <details>
@@ -40686,7 +40686,7 @@ psa_status_t psa_cipher_decrypt_setup ( psa_cipher_operation_t * operation , mbe
 **Форма вызова [`psa_cipher_decrypt_setup`](../crypto.lm2#L19007):**
 
 ```lm2
-crypto\mbedtls\psa_cipher_decrypt_setup(input_operation input_key input_alg)
+crypto.mbedtls\psa_cipher_decrypt_setup(input_operation input_key input_alg)
 ```
 
 <details>
@@ -40759,7 +40759,7 @@ psa_status_t psa_cipher_encrypt ( mbedtls_svc_key_id_t key , psa_algorithm_t alg
 **Форма вызова [`psa_cipher_encrypt`](../crypto.lm2#L11444):**
 
 ```lm2
-crypto\mbedtls\psa_cipher_encrypt(input_key input_alg input_input input_input_length input_output input_output_size input_output_length)
+crypto.mbedtls\psa_cipher_encrypt(input_key input_alg input_input input_input_length input_output input_output_size input_output_length)
 ```
 
 <details>
@@ -40814,7 +40814,7 @@ psa_status_t psa_cipher_encrypt_setup ( psa_cipher_operation_t * operation , mbe
 **Форма вызова [`psa_cipher_encrypt_setup`](../crypto.lm2#L19025):**
 
 ```lm2
-crypto\mbedtls\psa_cipher_encrypt_setup(input_operation input_key input_alg)
+crypto.mbedtls\psa_cipher_encrypt_setup(input_operation input_key input_alg)
 ```
 
 <details>
@@ -40882,7 +40882,7 @@ psa_status_t psa_cipher_finish ( psa_cipher_operation_t * operation , uint8_t * 
 **Форма вызова [`psa_cipher_finish`](../crypto.lm2#L19074):**
 
 ```lm2
-crypto\mbedtls\psa_cipher_finish(input_operation input_output input_output_size input_output_length)
+crypto.mbedtls\psa_cipher_finish(input_operation input_output input_output_size input_output_length)
 ```
 
 <details>
@@ -40937,7 +40937,7 @@ psa_status_t psa_cipher_generate_iv ( psa_cipher_operation_t * operation , uint8
 **Форма вызова [`psa_cipher_generate_iv`](../crypto.lm2#L19048):**
 
 ```lm2
-crypto\mbedtls\psa_cipher_generate_iv(input_operation input_iv input_iv_size input_iv_length)
+crypto.mbedtls\psa_cipher_generate_iv(input_operation input_iv input_iv_size input_iv_length)
 ```
 
 <details>
@@ -40978,10 +40978,10 @@ static psa_cipher_operation_t psa_cipher_operation_init ( void )
 **Форма вызова [`psa_cipher_operation_init`](../crypto.lm2#L20796):**
 
 ```lm2
-crypto\mbedtls\psa_cipher_operation_init()
+crypto.mbedtls\psa_cipher_operation_init()
 ```
 
-**Реализация в заголовке:** [crypto_struct.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-121) · [Адаптер LMX: crypto.lm2:20790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20790)
+**Реализация в заголовке:** [crypto_struct.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-121) · [LMX adapter: crypto.lm2:20790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20790)
 
 Источник: [crypto.h:1724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-1724) · [LMX adapter: crypto.lm2:20790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20790) · [crypto.h:1726](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-1726) · [LMX adapter: crypto.lm2:20790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20790)
 
@@ -41020,7 +41020,7 @@ psa_status_t psa_cipher_set_iv ( psa_cipher_operation_t * operation , const uint
 **Форма вызова [`psa_cipher_set_iv`](../crypto.lm2#L18955):**
 
 ```lm2
-crypto\mbedtls\psa_cipher_set_iv(input_operation input_iv input_iv_length)
+crypto.mbedtls\psa_cipher_set_iv(input_operation input_iv input_iv_length)
 ```
 
 <details>
@@ -41078,7 +41078,7 @@ psa_status_t psa_cipher_update ( psa_cipher_operation_t * operation , const uint
 **Форма вызова [`psa_cipher_update`](../crypto.lm2#L18982):**
 
 ```lm2
-crypto\mbedtls\psa_cipher_update(input_operation input_input input_input_length input_output input_output_size input_output_length)
+crypto.mbedtls\psa_cipher_update(input_operation input_input input_input_length input_output input_output_size input_output_length)
 ```
 
 <details>
@@ -41120,7 +41120,7 @@ static inline void psa_clear_key_slot_number ( psa_key_attributes_t * attributes
 **Форма вызова [`psa_clear_key_slot_number`](../crypto.lm2#L22606):**
 
 ```lm2
-crypto\mbedtls\psa_clear_key_slot_number(input_attributes)
+crypto.mbedtls\psa_clear_key_slot_number(input_attributes)
 ```
 
 <details>
@@ -41130,7 +41130,7 @@ crypto\mbedtls\psa_clear_key_slot_number(input_attributes)
 
 </details>
 
-**Реализация в заголовке:** [crypto_extra.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-171) · [Адаптер LMX: crypto.lm2:22601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22601)
+**Реализация в заголовке:** [crypto_extra.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-171) · [LMX adapter: crypto.lm2:22601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22601)
 
 Источник: [crypto_extra.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-165) · [LMX adapter: crypto.lm2:22601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22601) · [crypto_extra.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-171) · [LMX adapter: crypto.lm2:22601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22601)
 
@@ -41164,7 +41164,7 @@ psa_status_t psa_close_key ( psa_key_handle_t handle )
 **Форма вызова [`psa_close_key`](../crypto.lm2#L21023):**
 
 ```lm2
-crypto\mbedtls\psa_close_key(input_handle)
+crypto.mbedtls\psa_close_key(input_handle)
 ```
 
 <a id="worked-capi_dfd2c111724eb6f1"></a>
@@ -41173,7 +41173,7 @@ crypto\mbedtls\psa_close_key(input_handle)
 Вызовем `psa_close_key` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-observed :crypto\mbedtls\psa_status_t crypto\mbedtls\psa_close_key(handle)
+observed :crypto.mbedtls\psa_status_t crypto.mbedtls\psa_close_key(handle)
 matched :int (observed = expectedStatus)
 ```
 
@@ -41243,7 +41243,7 @@ psa_status_t psa_copy_key ( mbedtls_svc_key_id_t source_key , const psa_key_attr
 **Форма вызова [`psa_copy_key`](../crypto.lm2#L11515):**
 
 ```lm2
-crypto\mbedtls\psa_copy_key(input_source_key input_attributes input_target_key)
+crypto.mbedtls\psa_copy_key(input_source_key input_attributes input_target_key)
 ```
 
 <details>
@@ -41309,7 +41309,7 @@ Cipher_suite  еще не установлен.
 **Форма вызова [`psa_crypto_driver_pake_get_cipher_suite`](../crypto.lm2#L13107):**
 
 ```lm2
-crypto\mbedtls\psa_crypto_driver_pake_get_cipher_suite(input_inputs input_cipher_suite)
+crypto.mbedtls\psa_crypto_driver_pake_get_cipher_suite(input_inputs input_cipher_suite)
 ```
 
 **Реализация C:** [psa_crypto.c:8747](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8747)
@@ -41345,7 +41345,7 @@ psa_status_t psa_crypto_driver_pake_get_password ( const psa_crypto_driver_pake_
 **Форма вызова [`psa_crypto_driver_pake_get_password`](../crypto.lm2#L13165):**
 
 ```lm2
-crypto\mbedtls\psa_crypto_driver_pake_get_password(input_inputs input_buffer input_buffer_size input_buffer_length)
+crypto.mbedtls\psa_crypto_driver_pake_get_password(input_inputs input_buffer input_buffer_size input_buffer_length)
 ```
 
 **Реализация C:** [psa_crypto.c:8667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8667)
@@ -41379,7 +41379,7 @@ psa_status_t psa_crypto_driver_pake_get_password_len ( const psa_crypto_driver_p
 **Форма вызова [`psa_crypto_driver_pake_get_password_len`](../crypto.lm2#L13121):**
 
 ```lm2
-crypto\mbedtls\psa_crypto_driver_pake_get_password_len(input_inputs input_password_len)
+crypto.mbedtls\psa_crypto_driver_pake_get_password_len(input_inputs input_password_len)
 ```
 
 **Реализация C:** [psa_crypto.c:8654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8654)
@@ -41416,7 +41416,7 @@ psa_status_t psa_crypto_driver_pake_get_peer ( const psa_crypto_driver_pake_inpu
 **Форма вызова [`psa_crypto_driver_pake_get_peer`](../crypto.lm2#L13183):**
 
 ```lm2
-crypto\mbedtls\psa_crypto_driver_pake_get_peer(input_inputs input_peer_id input_peer_id_size input_peer_id_length)
+crypto.mbedtls\psa_crypto_driver_pake_get_peer(input_inputs input_peer_id input_peer_id_size input_peer_id_length)
 ```
 
 **Реализация C:** [psa_crypto.c:8729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8729)
@@ -41450,7 +41450,7 @@ psa_status_t psa_crypto_driver_pake_get_peer_len ( const psa_crypto_driver_pake_
 **Форма вызова [`psa_crypto_driver_pake_get_peer_len`](../crypto.lm2#L13134):**
 
 ```lm2
-crypto\mbedtls\psa_crypto_driver_pake_get_peer_len(input_inputs input_peer_len)
+crypto.mbedtls\psa_crypto_driver_pake_get_peer_len(input_inputs input_peer_len)
 ```
 
 <a id="worked-capi_5a1d0cfd383b2367"></a>
@@ -41459,7 +41459,7 @@ crypto\mbedtls\psa_crypto_driver_pake_get_peer_len(input_inputs input_peer_len)
 Вызовем `psa_crypto_driver_pake_get_peer_len` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-observed :crypto\mbedtls\psa_status_t crypto\mbedtls\psa_crypto_driver_pake_get_peer_len(inputs peer_len)
+observed :crypto.mbedtls\psa_status_t crypto.mbedtls\psa_crypto_driver_pake_get_peer_len(inputs peer_len)
 matched :int (observed = expectedStatus)
 ```
 
@@ -41499,7 +41499,7 @@ psa_status_t psa_crypto_driver_pake_get_user ( const psa_crypto_driver_pake_inpu
 **Форма вызова [`psa_crypto_driver_pake_get_user`](../crypto.lm2#L13201):**
 
 ```lm2
-crypto\mbedtls\psa_crypto_driver_pake_get_user(input_inputs input_user_id input_user_id_size input_user_id_len)
+crypto.mbedtls\psa_crypto_driver_pake_get_user(input_inputs input_user_id input_user_id_size input_user_id_len)
 ```
 
 **Реализация C:** [psa_crypto.c:8698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8698)
@@ -41533,7 +41533,7 @@ psa_status_t psa_crypto_driver_pake_get_user_len ( const psa_crypto_driver_pake_
 **Форма вызова [`psa_crypto_driver_pake_get_user_len`](../crypto.lm2#L13147):**
 
 ```lm2
-crypto\mbedtls\psa_crypto_driver_pake_get_user_len(input_inputs input_user_len)
+crypto.mbedtls\psa_crypto_driver_pake_get_user_len(input_inputs input_user_len)
 ```
 
 **Реализация C:** [psa_crypto.c:8685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8685)
@@ -41592,7 +41592,7 @@ int main(void)
 **Форма вызова [`psa_crypto_init`](../crypto.lm2#L20864):**
 
 ```lm2
-crypto\mbedtls\psa_crypto_init()
+crypto.mbedtls\psa_crypto_init()
 ```
 
 <details>
@@ -41665,7 +41665,7 @@ int main(void)
 **Форма вызова [`psa_destroy_key`](../crypto.lm2#L10486):**
 
 ```lm2
-crypto\mbedtls\psa_destroy_key(input_key)
+crypto.mbedtls\psa_destroy_key(input_key)
 ```
 
 <details>
@@ -41728,7 +41728,7 @@ psa_status_t psa_export_key ( mbedtls_svc_key_id_t key , uint8_t * data , size_t
 **Форма вызова [`psa_export_key`](../crypto.lm2#L11634):**
 
 ```lm2
-crypto\mbedtls\psa_export_key(input_key input_data input_data_size input_data_length)
+crypto.mbedtls\psa_export_key(input_key input_data input_data_size input_data_length)
 ```
 
 <details>
@@ -41818,7 +41818,7 @@ psa_status_t psa_export_public_key ( mbedtls_svc_key_id_t key , uint8_t * data ,
 **Форма вызова [`psa_export_public_key`](../crypto.lm2#L11652):**
 
 ```lm2
-crypto\mbedtls\psa_export_public_key(input_key input_data input_data_size input_data_length)
+crypto.mbedtls\psa_export_public_key(input_key input_data input_data_size input_data_length)
 ```
 
 <details>
@@ -41879,10 +41879,10 @@ static inline void psa_extend_key_usage_flags ( psa_key_usage_t * usage_flags )
 **Форма вызова [`psa_extend_key_usage_flags`](../crypto.lm2#L22637):**
 
 ```lm2
-crypto\mbedtls\psa_extend_key_usage_flags(input_usage_flags)
+crypto.mbedtls\psa_extend_key_usage_flags(input_usage_flags)
 ```
 
-**Реализация в заголовке:** [crypto_struct.h:383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-383) · [Адаптер LMX: crypto.lm2:22632](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22632)
+**Реализация в заголовке:** [crypto_struct.h:383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-383) · [LMX adapter: crypto.lm2:22632](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22632)
 
 Источник: [crypto_struct.h:383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-383) · [LMX adapter: crypto.lm2:22632](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22632)
 
@@ -41927,7 +41927,7 @@ psa_status_t psa_generate_key ( const psa_key_attributes_t * attributes , mbedtl
 **Форма вызова [`psa_generate_key`](../crypto.lm2#L13342):**
 
 ```lm2
-crypto\mbedtls\psa_generate_key(input_attributes input_key)
+crypto.mbedtls\psa_generate_key(input_attributes input_key)
 ```
 
 <a id="worked-capi_5eab350cca19aac6"></a>
@@ -41936,7 +41936,7 @@ crypto\mbedtls\psa_generate_key(input_attributes input_key)
 Вызовем `psa_generate_key` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-observed :crypto\mbedtls\psa_status_t crypto\mbedtls\psa_generate_key(attributes key)
+observed :crypto.mbedtls\psa_status_t crypto.mbedtls\psa_generate_key(attributes key)
 matched :int (observed = expectedStatus)
 ```
 
@@ -42008,7 +42008,7 @@ psa_status_t psa_generate_key_custom ( const psa_key_attributes_t * attributes ,
 **Форма вызова [`psa_generate_key_custom`](../crypto.lm2#L13288):**
 
 ```lm2
-crypto\mbedtls\psa_generate_key_custom(input_attributes input_custom input_custom_data input_custom_data_length input_key)
+crypto.mbedtls\psa_generate_key_custom(input_attributes input_custom input_custom_data input_custom_data_length input_key)
 ```
 
 <details>
@@ -42071,7 +42071,7 @@ psa_status_t psa_generate_key_ext ( const psa_key_attributes_t * attributes , co
 **Форма вызова [`psa_generate_key_ext`](../crypto.lm2#L13318):**
 
 ```lm2
-crypto\mbedtls\psa_generate_key_ext(input_attributes input_params input_params_data_length input_key)
+crypto.mbedtls\psa_generate_key_ext(input_attributes input_params input_params_data_length input_key)
 ```
 
 <details>
@@ -42124,7 +42124,7 @@ psa_status_t psa_generate_random ( uint8_t * output , size_t output_size )
 **Форма вызова [`psa_generate_random`](../crypto.lm2#L20653):**
 
 ```lm2
-crypto\mbedtls\psa_generate_random(input_output input_output_size)
+crypto.mbedtls\psa_generate_random(input_output input_output_size)
 ```
 
 <a id="worked-capi_f1c3ad50ee95cf3c"></a>
@@ -42133,7 +42133,7 @@ crypto\mbedtls\psa_generate_random(input_output input_output_size)
 Вызовем `psa_generate_random` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-observed :crypto\mbedtls\psa_status_t crypto\mbedtls\psa_generate_random(output output_size)
+observed :crypto.mbedtls\psa_status_t crypto.mbedtls\psa_generate_random(output output_size)
 matched :int (observed = expectedStatus)
 ```
 
@@ -42177,7 +42177,7 @@ static psa_algorithm_t psa_get_key_algorithm ( const psa_key_attributes_t * attr
 **Форма вызова [`psa_get_key_algorithm`](../crypto.lm2#L21543):**
 
 ```lm2
-crypto\mbedtls\psa_get_key_algorithm(input_attributes)
+crypto.mbedtls\psa_get_key_algorithm(input_attributes)
 ```
 
 <details>
@@ -42187,7 +42187,7 @@ crypto\mbedtls\psa_get_key_algorithm(input_attributes)
 
 </details>
 
-**Реализация в заголовке:** [crypto_struct.h:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-413) · [Адаптер LMX: crypto.lm2:21536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21536)
+**Реализация в заголовке:** [crypto_struct.h:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-413) · [LMX adapter: crypto.lm2:21536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21536)
 
 Источник: [crypto.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-293) · [LMX adapter: crypto.lm2:21536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21536) · [crypto.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-303) · [LMX adapter: crypto.lm2:21536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21536)
 
@@ -42246,7 +42246,7 @@ static void aead_info(psa_key_id_t key, psa_algorithm_t alg)
 **Форма вызова [`psa_get_key_attributes`](../crypto.lm2#L11558):**
 
 ```lm2
-crypto\mbedtls\psa_get_key_attributes(input_key input_attributes)
+crypto.mbedtls\psa_get_key_attributes(input_key input_attributes)
 ```
 
 <details>
@@ -42310,7 +42310,7 @@ static void aead_info(psa_key_id_t key, psa_algorithm_t alg)
 **Форма вызова [`psa_get_key_bits`](../crypto.lm2#L21618):**
 
 ```lm2
-crypto\mbedtls\psa_get_key_bits(input_attributes)
+crypto.mbedtls\psa_get_key_bits(input_attributes)
 ```
 
 <details>
@@ -42320,7 +42320,7 @@ crypto\mbedtls\psa_get_key_bits(input_attributes)
 
 </details>
 
-**Реализация в заголовке:** [crypto_struct.h:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-441) · [Адаптер LMX: crypto.lm2:21611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21611)
+**Реализация в заголовке:** [crypto_struct.h:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-441) · [LMX adapter: crypto.lm2:21611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21611)
 
 Источник: [crypto.h:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-353) · [LMX adapter: crypto.lm2:21611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21611) · [crypto.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-363) · [LMX adapter: crypto.lm2:21611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21611) · [aead_demo.c:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fmbedtls%2Fprograms%2Fpsa%2Faead_demo.c&lang=ru#line-173)
 
@@ -42352,7 +42352,7 @@ static inline psa_status_t MBEDTLS_DEPRECATED psa_get_key_domain_parameters ( co
 **Форма вызова [`psa_get_key_domain_parameters`](../crypto.lm2#L13490):**
 
 ```lm2
-crypto\mbedtls\psa_get_key_domain_parameters(input_attributes input_data input_data_size input_data_length)
+crypto.mbedtls\psa_get_key_domain_parameters(input_attributes input_data input_data_size input_data_length)
 ```
 
 <details>
@@ -42363,7 +42363,7 @@ crypto\mbedtls\psa_get_key_domain_parameters(input_attributes input_data input_d
 
 </details>
 
-**Реализация в заголовке:** [crypto_compat.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=ru#line-206) · [Адаптер LMX: crypto.lm2:13477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13477)
+**Реализация в заголовке:** [crypto_compat.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=ru#line-206) · [LMX adapter: crypto.lm2:13477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13477)
 
 Источник: [crypto_compat.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=ru#line-192) · [LMX adapter: crypto.lm2:13477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13477) · [crypto_compat.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=ru#line-206) · [LMX adapter: crypto.lm2:13477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13477)
 
@@ -42392,10 +42392,10 @@ static inline psa_algorithm_t psa_get_key_enrollment_algorithm ( const psa_key_a
 **Форма вызова [`psa_get_key_enrollment_algorithm`](../crypto.lm2#L21550):**
 
 ```lm2
-crypto\mbedtls\psa_get_key_enrollment_algorithm(input_attributes)
+crypto.mbedtls\psa_get_key_enrollment_algorithm(input_attributes)
 ```
 
-**Реализация в заголовке:** [crypto_extra.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-100) · [Адаптер LMX: crypto.lm2:21536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21536)
+**Реализация в заголовке:** [crypto_extra.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-100) · [LMX adapter: crypto.lm2:21536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21536)
 
 Источник: [crypto_extra.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-94) · [LMX adapter: crypto.lm2:21536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21536) · [crypto_extra.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-100) · [LMX adapter: crypto.lm2:21536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21536)
 
@@ -42425,7 +42425,7 @@ static mbedtls_svc_key_id_t psa_get_key_id ( const psa_key_attributes_t * attrib
 **Форма вызова [`psa_get_key_id`](../crypto.lm2#L21532):**
 
 ```lm2
-crypto\mbedtls\psa_get_key_id(input_attributes)
+crypto.mbedtls\psa_get_key_id(input_attributes)
 ```
 
 <details>
@@ -42435,7 +42435,7 @@ crypto\mbedtls\psa_get_key_id(input_attributes)
 
 </details>
 
-**Реализация в заголовке:** [crypto_struct.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-350) · [Адаптер LMX: crypto.lm2:21524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21524)
+**Реализация в заголовке:** [crypto_struct.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-350) · [LMX adapter: crypto.lm2:21524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21524)
 
 Источник: [crypto.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-199) · [LMX adapter: crypto.lm2:21524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21524) · [crypto.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-211) · [LMX adapter: crypto.lm2:21524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21524)
 
@@ -42464,7 +42464,7 @@ static psa_key_lifetime_t psa_get_key_lifetime ( const psa_key_attributes_t * at
 **Форма вызова [`psa_get_key_lifetime`](../crypto.lm2#L21561):**
 
 ```lm2
-crypto\mbedtls\psa_get_key_lifetime(input_attributes)
+crypto.mbedtls\psa_get_key_lifetime(input_attributes)
 ```
 
 <details>
@@ -42474,7 +42474,7 @@ crypto\mbedtls\psa_get_key_lifetime(input_attributes)
 
 </details>
 
-**Реализация в заголовке:** [crypto_struct.h:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-377) · [Адаптер LMX: crypto.lm2:21554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21554)
+**Реализация в заголовке:** [crypto_struct.h:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-377) · [LMX adapter: crypto.lm2:21554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21554)
 
 Источник: [crypto.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-214) · [LMX adapter: crypto.lm2:21554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21554) · [crypto.h:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-224) · [LMX adapter: crypto.lm2:21554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21554)
 
@@ -42507,7 +42507,7 @@ Mbed TLS в настоящее время не возвращает эту ош�
 **Форма вызова [`psa_get_key_slot_number`](../crypto.lm2#L13472):**
 
 ```lm2
-crypto\mbedtls\psa_get_key_slot_number(input_attributes input_slot_number)
+crypto.mbedtls\psa_get_key_slot_number(input_attributes input_slot_number)
 ```
 
 <details>
@@ -42568,7 +42568,7 @@ static void aead_info(psa_key_id_t key, psa_algorithm_t alg)
 **Форма вызова [`psa_get_key_type`](../crypto.lm2#L21572):**
 
 ```lm2
-crypto\mbedtls\psa_get_key_type(input_attributes)
+crypto.mbedtls\psa_get_key_type(input_attributes)
 ```
 
 <details>
@@ -42578,7 +42578,7 @@ crypto\mbedtls\psa_get_key_type(input_attributes)
 
 </details>
 
-**Реализация в заголовке:** [crypto_struct.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-425) · [Адаптер LMX: crypto.lm2:21565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21565)
+**Реализация в заголовке:** [crypto_struct.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-425) · [LMX adapter: crypto.lm2:21565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21565)
 
 Источник: [crypto.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-341) · [LMX adapter: crypto.lm2:21565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21565) · [crypto.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-351) · [LMX adapter: crypto.lm2:21565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21565) · [aead_demo.c:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fmbedtls%2Fprograms%2Fpsa%2Faead_demo.c&lang=ru#line-172)
 
@@ -42607,7 +42607,7 @@ static psa_key_usage_t psa_get_key_usage_flags ( const psa_key_attributes_t * at
 **Форма вызова [`psa_get_key_usage_flags`](../crypto.lm2#L21583):**
 
 ```lm2
-crypto\mbedtls\psa_get_key_usage_flags(input_attributes)
+crypto.mbedtls\psa_get_key_usage_flags(input_attributes)
 ```
 
 <details>
@@ -42617,7 +42617,7 @@ crypto\mbedtls\psa_get_key_usage_flags(input_attributes)
 
 </details>
 
-**Реализация в заголовке:** [crypto_struct.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-401) · [Адаптер LMX: crypto.lm2:21576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21576)
+**Реализация в заголовке:** [crypto_struct.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-401) · [LMX adapter: crypto.lm2:21576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21576)
 
 Источник: [crypto.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-246) · [LMX adapter: crypto.lm2:21576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21576) · [crypto.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-256) · [LMX adapter: crypto.lm2:21576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21576)
 
@@ -42651,7 +42651,7 @@ psa_status_t psa_hash_abort ( psa_hash_operation_t * operation )
 **Форма вызова [`psa_hash_abort`](../crypto.lm2#L22596):**
 
 ```lm2
-crypto\mbedtls\psa_hash_abort(input_operation)
+crypto.mbedtls\psa_hash_abort(input_operation)
 ```
 
 <details>
@@ -42701,7 +42701,7 @@ psa_status_t psa_hash_clone ( const psa_hash_operation_t * source_operation , ps
 **Форма вызова [`psa_hash_clone`](../crypto.lm2#L13221):**
 
 ```lm2
-crypto\mbedtls\psa_hash_clone(input_source_operation input_target_operation)
+crypto.mbedtls\psa_hash_clone(input_source_operation input_target_operation)
 ```
 
 <details>
@@ -42753,7 +42753,7 @@ psa_status_t psa_hash_compare ( psa_algorithm_t alg , const uint8_t * input , si
 **Форма вызова [`psa_hash_compare`](../crypto.lm2#L11707):**
 
 ```lm2
-crypto\mbedtls\psa_hash_compare(input_alg input_input input_input_length input_hash input_hash_length)
+crypto.mbedtls\psa_hash_compare(input_alg input_input input_input_length input_hash input_hash_length)
 ```
 
 <details>
@@ -42807,7 +42807,7 @@ psa_status_t psa_hash_compute ( psa_algorithm_t alg , const uint8_t * input , si
 **Форма вызова [`psa_hash_compute`](../crypto.lm2#L11735):**
 
 ```lm2
-crypto\mbedtls\psa_hash_compute(input_alg input_input input_input_length input_hash input_hash_size input_hash_length)
+crypto.mbedtls\psa_hash_compute(input_alg input_input input_input_length input_hash input_hash_size input_hash_length)
 ```
 
 <details>
@@ -42860,7 +42860,7 @@ psa_status_t psa_hash_finish ( psa_hash_operation_t * operation , uint8_t * hash
 **Форма вызова [`psa_hash_finish`](../crypto.lm2#L19161):**
 
 ```lm2
-crypto\mbedtls\psa_hash_finish(input_operation input_hash input_hash_size input_hash_length)
+crypto.mbedtls\psa_hash_finish(input_operation input_hash input_hash_size input_hash_length)
 ```
 
 <details>
@@ -42904,10 +42904,10 @@ static psa_hash_operation_t psa_hash_operation_init ( void )
 **Форма вызова [`psa_hash_operation_init`](../crypto.lm2#L20805):**
 
 ```lm2
-crypto\mbedtls\psa_hash_operation_init()
+crypto.mbedtls\psa_hash_operation_init()
 ```
 
-**Реализация в заголовке:** [crypto_struct.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-89) · [Адаптер LMX: crypto.lm2:20799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20799)
+**Реализация в заголовке:** [crypto_struct.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-89) · [LMX adapter: crypto.lm2:20799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20799)
 
 Источник: [crypto.h:952](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-952) · [LMX adapter: crypto.lm2:20799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20799) · [crypto.h:954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-954) · [LMX adapter: crypto.lm2:20799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20799)
 
@@ -42945,7 +42945,7 @@ psa_status_t psa_hash_setup ( psa_hash_operation_t * operation , psa_algorithm_t
 **Форма вызова [`psa_hash_setup`](../crypto.lm2#L19136):**
 
 ```lm2
-crypto\mbedtls\psa_hash_setup(input_operation input_alg)
+crypto.mbedtls\psa_hash_setup(input_operation input_alg)
 ```
 
 <details>
@@ -43008,7 +43008,7 @@ psa_status_t psa_hash_update ( psa_hash_operation_t * operation , const uint8_t 
 **Форма вызова [`psa_hash_update`](../crypto.lm2#L19115):**
 
 ```lm2
-crypto\mbedtls\psa_hash_update(input_operation input_input input_input_length)
+crypto.mbedtls\psa_hash_update(input_operation input_input input_input_length)
 ```
 
 <details>
@@ -43058,7 +43058,7 @@ psa_status_t psa_hash_verify ( psa_hash_operation_t * operation , const uint8_t 
 **Форма вызова [`psa_hash_verify`](../crypto.lm2#L19096):**
 
 ```lm2
-crypto\mbedtls\psa_hash_verify(input_operation input_hash input_hash_length)
+crypto.mbedtls\psa_hash_verify(input_operation input_hash input_hash_length)
 ```
 
 <details>
@@ -43140,7 +43140,7 @@ psa_mac_operation_t op = PSA_MAC_OPERATION_INIT;
 **Форма вызова [`psa_import_key`](../crypto.lm2#L13256):**
 
 ```lm2
-crypto\mbedtls\psa_import_key(input_attributes input_data input_data_length input_key)
+crypto.mbedtls\psa_import_key(input_attributes input_data input_data_length input_key)
 ```
 
 <details>
@@ -43188,7 +43188,7 @@ uint32_t psa_interruptible_get_max_ops ( void )
 **Форма вызова [`psa_interruptible_get_max_ops`](../crypto.lm2#L20940):**
 
 ```lm2
-crypto\mbedtls\psa_interruptible_get_max_ops()
+crypto.mbedtls\psa_interruptible_get_max_ops()
 ```
 
 <details>
@@ -43225,7 +43225,7 @@ void psa_interruptible_set_max_ops ( uint32_t max_ops )
 **Форма вызова [`psa_interruptible_set_max_ops`](../crypto.lm2#L22821):**
 
 ```lm2
-crypto\mbedtls\psa_interruptible_set_max_ops(input_max_ops)
+crypto.mbedtls\psa_interruptible_set_max_ops(input_max_ops)
 ```
 
 <details>
@@ -43282,7 +43282,7 @@ static psa_key_attributes_t psa_key_attributes_init ( void )
 **Форма вызова [`psa_key_attributes_init`](../crypto.lm2#L20814):**
 
 ```lm2
-crypto\mbedtls\psa_key_attributes_init()
+crypto.mbedtls\psa_key_attributes_init()
 ```
 
 <a id="worked-capi_25848a56a473e3c9"></a>
@@ -43292,14 +43292,14 @@ crypto\mbedtls\psa_key_attributes_init()
 
 ```lm2
 ReadPsaKeyAttributesInit:
-    return: crypto\mbedtls\psa_key_attributes_t
+    return: crypto.mbedtls\psa_key_attributes_t
     run:
-        return: crypto\mbedtls\psa_key_attributes_init()
+        return: crypto.mbedtls\psa_key_attributes_init()
 ```
 
 При вызове `run` получим значение типа `psa_key_attributes_t`. Его можно передать следующему методу с таким же типом входа.
 
-**Реализация в заголовке:** [crypto_struct.h:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-329) · [Адаптер LMX: crypto.lm2:20808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20808)
+**Реализация в заголовке:** [crypto_struct.h:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-329) · [LMX adapter: crypto.lm2:20808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20808)
 
 Источник: [crypto.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-120) · [LMX adapter: crypto.lm2:20808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20808) · [crypto.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-122) · [LMX adapter: crypto.lm2:20808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20808)
 
@@ -43333,7 +43333,7 @@ psa_status_t psa_key_derivation_abort ( psa_key_derivation_operation_t * operati
 **Форма вызова [`psa_key_derivation_abort`](../crypto.lm2#L22627):**
 
 ```lm2
-crypto\mbedtls\psa_key_derivation_abort(input_operation)
+crypto.mbedtls\psa_key_derivation_abort(input_operation)
 ```
 
 <details>
@@ -43382,7 +43382,7 @@ psa_status_t psa_key_derivation_get_capacity ( const psa_key_derivation_operatio
 **Форма вызова [`psa_key_derivation_get_capacity`](../crypto.lm2#L13508):**
 
 ```lm2
-crypto\mbedtls\psa_key_derivation_get_capacity(input_operation input_capacity)
+crypto.mbedtls\psa_key_derivation_get_capacity(input_operation input_capacity)
 ```
 
 <a id="worked-capi_bac40cc3f1cab66d"></a>
@@ -43391,7 +43391,7 @@ crypto\mbedtls\psa_key_derivation_get_capacity(input_operation input_capacity)
 Вызовем `psa_key_derivation_get_capacity` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-observed :crypto\mbedtls\psa_status_t crypto\mbedtls\psa_key_derivation_get_capacity(operation capacity)
+observed :crypto.mbedtls\psa_status_t crypto.mbedtls\psa_key_derivation_get_capacity(operation capacity)
 matched :int (observed = expectedStatus)
 ```
 
@@ -43444,7 +43444,7 @@ psa_status_t psa_key_derivation_input_bytes ( psa_key_derivation_operation_t * o
 **Форма вызова [`psa_key_derivation_input_bytes`](../crypto.lm2#L19358):**
 
 ```lm2
-crypto\mbedtls\psa_key_derivation_input_bytes(input_operation input_step input_data input_data_length)
+crypto.mbedtls\psa_key_derivation_input_bytes(input_operation input_step input_data input_data_length)
 ```
 
 <details>
@@ -43501,7 +43501,7 @@ psa_status_t psa_key_derivation_input_integer ( psa_key_derivation_operation_t *
 **Форма вызова [`psa_key_derivation_input_integer`](../crypto.lm2#L19438):**
 
 ```lm2
-crypto\mbedtls\psa_key_derivation_input_integer(input_operation input_step input_value)
+crypto.mbedtls\psa_key_derivation_input_integer(input_operation input_step input_value)
 ```
 
 <details>
@@ -43561,7 +43561,7 @@ psa_status_t psa_key_derivation_input_key ( psa_key_derivation_operation_t * ope
 **Форма вызова [`psa_key_derivation_input_key`](../crypto.lm2#L19416):**
 
 ```lm2
-crypto\mbedtls\psa_key_derivation_input_key(input_operation input_step input_key)
+crypto.mbedtls\psa_key_derivation_input_key(input_operation input_step input_key)
 ```
 
 <details>
@@ -43631,7 +43631,7 @@ psa_status_t psa_key_derivation_key_agreement ( psa_key_derivation_operation_t *
 **Форма вызова [`psa_key_derivation_key_agreement`](../crypto.lm2#L19391):**
 
 ```lm2
-crypto\mbedtls\psa_key_derivation_key_agreement(input_operation input_step input_private_key input_peer_key input_peer_key_length)
+crypto.mbedtls\psa_key_derivation_key_agreement(input_operation input_step input_private_key input_peer_key input_peer_key_length)
 ```
 
 <details>
@@ -43678,10 +43678,10 @@ static psa_key_derivation_operation_t psa_key_derivation_operation_init ( void )
 **Форма вызова [`psa_key_derivation_operation_init`](../crypto.lm2#L20823):**
 
 ```lm2
-crypto\mbedtls\psa_key_derivation_operation_init()
+crypto.mbedtls\psa_key_derivation_operation_init()
 ```
 
-**Реализация в заголовке:** [crypto_struct.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-219) · [Адаптер LMX: crypto.lm2:20817](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20817)
+**Реализация в заголовке:** [crypto_struct.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-219) · [LMX adapter: crypto.lm2:20817](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20817)
 
 Источник: [crypto.h:3250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3250) · [LMX adapter: crypto.lm2:20817](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20817) · [crypto.h:3252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3252) · [LMX adapter: crypto.lm2:20817](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20817)
 
@@ -43722,7 +43722,7 @@ psa_status_t psa_key_derivation_output_bytes ( psa_key_derivation_operation_t * 
 **Форма вызова [`psa_key_derivation_output_bytes`](../crypto.lm2#L19488):**
 
 ```lm2
-crypto\mbedtls\psa_key_derivation_output_bytes(input_operation input_output input_output_length)
+crypto.mbedtls\psa_key_derivation_output_bytes(input_operation input_output input_output_length)
 ```
 
 <details>
@@ -43791,7 +43791,7 @@ psa_status_t psa_key_derivation_output_key ( const psa_key_attributes_t * attrib
 **Форма вызова [`psa_key_derivation_output_key`](../crypto.lm2#L13456):**
 
 ```lm2
-crypto\mbedtls\psa_key_derivation_output_key(input_attributes input_operation input_key)
+crypto.mbedtls\psa_key_derivation_output_key(input_attributes input_operation input_key)
 ```
 
 <details>
@@ -43909,7 +43909,7 @@ psa_status_t psa_key_derivation_output_key_custom ( const psa_key_attributes_t *
 **Форма вызова [`psa_key_derivation_output_key_custom`](../crypto.lm2#L13383):**
 
 ```lm2
-crypto\mbedtls\psa_key_derivation_output_key_custom(input_attributes input_operation input_custom input_custom_data input_custom_data_length input_key)
+crypto.mbedtls\psa_key_derivation_output_key_custom(input_attributes input_operation input_custom input_custom_data input_custom_data_length input_key)
 ```
 
 <details>
@@ -43977,7 +43977,7 @@ psa_status_t psa_key_derivation_output_key_ext ( const psa_key_attributes_t * at
 **Форма вызова [`psa_key_derivation_output_key_ext`](../crypto.lm2#L13423):**
 
 ```lm2
-crypto\mbedtls\psa_key_derivation_output_key_ext(input_attributes input_operation input_params input_params_data_length input_key)
+crypto.mbedtls\psa_key_derivation_output_key_ext(input_attributes input_operation input_params input_params_data_length input_key)
 ```
 
 <details>
@@ -44028,7 +44028,7 @@ psa_status_t psa_key_derivation_set_capacity ( psa_key_derivation_operation_t * 
 **Форма вызова [`psa_key_derivation_set_capacity`](../crypto.lm2#L19507):**
 
 ```lm2
-crypto\mbedtls\psa_key_derivation_set_capacity(input_operation input_capacity)
+crypto.mbedtls\psa_key_derivation_set_capacity(input_operation input_capacity)
 ```
 
 <details>
@@ -44080,7 +44080,7 @@ psa_status_t psa_key_derivation_setup ( psa_key_derivation_operation_t * operati
 **Форма вызова [`psa_key_derivation_setup`](../crypto.lm2#L19334):**
 
 ```lm2
-crypto\mbedtls\psa_key_derivation_setup(input_operation input_alg)
+crypto.mbedtls\psa_key_derivation_setup(input_operation input_alg)
 ```
 
 <details>
@@ -44162,7 +44162,7 @@ if (memcmp(output, tmp, output_length) != 0)
 **Форма вызова [`psa_key_derivation_verify_bytes`](../crypto.lm2#L19313):**
 
 ```lm2
-crypto\mbedtls\psa_key_derivation_verify_bytes(input_operation input_expected input_expected_length)
+crypto.mbedtls\psa_key_derivation_verify_bytes(input_operation input_expected input_expected_length)
 ```
 
 <details>
@@ -44222,7 +44222,7 @@ psa_status_t psa_key_derivation_verify_key ( psa_key_derivation_operation_t * op
 **Форма вызова [`psa_key_derivation_verify_key`](../crypto.lm2#L19466):**
 
 ```lm2
-crypto\mbedtls\psa_key_derivation_verify_key(input_operation input_expected)
+crypto.mbedtls\psa_key_derivation_verify_key(input_operation input_expected)
 ```
 
 <details>
@@ -44267,10 +44267,10 @@ static inline int psa_key_handle_is_null ( psa_key_handle_t handle )
 **Форма вызова [`psa_key_handle_is_null`](../crypto.lm2#L21009):**
 
 ```lm2
-crypto\mbedtls\psa_key_handle_is_null(input_handle)
+crypto.mbedtls\psa_key_handle_is_null(input_handle)
 ```
 
-**Реализация в заголовке:** [crypto_compat.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=ru#line-41) · [Адаптер LMX: crypto.lm2:21002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21002)
+**Реализация в заголовке:** [crypto_compat.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=ru#line-41) · [LMX adapter: crypto.lm2:21002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21002)
 
 Источник: [crypto_compat.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=ru#line-35) · [LMX adapter: crypto.lm2:21002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21002) · [crypto_compat.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=ru#line-41) · [LMX adapter: crypto.lm2:21002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21002)
 
@@ -44300,7 +44300,7 @@ static inline int psa_key_id_is_builtin ( psa_key_id_t key_id )
 **Форма вызова [`psa_key_id_is_builtin`](../crypto.lm2#L21035):**
 
 ```lm2
-crypto\mbedtls\psa_key_id_is_builtin(input_key_id)
+crypto.mbedtls\psa_key_id_is_builtin(input_key_id)
 ```
 
 <a id="worked-capi_6d432b0170e1b2c7"></a>
@@ -44309,14 +44309,14 @@ crypto\mbedtls\psa_key_id_is_builtin(input_key_id)
 Сохраним ответ `psa_key_id_is_builtin` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches := 0, flag := crypto\mbedtls\psa_key_id_is_builtin(key_id)
+int: matches := 0, flag := crypto.mbedtls\psa_key_id_is_builtin(key_id)
 if: flag
     matches += 1
 ```
 
 После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
-**Реализация в заголовке:** [crypto_extra.h:696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-696) · [Адаптер LMX: crypto.lm2:21028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21028)
+**Реализация в заголовке:** [crypto_extra.h:696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-696) · [LMX adapter: crypto.lm2:21028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21028)
 
 Источник: [crypto_extra.h:687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-687) · [LMX adapter: crypto.lm2:21028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21028) · [crypto_extra.h:696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-696) · [LMX adapter: crypto.lm2:21028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21028)
 
@@ -44341,10 +44341,10 @@ static inline struct psa_key_policy_s psa_key_policy_init ( void )
 **Форма вызова [`psa_key_policy_init`](../crypto.lm2#L20902):**
 
 ```lm2
-crypto\mbedtls\psa_key_policy_init()
+crypto.mbedtls\psa_key_policy_init()
 ```
 
-**Реализация в заголовке:** [crypto_struct.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-276) · [Адаптер LMX: crypto.lm2:20897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20897)
+**Реализация в заголовке:** [crypto_struct.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-276) · [LMX adapter: crypto.lm2:20897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20897)
 
 Источник: [crypto_struct.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-276) · [LMX adapter: crypto.lm2:20897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20897)
 
@@ -44398,7 +44398,7 @@ int main(void)
 **Форма вызова [`psa_mac_abort`](../crypto.lm2#L22652):**
 
 ```lm2
-crypto\mbedtls\psa_mac_abort(input_operation)
+crypto.mbedtls\psa_mac_abort(input_operation)
 ```
 
 <details>
@@ -44459,7 +44459,7 @@ psa_status_t psa_mac_compute ( mbedtls_svc_key_id_t key , psa_algorithm_t alg , 
 **Форма вызова [`psa_mac_compute`](../crypto.lm2#L11390):**
 
 ```lm2
-crypto\mbedtls\psa_mac_compute(input_key input_alg input_input input_input_length input_mac input_mac_size input_mac_length)
+crypto.mbedtls\psa_mac_compute(input_key input_alg input_input input_input_length input_mac input_mac_size input_mac_length)
 ```
 
 <details>
@@ -44500,10 +44500,10 @@ static psa_mac_operation_t psa_mac_operation_init ( void )
 **Форма вызова [`psa_mac_operation_init`](../crypto.lm2#L20832):**
 
 ```lm2
-crypto\mbedtls\psa_mac_operation_init()
+crypto.mbedtls\psa_mac_operation_init()
 ```
 
-**Реализация в заголовке:** [crypto_struct.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-153) · [Адаптер LMX: crypto.lm2:20826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20826)
+**Реализация в заголовке:** [crypto_struct.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-153) · [LMX adapter: crypto.lm2:20826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20826)
 
 Источник: [crypto.h:1311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-1311) · [LMX adapter: crypto.lm2:20826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20826) · [crypto.h:1313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-1313) · [LMX adapter: crypto.lm2:20826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20826)
 
@@ -44563,7 +44563,7 @@ PSA_CHECK(psa_mac_sign_finish(&op, out, sizeof(out), &out_len));
 **Форма вызова [`psa_mac_sign_finish`](../crypto.lm2#L19617):**
 
 ```lm2
-crypto\mbedtls\psa_mac_sign_finish(input_operation input_mac input_mac_size input_mac_length)
+crypto.mbedtls\psa_mac_sign_finish(input_operation input_mac input_mac_size input_mac_length)
 ```
 
 <details>
@@ -44642,7 +44642,7 @@ PSA_CHECK(psa_mac_sign_setup(&op, key, alg));
 **Форма вызова [`psa_mac_sign_setup`](../crypto.lm2#L19573):**
 
 ```lm2
-crypto\mbedtls\psa_mac_sign_setup(input_operation input_key input_alg)
+crypto.mbedtls\psa_mac_sign_setup(input_operation input_key input_alg)
 ```
 
 <details>
@@ -44726,7 +44726,7 @@ PSA_CHECK(psa_mac_update(&op, msg2_part1, sizeof(msg2_part1)));
 **Форма вызова [`psa_mac_update`](../crypto.lm2#L19527):**
 
 ```lm2
-crypto\mbedtls\psa_mac_update(input_operation input_input input_input_length)
+crypto.mbedtls\psa_mac_update(input_operation input_input input_input_length)
 ```
 
 <details>
@@ -44784,7 +44784,7 @@ psa_status_t psa_mac_verify ( mbedtls_svc_key_id_t key , psa_algorithm_t alg , c
 **Форма вызова [`psa_mac_verify`](../crypto.lm2#L11293):**
 
 ```lm2
-crypto\mbedtls\psa_mac_verify(input_key input_alg input_input input_input_length input_mac input_mac_length)
+crypto.mbedtls\psa_mac_verify(input_key input_alg input_input input_input_length input_mac input_mac_length)
 ```
 
 <details>
@@ -44833,7 +44833,7 @@ psa_status_t psa_mac_verify_finish ( psa_mac_operation_t * operation , const uin
 **Форма вызова [`psa_mac_verify_finish`](../crypto.lm2#L19548):**
 
 ```lm2
-crypto\mbedtls\psa_mac_verify_finish(input_operation input_mac input_mac_length)
+crypto.mbedtls\psa_mac_verify_finish(input_operation input_mac input_mac_length)
 ```
 
 <details>
@@ -44891,7 +44891,7 @@ psa_status_t psa_mac_verify_setup ( psa_mac_operation_t * operation , mbedtls_sv
 **Форма вызова [`psa_mac_verify_setup`](../crypto.lm2#L19591):**
 
 ```lm2
-crypto\mbedtls\psa_mac_verify_setup(input_operation input_key input_alg)
+crypto.mbedtls\psa_mac_verify_setup(input_operation input_key input_alg)
 ```
 
 <details>
@@ -44957,7 +44957,7 @@ psa_status_t psa_open_key ( mbedtls_svc_key_id_t key , psa_key_handle_t * handle
 **Форма вызова [`psa_open_key`](../crypto.lm2#L11582):**
 
 ```lm2
-crypto\mbedtls\psa_open_key(input_key input_handle)
+crypto.mbedtls\psa_open_key(input_key input_handle)
 ```
 
 <details>
@@ -45012,7 +45012,7 @@ psa_status_t psa_pake_abort ( psa_pake_operation_t * operation )
 **Форма вызова [`psa_pake_abort`](../crypto.lm2#L22666):**
 
 ```lm2
-crypto\mbedtls\psa_pake_abort(input_operation)
+crypto.mbedtls\psa_pake_abort(input_operation)
 ```
 
 <details>
@@ -45053,10 +45053,10 @@ static psa_pake_cipher_suite_t psa_pake_cipher_suite_init ( void )
 **Форма вызова [`psa_pake_cipher_suite_init`](../crypto.lm2#L20841):**
 
 ```lm2
-crypto\mbedtls\psa_pake_cipher_suite_init()
+crypto.mbedtls\psa_pake_cipher_suite_init()
 ```
 
-**Реализация в заголовке:** [crypto_extra.h:2129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2129) · [Адаптер LMX: crypto.lm2:20835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20835)
+**Реализация в заголовке:** [crypto_extra.h:2129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2129) · [LMX adapter: crypto.lm2:20835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20835)
 
 Источник: [crypto_extra.h:1360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1360) · [LMX adapter: crypto.lm2:20835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20835) · [crypto_extra.h:1362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1362) · [LMX adapter: crypto.lm2:20835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20835)
 
@@ -45085,10 +45085,10 @@ static psa_algorithm_t psa_pake_cs_get_algorithm ( const psa_pake_cipher_suite_t
 **Форма вызова [`psa_pake_cs_get_algorithm`](../crypto.lm2#L21630):**
 
 ```lm2
-crypto\mbedtls\psa_pake_cs_get_algorithm(input_cipher_suite)
+crypto.mbedtls\psa_pake_cs_get_algorithm(input_cipher_suite)
 ```
 
-**Реализация в заголовке:** [crypto_extra.h:2068](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2068) · [Адаптер LMX: crypto.lm2:21623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21623)
+**Реализация в заголовке:** [crypto_extra.h:2068](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2068) · [LMX adapter: crypto.lm2:21623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21623)
 
 Источник: [crypto_extra.h:1364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1364) · [LMX adapter: crypto.lm2:21623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21623) · [crypto_extra.h:1370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1370) · [LMX adapter: crypto.lm2:21623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21623)
 
@@ -45117,10 +45117,10 @@ static uint16_t psa_pake_cs_get_bits ( const psa_pake_cipher_suite_t * cipher_su
 **Форма вызова [`psa_pake_cs_get_bits`](../crypto.lm2#L21671):**
 
 ```lm2
-crypto\mbedtls\psa_pake_cs_get_bits(input_cipher_suite)
+crypto.mbedtls\psa_pake_cs_get_bits(input_cipher_suite)
 ```
 
-**Реализация в заголовке:** [crypto_extra.h:2107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2107) · [Адаптер LMX: crypto.lm2:21664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21664)
+**Реализация в заголовке:** [crypto_extra.h:2107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2107) · [LMX adapter: crypto.lm2:21664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21664)
 
 Источник: [crypto_extra.h:1424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1424) · [LMX adapter: crypto.lm2:21664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21664) · [crypto_extra.h:1430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1430) · [LMX adapter: crypto.lm2:21664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21664)
 
@@ -45149,10 +45149,10 @@ static psa_pake_family_t psa_pake_cs_get_family ( const psa_pake_cipher_suite_t 
 **Форма вызова [`psa_pake_cs_get_family`](../crypto.lm2#L21649):**
 
 ```lm2
-crypto\mbedtls\psa_pake_cs_get_family(input_cipher_suite)
+crypto.mbedtls\psa_pake_cs_get_family(input_cipher_suite)
 ```
 
-**Реализация в заголовке:** [crypto_extra.h:2101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2101) · [Адаптер LMX: crypto.lm2:21642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21642)
+**Реализация в заголовке:** [crypto_extra.h:2101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2101) · [LMX adapter: crypto.lm2:21642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21642)
 
 Источник: [crypto_extra.h:1415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1415) · [LMX adapter: crypto.lm2:21642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21642) · [crypto_extra.h:1421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1421) · [LMX adapter: crypto.lm2:21642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21642)
 
@@ -45181,10 +45181,10 @@ static psa_algorithm_t psa_pake_cs_get_hash ( const psa_pake_cipher_suite_t * ci
 **Форма вызова [`psa_pake_cs_get_hash`](../crypto.lm2#L21638):**
 
 ```lm2
-crypto\mbedtls\psa_pake_cs_get_hash(input_cipher_suite)
+crypto.mbedtls\psa_pake_cs_get_hash(input_cipher_suite)
 ```
 
-**Реализация в заголовке:** [crypto_extra.h:2113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2113) · [Адаптер LMX: crypto.lm2:21623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21623)
+**Реализация в заголовке:** [crypto_extra.h:2113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2113) · [LMX adapter: crypto.lm2:21623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21623)
 
 Источник: [crypto_extra.h:1433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1433) · [LMX adapter: crypto.lm2:21623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21623) · [crypto_extra.h:1441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1441) · [LMX adapter: crypto.lm2:21623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21623)
 
@@ -45213,10 +45213,10 @@ static psa_pake_primitive_t psa_pake_cs_get_primitive ( const psa_pake_cipher_su
 **Форма вызова [`psa_pake_cs_get_primitive`](../crypto.lm2#L21660):**
 
 ```lm2
-crypto\mbedtls\psa_pake_cs_get_primitive(input_cipher_suite)
+crypto.mbedtls\psa_pake_cs_get_primitive(input_cipher_suite)
 ```
 
-**Реализация в заголовке:** [crypto_extra.h:2085](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2085) · [Адаптер LMX: crypto.lm2:21653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21653)
+**Реализация в заголовке:** [crypto_extra.h:2085](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2085) · [LMX adapter: crypto.lm2:21653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21653)
 
 Источник: [crypto_extra.h:1390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1390) · [LMX adapter: crypto.lm2:21653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21653) · [crypto_extra.h:1396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1396) · [LMX adapter: crypto.lm2:21653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21653)
 
@@ -45244,7 +45244,7 @@ static void psa_pake_cs_set_algorithm ( psa_pake_cipher_suite_t * cipher_suite ,
 **Форма вызова [`psa_pake_cs_set_algorithm`](../crypto.lm2#L19630):**
 
 ```lm2
-crypto\mbedtls\psa_pake_cs_set_algorithm(input_cipher_suite input_algorithm)
+crypto.mbedtls\psa_pake_cs_set_algorithm(input_cipher_suite input_algorithm)
 ```
 
 <details>
@@ -45258,7 +45258,7 @@ cipher_suite , становится неопределенным.
 
 </details>
 
-**Реализация в заголовке:** [crypto_extra.h:2074](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2074) · [Адаптер LMX: crypto.lm2:19622](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19622)
+**Реализация в заголовке:** [crypto_extra.h:2074](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2074) · [LMX adapter: crypto.lm2:19622](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19622)
 
 Источник: [crypto_extra.h:1373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1373) · [LMX adapter: crypto.lm2:19622](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19622) · [crypto_extra.h:1387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1387) · [LMX adapter: crypto.lm2:19622](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19622)
 
@@ -45286,7 +45286,7 @@ static void psa_pake_cs_set_hash ( psa_pake_cipher_suite_t * cipher_suite , psa_
 **Форма вызова [`psa_pake_cs_set_hash`](../crypto.lm2#L19642):**
 
 ```lm2
-crypto\mbedtls\psa_pake_cs_set_hash(input_cipher_suite input_hash)
+crypto.mbedtls\psa_pake_cs_set_hash(input_cipher_suite input_hash)
 ```
 
 <details>
@@ -45300,7 +45300,7 @@ cipher_suite становится неопределенным.
 
 </details>
 
-**Реализация в заголовке:** [crypto_extra.h:2119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2119) · [Адаптер LMX: crypto.lm2:19634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19634)
+**Реализация в заголовке:** [crypto_extra.h:2119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2119) · [LMX adapter: crypto.lm2:19634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19634)
 
 Источник: [crypto_extra.h:1444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1444) · [LMX adapter: crypto.lm2:19634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19634) · [crypto_extra.h:1460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1460) · [LMX adapter: crypto.lm2:19634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19634)
 
@@ -45328,7 +45328,7 @@ static void psa_pake_cs_set_primitive ( psa_pake_cipher_suite_t * cipher_suite ,
 **Форма вызова [`psa_pake_cs_set_primitive`](../crypto.lm2#L19655):**
 
 ```lm2
-crypto\mbedtls\psa_pake_cs_set_primitive(input_cipher_suite input_primitive)
+crypto.mbedtls\psa_pake_cs_set_primitive(input_cipher_suite input_primitive)
 ```
 
 <details>
@@ -45341,7 +45341,7 @@ PSA_ECC_FAMILY_SECP_R1, 256)`.
 
 </details>
 
-**Реализация в заголовке:** [crypto_extra.h:2092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2092) · [Адаптер LMX: crypto.lm2:19647](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19647)
+**Реализация в заголовке:** [crypto_extra.h:2092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2092) · [LMX adapter: crypto.lm2:19647](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19647)
 
 Источник: [crypto_extra.h:1399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1399) · [LMX adapter: crypto.lm2:19647](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19647) · [crypto_extra.h:1412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1412) · [LMX adapter: crypto.lm2:19647](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19647)
 
@@ -45382,7 +45382,7 @@ psa_status_t psa_pake_get_implicit_key ( psa_pake_operation_t * operation , psa_
 **Форма вызова [`psa_pake_get_implicit_key`](../crypto.lm2#L19852):**
 
 ```lm2
-crypto\mbedtls\psa_pake_get_implicit_key(input_operation input_output)
+crypto.mbedtls\psa_pake_get_implicit_key(input_operation input_output)
 ```
 
 <details>
@@ -45445,7 +45445,7 @@ psa_status_t psa_pake_input ( psa_pake_operation_t * operation , psa_pake_step_t
 **Форма вызова [`psa_pake_input`](../crypto.lm2#L19776):**
 
 ```lm2
-crypto\mbedtls\psa_pake_input(input_operation input_step input_input input_input_length)
+crypto.mbedtls\psa_pake_input(input_operation input_step input_input input_input_length)
 ```
 
 <details>
@@ -45489,10 +45489,10 @@ static psa_pake_operation_t psa_pake_operation_init ( void )
 **Форма вызова [`psa_pake_operation_init`](../crypto.lm2#L20850):**
 
 ```lm2
-crypto\mbedtls\psa_pake_operation_init()
+crypto.mbedtls\psa_pake_operation_init()
 ```
 
-**Реализация в заголовке:** [crypto_extra.h:2135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2135) · [Адаптер LMX: crypto.lm2:20844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20844)
+**Реализация в заголовке:** [crypto_extra.h:2135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2135) · [LMX adapter: crypto.lm2:20844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20844)
 
 Источник: [crypto_extra.h:1499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1499) · [LMX adapter: crypto.lm2:20844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20844) · [crypto_extra.h:1501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1501) · [LMX adapter: crypto.lm2:20844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20844)
 
@@ -45537,7 +45537,7 @@ psa_status_t psa_pake_output ( psa_pake_operation_t * operation , psa_pake_step_
 **Форма вызова [`psa_pake_output`](../crypto.lm2#L19805):**
 
 ```lm2
-crypto\mbedtls\psa_pake_output(input_operation input_step input_output input_output_size input_output_length)
+crypto.mbedtls\psa_pake_output(input_operation input_step input_output input_output_size input_output_length)
 ```
 
 <details>
@@ -45599,7 +45599,7 @@ psa_status_t psa_pake_set_password_key ( psa_pake_operation_t * operation , mbed
 **Форма вызова [`psa_pake_set_password_key`](../crypto.lm2#L19728):**
 
 ```lm2
-crypto\mbedtls\psa_pake_set_password_key(input_operation input_password)
+crypto.mbedtls\psa_pake_set_password_key(input_operation input_password)
 ```
 
 <details>
@@ -45650,7 +45650,7 @@ psa_status_t psa_pake_set_peer ( psa_pake_operation_t * operation , const uint8_
 **Форма вызова [`psa_pake_set_peer`](../crypto.lm2#L19679):**
 
 ```lm2
-crypto\mbedtls\psa_pake_set_peer(input_operation input_peer_id input_peer_id_len)
+crypto.mbedtls\psa_pake_set_peer(input_operation input_peer_id input_peer_id_len)
 ```
 
 <details>
@@ -45703,7 +45703,7 @@ psa_status_t psa_pake_set_role ( psa_pake_operation_t * operation , psa_pake_rol
 **Форма вызова [`psa_pake_set_role`](../crypto.lm2#L19750):**
 
 ```lm2
-crypto\mbedtls\psa_pake_set_role(input_operation input_role)
+crypto.mbedtls\psa_pake_set_role(input_operation input_role)
 ```
 
 <details>
@@ -45754,7 +45754,7 @@ psa_status_t psa_pake_set_user ( psa_pake_operation_t * operation , const uint8_
 **Форма вызова [`psa_pake_set_user`](../crypto.lm2#L19701):**
 
 ```lm2
-crypto\mbedtls\psa_pake_set_user(input_operation input_user_id input_user_id_len)
+crypto.mbedtls\psa_pake_set_user(input_operation input_user_id input_user_id_len)
 ```
 
 <details>
@@ -45807,7 +45807,7 @@ psa_status_t psa_pake_setup ( psa_pake_operation_t * operation , const psa_pake_
 **Форма вызова [`psa_pake_setup`](../crypto.lm2#L19828):**
 
 ```lm2
-crypto\mbedtls\psa_pake_setup(input_operation input_cipher_suite)
+crypto.mbedtls\psa_pake_setup(input_operation input_cipher_suite)
 ```
 
 <details>
@@ -45874,7 +45874,7 @@ psa_status_t psa_purge_key ( mbedtls_svc_key_id_t key )
 **Форма вызова [`psa_purge_key`](../crypto.lm2#L10495):**
 
 ```lm2
-crypto\mbedtls\psa_purge_key(input_key)
+crypto.mbedtls\psa_purge_key(input_key)
 ```
 
 <details>
@@ -45918,7 +45918,7 @@ PSA использует внешний генератор случайных ч
 **Форма вызова [`psa_random_deplete`](../crypto.lm2#L20873):**
 
 ```lm2
-crypto\mbedtls\psa_random_deplete()
+crypto.mbedtls\psa_random_deplete()
 ```
 
 <details>
@@ -45971,7 +45971,7 @@ PSA использует внешний генератор случайных ч
 **Форма вызова [`psa_random_reseed`](../crypto.lm2#L10723):**
 
 ```lm2
-crypto\mbedtls\psa_random_reseed(input_perso input_perso_size)
+crypto.mbedtls\psa_random_reseed(input_perso input_perso_size)
 ```
 
 <details>
@@ -46036,7 +46036,7 @@ PSA использует внешний генератор случайных ч
 **Форма вызова [`psa_random_set_prediction_resistance`](../crypto.lm2#L22788):**
 
 ```lm2
-crypto\mbedtls\psa_random_set_prediction_resistance(input_enabled)
+crypto.mbedtls\psa_random_set_prediction_resistance(input_enabled)
 ```
 
 <details>
@@ -46109,7 +46109,7 @@ psa_status_t psa_raw_key_agreement ( psa_algorithm_t alg , mbedtls_svc_key_id_t 
 **Форма вызова [`psa_raw_key_agreement`](../crypto.lm2#L11768):**
 
 ```lm2
-crypto\mbedtls\psa_raw_key_agreement(input_alg input_private_key input_peer_key input_peer_key_length input_output input_output_size input_output_length)
+crypto.mbedtls\psa_raw_key_agreement(input_alg input_private_key input_peer_key input_peer_key_length input_output input_output_size input_output_length)
 ```
 
 <details>
@@ -46161,7 +46161,7 @@ psa_status_t psa_register_se_driver ( psa_key_location_t location , const psa_dr
 **Форма вызова [`psa_register_se_driver`](../crypto.lm2#L11808):**
 
 ```lm2
-crypto\mbedtls\psa_register_se_driver(input_location input_methods)
+crypto.mbedtls\psa_register_se_driver(input_location input_methods)
 ```
 
 <details>
@@ -46204,7 +46204,7 @@ void psa_reset_key_attributes ( psa_key_attributes_t * attributes )
 **Форма вызова [`psa_reset_key_attributes`](../crypto.lm2#L22612):**
 
 ```lm2
-crypto\mbedtls\psa_reset_key_attributes(input_attributes)
+crypto.mbedtls\psa_reset_key_attributes(input_attributes)
 ```
 
 <details>
@@ -46264,7 +46264,7 @@ if (status != PSA_SUCCESS) {
 **Форма вызова [`psa_set_key_algorithm`](../crypto.lm2#L19210):**
 
 ```lm2
-crypto\mbedtls\psa_set_key_algorithm(input_attributes input_alg)
+crypto.mbedtls\psa_set_key_algorithm(input_attributes input_alg)
 ```
 
 <details>
@@ -46283,7 +46283,7 @@ crypto\mbedtls\psa_set_key_algorithm(input_attributes input_alg)
 
 </details>
 
-**Реализация в заголовке:** [crypto_struct.h:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-407) · [Адаптер LMX: crypto.lm2:19203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19203)
+**Реализация в заголовке:** [crypto_struct.h:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-407) · [LMX adapter: crypto.lm2:19203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19203)
 
 Источник: [crypto.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-259) · [LMX adapter: crypto.lm2:19203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19203) · [crypto.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-289) · [LMX adapter: crypto.lm2:19203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19203) · [hmac_demo.c:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fmbedtls%2Fprograms%2Fpsa%2Fhmac_demo.c&lang=ru#line-106)
 
@@ -46331,7 +46331,7 @@ if (status != PSA_SUCCESS) {
 **Форма вызова [`psa_set_key_bits`](../crypto.lm2#L19290):**
 
 ```lm2
-crypto\mbedtls\psa_set_key_bits(input_attributes input_bits)
+crypto.mbedtls\psa_set_key_bits(input_attributes input_bits)
 ```
 
 <details>
@@ -46343,7 +46343,7 @@ crypto\mbedtls\psa_set_key_bits(input_attributes input_bits)
 
 </details>
 
-**Реализация в заголовке:** [crypto_struct.h:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-431) · [Адаптер LMX: crypto.lm2:19282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19282)
+**Реализация в заголовке:** [crypto_struct.h:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-431) · [LMX adapter: crypto.lm2:19282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19282)
 
 Источник: [crypto.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-324) · [LMX adapter: crypto.lm2:19282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19282) · [crypto.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-338) · [LMX adapter: crypto.lm2:19282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19282) · [hmac_demo.c:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fmbedtls%2Fprograms%2Fpsa%2Fhmac_demo.c&lang=ru#line-108)
 
@@ -46376,7 +46376,7 @@ static inline psa_status_t MBEDTLS_DEPRECATED psa_set_key_domain_parameters ( ps
 **Форма вызова [`psa_set_key_domain_parameters`](../crypto.lm2#L19265):**
 
 ```lm2
-crypto\mbedtls\psa_set_key_domain_parameters(input_attributes input_type input_data input_data_length)
+crypto.mbedtls\psa_set_key_domain_parameters(input_attributes input_type input_data input_data_length)
 ```
 
 <details>
@@ -46387,7 +46387,7 @@ crypto\mbedtls\psa_set_key_domain_parameters(input_attributes input_type input_d
 
 </details>
 
-**Реализация в заголовке:** [crypto_compat.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=ru#line-180) · [Адаптер LMX: crypto.lm2:19252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19252)
+**Реализация в заголовке:** [crypto_compat.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=ru#line-180) · [LMX adapter: crypto.lm2:19252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19252)
 
 Источник: [crypto_compat.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=ru#line-164) · [LMX adapter: crypto.lm2:19252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19252) · [crypto_compat.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=ru#line-180) · [LMX adapter: crypto.lm2:19252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19252)
 
@@ -46415,7 +46415,7 @@ static inline void psa_set_key_enrollment_algorithm ( psa_key_attributes_t * att
 **Форма вызова [`psa_set_key_enrollment_algorithm`](../crypto.lm2#L19199):**
 
 ```lm2
-crypto\mbedtls\psa_set_key_enrollment_algorithm(input_attributes input_alg2)
+crypto.mbedtls\psa_set_key_enrollment_algorithm(input_attributes input_alg2)
 ```
 
 <details>
@@ -46427,7 +46427,7 @@ crypto\mbedtls\psa_set_key_enrollment_algorithm(input_attributes input_alg2)
 
 </details>
 
-**Реализация в заголовке:** [crypto_extra.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-87) · [Адаптер LMX: crypto.lm2:19191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19191)
+**Реализация в заголовке:** [crypto_extra.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-87) · [LMX adapter: crypto.lm2:19191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19191)
 
 Источник: [crypto_extra.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-68) · [LMX adapter: crypto.lm2:19191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19191) · [crypto_extra.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-87) · [LMX adapter: crypto.lm2:19191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19191)
 
@@ -46455,7 +46455,7 @@ static void psa_set_key_id ( psa_key_attributes_t * attributes , mbedtls_svc_key
 **Форма вызова [`psa_set_key_id`](../crypto.lm2#L19186):**
 
 ```lm2
-crypto\mbedtls\psa_set_key_id(input_attributes input_key)
+crypto.mbedtls\psa_set_key_id(input_attributes input_key)
 ```
 
 <details>
@@ -46472,7 +46472,7 @@ psa_key_derivation_output_key(), psa_key_derivation_output_key_custom()
 
 </details>
 
-**Реализация в заголовке:** [crypto_struct.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-335) · [Адаптер LMX: crypto.lm2:19178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19178)
+**Реализация в заголовке:** [crypto_struct.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-335) · [LMX adapter: crypto.lm2:19178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19178)
 
 Источник: [crypto.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-124) · [LMX adapter: crypto.lm2:19178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19178) · [crypto.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-148) · [LMX adapter: crypto.lm2:19178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19178)
 
@@ -46500,7 +46500,7 @@ static void psa_set_key_lifetime ( psa_key_attributes_t * attributes , psa_key_l
 **Форма вызова [`psa_set_key_lifetime`](../crypto.lm2#L19223):**
 
 ```lm2
-crypto\mbedtls\psa_set_key_lifetime(input_attributes input_lifetime)
+crypto.mbedtls\psa_set_key_lifetime(input_attributes input_lifetime)
 ```
 
 <details>
@@ -46518,7 +46518,7 @@ psa_key_derivation_output_key(), psa_key_derivation_output_key_custom()
 
 </details>
 
-**Реализация в заголовке:** [crypto_struct.h:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-364) · [Адаптер LMX: crypto.lm2:19215](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19215)
+**Реализация в заголовке:** [crypto_struct.h:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-364) · [LMX adapter: crypto.lm2:19215](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19215)
 
 Источник: [crypto.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-170) · [LMX adapter: crypto.lm2:19215](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19215) · [crypto.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-196) · [LMX adapter: crypto.lm2:19215](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19215)
 
@@ -46546,7 +46546,7 @@ static inline void psa_set_key_slot_number ( psa_key_attributes_t * attributes ,
 **Форма вызова [`psa_set_key_slot_number`](../crypto.lm2#L19235):**
 
 ```lm2
-crypto\mbedtls\psa_set_key_slot_number(input_attributes input_slot_number)
+crypto.mbedtls\psa_set_key_slot_number(input_attributes input_slot_number)
 ```
 
 <a id="worked-capi_8f3143edf734a7dc"></a>
@@ -46556,7 +46556,7 @@ crypto\mbedtls\psa_set_key_slot_number(input_attributes input_slot_number)
 
 ```lm2
 if: settingsChanged
-    crypto\mbedtls\psa_set_key_slot_number(attributes slot_number)
+    crypto.mbedtls\psa_set_key_slot_number(attributes slot_number)
     settingsChanged := 0
 ```
 
@@ -46577,7 +46577,7 @@ if: settingsChanged
 
 </details>
 
-**Реализация в заголовке:** [crypto_extra.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-157) · [Адаптер LMX: crypto.lm2:19228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19228)
+**Реализация в заголовке:** [crypto_extra.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-157) · [LMX adapter: crypto.lm2:19228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19228)
 
 Источник: [crypto_extra.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-134) · [LMX adapter: crypto.lm2:19228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19228) · [crypto_extra.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-157) · [LMX adapter: crypto.lm2:19228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19228)
 
@@ -46625,7 +46625,7 @@ if (status != PSA_SUCCESS) {
 **Форма вызова [`psa_set_key_type`](../crypto.lm2#L19247):**
 
 ```lm2
-crypto\mbedtls\psa_set_key_type(input_attributes input_type)
+crypto.mbedtls\psa_set_key_type(input_attributes input_type)
 ```
 
 <details>
@@ -46637,7 +46637,7 @@ crypto\mbedtls\psa_set_key_type(input_attributes input_type)
 
 </details>
 
-**Реализация в заголовке:** [crypto_struct.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-419) · [Адаптер LMX: crypto.lm2:19240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19240)
+**Реализация в заголовке:** [crypto_struct.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-419) · [LMX adapter: crypto.lm2:19240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19240)
 
 Источник: [crypto.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-306) · [LMX adapter: crypto.lm2:19240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19240) · [crypto.h:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-320) · [LMX adapter: crypto.lm2:19240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19240) · [hmac_demo.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fmbedtls%2Fprograms%2Fpsa%2Fhmac_demo.c&lang=ru#line-107)
 
@@ -46685,7 +46685,7 @@ if (status != PSA_SUCCESS) {
 **Форма вызова [`psa_set_key_usage_flags`](../crypto.lm2#L19277):**
 
 ```lm2
-crypto\mbedtls\psa_set_key_usage_flags(input_attributes input_usage_flags)
+crypto.mbedtls\psa_set_key_usage_flags(input_attributes input_usage_flags)
 ```
 
 <details>
@@ -46699,7 +46699,7 @@ flag использования являются частью политики �
 
 </details>
 
-**Реализация в заголовке:** [crypto_struct.h:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-394) · [Адаптер LMX: crypto.lm2:19270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19270)
+**Реализация в заголовке:** [crypto_struct.h:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-394) · [LMX adapter: crypto.lm2:19270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19270)
 
 Источник: [crypto.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-227) · [LMX adapter: crypto.lm2:19270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19270) · [crypto.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-243) · [LMX adapter: crypto.lm2:19270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19270) · [hmac_demo.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fmbedtls%2Fprograms%2Fpsa%2Fhmac_demo.c&lang=ru#line-105)
 
@@ -46749,7 +46749,7 @@ psa_status_t psa_sign_hash ( mbedtls_svc_key_id_t key , psa_algorithm_t alg , co
 **Форма вызова [`psa_sign_hash`](../crypto.lm2#L11359):**
 
 ```lm2
-crypto\mbedtls\psa_sign_hash(input_key input_alg input_hash input_hash_length input_signature input_signature_size input_signature_length)
+crypto.mbedtls\psa_sign_hash(input_key input_alg input_hash input_hash_length input_signature input_signature_size input_signature_length)
 ```
 
 <details>
@@ -46795,7 +46795,7 @@ psa_status_t psa_sign_hash_abort ( psa_sign_hash_interruptible_operation_t * ope
 **Форма вызова [`psa_sign_hash_abort`](../crypto.lm2#L22680):**
 
 ```lm2
-crypto\mbedtls\psa_sign_hash_abort(input_operation)
+crypto.mbedtls\psa_sign_hash_abort(input_operation)
 ```
 
 <details>
@@ -46864,7 +46864,7 @@ psa_status_t psa_sign_hash_complete ( psa_sign_hash_interruptible_operation_t * 
 **Форма вызова [`psa_sign_hash_complete`](../crypto.lm2#L19920):**
 
 ```lm2
-crypto\mbedtls\psa_sign_hash_complete(input_operation input_signature input_signature_size input_signature_length)
+crypto.mbedtls\psa_sign_hash_complete(input_operation input_signature input_signature_size input_signature_length)
 ```
 
 <details>
@@ -46918,7 +46918,7 @@ uint32_t psa_sign_hash_get_num_ops ( const psa_sign_hash_interruptible_operation
 **Форма вызова [`psa_sign_hash_get_num_ops`](../crypto.lm2#L21686):**
 
 ```lm2
-crypto\mbedtls\psa_sign_hash_get_num_ops(input_operation)
+crypto.mbedtls\psa_sign_hash_get_num_ops(input_operation)
 ```
 
 <a id="worked-capi_c39097a504378de3"></a>
@@ -46927,7 +46927,7 @@ crypto\mbedtls\psa_sign_hash_get_num_ops(input_operation)
 Сравним результат `psa_sign_hash_get_num_ops` с порогом 16, включая саму границу.
 
 ```lm2
-measured :uint32_t crypto\mbedtls\psa_sign_hash_get_num_ops(operation)
+measured :uint32_t crypto.mbedtls\psa_sign_hash_get_num_ops(operation)
 atLeast16 :int (measured >= 16)
 ```
 
@@ -46969,10 +46969,10 @@ static inline struct psa_sign_hash_interruptible_operation_s psa_sign_hash_inter
 **Форма вызова [`psa_sign_hash_interruptible_operation_init`](../crypto.lm2#L20910):**
 
 ```lm2
-crypto\mbedtls\psa_sign_hash_interruptible_operation_init()
+crypto.mbedtls\psa_sign_hash_interruptible_operation_init()
 ```
 
-**Реализация в заголовке:** [crypto_struct.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-477) · [Адаптер LMX: crypto.lm2:20905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20905)
+**Реализация в заголовке:** [crypto_struct.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-477) · [LMX adapter: crypto.lm2:20905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20905)
 
 Источник: [crypto_struct.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-477) · [LMX adapter: crypto.lm2:20905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20905)
 
@@ -47021,7 +47021,7 @@ psa_status_t psa_sign_hash_start ( psa_sign_hash_interruptible_operation_t * ope
 **Форма вызова [`psa_sign_hash_start`](../crypto.lm2#L19885):**
 
 ```lm2
-crypto\mbedtls\psa_sign_hash_start(input_operation input_key input_alg input_hash input_hash_length)
+crypto.mbedtls\psa_sign_hash_start(input_operation input_key input_alg input_hash input_hash_length)
 ```
 
 <details>
@@ -47094,7 +47094,7 @@ psa_status_t psa_sign_message ( mbedtls_svc_key_id_t key , psa_algorithm_t alg ,
 **Форма вызова [`psa_sign_message`](../crypto.lm2#L11483):**
 
 ```lm2
-crypto\mbedtls\psa_sign_message(input_key input_alg input_input input_input_length input_signature input_signature_size input_signature_length)
+crypto.mbedtls\psa_sign_message(input_key input_alg input_input input_input_length input_signature input_signature_size input_signature_length)
 ```
 
 <details>
@@ -47152,7 +47152,7 @@ psa_status_t psa_verify_hash ( mbedtls_svc_key_id_t key , psa_algorithm_t alg , 
 **Форма вызова [`psa_verify_hash`](../crypto.lm2#L11263):**
 
 ```lm2
-crypto\mbedtls\psa_verify_hash(input_key input_alg input_hash input_hash_length input_signature input_signature_length)
+crypto.mbedtls\psa_verify_hash(input_key input_alg input_hash input_hash_length input_signature input_signature_length)
 ```
 
 <details>
@@ -47198,7 +47198,7 @@ psa_status_t psa_verify_hash_abort ( psa_verify_hash_interruptible_operation_t *
 **Форма вызова [`psa_verify_hash_abort`](../crypto.lm2#L22694):**
 
 ```lm2
-crypto\mbedtls\psa_verify_hash_abort(input_operation)
+crypto.mbedtls\psa_verify_hash_abort(input_operation)
 ```
 
 <details>
@@ -47264,7 +47264,7 @@ psa_status_t psa_verify_hash_complete ( psa_verify_hash_interruptible_operation_
 **Форма вызова [`psa_verify_hash_complete`](../crypto.lm2#L22715):**
 
 ```lm2
-crypto\mbedtls\psa_verify_hash_complete(input_operation)
+crypto.mbedtls\psa_verify_hash_complete(input_operation)
 ```
 
 <details>
@@ -47318,7 +47318,7 @@ uint32_t psa_verify_hash_get_num_ops ( const psa_verify_hash_interruptible_opera
 **Форма вызова [`psa_verify_hash_get_num_ops`](../crypto.lm2#L21701):**
 
 ```lm2
-crypto\mbedtls\psa_verify_hash_get_num_ops(input_operation)
+crypto.mbedtls\psa_verify_hash_get_num_ops(input_operation)
 ```
 
 <details>
@@ -47355,10 +47355,10 @@ static inline struct psa_verify_hash_interruptible_operation_s psa_verify_hash_i
 **Форма вызова [`psa_verify_hash_interruptible_operation_init`](../crypto.lm2#L20918):**
 
 ```lm2
-crypto\mbedtls\psa_verify_hash_interruptible_operation_init()
+crypto.mbedtls\psa_verify_hash_interruptible_operation_init()
 ```
 
-**Реализация в заголовке:** [crypto_struct.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-515) · [Адаптер LMX: crypto.lm2:20913](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20913)
+**Реализация в заголовке:** [crypto_struct.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-515) · [LMX adapter: crypto.lm2:20913](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20913)
 
 Источник: [crypto_struct.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-515) · [LMX adapter: crypto.lm2:20913](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20913)
 
@@ -47407,7 +47407,7 @@ psa_status_t psa_verify_hash_start ( psa_verify_hash_interruptible_operation_t *
 **Форма вызова [`psa_verify_hash_start`](../crypto.lm2#L19956):**
 
 ```lm2
-crypto\mbedtls\psa_verify_hash_start(input_operation input_key input_alg input_hash input_hash_length input_signature input_signature_length)
+crypto.mbedtls\psa_verify_hash_start(input_operation input_key input_alg input_hash input_hash_length input_signature input_signature_length)
 ```
 
 <details>
@@ -47475,7 +47475,7 @@ psa_status_t psa_verify_message ( mbedtls_svc_key_id_t key , psa_algorithm_t alg
 **Форма вызова [`psa_verify_message`](../crypto.lm2#L11324):**
 
 ```lm2
-crypto\mbedtls\psa_verify_message(input_key input_alg input_input input_input_length input_signature input_signature_length)
+crypto.mbedtls\psa_verify_message(input_key input_alg input_input input_input_length input_signature input_signature_length)
 ```
 
 <details>
@@ -47516,7 +47516,7 @@ lmx_session_id_bytes(session);
 **Форма вызова [`session_id_bytes`](../typed/session.lm2#L20):**
 
 ```lm2
-crypto\mbedtls\session_id_bytes(input_session)
+crypto.mbedtls\session_id_bytes(input_session)
 ```
 
 <a id="worked-capi_217fa96c0d098830"></a>
@@ -47525,14 +47525,14 @@ crypto\mbedtls\session_id_bytes(input_session)
 Узнаем, сколько символов займёт идентификатор сеанса в шестнадцатеричной записи.
 
 ```lm2
-const: data :@uchar crypto\mbedtls\session_id_bytes(session)
+const: data :@uchar crypto.mbedtls\session_id_bytes(session)
 size_t:
-    used := net\tls\mbedtls\mbedtls_ssl_session_get_id_len(session)
+    used := net.tls\mbedtls\mbedtls_ssl_session_get_id_len(session)
     digits := used * 2
 ```
 
 В буфере 32 байта, но длина может быть меньше. При длине 12 достаточно 24 знаков. При нулевой длине читать `data` не нужно.
 
-**Реализация C** [session_id.h:8 (lmx_session_id_bytes)](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftyped%2Fsession_id.h&lang=ru#line-8) · [Адаптер LMX: session.lm2:17](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftyped%2Fsession.lm2&lang=ru#line-17)
+**Реализация C** [session_id.h:8 (lmx_session_id_bytes)](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftyped%2Fsession_id.h&lang=ru#line-8) · [LMX adapter: session.lm2:17](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftyped%2Fsession.lm2&lang=ru#line-17)
 
 [По теме: Как SSH и TLS проверяют identity и защищают обмен](../../../../html/read.html?doc=html/reading/ssh-files.ru.md&lang=ru)

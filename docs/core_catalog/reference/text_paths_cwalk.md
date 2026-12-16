@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/text_paths_cwalk.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [os\path](../bindings/os.lm2#L5935).
+Адаптеры: [os.path](../bindings/os.lm2#L5935).
 
 Версия: `1.2.9`.
 Записей: **26**; кандидатов вызова: **26**; scalar prototypes: **0**.
 
-Пакеты: `os\path`.
+Пакеты: `os.path`.
 CMake: `LMX::cwalk`.
 
 | Категория | Записи |

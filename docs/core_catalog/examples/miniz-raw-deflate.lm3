@@ -12,11 +12,11 @@ MinizRawDeflate:
                 input[i] := 0x55
             i += 1
         packedSize :size_t 0
-        packed :@ archive\tdefl_compress_mem_to_heap(@input[0] 256 @packedSize 128)
+        packed :@ archive.tdefl_compress_mem_to_heap(@input[0] 256 @packedSize 128)
         if: packed = 0
             return: 1
-        decoded :size_t archive\tinfl_decompress_mem_to_mem(@restored[0] 256 packed packedSize 0)
-        archive\mz_free(packed)
+        decoded :size_t archive.tinfl_decompress_mem_to_mem(@restored[0] 256 packed packedSize 0)
+        archive.mz_free(packed)
         if: decoded != 256 || Standard\memcmp(@input[0] @restored[0] 256) != 0
             return: 1
         Standard\puts("miniz-raw-deflate: ok")

@@ -32,8 +32,8 @@ C99Help_graphics_qoi:
     ---
     Fixture:
         entry :[]char "capi_3d56ff4bdb00c6eb"
-        adapter :[]char "image\\qoi_decode"
-        call :[]char "image\\qoi_decode"
+        adapter :[]char "image.qoi_decode"
+        call :[]char "image.qoi_decode"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "data"
@@ -54,11 +54,11 @@ C99Help_graphics_qoi:
         usage:
             const: data :@
             size :int
-            desc :@image\qoi\qoi_desc
+            desc :@image.qoi\qoi_desc
             channels :int
             return: @
             run:
-                return: image\qoi_decode(data size desc channels)
+                return: image.qoi_decode(data size desc channels)
     ---
     Tests:
         file :[]char "graphics_qoi.help.lm2"
@@ -70,13 +70,13 @@ C99Help_graphics_qoi:
         behavior:
             const: data :@
             size :int
-            desc :@image\qoi\qoi_desc
+            desc :@image.qoi\qoi_desc
             channels :int
             return: int
             check:
                 const: input00_00 :@ data
                 input00_01 :int size
-                input00_02 :@image\qoi\qoi_desc desc
+                input00_02 :@image.qoi\qoi_desc desc
                 input00_03 :int channels
                 actual00 :@ C99Help_graphics_qoi\Examples\usage\run(input00_00 input00_01 input00_02 input00_03)
                 if: actual00 != 0

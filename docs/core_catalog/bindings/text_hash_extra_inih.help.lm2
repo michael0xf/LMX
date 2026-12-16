@@ -35,8 +35,8 @@ C99Help_text_hash_extra_inih:
     ---
     Fixture:
         entry :[]char "capi_1117ef09b39579e4"
-        adapter :[]char "document\\config\\ini_parse_string"
-        call :[]char "document\\config\\ini_parse_string"
+        adapter :[]char "document.config\\ini_parse_string"
+        call :[]char "document.config\\ini_parse_string"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "string"
@@ -51,11 +51,11 @@ C99Help_text_hash_extra_inih:
     Examples:
         usage:
             const: string :@char
-            handler :document\config\inih\ini_handler
+            handler :document.config\inih\ini_handler
             user :@
             return: int
             run:
-                return: document\config\ini_parse_string(string handler user)
+                return: document.config\ini_parse_string(string handler user)
     ---
     Tests:
         file :[]char "text_hash_extra_inih.help.lm2"
@@ -66,12 +66,12 @@ C99Help_text_hash_extra_inih:
         oracle :[]char "Parse [app] followed by an unterminated [broken section header and check that the error line is 2."
         behavior:
             const: string :@char
-            handler :document\config\inih\ini_handler
+            handler :document.config\inih\ini_handler
             user :@
             return: int
             check:
                 const: input00_00 :@char string
-                input00_01 :document\config\inih\ini_handler handler
+                input00_01 :document.config\inih\ini_handler handler
                 input00_02 :@ user
                 actual00 :int C99Help_text_hash_extra_inih\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (2)

@@ -12,7 +12,7 @@ OddBitCount:
     return: int
     run:
         word :uint 7
-        return: code\channel\libcorrect\parity(word)
+        return: code.channel\libcorrect\parity(word)
 ```
 
 Три единицы дают результат 1. Для числа 3 с двумя единицами результат равен 0.
@@ -60,7 +60,7 @@ int chainback_viterbi27 ( void * vit , unsigned char * decoded , unsigned int n_
 **Форма вызова [`chainback_viterbi27`](../code.lm2#L169):**
 
 ```lm2
-code\channel\libcorrect\chainback_viterbi27(input_vit input_decoded input_n_decoded_bits input__mystery)
+code.channel\libcorrect\chainback_viterbi27(input_vit input_decoded input_n_decoded_bits input__mystery)
 ```
 
 **Реализация C:** [fec_shim.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-179)
@@ -93,7 +93,7 @@ int chainback_viterbi29 ( void * vit , unsigned char * decoded , unsigned int n_
 **Форма вызова [`chainback_viterbi29`](../code.lm2#L178):**
 
 ```lm2
-code\channel\libcorrect\chainback_viterbi29(input_vit input_decoded input_n_decoded_bits input__mystery)
+code.channel\libcorrect\chainback_viterbi29(input_vit input_decoded input_n_decoded_bits input__mystery)
 ```
 
 **Реализация C:** [fec_shim.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-203)
@@ -126,7 +126,7 @@ int chainback_viterbi39 ( void * vit , unsigned char * decoded , unsigned int n_
 **Форма вызова [`chainback_viterbi39`](../code.lm2#L187):**
 
 ```lm2
-code\channel\libcorrect\chainback_viterbi39(input_vit input_decoded input_n_decoded_bits input__mystery)
+code.channel\libcorrect\chainback_viterbi39(input_vit input_decoded input_n_decoded_bits input__mystery)
 ```
 
 **Реализация C:** [fec_shim.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-227)
@@ -159,7 +159,7 @@ int chainback_viterbi615 ( void * vit , unsigned char * decoded , unsigned int n
 **Форма вызова [`chainback_viterbi615`](../code.lm2#L196):**
 
 ```lm2
-code\channel\libcorrect\chainback_viterbi615(input_vit input_decoded input_n_decoded_bits input__mystery)
+code.channel\libcorrect\chainback_viterbi615(input_vit input_decoded input_n_decoded_bits input__mystery)
 ```
 
 **Реализация C:** [fec_shim.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-251)
@@ -193,7 +193,7 @@ correct_convolutional * correct_convolutional_create ( size_t inv_rate , size_t 
 **Форма вызова [`correct_convolutional_create`](../code.lm2#L421):**
 
 ```lm2
-code\channel\libcorrect\correct_convolutional_create(input_inv_rate input_order input_poly)
+code.channel\libcorrect\correct_convolutional_create(input_inv_rate input_order input_poly)
 ```
 
 <details>
@@ -235,7 +235,7 @@ ssize_t correct_convolutional_decode ( correct_convolutional * conv , const uint
 **Форма вызова [`correct_convolutional_decode`](../code.lm2#L218):**
 
 ```lm2
-code\channel\libcorrect\correct_convolutional_decode(input_conv input_encoded input_num_encoded_bits input_msg)
+code.channel\libcorrect\correct_convolutional_decode(input_conv input_encoded input_num_encoded_bits input_msg)
 ```
 
 <details>
@@ -284,7 +284,7 @@ ssize_t correct_convolutional_decode_soft ( correct_convolutional * conv , const
 **Форма вызова [`correct_convolutional_decode_soft`](../code.lm2#L259):**
 
 ```lm2
-code\channel\libcorrect\correct_convolutional_decode_soft(input_conv input_encoded input_num_encoded_bits input_msg)
+code.channel\libcorrect\correct_convolutional_decode_soft(input_conv input_encoded input_num_encoded_bits input_msg)
 ```
 
 <details>
@@ -326,7 +326,7 @@ void correct_convolutional_destroy ( correct_convolutional * conv )
 **Форма вызова [`correct_convolutional_destroy`](../code.lm2#L498):**
 
 ```lm2
-code\channel\libcorrect\correct_convolutional_destroy(input_conv)
+code.channel\libcorrect\correct_convolutional_destroy(input_conv)
 ```
 
 **Реализация C:** [convolutional.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fconvolutional.c&lang=ru#line-56)
@@ -361,7 +361,7 @@ size_t correct_convolutional_encode ( correct_convolutional * conv , const uint8
 **Форма вызова [`correct_convolutional_encode`](../code.lm2#L237):**
 
 ```lm2
-code\channel\libcorrect\correct_convolutional_encode(input_conv input_msg input_msg_len input_encoded)
+code.channel\libcorrect\correct_convolutional_encode(input_conv input_msg input_msg_len input_encoded)
 ```
 
 <details>
@@ -405,7 +405,7 @@ size_t correct_convolutional_encode_len ( correct_convolutional * conv , size_t 
 **Форма вызова [`correct_convolutional_encode_len`](../code.lm2#L275):**
 
 ```lm2
-code\channel\libcorrect\correct_convolutional_encode_len(input_conv input_msg_len)
+code.channel\libcorrect\correct_convolutional_encode_len(input_conv input_msg_len)
 ```
 
 <a id="worked-capi_7417b0b7eb49a01f"></a>
@@ -414,7 +414,7 @@ code\channel\libcorrect\correct_convolutional_encode_len(input_conv input_msg_le
 Сравним результат `correct_convolutional_encode_len` с порогом 16, включая саму границу.
 
 ```lm2
-measured :size_t code\channel\libcorrect\correct_convolutional_encode_len(conv msg_len)
+measured :size_t code.channel\libcorrect\correct_convolutional_encode_len(conv msg_len)
 atLeast16 :int (measured >= 16)
 ```
 
@@ -451,7 +451,7 @@ correct_convolutional_sse * correct_convolutional_sse_create ( size_t rate , siz
 **Форма вызова [`correct_convolutional_sse_create`](../code.lm2#L436):**
 
 ```lm2
-code\channel\libcorrect\correct_convolutional_sse_create(input_rate input_order input_poly)
+code.channel\libcorrect\correct_convolutional_sse_create(input_rate input_order input_poly)
 ```
 
 Источник: [correct-sse.h:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-8) · [LMX adapter: code.lm2:425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-425) · [correct-sse.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-13) · [LMX adapter: code.lm2:425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-425)
@@ -482,7 +482,7 @@ ssize_t correct_convolutional_sse_decode ( correct_convolutional_sse * conv , co
 **Форма вызова [`correct_convolutional_sse_decode`](../code.lm2#L293):**
 
 ```lm2
-code\channel\libcorrect\correct_convolutional_sse_decode(input_conv input_encoded input_num_encoded_bits input_msg)
+code.channel\libcorrect\correct_convolutional_sse_decode(input_conv input_encoded input_num_encoded_bits input_msg)
 ```
 
 Источник: [correct-sse.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-23) · [LMX adapter: code.lm2:280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-280)
@@ -513,7 +513,7 @@ ssize_t correct_convolutional_sse_decode_soft ( correct_convolutional_sse * conv
 **Форма вызова [`correct_convolutional_sse_decode_soft`](../code.lm2#L328):**
 
 ```lm2
-code\channel\libcorrect\correct_convolutional_sse_decode_soft(input_conv input_encoded input_num_encoded_bits input_msg)
+code.channel\libcorrect\correct_convolutional_sse_decode_soft(input_conv input_encoded input_num_encoded_bits input_msg)
 ```
 
 Источник: [correct-sse.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-26) · [LMX adapter: code.lm2:314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-314)
@@ -539,7 +539,7 @@ void correct_convolutional_sse_destroy ( correct_convolutional_sse * conv )
 **Форма вызова [`correct_convolutional_sse_destroy`](../code.lm2#L508):**
 
 ```lm2
-code\channel\libcorrect\correct_convolutional_sse_destroy(input_conv)
+code.channel\libcorrect\correct_convolutional_sse_destroy(input_conv)
 ```
 
 Источник: [correct-sse.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-16) · [LMX adapter: code.lm2:503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-503)
@@ -570,7 +570,7 @@ size_t correct_convolutional_sse_encode ( correct_convolutional_sse * conv , con
 **Форма вызова [`correct_convolutional_sse_encode`](../code.lm2#L309):**
 
 ```lm2
-code\channel\libcorrect\correct_convolutional_sse_encode(input_conv input_msg input_msg_len input_encoded)
+code.channel\libcorrect\correct_convolutional_sse_encode(input_conv input_msg input_msg_len input_encoded)
 ```
 
 Источник: [correct-sse.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-20) · [LMX adapter: code.lm2:297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-297)
@@ -599,7 +599,7 @@ size_t correct_convolutional_sse_encode_len ( correct_convolutional_sse * conv ,
 **Форма вызова [`correct_convolutional_sse_encode_len`](../code.lm2#L341):**
 
 ```lm2
-code\channel\libcorrect\correct_convolutional_sse_encode_len(input_conv input_msg_len)
+code.channel\libcorrect\correct_convolutional_sse_encode_len(input_conv input_msg_len)
 ```
 
 Источник: [correct-sse.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-18) · [LMX adapter: code.lm2:333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-333)
@@ -632,7 +632,7 @@ correct_reed_solomon * correct_reed_solomon_create ( uint16_t primitive_polynomi
 **Форма вызова [`correct_reed_solomon_create`](../code.lm2#L453):**
 
 ```lm2
-code\channel\libcorrect\correct_reed_solomon_create(input_primitive_polynomial input_first_consecutive_root input_generator_root_gap input_num_roots)
+code.channel\libcorrect\correct_reed_solomon_create(input_primitive_polynomial input_first_consecutive_root input_generator_root_gap input_num_roots)
 ```
 
 <details>
@@ -670,14 +670,14 @@ MoreSystemsReedSolomonRepair:
             i += 1
         encoded :[255]uchar
         restored :[247]uchar
-        codec :@code\channel\libcorrect\correct_reed_solomon code\channel\libcorrect\correct_reed_solomon_create(CorrectNative\correct_rs_primitive_polynomial_8_4_3_2_0() 1 1 8)
+        codec :@code.channel\libcorrect\correct_reed_solomon code.channel\libcorrect\correct_reed_solomon_create(CorrectNative\correct_rs_primitive_polynomial_8_4_3_2_0() 1 1 8)
         Standard\assert(codec != 0)
-        Standard\assert(code\channel\libcorrect\correct_reed_solomon_encode(codec @message[0] 247 @encoded[0]) = 255)
+        Standard\assert(code.channel\libcorrect\correct_reed_solomon_encode(codec @message[0] 247 @encoded[0]) = 255)
         encoded[1] := encoded[1] ^ 0x55
         encoded[249] := encoded[249] ^ 0xa3
-        Standard\assert(code\channel\libcorrect\correct_reed_solomon_decode(codec @encoded[0] 255 @restored[0]) = 247)
+        Standard\assert(code.channel\libcorrect\correct_reed_solomon_decode(codec @encoded[0] 255 @restored[0]) = 247)
         Standard\assert(Standard\memcmp(@message[0] @restored[0] 247) = 0)
-        code\channel\libcorrect\correct_reed_solomon_destroy(codec)
+        code.channel\libcorrect\correct_reed_solomon_destroy(codec)
         Standard\puts("Reed-Solomon: 2 corrupted bytes repaired")
         return: 0
 ```
@@ -712,7 +712,7 @@ ssize_t correct_reed_solomon_decode ( correct_reed_solomon * rs , const uint8_t 
 **Форма вызова [`correct_reed_solomon_decode`](../code.lm2#L385):**
 
 ```lm2
-code\channel\libcorrect\correct_reed_solomon_decode(input_rs input_encoded input_encoded_length input_msg)
+code.channel\libcorrect\correct_reed_solomon_decode(input_rs input_encoded input_encoded_length input_msg)
 ```
 
 <a id="worked-capi_bb61b7190aef74af"></a>
@@ -722,13 +722,13 @@ code\channel\libcorrect\correct_reed_solomon_decode(input_rs input_encoded input
 
 ```lm2
 ReadCorrectReedSolomonDecode:
-    rs :@code\channel\libcorrect\correct_reed_solomon
+    rs :@code.channel\libcorrect\correct_reed_solomon
     const: encoded :@uint8_t
     encoded_length :size_t
     msg :@uint8_t
     return: native_ssize_t
     run:
-        return: code\channel\libcorrect\correct_reed_solomon_decode(rs encoded encoded_length msg)
+        return: code.channel\libcorrect\correct_reed_solomon_decode(rs encoded encoded_length msg)
 ```
 
 При вызове `run` получим значение типа `native_ssize_t`. Его можно передать следующему методу с таким же типом входа.
@@ -778,7 +778,7 @@ ssize_t correct_reed_solomon_decode_with_erasures ( correct_reed_solomon * rs , 
 **Форма вызова [`correct_reed_solomon_decode_with_erasures`](../code.lm2#L366):**
 
 ```lm2
-code\channel\libcorrect\correct_reed_solomon_decode_with_erasures(input_rs input_encoded input_encoded_length input_erasure_locations input_erasure_length input_msg)
+code.channel\libcorrect\correct_reed_solomon_decode_with_erasures(input_rs input_encoded input_encoded_length input_erasure_locations input_erasure_length input_msg)
 ```
 
 <details>
@@ -824,7 +824,7 @@ void correct_reed_solomon_destroy ( correct_reed_solomon * rs )
 **Форма вызова [`correct_reed_solomon_destroy`](../code.lm2#L520):**
 
 ```lm2
-code\channel\libcorrect\correct_reed_solomon_destroy(input_rs)
+code.channel\libcorrect\correct_reed_solomon_destroy(input_rs)
 ```
 
 <a id="worked-capi_b72530ca8e8be5f3"></a>
@@ -834,7 +834,7 @@ code\channel\libcorrect\correct_reed_solomon_destroy(input_rs)
 
 ```lm2
 if: releasePending
-    code\channel\libcorrect\correct_reed_solomon_destroy(rs)
+    code.channel\libcorrect\correct_reed_solomon_destroy(rs)
     releasePending := 0
 ```
 
@@ -872,7 +872,7 @@ ssize_t correct_reed_solomon_encode ( correct_reed_solomon * rs , const uint8_t 
 **Форма вызова [`correct_reed_solomon_encode`](../code.lm2#L404):**
 
 ```lm2
-code\channel\libcorrect\correct_reed_solomon_encode(input_rs input_msg input_msg_length input_encoded)
+code.channel\libcorrect\correct_reed_solomon_encode(input_rs input_msg input_msg_length input_encoded)
 ```
 
 <details>
@@ -915,7 +915,7 @@ void * create_viterbi27 ( int num_decoded_bits )
 **Форма вызова [`create_viterbi27`](../code.lm2#L17):**
 
 ```lm2
-code\channel\libcorrect\create_viterbi27(input_num_decoded_bits)
+code.channel\libcorrect\create_viterbi27(input_num_decoded_bits)
 ```
 
 <a id="worked-capi_054767d4a3f7c150"></a>
@@ -924,7 +924,7 @@ code\channel\libcorrect\create_viterbi27(input_num_decoded_bits)
 Сохраним адрес, возвращённый `create_viterbi27`, и проверим его перед обращением к данным.
 
 ```lm2
-address :@ code\channel\libcorrect\create_viterbi27(num_decoded_bits)
+address :@ code.channel\libcorrect\create_viterbi27(num_decoded_bits)
 hasAddress :int (address != 0)
 ```
 
@@ -966,7 +966,7 @@ void * create_viterbi29 ( int num_decoded_bits )
 **Форма вызова [`create_viterbi29`](../code.lm2#L23):**
 
 ```lm2
-code\channel\libcorrect\create_viterbi29(input_num_decoded_bits)
+code.channel\libcorrect\create_viterbi29(input_num_decoded_bits)
 ```
 
 **Реализация C:** [fec_shim.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-186)
@@ -998,7 +998,7 @@ void * create_viterbi39 ( int num_decoded_bits )
 **Форма вызова [`create_viterbi39`](../code.lm2#L29):**
 
 ```lm2
-code\channel\libcorrect\create_viterbi39(input_num_decoded_bits)
+code.channel\libcorrect\create_viterbi39(input_num_decoded_bits)
 ```
 
 **Реализация C:** [fec_shim.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-210)
@@ -1030,7 +1030,7 @@ void * create_viterbi615 ( int num_decoded_bits )
 **Форма вызова [`create_viterbi615`](../code.lm2#L35):**
 
 ```lm2
-code\channel\libcorrect\create_viterbi615(input_num_decoded_bits)
+code.channel\libcorrect\create_viterbi615(input_num_decoded_bits)
 ```
 
 **Реализация C:** [fec_shim.c:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-234)
@@ -1061,7 +1061,7 @@ void decode_rs_char ( void * rs , unsigned char * block , int * erasure_location
 **Форма вызова [`decode_rs_char`](../code.lm2#L153):**
 
 ```lm2
-code\channel\libcorrect\decode_rs_char(input_rs input_block input_erasure_locations input_num_erasures)
+code.channel\libcorrect\decode_rs_char(input_rs input_block input_erasure_locations input_num_erasures)
 ```
 
 **Реализация C:** [fec_shim.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-51)
@@ -1089,7 +1089,7 @@ void delete_viterbi27 ( void * vit )
 **Форма вызова [`delete_viterbi27`](../code.lm2#L471):**
 
 ```lm2
-code\channel\libcorrect\delete_viterbi27(input_vit)
+code.channel\libcorrect\delete_viterbi27(input_vit)
 ```
 
 <a id="worked-capi_6f40a0da46ff3025"></a>
@@ -1099,7 +1099,7 @@ code\channel\libcorrect\delete_viterbi27(input_vit)
 
 ```lm2
 if: releasePending
-    code\channel\libcorrect\delete_viterbi27(vit)
+    code.channel\libcorrect\delete_viterbi27(vit)
     releasePending := 0
 ```
 
@@ -1130,7 +1130,7 @@ void delete_viterbi29 ( void * vit )
 **Форма вызова [`delete_viterbi29`](../code.lm2#L476):**
 
 ```lm2
-code\channel\libcorrect\delete_viterbi29(input_vit)
+code.channel\libcorrect\delete_viterbi29(input_vit)
 ```
 
 **Реализация C:** [fec_shim.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-190)
@@ -1158,7 +1158,7 @@ void delete_viterbi39 ( void * vit )
 **Форма вызова [`delete_viterbi39`](../code.lm2#L481):**
 
 ```lm2
-code\channel\libcorrect\delete_viterbi39(input_vit)
+code.channel\libcorrect\delete_viterbi39(input_vit)
 ```
 
 **Реализация C:** [fec_shim.c:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-214)
@@ -1186,7 +1186,7 @@ void delete_viterbi615 ( void * vit )
 **Форма вызова [`delete_viterbi615`](../code.lm2#L486):**
 
 ```lm2
-code\channel\libcorrect\delete_viterbi615(input_vit)
+code.channel\libcorrect\delete_viterbi615(input_vit)
 ```
 
 **Реализация C:** [fec_shim.c:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-238)
@@ -1216,7 +1216,7 @@ void encode_rs_char ( void * rs , const unsigned char * msg , unsigned char * pa
 **Форма вызова [`encode_rs_char`](../code.lm2#L66):**
 
 ```lm2
-code\channel\libcorrect\encode_rs_char(input_rs input_msg input_parity)
+code.channel\libcorrect\encode_rs_char(input_rs input_msg input_parity)
 ```
 
 **Реализация C:** [fec_shim.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-45)
@@ -1244,7 +1244,7 @@ void free_rs_char ( void * rs )
 **Форма вызова [`free_rs_char`](../code.lm2#L463):**
 
 ```lm2
-code\channel\libcorrect\free_rs_char(input_rs)
+code.channel\libcorrect\free_rs_char(input_rs)
 ```
 
 **Реализация C:** [fec_shim.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-37)
@@ -1281,7 +1281,7 @@ void * init_rs_char ( int symbol_size , int primitive_polynomial , int first_con
 **Форма вызова [`init_rs_char`](../code.lm2#L52):**
 
 ```lm2
-code\channel\libcorrect\init_rs_char(input_symbol_size input_primitive_polynomial input_first_consecutive_root input_root_gap input_number_roots input_pad)
+code.channel\libcorrect\init_rs_char(input_symbol_size input_primitive_polynomial input_first_consecutive_root input_root_gap input_number_roots input_pad)
 ```
 
 **Реализация C:** [fec_shim.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-16)
@@ -1312,7 +1312,7 @@ int init_viterbi27 ( void * vit , int _mystery )
 **Форма вызова [`init_viterbi27`](../code.lm2#L78):**
 
 ```lm2
-code\channel\libcorrect\init_viterbi27(input_vit input__mystery)
+code.channel\libcorrect\init_viterbi27(input_vit input__mystery)
 ```
 
 **Реализация C:** [fec_shim.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-168)
@@ -1343,7 +1343,7 @@ int init_viterbi29 ( void * vit , int _mystery )
 **Форма вызова [`init_viterbi29`](../code.lm2#L84):**
 
 ```lm2
-code\channel\libcorrect\init_viterbi29(input_vit input__mystery)
+code.channel\libcorrect\init_viterbi29(input_vit input__mystery)
 ```
 
 **Реализация C:** [fec_shim.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-192)
@@ -1374,7 +1374,7 @@ int init_viterbi39 ( void * vit , int _mystery )
 **Форма вызова [`init_viterbi39`](../code.lm2#L90):**
 
 ```lm2
-code\channel\libcorrect\init_viterbi39(input_vit input__mystery)
+code.channel\libcorrect\init_viterbi39(input_vit input__mystery)
 ```
 
 **Реализация C:** [fec_shim.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-216)
@@ -1405,7 +1405,7 @@ int init_viterbi615 ( void * vit , int _mystery )
 **Форма вызова [`init_viterbi615`](../code.lm2#L96):**
 
 ```lm2
-code\channel\libcorrect\init_viterbi615(input_vit input__mystery)
+code.channel\libcorrect\init_viterbi615(input_vit input__mystery)
 ```
 
 **Реализация C:** [fec_shim.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-240)
@@ -1437,7 +1437,7 @@ static inline int parity ( unsigned int x )
 **Пример LMX:**
 
 ```lm2
-code\channel\libcorrect\parity(7)
+code.channel\libcorrect\parity(7)
 ```
 
 Ожидаемый результат — `1`.
@@ -1445,10 +1445,10 @@ code\channel\libcorrect\parity(7)
 **Форма вызова [`parity`](../code.lm2#L531):**
 
 ```lm2
-code\channel\libcorrect\parity(input_x)
+code.channel\libcorrect\parity(input_x)
 ```
 
-**Реализация в заголовке:** [fec_shim.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-65) · [Адаптер LMX: code.lm2:525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-525)
+**Реализация в заголовке:** [fec_shim.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-65) · [LMX adapter: code.lm2:525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-525)
 
 Источник: [fec_shim.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-64) · [LMX adapter: code.lm2:525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-525) · [fec_shim.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-65) · [LMX adapter: code.lm2:525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-525)
 
@@ -1477,7 +1477,7 @@ int update_viterbi27_blk ( void * vit , unsigned char * encoded_soft , int n_enc
 **Форма вызова [`update_viterbi27_blk`](../code.lm2#L111):**
 
 ```lm2
-code\channel\libcorrect\update_viterbi27_blk(input_vit input_encoded_soft input_n_encoded_groups)
+code.channel\libcorrect\update_viterbi27_blk(input_vit input_encoded_soft input_n_encoded_groups)
 ```
 
 **Реализация C:** [fec_shim.c:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-173)
@@ -1509,7 +1509,7 @@ int update_viterbi29_blk ( void * vit , unsigned char * encoded_soft , int n_enc
 **Форма вызова [`update_viterbi29_blk`](../code.lm2#L119):**
 
 ```lm2
-code\channel\libcorrect\update_viterbi29_blk(input_vit input_encoded_soft input_n_encoded_groups)
+code.channel\libcorrect\update_viterbi29_blk(input_vit input_encoded_soft input_n_encoded_groups)
 ```
 
 **Реализация C:** [fec_shim.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-197)
@@ -1541,7 +1541,7 @@ int update_viterbi39_blk ( void * vit , unsigned char * encoded_soft , int n_enc
 **Форма вызова [`update_viterbi39_blk`](../code.lm2#L127):**
 
 ```lm2
-code\channel\libcorrect\update_viterbi39_blk(input_vit input_encoded_soft input_n_encoded_groups)
+code.channel\libcorrect\update_viterbi39_blk(input_vit input_encoded_soft input_n_encoded_groups)
 ```
 
 **Реализация C:** [fec_shim.c:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-221)
@@ -1573,7 +1573,7 @@ int update_viterbi615_blk ( void * vit , unsigned char * encoded_soft , int n_en
 **Форма вызова [`update_viterbi615_blk`](../code.lm2#L135):**
 
 ```lm2
-code\channel\libcorrect\update_viterbi615_blk(input_vit input_encoded_soft input_n_encoded_groups)
+code.channel\libcorrect\update_viterbi615_blk(input_vit input_encoded_soft input_n_encoded_groups)
 ```
 
 **Реализация C:** [fec_shim.c:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-245)

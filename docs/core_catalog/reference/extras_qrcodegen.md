@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/extras_qrcodegen.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [image\code](../bindings/image.lm2#L1743).
+Адаптеры: [image.code](../bindings/image.lm2#L1743).
 
 Версия: `v1.8.0`.
 Записей: **14**; кандидатов вызова: **13**; scalar prototypes: **0**.
 
-Пакеты: `image\code`.
+Пакеты: `image.code`.
 CMake: `LMX::qrcodegen`.
 
 | Категория | Записи |

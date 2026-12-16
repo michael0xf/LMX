@@ -25,7 +25,7 @@
 
 `f` — APR crypto context для cleanup; `driver` — crypto `driver` для shutdown.
 
-- [`crypto\crypto_cleanup`](../../docs/core_catalog/bindings/crypto.lm2#L445)
+- [`crypto.crypto_cleanup`](../../docs/core_catalog/bindings/crypto.lm2#L445)
 
   Очистите context шифрования/дешифрования.
 
@@ -34,7 +34,7 @@
   **Форма вызова [`apr_crypto_cleanup`](../../docs/core_catalog/bindings/crypto.lm2#L445):**
 
   ```lm2
-  crypto\apr_util\crypto_cleanup(input_f)
+  crypto.apr_util\crypto_cleanup(input_f)
   ```
 
   <a id="worked-capi_d6bb21ee3e862880"></a>
@@ -43,7 +43,7 @@
   Вызовем `crypto_cleanup` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  observed :crypto\apr_util\apr_status_t crypto\apr_util\crypto_cleanup(f)
+  observed :crypto.apr_util\apr_status_t crypto.apr_util\crypto_cleanup(f)
   matched :int (observed = expectedStatus)
   ```
 
@@ -66,7 +66,7 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`crypto\crypto_shutdown`](../../docs/core_catalog/bindings/crypto.lm2#L469)
+- [`crypto.crypto_shutdown`](../../docs/core_catalog/bindings/crypto.lm2#L469)
 
   Завершите работу криптобиблиотеки.
 
@@ -75,7 +75,7 @@
   **Форма вызова [`apr_crypto_shutdown`](../../docs/core_catalog/bindings/crypto.lm2#L469):**
 
   ```lm2
-  crypto\apr_util\crypto_shutdown(input_driver)
+  crypto.apr_util\crypto_shutdown(input_driver)
   ```
 
   <details>
@@ -108,14 +108,14 @@
 | `s`, `n`, `fmt`, `arg`, `varargs` | Выходная строка, ёмкость в байтах, формат и подставляемые значения. |
 | `location`, `methods`, `ctx` | Местоположение защищённого ключа и таблица методов его драйвера; `ctx` — платформенное состояние для завершения работы. |
 
-- [`crypto\crypto_clear`](../../docs/core_catalog/bindings/crypto.lm2#L170)
+- [`crypto.crypto_clear`](../../docs/core_catalog/bindings/crypto.lm2#L170)
 
   Обнуление buffer, предоставляемого при очистке пула.
 
   **Форма вызова [`apr_crypto_clear`](../../docs/core_catalog/bindings/crypto.lm2#L170):**
 
   ```lm2
-  crypto\apr_util\crypto_clear(input_pool input_buffer input_size)
+  crypto.apr_util\crypto_clear(input_pool input_buffer input_size)
   ```
 
   **Реализация C:** [apr_crypto.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-131)
@@ -128,7 +128,7 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`crypto\crypto_error`](../../docs/core_catalog/bindings/crypto.lm2#L361)
+- [`crypto.crypto_error`](../../docs/core_catalog/bindings/crypto.lm2#L361)
 
   Получите результат последней операции над context. Если результат NULL, операция прошла успешно.
 
@@ -137,7 +137,7 @@
   **Форма вызова [`apr_crypto_error`](../../docs/core_catalog/bindings/crypto.lm2#L361):**
 
   ```lm2
-  crypto\apr_util\crypto_error(input_result input_f)
+  crypto.apr_util\crypto_error(input_result input_f)
   ```
 
   **Реализация C:** [apr_crypto.c:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-366)
@@ -150,7 +150,7 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`crypto\crypto_make`](../../docs/core_catalog/bindings/crypto.lm2#L298)
+- [`crypto.crypto_make`](../../docs/core_catalog/bindings/crypto.lm2#L298)
 
   Создайте context для поддержки шифрования. Ключи, сертификаты, алгоритмы и другие parameter будут установлены для каждого context. Одновременно можно создать более одного context. Очистка будет автоматически зарегистрирована в данном пуле, чтобы гарантировать корректное завершение работы. NSS: на данный момент parameter не поддерживаются. OpenSSL: parameter могут иметь ключ "engine", за которым следуют знак равенства и значение.
 
@@ -159,7 +159,7 @@
   **Форма вызова [`apr_crypto_make`](../../docs/core_catalog/bindings/crypto.lm2#L298):**
 
   ```lm2
-  crypto\apr_util\crypto_make(input_f input_driver input_params input_pool)
+  crypto.apr_util\crypto_make(input_f input_driver input_params input_pool)
   ```
 
   **Реализация C:** [apr_crypto.c:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-387)
@@ -172,14 +172,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`crypto\mbedtls_error_add`](../../docs/core_catalog/bindings/crypto.lm2#L10773)
+- [`crypto.mbedtls_error_add`](../../docs/core_catalog/bindings/crypto.lm2#L10773)
 
   Объединяет error code высокого и низкого уровня.
 
   **Форма вызова [`mbedtls_error_add`](../../docs/core_catalog/bindings/crypto.lm2#L10773):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_error_add(input_high input_low input_file input_line)
+  crypto.mbedtls\mbedtls_error_add(input_high input_low input_file input_line)
   ```
 
   <details>
@@ -203,7 +203,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_high_level_strerr`](../../docs/core_catalog/bindings/crypto.lm2#L10021)
+- [`crypto.mbedtls_high_level_strerr`](../../docs/core_catalog/bindings/crypto.lm2#L10021)
 
   Переведите высокоуровневую часть error code Mbed TLS в строковое представление.
 
@@ -212,7 +212,7 @@
   **Форма вызова [`mbedtls_high_level_strerr`](../../docs/core_catalog/bindings/crypto.lm2#L10021):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_high_level_strerr(input_error_code)
+  crypto.mbedtls\mbedtls_high_level_strerr(input_error_code)
   ```
 
   <details>
@@ -232,7 +232,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_low_level_strerr`](../../docs/core_catalog/bindings/crypto.lm2#L10028)
+- [`crypto.mbedtls_low_level_strerr`](../../docs/core_catalog/bindings/crypto.lm2#L10028)
 
   Переведите низкоуровневую часть error code Mbed TLS в строковое представление.
 
@@ -241,7 +241,7 @@
   **Форма вызова [`mbedtls_low_level_strerr`](../../docs/core_catalog/bindings/crypto.lm2#L10028):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_low_level_strerr(input_error_code)
+  crypto.mbedtls\mbedtls_low_level_strerr(input_error_code)
   ```
 
   <a id="worked-capi_55436e5495f22bfd"></a>
@@ -250,7 +250,7 @@
   Сохраним адрес, возвращённый `mbedtls_low_level_strerr`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: address :@char crypto\mbedtls\mbedtls_low_level_strerr(error_code)
+  const: address :@char crypto.mbedtls\mbedtls_low_level_strerr(error_code)
   hasAddress :int (address != 0)
   ```
 
@@ -273,7 +273,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ms_time`](../../docs/core_catalog/bindings/crypto.lm2#L20778)
+- [`crypto.mbedtls_ms_time`](../../docs/core_catalog/bindings/crypto.lm2#L20778)
 
   Получите время в миллисекундах.
 
@@ -282,7 +282,7 @@
   **Форма вызова [`mbedtls_ms_time`](../../docs/core_catalog/bindings/crypto.lm2#L20778):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ms_time()
+  crypto.mbedtls\mbedtls_ms_time()
   ```
 
   <details>
@@ -304,7 +304,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_platform_gmtime_r`](../../docs/core_catalog/bindings/crypto.lm2#L13093)
+- [`crypto.mbedtls_platform_gmtime_r`](../../docs/core_catalog/bindings/crypto.lm2#L13093)
 
   Реализация gmtime_r() для конкретной платформы.
 
@@ -313,7 +313,7 @@
   **Форма вызова [`mbedtls_platform_gmtime_r`](../../docs/core_catalog/bindings/crypto.lm2#L13093):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_platform_gmtime_r(input_tt input_tm_buf)
+  crypto.mbedtls\mbedtls_platform_gmtime_r(input_tt input_tm_buf)
   ```
 
   <details>
@@ -338,14 +338,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_platform_std_nv_seed_read`](../../docs/core_catalog/bindings/crypto.lm2#L20548)
+- [`crypto.mbedtls_platform_std_nv_seed_read`](../../docs/core_catalog/bindings/crypto.lm2#L20548)
 
   Определения внутренних стандартов платформы
 
   **Форма вызова [`mbedtls_platform_std_nv_seed_read`](../../docs/core_catalog/bindings/crypto.lm2#L20548):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_platform_std_nv_seed_read(input_buf input_buf_len)
+  crypto.mbedtls\mbedtls_platform_std_nv_seed_read(input_buf input_buf_len)
   ```
 
   <details>
@@ -365,12 +365,12 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_platform_std_nv_seed_write`](../../docs/core_catalog/bindings/crypto.lm2#L20554)
+- [`crypto.mbedtls_platform_std_nv_seed_write`](../../docs/core_catalog/bindings/crypto.lm2#L20554)
 
   **Форма вызова [`mbedtls_platform_std_nv_seed_write`](../../docs/core_catalog/bindings/crypto.lm2#L20554):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_platform_std_nv_seed_write(input_buf input_buf_len)
+  crypto.mbedtls\mbedtls_platform_std_nv_seed_write(input_buf input_buf_len)
   ```
 
   **Реализация C:** [platform.c:315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-315)
@@ -383,14 +383,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_platform_teardown`](../../docs/core_catalog/bindings/crypto.lm2#L22389)
+- [`crypto.mbedtls_platform_teardown`](../../docs/core_catalog/bindings/crypto.lm2#L22389)
 
   Эта function выполняет любые операции по демонтажу платформы.
 
   **Форма вызова [`mbedtls_platform_teardown`](../../docs/core_catalog/bindings/crypto.lm2#L22389):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_platform_teardown(input_ctx)
+  crypto.mbedtls\mbedtls_platform_teardown(input_ctx)
   ```
 
   <details>
@@ -416,7 +416,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_platform_win32_snprintf`](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a95517ada293c9ca)
+- [`crypto.mbedtls_platform_win32_snprintf`](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a95517ada293c9ca)
 
   Для Windows (включая MSYS2) мы предоставляем собственную фиксированную реализацию.
 
@@ -432,14 +432,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_platform_win32_vsnprintf`](../../docs/core_catalog/bindings/crypto.lm2#L11970)
+- [`crypto.mbedtls_platform_win32_vsnprintf`](../../docs/core_catalog/bindings/crypto.lm2#L11970)
 
   Для старых версий Windows (включая MSYS2) мы предоставляем собственную фиксированную реализацию.
 
   **Форма вызова [`mbedtls_platform_win32_vsnprintf`](../../docs/core_catalog/bindings/crypto.lm2#L11970):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_platform_win32_vsnprintf(input_s input_n input_fmt input_arg)
+  crypto.mbedtls\mbedtls_platform_win32_vsnprintf(input_s input_n input_fmt input_arg)
   ```
 
   **Реализация C:** [platform.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-115)
@@ -452,14 +452,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_strerror`](../../docs/core_catalog/bindings/crypto.lm2#L10788)
+- [`crypto.mbedtls_strerror`](../../docs/core_catalog/bindings/crypto.lm2#L10788)
 
   Переведите error code Mbed TLS в строковое представление. Результат при необходимости усекается и всегда включает null terminator.
 
   **Форма вызова [`mbedtls_strerror`](../../docs/core_catalog/bindings/crypto.lm2#L10788):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_strerror(input_errnum input_buffer input_buflen)
+  crypto.mbedtls\mbedtls_strerror(input_errnum input_buffer input_buflen)
   ```
 
   <details>
@@ -479,7 +479,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\psa_register_se_driver`](../../docs/core_catalog/bindings/crypto.lm2#L11808)
+- [`crypto.psa_register_se_driver`](../../docs/core_catalog/bindings/crypto.lm2#L11808)
 
   Зарегистрируйте драйвер внешнего криптопроцессора (элемента безопасности).
 
@@ -497,7 +497,7 @@
   **Форма вызова [`psa_register_se_driver`](../../docs/core_catalog/bindings/crypto.lm2#L11808):**
 
   ```lm2
-  crypto\mbedtls\psa_register_se_driver(input_location input_methods)
+  crypto.mbedtls\psa_register_se_driver(input_location input_methods)
   ```
 
   <details>
@@ -523,12 +523,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\misuse`](../../docs/core_catalog/bindings/crypto.lm2#L8101)
+- [`crypto.misuse`](../../docs/core_catalog/bindings/crypto.lm2#L8101)
 
   **Форма вызова [`sodium_misuse`](../../docs/core_catalog/bindings/crypto.lm2#L8101):**
 
   ```lm2
-  crypto\libsodium\misuse()
+  crypto.libsodium\misuse()
   ```
 
   **Реализация C:** [core.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcore.c&lang=ru#line-192)
@@ -553,7 +553,7 @@
 
 Методы `runtime_has_*`, `version_get_number` и `interruptible_get_max_ops` не принимают аргументов и возвращают соответствующее свойство среды.
 
-- [`crypto\crypto_driver_name`](../../docs/core_catalog/bindings/crypto.lm2#L480)
+- [`crypto.crypto_driver_name`](../../docs/core_catalog/bindings/crypto.lm2#L480)
 
   Вернуть имя водителя.
 
@@ -562,7 +562,7 @@
   **Форма вызова [`apr_crypto_driver_name`](../../docs/core_catalog/bindings/crypto.lm2#L480):**
 
   ```lm2
-  crypto\apr_util\crypto_driver_name(input_driver)
+  crypto.apr_util\crypto_driver_name(input_driver)
   ```
 
   **Реализация C:** [apr_crypto.c:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-353)
@@ -575,7 +575,7 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`crypto\crypto_get_driver`](../../docs/core_catalog/bindings/crypto.lm2#L347)
+- [`crypto.crypto_get_driver`](../../docs/core_catalog/bindings/crypto.lm2#L347)
 
   Получить структуру драйвера для имени
 
@@ -584,7 +584,7 @@
   **Форма вызова [`apr_crypto_get_driver`](../../docs/core_catalog/bindings/crypto.lm2#L347):**
 
   ```lm2
-  crypto\apr_util\crypto_get_driver(input_driver input_name input_params input_result input_pool)
+  crypto.apr_util\crypto_get_driver(input_driver input_name input_params input_result input_pool)
   ```
 
   <details>
@@ -605,7 +605,7 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`crypto\mbedtls_timing_get_delay`](../../docs/core_catalog/bindings/crypto.lm2#L21048)
+- [`crypto.mbedtls_timing_get_delay`](../../docs/core_catalog/bindings/crypto.lm2#L21048)
 
   Получить статус задержек (Помощник по memory: количество прошедших задержек.)
 
@@ -615,7 +615,7 @@
   **Форма вызова [`mbedtls_timing_get_delay`](../../docs/core_catalog/bindings/crypto.lm2#L21048):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_timing_get_delay(input_data)
+  crypto.mbedtls\mbedtls_timing_get_delay(input_data)
   ```
 
   <details>
@@ -635,7 +635,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_timing_get_final_delay`](../../docs/core_catalog/bindings/crypto.lm2#L21519)
+- [`crypto.mbedtls_timing_get_final_delay`](../../docs/core_catalog/bindings/crypto.lm2#L21519)
 
   Получите окончательную задержку времени
 
@@ -644,7 +644,7 @@
   **Форма вызова [`mbedtls_timing_get_final_delay`](../../docs/core_catalog/bindings/crypto.lm2#L21519):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_timing_get_final_delay(input_data)
+  crypto.mbedtls\mbedtls_timing_get_final_delay(input_data)
   ```
 
   <details>
@@ -664,7 +664,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_timing_get_timer`](../../docs/core_catalog/bindings/crypto.lm2#L20535)
+- [`crypto.mbedtls_timing_get_timer`](../../docs/core_catalog/bindings/crypto.lm2#L20535)
 
   Внутреннее использование
 
@@ -673,7 +673,7 @@
   **Форма вызова [`mbedtls_timing_get_timer`](../../docs/core_catalog/bindings/crypto.lm2#L20535):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_timing_get_timer(input_val input_reset)
+  crypto.mbedtls\mbedtls_timing_get_timer(input_val input_reset)
   ```
 
   <details>
@@ -699,7 +699,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_version_check_feature`](../../docs/core_catalog/bindings/crypto.lm2#L9929)
+- [`crypto.mbedtls_version_check_feature`](../../docs/core_catalog/bindings/crypto.lm2#L9929)
 
   Проверьте, была ли поддержка функции скомпилирована в этот двоичный файл Mbed TLS. Это позволяет вам видеть во время выполнения, была ли библиотека, например, скомпилирована с поддержкой многопоточности или без нее.
 
@@ -708,7 +708,7 @@
   **Форма вызова [`mbedtls_version_check_feature`](../../docs/core_catalog/bindings/crypto.lm2#L9929):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_version_check_feature(input_feature)
+  crypto.mbedtls\mbedtls_version_check_feature(input_feature)
   ```
 
   <a id="worked-capi_13985606d745bab4"></a>
@@ -718,7 +718,7 @@
 
   ```lm2
   int:
-      status := crypto\mbedtls\mbedtls_version_check_feature(feature)
+      status := crypto.mbedtls\mbedtls_version_check_feature(feature)
       present := status = 0
       checkUnavailable := status = -2
   ```
@@ -742,7 +742,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_version_get_number`](../../docs/core_catalog/bindings/crypto.lm2#L20928)
+- [`crypto.mbedtls_version_get_number`](../../docs/core_catalog/bindings/crypto.lm2#L20928)
 
   Получите номер версии.
 
@@ -751,7 +751,7 @@
   **Пример LMX:**
 
   ```lm2
-  crypto\mbedtls\mbedtls_version_get_number()
+  crypto.mbedtls\mbedtls_version_get_number()
   ```
 
   Ожидаемый результат — `50726656`.
@@ -759,7 +759,7 @@
   **Форма вызова [`mbedtls_version_get_number`](../../docs/core_catalog/bindings/crypto.lm2#L20928):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_version_get_number()
+  crypto.mbedtls\mbedtls_version_get_number()
   ```
 
   **Реализация C:** [version.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fversion.c&lang=ru#line-15)
@@ -772,14 +772,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_version_get_string`](../../docs/core_catalog/bindings/crypto.lm2#L21066)
+- [`crypto.mbedtls_version_get_string`](../../docs/core_catalog/bindings/crypto.lm2#L21066)
 
   Получите string версии ("x.y.z").
 
   **Форма вызова [`mbedtls_version_get_string`](../../docs/core_catalog/bindings/crypto.lm2#L21066):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_version_get_string(input_string)
+  crypto.mbedtls\mbedtls_version_get_string(input_string)
   ```
 
   **Реализация C:** [version.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fversion.c&lang=ru#line-20)
@@ -792,14 +792,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_version_get_string_full`](../../docs/core_catalog/bindings/crypto.lm2#L21073)
+- [`crypto.mbedtls_version_get_string_full`](../../docs/core_catalog/bindings/crypto.lm2#L21073)
 
   Получите string полной версии ("Mbed TLS x.y.z").
 
   **Форма вызова [`mbedtls_version_get_string_full`](../../docs/core_catalog/bindings/crypto.lm2#L21073):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_version_get_string_full(input_string)
+  crypto.mbedtls\mbedtls_version_get_string_full(input_string)
   ```
 
   **Реализация C:** [version.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fversion.c&lang=ru#line-26)
@@ -812,7 +812,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\psa_interruptible_get_max_ops`](../../docs/core_catalog/bindings/crypto.lm2#L20940)
+- [`crypto.psa_interruptible_get_max_ops`](../../docs/core_catalog/bindings/crypto.lm2#L20940)
 
   Получите максимальное количество операций, которые может выполнить прерываемая function за один вызов. Это вернет последнее значение, установленное psa_interruptible_set_max_ops() или #PSA_INTERRUPTIBLE_MAX_OPS_UNLIMITED, если эта function никогда не вызывалась.
 
@@ -821,7 +821,7 @@
   **Форма вызова [`psa_interruptible_get_max_ops`](../../docs/core_catalog/bindings/crypto.lm2#L20940):**
 
   ```lm2
-  crypto\mbedtls\psa_interruptible_get_max_ops()
+  crypto.mbedtls\psa_interruptible_get_max_ops()
   ```
 
   <details>
@@ -841,12 +841,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\runtime_has_armcrypto`](../../docs/core_catalog/bindings/crypto.lm2#L6250)
+- [`crypto.runtime_has_armcrypto`](../../docs/core_catalog/bindings/crypto.lm2#L6250)
 
   **Форма вызова [`sodium_runtime_has_armcrypto`](../../docs/core_catalog/bindings/crypto.lm2#L6250):**
 
   ```lm2
-  crypto\libsodium\runtime_has_armcrypto()
+  crypto.libsodium\runtime_has_armcrypto()
   ```
 
   **Реализация C:** [runtime.c:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=ru#line-337)
@@ -859,12 +859,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\runtime_has_avx`](../../docs/core_catalog/bindings/crypto.lm2#L6255)
+- [`crypto.runtime_has_avx`](../../docs/core_catalog/bindings/crypto.lm2#L6255)
 
   **Форма вызова [`sodium_runtime_has_avx`](../../docs/core_catalog/bindings/crypto.lm2#L6255):**
 
   ```lm2
-  crypto\libsodium\runtime_has_avx()
+  crypto.libsodium\runtime_has_avx()
   ```
 
   **Реализация C:** [runtime.c:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=ru#line-367)
@@ -877,12 +877,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\runtime_has_avx2`](../../docs/core_catalog/bindings/crypto.lm2#L6260)
+- [`crypto.runtime_has_avx2`](../../docs/core_catalog/bindings/crypto.lm2#L6260)
 
   **Форма вызова [`sodium_runtime_has_avx2`](../../docs/core_catalog/bindings/crypto.lm2#L6260):**
 
   ```lm2
-  crypto\libsodium\runtime_has_avx2()
+  crypto.libsodium\runtime_has_avx2()
   ```
 
   **Реализация C:** [runtime.c:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=ru#line-373)
@@ -895,12 +895,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\runtime_has_avx512f`](../../docs/core_catalog/bindings/crypto.lm2#L6265)
+- [`crypto.runtime_has_avx512f`](../../docs/core_catalog/bindings/crypto.lm2#L6265)
 
   **Форма вызова [`sodium_runtime_has_avx512f`](../../docs/core_catalog/bindings/crypto.lm2#L6265):**
 
   ```lm2
-  crypto\libsodium\runtime_has_avx512f()
+  crypto.libsodium\runtime_has_avx512f()
   ```
 
   **Реализация C:** [runtime.c:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=ru#line-379)
@@ -913,12 +913,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\runtime_has_neon`](../../docs/core_catalog/bindings/crypto.lm2#L6270)
+- [`crypto.runtime_has_neon`](../../docs/core_catalog/bindings/crypto.lm2#L6270)
 
   **Форма вызова [`sodium_runtime_has_neon`](../../docs/core_catalog/bindings/crypto.lm2#L6270):**
 
   ```lm2
-  crypto\libsodium\runtime_has_neon()
+  crypto.libsodium\runtime_has_neon()
   ```
 
   **Реализация C:** [runtime.c:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=ru#line-331)
@@ -931,12 +931,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\runtime_has_pclmul`](../../docs/core_catalog/bindings/crypto.lm2#L6275)
+- [`crypto.runtime_has_pclmul`](../../docs/core_catalog/bindings/crypto.lm2#L6275)
 
   **Форма вызова [`sodium_runtime_has_pclmul`](../../docs/core_catalog/bindings/crypto.lm2#L6275):**
 
   ```lm2
-  crypto\libsodium\runtime_has_pclmul()
+  crypto.libsodium\runtime_has_pclmul()
   ```
 
   **Реализация C:** [runtime.c:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=ru#line-385)
@@ -949,12 +949,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\runtime_has_rdrand`](../../docs/core_catalog/bindings/crypto.lm2#L6280)
+- [`crypto.runtime_has_rdrand`](../../docs/core_catalog/bindings/crypto.lm2#L6280)
 
   **Форма вызова [`sodium_runtime_has_rdrand`](../../docs/core_catalog/bindings/crypto.lm2#L6280):**
 
   ```lm2
-  crypto\libsodium\runtime_has_rdrand()
+  crypto.libsodium\runtime_has_rdrand()
   ```
 
   **Реализация C:** [runtime.c:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=ru#line-397)
@@ -967,12 +967,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\runtime_has_sse2`](../../docs/core_catalog/bindings/crypto.lm2#L6285)
+- [`crypto.runtime_has_sse2`](../../docs/core_catalog/bindings/crypto.lm2#L6285)
 
   **Форма вызова [`sodium_runtime_has_sse2`](../../docs/core_catalog/bindings/crypto.lm2#L6285):**
 
   ```lm2
-  crypto\libsodium\runtime_has_sse2()
+  crypto.libsodium\runtime_has_sse2()
   ```
 
   **Реализация C:** [runtime.c:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=ru#line-343)
@@ -985,12 +985,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\runtime_has_sse3`](../../docs/core_catalog/bindings/crypto.lm2#L6290)
+- [`crypto.runtime_has_sse3`](../../docs/core_catalog/bindings/crypto.lm2#L6290)
 
   **Форма вызова [`sodium_runtime_has_sse3`](../../docs/core_catalog/bindings/crypto.lm2#L6290):**
 
   ```lm2
-  crypto\libsodium\runtime_has_sse3()
+  crypto.libsodium\runtime_has_sse3()
   ```
 
   **Реализация C:** [runtime.c:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=ru#line-349)
@@ -1003,12 +1003,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\runtime_has_sse41`](../../docs/core_catalog/bindings/crypto.lm2#L6295)
+- [`crypto.runtime_has_sse41`](../../docs/core_catalog/bindings/crypto.lm2#L6295)
 
   **Форма вызова [`sodium_runtime_has_sse41`](../../docs/core_catalog/bindings/crypto.lm2#L6295):**
 
   ```lm2
-  crypto\libsodium\runtime_has_sse41()
+  crypto.libsodium\runtime_has_sse41()
   ```
 
   **Реализация C:** [runtime.c:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=ru#line-361)
@@ -1021,12 +1021,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\runtime_has_ssse3`](../../docs/core_catalog/bindings/crypto.lm2#L6300)
+- [`crypto.runtime_has_ssse3`](../../docs/core_catalog/bindings/crypto.lm2#L6300)
 
   **Форма вызова [`sodium_runtime_has_ssse3`](../../docs/core_catalog/bindings/crypto.lm2#L6300):**
 
   ```lm2
-  crypto\libsodium\runtime_has_ssse3()
+  crypto.libsodium\runtime_has_ssse3()
   ```
 
   **Реализация C:** [runtime.c:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=ru#line-355)
@@ -1048,7 +1048,7 @@
 MbedMajorVersion:
     return: uint
     run:
-        version :uint crypto\mbedtls\mbedtls_version_get_number()
+        version :uint crypto.mbedtls\mbedtls_version_get_number()
         return: version >> 24
 ```
 
@@ -1066,7 +1066,7 @@ MbedMajorVersion:
 
 `pool` владеет состоянием APR crypto init. `psa_crypto_init` и `sodium_init` вызываются без аргументов.
 
-- [`crypto\crypto_init`](../../docs/core_catalog/bindings/crypto.lm2#L457)
+- [`crypto.crypto_init`](../../docs/core_catalog/bindings/crypto.lm2#L457)
 
   Выполните однократную инициализацию. Звоните только один раз.
 
@@ -1075,7 +1075,7 @@ MbedMajorVersion:
   **Форма вызова [`apr_crypto_init`](../../docs/core_catalog/bindings/crypto.lm2#L457):**
 
   ```lm2
-  crypto\apr_util\crypto_init(input_pool)
+  crypto.apr_util\crypto_init(input_pool)
   ```
 
   <a id="worked-capi_9fc638f157ca79a3"></a>
@@ -1084,7 +1084,7 @@ MbedMajorVersion:
   Вызовем `crypto_init` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  observed :crypto\apr_util\apr_status_t crypto\apr_util\crypto_init(pool)
+  observed :crypto.apr_util\apr_status_t crypto.apr_util\crypto_init(pool)
   matched :int (observed = expectedStatus)
   ```
 
@@ -1100,7 +1100,7 @@ MbedMajorVersion:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`crypto\psa_crypto_init`](../../docs/core_catalog/bindings/crypto.lm2#L20864)
+- [`crypto.psa_crypto_init`](../../docs/core_catalog/bindings/crypto.lm2#L20864)
 
   Инициализация библиотеки.
 
@@ -1138,7 +1138,7 @@ MbedMajorVersion:
   **Форма вызова [`psa_crypto_init`](../../docs/core_catalog/bindings/crypto.lm2#L20864):**
 
   ```lm2
-  crypto\mbedtls\psa_crypto_init()
+  crypto.mbedtls\psa_crypto_init()
   ```
 
   <details>
@@ -1163,12 +1163,12 @@ MbedMajorVersion:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\init`](../../docs/core_catalog/bindings/crypto.lm2#L6431)
+- [`crypto.init`](../../docs/core_catalog/bindings/crypto.lm2#L6431)
 
   **Форма вызова [`sodium_init`](../../docs/core_catalog/bindings/crypto.lm2#L6431):**
 
   ```lm2
-  crypto\libsodium\init()
+  crypto.libsodium\init()
   ```
 
   **Реализация C:** [core.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcore.c&lang=ru#line-28)
@@ -1197,16 +1197,16 @@ MbedMajorVersion:
           key :[SodiumNative\crypto_auth_hmacsha256_KEYBYTES()]uchar
           tag :[SodiumNative\crypto_auth_hmacsha256_BYTES()]uchar
           message :[]uchar [97 109 111 117 110 116 61 49 48 0]
-          Standard\assert(crypto\libsodium\init() >= 0)
+          Standard\assert(crypto.libsodium\init() >= 0)
           i :uint 0
           while: i < SodiumNative\crypto_auth_hmacsha256_KEYBYTES()
               key[i] := i
               i += 1
-          Standard\assert(crypto\libsodium\crypto_auth_hmacsha256(@tag[0] @message[0] 9 @key[0]) = 0)
-          Standard\assert(crypto\libsodium\crypto_auth_hmacsha256_verify(@tag[0] @message[0] 9 @key[0]) = 0)
+          Standard\assert(crypto.libsodium\crypto_auth_hmacsha256(@tag[0] @message[0] 9 @key[0]) = 0)
+          Standard\assert(crypto.libsodium\crypto_auth_hmacsha256_verify(@tag[0] @message[0] 9 @key[0]) = 0)
           message[8] := 57
-          Standard\assert(crypto\libsodium\crypto_auth_hmacsha256_verify(@tag[0] @message[0] 9 @key[0]) != 0)
-          crypto\libsodium\memzero(@key[0] SodiumNative\crypto_auth_hmacsha256_KEYBYTES())
+          Standard\assert(crypto.libsodium\crypto_auth_hmacsha256_verify(@tag[0] @message[0] 9 @key[0]) != 0)
+          crypto.libsodium\memzero(@key[0] SodiumNative\crypto_auth_hmacsha256_KEYBYTES())
           i := 0
           while: i < SodiumNative\crypto_auth_hmacsha256_KEYBYTES()
               Standard\assert(key[i] = 0)
@@ -1232,14 +1232,14 @@ MbedMajorVersion:
 | `threshold`, `max_ops` | Порог диагностических сообщений; `max_ops` ограничивает объём работы между возобновлениями прерываемой операции PSA. |
 | `ctx`, `handler` | Платформенное состояние для инициализации и callback sodium для критической ошибки использования API. |
 
-- [`crypto\mbedtls_debug_set_threshold`](../../docs/core_catalog/bindings/crypto.lm2#L10039)
+- [`crypto.mbedtls_debug_set_threshold`](../../docs/core_catalog/bindings/crypto.lm2#L10039)
 
   Установите пороговый уровень ошибок для глобальной обработки всех выходных данных отладки. Сообщения отладки, уровень которых превышает пороговое значение, отбрасываются. (Значение по умолчанию: 0 = Без отладки)
 
   **Форма вызова [`mbedtls_debug_set_threshold`](../../docs/core_catalog/bindings/crypto.lm2#L10039):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_debug_set_threshold(input_threshold)
+  crypto.mbedtls\mbedtls_debug_set_threshold(input_threshold)
   ```
 
   **Реализация C:** [debug.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdebug.c&lang=ru#line-36)
@@ -1252,7 +1252,7 @@ MbedMajorVersion:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_platform_set_exit`](../../docs/core_catalog/bindings/crypto.lm2#L10364)
+- [`crypto.mbedtls_platform_set_exit`](../../docs/core_catalog/bindings/crypto.lm2#L10364)
 
   Эта function динамически настраивает function выхода, которая вызывается, когда function mbedtls_exit() вызывается библиотекой.
 
@@ -1261,7 +1261,7 @@ MbedMajorVersion:
   **Форма вызова [`mbedtls_platform_set_exit`](../../docs/core_catalog/bindings/crypto.lm2#L10364):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_platform_set_exit(input_exit_func)
+  crypto.mbedtls\mbedtls_platform_set_exit(input_exit_func)
   ```
 
   <a id="worked-capi_0e5afdb261fc146b"></a>
@@ -1271,7 +1271,7 @@ MbedMajorVersion:
 
   ```lm2
   int:
-      status := crypto\mbedtls\mbedtls_platform_set_exit(exit_func)
+      status := crypto.mbedtls\mbedtls_platform_set_exit(exit_func)
       succeeded := status = 0
   ```
 
@@ -1287,7 +1287,7 @@ MbedMajorVersion:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_platform_set_fprintf`](../../docs/core_catalog/bindings/crypto.lm2#L10377)
+- [`crypto.mbedtls_platform_set_fprintf`](../../docs/core_catalog/bindings/crypto.lm2#L10377)
 
   Эта function динамически настраивает function fprintf, которая вызывается, когда библиотека вызывает function mbedtls_fprintf().
 
@@ -1296,7 +1296,7 @@ MbedMajorVersion:
   **Форма вызова [`mbedtls_platform_set_fprintf`](../../docs/core_catalog/bindings/crypto.lm2#L10377):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_platform_set_fprintf(input_fprintf_func)
+  crypto.mbedtls\mbedtls_platform_set_fprintf(input_fprintf_func)
   ```
 
   **Реализация C:** [platform.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-210)
@@ -1309,7 +1309,7 @@ MbedMajorVersion:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_platform_set_nv_seed`](../../docs/core_catalog/bindings/crypto.lm2#L11057)
+- [`crypto.mbedtls_platform_set_nv_seed`](../../docs/core_catalog/bindings/crypto.lm2#L11057)
 
   Эта function позволяет настраивать собственные function записи и чтения исходного файла.
 
@@ -1318,7 +1318,7 @@ MbedMajorVersion:
   **Форма вызова [`mbedtls_platform_set_nv_seed`](../../docs/core_catalog/bindings/crypto.lm2#L11057):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_platform_set_nv_seed(input_nv_seed_read_func input_nv_seed_write_func)
+  crypto.mbedtls\mbedtls_platform_set_nv_seed(input_nv_seed_read_func input_nv_seed_write_func)
   ```
 
   **Реализация C:** [platform.c:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-371)
@@ -1331,7 +1331,7 @@ MbedMajorVersion:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_platform_set_printf`](../../docs/core_catalog/bindings/crypto.lm2#L10390)
+- [`crypto.mbedtls_platform_set_printf`](../../docs/core_catalog/bindings/crypto.lm2#L10390)
 
   Эта function динамически настраивает function snprintf, которая вызывается, когда библиотека вызывает function mbedtls_snprintf().
 
@@ -1340,7 +1340,7 @@ MbedMajorVersion:
   **Форма вызова [`mbedtls_platform_set_printf`](../../docs/core_catalog/bindings/crypto.lm2#L10390):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_platform_set_printf(input_printf_func)
+  crypto.mbedtls\mbedtls_platform_set_printf(input_printf_func)
   ```
 
   **Реализация C:** [platform.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-185)
@@ -1353,7 +1353,7 @@ MbedMajorVersion:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_platform_set_setbuf`](../../docs/core_catalog/bindings/crypto.lm2#L10402)
+- [`crypto.mbedtls_platform_set_setbuf`](../../docs/core_catalog/bindings/crypto.lm2#L10402)
 
   Динамически настройте function, которая вызывается, когда function mbedtls_setbuf() вызывается библиотекой.
 
@@ -1362,7 +1362,7 @@ MbedMajorVersion:
   **Форма вызова [`mbedtls_platform_set_setbuf`](../../docs/core_catalog/bindings/crypto.lm2#L10402):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_platform_set_setbuf(input_setbuf_func)
+  crypto.mbedtls\mbedtls_platform_set_setbuf(input_setbuf_func)
   ```
 
   **Реализация C:** [platform.c:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-232)
@@ -1375,7 +1375,7 @@ MbedMajorVersion:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_platform_set_snprintf`](../../docs/core_catalog/bindings/crypto.lm2#L10415)
+- [`crypto.mbedtls_platform_set_snprintf`](../../docs/core_catalog/bindings/crypto.lm2#L10415)
 
   Эта function позволяет настроить пользовательский pointer function snprintf.
 
@@ -1384,7 +1384,7 @@ MbedMajorVersion:
   **Форма вызова [`mbedtls_platform_set_snprintf`](../../docs/core_catalog/bindings/crypto.lm2#L10415):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_platform_set_snprintf(input_snprintf_func)
+  crypto.mbedtls\mbedtls_platform_set_snprintf(input_snprintf_func)
   ```
 
   **Реализация C:** [platform.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-104)
@@ -1397,7 +1397,7 @@ MbedMajorVersion:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_platform_set_time`](../../docs/core_catalog/bindings/crypto.lm2#L10427)
+- [`crypto.mbedtls_platform_set_time`](../../docs/core_catalog/bindings/crypto.lm2#L10427)
 
   Установите свой собственный pointer function времени
 
@@ -1406,7 +1406,7 @@ MbedMajorVersion:
   **Форма вызова [`mbedtls_platform_set_time`](../../docs/core_catalog/bindings/crypto.lm2#L10427):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_platform_set_time(input_time_func)
+  crypto.mbedtls\mbedtls_platform_set_time(input_time_func)
   ```
 
   **Реализация C:** [platform.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-279)
@@ -1419,7 +1419,7 @@ MbedMajorVersion:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_platform_set_vsnprintf`](../../docs/core_catalog/bindings/crypto.lm2#L10440)
+- [`crypto.mbedtls_platform_set_vsnprintf`](../../docs/core_catalog/bindings/crypto.lm2#L10440)
 
   Установите свой собственный function pointer snprintf
 
@@ -1428,7 +1428,7 @@ MbedMajorVersion:
   **Форма вызова [`mbedtls_platform_set_vsnprintf`](../../docs/core_catalog/bindings/crypto.lm2#L10440):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_platform_set_vsnprintf(input_vsnprintf_func)
+  crypto.mbedtls\mbedtls_platform_set_vsnprintf(input_vsnprintf_func)
   ```
 
   **Реализация C:** [platform.c:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-160)
@@ -1441,7 +1441,7 @@ MbedMajorVersion:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_platform_setup`](../../docs/core_catalog/bindings/crypto.lm2#L22380)
+- [`crypto.mbedtls_platform_setup`](../../docs/core_catalog/bindings/crypto.lm2#L22380)
 
   Эта function выполняет любые операции инициализации, специфичные для платформы.
 
@@ -1450,7 +1450,7 @@ MbedMajorVersion:
   **Форма вызова [`mbedtls_platform_setup`](../../docs/core_catalog/bindings/crypto.lm2#L22380):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_platform_setup(input_ctx)
+  crypto.mbedtls\mbedtls_platform_setup(input_ctx)
   ```
 
   <details>
@@ -1476,14 +1476,14 @@ MbedMajorVersion:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_threading_set_alt`](../../docs/core_catalog/bindings/crypto.lm2#L11680)
+- [`crypto.mbedtls_threading_set_alt`](../../docs/core_catalog/bindings/crypto.lm2#L11680)
 
   Установите pointer function реализации альтернативной потоковой передачи и инициализируйте глобальные mutex. Если она используется, эта function должна быть вызвана один раз в main thread перед вызовом любой другой function Mbed TLS, а mbedtls_threading_free_alt() должна быть вызвана один раз в main thread после всех других function Mbed TLS.
 
   **Форма вызова [`mbedtls_threading_set_alt`](../../docs/core_catalog/bindings/crypto.lm2#L11680):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_threading_set_alt(input_mutex_init input_mutex_free input_mutex_lock input_mutex_unlock)
+  crypto.mbedtls\mbedtls_threading_set_alt(input_mutex_init input_mutex_free input_mutex_lock input_mutex_unlock)
   ```
 
   <details>
@@ -1511,14 +1511,14 @@ MbedMajorVersion:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_timing_set_delay`](../../docs/core_catalog/bindings/crypto.lm2#L11953)
+- [`crypto.mbedtls_timing_set_delay`](../../docs/core_catalog/bindings/crypto.lm2#L11953)
 
   Установите пару задержек для просмотра (см. `mbedtls_timing_get_delay`().)
 
   **Форма вызова [`mbedtls_timing_set_delay`](../../docs/core_catalog/bindings/crypto.lm2#L11953):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_timing_set_delay(input_data input_int_ms input_fin_ms)
+  crypto.mbedtls\mbedtls_timing_set_delay(input_data input_int_ms input_fin_ms)
   ```
 
   <details>
@@ -1540,14 +1540,14 @@ MbedMajorVersion:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\psa_interruptible_set_max_ops`](../../docs/core_catalog/bindings/crypto.lm2#L22821)
+- [`crypto.psa_interruptible_set_max_ops`](../../docs/core_catalog/bindings/crypto.lm2#L22821)
 
   Установите максимальное количество операций, которые может выполнить прерываемая function за один вызов.
 
   **Форма вызова [`psa_interruptible_set_max_ops`](../../docs/core_catalog/bindings/crypto.lm2#L22821):**
 
   ```lm2
-  crypto\mbedtls\psa_interruptible_set_max_ops(input_max_ops)
+  crypto.mbedtls\psa_interruptible_set_max_ops(input_max_ops)
   ```
 
   <details>
@@ -1587,14 +1587,14 @@ MbedMajorVersion:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\set_misuse_handler`](../../docs/core_catalog/bindings/crypto.lm2#L8364)
+- [`crypto.set_misuse_handler`](../../docs/core_catalog/bindings/crypto.lm2#L8364)
 
   LCOV_EXCL_STOP
 
   **Форма вызова [`sodium_set_misuse_handler`](../../docs/core_catalog/bindings/crypto.lm2#L8364):**
 
   ```lm2
-  crypto\libsodium\set_misuse_handler(input_handler)
+  crypto.libsodium\set_misuse_handler(input_handler)
   ```
 
   **Реализация C:** [core.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcore.c&lang=ru#line-209)

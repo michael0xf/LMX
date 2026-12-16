@@ -35,12 +35,12 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
 | `tai1`, `tai2`, `tt1`, `tt2`, `utc1`, `utc2`, `ut11`, `ut12`, `tdb1`, `tdb2` | Two-part dates in the scale indicated by the prefix; UTC uses a quasi-Julian Date accounting for leap seconds. |
 | `dut1`, `dta`, `dtr`, `dt`, `sec` | Time-scale offsets and calendar seconds are expressed in seconds. |
 
-- [`astro\eraA2tf`](../../docs/core_catalog/bindings/astro.lm2#L3072)
+- [`astro.eraA2tf`](../../docs/core_catalog/bindings/astro.lm2#L3072)
 
   **Call shape [`eraA2tf`](../../docs/core_catalog/bindings/astro.lm2#L3072):**
 
   ```lm2
-  astro\erfa\eraA2tf(input_ndp input_angle input_sign input_ihmsf)
+  astro.erfa\eraA2tf(input_ndp input_angle input_sign input_ihmsf)
   ```
 
   **C implementation:** [a2tf.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fa2tf.c&lang=en#line-4)
@@ -53,14 +53,14 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraCal2jd`](../../docs/core_catalog/bindings/astro.lm2#L3133)
+- [`astro.eraCal2jd`](../../docs/core_catalog/bindings/astro.lm2#L3133)
 
   Astronomy/Calendars
 
   **Call shape [`eraCal2jd`](../../docs/core_catalog/bindings/astro.lm2#L3133):**
 
   ```lm2
-  astro\erfa\eraCal2jd(input_iy input_im input_id input_djm0 input_djm)
+  astro.erfa\eraCal2jd(input_iy input_im input_id input_djm0 input_djm)
   ```
 
   **C implementation:** [cal2jd.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fcal2jd.c&lang=en#line-4)
@@ -87,9 +87,9 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
       run:
           double: base day fraction
           int: year month date
-          Standard\assert(astro\eraCal2jd(2000 1 1 @base @day) = 0)
+          Standard\assert(astro.eraCal2jd(2000 1 1 @base @day) = 0)
           Standard\assert(base + day = 2451544.5)
-          Standard\assert(astro\eraJd2cal(base day @year @month @date @fraction) = 0)
+          Standard\assert(astro.eraJd2cal(base day @year @month @date @fraction) = 0)
           Standard\assert(year = 2000 && month = 1 && date = 1 && fraction = 0)
           Standard\puts("2000-01-01 00:00 = JD 2451544.5; calendar round trip passed")
           return: 0
@@ -99,14 +99,14 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_calendar_julian_day.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_calendar_julian_day.lm3&lang=en&ref=main#line-1)
 
-- [`astro\eraD2dtf`](../../docs/core_catalog/bindings/astro.lm2#L644)
+- [`astro.eraD2dtf`](../../docs/core_catalog/bindings/astro.lm2#L644)
 
   Astronomy/Timescales
 
   **Call shape [`eraD2dtf`](../../docs/core_catalog/bindings/astro.lm2#L644):**
 
   ```lm2
-  astro\erfa\eraD2dtf(input_scale input_ndp input_d1 input_d2 input_iy input_im input_id input_ihmsf)
+  astro.erfa\eraD2dtf(input_scale input_ndp input_d1 input_d2 input_iy input_im input_id input_ihmsf)
   ```
 
   **C implementation:** [d2dtf.c:5](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fd2dtf.c&lang=en#line-5)
@@ -119,12 +119,12 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraD2tf`](../../docs/core_catalog/bindings/astro.lm2#L3086)
+- [`astro.eraD2tf`](../../docs/core_catalog/bindings/astro.lm2#L3086)
 
   **Call shape [`eraD2tf`](../../docs/core_catalog/bindings/astro.lm2#L3086):**
 
   ```lm2
-  astro\erfa\eraD2tf(input_ndp input_days input_sign input_ihmsf)
+  astro.erfa\eraD2tf(input_ndp input_days input_sign input_ihmsf)
   ```
 
   **C implementation:** [d2tf.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fd2tf.c&lang=en#line-4)
@@ -137,12 +137,12 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraDat`](../../docs/core_catalog/bindings/astro.lm2#L3117)
+- [`astro.eraDat`](../../docs/core_catalog/bindings/astro.lm2#L3117)
 
   **Call shape [`eraDat`](../../docs/core_catalog/bindings/astro.lm2#L3117):**
 
   ```lm2
-  astro\erfa\eraDat(input_iy input_im input_id input_fd input_deltat)
+  astro.erfa\eraDat(input_iy input_im input_id input_fd input_deltat)
   ```
 
   **C implementation:** [dat.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fdat.c&lang=en#line-4)
@@ -155,12 +155,12 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraDtdb`](../../docs/core_catalog/bindings/astro.lm2#L141)
+- [`astro.eraDtdb`](../../docs/core_catalog/bindings/astro.lm2#L141)
 
   **Call shape [`eraDtdb`](../../docs/core_catalog/bindings/astro.lm2#L141):**
 
   ```lm2
-  astro\erfa\eraDtdb(input_date1 input_date2 input_ut input_elong input_u input_v)
+  astro.erfa\eraDtdb(input_date1 input_date2 input_ut input_elong input_u input_v)
   ```
 
   **C implementation:** [dtdb.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fdtdb.c&lang=en#line-4)
@@ -173,12 +173,12 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraDtf2d`](../../docs/core_catalog/bindings/astro.lm2#L665)
+- [`astro.eraDtf2d`](../../docs/core_catalog/bindings/astro.lm2#L665)
 
   **Call shape [`eraDtf2d`](../../docs/core_catalog/bindings/astro.lm2#L665):**
 
   ```lm2
-  astro\erfa\eraDtf2d(input_scale input_iy input_im input_id input_ihr input_imn input_sec input_d1 input_d2)
+  astro.erfa\eraDtf2d(input_scale input_iy input_im input_id input_ihr input_imn input_sec input_d1 input_d2)
   ```
 
   **C implementation:** [dtf2d.c:5](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fdtf2d.c&lang=en#line-5)
@@ -191,12 +191,12 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraEpb`](../../docs/core_catalog/bindings/astro.lm2#L171)
+- [`astro.eraEpb`](../../docs/core_catalog/bindings/astro.lm2#L171)
 
   **Call shape [`eraEpb`](../../docs/core_catalog/bindings/astro.lm2#L171):**
 
   ```lm2
-  astro\erfa\eraEpb(input_dj1 input_dj2)
+  astro.erfa\eraEpb(input_dj1 input_dj2)
   ```
 
   <a id="worked-capi_cff463e139ba6d73"></a>
@@ -208,7 +208,7 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
   double:
       day := 2451545.0
       fraction := 0.0
-      measured := astro\erfa\eraEpb(day fraction)
+      measured := astro.erfa\eraEpb(day fraction)
   ```
 
   To choose another instant in the same day, change only the fractional part.
@@ -223,12 +223,12 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraEpb2jd`](../../docs/core_catalog/bindings/astro.lm2#L2973)
+- [`astro.eraEpb2jd`](../../docs/core_catalog/bindings/astro.lm2#L2973)
 
   **Call shape [`eraEpb2jd`](../../docs/core_catalog/bindings/astro.lm2#L2973):**
 
   ```lm2
-  astro\erfa\eraEpb2jd(input_epb input_djm0 input_djm)
+  astro.erfa\eraEpb2jd(input_epb input_djm0 input_djm)
   ```
 
   **C implementation:** [epb2jd.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fepb2jd.c&lang=en#line-4)
@@ -241,12 +241,12 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraEpj`](../../docs/core_catalog/bindings/astro.lm2#L177)
+- [`astro.eraEpj`](../../docs/core_catalog/bindings/astro.lm2#L177)
 
   **Call shape [`eraEpj`](../../docs/core_catalog/bindings/astro.lm2#L177):**
 
   ```lm2
-  astro\erfa\eraEpj(input_dj1 input_dj2)
+  astro.erfa\eraEpj(input_dj1 input_dj2)
   ```
 
   <a id="worked-capi_2d019c8fcddcccef"></a>
@@ -259,7 +259,7 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
       return: double
       run:
           double: day := 2451545.0, fraction := 0.0
-          return: astro\erfa\eraEpj(day fraction)
+          return: astro.erfa\eraEpj(day fraction)
   ```
 
   The value 2000.0 identifies epoch J2000.0.
@@ -274,12 +274,12 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraEpj2jd`](../../docs/core_catalog/bindings/astro.lm2#L2984)
+- [`astro.eraEpj2jd`](../../docs/core_catalog/bindings/astro.lm2#L2984)
 
   **Call shape [`eraEpj2jd`](../../docs/core_catalog/bindings/astro.lm2#L2984):**
 
   ```lm2
-  astro\erfa\eraEpj2jd(input_epj input_djm0 input_djm)
+  astro.erfa\eraEpj2jd(input_epj input_djm0 input_djm)
   ```
 
   **C implementation:** [epj2jd.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fepj2jd.c&lang=en#line-4)
@@ -292,12 +292,12 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraJd2cal`](../../docs/core_catalog/bindings/astro.lm2#L2961)
+- [`astro.eraJd2cal`](../../docs/core_catalog/bindings/astro.lm2#L2961)
 
   **Call shape [`eraJd2cal`](../../docs/core_catalog/bindings/astro.lm2#L2961):**
 
   ```lm2
-  astro\erfa\eraJd2cal(input_dj1 input_dj2 input_iy input_im input_id input_fd)
+  astro.erfa\eraJd2cal(input_dj1 input_dj2 input_iy input_im input_id input_fd)
   ```
 
   **C implementation:** [jd2cal.c:5](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fjd2cal.c&lang=en#line-5)
@@ -310,12 +310,12 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraJdcalf`](../../docs/core_catalog/bindings/astro.lm2#L3042)
+- [`astro.eraJdcalf`](../../docs/core_catalog/bindings/astro.lm2#L3042)
 
   **Call shape [`eraJdcalf`](../../docs/core_catalog/bindings/astro.lm2#L3042):**
 
   ```lm2
-  astro\erfa\eraJdcalf(input_ndp input_dj1 input_dj2 input_iymdf)
+  astro.erfa\eraJdcalf(input_ndp input_dj1 input_dj2 input_iymdf)
   ```
 
   **C implementation:** [jdcalf.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fjdcalf.c&lang=en#line-4)
@@ -328,12 +328,12 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraTaitt`](../../docs/core_catalog/bindings/astro.lm2#L2615)
+- [`astro.eraTaitt`](../../docs/core_catalog/bindings/astro.lm2#L2615)
 
   **Call shape [`eraTaitt`](../../docs/core_catalog/bindings/astro.lm2#L2615):**
 
   ```lm2
-  astro\erfa\eraTaitt(input_tai1 input_tai2 input_tt1 input_tt2)
+  astro.erfa\eraTaitt(input_tai1 input_tai2 input_tt1 input_tt2)
   ```
 
   **C implementation:** [taitt.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ftaitt.c&lang=en#line-4)
@@ -346,12 +346,12 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraTaiut1`](../../docs/core_catalog/bindings/astro.lm2#L2385)
+- [`astro.eraTaiut1`](../../docs/core_catalog/bindings/astro.lm2#L2385)
 
   **Call shape [`eraTaiut1`](../../docs/core_catalog/bindings/astro.lm2#L2385):**
 
   ```lm2
-  astro\erfa\eraTaiut1(input_tai1 input_tai2 input_dta input_ut11 input_ut12)
+  astro.erfa\eraTaiut1(input_tai1 input_tai2 input_dta input_ut11 input_ut12)
   ```
 
   **C implementation:** [taiut1.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ftaiut1.c&lang=en#line-4)
@@ -364,12 +364,12 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraTaiutc`](../../docs/core_catalog/bindings/astro.lm2#L2628)
+- [`astro.eraTaiutc`](../../docs/core_catalog/bindings/astro.lm2#L2628)
 
   **Call shape [`eraTaiutc`](../../docs/core_catalog/bindings/astro.lm2#L2628):**
 
   ```lm2
-  astro\erfa\eraTaiutc(input_tai1 input_tai2 input_utc1 input_utc2)
+  astro.erfa\eraTaiutc(input_tai1 input_tai2 input_utc1 input_utc2)
   ```
 
   **C implementation:** [taiutc.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ftaiutc.c&lang=en#line-3)
@@ -382,12 +382,12 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraTcbtdb`](../../docs/core_catalog/bindings/astro.lm2#L2641)
+- [`astro.eraTcbtdb`](../../docs/core_catalog/bindings/astro.lm2#L2641)
 
   **Call shape [`eraTcbtdb`](../../docs/core_catalog/bindings/astro.lm2#L2641):**
 
   ```lm2
-  astro\erfa\eraTcbtdb(input_tcb1 input_tcb2 input_tdb1 input_tdb2)
+  astro.erfa\eraTcbtdb(input_tcb1 input_tcb2 input_tdb1 input_tdb2)
   ```
 
   **C implementation:** [tcbtdb.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ftcbtdb.c&lang=en#line-4)
@@ -400,12 +400,12 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraTcgtt`](../../docs/core_catalog/bindings/astro.lm2#L2654)
+- [`astro.eraTcgtt`](../../docs/core_catalog/bindings/astro.lm2#L2654)
 
   **Call shape [`eraTcgtt`](../../docs/core_catalog/bindings/astro.lm2#L2654):**
 
   ```lm2
-  astro\erfa\eraTcgtt(input_tcg1 input_tcg2 input_tt1 input_tt2)
+  astro.erfa\eraTcgtt(input_tcg1 input_tcg2 input_tt1 input_tt2)
   ```
 
   **C implementation:** [tcgtt.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ftcgtt.c&lang=en#line-4)
@@ -418,12 +418,12 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraTdbtcb`](../../docs/core_catalog/bindings/astro.lm2#L2667)
+- [`astro.eraTdbtcb`](../../docs/core_catalog/bindings/astro.lm2#L2667)
 
   **Call shape [`eraTdbtcb`](../../docs/core_catalog/bindings/astro.lm2#L2667):**
 
   ```lm2
-  astro\erfa\eraTdbtcb(input_tdb1 input_tdb2 input_tcb1 input_tcb2)
+  astro.erfa\eraTdbtcb(input_tdb1 input_tdb2 input_tcb1 input_tcb2)
   ```
 
   **C implementation:** [tdbtcb.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ftdbtcb.c&lang=en#line-4)
@@ -436,12 +436,12 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraTdbtt`](../../docs/core_catalog/bindings/astro.lm2#L2399)
+- [`astro.eraTdbtt`](../../docs/core_catalog/bindings/astro.lm2#L2399)
 
   **Call shape [`eraTdbtt`](../../docs/core_catalog/bindings/astro.lm2#L2399):**
 
   ```lm2
-  astro\erfa\eraTdbtt(input_tdb1 input_tdb2 input_dtr input_tt1 input_tt2)
+  astro.erfa\eraTdbtt(input_tdb1 input_tdb2 input_dtr input_tt1 input_tt2)
   ```
 
   **C implementation:** [tdbtt.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ftdbtt.c&lang=en#line-4)
@@ -454,12 +454,12 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraTf2a`](../../docs/core_catalog/bindings/astro.lm2#L550)
+- [`astro.eraTf2a`](../../docs/core_catalog/bindings/astro.lm2#L550)
 
   **Call shape [`eraTf2a`](../../docs/core_catalog/bindings/astro.lm2#L550):**
 
   ```lm2
-  astro\erfa\eraTf2a(input_s input_ihour input_imin input_sec input_rad)
+  astro.erfa\eraTf2a(input_s input_ihour input_imin input_sec input_rad)
   ```
 
   **C implementation:** [tf2a.c:5](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ftf2a.c&lang=en#line-5)
@@ -472,12 +472,12 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraTf2d`](../../docs/core_catalog/bindings/astro.lm2#L534)
+- [`astro.eraTf2d`](../../docs/core_catalog/bindings/astro.lm2#L534)
 
   **Call shape [`eraTf2d`](../../docs/core_catalog/bindings/astro.lm2#L534):**
 
   ```lm2
-  astro\erfa\eraTf2d(input_s input_ihour input_imin input_sec input_days)
+  astro.erfa\eraTf2d(input_s input_ihour input_imin input_sec input_days)
   ```
 
   **C implementation:** [tf2d.c:5](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ftf2d.c&lang=en#line-5)
@@ -490,12 +490,12 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraTttai`](../../docs/core_catalog/bindings/astro.lm2#L2680)
+- [`astro.eraTttai`](../../docs/core_catalog/bindings/astro.lm2#L2680)
 
   **Call shape [`eraTttai`](../../docs/core_catalog/bindings/astro.lm2#L2680):**
 
   ```lm2
-  astro\erfa\eraTttai(input_tt1 input_tt2 input_tai1 input_tai2)
+  astro.erfa\eraTttai(input_tt1 input_tt2 input_tai1 input_tai2)
   ```
 
   **C implementation:** [tttai.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ftttai.c&lang=en#line-4)
@@ -508,12 +508,12 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraTttcg`](../../docs/core_catalog/bindings/astro.lm2#L2693)
+- [`astro.eraTttcg`](../../docs/core_catalog/bindings/astro.lm2#L2693)
 
   **Call shape [`eraTttcg`](../../docs/core_catalog/bindings/astro.lm2#L2693):**
 
   ```lm2
-  astro\erfa\eraTttcg(input_tt1 input_tt2 input_tcg1 input_tcg2)
+  astro.erfa\eraTttcg(input_tt1 input_tt2 input_tcg1 input_tcg2)
   ```
 
   **C implementation:** [tttcg.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ftttcg.c&lang=en#line-4)
@@ -526,12 +526,12 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraTttdb`](../../docs/core_catalog/bindings/astro.lm2#L2427)
+- [`astro.eraTttdb`](../../docs/core_catalog/bindings/astro.lm2#L2427)
 
   **Call shape [`eraTttdb`](../../docs/core_catalog/bindings/astro.lm2#L2427):**
 
   ```lm2
-  astro\erfa\eraTttdb(input_tt1 input_tt2 input_dtr input_tdb1 input_tdb2)
+  astro.erfa\eraTttdb(input_tt1 input_tt2 input_dtr input_tdb1 input_tdb2)
   ```
 
   **C implementation:** [tttdb.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ftttdb.c&lang=en#line-4)
@@ -544,12 +544,12 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraTtut1`](../../docs/core_catalog/bindings/astro.lm2#L2413)
+- [`astro.eraTtut1`](../../docs/core_catalog/bindings/astro.lm2#L2413)
 
   **Call shape [`eraTtut1`](../../docs/core_catalog/bindings/astro.lm2#L2413):**
 
   ```lm2
-  astro\erfa\eraTtut1(input_tt1 input_tt2 input_dt input_ut11 input_ut12)
+  astro.erfa\eraTtut1(input_tt1 input_tt2 input_dt input_ut11 input_ut12)
   ```
 
   **C implementation:** [ttut1.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fttut1.c&lang=en#line-4)
@@ -562,12 +562,12 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraUt1tai`](../../docs/core_catalog/bindings/astro.lm2#L2455)
+- [`astro.eraUt1tai`](../../docs/core_catalog/bindings/astro.lm2#L2455)
 
   **Call shape [`eraUt1tai`](../../docs/core_catalog/bindings/astro.lm2#L2455):**
 
   ```lm2
-  astro\erfa\eraUt1tai(input_ut11 input_ut12 input_dta input_tai1 input_tai2)
+  astro.erfa\eraUt1tai(input_ut11 input_ut12 input_dta input_tai1 input_tai2)
   ```
 
   **C implementation:** [ut1tai.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fut1tai.c&lang=en#line-4)
@@ -580,12 +580,12 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraUt1tt`](../../docs/core_catalog/bindings/astro.lm2#L2441)
+- [`astro.eraUt1tt`](../../docs/core_catalog/bindings/astro.lm2#L2441)
 
   **Call shape [`eraUt1tt`](../../docs/core_catalog/bindings/astro.lm2#L2441):**
 
   ```lm2
-  astro\erfa\eraUt1tt(input_ut11 input_ut12 input_dt input_tt1 input_tt2)
+  astro.erfa\eraUt1tt(input_ut11 input_ut12 input_dt input_tt1 input_tt2)
   ```
 
   **C implementation:** [ut1tt.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fut1tt.c&lang=en#line-4)
@@ -598,12 +598,12 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraUt1utc`](../../docs/core_catalog/bindings/astro.lm2#L2469)
+- [`astro.eraUt1utc`](../../docs/core_catalog/bindings/astro.lm2#L2469)
 
   **Call shape [`eraUt1utc`](../../docs/core_catalog/bindings/astro.lm2#L2469):**
 
   ```lm2
-  astro\erfa\eraUt1utc(input_ut11 input_ut12 input_dut1 input_utc1 input_utc2)
+  astro.erfa\eraUt1utc(input_ut11 input_ut12 input_dut1 input_utc1 input_utc2)
   ```
 
   **C implementation:** [ut1utc.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fut1utc.c&lang=en#line-4)
@@ -616,12 +616,12 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraUtctai`](../../docs/core_catalog/bindings/astro.lm2#L2706)
+- [`astro.eraUtctai`](../../docs/core_catalog/bindings/astro.lm2#L2706)
 
   **Call shape [`eraUtctai`](../../docs/core_catalog/bindings/astro.lm2#L2706):**
 
   ```lm2
-  astro\erfa\eraUtctai(input_utc1 input_utc2 input_tai1 input_tai2)
+  astro.erfa\eraUtctai(input_utc1 input_utc2 input_tai1 input_tai2)
   ```
 
   **C implementation:** [utctai.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Futctai.c&lang=en#line-4)
@@ -634,12 +634,12 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraUtcut1`](../../docs/core_catalog/bindings/astro.lm2#L2483)
+- [`astro.eraUtcut1`](../../docs/core_catalog/bindings/astro.lm2#L2483)
 
   **Call shape [`eraUtcut1`](../../docs/core_catalog/bindings/astro.lm2#L2483):**
 
   ```lm2
-  astro\erfa\eraUtcut1(input_utc1 input_utc2 input_dut1 input_ut11 input_ut12)
+  astro.erfa\eraUtcut1(input_utc1 input_utc2 input_dut1 input_ut11 input_ut12)
   ```
 
   **C implementation:** [utcut1.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Futcut1.c&lang=en#line-3)
@@ -663,14 +663,14 @@ Normalization places an angle in a specified range; conversion to hours, degrees
 | `ideg`, `iamin`, `asec`, `s`, `sign`, `idmsf`, `ndp` | Degrees/arcminutes/arcseconds, sign and angle decomposition; `ndp` specifies fractional second digits. |
 | `phpa`, `tc`, `rh`, `wl`, `refa`, `refb` | For refraction: pressure in hPa, temperature in °C, humidity 0–1 and wavelength in µm; `refa`/`refb` receive coefficients. |
 
-- [`astro\eraA2af`](../../docs/core_catalog/bindings/astro.lm2#L3058)
+- [`astro.eraA2af`](../../docs/core_catalog/bindings/astro.lm2#L3058)
 
   VectorMatrix/AngleOps
 
   **Call shape [`eraA2af`](../../docs/core_catalog/bindings/astro.lm2#L3058):**
 
   ```lm2
-  astro\erfa\eraA2af(input_ndp input_angle input_sign input_idmsf)
+  astro.erfa\eraA2af(input_ndp input_angle input_sign input_idmsf)
   ```
 
   **C implementation:** [a2af.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fa2af.c&lang=en#line-4)
@@ -683,14 +683,14 @@ Normalization places an angle in a specified range; conversion to hours, degrees
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraAe2hd`](../../docs/core_catalog/bindings/astro.lm2#L2319)
+- [`astro.eraAe2hd`](../../docs/core_catalog/bindings/astro.lm2#L2319)
 
   Astronomy/HorizonEquatorial
 
   **Call shape [`eraAe2hd`](../../docs/core_catalog/bindings/astro.lm2#L2319):**
 
   ```lm2
-  astro\erfa\eraAe2hd(input_az input_el input_phi input_ha input_dec)
+  astro.erfa\eraAe2hd(input_az input_el input_phi input_ha input_dec)
   ```
 
   **C implementation:** [ae2hd.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fae2hd.c&lang=en#line-3)
@@ -703,12 +703,12 @@ Normalization places an angle in a specified range; conversion to hours, degrees
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraAf2a`](../../docs/core_catalog/bindings/astro.lm2#L518)
+- [`astro.eraAf2a`](../../docs/core_catalog/bindings/astro.lm2#L518)
 
   **Call shape [`eraAf2a`](../../docs/core_catalog/bindings/astro.lm2#L518):**
 
   ```lm2
-  astro\erfa\eraAf2a(input_s input_ideg input_iamin input_asec input_rad)
+  astro.erfa\eraAf2a(input_s input_ideg input_iamin input_asec input_rad)
   ```
 
   **C implementation:** [af2a.c:5](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Faf2a.c&lang=en#line-5)
@@ -721,12 +721,12 @@ Normalization places an angle in a specified range; conversion to hours, degrees
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraAnp`](../../docs/core_catalog/bindings/astro.lm2#L13)
+- [`astro.eraAnp`](../../docs/core_catalog/bindings/astro.lm2#L13)
 
   **LMX example:**
 
   ```lm2
-  astro\erfa\eraAnp(-0.1)
+  astro.erfa\eraAnp(-0.1)
   ```
 
   Expected result — `6.183185307179587`.
@@ -734,7 +734,7 @@ Normalization places an angle in a specified range; conversion to hours, degrees
   **Call shape [`eraAnp`](../../docs/core_catalog/bindings/astro.lm2#L13):**
 
   ```lm2
-  astro\erfa\eraAnp(input_a)
+  astro.erfa\eraAnp(input_a)
   ```
 
   **C implementation:** [anp.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fanp.c&lang=en#line-4)
@@ -747,12 +747,12 @@ Normalization places an angle in a specified range; conversion to hours, degrees
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraAnpm`](../../docs/core_catalog/bindings/astro.lm2#L18)
+- [`astro.eraAnpm`](../../docs/core_catalog/bindings/astro.lm2#L18)
 
   **Call shape [`eraAnpm`](../../docs/core_catalog/bindings/astro.lm2#L18):**
 
   ```lm2
-  astro\erfa\eraAnpm(input_a)
+  astro.erfa\eraAnpm(input_a)
   ```
 
   <a id="worked-capi_f8c98d4361137977"></a>
@@ -761,7 +761,7 @@ Normalization places an angle in a specified range; conversion to hours, degrees
   Measure how far the result of `eraAnpm` lies from `reference`.
 
   ```lm2
-  double: observed := astro\erfa\eraAnpm(a), difference := observed - reference
+  double: observed := astro.erfa\eraAnpm(a), difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -776,12 +776,12 @@ Normalization places an angle in a specified range; conversion to hours, degrees
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraFapa03`](../../docs/core_catalog/bindings/astro.lm2#L260)
+- [`astro.eraFapa03`](../../docs/core_catalog/bindings/astro.lm2#L260)
 
   **Call shape [`eraFapa03`](../../docs/core_catalog/bindings/astro.lm2#L260):**
 
   ```lm2
-  astro\erfa\eraFapa03(input_t)
+  astro.erfa\eraFapa03(input_t)
   ```
 
   **C implementation:** [fapa03.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ffapa03.c&lang=en#line-3)
@@ -794,12 +794,12 @@ Normalization places an angle in a specified range; conversion to hours, degrees
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraHd2ae`](../../docs/core_catalog/bindings/astro.lm2#L2358)
+- [`astro.eraHd2ae`](../../docs/core_catalog/bindings/astro.lm2#L2358)
 
   **Call shape [`eraHd2ae`](../../docs/core_catalog/bindings/astro.lm2#L2358):**
 
   ```lm2
-  astro\erfa\eraHd2ae(input_ha input_dec input_phi input_az input_el)
+  astro.erfa\eraHd2ae(input_ha input_dec input_phi input_az input_el)
   ```
 
   **C implementation:** [hd2ae.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fhd2ae.c&lang=en#line-4)
@@ -812,12 +812,12 @@ Normalization places an angle in a specified range; conversion to hours, degrees
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraHd2pa`](../../docs/core_catalog/bindings/astro.lm2#L200)
+- [`astro.eraHd2pa`](../../docs/core_catalog/bindings/astro.lm2#L200)
 
   **Call shape [`eraHd2pa`](../../docs/core_catalog/bindings/astro.lm2#L200):**
 
   ```lm2
-  astro\erfa\eraHd2pa(input_ha input_dec input_phi)
+  astro.erfa\eraHd2pa(input_ha input_dec input_phi)
   ```
 
   **C implementation:** [hd2pa.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fhd2pa.c&lang=en#line-3)
@@ -830,14 +830,14 @@ Normalization places an angle in a specified range; conversion to hours, degrees
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraPap`](../../docs/core_catalog/bindings/astro.lm2#L461)
+- [`astro.eraPap`](../../docs/core_catalog/bindings/astro.lm2#L461)
 
   VectorMatrix/SeparationAndAngle
 
   **Call shape [`eraPap`](../../docs/core_catalog/bindings/astro.lm2#L461):**
 
   ```lm2
-  astro\erfa\eraPap(input_a input_b)
+  astro.erfa\eraPap(input_a input_b)
   ```
 
   **C implementation:** [pap.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpap.c&lang=en#line-3)
@@ -850,12 +850,12 @@ Normalization places an angle in a specified range; conversion to hours, degrees
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraPas`](../../docs/core_catalog/bindings/astro.lm2#L30)
+- [`astro.eraPas`](../../docs/core_catalog/bindings/astro.lm2#L30)
 
   **Call shape [`eraPas`](../../docs/core_catalog/bindings/astro.lm2#L30):**
 
   ```lm2
-  astro\erfa\eraPas(input_al input_ap input_bl input_bp)
+  astro.erfa\eraPas(input_al input_ap input_bl input_bp)
   ```
 
   **C implementation:** [pas.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpas.c&lang=en#line-3)
@@ -868,12 +868,12 @@ Normalization places an angle in a specified range; conversion to hours, degrees
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraRefco`](../../docs/core_catalog/bindings/astro.lm2#L2206)
+- [`astro.eraRefco`](../../docs/core_catalog/bindings/astro.lm2#L2206)
 
   **Call shape [`eraRefco`](../../docs/core_catalog/bindings/astro.lm2#L2206):**
 
   ```lm2
-  astro\erfa\eraRefco(input_phpa input_tc input_rh input_wl input_refa input_refb)
+  astro.erfa\eraRefco(input_phpa input_tc input_rh input_wl input_refa input_refb)
   ```
 
   **C implementation:** [refco.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Frefco.c&lang=en#line-4)
@@ -886,12 +886,12 @@ Normalization places an angle in a specified range; conversion to hours, degrees
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraSepp`](../../docs/core_catalog/bindings/astro.lm2#L474)
+- [`astro.eraSepp`](../../docs/core_catalog/bindings/astro.lm2#L474)
 
   **Call shape [`eraSepp`](../../docs/core_catalog/bindings/astro.lm2#L474):**
 
   ```lm2
-  astro\erfa\eraSepp(input_a input_b)
+  astro.erfa\eraSepp(input_a input_b)
   ```
 
   **C implementation:** [sepp.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fsepp.c&lang=en#line-3)
@@ -904,12 +904,12 @@ Normalization places an angle in a specified range; conversion to hours, degrees
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraSeps`](../../docs/core_catalog/bindings/astro.lm2#L38)
+- [`astro.eraSeps`](../../docs/core_catalog/bindings/astro.lm2#L38)
 
   **Call shape [`eraSeps`](../../docs/core_catalog/bindings/astro.lm2#L38):**
 
   ```lm2
-  astro\erfa\eraSeps(input_al input_ap input_bl input_bp)
+  astro.erfa\eraSeps(input_al input_ap input_bl input_bp)
   ```
 
   **C implementation:** [seps.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fseps.c&lang=en#line-3)
@@ -932,7 +932,7 @@ PositiveAngle:
     return: double
     run:
         radians :double -0.1
-        return: astro\erfa\eraAnp(radians)
+        return: astro.erfa\eraAnp(radians)
 ```
 
 Adding a full turn gives about 6.183 radians without changing the direction.
@@ -957,12 +957,12 @@ These operations convert celestial coordinates and calculate observed coordinate
 | `rc2i`, `rc2t`, `rbpn` | 3 × 3 rotation matrices between coordinate systems. |
 | `phpa`, `tc`, `rh`, `wl` | Pressure in hPa, temperature in °C, relative humidity 0–1 and wavelength in µm for atmospheric correction. |
 
-- [`astro\eraApcg`](../../docs/core_catalog/bindings/astro.lm2#L1240)
+- [`astro.eraApcg`](../../docs/core_catalog/bindings/astro.lm2#L1240)
 
   **Call shape [`eraApcg`](../../docs/core_catalog/bindings/astro.lm2#L1240):**
 
   ```lm2
-  astro\erfa\eraApcg(input_date1 input_date2 input_ebpv input_ehp input_astrom)
+  astro.erfa\eraApcg(input_date1 input_date2 input_ebpv input_ehp input_astrom)
   ```
 
   **C implementation:** [apcg.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fapcg.c&lang=en#line-3)
@@ -975,12 +975,12 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraApcg13`](../../docs/core_catalog/bindings/astro.lm2#L2853)
+- [`astro.eraApcg13`](../../docs/core_catalog/bindings/astro.lm2#L2853)
 
   **Call shape [`eraApcg13`](../../docs/core_catalog/bindings/astro.lm2#L2853):**
 
   ```lm2
-  astro\erfa\eraApcg13(input_date1 input_date2 input_astrom)
+  astro.erfa\eraApcg13(input_date1 input_date2 input_astrom)
   ```
 
   **C implementation:** [apcg13.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fapcg13.c&lang=en#line-3)
@@ -993,12 +993,12 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraApci`](../../docs/core_catalog/bindings/astro.lm2#L1224)
+- [`astro.eraApci`](../../docs/core_catalog/bindings/astro.lm2#L1224)
 
   **Call shape [`eraApci`](../../docs/core_catalog/bindings/astro.lm2#L1224):**
 
   ```lm2
-  astro\erfa\eraApci(input_date1 input_date2 input_ebpv input_ehp input_x input_y input_s input_astrom)
+  astro.erfa\eraApci(input_date1 input_date2 input_ebpv input_ehp input_x input_y input_s input_astrom)
   ```
 
   **C implementation:** [apci.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fapci.c&lang=en#line-3)
@@ -1011,12 +1011,12 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraApci13`](../../docs/core_catalog/bindings/astro.lm2#L2897)
+- [`astro.eraApci13`](../../docs/core_catalog/bindings/astro.lm2#L2897)
 
   **Call shape [`eraApci13`](../../docs/core_catalog/bindings/astro.lm2#L2897):**
 
   ```lm2
-  astro\erfa\eraApci13(input_date1 input_date2 input_astrom input_eo)
+  astro.erfa\eraApci13(input_date1 input_date2 input_astrom input_eo)
   ```
 
   **C implementation:** [apci13.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fapci13.c&lang=en#line-3)
@@ -1029,12 +1029,12 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraApco`](../../docs/core_catalog/bindings/astro.lm2#L1204)
+- [`astro.eraApco`](../../docs/core_catalog/bindings/astro.lm2#L1204)
 
   **Call shape [`eraApco`](../../docs/core_catalog/bindings/astro.lm2#L1204):**
 
   ```lm2
-  astro\erfa\eraApco(input_date1 input_date2 input_ebpv input_ehp input_x input_y input_s input_theta input_elong input_phi input_hm input_xp input_yp input_sp input_refa input_refb input_astrom)
+  astro.erfa\eraApco(input_date1 input_date2 input_ebpv input_ehp input_x input_y input_s input_theta input_elong input_phi input_hm input_xp input_yp input_sp input_refa input_refb input_astrom)
   ```
 
   **C implementation:** [apco.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fapco.c&lang=en#line-4)
@@ -1047,12 +1047,12 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraApco13`](../../docs/core_catalog/bindings/astro.lm2#L1832)
+- [`astro.eraApco13`](../../docs/core_catalog/bindings/astro.lm2#L1832)
 
   **Call shape [`eraApco13`](../../docs/core_catalog/bindings/astro.lm2#L1832):**
 
   ```lm2
-  astro\erfa\eraApco13(input_utc1 input_utc2 input_dut1 input_elong input_phi input_hm input_xp input_yp input_phpa input_tc input_rh input_wl input_astrom input_eo)
+  astro.erfa\eraApco13(input_utc1 input_utc2 input_dut1 input_elong input_phi input_hm input_xp input_yp input_phpa input_tc input_rh input_wl input_astrom input_eo)
   ```
 
   **C implementation:** [apco13.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fapco13.c&lang=en#line-4)
@@ -1065,12 +1065,12 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraApcs`](../../docs/core_catalog/bindings/astro.lm2#L1148)
+- [`astro.eraApcs`](../../docs/core_catalog/bindings/astro.lm2#L1148)
 
   **Call shape [`eraApcs`](../../docs/core_catalog/bindings/astro.lm2#L1148):**
 
   ```lm2
-  astro\erfa\eraApcs(input_date1 input_date2 input_pv input_ebpv input_ehp input_astrom)
+  astro.erfa\eraApcs(input_date1 input_date2 input_pv input_ebpv input_ehp input_astrom)
   ```
 
   **C implementation:** [apcs.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fapcs.c&lang=en#line-4)
@@ -1083,12 +1083,12 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraApcs13`](../../docs/core_catalog/bindings/astro.lm2#L1254)
+- [`astro.eraApcs13`](../../docs/core_catalog/bindings/astro.lm2#L1254)
 
   **Call shape [`eraApcs13`](../../docs/core_catalog/bindings/astro.lm2#L1254):**
 
   ```lm2
-  astro\erfa\eraApcs13(input_date1 input_date2 input_pv input_astrom)
+  astro.erfa\eraApcs13(input_date1 input_date2 input_pv input_astrom)
   ```
 
   **C implementation:** [apcs13.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fapcs13.c&lang=en#line-3)
@@ -1101,12 +1101,12 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraApio`](../../docs/core_catalog/bindings/astro.lm2#L1908)
+- [`astro.eraApio`](../../docs/core_catalog/bindings/astro.lm2#L1908)
 
   **Call shape [`eraApio`](../../docs/core_catalog/bindings/astro.lm2#L1908):**
 
   ```lm2
-  astro\erfa\eraApio(input_sp input_theta input_elong input_phi input_hm input_xp input_yp input_refa input_refb input_astrom)
+  astro.erfa\eraApio(input_sp input_theta input_elong input_phi input_hm input_xp input_yp input_refa input_refb input_astrom)
   ```
 
   **C implementation:** [apio.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fapio.c&lang=en#line-4)
@@ -1119,12 +1119,12 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraApio13`](../../docs/core_catalog/bindings/astro.lm2#L1889)
+- [`astro.eraApio13`](../../docs/core_catalog/bindings/astro.lm2#L1889)
 
   **Call shape [`eraApio13`](../../docs/core_catalog/bindings/astro.lm2#L1889):**
 
   ```lm2
-  astro\erfa\eraApio13(input_utc1 input_utc2 input_dut1 input_elong input_phi input_hm input_xp input_yp input_phpa input_tc input_rh input_wl input_astrom)
+  astro.erfa\eraApio13(input_utc1 input_utc2 input_dut1 input_elong input_phi input_hm input_xp input_yp input_phpa input_tc input_rh input_wl input_astrom)
   ```
 
   **C implementation:** [apio13.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fapio13.c&lang=en#line-4)
@@ -1137,12 +1137,12 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraAtci13`](../../docs/core_catalog/bindings/astro.lm2#L1928)
+- [`astro.eraAtci13`](../../docs/core_catalog/bindings/astro.lm2#L1928)
 
   **Call shape [`eraAtci13`](../../docs/core_catalog/bindings/astro.lm2#L1928):**
 
   ```lm2
-  astro\erfa\eraAtci13(input_rc input_dc input_pr input_pd input_px input_rv input_date1 input_date2 input_ri input_di input_eo)
+  astro.erfa\eraAtci13(input_rc input_dc input_pr input_pd input_px input_rv input_date1 input_date2 input_ri input_di input_eo)
   ```
 
   **C implementation:** [atci13.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fatci13.c&lang=en#line-3)
@@ -1155,12 +1155,12 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraAtciq`](../../docs/core_catalog/bindings/astro.lm2#L2097)
+- [`astro.eraAtciq`](../../docs/core_catalog/bindings/astro.lm2#L2097)
 
   **Call shape [`eraAtciq`](../../docs/core_catalog/bindings/astro.lm2#L2097):**
 
   ```lm2
-  astro\erfa\eraAtciq(input_rc input_dc input_pr input_pd input_px input_rv input_astrom input_ri input_di)
+  astro.erfa\eraAtciq(input_rc input_dc input_pr input_pd input_px input_rv input_astrom input_ri input_di)
   ```
 
   **C implementation:** [atciq.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fatciq.c&lang=en#line-3)
@@ -1173,12 +1173,12 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraAtciqn`](../../docs/core_catalog/bindings/astro.lm2#L2060)
+- [`astro.eraAtciqn`](../../docs/core_catalog/bindings/astro.lm2#L2060)
 
   **Call shape [`eraAtciqn`](../../docs/core_catalog/bindings/astro.lm2#L2060):**
 
   ```lm2
-  astro\erfa\eraAtciqn(input_rc input_dc input_pr input_pd input_px input_rv input_astrom input_n input_b input_ri input_di)
+  astro.erfa\eraAtciqn(input_rc input_dc input_pr input_pd input_px input_rv input_astrom input_n input_b input_ri input_di)
   ```
 
   **C implementation:** [atciqn.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fatciqn.c&lang=en#line-3)
@@ -1191,12 +1191,12 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraAtciqz`](../../docs/core_catalog/bindings/astro.lm2#L2912)
+- [`astro.eraAtciqz`](../../docs/core_catalog/bindings/astro.lm2#L2912)
 
   **Call shape [`eraAtciqz`](../../docs/core_catalog/bindings/astro.lm2#L2912):**
 
   ```lm2
-  astro\erfa\eraAtciqz(input_rc input_dc input_astrom input_ri input_di)
+  astro.erfa\eraAtciqz(input_rc input_dc input_astrom input_ri input_di)
   ```
 
   **C implementation:** [atciqz.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fatciqz.c&lang=en#line-3)
@@ -1209,12 +1209,12 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraAtco13`](../../docs/core_catalog/bindings/astro.lm2#L1866)
+- [`astro.eraAtco13`](../../docs/core_catalog/bindings/astro.lm2#L1866)
 
   **Call shape [`eraAtco13`](../../docs/core_catalog/bindings/astro.lm2#L1866):**
 
   ```lm2
-  astro\erfa\eraAtco13(input_rc input_dc input_pr input_pd input_px input_rv input_utc1 input_utc2 input_dut1 input_elong input_phi input_hm input_xp input_yp input_phpa input_tc input_rh input_wl input_aob input_zob input_hob input_dob input_rob input_eo)
+  astro.erfa\eraAtco13(input_rc input_dc input_pr input_pd input_px input_rv input_utc1 input_utc2 input_dut1 input_elong input_phi input_hm input_xp input_yp input_phpa input_tc input_rh input_wl input_aob input_zob input_hob input_dob input_rob input_eo)
   ```
 
   **C implementation:** [atco13.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fatco13.c&lang=en#line-4)
@@ -1227,12 +1227,12 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraAtic13`](../../docs/core_catalog/bindings/astro.lm2#L2265)
+- [`astro.eraAtic13`](../../docs/core_catalog/bindings/astro.lm2#L2265)
 
   **Call shape [`eraAtic13`](../../docs/core_catalog/bindings/astro.lm2#L2265):**
 
   ```lm2
-  astro\erfa\eraAtic13(input_ri input_di input_date1 input_date2 input_rc input_dc input_eo)
+  astro.erfa\eraAtic13(input_ri input_di input_date1 input_date2 input_rc input_dc input_eo)
   ```
 
   **C implementation:** [atic13.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fatic13.c&lang=en#line-3)
@@ -1245,12 +1245,12 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraAticq`](../../docs/core_catalog/bindings/astro.lm2#L2926)
+- [`astro.eraAticq`](../../docs/core_catalog/bindings/astro.lm2#L2926)
 
   **Call shape [`eraAticq`](../../docs/core_catalog/bindings/astro.lm2#L2926):**
 
   ```lm2
-  astro\erfa\eraAticq(input_ri input_di input_astrom input_rc input_dc)
+  astro.erfa\eraAticq(input_ri input_di input_astrom input_rc input_dc)
   ```
 
   **C implementation:** [aticq.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Faticq.c&lang=en#line-3)
@@ -1263,12 +1263,12 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraAticqn`](../../docs/core_catalog/bindings/astro.lm2#L2883)
+- [`astro.eraAticqn`](../../docs/core_catalog/bindings/astro.lm2#L2883)
 
   **Call shape [`eraAticqn`](../../docs/core_catalog/bindings/astro.lm2#L2883):**
 
   ```lm2
-  astro\erfa\eraAticqn(input_ri input_di input_astrom input_n input_b input_rc input_dc)
+  astro.erfa\eraAticqn(input_ri input_di input_astrom input_n input_b input_rc input_dc)
   ```
 
   **C implementation:** [aticqn.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Faticqn.c&lang=en#line-3)
@@ -1281,12 +1281,12 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraAtio13`](../../docs/core_catalog/bindings/astro.lm2#L1807)
+- [`astro.eraAtio13`](../../docs/core_catalog/bindings/astro.lm2#L1807)
 
   **Call shape [`eraAtio13`](../../docs/core_catalog/bindings/astro.lm2#L1807):**
 
   ```lm2
-  astro\erfa\eraAtio13(input_ri input_di input_utc1 input_utc2 input_dut1 input_elong input_phi input_hm input_xp input_yp input_phpa input_tc input_rh input_wl input_aob input_zob input_hob input_dob input_rob)
+  astro.erfa\eraAtio13(input_ri input_di input_utc1 input_utc2 input_dut1 input_elong input_phi input_hm input_xp input_yp input_phpa input_tc input_rh input_wl input_aob input_zob input_hob input_dob input_rob)
   ```
 
   **C implementation:** [atio13.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fatio13.c&lang=en#line-4)
@@ -1299,12 +1299,12 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraAtioq`](../../docs/core_catalog/bindings/astro.lm2#L2944)
+- [`astro.eraAtioq`](../../docs/core_catalog/bindings/astro.lm2#L2944)
 
   **Call shape [`eraAtioq`](../../docs/core_catalog/bindings/astro.lm2#L2944):**
 
   ```lm2
-  astro\erfa\eraAtioq(input_ri input_di input_astrom input_aob input_zob input_hob input_dob input_rob)
+  astro.erfa\eraAtioq(input_ri input_di input_astrom input_aob input_zob input_hob input_dob input_rob)
   ```
 
   **C implementation:** [atioq.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fatioq.c&lang=en#line-3)
@@ -1317,12 +1317,12 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraAtoi13`](../../docs/core_catalog/bindings/astro.lm2#L605)
+- [`astro.eraAtoi13`](../../docs/core_catalog/bindings/astro.lm2#L605)
 
   **Call shape [`eraAtoi13`](../../docs/core_catalog/bindings/astro.lm2#L605):**
 
   ```lm2
-  astro\erfa\eraAtoi13(input_type input_ob1 input_ob2 input_utc1 input_utc2 input_dut1 input_elong input_phi input_hm input_xp input_yp input_phpa input_tc input_rh input_wl input_ri input_di)
+  astro.erfa\eraAtoi13(input_type input_ob1 input_ob2 input_utc1 input_utc2 input_dut1 input_elong input_phi input_hm input_xp input_yp input_phpa input_tc input_rh input_wl input_ri input_di)
   ```
 
   **C implementation:** [atoi13.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fatoi13.c&lang=en#line-4)
@@ -1335,12 +1335,12 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraAtoiq`](../../docs/core_catalog/bindings/astro.lm2#L622)
+- [`astro.eraAtoiq`](../../docs/core_catalog/bindings/astro.lm2#L622)
 
   **Call shape [`eraAtoiq`](../../docs/core_catalog/bindings/astro.lm2#L622):**
 
   ```lm2
-  astro\erfa\eraAtoiq(input_type input_ob1 input_ob2 input_astrom input_ri input_di)
+  astro.erfa\eraAtoiq(input_type input_ob1 input_ob2 input_astrom input_ri input_di)
   ```
 
   **C implementation:** [atoiq.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fatoiq.c&lang=en#line-3)
@@ -1353,12 +1353,12 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraC2i00a`](../../docs/core_catalog/bindings/astro.lm2#L1302)
+- [`astro.eraC2i00a`](../../docs/core_catalog/bindings/astro.lm2#L1302)
 
   **Call shape [`eraC2i00a`](../../docs/core_catalog/bindings/astro.lm2#L1302):**
 
   ```lm2
-  astro\erfa\eraC2i00a(input_date1 input_date2 input_rc2i)
+  astro.erfa\eraC2i00a(input_date1 input_date2 input_rc2i)
   ```
 
   **C implementation:** [c2i00a.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fc2i00a.c&lang=en#line-3)
@@ -1371,12 +1371,12 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraC2i00b`](../../docs/core_catalog/bindings/astro.lm2#L1309)
+- [`astro.eraC2i00b`](../../docs/core_catalog/bindings/astro.lm2#L1309)
 
   **Call shape [`eraC2i00b`](../../docs/core_catalog/bindings/astro.lm2#L1309):**
 
   ```lm2
-  astro\erfa\eraC2i00b(input_date1 input_date2 input_rc2i)
+  astro.erfa\eraC2i00b(input_date1 input_date2 input_rc2i)
   ```
 
   **C implementation:** [c2i00b.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fc2i00b.c&lang=en#line-3)
@@ -1389,12 +1389,12 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraC2i06a`](../../docs/core_catalog/bindings/astro.lm2#L1316)
+- [`astro.eraC2i06a`](../../docs/core_catalog/bindings/astro.lm2#L1316)
 
   **Call shape [`eraC2i06a`](../../docs/core_catalog/bindings/astro.lm2#L1316):**
 
   ```lm2
-  astro\erfa\eraC2i06a(input_date1 input_date2 input_rc2i)
+  astro.erfa\eraC2i06a(input_date1 input_date2 input_rc2i)
   ```
 
   **C implementation:** [c2i06a.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fc2i06a.c&lang=en#line-3)
@@ -1407,12 +1407,12 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraC2ibpn`](../../docs/core_catalog/bindings/astro.lm2#L1405)
+- [`astro.eraC2ibpn`](../../docs/core_catalog/bindings/astro.lm2#L1405)
 
   **Call shape [`eraC2ibpn`](../../docs/core_catalog/bindings/astro.lm2#L1405):**
 
   ```lm2
-  astro\erfa\eraC2ibpn(input_date1 input_date2 input_rbpn input_rc2i)
+  astro.erfa\eraC2ibpn(input_date1 input_date2 input_rbpn input_rc2i)
   ```
 
   **C implementation:** [c2ibpn.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fc2ibpn.c&lang=en#line-3)
@@ -1425,12 +1425,12 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraC2ixy`](../../docs/core_catalog/bindings/astro.lm2#L1549)
+- [`astro.eraC2ixy`](../../docs/core_catalog/bindings/astro.lm2#L1549)
 
   **Call shape [`eraC2ixy`](../../docs/core_catalog/bindings/astro.lm2#L1549):**
 
   ```lm2
-  astro\erfa\eraC2ixy(input_date1 input_date2 input_x input_y input_rc2i)
+  astro.erfa\eraC2ixy(input_date1 input_date2 input_x input_y input_rc2i)
   ```
 
   **C implementation:** [c2ixy.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fc2ixy.c&lang=en#line-3)
@@ -1443,12 +1443,12 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraC2ixys`](../../docs/core_catalog/bindings/astro.lm2#L1510)
+- [`astro.eraC2ixys`](../../docs/core_catalog/bindings/astro.lm2#L1510)
 
   **Call shape [`eraC2ixys`](../../docs/core_catalog/bindings/astro.lm2#L1510):**
 
   ```lm2
-  astro\erfa\eraC2ixys(input_x input_y input_s input_rc2i)
+  astro.erfa\eraC2ixys(input_x input_y input_s input_rc2i)
   ```
 
   **C implementation:** [c2ixys.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fc2ixys.c&lang=en#line-3)
@@ -1461,14 +1461,14 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraC2s`](../../docs/core_catalog/bindings/astro.lm2#L957)
+- [`astro.eraC2s`](../../docs/core_catalog/bindings/astro.lm2#L957)
 
   VectorMatrix/SphericalCartesian
 
   **Call shape [`eraC2s`](../../docs/core_catalog/bindings/astro.lm2#L957):**
 
   ```lm2
-  astro\erfa\eraC2s(input_p input_theta input_phi)
+  astro.erfa\eraC2s(input_p input_theta input_phi)
   ```
 
   **C implementation:** [c2s.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fc2s.c&lang=en#line-3)
@@ -1481,12 +1481,12 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraC2t00a`](../../docs/core_catalog/bindings/astro.lm2#L1640)
+- [`astro.eraC2t00a`](../../docs/core_catalog/bindings/astro.lm2#L1640)
 
   **Call shape [`eraC2t00a`](../../docs/core_catalog/bindings/astro.lm2#L1640):**
 
   ```lm2
-  astro\erfa\eraC2t00a(input_tta input_ttb input_uta input_utb input_xp input_yp input_rc2t)
+  astro.erfa\eraC2t00a(input_tta input_ttb input_uta input_utb input_xp input_yp input_rc2t)
   ```
 
   **C implementation:** [c2t00a.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fc2t00a.c&lang=en#line-3)
@@ -1499,12 +1499,12 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraC2t00b`](../../docs/core_catalog/bindings/astro.lm2#L1651)
+- [`astro.eraC2t00b`](../../docs/core_catalog/bindings/astro.lm2#L1651)
 
   **Call shape [`eraC2t00b`](../../docs/core_catalog/bindings/astro.lm2#L1651):**
 
   ```lm2
-  astro\erfa\eraC2t00b(input_tta input_ttb input_uta input_utb input_xp input_yp input_rc2t)
+  astro.erfa\eraC2t00b(input_tta input_ttb input_uta input_utb input_xp input_yp input_rc2t)
   ```
 
   **C implementation:** [c2t00b.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fc2t00b.c&lang=en#line-3)
@@ -1517,12 +1517,12 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraC2t06a`](../../docs/core_catalog/bindings/astro.lm2#L1662)
+- [`astro.eraC2t06a`](../../docs/core_catalog/bindings/astro.lm2#L1662)
 
   **Call shape [`eraC2t06a`](../../docs/core_catalog/bindings/astro.lm2#L1662):**
 
   ```lm2
-  astro\erfa\eraC2t06a(input_tta input_ttb input_uta input_utb input_xp input_yp input_rc2t)
+  astro.erfa\eraC2t06a(input_tta input_ttb input_uta input_utb input_xp input_yp input_rc2t)
   ```
 
   **C implementation:** [c2t06a.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fc2t06a.c&lang=en#line-3)
@@ -1535,12 +1535,12 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraC2tcio`](../../docs/core_catalog/bindings/astro.lm2#L839)
+- [`astro.eraC2tcio`](../../docs/core_catalog/bindings/astro.lm2#L839)
 
   **Call shape [`eraC2tcio`](../../docs/core_catalog/bindings/astro.lm2#L839):**
 
   ```lm2
-  astro\erfa\eraC2tcio(input_rc2i input_era input_rpom input_rc2t)
+  astro.erfa\eraC2tcio(input_rc2i input_era input_rpom input_rc2t)
   ```
 
   **C implementation:** [c2tcio.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fc2tcio.c&lang=en#line-3)
@@ -1553,12 +1553,12 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraC2teqx`](../../docs/core_catalog/bindings/astro.lm2#L826)
+- [`astro.eraC2teqx`](../../docs/core_catalog/bindings/astro.lm2#L826)
 
   **Call shape [`eraC2teqx`](../../docs/core_catalog/bindings/astro.lm2#L826):**
 
   ```lm2
-  astro\erfa\eraC2teqx(input_rbpn input_gst input_rpom input_rc2t)
+  astro.erfa\eraC2teqx(input_rbpn input_gst input_rpom input_rc2t)
   ```
 
   **C implementation:** [c2teqx.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fc2teqx.c&lang=en#line-3)
@@ -1571,12 +1571,12 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraC2tpe`](../../docs/core_catalog/bindings/astro.lm2#L1715)
+- [`astro.eraC2tpe`](../../docs/core_catalog/bindings/astro.lm2#L1715)
 
   **Call shape [`eraC2tpe`](../../docs/core_catalog/bindings/astro.lm2#L1715):**
 
   ```lm2
-  astro\erfa\eraC2tpe(input_tta input_ttb input_uta input_utb input_dpsi input_deps input_xp input_yp input_rc2t)
+  astro.erfa\eraC2tpe(input_tta input_ttb input_uta input_utb input_dpsi input_deps input_xp input_yp input_rc2t)
   ```
 
   **C implementation:** [c2tpe.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fc2tpe.c&lang=en#line-3)
@@ -1589,12 +1589,12 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraC2txy`](../../docs/core_catalog/bindings/astro.lm2#L1732)
+- [`astro.eraC2txy`](../../docs/core_catalog/bindings/astro.lm2#L1732)
 
   **Call shape [`eraC2txy`](../../docs/core_catalog/bindings/astro.lm2#L1732):**
 
   ```lm2
-  astro\erfa\eraC2txy(input_tta input_ttb input_uta input_utb input_x input_y input_xp input_yp input_rc2t)
+  astro.erfa\eraC2txy(input_tta input_ttb input_uta input_utb input_x input_y input_xp input_yp input_rc2t)
   ```
 
   **C implementation:** [c2txy.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fc2txy.c&lang=en#line-3)
@@ -1607,14 +1607,14 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraEform`](../../docs/core_catalog/bindings/astro.lm2#L3147)
+- [`astro.eraEform`](../../docs/core_catalog/bindings/astro.lm2#L3147)
 
   Astronomy/GeodeticGeocentric
 
   **Call shape [`eraEform`](../../docs/core_catalog/bindings/astro.lm2#L3147):**
 
   ```lm2
-  astro\erfa\eraEform(input_n input_a input_f)
+  astro.erfa\eraEform(input_n input_a input_f)
   ```
 
   **C implementation:** [eform.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Feform.c&lang=en#line-4)
@@ -1627,14 +1627,14 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraFk425`](../../docs/core_catalog/bindings/astro.lm2#L1973)
+- [`astro.eraFk425`](../../docs/core_catalog/bindings/astro.lm2#L1973)
 
   Astronomy/StarCatalogs
 
   **Call shape [`eraFk425`](../../docs/core_catalog/bindings/astro.lm2#L1973):**
 
   ```lm2
-  astro\erfa\eraFk425(input_r1950 input_d1950 input_dr1950 input_dd1950 input_p1950 input_v1950 input_r2000 input_d2000 input_dr2000 input_dd2000 input_p2000 input_v2000)
+  astro.erfa\eraFk425(input_r1950 input_d1950 input_dr1950 input_dd1950 input_p1950 input_v1950 input_r2000 input_d2000 input_dr2000 input_dd2000 input_p2000 input_v2000)
   ```
 
   **C implementation:** [fk425.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ffk425.c&lang=en#line-4)
@@ -1647,12 +1647,12 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraFk45z`](../../docs/core_catalog/bindings/astro.lm2#L2371)
+- [`astro.eraFk45z`](../../docs/core_catalog/bindings/astro.lm2#L2371)
 
   **Call shape [`eraFk45z`](../../docs/core_catalog/bindings/astro.lm2#L2371):**
 
   ```lm2
-  astro\erfa\eraFk45z(input_r1950 input_d1950 input_bepoch input_r2000 input_d2000)
+  astro.erfa\eraFk45z(input_r1950 input_d1950 input_bepoch input_r2000 input_d2000)
   ```
 
   **C implementation:** [fk45z.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ffk45z.c&lang=en#line-4)
@@ -1665,12 +1665,12 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraFk524`](../../docs/core_catalog/bindings/astro.lm2#L1997)
+- [`astro.eraFk524`](../../docs/core_catalog/bindings/astro.lm2#L1997)
 
   **Call shape [`eraFk524`](../../docs/core_catalog/bindings/astro.lm2#L1997):**
 
   ```lm2
-  astro\erfa\eraFk524(input_r2000 input_d2000 input_dr2000 input_dd2000 input_p2000 input_v2000 input_r1950 input_d1950 input_dr1950 input_dd1950 input_p1950 input_v1950)
+  astro.erfa\eraFk524(input_r2000 input_d2000 input_dr2000 input_dd2000 input_p2000 input_v2000 input_r1950 input_d1950 input_dr1950 input_dd1950 input_p1950 input_v1950)
   ```
 
   **C implementation:** [fk524.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ffk524.c&lang=en#line-4)
@@ -1683,12 +1683,12 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraFk52h`](../../docs/core_catalog/bindings/astro.lm2#L2017)
+- [`astro.eraFk52h`](../../docs/core_catalog/bindings/astro.lm2#L2017)
 
   **Call shape [`eraFk52h`](../../docs/core_catalog/bindings/astro.lm2#L2017):**
 
   ```lm2
-  astro\erfa\eraFk52h(input_r5 input_d5 input_dr5 input_dd5 input_px5 input_rv5 input_rh input_dh input_drh input_ddh input_pxh input_rvh)
+  astro.erfa\eraFk52h(input_r5 input_d5 input_dr5 input_dd5 input_px5 input_rv5 input_rh input_dh input_drh input_ddh input_pxh input_rvh)
   ```
 
   **C implementation:** [fk52h.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ffk52h.c&lang=en#line-3)
@@ -1701,12 +1701,12 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraFk54z`](../../docs/core_catalog/bindings/astro.lm2#L2501)
+- [`astro.eraFk54z`](../../docs/core_catalog/bindings/astro.lm2#L2501)
 
   **Call shape [`eraFk54z`](../../docs/core_catalog/bindings/astro.lm2#L2501):**
 
   ```lm2
-  astro\erfa\eraFk54z(input_r2000 input_d2000 input_bepoch input_r1950 input_d1950 input_dr1950 input_dd1950)
+  astro.erfa\eraFk54z(input_r2000 input_d2000 input_bepoch input_r1950 input_d1950 input_dr1950 input_dd1950)
   ```
 
   **C implementation:** [fk54z.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ffk54z.c&lang=en#line-3)
@@ -1719,12 +1719,12 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraFk5hip`](../../docs/core_catalog/bindings/astro.lm2#L777)
+- [`astro.eraFk5hip`](../../docs/core_catalog/bindings/astro.lm2#L777)
 
   **Call shape [`eraFk5hip`](../../docs/core_catalog/bindings/astro.lm2#L777):**
 
   ```lm2
-  astro\erfa\eraFk5hip(input_r5h input_s5h)
+  astro.erfa\eraFk5hip(input_r5h input_s5h)
   ```
 
   <a id="worked-capi_8e7131031ffefe61"></a>
@@ -1734,7 +1734,7 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   ```lm2
   if: hasItem
-      astro\erfa\eraFk5hip(r5h s5h)
+      astro.erfa\eraFk5hip(r5h s5h)
       calls += 1
   ```
 
@@ -1750,12 +1750,12 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraFk5hz`](../../docs/core_catalog/bindings/astro.lm2#L2220)
+- [`astro.eraFk5hz`](../../docs/core_catalog/bindings/astro.lm2#L2220)
 
   **Call shape [`eraFk5hz`](../../docs/core_catalog/bindings/astro.lm2#L2220):**
 
   ```lm2
-  astro\erfa\eraFk5hz(input_r5 input_d5 input_date1 input_date2 input_rh input_dh)
+  astro.erfa\eraFk5hz(input_r5 input_d5 input_date1 input_date2 input_rh input_dh)
   ```
 
   **C implementation:** [fk5hz.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ffk5hz.c&lang=en#line-4)
@@ -1768,14 +1768,14 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraG2icrs`](../../docs/core_catalog/bindings/astro.lm2#L2590)
+- [`astro.eraG2icrs`](../../docs/core_catalog/bindings/astro.lm2#L2590)
 
   Astronomy/GalacticCoordinates
 
   **Call shape [`eraG2icrs`](../../docs/core_catalog/bindings/astro.lm2#L2590):**
 
   ```lm2
-  astro\erfa\eraG2icrs(input_dl input_db input_dr input_dd)
+  astro.erfa\eraG2icrs(input_dl input_db input_dr input_dd)
   ```
 
   **C implementation:** [g2icrs.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fg2icrs.c&lang=en#line-4)
@@ -1788,12 +1788,12 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraGc2gd`](../../docs/core_catalog/bindings/astro.lm2#L3011)
+- [`astro.eraGc2gd`](../../docs/core_catalog/bindings/astro.lm2#L3011)
 
   **Call shape [`eraGc2gd`](../../docs/core_catalog/bindings/astro.lm2#L3011):**
 
   ```lm2
-  astro\erfa\eraGc2gd(input_n input_xyz input_elong input_phi input_height)
+  astro.erfa\eraGc2gd(input_n input_xyz input_elong input_phi input_height)
   ```
 
   **C implementation:** [gc2gd.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fgc2gd.c&lang=en#line-4)
@@ -1806,12 +1806,12 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraGc2gde`](../../docs/core_catalog/bindings/astro.lm2#L1485)
+- [`astro.eraGc2gde`](../../docs/core_catalog/bindings/astro.lm2#L1485)
 
   **Call shape [`eraGc2gde`](../../docs/core_catalog/bindings/astro.lm2#L1485):**
 
   ```lm2
-  astro\erfa\eraGc2gde(input_a input_f input_xyz input_elong input_phi input_height)
+  astro.erfa\eraGc2gde(input_a input_f input_xyz input_elong input_phi input_height)
   ```
 
   **C implementation:** [gc2gde.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fgc2gde.c&lang=en#line-4)
@@ -1824,12 +1824,12 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraGd2gc`](../../docs/core_catalog/bindings/astro.lm2#L3027)
+- [`astro.eraGd2gc`](../../docs/core_catalog/bindings/astro.lm2#L3027)
 
   **Call shape [`eraGd2gc`](../../docs/core_catalog/bindings/astro.lm2#L3027):**
 
   ```lm2
-  astro\erfa\eraGd2gc(input_n input_elong input_phi input_height input_xyz)
+  astro.erfa\eraGd2gc(input_n input_elong input_phi input_height input_xyz)
   ```
 
   **C implementation:** [gd2gc.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fgd2gc.c&lang=en#line-4)
@@ -1842,12 +1842,12 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraGd2gce`](../../docs/core_catalog/bindings/astro.lm2#L1592)
+- [`astro.eraGd2gce`](../../docs/core_catalog/bindings/astro.lm2#L1592)
 
   **Call shape [`eraGd2gce`](../../docs/core_catalog/bindings/astro.lm2#L1592):**
 
   ```lm2
-  astro\erfa\eraGd2gce(input_a input_f input_elong input_phi input_height input_xyz)
+  astro.erfa\eraGd2gce(input_a input_f input_elong input_phi input_height input_xyz)
   ```
 
   **C implementation:** [gd2gce.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fgd2gce.c&lang=en#line-4)
@@ -1860,12 +1860,12 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraH2fk5`](../../docs/core_catalog/bindings/astro.lm2#L2037)
+- [`astro.eraH2fk5`](../../docs/core_catalog/bindings/astro.lm2#L2037)
 
   **Call shape [`eraH2fk5`](../../docs/core_catalog/bindings/astro.lm2#L2037):**
 
   ```lm2
-  astro\erfa\eraH2fk5(input_rh input_dh input_drh input_ddh input_pxh input_rvh input_r5 input_d5 input_dr5 input_dd5 input_px5 input_rv5)
+  astro.erfa\eraH2fk5(input_rh input_dh input_drh input_ddh input_pxh input_rvh input_r5 input_d5 input_dr5 input_dd5 input_px5 input_rv5)
   ```
 
   **C implementation:** [h2fk5.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fh2fk5.c&lang=en#line-3)
@@ -1878,12 +1878,12 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraHfk5z`](../../docs/core_catalog/bindings/astro.lm2#L2282)
+- [`astro.eraHfk5z`](../../docs/core_catalog/bindings/astro.lm2#L2282)
 
   **Call shape [`eraHfk5z`](../../docs/core_catalog/bindings/astro.lm2#L2282):**
 
   ```lm2
-  astro\erfa\eraHfk5z(input_rh input_dh input_date1 input_date2 input_r5 input_d5 input_dr5 input_dd5)
+  astro.erfa\eraHfk5z(input_rh input_dh input_date1 input_date2 input_r5 input_d5 input_dr5 input_dd5)
   ```
 
   **C implementation:** [hfk5z.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fhfk5z.c&lang=en#line-4)
@@ -1896,12 +1896,12 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraIcrs2g`](../../docs/core_catalog/bindings/astro.lm2#L2602)
+- [`astro.eraIcrs2g`](../../docs/core_catalog/bindings/astro.lm2#L2602)
 
   **Call shape [`eraIcrs2g`](../../docs/core_catalog/bindings/astro.lm2#L2602):**
 
   ```lm2
-  astro\erfa\eraIcrs2g(input_dr input_dd input_dl input_db)
+  astro.erfa\eraIcrs2g(input_dr input_dd input_dl input_db)
   ```
 
   **C implementation:** [icrs2g.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ficrs2g.c&lang=en#line-3)
@@ -1914,12 +1914,12 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraS2c`](../../docs/core_catalog/bindings/astro.lm2#L1440)
+- [`astro.eraS2c`](../../docs/core_catalog/bindings/astro.lm2#L1440)
 
   **Call shape [`eraS2c`](../../docs/core_catalog/bindings/astro.lm2#L1440):**
 
   ```lm2
-  astro\erfa\eraS2c(input_theta input_phi input_c)
+  astro.erfa\eraS2c(input_theta input_phi input_c)
   ```
 
   **C implementation:** [s2c.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fs2c.c&lang=en#line-3)
@@ -1932,12 +1932,12 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraS2p`](../../docs/core_catalog/bindings/astro.lm2#L1535)
+- [`astro.eraS2p`](../../docs/core_catalog/bindings/astro.lm2#L1535)
 
   **Call shape [`eraS2p`](../../docs/core_catalog/bindings/astro.lm2#L1535):**
 
   ```lm2
-  astro\erfa\eraS2p(input_theta input_phi input_r input_p)
+  astro.erfa\eraS2p(input_theta input_phi input_r input_p)
   ```
 
   **C implementation:** [s2p.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fs2p.c&lang=en#line-3)
@@ -1950,12 +1950,12 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraS2pv`](../../docs/core_catalog/bindings/astro.lm2#L1624)
+- [`astro.eraS2pv`](../../docs/core_catalog/bindings/astro.lm2#L1624)
 
   **Call shape [`eraS2pv`](../../docs/core_catalog/bindings/astro.lm2#L1624):**
 
   ```lm2
-  astro\erfa\eraS2pv(input_theta input_phi input_r input_td input_pd input_rd input_pv)
+  astro.erfa\eraS2pv(input_theta input_phi input_r input_td input_pd input_rd input_pv)
   ```
 
   **C implementation:** [s2pv.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fs2pv.c&lang=en#line-3)
@@ -1968,12 +1968,12 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraS2xpv`](../../docs/core_catalog/bindings/astro.lm2#L1175)
+- [`astro.eraS2xpv`](../../docs/core_catalog/bindings/astro.lm2#L1175)
 
   **Call shape [`eraS2xpv`](../../docs/core_catalog/bindings/astro.lm2#L1175):**
 
   ```lm2
-  astro\erfa\eraS2xpv(input_s1 input_s2 input_pv input_spv)
+  astro.erfa\eraS2xpv(input_s1 input_s2 input_pv input_spv)
   ```
 
   **C implementation:** [s2xpv.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fs2xpv.c&lang=en#line-3)
@@ -1998,12 +1998,12 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 | `dpsi`, `deps`, `epsa`, `x`, `y`, `s` | Nutation angles, mean obliquity and celestial-pole/CIO parameters in radians. |
 | `rb`, `rp`, `rbp`, `rn`, `rbpn`, `rnpb` | 3 × 3 matrices for frame bias, precession, nutation and their composition: builders populate them and angle queries use existing matrices. |
 
-- [`astro\eraBp00`](../../docs/core_catalog/bindings/astro.lm2#L1419)
+- [`astro.eraBp00`](../../docs/core_catalog/bindings/astro.lm2#L1419)
 
   **Call shape [`eraBp00`](../../docs/core_catalog/bindings/astro.lm2#L1419):**
 
   ```lm2
-  astro\erfa\eraBp00(input_date1 input_date2 input_rb input_rp input_rbp)
+  astro.erfa\eraBp00(input_date1 input_date2 input_rb input_rp input_rbp)
   ```
 
   **C implementation:** [bp00.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fbp00.c&lang=en#line-4)
@@ -2016,12 +2016,12 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraBp06`](../../docs/core_catalog/bindings/astro.lm2#L1428)
+- [`astro.eraBp06`](../../docs/core_catalog/bindings/astro.lm2#L1428)
 
   **Call shape [`eraBp06`](../../docs/core_catalog/bindings/astro.lm2#L1428):**
 
   ```lm2
-  astro\erfa\eraBp06(input_date1 input_date2 input_rb input_rp input_rbp)
+  astro.erfa\eraBp06(input_date1 input_date2 input_rb input_rp input_rbp)
   ```
 
   **C implementation:** [bp06.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fbp06.c&lang=en#line-4)
@@ -2034,12 +2034,12 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraBpn2xy`](../../docs/core_catalog/bindings/astro.lm2#L851)
+- [`astro.eraBpn2xy`](../../docs/core_catalog/bindings/astro.lm2#L851)
 
   **Call shape [`eraBpn2xy`](../../docs/core_catalog/bindings/astro.lm2#L851):**
 
   ```lm2
-  astro\erfa\eraBpn2xy(input_rbpn input_x input_y)
+  astro.erfa\eraBpn2xy(input_rbpn input_x input_y)
   ```
 
   **C implementation:** [bpn2xy.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fbpn2xy.c&lang=en#line-3)
@@ -2052,14 +2052,14 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraEe00`](../../docs/core_catalog/bindings/astro.lm2#L127)
+- [`astro.eraEe00`](../../docs/core_catalog/bindings/astro.lm2#L127)
 
   Astronomy/RotationAndTime
 
   **Call shape [`eraEe00`](../../docs/core_catalog/bindings/astro.lm2#L127):**
 
   ```lm2
-  astro\erfa\eraEe00(input_date1 input_date2 input_epsa input_dpsi)
+  astro.erfa\eraEe00(input_date1 input_date2 input_epsa input_dpsi)
   ```
 
   **C implementation:** [ee00.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fee00.c&lang=en#line-3)
@@ -2072,12 +2072,12 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraEe00a`](../../docs/core_catalog/bindings/astro.lm2#L48)
+- [`astro.eraEe00a`](../../docs/core_catalog/bindings/astro.lm2#L48)
 
   **Call shape [`eraEe00a`](../../docs/core_catalog/bindings/astro.lm2#L48):**
 
   ```lm2
-  astro\erfa\eraEe00a(input_date1 input_date2)
+  astro.erfa\eraEe00a(input_date1 input_date2)
   ```
 
   **C implementation:** [ee00a.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fee00a.c&lang=en#line-3)
@@ -2090,12 +2090,12 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraEe00b`](../../docs/core_catalog/bindings/astro.lm2#L54)
+- [`astro.eraEe00b`](../../docs/core_catalog/bindings/astro.lm2#L54)
 
   **Call shape [`eraEe00b`](../../docs/core_catalog/bindings/astro.lm2#L54):**
 
   ```lm2
-  astro\erfa\eraEe00b(input_date1 input_date2)
+  astro.erfa\eraEe00b(input_date1 input_date2)
   ```
 
   **C implementation:** [ee00b.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fee00b.c&lang=en#line-3)
@@ -2108,12 +2108,12 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraEe06a`](../../docs/core_catalog/bindings/astro.lm2#L60)
+- [`astro.eraEe06a`](../../docs/core_catalog/bindings/astro.lm2#L60)
 
   **Call shape [`eraEe06a`](../../docs/core_catalog/bindings/astro.lm2#L60):**
 
   ```lm2
-  astro\erfa\eraEe06a(input_date1 input_date2)
+  astro.erfa\eraEe06a(input_date1 input_date2)
   ```
 
   **C implementation:** [ee06a.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fee06a.c&lang=en#line-3)
@@ -2126,12 +2126,12 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraEect00`](../../docs/core_catalog/bindings/astro.lm2#L66)
+- [`astro.eraEect00`](../../docs/core_catalog/bindings/astro.lm2#L66)
 
   **Call shape [`eraEect00`](../../docs/core_catalog/bindings/astro.lm2#L66):**
 
   ```lm2
-  astro\erfa\eraEect00(input_date1 input_date2)
+  astro.erfa\eraEect00(input_date1 input_date2)
   ```
 
   **C implementation:** [eect00.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Feect00.c&lang=en#line-4)
@@ -2144,12 +2144,12 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraEo06a`](../../docs/core_catalog/bindings/astro.lm2#L72)
+- [`astro.eraEo06a`](../../docs/core_catalog/bindings/astro.lm2#L72)
 
   **Call shape [`eraEo06a`](../../docs/core_catalog/bindings/astro.lm2#L72):**
 
   ```lm2
-  astro\erfa\eraEo06a(input_date1 input_date2)
+  astro.erfa\eraEo06a(input_date1 input_date2)
   ```
 
   **C implementation:** [eo06a.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Feo06a.c&lang=en#line-3)
@@ -2162,12 +2162,12 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraEors`](../../docs/core_catalog/bindings/astro.lm2#L745)
+- [`astro.eraEors`](../../docs/core_catalog/bindings/astro.lm2#L745)
 
   **Call shape [`eraEors`](../../docs/core_catalog/bindings/astro.lm2#L745):**
 
   ```lm2
-  astro\erfa\eraEors(input_rnpb input_s)
+  astro.erfa\eraEors(input_rnpb input_s)
   ```
 
   **C implementation:** [eors.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Feors.c&lang=en#line-3)
@@ -2180,12 +2180,12 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraEra00`](../../docs/core_catalog/bindings/astro.lm2#L183)
+- [`astro.eraEra00`](../../docs/core_catalog/bindings/astro.lm2#L183)
 
   **Call shape [`eraEra00`](../../docs/core_catalog/bindings/astro.lm2#L183):**
 
   ```lm2
-  astro\erfa\eraEra00(input_dj1 input_dj2)
+  astro.erfa\eraEra00(input_dj1 input_dj2)
   ```
 
   **C implementation:** [era00.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fera00.c&lang=en#line-4)
@@ -2198,12 +2198,12 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraGmst00`](../../docs/core_catalog/bindings/astro.lm2#L303)
+- [`astro.eraGmst00`](../../docs/core_catalog/bindings/astro.lm2#L303)
 
   **Call shape [`eraGmst00`](../../docs/core_catalog/bindings/astro.lm2#L303):**
 
   ```lm2
-  astro\erfa\eraGmst00(input_uta input_utb input_tta input_ttb)
+  astro.erfa\eraGmst00(input_uta input_utb input_tta input_ttb)
   ```
 
   **C implementation:** [gmst00.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fgmst00.c&lang=en#line-4)
@@ -2216,12 +2216,12 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraGmst06`](../../docs/core_catalog/bindings/astro.lm2#L311)
+- [`astro.eraGmst06`](../../docs/core_catalog/bindings/astro.lm2#L311)
 
   **Call shape [`eraGmst06`](../../docs/core_catalog/bindings/astro.lm2#L311):**
 
   ```lm2
-  astro\erfa\eraGmst06(input_uta input_utb input_tta input_ttb)
+  astro.erfa\eraGmst06(input_uta input_utb input_tta input_ttb)
   ```
 
   **C implementation:** [gmst06.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fgmst06.c&lang=en#line-4)
@@ -2234,12 +2234,12 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraGmst82`](../../docs/core_catalog/bindings/astro.lm2#L189)
+- [`astro.eraGmst82`](../../docs/core_catalog/bindings/astro.lm2#L189)
 
   **Call shape [`eraGmst82`](../../docs/core_catalog/bindings/astro.lm2#L189):**
 
   ```lm2
-  astro\erfa\eraGmst82(input_dj1 input_dj2)
+  astro.erfa\eraGmst82(input_dj1 input_dj2)
   ```
 
   **C implementation:** [gmst82.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fgmst82.c&lang=en#line-4)
@@ -2252,12 +2252,12 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraGst00a`](../../docs/core_catalog/bindings/astro.lm2#L319)
+- [`astro.eraGst00a`](../../docs/core_catalog/bindings/astro.lm2#L319)
 
   **Call shape [`eraGst00a`](../../docs/core_catalog/bindings/astro.lm2#L319):**
 
   ```lm2
-  astro\erfa\eraGst00a(input_uta input_utb input_tta input_ttb)
+  astro.erfa\eraGst00a(input_uta input_utb input_tta input_ttb)
   ```
 
   **C implementation:** [gst00a.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fgst00a.c&lang=en#line-3)
@@ -2270,12 +2270,12 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraGst00b`](../../docs/core_catalog/bindings/astro.lm2#L285)
+- [`astro.eraGst00b`](../../docs/core_catalog/bindings/astro.lm2#L285)
 
   **Call shape [`eraGst00b`](../../docs/core_catalog/bindings/astro.lm2#L285):**
 
   ```lm2
-  astro\erfa\eraGst00b(input_uta input_utb)
+  astro.erfa\eraGst00b(input_uta input_utb)
   ```
 
   **C implementation:** [gst00b.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fgst00b.c&lang=en#line-3)
@@ -2288,12 +2288,12 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraGst06`](../../docs/core_catalog/bindings/astro.lm2#L1576)
+- [`astro.eraGst06`](../../docs/core_catalog/bindings/astro.lm2#L1576)
 
   **Call shape [`eraGst06`](../../docs/core_catalog/bindings/astro.lm2#L1576):**
 
   ```lm2
-  astro\erfa\eraGst06(input_uta input_utb input_tta input_ttb input_rnpb)
+  astro.erfa\eraGst06(input_uta input_utb input_tta input_ttb input_rnpb)
   ```
 
   **C implementation:** [gst06.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fgst06.c&lang=en#line-3)
@@ -2306,12 +2306,12 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraGst06a`](../../docs/core_catalog/bindings/astro.lm2#L327)
+- [`astro.eraGst06a`](../../docs/core_catalog/bindings/astro.lm2#L327)
 
   **Call shape [`eraGst06a`](../../docs/core_catalog/bindings/astro.lm2#L327):**
 
   ```lm2
-  astro\erfa\eraGst06a(input_uta input_utb input_tta input_ttb)
+  astro.erfa\eraGst06a(input_uta input_utb input_tta input_ttb)
   ```
 
   **C implementation:** [gst06a.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fgst06a.c&lang=en#line-3)
@@ -2324,12 +2324,12 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraGst94`](../../docs/core_catalog/bindings/astro.lm2#L291)
+- [`astro.eraGst94`](../../docs/core_catalog/bindings/astro.lm2#L291)
 
   **Call shape [`eraGst94`](../../docs/core_catalog/bindings/astro.lm2#L291):**
 
   ```lm2
-  astro\erfa\eraGst94(input_uta input_utb)
+  astro.erfa\eraGst94(input_uta input_utb)
   ```
 
   **C implementation:** [gst94.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fgst94.c&lang=en#line-3)
@@ -2342,12 +2342,12 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraNut00a`](../../docs/core_catalog/bindings/astro.lm2#L2529)
+- [`astro.eraNut00a`](../../docs/core_catalog/bindings/astro.lm2#L2529)
 
   **Call shape [`eraNut00a`](../../docs/core_catalog/bindings/astro.lm2#L2529):**
 
   ```lm2
-  astro\erfa\eraNut00a(input_date1 input_date2 input_dpsi input_deps)
+  astro.erfa\eraNut00a(input_date1 input_date2 input_dpsi input_deps)
   ```
 
   **C implementation:** [nut00a.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fnut00a.c&lang=en#line-4)
@@ -2360,12 +2360,12 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraNut00b`](../../docs/core_catalog/bindings/astro.lm2#L2537)
+- [`astro.eraNut00b`](../../docs/core_catalog/bindings/astro.lm2#L2537)
 
   **Call shape [`eraNut00b`](../../docs/core_catalog/bindings/astro.lm2#L2537):**
 
   ```lm2
-  astro\erfa\eraNut00b(input_date1 input_date2 input_dpsi input_deps)
+  astro.erfa\eraNut00b(input_date1 input_date2 input_dpsi input_deps)
   ```
 
   **C implementation:** [nut00b.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fnut00b.c&lang=en#line-4)
@@ -2378,12 +2378,12 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraNut06a`](../../docs/core_catalog/bindings/astro.lm2#L2545)
+- [`astro.eraNut06a`](../../docs/core_catalog/bindings/astro.lm2#L2545)
 
   **Call shape [`eraNut06a`](../../docs/core_catalog/bindings/astro.lm2#L2545):**
 
   ```lm2
-  astro\erfa\eraNut06a(input_date1 input_date2 input_dpsi input_deps)
+  astro.erfa\eraNut06a(input_date1 input_date2 input_dpsi input_deps)
   ```
 
   **C implementation:** [nut06a.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fnut06a.c&lang=en#line-4)
@@ -2396,12 +2396,12 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraNut80`](../../docs/core_catalog/bindings/astro.lm2#L2553)
+- [`astro.eraNut80`](../../docs/core_catalog/bindings/astro.lm2#L2553)
 
   **Call shape [`eraNut80`](../../docs/core_catalog/bindings/astro.lm2#L2553):**
 
   ```lm2
-  astro\erfa\eraNut80(input_date1 input_date2 input_dpsi input_deps)
+  astro.erfa\eraNut80(input_date1 input_date2 input_dpsi input_deps)
   ```
 
   **C implementation:** [nut80.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fnut80.c&lang=en#line-4)
@@ -2414,12 +2414,12 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraNutm80`](../../docs/core_catalog/bindings/astro.lm2#L1359)
+- [`astro.eraNutm80`](../../docs/core_catalog/bindings/astro.lm2#L1359)
 
   **Call shape [`eraNutm80`](../../docs/core_catalog/bindings/astro.lm2#L1359):**
 
   ```lm2
-  astro\erfa\eraNutm80(input_date1 input_date2 input_rmatn)
+  astro.erfa\eraNutm80(input_date1 input_date2 input_rmatn)
   ```
 
   **C implementation:** [nutm80.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fnutm80.c&lang=en#line-3)
@@ -2432,12 +2432,12 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraObl06`](../../docs/core_catalog/bindings/astro.lm2#L84)
+- [`astro.eraObl06`](../../docs/core_catalog/bindings/astro.lm2#L84)
 
   **Call shape [`eraObl06`](../../docs/core_catalog/bindings/astro.lm2#L84):**
 
   ```lm2
-  astro\erfa\eraObl06(input_date1 input_date2)
+  astro.erfa\eraObl06(input_date1 input_date2)
   ```
 
   **C implementation:** [obl06.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fobl06.c&lang=en#line-4)
@@ -2450,12 +2450,12 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraObl80`](../../docs/core_catalog/bindings/astro.lm2#L90)
+- [`astro.eraObl80`](../../docs/core_catalog/bindings/astro.lm2#L90)
 
   **Call shape [`eraObl80`](../../docs/core_catalog/bindings/astro.lm2#L90):**
 
   ```lm2
-  astro\erfa\eraObl80(input_date1 input_date2)
+  astro.erfa\eraObl80(input_date1 input_date2)
   ```
 
   **C implementation:** [obl80.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fobl80.c&lang=en#line-4)
@@ -2468,12 +2468,12 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraPn`](../../docs/core_catalog/bindings/astro.lm2#L944)
+- [`astro.eraPn`](../../docs/core_catalog/bindings/astro.lm2#L944)
 
   **Call shape [`eraPn`](../../docs/core_catalog/bindings/astro.lm2#L944):**
 
   ```lm2
-  astro\erfa\eraPn(input_p input_r input_u)
+  astro.erfa\eraPn(input_p input_r input_u)
   ```
 
   **C implementation:** [pn.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpn.c&lang=en#line-3)
@@ -2486,12 +2486,12 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraPn00`](../../docs/core_catalog/bindings/astro.lm2#L2117)
+- [`astro.eraPn00`](../../docs/core_catalog/bindings/astro.lm2#L2117)
 
   **Call shape [`eraPn00`](../../docs/core_catalog/bindings/astro.lm2#L2117):**
 
   ```lm2
-  astro\erfa\eraPn00(input_date1 input_date2 input_dpsi input_deps input_epsa input_rb input_rp input_rbp input_rn input_rbpn)
+  astro.erfa\eraPn00(input_date1 input_date2 input_dpsi input_deps input_epsa input_rb input_rp input_rbp input_rn input_rbpn)
   ```
 
   **C implementation:** [pn00.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpn00.c&lang=en#line-3)
@@ -2504,12 +2504,12 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraPn00a`](../../docs/core_catalog/bindings/astro.lm2#L2771)
+- [`astro.eraPn00a`](../../docs/core_catalog/bindings/astro.lm2#L2771)
 
   **Call shape [`eraPn00a`](../../docs/core_catalog/bindings/astro.lm2#L2771):**
 
   ```lm2
-  astro\erfa\eraPn00a(input_date1 input_date2 input_dpsi input_deps input_epsa input_rb input_rp input_rbp input_rn input_rbpn)
+  astro.erfa\eraPn00a(input_date1 input_date2 input_dpsi input_deps input_epsa input_rb input_rp input_rbp input_rn input_rbpn)
   ```
 
   **C implementation:** [pn00a.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpn00a.c&lang=en#line-3)
@@ -2522,12 +2522,12 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraPn00b`](../../docs/core_catalog/bindings/astro.lm2#L2785)
+- [`astro.eraPn00b`](../../docs/core_catalog/bindings/astro.lm2#L2785)
 
   **Call shape [`eraPn00b`](../../docs/core_catalog/bindings/astro.lm2#L2785):**
 
   ```lm2
-  astro\erfa\eraPn00b(input_date1 input_date2 input_dpsi input_deps input_epsa input_rb input_rp input_rbp input_rn input_rbpn)
+  astro.erfa\eraPn00b(input_date1 input_date2 input_dpsi input_deps input_epsa input_rb input_rp input_rbp input_rn input_rbpn)
   ```
 
   **C implementation:** [pn00b.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpn00b.c&lang=en#line-3)
@@ -2540,12 +2540,12 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraPn06`](../../docs/core_catalog/bindings/astro.lm2#L2131)
+- [`astro.eraPn06`](../../docs/core_catalog/bindings/astro.lm2#L2131)
 
   **Call shape [`eraPn06`](../../docs/core_catalog/bindings/astro.lm2#L2131):**
 
   ```lm2
-  astro\erfa\eraPn06(input_date1 input_date2 input_dpsi input_deps input_epsa input_rb input_rp input_rbp input_rn input_rbpn)
+  astro.erfa\eraPn06(input_date1 input_date2 input_dpsi input_deps input_epsa input_rb input_rp input_rbp input_rn input_rbpn)
   ```
 
   **C implementation:** [pn06.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpn06.c&lang=en#line-4)
@@ -2558,12 +2558,12 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraPn06a`](../../docs/core_catalog/bindings/astro.lm2#L2799)
+- [`astro.eraPn06a`](../../docs/core_catalog/bindings/astro.lm2#L2799)
 
   **Call shape [`eraPn06a`](../../docs/core_catalog/bindings/astro.lm2#L2799):**
 
   ```lm2
-  astro\erfa\eraPn06a(input_date1 input_date2 input_dpsi input_deps input_epsa input_rb input_rp input_rbp input_rn input_rbpn)
+  astro.erfa\eraPn06a(input_date1 input_date2 input_dpsi input_deps input_epsa input_rb input_rp input_rbp input_rn input_rbpn)
   ```
 
   **C implementation:** [pn06a.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpn06a.c&lang=en#line-3)
@@ -2576,12 +2576,12 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraPnm00a`](../../docs/core_catalog/bindings/astro.lm2#L1284)
+- [`astro.eraPnm00a`](../../docs/core_catalog/bindings/astro.lm2#L1284)
 
   **Call shape [`eraPnm00a`](../../docs/core_catalog/bindings/astro.lm2#L1284):**
 
   ```lm2
-  astro\erfa\eraPnm00a(input_date1 input_date2 input_rbpn)
+  astro.erfa\eraPnm00a(input_date1 input_date2 input_rbpn)
   ```
 
   **C implementation:** [pnm00a.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpnm00a.c&lang=en#line-3)
@@ -2594,12 +2594,12 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraPnm00b`](../../docs/core_catalog/bindings/astro.lm2#L1291)
+- [`astro.eraPnm00b`](../../docs/core_catalog/bindings/astro.lm2#L1291)
 
   **Call shape [`eraPnm00b`](../../docs/core_catalog/bindings/astro.lm2#L1291):**
 
   ```lm2
-  astro\erfa\eraPnm00b(input_date1 input_date2 input_rbpn)
+  astro.erfa\eraPnm00b(input_date1 input_date2 input_rbpn)
   ```
 
   **C implementation:** [pnm00b.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpnm00b.c&lang=en#line-3)
@@ -2612,12 +2612,12 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraPnm06a`](../../docs/core_catalog/bindings/astro.lm2#L1392)
+- [`astro.eraPnm06a`](../../docs/core_catalog/bindings/astro.lm2#L1392)
 
   **Call shape [`eraPnm06a`](../../docs/core_catalog/bindings/astro.lm2#L1392):**
 
   ```lm2
-  astro\erfa\eraPnm06a(input_date1 input_date2 input_rnpb)
+  astro.erfa\eraPnm06a(input_date1 input_date2 input_rnpb)
   ```
 
   **C implementation:** [pnm06a.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpnm06a.c&lang=en#line-3)
@@ -2630,12 +2630,12 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraPnm80`](../../docs/core_catalog/bindings/astro.lm2#L1381)
+- [`astro.eraPnm80`](../../docs/core_catalog/bindings/astro.lm2#L1381)
 
   **Call shape [`eraPnm80`](../../docs/core_catalog/bindings/astro.lm2#L1381):**
 
   ```lm2
-  astro\erfa\eraPnm80(input_date1 input_date2 input_rmatpn)
+  astro.erfa\eraPnm80(input_date1 input_date2 input_rmatpn)
   ```
 
   **C implementation:** [pnm80.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpnm80.c&lang=en#line-3)
@@ -2648,12 +2648,12 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraPom00`](../../docs/core_catalog/bindings/astro.lm2#L1522)
+- [`astro.eraPom00`](../../docs/core_catalog/bindings/astro.lm2#L1522)
 
   **Call shape [`eraPom00`](../../docs/core_catalog/bindings/astro.lm2#L1522):**
 
   ```lm2
-  astro\erfa\eraPom00(input_xp input_yp input_sp input_rpom)
+  astro.erfa\eraPom00(input_xp input_yp input_sp input_rpom)
   ```
 
   **C implementation:** [pom00.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpom00.c&lang=en#line-3)
@@ -2666,12 +2666,12 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraPrec76`](../../docs/core_catalog/bindings/astro.lm2#L2250)
+- [`astro.eraPrec76`](../../docs/core_catalog/bindings/astro.lm2#L2250)
 
   **Call shape [`eraPrec76`](../../docs/core_catalog/bindings/astro.lm2#L2250):**
 
   ```lm2
-  astro\erfa\eraPrec76(input_date01 input_date02 input_date11 input_date12 input_zeta input_z input_theta)
+  astro.erfa\eraPrec76(input_date01 input_date02 input_date11 input_date12 input_zeta input_z input_theta)
   ```
 
   **C implementation:** [prec76.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fprec76.c&lang=en#line-4)
@@ -2684,12 +2684,12 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraS00`](../../docs/core_catalog/bindings/astro.lm2#L153)
+- [`astro.eraS00`](../../docs/core_catalog/bindings/astro.lm2#L153)
 
   **Call shape [`eraS00`](../../docs/core_catalog/bindings/astro.lm2#L153):**
 
   ```lm2
-  astro\erfa\eraS00(input_date1 input_date2 input_x input_y)
+  astro.erfa\eraS00(input_date1 input_date2 input_x input_y)
   ```
 
   **C implementation:** [s00.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fs00.c&lang=en#line-4)
@@ -2702,12 +2702,12 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraS00a`](../../docs/core_catalog/bindings/astro.lm2#L96)
+- [`astro.eraS00a`](../../docs/core_catalog/bindings/astro.lm2#L96)
 
   **Call shape [`eraS00a`](../../docs/core_catalog/bindings/astro.lm2#L96):**
 
   ```lm2
-  astro\erfa\eraS00a(input_date1 input_date2)
+  astro.erfa\eraS00a(input_date1 input_date2)
   ```
 
   <a id="worked-capi_0afe551e5626306b"></a>
@@ -2719,7 +2719,7 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
   double:
       day := 2451545.0
       fraction := 0.0
-      measured := astro\erfa\eraS00a(day fraction)
+      measured := astro.erfa\eraS00a(day fraction)
   ```
 
   To choose another instant in the same day, change only the fractional part.
@@ -2734,12 +2734,12 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraS00b`](../../docs/core_catalog/bindings/astro.lm2#L102)
+- [`astro.eraS00b`](../../docs/core_catalog/bindings/astro.lm2#L102)
 
   **Call shape [`eraS00b`](../../docs/core_catalog/bindings/astro.lm2#L102):**
 
   ```lm2
-  astro\erfa\eraS00b(input_date1 input_date2)
+  astro.erfa\eraS00b(input_date1 input_date2)
   ```
 
   **C implementation:** [s00b.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fs00b.c&lang=en#line-3)
@@ -2752,12 +2752,12 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraS06`](../../docs/core_catalog/bindings/astro.lm2#L161)
+- [`astro.eraS06`](../../docs/core_catalog/bindings/astro.lm2#L161)
 
   **Call shape [`eraS06`](../../docs/core_catalog/bindings/astro.lm2#L161):**
 
   ```lm2
-  astro\erfa\eraS06(input_date1 input_date2 input_x input_y)
+  astro.erfa\eraS06(input_date1 input_date2 input_x input_y)
   ```
 
   **C implementation:** [s06.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fs06.c&lang=en#line-4)
@@ -2770,12 +2770,12 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraS06a`](../../docs/core_catalog/bindings/astro.lm2#L108)
+- [`astro.eraS06a`](../../docs/core_catalog/bindings/astro.lm2#L108)
 
   **Call shape [`eraS06a`](../../docs/core_catalog/bindings/astro.lm2#L108):**
 
   ```lm2
-  astro\erfa\eraS06a(input_date1 input_date2)
+  astro.erfa\eraS06a(input_date1 input_date2)
   ```
 
   **C implementation:** [s06a.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fs06a.c&lang=en#line-3)
@@ -2788,12 +2788,12 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraSp00`](../../docs/core_catalog/bindings/astro.lm2#L114)
+- [`astro.eraSp00`](../../docs/core_catalog/bindings/astro.lm2#L114)
 
   **Call shape [`eraSp00`](../../docs/core_catalog/bindings/astro.lm2#L114):**
 
   ```lm2
-  astro\erfa\eraSp00(input_date1 input_date2)
+  astro.erfa\eraSp00(input_date1 input_date2)
   ```
 
   **C implementation:** [sp00.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fsp00.c&lang=en#line-4)
@@ -2806,12 +2806,12 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraXy06`](../../docs/core_catalog/bindings/astro.lm2#L2577)
+- [`astro.eraXy06`](../../docs/core_catalog/bindings/astro.lm2#L2577)
 
   **Call shape [`eraXy06`](../../docs/core_catalog/bindings/astro.lm2#L2577):**
 
   ```lm2
-  astro\erfa\eraXy06(input_date1 input_date2 input_x input_y)
+  astro.erfa\eraXy06(input_date1 input_date2 input_x input_y)
   ```
 
   **C implementation:** [xy06.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fxy06.c&lang=en#line-4)
@@ -2824,12 +2824,12 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraXys00a`](../../docs/core_catalog/bindings/astro.lm2#L2733)
+- [`astro.eraXys00a`](../../docs/core_catalog/bindings/astro.lm2#L2733)
 
   **Call shape [`eraXys00a`](../../docs/core_catalog/bindings/astro.lm2#L2733):**
 
   ```lm2
-  astro\erfa\eraXys00a(input_date1 input_date2 input_x input_y input_s)
+  astro.erfa\eraXys00a(input_date1 input_date2 input_x input_y input_s)
   ```
 
   **C implementation:** [xys00a.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fxys00a.c&lang=en#line-3)
@@ -2842,12 +2842,12 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraXys00b`](../../docs/core_catalog/bindings/astro.lm2#L2742)
+- [`astro.eraXys00b`](../../docs/core_catalog/bindings/astro.lm2#L2742)
 
   **Call shape [`eraXys00b`](../../docs/core_catalog/bindings/astro.lm2#L2742):**
 
   ```lm2
-  astro\erfa\eraXys00b(input_date1 input_date2 input_x input_y input_s)
+  astro.erfa\eraXys00b(input_date1 input_date2 input_x input_y input_s)
   ```
 
   **C implementation:** [xys00b.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fxys00b.c&lang=en#line-3)
@@ -2860,12 +2860,12 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraXys06a`](../../docs/core_catalog/bindings/astro.lm2#L2751)
+- [`astro.eraXys06a`](../../docs/core_catalog/bindings/astro.lm2#L2751)
 
   **Call shape [`eraXys06a`](../../docs/core_catalog/bindings/astro.lm2#L2751):**
 
   ```lm2
-  astro\erfa\eraXys06a(input_date1 input_date2 input_x input_y input_s)
+  astro.erfa\eraXys06a(input_date1 input_date2 input_x input_y input_s)
   ```
 
   **C implementation:** [xys06a.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fxys06a.c&lang=en#line-3)
@@ -2890,14 +2890,14 @@ Ephemerides relate a date to a body's position and velocity. The selected model 
 | `ra2`, `dec2`, `pmr2`, `pmd2`, `px2`, `rv2` | Output catalog parameters in the same units. |
 | `pv`, `pvh`, `pvb` | 2 × 3 array: position and velocity. ERFA ephemerides use au and au/day. |
 
-- [`astro\eraEpv00`](../../docs/core_catalog/bindings/astro.lm2#L1163)
+- [`astro.eraEpv00`](../../docs/core_catalog/bindings/astro.lm2#L1163)
 
   Astronomy/Ephemerides
 
   **Call shape [`eraEpv00`](../../docs/core_catalog/bindings/astro.lm2#L1163):**
 
   ```lm2
-  astro\erfa\eraEpv00(input_date1 input_date2 input_pvh input_pvb)
+  astro.erfa\eraEpv00(input_date1 input_date2 input_pvh input_pvb)
   ```
 
   <a id="worked-capi_a181ee2fab5178d3"></a>
@@ -2906,7 +2906,7 @@ Ephemerides relate a date to a body's position and velocity. The selected model 
   Compare the result of `eraEpv00` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := astro\erfa\eraEpv00(date1 date2 pvh pvb), matches := observed = expected
+  int: observed := astro.erfa\eraEpv00(date1 date2 pvh pvb), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2921,12 +2921,12 @@ Ephemerides relate a date to a body's position and velocity. The selected model 
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraLd`](../../docs/core_catalog/bindings/astro.lm2#L1119)
+- [`astro.eraLd`](../../docs/core_catalog/bindings/astro.lm2#L1119)
 
   **Call shape [`eraLd`](../../docs/core_catalog/bindings/astro.lm2#L1119):**
 
   ```lm2
-  astro\erfa\eraLd(input_bm input_p input_q input_e input_em input_dlim input_p1)
+  astro.erfa\eraLd(input_bm input_p input_q input_e input_em input_dlim input_p1)
   ```
 
   **C implementation:** [ld.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fld.c&lang=en#line-4)
@@ -2939,12 +2939,12 @@ Ephemerides relate a date to a body's position and velocity. The selected model 
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraLdn`](../../docs/core_catalog/bindings/astro.lm2#L3101)
+- [`astro.eraLdn`](../../docs/core_catalog/bindings/astro.lm2#L3101)
 
   **Call shape [`eraLdn`](../../docs/core_catalog/bindings/astro.lm2#L3101):**
 
   ```lm2
-  astro\erfa\eraLdn(input_n input_b input_ob input_sc input_sn)
+  astro.erfa\eraLdn(input_n input_b input_ob input_sc input_sn)
   ```
 
   **C implementation:** [ldn.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fldn.c&lang=en#line-4)
@@ -2957,12 +2957,12 @@ Ephemerides relate a date to a body's position and velocity. The selected model 
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraLdsun`](../../docs/core_catalog/bindings/astro.lm2#L903)
+- [`astro.eraLdsun`](../../docs/core_catalog/bindings/astro.lm2#L903)
 
   **Call shape [`eraLdsun`](../../docs/core_catalog/bindings/astro.lm2#L903):**
 
   ```lm2
-  astro\erfa\eraLdsun(input_p input_e input_em input_p1)
+  astro.erfa\eraLdsun(input_p input_e input_em input_p1)
   ```
 
   **C implementation:** [ldsun.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fldsun.c&lang=en#line-3)
@@ -2975,12 +2975,12 @@ Ephemerides relate a date to a body's position and velocity. The selected model 
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraMoon98`](../../docs/core_catalog/bindings/astro.lm2#L1131)
+- [`astro.eraMoon98`](../../docs/core_catalog/bindings/astro.lm2#L1131)
 
   **Call shape [`eraMoon98`](../../docs/core_catalog/bindings/astro.lm2#L1131):**
 
   ```lm2
-  astro\erfa\eraMoon98(input_date1 input_date2 input_pv)
+  astro.erfa\eraMoon98(input_date1 input_date2 input_pv)
   ```
 
   **C implementation:** [moon98.c:5](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fmoon98.c&lang=en#line-5)
@@ -2993,12 +2993,12 @@ Ephemerides relate a date to a body's position and velocity. The selected model 
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraPlan94`](../../docs/core_catalog/bindings/astro.lm2#L2516)
+- [`astro.eraPlan94`](../../docs/core_catalog/bindings/astro.lm2#L2516)
 
   **Call shape [`eraPlan94`](../../docs/core_catalog/bindings/astro.lm2#L2516):**
 
   ```lm2
-  astro\erfa\eraPlan94(input_date1 input_date2 input_np input_pv)
+  astro.erfa\eraPlan94(input_date1 input_date2 input_np input_pv)
   ```
 
   **C implementation:** [plan94.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fplan94.c&lang=en#line-4)
@@ -3011,12 +3011,12 @@ Ephemerides relate a date to a body's position and velocity. The selected model 
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraPmpx`](../../docs/core_catalog/bindings/astro.lm2#L1697)
+- [`astro.eraPmpx`](../../docs/core_catalog/bindings/astro.lm2#L1697)
 
   **Call shape [`eraPmpx`](../../docs/core_catalog/bindings/astro.lm2#L1697):**
 
   ```lm2
-  astro\erfa\eraPmpx(input_rc input_dc input_pr input_pd input_px input_rv input_pmt input_pob input_pco)
+  astro.erfa\eraPmpx(input_rc input_dc input_pr input_pd input_px input_rv input_pmt input_pob input_pco)
   ```
 
   **C implementation:** [pmpx.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpmpx.c&lang=en#line-4)
@@ -3029,12 +3029,12 @@ Ephemerides relate a date to a body's position and velocity. The selected model 
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraPmsafe`](../../docs/core_catalog/bindings/astro.lm2#L1758)
+- [`astro.eraPmsafe`](../../docs/core_catalog/bindings/astro.lm2#L1758)
 
   **Call shape [`eraPmsafe`](../../docs/core_catalog/bindings/astro.lm2#L1758):**
 
   ```lm2
-  astro\erfa\eraPmsafe(input_ra1 input_dec1 input_pmr1 input_pmd1 input_px1 input_rv1 input_ep1a input_ep1b input_ep2a input_ep2b input_ra2 input_dec2 input_pmr2 input_pmd2 input_px2 input_rv2)
+  astro.erfa\eraPmsafe(input_ra1 input_dec1 input_pmr1 input_pmd1 input_px1 input_rv1 input_ep1a input_ep1b input_ep2a input_ep2b input_ra2 input_dec2 input_pmr2 input_pmd2 input_px2 input_rv2)
   ```
 
   **C implementation:** [pmsafe.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpmsafe.c&lang=en#line-3)
@@ -3047,14 +3047,14 @@ Ephemerides relate a date to a body's position and velocity. The selected model 
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraPvstar`](../../docs/core_catalog/bindings/astro.lm2#L718)
+- [`astro.eraPvstar`](../../docs/core_catalog/bindings/astro.lm2#L718)
 
   Astronomy/SpaceMotion
 
   **Call shape [`eraPvstar`](../../docs/core_catalog/bindings/astro.lm2#L718):**
 
   ```lm2
-  astro\erfa\eraPvstar(input_pv input_ra input_dec input_pmr input_pmd input_px input_rv)
+  astro.erfa\eraPvstar(input_pv input_ra input_dec input_pmr input_pmd input_px input_rv)
   ```
 
   **C implementation:** [pvstar.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpvstar.c&lang=en#line-4)
@@ -3067,12 +3067,12 @@ Ephemerides relate a date to a body's position and velocity. The selected model 
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraStarpm`](../../docs/core_catalog/bindings/astro.lm2#L1778)
+- [`astro.eraStarpm`](../../docs/core_catalog/bindings/astro.lm2#L1778)
 
   **Call shape [`eraStarpm`](../../docs/core_catalog/bindings/astro.lm2#L1778):**
 
   ```lm2
-  astro\erfa\eraStarpm(input_ra1 input_dec1 input_pmr1 input_pmd1 input_px1 input_rv1 input_ep1a input_ep1b input_ep2a input_ep2b input_ra2 input_dec2 input_pmr2 input_pmd2 input_px2 input_rv2)
+  astro.erfa\eraStarpm(input_ra1 input_dec1 input_pmr1 input_pmd1 input_px1 input_rv1 input_ep1a input_ep1b input_ep2a input_ep2b input_ra2 input_dec2 input_pmr2 input_pmd2 input_px2 input_rv2)
   ```
 
   **C implementation:** [starpm.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fstarpm.c&lang=en#line-4)
@@ -3085,12 +3085,12 @@ Ephemerides relate a date to a body's position and velocity. The selected model 
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraStarpv`](../../docs/core_catalog/bindings/astro.lm2#L1609)
+- [`astro.eraStarpv`](../../docs/core_catalog/bindings/astro.lm2#L1609)
 
   **Call shape [`eraStarpv`](../../docs/core_catalog/bindings/astro.lm2#L1609):**
 
   ```lm2
-  astro\erfa\eraStarpv(input_ra input_dec input_pmr input_pmd input_px input_rv input_pv)
+  astro.erfa\eraStarpv(input_ra input_dec input_pmr input_pmd input_px input_rv input_pv)
   ```
 
   **C implementation:** [starpv.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fstarpv.c&lang=en#line-4)
@@ -3117,14 +3117,14 @@ Positions use three-component vectors; position–velocity pairs have separate o
 | `t`, `date1`, `date2`, `epj` | In fundamental arguments, `t` is Julian centuries since J2000.0; dates have two parts and `epj` is a Julian epoch. |
 | `xi`, `eta` | Tangent-plane coordinates for gnomonic projection. |
 
-- [`astro\eraAb`](../../docs/core_catalog/bindings/astro.lm2#L889)
+- [`astro.eraAb`](../../docs/core_catalog/bindings/astro.lm2#L889)
 
   Astronomy/Astrometry
 
   **Call shape [`eraAb`](../../docs/core_catalog/bindings/astro.lm2#L889):**
 
   ```lm2
-  astro\erfa\eraAb(input_pnat input_v input_s input_bm1 input_ppr)
+  astro.erfa\eraAb(input_pnat input_v input_s input_bm1 input_ppr)
   ```
 
   **C implementation:** [ab.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fab.c&lang=en#line-4)
@@ -3137,12 +3137,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraAper`](../../docs/core_catalog/bindings/astro.lm2#L2995)
+- [`astro.eraAper`](../../docs/core_catalog/bindings/astro.lm2#L2995)
 
   **Call shape [`eraAper`](../../docs/core_catalog/bindings/astro.lm2#L2995):**
 
   ```lm2
-  astro\erfa\eraAper(input_theta input_astrom)
+  astro.erfa\eraAper(input_theta input_astrom)
   ```
 
   **C implementation:** [aper.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Faper.c&lang=en#line-3)
@@ -3155,12 +3155,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraAper13`](../../docs/core_catalog/bindings/astro.lm2#L2864)
+- [`astro.eraAper13`](../../docs/core_catalog/bindings/astro.lm2#L2864)
 
   **Call shape [`eraAper13`](../../docs/core_catalog/bindings/astro.lm2#L2864):**
 
   ```lm2
-  astro\erfa\eraAper13(input_ut11 input_ut12 input_astrom)
+  astro.erfa\eraAper13(input_ut11 input_ut12 input_astrom)
   ```
 
   **C implementation:** [aper13.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Faper13.c&lang=en#line-3)
@@ -3173,12 +3173,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraAtcc13`](../../docs/core_catalog/bindings/astro.lm2#L1947)
+- [`astro.eraAtcc13`](../../docs/core_catalog/bindings/astro.lm2#L1947)
 
   **Call shape [`eraAtcc13`](../../docs/core_catalog/bindings/astro.lm2#L1947):**
 
   ```lm2
-  astro\erfa\eraAtcc13(input_rc input_dc input_pr input_pd input_px input_rv input_date1 input_date2 input_ra input_da)
+  astro.erfa\eraAtcc13(input_rc input_dc input_pr input_pd input_px input_rv input_date1 input_date2 input_ra input_da)
   ```
 
   **C implementation:** [atcc13.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fatcc13.c&lang=en#line-3)
@@ -3191,12 +3191,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraAtccq`](../../docs/core_catalog/bindings/astro.lm2#L2079)
+- [`astro.eraAtccq`](../../docs/core_catalog/bindings/astro.lm2#L2079)
 
   **Call shape [`eraAtccq`](../../docs/core_catalog/bindings/astro.lm2#L2079):**
 
   ```lm2
-  astro\erfa\eraAtccq(input_rc input_dc input_pr input_pd input_px input_rv input_astrom input_ra input_da)
+  astro.erfa\eraAtccq(input_rc input_dc input_pr input_pd input_px input_rv input_astrom input_ra input_da)
   ```
 
   **C implementation:** [atccq.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fatccq.c&lang=en#line-3)
@@ -3209,12 +3209,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraAtoc13`](../../docs/core_catalog/bindings/astro.lm2#L578)
+- [`astro.eraAtoc13`](../../docs/core_catalog/bindings/astro.lm2#L578)
 
   **Call shape [`eraAtoc13`](../../docs/core_catalog/bindings/astro.lm2#L578):**
 
   ```lm2
-  astro\erfa\eraAtoc13(input_type input_ob1 input_ob2 input_utc1 input_utc2 input_dut1 input_elong input_phi input_hm input_xp input_yp input_phpa input_tc input_rh input_wl input_rc input_dc)
+  astro.erfa\eraAtoc13(input_type input_ob1 input_ob2 input_utc1 input_utc2 input_dut1 input_elong input_phi input_hm input_xp input_yp input_phpa input_tc input_rh input_wl input_rc input_dc)
   ```
 
   **C implementation:** [atoc13.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fatoc13.c&lang=en#line-4)
@@ -3227,14 +3227,14 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraBi00`](../../docs/core_catalog/bindings/astro.lm2#L3207)
+- [`astro.eraBi00`](../../docs/core_catalog/bindings/astro.lm2#L3207)
 
   Astronomy/PrecNutPolar
 
   **Call shape [`eraBi00`](../../docs/core_catalog/bindings/astro.lm2#L3207):**
 
   ```lm2
-  astro\erfa\eraBi00(input_dpsibi input_depsbi input_dra)
+  astro.erfa\eraBi00(input_dpsibi input_depsbi input_dra)
   ```
 
   **C implementation:** [bi00.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fbi00.c&lang=en#line-4)
@@ -3247,14 +3247,14 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraCp`](../../docs/core_catalog/bindings/astro.lm2#L501)
+- [`astro.eraCp`](../../docs/core_catalog/bindings/astro.lm2#L501)
 
   VectorMatrix/CopyExtendExtract
 
   **Call shape [`eraCp`](../../docs/core_catalog/bindings/astro.lm2#L501):**
 
   ```lm2
-  astro\erfa\eraCp(input_p input_c)
+  astro.erfa\eraCp(input_p input_c)
   ```
 
   **C implementation:** [cp.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fcp.c&lang=en#line-3)
@@ -3267,12 +3267,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraCpv`](../../docs/core_catalog/bindings/astro.lm2#L367)
+- [`astro.eraCpv`](../../docs/core_catalog/bindings/astro.lm2#L367)
 
   **Call shape [`eraCpv`](../../docs/core_catalog/bindings/astro.lm2#L367):**
 
   ```lm2
-  astro\erfa\eraCpv(input_pv input_c)
+  astro.erfa\eraCpv(input_pv input_c)
   ```
 
   **C implementation:** [cpv.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fcpv.c&lang=en#line-3)
@@ -3285,12 +3285,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraCr`](../../docs/core_catalog/bindings/astro.lm2#L419)
+- [`astro.eraCr`](../../docs/core_catalog/bindings/astro.lm2#L419)
 
   **Call shape [`eraCr`](../../docs/core_catalog/bindings/astro.lm2#L419):**
 
   ```lm2
-  astro\erfa\eraCr(input_r input_c)
+  astro.erfa\eraCr(input_r input_c)
   ```
 
   **C implementation:** [cr.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fcr.c&lang=en#line-3)
@@ -3303,14 +3303,14 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraEceq06`](../../docs/core_catalog/bindings/astro.lm2#L2164)
+- [`astro.eraEceq06`](../../docs/core_catalog/bindings/astro.lm2#L2164)
 
   Astronomy/EclipticCoordinates
 
   **Call shape [`eraEceq06`](../../docs/core_catalog/bindings/astro.lm2#L2164):**
 
   ```lm2
-  astro\erfa\eraEceq06(input_date1 input_date2 input_dl input_db input_dr input_dd)
+  astro.erfa\eraEceq06(input_date1 input_date2 input_dl input_db input_dr input_dd)
   ```
 
   **C implementation:** [eceq06.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Feceq06.c&lang=en#line-3)
@@ -3323,12 +3323,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraEcm06`](../../docs/core_catalog/bindings/astro.lm2#L1327)
+- [`astro.eraEcm06`](../../docs/core_catalog/bindings/astro.lm2#L1327)
 
   **Call shape [`eraEcm06`](../../docs/core_catalog/bindings/astro.lm2#L1327):**
 
   ```lm2
-  astro\erfa\eraEcm06(input_date1 input_date2 input_rm)
+  astro.erfa\eraEcm06(input_date1 input_date2 input_rm)
   ```
 
   **C implementation:** [ecm06.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fecm06.c&lang=en#line-3)
@@ -3341,12 +3341,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraEqec06`](../../docs/core_catalog/bindings/astro.lm2#L2178)
+- [`astro.eraEqec06`](../../docs/core_catalog/bindings/astro.lm2#L2178)
 
   **Call shape [`eraEqec06`](../../docs/core_catalog/bindings/astro.lm2#L2178):**
 
   ```lm2
-  astro\erfa\eraEqec06(input_date1 input_date2 input_dr input_dd input_dl input_db)
+  astro.erfa\eraEqec06(input_date1 input_date2 input_dr input_dd input_dl input_db)
   ```
 
   **C implementation:** [eqec06.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Feqec06.c&lang=en#line-3)
@@ -3359,12 +3359,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraEqeq94`](../../docs/core_catalog/bindings/astro.lm2#L78)
+- [`astro.eraEqeq94`](../../docs/core_catalog/bindings/astro.lm2#L78)
 
   **Call shape [`eraEqeq94`](../../docs/core_catalog/bindings/astro.lm2#L78):**
 
   ```lm2
-  astro\erfa\eraEqeq94(input_date1 input_date2)
+  astro.erfa\eraEqeq94(input_date1 input_date2)
   ```
 
   **C implementation:** [eqeq94.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Feqeq94.c&lang=en#line-4)
@@ -3377,14 +3377,14 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraFad03`](../../docs/core_catalog/bindings/astro.lm2#L210)
+- [`astro.eraFad03`](../../docs/core_catalog/bindings/astro.lm2#L210)
 
   Astronomy/FundamentalArgs
 
   **Call shape [`eraFad03`](../../docs/core_catalog/bindings/astro.lm2#L210):**
 
   ```lm2
-  astro\erfa\eraFad03(input_t)
+  astro.erfa\eraFad03(input_t)
   ```
 
   <a id="worked-capi_22047e155dbb40be"></a>
@@ -3393,7 +3393,7 @@ Positions use three-component vectors; position–velocity pairs have separate o
   Measure how far the result of `eraFad03` lies from `reference`.
 
   ```lm2
-  double: observed := astro\erfa\eraFad03(t), difference := observed - reference
+  double: observed := astro.erfa\eraFad03(t), difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -3408,12 +3408,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraFae03`](../../docs/core_catalog/bindings/astro.lm2#L215)
+- [`astro.eraFae03`](../../docs/core_catalog/bindings/astro.lm2#L215)
 
   **Call shape [`eraFae03`](../../docs/core_catalog/bindings/astro.lm2#L215):**
 
   ```lm2
-  astro\erfa\eraFae03(input_t)
+  astro.erfa\eraFae03(input_t)
   ```
 
   **C implementation:** [fae03.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ffae03.c&lang=en#line-4)
@@ -3426,12 +3426,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraFaf03`](../../docs/core_catalog/bindings/astro.lm2#L220)
+- [`astro.eraFaf03`](../../docs/core_catalog/bindings/astro.lm2#L220)
 
   **Call shape [`eraFaf03`](../../docs/core_catalog/bindings/astro.lm2#L220):**
 
   ```lm2
-  astro\erfa\eraFaf03(input_t)
+  astro.erfa\eraFaf03(input_t)
   ```
 
   **C implementation:** [faf03.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ffaf03.c&lang=en#line-4)
@@ -3444,12 +3444,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraFaju03`](../../docs/core_catalog/bindings/astro.lm2#L225)
+- [`astro.eraFaju03`](../../docs/core_catalog/bindings/astro.lm2#L225)
 
   **Call shape [`eraFaju03`](../../docs/core_catalog/bindings/astro.lm2#L225):**
 
   ```lm2
-  astro\erfa\eraFaju03(input_t)
+  astro.erfa\eraFaju03(input_t)
   ```
 
   **C implementation:** [faju03.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ffaju03.c&lang=en#line-4)
@@ -3462,12 +3462,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraFal03`](../../docs/core_catalog/bindings/astro.lm2#L230)
+- [`astro.eraFal03`](../../docs/core_catalog/bindings/astro.lm2#L230)
 
   **Call shape [`eraFal03`](../../docs/core_catalog/bindings/astro.lm2#L230):**
 
   ```lm2
-  astro\erfa\eraFal03(input_t)
+  astro.erfa\eraFal03(input_t)
   ```
 
   **C implementation:** [fal03.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ffal03.c&lang=en#line-4)
@@ -3480,12 +3480,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraFalp03`](../../docs/core_catalog/bindings/astro.lm2#L235)
+- [`astro.eraFalp03`](../../docs/core_catalog/bindings/astro.lm2#L235)
 
   **Call shape [`eraFalp03`](../../docs/core_catalog/bindings/astro.lm2#L235):**
 
   ```lm2
-  astro\erfa\eraFalp03(input_t)
+  astro.erfa\eraFalp03(input_t)
   ```
 
   **C implementation:** [falp03.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ffalp03.c&lang=en#line-4)
@@ -3498,12 +3498,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraFama03`](../../docs/core_catalog/bindings/astro.lm2#L240)
+- [`astro.eraFama03`](../../docs/core_catalog/bindings/astro.lm2#L240)
 
   **Call shape [`eraFama03`](../../docs/core_catalog/bindings/astro.lm2#L240):**
 
   ```lm2
-  astro\erfa\eraFama03(input_t)
+  astro.erfa\eraFama03(input_t)
   ```
 
   **C implementation:** [fama03.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ffama03.c&lang=en#line-4)
@@ -3516,12 +3516,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraFame03`](../../docs/core_catalog/bindings/astro.lm2#L245)
+- [`astro.eraFame03`](../../docs/core_catalog/bindings/astro.lm2#L245)
 
   **Call shape [`eraFame03`](../../docs/core_catalog/bindings/astro.lm2#L245):**
 
   ```lm2
-  astro\erfa\eraFame03(input_t)
+  astro.erfa\eraFame03(input_t)
   ```
 
   **C implementation:** [fame03.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ffame03.c&lang=en#line-4)
@@ -3534,12 +3534,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraFane03`](../../docs/core_catalog/bindings/astro.lm2#L250)
+- [`astro.eraFane03`](../../docs/core_catalog/bindings/astro.lm2#L250)
 
   **Call shape [`eraFane03`](../../docs/core_catalog/bindings/astro.lm2#L250):**
 
   ```lm2
-  astro\erfa\eraFane03(input_t)
+  astro.erfa\eraFane03(input_t)
   ```
 
   **C implementation:** [fane03.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ffane03.c&lang=en#line-4)
@@ -3552,12 +3552,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraFaom03`](../../docs/core_catalog/bindings/astro.lm2#L255)
+- [`astro.eraFaom03`](../../docs/core_catalog/bindings/astro.lm2#L255)
 
   **Call shape [`eraFaom03`](../../docs/core_catalog/bindings/astro.lm2#L255):**
 
   ```lm2
-  astro\erfa\eraFaom03(input_t)
+  astro.erfa\eraFaom03(input_t)
   ```
 
   **C implementation:** [faom03.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ffaom03.c&lang=en#line-4)
@@ -3570,12 +3570,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraFasa03`](../../docs/core_catalog/bindings/astro.lm2#L265)
+- [`astro.eraFasa03`](../../docs/core_catalog/bindings/astro.lm2#L265)
 
   **Call shape [`eraFasa03`](../../docs/core_catalog/bindings/astro.lm2#L265):**
 
   ```lm2
-  astro\erfa\eraFasa03(input_t)
+  astro.erfa\eraFasa03(input_t)
   ```
 
   **C implementation:** [fasa03.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ffasa03.c&lang=en#line-4)
@@ -3588,12 +3588,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraFaur03`](../../docs/core_catalog/bindings/astro.lm2#L270)
+- [`astro.eraFaur03`](../../docs/core_catalog/bindings/astro.lm2#L270)
 
   **Call shape [`eraFaur03`](../../docs/core_catalog/bindings/astro.lm2#L270):**
 
   ```lm2
-  astro\erfa\eraFaur03(input_t)
+  astro.erfa\eraFaur03(input_t)
   ```
 
   **C implementation:** [faur03.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ffaur03.c&lang=en#line-4)
@@ -3606,12 +3606,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraFave03`](../../docs/core_catalog/bindings/astro.lm2#L275)
+- [`astro.eraFave03`](../../docs/core_catalog/bindings/astro.lm2#L275)
 
   **Call shape [`eraFave03`](../../docs/core_catalog/bindings/astro.lm2#L275):**
 
   ```lm2
-  astro\erfa\eraFave03(input_t)
+  astro.erfa\eraFave03(input_t)
   ```
 
   **C implementation:** [fave03.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ffave03.c&lang=en#line-4)
@@ -3624,12 +3624,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraFw2m`](../../docs/core_catalog/bindings/astro.lm2#L1562)
+- [`astro.eraFw2m`](../../docs/core_catalog/bindings/astro.lm2#L1562)
 
   **Call shape [`eraFw2m`](../../docs/core_catalog/bindings/astro.lm2#L1562):**
 
   ```lm2
-  astro\erfa\eraFw2m(input_gamb input_phib input_psi input_eps input_r)
+  astro.erfa\eraFw2m(input_gamb input_phib input_psi input_eps input_r)
   ```
 
   **C implementation:** [fw2m.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ffw2m.c&lang=en#line-3)
@@ -3642,12 +3642,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraFw2xy`](../../docs/core_catalog/bindings/astro.lm2#L2192)
+- [`astro.eraFw2xy`](../../docs/core_catalog/bindings/astro.lm2#L2192)
 
   **Call shape [`eraFw2xy`](../../docs/core_catalog/bindings/astro.lm2#L2192):**
 
   ```lm2
-  astro\erfa\eraFw2xy(input_gamb input_phib input_psi input_eps input_x input_y)
+  astro.erfa\eraFw2xy(input_gamb input_phib input_psi input_eps input_x input_y)
   ```
 
   **C implementation:** [fw2xy.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ffw2xy.c&lang=en#line-3)
@@ -3660,12 +3660,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraGetLeapSeconds`](../../docs/core_catalog/bindings/astro.lm2#L3217)
+- [`astro.eraGetLeapSeconds`](../../docs/core_catalog/bindings/astro.lm2#L3217)
 
   **Call shape [`eraGetLeapSeconds`](../../docs/core_catalog/bindings/astro.lm2#L3217):**
 
   ```lm2
-  astro\erfa\eraGetLeapSeconds(input_leapseconds)
+  astro.erfa\eraGetLeapSeconds(input_leapseconds)
   ```
 
   **C implementation:** [erfadatextra.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ferfadatextra.c&lang=en#line-25)
@@ -3678,14 +3678,14 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraIr`](../../docs/core_catalog/bindings/astro.lm2#L405)
+- [`astro.eraIr`](../../docs/core_catalog/bindings/astro.lm2#L405)
 
   VectorMatrix/Initialization
 
   **Call shape [`eraIr`](../../docs/core_catalog/bindings/astro.lm2#L405):**
 
   ```lm2
-  astro\erfa\eraIr(input_r)
+  astro.erfa\eraIr(input_r)
   ```
 
   **C implementation:** [ir.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fir.c&lang=en#line-3)
@@ -3698,12 +3698,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraLteceq`](../../docs/core_catalog/bindings/astro.lm2#L2332)
+- [`astro.eraLteceq`](../../docs/core_catalog/bindings/astro.lm2#L2332)
 
   **Call shape [`eraLteceq`](../../docs/core_catalog/bindings/astro.lm2#L2332):**
 
   ```lm2
-  astro\erfa\eraLteceq(input_epj input_dl input_db input_dr input_dd)
+  astro.erfa\eraLteceq(input_epj input_dl input_db input_dr input_dd)
   ```
 
   **C implementation:** [lteceq.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Flteceq.c&lang=en#line-3)
@@ -3716,12 +3716,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraLtecm`](../../docs/core_catalog/bindings/astro.lm2#L1017)
+- [`astro.eraLtecm`](../../docs/core_catalog/bindings/astro.lm2#L1017)
 
   **Call shape [`eraLtecm`](../../docs/core_catalog/bindings/astro.lm2#L1017):**
 
   ```lm2
-  astro\erfa\eraLtecm(input_epj input_rm)
+  astro.erfa\eraLtecm(input_epj input_rm)
   ```
 
   **C implementation:** [ltecm.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fltecm.c&lang=en#line-4)
@@ -3734,12 +3734,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraLteqec`](../../docs/core_catalog/bindings/astro.lm2#L2345)
+- [`astro.eraLteqec`](../../docs/core_catalog/bindings/astro.lm2#L2345)
 
   **Call shape [`eraLteqec`](../../docs/core_catalog/bindings/astro.lm2#L2345):**
 
   ```lm2
-  astro\erfa\eraLteqec(input_epj input_dr input_dd input_dl input_db)
+  astro.erfa\eraLteqec(input_epj input_dr input_dd input_dl input_db)
   ```
 
   **C implementation:** [lteqec.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Flteqec.c&lang=en#line-3)
@@ -3752,12 +3752,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraLtp`](../../docs/core_catalog/bindings/astro.lm2#L1027)
+- [`astro.eraLtp`](../../docs/core_catalog/bindings/astro.lm2#L1027)
 
   **Call shape [`eraLtp`](../../docs/core_catalog/bindings/astro.lm2#L1027):**
 
   ```lm2
-  astro\erfa\eraLtp(input_epj input_rp)
+  astro.erfa\eraLtp(input_epj input_rp)
   ```
 
   **C implementation:** [ltp.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fltp.c&lang=en#line-3)
@@ -3770,12 +3770,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraLtpb`](../../docs/core_catalog/bindings/astro.lm2#L1037)
+- [`astro.eraLtpb`](../../docs/core_catalog/bindings/astro.lm2#L1037)
 
   **Call shape [`eraLtpb`](../../docs/core_catalog/bindings/astro.lm2#L1037):**
 
   ```lm2
-  astro\erfa\eraLtpb(input_epj input_rpb)
+  astro.erfa\eraLtpb(input_epj input_rpb)
   ```
 
   **C implementation:** [ltpb.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fltpb.c&lang=en#line-4)
@@ -3788,12 +3788,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraLtpecl`](../../docs/core_catalog/bindings/astro.lm2#L1079)
+- [`astro.eraLtpecl`](../../docs/core_catalog/bindings/astro.lm2#L1079)
 
   **Call shape [`eraLtpecl`](../../docs/core_catalog/bindings/astro.lm2#L1079):**
 
   ```lm2
-  astro\erfa\eraLtpecl(input_epj input_vec)
+  astro.erfa\eraLtpecl(input_epj input_vec)
   ```
 
   **C implementation:** [ltpecl.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fltpecl.c&lang=en#line-4)
@@ -3806,12 +3806,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraLtpequ`](../../docs/core_catalog/bindings/astro.lm2#L1089)
+- [`astro.eraLtpequ`](../../docs/core_catalog/bindings/astro.lm2#L1089)
 
   **Call shape [`eraLtpequ`](../../docs/core_catalog/bindings/astro.lm2#L1089):**
 
   ```lm2
-  astro\erfa\eraLtpequ(input_epj input_veq)
+  astro.erfa\eraLtpequ(input_epj input_veq)
   ```
 
   **C implementation:** [ltpequ.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fltpequ.c&lang=en#line-4)
@@ -3824,12 +3824,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraNum00a`](../../docs/core_catalog/bindings/astro.lm2#L1338)
+- [`astro.eraNum00a`](../../docs/core_catalog/bindings/astro.lm2#L1338)
 
   **Call shape [`eraNum00a`](../../docs/core_catalog/bindings/astro.lm2#L1338):**
 
   ```lm2
-  astro\erfa\eraNum00a(input_date1 input_date2 input_rmatn)
+  astro.erfa\eraNum00a(input_date1 input_date2 input_rmatn)
   ```
 
   **C implementation:** [num00a.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fnum00a.c&lang=en#line-3)
@@ -3842,12 +3842,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraNum00b`](../../docs/core_catalog/bindings/astro.lm2#L1345)
+- [`astro.eraNum00b`](../../docs/core_catalog/bindings/astro.lm2#L1345)
 
   **Call shape [`eraNum00b`](../../docs/core_catalog/bindings/astro.lm2#L1345):**
 
   ```lm2
-  astro\erfa\eraNum00b(input_date1 input_date2 input_rmatn)
+  astro.erfa\eraNum00b(input_date1 input_date2 input_rmatn)
   ```
 
   **C implementation:** [num00b.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fnum00b.c&lang=en#line-3)
@@ -3860,12 +3860,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraNum06a`](../../docs/core_catalog/bindings/astro.lm2#L1352)
+- [`astro.eraNum06a`](../../docs/core_catalog/bindings/astro.lm2#L1352)
 
   **Call shape [`eraNum06a`](../../docs/core_catalog/bindings/astro.lm2#L1352):**
 
   ```lm2
-  astro\erfa\eraNum06a(input_date1 input_date2 input_rmatn)
+  astro.erfa\eraNum06a(input_date1 input_date2 input_rmatn)
   ```
 
   **C implementation:** [num06a.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fnum06a.c&lang=en#line-3)
@@ -3878,12 +3878,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraNumat`](../../docs/core_catalog/bindings/astro.lm2#L1498)
+- [`astro.eraNumat`](../../docs/core_catalog/bindings/astro.lm2#L1498)
 
   **Call shape [`eraNumat`](../../docs/core_catalog/bindings/astro.lm2#L1498):**
 
   ```lm2
-  astro\erfa\eraNumat(input_epsa input_dpsi input_deps input_rmatn)
+  astro.erfa\eraNumat(input_epsa input_dpsi input_deps input_rmatn)
   ```
 
   **C implementation:** [numat.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fnumat.c&lang=en#line-3)
@@ -3896,12 +3896,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraP06e`](../../docs/core_catalog/bindings/astro.lm2#L2841)
+- [`astro.eraP06e`](../../docs/core_catalog/bindings/astro.lm2#L2841)
 
   **Call shape [`eraP06e`](../../docs/core_catalog/bindings/astro.lm2#L2841):**
 
   ```lm2
-  astro\erfa\eraP06e(input_date1 input_date2 input_eps0 input_psia input_oma input_bpa input_bqa input_pia input_bpia input_epsa input_chia input_za input_zetaa input_thetaa input_pa input_gam input_phi input_psi)
+  astro.erfa\eraP06e(input_date1 input_date2 input_eps0 input_psia input_oma input_bpa input_bqa input_pia input_bpia input_epsa input_chia input_za input_zetaa input_thetaa input_pa input_gam input_phi input_psi)
   ```
 
   **C implementation:** [p06e.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fp06e.c&lang=en#line-4)
@@ -3914,12 +3914,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraP2pv`](../../docs/core_catalog/bindings/astro.lm2#L862)
+- [`astro.eraP2pv`](../../docs/core_catalog/bindings/astro.lm2#L862)
 
   **Call shape [`eraP2pv`](../../docs/core_catalog/bindings/astro.lm2#L862):**
 
   ```lm2
-  astro\erfa\eraP2pv(input_p input_pv)
+  astro.erfa\eraP2pv(input_p input_pv)
   ```
 
   **C implementation:** [p2pv.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fp2pv.c&lang=en#line-3)
@@ -3932,12 +3932,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraP2s`](../../docs/core_catalog/bindings/astro.lm2#L970)
+- [`astro.eraP2s`](../../docs/core_catalog/bindings/astro.lm2#L970)
 
   **Call shape [`eraP2s`](../../docs/core_catalog/bindings/astro.lm2#L970):**
 
   ```lm2
-  astro\erfa\eraP2s(input_p input_theta input_phi input_r)
+  astro.erfa\eraP2s(input_p input_theta input_phi input_r)
   ```
 
   **C implementation:** [p2s.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fp2s.c&lang=en#line-3)
@@ -3950,12 +3950,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraPb06`](../../docs/core_catalog/bindings/astro.lm2#L2720)
+- [`astro.eraPb06`](../../docs/core_catalog/bindings/astro.lm2#L2720)
 
   **Call shape [`eraPb06`](../../docs/core_catalog/bindings/astro.lm2#L2720):**
 
   ```lm2
-  astro\erfa\eraPb06(input_date1 input_date2 input_bzeta input_bz input_btheta)
+  astro.erfa\eraPb06(input_date1 input_date2 input_bzeta input_bz input_btheta)
   ```
 
   **C implementation:** [pb06.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpb06.c&lang=en#line-3)
@@ -3968,14 +3968,14 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraPdp`](../../docs/core_catalog/bindings/astro.lm2#L468)
+- [`astro.eraPdp`](../../docs/core_catalog/bindings/astro.lm2#L468)
 
   VectorMatrix/VectorOps
 
   **Call shape [`eraPdp`](../../docs/core_catalog/bindings/astro.lm2#L468):**
 
   ```lm2
-  astro\erfa\eraPdp(input_a input_b)
+  astro.erfa\eraPdp(input_a input_b)
   ```
 
   **C implementation:** [pdp.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpdp.c&lang=en#line-3)
@@ -3988,12 +3988,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraPfw06`](../../docs/core_catalog/bindings/astro.lm2#L2814)
+- [`astro.eraPfw06`](../../docs/core_catalog/bindings/astro.lm2#L2814)
 
   **Call shape [`eraPfw06`](../../docs/core_catalog/bindings/astro.lm2#L2814):**
 
   ```lm2
-  astro\erfa\eraPfw06(input_date1 input_date2 input_gamb input_phib input_psib input_epsa)
+  astro.erfa\eraPfw06(input_date1 input_date2 input_gamb input_phib input_psib input_epsa)
   ```
 
   **C implementation:** [pfw06.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpfw06.c&lang=en#line-4)
@@ -4006,12 +4006,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraPm`](../../docs/core_catalog/bindings/astro.lm2#L483)
+- [`astro.eraPm`](../../docs/core_catalog/bindings/astro.lm2#L483)
 
   **Call shape [`eraPm`](../../docs/core_catalog/bindings/astro.lm2#L483):**
 
   ```lm2
-  astro\erfa\eraPm(input_p)
+  astro.erfa\eraPm(input_p)
   ```
 
   **C implementation:** [pm.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpm.c&lang=en#line-3)
@@ -4024,12 +4024,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraPmat00`](../../docs/core_catalog/bindings/astro.lm2#L1266)
+- [`astro.eraPmat00`](../../docs/core_catalog/bindings/astro.lm2#L1266)
 
   **Call shape [`eraPmat00`](../../docs/core_catalog/bindings/astro.lm2#L1266):**
 
   ```lm2
-  astro\erfa\eraPmat00(input_date1 input_date2 input_rbp)
+  astro.erfa\eraPmat00(input_date1 input_date2 input_rbp)
   ```
 
   **C implementation:** [pmat00.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpmat00.c&lang=en#line-3)
@@ -4042,12 +4042,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraPmat06`](../../docs/core_catalog/bindings/astro.lm2#L1273)
+- [`astro.eraPmat06`](../../docs/core_catalog/bindings/astro.lm2#L1273)
 
   **Call shape [`eraPmat06`](../../docs/core_catalog/bindings/astro.lm2#L1273):**
 
   ```lm2
-  astro\erfa\eraPmat06(input_date1 input_date2 input_rbp)
+  astro.erfa\eraPmat06(input_date1 input_date2 input_rbp)
   ```
 
   **C implementation:** [pmat06.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpmat06.c&lang=en#line-3)
@@ -4060,12 +4060,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraPmat76`](../../docs/core_catalog/bindings/astro.lm2#L1370)
+- [`astro.eraPmat76`](../../docs/core_catalog/bindings/astro.lm2#L1370)
 
   **Call shape [`eraPmat76`](../../docs/core_catalog/bindings/astro.lm2#L1370):**
 
   ```lm2
-  astro\erfa\eraPmat76(input_date1 input_date2 input_rmatp)
+  astro.erfa\eraPmat76(input_date1 input_date2 input_rmatp)
   ```
 
   **C implementation:** [pmat76.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpmat76.c&lang=en#line-4)
@@ -4078,12 +4078,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraPmp`](../../docs/core_catalog/bindings/astro.lm2#L430)
+- [`astro.eraPmp`](../../docs/core_catalog/bindings/astro.lm2#L430)
 
   **Call shape [`eraPmp`](../../docs/core_catalog/bindings/astro.lm2#L430):**
 
   ```lm2
-  astro\erfa\eraPmp(input_a input_b input_amb)
+  astro.erfa\eraPmp(input_a input_b input_amb)
   ```
 
   **C implementation:** [pmp.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpmp.c&lang=en#line-3)
@@ -4096,12 +4096,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraPpp`](../../docs/core_catalog/bindings/astro.lm2#L440)
+- [`astro.eraPpp`](../../docs/core_catalog/bindings/astro.lm2#L440)
 
   **Call shape [`eraPpp`](../../docs/core_catalog/bindings/astro.lm2#L440):**
 
   ```lm2
-  astro\erfa\eraPpp(input_a input_b input_apb)
+  astro.erfa\eraPpp(input_a input_b input_apb)
   ```
 
   **C implementation:** [ppp.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fppp.c&lang=en#line-3)
@@ -4114,12 +4114,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraPpsp`](../../docs/core_catalog/bindings/astro.lm2#L931)
+- [`astro.eraPpsp`](../../docs/core_catalog/bindings/astro.lm2#L931)
 
   **Call shape [`eraPpsp`](../../docs/core_catalog/bindings/astro.lm2#L931):**
 
   ```lm2
-  astro\erfa\eraPpsp(input_a input_s input_b input_apsb)
+  astro.erfa\eraPpsp(input_a input_s input_b input_apsb)
   ```
 
   **C implementation:** [ppsp.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fppsp.c&lang=en#line-3)
@@ -4132,12 +4132,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraPr00`](../../docs/core_catalog/bindings/astro.lm2#L2565)
+- [`astro.eraPr00`](../../docs/core_catalog/bindings/astro.lm2#L2565)
 
   **Call shape [`eraPr00`](../../docs/core_catalog/bindings/astro.lm2#L2565):**
 
   ```lm2
-  astro\erfa\eraPr00(input_date1 input_date2 input_dpsipr input_depspr)
+  astro.erfa\eraPr00(input_date1 input_date2 input_dpsipr input_depspr)
   ```
 
   **C implementation:** [pr00.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpr00.c&lang=en#line-4)
@@ -4150,12 +4150,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraPv2p`](../../docs/core_catalog/bindings/astro.lm2#L688)
+- [`astro.eraPv2p`](../../docs/core_catalog/bindings/astro.lm2#L688)
 
   **Call shape [`eraPv2p`](../../docs/core_catalog/bindings/astro.lm2#L688):**
 
   ```lm2
-  astro\erfa\eraPv2p(input_pv input_p)
+  astro.erfa\eraPv2p(input_pv input_p)
   ```
 
   **C implementation:** [pv2p.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpv2p.c&lang=en#line-3)
@@ -4168,12 +4168,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraPv2s`](../../docs/core_catalog/bindings/astro.lm2#L733)
+- [`astro.eraPv2s`](../../docs/core_catalog/bindings/astro.lm2#L733)
 
   **Call shape [`eraPv2s`](../../docs/core_catalog/bindings/astro.lm2#L733):**
 
   ```lm2
-  astro\erfa\eraPv2s(input_pv input_theta input_phi input_r input_td input_pd input_rd)
+  astro.erfa\eraPv2s(input_pv input_theta input_phi input_r input_td input_pd input_rd)
   ```
 
   **C implementation:** [pv2s.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpv2s.c&lang=en#line-3)
@@ -4186,12 +4186,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraPvdpv`](../../docs/core_catalog/bindings/astro.lm2#L677)
+- [`astro.eraPvdpv`](../../docs/core_catalog/bindings/astro.lm2#L677)
 
   **Call shape [`eraPvdpv`](../../docs/core_catalog/bindings/astro.lm2#L677):**
 
   ```lm2
-  astro\erfa\eraPvdpv(input_a input_b input_adb)
+  astro.erfa\eraPvdpv(input_a input_b input_adb)
   ```
 
   **C implementation:** [pvdpv.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpvdpv.c&lang=en#line-3)
@@ -4204,12 +4204,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraPvm`](../../docs/core_catalog/bindings/astro.lm2#L700)
+- [`astro.eraPvm`](../../docs/core_catalog/bindings/astro.lm2#L700)
 
   **Call shape [`eraPvm`](../../docs/core_catalog/bindings/astro.lm2#L700):**
 
   ```lm2
-  astro\erfa\eraPvm(input_pv input_r input_s)
+  astro.erfa\eraPvm(input_pv input_r input_s)
   ```
 
   **C implementation:** [pvm.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpvm.c&lang=en#line-3)
@@ -4222,12 +4222,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraPvmpv`](../../docs/core_catalog/bindings/astro.lm2#L338)
+- [`astro.eraPvmpv`](../../docs/core_catalog/bindings/astro.lm2#L338)
 
   **Call shape [`eraPvmpv`](../../docs/core_catalog/bindings/astro.lm2#L338):**
 
   ```lm2
-  astro\erfa\eraPvmpv(input_a input_b input_amb)
+  astro.erfa\eraPvmpv(input_a input_b input_amb)
   ```
 
   **C implementation:** [pvmpv.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpvmpv.c&lang=en#line-3)
@@ -4240,12 +4240,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraPvppv`](../../docs/core_catalog/bindings/astro.lm2#L348)
+- [`astro.eraPvppv`](../../docs/core_catalog/bindings/astro.lm2#L348)
 
   **Call shape [`eraPvppv`](../../docs/core_catalog/bindings/astro.lm2#L348):**
 
   ```lm2
-  astro\erfa\eraPvppv(input_a input_b input_apb)
+  astro.erfa\eraPvppv(input_a input_b input_apb)
   ```
 
   **C implementation:** [pvppv.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpvppv.c&lang=en#line-3)
@@ -4258,12 +4258,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraPvtob`](../../docs/core_catalog/bindings/astro.lm2#L1679)
+- [`astro.eraPvtob`](../../docs/core_catalog/bindings/astro.lm2#L1679)
 
   **Call shape [`eraPvtob`](../../docs/core_catalog/bindings/astro.lm2#L1679):**
 
   ```lm2
-  astro\erfa\eraPvtob(input_elong input_phi input_height input_xp input_yp input_sp input_theta input_pv)
+  astro.erfa\eraPvtob(input_elong input_phi input_height input_xp input_yp input_sp input_theta input_pv)
   ```
 
   **C implementation:** [pvtob.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpvtob.c&lang=en#line-4)
@@ -4276,12 +4276,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraPvu`](../../docs/core_catalog/bindings/astro.lm2#L982)
+- [`astro.eraPvu`](../../docs/core_catalog/bindings/astro.lm2#L982)
 
   **Call shape [`eraPvu`](../../docs/core_catalog/bindings/astro.lm2#L982):**
 
   ```lm2
-  astro\erfa\eraPvu(input_dt input_pv input_upv)
+  astro.erfa\eraPvu(input_dt input_pv input_upv)
   ```
 
   **C implementation:** [pvu.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpvu.c&lang=en#line-3)
@@ -4294,12 +4294,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraPvup`](../../docs/core_catalog/bindings/astro.lm2#L1006)
+- [`astro.eraPvup`](../../docs/core_catalog/bindings/astro.lm2#L1006)
 
   **Call shape [`eraPvup`](../../docs/core_catalog/bindings/astro.lm2#L1006):**
 
   ```lm2
-  astro\erfa\eraPvup(input_dt input_pv input_p)
+  astro.erfa\eraPvup(input_dt input_pv input_p)
   ```
 
   **C implementation:** [pvup.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpvup.c&lang=en#line-3)
@@ -4312,12 +4312,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraPvxpv`](../../docs/core_catalog/bindings/astro.lm2#L358)
+- [`astro.eraPvxpv`](../../docs/core_catalog/bindings/astro.lm2#L358)
 
   **Call shape [`eraPvxpv`](../../docs/core_catalog/bindings/astro.lm2#L358):**
 
   ```lm2
-  astro\erfa\eraPvxpv(input_a input_b input_axb)
+  astro.erfa\eraPvxpv(input_a input_b input_axb)
   ```
 
   **C implementation:** [pvxpv.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpvxpv.c&lang=en#line-3)
@@ -4330,12 +4330,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraPxp`](../../docs/core_catalog/bindings/astro.lm2#L450)
+- [`astro.eraPxp`](../../docs/core_catalog/bindings/astro.lm2#L450)
 
   **Call shape [`eraPxp`](../../docs/core_catalog/bindings/astro.lm2#L450):**
 
   ```lm2
-  astro\erfa\eraPxp(input_a input_b input_axb)
+  astro.erfa\eraPxp(input_a input_b input_axb)
   ```
 
   **C implementation:** [pxp.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fpxp.c&lang=en#line-3)
@@ -4348,14 +4348,14 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraRm2v`](../../docs/core_catalog/bindings/astro.lm2#L788)
+- [`astro.eraRm2v`](../../docs/core_catalog/bindings/astro.lm2#L788)
 
   VectorMatrix/RotationVectors
 
   **Call shape [`eraRm2v`](../../docs/core_catalog/bindings/astro.lm2#L788):**
 
   ```lm2
-  astro\erfa\eraRm2v(input_r input_w)
+  astro.erfa\eraRm2v(input_r input_w)
   ```
 
   **C implementation:** [rm2v.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Frm2v.c&lang=en#line-3)
@@ -4368,12 +4368,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraRv2m`](../../docs/core_catalog/bindings/astro.lm2#L873)
+- [`astro.eraRv2m`](../../docs/core_catalog/bindings/astro.lm2#L873)
 
   **Call shape [`eraRv2m`](../../docs/core_catalog/bindings/astro.lm2#L873):**
 
   ```lm2
-  astro\erfa\eraRv2m(input_w input_r)
+  astro.erfa\eraRv2m(input_w input_r)
   ```
 
   **C implementation:** [rv2m.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Frv2m.c&lang=en#line-3)
@@ -4386,14 +4386,14 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraRx`](../../docs/core_catalog/bindings/astro.lm2#L1048)
+- [`astro.eraRx`](../../docs/core_catalog/bindings/astro.lm2#L1048)
 
   VectorMatrix/BuildRotations
 
   **Call shape [`eraRx`](../../docs/core_catalog/bindings/astro.lm2#L1048):**
 
   ```lm2
-  astro\erfa\eraRx(input_phi input_r)
+  astro.erfa\eraRx(input_phi input_r)
   ```
 
   **C implementation:** [rx.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Frx.c&lang=en#line-3)
@@ -4406,14 +4406,14 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraRxp`](../../docs/core_catalog/bindings/astro.lm2#L801)
+- [`astro.eraRxp`](../../docs/core_catalog/bindings/astro.lm2#L801)
 
   VectorMatrix/MatrixVectorProducts
 
   **Call shape [`eraRxp`](../../docs/core_catalog/bindings/astro.lm2#L801):**
 
   ```lm2
-  astro\erfa\eraRxp(input_r input_p input_rp)
+  astro.erfa\eraRxp(input_r input_p input_rp)
   ```
 
   **C implementation:** [rxp.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Frxp.c&lang=en#line-3)
@@ -4426,12 +4426,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraRxpv`](../../docs/core_catalog/bindings/astro.lm2#L756)
+- [`astro.eraRxpv`](../../docs/core_catalog/bindings/astro.lm2#L756)
 
   **Call shape [`eraRxpv`](../../docs/core_catalog/bindings/astro.lm2#L756):**
 
   ```lm2
-  astro\erfa\eraRxpv(input_r input_pv input_rpv)
+  astro.erfa\eraRxpv(input_r input_pv input_rpv)
   ```
 
   **C implementation:** [rxpv.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Frxpv.c&lang=en#line-3)
@@ -4444,14 +4444,14 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraRxr`](../../docs/core_catalog/bindings/astro.lm2#L387)
+- [`astro.eraRxr`](../../docs/core_catalog/bindings/astro.lm2#L387)
 
   VectorMatrix/MatrixOps
 
   **Call shape [`eraRxr`](../../docs/core_catalog/bindings/astro.lm2#L387):**
 
   ```lm2
-  astro\erfa\eraRxr(input_a input_b input_atb)
+  astro.erfa\eraRxr(input_a input_b input_atb)
   ```
 
   **C implementation:** [rxr.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Frxr.c&lang=en#line-3)
@@ -4464,12 +4464,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraRy`](../../docs/core_catalog/bindings/astro.lm2#L1068)
+- [`astro.eraRy`](../../docs/core_catalog/bindings/astro.lm2#L1068)
 
   **Call shape [`eraRy`](../../docs/core_catalog/bindings/astro.lm2#L1068):**
 
   ```lm2
-  astro\erfa\eraRy(input_theta input_r)
+  astro.erfa\eraRy(input_theta input_r)
   ```
 
   **C implementation:** [ry.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fry.c&lang=en#line-3)
@@ -4482,12 +4482,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraRz`](../../docs/core_catalog/bindings/astro.lm2#L1058)
+- [`astro.eraRz`](../../docs/core_catalog/bindings/astro.lm2#L1058)
 
   **Call shape [`eraRz`](../../docs/core_catalog/bindings/astro.lm2#L1058):**
 
   ```lm2
-  astro\erfa\eraRz(input_psi input_r)
+  astro.erfa\eraRz(input_psi input_r)
   ```
 
   **C implementation:** [rz.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Frz.c&lang=en#line-3)
@@ -4500,12 +4500,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraSetLeapSeconds`](../../docs/core_catalog/bindings/astro.lm2#L3158)
+- [`astro.eraSetLeapSeconds`](../../docs/core_catalog/bindings/astro.lm2#L3158)
 
   **Call shape [`eraSetLeapSeconds`](../../docs/core_catalog/bindings/astro.lm2#L3158):**
 
   ```lm2
-  astro\erfa\eraSetLeapSeconds(input_leapseconds input_count)
+  astro.erfa\eraSetLeapSeconds(input_leapseconds input_count)
   ```
 
   **C implementation:** [erfadatextra.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ferfadatextra.c&lang=en#line-49)
@@ -4518,14 +4518,14 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraSofaVersion`](../../docs/core_catalog/bindings/astro.lm2#L3168)
+- [`astro.eraSofaVersion`](../../docs/core_catalog/bindings/astro.lm2#L3168)
 
   * Returns the orresponding SOFA version * as defined in configure.ac * in string format
 
   **Call shape [`eraSofaVersion`](../../docs/core_catalog/bindings/astro.lm2#L3168):**
 
   ```lm2
-  astro\erfa\eraSofaVersion()
+  astro.erfa\eraSofaVersion()
   ```
 
   **C implementation:** [erfaversion.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ferfaversion.c&lang=en#line-40)
@@ -4538,12 +4538,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraSxp`](../../docs/core_catalog/bindings/astro.lm2#L1101)
+- [`astro.eraSxp`](../../docs/core_catalog/bindings/astro.lm2#L1101)
 
   **Call shape [`eraSxp`](../../docs/core_catalog/bindings/astro.lm2#L1101):**
 
   ```lm2
-  astro\erfa\eraSxp(input_s input_p input_sp)
+  astro.erfa\eraSxp(input_s input_p input_sp)
   ```
 
   **C implementation:** [sxp.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fsxp.c&lang=en#line-3)
@@ -4556,12 +4556,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraSxpv`](../../docs/core_catalog/bindings/astro.lm2#L993)
+- [`astro.eraSxpv`](../../docs/core_catalog/bindings/astro.lm2#L993)
 
   **Call shape [`eraSxpv`](../../docs/core_catalog/bindings/astro.lm2#L993):**
 
   ```lm2
-  astro\erfa\eraSxpv(input_s input_pv input_spv)
+  astro.erfa\eraSxpv(input_s input_pv input_spv)
   ```
 
   **C implementation:** [sxpv.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fsxpv.c&lang=en#line-3)
@@ -4574,14 +4574,14 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraTpors`](../../docs/core_catalog/bindings/astro.lm2#L2304)
+- [`astro.eraTpors`](../../docs/core_catalog/bindings/astro.lm2#L2304)
 
   Astronomy/Gnomonic
 
   **Call shape [`eraTpors`](../../docs/core_catalog/bindings/astro.lm2#L2304):**
 
   ```lm2
-  astro\erfa\eraTpors(input_xi input_eta input_a input_b input_a01 input_b01 input_a02 input_b02)
+  astro.erfa\eraTpors(input_xi input_eta input_a input_b input_a01 input_b01 input_a02 input_b02)
   ```
 
   **C implementation:** [tpors.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ftpors.c&lang=en#line-3)
@@ -4594,12 +4594,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraTporv`](../../docs/core_catalog/bindings/astro.lm2#L1455)
+- [`astro.eraTporv`](../../docs/core_catalog/bindings/astro.lm2#L1455)
 
   **Call shape [`eraTporv`](../../docs/core_catalog/bindings/astro.lm2#L1455):**
 
   ```lm2
-  astro\erfa\eraTporv(input_xi input_eta input_v input_v01 input_v02)
+  astro.erfa\eraTporv(input_xi input_eta input_v input_v01 input_v02)
   ```
 
   **C implementation:** [tporv.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ftporv.c&lang=en#line-3)
@@ -4612,12 +4612,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraTpsts`](../../docs/core_catalog/bindings/astro.lm2#L2234)
+- [`astro.eraTpsts`](../../docs/core_catalog/bindings/astro.lm2#L2234)
 
   **Call shape [`eraTpsts`](../../docs/core_catalog/bindings/astro.lm2#L2234):**
 
   ```lm2
-  astro\erfa\eraTpsts(input_xi input_eta input_a0 input_b0 input_a input_b)
+  astro.erfa\eraTpsts(input_xi input_eta input_a0 input_b0 input_a input_b)
   ```
 
   **C implementation:** [tpsts.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ftpsts.c&lang=en#line-3)
@@ -4630,12 +4630,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraTpstv`](../../docs/core_catalog/bindings/astro.lm2#L1468)
+- [`astro.eraTpstv`](../../docs/core_catalog/bindings/astro.lm2#L1468)
 
   **Call shape [`eraTpstv`](../../docs/core_catalog/bindings/astro.lm2#L1468):**
 
   ```lm2
-  astro\erfa\eraTpstv(input_xi input_eta input_v0 input_v)
+  astro.erfa\eraTpstv(input_xi input_eta input_v0 input_v)
   ```
 
   **C implementation:** [tpstv.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ftpstv.c&lang=en#line-3)
@@ -4648,12 +4648,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraTpxes`](../../docs/core_catalog/bindings/astro.lm2#L2149)
+- [`astro.eraTpxes`](../../docs/core_catalog/bindings/astro.lm2#L2149)
 
   **Call shape [`eraTpxes`](../../docs/core_catalog/bindings/astro.lm2#L2149):**
 
   ```lm2
-  astro\erfa\eraTpxes(input_a input_b input_a0 input_b0 input_xi input_eta)
+  astro.erfa\eraTpxes(input_a input_b input_a0 input_b0 input_xi input_eta)
   ```
 
   **C implementation:** [tpxes.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ftpxes.c&lang=en#line-3)
@@ -4666,12 +4666,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraTpxev`](../../docs/core_catalog/bindings/astro.lm2#L917)
+- [`astro.eraTpxev`](../../docs/core_catalog/bindings/astro.lm2#L917)
 
   **Call shape [`eraTpxev`](../../docs/core_catalog/bindings/astro.lm2#L917):**
 
   ```lm2
-  astro\erfa\eraTpxev(input_v input_v0 input_xi input_eta)
+  astro.erfa\eraTpxev(input_v input_v0 input_xi input_eta)
   ```
 
   **C implementation:** [tpxev.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ftpxev.c&lang=en#line-3)
@@ -4684,12 +4684,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraTr`](../../docs/core_catalog/bindings/astro.lm2#L396)
+- [`astro.eraTr`](../../docs/core_catalog/bindings/astro.lm2#L396)
 
   **Call shape [`eraTr`](../../docs/core_catalog/bindings/astro.lm2#L396):**
 
   ```lm2
-  astro\erfa\eraTr(input_r input_rt)
+  astro.erfa\eraTr(input_r input_rt)
   ```
 
   **C implementation:** [tr.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ftr.c&lang=en#line-3)
@@ -4702,12 +4702,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraTrxp`](../../docs/core_catalog/bindings/astro.lm2#L812)
+- [`astro.eraTrxp`](../../docs/core_catalog/bindings/astro.lm2#L812)
 
   **Call shape [`eraTrxp`](../../docs/core_catalog/bindings/astro.lm2#L812):**
 
   ```lm2
-  astro\erfa\eraTrxp(input_r input_p input_trp)
+  astro.erfa\eraTrxp(input_r input_p input_trp)
   ```
 
   **C implementation:** [trxp.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ftrxp.c&lang=en#line-3)
@@ -4720,12 +4720,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraTrxpv`](../../docs/core_catalog/bindings/astro.lm2#L766)
+- [`astro.eraTrxpv`](../../docs/core_catalog/bindings/astro.lm2#L766)
 
   **Call shape [`eraTrxpv`](../../docs/core_catalog/bindings/astro.lm2#L766):**
 
   ```lm2
-  astro\erfa\eraTrxpv(input_r input_pv input_trpv)
+  astro.erfa\eraTrxpv(input_r input_pv input_trpv)
   ```
 
   **C implementation:** [trxpv.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ftrxpv.c&lang=en#line-3)
@@ -4738,14 +4738,14 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraVersion`](../../docs/core_catalog/bindings/astro.lm2#L3174)
+- [`astro.eraVersion`](../../docs/core_catalog/bindings/astro.lm2#L3174)
 
   * Returns the package version * as defined in configure.ac * in string format
 
   **Call shape [`eraVersion`](../../docs/core_catalog/bindings/astro.lm2#L3174):**
 
   ```lm2
-  astro\erfa\eraVersion()
+  astro.erfa\eraVersion()
   ```
 
   <details>
@@ -4768,14 +4768,14 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraVersionMajor`](../../docs/core_catalog/bindings/astro.lm2#L3183)
+- [`astro.eraVersionMajor`](../../docs/core_catalog/bindings/astro.lm2#L3183)
 
   * Returns the package major version * as defined in configure.ac * as integer
 
   **Call shape [`eraVersionMajor`](../../docs/core_catalog/bindings/astro.lm2#L3183):**
 
   ```lm2
-  astro\erfa\eraVersionMajor()
+  astro.erfa\eraVersionMajor()
   ```
 
   **C implementation:** [erfaversion.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ferfaversion.c&lang=en#line-25)
@@ -4788,14 +4788,14 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraVersionMicro`](../../docs/core_catalog/bindings/astro.lm2#L3189)
+- [`astro.eraVersionMicro`](../../docs/core_catalog/bindings/astro.lm2#L3189)
 
   * Returns the package micro version * as defined in configure.ac * as integer
 
   **Call shape [`eraVersionMicro`](../../docs/core_catalog/bindings/astro.lm2#L3189):**
 
   ```lm2
-  astro\erfa\eraVersionMicro()
+  astro.erfa\eraVersionMicro()
   ```
 
   **C implementation:** [erfaversion.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ferfaversion.c&lang=en#line-35)
@@ -4808,14 +4808,14 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraVersionMinor`](../../docs/core_catalog/bindings/astro.lm2#L3195)
+- [`astro.eraVersionMinor`](../../docs/core_catalog/bindings/astro.lm2#L3195)
 
   * Returns the package minor version * as defined in configure.ac * as integer
 
   **Call shape [`eraVersionMinor`](../../docs/core_catalog/bindings/astro.lm2#L3195):**
 
   ```lm2
-  astro\erfa\eraVersionMinor()
+  astro.erfa\eraVersionMinor()
   ```
 
   **C implementation:** [erfaversion.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ferfaversion.c&lang=en#line-30)
@@ -4828,12 +4828,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraZp`](../../docs/core_catalog/bindings/astro.lm2#L491)
+- [`astro.eraZp`](../../docs/core_catalog/bindings/astro.lm2#L491)
 
   **Call shape [`eraZp`](../../docs/core_catalog/bindings/astro.lm2#L491):**
 
   ```lm2
-  astro\erfa\eraZp(input_p)
+  astro.erfa\eraZp(input_p)
   ```
 
   **C implementation:** [zp.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fzp.c&lang=en#line-3)
@@ -4846,12 +4846,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraZpv`](../../docs/core_catalog/bindings/astro.lm2#L375)
+- [`astro.eraZpv`](../../docs/core_catalog/bindings/astro.lm2#L375)
 
   **Call shape [`eraZpv`](../../docs/core_catalog/bindings/astro.lm2#L375):**
 
   ```lm2
-  astro\erfa\eraZpv(input_pv)
+  astro.erfa\eraZpv(input_pv)
   ```
 
   **C implementation:** [zpv.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fzpv.c&lang=en#line-3)
@@ -4864,12 +4864,12 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Explore: How time, coordinates and models describe the sky and satellite motion](../read.html?doc=html/reading/astronomy.en.md&lang=en)
 
-- [`astro\eraZr`](../../docs/core_catalog/bindings/astro.lm2#L410)
+- [`astro.eraZr`](../../docs/core_catalog/bindings/astro.lm2#L410)
 
   **Call shape [`eraZr`](../../docs/core_catalog/bindings/astro.lm2#L410):**
 
   ```lm2
-  astro\erfa\eraZr(input_r)
+  astro.erfa\eraZr(input_r)
   ```
 
   **C implementation:** [zr.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fzr.c&lang=en#line-3)

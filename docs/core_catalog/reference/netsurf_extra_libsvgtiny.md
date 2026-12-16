@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/netsurf_extra_libsvgtiny.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [image\svg](../bindings/image.lm2#L76877).
+Адаптеры: [image.svg](../bindings/image.lm2#L76877).
 
 Версия: `0.1.8`.
 Записей: **7**; кандидатов вызова: **3**; scalar prototypes: **0**.
 
-Пакеты: `image\svg`.
+Пакеты: `image.svg`.
 CMake: `LMX::svgtiny`.
 
 | Категория | Записи |

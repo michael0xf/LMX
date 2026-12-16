@@ -6,7 +6,7 @@ Devices — the SDL 3 library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `io\device`.
+Group: `io.device`.
 
 HID devices transmit buttons, axes and other values in reports: byte blocks with a device-defined format. Start by enumerating and opening a device, then receive input reports, send output reports, and read or change feature reports.
 
@@ -32,7 +32,7 @@ Reading returns data and the length actually received; handle end of input and e
 | `buf`, `buf_size` | The output report-descriptor buffer and its byte capacity. |
 | `milliseconds` | The read_timeout limit in milliseconds; -1 selects a blocking wait. |
 
-- [`io\device\hid_get_input_report`](../../docs/core_catalog/bindings/io.lm2#L162)
+- [`io.device\hid_get_input_report`](../../docs/core_catalog/bindings/io.lm2#L162)
 
   Get an input report from a HID device.
 
@@ -43,7 +43,7 @@ Reading returns data and the length actually received; handle end of input and e
   **Call shape [`SDL_hid_get_input_report`](../../docs/core_catalog/bindings/io.lm2#L162):**
 
   ```lm2
-  io\device\sdl\hid_get_input_report(input_dev input_data input_length)
+  io.device\sdl\hid_get_input_report(input_dev input_data input_length)
   ```
 
   <a id="worked-capi_52c8bc95baeec7cc"></a>
@@ -53,7 +53,7 @@ Reading returns data and the length actually received; handle end of input and e
 
   ```lm2
   int:
-      observed := io\device\sdl\hid_get_input_report(dev data length)
+      observed := io.device\sdl\hid_get_input_report(dev data length)
       matches := observed = expected
   ```
 
@@ -81,7 +81,7 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\device\hid_get_report_descriptor`](../../docs/core_catalog/bindings/io.lm2#L130)
+- [`io.device\hid_get_report_descriptor`](../../docs/core_catalog/bindings/io.lm2#L130)
 
   Get a report descriptor from a HID device.
 
@@ -91,7 +91,7 @@ Reading returns data and the length actually received; handle end of input and e
   **Call shape [`SDL_hid_get_report_descriptor`](../../docs/core_catalog/bindings/io.lm2#L130):**
 
   ```lm2
-  io\device\sdl\hid_get_report_descriptor(input_dev input_buf input_buf_size)
+  io.device\sdl\hid_get_report_descriptor(input_dev input_buf input_buf_size)
   ```
 
   <details>
@@ -114,7 +114,7 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\device\hid_read`](../../docs/core_catalog/bindings/io.lm2#L173)
+- [`io.device\hid_read`](../../docs/core_catalog/bindings/io.lm2#L173)
 
   Read an Input report from a HID device.
 
@@ -126,7 +126,7 @@ Reading returns data and the length actually received; handle end of input and e
   **Call shape [`SDL_hid_read`](../../docs/core_catalog/bindings/io.lm2#L173):**
 
   ```lm2
-  io\device\sdl\hid_read(input_dev input_data input_length)
+  io.device\sdl\hid_read(input_dev input_data input_length)
   ```
 
   <details>
@@ -150,7 +150,7 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\device\hid_read_timeout`](../../docs/core_catalog/bindings/io.lm2#L193)
+- [`io.device\hid_read_timeout`](../../docs/core_catalog/bindings/io.lm2#L193)
 
   Read an Input report from a HID device with timeout.
 
@@ -161,7 +161,7 @@ Reading returns data and the length actually received; handle end of input and e
   **Call shape [`SDL_hid_read_timeout`](../../docs/core_catalog/bindings/io.lm2#L193):**
 
   ```lm2
-  io\device\sdl\hid_read_timeout(input_dev input_data input_length input_milliseconds)
+  io.device\sdl\hid_read_timeout(input_dev input_data input_length input_milliseconds)
   ```
 
   <details>
@@ -195,7 +195,7 @@ Writing sends prepared data and reports how much of the operation completed.
 | `dev` | The open destination HID device. |
 | `data`, `length` | The input report and its byte size, including the Report ID in data[0]. Pass 0 as the first byte for an unnumbered report. |
 
-- [`io\device\hid_send_feature_report`](../../docs/core_catalog/bindings/io.lm2#L73)
+- [`io.device\hid_send_feature_report`](../../docs/core_catalog/bindings/io.lm2#L73)
 
   Send a Feature report to the device.
 
@@ -205,7 +205,7 @@ Writing sends prepared data and reports how much of the operation completed.
   **Call shape [`SDL_hid_send_feature_report`](../../docs/core_catalog/bindings/io.lm2#L73):**
 
   ```lm2
-  io\device\sdl\hid_send_feature_report(input_dev input_data input_length)
+  io.device\sdl\hid_send_feature_report(input_dev input_data input_length)
   ```
 
   <details>
@@ -235,7 +235,7 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\device\hid_write`](../../docs/core_catalog/bindings/io.lm2#L82)
+- [`io.device\hid_write`](../../docs/core_catalog/bindings/io.lm2#L82)
 
   Write an Output report to a HID device.
 
@@ -245,7 +245,7 @@ Writing sends prepared data and reports how much of the operation completed.
   **Call shape [`SDL_hid_write`](../../docs/core_catalog/bindings/io.lm2#L82):**
 
   ```lm2
-  io\device\sdl\hid_write(input_dev input_data input_length)
+  io.device\sdl\hid_write(input_dev input_data input_length)
   ```
 
   <a id="worked-capi_8fbd36be6838c0d6"></a>
@@ -254,7 +254,7 @@ Writing sends prepared data and reports how much of the operation completed.
   Compare the result of `hid_write` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := io\device\sdl\hid_write(dev data length), matches := observed = expected
+  int: observed := io.device\sdl\hid_write(dev data length), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -305,14 +305,14 @@ Opening selects a source or destination and creates state for subsequent operati
 
 Init/exit manage the HID subsystem without arguments; device_change_count returns the device-list change counter.
 
-- [`io\device\hid_ble_scan`](../../docs/core_catalog/bindings/io.lm2#L253)
+- [`io.device\hid_ble_scan`](../../docs/core_catalog/bindings/io.lm2#L253)
 
   Start or stop a BLE scan on iOS and tvOS to pair Steam Controllers.
 
   **Call shape [`SDL_hid_ble_scan`](../../docs/core_catalog/bindings/io.lm2#L253):**
 
   ```lm2
-  io\device\sdl\hid_ble_scan(input_active)
+  io.device\sdl\hid_ble_scan(input_active)
   ```
 
   <details>
@@ -332,7 +332,7 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\device\hid_close`](../../docs/core_catalog/bindings/io.lm2#L305)
+- [`io.device\hid_close`](../../docs/core_catalog/bindings/io.lm2#L305)
 
   Close a HID device.
 
@@ -342,7 +342,7 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   **Call shape [`SDL_hid_close`](../../docs/core_catalog/bindings/io.lm2#L305):**
 
   ```lm2
-  io\device\sdl\hid_close(input_dev)
+  io.device\sdl\hid_close(input_dev)
   ```
 
   <details>
@@ -362,7 +362,7 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\device\hid_device_change_count`](../../docs/core_catalog/bindings/io.lm2#L265)
+- [`io.device\hid_device_change_count`](../../docs/core_catalog/bindings/io.lm2#L265)
 
   Check to see if devices may have been added or removed.
 
@@ -372,7 +372,7 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   **Call shape [`SDL_hid_device_change_count`](../../docs/core_catalog/bindings/io.lm2#L265):**
 
   ```lm2
-  io\device\sdl\hid_device_change_count()
+  io.device\sdl\hid_device_change_count()
   ```
 
   <details>
@@ -403,7 +403,7 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\device\hid_enumerate`](../../docs/core_catalog/bindings/io.lm2#L342)
+- [`io.device\hid_enumerate`](../../docs/core_catalog/bindings/io.lm2#L342)
 
   Enumerate the HID Devices.
 
@@ -415,7 +415,7 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   **Call shape [`SDL_hid_enumerate`](../../docs/core_catalog/bindings/io.lm2#L342):**
 
   ```lm2
-  io\device\sdl\hid_enumerate(input_vendor_id input_product_id)
+  io.device\sdl\hid_enumerate(input_vendor_id input_product_id)
   ```
 
   <a id="worked-capi_1951b67f3cebbbd8"></a>
@@ -424,7 +424,7 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   Save the address returned by `hid_enumerate` and check it before accessing the data.
 
   ```lm2
-  address :@io\device\sdl\SDL_hid_device_info io\device\sdl\hid_enumerate(vendor_id product_id)
+  address :@io.device\sdl\SDL_hid_device_info io.device\sdl\hid_enumerate(vendor_id product_id)
   hasAddress :int (address != 0)
   ```
 
@@ -459,7 +459,7 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\device\hid_exit`](../../docs/core_catalog/bindings/io.lm2#L275)
+- [`io.device\hid_exit`](../../docs/core_catalog/bindings/io.lm2#L275)
 
   Finalize the HIDAPI library.
 
@@ -469,7 +469,7 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   **Call shape [`SDL_hid_exit`](../../docs/core_catalog/bindings/io.lm2#L275):**
 
   ```lm2
-  io\device\sdl\hid_exit()
+  io.device\sdl\hid_exit()
   ```
 
   <details>
@@ -494,14 +494,14 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\device\hid_free_enumeration`](../../docs/core_catalog/bindings/io.lm2#L327)
+- [`io.device\hid_free_enumeration`](../../docs/core_catalog/bindings/io.lm2#L327)
 
   Free an enumeration linked list.
 
   **Call shape [`SDL_hid_free_enumeration`](../../docs/core_catalog/bindings/io.lm2#L327):**
 
   ```lm2
-  io\device\sdl\hid_free_enumeration(input_devs)
+  io.device\sdl\hid_free_enumeration(input_devs)
   ```
 
   <details>
@@ -523,7 +523,7 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\device\hid_get_device_info`](../../docs/core_catalog/bindings/io.lm2#L317)
+- [`io.device\hid_get_device_info`](../../docs/core_catalog/bindings/io.lm2#L317)
 
   Get the device info from a HID device.
 
@@ -534,7 +534,7 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   **Call shape [`SDL_hid_get_device_info`](../../docs/core_catalog/bindings/io.lm2#L317):**
 
   ```lm2
-  io\device\sdl\hid_get_device_info(input_dev)
+  io.device\sdl\hid_get_device_info(input_dev)
   ```
 
   <details>
@@ -554,7 +554,7 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\device\hid_get_feature_report`](../../docs/core_catalog/bindings/io.lm2#L149)
+- [`io.device\hid_get_feature_report`](../../docs/core_catalog/bindings/io.lm2#L149)
 
   Get a feature report from a HID device.
 
@@ -565,7 +565,7 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   **Call shape [`SDL_hid_get_feature_report`](../../docs/core_catalog/bindings/io.lm2#L149):**
 
   ```lm2
-  io\device\sdl\hid_get_feature_report(input_dev input_data input_length)
+  io.device\sdl\hid_get_feature_report(input_dev input_data input_length)
   ```
 
   <details>
@@ -590,7 +590,7 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\device\hid_get_indexed_string`](../../docs/core_catalog/bindings/io.lm2#L114)
+- [`io.device\hid_get_indexed_string`](../../docs/core_catalog/bindings/io.lm2#L114)
 
   Get a string from a HID device, based on its string index.
 
@@ -600,7 +600,7 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   **Call shape [`SDL_hid_get_indexed_string`](../../docs/core_catalog/bindings/io.lm2#L114):**
 
   ```lm2
-  io\device\sdl\hid_get_indexed_string(input_dev input_string_index input_string input_maxlen)
+  io.device\sdl\hid_get_indexed_string(input_dev input_string_index input_string input_maxlen)
   ```
 
   <details>
@@ -620,7 +620,7 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\device\hid_get_manufacturer_string`](../../docs/core_catalog/bindings/io.lm2#L209)
+- [`io.device\hid_get_manufacturer_string`](../../docs/core_catalog/bindings/io.lm2#L209)
 
   Get The Manufacturer String from a HID device.
 
@@ -630,7 +630,7 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   **Call shape [`SDL_hid_get_manufacturer_string`](../../docs/core_catalog/bindings/io.lm2#L209):**
 
   ```lm2
-  io\device\sdl\hid_get_manufacturer_string(input_dev input_string input_maxlen)
+  io.device\sdl\hid_get_manufacturer_string(input_dev input_string input_maxlen)
   ```
 
   <details>
@@ -650,7 +650,7 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\device\hid_get_product_string`](../../docs/core_catalog/bindings/io.lm2#L218)
+- [`io.device\hid_get_product_string`](../../docs/core_catalog/bindings/io.lm2#L218)
 
   Get The Product String from a HID device.
 
@@ -660,7 +660,7 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   **Call shape [`SDL_hid_get_product_string`](../../docs/core_catalog/bindings/io.lm2#L218):**
 
   ```lm2
-  io\device\sdl\hid_get_product_string(input_dev input_string input_maxlen)
+  io.device\sdl\hid_get_product_string(input_dev input_string input_maxlen)
   ```
 
   <details>
@@ -680,7 +680,7 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\device\hid_get_properties`](../../docs/core_catalog/bindings/io.lm2#L294)
+- [`io.device\hid_get_properties`](../../docs/core_catalog/bindings/io.lm2#L294)
 
   Get the properties associated with an SDL_hid_device.
 
@@ -690,7 +690,7 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   **Call shape [`SDL_hid_get_properties`](../../docs/core_catalog/bindings/io.lm2#L294):**
 
   ```lm2
-  io\device\sdl\hid_get_properties(input_dev)
+  io.device\sdl\hid_get_properties(input_dev)
   ```
 
   <details>
@@ -715,7 +715,7 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\device\hid_get_serial_number_string`](../../docs/core_catalog/bindings/io.lm2#L227)
+- [`io.device\hid_get_serial_number_string`](../../docs/core_catalog/bindings/io.lm2#L227)
 
   Get The Serial Number String from a HID device.
 
@@ -725,7 +725,7 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   **Call shape [`SDL_hid_get_serial_number_string`](../../docs/core_catalog/bindings/io.lm2#L227):**
 
   ```lm2
-  io\device\sdl\hid_get_serial_number_string(input_dev input_string input_maxlen)
+  io.device\sdl\hid_get_serial_number_string(input_dev input_string input_maxlen)
   ```
 
   <details>
@@ -745,7 +745,7 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\device\hid_init`](../../docs/core_catalog/bindings/io.lm2#L282)
+- [`io.device\hid_init`](../../docs/core_catalog/bindings/io.lm2#L282)
 
   Initialize the HIDAPI library.
 
@@ -755,7 +755,7 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   **Call shape [`SDL_hid_init`](../../docs/core_catalog/bindings/io.lm2#L282):**
 
   ```lm2
-  io\device\sdl\hid_init()
+  io.device\sdl\hid_init()
   ```
 
   <details>
@@ -785,7 +785,7 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\device\hid_open`](../../docs/core_catalog/bindings/io.lm2#L243)
+- [`io.device\hid_open`](../../docs/core_catalog/bindings/io.lm2#L243)
 
   Open a HID device using a Vendor ID (VID), Product ID (PID) and optionally a serial number.
 
@@ -795,7 +795,7 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   **Call shape [`SDL_hid_open`](../../docs/core_catalog/bindings/io.lm2#L243):**
 
   ```lm2
-  io\device\sdl\hid_open(input_vendor_id input_product_id input_serial_number)
+  io.device\sdl\hid_open(input_vendor_id input_product_id input_serial_number)
   ```
 
   <details>
@@ -818,7 +818,7 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\device\hid_open_path`](../../docs/core_catalog/bindings/io.lm2#L57)
+- [`io.device\hid_open_path`](../../docs/core_catalog/bindings/io.lm2#L57)
 
   Open a HID device by its path name.
 
@@ -828,7 +828,7 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   **Call shape [`SDL_hid_open_path`](../../docs/core_catalog/bindings/io.lm2#L57):**
 
   ```lm2
-  io\device\sdl\hid_open_path(input_path)
+  io.device\sdl\hid_open_path(input_path)
   ```
 
   <details>
@@ -851,7 +851,7 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io\device\hid_set_nonblocking`](../../docs/core_catalog/bindings/io.lm2#L96)
+- [`io.device\hid_set_nonblocking`](../../docs/core_catalog/bindings/io.lm2#L96)
 
   Set the device handle to be non-blocking.
 
@@ -861,7 +861,7 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   **Call shape [`SDL_hid_set_nonblocking`](../../docs/core_catalog/bindings/io.lm2#L96):**
 
   ```lm2
-  io\device\sdl\hid_set_nonblocking(input_dev input_nonblock)
+  io.device\sdl\hid_set_nonblocking(input_dev input_nonblock)
   ```
 
   <details>
